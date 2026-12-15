@@ -1,99 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.177
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797303245;
-	b=A5RqhCf7BKXHjy1H5lpkpAdT/rh6N4hMHuuGPuNKto+89GHpDCIDdMAl9Dz4xo0tpdyU
-	 8QQM3Uy/dFlQLXAlqi+RgfTUmKbootN3l5b3zKz5AzmKVbd4oFZXL3qOMY9WUE744qlbL
-	 o7ILFMxZRJ8M2ZKIuS5KoL3D9srPN+iSim3fq4NnHVHS8h4K7Phdd3PrtT8jrKvApmmr2
-	 jsoStfVuUD6EhrIS6kxQeyl3VcVaEBrlWfcr9MJwDxdXeQ50RdQrjUH20ZiJoLPkM8knb
-	 fjbmD+HcbO3z97XyVxz8rs/IBb5EdQZLVPit9rUfRUJLLnEkPTnlUP+a8ppiXlZH8bQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303245;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=bs16EkJdx5YSmzXAaFajzaDXWueemHYjc8ay8iwV7Ok=;
-	b=NfEjhqAQh7jdKsLtEJPubCrXFQSS+9nhlTz1fUvRmU2wBydFD3BHmQP+eXqA+PTv4fVN
-	 EQNuwpI/TwTdhJtXE1RqhXe0SO39ZAsdxEt4YHdhfTs78aP9LWAKZUcJCGFf2yjFYS+Fc
-	 LA8g2votv6u4eP3YEWzV+9BpD8uC58m/Cbn9//xn+25TE0WsHv4M76SA+ehhwKUmj8CMQ
-	 W9Alc7KI7rgdULdr15imW8CHi5SRpF5fpYoDjUayxUG/Exar8TkGvi7N4FElh7PEWPaiW
-	 VCAkHvQuth4Q/8O/KLI0DnkBhcMBK8r4hkr/5yvDy3DYMnaQ8oYVOffnxD1+7Rc2UuA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AuSCdZDy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.222.177
-Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797303274;
+	b=WkY+RAu0yBoTs+KHgQGeqQqev5OlGGbaQGFsrH1JKy/1d8VejVH6XSe4XhVIC1CD1j7Z
+	 92dBArXl3NiWY1W2/9y6RLmtyi9ImoFUIgkeErn3G5Lmi0QiV5IvsYJdIIFEHHZnSdx5h
+	 5Gw+jqoFCIdp/i+g9zNpWyrNrbxUKZW8GTTtW00gl1dVgRTFIvO04GuFaQ12Z3gpxZlHR
+	 5BOL+uwxik1Bar/AmJqoB9Pv7PG71f12dn3/gQ0zQ8u8pdh3pjv+Qwoh8aO0hjofBU/8J
+	 upreCzYe+K0RbkgXFVlO2EIWZ6aLjozT447mRFahBagoA8n6RlqiEPnNPqJqHvEfC/Q==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303274;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=p7b1qenuOzdWJW8wXKHvfRsTKjra2xgSknKO5R/g7kQ=;
+	b=kqiyOP4HoPapi+T/zi2kPgw7rRB0uILq2soNmh05VgYX9hz9u+h7xLWnRHTuG7T/1m40
+	 EULf1sKWDDKFEzKMpCS9HqVum/5s8jwCeA9Ng5f0wnxbo5fgLV62cajbyktEcm8wutU4z
+	 hm0BZ8dsyb9Toj63uSkpNoWINy5NDL/feKvvJgVGNzOWdMbIJ1ziolJgKEcbycXHUMUxZ
+	 H3sX7qV2JEouDdqaCm59SKjD/NRGR5DJyYQhK3MSqpC8XNtSKEKdNMynksQVdxyKHxeMs
+	 dCqD/6UbZyfK1+PJ0dbYwF7qRV5jG7Pa+IX1UmTIW9Dfgjwo3OmSsKAsSR2pFpaAeYw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hPdjgoVp;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hCmn4R4U;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 41992606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:54:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 41992606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1CAF606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:54:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1CAF606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=AuSCdZDy
-Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-94ca20396d2so28389485a.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:54:05 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797303244; cv=none;
-        d=google.com; s=arc-20260327;
-        b=K4s4TMA59hZVk301lieO/xbv8JmXaA0nbQoFXko4ojSXUSFQl30O2vJa1IquSmjOUL
-         3NTRWcMYpCAChfdbtE+jF4giYx/vCb7WBmIg2SyNvBTurLotBDf26LIKOmTz32fSw1ih
-         vGMLt7YjnarUF0m+kCWzV582riwdr824Pz+s5tbQkcjH6elLYnK1PoTOknPU4vts7EpH
-         H3AXO7Gjm1XXB/QngWRQW33Hu6T7Bjip0GX58eR1tk2Btz/8fjvEqUk8I/j/OudKBOVz
-         fkz/g6crfy2nHkcJc4TUaqCzcwza2B+4E+Vpbqgb6No/VAjgxiSdWLOcfNUg9aM2XHRU
-         btuA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=bs16EkJdx5YSmzXAaFajzaDXWueemHYjc8ay8iwV7Ok=;
-        fh=BP9jgJ1yveBl6aSJF+ZF1HtaQJgNHhDnj06t6kMwzxk=;
-        b=AGSOpFgrraJZ7IMNtsygqK/ekGXDTCix0GXef539VA5c0WlOEeWjY1XYPlkDPzXacx
-         j86HoUzE0K0I+ShQHnEdBwUg5xeGUpdvjleO6wki5hpta6dgsZi777BjMAniEv+XVol+
-         ywjLBv4cwBQtRW+IpfGZnOQ3/szWtIBVirEIVFPeS31OhsRNWIi2uT8p50+nvB23OD3I
-         ntYhC7B/HXTEON5/iABXbY4NMvoVhNp+yancBY+x7zRUB4tts2m2wr84YqjYyO4oNMxs
-         Zx50/QthBm3V5Zs3xpoBdEJ0+aXAfqOi6at9/vZDntuFA3jevpA+09SDO9dfgi7FpiyB
-         PXOg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=hPdjgoVp;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hCmn4R4U
+Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEN71NQ1319693
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:54:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	p7b1qenuOzdWJW8wXKHvfRsTKjra2xgSknKO5R/g7kQ=; b=hPdjgoVp9nVsGxRo
+	GDo5reW2gqZoNlx04J9XXjB+YG7HWi53pW68/9kVGF0MAQdEPvkIFNfC+zgASgle
+	RO1DTPGDteBsNQmRudf9utSRgqUxuiWLT7vy9iGx1z8AnpxqtBU+hqmvwkMTIFeV
+	wtZWiSsdSwlk77CENCQR9F2RiWAig2L39CC2Y1OJGeHN6eu+erB0k8iP66/sgUbi
+	7Ti34wznM02xS8AAhhf/bglFRmGBjvr1nQ2225s1PUnf+NRxDlvbPkHT/EHhszHX
+	JnLFRMKMM6eQhCJeSN1CdKX/SFlZZLhZC4EpoxdNaN1N1WzpmNzKrWdU1AOqFLOK
+	BT5vfw==
+Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjegckjxy-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:54:32 +0000 (GMT)
+Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b41aa2b9a8so189175a91.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:54:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797303244; x=1797908044; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797303272; x=1797908072; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=bs16EkJdx5YSmzXAaFajzaDXWueemHYjc8ay8iwV7Ok=;
-        b=AuSCdZDyzA8/Sn3Ei9NRDWHNADJCVwh7r4TPX0jL/z05UYlhvNsH/u5xzRR5ef6Wzl
-         ySDt/u1tUcgCRmbXDfGPOd+XsvEyHRUyq1dBzQ9qITEvva1V7Dqe5cIXNuE2/Oj/XqzY
-         8J6Ey5MaVZ5cpEtGNLewSo16I2yXF0OEJMyWlb81uofZsNqiexPu2hg72baPdDL0y9Jd
-         q5cHtGNEyznlySRaeRa54uRmLw+D/+mkQnVIKmHIiwL63kvrObVvpMXaQNB/IrtSj6hl
-         2hD7PMtu6CICeTcfvLDun6qJeE3lnRo/Wu9H4HgWskmprYvEXFkoaLgJSiXZOopptKHd
-         JTEg==
+        bh=p7b1qenuOzdWJW8wXKHvfRsTKjra2xgSknKO5R/g7kQ=;
+        b=hCmn4R4UvXZz9Gqjj/1jdTMbzmCKqUVPnePnoZNBaRExIRsG2fyct5UFhQwDck8mg9
+         Ve0fvKP77414GA7zYe0/5Jq4sSdGIWU/2t7F951z7OevEWAAjFD94akkMtX8fsuzqfDm
+         kpb3JIrolijMSnwx9G0vLutaVWNosGbrQJkEpqe0KhUdXA/68kfbyViCcQcjOr7V0TIs
+         +1K5M+7QeSAr289wFjGSflSmBBzss5tFybHtpUrVpomS7cY92yN9WIHKwvuEWVidlabs
+         9LL7odm3hn3AqPmS3LroKiVQ/U730rX0tY9KW2C5hJm6VHuvEHDN6vlbvf6brM4rtell
+         P25w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797303244; x=1797908044;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=bs16EkJdx5YSmzXAaFajzaDXWueemHYjc8ay8iwV7Ok=;
-        b=tuHc0teBWS8i6pJ3GTgvmjFGgBGFbQMG83RSuU4sNwtKPQcezLgdwD4I9rU7rl9n52
-         dghTeY4ZW2Doj1CLS/P7IB8HEvPNvtvKGEBr5VC2zbw5VSGSyEnM1kpNXNiH12tz4xl4
-         pNgr6oKgIl3oB7mnseV6Szi197nbsaHbN8/YtFpNBQPSBP+eFlRFJXxUvGFcUE4gJhAu
-         5nLR34nDBrHVLJ6/GAQUDw8tOwLpuhHTaol7H5B95fxRTZBZ55wfJl2oO3O0EGvZWTag
-         M+V03U5Yt056h7JDV4fFPCds+0+XQpvcBasa483xg+ZTcfiN7F8TL7rqrEe8ncxJFUTw
-         iRXg==
-X-Forwarded-Encrypted: i=1; AL+hErGHiHhK6FBcF9SM2ZqGdhrrfeFe/k1FH+iw88eu41y57dRiSJ07Vct3YWxGXE4GxAMvuZHS8L5xA7LrYGU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/cuS0lOna/3LnwYsEJy4HSMc4uhxchFiGoMJp07Fjq0EK9pIip
-	eRy1RVYu4lQL/Wntq7DJwia1nOe4p3N0pCwWaZ0R6LXuFUF2ezIdmhgggZwMx1RW8XgOu0J+0cE
-	qTOpeGNLSNgNySmF7la9XZNVrJXyf7g5Jr41uJis=
-X-Gm-Gg: AZFdTZe9wB9CTNAhbEqSI5gy8NqGX7fUBrpD1++l+RRY3Iqa0TBLmnQ+4qwQ7Ce9tkD
-	Jo+NxE3mVxsSKp1guGf+RARfzGDir3TwtH0bUlj8K/WomCfKZS6QndxjFipAom0+DIFM6ZRu+Rh
-	taogkmXoOW/dAkHJ8dLfsxPtebJiniVFZYDf6s91S+UNKJAfqJM/RjU2QegfUF8PvksDLs19/5J
-	/da+K8sklH7Flww4jgQ7sGT8KAlectmhl+ABKRMjyCww7PpOPENcgDLIgewu24PrPgs+qFxYIOo
-	CDIGfJ1+V1cFmg47uqZjPU4fpM6uNRnhmg3u2+WdwdYAhaWDltAlIVilBAYnOLAqDyEzeUtupIM
-	x487nzdtvvDkRbef1br5N0kY5dYnB11Hy0Xnou//yWEhE7HSeChF1yz9G1w==
-X-Received: by 2002:a05:620a:17aa:b0:94c:9193:af33 with SMTP id
- af79cd13be357-94c9193b286mr1034695585a.57.1797303243502; Mon, 14 Dec 2026
- 18:54:03 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797303272; x=1797908072;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p7b1qenuOzdWJW8wXKHvfRsTKjra2xgSknKO5R/g7kQ=;
+        b=UnNl3k/tyoWuWngZN5ZqUfTRTyiTIl5zNlyirFt/tNTZKU6UTMZSlZg4vpt97btAiu
+         +856+eFpK5FxCBek2/yZjL2EaUqw9zalV5KbUJ/R0drTI9Eb3GK3A6rSFZeAjaMRBaAc
+         P7oo5HTcehrGFd4SO3F7UvbkrIE/Oe8zbJXxoOoKFeZxmpP/RTRZ5Lbom1QqMaw3AQGO
+         qDxcCPbNATyb942YltZBpyAyMVgtOLKWZJRtX3eTVQZwtZf6LBgc5Zn0CW6I36ehDVNO
+         5AKDJktXbRX9zIgwNxrzBLlBzT2n6FS3pdFIqxUOJeU8bCurqANbwfOAZeqjoa2OueHZ
+         j3CA==
+X-Forwarded-Encrypted: i=1; AL+hErEJwHp5zEh7Ya04jd1hn265a4jfAU3ZboY42CN2T1gAhdkdn4RSFlDEIsmRMl8wPOFkFw5Ku86FYKH6HFA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEfuahRbL3s3HBqEUdiFwYFF71vhyQxONX5VMfIlopzQap4PIqj
+	h3JkMZIr8uSp1cRSB+Y56xARvXifU+345NO/Ep7XJzUWsp1Idw7RyjhShbjm4HuQzgAfPoD6bc/
+	K2h+utGk2RsU0PFBDotxTTngGMgXUpRIyEhxFhZXACl+A16g1r2Ksn0QRbqfC7unnrRk=
+X-Gm-Gg: AZFdTZeRuzQarz8mXcxyXmMI0Fxv3ddWMFO9sITwmVsHvGQrruPsOirdSRiJaQZo3H2
+	qYAKszMJieJECBeLrPngESqdQBSfGmbUgUy8gQWZosOCTOdCZ7glTJ+sfakPWwAhdNmhD1dLcWj
+	6fdgpul7BW2fpZ6hb2lZni/4rY6pGV7IT2Kr4iLrvtcnQE334mEagdJhVudR/rx5URyD1USWBaD
+	F2MvrJHXFNSpJV1h0SlcWU5kONFyniPcmgLe5qKlxvvnJiutN1Qf5/+t4FT285G4DiNSp3oyy/9
+	uP70/eP3bhQwnKWffGG2h4b6agMsVr+jQasTgswvSbHcKYHw7mSUWOyCjPligOH2KO1hyfv9ylp
+	UKxt4SQ1mNe0vw0BXhoHJj2iX777mmPXGnrgp2PTD4IydcyY7OzNyXomYnVrYVS6ajZXjT1n7qg
+	gCGYsgfs5qtGh7ozbEW1SjcaI=
+X-Received: by 2002:a17:90b:580e:b0:3b4:1cd1:c1c5 with SMTP id 98e67ed59e1d1-3b9314974a4mr696305a91.29.1797303272244;
+        Mon, 14 Dec 2026 18:54:32 -0800 (PST)
+X-Received: by 2002:a17:90b:580e:b0:3b4:1cd1:c1c5 with SMTP id 98e67ed59e1d1-3b9314974a4mr696275a91.29.1797303271491;
+        Mon, 14 Dec 2026 18:54:31 -0800 (PST)
+Received: from [10.133.33.69] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934a153aasm715123a91.1.2026.12.14.18.54.22
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 18:54:31 -0800 (PST)
+Message-ID: <8c7cc54a-1c8e-4848-9bdc-29c3a0b0015b@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 10:54:20 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,253 +116,189 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211042721.28865-1-physicalmtea@gmail.com> <OS3PR01MB10251322F3A3509BD10C03B60E7532@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-In-Reply-To: <OS3PR01MB10251322F3A3509BD10C03B60E7532@OS3PR01MB10251.jpnprd01.prod.outlook.com>
-From: Jia Jia <physicalmtea@gmail.com>
-Date: Tue, 15 Dec 2026 10:53:27 +0800
-X-Gm-Features: Aa3M54pz3pvisEVk3HVNVLy0t7hgSjzcYV79pNovgl7sJH7oKFXACu4H2G7xn7s
-Message-ID: <CAJwVaMKMYiQy0qUmQTjoOG2aoQdS5Z8mQT60NVbKoGLPwh53Lw@mail.gmail.com>
-Subject: Re: [PATCH v2] virtio: console: fix use-after-free after failed restore
-To: Jiaming Fan <fan.jiaming@hotmail.com>
-Cc: mst@redhat.com, amit@kernel.org, arnd@arndb.de, gregkh@linuxfoundation.org, 
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 7/7] arm64: dts: qcom: nord: Add MPAM MSC nodes for the
+ L2 caches
+To: James Morse <james.morse@arm.com>, Rob Herring <robh@kernel.org>,
+        Shanker Donthineni <sdonthineni@nvidia.com>,
+        Ben Horgan
+ <ben.horgan@arm.com>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Catalin Marinas
+ <catalin.marinas@arm.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Danilo Krummrich <dakr@kernel.org>,
+        Reinette Chatre <reinette.chatre@intel.com>,
+        Fenghua Yu
+ <fenghuay@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>,
+        Johan Hovold <johan@kernel.org>, Conor Dooley <conor@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: Andre Przywara <andre.przywara@arm.com>,
+        Drew Fustini
+ <fustini@kernel.org>,
+        =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>,
+        Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
+        trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
+        ganapatrao.kulkarni@oss.qualcomm.com,
+        Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
+        Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
+        linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+        devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>,
+        Yin Li <yin.li@oss.qualcomm.com>
+References: <20261109-mpam-resctrl-dt-knp-support-v5-0-150335a79381@oss.qualcomm.com>
+ <20261109-mpam-resctrl-dt-knp-support-v5-7-150335a79381@oss.qualcomm.com>
+ <sashiko-outbox-204889@kernel.org>
+Content-Language: en-US
+From: Yin Li <yin.li@oss.qualcomm.com>
+In-Reply-To: <sashiko-outbox-204889@kernel.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: MSpFIAzpB8Qwt5QApox73_65cgNdYkAb
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxMSBTYWx0ZWRfXwxJCaOSQjwe3
+ n71pBjQdNVCmBXnVWMprYCNAVUyTA591EuNhjTqcwkEcnLGlAK3yojgt91j4Azase05SXG/y49E
+ 1N2n/jSIVRqnQC8Qn418zNHeZ6bNj/XvS2qF1jaO+HMHfDs1nbSnhEY2f82P95p8toziTL1vF6l
+ Sc0j1I124gRG09pumPA8terTz5zzPSUIxVRPdml8HT0rWwNqjuETJfxVktzTJFgN4StBpx6YZc+
+ A/Fl+PkjLLFh1k+SPOo/RzVPKaIEuHuYiKuUexRZz0Zpdp2qZna2qh7SBddzGVohmmOLRUXgITY
+ 7W2CqfRQAmQaosVfJf8pHI2fQrjB76JiUkKXCc6s1uA6sH/lyDJleZCzXVuermvpyueM/afNpsm
+ CzVs1BBYaOKDWrzeULoLEcl6bCRgtq38sKTtgWJGAxTCNXO6IqTjDfyoo2g3Ncxh6W/eN0WXJok
+ WAmVGBZL5H23pm/0zXw==
+X-Authority-Analysis: v=2.4 cv=cssOAF4i c=1 sm=1 tr=0 ts=6b20abe9 cx=c_pps
+ a=RP+M6JBNLl+fLTcSJhASfg==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=RBFpwuCq0pBYVnijJb0A:9 a=QEXdDO2ut3YA:10
+ a=iS9zxrgQBfv6-_F4QbHw:22
+X-Proofpoint-ORIG-GUID: MSpFIAzpB8Qwt5QApox73_65cgNdYkAb
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxMSBTYWx0ZWRfX3nkdXVzp4HBE
+ cHdxtUiXv01R3wZC1XjvaZcKYT30tds9N4kzZtmbftqExr8uuHTXZrQY5slOGrPShGcXUVKOulq
+ iqwZlC9VImrZ4HQ8FdBLnzCvQwpJJac=
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_06,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 spamscore=0 adultscore=0 clxscore=1015 malwarescore=0
+ priorityscore=1501 impostorscore=0 lowpriorityscore=0 bulkscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150011
 
->
-> > virtcons_freeze() tears down all virtqueues via remove_vqs(), which
-> > deletes the virtqueues and frees portdev->in_vqs and portdev->out_vqs,
-> > but leaves port->in_vq, port->out_vq, portdev->c_ivq, portdev->c_ovq,
-> > portdev->in_vqs, and portdev->out_vqs dangling.
-> >
-> > If resume/thaw fails -- either in virtcons_restore() when init_vqs()
-> > fails, or earlier before virtcons_restore() is called -- the device
-> > remains bound with pm_freezing still set and no virtqueues. Subsequent
-> > virtcons_freeze() or virtcons_remove() calls then dereference the freed
-> > virtqueues, double-free in_vqs/out_vqs, or call del_vqs() again. After
-> > tasks thaw, char-device file operations and HVC get_chars() can also reach
-> > the stale queue pointers.
-> >
-> > Reuse the existing pm_freezing state to skip repeated teardown in
-> > virtcons_freeze() and remove_vqs() in virtcons_remove(). Clear the
-> > cached queue pointers under their respective locks in remove_vqs() (and
-> > on init_vqs() failure), guard the low-level queue accessors
-> > (get_inbuf(), reclaim_consumed_buffers(), __send_control_msg()), use
-> > portdev->vdev instead of port->out_vq->vdev in port_fops_splice_write(),
-> > and drop the stale BUG_ON(!port->in_vq) in get_chars().
-> >
-> > Fixes: 2b8f41d84699 ("virtio: console: Add freeze and restore handlers to support S4")
-> > Signed-off-by: Jia Jia <physicalmtea@gmail.com>
->
-> This patch is still quite intrusive, but I couldn't find a simpler way to handle it.
->
-> I tried pm_freezing instead of the NULL checks, and it didn't make the patch simpler.
->
-> virtio_blk (0739c2c6a015) and vsock (2a24ba1694f1) had the same kind of bug. I just sent a fix for virtio_net as well:
-> https://lore.kernel.org/all/OS3PR01MB102512C2F298436B17F7BBEEDE7532@OS3PR01MB10251.jpnprd01.prod.outlook.com/
->
-> Each driver has to find these paths by hand. The core doesn't say what state a driver is in after a failed restore, or what remove() can assume.
->
 
-Yes, I don't have a better solution either when it comes to balancing
-fix coverage and simplicity, such as some of the cases mentioned here:
 
-https://lore.kernel.org/all/20261214203840.863456-1-stjepan.poljak@gmail.com/
+On 11/9/2026 7:43 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 1 potential
+> issue to consider:
+> - [Low] arm64: dts: qcom: nord: undocumented qcom,nord-l2-cache
+>    compatible string
+> --
+> 
 
-Stjepan Poljak also provided a reproducer that doesn't require fault
-injection. To be honest, it's been over half a year, and I don't quite
-remember the original analysis.
+The v6 adds a dedicated Devicetree binding for "qcom,nord-l2-cache" 
+before the Nord DTS patch. The binding documents the MMIO window and 
+address translation and references the generic Arm MPAM MSC binding for 
+the msc@0 child node.
 
-I also previously fixed virtio_rtc (548d2208455f), which is another
-manifestation of freeze/restore issues.
+The v6 DTS patch also moves reg and ranges immediately after compatible
+in all three L2 cache nodes.
 
-> Stefano suggested a core helper back then:
-> https://lore.kernel.org/all/auSZtMqcTz3r1nRk@sgarzare-redhat/
->
-> Maybe it's worth sorting this out in the core? It can be separate from this fix.
->
-> > ---
-> > Link to v1: https://lore.kernel.org/r/20260416233753.134082-1-physicalmtea@gmail.com
-> >
-> > Reproduction note:
-> > The issue was originally observed intermittently during hibernation, but I
-> > have not been able to reproduce it again through the normal runtime path. The
-> > current reproduction uses fault injection to force init_vqs() to fail. This
-> > should therefore be treated as directed validation of the failure path, not
-> > as a natural runtime reproduction.
-> >
-> > Changes in v2:
-> > - Rebase onto linux-next, where pm_freezing already guards put_chars()
-> >   and __send_to_port().
-> > - Reuse pm_freezing to short-circuit repeated virtcons_freeze() and skip
-> >   remove_vqs() in virtcons_remove(), avoiding scattered per-vq checks in
-> >   virtcons_freeze() and preventing duplicate del_vqs() calls.
-> > - Drop unnecessary/policy hunks (port_fops_open(), wait_port_writable(),
-> >   fill_readbuf(), control_work_handler()).
-> > - Clear and rebind queue pointers under their respective locks
-> >   (inbuf_lock, outvq_lock, c_ovq_lock) and read portdev->c_ovq inside
-> >   c_ovq_lock.
-> > - Use port->portdev->vdev in port_fops_splice_write() instead of
-> >   dereferencing port->out_vq->vdev.
-> > - Drop BUG_ON(!port->in_vq) in get_chars() so it returns 0 via
-> >   fill_readbuf() instead of hanging up the HVC tty with -EPIPE.
-> >
-> >  drivers/char/virtio_console.c | 50 +++++++++++++++++++++++++++++++++++--------
-> >  1 file changed, 41 insertions(+), 9 deletions(-)
-> >
-> > diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
-> > index 019bcae81af5..7b3974f7df26 100644
-> > --- a/drivers/char/virtio_console.c
-> > +++ b/drivers/char/virtio_console.c
-> > @@ -477,6 +477,8 @@ static struct port_buffer *get_inbuf(struct port *port)
-> >
-> >       if (port->inbuf)
-> >               return port->inbuf;
-> > +     if (!port->in_vq)
-> > +             return NULL;
-> >
-> >       buf = virtqueue_get_buf(port->in_vq, &len);
-> >       if (buf) {
-> > @@ -559,9 +561,12 @@ static ssize_t __send_control_msg(struct ports_device *portdev, u32 port_id,
-> >       if (!use_multiport(portdev))
-> >               return 0;
-> >
-> > -     vq = portdev->c_ovq;
-> > -
-> >       spin_lock(&portdev->c_ovq_lock);
-> > +     vq = portdev->c_ovq;
-> > +     if (!vq) {
-> > +             spin_unlock(&portdev->c_ovq_lock);
-> > +             return -ENODEV;
-> > +     }
-> >
-> >       portdev->cpkt.id = cpu_to_virtio32(portdev->vdev, port_id);
-> >       portdev->cpkt.event = cpu_to_virtio16(portdev->vdev, event);
-> > @@ -596,8 +601,8 @@ static void reclaim_consumed_buffers(struct port *port)
-> >       struct port_buffer *buf;
-> >       unsigned int len;
-> >
-> > -     if (!port->portdev) {
-> > -             /* Device has been unplugged.  vqs are already gone. */
-> > +     if (!port->portdev || !port->out_vq) {
-> > +             /* Device has been unplugged or vqs are already gone. */
-> >               return;
-> >       }
-> >       while ((buf = virtqueue_get_buf(port->out_vq, &len))) {
-> > @@ -935,6 +940,7 @@ static ssize_t port_fops_splice_write(struct pipe_inode_info *pipe,
-> >                                     size_t len, unsigned int flags)
-> >  {
-> >       struct port *port = filp->private_data;
-> > +     struct ports_device *portdev = READ_ONCE(port->portdev);
-> >       struct sg_list sgl;
-> >       ssize_t ret;
-> >       struct port_buffer *buf;
-> > @@ -952,7 +958,9 @@ static ssize_t port_fops_splice_write(struct pipe_inode_info *pipe,
-> >        * regular pages to dma pages. And alloc_buf and free_buf must
-> >        * support allocating and freeing such a list of dma-buffers.
-> >        */
-> > -     if (is_rproc_serial(port->out_vq->vdev))
-> > +     if (!portdev)
-> > +             return -ENODEV;
-> > +     if (is_rproc_serial(portdev->vdev))
-> >               return -EINVAL;
-> >
-> >       pipe_lock(pipe);
-> > @@ -1203,9 +1211,6 @@ static ssize_t get_chars(u32 vtermno, u8 *buf, size_t count)
-> >       if (!port)
-> >               return -EPIPE;
-> >
-> > -     /* If we don't have an input queue yet, we can't get input. */
-> > -     BUG_ON(!port->in_vq);
-> > -
-> >       return fill_readbuf(port, (__force u8 __user *)buf, count, false);
-> >  }
-> >
-> > @@ -1950,7 +1955,9 @@ static int init_vqs(struct ports_device *portdev)
-> >
-> >  free:
-> >       kfree(portdev->out_vqs);
-> > +     portdev->out_vqs = NULL;
-> >       kfree(portdev->in_vqs);
-> > +     portdev->in_vqs = NULL;
-> >       kfree(vqs_info);
-> >       kfree(vqs);
-> >
-> > @@ -1964,8 +1971,21 @@ static const struct file_operations portdev_fops = {
-> >  static void remove_vqs(struct ports_device *portdev)
-> >  {
-> >       struct virtqueue *vq;
-> > +     struct port *port;
-> >       bool multiport = use_multiport(portdev);
-> >
-> > +     spin_lock_irq(&portdev->ports_lock);
-> > +     list_for_each_entry(port, &portdev->ports, list) {
-> > +             spin_lock(&port->inbuf_lock);
-> > +             port->in_vq = NULL;
-> > +             spin_unlock(&port->inbuf_lock);
-> > +
-> > +             spin_lock(&port->outvq_lock);
-> > +             port->out_vq = NULL;
-> > +             spin_unlock(&port->outvq_lock);
-> > +     }
-> > +     spin_unlock_irq(&portdev->ports_lock);
-> > +
-> >       virtio_device_for_each_vq(portdev->vdev, vq) {
-> >               struct port_buffer *buf;
-> >               unsigned int len;
-> > @@ -1980,6 +2000,7 @@ static void remove_vqs(struct ports_device *portdev)
-> >                               ;
-> >                       while (virtqueue_detach_unused_buf(vq))
-> >                               ;
-> > +                     portdev->c_ovq = NULL;
-> >                       spin_unlock(&portdev->c_ovq_lock);
-> >               } else {
-> >                       flush_bufs(vq, true);
-> > @@ -1988,9 +2009,12 @@ static void remove_vqs(struct ports_device *portdev)
-> >               }
-> >               cond_resched();
-> >       }
-> > +     portdev->c_ivq = NULL;
-> >       portdev->vdev->config->del_vqs(portdev->vdev);
-> >       kfree(portdev->in_vqs);
-> > +     portdev->in_vqs = NULL;
-> >       kfree(portdev->out_vqs);
-> > +     portdev->out_vqs = NULL;
-> >  }
-> >
-> >  static void virtcons_remove(struct virtio_device *vdev)
-> > @@ -2032,7 +2056,8 @@ static void virtcons_remove(struct virtio_device *vdev)
-> >        * have to just stop using the port, as the vqs are going
-> >        * away.
-> >        */
-> > -     remove_vqs(portdev);
-> > +     if (!portdev->pm_freezing)
-> > +             remove_vqs(portdev);
-> >       kfree(portdev);
-> >  }
-> >
-> > @@ -2191,6 +2216,8 @@ static int virtcons_freeze(struct virtio_device *vdev)
-> >       unsigned long flags;
-> >
-> >       portdev = vdev->priv;
-> > +     if (portdev->pm_freezing)
-> > +             return 0;
-> >
-> >       /*
-> >        * Block TX paths (put_chars, __send_to_port) before resetting the
-> > @@ -2255,8 +2282,13 @@ static int virtcons_restore(struct virtio_device *vdev)
-> >       virtio_device_ready(portdev->vdev);
-> >
-> >       list_for_each_entry(port, &portdev->ports, list) {
-> > +             spin_lock_irq(&port->inbuf_lock);
-> >               port->in_vq = portdev->in_vqs[port->id];
-> > +             spin_unlock_irq(&port->inbuf_lock);
-> > +
-> > +             spin_lock_irq(&port->outvq_lock);
-> >               port->out_vq = portdev->out_vqs[port->id];
-> > +             spin_unlock_irq(&port->outvq_lock);
-> >
-> >               fill_queue(port->in_vq, &port->inbuf_lock);
-> >
-> > --
-> > 2.34.1
-> >
+Thanks,
+Yin
+
+
+> commit 945c2648afac411c203b55a624505e915359df08
+> Author: Yin Li <yin.li@oss.qualcomm.com>
+> 
+> arm64: dts: qcom: nord: Add MPAM MSC nodes for the L2 caches
+> 
+> This commit moves the L2 cache nodes out of the CPU nodes to the root node
+> and adds child MPAM MSC device nodes under each L2 cache.
+> 
+>> diff --git a/arch/arm64/boot/dts/qcom/nord.dtsi b/arch/arm64/boot/dts/qcom/nord.dtsi
+>> index fdbe290350ddd..285c6a3e5cb7d 100644
+>> --- a/arch/arm64/boot/dts/qcom/nord.dtsi
+>> +++ b/arch/arm64/boot/dts/qcom/nord.dtsi
+> 
+> [ ... ]
+> 
+>> @@ -907,6 +889,60 @@ dump_mem: mem-dump-region {
+>>   		};
+>>   	};
+>>   
+>> +	l2_0: cache@19870000 {
+>> +		compatible = "qcom,nord-l2-cache", "cache";
+>> +		cache-level = <2>;
+>> +		cache-unified;
+>> +		cache-size = <0xc00000>;
+>> +		reg = <0x0 0x19870000 0x0 0x2000>;
+>> +		ranges = <0x0 0x0 0x19870000 0x2000>;
+>> +
+>> +		#address-cells = <1>;
+>> +		#size-cells = <1>;
+>> +
+>> +		msc@0 {
+>> +			compatible = "arm,mpam-msc";
+>> +			reg = <0x0 0x2000>;
+>> +			arm,not-ready-us = <1>;
+>> +		};
+>> +	};
+>> +
+>> +	l2_10000: cache@1a870000 {
+>> +		compatible = "qcom,nord-l2-cache", "cache";
+>> +		cache-level = <2>;
+>> +		cache-unified;
+>> +		cache-size = <0xc00000>;
+>> +		reg = <0x0 0x1a870000 0x0 0x2000>;
+>> +		ranges = <0x0 0x0 0x1a870000 0x2000>;
+>> +
+>> +		#address-cells = <1>;
+>> +		#size-cells = <1>;
+>> +
+>> +		msc@0 {
+>> +			compatible = "arm,mpam-msc";
+>> +			reg = <0x0 0x2000>;
+>> +			arm,not-ready-us = <1>;
+>> +		};
+>> +	};
+>> +
+>> +	l2_20000: cache@1b870000 {
+>> +		compatible = "qcom,nord-l2-cache", "cache";
+>> +		cache-level = <2>;
+>> +		cache-unified;
+>> +		cache-size = <0xc00000>;
+>> +		reg = <0x0 0x1b870000 0x0 0x2000>;
+>> +		ranges = <0x0 0x0 0x1b870000 0x2000>;
+>> +
+>> +		#address-cells = <1>;
+>> +		#size-cells = <1>;
+>> +
+>> +		msc@0 {
+>> +			compatible = "arm,mpam-msc";
+>> +			reg = <0x0 0x2000>;
+>> +			arm,not-ready-us = <1>;
+>> +		};
+>> +	};
+> 
+> [Severity: Low]
+> Is a Devicetree binding schema missing for "qcom,nord-l2-cache"?
+> 
+> "qcom,nord-l2-cache" is not documented under
+> Documentation/devicetree/bindings/, and the generic schemas/cache.yaml in
+> dtschema only matches const "cache" with additionalProperties: false, which
+> rejects reg, ranges, #address-cells, #size-cells, and the child msc@0 node.
+> As a result, both checkpatch.pl and make dtbs_check fail validation on the
+> l2_0, l2_10000, and l2_20000 nodes.
+> 
+> Also, per Documentation/devicetree/bindings/dts-coding-style.rst, reg and
+> ranges should be placed immediately after compatible, before cache-level,
+> cache-unified, and cache-size.
+> 
+
+-- 
+Thx and BRs,
+Yin
+
