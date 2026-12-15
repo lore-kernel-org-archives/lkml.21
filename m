@@ -1,103 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797327989;
-	b=tEct0S8UntHb4ddgn2yLpWKaoYEFTaB19eUjqmZB3Ke+Xxig3hezlAEgS2mc/1DrWUAj
-	 nHOfNPCQ5e+k4G00mOuw5btMopP3TIcS+yKwFnm2K+PJd3Mu8zQsW37yviJkLRLrFXQQz
-	 Rt5FH4Pqm49OdUtWGWtbteqqAIYtjeeVglxAb8HJCtpB187udd8bpJmHB+V1kWglKlQ4r
-	 cQtCUxNCleFcHUwK5NFgwGaacpGdAa+uVPS8sE+RNCUmDO7MT8KAie8etdzMpsM6EfvXz
-	 dxPOEdTgYYYKYqzZ2F0SX1TOQCbonPrrMR13kFPyfRyfH7dmc3/mpA1U1fT6NhF3IOw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797327989;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=Mk8hq5C3KBbAcTCyRv2cS0t2d/fgDvRLdm2nubiIbAE=;
-	b=0YuQYXlkYeJSyhHjIR6Yvz7ctuniMT27IVEK8EInRcjSXkf4hQHsA0H0k2rHjQDhwwhS
-	 rfWHfl9m/8DTz57HAgu1SW8sn0WJEDdszB8mfaxnSFVhmYfHCcM+xSoXMo48r3W3obmkq
-	 iEFgTkNzonjxNOwFThBi+j4d/PdGlHTrJOISXa8EnQZYTQ1f5KSrciFdSQDImjCT7vPM0
-	 ebqxKiaa1ct/C0HB1DW3XKLiSwTSiJ8U/XII3MKPS5NZ/bTGyYEN7yCV1f6R0K+bKJkyL
-	 xbRp+3ztwF6JSZVIUKAV/adduhhy0T/6B+bn9lNS0bK0Vw4CMexS9h9rHdKchxAE8Iw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=phROsmS3;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797327990;
+	b=GtRa8YtvHGTMM0rj6tPQfyI84MHdQViRsR0ohsA4pKRCiv5VkTVmS2i5Y9/y8JukjHGq
+	 AjM9qJQVdAVc2ZnRrSor59Bj/N8yI6bs7MVKm4VICVP1MQzCJTeJq/PukmeZz+24Qc9Rq
+	 m7oVNwa710q2Ks3GfW7Q67JgEQY3W2K4esvxfQ4YNGYadGC9cCYvbMnauvQg1cTmoNR6R
+	 tHOZckwCbAGaggmsUQ33Kei2L0+62afI5sFLZv2DWTIn+AkdiPdxqzak2AGcwFLL6ee4N
+	 VF1zzDcbOpSOQ03O6dD3ubG9vZjpX1NSjBnBzw9cKpBg4izEzKFlR7LcE0TjIglQMmg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797327990;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=LjBh6yZg/vZvmd/lyEdwhfACGClOoXVxdue86KEECNE=;
+	b=lSr8PgarYdyAdl0T8xGe5h8A/m8ZaaTBYTb4RIiYNRXu2I5+Al/m2lh5EsAnO/WXtoeq
+	 ciPAKvqjIDphpB9K5uyeIBm5L6Enh//d0fNff7MVFDvU3ylcXOwKx8y7eo3BDa/q2OqyL
+	 wMh6JXqgN2BhSwW2cKFHNrFzMwq8zI2IPN61mHWw9ZKcIXSeH+LtG2nz9rx/3W5mtcBzz
+	 sC+5koqDpsp8Xh+2YvYHKEn2alxt6PTRnPJKZ0GNqwi/9SHLqnStHYs4mkD1rWaxw29Ow
+	 btj/HfKGPWDGbUgzgIVC3EPYKuC0ysIwexDNDpR1tRJ/TKykSJx4Fq+Ruf3Yfy33leA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=XVAQGjHb;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.41
+Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012041.outbound.protection.outlook.com [40.107.209.41])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB68F606A329
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:46:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB68F606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 07762606A32E;
+	Tue, 15 Dec 2026 09:46:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 07762606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=phROsmS3
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so340701f8f.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 01:46:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797327987; x=1797932787; darn=vger.kernel.org;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Mk8hq5C3KBbAcTCyRv2cS0t2d/fgDvRLdm2nubiIbAE=;
-        b=phROsmS3sjK2tnPtDioFlmr24KyqNb/FrWq686XeJNkx3TFkHbCfQkYXwTVNM/SXci
-         SSs5Wjdb5v2CS+wu6Ow6gSqbieG3qaAVA+iYFw0nh6ig+NAYkHZK1No1CKzCm0eYsTYu
-         jNSc0ODPWjOECZ6TW0jfnMLGfShQbntvCYXGfIaIRElon+OkLGfqnGLVMPvEIJ9GEuK9
-         Pcj8DIONzoVAJGRczdduqB4hxtzxVZdR9/0TvfPyctKWC8PSjBimaORRrkW9lzjBuagq
-         5hbwDkw0Cs+T5ZQzu0SBIfxNoM3ISuJXrn6iXfR1TSc3YAk9d+Yb+wffu/Dq8mtH0oyz
-         1/5w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797327987; x=1797932787;
-        h=in-reply-to:content-transfer-encoding:content-disposition
-         :content-type:mime-version:references:message-id:subject:cc:to:date
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Mk8hq5C3KBbAcTCyRv2cS0t2d/fgDvRLdm2nubiIbAE=;
-        b=jU29VsYrEEGb9Nl1WTe7OjbKXGm8fLvwBii8ma7tATg6pMdYdj1tAA1DEiPmyn1Mnr
-         W1EtMx2GAtMsrGXZddj40yywyOT+JULccef6G6N6J0jmaudGIIrRyN2eXM6TJ5hQV6f/
-         0hYuKxrZHqgnfe+DZy7pLzSQy1ZWuy6eE5lPHnLY3R+wSEEkxaIgnBU/vIFhxeTakrmM
-         c2vl+n3pauai3Lzmui8JgRYsyXYTt8NGUhjLinBmkLd4JIGWF/5xqylnN434wRvAWnvw
-         dX7gDyOez3t50Pz3WIaSyYOLUmInGproGt9iksvXn6fY4LRMODkFTGuqyO8S8seZRtBU
-         GuzA==
-X-Forwarded-Encrypted: i=1; AL+hErHYurS+OKoLXPSsj0pUIeZhs5lF94Fn6EZ/FGRRO3HMjsu9exR37f7ytv8Hg9M5yYuHvXXm4gnv/TcJ21c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG+gVzi8GeTqeqqtHdIRVwIaXprtvarTH38fv6mt75nyxj3bs8r
-	xTqTE+DYskoz8m8BEtiZRgwinSQndKz1x/4+UqmVuxThAxYVhByzf477
-X-Gm-Gg: AZFdTZfcc1qrqwtEOvJjn1r1sI+LdG0cgl6WwtR7YlF3V6qskOKlnAdXDjgq6PtZUvJ
-	Krw0Fuc9SYDWJr3PQBa+VkhIrXemy2V5lnJV97lcSF7B8ug5duDWI3qQO4fgII3Le1zaKoaO4PC
-	uTRuRtPI9G3pKQ+eJGbaV46DNp5B6Zm2sRd9WBET/3xjrc2M8K70Eqc5za4ZY764jkhqIL9KEVl
-	HVHNA8sckEu/CJXqQ0kUc2Z9CBk0hCS3ldfTIPAg2y7SypIXZ44IdfbQhVegVZ/t6dVarI/ejJQ
-	gEW/Cdlb8gUmBZ+fDUKlC4umOZk4ZaFryirt2eVd5exHr4bD+ebYF6Hiz6ZpCQ+yxl9S1p15l1Z
-	cHKFNDTZANyPjsyFgXNcIqvvxhvZOKvg7qVLVP7v2Vm27+jhHgRv/NSG2iL+7g/P9ZROIAfL+2C
-	iksDuXGbIOydNco+mqsqbD0PQBH9dUneScFZXkGmrjInK3Ed5rue3CT88qbzd+XKX99elGV+fKt
-	WIAMO7G7Fv/b8PmmApB3anDNSEyRnrhfXOh4vuzxmPydWSeHGUeH+ReofusDvzFQHFm4bpad9Yk
-	1c+xKUhSgP30xwrSZOR1ootHurfDjAe99tGXVu9AOTIKDlkQdf6HIWDA9Cdvtp9A7Vd+kEIHi6Z
-	TcOWWQjP+uOpx5ckGs4sFgDTIaM24obCN9k8L5bzzt5gF1saXLt4=
-X-Received: by 2002:a05:6000:420d:b0:4e2:9ee6:1124 with SMTP id ffacd0b85a97d-4e5572ea5a3mr17570505f8f.2.1797327986656;
-        Tue, 15 Dec 2026 01:46:26 -0800 (PST)
-Received: from RDEALENC-L01.ad.analog.com (24.206.116.103.netskope-rdns.com. [24.206.116.103])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b51sm2462176f8f.15.2026.12.15.01.46.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 01:46:26 -0800 (PST)
-From: Rodrigo Alencar <455.rodrigo.alencar@gmail.com>
-X-Google-Original-From: Rodrigo Alencar <rodrigo.alencar@analog.com>
-Date: Tue, 15 Dec 2026 09:46:20 +0000
-To: Nuno =?utf-8?B?U8Oh?= <nuno.sa@analog.com>
-Cc: George Mois <george.mois@analog.com>, linux-iio@vger.kernel.org, 
-	linux@analog.com, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-doc@vger.kernel.org, Michael Hennerich <Michael.Hennerich@analog.com>, 
-	Jonathan Cameron <jic23@kernel.org>, David Lechner <dlechner@baylibre.com>, 
-	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
-	Randy Dunlap <rdunlap@infradead.org>
-Subject: Re: [PATCH 02/11] iio: frequency: admv1355: add driver
-Message-ID: <rzpqwv2p2iazrhi5eawpa4blljrus4tqemdew32mz3y2zjpa5o@kmejqjqsufr4>
-References: <20261207-admv1355-driver-v1-0-4d025b50725c@analog.com>
- <20261207-admv1355-driver-v1-2-4d025b50725c@analog.com>
- <20261214183126.d5b222dc3a747a44@analog.com>
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=XVAQGjHb
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ltyA1FZSmhVD1e9xNUkjXBiQZ0Y7Ll1xA+ZICEb7MpzWDA3IAQ322f8mCDrwvtRoT3Qa3hsSnCuyibcLl0ghPpSXnHAeNRJULSxs2uNn2jBDjljYLKZqNrd62kesK3AzMjr2Av+MrMzcylVM/eDw/ohv5NkmLLmUQREEDSDpGtMmwKv0XQjNQ1u2/ZkQ4yGskQukl2JPwLJUxIusF4AJH8kUDA8MAqci9wioBGpQHpCrizTUYV7XpNgLF2o70XECquOCnoHIT5S2XargZ6h+I5Dg0dlMIk8XhB4IRybE+6PcnQxjq9rGCT5z0EuDnKlfH66xaHMvhsiYrzIF0vYipw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LjBh6yZg/vZvmd/lyEdwhfACGClOoXVxdue86KEECNE=;
+ b=D3ZF6Wtq1xiclAxnEJP17r0720ouu1ElKtQy+8SW3LBFbvyVxOX8HSNVwqITDKZmNNb9VAP1AlVCjkWGUQn+b7u/HErG4IPnQo1Agza++Dp7B5e3DmmoBEfCUh58/ZwjFlGlew9eq2+mgnMGB8xQUQm92PqDjdjnLP8ZShR/K8B8NJyzPtpGjOfA9cFvygVPuj8k2+9qlUO4vgblniTlhnMrPup954FlQa77FAc7FTRDxHifv6hByWomwKImYn28ILhtuPRuf5GBfWxOWuSwMlKeDuVxaiWANWw3P9oPlSSnAHMEC5utT2P5BVQc7ZnP/L+njyxDMrUexQTxQYa9vw==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=LjBh6yZg/vZvmd/lyEdwhfACGClOoXVxdue86KEECNE=;
+ b=XVAQGjHbAQwu2XJ96A4z1WmGuTsPfXkpBOscq4WzQ5J9u8uWNmt1FqmYTRwEwdLSFKJaEafCcACuliJqgHQYsClW2LgLb5paDbWBVXEk/h6NtNxDIGr96IY9RUz5/ZfMxYICpjtHIjy50AYrOLCN2BvjYRY1Y//p5P5fLQWdLSc=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
+ by BL3PR12MB9049.namprd12.prod.outlook.com (2603:10b6:208:3b8::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Tue, 15 Dec
+ 2026 09:46:27 +0000
+Received: from PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
+ ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Tue, 15 Dec 2026
+ 09:46:26 +0000
+Message-ID: <c34914fe-3fdc-47d5-bc0a-10592da4d6c0@amd.com>
+Date: Tue, 15 Dec 2026 10:46:21 +0100
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 7/7] drm/prime: drm_gem_prime_fd_to_handle() cleanup
+To: Rob Clark <robin.clark@oss.qualcomm.com>, dri-devel@lists.freedesktop.org
+Cc: freedreno@lists.freedesktop.org, linux-arm-msm@vger.kernel.org,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+ Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
+ open list <linux-kernel@vger.kernel.org>,
+ "open list:DMA BUFFER SHARING FRAMEWORK:Keyword:bdma_(?:buf|fence|resv)b"
+ <linux-media@vger.kernel.org>,
+ "moderated list:DMA BUFFER SHARING FRAMEWORK:Keyword:bdma_(?:buf|fence|resv)b"
+ <linaro-mm-sig@lists.linaro.org>
+References: <20261214201546.1569466-1-robin.clark@oss.qualcomm.com>
+ <20261214201546.1569466-8-robin.clark@oss.qualcomm.com>
+Content-Language: en-US
+From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+In-Reply-To: <20261214201546.1569466-8-robin.clark@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR2P281CA0060.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:93::16) To PH7PR12MB5685.namprd12.prod.outlook.com
+ (2603:10b6:510:13c::22)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,316 +105,212 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261214183126.d5b222dc3a747a44@analog.com>
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|BL3PR12MB9049:EE_
+X-MS-Office365-Filtering-Correlation-Id: 66aa1bcc-5221-4d9d-1517-08df5a904925
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|56012099006|4143699003|11063799006|261009221227099003|261009223027099003|18002099003|22082099003|261102123227099003|261028144727099003|261026140227099003|261102130727099003|261026121527099003|261021123027099003|261021121427099003|261022105027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	xVPdmJvPKf41ZDaXSc40YqFL1re+ur2FYqkbbLCjiOIndswuWrxVSyVDdOF5/0U8MfbIh9WROQsEvqyQtnzBrrfVLKlVDkkNN5/E+85RY8l2xE6vxeegY27+C0p/dw2LA0FJ0YIBdDGE+5Z+h5hkP7Cbjs0+ZQm88G7Gk3alhAz19HJU3t2MNsxDJ0Qbe7oAZmE4Vy4SOJWAFSRNrIY6zg6NnJVxDYuZY3GuY46BOFGvw4hLsq0vAy5lGCnXezOMiPoxKVlOoEtumX20NQdkSweHnXZq9i6185XJJOMFwXF/XwGKtDFq6LgjsDAkOsbmlua4m/pbOgkxWKOmDZ26R4SNZJlKqz51OsnShtoOeUd9G4OpclIyOxjI4N9vM3bFtIlzTjaOPqYgFYESKsSwFxxSNf7i9Y80VneoZabcacTxCLxMGOhJ1VUAkh5PJnpjYOtMpFC3uf6kdCowwJ7bsToy6fOMooBouXqgvWGgpKpFhS2N3b9ZWNIUFlPZoKF8CfiNhNhKF/5LFQHJSKHVu7b/p2lh6/nL5KydwWvJ9d+SY/LSHoe1aFCh2iMklBRcn2e3cWC7DSAnTDb8TkIekXedRmacZ2sEpXRvUMA9qz8Y388GPmQmbG6Uier5q5327ucgdjHsyXwm0DH52JV3kf/eDMjwjRbPszPSUFvA7WI=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(56012099006)(4143699003)(11063799006)(261009221227099003)(261009223027099003)(18002099003)(22082099003)(261102123227099003)(261028144727099003)(261026140227099003)(261102130727099003)(261026121527099003)(261021123027099003)(261021121427099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?SCtYWVhyczdiK1lNb3R4V1lpOStUK2hxSlg5SGcydWtUNzBpM2gxTVRlNCsw?=
+ =?utf-8?B?Nm5OR1c4L1BSY0VsQlJqMDJYWXg0YjFLWXZyT2E5MXJwaXgrMnFJZys3dGJB?=
+ =?utf-8?B?Ty85WHZTL0JrVHNaSURlcUtHS1ZONHVDaXQxK05XbW50a1prQi9vcmtKbzRI?=
+ =?utf-8?B?N2NiRml5UVFYRTZIaDloak9VaEtvaUxwbENtbFY5enQ5L0lKcnpOM0kwL0xO?=
+ =?utf-8?B?NlRuNXM1SGpGWE1Pb3llZzhsYTJSL0wxNmxMRmtmOE82UFJtUVJMZ0dDbm1X?=
+ =?utf-8?B?bjBPeSsyTDZDcXBnTytoTGdENFJZdEpRMWZvWVlkdFlHU1YyRzJJNWZaaURS?=
+ =?utf-8?B?SlQvTnZ4ZFdrcFlFRzZYNHB3SndjU2IxdmJCU01yNEZ2SjZFcEVHT0p2NmNp?=
+ =?utf-8?B?Q0tZYmdObVk0NG51a2RHZTNPanBpb0NwZ3RvZExRQ1JJemVlYjIzZzdKeXB1?=
+ =?utf-8?B?eUt6SEovMSt1YmpqTXF5a05UU0RVTFh5dGVrZWlSazY4QVJaR094cXFTQ1B4?=
+ =?utf-8?B?RE5wSmYyU3lZMERJMUhqSUhTUTVLL1lEcXZhUEE0OHU3clI4eXlxS1FQRDQ1?=
+ =?utf-8?B?QkdmZC93bUd3QWZaam5uczZDNkd1aWlWQ2NlekZUVXYwb2dUSlhyWXdaYm92?=
+ =?utf-8?B?cnprc21CajhpZEVES3dFY3Iwa21jK3poUlV5VGVyTzdvTmpwZUZ3Z096ZGl3?=
+ =?utf-8?B?WmV2ZXVLTERoeTQ1MmxubS94UkJ6MnhLZEVxTkJ0RTR3VFB6OHFPVVhBSldG?=
+ =?utf-8?B?dG1JZ1krVWd4disrTnVjUkVsL2lKSFVmSzUxK292TWRWVzl1TkRWZStJbXds?=
+ =?utf-8?B?RE4zWE1pclhqUFQ0RExXOUdsRDgzS2VNM0c3U3pMR3JnM1h6TVZ0SFNCN3dp?=
+ =?utf-8?B?WXlSdE5sRUhvVThidklQYWpVeEZZZWlqNERBbGtPNzBoOWJiSWt2UG5hYkZI?=
+ =?utf-8?B?dXA3ZkxWTWhidWI5dWtycG1Eb2s2cnpzTVdscC9GWlgwdktHc1F1VE05eHFi?=
+ =?utf-8?B?OUk2VWNONVYwNzBZM1FON3FxeW1KdloyM2dCcTFOUUgrSVR2TkR3RENUaUY4?=
+ =?utf-8?B?Ni8xY0ZwN0tGejdiT3JzcGFGanQ0UVlFY2ZKSlY0OUhrdVh6WGsrazdJSVBM?=
+ =?utf-8?B?U1A3U3IyZkJLUDhIWWJ0ZnJsWUlYMU1abGtZN2RsekFKQ2I5b1JRdU1YbzFi?=
+ =?utf-8?B?SS9pSjVlRGdYZ2l1dXdTbGFBM0VSWGxaR1djcm16blpObVRnVmlLdUx5eE1k?=
+ =?utf-8?B?L0tCNFlDY2RMM25BRGo2RGYyTXpDQU5nTldJN2xyS1grV2t4MWRnUnhaY05h?=
+ =?utf-8?B?bjcvblNLUGs3Q21ocFI1T0FISkQ1SVVwcldmNGV3QWJZRFlYWGlZREtkM2tl?=
+ =?utf-8?B?N2x0SVdDN1hycHRJKzA0UlZmOU9PTnFodUFzUTMvbFdtS1daUHhSSC9vN3Ex?=
+ =?utf-8?B?WnRmZlNsbUFqMEYxaU5LaW9mamVLR0g4Mm5JZG8yNjlNN2xSbDFudWtWbU5m?=
+ =?utf-8?B?NDJrUllDOFlaakxTRWpReSt1MDhRRVlGSnAxdzNzSWRudTV6KzVOczAxRTda?=
+ =?utf-8?B?eXE4OGIrWTlqOSt0T1Jsc2t1OU1Jckw0d1NESFZCNWVCeUU2L1BqSVZmNklB?=
+ =?utf-8?B?TGZpKzhHQ2xrUW51QTNHTk9IUUo5UE9sUVd1aTU0bE5Vek1RbjRFLzdvMEVM?=
+ =?utf-8?B?dzY1cVBWSGhBM05HZnBTMnFvenFOTkpvTFRzN21DSUlZc2Jmd0IycGtXU2g2?=
+ =?utf-8?B?R2oyNlB4WFZIUzBtZVl1SldidTM3TWswdVN1bVZMam1CckpkdytOTFlFSmgw?=
+ =?utf-8?B?OHU0Uk8wSEhOaDBPSzdRdi9FUFVnQ1RObFNEYUpXb1VKSDJwdkJDTCsrZFlN?=
+ =?utf-8?B?bXpYcUtmVVN6aC8zRUpjNHhBdnV4ekdZWHhqcHBoZWk5SmJpM2tyVG1kQnlR?=
+ =?utf-8?B?S3MzL3dCVXVaRUU0VVA0c2kxRGRUa2Vsbmo2NTZzeTVPdjV5aUlRZzA0MDBm?=
+ =?utf-8?B?a1JGaktIZ0ZEOGNqUmc5NVRYa0VnaXhrdFJENWZTSEJvMllwUkJaK1k4ajRB?=
+ =?utf-8?B?RENUMnJaU21DbHBPR1dMWnZmZUdZbVI1MEpwNnlraEl4UnptUHRxdENwS3hN?=
+ =?utf-8?B?S0FqejJVcWJGRHNteStPTXZib1RoTmJYeVJ4N0huZUJYZHdldThBcHVzZjZk?=
+ =?utf-8?B?TU9odmlVY3ZQVXZpTlQ2SWZaNFk2UVk4bG52NmlwQ3l3L3NPSyt4a3hRSzdO?=
+ =?utf-8?B?cXJMaDhJa2RKSXk0UTFYaURRNE1FZU05Wnl0bFlrOVRIQWFvVzZxZXB6bWlY?=
+ =?utf-8?Q?N3PSlpIIIibX7xQxmJ?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 66aa1bcc-5221-4d9d-1517-08df5a904925
+X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 09:46:26.2601
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 1sGhBw7S19GOwYcP3L/T2Axz3OMJ4KyYA54bhiRr3pe6mGj9Xoeef8l+EKrq2wbL
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BL3PR12MB9049
 
-On 14/12/26 18:31, Nuno Sá wrote:
-> On Mon, 07 Dec 2026 20:07:14 -0600, Rodrigo Alencar via B4 Relay wrote:
-> > From: Rodrigo Alencar <rodrigo.alencar@analog.com>
-> >
-> > Add support for the Analog Devices ADMV1355, a 17.7 GHz to 55 GHz
-> > wideband microwave upconverter.
 
-...
 
-> > +static const struct iio_enum admv1355_if_band_enum = {
-> > +	.items = admv1355_bands,
-> > +	.num_items = ARRAY_SIZE(admv1355_bands),
-> > +	.get = admv1355_get_if_band,
-> > +	.set = admv1355_set_if_band,
-> > +};
+On 12/14/26 21:15, Rob Clark wrote:
+> Re-work drm_gem_prime_fd_to_handle() to utilize cleanup helpers.  Part
+> of the function is split out into a helper called under scoped_guard of
+> the prime.lock to keep things tidy.
 > 
-> I think Jonathan already mentioned this. IIUC, input mode is DT. So
-> maybe lets not expose an interface if we can't handle it.
-
-Yes, IF channels are not exposed, setting num_channels in probe makes
-sure of that.
-
-...
-
-> > +static const struct iio_chan_spec_ext_info admv1355_rf_ext_info[] = {
-> > +	IIO_ENUM("band", IIO_SEPARATE, &admv1355_rf_band_enum),
-> > +	IIO_ENUM_AVAILABLE("band", IIO_SEPARATE, &admv1355_rf_band_enum),
-> > +	{ }
-> > +};
-> > +
-> > +static const struct iio_chan_spec_ext_info admv1355_if_complex_ext_info[] = {
-> > +	IIO_ENUM("band", IIO_SEPARATE, &admv1355_if_band_enum),
-> > +	IIO_ENUM_AVAILABLE("band", IIO_SEPARATE, &admv1355_if_band_enum),
-> > +	{ }
-> > +};
-> > +
-> > +static const struct iio_chan_spec_ext_info admv1355_lo_ext_info[] = {
-> > +	IIO_ENUM("sideband", IIO_SEPARATE, &admv1355_sideband_enum),
-> > +	IIO_ENUM_AVAILABLE("sideband", IIO_SEPARATE, &admv1355_sideband_enum),
-> > +	{ }
-> > +};
-> > +
-> > +static const struct iio_chan_spec_ext_info admv1355_lo_iq_ext_info[] = {
-> > +	{
-> > +		.name = "calibphase",
+> Signed-off-by: Rob Clark <robin.clark@oss.qualcomm.com>
+> ---
+>  drivers/gpu/drm/drm_prime.c | 95 +++++++++++++++++--------------------
+>  1 file changed, 44 insertions(+), 51 deletions(-)
 > 
-> We already have calibbias and caliboffset so maybe this can be supported
-> though the "usual" mechanics? I can see Jonathan wanting at least a
-> second user of it though...
+> diff --git a/drivers/gpu/drm/drm_prime.c b/drivers/gpu/drm/drm_prime.c
+> index aee587c78ce2..2ef041129337 100644
+> --- a/drivers/gpu/drm/drm_prime.c
+> +++ b/drivers/gpu/drm/drm_prime.c
+> @@ -275,6 +275,34 @@ void drm_gem_dmabuf_release(struct dma_buf *dma_buf)
+>  }
+>  EXPORT_SYMBOL(drm_gem_dmabuf_release);
+>  
+> +static int dmabuf_to_handle_locked(struct drm_device *dev, struct drm_file *file_priv,
 
-admv1013 also has a calibphase attr, but in a differential channel.
-Then, maybe I could have it documented under:
+Please no dmabuf_ name prefix even if it is just a static function.
 
-	Documentation/ABI/testing/sysfs-bus-iio-frequency
- 
-> > +		.shared = IIO_SEPARATE,
-> > +		.read = admv1355_read_calibphase,
-> > +		.write = admv1355_write_calibphase,
-> > +	},
-> > +	{ }
-> > +};
-> > +
-> > +#define ADMV1355_LO_IQ_CHAN(_idx, _mod) {				\
-> > +	.type = IIO_ALTVOLTAGE,						\
-> > +	.indexed = 1,							\
-> > +	.modified = 1,							\
-> > +	.channel = 0,							\
-> > +	.channel2 = _mod,						\
-> > +	.address = _idx,						\
-> > +	.info_mask_separate = BIT(IIO_CHAN_INFO_CALIBBIAS),		\
-> > +	.info_mask_separate_available = BIT(IIO_CHAN_INFO_CALIBBIAS),	\
-> > +	.ext_info = admv1355_lo_iq_ext_info,				\
-> > +	.parent = &admv1355_channels[ADMV1355_CHAN_LO],			\
-> > +}
-> 
-> So with this parent relationship we have:
-> 
-> in_altvoltage0 and in_altvoltage0_i|q? If so what does the .parent adds
-> when compared to just defining the channels to be on the same index
-> (being one modified and the others not). Genuine question as I still
-> need to get myself up to speed on the parent work you did and what I
-> mention (yes, it's an hack) is what I have been doing to express the
-> same ABI.
+I'm also wondering why this gets its own function?
 
-Well, a channel that has a parent can be considered a non-physical sub-channel,
-so they influence its parent channel in different ways (e.g. composition,
-mode or profile related). in_altvoltage0_i|q are separate channels on their
-own, but not exposed externally in the part. Indeed, the modifier with the same index
-helps to create a relation between them. Adding a parent makes that explicit.
-The existance of parent attr may assist userspace tools to create a
-hierarchical/tree representation of the composed channels. The real result is
-ABI reuse, where a sub-channel attribute would influence the parent channel
-behavior.
+Regards,
+Christian.
 
-> 
-> > +
-> > +#define ADMV1355_IF_IQ_CHAN(_idx, _mod) {				\
-> > +	.type = IIO_ALTVOLTAGE,						\
-> > +	.indexed = 1,							\
-> > +	.modified = 1,							\
-> > +	.channel = 1,							\
-> > +	.channel2 = _mod,						\
-> > +	.address = _idx,						\
-> > +	.info_mask_separate = BIT(IIO_CHAN_INFO_HARDWAREGAIN),		\
-> > +	.info_mask_separate_available = BIT(IIO_CHAN_INFO_HARDWAREGAIN),\
-> > +	.parent = &admv1355_channels[ADMV1355_CHAN_IF_COMPLEX],		\
-> > +}
-> > +
-> > +static const struct iio_chan_spec admv1355_channels[] = {
-> > +	[ADMV1355_CHAN_RF] = {
-> > +		.type = IIO_ALTVOLTAGE,
-> > +		.indexed = 1,
-> > +		.output = 1,
-> > +		.channel = 0,
-> > +		.address = ADMV1355_CHAN_RF,
-> > +		.info_mask_separate = BIT(IIO_CHAN_INFO_HARDWAREGAIN),
-> > +		.info_mask_separate_available = BIT(IIO_CHAN_INFO_HARDWAREGAIN),
-> > +		.ext_info = admv1355_rf_ext_info,
-> > +	},
-> > +	[ADMV1355_CHAN_LO] = {
-> > +		.type = IIO_ALTVOLTAGE,
-> > +		.indexed = 1,
-> > +		.channel = 0,
-> > +		.address = ADMV1355_CHAN_LO,
-> > +		.info_mask_separate = BIT(IIO_CHAN_INFO_FREQUENCY),
-> > +		.ext_info = admv1355_lo_ext_info,
-> > +	},
-> > +	[ADMV1355_CHAN_LO_I] = ADMV1355_LO_IQ_CHAN(ADMV1355_CHAN_LO_I, IIO_MOD_I),
-> > +	[ADMV1355_CHAN_LO_Q] = ADMV1355_LO_IQ_CHAN(ADMV1355_CHAN_LO_Q, IIO_MOD_Q),
-> > +	[ADMV1355_CHAN_IF_COMPLEX] = {
-> > +		.type = IIO_ALTVOLTAGE,
-> > +		.indexed = 1,
-> > +		.channel = 1,
-> > +		.address = ADMV1355_CHAN_IF_COMPLEX,
-> > +		.ext_info = admv1355_if_complex_ext_info,
-> > +	},
-> > +	[ADMV1355_CHAN_IF_I] = ADMV1355_IF_IQ_CHAN(ADMV1355_CHAN_IF_I, IIO_MOD_I),
-> > +	[ADMV1355_CHAN_IF_Q] = ADMV1355_IF_IQ_CHAN(ADMV1355_CHAN_IF_Q, IIO_MOD_Q),
-> > +};
+> +				   struct dma_buf *dma_buf, uint32_t *handle)
+> +{
+> +	struct drm_gem_object *obj __free(drm_gem_put) = NULL;
+> +
+> +	WARN_ON(!mutex_is_locked(&file_priv->prime.lock));
+> +
+> +	mutex_lock(&dev->object_name_lock);
+> +	if (dev->driver->gem_prime_import)
+> +		obj = dev->driver->gem_prime_import(dev, dma_buf);
+> +	else
+> +		obj = drm_gem_prime_import(dev, dma_buf);
+> +	if (IS_ERR(obj)) {
+> +		mutex_unlock(&dev->object_name_lock);
+> +		return PTR_ERR(obj);
+> +	}
+> +
+> +	if (obj->dma_buf) {
+> +		WARN_ON(obj->dma_buf != dma_buf);
+> +	} else {
+> +		obj->dma_buf = dma_buf;
+> +		get_dma_buf(dma_buf);
+> +	}
+> +
+> +	/* _handle_create_tail unconditionally unlocks dev->object_name_lock. */
+> +	return drm_gem_handle_create_tail(file_priv, obj, handle);
+> +}
+> +
+>  /**
+>   * drm_gem_prime_fd_to_handle - PRIME import function for GEM drivers
+>   * @dev: drm_device to import into
+> @@ -293,68 +321,33 @@ int drm_gem_prime_fd_to_handle(struct drm_device *dev,
+>  			       struct drm_file *file_priv, int prime_fd,
+>  			       uint32_t *handle)
+>  {
+> -	struct dma_buf *dma_buf;
+> -	struct drm_gem_object *obj;
+>  	int ret;
+>  
+> -	dma_buf = dma_buf_get(prime_fd);
+> +	struct dma_buf *dma_buf __free(dma_buf) = dma_buf_get(prime_fd);
+>  	if (IS_ERR(dma_buf))
+>  		return PTR_ERR(dma_buf);
+>  
+> -	mutex_lock(&file_priv->prime.lock);
+> +	scoped_guard(mutex, &file_priv->prime.lock) {
+> +		ret = drm_prime_lookup_buf_handle(&file_priv->prime,
+> +						  dma_buf, handle);
+> +		if (ret == 0)
+> +			return ret;
+>  
+> -	ret = drm_prime_lookup_buf_handle(&file_priv->prime,
+> -			dma_buf, handle);
+> -	if (ret == 0)
+> -		goto out_put;
+> +		/* never seen this one, need to import */
+> +		ret = dmabuf_to_handle_locked(dev, file_priv, dma_buf, handle);
+> +		if (ret)
+> +			return ret;
+>  
+> -	/* never seen this one, need to import */
+> -	mutex_lock(&dev->object_name_lock);
+> -	if (dev->driver->gem_prime_import)
+> -		obj = dev->driver->gem_prime_import(dev, dma_buf);
+> -	else
+> -		obj = drm_gem_prime_import(dev, dma_buf);
+> -	if (IS_ERR(obj)) {
+> -		ret = PTR_ERR(obj);
+> -		goto out_unlock;
+> +		ret = drm_prime_add_buf_handle(&file_priv->prime, dma_buf, *handle);
+>  	}
+>  
+> -	if (obj->dma_buf) {
+> -		WARN_ON(obj->dma_buf != dma_buf);
+> -	} else {
+> -		obj->dma_buf = dma_buf;
+> -		get_dma_buf(dma_buf);
+> +	if (ret) {
+> +		/* hmm, if driver attached, we are relying on the free-object path
+> +		 * to detach.. which seems ok..
+> +		 */
+> +		drm_gem_handle_delete(file_priv, *handle);
+>  	}
+>  
+> -	/* _handle_create_tail unconditionally unlocks dev->object_name_lock. */
+> -	ret = drm_gem_handle_create_tail(file_priv, obj, handle);
+> -	drm_gem_object_put(obj);
+> -	if (ret)
+> -		goto out_put;
+> -
+> -	ret = drm_prime_add_buf_handle(&file_priv->prime,
+> -			dma_buf, *handle);
+> -	mutex_unlock(&file_priv->prime.lock);
+> -	if (ret)
+> -		goto fail;
+> -
+> -	dma_buf_put(dma_buf);
+> -
+> -	return 0;
+> -
+> -fail:
+> -	/* hmm, if driver attached, we are relying on the free-object path
+> -	 * to detach.. which seems ok..
+> -	 */
+> -	drm_gem_handle_delete(file_priv, *handle);
+> -	dma_buf_put(dma_buf);
+> -	return ret;
+> -
+> -out_unlock:
+> -	mutex_unlock(&dev->object_name_lock);
+> -out_put:
+> -	mutex_unlock(&file_priv->prime.lock);
+> -	dma_buf_put(dma_buf);
+>  	return ret;
+>  }
+>  EXPORT_SYMBOL(drm_gem_prime_fd_to_handle);
 
-...
-
-> > +
-> > +static int admv1355_write_lo_rate(struct admv1355_state *st, s64 rate)
-> > +{
-> > +	int ret;
-> > +
-> > +	if (rate < 0 || !admv1355_lo_rate_valid(rate))
-> > +		return -EINVAL;
-> > +
-> > +	guard(mutex)(&st->lock);
-> > +
-> > +	/* With an LO input clock, the frequency follows its rate */
-> > +	if (st->lo_clk)
-> > +		return -EBUSY;
-> 
-> Is this also something we know during probe no? So maybe we can just
-> tweak the mask and don't expose it at all.
-
-the read operation is still exposed, so the attr would not go away.
-
-> > +
-> > +	ret = admv1355_set_lo_filters(st, rate);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	st->lo_rate = rate;
-> > +
-> > +	return 0;
-> > +}
-> 
-> ...
-> 
-> > +
-> > +static int admv1355_probe(struct spi_device *spi)
-> > +{
-> > +	struct device *dev = &spi->dev;
-> > +	struct admv1355_state *st;
-> > +	struct iio_dev *indio_dev;
-> > +	unsigned long rate;
-> > +	struct clk *clk;
-> > +	int ret;
-> > +
-> > +	indio_dev = devm_iio_device_alloc(dev, sizeof(*st));
-> > +	if (!indio_dev)
-> > +		return -ENOMEM;
-> > +
-> > +	st = iio_priv(indio_dev);
-> > +	st->spi = spi;
-> > +	st->half_duplex = spi->mode & SPI_3WIRE ||
-> > +			  spi->controller->flags & SPI_CONTROLLER_HALF_DUPLEX;
-> > +
-> > +	ret = admv1355_get_chip_addr(st);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	ret = admv1355_get_input_mode(st);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	ret = devm_mutex_init(dev, &st->lock);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	st->regmap = devm_regmap_init(dev, NULL, st, &admv1355_regmap_config);
-> > +	if (IS_ERR(st->regmap))
-> > +		return dev_err_probe(dev, PTR_ERR(st->regmap),
-> > +				     "failed to init regmap\n");
-> > +
-> > +	/* All logic inputs must stay low until the supplies are stable */
-> > +	st->reset_gpio = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
-> > +	if (IS_ERR(st->reset_gpio))
-> > +		return dev_err_probe(dev, PTR_ERR(st->reset_gpio),
-> > +				     "failed to get reset GPIO\n");
-> > +
-> 
-> If nothing changed, reset has been the preferred way for the above.
-> 
-> > +	st->enable_gpio = devm_gpiod_get_optional(dev, "enable", GPIOD_OUT_LOW);
-> > +	if (IS_ERR(st->enable_gpio))
-> > +		return dev_err_probe(dev, PTR_ERR(st->enable_gpio),
-> > +				     "failed to get enable GPIO\n");
-> > +
-> > +	ret = devm_regulator_bulk_get_enable(dev,
-> > +					     ARRAY_SIZE(admv1355_supply_names),
-> > +					     admv1355_supply_names);
-> > +	if (ret)
-> > +		return dev_err_probe(dev, ret, "failed to enable regulators\n");
-> > +
-> > +	ret = devm_add_action_or_reset(dev, admv1355_power_off, st);
-> > +	if (ret)
-> > +		return ret;
-> > +
-> > +	clk = devm_clk_get_optional_enabled(dev, "lo-input");
-> > +	if (IS_ERR(clk))
-> > +		return dev_err_probe(dev, PTR_ERR(clk),
-> > +				     "failed to get LO input clock\n");
-> > +
-> > +	if (clk) {
-> > +		/* The LO input rates do not fit in an unsigned long */
-> > +		if (!IS_ENABLED(CONFIG_64BIT))
-> > +			return dev_err_probe(dev, -EOPNOTSUPP,
-> > +					     "LO input clock not supported on 32-bit platforms\n");
-> 
-> The above is really annoying. Not sure if the clock folks have any
-> intention of having it fixed (We already proposed options in the past
-> with no feedback). Anyways, we could just make it config dependency. I
-> understand 64bit is only needed if the above clock is used but the above
-> is also not neat.
-> 
-> Bah, up to you.
-> 
-> - Nuno Sá
-
-I agree. Not much to say here. The result from the above is that 32-bit systems
-can still include this driver, which is desirable for my testings.
-
-> > +
-> > +		rate = clk_get_rate(clk);
-> > +		if (!admv1355_lo_rate_valid(rate))
-> > +			return dev_err_probe(dev, -EINVAL,
-> > +					     "LO input rate %lu Hz out of range\n",
-> > +					     rate);
-> > +
-> > +		st->lo_rate = rate;
-> > +		st->lo_clk = true;
-> > +	}
-> > +
-> > +	/* Release reset, then wait for the digital logic to settle (t3) */
-> > +	gpiod_set_value_cansleep(st->reset_gpio, 0);
-> > +	fsleep(1);
-> > +
-> > +	ret = admv1355_setup(st);
-> > +	if (ret)
-> > +		return dev_err_probe(dev, ret, "failed to set up device\n");
-> > +
-> > +	/* The RF circuits are enabled only after the initialization (t16) */
-> > +	gpiod_set_value_cansleep(st->enable_gpio, 1);
-> > +
-> > +	if (clk) {
-> > +		st->nb.notifier_call = admv1355_lo_clk_notifier;
-> > +		ret = devm_clk_notifier_register(dev, clk, &st->nb);
-> > +		if (ret)
-> > +			return dev_err_probe(dev, ret,
-> > +					     "failed to register clock notifier\n");
-> > +	}
-> > +
-> > +	indio_dev->name = "admv1355";
-> > +	indio_dev->info = &admv1355_info;
-> > +	indio_dev->channels = admv1355_channels;
-> > +	/* The baseband input bypasses the IF signal chain */
-> > +	if (st->input_mode == ADMV1355_INPUT_BASEBAND)
-> > +		indio_dev->num_channels = ADMV1355_CHAN_IF_COMPLEX;
-
-here, IF channels are ignored for when input mode is baseband.
-
-> > +	else
-> > +		indio_dev->num_channels = ARRAY_SIZE(admv1355_channels);
-> > +
-> > +	return devm_iio_device_register(dev, indio_dev);
-> > +}
-
-Thanks for review. I would also appreciate comments on the custom ABI!
-
--- 
-Kind regards,
-
-Rodrigo Alencar
