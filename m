@@ -1,60 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797357750;
-	b=V26WwK2rnNE6ooQcl+9Gk1L750W/Bu3m/Uri273Kjavs7nySMk8f+4q5sC9qjIx12dPX
-	 qOj/lKSZomLOqSldHPbk6YuqzT8pd2N9d8/cWvrsYWwODqDu+t3aB0aguXmpu565DhJFd
-	 Yu3Bbb8fUYivYJ4xlmMPj7cWK5mdN1g+dkAfHUYRLF21si6aBe8ZOtwcjTVSa2w8hE5d/
-	 51lOO9ou4p4R8Oh2topQtpxvgnyreOyeXHPVsb07/ny5z+477fac3bzMY7EegyDiDTVTG
-	 St9KKThez1le5znttj2nUco8GZq2NAAujyBZ39SCrNreudFBNqZEEJYl0OhdvxlHVWQ==
+	t=1797357836;
+	b=as7ZK9RtGy1fv0sO8tKi/QD2No7AvJbeREfowpwNzV67+0iAtajMt4vDooPxAvy5vwF9
+	 xH2u8tYpY9opYK3k+5+9rYHaqPZJ7TNtXMTfsgQgVqzVjOrFzarUImXFPnh4Rhc47w3LO
+	 KHi1Uo3VYKPGkcalfFOcdqOZAQaTFNq9lgU2X9tu1vm77E1v2CZmLfid9tdKj2a7XwaKV
+	 I+bjbTzzg9GfdTvimST2+2q0s1ymDHlVoAXF2C0I/zBO2qcYvO+2+9mifej7hl4Wl+G9l
+	 0xL3SsGyFTsCyiwpntVmzboPM7Z4KXYIHWUdexiNJXJHyJuDtnHtGg+Tb08nboBEf8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797357750;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=qKKVVq1eEntvawW8tFOkb2HPTQAEO1VuHh14aJraDAw=;
-	b=irU7ckOn0Q9S6iCE0pahfUsX0zQK0p666y4yJN5UPrVIXPPZmEZgbh0RC6B0IPD6zz+i
-	 tDNxkIWXwFrMQUKe9oW1ejPSYinnqIrglj9J6sJb1s3Qu8+3Upt7hrqZS9gv+m/l24shv
-	 mvbbdZuUaqpKBiiZEBG2tzW8hKoAjK1yDX3bzuMMzMhv2d/vv+t3XQ96yVPpQ2NkI4WS1
-	 pnFtk9WLQwJ+9dmWSITJDI6mQNpka0wM5MObegBTnmUfCxg5BKJJHaSoXvXzdGRCwE6xH
-	 HKDePV4d58atcGkV7AjoDIsxNvpjx0gzBWJqdXVnHhQj/DmhWbPDPpFVT/nGktrt0Gw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797357836;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
+	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
+	bh=bien3ze7dkCqIupimOpTximwyxkJ3aLPwMd83e7RSiA=;
+	b=kAPnRu10on8QoNoy6uhc8zVIKgMNPPRVv44g1sCOQnVAKJSsP/2FwpfDNZpDjSFSjXt+
+	 AKKOJvaX/qTtaz33AWa5aaoHDiCRXubZxOagIM/k9DxpURqdMquwwF88D/rnCg659XdWh
+	 a51yQzeiNsxCCVRcMFt/QiAqneVyxYOwG0psgFmL+Mn99Vs505inS6YiOv3C1sc4O2qjM
+	 ZFifcZevcFHnr93+hiDfrPwYu88uF765qtdnU0+DOJcHRqIT1v8z2908cFraYiDJMi8s1
+	 3E9IrMX+zVH7Oznk27x44/9ptkHNE3OEPATSa1q/VK2i0QfK1iS6SRS7BBrGlF8rYwA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFvHLsAo;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=g6WkI0Ws;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2A14606A31D;
-	Tue, 15 Dec 2026 18:02:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12D33606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:03:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12D33606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GFvHLsAo
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 477311F00936;
-	Tue, 15 Dec 2026 18:02:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797357750;
-	bh=qKKVVq1eEntvawW8tFOkb2HPTQAEO1VuHh14aJraDAw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=GFvHLsAopkHasA2pHmFj7/0gvdeuPy/DP+tbR6owyVaLMhnVG7VNz1mebpjvdH1rg
-	 +hRQEErzaRReMEvXvP6cip7NkPqTktZOOo3CbNZeNxP4bx3Cvwb7sVSHoSdO+/CHJm
-	 XfImYrkYE5gwUXkPxIQA2DtfJengAswyui5CDim8bjd9uHRgoTi6PTeZesDfVv2Vms
-	 Uf4hag/eP7xTzgPIUVuo9YIAWd6GxSh2XK84dxl85E6YwMARoRr8Ka08ddJi0dCFjt
-	 KJpKgI2GAQhW7J8RG0E9JkgW5pkv+vtJ2qH4y1vWY8NodbkZBqxh11hJ5mtemerTq1
-	 J8scVEPSWXSsA==
-Date: Tue, 15 Dec 2026 12:02:29 -0600
-From: "Rob Herring (Arm)" <robh@kernel.org>
-To: Igor Velkov <iav@iav.lv>
-Cc: devicetree@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	linux-rockchip@lists.infradead.org, linux-usb@vger.kernel.org,
-	Anand Moon <linux.amoon@gmail.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Dennis Gilmore <dgilmore@redhat.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/4] dt-bindings: usb: vialab,vl817: Add VL815
-Message-ID: <179735774846.10044.15930048850183103285.robh@kernel.org>
-References: <20261203-h64-usb-fault-leds-v1-0-8d2ff6b6c742@iav.lv>
- <20261203-h64-usb-fault-leds-v1-2-8d2ff6b6c742@iav.lv>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=g6WkI0Ws
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id E8FEFC08CBF;
+	Tue, 15 Dec 2026 18:04:09 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 1C19D60498;
+	Tue, 15 Dec 2026 18:03:53 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C3771103C1589;
+	Tue, 15 Dec 2026 19:03:39 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797357831; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=bien3ze7dkCqIupimOpTximwyxkJ3aLPwMd83e7RSiA=;
+	b=g6WkI0WslRyC2c3ws5xCqyTk63OBtNKqePi+zK3RNDL6HOCo1mC6Rsi4c/9A+K4nbWgKly
+	XRxFOaBe8097/LHpe9UpM3qAMIQuuzlBXCkgepj1w4Z0FjtVfdtVPc05T6VDv4EK7uCcxz
+	LeV12UnrMqy1vl0/+NWLpPU6sG3En1GwPPiS1Rn+cuTLBDkfzJU/ovfHJn8nXV3aODySK4
+	1hyxUhlYtRlWvzIaiRSfiU3azNZ9eZkhBPLkv490Foaz95hNGS1VAW+AdhYO0a1UFtEZrD
+	nj5z9wKZMgtBkHeYXQQgdfhS2g028DwvGbDWQfItL5lz4O9zsU56hssfViyJUA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,22 +58,52 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261203-h64-usb-fault-leds-v1-2-8d2ff6b6c742@iav.lv>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 19:03:38 +0100
+Message-Id: <DNLI674LV440.1H70PVO8UOBAO@bootlin.com>
+Subject: Re: [PATCH v4 20/32] drm/bridge: add drm_bridge_get_next() and
+ supporting func
+Cc: "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Thomas
+ Zimmermann" <tzimmermann@suse.de>, "David Airlie" <airlied@gmail.com>,
+ "Simona Vetter" <simona@ffwll.ch>, "Andrzej Hajda"
+ <andrzej.hajda@intel.com>, "Neil Armstrong" <neil.armstrong@linaro.org>,
+ "Robert Foss" <rfoss@kernel.org>, "Laurent Pinchart"
+ <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman" <jonas@kwiboo.se>,
+ "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Inki Dae"
+ <inki.dae@samsung.com>, "Jagan Teki" <jagan@amarulasolutions.com>, "Marek
+ Szyprowski" <m.szyprowski@samsung.com>, "Jessica Zhang"
+ <jesszhan0024@gmail.com>, "Douglas Anderson" <dianders@chromium.org>,
+ "Marek Vasut" <marex@denx.de>, "Stefan Agner" <stefan@agner.ch>, "Frank Li"
+ <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Pengutronix
+ Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>,
+ "Javier Martinez Canillas" <javierm@redhat.com>, "Dmitry Baryshkov"
+ <dmitry.baryshkov@oss.qualcomm.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>,
+ "Ian Ray" <ian.ray@gehealthcare.com>, "Thomas Petazzoni"
+ <thomas.petazzoni@bootlin.com>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>, <imx@lists.linux.dev>,
+ <linux-arm-kernel@lists.infradead.org>
+To: "Maxime Ripard" <mripard@kernel.org>, "Luca Ceresoli"
+ <luca.ceresoli@bootlin.com>
+From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
+X-Mailer: aerc 0.22.0
+References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
+ <20261125-drm-bridge-hotplug-v4-20-822722850492@bootlin.com>
+ <aw6jSCngU3hWVUsD@houat>
+In-Reply-To: <aw6jSCngU3hWVUsD@houat>
+X-Last-TLS-Session-Version: TLSv1.3
 
+On Tue Dec 1, 2026 at 11:40 AM CET, Maxime Ripard wrote:
 
-On Thu, 03 Dec 2026 20:51:00 +0000, Igor Velkov wrote:
-> VL815 is a 4-port 5 Gbit/s USB hub, used on the Kobol Helios64. Like
-> VL817, it shows up as two hubs: a USB 2.0 hub with ID 2109:2815 and a
-> SuperSpeed hub with ID 2109:0815.
-> 
-> Signed-off-by: Igor Velkov <iav@iav.lv>
-> ---
->  Documentation/devicetree/bindings/usb/vialab,vl817.yaml | 4 +++-
->  1 file changed, 3 insertions(+), 1 deletion(-)
-> 
+>> +	DRM_BRIDGE_OP_GET_NEXT_BRIDGE =3D BIT(11),
+>
+> Acked-by: Maxime Ripard <mripard@kernel.org>
+>
+> Note that it's going to conflict with https://lore.kernel.org/all/2026112=
+7-drm-state-readout-v10-23-0259582d45a8@kernel.org/
 
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
+Ah, I see, your patch is adding a different new op using BIT(11). I'll use
+BIT(12) in v2, OK?
 
+Luca
