@@ -1,66 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797304900;
-	b=VBnrya0czksW/IXYBMbfN2Rk5HXcIZBcvnaZzYTLKI0XmVrfT8AlGlhwO5ULifeB1db4
-	 Q/LCS4GbzL4NhoozrTr/BdUh1fcrXYb0a1pMxoJv6gpcjDK5EoL6B22y5CZa3c795DPJu
-	 Z5D7eC0Cv/n97ysC601wzrTBDWATmvwA48su9bkuvj9whBSsk6exsD36dBxopXdzBrg5f
-	 rA2FabVZBSfvfs7+IcijiFoNb0XUD5PmOyESel0V+xu0ZYpxEvygQ/r2imjkI1ex5XmsD
-	 N2jZ+lexuy3+K87/RUQC4LY4v3Rb4cwykqIPfdk1Y85gVR2TE9hYs8hvRir2oOx58jw==
+	t=1797304902;
+	b=LpWPyG20G8kUpw0q7fR4bDu9o4PE80dcrxX8XvrNHDAFHtl0n6uYm09tE6j5dABn60bC
+	 2TsyflvFFi/TVQoBhYkvIpXECYkEn0WMB3sFygPDvjLknqnkhBSGKmnBzQYXWNgYjsdk+
+	 vo3QpZBuuDl0UPzyeOQ+sgLKAASnpKOgBAQdIeWJ55gutzAOwqiqH3c2rgwus8I6XynJT
+	 pHb3jadRy5ii/2MY43gq+q1dOkgR1El7Kk4iN6OTI4pp1hJhYaydQsBdAqLl4ULbwWcGl
+	 SY0oUs3KOcDlf2dPfLav9JTjQkI+NMl0nM1RxjBzJFMuFZmHchAHgX1LIS+E6XTCEJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797304900;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304902;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:X-Originating-IP:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version;
-	bh=Hv0546KXImd/uuinP9opdXkMIDoDgchRfhwsr8dFtkM=;
-	b=T0CpU9cNKI3TmE3Hr6eX2ck+uG8tHZ+tmWg8+ODC4xoPxMnoCPYCoGKxq32lBWN3JZXt
-	 vjsI1TRjZDShN3DBFNZ4EnuplzB5YksphE0de8Vyzi1cSx4CCNAeFp9m8M6qBAFuqJkBY
-	 QkPp4y4kEmyPRLBlfbgPFdjWLRKMh08FCo9jjmS14EjRZaiRWlgm85w71NgskGmq7R9eJ
-	 hDJfjzF/EV63kEe1yXtgp2Dn+CZnCjTnnnu8DU0DcTST05FK9qrPIeNgmuLHOgEZO/SGz
-	 wqCzc6gOjUdJQIvyv3p+ph5+3WNbV9amGBV6+V/3LqneuA9X8qZvfJO2cchIOowcMNw==
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version;
+	bh=1o4Ds2VXxpmfiW3XQRxr5XmCuFvz78qqO0B4SHh/Yc0=;
+	b=yvNAJs7pattqMovz2eh+Ynvrr2YrjTT6ANq9cfv6VXEGXcgqiNvFpcP3jdX+kvtMOagk
+	 zQi7DQBp3GvQrROmnY+EbfeeJj5EBS78blETh1UqlrEA+Thjos0gztouZyBkO+aoU7NO+
+	 83CRWQaVMcaP5CeaI+RQH+Ulqzv5+gOIIryYwKOJLpu1CVT0aZYDm6SQOU++ZRndmBwPH
+	 IZHEBmmoIRb5WcQfYtU4147yxtNDQh/wIsYYPU64jL3vmWTiEak8vFzlRmuoLI02zIAuF
+	 dbq5SSBPnTZamYaDbDu9F3nYV7lri5F2fTKNIC3im8d7Aml8xNpxrXPKLHVms+bbu1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=meta.com;
 	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=NfipcpaN;
-	arc=none smtp.remote-ip=67.231.145.42
-Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b="I/7YhnRq";
+	arc=none smtp.remote-ip=67.231.153.30
+Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 736F8606A329;
-	Tue, 15 Dec 2026 03:21:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 736F8606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC9B1606A326;
+	Tue, 15 Dec 2026 03:21:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AC9B1606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=NfipcpaN
-Received: from pps.filterd (m0044012.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3I96X1904229;
-	Mon, 14 Dec 2026 19:21:11 -0800
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=I/7YhnRq
+Received: from pps.filterd (m0528005.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3IPf8483196;
+	Mon, 14 Dec 2026 19:21:17 -0800
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
 	:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=Hv0546KXImd/uuinP9opdXkMIDoDgchRfhwsr
-	8dFtkM=; b=NfipcpaN7SOLfVS8Z62+uDe8Y2Z71olWzUbd/urOqAIYzZ76jQ/nk
-	Bw7BxHnzMlXu1G3D2WJM+Zke/lWI9007aGaRb16via72l61Ee2afAotkCXLKVWpp
-	//C/q1jW/kbwpEjE1H7eB8cqMVxHSFOP/E5/bI6bp/QDJM/DQX5B3s5sW2pSKx9x
-	446HhydUkm+suk/ayYqYNvBZw62DdyOd6zA6yz5q1FozqiJFGInnTAJnalf/B8nG
-	JWXLJGhFekSwMe7COXSuyv7Q93Fi20VUeQBogiL4hX6U04+pKJ9tlnyLtKohhObc
-	rfDpYLi7CPkaBmFu3L3+jhmYTct0e6Yeg==
+	pps82601-s2048-2026-q3; bh=1o4Ds2VXxpmfiW3XQRxr5XmCuFvz78qqO0B4S
+	Hh/Yc0=; b=I/7YhnRq5LU9+XuNW/pm15si0+KN5RXAPascdrUlvG7c/ZWFB1Qkk
+	HW7wPriREZwMC8fHgAaLf+bvlgNadg4R9mlwt1oCqm9vqE77AAGyyD3DxKY7tJKG
+	Gp/t1wsZWrdi5e6ersdLxG+55ckD8lcA3luehq4tcKkT4IkzdWVCs+DyeYVCzgir
+	H/ILG+RR5VF3BJOPGuxSrb/oWW4zuBzntfqozIc0GkzkVSs7RiQO1b1g0TzRAvWo
+	JcyPC9anpgP2bQBGJmXYa4gPtsqGhfj/J2qhvld/TK8nA8fboaqujAbHxK3CwthO
+	OQPSp/ndOBzoV6MJ6qqnc/H6zfHbfeRkA==
 Received: from mail.thefacebook.com ([163.114.134.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh4u1nym4-3
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jhrqntskg-8
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Mon, 14 Dec 2026 19:21:10 -0800 (PST)
-Received: from localhost (2620:10d:c085:108::150d) by mail.thefacebook.com
+	Mon, 14 Dec 2026 19:21:17 -0800 (PST)
+Received: from localhost (2620:10d:c085:208::7cb7) by mail.thefacebook.com
  (2620:10d:c08b:78::c78f) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.58; Tue, 15 Dec
- 2026 03:21:10 +0000
+ 2026 03:21:16 +0000
 From: Bobby Eshleman <bobbyeshleman@meta.com>
-Date: Mon, 14 Dec 2026 19:20:55 -0800
-Subject: [PATCH net-next v9 1/7] vsock: constify the transport in
- vsock_for_each_connected_socket()
+Date: Mon, 14 Dec 2026 19:20:56 -0800
+Subject: [PATCH net-next v9 2/7] vsock: rename the vsock pernet operations
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,7 +71,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261214-vsock-guest-ns-v9-1-6b4dce2b822a@meta.com>
+Message-ID: <20261214-vsock-guest-ns-v9-2-6b4dce2b822a@meta.com>
 References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
 In-Reply-To: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
 To: Stefano Garzarella <sgarzare@redhat.com>,
@@ -110,68 +109,95 @@ CC: <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
         Bobby Eshleman
 	<bobbyeshleman@meta.com>
 X-Mailer: b4 0.14.3
-X-Proofpoint-ORIG-GUID: k0HGpvKAyA8cwPHgLUpsqhuO3ouICSz1
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX6ukZSy+0FdsW
- 2/GClnAYF3E0BMbbK7U+BMbSxatB8NXD/G9fBSjqtFFUVGJ644rrWYB23A1+J7rzso+46W5OLoj
- bmmQVM4Y/HtHriP61lxwFBHz250ADT0=
-X-Proofpoint-GUID: k0HGpvKAyA8cwPHgLUpsqhuO3ouICSz1
-X-Authority-Analysis: v=2.4 cv=Uqv2pOwB c=1 sm=1 tr=0 ts=6b20b226 cx=c_pps
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX7O2NDyKmW6ye
+ Qn5uiZ+z9+J6ko7yq3+PYVfrP2hCXEfp3bB0PDDP4iQpYZQuOYr6j0rFNr1n41lu7RugnqQP2re
+ tgq2dTTTTMpkVxWMnAjM5ZvPd+Lv0Ts=
+X-Authority-Analysis: v=2.4 cv=NedzRGD4 c=1 sm=1 tr=0 ts=6b20b22d cx=c_pps
  a=CB4LiSf2rd0gKozIdrpkBw==:117 a=CB4LiSf2rd0gKozIdrpkBw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=PAz_-FQ8hEVmOPYdF0yf:22 a=20KFwNOVAAAA:8
- a=VabnemYjAAAA:8 a=YkCHES2veT9o9JeyN-cA:9 a=0bXxn9q0MV6snEgNplNhOjQmxlI=:19
- a=QEXdDO2ut3YA:10 a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX7ukj0bUHLf/3
- yPlOMVKdGfyfUwqC1qtG+jOpLXT9gmXwQPyUQdE3lrMPu+ytdBy4VPlOYzKO8jvTKPoSS5QAPi1
- Bw+tbTPZxaIDFb60/pPLyUnkBPNyX8mtsVmjPxGuUY3Pxbum2M3DiUHg1THsg5YDCPbRxF2Pv6B
- BPzMkXkrA542xcoMuI/G8MqtNJEp7wMiNYhUuFoIapcp6ztINfWq49cFGkRYQOy8TBcrbFYf+qS
- RPXNSP4u/8Cfro9ovD9aShi9TVFN6S+bUwLcQHXkuFQagqZQLyCmxwkdka+JCJSChJQAlblV9qq
- nyUqBxGlgaMRoWArwH3/eQgXS3F+Gf7DztP27TyA6Kgh2K+X3PdUIdS4M6AU4nS94wKZeQyFpU3
- +FcZ6zxLFZwS2QM1pT5rvWeV7TVkHb0B/c9+QJBgMC4IvWH0Hu+6pLVIegH1oWub6qYVPRinEnL
- 26lW59T+MeyetXHtdvw==
+ a=7x6HtfJdh03M6CCDgxCd:22 a=jCddH8ec0KUNCymVuxII:22 a=20KFwNOVAAAA:8
+ a=VabnemYjAAAA:8 a=-BBy4ptD6Xa2-Mryg3AA:9 a=QEXdDO2ut3YA:10
+ a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX2BWIlEyjCb7E
+ KNTwHDGANPctVGbIzkYYWFXwkp/LQoBFEut0EEFvwQJb0grSnKGU4J1OTHgVLDenAYnj9CKSDPc
+ EihMAczI4a13ZcmlRah1kgPZDRSle8r+X8qy3u2D3PeeoPiuap/rLXFWOhPvbJUzFdU1dpOEZZN
+ RdchsQqG66/6bH3ErZ33bUmpOJBXh7nCnn5d4KzQUaGdA/0Ss7cnXM0E30oUw7CRwWH6HJmW1yP
+ uPNq3IrgVOK7WqUQNXfjb/y/JO/aef1RI8zmML6cxBqwAILPseb7eJZKuDVQYfY/ZsUW8g5LA76
+ ylDoCgLXkOvGpki6bODYzNauAkBuxBXM7i+nJYAuegA7P1SE0UMLRip/ZPGNEOAmpbk8xOQ5X/x
+ EMkjTo2rKnF+75WpkIdiHs2N5Z055xH9kiYkE0MM6LVvisPQqADsXQBKigZPokkwqhwkGOz4cUy
+ Pk1HOhoDQaDHcsbyoKQ==
+X-Proofpoint-GUID: 1eBqOOxfm1FuBz0Q4nSkr4E_WSTen0mj
+X-Proofpoint-ORIG-GUID: 1eBqOOxfm1FuBz0Q4nSkr4E_WSTen0mj
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
 
-Allow const transports to be passed too. The function only compares the
-pointer against vsk->transport, which is itself const, and never writes
-through it.
+vsock_sysctl_ops and its two callbacks are named for the sysctl tables
+they register, but the init callback already does more than that: it
+also initialises the per-namespace vsock state through vsock_net_init().
+
+Rename them to vsock_pernet_ops, vsock_pernet_init and
+vsock_pernet_exit, so that later per-namespace work can be placed here
+too.
 
 No functional change.
 
 Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
 Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
 ---
- include/net/af_vsock.h   | 2 +-
- net/vmw_vsock/af_vsock.c | 2 +-
- 2 files changed, 2 insertions(+), 2 deletions(-)
+ net/vmw_vsock/af_vsock.c | 14 +++++++-------
+ 1 file changed, 7 insertions(+), 7 deletions(-)
 
-diff --git a/include/net/af_vsock.h b/include/net/af_vsock.h
-index 3e28865578eb..0ddcf2325ba5 100644
---- a/include/net/af_vsock.h
-+++ b/include/net/af_vsock.h
-@@ -234,7 +234,7 @@ bool vsock_check_source(const struct vsock_sock *vsk,
- 			const struct vsock_transport *transport,
- 			const struct sockaddr_vm *src);
- void vsock_remove_sock(struct vsock_sock *vsk);
--void vsock_for_each_connected_socket(struct vsock_transport *transport,
-+void vsock_for_each_connected_socket(const struct vsock_transport *transport,
- 				     void (*fn)(struct sock *sk));
- int vsock_assign_transport(struct vsock_sock *vsk, struct vsock_sock *psk);
- bool vsock_find_cid(unsigned int cid);
 diff --git a/net/vmw_vsock/af_vsock.c b/net/vmw_vsock/af_vsock.c
-index 782bcb2eb956..6c9195a146a4 100644
+index 6c9195a146a4..9c84085e83b4 100644
 --- a/net/vmw_vsock/af_vsock.c
 +++ b/net/vmw_vsock/af_vsock.c
-@@ -480,7 +480,7 @@ void vsock_remove_sock(struct vsock_sock *vsk)
+@@ -3119,7 +3119,7 @@ static void vsock_net_init(struct net *net)
+ 	net->vsock.g2h_fallback = 1;
  }
- EXPORT_SYMBOL_GPL(vsock_remove_sock);
  
--void vsock_for_each_connected_socket(struct vsock_transport *transport,
-+void vsock_for_each_connected_socket(const struct vsock_transport *transport,
- 				     void (*fn)(struct sock *sk))
+-static __net_init int vsock_sysctl_init_net(struct net *net)
++static __net_init int vsock_pernet_init(struct net *net)
  {
- 	int i;
+ 	vsock_net_init(net);
+ 
+@@ -3129,14 +3129,14 @@ static __net_init int vsock_sysctl_init_net(struct net *net)
+ 	return 0;
+ }
+ 
+-static __net_exit void vsock_sysctl_exit_net(struct net *net)
++static __net_exit void vsock_pernet_exit(struct net *net)
+ {
+ 	vsock_sysctl_unregister(net);
+ }
+ 
+-static struct pernet_operations vsock_sysctl_ops = {
+-	.init = vsock_sysctl_init_net,
+-	.exit = vsock_sysctl_exit_net,
++static struct pernet_operations vsock_pernet_ops = {
++	.init = vsock_pernet_init,
++	.exit = vsock_pernet_exit,
+ };
+ 
+ static int __init vsock_init(void)
+@@ -3166,7 +3166,7 @@ static int __init vsock_init(void)
+ 		goto err_unregister_proto;
+ 	}
+ 
+-	if (register_pernet_subsys(&vsock_sysctl_ops)) {
++	if (register_pernet_subsys(&vsock_pernet_ops)) {
+ 		err = -ENOMEM;
+ 		goto err_unregister_sock;
+ 	}
+@@ -3190,7 +3190,7 @@ static void __exit vsock_exit(void)
+ 	misc_deregister(&vsock_device);
+ 	sock_unregister(AF_VSOCK);
+ 	proto_unregister(&vsock_proto);
+-	unregister_pernet_subsys(&vsock_sysctl_ops);
++	unregister_pernet_subsys(&vsock_pernet_ops);
+ }
+ 
+ const struct vsock_transport *vsock_core_get_transport(struct vsock_sock *vsk)
 
 -- 
 2.53.1-Meta
