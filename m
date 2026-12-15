@@ -1,89 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303489;
-	b=0DWLVPamGcGBwpN3AyneoUlFUyBpnd9dGE+hkFtT5UKCJvP6wQct9/hKPeUiDrE/B6sD
-	 +hYvzH6MAGvFpPQ8gj1emou9WusOOwGx5iOml8zCc1tE8pZLyZIKiWjXGa/ufLWwdfpBQ
-	 eGlLU+u3jx6oE6TK39hF2uh4/tXQEro7MdyUqpiG3rbjnijVjlQvrR4GDSNgmEhtgo5ha
-	 m6kwoJACR8NYY2cd5EYrHR9E4DmAatLprAyO+LMC5EMCjA4bXjX18MvntKngx0FptMPCl
-	 nWTdltdPBPtM7566auDgd0wy4ZSXkK+Eb50Y3OQNSwK3bN9+YBFz1OPiP2Daq06Q7Iw==
+	t=1797303493;
+	b=i79kEz3W79yug2112OuSbDVGj6lo32iJNqentCxasbECIree1HoGYXv9dPUc574dfO0F
+	 d67uNPlB7ZvttVkvnL+ssQgK5nS9v+YXwq6ZvIHxzf1AMXT0OF0AfVp1IxpJIjepWZlPw
+	 j3/GNnvcpri4dEAMvMmSRx5pqihgKhyQTSEHLT06vosevsoYOZvvNRTM1/WP7i5+IyJgH
+	 1kNSCi7hRocv73Pm/5LvlH8bNy7I3g17Kh19Hd6/8+H2OFO+THZeeybU8WbQN8jXkpTXm
+	 OHBXWL7Jl6bG3bZ+T48+FCFuglo2vaWGxz9g5xB0f+081vFg7HB+huq5Zmr3kiikSrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303489;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303493;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=5j+o02WXyOWeqHlwXAxN719OISp8q9FtOQ8/kTUiSK4=;
-	b=mfvZfI1DNQ8tQTR4Z5soPgqIRnxNFjF3RmePnV3F9mJtY4Vy1YAJz9PlBskTJymdUEmm
-	 Sr53VDjXcPg+2ytdSSjoAaTi50Q0eA0Y6dfdkiA9E+/jahlrHhyBJzsFxyGc1qvhqItyN
-	 /tP8YRKJcFyv0fsiFDOt9TFKNBosLLchhNX7zD9MFxhNhmWsjNaw3Ee4uMMuXqoCUVDAd
-	 SMUygBEWlzV2B1NotWj6bA4B55coazaRgcKNW6OZC9dXilcgGSWDy7H/WsAkyNwo7UZn0
-	 qmd62X+LDHuz28aeDKdDyqEcIr1rhdSY4uSqGaU1i1pC2mHVpuDHU6f+F4GpzdUlhEw==
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=u2hFMmH4EiDJcQN9a1kiHRke7YyE7mpYJlwPsb08Lcs=;
+	b=5iNh7O3Wn/+EPBWeiV7cevr9Y/Tt68xHgv3oj5olXXYXgRSde8Jtwq+BYZHy5yrA1+hl
+	 piQg1Re9jvcVNLUcnPyOee1W1MzxEmk2IGZ/1PEXXOsPq8aOPoytUyZxSByOTuAPWIg3I
+	 umYfJyIkOmQ69ENX6dUVd7twj6/zmFH0mGc+vmxGhIsBKPJGRO7lYnTQZVxiFHzBub3xl
+	 RBbJXOn7fkhJdVo484ZaPQEmGl0ii/aLm/K3IP63ixuMZl95G3rJJd50pI7zP92vMKJf9
+	 Z0A8hLs4U1X3uGFHVPRw881yFK4FxgtSUD/zL8rmBoDwtqcgQLHgG6yz+g5Ivg4D2vQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=fL7eZTT+;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ta8ubXcg;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PNR9CFQu;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F34E606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:58:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F34E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C36A606A331
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:58:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C36A606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=fL7eZTT+
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso2339965e9.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:58:07 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Ta8ubXcg;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PNR9CFQu
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BEN6W7e2215417
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:58:12 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	u2hFMmH4EiDJcQN9a1kiHRke7YyE7mpYJlwPsb08Lcs=; b=Ta8ubXcgvvJTdj6Z
+	4riaWf/SJW1McCGjNAn8ECsMJW9AzrOTZLrkOuFiLgeecw0BCOYxUqPiboOuhDkj
+	ckAN2b3/9BfNV41PepZNImcJg44/QxAbF+awDeOAOiSo5JBjTqLfePtmVcarIyzA
+	emSELK3dl9CmGzx9MvTtmuGKxoVFF42GlYNsLmXfIbr7YvznGDwsI2D3YTxSljuF
+	0GBpYB/ZmTHj1hlt4+kzcCnHMgW6LLD1sXyN7c/WlITCBp0QO6D2h4hVxRgN286U
+	8TGyJtDnkuprUK8qPzOAALVUvlSSEkd6f/npBzhPOy90OBC3/0cu6eSkq48zog0h
+	w9rRNA==
+Received: from mail-pg1-f199.google.com (mail-pg1-f199.google.com [209.85.215.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjr5s91jv-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:58:12 +0000 (GMT)
+Received: by mail-pg1-f199.google.com with SMTP id 41be03b00d2f7-ce1a8390db8so575375a12.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:58:12 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797303486; x=1797908286; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797303491; x=1797908291; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5j+o02WXyOWeqHlwXAxN719OISp8q9FtOQ8/kTUiSK4=;
-        b=fL7eZTT+F1xwfvgAbBV1arYRHRjUzWBlF3vkQI1x4P0ke2ZgzIia2bsRcwq/YBeX9i
-         +5iuJseCvAgOYoqyrv/ao+mSVaqpjRacEpGKMfrxWXGm2gZq8ir9LAdWCcR5D0O4WnLs
-         cbuW7FeQEcdt+mqjFgR1HGsQKiKL9Kzu05UlP0SG4tvUStTtKhIjMGjI0+cKRaUZXxEB
-         A5rsOfcHZrRsScwSMZvENaUfS+NIQTG5g8nqACuwIp9Bhs9w83uQ3Yk1iq1Xr43T/KIa
-         ZKu5YcFiqSZajqg89cIbT59j3wEfWcIvU3qyY6hpuWT7DgRQrmvD4eVu0JqA6pbzirQE
-         UWxg==
+        bh=u2hFMmH4EiDJcQN9a1kiHRke7YyE7mpYJlwPsb08Lcs=;
+        b=PNR9CFQuUjoW/JVF9C00l0m/VQ9jnH7Qv0OZ/duiPY3CU8YHZVwAtpgrFKzuRttdx1
+         jPhLMR9iBAuKpPFrzHNdN5uTkYj+FzdrygObx5IyehI/WdxIQBNIQz6zEJPwjw4Ni3Eb
+         J3HFL2UW5zO4Fa1BaTLcUmXiwNCRDqgxuGoqtUH31xwbXmd/KmQvWGOV4IOg3KaZfbIz
+         Ip6bgANBEEzv32N10CErkaZQp67oXdPD6HKfd7AiFDb4ixqIc2VOrti9cNb58/IKOqH9
+         u20XdZcMB3Zlf5XXWO55KwDjpCaPubtpGbjUpIdWPNbWtcNhyCAwaG4pLxGlqQ7qe0lj
+         UTyw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797303486; x=1797908286;
+        d=1e100.net; s=20260707; t=1797303491; x=1797908291;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5j+o02WXyOWeqHlwXAxN719OISp8q9FtOQ8/kTUiSK4=;
-        b=O5fi6Hkcg7ityv65OCxUOjPSmGTgofhfCVzgcELnClg5Dno8wptbw8Ls7HieH4MHM6
-         S7eBn0uN2YYPU6xmxuKfKvAcbx2jvL2zj007FXkSvyZ/tJGmg53zFqZBFG2t4L6+nIKZ
-         TNmY8rUSVdxPc7hb4zdV73HQrMz6RLdMebAbUveglu4YzrTGc01SBa9awdOfsqoyjbbM
-         AlN1XThgIUV2Vs8n/YTfUMSfq6x61NAMQySnI9B38LmLxZnmFh24QfvuP5MSgBOXRQta
-         JW8tvtDV6KHw5N90wxiSs7s87bAswQMV29GLciHnNSnXBd+fmUhwea/qz7wNYGV1rx7D
-         2XnQ==
-X-Forwarded-Encrypted: i=1; AL+hErHjTNytDURwb5SHNk4vYjMBHwa7UiN+iAKIXMN2U4KD42lw49OEfrbhVcFfrMtdjlfzz1SSgyvVJC7QF5U=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/TLVP/ZOtelhqbkK7/Xgyq8H8B9SVPw1yEzrDLhGiSzREhdtDS
-	Usaz228koI15Knoev2/Oomco5yW7KA1fYPQmSwNnnHYq5AA56KbxkZdpepHEKrZbfwY=
-X-Gm-Gg: AZFdTZfrYCkyM/g0w3MWTGZ0aGMhIrNQP+jua5c2yUQTM+HziH+cDFBRyaDJEy2LbX1
-	g48sLlj1yAyYDTlOJzEza89owbleVYOWbkvFq2euydB+b+7GNb5Cvkfk6aLMsX8GeeJSBRJ4EPi
-	2sc/Pv4GrY1oDS1ntcmiFFmLIGtjS3lq/+22ouInRE3kQYU9i4CB2sze15ObrxLCzWGptGMVaTK
-	x/9OrHsAhkcEY7txc8h9I7vxTiHpjGXw8Q68YBPFBAx1oZTiB3RZreToEiu28Nnm4B7DMF08q3d
-	rMB5gdnZTeGcGi0K0lz3f9CGUBosNWHNOAtWeksAPTZunE3ieZJG7kzjSM9UOuzj6BclYfcVVjz
-	Bda75CPAtb16DdrC2fafddk596dyM94yLbgKOP1/OqjhFju78fJcc9a1K68CvwJn3T9cDVS8+Mw
-	Oy9kM4uKrDZ93xP7lowKKsu7ZAyJf3zuCuFsZ6y0oVX8btuQkOy2G92SCALUGC2/QWVe8Olec1a
-	XtCNiR4jBH5cwaoD5qn1MMBcssLOtDrdYYaPKJ/t/IteyHJYUeSoa7ugO/UIQQ4JsXaluU/j+wL
-	7FGhemZUVSxqayydm/7r5qAXmP5owXr5No0uALLP2h+ov4+EpgjjifGGMSNlrTF5POePj4mFhHY
-	Vqdeemy1RlWJyftEK0+2y+wY8X75YT2l1V4Ez/+ErpRCBjLRYok5roQSFe3hSVg==
-X-Received: by 2002:a05:600c:4f41:b0:4bb:6687:5386 with SMTP id 5b1f17b1804b1-4bc368888cemr155066965e9.19.1797303486349;
-        Mon, 14 Dec 2026 18:58:06 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90e89a9sm12176852a91.0.2026.12.14.18.58.00
+        bh=u2hFMmH4EiDJcQN9a1kiHRke7YyE7mpYJlwPsb08Lcs=;
+        b=hBXzuzueqzfsHpSkNY1diEFoqvibiOXMW3H6jOqLyh/OPx2Jg45uXCIZJyp0wG3zj+
+         DsKCMaM2NCI/pBS2hcevfsWfqUMQZ8H8eVpXRn28kFW4ajIxItglRLUgaajRnq44di9f
+         NfAS6KdWPh0x4JkiqukgGjaz1PZFaH+7zrBFLjDzb2uDBgDTg8nUJs4iKyqGYUjiJe2c
+         8LkdiVK3ofnLVkZe+DFWrkydvWQvY0AsO7y2XWXC67kE7dEEO47mf5n2Y6b0ExlIbf0E
+         qrDqsKzn8uCAmavau9O0ZbBOzufAc4TJYfuo8UbYkrfsgHlqhnX48bKGZLat4jHO5U1t
+         kTuQ==
+X-Forwarded-Encrypted: i=1; AL+hErF/aFCjRXqRBbY9s3VPVc/I9LDktbU+7HxhUAcGZuM0Pao7bakcKIKsguYE9j7GLmJJiLFGPCuMfy7i4l4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8s52FLbzGnH7EWy9YJl46UmpOXLzLC/b4xSVpWTBYPPzkwZDYw
+	6hEhQM0008+1B3CKv6amGAE2k4I9rzCawrnqDfMYzm7lXhOqI6dZvKX+fGBixX8/dNiByFUAXHU
+	smLzzg6Z7jG4s+h/izJFeIUb5jZYPZ7419Sf6x0/5YNWq/o+SQJkTTHCsiKAIG5d1zNM=
+X-Gm-Gg: AZFdTZc7mJ1RPEyyJihS7FK3ls8UpuQn/16Yf5XBX9mra03+E35xxkffvzn2yekQ0Ra
+	lyxXOp464Xj33TM6bY80jAk5NahwHJvxxnGSVN1W4cMssi29E8M4+uTNiON5Z/29WKAm7d4IPxW
+	Th06oeSkC01IOUSdCXtlsGukrQnmCFOu54FrQUevGYLOxRuDuGYWiY7Y0yTQcvpCZP1yrFywsgq
+	LUfAIdrJCliyunpc0aO49RKJkuc6iHr9gAiMrNXEGE2fV1pc2SWxCt+HVxhuzdywa2EBkbVZ8Ku
+	UvqdkQgTtOu/Ml+Pha65iFV9lOC6brkYypwFRdR22BzKWV0mr4v0EYvwkGvsdSI3vkxhKkqlji3
+	IrPLxANtXNNBg5Z52QYtY9yaZezC7Ijcb84NSSkGLak/YRbJQg1hb8Gaq63mPAyAWg9UWhhs+V3
+	8npV7Fboh63mRtjndnmgreVLs=
+X-Received: by 2002:a05:6a21:1b8a:b0:3fa:5301:d6d with SMTP id adf61e73a8af0-426e5e2e465mr676524637.44.1797303491155;
+        Mon, 14 Dec 2026 18:58:11 -0800 (PST)
+X-Received: by 2002:a05:6a21:1b8a:b0:3fa:5301:d6d with SMTP id adf61e73a8af0-426e5e2e465mr676499637.44.1797303490610;
+        Mon, 14 Dec 2026 18:58:10 -0800 (PST)
+Received: from [10.133.33.69] (tpe-colo-wan-fw-bordernet.qualcomm.com. [103.229.16.4])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3c83c89c7sm117339a12.3.2026.12.14.18.58.02
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 18:58:05 -0800 (PST)
-Message-ID: <259f855b-a05c-4683-981d-4c4aa63b16ca@clyso.com>
-Date: Tue, 15 Dec 2026 03:57:55 +0100
+        Mon, 14 Dec 2026 18:58:10 -0800 (PST)
+Message-ID: <953e5312-6003-4a55-8e7a-17619e989299@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 10:58:01 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,143 +117,183 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1] libceph: replace undersized receive middle buffers
-To: Jerry Jiang <kj2864@nyu.edu>, idryomov@gmail.com, amarkuze@redhat.com,
- slava@dubeyko.com
-Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
- co+a9f1a2fc804a2921@bugs.sh, stable@vger.kernel.org
-References: <20261118003641.1069010-2-kj2864@nyu.edu>
- <CAPqbLS2h2QT=z4QXCGOTeP5BWtrCShWaLGf1UvU=cRg+fRrMdg@mail.gmail.com>
+Subject: Re: [PATCH v5 3/7] dt-bindings: arm: Add MPAM MSC binding
+To: James Morse <james.morse@arm.com>, Rob Herring <robh@kernel.org>,
+        Shanker Donthineni <sdonthineni@nvidia.com>,
+        Ben Horgan
+ <ben.horgan@arm.com>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Catalin Marinas
+ <catalin.marinas@arm.com>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        "Rafael J. Wysocki" <rafael@kernel.org>,
+        Danilo Krummrich <dakr@kernel.org>,
+        Reinette Chatre <reinette.chatre@intel.com>,
+        Fenghua Yu
+ <fenghuay@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>
+Cc: Yin Li <yin.li@oss.qualcomm.com>, Andre Przywara
+ <andre.przywara@arm.com>,
+        Drew Fustini <fustini@kernel.org>,
+        =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+        Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
+        trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
+        ganapatrao.kulkarni@oss.qualcomm.com,
+        Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
+        Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
+        linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+        devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>,
+        stable@vger.kernel.org, kernel test robot <lkp@intel.com>,
+        Jinjie Ruan <ruanjinjie@huawei.com>
+References: <20261109-mpam-resctrl-dt-knp-support-v5-0-150335a79381@oss.qualcomm.com>
+ <20261109-mpam-resctrl-dt-knp-support-v5-3-150335a79381@oss.qualcomm.com>
+ <sashiko-outbox-204830@kernel.org>
 Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <CAPqbLS2h2QT=z4QXCGOTeP5BWtrCShWaLGf1UvU=cRg+fRrMdg@mail.gmail.com>
+From: Yin Li <yin.li@oss.qualcomm.com>
+In-Reply-To: <sashiko-outbox-204830@kernel.org>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxMSBTYWx0ZWRfX384pSxXf+zzf
+ P+uo0HdtGTmUqt0h3nVm5cYplfGIeEfwgcZBgaE49eFQIkR8TqWMw50QOAbhT1FypuIG+QkBwXC
+ 1ES+XQaGqsBb3ueWpMU9oyZweQ9IqCQ=
+X-Proofpoint-GUID: uziK22sFShhyPNK2IlwgJXkhOetH3Ps5
+X-Authority-Analysis: v=2.4 cv=N8S8hG9B c=1 sm=1 tr=0 ts=6b20acc4 cx=c_pps
+ a=Oh5Dbbf/trHjhBongsHeRQ==:117 a=nuhDOHQX5FNHPW3J6Bj6AA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=VwQbUJbxAAAA:8 a=WCqZPDOcVxPz0aitJ0wA:9 a=QEXdDO2ut3YA:10
+ a=_Vgx9l1VpLgwpw_dHYaR:22
+X-Proofpoint-ORIG-GUID: uziK22sFShhyPNK2IlwgJXkhOetH3Ps5
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxMSBTYWx0ZWRfX/bmBJ0ipZQeP
+ u4cLwBpmOXW2AO6+vQ5leO8IkOaAOX/nxw0yYW8cgLYunT6xtbLx7u7cX+IyIhml07hV9lbP9bZ
+ uEHAes5e3xnUyUKX5SCcamWPZo3TaQQAwwGctNeO9js3QOwQ5bGqhFiDTeY0dXRrsDjSJWTeCq2
+ tD0lB/XksGHH9/qYYBYEc3iG/qiqV61I1RhwcFLQea+GuDK8Rb5ByeST68Lfez/RxMxD/qO9ydQ
+ fZNVhk/OX/+tfTruCsLZFZS1YEnO9xKacwsBaJC9qENGbuN3AU9OHVwNEsLW/QoMOhhKhs9RiAo
+ B1ojnxSEVP+ovRju1RwLZUBbfz8XATXwUzCo/A12iEf15YvbjAJGgz6cN9rMpqHEZkQyZh99cVW
+ O211hxPG1BNtLv6po23GW9TTmSp7r6Pql3AaKXpj8Xo/B18gADyzA3gDwUtbXoHVHGsggfiSevE
+ DS6tuGjfczqhT3UWBpQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_06,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 impostorscore=0
+ lowpriorityscore=0 bulkscore=0 malwarescore=0 spamscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150011
 
-Hi Ka Ho,
 
-On Tue, Nov 17, 2026 at 7:37 PM Kaho Jiang <kj2864@nyu.edu> wrote:
- > ceph_con_in_msg_alloc() can reuse a message whose middle buffer is too
- > small for the incoming middle length. The receive path copies that
- > many bytes into the buffer, causing a slab out-of-bounds write.
 
-Thanks for the report and the patch, and no worries about the Cc.
+On 11/9/2026 6:38 PM, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issues to consider:
+> - [Low] dt-bindings: arm: arm,mpam-msc: 4-cell reg on 1-cell bus in
+>    example
+> - [Low] dt-bindings: arm: arm,mpam-msc: missing top-level required
+>    property list
+> - [Low] dt-bindings: arm: arm,mpam-msc: property order and unused labels
+>    in example
+> --
+> 
 
-The bug is real. I reproduced it with a fake msgr1 monitor that sends
-two AUTH_REPLY messages, the first with a 64-byte middle segment and the
-second with a 4096-byte one. The mon client reuses monc->m_auth_reply
-for every AUTH_REPLY, so the second middle is received into the 64-byte
-buffer allocated for the first one:
+The v6 addresses all points:
 
-   BUG: KASAN: slab-out-of-bounds in _copy_to_iter+0x96a/0x1950
-   Write of size 4096 at addr ffff88810254d600 by task kworker/1:2/2520
-   ...
-   The buggy address is located 0 bytes inside of
-    allocated 64-byte region [ffff88810254d600, ffff88810254d640)
-
-However, the same issue is already fixed in the ceph-client testing
-branch by
-
-   5d2e1e3b4ae8 ("libceph: refresh middle buffers for incoming messages")
-
-which carries the same Fixes: tag and Cc: stable, and makes the same
-change: when the reused message's middle buffer is smaller than
-middle_len, it is put and a new one is allocated. Your patch does not
-apply on top of the testing branch because of that commit.
-
-For the record, I ran your patch on a mainline-equivalent base (the
-testing branch with 5d2e1e3b4ae8 reverted) with a KASAN kernel against
-the fake monitor, with middle sizes 64 -> 4096, 4096 -> 64 -> 4096,
-64 -> 0 -> 4096 and 1 -> 65536. It removes the out-of-bounds write in
-all four cases and every middle segment passes its CRC check, the same
-as with 5d2e1e3b4ae8. Without either fix, the first case gives the
-KASAN report above.
-
-So I think this one can be dropped in favour of 5d2e1e3b4ae8.
+- Add a top-level required list for compatible and reg, since the
+   driver needs the MMIO resource at probe time.
+- Change the cache controller's reg to <0x30000000 0x2000> to match
+   the example bus's one address cell and one size cell.
+- Move reg and ranges immediately after compatible and remove the
+   unused L3 and ddr_msc labels.
 
 Thanks,
-- Xiubo
+Yin
 
+> commit fcdcd9b567c42204dbc32cc6d1155a3dddba1926
+> Author: Rob Herring <robh@kernel.org>
+> 
+> dt-bindings: arm: Add MPAM MSC binding
+> 
+> This commit adds the Devicetree binding schema for Arm Memory System
+> Resource Partitioning and Monitoring (MPAM) Memory System Component (MSC)
+> nodes.
+> 
+>> diff --git a/Documentation/devicetree/bindings/arm/arm,mpam-msc.yaml b/Documentation/devicetree/bindings/arm/arm,mpam-msc.yaml
+>> new file mode 100644
+>> index 0000000000000..b52599b47a1cd
+>> --- /dev/null
+>> +++ b/Documentation/devicetree/bindings/arm/arm,mpam-msc.yaml
+>> @@ -0,0 +1,62 @@
+> [ ... ]
+>> +properties:
+>> +  compatible:
+>> +    oneOf:
+>> +      - const: arm,mpam-msc                   # Further details are discoverable
+>> +      - items:
+>> +          - const: arm,mpam-memory-controller-msc
+>> +          - const: arm,mpam-msc
+>> +
+>> +  reg:
+>> +    maxItems: 1
+>> +    description: A memory region containing registers as defined in the MPAM
+>> +      specification.
+>> +
+>> +  arm,not-ready-us:
+>> +    description: The maximum time in microseconds for monitoring data to be
+>> +      accurate after a settings change. For more information, see the
+>> +      Not-Ready (NRDY) bit description in the MPAM specification.
+>> +
+>> +additionalProperties: false
+> 
+> [Severity: Low]
+> Should this schema include a required section listing compatible and reg?
+> do_mpam_msc_drv_probe() unconditionally maps MMIO resource 0 when probing
+> DT MSC nodes, so nodes omitting reg will pass dtbs_check and then fail to
+> probe at runtime.
+> 
+>> +
+>> +examples:
+>> +  - |
+>> +    L3: cache-controller@30000000 {
+>> +        compatible = "foo,a-l3-cache", "cache";
+>> +        cache-level = <3>;
+>> +        cache-unified;
+>> +        reg = <0x0 0x30000000 0x0 0x2000>;
+>> +        ranges = <0x0 0x30000000 0x2000>;
+>> +        #address-cells = <1>;
+>> +        #size-cells = <1>;
+> 
+> [Severity: Low]
+> Should reg in cache-controller@30000000 be <0x30000000 0x2000>?  The
+> default example bus uses #address-cells = <1> and #size-cells = <1> (as
+> used by ranges here and by msc@40000000 below), so a 4-cell reg is parsed
+> as two regions starting at 0x0 and triggers a dtc simple_bus_reg unit
+> address mismatch warning during dt_binding_check.
+> 
+>> +
+>> +        msc@0 {
+>> +            compatible = "arm,mpam-msc";
+>> +            reg = <0x0 0x2000>;
+>> +            arm,not-ready-us = <1>;
+>> +            /* CPU affinity implied by parent cache node  */
+>> +        };
+>> +    };
+>> +
+>> +    ddr_msc: msc@40000000 {
+>> +        compatible = "arm,mpam-memory-controller-msc", "arm,mpam-msc";
+>> +        reg = <0x40000000 0x1000>;
+>> +        arm,not-ready-us = <10>;
+>> +    };
+> 
+> [Severity: Low]
+> This isn't a bug, but scripts/dtc/dt-check-style reports two style issues
+> in this example: in cache-controller@30000000, reg and ranges should come
+> immediately after compatible before cache-level and cache-unified, and the
+> unused labels L3 and ddr_msc should be dropped.
+> 
 
-
-On 12/14/26 8:29 PM, Jerry Jiang wrote:
-> Hi libceph maintainers,
-> 
-> I wanted to ask if anyone has taken a look at the issue? Please let me
-> know if any issues arise from my patch and what I need to fix.
-> I also want to apologize to Xiubo, I accidentally left you off in the
-> email, my apologies.
-> 
-> Sincerely
-> Ka Ho
-> 
-> 
-> On Tue, Nov 17, 2026 at 7:37 PM Kaho Jiang <kj2864@nyu.edu> wrote:
->>
->> ceph_con_in_msg_alloc() can reuse a message whose middle buffer is too
->> small for the incoming middle length. The receive path copies that
->> many bytes into the buffer, causing a slab out-of-bounds write.
->>
->> BUG: KASAN: slab-out-of-bounds in _copy_to_iter (lib/iov_iter.c:77 ./include/linux/iov_iter.h:86 ./include/linux/iov_iter.h:308 ./include/linux/iov_iter.h:332 lib/iov_iter.c:197)
->> Write of size 4096 at addr ffff888023765000 by task kworker/1:3/4983
->> CPU: 1 UID: 0 PID: 4983 Comm: kworker/1:3 Not tainted 7.4.0-rc3-g666539eecdf4 #1 PREEMPT(full)
->> Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
->> Workqueue: ceph-msgr ceph_con_workfn
->> Call Trace:
->>   <TASK>
->>   dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
->>   print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
->>   kasan_check_range (mm/kasan/generic.c:186 mm/kasan/generic.c:200)
->>   __asan_memcpy (mm/kasan/shadow.c:106 (discriminator 1))
->>   _copy_to_iter (lib/iov_iter.c:77 ./include/linux/iov_iter.h:86 ./include/linux/iov_iter.h:308 ./include/linux/iov_iter.h:332 lib/iov_iter.c:197)
->>   simple_copy_to_iter (./include/linux/uio.h:228 net/core/datagram.c:521)
->>   __skb_datagram_iter (net/core/datagram.c:435 (discriminator 1))
->>   skb_copy_datagram_iter (net/core/datagram.c:535)
->>   tcp_recvmsg_locked (./include/linux/skbuff.h:4268 net/ipv4/tcp.c:2851)
->>   tcp_recvmsg (net/ipv4/tcp.c:2955)
->>   inet_recvmsg (net/ipv4/af_inet.c:894 (discriminator 1))
->>   sock_recvmsg (net/socket.c:1154 (discriminator 1) net/socket.c:1176 (discriminator 1))
->>   ceph_tcp_recvmsg (net/ceph/messenger_v1.c:34)
->>   read_partial_message_chunk (net/ceph/messenger_v1.c:975 net/ceph/messenger_v1.c:964)
->>   ceph_con_v1_try_read (net/ceph/messenger_v1.c:992 net/ceph/messenger_v1.c:1245 net/ceph/messenger_v1.c:1417)
->>   ceph_con_workfn (net/ceph/messenger.c:1576)
->>   process_one_work (kernel/workqueue.c:3495)
->>   worker_thread (kernel/workqueue.c:3578 kernel/workqueue.c:3659)
->>   kthread (kernel/kthread.c:436)
->>   ret_from_fork (arch/x86/kernel/process.c:158)
->>   ret_from_fork_asm (arch/x86/entry/entry_64.S:245)
->>   </TASK>
->> Kernel Offset: disabled
->>
->> Release the existing buffer if its capacity is smaller than the
->> incoming middle length, then allocate a new buffer through the
->> existing allocation path.
->>
->> Fixes: bb257664f748 ("ceph: simplify ceph_msg_new")
->> Cc: stable@vger.kernel.org
->> Reported-by: co+a9f1a2fc804a2921@bugs.sh
->> Assisted-by: LLM
->> Signed-off-by: Kaho Jiang <kj2864@nyu.edu>
->> ---
->>   net/ceph/messenger.c | 4 ++++
->>   1 file changed, 4 insertions(+)
->>
->> diff --git a/net/ceph/messenger.c b/net/ceph/messenger.c
->> index 212e7797f9e4..ccb650708663 100644
->> --- a/net/ceph/messenger.c
->> +++ b/net/ceph/messenger.c
->> @@ -2098,6 +2098,10 @@ int ceph_con_in_msg_alloc(struct ceph_connection *con,
->>          }
->>          memcpy(&con->in_msg->hdr, hdr, sizeof(*hdr));
->>
->> +       if (con->in_msg->middle && middle_len > con->in_msg->middle->alloc_len) {
->> +               ceph_buffer_put(con->in_msg->middle);
->> +               con->in_msg->middle = NULL;
->> +       }
->>          if (middle_len && !con->in_msg->middle) {
->>                  ret = ceph_alloc_middle(con, con->in_msg);
->>                  if (ret < 0) {
->> --
->> 2.43.0
->>
+-- 
+Thx and BRs,
+Yin
 
