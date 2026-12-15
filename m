@@ -1,60 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797297486;
-	b=lFMzMT+Ue5ATb8gtHTtMh0OoQLR2+kCp4DjDsbV9Yry71RB15SkJ/tbMMR+TEPLdgNWQ
-	 LbsKSmrKzIOOJkzQRiMjT3GFPUXNjLVL8hAxn64mpeFJeFTncsFXp/wgLXeZVp2/4gbYt
-	 CgIe/1OaGbluddnlSKmN0/S2AsFC7hhzyccpRTxELnBmW7ej6so681G5lWFEieGo/g+nO
-	 AnAMWCEbzT1oBlt9WS00IlkeLEmASf7HB2o3pykvWJKn9YceiDmBq6ddQWnyp08EQbkDi
-	 wxzqxFw/CWXp9QBHDk9MDNe4hfhkBRTZCjeJTLXWVkMKukp0JkrDSMIY9WHvsv7WGww==
+	b=YSDKNtmq/zE3wZO3IZZ9bYTGoDYgK4/UQQyncscozZTziBB+YKcX6SX0fAv962eQVmqj
+	 tIIeXJmsY8CRbrAPe4N3Ho+iT0AV5azskg24uXYeUTgKahJzR+28WR6aHuHe6m6kD1QKH
+	 AX0lOkCWmJOYbd2wYd9HlkGaJvezuorpDLjGzmtxN73Liq6E2wSgdGeq5zQ+5sBkr+uXD
+	 V4rIBuXYX3bAgRfAfijO3ZktUiRqYIoIsrmTRTJvdJWZz24qCiqqYuw9sUrjMucIr3TwL
+	 OyNYrSLEzG0dEW5B9801WCJasOonxhOlsnWsq88fSPhV1I3RNpQklzIm056CXrX/v/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797297486;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=iwkCOS6Tlh9iNNOg/RYfNn0/oAN5RrvxazcADRDFY4c=;
-	b=mMXeLa1JWjNBO3mCEzi1W8V3kFIb/lGetrOJv2UlLLuO5hZs663I8RTZz1R6Eja8R/l8
-	 0yP7sBM/Pkjf1XoAShn9qUdgvR5QVmU2O/fGK4+d+B4EnXCymHTdxli+tPUf7bPYzlsUy
-	 JST76bbCzJDOl3qfxKKlFwzrXJDjTOAT2cWvqwCj3wlL9AgMx4VGgzJ6/q/AwukdU9WHZ
-	 pepklxwsfIgZllvVVwj2LS+K5hJ7oKpQHSxr7ANn/a6T7OXx6ysw0GMUeCr56JfVFh3zU
-	 GhIjP/xyKkb0llT/ROEqRrZnUg7TknbDKLEQLtoggzf1U5y1RZQMg7H8Gi7zy6SgkGw==
+	bh=Wt6T0eyd8LxKmFLfv436v6OcGs/7fDM0xPyNnmAdr5E=;
+	b=q2WwDnbiVsCzhBj1fSQ3UADgdR8tEH/2q7ZR98d09USkC58lEnBOmsoNHNeU+j6mtSi4
+	 pw39kg70pNOT5DRACx61gOSrlqkJ33aboZ66dXVqLs8zkr6aHN6KF4MPRt1iu6YYiSAsR
+	 7+4nL7elNLvgb/m5Euw7aTqH21VqGL1B2g6daxNQf3GcEYAg8Ym0Vg/HMT14enJC9TD6X
+	 bzlfUls6Q+c5EAinP5Y8SZFBg+bG+hLltyerZi5Id/e0HDa8m9Op31SDYHxlHWLNc2ZmL
+	 K6MiZ0up/4xF00tybcdcCwMz8Ujsqcx9Eiso/AoO/FLrnu7luljUybb+TKb0psa6yiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=nnix56md6zh4jjavubu4q34jam.protonmail2 header.b=FCYuuaL8;
-	arc=none smtp.remote-ip=185.70.43.19
-Received: from mail-4319.protonmail.ch (mail-4319.protonmail.ch [185.70.43.19])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67722606A337;
-	Tue, 15 Dec 2026 01:18:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67722606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=nnix56md6zh4jjavubu4q34jam.protonmail2 header.b=FCYuuaL8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=nnix56md6zh4jjavubu4q34jam.protonmail2; t=1797297484;
-	x=1797556684; bh=iwkCOS6Tlh9iNNOg/RYfNn0/oAN5RrvxazcADRDFY4c=;
-	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
-	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
-	 Message-ID:BIMI-Selector;
-	b=FCYuuaL8Ul6SdxG/vEIL9KMqUdRgIWxNS2jtTU2bepzjeWwkQZhiJwA14xwb33H3Z
-	 Zp78LeDv5O5TGtBm7yxOAOKpI6VuSp2zku3V4/QVHLOYbLh4U1d+kn2g69hzGHJTu7
-	 bug9ua/sAKG/irBN2P/6i10+Cp27VK3uyzGvMxdaXpGOhtJ6aznz3A6QJuOHicckW7
-	 XqN0InoMhIQltq8Gump0G52M/oW1PwywROw/wutQPHyWnn5LhJAID5FY3/AeL6fsjE
-	 DMPEoqftDD9hyFwqVtw/t9Jv1Km/dGcvdW+zz6zxK5DkJ2TL2nMLR+E/kAslvpvgLz
-	 q3YogTb9dlU0A==
-Date: Tue, 15 Dec 2026 01:18:00 +0000
-To: liubaolin <liubaolin12138@163.com>
-From: Ernest Borowski <ernest.borowski.git@proton.me>
-Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org
-Subject: Re: [PATCH v9 16/18] ntfs: write through the page cache when direct I/O hits a hole
-Message-ID: <179729747704.1294763.6544279161872705338.b4-reply@b4>
-In-Reply-To: <fe5dbec7-e870-4da8-93a2-7078ee17cc00@163.com>
-References: <20261211-b4-ntfs-delalloc-fixes-v9-0-989a44664d2d@proton.me> <20261211-b4-ntfs-delalloc-fixes-v9-16-989a44664d2d@proton.me> <fe5dbec7-e870-4da8-93a2-7078ee17cc00@163.com>
-Feedback-ID: 236360163:user:proton
-X-Pm-Message-ID: 954200b0c2843fb7553dc4cbc96ec0b6ab2b3d2b
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 79B2C606A31D;
+	Tue, 15 Dec 2026 01:18:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 79B2C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 5ceb8e68f82511f19a56ed5b684f684d-20261215
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:f1bc34c3-d61c-468d-b3ad-9c06463862ce,IP:0,U
+	RL:0,TC:0,Content:-5,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:-5
+X-CID-META: VersionHash:7db8b62,CLOUDID:7518f2b39341934be2b7e92cc9107b82,BulkI
+	D:nil,BulkQuantity:0,SF:81|82|102|136|865|898,TC:nil,Content:0|15|50|99,ED
+	M:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0
+	,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 5ceb8e68f82511f19a56ed5b684f684d-20261215
+X-User: huxiaoying@kylinos.cn
+Received: from thinksys.. [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <huxiaoying@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1710099063; Tue, 15 Dec 2026 09:17:58 +0800
+From: Tom Hu <huxiaoying@kylinos.cn>
+To: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Rong Zhang <i@rong.moe>,
+	Mark Pearson <mpearson-lenovo@squebb.ca>,
+	Henrique de Moraes Holschuh <hmh@hmh.eng.br>,
+	"Derek J . Clark" <derekjohn.clark@gmail.com>,
+	Hans de Goede <hansg@kernel.org>,
+	platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v6 1/2] platform/x86: thinkpad_acpi: Update charge_stop only after it was applied
+Date: Tue, 15 Dec 2026 09:17:53 +0800
+Message-Id: <20261215011754.1036533-2-huxiaoying@kylinos.cn>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261215011754.1036533-1-huxiaoying@kylinos.cn>
+References: <20261215011754.1036533-1-huxiaoying@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,15 +74,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-Hi Baolin,
+The charge_stop_threshold store writes the new value into the cached
+battery_info before the EC has accepted it.  If the ACPI call fails,
+the cache and the hardware disagree, and subsequent charge_start
+writes are validated against the stale-not-applied value.
 
-You are right, the check above returns -EAGAIN for such a write under
-the same hold of the lock. v10 returns -ENOTBLK there and has a new
-comment.
+Move the cache update after a successful EC write and report -ENODEV
+on failure, matching the charge_start path.
 
-Thanks,
-Ernest
+Fixes: 2801b9683f74 ("thinkpad_acpi: Add support for battery thresholds")
+Reviewed-by: Rong Zhang <i@rong.moe>
+Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+Signed-off-by: Tom Hu <huxiaoying@kylinos.cn>
+---
+Changes in v6:
+- Use "Tom Hu" in From: and Signed-off-by: to match the sender
+  name (Ilpo Järvinen).
+- No code changes.
+
+Changes in v5:
+- Add the missing Fixes: tag.
+- No code changes.
+
+ drivers/platform/x86/lenovo/thinkpad_acpi.c | 9 ++++-----
+ 1 file changed, 4 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/platform/x86/lenovo/thinkpad_acpi.c b/drivers/platform/x86/lenovo/thinkpad_acpi.c
+index 4f81855ad721..8fc5569131f6 100644
+--- a/drivers/platform/x86/lenovo/thinkpad_acpi.c
++++ b/drivers/platform/x86/lenovo/thinkpad_acpi.c
+@@ -9847,16 +9847,15 @@ static ssize_t tpacpi_battery_store(int what,
+ 			return -EINVAL;
+ 		if (value < battery_info.batteries[battery].charge_start)
+ 			return -EINVAL;
+-		battery_info.batteries[battery].charge_stop = value;
+ 		/*
+ 		 * When 100 is passed to stop, we need to flip
+ 		 * it to 0 as that the EC understands that as
+ 		 * "Default", which will charge to 100%
+ 		 */
+-		if (value == 100)
+-			value = 0;
+-		if (tpacpi_battery_set(THRESHOLD_STOP, battery, value))
+-			return -EINVAL;
++		if (tpacpi_battery_set(THRESHOLD_STOP, battery,
++				       value == 100 ? 0 : value))
++			return -ENODEV;
++		battery_info.batteries[battery].charge_stop = value;
+ 		return count;
+ 	default:
+ 		pr_crit("Wrong parameter: %d", what);
+-- 
+2.34.1
 
