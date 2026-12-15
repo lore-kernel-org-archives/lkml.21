@@ -1,63 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.133
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350527;
-	b=arJ76dLGEka+jCaMlU1nLQ1BdS28ufL2BOHf67CYSVLMrmLNMfFYUlv77pmJUHzXxfyT
-	 WN+tRRleuNavQSBO+q04R0uZyqlhdURF6hxT2jg9f9rUEifYmkazapmGjPcpU36Fg8zxv
-	 DLfvibUFzBsMbjItFx0TP+slqdM8IA9DiqKDRk7fw6OC7X0MFIqAXhZZ8NHydcMf27C3W
-	 JJt13Zt7IMafCx86n8O+xIN3ZDDjSsEvLTAA/VNyuFwjgipnk1m5Z9xlnFgxS6n87gVlQ
-	 PQk3TU3i/izIQEGV1IBF45/0jT0oVjx+mpyqSnyGGFxNDqVKdG0RNrIgZ2u7MBs9Paw==
+	t=1797350552;
+	b=UeIoGzxOPRvfMhae4CZCZAQ7NsaE9dtVSAQk3awzdidS6PWV2qEyTkS1dsUbTdm0JVnE
+	 XryvLgDXy+BFSjdGM4SMSTGapW5WhORHRSfyJ/W+pF0421Pkgw9SDL6tEuqOoau5enT0z
+	 lMa2kSCnYXp7o0puP+8EmhuLf/4sf4S4M/y0W+lzzDeHstEwLoZzS4ufWdUx0d1QMHDFf
+	 y027hvbM0bEInycLKMylrCDcEai+NAdLWrcckRymM/bbaKJsOJ8JvgSp9JvyxNoCTb/GH
+	 ECxCqOu177Pwha2Ib+r8joRH5yNY9GRqUSK3F/PkcsNGJuTV8ja3pz/jbpIg/p+LTdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350527;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350552;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
 	 Content-Disposition:In-Reply-To;
-	bh=wnTyhLQsRUbk522+x1XycT27iMSaMUm1PDjUAqEZw48=;
-	b=2f04m5xCYHuFOLuonirxqb9sqzrHeJT5CqZ9VlxfQaeFvavfWFxd1bNRiu2QC4X88t9R
-	 8joOD0ahA/jT/0OfKdshqy9pYDVl4bgM0BjpEQegS5msRBkgUKwiku8UJ7DIhENj4nl8Q
-	 hoi05QaD4kmRugnci6WUzwJQPl95Ruwc+Ua0CX5WRFZsyKMKUN8APkrROhFb9PR+viuaN
-	 hvTIyBP7XHc9ajQe7jPhDnkMP6JuCK5I+VM5Ne/HRuF+a+DfJ5MqgktvVhjO7eDVOKElx
-	 r2lgAASNBKdgfSpy5mHtotyxNoHZGP94ym9uYffkxNNBEJl4AKiTaflk6Xx/HkFthqQ==
+	bh=rDtztS11tn/d7eGAwlu8ifgzjuU+iH3yPevgVdMTNgI=;
+	b=vyYnQT3SwvYvTeLTwWjDHbYTLvR7rxchVsbsoRSP/3MIavnlSEUz25MoGmkGGzcfKsvK
+	 86mXDuBil1IFDD5a5GXxhe+UbZfnfAN1ZoHl4M954zaj0+9kS+5NTf7hXAN9flZxf74Bn
+	 3Yo+8Z8oiBh4H8cOD96QvktAZrmoVfHv/Ymc8hG3yMnqyBo6OxnOCMhsDv+HS7Ex/X9zv
+	 Y8nK13yCN74i7L5xXcZZ7dar2WrnQV2XYLBr/vxvUDvoXBHzNSsmdy8JIw5FtvoYd0lq4
+	 ZAdUY2ywNwzpcxcl2ug56eHw9pjmAhZU3Iq7ouh1hqYiZDg8yhhDJWEqVhm+UGeZbxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=OlBd8CJv;
-	arc=none smtp.remote-ip=115.124.30.133
-Received: from out30-133.freemail.mail.aliyun.com (out30-133.freemail.mail.aliyun.com [115.124.30.133])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0ABB606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:02:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0ABB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rhss9cKY;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2FEA2606A31D;
+	Tue, 15 Dec 2026 16:02:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2FEA2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=OlBd8CJv
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797350521; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=wnTyhLQsRUbk522+x1XycT27iMSaMUm1PDjUAqEZw48=;
-	b=OlBd8CJvX0mxf1PGMneSSlL1qIlmMUk5JjUF4xJXLgvcHKTjsMT1e9KbSIcsjvFC/gq6VyFmQs7zHE3az3hkF8/MCFKlUnWzxMXlPl1F5d+zPBRwRm8OOz8VlsDZDYXyApiKuAZiYD29PVnuh9Tc34N/WeqmmPkLquEP6zXTeaY=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R131e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=feng.tang@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XHS7j4v_1797350519;
-Received: from localhost(mailfrom:feng.tang@linux.alibaba.com fp:SMTPD_---0XHS7j4v_1797350519 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 00:02:00 +0800
-Date: Wed, 16 Dec 2026 00:01:59 +0800
-From: Feng Tang <feng.tang@linux.alibaba.com>
-To: Leon Hwang <leon.hwang@linux.dev>
-Cc: Jia Zhu <zhujia.zj@bytedance.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Lance Yang <lance.yang@linux.dev>, Petr Mladek <pmladek@suse.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	"Paul E . McKenney" <paulmck@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] hung_task: honor the default kernel_sys_info mask
-Message-ID: <ayFkd1e80i11-eAz@U-2FWC9VHC-2323.local>
-References: <20261211103100.8425-1-zhujia.zj@bytedance.com>
- <20261211103100.8425-3-zhujia.zj@bytedance.com>
- <axyjaEx1EgPe20Qc@U-2FWC9VHC-2323.local>
- <12c6e46e-3f70-4b84-a1d2-ccc052f9cf7b@linux.dev>
- <ayCVVAHvHyCmCgAx@U-2FWC9VHC-2323.local>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=rhss9cKY
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id D81FA497;
+	Tue, 15 Dec 2026 08:02:28 -0800 (PST)
+Received: from localhost (unknown [10.2.196.114])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 23CCA3F632;
+	Tue, 15 Dec 2026 08:02:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797350551; bh=YFXU6IbLyxwTTPxoF7VZHGJzfoQcUzXTODlrFuaqsdY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=rhss9cKYPlZhn/GXXzflkGlRLcELsflB2MznITq80UOZl9Up/A7/5b1zUxOQdYoxf
+	 RTvo5WeUUK23rE2+UHUGj/euiTuwBxiguzynAPvt3plZAtab83WqcKH7a8ygujiEmq
+	 W6qO80kVKk8AnveC1nIx/zVDFROkbMQhFyUgpOfM=
+Date: Tue, 15 Dec 2026 16:02:28 +0000
+From: Leo Yan <leo.yan@arm.com>
+To: Puranjay Mohan <puranjay@kernel.org>
+Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	Rob Herring <robh@kernel.org>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	James Clark <james.clark@linaro.org>,
+	Kunal Pathak <kupathak@meta.com>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] perf: arm_brbe: Freeze on PMU overflow only when kernel
+ branches are recorded
+Message-ID: <20261215160228.GI7232@e132581.arm.com>
+References: <20261214143216.238361-1-puranjay@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,207 +66,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayCVVAHvHyCmCgAx@U-2FWC9VHC-2323.local>
+In-Reply-To: <20261214143216.238361-1-puranjay@kernel.org>
 
-On Tue, Dec 15, 2026 at 09:18:12AM +0800, Feng Tang wrote:
-> On Mon, Dec 14, 2026 at 10:07:13PM +0800, Leon Hwang wrote:
-> > On 2026/12/12 09:29, Feng Tang wrote:
-> > > On Fri, Dec 11, 2026 at 06:31:00PM +0800, Jia Zhu wrote:
-> > >> When hung_task_sys_info is unset, check_hung_uninterruptible_tasks()
-> > >> adds SYS_INFO_LOCKS before calling sys_info(). The nonzero mask bypasses
-> > >> the sys_info(0) fallback, so kernel_sys_info is ignored on hung task
-> > >> reports and before panic().
-> > >>
-> > >> Add sys_info_with_extra() to keep the default fallback inside sys_info
-> > >> while appending caller-supplied extra bits, and use it in hung_task.
-> > >>
-> > >> Fixes: 03ef32d665e8 ("sys_info: add a default kernel sys_info mask")
-> > > 
-> > > The patch looks fine to me. And is this really a fix? I think the commit
-> > > itself provides a basic function for other modules' use, while this
-> > > patch is an improvement for error-dump of task hung.
-> > > 
-> > > Also just curious, do you use an unified 'kernel_si_mask' to cover
-> > > multiple modules like task-hung, lockup, etc?
-> > > 
-> > Quick test for softlockup:
-> > 
-> > echo all_bt,mem > kernel_sys_info
-> > echo all_bt > softlockup_sys_info
-> > 
-> > sys_info() could dump all bt because all_bt is excluded in lockup and
-> > '__sys_info(si_mask ? : kernel_si_mask);'.
-> > 
-> > This issue should be fixed btw.
+On Mon, Dec 14, 2026 at 06:32:14AM -0800, Puranjay Mohan wrote:
+> BRBCR_ELx.FZP is set for every branch stack event, so the branch records
+> stop at the counter overflow, while the sampled IP and callchain are
+> taken when the interrupt is taken. Branches in between make the newest
+> branch record disagree with the callchain leaf.
+
+> The freeze keeps the overflow handler's branches out of the records,
+> which only matters when EL1/EL2 branches are recorded. With only EL0
+> recording enabled, neither the handler's branches nor the exception into
+> it and the return from it are recorded, since exception and exception
+> return records are only enabled together with kernel branches.
 > 
-> Good catch! I'll look into this, maybe one more 'exclude' parameter
-> besides the 'extra' parameter added by Jia. 
+> Set FZP only when the merged BRBCR value, which is shared by all events
+> on the CPU, enables EL1/EL2 recording.
 
-Draft patch is here, please help to review, thanks!
+I agree this improves user-only profiling. The kernel is a prohibited
+region for BRBE, and the PMUv3 driver already leaves PMCR_EL0.FZO clear,
+so counting can continue after overflow. Leaving FZP clear as well lets
+BRBE record branches up to IRQ entry from EL0, consistent with the
+sampled IP and the FP callchain.
 
----
-From 7c96405fd704ae5c5fb648bce9b5974749093bb6 Mon Sep 17 00:00:00 2001
-From: Feng Tang <feng.tang@linux.alibaba.com>
-Date: Tue, 15 Dec 2026 14:17:22 +0800
-Subject: [PATCH] watchdog: fix issues related about sys_info()
+> With FZP clear, BRBE is no longer
+> already paused when the interrupt handler calls brbe_disable(), but the
+> ISB in the PMCR write that follows it still orders the pause before the
+> records are read, so only the comment needs updating.
+> 
+> On a Neoverse V3AE system, with system-wide perf record -e br_retired:u
+> -j any,u --call-graph fp, llvm-profgen rejects 76% of the samples as
+> bogus traces with the freeze, and none without it.
 
-Leon raised an issue that default 'kernel_sys_info' could be misused
-in such scenario:
+A side topic, could llvm-profgen also check the callers if the leaf
+doesn't match? This might help with kernel profiling, where FZP
+stays set.
 
-"
-Quick test for softlockup:
+> Suggested-by: Kunal Pathak <kupathak@meta.com>
+> Signed-off-by: Puranjay Mohan <puranjay@kernel.org>
 
-echo all_bt,mem > kernel_sys_info
-echo all_bt > softlockup_sys_info
-"
+Seems it is good to add a Fixed tag, as Sashiko suggested.
 
-When a hard/soft lockup is detected, the watchdog may emit an all-CPU
-backtrace itself, either because the legacy sysctl asks for it or
-because the corresponding *_si_mask carries SYS_INFO_ALL_BT, and kernel
-then calls sys_info() with SYS_INFO_ALL_BT masked off, so that the
-backtrace is not done twice.
+> @@ -511,6 +511,10 @@ void brbe_enable(const struct arm_pmu *arm_pmu)
+>  		}
+>  	}
+>  
+> +	/* Freeze only if the overflow handler's branches can be recorded */
+> +	if (brbcr & BRBCR_ELx_ExBRE)
+> +		brbcr |= BRBCR_ELx_FZP;
 
-With commit 03ef32d665e8 ("sys_info: add a default kernel sys_info mask"),
-sys_info(0) will fall back to the default kernel_sys_info mask.
+Could we spell out why leave FZP clear for EL0-only recording?
 
-So in Leon's case, the sys_info() should do nothing by design, but it
-actually have both "all_bt,mem" handled again.
+        /*
+         * Set FZP when recording kernel branches to keep the overflow
+         * handler's branches out of the buffer.
+         *
+         * For userspace only recording, leave FZP clear. The kernel is
+         * a prohibited region for BRBE, so recording stops on IRQ entry
+         * from EL0. This keeps the branch history consistent with the
+         * sampled IP.
+         */
 
-Add sys_info_with_exclude() helper, which resolves the default-mask
-fallback first and then clears the bits the caller has already handled.
-
-It also fixes an issue of possible double all-cpu backtrace, e.g.  when
-	kernel_sys_info == "all_bt" && softlockup_sys_info == NULL
-
-Fixes: 03ef32d665e8 ("sys_info: add a default kernel sys_info mask")
-Reported-by: Leon Hwang <leon.hwang@linux.dev>
-Link: https://lore.kernel.org/lkml/12c6e46e-3f70-4b84-a1d2-ccc052f9cf7b@linux.dev/
-Signed-off-by: Feng Tang <feng.tang@linux.alibaba.com>
----
- arch/powerpc/kernel/watchdog.c | 18 ++++++++++++------
- include/linux/sys_info.h       |  1 +
- kernel/watchdog.c              |  6 ++++--
- lib/sys_info.c                 |  9 +++++++++
- 4 files changed, 26 insertions(+), 8 deletions(-)
-
-diff --git a/arch/powerpc/kernel/watchdog.c b/arch/powerpc/kernel/watchdog.c
-index 44f178e07531..afe2114747b2 100644
---- a/arch/powerpc/kernel/watchdog.c
-+++ b/arch/powerpc/kernel/watchdog.c
-@@ -204,6 +204,7 @@ static void watchdog_smp_panic(int cpu)
- 	unsigned long flags;
- 	u64 tb, last_reset;
- 	int c;
-+	bool all_cpu_bt;
- 
- 	wd_smp_lock(&flags);
- 	/* Double check some things under lock */
-@@ -236,8 +237,9 @@ static void watchdog_smp_panic(int cpu)
- 	pr_emerg("CPU %d TB:%lld, last SMP heartbeat TB:%lld (%lldms ago)\n",
- 		 cpu, tb, last_reset, tb_to_ns(tb - last_reset) / 1000000);
- 
--	if (sysctl_hardlockup_all_cpu_backtrace ||
--	    (hardlockup_si_mask & SYS_INFO_ALL_BT)) {
-+	all_cpu_bt = sysctl_hardlockup_all_cpu_backtrace ||
-+		    (hardlockup_si_mask & SYS_INFO_ALL_BT);
-+	if (all_cpu_bt) {
- 		trigger_allbutcpu_cpu_backtrace(cpu);
- 		cpumask_clear(&wd_smp_cpus_ipi);
- 	} else {
-@@ -251,7 +253,8 @@ static void watchdog_smp_panic(int cpu)
- 		}
- 	}
- 
--	sys_info(hardlockup_si_mask & ~SYS_INFO_ALL_BT);
-+	sys_info_with_exclude(hardlockup_si_mask,
-+			      all_cpu_bt ? SYS_INFO_ALL_BT : 0);
- 	if (hardlockup_panic)
- 		nmi_panic(NULL, "Hard LOCKUP");
- 
-@@ -374,6 +377,7 @@ DEFINE_INTERRUPT_HANDLER_NMI(soft_nmi_interrupt)
- 	unsigned long flags;
- 	int cpu = raw_smp_processor_id();
- 	u64 tb;
-+	bool all_cpu_bt;
- 
- 	/* should only arrive from kernel, with irqs disabled */
- 	WARN_ON_ONCE(!regs_irqs_disabled(regs));
-@@ -418,11 +422,13 @@ DEFINE_INTERRUPT_HANDLER_NMI(soft_nmi_interrupt)
- 
- 		xchg(&__wd_nmi_output, 1); // see wd_lockup_ipi
- 
--		if (sysctl_hardlockup_all_cpu_backtrace ||
--		    (hardlockup_si_mask & SYS_INFO_ALL_BT))
-+		all_cpu_bt = sysctl_hardlockup_all_cpu_backtrace ||
-+			    (hardlockup_si_mask & SYS_INFO_ALL_BT);
-+		if (all_cpu_bt)
- 			trigger_allbutcpu_cpu_backtrace(cpu);
- 
--		sys_info(hardlockup_si_mask & ~SYS_INFO_ALL_BT);
-+		sys_info_with_exclude(hardlockup_si_mask,
-+				      all_cpu_bt ? SYS_INFO_ALL_BT : 0);
- 		if (hardlockup_panic)
- 			nmi_panic(regs, "Hard LOCKUP");
- 
-diff --git a/include/linux/sys_info.h b/include/linux/sys_info.h
-index a5d0b1e684f4..af11f4b0d5d5 100644
---- a/include/linux/sys_info.h
-+++ b/include/linux/sys_info.h
-@@ -18,6 +18,7 @@
- #define SYS_INFO_BLOCKED_TASKS		0x00000080
- 
- void sys_info_with_extra(unsigned long si_mask, unsigned long extra);
-+void sys_info_with_exclude(unsigned long si_mask, unsigned long exclude);
- void sys_info(unsigned long si_mask);
- unsigned long sys_info_parse_param(char *str);
- 
-diff --git a/kernel/watchdog.c b/kernel/watchdog.c
-index b75564260562..715ea000b666 100644
---- a/kernel/watchdog.c
-+++ b/kernel/watchdog.c
-@@ -289,7 +289,8 @@ void watchdog_hardlockup_check(unsigned int cpu, struct pt_regs *regs)
- 			clear_bit_unlock(0, &hard_lockup_nmi_warn);
- 	}
- 
--	sys_info(hardlockup_si_mask & ~SYS_INFO_ALL_BT);
-+	sys_info_with_exclude(hardlockup_si_mask,
-+			      hardlockup_all_cpu_backtrace ? SYS_INFO_ALL_BT : 0);
- 	if (hardlockup_panic)
- 		nmi_panic(regs, "Hard LOCKUP");
- 
-@@ -909,7 +910,8 @@ static enum hrtimer_restart watchdog_timer_fn(struct hrtimer *hrtimer)
- 		}
- 
- 		add_taint(TAINT_SOFTLOCKUP, LOCKDEP_STILL_OK);
--		sys_info(softlockup_si_mask & ~SYS_INFO_ALL_BT);
-+		sys_info_with_exclude(softlockup_si_mask,
-+				      softlockup_all_cpu_backtrace ? SYS_INFO_ALL_BT : 0);
- 
- 		if (softlockup_panic && thresh_count >= softlockup_panic)
- 			panic("softlockup: hung tasks");
-diff --git a/lib/sys_info.c b/lib/sys_info.c
-index 6b829b0d417a..0e1cb45f15ee 100644
---- a/lib/sys_info.c
-+++ b/lib/sys_info.c
-@@ -165,6 +165,15 @@ void sys_info_with_extra(unsigned long si_mask, unsigned long extra)
- 	__sys_info((si_mask ? : READ_ONCE(kernel_si_mask)) | extra);
- }
- 
-+/*
-+ * 'exclude' is a bitmask of sys_info elements that have been handled and
-+ * should be skipped by __sys_info().
-+ */
-+void sys_info_with_exclude(unsigned long si_mask, unsigned long exclude)
-+{
-+	__sys_info((si_mask ? : READ_ONCE(kernel_si_mask)) & ~exclude);
-+}
-+
- void sys_info(unsigned long si_mask)
- {
- 	sys_info_with_extra(si_mask, 0);
--- 
-2.43.0
-
-
+Thanks,
+Leo
