@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.218
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.29
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797330629;
-	b=OvvqlrAGpKA9jDtKhSCed6m/+QFrc7CGY4KYzDpBYTRqTE337FgrnSIAw+Xl8pPlw+XW
-	 QJ/FYD4pX9w5rFyrytEy5o0fJFTMGe0W3cCYj+G15dw6f3G1I9SDsB1ifn62UdT/fIHiK
-	 srnKaahLIyzlAZFklHYSJt6IjznzG3S+yS1gLZLeysA2UU3+btOYgSYtrLinb4apWZXuf
-	 DtKIkcEx2Uml/MDNOlgwAIU04XrWTZFOCjiK2UcIhHBaZ7Xhtht5WTlMxI4dpI0k8gqNm
-	 RRYCAQgP0XTY0VYKWmlKbzQsWI/HwYftUBzUDIeaSMCPgA4W3hloDcOKal/Q/YktQlA==
+	t=1797330667;
+	b=l6iCgd7/jLgWyygON7rzB+wq4w904kg+kLjao1ggnRoYWtHAq8+UkIGIHW8v7PXg1waY
+	 0wtK3fYKfF4cmNVaEORCwtAgc4ho9HwxkZFqinuV3ea+0aO1T1IJU7Jny0FUmVUHQyd1i
+	 +SCIdXFzkauxiS6Sut9JtVW3fblJ9nm0d+tJjQo02E1bVlWZzvYjMl/mDYKseaCNk4FzT
+	 6QFFSHex5wfRl5jen0cEg5k6h0K5RZski5xzX63yA04sMUHbF7+3HxcVqdOZrztMJkX3/
+	 4eZGSRTjG4Ayu46gYGgKxfIllDo9DXeNSd0OSlviV26geVs5dUIRhIkBW8K1MzpwzTA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797330629;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797330667;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=AM5PlVkKsFcFQnsVhu0z9IHvYI8ckyCEBm1x6Szhkd8=;
-	b=m/etJ8weV28V6erwFaoiuodU7MUpPq9X5ZUhA/Brtt4+w4MoWjN/t9aq2lqClJihEq5i
-	 2sbGH6hVx19J6E8EGy3KYxohgNwGP+hz+h0yfLMIpFB9EI6j7DUxlC7akv+faxFwXEv6m
-	 oTV2B/wljYR98TRdzZaHad7Myk8d/i8DMTodQZ+yISAK8NcAr/6iqf3E3zZe+5q0fQcvq
-	 /BXVjqCV4YY6IjyL42/xTna+mu2QOEXRwjl4M8+rwoBdyG1dOpaAO46kO3LbbJbW1UTcD
-	 UUey+RaU5tb56ZdCWm8YzpLSehbjHq4YrKwNx2Hu2GJxu0ahgN0J645WGmM3tkoph8Q==
+	bh=bbBUWyzBME80CqICLHE+NSUtqOb//rkseijNf0ho5VI=;
+	b=YKhIzAoxwMZ+Y0PjAU7R0xRDU9xq9BYBu3Ye8Iboz8a7hzKTNyuXWr9EFqdfOKLvgGg2
+	 95vu+XF7byj2rEBW4vujGwliyyR0RoIkfCuwM1hbVdJttm+qPA2JnmHyXEQNrzyFRMWuU
+	 F/a65pS4utlaCpxELafcehgDYBmQdPykYbaN8lJdoos8Z+yM5twEn4PuG+PKJ2foPxjYJ
+	 71UKxrO1pDex3h6VUGqxkHypN3vls6KQFG7vReZ8FO3V1z0G3uB8IH/hlZiwK/dBX/Eer
+	 VeTD+iiBtyYLQLVsDRnO01F8dxmwSCI1TGPgBOFs1QWwXLdF/UJRIe2nEGHU9q7AhyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rrMn0KQ0;
-	arc=none smtp.remote-ip=95.215.58.218
-Received: from mta1.migadu.com (out-218.mta1.migadu.com [95.215.58.218])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=a1b7NTTH;
+	arc=none smtp.remote-ip=91.218.175.29
+Received: from mta0.migadu.com (out-29.mta0.migadu.com [91.218.175.29])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA08B606A322
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:30:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA08B606A322
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45BAD606A33A
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:31:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45BAD606A33A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rrMn0KQ0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=a1b7NTTH
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=7a5qtq/t5fT9Okx+5DvnMyjjcX1ztOA+Zni/ZjSWVzg=;
+DKIM-Signature: a=rsa-sha256; bh=/IDlpU36lyJT95bX+RgLqcebJW+dRX0oMu+R6gpXmhQ=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797330626; v=1; x=1797935426;
- b=rrMn0KQ09okV0H0u1TP/rjukluZIVkbWCDoPWneaToSzRUtLypdXJdb9q3/d7j0aGwZAU6m8
- AmF+RJAL/dqgFGzLq9AbrynpFWxueY6RLzpvYJh8Ucs8MqCaoojYzbSOi448hnRHCh14RW0N6d4
- oAH7GVeZZlS5k2DF/wzj4Ukw=
+ t=1797330665; v=1; x=1797935465;
+ b=a1b7NTTHkXvMdgUB8eqtTZAVgKO7Ly6D0zExsZ+p9yzV24XZFOL4DBRnxBsWEKH7oZQT5cKl
+ DDSlBjmTUxNNIyleHQgv7nJZHvzZt/0jn6+z++QXId2zmPdI6OaozbDwBuZqmNRX234k8f42pwZ
+ LVs/mhAAOO22xMDPyAmp2oB4=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 085cfa0aa7be9232;
-	Tue, 15 Dec 2026 10:30:20 +0000
-X-Mizu-Trace-ID: 085cfa0aa7be9232
+Received: by smtp.migadu.com with ESMTPS id 45e68bae0576a9c0;
+	Tue, 15 Dec 2026 10:30:38 +0000
+X-Mizu-Trace-ID: 45e68bae0576a9c0
 X-Migadu-Flow: FLOW_OUT
 From: Hongfu Li <hongfu.li@linux.dev>
-Date: Tue, 15 Dec 2026 18:29:38 +0800
-Subject: [PATCH 2/3] mm/memfd: charge shmem memfd folios to the mapping
- owner
+Date: Tue, 15 Dec 2026 18:29:39 +0800
+Subject: [PATCH 3/3] mm/hugetlb_cgroup: fall back to root when the mm has
+ no owner
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-b4-for-memfd-cgroup-v1-2-124d43ed4e63@kylinos.cn>
+Message-Id: <20261215-b4-for-memfd-cgroup-v1-3-124d43ed4e63@kylinos.cn>
 References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
 In-Reply-To: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
 To: Gerd Hoffmann <kraxel@redhat.com>, 
@@ -88,73 +88,63 @@ Cc: hongfu.li@linux.dev, dri-devel@lists.freedesktop.org,
  iommu@lists.linux.dev, linux-mm@kvack.org, kexec@lists.infradead.org, 
  linux-kernel@vger.kernel.org, Hongfu Li <lihongfu@kylinos.cn>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797330584; l=2049;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797330584; l=1977;
  i=lihongfu@kylinos.cn; s=20260915; h=from:subject:message-id;
- bh=giifb1TriHn5EI2s/tVS3MopBAp4CQalA/HkgipsoaU=;
- b=MT5KzHwpaVvbA2mE1IseTFw7EQOj3fAplAvj1jcyOyvrXv1AszvLNqPvF3U2b37WkwleKgG4u
- sdPXGJCeEMxBKBD9EZ87AUexSNrH6bggSS/1lmwwoIModm2ro9+z81e
+ bh=gPRe4z7KAudLuvh51LycXjlNsi7gOuuJ/gWFo2tEZ54=;
+ b=IBYo14jhzIH+LjuWmRoqRDEKoPZTDIEMvUygNKn/f/zNtYs6hJFtFOg0xaSdABEt4M747/Cmg
+ qbROWmtC0lxDdEkFDKS+Kz4Md21/PlxPKpnqYdeTUjuAorve7YiFTdh
 X-Developer-Key: i=lihongfu@kylinos.cn; a=ed25519;
  pk=rUpDSpB3neoNZRlGG6dHlFb3RepiJakcev+ucyqaZzw=
 
 From: Hongfu Li <lihongfu@kylinos.cn>
 
-When a shmem-backed memfd is mapped with IOMMU_IOAS_MAP_FILE and
-populated on first access, memfd_alloc_folio() calls shmem_read_folio().
-That path has no vma and no faulting task, so shmem_get_folio_gfp()
-derives fault_mm as NULL and the newly allocated folio is charged with
-mem_cgroup_charge(folio, NULL, gfp), which falls back to current->mm.
-For a kernel thread, current->mm is NULL, so the charge lands in
-root_mem_cgroup and the owner's memory.max is bypassed.
+When the mm has no owner, hugetlb_cgroup_from_mm() returns NULL and
+__hugetlb_cgroup_charge_cgroup() fails with -ENOMEM.
+mm_update_next_owner() clears mm->owner when the owner exits or execs
+and no other task can take over the mm. The mm_struct can still outlive
+its owner because other references keep it alive: iommufd records the mm
+that set up an IOMMU_IOAS_MAP_FILE mapping in iopt_pages->source_mm,
+held with mmgrab(), and passes it to the allocation when a kernel thread
+populates the mapping. The mapping can outlive the process that created
+it, for example when that process exits after the iommufd and mdev fds
+were inherited or passed to another process, or when it execs with those
+fds still open, leaving source_mm without an owner.
 
-memfd_alloc_folio() already receives the mm that owns the mapping from
-memfd_pin_folios(). Derive its memcg and run shmem_read_folio() inside a
-set_active_memcg() scope, so the charge no longer depends on current->mm.
+For such a mapping, the charge would fail with -ENOMEM even though the
+mapping can still be used. Fall back to root_h_cgroup for the hugetlb
+cgroup charge, and drop the now unreachable NULL check in
+__hugetlb_cgroup_charge_cgroup().
 
-Fixes: 89c1905d9c14 ("mm/gup: introduce memfd_pin_folios() for pinning memfd folios")
 Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
 ---
- mm/memfd.c | 13 +++++++++++--
- 1 file changed, 11 insertions(+), 2 deletions(-)
+ mm/hugetlb_cgroup.c | 7 +------
+ 1 file changed, 1 insertion(+), 6 deletions(-)
 
-diff --git a/mm/memfd.c b/mm/memfd.c
-index 5247001cd301..a151699cbdc5 100644
---- a/mm/memfd.c
-+++ b/mm/memfd.c
-@@ -18,6 +18,8 @@
- #include <linux/shmem_fs.h>
- #include <linux/memfd.h>
- #include <linux/pid_namespace.h>
-+#include <linux/memcontrol.h>
-+#include <linux/sched/mm.h>
- #include <uapi/linux/memfd.h>
- #include "internal.h"
- #include "swap.h"
-@@ -75,8 +77,9 @@ static void memfd_tag_pins(struct xa_state *xas)
- struct folio *memfd_alloc_folio(struct file *memfd, pgoff_t idx,
- 				struct mm_struct *mm)
- {
--#ifdef CONFIG_HUGETLB_PAGE
-+	struct mem_cgroup *memcg, *old_memcg;
- 	struct folio *folio;
-+#ifdef CONFIG_HUGETLB_PAGE
- 	gfp_t gfp_mask;
- 
- 	if (is_file_hugepages(memfd)) {
-@@ -170,7 +173,13 @@ struct folio *memfd_alloc_folio(struct file *memfd, pgoff_t idx,
- 		return ERR_PTR(err);
- 	}
+diff --git a/mm/hugetlb_cgroup.c b/mm/hugetlb_cgroup.c
+index 67446ad41757..51a62f4c4f09 100644
+--- a/mm/hugetlb_cgroup.c
++++ b/mm/hugetlb_cgroup.c
+@@ -292,7 +292,7 @@ static struct hugetlb_cgroup *hugetlb_cgroup_from_mm(struct mm_struct *mm)
+ 	if (mm)
+ 		task = rcu_dereference(mm->owner);
  #endif
--	return shmem_read_folio(memfd->f_mapping, idx);
-+
-+	memcg = get_mem_cgroup_from_mm(mm);
-+	old_memcg = set_active_memcg(memcg);
-+	folio = shmem_read_folio(memfd->f_mapping, idx);
-+	set_active_memcg(old_memcg);
-+	mem_cgroup_put(memcg);
-+	return folio;
+-	return task ? hugetlb_cgroup_from_task(task) : NULL;
++	return task ? hugetlb_cgroup_from_task(task) : root_h_cgroup;
  }
  
- /*
+ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+@@ -307,11 +307,6 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
+ again:
+ 	rcu_read_lock();
+ 	h_cg = hugetlb_cgroup_from_mm(mm);
+-	if (!h_cg) {
+-		rcu_read_unlock();
+-		ret = -ENOMEM;
+-		goto done;
+-	}
+ 	if (!css_tryget(&h_cg->css)) {
+ 		rcu_read_unlock();
+ 		goto again;
 
 -- 
 2.54.0
