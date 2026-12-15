@@ -1,61 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340620;
-	b=iaFuCW4d9BQnbV4gfG1808Y9wJKzIqWHWm3gMzdqeXdvESvSEscxbIXewJ+Sg8+Hw0yX
-	 FpM3YjBFMiCgbhBk3P73pgDboFGeE9H2fnAAY6OnaRQXw2sIuunyC1lzkSR6epgGdmqlE
-	 j4qU7cS0uSwQ1M5Yxt5mOoZZZmBs0Uq5ON/AQrlLik5DGTF4dLtTWsq1Q93UdEJ4aY8NJ
-	 Kz0elpotXcqczEGyCvs4tAglAXOovX6h75TF0NgGKxUWOlwAmI9EY1bZuc5jR/pcBBLWV
-	 U0eQsTbNmFptPwiNF7DEjkOPuReMOeTLP0lEYVZAfTwR60G0SV0v4kOz5SNimXJBZ8g==
+	t=1797340625;
+	b=xY7m6XeOttj4rorks510Wuz+VcXSRS296YbCAuuFTW0HGPGO401jMAEg5Jlv8qfE8fpd
+	 OwLid/J0TpQKyDaUDMO1s8GYRV9N+lG5FscD4FzDAHC/YWPL1jSzYsevjUT28dtuL/K93
+	 ce9Zc0vzVb+izSVXdPyaTmzccLqN0r8eMOuxbHNdeMZ6DFw90mgUrKXIzQOxPP1DyvA9L
+	 hCdo2UdRYsDHEiVLJ9jjsMfzxR5ls8uLnb4uM6qC8LJTTQUuP5xd14d8ufV7BoLkk8jKu
+	 1yK1rx287r4dXsq6cQVUqVt8NkyawbYJMDbF7Se5UZ21Hfdx3Jkyw1VU9l+EMks84xw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340620;
-	h=DMARC-Filter:DKIM-Signature:To:Cc:Message-Id:Mime-Version:
-	 X-Original-From:Content-Type:X-Lms-Return-Path:References:In-Reply-To:
-	 From:Subject:Date:Content-Transfer-Encoding:X-Mailer;
-	bh=/4yow9koYCKK14UB2iqBURzpYXcbON8vNW9Eey2xj28=;
-	b=AKCGPWs99CjymBAjMUCA+0PwG+G+XBXaC3Af0rF1iXxemmH5kf6z2PUW1MwW0IHkcxCn
-	 z6yVK+Af0tU85snmeM4CczjlFEktysnfCTGhgzsOAbVsLHlhODVdR3eMKc4l74xe8Yxoj
-	 QpgzUoFnF108Z9X8+WjPSMFzY/v6EyNQOxtjlKGClKSVO084+LBa3aprp3n9/vmgnwg7L
-	 YKeg72CqMtUTE1tPX/6JUWS6vZTd3777+H6DMYBhe+t9n3O8gFARWvLdvt7nasafU0URW
-	 MDk3I+9nSojhiUtd+R+W4b9QOFDCCOK2L2Cku0grWCkksSutDPJT079bjecTlfLAt/g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340625;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=WRbh0o/+UkeB6iUebF3/5nsVK4/Vy5Je7WwwM4/FMQI=;
+	b=HZwpfvviTlM3V8OKE277OQTokFx4OoPf5nceM5tZbmjEePq2rMH+k311j/3YwkCAkibh
+	 om7jkRenaz8puO44rSRfx/rhtpvuoiLjcDXwYKMhlCUX/3A4MkapTZH6MQOFX8R1xYOYS
+	 NaeIs4eKfRl4OJAfQ76+YM1M0vbYbHNHB6qR1DKL+C2dNeI3CutLQaYiJ5W55X/P6NnG8
+	 /lVmynzfCBC/zLTNIFC+FCc1cXFn0CidtPys9n4KGtsxYMvz+NS3sneokQ5FL3YxAwMAf
+	 mQYbjJ6l1jm7APrH7tRUuhmlECwj5afzS6Gp3tISnzK7xHUaThRrKz9V+zsccA6nJ0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="g/ciwUPa";
-	arc=none smtp.remote-ip=209.127.230.115
-Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsQGnQx7;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44BDD606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:16:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44BDD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8BED606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:17:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=g/ciwUPa
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797340607; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=/4yow9koYCKK14UB2iqBURzpYXcbON8vNW9Eey2xj28=;
- b=g/ciwUPabf9+oF0a3IQmHfzJg09nR7I4kBMguVT+pyH6ui5MSGLLiPAGhY5kJa6amyuebi
- 7HcgascX+b9v1/s7TebZpydEnA8g0NrRh+692kD/nGQO4rvVm3SUcwkEqxa92rPNd6TRk3
- 7AVDYg2Kul2F3+8SBeykYn1kI4qgHujjvi1dKUp9LVV+W+M9/onQkc7BAgyrWURBljZMCs
- x8atzOZpT0BshuIdxiAMaAbyqjyHS8as7dLEKmT5ZsvtuSesFGnIo6kRbSnnSyFeZLbC2Y
- XmgOuFlUANHjgZKnx507HNGx2fQwQbiB9YQx4yLVvFcU6k0wJ87G5B+7ngjZKA==
-To: "Andrew Morton" <akpm@linux-foundation.org>, 
-	"Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, 
-	"Bo Zhang" <zhangbo56@xiaomi.com>
-Cc: "Johannes Weiner" <hannes@cmpxchg.org>, 
-	"Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, 
-	"Shakeel Butt" <shakeel.butt@linux.dev>, 
-	"Axel Rasmussen" <axelrasmussen@google.com>, 
-	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
-	"Baoquan He" <baoquan.he@linux.dev>, 
-	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
-	"Yu Zhao" <yuzhao@google.com>, "wang lian" <lianux.mm@gmail.com>, 
-	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>
-Message-Id: <20261215131554.799168-3-liuxiang.277@bytedance.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HsQGnQx7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id EAE3D1F0156C;
+	Tue, 15 Dec 2026 13:17:04 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797340625;
+	bh=WRbh0o/+UkeB6iUebF3/5nsVK4/Vy5Je7WwwM4/FMQI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HsQGnQx7PUjQaN8atNzKHvYQT+VvE+N/b2sEckpR5wjHj29gVKjyT38ezJszEd53k
+	 1McpCkm7EGfPcYMtamF6y00xiJe4Gks22DaF+wSgFtUVKI/hfthxSpTmWQaJMMLTiW
+	 YQACYrJTLAzR1q8GPyi3leF0BZiYQVoTJ0DMRVvGW8qaD1xo5Az+r2a+CpbR6UFuZA
+	 NVodCc59cYTJi/AQ4+uhrz4L0nj+ho90nvk8b9oDaziLvdujQPUitjZFmOFRv4x+5k
+	 WAUKKHKQWt2oHk3NtHk8LOlWmEE/iMXVlZy18c4C8WL1UI3EkzLfkX48+EElf4DqpF
+	 WqMieveye2nBg==
+Date: Tue, 15 Dec 2026 14:17:02 +0100
+From: Frederic Weisbecker <frederic@kernel.org>
+To: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+Cc: David Hildenbrand <david@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Michal Hocko <mhocko@suse.com>, Kees Cook <kees@kernel.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Wanpeng Li <wanpeng.li@hotmail.com>,
+	Thomas Gleixner <tglx@kernel.org>, Rik van Riel <riel@redhat.com>,
+	Frederic Weisbecker <fweisbec@gmail.com>, linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] sched/cputime: Fix leaked and duplicated vtime at switch
+ and fork
+Message-ID: <ayE9zh6vO4_Kd-4l@localhost.localdomain>
+References: <20261210144948.361872-1-keisuke.nishimura@inria.fr>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,58 +74,113 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-X-Lms-Return-Path: <lba+26b213dbd+8870a7+vger.kernel.org+liuxiang.277@bytedance.com>
-References: <20261215131554.799168-1-liuxiang.277@bytedance.com>
-In-Reply-To: <20261215131554.799168-1-liuxiang.277@bytedance.com>
-From: "Xiang Liu" <liuxiang.277@bytedance.com>
-Subject: [PATCH v2 2/3] mm/mglru: drop set_initial_priority() from lru_gen_age_node()
-Date: Tue, 15 Dec 2026 21:15:53 +0800
-Content-Transfer-Encoding: 7bit
-X-Mailer: git-send-email 2.20.1
+MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261210144948.361872-1-keisuke.nishimura@inria.fr>
 
-Commit 30d77b7eef01 ("mm/mglru: fix ineffective protection calculation")
-added set_initial_priority(pgdat, sc) to lru_gen_age_node() to lower
-sc->priority on the first pass and avoid premature OOM when min_ttl_ms
-is enabled.
+Hi Keisuke,
 
-However, balance_pgdat() calls kswapd_age_node() before
-kswapd_shrink_node(), which is the only place that initializes
-sc->nr_to_reclaim.  On the first pass, sc->nr_to_reclaim is still 0
-(< MIN_LRU_BATCH), so set_initial_priority() in lru_gen_age_node()
-always returns early as a no-op.  On subsequent passes,
-lru_gen_shrink_node() already calls set_initial_priority() before
-shrinking.
+Le Thu, Dec 10, 2026 at 03:49:49PM +0100, Keisuke Nishimura a écrit :
+> With generic vtime, CPU time below TICK_NSEC stays pending in
+> task_struct->vtime. A forked child inherits the parent's pending vtime,
+> which is then accounted twice. As pointed out in a previous discussion
+> [1], prev's pending vtime is not accounted to the CPU's kcpustat at
+> context switch, and it is discarded at exit. The duplication at fork and
+> the loss at exit have opposite effects and can partly cancel out.
 
-Furthermore, the next patch caps the priority used by
-lruvec_is_reclaimable() at DEF_PRIORITY / 2, which is also the lower
-bound of set_initial_priority()'s [DEF_PRIORITY / 2, DEF_PRIORITY]
-clamping range, making set_initial_priority() in lru_gen_age_node()
-completely redundant.
+Those are two different issues, can you split fork/exit fixes in two patches?
 
-Remove the ineffective set_initial_priority() call from
-lru_gen_age_node().
+> 
+> If the accounted system time is zero (e.g., the pending vtime was
+> discarded), cputime_adjust() counts all runtime as user time. With many
+> short-lived children, this biases the children's times towards user
+> time.
+> 
+> Flush pending vtime when switching a task out. All CPU time accumulated
+> during its execution is accounted before it becomes inactive. Also,
+> clear the pending vtime of a new task.
+> 
+> To measure the effect, I ran UnixBench (spawn and shell1) and the GNU
+> coreutils 9.5 test suite ("make -j1 check-TESTS") on tmpfs in a QEMU/KVM
+> guest. The workloads ran on a nohz_full vCPU in an isolated cgroup v2
+> cpuset partition. UnixBench throughput is in loops per second (lps) for
+> spawn and loops per minute (lpm) for shell1. For coreutils, the last
+> column is the wall time of the test suite. The table shows the mean of
+> five runs.
+> 
+>                     GNU time        cgroup v2 cpu.stat
+> Workload  Kernel    user      sys      user    system   Throughput/Wall
+> spawn     Before  21.30s    8.69s     6.91s    23.09s         12701 lps
+>           Patch    6.85s   23.14s     6.84s    23.16s         12391 lps
+> shell1    Before  46.84s   13.15s    30.06s    29.94s         13166 lpm
+>           Patch   29.93s   30.06s    29.93s    30.07s         13248 lpm
+> coreutils Before  36.48s   16.72s    24.55s    29.64s            88.22s
+>           Patch   24.27s   28.67s    24.66s    29.26s            87.99s
+> 
+> In GNU time, user+sys is about the same on both kernels. Before the
+> patch, much of the system time is counted as user time. With the patch,
+> GNU time matches cgroup v2.
+> 
+> This bug was found with the help of verification and random testing. I
+> used coding agents to help write this patch.
+> 
+> Fixes: 2a42eb9594a1 ("sched/cputime: Accumulate vtime on top of nsec clocksource")
+> Link: https://lore.kernel.org/all/YzQB8afi2rCPvuC1@hirez.programming.kicks-ass.net/ [1]
+> Signed-off-by: Keisuke Nishimura <keisuke.nishimura@inria.fr>
+> ---
+>  kernel/fork.c          |  1 +
+>  kernel/sched/cputime.c | 12 ++++++++++++
+>  2 files changed, 13 insertions(+)
+> 
+> diff --git a/kernel/fork.c b/kernel/fork.c
+> index 5efceb8d58a7..ebf5efa58423 100644
+> --- a/kernel/fork.c
+> +++ b/kernel/fork.c
+> @@ -2229,6 +2229,7 @@ __latent_entropy struct task_struct *copy_process(
+>  	seqcount_init(&p->vtime.seqcount);
+>  	p->vtime.starttime = 0;
+>  	p->vtime.state = VTIME_INACTIVE;
+> +	p->vtime.utime = p->vtime.stime = p->vtime.gtime = 0;
+>  #endif
+>  
+>  #ifdef CONFIG_IO_URING
+> diff --git a/kernel/sched/cputime.c b/kernel/sched/cputime.c
+> index 17f3cbd5d403..035b483d44f7 100644
+> --- a/kernel/sched/cputime.c
+> +++ b/kernel/sched/cputime.c
+> @@ -1001,6 +1001,18 @@ void vtime_task_switch_generic(struct task_struct *prev)
+>  		__vtime_account_idle(vtime);
+>  	else
+>  		__vtime_account_kernel(prev, vtime);
+> +	if (vtime->utime) {
+> +		account_user_time(prev, vtime->utime);
+> +		vtime->utime = 0;
+> +	}
+> +	if (vtime->stime) {
+> +		account_system_index_time(prev, vtime->stime, CPUTIME_SYSTEM);
+> +		vtime->stime = 0;
+> +	}
+> +	if (vtime->gtime) {
+> +		account_guest_time(prev, vtime->gtime);
+> +		vtime->gtime = 0;
+> +	}
 
-Fixes: 30d77b7eef01 ("mm/mglru: fix ineffective protection calculation")
-Signed-off-by: Xiang Liu <liuxiang.277@bytedance.com>
----
- mm/vmscan.c | 2 --
- 1 file changed, 2 deletions(-)
+task_cputime()/task_gtime() already handles the pending utime/stime/gtime
+that is fed to cputime_adjusted(). It seems that we only lose the pending
+time on exit. So how about doing the above flush only when prev->state ==
+TASK_DEAD ?
 
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index fc8153cadeec..79cd1f5ab723 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -4564,8 +4564,6 @@ static void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc)
- 	if (!sc->may_writepage || !sc->may_unmap)
- 		return;
- 
--	set_initial_priority(pgdat, sc);
--
- 	memcg = mem_cgroup_iter(NULL, NULL, NULL);
- 	do {
- 		struct lruvec *lruvec = mem_cgroup_lruvec(memcg, pgdat);
+Thanks.
+
+>  	vtime->state = VTIME_INACTIVE;
+>  	vtime->cpu = -1;
+>  	write_seqcount_end(&vtime->seqcount);
+> -- 
+> 2.34.1
+> 
+
 -- 
-2.20.1
+Frederic Weisbecker
+SUSE Labs
