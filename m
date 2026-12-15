@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797328216;
-	b=F/IlLBHrX61/EAIRErnHoyGFWgiNCyNb6FN7WxIil08q50m/zL36ELbWb3RKnPpk4byg
-	 bmEqkIwVhXK+9rMLdVdCpM2ZsjOrMsnYV6r+yV4m3BF/NujvHeVn9ErdLwdv5t+Wzk4XQ
-	 KFfGBbv2XG//6d6TzMi03zlIMPTjBQ1JzNmRPGfMYHR/ZtiU1RfeKsYTwUiZn9zxkcXrV
-	 oL3jxQd10zHUfXa4c7r6D4L/hstNLRAw38BLrFQHxt8Giw9xaGLmpWJG2R1LqppUUC80E
-	 iD7zNIglAjJHEdkVYyM0nLRy+Umlkn4kk1OjwUtegLfyOafYgulMQAn5yMCyguE77CQ==
+	t=1797328224;
+	b=ZZ8WlqLeEsXw/wtvixqJoepTPdzkyjyUDwI9kVCOJWOlc6j8nuYzP24S350Zw1XrBeoh
+	 oeZzQiWt+8YW5cPbLxrzs9crUmyQwUmXKRQsZWT2h6FkxISZwfgDy12t/3j5lyj0YtPyJ
+	 OIS/Nim2rrVPuCL4JwfTHXAqWIJFIRu4oiZwHXHWZIYoW1dolA5NjB0HjpYH+cZuXdS3E
+	 qTIJTaby10iFGEbv7MeJVQsbztzKZ+8JelvN33OvPFXCnaN08DAZJaq8DFKf7g3OOPhch
+	 rn1kMZnePv77xTMzCjMC/HFlNfjvCUuXQDO+xBM3NUpFntChYb9FRPY4KSPelyALCvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328216;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=104jO6dqDG7yLx3UW1j57/PstOkC1duZG5oOnlGPxYw=;
-	b=lHhoKKVOz7c/lcyBvDRmdeEjimPBy8IcI8sWtJTPRBSoNP2aZwUZl+b4rlDeQLqaWNEi
-	 5I01v7fGkFucsei9a2HxQxl+QX3Sil0VqCobz/3d/C9TK2Gpk7j0s9Kq0b+vvqXeTQTVj
-	 ZwwdKWzo9f8UuLI21j2DwM9AV5jMWZSpO6wO8pw4An1qnmeA7vTg7s9CMm0SSsdLSSgZf
-	 WQ9dOL1Zz9WABYrP9ooQstQI5vCL8ZttMDld2fAlroaD7UmBO2NZSACtKsGYtkL3KDeZa
-	 QsHU2VYGiNP6ujOBUjQsB3DbvMi0krO9JZwtGZ+7JK0+ZdglnetahmXhup9R5pLV8IQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328224;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
+	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Last-TLS-Session-Version;
+	bh=iemMl4IabA4RI78fA3mPlkKxjfQAwxw1I4TIjhVvzgY=;
+	b=M7lsATk88TOJaGFzb1XqieIHj+pfkygVQJdLcUSA0fee2BrlkCGg1s+3meG6LAzlD9HM
+	 X84UsxpVPWzRmgLJV6AmnH30oHZsvLSREyeBglAcJqPN9t32N9SUjdBaetybomhgk5xSw
+	 bCa9jTzOsXQ1Lfsvnul+j/hxFAesmHVKJTcRkeBHALrGzYSFv0be/OQRsYSTGe2kAf1ac
+	 b86E+A3yZl32XC7CZLBS9vGNl8kgwDzU9C3w+x1ck0+nY5jR7J+bANNfJ4umec9FV/d8e
+	 ZOGzvu7f9jjt95EB/RXDBUXqTpVnK64PHwHdZpvQwC6ZbIcjYPCSVkoVTH1gvgkTxlg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=muoM3moK;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=U0qtnppF;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 024F4606A321;
-	Tue, 15 Dec 2026 09:50:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5A7E606A31D;
+	Tue, 15 Dec 2026 09:50:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5A7E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=muoM3moK
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8B13E1F01568;
-	Tue, 15 Dec 2026 09:50:13 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797328215;
-	bh=104jO6dqDG7yLx3UW1j57/PstOkC1duZG5oOnlGPxYw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=muoM3moKlt+YviAE8gn9xrGh9NjE01BUvvIZkbR4q/o68WUhvY8mjO7r5dzAO2DQX
-	 NawVwHY3HCyPMPQRr+7l65H6CboR2caQjhvdIMyyex54NdnK5hp/4zdPB69gbOv9Zn
-	 GrKCk4vkhKtxIgyUyk6rA2FWevP3ZDINmwjpzeIJ1adabSUXMCk+Ccfz0ufVUIQskN
-	 djethYw3xQcbenVsDkhOaHvZYR4mGKi8W2ZMOWDATnk4sNqAjPkgVgXzAn8PgMmRlh
-	 wCT/5i7k3EpKThPqlRiDVQgY/UyOhwsKLIojwlfZYb1zW2AJab/FV0SiTQ2dlW9QPE
-	 j/7GvmcbZYpvQ==
-Date: Tue, 15 Dec 2026 09:50:10 +0000
-From: Lee Jones <lee@kernel.org>
-To: Frank Li <Frank.li@oss.nxp.com>
-Cc: Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
-	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [RESEND v2 07/11] dmaengine: arm-dma350: Query
- dma_cookie_status() under vc.lock in d350_tx_status()
-Message-ID: <20261215095010.GU4353@kernel.org>
-References: <20261210200719.3541000-1-lee@kernel.org>
- <20261210200719.3541000-8-lee@kernel.org>
- <ayB16esf0g4TH6g5@lizhi-Precision-Tower-5810>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=U0qtnppF
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 1DC0F4E419C6;
+	Tue, 15 Dec 2026 09:50:22 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id DF2E060080;
+	Tue, 15 Dec 2026 09:50:21 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 37368103C1CAE;
+	Tue, 15 Dec 2026 10:50:15 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797328220; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding; bh=iemMl4IabA4RI78fA3mPlkKxjfQAwxw1I4TIjhVvzgY=;
+	b=U0qtnppFSbftGgbqYX9OSeq16H4vsKceea+neWqArs7/YeD172uBGAbVtci5Mnp+Tn3TNJ
+	asNrKCjSub0vKL+MN44GxDqTeeME+umvq2oSpl2JUoe2XybJBtJJ77xGUPGResXsAfzUHe
+	MVtw/YcR1yrY1WCEff7cVp3jPJvCoC7ygP9RpuLGEDP07RabmHwGOc97fTvjlUG9f49BPQ
+	apC63Hs2lvK0Bo/H5AZJAD371q1AluAEcjL4ButvjN5siNAkbrGW/8XbYXGaQw3lmJn83x
+	GVUtfQdRKuGIEv0FfWpY7OqEUkE/XwHDlFRiikoKamaBd0Kbfq18aIrPxD7VZQ==
+From: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
+Subject: [PATCH net-next v3 00/10] net: pse-pd: Preparation series for
+ supporting the TPS23861 controller
+Date: Tue, 15 Dec 2026 10:49:55 +0100
+Message-Id: <20261215-feat_tps23861-v3-0-a6c9edeaf9e8@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,30 +63,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayB16esf0g4TH6g5@lizhi-Precision-Tower-5810>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAEMNIWsC/2WNzQ7CIBAGX6XhLIYFC60n38MY05/FYhSagk1N0
+ 3eX4sXU45fdmZmJx8GgJ8dsJgOOxhtn4xC7jDRdZW9ITRs34YxLAMapxipcQ++5KCRQ1FWpBGg
+ GOZDI9ANqMyXfmVgM1OIUyOV78a/6jk1YdetvZ3xwwzulR0hEqvC/ygiUUdUWgjMhywLUqXYuP
+ IzdN+6Z7CP/5dWW55HPZdMKWemDkht+WZYPshFK2QgBAAA=
+X-Change-ID: 20261102-feat_tps23861-efa9731f0151
+To: Oleksij Rempel <o.rempel@pengutronix.de>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>
+Cc: roman@damex.org, maxime.chevallier@bootlin.com, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com, 
+ devicetree@vger.kernel.org, 
+ "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Netdev Sashiko <netdev-bot+sashiko@kernel.org>
+X-Mailer: b4 0.16.1-dev-17221
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, 14 Dec 2026, Frank Li wrote:
+Support for the TPS23861 controller spans more than 15 patches, so this
+work is first sent as a preparation series.
 
-> On Thu, Dec 10, 2026 at 08:06:09PM +0000, Lee Jones wrote:
-> > Calling dma_cookie_status() before acquiring dch->vc.lock in
-> > d350_tx_status() races with d350_irq() completing the active descriptor
-> > and starting the next queued transfer, causing d350_tx_status() to
-> > observe a stale DMA_IN_PROGRESS status and falsely return DMA_ERROR.
-> >
-> > Move the dma_cookie_status() call inside the dch->vc.lock critical
-> > section.
-> >
-> > Fixes: 5d099706449d ("dmaengine: Add Arm DMA-350 driver")
-> > Closes: https://sashiko.dev/#/bug/linux-524816d7-ed1c-4f2b-b4c3-65a7e8bb45a3
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Lee Jones <lee@kernel.org>
-> > ---
-> 
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+This series introduces new helpers for conversions between uA, uV and
+mW, adds VDD and VPWR power supply and performs some cleanups and a few
+changes in the TPS23881 driver.
 
-Thanks for all of these Frank.  Your efforts are appreciated.
+Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
+---
+Changes in v3:
+- Add a new patch to assert the reset in the unregister process
+- Add a new patch to avoid a theroetical int type size overflow
+- Add a missing header include
+- Link to v2: https://patch.msgid.link/20261207-feat_tps23861-v2-0-56cd36af4767@bootlin.com
 
--- 
-Lee Jones
+Changes in v2:
+- Update the vpwr supply description in the binding.
+- Rename the helpers
+- Move the sleep out of the reset
+- Link to v1: https://patch.msgid.link/20261202-feat_tps23861-v1-0-7d8320369817@bootlin.com
+
+---
+Kory Maincent (AddSecure) (10):
+      dt-bindings: pse-pd: ti,tps23881: Add VDD and VPWR regulator supply
+      net: pse-pd: Add a voltage check to avoid integer overflow
+      net: pse-pd: Add helpers to convert between mW and uA
+      net: pse-pd: si3474: Use new mW/uA conversion helpers
+      net: pse-pd: tps23881: Use new mW/uA conversion helpers
+      net: pse-pd: tps23881: Clean up register defines and comments
+      net: pse-pd: tps23881: Factor out power policy configuration
+      net: pse-pd: tps23881: Use fsleep instead of mdelay
+      net: pse-pd: tps23881: Add reset assert action on unregister
+      net: pse-pd: tps23881: Add support for Vdd and Vpwr power supply
+
+ .../bindings/net/pse-pd/ti,tps23881.yaml           | 17 +++-
+ drivers/net/pse-pd/pse_core.c                      | 41 +++++----
+ drivers/net/pse-pd/si3474.c                        |  6 +-
+ drivers/net/pse-pd/tps23881.c                      | 99 ++++++++++++----------
+ include/linux/pse-pd/pse.h                         | 36 ++++++++
+ 5 files changed, 126 insertions(+), 73 deletions(-)
+---
+base-commit: 5522001ea087422dccd05018e1b7ec9dc1060cd7
+change-id: 20261102-feat_tps23861-efa9731f0151
+
+Best regards,
+--  
+Köry Maincent, Bootlin
+Embedded Linux and kernel engineering
+https://bootlin.com
+
