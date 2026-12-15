@@ -1,57 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797312908;
-	b=glmi03csstIOAvaonRp5IyxIMRHza0UOsUkKOZ+ootBAWbkb4Aj6pB2SeB37U30b4mfi
-	 8N3NFQaL9D0xIioNJFMw3R31vZtpsX7O3DFJmLjnHl8Gc0cKml0c0mzyhnSavk/JqH9qq
-	 /q0cwIbw7O6MRI9Nrc7/7IfndR+ATvavq9iS3400JoDFxJMQriopBw5KYbgRT6tPLFArv
-	 S/lWClK/h4kPs6ANr0u/JFU+RbLv370HGpCFWdDhZfkGOsQsyGFFqp9qvhW365c0l5hrF
-	 x3nEsYICXGHid4ktajJgJbqEe5hFcn2QyyMrTEs9lZc9m8Q5KaEqrk88o1S9F4XRxuA==
+	t=1797313112;
+	b=x2Fhq1YYaqsvr/o0eN33T3zcg0tTpAJM01jNh+lQS9rgWM4dUcqKV8jdbWhiD5+KvEua
+	 Koik6EjzeKj8ftHPP89Euf/XrG0QYWE0uUpSUQrO1ylwrKz2BawXV1ji4MKpyTtXSmxA8
+	 c1xghJC6iKxOhcnZL3bFNrfhdarClxS7KB6nhURWQspbrTrXZCEO97xOrCok6lZ6MluWR
+	 FXQXAk/0BC0GRSdLv15JNc8C0GGfhSR+qduwqRqV1yKWK18HlXRRlkSLQ8x0WM5j4zRTH
+	 FD7L/MrJt4hHtdfRrh3Rc7EhNtPCGMxTDzkGaEycTsSWT1ZBWzwPoLWseYWwQ0TNBDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797312908;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=U0kbDQ2DfavA66iV73QjOgDFGwNZG5NpMnDT4wr6lP0=;
-	b=euVP9Bgr2CLDcWla2gk4oHZ2V7xhai41wBoxhLh7tvtQMAOfBxJJragu/NzwvAK++2XA
-	 Gj0GODrj7bFzBh0FJg5BLJFFXpeQ7kWNxi/G/mCHFFLhhHM5O1pZXENyRSSbrfV7jFakA
-	 MJgnaBS2chBDRRyu2juTykz5C31E6voRfaB3dRZs2glbv3WATX8nJILoQzhKW8TzTU77z
-	 ox5S4EpZos7cpETOr2wgDLQVtsx8CfMcckb1pRuR8uj8Sx/z6JtPD50YVjylWopQn9E99
-	 l/WU21kYvuWnHoaF1X4ClnIhFiQG/MswRMWd603CeT9dzWddzl+VGVTEat+rwu4UMSw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797313112;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=wW1J2Df/24iATh7TBz4t6FQe2H3lynAJLEErcczUaco=;
+	b=W2+8swnrf20Rn+G256QuD0ESv26eOYFhcY8fXE0MJszmDUozL6aYBH+nP8IWO+o7llfR
+	 5UFyiDgeLOlU3glX0lNXgh/ZOWhXTddLCK1xrt1aVoxHemFJgSS5WHVwlpy3zKL6PiwU+
+	 t7O7ZcCQsHky4gsLVbmzDHWEPLzL6OaI8a76+5DMswP+L8NHTIOovM1+b/IEbFAnY+RrZ
+	 4GJyBv7/naOmuEHli2eOB0W0jpIQT1AE3SNxCPAg/Rej4AZimH2d0ZankHpSEEHdS/Tk4
+	 LWKi/fVq3vaibTS+yZr15xoBx0p7+Kk8c0TIGvPga532JuV3CldaiXql5N9KCNoIQqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M2y+TeaU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=lP3Hk32M;
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC009606A31D;
-	Tue, 15 Dec 2026 05:35:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4632F606A31D;
+	Tue, 15 Dec 2026 05:38:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4632F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M2y+TeaU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5E6D1F00936;
-	Tue, 15 Dec 2026 05:35:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797312907;
-	bh=U0kbDQ2DfavA66iV73QjOgDFGwNZG5NpMnDT4wr6lP0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=M2y+TeaUnG6EU5d9dT2kHL1PXgi8NbmYbfsE2CwZge7VuX11Ck1Ihw8knirb7Ut/Z
-	 iNCDJT38DrxWq4bwT+9t5JorzQz5xw2BioXjgX+umQuEHN4ZBAhFXGD6V/Mua3UpF3
-	 7CUchDiPF21eHNH/fvGkVeRNhcui37Afnr60039T2HWFtPHP3FA42KAM5NzCQNEWlT
-	 G6d3lY4WAlFHvUtM3mhaDnjK7ICU6ejI1PxspLl0NOJGfSaOkl4FWcy/G2LnbZ9oQk
-	 rKHMQ61jWVzO3v3SKrfnA9VX1dFX71sUfAxd/UnokjYVXAVDMhCT7fG2ywKyiym8cl
-	 gK4bomWvXSdNg==
-Date: Tue, 15 Dec 2026 06:35:03 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Bhargav Joshi <j.bhargav.u@gmail.com>
-Cc: Tony Lindgren <tony@atomide.com>, Conor Dooley <conor+dt@kernel.org>, 
-	Aaro Koskinen <aaro.koskinen@iki.fi>, Roger Quadros <rogerq@kernel.org>, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>, Mark Jackson <mpfj@newflow.co.uk>, 
-	Andreas Kemnade <andreas@kemnade.info>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	linux-omap@vger.kernel.org, Kevin Hilman <khilman@baylibre.com>
-Subject: Re: [PATCH v3 6/9] dt-bindings: arm: omap: fix CompuLab SBC-T3517
- compatible
-Message-ID: <20261215-victorious-super-pelican-a1cdef@quoll>
-References: <20261214-ti-omap-dts-fix-v3-0-9d26a909f619@gmail.com>
- <20261214-ti-omap-dts-fix-v3-6-9d26a909f619@gmail.com>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=lP3Hk32M
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=wW1J2Df/24iATh7TBz4t6FQe2H3lynAJLEErcczUaco=; b=lP3Hk32MHMSPRBEFbMWg0/eVBd
+	5a8wrMuCBPkqTKXw+uKnm4xaSSs6/R/ldlHj27DsoEWC2BUPYD6whFFA8w0KLJBVWO96PLtdQ2Zoy
+	z+sGO9Da5WqcTvNuO9bdICqkxzuKBSFrBvXXdjsANJ3/FLREvadZWnkaUE2bhWpwcaCQfEZanRnAT
+	mVVS5r5y1/9O/4bkfbJ+CPd+78hLpQy02PvPtiDn9eiMce10WfTOPXCJso6JtJ+fzcap9YqehPaXG
+	VWrkncDG2E+nv+ZrgMC4GboS2PVhwkAxg1rExDZBx8jNXxH++x8xpqMf68vjz4FtaRvcEeHqd9XIo
+	RW7vmVdA==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdLF1-0000000AbQH-3rT0;
+	Tue, 15 Dec 2026 05:38:24 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id B7A063003C4; Tue, 15 Dec 2026 06:38:22 +0100 (CET)
+Date: Tue, 15 Dec 2026 06:38:22 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Alexei Starovoitov <alexei.starovoitov@gmail.com>
+Cc: Uphold Justice <justiceupholdyqm@gmail.com>,
+	linux-perf-users@vger.kernel.org, Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	linux-kernel@vger.kernel.org, bpf@vger.kernel.org,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Yonghong Song <yonghong.song@linux.dev>
+Subject: Re: [PATCH] perf/core: drop oversized PERF_SAMPLE_RAW records
+Message-ID: <20261215053822.GV2668804@noisy.programming.kicks-ass.net>
+References: <CA+TLk-7HHEkMC1cb05PdU0cz+qaxKWZhk4WoNCgeCBFhHeiCzw@mail.gmail.com>
+ <DNL12OTQJ15E.27VM0UHT4XN7X@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,31 +78,15 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214-ti-omap-dts-fix-v3-6-9d26a909f619@gmail.com>
+In-Reply-To: <DNL12OTQJ15E.27VM0UHT4XN7X@gmail.com>
 
-
-On Mon, 14 Dec 2026 00:45:47 +0530, Bhargav Joshi wrote:
-> omap.yaml lists "compulab,omap3-sbc-t3517" as a plain AM35 board, but
-> omap3-sbc-t3517.dts uses "compulab,omap3-sbc-t3517",
-> "compulab,omap3-cm-t3517", "ti,am3517", "ti,omap3", so dtbs_check
-> fails on it.
+On Tue, Dec 15, 2026 at 04:39:45AM +0000, Alexei Starovoitov wrote:
+> On Mon, Dec 14, 2026 at 08:17 PM Uphold Justice <justiceupholdyqm@gmail.com> wrote:
+> > Reject raw records larger than PERF_MAX_TRACE_SIZE in the helper.
 > 
-> Drop it from the AM35 list and give it its own entry with the CM-T3517
-> fallback, like the existing SBC-T335 entry.
-> 
-> Signed-off-by: Bhargav Joshi <j.bhargav.u@gmail.com>
-> ---
->  Documentation/devicetree/bindings/arm/ti/omap.yaml | 9 ++++++++-
->  1 file changed, 8 insertions(+), 1 deletion(-)
-> 
+> Nack. This breaks existing progs.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
-
-
-
-
+But those progs are doing nonsensical things. Breaking then is the right
+thing, surely?
