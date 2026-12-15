@@ -1,55 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338281;
-	b=YaJSMjqXHRFTQKSZGkQza0XkzJenmhyB/OgVdYt2Gst+f7NYguisDg5K2dGGXDEecw1c
-	 BxzynOqaveMuloguyFmGScr9lleXf2Ua6DwdyCXsrYK5nqgJFWnN0EILPhyGdlaw17ZeO
-	 QaoINju7oK5cHxZsiGU0NjLKWaYvgXK9iJuP/YPPmMA3Q6lqjHh5xILxGfBBzf4DS9YMH
-	 F9U5rG81U0UtdKAhryYjOpxS6uOEg3tQjURe8OVd77oM5GLNqYc5eDIEWihQKFGzcmexM
-	 RVG2+3VoKpE3SpwKiss04eTuWidBlv9Z/wzooBNZBzUPmWwTs4LD/DFIcgdEmyr2ETQ==
+	t=1797338287;
+	b=xblSVwXgSMcpIwyfp5B3OjIX0z68p/0yF/fpwDTCUFQMB9S1+bBLuj8ZhilMWoxM9txJ
+	 gY9evcbFe/fHpt2GBSzeYsh1KHZE1BvKsZTzMls9b2gyW7SsPM+NtYUStYUV/RJJ+I7Zs
+	 AR9wuQPJcSPGTv9mkapU+xu/6ibDyahRHRb0DKx86t3j7uCpagVuZjmpEvYxAu1oyxgS/
+	 qAORcTECLW3rF6F/tFhW4/KOck59Tf4ei2Q5xu+Qt29zzEcPSEXTiqIW5tm02QLmWkBKp
+	 Q+EKzpL6IUMPglQj0RNZMs9ePCo47vos1by3Z5/hOdC+fZmFF1g+kPJ7OuUwscmezOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338281;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338287;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=87F0eROnudJhVaA6jwSXEpTfXanfKIDIA1WgBiId3wY=;
-	b=KpBVYYcC5aoNTFxekRn7DUtSr17hDpNOkXtmB+LRkRVQeYESXQRuNn5qRS+LVeFGm7Gs
-	 uYt2TZsqv0yclXdf4Dm3aK5tCJwVqbvrt3Sceit67mQG9y4DCSSNpxi4SvKfPUJa9lZhD
-	 S3uovhcKd68KTrjIHMX6wDMp1rWKqWrALYsZlWvmA/XfGS+XFrvm79Ppz9W/j/8UkZ1+k
-	 KAmhncwEP+doQLXzU2UntnQi0JuYiSoRPIkiP2OA9JJsd9dGR+R8FM1mNoBCn6O4dcL5M
-	 mcz6NikmFdB9HDRit+SzyoVBRu0g2DHMSt+2BUByw1Bdzj2pY/e1HJ/RnagmFkaD8wg==
+	bh=rnDYjkTbf22P2T+bwnqwzWWGr7VcqJEncnSw23Rh9As=;
+	b=lFdNXBnUzYMBiMWfP1GWPETCB0glsBDNwMD+W0TUHVpEnem6QaCQngjRGEFjgN4xIrq5
+	 CCXkK0GSFAS26mQCEh6Qh4QXjdhd+u7eV1SUUT795Be2LyVKKbq0oIqIwct47PX7xJJqs
+	 2IRGioRqf/pc7Hx6AKlf5RSTZplVRo3ob/OylHcCwHx4CLadf+TQTZJxUEccOHTrSKYaF
+	 WzlTvOzC0qGc4vFjOm0NYAoK2zTh3itKVyF+p0GRvPwYUUDLRK0LYLH3qwDiMWst1idWn
+	 UundisnfhNNm0aiRG/wTxD8N7FQrMsp3yXLJ1oIfyR8VjCcpztlOJwG9poW8/RjWVuA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+aW7Xz5;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mjmwVl3y;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C57606A32E;
-	Tue, 15 Dec 2026 12:38:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10F08606A326;
+	Tue, 15 Dec 2026 12:38:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+aW7Xz5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E1B61F0156A;
-	Tue, 15 Dec 2026 12:37:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mjmwVl3y
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 51F5D1F01565;
+	Tue, 15 Dec 2026 12:38:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338281;
-	bh=87F0eROnudJhVaA6jwSXEpTfXanfKIDIA1WgBiId3wY=;
+	s=k20260515; t=1797338286;
+	bh=rnDYjkTbf22P2T+bwnqwzWWGr7VcqJEncnSw23Rh9As=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=J+aW7Xz5YyYi7CEWJK1XapkhuRPGEC7N057kmc65nmkbiiPf3cYtcGc1/SFyzoXdn
-	 aY+t12vmbBWOdrRncaSUywxdhbp9uXu75LAUDW8xxUpPpSzeVwrFkryi8k169b4+ag
-	 WWVjSYsAc4LcZz0aZ/9DxW5Vjaojv7eDnHPVsG0frsxeyDUfF+UlqbnDvBMHXGpDwo
-	 Yj79DG64A9vVsSO4iFJ43KcJSxRNgBncuwytE0zgFIa4oDHl4QpNIuIfodMrss+nr/
-	 3AP1ODvsXhDzY2tf+1c3B2aEyWl1gq3TgpnDQneVSn2lpPJfzJxjrsnwmD3+w9XQ0O
-	 5HhW6A1TzYnsg==
+	b=mjmwVl3y6E0LUfvHDcKejLXv3sh298XK6N3bWeunY+F2F11Bi9YMUuAJ10o+HAoWV
+	 Y5/dlrgrM4UIC+Aj9E1znTJ9HPSA1sIkral8RiYniieG+ZA+IHRSsoRTLGr3qk/sgz
+	 u6SArDWrvjXhuwKJzxL1GEaXhhox0fldO32Fl9EHRWxhHnbZCUEPehZ+UMEjQ/hvZO
+	 lvHbw88au09zggC/1hGPs1l2EQQFwhM+693TSdNgP9mpUjbvEmARSxaEEydmMpWOiN
+	 o3wBx25jdrZwplocxfnCU5/DjazcBDbM/JBMoRt7zn4Ib7ICB5Ebr6zQ78Vi4qm0wv
+	 NgheSFQX4eiGw==
 From: Vinod Koul <vkoul@kernel.org>
-To: mani@kernel.org, frank.li@kernel.org, den@valinux.co.jp, 
- Devendra K Verma <devverma@amd.com>
-Cc: dmaengine@vger.kernel.org, linux-pci@vger.kernel.org, 
- linux-kernel@vger.kernel.org, michal.simek@amd.com
-In-Reply-To: <20261104082302.3819409-1-devverma@amd.com>
-References: <20261104082302.3819409-1-devverma@amd.com>
-Subject: Re: [PATCH RESEND v3 0/2] Macro Ordering and Typo Correction
-Message-Id: <179733827861.276377.13573508984850962734.b4-ty@kernel.org>
-Date: Tue, 15 Dec 2026 18:07:58 +0530
+To: Ludovic Desroches <ludovic.desroches@microchip.com>, 
+ Frank Li <Frank.Li@kernel.org>, Paul Cercueil <paul@crapouillou.net>, 
+ Viresh Kumar <vireshk@kernel.org>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Paul Walmsley <pjw@kernel.org>, Samuel Holland <samuel.holland@sifive.com>, 
+ "Peng Fan (OSS)" <peng.fan@oss.nxp.com>
+Cc: linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org, 
+ imx@lists.linux.dev, linux-riscv@lists.infradead.org
+In-Reply-To: <20261104113302.1634102-1-peng.fan@oss.nxp.com>
+References: <20261104113302.1634102-1-peng.fan@oss.nxp.com>
+Subject: Re: [PATCH] dmaengine: Convert to subsys_platform_driver()
+Message-Id: <179733828188.276377.10301679191704348061.b4-ty@kernel.org>
+Date: Tue, 15 Dec 2026 18:08:01 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,23 +69,18 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.14.3
 
 
-On Wed, 04 Nov 2026 13:53:00 +0530, Devendra K Verma wrote:
-> These are minor and cosmetic changes with no functional changes.
+On Wed, 04 Nov 2026 19:33:02 +0800, Peng Fan (OSS) wrote:
+> Replace the open-coded subsys_initcall()/module_exit() platform driver
+> registration with subsys_platform_driver().
 > 
-> o If the macros declaring the bit positions of a register
->   are in order then it provides a good view. Corrected
->   the ordering for one such bit-fields.
-> o Corrected the typo under the IP related data struct to
->   have the correct name under respective IP structs.
+> No functional change.
 > 
-> [...]
+> 
 
 Applied, thanks!
 
-[1/2] dmaengine: dw-edma: Sort Register Field Macros by Bit Position
-      commit: 1c5ec9f9f3fd6d920886f5de1e211f2b713ee5c0
-[2/2] dmaengine: dw-edma: correct IP name in xilinx_cpm6_dma_data comment
-      commit: 88c348f13fb9f7cb57336f2dd5cd4d6670f47baf
+[1/1] dmaengine: Convert to subsys_platform_driver()
+      commit: 921c0c7b4f0d46d8e51975c1163310703abe5379
 
 Best regards,
 -- 
