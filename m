@@ -1,93 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.228
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.204.34.129
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797314151;
-	b=hmY8shZvyAA8kA43IW8dFd/WwruKkjREl33zqKSuFA50hwcixWXke5xx+UEaoZu9C4CT
-	 oUml5sAaeB7Le1442DYtlw91Dsr+mfaCyIS/fBSlFJDG3gMcxMEnrxl2/glURlm9Q/vOM
-	 h91fdCOu8xiGzZudmtrofBXIEIrZ5e8ApFGQxtnKjjD03LXvtUzCzSf9g6QdwbSeT7v5y
-	 ba99/bjlMXTgsycyv4hBbPXe7f+bKqrPW/3WMzt71r2KZuY49qyM0X4ph6iregaVGbCnB
-	 wjtj2sOGA9WsVhLmrwNASUFApiVTrfi4Mp14/NAtiHrEymFgSHDLWD7VjBollQHFJDQ==
+	t=1797314160;
+	b=CyNVrz8owbA0dvITRxk5zX3dtBxhTzE2JgFHpVhxjeHLn9Gdnqby+pO+U52CyJSmUwzg
+	 Y6EgVcCNGy6Xu8pCTQNNoofxkk/VDR65gFN4qLfWmy1IKI2zyBjrIpjGJqXnDoNvDbaiS
+	 AhDG4ouq42AeY/CLbs7WQqX0HEizRIVPMrVRKFxh4lZCoX4p0w5HPvnjwq1dgZbxgsdQI
+	 iuUsEs1ZaHT3mOpU6rbkupOsIRQInb3cYPn5bgHLOpcnstpctSquIYh0qjlThPuHYDN3O
+	 zDm+OrovMPOMFSiohnkSKf2n77wWcViZkDQ0L2DMJxh/jlMnrqrqXB6npCQ9d5Otvcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797314151;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
-	 Content-Type;
-	bh=JYTgpWCHMTdLGHZPFo0BfR6aq/PdFcH/MhRuC9RwceA=;
-	b=Dac+5Rlthu/oQZMnOa/Wdhtvsdykb+/kBt35tL2Rs72ju9SINS0RI9ZegIBDvRJioA+k
-	 S6zAPN5lgTo5rokcHcYTft2pdwCgPnKtHVcASwxdebc9mVj2vyLSVrg6LIoAfDbTX8rjH
-	 3C5f4prTlLClMgs8PnJf9DkFmuHNq0LjLWbxsSXudHio7qiO62K9H9Nx8S/vjYTmzYzTn
-	 ZCEUQWe3Y55KDuWzi7nrMRWQKK1A+TpaUZNGxpuZ0OQPUiR6BzkfiIywmHYSvTRkh7Ojv
-	 9G7jDeXYcYuxzNTJYrpCFDql8CiB2uoFuhY98k+SDIaPY8Jz5gIPnJaLuqHg5qKCcoQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797314160;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=2QniGUY/JnFq7w9WpD7+N1aS399bdr0TjoKENcQ51MQ=;
+	b=RYAMZLVOu1cR/Je5sHuW+HW0VbEhWfS+QGwIca4Xx9AAwOJerSeq9zFMtNNQQUFzHadm
+	 2rG+I7QbWjfiumAJn48k+66PvM3bfHt8fwiy1P/qcC2M9Hk9TQKdqdjs5oREr7uuuZ8q5
+	 lN/KVNV8alHhjwk8+qWipkZQKpOo0FHItbL7Nt4VAEziXPzPgnmvHff5mAXyMGrK2pJvV
+	 7vkoxHr3OL8znxwmo5/dSECHopUlxk5TvSrHlUp6BXcIGrb7LCs3q7KB/SNumpmfQnPyE
+	 rMsHpMz2A4RQdFD7bj9N2o06JxAGAZlYLmgEUDPBj7p3bIVYLQpOxg/3ycvhPCWfmkQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=gGiM6MKn;
-	arc=none smtp.remote-ip=209.85.215.228
-Received: from mail-pg1-f228.google.com (mail-pg1-f228.google.com [209.85.215.228])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=QOOHCz40;
+	arc=none smtp.remote-ip=54.204.34.129
+Received: from smtpbguseast1.qq.com (smtpbguseast1.qq.com [54.204.34.129])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E32C606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:55:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E32C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3822C606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:55:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3822C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=gGiM6MKn
-Received: by mail-pg1-f228.google.com with SMTP id 41be03b00d2f7-ce1af1d8f9cso224504a12.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:55:51 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797314150; x=1797918950;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JYTgpWCHMTdLGHZPFo0BfR6aq/PdFcH/MhRuC9RwceA=;
-        b=1FARp2HgK4/L7Ikk8utfwbwQdnPp/PCA6/ZRWrKKyua8HaPiwGXwGi+z5QJhhaeGo6
-         Nx66ukukRWHjMBMzRxw741M1Xm75+ltU4UWi959heRQNs55B7w4KtdjcoYM5FKE/xD8l
-         U+xxsQzz58apjCNv8t7jNNBlibqfx1+rVxenQ5OT4S7g9GLbtFOXU5g7gszIKa04H6gT
-         gln4QEEYJo8Kq+xRmBHMKHiSk8Hy04cb6wZK/f7jG4nC9/FR0SV2KaqlOhPmYhYsLpXT
-         XltGTjYs6YfnNfk1qDwFAMKwnz+2l5NZWplSMRwNLE2rZPU7R8GW1qnq2aFAXvLYtx7/
-         FdAw==
-X-Forwarded-Encrypted: i=1; AL+hErEsfqJAwVQrIQzOHgvmfVDHmSZj3RRt9WqK3Zy5Ejj11RS1D3csHfFUX4AFFc1ojrsqy+//IhaM8SNGW78=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEAmoq3RXxKPQ7+XHYhN4vtfV/1CUKRbjYNWmdNL0CUm/a5wcIm
-	+I6kb0FV4y8/hTM+SOc72vmQKcZ+VGc6AkFKTUoyHoTMPvFeCGw49VzgU6ajGvrNaMmetqvema9
-	lBB6YVDFUw/fNE5V33+plWX4/N7AfnJjW1sDwKCCAESYzsc/8oarRX+p2JkDMTWMHUg0LVgVoaa
-	mcOF128Y53GXC73MDjt3/VA8LQ7knNgAgTOEx3oEn/PJ8fQuw50MKaFyQpUII5cEppWXsTmphBL
-	vv6UeJypn2t85xLZqExBMbnFA==
-X-Gm-Gg: AZFdTZcFn3G0aHsJtHT2ZeGQDC2hK1nvdfvBOQmBSuAhWCIvNSwXKCh4MvLlhzXowb5
-	a5GWsx6zJyastidBcxttz3C6PRLWQ1G94APdPUwVx13LzoNgJgZ5tiAncUC7vJ4KeUC9xBM4GLy
-	3kJoQvgtD4uJsKGtUvgUILZd+4NEKOoKsP9aX+AQ375j8rjkClrBFrx6+hu8MpKCi0xrk+kmllZ
-	I41Du4lA1lztYhUWq4aeDkoSLBNv8Lan6e3Sfa0xZRicxyWI/8H2DPeSxidkAF9j3fxCcHn9NGv
-	3AQZf80tO187R1b8k/Sz3u/66VVqnpNLjqTGgrYMP59wgD1UbLE8mtJoQ8Fwic7rYrooHNCJ1nL
-	bBfr0ETTBrQOcyzS5ISfJzQG8hMgtiprxipMf/XF5whXKft3PyVsZCWC9zo1fw4a+Ew==
-X-Received: by 2002:a17:90b:1c0e:b0:3b0:9deb:d990 with SMTP id 98e67ed59e1d1-3b8ea01bc78mr6351638a91.39.1797314149812;
-        Mon, 14 Dec 2026 21:55:49 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9350da9b8sm371412a91.7.2026.12.14.21.55.49
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Mon, 14 Dec 2026 21:55:49 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38355b03cb8so391581eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:55:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797314148; x=1797918948; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JYTgpWCHMTdLGHZPFo0BfR6aq/PdFcH/MhRuC9RwceA=;
-        b=gGiM6MKntg/ruIXs/g1LAP7VIWuIerB78bPa+K2ap9IeaQdkOJAsRtr2x223LlmqqQ
-         OcaGoBHitFqT+UAB5zu8wlvdsDsQxJPYblswqawb33EDyXWnwE3fLxuLfqQqwAtlsHdL
-         usA1QqStI22UxiQ3f7t3UWLSEN2/hwXcM8I3s=
-X-Forwarded-Encrypted: i=1; AL+hErGeDTbLr0L5Gm+5pRPgu9rLtSwgcM0Df1Epm5aiUajPvjsKeq97zU1uc7djTEbqnZWmLiGkwE33+YtUq0g=@vger.kernel.org
-X-Received: by 2002:a05:7300:2215:b0:376:6aea:ab with SMTP id 5a478bee46e88-389fc803b01mr11171556eec.3.1797314148192;
-        Mon, 14 Dec 2026 21:55:48 -0800 (PST)
-X-Received: by 2002:a05:7300:2215:b0:376:6aea:ab with SMTP id
- 5a478bee46e88-389fc803b01mr11171510eec.3.1797314147471; Mon, 14 Dec 2026
- 21:55:47 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=QOOHCz40
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1797314074;
+	bh=2QniGUY/JnFq7w9WpD7+N1aS399bdr0TjoKENcQ51MQ=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=QOOHCz40voUrNAprIASyPnqb5BMPv1ZtMw6yuEuWOlAMXE8NdY70IjRKAeq4t1Mx+
+	 6kbrbb2VrtXIyNMVROs+BvSdQCIMcNd1hzkGdWunPrGoJa8ac5BykVEvHQZWGY1Mxu
+	 Nm9+DyH1/MdYxD8BgtMYLyT64IYEA2ksQHxQQg1Q=
+X-QQ-mid: esmtpgz15t1797314068te7470aeb
+X-QQ-Originating-IP: d+Fm/bYbToW+BhV5B8gyXarVcHVtrgyBl6u8uGf59FQ=
+Received: from PECI2040 ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Tue, 15 Dec 2026 13:54:27 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 14184051384420962586
+EX-QQ-RecipientCnt: 8
+From: wangyu <wangyu6@uniontech.com>
+To: Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Heming Zhao <heming.zhao@suse.com>,
+	ocfs2-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Wang Yu <wangyu6@uniontech.com>,
+	syzbot+69c3bc471900052ecff5@syzkaller.appspotmail.com
+Subject: [PATCH v2] ocfs2: fix BUG_ON in ocfs2_clear_cow_buffer()
+Date: Tue, 15 Dec 2026 13:48:31 +0800
+Message-ID: <6B6FE5167A9BCC12+20261215055426.141467-1-wangyu6@uniontech.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,220 +72,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <179730623930.3231201.14266343274211646282@gmail.com>
-In-Reply-To: <179730623930.3231201.14266343274211646282@gmail.com>
-From: Bhargava Chenna Marreddy <bhargava.marreddy@broadcom.com>
-Date: Tue, 15 Dec 2026 11:25:35 +0530
-X-Gm-Features: Aa3M54rUZnAfGPB2KcVtZLBNclD2CX4KjqwtJtlBIrUXKlyNAE4MZNYyfmrWsF8
-Message-ID: <CANXQDtZBO-39dR8be9K7h35c1vzuZTZ8=Uufj5XN+WBPKCOzvg@mail.gmail.com>
-Subject: Re: [PATCH net v2] bng_en: add the 800G CR8 and SR8 PHY types to bnge_phy_types
-To: Alex Guo <alexguo1023@gmail.com>
-Cc: Vikas Gupta <vikas.gupta@broadcom.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
-	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="000000000000626c670662a5cf92"
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpgz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz5b-0
+X-QQ-XMAILINFO: MJGq/3UMnf82jfQT8rATyZEEk0tooxE8oHEDOSBuOHurn3d5O1ffd46D
+	itk8sJTLITk8Pr+40q1dcjP1O6QsAjZk+0ugdnQkXdnq60kjqy6iMdgtGf8HM0RUCVDzySq
+	vBdCpZQrWs2ijj7oO0QRb1qU+ehdOdNZNJEqmT1Kr9Sxsn2v5pBWuiu1S4nk636kqseTWqu
+	pai779A8muWQgS87Wogo83apPP85h9yu/TvUbJyMS9VQlf6UNdbc5nTMhiXi31V1EBNfSCB
+	NMs37xfFPp9I6vcvGoFEaUGU6rmdejtLmNxTLEcfgN2cl2PHc6V2OqB7KsXp9HP+i7zGKmT
+	3DXRKDkACSozogWfE1oH9zx8nbDOQphkqFazTNm6biL23R1OJgsv/VWiuJ8I4fV1H8cwAz7
+	hWKvmRHErkHYOC/I3YIBykhTj6uRs/m+T1juEeFfOgGjX0lCErCBEEZ3czdVc3k5tDCFLv0
+	+lN0TNRhWgBhi1GDurXikX7HPnlBQIFyj8tHYMyiAfZzBDKefGeA5oUdAJbQODkhEG82moQ
+	6nf+cMLnl8/ywAML+Ooiq5hXlCDNN02/eJY2BnC1T0T45ozURVgwDzSPYvLeukKFNTcZ0nR
+	b8Ac2bwB4O82mhwXUe+BZlPTPo+fR0uuPtpc5VR5d78RVJKGHgAthw80D3QjuhRsQFfxV8G
+	4Z7vPFmrUdaug4GeYbiRVzO03g/xxAGOLwygcPE8OCKsJkRJQMl2iJUMiCIc1dSjpziuhmh
+	HzBBbhpipXLWm2oj5QYZ66IVT2u3wSqTixhLsIlo5wQJtRlNGBwOn0x7pitXnzB9RrQNNNY
+	tg9mhqBS64Cg6ZZtOfVzj+gBA4W+a9mLLpzEAHw6wU/H7kITpVPZfq2biVpRdB4eZ+yolFi
+	6MxnvsOqoZlSXBbHDB2v+eoRtEYwBRJkoqs+7jag3SYQ0+4D7T89P7Elb0DMoO4pARfUyP5
+	8PELjeR/CTcN8JaTZdmoS6DRTXEd9E2kNSrkzIwuKPFx1CL4v76bU7VPgjGn8A46cCSj4Q/
+	q1YX/KW3paRDf+cHg9FTnxltXsrKx4jgx9H56uDtHcx/F0fhrzxMLxhlCqIMl1uqF7ox4E1
+	Tk7KZmT8G6E/d3c5CJuqMf33edlzUGURGa4YZSESufT
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-RECHKSPAM: 0
 
---000000000000626c670662a5cf92
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+From: Wang Yu <wangyu6@uniontech.com>
 
-On Tue, Dec 15, 2026 at 9:14=E2=80=AFAM Alex Guo <alexguo1023@gmail.com> wr=
-ote:
->
-> bnge_phy_types[] translates the PHY type reported by firmware into a medi=
-a
-> type, but it ends at 400G_BASEER4 (0x37). The bnge firmware interface
-> defines PHY types up to 800G_BASEDR8 (0x3d), so for the 800G types
-> (0x38-0x3d) the index is past the array and bnge_get_media() returns
-> BNGE_MEDIA_UNKNOWN.
->
-> The 800G row of bnge_link_modes[] has CR8, SR8 and KR8 entries. On an
-> 800G CR8 or SR8 port the media is unknown, so bnge_get_link_mode()
-> returns BNGE_LINK_MODE_UNKNOWN, link ksettings fall back to the default
-> speeds, and the preference for the installed media in
-> bnge_set_ethtool_speeds() never matches.
->
-> Map 800G_BASECR8 to BNGE_MEDIA_CR and 800G_BASESR8 to BNGE_MEDIA_SR.
->
-> Leave 800G LR8, ER8, FR8 and DR8 unmapped. The 800G row has no
-> LR_ER_FR entry, and ethtool has no 800G LR8, ER8 or FR8 link mode, so
-> mapping them to BNGE_MEDIA_LR_ER_FR would not help. It would also hide
-> the 800G modes that the unknown-media path reports for them today.
->
-> Fixes: 169f6e8dd149 ("bng_en: add ethtool link settings, get_link, and nw=
-ay_reset")
-> Signed-off-by: Alex Guo <alexguo1023@gmail.com>
+ocfs2_duplicate_clusters_by_page() assumes the folio it is about to CoW has
+no dirty buffers, and only writes back the page when folio_test_dirty() is
+set.  A buffer_head can remain dirty while PG_dirty is clear, because
+mark_buffer_dirty() returns early when BH_Dirty is already set without
+setting PG_dirty, while writeback may already have cleared PG_dirty in
+folio_clear_dirty_for_io().  The existing check therefore misses such dirty
+buffers and walk_page_buffers() passes them to ocfs2_clear_cow_buffer(),
+which triggers BUG_ON(buffer_dirty(bh)).
 
-Reviewed-by: Bhargava Marreddy <bhargava.marreddy@broadcom.com>
+Check the buffer_heads in the [from, to) range as well, and mark the folio
+dirty with filemap_dirty_folio() so writeback picks it up without dirtying
+clean or non-uptodate sibling buffers of a partial folio.
 
-> ---
->
->     Changes in v2:
->     - Map only 800G_BASECR8 and 800G_BASESR8. v1 also mapped LR8, ER8, FR=
-8
->       and DR8 to BNGE_MEDIA_LR_ER_FR, but the 800G row of bnge_link_modes=
-[]
->       has no LR_ER_FR entry, so those ports still got
->       BNGE_LINK_MODE_UNKNOWN and lost the 800G modes that the unknown-med=
-ia
->       path reports today (Sashiko review). Leave them unmapped.
->     - Reword the subject and commit message to match.
->     - v1: https://lore.kernel.org/r/179707933665.2595447.7615587290635743=
-770@gmail.com
->
->     Evidence that the bug can trigger:
->     bnge_get_link_ksettings() -> bnge_get_link_mode() -> bnge_get_media()=
- (bnge_link.c:514-516): link_info->phy_type 0x38 (CR8) or 0x39 (SR8) is not=
- in bnge_phy_types[], so BNGE_MEDIA_UNKNOWN is returned and bnge_link_modes=
-[800GB][PAM4_112][UNKNOWN] is 0. Needs an 800G PHY reported by firmware. (4=
-00G DR4/FR4 are not defined in the bnge firmware interface header, unlike b=
-nxt, so they are not added.)
->
->     Similar fixes:
->     - 2a6d8f2de222 ice: fix 200G PHY types to link speed mapping (missing=
- PHY types in a translation table; the seed's shape)
->     - 4a3a940059e9 ice: fix ICE_AQ_LINK_SPEED_M for 200G (same family of =
-missing-200G-entries fixes)
->     - The sister driver bnxt_en has the same gap in bnxt_phy_types[]; not=
- touched here.
->
->     How it was found: by an LLM-based static analysis tool that starts fr=
-om
->     existing bug fixes and looks for other code with a similar bug patter=
-n,
->     then confirmed by reading the code. It has not been reproduced at
->     runtime. Compile-tested only (x86_64 allmodconfig); not tested on rea=
-l
->     hardware.
->
->  drivers/net/ethernet/broadcom/bnge/bnge_link.c | 2 ++
->  1 file changed, 2 insertions(+)
->
-> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_link.c b/drivers/net=
-/ethernet/broadcom/bnge/bnge_link.c
-> index 3b0dfcf27376..dca72ba6575a 100644
-> --- a/drivers/net/ethernet/broadcom/bnge/bnge_link.c
-> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_link.c
-> @@ -50,6 +50,8 @@ static const enum bnge_media_type bnge_phy_types[] =3D =
-{
->         [PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASESR4] =3D BNGE_MEDIA_SR,
->         [PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASELR4] =3D BNGE_MEDIA_LR_ER_F=
-R,
->         [PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASEER4] =3D BNGE_MEDIA_LR_ER_F=
-R,
-> +       [PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASECR8] =3D BNGE_MEDIA_CR,
-> +       [PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASESR8] =3D BNGE_MEDIA_SR,
->  };
->
->  static u32 bnge_fw_to_ethtool_speed(u16 fw_link_speed)
-> --
-> 2.43.0
->
+This fixes the following syzbot report:
 
---000000000000626c670662a5cf92
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
+kernel BUG in ocfs2_clear_cow_buffer
 
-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
-tJVewHuOmXgWQxNWV7Oiszu1d9xAcqyj65s1PrEIIaHnxEM3eTK+teecLEy8QymZjjDTrCHg4x36
-2AczdlQAIiq5TSAucGja5VP8g1zTnfL/RAxEZvLS471GABptArolXY2hMVHdVEYcTduZlu8aHARc
-phXveOB5/l3bPqpMVf2aFalv4ab733Aw6cPuQkbtwpMFifp9Y3s/0HGBfADomK4OeDTDJfuvCp8g
-a907E48SjOJBGkh6c6B3ace2XH+CyB7+WBsoK6hsrV5twAXSe7frgP4lN/4Cm2isQl3D7vXM3PBQ
-ddI2aZzmewTfbgZptt4KCUhZh+t7FGB6ZKppQ++Rx0zsGN1s71MtjJnhXvJyPs9UyL1n7KQPTEX/
-07kwIwdMjxC/hpbZmVq0mVccpMy7FYlTuiwFD+TEnhmxGDTVTJ267fcfrySVBHioA7vugeXaX3yL
-SqGQdCWnsz5LyCxWvcfI7zjiXJLwefechLp0LWEBIH5+0fJPB1lfiy1DUutGDJTh9WZHeXfVVFsf
-rSQ3y0VaTqBESMjYsJnFFYQJ9tZJScBluOYacW6gqPGC6EU+bNYC1wpngwVayaQQMIIGqjCCBJKg
-AwIBAgIMFJTEEB7G+bRSFHogMA0GCSqGSIb3DQEBCwUAMFIxCzAJBgNVBAYTAkJFMRkwFwYDVQQK
-ExBHbG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBDQSAy
-MDIzMB4XDTI1MDYyMDEzNTI1NVoXDTI3MDYyMTEzNTI1NVowge0xCzAJBgNVBAYTAlVTMRMwEQYD
-VQQIEwpDYWxpZm9ybmlhMREwDwYDVQQHEwhTYW4gSm9zZTEZMBcGA1UEYRMQTlRSVVMrREUtNjYx
-MDExNzERMA8GA1UEBBMITWFycmVkZHkxGDAWBgNVBCoTD0JoYXJnYXZhIENoZW5uYTEWMBQGA1UE
-ChMNQlJPQURDT00gSU5DLjEnMCUGA1UEAwweYmhhcmdhdmEubWFycmVkZHlAYnJvYWRjb20uY29t
-MS0wKwYJKoZIhvcNAQkBFh5iaGFyZ2F2YS5tYXJyZWRkeUBicm9hZGNvbS5jb20wggEiMA0GCSqG
-SIb3DQEBAQUAA4IBDwAwggEKAoIBAQCq1sbXItt9Z31lzjb1WqEEegmLi72l7kDsxOJCWBCSkART
-C/LTHOEoELrltkLJnRJiEujzwxS1/cV0LQse38GKog0UmiG5Jsq4YbNxmC7s3BhuuZYSoyCQ7Jg+
-BzqQDU+k9ESjiD/R/11eODWJOxHipYabn/b+qYM+7CTSlVAy7vlJ+z1E/LnygVYHkWFN+IJSuY26
-OWgSyvM8/+TPOrECYbo+kLcjqZfLS9/8EDThXQgg9oCeQOD8pwExycHc9w6ohJLoK7mVWrDol6cl
-vW0XPONZARkdcZ69nJIHt/aMhihlyTUEqD0R8yRHfBp9nQwoSs8z+8xZ+cczX/XvtCVJAgMBAAGj
-ggHiMIIB3jAOBgNVHQ8BAf8EBAMCBaAwDAYDVR0TAQH/BAIwADCBkwYIKwYBBQUHAQEEgYYwgYMw
-RgYIKwYBBQUHMAKGOmh0dHA6Ly9zZWN1cmUuZ2xvYmFsc2lnbi5jb20vY2FjZXJ0L2dzZ2NjcjZz
-bWltZWNhMjAyMy5jcnQwOQYIKwYBBQUHMAGGLWh0dHA6Ly9vY3NwLmdsb2JhbHNpZ24uY29tL2dz
-Z2NjcjZzbWltZWNhMjAyMzBlBgNVHSAEXjBcMAkGB2eBDAEFAwMwCwYJKwYBBAGgMgEoMEIGCisG
-AQQBoDIKAwIwNDAyBggrBgEFBQcCARYmaHR0cHM6Ly93d3cuZ2xvYmFsc2lnbi5jb20vcmVwb3Np
-dG9yeS8wQQYDVR0fBDowODA2oDSgMoYwaHR0cDovL2NybC5nbG9iYWxzaWduLmNvbS9nc2djY3I2
-c21pbWVjYTIwMjMuY3JsMCkGA1UdEQQiMCCBHmJoYXJnYXZhLm1hcnJlZGR5QGJyb2FkY29tLmNv
-bTATBgNVHSUEDDAKBggrBgEFBQcDBDAfBgNVHSMEGDAWgBQAKTaeXHq6D68tUC3boCOFGLCgkjAd
-BgNVHQ4EFgQUkiPQZ5IKnCUHj3xJyO85n4OdVl4wDQYJKoZIhvcNAQELBQADggIBALtu8uco00Hh
-dGp+c7lMOYHnFquYd6CXMYL1sBTi51PmiOKDO2xgfVvR7XI/kkqK5Iut0PYzv7kvUJUpG7zmL+XW
-ABC2V9jvp5rUPlGSfP9Ugwx7yoGYEO+x42LeSKypUNV0UbBO8p32C1C/OkqikHlrQGuy8oUMNvOl
-rrSoYMXdlZEravXgTAGO1PLgwVHEpXKy+D523j8B7GfDKHG7M7FjuqqyuxiDvFSoo3iEjYVzKZO9
-NkcawmbO73W8o/5QE6GiIIvXyc+YUfVSNmX5/XpZFqbJ/uFhmiMmBhsT7xJA+L0NHTR7m09xCfZd
-+XauyU42jyqUrgRWA36o20SMf1IURZYWgH4V7gWF2f95BiJs0uV1ddjo5ND4pejlKGkCGBfXSAWP
-Ye5wAfgaC3LLKUnpYc3o6q5rUrhp9JlPey7HcnY9yJzQsw++DgKprh9TM/9jwlek8Kw1SIIiaFry
-iriecfkPEiR9HVip63lbWsOrBFyroVEsNmmWQYKaDM4DLIDItDZNDw0FgM1b6R/E2M0ME1Dibn8P
-alTJmpepLqlS2uwywOFZMLeiiVfTYSHwV/Gikq70KjVLNF59BWZMtRvyD5EoPHQavcOQTr7I/5Gc
-GboBOYvJvkYzugiHmztSchEvGtPA10eDOxR1voXJlPH95MB73ZQwqQNpRPq04ElwMYICVzCCAlMC
-AQEwYjBSMQswCQYDVQQGEwJCRTEZMBcGA1UEChMQR2xvYmFsU2lnbiBudi1zYTEoMCYGA1UEAxMf
-R2xvYmFsU2lnbiBHQ0MgUjYgU01JTUUgQ0EgMjAyMwIMFJTEEB7G+bRSFHogMA0GCWCGSAFlAwQC
-AQUAoIHHMC8GCSqGSIb3DQEJBDEiBCCxaaRIQguJQeSQs1P1yId+zzKCASeHRNFBNKtaDdfAEjAY
-BgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0yNjEyMTUwNTU1NDhaMFwG
-CSqGSIb3DQEJDzFPME0wCwYJYIZIAWUDBAEqMAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIwCgYI
-KoZIhvcNAwcwCwYJKoZIhvcNAQEHMAsGCWCGSAFlAwQCATANBgkqhkiG9w0BAQEFAASCAQAZjqui
-ktdDGoOKtAZkAmFlLPKwJVtjVNsju6IY4zuuD8TGIm03CZ54G/mIBMQNcFe7O0KzCNUxP6MKh152
-woB3+bzBU1rrsa6d9W5YaiqvhqJ+v7pMtxje0qxbCdu5HDFekRw+yoaRUEM7IXsuOzQ5Uy3HvyWI
-XMS35PeZ+LVh+3MT11NQYWeXeHuaOO156P3m6DMOWahh8hkdiVxuVvr6He8EFV8wg1nDPyZ+5kF+
-74v6yeZP3KLpWpqec+h9ya1BZbjzOm2Elm33zRDRYKAJhc8RfjNOpOcTbu3NgyrcQnf9g3ADsVQT
-9zNS41NyWXf8V1CLON0gMl6max00SYm0
---000000000000626c670662a5cf92--
+Fixes: 6f70fa519976 ("ocfs2: Add CoW support.")
+Reported-by: syzbot+69c3bc471900052ecff5@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=69c3bc471900052ecff5
+Signed-off-by: Wang Yu <wangyu6@uniontech.com>
+---
+
+Changes in v2:
+- use filemap_dirty_folio() instead of folio_mark_dirty() so clean or
+  !uptodate sibling buffers in a partial folio are not marked dirty
+- drop the retry limit and the -EAGAIN failure path, restoring the original
+  writeback/retry behaviour and avoiding new mid-operation failure points
+
+Note: syzbot's "#syz test" patch testing is currently disabled
+(https://github.com/google/syzkaller/issues/8122), so this change was
+validated locally instead:
+
+  base commit: <83f1454877cc>
+  - before the patch: the syzbot C reproducer triggers
+    kernel BUG in ocfs2_clear_cow_buffer
+  - after the patch:  the same reproducer no longer triggers the crash
+
+ fs/ocfs2/refcounttree.c | 39 +++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 37 insertions(+), 2 deletions(-)
+
+diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
+index 4f13b5a6faa7..c2aab9df26cf 100644
+--- a/fs/ocfs2/refcounttree.c
++++ b/fs/ocfs2/refcounttree.c
+@@ -3005,10 +3005,45 @@ int ocfs2_duplicate_clusters_by_page(handle_t *handle,
+ 
+ 		/*
+ 		 * In case PAGE_SIZE <= CLUSTER_SIZE, we do not expect a dirty
+-		 * page, so write it back.
++		 * page, so write it back.  A dirty buffer_head does not
++		 * necessarily imply folio_test_dirty(): mark_buffer_dirty()
++		 * returns early when BH_Dirty is already set without setting
++		 * PG_dirty again, while writeback may already have cleared
++		 * PG_dirty in folio_clear_dirty_for_io().  Check the buffers
++		 * in [from, to) as well, matching the range walk_page_buffers()
++		 * will pass to ocfs2_clear_cow_buffer().
+ 		 */
+ 		if (PAGE_SIZE <= OCFS2_SB(sb)->s_clustersize) {
+-			if (folio_test_dirty(folio)) {
++			struct buffer_head *bh, *head = folio_buffers(folio);
++			bool dirty = folio_test_dirty(folio);
++			unsigned int block_start = 0;
++
++			if (head) {
++				bh = head;
++				do {
++					unsigned int block_end =
++						block_start + bh->b_size;
++
++					if (block_end > from && block_start < to &&
++					    buffer_dirty(bh)) {
++						dirty = true;
++						break;
++					}
++					block_start = block_end;
++					bh = bh->b_this_page;
++				} while (bh != head);
++			}
++
++			if (dirty) {
++				/*
++				 * Use filemap_dirty_folio() rather than
++				 * folio_mark_dirty(), which goes through
++				 * block_dirty_folio() and would dirty clean or
++				 * non-uptodate sibling buffers of a partial
++				 * folio.
++				 */
++				if (!folio_test_dirty(folio))
++					filemap_dirty_folio(mapping, folio);
+ 				folio_unlock(folio);
+ 				folio_put(folio);
+ 
+-- 
+2.50.1
+
