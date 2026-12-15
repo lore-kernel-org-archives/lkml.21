@@ -1,54 +1,136 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797294898;
-	b=S0hf6c4nIEn0AOQcU64YDXiES0bhQxO/t5Npqr2bg3VVkgBn9Gg4JyRr+LKsp0PhZnXv
-	 T7Xd6KzqX1KluSiA96tG1WgUnlS0ALTrOGuK3Vuyl58d6W6bCiCcj2A+dvTf6cSntVQP1
-	 pEfl31WhVDnmbduHesWGRGzeRvcCW1InLWqZWzUdwb+ZIJTs6Aj/Z0ywEz2Y2XKtrKq7X
-	 CiAJm+dcw8tI3nr7wJtk7O4XrdxI9EIe9ajYF7oHJkhbDqtqWrklpqwOeBx2LynhTUY/D
-	 AJqb+thN8u1/50eIpexQvxL4+71MJ9iZoi5EmePROJ7+847w2+QZoE7rGFul61lOn1A==
+	t=1797294961;
+	b=f5q+tpFG9iEqiq3U1/mSVbrqK0GKty6RfiARSM5kM3LTpD86biVDl32WIcxfedaVLq1u
+	 2gGVPXh4gXEKgLChC991BgGCPzRP5+sOX9WLdjMWcZuit1p75hpyR1iaWr1oby5P8UlUO
+	 /7KymQmI80N24NlBHkM5axcrrYxxQWQz0RnXL5VKhgws+Op1JM+pDSdMJ9GFJDYyrzT1K
+	 q5jxT/8bKjlw/tRsI3ZkhZRL+CHD5+G7D+kZmCqfxLQPR9Zm/mkygpRxOj0OD0W8Q+Rnt
+	 Q25e5Th+wb1P6l3QHVcvhj1iNV3jDweDWz5e7rfCcvlXDld9EKrQ/yMu1iLvroBHdfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797294898;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=AGdGdzROCTwHxFv8oVbK4aA1qIaRN+8y/2HXLWWkJsU=;
-	b=XhP76qFJnZnq7yQazMFpDWthkqYwCLxiZztTEDPSXVG25P8GiFrjx+3S/MeSSZejS1as
-	 jVJejLjLYBP6AVzQ4VnVpPAvnI1BIfcXY/yCrSz9SZuT4o08lxC2BSgPByXIjWsyk8fit
-	 vZDGcYTaS1J/n60f8dJOEsF6Dt0SQkDI7hJDj/Zp9U0MFvlCSl5aWBQnCjWlUlrmjVrgb
-	 FA6e3jlUblgLS50K7cCFNQM8hThhQReHWolGTKPDrerrXvD+feh0a4b1LYd6eKuK4Lvgl
-	 H+NypgU2088FMHQO/URnDwoCKvA+1Al9gbGm2c4PrQdjHN63XAHGxOWQar34fVIdpiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797294961;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=+SvJxEUMOwzeM5u6+GYNwOrUql43931Uql29uvOSdC8=;
+	b=Rc9uTASLq6/p6VT12tHtqQpywfEVrcEp9DVC8VVEz83HTVk0rhfgNNQ1+g0e0kmqkOOT
+	 tzK26YTFviFiS/QHGtEesxr5xLO2+Or3dnT/z+6wdF8abTOO0MbjtDNm8OtXdxiYbLiNV
+	 R+Q3cF/HpTLqfvtYOE0V7TdG+IUuqw5NAsXXvo2VTNw9ftOZkFitLsMWY61vXiHtSHMM0
+	 0Jgv83JJd9oalnk5j82hLmkZhC/DLoPxKvURt8dbOJKZokBdLNSnkmj5vlyQYLy9/tFiR
+	 HcbNEVVVkJPCfngdxCDS6W1IR9hGrIbZ9Gj1iSObFPUSx0HDWkBShhcgcJlDeX68ByA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAXSpOgs;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FUAi54yH;
+	arc=none smtp.remote-ip=209.85.128.174
+Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03F09606A31D;
-	Tue, 15 Dec 2026 00:34:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28EDB606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 00:36:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28EDB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LAXSpOgs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D32421F00936;
-	Tue, 15 Dec 2026 00:34:56 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797294897;
-	bh=AGdGdzROCTwHxFv8oVbK4aA1qIaRN+8y/2HXLWWkJsU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=LAXSpOgs04BsZgC2emYzKQ482OF18bmVub29iQjenNTEb7wKunlM97Ryel1UdEUwK
-	 9SoR6Zk5Rf9qEnOhD6mxmxmq3scG5VEUl+uCcOY2JGu30/NOu7KRzb9FZ0B4CYVJ8m
-	 64w6LmPOSV4pgiYQrv+J8q3IpxxIfbmrsJ7uUzxLDzhCRSqKcWMC6WzF1Cgg03x+5s
-	 pQWIVaEl10Fz6J4oiVE16DQHBkyGYvtpso0g5fNjhsj8PZWAoH6vxR3d7NpqnOQvz1
-	 cgR5gXuuLPt5lcBTymztLVSTXwr5DwYtQZZfo6fhqCar/mK13McIu+R0gcSMyt7nwl
-	 UkzTHjsoRZ8dw==
-Date: Tue, 15 Dec 2026 01:34:54 +0100
-From: Andi Shyti <andi.shyti@kernel.org>
-To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>, 
-	Qii Wang <qii.wang@mediatek.com>, Oleksij Rempel <o.rempel@pengutronix.de>, 
-	linux-i2c@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/4] i2c: fix DMA teardown and bounce-buffer lifetime on
- transfer errors
-Message-ID: <ayCK4Q0AHf4u1fzm@zenone.zhora.eu>
-References: <20261212004418.25588-1-gianfranco.mariotti94@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FUAi54yH
+Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b76a7ecf59so2095777b3.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:36:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797294960; x=1797899760; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+SvJxEUMOwzeM5u6+GYNwOrUql43931Uql29uvOSdC8=;
+        b=FUAi54yHRfeEiCEcWed/N3PvHG87v7IFRo3VwJL4Y0Rseqs/emutgie06RoxxdYrjp
+         TqG9M8G8BM1SU+uRqMDqP1X6X3scIAaeNK6+gfFrN3Rvy0KlW7uWN1WHnY46V0Vfr8ve
+         jNlZvPMPh1bdBzEah/YMDEERkr7O54PSZErFxY7Kq22UF53LtQ7dGQFMK9vmLg4Lc5Qc
+         RRWCGouvU789gty/VSYVQ+i+tW3YdyTfystm9xOMjIjumJgM0jQRYtZzx3MhV3vmWxNw
+         1NwkGCrnZL+Tvh9/wF+KULbJAtPIOcK2DDOzqYUfZYcq8OXDaHMmfQBjb58x953CnphU
+         T2PQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797294960; x=1797899760;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=+SvJxEUMOwzeM5u6+GYNwOrUql43931Uql29uvOSdC8=;
+        b=HbkDKLa25QTBj0RT5nH+mdh6EH2XQxLR6zDqVeySfNnkKq3Yuz6a5D5WYB+CF+kaG2
+         1U5K/kGFrq7gxc70ghDz7z4DVZuCFtv9q9LdBRCmQGIZMFH5DxpNxK9TG47U40ccivw4
+         8EC3WnPCJHBovFE2XxuYQAvmy8l4ow/NOykHavDF8yjDAsd6Qn8h0sG/Tg9HkVl2xwjA
+         zwsfF6dGBey07G4sKu5yrs3o1X9TYWisiAjnW3I73SXOXO6cBa/cfX/tne8OhFyfsbrm
+         oycpyHFLJWCniEtgsGCp/RpsXI3i0z+Vk+IRuC8mUSjJB/GbKvfjHgUAn/H0Yrt9FOkO
+         /ZIQ==
+X-Forwarded-Encrypted: i=1; AL+hErGGb/6jFaYtNtVJdqzZIwR69ejrvIE94kXsKzx4vUtC+558T+EaDkQp4ndBfesfqRCSF5wES5tQUMW41MU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGz8ivG125NM4bRxLEpoztmrW+XV7emqgXWgnuitaS5PrmpuvUQ
+	/ZOiM4iVgw+BxcrqnSO9dBRU8lHxYaXWIDIPCeG+7NLahDXQ8CvEdClJEPFWZDb7nFXVQgy90g2
+	+4kcoUdU=
+X-Gm-Gg: AZFdTZc/2E0/KtXwdiN9WyCgihYLgIxoSkAzFVFOzLhW0N/piH7Ks4ZxkyWkGdkvveF
+	89+XuSCsvSPQHDLyoPX07Ar6NhuLaGfaJo3zosROPkjEF+NM0XoWoikWPJTQiIWQE3itwu6nPT4
+	SwaD8jh4kEAPuw9Foj2ygRxvPlhR/vC8Qz9/Te5WcyUqiQBrUPV5Jm0FUdqEy7aLcxnDZNKAsml
+	QwKODJKQFFi5Nd1PV79V8ASTesSZx+qvwioM27FtP67yo1TLJjPyV/TyxdzInmoY0wAvVg5QLri
+	2AHtg7fHZBiucDFidhpIkoT0PZf3MneIDs+jEDnL3B2TkURYdD7Q7Q7/QGlYACLyN4CTVZxINJJ
+	6+/BkQZEQvGBMbqFJOq2HSXSJg4Kxj0cojLHh+T4/AxYRueDWpv65A/TftvS1jXh6/OUNRO6LWp
+	GTZ/VNcT1IW+Bj+ixfl2qCwaBGS/osGRAhkXHNGtP8YPsUERGveje0QG4qpkfPKh24M/pBaXFyk
+	/T1rPLD8lLPP2hlYRy3azPWKkCIMqWzOo9Is94QLwMaER30lRXOPXAGFGgr98FJCWudQ/oPsK0X
+	oHv0fkds4upZ+/k/Qt9eG3XspI9XxzcNbdxCcb2i8oUdDoqSn4aHw7gV7PPnF3Tg3zmyiz5ZtNl
+	zESDaikPG+yPqkAD85mrgfx0522yO8mGA/6R43OHW7TRCw78q8hjE5AHECUPJ573uTJVYrBcw3v
+	8uXg4bTWmRh6Me2ZYaPBQ=
+X-Received: by 2002:a05:690c:112:b0:8b5:6b8d:13fa with SMTP id 00721157ae682-8b7776c9f0cmr23938777b3.63.1797294959863;
+        Mon, 14 Dec 2026 16:35:59 -0800 (PST)
+Received: from ?IPv6:2600:1700:6476:1430:bfed:7aa0:59e3:d6a4? ([2600:1700:6476:1430:bfed:7aa0:59e3:d6a4])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8356042sm1408887b3.5.2026.12.14.16.35.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 16:35:58 -0800 (PST)
+Message-ID: <9a9becf8354554cea62943dc519afdb5957eb7db.camel@dubeyko.com>
+Subject: Re: [PATCH v6 1/2] hfsplus: check the parent lookup after a node
+ split
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Kyuwon Cho <kyuwon.cho@skku.edu>, John Paul Adrian Glaubitz
+	 <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>
+Cc: Ozgun Kultekin <ozgunkultekin@gmail.com>, Andrew Morton
+	 <akpm@linux-foundation.org>, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Mon, 14 Dec 2026 16:35:57 -0800
+In-Reply-To: <6af0abe1941ea8587df84abccda25c742151b4b9.1796980840.git.kyuwon.cho@skku.edu>
+References: <cover.1796980840.git.kyuwon.cho@skku.edu>
+	 <6af0abe1941ea8587df84abccda25c742151b4b9.1796980840.git.kyuwon.cho@skku.edu>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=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
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,25 +140,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261212004418.25588-1-gianfranco.mariotti94@gmail.com>
 
-Hi Gianfranco,
+On Sat, 2026-12-12 at 06:12 +0900, Kyuwon Cho wrote:
+> hfs_brec_insert() and hfs_brec_update_parent() look up the parent of
+> a
+> newly split node with hfs_bnode_find() and pass the result to
+> __hfs_brec_find() without checking it for an error pointer. They also
+> ignore the result of __hfs_brec_find(), which fails with -EINVAL on
+> an
+> invalid record or key in the parent. fd->record is then -1, and the
+> new index record is inserted at record 0 of the parent, out of key
+> order.
+>=20
+> Return both errors instead, and leave fd->bnode on a node the caller
+> holds: hfs_brec_insert() puts the old node only after the lookup
+> succeeded, and hfs_brec_update_parent() resets fd->bnode to the node
+> it
+> holds, as on its other exits. -ENOENT from __hfs_brec_find() only
+> means
+> that the key has no exact match, so it is not an error here, as at
+> the
+> start of hfs_brec_update_parent().
+>=20
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Fixes: 9250f925972d ("hfsplus: handle more on-disk corruptions
+> without oopsing")
+> Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+> ---
+> =C2=A0fs/hfsplus/brec.c | 32 ++++++++++++++++++++++++++++----
+> =C2=A01 file changed, 28 insertions(+), 4 deletions(-)
+>=20
+> diff --git a/fs/hfsplus/brec.c b/fs/hfsplus/brec.c
+> index c56ca7a852b1..6663a6a79954 100644
+> --- a/fs/hfsplus/brec.c
+> +++ b/fs/hfsplus/brec.c
+> @@ -78,6 +78,7 @@ int hfs_brec_insert(struct hfs_find_data *fd, void
+> *entry, u32 entry_len)
+> =C2=A0	int data_off, end_off;
+> =C2=A0	int idx_rec_off, data_rec_off, end_rec_off;
+> =C2=A0	__be32 cnid;
+> +	int res;
+> =C2=A0
+> =C2=A0	tree =3D fd->tree;
+> =C2=A0	if (!fd->bnode) {
+> @@ -154,12 +155,19 @@ int hfs_brec_insert(struct hfs_find_data *fd,
+> void *entry, u32 entry_len)
+> =C2=A0	}
+> =C2=A0
+> =C2=A0	if (new_node) {
+> -		hfs_bnode_put(fd->bnode);
+> +		struct hfs_bnode *parent;
+> +
+> =C2=A0		if (!new_node->parent) {
+> =C2=A0			hfs_btree_inc_height(tree);
+> =C2=A0			new_node->parent =3D tree->root;
+> =C2=A0		}
 
-> Gianfranco Mariotti (4):
->   i2c: sh_mobile: clean up DMA before releasing bounce buffer
+The return value of hfs_btree_inc_height() is ignored here, and the
+same happens in hfs_brec_update_parent(). If it fails, new_node->parent
+is set to the old tree->root. The code already behaved this way before
+your patch, so it can be fixed in a later patch.
 
-as commented, this issue has been addressed by Lee.
+> -		fd->bnode =3D hfs_bnode_find(tree, new_node->parent);
+> +		parent =3D hfs_bnode_find(tree, new_node->parent);
+> +		if (IS_ERR(parent)) {
+> +			hfs_bnode_put(new_node);
+> +			return PTR_ERR(parent);
+> +		}
+> +		hfs_bnode_put(fd->bnode);
+> +		fd->bnode =3D parent;
+> =C2=A0
+> =C2=A0		/* create index data entry */
+> =C2=A0		cnid =3D cpu_to_be32(new_node->this);
+> @@ -169,7 +177,11 @@ int hfs_brec_insert(struct hfs_find_data *fd,
+> void *entry, u32 entry_len)
+> =C2=A0		/* get index key */
+> =C2=A0		hfs_bnode_read_key(new_node, fd->search_key,
+> =C2=A0				=C2=A0=C2=A0 HFS_BNODE_FIRST_REC_OFF, fd-
+> >key_capacity);
+> -		__hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
+> +		res =3D __hfs_brec_find(fd->bnode, fd,
+> hfs_find_rec_by_key);
+> +		if (res && res !=3D -ENOENT) {
+> +			hfs_bnode_put(new_node);
+> +			return res;
+> +		}
+> =C2=A0
+> =C2=A0		hfs_bnode_put(new_node);
+> =C2=A0		new_node =3D NULL;
+> @@ -466,12 +478,24 @@ static int hfs_brec_update_parent(struct
+> hfs_find_data *fd)
+> =C2=A0			new_node->parent =3D tree->root;
+> =C2=A0		}
+> =C2=A0		fd->bnode =3D hfs_bnode_find(tree, new_node->parent);
+> +		if (IS_ERR(fd->bnode)) {
+> +			res =3D PTR_ERR(fd->bnode);
+> +			hfs_bnode_put(new_node);
+> +			fd->bnode =3D node;
+> +			return res;
+> +		}
+> =C2=A0		/* create index key and entry */
+> =C2=A0		hfs_bnode_read_key(new_node, fd->search_key,
+> =C2=A0				=C2=A0=C2=A0 HFS_BNODE_FIRST_REC_OFF, fd-
+> >key_capacity);
+> =C2=A0		cnid =3D cpu_to_be32(new_node->this);
+> =C2=A0
+> -		__hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
+> +		res =3D __hfs_brec_find(fd->bnode, fd,
+> hfs_find_rec_by_key);
+> +		if (res && res !=3D -ENOENT) {
+> +			hfs_bnode_put(fd->bnode);
+> +			hfs_bnode_put(new_node);
+> +			fd->bnode =3D node;
+> +			return res;
+> +		}
+> =C2=A0		hfs_brec_insert(fd, &cnid, sizeof(cnid));
+> =C2=A0		hfs_bnode_put(fd->bnode);
+> =C2=A0		hfs_bnode_put(new_node);
 
->   i2c: mxs: terminate and unmap DMA before releasing bounce buffer
->   i2c: mediatek: reset hardware before unmapping and freeing DMA buffers
+I tested the series on the hfs tree for-next branch (a3d51b7e9f42), on
+top of Ozgun Kultekin's key buffer size patches, in a KASAN/lockdep VM.
+xfstests -g quick on HFS+ has the same 8 failures as the baseline, with
+no new KASAN or lockdep reports, and the attributes tree tests pass.
 
-I pushed these patches to i2c/i2c-fixes.
-
->   i2c: imx: unmap DMA buffer on transfer timeout
-
-This issue has been addressed by Mehmet.
+Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Tested-by: Viacheslav Dubeyko <slava@dubeyko.com>
 
 Thanks,
-Andi
+Slava.
