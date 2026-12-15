@@ -1,56 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363005;
-	b=D7YROPdSE/DOA1TYXB7wm/rPKkj8BZ+OINHIByzNBFBmPCC3ZPOzxo1+2JZEGkjMr3ND
-	 CdyJo7hcylEtdFAHetOkIkbiuVYwMZRPlBJtPp5JWnUcEK62R2DPCS7lfVNHpL8u8u6Bl
-	 rE1deI0076r3265L9o60eJwe/nZqfmDyj8NCQgcjm5eG22Yl774LWCOya231uDpcp8XGR
-	 i1y5auNkBDhcN+KJaqT7O5pxbrN4a96FiLV40qaP2oSVbZozkzrm6v2dXIlNi2HKpUKLB
-	 KT9j2ABCLGTrQ6YEaiVAQJXjQEdhxnPVt2vyN+O/bqufAng/NW8hSko5XGZmnasNhFQ==
+	t=1797363094;
+	b=Er/ybgvT7Ecdwuk2EfG2DPcxZaow2tmUJPuNf0ns55IlUtQ1WNxN981+NCBybCahS/BO
+	 I8meHL60OgDXS0oHJIW84/WZEeMKnfOeMSk3ZhqAwtFVfQttrJPpHHlC41EdounB2AFbb
+	 d1rSTYS1UJ08hXncmDmDqQJI4/OXgnIXaS3pCFRA5p4vrlzir9MN8p6qp8txuPOIuorWf
+	 eQmQkw6XvaIwj/eXXYo1B4nnXcUj1oPppZK7HM9be7hCdubZLTTAa9gQtZ37MEayk5/S5
+	 ba3otffw+oXqRXHRec6QTpc4jocZYCH8o2u2DIZ4AcNusMfGwLVokCScXqAWG8e9VRQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363005;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=9va0iuAz7xQFT5dY3LjsZPVXsjOofnG06GEfxvzHqYs=;
-	b=iRVQnp9D3V5/WE8rWDS8Nyi/7KY/cjRoyTlFoAvi3ELk249cSWz6t+Re317nyAqKxH+k
-	 m/bz0lL9kyoFtmnPO38BjuIP8X1uA2OehyKuFyvMWvDFBFvShLkESzSYrIJ69d/fKwa4B
-	 x6dJwY+H6S9IY05eH737QPJKGvHdyJ91WQe8k67OMGNTziqFnzIQGoQhcYghqyEsLAjf7
-	 y0mys19yfn6VuN2jRQYsFvVEgv7105Bq3O/0WwYyTTopvNSLEngOlcFEm2Bsw2SXgn0Mw
-	 YLsFscLpFdmGE6cWOT9/kma7RoP3LqlLDgopK8K63eIvzDIT1cWy5wOb9JZ7h+qBkbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363094;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=J/H2PnJrNSB2EnBb1HYKp3drVY5YEYWDy+jbGUUfv/c=;
+	b=mRttuFrlGLJLBeS9rumZ10oO1jKIZfjqkW/HkQiDcC8MEQCm7FSvESwwmAqZFYlahD9r
+	 MKwD0tc/KyY+58N1Vm/p1jHN2Kw3/uzkYDiTEO8Do9gWK95ddKLjCMclUOWjhqYKcAMLF
+	 8eDXfeV8EkrAkTL/T22igZRjLPZiSeU8eEQUb0JvzZ6iy/v42pP5pF9zTVGaMg4E44H7D
+	 l4x3cOrlb5kBl4xBRH+0Yk54zv8EoYwetObb7Rf5wA45DvPQZ5bCaoxTCtlA/HnfmYrzw
+	 cZbanRyRePBmI0+2gYrOSo4HKCa6SvbSY1EzbuQbxdpfTPmWl7ddDe8VxeUomy45rLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEs5Ynzb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bacik.io;
+	spf=pass smtp.mailfrom=bacik.io;
+	arc=none smtp.remote-ip=202.12.124.137
+Received: from flow-b2-smtp.messagingengine.com (flow-b2-smtp.messagingengine.com [202.12.124.137])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 152AA606A31D;
-	Tue, 15 Dec 2026 19:30:05 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UEs5Ynzb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6B2C31F00936;
-	Tue, 15 Dec 2026 19:30:02 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797363004;
-	bh=9va0iuAz7xQFT5dY3LjsZPVXsjOofnG06GEfxvzHqYs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=UEs5YnzbZ9RKvLO/KLXm1u6dMhtIGINQI3Z54YTLZTwr2ijBuEZ+QZqpG4ntJRe6m
-	 kZ/isgXTV3BnXEPcamrKEgrTkUihQFUjRaVHMkE4eDYiZ9RqVEy6ORFAPv/bp9IoGt
-	 OJj6DaQTP31D/I056AzZUgjWHP4pjAYN7HC9/SRkUg3RyExuyL9KcgHs7au3IjykiZ
-	 BcnJk/DXYVl3uhvEgKT0geyL6DuW+92/WU/ghhTg3Xza0+ik5G2Taj85Kxd7QeHvcP
-	 DsmdSrqCI0PdH1qFFsQW4sAvlubfvoToEsA4e+4a8YUpwp7I3AB1cLo2WQSPt5CNBU
-	 /WF5GJx3Q7hGQ==
-Date: Tue, 15 Dec 2026 19:30:00 +0000
-From: Conor Dooley <conor@kernel.org>
-To: MidG971 <midgy971@gmail.com>
-Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org, tomeu@tomeuvizoso.net,
-	heiko@sntech.de, ogabbay@kernel.org, joro@8bytes.org,
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org
-Subject: Re: [PATCH 06/15] dt-bindings: npu: rockchip,rk3588-rknn-core: Add
-Message-ID: <20261215-perplexed-widen-cc8e2da8baaa@spud>
-References: <20261215104332.1959585-1-midgy971@gmail.com>
- <20261215104332.1959585-7-midgy971@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8F5E7606A322
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 19:31:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8F5E7606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailflow.stl.internal (Postfix) with ESMTP id 1E94613005D8
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:31:28 -0500 (EST)
+Received: from phl-imap-04 ([10.202.2.82])
+  by phl-compute-02.internal (MEProxy); Tue, 15 Dec 2026 14:31:28 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797363083;
+	 x=1797366683; bh=J/H2PnJrNSB2EnBb1HYKp3drVY5YEYWDy+jbGUUfv/c=; b=
+	eeNXfWdG0qX/yqb5BbH/5GPqU+gfwU5r7tAMrimMJDheAeuHk68S7EJdlLiDWkdC
+	9QQsQ3813RG+AdgcP6xhEzBrvbbbjJRM+Qat4k06iPcMzBFE4GC9LtKeEyjS4eWC
+	WIbsDmyDqQfcS8mSjnzqesCDCJL6f+DxQCZxN7sgy2hk5WVqODDF73e5MhEcBdOL
+	ahTlp9L9Bx1aWUu2wLt8xpm5aQF947tMIIye+/kSfzmyTCo5C4IADtl5iHy+sUWl
+	HNXdo508lF1f31rXO0AVCeAskU3IvBmMvKqOj8kCRPuSri+amFE38FZWec+fchZ6
+	TWjkB5P51Q4gCxGy6evgUA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797363083; x=
+	1797366683; bh=J/H2PnJrNSB2EnBb1HYKp3drVY5YEYWDy+jbGUUfv/c=; b=g
+	CeLrQXG8hw2isharOR+UBILxXv2TVqIKNjYAPeNzeIM1IPrT6FgmEzPeSy7E4jCE
+	b4WLNMYfOkIAUEha3Gsyv3nq1uY8aocX5PHCNP7Hr32zLV9mbpkhQqMLUAGzlr9X
+	dGgQcr5MUUBrrl/Wm/HhZXw1nbmkiicea8/2k1eWiRuw7I7DdYorYd9WZG/+XCvA
+	gG1WLOF7T5Q1vOHpXwPz3oW7aB7ms7+hyPdF57fNXbBIO7E2Raj/AsEmpNXlNODg
+	BgaI9VzrdXvD5VAgFG8EeVkt/ObtP8negcv6Gj4yWn9DgnIbdsDV3Ryzfdjw2Rcp
+	BM2971HgiLD8ft0Jzj+Xw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=bacik.io a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797363083; d=bacik.io;
+	mf=PGpvc2VmQGJhY2lrLmlvPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:QN5QzcWksKLQlh/Ta5PkX2XYf3jyuG/ypgfM9v+PeOR6I3/
+	IQq7xTrFVI2TwGxhYNXREb1ON7QHcSdirw47k9vJYD2LXghhPkzj1ofrRf8M2VpT
+	W0WUKyKANgnadpEJDfp20+nBGsN5tIZ9+XKvhJqBpB3SqNK1KAEizl+tJpzlZJs6
+	Q8cNLXSwWq65UV5ilBUIYJP05yTPaw3ofDUMd/lu/XSXocOjTaI0QEG94oXsY9z2
+	ZZIszgwG1MFN7KqBk8z+wxU5CeKsTMb2XlYnfwHdDgTQUdf7oiTV+H7GPIMKU4f0
+	g27BVz/WOaHT9CCQOEh4g9CjgzCMxovw0CQ9lYA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:CLp/3esfaO6nY9PwkKmw0CHH89GQqsKDydlD8CmLV+U=:jS49cxbhXgUHJZtOzV16bV3PCwkK7xDs9fvbE+Ka9c8=;
+X-ME-Sender: <xms:ipUhaxKXChYmuotD2xcEb7RGuq15UJMJpG59po6fRvviaPJ5XUwCRw>
+    <xme:ipUha39SY6JUGvGH2XtNHPZK4xcfAFgVGi86wFDBrk3ygNxAzRz8_qnV8lWxUw6gv
+    f4PuANFwilo7739_4M6891MD2CMzKSfTlHZLabWl4AsmX7e2B_naDm9>
+X-ME-Proxy-Cause: dmFkZTF0/F4iSr/A/vBP5aPxZk+AVJpLG3+1KPkvLTuA6YkLHG5e9+5Z7uAD2+fewp9fvF
+    YuDhob4HZA0XG+/Yd6sxVs9hSiwZJyW5HC4PrE94dUrF71kFE/PzOTwi7hausk/wGGnMd2
+    JFOyd3Si/xyknLV46j1C6kMLM8SY4Wn7X832HCZCTkBU2yod6FmRJTOSQWDFNh774CK8Uz
+    f9V40JNnQMp4EdAlHH9cQJyA6qdl5h6vvFuMOV9YzG4BcFp3Uvzx6GRQQAsaap9NETBp2C
+    nCtdyQL509RaJB9DBSGIWWiju78urrSrGqrReehClDfddWgPvreUjSYYR9qjldG9VvD5A0
+    2dPYyi/BBYQ3+4dyu2KLLgTA4hLFwyLIfKlpzz3Jb/XqytvXevHdUE97c+ht7fgyovrtsm
+    T7rrmY1ekfx9XHABmGhKRLKUjtVLFZA5n/jbV+agJrTdOjG9x5o/H4h6CHPW7eO78Hit/M
+    NL0FbHQGQczAt2+luO4q5kBuWtrw4jE48KAJFGZFqvk1sTC8mFiwBbkSBnD9uyGk7SBnD8
+    rF1SF7bufttONcsUtbfN26esPwo5H05tSuO5UobbNeUcpwliHq/tbSc+8ALI027HTCLU0G
+    HIcS8wY7S0F3CzS0tzQWW5W9Zb9kCpXW9M1eABTK8L3ckTBTvKFWgN3eaPEQ
+X-ME-Proxy: <xmx:ipUhayt0vPALHQyiA0KTjcYU7OQ3YU5N8rjssAYFATW2n33eW2j0SQ>
+    <xmx:ipUha8xNs_ynYSgS1INlwgPHPgBEYSXWmD69WbVaGYaw7Mf1ZGt49Q>
+    <xmx:ipUha51fG63ddUzkPl4D_oSD8YLl8S1lqvX3et_JSMbps2uLeoDpnw>
+    <xmx:ipUha5ym13R0VIMz8xmXP49fcG1Ayqp8w3zFF9v1U9IaBrgR8qFmPQ>
+    <xmx:i5Uha1X2TyFA_hHtYfzRFF-e5KAdxNUWkPW5qQSHyJJ9Cpyx4jPLCEzX>
+Feedback-ID: i236e4a9b:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 1BB55B6006E; Tue, 15 Dec 2026 14:31:22 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,109 +110,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="mSgL3nZUDXMOFT9c"
-Content-Disposition: inline
-In-Reply-To: <20261215104332.1959585-7-midgy971@gmail.com>
+X-ThreadId: AB-iJVyrODcZ
+Date: Tue, 15 Dec 2026 14:31:01 -0500
+From: "Josef Bacik" <josef@bacik.io>
+To: "Andy Lutomirski" <luto@kernel.org>
+Cc: "Christian Brauner" <brauner@kernel.org>,
+ "Alexander Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>,
+ "Jeff Layton" <jlayton@kernel.org>, "Chuck Lever" <cel@kernel.org>,
+ "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi" <miklos@szeredi.hu>,
+ "Aleksa Sarai" <aleksa@amutable.com>,
+ "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
+ "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
+ =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
+ "Jens Axboe" <axboe@kernel.dk>, "Eric Dumazet" <eric.dumazet@gmail.com>,
+ "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
+ "Willem de Bruijn" <willemb@google.com>,
+ "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Simon Horman" <horms@kernel.org>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby" <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
+ linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
+ netdev@vger.kernel.org, io-uring@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <1797361735.6fd2c7099299f54a@bacik.io>
+In-Reply-To: 
+ <CALCETrV_-TC3tnuFLWKmZbBJU_9JuTj-h87-mB5qNrTVkw6Xeg@mail.gmail.com>
+References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
+ <CALCETrWJRV3PZOphC-5ovKwzVN6=ddKQEQd+T3-XnFBmYjLDDg@mail.gmail.com>
+ <1797358464.571a96e4613e0f53@bacik.io>
+ <CALCETrV_-TC3tnuFLWKmZbBJU_9JuTj-h87-mB5qNrTVkw6Xeg@mail.gmail.com>
+Subject: Re: [PATCH RFC 00/13] fs: add seals to open files
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
---mSgL3nZUDXMOFT9c
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On Tue, Dec 15, 2026 at 10:23:15AM -0800, Andy Lutomirski wrote:
+> Oh, so "BENEATH" doesn't mean that openat is restricted to only
+> operating beneath?  It means that you can't use it for resolution at
+> all?
 
-On Tue, Dec 15, 2026 at 11:43:23AM +0100, MidG971 wrote:
-> From: Midgy BALON <midgy971@gmail.com>
->=20
->  RK3568
->=20
-> The RK3568 carries a single core of the same NVDLA-derived NPU IP as the
-> RK3588.  Add its compatible.
->=20
-> On RK3568 the NPU NOC bus-idle and power gating are controlled through the
-> system PMU rather than a dedicated register block, so add a rockchip,pmu
-> phandle to that syscon.  The RK3568 NPU has no dedicated SRAM rail, so
-> sram-supply is required only on RK3588.
->=20
-> Signed-off-by: Midgy BALON <midgy971@gmail.com>
-> ---
->  .../npu/rockchip,rk3588-rknn-core.yaml        | 27 ++++++++++++++++++-
->  1 file changed, 26 insertions(+), 1 deletion(-)
->=20
-> diff --git a/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-c=
-ore.yaml b/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.=
-yaml
-> index caca2a490..fac807db6 100644
-> --- a/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.yaml
-> +++ b/Documentation/devicetree/bindings/npu/rockchip,rk3588-rknn-core.yaml
-> @@ -21,6 +21,7 @@ properties:
-> =20
->    compatible:
->      enum:
-> +      - rockchip,rk3568-rknn-core
->        - rockchip,rk3588-rknn-core
-> =20
->    reg:
-> @@ -50,6 +51,13 @@ properties:
-> =20
->    npu-supply: true
-> =20
-> +  rockchip,pmu:
-> +    $ref: /schemas/types.yaml#/definitions/phandle
-> +    description:
-> +      Phandle to the PMU syscon.  On RK3568 the NPU's NOC bus-idle and
-> +      power gating are controlled through the PMU; this points to that
-> +      syscon so those registers can be reached.
-> +
->    power-domains:
->      maxItems: 1
-> =20
-> @@ -75,7 +83,24 @@ required:
->    - resets
->    - reset-names
->    - npu-supply
-> -  - sram-supply
-> +
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: rockchip,rk3588-rknn-core
-> +    then:
-> +      required:
-> +        - sram-supply
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: rockchip,rk3568-rknn-core
-> +    then:
-> +      required:
-> +        - rockchip,pmu
+No, it does mean that.  openat() and all the other *at() calls still work,
+they just can't leave the directory, like with RESOLVE_BENEATH.  If you open a
+directory like that, it gets the seals too.  It's only things like fchdir()
+that fail, because then you'd have a path without the seals.
 
-"else: properties: rockchip,pmu: false" ? Ditto for sram supply on the
-other device.
-pw-bot: changes-requested
+> How would this interact with my brain dump if someone were to
+> implement the latter?  I think my brain dump is both prettier and more
+> generally useful :)
+
+It is, but it's also a lot more work :).  I think this could be the first
+step.  It's pretty much the OFD that you wanted right before the brain dump,
+which forces RESOLVE_BENEATH and passes that on to what you open with it.  And
+for the other half, there's fchroot(FD_FAILFS_ROOT) now.
+
+What you call a capability would be a seal that the directory doesn't have.
+If we put the seals into fs_struct too, fchdir() and fchroot() can keep them,
+and a lookup that starts there does what it does for a sealed dirfd now.
+Write, execute and so on can be more seals.  None of that changes anything
+that works with this series.
+
+The only thing that doesn't fit is delegating your own permissions, because
+seals only take things away.
 
 Thanks,
-Conor.
 
-> =20
->  additionalProperties: false
-> =20
-> --=20
-> 2.39.5
->=20
-
---mSgL3nZUDXMOFT9c
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayGVOAAKCRB4tDGHoIJi
-0h0aAQDi06enagAAzlqyBMDcb7890YUuv3vE4hWYU6GP48sK6AEAxOS578D72UmS
-QvPhloF8e6+mc55trs+0AfrQXng1GAs=
-=xBE6
------END PGP SIGNATURE-----
-
---mSgL3nZUDXMOFT9c--
+Josef
