@@ -1,104 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797317723;
-	b=MPkIukJKTEn6jBx/8/HMIG2CfwXvxt9n6kfrXJb/LTMdMX1uHvUpRL4JzT+50B08gb/T
-	 whFzkenDWhXnaR+s1IeiiB/s0yfjlCNyD0yW/Obqh7bwJOw+sKzRTV9SI0jqbyb7T6mQj
-	 iL2GqDKF0cNDiwwPFanzfhdYgp2pOM4WWDniE95kaaF2JoZ8yTcaLJ5gr1GdkVc3d+Fjb
-	 XRGupWy5TPsLjfWfu0ksKxfJtLjdc6rxGdjYy7sv3TTqxpzvYYeNM4J030UEa807g5b8o
-	 YYXxGqw4o8hxHecVt3nG9448R1mWJTpdUdvWoFq1MLGOOd+7tOPyLzcY3yxYMvCcNiA==
+	t=1797317818;
+	b=rPhk7HI5vn2K+yKzhhgMEXjrvuN1Uo4Vn7M76oCB4WfZAaSUyPma3Z+51joD2DAwqfgl
+	 MWou16A+fuIAhNqxKOKP49La5QZH7D40azYyDr+HTd/2JNZ+WC4RFXDKuOjNQz7K2qoor
+	 w5n8ZpQQOJ4ACBQJFUEuc/ntm3UvaYkDD8405b9yW4b4R75ufcRNaDMRK/pNT8eNo7pYr
+	 dbGD13zHMuNKDZ9zzoapac3asFFY4ZAmUqYaZjvPB6Fs+voGiyXjZQ0jy9O+NpzRaXNn+
+	 tbckiqjP8wVR3U+UJKS6M5Clj1ByWr5KzpNA7FdlH2Z2wSyBztJDtaz4JICUe+1Tzqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797317723;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ytHPZGPORksCcK3hlnIIEeED1r4Nd2K0AsOxexOaLBA=;
-	b=VvKRhOZkRsQofWPhbQNtvJkIommBIvzGEKbNsywVBk1QTp2z1Ro/dDsWW5QDABl07XOG
-	 OvL0Rk7LGurvFCij2sDYBDApPlaVikqiHY90u4x8QDSffbt1LHKa46sj0sVz6gmRr7Ve3
-	 W04CAoc4v74XfnII4CgWwMuIMxBaVeuAXcQTV2y77dul3k2MDvmPyFfR+JpWKPxK1ABWg
-	 xuk8gw7dP7ILnpCVNJyRUnHfBnmH7zGHtCX4mzwlx+Akk/wQ8nV2PaEr7uU8jEtDd0/P5
-	 MmJBkZQoQXsTVpCTGb4hsvdyj8DZTMsLSFUgubToUEoJYFrKsUI8DWJDYE81pGifnog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797317818;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=1Bj16xb1cFACCrZSB8l3qRJQ4v/ZekTcTJj0QAijPLg=;
+	b=isxlg1J1U1B7xbsB4wfLiRmi47avze8IkDh2UoXA/waFkBpAnpVAATpAJdIvx/Bxg92A
+	 56OEKRJekiodJdLgqnaxyebjSDFm1WEO96GAs3lIjEZjtO3HKfTcRF3oUovN21vmCAA6H
+	 K2dx6Xi1Rf41kDGSrCd9DaauSfqKoyStZ6SXXq7Zyf5SXyzrgM6MpXSn+aBE5t5eHHBvF
+	 vvJTcW/IWhATr0fDittMOAevvl7tBYsddu7kYzaosOdzbhaBcIJOkklfHwyMbq9U0fZAs
+	 lO43km88urCSQY0zE5LANkx5qQHBm7wWms+RocZlJRiQksHyNTj+nBHgtCQCgvDBb3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M3OeOcVg;
-	arc=none smtp.remote-ip=74.125.82.175
-Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEFB1606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:55:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEFB1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Oz7EAgjp;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 60BCC606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:56:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60BCC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=M3OeOcVg
-Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-386bd881d39so825747eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 22:55:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797317722; x=1797922522; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ytHPZGPORksCcK3hlnIIEeED1r4Nd2K0AsOxexOaLBA=;
-        b=M3OeOcVgUk/f0krwNyoaT4dqgv2mpKfUyHUsKW/ybpbvswgkw57vgdrK4o6IRstc40
-         zfsjMRy9u75fTP9lFwyeQvo49VR+fc1HEEnNu8MHsMV8v+COqN+c6gYqEeBZlqnmu6bw
-         9NirYTL7856hLO3UhRqk64St0iB+0wN/I4vjYzfpdylFWyEPu4lZllPw5uc9JqPLYRtX
-         dQXIJC+tDKQ1mK6D+BhT2flc/7FdbG7LjD/KBpzU4PzLXVhjRJMUX1Ep4Z61Vy3Nrdub
-         zgfl0uPIyBEBzc+8Xims5mRHPiGMqPbk8KfPkQYIBvpk3VMcfGaJAH8/ZhcdHztL3l1y
-         9U3w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797317722; x=1797922522;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ytHPZGPORksCcK3hlnIIEeED1r4Nd2K0AsOxexOaLBA=;
-        b=xf4WvoImgo4OB1I/AUahDHLna8X99NKsw6MD/p7GZMr/y9LoEha1/26XwVgBdNCYqv
-         ELjvFCcEiqVeSKvO1pOI1XrPchUjQ1gtfmD3lIAC6CcbjX4gouoavZfIR1Y2vyFuE6O9
-         86YmJS8ROYHg2d2zDP2l3S4QsrhPIGSI5Aish/J+8GY4krNoAEn3YjaxmZwIE6cnHl/X
-         2RpheZb6BZZ89qhKQ6o3vQrppPwIIZzRB06qeGOMHjgLsesx+X46WqFOV4lioHs/YnUR
-         1/E4yOna4WFJZxjal/fujuQcad7kRsxbLkK4wL1Q9HabaRkH9mpW9Yty545nrDgF7WiF
-         Gu+A==
-X-Forwarded-Encrypted: i=1; AL+hErE3uyJ3DFJeyKipFdbBbpiARGZG+9K1BL0gHqzyfUdARib8SnRqTtVG21uRv0M+RGTcxaG1zd5aRlodeyY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGQ/19HNDAu+e4a+1EEIjUKb1RsPz0Sfz8HYAwvYb03bPPcszxR
-	1ZtQtjge9qgGDbaE2Xk+56hmLK2VnlFKOwRhw7B7NScJTmDUTxrz0cLE
-X-Gm-Gg: AZFdTZdk0J+b157zadwNV3sMJVfbhcLUCoVYRLTc5M0IqMxBLt3unZafpr70SOuHvqF
-	I1a4RgFvHVJXb7NZwv78l05OVaKKPQEYAdzq6T3bQNTVzVgMt+5X46Yn/peO1kw4X4iZ9gOOtwc
-	FfN2Glk0u6aPEzJZu2eD4Qo4baHeWRQnWmW6bK5B1KAgzPcW+3SpX5kssVGwjeNPGC/5Fg6w2IZ
-	P85sJv7k/iso0bgLyUN05/KKCiVORR5wTcON3vGcO26Qxyjww7m+gXRQZL7W3TkKxbWeOSB8wsk
-	Y8mIW10cA74ZoNFF6gBbYubup7cTKnBSh5u50ienS0y5c0/TydXs/kwD6Ow3exdOM2E/21BkHye
-	j1VV2ru9SLeia5MdPQ6gQjIbE5tY3NEkJYi0CsA/uXdPT9av3oTltSQ+tRgtPjRbo58lKdA6wZ9
-	0ZBbVU0r7XLHp2QwA9EtdqQovLz0AXFDi/E/ht4bULHZEP42R6QxuyDXTd2jONcyQLGY116FBik
-	CeRwEhqj7i9SURkpWl9oxawGUmx7o2eiv8yO4Kk3XEFwozvakIAYC1UCpH93w2AT0mO41vGKdeT
-	Nt+9BKHOqK65l/bOAGL35S0PFB12vZfH1aMnKFdShzFPwgWiM0JwT0KZKu26yd+FFtAJjDodnQ8
-	C
-X-Received: by 2002:a05:7300:8cac:b0:386:b3e6:e741 with SMTP id 5a478bee46e88-389fc95355emr10441249eec.26.1797317721785;
-        Mon, 14 Dec 2026 22:55:21 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419c9fa2sm2875888eec.9.2026.12.14.22.55.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 22:55:21 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Boris Brezillon <boris.brezillon@collabora.com>,
-	Steven Price <steven.price@arm.com>,
-	Liviu Dudau <liviu.dudau@arm.com>
-Cc: Nicolas Frattaroli <nicolas.frattaroli@collabora.com>,
-	Karunika Choo <karunika.choo@arm.com>,
-	Akash Goel <akash.goel@arm.com>,
-	Lukas Zapolskas <lukas.zapolskas@arm.com>,
-	Chris Diamand <chris.diamand@arm.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Oz7EAgjp
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B53111477;
+	Mon, 14 Dec 2026 22:56:54 -0800 (PST)
+Received: from a079125.blr.arm.com (a079125.arm.com [10.164.21.43])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 9E97B3F86F;
+	Mon, 14 Dec 2026 22:56:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797317817; bh=mAJrTWh+KA6TIZlKJkqeg2Uvqb//ppCfWYcVassMmUA=;
+	h=From:To:Cc:Subject:Date:From;
+	b=Oz7EAgjp09ua8QMQSH5sgCeoLlTfEp8B9ctvXjM+zLl5Qgy16GBc/mk9qGeepNwwm
+	 raFfr9wMsU5CJYtkX11AXGhJJiGw4X9WBvllRTDbvg2TmzvDy7JxQUbXBfGh/r7nXy
+	 wKR4YjH96PqCCQbtEs7IyquHyBu9COKN7D0XxYVk=
+From: Linu Cherian <linu.cherian@arm.com>
+To: David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Ryan Roberts <ryan.roberts@arm.com>,
+	Kevin Brodsky <kevin.brodsky@arm.com>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	"Liam R. Howlett" <liam@infradead.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	"Jose A. Perez de Azpillaga" <azpijr@gmail.com>,
+	Zi Yan <ziy@nvidia.com>,
+	=?UTF-8?q?Cenk=20Y=C4=B1lmaz?= <cenk@deepfinresearch.com>,
+	linux-mm@kvack.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Weihong Guan <weihong.guan@gmail.com>
-Subject: [PATCH] drm/panthor: Report the OPP frequency to devfreq
-Date: Tue, 15 Dec 2026 06:55:05 +0000
-Message-ID: <20261215065505.2002257-1-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
+	Linu Cherian <linu.cherian@arm.com>
+Subject: [PATCH 0/2] mm: Fix stale TLB entries during file faults
+Date: Tue, 15 Dec 2026 12:26:34 +0530
+Message-ID: <20261215065636.3559103-1-linu.cherian@arm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,131 +75,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit 3dd4844ba04b ("drm/panthor: call into devfreq for current
-frequency"), panthor_devfreq_get_cur_freq() reports clk_get_rate() to
-devfreq. Before it, panthor had no get_cur_freq() and devfreq kept the
-OPP frequency it had set. The clock does not always run at the OPP's
-exact rate: on RK3588 six of the eight GPU OPPs miss it (400, 600, 700,
-800, 900 and 1000 MHz run at 396, 594, 594, 786.43, 850 and 850 MHz).
+  Hi,
 
-Each time the GPU is runtime-resumed, devfreq_monitor_resume() takes
-that rate as previous_freq. The next devfreq_update_status() can't find
-it in the frequency table, so the transition and the time spent since
-are lost from trans_stat, and the log fills with
+  This series addresses two gaps in flushing stale TLB entries before
+  installing mappings during file faults.
 
-  devfreq fb000000.gpu: Couldn't update frequency transition information.
+  The first patch fixes the arm64 CoW fault path. flush_tlb_page() uses
+  a level-3 TTL hint, which may leave a stale level-2 block translation
+  uninvalidated. Introduce flush_tlb_page_any_level(), using
+  flush_tlb_range() on arm64 and retaining flush_tlb_page() elsewhere.
 
-(237 times in one boot of a desktop).
+  The second patch extends pending-flush checks to non-CoW file-backed
+  PTE and PMD installation. Overlapping invalidations can remove an
+  already-unmapped folio from the page cache before the first
+  invalidation's TLB flush completes. A subsequent fault can then
+  install a different folio while stale translations remain.
 
-Report the OPP frequency last set to devfreq again, as rk3399_dmc and
-exynos5422-dmc do. fdinfo's drm-curfreq, which the commit above moved to
-the clock, keeps reading it through panthor_devfreq_get_freq(), so it
-still shows the real rate, also where something other than panthor sets
-it.
+  Testing on arm64 found no additional MM self-test failures and no
+  performance regressions detected by our Fastpath performance system
+  relative to the reference kernel.
 
-Fixes: 3dd4844ba04b ("drm/panthor: call into devfreq for current frequency")
-Assisted-by: Claude:claude-opus-5.5
-Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
----
+Linu Cherian (2):
+  mm/memory: Use a level-agnostic TLB flush for arm64 CoW faults
+  mm/memory: Flush stale TLB entries before installing file folios
 
-Notes:
-    Based on drm-misc-next. The bug is in mainline since v6.19; on 7.4-rc6
-    only the last hunk differs (no "drm/panthor: Skip devfreq when
-    explicitly disabled" there), and that form is what ran on hardware.
-    
-    Tested on an RK3588 laptop (YourLand CodeBook), 7.4-rc6,
-    simple_ondemand: panthor.ko with and without this patch, swapped in one
-    boot, six vkmark runs with idle gaps so the GPU runtime-suspends
-    between them:
-    
-      "Couldn't update frequency transition information"   4 -> 0
-      sysfs cur_freq at the top OPP          850000000 -> 1000000000
-      fdinfo drm-curfreq                     850 MHz in both
-    
-    On a desktop with it, 0 warnings in 713 transitions (237 in one boot
-    without). Not run: the devfreq_disabled path; there is no devfreq
-    device then, and drm-curfreq reads the clock as before.
-    
-    Left alone on purpose: get_dev_status() still gives the governor the
-    clock rate. The 900 MHz and 1 GHz OPPs running at 850 MHz is a separate
-    clock question; drm-curfreq keeps showing it.
-    
-    Build-tested: drm-misc-next on x86_64 (COMPILE_TEST, panthor =m, W=1);
-    arm64 on 7.4-rc6.
+ arch/arm64/include/asm/tlbflush.h |  3 +++
+ include/linux/pgtable.h           |  4 ++++
+ mm/memory.c                       | 11 ++++++++++-
+ 3 files changed, 17 insertions(+), 1 deletion(-)
 
- drivers/gpu/drm/panthor/panthor_devfreq.c | 33 +++++++++++++----------
- 1 file changed, 19 insertions(+), 14 deletions(-)
-
-diff --git a/drivers/gpu/drm/panthor/panthor_devfreq.c b/drivers/gpu/drm/panthor/panthor_devfreq.c
-index 8b215e24b0..6c4e493de9 100644
---- a/drivers/gpu/drm/panthor/panthor_devfreq.c
-+++ b/drivers/gpu/drm/panthor/panthor_devfreq.c
-@@ -36,6 +36,16 @@ struct panthor_devfreq {
- 	/** @last_busy_state: True if the GPU was busy last time we updated the state. */
- 	bool last_busy_state;
- 
-+	/**
-+	 * @current_frequency: The OPP frequency last set.
-+	 *
-+	 * The clock may not run at the OPP's exact rate (396 MHz for 400 MHz
-+	 * on RK3588), and devfreq expects get_cur_freq() to return a frequency
-+	 * from its table. Written under devfreq's lock, read from sysfs
-+	 * without it.
-+	 */
-+	unsigned long current_frequency;
-+
- 	/**
- 	 * @lock: Lock used to protect busy_time, idle_time, time_last_update and
- 	 * last_busy_state.
-@@ -73,6 +83,11 @@ static int panthor_devfreq_target(struct device *dev, unsigned long *freq,
- 	dev_pm_opp_put(opp);
- 
- 	err = dev_pm_opp_set_rate(dev, *freq);
-+	if (!err) {
-+		struct panthor_device *ptdev = dev_get_drvdata(dev);
-+
-+		WRITE_ONCE(ptdev->devfreq->current_frequency, *freq);
-+	}
- 
- 	return err;
- }
-@@ -118,7 +133,7 @@ static int panthor_devfreq_get_cur_freq(struct device *dev, unsigned long *freq)
- {
- 	struct panthor_device *ptdev = dev_get_drvdata(dev);
- 
--	*freq = clk_get_rate(ptdev->clks.core);
-+	*freq = READ_ONCE(ptdev->devfreq->current_frequency);
- 
- 	return 0;
- }
-@@ -223,6 +238,7 @@ int panthor_devfreq_init(struct panthor_device *ptdev)
- 		return PTR_ERR(opp);
- 
- 	panthor_devfreq_profile.initial_freq = cur_freq;
-+	pdevfreq->current_frequency = cur_freq;
- 
- 	/*
- 	 * Set the recommend OPP this will enable and configure the regulator
-@@ -323,17 +339,6 @@ void panthor_devfreq_record_idle(struct panthor_device *ptdev)
- 
- unsigned long panthor_devfreq_get_freq(struct panthor_device *ptdev)
- {
--	struct panthor_devfreq *pdevfreq = ptdev->devfreq;
--	unsigned long freq = 0;
--	int ret;
--
--	if (!pdevfreq->devfreq)
--		ret = panthor_devfreq_get_cur_freq(ptdev->base.dev, &freq);
--	else
--		ret = pdevfreq->devfreq->profile->get_cur_freq(ptdev->base.dev, &freq);
--
--	if (ret)
--		return 0;
--
--	return freq;
-+	/* fdinfo's drm-curfreq: the clock's real rate, unlike get_cur_freq() */
-+	return clk_get_rate(ptdev->clks.core);
- }
 -- 
-2.47.3
+2.43.0
 
