@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797308890;
-	b=j0nnMdTKCIpjHzjrp9DE/9UHqI5XeBIDN+MQm9R5C7cFsgBFR6uNGgeHDCTxJSyIF6bP
-	 vxNc3maOeiNf7/QQ3iBbpDoqI9kxAX6xuhd21A3cFEsp2HB0YSglkKIjnUyT6Oil0G1fQ
-	 46XOdrvkqnavWi83TBy1bvtNogUTayggMF35ORlc4tqcMQVFd22xrq8k6Elq8+44evHNc
-	 30/iizEJXx8p87HLc0+L27VpvxKDyn/uHR4fl9WHmuRKjPV9XmGV4ln6gs4uY2oZ95/FA
-	 GYL6tWCGIOoGlNazuef8LGL52EE2dxCGb/qKmKgAiVg10Ead5vUQaHturZ6+TdnNzgQ==
+	t=1797308889;
+	b=lR3pyTmp9oO6bTUw0xFNr6N0M/8OD0SW+OjfUzfAW5m5cPxA6ZWduizLz2CwBRQSnjxt
+	 VbhjdEoywPxEJ3gPnDldtkDbI91gE+3hk+Za6TDsp8Fny9Huw2S9wC4iB0rCvGMa5HD2y
+	 5di/9+jHjbq2iFOVGAYXLeXmd6+mMkt67VOkK15wRG7dDGtP+HmLYAFvdS/1ea+y+I77+
+	 JcGQTlwDwN8riYemGlvg/pjCE2APdGRsoPmy6eUMDjNhupvEahnTnrZKxMyT2n9cIPiTO
+	 Al0qLJxromYultNw+1GatwsKzluxi5UyJOEIr0BNcTpxaYE5M5svjTlBFnrt+fjzKhw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797308890;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308889;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=EkUa/J+I5O1zFStTsMh8R+PXHNhRxCQtWTg9owgsbI4=;
-	b=rqpEya3uQIHsIdMvs5ATsea2F9MCPy9QD5zkqNQRQwqT0KZy3e2oPeXJaWRnq0IMG7pR
-	 /yUPJqMNqgPWPVOcmRGqXr1ekbCao3Nn+loB2SSqemiaOU8LHJIM/l2aPQMSTjMapKNf6
-	 mO8YQvf50QdDq3DULZ1xgOo13RcUFInumPQyJm08jryGLhiwXMSwXFjrhC6r7Sd9HZV0Q
-	 oDGWeLNw7Q1em1KAQEB56ZYoxcqJ+1S5vqKw+MNYPOPtnxSJnC3R8XkzmM1FTQYjihN6/
-	 GD2Ass/zq4v9hj5t/5MWHOn0CU4DF7HHWYbqJz3RC7CQoOzhFSL7DRv4LdgArpesycg==
+	bh=QVAUD9qjuPHvffbaUPxsdsBUzyDiq3GLg/jqNkXfAUk=;
+	b=kJdCASNhCGaJuLkAQubsI6upSEun+96G22p2xUNwph1gY771q2mmVhgagqZodCz/BMOg
+	 fMWaaxRMTy4A1+t5rI1DYvwy754kFIbErkEdV87pzn9o5D/aFt4QbwyXNX6Fw68lNyo6s
+	 YSknDXwyM43zxTBpH41QLrz3Nm4WnjdhNo3Td4czrM6A9g0K+00ykaZLyawDCKVlMo/ig
+	 lrGk4FXgvtXCW5HaI1U+TZEq2qvPL12bvRQNT8/KMQJVPoDjYZPhqBHCWrU/XIfXavmhZ
+	 f+7jTZ9po+xFVeXKQbX/0O5Oxfw98tYJ+mxi8GxEOX9qQThwPMRnavJD4UdnbkCOeyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUyAV0ih;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdyndEh8;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95051606A687;
-	Tue, 15 Dec 2026 04:28:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5179E606A32F;
+	Tue, 15 Dec 2026 04:28:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUyAV0ih
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 676011F0156B;
-	Tue, 15 Dec 2026 04:28:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XdyndEh8
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDC661F0156A;
+	Tue, 15 Dec 2026 04:28:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797308890;
-	bh=EkUa/J+I5O1zFStTsMh8R+PXHNhRxCQtWTg9owgsbI4=;
+	s=k20260515; t=1797308888;
+	bh=QVAUD9qjuPHvffbaUPxsdsBUzyDiq3GLg/jqNkXfAUk=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=DUyAV0ihZeeRM485gVB3hstmu+281V6w0PsjJMTG8L9ibhTJ/wq4fYE9TLJRYrcQs
-	 uWpgXbAao611ybyH/pAtoJLz1apQwL2aVZUARtSlGnZ6ZgD8qw92FE0KWwPMnn95//
-	 feNbNVVMb1RaQmln+SypNddh6EAuzc0RYt/8r+OH0XlFHbOq1VvFCvErBCxi4wJZdu
-	 M2cl1KUVpA/NtVqDowAtVNjrkG6HyK9mWtcytNLU8iSA+PJkY3rUFUWAaZ1JPAQzr4
-	 BDbBb9A6Qw6dkNRWaXTuajCOCs6UIge0GDzELmFmMW+Yy7EW7zNF0TIZE64Prz6g2P
-	 xCIyP4DfV5Zrg==
+	b=XdyndEh8TiWdQ+3qR5AP0gvtG6RXdYr2POTCMgcQsKavqWrhBKbKXkS6D7+12zLiI
+	 BU/FnESOq2TLuDkx0KnQR1y8a/DWlr85BqOqucViFHqOq9JqQpsHMdBF2ZVpUpoJ94
+	 apxXyrS5z75v+K695ET6BQuajBIzNhWyTNyCJJVGCDfio9xZ7B5wExFPR4xetyJsYW
+	 ZRgj9zqqIPUyDiY9HBToDqcSYTMeqYkZA24ksp7LhMdpjw3sSVrmV8dLLO5FVBAqkI
+	 BZWmsiuweFH3OqGHFxikdBPSSVvblzHL7QIU5+I80zbl55gt17+fhAvsMI0dSzzEe+
+	 r2R2RXzNm/nLQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59A9C3805CF3;
-	Tue, 15 Dec 2026 04:28:10 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C6B3805CF3;
+	Tue, 15 Dec 2026 04:28:08 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,39 +54,43 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: cpsw: don't disable NAPI on early open errors
+Subject: Re: [PATCH net-next v4 0/2] bonding: reseed the ARP monitor when it
+ starts
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179730888890.3852554.2655615248512077050.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 04:28:08 +0000
-References: <20261209-cpsw-open-v1-1-f73f2d064cae@gmail.com>
-In-Reply-To: <20261209-cpsw-open-v1-1-f73f2d064cae@gmail.com>
-To: Wong Steve <shyckless@gmail.com>
-Cc: davem@davemloft.net, edumazet@kernel.org, andrew+netdev@lunn.ch,
- kuba@kernel.org, pabeni@redhat.com, shaozhengchao@huawei.com,
- linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org,
- netdev@vger.kernel.org, s-vadapalli@ti.com, rogerq@kernel.org
+ <179730888739.3852554.10829698759662595980.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 04:28:07 +0000
+References: <20261210-bonding-arp-reseed-v4-0-9c4f41d83123@well-founded.dev>
+In-Reply-To: <20261210-bonding-arp-reseed-v4-0-9c4f41d83123@well-founded.dev>
+To: Ramses de Norre <ramses@well-founded.dev>
+Cc: jv@jvosburgh.net, andrew+netdev@lunn.ch, davem@davemloft.net,
+ kuba@kernel.org, pabeni@redhat.com, jbohac@suse.cz, edumazet@kernel.org,
+ willemb@google.com, horms@kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
+ razor@blackwall.org, hangbin.liu@linux.dev, shuah@kernel.org
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
+This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Wed, 09 Dec 2026 11:48:13 +0000 you wrote:
-> From: Suyuan Wang <stevewong@hust.edu.cn>
+On Thu, 10 Dec 2026 14:01:50 +0200 you wrote:
+> The ARP monitor timestamps are seeded at enslave time. When the monitor
+> starts later, those seeds can be stale and the first monitor run takes
+> the UP slaves down. This is the follow-up announced in the v5 cover
+> letter of the last_rx series. It targets net-next because it builds on
+> that series.
 > 
-> cpsw_ndo_open() sets the real number of TX and RX queues first. If
-> either call fails, it jumps to err_cleanup. When no other port is open
-> (cpsw->usage_count is 0), err_cleanup does:
-> 
-> 	napi_disable(&cpsw->napi_rx);
-> 	napi_disable(&cpsw->napi_tx);
+> Patch 1 reseeds the slaves when the monitor starts. Patch 2 adds a
+> selftest that fails without it.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: cpsw: don't disable NAPI on early open errors
-    https://git.kernel.org/netdev/net-next/c/078098e3d3c7
+  - [net-next,v4,1/2] bonding: reseed the ARP monitor when it starts
+    https://git.kernel.org/netdev/net-next/c/7c6fa6af9309
+  - [net-next,v4,2/2] selftests: bonding: test that the ARP monitor keeps UP slaves when it starts
+    https://git.kernel.org/netdev/net-next/c/ef0551d7bdce
 
 You are awesome, thank you!
 -- 
