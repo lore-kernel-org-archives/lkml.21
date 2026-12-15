@@ -1,47 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797310348;
-	b=A1HPYzMpUc0xcrpV05JQDwSI/0bWkpumDxHtM3e5FpvEJVC1a5DDgPCFLA9hD8Onx53V
-	 3fVByUtRYmSMzxpViLHLQrv5pfcnFQkffFTU4irHVZ/GaHyxkA0BfCYrOQcu2+h5ba5a+
-	 QDmOzX2ikjlRQ0uWaB/3teYpVJNBzgm6DcKmLR3WGn/+6FPysO9Znkm1pmQkW3iC+VKSb
-	 j+r1DDj+8uXSX+btDf90YtPeKtFypPsz/oz8Jz0g7htqnJcj/iTaAYDTaouz/JUWadzZm
-	 tyaPHoOuELNpMOj5mKGMFc9XIwbFbJtqealsC13+R/oo+6dcbS18Iy6jATfaUCShHTA==
+	t=1797310414;
+	b=RJhe1nRLz+Ee42lenUFjKjTVA/a77Xq30UX+xyDDAwRVzFODtpEshwfLZTXhJXJuEg1T
+	 Q1TCMRHi4PAvAjOlxgz/3V7W/J4IRkBbniTtMdZNtRtj0FdP0xHW4/Kpxz9FKxTy163qn
+	 WqMfGGvHRJDz66w+bKHAKDbvgSn6SYNLko32xf9rEfrY4h73V2BlL/yvkRX4BlUAGE/W+
+	 OfcgNXbeT5sMzDJYC/ipXNYRg7VS5vstTLjXfjdFtE3dFKs/hzu4+Pupp0FTFlpeqyXUD
+	 H4khnslGZNPwaEyfCLl+IXQWcBi5LBHG0DnyOSXyGP5HTUQ8/AUzE/MgAeCQMgfitwg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797310348;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797310414;
 	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
 	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=fo1UTmdWJYNgNu+c3nvqRBBXC5uJExwJbjxpILHyd4U=;
-	b=YOInMNcTu1GoMzvymbSY1ByXabylr54PpFIYLXPunTTkC36OAXks/alcvtzFMqeE4ClE
-	 nIrhWBQCzyPhk2NTn1tqi0NevmdHd0K38jFNq/3Uu3thh9PTuJMSyBLjgA0Y7kqoqjSgy
-	 FOO8CKjJG514JhJqEyV98RXoXvrC6Kjiy6K1W9JZNhaLhW43y7c+hK/p1yWEchHCDzCUa
-	 JDXhIcm35l9IcihwlvvMP2EMOMZP+9o/9X13/+/3ZKNnBsA8VHrFVzIiGap1blddW/J9y
-	 Ou1k6nn2IGHDj8g5Gy6lvqrk7Pms4xzwgyPp138MlLRTqfgoocBxxxczpTqVuqv00UA==
+	bh=wOgIwoRH3e3REf5WIZxVSWbcG+m7esJDCosdDoodXNs=;
+	b=0OirS4xjVbqhJx3pZk7RLNbLHMzCWXatDZAZXRiM49fEI14iySmv+902dYNyJvgQ5TQA
+	 Ci0pFnakbiHx7TJATVtnDvfPFkF4Z56HS8TvQmrknNC1VmQLWAnBiLev402wPkpbCqff7
+	 VIJXYMnOfsMHPc9tMVNIaenq8hs/yxB/ZWmcbHIrBMIi3JhO9nj/1yYnZZVKLQ+O4n6uN
+	 HJxiIzwNCcis+Y6p5Zby0ei33C16VktC0+gwTirJMwi1dG0hiAJjZlc4RwfzcOTvFxXyl
+	 ZZO4h/2kt+/k+3t4vR1/RBUK3HBW7NXXUvxrxubzOJH88TfEhk1MVBY1agDrr92PiLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dUx29P/E";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbcNvN88;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B5A7606A32F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:52:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6635606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:53:34 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dUx29P/E
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1CA571F01571;
-	Tue, 15 Dec 2026 04:52:25 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NbcNvN88
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70E231F00936;
+	Tue, 15 Dec 2026 04:53:33 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797310348;
-	bh=fo1UTmdWJYNgNu+c3nvqRBBXC5uJExwJbjxpILHyd4U=;
+	s=k20260515; t=1797310414;
+	bh=wOgIwoRH3e3REf5WIZxVSWbcG+m7esJDCosdDoodXNs=;
 	h=Date:Cc:Subject:To:References:From:In-Reply-To;
-	b=dUx29P/ExCnuar7kFpdEcP8eSDI1t120y3HiHoxGS8fR5xBaWARt2nx/jlPBP+gGj
-	 q+czxEuFtciaLqqVWHZP7W/2Obk7F5PWH4LGCciAUvEf3oP6gm9GODskW7f9dtAK0I
-	 fW0NlHHjToS38dbXHYqFwn1h2a7O3uwfoRbTsCEnTdL0ikSZd2Vqa1UF+Vg+/nHiCf
-	 P4rTvgeBewu5XPrMzu+tW0RzyRDLSJddMYqSC3hWvb2Nh8my0QVvkj7COMk7MAX53n
-	 EPnugnny6g2cUSG5AdzspC3zaQkDWPveO65Pavp8RLELqtsccaPB0MMLlD0GiF7ES3
-	 GO1i0oNuQJyMw==
-Message-ID: <05c29d51-6752-435a-9dca-813f25dd8b2f@kernel.org>
-Date: Tue, 15 Dec 2026 12:52:24 +0800
+	b=NbcNvN88ZxpyMFrnqDvVObQyx1ZSYfXkYOvFquCWKh2XWyOO3EOIywG7cvA4rddKF
+	 b6ZyPWIUwO5mdcDalGFWcfYukzrdF/KAgaps3Q0QLRy7V2Mi5GtsQFSqX0UhwkjK8y
+	 CTx5hUgNSW39rpxU2NYaq9RPa/qgwwZeV0O+J2gQQwccZSldajpbCnXfBmVYz3zxXW
+	 s4PhW/7qOP79cG1MBD6/s2K3BjWPzYNZtsA7C6nJygbLo7TqEJ3pwW9bU2xI0izvsm
+	 d3BxwqrzgDYEfK+LAvO62yG1Y+wmLFGibs1OfL9NsNFomaB8zEplrx3maKrT5tajaK
+	 Na3UdR6z1DlDw==
+Message-ID: <ad2d456e-4c83-407b-adfc-ba22b85dbeb5@kernel.org>
+Date: Tue, 15 Dec 2026 12:53:31 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,42 +52,44 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: chao@kernel.org, ebiggers@kernel.org, krisman@kernel.org,
- andrealmeid@igalia.com, qkrwngud825@gmail.com,
- linux-f2fs-devel@lists.sourceforge.net, linux-kernel@vger.kernel.org,
- zhanxusheng@xiaomi.com
-Subject: Re: [PATCH v2] f2fs: fold casefolded names of F2FS_NAME_LEN bytes or
- more
-To: Zhan Xusheng <zhanxusheng1024@gmail.com>, jaegeuk@kernel.org
-References: <20261117063959.2925223-1-zhanxusheng1024@gmail.com>
+Cc: chao@kernel.org
+Subject: Re: [f2fs-dev] [PATCH 1/2] f2fs: fix swapped arguments in
+ __get_secs_required()
+To: Jaegeuk Kim <jaegeuk@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net
+References: <20261215041936.1504826-1-jaegeuk@kernel.org>
 Content-Language: en-US
 From: Chao Yu <chao@kernel.org>
-In-Reply-To: <20261117063959.2925223-1-zhanxusheng1024@gmail.com>
+In-Reply-To: <20261215041936.1504826-1-jaegeuk@kernel.org>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 
-On 11/17/26 14:39, Zhan Xusheng wrote:
-> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+On 12/15/26 12:19, Jaegeuk Kim via Linux-f2fs-devel wrote:
+> get_additional_blocks_required() takes (sbi, total_node_blocks,
+> total_data_blocks, total_dent_blocks, separate_dent), but
+> __get_secs_required() passed &total_dent_blocks and &total_data_blocks
+> in reverse order.
 > 
-> f2fs_init_casefolded_name() folds into an F2FS_NAME_LEN byte buffer,
-> but utf8_casefold() also writes a terminating NUL, and canonical
-> decomposition can make a name up to three times longer.  A name that
-> folds to F2FS_NAME_LEN bytes or more is therefore not folded, and is
-> hashed and compared as given.  In a casefolded directory, creating
-> 'A' x 255 fails with EINVAL under utf8:strict.  Without strict, after
-> creating 'A' x 255, stat of 'a' x 255 returns ENOENT and creating it
-> adds a second entry, and 'Å' x 127 (254 bytes) cannot be found as
-> 'å' x 127.
+> When active_logs != 4 (including the default active_logs=6),
+> separate_dent is false, so min_free_dent_blocks stays initialized to
+> CAP_BLKS_PER_SEC(sbi) and is subtracted from the caller's
+> total_data_blocks instead of total_dent_blocks, underestimating the
+> required free sections by up to one full section. When active_logs == 4,
+> the remaining space in the dentry and data current segments is applied
+> to the wrong block totals.
 > 
-> Fold into 3 * F2FS_NAME_LEN + 1 bytes.  Entries created before this
-> for such names are hashed by the name as given, so search linearly
-> for them before concluding that the name is absent.
+> Pass &total_data_blocks before &total_dent_blocks to match the callee
+> signature.
+> 
+> This patch and changelog were drafted with AI coding assistant help
+> (Jetski) from bug investigation and verified by compiling fs/f2fs with
+> W=1 and booting an arm64 16KB-page kernel in QEMU.
 > 
 
 Cc: stable@vger.kernel.org
 
-> Fixes: 43c780ba2624 ("f2fs: rework filename handling")
-> Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+> Fixes: 4a210a5be279 ("f2fs: improve check for enough free sections")
+> Signed-off-by: Jaegeuk Kim <jaegeuk@kernel.org>
 
 Reviewed-by: Chao Yu <chao@kernel.org>
 
