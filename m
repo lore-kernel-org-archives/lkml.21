@@ -1,79 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797355008;
-	b=QQ1syorxH+5P5o6PyJHieOjaz5GocO/30hBg33X6rQeCR723/uQND5ds43LUzblV6sdv
-	 tqtGQN9MJXWQlY8wPaH0w1uT7LEul5rBzsHfLpWcIt1ctDQU37G7kKz8YGydOfjecKPPW
-	 qBX2DTiVHynnm0FPaLqgap9GWdU6kRQ0SeNIrQHx+5OMm7bRyqWd9cFP+JSjiZfVsZWFs
-	 R2h8MF+F5XMxmEoEX9zogFp+KK8+1GoCH/7MtzHzJ2y9o2DYUAPYn5d7Bqmo8qTLr18w0
-	 fmlqpzRF5fM2M+qayfzBXtDzlLraz9iC7fuQSi4meJUguzc1OxKmN8dKzAdzg7XZs1w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355008;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TPLJW/RCvoTCvs0cQbVw5LONwsO1LXCrgn2NQgQrohM=;
-	b=EQBb0BiWYY155q+oaCPHVu73COeZwK0S1XCxB4rqqeZbmRqcTScS3xFL7xd87is7Hf+j
-	 rkXVkf2SW8lSyseGrGdeaungw9yPG+QNtlDba/G0Zamvp9eZsQ+fY8zEnmU34qmWhNheL
-	 FgT54NrOMRaqlPxJ+qAzQxhLRGTI1mXxSeCaadXKSVMy6ZvH4TQIzYnUDWOQSFkTA73Wc
-	 h9Vd1Z3TTzCDRor/56oqWMhW/fPTokmM0Ht6DgL46Izad/qt0zDgE8nEdBEybCBS+/03N
-	 YXthUQmFENvT8iWvUZytN2nAOtKkitQ1fTMMlzDgpwpqHv2HS08k1koZSHdWBUXusgA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fA3bsTeF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B501606A69C;
-	Tue, 15 Dec 2026 17:16:48 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fA3bsTeF
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797355008;
-	b=DqQXV2qhpknA+MTDiuu7V7Gr1IdoeME4PEHZrn+jfOEatLaXvck6vN3lPszlCQvCwvS1
-	 0TqEAf04otkPSs8I7AOvNdM4nUwKVWgoBhngFx5GvDE5sHriC5Be1ldVwU/tIfg+k1aoO
-	 TD0ZXlJ00jI5ZfwMhxk+xzXHDylFg5FxtfpU65DzNUVVoLJM8zhu72I9VgHvV7i2sh838
-	 38VSjCLyzzM1kXZwnwRaieSrZBpfgTlDi6EG4a8bJ7Z8OP+S1v+PCmzFQH/3bCdeLmDu8
-	 6HoeU2JJxyaxzmxzd9tJWssSlHAKOS11KLMPzI9AM/MYcHeErPYDundeWKv3NyXaALA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797355008;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=TPLJW/RCvoTCvs0cQbVw5LONwsO1LXCrgn2NQgQrohM=;
-	b=oW1f3uWRVqRM03YRLbvf5vmOrKKiTZep4ncFR6AHYO1MihH9EEtrGY+Cyw9VI3woYWnk
-	 GO1ROtEwWdWbZY/3UVwCQTI1TjohOkH3GA6BEyC4+esna8SUPB+eWPwzwU7WvMfgYW7MV
-	 ErVbGN8GWL3O31LEogXqm2hz+6HWvFAGBXLOtCidlJciSPSB0rCSzXu5C6pE/ety0+ctR
-	 GvradWkdJInhJCKA/3JxH6wULHyzQbqjfGIPC77qTJSzr0nJxtrhYY3ADzDGGHYagM1Aw
-	 X+WhQKAGqPGM7fPduITA/yY+1mkzMGowmbUowHrBXG+668VNOeJc9mjVN2opbkLlyJg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797355058;
+	b=jsMULI+labhr42LaVydvoJ/aiAfJaU/6b+WPzg0cBAo18hXQkJSmvvO4Bs4zcTjgKRiT
+	 x/5mhGu3nxTuwFZmZOe+lTyi+MZZeUtihWQsXolBIc9KCXhIApL4mLfBpxY3H+hM4vqhq
+	 FX/LhBs+S8vP4CS6xGUeCvOTVzW4ylbeCIUlu5JNlSAhlxGb6vnQ5IHkxBjjnuYY2mnEC
+	 q7wCd06mWI3+H0oQv35jVZq1hUW1jdZh5rX4ChIcRGmQgs9JyZxNUq1mmZqEfvZDF+q6v
+	 KPgHyvXAv9nMYTp3bHZ9MEUYNZkrN+Rr3qQ9dOX176d26kU232Y2MjCU67fJDVgn9nA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355058;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=900d9xerVmzLf3iUHHMHvaARp8hz8pTWnD5LFYrCD4M=;
+	b=L/xsHpc/uXAkBZr1WFvfdsWOhs/WzPtWSeY+GYgVPoipkZ5bLfLXTM5hw1UfEWs5372l
+	 mkEW4hht+/v6sJEBTBPnrjc916HFu75JyvdGUNThJOs6Hfh/T2k+GY64lTO4RnAEcygfx
+	 Rzss/pSe7wea4lWtjokRWw12eK8EGuonupCRbPZW8HMU8MooN8RPfv0BSMyd0O2Cfc1tC
+	 SDNXoi+Hyuakls7W669J7junrHmUEzhlWQHIjrQ0+fiY2h6fqi382f3JDi/FteEPACkfj
+	 GOcuvkeOASniCPgEdvtsPMarNxPxdMmfxnsoOpA3fugvDgYwcqc8eiHRl3L458yWEOA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="gRUGCa/X";
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C04341F01569;
-	Tue, 15 Dec 2026 17:16:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797355008;
-	bh=TPLJW/RCvoTCvs0cQbVw5LONwsO1LXCrgn2NQgQrohM=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=fA3bsTeFtSYJDIpcIK4FHBGHefYc4BWuboFy/wNsadFgKKL2OdW8IMV1Ccj7Ytoi5
-	 Ij4aY5HzIsPjLysExkAPQSOmzX/d1DO/Fh0w+BJAg46/Q+sGSEV9AqIFF9Jnr9P5m6
-	 AYAXjrPccPfRmkndO3ldCcolU/QK4RElH6yo00IKgrx4VHtT5bfAe13PWdcbY+J0pW
-	 yf8ZYcwNDDAsrn92zUeP1Il2gYmqlK9HV27mXcZEUzDpnDt26d9cyLO1KxY1NfkpKd
-	 cY5wUh6wUcqgCQ57fU02U5/u+acR3nTVY8tMvBsBW0TFO6zTLXaDTfrHCVQb3DqgQh
-	 ZyWTg3VxS51dw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 4C86C542A1;
-	Tue, 15 Dec 2026 17:16:47 +0000 (UTC)
-From: Zhongyuan Zhang via B4 Relay <devnull+zhongyuan026.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 18:16:04 +0100
-Subject: [PATCH v2 5/6] arm64: dts: qcom: sm8550-xiaomi-ishtar: Rename the
- VPH_PWR regulator node
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EB1F606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:17:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EB1F606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gRUGCa/X
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd8a4f9e8dso822885e9.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:17:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797355056; x=1797959856; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=900d9xerVmzLf3iUHHMHvaARp8hz8pTWnD5LFYrCD4M=;
+        b=gRUGCa/XbV/74O42qoKH+BlntAS92ePNxmOaVMjEL9Uvvp5gMfpYu7wbCFjIMeV7Qk
+         XvcaWFBZVU2BKnHAL5OBXsVVKfB2RUSv/CJ6hjxZM9uUzkhe4lwCEsx5uqSG+ZpdooiP
+         qlh9d+brzMCHabR26RH+UYGkYy/0X3eMRsgCAj70yFiIpXD+1rEj6J3R3NieHdoZ4mmC
+         urmDo2TAhxVwvW+whSux2ofNXowRZWJSAqFLEyLerpUEDVILlJ6oCIWfCOoOYTsgo0Zv
+         5Lo0aiZCgO+ropYn2c5sA1/WoUMa4oMstehfRgMzKhHTG4aX8u87RZfOWn5UGMxvXqAA
+         1++g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797355057; x=1797959857;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=900d9xerVmzLf3iUHHMHvaARp8hz8pTWnD5LFYrCD4M=;
+        b=cL/ysnssAEfdAnl1Efp4kaicqGcTFRjUU4tM/aCJ3N5FXOYXX5kc0xRXeSZ/fE+DlI
+         z9xPmTgK/tAxSRXIFUEIz/EGQIYVqSwnAD6um9T9xBViBvnpdE5kJuCbmBh0rNep6KPV
+         lFe85BhIEyb3Q6q4ZCSAXLpvU2QrF2Bbd2KaDUO9asJLUsXK8h0+FN7YSQxCQOV3dzvr
+         iphcPTF8zgHOzk0XD3RZrnH4U99JansClEnyo5mrgsThftJbsRYpigOv/gEo1WDlUlFE
+         AwF5f/hvjxYujZmYzv3am7fP81iEqAA8AnTwybaOuc5Fg9QKpOM9aSakhIoCTyeEv/U6
+         oPng==
+X-Forwarded-Encrypted: i=1; AL+hErGmEwej0fgD5atkKZrrcElWaULtENbgOwLSsyfVrhmW/y5NV/HbhEMWhKv9BODcoyzHfRZ8c9sF/OMwvkA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHo7zZ2nEsNvWzhkFriI/0XkxXymgcY5RkhUViW8Lu5d2bqpxJS
+	D7eor8uTBWuYDSTPraKfoVaUEOvtDt6dpe2tNOVcvOtwmxn0Xv1yQERh
+X-Gm-Gg: AZFdTZc2/tU9xHBIsI2eV6qXndlpc6o1mCUST7DsAFd49EZw2KLSa4d+dSHKjijNR3j
+	oJt81H0oi/0C0nwCAGxPYjvjDw5ptI0nLTw6r4JApq+m5eEh7KV0zdEnwhlb92447W8jyNt+SsS
+	//Uk5WC79lUHLXA2oriPXhEc1zeI034wsgHUARlm4tIb83Xv1MUs53f8THdxwvbcqTktRsuAuzL
+	RbPlCycG7DhXN2Ilniz41G1wx3xbcCDWc4Vt+6tYQ1Tu6BNS/1uMcpTPVDRDoiEyjpQ403492BZ
+	5230ARj7RL5uzGeetE0rrLY5qsSQjusyTMXOhU3SYhYkCOMB66J6ARfaJnMBinkYfPC2U+VET+3
+	5R1Wqj59lY9o3llVBjZ1754Ia1D+11fruJpxPFkfh169xPViiMjUgyB6S6g28XMf/NT94tqMGer
+	rM+EBQyf4uexUSw4z+HU2thqQpz7oomuYsyfWwmEic6PoeReR0BpjBOIEw8ew8m4KStLHMmRUYE
+	Y2gB35K/L0DdpZxFg4b8czZgBhIzF/UHb1aW4dKWnUFAX4AsaduXC6cEjF5mQ3HwTaiY8yRDnDw
+	Sed6X7gvkpkIsTWFq4zFTczcji0fe301tYN0AwU50bw5somEG1oYjIetRbsboQrRwIsruotIriF
+	qhJ2A
+X-Received: by 2002:a05:6000:22c1:b0:492:3672:eea5 with SMTP id ffacd0b85a97d-4e3e101f005mr24272894f8f.2.1797355055547;
+        Tue, 15 Dec 2026 09:17:35 -0800 (PST)
+Received: from localhost.localdomain ([2a02:e0:5b02:1800:389a:990e:90c6:ae0e])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95f295577sm4528564f8f.51.2026.12.15.09.17.34
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 15 Dec 2026 09:17:35 -0800 (PST)
+From: =?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>
+To: linux-media@vger.kernel.org
+Cc: Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Hans Verkuil <hverkuil+cisco@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Bilal=20Yaz=C4=B1c=C4=B1o=C4=9Flu?= <ahmetbilalyazicioglu@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] media: dvb-usb-v2: fix double free of URBs on allocation failure
+Date: Tue, 15 Dec 2026 20:17:31 +0300
+Message-ID: <20261215171731.87694-1-ahmetbilalyazicioglu@gmail.com>
+X-Mailer: git-send-email 2.56.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,81 +99,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-upstream-ishtar-dts-fixes-v2-5-a5883c2ebbc4@gmail.com>
-References: <20261215-upstream-ishtar-dts-fixes-v2-0-a5883c2ebbc4@gmail.com>
-In-Reply-To: <20261215-upstream-ishtar-dts-fixes-v2-0-a5883c2ebbc4@gmail.com>
-To: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, 
- Zhongyuan Zhang <zhongyuan026@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797355004; l=1381;
- i=zhongyuan026@gmail.com; s=20261204; h=from:subject:message-id;
- bh=+i+KqgY/SkgqWb9ntQdThvXVshA4e9NNXBJsROQmP5M=;
- b=aRFeF0W+CUaXNcYF9bPXSHWD9AvbzeIAQ/qwCkkteHMjehq6N5p5/Wer1scEYHjPuXBmFWd3F
- z6RH2BgAOujD3AK+v060AmX5AYN19RqHgFhnwBL8Ot7JwkTNXA5/g1K
-X-Developer-Key: i=zhongyuan026@gmail.com; a=ed25519;
- pk=LXUzJruFhHk72kGUipnMzWjZmowP81WocjfgTfEt5CU=
-X-Endpoint-Received: by B4 Relay for zhongyuan026@gmail.com/20261204 with
- auth_id=1741
-X-Original-From: Zhongyuan Zhang <zhongyuan026@gmail.com>
-Reply-To: zhongyuan026@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Zhongyuan Zhang <zhongyuan026@gmail.com>
+If usb_alloc_urb() fails in usb_urb_alloc_bulk_urbs() or
+usb_urb_alloc_isoc_urbs(), the previously allocated URBs are freed
+without updating urb_list[] or urbs_initialized. The probe error
+path then calls usb_urb_free_urbs() through usb_urb_exitv2(),
+freeing the same URBs again.
 
-Fixed regulator nodes are named regulator-*: rename vph-pwr-regulator
-and move it into place.
+Remove the cleanup loops and let usb_urb_free_urbs() handle the
+cleanup, since urbs_initialized already tracks the number of
+successfully allocated URBs.
 
-Signed-off-by: Zhongyuan Zhang <zhongyuan026@gmail.com>
+I found this issue using failslab and KASAN, with help from
+Claude Code in scripting the tests. I reproduced the issue and
+tested the fix on an RTL2832U stick.
+
+With the second usb_alloc_urb() call failing, KASAN reports a
+slab-use-after-free in usb_free_urb() before the fix and no errors
+afterwards. Streaming and rebinding work as before. The isoc path
+was only compile-tested.
+
+Fixes: c79b339f9292 ("[media] dvb_usb_v2: copy current dvb_usb as a starting point")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
 ---
- arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts | 20 ++++++++++----------
- 1 file changed, 10 insertions(+), 10 deletions(-)
+ drivers/media/usb/dvb-usb-v2/usb_urb.c | 6 +-----
+ 1 file changed, 1 insertion(+), 5 deletions(-)
 
-diff --git a/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts b/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts
-index 7c9d80a39be8..75d72cd1ff60 100644
---- a/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts
-+++ b/arch/arm64/boot/dts/qcom/sm8550-xiaomi-ishtar.dts
-@@ -101,6 +101,16 @@ pmic_glink_sbu: endpoint {
- 		};
- 	};
+diff --git a/drivers/media/usb/dvb-usb-v2/usb_urb.c b/drivers/media/usb/dvb-usb-v2/usb_urb.c
+index 2ad2ddeaff51..469d3682da2c 100644
+--- a/drivers/media/usb/dvb-usb-v2/usb_urb.c
++++ b/drivers/media/usb/dvb-usb-v2/usb_urb.c
+@@ -135,7 +135,7 @@ static int usb_urb_free_urbs(struct usb_data_stream *stream)
  
-+	vph_pwr: regulator-vph-pwr {
-+		compatible = "regulator-fixed";
-+		regulator-name = "vph_pwr";
-+		regulator-min-microvolt = <3700000>;
-+		regulator-max-microvolt = <3700000>;
-+
-+		regulator-always-on;
-+		regulator-boot-on;
-+	};
-+
- 	reserved-memory {
- 		xbl_ramdump_mem: xbl-ramdump-region@81200000 {
- 			reg = <0x0 0x81200000 0x0 0x280000>;
-@@ -131,16 +141,6 @@ thermal-zones {
- 		/delete-node/ pm8010-n-thermal;
- 	};
+ static int usb_urb_alloc_bulk_urbs(struct usb_data_stream *stream)
+ {
+-	int i, j;
++	int i;
  
--	vph_pwr: vph-pwr-regulator {
--		compatible = "regulator-fixed";
--		regulator-name = "vph_pwr";
--		regulator-min-microvolt = <3700000>;
--		regulator-max-microvolt = <3700000>;
--
--		regulator-always-on;
--		regulator-boot-on;
--	};
--
- 	wcn7850-pmu {
- 		compatible = "qcom,wcn7850-pmu";
+ 	/* allocate the URBs */
+ 	for (i = 0; i < stream->props.count; i++) {
+@@ -143,8 +143,6 @@ static int usb_urb_alloc_bulk_urbs(struct usb_data_stream *stream)
+ 		stream->urb_list[i] = usb_alloc_urb(0, GFP_ATOMIC);
+ 		if (!stream->urb_list[i]) {
+ 			dev_dbg(&stream->udev->dev, "%s: failed\n", __func__);
+-			for (j = 0; j < i; j++)
+-				usb_free_urb(stream->urb_list[j]);
+ 			return -ENOMEM;
+ 		}
+ 		usb_fill_bulk_urb(stream->urb_list[i],
+@@ -173,8 +171,6 @@ static int usb_urb_alloc_isoc_urbs(struct usb_data_stream *stream)
+ 				stream->props.u.isoc.framesperurb, GFP_ATOMIC);
+ 		if (!stream->urb_list[i]) {
+ 			dev_dbg(&stream->udev->dev, "%s: failed\n", __func__);
+-			for (j = 0; j < i; j++)
+-				usb_free_urb(stream->urb_list[j]);
+ 			return -ENOMEM;
+ 		}
  
-
 -- 
-2.56.1
-
+2.56.0
 
