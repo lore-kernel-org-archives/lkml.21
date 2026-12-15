@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.87
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303066;
-	b=TRxg3gQt+fdz7PIlXCGYNrNje1XEYZ0Zrp5+Qf4ooHThkkm+/HZOfUV/5EGJqg8FB7/E
-	 N82J4R8D/4ycQezwCfW34kGF9f0qlw0lLkHWq/DudJM40+Xe7FI49rc64kp6U0tJZtUfe
-	 SkDm2PcBp2wIkp0dyBfPLsDvWjHgK66reoo9dmR0DJS1aqbVmtFsm+/Yr51mrwfrRt0jH
-	 Fs9gSgz2wNcloxndHN51jTXUBh9aAFzEYdWeMAN+Uh3XHut9feh7+0mCHn2B4GDLL1h5Q
-	 5XznNllPEAunfHBBmux/ZVqPxd7AH+7dkzBHkBpsYPVyNKgEP2Giv9UYK4+nftqFoZw==
+	t=1797303074;
+	b=NMLwmfXYNC85ibBFaCXGW/n6PdBun3gGgfIf1M/5leGIPAL/VRxTDmrC3lHf4MUnjC2h
+	 T3i87u68QYUNEvbVHGVWFgbb9ziFFBzCaDQ700UAR1bCbUbkHhwct8isI2SJ1quoUvLcJ
+	 kOz0Ds8X/BD7TC8/41AdbjRQ8ON1A+lqU31NUoG2ZsNZy4KB1FeAcyu63QOqZy1yhUGQy
+	 ko0sySNtJCI04jTu7HX/Yy163e6QVGKXu4AJBdB7wJY2cYeajoxKgmYLc3IinJC0E25MR
+	 lZ7IDVWWqly3otTKOBjmNSvApfo0YHmdy36q9YrFsj2x49EExbXELV3/wTauqkDwMdA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303066;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303074;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=izdnwKqwHlnZ87oCLP87QfJPJ7asCcVQOszLRszu4co=;
-	b=AAzYWtpgiX0Kd+Y3qjcHNsy7zZklnpRRIjDTcPjFSSZDMq+oc+Cb5U3WJN2iKwZL10zA
-	 zPPmLGINw4Nv2G/HYNpbgsdm6/N9dMDqkrtFU1kzEqwr6mDobHqbZHlo/2hjWRl4v+Bp1
-	 0xC6WMPJSpwOxQiEuQL0Qs59Y3S8C8/eUvqne5ZD/aK0DpR5kV+ksWr1ByOe20gqeXwvg
-	 Mw6YOMZCfT+ZZBrxrl6Lhi9i5kIaWUlwg1Pe6VBIVW9tABxVPeLOgakL28Yb6hzuNO0ZU
-	 j1aLgRRBDAWUP98rshFM9QWy4Hhj966uiqKjyOYQ9oA7t6aW78Hu0ovB0DURzPEOUjg==
+	bh=MccbBKFlWgOWr7yPCVJSDLIkjBuL53YaY3CrzkrLu3U=;
+	b=Xk7LqKgMS5cDE6Va1GtnhC0lyZ+DBFTIyyDIy478a9CZjCEAtsxBrstb6G8z4KsunJU5
+	 UHsZ2SZJyfr9L6NzPTw/enFuRPmN9zRQYAZC9Qc+wDiCD92Gu8d3xDF3Ri0D8147kuEXQ
+	 bBbTeL6TeOTHkKgA2wMNp8lnMv0cDFxmyxYHORQmN5Tw9CWBroEcd2paSr0GiXAS36gpj
+	 eRLipShfOsikVi5pXPqA2JUPr9wwv1rCZhSFjzpM8TFf+c435OYO4pkDEKEfH/eYfNGMK
+	 l0Os5qXom/E6h/x5KjzlDSFj4vuHq+RJXMTfOgBpw4z7sYs+/Y68D3jd6o03D9axYTA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oHq4Bg6I;
-	arc=none smtp.remote-ip=91.218.175.87
-Received: from mta0.migadu.com (out-87.mta0.migadu.com [91.218.175.87])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ufs3n87B;
+	arc=none smtp.remote-ip=91.218.175.110
+Received: from mta0.migadu.com (out-110.mta0.migadu.com [91.218.175.110])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16568606A682
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:51:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16568606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F8C7606A68B
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:51:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F8C7606A68B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oHq4Bg6I
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ufs3n87B
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=Ez4Er6RD1dHv0tO6uUw4T7Bnc73B8QcQvV2E+Nooh9Q=;
+DKIM-Signature: a=rsa-sha256; bh=EPXaACNzZ1zyb0au/ENQ2sE/jmeygsozooiHHS0vBZk=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797303064; v=1; x=1797907864;
- b=oHq4Bg6Ifh5uQ23vfAeVWrp/ayvS8F/sZ/QgbQ8m55Hi5LnIyvR7H9JZjpY97NojaMht76aS
- qR7dOk64phkSTUQA8zWhUcrVb0i3fdScvvrysX06fQlW51G0aD+DVdY+Cb1GtIaHFdaXdJChdw6
- TEswjO+dM9Vg5OI+z3xaXAvk=
+ t=1797303071; v=1; x=1797907871;
+ b=ufs3n87BUqRc/N56G+WhUp8pmvXaTLwRF0Se78wZ/Mgs9YbUgPP2TAYFSaJN9k5krMvDHdf8
+ tcVixbY+a8YpTLODfNsRWQpj0j12PFIoeUITcpVITv4WQLbVXrEjAY6Ol6NT8aF0D9jaPDQDKGS
+ Y230TWN2hAYw9VE+fO6hAJ9w=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 81de5befa17f6960;
-	Tue, 15 Dec 2026 02:51:04 +0000
-X-Mizu-Trace-ID: 81de5befa17f6960
+Received: by smtp.migadu.com with ESMTPS id 83e07b2d9690fea2;
+	Tue, 15 Dec 2026 02:51:09 +0000
+X-Mizu-Trace-ID: 83e07b2d9690fea2
 X-Migadu-Flow: FLOW_OUT
 From: Denis Benato <denis.benato@linux.dev>
 To: linux-kernel@vger.kernel.org
@@ -68,9 +68,9 @@ Cc: platform-driver-x86@vger.kernel.org,
 	"Hans de Goede" <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH v19 10/20] HID: asus: add support for response curve
-Date: Tue, 15 Dec 2026 02:50:36 +0000
-Message-ID: <20261215025046.275202-11-denis.benato@linux.dev>
+Subject: [PATCH v19 13/20] HID: asus: add support for turbo buttons
+Date: Tue, 15 Dec 2026 02:50:39 +0000
+Message-ID: <20261215025046.275202-14-denis.benato@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261215025046.275202-1-denis.benato@linux.dev>
 References: <20261215025046.275202-1-denis.benato@linux.dev>
@@ -85,237 +85,245 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ROG ally devices allows configuring the response curve of both joysticks,
-therefore add the ability of userspace to modify the response curve by
-exposing relevant sysfs attributes.
+ROG ally devices supports a feature called turbo buttons that allows
+the user to quickly toggle button state by keeping a button pressed,
+therefore allow userspace to configure the feature by exposing
+relevant sysfs attributes.
 
 Signed-off-by: Denis Benato <denis.benato@linux.dev>
+Signed-off-by: Khamunetri Clark <khamunetriclark@gmail.com>
 Co-developed-by: Luke Jones <luke@ljones.dev>
 Signed-off-by: Luke Jones <luke@ljones.dev>
+Signed-off-by: Jonathan LoBue <jlobue10@gmail.com>
 ---
- drivers/hid/hid-asus.c | 280 +++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 280 insertions(+)
+ drivers/hid/hid-asus.c | 364 +++++++++++++++++++++++++++++++++++++++++
+ 1 file changed, 364 insertions(+)
 
 diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index 8d4403fbdb3c..3069a4e1f5c6 100644
+index 70bd433e2521..5b938536ddf8 100644
 --- a/drivers/hid/hid-asus.c
 +++ b/drivers/hid/hid-asus.c
-@@ -24,6 +24,7 @@
- #include <linux/cleanup.h>
- #include <linux/compiler_attributes.h>
- #include <linux/container_of.h>
-+#include <linux/ctype.h>
- #include <linux/dmi.h>
- #include <linux/err.h>
- #include <linux/hid.h>
-@@ -975,6 +976,18 @@ static int ally_get_endpoint_address(struct hid_device *hdev)
- 	return ep->desc.bEndpointAddress;
- }
+@@ -243,6 +243,8 @@ struct ally_ff_report {
+ 	struct ally_ff_data ff;
+ } __packed;
  
-+struct ally_joystick_resp_curve_param {
-+	u8 move;
-+	u8 resp;
++struct ally_btn_sysfs_entry;
++
+ struct ally_intf {
+ 	struct hid_device *hdev;
+ 	/* HID-core evdev of this interface. Reports for it land here. */
+@@ -259,6 +261,7 @@ struct ally_intf {
+ 	 */
+ 	bool sysfs_live;
+ 	bool cal_sysfs_live;
++	struct ally_btn_sysfs_entry *button_entries;
+ 	struct {
+ 		/* Guards live, update, and packet. */
+ 		spinlock_t lock;
+@@ -1034,6 +1037,80 @@ struct ally_joystick_resp_curve {
+ 	struct ally_joystick_resp_curve_param entry_4;
+ } __packed;
+ 
++enum ally_button_id {
++	ALLY_BTN_A,
++	ALLY_BTN_B,
++	ALLY_BTN_X,
++	ALLY_BTN_Y,
++	ALLY_BTN_LB,
++	ALLY_BTN_RB,
++	ALLY_BTN_DU,
++	ALLY_BTN_DD,
++	ALLY_BTN_DL,
++	ALLY_BTN_DR,
++	ALLY_BTN_J0B,
++	ALLY_BTN_J1B,
++	ALLY_BTN_MENU,
++	ALLY_BTN_VIEW,
++	ALLY_BTN_M1,
++	ALLY_BTN_M2,
++	ALLY_BTN_MAX
++};
++
++static const char *const ally_button_names[ALLY_BTN_MAX] = {
++	[ALLY_BTN_A] = "btn_a",
++	[ALLY_BTN_B] = "btn_b",
++	[ALLY_BTN_X] = "btn_x",
++	[ALLY_BTN_Y] = "btn_y",
++	[ALLY_BTN_LB] = "btn_lb",
++	[ALLY_BTN_RB] = "btn_rb",
++	[ALLY_BTN_DU] = "dpad_up",
++	[ALLY_BTN_DD] = "dpad_down",
++	[ALLY_BTN_DL] = "dpad_left",
++	[ALLY_BTN_DR] = "dpad_right",
++	[ALLY_BTN_J0B] = "btn_l3",
++	[ALLY_BTN_J1B] = "btn_r3",
++	[ALLY_BTN_MENU] = "btn_menu",
++	[ALLY_BTN_VIEW] = "btn_view",
++	[ALLY_BTN_M1] = "btn_m1",
++	[ALLY_BTN_M2] = "btn_m2",
++};
++
++struct ally_btn_turbo_params {
++	u8 turbo;
++	u8 toggle;
 +} __packed;
 +
-+struct ally_joystick_resp_curve {
-+	struct ally_joystick_resp_curve_param entry_1;
-+	struct ally_joystick_resp_curve_param entry_2;
-+	struct ally_joystick_resp_curve_param entry_3;
-+	struct ally_joystick_resp_curve_param entry_4;
-+} __packed;
++#define ALLY_TURBO_PERIOD_MAX 20
++
++/* Payload order. Not the same order as enum ally_button_id. */
++struct ally_turbo_config {
++	struct ally_btn_turbo_params btn_du;
++	struct ally_btn_turbo_params btn_dd;
++	struct ally_btn_turbo_params btn_dl;
++	struct ally_btn_turbo_params btn_dr;
++	struct ally_btn_turbo_params btn_j0b;
++	struct ally_btn_turbo_params btn_j1b;
++	struct ally_btn_turbo_params btn_lb;
++	struct ally_btn_turbo_params btn_rb;
++	struct ally_btn_turbo_params btn_a;
++	struct ally_btn_turbo_params btn_b;
++	struct ally_btn_turbo_params btn_x;
++	struct ally_btn_turbo_params btn_y;
++	struct ally_btn_turbo_params btn_view;
++	struct ally_btn_turbo_params btn_menu;
++	struct ally_btn_turbo_params btn_m2;
++	struct ally_btn_turbo_params btn_m1;
++};
++
++struct ally_btn_sysfs_entry {
++	struct attribute_group group;
++	struct attribute *attrs[5];
++	enum ally_button_id btn;
++	struct device_attribute attr_turbo_period;
++	struct device_attribute attr_toggle_period;
++};
 +
  /*
   * Settings that must survive the controller powering off and coming back.
   * No device or input pointers live here: every transfer uses the interface
-@@ -1026,6 +1039,9 @@ static struct ally_prefs {
+@@ -1088,6 +1165,8 @@ static struct ally_prefs {
  
- 	u8 left_anti_deadzone;
- 	u8 right_anti_deadzone;
+ 	struct ally_joystick_resp_curve left_curve;
+ 	struct ally_joystick_resp_curve right_curve;
 +
-+	struct ally_joystick_resp_curve left_curve;
-+	struct ally_joystick_resp_curve right_curve;
++	struct ally_turbo_config turbo;
  } ally_prefs = {
  	.lock = __MUTEX_INITIALIZER(ally_prefs.lock),
  };
-@@ -1709,6 +1725,248 @@ static struct device_attribute dev_attr_right_joystick_anti_deadzone =
- static struct device_attribute dev_attr_right_joystick_anti_deadzone_range =
- 	__ATTR(anti_deadzone_range, 0444, right_joystick_anti_deadzone_range_show, NULL);
+@@ -2294,8 +2373,270 @@ static const struct attribute_group ally_attr_groups[] = {
+ 	},
+ };
  
-+enum ally_joystick_side {
-+	JOYSTICK_LEFT = 0,
-+	JOYSTICK_RIGHT,
++static struct ally_btn_turbo_params *ally_btn_table[ALLY_BTN_MAX] = {
++	[ALLY_BTN_A] = &ally_prefs.turbo.btn_a,
++	[ALLY_BTN_B] = &ally_prefs.turbo.btn_b,
++	[ALLY_BTN_X] = &ally_prefs.turbo.btn_x,
++	[ALLY_BTN_Y] = &ally_prefs.turbo.btn_y,
++	[ALLY_BTN_LB] = &ally_prefs.turbo.btn_lb,
++	[ALLY_BTN_RB] = &ally_prefs.turbo.btn_rb,
++	[ALLY_BTN_DU] = &ally_prefs.turbo.btn_du,
++	[ALLY_BTN_DD] = &ally_prefs.turbo.btn_dd,
++	[ALLY_BTN_DL] = &ally_prefs.turbo.btn_dl,
++	[ALLY_BTN_DR] = &ally_prefs.turbo.btn_dr,
++	[ALLY_BTN_J0B] = &ally_prefs.turbo.btn_j0b,
++	[ALLY_BTN_J1B] = &ally_prefs.turbo.btn_j1b,
++	[ALLY_BTN_MENU] = &ally_prefs.turbo.btn_menu,
++	[ALLY_BTN_VIEW] = &ally_prefs.turbo.btn_view,
++	[ALLY_BTN_M1] = &ally_prefs.turbo.btn_m1,
++	[ALLY_BTN_M2] = &ally_prefs.turbo.btn_m2,
 +};
 +
++static struct ally_btn_turbo_params *ally_btn_param(enum ally_button_id btn)
++{
++	if (btn >= ALLY_BTN_MAX)
++		return NULL;
++
++	return ally_btn_table[btn];
++}
++
 +/**
-+ * ally_set_joystick_resp_curve() - Set a joystick response curve
-+ * @hdev: HID device the command packet is sent on
-+ * @side: joystick to program, %JOYSTICK_LEFT or %JOYSTICK_RIGHT
-+ * @curve: response curve to apply
++ * ally_set_turbo_params() - Set the turbo parameters
++ * @hdev: The HID device to send the packet to.
 + *
 + * Context: Caller holds ally_prefs.lock.
-+ * Return: 0 on success, negative errno on failure.
++ *
++ * Return: 0 on success, negative error code on failure.
 + */
-+static int ally_set_joystick_resp_curve(struct hid_device *hdev,
-+					enum ally_joystick_side side,
-+					struct ally_joystick_resp_curve *curve)
++static int ally_set_turbo_params(struct hid_device *hdev)
 +{
-+	const u8 payload[] = {
-+		side,
-+		curve->entry_1.move, curve->entry_1.resp,
-+		curve->entry_2.move, curve->entry_2.resp,
-+		curve->entry_3.move, curve->entry_3.resp,
-+		curve->entry_4.move, curve->entry_4.resp
-+	};
++	struct ally_turbo_config *turbo = &ally_prefs.turbo;
 +	size_t buf_len;
 +	int ret;
 +
-+	u8 *buf __free(kfree) = ally_alloc_cmd(hdev, CMD_SET_RESP_CURVE, payload,
-+						sizeof(payload), &buf_len);
++	u8 *buf __free(kfree) = ally_alloc_cmd(hdev, CMD_SET_TURBO_PARAMS,
++					       (const u8 *)turbo, sizeof(*turbo),
++					       &buf_len);
 +
 +	if (!buf)
 +		return -ENOMEM;
 +
 +	ret = ally_gamepad_send_packet(hdev, buf, buf_len);
-+
-+	/*
-+	 * Previous function returns the number of bytes sent, or a negative error code.
-+	 * From this function I only need either success or the failure.
-+	 */
-+	return ret < 0 ? ret : 0;
-+}
-+
-+static bool ally_resp_curve_is_valid(const struct ally_joystick_resp_curve *curve)
-+{
-+	return curve->entry_1.move < curve->entry_2.move &&
-+		curve->entry_2.move < curve->entry_3.move &&
-+		curve->entry_3.move < curve->entry_4.move;
-+}
-+
-+/* Linear curve. */
-+static const struct ally_joystick_resp_curve ally_linear_curve = {
-+	.entry_1 = { .move = 0,   .resp = 0 },
-+	.entry_2 = { .move = 33,  .resp = 33 },
-+	.entry_3 = { .move = 66,  .resp = 66 },
-+	.entry_4 = { .move = 100, .resp = 100 },
-+};
-+
-+static void ally_curve_defaults(void)
-+{
-+	guard(mutex)(&ally_prefs.lock);
-+
-+	if (ally_prefs.initialized)
-+		return;
-+
-+	ally_prefs.left_curve = ally_linear_curve;
-+	ally_prefs.right_curve = ally_linear_curve;
-+}
-+
-+/* Indexed by enum ally_joystick_side */
-+static struct ally_joystick_resp_curve * const ally_resp_curves[] = {
-+	[JOYSTICK_LEFT]  = &ally_prefs.left_curve,
-+	[JOYSTICK_RIGHT] = &ally_prefs.right_curve,
-+};
-+
-+static ssize_t response_curve_show(enum ally_joystick_side side, char *buf)
-+{
-+	const struct ally_joystick_resp_curve *curve = ally_resp_curves[side];
-+
-+	guard(mutex)(&ally_prefs.lock);
-+
-+	if (!ally_prefs.resp_curve_support)
-+		return -EOPNOTSUPP;
-+
-+	return sysfs_emit(buf, "%u %u %u %u %u %u %u %u\n",
-+				curve->entry_1.move, curve->entry_1.resp,
-+				curve->entry_2.move, curve->entry_2.resp,
-+				curve->entry_3.move, curve->entry_3.resp,
-+				curve->entry_4.move, curve->entry_4.resp);
-+}
-+
-+/**
-+ * ally_parse_u8_token() - Parse one decimal u8 from a sysfs write
-+ * @buf: write buffer
-+ * @count: number of bytes in @buf
-+ * @pos: offset in @buf to start scanning at; on success it is advanced to
-+ *       the first byte after the token
-+ * @val: where the parsed value is stored; only written on success
-+ *
-+ * Skips leading whitespace, then parses an optional '+' followed by one or
-+ * more decimal digits. The token, sign included, may be at most 15 characters
-+ * long and its value must fit in a u8. The token must be followed by
-+ * whitespace or by the end of the buffer: "0+0" is one malformed token,
-+ * not two valid ones.
-+ *
-+ * The scan is bounded by @count, not by a terminating NUL, so an embedded NUL
-+ * is a byte in the write, not the end of the buffer.
-+ *
-+ * Return: 0 on success, -%EINVAL if there is no number at @pos, the token is
-+ * too long, not properly terminated, or the value does not fit in a u8.
-+ * On failure @pos is left at an unspecified offset.
-+ */
-+static int ally_parse_u8_token(const char *buf, size_t count, size_t *pos, u8 *val)
-+{
-+	char token[16];
-+	size_t n = 0;
-+
-+	while (*pos < count && isspace((unsigned char)buf[*pos]))
-+		(*pos)++;
-+
-+	if (*pos < count && buf[*pos] == '+')
-+		token[n++] = buf[(*pos)++];
-+
-+	if (*pos >= count || !isdigit((unsigned char)buf[*pos]))
-+		return -EINVAL;
-+
-+	while (*pos < count && isdigit((unsigned char)buf[*pos])) {
-+		if (n >= sizeof(token) - 1)
-+			return -EINVAL;
-+		token[n++] = buf[(*pos)++];
++	if (ret < 0) {
++		hid_err(hdev, "Failed to set turbo parameters: %d\n", ret);
++		return ret;
 +	}
 +
-+	/* Enforce whitespace separation between tokens. */
-+	if (*pos < count && !isspace((unsigned char)buf[*pos]))
-+		return -EINVAL;
-+
-+	token[n] = '\0';
-+
-+	return kstrtou8(token, 10, val) ? -EINVAL : 0;
++	return 0;
 +}
 +
-+static ssize_t response_curve_store(struct device *dev,
-+					enum ally_joystick_side side,
-+					const char *group, const char *buf,
-+					size_t count)
++/* Which per-button period a sysfs attribute operates on. */
++enum ally_btn_period {
++	ALLY_TURBO_PERIOD,
++	ALLY_TOGGLE_PERIOD,
++};
++
++static u8 *ally_btn_period_field(struct ally_btn_turbo_params *params,
++				 enum ally_btn_period which)
++{
++	return which == ALLY_TURBO_PERIOD ? &params->turbo : &params->toggle;
++}
++
++static ssize_t ally_btn_period_show(struct ally_btn_sysfs_entry *entry, char *buf,
++				    enum ally_btn_period which)
++{
++	struct ally_btn_turbo_params *params;
++	u8 value;
++
++	scoped_guard(mutex, &ally_prefs.lock) {
++		if (!ally_prefs.turbo_support)
++			return -EOPNOTSUPP;
++
++		params = ally_btn_param(entry->btn);
++		if (!params)
++			return -ENODEV;
++
++		/*
++		 * Snapshot the field while holding the lock: the store
++		 * writes it in-place before the feature report transfer
++		 * and rolls it back on failure, so reading it unlocked
++		 * could observe a value that never took effect.
++		 */
++		value = *ally_btn_period_field(params, which);
++	}
++
++	return sysfs_emit(buf, "%hhu\n", value);
++}
++
++static ssize_t ally_btn_period_store(struct device *dev,
++				     struct ally_btn_sysfs_entry *entry,
++				     const char *buf, size_t count,
++				     enum ally_btn_period which, u8 max,
++				     const char *name)
 +{
 +	struct hid_device *hdev = to_hid_device(dev);
-+	struct ally_joystick_resp_curve curve;
-+	size_t pos = 0;
-+	int ret, i;
-+	u8 v[8];
++	struct ally_btn_turbo_params *params;
++	u8 old_value, value, *field;
++	int ret;
 +
-+	/*
-+	 * Parse and validate the whole curve before taking the lock: a
-+	 * write is all-or-nothing and a rejected one must leave the
-+	 * recorded curve untouched.
-+	 */
-+	for (i = 0; i < ARRAY_SIZE(v); i++) {
-+		ret = ally_parse_u8_token(buf, count, &pos, &v[i]);
-+		if (ret || v[i] > 100)
-+			return -EINVAL;
-+	}
-+
-+	for (; pos < count; pos++)
-+		if (!isspace((unsigned char)buf[pos]))
-+			return -EINVAL;
-+
-+	curve = (struct ally_joystick_resp_curve) {
-+		.entry_1 = { .move = v[0], .resp = v[1] },
-+		.entry_2 = { .move = v[2], .resp = v[3] },
-+		.entry_3 = { .move = v[4], .resp = v[5] },
-+		.entry_4 = { .move = v[6], .resp = v[7] },
-+	};
-+
-+	if (!ally_resp_curve_is_valid(&curve))
++	ret = kstrtou8(buf, 10, &value);
++	if (ret)
++		return ret;
++	if (value > max)
 +		return -EINVAL;
 +
 +	ret = hid_hw_power(hdev, PM_HINT_FULLON);
@@ -323,15 +331,21 @@ index 8d4403fbdb3c..3069a4e1f5c6 100644
 +		return ret;
 +
 +	scoped_guard(mutex, &ally_prefs.lock) {
-+		if (!ally_prefs.resp_curve_support) {
++		if (!ally_prefs.turbo_support) {
 +			ret = -EOPNOTSUPP;
 +		} else {
-+			ret = ally_set_joystick_resp_curve(hdev, side, &curve);
-+			if (ret < 0)
-+				hid_err(hdev, "Failed to set joystick response curve: %d\n",
-+					ret);
-+			else
-+				*ally_resp_curves[side] = curve;
++			params = ally_btn_param(entry->btn);
++			if (!params) {
++				ret = -ENODEV;
++			} else {
++				field = ally_btn_period_field(params, which);
++				old_value = *field;
++				*field = value;
++
++				ret = ally_set_turbo_params(hdev);
++				if (ret)
++					*field = old_value;
++			}
 +		}
 +	}
 +
@@ -340,98 +354,185 @@ index 8d4403fbdb3c..3069a4e1f5c6 100644
 +	if (ret < 0)
 +		return ret;
 +
-+	sysfs_notify(&dev->kobj, group, "response_curve");
++	sysfs_notify(&dev->kobj, entry->group.name, name);
 +
 +	return count;
 +}
 +
-+/* Generates <side>_response_curve_{show,store}. */
-+#define ALLY_RESP_CURVE_FUNCS(side, SIDE)						\
-+static ssize_t side##_response_curve_show(struct device *dev,				\
-+						struct device_attribute *attr,		\
-+						char *buf)					\
++/* Generates btn_<kind>_period_{show,store,range_show}. */
++#define ALLY_BTN_PERIOD_FUNCS(kind, KIND, max)						\
++static ssize_t btn_##kind##_period_show(struct device *dev,				\
++					struct device_attribute *attr, char *buf)	\
 +{											\
-+	return response_curve_show(JOYSTICK_##SIDE, buf);				\
++	struct ally_btn_sysfs_entry *entry = container_of(attr,				\
++		struct ally_btn_sysfs_entry, attr_##kind##_period);			\
++											\
++	return ally_btn_period_show(entry, buf, ALLY_##KIND##_PERIOD);			\
 +}											\
 +											\
-+static ssize_t side##_response_curve_store(struct device *dev,				\
-+						struct device_attribute *attr,		\
-+						const char *buf, size_t count)		\
++static ssize_t btn_##kind##_period_store(struct device *dev,				\
++					 struct device_attribute *attr,			\
++					 const char *buf, size_t count)			\
 +{											\
-+	return response_curve_store(dev, JOYSTICK_##SIDE,				\
-+					#side "_joystick_axis", buf, count);		\
++	struct ally_btn_sysfs_entry *entry = container_of(attr,				\
++		struct ally_btn_sysfs_entry, attr_##kind##_period);			\
++											\
++	return ally_btn_period_store(dev, entry, buf, count, ALLY_##KIND##_PERIOD,	\
++				     max, #kind "_period");				\
++}											\
++											\
++static ssize_t btn_##kind##_period_range_show(struct device *dev,			\
++					      struct device_attribute *attr,		\
++					      char *buf)				\
++{											\
++	return sysfs_emit(buf, "%u %u\n", 0, (unsigned int)(max));			\
 +}
 +
-+ALLY_RESP_CURVE_FUNCS(left, LEFT)
-+ALLY_RESP_CURVE_FUNCS(right, RIGHT)
++ALLY_BTN_PERIOD_FUNCS(turbo,  TURBO,  ALLY_TURBO_PERIOD_MAX)
++ALLY_BTN_PERIOD_FUNCS(toggle, TOGGLE, U8_MAX)
 +
-+static ssize_t response_curve_index_show(struct device *dev,
-+					 struct device_attribute *attr, char *buf)
++static struct device_attribute dev_attr_btn_turbo_period_range =
++	__ATTR(turbo_period_range, 0444, btn_turbo_period_range_show, NULL);
++
++static struct device_attribute dev_attr_btn_toggle_period_range =
++	__ATTR(toggle_period_range, 0444, btn_toggle_period_range_show, NULL);
++
++static void ally_btn_turbo_init_attrs(struct ally_btn_sysfs_entry *entry)
 +{
-+	return sysfs_emit(buf,
-+			  "move_1 resp_1 move_2 resp_2 move_3 resp_3 move_4 resp_4\n");
++	sysfs_attr_init(&entry->attr_turbo_period.attr);
++	entry->attr_turbo_period.attr.name = "turbo_period";
++	entry->attr_turbo_period.attr.mode = 0644;
++	entry->attr_turbo_period.show = btn_turbo_period_show;
++	entry->attr_turbo_period.store = btn_turbo_period_store;
++
++	sysfs_attr_init(&entry->attr_toggle_period.attr);
++	entry->attr_toggle_period.attr.name = "toggle_period";
++	entry->attr_toggle_period.attr.mode = 0644;
++	entry->attr_toggle_period.show = btn_toggle_period_show;
++	entry->attr_toggle_period.store = btn_toggle_period_store;
++
++	entry->attrs[0] = &entry->attr_turbo_period.attr;
++	entry->attrs[1] = &entry->attr_toggle_period.attr;
++	entry->attrs[2] = &dev_attr_btn_turbo_period_range.attr;
++	entry->attrs[3] = &dev_attr_btn_toggle_period_range.attr;
++	entry->attrs[4] = NULL;
 +}
 +
-+static struct device_attribute dev_attr_left_response_curve =
-+	__ATTR(response_curve, 0644, left_response_curve_show,
-+	       left_response_curve_store);
-+static struct device_attribute dev_attr_right_response_curve =
-+	__ATTR(response_curve, 0644, right_response_curve_show,
-+	       right_response_curve_store);
-+static struct device_attribute dev_attr_left_response_curve_index =
-+	__ATTR(response_curve_index, 0444, response_curve_index_show, NULL);
-+static struct device_attribute dev_attr_right_response_curve_index =
-+	__ATTR(response_curve_index, 0444, response_curve_index_show, NULL);
++static struct ally_btn_sysfs_entry *ally_create_button_attributes(struct hid_device *hdev)
++{
++	int i, ret = 0;
 +
- static struct attribute *left_joystick_axis_attrs[] = {
- 	&dev_attr_left_joystick_inner_threshold.attr,
- 	&dev_attr_left_joystick_outer_threshold.attr,
-@@ -1716,6 +1974,8 @@ static struct attribute *left_joystick_axis_attrs[] = {
- 	&dev_attr_left_joystick_outer_threshold_range.attr,
- 	&dev_attr_left_joystick_anti_deadzone.attr,
- 	&dev_attr_left_joystick_anti_deadzone_range.attr,
-+	&dev_attr_left_response_curve.attr,
-+	&dev_attr_left_response_curve_index.attr,
- 	NULL
- };
++	scoped_guard(mutex, &ally_prefs.lock)
++		if (!ally_prefs.turbo_support)
++			return NULL;
++
++	struct ally_btn_sysfs_entry *entries __free(kfree) = kzalloc_objs(*entries, ALLY_BTN_MAX);
++	if (!entries)
++		return ERR_PTR(-ENOMEM);
++
++	for (i = 0; i < ALLY_BTN_MAX; i++) {
++		entries[i].btn = i;
++
++		if (!ally_btn_param(i)) {
++			hid_err(hdev, "Invalid button id %d for turbo attributes\n", i);
++			ret = -EINVAL;
++			break;
++		}
++
++		ally_btn_turbo_init_attrs(&entries[i]);
++		entries[i].group.name = ally_button_names[i];
++		entries[i].group.attrs = entries[i].attrs;
++
++		ret = sysfs_create_group(&hdev->dev.kobj, &entries[i].group);
++		if (ret < 0) {
++			hid_err(hdev, "Failed to create sysfs group for %s: %d\n",
++				ally_button_names[i], ret);
++			break;
++		}
++	}
++
++	if (ret) {
++		while (i--)
++			sysfs_remove_group(&hdev->dev.kobj, &entries[i].group);
++
++		return ERR_PTR(ret);
++	}
++
++	return no_free_ptr(entries);
++}
++
++static void ally_remove_button_attributes(struct hid_device *hdev,
++					  struct ally_btn_sysfs_entry *entries)
++{
++	int i;
++
++	if (!entries)
++		return;
++
++	for (i = 0; i < ALLY_BTN_MAX; i++)
++		sysfs_remove_group(&hdev->dev.kobj, &entries[i].group);
++
++	kfree(entries);
++}
++
+ static int ally_prefs_setup(struct hid_device *hdev, struct ally_intf *intf)
+ {
++	struct ally_btn_sysfs_entry *entries = NULL;
+ 	bool cal_live = false;
+ 	int ret, i, cal_n = 0;
  
-@@ -1726,6 +1986,8 @@ static struct attribute *right_joystick_axis_attrs[] = {
- 	&dev_attr_right_joystick_outer_threshold_range.attr,
- 	&dev_attr_right_joystick_anti_deadzone.attr,
- 	&dev_attr_right_joystick_anti_deadzone_range.attr,
-+	&dev_attr_right_response_curve.attr,
-+	&dev_attr_right_response_curve_index.attr,
- 	NULL
- };
+@@ -2362,7 +2703,19 @@ static int ally_prefs_setup(struct hid_device *hdev, struct ally_intf *intf)
+ 		}
+ 	}
  
-@@ -1885,6 +2147,7 @@ static int ally_prefs_setup(struct hid_device *hdev, struct ally_intf *intf)
- 	ally_vibration_defaults();
- 	ally_joystick_defaults();
- 	ally_trigger_defaults();
-+	ally_curve_defaults();
- 
++	entries = ally_create_button_attributes(hdev);
++	if (IS_ERR(entries)) {
++		ret = PTR_ERR(entries);
++		hid_err(hdev, "Failed to create button attributes: %d\n", ret);
++		while (cal_n--)
++			sysfs_remove_group(&hdev->dev.kobj, ally_cal_attr_groups[cal_n]);
++		for (i = 0; i < ARRAY_SIZE(ally_attr_groups); i++)
++			sysfs_remove_group(&hdev->dev.kobj, &ally_attr_groups[i]);
++		return ret;
++	}
++
  	scoped_guard(mutex, &ally_prefs.lock) {
- 		if (!ally_prefs.initialized) {
-@@ -2211,6 +2474,23 @@ static int hid_asus_ally_init(struct hid_device *hdev)
++		intf->button_entries = entries;
+ 		intf->cal_sysfs_live = cal_live;
+ 		intf->sysfs_live = true;
+ 	}
+@@ -2372,6 +2725,7 @@ static int ally_prefs_setup(struct hid_device *hdev, struct ally_intf *intf)
+ 
+ static void ally_sysfs_remove(struct hid_device *hdev, struct ally_intf *intf)
+ {
++	struct ally_btn_sysfs_entry *entries;
+ 	bool cal_live;
+ 	int i;
+ 
+@@ -2386,10 +2740,14 @@ static void ally_sysfs_remove(struct hid_device *hdev, struct ally_intf *intf)
+ 			return;
+ 
+ 		intf->sysfs_live = false;
++		entries = intf->button_entries;
++		intf->button_entries = NULL;
+ 		cal_live = intf->cal_sysfs_live;
+ 		intf->cal_sysfs_live = false;
+ 	}
+ 
++	ally_remove_button_attributes(hdev, entries);
++
+ 	for (i = 0; i < ARRAY_SIZE(ally_attr_groups); i++)
+ 		sysfs_remove_group(&hdev->dev.kobj, &ally_attr_groups[i]);
+ 
+@@ -2772,6 +3130,12 @@ static int hid_asus_ally_init(struct hid_device *hdev)
  			if (ret < 0)
- 				hid_warn(hdev, "Failed to restore anti-deadzone: %d\n", ret);
+ 				hid_warn(hdev, "Failed to restore gamepad mode: %d\n", ret);
  		}
 +
-+		/*
-+		 * The MCU does not keep the response curve across a reset.
-+		 * A sysfs write validates the curve before it is recorded, so the
-+		 * cache always holds one the controller accepted.
-+		 */
-+		if (ally_prefs.initialized && ally_prefs.resp_curve_support) {
-+			ret = ally_set_joystick_resp_curve(hdev, JOYSTICK_LEFT,
-+							   &ally_prefs.left_curve);
++		if (ally_prefs.initialized && ally_prefs.turbo_support) {
++			ret = ally_set_turbo_params(hdev);
 +			if (ret < 0)
-+				hid_warn(hdev, "Failed to restore left response curve: %d\n", ret);
-+
-+			ret = ally_set_joystick_resp_curve(hdev, JOYSTICK_RIGHT,
-+							   &ally_prefs.right_curve);
-+			if (ret < 0)
-+				hid_warn(hdev, "Failed to restore right response curve: %d\n", ret);
++				hid_warn(hdev, "Failed to restore turbo parameters: %d\n", ret);
 +		}
  	}
  
