@@ -1,103 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.140
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374358;
-	b=2db6diP0ntuepwZe8mHsh3z0m/cTBNGZtdSDCsszQXYuRUbCaPqWYOHHQ0gXKLKYJeCa
-	 b/VpfT3UDKiZy9oyS19O8OKwjrrtlPAl8RE+s2O3LuhI6PJM+zQRR1hNr9n2C6J+0u9M4
-	 +6ozoreOdCoRWHKjLdistCH9A/Ga6AjvhFxFdsp2rwKv9Ce86r4+6b05pvWa4B/9uPG+7
-	 I8JFlCtgFiuTAFkr7dvCAtdDgU/2bnq8PAf8AAPAI/nqaEzAwpH2pPiG50pT7yl3bT2UF
-	 xjJJaVN+UU1mGHcGfcaQLSmY8VcjMc/ZpPkZXF1PP6d3xu7EsLXPjFYE/RkjTTrG/Rg==
+	t=1797374361;
+	b=4AZjjKQRklekSKWF+kB35DBQ/awD5QZN8lGDt4H2NSV0u6NEuqSE3m05zyCnA2mac0ci
+	 FWADxGgbGVphOgZjVSYgkzP8A6r1Sj7JuvRAdwgKUox0ZkSCMPRYn75MPVqEgWVDrfED2
+	 FG/OlvwQYfoOVBBLNPFvnEB9f/yHYEVdZMGWOqMuUynDCDorq25a1zm/A3wnwkgYv0i3Z
+	 q6w5rgHs76PlK6a6Buny6M/FhkSg9FgheQEHYYlmmoN5CWY7Fz5aDfnDCaRC4sFK9Hj8Q
+	 g2OQFl8Rhu65Wf2fVQ1vbkXDABNUYI/UrcY3NFMML63OKsCjcM2xNeifqrvqU2zkzSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374358;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=M2loynj6BsKB2/ykKzWeu2wcWD9YPDqtnMa+18Wjntk=;
-	b=FUTOz6MO6lMfOl1/oKO2bK8LDFBoMBNMhvgnyYWmpM3NqC2GwCZwgHyJ8hridXWQ/XlW
-	 rgA6pMuEtZ8unSLm0L5gDieUoQTVpGeHyea/Wv580o/Xwxd7Q4pB+sbnkWD0P/tIocmUq
-	 07OZgUmJadZzcRXMwFQ+eQvEPyRyDkKs7uwYW8JmfK1el3ElYx+TKfemfjvCFUPHiqyl/
-	 YPf9BX8pqrKVUwW+Nb2K95mtwKLr37UprcK+sKTpQIwxt6u+9pU0yTMeLV0FQNhSbGbjF
-	 gQtmm0Y+QSab87Ze6+aCkQVTEgQJWuvNfA06jHmgYBcoHozfWMi9Ka86eRTY1enVJuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374361;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=+530cR98HAsLdTsL5d+K5KHDMAtcr8+RbBPVedbAodU=;
+	b=clWsiO3VqCtY++Pl1ykHVALCqCSy6srQXI3qAAh70UuAXMPoSipEEqj6bACVR2KSP0LX
+	 WPqNQ20jJAvkGz1DB3dkXPoDd8RYlZLyCY13mYbfq19rsE5zdTFRQ2hPtZ5dxI55xoIuz
+	 enLQkQTBa9GSN5UfzseqNglcEdX1lpcLyjNLYEo0r1r669NMJoL9+w2edWlhL3q5GJsMr
+	 J6+wGCsQHQEcigBTknj8EoVn3in5dD9+JHWmZA472uUz8xEEM1bnm4gb0OoVp4PUcoxir
+	 Ucq55TNl00x9p5c7618LzwDLciZm8Pa5E8O30+B0npnvyP2ixKlhHDqofb3Yvpg6+nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ka9gGOq9;
-	arc=none smtp.remote-ip=209.85.221.47
-Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=verbum.org;
+	spf=pass smtp.mailfrom=verbum.org;
+	dkim=pass header.d=verbum.org header.i=@verbum.org header.a=rsa-sha256 header.s=fm1 header.b=ZRSQRtNF;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Jr0bWmyG;
+	arc=none smtp.remote-ip=202.12.124.140
+Received: from flow-b5-smtp.messagingengine.com (flow-b5-smtp.messagingengine.com [202.12.124.140])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF22F606A33F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:39:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF22F606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A7EB60A260D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:39:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A7EB60A260D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=verbum.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=verbum.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ka9gGOq9
-Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-4a42b34e930so1009120f8f.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:39:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797374356; x=1797979156; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=M2loynj6BsKB2/ykKzWeu2wcWD9YPDqtnMa+18Wjntk=;
-        b=ka9gGOq9QcADnCVQPhuTijHDJ0VHLV4MwI4DKyKxv7UYKSjnoCR15pd0NWyWhN+SIz
-         G0j+N+S8Yz4qu3SwCsZMawkCTPExvFsENOOjK0aejNxUD6ilAKwUZPLUiPyQ6T1w764M
-         4XGFE0YA8fgw3Ep5UfbJ7EvmXZVT9AhWPDNYQM80kF0PsNxL2HAAD1kVVyFE4FnnpkLM
-         rrh1vgkt2kjTbmxzgt7KM26QntHfv8/AXeQBzs0fHvHiWp743Ok8DZLI9ZJYllDN/Flh
-         QeHGOEduHdPMkrtMEy29mqIwmHL296Yi9k0JEEsI41ZuMdpx2ZG5WSUh/PsFvr2ET/Es
-         3C8A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797374356; x=1797979156;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=M2loynj6BsKB2/ykKzWeu2wcWD9YPDqtnMa+18Wjntk=;
-        b=Kl84diQcY8/+ykuQBM9evxFbBuhSUKZCbZirgSH3BhccCwG50mBi0HO7k+bK/dQUU0
-         m6i9QmVV4HqhtumtwXLqXpt+V++wvs9zjK4Zx3Y3uwstByBWFy9KdAZ5J8r1FhMS1K+X
-         EQrt/uNQdfk9yy+tervl0LNmZW6UCXcGHZHV770frzvG/3ysVVrIINs+UZe7ZGiAcPSL
-         EOesHvlyBEttho6tD0o89HMlZh/nRQRrCqb9JSMglfcxIAH3xLQtSe1hLsnJB2ugwVbW
-         dEL2p4qbJh69X7cNXD33508t80fD8DAGvPBwLtj7IF2NF60/ioR5075/qA09eArk5dKQ
-         c28Q==
-X-Forwarded-Encrypted: i=1; AL+hErHnBbgqpDSQVNXaE5YPYUtQSYYUwGA0CPv5vl9ml2eZ4AJ5lV8yLJNRcn6OKWmI/fTi67Tn6sp8xQtGMmE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1sd3B6LUO2AxEh3sdrghiCrEl0o03XfpV4/y6JYC93W3aTncu
-	RDdoi8kGYAzPZObRpfODUMv6UnhNO64sMWWDImJfIWbadSvq8gAPwio2
-X-Gm-Gg: AZFdTZdz9sXlQxsl9/ceamZGyxeDFvbQSjBjSbpN0Z988oNMxCMEJQjCvSwk27+BP7l
-	X/GxEa+SdSu5e8+JT9toLTqwiDCxdJPwygXz87+2Uz5LqjDCArYxr3at1c72FoeYPqUUDXGZkNP
-	FMqtwlj8uCdCG8aBS+C5o8hrTv8gPl83AssOnzOOpemmuO684N5vgG2gprXo4CeQG4QBJGtDr8M
-	9PNv0qjZWv56O5gB545DgBSl25dGoMS4Et1vG3kvfj0dHbDKe5I0JaZ1Ro7TjSk0VmqAuz0Su7D
-	EhHZ0KDIR3kHX0lDm2RkpyIK+hCGD06MqF+SVzI07JbSAZ/5btBmjDf0MJwrbX0uE4/2dRmVmZP
-	15RztUnh5KH8++VRyBTD0Zse9mSwtqEVvRBTFFvCJRkgTHLJ05BGl3DRE5U84ieI90Ua4nNApV/
-	fwiJWJGyIjPfLF8q7uClxJiCB58t6t2RaItc+IlQIpK1EsL/yRPZ6Jd2m17Qh9d/R1cRoL2wB1k
-	yzRe1mVf+Q7eGFJQF3d5LN+kMUwi8n4ExVvOYmlZdG0D2D+kjmwduu2fmCFqhyErj96yIjES7BU
-	0FiA4y17roYEeklsce2N/pnSBTwkK9Q7ExmcbF9QXdek/Osk
-X-Received: by 2002:a05:6000:240a:b0:487:27f9:844 with SMTP id ffacd0b85a97d-4ea5d283609mr1304279f8f.57.1797374356338;
-        Tue, 15 Dec 2026 14:39:16 -0800 (PST)
-Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c8e78cbsm1392834f8f.55.2026.12.15.14.39.15
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 14:39:16 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: linux-wireless@vger.kernel.org,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <zajec5@gmail.com>,
-	Johannes Berg <johannes@sipsolutions.net>
-Cc: Arend van Spriel <arend.vanspriel@broadcom.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jie Feng <hjf3108@gmail.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	bcm-kernel-feedback-list@broadcom.com,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Wadim Mueller <wafgo01@gmail.com>
-Subject: [PATCH wireless-next v2 04/10] bcma: Translate core addresses through the bus ranges
-Date: Tue, 15 Dec 2026 23:39:01 +0100
-Message-ID: <20261215223908.177979-5-wafgo01@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215223908.177979-1-wafgo01@gmail.com>
-References: <20261215223908.177979-1-wafgo01@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=verbum.org header.i=@verbum.org header.a=rsa-sha256 header.s=fm1 header.b=ZRSQRtNF;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Jr0bWmyG
+Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
+	by mailflow.stl.internal (Postfix) with ESMTP id 9D5661300602
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:39:20 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 17:39:20 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=verbum.org; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797374356;
+	 x=1797381556; bh=+530cR98HAsLdTsL5d+K5KHDMAtcr8+RbBPVedbAodU=; b=
+	ZRSQRtNFRdJiSTaE+xXYcUZmvlmdUD3a7SpWjOwMUocJktCw40KyqRL1yZtsHtOt
+	FU/w3LrtAR0BZ3g+BcknIzDcFTZl+MKgMXNN24kNUK/kTald3VJdTCW3nwPIyv2M
+	wDWctWOfa9jOCMUjWQ+eQ0w77RplsNMo2+FJk/RoUCJSZwJiyz8/id4CRrIGBLnZ
+	ZTEoY29n1jifV5tFCA6zdne6k2jAwHjHazlaRBtnXIV3XraG7qc8nev3CtstfLc7
+	Iz4Mt9BVXf9nhj272CKkaIcCxzD3gHX5Q00vKTjbK2ES0Z0qGjhVxGD1Ktvr/1T3
+	7pPIiVWO8AbSHMa1/Fazzg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797374356; x=
+	1797381556; bh=+530cR98HAsLdTsL5d+K5KHDMAtcr8+RbBPVedbAodU=; b=J
+	r0bWmyGoUEvQAHo2TOhA2NH055thb2Yu2edQpNgJAj0Uzo2GbAzp+z2JxbwqBuqk
+	zCohf0d+GDol+UDlmeRycmm8YrQCgASUVabrL8Y1c6W9eDKfdcrPuH5x3s7wRgZf
+	9D4gAPwRL5zfwzhseh7CNr6rlyGW+8q3RlcIHCGwEutfHSI/jCZXo7DgjYeaNAJx
+	KsA7E2uGnZH8ad4KnXrJ8iUqDMEUaYYQ/lmM/ndOAGyv8entYWeMuWrMbSLYxuew
+	QcZRzCKEv69YbicGvP9D5HWhlgZUE8Y81ItlZbb+uP9qm4n41cVPK0YsIvA/8I/c
+	YU1Mnew0obe+pJLvXcauw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=verbum.org a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797374356; d=verbum.org;
+	mf=PHdhbHRlcnNAdmVyYnVtLm9yZz4=;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:h6wXpl1Bt07SNb6WCBal1LeXeDeaMe6fjT/ToE3oyzU2D4i
+	gHMkUKx2twQ9MKsYtfyE+1e+0G17Ov4nth8DYb8JGLGVH7prelyLiSzUy1hSu4XD
+	8cO5sVV73PYnXKV3qpWhk5WXJaq7/jv1ccipA8wzstqx7KX6kpfrPWL+H+awiHfS
+	K73P2nFbr0IJdRZ6q9k2V1XivJr5fvcH7s4sqaQy7YxtotnR2jrsV9Q1YZISa2t8
+	OQjOUrOgByg9ECcyGuhCVNOcIjBVv9s7DQy3TzPxtQ7qt87rqSQ/yZI7tMyMYOqk
+	rxwH3XF38VJswiJ9IG2M/fhEaXbH3JMjp7niWOg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:SzEUFsp3Pf5+Uq8e7coRhaTcUcFTnq0Ee4+X7jao70k=:SqnpQGcZrpINL95WLwNPXFHGnbgwesdz7h617gZPbLE=;
+X-ME-Sender: <xms:k8Eha4_B0GhzuLlapYKlewWwLS7pw7m_YxJeFeqENV7Rv-CauLbs0A>
+    <xme:k8Eha7i3K3zqZBJT0IB5O7Jh-NuVda5GlyhzS87NvaCfPCZwftQmR1hRzRn2K2fCf
+    Uol3RDz8ndfmcdBYC_5_KnnxdOMG3lVXyAn8nDry6nb7m97euGh9Q>
+X-ME-Proxy-Cause: dmFkZTE7aljwx1BjqsAS0liR/OnF+XSlEZAOVeoJ5V4tWfhnj/BWLtQWSBbZogGlKEaY7X
+    zyRU2ahADeMNHCZ4Dy67kr0gcF4DGcyUq8PZ+dvDTim5BmCgzlOJiS1cybyGWVhUow5TxJ
+    wRNc98nj30ub20RSWIgQK47/IUMIjvkEMoKHzWvFuQQyoVSquz/NjktJsdX/hGiKgmDSuF
+    VJcJLch4lSoU7hM2uwSYTx1u95u931gMUq41nyTS4p0P0oqFrmY+6qdssBKG6aRJUc9jRi
+    fVz+Q+zz5Gob+9YFkRuCyRZY0vtzS49OqhRGgvzyo6h17r9PL+SGk+ZnUv+k6u3ZzwaXjr
+    g5/VzAc+17Fh1kMdkR64h8wBtNEYP5t3qW4ILo70aYHGPsBUx3gHWlqJ6BFYW/g/Prtkz+
+    CTDL2yELO3We0uXtoa1Kan+bLZx4t02b2I+3hdNG5ec/dUTtJKh82qYsictFXANnlvayMN
+    QLiJxm3gMhpP76eVLw6Oa+jhJ9tqPYOLQdbOPwFUeUEbR+F7rpSysLj9x4D+2jpMCPXJ6A
+    r8DjjfGwTDwXi2GBDdK8A+wXtdMBlsd5eL8ZPgocOrxYm7t6eN2WUC3BCwCw0fpCH5CLhn
+    vWWZI+5btwj+2WFx1IDLWXlpwyHNv72e/JVkVpBVkyZ7b9KwFER4XdGYowaQ
+X-ME-Proxy: <xmx:k8Eha_Q1y_rppRUK28Eoz74mCwYYF2TgNYfjGYb5WS38vZTr_XHHtg>
+    <xmx:k8EhazHV6EwJQLXCqQDuHSelrrBvlXCI0JjUibg0g5iO1ooUVcPtZg>
+    <xmx:k8EhazgprBLLGrPhIfJVh4R_15oDZgv7NVN2_O2Eqg3kGJaefeA9gQ>
+    <xmx:k8Eha7_yIqliV5RQO8TQgSIydpN3tz-dMbZ0ei66I7eVZla1WbXcOQ>
+    <xmx:lMEha3TAqtk5uxI6NQFRO139gTWogWsV4sTeDX5yCLL91cJOS_kceslp>
+Feedback-ID: ibe7c40e9:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 06EB9780070; Tue, 15 Dec 2026 17:39:15 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,195 +115,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-ThreadId: A5hSfy1xyA4-
+Date: Tue, 15 Dec 2026 17:38:54 -0500
+From: "Colin Walters" <walters@verbum.org>
+To: "Josef Bacik" <josef@bacik.io>,
+ =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>
+Cc: "Christian Brauner" <brauner@kernel.org>,
+ "Al Viro" <viro@zeniv.linux.org.uk>, "Jan Kara" <jack@suse.cz>,
+ "Jeff Layton" <jlayton@kernel.org>, "Chuck Lever" <cel@kernel.org>,
+ "Amir Goldstein" <amir73il@gmail.com>, "Miklos Szeredi" <miklos@szeredi.hu>,
+ "Aleksa Sarai" <aleksa@amutable.com>,
+ "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
+ "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
+ "Andy Lutomirski" <luto@kernel.org>,
+ =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
+ "Jens Axboe" <axboe@kernel.dk>, "Eric Dumazet" <eric.dumazet@gmail.com>,
+ "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
+ "Willem de Bruijn" <willemb@google.com>,
+ "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
+ "Simon Horman" <horms@kernel.org>, "Greg KH" <gregkh@linuxfoundation.org>,
+ "Jiri Slaby" <jirislaby@gmail.com>,
+ "linux-fsdevel@vger.kernel.org" <linux-fsdevel@vger.kernel.org>,
+ linux-api@vger.kernel.org,
+ "LSM List" <linux-security-module@vger.kernel.org>, netdev@vger.kernel.org,
+ io-uring@vger.kernel.org,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Message-Id: <71d875d8-029a-4300-901a-3b97e23ef32a@app.fastmail.com>
+In-Reply-To: <1797349608.06d0fd44ccfeebdf@bacik.io>
+References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
+ <ayFabYutgXp3UohF@google.com> <1797349608.06d0fd44ccfeebdf@bacik.io>
+Subject: Re: [PATCH RFC 00/13] fs: add seals to open files
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 
-On the BCM47622 WLAN bus the enumeration ROM gives addresses of the
-internal bus (0x84000000), but the CPU sees the slice at 0x85000000 or
-0x86000000. Read the first ranges entry for this bus and translate the
-ROM, core and wrapper addresses before they are mapped. A core outside
-of the window is skipped.
 
-Other buses are not changed. Northstar also has ranges, but there the
-ROM already gives CPU addresses.
 
-Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
----
- drivers/bcma/host_soc.c   | 36 ++++++++++++++++++++++++++++++
- drivers/bcma/main.c       |  7 +++++-
- drivers/bcma/scan.c       | 47 +++++++++++++++++++++++++++++++++++++++
- include/linux/bcma/bcma.h |  7 ++++++
- 4 files changed, 96 insertions(+), 1 deletion(-)
+On Tue, Dec 15, 2026, at 10:56 AM, Josef Bacik wrote:
+> On Tue, Dec 15, 2026 at 04:19:09PM +0100, G=C3=BCnther Noack wrote:
+>> I assume that "mode" is considered part of flags here?  (Might be wor=
+th
+>> mentioning)
+>
+> You can only change that by opening the file again, and that's what
+> F_OFD_SEAL_REOPEN is for.
+>
+>> (a) Aspirationally, I wish it was possible for the child to seal the =
+file even
+>>     further for its own use case, without that affecting the parent's=
+ use.
+>>     (Dropping the things that you can do yourself feels generally lik=
+e a good
+>>     thing for sandboxing.)
+>>
+>> (b) How about programs that already do file descriptor sharing across=
+ processes
+>>     today?  Does that mean that they would now have a spooky sealing =
+interaction
+>>     that they would need to fix by adding SEAL_SEAL?
+>
+> Yeah, good point.  How about only letting the process that opened the =
+file
+> seal it, instead of everybody with the same uid?  Then a child can't b=
+reak its
+> parent's files anymore, and I can drop F_OFD_SEAL_SEAL.  For (a), it c=
+an open
+> the file again and seal that, unless it's a socket.
+>
+> I'd put an id for the process into struct cred, so f_cred says who ope=
+ned the
+> file, and struct file doesn't have to grow again.
 
-diff --git a/drivers/bcma/host_soc.c b/drivers/bcma/host_soc.c
-index c2562f177331..bfa533305588 100644
---- a/drivers/bcma/host_soc.c
-+++ b/drivers/bcma/host_soc.c
-@@ -205,6 +205,34 @@ int __init bcma_host_soc_init(struct bcma_soc *soc)
- }
- 
- #ifdef CONFIG_OF
-+static int bcma_host_soc_parse_ranges(struct bcma_bus *bus,
-+				      struct device_node *np)
-+{
-+	struct of_range_parser parser;
-+	struct of_range range;
-+	int err;
-+
-+	err = of_range_parser_init(&parser, np);
-+	if (err)
-+		return err;
-+
-+	/* Only the first entry maps the bus window */
-+	if (!of_pci_range_parser_one(&parser, &range))
-+		return -EINVAL;
-+
-+	if (range.cpu_addr == OF_BAD_ADDR || !range.cpu_addr ||
-+	    range.cpu_addr > U32_MAX || range.bus_addr > U32_MAX ||
-+	    range.size < BCMA_CORE_SIZE || range.size > U32_MAX ||
-+	    range.cpu_addr + range.size - 1 > U32_MAX)
-+		return -EINVAL;
-+
-+	bus->range_bus = range.bus_addr;
-+	bus->range_cpu = range.cpu_addr;
-+	bus->range_size = range.size;
-+
-+	return 0;
-+}
-+
- static int bcma_host_soc_probe(struct platform_device *pdev)
- {
- 	struct device *dev = &pdev->dev;
-@@ -233,6 +261,14 @@ static int bcma_host_soc_probe(struct platform_device *pdev)
- 	if (data)
- 		bus->embedded_wlan = data->embedded_wlan;
- 
-+	if (bus->embedded_wlan) {
-+		err = bcma_host_soc_parse_ranges(bus, np);
-+		if (err) {
-+			dev_err(dev, "invalid ranges: %d\n", err);
-+			goto err_unmap_mmio;
-+		}
-+	}
-+
- 	/* Initialize struct, detect chip */
- 	bcma_init_bus(bus);
- 
-diff --git a/drivers/bcma/main.c b/drivers/bcma/main.c
-index 4b35604260b7..98a3a01762ae 100644
---- a/drivers/bcma/main.c
-+++ b/drivers/bcma/main.c
-@@ -161,7 +161,9 @@ static int bcma_of_irq_parse(struct device *parent,
- 			     struct bcma_device *core,
- 			     struct of_phandle_args *out_irq, int num)
- {
-+	struct bcma_bus *bus = core->bus;
- 	__be32 laddr[1];
-+	u32 addr = core->addr;
- 	int rc;
- 
- 	if (core->dev.of_node) {
-@@ -174,7 +176,10 @@ static int bcma_of_irq_parse(struct device *parent,
- 	out_irq->args_count = 1;
- 	out_irq->args[0] = num;
- 
--	laddr[0] = cpu_to_be32(core->addr);
-+	/* interrupt-map uses the bus address, like ranges */
-+	if (bus->range_size)
-+		addr = addr - bus->range_cpu + bus->range_bus;
-+	laddr[0] = cpu_to_be32(addr);
- 	return of_irq_parse_raw(laddr, out_irq);
- }
- 
-diff --git a/drivers/bcma/scan.c b/drivers/bcma/scan.c
-index 84742408a59c..5bbc70dbdc47 100644
---- a/drivers/bcma/scan.c
-+++ b/drivers/bcma/scan.c
-@@ -153,6 +153,43 @@ static void bcma_scan_switch_core(struct bcma_bus *bus, u32 addr)
- 				       addr);
- }
- 
-+/* Returns the CPU address, or 0 if addr is outside the bus window */
-+static u32 bcma_scan_xlate(struct bcma_bus *bus, u32 addr)
-+{
-+	if (!bus->range_size)
-+		return addr;
-+	if (addr < bus->range_bus ||
-+	    addr - bus->range_bus > bus->range_size - BCMA_CORE_SIZE)
-+		return 0;
-+	return addr - bus->range_bus + bus->range_cpu;
-+}
-+
-+static int bcma_scan_xlate_core(struct bcma_bus *bus, struct bcma_device *core)
-+{
-+	int i;
-+
-+	core->addr = bcma_scan_xlate(bus, core->addr);
-+	if (!core->addr)
-+		goto out;
-+
-+	/* Extra slave ports outside the window are not used, just drop them */
-+	for (i = 0; i < ARRAY_SIZE(core->addr_s); i++)
-+		if (core->addr_s[i])
-+			core->addr_s[i] = bcma_scan_xlate(bus, core->addr_s[i]);
-+
-+	if (core->wrap) {
-+		core->wrap = bcma_scan_xlate(bus, core->wrap);
-+		if (!core->wrap)
-+			goto out;
-+	}
-+
-+	return 0;
-+out:
-+	bcma_warn(bus, "Core 0x%03X is outside of the bus window, skipping\n",
-+		  core->id.id);
-+	return -ENXIO;
-+}
-+
- static u32 bcma_erom_get_ent(struct bcma_bus *bus, u32 __iomem **eromptr)
- {
- 	u32 ent = readl(*eromptr);
-@@ -419,6 +456,11 @@ static int bcma_get_next_core(struct bcma_bus *bus, u32 __iomem **eromptr,
- 		}
- 	}
- 	if (bus->hosttype == BCMA_HOSTTYPE_SOC) {
-+		int err = bcma_scan_xlate_core(bus, core);
-+
-+		if (err)
-+			return err;
-+
- 		core->io_addr = ioremap(core->addr, BCMA_CORE_SIZE);
- 		if (!core->io_addr)
- 			return -ENOMEM;
-@@ -466,6 +508,11 @@ int bcma_bus_scan(struct bcma_bus *bus)
- 
- 	erombase = bcma_scan_read32(bus, BCMA_CC_EROM);
- 	if (bus->hosttype == BCMA_HOSTTYPE_SOC) {
-+		if (!erombase)
-+			return -EINVAL;
-+		erombase = bcma_scan_xlate(bus, erombase);
-+		if (!erombase)
-+			return -EINVAL;
- 		eromptr = ioremap(erombase, BCMA_CORE_SIZE);
- 		if (!eromptr)
- 			return -ENOMEM;
-diff --git a/include/linux/bcma/bcma.h b/include/linux/bcma/bcma.h
-index f71e96b53121..b7e79176dd3b 100644
---- a/include/linux/bcma/bcma.h
-+++ b/include/linux/bcma/bcma.h
-@@ -348,6 +348,13 @@ struct bcma_bus {
- 	 */
- 	bool embedded_wlan;
- 
-+	/* BCMA_HOSTTYPE_SOC only: window to map EROM addresses to CPU
-+	 * addresses, unused if range_size is 0.
-+	 */
-+	u32 range_bus;
-+	u32 range_cpu;
-+	u32 range_size;
-+
- 	struct bcma_chipinfo chipinfo;
- 
- 	struct bcma_boardinfo boardinfo;
--- 
-2.56.1
+How about "transferring ownership" during this operation of the fd to th=
+e Linux kernel instead? The kernel verifies that it has the sole referen=
+ce before applying the seals, returning -EBUSY otherwise. During the ope=
+ration the fd would be temporarily invalid, but the number would remain =
+reserved.
+
+I can't imagine a use case where we need to support concurrent
+operations on the fd while sealing is in progress. This avoids pid/owner=
+ checks entirely right?
 
