@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797294720;
-	b=B4v4hW87FTEZtkKc+VKz0U/tROdIxdYekBsnTzQZbR9I5/UV0v4ikdDu96mTvX4soW8Y
-	 eBk5jXHTRHDn1I+6Ws+V3FS01MS5bJGBCjENGQX3NNHagXqHad6kDM1NPk8Jvxp1vEpgu
-	 Uqn3oeh0iKL+MdcU4Dgox1DBKFJ04WASn7G7tL4FjVqvARgAXYm4j/lHySNnQUNmwhn0H
-	 8M/u24GlCyCauVBVvCKs8k3Rxgd8NkgkFR/zW7DbZIKVODHtRbj0myJbbAR7SkwZMVZtf
-	 v5BOca2sU35kVS3lrKtdSa+O2MUvtiK3UjaewSycKM8YGmpkFsaxtM7TDUN9SYzpeHQ==
+	t=1797294721;
+	b=EvPERN23f7CBvnYKD2/WhSWZucDXhRVlQ4VIPbpHCQkAA8IIsN9TR0OJfXxrxJZBP1c6
+	 pOCRvrBkMjcW+Zq2rFYSIL7nd0+4hgCPvLuLBZFPF5gbIWU5w1iy7bgZvz2O8433zhFkP
+	 72VllWWs5BunogCSn2N3N9ofud60b6oddynSRhWZMQoG5f8n+jNpZgluKD3QeklvHs4eQ
+	 W2QWGL516y8zF4k1jQ3k3j+WBNwc7yfzvJY7ddsJpbZaOnFRHiq6bNVIiOBwYe8/BaqzJ
+	 9kKrN2kJZf3aTf2DE65K5VcwdE5Gjk5eXqOsis7L6e0zMa4WZ+yktgejeSGQL62coiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797294720;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797294721;
 	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
 	 In-Reply-To:References:X-sashiko-severity:Content-Type:
 	 Content-Transfer-Encoding:MIME-Version;
-	bh=kWlstnevSMPWn9tish46rCW2GarVivBHLPmTaGmnH4w=;
-	b=uuSAdxTqQTVPir1zn0Hbct8OaddbtPSWpPCg8gYYHupqRUT5fbgBt6oNtVcj1wLcIWmt
-	 3yqsBH7xMMtacRd6Y6E5zQ8XkI2veB01Ac8Y/sHpHfV5PJdpT9dyuA4GUbsbXoP+XeQml
-	 8zae037xDNQn95j0J1MdjL2YSF5tKonlkXmKXFx8QlAUL3qlslv+ZoSgDJ0/+tfKe7LaU
-	 gug4+eZJRpGfY2d48vT2ChOA20zDFvz5nl8gPkis47GfdaFrrYacXvM8at9B6bh6Y7XH0
-	 b6aEJmn1emgcIxER1NVOJtG6vIcJJQ6ZJulDAJh2o1nmd3cTHzB5X3APXOCsHoZaHKQ==
+	bh=6RPODB/zsFMO5JUIrGEwG4+nmUDCwYYT9erdryJ9F00=;
+	b=E7igqIjaZNykOjgygmkrfAJaSCOluvR0XMZwUvz75uFY5ex94LbbCyR8x6EFg6N0gCSM
+	 em8ZX8pUMXO4AI5EXEF21fucIgSXFrEl9+rtLLqvMoH5ZD2aRq4U9rHQrSHxo45kLx28Z
+	 MzDMqT9oQyEwbbwVzBTjYdtvTyJNKkCHz2I0ZbWT1gUwTSW4X4YzerHqqSulOB5g4gEMz
+	 9VDhw1RLdHwTvViIucoKndSQnG2XO0YF6twYz4b3IS7K13KB/+PIgpEJKH7mF5700nYPQ
+	 lwoUroshkB6ClL89UVSFpv9DLI5mpuDRg1CyCkjv+f8gs14GFQfMrOnl/6/7O5S81Mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1LbDbzO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AoJ3pFHN;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E95A4606A337;
-	Tue, 15 Dec 2026 00:31:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B393C606A339;
+	Tue, 15 Dec 2026 00:32:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U1LbDbzO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D468C1F01566;
-	Tue, 15 Dec 2026 00:31:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AoJ3pFHN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 760311F0156F;
+	Tue, 15 Dec 2026 00:32:00 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797294719;
-	bh=kWlstnevSMPWn9tish46rCW2GarVivBHLPmTaGmnH4w=;
+	s=k20260515; t=1797294721;
+	bh=6RPODB/zsFMO5JUIrGEwG4+nmUDCwYYT9erdryJ9F00=;
 	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=U1LbDbzOESBPJG6QWjl9VbWvjlMU6qFgNU31rinbGCXqZP+MyDYhI0QOgO5TViWpp
-	 D8sC8WG67EwQvvfXdg9+m5zRePH+qaCI3LEYe2jcm3//xOmkni3LiZQH9RYZfwrhWo
-	 HL8jaqBW3WmRd2RrC1iHShxJwfwdheZiU33n7vx9y2+ubCDP224l7Y1QzkgR1mxjjB
-	 VaUjMaYhlhUPSRzgck7KfwIXwzUTPU5ufzXXbYWaYvROZ9IuQFe9SUcZSlTfiEFxVf
-	 g9wm1+RiT5reJNLGxJEZSTicMyRpiw0POLHJz+d/XgUj5G31WpjY2/S2wCUONby6ao
-	 NKWdzBbc9m5NA==
-Subject: Re: [PATCH net-next v2 2/5] reset: simple: add HPE GXP support
+	b=AoJ3pFHNuH01owier4QLLoqbbb93/CkvStgjLLRhqf/BGN6OFyJOFR4XA/Xsu6DbU
+	 RgvxwcqgIWUOMgMs+1bom6+CEhNOUPQgZtLJKtS+nsPTdFF4lSbaTBwL13ivyJZM2k
+	 eFbCPjDewoqSyZF0JW2+z2rGayw4HIVQpkDDOLgNgCAkMj2v8tnnqMImlg7j4S+AAf
+	 N0kOmJ1YCMZIZQyxwJO/1GkTAWBgLW2QB8+SyvpPu87Xh8h3PMkGgGLsLEKSB4bYZg
+	 SYpedZqmbR75/PJsrS5UDpKBXjkCAvH0kQ6oQ9flMezQau+3Hezb8StDnNZ1dJmNMj
+	 2fAg3DaTJwkQA==
+Subject: Re: [PATCH net-next v2 3/5] dt-bindings: net: add HPE GXP UMAC
+ Ethernet controller
 From: netdev-bot+sashiko@kernel.org
 To: michal.gorlas@9elements.com
 Cc: verdun@hpe.com, nick.hawkins@hpe.com, p.zabel@pengutronix.de,
@@ -50,11 +51,11 @@ Cc: verdun@hpe.com, nick.hawkins@hpe.com, p.zabel@pengutronix.de,
  marcello.bauer@9elements.com, linux@armlinux.org.uk,
  tan.siewert@9elements.com, devicetree@vger.kernel.org,
  linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-Date: Tue, 15 Dec 2026 00:31:58 +0000
-Message-ID: <179729471845.3136.9703786091899524899@kernel.org>
-In-Reply-To: <20261210-umac-v2-2-a046cb62323c@9elements.com>
-References: <20261210-umac-v2-2-a046cb62323c@9elements.com>
-X-sashiko-severity: Low
+Date: Tue, 15 Dec 2026 00:31:59 +0000
+Message-ID: <179729471997.3136.2198034614285024440@kernel.org>
+In-Reply-To: <20261210-umac-v2-3-a046cb62323c@9elements.com>
+References: <20261210-umac-v2-3-a046cb62323c@9elements.com>
+X-sashiko-severity: Medium
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
@@ -67,75 +68,134 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 
-Thank you for your contribution! Sashiko AI review found more severe
-issue(s) in other patches of this series. This mail is only an FYI, in case
-you want to address the nit picks below when you respin.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Low priority / nit picks for your consideration:
+Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-- [Low] The patch adds `ARCH_HPE_GXP` to the `default` line of
-  `RESET_SIMPLE` in drivers/reset/Kconfig (line 300).
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The binding sets up a dependency between the two UMACs but
+  never documents it, and the schema cannot describe every board that…
 
 --
 
-reset: simple: add HPE GXP support
+dt-bindings: net: add HPE GXP UMAC Ethernet controller
 
-This commit reuses the reset-simple driver for the HPE GXP reset
-controller, which the GXP SoCs use to reset the UMAC controller. It adds
-the hpe,gxp-reset compatible to reset_simple_dt_ids[] and adds
-ARCH_HPE_GXP to the RESET_SIMPLE default line.
+This adds a YAML binding for the HPE GXP UMAC Ethernet controller and its
+MDIO bus, which is the BMC NIC in HPE ProLiant Gen10 and Gen11 servers. One
+UMAC uses an external SGMII PHY through an internal SGMII PCS. The other
+UMAC uses NC-SI.
 
-> diff --git a/drivers/reset/Kconfig b/drivers/reset/Kconfig
-> index eda9c698a95f3..fb20f52451fec 100644
-> --- a/drivers/reset/Kconfig
-> +++ b/drivers/reset/Kconfig
-> @@ -297,7 +297,7 @@ config RESET_SCMI
->  
->  config RESET_SIMPLE
->  	bool "Simple Reset Controller Driver" if COMPILE_TEST || EXPERT
-> -	default ARCH_ASPEED || ARCH_BCMBCA || ARCH_BITMAIN || ARCH_REALTEK || ARCH_SOPHGO || ARCH_STM32 || (ARCH_INTEL_SOCFPGA && ARM64) || ARCH_SUNXI || ARC
-> +	default ARCH_ASPEED || ARCH_BCMBCA || ARCH_BITMAIN || ARCH_HPE_GXP || ARCH_REALTEK || ARCH_SOPHGO || ARCH_STM32 || (ARCH_INTEL_SOCFPGA && ARM64) || ARCH_SUNXI || ARC
-
-[Severity: Low]
-If ARCH_HPE_GXP is the only platform in the config, does this new default
-have any effect with only this patch applied?
-
-RESET_SIMPLE is inside the "if RESET_CONTROLLER" block, and
-RESET_CONTROLLER only defaults on when the architecture selects
-ARCH_HAS_RESET_CONTROLLER:
-
-drivers/reset/Kconfig:
-    menuconfig RESET_CONTROLLER
-    	bool "Reset Controller Support"
-    	default y if ARCH_HAS_RESET_CONTROLLER
-    ...
-    if RESET_CONTROLLER
-
-ARCH_HPE_GXP does not select ARCH_HAS_RESET_CONTROLLER or
-RESET_CONTROLLER:
-
-arch/arm/Kconfig.platforms:
-    config ARCH_HPE_GXP
-    	bool "HPE GXP SoC"
-    	depends on ARCH_MULTI_V7
-    	select ARM_VIC
-    	select GENERIC_IRQ_CHIP
-    	select CLKSRC_MMIO
-
-So on a GXP-only config, the RESET_SIMPLE default is never evaluated, and
-reset-simple is not built.
-
-The later patch in this series, "net: ethernet: add HPE GXP UMAC driver",
-appears to fix this. It adds GXP_UMAC with "select RESET_CONTROLLER".
-Once UMAC is enabled, the "if RESET_CONTROLLER" block becomes visible and
-this default turns on. The case that is still not covered is a GXP config
-without UMAC, and nothing in that config uses the reset controller.
-ARCH_ASPEED on the same default line already works the same way.
-
-Would it make sense to have ARCH_HPE_GXP select ARCH_HAS_RESET_CONTROLLER,
-so this default works with this patch alone?
+> diff --git a/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml b/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml
+> new file mode 100644
+> index 0000000000000..9cde099faaea9
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml
+> @@ -0,0 +1,156 @@
 
 [ ... ]
+
+> +allOf:
+> +  - $ref: ethernet-controller.yaml#
+> +  - if:
+> +      required:
+> +        - use-ncsi
+> +    then:
+> +      properties:
+> +        phy-mode: false
+> +        phy-handle: false
+> +        pcs-handle: false
+> +    else:
+> +      required:
+> +        - phy-mode
+> +        - phy-handle
+> +        - pcs-handle
+
+[ ... ]
+
+> +  resets:
+> +    maxItems: 1
+> +    description:
+> +      Reset line of the UMAC block. The line also includes UMAC's MDIO controller.
+
+[Severity: Medium]
+Can this schema describe every board that the PCS layout in the example
+implies?
+
+In the example, the PHY-attached UMAC points at a PCS on the NC-SI UMAC's
+MDIO bus:
+
+    ethernet@c0004000 {
+        resets = <&gxp_rst 2>;
+        pcs-handle = <&int_pcs0>;
+        ...
+    ethernet@c0005000 {
+        resets = <&gxp_rst 7>;
+        use-ncsi;
+        mdio {
+            int_pcs0: ethernet-pcs@0 {
+
+The then branch sets pcs-handle: false, so the second UMAC never uses that
+PCS itself. It hosts the PCS MDIO bus for the first UMAC.
+
+The if/else only allows two shapes. A UMAC either has use-ncsi, or it has
+phy-mode, phy-handle and pcs-handle. How would a board without NC-SI wiring
+describe the second UMAC?
+
+The use-ncsi description says the property must not be set in that case.
+So the node would have to be disabled, or it would need placeholder
+phy-handle and pcs-handle values.
+
+If the node is disabled, its MDIO bus is never registered. Then
+umac_setup_phy() in the driver added later in this series ("net: ethernet:
+add HPE GXP UMAC driver") would defer forever on the first UMAC:
+
+	umac->pcs_phy = of_mdio_find_device(pcs_np);
+	of_node_put(pcs_np);
+	if (!umac->pcs_phy)
+		return -EPROBE_DEFER;
+
+Could the binding allow a UMAC that only hosts the MDIO bus, or describe
+the PCS in some other way?
+
+On resets, the description says the reset line also covers the MDIO
+controller. If so, the first UMAC's PCS access depends on gxp_rst 7. With
+maxItems: 1, the first UMAC has no way to reference that line.
+
+The driver asserts that line for 10-20ms in umac_drop_tx(). It is called
+from the NC-SI UMAC's open-failure, stop and TX-timeout paths:
+
+	mutex_lock(&umac->reset_lock);
+	ret = reset_control_assert(umac->rst);
+	if (!ret) {
+		usleep_range(10000, 20000);
+		ret = reset_control_deassert(umac->rst);
+	}
+	mutex_unlock(&umac->reset_lock);
+
+So "ip link set <ncsi-if> down" would reset the MDIO controller that the
+other netdev uses to reach its PCS. Should the binding document this reset
+coupling? It also doesn't say whether this reset clears the PCS registers.
+
+The ethernet-pcs pattern is also accepted under either UMAC's mdio node, so
+a DT that puts the PCS under the wrong bus still passes validation. Which
+bus actually reaches the PCS blocks? And how do PCS addresses 0 and 1 map
+to the UMAC instances? Nothing in the example references ethernet-pcs@1.
+
+The commit message only says:
+
+    The UMAC reaches an external SGMII PHY through an internal SGMII PCS,
+    accessed through a Clause 22 register on a UMAC MDIO bus.
+
+Could it say that this bus belongs to the other controller, and that the
+two controllers' resets are coupled?
+
+The binding file is not changed by any later patch in the series.
 
 -- 
 Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210-umac-v2-0-a046cb62323c%409elements.com
