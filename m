@@ -1,50 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.124.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=93.77.172.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341117;
-	b=RtaG73kNcbf5WBuvl9Cdofvh/nO/EmmvGheICIYr4ZYFfBMNsYfc2Tzle7kHmXYlkCbc
-	 HSZLezHlitiLfi7kfg2KC/wSk6Ur2M432+A0dTmY0xxeC0thR1j5hTEJdOey/ONB/Gp9a
-	 Wg2wK+EWYtNgT8+CsD51aajrT4ZTQH9GDQYTaWwEIpDW3y/s0nIKtHKvHljU3OlalPw8w
-	 hqKt+IoxiPRz91TRQhHKx9r6wX+3dt4eFiHO38lYXodE1LY2R50gkXjrZSp8iMZLWWQSU
-	 0ov91Mr7AFezcU+xAFary8aK+d0txpkbRA3PNzQdZ9LJqnTtaRtPRzwpuDli4fJ6DRw==
+	t=1797341118;
+	b=iGo0I2wCwOjmOkI0L+dAh1NwAPSOAMvEfw1dVFuB/v1hRym1GZ5Yph0+HMdNXA8PQwDb
+	 olQ2F9A4gZl1GEL8oulDNOoYRSbKdAsmBuQefwZmnA0Bsf7JowUXrAKiYSTzJK+wjzSv3
+	 xEnIrgwDk03ah46R+waLU20aAbcB+rwOW1u1tAINCcE3QpEKUjvVS+F/GewIb5pf/1BnU
+	 EAYn8WirwEeRjKWu2s8iifUAL5e3FWx1ZOFkGy3Scq5w6iriEVtRDgyh1qIvjEio+BSvc
+	 GR7+2yXDNDXEU5K7HzxTxhA0IlD7dF02FjD1PJ9LYDcO7DxmSpxmpmJOZO9oF6wq8Hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341117;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341118;
 	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=asPuktblQg2FN2HCSxthX04hA8uVEor75UPg8s0htIw=;
-	b=UAFaBMqodd9N8oNaZn/1H78OPuHKHgTKQ5MzurPMyBLhumc7UzTOhMnWUcwRmtnsAdVo
-	 6WDeT/3NIQruf9qiqmSDi4AT61d+PNIlcFKCzi/FM7mQUuINE5C/ttDeCHd0RixS7g8wv
-	 lN9WuBCu19tTfAYVJjueQAnMn4cSyeG53Y15dP8OZhjd5lmtv3CqnfsW5EvMLcGr0+tXz
-	 VyI7qvYccIHP5wys1h4+eQ8Zo8OM5+6gx/cKRmPpjw4n4NPElsR/Bk9q/UymGoUveidpm
-	 GAinBZMt0/eGUFol/J1mlw9HEC/0LD0hMi7JFHs1WENUKe+bCQQKrafJSBjICyDq93Q==
+	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=CEnXXQn2h1bS3JxOtgeJ5vx0OFjzNPXYtYYp3OqWfmo=;
+	b=s9H4PimNhxjAeoM2+mI7252u3oDOg82EFQ7uFWHEY6wPB2tlaeZzbIBEVI5ANDLsnjir
+	 CI8nPQej4E+rVypxFRKy2ez+HctEH0ADP235ayWMb+AVcP/aVjj3JLNCrf7+xgE/xTg6F
+	 n2cK1nKxRKX4YdZW2miVdSsv4A80m4juzZEVBi9PDQL2uluv0sAcVinu7fhqBet0c2YDS
+	 dSVrnMeyiGVbb2k9AUWqWlkcwPcn0kcw3cQZsi6zzaq+msyJRmEIjOSC/fnY8E6iWg4SP
+	 K5Wbbmoch+gcgwQY1sGVuadgLeotxpvjxpbxXu3YCSbUKuHIRblS7EONlMo8qGggdeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=yandex.com;
 	spf=pass smtp.mailfrom=yandex.com;
-	dkim=pass header.d=yandex.com header.i=@yandex.com header.a=rsa-sha256 header.s=mail header.b=svUcmIap;
-	arc=none smtp.remote-ip=51.250.124.101
-Received: from forward105a.mail.yandex.net (forward105a.mail.yandex.net [51.250.124.101])
+	dkim=pass header.d=yandex.com header.i=@yandex.com header.a=rsa-sha256 header.s=mail header.b=Mxv05ttM;
+	arc=none smtp.remote-ip=93.77.172.69
+Received: from forward105e.mail.yandex.net (forward105e.mail.yandex.net [93.77.172.69])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F17606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:25:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00F17606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B761D606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:25:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B761D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=yandex.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yandex.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=yandex.com header.i=@yandex.com header.a=rsa-sha256 header.s=mail header.b=svUcmIap
-Received: from mail-nwsmtp-smtp-production-main-84 (unknown)
-	by forward105a.mail.yandex.net (postfix) with ESMTPS id 75C13147E11;
-	Tue, 15 Dec 2026 16:25:06 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-84 with ESMTPSA id tOYI4BGXK4Y0-wcXGaqu1;
-	Tue, 15 Dec 2026 16:25:05 +0300
+	dkim=pass (1024-bit key) header.d=yandex.com header.i=@yandex.com header.a=rsa-sha256 header.s=mail header.b=Mxv05ttM
+Received: from mail-nwsmtp-smtp-production-main-84 (mail-nwsmtp-smtp-production-main-84.yp-c.yandex.net)
+	by forward105e.mail.yandex.net (postfix) with ESMTPS id F2788C011B;
+	Tue, 15 Dec 2026 16:25:07 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-84 with ESMTPSA id tOYI4BGXK4Y0-hgyYKtYa;
+	Tue, 15 Dec 2026 16:25:07 +0300
 X-Yandex-Fwd: 1
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yandex.com; s=mail;
-	t=1797341105; bh=asPuktblQg2FN2HCSxthX04hA8uVEor75UPg8s0htIw=;
-	h=Message-ID:Date:Cc:Subject:To:From;
-	b=svUcmIapXp2TrDNff6NXacCjgYolkr+yhlMbv4uSwjmkcSgcw3BzoN2aRF775Wkr2
-	 M8iz9I7OMMuK6fvseVlkVpjRwp32pDVP+l3OicA6G22E+meJX7FcWQy51mbycT9iwN
-	 WtVEDEvm+aniap/Qhdalbckp494MK817i/Fql2cI=
+	t=1797341107; bh=CEnXXQn2h1bS3JxOtgeJ5vx0OFjzNPXYtYYp3OqWfmo=;
+	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
+	b=Mxv05ttMePE8h1cnikEq42N0pD91bGmUlMCcVnMYk1YzlCjaUcRCw7QO0iA5Lm2tu
+	 uK3Yw5MOjV5M8sOKJDcZYc02FhYIbk5UkUhOkVblBGLNBBeDLKRNWNQ+NUQJlBl3v7
+	 6rp9l/AZvaltwaihaF0Z4zrLbDOzOkq5zq/u+Zu4=
 Authentication-Results: mail-nwsmtp-smtp-production-main-84; dkim=pass header.i=@yandex.com
 From: Alex <xnderv@yandex.com>
 To: Lyude Paul <lyude.paul@maintainer.cc>,
@@ -54,10 +54,12 @@ Cc: Francesco Magazzu <postadelmaga@gmail.com>,
 	nouveau@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
 	xnderv@yandex.com
-Subject: [PATCH 1/2] drm/nouveau/pmu: propagate errors sending MEMX_MSG_EXEC
-Date: Tue, 15 Dec 2026 16:24:54 +0300
-Message-ID: <20261215132447.5f503a90-1-xnderv@yandex.com>
+Subject: [PATCH 2/2] drm/nouveau/fb: return ram_exec() errors from gf100_ram_prog()
+Date: Tue, 15 Dec 2026 16:24:55 +0300
+Message-ID: <20261215132447.5f503a90-2-xnderv@yandex.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261215132447.5f503a90-1-xnderv@yandex.com>
+References: <20261215132447.5f503a90-1-xnderv@yandex.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,52 +71,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-If the PMU command FIFO stays full, gt215_pmu_send() returns -EBUSY
-without queuing the request or filling in the reply. nvkm_memx_fini()
-ignores the error, may log uninitialized reply data and returns success.
+ramfuc_exec() already returns the status from nvkm_memx_fini(), but
+gf100_ram_prog() discards it and always reports success. This hides
+a failure to submit the memory script from the clock code.
 
-Check the send result before using the reply. Free the script on all
-paths and return the error to the caller. Discarding a script without
-executing it still returns zero.
+Return the result of ram_exec() directly. Keep the existing NvMemExec
+setting and the separate tidy callback.
 
-Fixes: ff4b42c7532e ("drm/nouveau/pwr: initial implementation")
+Fixes: aae95ca70814 ("drm/nouveau/fb: implement various bits of work towards memory reclocking")
 Signed-off-by: Alex <xnderv@yandex.com>
 ---
 OpenAI Codex helped trace the error and prepare the change and a
 standalone C test. The test injected -EBUSY at the PMU send call
 with hardware access stubbed out. No GPU fault was induced.
+The clock layer needs separate error handling, as proposed by
+Francesco Magazzu in the following series.
+https://lore.kernel.org/nouveau/20260727152821.128432-1-postadelmaga@gmail.com/
 
-diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/memx.c b/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/memx.c
-index cdbadb5b71d7..f9a9a5954107 100644
---- a/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/memx.c
-+++ b/drivers/gpu/drm/nouveau/nvkm/subdev/pmu/memx.c
-@@ -76,6 +76,7 @@ nvkm_memx_fini(struct nvkm_memx **pmemx, bool exec)
- 	struct nvkm_subdev *subdev = &pmu->subdev;
- 	struct nvkm_device *device = subdev->device;
- 	u32 finish, reply[2];
-+	int ret = 0;
- 
- 	/* flush the cache... */
- 	memx_out(memx);
-@@ -86,14 +87,18 @@ nvkm_memx_fini(struct nvkm_memx **pmemx, bool exec)
- 
- 	/* call MEMX process to execute the script, and wait for reply */
- 	if (exec) {
--		nvkm_pmu_send(pmu, reply, PROC_MEMX, MEMX_MSG_EXEC,
--			      memx->base, finish);
-+		ret = nvkm_pmu_send(pmu, reply, PROC_MEMX, MEMX_MSG_EXEC,
-+				    memx->base, finish);
-+		if (ret)
-+			goto out_free;
-+
- 		nvkm_debug(subdev, "Exec took %uns, PMU_IN %08x\n",
- 			   reply[0], reply[1]);
- 	}
- 
-+out_free:
- 	kfree(memx);
+diff --git a/drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramgf100.c b/drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramgf100.c
+index b6b8398eb254..8a4c504d7e96 100644
+--- a/drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramgf100.c
++++ b/drivers/gpu/drm/nouveau/nvkm/subdev/fb/ramgf100.c
+@@ -408,8 +408,8 @@ gf100_ram_prog(struct nvkm_ram *base)
+ {
+ 	struct gf100_ram *ram = gf100_ram(base);
+ 	struct nvkm_device *device = ram->base.fb->subdev.device;
+-	ram_exec(&ram->fuc, nvkm_boolopt(device->cfgopt, "NvMemExec", true));
 -	return 0;
-+	return ret;
++
++	return ram_exec(&ram->fuc, nvkm_boolopt(device->cfgopt, "NvMemExec", true));
  }
  
  void
