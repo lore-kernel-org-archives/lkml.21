@@ -1,56 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351783;
-	b=QcaNQHNU/oqst5PZGR4kRxslDP9S6alAo7PHtk/4vZ4Ik7N901QGyoi6O+Aa+/uzM9uW
-	 i+uYqY+HkB1U1HF27aZIDoeyPlMiNVhdUo28dfFom8juVrh4ACVtIJsxPLbpmWVAIBNoP
-	 6g4LyU9C94UVXV4sv1jL1lDfNZf5GaLgpl7dcmctnLBfsRZc0XNHZXAvf8Ip1BTdVyoJK
-	 0r9PFZEHssN/+U4z3vROiIImDn60TGJFJpOfgy+UxIvLxFxOfetBfppvTziUt3G5Hvr/E
-	 fj+WzMa5/4vZvaud5BhBSDA/zOrqRTlKysQxFw9zuYr+je2e3uAGU63378Vsk5HpMSQ==
+	t=1797351808;
+	b=3bhIgCy1AHEK83pGUJWvF890JUVdY5DUBlpKBjGB+/2BC36iYHAEfBz1HmYGMOxm3ity
+	 /ZD8BsqKELK/QCuAqin0+7kHUqC2CwdXKQdUuE/ZJdG92Vkrv8NMuz9UUHr9hYdwlRoy5
+	 +xiHsuh0i4UXvfo6azKuIruUD6+vOt0BQS2NNexR1M+ZpR076y9Dfgy6KcEX89qS5YaBI
+	 ihtqzv1GxOIfBXjqEaF33q/kQmO5ZyoButDDX0XIWpTJRKWAlEgfIX8+x8cWFiW6Tqndz
+	 JI6FwQUMZEmc6O/k6YFzDCu1BYR1SqXBe/YfMRpuiLpCK/lUVqMYQfOlYQSgEyEzhsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351783;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=SDKQ7ta4TTVGczgl/hcUAzOSy9p7Pe5BXAFAuvsb+Zo=;
-	b=u9vaKOIHUkJk2ivRXNU0e0OZxjboNnclXIzS03EltKkuHxrYlBrGUwWKGFwRa2OZD0Q+
-	 9xRvE12/C7pOjj1Nc7sCNO3E7ifnh9iOaaK6Hl3LA/Dk3Eq6gjTLUtG9h0nVOProQNiX+
-	 pvcJ7069D+TpRlABv8Lur1GWs43j75wQVXsJBdmz++7BflzF7yeHqXlc/+L9ALOxh8DVG
-	 YgFMV2BhWbbviYzQ/AvyWtcN5ZwELJcqazBGaWyS5I5f7FTBtj6AKPAv5sY6CebnypmiN
-	 KO+R/cWD/Cnpjgox7SXqRLUlI7koGeydRdLiQUrdhTU8d2kD0JoBKSYUAVolzD2GMhA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351808;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=GW0X+vOC0KoibXmz5duBwfzxzGy3jZXtPeQ29dNcmhk=;
+	b=A5oGagx0q1naB6MG/c0J2UnWt0UjahmJ8XvfhoKpBPSMfAnuXvr2AQdd5hlQGfetqPOV
+	 rvJ+1SL9Jjrm5ikOfxC9MZ/SfXbRsLO3io9o3oQjYEjTlAkOT0Vc6vQ68dnu+FOPuVr/6
+	 9UyQTcSV/h8dZvjnUChqtdN+qyAWqfK01Pe23HbWNZQQqD17zmW52tOsiHGNA7eifKu4A
+	 rhg/F9v7W7bWrIrzz4TJYU4lRhUEBUdGQAuYQ3vqvlUEYpkhA8NYljLm0yOg8JBKiR/vX
+	 6xkHfC7zGyFeI321gtKdKDkHZB4pTBQHmJe6HpRVTBRNViRnw627pgqwPQatKbwIo6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=t3W0DIYG;
-	arc=none smtp.remote-ip=216.40.44.17
-Received: from relay.hostedemail.com (smtprelay0017.hostedemail.com [216.40.44.17])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=agCgMbmG;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=RlQi3VOO;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F65E606A31D;
-	Tue, 15 Dec 2026 16:23:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F65E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A801606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:23:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1A801606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=t3W0DIYG
-Received: from omf20.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay06.hostedemail.com (Postfix) with ESMTP id 11F75A83EF;
-	Tue, 15 Dec 2026 16:23:02 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf20.hostedemail.com (Postfix) with ESMTPA id 6B2D820028;
-	Tue, 15 Dec 2026 16:23:00 +0000 (UTC)
-Date: Tue, 15 Dec 2026 11:22:59 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Gabriele Monaco <gmonaco@redhat.com>
-Cc: linux-kernel@vger.kernel.org, Tomas Glozar <tglozar@redhat.com>,
- linux-trace-kernel@vger.kernel.org
-Subject: Re: [PATCH 2/2] rtla/tests: Fix ldflags for unit tests
-Message-ID: <20261215112259.06ebb05c@gandalf.local.home>
-In-Reply-To: <20261215153748.520313-3-gmonaco@redhat.com>
-References: <20261215153748.520313-1-gmonaco@redhat.com>
-	<20261215153748.520313-3-gmonaco@redhat.com>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=agCgMbmG;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=RlQi3VOO
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797351807;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GW0X+vOC0KoibXmz5duBwfzxzGy3jZXtPeQ29dNcmhk=;
+	b=agCgMbmGQM6p16f0ISB2etR9riciDROJmI7ETSvAPz3c3gEcDPRvBxMjitl4Y2+V/tZ9TG
+	q9UorgI52PbMbfR9m+r+S7+rBPpwFh2kk7D1uWgncH1xu7qSAT1jcHtIabde2jWbALdD7c
+	EmGPkepI3PdG9ahdmEJsAuwY6py6cHI=
+Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
+ [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-492-tYRS7m2eOSeDiIrky70m5Q-1; Tue, 15 Dec 2026 16:23:02 +0000
+X-MC-Unique: tYRS7m2eOSeDiIrky70m5Q-1
+X-Mimecast-MFC-AGG-ID: tYRS7m2eOSeDiIrky70m5Q_1797351781
+Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4a009f82bedso6817985e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:23:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797351781; x=1797956581; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=GW0X+vOC0KoibXmz5duBwfzxzGy3jZXtPeQ29dNcmhk=;
+        b=RlQi3VOOvN1l0+yywXLDF6uRF9mG8P/H0hQpZ7R1uoP2iATVx1CPZHsQ3PEHq4zHUp
+         6q3QT8LOSZzFRXtQhMl1O6p4bfSxCKZ2CrpNJXxjQeisHnprMtW5KaZuiK2abQIlSu57
+         3LMcNeRlZsX9wLI1wnO6etgbzbolu3HXpFWsxCCYSJVOWweW2DKBxBcxE98+axLfFPYG
+         Wg0oTOywrZrkmClN+pHgli3aSvmpELhn8nflXzuyXh8Z+4sEGoAkSsw4jb9usoC9diug
+         XbVMR9FbYDH9OxQEknlZoSgFF2nv8tkyUPIs863zuYV4/x07JjeRi2q3ZZdyNd5s4M0F
+         SCVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797351781; x=1797956581;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=GW0X+vOC0KoibXmz5duBwfzxzGy3jZXtPeQ29dNcmhk=;
+        b=VfdmyubFtxwUQtJ5gHxqMw4pMHL22tecJ7AXG8+eXiyTDOuN6TsPYdcqGeceOZ/bOU
+         AAl8rgm66OQxmBuzC29r0UxEmdlAJWMTXyv5dWyjwwh9SYTmOyUSKJKXRXhkFjQxIIYH
+         mpqEH7ML8Jdo6PNRN242L8eHs8yHn4rye6pZ+T4NRWcZ7Hl9+wTTF5RRLoR/Dbw0nRn+
+         8knyB6HHLVDtuicen/IveHBp+/HO/I32k6fgCQsNEAm9BdYsY9c+NcThSC7adM/ysbqU
+         zxZNJrAK6XWM8uC7N30edrP9gZEYse5827nfe1O81XO+iG8JUBdUF6Wl2lel9iM9OJkn
+         oPXw==
+X-Forwarded-Encrypted: i=1; AL+hErGexU5akOaQxSpFw+GKCjaUQVVmSVNQPUedPWgfgqU+taVI91uDIX1zbbOMfyESt9K73WJfn7H7LzNewwY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFVLCEd2svhp/7dMuV/H8uYNrfF00IAyHk1/U/9dIlbVrEK4MV9
+	yivM6jWrZb6qki8tHokyDF9ocSbbfYUD9Y9C6mTwZVyjZ9OVHsjQNVYO5S0fj+cASjWV7XAvTo1
+	jkfvwsJ8JhnbeMG/SeIhAwBE2VAZiZQVCfkTwPb03wXx/EcocgB+wopSvsPNkNf1rKw==
+X-Gm-Gg: AZFdTZfmQyGfemRs3FDkHwj9bSvF2cskjotjwSKvTmF21uZKctPjSWwConZvYvRXkZG
+	i1eo6CyvV3gdR7q+b+mJlvGA4g4NepbRYsInv5Q4EhNTiKPcKbXp2R73hK8fcJQ0eaUjSGYpiA1
+	BkaBmTQpbygasR+juJmvrBtlggV6n/+Gcfn52P5jXssoqCshI1knL2OdTbxclBfe7B40nhha2q1
+	C/inMjRHcZynP2sl59aoIG6a6cOdjs//ZZW4+yuBFoZP3TC3xXJDffFCr/yZgj0E4A1OFdoCUAS
+	DjpobeDTT2i7hk5bc8TkYEjTVW5VQ3rKBc3MXhaCZG9ms7KWS7QNJENSL2bnmRiJqyRoarOJVK9
+	ed5tAc7/9N+P3+J4L7GbnY07LwBbSE3vBrBifMFYTiiPAq07st78qk3YuAiKSJXWU
+X-Received: by 2002:a05:600c:1d06:b0:4bd:8917:2e1f with SMTP id 5b1f17b1804b1-4bd8c1bec8fmr51313085e9.22.1797351781308;
+        Tue, 15 Dec 2026 08:23:01 -0800 (PST)
+X-Received: by 2002:a05:600c:1d06:b0:4bd:8917:2e1f with SMTP id 5b1f17b1804b1-4bd8c1bec8fmr51312395e9.22.1797351780718;
+        Tue, 15 Dec 2026 08:23:00 -0800 (PST)
+Received: from sgarzare-redhat ([80.116.143.202])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd9286deeasm708915e9.3.2026.12.15.08.22.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 08:22:59 -0800 (PST)
+Date: Tue, 15 Dec 2026 17:22:54 +0100
+From: Stefano Garzarella <sgarzare@redhat.com>
+To: Michal Luczaj <mhal@rbox.co>
+Cc: Bobby Eshleman <bobbyeshleman@meta.com>, 
+	Stefan Hajnoczi <stefanha@redhat.com>, "Michael S. Tsirkin" <mst@redhat.com>, 
+	Jason Wang <jasowangio@gmail.com>, Eugenio =?utf-8?B?UMOpcmV6?= <eperezma@redhat.com>, 
+	"David S. Miller" <davem@davemloft.net>, kvm@vger.kernel.org, virtualization@lists.linux.dev, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Subject: Re: [PATCH net] vhost/vsock: do not use SS_UNCONNECTED for sk_state
+ in reset_orphans
+Message-ID: <ayFn7OQ7GudPFapx@sgarzare-redhat>
+References: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
+ <93654266-4d33-4189-a96d-2445c7a061b2@rbox.co>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,32 +120,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout06
-X-Rspamd-Queue-Id: 6B2D820028
-X-Stat-Signature: 6zewdgmxarerkqiaykzxitony7wipxwe
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/wwdwLYceLrFZigLcgETqM+1kF4Onjcdg=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=SDKQ7ta4TTVGczgl/hcUAzOSy9p7Pe5BXAFAuvsb+Zo=; b=t3W0DIYGUbtmfwPpU4m1qmcFN2SLFQlxAvTvwYj1DNrvcBL6jZkI0kTuqKEjw319cX1YZExW/uXEBnA1hM+DcMjfqJcUiSiVCChVOn9ZcFDXyODbHLhMpV2K7PjK4Mxg5LbBUq2fzpbF4ldRZhSlRkQ7Q81MfuRk/Q6rG4ryHuo=
-X-HE-Tag: 1797351780-986562
-X-HE-Meta: U2FsdGVkX18Hqh3j9Wq6cJr5723NBIR7a4ez3iiKmoQuxYVIxWulML8nw/Cn79NAh6xR0Xg7HxW6BUdDwuwYeOVzD46aVWEiLXzgu2lu4dCuqLG99eu68hDDBXiw5Dl/cnv9gwempYX+muDjQvCIjLnq/h6JsMfe6ApjNWm82SXOEkTN+EHnXDY7BvHME3kx/tK6YFovP/2UUfHeAPiMI+sFtMDA31AxTl9XNNZU6zL8tBkL7Pbo/B8oTQrXaOUv9YYNyK9p3EIIJqPe9i4PzQOMTPWsiyXvv72PsXjtimH2h+d4IElddyzur/9qNaT3hq/7d3Tx6IkeM6FC1xLT1/b5NNaF5jtF545zFTrOp8O+jwEoLAZ5u+ctQ3uxAwm7zi+UzgJv+dUIbngLOujSvdpJTmOnM4RiteLqLPfh6gg=
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <93654266-4d33-4189-a96d-2445c7a061b2@rbox.co>
 
-On Tue, 15 Dec 2026 16:37:48 +0100
-Gabriele Monaco <gmonaco@redhat.com> wrote:
+On Tue, Dec 15, 2026 at 04:59:40PM +0100, Michal Luczaj wrote:
+>On 12/15/26 03:47, Bobby Eshleman wrote:
+>> Commit 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
+>> intended to change SS_UNCONNECTED to TCP_CLOSE, but missed
+>> vhost_vsock_reset_orphans(), which still sets sk_state to
+>> SS_UNCONNECTED. That value is 1, i.e. TCP_ESTABLISHED.
+>>
+>> Set sk_state to TCP_CLOSE. Like other cases of the peer going away
+>> (e.g., RST), recv() now returns EOF instead of -ECONNRESET.
+>
+>Right :)
+>https://lore.kernel.org/netdev/20261112-transport-reset-state-fix-v1-1-5698375f52a9@rbox.co/
 
-> The unit tests use libcheck and hardcode the -lcheck flag, this however
-> doesn't work on Debian derivatives.
-> 
-> Set the appropriate ldflags with PKG_CONFIG like it's done for
-> libtraceevent and libtracefs. Adapt lib_setup to allow libraries not
-> starting with lib.
-> 
-> Reported-by: Steven Rostedt <rostedt@goodmis.org>
+I saw this patch briefly this morning and told myself I'd take a closer 
+look at the ML because I thought we'd already fixed it, and in fact...
+Thanks for the link :-)
 
-Tested-by: Steven Rostedt <rostedt@goodmis.org>
+Why haven't we merged it? To send it to net-next?
 
--- Steve
+>
+>Note Stefano's R-b. I don't know, but maybe you can carry it here.
 
-> Closes: https://lore.kernel.org/lkml/20261211102346.6101d5ae@gandalf.local.home
-> Signed-off-by: Gabriele Monaco <gmonaco@redhat.com>
+Feel free to carry it:
+
+Reviewed-by: Stefano Garzarella <sgarzare@redhat.com>
+
+@Michal but since you sent it first, feel free to resend to net-next if 
+Bobby agrees. Or at least we should at a 
+
+Co-developed-by: Michal Luczaj <mhal@rbox.co>
+
+Thanks,
+Stefano
+
+>
+>> Fixes: 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
+>> ---
+>> Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
+>> ---
+>Something went wrong with ---?
+>
+>But anyway
+>Reviewed-by: Michal Luczaj <mhal@rbox.co>
+>
+>Thanks
+>
+>
