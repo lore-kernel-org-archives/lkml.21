@@ -1,101 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.180
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797368952;
-	b=f+gbScjF4AJrKPXuUIe0Q/xVKW6Bb78uZpbUf2INW0Ow0dR9iD44Upea1QmmTrmuI7aE
-	 UM8zWP1JRgbiSLhTMhM7UWPdG4HrAYqjNPaHxDVYux6rfxZXAzwf+CDVYleJDloDsYzmu
-	 28EDIER9P80wWXgB+9dD9irRLSzO4Mb4ieUnz3zQOdk1fLu+Doj6OHJ8EwxQlk1nxt0K9
-	 6onV8mcTSF46+C3muhqDBVk/EJd9qCGFdpARuzGHOO7A/ZyO1oMP2+eGb2lEEdOWs4t37
-	 P5mp8OgdqqGrdbIdWdpfAngLY6yCo9qMouQmqcEIZ943BIALNhP8pF34NTKnaLx3Xxw==
+	t=1797368996;
+	b=grO5oxA0pPPLtB+xhckdV3w8jdDZ4jzAj6qnT2/F9/yhXoC4wMUUU6t+58bEn/IkzhPe
+	 FLYBlJ+bSUNld35MdtdUQj8LFzvLTwc+IAUaCUepR3PvcF3ZoQxAcfMzOllmV7fHV8uHf
+	 mYQ3tHaLPqwnjRa6d6hTYFALXHpt55/Swo/QLY8y8Nibvay3dqvdS4l2aLJqgiO/TKz1g
+	 htljfVG5tZasDVDCN1A2UpNkubEsRdzir/PJD1NHxbRwjZSriZxqOlOqYaXOFdmi791+N
+	 PL1N6sF6sY54xK4UJByJgx9FzitjOKg02evbzbGLmvvvqvlAeKxG6SGBqyCBIbDE2og==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797368952;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4qfEsvmUYCgimFWuPGfx5kC4EV4JmepOl9oCynlWE68=;
-	b=Jan1kwlURgFX/dN4EEgFGUV8H37dzJoxfjiAt2WFeSSX2bkJpLpLVHKqM6fMytr1ZS3Y
-	 Zh8ooy6G0poTLc1S+gLsV8n8cNjWrgEvcEBpMk1UMH/tcRKeVj62BVl0fsi3vVtIZ5Lct
-	 mLrkJxoZz3zByVKGseVjz2kUvVIDC3tg5gwjQphseFUT0UwByR4HjA4Dyhm+H8tyADBlg
-	 ZzwpGza5LHGNKYsnb6O+kGwx6d7d7ry9P5n6LIGhsgwAK8S91VbfHbUfJpQTK2vTLuc+r
-	 dxWtQWa42RAiBFhSp3xtEJFgnugWr+lM/3kEEph/LWx2drAX0HpGQca0Ec9EMRtfm+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797368996;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=7vmW0kmaAL/XoqHn98haOviMqG5ZYAt5P+Wa9IvqV1w=;
+	b=quniRnnyWhBxfWC9Q2/qWsIRcqYCdJLlpk8KI+fu36r8Fm52iTxwhgOvN1gYymKIWZrX
+	 eSvGGfHRtEI+V5hZv81uCEV/W00QWcWO/p+SFXGzKVcjGLY2ohhqRAL0a+CDyv9lxXmNT
+	 e+kkc07FElIYadk5rM1gPp0BVVlG6Tv+oyo2LQbm0T5uHTiCkQMKRI+oKd2xJbuA4vRHM
+	 5B/N2AecqJ0C2IkAOu6/ZAx0K43zy8vLvMaMKLZoNgaulvM4s6ZTeXD9R1j8FtxhywGkI
+	 UmSsJDzDST1mbw3IhgViOYGiai+ZTP/vGy+yWTglfSaE/RSEir2ZHiibXBxgLLwKoAw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hhMbUfHx;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.180
-Received: from mail-oi1-f180.google.com (mail-oi1-f180.google.com [209.85.167.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=NaZZlOiH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.18
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011018.outbound.protection.outlook.com [52.101.70.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16F11606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:09:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16F11606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 998AB606A31D;
+	Tue, 15 Dec 2026 21:09:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 998AB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hhMbUfHx
-Received: by mail-oi1-f180.google.com with SMTP id 5614622812f47-4e5c8b3facaso263360b6e.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:09:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797368951; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DAswFo32CJrwESX4VePMMRhPT1VEoHXUiMmLmd/ay3uPPesUd+TcjqlkAcY7YSCS9F
-         DyokOYsz2YYXHUyf8xYQxFyipehqy/ctLvkAcH1SHEa2sxSsMIg2iCQrBF+eTisc2ywz
-         Am4GplzW0OGnT3mYVSjGCKi9htWvA7vevs17BfGKsIzPm4lpEQ0CPaWbO33eyjybnnKV
-         C6xNAlqvW5z9BMM5JevDH1xqH7lFnz4OTgsgDVMxIE2y4YyI6Was0/D8WowLCDW6cdA4
-         vIq1Ra7Nlbqvmdd6cA0wrcAIsYTthAoKn1twq9GDrRewOkGB2DaNfHb3zQqcv4NPR4wc
-         5s3A==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=4qfEsvmUYCgimFWuPGfx5kC4EV4JmepOl9oCynlWE68=;
-        fh=VrQaQRZHFTlxpAxP8LaXRrstnO40NoYLHe6WLNYYk4w=;
-        b=Hl1JpgLJmG+u+hDos0zL73p/43/TR1P8PhX/2srDVMFX9xXFw+g1PSfIfLGt/G1uqW
-         LXARdk79Z9sYM0oXX5p1DCA9efZ1Q7lMlL2yQ4PPOD2pgnQKXI4F40xe0jI8XP6gVP6R
-         Y3c2sTSbbWWRhMNlhgErVxHqly4ZueS2rXGXEQgvKEKQB1YuUBy3Jw+ceeZanI5nwrzG
-         cnufL5lz3NDWlln+aWjSHD2noeMPx4vZOPea7MeNTy5+RL/ehobC+S7JQwn6I4mYG4Ma
-         NRNwz3C77Wx+Tgi3Xfg5AzKmpJf6Kjn/46j57SL6dMJFQsI4FbKTm37umpw6Z30uKwEH
-         zOcw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797368951; x=1797973751; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4qfEsvmUYCgimFWuPGfx5kC4EV4JmepOl9oCynlWE68=;
-        b=hhMbUfHxs2+/vEyqWaIZ9EXYMwvxnhF6tSCLKhFBaHiWEfcxLFOimZAx3kSdx1XhWV
-         mSYdKxpJdnGZI3rvm1cZpo5ArZITaU73t2+wirOQzbQwiV54NELSOJrOxFsQJsLOdMYG
-         EhBLd781QNh5sOjKcjEWifiYMWAAxcu8yrA37z+5IkqYvxiZWWsZevBmrS3gS0q02n2b
-         9ru7yMerTHVk7vUkww+B+UMnW4J3+fpADOMrCsppZHqdzCG+3wtPHHRDGiP9J9cYQi3N
-         COZxYhSSHPMt0zjRZ3pEccnhurHgY4eoExJfJxCQmZc0jzy8rqlpzHWhdO8CGq5I6Vq0
-         Dkgg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797368951; x=1797973751;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4qfEsvmUYCgimFWuPGfx5kC4EV4JmepOl9oCynlWE68=;
-        b=Tbbpe8e8fJIAl3wZ8kfAmXC6FfTw6Iqn5t8npoj6wDYpk+5TLrNxhab8DfATxiJITn
-         gHdOWYW9mu7dXcwqgKSPcrKeR85Sh7851RHeRBHTZTOqu5PXgkg0MzDAmZ5VCKC9VqaY
-         Q3rFkzgVtMUKjbRx0C+sTv4A7a+zf4TVPsMH65ablTkdlphgZti8kQ+7acRsYGvbt3e5
-         1zKPDpe2qRbQUmzSGaRR5nfXiz+fIyubi3y3ctJ9bQ/c3F4hKEFGEf8XJX+FE0zKJpmt
-         GWJc3onOgQaYsbuQ+kSknCJkO/dTvw11GeGS4nO2Qrmnu06YmR2hoRqNmRnlUQDbCR12
-         NYvg==
-X-Forwarded-Encrypted: i=1; AL+hErG4gBxoZx6ZzSOxvzZ4XR5acMW3YSmT3wvG5mNwhRgyrY8TE6TVafrAjoTNoYElAukozvQqH9VDSt9OmWE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHFw8xWWook5McxjBrobUtd5gFrCSl2Ru+9U7A5YduO34n0QSSK
-	OJiNw6idYETNIuKzgFGm6jYaoM6Br6dSHhujnjcTL42s1Cc/9UE+Mo1/tAO1ixpQ0TXfam12wHG
-	iduuaka7REfVPxV2HPcw4y52E2ofEHus=
-X-Gm-Gg: AZFdTZfeUdh09JnL1ERoi2NtEnJZtRfuQee360G80ZA4DohxnyXMzTZ852/KHvfMTej
-	muqHy45jlDjoz4RUhZo8nWOPoOiu10WZSyFsg49wXsjIX6vPfOM8woC1rx1AJY55MxRGk/+6/NJ
-	WhFbQeHzICJNdgSyEhNfp/ILKQyQJ5U8xDRxAJqhqSg+MftXnuNzNmZrOqGuN/+IA0H4U2OpSfH
-	SWysalq+cq8hKejG5fwQvdhlXkLpq6luVI1vSWFp0+764ZIHUzCy8kZJDKXGtGY9lhVrCWBW/ie
-	2kp9Ji1hHmwTvR6dK74Ra5xbsfqciR7hqJ/OGzN5WjcKXQhQTZkYNUQ5dV9KSKEsMUmS/IZM1om
-	pt8BGwff2JJWA2uqtr35BpnSmXzqUV73Gs302tNwZpA5u+Q/nkXmyiNHwV5YKD5jzLn02FnVn2i
-	MdBxk3rR35cjgJYZINYDGd6+9rvt/Orqjh8NCOVT2R9PDzmTQUw0t9dzJ7q4g=
-X-Received: by 2002:a05:6808:871c:b0:57e:b862:3856 with SMTP id
- 5614622812f47-581e56aa82emr1141543b6e.3.1797368951139; Tue, 15 Dec 2026
- 13:09:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=NaZZlOiH
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=lzUmN7bYbM4scvsRKyznl/AE59/O5lOkeD+c/Aoupap4ATA3EFOqsoD0Ufx4cEcB20JQN5Qp9FkVar8fLmkQy2Me9Gg9moftoUmEkDlqQq5KI8Qv2zxqcWk0iei9CrXCJM6n6ZllJVOBW2cdBMUoG4CW58TdYkkHAzQ4X1UyqKXArXodjgTeebNd/zf7sg81P6hPpG5p1aLNNWy36M138nTwU0EA9u3Rhug9411gtObLFhUNvIC8DGqtC+CX+Y0aNz5uG0lzWGX5DShhC9uoAOgKNCN5RO/ZRQwiwpGumSVuXnMumYLR5Pal71cVJXcdv3HUN8jAQZG76I03E/8Ztw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=7vmW0kmaAL/XoqHn98haOviMqG5ZYAt5P+Wa9IvqV1w=;
+ b=qasu58xPvYxCJQJMyP6fJzuD6wTx5Ft7UaSGbZ+/CvAQ/DXDyIdROymAlemxtpnkd4jEsuTbqPut7Kb55E8D3ywCk2Qa/Onht5lFSGiR+zRZNcWEfbFUoKHYhRQvPdML8pgpSK4Kk+Z8pnMWkVRJeKYwqWNSy9DnhATtjTNub2cS2nr25RSWntV6+vvJEt3zf7lOjRXOVxjWjrQTSfbpH0HCbX3tP4Z78e83rtsHRtYgesG9iWnhr8xVjYZI+Z4d7agH18qMquuNCl+ZNBFBNkK/u7KCMVSgrgYIs9MAMOp7vDeBKmpZmF11gqCW93zM5JAntP6AzHZofhCdmasdZA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=7vmW0kmaAL/XoqHn98haOviMqG5ZYAt5P+Wa9IvqV1w=;
+ b=NaZZlOiHqYojyrkBFxTP+6qtJkJVxO5pAL3puKQkfcWlot2RssNmCUACOkLLtx7Bs6BcI9ZTzrjDNwmCeE3ONHZ8eX+e5QB2oriB/mcZwB7PXunjeAbdKrwqEKxNy+D8XgNkG3FL+73rQeckTjuu5AJrDUhRYfTrpgTWcQYgrd8hk516m1P1GmhjoGOp9dItO1Ha+ETTK0PQwN/pek5VDKUT9s4UPKXarPYXiBQ+2EJsoH2sXTcq3roHqTReeBk290PcWeKAfn2BDeRWwmg+lhunYJyX1XmzmbgseQq+L/HG4qyGadeuTsMDsd+NpQFvDotbnlRYs3BZAg/tFfawOA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by PA1PR04MB10501.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 21:09:52 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 21:09:52 +0000
+Date: Tue, 15 Dec 2026 16:09:45 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Wang YuWei <1973615295@qq.com>
+Cc: Eugeniy Paltsev <Eugeniy.Paltsev@synopsys.com>,
+	Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>,
+	dmaengine@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] dmaengine: dw-axi-dmac: Fix use-after-free on cyclic
+ terminate
+Message-ID: <ayGsmX56nNvsWpx3@lizhi-Precision-Tower-5810>
+References: <tencent_C00D995A9F70206DFD1330DCB1222EEBCB07@qq.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <tencent_C00D995A9F70206DFD1330DCB1222EEBCB07@qq.com>
+X-ClientProxiedBy: PH8PR21CA0016.namprd21.prod.outlook.com
+ (2603:10b6:510:2ce::24) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,93 +96,150 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215-amdgpu-gart-unmap-v3-1-91da7fd2c7a0@gmail.com>
-In-Reply-To: <20261215-amdgpu-gart-unmap-v3-1-91da7fd2c7a0@gmail.com>
-From: Alex Deucher <alexdeucher@gmail.com>
-Date: Tue, 15 Dec 2026 16:08:59 -0500
-X-Gm-Features: Aa3M54qbVGvNcI47whDoliesXThpLYEHw88Sd-MaGbPq6xbrwj2m80D2utJMCgw
-Message-ID: <CADnq5_OezoxugkhANnxtr+Hnx0ytcvZOhA9qyLwp4CmUNgB0Vg@mail.gmail.com>
-Subject: Re: [PATCH v3] drm/amdgpu: unmap GART dma pages before free
-To: shyckless@gmail.com
-Cc: alexander.deucher@amd.com, christian.koenig@amd.com, airlied@gmail.com, 
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
-	michail.tatas@gmail.com, simona@ffwll.ch, amd-gfx@lists.freedesktop.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PA1PR04MB10501:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: beff51e6-0e1b-493f-a373-7e4d9ed9bf7f
+request-id: 1e2835a6-82c4-4bc3-e82c-08df5aefc309
+X-MS-Office365-Filtering-Correlation-Id: 1e2835a6-82c4-4bc3-e82c-08df5aefc309
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|19092799006|366016|1800799024|23010399003|376014|11063799006|6133799003|261009223027099003|22082099003|18002099003|56012099006|260925021311599003|260925022911599003|260925021911599003|261026121527099003|261022075727099003|261102123227099003|261022105027099003|261028144727099003|261021123027099003|261026140227099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	eeXsysIrrICr7NnEIoy3snqYu2RwUQNJ47KelwrA5aG9wXpbKvlXDpZixzB68+XrYQdGM5UsYus0Vzc+v6JbJ66k4OlTj1AOWia/gn0Yz5A+DzjW+6CpGnWub6co73MiVh58KmaSpKlrnWfynV/8+KehkszdsatIdLhY4foLvqVzpoPyvfxIry4CuSDzjKC+n78IjqiIRn/sTUkQZ5VtDie5R/VjsyYBWfO3GAdaftAngpfUMBjYUKYhTpDBliZjG7YBCi1JR2R4aEAs2o3ydVn8Zf3FGfSqMbQSfHZaiX/JxQAHLMl1QlTrdspiOJ2ysXvWGVdPy4g8fCqhNdcDsSE2nIslo18P3Q1fWQ47MKM+2PzPN8qcoZHb/l92fSjm6VinWnyHJuY6At1wz5E+tInGT2ST6RNTJ6ZCvVKDcM0Ovesk9Kyi+J3TDjbA8gqX2smYuCl/gs5gIdCVM+kYBrqPpXOUpgbrLVBvddAYgUV53hlM/q6jAmFDbn1lPJQdo8AkJPg6V1rW+XdMB/AZhMT+aJ5dd3kEAYmQCMyy+WYg3nMbPDakomeZwa2ITa2rhdFEowijDc9QGX3gBr5Xq7vWin/5tJd6XqSNSF4VwzeZLIXrDb+Pk7UOyLq+muJP
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(366016)(1800799024)(23010399003)(376014)(11063799006)(6133799003)(261009223027099003)(22082099003)(18002099003)(56012099006)(260925021311599003)(260925022911599003)(260925021911599003)(261026121527099003)(261022075727099003)(261102123227099003)(261022105027099003)(261028144727099003)(261021123027099003)(261026140227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?fwt7E4xOFEzYYopSlHrAnr8FppvfL2Es54kKJ0/EgSss+B6V6awFBdGHWp9z?=
+ =?us-ascii?Q?8n1e2NfITJyHIoqCmCbjzNpkkzMfeeUwiZDWkgTvZaGYNsZWFmbY9SdsFPkW?=
+ =?us-ascii?Q?SU3TnofitQ4v+o4lcLRFJCXETYhKmjhwh60bubmDoxJqixaz9tog7KbwhRQY?=
+ =?us-ascii?Q?sx2U/LWtpZuRcDQ0d7/1VTHlm77Gq1i4HBm2VCqU1INB4/B2WqfIFolysvnO?=
+ =?us-ascii?Q?RnxGeHX8/469zJ4Z6YUNexfK0rsjKgdDBclbh99YESJ87a+pvwZz2g8PkEBJ?=
+ =?us-ascii?Q?60aKvIv+l8Wd+/zTVXo+EcX90tK7h/YRuOUwgvcFaJ9OcW97Jj6GY9cwnq0m?=
+ =?us-ascii?Q?fg8wkDgFAvOhQ6U1ryj6fUXkSK+hC66JxET9QUw29ekLcyrTPsQ5ZFecDiZF?=
+ =?us-ascii?Q?5SplvLQP79x+uK4KVnTTjPCCEPNUeEoYFNAKXWp2rNTssSv4ayzpszqstZgr?=
+ =?us-ascii?Q?NcmAiQbjQe8x6g94zY06tvVWjEtTHHBefw0PbHEfGqJHB8Y8OQPLTT40z8y7?=
+ =?us-ascii?Q?1idTbyG0BZR8oDCnAMPJAAWxkCI+X1cGQDEk5JCyXpFf/Kix1OdU5OVzCQ2C?=
+ =?us-ascii?Q?F5cPTYdqqDEpubfoLZGhY/W/XbT5hyysCAanCZO0l7scGpABsJ0aPR2/oNf/?=
+ =?us-ascii?Q?X+Et480/EKa24tKol1X0L1mdYe9nQP23L6r2Nx6RnyTP7ZFOPcCNkaMhNVES?=
+ =?us-ascii?Q?cIjsHkvL/AoDic0ZnNw/N6t4k0IE6YiDYrTtrj3raOdw+bhOfc5wxwjTj1Yx?=
+ =?us-ascii?Q?cTwsKAiez9ieflL7FTIli0qMJ0qQmoorvi5nGWLC2kLuiXRpMLWZCVwWZbOG?=
+ =?us-ascii?Q?1VLJqRwmJM3ZHtDQe3vER8ssSIgo9gXWc6R1Czdd7z1CqzR+k6Sn5nWMBR6K?=
+ =?us-ascii?Q?b3xjajeWaykp9T93Uz+J+xllkT93iAP76OEtpEapcc2FbzyNdLppGW2Jxb1Q?=
+ =?us-ascii?Q?cTMg4wxkwyHp3Sh1qvSHPgUGT3znZrwnH4kBgadb3lU1EfhtbGwQwCtHXVq9?=
+ =?us-ascii?Q?QeLqTYtnKbOtWHqop6Izm+SHxKNg32ZCZhm9NKrt0iZ7R7wEWw6ztUyiprGu?=
+ =?us-ascii?Q?reZfShcUXLmpwAEt28b5ONfPxVTKLnAV4TmOCWgUzZC9LswCqe43t9Cu/IYC?=
+ =?us-ascii?Q?GJTq//273LUWuAzklvuyMxBTbm+1Ql6rp3tspQDUroMhqJ2i8C2LFtvMYgWa?=
+ =?us-ascii?Q?hJR0LqRnjajrACX+l0r+drKMi/S0mdNw0G7bB1N+eNV01bBXoRHTGKaD8hUc?=
+ =?us-ascii?Q?v6qpjUhrv/8xiUNbYchLYGG94BBT/EwUBcuuu7lWMqps4T+lv1oC3K8LfIl8?=
+ =?us-ascii?Q?fnAkgeyJU63nQwohV1kipuQg+JEzVbEhqrkatjXHRfmy6uRVX9ShPCcuhVGj?=
+ =?us-ascii?Q?UMXtUavlNwd+MsliM2QLuqPrtKKoyXsYxVPvQtIP05QiEWfmxHAfgYSoQIHn?=
+ =?us-ascii?Q?lhl5rwDYQ6p6M9VdQWon5pNJ1skWSyFKfuGtiP3ZEjEXZBQGb/KQJdNMAJyX?=
+ =?us-ascii?Q?usVAM5tewlno69Q71JA9vZimjW+cuX47EB33C5tbQhsdpx6u05pnSY50F4C2?=
+ =?us-ascii?Q?mB5rtSs5Ka82EMS9njdmcRJm+zqsa4rare/+zPYMgFXIylfPRXjcpCG3xP7W?=
+ =?us-ascii?Q?co6epPgnTcUatXaHD24dU730f1aL+2GZgkkrvC+B9Ldfv17fyChSJRXBuJRE?=
+ =?us-ascii?Q?64eCWwgWicSzn74s0B1XhuKPfew2SuQFvYu/mOjWqGLDQzKRydWdt/wgx+wH?=
+ =?us-ascii?Q?4bhXGG+PO5XMSiKGfnThlUFQsMb/pH2HNB+UUCNWzYjIwuuxbv6a?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 1e2835a6-82c4-4bc3-e82c-08df5aefc309
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 21:09:52.6611
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: PIzKA6roVb4P6ainId41FgdCAYbMkQ3BD2pCHlWLOAisvjF5jBFZWTjGMGhVdrcrT+0byryI/4YN9m6tlsdJLGEdEnHLz/Hz+6OmjUuZ/vEAnUkmOzKdEtQ3/QWi8rCX
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: PA1PR04MB10501
 
-Reviewed and applied.  Thanks!
+On Tue, Nov 10, 2026 at 09:16:49PM +0800, Wang YuWei wrote:
+> dma_chan_terminate_all() frees all descriptors but leaves vc->cyclic
+> pointing at the active cyclic descriptor. If a period interrupt has
+> already run vchan_cyclic_callback() and the vchan tasklet has not run
+> yet, the tasklet later reads the callback from the freed descriptor:
+>
+>   CPU0                                  CPU1
+>   axi_chan_block_xfer_complete()
+>     vchan_cyclic_callback(vd)
+>       vc->cyclic = vd
+>       tasklet_schedule()
+>                                         dmaengine_terminate_sync()
+>                                           dma_chan_terminate_all()
+>                                             vchan_get_all_descriptors()
+>                                             vchan_dma_desc_free_list()
+>                                               -> vd freed
+>                                           dw_axi_dma_synchronize()
+>                                             tasklet_kill()
+>   vchan_complete()
+>     vd = vc->cyclic          <- freed
+>     cb = vd->tx.callback     <- garbage
+>
+> tasklet_kill() waits for the scheduled tasklet rather than cancelling
+> it, so dmaengine_terminate_sync() does not close the window. Any cyclic
+> user can hit this, e.g. ALSA via pcm_dmaengine. It was found with an
+> out-of-tree 8250 driver that runs UART RX as a cyclic transfer, where
+> closing the port crashed in the tasklet:
+>
+>   Unable to handle kernel execute from non-executable memory
+>   lr : vchan_complete+0xbc/0x23c
+>
+> The window is normally only as long as it takes the tasklet to run, but
+> it grows when the tasklet is delayed under heavy interrupt load, which
+> is how it was hit here.
+>
+> The active descriptor stays on desc_issued in this driver. Take it off
+> and pass it to vchan_terminate_vdesc(), which clears vc->cyclic under
+> vc.lock, as other virt-dma drivers do in terminate_all().
+>
+> Fixes: 1deb96c0fa58 ("dmaegine: dw-axi-dmac: Support device_prep_dma_cyclic()")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Wang YuWei <1973615295@qq.com>
+> ---
 
-On Tue, Dec 15, 2026 at 10:23=E2=80=AFAM Suyuan Wang via B4 Relay
-<devnull+shyckless.gmail.com@kernel.org> wrote:
+It is not urgent, wait for
+https://lore.kernel.org/dmaengine/20261119-submit-sun4i-dma-callback-lifetime-v1-v3-1-3935aef58db9@gmail.com/
+
+use new vchan API to fix this problem
+
+Frank
+
+> Tested on the v6.1 based vendor kernel on the hardware where the crash
+> was seen; build-tested only on mainline (arm64, W=1).
 >
-> From: Michail Tatas <michail.tatas@gmail.com>
+>  drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c | 12 ++++++++++++
+>  1 file changed, 12 insertions(+)
 >
-> amdgpu_gart_table_ram_alloc() maps the GART dma pages
-> and neither the error path nor amdgpu_gart_table_ram_free()
-> unmaps those pages before freeing them, which could leave
-> the device writing to freed memory.
+> diff --git a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
+> index 7520c78f5..4d41c7538 100644
+> --- a/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
+> +++ b/drivers/dma/dw-axi-dmac/dw-axi-dmac-platform.c
+> @@ -1182,6 +1182,7 @@ static int dma_chan_terminate_all(struct dma_chan *dchan)
+>  {
+>  	struct axi_dma_chan *chan = dchan_to_axi_dma_chan(dchan);
+>  	u32 chan_active = BIT(chan->id) << DMAC_CHAN_EN_SHIFT;
+> +	struct virt_dma_desc *vd;
+>  	unsigned long flags;
+>  	u32 val;
+>  	int ret;
+> @@ -1202,6 +1203,17 @@ static int dma_chan_terminate_all(struct dma_chan *dchan)
 >
-> Fix by unmapping the GART dma pages before freeing them.
+>  	spin_lock_irqsave(&chan->vc.lock, flags);
 >
-> Fixes: c9a502e981a9 ("drm/amdgpu: Allocate GART table in RAM for AMD APU"=
-)
-> Signed-off-by: Michail Tatas <michail.tatas@gmail.com>
-> [Suyuan Wang: rebased, added the Fixes tag]
-> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
-> ---
-> v2 was sent on 24 September and has had no reply. I am resending it
-> rebased on the GART fix below, with a Fixes tag. Michail is still the
-> author.
+> +	/*
+> +	 * The active descriptor stays on desc_issued. Hand it to
+> +	 * vchan_terminate_vdesc() so that a cyclic callback still pending in
+> +	 * the vchan tasklet is dropped before the descriptor is freed below.
+> +	 */
+> +	vd = vchan_next_desc(&chan->vc);
+> +	if (vd) {
+> +		list_del(&vd->node);
+> +		vchan_terminate_vdesc(vd);
+> +	}
+> +
+>  	vchan_get_all_descriptors(&chan->vc, &head);
 >
-> This applies on top of "drm/amdgpu: Unreserve the GART BO before
-> freeing it on bind failure", which Alex has applied. That patch changes
-> the code just before the error labels here.
->
-> Changes in v3:
-> - Rebase on next-20261211 plus the patch above.
-> - Add a Fixes tag.
->
-> Changes in v2:
-> - Fixed a null dereference possibility based on review
->   from sashiko
->
-> v2: https://lore.kernel.org/all/arVDZbkfZbzfvKO4@michalis-linux/
-> v1: https://lore.kernel.org/all/arKhDFCSoPDNYaxX@michalis-linux/
->
-> Compile tested on x86_64 (W=3D1). This code is only used when the GART
-> table is in system memory (gmc_v9_0 with real_vram_size =3D=3D 0), and I
-> don't have such a system.
-> ---
->  drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c | 4 ++++
->  1 file changed, 4 insertions(+)
->
-> diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c b/drivers/gpu/drm/a=
-md/amdgpu/amdgpu_gart.c
-> index c4c21dbbbdbf..116c646b86a8 100644
-> --- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
-> +++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gart.c
-> @@ -209,6 +209,8 @@ int amdgpu_gart_table_ram_alloc(struct amdgpu_device =
-*adev)
->  error_resv:
->         amdgpu_bo_unreserve(bo);
->  error:
-> +       dma_unmap_page(&adev->pdev->dev, dma_addr, adev->gart.table_size,
-> +                      DMA_BIDIRECTIONAL);
->         amdgpu_bo_unref(&bo);
->         if (sg) {
->                 sg_free_table(sg);
-> @@ -240,6 +242,8 @@ void amdgpu_gart_table_ram_free(struct amdgpu_device =
-*adev)
->                 amdgpu_bo_unreserve(adev->gart.bo);
->         }
->         amdgpu_bo_unref(&adev->gart.bo);
-> +       dma_unmap_page(&adev->pdev->dev, sg_dma_address(sg->sgl), adev->g=
-art.table_size,
-> +                      DMA_BIDIRECTIONAL);
->         sg_free_table(sg);
->         kfree(sg);
->         p =3D virt_to_page(adev->gart.ptr);
->
->
->
+>  	chan->cyclic = false;
+> --
+> 2.34.1
 >
