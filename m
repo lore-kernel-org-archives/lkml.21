@@ -1,59 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797367830;
-	b=DvJbLW8u2cU3sIKKFYE+7/XfU/jq7WzZLx/fORWs99Jd0eYqkwVMl4w/fDXUKLR98tQ0
-	 +PuA51ZUB85qj3BIgSSnb9JhPGfPyUnj8YI78PWEVuH9G4rWa2Np3WEN15/ji3zc6Zw5i
-	 8QTvk7jGnYrX+lBFfsIy2XGCg3ybwHcG4zIXloTTUlBfntQjKKUg9X6Uo+Y24XyUFVVnd
-	 7K7ZEMHb9qzf/Einst+1c7WmlehfQA//C62laF97GGXyPcqtRnOuFvLjqUIb8oMu7pmde
-	 55YRgBWrWOj5TVO0Z2SX0AM6msJ41uNxZXsAyBfjZrNEs5MYqd0QlebRr7N8AfZO+Nw==
+	t=1797367896;
+	b=KmFmOO7KmnaKkFP2iC2bIY2isvDhOOK2qwZvM0yzVyI3qFSJEOKMp7h6qahnd5BEEZsY
+	 2qX4Rku7nBLBdR65IMoGUPOAFfu/e7VGeF3+2HdrB4MVwUJlsJJprZ0aZmLWk9w6E5MYc
+	 NktZECxm6j1lCnwGLjkytMwpiY7FMg3Qmr+fDpbDqbA/d/i0kMtMRbmom0yP4FMN6CRXl
+	 FUfw9QlssEWSTaN1Dl/05BCsqLRaLONmXxeGcEpMxpPahjliOkVayn3Pn0P5XGGXIJHcQ
+	 ntNh+2jDMb9xRETgrxW1Oko5ohfMYC4Ta3P5cjs9gwL1pD/4QGusfSWBpUTut5qIZ0Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797367830;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=RqAKfmodZJdaWqXxQBJK8SRZueFBsmLbmjAklRDMkik=;
-	b=q8+kyyj2DN+ncf+Qtf0XxIyMwgpO3qgVl+FJMAZFpM3oBLnksBo4SmP1j8qKBH5U6Xge
-	 i53uq3sH9CSrNe4agK7O9N5Fk4Zw3ust/4DgKe+MCYkWSXOkecDJUBCdfaIrQOt6qSgPa
-	 ZzRbRmBULereoVmQQyCBKD+2oTTGha+1nstdY3EVZQ0phZBIxAg6HZM1nL88dfRozhpGz
-	 LQ4/SJLRN650PIInW24vUVn+2QPoM7las4ATQ2Jsz3DiwkTuO7KXjwAu8P4qIfmMekxs/
-	 WrAAVn2BU+lXd5Y8N/x83knxay44Q0RRQYuPx4AN4wBmtocnchFEGm58YFswvbD21AQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797367896;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=xLTIgi6xAl7/a8CPPl6ocso8UItui6sFTu/DhHXXSgM=;
+	b=ZhtBo1NtW7HLRcp+TBu4M6x38EFZocWQSp/RNW+o6vVKnS7Fs4rFVZltwjVpd3z+SY4+
+	 UF4vEQAL1GDUB1qcQ1VFoEH3M822iWawCS9YDGwx5WkZS/8UUUFXPsFehXLmTyKDxiFdU
+	 9fYCGv3JmX3g6Jk+IWOTUv7S8O56Ho51VZU6SFbkkSqDZQoMvkqPxWAd/Y3GnpA9d6BHN
+	 cYt5dvrn/I0NgfKy3dtk9AyEnT+AUH1tIk4BvnuFoBBMCcHBJ5olbuJOsqp4ua0I3aSJ1
+	 YcbM03/L/olSJB52osXHIelXj+wLqqQSwqt8oWhxLdsh/L8UsXlfPG4tjz96jO7i/nA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+aHc2uT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSfDYqAV;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB1F4606A31F;
-	Tue, 15 Dec 2026 20:50:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BB1A606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:51:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=a+aHc2uT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7146B1F01564;
-	Tue, 15 Dec 2026 20:50:29 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CSfDYqAV
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 48FF71F01565
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:51:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797367829;
-	bh=RqAKfmodZJdaWqXxQBJK8SRZueFBsmLbmjAklRDMkik=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=a+aHc2uTCIPEsdqP2XtHa5tEypft5+iEoFDcO1scgDKPBMn6f4FIsBDPO/dz9Upzi
-	 YbJ828cOywDlqt4p5UMsRWNCFS9O1sE6nKMJiZxxAJ9PGaJ2FArAoR0EtQBHwRIjaL
-	 9WudY1NrsA7qF8O3ZHwe1lEYvwkgpWRUdM3rfl6taWDdxtqE9QDkOVlHiAJaElJ6YS
-	 KtuSsDLlI10l8DdlB/mitL1iUiOkOjFKFV+fFN8c5C8VVD+3QQK/5RkDHHj1j2pHRV
-	 pA0pqjhX6ZZOa8oo/tNLlGnAPnBhy90KQQ85sC6AdwXjK3bJdcGmYxpVnFT3vdOI+K
-	 6+BKKFwuNDBSg==
-Date: Tue, 15 Dec 2026 14:50:28 -0600
-From: Rob Herring <robh@kernel.org>
-To: Luka Panio <lukapanio@gmail.com>
-Cc: lee@kernel.org, danielt@kernel.org, jingoohan1@gmail.com,
-	pavel@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	deller@gmx.de, griffin@kroah.com, junjie.cao@linux.dev,
-	mitltlatltl@gmail.com, andreas@kemnade.info,
-	dri-devel@lists.freedesktop.org, linux-leds@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-fbdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/6] dt-bindings: leds: backlight: Add Awinic AW99703
- backlight
-Message-ID: <20261215205028.GA2963397-robh@kernel.org>
-References: <20261205005118.884885-1-lukapanio@gmail.com>
- <20261205005118.884885-3-lukapanio@gmail.com>
+	s=k20260515; t=1797367896;
+	bh=xLTIgi6xAl7/a8CPPl6ocso8UItui6sFTu/DhHXXSgM=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=CSfDYqAVkY0UzUu8DQ/ZMN9UvG2A4Ev2IOo+QV4ZFbcVlAE/eDSsSDcUZHTFQvzgH
+	 f51PCc/5CSyeHnDin78bAsQsmI5TOHnaoY+UMIi3ma+A7nfGkhE9NX1OmaOSiqW53O
+	 XiJST4BwcgbshiVJqFS86ijgxeoqZw31dGWfAwwLylJ9uVo1ipAyx7xAhogkRECr+t
+	 aMedhVJ0IVNORW9vpiHkAVXjsAKn+kNmfnWoQp/VElEd086kDq/nTvFYgUOl5Hb7bT
+	 8jVNkjgG6/Or256ljEYmRwA4pcWKGVWf2mTsVsAYCSH6wSwEyve5UGSW5QxiQNiBvl
+	 +Mgc75zEWLRVg==
+Received: by mail-vs1-f41.google.com with SMTP id ada2fe7eead31-7777fa8f1ccso406249137.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:51:36 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErHztQex2MRPBBOXd1C2mH/1bRgqaGB4lp9U2Tol0sAcLWYwqZmU9RGv4wVb3pNNwENvVPGdmQIHw37OkI8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGiJktVR0ptlqthmy15gwn4Afk/bg47sa0yXgUm/phrpnyJYG8r
+	sJ6z3vzJwnnUEoBRd42gfI2SS022oiq7sbL53vYT1oK3EAnXjx0pz2r7fZ+DsxKAGvf8iM0paHz
+	lCKD9v4bwz/so1TAXP6AAKDOVc3UHJ+I=
+X-Received: by 2002:a05:6102:2b98:b0:7db:1fa8:e374 with SMTP id
+ ada2fe7eead31-7dbcfbad19emr551422137.0.1797367895645; Tue, 15 Dec 2026
+ 12:51:35 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,167 +59,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261205005118.884885-3-lukapanio@gmail.com>
+References: <20261211072047.1868714-1-chenhongfeng0212@gmail.com> <CAO9r8zPKUAJWBE5QuaEx6RgxfPVLjSxOgF=uWigNBXFETp6M3g@mail.gmail.com>
+In-Reply-To: <CAO9r8zPKUAJWBE5QuaEx6RgxfPVLjSxOgF=uWigNBXFETp6M3g@mail.gmail.com>
+From: Barry Song <baohua@kernel.org>
+Date: Wed, 16 Dec 2026 04:51:24 +0800
+X-Gmail-Original-Message-ID: <CAGsJ_4zf0euoerPeJf4Y=hiUEN+25EZUaqOoBRpZq5ADRF2Weg@mail.gmail.com>
+X-Gm-Features: Aa3M54rLjMhxvthqJcJiCpAtA29qwfTu24Kd3SATFl_HGwiDmJUpmBpgL4tQzNc
+Message-ID: <CAGsJ_4zf0euoerPeJf4Y=hiUEN+25EZUaqOoBRpZq5ADRF2Weg@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/4] mm/zsmalloc, zram: free swapped-out slots in batches
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: Hongfeng Chen <chenhongfeng0212@gmail.com>, Andrew Morton <akpm@linux-foundation.org>, 
+	Chengming Zhou <chengming.zhou@linux.dev>, Jens Axboe <axboe@kernel.dk>, 
+	Johannes Weiner <hannes@cmpxchg.org>, Minchan Kim <minchan@kernel.org>, Nhat Pham <nphamcs@gmail.com>, 
+	Sergey Senozhatsky <senozhatsky@chromium.org>, Wenchao Hao <haowenchao@xiaomi.com>, 
+	Wenchao Hao <haowenchao22@gmail.com>, Hongfeng Chen <hongfengchen@xiaomi.com>, 
+	Chris Li <chrisl@kernel.org>, Kairui Song <kasong@tencent.com>, 
+	Kemeng Shi <shikemeng@huaweicloud.com>, Baoquan He <baoquan.he@linux.dev>, 
+	Youngjun Park <youngjun.park@lge.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	linux-block@vger.kernel.org, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Sat, Dec 05, 2026 at 01:51:14AM +0100, Luka Panio wrote:
-> The Awinic AW99703 is a 3-channel WLED driver with an integrated boost
-> converter and 11-bit brightness control over I2C, optionally combined
-> with a PWM input.
-> 
-> Signed-off-by: Luka Panio <lukapanio@gmail.com>
-> ---
->  .../leds/backlight/awinic,aw99703.yaml        | 118 ++++++++++++++++++
->  MAINTAINERS                                   |   2 +
->  2 files changed, 120 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
-> 
-> diff --git a/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
-> new file mode 100644
-> index 000000000000..a08da356542c
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
-> @@ -0,0 +1,118 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/leds/backlight/awinic,aw99703.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: Awinic AW99703 3-channel WLED Backlight Driver
-> +
-> +maintainers:
-> +  - Luka Panio <lukapanio@gmail.com>
-> +
-> +description:
-> +  The AW99703 is a 3-channel WLED driver with an integrated boost converter
-> +  and 11-bit brightness control over I2C, optionally combined with a PWM
-> +  input.
-> +
-> +allOf:
-> +  - $ref: common.yaml#
-> +
-> +properties:
-> +  compatible:
-> +    const: awinic,aw99703
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  enable-gpios:
-> +    description: GPIO connected to the HWEN pin.
-> +    maxItems: 1
-> +
-> +  vin-supply:
-> +    description: Regulator supplying the VIN pin.
-> +
-> +  label:
-> +    description:
-> +      Name of the backlight device, e.g. to tell several AW99703 on one board
-> +      apart.
+On Fri, Dec 11, 2026 at 11:55=E2=80=AFPM Yosry Ahmed <yosry@kernel.org> wro=
+te:
+>
+> On Thu, Dec 10, 2026 at 11:21=E2=80=AFPM Hongfeng Chen
+> <chenhongfeng0212@gmail.com> wrote:
+> >
+> > From: Hongfeng Chen <hongfengchen@xiaomi.com>
+> >
+> > Freeing swap entries is expensive when unmapping a VMA that holds many =
+of
+> > them. swap_range_free() already has the freed slots as one contiguous
+> > range, but it notifies zram one slot at a time, and zram calls zs_free(=
+)
+> > for each slot. Every zs_free() takes the class lock, frees an emptied
+> > zspage on its own, and updates pool->pages_allocated, and zram updates
+> > its statistics per slot as well.
+> >
+> > This series frees a range of slots together, so the unmapping path does
+> > less work.
+> >
+> > Patch1 adds zs_free_batch(), which frees up to ZS_FREE_BATCH_MAX (64)
+> > handles in one call, frees the emptied zspages after the last class
+> > lock is dropped, and updates pool->pages_allocated once.
+>
+> Hi Hongfeng, I have an RFC series that optimizes zswap invalidations
+> that I am getting ready to send out. It does a few optimizations (also
+> batching) on the zswap side, followed by something very similar to
+> zs_free_batch() on the zsmalloc side. I also try to batch class lock
+> holding on top. I was hoping to send it out earlier this week, but
+> life happens, I will try to send it out today or early next week.
+>
+> I think our series can be combined. Your patches 2-4 (and any
+> remaining part of 1) on top of my series would basically give you the
+> zsmalloc batching as well class lock batching.
+>
+> If you're interested, I can send the RFC and we can go from there,
+> either land them on top of one another or combine into one large
+> series. WDYT?
 
-Based on the name you used below, shouldn't there be a link from the 
-panel to this node and that will tell you which device is which.
 
-> +
-> +  led-sources:
-> +    description: |
-> +      LED strings connected to the device:
-> +        0 - LED1
-> +        1 - LED2
-> +        2 - LED3
-> +    minItems: 1
-> +    maxItems: 3
+Having reviewed both patchsets, I think the following three patches
+should go in first:
 
-       uniqueItems: true
+  [RFC PATCH 01/10] mm: zswap: support basic batched entry freeing
+  [RFC PATCH 02/10] mm: zswap: batch entry freeing on invalidation
+  [RFC PATCH 03/10] mm: zswap: batch LRU deletion when freeing entries
 
-> +    items:
-> +      maximum: 2
-> +    default: [0, 1, 2]
-> +
-> +  led-max-microamp:
-> +    description:
-> +      Full-scale current of each enabled LED string. All strings share the
-> +      same setting.
-> +    minimum: 4800
-> +    maximum: 29600
-> +    multipleOf: 800
-> +    default: 20000
-> +
-> +  awinic,ovp-microvolt:
-> +    description: Boost over-voltage protection threshold.
-> +    enum: [17500000, 24000000, 31000000, 38000000, 41500000]
-> +    default: 38000000
-> +
-> +  awinic,ocp-microamp:
-> +    description: Boost over-current protection threshold.
-> +    enum: [900000, 1800000, 2700000, 3400000]
-> +    default: 2700000
-> +
-> +  awinic,sw-freq-hz:
-> +    description: Boost switching frequency.
-> +    enum: [500000, 1000000]
-> +    default: 1000000
-> +
-> +  awinic,inductor-nanohenry:
-> +    description: Value of the boost inductor fitted on the board.
-> +    $ref: /schemas/types.yaml#/definitions/uint32
-> +    enum: [4700, 10000]
-> +    default: 4700
-> +
-> +  awinic,pwm-input:
-> +    description:
-> +      The PWM input pin is connected and its duty cycle is combined with the
-> +      brightness set over I2C.
-> +    type: boolean
-> +
-> +  default-brightness:
-> +    maximum: 2047
-> +
-> +  max-brightness:
-> +    maximum: 2047
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/gpio/gpio.h>
-> +
-> +    i2c {
-> +        #address-cells = <1>;
-> +        #size-cells = <0>;
-> +
-> +        backlight@36 {
-> +            compatible = "awinic,aw99703";
-> +            reg = <0x36>;
-> +            enable-gpios = <&gpio 7 GPIO_ACTIVE_HIGH>;
-> +            vin-supply = <&vreg_bl>;
-> +            label = "lcd-backlight";
-> +            led-sources = <0 1>;
-> +            led-max-microamp = <20000>;
-> +            awinic,ocp-microamp = <3400000>;
-> +            awinic,inductor-nanohenry = <10000>;
-> +        };
-> +    };
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index bb36b126e531..e46fc60bc623 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -4605,7 +4605,9 @@ F:	sound/hda/codecs/side-codecs/aw88399*
->  
->  AWINIC AW99706 WLED BACKLIGHT DRIVER
->  M:	Junjie Cao <junjie.cao@linux.dev>
-> +R:	Luka Panio <lukapanio@gmail.com>
->  S:	Maintained
-> +F:	Documentation/devicetree/bindings/leds/backlight/awinic,aw99703.yaml
->  F:	Documentation/devicetree/bindings/leds/backlight/awinic,aw99706.yaml
->  F:	drivers/video/backlight/aw99706.c
->  
-> -- 
-> 2.55.0
-> 
+Then, the remaining patches in Yosry's series:
+
+  [RFC PATCH 04/10] mm: zsmalloc: avoid nesting class->lock under pool->loc=
+k
+  [RFC PATCH 05/10] mm: zsmalloc: unify size class lookup helpers
+  [RFC PATCH 06/10] mm: zsmalloc: factor out locked object resolution helpe=
+r
+  [RFC PATCH 07/10] mm: zsmalloc: factor out locked object freeing helper
+  [RFC PATCH 08/10] mm: zsmalloc: support batched object freeing
+  [RFC PATCH 09/10] mm: zsmalloc: batch size class locking when freeing
+  [RFC PATCH 10/10] mm: zswap: batch zsmalloc frees when freeing entries
+
+and Hongfeng's series:
+
+  [RFC PATCH 1/4] mm/zsmalloc: add zs_free_batch()
+  [RFC PATCH 2/4] mm/swap, zram: pass the freed slot range to
+swap_slot_free_notify()
+  [RFC PATCH 3/4] zram: batch statistics updates when freeing slots
+  [RFC PATCH 4/4] mm/swap, arm64/mte: add arch_swap_invalidate_range()
+
+could be combined into a single series.
+
+I noticed quite a bit of overlap between Yosry's patch 8/10
+("mm: zsmalloc: support batched object freeing") and Hongfeng's
+patch 1/4 ("mm/zsmalloc: add zs_free_batch()").
+
+I think Hongfeng could use Yosry's implementation, perhaps with
+a Co-developed-by tag for Hongfeng if appropriate.
+
+Hongfeng's patch also includes a prefetch optimization. If it
+does provide a measurable benefit, it should be a separate patch
+with its own performance data.
+
+As for Yosry's patch 9/10 ("mm: zsmalloc: batch size class locking
+when freeing"), I think we still need more data from real-world
+workloads. We could collect some data on Android to help decide
+whether to keep this optimization in the series or drop it.
+
+Does this approach make sense to both of you, Yosry and Hongfeng?
+
+Thanks,
+Barry
