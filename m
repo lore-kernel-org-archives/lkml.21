@@ -1,121 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=157.90.84.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344187;
-	b=QW+xWzDBE5lAnExbcb7qXmp8oHMwt1GoJC3fMpxOOHu9UPxHEdODHFwwlKrGRX8Y5d+j
-	 flNnZWugADgaH53tpeu33GGXKMow/vrUZOHEX+7ni2OWHCXNvZP+dcDPT/dfOyNF425vS
-	 B1hTKzxmZwkQz+420LtKk7rmoy6m5F71I7ZUTFayw/BIbz/ERrcJ5rSOzNuXEY6V7KXV2
-	 ugRO3QiiZ5VvnsmrV/APo9XTMS1gwDfit9BjPI+k3K4VJvp6boWHlOpL3Vzxuo0uwSy6E
-	 quVqB4/584Hfld5IMOmd5Bi4wMoABBMSCyY5+G2m5CT4glmhEziCgAFaxokWuBXDlhA==
+	t=1797344201;
+	b=0YNEOigiFwq9ZxfBZoO1Gf6UzYuDoq5aY24dM6BFef8zsGTv9sXB9+R9ND3FIFaAxHvA
+	 hQVTXNH994AQpNG4jOfvlWiCEVAa0kRwiaS+5HPesAmdmUwaQVvFPJEDGHI0R6XX4Uc6T
+	 69ESIGexydUSfmyTwtZtjwy8GAMiEfDJ5oIemWoCL8sQHYR4Jl+NzgkSbdjttQFQQUTSe
+	 8YrO4jOi7e6nFfg2uu9TiML+9jkBx1A8fv400xKIdsWJwJbXdMqz8tI7njft9hAHwMwDL
+	 pXCtMGdkSsb84jzpUxtThagkr5nz5t87bPlU+Il/eSCegEgZtw1rGaT1aLCV/1Z2KDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344187;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=9AdxCh5+1EUCYUbCT7yb7zyjI1ssdoggcvW8+pS2aZk=;
-	b=djyx1YHWkPL4mKxxsImzrUDKZTQdFieF4HjTEa44GmDQFJUUGhboF44RoVi75nquMHNw
-	 cvL42rPeRAbXbyuZv8wcbeHfVZF+y8z5M91mgM0V5Ya4F1OdYMgGkIw9PW5Ft1/cHh9Ji
-	 54z+rBkFbRKNmYAz9NOgjPbdyHVrCG9dmd0cLWyccUINQ7Q1DRIDWS+1fnqKYIXLUfr8z
-	 m3QJ1nYudgEeLQ4Z3IDDUnsd9TOR0YwTBrCDPSLHci3qJYtBChLbGiiQ0q0cae4IOUpq0
-	 EcH1YBU04eTvJTk9TDNKbk8vHMWufhgtEgFd6HhpqQR7Fo9PbahAQXt6ANQoQ19pV3A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344201;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=IdK1L3DT1hlTOfZhGA+MZyIGd5CCabWEfwU9oNMVoNM=;
+	b=FS/U1XXJdJXvLPYLox+ZEj5Yn1M2CxfMFfHNlNvTgrpaE2lfWuyp9noHVFQ/5g9VUsvs
+	 1IjqZkBs4DRuR3ZGYhqQcn9hOdzm2IbnLqGN9BSZFnpqA+xgSxr+yfnuRxOyDW+eg7gfP
+	 8d3qw3IPnqTtmrXHT2dO4mc0B7Sphx+gkfT3TJyjqSedaRaBnMDTSM/EVWjrDUgZcBqoF
+	 M1Yvgu0FMs/MtdkIR4ws9pS+G5fyEUiVKb50Ft5qim6fl0Ndc0UZu9SlktUdJKZS1dyCg
+	 blMQ9lPpa4U2P6pCSdqHXiqVRWHIQrY0Qkn0vptpLXCByCoJn7OuFen/mUSHuS39wrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kroah.com;
-	spf=pass smtp.mailfrom=kroah.com;
-	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=j1FjTLui;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qPQ3aqWy;
-	arc=none smtp.remote-ip=202.12.124.153
-Received: from fhigh-b2-smtp.messagingengine.com (fhigh-b2-smtp.messagingengine.com [202.12.124.153])
+	dmarc=pass header.from=tuxedocomputers.com;
+	spf=pass smtp.mailfrom=tuxedocomputers.com;
+	dkim=pass header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=FBmeZ6X0;
+	arc=none smtp.remote-ip=157.90.84.7
+Received: from mail.tuxedocomputers.com (mail.tuxedocomputers.com [157.90.84.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB0CA606A321
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:16:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB0CA606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20E76606A31D;
+	Tue, 15 Dec 2026 14:16:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20E76606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tuxedocomputers.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxedocomputers.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=j1FjTLui;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qPQ3aqWy
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id DB4947A00BF
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:16:24 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Tue, 15 Dec 2026 09:16:24 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
-	:cc:content-type:content-type:date:date:from:from:in-reply-to
-	:in-reply-to:message-id:mime-version:references:reply-to:subject
-	:subject:to:to; s=fm1; t=1797344184; x=1797430584; bh=9AdxCh5+1E
-	UCYUbCT7yb7zyjI1ssdoggcvW8+pS2aZk=; b=j1FjTLuiNfAJGdIdZqwbOU2cxg
-	E4cBML6ogkDNcUP+uzNlSadEyPoOm/G863lIgKLe2WfbIVkCFYXBfoMW8PBKDhu4
-	JY1GkinAU2sI/rCY3ofuDW1zusPIls8wqJVD43u3sx1OvNdP10LNLEURJacpifJk
-	1tEQNDfIwtfWdvRiNeFQhSP905lV+Z9Jw/rwVUA86x8YMyrLWohbA/q1x7K7NitJ
-	VIJMCWmtTZmuRQQhNUNB6AaMvuQ4rwBI65SJxZnSfww37TmITpmKOM6wRvwpkpoD
-	PcInbupoSqyJRmaNpxRJxuKQtoFh8K3rNdgcEz818Vyf9O2/sFaP8AOLo0Tw==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797344184; x=1797430584; bh=9AdxCh5+1EUCYUbCT7yb7zyjI1ssdoggcvW
-	8+pS2aZk=; b=qPQ3aqWyuh2NVuv1gceYl+/OjezNthkX7HhLogQTym6s844S1Dq
-	w8Am0x7FUc9lC+gU1PcOT5mH7ns6rp0dA72ek2tGpCOIfOHrKIWS0DkkHuyIUTVo
-	8ztmUsGuOM/ypjBesCLuSvwTq/nkTzmvsmqAfI6y5W7SnWjoDYHbXA62uVBpgpVk
-	J9tGgrAu8zMwBbTDtH2PdzZzhcakI3JQbt/doKnSVuFv3wWmDKbxXcRL/oiCQhDR
-	pVNTy8zpGS6p9SvNp/8xBeCs9afbZLRpkNWCLI8eccc2UYf/aJ7aVWIUq9Lkcl6O
-	q1uJKeqh13pxYy+5uz69lyEXALww5qgdo2Q==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=kroah.com a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797344184; d=kroah.com;
-	mf=PGdyZWdAa3JvYWguY29tPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:MI/JdnjQp+beeTNnT76kaP76z+LC9JUPLNscFTSddOq9E/b
-	ed1DVR+BEms0KkotBK8RdRrureW2cGYDQcjSZM2q1YYTy2j46+VvggRN5szwG85w
-	EhQ6orho4+FOrfeTA8cV8rJd7MghVrKb/cYgdaP6wELcVK73b9NoNd3rO7mQwkI1
-	b+OH2OrH9SdHSuaS5YOOARFAc7FHesBPu+APP49F9LCa6a6abWumamo6sQyE/MAa
-	BL8AzhPBTumbJcqLrEQ6BTAw/N+SbxsSK3PbazvJhgMhaGDp+6Jz9ymvu2mnKNN+
-	QWlAgY8f6K11GWaKV6XwIQLNEQwDhmgnBpKHTFA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:faCmby6Z5JEBLe0Y0vvDRW34qH7VbhyqtNqVdVwa9cA=:jVROlTVco03b0rxIES9WbJOVXLPjaUGEmhb0KH8RTbw=;
-X-ME-Sender: <xms:t0sha2Tk9RQbFA90eQaJ4sezSvDV95fG-vPmFlbO1WTBeE-fHdSwgA>
-    <xme:t0sha6RUmvuPUJWdjsKpcHOOJnv9dUOLjL-SCqAm--6DOButMYIH5wMUve30Il8xu
-    sDl22o1FUstXQHaNDqQcFI8SfKWI8mQdXb9i0vmYiql_o3jNBs>
-X-ME-Received: <xmr:t0sha6p97X17lIZEYkpG-WwhpWSJxvzEDK99UH-Nrjzz-APmNse7_W_iGdHWXHOH-Y45nT12j3gP63MeLNJFun2U>
-X-ME-Proxy-Cause: dmFkZTF0/PbYGvf73ZOgmt0FGMxrn+f3JNdVFLE9gKQ+Yu7btexzMrKKUXsqG9zgyIXjK2
-    gIN4BFUJaNY5mUKWbhw9SQ9En2qFzcd/x/r5mI3ah52m8szGae4RVbHtGNahSK0ZEO0kvR
-    2U6JVNKuer+nAPWoun+vcWZdXs4h7ES4V3EvWjd/dImxCsG4Ahz5BWanKWDOn05BKoXB9y
-    rLiQu2RGKa+AF7hFCYCxQQUxxT3r85XbZYE6T8Yiy0IjQQEYol4hhan5PcKnF/HFWKMTxb
-    meDr/zUxdJh6uWy++hKHeKR5cOaLBL8g7I5ZOpaI58T1LevTPdhThNMfBZ56tY+B9icILG
-    JLWJhmOFbqzzfWhDRhqsTVglMhHFEl9yD8TXakd92LC1OY/k6LwHiyAGivMP5Lyk966kKn
-    CGyggUgM5Uj2kpD1XEP4cF5WIZr6inT4JjlNGaqOOFH4fdcDnYshvP7MFK+xHOlwyPMfgm
-    m/EvfNKFgcGlIrO0l0SeoHkAQviddcQRCEst+ZBjG2YXbmXhxZjueHtzbv2P+fRNCdE4kV
-    Y2Fg7DXOwiVSVk4mFD+lZT324GFTCApzthGBAkXjX/Y0tuvQWneRDr/7PI4waPHKEqCnFA
-    WSGabXAz7gRAxKBK/wpQBY1Cn+dnQvMhw/noILCwesYoesG+xJXCHKdKPa+A
-X-ME-Proxy: <xmx:t0shayCJIxO7mdh8mFMiVwqxa01fDhVHEVd2qF92M7JDZZ17O9tjKw>
-    <xmx:t0sha3tg0ww8aACX9jX2hGnlo6sbnQ68byoKls62r-LiY20U_dEzAA>
-    <xmx:t0sha5YUSzZR7YiPNBIdODp9yi2-2hXhrOzXhB3DSp9MUnRt9XP8iQ>
-    <xmx:t0sha7GNa39os6pu9EZpM4PF2_KiusFXpExfONeIljQvA-i1HEd6nA>
-    <xmx:uEshazQicN9kZX3Ma4Kyi65Zj9s-j1ipjdX6WNPXr6Z_ICLuF1OS_2th>
-Feedback-ID: i787e41f1:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 09:16:23 -0500 (EST)
-Date: Tue, 15 Dec 2026 15:15:36 +0100
-From: Greg KH <greg@kroah.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Chen-Yu Tsai <wens@csie.org>, Chen-Yu Tsai <wens@kernel.org>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Long Zhao <longzhao@ambarella.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
-Subject: Re: linux-next: manual merge of the tty tree with the sunxi tree
-Message-ID: <2026121530-scurvy-handiness-2eeb@gregkh>
-References: <ayFKOx80R0vtY-Fi@sirena.org.uk>
+	dkim=pass (1024-bit key, unprotected) header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=FBmeZ6X0
+Received: from [127.0.1.1] (business-024-134-105-141.24.134.pools.vodafone-ip.de [24.134.105.141])
+	(Authenticated sender: a.erhardt@tuxedocomputers.com)
+	by mail.tuxedocomputers.com (Postfix) with ESMTPSA id 59AB52FC006C;
+	Tue, 15 Dec 2026 15:16:31 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tuxedocomputers.com;
+	s=default; t=1797344192;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=IdK1L3DT1hlTOfZhGA+MZyIGd5CCabWEfwU9oNMVoNM=;
+	b=FBmeZ6X00LzknT94A4gSJ2ZJ34vzfYg3RBB9jigTv/OBq3+a7AupiGhlAn2CMglLwmhMVh
+	/kJmb+QhXyJGsDiepsetv7kxl2yAyrD6aGUMf/Z6k3Jnmdu6KjNJVbXMMYf5uquZQemqVM
+	gRX9QVq0+sR48WxKi3vPthUMGwNOd80=
+Authentication-Results: mail.tuxedocomputers.com;
+	auth=pass smtp.auth=a.erhardt@tuxedocomputers.com smtp.mailfrom=aer@tuxedocomputers.com
+From: Aaron Erhardt <aer@tuxedocomputers.com>
+Date: Tue, 15 Dec 2026 15:16:30 +0100
+Subject: [PATCH v4] platform/x86/tuxedo: Implement TUXEDO TUXI ACPI TFAN
+ via hwmon
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -125,50 +61,861 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayFKOx80R0vtY-Fi@sirena.org.uk>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+Message-Id: <20261215-b4-tuxi-v4-1-3d280240ef4c@tuxedocomputers.com>
+X-B4-Tracking: v=1; b=H4sIAL1LIWsC/yXMSwqAIBSF4a3EHSeoaEFbiQZpt7oNKnxEIO49q
+ +EH/zkJPDpCD12VwOFFno69QNUV2HXcF2Q0FYPkshFScGYUC/Emxs2sRWuF1i2HUp8OZ7q/p37
+ 47aPZ0IZ3Djk/icDHoGsAAAA=
+X-Change-ID: 20261210-b4-tuxi-0bf517c15570
+To: Werner Sembach <wse@tuxedocomputers.com>, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Guenter Roeck <linux@roeck-us.net>
+Cc: linux-kernel@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
+ linux-hwmon@vger.kernel.org, Aaron Erhardt <aer@tuxedocomputers.com>
+X-Mailer: b4 0.16.0
 
-On Tue, Dec 15, 2026 at 02:10:03PM +0000, Mark Brown wrote:
-> Hi all,
-> 
-> Today's linux-next merge of the tty tree got a conflict in:
-> 
->   Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> 
-> between commit:
-> 
->   beb5c3add70d8 ("dt-bindings: serial: snps-dw-apb-uart: Add Allwinner A733")
-> 
-> from the sunxi tree and commit:
-> 
->   4ad25aeb5b21e ("dt-bindings: serial: snps-dw-apb-uart: add ambarella,cv75-uart")
-> 
-> from the tty tree.
-> 
-> I fixed it up (see below) and can carry the fix as necessary. This
-> is now fixed as far as linux-next is concerned, but any non trivial
-> conflicts should be mentioned to your upstream maintainer when your tree
-> is submitted for merging.  You may also want to consider cooperating
-> with the maintainer of the conflicting tree to minimise any particularly
-> complex conflicts.
-> 
-> diff --cc Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> index 532392dd54cf1,f380cb0237a96..0000000000000
-> --- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> +++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
-> @@@ -60,7 -59,7 +59,8 @@@ properties
->             - const: renesas,rzn1-uart
->         - items:
->             - enum:
->  +              - allwinner,sun60i-a733-uart
-> +               - ambarella,cv75-uart
->                 - anlogic,dr1v90-uart
->                 - brcm,bcm11351-dw-apb-uart
->                 - brcm,bcm21664-dw-apb-uart
+The TUXEDO Sirius 16 Gen1 & Gen2 have the custom TUXEDO Interface (TUXI)
+ACPI interface which currently consists of the TFAN device. This has
+ACPI functions to control the built-in fans and monitor fan speeds and
+CPU and GPU temperature.
 
+This driver implements this TFAN device via the hwmon subsystem with an
+added temperature check that ensures a minimum fanspeed at certain
+temperatures. This allows userspace controlled, but hardware safe,
+custom fan curves.
 
+Co-developed-by: Werner Sembach <wse@tuxedocomputers.com>
+Signed-off-by: Werner Sembach <wse@tuxedocomputers.com>
+Signed-off-by: Aaron Erhardt <aer@tuxedocomputers.com>
+---
+v4:
+- Use platform_driver instead of acpi_driver
+- Rework safeguard and HWMON interface
+- Simplify ACPI handling
+- Added locking
+- Fix several style nits
 
-Looks good, thanks.
+v3:
+- Coding style fixes
+- Add cover letter
 
-greg k-h
+v2:
+- Coding style fixes
+- Different safeguard values
+---
+ drivers/platform/x86/tuxedo/Kconfig          |   1 +
+ drivers/platform/x86/tuxedo/Makefile         |   1 +
+ drivers/platform/x86/tuxedo/nbxx/Kconfig     |  15 +
+ drivers/platform/x86/tuxedo/nbxx/Makefile    |   4 +
+ drivers/platform/x86/tuxedo/nbxx/acpi_tuxi.c | 743 +++++++++++++++++++++++++++
+ 5 files changed, 764 insertions(+)
+
+diff --git a/drivers/platform/x86/tuxedo/Kconfig b/drivers/platform/x86/tuxedo/Kconfig
+index 80be0947dddc..3d4da9d9628f 100644
+--- a/drivers/platform/x86/tuxedo/Kconfig
++++ b/drivers/platform/x86/tuxedo/Kconfig
+@@ -6,3 +6,4 @@
+ #
+ 
+ source "drivers/platform/x86/tuxedo/nb04/Kconfig"
++source "drivers/platform/x86/tuxedo/nbxx/Kconfig"
+diff --git a/drivers/platform/x86/tuxedo/Makefile b/drivers/platform/x86/tuxedo/Makefile
+index 0afe0d0f455e..28325096bd20 100644
+--- a/drivers/platform/x86/tuxedo/Makefile
++++ b/drivers/platform/x86/tuxedo/Makefile
+@@ -6,3 +6,4 @@
+ #
+ 
+ obj-y	+= nb04/
++obj-y	+= nbxx/
+diff --git a/drivers/platform/x86/tuxedo/nbxx/Kconfig b/drivers/platform/x86/tuxedo/nbxx/Kconfig
+new file mode 100644
+index 000000000000..4d0c4967674a
+--- /dev/null
++++ b/drivers/platform/x86/tuxedo/nbxx/Kconfig
+@@ -0,0 +1,15 @@
++# SPDX-License-Identifier: GPL-2.0-or-later
++#
++# TUXEDO TUXI PLATFORM DRIVERS
++#
++
++config TUXEDO_NBXX_ACPI_TUXI
++	tristate "TUXEDO TUXI ACPI HWMON Driver"
++	depends on ACPI
++	depends on HWMON
++	help
++	  This driver implements the TUXI ACPI interface found on
++	  some TUXEDO notebooks and exposes fan control to
++	  userspace via HWMON.
++
++	  When compiled as a module it will be called tuxedo_nbxx_acpi_tuxi.
+diff --git a/drivers/platform/x86/tuxedo/nbxx/Makefile b/drivers/platform/x86/tuxedo/nbxx/Makefile
+new file mode 100644
+index 000000000000..a56b8c742978
+--- /dev/null
++++ b/drivers/platform/x86/tuxedo/nbxx/Makefile
+@@ -0,0 +1,4 @@
++# SPDX-License-Identifier: GPL-2.0-or-later
++
++tuxedo_nbxx_acpi_tuxi-y			:= acpi_tuxi.o
++obj-$(CONFIG_TUXEDO_NBXX_ACPI_TUXI)	+= tuxedo_nbxx_acpi_tuxi.o
+diff --git a/drivers/platform/x86/tuxedo/nbxx/acpi_tuxi.c b/drivers/platform/x86/tuxedo/nbxx/acpi_tuxi.c
+new file mode 100644
+index 000000000000..6a9a2edc9e11
+--- /dev/null
++++ b/drivers/platform/x86/tuxedo/nbxx/acpi_tuxi.c
+@@ -0,0 +1,743 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * This driver implements the ACPI TUXI device found on some TUXEDO notebooks.
++ *
++ * For the most part, the driver simply maps HWMON to the TUXI ACPI interface.
++ * However, there are three caveats:
++ * 1. pwmN_enable can only be set to 1 (manual) or 2 (auto).
++ * 2. pwmN_enable is only writable for pwm1 and changes the value for all
++ *    devices. This is because TUXI only allows dis-/enabling of fan modes
++ *    globally.
++ * 3. A background worker makes sure that userspace cannot damage hardware by
++ *    writing low pwm duty cycles at high temperatures. This periodic safeguard
++ *    makes sure that a minimal pwm duty cycle is applied for high temperatures.
++ *
++ * Copyright (C) 2024-2025 Werner Sembach <wse@tuxedocomputers.com>
++ * Copyright (C) 2026 Aaron Erhardt <aer@tuxedocomputers.com>
++ */
++
++#include <linux/acpi.h>
++#include <linux/array_size.h>
++#include <linux/cleanup.h>
++#include <linux/container_of.h>
++#include <linux/delay.h>
++#include <linux/dev_printk.h>
++#include <linux/device/devres.h>
++#include <linux/devm-helpers.h>
++#include <linux/hwmon.h>
++#include <linux/init.h>
++#include <linux/jiffies.h>
++#include <linux/limits.h>
++#include <linux/minmax.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/platform_device.h>
++#include <linux/pm.h>
++#include <linux/types.h>
++#include <linux/units.h>
++#include <linux/workqueue.h>
++
++#define TUXI_SAFEGUARD_PERIOD		1000	/* 1s */
++#define TUXI_PWM_FAN_ON_MIN_SPEED	0x40	/* ~25% */
++
++/* If this is increased, new lines must be added to tuxi_hwmcinfo below. */
++#define TUXI_MAX_FAN_COUNT		8
++
++#define TUXI_ACPI_RESOURCE_ID		"TUXI0000"
++#define TUXI_TFAN_HANDLE_PATH		"TFAN"
++
++static const struct acpi_device_id tuxi_acpi_device_ids[] = {
++	{ TUXI_ACPI_RESOURCE_ID, 0 },
++	{ },
++};
++MODULE_DEVICE_TABLE(acpi, tuxi_acpi_device_ids);
++
++enum tuxi_tfan_fan_type {
++	TUXI_TFAN_FAN_TYPE_GENERAL	= 0,
++	TUXI_TFAN_FAN_TYPE_CPU		= 1,
++	TUXI_TFAN_FAN_TYPE_GPU		= 2,
++};
++
++#define TUXI_TFAN_FAN_MODE_AUTO		0
++#define TUXI_TFAN_FAN_MODE_MANUAL	1
++
++/*
++ * Set fan speed target
++ *
++ * Set a specific fan speed (needs manual mode)
++ *
++ * Arg0: Fan index
++ * Arg1: Fan speed as a fraction of maximum speed (0-255)
++ */
++#define TUXI_TFAN_METHOD_SET_FAN_SPEED	"SSPD"
++
++/*
++ * Get fan speed target
++ *
++ * Arg0: Fan index
++ * Returns: Current fan speed target a fraction of maximum speed (0-255)
++ */
++#define TUXI_TFAN_METHOD_GET_FAN_SPEED	"GSPD"
++
++/*
++ * Get fans count
++ *
++ * Returns: Number of individually controllable fans
++ */
++#define TUXI_TFAN_METHOD_GET_FAN_COUNT	"GCNT"
++
++/*
++ * Set fans mode
++ *
++ * Arg0: 0 = auto, 1 = manual
++ */
++#define TUXI_TFAN_METHOD_SET_FAN_MODE	"SMOD"
++
++/*
++ * Get fans mode
++ *
++ * Returns: 0 = auto, 1 = manual
++ */
++#define TUXI_TFAN_METHOD_GET_FAN_MODE	"GMOD"
++
++/*
++ * Get fan type/what the fan is pointed at
++ *
++ * Arg0: Fan index
++ * Returns: 0 = general, 1 = CPU, 2 = GPU
++ */
++#define TUXI_TFAN_METHOD_GET_FAN_TYPE	"GTYP"
++
++static const char *const tuxi_fan_type_labels[] = {
++	"general",
++	"cpu",
++	"gpu"
++};
++
++/*
++ * Get fan temperature/temperature of what the fan is pointed at
++ *
++ * Arg0: Fan index
++ * Returns: Temperature sensor value in decikelvin (offset to celsius is 273°C)
++ */
++#define TUXI_TFAN_METHOD_GET_FAN_TEMP	"GTMP"
++
++/*
++ * Get actual fan speed in RPM
++ *
++ * Arg0: Fan index
++ * Returns: Speed sensor value in revolutions per minute
++ */
++#define TUXI_TFAN_METHOD_GET_FAN_RPM	"GRPM"
++
++struct tuxi_drv_data {
++	struct device *dev;
++	acpi_handle tfan_handle;
++	struct mutex safeguard_lock;		/* Serialize races of the safeguard with hwmon */
++	struct delayed_work sg_work;		/* Safeguard work */
++	u8 fan_count;
++	const char *fan_types[TUXI_MAX_FAN_COUNT];
++	bool fan_mode_is_manual;		/* Global TUXI fan state: Auto = 0, Manual = 1 */
++	u8 req_duty[TUXI_MAX_FAN_COUNT];	/* Requested by user */
++	u8 curr_duty[TUXI_MAX_FAN_COUNT];	/* Applied by driver */
++	u8 min_duty[TUXI_MAX_FAN_COUNT];	/* Limit based on temperature reading */
++};
++
++/* ACPI abstractions */
++
++static int tuxi_eval_int(acpi_handle handle, acpi_string pathname, u64 *params,
++			 u32 param_count, long long *retval)
++{
++	struct acpi_object_list arguments;
++	union acpi_object obj[2];
++	long long data = 0;
++	acpi_status status;
++	int i;
++
++	if (param_count > 2)
++		return -EINVAL;
++
++	for (i = 0; i < param_count; i++) {
++		obj[i].type = ACPI_TYPE_INTEGER;
++		obj[i].integer.value = params[i];
++	}
++
++	arguments.count = param_count;
++	arguments.pointer = obj;
++	status = acpi_evaluate_integer(handle, pathname, &arguments, (unsigned long long *)&data);
++
++	if (ACPI_FAILURE(status))
++		return -EIO;
++
++	/* TUXI uses Ones as error code */
++	if (data == -1)
++		return -EIO;
++
++	if (retval)
++		*retval = data;
++
++	return 0;
++}
++
++static int tuxi_eval_get(struct tuxi_drv_data *data, acpi_string method, long long *retval)
++{
++	return tuxi_eval_int(data->tfan_handle, method, NULL, 0, retval);
++}
++
++static int tuxi_eval_get_1(struct tuxi_drv_data *data, acpi_string method, u64 arg,
++			   long long *retval)
++{
++	u64 args[1] = { arg };
++
++	return tuxi_eval_int(data->tfan_handle, method, args, ARRAY_SIZE(args), retval);
++}
++
++static int tuxi_eval_set_1(struct tuxi_drv_data *data, acpi_string method, u64 arg)
++{
++	return tuxi_eval_get_1(data, method, arg, NULL);
++}
++
++static int tuxi_eval_set_2(struct tuxi_drv_data *data, acpi_string method, u64 arg1, u64 arg2)
++{
++	u64 args[2] = { arg1, arg2 };
++
++	return tuxi_eval_int(data->tfan_handle, method, args, ARRAY_SIZE(args), NULL);
++}
++
++/* Hardware safeguard */
++
++struct tuxi_temp_limit {
++	long temp;	/* Temperature in Millicelsius */
++	u8 min_duty;	/* Duty cycle [0-255] */
++};
++
++/*
++ * The thermal limit of any TUXI device is around 100°C,
++ * so ramp up the fan to max when passing 90°C.
++ * This policy is somewhat arbitrary, but necessary to
++ * protect the hardware of existing TUXI devices.
++ */
++static const struct tuxi_temp_limit temp_limits[] = {
++	{ 70000, 0x4d }, /* ~30% */
++	{ 80000, 0x80 }, /* ~50% */
++	{ 90000, 0xff }, /* 100% */
++};
++
++/* This function requires a lock on safeguard_lock. */
++static int tuxi_sg_write_duty(struct tuxi_drv_data *data, int channel, u8 duty, bool force)
++{
++	u8 min_duty, new_duty;
++	int ret;
++
++	/*
++	 * The heat pipe across the VRMs is shared between both fans and
++	 * the VRMs are the most likely to go up in smoke. So it's better
++	 * to apply the minimum fan speed to all fans if either CPU or
++	 * GPU is working hard.
++	 */
++	min_duty = max_array(data->min_duty, data->fan_count);
++	if (min_duty)
++		new_duty = max(min_duty, duty);
++	else if (duty < TUXI_PWM_FAN_ON_MIN_SPEED / 2)
++		new_duty = 0;
++	else if (duty < TUXI_PWM_FAN_ON_MIN_SPEED)
++		new_duty = TUXI_PWM_FAN_ON_MIN_SPEED;
++	else
++		new_duty = duty;
++
++	if (force || new_duty != data->curr_duty[channel]) {
++		ret = tuxi_eval_set_2(data, TUXI_TFAN_METHOD_SET_FAN_SPEED,
++				      channel, new_duty);
++		if (ret)
++			return ret;
++	}
++
++	data->curr_duty[channel] = new_duty;
++	return 0;
++}
++
++/* Match temperature with limits. */
++static long tuxi_sg_temp_to_duty(long temp)
++{
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(temp_limits); i++)
++		if (temp_limits[i].temp > temp)
++			break;
++
++	if (i)
++		return temp_limits[i - 1].min_duty;
++
++	return 0;
++}
++
++/* This function requires a lock on safeguard_lock. */
++static void tuxi_sg_calc_min_duty(struct tuxi_drv_data *data)
++{
++	u8 new_duty, hold_duty;
++	int i, ret;
++	long temp;
++	long long retval;
++
++	for (i = 0; i < data->fan_count; i++) {
++		ret = tuxi_eval_get_1(data, TUXI_TFAN_METHOD_GET_FAN_TEMP, i, &retval);
++		/*
++		 * If reading the temperature fails, or an invalid value
++		 * is reported (< 200K), default to a high value (100°C)
++		 * to be on the safe side.
++		 */
++		if (ret || retval < 2000)
++			temp = 100000;
++		else
++			temp = deci_kelvin_to_millicelsius(retval);
++
++		/* Apply a histeresis of 2°C. */
++		new_duty = tuxi_sg_temp_to_duty(temp);
++		hold_duty = tuxi_sg_temp_to_duty(temp + 2000);
++		data->min_duty[i] = clamp(data->min_duty[i], new_duty, hold_duty);
++	}
++}
++
++/*
++ * In the unlikely case, IO with the ACPI interface fails, try to fall back to
++ * auto mode so the EC can protect the hardware. Ever reaching this fallback
++ * already is highly unlikely and failing here has never been recorded so far.
++ *
++ * This function requires a lock on safeguard_lock.
++ */
++static void tuxi_sg_bail_to_auto_mode(struct tuxi_drv_data *data)
++{
++	int ret, i;
++
++	for (i = 0; i < 3; i++) {
++		ret = tuxi_eval_set_1(data, TUXI_TFAN_METHOD_SET_FAN_MODE,
++				      TUXI_TFAN_FAN_MODE_AUTO);
++		if (!ret) {
++			data->fan_mode_is_manual = TUXI_TFAN_FAN_MODE_AUTO;
++			break;
++		}
++
++		msleep(20);
++	}
++
++	if (ret)
++		dev_alert(data->dev,
++			  "TUXI safeguard fallback to auto mode failed\n");
++}
++
++/*
++ * Make sure the device doesn't overheat due to too low pwm duty cycles.
++ * Periodically query the temperature and apply minimal pwm duty cycles.
++ */
++static void tuxi_sg_periodic_work(struct work_struct *work)
++{
++	struct tuxi_drv_data *data = container_of(work, struct tuxi_drv_data, sg_work.work);
++	unsigned int i, k;
++	int ret;
++
++	guard(mutex)(&data->safeguard_lock);
++
++	/* Stop background work if not in manual mode. */
++	if (!data->fan_mode_is_manual)
++		return;
++
++	tuxi_sg_calc_min_duty(data);
++
++	for (i = 0; i < data->fan_count; i++) {
++		for (k = 0; k < 3; k++) {
++			/* Reapply requested duty cycle with the new min_duty. */
++			ret = tuxi_sg_write_duty(data, i, data->req_duty[i], false);
++
++			if (!ret)
++				break;
++
++			dev_warn_ratelimited(data->dev,
++					     "Failed to write pwm duty cycle from safeguard\n");
++			msleep(20);
++		}
++
++		/* Writing the new pwm duty failed. Let the EC take over for safety. */
++		if (ret) {
++			dev_crit(data->dev,
++				 "Failed to write pwm duty cycle, falling back to auto mode\n");
++
++			tuxi_sg_bail_to_auto_mode(data);
++		}
++	}
++
++	schedule_delayed_work(&data->sg_work, msecs_to_jiffies(TUXI_SAFEGUARD_PERIOD));
++}
++
++/* HWMON interface */
++
++static umode_t tuxi_hwm_is_visible(const void *data, enum hwmon_sensor_types type,
++				   u32 attr, int channel)
++{
++	struct tuxi_drv_data const *drv_data = data;
++
++	/* Hide unused channels from sysfs. */
++	if (channel >= drv_data->fan_count)
++		return 0;
++
++	switch (type) {
++	case hwmon_fan:
++		return 0444;
++	case hwmon_pwm:
++		/*
++		 * Tuxi only allows setting the fan modes globally.
++		 * Make every channel except the first one read-only.
++		 */
++		if (attr == hwmon_pwm_enable && channel)
++			return 0444;
++
++		return 0644;
++	case hwmon_temp:
++		return 0444;
++	default:
++		break;
++	}
++
++	return 0;
++}
++
++static int tuxi_hwm_read(struct device *dev, enum hwmon_sensor_types type,
++			 u32 attr, int channel, long *val)
++{
++	int ret = 0;
++	long long retval = 0;
++	struct tuxi_drv_data *data = dev_get_drvdata(dev);
++
++	guard(mutex)(&data->safeguard_lock);
++
++	switch (type) {
++	case hwmon_fan:
++		if (attr != hwmon_fan_input)
++			return -EOPNOTSUPP;
++
++		ret = tuxi_eval_get_1(data, TUXI_TFAN_METHOD_GET_FAN_RPM,
++				      channel, &retval);
++		break;
++	case hwmon_temp:
++		if (attr != hwmon_temp_input)
++			return -EOPNOTSUPP;
++
++		ret = tuxi_eval_get_1(data, TUXI_TFAN_METHOD_GET_FAN_TEMP,
++				      channel, &retval);
++
++		/* TUXI uses 273°C as constant for temperature conversions. */
++		retval = deci_kelvin_to_millicelsius_with_offset(retval, 273000);
++		break;
++	case hwmon_pwm:
++		switch (attr) {
++		case hwmon_pwm_enable:
++			retval = data->fan_mode_is_manual ? 1 : 2;
++			break;
++		case hwmon_pwm_input:
++			/*
++			 * Report the requested value. There's no benefit in making
++			 * the safeguard visible to userspace.
++			 */
++			if (data->fan_mode_is_manual)
++				retval = data->req_duty[channel];
++			else
++				ret = tuxi_eval_get_1(data,
++						      TUXI_TFAN_METHOD_GET_FAN_SPEED,
++						      channel, &retval);
++			break;
++		default:
++			return -EOPNOTSUPP;
++		}
++		break;
++	default:
++		return -EOPNOTSUPP;
++	}
++
++	if (!ret)
++		*val = min(retval, LONG_MAX);
++
++	return ret;
++}
++
++static int tuxi_hwm_read_string(struct device *dev, enum hwmon_sensor_types type,
++				u32 attr, int channel, const char **str)
++{
++	const struct tuxi_drv_data *data = dev_get_drvdata(dev);
++
++	if ((type == hwmon_fan && attr == hwmon_fan_label) ||
++	    (type == hwmon_temp && attr == hwmon_temp_label)) {
++		*str = data->fan_types[channel];
++		return 0;
++	}
++
++	return -EOPNOTSUPP;
++}
++
++static int tuxi_hwm_write(struct device *dev, enum hwmon_sensor_types type,
++			  u32 attr, int channel, long val)
++{
++	struct tuxi_drv_data *data = dev_get_drvdata(dev);
++	u64 param;
++	int ret, i;
++
++	if (type != hwmon_pwm)
++		return -EOPNOTSUPP;
++
++	guard(mutex)(&data->safeguard_lock);
++
++	switch (attr) {
++	case hwmon_pwm_input:
++		if (!in_range(val, 0, U8_MAX + 1))
++			return -EINVAL;
++
++		data->req_duty[channel] = val;
++
++		if (data->fan_mode_is_manual)
++			return tuxi_sg_write_duty(data, channel, val, false);
++
++		return 0;
++	case hwmon_pwm_enable:
++		switch (val) {
++		case 1:
++			param = TUXI_TFAN_FAN_MODE_MANUAL;
++			break;
++		case 2:
++			param = TUXI_TFAN_FAN_MODE_AUTO;
++			break;
++		default:
++			return -EINVAL;
++		}
++
++		/* Don't do anything if the value hasn't changed. */
++		if (data->fan_mode_is_manual == param)
++			return 0;
++
++		ret = tuxi_eval_set_1(data, TUXI_TFAN_METHOD_SET_FAN_MODE, param);
++		if (ret)
++			return ret;
++
++		data->fan_mode_is_manual = param;
++
++		if (param == TUXI_TFAN_FAN_MODE_MANUAL) {
++			tuxi_sg_calc_min_duty(data);
++
++			/* Write last requested duty cycle. */
++			for (i = 0; i < data->fan_count; ++i) {
++				ret = tuxi_sg_write_duty(data, i, data->req_duty[i], true);
++				if (ret) {
++					/* Try reset fan mode. */
++					if (tuxi_eval_set_1(data, TUXI_TFAN_METHOD_SET_FAN_MODE,
++							    TUXI_TFAN_FAN_MODE_AUTO))
++						return -EIO;
++
++					data->fan_mode_is_manual = TUXI_TFAN_FAN_MODE_AUTO;
++					break;
++				}
++			}
++
++			schedule_delayed_work(&data->sg_work,
++					      msecs_to_jiffies(TUXI_SAFEGUARD_PERIOD));
++		}
++
++		return 0;
++	}
++
++	return -EOPNOTSUPP;
++}
++
++static const struct hwmon_ops tuxi_hwmops = {
++	.is_visible = tuxi_hwm_is_visible,
++	.read = tuxi_hwm_read,
++	.read_string = tuxi_hwm_read_string,
++	.write = tuxi_hwm_write
++};
++
++static const struct hwmon_channel_info *const tuxi_hwmcinfo[] = {
++	HWMON_CHANNEL_INFO(fan,
++			   HWMON_F_INPUT | HWMON_F_LABEL,
++			   HWMON_F_INPUT | HWMON_F_LABEL,
++			   HWMON_F_INPUT | HWMON_F_LABEL,
++			   HWMON_F_INPUT | HWMON_F_LABEL,
++			   HWMON_F_INPUT | HWMON_F_LABEL,
++			   HWMON_F_INPUT | HWMON_F_LABEL,
++			   HWMON_F_INPUT | HWMON_F_LABEL,
++			   HWMON_F_INPUT | HWMON_F_LABEL),
++	HWMON_CHANNEL_INFO(pwm,
++			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
++			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE),
++	HWMON_CHANNEL_INFO(temp,
++			   HWMON_T_INPUT | HWMON_T_LABEL,
++			   HWMON_T_INPUT | HWMON_T_LABEL,
++			   HWMON_T_INPUT | HWMON_T_LABEL,
++			   HWMON_T_INPUT | HWMON_T_LABEL,
++			   HWMON_T_INPUT | HWMON_T_LABEL,
++			   HWMON_T_INPUT | HWMON_T_LABEL,
++			   HWMON_T_INPUT | HWMON_T_LABEL,
++			   HWMON_T_INPUT | HWMON_T_LABEL),
++	NULL
++};
++
++static const struct hwmon_chip_info tuxi_hwminfo = {
++	.ops = &tuxi_hwmops,
++	.info = tuxi_hwmcinfo
++};
++
++static void tuxi_set_auto_mode(void *arg)
++{
++	struct tuxi_drv_data *data = arg;
++
++	tuxi_eval_set_1(data, TUXI_TFAN_METHOD_SET_FAN_MODE, TUXI_TFAN_FAN_MODE_AUTO);
++}
++
++static int tuxi_hwmon_init(struct platform_device *pdev)
++{
++	struct tuxi_drv_data *data;
++	struct device *hwmdev;
++	int i, ret;
++	long long retval;
++
++	data = platform_get_drvdata(pdev);
++
++	ret = devm_mutex_init(&pdev->dev, &data->safeguard_lock);
++	if (ret)
++		return ret;
++
++	/*
++	 * The first version of TUXI TFAN didn't have the GTMP method
++	 * which is integral to this driver. So probe for existence and
++	 * abort otherwise.
++	 *
++	 * The GSPD method is also missing in that version, but both were
++	 * added in the same version so it doesn't have to be probed separately.
++	 */
++	if (!acpi_has_method(data->tfan_handle, TUXI_TFAN_METHOD_GET_FAN_TEMP))
++		return -ENODEV;
++
++	/* Check fan count. Quit if no or too many fans exist. */
++	ret = tuxi_eval_get(data, TUXI_TFAN_METHOD_GET_FAN_COUNT, &retval);
++	if (ret || !retval || retval > TUXI_MAX_FAN_COUNT)
++		return -ENODEV;
++
++	data->fan_count = retval;
++
++	/* Default to auto */
++	ret = tuxi_eval_set_1(data, TUXI_TFAN_METHOD_SET_FAN_MODE, TUXI_TFAN_FAN_MODE_AUTO);
++	if (ret)
++		return -ENODEV;
++
++	for (i = 0; i < data->fan_count; ++i) {
++		ret = tuxi_eval_get_1(data, TUXI_TFAN_METHOD_GET_FAN_TYPE, i, &retval);
++		if (ret)
++			return ret;
++		if (retval >= ARRAY_SIZE(tuxi_fan_type_labels))
++			return -ENODEV;
++		data->fan_types[i] = tuxi_fan_type_labels[retval];
++	}
++
++	/* Make sure the device is reset to automatic mode after the driver is removed. */
++	ret = devm_add_action_or_reset(&pdev->dev, tuxi_set_auto_mode, data);
++	if (ret)
++		return -ENODEV;
++
++	ret = devm_delayed_work_autocancel(&pdev->dev, &data->sg_work, tuxi_sg_periodic_work);
++	if (ret)
++		return -ENODEV;
++
++	hwmdev = devm_hwmon_device_register_with_info(&pdev->dev, "tuxedo_nbxx_acpi_tuxi",
++						      data, &tuxi_hwminfo, NULL);
++
++	if (IS_ERR(hwmdev))
++		return PTR_ERR(hwmdev);
++
++	return 0;
++}
++
++/* Platform driver */
++
++static int tuxi_platform_probe(struct platform_device *pdev)
++{
++	struct tuxi_drv_data *data;
++	struct acpi_device *acpi;
++	acpi_status status;
++
++	acpi = ACPI_COMPANION(&pdev->dev);
++	if (!acpi)
++		return -ENODEV;
++
++	data = devm_kzalloc(&pdev->dev, sizeof(*data), GFP_KERNEL);
++	if (!data)
++		return -ENOMEM;
++
++	data->dev = &pdev->dev;
++
++	/* Find subdevices. */
++	status = acpi_get_handle(acpi->handle, TUXI_TFAN_HANDLE_PATH,
++				 &data->tfan_handle);
++	if (ACPI_FAILURE(status))
++		return -ENODEV;
++
++	platform_set_drvdata(pdev, data);
++
++	return tuxi_hwmon_init(pdev);
++}
++
++static int tuxi_suspend(struct device *dev)
++{
++	struct tuxi_drv_data *data;
++
++	data = dev_get_drvdata(dev);
++	cancel_delayed_work_sync(&data->sg_work);
++
++	return 0;
++}
++
++static int tuxi_resume(struct device *dev)
++{
++	struct tuxi_drv_data *data;
++	int ret, i;
++
++	data = dev_get_drvdata(dev);
++	guard(mutex)(&data->safeguard_lock);
++
++	/* Restore state. */
++	ret = tuxi_eval_set_1(data, TUXI_TFAN_METHOD_SET_FAN_MODE, data->fan_mode_is_manual);
++
++	if (ret)
++		tuxi_sg_bail_to_auto_mode(data);
++
++	if (data->fan_mode_is_manual) {
++		tuxi_sg_calc_min_duty(data);
++		for (i = 0; i < data->fan_count; i++) {
++			ret = tuxi_sg_write_duty(data, i, data->req_duty[i], true);
++			if (ret)
++				dev_warn(data->dev, "Failed to restore pwm duty cycles\n");
++		}
++
++		schedule_delayed_work(&data->sg_work, msecs_to_jiffies(TUXI_SAFEGUARD_PERIOD));
++	}
++
++	return 0;
++}
++
++static DEFINE_SIMPLE_DEV_PM_OPS(tuxi_pm_ops, tuxi_suspend, tuxi_resume);
++
++static struct platform_driver tuxi_platform_driver = {
++	.driver = {
++		.name = "tuxedo_nbxx_acpi_tuxi",
++		.acpi_match_table = tuxi_acpi_device_ids,
++		.pm = pm_sleep_ptr(&tuxi_pm_ops),
++	},
++	.probe = tuxi_platform_probe,
++};
++
++module_platform_driver(tuxi_platform_driver);
++
++MODULE_AUTHOR("Werner Sembach <wse@tuxedocomputers.com>");
++MODULE_AUTHOR("Aaron Erhardt <aer@tuxedocomputers.com>");
++MODULE_DESCRIPTION("Driver for TUXEDO ACPI interface");
++MODULE_LICENSE("GPL");
+
+---
+base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
+change-id: 20261210-b4-tuxi-0bf517c15570
+
+Best regards,
+--  
+Aaron Erhardt <aer@tuxedocomputers.com>
+
