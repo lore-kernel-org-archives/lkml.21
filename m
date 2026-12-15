@@ -1,112 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797315855;
-	b=wH3i2FNhYlbk2LKyZOS6/VEJkkNOYhFndfVivcg7XrXK0jhnaYVIKItm44B+VaReTaeg
-	 bqdcWhA6VvFWZV87sxWX5GTisGM2s0ow2p2TWbeABx7f6gRvlaz/EYnrAuwr5+gQkuOxv
-	 AD2g48VJC22T4gn9Cv/xoWy4aWdzdT7o1Zu7q6QQM6wZxTMVs+Je/XMrIIc1Knu/gMBHd
-	 mH10QrFNl0pcNQKRS1fo/zvtjkE1ZNcxQpYSuoeFQtZixy35rnrSM8WdkXntwyluRzkFh
-	 +HsSoMFXfSTX0yujqHIJLEjsfaWYrI9Fx/WPKQlWdP0jNVsxQYHrrsuG5XNfTUqtFzA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797315855;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=ofmoR18x9xdiHnHIsQGnhVJicizH8CAy7tyjAtLABZw=;
-	b=krZXAnhFrNF7k9tDqiVUmJs55A900k6X7pVa03tkCJy0w5mzo4ZPexCD/kZ7PF5kbAgp
-	 ug5jdZYVJkolaehdvnqwgJD+d1ktZu28TTsk8anQBZQHDtl8hFMfFsuLy7tnLETOAqFfQ
-	 KKsgCUDcDIn2MaioQPI2PuRxj2Inzfp0ps4ot1PJ26etZVJYHo3FWharAcNI16ljIPHX6
-	 nSKAlEIrIoyx3eE87Vnb/YpDQU3L22unDFQJz3JCtkNck7ReFZXo3KGs/aVYWR9+JuL1z
-	 n+ViQMS6nuwHtJPg9lgZFW14h/P2d4BeMkV20EgdBMHSOFVyn19G8m9dLaU9RwpmMuw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HvxsHKCd;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UtjkrYux;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797315910;
+	b=zZwgm9imFj4aW//3OWM8VTBh0l4gyYTKUoCFdw16J498bq+l9+FLy/4GLCRBEaSaMYza
+	 3fhgL6d2WRBK334BdswvPJAiTkK9cXfWynlbm9kNqNqalMXZzEPxL2VHghwwn+lKgwdjY
+	 Mxnd1bTPK846zWurxgoWz4mVR/Ia4DhLgqrDAW9YqDiCqHI4XYP6Q0NHsrUcngPmn4AlX
+	 Z7FVVcgOFP+bCMbvwEi27nD2WWw0xVRUkPgYFl54DIhtALmhw9RIrRrlp89W1wvgaGdSu
+	 CB++0nAiWCHY2Slu0zF2CTWLUMxHPICP+fmKlkZm/xLSYdp0H49vs48u5DvC+g+c0bA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797315910;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=iuoUlLfHHhAjNNU2Dm7IYjABp8BJJbDwdJ8OonXGZiU=;
+	b=Idn9UfKdcXqIkpmaxf2TNi5PnGkPNeNSaL7TrCYQ5YFRddvVuE25Nc+SK3JMECLF6wO3
+	 PWzl07Q5XqpUHHwQbYWLthdQMeb0CH3MnR7ALfNdZKpzMVA2UDdSleIahfma2oIyfRFol
+	 ef6oi64TpQellhAuaZBCSbLXX4ld+6xh5N0WcyslnnWO2fiwo+UQjCOeBCB1fY5CjkqVf
+	 Mj6PGh6XkKlYTUSmOTG5xBJedqthwCpVJZJIpXuBCcQcLKYXfJIT+fcDuUKm2uJyyF9up
+	 cB87wwctALbQyr/WYYldmmqIfDoOLXj8i72jHfHyO49JOykPprmjZ42RKGfsjvRXRRw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWgLJzZF;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BE06606A31D;
+	Tue, 15 Dec 2026 06:25:10 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SWgLJzZF
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797315910;
+	b=iDUnhOxgmwBlhK64kbP9F5YuYpsPwc3kHGm9pse7yRoqtk/IaQoVc8F8eHLmvjGwP4W6
+	 91/4R/2h9pRfi8gm2xlk4aPeJPx2ulNzWHjlD9zlTh6iO6ABBLpvniX0oQSuLIOPsuyhJ
+	 98xS1VbSCiCPbGhpMKDMmNhWnW1uchf2MmN1ZARlNupO0k566mUuY5UGU60jQ5nsersI9
+	 0I+SpjwxwI+277SP4WldYDtqato+W2lBdisBPeDNNt0U8JyV/JLg77K6H1yNnZkWxvNxc
+	 jRrcTq6ZOxpndEEMw2kKh3frUYOGzPHhIJFo7vN4piKNc8bje9/sjQTerlMS0rWwV6g==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797315910;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=iuoUlLfHHhAjNNU2Dm7IYjABp8BJJbDwdJ8OonXGZiU=;
+	b=YBTnDAVvw+p+FoHr0Tl6M2b7RQdECapb6xf9UFUX9Ry77qXkO/WOKdc7knIJLH4UmNov
+	 pWwcqyNFKf1vE9c/gdsqdB12mYBum9OEKX7x/O13nbWqFjtDMG4aobATGKll9GR7fhO6w
+	 yiEUdMhwIzN2dj/HcztoeGTjDWmUHU+/X2heC4VA89Y+olAx4IEJZk4+y0wikrjIZjIls
+	 PR8KVvrT8xCAG9WT6YPkuvWYTZJyZYSiGvvtnvCdc3M79YRJX3OcpgZ8fgUN5jjF7hDcW
+	 2G/yFjb3t3QQEYcC/MfkG34KJ2wTeLR1+cDZ21Anq3c+9iqHsh/Uwqw64Kv/vidXzBQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B788606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:24:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B788606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HvxsHKCd;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=UtjkrYux
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3GXrI3334140
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:24:14 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	ofmoR18x9xdiHnHIsQGnhVJicizH8CAy7tyjAtLABZw=; b=HvxsHKCdvxlayz8H
-	Q5vbCTjAocWxri8w3XX1uK0Hp/Yry5+r3OwVjXccfWsfhBb+JOUMhAyrCJeVGyaW
-	dEj6wV3dIrp3AScqGe6aqNEGX4ESTVJl+3CavEtuTTE7F6ROV3vRzR+E8t117s8n
-	Og2Grdx+NiI4Dq+f3GS2UoguhZ8PYs0GvjPtasC5d8IXPXbeC+nOV6Fjm2dK+wRj
-	t8+YlLBq7sGHbLIkmilpAxJ1/ll1N9GupFI9REa0Cvw6UETZwlGiMhhEshScPhU7
-	kFQI3xf3/hB6NtOq/gtC3Dmr+z11A0SiP3FwazQa2mEnSENgTMzRp2W4rK84mpOa
-	nXYz5A==
-Received: from mail-pj1-f70.google.com (mail-pj1-f70.google.com [209.85.216.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjf9fc5v2-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:24:14 +0000 (GMT)
-Received: by mail-pj1-f70.google.com with SMTP id 98e67ed59e1d1-3b57ee0749fso401878a91.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 22:24:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797315853; x=1797920653; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ofmoR18x9xdiHnHIsQGnhVJicizH8CAy7tyjAtLABZw=;
-        b=UtjkrYuxAMcqWwzdDmf14eeTGxrKSd/KlhvDbkI6ScUypInY59CXUKIMBWhbtBDErB
-         mB7TsViv0rUS4DbUCndBEjJy3O95XSgGoaVhEbH46k4RH8hFCOM9V+2MuZvkWuKKinop
-         NsdNYqLuiJkztLJely1OLqHjEUObTJqCl6qKEW2qcS9abZd58GtFqcabbnP0OUZDclJo
-         h8Mwk3Blqx/GSFNtA8a6UvQhIezBBa2X8KV23bqCTAq3ntqU3YbD423N0gg0YlEFW2Zt
-         y/zO8Uzd9C4XtKYBm3JHcOVij0irgtnxy3zXM6+w7HVKaNNysPrnKYmrihH8sbFZ/Kbp
-         VcxQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797315853; x=1797920653;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ofmoR18x9xdiHnHIsQGnhVJicizH8CAy7tyjAtLABZw=;
-        b=IlN1NpBt+YY7w8No55PN1xLvDE6cG/6brwdujCP7XvxhaHUtHUYnrxwXmABjcL9Iz2
-         1ds4vgm99nfuakEkvY/BEoTBWlXrh+a0VkfT69VCf8iDYcrIIpWrz6HX0e2+l8acgOSM
-         c3bQmqdrtoKmivH7qFopT6sjDCoqBkG9abPq6/QtDqN5CKQxOLThuSl7rjSyto6n8hXT
-         sov2UlAVoK6RipjZRZS1XS5kP48aLX6ZKucEyx4VgBkYgmfOg0g8GrCSDns/oHx2O9lQ
-         NEaUL1zdYOlAhx6FGC4Pvv0VJK1eHoKhSpzRMPyOvnlXu91N+bywaetAezjvq41NlyTR
-         qMCQ==
-X-Forwarded-Encrypted: i=1; AL+hErEPDZSF2kfwcFj4zj7ANXbH8ujMsMUtbilyQCYX/cXEW/43Snw/XQPOi/d4MgiB8uN2YQLMtzXUvCgXsL4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEeRmJi9mK39W5QzZnQTe+mFDeSWBas/K9GqevPF9r1l8zEVs52
-	Z7YbPNNZpmRDWiWtiBzKyYrIYg1f1740jLbuXNu//PdC+QEQ8CyxvKwWd6rFaEJqwvBIt8haXYG
-	Rc0waQzGYZCZbkxy7dI6RjIZbZq5z4Nk5u5TsYt9Cx4xWikRUcKvQvdQLNtpePGG4SeM=
-X-Gm-Gg: AZFdTZfbUl/qGbXOf59BnRT7oUHjaEvIKgoaIEgmpo+y+ZdCJUNblOQGFnQr9G4+uv/
-	5hG5Em14UMQgpnJfT5GSNiXZuIYHaui/d2zTGAC2mp/78vIZmYGuEV7vN3HRd7LQCOM2XGeuXFk
-	JS8LCwArMyN7io1LILEotFYkhmqjizNje6WC+xjqxB79T711//5CeeVRUrcDZSxyZ9fkmyL8VYv
-	G53MD+zZeYdWFumo33RUnCzFdoKuXAY3oy9VEHZRkiHO5tn/+1jF76WZEk8TJNGPdl0pHm0sWBB
-	odPxvAKPcO1UYo+e888hhogguXJyuw3l1eEUxUcuGTyFCdbvZd8hm6R8v1MrqZjaXH+qq+nRHCN
-	50PTyXwsDUvIpAOmD86hHds/eNhBp5guZ9IfTZlIQRuh/M+Os6E4Q0k7zumfhYP6+9jJ+HuhbN2
-	o3xuc=
-X-Received: by 2002:a17:90b:398b:b0:3ac:83c1:2c0 with SMTP id 98e67ed59e1d1-3b8ea05c616mr6428451a91.64.1797315852677;
-        Mon, 14 Dec 2026 22:24:12 -0800 (PST)
-X-Received: by 2002:a17:90b:398b:b0:3ac:83c1:2c0 with SMTP id 98e67ed59e1d1-3b8ea05c616mr6428436a91.64.1797315852107;
-        Mon, 14 Dec 2026 22:24:12 -0800 (PST)
-Received: from hu-mohdayaa-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a29f49sm7765865ad.18.2026.12.14.22.24.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 22:24:11 -0800 (PST)
-From: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 11:53:39 +0530
-Subject: [PATCH v5 3/3] arm64: dts: qcom: talos-evk: enable ethernet node
+	by smtp.kernel.org (Postfix) with ESMTPS id 9DFAF1F00936;
+	Tue, 15 Dec 2026 06:25:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797315910;
+	bh=iuoUlLfHHhAjNNU2Dm7IYjABp8BJJbDwdJ8OonXGZiU=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=SWgLJzZFul+4w6Mr9VGYta7n7OpbMIQMY97BTuBaz6xOL2IjXn0VyXs0al/6Gn3V5
+	 ZTgsCpd947LwQ/geRALdSkpQkaz6ZYdZVi75bgn4UYPq/ElmumNXofR/sES93YBRkN
+	 cVtMtmbkcdOZRECVoZyGYO/Cy59hchrBy+J74lopPF8f2iUYGnDZ53yBg66RPkBTHS
+	 +OI85VqRiqpvzKru7+OKYc2XRukv/vq+vqQdSm1+QdO23k+Y/+qiAt+e56dbhw46iH
+	 Zc2KcPNioLqMu64b6ynu90LYL+6Kyd/zFb3/Yoa8TpgeJjhH5PCOYWGGH+BCqzYlql
+	 jAiGIrS86XRYQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 1B7A953FD3;
+	Tue, 15 Dec 2026 06:25:09 +0000 (UTC)
+From: Sourajyoti Basak via B4 Relay <devnull+wiz28.protonmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 11:55:03 +0530
+Subject: [PATCH] platform/x86: ideapad-laptop: Add IdeaPad 3 15ALC6 Ub to
+ DYTC v4 list
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,127 +84,117 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-qcs615_eth-v5-3-9866182bb24d@oss.qualcomm.com>
-References: <20261215-qcs615_eth-v5-0-9866182bb24d@oss.qualcomm.com>
-In-Reply-To: <20261215-qcs615_eth-v5-0-9866182bb24d@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Richard Cochran <richardcochran@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
-        Yijie Yang <yijie.yang@oss.qualcomm.com>,
-        Yijie Yang <quic_yijiyang@quicinc.com>,
-        Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+Message-Id: <20261215-ideapad-dytc-82ku-v1-1-5a52436d6cef@protonmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqEMAxA0atI1lOwFYt4lWEWsYkaBUdaK4p4d
+ 6su3+L/AwJ74QB1doDnVYL8pwT9ycD1OHWshJLB5MZqo8tExhlJ0b44VZkxKkJLZVvltkCG1M2
+ eW9me5/f3OsRmYLfcIzjPC6iPlj91AAAA
+X-Change-ID: 20261215-ideapad-dytc-82ku-da6d5f8063ae
+To: Ike Panhc <ikepanhc@gmail.com>, 
+ Mark Pearson <mpearson-lenovo@squebb.ca>, 
+ "Derek J. Clark" <derekjohn.clark@gmail.com>, Rong Zhang <i@rong.moe>, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Sourajyoti Basak <wiz28@protonmail.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797315830; l=1655;
- i=mohd.anwar@oss.qualcomm.com; s=20250907; h=from:subject:message-id;
- bh=L6nWQBr1Ufk5vGMu1P9STATIu8o4c8kdnClMPZ2jX98=;
- b=P+rN816Mnbz5UwtKNLfOuiRYq/BkBCUx62z8Cksg3zIk1pgQ47vr5U9p8VOma8ztCi4NM3MyU
- FPsoMUGgrsVAth67LuiQKAQcsrFbFDaC0YBUlMGSW5N34OlYh+EEm6D
-X-Developer-Key: i=mohd.anwar@oss.qualcomm.com; a=ed25519;
- pk=7JNY72mz7r6hQstsamPYlUbLhQ5+W64pY4LgfSh9DJU=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAyNSBTYWx0ZWRfXzDhvqkXiv1/c
- oEfaTXjynxrJj+WUDQkRzJI1xEk705yk3fr7xj03ttaIAxzpQuEbaXg5hzU1RueA9k2sdqvzJoO
- 7GV5DiOwb4LmqJUWB2+shtyAvZ8okTHm1Xh20QwQf4Mp6gWIRl+jWlGazA6faW7TroCKSzvryVo
- rXEXlr2sT7s9J9huOR2yecprjE0ewubVzpUI4lPatzeAeMmlDKDkH+SeqGOSDfYwkCpV/L8/kbR
- aHe2b35Bg38FcdUpdOXC1haCptjyhd6fZWkqxFKoBtw9posmyimJtOwqvRP70lvLOvXhdGgu+1w
- CBi7GMyrSpiZHoKeWviaAol1XiAnTFhxFA0HmtvBQMiEkpWzH34uXDFCO3McrPGCaOjdTV/zij2
- 2kaHgohZY67H6ARJkU+7qsvyGE7zttXvHHbAe+zoKZ9ae/XAoxiS0bUhsidTBN+scLHXGhR5bpF
- suGFJRmxJQGSryRyY7A==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAyNSBTYWx0ZWRfX5wmt+RQVfJWM
- UqNYfjWjgYYPF1e72n8CsPb04MbYleVmw882vohrjRj9VcvA/iOGsz5SE4VA/vjUOQyZJlBI6oG
- DXhO0H3hPo6LE2NsCy9UB7J/W+PZjZ8=
-X-Proofpoint-ORIG-GUID: XihVTu5Z1oHj8IZyS4_gn2btk8crZ2NO
-X-Authority-Analysis: v=2.4 cv=Ds7Da2/+ c=1 sm=1 tr=0 ts=6b20dd0e cx=c_pps
- a=0uOsjrqzRL749jD1oC5vDA==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=2pJHI85jRlGR-6_JyjoA:9 a=QEXdDO2ut3YA:10
- a=mQ_c8vxmzFEMiUWkPHU9:22
-X-Proofpoint-GUID: XihVTu5Z1oHj8IZyS4_gn2btk8crZ2NO
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 spamscore=0 lowpriorityscore=0 impostorscore=0
- suspectscore=0 bulkscore=0 phishscore=0 adultscore=0 malwarescore=0
- clxscore=1015 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150025
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2836;
+ i=wiz28@protonmail.com; h=from:subject:message-id;
+ bh=XWUL2uejvO6mWjM/SXwINOi164MFy5TKHX1mnlIZvQM=;
+ b=owEBbQKS/ZANAwAKAVFIHiywO/RaAcsmYgBrIN1EdGrpFtVQI38kd2gaf0kIZISuU3rB64B80
+ Vft5xquM6+JAjMEAAEKAB0WIQQgHAwNVCJBw6uKChlRSB4ssDv0WgUCayDdRAAKCRBRSB4ssDv0
+ Wv7gD/4gIjifP065vt2W8dkD2zMYxH6P7qX2EpLELG5J71Z/PV8S7m6VnK/hSS1JhmbDft8gjVP
+ Q0NSangTQScu/5gpkix2JbuZbDf6rrDNc9KQTGXPQrdUu37p+XgQX1t4+ONZDBgCkqDAM0hSALc
+ 5Ec18UDLXMnibw+gjjK4lq62+Rxxzf7ugFyhyloa61iYqRzyyBuOze23VX3F1ThGTDsHvOBHbg8
+ sniH1RmDkpKeLFqCfZifUfwWlu1o3Ukrzn+3on9+AXrcTQJpT6wNfJPku5b0+GdWQ0bubznceWo
+ JI2N7fjCGW4agDqmhtxq3nvDpyPzF/lxwsc3GZVIcH22FRZTt84KBucRk26FTPFbYW2+CfjQuat
+ PUxlUoRR7pet+BegXjfIuty4fi93dAbX8nK+8iffUPBw+jZ6io23dFdIyh+4+sDmgfPDNrjBhQX
+ I40B8xmP+CuXIYaHp/HbyANWbbatL7JOZAzxAOLHtiGPKNQyqols587p+0CLlKhZtWB7YvSTg0Q
+ eAy6S4EGNI/ge8hULde1xzxs4RbP6XvJLwKvxTnboUAs60IyHerNJy4G3dRqt28yqKzRzJ07M0t
+ nR7J/PZ+LI3f4xLSLJ58j20cPHw+QpNB9lYm2KaeGAjsQA3rJzzjuaMRFehUrg6OE/nHv7uA9KZ
+ FVmugmW4DX+ANvA==
+X-Developer-Key: i=wiz28@protonmail.com; a=openpgp;
+ fpr=201C0C0D542241C3AB8A0A1951481E2CB03BF45A
+X-Endpoint-Received: by B4 Relay for wiz28@protonmail.com/default with
+ auth_id=1862
+X-Original-From: Sourajyoti Basak <wiz28@protonmail.com>
+Reply-To: wiz28@protonmail.com
+Content-Transfer-Encoding: 7bit
 
-Enable the Ethernet node on the Talos EVK board.
-Configure the RGMII PHY, its reset GPIO, and its interrupt.
+From: Sourajyoti Basak <wiz28@protonmail.com>
 
-Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
+The IdeaPad 3 15ALC6 Ub (82KU) implements DYTC version 4, but it is not
+in ideapad_dytc_v4_allow_table, so no platform profile is registered
+unless ideapad_laptop.allow_v4_dytc=Y is passed. Without it the driver
+logs "DYTC_VERSION 4 support may not work" and desktop tools report that
+power profiles are not supported.
+
+Add the machine to the allow table. Match on the product version so that
+only the tested variant is covered.
+
+With the parameter set on 7.4-rc6, the same all-core load under
+low-power, balanced and performance settled at about 14, 17 and 24 W
+package power, with the fan levelling off at 2800, 3200 and 3800 RPM.
+
+Tested with the for-next driver built as a module against 7.4-rc6 on
+BIOS GLCN68WW: with this change the three profiles appear without the
+parameter.
+
+An AI assistant (Claude) helped write the test script and
+draft this message.
+
+Signed-off-by: Sourajyoti Basak <wiz28@protonmail.com>
 ---
- arch/arm64/boot/dts/qcom/talos-evk.dts | 43 ++++++++++++++++++++++++++++++++++
- 1 file changed, 43 insertions(+)
+Details of the load test mentioned in the commit message: all cores
+loaded for 150 s per profile, on AC power, after 60 s of idle, one run
+each. Averages over the last minute:
 
-diff --git a/arch/arm64/boot/dts/qcom/talos-evk.dts b/arch/arm64/boot/dts/qcom/talos-evk.dts
-index 2ec3710a227a..2a9e52028e3e 100644
---- a/arch/arm64/boot/dts/qcom/talos-evk.dts
-+++ b/arch/arm64/boot/dts/qcom/talos-evk.dts
-@@ -112,6 +112,33 @@ vreg_v5p0_out: regulator-v5p0-out {
- 	};
+  profile      clock     package  CPU temp  fan
+  low-power    2.85 GHz  14 W     61 C      2800 RPM
+  balanced     3.03 GHz  17 W     66 C      3200 RPM
+  performance  3.42 GHz  24 W     76 C      3800 RPM
+
+With this patch and without the parameter, Fn+Q switches profiles, the
+selected profile is kept across suspend to RAM, and switching works
+after resume.
+
+Other 15ALC6 owners report needing the same parameter:
+https://discuss.cachyos.org/t/lenovo-ideapad-3-15alc6-power-profiles-unavailable-until-adding-ideapad-laptop-allow-v4-dytc-y/32862
+
+I only have the Ub variant, so I have limited the match to it. If
+someone with the other variant can confirm with their DMI strings, it
+could be broadened.
+
+Independent of my pending battery series:
+https://patch.msgid.link/20261213-ideapad-battery-temp-v1-0-af629d1e50ba@protonmail.com
+---
+ drivers/platform/x86/lenovo/ideapad-laptop.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/platform/x86/lenovo/ideapad-laptop.c b/drivers/platform/x86/lenovo/ideapad-laptop.c
+index a28e7f8df..feaff5eb4 100644
+--- a/drivers/platform/x86/lenovo/ideapad-laptop.c
++++ b/drivers/platform/x86/lenovo/ideapad-laptop.c
+@@ -1187,6 +1187,13 @@ static const struct dmi_system_id ideapad_dytc_v4_allow_table[] = {
+ 			DMI_MATCH(DMI_PRODUCT_VERSION, "V14 G2 ITL")
+ 		}
+ 	},
++	{
++		/* Ideapad 3 15ALC6 Ub */
++		.matches = {
++			DMI_MATCH(DMI_SYS_VENDOR, "LENOVO"),
++			DMI_MATCH(DMI_PRODUCT_VERSION, "IdeaPad 3 15ALC6 Ub")
++		}
++	},
+ 	{}
  };
  
-+&ethernet {
-+	pinctrl-0 = <&ethernet_default>, <&ethernet_phy_intr>,
-+		    <&ethernet_phy_reset>;
-+	pinctrl-names = "default";
-+
-+	phy-handle = <&rgmii_phy>;
-+	phy-mode = "rgmii-id";
-+
-+	status = "okay";
-+
-+	mdio {
-+		compatible = "snps,dwmac-mdio";
-+		#address-cells = <1>;
-+		#size-cells = <0>;
-+
-+		rgmii_phy: ethernet-phy@1 {
-+			compatible = "ethernet-phy-ieee802.3-c22";
-+			reg = <0x1>;
-+
-+			interrupts-extended = <&tlmm 121 IRQ_TYPE_LEVEL_LOW>;
-+			reset-gpios = <&tlmm 105 GPIO_ACTIVE_LOW>;
-+			reset-assert-us = <11000>;
-+			reset-deassert-us = <70000>;
-+		};
-+	};
-+};
-+
- &i2c1 {
- 	clock-frequency = <400000>;
- 	status = "okay";
-@@ -193,3 +220,19 @@ &sdhc_2 {
- 
- 	status = "okay";
- };
-+
-+&tlmm {
-+	ethernet_phy_intr: ethernet-phy-intr-state {
-+		pins = "gpio121";
-+		function = "gpio";
-+		drive-strength = <8>;
-+		bias-disable;
-+	};
-+
-+	ethernet_phy_reset: ethernet-phy-reset-state {
-+		pins = "gpio105";
-+		function = "gpio";
-+		drive-strength = <16>;
-+		bias-pull-up;
-+	};
-+};
 
--- 
-2.34.1
+---
+base-commit: 08682ae9f796869bd78bb579e5b56d05ff2aca34
+change-id: 20261215-ideapad-dytc-82ku-da6d5f8063ae
+
+Best regards,
+--  
+Sourajyoti Basak <wiz28@protonmail.com>
+
 
