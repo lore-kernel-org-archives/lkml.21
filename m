@@ -1,101 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797373666;
-	b=HxRUtrGR/Sc0kBknTBs+oXrZ7pprCjWLON+hs00uBOcjx62FsnRU6bDt5v0vUT33IvwV
-	 0OAZDrN87+eKvaO9PyLzp67rzrYfl0fylfJ9VAAJ0xOUl/mRBP1fOKRoRMtUrgvSdI10p
-	 IXMD+ULUztp6WHSxtkZjxj7Zk42l1dZRwbmAxfV902jQljYWw+UxXBuTdYpik9pu1ODHs
-	 DyUj2Ls/dEpkx0Web8fjCZGi40eflK2qzxgp6qPHjtd4Ob+OJF1UsjF66svMJSLo10L8X
-	 qNLRyqL8/wvZGAeDYBa36htZ1A6KhDNq/YYWzIrS+EjrWAVYjJFH5cYCJ3NaTjIXXHA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797373666;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.182
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797373732;
+	b=OsClWD6HfvRUn4/dpYlsnNCwk00XXnc7Ev7UxBKuZg86Vp9SbSe3iPsWNq1HLrVhG9Zv
+	 rSEHzSHmP71HgWUDljk6X2a6JOJTU0tEu3Mg/FlYqLbPnW19rlqUW0tYx4goaPrf7M8bx
+	 DAZ8IJ6+hWnX4wtNPIYuMg9mlr9dagh1GOepWKP3+KHU+kwOtzdY2bwyLqniHOwFimBaW
+	 gNeE0lwkNUDTil52L+WNj7OVBZxqvAfwX7FD2VrPx0Rq3YMpAj9pPepvPluwAKwQQQZrO
+	 6tCqwT1oiC+KFg35JfZBTNSKBFbqibZ+Qedy3RAS+vxY9/mXwj8ya3A46l9i5EPBZrQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797373732;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=jVd1m+hFoZv4cqOa+Jgw9NtoNFrJ9srEiPn8JJd+XAE=;
-	b=u1EITzZBpbGqtLS/5mSEWLqDEFyc1F+QINoa6LHdRhRa+yEiC9zTdDrLotEEI2xrkBer
-	 i2JY0LD6/qtLYLeF9xP7bficI7srGeMhCoyq5O16GMDziB8cNaQcsYTelbhnmKHW8LM18
-	 uwxw4YyfMLg8/ToZDYHNlYkR9QW/5Kx5xoJ1FcTduuA3J7K+dC1U2XVnAupZ3d8Dy8WTk
-	 Em9LoGBuNtf/qdXmC98pIovsCIotChpbPAFn7oB3x6J04MDFzguNSUul6zZWvH1lSbS7Z
-	 7D5wnoloWSXeYRHYoagJvZ8/3E4MGlSQIgCRld4Psyvpd4XussbK95C+wt9SeLXZoEw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nadox.se;
-	spf=pass smtp.mailfrom=nadox.se;
-	dkim=pass header.d=nadox.se header.i=@nadox.se header.a=rsa-sha256 header.s=google header.b=NxnlgjF4;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.50
-Received: from mail-ed1-f50.google.com (mail-ed1-f50.google.com [209.85.208.50])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=+ZMsWBUYgY2vC7uu4cgFktxnpvX83pusdmkgvmblFeQ=;
+	b=uAv3iO5BL95CuiLOqyycRlYD3Y/QqxIK5QeS6vRcOXmTzAd5jtYsFPRiTanlLfsIFQWd
+	 E/ULm97FRq1sfkTngLgF6y1N6N7Anjngk2weMCmoEWiB1VJ+NZTgXr6JEdSlyabf8KW0n
+	 efugAehb0I7sgrSwAElSC0MUtaoyb9NzLR7qnkXw0PjQzfM3w2HZPR10238sCmmgakw28
+	 mawUQu5+/PpDnL5IUGD9KeO3GS9NMFws+aMvJHjZzZqG6QkuBOGefIC/q5RbydGdhNs0t
+	 e/6GoMU0rmm78mBPzaoFS1X+9102xgNM0dTLtipb/RRKWXa63elxYuL4zYErczizkEA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=dubeyko.com;
+	spf=pass smtp.mailfrom=dubeyko.com;
+	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JvF93Y7k;
+	arc=none smtp.remote-ip=209.85.128.182
+Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9667D606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:27:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9667D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nadox.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nadox.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93AE8606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:28:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 93AE8606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nadox.se header.i=@nadox.se header.a=rsa-sha256 header.s=google header.b=NxnlgjF4
-Received: by mail-ed1-f50.google.com with SMTP id 4fb4d7f45d1cf-6b8b20b2538so1486932a12.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:27:45 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797373664; cv=none;
-        d=google.com; s=arc-20260327;
-        b=AkwcEvpcbeivexUxUFGzy9CWwXJNVZew+nzMxaJqElOKcnzaSrrbG60XVarfB07ICN
-         XZ0Vp9YFeXAy4r0ToFbyA+AbgW0LnnLNZwIXyEQy2lV/gEY2DXYFztJDq3NUnqhLAf6s
-         frWhb4GCXIyHAN28pgtPqKZZ7MKGmd9dNYbmp6q+Wozt/+/1f1xyOCDVdWawP7iARQWn
-         2IpGTvHcUSndeignq3PyUoL/sUAmlqmAxkJaAMNaR6KhW1Wz/2y5TpqIWbO8BO6Dyegg
-         7noDxcrDcX0u0gD8xRD+7EvWiITzCvVRKj8DEpKiFd5COv1oB8uB5DrAEJpxfFoyiz+4
-         nwGg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=jVd1m+hFoZv4cqOa+Jgw9NtoNFrJ9srEiPn8JJd+XAE=;
-        fh=HIzmcTNRAyAQukhqfRGLEFg+ZFtYGUtT1dunFzqQTY4=;
-        b=YctX8X7IdKQcHKq7N6mQCEGuuF2NbYBjkHJ9IIYo+ce6Ioo0E0kutyoLTZAfR4wEGN
-         o911iXzxv9xoxMY++4zxg4du3cEfvPQ5g6hFHel0EjwMC1vgkfQ/uVUbbyys+6dlJDP+
-         gM76JOl2VKlld7/yBLWL3Gbk7dn6M6ubLcZG68osBxPwbQXhtTMIRn8p8bd0yQX8IOGu
-         FBhBr/SjLKktlndFKoDqkj58w5B/oN5CQghwNqdvQ4DSfwMrRrtR+jF+7Dr7gvhAAJPm
-         M1T2fIHG+Dqa4PTFGZGZrdojHTAoNZt3bHpIuZIRZnW1ArwKkcNWcVBLloNtEhPKsXhO
-         badg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=JvF93Y7k
+Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b76a7ecf59so14518537b3.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:28:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=nadox.se; s=google; t=1797373664; x=1797978464; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jVd1m+hFoZv4cqOa+Jgw9NtoNFrJ9srEiPn8JJd+XAE=;
-        b=NxnlgjF4jd98mI8i3nHDUbBqke/7hDqLPGpX+TAg7syMXmd0uqkoK9sj/m0Y1kEMqD
-         gT138qW5b8V8ibmG2Dp8TrAloMbiRYWFde8iteGOgjtdS35HkPHIpWlmoCmPXYvb6fwz
-         6b4g4aUocuEbQgqW3vKnSOKYdgvgHMtZdwbSDVItnijfUzJwB7fjA4KEkyg6mtgALJ+n
-         oUpMBvWfnscRRCIWITpfQyl/A0VJaaKbE3O/OWAVCnSwM/TnRNKMa5v6dfqi76tjPUsV
-         FF+qys4okUebA+X4+9i4h735Thc4WZjzhiSRgVhXT+mOh9RFWfgFXTMIe0E/JQJYt+eN
-         J1Xw==
+        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797373730; x=1797978530; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+ZMsWBUYgY2vC7uu4cgFktxnpvX83pusdmkgvmblFeQ=;
+        b=JvF93Y7kn1rqMjZWzCmEHaaR2qbgGs9HPgNl83zXAPvYdcA0PyzcIZBrIBS9z3Yrrt
+         jnXx1dbTXX9oWPPQWIDvw3y4sx1+4JaFdzEqXNsxo8xMz2J496II30VSh0rOOqP94BvH
+         tHd907lZdYrK5v+EcsfpwaYGS2FDuphNIZIw034hnlGSj8wjPskKYn9OcabJfiGlMVBx
+         5zmSR65lqt1W0m/pzWlEXRljnbRDtGs/M39gqIq9WhNSMuzPInARKPn6fXh1f3Px7Ig7
+         l7Teix5lY/IucEz+L9OhnsJvrma4Sv/tdinthu+2bN81RUK2hK/k9GxLE+3T58ajBw7g
+         JsGw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797373664; x=1797978464;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jVd1m+hFoZv4cqOa+Jgw9NtoNFrJ9srEiPn8JJd+XAE=;
-        b=opr4zfDv0PiFLp8kZ4ANbcABXzLFzYLQEn7dMLbkK8BZHlgtpzWdYbpkvEFg07SMBZ
-         2DpRGKEkB2UTb1Go9WZxZBdLMs629wuNyhnDBn0U3RucuW7MI2OxvhgiKgZn8Swk1gvF
-         kP9LraffKAwLmlLAM5QhUbJsY67YoCZ8DNrYlQNJx6WMZkqxJhnZxySsfm4suG5z+vl0
-         s/DxHcHVD5FWbhSOIwPBnvN8hsfu14hMy6mZ6nN2ZcNaEDj8nX7r6lwBv92yNInJNkJU
-         4X0jOxxgBIei/FNEKkIqlzuz+7vvp+elEINj/5Mon8qjUH52Mffz1G5cyruOqczib2hS
-         cK1Q==
-X-Forwarded-Encrypted: i=1; AL+hErFZD7Y8HTe8ySc4odBRxcDRjVMiu5RNGtVg3aO0AMsmKFObzW37CICHLnhn3wpWfqWNupiA4RiuJ6NS1uM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEbTeGu8GVtMF9UvzTBNo0CcX3fG92jJpvnxU/Dwyk7KcriSILK
-	eMCSIdUIsw60GUIvIeH1JSy6SsCk+RhtPqT6xrO1nC5icyBBqlIHe1TnlIrfJGRUA/fOxRE5wtR
-	Qs0/Fof0Er2tO4Tto9L0Yykx46eBXEZm1x0hixaeQ
-X-Gm-Gg: AZFdTZdoFR/089rSToe+vhI5LJjsXVqi4EfXFKDDsTl6lm2uVDHiolXmUQNtiNg2p2C
-	FQUra72EC9f7jASAnsCAT8jhhNQGlHRqiwyvxXs+yo31Jk0+LQAvVpBiEWJ+K5RfaHJDPWCWy5c
-	tQqHCbb6bcMe3gVGgTBy9JYcF8jysD3ndYWWu7qanLfRMag1Hdee4Yj2XhBn0UOvKUXtATbcdwk
-	5MMEm3ALA+5QoA8Oa1FYJTwe2QOz8GTdia6Dn0Zbs5fXNtU2rRfHYXX3j8Ziok9hdSmC/OUV2tw
-	WKFWYsYm8QugNmmT2k2KMQDbvBOPLVnK4bI8YlFtQcXLlr6LTXMXzivTDus68d9358tLoCxQ5FJ
-	wLw5ey3O7XJbKsH+g5biKgAFCPzXqQlBiDRHB86tvUR0lBbnSzjsFEm8TZkS8HOaTc+jYesmbWf
-	y9Y/W18Uaagez89rZQ3ham9mCmoKc6MsiJwxHcNT6eY5Mujfk+vJyjAwg=
-X-Received: by 2002:a05:6402:2102:b0:6b9:c43e:19e9 with SMTP id
- 4fb4d7f45d1cf-6c960b58a07mr229530a12.16.1797373663747; Tue, 15 Dec 2026
- 14:27:43 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797373730; x=1797978530;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=+ZMsWBUYgY2vC7uu4cgFktxnpvX83pusdmkgvmblFeQ=;
+        b=EfausUx8Lj2lU0jUR5aZF7WKrKsa2m9NU9y4xlspYkf7JqR34iVWQ4bUr2RXitmbzd
+         u2B0nx7YVVBmP0SbuW8Wjocy4R+mI3iFTM9RTC54B+c1o+CdmB4NW5Im3iNJx7oNUOPu
+         Pp6LTIZdQICGEOpmZY2+dS8bnhqeJESpB+mzDgysgxE8KOXqSZQ0fYaJXihATyRbGJPi
+         xv+ThiHMy7wqsPuwN4upNkiHRWQwEcsYqt6MMAqNremSDt0IrRxoq2Z3EJ4oQJ4qHDNz
+         RAiP6IROpUDgoXHIMjoLB/BsTag2LsLmjJZkXy1DsPZfg5XXUaMDV1I4TyrGriyyjjUG
+         vhAg==
+X-Forwarded-Encrypted: i=1; AL+hErE2Ywb4m9U7tQvT7EcHxpsZJLmhwkbHhGyBWn5eEYamhfMw6bVFNi5C4eurQ4zZE+ZID9nJ3ELlGTER1vA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFMIwOI8QXJ8ssVm//9pJEVmoitShzbxx0Sb95R2qZ0JxOiBrvi
+	abYVS2wgss1VTZN1UWMU+d6lePMjracBDMw/XPMcGWfw/bngvcoOIApdSwuWqmrv2B4=
+X-Gm-Gg: AZFdTZc/2t+NNr3q2r/tUQ1B2HebO4FT86yeiUezND1opP57U+/5F2lT7Vilcm5wsZR
+	ZdPDrEWTYtr0GaQYAd+x39O6SYfBvpb0wsqEIoeIVfnHVS0lOZ8SWbwlNG8CKGfAEkDIZh+KkEZ
+	VyF9YTuHCwWoOdV356OVjesv/f5pZnar8kfT56Cb2ThE6nCpdFzXBDAOAtJqOuhLUvf98klyarL
+	nuKAZAruB2j3W9eOcwzz72gjb/mr7ty4UixiGQdq2JzMUn5rALenwho0cQ88Fegl+UHa3QnC3lO
+	6XHMMs1LxlOQ+GQ1zuTKBOzR74zN01DNzDzGnYks3QM5sEmhiN0qxHmfccHOC5sbeZyJAWkIFa5
+	oomDu50EzBBPGftRo2dzilGgn4ljp9G+nE3xVSoUr0ovyctp/j9sARlVTSRN/kn2oc80LWphfz3
+	U/xNPrBfRDM7E2LS8JsLXt/CIjSeNN0r6yApUbsYT8BXhgOCNLBYg3depEBM/ZHlEqx9II+6LC9
+	XfCaZ45Szpn+c0wvj+/XFOwyyM2abDcGWYEsEwyDRLuiptfbIsqHjMiTAJvwjx2uyjFNLTnhMlt
+	pyJfKEGlF6GMEVLFAzqHyRu1E+hsMl4clzu/VntxGzFQTdkkkzEKyj3boRU/+PiwZ/Dr9MlzBul
+	Qqy+nP4NQ6vS+kj+vfxDscbW4pBxO8eZ1Cvo9kkTUCG4PECaLUuVyS5VDmq2YW3O6uot3ohadlN
+	gRE5HMhMrFXKhqlOke2fYlxwUWeJZg+jk7eVXg8A==
+X-Received: by 2002:a05:690c:e185:20b0:8b7:a3d6:3413 with SMTP id 00721157ae682-8b7bf25819emr68207b3.12.1797373730382;
+        Tue, 15 Dec 2026 14:28:50 -0800 (PST)
+Received: from ?IPv6:2600:1700:6476:1430:98a2:b0d2:672c:983? ([2600:1700:6476:1430:98a2:b0d2:672c:983])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a84634e9sm15727187b3.32.2026.12.15.14.28.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 14:28:49 -0800 (PST)
+Message-ID: <5c95b15019a6a446deb05c83a20461213388c0f1.camel@dubeyko.com>
+Subject: Re: [PATCH v3] hfs: avoid reusing occupied CNIDs after deletion
+From: Viacheslav Dubeyko <slava@dubeyko.com>
+To: Hengyu Liang <hengyul@cs.unc.edu>
+Cc: John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>, Yangtao Li
+	 <frank.li@vivo.com>, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Tue, 15 Dec 2026 14:28:47 -0800
+In-Reply-To: <20261211174312.2170864-1-hengyul@cs.unc.edu>
+References: <20261211174312.2170864-1-hengyul@cs.unc.edu>
+Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
+ keydata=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
+ NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,66 +136,613 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215-drm-max-bpc-v1-1-e2c4d070045e@nadox.se> <ayFwANyYfKsZjL6X@houat>
-In-Reply-To: <ayFwANyYfKsZjL6X@houat>
-From: =?UTF-8?Q?Andr=C3=A9_Jerleke_=2D_NaDox?= <andre@nadox.se>
-Date: Tue, 15 Dec 2026 23:27:30 +0100
-X-Gm-Features: Aa3M54rLNTWaAn8gUONthotUx2pWUXzeadZWK1rTTebx4436EwwpWLzlYBaw9jw
-Message-ID: <CAMN5SjaCtwsiqs3B0xjxEmvuVsHbhnUDPdKOnrvEbAMZXW3x_w@mail.gmail.com>
-Subject: Re: [PATCH] drm/atomic-helper: Don't force a modeset if "max bpc" changes
-To: mripard@kernel.org
-Cc: maarten.lankhorst@linux.intel.com, tzimmermann@suse.de, airlied@gmail.com, 
-	simona@ffwll.ch, dri-devel@lists.freedesktop.org, 
-	intel-gfx@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026, Maxime Ripard wrote:
-> > If "max bpc" changes, connectors_changed gets set, and that always
-> > causes a full modeset. i915 and amdgpu compare the old and the new stat=
+On Fri, 2026-12-11 at 12:43 -0500, Hengyu Liang wrote:
+> Commit a06ec283e125 ("hfs: add logic of correcting a next unused
+> CNID")
+> made hfs_correct_next_unused_CNID() lower the next CNID after the
+> newest file or directory is deleted. It takes the CNID of the last
+> file or directory record in the catalog as the largest CNID in use.
+>=20
+> However, catalog records are sorted by parent ID and name, not by
+> CNID, so the next CNID can be one that is still in use. As of now,
+> creating a file after deleting the newest one can fail with EEXIST.
+> Commit 6592287869bf ("hfs: fix incorrect inode ID assignment in
+> hfs_new_inode()") exposed this issue.
+>=20
+> The issue can be reproduced on a freshly formatted HFS volume with:
+>=20
+> =C2=A0=C2=A0=C2=A0 mkdir z
+> =C2=A0=C2=A0=C2=A0 touch a b
+> =C2=A0=C2=A0=C2=A0 rm b
+> =C2=A0=C2=A0=C2=A0 touch c
+>=20
+> Without this change, the result is:
+>=20
+> =C2=A0=C2=A0=C2=A0 touch: cannot touch 'c': File exists
+>=20
+> With it, c is created.
+>=20
+> Keep the largest CNID of the records in and below each catalog node
+> in memory, in leaf nodes and in index nodes, so that the root node
+> gives the largest CNID in use. Adding a record raises it in the nodes
+> above, and removing the record with the largest CNID makes them
+> compute it again.
+>=20
+> Fixes: a06ec283e125 ("hfs: add logic of correcting a next unused
+> CNID")
+> Cc: stable@vger.kernel.org
+> Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+> Signed-off-by: Hengyu Liang <hengyul@cs.unc.edu>
+> ---
+> Changes in v3, from Viacheslav's review of v2:
+> - max_cnid =3D=3D HFS_INVALID_CNID (new constant) means "not computed
+> yet",
+> =C2=A0 instead of the HFS_BNODE_MAX_CNID flag; computed values start from
+> =C2=A0 HFS_FIRSTUSER_CNID - 1.
+> - Read the record as hfs_cat_rec; inline helper for the catalog leaf
+> =C2=A0 node check.
+> - No insert argument: the leaf's value is computed again after the
+> =C2=A0 change and compared with the old one; the walk up is bounded by th=
 e
-> > and skip modesets that aren't needed, but they only clear mode_changed,
-> > so it doesn't help in this case.
->
-> Then it might be what we need to fix.
+> =C2=A0 tree height.
+> - -EFSCORRUPTED, struct comment in one place, @child renamed to
+> =C2=A0 @uncomputed, empty lines; the `<` check is unchanged.
+> - v2:
+> https://lore.kernel.org/r/20261112110128.4082071-1-hengyul@cs.unc.edu
+>=20
+> Tested in KVM with KASAN on hfs for-next: deleting 8000 files newest
+> first takes 11.9 s without the patch and 0.43 s with it, and a debug
+> build that compares every cached value with the records after each
+> change found no mismatch.
+>=20
+> =C2=A0fs/hfs/brec.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=
+=C2=A0=C2=A0=C2=A0=C2=A0 | 198
+> +++++++++++++++++++++++++++++++++++++
+> =C2=A0fs/hfs/btree.h=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0=C2=A0=C2=A0 |=C2=A0=C2=A0 9 +-
+> =C2=A0fs/hfs/catalog.c=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=
+=A0=C2=A0 |=C2=A0 94 ++----------------
+> =C2=A0include/linux/hfs_common.h |=C2=A0=C2=A0 1 +
+> =C2=A04 files changed, 215 insertions(+), 87 deletions(-)
+>=20
+> diff --git a/fs/hfs/brec.c b/fs/hfs/brec.c
+> index 1ca1ee9f73ef..72e2ad43142f 100644
+> --- a/fs/hfs/brec.c
+> +++ b/fs/hfs/brec.c
+> @@ -62,6 +62,199 @@ u16 hfs_brec_keylen(struct hfs_bnode *node, u16
+> rec)
+> =C2=A0	return retval;
+> =C2=A0}
+> =C2=A0
+> +static inline bool hfs_bnode_is_catalog_leaf(struct hfs_bnode *node)
+> +{
+> +	return node->tree->cnid =3D=3D HFS_CAT_CNID && node->type =3D=3D
+> HFS_NODE_LEAF;
 
-Hi Maxime,
+I would like to check that node and node->tree is valid pointers for
+any case.
 
-Thanks for looking at it. I checked that, and I don't think i915 can
-clear connectors_changed. It sets it on purpose when it wants a full
-modeset that the fastset check must not skip, for example in
-intel_modeset_commit_pipes_for_atomic_state() (used for link
-retraining), in reset_link_commit() in intel_tc.c, and in
-intel_dp_initial_fastset_check() for an unsupported link rate. If
-the fastset check cleared connectors_changed, those would turn into
-fastsets.
+> +}
+> +
+> +/*
+> + * Compute max_cnid of a catalog node: the largest CNID of the file
+> and
+> + * directory records of a leaf node, or the largest max_cnid of the
+> children
+> + * of an index node, starting from HFS_FIRSTUSER_CNID - 1. An index
+> record
+> + * holds the node number of a child, not a CNID. If a child has no
+> max_cnid
+> + * yet, return its node number in @uncomputed instead, so that the
+> caller
+> + * computes that child first.
+> + */
+> +static int hfs_brec_calc_max_cnid(struct hfs_bnode *node, u32
+> *uncomputed)
 
-> That's not the same thing though. max_bpc is the upper limit userspace
-> sets. output_bpc is the actual value used.
+I do not very like this uncomputed argument. Could we rework it? Maybe,
+we need to keep it into some structure that is not currently argument
+here?=20
 
-You're right, my comparison was wrong there.
+> +{
+> +	struct hfs_bnode *cnode;
 
-> As far as I'm concerned, the connector did change but the mode didn't
-> necessarily. So it's not really where it should be fixed imo, if it even
-> needs to be fixed.
+I don't if it's better. But, maybe, found_node?
 
-The kerneldoc of struct drm_crtc_state says that mode_changed,
-connectors_changed and active_changed "are intended to indicate whether
-a full modeset is needed, rather than strictly describing what has
-changed in a commit". That's why I picked mode_changed: a driver that
-doesn't compare the states still does the full modeset, and a driver
-that does can skip it when the result is the same.
+> +	u32 max_cnid =3D HFS_FIRSTUSER_CNID - 1;
+> +	hfs_cat_rec rec;
+> +	u16 off, len, keylen;
+> +	__be32 data;
 
-On this laptop the panel goes black for about a second at every login,
-because KWin sets "max bpc" when it starts. I first sent a workaround
-to KWin, and Xaver Hugl closed it with "The unnecessary modeset should
-be fixed in the driver rather than worked around in compositors."
+You are extracting node ID. So, node ID will be better than data name.
+Because, who knows what is data?
 
-If the helper isn't the right place, would you rather have the helper
-leave max_bpc to the drivers, like i915 already does for "Broadcast RGB"
-and the other properties in intel_digital_connector_atomic_check()?
-Then each driver that reads max_bpc would need to add it to its own
-check.
+> +	int i;
+> +
+> +	for (i =3D 0; i < node->num_recs; i++) {
+> +		len =3D hfs_brec_lenoff(node, i, &off);
+> +		keylen =3D hfs_brec_keylen(node, i);
+> +		if (!keylen || keylen + sizeof(data) > len)
+
+keylen =3D=3D 0?
+
+> +			return -EFSCORRUPTED;
+> +
+> +		off +=3D keylen;
+> +		len -=3D keylen;
+> +
+> +		if (node->type =3D=3D HFS_NODE_LEAF) {
+> +			hfs_bnode_read(node, &rec, off,
+> +				=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0=C2=A0 min_t(u16, len,
+> sizeof(rec)));
+
+Is it some error processing?
+
+> +
+> +			switch (rec.type) {
+> +			case HFS_CDR_DIR:
+> +				if (len < sizeof(rec.dir))
+
+Do we have some check already for this?
+
+> +					return -EFSCORRUPTED;
+> +				max_cnid =3D max(max_cnid,
+> be32_to_cpu(rec.dir.DirID));
+> +				break;
+> +			case HFS_CDR_FIL:
+> +				if (len < sizeof(rec.file))
+
+Ditto.
+
+> +					return -EFSCORRUPTED;
+> +				max_cnid =3D max(max_cnid,
+> be32_to_cpu(rec.file.FlNum));
+> +				break;
+
+Do we need default case here?
+
+> +			}
+
+Should we consider this logic as a function?=20
+
+> +
+> +			continue;
+
+This flow looks bad for my taste. Let's have something like this:
+
+switch (node->type) {
+case HFS_NODE_LEAF:
+   <logic>
+   break;
+
+case HFS_NODE_INDEX:
+   <logic>
+   break;
+
+default:
+   return error;
+}
+
+> +		}
+> +
+> +		hfs_bnode_read(node, &data, off, sizeof(data));
+> +		cnode =3D hfs_bnode_find(node->tree,
+> be32_to_cpu(data));
+> +		if (IS_ERR(cnode))
+> +			return PTR_ERR(cnode);
+> +
+> +		if (cnode->height !=3D node->height - 1) {
+> +			hfs_bnode_put(cnode);
+> +			return -EFSCORRUPTED;
+> +		}
+> +
+> +		if (cnode->max_cnid =3D=3D HFS_INVALID_CNID) {
+> +			cnode->parent =3D node->this;
+> +			*uncomputed =3D cnode->this;
+
+I still don't quite follow what this uncomputed means.
+
+> +			hfs_bnode_put(cnode);
+> +			return 0;
+> +		}
+
+Should we consider this logic as a function?=20
+
+> +
+> +		max_cnid =3D max(max_cnid, cnode->max_cnid);
+> +		hfs_bnode_put(cnode);
+> +	}
+> +
+> +	node->max_cnid =3D max_cnid;
+> +	return 0;
+> +}
+> +
+> +/* Forget max_cnid of all nodes of the tree */
+> +static void hfs_btree_drop_max_cnid(struct hfs_btree *tree)
+
+When do we need this logic? Which case require this?
+
+> +{
+> +	struct hfs_bnode *node;
+> +	int i;
+> +
+> +	spin_lock(&tree->hash_lock);
+> +	for (i =3D 0; i < NODE_HASH_SIZE; i++) {
+> +		for (node =3D tree->node_hash[i]; node; node =3D node-
+> >next_hash)
+> +			node->max_cnid =3D HFS_INVALID_CNID;
+> +	}
+> +	spin_unlock(&tree->hash_lock);
+> +}
+> +
+> +/*
+> + * Records have been added to or removed from @node. If it is a
+> catalog leaf
+> + * node, compute its max_cnid again and update max_cnid of its
+> parents: a
+> + * larger value raises it, and a parent that may have lost its
+> largest CNID
+> + * has to compute it again.
+> + */
+> +static void hfs_brec_update_max_cnid(struct hfs_bnode *node)
+
+Can we survive without returning error?
+
+> +{
+> +	struct hfs_btree *tree =3D node->tree;
+> +	u32 old_max =3D node->max_cnid;
+> +	u32 new_max, uncomputed, this, parent;
+
+Ditto. This uncomputed...
+
+> +	unsigned int height;
+> +	bool more;
+> +
+> +	if (!hfs_bnode_is_catalog_leaf(node))
+> +		return;
+> +
+> +	if (hfs_brec_calc_max_cnid(node, &uncomputed)) {
+
+Ditto. This uncomputed...
+
+> +		hfs_btree_drop_max_cnid(tree);
+
+Why should we drop everything? If we cannot calculate, then it sounds
+like serious issue. No?
+
+> +		return;
+> +	}
+> +
+> +	new_max =3D node->max_cnid;
+> +	if (new_max =3D=3D old_max)
+
+If there is no change, then why have we done the searching of new max
+CNID?
+
+> +		return;
+> +
+> +	this =3D node->this;
+> +	parent =3D node->parent;
+> +
+> +	for (height =3D node->height + 1; height <=3D tree->depth &&
+> parent; height++) {
+> +		node =3D hfs_bnode_find(tree, parent);
+> +		if (IS_ERR(node))
+> +			break;
+> +
+> +		more =3D true;
+> +		if (node->max_cnid =3D=3D HFS_INVALID_CNID) {
+> +			/* computed when it is needed */
+> +		} else if (new_max > node->max_cnid) {
+> +			node->max_cnid =3D new_max;
+> +		} else if (old_max =3D=3D HFS_INVALID_CNID ||
+> +			=C2=A0=C2=A0 (new_max < old_max && node->max_cnid <=3D
+> old_max)) {
+> +			/* the leaf node may have held the largest
+> CNID */
+> +			node->max_cnid =3D HFS_INVALID_CNID;
+
+If we have valid max CNID, then why have we changed it to
+HFS_INVALID_CNID?
+
+> +		} else {
+> +			/* the parents do not change */
+> +			more =3D false;
+> +		}
+> +
+> +		this =3D node->this;
+> +		parent =3D node->parent;
+> +		hfs_bnode_put(node);
+> +
+> +		if (!more || this =3D=3D tree->root)
+> +			return;
+> +	}
+> +
+> +	/* a parent could not be reached */
+> +	if (this !=3D tree->root)
+> +		hfs_btree_drop_max_cnid(tree);
+
+Ditto. Why?
+
+> +}
+> +
+> +/*
+> + * hfs_btree_max_cnid()
+
+This is useless. Let's remove it.
+
+> + *
+> + * Find the largest CNID of the file and directory records of the
+> catalog
+> + * tree. It is max_cnid of the root node. max_cnid is not stored on
+> disk,
+> + * so walk down to the nodes that do not have it and compute it from
+> the
+> + * bottom up.
+> + */
+> +int hfs_btree_max_cnid(struct hfs_btree *tree, u32 *max_cnid)
+
+Why not return max_cnid? If we have error, then we can return
+HFS_INVALID_CNID.
+
+> +{
+> +	struct hfs_bnode *node;
+> +	u32 nidx =3D tree->root;
+> +	u32 uncomputed;
+
+Ditto. This uncomputed...
 
 Thanks,
-Andr=C3=A9
+Slava.
+
+> +	int res =3D 0;
+> +
+> +	*max_cnid =3D HFS_FIRSTUSER_CNID - 1;
+> +
+> +	while (nidx && !res) {
+> +		node =3D hfs_bnode_find(tree, nidx);
+> +		if (IS_ERR(node))
+> +			return PTR_ERR(node);
+> +
+> +		uncomputed =3D 0;
+> +		if (node->max_cnid =3D=3D HFS_INVALID_CNID)
+> +			res =3D hfs_brec_calc_max_cnid(node,
+> &uncomputed);
+> +
+> +		if (res || uncomputed) {
+> +			nidx =3D uncomputed;
+> +		} else if (nidx =3D=3D tree->root) {
+> +			*max_cnid =3D node->max_cnid;
+> +			nidx =3D 0;
+> +		} else {
+> +			/* a node that was read again has lost its
+> parent */
+> +			nidx =3D node->parent ? node->parent : tree-
+> >root;
+> +		}
+> +
+> +		hfs_bnode_put(node);
+> +	}
+> +
+> +	return res;
+> +}
+> +
+> =C2=A0int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32
+> entry_len)
+> =C2=A0{
+> =C2=A0	struct hfs_btree *tree;
+> @@ -131,6 +324,7 @@ int hfs_brec_insert(struct hfs_find_data *fd,
+> void *entry, u32 entry_len)
+> =C2=A0skip:
+> =C2=A0	hfs_bnode_write(node, fd->search_key, data_off, key_len);
+> =C2=A0	hfs_bnode_write(node, entry, data_off + key_len, entry_len);
+> +	hfs_brec_update_max_cnid(node);
+> =C2=A0	hfs_bnode_dump(node);
+> =C2=A0
+> =C2=A0	/*
+> @@ -195,6 +389,7 @@ int hfs_brec_remove(struct hfs_find_data *fd)
+> =C2=A0	hfs_dbg("rec %d, len %d\n",
+> =C2=A0		fd->record, fd->keylength + fd->entrylength);
+> =C2=A0	if (!--node->num_recs) {
+> +		hfs_brec_update_max_cnid(node);
+> =C2=A0		hfs_bnode_unlink(node);
+> =C2=A0		if (!node->parent)
+> =C2=A0			return 0;
+> @@ -240,6 +435,7 @@ int hfs_brec_remove(struct hfs_find_data *fd)
+> =C2=A0	 * Remove the obsolete offset to free space.
+> =C2=A0	 */
+> =C2=A0	hfs_bnode_write_u16(node, end_off, 0);
+> +	hfs_brec_update_max_cnid(node);
+> =C2=A0
+> =C2=A0	hfs_bnode_dump(node);
+> =C2=A0	if (!fd->record)
+> @@ -322,6 +518,8 @@ static struct hfs_bnode *hfs_bnode_split(struct
+> hfs_find_data *fd)
+> =C2=A0	}
+> =C2=A0	new_node->num_recs =3D node->num_recs - num_recs;
+> =C2=A0	node->num_recs =3D num_recs;
+> +	/* the records that move to the new node may hold the
+> largest CNID */
+> +	node->max_cnid =3D HFS_INVALID_CNID;
+> =C2=A0
+> =C2=A0	new_rec_off =3D tree->node_size - rec_size;
+> =C2=A0	new_off =3D node_desc_size;
+> diff --git a/fs/hfs/btree.h b/fs/hfs/btree.h
+> index 1f703f2c53d8..926b51606dde 100644
+> --- a/fs/hfs/btree.h
+> +++ b/fs/hfs/btree.h
+> @@ -49,7 +49,12 @@ struct hfs_btree {
+> =C2=A0	int node_hash_cnt;
+> =C2=A0};
+> =C2=A0
+> -/* A HFS BTree node in memory */
+> +/*
+> + * A HFS BTree node in memory
+> + *
+> + * @max_cnid: catalog tree: largest CNID in the records in and below
+> the node,
+> + *	HFS_INVALID_CNID if it has not been computed yet
+> + */
+> =C2=A0struct hfs_bnode {
+> =C2=A0	struct hfs_btree *tree;
+> =C2=A0
+> @@ -61,6 +66,7 @@ struct hfs_bnode {
+> =C2=A0	u16 num_recs;
+> =C2=A0	u8 type;
+> =C2=A0	u8 height;
+> +	u32 max_cnid;
+> =C2=A0
+> =C2=A0	struct hfs_bnode *next_hash;
+> =C2=A0	unsigned long flags;
+> @@ -140,6 +146,7 @@ extern u16 hfs_brec_lenoff(struct hfs_bnode
+> *node, u16 rec, u16 *off);
+> =C2=A0extern u16 hfs_brec_keylen(struct hfs_bnode *node, u16 rec);
+> =C2=A0extern int hfs_brec_insert(struct hfs_find_data *fd, void *entry,
+> u32 entry_len);
+> =C2=A0extern int hfs_brec_remove(struct hfs_find_data *fd);
+> +extern int hfs_btree_max_cnid(struct hfs_btree *tree, u32
+> *max_cnid);
+> =C2=A0
+> =C2=A0/* bfind.c */
+> =C2=A0extern int hfs_find_init(struct hfs_btree *tree, struct
+> hfs_find_data *fd);
+> diff --git a/fs/hfs/catalog.c b/fs/hfs/catalog.c
+> index 490c5e130da3..d650ae8e72c3 100644
+> --- a/fs/hfs/catalog.c
+> +++ b/fs/hfs/catalog.c
+> @@ -271,11 +271,8 @@ void hfs_set_next_unused_CNID(struct super_block
+> *sb,
+> =C2=A0static
+> =C2=A0int hfs_correct_next_unused_CNID(struct super_block *sb, u32 cnid)
+> =C2=A0{
+> -	struct hfs_btree *cat_tree;
+> -	struct hfs_bnode *node;
+> -	s64 leaf_head;
+> -	s64 leaf_tail;
+> -	s64 node_id;
+> +	u32 max_cnid;
+> +	int res;
+> =C2=A0
+> =C2=A0	hfs_dbg("cnid %u, next_id %lld\n",
+> =C2=A0		cnid, atomic64_read(&HFS_SB(sb)->next_id));
+> @@ -285,88 +282,13 @@ int hfs_correct_next_unused_CNID(struct
+> super_block *sb, u32 cnid)
+> =C2=A0		return 0;
+> =C2=A0	}
+> =C2=A0
+> -	cat_tree =3D HFS_SB(sb)->cat_tree;
+> -	leaf_head =3D cat_tree->leaf_head;
+> -	leaf_tail =3D cat_tree->leaf_tail;
+> -
+> -	if (leaf_head > leaf_tail) {
+> -		pr_err("node is corrupted: leaf_head %lld, leaf_tail
+> %lld\n",
+> -			leaf_head, leaf_tail);
+> -		return -ERANGE;
+> -	}
+> -
+> -	node =3D hfs_bnode_find(cat_tree, leaf_tail);
+> -	if (IS_ERR(node)) {
+> -		pr_err("fail to find leaf node: node ID %lld\n",
+> -			leaf_tail);
+> -		return -ENOENT;
+> -	}
+> -
+> -	node_id =3D leaf_tail;
+> -
+> -	do {
+> -		int i;
+> -
+> -		if (node_id !=3D leaf_tail) {
+> -			node =3D hfs_bnode_find(cat_tree, node_id);
+> -			if (IS_ERR(node))
+> -				return -ENOENT;
+> -		}
+> -
+> -		hfs_dbg("node %lld, leaf_tail %lld, leaf_head
+> %lld\n",
+> -			node_id, leaf_tail, leaf_head);
+> -
+> -		hfs_bnode_dump(node);
+> -
+> -		for (i =3D node->num_recs - 1; i >=3D 0; i--) {
+> -			hfs_cat_rec rec;
+> -			u16 off, len, keylen;
+> -			int entryoffset;
+> -			int entrylength;
+> -			u32 found_cnid;
+> -
+> -			len =3D hfs_brec_lenoff(node, i, &off);
+> -			keylen =3D hfs_brec_keylen(node, i);
+> -			if (keylen =3D=3D 0) {
+> -				pr_err("fail to get the keylen: "
+> -					"node_id %lld, record index
+> %d\n",
+> -					node_id, i);
+> -				return -EINVAL;
+> -			}
+> -
+> -			entryoffset =3D off + keylen;
+> -			entrylength =3D len - keylen;
+> -
+> -			if (entrylength > sizeof(rec)) {
+> -				pr_err("unexpected record length: "
+> -					"entrylength %d\n",
+> -					entrylength);
+> -				return -EINVAL;
+> -			}
+> -
+> -			hfs_bnode_read(node, &rec, entryoffset,
+> entrylength);
+> -
+> -			if (rec.type =3D=3D HFS_CDR_DIR) {
+> -				found_cnid =3D
+> be32_to_cpu(rec.dir.DirID);
+> -				hfs_dbg("found_cnid %u\n",
+> found_cnid);
+> -				hfs_set_next_unused_CNID(sb, cnid,
+> found_cnid);
+> -				hfs_bnode_put(node);
+> -				return 0;
+> -			} else if (rec.type =3D=3D HFS_CDR_FIL) {
+> -				found_cnid =3D
+> be32_to_cpu(rec.file.FlNum);
+> -				hfs_dbg("found_cnid %u\n",
+> found_cnid);
+> -				hfs_set_next_unused_CNID(sb, cnid,
+> found_cnid);
+> -				hfs_bnode_put(node);
+> -				return 0;
+> -			}
+> -		}
+> -
+> -		node_id =3D node->prev;
+> -		hfs_bnode_put(node);
+> -
+> -	} while (node_id >=3D leaf_head);
+> +	res =3D hfs_btree_max_cnid(HFS_SB(sb)->cat_tree, &max_cnid);
+> +	if (res)
+> +		return res;
+> =C2=A0
+> -	return -ENOENT;
+> +	hfs_dbg("max_cnid %u\n", max_cnid);
+> +	hfs_set_next_unused_CNID(sb, cnid, max_cnid);
+> +	return 0;
+> =C2=A0}
+> =C2=A0
+> =C2=A0/*
+> diff --git a/include/linux/hfs_common.h b/include/linux/hfs_common.h
+> index eb119a1c565f..8604869cd4e2 100644
+> --- a/include/linux/hfs_common.h
+> +++ b/include/linux/hfs_common.h
+> @@ -135,6 +135,7 @@
+> =C2=A0#define HFS_FLG_INVISIBLE	0x4000
+> =C2=A0
+> =C2=A0/* Some special File ID numbers */
+> +#define HFS_INVALID_CNID	0	/* no valid CNID */
+> =C2=A0#define HFS_POR_CNID		1	/* Parent Of the Root */
+> =C2=A0#define HFSPLUS_POR_CNID	HFS_POR_CNID
+> =C2=A0#define HFS_ROOT_CNID		2	/* ROOT directory */
+>=20
+> base-commit: d536283b12c4597f8fc8cc65a034edb8753a9880
