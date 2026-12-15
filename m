@@ -1,60 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797295017;
-	b=UFkS9KfqQGTGC16ONHS2DBPCmKdeRfBuxYs5yIkFO1w0yDkNzGaRuqSQ8YLQ2rOHPhTz
-	 XJ86mpFnZNeZtyowtCE5f6HVFBjSdX87nGYqt44CegEAWYYvIWctLzcvugZKFu6x2DBmz
-	 1JxVvdpNAg2absWSnWRv8kM6Aay1ajzBzH9IzIRA5OWxxiTNU2Xng7D4WxRFGMDeJ3YJE
-	 r6e2W4TEYIcIeSIQtV/1EP/e6Q07pm1bankDxvRbDVNKRhYm3MPNBtMkfhZvqhTRX9l/U
-	 luV+oGMQ891X6C5VTLcJPyWHne52+lNTZkMoD/dneHgVs5QnURPAO9XjQj3/l6ZspMw==
+	t=1797295069;
+	b=T73NN7POVURN6DMBbXRilYmM9R/xJ669hCtFcBHCJBwSNP+ZDEMOAPiK9PUZTWWyFWP5
+	 mIxvbomiIfddRToKxocMNzDWQ/B+NeoJh53C4olX9nxBsqeFm5a/+kD2pcpIOtxcv0dxa
+	 8O6YrgE/UAP7AWAmw2r961JJu7Kq4LFanM8vhN1q3OipMhjvZ7SjCFFeko0seRW7+UHfz
+	 zkniw7EzDRZX9PYHc7e+aUUJAghF0heIZXC9PLftTAkUIabZcNZ2RUIXZmldruHXucWw7
+	 hUsBk5aYLii6e9AQwFdcECSVWvv/0wpsRjK26A5l6h9zdNhHA2DsmCamqcSU/okenXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295017;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=/QuRBKJZzdp4sOL60ybTf2vEWCG6Caw0o0FXot6DrOI=;
-	b=M71c/I1f16E2DdvGnkZAGWrMj1GscHj5XSIeCAHMzyIcw3yOXRvtOEggqP9498Qx8yhL
-	 2lrdRR159LSpqgiCUd0b9zzyXvB0W6Jei83HFFnEi8rbApSIA2O7PZDfMuK3z6vWA1WZ9
-	 J5xO4f+1Nl2pioEsuGBGNK3t5Thj+9wpjtW8AjxNbw2Ddd+eRrzw8bV8DeLGA24hx8kpr
-	 XcQjtdY2RphWIwfG5Hcy7trGpQt6kwegGrBKc/LuzdMu8tzI0wfcVmFH2h2ewszuDlZ4T
-	 dBbUaG70PN3xwh8bZkP/bc5/JY23nJ8beT6DX9q7UcCquYSMZabIAU/29e7HuxeUiMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797295069;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=RXF1rr+HNRLWsmaQT5X+baFs4T2T8P5Ego6cX8VVuHc=;
+	b=4WpADmRr1cu4SGSPLOwZznrxit901I3gN53JJTZFXTZdBd32pkGghi3Ssu1266cUk4Cj
+	 k1th2sGrlACz6yUNLSH6Fof0L+Ce/fphde0FLP4urd2UOi/IkYd1m4YDoA1GU4IXVjx2K
+	 CgwDc7Cs9EtNukf4tc80rRfMaWPMqU1uZnOlgrSwO1sC8IL1p+io52s5Humpbi6fMP+d4
+	 Qkt9VAlmHb827yPw6wSjKzu7r4P/XWD64ysJPB+DKlKokmcPXixqOip3bPK9k7CzIRjF7
+	 LVMeCC0PStxA872G1xD4ePUoaYpGIuc4DYP/l3vuSQh5+a8UAhoKCc/JTqSDd9p9Tlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WhoIfAbG;
-	arc=none smtp.remote-ip=162.243.161.220
-Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 12DC8606A31D;
-	Tue, 15 Dec 2026 00:36:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12DC8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQULsPKo;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B12E1606A31D;
+	Tue, 15 Dec 2026 00:37:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WhoIfAbG
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=/QuRB
-	KJZzdp4sOL60ybTf2vEWCG6Caw0o0FXot6DrOI=; b=WhoIfAbGSgodTBTF8ZJ5j
-	jAShcN6/qgwoFRsGY110dTvDDBRQweQGZ6iro6h4ZEfJCv4yEY05RJywAOIxClxp
-	ZreezdrVxPpZeROSjtmx5NXVj1V5XJ022y/PDYMcr3a+55Y9lgPAq75OLXsy57Qo
-	jYc52h5vk4ct/kI/K+DZLk=
-Received: from jbt.. (unknown [59.66.223.33])
-	by web2 (Coremail) with SMTP id yQQGZQA3YWWTiyBr87SvAQ--.38000S2;
-	Tue, 15 Dec 2026 08:36:41 +0800 (CST)
-From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: netdev@vger.kernel.org,
-	Andreas Larsson <andreas@gaisler.com>,
-	sparclinux@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-Subject: [PATCH net-next v2] net: sunqe: fix TX_BUFFS_AVAIL() wraparound causing DMA buffer overwrite
-Date: Tue, 15 Dec 2026 08:36:34 +0800
-Message-ID: <20261215003634.725555-1-jbt24@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WQULsPKo
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 07EEE1F00936;
+	Tue, 15 Dec 2026 00:37:48 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797295069;
+	bh=RXF1rr+HNRLWsmaQT5X+baFs4T2T8P5Ego6cX8VVuHc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=WQULsPKoPTlrbhZVtyIo4qenDPbMOuirMjf1a3Mh5zkx6pen+l52aqzx+2cJyjEv/
+	 xO2qsaN85rQUhRvs+J+spHgqco7ruRiOdSlGxo7TZHmk21l+R5yUhAluNjajYi+Z6H
+	 lpfYH03EJoNRMZrZFHCGey5MUgCM4GMfmtEtChseXv0xKphTcVLEcL/IVfG+6+vcHr
+	 YmsfBl23LCU7CMnHkt4cFegWvSgTKVG0XzUqQ7W+nik8ZScSToGSKoHhLAAHHUjtpK
+	 jb3tC6gOksRGhkdEmfVtUENL8QR/eSUpHrFmJnhJKZC80O6FueFnYW4ROlQ/qfHmHy
+	 0GsLg+HlvlFFA==
+Date: Mon, 14 Dec 2026 18:37:46 -0600
+From: Rob Herring <robh@kernel.org>
+To: Patrice CHOTARD <patrice.chotard@foss.st.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Christophe Roullier <christophe.roullier@foss.st.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Russell King <linux@armlinux.org.uk>,
+	Simeon Marijon <simeon.marijon@foss.st.com>,
+	linux-stm32@st-md-mailman.stormreply.com,
+	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v7 02/10] dt-bindings: arm: stm32: allow TAMP nvram child
+ node for syscon
+Message-ID: <20261215003746.GA3351235-robh@kernel.org>
+References: <20261208-upstream_nvram_reworked-v7-0-d525bdd0b66b@foss.st.com>
+ <20261208-upstream_nvram_reworked-v7-2-d525bdd0b66b@foss.st.com>
+ <20261210204919.GA1880963-robh@kernel.org>
+ <4d12b26a-1f5c-42e8-888f-4506c7b17e8f@foss.st.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,91 +69,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yQQGZQA3YWWTiyBr87SvAQ--.38000S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxWr17uF1kuw13Kw4rAFy8uFg_yoW5Cw18pa
-	yYqayFvws3JryUKan5Aw48CFy3Zan7t34UWF48t34Fvr1fJF18ZF17KrW5KFnrZr48Wa4Y
-	9F40v398C3WDA37anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUPK14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
-	6r4UJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Cr
-	1j6rxdM2kKe7AKxVWUXVWUAwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY
-	62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWUAwAv7V
-	C2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0
-	x7Aq67IIx4CEVc8vx2IErcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxV
-	WUtVW8ZwCY02Avz4vE14v_twCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8
-	JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1V
-	AFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xII
-	jxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4
-	A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU
-	0xZFpf9x0JU2385UUUUU=
-X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAQEBDGsfrIni+wADsG
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <4d12b26a-1f5c-42e8-888f-4506c7b17e8f@foss.st.com>
 
-In sunqe, the hardware TX descriptor ring has TX_RING_MAXSIZE (256)
-entries indexed modulo 256 via NEXT_TX(), while only TX_RING_SIZE (16)
-TX packet buffers (tx_buf[]) are allocated and indexed via
-entry & (TX_RING_SIZE - 1). In TX_BUFFS_AVAIL(), the wrapped branch
-(tx_old > tx_new) computes tx_old - tx_new - 1, which assumes
-TX_RING_MAXSIZE == TX_RING_SIZE and overestimates free buffers by 240.
+On Mon, Dec 14, 2026 at 03:43:38PM +0100, Patrice CHOTARD wrote:
+> 
+> 
+> On 12/10/26 21:49, Rob Herring wrote:
+> > On Tue, Dec 08, 2026 at 03:13:20PM +0100, Patrice Chotard wrote:
+> >> The STM32 TAMP node (compatible "st,stm32-tamp", "syscon", "simple-mfd")
+> >> exposes its backup registers through an nvram child node described by
+> >> nvmem/st,stm32-tamp-nvram.yaml. That requires the TAMP node to carry
+> >> "#address-cells", "#size-cells", "ranges" and an "nvram@..." child.
+> >>
+> >> st,stm32-syscon.yaml uses "additionalProperties: false" and disallowed
+> >> these properties for the TAMP variant, so wiring the nvram provider into
+> >> the DTSI made "make dtbs_check" fail on every STM32MP TAMP node:
+> >>
+> >>   tamp@46010000 (st,stm32-tamp): 'nvram@46010100', 'ranges' do not match
+> >>   any of the regexes: '^phy@2[48]00$', '^pinctrl-[0-9]+$'
+> >>
+> >> Allow "#address-cells", "#size-cells", "ranges" and the nvram child on
+> >> the TAMP node, without making them required since the nvram child is
+> >> optional. The other syscon variants stay strict: "ranges" and the nvram
+> >> child are only allowed on TAMP, and the addressing properties only on
+> >> TAMP and on the STM32MP23/25 syscfg, which keep requiring them.
+> >> "#size-cells" may be 1 or 2: the STM32MP21 soc bus uses two size cells
+> >> while the other STM32MP SoCs use one.
+> >>
+> >> Signed-off-by: Patrice Chotard <patrice.chotard@foss.st.com>
+> >> ---
+> >>  .../bindings/arm/stm32/st,stm32-syscon.yaml        | 37 ++++++++++++++++++++--
+> >>  1 file changed, 34 insertions(+), 3 deletions(-)
+> >>
+> >> diff --git a/Documentation/devicetree/bindings/arm/stm32/st,stm32-syscon.yaml b/Documentation/devicetree/bindings/arm/stm32/st,stm32-syscon.yaml
+> >> index a559f8b03b84..b1fed82540f8 100644
+> >> --- a/Documentation/devicetree/bindings/arm/stm32/st,stm32-syscon.yaml
+> >> +++ b/Documentation/devicetree/bindings/arm/stm32/st,stm32-syscon.yaml
+> >> @@ -43,13 +43,19 @@ properties:
+> >>      const: 1
+> >>  
+> >>    "#size-cells":
+> >> -    const: 1
+> >> +    enum: [1, 2]
+> > 
+> > You have more than 2^32 worth of nvram? Use ranges to go from 2 
+> > parent cells to 1 cell.
+> 
+> Hi Rob
+> 
+> right, i will use ranges.
+> 
+> > 
+> >> +
+> >> +  ranges: true
+> >>  
+> >>  patternProperties:
+> >>    "^phy@2[48]00$":
+> >>      type: object
+> >>      $ref: /schemas/phy/st,stm32-usb2phy.yaml
+> >>  
+> >> +  "^nvram@[0-9a-f]+$":
+> >> +    type: object
+> >> +    $ref: /schemas/nvmem/st,stm32-tamp-nvram.yaml
+> >> +
+> >>  required:
+> >>    - compatible
+> >>    - reg
+> >> @@ -76,6 +82,9 @@ allOf:
+> >>                - st,stm32mp23-syscfg
+> >>                - st,stm32mp25-syscfg
+> >>      then:
+> >> +      properties:
+> >> +        "#size-cells":
+> >> +          const: 1
+> >>        required:
+> >>          - "#address-cells"
+> >>          - "#clock-cells"
+> >> @@ -84,11 +93,33 @@ allOf:
+> >>          - phy@2800
+> >>      else:
+> >>        properties:
+> >> -        '#address-cells': false
+> >>          '#clock-cells': false
+> >> -        '#size-cells': false
+> >>          phy@2400: false
+> >>          phy@2800: false
+> >> +  - if:
+> >> +      properties:
+> >> +        compatible:
+> >> +          not:
+> >> +            contains:
+> >> +              const: st,stm32-tamp
+> >> +    then:
+> >> +      properties:
+> >> +        ranges: false
+> > 
+> > Are the phy nodes MMIO? If so, then 'ranges' should have been present 
+> > there.
+> 
+> The registers are MMIO, but they belong to SYSCFG and the PHY driver reaches
+> them only through the SYSCFG syscon regmap. ranges isn't required for the driver.
 
-Once tx_new wraps past 255 with tx_old > tx_new (e.g., tx_old = 250,
-tx_new = 9 with 15 descriptors in flight), TX_BUFFS_AVAIL() returns
-240 instead of 0. qe_start_xmit() fails to stop the queue and unmask
-TX interrupts; subsequent packets alias entry & 15 and
-skb_copy_from_linear_data() races with QEC DMA on live tx_buf[] slots
-(TXD_OWN set), silently corrupting in-flight frames and potentially
-leaking later packet payload onto the wire under an earlier frame's
-destination (e.g., entry 10 overwrites tx_buf[10] while qe_txd[250]
-is still in flight). The queue is not stopped until 255 descriptors
-are in flight; reclaiming even one descriptor then causes
-qec_interrupt() to wake the still-full queue and qe_tx_timeout() to
-skip the qe_init() reset on a TX hang.
+What driver? u-boot? bsd? zephyr? What Linux *currently* uses or not 
+doesn't matter.
 
-Fix the wrapped branch to subtract TX_RING_MAXSIZE and add
-(TX_RING_SIZE - 1), keeping signed arithmetic and preserving
-in_flight < TX_RING_SIZE across wraparound.
+> 
+> Nevertheless, adding "ranges = <0x0 0x44230000 0x10000>" in syscfg' snode describes
+> the hardware completely. If you prefer, i can add the ranges property ? 
 
-Found by a formal verification tool under development and confirmed by
-code inspection. Validated against unmodified sunqe.c/sunqe.h via an
-out-of-tree ARCH=um KUnit test with minimal SBus register shims
-reproducing the wraparound overwrite, premature queue wakeup, and
-skipped timeout reset. Built sunqe.o with W=1 for ARCH=sparc and
-ARCH=sparc64 (CONFIG_SUNQE=m) using GCC 13.3 without warnings; no
-physical SPARC SBus hardware is available for runtime testing.
+I do, that's why I asked.
 
-Signed-off-by: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
----
-Changes in v2:
-- Drop Fixes: and Cc: stable tags and target net-next.
-- No code changes.
-
-v1: https://lore.kernel.org/netdev/20261212162129.788304-1-jbt24@mails.tsinghua.edu.cn/
-
-Checked sibling drivers in drivers/net/ethernet/sun/ (sunbmac, sunhme,
-sungem, cassini): all wrap TX descriptor indices modulo their TX
-buffer/skb ring size, so none have this mismatch.
-
-AI tools assisted in writing the local KUnit reproducer and
-polishing the English commit message; I verified the bug, the
-fix, and all test builds myself.
-
- drivers/net/ethernet/sun/sunqe.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/net/ethernet/sun/sunqe.h b/drivers/net/ethernet/sun/sunqe.h
-index 300631e8ac..6e7e9dc5aa 100644
---- a/drivers/net/ethernet/sun/sunqe.h
-+++ b/drivers/net/ethernet/sun/sunqe.h
-@@ -299,7 +299,7 @@ struct qe_txd {
- #define TX_BUFFS_AVAIL(qp)                                    \
-         (((qp)->tx_old <= (qp)->tx_new) ?                     \
- 	  (qp)->tx_old + (TX_RING_SIZE - 1) - (qp)->tx_new :  \
--			    (qp)->tx_old - (qp)->tx_new - 1)
-+	  (qp)->tx_old + (TX_RING_SIZE - 1) - TX_RING_MAXSIZE - (qp)->tx_new)
- 
- struct qe_init_block {
- 	struct qe_rxd qe_rxd[RX_RING_MAXSIZE];
--- 
-2.43.0
-
+Rob
