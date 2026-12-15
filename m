@@ -1,58 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797318331;
-	b=4AhI+wyonvZ523pdM7UeY18OqXsM7m2cGjZ23iOKo465YCIga2pZub4I+LlPyEmexOZH
-	 Pjd89Z5GlDjsqEpJ0xrlL2wIbqF7IU6WWBXryQK99ik6x5VNlxWNfpe0+ToPr9Cst4y9B
-	 dpp4waqFt0GMyo1FdnmF5OrJFfJcQEliMee4LO2C5oYPWHHzKZF7lfugJwIM0ecTImrmG
-	 WG1YRm76yMZ8VcLLZzozXvPKJQ0/VMKJhDiuWtWgL6XAyNfrVrheEL2vtqxAEJIw6HGMG
-	 +GV7leee0/sI7svERXn2bkUd5NjEQwA+ysX0+k8ftjxdXdZHi0qUf3MAJabBD02B9YQ==
+	t=1797318369;
+	b=d1uCb5mvNcI14VVY2dI6pzEN6prcSpOA4gIl0f6G5aM+wnf9OYSkQbKSqDth8kdHJI1b
+	 xC6uY2LgI3mInzm0GDBHxWBulfa0Lf5Lzo1IgdWkDMaVtvc4tpJ8HrGMD+MDURA+FBLZ+
+	 qATQ2eMqgmyrH3B6wH+hoioWU1T7BUilw61DWS0Rqxgr+ixm6x5bEQzdgXZvOVDbznTNM
+	 LS9zg87ywlmmcfNcI9EnH9Sko8gdlGWdhGFOqmfImmJxGnl8eWKlgiKdoibkCT5U/H7c1
+	 SzSvATf6vFBan92Hw86wuKLoG+FeGabMJ2pBemUkIj1AX5Tdhrzxm3QiGQCxYAn1zeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797318331;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797318369;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=esAyE3oN774Jl/5tBH2HNxCSZeXEW+CtJW5OY8+6y88=;
-	b=DJ6ag3Kmzax9nEwU1Yh4d6iS7PxZ+JUjFzE31OTghgbLfklc4VMnzP/Dmq/OVeOgDS0q
-	 VNF/tCKLs5B3JPCFpyPRdkmFZa5u5+nI9h1QZDdUVCS+UOprC0DzudC3RouBOkJA3Gu86
-	 Bcdfn2qLntjRbTdMvADBglkETr7FekwYrrRA3jo/jZJ3nB97BJDPIdNIBE4RGa8lz9Fel
-	 KNmFbNMqlWw1VEH0PNnh/UkjM1ob2CxCYjG3YWmpw8VLZ1IFMGRiYXySTk4L+8bWgQOe1
-	 +svc6IHCgZcWLa7yuieoQooD888TLLyjLe95yi6MS3aeulY9tlYkfTNwgDn2T7NFgCg==
+	bh=bW9CsK+O6+Adf1APThm+jOteIOJRnHpIYsup3THnSQM=;
+	b=Xa3ce5jjsRGqnTCkmRg/RQ26lGontBhwJyWpBaH7tSMzl74aeLFx/MxrVSBRbSlQZDt1
+	 SAJ5LKRXp+hOzO3RSRLtCN7Q6CiN93UJ5BdDNBt+VE4B2X/SmEp1AzN+mqbEWBUWJuwV5
+	 jlKqhrR1RMqlHbXFoVq1WXWMAhAkM3p2mbwXpkL6Y4coCPiC6YPAS9C2KYlzndd4cfAub
+	 uiih+sR6i2CPpDm15MLxCbtjyN0Zk4XRkLolI+HgRR8yh5/NS5XftAqcfdE5kK1jANiy0
+	 cU+7V6D6CkTV1LNuE7KBfOSYBJnQ1z8+CFNyemlFlRFUTEtrn3etxF6QQRkvAQJJgdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGNRozeO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FwUlzGVe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51C4D606A31D;
-	Tue, 15 Dec 2026 07:05:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 519BF606A31D;
+	Tue, 15 Dec 2026 07:06:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cGNRozeO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2427B1F01564;
-	Tue, 15 Dec 2026 07:05:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FwUlzGVe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B83A91F00936;
+	Tue, 15 Dec 2026 07:06:08 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797318330;
-	bh=esAyE3oN774Jl/5tBH2HNxCSZeXEW+CtJW5OY8+6y88=;
+	s=k20260515; t=1797318369;
+	bh=bW9CsK+O6+Adf1APThm+jOteIOJRnHpIYsup3THnSQM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=cGNRozeO5ma7RKSWzxb5mBsUsCxWtHbJ3579qnAqlAPw7cYe0ujwACynvpQku2RC/
-	 F3Rn3riB421C2041QSaD538JcatR2LON9Yn1IQl+RAGx3QFQ7gfXh7YuY+7cOyROQI
-	 U49wuAIqj8ts1x5J77DLcpjNEBvsiFOL6z8PI4NodXSTeYzQ1G091OhZfe9E0JAyjC
-	 KwnaRZF5a/gTa0fpE57kZr70gWlJIAQ47IfQaVMn41ioHldEQaCzzUfffU5zfAJ7nr
-	 kHyMu1nl1wbcCfr5XN/I8+jd4XeQXD8B9GKGeEXKsWreoarQD23syYW1gyZp9OYkJ4
-	 NEDQjW86P6xZg==
-Date: Tue, 15 Dec 2026 09:05:23 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Heiko Carstens <hca@linux.ibm.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Lorenzo Stoakes <ljs@kernel.org>,
-	Uladzislau Rezki <urezki@gmail.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Gerald Schaefer <gerald.schaefer@linux.ibm.com>, linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org, linux-s390@vger.kernel.org
-Subject: Re: [PATCH v2] mm/vmalloc: Acquire init_mm read lock in vread_iter()
-Message-ID: <ayDmswwwNKO5UW0a@kernel.org>
-References: <20261214183458.976462-1-hca@linux.ibm.com>
+	b=FwUlzGVe9Z6+Ga0vTn6JCLBG/9EQB/byKPvh3htRwAxFKc98ZC69zjltroLGHm6SA
+	 DKdGtuYnl019EXJH8/BYsaGwrgLJ5daRslH130T8ds2YXdUkkU41eGFONVqw+pcCdl
+	 +BqXL+BImBZXMNrho8wx/YqG/BX+nkgw/tZ+labh2gUrNwyphiujC/01UVdJCv88v5
+	 dHDM3yfbiFmRhUbyIY0AVHHF0Asn5WSsyJzNh85PoAUqMuBDQbFobqoq+Oa7ovPdhx
+	 AG/rqN/ppULEQaHrMKADi5FiV9zsOqZ1jYv4lI1kGGXV2Qb/j+1cd5VFzRQH44Z6U0
+	 eBWNv46C5sS6A==
+Date: Mon, 14 Dec 2026 23:06:07 -0800
+From: Drew Fustini <fustini@kernel.org>
+To: "lianfeng.ouyang" <lianfeng.ouyang@starfivetech.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Borislav Petkov <bp@alien8.de>,
+	Tony Luck <tony.luck@intel.com>, Paul Walmsley <pjw@kernel.org>,
+	Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	linux-edac@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
+Subject: Re: [PATCH v2 1/2] dt-bindings: edac: Add RISC-V RERI error bank
+Message-ID: <ayDm34BWgoYMiDqv@thelio>
+References: <20261214073629.3042-1-lianfeng.ouyang@starfivetech.com>
+ <20261214073629.3042-2-lianfeng.ouyang@starfivetech.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,54 +64,82 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214183458.976462-1-hca@linux.ibm.com>
+In-Reply-To: <20261214073629.3042-2-lianfeng.ouyang@starfivetech.com>
 
-On Mon, Dec 14, 2026 at 07:34:58PM +0100, Heiko Carstens wrote:
-> Reading /proc/kcore calls vread_iter(), which walks kernel page tables
-> via vmalloc_to_page() -> __vmalloc_to_page() without holding any lock.
+On Mon, Dec 14, 2026 at 03:36:28PM +0800, lianfeng.ouyang wrote:
+> From: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
 > 
-> Concurrent page table modifications, e.g. via set_memory(), can lead to
-> use-after-free races when page tables are collapsed / freed.
+> Add a binding for the error banks that implement the RISC-V RAS
+> Error-record Register Interface (RERI). An error bank logs the errors
+> detected by a hardware component in its error records, and signals them
+> with a high-priority and a low-priority RAS signal. Each error source of
+> the component is wired to one error record of the bank.
 > 
-> This was reported by Sashiko [1] on a patch series which enables large
-> vmalloc mappings for s390:
+> The RERI registers do not tell which error source a record belongs to.
+> Describe the component with the standard "label" property and the error
+> sources with "riscv,record-names", one name per record, so that an error
+> can be attributed to the hardware that reported it.
 > 
-> "
-> __set_memory() holds only init_mm.mmap_lock, while /proc/kcore reads
-> live vmalloc and module areas through read_kcore_iter() -> vread_iter()
-> -> aligned_vread_iter() -> vmalloc_to_page() without taking
-> init_mm.mmap_lock.  Live initialized areas such as BPF program packs
-> (alloc_new_pack()) call set_memory_rox() while visible to vread_iter().
+> The first user is the StarFive JHB100 SoC, which collects the SRAM ECC
+> and datapath parity errors of its partitions in RERI error banks. Its
+> error banks are clocked and reset by the Peripheral-1 clock and reset
+> generator. They do not record errors while the clock is gated or the
+> reset is asserted, and asserting the reset clears the error records.
 > 
-> CPU0 (set_memory_rox)              CPU1 (/proc/kcore)
-> __set_memory()                     read_kcore_iter() -> vread_iter()
->   mmap_write_lock(&init_mm)          aligned_vread_iter()
->   ...                                  __vmalloc_to_page()
->   collapse_pmd_page()                    pmd = pmd_offset(pud, addr)
->                                          ptep = pte_offset_kernel(pmd, addr)
->     pmdp_replace_kernel(pmdp, ...)
->     vmem_pte_free(pmd_deref(old))
->                                          pte = ptep_get(ptep)
->                                            <-- use-after-free
-> "
+> Signed-off-by: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
 > 
-> Address this by acquiring the mmap read lock of init_mm in vread_iter().
-> This pairs with the write lock held in the page table collapse paths (e.g.
-> cpa_collapse_large_pages()), similar to what x86 __text_poke() does via
-> poke_vmalloc_pages() when walking vmalloc pages.
-> 
-> [1] https://lore.kernel.org/all/sashiko-outbox-252751@kernel.org/
-> 
-> Fixes: 41d88484c71c ("x86/mm/pat: restore large ROX pages after fragmentation")
-> Signed-off-by: Heiko Carstens <hca@linux.ibm.com>
-
-Reviewed-by: Mike Rapoport (Microsoft) <rppt@kernel.org>
-
 > ---
-> 
->  mm/vmalloc.c | 5 +++++
->  1 file changed, 5 insertions(+)
+> Changes in v2:
+> - Make it a common binding for RERI error banks: rename it to
+>   riscv,reri.yaml, add the "riscv,reri" fallback compatible and rename
+>   "starfive,record-names" to "riscv,record-names" (Drew)
 
--- 
-Sincerely yours,
-Mike.
+Thanks for making this a common binding.
+
+> - Add the clocks and resets properties, required for the JHB100
+>   (Sashiko)
+> ---
+>  .../devicetree/bindings/edac/riscv,reri.yaml  | 96 +++++++++++++++++++
+>  1 file changed, 96 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/edac/riscv,reri.yaml
+[..]
+> +required:
+> +  - compatible
+> +  - reg
+> +  - interrupts
+> +  - interrupt-names
+
+This requires both interrupts for every error bank, but RERI does not
+say how the RAS signals are wired. I think interrupts and
+interrupt-names should only be required for the JHB100.
+
+> +  - label
+> +  - riscv,record-names
+> +
+> +allOf:
+> +  - if:
+> +      properties:
+> +        compatible:
+> +          contains:
+> +            const: starfive,jhb100-reri
+> +    then:
+> +      required:
+> +        - clocks
+> +        - resets
+
+Add the interrupt properties here.
+
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +  - |
+> +    #include <dt-bindings/clock/starfive,jhb100-crg.h>
+> +    #include <dt-bindings/reset/starfive,jhb100-crg.h>
+> +
+> +    reri@130e0000 {
+
+The node name should be generic so I think edac@ would be better.
+
+Thanks,
+Drew
