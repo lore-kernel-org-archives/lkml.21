@@ -1,73 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797361009;
-	b=2LkGV5eBgNZ9TbyYqOsAyF7CTlZiqZxHEzINKGwUJX2spadNlytaL2uKCuzKveA/rY+S
-	 PdYFisBdewidVsj7uhPNdYM5zz69Gr04QHwCIZQmdKzNYG7p0YFMicqz9G1eOogVKFBFH
-	 sB8tardU3IDE7y5HKmjvuCAy6U2NZPPV0yoQ0tG92UWR768Z4TR4FphI3qgwgeaICQDwZ
-	 2DhEB7dIaBxgIMTWb72454F24GykMypg6sQo3dniVu8u3SD94/GV84MYFFZ7rO5a4q/Y1
-	 tnnCJ7FH3yYQVqiSLs6INyKm3sTUSuVLUFABVdAntIPCHDHaW+8ROSnfw1k7qDWExAA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797361009;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Scanned-By;
-	bh=iepLTNSRg8eioJQTOdyBQ9+V5JqXaRLNMYuUJY/yMg4=;
-	b=dotAFfa+wNjlLjfv4sD2R+qeAeQuPVgptKWtrwUzaO0iX617Cqk4Jn0wR23ufaPCjMu7
-	 gY6kh40Y9iyhAZHHm+Y0/NflbhfqvVfg4aPFRsMtTzDBiB+intM1dr4DiSLwivxfmI0R+
-	 yuy/2giknVTKzgFcwNQrPss5HN8cKK3QpTIsdr6zWaiFAb/mDz2Bpm2XOpbQD3kg+KOSW
-	 27zwlqCNaBMvkxAd2MC7WcMLZWVS1xz2l0ZplAwGdUjCT1+cs3hWh/HDXl0Go+UjrGkxP
-	 Mk1fFNpRhS0Z2RNvG7ClRq23fF/vGrKbIkwbq2/4TfoFBGVP2ZljE9u6LAYkvB2MjEg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="OIvv6t/i";
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.56
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797361108;
+	b=fDN4sWYnShVyXC7yYRKSnkxVMwEWPnOXcQlIIB0v8R6OTaO00N+LJQDP5vmtPCR0LSBi
+	 Anqq3kEPDrxPvLCgBQB3f4GGR29QjkOExyaZJOPfCSipMYB1P1zx116XZcsxstk+wdbDC
+	 BY0MRksdel4AAIBeAXxCHLIXB82w8W8cBlY2bg3huGrKphYpNHthIyPHKoUo2hCJZ3Tw4
+	 e5/AwPaMQtiUcrGYLENh4vFYp/0gyQ6LQ7Qar07R2Bs5znzGdZWFP5MXG0ftlnamZtr1+
+	 4h2YLFVgbiX6Btwfs5bidfERzffTbW/EUVqCRxcitqpfBQIygwn+WcIQbUP6S3gcCrw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797361108;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:X-Mailer:Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:X-MS-Reactions:X-ClientProxiedBy:
+	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=kwGaR8jIBwONoT7kH5pDecPfYFZ5mKGbvgUEn3GfCDQ=;
+	b=PMJc61IbkZ8HMtdP26Y9UZqPec8a1UroeW9Dl+tnh36XUVtEMXgQS5VvIoZlxx1HrtT0
+	 143ArPPPSEP87OJjEApHTeGy3jyMPZ5XGOrLpg7LZU/YWJvgLxlMevDLK5U1fr3KavoFF
+	 HrXDTF4wdrQZYlbOtliZrQ1zlsH6DaalmlSEjc/T2Kzf7BKgyga09OleQ4bAmHIiuDPkS
+	 TC82lMxVgKwyHeldcg8U17+Zp8T8L9B9pLfLpF76IBifBUjZ4OeSHSTwQSdfM2AXuJdJH
+	 OBQwUZ1sN4jXq29JucgMGpXdGwAuOdZVryI/QlJt3lX7FYHzL5+q9RtBml1DtuWBtDQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ge4pCyIu;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.85.56
+Received: from BYAPR05CU005.outbound.protection.outlook.com (mail-westusazon11010056.outbound.protection.outlook.com [52.101.85.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 200BF606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:56:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 200BF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9493A606A32E
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:58:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9493A606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OIvv6t/i
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797361008;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=iepLTNSRg8eioJQTOdyBQ9+V5JqXaRLNMYuUJY/yMg4=;
-	b=OIvv6t/igYnVR+OsaGYdgdbcumAjQinUY6hSf+j/WSvQe/YccPiCqlj1drNiz/VA173hHX
-	LdhtHtLjBNPOiOBLaBcUpwIENqJkVArUs/pn4h92N0x/SctXFb0tCHZopQ4Bg+s2eK1rno
-	nfOA5shEwnlP7ThzDDhPTJCUWEMinGY=
-Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-144-HzSqtSLdM0uTDmnzck8krw-1; Tue,
- 15 Dec 2026 18:56:41 +0000
-X-MC-Unique: HzSqtSLdM0uTDmnzck8krw-1
-X-Mimecast-MFC-AGG-ID: HzSqtSLdM0uTDmnzck8krw_1797360999
-Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E0AE719560AD;
-	Tue, 15 Dec 2026 18:56:38 +0000 (UTC)
-Received: from bfoster (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 223091800BFA;
-	Tue, 15 Dec 2026 18:56:36 +0000 (UTC)
-Date: Tue, 15 Dec 2026 13:56:34 -0500
-From: Brian Foster <bfoster@redhat.com>
-To: Shida Zhang <zhangshida@kylinos.cn>
-Cc: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Christoph Hellwig <hch@infradead.org>,
-	"Darrick J . Wong" <djwong@kernel.org>, zhangshida2026@163.com
-Subject: Re: [PATCH v2] xfs: optimize getbmap with a cached refcount cursor
-Message-ID: <ayGNYmsX3G9hVrOQ@bfoster>
-References: <20261215140236.1182707-1-zhangshida@kylinos.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=ge4pCyIu
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=S8qwe8GQHSHKJ9RAhklGcSna63fAzjhroiwrietxUGj5pH+5J0EoPEhc/V/mEw5GUDaMmNyxbIY6lWF1iO3MA1ZmITLfFNkLO+90kNnj5T0X+FyLrcl460AGz5VsdhLC6aW2uRnF3/6gx8rFPJ4wyYdmm9meei0VpBRy3VpKQyBoVTa/DxfN64Lb3qGSSKoiTEgUlmC+cpJEW7iVH+GaQAuDrvAgtxzqU0XkHv/FsVwNNEIZsrOEQsTugxlAX5BmoUXU94lCS9tW1GkTkkdBOpJLHBhlUf0fcyLZOz3CWAtgvAFY+wt6xNM9KFPqzci/MQIOPVVROkB63RrgzOMhRA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=kwGaR8jIBwONoT7kH5pDecPfYFZ5mKGbvgUEn3GfCDQ=;
+ b=lI7qagJrKnos7UqRsOfO4HZmpCD+7yd5z+q2nTNPJNrcHYjVnIeCtr6Xx5hbRnkklNiIVrH5Ni/l4CTG9GWPk6nnNvI5FUZFfVzuQn9OJKTF+9lto0vm+WqoQYIExvDN0+xWemqwv3nl2vrDWgX7eTaCW/K7HGAGkkv2MdJvsq++UaEy+/pYEnYdF7awl06m0kGszTPPpzWAux/PMD3GOBM96u5dYVy4oHkRn6roO7BPV8+f4yJNPOO5PHgT+e4Nvf3sY192baEjRPeGFx9D8cdRyuOrfERvedUSRPswx2b7MQlB6SX2UxmlIipKklSJ+jQC0wqHgY44a+NVoCkahA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=kwGaR8jIBwONoT7kH5pDecPfYFZ5mKGbvgUEn3GfCDQ=;
+ b=ge4pCyIujxwGcDpn7vHqEw+HUM6uLtAcjoN07jzRDqGV7PruqirZg04UykSzmzpMR75xD8ORl7mTH1gNiasZcFJjcUpFctzjoi6RgXbdZzt+xpuIYkGsRQeOc67UrbG4DC85L3sLC6SrxXEnb1HmnZO7eYWXdIMTq0SQYsx5QWLRu7AjEvMnN21/qxaDiR+XLwaeLgfEz2kDsiM5gzhzhf1g2RMPppab4hnrZB4fknZKaU3xvujCR945HBzwBIqlO4DgrrHwNhgagdCuN7g0Jouv3l7EP0Ed4y5u0qcG8an5RvGDaE7wNn+Vwm2KoJ528E7lee4JszNGohIE+ZXmLA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com (2603:10b6:208:40e::7)
+ by SN7PR12MB7180.namprd12.prod.outlook.com (2603:10b6:806:2a8::5) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
+ 2026 18:58:20 +0000
+Received: from IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16]) by IA0PR12MB8374.namprd12.prod.outlook.com
+ ([fe80::d85f:4c87:ae84:3f16%4]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
+ 18:58:19 +0000
+From: Zi Yan <ziy@nvidia.com>
+To: Chris Mason <mason@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+ Kairui Song <kasong@tencent.com>, Yeoreum Yun <yeoreum.yun@arm.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang <ying.huang@linux.alibaba.com>,
+ Alistair Popple <apopple@nvidia.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm/migrate: unqueue a freed THP before dropping it
+Date: Tue, 15 Dec 2026 13:58:17 -0500
+X-Mailer: MailMate (3.0r7038)
+Message-ID: <C1EEB0AA-4A31-45E2-87AE-8819DD5C0A3B@nvidia.com>
+In-Reply-To: <20261215141331.35341-1-mason@kernel.org>
+References: <20261215141331.35341-1-mason@kernel.org>
+Content-Type: text/plain
+Content-Transfer-Encoding: quoted-printable
+X-MS-Reactions: disallow
+X-ClientProxiedBy: BL1PR13CA0364.namprd13.prod.outlook.com
+ (2603:10b6:208:2c0::9) To IA0PR12MB8374.namprd12.prod.outlook.com
+ (2603:10b6:208:40e::7)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,393 +102,159 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215140236.1182707-1-zhangshida@kylinos.cn>
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: IA0PR12MB8374:EE_|SN7PR12MB7180:EE_
+X-MS-Office365-Filtering-Correlation-Id: b32d55d9-d58c-4464-020f-08df5add6274
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|23010399003|7416014|366016|11063799006|5023799004|56012099006|22082099003|18002099003|10067099003|261021121427099003|261028144727099003|261021123027099003|261009223027099003|261026140227099003|261009221227099003|261102123227099003|261026121527099003|261022105027099003;
+X-Microsoft-Antispam-Message-Info:
+	HHm1oRXTHmLlaGnR+k9TuOekHi2De9lPRHlGoO0PUtCAKAPNGTbT9WmLT2cwiLWZ2VHNv/B3XjUvXOhn/U7oJyG0EdgEjFDw8l7cA7ApKohbR82O93MvQn/WwUiihcBSwkOZ09LIFqm8M/j4XQRC8qndjw0p/p6wCuWX2s29SN96XYCbqUafa2Rp+3TEs9PLx4VyZ1X2uDwjx2T4cj2qDHGI2L5T5Tte6ws5n0sNbG8qjxedLRcQawfOOiSbkeB01kh7x2YEf3Hy9Ax7qOoBL8IP5EMNDSco/m3G9c32apnPwc3lN5vz5ln099frFA+pEhvCy1sNoISi/3Oidc4nL0uDU5axXChe78fAbjCThugEuAOvmRViZSL/eFwHVKkoJqeZ6eeQRmYp4VNpoY5kuacgbHF8qwyXEv8+T+Ki9QYv/UKQnwUhuSWyOc1RYCXVQsqygSoIlz2SsnipKFMo/fTduMfbkB/00dBgFCHa6W2a70BuMbp1W08vAt6DztLZK8YZb86oIgW1PEdgHYfiFCayAILYE0ppX9Hl3sDIbkl7P3lWpZyJOWUWNFlyS3RveHuoylhYjBYogkISKB0/jF+CRAbeQH4bPVXzK55GeoKrCHqoaLKAiVuoj6LVoxgr92IdTJy9D1guppGUaomPSbAU+CYhKTkjVzJsAVTaKZ0=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:IA0PR12MB8374.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(23010399003)(7416014)(366016)(11063799006)(5023799004)(56012099006)(22082099003)(18002099003)(10067099003)(261021121427099003)(261028144727099003)(261021123027099003)(261009223027099003)(261026140227099003)(261009221227099003)(261102123227099003)(261026121527099003)(261022105027099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?fkQjRH0Djfix5rO4+JOgNSWPMm38AGm6aKRy2Z79VgFfoMVTc7aDeEFXwj9p?=
+ =?us-ascii?Q?KclKXk1h2um1N9aFDSWtMtkV0ov6BRBV9Mw+wf4ZUQAaiwW68SyR2C9VGI1k?=
+ =?us-ascii?Q?FAXiTQqR7+QCwyrDru5rv+fZ0Sa0Hav6PA/V/hthNVuWWNnBifLmMJbul9DX?=
+ =?us-ascii?Q?BKi2oewanzLzXuDO1fneMelySD5sVjnjW6KsrbAIgVRLntCZkdAq2meSDSbP?=
+ =?us-ascii?Q?J57PmF7cWeYsdtRNGNw5yfITGdtHb1MkeS3VyevvGpsa5tYVprWXVcDIYAGV?=
+ =?us-ascii?Q?vRTptpYFGWmR3IqTGtRBJ7DEJVh/a+Yh5QtP1h7jjLMiimlwINzeYo1sbOhN?=
+ =?us-ascii?Q?NTmAWox6los7WAI22DJ386JlJ1QhhX4320v0tBTcUxDFcfWFZi2+N/7bcsgj?=
+ =?us-ascii?Q?mxhxq/SWXS5A4N+03lcjTamCxHrrgshW51ZJR5dxkj7SOeeKV7X73UABmwP6?=
+ =?us-ascii?Q?gH8cU+uL3jcEMqt5qKooJeqrLwORoxqk+TqXE0dGiA+bXtOmo4rWu/vdcuMc?=
+ =?us-ascii?Q?RBeQcaVLAdEXf08rrxy41PFitR/2ufagOgVM8Tg+gaWGM+H8Ohh7FlOcmlTl?=
+ =?us-ascii?Q?W8t8Y+MYUzmiTdSMv4OJkVNtJTKzcpIcqHw+HEkx/2ksOAMCtkjZ1h+Qxkj8?=
+ =?us-ascii?Q?eizsmHLbbLWlMrTgsZJFWwHm9mcBofQn5ACmhiswSqOSI4uzBA79tV6uf+y/?=
+ =?us-ascii?Q?i2sQ8yi0e8tAtE3NG6/Zdh2I7FgbZBzOC1DskA2lp0lRPFd2upnEVYJefmND?=
+ =?us-ascii?Q?wmvQ+HnA/PIxAFpkMmcBZH2KGIFphMZS3RRxVNIdlZRlR8s1j5SbiZfguv1S?=
+ =?us-ascii?Q?h7x1O3PZSroUlfDAuWGvJ53h81YtpOURxPV0mkR609d8ymIX0qUupB97u/Vq?=
+ =?us-ascii?Q?UFCl57hgJaHa2eXbBDl+ev5XXp3b5sm400AWBRVONkjvANto0LppLqP+0+J1?=
+ =?us-ascii?Q?iL05x2Y3yIEdhnM+K3rUOucI2jXrIXo2a/FMFeAbcWLC2GeACBmNLP/d3FPA?=
+ =?us-ascii?Q?xXYwCBx20+NJSH+66OMbG2wLox7JzF/q/8zSarVd8/7Rslkr7zvX+6b2qRq9?=
+ =?us-ascii?Q?W/UOEfhdf06IlNOkz3572n5ZWm08UThaj3bVd3RJWuVy9FdT1VJCb6bWhUUB?=
+ =?us-ascii?Q?RQQ/jSjujRhJ/e81LYrB+bASxD3afZemHwQoYzIM0++PNkPrl5+r2mpCyjMS?=
+ =?us-ascii?Q?WL3kHhouyzumJdwz/vgZlLMbzndfBx8XZil7hKoZZT7tywHYMdyUUrWBthNQ?=
+ =?us-ascii?Q?m9VJB4/6PcQDA0zCSu25/MoKELUj7jDessTFvij1Mw4BQBDQzOE7W/pBBARz?=
+ =?us-ascii?Q?2hV2mFVLRFmVBQzi4faSBnLkwnMucKZPOPZV9o3AVe5TavCVZILJ5yeZ7wD3?=
+ =?us-ascii?Q?lOob3+LxZeN2ZMamY+8UZNO2jgqIQBq9Kk6t3mL8bnl7O5Vagg64IWSnDtr4?=
+ =?us-ascii?Q?q4+JFQtjXHmBdIOVBmvEsJ64fNX8ExBXVQXqBKN2Nm5iylOyoXt6xKv+QPb7?=
+ =?us-ascii?Q?0yygKyPCc1F96ZOcVkS7kjtYnr2uVtcIJO2AzVMQwEbbMCkbG2T5LemmJWZE?=
+ =?us-ascii?Q?Po7ZSN5WsZJ1XskzxD7wOIXBA6XGPpQyju0nrNJTk105PyTgWNs3eSZoo4mp?=
+ =?us-ascii?Q?SGjPHQmJNT66rcdwtW9Z4e0Fwk3twVCFUcVUZTO3GWE4PvpMYKYs4SshLHjP?=
+ =?us-ascii?Q?Z4qUXsWg+YpqzvgvfViEBExPiLNeAgaFAbRu2DOGyL8YEIYQ?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: b32d55d9-d58c-4464-020f-08df5add6274
+X-MS-Exchange-CrossTenant-AuthSource: IA0PR12MB8374.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 18:58:19.7767
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 5UJwoctSJ6WTzG3c13HgVdcjWH1PsNsNjc/uXEvflEnu+ZK/A6bRiK71kBsn1oWK
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SN7PR12MB7180
 
-On Tue, Dec 15, 2026 at 10:02:36PM +0800, Shida Zhang wrote:
-> GETBMAPX reports a file's extent map: filefrag, xfs_fsr defrag and
-> imaging/backup tools call it, and on a reflinked file it must mark which
-> extents are shared.
-> 
-> Every written extent pays two costs.  xfs_getbmap_report_one() calls
-> xfs_reflink_trim_around_shared(), which allocates and frees a refcount
-> btree cursor, and xfs_refcount_find_shared() searches the refcount btree
-> from the root via xfs_btree_lookup().  A fresh cursor re-reads the AGF
-> and root block each time; the search re-descends root to leaf even when
-> the answer is the next slot.
-> 
-> Keep one cursor per AG and use its position: look up once, cache the
-> record, then step forward with xfs_btree_increment() instead of
-> re-searching from the root.  This gives the same answer as
-> xfs_refcount_find_shared(), with O(1) memory.  The cursor is dropped
-> when the AG changes, before the AGF buffer is released, and at least
-> every XFS_REFLINK_SHARED_BATCH (128) extents so a long walk cannot hold
-> the AGF buffer and cursor lock indefinitely.  The cached cursor uses an
-> empty transaction (as xfs_ioc_getfsmap does) so btree reads take the
-> recursive buffer-lock path and a corrupt refcount btree cycle is reported
-> as -EFSCORRUPTED instead of self-deadlocking the walk.
-> 
-> One GETBMAPX call asks trim_around_shared() once per written extent:
-> thousands of questions per walk, all about the file's physical blocks.
-> 
-> Small example: a reflinked file with three written extents:
-> 
->   extent      answer      old code        new code
->   10-19       shared      alloc + lookup  lookup once, cache
->   20-29       shared      alloc + lookup  one step, cache hit
->   30-39       not shared  alloc + lookup  one step, no overlap
-> 
-> The forward pattern is the common case: the allocator places a file's
-> blocks near the previous extent and mostly increasing
-> (xfs_bmap_adjacent), and a reflinked file's shared extents are the
-> source file's own blocks.
-> 
-> The real workload: a 10000-written-extent reflinked file.  Old code:
-> ~10000 cursor allocs and ~10000 root-to-leaf descents per walk.  New
-> code: one cursor per AG and a cache hit or single forward step per extent.
-> 
-> Measured with a kernel-isolated GETBMAPX loop (mkfs -m rmapbt=1,reflink=1
-> -d agcount=4, v7.4-rc6, Kunpeng 920 + NVMe), mean of three interleaved A/B
-> runs, srcversion verified per leg:
-> 
->                       original    this patch
->   walk time           12911 us    2393 us  (5.4x)
-> 
-> The batch size trades lock-hold length against re-acquire cost.  A sweep
-> of sizes, same method:
-> 
->   batch extents    8     16    32    64    128   1024
->   speedup          3.0x  4.0x  4.9x  5.2x  5.5x  5.6x
-> 
+On 15 Dec 2026, at 9:50, Chris Mason wrote:
 
-Interesting optimization.. is the motivation purely fiemap performance
-or is there a higher level use case?
+> The deferred split shrinker oopses if it races with the migration of an=
 
-> 128 is the lowest size that keeps most of the win: ~97% of the peak
-> here and ~98% on the scattered file below, while 64 drops to ~91%.
-> 
-...
+> unmapped anonymous THP.
+>
+> A THP stays on the deferred split queue when it's isolated, unless
+> migration manages to split it. If the process races in with an unmap,
+> migration sees a refcount of 1, and drops the THP without putting it
+> back on the LRU. A shrinker that grabs the THP in between is left
+> with the last reference, and splits the THP as if it were on the LRU:
+>
+>   migrate_pages_batch()         deferred_split_scan()
+>     folio_ref_count() =3D=3D 1
+>                                   folio_try_get()
+>     list_del(&folio->lru)
+>     migrate_folio_done()
+>       folio_put() // 2 -> 1
+>                                   split_folio()
+>                                     folio_ref_freeze() // succeeds
+>                                     lru_add_split_folio()
+>                                       // oops on poisoned folio->lru
+>
+> This race was harmless until commit fea0f0ed65e8 ("mm/huge_memory: move=
+
+> anon_vma handling into the anon split helper") allowed splitting an
+> unmapped anonymous THP.
+>
+> The fix used here is to test a large folio's refcount by freezing it,
+> and to take the folio off the deferred split queue while it is frozen.
+>
+> Fixes: fea0f0ed65e8 ("mm/huge_memory: move anon_vma handling into the a=
+non split helper")
+> Signed-off-by: Chris Mason <mason@kernel.org>
 > ---
->  fs/xfs/xfs_bmap_util.c |  15 ++-
->  fs/xfs/xfs_iomap.c     |   3 +-
->  fs/xfs/xfs_reflink.c   | 239 ++++++++++++++++++++++++++++++++++++++---
->  fs/xfs/xfs_reflink.h   |  22 +++-
->  4 files changed, 260 insertions(+), 19 deletions(-)
-> 
-...
-> diff --git a/fs/xfs/xfs_reflink.c b/fs/xfs/xfs_reflink.c
-> index 466415a2fec..c18279c2ad4 100644
-> --- a/fs/xfs/xfs_reflink.c
-> +++ b/fs/xfs/xfs_reflink.c
-> @@ -134,6 +134,189 @@
-...
+> This is an AI generated fix for a regression in v7.4-rc1.
+>
+> I do have a repro for this one, happy to send if needed.
+>
+>  mm/migrate.c | 22 +++++++++++++++++++++-
+>  1 file changed, 21 insertions(+), 1 deletion(-)
+>
+> diff --git a/mm/migrate.c b/mm/migrate.c
+> index 7841968dd1f52..7a6d2115b1c53 100644
+> --- a/mm/migrate.c
+> +++ b/mm/migrate.c
+> @@ -1829,6 +1829,26 @@ static void migrate_folios_undo_unused(struct li=
+st_head *pending_folios,
+>  	list_splice(pending_folios, from);
+>  }
+>
 > +/*
-> + * Incremental variant of xfs_refcount_find_shared() for the getbmap shared
-> + * cache.  The getbmap extent walk visits extents in file offset order, which
-> + * for freshly written or reflinked files is also increasing physical order,
-> + * so the refcount cursor mostly advances forward.  Cache the record under the
-> + * cursor and the end of the consumed shared range (consumed_end): every
-> + * SHARED record before the cursor ends at or below consumed_end, so a query
-> + * at or beyond consumed_end is answered by advancing with xfs_btree_increment
-> + * instead of re-descending the btree from the root.  A backward jump, or a
-> + * forward jump more than XFS_REFLINK_SHARED_ADVANCE fsblocks ahead of the
-> + * cached record, repositions with one full lookup; this matches the per-extent
-> + * lookup cost and bounds the advance so a scattered layout cannot degenerate
-> + * to an O(N) scan per query.
+> + * Returns true if we hold the last reference to an isolated folio, an=
+d may
+> + * drop it without putting the folio back on the LRU.
 > + *
-> + * The refcount btree sorts SHARED records before COW records (the COW domain
-> + * is a high flag bit in the startblock key), so reaching a COW record or the
-> + * end of the btree means no SHARED records remain in the forward direction.
+> + * A large folio has to leave the deferred split queue for that. Other=
+wise
+> + * deferred_split_scan() could still take a reference, and split the f=
+olio as
+> + * if it were on the LRU.
 > + */
-> +static int
-> +xfs_reflink_find_shared_inc(
-> +	struct xfs_reflink_shared_cache	*cache,
-> +	xfs_agblock_t			agbno,
-> +	xfs_extlen_t			aglen,
-> +	xfs_agblock_t			*fbno,
-> +	xfs_extlen_t			*flen,
-> +	bool				find_end_of_shared)
+> +static bool folio_unqueue_if_last_ref(struct folio *folio)
 > +{
+> +	if (!folio_test_large(folio))
+> +		return folio_ref_count(folio) =3D=3D 1;
+> +
+> +	if (!folio_ref_freeze(folio, 1))
+> +		return false;
+> +	folio_unqueue_deferred_split(folio);
+> +	folio_ref_unfreeze(folio, 1);
 
-One thing that stands out to me on a first pass is how much high level
-logic this function seems to duplicate from xfs_refcount_find_shared().
-That makes me wonder whether it's worth having two such implementations,
-or whether we instead could have this as a core implementation and let
-the oneshot use case wrap it. Hm?
+This freeze -> unfreeze -> folio_put() sequence still allows
+speculative-gets after unfreeze, right?
 
-Brian
-
-> +	struct xfs_btree_cur	*cur = cache->cur;
-> +	struct xfs_refcount_irec *rc = &cache->rc_cur;
-> +	int			i, have, error;
-> +
-> +	trace_xfs_refcount_find_shared(cur, agbno, aglen);
-> +
-> +	*fbno = NULLAGBLOCK;
-> +	*flen = 0;
-> +
-> +	if (cache->eof_shared && agbno >= cache->consumed_end)
-> +		goto done;
-> +
-> +	/*
-> +	 * Reposition with a full lookup on the first query and on backward
-> +	 * jumps.  The lookup lands on the greatest SHARED start <= agbno and
-> +	 * records do not overlap, so all records before the cursor end at or
-> +	 * below agbno.
-> +	 */
-> +	if (!cache->positioned || agbno < cache->consumed_end ||
-> +	    (agbno > rc->rc_startblock + rc->rc_blockcount &&
-> +	     agbno - (rc->rc_startblock + rc->rc_blockcount) >
-> +	     XFS_REFLINK_SHARED_ADVANCE)) {
-> +		error = xfs_refcount_lookup_le(cur, XFS_REFC_DOMAIN_SHARED,
-> +				agbno, &have);
-> +		if (error)
-> +			goto out_error;
-> +		if (!have) {
-> +			error = xfs_btree_increment(cur, 0, &have);
-> +			if (error)
-> +				goto out_error;
-> +			if (!have) {
-> +				cache->eof_shared = true;
-> +				goto done;
-> +			}
-> +		}
-> +		error = xfs_refcount_get_rec(cur, rc, &i);
-> +		if (error)
-> +			goto out_error;
-> +		if (XFS_IS_CORRUPT(cur->bc_mp, i != 1)) {
-> +			xfs_btree_mark_sick(cur);
-> +			error = -EFSCORRUPTED;
-> +			goto out_error;
-> +		}
-> +		cache->positioned = true;
-> +		cache->eof_shared = false;
-> +		cache->consumed_end = agbno;
-> +	}
-> +
-> +	/* Advance to the first SHARED record that ends after agbno. */
-> +	while (rc->rc_domain == XFS_REFC_DOMAIN_SHARED &&
-> +	       rc->rc_startblock + rc->rc_blockcount <= agbno) {
-> +		error = xfs_btree_increment(cur, 0, &have);
-> +		if (error)
-> +			goto out_error;
-> +		if (!have) {
-> +			cache->eof_shared = true;
-> +			goto done;
-> +		}
-> +		error = xfs_refcount_get_rec(cur, rc, &i);
-> +		if (error)
-> +			goto out_error;
-> +		if (XFS_IS_CORRUPT(cur->bc_mp, i != 1)) {
-> +			xfs_btree_mark_sick(cur);
-> +			error = -EFSCORRUPTED;
-> +			goto out_error;
-> +		}
-> +	}
-> +	if (rc->rc_domain != XFS_REFC_DOMAIN_SHARED) {
-> +		cache->eof_shared = true;
-> +		goto done;
-> +	}
-> +
-> +	/* If the extent starts after the range we want, bail out */
-> +	if (rc->rc_startblock >= agbno + aglen)
-> +		goto done;
-> +
-> +	/* We found the start of a shared extent! */
-> +	*fbno = max(rc->rc_startblock, agbno);
-> +	*flen = min(rc->rc_blockcount - (*fbno - rc->rc_startblock),
-> +			agbno + aglen - *fbno);
-> +	if (!find_end_of_shared || *fbno > agbno)
-> +		goto done;
-> +
-> +	/* Otherwise, find the end of this shared extent */
-> +	while (*fbno + *flen < agbno + aglen) {
-> +		error = xfs_btree_increment(cur, 0, &have);
-> +		if (error)
-> +			goto out_error;
-> +		if (!have) {
-> +			cache->eof_shared = true;
-> +			break;
-> +		}
-> +		error = xfs_refcount_get_rec(cur, rc, &i);
-> +		if (error)
-> +			goto out_error;
-> +		if (XFS_IS_CORRUPT(cur->bc_mp, i != 1)) {
-> +			xfs_btree_mark_sick(cur);
-> +			error = -EFSCORRUPTED;
-> +			goto out_error;
-> +		}
-> +		if (rc->rc_domain != XFS_REFC_DOMAIN_SHARED ||
-> +		    rc->rc_startblock >= agbno + aglen ||
-> +		    rc->rc_startblock != *fbno + *flen) {
-> +			if (rc->rc_domain != XFS_REFC_DOMAIN_SHARED)
-> +				cache->eof_shared = true;
-> +			break;
-> +		}
-> +		*flen = min(*flen + rc->rc_blockcount, agbno + aglen - *fbno);
-> +	}
-> +
-> +done:
-> +	if (*flen && *fbno > agbno)
-> +		cache->consumed_end = *fbno;
-> +	else if (*flen)
-> +		cache->consumed_end = *fbno + *flen;
-> +	else if (cache->consumed_end < agbno)
-> +		cache->consumed_end = agbno;
-> +	trace_xfs_refcount_find_shared_result(cur, *fbno, *flen);
-> +	return 0;
-> +
-> +out_error:
-> +	trace_xfs_refcount_find_shared_error(cur, error, _RET_IP_);
-> +	return error;
+> +	return true;
 > +}
 > +
->  static int
->  xfs_reflink_find_shared(
->  	struct xfs_mount	*mp,
-> @@ -141,7 +324,8 @@ xfs_reflink_find_shared(
->  	const struct xfs_bmbt_irec *irec,
->  	xfs_extlen_t		*shared_offset,
->  	xfs_extlen_t		*shared_len,
-> -	bool			find_end_of_shared)
-> +	bool			find_end_of_shared,
-> +	struct xfs_reflink_shared_cache *cache)
->  {
->  	struct xfs_buf		*agbp;
->  	struct xfs_perag	*pag;
-> @@ -152,15 +336,40 @@ xfs_reflink_find_shared(
->  	pag = xfs_perag_get(mp, XFS_FSB_TO_AGNO(mp, irec->br_startblock));
->  	orig_bno = XFS_FSB_TO_AGBNO(mp, irec->br_startblock);
->  
-> -	error = xfs_alloc_read_agf(pag, tp, 0, &agbp);
-> -	if (error)
-> -		goto out;
-> -
-> -	cur = xfs_refcountbt_init_cursor(mp, tp, agbp, pag);
-> -	error = xfs_refcount_find_shared(cur, orig_bno, irec->br_blockcount,
-> -			&found_bno, shared_len, find_end_of_shared);
-> -	xfs_btree_del_cursor(cur, error);
-> -	xfs_trans_brelse(tp, agbp);
-> +	if (cache) {
-> +		/* Reuse the cached cursor while the extent stays in this AG. */
-> +		if (cache->pag != pag) {
-> +			xfs_reflink_shared_cache_put(cache, 0);
-> +			/*
-> +			 * Empty transaction so btree reads use recursive buffer
-> +			 * locking and detect a corrupt cycle instead of
-> +			 * self-deadlocking (as xfs_ioc_getfsmap does).
-> +			 */
-> +			cache->tp = xfs_trans_alloc_empty(mp);
-> +			error = xfs_alloc_read_agf(pag, cache->tp, 0, &agbp);
-> +			if (error)
-> +				goto out;
-> +			cache->cur = xfs_refcountbt_init_cursor(mp, cache->tp,
-> +					agbp, pag);
-> +			cache->agf_bp = agbp;
-> +			cache->pag = pag;
-> +		}
-> +		error = xfs_reflink_find_shared_inc(cache, orig_bno,
-> +				irec->br_blockcount, &found_bno, shared_len,
-> +				find_end_of_shared);
-> +		if (error)
-> +			xfs_reflink_shared_cache_put(cache, error);
-> +	} else {
-> +		error = xfs_alloc_read_agf(pag, tp, 0, &agbp);
-> +		if (error)
-> +			goto out;
-> +		cur = xfs_refcountbt_init_cursor(mp, tp, agbp, pag);
-> +		error = xfs_refcount_find_shared(cur, orig_bno,
-> +				irec->br_blockcount, &found_bno,
-> +				shared_len, find_end_of_shared);
-> +		xfs_btree_del_cursor(cur, error);
-> +		xfs_trans_brelse(tp, agbp);
-> +	}
->  
->  	if (!error && *shared_len)
->  		*shared_offset = found_bno - orig_bno;
-> @@ -230,7 +439,8 @@ int
->  xfs_reflink_trim_around_shared(
->  	struct xfs_inode	*ip,
->  	struct xfs_bmbt_irec	*irec,
-> -	bool			*shared)
-> +	bool			*shared,
-> +	struct xfs_reflink_shared_cache *cache)
->  {
->  	struct xfs_mount	*mp = ip->i_mount;
->  	xfs_extlen_t		shared_offset, shared_len;
-> @@ -249,7 +459,7 @@ xfs_reflink_trim_around_shared(
->  				&shared_offset, &shared_len, true);
->  	else
->  		error = xfs_reflink_find_shared(mp, NULL, irec,
-> -				&shared_offset, &shared_len, true);
-> +				&shared_offset, &shared_len, true, cache);
->  	if (error)
->  		return error;
->  
-> @@ -292,7 +502,7 @@ xfs_bmap_trim_cow(
->  	}
->  
->  	/* Trim the mapping to the nearest shared extent boundary. */
-> -	return xfs_reflink_trim_around_shared(ip, imap, shared);
-> +	return xfs_reflink_trim_around_shared(ip, imap, shared, NULL);
->  }
->  
->  int
-> @@ -1803,7 +2013,8 @@ xfs_reflink_inode_has_shared_extents(
->  					&shared_offset, &shared_len, false);
->  		else
->  			error = xfs_reflink_find_shared(mp, tp, &got,
-> -					&shared_offset, &shared_len, false);
-> +					&shared_offset, &shared_len,
-> +					false, NULL);
->  		if (error)
->  			return error;
->  
-> diff --git a/fs/xfs/xfs_reflink.h b/fs/xfs/xfs_reflink.h
-> index 683c1841e64..872b7ba5d01 100644
-> --- a/fs/xfs/xfs_reflink.h
-> +++ b/fs/xfs/xfs_reflink.h
-> @@ -6,6 +6,8 @@
->  #ifndef __XFS_REFLINK_H
->  #define __XFS_REFLINK_H 1
->  
-> +#include "xfs_types.h"
-> +
 >  /*
->   * Check whether it is safe to free COW fork blocks from an inode. It is unsafe
->   * to do so when an inode has dirty cache or I/O in-flight, even if no shared
-> @@ -25,8 +27,26 @@ xfs_can_free_cowblocks(struct xfs_inode *ip)
->  	return true;
->  }
->  
-> +/* Release the cached AGF/cursor after this many extents to bound lock hold. */
-> +#define XFS_REFLINK_SHARED_BATCH	128
-> +
-> +/* Cached refcount btree cursor for repeated shared-extent queries. */
-> +struct xfs_reflink_shared_cache {
-> +	struct xfs_btree_cur	*cur;
-> +	struct xfs_buf		*agf_bp;
-> +	struct xfs_perag	*pag;
-> +	struct xfs_trans	*tp;		/* empty trans for cycles */
-> +	struct xfs_refcount_irec rc_cur;	/* record under the cursor */
-> +	xfs_agblock_t		consumed_end;	/* end of consumed SHARED */
-> +	bool			positioned;	/* cursor has been positioned */
-> +	bool			eof_shared;	/* no SHARED records ahead */
-> +};
-> +
-> +void xfs_reflink_shared_cache_put(struct xfs_reflink_shared_cache *cache,
-> +		int error);
->  int xfs_reflink_trim_around_shared(struct xfs_inode *ip,
-> -		struct xfs_bmbt_irec *irec, bool *shared);
-> +		struct xfs_bmbt_irec *irec, bool *shared,
-> +		struct xfs_reflink_shared_cache *cache);
->  int xfs_bmap_trim_cow(struct xfs_inode *ip, struct xfs_bmbt_irec *imap,
->  		bool *shared);
->  
-> -- 
-> 2.34.1
-> 
-> 
+>   * migrate_pages_batch() first unmaps folios in the from list as many =
+as
+>   * possible, then move the unmapped folios.
+> @@ -1943,7 +1963,7 @@ static int migrate_pages_batch(struct list_head *=
+from,
+>  			 * was freed from under us, so just drop our reference.
+>  			 */
+>  			if (likely(!page_has_movable_ops(&folio->page)) &&
+> -			    folio_ref_count(folio) =3D=3D 1) {
+> +			    folio_unqueue_if_last_ref(folio)) {
 
+Is it better to freeze here and use __folio_put() on the frozen folio
+directly? And we will need to handle MR_MEMORY_FAILURE differently.
+
+>  				folio_clear_active(folio);
+>  				folio_clear_unevictable(folio);
+>  				list_del(&folio->lru);
+>
+> base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
+
+
+Best Regards,
+Yan, Zi
