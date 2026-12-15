@@ -1,83 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341258;
-	b=R0xez/x7FlH21w9jvt7GxenktebP1u+Ash+Zq+sEfXuj1T2HXin8KTLNaD/o8Ese0rR6
-	 s9EZs7yTFvDjfBBXl824wRMnJmp+eUClQrLr1Z2XhWfKKOUBNOlMvKIRfieEDThsv/GVM
-	 blrCBy/BCP68LXSQHWK6eemqBY1moJo1bFuNpejaF7DUOQ89Rv2SoiHI2YJBl59r4BbEb
-	 HB9VgPbBj4k5UDzlCJKhIqK/ffOTNQabHqG3xRwxRku9AVHB/gVksAzMCgQd9WI5HixW6
-	 Vop+Noal5Y62pYj4TsnGtq74IFfpHWKDxmwW/cMxnFxJG+X3b1Fd8a2x1hR62y0nZ9w==
+	t=1797341264;
+	b=jMxZiFovdjkS8qTtwMvX50rjPWDSfC8YaHKvMNx+ojR6qrpV2f49ICK97j6pWioSrYo1
+	 Wp/TtWk12CbRKXCPFDJyHoEsjetkz4l5hlJpREPIywcfyVKrdWbNHi8a6jSHPFAJ3NMrl
+	 bY1wEACVBAn+W1U1S3JmNVTI+oeLyfZLR3NMhRkcCUKLDpYhYWeWlrpxkKkWntJLG/ti3
+	 O93TRo0VywOTqyKgOOyZuGU6XqRsltm09oiAov8/0ui3KpU6EA9zVTsD50Lc2jnS6LERD
+	 9Hvq819jF4TkprfCUvJ7fGE6BdlvEeCP901QBcuTDmkJysaCZUKci547BZi8SM5B4Ig==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341258;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=AG7jPD4L1RW08Zv3UeHtzFxd7hEVgkDaC5IsXsCscRs=;
-	b=JKJAmj+AjRseIlj6BC73cvjwtmtSEKxZ9X0bsjD8hrC5k8tN0O26I70zQ37ob36Pibzl
-	 jVX+zPeKI4j8Cdb8geEYh+4Im+O9nam5bVBtu78uIDKxHLGBnMmZ0CWt6DFL+sYCfetsM
-	 0Fw7BravbCmmXMOouY/O4dJqoxCmXApJnvmZBnLjpMl6JqugXfQkk3d0PXDGEJOBT0TNl
-	 wz8VSQUIediQxBF5iNNJ1g37hGVC1U7f2oxEJOIlaDdYnXXSEQFGxm1NKFPvFDqe4QUUC
-	 lghpnd1H134NdY0YeDS8s8VeNig0iTqIxE3NTNBnDQnM0yxBt8BhL60h5EwbqQ4QPSA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341264;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key;
+	bh=SVODeTDjnhHNtYQ7o6VhtjpOMf+6MkqWvU/Uolx8RcQ=;
+	b=bQK4rt+Qo9nWX4yEj1+IOUp4WKABwp3Z0Hk6+Fq6LnvfObIXC0rlvc6HET+RSkLWu2Al
+	 P+kta/wr8swrbpTbXrv/N1qdh21y6hYzU5onXkvxIvCep2fT3fPvthTU/YeuPwhx6EwLf
+	 sYIryOCtClE38n0C9yttaPf08mmEv5a9wf9taNcuYZhkcZCIW4a2bQL5X8i0rMit7GMr4
+	 UpYhMdb8AYY16wFtD4thKobNBR+OTuPhK0hmLtsJVzOBTd6eucDIL4FcqZY00gC6tJJb+
+	 Y/hBFFKwrHY6ILhqumv9AMYGTccsZR7HMGqb1626NA96hgdsD5Gzrzy+L9NnkMTi+XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cXyaECtE;
-	arc=none smtp.remote-ip=192.198.163.5
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D86D606A31D;
-	Tue, 15 Dec 2026 13:27:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D86D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=RZS79kpj;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id CB69F606A326;
+	Tue, 15 Dec 2026 13:27:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB69F606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cXyaECtE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797341259; x=1828877259;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=LpKeVP+y6exMd4xBCcnoG9+zAiTjKFA3LECRlXhnPsI=;
-  b=cXyaECtEEvNs+mUMvzPr+/Q7bRQ44/rsXPT7AcTcg1r7B0CJYMG10EHn
-   1Hk5i3io43VGNki/sgVfm268Gx9F+ExPPU0IpxWHBvEHobguiKTP8OW4J
-   srIbGaLxK633dES8sDh43KebBAdQoUxEGmhOgJ8ukG1fo/W6wt0KZrw7X
-   cTiLFL9nRk5kVlAU0AhX0YNz0tqFZNqc8I2xOr6DBBEBAL8H/ak0X86Hm
-   J7bistwhlVK296PDtwazRQWAaQf3m6ucozJXBM0p+h4ry0GmUXkP988ok
-   CfxsuqMFJUGp+Hib14UxB6dg/cQVOp1/R/H6THsmagvAHoBDwSNI8BWxX
-   A==;
-X-CSE-ConnectionGUID: b4Xyk0g8RkWlwHTm6ROB/g==
-X-CSE-MsgGUID: a3bsk3UPTrO/zyVa/59wmg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="654695"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="654695"
-Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 05:27:38 -0800
-X-CSE-ConnectionGUID: UTMq76DpTSi9CmiZ4UmMKQ==
-X-CSE-MsgGUID: BglaUalpTQ+ehxyHOdoi+A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="16915136"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 05:27:35 -0800
-Date: Tue, 15 Dec 2026 15:27:32 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Ashmit Kumar <work.ashmitkumar@gmail.com>
-Cc: Jonathan Cameron <jic23@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
-	Michael Hennerich <Michael.Hennerich@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	David Lechner <dlechner@baylibre.com>,
-	Dan Carpenter <error27@gmail.com>, Mark Brown <broonie@kernel.org>,
-	linux@analog.com, linux-iio@vger.kernel.org,
-	linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 0/2] staging: iio: addac: adt7316-spi: Fix DMA-unsafe
- SPI transfers
-Message-ID: <ayFARL0flO3H7UMH@ashevche-desk.local>
-References: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
- <20261215130347.3369-1-work.ashmitkumar@gmail.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=RZS79kpj
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 79D3D497;
+	Tue, 15 Dec 2026 05:27:40 -0800 (PST)
+Received: from e126453.arm.com (e126453.arm.com [10.33.8.63])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id C45103F632;
+	Tue, 15 Dec 2026 05:27:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797341263; bh=s4YiJn5fgBX97KH57ezbScu46o2azmyH8Xjpms6S8tg=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:From;
+	b=RZS79kpj6KadDvq6ftUweIYOJNzA95hMY04iNIvfVTyXphHZhn2oFlrJvw2HYWYC1
+	 4fGKyKntDNZ99dOcvZyI92QZhdnoXREbXHLfXRSrWl6Du3IFU1L4sYgCckT36jqQOq
+	 FJeBlzbBWLmrDK6rpLQFxeNLa7h4HUPXu6IX5Osg=
+From: Anthony McGivern <anthony.mcgivern@arm.com>
+Date: Tue, 15 Dec 2026 13:26:10 +0000
+Subject: [PATCH v2 02/23] media: dt-bindings: Add Arm Mali-C720 ISP
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,35 +55,188 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215130347.3369-1-work.ashmitkumar@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-b4-initial-upstream-candidate-v2-2-b8bde344bd84@arm.com>
+References: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
+In-Reply-To: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
+To: linux-media@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Cc: Anthony McGivern <anthony.mcgivern@arm.com>, 
+ Vincenzo Frascino <vincenzo.frascino@arm.com>, 
+ Nayden Kanchev <nayden.kanchev@arm.com>, 
+ Konstantin Babin <konstantin.babin@arm.com>, 
+ Linus Walleij <linusw@kernel.org>, jacopo.mondi@ideasonboard.com, 
+ kieran.bingham@ideasonboard.com, laurent.pinchart@ideasonboard.com, 
+ dan.scally@ideasonboard.com, Sakari Ailus <sakari.ailus@linux.intel.com>, 
+ Rob Herring <robh@kernel.org>, Mauro Carvalho Chehab <mchehab@kernel.org>, 
+ Hans Verkuil <hverkuil@kernel.org>, 
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Anthony McGivern <Anthony.McGivern@arm.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797341254; l=3978;
+ i=Anthony.McGivern@arm.com; s=20261124; h=from:subject:message-id;
+ bh=JoNKJ0VN94AStNzzG/pV4J2mQUop+TlxGWsmzE2h3Ao=;
+ b=IPKR8VaHcCfig4sCVZljBwdOvIZlwcFovsIqWEGwbs2D6UHy2wozP0fMXI5NALQSEPR3Wmqqz
+ EWCuA11rPvfBJRwJjM3H4WNw7AFxvaEItOgDmsvs1R8hWyRH8Lhyv1g
+X-Developer-Key: i=Anthony.McGivern@arm.com; a=ed25519;
+ pk=cvw1HHVRuWpdkn55JpnRyCO2oGBkBWaBXcc2S3CmHTU=
 
-On Tue, Dec 15, 2026 at 01:03:44PM +0000, Ashmit Kumar wrote:
-> This 2-patch v3 series fixes DMA-unsafe stack-allocated SPI buffers in
-> adt7316-spi.c and removes the remaining spi_write_then_read() call in
-> favor of a per-device DMA-safe buffer.
-> 
-> Changes in v3:
-> - Split the change into two logically isolated patches:
->   1. Fix DMA-unsafe stack buffers in spi_write() using a per-device
->      struct adt7316_spi_state with devm_kzalloc(), IIO_DMA_MINALIGN,
->      and a per-device mutex (keeping Suggested-by: Andy Shevchenko on
->      this patch).
->   2. Replace the remaining spi_write_then_read() call with
->      spi_sync_transfer() and explain why rx_buf is cacheline-aligned.
-> - Drop the unrelated #include <linux/interrupt.h> reordering.
-> - Add the missing blank line after st->spi = spi_dev in probe.
+From: Anthony McGivern <Anthony.McGivern@arm.com>
 
-You ignored at least one of my comments. There is nothing in the above
-changelog about that. What's going on?
+Add the device tree binding for the Arm Mali-C720 Image Signal
+Processor.
 
-P.S. I suggest you to limit use of AI.
+Signed-off-by: Anthony McGivern <Anthony.McGivern@arm.com>
+---
+ .../devicetree/bindings/media/arm,mali-c720.yaml   | 137 +++++++++++++++++++++
+ 1 file changed, 137 insertions(+)
+
+diff --git a/Documentation/devicetree/bindings/media/arm,mali-c720.yaml b/Documentation/devicetree/bindings/media/arm,mali-c720.yaml
+new file mode 100644
+index 0000000000000000000000000000000000000000..8cfc728f534a9aa7c2d01efa1e9119c1845bfdd9
+--- /dev/null
++++ b/Documentation/devicetree/bindings/media/arm,mali-c720.yaml
+@@ -0,0 +1,137 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/media/arm,mali-c720.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: ARM Mali-C720 Image Signal Processor
++
++maintainers:
++  - Anthony McGivern <anthony.mcgivern@arm.com>
++
++properties:
++  compatible:
++    const: arm,mali-c720
++
++  reg:
++    maxItems: 1
++
++  interrupts:
++    description: |
++      ISP main and fault interrupts. The fault interrupt is used for safety
++      applications and may be omitted if it is not connected by the integration.
++    minItems: 1
++    items:
++      - description: ISP main interrupt
++      - description: ISP fault interrupt
++
++  interrupt-names:
++    minItems: 1
++    items:
++      - const: isp
++      - const: fault
++
++  iommus:
++    items:
++      - description: Input front-end stream
++      - description: Output back-end stream
++      - description: Configuration DMA stream
++
++  clocks:
++    items:
++      - description: ISP main processing clock
++      - description: Timestamp reference clock
++
++  clock-names:
++    items:
++      - const: vclk
++      - const: refclk
++
++  resets:
++    items:
++      - description: ISP main processing clock domain reset
++
++  memory-region:
++    maxItems: 1
++
++  power-domains:
++    maxItems: 1
++
++  ports:
++    $ref: /schemas/graph.yaml#/properties/ports
++    description: Parallel video input and output ports.
++
++    properties:
++      port@0:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Input port 0
++
++      port@1:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Input port 1
++
++      port@2:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Input port 2
++
++      port@3:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Input port 3
++
++      port@4:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Full-resolution pipeline output 0
++
++      port@5:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Full-resolution pipeline output 1
++
++      port@6:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Full-resolution pipeline output 2
++
++      port@7:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Full-resolution pipeline output 3
++
++      port@8:
++        $ref: /schemas/graph.yaml#/properties/port
++        description: Raw pipeline output
++
++required:
++  - compatible
++  - reg
++  - interrupts
++  - interrupt-names
++  - clocks
++  - clock-names
++  - resets
++
++additionalProperties: false
++
++examples:
++  - |
++    isp@400000 {
++      compatible = "arm,mali-c720";
++      reg = <0x400000 0x200000>;
++      clocks = <&clk 0>, <&clk 1>;
++      clock-names = "vclk", "refclk";
++      resets = <&resets 0>;
++      memory-region = <&isp_reserved>;
++      interrupts = <0>, <1>;
++      interrupt-names = "isp", "fault";
++      power-domains = <&power 0>;
++
++      ports {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        port@0 {
++          reg = <0>;
++          isp_in: endpoint {
++            remote-endpoint = <&csi2_rx_out>;
++          };
++        };
++      };
++    };
++...
 
 -- 
-With Best Regards,
-Andy Shevchenko
-
+2.55.0
 
