@@ -1,88 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359526;
-	b=AlsVv2M7RNoYb/coP5lITu89DHLqUxctT5W/Xwd0WtKmMywLWEs792EvOWL2rqtVSRde
-	 muLvSyqve8cJuYaNvmUdaOcsH2QsSXPCyLILv51ht8kDXPgeoTMbAAHufnS0zWkQNN7f2
-	 lkp5ZS2mfd5QtB4bGOA25jZF25Eum9RRYt3i9CHr1mQQeXSTPkHTkr5QagyVVOVhKzc1n
-	 qjrtnIwfiDz74pFueWSoHg1vnvNRhIUxRBCUxI24IRT5tWDWHJ5Em+TBbqtOaKopF8jkm
-	 1V+vvNZeEgjGlBtm96DRHs5nhaLTyT4gLHCnJ6Lo7ampqXtkN8BagMGC7s8kwCrw+mA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359526;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=FLgHk1ldtlfzjK0J23PDk8y1uh47IQQP9utn6CqFBQk=;
-	b=pkmTzdJ1iBOIogOmeBEwB++AhfLGxQRMYsqmVVUhZ4+L7+M6vqeL6GMA0PW/OjVyALxa
-	 qmI79qDlkSBcpZ7hQCL2IbDm6yKYNqQlAyXcWWXe2hC5r+birDohnZ/8cRzwtFe0KS8ct
-	 vusLSAkYjBLSi8sDy7IYD/O9O8q1Hs+H+dxM8PFgqSJ/qw6Q9vyn5rgOwMQCMg5+arnFU
-	 /NV2KC6rn0GD6hBEAehoOn/Dj8LXiDBBaw39/wO48hzfSR7cD66wm6QI/D1RLXvBWZHJ1
-	 qxIgQrhwmuhE3Z/rESsMM0bQJek87Oj+kNXrSHr4L/oIST4hSKeDXYh5mRA7yMAW3+Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FT1O9dhK;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797359654;
+	b=lGo+wZx9oYgD5F7ZgiTpvBc+kk4iHjLdElV9kc0S1BthXUXDX9DHR0vMgxX9yj93fi9u
+	 Uq6WLjbzSiyjprs4jaYMHqUlEFWHQ+BJRGSR0eKDUUIzYa4Z1O7BifRkpLcY2Avon7szs
+	 su7VW11HjF6Gfp0orpt5pEjeoNMUHqrJMGm/eDGwCQaQKjXnAJN9+J7++rzzBOiPKLCNp
+	 /mfCw3eeN5Tgi1bVGVMs0t47WCYH/971ldCx1wwH2TOsrDLx51IYF/obx/Xs1UBIbf6LJ
+	 aYNt2hwDF8e2JrO6USi88lzVxo7a+2MZwIEwV7qLUlCF+dFluhB6yv9dV0O+WmYQWMw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359654;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=L5hf+GFDYgR9srWvpx8bj75JivIraua1oBLzyCDXCog=;
+	b=B1T1WOFSc3d37xy/WAO/+uNQxR2mHBV9yDrQn61V+vdvWE++h9a3SPNwtnBU7P1+0P+j
+	 GQaFL3pn0IBTA+s4u1dnQOGYTHdjdwnJJ2AdnWX/Sn0IWnqbSMRfqisc5Alco2j0Yg2qG
+	 W4QnT+xZ8ua9KjzOJyc4gNBbHc2gX/nIWIgllEtHNtBrNrTsme32jm/wTBWBGU5Rql4iI
+	 6uH1MNlGDpAqTQG+dzK9R7VPzDnfrT+wHDKg8QE5HaJ7v2klDfMXO8H/ks9CzYyUf/gY4
+	 xCwO7lY2LqrzeJMiDA24D9Z3MLIuuM/caAZU7nqb4imCCuEDTKNr5vZBvSNz5C7bmOw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ee2ohBKG;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 499A8606A31D;
+	Tue, 15 Dec 2026 18:34:13 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ee2ohBKG
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797359653;
+	b=LyUf2aDPdofT7sIw0u6z9s7nz8CC/n53zA9PL38lmBVa8rB6L6yWBOaCVoryjgsHGfcM
+	 j/rIpGnSSH0jsovwzgwRpqr32NkXeXMx3e3lTey/l2Y9+bG+ezL/Ionv01ORgmqyuqs+P
+	 fK5mdUt+tQ1WojcaM/R+MIa6vBZLlsbKMq5k4r1UtIm1IkzmwpF8czI6yw5ZH/SoR5N5D
+	 c4LXU1NxDDACeO5QVLFxD3XWhY01OeSqW65JSGVOdQQo1bl6FkfKE8ZrdzQ8WJO/erejz
+	 INj9hjd6LeBVS/koEoeaTbKgP9Xs21yS4hV/P+qzOPQvuIRdEAltmsH0DcFVSarJK7Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797359653;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=L5hf+GFDYgR9srWvpx8bj75JivIraua1oBLzyCDXCog=;
+	b=0blaCHQbA+gUCZyaq8djPb+t+L/rgoSr5cnKWx/wRBCzMLUUv4gBqcjr/OvsceYWwvdI
+	 CV5UflUZhpsX2/gJGcgaaBubnKYB7ZZp0Mev18HoG+YOltiBq7xkSOJfqm/TRk1ZkSeES
+	 76nYYUzSbJI0KyZd0gztA0b9/g4lWFxtp0WjoI5Q5VfuoTwlrSw2iGNPvDfXpcLAErLTd
+	 /aFcF0Z1LxIvwXCqgXA1t/IOngqdw7AzEB79FU+K+BbFT8iJ8yk+4FcItkl3JzeAuMKeT
+	 PulSFmCza7ouZEtorI16Prp5xa3OxRPvXayrtK6uYnTWEQOweAcAV7Rpjm6RzPEu5Cw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5BA17606A321
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:32:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5BA17606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=FT1O9dhK
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-48dfc0421d9so905887f8f.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:32:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797359525; x=1797964325; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=FLgHk1ldtlfzjK0J23PDk8y1uh47IQQP9utn6CqFBQk=;
-        b=FT1O9dhKKiqnQJq+KVZ5KpguLseZNkxPkvyPDqOZXDDmN6ufadTupOxuX0fsWnRzAB
-         yRgWtPOlsXYr1IRQhXH8Sde64/JiFC9NuF2FP4Uflr96zT+pQwLlKmbeJD7d4B8gkDxO
-         NYlFe21QwBn3YDldRak9sUpNVXTxoleidxJ+pS+Jd4n+hKoEOUW5vAMuLJrikKGyD8im
-         Sft0IYY+HtS8e7bGipSJLEJLpuihM/kQTc7I9RSU1f/G9iq9Wk5Azjk1pUBbPbXipTEN
-         o/YJZcYZXKKPtPkYyDPlhjD50hQrhgvMMOcshyWl7PiW26p0MGa2draI3JcWL9eQ9dxW
-         goug==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797359525; x=1797964325;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FLgHk1ldtlfzjK0J23PDk8y1uh47IQQP9utn6CqFBQk=;
-        b=GxA3VoswPNde4UAMCpQj8jjaAvMNLBNszkfn/Cz7+MCbdfy049k6Siabpt9v3CJUDB
-         JMnyGVLBpAWRO+5ydKgz0XSzJg8qwf7mHOTADr1s5eRKKkiHzDRMnxxDh4H4jTnd4LXK
-         0xTs+vFknJ582c8Cir7knI0RephVQkvRMIbT1ZLK7yrG8Zu+lWvkZu156o9TJcei2Im2
-         6Qd/bTEgpdYDGo2jOh383iBnbMsHVEZ0WTMWJhFOkFYfF3U1W20rY6h0hezOWOC+paz/
-         sXZfHlca4IiuKXRNVLF69c1RW3Fq7bHJ2/EqXAPDI61ezIUlaPNsvt8mdmKqUG8BuQl7
-         hlWw==
-X-Forwarded-Encrypted: i=1; AL+hErFJtFjHA39PdWotcXYlWpchpUMwDbyEwLSleFiQN8SBXBML/VlEIO0IBJLseiKThq9oaX3BFscFgSLeBSU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE5mLhUbo040GBwoayHZXP6KpYtUb30dnucUYhDMQGn6z7txxWt
-	T2yiFz23ZwVOFwPFmeCjiwy5/GsehnhGJtTBocFSoOD3kSZs6hom+REX7BYbglL68bU=
-X-Gm-Gg: AZFdTZcZ4+1arSJ86dY+RVjLg4AaF96bodzddiQQ7/7rw2KlZY9DWTESWUNHsotHgMD
-	ml7iVwQuEJZGHqMoSUQ3RrmpLulLj/RjawwD+B2sT8G+utKgZZhhdWgex/oHTPt385SZhxajNf/
-	a4iqdwf1khhPfDD2Jm1PyPOmx9w4Rm++wry1VkCVf1sOegyehpeJGpjl/B7WxWmHbnpW/aiWcza
-	WZyHfkeH9w5D+Nvimfg42MolKBg05QWAljra244SS7f+u4ayKrjcTq9G5cZAu0kjTM3rexwqjUY
-	84goj/W1POW/h5Xe2iNbZkcJhxf6bNouCj4yqvFj2LKEilv1SA+9F0O73bOUTOY9l8xPNduWDQj
-	6cBrzzr/xBC54R4R2xg5IU9OQcm/n+RJ6Cbx7+OxILf2CCi1/zazsDYM5jqhX+BGX6xaUh2XcYL
-	QLMvuIKq9UX7LTyNxl6PuudRX3aIBhH1RH56Ad4Ted9mTzPWCBZXl9UWAiP5kUd5CmwShbz4TMz
-	cdtKt2Glx2mBYYqs8QWD4kFWdI8PEW0YWE4wcPMr1Lb7AtkUHrU1bOVirMgl0wMfMdsBk4g5EwR
-	m8PlnGjO8O7KqjKcvmsFrYx/fq7GF6av2TpFL0XwNR3Tmu+aRDDTUFvg
-X-Received: by 2002:a05:6000:240f:b0:4e9:94b2:7bf2 with SMTP id ffacd0b85a97d-4ea5d84795cmr134980f8f.35.1797359524819;
-        Tue, 15 Dec 2026 10:32:04 -0800 (PST)
-Received: from [192.168.1.183] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f25a5sm139938f8f.45.2026.12.15.10.32.03
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 10:32:04 -0800 (PST)
-Message-ID: <eef5d48c-c7f8-4c3a-8982-10d8ec854e3d@linaro.org>
-Date: Tue, 15 Dec 2026 18:32:03 +0000
+	by smtp.kernel.org (Postfix) with ESMTPS id 15F2C1F01564;
+	Tue, 15 Dec 2026 18:34:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797359653;
+	bh=L5hf+GFDYgR9srWvpx8bj75JivIraua1oBLzyCDXCog=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=ee2ohBKG4hJi3ZRJ8WtmHA2rebz9gFyDZVqa0EbjqJosP4EikDFdPnNeARbvdoumX
+	 3KG14rt5VHUDA1lkPFHnL0XE2eCNzQzfp/HDtdfbu4GkpYOhaQoaRnS0NQMZIcQ/P2
+	 LY6RJHfjCWsvLGwlnusYMPmtksmNNxn4S0XfW1mjtoWjj8q8icCP/CysilQRMX+pGt
+	 iHt+SfL4F2HOLkSn2ZUHv6NT8ZfBBsaCexk1UkYu3HT+aLExFzQWRvSSTWWJXE6JdW
+	 hz3xjWfgc0u9qYRckwzNpFU2rmfBNkH6hEokiTtnI11lEV9meiZ9fBectZ/nQ3ZyeP
+	 a6QqZZ+R7A7mQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 6FE6D542D0;
+	Tue, 15 Dec 2026 18:34:12 +0000 (UTC)
+From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
+Subject: [PATCH RFC v2 0/6] static_call, tracepoint, tracing: Batch
+ multi-event tracepoint updates
+Date: Tue, 15 Dec 2026 11:33:59 -0700
+Message-Id: <20261215-tracepoint-batch-v2-0-16398b5669ca@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,145 +84,168 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] perf: arm_brbe: Freeze on PMU overflow only when kernel
- branches are recorded
-To: Puranjay Mohan <puranjay12@gmail.com>
-Cc: Leo Yan <leo.yan@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Rob Herring <robh@kernel.org>,
- Anshuman Khandual <anshuman.khandual@arm.com>,
- Kunal Pathak <kupathak@meta.com>, Andrii Nakryiko <andrii@kernel.org>,
- linux-arm-kernel@lists.infradead.org, linux-perf-users@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261214143216.238361-1-puranjay@kernel.org>
- <20261215160228.GI7232@e132581.arm.com>
- <d1dcd1d6-bb27-411b-b451-724f545d5cde@linaro.org>
- <CANk7y0jf4LsnJuiUMDD8A8P_vyen+Dr4TUq8xZp0PahMHqHh0Q@mail.gmail.com>
-Content-Language: en-US
-From: James Clark <james.clark@linaro.org>
-In-Reply-To: <CANk7y0jf4LsnJuiUMDD8A8P_vyen+Dr4TUq8xZp0PahMHqHh0Q@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/2XOy2rDMBCF4VcRs46CLrZseVUo5AG6DVnoMo4Ha
+ iuVFNMQ/O4Bp7tuz4Gf7wkFM2GBgT0h40qF0gIDUwcGYXLLFTlFGBgooYxUouE1u4C3REvl3tU
+ wcdHotkHR2TH0cGBwyzjS7548w9fpEy7vMePPnQrVv8e7gjykeaY6MNv7Jlon0VnU1qPvjI+98
+ WPX2YBeajQitlHvrYlKTfmxk1e5x9462f7XrZIL7p1plTAi6NF8XGdH38eQZrhs2/YCZWRRzwE
+ BAAA=
+X-Change-ID: 20261204-tracepoint-batch-04354e079fc8
+To: Peter Zijlstra <peterz@infradead.org>, 
+ Josh Poimboeuf <jpoimboe@kernel.org>, Jason Baron <jbaron@akamai.com>, 
+ Alice Ryhl <aliceryhl@google.com>, Steven Rostedt <rostedt@goodmis.org>, 
+ Ard Biesheuvel <ardb@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+ "H. Peter Anvin" <hpa@zytor.com>, Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, Jim Cromie <jim.cromie@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797359651; l=7038;
+ i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
+ bh=3BZjAeWjn4+yxXVlqDRhVDrm605EZzl5c32AVjJ1rVs=;
+ b=LaWGwFHUS9fFHyyGRszaXexFTclTDPUQgWMT8RHVRVWlrwShRKj2vPi5Kq8IFDrKiTtn3IUDj
+ Ktd/LPnX0VoB1qlvUhO7GGK2YBfUxBqLbJMT5QuvVg9FYWGkWDmu8Ek
+X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
+ pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
+X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
+ auth_id=958
+X-Original-From: Jim Cromie <jim.cromie@gmail.com>
+Reply-To: jim.cromie@gmail.com
 
+Enabling or disabling many tracepoints at once -- via events/enable,
+set_event, or tracefs instance teardown -- currently sends separate
+static_call and static_key text-poke IPIs for every tracepoint.
 
+On a bare-metal 24-CPU Ryzen 9 3900X (vs v7.4-rc6 master, LOCKDEP=n,
+5-iter medians, idle), batching cuts mass-event text-poke IPIs by ~142x
+and wallclock by 2.6-6.1x:
 
-On 15/12/2026 16:33, Puranjay Mohan wrote:
-> On Tue, Dec 15, 2026 at 4:13 PM James Clark <james.clark@linaro.org> wrote:
->>
->>
->>
->> On 15/12/2026 16:02, Leo Yan wrote:
->>> On Mon, Dec 14, 2026 at 06:32:14AM -0800, Puranjay Mohan wrote:
->>>> BRBCR_ELx.FZP is set for every branch stack event, so the branch records
->>>> stop at the counter overflow, while the sampled IP and callchain are
->>>> taken when the interrupt is taken. Branches in between make the newest
->>>> branch record disagree with the callchain leaf.
->>>
->>>> The freeze keeps the overflow handler's branches out of the records,
->>>> which only matters when EL1/EL2 branches are recorded. With only EL0
->>>> recording enabled, neither the handler's branches nor the exception into
->>>> it and the return from it are recorded, since exception and exception
->>>> return records are only enabled together with kernel branches.
->>>>
->>>> Set FZP only when the merged BRBCR value, which is shared by all events
->>>> on the CPU, enables EL1/EL2 recording.
->>>
->>> I agree this improves user-only profiling. The kernel is a prohibited
->>> region for BRBE, and the PMUv3 driver already leaves PMCR_EL0.FZO clear,
->>> so counting can continue after overflow. Leaving FZP clear as well lets
->>> BRBE record branches up to IRQ entry from EL0, consistent with the
->>> sampled IP and the FP callchain.
->>>
->>
->> Aren't there use cases where you do want it to stop exactly when the
->> overflow happens though? I thought the whole point of FZP was that there
->> was less skid, unlike taking the IP from the interrupt handler.
-> 
-> Right, with FZP the branch records stop at the overflow, so the branch
-> stack has less skid than the IP. But the IP and the callchain are still
-> taken at the interrupt, so the sample describes two different points,
-> which is what llvm-profgen rejects.
-> 
->>
->> I'm not sure if we can remove this unconditionally. It also makes the
->> results inconsistent because sometimes its set if someone else is
->> running a kernel event, and sometimes not, but with no transparency
->> about which version you are getting.
->>
->> Should we not have some kind of opt in option, which then causes other
->> incompatible events to be rejected?
->>
-> 
-> That makes sense. Intel has something similar: it clears
-> FREEZE_LBRS_ON_PMI in call-stack mode (to avoid LBR_TOS corruption
-> rather than for consistency), and events with different LBR filters
-> can't be scheduled together.
-> 
-> For v2 I can add an opt-in format bit that leaves FZP clear. Asking for
-> it together with kernel branches would fail at event init, since the
-> handler's own branches would then be recorded. An event with the bit
-> would not be scheduled together with branch events without it, the same
-> way as differing LBR filters on Intel, and a group mixing the two
-> would be rejected at open. Without the bit nothing changes. Does that
-> sound right?
-> 
+  Workload              master              tp-batch            Gain
+  ------------------------------------------------------------------
+  events/enable=1    447,456 / 158.75 ms   3,155 / 56.75 ms   141.8x CAL, 2.80x ms
+  events/enable=0    447,435 / 114.17 ms   3,141 / 18.95 ms   142.4x CAL, 6.02x ms
+  set_event=*:*      447,459 / 164.15 ms   3,157 / 60.53 ms   141.7x CAL, 2.71x ms
+  set_event=trunc    447,453 / 114.24 ms   3,144 / 18.84 ms   142.3x CAL, 6.06x ms
+  inst events=1      447,454 / 246.57 ms   3,148 / 62.72 ms   142.1x CAL, 3.93x ms
+  inst rmdir         447,505 / 154.17 ms   3,169 / 58.85 ms   141.2x CAL, 2.62x ms
+  events/sched=1       6,938 /  48.46 ms     172 / 28.57 ms    40.3x CAL, 1.70x ms
+  events/sched=0       6,914 /   2.39 ms     154 /  1.28 ms    44.9x CAL, 1.87x ms
+  events/kmem=1        5,690 /  42.77 ms     170 / 35.50 ms    33.5x CAL, 1.20x ms
+  events/kmem=0        5,671 /   2.24 ms     154 /  1.29 ms    36.8x CAL, 1.74x ms
+  record-cmd=1           771 /   1.22 ms     152 /  1.06 ms     5.1x CAL, 1.15x ms
+  record-cmd=0           773 /   1.22 ms     153 /  1.02 ms     5.1x CAL, 1.20x ms
 
-I think that sounds ok. The only question then is deciding which way 
-should be default. You could argue that FZP unset is a better default, 
-because it fixes issues like you are having. But you could also say that 
-it would be a breaking change to be default because existing users would 
-expect it to be set.
+Also verified on a 16-CPU Ryzen 9 6900HX (2,698 events, CONFIG_LOCKDEP=y)
+with similar ~141-143x CAL reductions, 3.1-5.6x mass-event speedups, and
+zero lockdep splats across idle and loaded runs.
 
->>>> With FZP clear, BRBE is no longer
->>>> already paused when the interrupt handler calls brbe_disable(), but the
->>>> ISB in the PMCR write that follows it still orders the pause before the
->>>> records are read, so only the comment needs updating.
->>>>
->>>> On a Neoverse V3AE system, with system-wide perf record -e br_retired:u
->>>> -j any,u --call-graph fp, llvm-profgen rejects 76% of the samples as
->>>> bogus traces with the freeze, and none without it.
->>>
->>> A side topic, could llvm-profgen also check the callers if the leaf
->>> doesn't match? This might help with kernel profiling, where FZP
->>> stays set.
-> 
-> I think walking the callers would recover the samples where the program
-> made calls after the overflow, but not the ones where it returned from
-> the function the branch stack ends in. Kunal can say more about the
-> llvm-profgen side.
-> 
->>>
->>>> Suggested-by: Kunal Pathak <kupathak@meta.com>
->>>> Signed-off-by: Puranjay Mohan <puranjay@kernel.org>
->>>
->>> Seems it is good to add a Fixed tag, as Sashiko suggested.
->>>
->>>> @@ -511,6 +511,10 @@ void brbe_enable(const struct arm_pmu *arm_pmu)
->>>>               }
->>>>       }
->>>>
->>>> +    /* Freeze only if the overflow handler's branches can be recorded */
->>>> +    if (brbcr & BRBCR_ELx_ExBRE)
->>>> +            brbcr |= BRBCR_ELx_FZP;
->>>
->>> Could we spell out why leave FZP clear for EL0-only recording?
->>>
->>>           /*
->>>            * Set FZP when recording kernel branches to keep the overflow
->>>            * handler's branches out of the buffer.
->>>            *
->>>            * For userspace only recording, leave FZP clear. The kernel is
->>>            * a prohibited region for BRBE, so recording stops on IRQ entry
->>>            * from EL0. This keeps the branch history consistent with the
->>>            * sampled IP.
->>
->> I think this doesn't get to the end conclusion:
->>
->> "... consistent with the sampled IP, which is taken later when the
->> interrupt is handled, not when the overflow happened".
->>
-> 
-> Will do in v2. The comment will tie FZP being clear to the new bit and
-> include the point that the IP is taken later, when the interrupt is
-> handled.
+In 4-vCPU virtme-ng ftracetests (1,533 events):
+- toplevel-enable.tc: 239,592 -> 6,556 CAL (36.5x), 1,654.6 -> 1,309.5 ms
+- event-mod.tc:       133,173 -> 9,779 CAL (13.6x), 2,268.4 -> 2,112.2 ms
+- event-no-pid.tc:     43,499 -> 8,490 CAL ( 5.1x), 1,679.6 -> 1,654.0 ms
+
+Based on tip/master (98b4d9a1ea9e, which carries the v6 jump_label
+batching series [1]), reusing x86's sorted smp_text_poke_batch_finish()
+and static_key_batch, this series adds batching across all three layers
+of the tracepoint stack:
+
+1. x86/static_call (1/6): Define HAVE_STATIC_CALL_BATCH and add
+   arch_static_call_transform_queue() / _apply() backed by a private
+   sc_poke_array and smp_text_poke_array_{try_add,finish}(), falling
+   back to synchronous updates during SYSTEM_BOOTING.
+
+2. static_call (2/6): Add non-nesting static_call_batch_begin/end(),
+   DEFINE_LOCK_GUARD_0(static_call_batch, ...), and internal
+   static_call_batch_lock/unlock() under cpus_read_lock() and
+   static_call_mutex. Flush early on same-key revisits (A -> B -> A) and
+   convert __static_call_update(), static_call_init(), and
+   static_call_module_notify() to batching.
+
+3. tracepoint (3/6): Add non-nesting tracepoint_batch_begin/end() and
+   DEFINE_LOCK_GUARD_0(tracepoint_batch, ...) under tracepoints_mutex.
+   Stage up to 256 TP_FUNC_{0,1,2} transitions, flushing early on
+   direction change, duplicate tracepoint revisit, or queue full, and
+   run one tp_rcu_cond_sync() plus ordered static_call_batch and
+   static_key_batch phases per flush.
+
+4. tracing (4/6): Wrap tracing_sched_{register,unregister}() in
+   guard(tracepoint_batch)() and collect matching trace_event_reg()
+   files in 256-entry chunks inside __ftrace_set_clr_event_nolock(),
+   keeping cmdline/tgid refcounts and non-tracepoint callbacks outside
+   tracepoints_mutex to preserve existing lock ordering.
+
+5. tracing (5/6): Extract ftrace_event_batch_add() (filtering no-ops
+   and soft_mode entries before queueing) and batch
+   ftrace_clear_events() (triggered on O_TRUNC of set_event, e.g.
+   "echo > set_event").
+
+6. selftests/ftrace (6/6): Add event-batch-race.tc stressing concurrent
+   static_call (function_graph) and jump_label (dynamic_debug) batching.
+
+Verification & Tooling Disclosure:
+
+1. Tested bare-metal on 24-CPU Ryzen 9 3900X (LOCKDEP=n) and 16-CPU
+   Ryzen 9 6900HX (CONFIG_LOCKDEP=y), plus 4-vCPU virtme-ng ftracetests
+   (130/145 PASS, 0 FAIL, 0 lockdep/WARN/BUG messages in dmesg) and
+   CONFIG_STATIC_CALL_SELFTEST=y + event-batch-race.tc on RFC v2.
+
+2. AI coding assistants (Gemini CLI / Antigravity) assisted with
+   implementing the static_call_batch and tracepoint_batch plumbing,
+   commit splitting, and verification; all code and commit messages
+   were reviewed and tested by the author.
+
+[1] https://lore.kernel.org/r/20261212-jump-batch-261128-v6-0-3c6a1664e80e@gmail.com
+
+Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
+---
+Changes in v2:
+- x86/static_call: skip live-text memcmp() in batch mode and isolate
+  static_call into its own sc_poke_array via
+  smp_text_poke_array_{try_add,finish}() to avoid text_poke_array races
+  with jump_label and kgdb.
+- static_call: move static_call_queue_key() after all
+  static_call_transform_queue() calls to prevent mid-key overflow from
+  evicting key; drop batch_depth in favor of non-nesting
+  static_call_batch_begin/end() and static_call_batch_lock/unlock();
+  add test_static_call_batch_late() under CONFIG_STATIC_CALL_SELFTEST.
+- tracepoint: drop tp_batch_depth for non-nesting semantics matching
+  static_key_batch, and add kernel-doc to tracepoint_batch_begin/end().
+- tracing: filter no-ops/soft_mode in ftrace_event_batch_add() before
+  queueing, and initialize __free(kfree) batch at declaration.
+- selftests/ftrace: add event-batch-race.tc.
+- Link to v1: https://lore.kernel.org/r/20261215-tracepoint-batch-v1-0-ba652060c3f6@gmail.com
+
+---
+Jim Cromie (6):
+      x86/static_call: Add arch_static_call_transform_queue() and apply()
+      static_call: Add static_call_batch API
+      tracepoint: Add tracepoint_batch API
+      tracing: Batch tracepoint updates across mass event enable/disable
+      tracing: Batch tracepoint updates in ftrace_clear_events()
+      selftests/ftrace: Add concurrent static_call and jump_label batch test
+
+ arch/x86/include/asm/static_call.h                 |   2 +
+ arch/x86/include/asm/text-patching.h               |  21 ++
+ arch/x86/kernel/alternative.c                      |  87 ++++---
+ arch/x86/kernel/static_call.c                      |  58 ++++-
+ include/linux/static_call.h                        |  16 ++
+ include/linux/tracepoint.h                         |   8 +
+ kernel/static_call_inline.c                        | 240 ++++++++++++++++--
+ kernel/trace/trace_events.c                        | 181 +++++++++++++-
+ kernel/trace/trace_sched_switch.c                  |   4 +
+ kernel/tracepoint.c                                | 267 +++++++++++++++++++--
+ .../ftrace/test.d/event/event-batch-race.tc        |  78 ++++++
+ 11 files changed, 872 insertions(+), 90 deletions(-)
+---
+base-commit: 98b4d9a1ea9e39beb76bd86bf779ceb13e60d5d3
+change-id: 20261204-tracepoint-batch-04354e079fc8
+
+Best regards,
+-- 
+Jim Cromie <jim.cromie@gmail.com>
+
 
