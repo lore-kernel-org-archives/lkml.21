@@ -1,64 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343065;
-	b=mYhjUTwbPOO1eFeKDyLRcFMTR7O6Fl9zXT1FRtRFWjJ9uIX34/ApQvZlBjlalN7njhxa
-	 CXJn4SkkmhgUifRHr4IqPfFKZeJVxwTaJ8ebn7r/vv68DLPK7h82WJnay+XcmdhRywPWW
-	 eq5i+kbR8LxaZaFSVCBlvvW94NLoi3MKa4iLzxn+xF4kb4RxCgpPZ9ortaEBLINBBQuqg
-	 zaQ9ALEql9rq2rQomrvb+5Nu73DWhdwUPu4RffjXAPjQw6mPYz6T4sPntNvEzZWwfoP4L
-	 9ORXgxWK/dQkebV4HTTHGhlnt7POBjqpyV76JDMhsxVjI+UFw9n4I8nzP0UlB9dX2pw==
+	t=1797343090;
+	b=i8UKS9HwJs5Lzr1okYeNyKPRUcj0gjA44Ay3+5oirCdyL5g/Tr7TS/iSJwe+/58JCQ1w
+	 tYNGyqUdJAqNn+XfZDCcR69w+yyj5CqQSN2aWZjtm05vCEw5OW+RmfNwe3ypMPyfRNlKX
+	 NqwtYtXlcF2GqYkDmszmdEsYlOar+B5j4HyY/jaQGoWYpAPG3ltaRAQchhXDLrTn356aE
+	 LFLYYbovu/TuRjCywXI2J7/UojzWgSLsk8DdySq52uf3ucBTzNDQDkRTdXRrVJ1OhVIsW
+	 44owSc0FO0ARPtb6LxRcaGQz9CZcCtd981mxHaed2ULEv6NaYC3pUKfF8loBSWEonKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343065;
-	h=DMARC-Filter:From:DKIM-Signature:DKIM-Signature:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Developer-Signature:X-Developer-Key;
-	bh=BgO4RXRz/WIkQwPmyxg6HImk37aTQNkCntrlkTvdIK0=;
-	b=4kl+A2XpWbrFM60Dfx1h/1fGPvs82ESv+gtxPipafemeTW1rCxry3PWv+mzR8haKj8XB
-	 L0JIbHw1ySnC+RbUVT6orgAuLb3I9r8MHGvbqczLNnYOZrPXxWBO7JKJnkXY0pL4VNF+O
-	 Xetl6JdV9tkCqS2Fdqx8868Fi3wKM3sL1jkoOpA3ZXQwmw5kQQExZwAY7h28lDOAuNp9O
-	 /X1P4+BVP9+1+Bs7RZFs1h+Ur5chjiyHea1hza3L6YOHKTYvbG5SwB0JN5hBzXPochpM3
-	 krA8McL15aRpauMnpYIYU4eQnXO74bSYrbyEYOl5dnjMC7rB1isFbzJ7KweWwQcdjDg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343090;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Last-TLS-Session-Version;
+	bh=2WUwdz7OfmS4GbH0TlkHyOFF0P9u7bXzZdZ6G6SKR6E=;
+	b=FNIjK6pLvnCakSN/4V8IBXHkQlUVe3pTNfgSWYEZ1+5fV26DfxToXxSbjxe5sBP3K2So
+	 ven1SKutZac0tZxn6zgcYPXfCBaMfR7D0MNV+Oi49uYx/tbemhE6SWN+baeLTYk2Cs2NJ
+	 ODec87qKbMRTSbEzu/+G9ZITKUIDb2/ne3Hi1FMcdbS3sFE+5OFUDtDhJy+MFcAQh4mR1
+	 Q06DsKAYueoIvKphCZJC0wEfUxAAoMU+kaXf4Rl7xfSU0e/LugGYnCQVTkY7Hy4ngPGw+
+	 86u5HEeOKQJbX3llzT7B7SQNiYg1dkyqEPn3h99ccnImrg5kxwRWm77g3C62yS+1Aig==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=L7c3EtYM;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=EnfDItJV;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Eba3wZ6T;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15A2B606A332
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:57:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15A2B606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A8CF606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:58:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A8CF606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=L7c3EtYM;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=EnfDItJV
-From: =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797343063;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BgO4RXRz/WIkQwPmyxg6HImk37aTQNkCntrlkTvdIK0=;
-	b=L7c3EtYM4Voc8kFn0b0wPttvCp7Bx6lQBvF51YRdN1kIpg3R65KbLHyYq6t6yu2pfklRH+
-	UH3knod/DawtzQ/srwEl9YQd9PyrnpALuendWKhbFvXZqMGTYamGfbNwHGj3sYTEhZLH0B
-	+iAaolXUTz9hVCvUJzHiVeHz6Z0kW6LRUKR5gJQLvy3w8lAE/IwPaJZvBCgeJxsK6SH5mg
-	G90NfeCiw6D2ABTai8FF9q22HtmLX1JSUqLUg5tbKd7l+bMo1y8WMigblgPiStllNL9TRD
-	N1+q4bv0t+JtxLHbxH+31zgiRMHa1CyucGC+6jBT0rdW2WpeQvLqLOAbB3aaBQ==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797343063;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=BgO4RXRz/WIkQwPmyxg6HImk37aTQNkCntrlkTvdIK0=;
-	b=EnfDItJV8bjZiyufXS/sKJ/g+rxW8eKiv4DVJNqYtO7dN3liiFQYP7Ef2gottkRBEK4JbE
-	QAjwJzG+qxmKsrDg==
-Date: Tue, 15 Dec 2026 14:57:30 +0100
-Subject: [PATCH 3/3] scripts/gdb: rbtree: Handle rb_node_linked
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Eba3wZ6T
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id 104774E419CA;
+	Tue, 15 Dec 2026 13:58:09 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id D18E460080;
+	Tue, 15 Dec 2026 13:58:08 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id AC02F103C1415;
+	Tue, 15 Dec 2026 14:58:04 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797343087; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=2WUwdz7OfmS4GbH0TlkHyOFF0P9u7bXzZdZ6G6SKR6E=;
+	b=Eba3wZ6TMINYRiCWqgYPH1bJFX4q7BuEAsHPZgMJGmS2nu4/fnpdb4qod0AEC6NSEwHoJ5
+	OM8uWh6fdiIdt8l1tnY5kqm+cMuaRUTj1WKvqsb9x88+M5TqJ1P0vrMvyB0nuhSMmisP6u
+	Y/r8txHLCYbMiqO26f0DFqglzo7MgYaMbrobLs/jucsBLuZtCfvf9rFDWpPZhXa71wsK0q
+	opUVXLbVbExTDPViCTBEHkO6lil8OAe3ZudEsykAVb/qZUpzt/aty9p1AUo1JMXYdngjXA
+	TMhl09IqLtdQfWuakaAjevsl4TdMV1LPp1S1BhN0ERQYu86PJXn74I4nRShhQw==
+From: =?utf-8?q?Alexis_Lothor=C3=A9_=28eBPF_Foundation=29?= <alexis.lothore@bootlin.com>
+Date: Tue, 15 Dec 2026 14:57:53 +0100
+Subject: [PATCH bpf-next 1/6] samples/bpf: Drop stale test_overhead build
+ rule
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,55 +66,60 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261215-gdb-timerlist-fixes-v1-3-4e7bec781b78@linutronix.de>
-References: <20261215-gdb-timerlist-fixes-v1-0-4e7bec781b78@linutronix.de>
-In-Reply-To: <20261215-gdb-timerlist-fixes-v1-0-4e7bec781b78@linutronix.de>
-To: Jan Kiszka <jan.kiszka@siemens.com>, 
- Kieran Bingham <kbingham@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
- "Peter Zijlstra (Intel)" <peterz@infradead.org>
-Cc: linux-kernel@vger.kernel.org, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh_=28Schneider_Electric=29?= <thomas.weissschuh@linutronix.de>
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797343060; l=1316;
- i=thomas.weissschuh@linutronix.de; s=20240209; h=from:subject:message-id;
- bh=bcsuPUc8TtyVYXOOAdtIZBZkvNaVC68DFCzTAchq7Wc=;
- b=n4YkRFsx3lo7JXDMszdxMOqsHzviNfhWp34jaZ9lEuaVKO54JSvW0GSulPKMo9iLC9N6WbzQf
- LXPHFTnX5dQCXUpMTjPbVQMSTGT2uqRJ3fVW5Ws9H9+JjiT6eLi3j4g
-X-Developer-Key: i=thomas.weissschuh@linutronix.de; a=ed25519;
- pk=pfvxvpFUDJV2h2nY0FidLUml22uGLSjByFbM6aqQQws=
+Message-Id: <20261215-clean_bpf_samples-v1-1-2095cdeda6a4@bootlin.com>
+References: <20261215-clean_bpf_samples-v1-0-2095cdeda6a4@bootlin.com>
+In-Reply-To: <20261215-clean_bpf_samples-v1-0-2095cdeda6a4@bootlin.com>
+To: Alexei Starovoitov <ast@kernel.org>, 
+ Daniel Borkmann <daniel@iogearbox.net>, Andrii Nakryiko <andrii@kernel.org>, 
+ Eduard Zingerman <eddyz87@gmail.com>, 
+ Kumar Kartikeya Dwivedi <memxor@gmail.com>, 
+ Martin KaFai Lau <martin.lau@linux.dev>, Song Liu <song@kernel.org>, 
+ Yonghong Song <yonghong.song@linux.dev>, Jiri Olsa <jolsa@kernel.org>, 
+ Emil Tsalapatis <emil@etsalapatis.com>, 
+ Ihor Solodrai <ihor.solodrai@linux.dev>, 
+ "Daniel T. Lee" <danieltimlee@gmail.com>, Shuah Khan <shuah@kernel.org>
+Cc: ebpf@linuxfoundation.org, 
+ Bastien Curutchet <bastien.curutchet@bootlin.com>, 
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>, bpf@vger.kernel.org, 
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Alexis_Lothor=C3=A9_=28eBPF_Foundation=29?= <alexis.lothore@bootlin.com>
+X-Mailer: b4 0.16.0
+X-Last-TLS-Session-Version: TLSv1.3
 
-The hrtimer subsystem switched to linked nodes.
+test_overhead was removed earlier but its leftover Makefile rule and
+gitignore entry were never cleaned up.
 
-Handle these in the rbtree accessors.
-
-Fixes: b7418e6e9b87 ("hrtimer: Use linked timerqueue")
-Signed-off-by: Thomas Weißschuh (Schneider Electric) <thomas.weissschuh@linutronix.de>
+Fixes: 118740b87015 ("samples/bpf: remove obsolete tracing related tests")
+Signed-off-by: Alexis Lothoré (eBPF Foundation) <alexis.lothore@bootlin.com>
 ---
- scripts/gdb/linux/rbtree.py | 5 +++++
- 1 file changed, 5 insertions(+)
+ samples/bpf/.gitignore | 1 -
+ samples/bpf/Makefile   | 1 -
+ 2 files changed, 2 deletions(-)
 
-diff --git a/scripts/gdb/linux/rbtree.py b/scripts/gdb/linux/rbtree.py
-index 0a872a9d60dd..3c8a56cbdf59 100644
---- a/scripts/gdb/linux/rbtree.py
-+++ b/scripts/gdb/linux/rbtree.py
-@@ -8,6 +8,7 @@ from linux import utils
- 
- rb_root_type = utils.CachedType("struct rb_root")
- rb_node_type = utils.CachedType("struct rb_node")
-+rb_node_linked_type = utils.CachedType("struct rb_node_linked")
- 
- def rb_inorder_for_each(root):
-     def inorder(node):
-@@ -66,6 +67,10 @@ def rb_empty_node(node):
- def __rb_node(node):
-     if node.type == rb_node_type.get_type():
-         node = node.address.cast(rb_node_type.get_type().pointer())
-+    elif node.type == rb_node_linked_type.get_type():
-+        node = node['node'].address
-+    elif node.type == rb_node_linked_type.get_type().pointer():
-+        node = node['node'].address
-     elif node.type != rb_node_type.get_type().pointer():
-         raise gdb.GdbError("Must be struct rb_node not {}".format(node.type))
- 
+diff --git a/samples/bpf/.gitignore b/samples/bpf/.gitignore
+index 0002cd359fb1..1f79ab39ced2 100644
+--- a/samples/bpf/.gitignore
++++ b/samples/bpf/.gitignore
+@@ -26,7 +26,6 @@ test_cgrp2_sock2
+ test_current_task_under_cgroup
+ test_lru_dist
+ test_map_in_map
+-test_overhead
+ test_probe_write_user
+ trace_event
+ trace_output
+diff --git a/samples/bpf/Makefile b/samples/bpf/Makefile
+index c28e65046986..702d4850b063 100644
+--- a/samples/bpf/Makefile
++++ b/samples/bpf/Makefile
+@@ -63,7 +63,6 @@ lathist-objs := lathist_user.o
+ offwaketime-objs := offwaketime_user.o $(TRACE_HELPERS)
+ spintest-objs := spintest_user.o $(TRACE_HELPERS)
+ map_perf_test-objs := map_perf_test_user.o
+-test_overhead-objs := test_overhead_user.o
+ trace_event-objs := trace_event_user.o $(TRACE_HELPERS)
+ sampleip-objs := sampleip_user.o $(TRACE_HELPERS)
+ tc_l2_redirect-objs := tc_l2_redirect_user.o
 
 -- 
 2.56.1
