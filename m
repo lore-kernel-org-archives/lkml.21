@@ -1,112 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351164;
-	b=s+/01Rktemgfmp2/uYu7CuM/4hxnSAYuHfP4WGylenT0cEO0wuddY+cayG0DKgzZOcwm
-	 LTU6oys0sCjXW+wR1HCQrUG0NIABaRp35dX7kQpZAge0CK6kg+5yl1wPUoW2kotqKrD9x
-	 lQqowsPs4NRBieGvxq/jZnVKGpjhBXw0PUnorl2sV+ZrAaMIMt12og/x5vqvZuicVqOmX
-	 nVVEMi4Cnmx+2k4zKlPbkybqM/puPrA+Zzgylcjb/y6QbgNrYBRhzc4aiv012HzDdUWWa
-	 /ce+uNnmQqUKA8k/SrQHU7JjVZM0yWpjbDi+6MBfx/DXMDfV1dO5j0Foo+gY29y11vQ==
+	t=1797351182;
+	b=Hd7ROFauEG0LgifyyEjDNUXeS6QEbtUTRukzvmufwjW9dNDkKzTJnXyZK3vHY7Gxc3Ob
+	 Lqkfv2z7TY2TanyyKAtZJaT21Ay1PC2D1lP7KSP2UB55RuSNbzS4BrH1G1JDP4ivR2zP8
+	 lKTEDh/83SCnMWYBZRb1KuqSssV6sRAXxmepEBwhx+c+H5+RYJJIygTqOCILqjFNl6VyJ
+	 jnbEmjiIMaty2A95XWKujnUHg1++wvt0vBWrXsYnnHVXDPAQ/6KjNwfkFcg3skHgEhSQ4
+	 XrcqxduTzR0zDk2sfBYAbWwM/VYK4S05B3smPIBiKTpLIeUXMRiGKzmcPSyTxyVYTcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351164;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351182;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
 	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=w6bcIumFXxRIBlAJsWLRbc54Z/HjW1siAaVX/lUaZTQ=;
-	b=PHikcV3ZyGk4xno1DbX0X+0bGGjNrmwTDAZBWxMjqKRxBfphJ6FN2CWF3nNSpyhxpCc+
-	 Ticr8pCV6QfsUYICEyUxXzdefKQqHjcnqekZ3GVmAx1fZ5B9Fw3duPSs+6hAfR9J70l78
-	 B+zjKe800Nmj9zgLL+O7atjhNu+darkJiwPALMN30AbNqDSfAgDejBk+t/FNGDYX+DvXr
-	 uts0Pyf2CrV7hG/NtOviDRZIDP0fS66tu+uFMFGlnOHEVEsQkEzh94AHIWCnpVwQ4hW/o
-	 FyJZbS5+5nKRybzn2nhJ50MHUf1miEo6rWjqSN6UX/fUUvxYk5uYK/qrWN63pyJ7BTg==
+	 Content-Transfer-Encoding;
+	bh=gbe3/y6c8LFFHnZrQWXdQEuYXPrSq0FpIysmBoK4vy4=;
+	b=Xwm+34njcDxCSPWIzfcDmp8dRwcki0UME5Z6PCKeetp8Jfj+Lcewk4dELpDqGeI8LV0+
+	 sZ9cYvaMgbkuTD73eHLwo1oGknPVA+iQkxqwEX6dZS5wygrQPxeJJr8Y0dsZnDZKrEzuU
+	 FoUlpX3Cqx8AVcUKnWtTWmw15H+IGl+RZGnaA9DdCEZ0ztjV6JFHVhA9U8sF4jDrS/eiU
+	 dTFDrOfKNRLTDVhE9ssIqOO1dqu6tXSy6D9stFgWsts+NDT+nuJdcnfbrA0KhXJn2mfLY
+	 OwA+ddfj/w1RZHNjBgO92rGorhuzg5rApSU7nQrU1z3JZ90MFwK181T7Iv0ru+aFgnw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GCPUnKQV;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CHs3feXu;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=l3nkDN09;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E471606A321
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:12:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E471606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 826AB606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:13:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 826AB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GCPUnKQV;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CHs3feXu
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD24jq2573052
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:12:43 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	w6bcIumFXxRIBlAJsWLRbc54Z/HjW1siAaVX/lUaZTQ=; b=GCPUnKQVXaDm/q0R
-	DtvL7AiJcDgYd3PPePrfzscUggUBSStZRM9BZx6mbQJEWP5J1iaBPma/RD4qjYY8
-	eB/qytICLHgS+J0o2E5CdeppChGJPIe6xWC9KGaY60WWlAYN359/ldkvltEY0877
-	3wCfNGM8UC7C69xKvXw92h4qi09r+0/uSdmYiS/3OQBm1iyRpFUPAY0tgQQPmcIb
-	8DMxdTuPqDOT4ei0rmP3IYbIRUebw/jpv73WhICenN3h8yn98+oGDg1qQKvhgC91
-	NkqMeNfERPWl8BSSOnmI/TDsg9bVIT8qYxnf7K3pHv8GTZjRkIC5w1yUcHIEepzC
-	lSvG+g==
-Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjxy42v5x-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:12:43 +0000 (GMT)
-Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f17b5dea10so56066e0c.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:12:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=l3nkDN09
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd8d604435so6853015e9.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:13:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797351162; x=1797955962; darn=vger.kernel.org;
+        d=linaro.org; s=google; t=1797351180; x=1797955980; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=w6bcIumFXxRIBlAJsWLRbc54Z/HjW1siAaVX/lUaZTQ=;
-        b=CHs3feXu3yEM3tDPcdW6UEwXQudeq/lGNZFwoNR7Eg40TvL87pykbL9Tc0APSrTpRY
-         A/LXtocMCZbU2PdBG6eWsAsPUepickzqHv4SK4BXdjiaTCKdZlMXJcHCzNyc2gIXqx5n
-         mjFPqq+9UU85onUcu8cQiXBnYqM5otQ/L1cCpt9S3eeEz8fwOMs5lftYFjYpl9ROCdx8
-         /3042/nxpcV6hwD5O7ouL+f7RK9HP9N/lxL0B0U13hhjohf73+SC3VLysTaDYPaJt7cm
-         +LOuJTzhMYd+eHVla0mF5Am8xYyiiSQ5FzUEbXdmFzI4hHQwV8pSbrvZKP4frQ52vc1j
-         A1Ww==
+        bh=gbe3/y6c8LFFHnZrQWXdQEuYXPrSq0FpIysmBoK4vy4=;
+        b=l3nkDN09ZJqMLseXMF9YGSu3a7bgabC5+45VZC8wSaLOfnNDF/jWumvG56565wBWKK
+         mLHe0yKvjnn5W+0YTojG8ezLBxTFQSjY1qvxET6UdaiHkGMOxp+kbyJ9kxIfy8vnNDUd
+         qO/He/5r+3duTCpj2JTaOLAZkquCwJBzlTrZVraVE97/G50a+OdU44TbvO3ps6ifRh/7
+         qR+DhI3peZnasibRNbnafEGe9UZB/pp0x7bXK0ybeQZVH8+22A+Q3W1CF3b28bgE9fWk
+         blqBq4HSE3bPOHdqO42lGjjhIr4q9C/bLqkfbvLJ+UHf2h+cHjHIoMjSCLZRw35A4kZi
+         241g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797351162; x=1797955962;
+        d=1e100.net; s=20260707; t=1797351180; x=1797955980;
         h=content-transfer-encoding:content-type:in-reply-to:from
          :content-language:references:cc:to:subject:user-agent:mime-version
          :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=w6bcIumFXxRIBlAJsWLRbc54Z/HjW1siAaVX/lUaZTQ=;
-        b=w00rSAhHFZ4KD1mWVo2effTyV3haJGTKwvJlE49A0MTSrOrQxHHlyjUxUx2a+fcRL1
-         k76EUbJkFmSKuZy8fdUYfHIwW4/+S8lIijA5uuAQJWLxGpJ6Y7E0P7SLSkcnvNMTUOLU
-         qlVYNFA7JvoZJxmS+o3aDDn48e92zzMrpcQutQaB6/4x8j7RI0JaaIXAkpKwd4/xBhOG
-         BgcHlbzmfNFrX80u/tQxDgCiqsO6vhnMezwhGThcS7trlNcoVVZWHNbsMeRVJf26jqCT
-         Y+zNdsjOle08ahUlM1fh2F9l/Lhzx+LzZ/QlE3OST2tVfQYvhEzw1jznRTLGKjxAbgcx
-         61Rg==
-X-Forwarded-Encrypted: i=1; AL+hErFsJfEsFkshhdoQZ6Nvfb7xX6CLaBnHO+SBlnPNCA/X4sqYIZSYmjO6mF0t4wbfrWJVDQ3l8Jd8HHOKsVE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF0Q7Vm/rhhoPaIEPNMbNuOhE0AU5ofES89siJUHyQjG+rwWF9E
-	tZOJzopm3TOnJnjvyd7F02FCpC9467in9P5BfvXfJaMIxoyoKGB9j3Ow9HM0QQPNrwn3KSktYn6
-	hZ24RDzpXuv2w+c/AmuLDhHDahiWcXy5t+1CPGEdBiVyrrnQH5VSRZFSuKtcvcla0eXV+jJSFUL
-	Y=
-X-Gm-Gg: AZFdTZc04Zgp0cJy719Hwk3y+kn0r4tGcj8zv+b67dyLMbaJi6SKru7Rs+DemX8mdnj
-	b8sDHZtJm598mU5lV9YSmk6XY6LLbhuYr6phJiH/lTTs0uEPHaOHpI826ANBU6Ihg+O0tvrp55R
-	46fFjrEHHoMQR8JUfHT7LFSPSFxEBmqY4PzqVAHXmLRupMAruJlwj+M+4wM6KeymPE6yuKSMvvl
-	iFM6JnS4xd1wdfwSwgPGyKn4u48zBhz41xjlLni5FlU/W47j1RMw74HDbhRzgHTDkZFa/4FmKyO
-	ZjoMqVX6QDVMnMLp351+S5EqCZfYZfVjYK7NrEpDgthCiNu4cfJ0e5X9fEUzEEQWk5kH8dcxwfS
-	/QO9H1Tcpt5DLDvpYZ/3ThUiMxcBZTOnx8bXeDE2fL9t4v/abvGBLPsRT1BWWNXBXZfrOgm0=
-X-Received: by 2002:a05:6122:860d:b0:5cf:ad27:3a67 with SMTP id 71dfb90a1353d-5f1ab6ce068mr80107e0c.5.1797351162027;
-        Tue, 15 Dec 2026 08:12:42 -0800 (PST)
-X-Received: by 2002:a05:6122:860d:b0:5cf:ad27:3a67 with SMTP id 71dfb90a1353d-5f1ab6ce068mr80041e0c.5.1797351161491;
-        Tue, 15 Dec 2026 08:12:41 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565791edb3sm79780766b.87.2026.12.15.08.12.39
+        bh=gbe3/y6c8LFFHnZrQWXdQEuYXPrSq0FpIysmBoK4vy4=;
+        b=LxpRNdT4lWcUVc39+gXl5hTgTbfeTMshFA8eC6JY4hc1T9PBHF+lUSkkcjFY6dN/u1
+         D0MLj6n1CSi76YdtQbyrknq7Vj4FJVbDMp7W0vO594kj58m3EpxsqvQ0Q2h/stBxySND
+         Fm9mMqMsVfwz5GgRXn0MhH9S/HrM/WH0X4i+YQ8N/Kli687sRgYaMvv3gGi/a3O8KVVF
+         tP66pyavUHiII6Pl6js5nTWUvnjoLATFH9+h3t5+nMxu7qHl6mrFW7tVY3eo3SFWt/pc
+         MrmmeJtH4HXudY+lPJ0ye06yp1ydW7k5xbDCEEXcyUhb33URa6UKEMz5c3stT/xraMV5
+         FVUg==
+X-Forwarded-Encrypted: i=1; AL+hErEYO9brlHCZY0TfPkG1mvKw1JS2vLL8AO1+RAz22jpD8QUPuNOyPKPZSD+/6hRRSofjo8xo7uj+F5lP3Ew=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH2GNwEigATAkIpf7HI7MM5+BHFU//U723PDj6qR6u3ZZcAlqrX
+	RCo1/j6BZ2RbJFO8a/DRPb2gfDZazIruswyrRxQferb0+jcYZUdzbtu+RWsfUrk8OFw=
+X-Gm-Gg: AZFdTZeA2SLrcS4zcwkBaW74N4qvDncSMDhjHW4LCTkDZT4EdupCnP3XAbNNmjoUHF1
+	/9RO/zPkMnKVxAMn4S0Y4/ZiZ3lvhm0e4EJDZlJiamzn+opoKso7g/2RyBLi1X8PJZsIpw/cpW9
+	CPRjjKJR+wxtgTKtx0fKzecrTgUIQyeNX9SV8cjVBGJkARBWVBayx+0IApNus+iKfrSONgfd326
+	7boNUuItgdSTcfaZdCdssOPp+TeUzhN1A7mbIiLSjwwSjEngZaMPth4n9dQSbrAvxd6oEPeXUaW
+	aXFSS5sQ3lTMjSvhzH8rDRUAYXF2G2WXh7ljOp19AFNrgY/3Vy0mlaW1hfSbKr7hYGJUJGILdhR
+	CGS6/Iky6o0Osf2iVk/cdrbnjNrZpbBe6R1zzQNeGhwMgDjQR5B745w08v1fyCaWGlSKq/19RfZ
+	eLDjptukVYxYORuIiA5+q56iA7jUdgRAWbbeA5nIoWf3bJVJaCUTj0pVlmYF7JQAKGjz6vBfH68
+	sSEnbGLj69kMePV94y2EGyXM4Wh1OvRXeGIQXotDeM4J9Z1UCjakxNvzJvxEbDjJGwdydVA9tWI
+	W3B9JAgYWByvmRhWCUreimYsgXkeRMI1P2c=
+X-Received: by 2002:a05:600c:83c3:b0:4bd:811d:582a with SMTP id 5b1f17b1804b1-4bd811d5c36mr134279655e9.25.1797351179593;
+        Tue, 15 Dec 2026 08:12:59 -0800 (PST)
+Received: from [192.168.1.3] ([37.18.141.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e9f09adc8esm1720830f8f.21.2026.12.15.08.12.58
         (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 08:12:40 -0800 (PST)
-Message-ID: <14d4e897-99ef-45fa-abce-43cfd9f18621@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 17:12:38 +0100
+        Tue, 15 Dec 2026 08:12:59 -0800 (PST)
+Message-ID: <d1dcd1d6-bb27-411b-b451-724f545d5cde@linaro.org>
+Date: Tue, 15 Dec 2026 16:12:58 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,66 +93,103 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] remoteproc: qcom: guard against toc_size underflow in
- qcom_minidump()
-To: Juntao Hu <hujt25@mail2.sysu.edu.cn>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: linux-remoteproc@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        linux-kernel@vger.kernel.org
-References: <20261215155959.95913-1-hujt25@mail2.sysu.edu.cn>
+Subject: Re: [PATCH] perf: arm_brbe: Freeze on PMU overflow only when kernel
+ branches are recorded
+To: Leo Yan <leo.yan@arm.com>, Puranjay Mohan <puranjay@kernel.org>
+Cc: Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Rob Herring <robh@kernel.org>, Anshuman Khandual
+ <anshuman.khandual@arm.com>, Kunal Pathak <kupathak@meta.com>,
+ Andrii Nakryiko <andrii@kernel.org>, linux-arm-kernel@lists.infradead.org,
+ linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261214143216.238361-1-puranjay@kernel.org>
+ <20261215160228.GI7232@e132581.arm.com>
 Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261215155959.95913-1-hujt25@mail2.sysu.edu.cn>
-Content-Type: text/plain; charset=UTF-8
+From: James Clark <james.clark@linaro.org>
+In-Reply-To: <20261215160228.GI7232@e132581.arm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=c4Y+0h9l c=1 sm=1 tr=0 ts=6b2166fb cx=c_pps
- a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=XE7e8kCW_PgF7xvh2ewA:9 a=QEXdDO2ut3YA:10
- a=zZCYzV9kfG8A:10 a=hhpmQAJR8DioWGSBphRh:22
-X-Proofpoint-ORIG-GUID: fTrlusFBksYVJuBivleNq8K_t5do0I8u
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2NCBTYWx0ZWRfX+E2UHdNBPGsl
- sx4vudUUT1qL1thqczQIrEK0m65iJueD200OE8/Vdq5qs9cg6UD2MHw8uG5sebWrowbEYcdsqrs
- wE2kck48cDk59qADSKxFyuIMf/MgW1DnCSFE26TpvfH03q6o8FubDzesvkFebFwINbJl1/5evTU
- EZ6Z0+UgmB29dFFGf4Pu/bm+6vJ6R6SjiC5Ekm3FutCO/jBKmkr7MQR9Ungbkut7vGR3oMByVCJ
- TzN2O31yulh5I1tuhyor+pwb6DbFS9dvzHGiw1a4gGo+X5i5vzud/d5/MofMevkQElD20q8qmmK
- j8EGuKQb1BsAXkYzNtKLLR7X1/Myk4i3YmbpbM3rlfK0kPKkdfBakhMXujkn8CMjoUUqe2B/h+f
- sjLMGu7i654yIrDkrh8ELGygTrURApakyChznuTUglQjoWOHAaZErUpqmkcBIgXGe9iaOAh2ttj
- LIBYQuD2yg851hl/hbQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2NCBTYWx0ZWRfX1PnjILN2mrT8
- RCIktWVSgiBXb7yb1qDTNS/JJ4f7dFjTNe3dodNS0E8pgy8b5Czt34HN/foUkWeKf/SbxEkORmR
- LvBHVvgBn2h0YuuBKixnk9z5BG1oz58=
-X-Proofpoint-GUID: fTrlusFBksYVJuBivleNq8K_t5do0I8u
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 spamscore=0 bulkscore=0 phishscore=0 priorityscore=1501
- adultscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150064
 
-On 12/15/26 4:59 PM, Juntao Hu wrote:
-> In qcom_minidump(), toc->status is read and num_ss is computed from
-> (toc_size - offsetof(struct minidump_global_toc, subsystems)) without
-> verifying that toc_size is at least
-> offsetof(struct minidump_global_toc, subsystems).
-> 
-> If the SMEM item returned by qcom_smem_get() is smaller than the TOC
-> header, the unsigned size_t subtraction underflows to a huge value,
-> bypassing the subsequent minidump_id >= num_ss check and causing an
-> out-of-bounds read on toc->subsystems[minidump_id].
-> 
-> Reject SMEM items smaller than offsetof(struct minidump_global_toc,
-> subsystems) before accessing toc->status or computing num_ss.
-> 
-> Fixes: 743cfae79d24 ("remoteproc: qcom: Fix minidump out-of-bounds access on subsystems array")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-> ---
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-Konrad
+On 15/12/2026 16:02, Leo Yan wrote:
+> On Mon, Dec 14, 2026 at 06:32:14AM -0800, Puranjay Mohan wrote:
+>> BRBCR_ELx.FZP is set for every branch stack event, so the branch records
+>> stop at the counter overflow, while the sampled IP and callchain are
+>> taken when the interrupt is taken. Branches in between make the newest
+>> branch record disagree with the callchain leaf.
+> 
+>> The freeze keeps the overflow handler's branches out of the records,
+>> which only matters when EL1/EL2 branches are recorded. With only EL0
+>> recording enabled, neither the handler's branches nor the exception into
+>> it and the return from it are recorded, since exception and exception
+>> return records are only enabled together with kernel branches.
+>>
+>> Set FZP only when the merged BRBCR value, which is shared by all events
+>> on the CPU, enables EL1/EL2 recording.
+> 
+> I agree this improves user-only profiling. The kernel is a prohibited
+> region for BRBE, and the PMUv3 driver already leaves PMCR_EL0.FZO clear,
+> so counting can continue after overflow. Leaving FZP clear as well lets
+> BRBE record branches up to IRQ entry from EL0, consistent with the
+> sampled IP and the FP callchain.
+> 
+
+Aren't there use cases where you do want it to stop exactly when the 
+overflow happens though? I thought the whole point of FZP was that there 
+was less skid, unlike taking the IP from the interrupt handler.
+
+I'm not sure if we can remove this unconditionally. It also makes the 
+results inconsistent because sometimes its set if someone else is 
+running a kernel event, and sometimes not, but with no transparency 
+about which version you are getting.
+
+Should we not have some kind of opt in option, which then causes other 
+incompatible events to be rejected?
+
+>> With FZP clear, BRBE is no longer
+>> already paused when the interrupt handler calls brbe_disable(), but the
+>> ISB in the PMCR write that follows it still orders the pause before the
+>> records are read, so only the comment needs updating.
+>>
+>> On a Neoverse V3AE system, with system-wide perf record -e br_retired:u
+>> -j any,u --call-graph fp, llvm-profgen rejects 76% of the samples as
+>> bogus traces with the freeze, and none without it.
+> 
+> A side topic, could llvm-profgen also check the callers if the leaf
+> doesn't match? This might help with kernel profiling, where FZP
+> stays set.
+> 
+>> Suggested-by: Kunal Pathak <kupathak@meta.com>
+>> Signed-off-by: Puranjay Mohan <puranjay@kernel.org>
+> 
+> Seems it is good to add a Fixed tag, as Sashiko suggested.
+> 
+>> @@ -511,6 +511,10 @@ void brbe_enable(const struct arm_pmu *arm_pmu)
+>>   		}
+>>   	}
+>>   
+>> +	/* Freeze only if the overflow handler's branches can be recorded */
+>> +	if (brbcr & BRBCR_ELx_ExBRE)
+>> +		brbcr |= BRBCR_ELx_FZP;
+> 
+> Could we spell out why leave FZP clear for EL0-only recording?
+> 
+>          /*
+>           * Set FZP when recording kernel branches to keep the overflow
+>           * handler's branches out of the buffer.
+>           *
+>           * For userspace only recording, leave FZP clear. The kernel is
+>           * a prohibited region for BRBE, so recording stops on IRQ entry
+>           * from EL0. This keeps the branch history consistent with the
+>           * sampled IP.
+
+I think this doesn't get to the end conclusion:
+
+"... consistent with the sampled IP, which is taken later when the 
+interrupt is handled, not when the overflow happened".
+
+>           */
+> 
+> Thanks,
+> Leo
+
