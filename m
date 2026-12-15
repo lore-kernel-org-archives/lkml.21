@@ -1,62 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351250;
-	b=PwYVtc5oXd4AZ4t4v9w/TELpk0JXZIL67cSqC6iK80xz3faZAwshBPwA8Who+ZvBy4jW
-	 XZLzfFURA+1rHecfrLuAqXZhwd4+QQR5LC//ZqW+f/TK2cdL+wSH2rj5ZdbO+fhUTTSBm
-	 LquWnmz5imVIWD4Opqebx0G3G6GbwmhMXEMlb/wNqKRSfwsVUOfvUxq3rpEfWdTQBCs1g
-	 U5gF2v4KfTRRXTVnxEvQ/Se2iAaHX2GHFgAqw3bRQ2EekFtjE0Z+kZ1I4GzKoIBvUpYMu
-	 zUBHqWNRhkJlB+YroV2Q16kYWFKnlw3qyoZ20lnuN8CC+af5zvpVziJ69eTK7ornLFw==
+	t=1797351292;
+	b=ne0z3UdFVO9e47LLzH3hQ7uEbahirsixItjWpNbCTOY9FA88xMATeQRGDHXo7qwXTOcP
+	 H1wqa6PlbEkuN6H9qr09HzLJCI90T10c8w0ARmr21RQW2HyGcq9O7uvKFbZLKibHPpblc
+	 Qqsn0xALQwyV7PxcsHhZ0g5+KweetiNZuc/uRMfjq9pL88lADF8BCR+abuYBkDeDY8hHa
+	 T/V2/6M1liwMdoMkjLGuQK+9Orni7RuV7bWIjlVLkviOyhk8IBkegVu+jRBbtZ/NPDJ0O
+	 SugdC6gkUYl7Lo//CaPdTYECjj51UNT7p6OpafJDVqNmgKnJvmtyLALERm1uBJnRX1g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351250;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id:X-Stat-Signature:
-	 X-Spam-Status:X-Rspamd-Server:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=OGtPi5lk2TqWgrL8LptlG9FHMsUAbVQ1vXQX3PAVZlM=;
-	b=Pl821DTrewc1qtyw7yAIkzzV8p13NdYEAxqlPhlHnJHizOdy/UWcfmEZAlje5Fg8B/7L
-	 eV0V7WkF51ax7bcX60NlZpmdun4MNItjgIeaFkZRV0oLz5BSfA1c99asNmmEsn7USySaO
-	 qCZ/163zJydWcpSjwTbdIWK4BsBPXRql40TMDAUOqt04jMCGaluVBa+zd1RxgKYU3CRLc
-	 40irDEKarAbh+oJf1m+CD6ejdGVXVfL+Ps65bFbQBhqMG+D2xsK3pgH4NYKYazSfHTEkU
-	 TUjC8QClQIzIOPpTTaiJC6WZBfg1Eu4F51whR0iO9QKodvL6e2R4BmZrQQs/kJq1Zhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351292;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=WUrNyHLZ/l2xZQ9YwWQBty7zyrlsBwotZa3buEN9MCI=;
+	b=v7kRvuyGEm1Lp84KCg9j0M42kLFLTp8seMagEbH2AsqNrwIaqHOPzU0m6ERLH7pknlNb
+	 ZmAvMRAv/Xi5vvoZYCS/Cn3R7kvnGzMqIc5o9T46tJVyzXO5slWBOS6xUJUtqJixb8Kus
+	 5GJ4Vh0ajk2ykIjWu4Thprd2EH7w/ygATKe2PrXElGdgiCEfR5wdKb0xi9p8MVUzbwyRR
+	 71HxGEW96PMsJ0c6wbddLKIdX+cO3RdPy9buJsWFxavvo2Q9emIMvFO/71c6sPn2oV7XR
+	 BvLSVMW/rn2zJ+n0UjajymGkdd6g3Qmk3nhnT6oSE/GTDK1Gd8a4uu2i0Zs4yRmcQog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=U8IwR19r;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=hFjjlg+C;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE6F1606A326;
-	Tue, 15 Dec 2026 16:14:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE6F1606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CEC77606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:14:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CEC77606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=U8IwR19r
-Received: from omf08.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 7223C1C4048;
-	Tue, 15 Dec 2026 16:14:07 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf08.hostedemail.com (Postfix) with ESMTPA id 2DC6D20027;
-	Tue, 15 Dec 2026 16:14:04 +0000 (UTC)
-Date: Tue, 15 Dec 2026 11:14:02 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: Qiliang Yuan <qiliang.yuan@linux.dev>
-Cc: Song Liu <song@kernel.org>, Jiri Olsa <jolsa@kernel.org>, Alexei
- Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>,
- Andrii Nakryiko <andrii@kernel.org>, Masami Hiramatsu
- <mhiramat@kernel.org>, Ihor Solodrai <ihor.solodrai@linux.dev>, Mathieu
- Desnoyers <mathieu.desnoyers@efficios.com>, Jann Horn <jannh@google.com>,
- Oleg Nesterov <oleg@redhat.com>, bpf@vger.kernel.org,
- linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH bpf-next v2 2/3] tracing/perf: Wait for a normal RCU
- grace period on kprobe unregister
-Message-ID: <20261215111402.7fa17921@gandalf.local.home>
-In-Reply-To: <20261214-wip-bpf-detach-kprobe-gp-bn-v2-2-b14fc1b976d5@linux.dev>
-References: <20261214-wip-bpf-detach-kprobe-gp-bn-v2-0-b14fc1b976d5@linux.dev>
-	<20261214-wip-bpf-detach-kprobe-gp-bn-v2-2-b14fc1b976d5@linux.dev>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=hFjjlg+C
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-03.galae.net (Postfix) with ESMTPS id ECE754E419CE;
+	Tue, 15 Dec 2026 16:14:42 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B09B660080;
+	Tue, 15 Dec 2026 16:14:42 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 48948103C10B3;
+	Tue, 15 Dec 2026 17:14:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797351281; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=WUrNyHLZ/l2xZQ9YwWQBty7zyrlsBwotZa3buEN9MCI=;
+	b=hFjjlg+CAg+HyM0v2Fjpx4NwszrXaBZMVKkYPRoSqXyLLsjxs5LAv9G2Z1uvlXrfKUvxfN
+	WhLmXyYblwKcpjC+GUNhafBHp+SioQ3gRhB4f3sIkyg6oMJA/UaG25eKmOiO/PXZXfgX6r
+	3q1+Kov6uR9Mnm9+3K5kKT/VmAgH/r0chHo+BdLZZkwadBrrQq279CEoRWJOr9ChqqV3tg
+	Im6C0I4PxkWZ+os6ZGVYcAuCgUbFdFHS32j0lJx6oHZ5RTnW6qEJpN3WRebyOefSUI9dvs
+	gGiSIdb0jClEjNvQ9W0e7M4gDTML8SQ2iI/vdZnZt9+MaLsITL0dM98Kf4Dy8w==
+Message-ID: <a0dfc4e5-52b8-4739-8dd6-9a4849620109@bootlin.com>
+Date: Tue, 15 Dec 2026 17:14:36 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,41 +62,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+User-Agent: Mozilla Thunderbird
+Subject: Re: [net-next v3 0/7] net: z87: add MEN 16Z087 ethernet driver
+To: Jose Javier Rodriguez Barbarin <dev-josejavier.rodriguez@duagon.com>,
+ netdev@vger.kernel.org
+Cc: dev-Felipe.Jensen@duagon.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ mohsin.bashr@gmail.com, linux-kernel@vger.kernel.org
+References: <20261214152855.68066-1-dev-josejavier.rodriguez@duagon.com>
+Content-Language: en-US
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+In-Reply-To: <20261214152855.68066-1-dev-josejavier.rodriguez@duagon.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Queue-Id: 2DC6D20027
-X-Stat-Signature: 9736idxscu9u98ktx7jmdya4au7445dg
-X-Rspamd-Server: rspamout03
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX18AUBR6Jn3tGnhNoh0yzCEcIzKqFXBTeAs=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=OGtPi5lk2TqWgrL8LptlG9FHMsUAbVQ1vXQX3PAVZlM=; b=U8IwR19r4u+E0m51YwPFhx3ymxHyMIUR0Wnd66/R7a0tVxgMNOppiZFnZKdDnoumH/aGIRuOatHXyteJPC5rO3hBhsAQIF9BY+qqLJUEp3WUajLrepkqrtlWFplX5zNXFLlKIVELICPq6Xfw/eBlaRqGRJAeGvPmPjAYSUKK2Eo=
-X-HE-Tag: 1797351244-883013
-X-HE-Meta: U2FsdGVkX18gtW31uATgD7G5KpyEzSH4Cs0K8EWWeCEJy9ywQYDwHJEMREAZaqxo36vnzIaIo8Hsp8Frw6DQMT0G+B2UbxrY6HiQwgAk8Wl+nkwMk4o7LpAdUmjD2Lh1eQRyOQ98TJeeCJ6pR++kejrhuj44ENxPL98dBj6lI9/cvPKxDePZrcIbD5HdZWd2LJgLVNSLznnoWn3Jfn4BY9fxsL6SkMx/JugOodjAfKo40uL8M+2g0q9o5gDnywB34vZCcfea+EO3uhwIpLbFoEfM3bWhvKoMTDactYe7F5EJ1PrqX3KCFeJmbYkgv7ii
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, 14 Dec 2026 11:20:36 -0500
-Qiliang Yuan <qiliang.yuan@linux.dev> wrote:
+Hi,
 
-> diff --git a/kernel/trace/trace_event_perf.c b/kernel/trace/trace_event_perf.c
-> index a549897ee408f..51eed24fd58b4 100644
-> --- a/kernel/trace/trace_event_perf.c
-> +++ b/kernel/trace/trace_event_perf.c
-> @@ -163,9 +163,13 @@ static void perf_trace_event_unreg(struct perf_event *p_event)
->  
->  	/*
->  	 * Ensure our callback won't be called anymore. The buffers
-> -	 * will be freed after that.
-> +	 * will be freed after that. Kprobe handlers run with preemption
-> +	 * disabled, so a normal RCU grace period is enough for them.
->  	 */
-> -	tracepoint_synchronize_unregister();
-> +	if (tp_event->flags & TRACE_EVENT_FL_KPROBE)
-> +		synchronize_rcu();
-> +	else
-> +		tracepoint_synchronize_unregister();
->  
->  	free_percpu(tp_event->perf_events);
->  	tp_event->perf_events = NULL;
+On 12/14/26 16:28, Jose Javier Rodriguez Barbarin wrote:
+> This series adds a driver for the MEN 16Z087 ethernet IP core, found in
+> FPGAs exposed to the host through the MEN Chameleon Bus (MCB).
+> 
+> The MAC is based on the OpenCores ethernet design and connects to an
+> external PHY over MII. It supports 10/100 Mbps in full duplex, and in
+> half duplex when the IP core is configured for it. PHY and link
+> management is handled by phylink. The MAC address is read from the
+> board EEPROM through a bit-banged I2C adapter.
 
-I wonder if a better solution is to allow batching of freeing perf events?
+There's already a driver for the OpenCores IP :
 
--- Steve
+drivers/net/ethernet/ethoc.c
+
+from what I see, the register layout is the same as yours.
+
+Did you consider re-using it, maybe extending it with some glue logic ?
+
+We have a few drivers in-tree that have that same idea of a core IP
+integrated in SoCs in various ways, and needing glue logic. stmmac and
+macb are the big ones.
+
+I haven't looked too deep, but I'd suggest looking this up.
+
+Maxime
+
