@@ -1,59 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340598;
-	b=aPAoQTP2q3eLGQDGUBtPOckqReE1ClRk3gve3lIxHUoIFkb5A3hVYTLv02qF/NuPoKQb
-	 ZHKSaBziQhG/m8i727wzCcyFn3ZMGKxNTJJon03Ifr0AEsPkl/+HvCfmtN+TIm3P/+pKW
-	 QvCStCaCcrhGVFVuOBLcwgE0CbsyJLP2N8td577dt0Un18Lawg87DByAUoepXsX1Vtuy7
-	 qhuTt6PwOOscug7tYUxeC1HuL9GDmnn/lTGKH7Y0JIVxGlR1saH6xnHDglMESEox36ZTh
-	 4Zrkv10t69eynQIhO/Ptrgk6j777w0ALApaIEf9MiW5p/zZyNfeM5JnXQW1P5sduhZQ==
+	t=1797340620;
+	b=iaFuCW4d9BQnbV4gfG1808Y9wJKzIqWHWm3gMzdqeXdvESvSEscxbIXewJ+Sg8+Hw0yX
+	 FpM3YjBFMiCgbhBk3P73pgDboFGeE9H2fnAAY6OnaRQXw2sIuunyC1lzkSR6epgGdmqlE
+	 j4qU7cS0uSwQ1M5Yxt5mOoZZZmBs0Uq5ON/AQrlLik5DGTF4dLtTWsq1Q93UdEJ4aY8NJ
+	 Kz0elpotXcqczEGyCvs4tAglAXOovX6h75TF0NgGKxUWOlwAmI9EY1bZuc5jR/pcBBLWV
+	 U0eQsTbNmFptPwiNF7DEjkOPuReMOeTLP0lEYVZAfTwR60G0SV0v4kOz5SNimXJBZ8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340598;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=bZb8SKkWc6vdUooMaHOD6wZ8OGsdFK26GLbEYUY4/Bs=;
-	b=Lei+GdmzYuJGsi4No76zSHH5FVlbYJJ1RfLL3iSqa3/GIsrWW9irIliyNIV+U5hABXOQ
-	 U7uAFtaK8iXRQzJQ3azx/k0zZ173usbHgniRaHDUs92KvC8AeYVwsVlqLHS4bbICPND2o
-	 o7JNGmCFcNgqAZZMXkm4a6tvWOa++zc8cV5FqM83qJZelWu9csprdTvXfPdmKqvo6k5io
-	 1xzdGdsTGUo5Fk3Bp66HF66ttN3/VhXdWBMyg5V8BGZwM3uBZPmyguI+06YNqHLKq6dWU
-	 anHicdOcTKaZwcTjw1lnPZsdODNgU4D20doPLiUGE2qW1GWFDmSScvvris2t128oJjw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340620;
+	h=DMARC-Filter:DKIM-Signature:To:Cc:Message-Id:Mime-Version:
+	 X-Original-From:Content-Type:X-Lms-Return-Path:References:In-Reply-To:
+	 From:Subject:Date:Content-Transfer-Encoding:X-Mailer;
+	bh=/4yow9koYCKK14UB2iqBURzpYXcbON8vNW9Eey2xj28=;
+	b=AKCGPWs99CjymBAjMUCA+0PwG+G+XBXaC3Af0rF1iXxemmH5kf6z2PUW1MwW0IHkcxCn
+	 z6yVK+Af0tU85snmeM4CczjlFEktysnfCTGhgzsOAbVsLHlhODVdR3eMKc4l74xe8Yxoj
+	 QpgzUoFnF108Z9X8+WjPSMFzY/v6EyNQOxtjlKGClKSVO084+LBa3aprp3n9/vmgnwg7L
+	 YKeg72CqMtUTE1tPX/6JUWS6vZTd3777+H6DMYBhe+t9n3O8gFARWvLdvt7nasafU0URW
+	 MDk3I+9nSojhiUtd+R+W4b9QOFDCCOK2L2Cku0grWCkksSutDPJT079bjecTlfLAt/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=R6fMYUtB;
-	arc=none smtp.remote-ip=115.124.30.98
-Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b="g/ciwUPa";
+	arc=none smtp.remote-ip=209.127.230.115
+Received: from va-1-115.ptr.blmpb.com (va-1-115.ptr.blmpb.com [209.127.230.115])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF1EE606A321
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:16:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF1EE606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 44BDD606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:16:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 44BDD606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=R6fMYUtB
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797340593; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=bZb8SKkWc6vdUooMaHOD6wZ8OGsdFK26GLbEYUY4/Bs=;
-	b=R6fMYUtBFISFxnI+d99tYMgDC6uouDk4+3so8JMW4a6NNELsQZhpZ6po7K50PwAWNonf27y1tHeGwn71ky20fxdD66GFm0k7Z6Rw0i+kgQ7FYsGaSvSoYqT/Avr4rKMlZjgOV6Mu2SeJ10o/KPkXdpvZQdSoVgYBTa1Gb8MASXk=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R311e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XHRJHVT_1797340579;
-Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XHRJHVT_1797340579 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 15 Dec 2026 21:16:33 +0800
-From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
-To: joro@8bytes.org,
-	vasant.hegde@amd.com,
-	suravee.suthikulpanit@amd.com,
-	will@kernel.org,
-	robin.murphy@arm.com
-Cc: iommu@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] iommu/amd: Wait for the log to halt before restarting it
-Date: Tue, 15 Dec 2026 21:16:18 +0800
-Message-ID: <20261215131618.3120610-1-guanghuifeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.43.7
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=g/ciwUPa
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797340607; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=/4yow9koYCKK14UB2iqBURzpYXcbON8vNW9Eey2xj28=;
+ b=g/ciwUPabf9+oF0a3IQmHfzJg09nR7I4kBMguVT+pyH6ui5MSGLLiPAGhY5kJa6amyuebi
+ 7HcgascX+b9v1/s7TebZpydEnA8g0NrRh+692kD/nGQO4rvVm3SUcwkEqxa92rPNd6TRk3
+ 7AVDYg2Kul2F3+8SBeykYn1kI4qgHujjvi1dKUp9LVV+W+M9/onQkc7BAgyrWURBljZMCs
+ x8atzOZpT0BshuIdxiAMaAbyqjyHS8as7dLEKmT5ZsvtuSesFGnIo6kRbSnnSyFeZLbC2Y
+ XmgOuFlUANHjgZKnx507HNGx2fQwQbiB9YQx4yLVvFcU6k0wJ87G5B+7ngjZKA==
+To: "Andrew Morton" <akpm@linux-foundation.org>, 
+	"Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, 
+	"Bo Zhang" <zhangbo56@xiaomi.com>
+Cc: "Johannes Weiner" <hannes@cmpxchg.org>, 
+	"Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, 
+	"Shakeel Butt" <shakeel.butt@linux.dev>, 
+	"Axel Rasmussen" <axelrasmussen@google.com>, 
+	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
+	"Baoquan He" <baoquan.he@linux.dev>, 
+	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
+	"Yu Zhao" <yuzhao@google.com>, "wang lian" <lianux.mm@gmail.com>, 
+	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>
+Message-Id: <20261215131554.799168-3-liuxiang.277@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,71 +64,58 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+X-Lms-Return-Path: <lba+26b213dbd+8870a7+vger.kernel.org+liuxiang.277@bytedance.com>
+References: <20261215131554.799168-1-liuxiang.277@bytedance.com>
+In-Reply-To: <20261215131554.799168-1-liuxiang.277@bytedance.com>
+From: "Xiang Liu" <liuxiang.277@bytedance.com>
+Subject: [PATCH v2 2/3] mm/mglru: drop set_initial_priority() from lru_gen_age_node()
+Date: Tue, 15 Dec 2026 21:15:53 +0800
+Content-Transfer-Encoding: 7bit
+X-Mailer: git-send-email 2.20.1
 
-amd_iommu_restart_log() samples the status register once and returns
-early if the Run bit is still set, even though the hardware may only
-be completing in-flight entries.  By then amd_iommu_handle_irq() has
-already cleared the observed overflow bit, and GALOverflow raises no
-interrupt of its own, so nothing re-enters the handler: the log stays
-halted silently.  For the GA log this loses all wakeup notifications
-for non-running vCPUs on that IOMMU.
+Commit 30d77b7eef01 ("mm/mglru: fix ineffective protection calculation")
+added set_initial_priority(pgdat, sc) to lru_gen_age_node() to lower
+sc->priority on the first pass and avoid premature OOM when min_ttl_ms
+is enabled.
 
-The restart procedures in the IOMMU spec (48882 Rev 3.10), sections
-2.5.1 (Event), 2.6.2 (PPR) and 2.7.4 (GA), all require waiting for the
-Run bit to clear before the log registers can be modified safely;
-changing the log base or length while Run is set leaves the IOMMU
-behaviour undefined.
+However, balance_pgdat() calls kswapd_age_node() before
+kswapd_shrink_node(), which is the only place that initializes
+sc->nr_to_reclaim.  On the first pass, sc->nr_to_reclaim is still 0
+(< MIN_LRU_BATCH), so set_initial_priority() in lru_gen_age_node()
+always returns early as a no-op.  On subsequent passes,
+lru_gen_shrink_node() already calls set_initial_priority() before
+shrinking.
 
-Replace the single read with readl_poll_timeout_atomic() busy-waiting
-for the Run bit to clear (10us poll interval, MMIO_STATUS_TIMEOUT = 2s),
-matching the existing Run-bit polling idiom used when enabling the GA
-log and when disabling it for kdump, and safe in atomic contexts.  On
-timeout, warn once and log a rate-limited error, then return without
-touching the log registers.  The helper is shared by the Event, GA and
-PPR overflow handlers, so this covers all three logs.
+Furthermore, the next patch caps the priority used by
+lruvec_is_reclaimable() at DEF_PRIORITY / 2, which is also the lower
+bound of set_initial_priority()'s [DEF_PRIORITY / 2, DEF_PRIORITY]
+clamping range, making set_initial_priority() in lru_gen_age_node()
+completely redundant.
 
-Fixes: 386ae59bd7db ("iommu/amd: Generalize log overflow handling")
-Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+Remove the ineffective set_initial_priority() call from
+lru_gen_age_node().
+
+Fixes: 30d77b7eef01 ("mm/mglru: fix ineffective protection calculation")
+Signed-off-by: Xiang Liu <liuxiang.277@bytedance.com>
 ---
- drivers/iommu/amd/init.c | 19 +++++++++++++++++--
- 1 file changed, 17 insertions(+), 2 deletions(-)
+ mm/vmscan.c | 2 --
+ 1 file changed, 2 deletions(-)
 
-diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
-index 58f63298493b..967f40805e4e 100644
---- a/drivers/iommu/amd/init.c
-+++ b/drivers/iommu/amd/init.c
-@@ -791,10 +791,25 @@ void amd_iommu_restart_log(struct amd_iommu *iommu, const char *evt_type,
- 			   u32 status_run_mask, u32 status_overflow_mask)
- {
- 	u32 status;
-+	int ret;
- 
--	status = readl(iommu->mmio_base + MMIO_STATUS_OFFSET);
--	if (status & status_run_mask)
-+	/*
-+	 * The restart procedures (IOMMU spec sections 2.5.1, 2.6.2 and
-+	 * 2.7.4) require the Run bit to be clear before the log registers
-+	 * can be modified safely; changing the log base or length while
-+	 * Run is set leaves the IOMMU behaviour undefined.  A single read
-+	 * may still see Run set while the hardware completes in-flight
-+	 * entries.
-+	 */
-+	/* Here MMIO_STATUS_TIMEOUT is a timeout in us (2s), not an iteration count. */
-+	ret = readl_poll_timeout_atomic(iommu->mmio_base + MMIO_STATUS_OFFSET, status,
-+					!(status & status_run_mask), 10, MMIO_STATUS_TIMEOUT);
-+	if (ret) {
-+		WARN_ON_ONCE(1);
-+		pr_err_ratelimited("IOMMU (ivhd%d) %s log failed to halt\n",
-+				   iommu->index, evt_type);
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index fc8153cadeec..79cd1f5ab723 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -4564,8 +4564,6 @@ static void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc)
+ 	if (!sc->may_writepage || !sc->may_unmap)
  		return;
-+	}
  
- 	pr_info_ratelimited("IOMMU %s log restarting\n", evt_type);
- 
-
-base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
+-	set_initial_priority(pgdat, sc);
+-
+ 	memcg = mem_cgroup_iter(NULL, NULL, NULL);
+ 	do {
+ 		struct lruvec *lruvec = mem_cgroup_lruvec(memcg, pgdat);
 -- 
-2.43.7
-
+2.20.1
