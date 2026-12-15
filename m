@@ -1,86 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797377031;
-	b=aXf2ge4UFvGi2wwk+xhbCY5pRgw4nVK1t6elA1bgOhNC5c367m4iJj8kelI4uLX36bQL
-	 /vWt4E079uUkEiXFdLCiXtyHyO9bdC4jtC4Az1mxpJGr4+LCT9/HfBcMzSY6VkMhONLt3
-	 vuJvsY/vXirc0IDXJzRZ8fTpTqSqne3Kdh6uNpISwIhMQ8W8U+JkW3vUYC/cfgko+Rqi/
-	 ooTYZDjExx0H9ENN67gvzeR63YJTLwAZj2VNgSFAgjaiie/dKGdNT+njV/ap+xjdYyVXv
-	 1X9Fn1JLcVajUFzHAI6oY6YhWmX0qWbIzxEpnQfBRrD2E1DIyfUlPc5ejve3fg4PReQ==
+	t=1797377027;
+	b=QeHOT2uI79DkyR1DY/DHyyeFuYz++6d71HInNqm6StxjemiRUVsYialFkjyn52Lwbew9
+	 DxMM8zS0eQUCk+RMbn3We8VNe8WMxJ02BYkjPKJVkV+Q926UA9PAccDN0Vbiq3c82YPPO
+	 ZbEfU48WfhMuW4gNSV1A4Hig8Pe2r3bMwdYXbq5csvsBIruHmmc/6DYNGYRLdVSzc8zp/
+	 qixhhVdR0p86ge3ae0UJ7q+NjUxbeQKa6CIR3EsIveR+dqUykrhF2umk82rFKFpjxbeGR
+	 MGNZC3WFMHkIik53zD+Fqppo2czfnqfiGU6O2EeJVdf9r+NA52glNlDFFJ8NviPPP5g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377031;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377027;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=N4uR/jhvAlPC/i/SSJTgTKKrum8a9EFMHd+OXSKLWQo=;
-	b=U4QzX9efRbQ+PxJBg6WZdEYtrU62JKu1vlT5+E1Dj91249IZFO/Kk8lLvNNE/FrAko+C
-	 3rgtDbl675hY6CPLMQCFcZYUUgzR/naqLMD+5weH38V4u4AE9i1LGHNxcCo1sue8aZh3B
-	 mhh64t+ROy1gSCE5cjRc4yRb2MEVam2F9wtD8485AqfztNuOWFsmr7EwLBYnGx1Sr61Ul
-	 Hny5Sp88ebuV4OwKnprxqmzIKvFWex5Fq3se/qAfq5nkMuC8dRpcfpUeuFBrBGFd7OV3F
-	 THpylG8bP3TeW6bffCHF4BTYT3v+ywRhC3O2Far/WdsUertT+J+qGpoyQR1YBBrFEzQ==
+	bh=94Bj2vCqiROBvmbDjqtWHTwh13708iN2KgftrdbweOU=;
+	b=pvlAIwrzknTo+iwQ66xS2Iss3AytZLCklaqEC0iDjeOYtxQ7KQE0yoEYHcfLXryT9t4E
+	 FGP+YETNjb8q5aFRP28ze4wg15AYqqz31s9/0hc/F6FPkiZu6DIs4FqeVelFF5SvKXbK8
+	 HvZA8PIn35D4H+tXcGLUj5qGo7otdfW3B55pB9XYi/huQFbr4LxrVX7zkNaTN27xTQPCk
+	 xIA6hqoWFMInfY11xB+I+qLiDyZ8Ntzj11Yva2eZqwcBSsktL4d3O6fgZhGQ53R/RZn2n
+	 mvG4xtFsiSsN4Up5XHq8ilRi2cak3NsrwCsDeELp0c+RHbR8a6k/tH3wjuJRV4PLG3Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pgl8DbNQ;
-	arc=none smtp.remote-ip=209.85.128.51
-Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OOScHYTz;
+	arc=none smtp.remote-ip=209.85.128.50
+Received: from mail-wm1-f50.google.com (mail-wm1-f50.google.com [209.85.128.50])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0334606A6A1
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:23:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0334606A6A1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BBF98606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:23:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BBF98606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Pgl8DbNQ
-Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd84544573so9893745e9.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:23:50 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OOScHYTz
+Received: by mail-wm1-f50.google.com with SMTP id 5b1f17b1804b1-4bc254f61cdso12169265e9.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:23:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797377029; x=1797981829; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797377025; x=1797981825; darn=vger.kernel.org;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=N4uR/jhvAlPC/i/SSJTgTKKrum8a9EFMHd+OXSKLWQo=;
-        b=Pgl8DbNQQ881rZf3pRG8TOjbwzCcy8Zqqgh5OoeD51AYKwLpX3LLYSZG0TREPFXLYh
-         UbSLhAEb/yoEPxKUibpxmeZZt6YkSQgomL06H0VnzZpdeFXJbWLJM/soX7Nb5DOBCHib
-         DB5db9tvxsuWj5ta0yvgXJ/86arNA15fVipeuBUgrc3L45pxm/MM3WgSgHL+bTzMuzpH
-         B7X5XZvmTjtXT6HAet2skin8avX4tO9oMgE1X8ettssjkvqQMLqEb1kExqQrN3Se59HA
-         jHIG+puhnzSK4lUeS+//uBgN8eJw75FFniajzl6F5MyQ/5TscnmdbgfkBaz862wjrW+Y
-         h2fA==
+        bh=94Bj2vCqiROBvmbDjqtWHTwh13708iN2KgftrdbweOU=;
+        b=OOScHYTzdwxF0L5eUb5aTto73dK0YQMjpAs2TLY0Rg4h9CRQo7YrHKt8wnLGDyeRnN
+         b0BEGg0ab9e96PC6voGMvnXT/8niH6hE9k6yCONHL86uD+/G7+r9T4har8oeqLzmsbtI
+         dyiQNep504xi4KWkZVx+8qMVm7lej+0wk/bdRMxY+c7nNYZzhIlgAw8l0JsB8vfyPAvI
+         qJOXUcFeXJoiNXyaz8tNgw1rc7HyLguMtnps4499b6DFk5Yg+DwU0btbCTMlgHusSKN0
+         s7CB28E/u+81nZkoKfAeCEBzjimyyrb8+SPs4A5S4V6YxlT+k4im9jBvmiicZv0adEft
+         X91A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797377029; x=1797981829;
+        d=1e100.net; s=20260707; t=1797377025; x=1797981825;
         h=content-transfer-encoding:content-type:mime-version:references
          :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=N4uR/jhvAlPC/i/SSJTgTKKrum8a9EFMHd+OXSKLWQo=;
-        b=K6v8v9Uk4c8sWofbe2REhsrNTgFtCEZdFLMu2iSbQjVjo678NsbvDD2/Sq5A0ASLDw
-         RshQA7XT7HgSkLxL5ycRTfIptzHHm7KF+Ob7l+L8sto8NoNw/qUjq8czqLSGZ71dAYuQ
-         OazQG3rPLOPTEQ8GJxfAlYbFVvE7GzKRqeQ46IQO0JZ7qU1YajP8EzF6lmAibAA8LWE2
-         +MbuuYnNDcte1HrfwnU3NDyQXvuSR/f7AoBmlZhGRqMjLghtVpfgHm2YEsSHKPOYURQ2
-         HAiFIdKY+Qy4xNpLkCut3B98IQYyEqndL0wIIu3e/LxE2tywTKvyZHgD62dEFlsr4zGY
-         PWhQ==
-X-Forwarded-Encrypted: i=1; AL+hErGQKph0qH4Cxi5ox7NuKtGMxd3+quRHq7mh1z6uA/yrkMR/39SyTwMSj6C6m02ZqfU8ExSKWQy95aTwL1g=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGb0+RUKG01C+tM+tCbYmU05mhhEqUSSO9Bo2eEru+wX0s9/By7
-	02s7C/UKdBDuSkyoR+pzX/KJ91c7qwcD9ULsaNLsZB2XQCF9b17UZqx2
-X-Gm-Gg: AZFdTZcgrAUL43cR8sS3NjqhMId6TQDniAqBvomKEV8+JAB794BeuUIoqsZMRDpLD1i
-	b8iwS6czgDw2w9FX/WFrbVyM47UlKvVkBVFwiYbYIVzmXCTU5sLmf9wLZxtv/QecbSE0WEf6f0q
-	QWFiv+ybaKXEPDV/UgEXmYasXhibrp+Px85XG4t5sks/GSuuiibZ9TEE3mpbPVsrQndbONWIT1D
-	06FaQRHbZqChGnFJjtihemF/1OOR1jmOBVNdCW0SHOOadEZoYTzt+eiFNpB4bWliOUQhuoswoFd
-	9eEjsVJwK3J4BzaatQAYlFroJkdFwiskAN4ZVQUoXos51SYiOpioYJmWVqM8tdmeqZ8f4heGUHs
-	WZLh32wt6DramoF6XyM+WSGIhZaAelTeVrHGIElpW/sVxqAbXpV8TGn/MLnEeydFxhXVWkhZomB
-	VE1EX9jfiCpjUnklHW7PrAW1No8xnm1L0bnn44n+nqt4mhY2nbT/w3h10e8yfFt7WOYKO1PWT7D
-	w3hWCST8nM2nTOCgvqpFFXp9l/mrqPww9HZ7d2bkIv1KlzEHPrSNWTlf6i62GLgWU4i5mjs6Afc
-	2qGFdr0j6oMs/C566iVPxl9GE33zWNjUwF9moSfRwjiLz1qJy26w/0JIE/iqGef4pRm0SNOmdnv
-	0gnq6//WjfUdfhyo5N07Ey57YnTBESZI+xhteMAKz4se/Ah7gWyJQFCHL6l0PhEwm7FAFylwM3T
-	J8KfGwxw88EhDgQRAqrpQWGyQU69+A2smOr6NgNiy5BcfuSg==
-X-Received: by 2002:a05:600c:4685:b0:4bc:2528:e971 with SMTP id 5b1f17b1804b1-4bd92d0cdecmr13901145e9.11.1797377029193;
-        Tue, 15 Dec 2026 15:23:49 -0800 (PST)
+        bh=94Bj2vCqiROBvmbDjqtWHTwh13708iN2KgftrdbweOU=;
+        b=mIDYrerwbJsbVnEXUdItMEFUvB8ZWllE+fLk/9phqzcff5kOsngt2t1pu0/fYLFJaT
+         WVAYMDvHP0IjJzlBs+yhD7Q9A8gM0lBeOhI+sYfVBU6kgdRHGeoiceFl4/dUPpyDfuF8
+         CWvdD1sRHOZuC35AtZ8Tz5s4JOyEw3CjE6gr3pG0pY4qArObAMDn2cfW5ab+W4qDTBOJ
+         NnG+UsB9q9MBCe5P8850njPzlQO8Y4h9CF0rmYMYKAU9ACd+Yf6ogDqgpcOGElki7RE2
+         Ep/YkxSlZNWrYDmK/NTRqaIO+esfAUaU4qLY9XfPel9m9VyOJljqXzD5t8Fvpw3q3P/z
+         VfBA==
+X-Forwarded-Encrypted: i=1; AL+hErF6zjwqyhGp8tWtrQM7GXnmvEHDmnktQCqxgawet4iWk6Nl33MnyqEC2KSBmLRqArwJqb1qAeWRIM05ey0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHRd4P61XWJb0baqGX6cj3sjOa3d1bNyplQPKivk3Fl9J20IbPO
+	pyY/kSSleQ/+xJwSIcrO84DCB9gww/2ccZbOByyGFpc/G4pQcnz+YDTc
+X-Gm-Gg: AZFdTZekkUJigt3Khlgi6/a/GjzTSWQly1oRloMZcsjGoJv3c+FjzDwQ2WZB2A6UhB0
+	Fy5ucp6dQSm6n00xUv6mqzlkuhUh9LwaSdyWM63HR8JMmbYl17pVzbbOctD1LiKAG67XuDloQc4
+	Gv3bGse4A7I48Ck3c/RL6YxWtZU1LqE346n2rkghfNO0wKiDy8vYn/zcZY0b1UeArQdDCw1WMTV
+	YSP88A5DaY51r9nD04X4gt7w6IsQ27M7Ys5c/GmBdbYWXBJusuauSKcAXaCd7sjoxHrFYN4XMot
+	ifs3Jcdo89ahH3Sywnf9MnuHxCsqaUtwKPMGfETd2LVtbq67d8Yz8EntofwExM6MXmzY8VvAAPb
+	UfKlLFHk6Yo3gmVEC+CLByVmj/4Sc/9WQ9OJmjPwuJb51g6yUJk0mJ96SUSzc/wQebiWyHztB5V
+	o67Ttbtxevf7IXTykHgLJ4ZE2beVjRt5/32YwRJ8B8vROZWX00rBPqGjkwbczWz3ANjxb4AvoSJ
+	83muglQkVMK1rIa/JtZjNAW1m7+2CJZ2uAuGZWOc7/vSSCSO1fm1obMOfyQFlSz6bsLXjzM9Dwh
+	UFe6wLBonWZC3cV4Mt3TPXcVOZrRQd2hTJc8tME+xhd7V/Q/p7oT/ZQbTuggYbfyRbMXNEPOkNS
+	VgwelWDrag/aUDeXLDrF0I6cQV297FjyQ3mc3qkslwBukGElYIwfOEPqauMTwO6l1eG6XThwhjo
+	FAWB1U558A/j9iZ9vTWLhLjOSO
+X-Received: by 2002:a05:600c:4ecc:b0:4bd:940b:dfa0 with SMTP id 5b1f17b1804b1-4bd940be0a4mr1956975e9.25.1797377025197;
+        Tue, 15 Dec 2026 15:23:45 -0800 (PST)
 Received: from fw13.fritz.box (62-178-148-172.cable.dynamic.surfer.at. [62.178.148.172])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm119698655e9.10.2026.12.15.15.23.48
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm119698655e9.10.2026.12.15.15.23.44
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:23:48 -0800 (PST)
+        Tue, 15 Dec 2026 15:23:44 -0800 (PST)
 From: =?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>
 To: Hans de Goede <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
@@ -91,9 +91,9 @@ Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
 	linux-hwmon@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>
-Subject: [PATCH 5/5] platform/x86: huawei-wmi: Ignore EC events 0x380-0x385 on MateBook 16s
-Date: Wed, 16 Dec 2026 00:23:41 +0100
-Message-ID: <20261215232341.2420890-6-christophm30@gmail.com>
+Subject: [PATCH 1/5] platform/x86: huawei-wmi: Fix stale charge thresholds on MateBook 16s
+Date: Wed, 16 Dec 2026 00:23:37 +0100
+Message-ID: <20261215232341.2420890-2-christophm30@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215232341.2420890-1-christophm30@gmail.com>
 References: <20261215232341.2420890-1-christophm30@gmail.com>
@@ -109,46 +109,123 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The EC of the Huawei MateBook 16s (CREF-XX) sends the events 0x380 to
-0x385 (EC queries _Q50 to _Q55) without any key being pressed, sometimes
-several per minute. Their meaning is unknown, but each of them causes a
-kernel message about an unknown key, so ignore them on this model.
+On the Huawei MateBook 16s (CREF-XX), setting the charge thresholds to
+0-100 turns off the battery protection, but the firmware keeps returning
+the previous values. So user space sees charge thresholds that are not in
+effect. E.g. UPower picks up the stale end threshold on startup and uses
+it the next time the battery protection is enabled.
 
+This is what the battery_reset quirk is for, but that one doesn't help
+here, as the firmware silently ignores setting the thresholds to 0-0.
+
+The values 0-99 are stored, so set these before turning off the battery
+protection, and report 0-99 as 0-100. This means that 0-99 can't be used
+as a limit any more, so treat it as "off", too. Also report 0-0 as 0-100,
+as this is returned when the thresholds have never been set.
+
+Thresholds that became stale before this change can't be detected. They
+are reported until the battery protection is turned off again.
+
+Fixes: 355a070b09ab ("platform/x86: huawei-wmi: Add battery charging thresholds")
 Signed-off-by: Christoph Müllner <christophm30@gmail.com>
 ---
- drivers/platform/x86/huawei-wmi.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ drivers/platform/x86/huawei-wmi.c | 46 +++++++++++++++++++++++++++----
+ 1 file changed, 41 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
-index 6aac80e38cb7..3629d308acaa 100644
+index 96ee9a97c9b8..8cf99cc4dfb4 100644
 --- a/drivers/platform/x86/huawei-wmi.c
 +++ b/drivers/platform/x86/huawei-wmi.c
-@@ -66,6 +66,7 @@ struct quirk_entry {
- 	bool kbd_backlight;
- 	bool fans;
- 	bool platform_profile;
-+	bool ignore_ec_events;
+@@ -50,6 +50,7 @@ struct quirk_entry {
+ 	bool battery_reset;
+ 	bool ec_micmute;
+ 	bool report_brightness;
++	bool battery_off_stale;
  };
  
  static struct quirk_entry *quirks;
-@@ -150,6 +151,7 @@ static struct quirk_entry quirk_matebook_16s = {
- 	.kbd_backlight = true,
- 	.fans = true,
- 	.platform_profile = true,
-+	.ignore_ec_events = true,
+@@ -126,6 +127,10 @@ static struct quirk_entry quirk_matebook_x = {
+ 	.report_brightness = true,
  };
  
++static struct quirk_entry quirk_matebook_16s = {
++	.battery_off_stale = true,
++};
++
  static const struct dmi_system_id huawei_quirks[] = {
-@@ -1162,6 +1164,9 @@ static void huawei_wmi_process_key(struct input_dev *idev, int code)
- 		}
+ 	{
+ 		.callback = dmi_matched,
+@@ -145,6 +150,15 @@ static const struct dmi_system_id huawei_quirks[] = {
+ 		},
+ 		.driver_data = &quirk_matebook_x
+ 	},
++	{
++		.callback = dmi_matched,
++		.ident = "Huawei MateBook 16s",
++		.matches = {
++			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "HUAWEI"),
++			DMI_EXACT_MATCH(DMI_PRODUCT_NAME, "CREF-XX"),
++		},
++		.driver_data = &quirk_matebook_16s
++	},
+ 	{  }
+ };
+ 
+@@ -327,7 +341,7 @@ static void huawei_wmi_leds_setup(struct device *dev)
+ static int huawei_wmi_battery_get(int *start, int *end)
+ {
+ 	u8 ret[0x100];
+-	int err, i;
++	int err, i, s, e;
+ 
+ 	err = huawei_wmi_cmd(BATTERY_THRESH_GET, ret, sizeof(ret));
+ 	if (err)
+@@ -336,12 +350,19 @@ static int huawei_wmi_battery_get(int *start, int *end)
+ 	/* Find the last two non-zero values. Return status is ignored. */
+ 	i = ARRAY_SIZE(ret) - 1;
+ 	do {
+-		if (start)
+-			*start = ret[i-1];
+-		if (end)
+-			*end = ret[i];
++		s = ret[i - 1];
++		e = ret[i];
+ 	} while (i > 2 && !ret[i--]);
+ 
++	/* 0-99 means "off", see huawei_wmi_battery_set(). 0-0 means never set. */
++	if (quirks && quirks->battery_off_stale && s == 0 && (e == 99 || e == 0))
++		e = 100;
++
++	if (start)
++		*start = s;
++	if (end)
++		*end = e;
++
+ 	return 0;
+ }
+ 
+@@ -370,6 +391,21 @@ static int huawei_wmi_battery_set(int start, int end)
+ 		msleep(1000);
  	}
  
-+	if (code >= 0x380 && code <= 0x385 && quirks && quirks->ignore_ec_events)
-+		return;
++	/*
++	 * Other models silently ignore 0-0, but store 0-99. So set 0-99 before
++	 * turning battery protection off; huawei_wmi_battery_get() reports it
++	 * as 0-100. This means that 0-99 can't be used as a limit, so it turns
++	 * battery protection off, too.
++	 */
++	if (quirks && quirks->battery_off_stale && start == 0 && end >= 99) {
++		arg.args[3] = 99;
++		err = huawei_wmi_cmd(arg.cmd, NULL, 0);
++		if (err)
++			return err;
 +
- 	if (code == TURBO_EVENT_REFUSED && quirks && quirks->platform_profile)
- 		return;
++		arg.args[3] = 100;
++	}
++
+ 	err = huawei_wmi_cmd(arg.cmd, NULL, 0);
  
+ 	return err;
 -- 
 2.56.1
 
