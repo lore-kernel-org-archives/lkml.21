@@ -1,125 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341276;
-	b=sZpYa57oYr5+EPAOZ8ul5iUl+z6lQ+AG7gXE5r5+DB8hoGGk6U+eEzR/W5T3q+FpsQGK
-	 JIZFprzSWUlfezpMxRUxNsfOTwWR5YuyoMqurIblTrZ2op8lfWiEpB2ZO4aNOm4vdc2rR
-	 N3TjfYvQ86f14mz1nXduJk3zSqIF98tLNzbkT7kM1wA8ZHqUFvh3nHpYohiQ+VIIP1fsW
-	 SxbqtfoeXIK45HQkC9XIqCrQNZvV6RTvO92ngK/3pgpqnoBXksS107wlACKYTSVY2GXE7
-	 o4LAVbmNQQ+B1qvxXPR4OurCvvQEGzfPOjgxhe70/nyUj+KQvrFlRbI9JapkOrQGeZQ==
+	t=1797341279;
+	b=uhjzpGNOpZI3VXxfzVTjiY6SQtX5REsH2ldU+lMCk6jU4o4jBlImLjY89kcXQK2bUzZn
+	 RvDPY1oY1JMiOBl54Zj0tMLqhmRuXbkOj2S34POcmw5Eo3nWMJhHZr87V/emZ40zzG0ua
+	 Rvf6otKn8MpDWZiMefwCdyYf1mY2dA4aaGkgTlE928+LelAU329jg5WXjfE/KC/I/o9Cs
+	 Nw9zsPTC8ImzlBl5DnQNPQLOoyn/f1KtiZJTKK3H5dq04WIQO42BchbdtRNyoK6Ixg87l
+	 83rE9a6R7vkyZFXQfii1JduBkta8bTws2+EWYa0ep3OUhpslrO6hbsauB2cadMyGzXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341276;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4e4ZaOQp4oBSO5/Wa25G5iHlgQlcWIA3LS/Pf+bY14Y=;
-	b=lmSjhLmQz0ooy88dttTkFJYo0v5rWlIeKvHDys9d/2hjSv4L9uEPE/fFwT/XD0aqNfpg
-	 X14DDgU6Uz5kde/R53agt94Zh99dgfQLxP+hFdKQeTisQ3OvW38xuLSSoj/vWpkkR/e2m
-	 C91ZltU/5G49+UqC/50waRVHjW+a5vsm+fRp09gcXB7J/mXCJ/TSHhbKJ6BO6Shwfcg/Z
-	 D6fcYqWAQNe/G6s11xva9aRqyiRyCOzRmCrk3CXnZmqivYSBX74ffASqROq9nkNm3GyGA
-	 NZNzDjwhru0U2QdFYeYJ/XGQeHLUtWCFvb6WtMa1o55CK6qJHG18b9gHcoSs39KEczQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341279;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=kH0WTpiF2h7YXcH+L6OnavMULzgnqoXFAuYAIzhpvjk=;
+	b=rCp7xAQsXTxd4Ry3zfsqJoK4zrwr6F1PZBbKsn5rFYqxNEj/Gww5Dcco52JK1zf0w2vb
+	 4kDJ8oBWaYmW1DZhyey8Mvxg6rcNwIg89gRRZI2w7pFWIDRIcf6WAz29jFDza+MoGdOZL
+	 +vE+JBcywmApB2hwlf/ossq5hJu+c/GiArEA3gCip+ZJlN1DTvDBNnTmhjT+KaImyqKDk
+	 88FCLCpso4Shf+b/NVYPh0UvGkXmyZHF4AWddFzbq6aTB3+YCidRnA1xRAKEHRvysaLp2
+	 bliYzYZWPsU5el7ok1uCdEwYV/yTO9oHKTUXfpYgb+xPyQ6ghzbJr65gghne2iLpeTQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JfkMka2J;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Su5VUVDZ;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="i/Un+qd4";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B069606A6A3
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:27:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1B069606A6A3
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 62403606A6B5;
+	Tue, 15 Dec 2026 13:27:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JfkMka2J;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Su5VUVDZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797341275;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=4e4ZaOQp4oBSO5/Wa25G5iHlgQlcWIA3LS/Pf+bY14Y=;
-	b=JfkMka2JsYdxZ8FK+N69C/lx0RFvSWhrEOycCIhoy9Ba880oWfWL6hNOQOk4VfZDn3Keij
-	Wu5CueQSF4NxTn98Qp36HK2H8mF9r2Sop1izE6Mmi27TUlrF6CO6t14K7ceX1RBDKk3Hp2
-	eh4gAgDpKalsWOPbK7A84AruPmLAkfE=
-Received: from mail-wr1-f69.google.com (mail-wr1-f69.google.com
- [209.85.221.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-253-WtY3VrJ8OleLEUn0O2i80A-1; Tue, 15 Dec 2026 13:27:53 +0000
-X-MC-Unique: WtY3VrJ8OleLEUn0O2i80A-1
-X-Mimecast-MFC-AGG-ID: WtY3VrJ8OleLEUn0O2i80A_1797341272
-Received: by mail-wr1-f69.google.com with SMTP id ffacd0b85a97d-4deca7972c7so633987f8f.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:27:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797341272; x=1797946072; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4e4ZaOQp4oBSO5/Wa25G5iHlgQlcWIA3LS/Pf+bY14Y=;
-        b=Su5VUVDZ0vNxWlBEvBy5G3/sEjxLL9zFPqVIbFTF84Pn1oyJGfPAfmyABea+79BzSw
-         lwhRPNLAICG9wiOp8NpuHcpT1RcdeQFoyn+Zg9WjKczVGAMXObXeGBaICwf13oFI3ZMS
-         QeWhDYC2DwRTyJ451lGjzYaMrqQeiO8k0+68vuOTSmcYnyPcoc4dKiNXKktOiC+KFs5g
-         /blzmbOLxfRWFfSkVqvpEWc/hPmKqgg0IV87IrjukhGEDsfvGJo5azomF61qEzcWN1sI
-         1DK0PdygZlk72h1mtKoEQsLe47t+eLskRX9m9HNgF0bcOpBPy81HTuRm1h1mdC9h4MVE
-         TlRA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797341272; x=1797946072;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4e4ZaOQp4oBSO5/Wa25G5iHlgQlcWIA3LS/Pf+bY14Y=;
-        b=Z1oNZZ0yeH0QxCnx5I0nEeVDSsMZWe4ZPfENctwT7oImKvzYlFVhG/Ie6W6YGLAujx
-         59YLiXG3J0eHeg2GJmv7j8itC8q3ErYSodFK6X/vfyyfSQA0czjaheRafN3Jvvqj2Com
-         1AUJqv7e5ccsDwEKyCM9AdXBgUHJx694Qv2//XHtc3d4FfzMCmUBBosJNcmrouAmTARq
-         T1+WbQzfwQVfJf4GAF3W97btVQqm6IK5Ht6QjTwxRL72uBoLpzoPvgmDdPju7EE4JHWO
-         ySIHzW5qDSovgAox665Y65K7qGVr24BJJm5vXgMtxg5thPoYJA/WPsUwmcM/m/02kd9y
-         3VWA==
-X-Forwarded-Encrypted: i=1; AL+hErHZgu2zILs4tr2qulvt3jHxBX00p0TfYRaV9tpu9pYY3zkuPXFC0TGU1cq+ntaQhTWMBo5XBFzosSSJIAI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFwrFd4BZp7b/Mmob1MUEf6x9DfON5PmHJQRSet2ni1txsGqBl2
-	h9pNKc2oUJbMn+yiU8g+g6BU0TQ98L3eOW2xlHSzdgfUgoV0SrDb++0vFxzlxwe5Yb7927/830u
-	AZMlLnRURZ0D+g4ZYvcejwip/He3J2gT7j6ycTkdmmHFFOfIOG+ntYRuTF3fINuRrqA==
-X-Gm-Gg: AZFdTZejgle3LuEbqxyc0VGw+Fw6IoCE9UbVNZIJj0kHvPN6qyUghdIYLuzGvu1K8VD
-	M2CxjU0E/NzYk6sJsmdTcJoedOuEwdHYptvwR+gp7KX0DLOJRpJggu+UMBZq9aCIdUleNFmcm3x
-	xL1L61Ckdcv57xnTgs+zkh+gKH2PTONgKJrkowvN3KbX2I591mfEDGH2lH9Tfv7LAsUKPysaICY
-	rY5VOBMfpidUngLocAIYgF3Km1w2b5upP41s4kuLIxiZAs2YOI8o4f0mS1GcKeRNuWAKWk0xFQ9
-	FIEhIDwOX9UcqFts7O8kk4HCn/UTpwlTg7bNzW26T5RErPaVmTx9bVSTVzGov3NmMJLPI8uaHw0
-	/Z/aohUtEDQG1zAieD1wvayVav6yuSCyRel6IK8j9THM8ReBjwn4grqEm2RviA4+JL3TP/Yhybd
-	5rIOYEQvLMG/Wotg==
-X-Received: by 2002:a05:600c:1d06:b0:4a3:5991:718 with SMTP id 5b1f17b1804b1-4bd8c2d96acmr41398485e9.16.1797341272093;
-        Tue, 15 Dec 2026 05:27:52 -0800 (PST)
-X-Received: by 2002:a05:600c:1d06:b0:4a3:5991:718 with SMTP id 5b1f17b1804b1-4bd8c2d96acmr41398245e9.16.1797341271718;
-        Tue, 15 Dec 2026 05:27:51 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897903dasm75677365e9.6.2026.12.15.05.27.49
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 05:27:51 -0800 (PST)
-Date: Tue, 15 Dec 2026 14:27:48 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
-	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
-	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
-	vschneid@redhat.com, kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org, longman@redhat.com,
-	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
-	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
-	clrkwllms@kernel.org, parri.andrea@gmail.com,
-	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
-Subject: Re: [PATCH v16 01/58] rtmutex: Pass a deadline donor change down the
- chain
-Message-ID: <ayFAVM6krV5w6oDw@jlelli-thinkpadt14gen4.remote.csb>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <fa8684fcfdd77cf35bdf3feb86ac5687a76535e3.1797258820.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=i/Un+qd4
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id C90141F00936;
+	Tue, 15 Dec 2026 13:27:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797341279;
+	bh=kH0WTpiF2h7YXcH+L6OnavMULzgnqoXFAuYAIzhpvjk=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=i/Un+qd4ijuH9ajLdWWuxunmBnUuJka/nzjmzEd3y/9Dh/y/E/06mP3929W/oJ58e
+	 fvUFtQFJshrGLuaOMGcArnZdiOXre1Txdcg6DNgtRgvLqD0PU2BGO7/0fgxqpPBIZ8
+	 CeYEWb78+aJ4ZHK5H3W0f8KtAN2lH0l257JVSRxWhd04FbETbQn8/4TdMy713deEV/
+	 77dmslMz8YNeoJrjmP0YWe3Qh/ExITtMiGfyr9m11Yk0xuaUkqSBYGGMwMIDheCzZY
+	 XmJK05lPPJoMfxpiD49EshGig1G4rhhn/tD+wkJTX9rtBveLbOgq4t3mC0tXflk4Di
+	 PrEKxKq/ttIog==
+Date: Tue, 15 Dec 2026 14:27:55 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Aditya Choudhury <mail@inferno0230.in>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
+	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
+	"Joerg Roedel (AMD)" <joro@8bytes.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
+	Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
+	Thara Gopinath <thara.gopinath@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
+	Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
+	"David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
+	Guru Das Srinagesh <linux@gurudas.dev>, Viresh Kumar <viresh.kumar@linaro.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Wesley Cheng <quic_wcheng@quicinc.com>, 
+	Frank Li <Frank.Li@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
+	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>, linux-arm-msm@vger.kernel.org, 
+	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
+	linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
+	linux-mmc@vger.kernel.org
+Subject: Re: [PATCH v2 07/22] dt-bindings: nvmem: qfprom: Add Camano
+ compatible
+Message-ID: <xts3flfbcvxo5dlfaywb2rmvlg4nzi42xpkjpk5xm5mst7zg74@merprs574orf>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-7-05cf157bf454@inferno0230.in>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -131,147 +78,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <fa8684fcfdd77cf35bdf3feb86ac5687a76535e3.1797258820.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <20261214-sm7550-soc-id-v1-v2-7-05cf157bf454@inferno0230.in>
 
-Hello,
-
-On 14/12/26 09:44, Mathieu Desnoyers wrote:
-
-...
-
-> For example, O and M are SCHED_OTHER tasks, and A and B are
-> SCHED_DEADLINE tasks. A task points to the lock it waits on, and a lock
-> points to its owner:
+On Mon, Dec 14, 2026 at 11:06:25AM +0000, Aditya Choudhury wrote:
+> Document compatible string for the QFPROM on Camano platform.
 > 
->     A --> L1 --> M --> L2 --> O
->                  ^
->                  |
->     B --> L1b ---+
-> 
-> A has the earlier deadline, so M and O run on the parameters of A. Two
-> events give M the donor B, and leave O with the donor A:
-> - The wait of A on L1 times out. The walk from M stops at the first
->   check.
-> - Another task switches A to SCHED_OTHER. The walk from A stops at M
->   at the second check: A is no longer the top waiter of M.
+> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
+> ---
 
-...
-
-> Fix this by passing a donor change down the chain.
-> rt_mutex_adjust_prio() now returns whether the donor of the owner
-> changed. If it did, the walk goes past both checks at that owner.
-
-Thanks for the detailed analysis, the problem is real. I wrote a small
-reproducer following the changelog (A/B/M/O chain on PI futexes, A's
-wait times out, then A switches to SCHED_OTHER or exits, a third
-deadline task runs while O holds L2) and got both outcomes on tip:
-the third task misses all its deadlines, and KASAN reports a use after
-free in replenish_dl_entity().
-
-I wonder, though, if we can get away with something simpler here. With
-proxy execution, the whole pi_se donor business should (hopefully) go
-away, so I'd rather not add new plumbing to the chain walk that we'll
-need to remove soon after. What about simply not stopping the walk
-early at a task with a deadline priority? Something like (untested
-beyond what is below, against tip/sched/core):
-
---->8---
-diff --git a/kernel/locking/rtmutex.c b/kernel/locking/rtmutex.c
---- a/kernel/locking/rtmutex.c
-+++ b/kernel/locking/rtmutex.c
-@@ -692,6 +692,7 @@ static int __sched rt_mutex_adjust_prio_chain(struct task_struct *task,
- {
- 	struct rt_mutex_waiter *waiter, *top_waiter = orig_waiter;
- 	struct rt_mutex_waiter *prerequeue_top_waiter;
-+	bool dl_walk;
- 	int ret = 0, depth = 0;
- 	struct rt_mutex_base *lock;
- 	bool detect_deadlock;
-@@ -800,12 +801,22 @@ static int __sched rt_mutex_adjust_prio_chain(struct task_struct *task,
- 	if (IS_ENABLED(CONFIG_PREEMPT_RT) && waiter->ww_ctx && detect_deadlock)
- 		detect_deadlock = false;
- 
-+	/*
-+	 * A task boosted by a deadline task runs on the parameters of its
-+	 * donor, dl.pi_se, and passes that donor down the chain. The donor
-+	 * can change while the priority and the deadline of the task stay
-+	 * the same, and the checks below cannot see it. Until deadline
-+	 * inheritance is reworked, do not stop the walk early at a task
-+	 * with a deadline priority: walk to the end of the chain.
-+	 */
-+	dl_walk = dl_prio(task->prio);
-+
- 	/*
- 	 * Drop out, when the task has no waiters. Note,
- 	 * top_waiter can be NULL, when we are in the deboosting
- 	 * mode!
- 	 */
--	if (top_waiter) {
-+	if (top_waiter && !dl_walk) {
- 		if (!task_has_pi_waiters(task))
- 			goto out_unlock_pi;
- 		/*
-@@ -829,7 +840,8 @@ static int __sched rt_mutex_adjust_prio_chain(struct task_struct *task,
- 	 * enabled we continue, but stop the requeueing in the chain
- 	 * walk.
- 	 */
--	if (rt_waiter_node_equal(&waiter->tree, task_to_waiter_node(task))) {
-+	if (rt_waiter_node_equal(&waiter->tree, task_to_waiter_node(task)) &&
-+	    !dl_walk) {
- 		if (!detect_deadlock)
- 			goto out_unlock_pi;
- 		else
-diff --git a/kernel/locking/rtmutex_api.c b/kernel/locking/rtmutex_api.c
---- a/kernel/locking/rtmutex_api.c
-+++ b/kernel/locking/rtmutex_api.c
-@@ -509,8 +509,11 @@ void __sched rt_mutex_adjust_pi(struct task_struct *task)
- 
- 	raw_spin_lock_irqsave(&task->pi_lock, flags);
- 
-+	/* See dl_walk in rt_mutex_adjust_prio_chain(). */
- 	waiter = task->pi_blocked_on;
--	if (!waiter || rt_waiter_node_equal(&waiter->tree, task_to_waiter_node(task))) {
-+	if (!waiter ||
-+	    (rt_waiter_node_equal(&waiter->tree, task_to_waiter_node(task)) &&
-+	     !dl_prio(task->prio))) {
- 		raw_spin_unlock_irqrestore(&task->pi_lock, flags);
- 		return;
- 	}
----8<---
-
-It is the same rule you already apply in rt_mutex_adjust_pi(), applied
-to the walk too. The donor only matters while the task has a deadline
-priority. If it loses it, its priority changed and the existing checks
-continue anyway. The cost is that a walk through a deadline-boosted
-chain always goes to the end, instead of stopping at the first owner
-where nothing changed. Such chains should be rare and short, and the
-walk is still bounded by max_lock_depth.
-
-With this, the reproducer passes (no missed deadlines, KASAN quiet),
-with or without 02/58, same as with 01+02. Happy to share it.
-
-If we want the bare minimum for now, we could take only 02/58, which
-fixes the use after free, and keep the stale donor as a known open
-issue. With 02/58 alone the reproducer is KASAN clean, but the
-boosted owner still runs with a deadline of now after the old donor
-leaves the class, and the third task misses its deadlines, until the
-owner releases the lock.
-
-The downside is that, as your changelog says, only setting up the
-deadline tasks needs CAP_SYS_NICE: timing out a PI futex wait and
-switching one's own task to SCHED_OTHER need no privilege. So the
-open issue would stay reachable by an unprivileged task, once the
-deadline tasks are in place.
-
-More in general, this might be just my impression, so I'd like to hear
-what Peter and Thomas think. Since proper proxy execution should
-eventually replace the pi_se machinery, I think we should fix what can
-be fixed for now (and for stable) with as little new machinery as
-possible in the deadline PI paths, rather than adding more of it that
-we'll then have to rip out. Stable won't probably get proxy execution,
-so it needs a real fix too; but a small, self-contained one is what
-stable wants anyway, which is one more reason to prefer the walk change
-over new plumbing. Does that sound reasonable?
-
-Thanks,
-Juri
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
