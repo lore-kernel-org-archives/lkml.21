@@ -1,102 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797344181;
-	b=v9+gjMPk1GDz6tBYA5zhRneZLN924X+Cj3xeAetWvWe6fMF3fPFm32re04hrhM/4dkBy
-	 G081uwOucU9As2Hg4SpA8V2sVtw1Xc7YzeBrNEb3fScadRY0Yvn2EELRpq6zk+rtahhY+
-	 pF8Dx6APqo+E/cGJZvFsuwDfb9+3XRK5q1YXMNYo4tuK+8L6mybMfK1lZdsXcA8eX3udn
-	 uX3EpskF2kr8G1Md7rC8Rq+k4lhhfYoGamN0I6ITNlITJuOWCwwZW5kAyaQybE7yrd4jQ
-	 iIl17Yr9g4+4UpjEMn5L5RLic9Tvp+rq8f4WRpQa4gBOxxDyP3KoVXNXpKD4u4QvuhA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344181;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=izDtwFz9GF2FNRPcTkaiwD4qwY/1c/MOlTP/vYWJxus=;
-	b=eWrK1fYJQjymnjeLBgdiNxvuQOsWd3ewafJPvMKgH5817cwUlhmry668DG93R/RxlSXw
-	 j5OIuV0/McowK/zn56M32K0wYU1v8bQ65RZXAWfDGYBlLcKWaCYDE/Ot3ui2MSlOR8Xqe
-	 /zHVvPnKTCZI1x3oEwEpLVDoM2EEtqKDSmSBjW2gQs05wIgPcXaXMRFBS6u9vkdAUyzS9
-	 a2la5X6XFhO+d0i2OQ4vCYbtVmVOZ1I6PyM4d/qVG4e9LlPCsjdFa8OeqBk91Hbopr1Zt
-	 cDLqB+/1sb0vv86hiahq7pm1UEG7Xjwhu3iPkEcVsy/LhdASW7DYrRdbO3N8pQsPO+g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=brainfault.org;
-	spf=none smtp.mailfrom=brainfault.org;
-	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=geyU7rYL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.153
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797344187;
+	b=QW+xWzDBE5lAnExbcb7qXmp8oHMwt1GoJC3fMpxOOHu9UPxHEdODHFwwlKrGRX8Y5d+j
+	 flNnZWugADgaH53tpeu33GGXKMow/vrUZOHEX+7ni2OWHCXNvZP+dcDPT/dfOyNF425vS
+	 B1hTKzxmZwkQz+420LtKk7rmoy6m5F71I7ZUTFayw/BIbz/ERrcJ5rSOzNuXEY6V7KXV2
+	 ugRO3QiiZ5VvnsmrV/APo9XTMS1gwDfit9BjPI+k3K4VJvp6boWHlOpL3Vzxuo0uwSy6E
+	 quVqB4/584Hfld5IMOmd5Bi4wMoABBMSCyY5+G2m5CT4glmhEziCgAFaxokWuBXDlhA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344187;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=9AdxCh5+1EUCYUbCT7yb7zyjI1ssdoggcvW8+pS2aZk=;
+	b=djyx1YHWkPL4mKxxsImzrUDKZTQdFieF4HjTEa44GmDQFJUUGhboF44RoVi75nquMHNw
+	 cvL42rPeRAbXbyuZv8wcbeHfVZF+y8z5M91mgM0V5Ya4F1OdYMgGkIw9PW5Ft1/cHh9Ji
+	 54z+rBkFbRKNmYAz9NOgjPbdyHVrCG9dmd0cLWyccUINQ7Q1DRIDWS+1fnqKYIXLUfr8z
+	 m3QJ1nYudgEeLQ4Z3IDDUnsd9TOR0YwTBrCDPSLHci3qJYtBChLbGiiQ0q0cae4IOUpq0
+	 EcH1YBU04eTvJTk9TDNKbk8vHMWufhgtEgFd6HhpqQR7Fo9PbahAQXt6ANQoQ19pV3A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kroah.com;
+	spf=pass smtp.mailfrom=kroah.com;
+	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=j1FjTLui;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qPQ3aqWy;
+	arc=none smtp.remote-ip=202.12.124.153
+Received: from fhigh-b2-smtp.messagingengine.com (fhigh-b2-smtp.messagingengine.com [202.12.124.153])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E7A606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:16:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02E7A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BB0CA606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:16:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB0CA606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=geyU7rYL
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc2a925194so7054435e9.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:16:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797344179; cv=none;
-        d=google.com; s=arc-20260327;
-        b=bwCcC9u7U187Sq2yhmzF0RN2xlTgyhn/nqetPHP/VSaEMD7Tv3JOLjkn5Sbc1GEQaP
-         l44Pv5oAlUnoa6u1t20K27CBA6eF84OR43x4XkZjPNLSxl/UfLVYmaIWhec4lj+ECUDe
-         K1LpKgiIa258SQeqmbs3i1fL5lNH6ugW5PNhx0+NlLy+wRlPq7VuIspbPLP5hLeOPAvV
-         g+gyYNqCw5d8FKaM04eyyQ6l17vRihWnmkd8EnToflb1DZLPeeng2nlpGgorS+4hwr8O
-         kBiZvOrxZ3RyXPap7wXC8LhsXjnG7ZWkjwhUlKZytvNh5oQfwYW1SFdjxfS7j2PAyxpx
-         hGTw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=izDtwFz9GF2FNRPcTkaiwD4qwY/1c/MOlTP/vYWJxus=;
-        fh=JHOZacEaDHtBNp6ON2xgdRICzcIrC/FUz+P01InhJVI=;
-        b=oPVjYR2M/Jqk3f+vBm8dihwYBJhHSlcKhN8RNYDKB3aavHFPbMqqxKeuZa6jtpL9T+
-         OHr1rmbvlMeo4rFEB1ls1GobIF8nioVRgS4OGMiswdlyETr0EtqfNBu31wJHZ9TtSBRs
-         FmdRk0YpETzyTlCEmb1+ldWUJSQ4EaY2RQKrOHx23z1lRxKrixFK362l+GgIDZDL+FJ/
-         YIrMDMN7vJNNQnWibPanwSclJdKJPzyVAiwXBrHhILCQTim0IlrR84RuVxeWJwOImM18
-         IdVtjhc9iZCQE3KcVjL9cUuoykDEgbAeNmpR4OgKToxjIAkXKndObjfw8GESPyCJBsny
-         gksg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=brainfault.org; s=google; t=1797344179; x=1797948979; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=izDtwFz9GF2FNRPcTkaiwD4qwY/1c/MOlTP/vYWJxus=;
-        b=geyU7rYLeKvqWGRLV9GpJ/JpqlKYpZg5Tav7x9R5IPig3xn58ZiJVjlAUoN49rUhPe
-         npH8iPet00HSo86BgDDhH99yg6LAdAue05qtuDqNHnYRC5NFN1FF6NycNQ/3zYaLh9ey
-         7dAFa5+UdO8tIiSk1gRnBurckn4liAexlci7lUxGG7LMeV7lmbdITBXbp5AzUTGPIqtD
-         m3oKdrE+rIDi+WYdfsPYnJ++whRoCJKbR7CB9rOXgh536/QRi5EzUztiCwO/RsAuJnFS
-         xKlYHlE9kinYNO0y78QySg/086TQP1iQkbzMX+QH1+6pvEz+/s02s+V1vKmbxhmkjtrv
-         RdEw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797344179; x=1797948979;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=izDtwFz9GF2FNRPcTkaiwD4qwY/1c/MOlTP/vYWJxus=;
-        b=Kmjt+BbGmubFJfi9r8zfrDfxj62l3fmvBTJeEEVisNhx07zFB+lycDI8p1RRUHs9bI
-         AyC3+697LToLxHhwBokYS8mAtvJENq41bes/mQP98/zJtUThFLAoy1kphwdLPEozrUdp
-         ErpiieXNzzFSpCvAbdb5FOrscEHU8UY9EL3vLBG0y+XNyxWZ8DXw/2l9vMKzknn0dZ0x
-         QQuKUvrhroWwQmG+W0vfv8l5+4d2K53LA9w5YMC/UAPajdYxpyIbWMFBIQRzbZQPec6A
-         o5kThrNiZGGlIudTBT+U5utDKFp+FfHu/kOYxUNAxdp2iQJAnrCf9eNqvmhxG2b2k5Tr
-         XjAw==
-X-Forwarded-Encrypted: i=1; AL+hErG1K2sJqjE3l5H5JG0bde1+3y5Moo77/2W7n/G++tOF171cmS6EqxAETNJHfmQFGgXmI5+4Nw84BWxLyC4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEcg+vxMpO7QshLGCwjKi8R2JQUbhh1whx2rYr5EcS1YQgk2PDP
-	dVpKwnwumx1tX8McTLMvzPb7f4IYsdhkHAWeUS9O2CaAA6Mvwtt+rc8UuqX1WoRHxuJM2kXMt18
-	e32vEOJ15c9g07hZOR6XxxjeI7BXdFtTS7gcSMtp1QA==
-X-Gm-Gg: AZFdTZd0WWh7Jm5I+QZDQ9AzkE92OUDzT8wQb64g9llidroQw9UFbpjMtf9ljdv8IOq
-	CCIlrvlEh6OtKIuvQZHOyERVQI2iM3Wu1s5vnOh40Flrwvd50SUXZ9wud/cGkdNWBdKy9MfM503
-	yr8snaEWR+P/D7tpdVfq/rPc0f6G3FaANkHe7RW324rl6BmQ1hrFQrLKMK04J8OhEIPXY4oVwEn
-	g53I8qhvKp5LO85rpEBwJiyF5DW7FaFYzSDItQHRmPZII87vtKLkzu4faem0bhhSOgjud1OSS0I
-	BlNXRbUmEWvUAp20uqravjnaFkF604bHGorAWqm2OZtC4zsAD8CmDEJ0TPwlbHmtUXfg9V6tvCE
-	cpeMl8mcWVrjgsbgcasgEtH+wXYAHXuTQa0wiHJgRp4+6uf5Y4PKV8SCAUnPi0fZXk7y/qD5aie
-	aAIZU3dHG2f7EmFCpa+URjtJa4BUxE1cEoSUailE9lWpWH/IaeUW9DxcxmSP/pwuzuwb9KbkwDl
-	FqvPA==
-X-Received: by 2002:a05:600c:3f0d:b0:4bc:549a:d53 with SMTP id
- 5b1f17b1804b1-4bc549a0fa1mr136377415e9.5.1797344179175; Tue, 15 Dec 2026
- 06:16:19 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=j1FjTLui;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=qPQ3aqWy
+Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id DB4947A00BF
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:16:24 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-06.internal (MEProxy); Tue, 15 Dec 2026 09:16:24 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1797344184; x=1797430584; bh=9AdxCh5+1E
+	UCYUbCT7yb7zyjI1ssdoggcvW8+pS2aZk=; b=j1FjTLuiNfAJGdIdZqwbOU2cxg
+	E4cBML6ogkDNcUP+uzNlSadEyPoOm/G863lIgKLe2WfbIVkCFYXBfoMW8PBKDhu4
+	JY1GkinAU2sI/rCY3ofuDW1zusPIls8wqJVD43u3sx1OvNdP10LNLEURJacpifJk
+	1tEQNDfIwtfWdvRiNeFQhSP905lV+Z9Jw/rwVUA86x8YMyrLWohbA/q1x7K7NitJ
+	VIJMCWmtTZmuRQQhNUNB6AaMvuQ4rwBI65SJxZnSfww37TmITpmKOM6wRvwpkpoD
+	PcInbupoSqyJRmaNpxRJxuKQtoFh8K3rNdgcEz818Vyf9O2/sFaP8AOLo0Tw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797344184; x=1797430584; bh=9AdxCh5+1EUCYUbCT7yb7zyjI1ssdoggcvW
+	8+pS2aZk=; b=qPQ3aqWyuh2NVuv1gceYl+/OjezNthkX7HhLogQTym6s844S1Dq
+	w8Am0x7FUc9lC+gU1PcOT5mH7ns6rp0dA72ek2tGpCOIfOHrKIWS0DkkHuyIUTVo
+	8ztmUsGuOM/ypjBesCLuSvwTq/nkTzmvsmqAfI6y5W7SnWjoDYHbXA62uVBpgpVk
+	J9tGgrAu8zMwBbTDtH2PdzZzhcakI3JQbt/doKnSVuFv3wWmDKbxXcRL/oiCQhDR
+	pVNTy8zpGS6p9SvNp/8xBeCs9afbZLRpkNWCLI8eccc2UYf/aJ7aVWIUq9Lkcl6O
+	q1uJKeqh13pxYy+5uz69lyEXALww5qgdo2Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=kroah.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797344184; d=kroah.com;
+	mf=PGdyZWdAa3JvYWguY29tPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:MI/JdnjQp+beeTNnT76kaP76z+LC9JUPLNscFTSddOq9E/b
+	ed1DVR+BEms0KkotBK8RdRrureW2cGYDQcjSZM2q1YYTy2j46+VvggRN5szwG85w
+	EhQ6orho4+FOrfeTA8cV8rJd7MghVrKb/cYgdaP6wELcVK73b9NoNd3rO7mQwkI1
+	b+OH2OrH9SdHSuaS5YOOARFAc7FHesBPu+APP49F9LCa6a6abWumamo6sQyE/MAa
+	BL8AzhPBTumbJcqLrEQ6BTAw/N+SbxsSK3PbazvJhgMhaGDp+6Jz9ymvu2mnKNN+
+	QWlAgY8f6K11GWaKV6XwIQLNEQwDhmgnBpKHTFA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:faCmby6Z5JEBLe0Y0vvDRW34qH7VbhyqtNqVdVwa9cA=:jVROlTVco03b0rxIES9WbJOVXLPjaUGEmhb0KH8RTbw=;
+X-ME-Sender: <xms:t0sha2Tk9RQbFA90eQaJ4sezSvDV95fG-vPmFlbO1WTBeE-fHdSwgA>
+    <xme:t0sha6RUmvuPUJWdjsKpcHOOJnv9dUOLjL-SCqAm--6DOButMYIH5wMUve30Il8xu
+    sDl22o1FUstXQHaNDqQcFI8SfKWI8mQdXb9i0vmYiql_o3jNBs>
+X-ME-Received: <xmr:t0sha6p97X17lIZEYkpG-WwhpWSJxvzEDK99UH-Nrjzz-APmNse7_W_iGdHWXHOH-Y45nT12j3gP63MeLNJFun2U>
+X-ME-Proxy-Cause: dmFkZTF0/PbYGvf73ZOgmt0FGMxrn+f3JNdVFLE9gKQ+Yu7btexzMrKKUXsqG9zgyIXjK2
+    gIN4BFUJaNY5mUKWbhw9SQ9En2qFzcd/x/r5mI3ah52m8szGae4RVbHtGNahSK0ZEO0kvR
+    2U6JVNKuer+nAPWoun+vcWZdXs4h7ES4V3EvWjd/dImxCsG4Ahz5BWanKWDOn05BKoXB9y
+    rLiQu2RGKa+AF7hFCYCxQQUxxT3r85XbZYE6T8Yiy0IjQQEYol4hhan5PcKnF/HFWKMTxb
+    meDr/zUxdJh6uWy++hKHeKR5cOaLBL8g7I5ZOpaI58T1LevTPdhThNMfBZ56tY+B9icILG
+    JLWJhmOFbqzzfWhDRhqsTVglMhHFEl9yD8TXakd92LC1OY/k6LwHiyAGivMP5Lyk966kKn
+    CGyggUgM5Uj2kpD1XEP4cF5WIZr6inT4JjlNGaqOOFH4fdcDnYshvP7MFK+xHOlwyPMfgm
+    m/EvfNKFgcGlIrO0l0SeoHkAQviddcQRCEst+ZBjG2YXbmXhxZjueHtzbv2P+fRNCdE4kV
+    Y2Fg7DXOwiVSVk4mFD+lZT324GFTCApzthGBAkXjX/Y0tuvQWneRDr/7PI4waPHKEqCnFA
+    WSGabXAz7gRAxKBK/wpQBY1Cn+dnQvMhw/noILCwesYoesG+xJXCHKdKPa+A
+X-ME-Proxy: <xmx:t0shayCJIxO7mdh8mFMiVwqxa01fDhVHEVd2qF92M7JDZZ17O9tjKw>
+    <xmx:t0sha3tg0ww8aACX9jX2hGnlo6sbnQ68byoKls62r-LiY20U_dEzAA>
+    <xmx:t0sha5YUSzZR7YiPNBIdODp9yi2-2hXhrOzXhB3DSp9MUnRt9XP8iQ>
+    <xmx:t0sha7GNa39os6pu9EZpM4PF2_KiusFXpExfONeIljQvA-i1HEd6nA>
+    <xmx:uEshazQicN9kZX3Ma4Kyi65Zj9s-j1ipjdX6WNPXr6Z_ICLuF1OS_2th>
+Feedback-ID: i787e41f1:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 15 Dec 2026 09:16:23 -0500 (EST)
+Date: Tue, 15 Dec 2026 15:15:36 +0100
+From: Greg KH <greg@kroah.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Chen-Yu Tsai <wens@csie.org>, Chen-Yu Tsai <wens@kernel.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Long Zhao <longzhao@ambarella.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Vinicius Pedrosa <vinicius.eduardo.pedrosa@gmail.com>
+Subject: Re: linux-next: manual merge of the tty tree with the sunxi tree
+Message-ID: <2026121530-scurvy-handiness-2eeb@gregkh>
+References: <ayFKOx80R0vtY-Fi@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,80 +125,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261204111504.3362889-1-anup.patel@oss.qualcomm.com>
-In-Reply-To: <20261204111504.3362889-1-anup.patel@oss.qualcomm.com>
-From: Anup Patel <anup@brainfault.org>
-Date: Tue, 15 Dec 2026 19:46:05 +0530
-X-Gm-Features: Aa3M54qbjQfE-zPTNndV_gnrA_XqoZ90i_6cUOvW9Ekc15mVzZ0ac8-1yYASaX0
-Message-ID: <CAAhSdy2je4-1+9dyv3CtUjURFXxJbNDmBZAA9j+PkztGDmZ+nw@mail.gmail.com>
-Subject: Re: [PATCH v3 0/5] Parallel message send using SBI MPXY
-To: Jassi Brar <jassisinghbrar@gmail.com>
-Cc: Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>, 
-	Rahul Pathak <rahul@summations.net>, Stephen Boyd <sboyd@kernel.org>, 
-	Brian Masney <bmasney+clk@redhat.com>, Jerome Brunet <jbrunet+clk@baylibre.com>, 
-	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, Sunil V L <sunilvl@oss.qualcomm.com>, 
-	Himanshu Chauhan <himanshu.chauhan@oss.qualcomm.com>, Atish Patra <atish.patra@linux.dev>, 
-	Amirreza Zarrabi <amirreza.zarrabi@oss.qualcomm.com>, linux-riscv@lists.infradead.org, 
-	linux-kernel@vger.kernel.org, linux-clk@vger.kernel.org, 
-	Anup Patel <anup.patel@oss.qualcomm.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayFKOx80R0vtY-Fi@sirena.org.uk>
 
-Hi Jassi,
+On Tue, Dec 15, 2026 at 02:10:03PM +0000, Mark Brown wrote:
+> Hi all,
+> 
+> Today's linux-next merge of the tty tree got a conflict in:
+> 
+>   Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+> 
+> between commit:
+> 
+>   beb5c3add70d8 ("dt-bindings: serial: snps-dw-apb-uart: Add Allwinner A733")
+> 
+> from the sunxi tree and commit:
+> 
+>   4ad25aeb5b21e ("dt-bindings: serial: snps-dw-apb-uart: add ambarella,cv75-uart")
+> 
+> from the tty tree.
+> 
+> I fixed it up (see below) and can carry the fix as necessary. This
+> is now fixed as far as linux-next is concerned, but any non trivial
+> conflicts should be mentioned to your upstream maintainer when your tree
+> is submitted for merging.  You may also want to consider cooperating
+> with the maintainer of the conflicting tree to minimise any particularly
+> complex conflicts.
+> 
+> diff --cc Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+> index 532392dd54cf1,f380cb0237a96..0000000000000
+> --- a/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+> +++ b/Documentation/devicetree/bindings/serial/snps-dw-apb-uart.yaml
+> @@@ -60,7 -59,7 +59,8 @@@ properties
+>             - const: renesas,rzn1-uart
+>         - items:
+>             - enum:
+>  +              - allwinner,sun60i-a733-uart
+> +               - ambarella,cv75-uart
+>                 - anlogic,dr1v90-uart
+>                 - brcm,bcm11351-dw-apb-uart
+>                 - brcm,bcm21664-dw-apb-uart
 
-On Fri, Dec 4, 2026 at 4:45=E2=80=AFPM Anup Patel <anup.patel@oss.qualcomm.=
-com> wrote:
->
-> This series primarily extends mailbox framework and SBI MPXY mailbox
-> driver to allow sending messages in-parallel from multiple CPUs. It
-> also serves as perparatory series for the upcoming RISC-V ACPI EINJ
-> support and RISC-V TEE support.
->
-> These patches can also be found in the riscv_mpxy_imp_v3 branch at:
-> https://github.com/avpatel/linux.git
->
-> Changes since v2:
->  - Rebase on Linux-7.4-rc5
->  - Added tx_len checks in sbi_mpxy_send_message_with_resp() and
->    sbi_mpxy_send_message_without_resp() for PATCH1
->  - Dropped last paragraph in Documentation/driver-api/mailbox.rst
->    added by PATCH4 since it was citing a non-existent source file.
->
-> Changes since v1:
->  - Rebase on Linux-7.4-rc2
->  - Replace PATCH2 to factor-out per-hart MPXY shared-memory acquisition
->    with a new patch to Use irqsave to prevent interrupt when accessing
->    MPXY shared memory
->  - Adopt Jassi's implementation of mbox_send_message_sync() from:
->    https://git.kernel.org/pub/scm/linux/kernel/git/jassibrar/mailbox.git/=
-log/?h=3Djsb/rfc-synch-xfer
->
-> Anup Patel (2):
->   RISC-V: Move common MPXY helper routines to arch/riscv
->   RISC-V: Prevent interrupt when accessing MPXY shared memory
->
-> Jassi Brar (3):
->   mailbox: add direct synchronous transmit API
->   mailbox: document direct synchronous transmit
->   mailbox: convert RISC-V SBI MPXY to direct transmit
->
->  Documentation/driver-api/mailbox.rst          | 346 ++++++++++++++-
->  arch/riscv/include/asm/sbi.h                  |  86 +++-
->  arch/riscv/kernel/Makefile                    |   2 +-
->  arch/riscv/kernel/sbi_mpxy.c                  | 344 +++++++++++++++
->  drivers/clk/clk-rpmi.c                        |   3 -
->  drivers/irqchip/irq-riscv-rpmi-sysmsi.c       |   3 -
->  drivers/mailbox/mailbox.c                     | 144 +++++-
->  drivers/mailbox/riscv-sbi-mpxy-mbox.c         | 415 +++---------------
->  .../pmdomain/riscv/riscv-rpmi-device-power.c  |   3 -
->  include/linux/mailbox/riscv-rpmi-message.h    |  17 +-
->  include/linux/mailbox_client.h                |   9 +-
->  include/linux/mailbox_controller.h            |  38 ++
->  12 files changed, 1006 insertions(+), 404 deletions(-)
->  create mode 100644 arch/riscv/kernel/sbi_mpxy.c
->
 
-Can this series be considered for Linux-7.5 ?
 
-Regards,
-Anup
+Looks good, thanks.
+
+greg k-h
