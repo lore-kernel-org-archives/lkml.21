@@ -1,85 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797322672;
-	b=M4Eg2mmS2icbS1XVpmTUvENO7q70t7pj3d7/D7n4YjP6FkHRvLhZr182iPVUbun0JN0Y
-	 dgJMyC6+bQwTGAyFfYd4/MjT+jxE7rQ35VxcIXDv28YXfYDUr+A67+gZpqikuebv+WgzK
-	 OZwPRPy2l1k9LjIHXHJIwt3hXdGInhIPVNpeoxBbW0AVaAHogK6G0rBLXnn+gETt/M/hW
-	 0MOafn+P+bHxbaWpG4nvufQyez5vuJMAwpARIzNqBwpkg9kGVQB9bJWM1Gb2+UY3w9SpU
-	 5wpJwwUXUP/rR+UxgP4QynaXxxVlBRegHPxGgoRxMmhdQSr3acPOtTXGDT1vaiK36lw==
+	t=1797322746;
+	b=YH5qpIvvj4JQY7qTtGmx+gJsMmzylzhHhDUDeKjyxxfEmsffyXK5+KIGVSVQfm0Kice5
+	 0NdwYYYXLCa7H+DamDraJDi64JIJU2rxmZ5pKMJkTC38vaKE5L+jkyfWDPORj9xBfc8SB
+	 JXc8ruOh+Kp77kXfsjxW+30GAN9qj71DM+gNARfwmEBgxLD5PMBUKBUNXVJD1ErXhl4Ek
+	 qHAQqcj9vyY4nqyz/LV5ja/8xg4zuwQxrOs/eMDIdm+HsbE3WEzy/xq3sQFATkhS5mnLQ
+	 zOEPZ+V4g+azRhpujMiuC+3nXxBE4FzY0VeUWM1VrYI6x9sLbH41O52WiUUTWz43g3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322672;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding:From:To:Cc:
-	 Subject:Date:Message-Id:In-Reply-To:References;
-	bh=uEbSzShvg99hPUM/zEpE52+7CmGYsbAluiTyu3iP5ho=;
-	b=dGPKsuzkuwZOyTI1fs66ca+zo6SMfUim0guh04JMrvnq57kEjCKfAHca/ExPDcyFghVr
-	 K7GkHhkwsP5Z5lcLHRfI/MQNGe6I5Ml/D8+WkEQYaoAshhYszsCyraVZyVmDMpzKp292/
-	 33q816odFOafwi73ppeTrlPEKU4HuE0jAo7I6QkwrCQH3MH7PGHLSqycO0uD94tpNFF1l
-	 DUcXixkMNbP7m+u4zAdF3XYUNyAngRtrLNsLpKc7CDp7hvLFbI0GGwAo5HVFLaaRwKaX9
-	 QEWYmUQu+TG+a3h9kPI7nvuF5BPJFORTSwrv0mPJHikdEtAplNjalMIUnWxYA0mPTsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322746;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:X-Spam-Status:X-Spam-Checker-Version;
+	bh=/DSJS2S7T5f7KZFSFFNyB/0Yn6kZrw3s7jNr+oJ8Ehw=;
+	b=PJ4FL2FARYRagAK1v9T+EoIOQdN5rG55dKk2YJW+oNUITbdUDx5JnwyE7FnxTkxWHKnC
+	 l1cASHCEBG58iih/VmZHeDp3wcJHiodx4VzOgCtdYUL/7uYsIxf7OakbgmN0nXXZVJ9U1
+	 rDRQ8FtlObXUFMq4IrnW/WaW1TikNLWVpV6RRt8ynE+4JjZNGla+/XhuLBfCBruTihvQb
+	 4O9IojlERU+ngdx6cWBc8LoePsoP/UEe2BgUmC560rdZbOjJwJivTtSKnu4IT5KfmuzMU
+	 LXj0v6iHR4WdsmtA3lkMlwNFGZz/g7eGS9Qcf8H2OeXL3frqLvgsMTi6DP6Vmfq2jKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FFmLz341;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD559606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:17:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD559606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=BnmjwR9d;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 80E3B606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:19:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80E3B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FFmLz341
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f066274caeso3303725ad.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 00:17:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797322671; x=1797927471; darn=vger.kernel.org;
-        h=references:in-reply-to:message-id:date:subject:cc:to:from
-         :content-transfer-encoding:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=uEbSzShvg99hPUM/zEpE52+7CmGYsbAluiTyu3iP5ho=;
-        b=FFmLz341WY5WRVqw9SvB0yLSgoQNOFRXp0sm0NgtFuJCWPCDykAe+pBWoTYIfTEwHS
-         FolH0ucSIAzyoY+xJUNq9XzFPGLX0IC+HukNYHWbDBEfrHkpwSPRMOqH6BhZAqUdM/hd
-         kRnESeIzvHrCO75QkEcCv5khH4pantrQDB6fyNTkYlPACIvjFfr31dV3Yr2PM7pmzWxl
-         2s8SE+qitRegvDbWaMd5w0I13RmHAa586M2b0T8ddJ1rR2XCoh9IXh8zjt6UDMl++FIz
-         dZc7RVvc7H39VibHqu/XwP5c7tINppSLhbCMbFXpphEvXuiIduW6303trS1JpRQXSrrg
-         2zow==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797322671; x=1797927471;
-        h=references:in-reply-to:message-id:date:subject:cc:to:from
-         :content-transfer-encoding:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uEbSzShvg99hPUM/zEpE52+7CmGYsbAluiTyu3iP5ho=;
-        b=C+uozzr+BRanFuSHExslH5AAqTMN0zdE0TSH6Knrr/P+ki3HOohWYYpA88vcTBzbMp
-         fnQ6h3UloHL4i2AAXAfdBlPE7YGsiO2D5sO8hRn9whGNfXaOQpQdQpj8fI1kMnWU6ROe
-         YV4DOPxC1syG7C1+sp5S+53RlTvX6RDebT4f5E7bXHBdRvOMJVXn4TDg3GC/C8DyCZg4
-         sR2DicGrUyNAWyHfDXqbYwrDclOqxyiiPOk6Ic/iJBeuca2as3Wpg4jgaCCnv3ZW5Wf4
-         6Sg6DH2TMAfKQyWoWqKVP9G5QFFadqMbbhNk9n34DnovqWpKgna/HKNs2YsFl8WTH9kD
-         8B7Q==
-X-Forwarded-Encrypted: i=1; AL+hErETmo5rOPtxprV9WvzVoG4aXQoY1BjnkKv17t1ni8I28oJosQp7z0UYlbRhcWoUQIlG5/GCVZrXwyP7MWc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqqPA+/LNIziNj0+UuCsof0fl8K3uOwgQyJj1mZfdhuxr1nanm
-	+soDdaOhCif2pCoBBEQ5Mm7QnTXbzBC1p68X9SgOD8fE8EjgYXjCY+alTVDIDsm8
-X-Gm-Gg: AZFdTZdG1nSQE8qtu1uSVyOyqHgKU0c5FWEHTKuYU7np9E/ZhZIhve04tohH0c4MwqO
-	xUSf7pMtdjTwAsTHZG55APX4VVg3MALKLNSJq81ZJQsVdiWPkVxzIw6GQEOnSx9MHm8Os3u3ykD
-	sXsQbA3K2MrQGiQmNG0JGrH1AVFm82H1+DhZY0KXHrXPkai7I2y4RR+uFPwiOwi81pRiNYuwZ/W
-	blaBwNCG9h8+YemlTGIPuZGL30o3QN4Hu0k8QYUg9ABnHTmC1G2e0SPdKT40jqm5bKgSxFTg67a
-	ENHpYhOwUhuX8tS2OjwlUqAlJPd7TZSfb3vk7w9p7zervzsN6QtvDMhoV+uUxhtciMWMzCWQlQ6
-	iHzXOrZ4VZRBh24MT7heTgX/wMP0DH1YEAMPUDTIWKnnABf3Ompzrz97qTx7RofEecBmK09mS8d
-	9anN4KbuWH55VkrNfd3ATVHjGaodUGirFhMykBmKk+nA83zGG4aZXXbml98P3VjGXtlMhk33TAg
-	rCqFfaQ0lTE4vKxQriyyhqGHbVQVXAJ7L1x0ByzE06Wg/XD+tUFHrpPYUaEumkDRH4MoC+26uMM
-	R4sP2Ahu42tEj/ANxjtb0TkH1TEcU+32WoAmJbKLL6TCVVRAwge7
-X-Received: by 2002:a17:902:da86:b0:2e2:d09f:d770 with SMTP id d9443c01a7336-2f4a92cf467mr79017835ad.26.1797322670871;
-        Tue, 15 Dec 2026 00:17:50 -0800 (PST)
-Received: from [127.0.1.1] ([43.224.245.226])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509baeff3sm10947765ad.54.2026.12.15.00.17.42
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 00:17:50 -0800 (PST)
-Content-Type: text/plain; charset="us-ascii"
+	dkim=pass (1024-bit key, unprotected) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=BnmjwR9d
+Received: from localhost (unknown [167.220.232.102])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 257C020B716B;
+	Tue, 15 Dec 2026 00:18:58 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 257C020B716B
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797322739;
+	bh=/DSJS2S7T5f7KZFSFFNyB/0Yn6kZrw3s7jNr+oJ8Ehw=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=BnmjwR9dmcyocvhpkFWHUqI9dOEu0eXaJxNkLSQapm/Cde2yVkJnruDy95bYgK5m7
+	 t2XqruaRelL5gOdhjpt2oElcKIHaZfcnbVyyjUqRT0IXNgj2QzH8GX4hpPccizuxkG
+	 xNQf6rgrMq5tXh5nMctJExaB9OfpyW4w1a3BsS/g=
+Date: Tue, 15 Dec 2026 16:19:03 +0800
+From: Yu Zhang <zhangyu1@linux.microsoft.com>
+To: Jacob Pan <jacob.pan@linux.microsoft.com>
+Cc: "iommu@lists.linux.dev" <iommu@lists.linux.dev>, 
+	linux-kernel@vger.kernel.org, Robin Murphy <robin.murphy@arm.com>, 
+	Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>, Jason Gunthorpe <jgg@nvidia.com>, 
+	jroedel@suse.de, mrathor@linux.microsoft.com
+Subject: Re: [PATCH] iommu/dma: Check deferred flush cap for DMA-FQ runtime
+ transition
+Message-ID: <p52zxbpleoa34lzmqhcysjmxqpoo4ksipomu6iia7x24vsisbi@gvhcg6gqupks>
+References: <20261214215843.2413410-1-jacob.pan@linux.microsoft.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,30 +61,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-From: zhidao su (Xiaomi) <soolaugust@gmail.com>
-To: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: Kayra Cizmeci <kayracizmeci@gmail.com>, K Prateek Nayak <kprateek.nayak@amd.com>, Peter Zijlstra <peterz@infradead.org>, mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org, void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com, sshegde@linux.ibm.com, tim.c.chen@linux.intel.com, elif.topuz@arm.com, qiliang.yuan@linux.dev
-Subject: Re: [PATCH 03/20 v4] sched/eevdf: Reset lag at wakeup when prev CPU has been idle
-Date: Tue, 15 Dec 2026 16:17:40 +0800
-Message-Id: <179732266065.1841082.8404506970906315811@mi-HP-ProDesk-680-G6-PCI-Microtower-PC>
-In-Reply-To: <CAKfTPtA_uxpTfm_F8rrhBL-yypKOukyyCU_OMWm0U60MtkvRNw@mail.gmail.com>
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org> <20261211141119.1442608-4-vincent.guittot@linaro.org> <ayAUZrRcVaOU1I3L@scheduler.schedules> <179731929377.1744988.9621805405919453119@mi-HP-ProDesk-680-G6-PCI-Microtower-PC> <CAKfTPtA_uxpTfm_F8rrhBL-yypKOukyyCU_OMWm0U60MtkvRNw@mail.gmail.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214215843.2413410-1-jacob.pan@linux.microsoft.com>
 
-> It was the easiest and also fix the case when there are scx tasks
-> waiting to run. In this case, it's "idle" from a CFS PoV even though
-> we don't run idle task. But that's might be acceptable to inc the
-> idle_seq when setting idle task as the runnign one
+On Mon, Dec 14, 2026 at 01:58:43PM -0800, Jacob Pan wrote:
+> For IOMMU drivers do not support IOMMU_CAP_DEFERRED_FLUSH, sysfs
+> transition to DMA-FQ should be prohibited. Otherwise, it may cause null
+> pointer dereference when flush queue is used w/o driver provided
+> flush_iotlb_all(). One example is the hyperv pv iommu driver that
+> implements hypercall based map/unmap ops without direct IOTLB flush
+> control.
+> 
+> Fixes: a4fdd9762272 ("iommu: Use flush queue capability")
+> Signed-off-by: Jacob Pan <jacob.pan@linux.microsoft.com>
+> ---
+>  drivers/iommu/dma-iommu.c | 11 ++++++++---
+>  drivers/iommu/dma-iommu.h |  5 +++--
+>  drivers/iommu/iommu.c     |  4 +++-
+>  3 files changed, 14 insertions(+), 6 deletions(-)
+> 
+> diff --git a/drivers/iommu/dma-iommu.c b/drivers/iommu/dma-iommu.c
+> index 78742aeba932..868f85d120f9 100644
+> --- a/drivers/iommu/dma-iommu.c
+> +++ b/drivers/iommu/dma-iommu.c
+> @@ -86,6 +86,9 @@ struct iommu_dma_msi_cookie {
+>  static DEFINE_STATIC_KEY_FALSE(iommu_deferred_attach_enabled);
+>  bool iommu_dma_forcedac __read_mostly;
+>  
+> +static bool iommu_domain_supports_fq(struct device *dev,
+> +				     struct iommu_domain *domain);
+> +
+>  static int __init iommu_dma_forcedac_setup(char *str)
+>  {
+>  	int ret = kstrtobool(str, &iommu_dma_forcedac);
+> @@ -331,11 +334,14 @@ static int iommu_dma_init_fq_percpu(struct iommu_dma_cookie *cookie)
+>  }
+>  
+>  /* sysfs updates are serialised by the mutex of the group owning @domain */
+> -int iommu_dma_init_fq(struct iommu_domain *domain)
+> +int iommu_dma_init_fq(struct iommu_domain *domain, struct device *dev)
+>  {
+>  	struct iommu_dma_cookie *cookie = domain->iova_cookie;
+>  	int rc;
+>  
+> +	if (!iommu_domain_supports_fq(dev, domain))
+> +		return -EOPNOTSUPP;
+> +
+>  	if (cookie->fq_domain)
+>  		return 0;
+>  
+> @@ -717,8 +723,7 @@ static int iommu_dma_init_domain(struct iommu_domain *domain, struct device *dev
+>  
+>  	/* If the FQ fails we can simply fall back to strict mode */
+>  	if (domain->type == IOMMU_DOMAIN_DMA_FQ &&
+> -	    (!iommu_domain_supports_fq(dev, domain) ||
+> -	     iommu_dma_init_fq(domain)))
+> +	    iommu_dma_init_fq(domain, dev))
+>  		domain->type = IOMMU_DOMAIN_DMA;
+>  
+>  	return iova_reserve_iommu_regions(dev, domain);
+> diff --git a/drivers/iommu/dma-iommu.h b/drivers/iommu/dma-iommu.h
+> index 040d00252563..208f952c46cf 100644
+> --- a/drivers/iommu/dma-iommu.h
+> +++ b/drivers/iommu/dma-iommu.h
+> @@ -15,7 +15,7 @@ int iommu_get_dma_cookie(struct iommu_domain *domain);
+>  void iommu_put_dma_cookie(struct iommu_domain *domain);
+>  void iommu_put_msi_cookie(struct iommu_domain *domain);
+>  
+> -int iommu_dma_init_fq(struct iommu_domain *domain);
+> +int iommu_dma_init_fq(struct iommu_domain *domain, struct device *dev);
+>  
+>  void iommu_dma_get_resv_regions(struct device *dev, struct list_head *list);
+>  
+> @@ -31,7 +31,8 @@ static inline void iommu_setup_dma_ops(struct device *dev,
+>  {
+>  }
+>  
+> -static inline int iommu_dma_init_fq(struct iommu_domain *domain)
+> +static inline int iommu_dma_init_fq(struct iommu_domain *domain,
+> +				    struct device *dev)
+>  {
+>  	return -EINVAL;
+>  }
+> diff --git a/drivers/iommu/iommu.c b/drivers/iommu/iommu.c
+> index b486b8bbd1fc..15fb580609ad 100644
+> --- a/drivers/iommu/iommu.c
+> +++ b/drivers/iommu/iommu.c
+> @@ -3277,7 +3277,9 @@ static ssize_t iommu_group_store_type(struct iommu_group *group,
+>  	/* We can bring up a flush queue without tearing down the domain. */
+>  	if (req_type == IOMMU_DOMAIN_DMA_FQ &&
+>  	    group->default_domain->type == IOMMU_DOMAIN_DMA) {
+> -		ret = iommu_dma_init_fq(group->default_domain);
+> +		gdev = list_first_entry(&group->devices,
+> +					struct group_device, list);
+> +		ret = iommu_dma_init_fq(group->default_domain, gdev->dev);
+>  		if (ret)
+>  			goto out_unlock;
+>  
+> -- 
 
-Makes sense that moving the bump to idle entry would miss the scx case.
+Reviewed-by: Yu Zhang <zhangyu1@linux.microsoft.com>
 
-But with the vlag_seq assignment in tg_unthrottle_up() in place, the
-rq->curr == rq->idle path in patch 5 still runs before the vlag_seq
-check and clears se->vlag on unthrottle when the throttled cfs_rq was
-the only fair workload on the CPU. I reproduced this under QEMU with
-cpu.max=10ms/100ms: the task unthrottles with rq->curr == rq->idle and
-ends up with vlag=0 even though vlag_seq == idle_seq.
-
-Should that idle shortcut exempt the unthrottle enqueue (or only apply
-to new wakeups)? I'm not sure whether dropping the lag at unthrottle is
-intended here.
+B.R.
+Yu
+> 
