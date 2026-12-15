@@ -1,55 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797325486;
-	b=lRtn0n0V9J+1pEZkdP8UMXxXl5wdZ21uHe1xLlT0pT5TN5+N5nSiA3RkxNdElzg75kdL
-	 7YKSGvqmxju4eR0ei7oN9F03LJelLo2cjZZvS4XPxts9cWfJ7N8EAE15vTVNJrFUJ7YuZ
-	 0Q+xSRxk9S1kgTJDAJPRC1KyF2YES+q329ZRADUMBzCZ2c3Cr2pXJF1WLkPE3J3QPRjiF
-	 CuR560W0xXdS3M+WfhtivFjzKMftU7sq5w+WOb4zAvOd0ooL/LmdmtrFm2/iJoEvZmxj7
-	 B56/0RGiw79vfj5YtfBU8JW/zofynpx0X0pDQmPkxRC47ty7g1gBVjwexe3Zg6cvp2A==
+	t=1797325606;
+	b=atyL6YvHSInzekDf3++NfnRDtnI/gF3TdVVW0P/dZ5poiHqFlqD2lADsh2CKj477Ue5E
+	 wOQgLN8FSHfXIouJK0ydiYQuiJRqSp9/l4VRDC9Q+ccIzKK8WcZPkAO54B4JiYIurVRot
+	 bZXBvly84XiNP0a65mToz4BbxV0Wv2X1JwLQ6FUR0TfT327s/Ovog1/5jmHjCSUQzk8zx
+	 ivXxIsjZSkNXOvZ0sKJ6OpmcZ9/wGzDvMcmJoHn8l36Ms2xB2crII2RrsW2P1CMrO7RW5
+	 DCMbU+pgwlb5r0pkkkgiKvG8i29vDJSlQ1MDCP5CGpyMEvnHEwIm4iP2gY+q53nkvDw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797325486;
-	h=DMARC-Filter:DKIM-Signature:Subject:X-Mailer:References:Content-Type:
-	 Content-Transfer-Encoding:To:Message-Id:Mime-Version:From:
-	 X-Original-From:X-Lms-Return-Path:Cc:Date:In-Reply-To;
-	bh=99zlQjbNNfkFwKl9UYuGDlK1RZya4k/ouPrHpVDUayI=;
-	b=XJxVIrjTm9EEQuFyeH4hkWaFCSJweNVNbeic9ygzW5g1jBWGtrNgOtACR7cncALb0HY3
-	 ihyc716wp0Lly4zaEJzHUBuNPKKgarbHZp6MBNRBbCPurtvrHIJDKsMk9DlGXiojxwT3U
-	 sbEFSkXDExFEv8dwx3iLCYLF47aKR8SdtiqV28hT7lT7+0en3y4BolC9OGThOfM+S/BPX
-	 pA10LmCGttSKd7P5jdq1rwg7SJ3DRb8xlDBb2LDJEDCA20rI+13pn7kPIlfkiAcEyrh6d
-	 Kq+Ic7gm7nTc56K4wEzdOplUq144gyQ9m1jrv1w0F8MOYNMfFO7XExZRVS//9ZHY59g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325606;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=cSNKpa4Ep5Jb84XCYn//zsehoYrnuScCbmUz2ReyM4M=;
+	b=Bv6Q/sTlTkGk8X1Bw53xyEDvMNyaJ/tC4H9JJbI15Xc3fufTxAwWIwpeNeDZc12gdzXs
+	 eMruhH4bNPXO5noI1C8c0H+rGMtAN1ebYJo/tF1NhnIaZUVXaYNB49c+lwoSi9W6h5C/+
+	 ZVyj1HS+1HpCd3S2Siip7EOKxjhX92mLW+vT8SOxAnSPb50T99gBVkWtl5AgJyxsIBDcR
+	 +V7bzGlXXG5dywruRb2OLY0JQotu5Yspmjjen8PjInqsbSjYQNmy4Nv2ST530xFPG75hn
+	 WuGZ2O37KHxVH+F1aazFZv3CqmoAzoCW8BtL03/bHd7/5qvqOfv/eFaKXf7TSNwgeRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=XOj8NmuX;
-	arc=none smtp.remote-ip=209.127.230.111
-Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=DALGYN5n;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65BAE606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:04:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65BAE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40493606A31D;
+	Tue, 15 Dec 2026 09:06:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40493606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=XOj8NmuX
+	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=DALGYN5n
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797325473; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=99zlQjbNNfkFwKl9UYuGDlK1RZya4k/ouPrHpVDUayI=;
- b=XOj8NmuXfbAyIoM+8xVtuCGKyAxClNGq5qipXYiVTf8A/uzjOBmpCuu41iptCbMiCR5PjC
- eHjTKnvmcJqxys9bvm8AS21pMxFoOyOGby1V+Eqn23ry1Mj3yrKJJY6CuZRrLr6MURwB/2
- 8RhFcZhi7CuwW2LjKjm4hv94yZmINct8JhEi3aDB3BW2id9/c5MDa8kjD0gGxntedNbb8w
- 1kOBkaQ3Z/cm68VK3N7s5Fg/rSKi+1ln4k1/h5hFykeCinVIARztnWf0nTSiOzxs9Ri4Dw
- 6t+L81TCvAfZ/3CKiuQAYO9zRJmO2gHIpnn6DdeeOcpsJighCOZbJkdnwxa8vg==
-Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an RCU-only fast path to bio_associate_blkg()
-X-Mailer: git-send-email 2.39.5
-References: <cover.1796614246.git.changfengnan@bytedance.com> <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com> <20261208092216.GC1809@lst.de> <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop> <20261211032049.455048-1-changfengnan@bytedance.com> <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-To: "Paul E. McKenney" <paulmck@kernel.org>
-Message-Id: <20261215090414.1567292-1-changfengnan@bytedance.com>
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=cSNKpa4Ep5Jb84XCYn//zsehoYrnuScCbmUz2ReyM4M=; b=DALGYN5ng4m8qxO7MSuCr0bmys
+	zH9AaCjluOJUpibCcIafADbHh97uyRNWdnKYGhHAFtFgqDPWp8ZVG9QygFK3BBnaUcgnbBzsib+Pf
+	PBXCjeJ9yErm2jioAPAC9q8zysYBIscVtUc9aVVK9B3ikbWNrsDZwI2fCSpU4XIicCyDVkkHB8yHd
+	8IQfVWUlO9iBgl011xY0Yv04UahUbdIAJz6Lj2k0JUEifad9pU48yolQx9Vj9OLx8gdC3BCaYrdYB
+	Js140sZFfO/tNZ+33vXW4F1GE4UWNE4CTl1CDdAscJph8xgaDHLMwboiX7mcQ1MYuAuxPNydxBwyf
+	Ro8SgPQg==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdOUQ-00000005QzL-3z1u;
+	Tue, 15 Dec 2026 09:06:32 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 1AAD13003D0; Tue, 15 Dec 2026 10:06:29 +0100 (CET)
+Date: Tue, 15 Dec 2026 10:06:29 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Oancea Catalin <john3@mailbox.org>
+Cc: Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Kan Liang <kan.liang@linux.intel.com>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Ravi Bangoria <ravi.bangoria@amd.com>,
+	Dapeng Mi <dapeng1.mi@linux.intel.com>
+Subject: Re: [PATCH v7 2/4] perf/core: Throttle a group from an irq_work
+Message-ID: <20261215090629.GW2668804@noisy.programming.kicks-ass.net>
+References: <20261215064712.2176-1-john3@mailbox.org>
+ <20261215064712.2176-3-john3@mailbox.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,107 +76,37 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-From: "Fengnan Chang" <changfengnan@bytedance.com>
-X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
-X-Lms-Return-Path: <lba+26b21029f+9f3ec9+vger.kernel.org+changfengnan@bytedance.com>
-Cc: "Christoph Hellwig" <hch@lst.de>, "Jens Axboe" <axboe@kernel.dk>, 
-	"Tejun Heo" <tj@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, 
-	"Christian Brauner" <brauner@kernel.org>, <willy@infradead.org>, 
-	<linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
-	<rcu@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Date: Tue, 15 Dec 2026 09:04:14 +0000
-In-Reply-To: <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215064712.2176-3-john3@mailbox.org>
 
-Hi Paul,
+On Tue, Dec 15, 2026 at 08:47:10AM +0200, Oancea Catalin wrote:
 
-On Mon, Dec 14, 2026 at 11:07:41AM -0800, Paul E. McKenney wrote:
-> Fair point!  And I have been wondering whether CONFIG_PREEMPT_RCU should
-> be a choice in kernels built with CONFIG_PREEMPT_DYNAMIC=y, instead of
-> unconditionally forcing CONFIG_PREEMPT_RCU=y in that case.
+>  - The irq_work takes ctx->lock for the group throttle. A disabled
+>    sibling can be added to a group from another CPU without an IPI
+>    (perf_install_in_context()), so interrupts off do not keep the
+>    list still. The group throttle in the overflow path walks the
+>    list without the lock, as it does today: it can run in NMI. With
+>    a group of two cycles events throttled in every tick on one CPU
+>    and a thread on the other CPU which opens a disabled sibling in
+>    that group and closes it, 529997 times in 20 seconds, lockdep and
+>    KASAN reported nothing.
 
-That makes sense to me.  Since PREEMPT_LAZY=y with PREEMPT_DYNAMIC=n
-already works with CONFIG_PREEMPT_RCU=n, allowing CONFIG_PREEMPT_RCU to
-be optional under CONFIG_PREEMPT_DYNAMIC=y (while keeping it required
-for PREEMPT_RT) looks like a low-risk, small change with a direct win
-for server deployments that are fine with non-preemptible RCU.
+I do not understand. perf_install_in_context() must use IPI if the
+context is active. If the context is not active __perf_pending_disable()
+will see cpu<0 and not do anything, since event_switch_out() has done.
 
-> I am surprised that inlining __rcu_read_unlock() would reduce icache
-> misses.
+>  - The leader of a group has a flag, group_throttled, which says
+>    that an event of the group is throttled or waits for the
+>    irq_work. The tick and the ioctl read it. In v6 the tick walked
+>    the siblings of every group to find that out, in every tick which
+>    walks the active events. With a group of 8193 counting events
+>    and one event in frequency mode,
+>    perf_adjust_freq_unthr_context() took 11.3 us on average with
+>    v6 1/5 to 4/5 and 0.7 us with this version (mainline:
+>    0.8 us).
 
-I haven't compared the disassembly yet, so I'm not sure about the exact
-cause.  One guess is that inlining only lock still leaves out-of-line
-calls to __rcu_read_unlock(), whereas inlining both avoids calling out
-to either function on the fast path and may also reduce some
-caller-saved register spills/reloads around those calls.
-
-> These numbers are again for single-CPU kernels, correct?  Do you also get
-> system-level benefits when running your tests in SMP kernels?  Or, for
-> that matter, are you running single-CPU kernels in performance-sensitive
-> production environments?  If so, it might be worth working on inlining
-> preemptible-RCU __rcu_read_lock() and __rcu_read_unlock().  But please
-> see below.
-
-Sorry for the ambiguity -- all of the tests above were run on SMP
-kernels (CONFIG_SMP=y on a dual-socket Xeon 8457C), and our production
-environments are all SMP as well.  I focused on single-core runs mainly
-because the single NVMe SSD saturates around ~2.62M IOPS, making it hard
-to isolate CPU-side differences with multiple cores on one drive.
-
-On storage servers with multiple NVMe drives using blk-mq per-CPU queues
-and per-core io_uring workers, cross-CPU sharing on the I/O hot path is
-relatively low, so a few percent of per-core CPU overhead may still
-matter under multi-core load.  If helpful, I can also try to get
-multi-core CPU-bound SMP numbers using multiple drives or null_blk.
-
-> Inlining rcu_read_lock() and rcu_read_unlock() for real has proven
-> unattractive in the past due to circular #include dependencies.
-> Failed approaches taken in the past include:
->
-> 1.	Compute the needed task_struct field offsets at build
-> 	time, and supplying those offsets to __rcu_read_lock() and
-> 	__rcu_read_unlock(), thus avoiding the problematic #include
-> 	of include/linux/sched.h.
->
-> 2.	Split sched.h into data-structure definitions and other
-> 	definitions, allowing include/linux/rcupdate.h to pull in
-> 	the needed task_struct field definitions without the other
-> 	problematic definitions.
->
-> 3.	Copy the needed task_struct fields to per-CPU variables, and add
-> 	copying these fields in and out of the task_struct structure to
-> 	the context-switch path.  In some architectures, access to
-> 	per-CPU variables is faster than access to task_struct fields.
-> 	https://lore.kernel.org/all/20191102124559.1135-1-laijs@linux.alibaba.com/
->
-> 4.	Your ideas here!
->
-> Thoughts?
-
-I'm not very familiar with RCU internals or low-level arch details, so
-just a few rough thoughts from looking at the current code:
-
-- Making CONFIG_PREEMPT_RCU optional under CONFIG_PREEMPT_DYNAMIC=y (as
-  mentioned above) seems like the simplest and safest option for server
-  workloads.
-
-- For direct inlining, I noticed that include/linux/rcupdate.h already
-  includes <linux/sched.h> since commit 88a90315a99a9 ("rcu: Replace
-  preempt.h with sched.h in include/linux/rcupdate.h"), and
-  migrate_disable()/migrate_enable() also inline their fast paths while
-  keeping the slow path out of line.  I'm not sure if there are still
-  header dependency issues on some architectures, but if direct
-  inlining is viable again (falling back to out-of-line under
-  PROVE_LOCKING, etc.), perhaps wrapping the slow path
-  rcu_read_unlock_special() in a callee-saved thunk similar to
-  preempt_schedule_thunk could also help limit register pressure and
-  code growth on the fast path.
-
-- As for approach #3, putting the counter in per-CPU (e.g. alongside
-  x86's PER_CPU_CACHE_HOT) looks promising from a fast-path perspective,
-  though I don't know enough about the arch-specific and context-switch
-  trade-offs to judge whether it's worth the complexity -- I'll leave
-  that to the RCU and x86 maintainers.
-
-Thanks,
-Fengnan
+This feels like superfluous state. There are a ton of bits available in
+the new throttled word, and it is trivial to set bits on the leader if
+that is so required.
