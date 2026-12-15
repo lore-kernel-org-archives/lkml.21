@@ -1,74 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.207.212.86
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341593;
-	b=SU6aFNrCPtV8NWlTbYVqfE6YXvSlHhrKP7bbiS0gvbsVoh0FWCbItkVeLDZTY5RI82BY
-	 VARyStsAaXbvNs699QICIVs8/LRNkZoIoy+ZlKColKaWal24fRTVpENU1s17IOYf1NmFe
-	 E4DthLxUDeQeD6H26NdTYO0n5UQzGrCD2L3OuwJPT3jR6SOXR24MtSSGbT25uh1QYoX95
-	 ELNhxjne/SbLBoFlJfJLwv7rH0UI39/5Ufot/6+tl6TO1FklqiTZ+ah5KVdnPeGhqvojg
-	 DCHvqW4KJSpEF+1cntrKrxJYULJSWVimnpKZZBvdTiHU5GPdAElxXLAR/Iau+3RsioQ==
+	t=1797341592;
+	b=ZCHEfy2fQF5NMlQ1GH0vCE/+vF2njlnNgN3ePQPS5f69zFkayoSjQAvT9XE/s8Qx0eKc
+	 a8T51uc02UrOlF+bjZ7iWO14kZowxBzyUbB9pSUE6N9ByM4GiX7GFHSNj0ePQE0LJbvdM
+	 qlLkgw+mM6yUWaEXLPKAW/0qDeQfnuK33ie5pT1lww1WomAIB0POFtnS1M4uCNSURbrVa
+	 gyvNqYRHiN3+zoNhlPqt52fvDpdKWrHAVbnhoi7hnghwuc4dHdTnjjjBHsBmJYJocMtdQ
+	 YMWd5x/ysG/E9+fRc2/KUJLAZCDkgbq6W3XvXjiIoya8JHSpRua45Q3UNQegysOyFIg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341593;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Gm-Message-State:
-	 X-Gm-Gg:X-Received:Received:Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gmail-Original-Message-ID:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
-	bh=67ffmkad0KaJQQuUMR1TXz1WYtZ8lj3Qg3hY0SI9zGA=;
-	b=3ifGIIBpJSDZ3BrITbpyNeYrQHYzJWo41yPrQW0Bavx8fMAMBEQXHcvmRDaWAsbSJIfx
-	 2zRdAFZ99SWPX47yJ+ckJQUKoB1s6HYdl2hWnrcdLUhw/Rg/abCIg1LkUKxYeGISi939Q
-	 5B/5E7QAL/0IOz/eFwvMMzAtG6WDxs4NLR7LkOTgoQetDgYx3uWqwPAxdDUt3LI2Bq3hC
-	 gLOArw53Nt2twVIdSYiTsW/rnldaWR3iBv7sqPFshzV5Zbl22qY6MRd0O67w2OOmmZV25
-	 XAAQCPMKuWb2oz3Uqj7izrjtCUlYh0ioHKMFQJZK51xaGSW8reDn3Gq+MGzSHJ3rfig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341592;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info;
+	bh=Mkz4lpZ6Bi2OhitvAZ4MM/ey65weZWbIH6t1pMPnGLM=;
+	b=b2Ak4KUCykqtv1sRCodfcUUq7Daq6OO0LhWc7rZIr2f/7uvVYv2d31cDldr/VN4L2qQz
+	 T2k41/eklbKPkNDgoe27nrw0d42E3i4to2LY6yaQq6gaNCs8eV4kru3FA2LiARFmVsL+7
+	 HN2fQ6p5T9wbXDNFmnj88ijCOM0l7FARxO/JTuNs7a17GiCK+E6tqkiomhAPlkFxufQ/H
+	 UKRffsf+6DpFJPPjRmMfRZRga3l06dG3FeQDVyq7Lmez/3HDSwhktCzb81bK7c5mmf3ol
+	 9/vXrJChDdX07KwsMdkg5WpEruCwFCL5VY7Nig+UyCx0dQbCX9ctjvBRFLD/o3TImfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=fail header.from=linux-m68k.org;
-	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.222.46
-Received: from mail-ua1-f46.google.com (mail-ua1-f46.google.com [209.85.222.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=imgtec.com;
+	spf=pass smtp.mailfrom=imgtec.com;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=ADnfvorD;
+	arc=none smtp.remote-ip=91.207.212.86
+Received: from mx08-00376f01.pphosted.com (mx08-00376f01.pphosted.com [91.207.212.86])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9319A606A680
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:33:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9319A606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=linux-m68k.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-ua1-f46.google.com with SMTP id a1e0cc1a2514c-99e0082c434so134403241.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:33:12 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797341591; x=1797946391;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=67ffmkad0KaJQQuUMR1TXz1WYtZ8lj3Qg3hY0SI9zGA=;
-        b=H3s1CnPoubSN4Ubctv1x/EWOmdjx9DJcKblAZj7XEqiCbsDGQk0TGkOmJgR/18dFW1
-         a33NwGXEw04uO2oSpw5A4UrWKksAnTnP1WC6co+PMZhOH6KJ8RfTJQpiFxx8PodVTVqH
-         mCroYxkpmFFvTRg0FMz7zNPUuNDU1DHPepesfLuiG1+c+Ye3kVw0cBfext5ceFwffFNt
-         e/78fCc6o99/gdUUihsZtxpXCRCp/dgKS4kj0e5pcAwfFev4qroOO+OAjuzmDSFjJtRH
-         eelavVaUc8YqeSqqVtl8dSQarr1Req6ovPKXm5CJ9uti0fkN+2dnlYAVMtqNCG8MYAqa
-         9+pg==
-X-Gm-Message-State: AB4q+uEnyyLgaADub53bm4SWB52FsRc7QWJfB2iTSEudGHb9Q4L9Kw+t
-	CTm4x3VKjHYK54kNgbvo7hyWi75vhTQH/ReofkBo3f341TfS8KgIZuYBQKYdc15K
-X-Gm-Gg: AZFdTZeX4no0uhjPAyvd9wWDInNJjJuw9RcugXYq5c6ep0kmW0Tt1XcHRSj9Gmsh8PR
-	FyGKoxpM7xcB8MY8FSUVMdASOkeEX8Bkccak6LeDamQmiurgGAZnbCcCRUvotHG0jvnhgyDmBbE
-	Q2WMncFGp1J21v6Ih4sAPx0oYf3A0Nn/PVDTyI1592unfIns+ynerkSzKJR1zNfgSKMfEwgyM8s
-	bhxGspZGGPAvNSpCJTNfKpDQhnl6DpRKeGHta3TBAZ1PfIA4b0vBDYcP9VMDxBSiEEt9IPD5XsY
-	yDYdrGn85NUfD/ExojGLpMThAF5FUtPcZFub/GH5/VdgW6O8gnBZW8nxCT0LGGhYOc8GUO7xxCJ
-	gz3icLz6TXQDzbKI2c7hC69BUau6p1eKsq+i2aJxyJKWtsBOSkBEFNDt2r17Zi7mdT40Sim5/bx
-	AH1CxezbFKJNSu6jJZ4uduMKgYjGZor4h33zuzHvWc6T+eS0kZtB71YY9vXnyEliwkS6d/G73TI
-	lGroBf/tjxokxiFCGYHpzGmo3IVLHyrY5Nk5OZZ6ukyZjzK6n/Hfvi6yN5O/jBe5tY9PRBaezOy
-	ED8TocEg7Oce31vj26cta+zysJeCn920qHqTvPhNmqniH/JXgTcoXkpbRz7uY4XfS3yT7jXvBT9
-	0l/DqYigVHLTOQTGhC2nlpJSJVzu5CNYnmg==
-X-Received: by 2002:a05:6122:20a6:b0:5f0:4b0b:d822 with SMTP id 71dfb90a1353d-5f180213bfamr4244836e0c.4.1797341591325;
-        Tue, 15 Dec 2026 05:33:11 -0800 (PST)
-Received: from mail-vs1-f47.google.com (mail-vs1-f47.google.com. [209.85.217.47])
-        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1a16918b6sm526563e0c.0.2026.12.15.05.33.10
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 05:33:11 -0800 (PST)
-Received: by mail-vs1-f47.google.com with SMTP id ada2fe7eead31-7d2d1b4a83aso150112137.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:33:10 -0800 (PST)
-X-Received: by 2002:a05:6102:3746:b0:7db:75dc:714c with SMTP id
- ada2fe7eead31-7db8e1c3c59mr3883705137.23.1797341590687; Tue, 15 Dec 2026
- 05:33:10 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFB87606A332;
+	Tue, 15 Dec 2026 13:33:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFB87606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=ADnfvorD
+Received: from pps.filterd (m0168888.ppops.net [127.0.0.1])
+	by mx08-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BF6YBLf003296;
+	Tue, 15 Dec 2026 13:32:53 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=dk201812; bh=M
+	kz4lpZ6Bi2OhitvAZ4MM/ey65weZWbIH6t1pMPnGLM=; b=ADnfvorDyhkZ1dw7p
+	uKVSWbrYHvOO9aEq4sc6CyEJYOkKmXpbtCp9kYrG8MUj/gLFC6J05ksH/0UJOVpr
+	3zlxS+dzMCg+k+YxZVtfxxZ0Cq1oSETnhjlfReCjPUXKrWk5OYEv4s7W/OVTlduP
+	5xz9MUpH+JWgBKY3O8BHfruYo1OcXTD8XSu+QsnAQHYlqglRPWDpu1nTu17wafzC
+	mrBmPwzVBrMBo1Dl7cYIf4IBYAQg+QzsFtrEvBjt7b0nEBFgQsPOfV/pa1oMuycI
+	2U3DQivYPXTSCHz7fPxuQqz3AVhjD45xEK1F3k4STWPyD5sZUH4YoWv8CrOKHxvE
+	i+iPw==
+Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx08-00376f01.pphosted.com (PPS) with ESMTPS id 4jgwdwje1g-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Tue, 15 Dec 2026 13:32:53 +0000 (GMT)
+Received: from [127.0.1.1] (172.25.128.225) by HHMAIL01.hh.imgtec.org
+ (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Tue, 15 Dec
+ 2026 13:32:50 +0000
+From: Brajesh Gupta <brajesh.gupta@imgtec.com>
+Date: Tue, 15 Dec 2026 19:02:33 +0530
+Subject: [PATCH v3 1/3] drm/imagination: Relax zero-padding requirements
+ for DEV_QUERY IOCTL
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,77 +70,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261129193702.3730319-1-cristian.marussi@arm.com>
-In-Reply-To: <20261129193702.3730319-1-cristian.marussi@arm.com>
-From: Geert Uytterhoeven <geert@linux-m68k.org>
-Date: Tue, 15 Dec 2026 14:32:59 +0100
-X-Gmail-Original-Message-ID: <CAMuHMdXhDwE+SA6g5PLpb_CJT=g_0vLPiYGES0TZcMGTqnCkeQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pAjlbmXppDry-2_SKWfMHg48czYlQUjlGFxsywedBPinR-NcD4VQyF-C0
-Message-ID: <CAMuHMdXhDwE+SA6g5PLpb_CJT=g_0vLPiYGES0TZcMGTqnCkeQ@mail.gmail.com>
-Subject: Re: [RFC PATCH v2] firmware: arm_scmi: quirk: Allow CLOCK_ATTRIBUTES
- with missing latency
-To: Cristian Marussi <cristian.marussi@arm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	arm-scmi@vger.kernel.org, sudeep.holla@kernel.org, philip.radford@arm.com, 
-	tanure@linux.com
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261215-output_only_ioctl-v3-1-c9d5bc973ce5@imgtec.com>
+References: <20261215-output_only_ioctl-v3-0-c9d5bc973ce5@imgtec.com>
+In-Reply-To: <20261215-output_only_ioctl-v3-0-c9d5bc973ce5@imgtec.com>
+To: Alessio Belle <alessio.belle@imgtec.com>,
+        Luigi Santivetti
+	<luigi.santivetti@imgtec.com>,
+        David Airlie <airlied@gmail.com>, "Simona
+ Vetter" <simona@ffwll.ch>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+        <linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>,
+        Brajesh Gupta
+	<brajesh.gupta@imgtec.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=999;
+ i=brajesh.gupta@imgtec.com; h=from:subject:message-id;
+ bh=HAcx+OIS7Yoy5grc9EHzX+AYu4gfUtmNO2OL8Adaa6Y=;
+ b=owEBbQKS/ZANAwAKAdAmd1l+AvFwAcsmYgBrIUF9W9pbhCApB9bS1hZUIrNZZOWcTMBLfqwaC
+ uJwb05BTKKJAjMEAAEKAB0WIQSQIkZAwD1cxcAsz3LQJndZfgLxcAUCayFBfQAKCRDQJndZfgLx
+ cPZxEADKcF9/hDVGlFiYr+DOgELJtkc99AvDx0Y7Wl33TE9GZlhNJASyF20zrn7M24i250r03wc
+ JiDaXs5PePN37f2i8utw22fF4ROh5ep6J+QFffRz+3u+hdsg+HxGFvOqCWNbtf7GDWBi3bj0wlO
+ kYv69J/+rFHkyMlBcGfu/SQUZ6cR5M9tU8Z6di1T/NEqG9stE1AMv1IXTBpYaliLuDeEpQVt8yv
+ T1zw6Ko6kjt41SXvaIZVo9bB0d1Cw8QRBF2BoCtEWqVzILbnaUDvnbvieyIfFFnZyLy+/BpyO+N
+ RV0KRMG4Y03wSFhHFvRXyfrN12MDyAOXTKsskqmXb5P5t7pdsy5iNvCrZLLt4ketNs6NCl2ud3O
+ 0kyEr/dwhxEkE4D9MAxeNxnJ8aFrSugIs6lBIDYmfxWPByvnbpJ7AB3oA6oWWlTQCMRSr2JZf4K
+ 0fzKeK8sbnPlqSC0QxsVvRxBx3rACEXFqaciAXFXY3H/K5CUVUt6BsOEyZJhPpey+yqMyX+NLHh
+ s90ms/uuafakTy8WZuHTBp5roT7ho6WBWrjWV5z+07uR79iu0gdwRVK5rVNI3+GMHkwKE+jAlvQ
+ gwTngBmy+SxKajRjInHGvBiyS21k3MAlIuV7pfuTm5StSmB8GsAsgl7ezGFqEAbvBRo1lXN0Zhs
+ HBxRPliChDyg8kg==
+X-Developer-Key: i=brajesh.gupta@imgtec.com; a=openpgp;
+ fpr=05BAA300FD5C580EFD3F8D2F073292BAD0D39671
+X-Authority-Analysis: v=2.4 cv=W6+txhWk c=1 sm=1 tr=0 ts=6b214185 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=HYrZrZQ_E1YA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=qZQ2PDNLMSdLoqI-hfl9:22
+ a=r_1tXGB3AAAA:8 a=iqZK_EJEZBiHy-BOLsAA:9 a=QEXdDO2ut3YA:10
+ a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-ORIG-GUID: ZC7jFJRJg-f6xwe7KHcBsVQZzw7ubRUf
+X-Proofpoint-GUID: ZC7jFJRJg-f6xwe7KHcBsVQZzw7ubRUf
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfX6La28URWgvLM
+ akSpIf7L+5Txy0/EGZ6iczZInLDChJayyqO82gmnRMH3wG5VNXZXZrGnsA/KkkauIxqkErNm/Dz
+ JDEEMrZ3J2IlA6QkPuSbQloM/DRuDJHbg1kMpdjltymOagtYoYJ3dh7xICRiHh6TOypVTRrdoaM
+ 4ojeLN78408u0OwkVyuu+y4RNWS3+drH26y5ACTA5iIf2WY5rybm0Bm927TByCJgB+LYIHPRCcL
+ 948fcsuTpHwPotMIFE1VKaYZo7ZSmynqI1qpELskPObMRerAsFJkS3Q7QP1h73OujFbC9DZJ9Yo
+ aVASHmCY0R6ABP22dSAaeSYRkT/xh7ERdy7CStPKPrGYuXCNMl+q+ez0Lha/GKdDfQuwBv6bSc/
+ NSbBeQAgBncH1ROgiX+nNVy8Xq2WnbbvtKIzY/rQ5Dy8RmnaHrpxm9YNYZdsHpUlySgiU4yXVRY
+ l0lyPf3Tkpyx07rHlnQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1MyBTYWx0ZWRfXxmwX2W5XwIWH
+ hhOBe4UR/YJKhrUv4S/eJvcilScMN9h6VOse3U7C0bIXa0ayvzkQHgW35/+2GSfOmSvofeYPUor
+ 3pJCI+co7yupHvbO9nm/45FiRckIRZk=
 
-Hi Cristian,
+Remove the requirement to enforce zero-initialized padding fields on
+input parameters for output-only DEV_QUERY IOCTLs.
 
-On Sun, 29 Nov 2026 at 20:38, Cristian Marussi <cristian.marussi@arm.com> wrote:
-> Allow for out-of-spec CLOCK_ATTRIBUTES replies with missing latency field.
->
-> Reported-by: Lucas Tanure <tanure@linux.com>
-> Closes: https://lore.kernel.org/arm-scmi/CAJX_Q+21a1UVE1CCXEGQc4-pdgu_fu32ohxspg5h=Sw7zPdKdQ@mail.gmail.com/
-> Signed-off-by: Cristian Marussi <cristian.marussi@arm.com>
+Signed-off-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
+---
+ include/uapi/drm/pvr_drm.h | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
 
-Thanks for your patch, which is now commit 37032253839ac81f ("firmware:
-arm: scmi: quirk: Allow CLOCK_ATTRIBUTES with missing latency")
-in scmi/for-linux-next.
-
-> --- a/drivers/firmware/arm/scmi/quirks.c
-> +++ b/drivers/firmware/arm/scmi/quirks.c
-> @@ -172,6 +172,7 @@ struct scmi_quirk {
->  /* Global Quirks Definitions */
->  DEFINE_SCMI_QUIRK(clock_rates_triplet_out_of_spec, NULL, NULL, NULL);
->  DEFINE_SCMI_QUIRK(perf_level_get_fc_force, "Qualcomm", NULL, "0x20000-");
-> +DEFINE_SCMI_QUIRK(clock_attributes_latency_missing, "AMLOGIC", NULL, "0x0");
->
->  /*
->   * Quirks Pointers Array
-> @@ -182,6 +183,7 @@ DEFINE_SCMI_QUIRK(perf_level_get_fc_force, "Qualcomm", NULL, "0x20000-");
->  static struct scmi_quirk *scmi_quirks_table[] = {
->         __DECLARE_SCMI_QUIRK_ENTRY(clock_rates_triplet_out_of_spec),
->         __DECLARE_SCMI_QUIRK_ENTRY(perf_level_get_fc_force),
-> +       __DECLARE_SCMI_QUIRK_ENTRY(clock_attributes_latency_missing),
->         NULL
->  };
->
-> diff --git a/drivers/firmware/arm/scmi/quirks.h b/drivers/firmware/arm/scmi/quirks.h
-> index d8ba60b95652..11b57ffb2d4d 100644
-> --- a/drivers/firmware/arm/scmi/quirks.h
-> +++ b/drivers/firmware/arm/scmi/quirks.h
-> @@ -48,5 +48,6 @@ static inline void scmi_quirks_enable(struct device *dev, const char *vend,
->  /* Quirk delarations */
->  DECLARE_SCMI_QUIRK(clock_rates_triplet_out_of_spec);
->  DECLARE_SCMI_QUIRK(perf_level_get_fc_force);
-> +DECLARE_SCMI_QUIRK(clock_attributes_latency_missing);
->
->  #endif /* _SCMI_QUIRKS_H */
-
-Is there any sorting policy w.r.t. adding new entries?
-E.g. imposing alphabetical sort order can avoid the typical conflicts
-arising from always appending at the end.
-
-Thanks!
-
-Gr{oetje,eeting}s,
-
-                        Geert
+diff --git a/include/uapi/drm/pvr_drm.h b/include/uapi/drm/pvr_drm.h
+index d8e9c457c0e7..75541e7d6c21 100644
+--- a/include/uapi/drm/pvr_drm.h
++++ b/include/uapi/drm/pvr_drm.h
+@@ -33,8 +33,9 @@ extern "C" {
+  *
+  * In addition to the IOCTL argument structs, the PowerVR UAPI makes use of
+  * DEV_QUERY argument structs. These are used to fetch information about the
+- * device and runtime. These structs are subject to the same rules set out
+- * above.
++ * device and runtime. DEV_QUERY IOCTL argument structures are subject to the
++ * same rules outlined above, except that zero-padding field validation is
++ * performed only when the structure is used to pass input parameters.
+  */
+ 
+ /**
 
 -- 
-Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
+2.43.0
 
-In personal conversations with technical people, I call myself a hacker. But
-when I'm talking to journalists I just say "programmer" or something like that.
-                                -- Linus Torvalds
