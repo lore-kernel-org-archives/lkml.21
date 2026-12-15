@@ -1,64 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.190
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303287;
-	b=cRnU0pJwDTiFSIHvIbRZlWY4yBLXBHbF9jWX4kd6UbN8xIrOsv6le1Vgo+DqdZoVLuQC
-	 47hCr0hQWmgTUdDAMbFsVxkTB2SBqL6EiEE/cwdzYr/eKEgO/mgCLf+ye3dRimDwIWK8M
-	 I6OKoCVCIaV2xEnRX7rPYXCojmRuS1p9egYHlNKa1ScaLkiZdVrfrY/85GMcmhlmx77jC
-	 sUkBcgWAC54ShB44dyDZD13VH6ZDGlK7tYA7SZ0V4x+9SiCsf7f5kUdxKJXRkzmZxQJuR
-	 Ilgm4n0gDMBaWnX1BELCLO6iLPr7mXqmpV/zKecg/wRYgkgWQe9+Nu1BuA3etBCe83Q==
+	t=1797303337;
+	b=0nFiMdZLG7G0B4L73dE8IWItBQisw247Ij87v9Xq5hoEiQ00jdCHN7qyFocyd//FTWV/
+	 XGKZjXoBUaab82h3wWj4iadeQzwOKTEY/wgiU6fd3wM0rdDR9KRtwJw1Q+RTAN7iI/wBs
+	 SGAUj5aIST8icSOVXRDAB9+SzTpQMnRqTvAu61D3eq4eM6etdjMxpi2IpKXXulVqQn3W7
+	 fF96TIMFKggHePypht0qJbgg2ZMXDCvm93qIAGLpFFRY591rLXviFVJ9Ggkw3SMb20WIV
+	 SRnyLnVlWqSUBi/tLECApl/Hj+KSP0Sy9oI/nA2kMPkdFbfXpXPg2Ayy1gzyivl+z6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303287;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=QLzzd7mfOo7gb8jSVWOLRN3NjLjI9+EJ1yXej5DbZpM=;
-	b=Y7bFF5koLRbn4Qopb+WuxAuAoDM5Itz7jmdcWABynrG61gbcrlcFJudh6g2lc1pZpPpp
-	 P3o8dfIxTrQVD/bN+d5JzodMiYpIANyV0wq7HRpxpfwo/2bjuayseJ8Ltv4j3U75+laKn
-	 Wm1nNCh2NtYYFPnMPKKCSfwX9wIV9voULsdmMIqRr0QJJZ7JQKu0BZjhIyrm8mNxNqEe3
-	 AdlG/isuEP5j/zrIFfupY+ehvRRHrA+WvG3ACdNoIk4gJZ2pmAOFe38mSNtdS+cbsbdf7
-	 5Wuneh3ZII6KA54/mVspOsxfwhzrD71V8S+kJyuiVj403gdsF0DWfUBnF0qeHvyM9RA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303337;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
+	bh=go2tHpFUe/yhwHnVQUwQLtdx/NsunoIMQLOyczj24JE=;
+	b=KYs+tgPKfHUyft5iVrR2W+3uJn7MI+h9dnWQJTYMfYELYc3o/T5ZhfqzdFL+rubi42o5
+	 naOyogKRyaXRVGvkupaa5rzthacdFjNLkO8KxUbJl8QopAuKnLN/dU5FVzD+KE3Bbx+of
+	 cmQy1PSCC2xCQSMMkU7gfood3DXpNYyCkBaWZShOLKzlREQdwS1anwLbe1TF8g0Aq3geg
+	 EwABnEflGKHEkXZYOTYv68PEelD75en8Nu/CoGrg5dymB7qzm8ECDlIK7rPl4ZfGXw+IE
+	 buGx3N6rE2FSrfGwtwhbVetGNnKBEaPBApgCESs0h5b3lrl1aBCjkTQmSxD4Oob/u6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wW+FILV2;
-	arc=none smtp.remote-ip=91.218.175.190
-Received: from mta0.migadu.com (out-190.mta0.migadu.com [91.218.175.190])
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=HDaYhFpv;
+	arc=none smtp.remote-ip=74.125.82.41
+Received: from mail-dl1-f41.google.com (mail-dl1-f41.google.com [74.125.82.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B340606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:54:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B340606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DBF62606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:55:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DBF62606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=wW+FILV2
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=E8jvip0jiz52hcbm74+jgARVvNt6840eeRGzIZqSPbc=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797303284; v=1; x=1797908084;
- b=wW+FILV2gsa2D3RtRm+y4wT8m26sXfyzPT9+5na3yQGp9P5Lkn3naAgdg6mRTUyhR8LpmFkE
- K333Jp7N38SJAvySbsol4voaBAs2i3oO51BzP/eA2SjNq6lXz7Fn29PKQeWjdoWjDwtK/uhz7eI
- SDTXolYHAQjOxEsfUoBJOmNM=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id c31a36c422216e8e;
-	Tue, 15 Dec 2026 02:54:44 +0000
-X-Mizu-Trace-ID: c31a36c422216e8e
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: jpoimboe@kernel.org,
-	puranjay@kernel.org
-Cc: peterz@infradead.org,
-	joe.lawrence@redhat.com,
-	song@kernel.org,
-	guodongtai@kylinos.cn,
-	live-patching@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] objtool/klp: Find ftrace call sites in __patchable_function_entries
-Date: Mon, 14 Dec 2026 18:54:38 -0800
-Message-ID: <20261215025438.40243-1-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=HDaYhFpv
+Received: by mail-dl1-f41.google.com with SMTP id a92af1059eb24-1a2761c69fbso563456c88.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:55:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=kernel.dk; s=google; t=1797303336; x=1797908136; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=go2tHpFUe/yhwHnVQUwQLtdx/NsunoIMQLOyczj24JE=;
+        b=HDaYhFpv6Kte5Ef1OytePmIRDDaEGRfWB56F53ynxvqo5ogdYYx7zIHEm0Di1VOqyP
+         XsBMdoiZnTTiKqvUnIU4sQy1qho1hUEV1CTVJ8bI+3ayKfn1jUdYkbkGuW6j/fnF27LB
+         F1iFe2Zyf5PBfXgDGePNSXem6n+mOWoSQrKUdFJJ3BCY4A0DXkrcMhKtWQFZmduLJbNq
+         2dRJH+erkYCrsuXscv/H1oQPFBQYQjI6trEzTLXCTxSS1n2C3/W6e7Z1djAaB8h1pl0F
+         4OTZH4xVxTIVienf2871WLRMmTdZHDV9D8e04CwN9dD9EDdZrtMh8rKM0izulEIANTA6
+         wNtw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797303336; x=1797908136;
+        h=content-transfer-encoding:content-type:mime-version:date:message-id
+         :subject:references:in-reply-to:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=go2tHpFUe/yhwHnVQUwQLtdx/NsunoIMQLOyczj24JE=;
+        b=p2csHnUUPKlR+wMjm9E1oI3aOuJeONM5LcE65o++G76WSO4qPtjW4BBP7eNoZzqHk4
+         163727qOr5xM95vlGPquXKbB1pDi7OQQmIygyD8xm7ZbETFboBaZxNfCZp/93ah3OkRd
+         4kLWH/4XqhdJnZvWUtIhMww2sHma6HSxrqDv54amIbZhYqQu1iMTZL6KjcexLJ2IG706
+         EOV60GjcxEJXuyQ8VcTH8hP6TGax5am1AZZlHwcXFnhw2E1fQkxrJs//OovsctQwzWs3
+         laSUUV1485Nw15lL9TNnkjmWrbbBD+Pa/fbS3mEw0RiQ6mg3r3NmLS3qNZZknqn4SAr+
+         4VFw==
+X-Forwarded-Encrypted: i=1; AL+hErHOwbUJQ47w6c/k3CWopeI/p4o19kkrpRMeg0gLI2bMjjN4PB9nFw3jZUfJX8MXy9YSksSIgCBZP8ULMms=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+SSy8lVhRePNzY2q7QCGVuWzALo2bZ71p3/rSX+I0bIpyrlhqb
+	/W2H9zMbh7FYsRMes58bsPIUebRSW4agZCMw6WsVKmNi0ScIxo6m2UsKg/W1d/sk7cA+JLe8EWM
+	ny1U+6uU=
+X-Gm-Gg: AZFdTZcGZtHTeFsA4EL4qdO6QnYm/AXHAPtHUqCjy5c2czhAA1K0eGOiFAz2aOSJ7CN
+	Gbwic7f1Z+ySTcsuj/MMt4qd2uJHcgPgVuGmtUK89wUP73bpjLXUwTS0bTIuVcLpTA/Go1iNvTX
+	0elPnB8qgGvhsPQOwmv3pshCxXccgjkKQUnHrg+HsMCUqdfCqEmn3iohCXtC460Lup0ThMVeKMg
+	F1BBKBREmnjfTlC6bdy1OlnNLVs0QqgG1b4pyb0uJmKSHi4QUmdh/rKZFgzmFOpfarnwmAKwug5
+	5ye641AfMHz3hjAq39w6uM8BrsHI0+PvgTZc0f2YS300WRTTR/30yA5MygjnJ6Xqpfh9X7IRKwe
+	K26TNJiPcBdDK3fu5+vySriAgxI4Oh6a17+zo0hlKhR6h2Fr/vmeg53gQLexZnQNepGy4Mp6Xeu
+	8YpLc5gAGkZSoa9suEbuL+Kzubmfr7dArSsBxLxl1xnCb8Ing5gBad66drUvTW0O0qr/nk2Dy17
+	Mlb53gmIG1zv44aFZMeVaJWZPFzBEXmY0oz7ZRlpSnY9OUUEoX2hnQ2eW570sS6cIw7RVsAGyjh
+	4vuhuqWN5w1o6+/EhVwHzGFr9X3h14OJAGIYN091miDjDbFMJgdot/kNmJxsWfGWurgGLla3O8N
+	1nxuGDrP1AjTRjnOPfI9urGIvqGjtM17lteha0fOAkSUcajd8
+X-Received: by 2002:a05:7022:103:b0:1b6:2eff:957 with SMTP id a92af1059eb24-1b783c3f90cmr792443c88.30.1797303335963;
+        Mon, 14 Dec 2026 18:55:35 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841d92absm1117803c88.13.2026.12.14.18.55.35
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 18:55:35 -0800 (PST)
+From: Jens Axboe <axboe@kernel.dk>
+To: Ming Lei <tom.leiming@gmail.com>, Bin Luo <luob87709@gmail.com>
+Cc: linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261214033358.494-1-luob87709@gmail.com>
+References: <20261214033358.494-1-luob87709@gmail.com>
+Subject: Re: [PATCH v2] ublk: prevent starting a device after deletion
+ begins
+Message-Id: <179730333507.1232817.13423618653215137793.b4-ty@b4>
+Date: Mon, 14 Dec 2026 19:55:35 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -68,123 +99,36 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.15.2
 
-From: George Guo <guodongtai@kylinos.cn>
 
-klp diff rejects a changed function which has no __mcount_loc entry in
-the original object, since such a function has no ftrace call site for
-livepatch to redirect.
+On Mon, 14 Dec 2026 11:33:58 +0800, Bin Luo wrote:
+> In ublk_ctrl_del_dev(), UB_STATE_DELETED is claimed atomically before
+> calling ublk_remove(), which runs ublk_stop_dev() and then
+> cdev_device_del(). When no server holds /dev/ublkcN open at the time
+> ublk_stop_dev() runs, ublk_get_ch_file() returns NULL so
+> UB_STATE_STOPPING is not set and nr_queue_ready waiters are not woken.
+> 
+> Before cdev_device_del() finishes unregistering the character device, a
+> concurrent open() on /dev/ublkcN can succeed while pinning ub->cdev_dev
+> via cdev_get(). After DEL_DEV_ASYNC returns 0 and removes /dev/ublkcN,
+> that server can still submit FETCH requests and issue
+> UBLK_U_CMD_START_DEV. Because ublk_ctrl_start_dev() checks
+> UB_STATE_STOPPING but not UB_STATE_DELETED, it allocates and calls
+> add_disk() for /dev/ublkbN on an already-deleted device.
+> 
+> [...]
 
-An architecture which selects FTRACE_MCOUNT_USE_PATCHABLE_FUNCTION_ENTRY,
-such as arm64 or LoongArch, has no __mcount_loc in its objects.  The
-compiler records the call sites in __patchable_function_entries instead,
-and MCOUNT_REC() in the linker script collects that section into the
-same table.  So klp diff rejects every changed function there:
+Applied, thanks!
 
-  error: objtool: target: no ftrace call site, can't patch
+[1/1] ublk: prevent starting a device after deletion begins
+      commit: f0d3edf210feb89bd99a8c27e64fb0e1a73ae1de
 
-Mark the functions recorded in __patchable_function_entries as
-traceable as well.  The entry need not be at the start of the function:
-it is before it with arm64 CALL_OPS and after it with arm64 BTI.  So
-subtract the offset read_pfe_offset() found in the patched object, as
-the original one was built the same way.
-
-Fixes: dee7e5a566e7 ("objtool/klp: Reject changed functions without an ftrace call site")
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
----
-This is against Josh's klp-build-arm64 branch: it needs read_pfe_offset()
-from "objtool/klp: Add arm64 support for prefix/PFE detection".  In
-objtool/core only x86 selects HAVE_KLP_BUILD, so it doesn't show there.
-
-Tested with the objtool klp self-tests, built for arm64 with Clang 22
-and the arm64 kernel's CC_FLAGS_FTRACE added to CC:
-
-  flags                            before              after
-  -fpatchable-function-entry=2     10 pass, 34 fail    44 pass, 0 fail
-  -fpatchable-function-entry=4,2    9 pass, 34 fail    43 pass, 0 fail
-
-All 34 failures were "no ftrace call site, can't patch".  The second
-row is the CALL_OPS layout, with the entry before the function.  The
-x86 results are the same before and after.
-
-The self-tests don't catch this as they are, because lib.sh sets
-FTRACE_CFLAGS only for x86, so the arm64 fixtures have no ftrace call
-sites at all.  I can send a patch to add the arm64 flags if you want.
-
-LoongArch selects FTRACE_MCOUNT_USE_PATCHABLE_FUNCTION_ENTRY too, and
-its klp-build support needs this as well.
-
- tools/objtool/klp-diff.c | 40 ++++++++++++++++++++++++++++++----------
- 1 file changed, 30 insertions(+), 10 deletions(-)
-
-diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
-index ba7b8da8c1d4..e92ad3e45561 100644
---- a/tools/objtool/klp-diff.c
-+++ b/tools/objtool/klp-diff.c
-@@ -1238,22 +1238,42 @@ static int mark_changed_functions(struct elfs *e)
- 	return !changed ? 1 : 0;
- }
- 
--static void mark_traceable_functions(struct elf *elf)
-+static void mark_traceable_functions(struct elf *elf, int pfe_offset)
- {
- 	struct section *sec;
- 	struct reloc *reloc;
- 
- 	sec = find_section_by_name(elf, "__mcount_loc");
--	if (!sec || !sec->rsec)
--		return;
-+	if (sec && sec->rsec) {
-+		for_each_reloc(sec->rsec, reloc) {
-+			struct symbol *func;
- 
--	for_each_reloc(sec->rsec, reloc) {
--		struct symbol *func;
-+			func = find_func_containing(reloc->sym->sec,
-+						    reloc->sym->offset + reloc_addend(reloc));
-+			if (func)
-+				func->traceable = 1;
-+		}
-+	}
-+
-+	/*
-+	 * With FTRACE_MCOUNT_USE_PATCHABLE_FUNCTION_ENTRY the call sites are
-+	 * recorded in __patchable_function_entries, one section per function
-+	 * with -ffunction-sections.  The entry is pfe_offset bytes from the
-+	 * function's start, and may be before it (arm64 CALL_OPS).
-+	 */
-+	for_each_sec(elf, sec) {
-+		if (strcmp(sec->name, "__patchable_function_entries") || !sec->rsec)
-+			continue;
-+
-+		for_each_reloc(sec->rsec, reloc) {
-+			unsigned long target = reloc->sym->offset + reloc_addend(reloc);
-+			struct symbol *func;
- 
--		func = find_func_containing(reloc->sym->sec,
--					    reloc->sym->offset + reloc_addend(reloc));
--		if (func)
--			func->traceable = 1;
-+			func = find_func_containing(reloc->sym->sec,
-+						    target - pfe_offset);
-+			if (func)
-+				func->traceable = 1;
-+		}
- 	}
- }
- 
-@@ -1266,7 +1286,7 @@ static int validate_traceable_functions(struct elfs *e)
- 	struct symbol *patched_sym;
- 	bool error = false;
- 
--	mark_traceable_functions(e->orig);
-+	mark_traceable_functions(e->orig, e->patched->pfe_offset);
- 
- 	for_each_sym(e->patched, patched_sym) {
- 		if (!patched_sym->changed || patched_sym->twin->traceable)
-
-base-commit: be0790732a9e9c69f465b0543b91cc69c5ad02f5
+Best regards,
 -- 
-2.53.0
+Jens Axboe
+
+
 
