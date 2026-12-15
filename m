@@ -1,136 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353386;
-	b=B0fwHinuE2B/jJeUn59uzJrlaJ6kMSbDM6JdbXZLUtUeu7Dw2e8ruoa5JCe43IDEqH2j
-	 GVE+MTmyKJ9eWFoLq7Y8x2CSWGTTX1mGkMR+am0izBOcknVUui3pAVLWyioSGmUYTC7bF
-	 q1vPYxnurG7yT4N+B9gbZbKxmKeBVeiAIUAm1YQKJ3A6Iy/gDxPVzr95gwKsddBc3BcM/
-	 EoS4v8qD3947Ls+vvmnqJysOyluLB7IvYmWay260Xx9KqPWmCWZfjIimLCOEPOP/vBxKk
-	 xiivKm55xRFeVmg2p6fUIOVrs38uOK5fBi8Xh/JbaG3mxkdBBsOZGhUJM6/ifiJlIgQ==
+	t=1797353418;
+	b=T856UR6F4fHXxaNbFxslb80f4lSlpfOkLvHK5YZp5aaPDMPR6OVNQPc5gEcYptEwKWwv
+	 WZLM7xSkFivjGCMBj6QWnJlfxU2sZBYlfbHmSgDvwwlplqsT0BOE03OrX6DyilXZ9TWXp
+	 H/vQnG9yY70+MqFI3Nrq0Ua4sC8LQ0PrfaoDQxkFn+LX4YPr4eHmcZRD78sKCROxZ6D34
+	 PcW+iC/PpD+SOGkgX3cHhRkZ3Ghyo3iIiGKkJhxYp+KWRwOOaOfqtpp7rXKmLv2vIUXuE
+	 M8sq1gn4AnDRYJSVZFIYysUD2+EZrYeobS7CKQSNChbaO4p630ljU85/+43s8nnYL7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353386;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Received:Received:From:To:cc:Subject:In-reply-to:References:
-	 Comments:X-Mailer:MIME-Version:Content-Type:Content-ID:
-	 Content-Transfer-Encoding:Date:Message-ID;
-	bh=ICGSIuCU32Rkv4KY2D2e1psVgNizYhVfkAHBEoOkEg4=;
-	b=2BOc1HACMEgc/gyi1lNzvYcR8KUpqUARV/AgqYVtu/Ri4+yuIhIF+C/DJcziRE/sG/3S
-	 cCfQpN3teWnktej0plTd2Dkq+RO3b3r13I8vUkC/UL0LlJcaoTOiMo/g1zSZvEvOymGP0
-	 yPgB5b1facIVcVZ4wTrr1d7FnGlWaAzvdAcOZTOxH95ogGTJIxiE4SCw0Xty/TShy16vE
-	 137RYe9tFGf3alXQY0zb1RUCPQCYiKv9ILgl39fCNuYRnReP1vTCSjhEOZujC/qpV6DdX
-	 9fi3xAjFV5cEF72Zty0L0woPnCjwp/jGAu8WH1mLaIADqkO2g6lX6ZoBUpuwSJcV1Cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353418;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=gv+lG470Ka/L5O2nKsHtsvvrLvkZ3JKLvEsOZ2u+cwc=;
+	b=KD9lO0bahbjX7DN1KN9WHjnGbC2EEEQ45VJR1q7P6+Wasfb+C0yXv7vaGRbz9C9NHVuC
+	 Nw89f1Ac18WP9uz857cA91EzF2YFqLzJCWKnBNpSnhqFcxp05ZXc/E3OWCVfH0QgzvsJV
+	 87zsG0dqsEdP+1nFuERvRmtZmxiQNSEKkow4nTuuPIe8dpezmIrqtVXc2i32AP0puOVwV
+	 9BhDnkuUwjEulFoYY+nIblRLThGLLgntg55XlsVH6KFSAAzC3j5qMnIVGk8fEC4CtJ/kt
+	 dSYvLJYAKSn8yl9XmFqXEkTgtsjnlXVmc5Qg9bSPo7tJ0hEquo1tvQcZgO7F0jtdaIQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=jvosburgh.net;
-	spf=pass smtp.mailfrom=jvosburgh.net;
-	dkim=pass header.d=jvosburgh.net header.i=@jvosburgh.net header.a=rsa-sha256 header.s=fm2 header.b=IvqhXJXj;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=V4nJ6q92;
-	arc=none smtp.remote-ip=202.12.124.155
-Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FFA4606A331
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:49:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FFA4606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jvosburgh.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jvosburgh.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=jvosburgh.net header.i=@jvosburgh.net header.a=rsa-sha256 header.s=fm2 header.b=IvqhXJXj;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=V4nJ6q92
-Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 1D9357A00DA
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:49:44 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-11.internal (MEProxy); Tue, 15 Dec 2026 11:49:44 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jvosburgh.net;
-	 h=cc:cc:content-id:content-transfer-encoding:content-type
-	:content-type:date:date:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to; s=fm2; t=1797353382; x=1797439782; bh=ICGSIuCU32Rkv4KY2D2e1
-	psVgNizYhVfkAHBEoOkEg4=; b=IvqhXJXj2xYm/cs9f74tJ+KS7UtX2i+lffQLx
-	1Gp/JRTrjqB48ON+oU905wAOu9JGoM+7GTn0bI6Cbh/ekBj2JTi8ixHHQhr1QJDT
-	RpfexutwTWHRlJNQZgqzpFvvfH69zJ+WPf1qkWXx6r0JDg2Pg0ZkJrK0pgoyG2Cw
-	sd70KGMWI3++79H49E7Bat/KN1VNff3K5Ggm6l8xlqNIeRGBdRo2JPrH4PrFPrSI
-	j6uhBzSN0/xClZNQuopJy627WOhfD+jrcc9kGDxomOWE6nZHTXbtmOBvjf3xW0QA
-	3Z2eFatun6Ak8oa9Cqsq9m/BIe5zZcyTuWUlSgAKmGFd+PogA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-id
-	:content-transfer-encoding:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797353382; x=1797439782; bh=ICGSIuCU32Rkv4KY2D2e1psVgNizYhVfkAH
-	BEoOkEg4=; b=V4nJ6q92v/mU9fXsk0VnGoXbUhK7ZOc/y5nWnKAO4ym9AgXOGnL
-	uwSDFM5vNtvToYTFqgBx9zfNcTwoE499mhPaETjY9lpDsnLlItB2QSifXBN4kGN2
-	VQEYjP3F8lhsMkHyepsui0SLY+k0Di8rS65mBEbBe5jQotSWV5R6yg9OgBoSlcNh
-	D1OLLqyM1nTCwGCEDT8qYI3rq1MXL5yXrJhklZv+odiPHPVqN+52d/JAmre3XdDh
-	bMzib+P1IkTfXvvgxIgXkKQ7YUnY6iGwJPEaXxKFRkWiV7xrdj0TVD+4vRyVGAZg
-	5tyyiyg9IkTsFQfbrHl7CMCgI16ZklkVlWg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=jvosburgh.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797353382; d=jvosburgh.net;
-	mf=PGp2QGp2b3NidXJnaC5uZXQ+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:iDPZG0KhsMkGD9UomK79j5XT5Fhje08qS5zOvYWiM5L76CJ
-	d29UEX2BM4C6YVp+eb1z5gLwSVV8HnjOPo5joHcvRRBUvY+MzwPnsaW+BU7bEBFs
-	IP9nK8VLeJiAhXxrdcoqa/c2vyzb4SjHWMJWUpKx3YrPkBs4IPXt/8PD9QK3ZkBy
-	jk8Rc9unnXKuXDNHAAiFlZ99H7Wh590w5TcierBO3PRU3a/K8HamGmWdgK/WN/+O
-	xTNbekbBLX2YoQzExL96FyutVQuXGFSJdvibWaWoj6zHzAXjngjWTrcIUZAXimuV
-	YmdrO5xy/C/J3T54Er3iX3d8x7/bclRqz77VXcA==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=14;
-	hn=cc,comments,content-id,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:csEoh6skUlQQonpYyE6GBUP0TKzGFLRuDbCKuqGfEXw=:hvmrMC1h0kD1OtJbf8H/buaY7WSC5m2gxnzdTOrdbms=;
-X-ME-Sender: <xms:pm8ha1RAde6hJfFwJwVcZ_mzGhJPU83zABAOqwG8kAATaFi6FSKr_g>
-    <xme:pm8ha26tJjC24XvBSjT-4T8BEzLtjwtRZAVqPNU12b1f_IWpENmIdjG8nywO_yFDd
-    kY7U6s4lV12Lsp4b4JC7XWll9-brPn0pmeRJstZvG91Y4Ld3S2cAA>
-X-ME-Received: <xmr:pm8ha6W5SU-_J5eBP3l8KeuZj3nw_R4gh230Nn_eDS9ZvJvcGHui8OKdTB3GRB_Lie7eYg>
-X-ME-Proxy-Cause: dmFkZTFqGSk3y/9cZyoYnlnmWOOcTBbDZH0222qBPyzP/BjhommtcPhCvaVDFCXCbQDpxL
-    Z6HBxo0xlfbYZTE4FXl6DLdmUvrnrzf8b1P+fg4OE6tG1fHJjtw2rj7C8iEw9EQcrqdd5x
-    21yUP2ZZJiIY5ZgPkYaAjl/0+IgqbAgLU63O1JO+7DgjhLxbhhjZ/RWFxi79XtwSmRhb1f
-    9ABKPjRkt4RNBfbe/owVnReAtZmHG8wq8+O/IRr7PE2usXVyZ2xV05fsf99EeA7NH0AzgY
-    smP/oduSUMEsEhCWHf3HTHhP1w5wi0CuQb8rHqlFUPXWUT748mR7L86PZiIH6TWjHbxpJ4
-    FRgbN3gurdNSLbq3u/xxceGIX5po1xxzVadD7Soj/YXoxeyzM90zZsGHHIET2wzNeVRkWc
-    O7hRYgkkwSwtAebY5BmdEt5e0iwHbi+J+Nkhv3pGA3ebxpqwLLi7FmFayTjfbyWk/RM1Ww
-    BuctSTvLkEwBZNYW2BrVUXFs683GTwsdQUztHqI3jNUGFolmE/8hmDlotEDW9oYnrtqIh6
-    Za3t00A65OBjtp3cYTKretA27Oh3u63tYnC5X6BxVPQ/znzf1gPgNo1xyhz2G2Za7bDL/p
-    HHUcmC1P7Cfv8f6egDyb4Prsdu4t+Ntb7rPCSf7G7i22Th/xId5eCCdH5Z3w
-X-ME-Proxy: <xmx:pm8ha8_HtIsKB9iAtdy_vAjodnw6ibVCX_t2Rlup5333p64K_QCN0w>
-    <xmx:pm8ha6ouQRni7-4OJESKN4WFM3eC0aZev4qgIitWB1MG2H_t6xvuGA>
-    <xmx:pm8ha_I50yakMT3EDGruQ095c1PquyxfUy4Tgw7Gzy4NArvmtCTyzw>
-    <xmx:pm8ha9MiAS5VKj7IhLzF1swN_zDmAaYdnI7PH7kBzE1oY_gYVvMtnA>
-    <xmx:pm8ha5WW9JIoQaDeIoo5dU0BXz9I895_lQ2LtjHVkaG7bPUz8MSIHrab>
-Feedback-ID: i53714940:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 11:49:42 -0500 (EST)
-Received: by famine.localdomain (Postfix, from userid 1000)
-	id D20989FC8C; Tue, 15 Dec 2026 08:49:40 -0800 (PST)
-Received: from famine (localhost [127.0.0.1])
-	by famine.localdomain (Postfix) with ESMTP id D12409FC6F;
-	Tue, 15 Dec 2026 08:49:40 -0800 (PST)
-From: Jay Vosburgh <jv@jvosburgh.net>
-To: Hangbin Liu <hangbin.liu@linux.dev>
-cc: Andrew Lunn <andrew+netdev@lunn.ch>,
-    "David S. Miller" <davem@davemloft.net>,
-    Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
-    Willem de Bruijn <willemb@google.com>,
-    Paolo Abeni <pabeni@redhat.com>,
-    Jonathan Toppins <jon.toppins+linux@gmail.com>,
-    Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org,
-    linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next 1/3] bonding: use curr_active_slave for ignore
- updelay if available
-In-reply-to: <20261215-bond_balance_rr-v1-1-9a19f8aedac3@kylinos.cn>
-References: <20261215-bond_balance_rr-v1-0-9a19f8aedac3@kylinos.cn>
- <20261215-bond_balance_rr-v1-1-9a19f8aedac3@kylinos.cn>
-Comments: In-reply-to Hangbin Liu <hangbin.liu@linux.dev>
-   message dated "Tue, 15 Dec 2026 14:06:39 +0800."
-X-Mailer: MH-E 8.6+git; nmh 1.8+dev; Emacs 29.3
+	dmarc=pass header.from=stu.xidian.edu.cn;
+	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
+	arc=none smtp.remote-ip=162.243.164.118
+Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5AB28606A31D;
+	Tue, 15 Dec 2026 16:50:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5AB28606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:MIME-Version:
+	Content-Transfer-Encoding; bh=gv+lG470Ka/L5O2nKsHtsvvrLvkZ3JKLvE
+	sOZ2u+cwc=; b=yiJNX4YFsWPWqfeChexBZ93rpkEm2A1RFl3WO13reT5AOF0PG9
+	W8ltIkW0j3euqFvFGDAnXw0Zt9IUYej8IUF5801e64bjCnsSrrjXTtdOqKubl07y
+	/gtUj2OvnRL1FzCGrZ5/Re+ygFy+XT366bGgeFOZOLceGA8vJINpvmBLc=
+Received: from localhost.localdomain (unknown [113.200.174.29])
+	by hzbj-edu-front-2.icoremail.net (Coremail) with UTF8SMTPA id BLQMCkDGjZSybyFrnBNRAA--.62740S2;
+	Wed, 16 Dec 2026 00:49:55 +0800 (CST)
+From: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+To: Johan Hovold <johan@kernel.org>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Peter Hurley <peter@hurleysoftware.com>,
+	linux-kernel@vger.kernel.org,
+	linux-serial@vger.kernel.org,
+	stable@vger.kernel.org,
+	Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: Re: [PATCH v2] tty: do not drop hangups during reopen
+Date: Wed, 16 Dec 2026 00:49:40 +0800
+Message-ID: <179735336885.18928.4397808741752923451@stu.xidian.edu.cn>
+X-Mailer: git-send-email 2.45.1.windows.1
+In-Reply-To: <ayEe9VnG86A1EmLA@hovoldconsulting.com>
+References: <20261130161204.5003-1-25031212351@stu.xidian.edu.cn> <ayEe9VnG86A1EmLA@hovoldconsulting.com>
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -140,77 +64,130 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="us-ascii"
-Content-ID: <1572182.1797353380.1@famine>
-Content-Transfer-Encoding: quoted-printable
-Date: Tue, 15 Dec 2026 08:49:40 -0800
-Message-ID: <1572183.1797353380@famine>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:BLQMCkDGjZSybyFrnBNRAA--.62740S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxKrW8Kr43tw45WFy7JF17trb_yoW7Aw1kpa
+	y8KFyakr4kJF1xArn7Za1I9a4Fq395ta9xGwn8G3y5uan8Ar10qr4F9F4UZa4UArySkw1Y
+	yr4Yqw1vk3Z0vaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUU92b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Jr0_JF4l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Jr0_Gr1l84ACjcxK6I8E87Iv67AKxVWUJVW8JwA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_Gr0_Gr1UM2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x2
+	0xvEncxIr21l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18Mc
+	Ij6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41l
+	c7CjxVAaw2AFwI0_Jw0_GFylc2xSY4AK67AK6r1l42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
+	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYx
+	BIdaVFxhVjvjDU0xZFpf9x07b2kskUUUUU=
+X-CM-SenderInfo: ysvqjiysrsjkur6v33wo0lvxldqovvfxof0/1tbiAQUID2shUwEYewABs5
 
-Hangbin Liu <hangbin.liu@linux.dev> wrote:
+Hi Johan and Greg,
 
->From: Hangbin Liu <liuhangbin@kylinos.cn>
->
->Based on bonding.rst, 13.1, when a bonding interface has no active links,
->the driver will immediately reuse the first link that goes up, even if th=
-e
->updelay parameter has been specified (the updelay is ignored in this case=
-).
->
->For modes like balance-rr, broadcast that doesn't build or relay on
->usable_slaves, the checking in bond_miimon_inspect will be ignored and
->ignore_updelay will always be false.
->
->Fix this by using curr_active_slave for balance-rr and broadcast. The
->modes that relay on usable_slaves keep the same.
+Thanks to both of you for reviewing my patches. Johan, thank you for
+reproducing the issue and testing v2. I've noted your suggestion to
+add a Fixes tag for cb50e5235b8a.
 
-	I think it's worth calling out here, and/or as a comment in the
-code somewhere, that this is implicitly relying on the fact that
-curr_active_slave is maintained for all modes by bond_enslave /
-__bond_release_one, even those modes that do not explicitly use it in
-their TX logic.
+Greg, I should have replied when you asked me to slow down in the lp
+thread. I'm sorry I didn't. I sent more patches than I could properly
+test and follow up on. I appreciate the time you and other reviewers
+put into my submissions, and I regret the extra work I caused by
+sending several revisions in quick succession.
 
-	The broadcast mode itself does not use curr_active_slave, and
-balance-rr only uses it for an IGMP special case, so I think that
-clearly noting this dependency is valuable as a warning to potential
-future optimization that might break this.
+For this TTY issue, my reply to your questions is in the v1 thread
+[1]. I sent it shortly after posting v2 and should have made it easier
+to find. The report came from syzkaller with an emulated PL2303 device.
+At that point, I had only compile-tested the fix on x86_64.
 
-	Functionally, I think the patch looks fine.
+I manage this mailbox myself and decide what to send and how to
+respond. While writing our paper, I missed some messages and was slow
+to answer others. I relied heavily on AI to help draft patches in
+subsystems I knew less well, and I rushed some revisions after reading
+Sashiko's feedback [2]. I take responsibility for every patch I send.
 
-	-J
+I'd also like to explain where so many of these reports came from.
+Our research group has been developing a new USB fuzzing tool for
+the Linux kernel, built on top of syzkaller. Since our paper has not
+yet been published, I hope you'll forgive me for not being able to
+share more technical details on a public mailing list.
 
->
->Fixes: f8a65ab2f3ff ("bonding: fix link recovery in mode 2 when updelay i=
-s nonzero")
->Fixes: 45fc134bcfad ("bonding: do not set usable_slaves for broadcast mod=
-e")
->Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
->---
-> drivers/net/bonding/bond_main.c | 4 +++-
-> 1 file changed, 3 insertions(+), 1 deletion(-)
->
->diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_m=
-ain.c
->index e6e7a58179d7..d313126c96af 100644
->--- a/drivers/net/bonding/bond_main.c
->+++ b/drivers/net/bonding/bond_main.c
->@@ -2707,7 +2707,9 @@ static int bond_miimon_inspect(struct bonding *bond=
-)
-> 	struct list_head *iter;
-> 	struct slave *slave;
-> =
+We use syzkaller to exercise the kernel and QEMU to emulate the USB
+hardware. For each USB driver we tested, we used an LLM to generate
+a virtual device model in QEMU tailored to that driver. We tried to
+reproduce the functionality and behavior of the corresponding
+physical device as faithfully as possible.
 
->-	if (BOND_MODE(bond) =3D=3D BOND_MODE_ACTIVEBACKUP) {
->+	if (BOND_MODE(bond) =3D=3D BOND_MODE_ACTIVEBACKUP ||
->+	    BOND_MODE(bond) =3D=3D BOND_MODE_ROUNDROBIN ||
->+	    BOND_MODE(bond) =3D=3D BOND_MODE_BROADCAST) {
-> 		ignore_updelay =3D !rcu_dereference(bond->curr_active_slave);
-> 	} else {
-> 		struct bond_up_slave *usable_slaves;
->
->-- =
+In our experiments, having a dedicated device model for each driver
+let us reach the target driver much more quickly than we could with
+syzkaller's standard Raw Gadget setup.
 
->2.56.0
->
+We only counted crashes that we actually observed at runtime on
+unmodified kernels. One limitation is that a generated model may
+behave in ways that a physical device never would. This leaves some
+uncertainty about which failures can also occur on real hardware.
 
----
-	-Jay Vosburgh, jv@jvosburgh.net
+During one three-day testing campaign covering all USB drivers, we
+observed 88 crashes. Including earlier runs during development, we
+recorded 189 crashes across 11 kernel subsystems, 95 of which we
+believe were previously unreported.
+
+I investigated the root causes and set aside cases I could trace to
+problems outside the kernel. My aim was to share our findings with
+the maintainers and offer a possible fix for each issue. With a paper
+deadline approaching, I tried to share too many of them at once.
+
+I'll slow down and acknowledge feedback in each thread even when
+testing will take time. With each revision, I'll explain what I
+changed, what I tested and what remains unverified.
+
+I'm working on retesting fixes with the same QEMU models that
+produced the original reports. Johan, I'll work through your recent
+review comments and follow up in each thread with the results. We
+lack the physical devices, so I'd also welcome any insight into
+whether the behavior we observed is possible on real hardware.
+
+I'd like to suggest trying our tool as part of USB driver review
+and regression testing. In our experiments, running the fuzzer for
+about an hour per driver was generally enough to exercise a
+substantial portion of the driver and uncover most of the crashes
+we eventually observed for that driver.
+
+While testing Viperboard [3], we found that a change to gpiolib could
+cause a kernel warning on a routine read of a GPIO line's direction.
+The change hadn't touched the driver itself. Bartosz Golaszewski
+fixed the regression by reverting the change in the GPIO core [4].
+
+The mm81x Wi-Fi HaLow driver first shipped in Linux 7.3 [5]. About
+five weeks later, I submitted three patches for its USB support.
+Two are now in wireless-next [6, 7]. Both address issues present
+from the start.
+
+For changes to shared code like gpiolib, I'd suggest running a short
+regression test against a few of the drivers that depend on it.
+For a new USB driver like mm81x, I'd suggest testing it with its
+virtual device during review, while there's still time to address
+any issues before the driver is merged.
+
+Would this fit into your current testing process, or is there
+another approach you'd recommend? If you're interested in trying
+the tool or discussing it further, please feel free to contact me
+by email.
+
+I know trust takes time to earn. I hope to earn yours through more
+careful submissions and consistent follow-up.
+
+Thank you again for your time and patience.
+
+Best regards,
+YuanZhe Liu
+
+[1] https://lore.kernel.org/r/20261130162740.5539-1-25031212351@stu.xidian.edu.cn
+[2] https://sashiko.dev/#/
+[3] https://lore.kernel.org/all/20261205165253.4264-1-25031212351@stu.xidian.edu.cn/
+[4] https://git.kernel.org/brgl/c/e57842b1326c864a0d91c6bc8531496e8b70d948
+[5] https://kernel.googlesource.com/pub/scm/linux/kernel/git/torvalds/linux/+/b1906cea00b021acea22460225401d5b27bc7c36
+[6] https://kernel.googlesource.com/pub/scm/linux/kernel/git/wireless/wireless-next/+/680136148021ca3ed8987d93b616a67c7f2a3f81
+[7] https://kernel.googlesource.com/pub/scm/linux/kernel/git/wireless/wireless-next/+/a0aa7094746b5d30d84e75e8a664353205ebf5b5
+
