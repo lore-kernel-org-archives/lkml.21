@@ -1,69 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797379100;
-	b=SWHgGUjzYNCL9U/Er3jUh9HY8FVhLysO+rM50pU721NuDkjgRIkG50q+i1Cd3nwzw6M5
-	 wteUS+jpaccwua9qqhxIX76ajaM3h+3zTz8J8551kMlfFw07HevSQhiLO/2vlVaLXvCYv
-	 WJI/b/Jl4IA9XQgRXx4Z6fiiUi9R+KXCPK00mPIilr+cv1nwSsAiFzLLyZtw/iZn4zES3
-	 Fq1DxZum7jfvf7aBlXv81+grRtutPqh+bO6sIjm9zY2UZgUfVsjzG86lMTDMfo6N6Y2Gn
-	 ROQq/fSfR9poIFHABY+rPFzJI6r0y8duoei0Wyu2auEp75vktijS0vvRA7t3A8KgiNg==
+	t=1797379106;
+	b=p9JvtkJxTFxDnYXzFPpUgOOxBVPFYyBdaUqJdQv1FQHdGrB8zx++iW7i5bV2JJTmAZVv
+	 axNRKYN/Ym9C5eNQRA5a35Jz9LX1PsjN6YTruCMVCxWYMVvNV2gsEF+hZDYAhLOTZfYi8
+	 Rwr9YERmqzjqk+Sf5SSxJkF97qJ2OZw6n3H9fDjbcYiDIjHsagibAYJn1oGqg6sSESsH0
+	 zvv/pc5f0L8BAY07ASV/633sw+hwxcLs9AOnJ7ma+b6zGcvTFNzSam1kMn+qTyp6ljPoF
+	 oGYvVLMGBGRO/DXWp9dz54vpM0j6J4nXTRUACNvisW22kx6iHHiDHEP3SW6d1XXklBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797379100;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=K/cptAyP7zODICWRJG/QaiTBX0XwqaUfoyxYMd3eGZQ=;
-	b=vY23aPFsbCVi1zVkTOA3S8nGTcN2c6h+zUHRzrKAmVh+Cr3LzQZsxop3WEpAjxcYKSOr
-	 HswKv+vk+q6bnin+7FqqyBCzfI1OgGnXttfuRISi1yroBccKMIoIxhZ1sYImkBCBawWmM
-	 z48drMMl4idw9axUXOMFjMJxeeiJjJ8MUmWdDGp5BImxYidK1pHP4kmwFle/Ikwk2mxqN
-	 TnKwrJ/VVim/XWg/W5FOXb/BLo4GC4sqjJ9OYSlt3mr+PnjQYGaLcsKkFY0AKzj5Ioygl
-	 Ak0DUOO57i19zi+lxFt2MLq9CCfRNuEjD68XltcnOYaFHqLPw7EPN6u+vYAPmS8DcdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797379106;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=9nyQ0d4U4XesNpQuoh0Z0jImaH4++wp5AQZbLlz7XFM=;
+	b=DX2djeXQHGhUwz/iXaN1ltDF4OYQy2zcHZrrprws/3znY7j80noIHqlTUuXm3vz3mGsG
+	 4wMBeGvzjKKkPtewDI3pxfZ5A0GdsupiPtRWv3Dwf9fK78HVoZzMihQALDp7G/bgxnLV4
+	 S1dkmxu1AyR0KH3Y9UYiXinGiTvpVUNLixGKS/deHfM57TRjUNdnNYjSr04r8w5YZ4aq+
+	 Q7DciH+YRGQVAMlDqjit9kzxsJWO2T/W6Z/NpA9nAwgF1ATSyNnmFyBsxE9KG8k8Imxjz
+	 FR6eITh0mQgB9UtOlL2HJr1WF34WGzv+Ktb8mZLJVOIRi37MP+6cxGLCBg/nZxUErZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rp27arQa;
-	arc=none smtp.remote-ip=192.198.163.10
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=everpuredata.com;
+	spf=pass smtp.mailfrom=purestorage.com;
+	dkim=pass header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=LcEKD9rY;
+	arc=none smtp.remote-ip=74.125.82.169
+Received: from mail-dy1-f169.google.com (mail-dy1-f169.google.com [74.125.82.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8313606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:58:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8313606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6BB7D606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:58:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6BB7D606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=everpuredata.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=purestorage.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rp27arQa
+	dkim=pass (2048-bit key) header.d=everpuredata.com header.i=@everpuredata.com header.a=rsa-sha256 header.s=google header.b=LcEKD9rY
+Received: by mail-dy1-f169.google.com with SMTP id 5a478bee46e88-33fb4680717so3352361eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:58:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797379100; x=1828915100;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=K/cptAyP7zODICWRJG/QaiTBX0XwqaUfoyxYMd3eGZQ=;
-  b=Rp27arQa+vQpform78XdJnsQJLFTdZwJph/tA3uEWjIn7YHc622YOHw6
-   6l6m78hbSdVwwjbkOgpTEMAyq2fHLtORwvPrpNywmx10yvxVTeSez+SFo
-   Lu3/Vp6jwZj2it3CetmEmOn/NX6Gl7pyWdOZ/Pq2N7Vxe0C1Tcd6E47dU
-   BzviWUMVwtlmwOJZRfpecfSbeS3MxdGraeM/Bib/SG052RL9P0bHIdqCA
-   Myq+lfbewz8W5RJr1ywcvoYZXzA9sC4FylSNGc2VGdDzSVMDaVAlAvVtV
-   w/MbjBOvTsEw06CDH/gJZygyM4WTtDDSEHMkeC5blNFii88FLsdtQu9TF
-   g==;
-X-CSE-ConnectionGUID: 4ugiIJEdQVa9SOBCKG63oA==
-X-CSE-MsgGUID: kkWsAA2QSrez8I3VrG0rZQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6343629"
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6343629"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 15:58:19 -0800
-X-CSE-ConnectionGUID: z5ZqOsyPR9O0mywkwJvYfA==
-X-CSE-MsgGUID: vhd2fmoySDSuSFzaw/+ejQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17091894"
-Received: from dnelso2-mobl.amr.corp.intel.com (HELO [10.125.110.24]) ([10.125.110.24])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 15:58:19 -0800
-Message-ID: <253ac1e0-a2b5-4a99-b519-453a669bd5a8@intel.com>
-Date: Tue, 15 Dec 2026 15:58:18 -0800
+        d=everpuredata.com; s=google; t=1797379104; x=1797983904; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=9nyQ0d4U4XesNpQuoh0Z0jImaH4++wp5AQZbLlz7XFM=;
+        b=LcEKD9rY5T2GQ2vsvFuyoZUU2PtznU7VtrntsW412GQG6BNM2IWgfoQwC4uzamfTDT
+         ne44snhwuBSwdSuhCifN8kJ5ZM6UNR/tEneTqUDW4v6g38i0gl7hsKOXyAwUWE1oCg0a
+         RY6hMHRQDOWTBXy5ZV26SSTQKLOsli8PsfIuuho2ISYWrqFkxWoytc9h5n0C9mcvxqdg
+         kQX9UBl3z248+BTgivJJIxBn5EjYbBiJ90lIwoP5af4/2xOpp4UBFCZuCXWu5ZeeQwze
+         DkUji2E09UlpS7GYPYJMAsbehUeYunSGPJiktl5Ra5XbmpIw7iCQGOiiZR8Vn/+R/Lht
+         cw1g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797379104; x=1797983904;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9nyQ0d4U4XesNpQuoh0Z0jImaH4++wp5AQZbLlz7XFM=;
+        b=16pSWWiAIEvNMNLftOlBhU7LoJQp4ghbbO/dHi2bpOCtY1eKdnd3HLdMT0h+W+0zz7
+         tY5VTo7lmin2trHQgQHeo8F/OUPEesShFLV7Rg+5fk6vtruVCJQZDLjirZDA32CLtPUR
+         1qxX19+s5P6/xOfqGSQY0vRTzHMia9YJcGhdWwSuW+zFFhYprLd5gCVmBHGdyypTRt5d
+         1zfCFxw89aPFxfRXxcR0efaXfAojZL5NMADq2XrDu6z/PNUPvVaMIn5Ofl7BO2EoTmqF
+         U2eTJdvlKNQymHoO5pqOnK5y45EL1RQ+NFlx9tORPdW+wh8uS2pPe7ShxE+A8r5TfqdX
+         7DPA==
+X-Gm-Message-State: AB4q+uGkFoWjGcZXRd+AfMfVXqN6kwtId4Eu4yeknIUbYoK47gCjjNKc
+	4qKRG2/9AoyCRgx/jIxCu7bUDLaKzCLuLc/aiwi2IEKc43fxRPhfPtjW+hnz/CfpQ1U=
+X-Gm-Gg: AZFdTZeHAHR1Cbcrrf8dAE2ErXpreWd07qOak+GAGOTeADcKlsI3tSDlC0T+npTHp8G
+	S0YO9PY3FGKEcJ0HpjPo4XuVhwqaW/AVYpsmoZUGfv7IgUy7Og/dXAAoD1DtqiVAjeUP1RW1fmY
+	XuiagtUbwv/xa8jjboY7LH1OK3ueYB8S4F5OqvyW38Frn/u7IiDJZ0UsUp4ksS2/pKnmlf/cVtW
+	vV0ht5yt2bfqZ6+OdoewgWefUnpytODprM/JAVYxxnSsBMT+es85413pSPvsh40eNa43VZTym4J
+	99z/TKUzS9IvDd5DlkRHyJYKNfccqIPOJ+pvP4QJVYsr2XsWvbfwGYzPKt0mODY+JmQGlaknxaL
+	1DyxMdr1WxXV7yBzPP9lBi831X6ezgaiqKp6KRTF52FygxLLsABQxW5451gtBXStln0Mj88oTgB
+	xVqxAf+fdSou6LiobjH6axmrs48Q4IHW3eAp+PIyvdSvq/9HJt3T0HNqc7EdhXcFWn+wmD39IxW
+	kspmtzJn0A5VHi2g74WXH5Aw1nvH3QmfOLAxZa135uc9//ukwIz86xe1PC8vviBm1ntVkMobaPC
+	sM1YAVSW4RF1A0v8pb3h2L73w6Uub2o/vFV/3BOUtsZ8eO6I0GAKpXJQZwCWHsL4IbspFoGXZ1E
+	xkq/O+Ada+2M/AJ1wjtANqjA=
+X-Received: by 2002:a05:693c:310f:b0:386:a0cc:b97d with SMTP id 5a478bee46e88-38a573529c4mr421637eec.4.1797379104185;
+        Tue, 15 Dec 2026 15:58:24 -0800 (PST)
+Received: from irdv-lubao.dev.purestorage.com ([208.88.158.128])
+        by smtp.googlemail.com with ESMTPSA id 5a478bee46e88-38a417b1d4fsm8262640eec.1.2026.12.15.15.58.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 15:58:23 -0800 (PST)
+From: Lucheng Bao <lubao@everpuredata.com>
+To: linux-nfs@vger.kernel.org,
+	Trond Myklebust <trondmy@kernel.org>,
+	Anna Schumaker <anna@kernel.org>
+Cc: linux-kernel@vger.kernel.org,
+	tmenninger@everpuredata.com,
+	jcurley@everpuredata.com,
+	Lucheng Bao <lubao@everpuredata.com>
+Subject: [PATCH v2 0/3] NFSv4/pNFS: don't trust inode size from MDS while LAYOUTCOMMIT is outstanding
+Date: Tue, 15 Dec 2026 23:58:14 +0000
+Message-Id: <20261215235817.1045228-1-lubao@everpuredata.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,97 +97,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/4] x86/fpu: Complete the removal of cpu_has_xfeatures()
-To: Eric Biggers <ebiggers@kernel.org>
-Cc: x86@kernel.org, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, linux-kernel@vger.kernel.org,
- Christoph Hellwig <hch@lst.de>, Dapeng Mi <dapeng1.mi@linux.intel.com>,
- Kan Liang <kan.liang@linux.intel.com>, Peter Zijlstra
- <peterz@infradead.org>, Jiaming Zhang <r772577952@gmail.com>
-References: <20261206051225.298193-1-ebiggers@kernel.org>
- <20261215224106.GA3719339@google.com>
- <83302be7-6529-4a36-a171-4120e07e3ef1@intel.com>
- <20261215230040.GB3719339@google.com>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20261215230040.GB3719339@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/15/26 15:00, Eric Biggers wrote:
-> On Tue, Dec 15, 2026 at 02:47:18PM -0800, Dave Hansen wrote:
->> On 12/15/26 14:41, Eric Biggers wrote:
->>> Can the x86 maintainers consider applying this?  Thanks.
->> Good news / bad news.
->>
->> Bad news: -rc7 is not the ideal time to ask, and we generally don't
->> consider taking stuff this late.
->>
->> Good news: You have several weeks to go find some reviews/reviewers, get
->> some acks, and time these to show up ready to go at the next -rc1. We
->> are much more likely to consider things that have even a single review
->> tag. Zero review tags lead to less consideration.
-> They were sent before v7.4-rc6 and they were Cc'ed to x86@kernel.org.
-> If no one from there responds before it's too late, I can't do much
-> about that.
+When a layout requires LAYOUTCOMMIT, the size reported by the MDS may stay
+stale until the commit is processed. The client already keeps i_size
+from shrinking while writes are outstanding. This series extends that
+protection to an outstanding LAYOUTCOMMIT, and fixes two places where
+the client loses track of a LAYOUTCOMMIT.
 
-I have lots of suggestions for what you can do! I had a few high-level
-suggestions above, but feel free to ask if you need help finding what
-you can do.
+Patch 1 rejects smaller sizes while a LAYOUTCOMMIT is pending or in
+flight.
 
-> (I suspect it doesn't help that x86 still lacks a mailing
-> list like the other Linux architectures have...)
+Patch 2 takes the LAYOUTCOMMIT reply's attribute barrier before
+NFS_INO_LAYOUTCOMMITTING is cleared. Otherwise a reply that is applied
+late can override the attributes from a LAYOUTCOMMIT or GETATTR that
+started after it.
 
-I've asked, more than once. The consensus is that virtually all x86
-stuff goes to LKML itself, so folks can use lei or other tooling to find
-x86 topics.
+Patch 3 defers a LAYOUTRETURN whose OLD_STATEID refresh fails because a
+newer segment is busy. Today that return is treated as complete and the
+pending LAYOUTCOMMIT is discarded.
 
-> Anyway, these are just cleanups and I'll resend them after the next
-> rc1.
-I'm looking forward to seeing them ... with appropriate review tags ...
-even for "cleanups"!
+Changes since v1:
+- Split the nfs4_layoutcommit_release() change out of patch 1 into its
+  own patch (2/3), as requested. It now moves only the attribute
+  barrier ahead of pnfs_cleanup_layoutcommit(), not the whole attribute
+  update.
+- Rewrote the patch 1 changelog to describe the actual race (no
+  truncate and no second client) and explain why
+  nfs_wcc_update_inode() needs the check.
+- Patch 3 is unchanged.
+
+v1: https://lore.kernel.org/all/20261008222843.63319-1-lubao@everpuredata.com/
+
+Lucheng Bao (3):
+  NFSv4/pNFS: prevent i_size regression while layoutcommit is
+    outstanding
+  NFSv4/pNFS: take the LAYOUTCOMMIT attribute barrier before cleanup
+  NFSv4/pNFS: defer LAYOUTRETURN after an unsuccessful OLD_STATEID
+    refresh
+
+ fs/nfs/inode.c    | 10 ++++++++--
+ fs/nfs/nfs4proc.c | 13 +++++++++++--
+ 2 files changed, 19 insertions(+), 4 deletions(-)
+
+
+base-commit: 03b7d7c0643bfc79f56f3b94ba170b808d483b79
+-- 
+2.34.1
+
