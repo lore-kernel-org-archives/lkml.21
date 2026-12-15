@@ -1,69 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.64
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797320576;
-	b=QsbxXSLhTJTSBST+yKm5R5We0uPaSmrlojbvrBDJ5szzEGYwtPNDRJeOlGA5m19HWKf3
-	 +XHvbxlaPu4Mehltliy5KNgvrOUstSDWK2yCP01RoL8Y08fe5MfCozJ2gT7E3clkfwilt
-	 Mdpa1MtiEWrqZtf33cf8CXv9NiJ3Qe4VuRYO5vaDVsCvm7eXpZKR8L5Kebkm1qddaXj9Z
-	 TYf3ihTuvLLykgK7FNH+vquUITQ1fHS5Pg12qYp+nHoyv6PSmkeMQHqbv3Gd1kULC8Q/6
-	 JTIXe97rsfd+3McNIjIvG8b10hcErMHenyW94PW3WAIknmoh7K2Fn79F8EcRewgUDkw==
+	t=1797320606;
+	b=cUyGhMIYzHirLnfclJniDyGTejTuwUNvlfQr+AlwmigHzYEcCaq4vmUp/vYd2jXNgeId
+	 9MN5SQ+IkKOnK/dvYWujahfOp+t39+A6DcGVSRM03+Pg2TbwV9i53B7eti05vLKqTMwtx
+	 NVPO3m2Mu+PShN4V2OzuCtUBMMnDavIKN6NWboLmSc+A9pzDPg7QdGEPLDLemylmV5m7X
+	 wY3eWro2rThrN0K/pl9eqiD6KC59LmF9ucrCGP/uJZ4iAGwfdnZah8ZycPejQhahJ9aBP
+	 A7simsKY4QzFfKaYh8NWQqxaZd2Bzr7fjn2OgRPdnuHQXJ/33LcjhQDT6DuqBM4jGMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797320576;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-Envelope-From;
-	bh=UhtLAygR0wC9fccKXcEZiyHZz5EAlVeWk+TAxNFen8Q=;
-	b=f6k92dsJusK/7cEp3PC7XZYGvf0dHvJBoixcVjvQhfboqi7GqMlnG4h1+9KE+50E2wje
-	 Yl7Splca4qPT1xCZ4KQYebC3AtAWLXGUifu+2kuoYQNu3YH4SnbtB58EBgMBXe2Cg08i2
-	 g7UOvWigVSw9J+nFR8HU9SC7FFDg8L663l6L5dbefn7gh0cBWuRt+wGJDULHCt1vVvBKD
-	 ZQ9rla4c6JRzoKqy8lPLd6xhW+fNlx+MtfRaYx4dd6kp/d81hYGyQ0o1PNEGEnD9lq5pT
-	 6clPEx6SNm3zlRqEhdRHyDSVoSEjGPA6lGKa8dFkyS74NOwFgoNGdqRayiyL2VJarCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797320606;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=KR/8Yto9UQ0YVtU5t6FsIUR/aSARSTZrYdgli5mbExE=;
+	b=sy46GOURUhrL/xLu37nx6o5MIswVBSxu/2CDLLPKnvLJo3Ss9/YEPmbaqrvuVh3BVzpb
+	 x2hmYwyIOGbHJvvczgXc+Mu6ATtfiimCPZ99OL6AGWLVVIKU8BR6oZ9PjiQk+mwxeV/75
+	 TCkSCAip7A5MzwraOrnRHrph0ZeM0XNqTA5CoJIXXT5M/whXn7/palRA4RIuSZ1G1gUXq
+	 ePjKIxmpOMBv0oTkuLzoCUg+0WAD9ilJo6ClO24TlmVM/Pyy+vtTZDaBWV0KA6nEK/ypg
+	 ApHVKSmwggrdt45rzj3vEb6AmrUHCL9yBOYNp3WPC4IsKDEaN8ie82OaLXVwOFsLi6g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tychen.cc;
-	spf=pass smtp.mailfrom=tychen.cc;
-	dkim=pass header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=SWNXHeGt;
-	arc=none smtp.remote-ip=198.54.127.64
-Received: from out-zbxj-a64.jellyfish.systems (out-zbxj-a64.jellyfish.systems [198.54.127.64])
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xmT0Y4ro;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3BB6606A321
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:42:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3BB6606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tychen.cc
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tychen.cc
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46479606A31D;
+	Tue, 15 Dec 2026 07:43:26 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=tychen.cc header.i=@tychen.cc header.a=rsa-sha256 header.s=spacemail header.b=SWNXHeGt
-Received: from [10.18.116.108] (ec2-52-197-241-54.ap-northeast-1.compute.amazonaws.com [52.197.241.54])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mail.spacemail.com (Postfix) with ESMTPSA id 4jpTXg5J6sz2x98;
-	Tue, 15 Dec 2026 07:42:27 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tychen.cc;
-	s=spacemail; t=1797320549;
-	bh=UhtLAygR0wC9fccKXcEZiyHZz5EAlVeWk+TAxNFen8Q=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
-	b=SWNXHeGtbxgCeMEdsCRU3UvfRfJtq+LmChN3JM7V8Dth0uk/rwJn8HsmGOsR0LKew
-	 L7QRuG3QNSWpxoHPgWsfm1++JwfusZ08l9wnhASKSWVxxH1BFNADDNkB5PTULmxbU8
-	 dPaXZIan8rd0hpLtOc5Bc+FPnJ04PXn7nKHzfiyRnIFhCisVIjXKkdwQ10m7jOWU+o
-	 SLtwl5/G8Bu5P3ankH7I6BG0OXa0jkchAq+H30vCAO4N6LI0XtCdIbce5D/KXZQoJf
-	 yN3+UGqBSxG00U7ChbeH+YzQLgCVYGDnHYkvZidpoTWmb4hWIZlrYv4aZy3dXP6i2d
-	 I3NT6Ggqbf9Hg==
-From: Tianyi Chen <hi@tychen.cc>
-To: Josef Bacik <josef@bacik.io>
-Cc: Tejun Heo <tj@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-    Yu Kuai <yukuai@fygo.io>, Johannes Weiner <hannes@cmpxchg.org>,
-    Michal Koutny <mkoutny@suse.com>, linux-block@vger.kernel.org,
-    cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, hi@tychen.cc
-Subject: Re: blk-throttle: does io.max bound metadata writes over time?
-In-Reply-To: <1797253739.37b34fe219c12145@bacik.io>
-References: <20261201163652.467289-1-hi@tychen.cc>
-    <179709717143.803298.3902246217040384168@tychen.cc>
-    <1797253739.37b34fe219c12145@bacik.io>
-Date: Tue, 15 Dec 2026 16:42:26 +0900
-Message-ID: <179732054642.271902.17200270240599676979@tychen.cc>
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (1024-bit key, unprotected) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=xmT0Y4ro
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ABCD1F01564;
+	Tue, 15 Dec 2026 07:43:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
+	s=korg; t=1797320605;
+	bh=KR/8Yto9UQ0YVtU5t6FsIUR/aSARSTZrYdgli5mbExE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=xmT0Y4ro1V3a/6+MIDwo+t2xiN23ZlCdaijBfWJiZfr5Lgvf+z0ZNgihTZTiDhPRO
+	 qsCmgeHDrVDEWvhEZxLrd9v5joBT5eda63OVnuqS91eiXTF6b/XEet86Ol+m0afSTI
+	 46pwTY8NaSWOsPNYkC/g5gnsw7NTQbJtDOsSR270=
+Date: Tue, 15 Dec 2026 08:33:10 +0100
+From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+To: Jameson Thies <jthies@google.com>
+Cc: Andrei Kuchynski <akuchynski@chromium.org>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Benson Leung <bleung@chromium.org>, mitltlatltl@gmail.com,
+	yzddmr6@gmail.com
+Subject: Re: [PATCH v2] usb: typec: ucsi: Enable notifications before
+ registering connectors
+Message-ID: <2026121500-stiffness-retrial-39e4@gregkh>
+References: <20261204012637.2469388-1-jthies@google.com>
+ <CAMMMRMcLAmAu7ceRK6+dbt=2U8DYPhOMFsxiv6yWmi1QrJUR1A@mail.gmail.com>
+ <CAMFSARecv6Q5ysuwidU8Cvr=05aTyvZuLXu9+1dA1zb7EkGq3Q@mail.gmail.com>
+ <CAMMMRMea4KRVtokHJJaFp0XkWKwbFJC=Pq2qqwdmpODsbK4JOQ@mail.gmail.com>
+ <CAMFSARfeNR=CeAzVNELQg06Nuui5Hx0c2kTSedF+SzpN3eNmLw@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,17 +61,15 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Envelope-From: hi@tychen.cc
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <CAMFSARfeNR=CeAzVNELQg06Nuui5Hx0c2kTSedF+SzpN3eNmLw@mail.gmail.com>
 
-> I don't think that's on purpose.  With wbps we extend the slice for as long
-> as it takes to pay off what we let through, but with wiops
-> tg_within_iops_limit() only adds 100ms or so.
+On Mon, Dec 14, 2026 at 01:29:53PM -0800, Jameson Thies wrote:
+> Hi Andrei,
+> My concern is that the store to ucsi->connector comes after the
+> unlock, so the unlock doesn't order it. That said, [1] puts
+> ucsi->connector under a spinlock. If that lands first I'll rebase on
+> it and drop the barriers, which resolves this.
 
-Tried wbps too. Turns out a 500 ms nap buys me about 500 ms
-with wbps, but nearly two seconds with wiops. :)
-
-Worth extending the wiops slice to cover the excess too?
-Happy to take a stab at it.
-
-Thanks,
-Tianyi
+There is no context here at all :(
