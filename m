@@ -1,89 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797313776;
-	b=0VFXtt79NPPibo5D0lPLxxp24M4Q5qKzymrFsgZHs8UbAfl1a5vhpj1Qs/dHSnw7S1aj
-	 RD/s+8R+JFEwz+wjxpr7fyxngYmX0XUv+WylFKhdw13JDQjPjs2TlUgymqA86TdiW3vmn
-	 flotWf1pdMtNaj++EJVDoP8IUQhQ7XNlSIWePXSPzSCDvS4a7VDb/lvPLk/rAWbdmfeNL
-	 CXrRwo8R4EP8Ot/wVYV9K6WcEKKl91iIAtBXznIjyXn5C/52mGLXOUDsaDVoTlSyCYeoR
-	 +1KiJn+jSwBGjRRMompILGaAa43iSitykNfhFDFLTRRcQvkXvQfbEkGjBoUA26LgQ0A==
+	t=1797313779;
+	b=cz6VCHCCtd1kKQ2LzGYMciemVBigGgiFiNz1hj8yX4s2bGyCoUW1hLu1d0971i6mojB/
+	 yscMm6tByWlxL23H1wZ602/yZpaOggpKepDVMFA8ynYLUSRuMAzi5giuHPm3ip3UTJH0L
+	 ZjRV4s14C+96tpAq7pqWJ1++KtLu1bXhEt8uz+7LVvUBL68CiMkF8zOtjjrLsum8DkzME
+	 eQj5qf8tCkCQ1qUry/JTWXOjimnvfYYRMjcGVP8N+RsDvpd/dg/iGZE3p/woAksDt0fEf
+	 pQ5IseorHT00e0Y2zHh4pAHHYZhn7nN7g6z/BAYLGCa/RDZUPWJmTILbcELmeHq0MRg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313776;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=I5ACt+TxEHC4LANHWilpk74RVJaQXsgOYrYaO/85z5E=;
-	b=soWvhAzJLTxnK81SMnBOicXKDY57OBrhvvjIrmD9Q/hEqq4lKTX+Z4awBs8L4TAadj3/
-	 tGJCh3PUsSr6Apiky96k53c1ovF73ctNLaOmGSJO4KkvHVVDo8VRmiM3hX9dcaYCbAX10
-	 noPzqmWT8yoajZNN8u/joPe4gLmpAE710cfZaktI745Sih01BqC97UmDnKLBswE/bfPk9
-	 5cf4C49ltyoSTGJaM0nat9N7aM4gYaf84HjIhyrhkaUdR8gkK2hdDY8vbopxeLIxcfggj
-	 7uGVQ0ohmxbiJaO2DawWSu3sVQIIOIPd2mRacjmrj7ibr8HkKKGVe+8IPUFglLeW+rw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797313779;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=DizuDRffC0nLVylGSHyU+1DZ7D6X0wn/78kMBLbVZMI=;
+	b=UPE6ZzsA2lkr7DJNjFpdyMToIBf5EsIGFGRqCqxtN8KcPNX9JE55Y8ZDpgjsRCQ9STra
+	 8AKmf7MXHmbHpu/iM1BFAHVInIGKmMiqB82n5rjcOdMZRcXACAdxh/pzf+IUKzHlexNM6
+	 WFFLRbJ3v2DEzoiT9Srr8QtaHq73+TUh2Upt8UY6i5eRqVmACkjBOuCzgCWwkbEA8pGyc
+	 UpR5RohWVjIIEXZg/7EsmDnhtxOFTcMaxxGZne5bgOcDR46wUtgez084VomjhIaSW0ryI
+	 evLQoghZ8CGC6obY1AXpAZIB9AOYP1gnME4BNMSq1nwMp5UMpezGfp/fAPy+Qf7zUAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xeTjHvBW;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="SI4EGm/h";
+	arc=none smtp.remote-ip=198.175.65.17
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A421D606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:49:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A421D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 623A7606A32C;
+	Tue, 15 Dec 2026 05:49:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 623A7606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xeTjHvBW
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f4b1592265so2386055ad.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:49:35 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SI4EGm/h
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797313775; x=1797918575; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=I5ACt+TxEHC4LANHWilpk74RVJaQXsgOYrYaO/85z5E=;
-        b=xeTjHvBWA8Rpra7ZYTCvzHSHaqaT3Mx40PEjfLdZHKcMoHzdlEGYdoRE0TuPohJpc5
-         6UEaxwS0Buu3gzuJO5aBR6YxFFLTqoKskof6sJFs5uqIZhU3XTvobHKdmmox93uWxkZc
-         dPqd2LUTV9iaYYIECnf1JI4eFVPfuZI1JviCY0CxDhEYpZ4Tsx4unSmPzUDgZnLM0UQn
-         XAPeELf3wZIYFhY8RuB6rzkbELcU1DMD0y3iFKmxL8LM46BFBfDnE3kRXA+2O/nxeNwx
-         VQM6JB8Lo1ZZhHuspuYVsPbz1WumH2xjZIwvBsrBGpou3RDdpwMrTmbBXGYccP7t5e1X
-         9zTg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797313775; x=1797918575;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=I5ACt+TxEHC4LANHWilpk74RVJaQXsgOYrYaO/85z5E=;
-        b=z70zuYFEwl6h/wd+OkH4jTUbjRtQ33vj13Um5VvQJ1mb3jLuSGkrStJClV6ljrZ/P+
-         JwREnemZ/jC8Lt9LbW9MSx1s11+bdRxmnJmnlwJ1ky4v49vSEaUeJGRPCJ4w4yKZW05H
-         5czANGKBc1Jy1jhJrsCWXkkF0y9qO+WK+1KDr8hfNKb9K4moobrAhP4ZsASIyKZqFPAe
-         FkCKdu6xZgnfUN1d/HL9OPoIrjCipL5V976NlENwXhCPx4ivubyCsY5/V1UeCqPe7nym
-         nCqNHVCdUMhu7TB/Lhpg3RPOqbaVVqSuU+Gjy4EBeuMpeswQQCYF/C1bjorM+zyXEMpm
-         0/Tg==
-X-Forwarded-Encrypted: i=1; AL+hErGRtynRVqgVQiLnmHc+ZQdayW0suMT5vpIzBj97m4W0x/7perN2mXznu7+oFKTpoHHPShUJRvwkIicbJ4E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH/fVTgpygEhVob3k99fw0nzlYCSawGtYwahXu+2nLFHWFXW0wd
-	yW/3G2A9DLOkK2vbE465UxUYBh2zL5va2kIJfey2TLzdc79XSiZx/cTK
-X-Gm-Gg: AZFdTZd296HdGhpJlFQZEq6AZyZPOZydjzHvmd5VnD5lrT2BD+zpMMCk6ptqv/kTn0L
-	Qky6/miXTHA4ErpEgnWjtdhntN/rrhsa6SuHCwdvaDEj2Dv0KWd8cdgysS4TbLV+6DOe1Au0d5+
-	ELSGLPEqLonolsjKhlYT4oEjKxRuduLcSZkAofplYYYwTYafwFnKUi7PHYV67eRzdRkBmEWcb2t
-	cmrqzn/XyendURSE/dqK1GUg/UtCYmbB7QnzfY2aGpxi4t8XsrzGvvFA2M3c2/bBvc2+ZZe6JFc
-	Jl3jqgt6a6EGDC04bAECwz/z7KyRDEL0aw9fkH0+rI4+ik/jd6X/52D/yugwbLxEPBHHJwbztfp
-	bAdLriLlll2VxuBB6ZOIqpMVwFqnM47txMJYZ9nlorXMqpHfMJAiXvVoQztnGTSnLfqKtCwY+aa
-	vYUSH5UdWN1Pt2B5GQtWg2VinvH4UWG23lbOxW7jG0Ep2fN0/IWtIyft0UjrPe4UX9zdAS+PU3g
-	syN27k294QJ85d6QWRBo3H4oSO5ann6mybemiDSGSn8VrBcOUlIpXClul7WthG/DlAjc/SjrXhV
-	xsDqMytJUqpQsOYADFXQwVyC+8i8gShdMB9RZbKdn95TR3v2BrWdj10Yx/E22NvU8ISrT6AVuVE
-	e2hz4b1GVnv2CWyYuus7/ad3W2rmvdMQ=
-X-Received: by 2002:a17:903:2b04:b0:2f0:6055:33e8 with SMTP id d9443c01a7336-2f5047b977dmr7823435ad.64.1797313774836;
-        Mon, 14 Dec 2026 21:49:34 -0800 (PST)
-Received: from [172.19.1.47] (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509ce8f6esm6623755ad.68.2026.12.14.21.49.30
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 21:49:34 -0800 (PST)
-Message-ID: <3b4d3edb-c57f-4ac0-a4ca-76e163b05fbe@gmail.com>
-Date: Tue, 15 Dec 2026 13:49:29 +0800
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797313778; x=1828849778;
+  h=from:to:cc:subject:date:message-id:mime-version:
+   content-transfer-encoding;
+  bh=DizuDRffC0nLVylGSHyU+1DZ7D6X0wn/78kMBLbVZMI=;
+  b=SI4EGm/hluNQYe36AuoAga1znHR27wHEn/F/oXT0iBB3hrEO3m7FSyiI
+   nONpYjJTVzMvUipcktjU7MiD6LWiB8x0AP5MttZ96iSONQgHtiDwyN+Oj
+   1Ysu7HFsLiXbLSZRzX1Lst5ZGgAGS56pIMLwQW0ng0tUqaz4nDP11kEQT
+   7S33nXYo6WCjERJIHaSHPsO9woqqTVoDbP4T5NQbGZ/0TEWjhid5IlHsB
+   n2IYdlRYz1Arpr2oUiQKKho2pJY0JFo53pkdDDBWVzXSfvSh5naHiQkCI
+   5FX3dphwA5Cm0Jj6m/t3OqfQCz3lQaKTYlPtkR0k+wpST2HISldJYww2Z
+   g==;
+X-CSE-ConnectionGUID: 7xD5mi09TwuwZyFVmpus+A==
+X-CSE-MsgGUID: ++LJSkcYTmumOSCRRJks0Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6353739"
+X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
+   d="scan'208";a="6353739"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 21:49:37 -0800
+X-CSE-ConnectionGUID: 5muH8MLzQjGUGTSw6lQ/Gw==
+X-CSE-MsgGUID: uHchPUUxQiSUp1ZaO5qMLA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
+   d="scan'208";a="16966068"
+Received: from allen-box.sh.intel.com ([10.239.48.101])
+  by fmviesa005.fm.intel.com with ESMTP; 14 Dec 2026 21:49:36 -0800
+From: Lu Baolu <baolu.lu@linux.intel.com>
+To: iommu@lists.linux.dev
+Cc: Kevin Tian <kevin.tian@intel.com>,
+	Peter Nouza <pe3cek@gmail.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-kernel@vger.kernel.org,
+	Lu Baolu <baolu.lu@linux.intel.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/1] iommu/vt-d: Share RMRRs among functions of a root-bus PCI device
+Date: Tue, 15 Dec 2026 13:36:23 +0800
+Message-ID: <20261215053623.1221286-1-baolu.lu@linux.intel.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,51 +81,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 2/2] arm64: dts: nuvoton: ma35d1: Drop HXT clock output
- name
-To: Miquel Raynal <miquel.raynal@bootlin.com>,
- Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
- Andrew Jeffery <andrew@codeconstruct.com.au>,
- Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>,
- Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>,
- Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
- Steam Lin <STLin2@winbond.com>, linux-arm-kernel@lists.infradead.org,
- openbmc@lists.ozlabs.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-References: <20261210-perso-ma35d1-upstream-dts-v4-0-67e778368c77@bootlin.com>
- <20261210-perso-ma35d1-upstream-dts-v4-2-67e778368c77@bootlin.com>
-Content-Language: en-US
-From: Jacky Huang <ychuang570808@gmail.com>
-In-Reply-To: <20261210-perso-ma35d1-upstream-dts-v4-2-67e778368c77@bootlin.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+On an HP ProLiant MicroServer Gen8, slot 00:1f is a multi-function
+device on the root bus with only two functions, both conventional PCI
+functions without a PCIe or ACS capability:
 
-> The clock-output-names property is not useful since there is only one
-> output clock, and the naming of that clock would already be clock-hxt
-> after the node name if we were not providing that property (so very
-> similar). Just drop it.
->
-> Clean this name so that both HXT and LXT are defined in a similar
-> fashion (since from a description point of view they are identical).
->
-> Another solution could have been to rename it "hxt", which would have
-> been more aligned with the other clock names. Sashiko complained that
-> this could break DT compatibility with an -EEXIST error because of
-> the colliding names.
->
-> Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
-> ---
->   arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts | 1 -
->   arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts | 1 -
->   2 files changed, 2 deletions(-)
+  pci 0000:00:1f.0: [8086:1c54] type 00 class 0x060100 conventional PCI endpoint
+  pci 0000:00:1f.2: [8086:1c02] type 00 class 0x010601 conventional PCI endpoint
+  pci 0000:00:1f.0: Adding to iommu group 10
+  pci 0000:00:1f.2: Adding to iommu group 10
 
-Reviewed-by: Jacky Huang <ychuang3@nuvoton.com>
+The ISA bridge (00:1f.0) and the AHCI controller (00:1f.2) are therefore
+not isolated from each other and share IOMMU group 10 and its default
+DMA domain. The firmware declares an RMRR (0xf1f7e000-0xf1f94fff) whose
+device scope lists only 00:1f.2.
 
-Best regard,
-Jacky Huang
+The default DMA domain is initialized by iommu_dma_init_domain() for
+the first device of the group, 00:1f.0, and only that device's reserved
+regions are carved out of the IOVA space. As a result, the RMRR range
+stays allocatable although it is identity mapped in the domain. AHCI
+then gets IOVAs inside the RMRR, which shows up as
+
+  DMAR: ERROR: DMA PTE for vPFN 0xf1f80 already set (to f1f80003 not 167119001)
+
+on older kernels, and as failed FPDMA commands with "Emask 0x40
+(internal error)" on newer ones, with silent data corruption under
+write load in both cases.
+
+intel_iommu_get_resv_regions() already reports RMRRs for every device
+downstream of a PCI bridge. Do the same for the functions of a
+multi-function device on the root bus that share an IOMMU group, and
+hence the default domain, so that whichever function initializes the
+domain reserves the RMRR. Compare the IOMMU groups rather than test
+ACS as pci_device_group() does, since ACS quirks may sleep and the RMRR
+scopes are walked under rcu_read_lock().
+
+This covers devices present at boot, where bus_iommu_probe() adds all
+group members before setting up the default domain. Handling
+late-joining devices dynamically attaching to an already initialized
+domain will be addressed separately in the core.
+
+Fixes: c588072bba6b ("iommu/vt-d: Convert intel iommu driver to the iommu ops")
+Cc: stable@vger.kernel.org
+Reported-by: Peter Nouza <pe3cek@gmail.com>
+Closes: https://lore.kernel.org/r/CAGvcwsDdKSZe0reeuT0eQabaSbM6+KAfwFimxiqhvKrjD2nQeg@mail.gmail.com
+Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221713
+Suggested-by: Robin Murphy <robin.murphy@arm.com>
+Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
+---
+ drivers/iommu/intel/iommu.c | 33 ++++++++++++++++++++++++++++++---
+ 1 file changed, 30 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
+index 5a2e705a2f2e..058f2108688d 100644
+--- a/drivers/iommu/intel/iommu.c
++++ b/drivers/iommu/intel/iommu.c
+@@ -409,6 +409,29 @@ is_downstream_to_pci_bridge(struct device *dev, struct device *bridge)
+ 	return false;
+ }
+ 
++static bool is_root_bus_func_sibling(struct device *dev, struct device *rmrr_dev)
++{
++	struct pci_dev *pdev, *rmrr_pdev;
++
++	if (!dev_is_pci(dev) || !dev_is_pci(rmrr_dev))
++		return false;
++
++	pdev = to_pci_dev(dev);
++	rmrr_pdev = to_pci_dev(rmrr_dev);
++
++	if (!pci_is_root_bus(pdev->bus) || pdev->bus != rmrr_pdev->bus ||
++	    PCI_SLOT(pdev->devfn) != PCI_SLOT(rmrr_pdev->devfn))
++		return false;
++
++	/*
++	 * Compare groups rather than test ACS, as ACS quirks may sleep under
++	 * rcu_read_lock(). At boot, all group members are probed before the
++	 * default domain is set up.
++	 */
++	return dev->iommu_group &&
++	       dev->iommu_group == READ_ONCE(rmrr_dev->iommu_group);
++}
++
+ static bool quirk_ioat_snb_local_iommu(struct pci_dev *pdev)
+ {
+ 	struct dmar_drhd_unit *drhd;
+@@ -3533,17 +3556,21 @@ static void intel_iommu_get_resv_regions(struct device *device,
+ 	for_each_rmrr_units(rmrr) {
+ 		for_each_active_dev_scope(rmrr->devices, rmrr->devices_cnt,
+ 					  i, i_dev) {
++			struct device *type_dev = device;
+ 			struct iommu_resv_region *resv;
+ 			enum iommu_resv_type type;
+ 			size_t length;
+ 
+ 			if (i_dev != device &&
+-			    !is_downstream_to_pci_bridge(device, i_dev))
+-				continue;
++			    !is_downstream_to_pci_bridge(device, i_dev)) {
++				if (!is_root_bus_func_sibling(device, i_dev))
++					continue;
++				type_dev = i_dev;
++			}
+ 
+ 			length = rmrr->end_address - rmrr->base_address + 1;
+ 
+-			type = device_rmrr_is_relaxable(device) ?
++			type = device_rmrr_is_relaxable(type_dev) ?
+ 				IOMMU_RESV_DIRECT_RELAXABLE : IOMMU_RESV_DIRECT;
+ 
+ 			resv = iommu_alloc_resv_region(rmrr->base_address,
+-- 
+2.53.0
 
