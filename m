@@ -1,94 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343492;
-	b=O9/x0jPfanfS6i+p7K8CczLQLFgKkZtm5f4Jz6csWHDHxPkus/y4n8oyn1a3LXn2aukP
-	 hNq6GkmbHB86l8T0MnLCN7hi5/EfiMxn0hRljYhTimJDS/zdK5rE/xo6I15fBpwQS3HIN
-	 6mOvOyKOJBzUae6+C5HM8CjiTDVMRgsTbJt6Gx354ms1E/z3OnFIlFr/LAlo3SSoPz2Lr
-	 /U002G7vPqvA6YQXarm5k06AbPTY20OGdbq/FiwihWbeoMSkidUXsyCllgjtIBoeaiok9
-	 bIVE+XJBsSDqllpcgG4EJZoEnGWm0LJ2rjJvDrAwSjTZs2QCqUGFjvm97xQrLYh//5Q==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343492;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=zaIbue4eyN6Rlozkg8pCF8E8Ej3wyB9ECq+E3Ryg3Eo=;
-	b=Q10D/+TsyL4SDHzCGQaN9/ojpmiCfd/ynz6KjtkLfn+/f25LsG7xzKsZTkGcSg3dg797
-	 s7624bRD9UuqBVBLSSKy77AZcIHwV03B7N9aHjU2llFX8yhxX6U2xRVfdtVOUWCyKwOIL
-	 TPQO3KKgbh7OIG0UMaxcq77XBAhT6aFfpodTYqoNo0Nm7q7dJnRoiA5MxIqgksW8QQuw6
-	 ItGzZY/Lb/v3TPaqbcjbuUBhGeUu6TvKIWC8EX2kyRSBgxQjwGA7clFF0xzz9zdq2Owrk
-	 ud4sA0wKXGr9SlIKY89UPyL4rELFlDj+fVTyGXkhacfYv/0NFvFs9mYoJTEm7d1fk6w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=bzb0lc1e;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797343511;
+	b=4Wtm9TYwHMTXKimQY5XNXZXEMa8NDQlywcBHmEJ1PetsjObM/eNJ3DeBeRjrc4VAYJbp
+	 WLkRncvFLCW38J89bcp5ZCNs6uX1Asovg9QEEeIPxxhKSuoyK9/W1OJ/MLCk9PbLGrK2h
+	 fs1yWMqNig5t2yenvdEHwCbe6SRQk10VbmsQvEl8jt7Fv/m4sO9+oE9tdFATWqSbzMAt9
+	 CI6WU9o2nBEZsPuYa6SiHvVHr0L9FxAju6iAPPBjLw4BVBy6GUfoYeCEqggJ3Ul8dstwS
+	 Db7CMwR4LSjsF/wpe4FQQ3y5mOwRyyiSNE8YyhjmRf9u5oTWeWeEYvtPjUDXPQDJ3ew==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343511;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
+	bh=Pgu90TejOfRIEyS+bGcECkW38y0aYmyRaE2lpLixy2w=;
+	b=1pbIAuM+TUhythcaXBZrAP4GiQMYVOk4T9numFtZgnanWAbbHBwmLmBYWLpPuAJXhn3S
+	 7guw/LnvKSuvt9JkIFZo97YF06BkMnmfsM2eGdrXCedfIwmigzxCldJj6i6UpZy24kdhB
+	 eh2bUIv7QU1xuFFZaREEiv/4PPY3aUrselui20kc3pBz4nDqaF0pQfNY3D203XwFRSjsQ
+	 jWaEOyyXk0XdMPbOCGZZerrItjwURXSPXXDn6EEG9sQYhsJB4/ZcRMt0i2Djp6y2muy3w
+	 hBTE0pLi0OK/2W/ZYnbnrCxYVBZJjQsBmxKnv+ncfy61VMEudsrK+X7cPNYX4x1Ur1Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=AXYACpzI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A29FE606A31D;
-	Tue, 15 Dec 2026 14:04:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A29FE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1C69606A31F;
+	Tue, 15 Dec 2026 14:05:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1C69606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=bzb0lc1e
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=zaIbue4eyN6Rlozkg8pCF8E8Ej3wyB9ECq+E3Ryg3Eo=; b=bzb0lc1eVS2KMZwJEKyrm/mQD5
-	XpHmQq0tPWJ+J10fnGZzgKzu8lDUd9IrQOIzQuJl6D5xzWYuIQ5S/gYV8dbe7oWtn84UIXhc6L0ev
-	3wyFpIxCFHvHI87pPyukNM8WEVRs6klUD4fQQY/7sqCvW78dat91lzXJxnrb8j6R5FYEJ9yo5V0Dl
-	HMM2bLNUYiJGXwI0gr5dAhdWtXsY8LCEsjudUODRuwX6uexp3zGzbbCd8OD7RkycqCgruwK11ZIRr
-	ItDHRWwWZXSa8yPMPYoig6jicCd/VYIsrNoXfBYyDRa+UIYYOc9hixs4DAEg7z5Ppj7Dmop1M/vRk
-	7+iFZRjA==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdT8h-00000003CaC-0UM0;
-	Tue, 15 Dec 2026 14:04:23 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id F0812300324; Tue, 15 Dec 2026 15:04:21 +0100 (CET)
-Date: Tue, 15 Dec 2026 15:04:21 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Juri Lelli <juri.lelli@redhat.com>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	John Ogness <john.ogness@linutronix.de>,
-	Andrea Righi <arighi@nvidia.com>
-Subject: Re: [PATCH v6 0/7] sched: RT throttling cleanup and a bit of
- documentation
-Message-ID: <20261215140421.GD2160990@noisy.programming.kicks-ass.net>
-References: <20261211-sched_dl-v6-0-0ccc98cd8c98@linutronix.de>
- <ayAi8h2b7k2cZ1m_@jlelli-thinkpadt14gen4.remote.csb>
- <20261215135710.no0iC4m5@linutronix.de>
- <ayFIGU9coY0p4EoV@jlelli-thinkpadt14gen4.remote.csb>
+	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=AXYACpzI
+ARC-Seal: i=1; a=rsa-sha256; t=1797343444; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=NxzAmvw7NOis1AIGQGuR+QpRw+nzjrajeUD7u4to8ISZl9lQ5ErG7uHcVq1DVY3vWJNPZQXLU5vbsyaUFcmP2OMXQfptxctZUvxVNzsjwZ3S+wal/vY6vIrB1wP+lT3BJpGWQseG15OiH4myc/ZikLB7GR338hF9hZ2V7F4cstk=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797343444; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Pgu90TejOfRIEyS+bGcECkW38y0aYmyRaE2lpLixy2w=; 
+	b=Mh/yqMJ14jjMT2IOxFiG+OHfnpc90XZF5NfoxFGQRBw/fMSbUubhdMWXCVWUOfV2i4dYX5r3ed7VdGTEzvV08RTrjfqeHEu73kHEbA+HXLGGOpgZVEN2l/KcPcH8yafEIxnorgAxuNBUWF55kRiyEWup+C0aKYP+wyX09tyuKWY=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=collabora.com;
+	spf=pass  smtp.mailfrom=dmitry.osipenko@collabora.com;
+	dmarc=pass header.from=<dmitry.osipenko@collabora.com>
+DKIM-Signature: a=rsa-sha256; b=AXYACpzIF+j06xPvGWtO81tZ90tSYlydEeU6CYKoi0p/tiTw4T0W8Y/rovCU8hoULcU9bmiUL16O16+sVNUP3Hlma+FkNRDdyEp+oJUllBVfnEzJYwNrt1j5J5xb6oRN+cJkDC5s+yJa5oa/vnLArkLDW9HpPP8K43dfPcmqe6k=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=Pgu90TejOfRIEyS+bGcECkW38y0aYmyRaE2lpLixy2w=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797343437238210.03193804655336;
+	Tue, 15 Dec 2026 06:03:57 -0800 (PST)
+Message-ID: <798cef54-e6c0-4e79-bfb4-9101fde716af@collabora.com>
+Date: Tue, 15 Dec 2026 17:03:50 +0300
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,23 +58,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayFIGU9coY0p4EoV@jlelli-thinkpadt14gen4.remote.csb>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/4] arm64: dts: rockchip: add HDMI RX audio on RK3588
+To: Ricardo Pardini <ricardo@pardini.net>,
+ Igor Paunovic <royalnet026@gmail.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, linux-media@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ kernel@collabora.com, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20260721064115.64809-1-royalnet026@gmail.com>
+ <20260721064115.64809-4-royalnet026@gmail.com>
+ <2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net>
+Content-Language: en-US
+From: Dmitry Osipenko <dmitry.osipenko@collabora.com>
+In-Reply-To: <2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-ZohoMailClient: External
 
-On Tue, Dec 15, 2026 at 03:00:57PM +0100, Juri Lelli wrote:
-
-> > 
-> > I am all for it if the interface suits everyone. Not sure if we want to
-> > move both interfaces at once or one after the other. But they look
-> > reasonable enough to pick them for the v8.
+On 12/15/26 15:36, Ricardo Pardini wrote:
+> On 21/07/2026 08:41, Igor Paunovic wrote:
+>> Add a shared simple-audio-card routing the receiver I2S DAI to
+>> i2s7_8ch, the receive-only I2S interface dedicated to HDMI RX, with
+>> the receiver as bitclock and frame master.
 > 
-> Not sure either. Would be nice to hear what Peter and others think about
-> it.
+> Tested on a Mekotronics R58X-Pro (RK3588), on 7.4-rc6 with this patch
+> and a board DT that enables &hdmi_receiver_sound and &i2s7_8ch. The
+> board's HDMI0 output is looped back into its HDMI input (3840x2160@30,
+> default EDID). A 440 Hz / 1 kHz L/R tone played on HDMI0 comes back
+> on the "RK3588 HDMI-IN" card with the right frequencies and level, at
+> 48 kHz and 44.1 kHz; 60s at 48 kHz without xruns or dropouts.
+> 
+> Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
+> 
+> About the cold-start issue from your v3 testing note (EIO until a
+> video stream has been started once): the driver sets AUDIO_ENABLE but
+> never resets the audio domain, while the vendor driver writes
+> AUDIO_SWRESETREQ right after it. Doing the same in
+> hdmirx_audio_setup() fixes it here: capture works right after boot
+> and after each replug, without any video stream. I'm sending that as
+> a separate fix to linux-media eventually.
+> 
+> Heiko: the binding (ee6a964dca65) and the driver (d667a3c4d003) are
+> in mainline since v7.4-rc1, so 3/4 and 4/4 left behind, do you need
+> anything else for those? Sorry for pestering, let me know.
 
-I wanted to sit on the debugfs interface until we get that whole
-rt-on-deadline-server thing sorted. By then we'll hopefully have a
-better idea of what our interface requirements actually are.
+Thanks for the testing. Feel free to send fixes.
 
-Moving the existing things into sysfs now, makes it impossible to change
-this.
+Heiko, could you please apply the device-tree patches?
+
+-- 
+Best regards,
+Dmitry
