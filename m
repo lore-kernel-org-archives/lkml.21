@@ -1,69 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797294425;
-	b=qD2ODKHnashq8cosH2dHFOL84K0FDi1B8G/RJFCzMw6XTV9wIqegk2Ko5mxY0WgfzBK6
-	 9ZC6iLWc2XE6a8eBYi1JG1HLqF0Qtj4X1veN9wnmAhaOxLfYhNRL5mCN3BxzoyBzB8QVY
-	 JCmY5jN+1K7ReqMqufP7H+WhKEDRbkampbmveDaz95ojsqLSVfBiAA+hoDF/Lh7CB2uTC
-	 /lH/mkrASQGWdWS+kXChSqlpZaOq7ikX68yffDFpM8UAJ3frl2GU3C2hddJMX2VPo0Fl4
-	 74LGaf+ekxa5NhB3kIc2ZdhqvpAy5owAAX1WcRIo6Yini4Ch2VROIyHs1hF4wA9dR+g==
+	t=1797294446;
+	b=Xi6lNOPp/z0gXNLt8mEKd9y2cafU7RzZsp/NsEDiWbP1QFcr0+pGYMyk7KkrB3mYlW24
+	 6g0R84br5aGRkcigIQuMCciOQKAIugcR8cTBDLqQkF6879HkFqiJBfVYPLrV1sfGZSIPO
+	 uRjF0Q3FFsrqfYpTJByZQTh1TyzW41LON1KNzydNZIUvHFOQYaGDA/x0JhAE9SKrVvHjf
+	 2HVtUYGLhAuFXv0OJs8Hzx4xkPv+wNWfU7yoihvICT2HbPjoZ5EYIpYCS6p0JoglwKsyj
+	 1VJ06SeI5nLRN7EYjLaRWmoYAzPaTkG2ZaFohFDTiCkI6TEAzSUtlFmA3eEuj0qkVKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797294425;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=PZy3AP1ToDB5YVHJ72fAMocBe6oX8cBX7FQ7RIQZePg=;
-	b=GUhBMRbkt4qS8+mXPWltPDpHzLUYT0JSbLXbTkPGUpH9s5htdI27YaXC3nf91zMpJ/2p
-	 H8EzB7bF5b8jHpbasW07DGVROhtH9AyxwLJW/BAOMwk0A5/+5tMjI3kuE+uIMIeZRn+oQ
-	 S234a2PpMpPmsaq9np+W0XEqjL5Us4cj19QD/j2uHXzW5i6Zclh3xQEe/Nl48VhBjlqI4
-	 Mn+UbT3dtCyiu+J6V9vGVD49QUlB+F0nr/njxEsepd12x2dcxbnkU50z896NCZyxjysVP
-	 GSWCFEIDNWTzN0G9bXuiEy7zUl/YiOrJrhCatk7k8aYBzqC//yLl+EYjBQh6YDuTmCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797294446;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=JGeebf4fWqPlTvhOGMuhRbjNqxNoOUqxTnxVO0puwrY=;
+	b=DDfZUzAgnHA22+7feOsYJqdM/3OsrrElgQP0POlP9T88SNCUBQcYSmf3OjrJAw3wYyXZ
+	 9H8V6zaLIqn68Jg/N0zIdbyEPOlODUM8qw9uiE7wfuAG9HCVEMksoTJOC0ygJy2QnqK33
+	 pwkr/7ThAwDtsubcGwTV8FArkTQFBazSLcbUOKtPbFFcRlKnrexFp/Cg0cZN7Gl0cVc2h
+	 Ra9HKK9J70C9mNy/g9mI6/zEFREpIyXd0hzryxKFKT/uNOzJvQqXFlbVwF7LLUiiHK0Qf
+	 NI5J5U4kLxLP5Asmd5jTWUz0WHou752b7k8Z9qKc/YOYjacI4SR47F19dG3p0w06THg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDkVJ0gn;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=grjU13wQ;
+	arc=none smtp.remote-ip=192.198.163.16
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A010606A31F;
-	Tue, 15 Dec 2026 00:27:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 455C5606A31D;
+	Tue, 15 Dec 2026 00:27:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 455C5606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TDkVJ0gn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5ACC1F00936;
-	Tue, 15 Dec 2026 00:27:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797294425;
-	bh=PZy3AP1ToDB5YVHJ72fAMocBe6oX8cBX7FQ7RIQZePg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TDkVJ0gnYUUBvhqwD2oV8uWxWq1Otnky2HG2iiLp3E5CDHrFsbAQ8IlhFO3xu6Keu
-	 yWvbHdJMRInoOeBYQ1zQYhCZNclHEJCY6UE22sWIK2gYI7Hbkz202Da7ryjqx8veHl
-	 o8gfTG5M7BzZBe9LsNunbXRTsCn7rPp8lO6XgUUS5lF9mHZ6ivXuqefppFwUTvoSUz
-	 EdCsb5q6/JZ2ovYgZNjhOYhTW3j6tM0cNS4XbQ7Xntmux2XKlFqtKyehIPY/6LSTJQ
-	 4DrqQxwRwVcAIW3CHkm0wX608gr3pTxpilbOSOwjElOazV9dANyTlm1odIgOd4Obn1
-	 5zKoT0Ap/ZUxA==
-Date: Tue, 15 Dec 2026 00:26:59 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Xianwei Zhao <xianwei.zhao@amlogic.com>
-Cc: Guillaume La Roque <glaroque@baylibre.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Neil Armstrong <neil.armstrong@linaro.org>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Jerome Brunet <jbrunet@baylibre.com>,
-	Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	linux-pm@vger.kernel.org, linux-amlogic@lists.infradead.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Liming Xue <liming.xue@amlogic.com>
-Subject: Re: [PATCH v4 1/2] dt-bindings: thermal: amlogic: Add C3 CPU thermal
- compatible
-Message-ID: <20261215-spousal-shucking-a631a800c8d3@spud>
-References: <20261210-c3-thermal-v4-0-ed58dd074bd0@amlogic.com>
- <20261210-c3-thermal-v4-1-ed58dd074bd0@amlogic.com>
- <20261210-transpose-preachy-279a708743c6@spud>
- <2dae9610-0b8b-402d-b7d5-bba9598ed906@amlogic.com>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=grjU13wQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797294445; x=1828830445;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=JGeebf4fWqPlTvhOGMuhRbjNqxNoOUqxTnxVO0puwrY=;
+  b=grjU13wQIeYKI/j5TGhDm2X0aMGmsG8xrh1fOfEqFfiaHom00mHqkbhd
+   gjWhla6c13TJ01+gt2UZtHLNa6bFt3D9QetqGhf/foGur+5PaZ1BeVMtt
+   9gS9+gnEyz8yLIViYk6WM7sgunmS3g2AyIz0heMAxZhsaYp2svaOeVROZ
+   3dWebyaUZhASiygZxD6UDCe1F2nOzXrm/LwOIROCHsojcCbJ1km2891Gb
+   8e68xls4/keRBNKniY1WhTbvoksAt/Ul5sRbepuac1Dk8vpvKm6mkwRHq
+   14VnCVlBzn7mNbsWKYOECKxu3Ts2Oaho5GWOs78hUXqwojkcHDREhDfug
+   Q==;
+X-CSE-ConnectionGUID: 38a9eLJlS6euT/lILTTDyg==
+X-CSE-MsgGUID: DhlTJbTZRhuNiK5rY4TJqQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6350760"
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="6350760"
+Received: from fmviesa009.fm.intel.com ([10.60.135.149])
+  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 16:27:24 -0800
+X-CSE-ConnectionGUID: W1SL14nOQ9iNypNeNcCUcw==
+X-CSE-MsgGUID: 1XH8a2M/RYqeZAy6AOw9lA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,101,1794902400"; 
+   d="scan'208";a="17008119"
+Received: from sghuge-mobl2.amr.corp.intel.com (HELO [10.125.109.235]) ([10.125.109.235])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 16:27:22 -0800
+Message-ID: <056be5fc-30de-485f-8393-7d6ac08afba8@intel.com>
+Date: Mon, 14 Dec 2026 16:27:21 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,108 +73,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="V3WJndeXco59GnAt"
-Content-Disposition: inline
-In-Reply-To: <2dae9610-0b8b-402d-b7d5-bba9598ed906@amlogic.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] x86/tracing: Flush persistent ring buffer cache on
+ panic
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: Steven Rostedt <rostedt@goodmis.org>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+ "H. Peter Anvin" <hpa@zytor.com>, Vincent Donnefort <vdonnefort@google.com>,
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Catalin Marinas <catalin.marinas@arm.com>,
+ Geert Uytterhoeven <geert@linux-m68k.org>,
+ David Laight <david.laight.linux@gmail.com>,
+ linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261211085052.19721-1-mhiramat@kernel.org>
+ <c9a49398-d00e-4dd9-8b55-03eb6610d65b@intel.com>
+ <undine-1797289769047759810-fbb99a4910802191@undined.local>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <undine-1797289769047759810-fbb99a4910802191@undined.local>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
---V3WJndeXco59GnAt
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+On 12/14/26 15:09, Masami Hiramatsu (Google) wrote:
+...
+>> This is missing something. Do you _need_ to flush all the CPUs caches,
+>> or just the one this handler runs on? Your LLM waxes on about how
+>> CLFLUSH broadcasts, but then you also do WBINVD which does not broadcast.
+> 
+> Yes, as Steve explained, the persistent ring buffer has per-CPU buffers
+> written by every CPU, so we need dirty lines from all CPUs written back
+> to DRAM before reboot.
+> If the wbinvd() is misleading, I can drop that because it is just a
+> best-effort fallback (and that is not recommend to use this.)
+Yeah, it's super misleading. It just plain doesn't accomplish your
+stated goal on an SMP system.
 
-On Fri, Dec 11, 2026 at 11:37:43AM +0800, Xianwei Zhao wrote:
-> Hi Conor,
->    Thanks for your review.
->=20
-> On 2026/12/11 02:57, Conor Dooley wrote:
-> > Subject:
-> > Re: [PATCH v4 1/2] dt-bindings: thermal: amlogic: Add C3 CPU thermal
-> > compatible
-> > From:
-> > Conor Dooley <conor@kernel.org>
-> > Date:
-> > 2026/12/11 02:57
-> >=20
-> > To:
-> > xianwei.zhao@amlogic.com
-> > CC:
-> > Guillaume La Roque <glaroque@baylibre.com>, "Rafael J. Wysocki"
-> > <rafael@kernel.org>, Zhang Rui <rui.zhang@intel.com>, Lukasz Luba
-> > <lukasz.luba@arm.com>, Rob Herring <robh@kernel.org>, Krzysztof
-> > Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Neil
-> > Armstrong <neil.armstrong@linaro.org>, Kevin Hilman
-> > <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, Martin
-> > Blumenstingl <martin.blumenstingl@googlemail.com>, Daniel Lezcano
-> > <daniel.lezcano@kernel.org>, linux-pm@vger.kernel.org,
-> > linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org,
-> > linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-> > Liming Xue <liming.xue@amlogic.com>
-> >=20
-> >=20
-> > On Thu, Dec 10, 2026 at 05:59:49AM +0000, Xianwei Zhao via B4 Relay wro=
-te:
-> > > From: Xianwei Zhao<xianwei.zhao@amlogic.com>
-> > >=20
-> > > Add amlogic,c3-cpu-thermal as a variant of amlogic,t7-thermal in the
-> > > thermal binding.
-> > >=20
-> > > C3 follows the same thermal data access method as T7, allowing it to =
-reuse
-> > > the existing driver implementation without additional driver changes.
-> > >=20
-> > > Signed-off-by: Liming Xue<liming.xue@amlogic.com>
-> > What did Liming Xue do? You're submitter and author, are you missing a
-> > co-developed-by?
-> >=20
->=20
-> Will add co-developed-by.
->=20
-> > > Signed-off-by: Xianwei Zhao<xianwei.zhao@amlogic.com>
-> > > ---
-> > >   Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml | 4 =
-++++
-> > >   1 file changed, 4 insertions(+)
-> > >=20
-> > > diff --git a/Documentation/devicetree/bindings/thermal/amlogic,therma=
-l.yaml b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
-> > > index e72cb39ac635..d125e92742a0 100644
-> > > --- a/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
-> > > +++ b/Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml
-> > > @@ -21,6 +21,10 @@ properties:
-> > >                 - amlogic,g12a-cpu-thermal
-> > >                 - amlogic,g12a-ddr-thermal
-> > >             - const: amlogic,g12a-thermal
-> > > +      - items:
-> > > +          - enum:
-> > > +              - amlogic,c3-cpu-thermal
-> > > +          - const: amlogic,t7-thermal
-> > >         - enum:
-> > >             - amlogic,a1-cpu-thermal
-> > >             - amlogic,t7-thermal
-> > The a1 falls back to t7 too, so please combine the entries.
-> >=20
->=20
-> A1 cannot obtain the temperature value via SMC. A1 is an earlier chip, and
-> BL31 does not implement this functionality, so the temperature value can
-> only be obtained via registers. Therefore, it cannot fall back to T7 here
-> and must remain as is.
+In other words, you _either_ need a WBINVD on ~every CPU or you can
+CLFLUSH the range. A single WBINVD on a single CPU doesn't make much sense.
 
-Oh I screwed up here sorry. Obviously the enum is not something this can
-be folded into, I am not sure why I thought it could.
+Please do fix the changelog to make it clear what the data structure
+being flushed is and what the goals of this patch are.
 
-Sorry,
-Conor.
+BTW, the other way to accomplish this would be to actually _do_ a WBINVD
+on every CPU while you're shutting it down and completely skip the CLFLUSH.
 
---V3WJndeXco59GnAt
-Content-Type: application/pgp-signature; name=signature.asc
+>> Also, if you *really* end up needing a >2GB clflush, fix the helper.
+>> Don't hack around its type.
+>>
+>> Convince me that a >2GB flush is sane and we'll consider change the helper.
+> 
+> Indeed, it depends on user's configuration. I personally don't think making
+> it bigger than 2GB, but 1) we don't have any limitation of the size, 2) If
+> a machine has 256GB of memory or more, 2GB amounts to less than 1%. In such
+> a case, it wouldn't be surprising for a user to want to create a ring
+> buffer larger than 2GB. Anyway, if we limit this clflush size, we should
+> limit the persistent ring buffer size <2GB to avoid this contradiction.
 
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayCJUwAKCRB4tDGHoIJi
-0iSYAP4iYkMKy2SF5TkB9sXNzHBDL8GuNdt8yo4VFN3mUfwE1QEAgIBMIsgqkThj
-TeMpMkdTrzrCUojWZfxhAX9VqdoQUAY=
-=eIAW
------END PGP SIGNATURE-----
-
---V3WJndeXco59GnAt--
+Well, I wasn't suggesting limiting the ring buffer size. I was thinking
+we'd change the types on clflush_cache_range(). What you have now is a hack.
