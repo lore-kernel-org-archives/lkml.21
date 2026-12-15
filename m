@@ -1,53 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350404;
-	b=tfs9c37CRIvbH2pxOCFhMIErOoXxKBIGiKOTxWvymQPi+3pD/hoUgRufbkqBU8MPUqXA
-	 o/75MYBS6s+mgljtPSG/98IS65g3i9L/hBRvtBpmi+7xI9mJdDMD5eRBuaETz9yLZP2XA
-	 CsSj0tLIh9FwPU+8cu2QNU43yx1ZgjAGyvwruqn/KubhsruT37ML/0rSXbgqUxKZpHMzo
-	 6M4SyI1k/mjmQoHfsyZgzGFvumKGYvW4F3e6KG8wbg9CvMtL5RNaIhQZxMR86pro10Y5G
-	 +1j6WuPTsw0zJprYg8t7uZMlRP6De4qRCkGpYQWRpoMOK8lc+mupP3jIO1ENOSmdUaw==
+	t=1797350400;
+	b=YK4fbkbMsBJOIRV1FcL/d/Kjj3Fwy5rUJBnV2wBPRbWRXkQWRmff+kDqa5xrX/NN4WHw
+	 9jVDHGy0FSROPlXcGrLDPV5npBzJlu8Cnu/KbmCTJd5RXN7nq+2x4KMRW3i1KLhKOxAAA
+	 EQTQwgci9bxp4zZNd+fmql+CuWgTkXiTiU/O3qivUpImFDUD3Q51jXLLFX6faOud3/VMJ
+	 0jBVVnSOVMkkJW+kVxLXMJrhywxW0P8f5TgoeUxg0Lc0bIXbaGxIqbJwnHDKKby57RafQ
+	 0v6+xoxPOmlkrOGFiz6Qv6XiwofmLX8taptP7bQU3otFe2pTXFRe70QmCt1lwrG9kHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350404;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
-	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
-	bh=RlW2DOa2dh+YwzZ3UN3zBg1I0uFfiEB64+GDplTSAAo=;
-	b=cWwbKkLC/tpW3qfN63H8NwTe8TyuGqpkYRt9xQwz6sjOgT1Toeh1dRAorC0Ki1LiY2QM
-	 X4V1fsJiaicZHuSLPtA0VhhhGdulgTePYmUgDVX5zfiln4DTxa1hKn4tgaKnZvZnzoCoY
-	 +bYZETjBHIYPhGTmEaf3Bf4GDrUjghJ07hAMe8ojEdPjSThlq1q005sQDZxkZGmZ2mJJF
-	 6XY6P4wTbM9Ukq7eRDDfrKAWYnr0rnqGI7HfT1xmMllut4qVHdfVJ44SggHKhkHyREYHp
-	 26u/qyRW+HDZsRyxQ3VF3W45Ds+R12UAGbT9JD0lwJfVgBjzdbk+xP5ZUFLhoJJAWJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350400;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=+y5BZ8s6HOA9WG3rbQi5NKToxK7p92wWdUBVrA7ja2A=;
+	b=sqDBYme9IO+ojX9oZmLTtyikogAD8nrtzETz2+BNNRsWvJb+kxAPVoZThFCZLAhQShNG
+	 mv+MXyiTQHZmAOAfT3ay/9KoU/OMpt5r7hDrriv0kOWetiPC5VifYD9XN4clDnaOwNsZ/
+	 5DC/8mg5vWPpo/T8L9kgJp+1lg3dwf5EcIwNOKvvuGSUONTvC5EW+WtSxbfDVhakGRDo3
+	 Ghe97UWfJaRrfsIfaRii/8dD8R8g50ncFC5yb7xxF+YNAgP1u7NyRqGHL+W02Vi9WyntD
+	 Yj+aLzca3roALnpgEt4EnOFjHcLJ7caKBsKimf71VWzYrJMjgTshtMheu4kJt46DKZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mail2.sysu.edu.cn;
-	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
-	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=L04UqYVh;
-	arc=none smtp.remote-ip=45.254.49.198
-Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
+	dmarc=pass header.from=rbox.co;
+	spf=pass smtp.mailfrom=rbox.co;
+	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=lnVzIvab;
+	arc=none smtp.remote-ip=185.226.149.38
+Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 669FD606A32C;
-	Tue, 15 Dec 2026 16:00:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 669FD606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3622B606A31F;
+	Tue, 15 Dec 2026 16:00:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3622B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=L04UqYVh
-Received: from localhost.localdomain (unknown [58.250.109.66])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71076e882;
-	Tue, 15 Dec 2026 23:59:53 +0800 (GMT+08:00)
-From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-To: Jeff Johnson <jjohnson@kernel.org>
-Cc: ath12k@lists.infradead.org,
-	linux-wireless@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH 4/4] wifi: ath12k: return on invalid mem_seg_len in ath12k_qmi_msg_mem_request_cb()
-Date: Tue, 15 Dec 2026 23:59:50 +0800
-Message-ID: <20261215155950.95803-5-hujt25@mail2.sysu.edu.cn>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <20261215155950.95803-1-hujt25@mail2.sysu.edu.cn>
-References: <20261215155950.95803-1-hujt25@mail2.sysu.edu.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=lnVzIvab
+Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
+	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
+	(Exim 4.93)
+	(envelope-from <mhal@rbox.co>)
+	id 1xdUwY-003JLu-DQ; Tue, 15 Dec 2026 16:59:58 +0100
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
+	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
+	References:Cc:To:Subject:MIME-Version:Date:Message-ID;
+	bh=+y5BZ8s6HOA9WG3rbQi5NKToxK7p92wWdUBVrA7ja2A=; b=lnVzIvabOk6NVdvnT7BFglr4ea
+	VQobK2Af2WkMqWG1V5IvfTN/SYySX4aA+0vPhoYGC+G5sE6W265YaiiWIoC+6kmGm8Gq5R7i6QMfE
+	nQ+rukLfpDvwIi140jWnfC1Fr2EQZkh67/Ta0v7g2126pnr+EzkSGUA07c2L+Ic2NZuZm2HCPL3d2
+	T3wS01yfe+V/4eq2ID5gzxFRxt2ldjQW00RyTAkdnqIqYKyNQNX2FUtuHndF9PkKZuu2wM57NMmwh
+	BUfbUgIPiBgsW7kvYfn6+3Isr5qktHR5UwYVBdi8AU/WWvIBFcbECz3kOp7Lgr9aN1uG2PwI5H/b7
+	kUMunG/Q==;
+Received: from [10.9.9.73] (helo=submission02.runbox)
+	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
+	(envelope-from <mhal@rbox.co>)
+	id 1xdUwN-0007ua-Uz; Tue, 15 Dec 2026 16:59:48 +0100
+Received: by submission02.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
+	(Exim 4.95)
+	id 1xdUwH-005fnm-My;
+	Tue, 15 Dec 2026 16:59:41 +0100
+Message-ID: <93654266-4d33-4189-a96d-2445c7a061b2@rbox.co>
+Date: Tue, 15 Dec 2026 16:59:40 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,52 +67,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa27a6e861f03a1kunm27c7045d1f28ed
-X-HM-MType: 10
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDTUwdVkpKH0tNH0JLSBgZT1YeHw
-	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJTktVSktCVU1NWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
-	NMVUpLS1VLWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=L04UqYVhithx3QQ0STCj+JegPHUPDHAmX/T3nz3o4uo63/WeVbFtYJKb6SkL9okgc59saRMSVpauDRl+P9wij8T4F0gjKCvzg+OnQUs/p0+CPsTk0b9O7YVpVr9ZQAs9n555ojTE+rtVorKV3HnsXBI5Gbad9MmWHsfUnkB7xcM=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
-	bh=RlW2DOa2dh+YwzZ3UN3zBg1I0uFfiEB64+GDplTSAAo=;
-	h=date:mime-version:subject:message-id:from;
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net] vhost/vsock: do not use SS_UNCONNECTED for sk_state
+ in reset_orphans
+To: Bobby Eshleman <bobbyeshleman@meta.com>,
+ Stefan Hajnoczi <stefanha@redhat.com>,
+ Stefano Garzarella <sgarzare@redhat.com>, "Michael S. Tsirkin"
+ <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
+ =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+ "David S. Miller" <davem@davemloft.net>
+Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>
+References: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
+Content-Language: pl-PL, en-GB
+From: Michal Luczaj <mhal@rbox.co>
+In-Reply-To: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-In ath12k_qmi_msg_mem_request_cb(), an invalid firmware-supplied
-msg->mem_seg_len (zero or exceeding
-ATH12K_QMI_WLANFW_MAX_NUM_MEM_SEG_V01) only logs a warning and falls
-through to assign ab->qmi.mem_seg_count = msg->mem_seg_len and proceed
-with target memory assignment/allocation.
+On 12/15/26 03:47, Bobby Eshleman wrote:
+> Commit 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
+> intended to change SS_UNCONNECTED to TCP_CLOSE, but missed
+> vhost_vsock_reset_orphans(), which still sets sk_state to
+> SS_UNCONNECTED. That value is 1, i.e. TCP_ESTABLISHED.
+> 
+> Set sk_state to TCP_CLOSE. Like other cases of the peer going away
+> (e.g., RST), recv() now returns EOF instead of -ECONNRESET.
 
-Return immediately after logging the warning so an invalid segment
-count cannot propagate into subsequent memory allocation paths or
-out-of-bounds array accesses.
+Right :)
+https://lore.kernel.org/netdev/20261112-transport-reset-state-fix-v1-1-5698375f52a9@rbox.co/
 
-Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
-Cc: stable@vger.kernel.org
-Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
----
- drivers/net/wireless/ath/ath12k/qmi.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+Note Stefano's R-b. I don't know, but maybe you can carry it here.
 
-diff --git a/drivers/net/wireless/ath/ath12k/qmi.c b/drivers/net/wireless/ath/ath12k/qmi.c
-index 817bd8206..870144c8f 100644
---- a/drivers/net/wireless/ath/ath12k/qmi.c
-+++ b/drivers/net/wireless/ath/ath12k/qmi.c
-@@ -3903,9 +3903,11 @@ static void ath12k_qmi_msg_mem_request_cb(struct qmi_handle *qmi_hdl,
- 	ath12k_dbg(ab, ATH12K_DBG_QMI, "qmi firmware request memory request\n");
- 
- 	if (msg->mem_seg_len == 0 ||
--	    msg->mem_seg_len > ATH12K_QMI_WLANFW_MAX_NUM_MEM_SEG_V01)
-+	    msg->mem_seg_len > ATH12K_QMI_WLANFW_MAX_NUM_MEM_SEG_V01) {
- 		ath12k_warn(ab, "Invalid memory segment length: %u\n",
- 			    msg->mem_seg_len);
-+		return;
-+	}
- 
- 	ab->qmi.mem_seg_count = msg->mem_seg_len;
- 
--- 
-2.34.1
+> Fixes: 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
+> ---
+> Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
+> ---
+Something went wrong with ---?
+
+But anyway
+Reviewed-by: Michal Luczaj <mhal@rbox.co>
+
+Thanks
 
