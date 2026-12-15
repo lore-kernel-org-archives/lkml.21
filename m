@@ -1,85 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797377027;
-	b=xuA2x/NtfARB0AYcHdzMfbxVLID5wb7aoRFMNUpwUFkkYjfSbS6CbzrBvn8GZfT6h6mM
-	 /b9jFPULuzHaZA6JDwG2FFONYOFwTNnIkvqxpLF2/EDo0cWG91YLvXrNKDameTc8fCKlS
-	 5dXoZv08UBskhVZKsSCEq7X8U2kDWaIhxECgTg6XMy+Kbt3LGfvpNuvkUcujIS6K5FWVV
-	 UaMgrAfQVEFY05MmY41HrYeUG3nAQzoRDlKuzI9+1DR6HxX2Ck5lQoMhVo8h0dJEHItvj
-	 RmHvgZlZKAIDnP4FWaciBsFDDHLCPQtPJoKuilpzTEp2US9ydLPD7YSAAUax9W7eOLg==
+	t=1797377028;
+	b=XjcHADf2jnCJBAWPEEHS01nLrWnxldyNXXd1sZxplwIZWYuiyKL8tVEO6UlGYATqZ6pf
+	 IlyvomePeVqe1k6li0D/0NZPdzAw28gFwGPLsJIN7SIkdFOk1F5WKJVQCip4V5Ei1fgAV
+	 UYHb1bj7Azg2M5zUiOZ36wma+FYBZX8sThsrOQn/AkxSqSaxcRoeo0qJR77vU4Lsb3lmY
+	 mZTb/FsGbf1x1ziRUKWy2xdT1/vG9dQ+7ohzdiNRNI+tbpEukOGct7dEN5xb64/1lS0Ox
+	 vTFJzDTmyZjtDhlk09XdO1pIsNsH3WCl/p34UlnKUaAJOpFoRh7Bje+YJVTN6IinQvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377027;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377028;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CGiwTno9A8bLglwLcWtSpLwssp83Icw8DIyAaXb9oBo=;
-	b=PQ3vfbIq5BBIVR08ZlRe1YXgTcg+TxahjMjjMDGRlyPh40/ZgC8OMFcmpqYB8oI3+YMW
-	 Sr4C9h4AUY6pbXl33y/6Vfvf4+crHEt4DWpf45Wp7tNpXfmnchcfBfFChIecweiKy9DIf
-	 FWLfg0rO2aufSnkuwjVl7Ksazpob1fSXlmEtzHBzCVDrawnAHlqYjbxAvEKyMoCDac46c
-	 Li1L1hqE2mtNnh8p0qvkRTw9ZTrY1mqdEYBrhhUqgBrz1KzSlMNNUrvY7DoV+ln6kqYTq
-	 BRcqMKDCmZtFobTLViPtWT88qtomW/tn5+cB8OrtZyueRqdUwxHXIOPRbngJXI3bMAw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=JbXF7YLsTHge/Ial5fmkTMwnuVpiyE+WK77QPNdEqTc=;
+	b=37zSZ0AH7vPhYWBTRyzQfFy3PQY5P2OpZsRuw2cIzQpMDjAlc4cFPYfo4of4ifCTTASp
+	 yBQ/CskvhL+UEKaSidDIm7cueRtXY3uA6Ql9GD5VdAntDHcSTdvuiMUBW07O+sBiihcI9
+	 VbR/SWPDmCHGs00Q4FGdS63t8w3vGTHcO8Mgpc+qgDBdS//UO99FscCSW1njOQb87k1rs
+	 O+vPAFqhVOngfhUeMt9lgZ+BEC0F2STb7I/TE1YycJn4tEdDb/5odjjr0EnKeCFmlYW5P
+	 KWT5mtCb4WJc5LvF0XhWorYlm+6Zu9+VVgDqtfVwNyH3G8TyFjrFamZ8XowUY/vT0bQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kIbaNKER;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UFfkl1O7;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBBAD606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:23:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBBAD606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0832A606A33C
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:23:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0832A606A33C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=kIbaNKER
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bd8159a322so11380375e9.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:23:45 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UFfkl1O7
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so12110925e9.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:23:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797377024; x=1797981824; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=CGiwTno9A8bLglwLcWtSpLwssp83Icw8DIyAaXb9oBo=;
-        b=kIbaNKERQFFry90DDQ0Lf41d4fXK7XXBsu2m+b4m/eXXuTKXuLSmSWfnApnzO577fF
-         +9MjQl4JhnD4jGHRTcAqRK/hmZGSQzeUNiB6bXoZofZ0rq1PefmY6TGDL4ebwRoGvx8a
-         BL5E7PV4C1IEyjCr7LaSL0ZBYmSo/ASBwLfss6SNPdDdpau+jHxpJdzvppOTjvKdH7y2
-         TIQRhuO/zEP8F9OqDehaKea2HlxSKwgkfgk5bZ2QmQ3SBnm5UUH9SupFhaDW3iEWmEUh
-         iG394ZqIxLIDsNl++mifm7RL/3KXAoPrsm+7dM0fY4jD0uLWt3ayI61SN7hgYAxwfAXd
-         Udcw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797377024; x=1797981824;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797377026; x=1797981826; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=CGiwTno9A8bLglwLcWtSpLwssp83Icw8DIyAaXb9oBo=;
-        b=mt4OdguRlG3IZ7pyikp2DmB1bqb4XMw9LGW5FBhCmdevpQSWGXw34943LjpsAKq8xR
-         Ai0e6QY5SdCGmlObiWQT2ylh/QQnIwqOaXMX2K5HZzO0BM4Y+oebduPmCWV62+m/mgsk
-         pJVrF/xArAba9pqf2KITaeBvcp9Ugz3RNgO7j4mzl++D3YkZap6CrYs/KAH5vbEfO+aT
-         CeRhO6hJA3RLXGU5frTuutF7yb09VxAcNPgITwA9AUZZFXEXHfHZGDAcJS3MkmlrmU9u
-         NN3/FKfyW/oRJdbG+6Cp40h/F10aifsek8sUpEYAHW403v5LCAZh2ReLZ0WmMhBb9pae
-         hMMw==
-X-Forwarded-Encrypted: i=1; AL+hErHKitp98XmhrsIsm+Bk0Y5Em2z6YoHRDQ6SKYs/FQVuy10AcohTcl9ISlNJD+wL6q7LOyv4Bde0F40Awcc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGL1/bGuz7SchNmcZapluxhOUNUsxpIuFEyZjTQ8l7UURrQJ4V4
-	7i37IgUrOenun8G7L4m71g1XTgHFtG5l/WHelINU/egy+RQ0ZGXkTuzh
-X-Gm-Gg: AZFdTZdUlc4AUN2TR/q80rmc8iwrUvNFgDnBksDT8wfCuhEocCRlUzeSG9ANsPIk8zf
-	R43UavukYTBB6lb8biqI8iNYjUcPfrWaCOw9pSV7bI+0pq8U+5WKfCh58k6tGGwDb3dtwQYIqVE
-	zwZJbHCyzN9Qxe3go15shuUqRaZmZzZWyNaX7TzjEowORnxVJxfSPHfNINkacgxtcWW8K2mqf8E
-	qPpFZAA5zIAkxYTCNK7mWbZ4lOPBYWKKuTCtHzOWBSie56YCaD8Y3NOn2A1vh+FbKhhy24YpsVk
-	MKgLoSgla/ugtS3MwIlj057vvsx3xEUmULze6p7ARCwnTNvrX9gATJPkGCiKZuMi4Pf4uJHIuYs
-	6vJPnrVGbmoI7n4sG3lR3K4HOkL7suCoArQoPPBMZv4pQV05VHLWKVEsIVELQ0Zz/j7ihupmw9D
-	zrd7t9vl8UvXFBxIvXz+YdHwvIn9fWA3MPZI3bWPHeNDGnaqgm3M+yVYjuLqFNB4n1A+kipPo3Y
-	LW2D2XuS/m2YryGtkzmkGP6uvQzJWHB6zUhFqSINsgm1LeBqFrMfAGvU5RJ+EP60FCc2V3xuUx/
-	5YXyxGPPV7+y0D1mkNjk8elqYLIexvl68AzVyeRgEtqmQxn6cXgRHQs2dI5zSmt+iR7AljYCePL
-	I0S7PyXhbsZTNi+iEPdJOnAkOu0zDaCzFiQSCiCr+2wJ9hJr7+7l1yeAbVlATyPf8qnWTGTjnCn
-	eLIg52RqOBT5AUfLJhhu/YSSqz
-X-Received: by 2002:a05:600c:34cd:b0:4bc:450:d973 with SMTP id 5b1f17b1804b1-4bd936c6c12mr8453865e9.13.1797377024279;
-        Tue, 15 Dec 2026 15:23:44 -0800 (PST)
+        bh=JbXF7YLsTHge/Ial5fmkTMwnuVpiyE+WK77QPNdEqTc=;
+        b=UFfkl1O75vo8FPFUI9LPx5T/vl9oNlNiNKgVmqy6VRqmdUfZnr37NEzEZz3SlGpcye
+         gYi4pVfaRoW1jOsaT5mdKDdLv1eSLkU6i8oiRINYcvf6Grl9OfINGTwjSqvGzidMtZjd
+         Cqxq5MGpEqVyuVJJXQKcFKV9uh9vLO18aaJV6+KCAQc35FBvgg/aqbOodedRIhA4vPAu
+         WRSuW3d42bemanLya6da1guUbFNcbYxqjEabSAksftY9BtZ/GPZo0X+GMw7OStPNblhy
+         78cMMPQSomHEXGG/Ru4Ka2LtBN+yK8necr/73FEZchXR6u3ioRj6WQFZxfIkhkkOOtP1
+         /4eg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797377026; x=1797981826;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JbXF7YLsTHge/Ial5fmkTMwnuVpiyE+WK77QPNdEqTc=;
+        b=PxgU7ZrRo41HCv57b55BwkMktYu/Q6Gi5W8PU/M2RTb/R2WknpJFuUhbT68qvp8Hoi
+         9yOzv/GaTH5L0lkLwgOy8Ej54N/mWjx/YwIGp++oSV5ZTPVY6Ru4wXlBd4rybNRJWZVr
+         ZeULj9evyCzjnr+nFaLEv7tK78zhYTtz4KblqNuLUXd2yHEsaKkvSovWfqOF/7JckCNH
+         SrxPJtyR1lhP8uaRZLiv2ns9NUQtqsJEkOu7FtxL+upX8nRMmawGal/StO0JTaOuP/Zk
+         EM0IPuj4AUpexri5rWq8NoEaYrCbgnsITvcsSrzsDs1HUtaokPFk8Z+9HWb0Mjo+K34J
+         SN0Q==
+X-Forwarded-Encrypted: i=1; AL+hErERqzowdusvxKtOj7gRB/EXLj+KpjLdHnkkxrzUdFxhNrHO+0JnjqxQy5tIrkIoXrby6z1PQTUlojQhZQc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEal+x6slZ+vgUMpnOhKOP0muFBLLiPrBQi1ngN4jePRsH+Kl0Y
+	WB+ufJJtYpSBXa0c9RUNdykjSzpILdjsioOqVzzJMtDCCOpdrQtPWVQR
+X-Gm-Gg: AZFdTZcbgalwweRxnPVoWAmtTcbPaOeya/uFWNvPzpU4mV3JrcelSmKnb6muxmP4YG9
+	UVKa4EDLGVJthvYcBUOy+g/9J/GwQsSXFCzRfJlutLsVrW8ulXmMZYsx5hrpulew9KqKqPcebEW
+	Wl9+bTy4PsS+lZKxvH3lo/cMw4PeuBEohiZfxL5paSvIxMdWjTrIomgl2jrjsxpr44r2rW980Gb
+	pphTkh7TasuRCSwPrPo4tFhiTmixNygDukl3W7c4wKPdmemmaOlMxNyrGhbwAMsjWdB2bjbGJx5
+	0A7nU72SUJWuCqqQ7yOnH5ON2uwVoNcALuknq9vCpzyOKr+cssH/N1A40eJB56vaMxaah01+mA8
+	lY6ZfoIif9lg7ZOh3gVQbTtMgKSllI4tVoeZgDUJLDd8spAj57oPB/OPdjh67LLC7jIl83Mdpmc
+	zMX69tXMgD83Y+MLtCP66Fbe4d0nB+e9kr8xt9mlHPrQPNsEmqciCbyTRZ1Kysvu+/Ldau8ek25
+	a1oneREaw6HYsx/GRPSSidjzdLkVcDA5VC3IS+TUM7EGa/I36H7VZWFwBpV4e9CkbqcEfaoIa34
+	9vwso2RL3d+ZBDWmLrjkHkDC/ZIZX84nrafViUa3sgdIjvqPpOqNRsS9S1k4V7jJBCiHNrwLr0B
+	V73ZXgxgnWqy4OTNALK2EH8U15oFOr7pc8jgncOPbYQ1wdR3MPT1hCcMg/3F2akhXrySiQFe0Uy
+	CcJoc96hnQGjG84jvBFOINCczg
+X-Received: by 2002:a05:600c:83c8:b0:4bc:3209:9983 with SMTP id 5b1f17b1804b1-4bd93488a6emr9250785e9.3.1797377026094;
+        Tue, 15 Dec 2026 15:23:46 -0800 (PST)
 Received: from fw13.fritz.box (62-178-148-172.cable.dynamic.surfer.at. [62.178.148.172])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm119698655e9.10.2026.12.15.15.23.43
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897a1a2csm119698655e9.10.2026.12.15.15.23.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:23:43 -0800 (PST)
+        Tue, 15 Dec 2026 15:23:45 -0800 (PST)
 From: =?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>
 To: Hans de Goede <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
@@ -90,10 +91,12 @@ Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
 	linux-hwmon@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>
-Subject: [PATCH 0/5] platform/x86: huawei-wmi: Improve support for the MateBook 16s
-Date: Wed, 16 Dec 2026 00:23:36 +0100
-Message-ID: <20261215232341.2420890-1-christophm30@gmail.com>
+Subject: [PATCH 2/5] platform/x86: huawei-wmi: Add keyboard backlight support for MateBook 16s
+Date: Wed, 16 Dec 2026 00:23:38 +0100
+Message-ID: <20261215232341.2420890-3-christophm30@gmail.com>
 X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215232341.2420890-1-christophm30@gmail.com>
+References: <20261215232341.2420890-1-christophm30@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,34 +109,241 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-The first patch fixes the charge thresholds that the huawei-wmi driver
-reports on the Huawei MateBook 16s (CREF-XX) after the battery protection
-has been turned off. The other patches add the missing EC features of this
-model: the keyboard backlight, the speeds of both fans and the turbo mode.
-The last one silences unknown EC events.
+The keyboard backlight of the Huawei MateBook 16s (CREF-XX) has three
+levels, which the EC cycles through when Fn+F3 is pressed. There is no
+LED device for it so far, and the key ends up as an unknown scancode in
+atkbd.
 
-Everything is enabled by a DMI quirk for this model only, as I can't test
-on others.
+Add an LED class device on top of the WMI commands 0x0602 (get level) and
+0x0702 (set level). The EC uses the values 0, 2 and 4 for setting the
+level, but the level is returned in percent.
 
-The series was tested with 7.4.0-rc5 on a MateBook 16s with an i7-12700H
-and BIOS 1.25: on AC and on battery, after suspend (s2idle) and power-off,
-and with unbinding and binding the driver.
+The EC doesn't send a WMI event when the level changes, so use an i8042
+filter for the scancodes of Fn+F3 and report the new level with
+led_classdev_notify_brightness_hw_changed(). This also gets rid of the
+atkbd warnings about the unknown key.
 
-Christoph Müllner (5):
-  platform/x86: huawei-wmi: Fix stale charge thresholds on MateBook 16s
-  platform/x86: huawei-wmi: Add keyboard backlight support for MateBook
-    16s
-  platform/x86: huawei-wmi: Add fan speed support for MateBook 16s
-  platform/x86: huawei-wmi: Add platform profile support for MateBook
-    16s
-  platform/x86: huawei-wmi: Ignore EC events 0x380-0x385 on MateBook 16s
+Limit this to the tested model.
 
- drivers/platform/x86/Kconfig      |   6 +-
- drivers/platform/x86/huawei-wmi.c | 372 +++++++++++++++++++++++++++++-
- 2 files changed, 372 insertions(+), 6 deletions(-)
+Signed-off-by: Christoph Müllner <christophm30@gmail.com>
+---
+ drivers/platform/x86/Kconfig      |   4 +-
+ drivers/platform/x86/huawei-wmi.c | 130 ++++++++++++++++++++++++++++++
+ 2 files changed, 133 insertions(+), 1 deletion(-)
 
-
-base-commit: 651456dcd86b1c066076ab895490e8557e2dcf9e
+diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
+index 78e39cafea91..84cb73e66131 100644
+--- a/drivers/platform/x86/Kconfig
++++ b/drivers/platform/x86/Kconfig
+@@ -22,12 +22,14 @@ config HUAWEI_WMI
+ 	depends on ACPI_EC
+ 	depends on ACPI_WMI
+ 	depends on INPUT
++	depends on SERIO_I8042 || SERIO_I8042=n
+ 	select INPUT_SPARSEKMAP
+ 	select LEDS_CLASS
+ 	select NEW_LEDS
+ 	help
+ 	  This driver provides support for Huawei WMI hotkeys, battery charge
+-	  control, fn-lock, mic-mute LED, and other extra features.
++	  control, fn-lock, mic-mute LED, keyboard backlight, and other extra
++	  features.
+ 
+ 	  To compile this driver as a module, choose M here: the module
+ 	  will be called huawei-wmi.
+diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
+index 8cf99cc4dfb4..f406cec86f12 100644
+--- a/drivers/platform/x86/huawei-wmi.c
++++ b/drivers/platform/x86/huawei-wmi.c
+@@ -9,7 +9,9 @@
+ #include <linux/cleanup.h>
+ #include <linux/debugfs.h>
+ #include <linux/delay.h>
++#include <linux/devm-helpers.h>
+ #include <linux/dmi.h>
++#include <linux/i8042.h>
+ #include <linux/input.h>
+ #include <linux/input/sparse-keymap.h>
+ #include <linux/leds.h>
+@@ -17,8 +19,10 @@
+ #include <linux/mutex.h>
+ #include <linux/platform_device.h>
+ #include <linux/power_supply.h>
++#include <linux/serio.h>
+ #include <linux/sysfs.h>
+ #include <linux/wmi.h>
++#include <linux/workqueue.h>
+ #include <acpi/battery.h>
+ 
+ /*
+@@ -38,6 +42,8 @@ enum {
+ 	BATTERY_THRESH_SET		= 0x00001003, /* \SBTT */
+ 	FN_LOCK_GET			= 0x00000604, /* \GFRS */
+ 	FN_LOCK_SET			= 0x00000704, /* \SFRS */
++	KBD_BACKLIGHT_GET		= 0x00000602, /* \GLIV */
++	KBD_BACKLIGHT_SET		= 0x00000702, /* \SLIV */
+ 	MICMUTE_LED_SET			= 0x00000b04, /* \SMLS */
+ };
+ 
+@@ -51,6 +57,7 @@ struct quirk_entry {
+ 	bool ec_micmute;
+ 	bool report_brightness;
+ 	bool battery_off_stale;
++	bool kbd_backlight;
+ };
+ 
+ static struct quirk_entry *quirks;
+@@ -66,6 +73,8 @@ struct huawei_wmi {
+ 
+ 	struct huawei_wmi_debug debug;
+ 	struct led_classdev cdev;
++	struct led_classdev kbd_cdev;
++	struct work_struct kbd_hotkey_work;
+ 	struct device *dev;
+ 
+ 	struct mutex wmi_lock;
+@@ -129,6 +138,7 @@ static struct quirk_entry quirk_matebook_x = {
+ 
+ static struct quirk_entry quirk_matebook_16s = {
+ 	.battery_off_stale = true,
++	.kbd_backlight = true,
+ };
+ 
+ static const struct dmi_system_id huawei_quirks[] = {
+@@ -336,6 +346,121 @@ static void huawei_wmi_leds_setup(struct device *dev)
+ 	devm_led_classdev_register(dev, &huawei->cdev);
+ }
+ 
++/* Keyboard backlight */
++
++#define KBD_BACKLIGHT_MAX	2
++
++/* Scancodes following 0xe0, sent when the EC has changed the backlight level */
++#define KBD_BACKLIGHT_KEYDOWN	0x77
++#define KBD_BACKLIGHT_KEYUP	0xf7
++
++static enum led_brightness huawei_wmi_kbd_backlight_get(struct led_classdev *led_cdev)
++{
++	u8 ret[0x100] = { 0 };
++	int err;
++
++	err = huawei_wmi_cmd(KBD_BACKLIGHT_GET, ret, sizeof(ret));
++	if (err)
++		return err;
++
++	/* The level is returned in percent: 0, 50 or 100 */
++	return min(ret[2] / 50, KBD_BACKLIGHT_MAX);
++}
++
++static int huawei_wmi_kbd_backlight_set(struct led_classdev *led_cdev,
++					enum led_brightness brightness)
++{
++	union hwmi_arg arg;
++
++	/* The EC takes 0, 2 or 4 */
++	arg.cmd = KBD_BACKLIGHT_SET;
++	arg.args[2] = brightness * 2;
++
++	return huawei_wmi_cmd(arg.cmd, NULL, 0);
++}
++
++static void huawei_wmi_kbd_hotkey_work(struct work_struct *work)
++{
++	struct huawei_wmi *huawei = container_of(work, struct huawei_wmi, kbd_hotkey_work);
++	int brightness;
++
++	brightness = huawei_wmi_kbd_backlight_get(&huawei->kbd_cdev);
++	if (brightness < 0)
++		return;
++
++	led_classdev_notify_brightness_hw_changed(&huawei->kbd_cdev, brightness);
++}
++
++static bool huawei_wmi_i8042_filter(unsigned char data, unsigned char str,
++				    struct serio *port, void *context)
++{
++	struct huawei_wmi *huawei = context;
++	static bool extended;
++
++	if (str & I8042_STR_AUXDATA)
++		return false;
++
++	if (data == 0xe0) {
++		extended = true;
++		return true;
++	}
++
++	if (!extended)
++		return false;
++
++	extended = false;
++
++	switch (data) {
++	case KBD_BACKLIGHT_KEYDOWN:
++		return true;
++	case KBD_BACKLIGHT_KEYUP:
++		schedule_work(&huawei->kbd_hotkey_work);
++		return true;
++	default:
++		/* Pass on the filtered 0xe0 before the current byte */
++		serio_interrupt(port, 0xe0, 0);
++		return false;
++	}
++}
++
++static void huawei_wmi_i8042_filter_remove(void *data)
++{
++	i8042_remove_filter(huawei_wmi_i8042_filter);
++}
++
++static int huawei_wmi_kbd_backlight_setup(struct device *dev)
++{
++	struct huawei_wmi *huawei = dev_get_drvdata(dev);
++	int err;
++
++	if (!quirks || !quirks->kbd_backlight)
++		return 0;
++
++	huawei->kbd_cdev.name = "huawei::kbd_backlight";
++	huawei->kbd_cdev.max_brightness = KBD_BACKLIGHT_MAX;
++	huawei->kbd_cdev.brightness_get = huawei_wmi_kbd_backlight_get;
++	huawei->kbd_cdev.brightness_set_blocking = huawei_wmi_kbd_backlight_set;
++	/* Don't turn off the backlight at shutdown */
++	huawei->kbd_cdev.flags = LED_BRIGHT_HW_CHANGED | LED_RETAIN_AT_SHUTDOWN;
++
++	err = devm_led_classdev_register(dev, &huawei->kbd_cdev);
++	if (err)
++		return err;
++
++	err = devm_work_autocancel(dev, &huawei->kbd_hotkey_work,
++				   huawei_wmi_kbd_hotkey_work);
++	if (err)
++		return err;
++
++	err = i8042_install_filter(huawei_wmi_i8042_filter, huawei);
++	if (err) {
++		dev_warn(dev, "Failed to set up keyboard backlight hotkey: %d\n", err);
++		return 0;
++	}
++
++	return devm_add_action_or_reset(dev, huawei_wmi_i8042_filter_remove, NULL);
++}
++
+ /* Battery protection */
+ 
+ static int huawei_wmi_battery_get(int *start, int *end)
+@@ -951,6 +1076,11 @@ static int huawei_wmi_probe(struct platform_device *pdev)
+ 		mutex_init(&huawei_wmi->wmi_lock);
+ 
+ 		huawei_wmi_leds_setup(&pdev->dev);
++
++		err = huawei_wmi_kbd_backlight_setup(&pdev->dev);
++		if (err)
++			dev_warn(&pdev->dev, "Failed to set up keyboard backlight: %d\n", err);
++
+ 		huawei_wmi_fn_lock_setup(&pdev->dev);
+ 		huawei_wmi_battery_setup(&pdev->dev);
+ 		huawei_wmi_debugfs_setup(&pdev->dev);
 -- 
 2.56.1
 
