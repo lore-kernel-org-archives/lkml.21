@@ -1,49 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797335386;
-	b=jqUrSduDdhHVPAZXHwfYjnVM3YtA1Lz3w7sHKAVWZ7IL322nTjDY77auONQnIyAS4VFB
-	 UP394KK0EnqFz1UU3+6Md50hJl2c0fbHeLOv3qH2oCeQSd25IMlF/cm6dW05irvEIkQIT
-	 jyozKPrght0pQ09lHSn1bJ/P/9CsDFbrNCuV3K9llcWZTS86a4noBz2XiyKnWBNqJ5b+f
-	 +dPqfkBAV9HmJ7xDNQVLv7wby7U6nI913BmrP1sfE3SidHYDDgfcBWEfT5YMq/meogyP6
-	 U6Ds2dCx5sPcJRsLrAHFKeo+6gvJ2/ONgn+2tl0kvmCAHtz1jGGRgHFN499dWM97sWg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797335386;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=GoEUrBOSTV/V9Hf+WFjoUargoe9lbuZo40mgJGUfdYw=;
-	b=LnEAxUF81HxLQJOTAig9kOW/Y3+o8tquAEgEMvamgQi1btsOcpIdyUqkJvObGRfXcgSS
-	 GqJFQi38MEHSWadUUJ/xLqfCmPks5rrFVryBICRfsrCjHp/j54x3W/zqj1y+34bHPyTkj
-	 3nhoyqG9ogJSwE1kF9Kwlmj0fBoX/hkFWZ5uZboiupmvZiQRrq+TzEfvkOlY9emt6UwIR
-	 5TfNrBexu51uFUlNAWVxDzk7sYYsUvyqa7GDDcIdPqaMm6wW0fbfJH6xIuktB5S3UcBxD
-	 irHd09R6qWwAOXdbRHbVPnSFsx7th8BNd7SkQ6Pr60osGyg5L/qMKioqwgtMYxwNDgg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNkQWb6f;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797335422;
+	b=jsD/qwmJFHQ/EsHvOrK353JE/efniLI5NA1Lzo0rEwJvxwUT+Ygk7qWq+zBL7YXcGlmY
+	 EfSOXz4cfsTqrZaKSVKGu5HP5jgUwGEJqbi7ssedc6BswcU0w9rDSIP50AewJl3yiQggb
+	 YHYkDlXbhE2M9TSS+SitSO9T1sMRmaQFu075XyJAaEsdbea/b3jfLmUId32gVj+0maDJJ
+	 BDCYNVvs9i7UK/OjrlLCcT+Vo9rIMg3f0ZbB7lGrhHMFREDLIbdY707xzimVAfzq/ju92
+	 07ZNqHanScKiNcspWYQjQfu4dEHBA5gp6AB7oJHNKMygt4G3Ql0FdewVD+HImUoW3vQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797335422;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:From:Subject:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SharedMailbox-RoutingAgent-Processed:X-LD-Processed:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=ahVKReFFouxDFbk8HvvleB8Ka9yEDVxmw9ompGhXF5s=;
+	b=L3NKgSato/YL7OIVNysQsEH/B1A+OXSSAITgnynRINcmkDI0GT3zGP9y7kD7l2u24scz
+	 3+MQR4gPf4vVnh+mu1/ZJMtH350bM/P30ivBLgLRwntdFqBBNTPS7kcMhlIubYZ+TtSik
+	 ud3TKignTs74HAjHCu4S4IsMJgJBBzXu7FxOUJLXzswZgi/c1hwlKRrENT6//QHIt2SKK
+	 nfrpm2tWqSzSfT4QS+IPL9hM9H+qJpPHYQGj2BZgvlSh8RsgRhp0CL1tA7FQw8lYZ+ju1
+	 1dVsRVN+JRxxJ7xkUmR0i6SUTHOuFhwBVPhqBimVTQ+t61pmXljUbeaZXDn1tQzk3Ag==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=L1beIpvj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.13
+Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011013.outbound.protection.outlook.com [52.101.70.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EF7A606A322;
-	Tue, 15 Dec 2026 11:49:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 243CF606A31D;
+	Tue, 15 Dec 2026 11:50:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 243CF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QNkQWb6f
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AFCF1F01805;
-	Tue, 15 Dec 2026 11:49:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797335386;
-	bh=GoEUrBOSTV/V9Hf+WFjoUargoe9lbuZo40mgJGUfdYw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=QNkQWb6fc3tVz65dlLcNK/pLLamJzbKlD4xtIGQRj7tvtqEic1VsmL7Qlq75bmiEe
-	 7lKqkiu16VsvR/0Hpyf+IF8Q3ILPi6QGhAfRtiuG80oVswgmPLY+1EZ2gfNPwfs8UJ
-	 Mafz6EZVYbJ359jnaf7q2RIOrkWhpo4cUyH0GYiXU98+pZfe5zme71epRtlaTsTam6
-	 MQ6SgJCtvOiJdjEn7t9FWztqI6sOOyQ3a2ELb1HBSVbJ1c4EwYbXtaRWGbzUBqQTB2
-	 t/fQORnISPmQiy9FJJxWfGnC/uASO8uqGtiXzkI4hCy0a/7+78hN3S6UDLCULQMHnu
-	 kMWgUr8FqEuSA==
-From: Andreas Hindborg <a.hindborg@kernel.org>
-Date: Tue, 15 Dec 2026 12:22:09 +0100
-Subject: [PATCH v24 5/5] rust: add `OwnableIntoShared` and
- `OwnableTryFromShared`
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=L1beIpvj
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=w3mmKhnHcdP7aA8OWuBJiFLNUgvEs5X+qT9JXCMIdFxdkkmHwVvV8naidvFGq3KumyUS9sOWBLE0tWdHmK7iazaxOCNPztcm8iJm0YDKlJdR6lP723ToipAyTPt0eeSEauXQlxrs4XByeT//iRhxX7Fu5nkDW6Tq4D01GXa5jGYc0eMCSfMA3uFIbrxrey6J4iM9v9hlMXX99CJVIdWhPjhzGYdZ7HkSgdD1fKjiyaq4EyLPLgCRaoQfDrEO6rChu6rYG0Ho4Mim85+C87970qmQXADlD57tDazqq+uF3ulgzNmwYv5D/jl5MMslucHTyRXUpnfTS2oxqOkYuIwtBA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=ahVKReFFouxDFbk8HvvleB8Ka9yEDVxmw9ompGhXF5s=;
+ b=yRzt1PO0IfLOeZaU3d0uW/1q/d12nxGUEYLSTeDrP7edCAwoUiU4D93P8rIYgonvVH7xGcM1KpkPCKe0iweVhyAsasEfIV8uRPg6g+8c37iwro4FdVYqt1SAdxzoO+5HTzvn/pZlc5CKy/OjnvG5B471jFW8qSUoxMECC1WjH/TdQir24bcfRnVtY5HfvhDmzkIfRoKUCStjnqjPRf1AUkUfJBCw3kGqRBRvM10ictZ2FgdFIrOs1IhD49G7NxJ8PdNfRYwAGVvU5vY/mzyBJIQvDwge8KWuFquio2jkpOV0tRrPbz/yOXApJmksGVROu20RkKXXw8jcnBO3v/EE1g==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=ahVKReFFouxDFbk8HvvleB8Ka9yEDVxmw9ompGhXF5s=;
+ b=L1beIpvj8xTqJ3lJ8ldKH3VBsZYr2yJJaOGzEllUEAiunol2AJ/PU/BRemQfHcovnzOJYijPBWy7bkYEI5tp3OYJP4pl1wEa8qDoT0wD4F/jmk8ZMxJXbgB0F94wZIKuxGfl+D3/osG1tpqiz8L1gfIrOvDWC8aKlgr9gyI7vg5zil9mCW4Vw8WRUJGcdjJ70T8E/Cf2EEQPUUUoYHXUxwf4/Weoh6YLA3pIZ12v+zlnLNBgAR5dEDuX0vCA1ZVuIeM4Lma5ciBAOd5gJbw27dc+yDw9doxWgr/B7+ZdYFGBXEqB4LlLs2+Jx56S5l1yLU8pFdrP6L0fpYWl097WYg==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from AMBPR04MB021426.eurprd04.prod.outlook.com
+ (2603:10a6:20b:78c::16) by AMVPR04MB12675.eurprd04.prod.outlook.com with HTTP
+ via P2P; Tue, 15 Dec 2026 11:50:19 +0000
+Received: from AMBPR04MB021426.eurprd04.prod.outlook.com
+ ([fe80::1cb3:7fae:cd68:6de]) by AMBPR04MB021426.eurprd04.prod.outlook.com
+ ([fe80::1cb3:7fae:cd68:6de%4]) with mapi id 15.21.0709.005; Tue, 15 Dec 2026
+ 11:50:18 +0000
+Message-ID: <6a95c761-9121-4b1c-8390-93ea71f8edfb@oss.nxp.com>
+Date: Tue, 15 Dec 2026 13:50:16 +0200
+User-Agent: Mozilla Thunderbird
+From: Ghennadi Procopciuc <ghennadi.procopciuc@oss.nxp.com>
+Subject: Re: [PATCH v2 3/7] irqchip: Add NXP S32N79 MRU MSI controller driver
+To: Thomas Gleixner <tglx@kernel.org>,
+ Ghennadi Procopciuc via B4 Relay
+ <devnull+ghennadi.procopciuc.oss.nxp.com@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Jassi Brar <jassisinghbrar@gmail.com>,
+ Frank Li <Frank.Li@nxp.com>, Rob Herring <robh@kernel.org>,
+ Sascha Hauer <s.hauer@pengutronix.de>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: echanude@redhat.com, aruizrui@redhat.com, Radu Rendec <radu@rendec.net>,
+ clizzi@redhat.com, NXP S32 Linux Team <s32@nxp.com>,
+ linux-kernel@vger.kernel.org, Pengutronix Kernel Team
+ <kernel@pengutronix.de>, Fabio Estevam <festevam@gmail.com>,
+ linux-arm-kernel@lists.infradead.org, eballetb@redhat.com,
+ devicetree@vger.kernel.org, imx@lists.linux.dev
+References: <20261210-b4-s32n79-mru-msi-v2-0-1a6a67d990c8@oss.nxp.com>
+ <20261210-b4-s32n79-mru-msi-v2-3-1a6a67d990c8@oss.nxp.com>
+ <87ecbohm9o.ffs@fw13>
+Content-Language: en-GB
+In-Reply-To: <87ecbohm9o.ffs@fw13>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-ClientProxiedBy: FR2P281CA0080.DEUP281.PROD.OUTLOOK.COM
+ (2603:10a6:d10:9a::13) To AMBPR04MB021426.eurprd04.prod.outlook.com
+ (2603:10a6:20b:78c::16)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,357 +110,240 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-unique-ref-v24-5-ceae387e3f20@kernel.org>
-References: <20261215-unique-ref-v24-0-ceae387e3f20@kernel.org>
-In-Reply-To: <20261215-unique-ref-v24-0-ceae387e3f20@kernel.org>
-To: Danilo Krummrich <dakr@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>, 
- Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>, 
- Uladzislau Rezki <urezki@gmail.com>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- Lyude Paul <lyude@redhat.com>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Christian Brauner <brauner@kernel.org>, 
- "Rafael J. Wysocki" <rafael@kernel.org>, 
- Dave Ertman <david.m.ertman@intel.com>, Leon Romanovsky <leon@kernel.org>, 
- Paul Moore <paul@paul-moore.com>, Serge Hallyn <sergeh@kernel.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
- Igor Korotin <igor.korotin@linux.dev>, Viresh Kumar <vireshk@kernel.org>, 
- Nishanth Menon <nm@ti.com>, Stephen Boyd <sboyd@kernel.org>, 
- Bjorn Helgaas <bhelgaas@google.com>, 
- =?utf-8?q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>, 
- Pavel Tikhomirov <ptikhomirov@virtuozzo.com>, 
- Michal Wilczynski <m.wilczynski@samsung.com>, Ira Weiny <iweiny@kernel.org>, 
- Matthew Brost <matthew.brost@intel.com>, 
- =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
- Johan Hovold <johan@kernel.org>, Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Dave Jiang <dave.jiang@intel.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Saeed Mahameed <saeedm@nvidia.com>, Zhi Wang <zhiw@nvidia.com>, 
- Jonathan Cameron <jic23@kernel.org>, 
- Markus Probst <markus.probst@posteo.de>, Ira Weiny <iweiny@kernel.org>
-Cc: Philipp Stanner <phasta@kernel.org>, 
- Oliver Mangold <oliver.mangold@pm.me>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>, 
- =?utf-8?q?Beno=C3=AEt_du_Garreau?= <benoit@dugarreau.fr>, 
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-mm@kvack.org, driver-core@lists.linux.dev, 
- linux-block@vger.kernel.org, linux-security-module@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-fsdevel@vger.kernel.org, 
- linux-pm@vger.kernel.org, linux-pci@vger.kernel.org, 
- linux-pwm@vger.kernel.org, linux-usb@vger.kernel.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- linux-serial@vger.kernel.org
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=12176;
- i=a.hindborg@kernel.org; h=from:subject:message-id;
- bh=X/gasBYe5iQIfTZb6mZaJkz7ABmdE2heSP8xllY5zAs=;
- b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrISLug4CjiSoRon3AvRZdeA7AG5wxHM1IG15X6
- 4eMSy7LOYSJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCayEi7gAKCRD6UCkIqsW9
- 0FNFD/sG8+VnCciuTcCuWklBfrEaw2d58GWPgU9m7jiFncdK6Qvh4RHxpI6IM4SZ64HgeL9SbZO
- YB+s4E65WIIy8QAs8fIWser/06eEiMxnk98NSP2RyFjvfk+Ft0Hcam9IaR0g9yjc0ra+VNSs5LS
- 2pbq9w0HLjvXLE1QrLeq0XTOtWeP9yYKTmGhof1bZVRt33IngBJGoMLF54lY2EUrWOn7XeM/QMJ
- gFSSFedGSZuHh9X0IGta5GaqStgve4dtKCpGPL9ctaqJYnoNZWX/lGuPSoJgXloT8vsXPRIvqJH
- EhPUgYdI+Y6/tDR2YbtgKjyssFEbb02ObqjOs1ecklL7biYrNGTxxRS+43VK2OICIyhXwvhhmeZ
- nqlgs8RQ1j4lEPJS6FAMBDUEnzT4VyR4zrovQVkV2TWshaxqSVmmxT+0PFBsRYFmRq8VpvPHptB
- Nn73wfm5p3VgEVGTbBTkzSyeCut5IvRceIUmORIvAOzw5VVzzJe+Gd26bBpiCdrKK4K3Geu6wm7
- QUC1G4fcqbzUBjCrTTKf1LYXHAO8xwoTjd+9O2vmZzaDqCERAvulRwAj+RQ3lo33ioURGChkEMv
- Og5y5rk2qpk6zePTYfLpiZ8zuzFF169M7eStmI6Z2zst2/rWgWmFHgC9RBlesKZvuNmChTwYVxA
- eGiY99SM78WjnFw==
-X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
- fpr=3108C10F46872E248D1FB221376EB100563EF7A7
+X-MS-Exchange-MessageSentRepresentingType: 1
+X-MS-TrafficTypeDiagnostic: AMBPR04MB021426:EE_|AMVPR04MB12675:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: ca629761-f82f-45d0-8834-2765e9bfca27
+request-id: aa7ecf74-2777-4f4c-a4df-08df5aa1978b
+X-MS-Office365-Filtering-Correlation-Id: aa7ecf74-2777-4f4c-a4df-08df5aa1978b
+X-MS-Exchange-SharedMailbox-RoutingAgent-Processed: True
+X-LD-Processed: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635,ExtAddr
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+ BCL:0;ARA:13230040|23010399003|366016|1800799024|7416014|376014|19092799006|18002099003|22082099003|10067099003|261022105027099003|261021121427099003|261026121527099003|261026140227099003|261009223027099003|261102123227099003|261028144727099003|6133799003|56012099006|11063799006|4143699003;
+X-Microsoft-Antispam-Message-Info:
+ TzIdPsGTO+NSHkSyHNwv+lFrNcoteEvQHsF5ZcfUHvEEjhTIXjLGzUsx6oozhCbnWYL+pr2KVMdq4R5OY/sb01v/TRaGbJSEuJdwmHOH7DaxReo5IFExzJeY+0ltmfD8Pe2qQgR81+yHu/KgN/8Vvck4jeviscn3QobzOSvHlfndVJuJgnjU07bmN//URkKGebK4nGzE8jaS3Lyk/m4jrry8aCfDKUTCFPDZHD0GZ9XD28SghJ2dF/1+of3CnCWrgWIG80yYdaAYFusALY3mkUYEcOiXCHWMteL6k1lsSUKgzIMOERWAUXU1cxDSYZWUvmy6Ods9AYFDKaVKopiqXu3HAhzCrzrJV7pLogaA4POuCn5hCXIV2yXLhrJvdw4DAD1GUmf0T+vmsjtywKPI/rVOC0ooz/jCX3Q/DpKkDh/zgVXy6PyommZe3kqZUuqadS/vMhw2wjqbwddtsXSyQzsA9Qy+OBuNgImVg35wULiGf0m91+8pKF8GM4OtB4JUpyuQvsnrX08o+c+p1mUsg4RuBUel6KVhk9vGF1jmm6SVT79zNmiwbba1K5HRi1cgPRbuL+GKoFw0TPuH/dj1MX94i4Z8GXN/30verz8YCen2lGVHmkynObZpxFjgEvSY
+X-Forefront-Antispam-Report:
+ CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(7416014)(376014)(19092799006)(18002099003)(22082099003)(10067099003)(261022105027099003)(261021121427099003)(261026121527099003)(261026140227099003)(261009223027099003)(261102123227099003)(261028144727099003)(6133799003)(56012099006)(11063799006)(4143699003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+ =?utf-8?B?bTI2dXZJeS85aDlDMkl5MnlNaUJrREF6TzB3S0JZY3VabWdTWHVldjRlcDI4?=
+ =?utf-8?B?aHpKYURSWDM2VG1ZU1VkWWNvbUtVZGxVNm85SDZjd05nRnpBclQ0dWlIb0Z4?=
+ =?utf-8?B?WEc1VTJhWndSYzRDOC93MlFzK1o1SmU0b0VWdnNlanRvZ2RFTFY0MUxRSkpm?=
+ =?utf-8?B?WE5YQjNtcFVJTFVMRXlPN3pTaUNDczk1WitpODJ5NnlUUFMwUUVwaTljWGFO?=
+ =?utf-8?B?TGZ2WTlmNFJzWmN3L3RqQk85eUM3dW15SmliUHNMVU45NjFyUDA0NWJ3VWp1?=
+ =?utf-8?B?TnpLK0Zud0VGdWRWeEc4Q0QrdTZSRm9EenZvRDFLdzZaZ291ZkJPUXNlRTBw?=
+ =?utf-8?B?ZWpvbU1wc0hycE5pcTY1akF3Y2JRTjJnRG41YzFtS0xOZDhjVWxVd3VUR2Zr?=
+ =?utf-8?B?SW1tMWEzYU5WeUVMMHVwbjdtSUk5Vi85ODlSVXBicEJ2aHRjR1RXRmZ4SkIw?=
+ =?utf-8?B?RkhHTGZLQjc0ajA4SVhZVzFxT3pLK0Y3ZHcwd0MyN1diS3A3U0JHcVQ4NVBK?=
+ =?utf-8?B?a2xvZWxPQmdsZUkwU0hScm9NY2VEbGlRZ056Qlp0ZUxjSXdXQ3hRM0xJM0Rx?=
+ =?utf-8?B?YWVvN3h5c3hQcDlQNTBEaEtUT0J4MnBMdVREUTMyQjFRZTZ0aS9VQUxXMEtJ?=
+ =?utf-8?B?VWErUlVadEJ6ZWF6dkU1eTJJSVRLY3hhU2gvNExnSHFUeEJEelNyK3VYUk5T?=
+ =?utf-8?B?TEtEVTdqOG92cTMzdTI1OHk3VXhaZHdycjFIenJ2aG9FVHhWQU8rZlAremZj?=
+ =?utf-8?B?VGRCWHlwZElsbmZGL2RFWnFYN0FkVUR5cGhGMzJ1N3RneVBFSDBQdStTZXlo?=
+ =?utf-8?B?Y3d5cFg1b09ScStWNTRhWVp2b2dwQTRjOHZoZlUydTBtdWhDWThqSThOT3B2?=
+ =?utf-8?B?NlZ3TEc3NUdEcFFBZTYxMmROeE9zamhoWEk4ek5vNW0zV1d6RXhrY1VXQ0Jk?=
+ =?utf-8?B?T2RnM0UyMWVyc2NJTFJhNHphTHlyUDY5enhoWm1nSVFnWFd1RzBUWFB2TGdU?=
+ =?utf-8?B?NWZ6eEdYVVd2alpWc3pXaVF1L2VLTTgyYysxTHh4Zldac1drMkVPY0xNREhv?=
+ =?utf-8?B?clN2b3lBdEF4dWNZNE5UV2xyeWQ1bnY3SzFaeElOc3J3QmpyR1BYWE5CT2p6?=
+ =?utf-8?B?WjRoTGgvTWNXU0xYRmdGUy9qdnB4WUNNNmdZajVpUU9iLzhuWHd2YmtoS3c2?=
+ =?utf-8?B?YVNMek01VUdoVUMwNUt2TXJtUHY2c0J3ZFZJZ29KRUptdHRKbXVsYWo0azVk?=
+ =?utf-8?B?TWxTSVZGM3Ewek9SL2pweGk2RlVrVlk1eCswbHhIU0YwWWtldExUU015Rjhx?=
+ =?utf-8?B?SmwyNzRBOHdJUVQwcVVNWFJPMFFNZ2l5U01DZ1ZLdkhkYmVhQkJrNGdUUU1S?=
+ =?utf-8?B?VVhGTGdRdGRlMWZnN2hGaEJNMytXcXZlY3ArY1NqR1BYajBqTnk1RFR3TTl2?=
+ =?utf-8?B?S0YxWENEb1Q4Y0NNVG1RamUyMWsyeklEQkIrdnQ3YTBwb0hVUXE5K2JpWlJQ?=
+ =?utf-8?B?dmxMVlFaMTR6TDROTUtuMVMrRlFlQk83UkNMWTc3OERQN1V3cW1zTmZVVHBD?=
+ =?utf-8?B?b0RiSkdYQjFnd0tGS000amVnY2Zzc3dZb2ZPbUJyU1NJYkFGb0Y1ekdNdzRt?=
+ =?utf-8?B?QUp6T0RTazJseFV0UlE4U1o4dlRGdytqSWFydUVZVkVTcnM0dE5LNEM3VWJq?=
+ =?utf-8?B?WkJIS1NYcDlGS1FNQWNJLzRhZlhTS0dISHRKOFIraDF4RWN6ZVBSL1RneWVu?=
+ =?utf-8?B?eE9qNXBERWIyMEM4RnF3bExwZFNNRCtIMUNQd1daVmRTTXNkUDRWcHJDdzVR?=
+ =?utf-8?B?dzNWYXZEYkM1SDJnWHFGN1ByYjJHMFQwTU55WklSMkJ5cDRFbjMycUg1a2tC?=
+ =?utf-8?B?bG1lK1lOUDR3bDZaNFB4TEdvYjFseHNkNS9QTUhYYUxoTWlBYVVQenJxdUs0?=
+ =?utf-8?B?bTk4emVwVy96bzhQUTRZQUdzMGN5UG0wbUFoMnplcWJKcGtSQ016bjJtZTNP?=
+ =?utf-8?B?SlZMYVlEcjlZQ0ZCYURaY2U1VFdBQkxUTTZMVnRWOE9qMDAyTko4NStrRnE2?=
+ =?utf-8?B?cnljZUtrSExBM0NOL0x0amJ2MkhkNjd3UEJwWE45L2M1MzYzSXZxU2F5L1l5?=
+ =?utf-8?B?a1p0ODlwNmZISE91WHBWSGY4eG1Za21TN1doUkhTRmhMYkFvOG5ZUE1xdVNo?=
+ =?utf-8?B?M1R3OXRRc3czcnBJdjNOcTZNbXVzaytMenBETGRyMzhXWEIwdGVHTUkvY0sy?=
+ =?utf-8?B?cTFFeHFuOG02cEg4QlF1Q1pBTFFFK25CU3E0SDVmaWxkMXBUcVZOV2Q0NUgr?=
+ =?utf-8?B?dFVQUGgwRzUwcWRzYVFaS3RSRSsxbC9RR3dHOU1BVDVnbC9PWThsZHUrdEsz?=
+ =?utf-8?Q?bmWDH8WybeMerg5o=3D?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: aa7ecf74-2777-4f4c-a4df-08df5aa1978b
+X-MS-Exchange-CrossTenant-AuthSource: AMBPR04MB021426.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 11:50:18.9613
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: AEwVJ4R3+bju2BlJgCgXsdjdlb8zsPswTaPC9BCIXkKf/NfGgqzdRcNQfoKpzTL/b2Ap72BKk8RBLsvIj0ISi70y/C/gYuuV68NaB4qo9UY=
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMVPR04MB12675
 
-From: Oliver Mangold <oliver.mangold@pm.me>
+On 12/10/2026 11:13 PM, Thomas Gleixner wrote:
+> On Thu, Dec 10 2026 at 13:56, Ghennadi Procopciuc via wrote:
+>> +/* The hwirq numbering shown at the top of the file. */
+>> +static struct mru_frame *mru_hwirq_frame(struct mru_msi *msi,
+>> +					 irq_hw_number_t hwirq)
+> 
+> You have 100 characters as I told you before. So please get rid of
+> unnecessary line breaks.
 
-Types implementing these traits can safely convert between an `ARef<T>`
-and an `Owned<T>`.
+Done, v3 uses the 100 column limit, for the code and the comments.
 
-`OwnableIntoShared` provides the infallible conversion from `Owned<T>`
-to `ARef<T>`. `OwnableTryFromShared` provides the fallible conversion
-from `ARef<T>` back to `Owned<T>`, which succeeds only when no `Owned<T>`
-exists for the object and the requirements for creating one are
-satisfied. For a type that does not allow other references to exist
-together with an `Owned<T>`, this means that the `ARef<T>` must be the
-only reference to the object.
+> 
+> Not that I care much, but making these tiny helpers static instead of at
+> least static inline encourages certain compilers to keep them out of line.
+> 
 
-The two conversions are provided by separate traits because not every
-type can provide both. Some types can never become unique again after
-having been shared, and such types can implement `OwnableIntoShared`
-only.
+Done, the helpers are static inline in v3.
 
-This is useful for types which generally are accessed through an `ARef`
-but have methods which can only safely be called when the reference is
-unique, such as `block::mq::Request::end_ok()`.
+>> +/*
+>> + * Every vector has a channel of its own, so the interrupt enable of the
+>> + * channel masks the vector. Unlike the mailbox enable, it does not stop the
+> 
+> Confused: Interrupt enable masks the vector?
+> 
 
-Signed-off-by: Oliver Mangold <oliver.mangold@pm.me>
-[ Andreas: Fix formatting, update documentation, fix error handling in
-  examples. Split `OwnableRefCounted` into two traits. ]
-Co-developed-by: Andreas Hindborg <a.hindborg@kernel.org>
-Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
----
- rust/kernel/owned.rs     | 169 ++++++++++++++++++++++++++++++++++++++++++++++-
- rust/kernel/sync/aref.rs |  18 ++++-
- rust/kernel/types.rs     |   2 +
- 3 files changed, 185 insertions(+), 4 deletions(-)
+Bad wording on my side. The MRU channel is masked, not the MSI-X entry
+of the device: the mask clears the interrupt enable bit of the channel.
+The mailbox enable stays set, so a message that arrives while masked is
+kept and raised on unmask. v3 rewords the comment.
 
-diff --git a/rust/kernel/owned.rs b/rust/kernel/owned.rs
-index 6f08515ac2c6..c32e880bb0c6 100644
---- a/rust/kernel/owned.rs
-+++ b/rust/kernel/owned.rs
-@@ -15,7 +15,13 @@
-     ptr::NonNull, //
- };
- 
--use kernel::types::ForeignOwnable;
-+use kernel::{
-+    sync::aref::{
-+        ARef,
-+        RefCounted, //
-+    },
-+    types::ForeignOwnable, //
-+};
- 
- /// Types that specify their own way of performing allocation and destruction. Typically, this trait
- /// is implemented on types from the C side.
-@@ -28,7 +34,9 @@
- ///
- /// Note: The underlying object is not required to provide internal reference counting, because it
- /// represents a unique, owned reference. If reference counting (on the Rust side) is required,
--/// [`RefCounted`](crate::sync::aref::RefCounted) should be implemented.
-+/// [`RefCounted`] should be implemented. [`OwnableIntoShared`] should be implemented if conversion
-+/// from unique to shared (reference counted) ownership is needed, and [`OwnableTryFromShared`] if
-+/// conversion from shared back to unique ownership is needed.
- ///
- /// # Access model
- ///
-@@ -323,3 +331,160 @@ unsafe fn borrow_mut<'a>(ptr: *mut kernel::ffi::c_void) -> Self::BorrowedMut<'a>
-         unsafe { Pin::new_unchecked(inner) }
-     }
- }
-+
-+/// A trait for types that support converting a unique reference [`Owned<Self>`] into a shared
-+/// reference [`ARef<Self>`].
-+///
-+/// The conversion consumes the [`Owned`], so it cannot fail. Implementing this trait does not make
-+/// the opposite conversion available. Types that can become unique again after having been shared
-+/// can implement [`OwnableTryFromShared`] in addition.
-+///
-+/// # Examples
-+///
-+/// A minimal example implementation of [`OwnableIntoShared`], [`OwnableTryFromShared`],
-+/// [`Ownable`] and its usage with [`ARef`] and [`Owned`] looks like this:
-+///
-+/// ```
-+/// # #![expect(clippy::disallowed_names)]
-+/// # use core::ptr::NonNull;
-+/// # use kernel::alloc::{flags, kbox::KBox};
-+/// # use kernel::sync::aref::{ARef, RefCounted};
-+/// # use kernel::sync::atomic::Acquire;
-+/// # use kernel::sync::Refcount;
-+/// # use kernel::types::{Owned, Ownable, OwnableIntoShared, OwnableTryFromShared};
-+/// // An internally refcounted struct for demonstration purposes.
-+/// //
-+/// // # Invariants
-+/// //
-+/// // - `refcount` counts the live references to the object, so the object is valid while
-+/// //   `refcount` is non-zero.
-+/// // - `Foo` does not allow other references to exist together with an `Owned<Foo>`: while an
-+/// //   `Owned<Foo>` exists, `refcount` is 1 and no `ARef<Foo>` exists.
-+/// struct Foo {
-+///     refcount: Refcount,
-+/// }
-+///
-+/// impl Foo {
-+///     fn new() -> Result<Owned<Self>> {
-+///         // We are just using a `KBox` here to handle the actual allocation, as our `Foo` is
-+///         // not actually a C-allocated object.
-+///         // INVARIANT: We initialize `refcount` to 1, counting the reference held by the
-+///         // returned `Owned<Foo>`. No `ARef<Foo>` exists for the new object.
-+///         let result = KBox::new(
-+///             Foo {
-+///                 refcount: Refcount::new(1),
-+///             },
-+///             flags::GFP_KERNEL,
-+///         )?;
-+///         let result = KBox::into_non_null(result);
-+///         // SAFETY:
-+///         //  - We just allocated the `Self`, thus it is valid until the refcount drops to zero.
-+///         //  - No other pointer to the allocation exists, so this is the only `Owned<Foo>` and
-+///         //    no other reference to the `Foo` exists. Thus access through the `Owned<Foo>` is
-+///         //    sound, and it can be used from any thread that `Foo` can be used from.
-+///         //  - The `Foo` is not moved until it is freed in `dec_ref`.
-+///         Ok(unsafe { Owned::from_raw(result) })
-+///     }
-+/// }
-+///
-+/// // SAFETY: We increment and decrement the refcount each time the respective function is
-+/// // called, and only free the `Foo` when the refcount reaches zero.
-+/// unsafe impl RefCounted for Foo {
-+///     unsafe fn inc_ref(&self) {
-+///         self.refcount.inc();
-+///     }
-+///
-+///     unsafe fn dec_ref(this: NonNull<Self>) {
-+///         // SAFETY: By requirement on calling this function, the refcount is non-zero,
-+///         // implying the underlying object is valid.
-+///         let refcount = unsafe { &this.as_ref().refcount };
-+///         if refcount.dec_and_test() {
-+///             // SAFETY: The refcount reached zero, so by requirement on calling this function
-+///             // no reference to the object remains and it will no longer be used. We can
-+///             // reclaim the allocation by passing ownership back to the [`KBox`], which frees
-+///             // the `Foo` when dropped.
-+///             drop(unsafe { KBox::from_raw(this.as_ptr()) });
-+///         }
-+///     }
-+/// }
-+///
-+/// impl OwnableIntoShared for Foo {
-+///     fn into_shared(this: Owned<Self>) -> ARef<Self> {
-+///         // SAFETY: By the type invariants of `Foo`, an `Owned<Foo>` holds the only reference
-+///         // (refcount 1). We consume the `Owned<Foo>` and transfer the reference to the new
-+///         // `ARef`.
-+///         unsafe { ARef::from_raw(Owned::into_raw(this)) }
-+///     }
-+/// }
-+///
-+/// impl OwnableTryFromShared for Foo {
-+///     fn try_from_shared(this: ARef<Self>) -> Result<Owned<Self>, ARef<Self>> {
-+///         // `this` is a live reference, so the refcount cannot drop below 1, and it can only
-+///         // grow through an existing reference. Thus observing 1 means that `this` is the only
-+///         // reference to the object. The `Acquire` ordering synchronizes with the release
-+///         // decrements of references dropped on other threads.
-+///         if this.refcount.as_atomic().load(Acquire) == 1 {
-+///             // SAFETY: The `Foo` is valid and `this` holds the only reference to it, so we
-+///             // can transfer this last reference to the returned `Owned<Foo>`. No other
-+///             // reference to the `Foo` exists, so this is the only `Owned<Foo>` and access
-+///             // through it is sound. The `Foo` is not moved until it is freed in `dec_ref`.
-+///             // INVARIANT: `refcount` is 1 and we consumed the only `ARef<Foo>`.
-+///             Ok(unsafe { Owned::from_raw(ARef::into_raw(this)) })
-+///         } else {
-+///             Err(this)
-+///         }
-+///     }
-+/// }
-+///
-+/// impl Ownable for Foo {
-+///     unsafe fn release(this: NonNull<Self>) {
-+///         // SAFETY: Using `dec_ref()` from [`RefCounted`] to release is okay, as the refcount is
-+///         // always 1 for an [`Owned<Foo>`].
-+///         unsafe { Foo::dec_ref(this) };
-+///     }
-+/// }
-+///
-+/// let foo = Foo::new()?;
-+/// let foo = ARef::from(foo);
-+/// {
-+///     let bar = foo.clone();
-+///     assert!(Owned::try_from(bar).is_err());
-+/// }
-+/// assert!(Owned::try_from(foo).is_ok());
-+/// # Ok::<(), Error>(())
-+/// ```
-+pub trait OwnableIntoShared: RefCounted + Ownable + Sized {
-+    /// Converts the [`Owned`] into an [`ARef`].
-+    fn into_shared(this: Owned<Self>) -> ARef<Self>;
-+}
-+
-+/// A trait for types that support converting a shared reference [`ARef<Self>`] back into a unique
-+/// reference [`Owned<Self>`].
-+///
-+/// The conversion can only succeed when no [`Owned`] exists for the object, and when the
-+/// requirements for creating one are satisfied, so it is fallible. For a type that does not allow
-+/// other references to exist together with an [`Owned`], this means that the [`ARef`] must be the
-+/// only reference to the object. See the *Access model* section of [`Ownable`].
-+///
-+/// Not all types that implement [`OwnableIntoShared`] are able to become unique again after having
-+/// been shared, so this capability is provided by a separate trait.
-+///
-+/// # Examples
-+///
-+/// See the example for [`OwnableIntoShared`].
-+pub trait OwnableTryFromShared: RefCounted + Ownable + Sized {
-+    /// Checks if the [`ARef`] can be converted to an [`Owned`] and converts it if that is the case.
-+    /// Otherwise it returns an [`ARef`] to the same underlying object.
-+    fn try_from_shared(this: ARef<Self>) -> Result<Owned<Self>, ARef<Self>>;
-+}
-+
-+impl<T: OwnableTryFromShared> TryFrom<ARef<T>> for Owned<T> {
-+    type Error = ARef<T>;
-+    /// Tries to convert the [`ARef`] to an [`Owned`] by calling
-+    /// [`try_from_shared()`](OwnableTryFromShared::try_from_shared). In case the conversion is not
-+    /// possible, it returns an [`ARef`] to the same underlying object.
-+    #[inline]
-+    fn try_from(b: ARef<T>) -> Result<Owned<T>, Self::Error> {
-+        T::try_from_shared(b)
-+    }
-+}
-diff --git a/rust/kernel/sync/aref.rs b/rust/kernel/sync/aref.rs
-index a0b9ec8b89e9..ff62559e66df 100644
---- a/rust/kernel/sync/aref.rs
-+++ b/rust/kernel/sync/aref.rs
-@@ -26,7 +26,11 @@
- 
- use crate::{
-     prelude::*,
--    types::ForeignOwnable, //
-+    types::{
-+        ForeignOwnable,
-+        OwnableIntoShared,
-+        Owned, //
-+    }, //
- };
- 
- /// Types that are internally reference counted.
-@@ -40,7 +44,10 @@
- /// Note: Implementing this trait allows types to be wrapped in an [`ARef<Self>`]. It requires an
- /// internal reference count and provides only shared references. If unique references are
- /// required, [`Ownable`](crate::types::Ownable) should be implemented, which allows types to be
--/// wrapped in an [`Owned<Self>`](crate::types::Owned).
-+/// wrapped in an [`Owned<Self>`](crate::types::Owned). Implementing the trait
-+/// [`OwnableIntoShared`] allows converting a unique reference into a shared one (i.e.
-+/// [`Owned<Self>`](crate::types::Owned) into [`ARef<Self>`]), and implementing
-+/// [`OwnableTryFromShared`](crate::types::OwnableTryFromShared) allows converting back.
- ///
- /// # Safety
- ///
-@@ -220,6 +227,13 @@ fn from(b: &T) -> Self {
-     }
- }
- 
-+impl<T: OwnableIntoShared> From<Owned<T>> for ARef<T> {
-+    #[inline]
-+    fn from(b: Owned<T>) -> Self {
-+        T::into_shared(b)
-+    }
-+}
-+
- impl<T: RefCounted> Drop for ARef<T> {
-     fn drop(&mut self) {
-         // SAFETY: The type invariants guarantee that the `ARef` owns the reference we're about to
-diff --git a/rust/kernel/types.rs b/rust/kernel/types.rs
-index b23e1d60cdd6..b27ef9c7cf33 100644
---- a/rust/kernel/types.rs
-+++ b/rust/kernel/types.rs
-@@ -20,6 +20,8 @@
- 
- pub use crate::owned::{
-     Ownable,
-+    OwnableIntoShared,
-+    OwnableTryFromShared,
-     Owned, //
- };
- 
+>> +static void mru_msi_handler(struct irq_desc *desc)
+>> +{
+>> +	struct mru_frame *frame = irq_desc_get_handler_data(desc);
+>> +	struct irq_chip *chip = irq_desc_get_chip(desc);
+>> +	struct mru_msi *msi = frame->msi;
+>> +	bool pending = false;
+>> +	unsigned int chan;
+>> +
+>> +	chained_irq_enter(chip, desc);
+> 
+> As I said before:  guard_chained_irq()
+> 
 
--- 
-2.54.0
+v2 kept chained_irq_enter()/exit() because the guard was not in its
+base. v3 drops the chained handler altogether, see below.
 
+> If at all. Carefully read:
+> 
+>     https://lore.kernel.org/lkml/87bj6ti456.ffs@fw13/
+> 
 
+I read it, and the demultiplexing documentation in your setup/teardown
+series [1]. v3 drops the chained handler. The SPI of each MRU is
+requested with request_irq() and IRQF_NO_THREAD from the init() callback
+of the domain, before the domain is published, as the example there
+shows.
+
+[1] https://lore.kernel.org/r/20261211162752.390735087@kernel.org
+
+>> +static int mru_msi_init_frame(struct mru_msi *msi, struct mru_frame *frame,
+>> +			      struct device_node *np)
+>> +{
+>> +	struct device *dev = msi->dev;
+>> +	void __iomem *base;
+>> +	struct resource res;
+> 
+> I gave you a link to the coding style document. 
+> 
+
+Sorry, fixed. I also checked the other functions.
+
+>> +	unsigned int chan;
+>> +	struct clk *clk;
+>> +	int ret;
+>> +
+>> +	frame->irq = of_irq_get(np, 0);
+>> +	if (frame->irq <= 0)
+>> +		return dev_err_probe(dev, frame->irq ?: -ENXIO,
+>> +				     "%pOF: cannot get the interrupt\n", np);
+> 
+> No?
+> 
+
+Right, the bracket rule. In v3 the statement fits on one line. I fixed
+the same pattern in the affinity warning too.
+
+>> +static int mru_msi_create_domain(struct mru_msi *msi)
+>> +{
+>> +	struct irq_domain_info info = {
+>> +		.fwnode		= dev_fwnode(msi->dev),
+>> +		.size		= msi->nvectors,
+>> +		.ops		= &mru_msi_domain_ops,
+>> +		.host_data	= msi,
+>> +	};
+>> +
+>> +	msi->domain = msi_create_parent_irq_domain(&info, &mru_msi_parent_ops);
+>> +	if (!msi->domain)
+>> +		return dev_err_probe(msi->dev, -ENOMEM,
+>> +				     "failed to create the MSI parent domain\n");
+>> +
+>> +	return 0;
+>> +}
+>> +
+>> +static int mru_msi_probe(struct platform_device *pdev)
+>> +{
+>> +	struct device *dev = &pdev->dev;
+>> +	unsigned int nframes, i = 0;
+>> +	struct mru_msi *msi;
+>> +	int ret;
+>> +
+>> +	nframes = of_get_available_child_count(dev->of_node);
+>> +	if (!nframes)
+>> +		return dev_err_probe(dev, -ENODEV, "no MRU instance\n");
+>> +
+>> +	msi = devm_kzalloc_flex(dev, *msi, frames, nframes);
+>> +	if (!msi)
+>> +		return -ENOMEM;
+>> +
+>> +	msi->dev = dev;
+>> +	msi->nframes = nframes;
+>> +	msi->nvectors = nframes * MRU_NUM_CHANS;
+>> +
+>> +	msi->used = devm_bitmap_zalloc(dev, msi->nvectors, GFP_KERNEL);
+>> +	if (!msi->used)
+>> +		return -ENOMEM;
+>> +
+>> +	for_each_available_child_of_node_scoped(dev->of_node, child) {
+>> +		msi->frames[i].index = i;
+>> +		ret = mru_msi_init_frame(msi, &msi->frames[i], child);
+>> +		if (ret)
+>> +			return ret;
+>> +
+>> +		i++;
+>> +	}
+>> +
+>> +	ret = mru_msi_create_domain(msi);
+>> +	if (ret)
+>> +		return ret;
+>> +
+>> +	/* The handlers use the domain, so they are installed last. */
+>> +	for (i = 0; i < nframes; i++) {
+>> +		struct mru_frame *frame = &msi->frames[i];
+>> +		unsigned int cpu;
+>> +
+>> +		irq_set_chained_handler_and_data(frame->irq, mru_msi_handler,
+>> +						 frame);
+>> +
+>> +		if (IS_ENABLED(CONFIG_SMP)) {
+>> +			cpu = cpumask_local_spread(i, NUMA_NO_NODE);
+>> +			ret = irq_set_affinity(frame->irq, cpumask_of(cpu));
+>> +			if (ret)
+>> +				dev_warn(dev, "MRU%u: cannot set the SPI affinity: %d\n",
+>> +					 i, ret);
+>> +		}
+>> +	}
+> 
+> This ordering is broken. The domain is published and interrupts can be
+> requested and enabled _before_ you establish the demux handler. So an
+> edge interrupt in the underlying frame->interrupt can be lost.
+
+Right. In v3 the SPIs are requested from the init() callback of the
+domain, which runs before the domain is published. At that point every
+channel is reset, with its mailbox and interrupt disabled, so no vector
+can fire until it is allocated and unmasked through the domain.
+
+Regards,
+Ghennadi
