@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797378108;
-	b=k/H8z7Se6R42ilPu0HqpbqYMp5ajR+Kc3f8+OI8ALIrJlO9CJKx0Iwac6zAdrP/ytfUc
-	 T6xtuvxqPKB8GGHTmxqKZdFOiRMH9dNbAlGwb4MM5GmGnSJGpjN4a4+abT24MlZMReyso
-	 v7ji9IB068f1ZphYaVK+PyJ0pCQMLlneooR7dkv4FGbUnZ3o4CVKsSdW+pry3nC5Yf/TB
-	 WFZ4ukfZSVU0IvRSMqTsWOu2KvkzoHN+G+ZEhgH1B/ndb31AM54tzOdj/Q8vofVVy+Nzm
-	 XrU/ZWlk2EzXqOJALbKQOQnu1QJZMBECHzxlR98lqjCdzpFCldYjfVkmoM2RLrtKa9A==
+	t=1797378114;
+	b=Ukq2jtmRiM5luoRvpiF0YFh1/F9uPJBiv+p4GKEfc7I1uacI+aOpTXpsLEWG6eoArMe3
+	 BE6Iw8ZIKiTXcebnD3Sbv1PNHbO7bTy5nKWZNqnkqIR45t83PhQhcpdMOp7BbrqWKsxfz
+	 5C6czM6t9U1Bo148sNTJGSZ7HzrkYaXHupwO5F0ZSmM6oiuH6eqjqHWsoAII4bGFUNBMa
+	 dqyABBHxJHfosJAj93dMkyxP7m/leiLpoOcc4XTuo0jLSKYGYmkaMymjQEhJlHcTI10+z
+	 16ek6eILjJaDgH6sXdeOCRDLAII3z9VyTb0hnK5UzCzho9WPtljpFID2n/R4hRAxyeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797378108;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797378114;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=uaIOt5QQHiUhu8DdRGrrtaYwBDDUnjqMu/3G/Y5tEhc=;
-	b=a6MRj+CXIKFdzuWk7FUiUVdIRtaFJmXmgy7OUuBjD+fbfjqqUwU+mzqPKdUYcz4MkAx5
-	 yl3fshxHRo93WWaFMuewyjZyvb9wOTE4RUsssO/2H24FCluB9mVbuJxiMfpd/u+Ezf1kl
-	 R6+TQGC4mJDs4qmd36uQz3xqCHT2psRF+OJsfm11EwF8OP7vTm9knSsWQ8pvfhaVGNudq
-	 8BYAQ4nc2MLzTKoZhVZvxBRUMrMBY/ea3y5ueAVwvneTYn9LRyUakDwPJqORi2BG/BKuP
-	 CK42jz5DSr0gCmn5RK3eSkA5uwwmDmtU54DCGKauw1vphc1XN6i6QCIAY5N3jZGUjxg==
+	bh=xhlRkH7HCVqahaH55e7jZ87jnqkekIOKw7jLLUF5I5Q=;
+	b=xYUE15OFM6wV0fwwH6fF9uc/ue68I02JMedlILgUdIHduF4dNY9qlzCymD31mijYhOz/
+	 eEbH1lDCpopa16OlWEZBc4Cu0C0Pg9S4AC2ajUKrl0atArQBOM9OEdUhZWqjk3xVAVXGv
+	 7HffhAYCBuU4psn3dBy/fmdKwX5qtsMEeQI6uvSHIsnafNbiOkRVhrDYARFq1Nwe9JOzQ
+	 W5XbTt0JAOfUG/5QbIoDRc8Eus5kdO3ZH6KhTWvfh5d4Arl6ZbSE/YnSLRGhkdy68AoVZ
+	 L1puBA+cM8sJQ+/WMkCqSSZtJyZso9VHdDaCLkYi7X3MSlz10SJ0eP3zOm7FodIdwoA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YKe3oydq;
-	arc=none smtp.remote-ip=209.85.219.52
-Received: from mail-qv1-f52.google.com (mail-qv1-f52.google.com [209.85.219.52])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T+b9lPDK;
+	arc=none smtp.remote-ip=209.85.160.180
+Received: from mail-qt1-f180.google.com (mail-qt1-f180.google.com [209.85.160.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3802606A338
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:41:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3802606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98904606A689
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:41:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98904606A689
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=YKe3oydq
-Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-92125687442so12548096d6.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:41:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=T+b9lPDK
+Received: by mail-qt1-f180.google.com with SMTP id d75a77b69052e-560211b9935so13195481cf.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:41:53 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797378107; x=1797982907; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797378112; x=1797982912; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=uaIOt5QQHiUhu8DdRGrrtaYwBDDUnjqMu/3G/Y5tEhc=;
-        b=YKe3oydqXJR4sjQ5dVsC5+jLS/OkIVoZEvFqvEhnppUGstOxJZHYP0EYcKnNPOqx21
-         7Ke4iGOWwSWYEIj44cNqSN3cmVPeVixuPKhiT0uyM4V+wKBk9nuwwzraitF8gCB7moqd
-         oQzj3Dt/x+zZZslMQ6JDqNww5+uWKHBlmyg8CqcQ6ED1iup2cGaP8VcNIJ8ffnrBXJGk
-         Kd/himZt18g1Rt1rD29lnN8HxonFbvEGp1F65gubo0vmhKeWrMAcYI5kZgLQ5QoT5JeB
-         LcV5uqPc4cuDREhWgcryM0dmg4YrqyswCWWRu9n7WxFvWnsA6CZ1gcYaT3uYDYowIVRX
-         fcAg==
+        bh=xhlRkH7HCVqahaH55e7jZ87jnqkekIOKw7jLLUF5I5Q=;
+        b=T+b9lPDKro/hjqltIMNiNIEIcmojvixuXkPOz2oB87fOk4LO9SICWDISU46Wf4t2np
+         gvJqrndESTVocK0CJ9fsSzmuxarFVItvgJA1anlcnOazr4/mYcsVJ+qYPKwoDSm+0zQo
+         7Pa9SZW/bNEg5536hUKvWdBWgu0EsxZK/Y10f02xx7aD6dXpo72vJWiJ359X+2uFYip3
+         YLyfo/zB7A9gkkBnJr8hVX/NpbLYxe51216E1GskkMMKwgwP1rDw+lxfRUvlA40Auzpc
+         YQ+aGXAqmrr7mHExZ9PEIN97SW0Zd69KXSM3RTDA6VM72yJs8rRqwSLCVymGm4tuxI1S
+         co1g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797378107; x=1797982907;
+        d=1e100.net; s=20260707; t=1797378112; x=1797982912;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=uaIOt5QQHiUhu8DdRGrrtaYwBDDUnjqMu/3G/Y5tEhc=;
-        b=mGPMiLQcckL8AY5i7RBsqx/Gc0BxqWH0Ddm03J4RTaE4NnAFWZPxP5kaTcUtYaFlwd
-         LmeEb9l7xLAy+mffNfqjwLta/CWwgkiLoMQCsQZ7nEMPN2oAnGfv9nCTmlJikPbjIV97
-         bVY52cwxU4Z3HdXJJL3/FVNa1WEBt2ewBhZTwJ4GlxTYXfH4bHNEBRdvUs8XG3KOUU+u
-         6PG+kA+hu/CbZ3Ydrz6eZAwjmhSMagA3kk6kewuYuwzDLy2SEovpBhf8safc/YIXzved
-         IjJEKW5V6GueSNlEPxbgTt7NjzIdF4vQQFiHAMRwqeag7hpKLzykBY4ZgxhaInuoLiai
-         zIcQ==
-X-Forwarded-Encrypted: i=1; AL+hErHK8dzJ6Df9AWfpbULetIgnzs/kAE0xW1UTmg5dDVhNUgRcaATVWIW14K+raxNi6OkzJ7P3QUuRtBa+Vas=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG57rtIdQFW8n1w9aY9XiqRWotpbUGMRR6pAfEZO2yTjuAdlGTC
-	UIzCUF1gkGWY/VPrT4jhrzagov4Urq16unxGyAetU9U35PsPu3QAvTRN
-X-Gm-Gg: AZFdTZc7uYL6ubWCgeC4g7Z8zK/Mj6VhtXzNTjK14BBtxYs/9WC1J4kN6uKzj6WRo4c
-	OzqCawvihFr+ofUDXtD2puPUCOycQHJsQpd5HYqM7/deP+ECZNDOyPpUbYyh3psTCLoO3ZiOzw5
-	9/614MMWjokOo8Dyx2ZYmDq08r8x39HeBtlJ7p1LxIlQBGvP3X6q3P/DObk2C07s1gGXhptf5ui
-	UIh/OQTgL4+3lIeBVIkn8/jZVOOPPmPWGB5SvrOfseqE3DMfMkwLHuMZ+8JTgdKpyPG3NmRxKsO
-	ySSMXjV2Xq4EKTztuKKfCQSCAE2iNeM79FksBm9PoA8ivRBpHWVWUrLhTpXcN8MovyONgpxGvna
-	Y3ANKHMdQQPH6bCqEiPcNN/YLuUdz1qg2Fez76xxm1GRyB7Y2M9AWUO7eDPE6f35UlVJyIX87mp
-	KDyfEMuzbHKaUurNEqDu+U1YlAaxVrIbGUMqj0Kts5QW1z7HiIfdJbujx+M78jwCtWkCWUEpjom
-	VirsoKKbEH0mb96WfmIDAeolqN7WyPWSiQRSCBIePZv+0KMt3IRmXLJ59aSM12IXlFuznjpOwSo
-	86CMUUqx+8uTxXO+obU1oiJ0epK2zreSLRgVFaFgWomBV/Li
-X-Received: by 2002:a05:6214:4a05:b0:921:2a52:7961 with SMTP id 6a1803df08f44-92436681c5bmr11107956d6.11.1797378106721;
-        Tue, 15 Dec 2026 15:41:46 -0800 (PST)
-Received: from localhost ([2a03:2880:31ff:2b::])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924357fc1d7sm5927016d6.21.2026.12.15.15.41.46
+        bh=xhlRkH7HCVqahaH55e7jZ87jnqkekIOKw7jLLUF5I5Q=;
+        b=dlaQV0LBPxvI8NxyxML6by4psESoLCOkqOvQeQRJZGmw78Qsuk7LcdS0pBdwBaqOB3
+         fWOSRNoL0HsZf4bGQnwkvN3Uc2sibg8C3Tqo7CM9PJYyZg4gm2PH2uAJNWRIMmnum7uW
+         1kCxcGVD5v/9k2st1CH6XRVcsOjjMLJE/i00yWcGJb9NM99w/EeIMyZW08JFimi6C5Xt
+         5XCXnsRKjrsHUEt+13FiznP/1U71IeNSx32fijvONIERc4s4xIKTL1SIFs9ME/G7UJ1V
+         fKr5tfQMn5r/BXqbt5TVxjQrBU0+QxMO6ed588KCY0Mjqqr56K9797HbhK822ErqRJv3
+         HGuA==
+X-Forwarded-Encrypted: i=1; AL+hErHEidI33o1z847iN2kcVZA9jxmc9C5TIoThzI8XVj0+PyEYx2+rGXEM//6zLyDI2RIKAiazw6v3JCCwMTs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGxbTRHWbAMIYreaD6px84Y1F5v3RsHsLzkEhsGW6dPyKNEdqsi
+	lWI/jav5ZeSX4ZZu8ScqkincaDbyCjqC66yn6sU+7RM+5oCrQDgMfGQk
+X-Gm-Gg: AZFdTZdAQTz6C9+FmGu0fepKCddkG56re/KdprToVoAemkkMwNQn0CrBU/zOu22HVd7
+	z3RpyzyfPWpWJnwahdTTAZ1JTnCgy27A5Q8tLGWjQumbtK8i9HfEL8tO+K4F91RxhBLefWbBJD5
+	tSF8J2AZMMMXGHK3fzwutTYms3gvJtx/RSNFFrsFnUztGpUgzKr+eyh7sy0PYI9a8P+37PWRIkM
+	dZGUrR0XalpplIA4YZp3m+3Y4Pdt8CFTzVvHgVBsH9GE5emd1e1pfO+7C30hopxQ0wZs+OsLYJe
+	MzE3yBfjINrl96KvrKgpTwLcvVinpIYifNi9ukruGTTecmYbR0DII2et6lXRisJfSb/BuM6ijMD
+	C7ezJVAQZKivBINIMOyGv1ZvJsrmk5sQ+YBaiKqqx0yIkmwypx2djyXG2/AYh7OsAkYyqKFZ1Bg
+	qRYuROZ/BKn3nAY3TQVzID2RbyJQe9WVm6f1kQ25TGWJ1I366kYOdd0j+1a1mXf9sBkwX+crsJS
+	MK0sPdB984tcySmW40ON7R23WBWUdgyDBxJinjLY5eyey2jaPir856J072AUqq16rIa/z0JEqCV
+	maOh6xpN2EHx6571UPLTPZPsEdw=
+X-Received: by 2002:a05:622a:4d8a:b0:532:caba:3ade with SMTP id d75a77b69052e-5603dc94a7dmr18478401cf.28.1797378112557;
+        Tue, 15 Dec 2026 15:41:52 -0800 (PST)
+Received: from localhost ([2a03:2880:31ff:38::])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e09dd98sm6178771cf.10.2026.12.15.15.41.51
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:41:46 -0800 (PST)
+        Tue, 15 Dec 2026 15:41:51 -0800 (PST)
 From: Mohsin Bashir <mohsin.bashr@gmail.com>
 To: netdev@vger.kernel.org
 Cc: andrew+netdev@lunn.ch,
@@ -91,9 +91,9 @@ Cc: andrew+netdev@lunn.ch,
 	dw@davidwei.uk,
 	linux-kselftest@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net-next v3 04/11] selftests: drv-net: tc_flower_police: Test the policed rate and its scope
-Date: Tue, 15 Dec 2026 15:41:29 -0800
-Message-ID: <20261215234136.574254-5-mohsin.bashr@gmail.com>
+Subject: [PATCH net-next v3 07/11] selftests: drv-net: tc_flower_police: Test multiple policers
+Date: Tue, 15 Dec 2026 15:41:32 -0800
+Message-ID: <20261215234136.574254-8-mohsin.bashr@gmail.com>
 X-Mailer: git-send-email 2.53.1
 In-Reply-To: <20261215234136.574254-1-mohsin.bashr@gmail.com>
 References: <20261215234136.574254-1-mohsin.bashr@gmail.com>
@@ -110,217 +110,145 @@ Content-Transfer-Encoding: 8bit
 
 From: Mohsin Bashir <hmohsin@meta.com>
 
-Police offload is only useful if matching traffic is held to the configured
-rate and other traffic is left alone. Add police_rate to verify that UDP
-sent at twice the police rate arrives at the police rate, and
-police_isolation to verify that traffic to another address of the device is
-not limited.
+With more than one rule installed, the device has to keep the policers
+apart, share them when asked to, and apply them in priority order. Add
+police_independent, police_shared_action and police_priority to verify each
+of these.
 
-The rate is measured on the receiver, scaled from the UDP payload to the IP
-packet size that act_police counts, and must be within 10%. link_baseline
-measures the unpoliced rate, and the policing tests skip if it does not
-reach the offered rate, so a slow link is not mistaken for a working
-policer.
+The two flows run at the same time, so that each policer is busy while the
+other one is. The second flow starts slightly later, so with a shared
+action the sum reads a few percent high, within the 10% tolerance. A shared
+policer does not guarantee a fair share, so each flow offers 80% of the
+police rate. One flow alone stays below the 10% tolerance, while the two
+together still exceed the rate. A device that rejects shared or overlapping
+rules is reported as an expected failure.
 
 Signed-off-by: Mohsin Bashir <hmohsin@meta.com>
 ---
- .../drivers/net/hw/tc_flower_police.py        | 156 +++++++++++++++++-
- 1 file changed, 152 insertions(+), 4 deletions(-)
+ .../drivers/net/hw/tc_flower_police.py        | 99 ++++++++++++++++++-
+ 1 file changed, 98 insertions(+), 1 deletion(-)
 
 diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-index 25839a713170..47d56e498141 100755
+index 95f99bf0e199..0940a25c29f3 100755
 --- a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 +++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
-@@ -3,14 +3,24 @@
- """Test HW offload of tc-flower rules with a police action on ingress."""
- 
- import ipaddress
-+import json
-+import random
- import tempfile
- import time
- from lib.py import ksft_run, ksft_exit, ksft_pr
--from lib.py import ksft_eq
-+from lib.py import ksft_eq, ksft_ge
- from lib.py import CmdExitFailure, KsftSkipEx, KsftXfailEx, KsftFailEx
--from lib.py import NetDrvEpEnv
-+from lib.py import Iperf3Runner, NetDrvEpEnv
+@@ -14,6 +14,7 @@ from lib.py import CmdExitFailure, KsftSkipEx, KsftXfailEx, KsftFailEx
+ from lib.py import Iperf3Runner, NetDrvEpEnv
  from lib.py import set_ethtool_feat
--from lib.py import cmd, defer, ethtool, tc
-+from lib.py import cmd, defer, ethtool, ip, tc
-+
-+
-+RATE_MBIT = 100
-+TOLERANCE = 0.10
-+OFFERED_MBIT = 2 * RATE_MBIT
-+MEASURE_SEC = 5
-+UDP_PAYLOAD = 1200
-+IP6_PKT_LEN = UDP_PAYLOAD + 8 + 40
+ from lib.py import cmd, defer, ethtool, ip, tc
++from lib.py import rand_ports
  
  
- def _setup_clsact(cfg):
-@@ -36,6 +46,27 @@ def _local_prefix(cfg):
-     return net
+ RATE_MBIT = 100
+@@ -381,6 +382,99 @@ def police_params(cfg, action, expect):
+     _check_rate(got, expect, "policed flow")
  
  
-+def _dev_addrs(cfg):
-+    addrs = ip(f"-6 addr show dev {cfg.ifname}", json=True)[0]
-+    return {a["local"] for a in addrs.get("addr_info", [])}
-+
-+
-+def _add_secondary_addr(cfg, want=None):
-+    net = _local_prefix(cfg)
-+
-+    taken = _dev_addrs(cfg)
-+    hosts = range(1, min(net.num_addresses, 1 << 16))
-+    for i in random.sample(hosts, len(hosts)):
-+        addr = str(net[i])
-+        if addr not in taken and (want is None or want(addr)):
-+            break
-+    else:
-+        raise KsftSkipEx("No free address in LOCAL_PREFIX_V6")
-+    ip(f"-6 addr add {addr}/128 dev {cfg.ifname} nodad")
-+    defer(ip, f"-6 addr del {addr}/128 dev {cfg.ifname}")
-+    return addr
-+
-+
- def _police(rate_mbit):
-     return (f"action police rate {rate_mbit}mbit burst 1m "
-             "conform-exceed drop/ok")
-@@ -79,6 +110,80 @@ def _ctrl_rule(cfg, i=0):
-     return f"protocol ipv6 flower dst_ip {net[i + 1]}"
- 
- 
-+def _payload_mbit(mbit):
-+    # iperf3 rates only count the UDP payload
-+    return round(mbit * UDP_PAYLOAD / IP6_PKT_LEN, 3)
-+
-+
-+def _iperf3(cfg, dst_addr, bw_mbit):
-+    runner = Iperf3Runner(cfg, server_ip=dst_addr)
-+    server = runner.start_server(json=True)
-+    done = False
++def _iperf3_flows(cfg, dsts, bw_mbit):
++    runners = [Iperf3Runner(cfg, port=port, server_ip=dst)
++               for dst, port in zip(dsts, rand_ports(len(dsts)))]
++    servers, clients = [], []
 +    try:
-+        runner.start_client(duration=MEASURE_SEC, omit=1,
-+                            udp_mbit=_payload_mbit(bw_mbit),
-+                            length=UDP_PAYLOAD)
-+        done = True
++        for runner in runners:
++            servers.append(runner.start_server(json=True))
++        for runner in runners:
++            clients.append(runner.start_client(background=True,
++                                               duration=MEASURE_SEC, omit=1,
++                                               udp_mbit=_payload_mbit(bw_mbit),
++                                               length=UDP_PAYLOAD))
++        for proc in clients:
++            proc.process(terminate=False, timeout=MEASURE_SEC + 15)
++        for proc in servers:
++            proc.process(terminate=False, fail=False, timeout=5)
 +    except CmdExitFailure as ex:
 +        out = f"{ex.cmd.stderr} {ex.cmd.stdout}"
 +        raise KsftFailEx(f"iperf3 failed: {out}") from ex
 +    finally:
-+        server.process(terminate=not done, fail=False, timeout=5)
-+    return _rx_mbit(server.stdout)
++        for proc in clients + servers:
++            if proc.ret is None:
++                proc.process(terminate=True, fail=False, timeout=5)
++    return [_rx_mbit(server.stdout) for server in servers]
 +
 +
-+def _rx_ivals(out):
-+    try:
-+        res = json.loads(out)
-+        if "error" in res:
-+            raise KsftFailEx(f"iperf3 server: {res['error']}")
-+        return [(i["sum"]["seconds"],
-+                 i["sum"]["bytes"] * IP6_PKT_LEN / UDP_PAYLOAD)
-+                for i in res["intervals"]
-+                if not i["sum"].get("omitted")]
-+    except (ValueError, KeyError) as ex:
-+        raise KsftFailEx(f"iperf3 server output: {out}") from ex
-+
-+
-+def _rx_mbit(out):
-+    ivals = _rx_ivals(out)
-+    secs = sum(secs for secs, _ in ivals)
-+    rx_bytes = sum(rx_bytes for _, rx_bytes in ivals)
-+    return rx_bytes * 8 / secs / 1e6 if secs else 0
-+
-+
-+def _check_rate(got, expect, what):
-+    low, high = expect * (1 - TOLERANCE), expect * (1 + TOLERANCE)
-+    ksft_ge(high, got, f"{what} above the expected {expect:.0f} Mbit/s")
-+    ksft_ge(got, low, f"{what} below the expected {expect:.0f} Mbit/s")
-+    return low <= got <= high
-+
-+
-+def _check_unpoliced(got, rate_mbit, what):
-+    ksft_ge(got, rate_mbit * (1 + TOLERANCE), f"{what} looks policed")
-+
-+
-+def _get_baseline(cfg):
-+    if cfg.baseline is None:
-+        cfg.require_ipver("6")
-+        cfg.baseline = _iperf3(cfg, cfg.addr_v["6"], OFFERED_MBIT)
-+        ksft_pr(f"Unpoliced UDP rate {cfg.baseline:.0f} Mbit/s")
-+    return cfg.baseline
-+
-+
-+def _check_baseline_rate(cfg):
-+    want = OFFERED_MBIT * (1 - TOLERANCE)
-+    baseline = _get_baseline(cfg)
-+    if baseline < want:
-+        raise KsftSkipEx(f"Baseline rate {baseline:.0f} Mbit/s too low, "
-+                         f"need {want:.0f} Mbit/s")
-+
-+
-+def _dst_ip_rule(cfg):
-+    dst = _add_secondary_addr(cfg)
-+    return f"protocol ipv6 flower dst_ip {dst}", dst
-+
-+
- def offload_flags(cfg):
-     """
-     Check that a skip_sw police rule is offloaded and reported in_hw, and
-@@ -155,11 +260,54 @@ def police_no_leak(cfg):
-     ksft_eq(refill, full, "Rules taken after the flush")
- 
- 
-+def link_baseline(cfg):
++def police_independent(cfg):
 +    """
-+    Measure the unpoliced UDP rate, so that the policing tests can skip if
-+    the link is too slow to tell policed traffic from unpoliced.
++    Check that two rules with their own police actions each enforce their
++    own rate.
 +    """
-+    if not _get_baseline(cfg):
-+        raise KsftFailEx("No UDP traffic received")
++    _setup_clsact(cfg)
++    rule1, dst1 = _dst_ip_rule(cfg)
++    rule2, dst2 = _dst_ip_rule(cfg)
++
++    _check_baseline_rate(cfg)
++    _add_filter(cfg, rule1, _police(RATE_MBIT // 4), pref=10)
++    _add_filter(cfg, rule2, _police(RATE_MBIT // 2), pref=11)
++
++    got1, got2 = _iperf3_flows(cfg, [dst1, dst2], OFFERED_MBIT // 2)
++    _check_rate(got1, RATE_MBIT // 4, "first filter")
++    _check_rate(got2, RATE_MBIT // 2, "second filter")
 +
 +
-+def police_rate(cfg):
++def police_shared_action(cfg):
 +    """
-+    Check that UDP sent at twice the police rate to the destination IP of
-+    a rule is limited to that rate.
++    Check that two rules sharing a police action index are limited together
++    to a single rate. The policer does not guarantee a fair share, so each
++    flow offers less than the rate, which is then only reached if both
++    rules use the policer.
++    """
++    _setup_clsact(cfg)
++    rule1, dst1 = _dst_ip_rule(cfg)
++    rule2, dst2 = _dst_ip_rule(cfg)
++    index = 1
++    while not cmd(f"tc actions get action police index {index}",
++                  fail=False).ret:
++        index += 1
++
++    _check_baseline_rate(cfg)
++    _add_filter(cfg, rule1, _police(RATE_MBIT, extra=f"index {index}"),
++                pref=10)
++    added, err = _try_filter(cfg, rule2, f"action police index {index}",
++                             pref=11)
++    if not added:
++        _xfail_rejected(cfg, err, 11, "Shared police action")
++
++    total = sum(_iperf3_flows(cfg, [dst1, dst2], RATE_MBIT * 4 // 5))
++    _check_rate(total, RATE_MBIT, "aggregate of shared action")
++
++
++@ksft_variants([
++    KsftNamedVariant("slow_first", 10, 20, RATE_MBIT // 2),
++    KsftNamedVariant("fast_first", 20, 10, RATE_MBIT),
++])
++def police_priority(cfg, slow_pref, fast_pref, expect):
++    """
++    Check that of two rules with the same match, the one with the lower
++    priority value decides, whichever of them is installed first.
 +    """
 +    _setup_clsact(cfg)
 +    rule, dst = _dst_ip_rule(cfg)
-+
 +    _check_baseline_rate(cfg)
-+    _add_filter(cfg, rule, _police(RATE_MBIT), pref=10)
-+    _check_in_hw(cfg, 10)
++
++    _add_filter(cfg, rule, _police(RATE_MBIT // 2), pref=slow_pref)
++    added, err = _try_filter(cfg, rule, _police(RATE_MBIT), pref=fast_pref)
++    if not added:
++        _xfail_rejected(cfg, err, fast_pref, "Second rule with the same match")
 +
 +    got = _iperf3(cfg, dst, OFFERED_MBIT)
-+    _check_rate(got, RATE_MBIT, "matching flow")
-+
-+
-+def police_isolation(cfg):
-+    """
-+    Check that traffic to another address of the device is not policed.
-+    """
-+    _setup_clsact(cfg)
-+    rule, _ = _dst_ip_rule(cfg)
-+
-+    _check_baseline_rate(cfg)
-+    _add_filter(cfg, rule, _police(RATE_MBIT), pref=10)
-+
-+    got = _iperf3(cfg, cfg.addr_v["6"], OFFERED_MBIT)
-+    _check_unpoliced(got, RATE_MBIT, "other address")
++    _check_rate(got, expect, "rule with the lower pref")
 +
 +
  def main() -> None:
      """Ksft boilerplate main."""
      with NetDrvEpEnv(__file__, sw_test=False) as cfg:
-+        cfg.baseline = None
-         ksft_run([offload_flags,
--                  police_no_leak],
-+                  police_no_leak,
-+                  link_baseline,
-+                  police_rate,
-+                  police_isolation],
+@@ -391,7 +485,10 @@ def main() -> None:
+                   police_rate,
+                   police_isolation,
+                   police_dst_prefix,
+-                  police_params],
++                  police_params,
++                  police_independent,
++                  police_shared_action,
++                  police_priority],
                   args=(cfg,))
      ksft_exit()
  
