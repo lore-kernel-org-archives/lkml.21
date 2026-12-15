@@ -1,56 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=84.42.129.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797352317;
-	b=BI1ZLWqOben1FMppP+1bh7HvEsjtITgJx+Hw/9GNWyQ9IM6CoHO+knjN2PyN1ownIGxu
-	 G+Po27JOzTqabPwcM4S6glfhAZhm2J5LQ9oXIm3HR9Ofaw2r1e5HE6XC/kIu6GUT5LMOF
-	 SDfySAzLKrddcyc8uX00slzAkJbelXjb6QXSVSIqKvijkdrTNungtL8QHPMZ8srMXUjjH
-	 5Rp0sV3Df8sNTLUJEAcdPsnKN77mEu6eHbWl24inTpKN0TthKefJ07zR57BdvzbKqfbDA
-	 w7Gq9c6EZRfPeXuymFQQL/N8ML5L6dYLOwKQc4k+QsdliCVGfAEpt2tfgO42BT/QmeA==
+	t=1797352333;
+	b=H7Tdg8L1HOFfqcf0MFG9/EwhVP36iZFU4z6dws5GAmSJmA806qhY+tyR3v1WaZ8xn13h
+	 BaNrP4S3/7yLwDBbd3iy2wzJ8Ja+1rPbXjZNN5uN0BRz9s/RrkPtNNiyIqsU0Evnrdaav
+	 Rd8jJ8lkqFWYOsOWeCQKMxzgTEfszXu/YQEWhZ8PkvV4kjkh9zy2HqJysajh5fF8dwfuD
+	 5/jK+ZXXo43KkA8YXz5SAwemhqSxOickZ2C4iQ1iXn+GGgRri5XGkseG1KfzNbFG710Le
+	 nzvohbmRAk0CmPngdDGAJ8UGeqdSktxuEl0uGarc3yLYeCW0pUChM2jqKa0y3uX6WDA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352317;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=LZFdI9tcPfY4qOAQaVJC6GBE1yMaIHjeEP4sInicynM=;
-	b=QDqH032Lqz0t5qGoqWVKsUtVIJd8HGyRyCkWREezn0CRbuC0oeDOdt3wDIZoptjs5f0K
-	 nmIc1y/mLYh+j8d38ZyulpE6SsiUZeNwPoXz4fDGmjmc4vs8l0ucRWN7r7K8Te8YAgQ94
-	 KuSBNhrNtOCc+IKs3B6H1//fDjT4zJkbj+BcP3k+pKRjSebXrFjXYzhBFVUZIwRCXmGcc
-	 PCalSootVaa4A2IINyR+phzqiGDijJuSWhMkOrzUMNJyIxhUZwXLAh0qRYIshWSy7OVyq
-	 U2slZfy8GA09T+1XMpRuVGOz8GtjXgPXpSrmM73+YdSXF6DMuIC6WABhrNOzbXK9gxg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352333;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
+	bh=uFRs/Ubtk3RXIKMvMMeImsnzeYyuoGCJZ3RfTMV4O4s=;
+	b=Gu3y/qlsiuEYTg8Q+5kRQauo4VGQBhJ7/dlTLGxvVJWiNUgVkGxMyEfYJSXRx5QXvDBs
+	 P3VXNXMYDoU9DS0529Sxaerz9Tkh+RAeUX1apoAL5E6NLRz9vftj1VOi7RInMzg653kDJ
+	 r0dSE10+p3hXCEVl0/1SL9dD0rC0MhU/s4XU0Nhbs5ykn/oNpLtp05nTR6+1hHaoI/63y
+	 vIJ2kiJGku+ouaR5Cs50veM9deeoxclS8EXJLdQuhva8AU1vFHyJxdluatnMkcoDZYJwq
+	 TQj5iVE202X08lbPYSsJLXq5aVJzeHWZLSRKXaL2WCMS9yXIFfZ/JpSZeHPGEcTuj9g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ixit.cz;
-	spf=pass smtp.mailfrom=ixit.cz;
-	dkim=pass header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=py48LKOw;
-	arc=none smtp.remote-ip=84.42.129.46
-Received: from ixit.cz (ixit.cz [84.42.129.46])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PZg4Y7PR;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6YP5NliY;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PZg4Y7PR;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6YP5NliY;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16752606A31D;
-	Tue, 15 Dec 2026 16:31:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16752606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=ixit.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ixit.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A0E9606A31D;
+	Tue, 15 Dec 2026 16:32:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A0E9606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=ixit.cz header.i=@ixit.cz header.a=rsa-sha256 header.s=dkim header.b=py48LKOw
-Received: from [IPV6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9] (unknown [IPv6:2a02:830a:f787:8f00:f33c:cbcd:417b:d2b9])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PZg4Y7PR;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6YP5NliY;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=PZg4Y7PR;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6YP5NliY
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by ixit.cz (Postfix) with ESMTPSA id 6A9E1534050A;
-	Tue, 15 Dec 2026 17:31:52 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ixit.cz; s=dkim;
-	t=1797352312;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references:autocrypt:autocrypt;
-	bh=LZFdI9tcPfY4qOAQaVJC6GBE1yMaIHjeEP4sInicynM=;
-	b=py48LKOwlw3OkRFN4VC297W5jp+6qyiuL0m97rAK2fxvQiuG2HQ1XcARcWipU4eEGMkiPq
-	JQZ7j/QNMq5v+dnjlFpN5u6fkxTzKqpCr2eNLpaSHQ3cSDAz9D3P919K0tMOZdpTSMgAzM
-	7jnCJGfX/MHAoCTwuhGckt0+kgIZXoc=
-Message-ID: <41535113-49b2-472c-9c30-8f5be7f0d1a0@ixit.cz>
-Date: Tue, 15 Dec 2026 17:31:51 +0100
+	by smtp-out1.suse.de (Postfix) with ESMTPS id A2EA7226FB;
+	Tue, 15 Dec 2026 16:32:09 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797352329; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=uFRs/Ubtk3RXIKMvMMeImsnzeYyuoGCJZ3RfTMV4O4s=;
+	b=PZg4Y7PRsnrbCVDSthDaRM4bN20Vb2PDYNM2J2gM0bHFKeoG7FJ3AOsvPQw2yKSXu+iek/
+	HWIx8eSnG62vLG1iSVLXop2Jt0nQHxRlEN7WSrWxmysUiSTNQs7/rpW6mvhV60qYPTD3N0
+	ef++pvdgCIuFfDBYM+e44mLOjxJYLGI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797352329;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=uFRs/Ubtk3RXIKMvMMeImsnzeYyuoGCJZ3RfTMV4O4s=;
+	b=6YP5NliYjyR51qE5XRSyiUAmBb8VlZGvOe71756cgqr1pW+EMb5/uowSMEeA3BBsWTUPrI
+	XXu66lp2InqFKMBw==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797352329; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=uFRs/Ubtk3RXIKMvMMeImsnzeYyuoGCJZ3RfTMV4O4s=;
+	b=PZg4Y7PRsnrbCVDSthDaRM4bN20Vb2PDYNM2J2gM0bHFKeoG7FJ3AOsvPQw2yKSXu+iek/
+	HWIx8eSnG62vLG1iSVLXop2Jt0nQHxRlEN7WSrWxmysUiSTNQs7/rpW6mvhV60qYPTD3N0
+	ef++pvdgCIuFfDBYM+e44mLOjxJYLGI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797352329;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=uFRs/Ubtk3RXIKMvMMeImsnzeYyuoGCJZ3RfTMV4O4s=;
+	b=6YP5NliYjyR51qE5XRSyiUAmBb8VlZGvOe71756cgqr1pW+EMb5/uowSMEeA3BBsWTUPrI
+	XXu66lp2InqFKMBw==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3585713408;
+	Tue, 15 Dec 2026 16:32:07 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id gS5hCodrIWuoDgAAD6G6ig
+	(envelope-from <jack@suse.cz>); Tue, 15 Dec 2026 16:32:07 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id C93E611EA6E; Tue, 15 Dec 2026 17:32:06 +0100 (CET)
+Date: Tue, 15 Dec 2026 17:32:06 +0100
+From: Jan Kara <jack@suse.cz>
+To: Seiji Nishikawa <snishika@redhat.com>
+Cc: Jan Kara <jack@suse.cz>, Amir Goldstein <amir73il@gmail.com>, 
+	linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 0/3] fsnotify: fix races on mark mask, flags and
+ ignore mask
+Message-ID: <b5g3nervh4mdymf5vbxda5xsmgruyaui4erz2hf7mwkqyhxcps@k3rkbohjeov3>
+References: <20261206080650.1945355-1-snishika@redhat.com>
+ <20261215035200.4040678-1-snishika@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,101 +111,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/8] drm/msm: Attach a driver to GMU
-To: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
- Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
- Konrad Dybcio <konradybcio@kernel.org>, Dmitry Baryshkov <lumag@kernel.org>,
- Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Neil Armstrong <neil.armstrong@linaro.org>, Ulf Hansson <ulfh@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
- Akisaira <akisaira@outlook.com>, Vladyslav Tymoshchuk <tvlad744@gmail.com>,
- Val Packett <val@packett.cool>,
- Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
- Haitao Xu <haitao.xu@oss.qualcomm.com>
-References: <20261030-gmu-sync-state-fix-v2-0-89d3082d97af@oss.qualcomm.com>
-Content-Language: en-US, cs-CZ
-From: David Heidelberg <david@ixit.cz>
-Autocrypt: addr=david@ixit.cz; keydata=
- xsFNBF5v1x4BEADS3EddwsNsvVAI1XF8uQKbdYPY/GhjaSLziwVnbwv5BGwqB1tfXoHnccoA
- 9kTgKAbiXG/CiZFhD6l4WCIskQDKzyQN3JhCUIxh16Xyw0lECI7iqoW9LmMoN1dNKcUmCO9g
- lZxQaOl+1bY/7ttd7DapLh9rmBXJ2lKiMEaIpUwb/Nw0d7Enp4Jy2TpkhPywIpUn8CoJCv3/
- 61qbvI9y5utB/UhfMAUXsaAgwEJyGPAqHlC0YZjaTwOu+YQUE3AFzhCbksq95CwDz4U4gdls
- dmv9tkATfu2OmzERZQ6vJTehK0Pu4l5KmCAzYg42I9Dy4E6b17x6NncKbcByQFOXMtG0qVUk
- F1yeeOQUHwu+8t3ZDMBUhCkRL/juuoqLmyDWKMc0hKNNeZ9BNXgB8fXkRLWEUfgDXsFyEkKp
- NxUy5bDRlivf6XfExnikk5kj9l2gGlNQwqROti/46bfbmlmc/a2GM4k8ZyalHNEAdwtXYSpP
- 8JJmlbQ7hNTLkc3HQLRsIocN5th/ur7pPMz1Beyp0gbE9GcOceqmdZQB80vJ01XDyCAihf6l
- AMnzwpXZsjqIqH9r7T7tM6tVEVbPSwPt4eZYXSoJijEBC/43TBbmxDX+5+3txRaSCRQrG9dY
- k3mMGM3xJLCps2KnaqMcgUnvb1KdTgEFUZQaItw7HyRd6RppewARAQABzSBEYXZpZCBIZWlk
- ZWxiZXJnIDxkYXZpZEBpeGl0LmN6PsLBlAQTAQgAPgIbAwULCQgHAgYVCgkICwIEFgIDAQIe
- AQIXgBYhBNd6Cc/u3Cu9U6cEdGACP8TTSSByBQJl+KksBQkPDaAOAAoJEGACP8TTSSBy6IAQ
- AMqFqVi9LLxCEcUWBn82ssQGiVSDniKpFE/tp7lMXflwhjD5xoftoWOmMYkiWE86t5x5Fsp7
- afALx7SEDz599F1K1bLnaga+budu55JEAYGudD2WwpLJ0kPzRhqBwGFIx8k6F+goZJzxPDsf
- loAtXQE62UvEKa4KRRcZmF0GGoRsgA7vE7OnV8LMeocdD3eb2CuXLzauHAfdvqF50IfPH/sE
- jbzROiAZU+WgrwU946aOzrN8jVU+Cy8XAccGAZxsmPBfhTY5f2VN1IqvfaRdkKKlmWVJWGw+
- ycFpAEJKFRdfcc5PSjUJcALn5C+hxzL2hBpIZJdfdfStn+DWHXNgBeRDiZj1x6vvyaC43RAb
- VXvRzOQfG4EaMVMIOvBjBA/FtIpb1gtXA42ewhvPnd5RVCqD9YYUxsVpJ9d+XsAy7uib3BsV
- W2idAEsPtoqhVhq8bCUs/G4sC2DdyGZK8MRFDJqciJSUbqA+5z1ZCuE8UOPDpZKiW6H/OuOM
- zDcjh0lOzr4p+/1TSg1PbUh7fQ+nbMuiT044sC1lLtJK0+Zyn0GwhR82oNM4fldNsaHRW42w
- QGD35+eNo5Pvb3We5XRMlBdhFnj7Siggp4J8/PJ6MJvRyC+RIJPGtbdMB2/RxWunFLn87e5w
- UgwR9jPMHAstuTR1yR23c4SIYoQ2fzkrRzuazsFNBF5v1x4BEADnlrbta2WL87BlEOotZUh0
- zXANMrNV15WxexsirLetfqbs0AGCaTRNj+uWlTUDJRXOVIwzmF76Us3I2796+Od2ocNpLheZ
- 7EIkq8budtLVd1c06qJ+GMraz51zfgSIazVInNMPk9T6fz0lembji5yEcNPNNBA4sHiFmXfo
- IhepHFOBApjS0CiOPqowYxSTPe/DLcJ/LDwWpTi37doKPhBwlHev1BwVCbrLEIFjY0MLM0aT
- jiBBlyLJaTqvE48gblonu2SGaNmGtkC3VoQUQFcVYDXtlL9CVbNo7BAt5gwPcNqEqkUL60Jh
- FtvVSKyQh6gn7HHsyMtgltjZ3NKjv8S3yQd7zxvCn79tCKwoeNevsvoMq/bzlKxc9QiKaRPO
- aDj3FtW7R/3XoKJBY8Hckyug6uc2qYWRpnuXc0as6S0wfek6gauExUttBKrtSbPPHiuTeNHt
- NsT4+dyvaJtQKPBTbPHkXpTO8e1+YAg7kPj3aKFToE/dakIh8iqUHLNxywDAamRVn8Ha67WO
- AEAA3iklJ49QQk2ZyS1RJ2Ul28ePFDZ3QSr9LoJiOBZv9XkbhXS164iRB7rBZk6ZRVgCz3V6
- hhhjkipYvpJ/fpjXNsVL8jvel1mYNf0a46T4QQDQx4KQj0zXJbC2fFikAtu1AULktF4iEXEI
- rSjFoqhd4euZ+QARAQABwsF8BBgBCAAmAhsMFiEE13oJz+7cK71TpwR0YAI/xNNJIHIFAmX4
- qVAFCQ8NoDIACgkQYAI/xNNJIHKN4A/+Ine2Ii7JiuGITjJkcV6pgKlfwYdEs4eFD1pTRb/K
- 5dprUz3QSLP41u9OJQ23HnESMvn31UENk9ffebNoW7WxZ/8cTQY0JY/cgTTrlNXtyAlGbR3/
- 3Q/VBJptf04Er7I6TaKAmqWzdVeKTw33LljpkHp02vrbOdylb4JQG/SginLV9purGAFptYRO
- 8JNa2J4FAQtQTrfOUjulOWMxy7XRkqK3QqLcPW79/CFn7q1yxamPkpoXUJq9/fVjlhk7P+da
- NYQpe4WQQnktBY29SkFnvfIAwqIVU8ix5Oz8rghuCcAdR7lEJ7hCX9bR0EE05FOXdZy5FWL9
- GHvFa/Opkq3DPmFl/0nt4HJqq1Nwrr+WR6d0414oo1n2hPEllge/6iD3ZYwptTvOFKEw/v0A
- yqOoYSiKX9F7Ko7QO+VnYeVDsDDevKic2T/4GDpcSVd9ipiKxCQvUAzKUH7RUpqDTa+rYurm
- zRKcgRumz2Tc1ouHj6qINlzEe3a5ldctIn/dvR1l2Ko7GBTG+VGp9U5NOAEkGpxHG9yg6eeY
- fFYnMme51H/HKiyUlFiE3yd5LSmv8Dhbf+vsI4x6BOOOq4Iyop/Exavj1owGxW0hpdUGcCl1
- ovlwVPO/6l/XLAmSGwdnGqok5eGZQzSst0tj9RC9O0dXO1TZocOsf0tJ8dR2egX4kxM=
-In-Reply-To: <20261030-gmu-sync-state-fix-v2-0-89d3082d97af@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215035200.4040678-1-snishika@redhat.com>
+X-Spam-Flag: NO
+X-Spam-Score: -12.80
+X-Spamd-Result: default: False [-12.80 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[suse.cz,gmail.com,vger.kernel.org];
+	RCPT_COUNT_FIVE(0.00)[5];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo]
+X-Spam-Level: 
 
-On 30/10/2026 18:09, Akhil P Oommen wrote:
-> With the introduction of sync_state in the genpd framework, any consumer
-> device of GCC and GPUCC which is not bound to a driver will result in
-> bootup warnings like below:
-> 
-> [   24.362666] gcc-kaanapali 100000.clock-controller: sync_state() pending due to 3d37000.gmu
-> [   24.371210] gxclkctl-kaanapali 3d64000.clock-controller: sync_state() pending due to 3d37000.gmu
-> [   24.380268] gpucc-kaanapali 3d90000.clock-controller: sync_state() pending due to 3d37000.gmu
-> 
-> To silence these warnings and also to have a proper state in driver core,
-> attach a driver to the GMU and set it up as a component device for the drm
-> master device.
-> 
-> The first few patches are preparatory fixes. And the later patches
-> introduces a driver for GMU device and a couple of minor refactors.
-> 
-> I have ignored most of the T-b/R-b tags as there is significant code
-> churn in v2 when compared to v1.
-> 
-> Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
-> ---
-Heya Akhil,
+Hello,
 
-Thanks again for the fixes. In the end, I applied the whole series on top of 
-7.4-rc7 (previously had only the 1st patch), and so far it works well.
+On Tue 15-12-26 12:52:00, Seiji Nishikawa wrote:
+> This is a gentle reminder for this patch series.
+> 
+> Besides the inotify replace case, it covers the ignore mask clear in
+> send_to_group() and the lockless accesses to mark->mask, mark->flags and
+> mark->ignore_mask in fsnotify, dnotify, inotify and fanotify.
 
-Tested-by: David Heidelberg <david@ixit.cz>  # sdm845 (Pixel 3)
+Thanks. The patches look good to me, I've just trimmed changelog of the
+first one a bit to me more manageable. They are now in my tree.
 
-Is there a chance v3 arrives before Linux 7.4.1?
-
-Thank you
-David
+								Honza
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
