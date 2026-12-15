@@ -1,66 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797323882;
-	b=VQvmgsOEATCxp9PQ209DUUQckGi7AEpp1EBBjFBs07W0cDU1aweJoon9ntKbUoq4r683
-	 vJ5bTZi6c4i/0VoiVdG8WFgczzacGYxpBistiOVbnqaB+yPZ6XJkKSe9G2pN85/bF/nQH
-	 7bi0CmEYh0Unxu0IqGMVK+nsZV2bvJsefvduUGR+Uv6aWJjTCEjVwq6/JbadVmEIhR15s
-	 0j3B7hyIUdf3amH1aDT+PDc2zGIN3VIJ9gABA0XI+LxeGvm5AUhEgPGz+6G7Pe5mNKhv4
-	 phz+X0L766PN0AlQZkkUOfK8UXKIHfhvn+25tZ/4F6+imynW9jLjLOHApNWUdix3TOw==
+	t=1797323908;
+	b=wmNfRJch0IXkopEOhQe6vPOX+xmMc9iXBO3hT5X/4EBH8+ho8R28XIiFh3BhbCAO/55U
+	 LltQmrWa/yRlSJoIzcBYbDdA29G9kYMIMZCMxUwdsiahf5/0oI965Q0EcijomBilSPWjY
+	 HRV5SDRRabdXOElSYrmmlnhIY1RVzO5mkuedbY4dmm6KIPVb61o1M9sHHsFQz6LoR2f5F
+	 V6jSXTplX/iAaa/shNhm1yYZ0Lv40ehtus+5EF5HJAqETXMEpzBuYaMq62F+I1ftW0Zn0
+	 DyJ+1uF2wCTvWDBhuKaipuXSFPQW9XC0IeyDDGlT13vHMnojeNJI431N1tXTagf8i5A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797323882;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=EVe7r7DH5mwhs87HNWnZ1/RQF1lIDTveRmILlWb798I=;
-	b=Ye/SnA/DlfscVi8PYVxQK/p1azh2z9TjlkWweFP6+oPEjv5d6ucOVdiv44Qs50hCHhh8
-	 f4H6GeFhQ3xnSH5qwIkNrq/ipAHPkAJQRsb2sALxdX3V9/73oXmXucjgEUrlqPjhiYVkW
-	 EiHJqRZjJOKe34JcNqyLT+HQEzQSTTQ7gpCTx9YlrRrHS4/yyKEd6d+EU5ilWFyNpZQdp
-	 +fOgvgRAXKgoRJ0U98YrggwpHEEcbhbnoK80GHupata5jsEtf34NUWM2MND5/oZ9XTpdN
-	 JPnFG+WPOayeuK3b76+OCfq/5v6xz+Ixrk2VNzRqSOtQGLr/vGhgmpXYd36AXs2zqmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797323908;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=foMmr1HHshuAlp+OWObOl3Vbnxi4tiMKJ2pdt0vg00o=;
+	b=gYu7vjUWsq2mcwRRiyzGPLObzIBep2hHDHvyOQA5DrEjDS0EaCnHVNgk7eKqmu4pj+7t
+	 EX8/NWDx679cndK2P9wARA5fii8f7VCiO2A+Af4F7t1Z6yQQqHICH6N51KyInbNp5Zi36
+	 4/qF3snhweKXu5sUqfHamjP/l431itIw7bx3nmT9uAd9jCrwNmoqpSrrIZhm4b/xmdJIP
+	 6p2vYAz19N34kpC2fqCiYsIsxceV+xCRr9i5KG6ZTCp12JfI2EBbVMaktNy6sDJHDxbwk
+	 l3nTBsc5hECbWCNT33/vdLAOmVNMTsO8PykrHYNzd38A9xsFApHWXbUP69AqZxcKbCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="p8J/9whQ";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id C66FC606A31D;
-	Tue, 15 Dec 2026 08:38:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C66FC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P8bv19W+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EA46606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:38:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=p8J/9whQ
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 565A82F;
-	Tue, 15 Dec 2026 00:37:58 -0800 (PST)
-Received: from arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id E8F363F86F;
-	Tue, 15 Dec 2026 00:37:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797323881; bh=cjZGtyj2UwZBI8hAwO1HSJ1Uf2du7VQHJr+1cNc70hU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=p8J/9whQPbdbiy4HrFU8pwIhG0M62UGj1/RaQw7A7s6135gLjXvIPFm5ezE/DC6yd
-	 z4pnhRTUu5dYoTBSkkm0L2XPYt7z/a5WxkmrjLkLw0iT4O2uU7KdPRgCJ6UGhin1UX
-	 QmSV7tCfF0w+FzZPd5Z1SDu3S94wK9wmGRa+7KRw=
-Date: Tue, 15 Dec 2026 09:37:48 +0100
-From: Beata Michalska <beata.michalska@arm.com>
-To: Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>
-Cc: rust-for-linux@vger.kernel.org, lossin@kernel.org, lyude@redhat.com,
-	ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com,
-	gary@garyguo.net, a.hindborg@kernel.org, aliceryhl@google.com,
-	tmgross@umich.edu, dakr@kernel.org, peterz@infradead.org,
-	mingo@redhat.com, will@kernel.org, longman@redhat.com,
-	felipe_life@live.com, daniel@sedlak.dev,
-	daniel.almeida@collabora.com, thomas.hellstrom@linux.intel.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v13 6/7] rust: ww_mutex: implement DynLockSet
-Message-ID: <ayD8XE3adUO5G_4M@arm.com>
-References: <20261020153112.299745-1-work@onurozkan.dev>
- <20261020153112.299745-7-work@onurozkan.dev>
- <avTIMTuuFnxHhS74@arm.com>
- <20261112144158.278467-1-work@onurozkan.dev>
- <av7ur4dNCArFPTSY@arm.com>
- <20261211082319.61536-1-work@onurozkan.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P8bv19W+
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5AF711F00936;
+	Tue, 15 Dec 2026 08:38:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797323907;
+	bh=foMmr1HHshuAlp+OWObOl3Vbnxi4tiMKJ2pdt0vg00o=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=P8bv19W+0Fre339wZf9mpLLtBRmia7UgPTVgiNJBNumlt3s3/+0INNlUNs6k4toag
+	 Y/jzFoyvCkC5f+nMSCWQFAhj8EX3+Zf6Gsbv1/QI/1VaUGYscz1nmU3b4SyG59fgDp
+	 kJncZ3DwrYUrkdxElLyq6pm2YTDg/AyowfP8JMczvnjpqUyW1m4gAubBckWsHRrscB
+	 SgRWycJ6ZlREWb4lswVxY+7IHkaVmOrMrPT65+eULxe/OYFSKhmFzbOAQlwqvLr9EW
+	 sggMNldeVImnES84Rfy66DlrZ10e62fqgQzcZupeYlBQmJA8hAJ/oxw7a8NhhqZ56/
+	 mJ7rTwJuDDzMg==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 9EB02198004A;
+	Tue, 15 Dec 2026 03:38:25 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Tue, 15 Dec 2026 03:38:25 -0500
+X-ME-Sender: <xms:gPwgaxpt_pjERSCW3VanL5i1TeZCFipMJNUa0bv7zspNi7vJsv84tA>
+    <xme:gPwga-ej4LX1zg6NQbVjFAU5CF2un7-ujdwCHOgbyrOl1J7XPcJIUhTFURcP5rxnB
+    pWLxbf8WXHJscfygC1DbV29Uu9czAoPf1qclP95dmh6ELscIboLUCWV>
+X-ME-Proxy-Cause: dmFkZTF+s3lV43hm6e5QzY/jkifNL+h/kyp8CwZBxKre1qgceTwW6pqCPoVP6EaMw5ZITV
+    Y3/4sGqAskVVs2hSstTthCLws+SOsaql2ThQ5dyrXr53sY4UdgeszEE7k/IKSW28KSRLe/
+    MKrJLIADkHgaveBsuJ8TeZpZP1rNgXSNFpNAAHOqoDJc96JshXlSw74iM4U0bIulGQ8LJ5
+    SJKzJqI8Vdhas+l0zfT5YLM4mngYtHIzFmxAXXZj4YYg0Aniu/ijxyFIRD9EttZl7ZtW0H
+    3kQ6VGB2CdStfffWJwM6H71GsVl1eHDQfIw3dGa9zkG9zrSs06AIteJ5lI52lX9WGJeqqP
+    w8VoFOHtI6PgKSEVGpyWev18Ba7gGhIhwPUNayOtWV/u3LiGrwUqMaAOHc4xDzMI8AuGPw
+    P7w0COruqm4+wC/pJYtSSF00w28zMCastKCeIBaMOtx1Nl7/4L3KOLT30MD0DnwPMa76/F
+    /kWQ7rDpYNb4b6PQkOHG4sH1WDxv3wvfd8KbgE5sH+BV67qSQ6759oUOsHUIwgNLHWooxX
+    wyh6mlChxEJOXVl8gLsYlAK2NU2IKd90YwWtUhP9wFLMMPqhs6IxVuYkSTxRnIhxL673iH
+    hX1S9izjCLRgezoAkTAPVFT1PSsk+f/ZKMwANd+GSDRWveHQq0Ir3ixSov+A
+X-ME-Proxy: <xmx:gfwga0qbdvl_P0qfNHN8v_29TM3d38__caZppEIG_bBccYi6pg25CQ>
+    <xmx:gfwga1m5bKqqxdYftD3q2MxRSwQ53fNuzTka2oNngYHrVHf3HrWyug>
+    <xmx:gfwga4NX5VhYo_Y0qyY1_48ErU6a6pz_Brf1xZ10XIhDSyq9z2soOA>
+    <xmx:gfwgaxP51yv1RYyVJ39xVV6jW56Pp5SJMCOudFdC6qkGAMGVLwpM9A>
+    <xmx:gfwgaxj7g7e6MiWXwnpI7pacfRxchtIJij7mKtPvcgh9MZIofeZAsJ8J>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 24019F8009A; Tue, 15 Dec 2026 03:38:24 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,242 +77,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261211082319.61536-1-work@onurozkan.dev>
+Date: Tue, 15 Dec 2026 09:38:03 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Sebastian Mayr" <me@smayr.name>
+Cc: "Ilias Apalodimas" <ilias.apalodimas@linaro.org>, x86@kernel.org,
+ "Kees Cook" <kees@kernel.org>, linux-efi@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <12e910ed-f3a2-4fe1-acca-d90195133285@app.fastmail.com>
+In-Reply-To: <20261215080429.69849-1-me@smayr.name>
+References: <20261128231650.20941-1-me@smayr.name>
+ <20261215080429.69849-1-me@smayr.name>
+Subject: Re: [PATCH] x86/efistub: Avoid placing the kernel in MTRR-uncached RAM
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-On Fri, Dec 11, 2026 at 11:23:17AM +0300, Onur Özkan wrote:
-> On Thu, 19 Nov 2026 13:42:23 +0100
-> Beata Michalska <beata.michalska@arm.com> wrote:
-> 
-> > Hi Onur,
-> > 
-> > Apologies for late reply, got wrapped up in other things.
-> > 
-> > On Thu, Nov 12, 2026 at 05:41:46PM +0300, Onur Özkan wrote:
-> > > On Wed, 11 Nov 2026 20:55:29 +0100
-> > > Beata Michalska <beata.michalska@arm.com> wrote:
-> > > 
-> > > > Hi Onur,
-> > > > 
-> > > > On Tue, Oct 20, 2026 at 06:29:42PM +0300, Onur Özkan wrote:
-> > > > > DynLockSet is a high-level and safe API built on top of ww_mutex
-> > > > > for dynamically discovered locks. It keeps acquired locks held,
-> > > > > handles repeated objects and provides access to their data.
-> > > > > 
-> > > > > When EDEADLK is hit it drops all held locks and waits for the
-> > > > > contended mutex. It then retries the given (by the user)
-> > > > > locking algorithm with that mutex held and the same acquire
-> > > > > context until it succeeds.
-> > > > > 
-> > > > > Signed-off-by: Onur Özkan <work@onurozkan.dev>
-> > > > > ---
-> > > > >  rust/kernel/sync/lock/ww_mutex.rs             |   4 +
-> > > > >  .../sync/lock/ww_mutex/acquire_ctx_backoff.rs | 138 ++++++-
-> > > > >  .../kernel/sync/lock/ww_mutex/dyn_lock_set.rs | 351 ++++++++++++++++++
-> > > > >  3 files changed, 489 insertions(+), 4 deletions(-)
-> > > > >  create mode 100644 rust/kernel/sync/lock/ww_mutex/dyn_lock_set.rs
-> > > > > 
-> > > > > diff --git a/rust/kernel/sync/lock/ww_mutex.rs b/rust/kernel/sync/lock/ww_mutex.rs
-> > > > > index 2249214959b1c..fea2603d1bd1f 100644
-> > > > > --- a/rust/kernel/sync/lock/ww_mutex.rs
-> > > > > +++ b/rust/kernel/sync/lock/ww_mutex.rs
-> > > > > @@ -7,6 +7,8 @@
-> > > > >  //! [`AcquireCtx`] to track ordering and ensure forward progress.
-> > > > >  //!
-> > > > >  //! [`ww_transaction`] provides automatic deadlock recovery for ordinary guards.
-> > > > > +//! Use [`DynLockSet::ww_transaction`] for dynamically discovered locks and
-> > > > > +//! separate acquisition and work callbacks.
-> > > > >  //!
-> > > > >  //! See srctree/Documentation/locking/ww-mutex-design.rst for more details.
-> > > > >  
-> > > > > @@ -28,10 +30,12 @@
-> > > > >      AcquireCtxBackoff, //
-> > > > >  };
-> > > > >  pub use class::Class;
-> > > > > +pub use dyn_lock_set::DynLockSet;
-> > > > >  
-> > > > >  mod acquire_ctx;
-> > > > >  mod acquire_ctx_backoff;
-> > > > >  mod class;
-> > > > > +mod dyn_lock_set;
-> > > > >  
-> > > > >  /// A wound-wait (ww) mutex that is powered with deadlock avoidance
-> > > 
-> > > [...]
-> > > 
-> > > > > +
-> > > > > +    /// Acquires a dynamic set, retrying on deadlock then runs `work` once.
-> > > > > +    ///
-> > > > > +    /// Each call releases existing locks and starts a new transaction. Retries keep
-> > > > > +    /// the same ticket. The set retains its allocation across retries and calls.
-> > > > > +    ///
-> > > > > +    /// `work` runs once after acquisition and must not acquire more locks. Its errors
-> > > > > +    /// are returned without retrying. All locks and pending backoff state are released
-> > > > > +    /// on return. The callbacks must not change the set's context or nest transactions
-> > > > > +    /// on that context.
-> > > > > +    ///
-> > > > > +    /// # Panics
-> > > > > +    ///
-> > > > > +    /// Panics if the context holds caller-owned locks outside this set at a transaction
-> > > > > +    /// boundary, including forgotten guards.
-> > > > > +    ///
-> > > > > +    /// # Examples
-> > > > > +    ///
-> > > > > +    /// ```
-> > > > > +    /// use kernel::{
-> > > > > +    ///     define_ww_class,
-> > > > > +    ///     prelude::*,
-> > > > > +    ///     sync::lock::ww_mutex::{
-> > > > > +    ///         AcquireCtx,
-> > > > > +    ///         AcquireCtxBackoff,
-> > > > > +    ///         DynLockSet,
-> > > > > +    ///         Mutex, //
-> > > > > +    ///     }, //
-> > > > > +    /// };
-> > > > > +    /// use pin_init::stack_pin_init;
-> > > > > +    ///
-> > > > > +    /// define_ww_class!(CLASS);
-> > > > > +    ///
-> > > > > +    /// stack_pin_init!(let first = Mutex::new(1, &CLASS));
-> > > > > +    /// stack_pin_init!(let second = Mutex::new(2, &CLASS));
-> > > > > +    ///
-> > > > > +    /// stack_pin_init!(let acquire_ctx = AcquireCtx::new(&CLASS));
-> > > > > +    /// let ctx = AcquireCtxBackoff::new(acquire_ctx.as_mut());
-> > > > > +    /// let mut set = DynLockSet::new(&ctx);
-> > > > > +    ///
-> > > > > +    /// set.ww_transaction(
-> > > > > +    ///     |set| {
-> > > > > +    ///         set.lock(&first)?;
-> > > > > +    ///
-> > > > > +    ///         if set.with_locked(&first, |value| *value > 0)? {
-> > > > > +    ///             set.lock(&second)?;
-> > > > > +    ///         }
-> > > > > +    ///
-> > > > > +    ///         Ok(())
-> > > > > +    ///     },
-> > > > > +    ///     |set| set.with_locked(&first, |value| *value += 1),
-> > > > > +    /// )?;
-> > > > > +    /// # Ok::<(), Error>(())
-> > > > > +    /// ```
-> > > > > +    pub fn ww_transaction<R>(
-> > > > > +        &mut self,
-> > > > > +        mut acquire: impl FnMut(&mut Self) -> Result,
-> > > > > +        work: impl FnOnce(&mut Self) -> Result<R>,
-> > > > > +    ) -> Result<R> {
-> > > > So I have been pondering a bit on that one, in a context of drm_exec and
-> > > > potentially having a Rust version of drm_gpuvm_exec_lock & co, and I'm having
-> > > > some doubts really. The `drm_exec` implementation, apart from locking and
-> > > > reserving fences, also plays with the `drm_gem_object` reference counting.
-> > > > The `drm_exec` pairs each tracked lock with a GEM reference and releases both
-> > > > during backoff or cleanup. Proposed implementation makes it rather cumbersome
-> > > > to drop the reference when unlocking the mutex on a rollback (or backoff in
-> > > > this series terminology). I assume that would require some sort of extension
-> > > > to the `DynLockSet` ? Or am I missing smth ?
-> > > > 
-> > > > ---
-> > > > BR
-> > > > Beata
-> > > 
-> > > Current API tracks the locks but leaves ownership of the objects to the caller
-> > > and, yes, we need some sort of extension on DynLockSet probably together with
-> > > AcqureCtx and its wrapper type.
-> > > 
-> > > Does current API limit your GPUVM use case? Could you share an example of the
-> > > flow you need? I would be happy to extend the API if that's needed.
-> > > 
-> > 
-> > So what I have been looking into, is locking selected BO's - which is where the
-> > `DynLockSet` comes into play. The tricky bit is when we need/should pair each
-> > lock taken with bumped reference count on the object itself, and drop that
-> > reference on releasing the lock. And as the first step is pretty
-> > straightforward, the second is the one that needs a bit of attention.
-> > That said, It has been suggested (credits for Gary) that we could simply
-> > bump the reference count before entering the retry loop, so we do not have to go
-> > back and forth on each retry.
-> > I still need to explore the viability of this approach but it looks like it is
-> > worth the shot.
-> > 
-> > ---
-> > BR
-> > Beata
-> 
-> Hi Beata,
-> 
 
-Hi
+On Tue, 15 Dec 2026, at 09:04, Sebastian Mayr wrote:
+> Hi Ard,
+>
+> Gentle ping before the holidays in case this got missed. Anything I can
+> do to make this easier to review?
+>
 
-Still in the prototyping phase, with progress largely governed by the
-availability of the rather finite resource that is time.
+Apologies, I had a reply prepared but I never sent it out.
 
-I'll share an update once there is something of technical substance to discuss.
-At this point, I don't anticipate needing any further changes to the ww_mutex
-implementation itself.
+--------------8<----------------
 
-That said, one question has come up in the course of prototyping: is there
-a particular reason why DynLockSet does not support interruptible locking?
+Given that disabling physical KASLR (but not virtual KASLR) fixes the
+issue for this particular platform, and the fact that disabling that
+appears to be necessary on other systems too, for different reasons,
+I'd prefer to just add a DMI quirk that disables physical KASLR on
+all listed systems.
 
----
-Best Regards
-Beata
-> Is there any update regarding to the ww_mutex usage on GPUVM work?
-> 
-> - Onur
-> 
-> > > Thanks,
-> > > Onur
-> > > 
-> > > > 
-> > > > > +        let ctx = self.ctx;
-> > > > > +        self.clear();
-> > > > > +        ctx.restart();
-> > > > > +
-> > > > > +        let result = retry(ctx, || {
-> > > > > +            if let Some(guard) = self.ctx.take_contended_guard() {
-> > > > > +                self.add_guard(guard)?;
-> > > > > +            }
-> > > > > +
-> > > > > +            let result = acquire(self);
-> > > > > +            if result.is_err() {
-> > > > > +                self.clear();
-> > > > > +            }
-> > > > > +
-> > > > > +            result
-> > > > > +        });
-> > > > > +
-> > > > > +        let result = result.and_then(|()| work(self));
-> > > > > +
-> > > > > +        self.clear();
-> > > > > +        ctx.clear_backoff();
-> > > > > +        ctx.assert_no_locks_held();
-> > > > > +
-> > > > > +        result
-> > > > > +    }
-> > > > > +
-> > > 
-> > > [...]
-> > > 
-> > > > > +
-> > > > > +        assert_eq!(set.with_locked(&mutex, |v| *v), Err(EINVAL));
-> > > > > +
-> > > > > +        Ok(())
-> > > > > +    }
-> > > > > +
-> > > > > +    #[test]
-> > > > > +    fn test_class_mismatch() -> Result {
-> > > > > +        stack_pin_init!(let mutex = Mutex::new(5, &TEST_WOUND_WAIT_CLASS));
-> > > > > +        stack_pin_init!(let acquire_ctx = AcquireCtx::new(&TEST_WAIT_DIE_CLASS));
-> > > > > +        let ctx = AcquireCtxBackoff::new(acquire_ctx.as_mut());
-> > > > > +        let mut set = DynLockSet::new(&ctx);
-> > > > > +
-> > > > > +        assert_eq!(set.lock(&mutex), Err(EINVAL));
-> > > > > +        assert!(!mutex.is_locked());
-> > > > > +
-> > > > > +        Ok(())
-> > > > > +    }
-> > > > > +}
-> > > > > -- 
-> > > > > 2.51.2
-> > > > > 
-> > > > > 
+The code is already there, in apple_match_product_name(). Just break
+that out into a helper, and add another helper that checks all the
+reasons why physical KASLR may need to be enabled (do the latter first
+in a preparatory patch, and add the new condition based on the DMI
+check in the second)
+
+
