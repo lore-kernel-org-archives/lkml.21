@@ -1,67 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.158.144.192
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797362608;
-	b=Xc46R822NlZ4ywhbDmoTBXULOl7kkDqqWChF6aEnb81oEhnc9/KP+L0Ip5im38ffhuFi
-	 PPne9wy/OZ7T5rdcQ+jYwzCszo2mEuf+OXefIVJQAMfByihMn2wmLchS2/dIX04NWe4Xp
-	 vZv6y9jsZ9ghBKRy1MnwUuhF/xRdRTxObaoo+HIknlYFFzDreyGvRk0KZDeqv68Y3b399
-	 DoiFD2kOVmzzo0CocwfjTCu6JoAVV4J8SLnGa4CeFdsFqEcesdWKwqSXOCW5f0nybyewS
-	 9GkkDvAEqIORRe8X6/iNC9w94W5bWOK+LXbYqo3CugWj3SqQ2gu0eGehFrEYSGQ2J6A==
+	t=1797362627;
+	b=crWxjZ9Abyenm24M9KpV4FstDSRpIsAX0CwdldPBsmy4eAlb3gDLfZCjLxO9UHa1+CEy
+	 qUFfIy1T3RCS4KSwNyXoVNXy7NRHvL+fHi223p/9dn7Y1yi3cGCmY7b/y2oOc/AuIHVCu
+	 zh5VgOBvpeqjxYoxO5X8tMr0oCice8a33hRUb5JCDrTx5tawRy242+LBfuHAGpmHvLnl/
+	 xyAangED7zKFank6UsoZqYwvqr3zE2b70XgKKWfzOb0R0NofI+Rptbh0eAvrTWBi0YlFp
+	 bYFXqpLeu7MrfQEdxwDc2108hME5vNiipEBIq/RplHTLT3h4g7oPPNxBUAR49WEQtaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797362608;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=BdKRX8X9DdXlUdrcXq8hVF3Bab/InDSh0LBHanMgHbM=;
-	b=Oc994IMydV3k+3QWzDuK9gPW6+jM3EHIPwHLPFyqXpD4I9j1bmk3NqRLtJqVel2N+rEr
-	 OdIgM8gGgk6EeaFHmCqVlftpQ48cGJuwUAZjcTKcKZsf++dhQ1b8E3yMh1KYTQa/4mJs1
-	 4LIxD16K19UMnmKko37sjda3de4cvHLyiWO+epXECOSK9hWhwlV84zRJwmU97Xt0nP6Pi
-	 9IekgXiapUfi2B5RhlTi+ItCLpMMM54ZXytWJrDSXSobbyp3ee+mpD/I33Jcg1m7i2sM1
-	 uEuX7cXywpMxBolyIouECvZnsMYyXdmWSKv5PYxlhZECVYrj0IYdPgUp3QQzCYG7jhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797362627;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Virus-Scanned:X-Virus-Status;
+	bh=JzTlzXXZ5sEvCpBaL7GeH6qToE5dI8HKaUtsGHClVO0=;
+	b=lMvtlR7EoTQJ2tT05Ad0ya0Ny7ASsEq78AlJHrLeHUwFrg8U5iv9q+oViiinEoA5DCI6
+	 hScw1Ubn7MjSldhVeMJyhLdbZ0o+G1cH2jTb82EUDhr3jCMbWGwMI9XYHSgURHVA/nV/h
+	 4zIY/SHyHSAWkK/S2WJT4bgcLTt50pgM3UwjutypuDUJQTx5jh02dWGtPQX3tJOpO8Ipo
+	 L9GoQ9UKb8qVFqtwYkQWbRCvXD7rVNM5rQO2TvhjXTIWKCYRD/3+6FgPwTWl7F384y9QP
+	 Da5zC0P3qpAjyGrxdbX0zFX1KTY6qf9WpvGdMhxzW/X4hnKRPhfN8KKFA7jDy2PcHvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SiGv5ACT;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C38B1606A327;
-	Tue, 15 Dec 2026 19:23:28 +0000 (UTC)
+	dmarc=pass header.from=begault.net;
+	spf=pass smtp.mailfrom=begault.net;
+	dkim=pass header.d=begault.net header.i=@begault.net header.a=rsa-sha256 header.s=amsx header.b=JSfPe9Jk;
+	arc=none smtp.remote-ip=51.158.144.192
+Received: from amsx.begault.net (amsx.begault.net [51.158.144.192])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 38EEA606A322;
+	Tue, 15 Dec 2026 19:23:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38EEA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=begault.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=begault.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SiGv5ACT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EFB841F01564;
-	Tue, 15 Dec 2026 19:23:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797362608;
-	bh=BdKRX8X9DdXlUdrcXq8hVF3Bab/InDSh0LBHanMgHbM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=SiGv5ACTqXlf1/pSV36rRFIAFPA2RDdhPWW/Cs8BPGXi9Igo+wOpYphdzPw9q1adX
-	 dBxms+vipxTQI8AG+4K39LXaV2vjSupSN+b9vaH8udtT4eZkxIS5J2I+u9oZvKyNRH
-	 QUSAPMSfeljzpNFXfQwN4UGhgYs8ii+CH1mK61gUcECs9lBvAvMB2l3avToCk4bybI
-	 ytAKbWwgMn31aSr7aynqujwTPewy0njigjFO8L3iWtE8tv17vCGK3o3SdP4vzEiE0K
-	 95eofnxrmCLaoSKBKqdLc8OH9AT1ba0+emhmEmQM18Wi3MeYWtzqzE5IIyiif3k6gK
-	 sAKhB0r1xaafA==
-Date: Tue, 15 Dec 2026 19:23:22 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Jisheng Zhang <jszhang@kernel.org>
-Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	"David S . Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@google.com>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
-	Maxime Chevallier <maxime.chevallier@bootlin.com>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	netdev@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	richard.genoud@bootlin.com
-Subject: Re: [PATCH net-next v8 1/2] dt-bindings: net: Add Synaptics SL2610
- DWMAC
-Message-ID: <20261215-sprung-devourer-e269335e6e79@spud>
-References: <20261215130541.17085-1-jszhang@kernel.org>
- <20261215130541.17085-2-jszhang@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=begault.net header.i=@begault.net header.a=rsa-sha256 header.s=amsx header.b=JSfPe9Jk
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=begault.net; s=amsx;
+	t=1797362619; bh=g8UzGnAqd9irlANNr4HbNfcuxVY1EBjEJLIL2CaFrmM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=JSfPe9JkVuUtcWv7tCN8UDcC3I4U5ARR25GEJ91sfskKgTD4r8Y+NdLr3lnWQyYw7
+	 pf/iwc9ZMIEV4K0TfwUFjpX1IjqcsPEPmj0Tr3fdFjhAAm5R6D3CAF819ni8lNEYZL
+	 T90SFciLqqcLXzWChz/ka8u/KZzgowNvKIL+WKzMT0p8CoczWsrAgF1bIWE/pLWA5w
+	 EXLEEiKAeloOtaZ49xMNNEgUxc53v/R/dLm/lSQkrJ7P+IXxQUt2a2DSG0kLAxNoxL
+	 kslRhh6IiN32Izt8MfpJVr31MMx4tB4JFLJsBcRSPix/eyJkZgN6lynxMPHWSmaTfh
+	 lARGCgb5sa4IQ==
+Received: from masterng.begault.net (unknown [IPv6:2a01:e0a:1011:7970::2])
+	by amsx.begault.net (Postfix) with ESMTPS id 1B11676CDE;
+	Tue, 15 Dec 2026 20:23:39 +0100 (CET)
+Received: from [IPV6:2a01:e0a:1011:7971:726d:4cae:67b2:2898] (unknown [IPv6:2a01:e0a:1011:7971:726d:4cae:67b2:2898])
+	by masterng.begault.net (Postfix) with ESMTPSA id DBC13116AB9D;
+	Tue, 15 Dec 2026 20:23:37 +0100 (CET)
+Message-ID: <cca2b4cf-0ceb-41e1-8f5f-844707584ddf@begault.net>
+Date: Tue, 15 Dec 2026 20:23:35 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,27 +57,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="SIOqFyIcLmTym0fp"
-Content-Disposition: inline
-In-Reply-To: <20261215130541.17085-2-jszhang@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/2] Bluetooth: btusb: Fix broken HFP over HCI data
+ path for Intel controllers
+To: Zijun Hu <zijun.hu@oss.qualcomm.com>,
+ Marcel Holtmann <marcel@holtmann.org>,
+ Luiz Augusto von Dentz <luiz.dentz@gmail.com>
+Cc: Zijun Hu <zijun_hu@icloud.com>,
+ Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+ linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, regressions@lists.linux.dev,
+ Kiran K <kiran.k@intel.com>,
+ Thomas Zeitlhofer <thomas.zeitlhofer+lkml@ze-it.at>,
+ Marton Toth <marton@martontoth.dev>, Jens <kessmeier@t-online.de>,
+ 1157570@bugs.debian.org, Salvatore Bonaccorso <carnil@debian.org>
+References: <20261213-fix_hfp-v2-0-2c796cdbe391@oss.qualcomm.com>
+Content-Language: en-US
+From: Luc Begault <luc@begault.net>
+In-Reply-To: <20261213-fix_hfp-v2-0-2c796cdbe391@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Virus-Scanned: clamav-milter 1.4.6 at masterng
+X-Virus-Status: Clean
 
---SIOqFyIcLmTym0fp
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+Tested-by: Luc Bégault <luc@begault.net>
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+Tested on 7.3.7 with Intel 8087:0a2b : HFP works
 
---SIOqFyIcLmTym0fp
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayGTqgAKCRB4tDGHoIJi
-0qmJAQDiSF+hUOsr47ZLOsXvapJtXvW2ace/9KTFLCpUqv6CnAD9EmHhOx9Lmxg3
-LZpJrmEeC61UE349k0eVLW3jNf9e3wE=
-=VRLm
------END PGP SIGNATURE-----
-
---SIOqFyIcLmTym0fp--
+Le 14/12/2026 à  04:59 , Zijun Hu a écrit :
+> This patch series fixes the regression that HFP over HCI data path is
+> broken for the Intel btusb controllers with the VID:PID below:
+> 
+>    8087:0aa7
+>    8087:0a2b
+> 
+> Fix by introducing HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_SIZE and applying
+> it to these Intel controllers.
+> 
+> Signed-off-by: Zijun Hu <zijun.hu@oss.qualcomm.com>
+> ---
+> Changes in v2:
+> - Only set the quirk for the reported Intel controllers (Luiz)
+> - Link to v1: https://patch.msgid.link/20261210-fix_hfp-v1-0-b1abf827d314@oss.qualcomm.com
+> 
+> ---
+> Zijun Hu (2):
+>        Bluetooth: hci_conn: Introduce HCI_QUIRK_BROKEN_HCI_TRANSPORT_UNIT_SIZE
+>        Bluetooth: btusb: Fix broken HFP over HCI data path for Intel controllers
+> 
+>   drivers/bluetooth/btusb_main.c |  8 +++++++-
+>   include/net/bluetooth/hci.h    | 12 ++++++++++++
+>   net/bluetooth/hci_conn.c       | 10 +++++++---
+>   3 files changed, 26 insertions(+), 4 deletions(-)
+> ---
+> base-commit: 683a8aa7362c3f582dae07ffc7ffe2cfe8c6c845
+> change-id: 20261209-fix_hfp-d94dbcd06d81
+> 
+> Best regards,
+> --
+> Zijun Hu <zijun.hu@oss.qualcomm.com>
+> 
+> 
+Thanks a lot everyone.
+Luc.
