@@ -1,49 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.142
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797323144;
-	b=Z6znhSrDce6CHgB7zD0C8al4YyF5/JP9CzMMRf5nYdSs6WglEEvLec7jnJ12qi0hALqm
-	 QYiZ+Sfaal1H540IucDRRxcyNK6hkDKKUFX8gDqoeXRGPFjLiJjhv3wnZ3Pu2v1zIy/ZN
-	 FHk6x+tcXJ9QPxRRJlbvkAHAG6sO63t2xa9nIGailHQfki/VOwnheDuOwAIXw/Krna01B
-	 HNzl10X2z/Shonfbk9KfwTpFTrYccDHxAni2tH4he76Km1+ThtEmyIWPSEHTrrRR3DwSa
-	 EQbv8ok2BENiEafkEEJAuWBgmSFJseVvGvHhmj5ptW8Sj58pDKNUqIlj3s8ama7X3xg==
+	t=1797323175;
+	b=EaQdTT+DXPSjJQiGFern7D5cyd3haIu9Wx8OZC4UcwYMPhE3Ic10vZw+uxo5Xnjgr4gh
+	 3cz0xV7W1fiK9gTvkD2SIWPDexJEqxJMzRwaJWCI/MNM/u2nsh3d9q5OSFclamqly/XXi
+	 E6Rdt3zsp8rkMBZqPhFVULu88uc6LM6WnueDm0hNUeeVrq/+uTYfLPAIg4GX9O900ecs9
+	 WHyKaxk4B94EQ7aX80i5Z3B7ha5C6tB1e4yBOfqqrA2ycRCyFR9iMq4qTmlKHUO2ZZ3zj
+	 SspUSXG/hH/C/Aw7nnBI1PNeXT8siW/s8kVnCo7SBo5HGAHYERfANQ32xam4ATHUK+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797323144;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=m8xASknS9FJU79lHweOfmPWzN5lwPT6C4rGFGI6d+yE=;
-	b=UQlw4ysoXADjY300Mc1Fg4iA+KrWRxCMLzcX2r8wKDoC77KN1wXPqMU3uEwcwO1HfcvI
-	 jM+HEiUE7a4eEtZq67ZNShC7CG8vxkDLe9rdFhDwvKKvDrrYdH1CZt+mJLq8fE2us9q/D
-	 D+gBxJW9nQlTZAVGDxDSyP5kdjyO/OSzhxGmZhIoUnD6+1HiH5TYqTTbBEFMUHhsEMf4H
-	 OVW99F8cc/FMXiYpFn8SsQTca016TYfM0iMoSvQ59brS4ylz+tbcHjvYFJyrEwinCNC58
-	 hGuAdDprJO3W5xGqBoxKElCAqhzs2+JZvOT1ESBVWB8LFL4LzzrwTK+ez05IQ81B9dQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797323175;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=9e4IUoGkbmPH+HPX3kN/aGzEC7TYL1IlWm0TYt2VwTE=;
+	b=4HXSF9jsWefcfDzG5whx17ic8nRHwBYoY3MSpV2hYFxijkxSDXJWDsjmqXaUOlIAA8nl
+	 0sutTTB8IOWEWlGFbOJlsZ425ua4za9yr/J4iKosEqUMAmoJQlOvUF96dlLrrm2MY0YN3
+	 ujFnZtdFNba0vCoHTMlVtlYQShtI4NeP9979TUl9yYE5NowV0WgNgX9Pr6WMKAF2be054
+	 Egg2Ed1R5+Auwxpm2BMAOrd06mh5RvD76vTSgPe9HPm84R5awkAx6/DdQZRcwdGjc/EgJ
+	 PvymbnnGSeBEC1Yo+1GeHqd1apcDt44vWn2CZwSCyxnRHWO1R8N3M3Wx3gDWL4U6giA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ACE0E3K0;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9CCAB606A31D;
-	Tue, 15 Dec 2026 08:25:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CCAB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=glider.be;
+	spf=pass smtp.mailfrom=glider.be;
+	dkim=pass header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=dBIjJ6So;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=r2HC3szd;
+	arc=none smtp.remote-ip=103.168.172.142
+Received: from flow-a7-smtp.messagingengine.com (flow-a7-smtp.messagingengine.com [103.168.172.142])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC4FD606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:26:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC4FD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=glider.be
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=glider.be
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ACE0E3K0
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 3C0A51477;
-	Tue, 15 Dec 2026 00:25:40 -0800 (PST)
-Received: from [10.57.91.191] (unknown [10.57.91.191])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 4306B3F86F;
-	Tue, 15 Dec 2026 00:25:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797323142; bh=LfCvm4RtiBIu5of8GJ8kd5Z35pwat/JSKRxKhQQZb50=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=ACE0E3K0c+vTxAILW/dMQ0D4PwHmhj47tQIdzlR21wOtR1dmleLeh8onmfxg/atPt
-	 KbQM5V4YOJ1IEzO4WGIi2bSC9qHlWFLOmC/nNPH4fzM2a/pCQJfozfKeYauelQLIiO
-	 7LB5r0n53tUOjhNXkCvBYdYKUeBULRCQLTXOdj2g=
-Message-ID: <6a2b28a1-3632-4b4e-a4c2-2ca180e00961@arm.com>
-Date: Tue, 15 Dec 2026 08:25:37 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=glider.be header.i=@glider.be header.a=rsa-sha256 header.s=fm1 header.b=dBIjJ6So;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=r2HC3szd
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailflow.phl.internal (Postfix) with ESMTP id 19C5E1380331
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 03:26:08 -0500 (EST)
+Received: from ams-imap-13 ([10.64.2.33])
+  by ams-compute-02.internal (MEProxy); Tue, 15 Dec 2026 03:26:09 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=glider.be; h=cc
+	:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm1; t=1797323164;
+	 x=1797326764; bh=9e4IUoGkbmPH+HPX3kN/aGzEC7TYL1IlWm0TYt2VwTE=; b=
+	dBIjJ6SocmS/e3iR0iK8W/3xSKmaLpN1kcijl4xYG6K8ry5tZIO4Uj6N7ecUNLIU
+	eFGwV37u8sIkMxQgKeLdf38057U6mxhNWIHFPJQ/kr+PtDzkT1pWwHcP6p4kib1r
+	+jjXdDHYIohFs8ItGWHG0CATLrhCtCJoeRqh37FwtMyKjf13iOGDoGvzwwAKH10L
+	KNSOy8SWUQBEUUve++KmZ8gCxRFoQkEFgbop3DGC/tdl+0CmLbzkM7FxcQ0alLzp
+	Br3dRtDb+7Q+k8z6vRSBPSIA6xH49UC5M6puCRRC3QoUb8CfBwMg5+uLkP5r3Yrr
+	Ls4J2EnnR9Al9Mt5gRxsFw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797323164; x=
+	1797326764; bh=9e4IUoGkbmPH+HPX3kN/aGzEC7TYL1IlWm0TYt2VwTE=; b=r
+	2HC3szddHuT8748RZjb40hmBOont57M/MRiSO8Gt/KH5XPgeFmQssMrbB0K8J0Ow
+	G8ocprAnpdpKu4RAPPPwMm1ZEVIwPw232sV7wI6qzhDBgbD5XDWfJLfGxoXhb5h6
+	joM7vzR/bbQE633ow8boRF8vNZedpk7BKe01dNaKhXQDNUuO76Y+etmP5B6iqkhB
+	rF8l6LxGKiOu24zCtdr44NTBKtPw+vlCtBC0galq3CGrfv/ZUu76vi1Tce68HNgA
+	SVFbyzxXIghkkE2qw023maTshr2GoFGhFeHfN2M4F2JSJBhy9QwpeCboZV7rJZ6a
+	F1mo/6QpEf20VW+/sD7FA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=glider.be a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797323164; d=glider.be;
+	mf=PGdlZXJ0K3JlbmVzYXNAZ2xpZGVyLmJlPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:BfE4oHXDRhGfpm3qzM2hFeD6AHsG8VVq55RxdXx7ERQ0Vop
+	yPR7dp316NIuXEmpg8dlDoA79mzIYZIrBfbfjXekP1pEBen5d7MNFZN3dwnCFsDR
+	heoDvuTMcELbWPn/4V8XE7MdcGq16nDqw/nazNn3cjSREg/cJouvvMt28jjbTk1Q
+	otLa3Kwt51ILgZUGe5mbuPDWQ58EdGAP0ItzkxFtXYgYtbdOWBtZlSmh0BeNvBqQ
+	2p9ctjY27ATH2invt7idcUwPZZCXRFpapog/SKayDwU7Gt4CONRS466cQDLgYRL5
+	R8KHECenEx1T3LnGM2bgw/ndPjQooq1v/w/C5MQ==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
+	from,in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:8OXdnk/ti+wfthb5QSqO4Q5yfEi8l+UmmzhyACUYpn4=:Yylxo8ddyRc6rQDwhah67nGwD4Lrmc3fqI7lOZSYcP0=;
+X-ME-Sender: <xms:mfkga3oAqKf3dYMVDqh4d058hC2LnGvPfou9bp9SzBpL7nBZfBep9A>
+    <xme:mfkga8ej_Gp05ImgCHFKf0wA44npnFajnaZKkPW41tOe7msQGmbAYgtzxFfWzI6bH
+    idVfK61fsAqZMYsvl86g4gutoU0ST9GrMj1CnzAj_XE3r_S_izpdILd>
+X-ME-Proxy-Cause: dmFkZTEIQXA39ji57y8YexzuVitqjyIVnR4qTNvGTMUQyxFlKcniWTLwdy0EvEJn/ZIArN
+    fARHgJXKOHln04yxHml6t+sgmzGEfS+bKVDoaRpmK9w4HdIHcKJncXbA2m2qg0jTKPDUsT
+    OsUsu8WG1hwarW2Sc/vILkmUdOT+ny3Ut1KCq21KLkCOh5MuIAl2NF4hg+vsokYgzmo0TT
+    VvJ9hFbT708YzktVVFCI06gsEkGGUFFURatsOJ916aibmZQBxjAWkU1AWi6oTFdybCZvsR
+    mRzBZ71miaaRAwr/x/+V71mhpEkMLEKAnSUC3apxmQl/0QH96fNnNXhi8euqhI5rUiV8bx
+    hzTpXaYa0eTezrk+bW91aNYeUTrqFtRS90Rx1dRkEp2YZVvVl97GoxQ9XNLvAzoVB0+qUm
+    J9coG3exKsnJFTxRMgpBTb4TIU2CjNGSLfNyVrkFY3jQskAIlHDGIyIG7UqPWxi0XDJ/WF
+    FJZGEQUw4s3iNg1kYFneidlRRfguUzIXlbsQcs4jbPdK4Z914OWXAA9ro3h+vlqq0EDMQ+
+    uCOnrjmuDfuByfJz2bIAzjdgocYbzs1AhmouYCn044WtcTr/eaCKOXJIX7r9d2NabJTBii
+    e54o0tYmOj8u7+fU1vVZPfyStgmLI9alb//H6ndmIs5xTNnz2M4z1DMtvH7w
+X-ME-Proxy: <xmx:mvkga2MOSY_PctWDtl2viPQh1I83_4F2rYFVIxSCxQX1JiXxbADMaQ>
+    <xmx:mvkga2hP-vSrO3FWNmMLt5hl0SSRFpUAz6pi7fcG7T1l684hwP5iBQ>
+    <xmx:mvkga8jVVdz83Au4DlsmIH4Dp6hzS2vi4UbRBleHTWR0nzZXouYUTw>
+    <xmx:mvkga9KH_J1ary3vityZDc4w9B2J5NFMGIwpcaOQVPs5X3Zp51EHWA>
+    <xmx:nPkga5rzEa5HRKZiNcxhXHstNPp2SF4PTGkaWxu_78wHpmBmAVJzEvQD>
+Feedback-ID: ia0f84a9e:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id 4179CF8009E; Tue, 15 Dec 2026 03:26:01 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,99 +115,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 02/14] mm/userfaultfd: flush pending reclaim batch
- before filling private shmem PTEs
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>,
- Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
- Linu Cherian <linu.cherian@arm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mm@kvack.org, stable@vger.kernel.org
-References: <20261214164156.176202-1-ryan.roberts@arm.com>
- <20261214164156.176202-3-ryan.roberts@arm.com>
- <ec77db77-4f99-4565-9008-4ea7e1ad8a38@kernel.org>
- <64cfe338-9699-4900-9e12-99840fed2f5d@arm.com>
- <b1933fef-20ff-45da-bd64-469b4d8e8220@kernel.org>
-From: Ryan Roberts <ryan.roberts@arm.com>
-Content-Language: en-GB
-In-Reply-To: <b1933fef-20ff-45da-bd64-469b4d8e8220@kernel.org>
-Content-Type: text/plain; charset=UTF-8
+X-ThreadId: A-EUj5bwVk_-
+Date: Tue, 15 Dec 2026 09:25:41 +0100
+From: "Geert Uytterhoeven" <geert+renesas@glider.be>
+To: "Marek Vasut" <marek.vasut@mailbox.org>,
+ "Marek Vasut" <marek.vasut+renesas@mailbox.org>
+Cc: "Rob Herring" <robh@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>,
+ "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
+ "Krzysztof Kozlowski" <krzk+dt@kernel.org>,
+ "Thinh Nguyen" <Thinh.Nguyen@synopsys.com>, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-renesas-soc@vger.kernel.org,
+ linux-usb@vger.kernel.org
+Message-Id: <394c0e3b-a3d5-41ff-85b3-9cc42b10f23f@app.fastmail.com>
+In-Reply-To: <630bf24c-dcb4-4899-ac8b-fea9b255d28a@mailbox.org>
+References: <20261212174244.158893-1-marek.vasut+renesas@mailbox.org>
+ <6bea35a4-280d-4bd9-942c-ef87fb578590@app.fastmail.com>
+ <05e028fa-bdf9-4dcd-826f-65dde16420c4@mailbox.org>
+ <adfb3cee-aaa0-4ba7-9c74-09e5e9b17bab@app.fastmail.com>
+ <630bf24c-dcb4-4899-ac8b-fea9b255d28a@mailbox.org>
+Subject: Re: [PATCH v9 1/2] dt-bindings: usb: dwc3: Document Renesas R-Car Gen5 DWC3
+ xHCI USB controller
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-On 14/12/2026 19:51, David Hildenbrand (Arm) wrote:
-> On 12/14/26 18:25, Ryan Roberts wrote:
->> On 14/12/2026 16:50, David Hildenbrand (Arm) wrote:
->>> On 12/14/26 17:41, Ryan Roberts wrote:
->>>> Reclaim can clear a read-only PTE mapping that maps a shmem folio and
->>>> release the PTL while the TLB flush is still pending. For a MAP_PRIVATE
->>>> mapping, UFFDIO_COPY can fill that empty PTE with an anonymous page
->>>> containing data supplied by userspace. UFFDIO_ZEROPAGE can install the
->>>> zero page. Neither operation needs the old shmem folio's lock, so either
->>>> can complete before reclaim flushes the old translation.
+Hi Marek,
+
+On Tue, Dec 15, 2026, at 01:57, Marek Vasut wrote:
+> On 12/14/26 9:25 AM, Geert Uytterhoeven wrote:
+>> On Sun, Dec 13, 2026, at 15:22, Marek Vasut wrote:
+>>> On 12/13/26 12:14 PM, Geert Uytterhoeven wrote:
+>>>>> +  clocks:
+>>>>> +    maxItems: 1
 >>>>
->>>> On x86 and arm64, a thread can therefore read the old shmem data even
->>>> after the ioctl has returned and another thread sees the new contents.
->>>> On arm64, installing the replacement PTE before the old translation has
->>>> been invalidated can also violate break-before-make requirements.
+>>>> According to the documentation, there are four clock inputs: two bus
+>>>> clocks (which are always-on, so can be ignored?), the programmable
+>>>> USB suspend clock, and the external reference clock input.
 >>>>
->>>> CPU 0 (reclaim)          CPU 1 (UFFD handler)     CPU 2 (reader)
->>>> =======================  =======================  ======================
->>>>                                                   Cache VA -> A (RO).
->>>> Clear the PTE for A.
->>>> Batch the TLB flush.
->>>> Drop the PTL.
->>>>                          UFFDIO_COPY takes PTL.
->>>>                          Find the PTE empty.
->>>>                          Install VA -> B.
->>>>                          Drop PTL and return.
->>>>                                                   Load VA through the
->>>>                                                   cached mapping to A.
+>>>> Missing clock-names: "usbssp" and "usbrefclk"?
 >>>
->>> I think I argued somewhere already why we don't really care about it, and why i
->>> skipped this (and more similar things, like during UFFDIO_MOVE). In short:
->>> that's not how UFFD is used. UFFD users either zap or never fault in in the
->>> first place.
+>>> Documentation/devicetree/bindings/usb/snps,dwc3.yaml suggests
+>>> [bus_early, ref, suspend] , but SCMI does not provide any of those
+>> 
+>> DWC3 on R-Car X5H has separate AXI and APB bus clocks.
+>> OK, so "ref" and "suspend" for the other two.
+>> 
+>>> clocks, it provides the abstract SCMI clock 336..339, one for each
+>>> controller instance.
+>> 
+>> SCMI is not hardware description, and those abstract clocks don't even
+>> map to the real bus and suspend clocks inside the firmware, so Linux
+>> will happily disable the suspend clock as it seems unused...
+>
+> I know, and ... that leads me to a follow up question, do we want to 
+> retain the plain SCMI support (with single clock) or support only the 
+> remap (with four clocks)? I think the later is better?
+
+The "plain SCMI support" does not describe the hardware, and will
+change.  How many DT binding variants do you want to support for the
+same hardware?
+
+>>>>> +examples:
+>>>>> +  - |
+>>>>> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
+>>>>> +
+>>>>> +    usb@c8800000 {
+>>>>> +        compatible = "renesas,r8a78000-dwc3", "renesas,rcar-gen5-dwc3";
+>>>>> +        reg = <0xc8800000 0x100000>, <0xc9c54000 0x2000>;
+>>>>> +        reg-names = "dwc3", "glue";
+>>>>> +        clocks = <&scmi_clk 336>;
+>>>>> +        interrupts = <GIC_SPI 795 IRQ_TYPE_LEVEL_HIGH>;
+>>>>> +        phys = <&usb30_phy>, <&mp_phy 2>;
+>>>>> +        phy-names = "usb2-phy", "usb3-phy";
+>>>>> +        power-domains = <&scmi_devpd 16>;
+>>>>> +        resets = <&scmi_reset 336>;
+>>>>
+>>>> The SCMI clocks, power-domains, and resets do not match the hardware.
+>>>> FTR, current SCMI implementations do not provide the USBSSPCLK_HSCN_USB
+>>>> clock :-(
 >>>
->>> Otherwise your UFFDIO_COPY / MOVE / ZEROPAGE will just fail unpredictably.
->>>
->>> So I don't think we have to worry about this in the context of this series.
->>
->> Hmm, I think you're saying that if user space does dumb stuff with the API, and
->> end up losing coherence, when we don't care? Dev has a reproducer that shows the
->> user definitely can do this.
->>
->> I guess on x86 the user is only hurting themself, but on arm64, this also
-> 
-> Ah, yes, that's what I meant. "nobody cares" but in fact "arm64 cares for
-> different reasons" :)
-> 
->> violates BBM requirement, so left unfixed, a rogue user could theoretically
->> force amalgamation in the TLB, which would be a security escape.
->>
->> I can look into fixing it only for arm64 if that's preferred?
-> 
-> I guess we can fix this here for all. I was just confused for a second why we
-> should care ...
-> 
-> Would it really hurt if we just unconditionally flush_tlb_batched_pending() and
-> get rid of mfill_sync_tlb?
+>>> Maybe the USBSSPCLK_HSCN_USB can be handled in the remap driver ?
+>> 
+>> Yes it can, just like on MP-PHY (see "[PATCH 10/19] clk: renesas:
+>> r8a78000: Add MP-PHY clocks" sent by PM).
+>
+> It seems we might have a problem with the remap driver though. In case 
+> of the remap driver, the module clock gating is handled in the power 
+> domain, while in the aforementioned example case, the module clock 
+> gating is handled in the clocks. The dwc3 driver requires the module 
+> clock to be ungated early in probe, which it achieves by enabling the 
+> clocks in its probe function ; but with clocks ungated via power domain, 
+> I think the driver needs to be patched to force-enable the power domain 
+> early on too ? Is there some mechanism to achieve this (we cannot enable 
+> and use runtime PM since not all of the components used in runtime 
+> resume are initialized yet) ?
 
-I have no idea; I was trying to minimise the chances of actually flushing.
+If a driver needs to work on a variety of platforms, and power
+management is abstracted using Runtime PM on at least one of these
+platforms, it must start the device using pm_runtime_resume_and_get()
+before accessing any hardware components.  Manual clock control only
+won't do.
 
-I'm using mfill_sync_tlb() in a later patch as a convenient place to put the
-sync_tlb_flush_for_bbm() call. But I guess we are going to try to figure out a
-cleaner way to do that.
+Gr{oetje,eeting}s,
 
-If we don't care about performance here (or are convinced this won't hurt it),
-I'm happy to change this to unconditional flush_tlb_batched_pending().
+                                                Geert
 
-Thanks,
-Ryan
+--
+Geert Uytterhoeven -- There's lots of Linux beyond ia32 -- geert@linux-m68k.org
 
+In personal conversations with technical people, I call myself a hacker. But
+when I'm talking to journalists I just say "programmer" or something like that.
+                                                            -- Linus Torvalds
