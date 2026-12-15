@@ -1,58 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797304149;
-	b=spof3D5vTGFN+tCvNh/gfabzomPuGRnlG878RoUZMDnKTo2c7a6jptCmD1lVDq7a4/wo
-	 dGxlnSCe/VkKihIF4d03Zx+2xbD5J8t+DJxgs0z+wec2job5OncboA9o+pRcmwgKh2h0e
-	 LylpI0Z2uAWT1DU85gL3kkP/Fwo6FG71sIW4gAjAXn+tc9938gyzggs2h1D5D8aMHEyb5
-	 hqPwvEVmkoJPrboomclG/ReRxPiODFxylXuVe7nSuTfO4LNd8syHN0MAAI4HgA+C1Xg34
-	 umnliwRAEaV0ijw0pu/DlyqqOJptdsXA/ho8ueU0ofseVVIkPCqzro9RYZEj3DrIhzA==
+	t=1797304167;
+	b=K22U98IMxhqAiFLev1boc/24hr7JJfPajlGXlLRYgz7LrZme1lMkrOssBqCZeRC/uLwk
+	 dQ3x6KWzi+8Qf8FgKxZTZVs7PWkoGalw2CREVabJYQkIAlI/JRyneO047S1TmGfX1QANT
+	 hvhT0Dc04r2KWMOUHL23YgcsLZvO6UqPuwOUlF2dT+o2UoDlEcDw1CDtWnCNb3s2aAAF6
+	 vuRT4tcesE6Gf967hnNjQwzaYasLEyDktTu6Q1A+AbypiDuR4wo1sp8Bsd/j+A4jDJbSJ
+	 rSj1FAzvSbWlDxyo5lMm1RHB62cM1pOjpK0Y+L3lPG9vT4mMk7Y/tUPFQMowKd7MOeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797304149;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=nDPKk6R1VGl37sj6Dbahc0vEB2GlFQ7m+PXbnAoXhX0=;
-	b=ktX/vDdOZpT3zI3j5ETR7Gd9I3NtPpgHl8FZCD2Q9zYxxVZjMc+tSMpZz1Fslx1AYEC4
-	 29Eofp/eeEEji+MwTK3bJj6c8RfKggFgjY15208HG1F2j/jG4pF5LjN8y2MEXaLgVxHv6
-	 DZCJOjNm9RQnqNd2GAFN6eJEkH38LrmAgC9vJylBRnh9f0qYzeoFvYOtnaRViZ5newQgs
-	 XcIjL+TO828EGdkOUN590PTqeDeP0k9S/MkmZUUoXuFuaLYqiEkVeJt6fpJtZW+53vppu
-	 N8YMYxRVPkN5SPHT2uFxOEAzKHtJ5iQRKM0KKrrGb+2BmmIJcSjyrzpS4cnxdcOqqbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304167;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=3/QyPfkhoy9hJNGZEsuR7/cCtGdVHRyB9zxKwrwy/oA=;
+	b=MSc/2rmKnCNIgiqMG2i5w+QECycq5sL18Jp2Sc8nH/Ia53kgYsEebSt1u1QDkXtmj25K
+	 GDOxPHg7NmLlZeZBWmG7fy+ItdPg913bdlzp7DABR1h2xcE56tLIoYqNaSYX4CfbbfB1z
+	 gGrCBFvJTHyXQJxrcuBu1bz6EZerzLHtefRIpjB6lEBw4bZg5a4MpAjHDCTtAyKQLKz5j
+	 UkQ7/hBkGZMqyyxa4LpAnhbHxTet5ETteQUcK4ycCCiCrd50ndsrM92n/SaXR4sbPquuA
+	 SyHIIf3AIxuj5jhlAiSkkI6tZlMYdkmk313AW5hyvRhL2+65Cs0iBrd0mrQ/nbsw5eQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CgkqcTQI;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fLw5T5Fq;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2318A606A33B;
-	Tue, 15 Dec 2026 03:09:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2318A606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18819606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 03:09:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18819606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=CgkqcTQI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=nD
-	PKk6R1VGl37sj6Dbahc0vEB2GlFQ7m+PXbnAoXhX0=; b=CgkqcTQIBjIbZKMa1a
-	oZBQS31ZjAtBguJlx/J8QlsVPtTqGNTG8r8KuzmknJG6lJdO3FIL5eCTLRSgYixl
-	8n35ZlsD0CAFNav0eb5ttkKWxvC8d/wvCvVhSQQ5F5gBZOjLNEKgEhIqd8x6cGtb
-	rInnikmctsz4lkTh2xu4g/7jA=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3n4NBryBrv4QiPA--.18333S2;
-	Tue, 15 Dec 2026 11:08:50 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Florian Fainelli <florian.fainelli@broadcom.com>
-Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	linux-rpi-kernel@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2] platform/raspberrypi: vchiq: fix instance UAF in vchiq_dump_platform_instances()
-Date: Tue, 15 Dec 2026 11:08:49 +0800
-Message-ID: <20261215030849.276344-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=fLw5T5Fq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797304167; x=1828840167;
+  h=date:from:to:cc:subject:message-id;
+  bh=3/QyPfkhoy9hJNGZEsuR7/cCtGdVHRyB9zxKwrwy/oA=;
+  b=fLw5T5Fq4ZubqniAHJpAkfQEZVpSYPCaxlaYYn7wgQX9SfyjKZ0G9t6c
+   rwDHHTng/pK8uSldzOziT96eQHrEDR6jn4jmt8s8FigGkfRqBBI1QF53C
+   lTgYmn+rjX1KxttClpFu1QgaR3ALyPJz3LrucCYVmzbrgffCeOZEv1ijB
+   9wr+dmz9zvqFe8gdly4ChYHMtybLpN+SHQaQ1cz50C7eVUQYoNq8OkOdz
+   dtwtOpfMlszj7sc2VIppuvnpzTYYCU+vT4TWzSYdbkjruPAXIIG19GOu5
+   nkfkQgOdADM2Jik8QqL+FvfZ8CVzg+iBIbMJM4s17z92rClA2+pTs6uDC
+   Q==;
+X-CSE-ConnectionGUID: LI7Agl9oQI2Gu+m9ODBv7w==
+X-CSE-MsgGUID: Jr1pIeYkTNagXahMcozipA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6238509"
+X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
+   d="scan'208";a="6238509"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 19:09:27 -0800
+X-CSE-ConnectionGUID: 0WyMN5tNRvyvS4J17BuR3g==
+X-CSE-MsgGUID: mL8pNs2XRr2NVmqj1qnGgw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
+   d="scan'208";a="16761042"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by orviesa003.jf.intel.com with ESMTP; 14 Dec 2026 19:09:24 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdIuo-0000000033J-1ca5;
+	Tue, 15 Dec 2026 03:09:22 +0000
+Date: Tue, 15 Dec 2026 04:08:34 +0100
+From: kernel test robot <lkp@intel.com>
+To: Manish Rangankar <mrangankar@marvell.com>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ "Martin K. Petersen (Oracle)" <mkp@kernel.org>,
+ Nilesh Javali <njavali@marvell.com>, Hannes Reinecke <hare@kernel.org>
+Subject: drivers/scsi/qla2xxx/qla_os.c:4979:2-7: WARNING: NULL check
+ before some freeing functions is not needed.
+Message-ID: <20261215040132.vqSPhEe9-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,250 +81,204 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3n4NBryBrv4QiPA--.18333S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxtr4fury3CF4fXryfWFWkXrb_yoW3KF43pF
-	98uFyxJrW5Ar1rK3srXF4xCr1Fg390g343WrykGwnFqFy2vr9IqrsFkr1a9Fs0yrZ5Xa9r
-	XrWaqr45uw4UXw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jknYrUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gLeL2sgr0LJSwAA35
 
-vchiq_dump_platform_instances() scans state->services[] for entries with
-service->base.callback == service_callback (used by character-device
-clients), drops rcu_read_lock(), and then dereferences and writes to
-service->instance outside RCU protection.  Meanwhile, vchiq_release()
-frees the vchiq_instance immediately with kfree() without waiting for an
-RCU grace period, allowing concurrent debugfs reads to use-after-free.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
+head:   741be8d29b7ed4f9410ff8e70589e93b816f150a
+commit: 3d2e901768c763bc6372b8e272f81f8a56595988 scsi: qla2xxx: Add flash read/write interface for 29xx
+date:   4 months ago
+config: sparc-randconfig-r2100-20261214 (https://download.01.org/0day-ci/archive/20261215/20261215040132.vqSPhEe9-lkp@intel.com/config)
+compiler: sparc64-linux-gcc (GCC) 16.2.0
 
-Instead of scanning state->services[] and mutating instance->mark
-in place, maintain an RCU-protected list of active character-device
-instances on struct vchiq_drv_mgmt (inserted in vchiq_open() and
-removed under instances_lock on every exit path in vchiq_release()) and
-free released instances via kfree_rcu().  vchiq_dump_platform_instances()
-then walks that list under rcu_read_lock() without acquiring
-state->mutex or relying on all services having reached
-VCHIQ_SRVSTATE_FREE.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Fixes: 3d2e901768c7 ("scsi: qla2xxx: Add flash read/write interface for 29xx")
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261215040132.vqSPhEe9-lkp@intel.com/
 
-Found by LLM-assisted static analysis.
-Compile-tested only on x86_64; not tested on real hardware.
+cocci warnings: (new ones prefixed by >>)
+>> drivers/scsi/qla2xxx/qla_os.c:4979:2-7: WARNING: NULL check before some freeing functions is not needed.
 
-Fixes: 71bad7f08641 ("staging: add bcm2708 vchiq driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Ziheng Wei <zihengw03@163.com>
----
-v1 -> v2:
-- Replace the state->services[] scan, state->mutex locking, and
-  instance->mark mutation with a dedicated RCU-protected list on
-  struct vchiq_drv_mgmt, eliminating the vchiq_release() early-break
-  UAF window, the uninterruptible state->mutex debugfs stall risk, and
-  the service->srvstate data race (caught by Sashiko AI review).
-- Ensure vchiq_release() also removes the debugfs entry, unlinks from
-  mgmt->instances, and frees via kfree_rcu() on its early-return path.
-- Replace synchronize_rcu() with kfree_rcu() in vchiq_release(), place
-  rcu_head near the start of struct vchiq_instance (< 4096 bytes), and
-  drop the unnecessary synchronization in vchiq_shutdown() (caught by
-  Sashiko AI review).
-- Update Fixes tag to 71bad7f08641 ("staging: add bcm2708 vchiq driver").
+vim +4979 drivers/scsi/qla2xxx/qla_os.c
 
-v1: https://lore.kernel.org/r/20261214132741.227923-1-zihengw03@163.com
- .../raspberrypi/vchiq-interface/vchiq_arm.c   | 58 +++++--------------
- .../raspberrypi/vchiq-interface/vchiq_dev.c   | 16 ++++-
- include/linux/raspberrypi/vchiq_arm.h         | 10 +++-
- 3 files changed, 39 insertions(+), 45 deletions(-)
+  4923	
+  4924	/*
+  4925	* qla2x00_mem_free
+  4926	*      Frees all adapter allocated memory.
+  4927	*
+  4928	* Input:
+  4929	*      ha = adapter block pointer.
+  4930	*/
+  4931	static void
+  4932	qla2x00_mem_free(struct qla_hw_data *ha)
+  4933	{
+  4934		qla2x00_free_fw_dump(ha);
+  4935	
+  4936		if (ha->mctp_dump)
+  4937			dma_free_coherent(&ha->pdev->dev, MCTP_DUMP_SIZE, ha->mctp_dump,
+  4938			    ha->mctp_dump_dma);
+  4939		ha->mctp_dump = NULL;
+  4940	
+  4941		mempool_destroy(ha->srb_mempool);
+  4942		ha->srb_mempool = NULL;
+  4943	
+  4944		if (ha->dcbx_tlv)
+  4945			dma_free_coherent(&ha->pdev->dev, DCBX_TLV_DATA_SIZE,
+  4946			    ha->dcbx_tlv, ha->dcbx_tlv_dma);
+  4947		ha->dcbx_tlv = NULL;
+  4948	
+  4949		if (ha->xgmac_data)
+  4950			dma_free_coherent(&ha->pdev->dev, XGMAC_DATA_SIZE,
+  4951			    ha->xgmac_data, ha->xgmac_data_dma);
+  4952		ha->xgmac_data = NULL;
+  4953	
+  4954		if (ha->sns_cmd)
+  4955			dma_free_coherent(&ha->pdev->dev, sizeof(struct sns_cmd_pkt),
+  4956			ha->sns_cmd, ha->sns_cmd_dma);
+  4957		ha->sns_cmd = NULL;
+  4958		ha->sns_cmd_dma = 0;
+  4959	
+  4960		if (ha->ct_sns)
+  4961			dma_free_coherent(&ha->pdev->dev, sizeof(struct ct_sns_pkt),
+  4962			ha->ct_sns, ha->ct_sns_dma);
+  4963		ha->ct_sns = NULL;
+  4964		ha->ct_sns_dma = 0;
+  4965	
+  4966		if (ha->sfp_data)
+  4967			dma_free_coherent(&ha->pdev->dev, SFP_DEV_SIZE, ha->sfp_data,
+  4968			    ha->sfp_data_dma);
+  4969		ha->sfp_data = NULL;
+  4970	
+  4971		if (ha->flt)
+  4972			dma_free_coherent(&ha->pdev->dev,
+  4973			    sizeof(struct qla_flt_header) + FLT_REGIONS_SIZE,
+  4974			    ha->flt, ha->flt_dma);
+  4975		ha->flt = NULL;
+  4976		ha->flt_dma = 0;
+  4977	
+  4978		if (ha->flt_data)
+> 4979			vfree(ha->flt_data);
+  4980		ha->flt_data = NULL;
+  4981	
+  4982		if (ha->ms_iocb)
+  4983			dma_pool_free(ha->s_dma_pool, ha->ms_iocb, ha->ms_iocb_dma);
+  4984		ha->ms_iocb = NULL;
+  4985		ha->ms_iocb_dma = 0;
+  4986	
+  4987		if (ha->sf_init_cb)
+  4988			dma_pool_free(ha->s_dma_pool,
+  4989				      ha->sf_init_cb, ha->sf_init_cb_dma);
+  4990	
+  4991		if (ha->ex_init_cb)
+  4992			dma_pool_free(ha->s_dma_pool,
+  4993				ha->ex_init_cb, ha->ex_init_cb_dma);
+  4994		ha->ex_init_cb = NULL;
+  4995		ha->ex_init_cb_dma = 0;
+  4996	
+  4997		if (ha->async_pd)
+  4998			dma_pool_free(ha->s_dma_pool, ha->async_pd, ha->async_pd_dma);
+  4999		ha->async_pd = NULL;
+  5000		ha->async_pd_dma = 0;
+  5001	
+  5002		dma_pool_destroy(ha->s_dma_pool);
+  5003		ha->s_dma_pool = NULL;
+  5004	
+  5005		if (ha->gid_list)
+  5006			dma_free_coherent(&ha->pdev->dev, qla2x00_gid_list_size(ha),
+  5007			ha->gid_list, ha->gid_list_dma);
+  5008		ha->gid_list = NULL;
+  5009		ha->gid_list_dma = 0;
+  5010	
+  5011		if (ha->base_qpair && !list_empty(&ha->base_qpair->dsd_list)) {
+  5012			struct dsd_dma *dsd_ptr, *tdsd_ptr;
+  5013	
+  5014			/* clean up allocated prev pool */
+  5015			list_for_each_entry_safe(dsd_ptr, tdsd_ptr,
+  5016						 &ha->base_qpair->dsd_list, list) {
+  5017				dma_pool_free(ha->dl_dma_pool, dsd_ptr->dsd_addr,
+  5018					      dsd_ptr->dsd_list_dma);
+  5019				list_del(&dsd_ptr->list);
+  5020				kfree(dsd_ptr);
+  5021			}
+  5022		}
+  5023	
+  5024		dma_pool_destroy(ha->dl_dma_pool);
+  5025		ha->dl_dma_pool = NULL;
+  5026	
+  5027		dma_pool_destroy(ha->fcp_cmnd_dma_pool);
+  5028		ha->fcp_cmnd_dma_pool = NULL;
+  5029	
+  5030		mempool_destroy(ha->ctx_mempool);
+  5031		ha->ctx_mempool = NULL;
+  5032	
+  5033		if (ql2xenabledif && ha->dif_bundl_pool) {
+  5034			struct dsd_dma *dsd, *nxt;
+  5035	
+  5036			list_for_each_entry_safe(dsd, nxt, &ha->pool.unusable.head,
+  5037						 list) {
+  5038				list_del(&dsd->list);
+  5039				dma_pool_free(ha->dif_bundl_pool, dsd->dsd_addr,
+  5040					      dsd->dsd_list_dma);
+  5041				ha->dif_bundle_dma_allocs--;
+  5042				kfree(dsd);
+  5043				ha->dif_bundle_kallocs--;
+  5044				ha->pool.unusable.count--;
+  5045			}
+  5046			list_for_each_entry_safe(dsd, nxt, &ha->pool.good.head, list) {
+  5047				list_del(&dsd->list);
+  5048				dma_pool_free(ha->dif_bundl_pool, dsd->dsd_addr,
+  5049					      dsd->dsd_list_dma);
+  5050				ha->dif_bundle_dma_allocs--;
+  5051				kfree(dsd);
+  5052				ha->dif_bundle_kallocs--;
+  5053			}
+  5054		}
+  5055	
+  5056		dma_pool_destroy(ha->dif_bundl_pool);
+  5057		ha->dif_bundl_pool = NULL;
+  5058	
+  5059		qlt_mem_free(ha);
+  5060		qla_remove_hostmap(ha);
+  5061	
+  5062		if (ha->init_cb)
+  5063			dma_free_coherent(&ha->pdev->dev, ha->init_cb_size,
+  5064				ha->init_cb, ha->init_cb_dma);
+  5065	
+  5066		dma_pool_destroy(ha->purex_dma_pool);
+  5067		ha->purex_dma_pool = NULL;
+  5068	
+  5069		if (ha->elsrej.c) {
+  5070			dma_free_coherent(&ha->pdev->dev, ha->elsrej.size,
+  5071			    ha->elsrej.c, ha->elsrej.cdma);
+  5072			ha->elsrej.c = NULL;
+  5073		}
+  5074	
+  5075		if (ha->lsrjt.c) {
+  5076			dma_free_coherent(&ha->pdev->dev, ha->lsrjt.size, ha->lsrjt.c,
+  5077					  ha->lsrjt.cdma);
+  5078			ha->lsrjt.c = NULL;
+  5079		}
+  5080	
+  5081		ha->init_cb = NULL;
+  5082		ha->init_cb_dma = 0;
+  5083	
+  5084		vfree(ha->optrom_buffer);
+  5085		ha->optrom_buffer = NULL;
+  5086		kfree(ha->nvram);
+  5087		ha->nvram = NULL;
+  5088		kfree(ha->npiv_info);
+  5089		ha->npiv_info = NULL;
+  5090		kfree(ha->swl);
+  5091		ha->swl = NULL;
+  5092		kfree(ha->loop_id_map);
+  5093		ha->sf_init_cb = NULL;
+  5094		ha->sf_init_cb_dma = 0;
+  5095		ha->loop_id_map = NULL;
+  5096	
+  5097		kfree(ha->vp_map);
+  5098		ha->vp_map = NULL;
+  5099	}
+  5100	
 
-diff --git a/drivers/platform/raspberrypi/vchiq-interface/vchiq_arm.c b/drivers/platform/raspberrypi/vchiq-interface/vchiq_arm.c
-index 8823d9526fbe..5144587ef685 100644
---- a/drivers/platform/raspberrypi/vchiq-interface/vchiq_arm.c
-+++ b/drivers/platform/raspberrypi/vchiq-interface/vchiq_arm.c
-@@ -22,6 +22,7 @@
- #include <linux/platform_device.h>
- #include <linux/compat.h>
- #include <linux/dma-mapping.h>
-+#include <linux/rculist.h>
- #include <linux/rcupdate.h>
- #include <linux/delay.h>
- #include <linux/slab.h>
-@@ -848,58 +849,29 @@ service_callback(struct vchiq_instance *instance, enum vchiq_reason reason,
- 
- void vchiq_dump_platform_instances(struct vchiq_state *state, struct seq_file *f)
- {
--	int i;
-+	struct vchiq_drv_mgmt *mgmt = container_of(state, struct vchiq_drv_mgmt, state);
-+	struct vchiq_instance *instance;
- 
- 	if (!vchiq_remote_initialised(state))
- 		return;
- 
--	/*
--	 * There is no list of instances, so instead scan all services,
--	 * marking those that have been dumped.
--	 */
--
- 	rcu_read_lock();
--	for (i = 0; i < state->unused_service; i++) {
--		struct vchiq_service *service;
--		struct vchiq_instance *instance;
--
--		service = rcu_dereference(state->services[i]);
--		if (!service || service->base.callback != service_callback)
--			continue;
--
--		instance = service->instance;
--		if (instance)
--			instance->mark = 0;
--	}
--	rcu_read_unlock();
-+	list_for_each_entry_rcu(instance, &mgmt->instances, list) {
-+		int completions;
-+		int connected;
- 
--	for (i = 0; i < state->unused_service; i++) {
--		struct vchiq_service *service;
--		struct vchiq_instance *instance;
--
--		rcu_read_lock();
--		service = rcu_dereference(state->services[i]);
--		if (!service || service->base.callback != service_callback) {
--			rcu_read_unlock();
--			continue;
--		}
--
--		instance = service->instance;
--		if (!instance || instance->mark) {
--			rcu_read_unlock();
--			continue;
--		}
--		rcu_read_unlock();
-+		/* Best-effort debugfs diagnostic snapshot */
-+		connected = data_race(instance->connected);
-+		/* Best-effort debugfs diagnostic snapshot */
-+		completions = data_race(instance->completion_insert -
-+					instance->completion_remove);
- 
- 		seq_printf(f, "Instance %pK: pid %d,%s completions %d/%d\n",
- 			   instance, instance->pid,
--			   instance->connected ? " connected, " :
--			   "",
--			   instance->completion_insert -
--			   instance->completion_remove,
--			   MAX_COMPLETIONS);
--		instance->mark = 1;
-+			   connected ? " connected, " : "",
-+			   completions, MAX_COMPLETIONS);
- 	}
-+	rcu_read_unlock();
- }
- 
- void vchiq_dump_platform_service_state(struct seq_file *f,
-@@ -1396,6 +1368,8 @@ static int vchiq_probe(struct platform_device *pdev)
- 		return -EPROBE_DEFER;
- 
- 	mgmt->info = info;
-+	spin_lock_init(&mgmt->instances_lock);
-+	INIT_LIST_HEAD(&mgmt->instances);
- 	platform_set_drvdata(pdev, mgmt);
- 
- 	ret = vchiq_platform_init(pdev, &mgmt->state);
-diff --git a/drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c b/drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c
-index f1c9c0d4b96a..2627f21f2091 100644
---- a/drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c
-+++ b/drivers/platform/raspberrypi/vchiq-interface/vchiq_dev.c
-@@ -7,6 +7,8 @@
- #include <linux/cdev.h>
- #include <linux/fs.h>
- #include <linux/device.h>
-+#include <linux/rculist.h>
-+#include <linux/rcupdate.h>
- #include <linux/slab.h>
- #include <linux/compat.h>
- #include <linux/miscdevice.h>
-@@ -1199,9 +1201,14 @@ static int vchiq_open(struct inode *inode, struct file *file)
- 	mutex_init(&instance->completion_mutex);
- 	mutex_init(&instance->bulk_waiter_list_mutex);
- 	INIT_LIST_HEAD(&instance->bulk_waiter_list);
-+	INIT_LIST_HEAD(&instance->list);
- 
- 	file->private_data = instance;
- 
-+	spin_lock(&mgmt->instances_lock);
-+	list_add_tail_rcu(&instance->list, &mgmt->instances);
-+	spin_unlock(&mgmt->instances_lock);
-+
- 	return 0;
- }
- 
-@@ -1209,6 +1216,7 @@ static int vchiq_release(struct inode *inode, struct file *file)
- {
- 	struct vchiq_instance *instance = file->private_data;
- 	struct vchiq_state *state = instance->state;
-+	struct vchiq_drv_mgmt *mgmt = container_of(state, struct vchiq_drv_mgmt, state);
- 	struct vchiq_service *service;
- 	int ret = 0;
- 	int i;
-@@ -1303,12 +1311,16 @@ static int vchiq_release(struct inode *inode, struct file *file)
- 
- 	free_bulk_waiter(instance);
- 
-+out:
- 	vchiq_debugfs_remove_instance(instance);
- 
--	kfree(instance);
-+	spin_lock(&mgmt->instances_lock);
-+	list_del_rcu(&instance->list);
-+	spin_unlock(&mgmt->instances_lock);
-+
-+	kfree_rcu(instance, rcu);
- 	file->private_data = NULL;
- 
--out:
- 	return ret;
- }
- 
-diff --git a/include/linux/raspberrypi/vchiq_arm.h b/include/linux/raspberrypi/vchiq_arm.h
-index e32b02f99024..f5ed06c8fd6e 100644
---- a/include/linux/raspberrypi/vchiq_arm.h
-+++ b/include/linux/raspberrypi/vchiq_arm.h
-@@ -7,6 +7,8 @@
- #ifndef VCHIQ_ARM_H
- #define VCHIQ_ARM_H
- 
-+#include <linux/list.h>
-+#include <linux/spinlock.h>
- #include <linux/mutex.h>
- #include <linux/platform_device.h>
- #include <linux/semaphore.h>
-@@ -51,6 +53,10 @@ struct vchiq_drv_mgmt {
- 	char *free_fragments;
- 	unsigned int fragments_size;
- 
-+	/* Protects instances list */
-+	spinlock_t instances_lock;
-+	struct list_head instances;
-+
- 	void __iomem *regs;
- 
- 	struct vchiq_state state;
-@@ -80,6 +86,9 @@ struct bulk_waiter_node {
- 
- struct vchiq_instance {
- 	struct vchiq_state *state;
-+	struct list_head list;
-+	/* Keep rcu near the start so offsetof(..., rcu) < 4096 for kfree_rcu(). */
-+	struct rcu_head rcu;
- 	struct vchiq_completion_data_kernel completions[MAX_COMPLETIONS];
- 	int completion_insert;
- 	int completion_remove;
-@@ -90,7 +99,6 @@ struct vchiq_instance {
- 	int connected;
- 	int closing;
- 	int pid;
--	int mark;
- 	int use_close_delivered;
- 	int trace;
- 
 -- 
-2.54.0 (Apple Git-157)
-
-base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
