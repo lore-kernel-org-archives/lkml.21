@@ -1,70 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.114
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.98
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340597;
-	b=CWo9C2NYbcrvPrkEM4b2YDlGvcCgfNj+VtJFhQweYyjRuC9mlwfCQnQI0NcT4LkKKhMa
-	 ockrFopwpzLIYVT+KnF0pDnRWXl5jZNIVhyslK6fF1GW2PWvzH8PXv695V3swAeHoQEZI
-	 bT/acumUJM858+A7oum3hnFKPQ20hdnuEEFT/luOXx2aSZzd8LupbPAC5TgN+2Zv/gg3o
-	 zE0V5/cNgd23cU/jxZt4FMpLyiqXjxzS1sTHMFg7eV0dgl5RFx/DgJTTnTsTboG4oTqOb
-	 rTn9eBD+6GtKGpDTTJEnMXkM0+rnO+vjwPxE4147sTjgXJPEA/c6WoL2X1Xzl4lHxYQ==
+	t=1797340598;
+	b=aPAoQTP2q3eLGQDGUBtPOckqReE1ClRk3gve3lIxHUoIFkb5A3hVYTLv02qF/NuPoKQb
+	 ZHKSaBziQhG/m8i727wzCcyFn3ZMGKxNTJJon03Ifr0AEsPkl/+HvCfmtN+TIm3P/+pKW
+	 QvCStCaCcrhGVFVuOBLcwgE0CbsyJLP2N8td577dt0Un18Lawg87DByAUoepXsX1Vtuy7
+	 qhuTt6PwOOscug7tYUxeC1HuL9GDmnn/lTGKH7Y0JIVxGlR1saH6xnHDglMESEox36ZTh
+	 4Zrkv10t69eynQIhO/Ptrgk6j777w0ALApaIEf9MiW5p/zZyNfeM5JnXQW1P5sduhZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340597;
-	h=DMARC-Filter:DKIM-Signature:Cc:Date:Content-Type:To:From:Subject:
-	 X-Lms-Return-Path:References:X-Mailer:X-Original-From:Message-Id:
-	 Mime-Version:Content-Transfer-Encoding:In-Reply-To;
-	bh=VjSIkb4YswM3QxsXzpgSxbHXIuIOv6o2GIaqshJkncY=;
-	b=Fdcs++PNBCBpcgCs0YCTAhTLatFFBEgGgKbuMW6JkoNZNMKoVPaqcImmXT0GWs5K4u2B
-	 BTtTVlm2LDRb7baVky5i4amINQ4rpTu6uAjaLmfiWYM9y/PmImLhSv+7O0J0Bb/cAPP4C
-	 wqsdjH4SFBLzV7OY4MnsPLJ7iFVriOlJ9c9z9OO3i/FqFGTjfelxpLPKcTdzHkTx8bCIU
-	 cihmz1DBu9iU/RMo5t8NO7mtC2T+ZrJv8J7M50pRqS0iQMI6hjHoElQo+bPweVcrUuXCZ
-	 W8514Djudz5QXWkDUJN81lOXEC9LF9FbFsPlcqvakzCw+ulwfwQnBQeUybMzuwJPypw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340598;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=bZb8SKkWc6vdUooMaHOD6wZ8OGsdFK26GLbEYUY4/Bs=;
+	b=Lei+GdmzYuJGsi4No76zSHH5FVlbYJJ1RfLL3iSqa3/GIsrWW9irIliyNIV+U5hABXOQ
+	 U7uAFtaK8iXRQzJQ3azx/k0zZ173usbHgniRaHDUs92KvC8AeYVwsVlqLHS4bbICPND2o
+	 o7JNGmCFcNgqAZZMXkm4a6tvWOa++zc8cV5FqM83qJZelWu9csprdTvXfPdmKqvo6k5io
+	 1xzdGdsTGUo5Fk3Bp66HF66ttN3/VhXdWBMyg5V8BGZwM3uBZPmyguI+06YNqHLKq6dWU
+	 anHicdOcTKaZwcTjw1lnPZsdODNgU4D20doPLiUGE2qW1GWFDmSScvvris2t128oJjw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=mDjJTI3v;
-	arc=none smtp.remote-ip=209.127.230.114
-Received: from va-1-114.ptr.blmpb.com (va-1-114.ptr.blmpb.com [209.127.230.114])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=R6fMYUtB;
+	arc=none smtp.remote-ip=115.124.30.98
+Received: from out30-98.freemail.mail.aliyun.com (out30-98.freemail.mail.aliyun.com [115.124.30.98])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1101606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF1EE606A321
 	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:16:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1101606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF1EE606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=mDjJTI3v
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797340591; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=VjSIkb4YswM3QxsXzpgSxbHXIuIOv6o2GIaqshJkncY=;
- b=mDjJTI3vCO+WSq22/CjRHOk9OmlGtQAFy65daIYPFVVF3PoXwZFR19XJZFkER1oWE9y2ac
- +diS+lCp7F0QWBnfM3SblIFUVZzmdqOR34UT4hyPF03Y99gAsxxtDna9iZH7igoqI4xCzx
- wP3nMxqfDmDMmhl7I/l9wrO0HmPVbTI8ZOZpKa+Y3xC62bWbwguzyGxT6JkKzjD5a4iBfm
- TKanS7KHSA0qKA6+3F+KF4q8BcVXYCJvaZny1pN9BlNHt0aJxS62mdaKt1WxqdqcRhnk3p
- xX6KMFTehDpEUlHAIdtUIdv775HolTdhtO6oylN9uyywlqX12+tWF3vnIpluvQ==
-Cc: "Johannes Weiner" <hannes@cmpxchg.org>, 
-	"Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, 
-	"Shakeel Butt" <shakeel.butt@linux.dev>, 
-	"Axel Rasmussen" <axelrasmussen@google.com>, 
-	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
-	"Baoquan He" <baoquan.he@linux.dev>, 
-	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
-	"Yu Zhao" <yuzhao@google.com>, "wang lian" <lianux.mm@gmail.com>, 
-	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>, 
-	"Sashiko" <sashiko-bot@kernel.org>
-Date: Tue, 15 Dec 2026 21:15:52 +0800
-Content-Type: text/plain; charset=UTF-8
-To: "Andrew Morton" <akpm@linux-foundation.org>, 
-	"Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, 
-	"Bo Zhang" <zhangbo56@xiaomi.com>
-From: "Xiang Liu" <liuxiang.277@bytedance.com>
-Subject: [PATCH v2 1/3] mm/mglru: skip lru_gen_age_node() during boosted reclaim
-X-Lms-Return-Path: <lba+26b213dae+a3d0f8+vger.kernel.org+liuxiang.277@bytedance.com>
-References: <20261215131554.799168-1-liuxiang.277@bytedance.com>
-X-Mailer: git-send-email 2.20.1
-X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
-Message-Id: <20261215131554.799168-2-liuxiang.277@bytedance.com>
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=R6fMYUtB
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797340593; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=bZb8SKkWc6vdUooMaHOD6wZ8OGsdFK26GLbEYUY4/Bs=;
+	b=R6fMYUtBFISFxnI+d99tYMgDC6uouDk4+3so8JMW4a6NNELsQZhpZ6po7K50PwAWNonf27y1tHeGwn71ky20fxdD66GFm0k7Z6Rw0i+kgQ7FYsGaSvSoYqT/Avr4rKMlZjgOV6Mu2SeJ10o/KPkXdpvZQdSoVgYBTa1Gb8MASXk=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R311e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033040069076;MF=guanghuifeng@linux.alibaba.com;NM=1;PH=DS;RN=7;SR=0;TI=SMTPD_---0XHRJHVT_1797340579;
+Received: from VM20241011-104.tbsite.net(mailfrom:guanghuifeng@linux.alibaba.com fp:SMTPD_---0XHRJHVT_1797340579 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Tue, 15 Dec 2026 21:16:33 +0800
+From: Guanghui Feng <guanghuifeng@linux.alibaba.com>
+To: joro@8bytes.org,
+	vasant.hegde@amd.com,
+	suravee.suthikulpanit@amd.com,
+	will@kernel.org,
+	robin.murphy@arm.com
+Cc: iommu@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] iommu/amd: Wait for the log to halt before restarting it
+Date: Tue, 15 Dec 2026 21:16:18 +0800
+Message-ID: <20261215131618.3120610-1-guanghuifeng@linux.alibaba.com>
+X-Mailer: git-send-email 2.43.7
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,91 +62,71 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: 7bit
-In-Reply-To: <20261215131554.799168-1-liuxiang.277@bytedance.com>
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Before commit 30d77b7eef01 ("mm/mglru: fix ineffective protection
-calculation"), lru_gen_age_node() returned early when
-sc->priority == DEF_PRIORITY.  Because boosted reclaim exits after the
-first pass (at DEF_PRIORITY) when no pages are reclaimed,
-lru_gen_age_node() never ran its min_ttl OOM check during boosted
-reclaim.  That commit removed the early return so that protection is
-always calculated on the first pass, inadvertently exposing boosted
-reclaim to the min_ttl OOM check.
+amd_iommu_restart_log() samples the status register once and returns
+early if the Run bit is still set, even though the hardware may only
+be completing in-flight entries.  By then amd_iommu_handle_irq() has
+already cleared the observed overflow bit, and GALOverflow raises no
+interrupt of its own, so nothing re-enters the handler: the log stays
+halted silently.  For the GA log this loses all wakeup notifications
+for non-running vCPUs on that IOMMU.
 
-In balance_pgdat(), boosted reclaim (nr_boost_reclaim > 0) stays active
-only when pgdat_balanced() is already true (if the node is actually
-imbalanced, balance_pgdat() clears nr_boost_reclaim and restarts normal
-reclaim).  For boosted reclaim, balance_pgdat() clears both
-sc->may_writepage and sc->may_swap before calling kswapd_age_node().
-Immediately afterward, lru_gen_shrink_node() bails out via:
+The restart procedures in the IOMMU spec (48882 Rev 3.10), sections
+2.5.1 (Event), 2.6.2 (PPR) and 2.7.4 (GA), all require waiting for the
+Run bit to clear before the log registers can be modified safely;
+changing the log base or length while Run is set leaves the IOMMU
+behaviour undefined.
 
-	if (!sc->may_writepage || !sc->may_unmap)
-		goto done;
+Replace the single read with readl_poll_timeout_atomic() busy-waiting
+for the Run bit to clear (10us poll interval, MMIO_STATUS_TIMEOUT = 2s),
+matching the existing Run-bit polling idiom used when enabling the GA
+log and when disabling it for kdump, and safe in atomic contexts.  On
+timeout, warn once and log a rate-limited error, then return without
+touching the log registers.  The helper is shared by the Event, GA and
+PPR overflow handlers, so this covers all three logs.
 
-without scanning any memcg, and balance_pgdat() breaks out of the loop
-because no pages were reclaimed for the boost.
-
-However, because lru_gen_age_node() still runs with sc->may_swap == 0,
-get_swappiness() returns 0 and all anonymous folios are ignored.  As
-also described in the Sashiko bug report:
-
-  "Furthermore, during watermark-boosted reclaim (nr_boost_reclaim > 0)
-  on an already-balanced node, balance_pgdat() clears sc.may_writepage
-  and sc.may_swap.  Unlike lru_gen_shrink_node(), which skips reclaim
-  when !sc->may_writepage || !sc->may_unmap, lru_gen_age_node() still
-  runs with sc->may_swap == 0 (forcing swappiness to 0 and ignoring
-  anonymous pages) and sc->priority == DEF_PRIORITY."
-
-When min_ttl_ms is enabled on an anon-heavy workload with very few
-evictable file folios, kswapd can trigger a false OOM even though the
-node is already above WMARK_HIGH, swap space is available, and no
-shrinking will take place.  Note that capping priority at
-DEF_PRIORITY / 2 (64 pages per memcg) alone does not prevent this when
-evictable file folios are below 64 pages.
-
-In a 512 MiB QEMU VM with 512 MiB swap, ~270 MiB of expired anon pages,
-< 64 file pages, ~172 MiB free (well above the ~10 MiB high watermark),
-and a ~6 MiB watermark boost, kswapd invoked the OOM killer during
-boosted reclaim even with patches 2 and 3 applied.  With this patch,
-11 boosted rounds returned early without walking memcgs or invoking OOM.
-
-Mirror lru_gen_shrink_node() by returning early from lru_gen_age_node()
-when !sc->may_writepage || !sc->may_unmap.  This prevents the false OOM
-and avoids a wasted cgroup traversal.  Skipping
-mem_cgroup_calculate_protection() here is safe because
-lru_gen_age_node() is kswapd-only, lru_gen_shrink_node() will not call
-shrink_one() under these flags, and non-kswapd reclaimers calculate
-protection themselves in shrink_one().
-
-Fixes: 30d77b7eef01 ("mm/mglru: fix ineffective protection calculation")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://sashiko.dev/#/bug/linux-bb7f3c07-5870-4b5b-b75a-4316b8d441a0
-Cc: <stable@vger.kernel.org>
-Reviewed-by: Barry Song <baohua@kernel.org>
-Signed-off-by: Xiang Liu <liuxiang.277@bytedance.com>
+Fixes: 386ae59bd7db ("iommu/amd: Generalize log overflow handling")
+Signed-off-by: Guanghui Feng <guanghuifeng@linux.alibaba.com>
 ---
- mm/vmscan.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ drivers/iommu/amd/init.c | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-index 3db55735b862..fc8153cadeec 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -4557,6 +4557,13 @@ static void lru_gen_age_node(struct pglist_data *pgdat, struct scan_control *sc)
+diff --git a/drivers/iommu/amd/init.c b/drivers/iommu/amd/init.c
+index 58f63298493b..967f40805e4e 100644
+--- a/drivers/iommu/amd/init.c
++++ b/drivers/iommu/amd/init.c
+@@ -791,10 +791,25 @@ void amd_iommu_restart_log(struct amd_iommu *iommu, const char *evt_type,
+ 			   u32 status_run_mask, u32 status_overflow_mask)
+ {
+ 	u32 status;
++	int ret;
  
- 	VM_WARN_ON_ONCE(!current_is_kswapd());
- 
+-	status = readl(iommu->mmio_base + MMIO_STATUS_OFFSET);
+-	if (status & status_run_mask)
 +	/*
-+	 * lru_gen_shrink_node() bails out immediately in this case, so skip
-+	 * both the cgroup walk and the min_ttl OOM check.
++	 * The restart procedures (IOMMU spec sections 2.5.1, 2.6.2 and
++	 * 2.7.4) require the Run bit to be clear before the log registers
++	 * can be modified safely; changing the log base or length while
++	 * Run is set leaves the IOMMU behaviour undefined.  A single read
++	 * may still see Run set while the hardware completes in-flight
++	 * entries.
 +	 */
-+	if (!sc->may_writepage || !sc->may_unmap)
-+		return;
-+
- 	set_initial_priority(pgdat, sc);
++	/* Here MMIO_STATUS_TIMEOUT is a timeout in us (2s), not an iteration count. */
++	ret = readl_poll_timeout_atomic(iommu->mmio_base + MMIO_STATUS_OFFSET, status,
++					!(status & status_run_mask), 10, MMIO_STATUS_TIMEOUT);
++	if (ret) {
++		WARN_ON_ONCE(1);
++		pr_err_ratelimited("IOMMU (ivhd%d) %s log failed to halt\n",
++				   iommu->index, evt_type);
+ 		return;
++	}
  
- 	memcg = mem_cgroup_iter(NULL, NULL, NULL);
+ 	pr_info_ratelimited("IOMMU %s log restarting\n", evt_type);
+ 
+
+base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
 -- 
-2.20.1
+2.43.7
+
