@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354464;
-	b=XVRF23uHR4vPAr6sZg7a94bXLRt/FsokQRchQ/2nV9dAtelzVm/JHBiMueHh1Mm8tzMR
-	 Q1BRyfYhs/A4L436mXlqxsXUDY2/hPrfUup3Uihx3BFSvAlFbNyHc9RiTvrZv/EfdBBv0
-	 nMKpPMql5gtrSUh6ZEf5w029P2YJPIkLjiaOqw8zXzfGt1+xCrgqaBQaxgxxaw7ESYpFq
-	 73/b2MUwtAOhAwi60SDjIn6zrlmuzrVevfvu3Tyx3mG2GPeCqcnG4isWSJueuJFpinSLK
-	 RbFt2InttCjpXEKwYSsRjJCQejzR+MWS1tFJSX1SGx7DPKYbbpWF0THAWXrgUR84drA==
+	t=1797354466;
+	b=Xh2dFjl4+CbHMSUJlfCLpNr/HqJRK7TfR3OMvO+7io5Aw0ZOovVxTVuh1UgXP10g8uGr
+	 oBFRKJMYuFkFE2eMrHATZs6HR/aqzIM9F/M9tVeF/+OaRkikdpz/qPWB/Mqqco14rnWyg
+	 kk6lNXHJaT/CE3i4oYZpCtiRk/DY4bOVRh62ga52MNc2qHek0f1K6uqkvW34gP5BTjP2I
+	 ME3UQWt6kFFPL8ZJZE0Ecjzb46pyAUNinb/re2PoIzkDz1ToYawt4XogE5MMOppALAV+q
+	 XVNHC3mofSbs0seVaaNoyEjXFBcdnzx2C02dfbcI6oQW1VisiM8xAx9BILR5RCeJU4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354464;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354466;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=U1mTYeRgUIXH04iV1ICOwP9RAsqZPEkG7zbbAutmVbs=;
-	b=e0xcCWTCTySHSE1mIQkvoBXGWsoLgUGd0Yc3GmguwGFc1wWkxvUmdU9uoG5RDero5tB0
-	 76h9fdX62iHOmjR+ZnrpFYXak4UlmduazB5NwzVWwad4cSTi2c86HuJ6s9jhNZzrJe+S0
-	 8IJrY5l3wZ9kC3yPFgpFJXeeQ00jNPXiGnW9j1ykDJo7njY+gDDd4cpe3OP6qNp2ZrQjH
-	 v4h10AgQJb4NJP6dVsTLvYiayjxEYUhOU+g+1yn3iUGaBfmZfhnB9zmXB+f5moWhBNBJC
-	 yjzkmDinjlDdI9/oqkm6wJ5cenu6I8w8NfnaSfIiPcVUq4HvZr+IEqrOFFQYtFNjswg==
+	bh=qlUs5lTfsssdG8xV2w1w4pY9rp3eKEb+olnD40W7LkI=;
+	b=Qgz0qWj/re4Hi9qaeu69qZseLT4wzR0IdVviShGQCV2pD8WhBSnwq2z1c7ExuDye9Xp9
+	 1pdhfTcevGRB33A2Isi667ejQ7P4qgWMVo1i49J51s6GGjS1HMS+Z+83KmJPaG9xr3L+Y
+	 K0Gkf89N5X84IVZ2RhjYyflb/bIhzeC5xsHNua02zkYPdMSmiw6Ovnbc0JrRuZ8duz2H+
+	 H2bjT/Xlm7dphQzipkFjG8dtKnkRYYGXkor502qq8i85b10q7/4NaCg+hxjk0qbDzPCcd
+	 ckWrM+66N3DqFRCubQt/9iPCQLsl1PEWrROro+uTRUSUb1iLEn3iE0BdpA7yqDedkMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--asemjonovs.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PkvPrXim;
-	arc=none smtp.remote-ip=209.85.210.70
-Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cElI+d2S;
+	arc=none smtp.remote-ip=209.85.161.69
+Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EBA5E606A32D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:07:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EBA5E606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27A38606A326
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:07:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27A38606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--asemjonovs.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PkvPrXim
-Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-86452e0ce56so1085003a34.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:07:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=cElI+d2S
+Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-6dd94f8fa25so1078503eaf.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:07:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797354463; x=1797959263; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797354465; x=1797959265; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=U1mTYeRgUIXH04iV1ICOwP9RAsqZPEkG7zbbAutmVbs=;
-        b=PkvPrXimb/CYkZxDEBCBQ4JjMmWYPXZT5P4BUyHVxhPI0SDgR8ouJa4EoHYXBX4z9R
-         s9IV4Fc69w6bdXyGylBFFeBNWOoSKOtAhNRK3QPOaVE0qntiRy+8n+YtNOdgQ4a84ifT
-         NLToHb8zZYC5FGMrjRkfZELWw6UcYIHwZgUvz4UMLmn9lnUrE1/UzSBNoco0fJvAahYE
-         sdNHri+BQ0MwuAU+R+aY8stXq9qvEJGtt4F6cRy3u09yqI8u5THtlFqTNlg/KPdRNwt5
-         Rm1KvYnNT9cl1MsmAaWlUKSNyFy2OSIT1JS7Gh8hnnflYN2tEwG7MLvQUbII1OTNTsU/
-         SiTw==
+        bh=qlUs5lTfsssdG8xV2w1w4pY9rp3eKEb+olnD40W7LkI=;
+        b=cElI+d2SIdau034CFNJv9nXFuhr2D3Gihga5fqzyZrYgT+drSMj2KV3QHBT9Cig4nx
+         XnX7kKP98AIvtU9wxSO4pPqeMMjvWP/yatH2VD6lWfQQqh6aTuUo6e3f+ct63pEL+Fs0
+         c7LKNdW+uvpjffdt0ZVQH/3e0cvk5Ewf5EWlfiJ/g7/bgipQ/57VeCwkwfynVSBDihZQ
+         NZ2MM+MyV7f79szXvyOEzroAkH/6tvVon1ygnR2KXyWSQtPhCv+Zo2bUykKTD0E1RQiz
+         PDesrt2XcMMcqZuVl6ASkU0CFSrAVQSkgVhCX3acdWDnLptHBa8x4fMjUgduhhY5FUXz
+         aSdw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797354463; x=1797959263;
+        d=1e100.net; s=20260707; t=1797354465; x=1797959265;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=U1mTYeRgUIXH04iV1ICOwP9RAsqZPEkG7zbbAutmVbs=;
-        b=pH9ciXmzSNM8OWzKdWkbqWDq+XFO1pvw2ohPmF/5EBOD+aV36v3bEwH6egUwVWWLnu
-         IX/lrdLNIg8H1ZMhQDlDjekXyvjHmJL775qYaEkMg1jtn0ppujf4UH9u8ibLXJfiVTyA
-         p0kq5A1UM+liiN5qgfWCMBea8UYA5vekIhfNzYqnzNn5GEbz0N0Y7lt3xgwKB1WYZxQS
-         d7fLkYl4JJjGCQMyyEq+dnUNvqh40k3RoNgzRC1qwe65KnoMYUQZVkgovES+LzhcxA/S
-         mekWrLXNJCwajAmcJhJvPMRMVqe9KZneBBVOyc/FDhATDa3lXIu1x3m/nlgFcoRFtzfN
-         GSKg==
-X-Forwarded-Encrypted: i=1; AL+hErHAL9mLVm8Z+ZYnJCAwOBkzALIFSyg4x/fMdYQCm8joUcC78Z9UyjhG+Oh2j++i875mrdVoYXsWnTK7mcs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEYdzLrYPPJJXq/7EhhJgziE4HhXHcok2z99sQd51zchFf6qHrw
-	HRt/q1M1MNw2Gk7w0HgZ/1khuH9g3Xj74FS3Hgx/v4NF/tNo+gu3S1MKfekYsc30RfQBEjNusfC
-	6WwWiq51cb8msNwHDUDXd3w==
-X-Received: from iohk18-n2.prod.google.com ([2002:a05:6602:a612:20b0:9eb:4f60:764b])
+        bh=qlUs5lTfsssdG8xV2w1w4pY9rp3eKEb+olnD40W7LkI=;
+        b=ZHTGxw0DKOwD5crTfTO8HsucD3tM8zClqI28UcoSEYuB0Ykiw435LUab8PIwqzOOXe
+         av/q6TFweQzl6a/S0nj1V/+5Ubx8OWcEYzFR92oKgNXmn+NI7pu/2FOt7ryzcsnJQgao
+         cJTugg0rbKmIurTFeJfsQ74buHdU6f/zNAWGTJXWVNnWQ4KyvYSeAj5sk8d61cufU8Yq
+         9urio52kF6B/C4vxcVM4KNa5zV3pmORTZlVA5c4raqFCAwGmVu+xlvD8HBIt8Rl7A0L0
+         PDFN/bMueiIG6MtMpQPbEYooWpXnWf+BrH+go27Z+YheVuxwt50d3mUswahp4J1k4r5J
+         a2PA==
+X-Forwarded-Encrypted: i=1; AL+hErGZ29UIjXTyDVtg0sb0CnJhT2ly1ikEtYkH3aNeZSNCskE0c9Htm3Pj0aFRKAePLkI6xHBEOWYpYH2FdQI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGelBahMUOq3VczL+EOQzRrPSEg9jALvKvxrIbDkXFbZKmm67/U
+	XlJyOPxy/hCZDZxEPYupBGyy45tgqEltEIRr82DjRzzeVMuXSJCbKJjUPMF48IbjRzhSnv1jFsV
+	C1fyG+hA74zxi3coyllQtUg==
+X-Received: from iocot32.prod.google.com ([2002:a05:6602:c2a0:b0:9c4:a4a1:b54d])
  (user=asemjonovs job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:2087:b0:71b:815c:f8c2 with SMTP id 006d021491bc7-71c625060cemr8850596eaf.89.1797354462673;
- Tue, 15 Dec 2026 09:07:42 -0800 (PST)
-Date: Tue, 15 Dec 2026 10:07:30 -0700
+ 2002:a05:6820:c2c4:20b0:71d:a81d:7d63 with SMTP id 006d021491bc7-71df9d0ead1mr1473980eaf.0.1797354464959;
+ Tue, 15 Dec 2026 09:07:44 -0800 (PST)
+Date: Tue, 15 Dec 2026 10:07:31 -0700
 In-Reply-To: <20261215170731.1515649-1-asemjonovs@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261215170731.1515649-1-asemjonovs@google.com>
 X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
-Message-ID: <20261215170731.1515649-3-asemjonovs@google.com>
-Subject: [PATCH 2/3] platform/chrome: cros_ec_lpc: Drain ACPI EC work on S0ix resume
+Message-ID: <20261215170731.1515649-4-asemjonovs@google.com>
+Subject: [PATCH 3/3] ACPI: EC: Add KUnit tests for acpi_ec_drain_work()
 From: Al Semjonovs <asemjonovs@google.com>
 To: rafael@kernel.org, lenb@kernel.org, bleung@chromium.org, 
 	tzungbi@kernel.org
@@ -91,46 +91,176 @@ Cc: groeck@chromium.org, linux-acpi@vger.kernel.org,
 	Al Semjonovs <asemjonovs@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-On x86 ChromeOS platforms, the EC masks LPC_HOST_EVENT_SCI during S0ix
-and only restores it when cros_ec_lpc_complete() sends
-HOST_SLEEP_EVENT_S0IX_RESUME at the end of dpm_complete(). Because
-acpi_s2idle_restore() has already run earlier in the resume path, any
-EC-backed ACPI wake events (such as _Q1D for tablet mode or _Q02 for lid
-open) are dispatched asynchronously to ec_wq/ec_query_wq/kacpi_notify_wq
-with no subsequent flush before userspace is thawed.
-
-As a result, userspace powerd can read sysfs wakeup_source event counts
-before the corresponding ACPI Notify() handler calls
-acpi_pm_wakeup_event(), misclassifying user-triggered wakes as dark
-resumes.
-
-Mirror acpi_s2idle_restore() in cros_ec_lpc_complete() on non-firmware-
-assisted (!pm_suspend_via_firmware()) resume immediately after
-cros_ec_resume_complete() unmasks EC SCIs.
+Add KUnit tests (CONFIG_ACPI_EC_KUNIT_TEST) covering
+acpi_ec_drain_work():
+- NULL first_ec guard
+- Draining chained ec_wq -> ec_query_wq work until events_in_progress
+  and queries_in_progress reach zero
+- Bounding the drain loop at ACPI_EC_CLEAR_MAX when work remains pending
 
 Signed-off-by: Al Semjonovs <asemjonovs@google.com>
 ---
- drivers/platform/chrome/cros_ec_lpc.c | 6 ++++++
- 1 file changed, 6 insertions(+)
+ drivers/acpi/Kconfig   |  10 ++++
+ drivers/acpi/ec.c      |   4 ++
+ drivers/acpi/ec_test.c | 116 +++++++++++++++++++++++++++++++++++++++++
+ 3 files changed, 130 insertions(+)
+ create mode 100644 drivers/acpi/ec_test.c
 
-diff --git a/drivers/platform/chrome/cros_ec_lpc.c b/drivers/platform/chrome/cros_ec_lpc.c
-index c784119ab5dc0..73649069edc0f 100644
---- a/drivers/platform/chrome/cros_ec_lpc.c
-+++ b/drivers/platform/chrome/cros_ec_lpc.c
-@@ -744,7 +744,13 @@ static int cros_ec_lpc_prepare(struct device *dev)
- static void cros_ec_lpc_complete(struct device *dev)
- {
- 	struct cros_ec_device *ec_dev = dev_get_drvdata(dev);
-+
- 	cros_ec_resume_complete(ec_dev);
-+	if (!pm_suspend_via_firmware()) {
-+		acpi_os_wait_events_complete();
-+		acpi_ec_drain_work();
-+		acpi_os_wait_events_complete();
-+	}
- }
+diff --git a/drivers/acpi/Kconfig b/drivers/acpi/Kconfig
+index d67f63d93b2ab..444b573fa5d2f 100644
+--- a/drivers/acpi/Kconfig
++++ b/drivers/acpi/Kconfig
+@@ -587,6 +587,16 @@ config ACPI_PRMT
+ 	  substantially increase computational overhead related to the
+ 	  initialization of some server systems.
  
- static int cros_ec_lpc_suspend_late(struct device *dev)
++config ACPI_EC_KUNIT_TEST
++	bool "KUnit tests for ACPI EC" if !KUNIT_ALL_TESTS
++	depends on KUNIT && PM_SLEEP
++	default KUNIT_ALL_TESTS
++	help
++	  Enable KUnit tests for the ACPI Embedded Controller driver.
++	  These tests verify acpi_ec_drain_work() behavior including
++	  the NULL EC guard, draining chained ec_wq/ec_query_wq work,
++	  and bounding the drain loop at ACPI_EC_CLEAR_MAX.
++
+ endif	# ACPI
+ 
+ config X86_PM_TIMER
+diff --git a/drivers/acpi/ec.c b/drivers/acpi/ec.c
+index e08c1106b236b..5d79a5e269a5e 100644
+--- a/drivers/acpi/ec.c
++++ b/drivers/acpi/ec.c
+@@ -2362,3 +2362,7 @@ static void __exit acpi_ec_exit(void)
+ 	acpi_ec_destroy_workqueues();
+ }
+ #endif	/* 0 */
++
++#ifdef CONFIG_ACPI_EC_KUNIT_TEST
++#include "ec_test.c"
++#endif
+diff --git a/drivers/acpi/ec_test.c b/drivers/acpi/ec_test.c
+new file mode 100644
+index 0000000000000..e6af720ae5067
+--- /dev/null
++++ b/drivers/acpi/ec_test.c
+@@ -0,0 +1,116 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * KUnit tests for ACPI EC workqueue draining.
++ */
++
++#include <kunit/test.h>
++
++struct acpi_ec_test_ctx {
++	struct acpi_ec *saved_first_ec;
++	struct acpi_ec ec;
++	struct work_struct event_work;
++	struct work_struct query_work;
++};
++
++static void acpi_ec_test_query_work(struct work_struct *work)
++{
++	struct acpi_ec_test_ctx *ctx =
++		container_of(work, struct acpi_ec_test_ctx, query_work);
++
++	spin_lock_irq(&ctx->ec.lock);
++	ctx->ec.queries_in_progress--;
++	spin_unlock_irq(&ctx->ec.lock);
++}
++
++static void acpi_ec_test_event_work(struct work_struct *work)
++{
++	struct acpi_ec_test_ctx *ctx =
++		container_of(work, struct acpi_ec_test_ctx, event_work);
++
++	spin_lock_irq(&ctx->ec.lock);
++	ctx->ec.events_in_progress--;
++	ctx->ec.queries_in_progress++;
++	queue_work(ec_query_wq, &ctx->query_work);
++	spin_unlock_irq(&ctx->ec.lock);
++}
++
++static int acpi_ec_test_init(struct kunit *test)
++{
++	struct acpi_ec_test_ctx *ctx;
++
++	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
++	KUNIT_ASSERT_NOT_NULL(test, ctx);
++
++	if (!ec_wq || !ec_query_wq)
++		KUNIT_ASSERT_EQ(test, acpi_ec_init_workqueues(), 0);
++
++	ctx->saved_first_ec = first_ec;
++	spin_lock_init(&ctx->ec.lock);
++	/* Prevent advance_transaction() from submitting real QR_EC I/O. */
++	ctx->ec.event_state = EC_EVENT_IN_PROGRESS;
++	first_ec = &ctx->ec;
++
++	test->priv = ctx;
++	return 0;
++}
++
++static void acpi_ec_test_exit(struct kunit *test)
++{
++	struct acpi_ec_test_ctx *ctx = test->priv;
++
++	first_ec = ctx->saved_first_ec;
++}
++
++static void acpi_ec_drain_work_null_ec(struct kunit *test)
++{
++	first_ec = NULL;
++	acpi_ec_drain_work();
++	KUNIT_SUCCEED(test);
++}
++
++static void acpi_ec_drain_work_drains_pending(struct kunit *test)
++{
++	struct acpi_ec_test_ctx *ctx = test->priv;
++
++	INIT_WORK(&ctx->event_work, acpi_ec_test_event_work);
++	INIT_WORK(&ctx->query_work, acpi_ec_test_query_work);
++
++	spin_lock_irq(&ctx->ec.lock);
++	ctx->ec.events_in_progress = 1;
++	queue_work(ec_wq, &ctx->event_work);
++	spin_unlock_irq(&ctx->ec.lock);
++
++	acpi_ec_drain_work();
++
++	KUNIT_EXPECT_EQ(test, ctx->ec.events_in_progress, 0);
++	KUNIT_EXPECT_EQ(test, ctx->ec.queries_in_progress, 0);
++}
++
++static void acpi_ec_drain_work_bounded(struct kunit *test)
++{
++	struct acpi_ec_test_ctx *ctx = test->priv;
++
++	spin_lock_irq(&ctx->ec.lock);
++	ctx->ec.queries_in_progress = 1;
++	spin_unlock_irq(&ctx->ec.lock);
++
++	acpi_ec_drain_work();
++
++	KUNIT_EXPECT_EQ(test, ctx->ec.queries_in_progress, 1);
++}
++
++static struct kunit_case acpi_ec_test_cases[] = {
++	KUNIT_CASE(acpi_ec_drain_work_null_ec),
++	KUNIT_CASE(acpi_ec_drain_work_drains_pending),
++	KUNIT_CASE(acpi_ec_drain_work_bounded),
++	{}
++};
++
++static struct kunit_suite acpi_ec_test_suite = {
++	.name = "acpi_ec",
++	.init = acpi_ec_test_init,
++	.exit = acpi_ec_test_exit,
++	.test_cases = acpi_ec_test_cases,
++};
++
++kunit_test_suite(acpi_ec_test_suite);
 -- 
 2.56.1.987.g2ec0ab4260-goog
 
