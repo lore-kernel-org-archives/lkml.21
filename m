@@ -1,108 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797319591;
-	b=Q03W1tuQX2ATWObtE+yjSj/v4QDy3FOgbk9xBMymY0Hwz3KJ81ubN06EEvqhBxhDIZbn
-	 W+rUThqrpgQbFd3qK5dVNEGd9RD+SgMelNxUDAI5MKXilYeaAVeao0tvvQFTEJRnmOET5
-	 dHzdUIr1LXJvGQhT3leJarOCuvF+P3JwZbkJwKNqYVYhjB+wI02ofYckfIJYrieFFeLnv
-	 QueruzxGZeJUrEX4kcQG5ATvhqu5OafCOW7daHgkGOXiKsP5pqnLnq6jtxSTRrDxBwqyt
-	 /qNPz81qQk4M95mtsTG97v/q/UNKJj/GAxawJKZ2hqCRA1OygTd/5f2xNQANlCeMAdQ==
+	t=1797319755;
+	b=SuyflZhuZOzfFm3OT/mZCEv1aqNLtEj+evsMV3Kbqno3GUuPJlY6p57gwj1q9+oKUHGi
+	 WTrNB9On+jMZ+aCdWErq8yiwV/Ycy2Lr+XXpLtVWkPLjMFpOHJi0n0+LbbecL2j1ZWjxB
+	 e5C2x7jya0mPtm/6XyLQeV72YGfVHdIVTgx4dnq2NWYJ1b7Z8t+3P2/mYjB7Hs+vlNJSm
+	 UBhyRznX5HWDBDJIjZBQGIMNK85H6AjWD/n4lt+lI6XbCVWqZOk12XujuiVTi0KSbP2cc
+	 Ht0moLkbVicubrUGzFfzXvALczjO71nX5nrN/yECfElSDB0ExzRsx5+e1iEs/Oz/EeQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797319591;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
-	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797319755;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=demUwLcCByf0UdHNI9B5ly09gdJlEIeQf3lDCs5FMq0=;
-	b=xhwWhMT5ohEV8DTVQ7CXb7dBMQGs0czRmcdVaDkiLTlEcABxjeBX1UAISa3nFmT3tvhl
-	 a11RmSNcGNC0sV4Fn79M2+1ZUPYDGSssL5PSFg3eJ75xPJj9+nGrH73fWzI/rZT8CkEja
-	 2qU6yDZzv/C5/qigpOHgVeDGopTsZnMr4bB26Nklhn4lzID1zCpj3X6dpwngik37h0OrJ
-	 wZNkk6cIMw56m5KOdFQlQfION3yuaDCvk6XhfpRgbkxreTKT6DNOW/fqg74xN+87e7k1Z
-	 hxZGXhoV2K/o1Ds7L5dWFGHH/LKMpI6mU7UPMXBL2En7CrpcEAyutCu1TLMOV+ljNJw==
+	bh=/lLcbfqxlGLscnrFMdcOfYWbT4123W7lWJ9kMVcZySY=;
+	b=NOva+QB7H8/Rad+RW7YrHaJsJC/pSgn4cDFOkzNrOFquHUPVUdDBFwJ5cQ+4hE5VqUUM
+	 M7lPucZPFHZcsG8iQ4UsddzXQGajIULQCQmaaOmFCFSPgWccUw2jaESHxSjTF3EfyqjBI
+	 6Vg0PRmRQDjclGD05CiIwpMtCtYqwd3MiOKpBIBbsjfyTXn/4FKeKdix3P6vVIuwYiBZK
+	 wOtNAxoA90Kh5/LLarFpZ71sSXoC4epG9KE75kmzbIMeJtCxwu0kBVsG5tTzq4CiyEfzy
+	 WkO/Tq350/Ceu3HdjS0l+omhreszHHlEnwe7yIFDLz5y3GBtgEowIpWAJHlUo4osNqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XKobG0TJ;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=FUqEjKPJ;
-	arc=none smtp.remote-ip=170.10.133.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=fGBbalLp;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 343BE606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:26:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 343BE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3BF4606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:29:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3BF4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XKobG0TJ;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=FUqEjKPJ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797319589;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=demUwLcCByf0UdHNI9B5ly09gdJlEIeQf3lDCs5FMq0=;
-	b=XKobG0TJKkoP134ZTbmZ/OZoOxISRIy9AiHM4d6mrMocYZVpKPN/9jVjnNq/kN8JJFmOL5
-	+IOStatldRILMPifxXQ9alVAKMDKeYEACmiu82L1x7ASzAWKjzTFINEgegipodsPqD1z57
-	GT/smJZpLi4dulM1X1kymI7gW62jiY0=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-374-Uo5Jln4DOoaUrlsVFb_Cpw-1; Tue, 15 Dec 2026 07:26:25 +0000
-X-MC-Unique: Uo5Jln4DOoaUrlsVFb_Cpw-1
-X-Mimecast-MFC-AGG-ID: Uo5Jln4DOoaUrlsVFb_Cpw_1797319585
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4beee84c431so298471f8f.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:26:25 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=fGBbalLp
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a9be758734so226296f8f.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:29:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797319584; x=1797924384; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=demUwLcCByf0UdHNI9B5ly09gdJlEIeQf3lDCs5FMq0=;
-        b=FUqEjKPJNaWPG4g27JbljUnysY7uSfQ+7L+Lg9xE5bBQd6DzXLXOa41TYFgpHCG+tP
-         cGeMgBBB4cQpPWPBq9Q0wAXHe9tDlJqu5DdqefXHJSd7dUTowlrGoyu9Mnqe1x8EOhZ+
-         j1m8fm6jTjpLsi4K+ecFQgVJxkHQaP88aNMjl3lIaEGe3YDa0Nz7xnWr9bUKb3hHW8Pt
-         0te4Pbqer/8DjrAN67h+y4FFw6jW1zWQnn6WA3CAeEa3qXMWnqBQLVQmkctHVi2YIUPn
-         ynrT5Zs2/c0kx9r+9ie0/ihVnHzD8IvkBAcRtimtMbascK0f1RgkItRrCO1eowiy5nKm
-         pq7A==
+        d=suse.com; s=google; t=1797319753; x=1797924553; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=/lLcbfqxlGLscnrFMdcOfYWbT4123W7lWJ9kMVcZySY=;
+        b=fGBbalLp6gBage/lBjsC+TUqN7y73+SokQnr+o5YyBGmbY6EpRmTbfm5OnRfB8puqo
+         +x9t71tUYz20NJ/B7VIK9+id6umE6QxNKcOK8Tj4RH4DOytNDpCMwWTjj60VygJRRZam
+         pNzU0wUzuR9s0I3i6yZiAYVSjuWt1T2y2gopePAolZGk6u+MuiwCtuCP7+eSv7hZtqQj
+         yn+cuIWOuzov7NK5y+m4UBmIqiGJkpyE5mzcoLTpwWlEGLqXfZevV1jtfnvV0D7PiA68
+         7iDlTKILO4rYHVCbkRu0E/CKANbcr3UXnaNZBPqOhhEdBTLMAePd/YC85zJH5hFKTm2a
+         cIDw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797319584; x=1797924384;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797319753; x=1797924553;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=demUwLcCByf0UdHNI9B5ly09gdJlEIeQf3lDCs5FMq0=;
-        b=fMQ8Ig8ax9bOE5CyqaSsJRjBtzklyEqSRicckGasxfBVO7VeLaJFCnbHMWlZ5vN1vf
-         lzCShBbz8mW9sLHTX3JUXtrW874njrMzzzvfshKwvpIghw1WMKgunyt2+CHQoiYzTzjB
-         V6MU3QQfxsHT9pOewFK9mK7jqy+9JgRbtU1mgdstiVNe4vU8OAgtXub2JmBE/x9dUHBn
-         KlmEN1jjFK8pghd0vAqzSwpqsw1C2zwHZMxag/mhhpsQBcSXNtsolzgBJBuI3oEDPykW
-         B9JWOEzaVzyjPhFLbUIbCv+zpvhsh8Pgk4EHuIbXbdcRi9nT8OcTU9WNmrQHxrPIYGMi
-         n18w==
-X-Forwarded-Encrypted: i=1; AL+hErGZTptnVLvCZCDtMeWgRGtcIQq7MDbjGv1dTngutE+yfMaveFwNu2D/287vZGWjbKTStdsigIqeUtEyh/8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH/rc+n7Y/SLk5ULwrvodiFNoW3hZmVCczJSNNzKAMuUoJwvG9c
-	RlJm/DbBns1AG9JkQPjKmWXaCpcbHCpLAoIuChaytRlzaWVNT1j+EC7bCaELnl1NINgxJVCcr7z
-	Vj77v+G7VYdewmCmsb1gMxm17gLpDk1YDrDuVLH6YGS6Y3PgeAy9a+lpQjy9G7n37tw==
-X-Gm-Gg: AZFdTZeLukLviaLiCnrbT15ekBMT/Q+Fl9eJj/+VrpA9OhDNrelKKhEA7aWeTb+BpwU
-	jSXCNGzIXQh3sPazp7zFFzYS3e256mI6Lc1XLHz5qwjynG0h8rmg4wxGi/4QBVSQt0W5O+ZqSAD
-	bQ6AAPGr1VFyaHBulGjc6NYWYhVWegwuKhmpey6yLE52g69QIOjIn8a7kLGLv9ygn2W6+K5WslM
-	ClC5vRk5e/7MBQOWEOo7WsXyDdj9NWlGir+b0tu+66V+YUBrdDC9MS3IHDdeEEFfZyt5fEwRRC3
-	FId9p3m2oPJI8nemgYnH8XaAVt6ao8gZ98sSw6cDffj7s+cUu3WcNRHm0cE/hNC1rfic08LgU5p
-	S4CI0bkXLOjUj6tX2IpVv8CDBObnmtcp/NQE/CTO0Mqm5s9bwDzAcxmFSNAFvFcRfpR0os+0Px/
-	skp/13mXWTNZ8Y2wxQ8rTDjqwRmwR22A+DMwcYbLZZ0yQRhIgklJEof2U=
-X-Received: by 2002:a05:6000:2312:b0:48c:585b:8825 with SMTP id ffacd0b85a97d-4e90b7ef5c1mr2382413f8f.18.1797319584631;
-        Mon, 14 Dec 2026 23:26:24 -0800 (PST)
-X-Received: by 2002:a05:6000:2312:b0:48c:585b:8825 with SMTP id ffacd0b85a97d-4e90b7ef5c1mr2382366f8f.18.1797319584119;
-        Mon, 14 Dec 2026 23:26:24 -0800 (PST)
-Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b07sm1643432f8f.19.2026.12.14.23.26.23
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 23:26:23 -0800 (PST)
-Message-ID: <f5e474bc-e0c9-433e-b19a-9a61e97ce924@redhat.com>
-Date: Tue, 15 Dec 2026 08:26:22 +0100
+        bh=/lLcbfqxlGLscnrFMdcOfYWbT4123W7lWJ9kMVcZySY=;
+        b=LLngDKdo5aMM45pWuZ/XkSFsYVdUWmKxdOE8ZD1F5yv8QevdL2RnrvQwIW+66ofUqp
+         uKQ9vIUjK8jNhtsCQTrw6GMTElA5xwwb6dSDCE36MDQG7vngBgwGD+78D3zWmOllQEkV
+         tAPsX6RBolAccwmLG9bIXPR6FTjLTkTQVrXauxrFvjpepvY7tZYjoGbulPBrjad8k4VL
+         2iNvPEisJt/Qp9hv5kDdEOYcb2En2Wv2KstoN73P4hKFgW+rw1XuLWcktClMzbiXis/t
+         7hc6TGxSqwo0d09C+59vIG0MRWOvw2p9jY4OeZlfuDg5HDBBr5XXPY+TC8YCpaObcHYT
+         YjFg==
+X-Forwarded-Encrypted: i=1; AL+hErFHzGkIK0uocyIiBe4jRcT6lNHx0t+xieXuBl0MsvYAbU3SPZmVUwy7hFFJlPZH11jXrvd1LSWAKOIh0oQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHG7uQCTSjRyIldIlDGo4C7cTMUG+1/HwLRV0zwC2Xf7tkODZb+
+	TOkS1lbzHbhOpgpWNd2mzt7d9zySziHJ67K0IRdWODGibsAreM4gu1JY4vWXic5rBObU2OAQ2MC
+	y+/vznUQl
+X-Gm-Gg: AZFdTZdxCL67W8Ufp2/wIlhy1tJBionwfJA73nq8Ubs/JG/hbEyPEo52qFOrgQ22n1p
+	YhreEuRb5iw9qvXPW7H7ej4gz9q6JA64W60gJyDQa46wv8pThwT86sARMg/o4+05bT9g6ARytiD
+	3eH+3bMQXwj+qoPQi3auErI9pLI75qPToixx3Xim+t1Q0Bb13G4ij7NRZf2nOmYGl09qVNSIVVa
+	+289VeIXRfehWUXfXqKLP5lZnD6EB1oRsOolW99TyoyEWiqqrGu39V3TSpBWoOZ1A+aLaPsg7ay
+	9VuzZOVsJkO0J3pQO6K+ePh4B0fZ83nFxOMrRkNCGzc4RQCxPt7kDjqsjvYcyQJ6qtnfEwvtG18
+	o+EM/ITYEMtueO0xap8nk+ppd1M1+Y+eI4nxxZZGn8wTB+U62aziPaQgyLPVLgipHqi+0OanQ8M
+	Q0KhVVMT2ixIeuhiWFsuw8UB0Ps3t81xYsFAXOf4lXkRNEiNTJsyazVXOkyBrZcqW5k0n0FHswi
+	4u3zZa3NErq5rijyeDKe4Zs6qwpv8Nxhb2Qv33hfSTeAG34l/EqHRufY7v50OIkT55z18t4XZVq
+	5UJbO/aBwr3sYpqiPVBmi3+Xz5u+WTRNI2X/O+2SKmq1owPBtPpw54CVW+3vWfdPGNz9sYvJRbE
+	ja8VIh2ixXmsNdHM1+dzJF+IhkruUzotRZw==
+X-Received: by 2002:a5d:59ca:0:b0:4a6:c3f:9d0e with SMTP id ffacd0b85a97d-4e9257de8c5mr1626197f8f.44.1797319753256;
+        Mon, 14 Dec 2026 23:29:13 -0800 (PST)
+Received: from localhost ([2a07:de40:b240:0:2ad6:ed42:2ad6:ed42])
+        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4e95edc6b55sm1625174f8f.37.2026.12.14.23.29.12
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 23:29:13 -0800 (PST)
+From: Wei Gao <wegao@suse.com>
+To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
+Cc: Wei Gao <wegao@suse.com>,
+	ntfs3@lists.linux.dev,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] fs/ntfs3: add swap_activate support
+Date: Tue, 15 Dec 2026 07:29:01 +0000
+Message-ID: <20261215072904.15855-1-wegao@suse.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,149 +98,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] net: dsa: qca8k: Fix EEE_CTRL_LPI_EN bit definition
-To: Tomasz Figa <tomasz.figa@gmail.com>, ansuelsmth@gmail.com
-Cc: netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, andrew@lunn.ch, olteanv@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org
-References: <20261206174843.34371-1-tomasz.figa@gmail.com>
- <179683144895.3148.8337214551887910303@kernel.org>
- <CA+Ln22GxG6gxNxsegcyLwFXXFyzWTaJFqoVDcmnPvuKB3h+JDw@mail.gmail.com>
- <da3b02cc-ef08-4c7e-a4e6-75bbf002a8b0@redhat.com>
- <CA+Ln22ExRobLnTF9o+WySWzwUwfWmSTPSP+umDYPw=mmVvdwzg@mail.gmail.com>
-Content-Language: en-US
-From: Paolo Abeni <pabeni@redhat.com>
-In-Reply-To: <CA+Ln22ExRobLnTF9o+WySWzwUwfWmSTPSP+umDYPw=mmVvdwzg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-On 12/14/26 17:42, Tomasz Figa wrote:
-> 2026年12月14日(月) 21:04 Paolo Abeni <pabeni@redhat.com>:
->> On 12/13/26 07:15, Tomasz Figa wrote:
->>> 2026年12月10日(木) 0:50 <netdev-bot+sashiko@kernel.org>:
->>>>
->>>> Thank you for your contribution! Sashiko AI review found 2 potential
->>>> issue(s) to consider.
->>>>
->>>> Critical: 0 · High: 0 · Medium: 1 · Low: 1
->>>>
->>>> If you believe none of the issues are legitimate, please reply to each
->>>> issue of Medium severity or higher and explain why the AI is wrong.
->>>> If any of them are legitimate and you plan to respin, please let patchwork
->>>> know by including "pw-bot: cr" as a separate line at the end of your reply
->>>> (one such reply per series is enough).
->>>>
->>>> - [Medium] The new macro BIT(2 + (_i) * 2) has no port range limit.
->>>> - [Low] The patch fixes a long-standing, user-visible bug, but the commit
->>>>     message has no Fixes: tag and no stable Cc.
->>>>
->>>> --
->>>>
->>>> net: dsa: qca8k: Fix EEE_CTRL_LPI_EN bit definition
->>>>
->>>> This patch turns QCA8K_REG_EEE_CTRL_LPI_EN() from a bit index into a
->>>> BIT() mask, because qca8k_set_mac_eee() uses the result directly as a
->>>> mask. It also moves the fixed offset of 2 out of the argument expression
->>>> to address a checkpatch warning.
->>>>
->>>>> diff --git a/drivers/net/dsa/qca/qca8k.h b/drivers/net/dsa/qca/qca8k.h
->>>>> index 9563388930325..c33871f63cb28 100644
->>>>> --- a/drivers/net/dsa/qca/qca8k.h
->>>>> +++ b/drivers/net/dsa/qca/qca8k.h
->>>>> @@ -174,7 +174,7 @@
->>>>>
->>>>>    /* EEE control registers */
->>>>>    #define QCA8K_REG_EEE_CTRL                           0x100
->>>>> -#define  QCA8K_REG_EEE_CTRL_LPI_EN(_i)                       ((_i + 1) * 2)
->>>>> +#define  QCA8K_REG_EEE_CTRL_LPI_EN(_i)                       BIT(2 + (_i) * 2)
->>>>
->>>> [Severity: Low]
->>>> Should this patch have a Fixes: tag and go to net?
->>>>
->>>> The old definition has not changed since the driver was first added:
->>>>
->>>> Fixes: 6b93fb46480a ("net-next: dsa: add new driver for qca8xxx family")
->>>>
->>>> qca8k_set_mac_eee() uses the macro value directly as a mask:
->>>>
->>>>           u32 lpi_en = QCA8K_REG_EEE_CTRL_LPI_EN(port);
->>>>           ...
->>>>           if (eee->eee_enabled)
->>>>                   reg |= lpi_en;
->>>>           else
->>>>                   reg &= ~lpi_en;
->>>>
->>>> With the old macro, port 1 gives 0x4, port 2 gives 0x6, and so on. None
->>>> of these masks reach the per-port bits BIT(4)..BIT(12). So ethtool
->>>> --set-eee has never set the real per-port LPI bits on any kernel that has
->>>> this driver.
->>>>
->>>> Without a Fixes: tag, stable trees may not pick up the fix.
->>>
->>> Fair enough, happy to resend with a Fixes: tag if needed.
->>
->> Since this was broken from day-1, the patch basically enables a feature and
->> is IMHO net-next material. Tag not needed.
-> 
-> That works for me too.
-> 
->>
->>>>
->>>> [Severity: Medium]
->>>> What happens with this macro for port 0 and port 6?
->>>>
->>>> The macro has no range limit. Port 0 maps to BIT(2) of QCA8K_REG_EEE_CTRL
->>>> and port 6 maps to BIT(14). Ports 0 and 6 are MAC-only CPU/SerDes ports
->>>> with no internal PHY.
->>>>
->>>> The vendor layout appears to define per-PHY-port LPI bits only for ports
->>>> 1-5 (bits 4, 6, 8, 10 and 12). Nothing in the tree documents BIT(2) or
->>>> BIT(14) as LPI enables.
->>>>
->>>> These ports can reach this path. qca8k_switch_ops sets:
->>>>
->>>>           .support_eee            = dsa_supports_eee,
->>>>           .set_mac_eee            = qca8k_set_mac_eee,
->>>>
->>>> dsa_supports_eee() returns true for every port. qca8k_phylink_mac_ops
->>>> does not implement mac_enable_tx_lpi, so the only thing
->>>> dsa_user_set_eee() checks before calling set_mac_eee is whether the port
->>>> has a phydev:
->>>>
->>>> net/dsa/user.c:dsa_user_set_eee() {
->>>>           ...
->>>>           if (!phylink_mac_implements_lpi(ds->phylink_mac_ops)) {
->>>>                   /* Port's PHY and MAC both need to be EEE capable */
->>>>                   if (!dev->phydev)
->>>>                           return -ENODEV;
->>>>                   ...
->>>>                   ret = ds->ops->set_mac_eee(ds, dp->index, e);
->>>>           ...
->>>> }
->>>>
->>>> Take a user port on port 6 (or port 0) that has an external SGMII/RGMII
->>>
->>> Given that those are CPU ports, is that even possible?
->>>
->>> In any case, I think that should be a separate patch adding a bound
->>> check to qca8k_set_mac_eee(), if really necessary.
->> I agree that should be a separate patch.
-> 
-> If I'm reading the code correctly, port 0 is always a CPU port, but
-> port 6 could indeed be paired with an external PHY. Do you want me to
-> send a follow-up patch to address that? I wouldn't be able to test it
-> because both are CPU ports on my device.
-> 
-> Given that the QCA8K_REG_EEE_CTRL register seems to actually configure
-> the internal PHY behavior, I suppose the right implementation would be
-> to:
->   - implement .support_eee() to return dsa_port_is_user()
->   - change .set_mac_eee() to bail out without an error for ports 0 and >= 6.
-> 
-> Although it would be good if someone more familiar with this switch
-> than I could comment.
-Christian, WDYT?
+Commit 099ef9ab9203 ("fs/ntfs3: implement iomap-based file operations")
+converted ntfs3 to iomap, but did not add a .swap_activate handler to the
+address_space_operations.
 
-/P
+Add ntfs_swap_activate() and hook it into ntfs_aops so ntfs3 uses
+iomap_swapfile_activate() for swapfile activation.
+
+This also fixes the LTP swap tests where an ntfs3 swapfile fails with
+EINVAL.
+
+Link: https://lore.kernel.org/ltp/awQuj0rKcuvA5ro9@yuki.lan/
+Signed-off-by: Wei Gao <wegao@suse.com>
+---
+ fs/ntfs3/inode.c | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
+
+diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
+index 45f894d182dd..f844a1301f23 100644
+--- a/fs/ntfs3/inode.c
++++ b/fs/ntfs3/inode.c
+@@ -2318,6 +2318,19 @@ const struct inode_operations ntfs_link_inode_operations = {
+ 	.fileattr_set	= ntfs_fileattr_set,
+ };
+ 
++static int ntfs_swap_activate(struct swap_info_struct *sis,
++			      struct file *swap_file, sector_t *span)
++{
++	struct inode *inode = file_inode(swap_file);
++	struct ntfs_inode *ni = ntfs_i(inode);
++
++	if (is_resident(ni) || is_compressed(ni) || is_encrypted(ni) ||
++	    is_dedup(ni) || unlikely(is_bad_ni(ni)))
++		return -EINVAL;
++
++	return iomap_swapfile_activate(sis, swap_file, span, ntfs_iomap_next);
++}
++
+ const struct address_space_operations ntfs_aops = {
+ 	.read_folio	= ntfs_read_folio,
+ 	.readahead	= ntfs_readahead,
+@@ -2327,6 +2340,7 @@ const struct address_space_operations ntfs_aops = {
+ 	.migrate_folio	= filemap_migrate_folio,
+ 	.release_folio	= iomap_release_folio,
+ 	.invalidate_folio = iomap_invalidate_folio,
++	.swap_activate	= ntfs_swap_activate,
+ };
+ 
+ const struct address_space_operations ntfs_aops_cmpr = {
+-- 
+2.55.0
 
