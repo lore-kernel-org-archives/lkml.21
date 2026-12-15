@@ -1,102 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346133;
-	b=GYIL/lapH4Tj6G0VWnY38TJMHiyajkHHgheSBUIySXBrRih41ScEdOcvJSl+QNDDT0xu
-	 V6tvRsgVrii/RefJLcMNGrEppAraaX1vw0Vi59/8lAbrKR0N/5fV1IhJVuYX/k1edFN5c
-	 0RyrhCjM2lU0VGOdSt0CcjldZIICe64PSpPw2c140uAPYqeXmAApFrmZVOmpEeLghpZFM
-	 AK9k/QhQIkxcIteryvX1sFBPRX8iOVGflqQd7s+3FOMLxr7KQd1VfPYbs8pwvvn6LcwFe
-	 bhs5tkXWGww1gCfOz3LjxQSaqFlC471BECgvtSnCI/hQtmytDxQNSoGMjFws/qmNLBQ==
+	t=1797346183;
+	b=2dOf+ZM9CJryA8rdjdadIH2iQLncEcLewIxx7Y2V/YkE6ywLw+PlbFiJf8RoSpraY4XI
+	 DtoslLxj4JYuVGplPm0LWidek2DJPT8o55f1J4UWJYL75fg3ceFPX54xv57YYeAtX62J9
+	 YrXfSdCoSooRqOhpeeDirqElBWYbylqGLtg8+NdxRAZkpxYJbR6xcBWCIl8fLC0qiUU44
+	 9KwZYF6AY9EwGOI4D6Z9+kJUTGDuHC8AJiPaDwoEdf6tYXEcq2B9YTFmYViztKnXYhfn1
+	 w+Voqxt02bldMqGyknwlpx5Gm9NjfXUODheeAynNeKuPkv/Ixeyw6SNHuPV91kyhJfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346133;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=TKbYsFSS8PDYQK7mGti+th6jyRYx8u1fdOazAOfxMD0=;
-	b=VthVqribqI6IY/ivU9kG4PLsh5GML87PXVTtdnyIS/UqN20ViaJPU/P6S8H4fYwIUV0y
-	 3gUhqMES0/J8EdVvLfWx9fSng3sfDpBjTbl9j+UdiG6pkLg7BHL1sV0ebKN+XGmNinNMZ
-	 0VoIOuLwNirLV8NEFTzhWxYyfh38sbF/wRT9nf/r7rEoUubVZ/EJT48g4Q0KcDOE/WHKT
-	 WD74yyMaVeFdjzu2QqrRMzkmU/JZFj4WQfKab1NGzQfY1kQiGbOfxEZ2+hb48gvK1Jbsa
-	 8/aWuwstraY9ubnV21lUe19JeG0Y9ZT+DTFztwCf8J8snCt0KRouA5zWxHloEyeHw4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346183;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:From:To:Cc:References:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=e+AN8f3GgrAZw37SoKf45XDhP8SDQcw61UvNKc+hBZE=;
+	b=4fFXBmU5cjCSAV+4BhbbuCIRiGkaEdRgFYVnC83G5lZswZ73lQFrczl6xuh5Ty6stvF1
+	 deQf7XmT0djQTB47AewjXgjfptA6sAp9ETPiEfdtH9tAsQ0qr/NqajuCGhUnQxinGRZV4
+	 4zxgGeJuzLHUCfjNggdrn+lYqIcyoCkXWdjglB9KtGG7R8BMRvGYueqh4CkI1R4tHnDA+
+	 fZZ3Hl/0muSYYitawODtMiI4wn53H2OgoXTDfyC0xsAzAUHWnB8uOvcFnW6erLC9+9f4D
+	 KppCDK59yIlPvE0M/jZj58nwBWArjFXj9csf8xQgeCkbk3Nf36GCbYhPFVslGLX7cUg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NlwFeO75;
-	arc=none smtp.remote-ip=192.198.163.12
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=riscstar.com;
+	spf=pass smtp.mailfrom=riscstar.com;
+	dkim=pass header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=PeGCSYsC;
+	arc=none smtp.remote-ip=209.85.167.174
+Received: from mail-oi1-f174.google.com (mail-oi1-f174.google.com [209.85.167.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43D61606A31F;
-	Tue, 15 Dec 2026 14:48:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43D61606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 406E7606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:49:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 406E7606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=riscstar.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=riscstar.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NlwFeO75
+	dkim=pass (2048-bit key) header.d=riscstar.com header.i=@riscstar.com header.a=rsa-sha256 header.s=google header.b=PeGCSYsC
+Received: by mail-oi1-f174.google.com with SMTP id 5614622812f47-4c5d8c7f326so306041b6e.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:49:42 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797346133; x=1828882133;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=TKbYsFSS8PDYQK7mGti+th6jyRYx8u1fdOazAOfxMD0=;
-  b=NlwFeO75+w3Yugr8s1I9OBZ0tp5pMSe++yMtkHggjFWaRooNPJqr1XBi
-   e+kzWY3FzDQANxlYq6cOuYh8qDojzLUv2/gOvGSYpOAG+G2Co0wEppWfw
-   K/aD7EeeuzoJpt5n3821aa1nkkczQ+5mnYpBh0E9csw897nosPJolOEqv
-   woAn1zWvGecycBknRUDWWK1h9argSY6swCgUTB2jOwFcFs0uKdC/YyvVC
-   9FFMExAPcP83UasZyvhMIamACi141jOfqcb0opIKdN/Y1q9ZS5zvBSkDb
-   Sr09QZL+mCaW99rJ/Tvk9/dQvHj65WJzn6wiFPHuHAtV/ocFJs6feImdF
-   g==;
-X-CSE-ConnectionGUID: UXO8W8S8QnK9kb1zFgUlHQ==
-X-CSE-MsgGUID: /mZ/8C7JQPy6ypUmn+H1yg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6307480"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6307480"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 06:46:56 -0800
-X-CSE-ConnectionGUID: CP39ZnvTR/6B8ZRrcwPH0g==
-X-CSE-MsgGUID: Q7ssU6QmR5W3OgCSCaf4og==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="17521462"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by fmviesa006.fm.intel.com with ESMTP; 15 Dec 2026 06:46:51 -0800
-Date: Tue, 15 Dec 2026 22:34:05 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: Peter Fang <peter.fang@intel.com>
-Cc: "Edgecombe, Rick P" <rick.p.edgecombe@intel.com>,
-	"pbonzini@redhat.com" <pbonzini@redhat.com>,
-	"kas@kernel.org" <kas@kernel.org>,
-	"seanjc@google.com" <seanjc@google.com>,
-	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>,
-	"kvm@vger.kernel.org" <kvm@vger.kernel.org>,
-	"Li, Xiaoyao" <xiaoyao.li@intel.com>,
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>,
-	"Hunter, Adrian" <adrian.hunter@intel.com>,
-	"Reshetova, Elena" <elena.reshetova@intel.com>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"mingo@redhat.com" <mingo@redhat.com>,
-	"binbin.wu@linux.intel.com" <binbin.wu@linux.intel.com>,
-	"tony.lindgren@linux.intel.com" <tony.lindgren@linux.intel.com>,
-	"jgg@nvidia.com" <jgg@nvidia.com>,
-	"nik.borisov@suse.com" <nik.borisov@suse.com>,
-	"hpa@zytor.com" <hpa@zytor.com>,
-	"Mehta, Sohil" <sohil.mehta@intel.com>,
-	"tglx@kernel.org" <tglx@kernel.org>,
-	"Gao, Chao" <chao.gao@intel.com>, "bp@alien8.de" <bp@alien8.de>,
-	"Maloor, Kishen" <kishen.maloor@intel.com>,
-	"x86@kernel.org" <x86@kernel.org>
-Subject: Re: [PATCH v3 2/8] x86/virt/tdx: Add interface to check quoting
- capabilities
-Message-ID: <ayFP3SZ2LHQlWmIY@yilunxu-OptiPlex-7050>
-References: <20261204182022.324230-1-peter.fang@intel.com>
- <20261204182022.324230-3-peter.fang@intel.com>
- <a47f44487d2cb6995f92ca0c273410b7425e3c69.camel@intel.com>
- <axpJJm3BxXQGbWhD@intel.com>
- <ax+0Qh8uHvCa8aUy@yilunxu-OptiPlex-7050>
- <ayB_cbexLHjCvL23@intel.com>
- <ayEIwXWWTfjVweLx@yilunxu-OptiPlex-7050>
- <ayEY-v6AV-wcQLSi@intel.com>
+        d=riscstar.com; s=google; t=1797346181; x=1797950981; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=e+AN8f3GgrAZw37SoKf45XDhP8SDQcw61UvNKc+hBZE=;
+        b=PeGCSYsCwT4F3W1X1L5LUhV6w4WI/F3seA/V7JFDC2hOHMYX8ztHUpmQt0ZeBSX5Gr
+         MWu09If/x7hg5WacRb/U2XpEZcaoYY0owJlqFx7e9tuLYGNvtw4PqXMAZ/t4PyTE3cvc
+         158rPP8/2JAMJes4xp0tGrhYYnNuzuBYm8tjsAaPb/DeSqoWe+RKdWdklCWuGicmdaMg
+         PgCpOcKBEt2WxpmhXIQJGNzpl4mrSh/JzoYSsyDOMHBU5bZ6fNfTCdshemxNPOdQ2J8m
+         CDqW26AOJ9N/1vRlPX8JX4qTn0pMGXSdq8ZMAbncBvyFXLz7B+36UEDHUCMz7fVBtJtU
+         2bFg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797346181; x=1797950981;
+        h=content-transfer-encoding:content-type:in-reply-to:content-language
+         :references:cc:to:from:subject:user-agent:mime-version:date
+         :message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=e+AN8f3GgrAZw37SoKf45XDhP8SDQcw61UvNKc+hBZE=;
+        b=Asrz+valheaIP3PAvmKkfdjAU+7wgXl0STcNYSK0jAaHro21p4DwygS/K82MJxOimi
+         BjPj8L6q08WyS+1S8ox8B3aKAoVDabjGI7uDwHWD+UQAWBqq8DTKICLZ5H/3pQJLf3/1
+         TVUsV0t3cm2Mb8+OmFY+89TgxrDA2OoMTpCVC9mkHYZipuY9NliVbmKJ8emZD4pURmrT
+         tbIE36xpL7ki2ioTqiJFb9fNVCGE3pvV/AUsPbUgZqBclHRR9FT3oxNGCqrmgwWXH+vi
+         nQz27gEdy2ZkoFuVEQ7YzgJhnWCQbktdxF0UlzkOmfxM8s2BG71pEqkiBP8IRazEd+x/
+         iujg==
+X-Forwarded-Encrypted: i=1; AL+hErEJUGfdgM78Jm6Z39bIyNgPCVGfKORYNtB02YMWqD1SDLm4Qi12VpjvAwS1TudEP492ta+hMEqa6TMW8c4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEBewtwoKHTCUozAp78JafsBSlW8CqI+Ql/G8Pq5Y0x+NMg77/7
+	5vHR0BWK4sWU2YEYkrsEr3jlA4yVqKp/2GEp2Ti3A42xs115CLC9eh/NSfVINk77g8M=
+X-Gm-Gg: AZFdTZfarlMF49VUQ82nBiP6mXlKnXtXPt9teanfxfsUO7MQ9JvvN7AG0afs97Vb/i7
+	czaahDZZbHznXFs4pheRk6BqThC6fw5E+qlzets9zPlNeLJjtjRgvv0pEc0NR3rb4AjHp3CK8MC
+	nds2Xgo0KTBvBgTwnBE3ItgvH6OchGKHXZhUFB0ohB6CnAcrSezHbYqxb8FldJWHBHl9wXJ868J
+	c5ZO7moEunVeYzFH0z6PP5xdGDqHR6NpmHTkiVjhxB9lLv3XGmqxBehOw4akBH68xVN3hn730TQ
+	MSfd4BD8tFViergj/QHFSAGKlethL6XHHY6E2XcPS1AGVQn0KNq1lIhtZl7tCqb77WxUADpNVVF
+	03L7D0QjE4QUXFdjeLN6VOJZc52AUN1WrqGoML+c8TH2V1j3stlLS4wjT41VrgLA3mJTgs2vV+w
+	gNNdS1oaxjCEQBVgIay0O/Jm8J6Ih5HHUiFaF0kbtClt54pv0e9THR9Rv65DQMMWNKxkNMbnfUb
+	jrpRZq+uPy4ItxauQ9BdQI7NAXB4kE0zCKffF8IFpmX175pvRVWN8mMvtG/2en4xwZBrh9nHPxx
+	ddtLM25A7W4wA0pe9nFrhW/YxPDVr2TTjiLnI+GO1vqsot1YMYx5BA==
+X-Received: by 2002:a05:6808:c3c8:b0:4f4:b5ba:a241 with SMTP id 5614622812f47-57fedc6e53emr10188200b6e.39.1797346181053;
+        Tue, 15 Dec 2026 06:49:41 -0800 (PST)
+Received: from [172.22.22.28] ([76.156.233.211])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58043d4c39bsm1368712b6e.9.2026.12.15.06.49.40
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 06:49:40 -0800 (PST)
+Message-ID: <c326408f-3e88-4824-952b-7b8e3e0a460a@riscstar.com>
+Date: Tue, 15 Dec 2026 08:49:39 -0600
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,78 +90,172 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayEY-v6AV-wcQLSi@intel.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 0/2] PCI: of: update endpoint ranges dynamically
+From: Alex Elder <elder@riscstar.com>
+To: bhelgaas@google.com, robh@kernel.org, krzk+dt@kernel.org,
+ conor+dt@kernel.org
+Cc: daniel@riscstar.com, mohd.anwar@oss.qualcomm.com,
+ lorenzo.bianconi@oss.qualcomm.com, linux-pci@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261209191511.2042230-1-elder@riscstar.com>
+Content-Language: en-US
+In-Reply-To: <20261209191511.2042230-1-elder@riscstar.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 15, 2026 at 02:39:54AM -0800, Peter Fang wrote:
-> On Tue, Dec 15, 2026 at 05:30:41PM +0800, Xu Yilun wrote:
-> > On Mon, Dec 14, 2026 at 03:44:49PM -0800, Peter Fang wrote:
-> > > On Mon, Dec 14, 2026 at 05:17:54PM +0800, Xu Yilun wrote:
-> > > > > 
-> > > > > I think the shape would look something like:
-> > > > > 
-> > > > > static __init int init_tdx_module(void)
-> > > > > {
-> > > > >         int ret;
-> > > > > 
-> > > > >         ret = get_tdx_sys_info(&tdx_sysinfo);
-> > > > >         if (ret)
-> > > > >                 return ret;
-> > > > > 
-> > > > >         ...
-> > > > > 
-> > > > >         ret = init_tdx_module_extensions();
-> > > > >         if (ret)
-> > > > >                 goto err_reset_pamts;
-> > > > > 
-> > > > >         get_tdx_sys_info_quote(&tdx_sysinfo.quote);
-> > > > > 
-> > > > >         pr_info("%lu KB allocated for PAMT\n", tdmrs_count_pamt_kb(&tdx_tdmr_list));
-> > > > > 
-> > > > > out_put_tdxmem:
-> > > > >         ...
-> > > > > }
-> > > > > 
-> > > > > I feel a tad uneasy about this because it leaks a bit of extension
-> > > > > details into the main init flow.
-> > > > 
-> > > > If we don't do that, then we need to expose a dedicated kAPI just like
-> > > > what tdx_quoting_enabled() is doing.
-> > > > 
-> > > > We need to explain why a dedicated kAPI is needed, punting the timing
-> > > > concern to KVM is not a good one. One reason in my mind is to avoid
-> > > > misreading the optional metadata (and get 0) when it is not supported,
-> > > > The reason sounds weak to me, more over it requires all following new
-> > > > features (e.g. Trusted I/O) work that way.
-> > > > 
-> > > > So I lean to let the TDX core cache the metadata.
-> > > 
-> > > Yeah I don't disagree. Just expressing my concerns. I haven't thought of
-> > > a better pattern yet. So not burdening KVM with yet another kAPI sounds
-> > > good to me.
-> > > 
-> > > > 
-> > > > > The lack of "ret =" is intentional to
-> > > > > cover modules that don't support quoting.
-> > > > 
-> > > > But it escapes the case where the module supports quoting but doesn't
-> > > > implement the quoting metadata right, which is cared by all other
-> > > > metadata reading.
-> > > 
-> > > Isn't that a TDX module bug though? Does the kernel need to handle it?
-> > 
-> > The kernel is already doing it that way for all other metadata, so I
-> > think if you want a different way, you need justification.
+On 12/9/26 1:15 PM, Alex Elder wrote:
+> This series fixes a bug in PCI devicetree handling code.
 > 
-> Oh did you mean in init_tdx_module():
+> If a PCI endpoint function is represented in devicetree, and it
+> implements a PCI endpoint bus, its ranges property must be created
+> dynamically.  This is because the PCI function's BAR addresses are
+> assigned during PCI enumeration, and a static ranges property cannot
+> assume a particular static BAR address matches what was assigned.
 > 
->         if (tdx_supports_quoting()) {
->             ret = get_tdx_sys_info_quote(&tdx_sysinfo.quote);
->             if (ret)
->                 goto err_reset_pamts;
->         }
+> The solution is to dynamically generate a ranges property for PCI
+> functions defined in devicetree that implement a PCI endpoint bus.
 > 
-> And this follows existing patterns?
+> 					-Alex
 
-I'm good to it.
+There was some discussion on version 4 that affects how this
+series should be resolved.  I'm going to summarize the status
+here.  I'll then mention the comments from Sashiko on v5 that
+I intend to address.
+
+There remain some fundamental issues about when/whether/how
+the ranges property can or even should be updated dynamically.
+I'm going to discuss that in a separate message.
+
+
+First, the discussion from v4:
+
+Documentation of the 3-cell "BAR address" format (patch 1)
+- Mani felt that the format of "BAR addresses" (in particular, the
+   encoding of the first cell as the BAR number) wasn't adequately
+   documented.  He suggested updating the documentation for the
+   ranges property in "pci-ep-bus.yaml".  (He later said he didn't
+   feel strongly about doing this.)
+- Rob pointed out that "pci-ep-bus.yaml" defines the format with
+   the constraints already:
+     - the endpoint specifies #address-cells 3, #size-cells 2
+     - the endpoint specifies one or more pci-ep-bus properties
+       compatible with "simple-bus"
+     - the endpoint must have a ranges property
+     - the ranges property value must have 1-6 items
+     - each item has up to 8 cells
+     - the BAR number is the first cell in the first item
+     - the second and third cells in the first item are 0x0
+- I agreed with Mani that the first field of a PCI address was
+   better documented than the first field of a BAR address (and I
+   I got a little confused about it initially).  But I proposed we
+   defer working on changing any documentation about this, and I
+   agreed to take responsibility for that.
+     - Rob and Mani both agreed to that.
+- I thought the address portion (second two cells) of the BAR
+   address didn't need to always be 0x0.  Rob thought that could be
+   true but it's best to leave it constrained at 64-bit 0x0 for now,
+   and that's fine with me.
+
+When the ranges update should be applied (patch 2)
+- Bjorn asked about whether the ranges property should be updated
+   within pci_assigned_unassigned_resources(), or in cases like
+   ReBAR (Resizable BAR).
+- I explained that I could make such changes, but that I don't
+   know enough about whem pci_assigned_unassigned_resources()
+   was used on a PCI device, and I was not familiar with ReBAR.
+   The fix I created responded to a problem that I could test
+   on hardware at my disposal.  It also reuses code that creates
+   the ranges property for a "fully dynamic" PCI devicetree node.
+- Mani answered that pci_assign_unassigned_resources() is not
+   used on devicetree platforms (like the hardware this series
+   targets).  In this case, once assigned, these BAR addresses
+   are not updated dynamically without ReBAR.  But the target
+   system in this case does not support ReBAR (and he suspects
+   none of the devices using pci-ep-bus do).  Therefore Mani
+   does not believe the questions Bjorn pointed out need to
+   be addressed--not until we have hardware that needs it.
+   Bjorn agreed with this.
+
+Subject lines
+- Bjorn wanted the subject lines in the patches to say more than
+   "introduce X" without saying the purpose of X.  This was done
+   in version 5 of the series.
+
+
+Second, version 5 of this series was posted but got no comments
+from humans.  Sashiko identified some issues and I plan to address
+them in version 6:
+- A memory leak in the new version of of_pci_prop_ranges()
+- Assigning a static name rather than a dynamically allocated one
+   to the name field of a property structure.
+- A simple fix to preclude being affected if a PCI device's
+   resources change between two consecutive scans through them
+   (something I didn't realize could happen)
+- A misstatement in a comment
+
+I have a new version of this series that I'm ready to send, but
+before doing so I'm going to send another separate message that
+talks about some fundamental issues surrounding dynamically
+updating the ranges property in the devicetree.
+
+					-Alex
+
+> 
+> Version 4 is available here:
+>    https://lore.kernel.org/all/20261105212412.591931-1-elder@riscstar.com/
+> 
+> Between version 4 and version 5:
+> - Updated the subject lines for both patches
+> - Reworded the second patch description.  It's still a bit long, but
+>    it's much more direct in explaining its purpose.
+> - Added Tested-by tag from Alexander Stein.
+> - Added Reviewed-by tag from Mani.
+> - Only one space (rather than two) follows a period in the source code
+>    and patch header.
+>    
+> Version 3 is available here:
+>    https://lore.kernel.org/lkml/20260924222444.1351466-1-elder@riscstar.com/
+> 
+> Between version 3 and version 4:
+> - Dramatically simplified the description in this cover letter.  See
+>    earlier versions for a more lengthy explanation.
+> - Dropped the first patch, which allowed a null pointer for the flags
+>    argument to of_pci_get_addr_flags().  This wasn't really necessary
+>    and didn't really add value.
+> - Indicated clearly that Andrea della Porta has tested this series on
+>    the Raspberry Pi 5, which uses PCI endpoint bus for its RP1 chip.
+>    The current statically-defined ranges property works for this system,
+>    and when the necessary PCI quirk is enabled, the dynamically generated
+>    ranges property works correctly as well.
+> 
+> Between version 2 and version 3:
+> - The ranges property for a PCI endpoint with an existing devicetree node
+>    is only updated if its ranges property has an empty value (i.e., it is
+>    "ranges;", or is not defined)
+> 
+> Version 2 is available here:
+>    https://lore.kernel.org/lkml/20260910021919.3421449-1-elder@riscstar.com/
+> 
+> Between version 1 and version 2:
+> - Included the first patch (which was previously posted in a different
+>    series)
+> - Modified the last patch so the ranges property is updated only for
+>    PCI endpoints having at least one "pci-ep-bus" node
+> - Rebased on v7.3-rc2 (and the prerequisite series)
+> 
+> Version 1 is available here:
+>    https://lore.kernel.org/lkml/20260813220717.1394644-1-elder@riscstar.com/
+> 
+> Alex Elder (2):
+>    PCI: of: create a helper for building a ranges property
+>    PCI: of: update PCI function ranges dynamically
+> 
+>   drivers/pci/of.c          |  97 ++++++++++++++++++++++++++---
+>   drivers/pci/of_property.c | 126 +++++++++++++++++++++++++-------------
+>   drivers/pci/pci.h         |   1 +
+>   3 files changed, 173 insertions(+), 51 deletions(-)
+> 
+> 
+> base-commit: 9506959bd8b31926e29de94eb4edadf4ff2b1653
+
