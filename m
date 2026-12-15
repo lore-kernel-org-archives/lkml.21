@@ -1,93 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324417;
-	b=xwUgBnkmtcw6YIz0lykp7Mi9DmgmnWEaZd9uFSe7i8VUFx9gMO1wmaorIMxsfwrIyxem
-	 r54CzndtItQeG3GF4ck8ENKv+lNuI5BtFYT0GE4z1toS3XxdKxpXqtK/kxDD+EeHUziKg
-	 0YLC37Q3kzSn8Vl51ilfTaU1kCV53l0brlOy4Q2rZrULX/1d2dmxItPdZw93zA9+/Oj0T
-	 a1OMKtZ0p6KiU/J/tNJf8jn1sVScavX4XOp04zySIPGH5hNiJ06j1VH2+6zk3sb8bc3S1
-	 9lAyiLN0PO5LhaNejH6jJG+RRLJ7ajqJ5aAzCHJIzzl/HBqG9ugfLf/I1txRuP/DBSA==
+	t=1797324471;
+	b=EeQFj6VXe6jif6pJoMEVfIkuCvHY0sWXU/T/klOL1y/rNbczOa8CC5WUHw4Crij3QwXK
+	 dGclCrgn0ZsFa0PnxRlD1kWaILUK56NujzVWcgMO62yJ1ObWKUF2aRNiz4/JNlmLXy0iM
+	 fV+oNzYus6yVmhIBxO/kWzra2YsT4OsoqCvT6n7ZV6ck3t0MCQ88Y49p0qabSh5jHZyB7
+	 e/vUM3r+3szuE9OY2/re1LyuKvdu6GRMOijyDqSzs6+E9IpR4dvvpOt9WAoNrTQ/xdI92
+	 O7s6F5Ks+U6yacqD5oCJMgTkiyfKAJUu32+dBgZREvtUKls/7eZcDMreDAxMOUrBa6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324417;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-TM-AS-GCONF:X-Proofpoint-Reinject:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=bm9iAitz+yYwaYjO/dmtBJyNAYlyUpIcxcRrQCitZHk=;
-	b=sZYcPyoKnJTOEkIhljzXmZs+tqMaxtLpPnW4qdk0DIAhxQt1fp5GWZuJFYAgG99ZoDNT
-	 13RTNoAmycNcYvghw9Iw8DZ+Wq2iwzJguWl5JTSMmb2hg0cqelHim/P6BvlL3C5m0/4ul
-	 hs8uBgLoqCk4Nngi1f+2cm33idk/FQFRRz7VOukoIqqD3oKJDY+D6Rr9KTfJ4ZKrI7u6z
-	 K8Z6s5wHNmfQ+xtuxNsAHR8QbHlbJbQlStn78REXPSdWnf9qrbuCbbF82/xh7h8isvWbO
-	 QDt/wS9T1XZc9gtlEn24wDBW+kzJjTabEoiBVnXTuhSkqGbloYHCFxcXCzusKKNQHIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324471;
+	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=pljqiKovwRfjA0mm6dSw3pR9ixs8UVkJUIeYTxxU9SI=;
+	b=Mx0ST0mar/HZxpYC6Oi2ruQd9CQOJwhay3LvYOfR1Cf1XVUhdDBfsPjuhU92uErjVWXV
+	 5sQaIKAfLgOP3+weIA+en4+uPIFqb1TotxqqBiKhnVtxATORlEOKTSxZBUELmzT8djb7Y
+	 kaqYYnQ4jpWIGExuH1SX2T9unauO2VfjHr7qABZLI29RaOLe1A++jXmy98I4+1wzD94Ld
+	 Kcs+EJG61vnVZ2zyPPUwcvIiUh760WJT2AsL8lJsg0tTb9FzCsE7XnwS4b9rspmKEnJql
+	 CMAYuZQruyBN8tnSLtQWL2O2kzw0Vf8PrPq2QsDtV3pz73DhKS6qHxBdk2b72kD8QGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GCKaNSFF;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dmarc=pass header.from=onurozkan.dev;
+	spf=pass smtp.mailfrom=onurozkan.dev;
+	dkim=pass header.d=onurozkan.dev header.i=@onurozkan.dev header.a=rsa-sha256 header.s=protonmail2 header.b=GzxxgkKT;
+	arc=none smtp.remote-ip=185.70.43.170
+Received: from mail-43170.protonmail.ch (mail-43170.protonmail.ch [185.70.43.170])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32D02606A31F;
-	Tue, 15 Dec 2026 08:46:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32D02606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F943606A326
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:47:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F943606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=onurozkan.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=onurozkan.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=GCKaNSFF
-Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3UJWc2245046;
-	Tue, 15 Dec 2026 08:46:36 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pp1; bh=bm9iAitz+yYwaYjO/
-	dmtBJyNAYlyUpIcxcRrQCitZHk=; b=GCKaNSFFnhWUb9zb6HSd2UePwCBO2ODvc
-	hqLT1u3Oix5c7XqH6b0rzSeBFE2QZD5tTtNP4bsJY/zcDAujkv/AYo/XqgK0swP/
-	K0mLvZ/rwuI8G6m4qcjvAbWk9pSfXo5hJ/AypJCXwy3VEAQfwyFOH8o5csvHU8RA
-	J2FBrJyriRFYsE6oDQE2CHtR+7qEMbMJy1HhlbbW/wygx8R9Iqep2LfVfrv1AshF
-	aN7DWXRjl+ERfTUViwu1LEVqInfGuXPa991c2AxBEjTLA0+1eeidwvXoW19fQwoK
-	ud6YNQePth1vC/HtelvQoZTEu/Nv0ewmvr04GtVbJ8tESGm5RHIeg==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygfnpus-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 08:46:35 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF8aXwc740327;
-	Tue, 15 Dec 2026 08:46:34 GMT
-Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhjtggemj-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 08:46:34 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
-	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BF8kWNo32178926
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 15 Dec 2026 08:46:33 GMT
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9442F5805F;
-	Tue, 15 Dec 2026 08:46:32 +0000 (GMT)
-Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id A475F58051;
-	Tue, 15 Dec 2026 08:46:25 +0000 (GMT)
-Received: from li-fc74f8cc-3279-11b2-a85c-ef5828687581.ibm.com (unknown [9.67.122.238])
-	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 15 Dec 2026 08:46:25 +0000 (GMT)
-From: Srish Srinivasan <ssrish@linux.ibm.com>
-To: linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
-        linuxppc-dev@lists.ozlabs.org
-Cc: maddy@linux.ibm.com, ritesh.list@gmail.com, sshegde@linux.ibm.com,
-        mpe@ellerman.id.au, npiggin@gmail.com, christophe.leroy@csgroup.eu,
-        James.Bottomley@HansenPartnership.com, jarkko@kernel.org,
-        zohar@linux.ibm.com, linux-kernel@vger.kernel.org,
-        linux-security-module@vger.kernel.org, nayna@linux.ibm.com,
-        rnsastry@linux.ibm.com, ssrish@linux.ibm.com
-Subject: [PATCH v7 9/9] pseries/plpks: expose PKWM wrapping key management to userspace via sysfs
-Date: Tue, 15 Dec 2026 14:15:16 +0530
-Message-ID: <20261215084516.445037-10-ssrish@linux.ibm.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215084516.445037-1-ssrish@linux.ibm.com>
-References: <20261215084516.445037-1-ssrish@linux.ibm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=onurozkan.dev header.i=@onurozkan.dev header.a=rsa-sha256 header.s=protonmail2 header.b=GzxxgkKT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=onurozkan.dev;
+	s=protonmail2; t=1797324467; x=1797583667;
+	bh=pljqiKovwRfjA0mm6dSw3pR9ixs8UVkJUIeYTxxU9SI=;
+	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
+	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=GzxxgkKTnUQVb1yYQi0+3S7Xh3B8U6Tr3Xuy1uILBwnCSt0cThcbolidgdwGbx5Jv
+	 j+Ydg8EV+snBpURcBuHyMR47pkfoJZSgnju+OjiTDpR3+Q+oVKN4jBEDD84i8QOJ0J
+	 d2hMdIwyxGzWorS3PuIaOBdF29ufLVPAh1KfZOVAwTuiS53tLuGjpkZ8b1F95i8zjN
+	 ek51IyWDWrDLFuStikLjupXVoaBp/FHFpt8YQLHm9XpbCjp1KN/dHWW1FoRbaC5Vm9
+	 gDpZdpYIhWhX4y1jNttWkVbdQScs2Bb/KtpUS3jWvHiz71qdjf+8X8SYfATDScUmPr
+	 eqGWSJDjOqP1w==
+X-Pm-Submission-Id: 4jpVzr3MM4z1DDLH
+From: =?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>
+To: Beata Michalska <beata.michalska@arm.com>
+Cc: rust-for-linux@vger.kernel.org,
+	lossin@kernel.org,
+	lyude@redhat.com,
+	ojeda@kernel.org,
+	alex.gaynor@gmail.com,
+	boqun.feng@gmail.com,
+	gary@garyguo.net,
+	a.hindborg@kernel.org,
+	aliceryhl@google.com,
+	tmgross@umich.edu,
+	dakr@kernel.org,
+	peterz@infradead.org,
+	mingo@redhat.com,
+	will@kernel.org,
+	longman@redhat.com,
+	felipe_life@live.com,
+	daniel@sedlak.dev,
+	daniel.almeida@collabora.com,
+	thomas.hellstrom@linux.intel.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v13 6/7] rust: ww_mutex: implement DynLockSet
+Date: Tue, 15 Dec 2026 11:47:33 +0300
+Message-ID: <20261215084734.96629-1-work@onurozkan.dev>
+X-Mailer: git-send-email 2.51.2
+In-Reply-To: <ayD8XE3adUO5G_4M@arm.com>
+References: <20261020153112.299745-1-work@onurozkan.dev> <20261020153112.299745-7-work@onurozkan.dev> <avTIMTuuFnxHhS74@arm.com> <20261112144158.278467-1-work@onurozkan.dev> <av7ur4dNCArFPTSY@arm.com> <20261211082319.61536-1-work@onurozkan.dev> <ayD8XE3adUO5G_4M@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,680 +82,304 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Proofpoint-ORIG-GUID: QfIf8rELe2z3kI6QthBhenlnlXMHY61y
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX2RM+qm4htmA0
- vKh4jxLpB/G8CDS3n0VWWb6yQOL5YN2fCTATGKjLm4tjCeK5PCMP1sHyOSkAzFnWKHw4GnK7WCo
- 8uJ7y27H5PamlfwHhmeTxQINzao9pTo=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX0+FDGB0+wBjV
- toxIwqmVVnMSk+IaGZaaVKbeg/+nqEAxd69HZUTW4b1OkJMfh+Hs5s2GGIa6R6f3z+cGzFa0+nj
- gmfZa95ta5yhHLtXHmWLmW7/SsF17TNlVeRbWGE9VoskY7drDAAHELv7Hxb0nOcXigeMUHee9zA
- uLWeG9Blk+ai2A8LyeGdWhL3rguEXbNXxiM1XTg0GmagIhEm/xsNJ5xf8OrPK35N628U1aG5n8n
- u+3IUddqI993Z9xjJhIi/p8loKXjNsxOmLIWRWSn9HTLMJRJTTn4rtigfkCyVuLR0wjNkm7ZLxm
- 5TMU/NRsHp4AfdhMLZUJ8Dr6RBDWYVvGiTX9G081nPQnAdYUbTxAJqXZXYbHitqK6xx70nGwRcc
- zDncl+IyVhgjLGys0iAhG4U9b4wEM2urBsgqYskqdV6wxLuy1e1hGwYO7ze2EKLFGL9y939aKf8
- bIqTAFjsSS4nzk6+tEQ==
-X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b20fe6c cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
- a=V8glGbnc2Ofi9Qvn3v5h:22 a=VnNF1IyMAAAA:8 a=WJGtXZCqwsjrjzYZ0Y4A:9
-X-Proofpoint-GUID: dzGBb0kJIq_e7mYKAzlmJ3EH4ZVW0IYZ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
- lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150033
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
 
-The PKWM trusted source currently uses a single default wrapping key
-created during initialization. However, PKWM also supports user-created
-wrapping keys for better isolation between trusted keys.
-
-Expose wrapping key lifecycle operations through sysfs to allow users to
-create and manage their own wrapping keys.
-
-Create a sysfs interface at /sys/firmware/plpks/wrapkey with the following
-attributes:
-
-  create              - Create a new wrapping key with a user-provided
-			label
-  delete              - Delete a revoked wrapping key by label
-  keys/<label>/state  - Read the state ("active" or "revoked") of a
-                        wrapping key. Write "revoked" to revoke it or
-                        "active" to unrevoke it
-
-Represent each user-created wrapping key as a directory under keys/, named
-after the key label, with a state attribute for querying and changing its
-state. Enumerate the wrapping keys by listing the keys/ directory. Key
-labels may contain only alphanumeric characters.
-
-Wrapping key lifecycle constraints:
-- A wrapping key must be revoked before it can be deleted
-- Revoked wrapping keys cannot be used for wrap operations until unrevoked
-- The label "default-wrapping-key" is reserved for the default wrapping
-  key and cannot be used when creating a wrapping key through this
-  interface
-- The default wrapping key cannot be deleted, revoked, or unrevoked through
-  this interface and is not listed under keys/
-
-Wrapping keys are stored as confidential objects in PLPKS and are not
-exposed to userspace. Only the labels of user-created wrapping keys are
-exposed for identification and management.
-
-User-created wrapping keys can be selected for seal operations using the
-wrapping_key=<label> option.
-
-Signed-off-by: Srish Srinivasan <ssrish@linux.ibm.com>
----
- .../ABI/testing/sysfs-firmware-plpks          |  97 +++++
- arch/powerpc/include/asm/plpks.h              |   9 +
- arch/powerpc/platforms/pseries/Kconfig        |  15 +
- arch/powerpc/platforms/pseries/Makefile       |   1 +
- arch/powerpc/platforms/pseries/plpks-sysfs.c  |  14 +
- .../platforms/pseries/plpks-wrapkey-sysfs.c   | 363 ++++++++++++++++++
- arch/powerpc/platforms/pseries/plpks.c        |   1 -
- 7 files changed, 499 insertions(+), 1 deletion(-)
- create mode 100644 arch/powerpc/platforms/pseries/plpks-wrapkey-sysfs.c
-
-diff --git a/Documentation/ABI/testing/sysfs-firmware-plpks b/Documentation/ABI/testing/sysfs-firmware-plpks
-index cba061e4eee2..b457009121cc 100644
---- a/Documentation/ABI/testing/sysfs-firmware-plpks
-+++ b/Documentation/ABI/testing/sysfs-firmware-plpks
-@@ -56,3 +56,100 @@ Description:	Bitmask of the wrapping features indicating the wrapping
- 		algorithms that are supported for the H_PKS_WRAP_OBJECT requests
- 		, represented as a 8 byte hexadecimal ASCII string. Consult the
- 		hypervisor documentation for what these flags mean.
-+
-+What:		/sys/firmware/plpks/wrapkey
-+Date:		November 2026
-+Contact:	Srish Srinivasan <ssrish@linux.ibm.com>
-+Description:	This directory provides an interface for creating and managing
-+		user-created PKWM wrapping keys.
-+
-+		The directory is present only when CONFIG_PLPKS_WRAPKEY_SYSFS is
-+		enabled and the system supports the H_PKS_{UN}REVOKE_OBJECT
-+		interfaces.
-+
-+		Wrapping key labels may contain only alphanumeric characters.
-+		The wrapping keys themselves are stored as confidential PLPKS
-+		objects and are not exposed to userspace. Only the labels and
-+		states of user-created wrapping keys are exposed for
-+		identification and management.
-+
-+		Each user-created wrapping key is represented by a directory
-+		under keys/, named after the key label. User-created wrapping
-+		keys can be enumerated by listing the keys/ directory.
-+
-+		The label "default-wrapping-key" is reserved for the default
-+		wrapping key and cannot be used for a user-created wrapping key.
-+		The default wrapping key cannot be deleted, revoked, or
-+		unrevoked through this interface and is not listed under keys/.
-+
-+What:		/sys/firmware/plpks/wrapkey/create
-+Date:		November 2026
-+Contact:	Srish Srinivasan <ssrish@linux.ibm.com>
-+Description:	(WO) Create a wrapping key with the specified label, except
-+		"default-wrapping-key", which is reserved for the default
-+		wrapping key.
-+
-+		On success, the keys/<label> directory is created and the
-+		initial state of the wrapping key is "active".
-+
-+		For example, to create a wrapping key labelled "wk1":
-+
-+			echo -n wk1 > /sys/firmware/plpks/wrapkey/create
-+
-+		or:
-+
-+			printf '%s' 'wk1' > /sys/firmware/plpks/wrapkey/create
-+
-+What:		/sys/firmware/plpks/wrapkey/delete
-+Date:		November 2026
-+Contact:	Srish Srinivasan <ssrish@linux.ibm.com>
-+Description:	(WO) Delete a revoked wrapping key identified by the specified
-+		label. A wrapping key must be revoked before it can be deleted.
-+		The default wrapping key, named "default-wrapping-key", cannot
-+		be deleted.
-+
-+		On success, the directory keys/<label> is removed.
-+
-+		For example, to delete a revoked wrapping key labelled "wk1":
-+
-+			echo -n wk1 > /sys/firmware/plpks/wrapkey/delete
-+
-+		or:
-+
-+			printf '%s' 'wk1' > /sys/firmware/plpks/wrapkey/delete
-+
-+What:		/sys/firmware/plpks/wrapkey/keys
-+Date:		November 2026
-+Contact:	Srish Srinivasan <ssrish@linux.ibm.com>
-+Description:	This directory contains one subdirectory for each user-created
-+		wrapping key, named after the label of the wrapping key. The
-+		wrapping keys can be enumerated by listing this directory. The
-+		default wrapping key, named "default-wrapping-key", is not
-+		listed.
-+
-+		For example:
-+
-+			ls /sys/firmware/plpks/wrapkey/keys
-+
-+What:		/sys/firmware/plpks/wrapkey/keys/<label>/state
-+Date:		November 2026
-+Contact:	Srish Srinivasan <ssrish@linux.ibm.com>
-+Description:	(RW) Read or change the state of the wrapping key identified by
-+		<label>.
-+
-+		Reading the attribute returns one of the following values:
-+
-+			active
-+			revoked
-+
-+		A revoked wrapping key cannot be used for seal or unseal
-+		operations until it is unrevoked.
-+
-+		Write "revoked" to revoke the wrapping key. Write "active" to
-+		unrevoke a revoked wrapping key.
-+
-+		For example, to revoke and then unrevoke a wrapping key
-+		labelled "wk1":
-+
-+			echo revoked > /sys/firmware/plpks/wrapkey/keys/wk1/state
-+			echo active > /sys/firmware/plpks/wrapkey/keys/wk1/state
-diff --git a/arch/powerpc/include/asm/plpks.h b/arch/powerpc/include/asm/plpks.h
-index abf8a71cf3f2..fa0380560f12 100644
---- a/arch/powerpc/include/asm/plpks.h
-+++ b/arch/powerpc/include/asm/plpks.h
-@@ -56,6 +56,8 @@
- // Component for a PKWM wrapping key
- #define PLPKS_WRAPKEY_COMPONENT	"PLPKSWR"
- 
-+#define PLPKS_OBJLABEL_LEN_FIELD_SIZE	2
-+
- struct plpks_var {
- 	char *component;
- 	u8 *name;
-@@ -144,6 +146,9 @@ int plpks_get_object_labels(u8 **output_buf, u64 *output_len,
- 
- bool plpks_revoke_is_supported(void);
- 
-+int plpks_init_child_kobj(struct kobject *kobj, const struct kobj_type *ktype,
-+			  const char *name);
-+
- #else // CONFIG_PSERIES_PLPKS
- static inline bool plpks_is_available(void) { return false; }
- static inline u16 plpks_get_passwordlen(void) { BUILD_BUG(); }
-@@ -151,6 +156,10 @@ static inline void plpks_early_init_devtree(void) { }
- static inline int plpks_populate_fdt(void *fdt) { BUILD_BUG(); }
- static inline int plpks_config_create_softlink(struct kobject *from)
- 						{ return 0; }
-+static inline int plpks_init_child_kobj(struct kobject *kobj,
-+					const struct kobj_type *ktype,
-+					const char *name)
-+						{ return 0; }
- #endif // CONFIG_PSERIES_PLPKS
- 
- #endif // _ASM_POWERPC_PLPKS_H
-diff --git a/arch/powerpc/platforms/pseries/Kconfig b/arch/powerpc/platforms/pseries/Kconfig
-index 7d125e288f6e..a2279da80387 100644
---- a/arch/powerpc/platforms/pseries/Kconfig
-+++ b/arch/powerpc/platforms/pseries/Kconfig
-@@ -215,3 +215,18 @@ config PPC_SVM
- 	 those guests.
- 
- 	 If unsure, say "N".
-+
-+config PLPKS_WRAPKEY_SYSFS
-+	bool "Enable sysfs interface to manage user-created PKWM wrapping keys"
-+	default n
-+	depends on PSERIES_PLPKS
-+	depends on SYSFS
-+	depends on TRUSTED_KEYS_PKWM
-+	help
-+	  The PKWM trusted source supports user-created wrapping keys that are
-+	  managed by the OS. These wrapping keys can be created, revoked,
-+	  unrevoked, and deleted through sysfs. Their labels can also be viewed
-+	  through sysfs.
-+
-+	  Say Y if PLPKS and PKWM are enabled and you want to isolate trusted
-+	  keys using user-created wrapping keys.
-diff --git a/arch/powerpc/platforms/pseries/Makefile b/arch/powerpc/platforms/pseries/Makefile
-index d5f9beec33cc..cad969818b0c 100644
---- a/arch/powerpc/platforms/pseries/Makefile
-+++ b/arch/powerpc/platforms/pseries/Makefile
-@@ -36,6 +36,7 @@ obj-$(CONFIG_FA_DUMP)		+= rtas-fadump.o
- obj-$(CONFIG_PSERIES_PLPKS)	+= plpks.o plpks-sysfs.o
- obj-$(CONFIG_PPC_SECURE_BOOT)	+= plpks-secvar.o
- obj-$(CONFIG_PSERIES_PLPKS_SED)	+= plpks_sed_ops.o
-+obj-$(CONFIG_PLPKS_WRAPKEY_SYSFS) += plpks-wrapkey-sysfs.o
- obj-$(CONFIG_SUSPEND)		+= suspend.o
- obj-$(CONFIG_PPC_VAS)		+= vas.o vas-sysfs.o
- 
-diff --git a/arch/powerpc/platforms/pseries/plpks-sysfs.c b/arch/powerpc/platforms/pseries/plpks-sysfs.c
-index f2436229f323..f462dc50a341 100644
---- a/arch/powerpc/platforms/pseries/plpks-sysfs.c
-+++ b/arch/powerpc/platforms/pseries/plpks-sysfs.c
-@@ -55,6 +55,17 @@ static umode_t plpks_config_attr_is_visible(struct kobject *kobj,
- 	return attr->mode;
- }
- 
-+int plpks_init_child_kobj(struct kobject *kobj, const struct kobj_type *ktype,
-+			  const char *name)
-+{
-+	kobject_init(kobj, ktype);
-+
-+	if (!plpks_kobj)
-+		return -ENODEV;
-+
-+	return kobject_add(kobj, plpks_kobj, "%s", name);
-+}
-+
- int plpks_config_create_softlink(struct kobject *from)
- {
- 	if (!plpks_config_kobj)
-@@ -89,6 +100,7 @@ static __init int plpks_sysfs_init(void)
- 	if (!plpks_config_kobj) {
- 		pr_err("Failed to create plpks config kobj\n");
- 		kobject_put(plpks_kobj);
-+		plpks_kobj = NULL;
- 		return -ENOMEM;
- 	}
- 
-@@ -96,7 +108,9 @@ static __init int plpks_sysfs_init(void)
- 	if (rc) {
- 		pr_err("Failed to create attribute group for plpks config\n");
- 		kobject_put(plpks_config_kobj);
-+		plpks_config_kobj = NULL;
- 		kobject_put(plpks_kobj);
-+		plpks_kobj = NULL;
- 		return rc;
- 	}
- 
-diff --git a/arch/powerpc/platforms/pseries/plpks-wrapkey-sysfs.c b/arch/powerpc/platforms/pseries/plpks-wrapkey-sysfs.c
-new file mode 100644
-index 000000000000..b437f0d37ffb
---- /dev/null
-+++ b/arch/powerpc/platforms/pseries/plpks-wrapkey-sysfs.c
-@@ -0,0 +1,363 @@
-+// SPDX-License-Identifier: GPL-2.0+
-+/*
-+ * Copyright (C) 2026 IBM Corporation <ssrish@linux.ibm.com>
-+ *
-+ * This code exposes wrapping key management options to the user via the
-+ * sysfs
-+ */
-+
-+#define pr_fmt(fmt) "wrapkey-sysfs: " fmt
-+
-+#include <linux/capability.h>
-+#include <linux/slab.h>
-+#include <linux/string.h>
-+#include <linux/ctype.h>
-+#include <linux/kobject.h>
-+#include <linux/mutex.h>
-+#include <linux/sysfs.h>
-+#include <linux/unaligned.h>
-+#include <asm/machdep.h>
-+#include <asm/plpks.h>
-+
-+/* Serialize wrapping key create/delete with their sysfs directories */
-+static DEFINE_MUTEX(wrapkey_lock);
-+
-+static struct kobject *wrapkey_kobj;
-+static struct kset *wrapkey_keys_kset;
-+
-+static bool is_wrapkey_label_alnum(const char *key_label, size_t len)
-+{
-+	size_t i;
-+
-+	for (i = 0; i < len; i++) {
-+		if (!isascii(key_label[i]) || !isalnum(key_label[i])) {
-+			pr_err("key label <%*pE> is not alphanumeric\n",
-+			       (int)len, key_label);
-+			return false;
-+		}
-+	}
-+
-+	return true;
-+}
-+
-+static ssize_t state_show(struct kobject *kobj, struct kobj_attribute *attr,
-+			  char *buf)
-+{
-+	struct plpks_var var = { 0 };
-+	int rc;
-+
-+	var.name = (u8 *)kobject_name(kobj);
-+	var.namelen = strlen(kobject_name(kobj));
-+	var.os = PLPKS_VAR_LINUX;
-+	var.component = PLPKS_WRAPKEY_COMPONENT;
-+
-+	rc = plpks_is_wrapping_key_revoked(&var);
-+	if (rc < 0)
-+		return rc;
-+
-+	return sysfs_emit(buf, "%s\n", rc ? "revoked" : "active");
-+}
-+
-+static ssize_t state_store(struct kobject *kobj, struct kobj_attribute *attr,
-+			   const char *buf, size_t count)
-+{
-+	struct plpks_var var = { 0 };
-+	bool revoke;
-+	int rc;
-+
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	if (sysfs_streq(buf, "revoked"))
-+		revoke = true;
-+	else if (sysfs_streq(buf, "active"))
-+		revoke = false;
-+	else
-+		return -EINVAL;
-+
-+	var.name = (u8 *)kobject_name(kobj);
-+	var.namelen = strlen(kobject_name(kobj));
-+	var.os = PLPKS_VAR_LINUX;
-+	var.component = PLPKS_WRAPKEY_COMPONENT;
-+
-+	if (revoke)
-+		rc = plpks_revoke_wrapping_key(&var);
-+	else
-+		rc = plpks_unrevoke_wrapping_key(&var);
-+
-+	return rc ? rc : count;
-+}
-+
-+static struct kobj_attribute state_attr = __ATTR_RW(state);
-+
-+static struct attribute *wrapkey_state_attrs[] = {
-+	&state_attr.attr,
-+	NULL,
-+};
-+
-+static const struct attribute_group wrapkey_state_group = {
-+	.attrs = wrapkey_state_attrs,
-+};
-+__ATTRIBUTE_GROUPS(wrapkey_state);
-+
-+static void wrapkey_key_kobj_release(struct kobject *kobj)
-+{
-+	kfree(kobj);
-+}
-+
-+static const struct kobj_type wrapkey_key_ktype = {
-+	.release	= wrapkey_key_kobj_release,
-+	.sysfs_ops	= &kobj_sysfs_ops,
-+	.default_groups = wrapkey_state_groups,
-+};
-+
-+static int wrapkey_key_add(const char *label, int len)
-+{
-+	struct kobject *kobj;
-+	int rc;
-+
-+	kobj = kzalloc_obj(*kobj);
-+	if (!kobj)
-+		return -ENOMEM;
-+
-+	kobj->kset = wrapkey_keys_kset;
-+	rc = kobject_init_and_add(kobj, &wrapkey_key_ktype, NULL, "%.*s", len,
-+				  label);
-+	if (rc)
-+		kobject_put(kobj);
-+
-+	return rc;
-+}
-+
-+/*
-+ * Add a directory for each user-created wrapping key that already exists in
-+ * the PLPKS. The default wrapping key is not managed through this interface.
-+ */
-+static void wrapkey_populate_keys(void)
-+{
-+	u8 *obj_labels_buf = NULL, *entry;
-+	u64 obj_labels_count = 0, i;
-+	u16 obj_label_len, namelen;
-+	const char *label;
-+	int rc;
-+
-+	rc = plpks_get_object_labels(&obj_labels_buf, &obj_labels_count,
-+				     PLPKS_WRAPKEY_COMPONENT);
-+	if (rc) {
-+		pr_err("Retrieving object labels failed. rc=%d\n", rc);
-+		return;
-+	}
-+
-+	entry = obj_labels_buf;
-+	for (i = 0; i < obj_labels_count; i++) {
-+		obj_label_len = get_unaligned_be16(entry);
-+		namelen = obj_label_len - PLPKS_MAX_LABEL_ATTR_SIZE;
-+		label = (const char *)entry + PLPKS_OBJLABEL_LEN_FIELD_SIZE +
-+			PLPKS_MAX_LABEL_ATTR_SIZE;
-+		entry += PLPKS_OBJLABEL_LEN_FIELD_SIZE + obj_label_len;
-+
-+		if (!namelen)
-+			continue;
-+
-+		if (namelen == strlen(PLPKS_DEFAULT_WRAPKEY_LABEL) &&
-+		    !memcmp(label, PLPKS_DEFAULT_WRAPKEY_LABEL, namelen))
-+			continue;
-+
-+		rc = wrapkey_key_add(label, namelen);
-+		if (rc)
-+			pr_err("Failed to add <%.*s>. rc=%d\n", namelen, label,
-+			       rc);
-+	}
-+
-+	kfree(obj_labels_buf);
-+}
-+
-+/*
-+ * Validate a label written to create or delete and set up @var. On success
-+ * var->name is allocated and must be freed by the caller.
-+ */
-+static int wrapkey_prepare_var(const char *buf, size_t count,
-+			       struct plpks_var *var)
-+{
-+	if (!capable(CAP_SYS_ADMIN))
-+		return -EPERM;
-+
-+	if (!count)
-+		return -EINVAL;
-+
-+	if (count > PLPKS_MAX_NAME_SIZE)
-+		return -ENAMETOOLONG;
-+
-+	if (!strcmp(buf, PLPKS_DEFAULT_WRAPKEY_LABEL))
-+		return -EPERM;
-+
-+	if (!is_wrapkey_label_alnum(buf, count))
-+		return -EINVAL;
-+
-+	var->name = kstrndup(buf, count, GFP_KERNEL);
-+	if (!var->name)
-+		return -ENOMEM;
-+
-+	var->namelen = count;
-+	var->os = PLPKS_VAR_LINUX;
-+	var->component = PLPKS_WRAPKEY_COMPONENT;
-+
-+	return 0;
-+}
-+
-+static ssize_t create_store(struct kobject *kobj, struct kobj_attribute *attr,
-+			    const char *buf, size_t count)
-+{
-+	struct plpks_var var = { 0 };
-+	struct kobject *exists;
-+	int rc;
-+
-+	rc = wrapkey_prepare_var(buf, count, &var);
-+	if (rc)
-+		goto out;
-+
-+	var.policy = PLPKS_WRAPPINGKEY;
-+
-+	mutex_lock(&wrapkey_lock);
-+
-+	exists = kset_find_obj(wrapkey_keys_kset, (char *)var.name);
-+	if (exists) {
-+		kobject_put(exists);
-+		rc = -EEXIST;
-+		goto out_unlock;
-+	}
-+
-+	rc = plpks_gen_wrapping_key(&var);
-+	if (rc) {
-+		pr_err("creation of wrapping key <%s> failed. rc = %d\n",
-+		       (char *)var.name, rc);
-+		goto out_unlock;
-+	}
-+
-+	rc = wrapkey_key_add((char *)var.name, var.namelen);
-+	if (rc) {
-+		pr_err("adding sysfs entry for wrapping key <%s> failed. rc = %d\n",
-+		       (char *)var.name, rc);
-+
-+		/* Do not leave a key that cannot be managed behind. */
-+		if (plpks_revoke_wrapping_key(&var) ||
-+		    plpks_del_wrapping_key(&var))
-+			pr_err("rollback of wrapping key <%s> failed\n",
-+			       (char *)var.name);
-+		goto out_unlock;
-+	}
-+
-+	rc = count;
-+out_unlock:
-+	mutex_unlock(&wrapkey_lock);
-+out:
-+	kfree(var.name);
-+	return rc;
-+}
-+
-+static ssize_t delete_store(struct kobject *kobj, struct kobj_attribute *attr,
-+			    const char *buf, size_t count)
-+{
-+	struct plpks_var var = { 0 };
-+	struct kobject *key_kobj = NULL;
-+	int rc;
-+
-+	rc = wrapkey_prepare_var(buf, count, &var);
-+	if (rc)
-+		goto out;
-+
-+	mutex_lock(&wrapkey_lock);
-+
-+	rc = plpks_del_wrapping_key(&var);
-+	if (rc) {
-+		pr_err("deletion of wrapping key <%s> failed. rc = %d\n",
-+		       (char *)var.name, rc);
-+	} else {
-+		key_kobj = kset_find_obj(wrapkey_keys_kset, (char *)var.name);
-+
-+		/*
-+		 * kobject_del() is safe under wrapkey_lock:
-+		 * no keys/<label> attribute takes it.
-+		 */
-+		if (key_kobj) {
-+			kobject_del(key_kobj);
-+
-+			/* reference from kset_find_obj() */
-+			kobject_put(key_kobj);
-+
-+			/* reference from kobject_init() */
-+			kobject_put(key_kobj);
-+		}
-+	}
-+
-+	mutex_unlock(&wrapkey_lock);
-+
-+	if (rc)
-+		goto out;
-+
-+	rc = count;
-+out:
-+	kfree(var.name);
-+	return rc;
-+}
-+
-+static void wrapkey_kobj_release(struct kobject *kobj)
-+{
-+	kfree(kobj);
-+}
-+
-+static struct kobj_attribute create_attr = __ATTR_WO(create);
-+
-+static struct kobj_attribute delete_attr = __ATTR_WO(delete);
-+
-+static struct attribute *wrapkey_attrs[] = {
-+	&create_attr.attr,
-+	&delete_attr.attr,
-+	NULL,
-+};
-+
-+static const struct attribute_group wrapkey_attr_group = {
-+	.attrs = wrapkey_attrs,
-+};
-+__ATTRIBUTE_GROUPS(wrapkey_attr);
-+
-+static const struct kobj_type wrapkey_ktype = {
-+	.release	= wrapkey_kobj_release,
-+	.sysfs_ops	= &kobj_sysfs_ops,
-+	.default_groups = wrapkey_attr_groups,
-+};
-+
-+static __init int wrapkey_sysfs_init(void)
-+{
-+	int rc;
-+
-+	if (!plpks_revoke_is_supported()) {
-+		pr_err("H_PKS_{UN}REVOKE_OBJECT interface not supported\n");
-+		return -ENODEV;
-+	}
-+
-+	wrapkey_kobj = kzalloc_obj(*wrapkey_kobj);
-+	if (!wrapkey_kobj)
-+		return -ENOMEM;
-+
-+	rc = plpks_init_child_kobj(wrapkey_kobj, &wrapkey_ktype, "wrapkey");
-+	if (rc)
-+		goto out_put;
-+
-+	wrapkey_keys_kset = kset_create_and_add("keys", NULL, wrapkey_kobj);
-+	if (!wrapkey_keys_kset) {
-+		rc = -ENOMEM;
-+		goto out_put;
-+	}
-+
-+	wrapkey_populate_keys();
-+
-+	return 0;
-+
-+out_put:
-+	kobject_put(wrapkey_kobj);
-+	wrapkey_kobj = NULL;
-+	return rc;
-+}
-+
-+machine_late_initcall(pseries, wrapkey_sysfs_init);
-diff --git a/arch/powerpc/platforms/pseries/plpks.c b/arch/powerpc/platforms/pseries/plpks.c
-index 37a21a4657c9..534290ced0cc 100644
---- a/arch/powerpc/platforms/pseries/plpks.c
-+++ b/arch/powerpc/platforms/pseries/plpks.c
-@@ -31,7 +31,6 @@
- #define PLPKS_OBJLABEL_BUF_SIZE	\
- 	roundup_pow_of_two(PLPKS_OBJLABEL_BUF_BASE_SIZE)
- 
--#define PLPKS_OBJLABEL_LEN_FIELD_SIZE	2
- #define PLPKS_OBJLABEL_PREFIX_LEN	8
- 
- #define PLPKS_WRAP_INTERFACE_BIT	3
--- 
-2.52.1
-
+On Tue, 15 Dec 2026 09:37:48 +0100=0D
+Beata Michalska <beata.michalska@arm.com> wrote:=0D
+=0D
+> On Fri, Dec 11, 2026 at 11:23:17AM +0300, Onur =C3=96zkan wrote:=0D
+> > On Thu, 19 Nov 2026 13:42:23 +0100=0D
+> > Beata Michalska <beata.michalska@arm.com> wrote:=0D
+> > =0D
+> > > Hi Onur,=0D
+> > > =0D
+> > > Apologies for late reply, got wrapped up in other things.=0D
+> > > =0D
+> > > On Thu, Nov 12, 2026 at 05:41:46PM +0300, Onur =C3=96zkan wrote:=0D
+> > > > On Wed, 11 Nov 2026 20:55:29 +0100=0D
+> > > > Beata Michalska <beata.michalska@arm.com> wrote:=0D
+> > > > =0D
+> > > > > Hi Onur,=0D
+> > > > > =0D
+> > > > > On Tue, Oct 20, 2026 at 06:29:42PM +0300, Onur =C3=96zkan wrote:=
+=0D
+> > > > > > DynLockSet is a high-level and safe API built on top of ww_mute=
+x=0D
+> > > > > > for dynamically discovered locks. It keeps acquired locks held,=
+=0D
+> > > > > > handles repeated objects and provides access to their data.=0D
+> > > > > > =0D
+> > > > > > When EDEADLK is hit it drops all held locks and waits for the=0D
+> > > > > > contended mutex. It then retries the given (by the user)=0D
+> > > > > > locking algorithm with that mutex held and the same acquire=0D
+> > > > > > context until it succeeds.=0D
+> > > > > > =0D
+> > > > > > Signed-off-by: Onur =C3=96zkan <work@onurozkan.dev>=0D
+> > > > > > ---=0D
+> > > > > >  rust/kernel/sync/lock/ww_mutex.rs             |   4 +=0D
+> > > > > >  .../sync/lock/ww_mutex/acquire_ctx_backoff.rs | 138 ++++++-=0D
+> > > > > >  .../kernel/sync/lock/ww_mutex/dyn_lock_set.rs | 351 ++++++++++=
+++++++++=0D
+> > > > > >  3 files changed, 489 insertions(+), 4 deletions(-)=0D
+> > > > > >  create mode 100644 rust/kernel/sync/lock/ww_mutex/dyn_lock_set=
+.rs=0D
+> > > > > > =0D
+> > > > > > diff --git a/rust/kernel/sync/lock/ww_mutex.rs b/rust/kernel/sy=
+nc/lock/ww_mutex.rs=0D
+> > > > > > index 2249214959b1c..fea2603d1bd1f 100644=0D
+> > > > > > --- a/rust/kernel/sync/lock/ww_mutex.rs=0D
+> > > > > > +++ b/rust/kernel/sync/lock/ww_mutex.rs=0D
+> > > > > > @@ -7,6 +7,8 @@=0D
+> > > > > >  //! [`AcquireCtx`] to track ordering and ensure forward progre=
+ss.=0D
+> > > > > >  //!=0D
+> > > > > >  //! [`ww_transaction`] provides automatic deadlock recovery fo=
+r ordinary guards.=0D
+> > > > > > +//! Use [`DynLockSet::ww_transaction`] for dynamically discove=
+red locks and=0D
+> > > > > > +//! separate acquisition and work callbacks.=0D
+> > > > > >  //!=0D
+> > > > > >  //! See srctree/Documentation/locking/ww-mutex-design.rst for =
+more details.=0D
+> > > > > >  =0D
+> > > > > > @@ -28,10 +30,12 @@=0D
+> > > > > >      AcquireCtxBackoff, //=0D
+> > > > > >  };=0D
+> > > > > >  pub use class::Class;=0D
+> > > > > > +pub use dyn_lock_set::DynLockSet;=0D
+> > > > > >  =0D
+> > > > > >  mod acquire_ctx;=0D
+> > > > > >  mod acquire_ctx_backoff;=0D
+> > > > > >  mod class;=0D
+> > > > > > +mod dyn_lock_set;=0D
+> > > > > >  =0D
+> > > > > >  /// A wound-wait (ww) mutex that is powered with deadlock avoi=
+dance=0D
+> > > > =0D
+> > > > [...]=0D
+> > > > =0D
+> > > > > > +=0D
+> > > > > > +    /// Acquires a dynamic set, retrying on deadlock then runs=
+ `work` once.=0D
+> > > > > > +    ///=0D
+> > > > > > +    /// Each call releases existing locks and starts a new tra=
+nsaction. Retries keep=0D
+> > > > > > +    /// the same ticket. The set retains its allocation across=
+ retries and calls.=0D
+> > > > > > +    ///=0D
+> > > > > > +    /// `work` runs once after acquisition and must not acquir=
+e more locks. Its errors=0D
+> > > > > > +    /// are returned without retrying. All locks and pending b=
+ackoff state are released=0D
+> > > > > > +    /// on return. The callbacks must not change the set's con=
+text or nest transactions=0D
+> > > > > > +    /// on that context.=0D
+> > > > > > +    ///=0D
+> > > > > > +    /// # Panics=0D
+> > > > > > +    ///=0D
+> > > > > > +    /// Panics if the context holds caller-owned locks outside=
+ this set at a transaction=0D
+> > > > > > +    /// boundary, including forgotten guards.=0D
+> > > > > > +    ///=0D
+> > > > > > +    /// # Examples=0D
+> > > > > > +    ///=0D
+> > > > > > +    /// ```=0D
+> > > > > > +    /// use kernel::{=0D
+> > > > > > +    ///     define_ww_class,=0D
+> > > > > > +    ///     prelude::*,=0D
+> > > > > > +    ///     sync::lock::ww_mutex::{=0D
+> > > > > > +    ///         AcquireCtx,=0D
+> > > > > > +    ///         AcquireCtxBackoff,=0D
+> > > > > > +    ///         DynLockSet,=0D
+> > > > > > +    ///         Mutex, //=0D
+> > > > > > +    ///     }, //=0D
+> > > > > > +    /// };=0D
+> > > > > > +    /// use pin_init::stack_pin_init;=0D
+> > > > > > +    ///=0D
+> > > > > > +    /// define_ww_class!(CLASS);=0D
+> > > > > > +    ///=0D
+> > > > > > +    /// stack_pin_init!(let first =3D Mutex::new(1, &CLASS));=
+=0D
+> > > > > > +    /// stack_pin_init!(let second =3D Mutex::new(2, &CLASS));=
+=0D
+> > > > > > +    ///=0D
+> > > > > > +    /// stack_pin_init!(let acquire_ctx =3D AcquireCtx::new(&C=
+LASS));=0D
+> > > > > > +    /// let ctx =3D AcquireCtxBackoff::new(acquire_ctx.as_mut(=
+));=0D
+> > > > > > +    /// let mut set =3D DynLockSet::new(&ctx);=0D
+> > > > > > +    ///=0D
+> > > > > > +    /// set.ww_transaction(=0D
+> > > > > > +    ///     |set| {=0D
+> > > > > > +    ///         set.lock(&first)?;=0D
+> > > > > > +    ///=0D
+> > > > > > +    ///         if set.with_locked(&first, |value| *value > 0)=
+? {=0D
+> > > > > > +    ///             set.lock(&second)?;=0D
+> > > > > > +    ///         }=0D
+> > > > > > +    ///=0D
+> > > > > > +    ///         Ok(())=0D
+> > > > > > +    ///     },=0D
+> > > > > > +    ///     |set| set.with_locked(&first, |value| *value +=3D =
+1),=0D
+> > > > > > +    /// )?;=0D
+> > > > > > +    /// # Ok::<(), Error>(())=0D
+> > > > > > +    /// ```=0D
+> > > > > > +    pub fn ww_transaction<R>(=0D
+> > > > > > +        &mut self,=0D
+> > > > > > +        mut acquire: impl FnMut(&mut Self) -> Result,=0D
+> > > > > > +        work: impl FnOnce(&mut Self) -> Result<R>,=0D
+> > > > > > +    ) -> Result<R> {=0D
+> > > > > So I have been pondering a bit on that one, in a context of drm_e=
+xec and=0D
+> > > > > potentially having a Rust version of drm_gpuvm_exec_lock & co, an=
+d I'm having=0D
+> > > > > some doubts really. The `drm_exec` implementation, apart from loc=
+king and=0D
+> > > > > reserving fences, also plays with the `drm_gem_object` reference =
+counting.=0D
+> > > > > The `drm_exec` pairs each tracked lock with a GEM reference and r=
+eleases both=0D
+> > > > > during backoff or cleanup. Proposed implementation makes it rathe=
+r cumbersome=0D
+> > > > > to drop the reference when unlocking the mutex on a rollback (or =
+backoff in=0D
+> > > > > this series terminology). I assume that would require some sort o=
+f extension=0D
+> > > > > to the `DynLockSet` ? Or am I missing smth ?=0D
+> > > > > =0D
+> > > > > ---=0D
+> > > > > BR=0D
+> > > > > Beata=0D
+> > > > =0D
+> > > > Current API tracks the locks but leaves ownership of the objects to=
+ the caller=0D
+> > > > and, yes, we need some sort of extension on DynLockSet probably tog=
+ether with=0D
+> > > > AcqureCtx and its wrapper type.=0D
+> > > > =0D
+> > > > Does current API limit your GPUVM use case? Could you share an exam=
+ple of the=0D
+> > > > flow you need? I would be happy to extend the API if that's needed.=
+=0D
+> > > > =0D
+> > > =0D
+> > > So what I have been looking into, is locking selected BO's - which is=
+ where the=0D
+> > > `DynLockSet` comes into play. The tricky bit is when we need/should p=
+air each=0D
+> > > lock taken with bumped reference count on the object itself, and drop=
+ that=0D
+> > > reference on releasing the lock. And as the first step is pretty=0D
+> > > straightforward, the second is the one that needs a bit of attention.=
+=0D
+> > > That said, It has been suggested (credits for Gary) that we could sim=
+ply=0D
+> > > bump the reference count before entering the retry loop, so we do not=
+ have to go=0D
+> > > back and forth on each retry.=0D
+> > > I still need to explore the viability of this approach but it looks l=
+ike it is=0D
+> > > worth the shot.=0D
+> > > =0D
+> > > ---=0D
+> > > BR=0D
+> > > Beata=0D
+> > =0D
+> > Hi Beata,=0D
+> > =0D
+> =0D
+> Hi=0D
+> =0D
+> Still in the prototyping phase, with progress largely governed by the=0D
+> availability of the rather finite resource that is time.=0D
+> =0D
+> I'll share an update once there is something of technical substance to di=
+scuss.=0D
+> At this point, I don't anticipate needing any further changes to the ww_m=
+utex=0D
+> implementation itself.=0D
+> =0D
+> That said, one question has come up in the course of prototyping: is ther=
+e=0D
+> a particular reason why DynLockSet does not support interruptible locking=
+?=0D
+=0D
+Earlier versions supported it, we decided to drop it because we didn't have=
+ a=0D
+usecase for it.=0D
+=0D
+I would be happy to re-introduce it if you need that feature.=0D
+=0D
+- Onur=0D
+=0D
+> =0D
+> ---=0D
+> Best Regards=0D
+> Beata=0D
+> > Is there any update regarding to the ww_mutex usage on GPUVM work?=0D
+> > =0D
+> > - Onur=0D
+> > =0D
+> > > > Thanks,=0D
+> > > > Onur=0D
+> > > > =0D
+> > > > > =0D
+> > > > > > +        let ctx =3D self.ctx;=0D
+> > > > > > +        self.clear();=0D
+> > > > > > +        ctx.restart();=0D
+> > > > > > +=0D
+> > > > > > +        let result =3D retry(ctx, || {=0D
+> > > > > > +            if let Some(guard) =3D self.ctx.take_contended_gua=
+rd() {=0D
+> > > > > > +                self.add_guard(guard)?;=0D
+> > > > > > +            }=0D
+> > > > > > +=0D
+> > > > > > +            let result =3D acquire(self);=0D
+> > > > > > +            if result.is_err() {=0D
+> > > > > > +                self.clear();=0D
+> > > > > > +            }=0D
+> > > > > > +=0D
+> > > > > > +            result=0D
+> > > > > > +        });=0D
+> > > > > > +=0D
+> > > > > > +        let result =3D result.and_then(|()| work(self));=0D
+> > > > > > +=0D
+> > > > > > +        self.clear();=0D
+> > > > > > +        ctx.clear_backoff();=0D
+> > > > > > +        ctx.assert_no_locks_held();=0D
+> > > > > > +=0D
+> > > > > > +        result=0D
+> > > > > > +    }=0D
+> > > > > > +=0D
+> > > > =0D
+> > > > [...]=0D
+> > > > =0D
+> > > > > > +=0D
+> > > > > > +        assert_eq!(set.with_locked(&mutex, |v| *v), Err(EINVAL=
+));=0D
+> > > > > > +=0D
+> > > > > > +        Ok(())=0D
+> > > > > > +    }=0D
+> > > > > > +=0D
+> > > > > > +    #[test]=0D
+> > > > > > +    fn test_class_mismatch() -> Result {=0D
+> > > > > > +        stack_pin_init!(let mutex =3D Mutex::new(5, &TEST_WOUN=
+D_WAIT_CLASS));=0D
+> > > > > > +        stack_pin_init!(let acquire_ctx =3D AcquireCtx::new(&T=
+EST_WAIT_DIE_CLASS));=0D
+> > > > > > +        let ctx =3D AcquireCtxBackoff::new(acquire_ctx.as_mut(=
+));=0D
+> > > > > > +        let mut set =3D DynLockSet::new(&ctx);=0D
+> > > > > > +=0D
+> > > > > > +        assert_eq!(set.lock(&mutex), Err(EINVAL));=0D
+> > > > > > +        assert!(!mutex.is_locked());=0D
+> > > > > > +=0D
+> > > > > > +        Ok(())=0D
+> > > > > > +    }=0D
+> > > > > > +}=0D
+> > > > > > -- =0D
+> > > > > > 2.51.2=0D
+> > > > > > =0D
+> > > > > > =0D
