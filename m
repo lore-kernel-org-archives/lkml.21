@@ -1,67 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360385;
-	b=HgkDH5SZXvy2kQoqEMgz5dzb4MoVZ1eHNj1kfv1mCyuLkpxfIBVThcnEbK6sJjoYqdKZ
-	 Z5DV+BXdjD21x2BIYDfxCKnJNv3RTVlkSLinBKwND2NJr5F5TZ6hYy8NvrTZc+19fGp06
-	 W0TqtvLPwRgStkEDZW5UUiyg8aJ61a14oNBnADf1g53TmkvErlXaBaep72ntwlIJmMOPx
-	 hFNaZBIJZbSKUz5VOPLRVj5INp7L9/orxaxdPf2U1DscCSQ9q6p4vjmxsWVUBfSOCXvLj
-	 3/D2XMQUD0A5aWYWLCu36zOjrYhW53yTNGqCp6LfT95Ihubii4pea4oLDrrALTGleEQ==
+	t=1797360426;
+	b=UxBN1QecLAmkYOGqrvaO5sDfONzDi/Xvus5p280DoSPGMlh6JoD1Mgnv2Ndm/vfUnJfY
+	 NR5ckSkDfi7X4b7z35rezdapQcsVLGKpM9UmJ3TqZYC7rYyTcAQQ2CMcxXT++wBEEilog
+	 v/dwQvE3pq1Dx6x0QnJ81JUg1xsrmopASJa6IQkE9zCAnK+3sdk2jSgEEmZAH0e2/pVR2
+	 thEKTbfllz/pEasHFnzxPgYy99EFu7vD08tgcfKZReZZSY//HnbR4XEwTsMWhK4W1C8lD
+	 xS/JxMI3hU7gArUw57QAXHr/DNVLWCR/NBPHJBmlgFHYVcuscIPX/zeUCoEp1WJfIcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360385;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-MBO-RS-ID:X-MBO-RS-META;
-	bh=M9WF3WmS8fwtEb6Tq4eX5bcwm2/vyT1OLIXLagfpNuc=;
-	b=elUZRRBYU7iPfd2GqNIV9hfeUOxQu1BzTxTuTGVOxikX5i//LpNbE/GHHB0RNJabvqfX
-	 TSDrbhGoYDQD+rEOxK3mXJfL+ON6st0ybFmF653iXu6PBqQ77pVcs1hrfv3Qj5H4/BqeR
-	 yzHnDS/+6P3bks9XnGsAJckwe/CcYmqOPOxW3lMDVwJxfbKEkfhRfvkUbXS9bfNDUBHrI
-	 DVd34HzTSS5Fx7SRlCd6XJuG1R7nonDGkeV/v0T0qF284hc9ZpWh+tES8LCGDgnzuDp52
-	 M/6swTj1b/N+qUG69JXt/aS5o1PIQpOc7oDQWsrvE8xN/t17yV/1NPJr75CPpNwLkqw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360426;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=RK84Owm/F4QnTvzsPWzon2Ou69jOv1gnk++pLLhWu8A=;
+	b=E+FT/upVhHn432+H2TevRElAG5tDJCp0bB8OEO4RIAzks74VFzu7MQkGslnJJ9bY2Qi+
+	 5hyuFafXG3XEEGgIrRbEeJQp6vOTGgyMkj7AVLNekxNA3aYVEmV+4OfqFsM+FKwYWvxPy
+	 jNsGGFLLvuIlrdd7ouVEwaip3dwWwz2TYYqX+ctmprldKDL1s5+Vl62e5UyesfpDepDcs
+	 /Q+MiH89hyP6/Hgy4lYBNw7F+0F2LINHx2+WTpCobsBdV0NolTRWh3I00jjtL/Z/Ms1Jn
+	 7vVNfjK1NJCjXsdfRtIcnT+GqC7MJ8hyxg6BbrCRBtxB2qd/ZsW/+E9H5Y9nShfDNrA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mailbox.org;
-	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Q8G94acc;
-	arc=none smtp.remote-ip=80.241.56.151
-Received: from mout-p-101.mailbox.org (mout-p-101.mailbox.org [80.241.56.151])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A2F5606A31F;
-	Tue, 15 Dec 2026 18:46:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A2F5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="LzkiZ/PJ";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB833606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:47:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB833606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=Q8G94acc
-Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-p-101.mailbox.org (Postfix) with ESMTPS id 4jpmGj1gx2z8vkM;
-	Tue, 15 Dec 2026 19:46:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797360381;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=M9WF3WmS8fwtEb6Tq4eX5bcwm2/vyT1OLIXLagfpNuc=;
-	b=Q8G94accU/OnByLPBZKNLtPkGTJdOWqjS9c2nwuYXRnu9x0U4HwFPnNRA0/e7gmLHfPOQV
-	x8MjB8lkpjPoRrHABLZ5fABrfsp/R0Wh854pYtGfgIC0TA3cdGdjRaZnMrvHUAJPGr3Lb2
-	Dl+Oos7UjSViyIpr46ZQfkq3tEf9pEztAdUjcVKMXx33XsVi9PU9gbJMNYI2W/imRgwX5Z
-	ZaOUg8o5Z75znTm71vWKIZ6hSaXal1Zv9vv80IPBMabyqKmZG1VN8SXgkquiFjxflUezQt
-	1w0KGIPtmOk4hrQgfxZcrJx+f2kKkAsKXFLstF/IEprJ6Ls643bqt8I/fzs+2w==
-From: Marek Vasut <marek.vasut+renesas@mailbox.org>
-To: linux-usb@vger.kernel.org
-Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	linux-kernel@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org
-Subject: [PATCH v2] usb: dwc3: dwc3-generic-plat: Assure PD enabled during probe
-Date: Tue, 15 Dec 2026 19:45:38 +0100
-Message-ID: <20261215184617.332050-1-marek.vasut+renesas@mailbox.org>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=LzkiZ/PJ
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2FBEB497;
+	Tue, 15 Dec 2026 10:47:02 -0800 (PST)
+Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0D0053F632;
+	Tue, 15 Dec 2026 10:47:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797360424; bh=QYpQmo910MVLwUu/9Vq1T0ddoVQ4uUzMbUYQ6kdYBzA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=LzkiZ/PJ9pPHYxEK2ZBgS5+zNs7/iVTTc4giF94EkukHClNxEllbR5wB8Zt0gZQHR
+	 9uSpxt0H4+hHWGa49NhZemV5tyxK6THO2baMZhrq/6D10ZbKdW26dJj74kZlJO5+AE
+	 gy5fE+g5B0arqFIi4P8huUkHvMe3doL4izAGVT4s=
+Date: Tue, 15 Dec 2026 18:47:00 +0000
+From: Yeoreum Yun <yeoreum.yun@arm.com>
+To: Chris Mason <mason@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
+	Kairui Song <kasong@tencent.com>, Zi Yan <ziy@nvidia.com>,
+	Yeoreum Yun <yeoreum.yun@arm.com>,
+	Matthew Brost <matthew.brost@intel.com>,
+	Joshua Hahn <joshua.hahnjy@gmail.com>,
+	Byungchul Park <byungchul@sk.com>,
+	Gregory Price <gourry@gourry.net>,
+	Ying Huang <ying.huang@linux.alibaba.com>,
+	Alistair Popple <apopple@nvidia.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm/migrate: unqueue a freed THP before dropping it
+Message-ID: <ayGLJN25gusFmPlE@e129823.arm.com>
+References: <20261215141331.35341-1-mason@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,158 +67,96 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-MBO-RS-ID: 0d9a599041d06d6d264
-X-MBO-RS-META: eh7gs4w95fg4mtiy17znwihehh3wwug3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215141331.35341-1-mason@kernel.org>
 
-The dwc3_generic_probe() currently toggles reset with controller power
-domain and clock disabled, which means the reset has no effect on some
-SoCs. Change the dwc3_generic_probe() function in such a way, that the
-power domain in which the controller is located is powered on first, the
-clock are enabled second, and finally the reset is toggled third. Since
-the dwc3_core_probe() does its own power domain handling, disable the
-power domain again before calling dwc3_core_probe(). Since the driver
-is not fully initialized when the first pm_runtime_resume_and_get() is
-called, make sure the runtime pm .suspend/.resume/.idle callbacks handle
-this partly initialized state simply by doing nothing. A proper runtime
-pm behavior is invoked only when the dwc3_core_probe() ran.
+LGTM.
 
-Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
----
-Cc: Geert Uytterhoeven <geert+renesas@glider.be>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
-Cc: linux-kernel@vger.kernel.org
-Cc: linux-renesas-soc@vger.kernel.org
-Cc: linux-usb@vger.kernel.org
----
-V2: - Disable runtime PM if pm_runtime_resume_and_get() fails
-    - Move dwc3g->num_clocks = ret below devm_clk_bulk_get_all_enabled()
----
- drivers/usb/dwc3/dwc3-generic-plat.c | 63 +++++++++++++++++++++-------
- 1 file changed, 47 insertions(+), 16 deletions(-)
+Reviewed-by: Yeoreum Yun <yeoreum.yun@arm.com>
 
-diff --git a/drivers/usb/dwc3/dwc3-generic-plat.c b/drivers/usb/dwc3/dwc3-generic-plat.c
-index 506e208742782..9fe92c4cf270e 100644
---- a/drivers/usb/dwc3/dwc3-generic-plat.c
-+++ b/drivers/usb/dwc3/dwc3-generic-plat.c
-@@ -11,6 +11,7 @@
- #include <linux/clk.h>
- #include <linux/of.h>
- #include <linux/platform_device.h>
-+#include <linux/pm_domain.h>
- #include <linux/reset.h>
- #include <linux/regmap.h>
- #include <linux/mfd/syscon.h>
-@@ -152,26 +153,40 @@ static int dwc3_generic_probe(struct platform_device *pdev)
- 	if (IS_ERR(dwc3g->resets))
- 		return dev_err_probe(dev, PTR_ERR(dwc3g->resets), "failed to get resets\n");
- 
-+	pm_runtime_enable(dev);
-+	ret = pm_runtime_resume_and_get(dev);
-+	if (ret < 0) {
-+		dev_err_probe(dev, ret, "failed to enable power domain\n");
-+		goto err_rpm;
-+	}
-+
-+	ret = devm_clk_bulk_get_all_enabled(dwc3g->dev, &dwc3g->clks);
-+	if (ret < 0) {
-+		dev_err_probe(dev, ret, "failed to get clocks\n");
-+		goto err_pm;
-+	}
-+
-+	dwc3g->num_clocks = ret;
-+
- 	ret = reset_control_assert(dwc3g->resets);
--	if (ret)
--		return dev_err_probe(dev, ret, "failed to assert resets\n");
-+	if (ret) {
-+		dev_err_probe(dev, ret, "failed to assert resets\n");
-+		goto err_pm;
-+	}
- 
- 	/* Not strict timing, just for safety */
- 	udelay(2);
- 
- 	ret = reset_control_deassert(dwc3g->resets);
--	if (ret)
--		return dev_err_probe(dev, ret, "failed to deassert resets\n");
-+	if (ret) {
-+		dev_err_probe(dev, ret, "failed to deassert resets\n");
-+		goto err_pm;
-+	}
- 
- 	ret = devm_add_action_or_reset(dev, dwc3_generic_reset_control_assert, dwc3g->resets);
- 	if (ret)
--		return ret;
-+		goto err_pm;
- 
--	ret = devm_clk_bulk_get_all_enabled(dwc3g->dev, &dwc3g->clks);
--	if (ret < 0)
--		return dev_err_probe(dev, ret, "failed to get clocks\n");
--
--	dwc3g->num_clocks = ret;
- 	dwc3g->dwc.dev = dev;
- 	probe_data.dwc = &dwc3g->dwc;
- 	probe_data.res = res;
-@@ -184,17 +199,27 @@ static int dwc3_generic_probe(struct platform_device *pdev)
- 	probe_data.fixup_properties = plat_config->fixup_properties;
- 	if (plat_config->init) {
- 		ret = plat_config->init(dwc3g);
--		if (ret)
--			return dev_err_probe(dev, ret,
--					     "failed to init platform\n");
-+		if (ret) {
-+			dev_err_probe(dev, ret, "failed to init platform\n");
-+			goto err_pm;
-+		}
- 	}
- 
- core_probe:
-+	pm_runtime_put(dev);
-+	pm_runtime_disable(dev);
-+
- 	ret = dwc3_core_probe(&probe_data);
- 	if (ret)
- 		return dev_err_probe(dev, ret, "failed to register DWC3 Core\n");
- 
- 	return 0;
-+
-+err_pm:
-+	pm_runtime_put(dev);
-+err_rpm:
-+	pm_runtime_disable(dev);
-+	return ret;
- }
- 
- static void dwc3_generic_remove(struct platform_device *pdev)
-@@ -238,17 +263,23 @@ static int dwc3_generic_resume(struct device *dev)
- 
- static int dwc3_generic_runtime_suspend(struct device *dev)
- {
--	return dwc3_runtime_suspend(dev_get_drvdata(dev));
-+	struct dwc3 *dwc = dev_get_drvdata(dev);
-+
-+	return dwc ? dwc3_runtime_suspend(dwc) : 0;
- }
- 
- static int dwc3_generic_runtime_resume(struct device *dev)
- {
--	return dwc3_runtime_resume(dev_get_drvdata(dev));
-+	struct dwc3 *dwc = dev_get_drvdata(dev);
-+
-+	return dwc ? dwc3_runtime_resume(dwc) : 0;
- }
- 
- static int dwc3_generic_runtime_idle(struct device *dev)
- {
--	return dwc3_runtime_idle(dev_get_drvdata(dev));
-+	struct dwc3 *dwc = dev_get_drvdata(dev);
-+
-+	return dwc ? dwc3_runtime_idle(dwc) : 0;
- }
- 
- static const struct dev_pm_ops dwc3_generic_dev_pm_ops = {
+On Tue, Dec 15, 2026 at 09:50:31AM -0500, Chris Mason wrote:
+> The deferred split shrinker oopses if it races with the migration of an
+> unmapped anonymous THP.
+> 
+> A THP stays on the deferred split queue when it's isolated, unless
+> migration manages to split it. If the process races in with an unmap,
+> migration sees a refcount of 1, and drops the THP without putting it
+> back on the LRU. A shrinker that grabs the THP in between is left
+> with the last reference, and splits the THP as if it were on the LRU:
+> 
+>   migrate_pages_batch()         deferred_split_scan()
+>     folio_ref_count() == 1
+>                                   folio_try_get()
+>     list_del(&folio->lru)
+>     migrate_folio_done()
+>       folio_put() // 2 -> 1
+>                                   split_folio()
+>                                     folio_ref_freeze() // succeeds
+>                                     lru_add_split_folio()
+>                                       // oops on poisoned folio->lru
+> 
+> This race was harmless until commit fea0f0ed65e8 ("mm/huge_memory: move
+> anon_vma handling into the anon split helper") allowed splitting an
+> unmapped anonymous THP.
+> 
+> The fix used here is to test a large folio's refcount by freezing it,
+> and to take the folio off the deferred split queue while it is frozen.
+> 
+> Fixes: fea0f0ed65e8 ("mm/huge_memory: move anon_vma handling into the anon split helper")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> ---
+> This is an AI generated fix for a regression in v7.4-rc1.
+> 
+> I do have a repro for this one, happy to send if needed.
+> 
+>  mm/migrate.c | 22 +++++++++++++++++++++-
+>  1 file changed, 21 insertions(+), 1 deletion(-)
+> 
+> diff --git a/mm/migrate.c b/mm/migrate.c
+> index 7841968dd1f52..7a6d2115b1c53 100644
+> --- a/mm/migrate.c
+> +++ b/mm/migrate.c
+> @@ -1829,6 +1829,26 @@ static void migrate_folios_undo_unused(struct list_head *pending_folios,
+>  	list_splice(pending_folios, from);
+>  }
+>  
+> +/*
+> + * Returns true if we hold the last reference to an isolated folio, and may
+> + * drop it without putting the folio back on the LRU.
+> + *
+> + * A large folio has to leave the deferred split queue for that. Otherwise
+> + * deferred_split_scan() could still take a reference, and split the folio as
+> + * if it were on the LRU.
+> + */
+> +static bool folio_unqueue_if_last_ref(struct folio *folio)
+> +{
+> +	if (!folio_test_large(folio))
+> +		return folio_ref_count(folio) == 1;
+> +
+> +	if (!folio_ref_freeze(folio, 1))
+> +		return false;
+> +	folio_unqueue_deferred_split(folio);
+> +	folio_ref_unfreeze(folio, 1);
+> +	return true;
+> +}
+> +
+>  /*
+>   * migrate_pages_batch() first unmaps folios in the from list as many as
+>   * possible, then move the unmapped folios.
+> @@ -1943,7 +1963,7 @@ static int migrate_pages_batch(struct list_head *from,
+>  			 * was freed from under us, so just drop our reference.
+>  			 */
+>  			if (likely(!page_has_movable_ops(&folio->page)) &&
+> -			    folio_ref_count(folio) == 1) {
+> +			    folio_unqueue_if_last_ref(folio)) {
+>  				folio_clear_active(folio);
+>  				folio_clear_unevictable(folio);
+>  				list_del(&folio->lru);
+> 
+> base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
+> 
+
 -- 
-2.53.0
-
+Sincerely,
+Yeoreum Yun
