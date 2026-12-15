@@ -1,73 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797325606;
-	b=atyL6YvHSInzekDf3++NfnRDtnI/gF3TdVVW0P/dZ5poiHqFlqD2lADsh2CKj477Ue5E
-	 wOQgLN8FSHfXIouJK0ydiYQuiJRqSp9/l4VRDC9Q+ccIzKK8WcZPkAO54B4JiYIurVRot
-	 bZXBvly84XiNP0a65mToz4BbxV0Wv2X1JwLQ6FUR0TfT327s/Ovog1/5jmHjCSUQzk8zx
-	 ivXxIsjZSkNXOvZ0sKJ6OpmcZ9/wGzDvMcmJoHn8l36Ms2xB2crII2RrsW2P1CMrO7RW5
-	 DCMbU+pgwlb5r0pkkkgiKvG8i29vDJSlQ1MDCP5CGpyMEvnHEwIm4iP2gY+q53nkvDw==
+	t=1797325821;
+	b=2WUgHwHEK5wLR0U6tp00QG7RQpPuOkB1UMzjTNUxPl7fKtI20WDPigP6ncl5hwgS853t
+	 eHDEa585cuHGiUfv69c1Qe1YU/fQhytqR81/tcMR62+2MMTzOadCjholpHWT6ozeMvm2U
+	 lA8C2/MYzG5HnykdWnYGsFrHxk9oTWyoKe3ewKSW1SVuFyIJUZnuIIDEK1wtrAFTegOml
+	 JAyeHd9j00ITxRPXy99VFfee87F/J5rgdBvFA3z1NiVoscsuo25V31EvudbM8KQ6QgBQp
+	 FcvKfTodoZlxld2L4letjvOQYdG9qBfoTYtup+3WS3smdTlQIdXjgOGzjeiKvXJnpqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797325606;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=cSNKpa4Ep5Jb84XCYn//zsehoYrnuScCbmUz2ReyM4M=;
-	b=Bv6Q/sTlTkGk8X1Bw53xyEDvMNyaJ/tC4H9JJbI15Xc3fufTxAwWIwpeNeDZc12gdzXs
-	 eMruhH4bNPXO5noI1C8c0H+rGMtAN1ebYJo/tF1NhnIaZUVXaYNB49c+lwoSi9W6h5C/+
-	 ZVyj1HS+1HpCd3S2Siip7EOKxjhX92mLW+vT8SOxAnSPb50T99gBVkWtl5AgJyxsIBDcR
-	 +V7bzGlXXG5dywruRb2OLY0JQotu5Yspmjjen8PjInqsbSjYQNmy4Nv2ST530xFPG75hn
-	 WuGZ2O37KHxVH+F1aazFZv3CqmoAzoCW8BtL03/bHd7/5qvqOfv/eFaKXf7TSNwgeRg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325821;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=Emdw9uyByE0gTbWeRnwtHLshA0WijlRvw++xVW8RWSE=;
+	b=DlW1Old9Epj/rMwPO8v5JyPPIVbgrxUb6ByCRiLpD0AMxAcnELGkhoAkjnqhiCqqWMZA
+	 JMDlhCAefmKhi8wMbm+soERqcppUSEMXoIyFTxuCV9dzxkQ5DqvmkEI8UAlU+UwV35nU4
+	 UdDXNRh6iUYmNgrAa43uDY2auofRkb+aGSSdkHEwU+FWWVDMmCr9sXATmpTWG+MxaXE3c
+	 cLCdeiejkB44nHDOhwQozzgBANJsjkSCvWBAvqMxZkQEFzf2byRHj3J07X1I2sKkaTZjZ
+	 oZgsnq1i1hrXU/byXOgrBztoOb2w1ZzUGrdYhSNfaP6c9Xw+OmJjclbqXjTgiYhGG2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=DALGYN5n;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyvJBhig;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40493606A31D;
-	Tue, 15 Dec 2026 09:06:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40493606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5686A606A31D;
+	Tue, 15 Dec 2026 09:10:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=DALGYN5n
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=cSNKpa4Ep5Jb84XCYn//zsehoYrnuScCbmUz2ReyM4M=; b=DALGYN5ng4m8qxO7MSuCr0bmys
-	zH9AaCjluOJUpibCcIafADbHh97uyRNWdnKYGhHAFtFgqDPWp8ZVG9QygFK3BBnaUcgnbBzsib+Pf
-	PBXCjeJ9yErm2jioAPAC9q8zysYBIscVtUc9aVVK9B3ikbWNrsDZwI2fCSpU4XIicCyDVkkHB8yHd
-	8IQfVWUlO9iBgl011xY0Yv04UahUbdIAJz6Lj2k0JUEifad9pU48yolQx9Vj9OLx8gdC3BCaYrdYB
-	Js140sZFfO/tNZ+33vXW4F1GE4UWNE4CTl1CDdAscJph8xgaDHLMwboiX7mcQ1MYuAuxPNydxBwyf
-	Ro8SgPQg==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdOUQ-00000005QzL-3z1u;
-	Tue, 15 Dec 2026 09:06:32 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 1AAD13003D0; Tue, 15 Dec 2026 10:06:29 +0100 (CET)
-Date: Tue, 15 Dec 2026 10:06:29 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Oancea Catalin <john3@mailbox.org>
-Cc: Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Kan Liang <kan.liang@linux.intel.com>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Ravi Bangoria <ravi.bangoria@amd.com>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>
-Subject: Re: [PATCH v7 2/4] perf/core: Throttle a group from an irq_work
-Message-ID: <20261215090629.GW2668804@noisy.programming.kicks-ass.net>
-References: <20261215064712.2176-1-john3@mailbox.org>
- <20261215064712.2176-3-john3@mailbox.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nyvJBhig
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 136261F00936;
+	Tue, 15 Dec 2026 09:10:14 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797325821;
+	bh=Emdw9uyByE0gTbWeRnwtHLshA0WijlRvw++xVW8RWSE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=nyvJBhigTPKaL4lwSCUA/Z9bYzH4hY/5VavhUnc8zJyPr7PkpUG7gS5uSEMYdjK/z
+	 Xdikcf3I4In943qEcmH5yNOJ/jDv27STt5NGNdVi0kkvJilddtHaAxjseNE/82gjEB
+	 beo5Rtk6PNf74NiqQ7BPOVn4ZcdSBGGEgKP/sV6MoOvH1CkV8STaONEueD3gx4Pusi
+	 iqI5Av0s3RmS5nsZk1Pc4faNtw5hQ2FmGAl9kFPNGelxOt0PcXzoWrjaoPdxixTHC8
+	 UNYJEv1wtAo8q1WSTr1Y7yb0WyxbTmhhcUIfNDhv789H2k/eGdz2wkzQA+GiWsS1p6
+	 +52Wy6BtxmnWQ==
+Date: Tue, 15 Dec 2026 14:40:09 +0530
+From: Manivannan Sadhasivam <mani@kernel.org>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Cc: Marcel Holtmann <marcel@holtmann.org>, 
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>, Bartosz Golaszewski <brgl@kernel.org>, 
+	Song Xue <song.xue_1@nxp.com>, Alex Zhou <alex.zhou@nxp.com>, 
+	Amitkumar Karwar <amitkumar.karwar@nxp.com>, Neeraj Kale <neeraj.sanjaykale@nxp.com>, 
+	Philipp Zabel <p.zabel@pengutronix.de>, linux-kernel@vger.kernel.org, linux-bluetooth@vger.kernel.org, 
+	linux-arm-msm@vger.kernel.org, linux-pci@vger.kernel.org, linux-pm@vger.kernel.org, 
+	Wei Deng <wei.deng@oss.qualcomm.com>, Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+	Rahul Samana <rahul.samana@oss.qualcomm.com>, Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: Re: [PATCH v2 1/5] Bluetooth: hci_qca: Add auxiliary driver for PCIe
+ M.2 modules
+Message-ID: <ayD8DOvOHPxttY8v@debian>
+References: <20261130-pci-m2-bt-rework-v2-0-922fcad88987@oss.qualcomm.com>
+ <20261130-pci-m2-bt-rework-v2-1-922fcad88987@oss.qualcomm.com>
+ <CAFEp6-2SAWPA769f-wtgsG9bYv+vr8DAVM4ohURmWmp6huqNPQ@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,36 +66,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261215064712.2176-3-john3@mailbox.org>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAFEp6-2SAWPA769f-wtgsG9bYv+vr8DAVM4ohURmWmp6huqNPQ@mail.gmail.com>
 
-On Tue, Dec 15, 2026 at 08:47:10AM +0200, Oancea Catalin wrote:
+On Mon, Nov 30, 2026 at 01:49:33PM +0100, Loic Poulain wrote:
+> Hi Mani,
+> 
+> On Mon, Nov 30, 2026 at 1:20 PM Manivannan Sadhasivam via B4 Relay
+> <devnull+manivannan.sadhasivam.oss.qualcomm.com@kernel.org> wrote:
+> >
+> > From: Manivannan Sadhasivam <manivannan.sadhasivam@oss.qualcomm.com>
+> >
+> > The QCA2066, WCN6855 and WCN7850 combo modules expose Bluetooth over
+> > UART. Since these modules are attached over PCIe, these are not described
+> > in firmware like devicetree. So these modules are discovered at runtime
+> > over PCIe by the power sequencing driver, which allocates the UART serdev
+> > and creates an auxiliary device carrying that transport and the power
+> > sequencing target to power up the Bluetooth function.
+> >
+> > Add an auxiliary driver that binds to this device. It reuses the serdev
+> > provided by the producer, brings up the controller through the existing
+> > UART transport with hci_uart_register_device() and drives power through
+> > the sequencer obtained with devm_pwrseq_get().
+> 
+> The mechanism being introduced does not look Qualcomm specific. Other
+> Bluetooth vendors could ship M.2 devices exposing Bluetooth over UART
+> and use the same discovery model. So perhaps the generic plumbing
+> belongs in hci_uart.c or a dedicated hci_aux.c instead of each vendor
+> driver implementing its own auxiliary probe?
+> 
 
->  - The irq_work takes ctx->lock for the group throttle. A disabled
->    sibling can be added to a group from another CPU without an IPI
->    (perf_install_in_context()), so interrupts off do not keep the
->    list still. The group throttle in the overflow path walks the
->    list without the lock, as it does today: it can run in NMI. With
->    a group of two cycles events throttled in every tick on one CPU
->    and a thread on the other CPU which opens a disabled sibling in
->    that group and closes it, 529997 times in 20 seconds, lockdep and
->    KASAN reported nothing.
+Maybe, but this series mostly reworks the existing OF based M.2 support in both
+Qcom and NXP drivers. This can be made generic later if needed. Although, I'm
+not sure how much we can make it generic since the HCI registration path is
+vendor specific.
 
-I do not understand. perf_install_in_context() must use IPI if the
-context is active. If the context is not active __perf_pending_disable()
-will see cpu<0 and not do anything, since event_switch_out() has done.
+- Mani
 
->  - The leader of a group has a flag, group_throttled, which says
->    that an event of the group is throttled or waits for the
->    irq_work. The tick and the ioctl read it. In v6 the tick walked
->    the siblings of every group to find that out, in every tick which
->    walks the active events. With a group of 8193 counting events
->    and one event in frequency mode,
->    perf_adjust_freq_unthr_context() took 11.3 us on average with
->    v6 1/5 to 4/5 and 0.7 us with this version (mainline:
->    0.8 us).
-
-This feels like superfluous state. There are a ton of bits available in
-the new throttled word, and it is trivial to set bits on the leader if
-that is so required.
+-- 
+மணிவண்ணன் சதாசிவம்
