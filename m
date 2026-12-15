@@ -1,55 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338297;
-	b=zYFsxEbYq97ql6zmhsSTnuJa1i503z2DTzalg3njHY2sXRITAgXhENROvgTHkTHUqhbh
-	 su663CmnSPD1T0LaEe3YY6Y9M+tKq2bYfwGtYhziyaZgGm2H1UqRIByym/syLLC0q4yiC
-	 D6rFkksb5hhjrxVT7fQ8OUDVQpkhgnbo43lH/hoiZk1oBbnFN7Ec7oWlQ6ZZUUEybl2Qb
-	 fB99AWZSWx1AX+WBZBZR7BfRF+YGqPRTqri6P8FRs33VZvDWfiATL0G8eZq53blDZPd9G
-	 x1M4KWIe4SGZV0/x+Fp9nG48CgeauhUWmF3Zl41AjuKymsctlZyYnN7uZPbSX2xzUlA==
+	t=1797338300;
+	b=Pcvn9OqiHVFw4qsPCNyd45x7EKJQGbd+f4R1s/PLjCTjZwfguamwCCSqqQERtLjhESp4
+	 pKTk1W9uV7MilqZ1mQscrZkdNQpFVCE1xy5V3y1XjvFOFywuonM6fAqSpDA+5uKIRCiJ9
+	 2hr+Aqv3caGKdkI/FAGUIFc0pK/J/c/ScyJ8suUI35VkyfMar+pv8+XEBcEeBXUflDlKB
+	 9WbXuersrgTXkwwRYUXw8n36oNlgbZiQfZwrqj3g6HanG5+Xzb4Yp0VbwCjT45hTLYryA
+	 CYR1y7gFOoYokEeI9oKXfAXhxufj9YmYFW+BqF213yMmDQ+KhlvjCZR4XWllo1Uz4Cw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338297;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=MxNngMesuYvPGs2g5Nd5HRls0MRRfJh6OPdPwRgHJt4=;
-	b=1rT8dZZTU4S3btr0Jj5uDCnkveZPeojslZKq2AliVRxKYRA4jUwVArGMAc4MB5kJ5JXU
-	 EarvdOCeiMjxJTmfiQzUlf6upZdHdVEHDw96d/pHOiNnWZk3MTk28bJvu7FUBfZSvny47
-	 lL6X+egyKdBA/bhgfqMpoFTwLSsftxhZYeVrcK/0LAdVBwWO0VFDi14litCO3OiYJAUG+
-	 TPnxZmUSTMXJXVk612kZzUd2vMMYCMnm70ZL2Iko7+ZqE31O7Ky9+PwVjfs8SNju761eC
-	 48P8Rt4qAURVEataIxz4aFgSS7QtG7hAQ9VsYtPm6ihS1Vu6SH/zsbHvHYl4tMDeVwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338300;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=6fc7e+QFvj9xtP1CmK6T44XSVRj/c+FQ0qVVLvA8t2w=;
+	b=AieFVIXyY72VVMCQC4ie4nmRxtLuMuEJ3vKluzRsPmbPQhhtrFTFR+hj8g4Vqr5+ZpPa
+	 tN5Kk/gWEPKA4/JaQQ9QNe2z3gt6OpYjkd6VwpnEaVyuaOR+1q7dB8RYWMMdFFlTFevP6
+	 STI8Ef0zTSj6eyPWfk1iQgvq27oMSpE89Ozi7tpsrR1eFaQwnpL4Shy1d+qlUVqZ/8dcz
+	 0tTHni7OukD0DTtVsyHka71xadV6RZ5QtCxqiVGBmi6dOV8a+JckurtN6rj5qEY9Uq5FU
+	 JZ456hcx9DhhEQOu8xtJcVGyZ9jMnpLJQqa/9BmyzT1F0xSPF/083U3DH30QbE1TKKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jmk6m8PC;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YNb1USR8;
+	arc=none smtp.remote-ip=192.198.163.7
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47CEA606A32C;
-	Tue, 15 Dec 2026 12:38:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53A4F606A337;
+	Tue, 15 Dec 2026 12:38:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53A4F606A337
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Jmk6m8PC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B5A71F01569;
-	Tue, 15 Dec 2026 12:38:14 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338296;
-	bh=MxNngMesuYvPGs2g5Nd5HRls0MRRfJh6OPdPwRgHJt4=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Jmk6m8PCF5Zar7ZjJuQAJNPJTWx12jUWGnKfDesya/l7Wlhobf7QtxPe/3zo56Bo0
-	 xvALP+FQoeUEQ0AE3f2owRyEHMCJwwKxjHfix/PkVLL8GFINXtV+kedQMFQiQein/K
-	 837dQ6zFxEob6FMLCu96UmXtaaJ5DY6Nbyb9j9kZddsyYPZ+YujArjamjTA7OWwEWa
-	 ZIXEGsxue3fIBVNzYAWv2m3Z1J7mJ0XLeIQUeVDi/pEP35TdY9EnK6UvbGCGdgn1wm
-	 KwdO5R1lpX0+2QefUSPijJ0gs1LOzM6hPJXsAI6oq2vzoWrp2nr4CCpYlOrmz4AIQj
-	 Hyqg2DysJO9SA==
-From: Vinod Koul <vkoul@kernel.org>
-To: dmaengine@vger.kernel.org, David Yang <mmyangfl@gmail.com>
-Cc: Frank Li <Frank.Li@kernel.org>, Philipp Zabel <p.zabel@pengutronix.de>, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261106072602.77560-1-mmyangfl@gmail.com>
-References: <20261106072602.77560-1-mmyangfl@gmail.com>
-Subject: Re: [PATCH v2 0/2] dmaengine: pl08x: Support the Hi3798MV100 PL080
- variant
-Message-Id: <179733829480.276377.7782206574273998147.b4-ty@kernel.org>
-Date: Tue, 15 Dec 2026 18:08:14 +0530
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YNb1USR8
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797338301; x=1828874301;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=6fc7e+QFvj9xtP1CmK6T44XSVRj/c+FQ0qVVLvA8t2w=;
+  b=YNb1USR85GxbD/RTEAsjL2WkUCB3ZTE9w+eA2tyqphuzlXTydW4GkyGO
+   Addnso/fyvZKusKFixled3ttUmPm678t72WRTJL+yjPpMBPYULVDXGT68
+   pl+jqO6j6k7yrvpzjzniTh4UN2TpMr49q3GBePhv3k+A3LRB0+jPJ26ar
+   OyJWTYFHoAvao1PD2ug58UQfPQl/zOJS8PvAxBLv04FYWoNkG+LmXlPaz
+   EEXiE+wiN6HNwLDCZHPkCDSYE9MLbOEec2ygtBdcuSFt30WCNdpLQtC/b
+   K9AMo1GBHNpfb+Z8VWYREaWJQmWRwU717DEaFSYtBlpJrL8XTJnCELk5r
+   g==;
+X-CSE-ConnectionGUID: Qjn4f4dLTuuomV/+dpdfNA==
+X-CSE-MsgGUID: Oq3fqO/+TFChmnpDA/Eibg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6246535"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6246535"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 04:38:20 -0800
+X-CSE-ConnectionGUID: T3mUt55cQb6E/5aI5e+DjA==
+X-CSE-MsgGUID: 7vaRacJiT3i49pDAtIVi0Q==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="18994268"
+Received: from black.igk.intel.com ([10.91.253.5])
+  by fmviesa013.fm.intel.com with ESMTP; 15 Dec 2026 04:38:19 -0800
+Received: by black.igk.intel.com (Postfix, from userid 1008)
+	id BE4C29B; Tue, 15 Dec 2026 13:38:17 +0100 (CET)
+Date: Tue, 15 Dec 2026 13:38:17 +0100
+From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
+To: Domen =?utf-8?B?S2/FvmFy?= <domen@dev.si>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+	mpearson-lenovo@squebb.ca
+Subject: Re: [BUG] usb: typec: ucsi: Lenovo Yoga Slim 7 14APU8 rejects
+ SET_PDR with bit 25 set
+Message-ID: <ayE0uVzYxSI1eJpG@black.igk.intel.com>
+References: <CAMvcdZRwPpfwX7YY7cs1eraZMghirkn0Yw8+f4PW8r_UNSi3dA@mail.gmail.com>
+ <CAMvcdZRNqT8LfxVFAybqy9P0X=j5XmscD2rA+OQcDWvSpf0EQA@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,31 +82,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.14.3
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAMvcdZRNqT8LfxVFAybqy9P0X=j5XmscD2rA+OQcDWvSpf0EQA@mail.gmail.com>
 
+Hi,
 
-On Fri, 06 Nov 2026 15:25:57 +0800, David Yang wrote:
-> Hi3798MV100 (HiSilicon HiSTB) carries a PL080-class DMAC. The block
-> reports 0x0a141080 -- the ID reserved for Samsung's PL080S -- while its
-> register map is plain PL080 and the instance has 4 channels instead of
-> the 8 the plain PL080 entry claims.
+Please avoid top-posting on the mailing list.
+
+On Sat, Dec 12, 2026 at 05:55:30AM -0800, Domen Kožar wrote:
+> Hi,
 > 
-> Set the DT node to arm,primecell-periphid = <0x00041080> and
-> dma-channels = <4>, and apply the two patches to add that support.
+> One additional finding. I repeated SET_PDR 0x0301000b while the laptop
+> was already a PD sink, receiving external power, with the battery full
+> and display active.
 > 
-> [...]
+> The command still returned EINVAL with the same UCSI error 4.
+> 
+> UCSI 1.2 section 4.5.10 specifies that the command should succeed when
+> the requested power direction is already in effect.
+> 
+> This makes the rejection reproducible without waiting for an
+> intermittent charging failure or requiring an actual power-role
+> reversal.
 
-Applied, thanks!
+It would be good to report this to Lenovo. The PPM (i.e. the firmware)
+can fail the command when the bit 25 is set, but the error code 4 is
+wrong. It means "Invalid command specific parameter", which is not the
+case here. The bit 25, or more accurately, bit 2 of the Power
+Direction Role field, has always been there.
 
-[1/2] dmaengine: pl08x: Release the reset before reading registers
-      commit: 4908610e4050d0cdcc321ca54c4b0433355aed65
-[2/2] dmaengine: pl08x: Use the channel count from the device tree
-      commit: 092ea5b4b3653c58d8e66ca4097c3f213b8ead40
+You proposed that we add a fallback mechanism. I'm assuming that you
+mean that if the command fails with the bit 25 set, the function
+attempts the command without bit 25, right?
 
-Best regards,
+That sounds good to me. Will you prepare the patch?
+
+Thanks,
+
 -- 
-~Vinod
-
-
+heikki
