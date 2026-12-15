@@ -1,100 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324140;
-	b=AyhIwjBprrtIUVokI2ajKXiA4uA75lWQEX/u1rl0Occ5KPqJrNp3Emvec8+SLN8SSTSJ
-	 qEEoG3tBzbW30evBlZUks3ROiX55SShe4SQ84sHrg8KTJwbBEH2F+kqGSTHF+LKoFRFBC
-	 uV6E0TepnC8MFSBtJ/SCn1UoE+L+CU7M+AVYdCERGIqaqApImfmV+vIczNzhbJLaRfP1o
-	 HN7PmcG0xzlmheuqHdYJzwtjsjorWfj9ASwoZWZEYB3drysW3wMhoKCKOPeuNTra18kfY
-	 mi+AZRindfT4eyGaKx9ngE3FecLHtH7f6zA2Rt83lTYCry8lc89wUB2RfEDzIs7r9LA==
+	t=1797324145;
+	b=K9v71rw/hwsN5a1iq8j1pAeFeFWG3ivSc34NL+0ZirBNZEfc3O+isUmAZ1Tmvyr9MTAB
+	 x08wQJVQmxZQlhTUoblMrLFj4g7m+Sa94HdkeOUIo0d0p836dU2mWCbAuJRFYzGwU8avG
+	 o9Wu1hqpGfIKv5Kd6JhaAt/7cD7hXTS8s8hFsKx/LJ1ZjsmNOhI7ZiZZeQrePjbvpF9QE
+	 NJFi1OdB9fsM4qaY8PuKiNBuMKU/Z/p24FzLaneVgMsnWN7o33JJ7uFqomeu2LDUi/0yq
+	 fx4LBRdV97uCJjtaL0NmBlHib8WNN/EtMXIq0vWrsqC3uepBz9vKiMWg56FrHJJHFcQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324140;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=B6tCEDBx40TpPSzk4+PZAri3wfAi6SQqwA+zuafglA4=;
-	b=re1g2ssN3boXGVXq0EoZ0mMxie0tKbI3WuRiyQk2ZbhYr2bc20pt87D9II3JlFnIE/Hj
-	 2amUOKVvoH4VOe0uIPmQZpSXzFlOLMqnevSyH2fUL7Gvs3ACYW1IzWq3gkmykn6g6Wl7M
-	 SUo0zyfZtyYWDrIAEj5sVT2KidaEIaK4joptGSVmcjXo+/WpSqMeEctoFuz2UPxF2Ftlg
-	 BVC3z2217L80z1skhA+HSJVsa1Zo4KjrdBI8sXlxCiHWap+ChIdmcoNvX4eh2wOKo+ObA
-	 afXKq216lWVH5hUNxdTJODDNpEAOuC5bOOtieqtnqmUy6Qz11zjWagyS1rIjN4R/dgw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324145;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=q0lWz8S6McvW9bUlo8F8barVieUfTqyuZ7xM87u1+pI=;
+	b=LLooUC+BWsHcrIV9C2oN9oqEyXOIjRWbypqP0WbtoPvW2uJzWgv2R7B9bA8ySpfGSOi6
+	 dyzUqCYN3cdMHT5Ac7PtlLKyNCnuSChS8Hjr4sYKHx+BgUz/ID2/5OSoeUi175GqhmoGs
+	 40ZoPQ2z1pXQVlw5rXPkTRcG+rFmJn2DWBWjUxlEsT0ti2ObEt45q9msIa7BbdTfpcXcO
+	 ho9UuM2aqNoT0McQHUwi21RHmA88cjZ7Z7+IDxI4HTZoDHNZ0atrCe6tbKB3RuiY3+6zY
+	 dKuSzsByr3gBkbzB0a75GinAHk6lSS/CNFPhUmKr1RiYpacWaiRBdLJlqmawnv19+uw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UyPEdPkF;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vy2ixBUG;
+	arc=none smtp.remote-ip=74.125.82.51
+Received: from mail-dl1-f51.google.com (mail-dl1-f51.google.com [74.125.82.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1525A606A31D;
-	Tue, 15 Dec 2026 08:42:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1525A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3BEAE606A32F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:42:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3BEAE606A32F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UyPEdPkF
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vy2ixBUG
+Received: by mail-dl1-f51.google.com with SMTP id a92af1059eb24-1b5ffcf1681so586118c88.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 00:42:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797324140; x=1828860140;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=B6tCEDBx40TpPSzk4+PZAri3wfAi6SQqwA+zuafglA4=;
-  b=UyPEdPkFJhmqY/yW3uNmqTLKpB/JZ4iJ19arRnBgjK0UHXndnjaf0q0O
-   VetFTSEUz8nNC6E0oo974VddCFcCd+k7LYAOeYlPgzqNMq31MpMCvyH2E
-   zyQz3dZFJ6pJI4GTHdXgdP2CNzpdLpWCxyYw9WRcfRSH9XIdNhFubkEpy
-   ijS9OPyCscXUAJQSK3PoxGGdrX/CsL95TD0osP2RWJeNljzX0/XVZeYX6
-   XjFym/zBmzGqHWjO9FKA+bFSDSYa0fXz9oJ1IsrYtIQrxj7MeyJ32i4fY
-   wT1VcBbVNuk3OKNlT/U1usxOnn7PCZ2E99SdvUlZBq5KWNlpLPWieBzwR
-   g==;
-X-CSE-ConnectionGUID: LOJWtODGSNip1FfcGGmJSw==
-X-CSE-MsgGUID: 1gJk6j41QTi2b/eTwtMs3w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6365887"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6365887"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 00:42:19 -0800
-X-CSE-ConnectionGUID: Pe+4KpsaS0SIdk8h5n0eGg==
-X-CSE-MsgGUID: qvGGVIazTeaz4LgoceC41A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="18905198"
-Received: from yzhao56-desk.sh.intel.com ([10.239.47.61])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 00:42:14 -0800
-From: Yan Zhao <yan.y.zhao@intel.com>
-To: seanjc@google.com,
-	pbonzini@redhat.com,
-	david@kernel.org
-Cc: kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	x86@kernel.org,
-	rick.p.edgecombe@intel.com,
-	dave.hansen@intel.com,
-	kas@kernel.org,
-	ackerleytng@google.com,
-	michael.roth@amd.com,
-	tabba@google.com,
-	vannapurve@google.com,
-	sagis@google.com,
-	vbabka@suse.cz,
-	thomas.lendacky@amd.com,
-	nik.borisov@suse.com,
-	pgonda@google.com,
-	fan.du@intel.com,
-	jun.miao@intel.com,
-	francescolavra.fl@gmail.com,
-	jgross@suse.com,
-	xiaoyao.li@intel.com,
-	binbin.wu@linux.intel.com,
-	chao.p.peng@intel.com,
-	chao.gao@intel.com,
-	yan.y.zhao@intel.com
-Subject: [RFC PATCH 2/7] KVM: guest_memfd: Alawys allocate folios of gmem inode's page order
-Date: Tue, 15 Dec 2026 16:00:24 +0800
-Message-ID: <20261215080024.737528-1-yan.y.zhao@intel.com>
-X-Mailer: git-send-email 2.50.1
-In-Reply-To: <20261215075803.737250-1-yan.y.zhao@intel.com>
-References: <20261215075803.737250-1-yan.y.zhao@intel.com>
+        d=gmail.com; s=20260707; t=1797324144; x=1797928944; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=q0lWz8S6McvW9bUlo8F8barVieUfTqyuZ7xM87u1+pI=;
+        b=vy2ixBUGNekyWPpBoDxdYR5Ubb97BdzrFQ8c08zIG1UsSpzGmMmdPm1dPH6LhFH4EZ
+         SzeV76MbGi2WGgdKr+kpLtXE8yWZ30YFYn+GTX9OlRw76OVNwBm1sK7aWY7+7nYL8VOD
+         uPcO+MaAoQfuTWlAzJePO6i45qNyOQ1YIicZ2wQBVFa013kX+g2rdlhg5zsnwGmbjnnW
+         +6xqar5n5zMpz7sYOJei6dSgnyoiZ+CVHneaWObCNX8SCWr651pFmfHQx6/XBmUDgSIY
+         +UWv42OVxM2vEM22bpxlQCXnd8PMyB1nBdFvdbnBPIns+z0nAjFNHHW5cOq9bLOUrRHE
+         G8Jw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797324144; x=1797928944;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=q0lWz8S6McvW9bUlo8F8barVieUfTqyuZ7xM87u1+pI=;
+        b=fY+6koHq+x0G58FwegYTXVUvsCRCIf1x/agjkfmvokCL7ZYvxn8dGuDsuDV8D4szl6
+         p0ICZO74D/LFRFhDnLlpd5OuT3ZblsadCXgKYLdxacPzekB/WY8Rz7C/leKjr+6nrKLg
+         StK/Mq3bpU6CVnRenltlaE80+DEdpUhUbIQjUHgUo+jPJVsf8C8TRUNohqjgxl/EtcbL
+         H37AdmpF/KRVH0xVOx+xvwuHBYaJoQs7C4ra51zJz3m3FfVfqKkNtEK2LlWsGwe0NKVx
+         s50cNMGTgDkNiXN5BVzH5XluobB4JIVD4TdZ6MkjJjY6EKx57BOB+QmTtJu+F6hqyMTr
+         oPhw==
+X-Forwarded-Encrypted: i=1; AL+hErEtlT9NTkJyn4nykMIi2tGPLrzh1kNSd0iAeuTivxhrDvzdrw9Z8N5Xb7O8VSQJ9yTNM1NqUA4jZOJ1qEM=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8Z/cfHaaVcYeJLE+67A3eKZnpG4M1hnmgcRUibHM9WQmDqvCXZ
+	e4+BFWFnElRSvKqzbqHQfV/ysY7Cen8pc1edf4/i87srEqjzV1YsGA1w
+X-Gm-Gg: AZFdTZciifOsHKV6M5bxfx+tZ+jdVkZU3cp1GWPBhBBJRn3iVkRDqr/FEVMbrDYF5GK
+	OYw7bQkKGuNAyCGWQyx/tXI0kmo+yQRGSq0N5szUfNHT+vlrDfQmfh2wc3nzkNo4awHXyDr8/Yg
+	EHiCDf2GpDvWZPdamN7KIEyXbppvjXHynouaAQCCFCq4AmKxXs6TsisdPgNpBHmdgVAC2QSoEOe
+	FJ0iH9OAszjQ5MyLFyv01X0dN4MuQCMKUj8mtPkrk+AbhijISTB3gQL3lAqIISnuCu0GoVUyamZ
+	rOn3XAhOUjH0GkPqd3d5CD8qSqhbKcU2fKZt2z+DUZ5zSOkHhyj/KqmDmrsy3xkcC01AP2eud7A
+	syUaRq8DGyYrocJOon3gPqaYEVSiKyIFl4h11mJWo4xuFtBdhnhQci2ERmA0tX1utSdwnBEUzgB
+	xms6hHwqnFvIwknwxbdYfkWfgfvM+en7m5xSgacRpTN88qjaVfS74cUB/nz2gyS+Y17L36Li6J6
+	XIo3eIROX6JFZZQ70gXU8m/8/X6V+M4QINKZvdX0IqHXScnI9bI1GSbKl7MSMiL/L2uFyJy3lJq
+	iIbb8Z/uuuMvRET2JcrpIuN92+9ggFTlwFoznSZAEHVXQYsbpjmqLEkIfmqfqwY=
+X-Received: by 2002:a05:7022:28b:20b0:1b5:227:7d1f with SMTP id a92af1059eb24-1b783be71e1mr1287502c88.11.1797324144026;
+        Tue, 15 Dec 2026 00:42:24 -0800 (PST)
+Received: from penguin.lxd ([12.187.136.98])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b93sm2702177c88.5.2026.12.15.00.42.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 00:42:23 -0800 (PST)
+From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+To: hannes@cmpxchg.org,
+	yosry@kernel.org,
+	nphamcs@gmail.com,
+	chengming.zhou@linux.dev,
+	akpm@linux-foundation.org,
+	linux-mm@kvack.org,
+	herbert@gondor.apana.org.au,
+	davem@davemloft.net,
+	linux-crypto@vger.kernel.org,
+	kanchanapsridhar2026@gmail.com,
+	linux-kernel@vger.kernel.org
+Cc: rientjes@google.com,
+	willy@infradead.org,
+	senozhatsky@chromium.org
+Subject: [PATCH v7 01/10] mm: zswap: Iterate over all NUMA nodes in shrink_memcg()
+Date: Tue, 15 Dec 2026 00:42:07 -0800
+Message-Id: <20261215084216.426-2-kanchanapsridhar2026@gmail.com>
+X-Mailer: git-send-email 2.39.5
+In-Reply-To: <20261215084216.426-1-kanchanapsridhar2026@gmail.com>
+References: <20261215084216.426-1-kanchanapsridhar2026@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,86 +110,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Always allocate folios of a gmem inode's page_order (which defaults to 0),
-with no fallback to allocating folios of a lower order than the
-gmem_inode's page_order.
+As noted by Sashiko in [1], shrink_memcg() currently scans only
+N_NORMAL_MEMORY nodes. This can cause the zswap_list_lru elements
+belonging to other nodes (e.g. ZONE_MOVABLE-only or offlined nodes) to
+be skipped. This diminishes the effectiveness of the zswap shrinker from
+alleviating memory pressure on the memcg.
 
-No functional changes expected.
+Implementing the fix Sashiko suggests in [1], by iterating over all NUMA
+nodes in shrink_memcg().
 
-Signed-off-by: Yan Zhao <yan.y.zhao@intel.com>
+[1]: https://sashiko.dev/#/patchset/20261208063714.20814-1-kanchanapsridhar2026@gmail.com?part=5
+
+Signed-off-by: Kanchana P. Sridhar <kanchanapsridhar2026@gmail.com>
 ---
- virt/kvm/guest_memfd.c | 18 +++++++++++++++---
- 1 file changed, 15 insertions(+), 3 deletions(-)
+ mm/zswap.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/virt/kvm/guest_memfd.c b/virt/kvm/guest_memfd.c
-index fae4079c1bb5..b855b8d4733f 100644
---- a/virt/kvm/guest_memfd.c
-+++ b/virt/kvm/guest_memfd.c
-@@ -43,6 +43,9 @@ struct gmem_inode {
- 	 * this maple tree.
- 	 */
- 	struct maple_tree attributes;
-+
-+	/* The granularity for gmem inode to allocate folios */
-+	int page_order;
- };
+diff --git a/mm/zswap.c b/mm/zswap.c
+index 7e580cd9c812..0dfaffdcf1aa 100644
+--- a/mm/zswap.c
++++ b/mm/zswap.c
+@@ -1413,7 +1413,7 @@ static int shrink_memcg(struct mem_cgroup *memcg)
+ 		return -ENOENT;
  
- static __always_inline struct gmem_inode *GMEM_I(struct inode *inode)
-@@ -118,14 +121,14 @@ static bool kvm_gmem_range_has_attributes(struct inode *inode,
- }
+ 	blk_start_plug(&plug);
+-	for_each_node_state(nid, N_NORMAL_MEMORY) {
++	for_each_node(nid) {
+ 		unsigned long nr_to_walk = SWAP_CLUSTER_MAX;
  
- static struct folio *__kvm_gmem_get_folio(struct address_space *mapping,
--					  pgoff_t index,
-+					  pgoff_t index, int order,
- 					  struct mempolicy *policy)
- {
- 	const gfp_t gfp = mapping_gfp_mask(mapping);
- 	struct folio *folio;
- 	int err;
- 
--	folio = filemap_alloc_folio(gfp, 0, policy);
-+	folio = filemap_alloc_folio(gfp, order, policy);
- 	if (!folio)
- 		return ERR_PTR(-ENOMEM);
- 
-@@ -148,12 +151,18 @@ static struct folio *__kvm_gmem_get_folio(struct address_space *mapping,
-  *
-  * Ignore accessed, referenced, and dirty flags.  The memory is
-  * unevictable and there is no storage to write back to.
-+ *
-+ * Always allocates folios of gmem_inode's page_order with no falling back to
-+ * allocate folios of order lower than the gmem_inode's page_order.
-  */
- static struct folio *kvm_gmem_get_folio(struct inode *inode, pgoff_t index)
- {
- 	/* TODO: Support huge pages. */
- 	struct address_space *mapping = inode->i_mapping;
-+	struct gmem_inode *gi = GMEM_I(inode);
-+	int order = gi->page_order;
- 	struct mempolicy *policy;
-+	pgoff_t aligned_index;
- 	struct folio *folio;
- 
- 	/*
-@@ -165,7 +174,9 @@ static struct folio *kvm_gmem_get_folio(struct inode *inode, pgoff_t index)
- 		return folio;
- 
- 	policy = mpol_shared_policy_lookup(&GMEM_I(inode)->policy, index);
--	folio = __kvm_gmem_get_folio(mapping, index, policy);
-+
-+	aligned_index = ALIGN_DOWN(index, 1 << order);
-+	folio = __kvm_gmem_get_folio(mapping, aligned_index, order, policy);
- 
- 	mpol_cond_put(policy);
- 
-@@ -936,6 +947,7 @@ static int kvm_gmem_init_inode(struct inode *inode, loff_t size, u64 flags)
- 	WARN_ON_ONCE(!mapping_unevictable(inode->i_mapping));
- 
- 	gi->flags = flags;
-+	gi->page_order = 0;
- 
- 	mt_set_external_lock(&gi->attributes,
- 			     &inode->i_mapping->invalidate_lock);
+ 		shrunk += list_lru_walk_one(&zswap_list_lru, nid, memcg,
 -- 
-2.50.1
+2.39.5
 
