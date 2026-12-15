@@ -1,101 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.49
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797308279;
-	b=yZ0j9CU7xm/Zbxxzl7E0jqsOoMm9q6B9baQekeimj29tv01XgZS537Vx+U86/YyOfW7D
-	 0xw0VKfr7gXm70ILkVIhb8BJ2fGTkwIWuMlJc3fa28McYA6p6RuJMj/1VCr5VtF/M1AAU
-	 5D3xkm50gCCiCINIpovRsF1U+sf6Slo1tN8LAGpXNQMeitoXIpJKk0n0/nSfQL+dYB+Kb
-	 yKqLFpIP+eki6mKGSCCpzYa3S+PiuEy0jzs/yhHwmFdUJoNe2VT0pqWjJYd0uLd0PegZx
-	 dr2N88JSaNjLvGuyHdPh5H0uGgynVQflp4rsq+fufKf7Z+HV3zxYHo24+80NeKWOFSQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797308279;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.69
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797308298;
+	b=rqqCiMHdOhBtF5wI3rBJ29j0HssJKlyHm1F3dkqE/eKfBsx6BKlZMosuzFYT06aDeN/i
+	 bSOmpaI/J/I4GZRNlm2fhceQhqkM+i/V3ipTz2wJQSgiWatMUqJysnGgx4PZTsWbOO3yd
+	 /NP53g/Q1vavh72pd7ohHItNefBiLx3Wbweuqi17XCcIYD5DNJK/wgbOUzSPxHKSR+53x
+	 Mai+6L+jiiMcK+chlMKSPMcuBYB+A4rcv0Zp0BKHWG0aaOGYHwXaFAnlgQ+8svuqfG3SY
+	 ba7JgsURZsvutglHn/9Uk5/8EQwkwxbo777I2yTTMZ+lzA40eSNHFaENkpUuaXCcSgA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308298;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:MIME-Version:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=Es0M4X+2xb3IljhAXbH2gOdKhxc4XkmPsi2w1YZNIO8=;
-	b=31jdvJJENI/Ele25WYywsEev5Gtp6umfTeR9it9+ZqjZqatT+yvUAiW4ifF2TLN9Il8k
-	 L3dc17RL0VzznoxmCREeu5cw06eG7j/rHm2GHcMpJQ3xQFd4dFLGLttck+z0XhpuSVyBF
-	 lwZaaq4jvWFjR09GKlNj0IS/2nTKUZxIICuXAdJLymOmVq1JLGIOST93EVSraNB2iR2Gl
-	 zocR8BUpAvI3dB8kLEuvpRjBMliTWX4nXcPPDrHh3ujjFbM6LH7Wvjl3UdrxUEBStd7u9
-	 Hzudo/k45p1ZvIt6cvW3GE+hKZ6Wb63wK04y6rI7QZvjrH9FphowvKcQEMiDxvsvSmg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZcmRK3Rq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.49
-Received: from mail-dl1-f49.google.com (mail-dl1-f49.google.com [74.125.82.49])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=eCXDexatA3jNnAUNFhF22uLxm1U5iJd6DfMm6Tkh2T0=;
+	b=3HXJwa9rsL5f7YFJtjz7tW5F+IVH75ekV+MLx9IQ2/QUFes/sWOZo4sd3RG6ZD3GWx/K
+	 b+5K6voToh2TnkdD12wN9t9UdmB0vyslbvR7Od7Ansd0bohASawbbbFlHbn37FINnr6go
+	 pKAlM9GK37Sd0FXUbZjoUdbALv3RX+/ipQgmYOanpZ5ZfwrJEZrR+zTPySJ1Zuz0Afe3Z
+	 AL0/K1SfUA8DHNIJYR0CmdAZMveXE0/mjyefjA4mLdIHETl/hm6OY2/ftlgsSU5ooHeQP
+	 laoGugXXBsXXumMa72NNNmtF5Dyiz6NSStqI9E/6QtnnuTKcmi2OO9GuX5OGRf72hhw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="oK/JPQHL";
+	arc=none smtp.remote-ip=209.85.219.69
+Received: from mail-qv1-f69.google.com (mail-qv1-f69.google.com [209.85.219.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5360A606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:17:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5360A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D9FB3606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:18:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D9FB3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZcmRK3Rq
-Received: by mail-dl1-f49.google.com with SMTP id a92af1059eb24-1b5ffcf160dso306265c88.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:17:59 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797308278; cv=none;
-        d=google.com; s=arc-20260327;
-        b=oShXxKkn6oaZE5yulWgPzOVDpFZguF5winko1xAL26JfUanrfi2ex6bacJGRBKzSOU
-         ML0XRXhgLepQb3Fgvc4QHDqyhpag+QS7VdIsG63aoaqyU1V9Bw5NXfFP2osvfwXKzTF+
-         HEgCldtK16Hsa0bw/TPJjb9eILdA9okF8M6J+g3tm4aNCHgA1macPYybcokU2QJKcVPp
-         Bg7iOqSBiPg/xY28iPA1pZwiFDE7K2NC4R5VTQmiQmohbcD8iszmMINMKu+jwAgqPWef
-         g4ODdsSnbIexB8Cw2S0hx6MbHzR8jCBbAS2B377VOMpG4Jss9RNjQUvXGO7mG+Cwqfdc
-         DDTg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:mime-version:from:dkim-signature;
-        bh=Es0M4X+2xb3IljhAXbH2gOdKhxc4XkmPsi2w1YZNIO8=;
-        fh=p3IAIYIeaiMkY4CEVMF2eRuaoULLJVyZt97khqnNO5g=;
-        b=a5AqzA1DpQxP5t1hUpRdwTbci8Ot+RtlMz2gmjH+O7YwoWhmenb5hUBL1W7Kwokaf9
-         3iXknsm3fEG2Snx6mWlAec4X4eLi8a2ID9TiyfcjXDrKE4FwnGPteIrV6bzG+XmvtysZ
-         JEzfZZ/rYOX8NmEHL9iIu4/8XsMtE1sQ76SdNp6CfSHY/YlYJ7dDVyRBalEpoZkK9mN3
-         IoHdsZ/gHJMiPbZE9NcSLNitjhqCDyzEDD6xDUkkJz3mrQw6Y1iZc9lEWsWVn68Y22eA
-         ukytcxnkeSbz3JYEzwZdpHuc/rhyVqnSp7bLMnoEuGFVSkZvARA98yKoI1ycbIZaR6Pt
-         Cc9w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=oK/JPQHL
+Received: by mail-qv1-f69.google.com with SMTP id 6a1803df08f44-923e7acf45aso4546776d6.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:18:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797308278; x=1797913078; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Es0M4X+2xb3IljhAXbH2gOdKhxc4XkmPsi2w1YZNIO8=;
-        b=ZcmRK3Rqp3XRvzLtAj8bLNV9GgiL3gcIfusBkUtiQoc5uhjOm/GS2xV2p/Yl2LQcwt
-         p32R2XLLAIB8lJGKKUElp71XPQgqWwJpqlbsMHuS0CScsZ8si+PhnTNPGL8gwH1dUhht
-         lcIc8zL7g4fKGVxbJ1gHki1Xwdlwl2Ief2oGYErmM6x6G9G4QoNx0OUWdAbnv/cK4zlC
-         xCrHjNSCxxxCCIBviK55FKlHScedt5n7Tuw9zKL3VXr0tK/8JHfCSaZv8pcorCM32zKv
-         T0N20iOR9SNWDT1aUHngNMcSsTS6C859I01MEAMxHTmgx0ayGGqcBx5QUN0p0ngABmEm
-         r1wQ==
+        d=google.com; s=20260707; t=1797308297; x=1797913097; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=eCXDexatA3jNnAUNFhF22uLxm1U5iJd6DfMm6Tkh2T0=;
+        b=oK/JPQHLNB3hC5oyYv7mfskuDzp5Hk1A9PPxkca9LFHVdDuACIuGw22pTbqOnjBz6b
+         Jiw/dMCHZQATZDA2/8tjpbjiZHLThcQv7jgAKMk6W7+e9FsbSpVtVd40RBDbFpIm8fhd
+         4Cz8YAtpds57fz1MYj+0WiTTdj5gzDrEzjNLzoNUTgyzGZ3BwjpT4YjclFj6abD0BXGU
+         7TEpgtarpfOTdgbXgxryQlYb4gtMGzk1lcqXYT2M0hwm7sRfHn5+57DBp1TzmtnBeyiE
+         9WGrDdX7YdIhu2WDOhtPOBUo0W60Kr8gIyTBEAM91FPvTJul/bahISMbwcc99VfaZxIg
+         k0DQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797308278; x=1797913078;
-        h=content-type:cc:to:subject:message-id:date:mime-version:from
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Es0M4X+2xb3IljhAXbH2gOdKhxc4XkmPsi2w1YZNIO8=;
-        b=mbxATCes4UPyC/oa0dY7qX99cFWlVOJfpOZsCBOsZF+XWjhHetMxZ5a5i0sAqMT3Ka
-         T71Hy8fzTMMRwyPJxrE98LHtGb7t1IDgXKpEgaAlx1D7bFYlGZnoUgKgm0oV54Jb68AX
-         bTC8epbOWjvSxidLhsCcnmNVOi2YlMJjllB6lOt4lD+m9a1OX9hntwFohK0cMj16guvA
-         tIt8MZn7aIPAtcNd3M2hXc0VM3nimSuSGXzrxO1ojQ9RKMZPbqwY0KaDgWSDQtUoMTM2
-         GfD7JSNkHJbmFa2AmRSSNoYDWy8u5etRfL9spsmkPVJYpKWnVnELqXT5maPUPnckGQe8
-         08/Q==
-X-Forwarded-Encrypted: i=1; AL+hErGV0mc5Msub4amXsmWAA7oYapjlGTWE/6XllMAgJtyn057VEXspFN7lkZGYLYwYVn0GOdSsB+crjnjef3M=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/fxP7rdpchqC/qM/ZrjC4Xz4qEoxlPp+JDnGMB1p9nycXsWr0t
-	TFEzW9qmERYh9gsZko5/9Ysnrc2f9Mmlv7jKvW9ALjIGkyYtw8Xfw0l4r13TCL5iPtGkoFZHPDI
-	1HIB0TdXPrMC/bIBrVewq5pqK9owiCz906qcXAes=
-X-Gm-Gg: AZFdTZeIgdHw2GiQYXKoPaAq/MOXvYg7hYljBweJwkYfb55cCOwUhlKog2MPO82+ogI
-	UygfQfK5oB5NyLTPcTi/+8VGFKSoh23pxo2N8TBKRwMHo8Jy+BySGPkDh5fZU/tQJ6HcUpJAv9R
-	UdAx2Un1dafCDNVVqSZe5rRxnqQ+MRdfsoCleQyVHlhvfqPFOj2lkTDCcYLrw+Q/eW98hfQf3jj
-	cwIMItUdKuHgUqbnn8qUb/p4sUVjocGQGD6dw7JgzcQKxcPrT8wTRHnjEhvGlPhaItiQ4zFKATp
-	IdsUKXSV6jyKOi7MOO0m5h6NjXj3qk85xu3li2B9k2bq/jCDRkepj78WDInpiiIVcTslcO4mpK2
-	/vBLtpFNb7kaqXlQCek46WvUud88bjShreZiZacFYPdeY9GbaB59uiY3HcgA8RyTBzaR9Z5a+43
-	YlY1qp
-X-Received: by 2002:a05:701a:cc9c:10b0:1b5:8f84:57c1 with SMTP id
- a92af1059eb24-1b62532bdaamr6184022c88.21.1797308278435; Mon, 14 Dec 2026
- 20:17:58 -0800 (PST)
-Received: from 407408718192 named unknown by gmailapi.google.com with
- HTTPREST; Mon, 14 Dec 2026 20:17:57 -0800
-From: Uphold Justice <justiceupholdyqm@gmail.com>
+        d=1e100.net; s=20260707; t=1797308297; x=1797913097;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eCXDexatA3jNnAUNFhF22uLxm1U5iJd6DfMm6Tkh2T0=;
+        b=NwFY2B8IlTEJ6U3iKzz64DycWAaOmKIihLYqppvDyzvkQW4upQ0m33vJHuVgZSfTtl
+         JT85xJIbLhqEBADR34ScsMZY800p/5xoggSFdMW05DRZKZMYfIQOoO/COWfsEPybwVWB
+         o6BO62t+YIOg6hFPORK2CNSuX31tY/Y4sp11OelASY2MIY0EokX022qTZ7cUnjqqzppd
+         jqbMW4S1rZpy5U5neNL9BaQW3uhiJhxBuQ+LngVvRsUC+Bhmq/dGACzoJJnlud3sUlwo
+         H9BlFHxHqopczyfet+jgFM0u6Cp2vZafzt8bzrqFG3hZOsX2opqQSC9PhCTT5vwzcjAr
+         /jVA==
+X-Forwarded-Encrypted: i=1; AL+hErGHm7gM9ydHMIzL9NCr5gi+CSnExTvUKnv3qMtytGCrUjJilERNQDryeGpWGPwP9vqlgEmH5v9aw162TW0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMxGmEbC0PqFCdmOz2s5mDuVMBEHEMriKmwAC2lAKgHcnEHmhp
+	C4lI962qklQkRq2JEv3qf97nOYhxFygnJfw/MFZXCrz1/OeF8CvMSpwkwKlNfF4gVj5iGdlps3Z
+	xUCKN02qC5Q==
+X-Received: from qvh11.prod.google.com ([2002:a05:6214:d0b:b0:923:c140:a440])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6214:328a:b0:921:6595:a2c6
+ with SMTP id 6a1803df08f44-92423bdb55cmr16073806d6.21.1797308296597; Mon, 14
+ Dec 2026 20:18:16 -0800 (PST)
+Date: Mon, 14 Dec 2026 23:18:15 -0500
+In-Reply-To: <cover.1796594604.git.chris@chrisdown.name>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,144 +77,79 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Date: Mon, 14 Dec 2026 20:17:57 -0800
-X-Gm-Features: Aa3M54p8H1EbLFPxFIEixtMxGTZMhsEzdUiF0y2dmqyhteg0RaoJG5cHwSzm5xc
-Message-ID: <CA+TLk-7HHEkMC1cb05PdU0cz+qaxKWZhk4WoNCgeCBFhHeiCzw@mail.gmail.com>
-Subject: [PATCH] perf/core: drop oversized PERF_SAMPLE_RAW records
-To: linux-perf-users@vger.kernel.org
-Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
-	Mark Rutland <mark.rutland@arm.com>, 
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
-	Ian Rogers <irogers@google.com>, Adrian Hunter <adrian.hunter@intel.com>, 
-	linux-kernel@vger.kernel.org, bpf@vger.kernel.org, 
-	Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
-	Andrii Nakryiko <andrii@kernel.org>, Martin KaFai Lau <martin.lau@linux.dev>, 
-	Yonghong Song <yonghong.song@linux.dev>
-Content-Type: text/plain; charset="UTF-8"
+Mime-Version: 1.0
+References: <cover.1796594604.git.chris@chrisdown.name>
+Message-ID: <willemb.3797069e8d1fa@google.com>
+Subject: Re: [PATCH v2 0/2] netconsole: give the console of each target a
+ unique name
+From: Willem de Bruijn <willemb@google.com>
+To: Chris Down <chris@chrisdown.name>, Breno Leitao <leitao@debian.org>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: Shuah Khan <shuah@kernel.org>, Shuah Khan <skhan@linuxfoundation.org>, 
+	Gustavo Luiz Duarte <gustavold@gmail.com>, linux-kselftest@vger.kernel.org, 
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, pmladek@suse.com, 
+	john.ogness@linutronix.de, printk@lists.linux.dev, kernel-team@meta.com, 
+	Andy Shevchenko <andriy.shevchenko@intel.com>, sashiko-bot@kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-perf_event_header.size is a 16-bit field, but the size of a
-PERF_SAMPLE_RAW record is added to data->dyn_size without checking
-that the total still fits.  perf_prepare_header() truncates the size
-when it stores it in the header, while perf_output_sample() writes
-the full raw payload into the ring buffer.  The record no longer
-matches its header: the ring buffer is advanced by the truncated
-size and userspace consumers parse the payload as subsequent bogus
-records.
+Chris Down wrote:
+> 0d97bae9abbe ("netconsole: register one console per target") calls the
+> console of a target netcons_<target name>, but only 15 characters of
+> that fit and a target made through configfs always has index 0, so
+> targets whose names start with the same seven characters all register
+> a console with the same name and index. At the moment that only means
+> that /proc/consoles can't tell them apart, but with the per-console
+> loglevel series [0] applied on top, the second such target fails to get
+> its directory in /sys/class/console, and the replay trigger planned for
+> netconsole [1] would go by the same names.
+> 
+> Patch 1 gives a new target the lowest index which no other target with
+> the same console name has. Two such targets then become, say,
+> netcons_target_0 and netcons_target_1, and a target with a short name
+> like foo is still netcons_foo0.
+> 
+> Patch 2 adds a selftest which creates two such targets and checks that
+> /proc/consoles lists a different console for each, since no test looks
+> at the console names so far.
+> 
+> Breno, 0d97bae9abbe says that names can collide, so you may well have
+> your own plans for this already. Patch 1 keeps the names you chose and
+> only uses the index to tell them apart, but please do tell me if you'd
+> rather go about it another way.
+> 
+> This is based on net-next, since 0d97bae9abbe isn't in mainline yet.
+> 
+> v2:
+> 
+> - Find the index in a single pass over the targets, and fail mkdir with
+>   -ENOSPC once a console name has no index left (Sashiko)
+> - Use Link: tags for the references in patch 1 (Andy)
+> 
+> v1: https://lore.kernel.org/r/cover.1796410817.git.chris@chrisdown.name
+> 
+> [0]: https://lore.kernel.org/r/84b8d91693e56f6026271bc40553bcb6657ab24d.1764272407.git.chris@chrisdown.name
+> [1]: https://lore.kernel.org/r/at84qygscue8crQi@gmail.com
+> 
+> Chris Down (2):
+>   netconsole: give the console of each target a unique name
+>   selftests: netconsole: check that targets get distinct console names
+> 
+>  drivers/net/netconsole.c                      | 65 ++++++++++++++++-
+>  .../selftests/drivers/net/netconsole/Makefile |  1 +
+>  .../net/netconsole/netcons_console_name.sh    | 70 +++++++++++++++++++
+>  3 files changed, 134 insertions(+), 2 deletions(-)
+>  create mode 100755 tools/testing/selftests/drivers/net/netconsole/netcons_console_name.sh
+> 
+> 
+> base-commit: d5cf954cebe4f175dfd834e1dc471a3aa203ec7d
+> -- 
+> 2.56.1
+> 
 
-In-tree, the raw payload only gets arbitrarily large through the BPF
-perf_event_output() helper.  Its size argument is bounded by the
-verifier to the memory region it points at, but not by the perf
-sample size, so a BPF program with a large map value can overflow the
-16-bit size.
+Please address the shellcheck failure in patch 2/2 (SC2154 on ksft_pass
+in netcons_console_name.sh), Sashiko's Medium finding in patch 1/2, and
+Gustavo's design feedback on Lore in v3 (with an explicit net/net-next
+prefix).
 
-Reject raw records larger than PERF_MAX_TRACE_SIZE in the helper.
-Tracepoint raw records already use that limit, and the remaining
-sample fields are either bounded or clamped against the header size,
-so the sample stays representable.
-
-As a safety net for raw records saved by other paths, drop an
-already-saved raw payload when the sample would overflow the 16-bit
-size.  This has to happen before the stack and AUX sample sizes are
-computed, since those are clamped against the current header size.
-The record is emitted with an empty raw field.
-
-Fixes: a43eec304259 ("bpf: introduce bpf_perf_event_output() helper")
-Assisted-by: LLM
-Signed-off-by: Hanyang Zhou <JusticeUphold@gmail.com>
----
-The overflow was reproduced on 5.15.0-198 with a CAP_BPF/CAP_PERFMON
-program; the affected code paths are unchanged in current tip.  This
-patch is compile-tested on v7.3.9: kernel/events/core.o and
-kernel/trace/bpf_trace.o build cleanly with it applied.
-
-The helper size limit is a behaviour change: a raw record larger than
-PERF_MAX_TRACE_SIZE now fails with -E2BIG.  This matches the limit
-enforced by perf_trace_buf_alloc() for tracepoint raw data, and can
-be changed to a dedicated PERF_MAX_RAW_SIZE if you prefer.
-
-Hanyang Zhou
-diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
---- a/include/linux/perf_event.h
-+++ b/include/linux/perf_event.h
-@@ -1421,6 +1421,20 @@
- 	data->sample_flags |= PERF_SAMPLE_RAW;
- }
-
-+static inline void perf_sample_clear_raw_data(struct perf_sample_data *data)
-+{
-+	struct perf_raw_record *raw = data->raw;
-+	u64 size;
-+
-+	if (!raw)
-+		return;
-+
-+	size = round_up((u64)raw->size + sizeof(u32), sizeof(u64));
-+	data->dyn_size -= size;
-+	data->dyn_size += sizeof(u64); /* empty raw record */
-+	data->raw = NULL;
-+}
-+
- static inline bool has_branch_stack(struct perf_event *event)
- {
- 	return event->attr.sample_type & PERF_SAMPLE_BRANCH_STACK;
-diff --git a/kernel/events/core.c b/kernel/events/core.c
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -8839,6 +8839,20 @@
- 	return size;
- }
-
-+static __always_inline void
-+perf_sample_check_size(struct perf_event *event, struct perf_sample_data *data)
-+{
-+	if (unlikely(perf_sample_data_size(data, event) > U16_MAX)) {
-+		perf_sample_clear_raw_data(data);
-+		/*
-+		 * If this still overflows, some other sample type has
-+		 * exceeded the remaining space; the stack and AUX limits
-+		 * should have prevented that.
-+		 */
-+		WARN_ON_ONCE(perf_sample_data_size(data, event) > U16_MAX);
-+	}
-+}
-+
- void perf_prepare_sample(struct perf_sample_data *data,
- 			 struct perf_event *event,
- 			 struct pt_regs *regs)
-@@ -8862,6 +8876,7 @@
- 	if (filtered_sample_type == 0) {
- 		/* Make sure it has the correct data->type for output */
- 		data->type = event->attr.sample_type;
-+		perf_sample_check_size(event, data);
- 		return;
- 	}
-
-@@ -8881,6 +8896,13 @@
- 		data->sample_flags |= PERF_SAMPLE_RAW;
- 	}
-
-+	/*
-+	 * A raw record saved by the PMU (or BPF) can be large enough to
-+	 * overflow the 16-bit header::size.  Drop it before the stack and
-+	 * AUX sizes are computed from the header size.
-+	 */
-+	perf_sample_check_size(event, data);
-+
- 	if (filtered_sample_type & PERF_SAMPLE_BRANCH_STACK) {
- 		data->br_stack = NULL;
- 		data->dyn_size += sizeof(u64);
-diff --git a/kernel/trace/bpf_trace.c b/kernel/trace/bpf_trace.c
---- a/kernel/trace/bpf_trace.c
-+++ b/kernel/trace/bpf_trace.c
-@@ -699,6 +699,9 @@
- 	struct perf_sample_data *sd;
- 	int nest_level, err;
-
-+	if (unlikely(size > PERF_MAX_TRACE_SIZE))
-+		return -E2BIG;
-+
- 	preempt_disable();
- 	sds = this_cpu_ptr(&bpf_trace_sds);
- 	nest_level = this_cpu_inc_return(bpf_trace_nest_level);
+pw-bot: cr
