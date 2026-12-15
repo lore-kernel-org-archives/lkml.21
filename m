@@ -1,63 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797308063;
-	b=Hf+mSteca6t03ddbHeHQEKCyOsw4xUBFnsQ+mutmC68C2uufo9JAmlyMlBOe+IxnVvBu
-	 akYTklx+V0OYUjOZWe4pm/ZvghMqTaW684/XugbUWuWCVaZX5IBXf+sbDXkPj31cD0Xn3
-	 cqYVtqzeQZlOGik6VlmI6s5Zg1JvQ6XuooTltgFJTsCTHaK8/fKvmAyuniSA5tLQOO4tE
-	 aJq/4dh217qaFbYPF3rQRZ6/W5rYuCT2EnmGcpaFE0VQwl1taQhpeulmL+hYT8wVYuH9s
-	 9bIt9+MIosnAXpcPH795gy5v2SlXvLETC0MXy77S4NA84pGRp+zwD1iXpoHpoCaFcxw==
+	t=1797308059;
+	b=eEe/wfWPDtO+wcRWUIQonl1JazD3829jUfJ7toe2bG45GKsA3j4aajNSvhx9WobKROis
+	 A51TucvoUeXj3WS8erD1hZMO8xaCfN++ooA3xre0C0J0DVMLvA0/6hR7G5Tgil4naaCc3
+	 iEIUFSl6GfgLOpZlg0AqZNSAynATXnLzOT8KGB2YoYLX1pfxKQJnfFQzW9epdNxVFnzzr
+	 /Se5XJeyDPGpYrnrIPGqpwmbCbKktRrV69Fj6hrGlDeOFWc4PF610/vdiUMeYex60AeyZ
+	 pxcgdA+ZK9DW1S85UaQQu32AdZMrY0HxjYaObIi6sEZMrkD2EH35/BSeuXkTbdj9G9A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797308063;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308059;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=5RZD95L5HndhXWjncnhqtKyHsc1D8k7URr2qJ76CSAI=;
-	b=edRTYw0tRnjadZ8QhuULrr/wkHqQR2w4KqynITv0a3I9QJeh/oS6egRYVjIEPoJotjTz
-	 G6WIgdcX6p5eGORQnTPOV8u71ED5FkxOMV6qm3mBFhiW9Z7pHZiewQWWSzsonS/HbXadq
-	 Y02v74qF2njq6oUn9hv/vOvHaj8qiJgMPCHa+JLdnIOkQTHrbb4BPbDwtmivlRXadg9vj
-	 VmMx9NT0HgewwwibFPyudtSoEfRHQKO6jY1iCq0rmp5tC1i5Kz7ILlDcYngGcgp4vgJra
-	 HXa6H8P5jMZistEQ9EdRGwlCtlHM//A8b1yMdqt+asTt81eOJ97w/P2zAmp/WZ9L7NA==
+	bh=Ce42gi/A8HyUZrHAbUUjuY07/Lw6DuWtps+tVYSLt3c=;
+	b=rZ3JoFY1Vud9pBeIru01XsFSR3avYsqlkR+gaXKGJa71eUxP8N510IVSp//wMwVc720H
+	 dz5EO5BflAqZQZegvXgn/zD4Lw+wPA5kOY7taxHh3qt3cDFha9RgbOd5HJM2W1klKCx6u
+	 QQ91uQFcerINI4eVvLuh+6W+U41Wk68GG8riSAcVYEtWXBCA9ucK+48FXGEr3utnZ+131
+	 CAc7GRcYAiwmZnXfileWGD/HcripfSL+PAj8otMeWMK0ZjZp7oGTx1kYyyiGGTn0rE3kx
+	 pamMHv0IGs5G8dn/rX2XHbsZW3/+R84QjvXPMd5I8/zNMz11pSdkkN4anBvUi4IQapw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z7r5YwJt;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3foURfk;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 81BBF606A684;
-	Tue, 15 Dec 2026 04:14:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8FAC7606A68F;
+	Tue, 15 Dec 2026 04:14:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Z7r5YwJt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F73B1F00936;
-	Tue, 15 Dec 2026 04:14:21 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A3foURfk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 96B1A1F01565;
+	Tue, 15 Dec 2026 04:14:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797308063;
-	bh=5RZD95L5HndhXWjncnhqtKyHsc1D8k7URr2qJ76CSAI=;
+	s=k20260515; t=1797308059;
+	bh=Ce42gi/A8HyUZrHAbUUjuY07/Lw6DuWtps+tVYSLt3c=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Z7r5YwJtqgNg7K03+6hgDMyDJJ9SY5HtW6dbKjtXg8HfKWE1/vrV+Zz02TKa//T7x
-	 sMaHrGWq3ozuIbXRZYHTWSNAToeaAst4VALXGxIYyW192Kjy6lKSu/c1M+FHuYT55Z
-	 6OncvKc7DMWZvWZsQ0qWC2pR8UBLzKBnlpq8PWmdiWQ7x9SadoF3b2x967siJ4DE27
-	 pV7l9s5yt9U20lAG21koyr82d77kAIm23+2c0bg+0C44FqrpqiZ7Vjgc2SuK2kB+bi
-	 ksZajhIg9M+bbQ3k9RHntj/3o3M121+ZfN2/O71ZRl2pcunizDTEn8/pLE4pg854Ji
-	 nD87GldicLckA==
+	b=A3foURfkfAJJwK2lWHxmAvcKD9cgMfSzhnjeiPRCW4yI51triUmZSykh4N5BpyJ+A
+	 BD1VZ9tF5/lDXleWScou1y9Po5r2Bs/69N/XijsNIHiO6YkGpUqtmWjph0dm7yxEZj
+	 1wHDPjGSFGRM8B/3+MVy+KUoBD7BxSlR1k6iAMLNCNPi01MBhiA5DBmfJ+z+n/4gut
+	 6lKCipb67kNs+DmZyZ6bjWpZvJ8zObIBwzy/4wLNHjiO5EgRW8Wl3ct6AFXk8vsf/V
+	 dweb2jw1GJqa9uGPGI/c9SQI2n2xFw5TbzBoJ5w9WTHv2Ym19m///FTxbj0yN55Bux
+	 v3Z1uDKECRpiA==
 From: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	"Darrick J. Wong" <djwong@kernel.org>,
-	John Garry <john.garry@linux.dev>,
-	Luis Chamberlain <mcgrof@kernel.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Douglas Gilbert <dgilbert@interlog.com>,
-	Tal Zussman <tz2294@columbia.edu>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
 Cc: "Martin K . Petersen" <mkp@kernel.org>,
-	Bart Van Assche <bvanassche@acm.org>,
+	Mike Christie <michael.christie@oracle.com>,
 	linux-scsi@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] scsi: scsi_debug: fix protection information for writes
-Date: Mon, 14 Dec 2026 23:14:00 -0500
-Message-ID: <179730176502.1442515.15696443267727360843.b4-ty@b4>
+	target-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH] scsi: target: alua: Hold tg_pt_gp_lock across the RTPG size check
+Date: Mon, 14 Dec 2026 23:13:57 -0500
+Message-ID: <179730176506.1442515.4302314029424472060.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261110-scsi-debug-pi-v1-0-539829902b3a@columbia.edu>
-References: <20261110-scsi-debug-pi-v1-0-539829902b3a@columbia.edu>
+In-Reply-To: <20261111-bug-target-rtpg-oob-v1-1-1c6b9cfb6831@linux.dev>
+References: <20261111-bug-target-rtpg-oob-v1-1-1c6b9cfb6831@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,26 +66,23 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Tue, 10 Nov 2026 13:28:53 -0500, Tal Zussman wrote:
+On Wed, 11 Nov 2026 09:27:19 -0500, Qiliang Yuan wrote:
 
-> With DIX enabled, blocks written by WRITE SAME or WRITE ATOMIC(16) on
-> scsi_debug fail the guard check when they are read back. A filesystem
-> made by mkfs.xfs on a previously formatted device can't be mounted, and
-> xfstests generic/770 fails on XFS.
+> target_emulate_report_target_port_groups() checks that each target port
+> group, with one descriptor per member port, fits in the allocation
+> length, and then writes a descriptor for every LUN on the group's list.
 > 
-> The first patch makes WRITE ATOMIC(16) verify and store the protection
-> information it is sent, like WRITE. The second patch generates
-> protection information for writes that come without it, such as WRITE
-> SAME, as a device formatted with protection information does.
+> The size check reads tg_pt_gp_members without tg_pt_gp_lock, which is
+> only taken for the list walk. A LUN attached to the group in between,
+> e.g. by a LUN created through configfs, adds a port the check did not
+> account for, and its descriptor can be written past cmd->data_length.
 > 
 > [...]
 
 Applied to 7.5/scsi-queue, thanks!
 
-[1/2] scsi: scsi_debug: handle protection information for WRITE ATOMIC(16)
-      https://git.kernel.org/mkp/scsi/c/cdf6fa30bea1
-[2/2] scsi: scsi_debug: generate protection information for writes without it
-      https://git.kernel.org/mkp/scsi/c/6949665a1d4a
+[1/1] scsi: target: alua: Hold tg_pt_gp_lock across the RTPG size check
+      https://git.kernel.org/mkp/scsi/c/7af18ae6b84c
 
 -- 
 Martin K. Petersen
