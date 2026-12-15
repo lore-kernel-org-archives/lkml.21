@@ -1,80 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797337880;
-	b=Dufc2ejFVt1L/vqaL/sUgkwkh3XUXUueWAVmjfOL2ibBrLupjkvZN9nIPv92aOiWNUET
-	 24Rf1fME8VfV7//PquDDIZwTfeOzVEotZ/ke54cXVl8QQHkC1pGmlYmzcmTKDtVFr8PTT
-	 AsDYkVTHSJ62O8rJVZQLTgroWDlIc6721WoUnVy91/+CM3Dk5y73Zq6bdHyi7WqCXvd8K
-	 Z6IsGqZN0Le2Iux23UO0jmlGW3ELBTyIWCQyxdjBuGhQrv5kgponIPT3nCgOssbQyubDk
-	 U+4QbDznwyPGxCkGCgdSptjEOtuV1ibW/65TrRYTPrrV0PN/KbrrPk9TYmF5yb4Ny2g==
+	t=1797337877;
+	b=M5h7i6cvukUr5peO42jLpU7plOBpHO2i6bAK7sWwhQZvss4hVDGyQ4x5NxsnCkSrTorm
+	 DVgvrtkphZfMJk6NNfJeqBbtCo29dEEooHd2ZIUz1jDpktG+Hdsn7mCIt9qjpywXXSImL
+	 BmTqPuiC99iRuPGzl1+0HI9DkwV/UvQGhNYOD12TTnnhi07iRKun/bNivPht08SedJhNo
+	 ZdotPLVGuRYxgeXaZWDQFVrDnjDkOSK0+rZO4DqGwtXmtKaWabK1n+3VpsLYCmXCdcVmV
+	 TbtDtOLKAy/YZTIKQ1eAiMzo6c0xGTBlnqUpOrzH3PsJGhaqPzFyxwYb+dlpy7yBjzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797337880;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=u2Oei7PxkYhlGPAprSNCsLXZ0bb5xjBchYg4VUvwnHI=;
-	b=XjRM+ytQB8g49HXez6dGM3wKH0bXwddnMPnF80RlwDpJ67hbz+qJIQhbqudh9LNa/sF4
-	 EsRLirtt5zg6KppXwZMVT4iRvtIwNCW7II6kAjoDoAF58KAOyKdva93keI5Nmu3NNNGEO
-	 q1FAGs7Wf3V+nPEmnr26zmxE7iweP3vp1QSjgVEeic3Tp/93lXrXJBcuE09HGoS50peUh
-	 2sVT2uX5ZQkwSx6B9VQjdf3VhXAa1AjD0MIcQO7jf3p7HmhdCNw5YjrQDYHpBYR8ghFQS
-	 olB+kxZpa1jisy/Tr6f0F+86SL3/AMNx+o/SgeFblB9JTQM31idEhpwET3eqz2aEhxA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797337877;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=j/AJ+1WjADVGKrxs6yunsRDl6homhymcVyjIoTFqTrQ=;
+	b=GNVOu7VNljFForoeFlVHKxMh6sNrD1McBwSZwOUD++/Hh0VwRZo3cNw40vyhCHvmyK8z
+	 MR/O6haZ/4KoRVtxW/DNX8T+QhsSG8TvX3/M3Y3kLq8SFoJDZnkx9qH+5yrWn6HILkHqO
+	 +mMKfTTXwa6XnqEp1+WMwhJspywP7BQyJjakGzb0CQ9b5GcKVLJMnZQYan0HtyL9k+b16
+	 V45Y2FZcqa6+41WtEwaU1E4MevYW4P5SGf1/Kyd+cpyTI1iazmQ8yPl58ZugMUhHQ+UlI
+	 OKlavm7HICG4unv6RHYXeWqNQ3Hck9f/qVuwf2p1rAJwO45P1kjOqNEGy4A/Z/FghtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h88KXhl7;
-	arc=none smtp.remote-ip=198.175.65.19
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.19])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="DkCsOS/C";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 301D6606A321;
-	Tue, 15 Dec 2026 12:31:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 301D6606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42883606A31D;
+	Tue, 15 Dec 2026 12:31:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h88KXhl7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797337880; x=1828873880;
-  h=from:to:cc:in-reply-to:references:subject:message-id:
-   date:mime-version:content-transfer-encoding;
-  bh=u2Oei7PxkYhlGPAprSNCsLXZ0bb5xjBchYg4VUvwnHI=;
-  b=h88KXhl7pq8ee4XD3ZxTpfviurFJPmdrB6dd6vcp3LNfJ1esp0wmxL/q
-   WCNpWPBqnheE12mrOt9TryAMLS5kXIubQxi2wNupSoHi1m0J8RhQmKbf3
-   gdHA48Ve+ZYU/Mz9owWtBrQfmsItFAj7S9ygNTk5kghMO2GVLraT9uxMx
-   Is5OuT3E6aDQwgdCALL3Fw0T4+2N9PiP2O8O1a7Ov0ND+XmyoaNEfB7rG
-   32BDOlO02+bQO/gQDPl/TPYzl9Fx+fwxyM0MNUccZcPopy+7RR7IaTODq
-   5e5ziPT1IW5gl7NrWdaZsAQHTmEk+0g3XnIOpf7ekon3UAk8jb+E3bJfR
-   g==;
-X-CSE-ConnectionGUID: MOZwVVeVRg6vFGfYzKEz4g==
-X-CSE-MsgGUID: vubus97YTquafQVDIOORXA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6463795"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6463795"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa111.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 04:31:19 -0800
-X-CSE-ConnectionGUID: Ium31ra4Rfm5TWAubsWh3w==
-X-CSE-MsgGUID: JScrWNlgRT+WkPo+pB4GDQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="17110321"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa005.fm.intel.com with ESMTP; 15 Dec 2026 04:31:17 -0800
-Received: from black.igk.intel.com (localhost [IPv6:::1])
-	by black.igk.intel.com (Postfix) with ESMTP id B395699;
-	Tue, 15 Dec 2026 13:31:15 +0100 (CET)
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Mika Westerberg <mika.westerberg@linux.intel.com>, 
- Andy Shevchenko <andy@kernel.org>, Mateus Seiboth <mateusseiboth@gmail.com>
-Cc: Linus Walleij <linusw@kernel.org>, linux-gpio@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261215120511.776619-1-mateusseiboth@gmail.com>
-References: <20261215120511.776619-1-mateusseiboth@gmail.com>
-Subject: Re: [PATCH] pinctrl: intel: Restore HOSTSW_OWN of IRQ-locked GPIO
- lines on resume
-Message-Id: <179733787572.3430835.14218687571985779973.b4-ty@b4>
-Date: Tue, 15 Dec 2026 13:31:15 +0100
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DkCsOS/C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 414D31F01567;
+	Tue, 15 Dec 2026 12:31:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797337877;
+	bh=j/AJ+1WjADVGKrxs6yunsRDl6homhymcVyjIoTFqTrQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=DkCsOS/CoWO3cu4DYH39fXpzHOZmYn+201//V1bRzqICqM2xbx1Q3tKmhSspalcAE
+	 jlWkIHSr55dR6LBEAzHKAg0YBSHLd6p7LEPtZZ2XYoS6o1UGvzdBGxStvDAkGHUBTq
+	 bh+H7woiUmHQykBgZGRx6NNqUySAdh6M/bduXQmkloQDHmf6+7ucyaBeCoJEXqkRWa
+	 XsHvwn3KsYxlukouiAZus1pAvRaVNkM6cPb7HCywQg+EWUV1/wQTBOfrY6sAUh5hmW
+	 oTvkrFg6p9LokifYgx6rSSZH6zshukv9p7cZ9DlCpmAroVcxz6bO8mifFeYbStev6L
+	 Br06ZXHb/8QrQ==
+Date: Tue, 15 Dec 2026 18:01:13 +0530
+From: Vinod Koul <vkoul@kernel.org>
+To: Daniel Byrne <daniel1.byrne@intel.com>
+Cc: dmaengine@vger.kernel.org,
+	Vinicius Costa Gomes <vinicius.gomes@intel.com>,
+	Dave Jiang <dave.jiang@intel.com>, Frank Li <Frank.Li@kernel.org>,
+	Dan Williams <djbw@kernel.org>, Ruoyu Wang <ruoyuw560@gmail.com>,
+	Zhejun Huang <zhejun_huang@linux.alibaba.com>,
+	Changyul Lee <lcy8047@gmail.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/5] dmaengine: fixes for channels registered and
+ removed at run time
+Message-ID: <ayEzEQZ0hAh9cbV7@parshuram>
+References: <20261211152138.597608-1-daniel1.byrne@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,34 +61,25 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.16.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261211152138.597608-1-daniel1.byrne@intel.com>
 
+On 11-12-26, 07:21, Daniel Byrne wrote:
+> These five patches change the dmaengine core and idxd's use of it.
+> Patch 2 adds two core helpers for a channel that is added to a
+> registered device or removed from it, and patches 3 and 4 convert idxd
+> to them. Patch 3 was patch 4 of v1 of "dmaengine: idxd: fixes found by
+> an in-kernel polling client", and the others were not in v1. The other
+> idxd fixes do not depend on them, so they are a series of their own.
+> They apply to v7.4-rc2 on top of two fixes from the list that are not
+> applied yet, see "Patches on the list" below. The patches meant for
+> stable carry a Cc: stable line with the first affected release. Patch 2
+> has the line without a Fixes tag, since it prepares patches 3 and 4.
+> Patches 1 and 5 have a Fixes tag and no stable line.
 
-On Tue, 15 Dec 2026 08:05:11 -0400, Mateus Seiboth wrote:
-> On some laptops the touchpad stops working after resume from S3. An
-> example is the ASUS E402NA (Apollo Lake) with an ELAN1200 04F3:3045 I2C
-> HID touchpad, whose interrupt is an ACPI GpioInt() on a pin of
-> INT3452:00 (pinctrl-broxton). After resume the touchpad is dead until
-> the I2C device is unbound and bound again.
-> 
-> During S3 the firmware hands such pads back to ACPI, so after resume
-> HOSTSW_OWN reads 0 for them. The host controller then no longer updates
-> GPI_IS for the pad and the interrupt never reaches the kernel.
-> 
-> [...]
+This fails for me on next, can you please rebase and while at it address
+Dave's comments
 
-Applied, thanks!
-
-[1/1] pinctrl: intel: Restore HOSTSW_OWN of IRQ-locked GPIO lines on resume
-      commit: 94849e2fd360d626f7f95358cbc062bbc59ce321
-
-Best regards,
 -- 
-With Best Regards,
-Andy Shevchenko
-
-
-
-
+~Vinod
