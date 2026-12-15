@@ -1,114 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332399;
-	b=ZHnOyL9fHncvmsLyySILaF33A28y4gjpXA/dlCGOn6D0csAAZ+iFcGCfIdc6tS/HIiZN
-	 BIm8rPRAaZLzA+84egIfG5hyjixLhK5AF1SeDyIC1PppMFuBNb0KY/ybUisppOE2yTdDW
-	 AZun+J2XxjhtSXCLgPdk+YAHlGhyNAsAoRVu07eCoF4tRUJF4PkKlQeP+I3WPC7ksp0xP
-	 RC9L0pQXTZvUyyr1LHjFUOWhhY9rOX8Q/+oVQsQU+fDmfhzM9Md7T9ftqT/Vb0tIbUmKr
-	 vPsuw5lWAj6ofKBtCh30nzkttn0erh4b4K8hLX71VMWKDUjroAbeePVjINUXbQoOv0w==
+	t=1797332426;
+	b=kcNu8kHwMcTzrjQOb2P8FeNFdUKO1hvbMmFrmbJZCM8lpGb8wmAJWozAMcRGvXeTOB9O
+	 uyMuWPtqWw7cpEjR5sW+bXFZ7SPPeTAjEiBrbpymWoQO2MZscyxVTU4zADiQByh0cBb1O
+	 gmr2FhjalgyV7ZS37NIgOZLkU3iaCwK0mXnSsHIQ6RgKY2lSm4T9lgopMVtXDfPDOpwRV
+	 XHMf07tNGdPELj82NiTKbUj5SDdA3HYmBhRZglg/RUpHBNaITpMIufla7yqcUgyrSqqrc
+	 WchxrrrBy3c5LQMNsqexy33XfeZXEPW3Ym5tjNpOvvHbPNMpWm7LkmiRKfJv4F8R7AA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332399;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ryHxAporrOjvcfNmsbZkQeVGCu5ZUSx0j692ONZMPnU=;
-	b=mRp2E09V7egvhL1nKBEs9MDv2snS5UmIPmqgTyutCnbcKoe8AuVVmA4PoguUwRtCWoUG
-	 B3TcEdSNtnBYcQlv0loh4H9L6duRklXELkyllKfG1yoDYpdHFwXWjUheVuLRPOQnZxA2A
-	 tr2lDDUJjhvk0GEBdkJi0ge332Skv+76Wpli/K+fRd2m6MhoSxo0DMnyfx8pl+jARr5/k
-	 /3ZzGJRRKKNps8b5L8P+caJI23+44QOzpYqGjM4GErIp5HV3iLXUJs4N31IbqCcxiOOoK
-	 ShK0b6fxKoFqw0PszT54dBYmcO4z2Mtzr1y8cPJE7IX33Hka/Z2kA5ksbBAndcB5kpQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797332426;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
+	bh=hDwLlghLu+ob6dXMClkEP/+xQW4Qv8XRKzVWltdd7kY=;
+	b=rwRa83OCEaor80RLarxN0/NPPh35ZPi5Eyi5awEz6E+reYeyk8+977W8QPHS7+JzUlAE
+	 z7oWmGlxjwrVK0ZItWJEaORbbRDaPZpoWupLR9oOlkmViXrRtbdAyij1AOHxWc62i7FIX
+	 CgT4Ezq+99j7eyuz+08b2SiUt/DKihx9tphmbZfbHYHqP5IOFMj+jAZeNB5ToUDdKA9jb
+	 Szn48gUhYZ3ere+tQj50xOgL9wtC73HkF0wiF/fkMmMFGnwgb0qnSOs+KnhbodxA7lRtO
+	 1EtuQMnSkzl329lWbwzxJTq/vUok071ZzY0DQunfKqvNsrxX2xfsKkkXxX+mWCepJxQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hye+Mp3B;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SxdoNQMY;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ANt8KtSD;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=QLq59k0q;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ANt8KtSD;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=QLq59k0q;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02277606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:59:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02277606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F169606A31D;
+	Tue, 15 Dec 2026 11:00:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F169606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hye+Mp3B;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SxdoNQMY
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797332397;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ANt8KtSD;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=QLq59k0q;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=ANt8KtSD;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=QLq59k0q
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 31F8522428;
+	Tue, 15 Dec 2026 11:00:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797332423; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
 	 in-reply-to:in-reply-to:references:references;
-	bh=ryHxAporrOjvcfNmsbZkQeVGCu5ZUSx0j692ONZMPnU=;
-	b=hye+Mp3BUdzfx9s3a3NQrNxYJwi2DylhBBhL8QfUcnEsIeySh+D5EDorrD5Xj79BH/I1bA
-	7khV14Kao3Kkf5Dd4D38YF8fMelxD7pmscD3ibjuux5vtnQfekh01bTiHfnan/Oj1kFAYc
-	YBVv0uTXy+HBYDcaRJxBDKGdwzQqB2A=
-Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
- [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-313-kptckStmNfaBUGON5vtgkQ-1; Tue, 15 Dec 2026 10:59:56 +0000
-X-MC-Unique: kptckStmNfaBUGON5vtgkQ-1
-X-Mimecast-MFC-AGG-ID: kptckStmNfaBUGON5vtgkQ_1797332395
-Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4e4e1376c6fso437909f8f.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:59:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797332395; x=1797937195; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=ryHxAporrOjvcfNmsbZkQeVGCu5ZUSx0j692ONZMPnU=;
-        b=SxdoNQMY8/sNzbZ+OHHE36uT0Cm9uEp1hMnr4C6L9iyCxC3I9byM6EQWhOy8NhgRuX
-         I/GMirsKuBw+/RJR+z7gZttojf+n3VPrnR+wE2ovxIcUBAo540Gq6QyC7uqGyD0Ue2/y
-         HVVoaiC1NDBgLHFiJoP8L/NURQ+n7oUht0YmcVVhPr6gyQwKtNYRbDM95pAa5U9od20r
-         4WI/j4IgX93PfaYB+Ztm1WrXZMQs8jC/h7Y48JYLmLXr9Dh0N5tf7N23VjUyUgKvflzc
-         aVGPf3sxOkTaPNjtB5mz6p1C136CpZxKvrJa3ETZqrJC7lydlqykrQkzaap6bYXM3KqQ
-         s7NQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797332395; x=1797937195;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ryHxAporrOjvcfNmsbZkQeVGCu5ZUSx0j692ONZMPnU=;
-        b=Qvkih1cim+S2AeHgpsR4nljp8KRLdgsZxmps4X7RnR9SFAo9ueUB+3TzS8qTqb8DoS
-         U7yrnqS7C7AqPOXep7e7iruq4d3/ZyR0Is7EQ0terJ5okW7eeJs/GlprWulDwoXwXnkW
-         hVZSBsdjK9FbpRM5xInIJEQyyW/dBL5ANUKW2kJ39snCWO77clJm9ZELPcXimw0C0zly
-         /hD/8mkVf46DVCSfWiJzxBcU0L0vEd8mz7UZWBPOv8OUvZ51u5uI8oEEKxUeAjCDbyom
-         eFU20tWVqvyGlEiCpwbe3Teii5qO2Ob9KNyVOo3wuEZQtajW2LMuHSxZoIKTwbQKhpiR
-         EeGQ==
-X-Forwarded-Encrypted: i=1; AL+hErGUdQOlFpvQ7QnG6LgsR+EkIU5futG6SA12r1zcxNRIdEGj74merUrl7y/JCstY0SUA9WkHoyuvbXFcBlE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEzg5Oj91T0lkRjPGKpIUPjULiebuu3VwLUHIGML8WeqI34K4ai
-	EXH/rIR9/6J+5VJ0LblbSp3jlY+RoDXYo6vIvic6cRDNR3/kEdADOW/IyZZBMaNjX5hgwNmpM7Q
-	SDrPYQdtKnHCk16iy4Vv5Jdg0i2IY3UXWYWYPhRmU5I8Z3g1DhDF38TWhjxQ5Ah9htNLUbCr7EQ
-	==
-X-Gm-Gg: AZFdTZf/s6Kss6gCTfParL1MwlR/+gjL9uVA6fQ1HqjElBOrFKxt1ozy65jRgDvIRM+
-	5iGmz4bqwnG+ChKb6vNdgFgvALNz3pgz1A6NB0eSl+Lo3ZOVMqWvkhki7/QxyPLjewrUTpvKF+l
-	VvAC1JrXpFhdu9wxyeEoZjFPYYgyxKtlYAN8NqHBek8TXyvFlYaGR2NvMDdj5JzEMw81Tdlga9L
-	zn8rbunGAcDS5qWw1EyVQXYXYay2b1AUk7Z9v+18wlu0uPr4fVEYWlxC89+vS5caJYcnLlRHepH
-	4EZH/y1/2h2KLU+vU9sIMzK0WR/aG8gsW0TmDNNZ3eYzkPlNGd924tR7GgMlbXjV11Fh5Q2cfIK
-	JRe2Sm+f+ZvDopUPI88jn0kKKz7SR/k6pVQmLe79OoA==
-X-Received: by 2002:a05:6000:4509:b0:4a6:7781:b064 with SMTP id ffacd0b85a97d-4e923cee11amr2165805f8f.31.1797332394621;
-        Tue, 15 Dec 2026 02:59:54 -0800 (PST)
-X-Received: by 2002:a05:6000:4509:b0:4a6:7781:b064 with SMTP id ffacd0b85a97d-4e923cee11amr2165757f8f.31.1797332394057;
-        Tue, 15 Dec 2026 02:59:54 -0800 (PST)
-Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e967168002sm2681833f8f.14.2026.12.15.02.59.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 02:59:53 -0800 (PST)
-Date: Tue, 15 Dec 2026 05:59:50 -0500
-From: "Michael S. Tsirkin" <mst@redhat.com>
-To: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Amit Shah <amit@kernel.org>, virtualization@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3] virtio_console: treat the ports as unplugged after a
- failed restore
-Message-ID: <20261215055940-mutt-send-email-mst@kernel.org>
-References: <2026121512-guiding-reversing-07cc@gregkh>
- <20261215102303.1039-1-zhaimingbing@cmss.chinamobile.com>
+	bh=hDwLlghLu+ob6dXMClkEP/+xQW4Qv8XRKzVWltdd7kY=;
+	b=ANt8KtSD2ago+HE/aX6lt2ULm3IpTreGzz4+VIvW9PQ9S/VGgQaHAyTEuyrAzJwPqbS5HO
+	CvsP8h50GC26B+FPi/MrzcWh++nYZIjxTJOPIGz7A8Jy/a+3LF3bgSiDVUS2+SRyGCufln
+	g9DmrHiPg6qKWCPQX2V/HTlnUGgq6rk=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797332423;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hDwLlghLu+ob6dXMClkEP/+xQW4Qv8XRKzVWltdd7kY=;
+	b=QLq59k0qhWxvjZYwAnv72f52SfiOsbX1LcUikECwrKGe2/j3Mo3wuWXeYr3Jbt5iUiDpoA
+	WPAIsyEMS9U+6zBQ==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797332423; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hDwLlghLu+ob6dXMClkEP/+xQW4Qv8XRKzVWltdd7kY=;
+	b=ANt8KtSD2ago+HE/aX6lt2ULm3IpTreGzz4+VIvW9PQ9S/VGgQaHAyTEuyrAzJwPqbS5HO
+	CvsP8h50GC26B+FPi/MrzcWh++nYZIjxTJOPIGz7A8Jy/a+3LF3bgSiDVUS2+SRyGCufln
+	g9DmrHiPg6qKWCPQX2V/HTlnUGgq6rk=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797332423;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=hDwLlghLu+ob6dXMClkEP/+xQW4Qv8XRKzVWltdd7kY=;
+	b=QLq59k0qhWxvjZYwAnv72f52SfiOsbX1LcUikECwrKGe2/j3Mo3wuWXeYr3Jbt5iUiDpoA
+	WPAIsyEMS9U+6zBQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1E0AB1344F;
+	Tue, 15 Dec 2026 11:00:22 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id cOOaAMYdIWvPBQAAD6G6ig
+	(envelope-from <pfalcato@suse.de>); Tue, 15 Dec 2026 11:00:22 +0000
+Date: Tue, 15 Dec 2026 11:00:20 +0000
+From: Pedro Falcato <pfalcato@suse.de>
+To: Chris Mason <mason@kernel.org>
+Cc: Eric Dumazet <edumazet@kernel.org>, 
+	Neal Cardwell <ncardwell@google.com>, Jakub Kicinski <kuba@kernel.org>, 
+	Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>, 
+	"David S. Miller" <davem@davemloft.net>, David Hildenbrand <david@kernel.org>, netdev@vger.kernel.org, 
+	Kuniyuki Iwashima <kuniyu@google.com>, Simon Horman <horms@kernel.org>, Christoph Hellwig <hch@lst.de>, 
+	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] tcp: fall back to a copy at the folio refcount limit
+Message-ID: <ayEZoV8E4-V3V_J5@pedro-suse.tail5790ac.ts.net>
+References: <20261211172730.32051-1-mason@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,11 +113,107 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261215102303.1039-1-zhaimingbing@cmss.chinamobile.com>
+In-Reply-To: <20261211172730.32051-1-mason@kernel.org>
+X-Spam-Flag: NO
+X-Spam-Score: -13.30
+X-Spamd-Result: default: False [-13.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	ARC_NA(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	MISSING_XM_UA(0.00)[];
+	RCPT_COUNT_TWELVE(0.00)[14];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo]
+X-Spam-Level: 
 
-On Tue, Dec 15, 2026 at 06:23:03PM +0800, Mingbing Zhai wrote:
-> The splice check was a fast-path bail for the persistent unplugged
-> state; the authoritative gate is under port->outvq_lock in
-> __send_to_port().  The truncated subject was my send-side bug, sorry.
+On Fri, Dec 11, 2026 at 12:42:55PM -0500, Chris Mason wrote:
+> nvme-tcp corrupts data on disk when writing a page that has reached the
+> folio refcount limit.
+> 
 
-I don't understand what this means.
+The idea looks relatively sane, but:
+
+> TCP can't take a reference on such a page, so sendmsg(MSG_SPLICE_PAGES)
+> fails with -EFAULT, even though a copy would work. nvme-tcp then gives
+> up in the middle of a PDU, and the target takes the next PDUs for the
+> rest of the data. Other senders, such as iscsi_tcp and libceph, drop the
+> connection.
+> 
+> skb_splice_from_iter() has no socket to allocate from or wait on, so the
+
+This read a bit confusing. Yes, skb_splice_from_iter() can't allocate. I'm
+not sure you need to mention that.
+
+> fix used here is to switch to TCP's existing copy path. Zerocopy TLS
+> offload still gets the error, which it needs to limit its own page
+> references.
+
+Why?
+
+> 
+> nvme-tcp mishandles other send errors the same way, and that needs a
+> separate fix.
+> 
+> Found by LLM code inspection, and confirmed with LLM generated
+> reproducers on an unmodified kernel. Fixed by LLM, and tested with
+> the reproducers and existing kernel selftests.
+
+What is fixed? nvme-tcp still mishandles send errors, so that wasn't fixed.
+Is there a separate bug? I assume not, or this would be Cc: stable?
+
+> 
+> Fixes: 7cdb6670b716 ("net: skbuff: limit folio refcount when splicing pages into skbs")
+> Signed-off-by: Chris Mason <mason@kernel.org>
+> ---
+> David Hildenbrand wanted to fail here instead of copying [1], but that was
+> before nvme-tcp came up.  I posted fixes for nvme-tcp, and Christoph would
+> rather have this part in the networking core [2].
+> 
+> UDP, KCM and AF_UNIX still fail at the limit.  Their callers only report
+> the error, lose a datagram or stop using the socket, so I left them out
+> of this fix.  skb_segment() can also still fail on pages that were
+> already spliced.
+> 
+> [1] https://lore.kernel.org/all/8e4ac3be-8d0e-4846-9577-6c968ceab776@kernel.org/
+> [2] https://lore.kernel.org/all/20261211064715.GC26950@lst.de/
+> 
+>  net/ipv4/tcp.c | 8 ++++++++
+>  1 file changed, 8 insertions(+)
+> 
+> diff --git a/net/ipv4/tcp.c b/net/ipv4/tcp.c
+> index 80de376a9d2ef9..f4a0afa862ba9c 100644
+> --- a/net/ipv4/tcp.c
+> +++ b/net/ipv4/tcp.c
+> @@ -1375,6 +1375,14 @@ int tcp_sendmsg_locked(struct sock *sk, struct msghdr *msg, size_t size)
+>  					tcp_mark_push(tp, skb);
+>  					goto new_segment;
+>  				}
+> +				/* TLS offload needs the error to limit its own
+> +				 * page references.
+> +				 */
+> +				if (err == -EFAULT &&
+> +				    !(flags & MSG_SENDPAGE_DECRYPTED)) {
+
+This is IMO too flimsy, perhaps MSG_ZEROCOPY_OR_FAIL (or some
+less-horribly-named variant) would be good. At least internally.
+
+We're also not falling back on any other zerocopy errors. What makes this
+special?
+
+Perhaps what we want is MSG_ZEROCOPY_MAYFAIL, which users can then use.
+(or the inverse semantic, but I don't think it's useful to switch semantics
+for userspace consumers of zerocopy)
+
+-- 
+Pedro
