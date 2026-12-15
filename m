@@ -1,100 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.49
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797340192;
-	b=dClhXk3wWI+XOinEho+uqwAauDdYu5X/t9E4PfHJYBHjsAOuPHKmCpDj7J89+aVAMXUj
-	 x8OMi5qe/WYOo1Fx9u9cUeZY1Z6mdh0QHM3BNySpRBMnKtTksoiULZ3Y2eBhEfXWtFzyF
-	 aXfZx5nQ/23Mp1/lbtEY0nd3SvKG3vrS8AQHQehCaQ84zFXglKvQf8ULhrdYMxzc0gf7a
-	 rllB86A0h7JOs4qU9cokJFmAiVa2l9kQS2NkZuvPmublnW1eSbbLVYcKNltDxP1QW9F5u
-	 QYs/YXi9owW7A/1OTU79uAPdxLpQIGoMzaRdod7EyF+Wq2QyyJ3yq3y49+7mYrEu83w==
+	t=1797340228;
+	b=nX9kJGcKIngQZJMKIREWKtnTJF2SEftDlrjjGhv6YNfTztulXDbXpwnygC6q7F0I1G2T
+	 MKUTWb+BE073lQPMkmUAmYkm0b/utBQVjnF+Whp3bZjNYh8TptqeieiJFakXt+zbgztxy
+	 QzsKVo3y6+iWMj2GMikJrmUo8DOP7gFeT8kUiqBD75oS3k0Sq0+SbWr7zK3YGgddKdlgL
+	 tfpySsJBFAJPI9rmRdH41teKE4l+ljXztDycrrHBqATbdSKnEs8jPDy8G8nqRSUZHyTkQ
+	 Bn8S1Yks/DW7ERh0SwN1+EUH3EDpp0ocH+td2D7zcRa+Cae5jwWnGD8JMlhkArayigg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340192;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=OQxk7Uqsg7fA/zDdXS+CDuoVykF4qnKpTiQl+eyOOqk=;
-	b=FQD3jTTshxUAdId/kQFnMm2n2UMJQAlCUZt+SM7b/ZNu59ni5UhldRvyZL4k5vMZAHLd
-	 SUNjP5NswdewCxH9Vl+YL1y6beS0KOxUskyciGrncizKMv313eUQCQVbvruQEbL7F0jl7
-	 7ptcCchzrmjLg3FhejSYp2WVJ8+ONSl1eY+XakrQqEogPosQA07Y85QfF3RIsSaM09kGw
-	 zv6HfQtpVOsQ+xRjhykvGIFWkEf1a9C/jiO1Y2fGbI91P1lw9r5kYqKKBMRAQcCqQXZPl
-	 zZwp31Pfh2KDN5gAOrKCLrtH0QirSDwtgLBR8MHkbGtlOkcKX4B/Bp5Sh0p3vYpwsQw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340228;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9Q87R7sCLqWzW8Uao5rt553yw72/zscUoLu5LfkdxpQ=;
+	b=tKLjZ9fjtH1siHnANK9VTdPuZCJ9JObHpu0EEmRA/3i0RwJmcHtC7/Nv5iJXArVXzcYh
+	 wfPi+lrXjfrfsUwr2zp6k4A55FiCw4wW7QYDItFX8j/DC9xcEqPwJQeaMT2sN/oRV7m5Z
+	 eFZtRXxg80nSfoUkeycNjm+ldDN8OOZ5DI3+LJwGskTREgGfvFsKSNHN2Mdl97EDvV+8I
+	 jw0SZ++au87kfzXOCbtRXwDY37lqeDR9in+f5WpmMfhtLO2AfcIUNPuZ0aGSAUTl7RKZv
+	 j9Ya9h9WGyFg7g6PvYaagS6iguO/euCuHSQbnB5n9hYVbthJ/fZk9aoHU9fPHQnYqWw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q3ICJrQM;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.49
-Received: from mail-oo1-f49.google.com (mail-oo1-f49.google.com [209.85.161.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIpXEUkA;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A2FEB606A31D;
+	Tue, 15 Dec 2026 13:10:28 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HIpXEUkA
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797340228;
+	b=GuQhKquLTlaAaRj0WxGNrPgZsbveXHsugs+NLtrzJM1EC9PrA2t+M58704jDXwwupw9c
+	 nfrag9covjgqsEMY267W+/gLfrDz4aJqL+smPDnEkXOe8tp9Wps6BcdPIBYUP1gQh5FZo
+	 Ia0YXWzY8B3ZPM+23zbUuSJT5JOh+9xZFhXT+kvsdvOM89jI+tiBhKi++PBIyuVL2F/As
+	 hReNzEwDM7OkKHLUE9QO+8vbvHin0YmRwdi59TQFSGV6cSZLzMJzPOPOh1/KzdWbMSfAT
+	 WlhG35HdTw4CJjMiwSLK0cMaYe5LnIMbJi7lqEoEQWW2xEvDnvyTOsWIXl20IcKaKKw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797340228;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=9Q87R7sCLqWzW8Uao5rt553yw72/zscUoLu5LfkdxpQ=;
+	b=DbZHKiidQc7dgo/bTilheeR2zD/l3Vj1FtMVsHr2byOv8tSsEBX4dCRrEGW65Jcs9nli
+	 uNRZWXGA3SZmiR2wXKEPyzbU0F1ZGfvbPktWAFbEwjHGcBayskYNbqU0erVOenvN0WWn2
+	 AX2kj4pM3rx86gGWC7Cr+oGmgY82z/ytYWKiQrSfPmggVvPm/1BCkcSHv4wQp31UvZ+zy
+	 j9rJdFIBACvbNbxr95Leen9SV2wqXYaYvCtsJADlaueac/+c8zb4CX1RMQ8xmafERo5zi
+	 N1XM4QXnk4BUkG8VpKlpFtp0JnlBhSK2xAF4WE7sM644uE5yplRDAy5FJ/JlECPneIA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 19E87606A33B
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:09:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 19E87606A33B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=q3ICJrQM
-Received: by mail-oo1-f49.google.com with SMTP id 006d021491bc7-716b58a4365so394701eaf.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:09:51 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797340191; cv=none;
-        d=google.com; s=arc-20260327;
-        b=XlCy8UUtb/fgQucMtm0LLqaYD5hjK8WPsS8K8J+PkNx9ed4xoFrBDuKNFsTlakjoeG
-         eC+lNU9R4GODqo6cAYLyCF9cCm+bAUFLoqFoDFjaTRsvMF+/3iZVy3Gt2P7JVrrAsMBB
-         VF1KaPzGGvKScJ07jQ4QZKAwGiyC1TK5ZQzi2u5n2SkBTh+KwkaJYT8ABIReRTzzttZd
-         C2d4JMebZ0f7/n1wBBglSMtBe65bf+m6HqpndyF22oKoXmKDfgn2op5BLPEpcxeFn/2n
-         OauW4xssFqpfvPTvbDp/DwRiC3nw6lanN7zszMWbeHwZAZ0V12eG7Yem8V01iIVwIh37
-         FJFg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=OQxk7Uqsg7fA/zDdXS+CDuoVykF4qnKpTiQl+eyOOqk=;
-        fh=m6zWkQvFFW+JqEXbNW2RfE+LIOb2I/yOHL9246mQpY4=;
-        b=WkA6KxOux+DByOiVpebPY+nyzPShyVFIsHfmsdKxhEdizFcpInj/jV+HBT8FBYDhQ3
-         kIG6yZwXbIiR1XEq1Nw9t+7T9Zs1KR62TXx6FKNO/bLFom8IhAlXVz7/h2wXclnyd/MM
-         nCAnzUk/2J94cwUA+sIY5y7ppmBXdfvxBsRS9In25ti0AkW7yDc39+Ty1Br46alf0pav
-         YhElN6fnM7D0jX/sRhpmIc35AqW1ub23gGI8z2hoy11sQ88czzLVwPF63zrEg78GHl2s
-         L28FPtpTlb0DwWMXPvVkWksASTpy2xhtm9Li+TL5L+1A73JrvT4Pv2e+XP+LH6VAKu/u
-         piNA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797340191; x=1797944991; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=OQxk7Uqsg7fA/zDdXS+CDuoVykF4qnKpTiQl+eyOOqk=;
-        b=q3ICJrQMW/G75q3AdZVtTc/jV39k6eiwenGtGkuwNZlwbTcSscKKweg8dnvCJ+X4WF
-         qSArvhyoWSEHQeq9ZWKTqssQ+PZ2Sm0SZmmDgEFK54sbQ328SmJrpTACBGauV0JLC42P
-         7vvNC0Frq8Kv0MnK+pBZDFhU1J1BJ8Y7H8vIbseKRBmqjWFpHXUshnalF0cHWanH5U5t
-         R41GSi3ks6mxzWM3dYFxm6arF3+3T9cM2nc9iBV8s+lnAuKWFGlNk/x5q/U0Ev8aBngx
-         UAqayx1FX9+9roWwWO07NOvBKFOO7cXFnO2xMoB1TKJFahbesuFAL0vVlKcoASyrkihl
-         cpdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797340191; x=1797944991;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=OQxk7Uqsg7fA/zDdXS+CDuoVykF4qnKpTiQl+eyOOqk=;
-        b=Dg1hi3KFtz0WPuk5ubhGwgIi9+QOc2amUYHmmRW+rMiDxGU2ZvCab4mZc4+jFr/nm8
-         3fSKss2A0W+szObSCsiOiV95D4i1f2QQBPrGeHCu3J5WrKd8WziqhJrte+12JLEEF1gd
-         OFBB4zEt/zwWpAAkLRF0C1Yk8YqtlmsX9S82xfJy2LGmcIauD5zBs5GJjZ38YREIjpsK
-         9sUVnBHCZntyMwJR100VngC1rEVDvB/8aN0W1w0PM51keSoJmTIcB1BddIdw4j4a5GdF
-         y36SLo5Q8Ln/wuvxFNEstclEnqOTSrIAGv27FAPjVZ3V2w0MjGydisSG4oZt2NwSvCES
-         aGjw==
-X-Forwarded-Encrypted: i=1; AL+hErHyMdvMoLP/QMvQ3D7y4O6fo//VT3PJL37Wfbza+QSahjZ1P4Y6Bk8DIrhZrjEXhpwlffLxf4y3ZltAXXk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9V4filsklgtivbru0nIRILNoZeLWXHVoV8Gis9/2xQEF4zUXuA
-	eGMHTngkXF+DeENXY+/46019YYz21tEKr8/ZXhyeRad7k7SzdBNAY/RoseFI/E+rCxghwv0F76d
-	hItocudXqbg8jvtu1ASejyL7m8+Q1D8Q=
-X-Gm-Gg: AZFdTZcX9mI/vejVjvMKmG7ZbJZkPj1exEf2UNyzCD4pI2QisU3ZLJcsnLdQfOazUvS
-	j8SF8sS5S5Y0xZH8IU9Dbl3SpTG8zFYGfhJvUSvyWmR9BhGSVwrTpluaSYE3087B9uyQ/Xn4ag7
-	6lMPD9cGY1ho3Bh+nopHWc+1yuZLz5HbK8yapvF6T9zDoCznERABdOD8WdGpf4D2znyxBvDnmCh
-	96oiyneKvk71L3zu28Lyo7hQLpmxiomwOTkOmMa2g9n15TGiYp3pNtZclQ6JIqXck4nYTTFMpj8
-	7vPQdMz6O/+JXSzLlDsaRFA8z2ftCkdjQfMJ16ttUfJulWPuhvXFIR2Q4LysZeVH9IA+ansFoN9
-	SrL+eTOr4Q2mHeUDROPLHFdwERk3OM/TyJOwNIVM0AHDWxESgLNVxra/3eWutjzAkyNG1/LAU
-X-Received: by 2002:a05:6820:81d3:b0:6cd:3ffc:ad01 with SMTP id
- 006d021491bc7-71c624012ccmr9041387eaf.81.1797340190957; Tue, 15 Dec 2026
- 05:09:50 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id EDB101F01564;
+	Tue, 15 Dec 2026 13:10:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797340228;
+	bh=9Q87R7sCLqWzW8Uao5rt553yw72/zscUoLu5LfkdxpQ=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=HIpXEUkA/NL2edOlG9CwaM/R5ol/eOX3UjgGTvbmrJgOO5XXzfg7mbrcF6CKamXC5
+	 W6yK23sy4M5epXj9SPQec9C/drdu+n68uOjeq4+itBLykyWPcm4jnQ+e/IGbWOlGrX
+	 NsoZRWBKX74HLwPxoPaAfDLwntuoEnziiqViDoChyJwq74eETWm5n3KDG0yCYFSRgI
+	 5v1I0FYynKmOOtcPlGnBHSPAGdv7jYDpuTfOzayz0yUUBm3mKfNZzlqE8mFSVRexH+
+	 U3SQjgLJzZnF5obdnhGIiDHJqXMYUKXz66Nq3hZfvxqI5k9Yc2M9/7MG8h9/arChnX
+	 D0jbL8cvbqIAA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4F47954158;
+	Tue, 15 Dec 2026 13:10:27 +0000 (UTC)
+From: Joseph Zhao via B4 Relay <devnull+zhaozihan542259545.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 05:10:22 -0800
+Subject: [PATCH] rust: sync: atomic: Add wrapping arithmetic tests
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,84 +82,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215064004.2133749-1-kyle.switch@motor-comm.com> <20261215064004.2133749-7-kyle.switch@motor-comm.com>
-In-Reply-To: <20261215064004.2133749-7-kyle.switch@motor-comm.com>
-From: David Yang <mmyangfl@gmail.com>
-Date: Tue, 15 Dec 2026 21:09:13 +0800
-X-Gm-Features: Aa3M54qapvws_LCu9LaFn56glFc6Yl4PHmWuIEXnEipE2Rw6G6lenyqy0roBXYk
-Message-ID: <CAAXyoMOwx4wgnFfUFiLiBy79VRf7bCKkKAWbSpw-iL9TVxmPtw@mail.gmail.com>
-Subject: Re: [PATCH net-next v19 6/6] net: dsa: motorcomm: Add support for
- Motorcomm YT922x
-To: Kyle Switch <kyle.switch@motor-comm.com>
-Cc: andrew@lunn.ch, olteanv@gmail.com, davem@davemloft.net, 
-	edumazet@google.com, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
-	linux@armlinux.org.uk, netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	devicetree@vger.kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	david.laight.linux@gmail.com, ming.xu@motor-comm.com, 
-	xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com, wei.zhang@gl-inet.com, 
-	sijia.huang@gl-inet.com, robh@kernel.org, willemb@google.com, mail@tioan.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-rust-atomic-wrapping-tests-v1-1-1639a3850563@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQqDMBCF4avIrDtgUi3Yq5QuknSiU2gMmWgF8
+ e5N7PJ/PL4dhBKTwL3ZIdHKwnMooS4NuMmEkZBfpUG3+qa06jEtktHk+cMOv8nEyGHETJIFh77
+ 1/krdoG0HBYiJPG8n/nj+Wxb7JperWB/WCKFNJripTqcdaMtwHD9pKC5RmgAAAA==
+X-Change-ID: 20261215-rust-atomic-wrapping-tests-950ff3e492b4
+To: Will Deacon <will@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
+ Boqun Feng <boqun@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+ Gary Guo <gary@garyguo.net>, Alice Ryhl <aliceryhl@google.com>, 
+ Lyude Paul <lyude@redhat.com>, 
+ Daniel Almeida <daniel.almeida@collabora.com>, 
+ =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+ Miguel Ojeda <ojeda@kernel.org>, 
+ =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+ Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+ Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+ Tamir Duberstein <tamird@kernel.org>, 
+ Alexandre Courbot <acourbot@nvidia.com>
+Cc: linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org, 
+ Joseph Zhao <zhaozihan542259545@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797340225; l=2085;
+ i=zhaozihan542259545@gmail.com; s=linux-b4; h=from:subject:message-id;
+ bh=0smWO0Srw5kCJzrB0ryWPd991sNkAg5QcKGfw+tn8JU=;
+ b=eUgN9om282qFUb/46vojyZfdFdO0ETa7ZnQhRxZuurQEegRs+JgP/iVbkJxy91SsmaI4+I+0A
+ +Hm4Xf2/NzBClRCxzK6RumqzpuC4aarUzqtW+Jfv/1facFNP01ES8fU
+X-Developer-Key: i=zhaozihan542259545@gmail.com; a=ed25519;
+ pk=tlGTSIf4t9+d81ly063uxsNr6Dmmf3cpkEiZ3ua2sXU=
+X-Endpoint-Received: by B4 Relay for zhaozihan542259545@gmail.com/linux-b4
+ with auth_id=1886
+X-Original-From: Joseph Zhao <zhaozihan542259545@gmail.com>
+Reply-To: zhaozihan542259545@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 15, 2026 at 2:40=E2=80=AFPM Kyle Switch <kyle.switch@motor-comm=
-.com> wrote:
+From: Joseph Zhao <zhaozihan542259545@gmail.com>
 
-> +/* yt922x register lists */
-> +#define YT92XX_PAGE_SELECT     0x1e
-> +#define YT92XX_PAGE            0x1f
-> +/* CTRL: force op to make soft configuration effective */
-> +#define YT922X_PORTn_CTRL(port)                (0x80080 + 4 * (port))
-> +#define  YT922X_PORT_FORCE_OP                  BIT(14)
-> +#define  YT922X_PORT_CFG_TX_EN                 BIT(13)
-> +#define  YT922X_PORT_CFG_RX_EN                 BIT(12)
-> +#define  YT922X_PORT_FC_AN                     BIT(11)
-> +#define  YT922X_PORT_LINK_AN                   BIT(10)  /* CTRL: auto ne=
-gotiation */
-> +#define  YT922X_PORT_LINK                      BIT(9)  /* CTRL: link sta=
-tus */
-> +#define  YT922X_PORT_HALF_PAUSE                        BIT(8)  /* Half-d=
-uplex back pressure mode */
-> +#define  YT922X_PORT_DUPLEX_FULL               BIT(7)
-> +#define  YT922X_PORT_RX_PAUSE                  BIT(6)
-> +#define  YT922X_PORT_TX_PAUSE                  BIT(5)
-> +#define  YT922X_PORT_RX_MAC_EN                 BIT(4)
-> +#define  YT922X_PORT_TX_MAC_EN                 BIT(3)
-> +#define  YT922X_PORT_SPEED_M                   GENMASK(2, 0)
-> +#define YT922X_PORT_SDSn               0x400
-> +#define  YT922X_SERDES_MODE_M                  GENMASK(6, 4)
-> +#define   YT922X_SERDES_MODE(x)                                FIELD_PRE=
-P(YT922X_SERDES_MODE_M, (x))
-> +#define YT922X_SERDES_MODE_SGMII       YT922X_SERDES_MODE(0)
-> +#define YT922X_SERDES_MODE_REVSGMII    YT922X_SERDES_MODE(1)
-> +#define YT922X_SERDES_MODE_1000BASEX   YT922X_SERDES_MODE(2)
-> +#define YT922X_SERDES_MODE_100BASEX    YT922X_SERDES_MODE(3)
-> +#define YT922X_SERDES_MODE_2500BASEX   YT922X_SERDES_MODE(4)
-> +#define YT922X_SERDES_MODE_USXGMII     YT922X_SERDES_MODE(6)
-> +#define YT922X_PORT_NUM                        9
-> +#define YT922X_PCS_LINK_CTRL           0x11
-> +#define YT922X_PCS_LINK_STATUS         BIT(10)
-> +#define YT922X_PCS_AN_COMPLETE         BIT(11)
-> +#define YT922X_PCS_WRITE_PROTECT    0x4be
-> +
-> +#define YT922X_LAG_NUM                 4
+The existing atomic arithmetic tests do not cover integer wraparound.
 
-Do not mix constants within the register list.
+Extend atomic_arithmetic_tests() to verify that fetch_add(), fetch_sub()
+wrap correctly at the bounds of signed and unsigned integer types. Also
+check that fetch_add() and fetch_sub() return the original value.
 
-> -       /* Ports with integral GbE PHYs, not including MCU Port 10 */
-> +       /*
-> +        * internal_mask marks ports with integrated PHYs,
-> +        * excluding the MCU port.
-> +        * YT921x integrates 1Gbe PHYs
-> +        * YT922x integrates 2.5Gbe PHYs;
-> +        */
+Tested with the rust_atomics KUnit suite on arm64 under QEMU.
 
-Just "integral PHYs" for short.
+Signed-off-by: Joseph Zhao <zhaozihan542259545@gmail.com>
+---
+ rust/kernel/sync/atomic/predefine.rs | 23 +++++++++++++++++++++++
+ 1 file changed, 23 insertions(+)
 
-> +#include "chip.h"
-> +#include "mdio_bus.h"
-> +#include "pcs.h"
-> +#include "smi.h"
-> +
-> +#define to_device(priv) ((priv)->ds.dev)
+diff --git a/rust/kernel/sync/atomic/predefine.rs b/rust/kernel/sync/atomic/predefine.rs
+index 3d63f40791fa..8204e182551f 100644
+--- a/rust/kernel/sync/atomic/predefine.rs
++++ b/rust/kernel/sync/atomic/predefine.rs
+@@ -168,6 +168,22 @@ macro_rules! for_each_type {
+         }
+     }
+ 
++    // Check that add and sub operations wrap around at the type's bounds.
++    macro_rules! check_wrapping {
++        ($integer_type:ty) => {{
++            let x = Atomic::new(<$integer_type>::MAX);
++
++            assert_eq!(<$integer_type>::MAX, x.fetch_add(1, Full));
++            assert_eq!(<$integer_type>::MIN, x.load(Relaxed));
++
++            assert_eq!(<$integer_type>::MIN, x.fetch_sub(1, Full));
++            assert_eq!(<$integer_type>::MAX, x.load(Relaxed));
++
++            x.add(1, Relaxed);
++            assert_eq!(<$integer_type>::MIN, x.load(Relaxed));
++        }};
++    }
++
+     #[test]
+     fn atomic_basic_tests() {
+         for_each_type!(42 in [i8, i16, i32, i64, u32, u64, isize, usize] |v| {
+@@ -273,6 +289,13 @@ fn atomic_arithmetic_tests() {
+ 
+             assert_eq!(v + 25, x.load(Relaxed));
+         });
++
++        check_wrapping!(i32);
++        check_wrapping!(i64);
++        check_wrapping!(u32);
++        check_wrapping!(u64);
++        check_wrapping!(isize);
++        check_wrapping!(usize);
+     }
+ 
+     #[test]
 
-yt921x_priv_to_device().
+---
+base-commit: 21227ca9c49b3755414b4cfc8e492538d1dee0a4
+change-id: 20261215-rust-atomic-wrapping-tests-950ff3e492b4
+
+Best regards,
+--  
+Joseph Zhao <zhaozihan542259545@gmail.com>
+
+
