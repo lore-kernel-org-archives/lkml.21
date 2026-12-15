@@ -1,112 +1,112 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797329246;
-	b=m0epSrV08AHD2hAsb094T5OgVChv6h4ANgFCV8nuCeO5b8kSJqLj7SpEZjP9nDdX1aUM
-	 sASp/W3e416gADYfufMHpTMbb5Mskl+avL2uc9mUYxk7DR1M9thmr3eDDIluRCuMZxjw5
-	 k4IOtKvBhM+8YYDxnisYA0QH1y5geuaJlIt0DQVgK+3ubvBCx5nxj+wVbITdMKy7sbVFF
-	 DIGZfBXEV84TJT7g8no1bcSDvOdmdtahtEQsCIy/bbEt8hd+SS5XFDx0wmP7nAPdTP1kf
-	 mY9Iz7B4b5nQPBT3r9YWZ/vvTXD8MGvYX5MbvmlfN5vltDApdn5Y7RpUnE9k7whIZmw==
+	t=1797329252;
+	b=FOAPJfrM0T5tjIkSA+mIcqUHRDOh9FZb1UuXLfDYnL+F0vYeHp4vFtpp3jeR40v2u4hT
+	 5/gU2wCD94oOv1sj7+pUGYVLjxViHpzJDXiD0evXeNmPcIXJcWz2J7ES/zzNx5VrYfgOs
+	 I0Nn45aACPQA4/kcanwEpwLCXUyTH69s2TMu0J5GozuL1FczxPieGmhjCa9n0UspoiIRp
+	 0gfIdj3XcnfjzHMxOlzi56sKwV+78Mxi5YLfj62OZfYKZfa7IPCqH6yJrir/ceYtlcNb5
+	 iVaWhlSRvDxz8OUnWi/bMBc6YfsEaPnR62KH/N0vkKMQFZiYrxtD2Rizomch/CPt+aQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797329246;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797329252;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=5+a/AQZ435r6vAIVxZ0niZCr5qVLfaGChAQw1Gc+x1s=;
-	b=AJhKHqDvzpJehAE3gsiJpUWuqg8ppiXpoGCflW6mFvB6/kr4ELA0oKZuK+9G+2BgqwqV
-	 yd2WDQBgsi6CwFnAjo0YZ3H/7A0Z1doGPv2qLkL09E3IOrK+RKiRUEanPBcpQ5PZb98sJ
-	 uojKRNqEmcGruRY0+YQ0seie4Blys0GIpG8BQBmMs6OQ/OXrYsbAMfLR+vBGzZVGcfY4q
-	 AHNjAhcAZonQomLsxPURR5uvnByElE0sqVKQqaJnBv5o1P8R1Qk0neZ8lxl9jMQEufqPx
-	 ycSgwBwBA+2fLatXBqakClGpY97cizrepHdWd98AmRFBYFb3JrcSzZcy8EteFienOnQ==
+	bh=eVgWeb+f8vM3HmTL9Cig4hTpJY5cpugQ+i2nIJ2qnSU=;
+	b=pwalTak0G83XBkEbZHAbveWMWKPws45hiI+coC3/+0n3eWNzCgY5vG36cihfq1xQiS3N
+	 aLBU0s7rc1tlfmsEIkbAIyzViYXgN9Jrb1oYM92wguv2UQzFRPwFIfcrphlrWIj0qgMrD
+	 uCBkm1Ak8Y0FVtVipy3mfnmaXYd8+NqOoZmPOtjiVGPjxTiNg14ed8g/2hJZClv926B1j
+	 RjWFTuLBUV6NgDFgQqim/xVyQgNkrSaWNSl+KGsJFGoszwvUZT393v2UGT0tyYD9ooqLy
+	 NkFZeo2mdyFDUSAtSB3YmWSHkA424PmNNXiEj8FQ/ZUXjKLpnoPUJ8mjSs/AFr6yHaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=e3itSn70;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=g8VgpVz9;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L0ntQ6W3;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=d83bMf2h;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B3784606A324
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:07:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3784606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9A6E606A324
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:07:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9A6E606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=e3itSn70;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=g8VgpVz9
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=L0ntQ6W3;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=d83bMf2h
 Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF94U5v2763124
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:07:24 GMT
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF9FPRS2763117
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:07:30 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
 	cc:content-transfer-encoding:content-type:date:from:in-reply-to
 	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	5+a/AQZ435r6vAIVxZ0niZCr5qVLfaGChAQw1Gc+x1s=; b=e3itSn70gpyznAmM
-	d4u7EJ+aJtn1hKRLgum7sCo4oeI4DKkSSCFL4yhQ41j3LKhU9d7ARjAR5HRu1z50
-	a/XyLmsoXu4UZZPnOTrXKVkf40iBAJ/KAy5hncQFWXVgd0ESz0KaCX53HBdE7biY
-	TwcETeTow3UXp5zJFPgyR+UgQdv7x3Tu3QKCTZMABhaxqoFrFKz6fpByOupGTTXj
-	zzsTSvfRqG04UgbWgjK0eCyJs7a+h9ULbsVCqhD+JNHYuD9zmijgXTXjsmm1aANJ
-	vlngUG7YeTZWA2MtC4l1f7XvwCiIQGZDLlEVuNUdtf0iS4I7pl5jQPF4NR39c/Rj
-	tXO5hQ==
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjr5saq94-1
+	eVgWeb+f8vM3HmTL9Cig4hTpJY5cpugQ+i2nIJ2qnSU=; b=L0ntQ6W3s92ugg5T
+	+LuzIW/udDfSJ+t0pdb/KyQx0XVCwvXl4tt8P4aSEFvbxPMwZlZ1AqpSAr67RNpJ
+	Wlgn3R9ERcupRVPPwMY6WbYT0wGVHbTaXDQv9EVzOdu5tmT2pNmrPkbRkeFFDdRR
+	Bxsj908v3OiXt+UUKibOWYqm2TlZ1vhBicEJSqgEqiZCNUJk7Z7k8tUACAmSJwQD
+	un/e8+pJMxIP6BK16oGOi751wboJXs38LO2VWXgY+DlQk63p8C6PW6x3sNKVOcbz
+	DHiHssZkTUjc6Ek7C1FgtmaGaN0Smj2bnwSNXkTkoNhEaAtwH7HareEm1OUaAzpc
+	QNX0MQ==
+Received: from mail-qk1-f199.google.com (mail-qk1-f199.google.com [209.85.222.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjr5saq9j-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:07:24 +0000 (GMT)
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-92422c9f7fdso5420946d6.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:07:24 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:07:30 +0000 (GMT)
+Received: by mail-qk1-f199.google.com with SMTP id af79cd13be357-94b075c37d7so132780785a.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:07:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797329244; x=1797934044; darn=vger.kernel.org;
+        d=oss.qualcomm.com; s=google; t=1797329250; x=1797934050; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=5+a/AQZ435r6vAIVxZ0niZCr5qVLfaGChAQw1Gc+x1s=;
-        b=g8VgpVz9lptRU0mi4qYsZ+aTisKZYPScosKNUZCQQKQVXvMdeBv7sqQkhev1d4t+R8
-         sEqb7UFsaw+lgk+lWI5OX93hCaIstMuPltskmkukWkL2IfOuMvFjKLVMKs1KBz5DRgnl
-         crJfFkHwrPlWRmbdJQJlaJPseY3gLCpUa9NZ2gGE5wSl2vOI2McJWc8dV/iFjGDs09YB
-         kXCXAiZsGscIuzsBqgqngt43Lcu2yHh75Oa5+bRKxHdu1LtlwckfNng0DbXZTSH9nprO
-         1YJ52EVmSYbTPPmhXRXp0i5h0ejRl+Ltu4TaOMLbiUfeXf0qKGjEC+B2qGQwau+SJmxW
-         jdPQ==
+        bh=eVgWeb+f8vM3HmTL9Cig4hTpJY5cpugQ+i2nIJ2qnSU=;
+        b=d83bMf2hn+EJFS8GOWAPnL+r+uDmxXRD/5ZYaBgPkuReYpshQKBAqfy7h9V4wdosrc
+         Dub0z0v5XtdvCm2VkSRqFAFqLrLMqP8NSO/BBQbOxAPCdr+EdPYw/GdJPEAufQ959BNA
+         jX4TCzqTVq73ApdzC2c0uM44gIzckat42cVkULVGK4iiE87vli4FtRyaBesaiCqMnaH/
+         TF9wNi8FbjTEOqJwnqNWZUYD+IsM4uOPvWdvC4qahYYP895Y0Vz4TPmHLnj9CGCOvl+D
+         Mmph/VpCMOzCnGL7Z6r3xTzPnebI2YbbQ/2Hf5nXNfbNRV5fKPFHea1PDhG+AHcWBtOa
+         xlBw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797329244; x=1797934044;
+        d=1e100.net; s=20260707; t=1797329250; x=1797934050;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=5+a/AQZ435r6vAIVxZ0niZCr5qVLfaGChAQw1Gc+x1s=;
-        b=MXr1TyAsKZJydd8KBCRMF83ULlN+CBUekLpo7pz9ys58lRF2pGQrp4FSE1DRXn2uBM
-         hDaQeztyBAuF3p7rKh6t0zlzVf9SIDKas18XtUv2jHvD3qunKJBlP4edgcIvWAx0hzTh
-         n83wbqokduxkhcdZtSFLy3FesEkj/dBZ0VTT0PnKKrv2Yz1/KtNToN1Q+UC9w5fE9zbR
-         letk14Ruk0JmvXYgfkjaU6GCDI/k9WFou2VAqy7Yb4ym4kQZwo2Qx0CN42kO8WmjBrm4
-         iK7gpmL4OPrI/YWFH3rwn4BfSWp4Oc7KuSCjzvt944UxSeCg9syFJalpxIdk0Y4irnTy
-         aAwQ==
-X-Forwarded-Encrypted: i=1; AL+hErHz/nINiQsXkX2OoG+20VJJsOeWzGIR56YyRjtr7AqVIT2jaB2QPj4JP5bff9q8UFiR9JR8+iMO0rmw9u8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGZg/sOoX7at8hDKSFzc7tCqPbxAB9sJlodL0tY7Cvd2lAUcfZY
-	by8x1mtsTtVi68cRyOpd6yvJjfvFT+Mx2aCKuAp97UF23lv0IXLljuMuHndNx68yFb0AZggfd8+
-	Y+1AaJiFY5miCHdxKiXE0y/WRz4RnnbSfhZ0kbGcwnIKPOybh544/sj98KMlShgRZ7qY=
-X-Gm-Gg: AZFdTZcRF+APHsby++YrjojY1zvWhqmR7/mQinxkiEJcWdWDHdS4y+AQJuVtCigVB+v
-	40uduESRp+5Q29IJ8Cj/zRQ7U93RXt8UGuPqGKVpc2iohCKLvJtHepDmPc1WloXu+Y8LXHE3Tmh
-	GKNtGtLNUfj2JrMI54/9du8oxRsj5amtOCh1ltNToDcU+Rd95A8IdIoy9zqTrMLF3UKLBqm2sI1
-	t4f7E3qKD9bb6eWDr7GYYpuo4L3m8cCflxdjuWwX5Z5GWzzI1w3OL5aj0K5hU5yfi/TiwkfH2ZK
-	CURRRwkUBHaIcwYFqsXzIGAs2hUfo0pFdbjxyC+8eGf77PUKodaJb2sJhiGwrLCT2d0xEvYo5FA
-	zVliVC8A3+zOhOkY46hnl7nqiPpF6xSxm5It7bR8afvDK9vU/ofk3Kv5CCXyW7uFpcfpQNFl0f9
-	JN3PBm+kMSyWNWJLfhWeVjgXClPbYcTjucRHGfD67ocm0PwbqjdY+8Qz4=
-X-Received: by 2002:ad4:4ee4:0:b0:923:e754:d7e6 with SMTP id 6a1803df08f44-923fc160391mr174124196d6.54.1797329243733;
-        Tue, 15 Dec 2026 02:07:23 -0800 (PST)
-X-Received: by 2002:ad4:4ee4:0:b0:923:e754:d7e6 with SMTP id 6a1803df08f44-923fc160391mr174123776d6.54.1797329243206;
-        Tue, 15 Dec 2026 02:07:23 -0800 (PST)
+        bh=eVgWeb+f8vM3HmTL9Cig4hTpJY5cpugQ+i2nIJ2qnSU=;
+        b=OIwbStuTR1eUU3Vi6uvOUWxAmca4ocxZcq+3j/9XgZvGKUKGxai6F9kJT2sciQsDAJ
+         qvOdRcf6vC+EqCKoH2zGQFTj6G9Zux4g7hwSyXgJ49/nNnf3mQIjaY8+zdxYSEEdkIcw
+         ya/JM5yULW1ZyuUeEQPPpS6Yd9EPWYnQiqeRlYAZJliymT1Vjso2dQYn9wt1hIM/S6sK
+         MrT8jBByqBSEpEdDoKmuanagDbD7y1eefb0s29BoiUxCNT6FA9hqygazFXfY8tx+3Kz+
+         C62K4FMFvtTRAsOfNsEm+PSEoB5TvAeSkQxnUyoqNlIruvS1RA7o56iqt+5R04holS6f
+         yOpA==
+X-Forwarded-Encrypted: i=1; AL+hErHmqTpEH1/bVdfwy/tCzNvHdWwpps1PH6Sl50thq8sdvDW4Kyl/+TfVea72fyKFu3LkhMGVIw+ZBznH3RI=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8WY/s4ondOYbreiQMS2mKg+16CWGs9ueyajBr6A7Of69MGU6l8
+	LnXAwG3bEJVphYiWT5wkaSEEzGZ/X2Zl0ZSmbSrRQ/BrYv6fnLEgPkGgomHUBOYk4+Qkgd+R+00
+	K03GCDL0P4HBJY8UooWHFIgVXHaGpahJ4vTPMcB7SUP3+l2y9fRwH5nogV/KwZ9fTSKc=
+X-Gm-Gg: AZFdTZdpvQIpMaXhXy8aCqldE0137OvxdyuEQBlDSmfcpApQMRrGIfLbLYjkGIWiXIM
+	T03goMn5tgj8oqedtPV9CXXxMRGZqR0DNF1NPomjIhwmKngHvTkju5db/C/2QOAeVkUn/ocecrh
+	GW99z+2NUtUJ452Qc1M2VFOIE9XeyzpEuwCpciWjNZ7iP+zAvXA11aRHQCTx0KqC0MtPKxQ+yyW
+	Kz5/9ELR8OeKeuHhCYp35Sel1vZT/EoInJzFXlgByegzV9MViwSHDujcVkv2kl6xyYG3Xgf1tH8
+	UQtcGK/RNdiIVDzDE73qu8Ktf/0OiiEJSY8UejS80WclFAQ9GzWgA9GoKyEX8iZqYMc+oh5U9re
+	XwpdOhJ2kbMa5o4S2yk1MQAFCKXZFiPAaOKPK9ssn31uvxP9GrKuLzi39rTK/jCILHjHe3VYN7n
+	5tCn/7r0orlbS33KfCFe7CiAQSCyfwKO9VC9lm9URdMh9ge3mm8LsK+a4=
+X-Received: by 2002:a05:620a:7008:b0:943:faab:aabe with SMTP id af79cd13be357-94b003022d5mr1694931085a.62.1797329249754;
+        Tue, 15 Dec 2026 02:07:29 -0800 (PST)
+X-Received: by 2002:a05:620a:7008:b0:943:faab:aabe with SMTP id af79cd13be357-94b003022d5mr1694924985a.62.1797329249106;
+        Tue, 15 Dec 2026 02:07:29 -0800 (PST)
 Received: from WENMLIU-LAB01.ap.qualcomm.com (Global_NAT1_IAD_FW.qualcomm.com. [129.46.232.65])
-        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924269d6111sm7282006d6.7.2026.12.15.02.07.17
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924269d6111sm7282006d6.7.2026.12.15.02.07.23
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 02:07:22 -0800 (PST)
+        Tue, 15 Dec 2026 02:07:28 -0800 (PST)
 From: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 18:06:51 +0800
-Subject: [PATCH v2 3/5] media: qcom: camss: vfe: Add support for VFE 900
+Date: Tue, 15 Dec 2026 18:06:52 +0800
+Subject: [PATCH v2 4/5] media: qcom: camss: Add support for Nord
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,7 +118,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-nord-v2-3-eba48ff9413d@oss.qualcomm.com>
+Message-Id: <20261215-nord-v2-4-eba48ff9413d@oss.qualcomm.com>
 References: <20261215-nord-v2-0-eba48ff9413d@oss.qualcomm.com>
 In-Reply-To: <20261215-nord-v2-0-eba48ff9413d@oss.qualcomm.com>
 To: Bryan O'Donoghue <bod@kernel.org>,
@@ -136,293 +136,617 @@ To: Bryan O'Donoghue <bod@kernel.org>,
 Cc: linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
         devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
 X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797329219; l=8462;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797329219; l=16167;
  i=wenmeng.liu@oss.qualcomm.com; s=20250925; h=from:subject:message-id;
- bh=UwVcIOqA2pp2ue6SexVdL874deTkPNsXabvtcfCCiFc=;
- b=A5zOBhhn3OYbmZjCcuJQ4ToTWZAQ33UneqQoiVyrUOJxHlbQc4nOCI3tp2Wm4uP5GkTGDlCXG
- 8lLYsCA5tWtAYZoq9GnQJjtcAzf9+oabRu3Obeu8Kr1RI/zKjiRyFA/
+ bh=hgt3sJeZeUKb3J/5eKhSKXxRO2lp5qFDj0cPrexlq5Q=;
+ b=NIkNErbL9Qg4VRVhJK7dF+vqLMeV8tNtJZHORsC7Ek7dhKDfsErLESUdOja4OOOwQAY/TVfUi
+ A37NdFi2+8OAc7DMUvbJVR5fqPoj4JYTB4stuxUdq2dBeU9Q8QncCl3
 X-Developer-Key: i=wenmeng.liu@oss.qualcomm.com; a=ed25519;
  pk=fQJjf9C3jGDjE1zj2kO3NQLTbQEaZObVcXAzx5WLPX0=
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0MCBTYWx0ZWRfX1t59PNi+iswY
- 9rbXPl+htaoHtOigteMVXrFj91p2xNMVk4So4Vrkd/hM+oVj03VuiY+DoV7L89V+fjsqzW7y1Vc
- nj4jf4rC3pW7/lD8O01uV6BdLSImuoE=
-X-Proofpoint-GUID: 67v-mr9hXV6sX6Sioh_ogU8denBT_nka
-X-Authority-Analysis: v=2.4 cv=N8S8hG9B c=1 sm=1 tr=0 ts=6b21115c cx=c_pps
- a=oc9J++0uMp73DTRD5QyR2A==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0MCBTYWx0ZWRfX+Rr8OwSc3ay/
+ DxLJi0mwfzMwgvly5zBVlJNrH3GOvYPlh3shvPhu/IVamiybAB1vfmnkGFb9kHAldEsH4IOIlM5
+ gLc3AKvyFDgC21RJLQjELf4WzBS8R4A=
+X-Proofpoint-ORIG-GUID: wW4_bGBRJ6XrqtQsHqjdqKXe2NKx_ckx
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0MCBTYWx0ZWRfX+kvWzsKrVnD/
+ ds2t5t+PxMtNlzVRjX9lWhxKvRaEYBoDraSylJFGckNiqVwQ9R/MZHC7IW642r8nA4dLL0tfaag
+ LO8piJKr+5Va+nGB6C/aJ3CwQvPqzRYfrmXMVrwvocr0CVQhf2hv7v22Z/FrV/S1/RheX8AE1Pd
+ rVUu/Y+YD554vVjLc29/PqblcVv3COUa3z984xEVndfcv39fF/XfWfSO5BgHGxM+YTAUv4pusB+
+ ZDGR1nsDRPa7fItK2ZNUBnwAO9auhGpKON/HwxIeHuDCpOLPg77Y4sYHSVLXAzgCD9ZyCzYbrVV
+ A5tiIYMZV2ePJr7MwaAeOER5o31B8i0YZHQEUN4BmlbEMGebMyrnf26YzUX78q5wGIFew2hpqGi
+ nXqXhvQ95fZ1UhvEypKbPwHnzqu0Gg==
+X-Proofpoint-GUID: wW4_bGBRJ6XrqtQsHqjdqKXe2NKx_ckx
+X-Authority-Analysis: v=2.4 cv=N8S8hG9B c=1 sm=1 tr=0 ts=6b211162 cx=c_pps
+ a=HLyN3IcIa5EE8TELMZ618Q==:117 a=C3Dk8TwHQYyIj7nOf9RCJw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=dxflWE1pKZC5DUHSKu0A:9 a=QEXdDO2ut3YA:10
- a=iYH6xdkBrDN1Jqds4HTS:22
-X-Proofpoint-ORIG-GUID: 67v-mr9hXV6sX6Sioh_ogU8denBT_nka
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0MCBTYWx0ZWRfX6si94c9f+VtM
- UurfG7pNo2VXpTzHnfGqCCgy7Ec3P6pc03JY16bQiWy5FMyDT6Mjgs30i4rauEMlK8ZM3fNAzuG
- jqdMaKLBe9yk8Kxu0At5d6BADZTMDeHu6MOStPPxxWOZlBV57QiBUbWboP12YLlaZZeFmdcmwju
- en13TJU19dMST2tyaa5ly4Jyr5oOHnArnN7gO7nhoCyHXCzeUdVF3nSLpX9n4FkALyUd8dznGLW
- o9LQefsc7NzoVCrP2GL+K3nYgKo1Jn9II2T0HaGUBb+9WUZyan4xlS7zEzxTYeV1B0+Vo/W9Dbj
- 0h7nUnbfX44SK/T6uucFcITEi/8NNcajiwmAR8cO0pCTMDGiFu7NHo+rfn6DCMEh0t+PcPcmFZ1
- NlWkVhZN+JVX+JBKK3cTE2Mf3djkj5eUd+3ycnjWhx0do6w3tz5ZeJ1/SaO+QdCIlSEVgKf7Lsi
- uur9KufecIqIDZ1xbKA==
+ a=EUspDBNiAAAA:8 a=qnBwUYRBsyYBKRZpL4gA:9 a=QEXdDO2ut3YA:10
+ a=bTQJ7kPSJx9SKPbeHEYW:22
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 impostorscore=0
- lowpriorityscore=0 bulkscore=0 malwarescore=0 spamscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150040
+ suspectscore=0 phishscore=0 adultscore=0 lowpriorityscore=0 bulkscore=0
+ malwarescore=0 spamscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150040
 
-Add support for the VFE 900 found on the Nord SoC. It is programmed
-like VFE 1080, but the bus write registers are at different offsets,
-the CGC override of the full IFE is split over two registers, and the
-address registers take byte addresses instead of 256 byte units.
+Add the Nord compatible and its TPG, CSID, VFE, ICC and PM clock
+resources. The CSIPHYs are handled by the standalone CSI2 PHY driver,
+so only their number is given.
+
+The CPAS AHB, CPAS fast AHB and HF AXI clocks are shared by all
+sub-blocks, so register them as PM clocks.
 
 Signed-off-by: Wenmeng Liu <wenmeng.liu@oss.qualcomm.com>
 ---
- drivers/media/platform/qcom/camss/Makefile        |   1 +
- drivers/media/platform/qcom/camss/camss-vfe-900.c | 210 ++++++++++++++++++++++
- drivers/media/platform/qcom/camss/camss-vfe.h     |   1 +
- 3 files changed, 212 insertions(+)
+ drivers/media/platform/qcom/camss/camss-vfe.c |   1 +
+ drivers/media/platform/qcom/camss/camss.c     | 514 ++++++++++++++++++++++++++
+ drivers/media/platform/qcom/camss/camss.h     |   1 +
+ 3 files changed, 516 insertions(+)
 
-diff --git a/drivers/media/platform/qcom/camss/Makefile b/drivers/media/platform/qcom/camss/Makefile
-index f8b455f285e022675750d022b57b2f0a2beb8e44..837aa877cc7757a51e47c2ee8dd0d8684c06572f 100644
---- a/drivers/media/platform/qcom/camss/Makefile
-+++ b/drivers/media/platform/qcom/camss/Makefile
-@@ -27,6 +27,7 @@ qcom-camss-objs += \
- 		camss-vfe-340.o \
- 		camss-vfe-480.o \
- 		camss-vfe-680.o \
-+		camss-vfe-900.o \
- 		camss-vfe-1080.o \
- 		camss-vfe-gen1.o \
- 		camss-vfe-gen3.o \
-diff --git a/drivers/media/platform/qcom/camss/camss-vfe-900.c b/drivers/media/platform/qcom/camss/camss-vfe-900.c
-new file mode 100644
-index 0000000000000000000000000000000000000000..de1dc90699aa8b3ac585c4135cb477cec025b9a7
---- /dev/null
-+++ b/drivers/media/platform/qcom/camss/camss-vfe-900.c
-@@ -0,0 +1,210 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * camss-vfe-900.c
-+ *
-+ * Qualcomm MSM Camera Subsystem - VFE (Video Front End) Module 900
-+ *
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+#include <linux/interrupt.h>
-+#include <linux/io.h>
-+#include <linux/iopoll.h>
-+
-+#include "camss.h"
-+#include "camss-vfe.h"
-+
-+/* VFE-900 Bus Register Base Addresses */
-+#define BUS_REG_BASE				(vfe_is_lite(vfe) ? 0x400 : 0x700)
-+
-+#define VFE_BUS_WM_CGC_OVERRIDE			(BUS_REG_BASE + 0x08)
-+#define		WM_CGC_OVERRIDE_ALL			(0xFFFFFFFF)
-+#define		WM_CGC_OVERRIDE_LITE_ALL		(0xFF)
-+
-+#define VFE_BUS_WM_TEST_BUS_CTRL		(BUS_REG_BASE + 0x144)
-+
-+/* Clients 32-39, VFE lite has no such register */
-+#define VFE_BUS_WM_CGC_OVERRIDE_1		(BUS_REG_BASE + 0x148)
-+#define		WM_CGC_OVERRIDE_1_ALL			(0xFF)
-+
-+#define VFE_BUS_WM_CFG(n)			(BUS_REG_BASE + 0x800 + (n) * 0x100)
-+#define		WM_CFG_EN				BIT(0)
-+#define		WM_VIR_FRM_EN				BIT(1)
-+#define		WM_CFG_MODE				BIT(16)
-+#define VFE_BUS_WM_IMAGE_ADDR(n)		(BUS_REG_BASE + 0x804 + (n) * 0x100)
-+#define VFE_BUS_WM_FRAME_INCR(n)		(BUS_REG_BASE + 0x808 + (n) * 0x100)
-+#define VFE_BUS_WM_IMAGE_CFG_0(n)		(BUS_REG_BASE + 0x80C + (n) * 0x100)
-+#define		WM_IMAGE_CFG_0_DEFAULT_WIDTH		(0xFFFF)
-+#define VFE_BUS_WM_IMAGE_CFG_2(n)		(BUS_REG_BASE + 0x814 + (n) * 0x100)
-+#define		WM_IMAGE_CFG_2_DEFAULT_STRIDE		(0xFFFF)
-+#define VFE_BUS_WM_PACKER_CFG(n)		(BUS_REG_BASE + 0x818 + (n) * 0x100)
-+
-+#define VFE_BUS_WM_IRQ_SUBSAMPLE_PERIOD(n)	(BUS_REG_BASE + 0x830 + (n) * 0x100)
-+#define VFE_BUS_WM_IRQ_SUBSAMPLE_PATTERN(n)	(BUS_REG_BASE + 0x834 + (n) * 0x100)
-+
-+/* VFE lite has no such registers */
-+#define VFE_BUS_WM_FRAMEDROP_PERIOD(n)		(BUS_REG_BASE + 0x838 + (n) * 0x100)
-+#define VFE_BUS_WM_FRAMEDROP_PATTERN(n)		(BUS_REG_BASE + 0x83C + (n) * 0x100)
-+
-+#define VFE_BUS_WM_MMU_PREFETCH_CFG(n)		(BUS_REG_BASE + 0x860 + (n) * 0x100)
-+#define VFE_BUS_WM_MMU_PREFETCH_MAX_OFFSET(n)	(BUS_REG_BASE + 0x864 + (n) * 0x100)
-+
-+/*
-+ * IFE write master client IDs
-+ *
-+ * MAIN C0/C1/C2/UV		0-3
-+ * PIXEL_RAW			4
-+ * W_IR				5
-+ * AI_1 C0/C1/C2/UV		6-9
-+ * AI_2 C0/C1/C2/UV		10-13
-+ * HV_DS16 / HV_DS4		14-15
-+ * STATS BG_IR..BLTM		16-27
-+ * RDI0				28
-+ * RDI1				29
-+ * RDI2				30
-+ * ...
-+ * RDI11			39
-+ *
-+ * IFE Lite write master client IDs
-+ *
-+ * RDI0			0
-+ * RDI1			1
-+ * RDI2			2
-+ * RDI3			3
-+ * GAMMA		4
-+ * STATES_BE		5
-+ */
-+#define RDI_WM(n) ((vfe_is_lite(vfe) ? 0x0 : 0x1C) + (n))
-+
-+static void vfe_wm_start(struct vfe_device *vfe, u8 wm, struct vfe_line *line)
-+{
-+	struct v4l2_pix_format_mplane *pix =
-+		&line->video_out.active_fmt.fmt.pix_mp;
-+
-+	wm = RDI_WM(wm);
-+
-+	/* no clock gating at bus input */
-+	if (vfe_is_lite(vfe)) {
-+		writel(WM_CGC_OVERRIDE_LITE_ALL,
-+		       vfe->base + VFE_BUS_WM_CGC_OVERRIDE);
-+	} else {
-+		writel(WM_CGC_OVERRIDE_ALL, vfe->base + VFE_BUS_WM_CGC_OVERRIDE);
-+		writel(WM_CGC_OVERRIDE_1_ALL,
-+		       vfe->base + VFE_BUS_WM_CGC_OVERRIDE_1);
-+	}
-+
-+	writel(0x0, vfe->base + VFE_BUS_WM_TEST_BUS_CTRL);
-+
-+	/* The address registers take a byte address on VFE 900 */
-+	writel(ALIGN(pix->plane_fmt[0].bytesperline, 16) * pix->height,
-+	       vfe->base + VFE_BUS_WM_FRAME_INCR(wm));
-+	writel((WM_IMAGE_CFG_0_DEFAULT_WIDTH & 0xFFFF),
-+	       vfe->base + VFE_BUS_WM_IMAGE_CFG_0(wm));
-+	writel(WM_IMAGE_CFG_2_DEFAULT_STRIDE,
-+	       vfe->base + VFE_BUS_WM_IMAGE_CFG_2(wm));
-+	writel(0, vfe->base + VFE_BUS_WM_PACKER_CFG(wm));
-+
-+	/* no dropped frames, one irq per frame */
-+	if (!vfe_is_lite(vfe)) {
-+		writel(0, vfe->base + VFE_BUS_WM_FRAMEDROP_PERIOD(wm));
-+		writel(1, vfe->base + VFE_BUS_WM_FRAMEDROP_PATTERN(wm));
-+	}
-+
-+	writel(0, vfe->base + VFE_BUS_WM_IRQ_SUBSAMPLE_PERIOD(wm));
-+	writel(1, vfe->base + VFE_BUS_WM_IRQ_SUBSAMPLE_PATTERN(wm));
-+
-+	writel(1, vfe->base + VFE_BUS_WM_MMU_PREFETCH_CFG(wm));
-+	writel(0xFFFFFFFF, vfe->base + VFE_BUS_WM_MMU_PREFETCH_MAX_OFFSET(wm));
-+
-+	writel(WM_CFG_EN | WM_CFG_MODE, vfe->base + VFE_BUS_WM_CFG(wm));
-+}
-+
-+static void vfe_wm_stop(struct vfe_device *vfe, u8 wm)
-+{
-+	wm = RDI_WM(wm);
-+	writel(0, vfe->base + VFE_BUS_WM_CFG(wm));
-+}
-+
-+static void vfe_wm_update(struct vfe_device *vfe, u8 wm, u32 addr,
-+			  struct vfe_line *line)
-+{
-+	wm = RDI_WM(wm);
-+	writel(addr, vfe->base + VFE_BUS_WM_IMAGE_ADDR(wm));
-+
-+	dev_dbg(vfe->camss->dev, "wm:%d, image buf addr:0x%x\n", wm, addr);
-+}
-+
-+static void vfe_reg_update(struct vfe_device *vfe, enum vfe_line_id line_id)
-+{
-+	int port_id = line_id;
-+
-+	camss_reg_update(vfe->camss, vfe->id, port_id, false);
-+}
-+
-+static void vfe_reg_update_clear(struct vfe_device *vfe,
-+				 enum vfe_line_id line_id)
-+{
-+	int port_id = line_id;
-+
-+	camss_reg_update(vfe->camss, vfe->id, port_id, true);
-+}
-+
-+static void vfe_addr_update(struct vfe_device *vfe, enum vfe_line_id line_id)
-+{
-+	int port_id = line_id;
-+
-+	camss_addr_update(vfe->camss, vfe->id, port_id, false);
-+}
-+
-+static void vfe_addr_update_clear(struct vfe_device *vfe, enum vfe_line_id line_id)
-+{
-+	int port_id = line_id;
-+
-+	camss_addr_update(vfe->camss, vfe->id, port_id, true);
-+}
-+
-+static const struct camss_video_ops vfe_video_ops_900 = {
-+	.queue_buffer = vfe_queue_buffer_v2,
-+	.flush_buffers = vfe_flush_buffers,
-+};
-+
-+static void vfe_subdev_init(struct device *dev, struct vfe_device *vfe)
-+{
-+	vfe->video_ops = vfe_video_ops_900;
-+}
-+
-+static void vfe_global_reset(struct vfe_device *vfe)
-+{
-+	vfe_isr_reset_ack(vfe);
-+}
-+
-+static irqreturn_t vfe_isr(int irq, void *dev)
-+{
-+	/* nop */
-+	return IRQ_HANDLED;
-+}
-+
-+static int vfe_halt(struct vfe_device *vfe)
-+{
-+	/* rely on vfe_disable_output() to stop the VFE */
-+	return 0;
-+}
-+
-+const struct vfe_hw_ops vfe_ops_900 = {
-+	.addr_update = vfe_addr_update,
-+	.addr_update_clear = vfe_addr_update_clear,
-+	.global_reset = vfe_global_reset,
-+	.hw_version = vfe_hw_version,
-+	.isr = vfe_isr,
-+	.pm_domain_off = vfe_pm_domain_off,
-+	.pm_domain_on = vfe_pm_domain_on,
-+	.reg_update = vfe_reg_update,
-+	.reg_update_clear = vfe_reg_update_clear,
-+	.subdev_init = vfe_subdev_init,
-+	.vfe_disable = vfe_disable,
-+	.vfe_enable = vfe_enable_v2,
-+	.vfe_halt = vfe_halt,
-+	.vfe_wm_start = vfe_wm_start,
-+	.vfe_wm_stop = vfe_wm_stop,
-+	.vfe_buf_done = vfe_buf_done,
-+	.vfe_wm_update = vfe_wm_update,
-+};
-diff --git a/drivers/media/platform/qcom/camss/camss-vfe.h b/drivers/media/platform/qcom/camss/camss-vfe.h
-index c37526caf9a6fc052c3f4ab4215e635167f6da95..a9dbbd2434cadc0d39644de6e607f9e5631f4632 100644
---- a/drivers/media/platform/qcom/camss/camss-vfe.h
-+++ b/drivers/media/platform/qcom/camss/camss-vfe.h
-@@ -252,6 +252,7 @@ extern const struct vfe_hw_ops vfe_ops_170;
- extern const struct vfe_hw_ops vfe_ops_340;
- extern const struct vfe_hw_ops vfe_ops_480;
- extern const struct vfe_hw_ops vfe_ops_680;
-+extern const struct vfe_hw_ops vfe_ops_900;
- extern const struct vfe_hw_ops vfe_ops_1080;
- extern const struct vfe_hw_ops vfe_ops_gen3;
+diff --git a/drivers/media/platform/qcom/camss/camss-vfe.c b/drivers/media/platform/qcom/camss/camss-vfe.c
+index 3225174c063eb1b351d00d6f369c0c5c80a0b587..1d1ab2ec38f816eb827e4ca4e4494e74748126ef 100644
+--- a/drivers/media/platform/qcom/camss/camss-vfe.c
++++ b/drivers/media/platform/qcom/camss/camss-vfe.c
+@@ -2049,6 +2049,7 @@ static int vfe_bpl_align_rdi(struct vfe_device *vfe)
+ 	case CAMSS_8650:
+ 	case CAMSS_8775P:
+ 	case CAMSS_KAANAPALI:
++	case CAMSS_NORD:
+ 	case CAMSS_X1E80100:
+ 	case CAMSS_X1P42100:
+ 		ret = 16;
+diff --git a/drivers/media/platform/qcom/camss/camss.c b/drivers/media/platform/qcom/camss/camss.c
+index 189f4bada15a0c0ae49ce2b39b10268369e1c824..2a331648e031267f490d9e7129be07568c6e642c 100644
+--- a/drivers/media/platform/qcom/camss/camss.c
++++ b/drivers/media/platform/qcom/camss/camss.c
+@@ -913,6 +913,504 @@ static const struct camss_subdev_resources vfe_res_8x96[] = {
+ 	}
+ };
  
++static const struct camss_subdev_resources tpg_res_nord[] = {
++	/* TPG0 */
++	{
++		.clock = { "tpg_csiphy_rx" },
++		.clock_rate = { { 400000000, 480000000 } },
++		.reg = { "tpg0" },
++		.tpg = {
++			.lane_cnt = 4,
++			.formats = &tpg_formats_gen1,
++			.hw_ops = &tpg_ops_gen1
++		}
++	},
++	/* TPG1 */
++	{
++		.clock = { "tpg_csiphy_rx" },
++		.clock_rate = { { 400000000, 480000000 } },
++		.reg = { "tpg1" },
++		.tpg = {
++			.lane_cnt = 4,
++			.formats = &tpg_formats_gen1,
++			.hw_ops = &tpg_ops_gen1
++		}
++	},
++	/* TPG2 */
++	{
++		.clock = { "tpg_csiphy_rx" },
++		.clock_rate = { { 400000000, 480000000 } },
++		.reg = { "tpg2" },
++		.tpg = {
++			.lane_cnt = 4,
++			.formats = &tpg_formats_gen1,
++			.hw_ops = &tpg_ops_gen1
++		}
++	}
++};
++
++static const struct camss_subdev_resources csid_res_nord[] = {
++	/* CSID0 */
++	{
++		.clock = { "csid", "csiphy_rx" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000, 480000000 } },
++		.reg = { "csid0" },
++		.interrupt = { "csid0" },
++		.csid = {
++			.id = 0,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_900,
++			.formats = &csid_formats_gen2
++		}
++	},
++	/* CSID1 */
++	{
++		.clock = { "csid", "csiphy_rx" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000, 480000000 } },
++		.reg = { "csid1" },
++		.interrupt = { "csid1" },
++		.csid = {
++			.id = 1,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_900,
++			.formats = &csid_formats_gen2
++		}
++	},
++	/* CSID2 */
++	{
++		.clock = { "csid", "csiphy_rx" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000, 480000000 } },
++		.reg = { "csid2" },
++		.interrupt = { "csid2" },
++		.csid = {
++			.id = 2,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_900,
++			.formats = &csid_formats_gen2
++		}
++	},
++	/* CSID_LITE0 */
++	{
++		.clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000, 480000000 } },
++		.reg = { "csid_lite0" },
++		.interrupt = { "csid_lite0" },
++		.csid = {
++			.id = 3,
++			.is_lite = true,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_900,
++			.formats = &csid_formats_gen2
++		}
++	},
++	/* CSID_LITE1 */
++	{
++		.clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000, 480000000 } },
++		.reg = { "csid_lite1" },
++		.interrupt = { "csid_lite1" },
++		.csid = {
++			.id = 4,
++			.is_lite = true,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_900,
++			.formats = &csid_formats_gen2
++		}
++	},
++	/* CSID_LITE2 */
++	{
++		.clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000, 480000000 } },
++		.reg = { "csid_lite2" },
++		.interrupt = { "csid_lite2" },
++		.csid = {
++			.id = 5,
++			.is_lite = true,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_900,
++			.formats = &csid_formats_gen2
++		}
++	},
++	/* CSID_LITE3 */
++	{
++		.clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000, 480000000 } },
++		.reg = { "csid_lite3" },
++		.interrupt = { "csid_lite3" },
++		.csid = {
++			.id = 6,
++			.is_lite = true,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_900,
++			.formats = &csid_formats_gen2
++		}
++	},
++	/* CSID_LITE4 */
++	{
++		.clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000, 480000000 } },
++		.reg = { "csid_lite4" },
++		.interrupt = { "csid_lite4" },
++		.csid = {
++			.id = 7,
++			.is_lite = true,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_900,
++			.formats = &csid_formats_gen2
++		}
++	},
++	/* CSID_LITE5 */
++	{
++		.clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000, 480000000 } },
++		.reg = { "csid_lite5" },
++		.interrupt = { "csid_lite5" },
++		.csid = {
++			.id = 8,
++			.is_lite = true,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_900,
++			.formats = &csid_formats_gen2
++		}
++	},
++	/* CSID_LITE6 */
++	{
++		.clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000, 480000000 } },
++		.reg = { "csid_lite6" },
++		.interrupt = { "csid_lite6" },
++		.csid = {
++			.id = 9,
++			.is_lite = true,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_900,
++			.formats = &csid_formats_gen2
++		}
++	},
++	/* CSID_LITE7 */
++	{
++		.clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000, 480000000 } },
++		.reg = { "csid_lite7" },
++		.interrupt = { "csid_lite7" },
++		.csid = {
++			.id = 10,
++			.is_lite = true,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_900,
++			.formats = &csid_formats_gen2
++		}
++	},
++	/* CSID_LITE8 */
++	{
++		.clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000, 480000000 } },
++		.reg = { "csid_lite8" },
++		.interrupt = { "csid_lite8" },
++		.csid = {
++			.id = 11,
++			.is_lite = true,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_900,
++			.formats = &csid_formats_gen2
++		}
++	},
++	/* CSID_LITE9 */
++	{
++		.clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
++		.clock_rate = { { 400000000, 480000000 },
++				{ 400000000, 480000000 } },
++		.reg = { "csid_lite9" },
++		.interrupt = { "csid_lite9" },
++		.csid = {
++			.id = 12,
++			.is_lite = true,
++			.parent_dev_ops = &vfe_parent_dev_ops,
++			.hw_ops = &csid_ops_900,
++			.formats = &csid_formats_gen2
++		}
++	}
++};
++
++static const struct camss_subdev_resources vfe_res_nord[] = {
++	/* VFE0 - IFE Full */
++	{
++		.clock = { "vfe0_fast_ahb", "vfe0", "cpas_vfe0",
++			   "camnoc_rt_axi", "qdss_debug_xo" },
++		.clock_rate = { { 0 },
++				{ 360000000, 480000000, 650000000 },
++				{ 0 },
++				{ 200000000, 400000000 },
++				{ 0 } },
++		.reg = { "vfe0" },
++		.interrupt = { "vfe0" },
++		.vfe = {
++			.line_num = 3,
++			.has_pd = true,
++			.pd_name = "ife0",
++			.hw_ops = &vfe_ops_900,
++			.formats_rdi = &vfe_formats_rdi_845,
++			.formats_pix = &vfe_formats_pix_845
++		}
++	},
++	/* VFE1 - IFE Full */
++	{
++		.clock = { "vfe1_fast_ahb", "vfe1", "cpas_vfe1",
++			   "camnoc_rt_axi", "qdss_debug_xo" },
++		.clock_rate = { { 0 },
++				{ 360000000, 480000000, 650000000 },
++				{ 0 },
++				{ 200000000, 400000000 },
++				{ 0 } },
++		.reg = { "vfe1" },
++		.interrupt = { "vfe1" },
++		.vfe = {
++			.line_num = 3,
++			.has_pd = true,
++			.pd_name = "ife1",
++			.hw_ops = &vfe_ops_900,
++			.formats_rdi = &vfe_formats_rdi_845,
++			.formats_pix = &vfe_formats_pix_845
++		}
++	},
++	/* VFE2 - IFE Full */
++	{
++		.clock = { "vfe2_fast_ahb", "vfe2", "cpas_vfe2",
++			   "camnoc_rt_axi", "qdss_debug_xo" },
++		.clock_rate = { { 0 },
++				{ 360000000, 480000000, 650000000 },
++				{ 0 },
++				{ 200000000, 400000000 },
++				{ 0 } },
++		.reg = { "vfe2" },
++		.interrupt = { "vfe2" },
++		.vfe = {
++			.line_num = 3,
++			.has_pd = true,
++			.pd_name = "ife2",
++			.hw_ops = &vfe_ops_900,
++			.formats_rdi = &vfe_formats_rdi_845,
++			.formats_pix = &vfe_formats_pix_845
++		}
++	},
++	/* VFE_LITE0 - IFE Lite */
++	{
++		.clock = { "vfe_lite_ahb", "vfe_lite", "cpas_vfe_lite",
++			   "camnoc_rt_axi", "qdss_debug_xo" },
++		.clock_rate = { { 0 },
++				{ 300000000, 400000000, 480000000 },
++				{ 0 },
++				{ 200000000, 400000000 },
++				{ 0 } },
++		.reg = { "vfe_lite0" },
++		.interrupt = { "vfe_lite0" },
++		.vfe = {
++			.line_num = 4,
++			.is_lite = true,
++			.hw_ops = &vfe_ops_900,
++			.formats_rdi = &vfe_formats_rdi_845,
++			.formats_pix = &vfe_formats_pix_845
++		}
++	},
++	/* VFE_LITE1 - IFE Lite */
++	{
++		.clock = { "vfe_lite_ahb", "vfe_lite", "cpas_vfe_lite",
++			   "camnoc_rt_axi", "qdss_debug_xo" },
++		.clock_rate = { { 0 },
++				{ 300000000, 400000000, 480000000 },
++				{ 0 },
++				{ 200000000, 400000000 },
++				{ 0 } },
++		.reg = { "vfe_lite1" },
++		.interrupt = { "vfe_lite1" },
++		.vfe = {
++			.line_num = 4,
++			.is_lite = true,
++			.hw_ops = &vfe_ops_900,
++			.formats_rdi = &vfe_formats_rdi_845,
++			.formats_pix = &vfe_formats_pix_845
++		}
++	},
++	/* VFE_LITE2 - IFE Lite */
++	{
++		.clock = { "vfe_lite_ahb", "vfe_lite", "cpas_vfe_lite",
++			   "camnoc_rt_axi", "qdss_debug_xo" },
++		.clock_rate = { { 0 },
++				{ 300000000, 400000000, 480000000 },
++				{ 0 },
++				{ 200000000, 400000000 },
++				{ 0 } },
++		.reg = { "vfe_lite2" },
++		.interrupt = { "vfe_lite2" },
++		.vfe = {
++			.line_num = 4,
++			.is_lite = true,
++			.hw_ops = &vfe_ops_900,
++			.formats_rdi = &vfe_formats_rdi_845,
++			.formats_pix = &vfe_formats_pix_845
++		}
++	},
++	/* VFE_LITE3 - IFE Lite */
++	{
++		.clock = { "vfe_lite_ahb", "vfe_lite", "cpas_vfe_lite",
++			   "camnoc_rt_axi", "qdss_debug_xo" },
++		.clock_rate = { { 0 },
++				{ 300000000, 400000000, 480000000 },
++				{ 0 },
++				{ 200000000, 400000000 },
++				{ 0 } },
++		.reg = { "vfe_lite3" },
++		.interrupt = { "vfe_lite3" },
++		.vfe = {
++			.line_num = 4,
++			.is_lite = true,
++			.hw_ops = &vfe_ops_900,
++			.formats_rdi = &vfe_formats_rdi_845,
++			.formats_pix = &vfe_formats_pix_845
++		}
++	},
++	/* VFE_LITE4 - IFE Lite */
++	{
++		.clock = { "vfe_lite_ahb", "vfe_lite", "cpas_vfe_lite",
++			   "camnoc_rt_axi", "qdss_debug_xo" },
++		.clock_rate = { { 0 },
++				{ 300000000, 400000000, 480000000 },
++				{ 0 },
++				{ 200000000, 400000000 },
++				{ 0 } },
++		.reg = { "vfe_lite4" },
++		.interrupt = { "vfe_lite4" },
++		.vfe = {
++			.line_num = 4,
++			.is_lite = true,
++			.hw_ops = &vfe_ops_900,
++			.formats_rdi = &vfe_formats_rdi_845,
++			.formats_pix = &vfe_formats_pix_845
++		}
++	},
++	/* VFE_LITE5 - IFE Lite */
++	{
++		.clock = { "vfe_lite_ahb", "vfe_lite", "cpas_vfe_lite",
++			   "camnoc_rt_axi", "qdss_debug_xo" },
++		.clock_rate = { { 0 },
++				{ 300000000, 400000000, 480000000 },
++				{ 0 },
++				{ 200000000, 400000000 },
++				{ 0 } },
++		.reg = { "vfe_lite5" },
++		.interrupt = { "vfe_lite5" },
++		.vfe = {
++			.line_num = 4,
++			.is_lite = true,
++			.hw_ops = &vfe_ops_900,
++			.formats_rdi = &vfe_formats_rdi_845,
++			.formats_pix = &vfe_formats_pix_845
++		}
++	},
++	/* VFE_LITE6 - IFE Lite */
++	{
++		.clock = { "vfe_lite_ahb", "vfe_lite", "cpas_vfe_lite",
++			   "camnoc_rt_axi", "qdss_debug_xo" },
++		.clock_rate = { { 0 },
++				{ 300000000, 400000000, 480000000 },
++				{ 0 },
++				{ 200000000, 400000000 },
++				{ 0 } },
++		.reg = { "vfe_lite6" },
++		.interrupt = { "vfe_lite6" },
++		.vfe = {
++			.line_num = 4,
++			.is_lite = true,
++			.hw_ops = &vfe_ops_900,
++			.formats_rdi = &vfe_formats_rdi_845,
++			.formats_pix = &vfe_formats_pix_845
++		}
++	},
++	/* VFE_LITE7 - IFE Lite */
++	{
++		.clock = { "vfe_lite_ahb", "vfe_lite", "cpas_vfe_lite",
++			   "camnoc_rt_axi", "qdss_debug_xo" },
++		.clock_rate = { { 0 },
++				{ 300000000, 400000000, 480000000 },
++				{ 0 },
++				{ 200000000, 400000000 },
++				{ 0 } },
++		.reg = { "vfe_lite7" },
++		.interrupt = { "vfe_lite7" },
++		.vfe = {
++			.line_num = 4,
++			.is_lite = true,
++			.hw_ops = &vfe_ops_900,
++			.formats_rdi = &vfe_formats_rdi_845,
++			.formats_pix = &vfe_formats_pix_845
++		}
++	},
++	/* VFE_LITE8 - IFE Lite */
++	{
++		.clock = { "vfe_lite_ahb", "vfe_lite", "cpas_vfe_lite",
++			   "camnoc_rt_axi", "qdss_debug_xo" },
++		.clock_rate = { { 0 },
++				{ 300000000, 400000000, 480000000 },
++				{ 0 },
++				{ 200000000, 400000000 },
++				{ 0 } },
++		.reg = { "vfe_lite8" },
++		.interrupt = { "vfe_lite8" },
++		.vfe = {
++			.line_num = 4,
++			.is_lite = true,
++			.hw_ops = &vfe_ops_900,
++			.formats_rdi = &vfe_formats_rdi_845,
++			.formats_pix = &vfe_formats_pix_845
++		}
++	},
++	/* VFE_LITE9 - IFE Lite */
++	{
++		.clock = { "vfe_lite_ahb", "vfe_lite", "cpas_vfe_lite",
++			   "camnoc_rt_axi", "qdss_debug_xo" },
++		.clock_rate = { { 0 },
++				{ 300000000, 400000000, 480000000 },
++				{ 0 },
++				{ 200000000, 400000000 },
++				{ 0 } },
++		.reg = { "vfe_lite9" },
++		.interrupt = { "vfe_lite9" },
++		.vfe = {
++			.line_num = 4,
++			.is_lite = true,
++			.hw_ops = &vfe_ops_900,
++			.formats_rdi = &vfe_formats_rdi_845,
++			.formats_pix = &vfe_formats_pix_845
++		}
++	}
++};
++
++static const struct resources_icc icc_res_nord[] = {
++	{
++		.name = "ahb",
++		.icc_bw_tbl.avg = 150000,
++		.icc_bw_tbl.peak = 300000,
++	},
++	/* Based on 4096 x 3072 30 FPS 2496 Mbps mode */
++	{
++		.name = "hf_mnoc",
++		.icc_bw_tbl.avg = 471860,
++		.icc_bw_tbl.peak = 925857,
++	}
++};
++
+ static const struct camss_subdev_resources csiphy_res_2290[] = {
+ 	/* CSIPHY0 */
+ 	{
+@@ -6251,6 +6749,21 @@ static const struct camss_resources msm8996_resources = {
+ 	.vfe_num = ARRAY_SIZE(vfe_res_8x96),
+ };
+ 
++static const struct camss_resources nord_resources = {
++	.version = CAMSS_NORD,
++	.pd_name = "top",
++	.pm_clks = { "cpas_fast_ahb", "cpas_ahb", "gcc_axi_hf" },
++	.tpg_res = tpg_res_nord,
++	.csid_res = csid_res_nord,
++	.vfe_res = vfe_res_nord,
++	.icc_res = icc_res_nord,
++	.icc_path_num = ARRAY_SIZE(icc_res_nord),
++	.csiphy_num = 5,
++	.tpg_num = ARRAY_SIZE(tpg_res_nord),
++	.csid_num = ARRAY_SIZE(csid_res_nord),
++	.vfe_num = ARRAY_SIZE(vfe_res_nord),
++};
++
+ static const struct camss_resources qcm2290_resources = {
+ 	.version = CAMSS_2290,
+ 	.pm_clks = { "top_ahb", "ahb", "axi" },
+@@ -6465,6 +6978,7 @@ static const struct of_device_id camss_dt_match[] = {
+ 	{ .compatible = "qcom,msm8939-camss", .data = &msm8939_resources },
+ 	{ .compatible = "qcom,msm8953-camss", .data = &msm8953_resources },
+ 	{ .compatible = "qcom,msm8996-camss", .data = &msm8996_resources },
++	{ .compatible = "qcom,nord-camss", .data = &nord_resources },
+ 	{ .compatible = "qcom,qcm2290-camss", .data = &qcm2290_resources },
+ 	{ .compatible = "qcom,qcs8300-camss", .data = &qcs8300_resources },
+ 	{ .compatible = "qcom,sa8775p-camss", .data = &sa8775p_resources },
+diff --git a/drivers/media/platform/qcom/camss/camss.h b/drivers/media/platform/qcom/camss/camss.h
+index 734023839abe9ec6a89b1a5c2a0bd5e545846c0e..7dda5647b8efd03cc5f2d80598ff313385924635 100644
+--- a/drivers/media/platform/qcom/camss/camss.h
++++ b/drivers/media/platform/qcom/camss/camss.h
+@@ -98,6 +98,7 @@ enum camss_version {
+ 	CAMSS_8650,
+ 	CAMSS_8775P,
+ 	CAMSS_KAANAPALI,
++	CAMSS_NORD,
+ 	CAMSS_X1E80100,
+ 	CAMSS_X1P42100,
+ };
 
 -- 
 2.34.1
