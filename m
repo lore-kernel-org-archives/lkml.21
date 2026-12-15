@@ -1,102 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797321274;
-	b=EZtHaewuiyjXeCSkyy6U2z8bG4b4wcb04GHh9bFed7dJgCpGUd31cSIhyS6Kvq1PJyft
-	 BcdVjtNuJnjmrOMtpGSRpfZjXGJyAxenHK1b85zbJz6wSs0nHYcH/uUnyBFhaopPpKxW4
-	 Sv+jEc4kZnNjUtW4Q+jidYw83Chm1AAIriJ/11AB0IvPOy9m94KsjL7q3tNnShGUgInEW
-	 h8vr3cYGQCVS1NFm1p7ZIUG8UD0s9nT0O04u08IgQxV5HK6tDVFUgqHAtGFHGRW6Gu8iK
-	 tyC+TlM3QmDfnOBo7+FT65u0KWSjEfoS2xBavWBbluZvN17y2VbgyjweW7JbDU8jnIw==
+	t=1797321286;
+	b=Gv2x5cxBF1IGM5MP9KhN3TWRYei2g0uEkmr/KymW+bXC6U4NTm1IUpeZetbsZMny5aMI
+	 R4Px/ojyP/65DVeDOMaekE2hU5/c6r2T/KqI/CBKP78lhfYHBzWObY7cyavP/DuxtdhMs
+	 hj1oHnL0V4gcfwVbcEgkQhFCMyosaKYH1p4rq2n3PrMhXMLMHlRq2CEEfDZXC5tRYPKcc
+	 /1Pw44QP7dw3hasOKY2qoLk+Y1g7WwNtwx0mkVTw8dUFviW5Az1pCTnRpJWnmq+SwYj5n
+	 iW91TUomAbFlMrqVAOzITo/biDhSmGeDGDRMeQBuFi2+PunGJKmtaRlgY1VyyF1OfRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797321274;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Score:
-	 X-Spamd-Result:X-Spam-Level;
-	bh=oiMUmCrwIROvuIORBVmCfoUBKPRGolL5aJ4eiORmQEU=;
-	b=XUCR4zp7BzAd9nP001q+kjTVaHTYem8kddvjuKZXcHCxLLHpgr2MPQfGarm1TNvVxcGS
-	 f+5cVYZ+dDJ/JIKlcbWy75xNee65znQDPCP3Grpk1sImAZLouYjNZx7pZIpxMHSWME/Cz
-	 iklnlmIpHdzWmYy+Y1i1E435WyxriyLLYlmPDxD90zc2H4awrM6QRTxPa4QNhO/DCCLH/
-	 kThEuAoJiuFO4B2lUUHGCPCN0LVF4QfR6yjAGhUTAou+ZFCItLT0vkfLZZ8GvR19aKc8J
-	 3/B7YgQC0KSowh5T1DwEKw6Fo9leQl1HknmTO6+tq2p007ReQRj9jYkrLTe7fcj+jNg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797321286;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=stlWU/p4LFuUOvj/aj5zfLfRaCYM84yGxYntHbGZapM=;
+	b=UbjbyFbVli5izIuKcsJ73mauyVVCYos9NkMGsnynXKKH2UYUTL08rq1hVIHxgNWfovbn
+	 y+7xSJg6IXV7jhsZ3r5v9njJo+z004pWRJLbsml7mPznsAHS18G5HyWh2OsKF5BuEpWbq
+	 hvN0SLxjfpy05z2LeSWTC6RNI9Hbadw5wPVbhf/H628+uD5rMe9+az7zcSpnTN0bt7Flc
+	 2eYkuMSNA0mRC3yz9cy4fSD2thT10UQ5FaCakR9Y4ERMx9z6kb04iIlnRRtVdPfGDchMt
+	 YPY430r8EI4kwZ6rtDZjfK9fBd7O6X6DyCl0FmS42zjt4z8Koex0heWR4NMzwJOADsQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.de;
-	spf=pass smtp.mailfrom=suse.de;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=G0IxWqYz;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=JmMKrS3s;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=G0IxWqYz;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=JmMKrS3s;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B5F4606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:54:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B5F4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="ALbR/fjN";
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 664C7606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:54:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 664C7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=G0IxWqYz;
-	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=JmMKrS3s;
-	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=G0IxWqYz;
-	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=JmMKrS3s
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id 80B801F385;
-	Tue, 15 Dec 2026 07:54:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797321272; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=oiMUmCrwIROvuIORBVmCfoUBKPRGolL5aJ4eiORmQEU=;
-	b=G0IxWqYzPKEKS32ZfpfujuydtwlCv053nH5texQrYIzja1JiidpyezpXy2GZHfKHZ+H7cv
-	H4FUffoe+82tRrI70iArKQCC3W7FJlJYBb+tC5aJetGzq7JAgqTyBzJCb65/1mNy+/OtOl
-	+CO4mheMHNkWK4UVxVQ231ERhilf6TU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797321272;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=oiMUmCrwIROvuIORBVmCfoUBKPRGolL5aJ4eiORmQEU=;
-	b=JmMKrS3seyZJUJj+ZSLZxCviOfcVY5rP2fTaBessUbo6Ap9QWZ6NeY2GNC2gCni0Ex9+F7
-	VqUNKXNbTk8IoYAQ==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
-	t=1797321272; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=oiMUmCrwIROvuIORBVmCfoUBKPRGolL5aJ4eiORmQEU=;
-	b=G0IxWqYzPKEKS32ZfpfujuydtwlCv053nH5texQrYIzja1JiidpyezpXy2GZHfKHZ+H7cv
-	H4FUffoe+82tRrI70iArKQCC3W7FJlJYBb+tC5aJetGzq7JAgqTyBzJCb65/1mNy+/OtOl
-	+CO4mheMHNkWK4UVxVQ231ERhilf6TU=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
-	s=susede2_ed25519; t=1797321272;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=oiMUmCrwIROvuIORBVmCfoUBKPRGolL5aJ4eiORmQEU=;
-	b=JmMKrS3seyZJUJj+ZSLZxCviOfcVY5rP2fTaBessUbo6Ap9QWZ6NeY2GNC2gCni0Ex9+F7
-	VqUNKXNbTk8IoYAQ==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1B80413408;
-	Tue, 15 Dec 2026 07:54:32 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id EA61ATjyIGshRAAAD6G6ig
-	(envelope-from <hare@suse.de>); Tue, 15 Dec 2026 07:54:32 +0000
-Message-ID: <c3f1d371-65fa-47c2-9347-d0a03eb40523@suse.de>
-Date: Tue, 15 Dec 2026 08:54:31 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=ALbR/fjN
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7ED061692;
+	Mon, 14 Dec 2026 23:54:41 -0800 (PST)
+Received: from [10.57.91.191] (unknown [10.57.91.191])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DF1953F632;
+	Mon, 14 Dec 2026 23:54:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797321284; bh=isWsuEZddxtpTF+fiz9l61E8nwSfzg6Mn27PeJ5X36Y=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=ALbR/fjNkO/b1Ohbf04R6nXD24tdBLo2qkEonNONzv66xBQtftvNmGoDEnSO4jBbg
+	 Va+niSNB57JPuwhXvCup5f2UckhS6MxvGeIfw1A/swXCpkBIw9qSUU5esjFDNoKb99
+	 cPpQRXWw07CqZ8FuroVad/8EKgCh7p3b+ciPDp0M=
+Message-ID: <57ee90dd-dab6-438f-bd88-f77643e5954d@arm.com>
+Date: Tue, 15 Dec 2026 07:54:30 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,59 +54,82 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] nvme-tcp: copy data if splicing it fails
-To: Chris Mason <mason@kernel.org>, Christoph Hellwig <hch@lst.de>
-Cc: Keith Busch <kbusch@kernel.org>, Sagi Grimberg <sagi@grimberg.me>,
- Jens Axboe <axboe@kernel.dk>, linux-nvme@lists.infradead.org,
- "David Hildenbrand (Arm)" <david@kernel.org>, Josef Bacik <josef@bacik.io>,
- Hannes Reinecke <hare@kernel.org>, linux-kernel@vger.kernel.org
-References: <20261214113736.31744-1-mason@kernel.org>
- <20261214113736.31744-2-mason@kernel.org> <20261214150717.GA3494@lst.de>
- <7968d151-1981-4b2a-8fce-66b0f2260252@app.fastmail.com>
-Content-Language: en-US
-From: Hannes Reinecke <hare@suse.de>
-In-Reply-To: <7968d151-1981-4b2a-8fce-66b0f2260252@app.fastmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-Spam-Flag: NO
-X-Spam-Score: -13.29
-X-Spamd-Result: default: False [-13.29 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-0.998];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	XM_UA_NO_VERSION(0.01)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
-	MIME_TRACE(0.00)[0:+];
-	ARC_NA(0.00)[];
-	RCVD_TLS_ALL(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	FROM_EQ_ENVFROM(0.00)[];
-	TO_DN_SOME(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	RCPT_COUNT_SEVEN(0.00)[10];
-	MID_RHS_MATCH_FROM(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email]
-X-Spam-Level: 
+Subject: Re: [PATCH v2 11/13] MAINTAINERS: remove inactive THP reviewers
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Miaohe Lin
+ <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>,
+ David Hildenbrand <david@kernel.org>, John Hubbard <jhubbard@nvidia.com>,
+ Peter Xu <peterx@redhat.com>, Xu Xin <xu.xin@linux.dev>,
+ Chengming Zhou <chengming.zhou@linux.dev>, Kairui Song <kasong@tencent.com>,
+ Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Michal Hocko <mhocko@kernel.org>, David Rientjes <rientjes@google.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>,
+ Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Dev Jain <dev.jain@arm.com>, Lance Yang <lance.yang@linux.dev>,
+ Usama Arif <usama.arif@linux.dev>, Kiryl Shutsemau <kas@kernel.org>,
+ Dennis Zhou <dennis@kernel.org>, Tejun Heo <tj@kernel.org>,
+ Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed <yosry@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Suren Baghdasaryan <surenb@google.com>,
+ Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
+ Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>
+Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org
+References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
+ <20261214-cleanup-inactive-mm-maintainers-v2-11-01225afefe67@kernel.org>
+From: Ryan Roberts <ryan.roberts@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-11-01225afefe67@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On 12/14/26 4:37 PM, Chris Mason wrote:
-> On Mon, Dec 14, 2026, at 10:07 AM, Christoph Hellwig wrote:
->> So we're not getting the proper networking fix for this?
+On 14/12/2026 10:13, Lorenzo Stoakes (ARM) wrote:
+> Over the past 12 months 624 series touched the THP entry, drawing 3,696
+> replies.
 > 
-> Maybe I misunderstood, I thought you wanted this form first
- > and the networking one as a fixup.  I'm happy to send only the
- > networking bits.>
-Yes, please. This 'sendpage_ok()' magic should go away, and should
-be handled in the network layer.
+> Ryan Roberts - 7 replies.
 
-Cheers,
+I guess the stats don't lie... Right now I don't have much capacity for review -
+I hope that changes in the future. For my entry:
 
-Hannes
--- 
-Dr. Hannes Reinecke                  Kernel Storage Architect
-hare@suse.de                                +49 911 74053 688
-SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
-HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
+Reviewed-by: Ryan Roberts <ryan.roberts@arm.com>
+
+
+
+> Liam R. Howlett - 10 replies.
+> 
+> Remove both as reviewers.
+> 
+> Acked-by: Zi Yan <ziy@nvidia.com>
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
+> ---
+>  MAINTAINERS | 2 --
+>  1 file changed, 2 deletions(-)
+> 
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index 2a4c25b31a9c..9a0fedd51f5f 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -17894,9 +17894,7 @@ MEMORY MANAGEMENT - THP (TRANSPARENT HUGE PAGE)
+>  M:	David Hildenbrand <david@kernel.org>
+>  M:	Zi Yan <ziy@nvidia.com>
+>  R:	Baolin Wang <baolin.wang@linux.alibaba.com>
+> -R:	Liam R. Howlett <liam@infradead.org>
+>  R:	Nico Pache <nico.pache@linux.dev>
+> -R:	Ryan Roberts <ryan.roberts@arm.com>
+>  R:	Dev Jain <dev.jain@arm.com>
+>  R:	Barry Song <baohua@kernel.org>
+>  R:	Lance Yang <lance.yang@linux.dev>
+> 
+
