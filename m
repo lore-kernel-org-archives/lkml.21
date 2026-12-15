@@ -1,146 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.58
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797324304;
-	b=FdZ46Bg1j6ZWVbcWfwoKXGJMoi7kpRb1i/cDoXey0JI2qxkdstCIU+nZPYt1MPBHaJAJ
-	 ipE4q3A+fWH1cpXabKLuFPR/ouX3UxElSFJDI9F8WcmbQhjURkalHA25P50BYA5L8XLke
-	 Vxq3Gvi808446kfFFLnfJMfxXG4ELGh2t4lzYlMv12VnWbs3kCbdXE6Ztokb9yWawz3db
-	 dLWJyu5zh/7LjrAZjOs3YH2dYwD6x0BBQ7HQRAhTuLCWH7hkzPpAthJA0tM8gXo7m5TYY
-	 tGg+t86UTTNS1dkgr+p+oPNpnrGyjCFV1LlR6gXxM6p9E+g7PoaRpv1vI9KTL6bB5hg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324304;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=9U8Vs7uZYJDVJYxbWrTSCEMASsE0cWXon5uIJsugHdM=;
-	b=JdjPPjKHNjWJQ1pX3QYtFi9MRz0STCFS7T5fJKDD+pmD/uowdgkbfzEn7UeJ2p7KW/SG
-	 uGF4uVPo8HhQMO8nLA7qEggYzxUn8QQcnBUaQ0LvKEUoPwCoa+yU1PrmY+UJcxzy/mcO2
-	 IdPjijBEBBwecOgKKVCCO/7KLfY6aNlMIb1P1W4VG6C7hgeNCZvgGsbyK8kzB3WyYnwTc
-	 4a9pSdGQzki2DdNgknXRP9KI7aktjnsZFSc6gF2AFwSE7apPU2Vhi0T/a0ZizXOCf53AR
-	 smZmpvegHSEhMqpIRjnLounJlU/P9nJU+n1Vjjv2BIQGrrynKVK3YS6PqGDYtH9Qudg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b="FFLWQKa/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.52.58
-Received: from BL2PR02CU003.outbound.protection.outlook.com (mail-eastusazon11011058.outbound.protection.outlook.com [52.101.52.58])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797324351;
+	b=d3TydFf6sryJoYgpoASni6ew2xy0/ETJRg7Bii9OBineOJaBjkJlfqlt/pDU1iaD4ZnU
+	 PpdMKY0hAjyNpXJiSJrXmA8rJjFK/CWFIGx7lnn5UMJBxeA1Meyl03XxubWo774B1Ch76
+	 qVh2uUW+G5znBwwRlRVU1UizMz/T0Tu3MwWr6yz5uW0BrW9tj7gUeevuGzMvnzFiQEBMk
+	 mp7eAPVRSnlGdNCTQibhQ1uATmLvpoL6fJqn5AQxYy4HFck1Hw2FAHoX4ItQhP92yN22m
+	 7RW9yMsYxjZp12FRva25kMEjMm8TSJxe9iwHub8B7jpqKSr8nY/VWyIZH/sf+dYnnEg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324351;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Reinject:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Ia47f2Tk2LFAL6TFVdwOz7bmWaDCcb09EHiZEEfZeww=;
+	b=Ys5Nc3TWYu+koYpAgzE31j+iyBCYrYHkUDPAPfgJdR0+wjILkhZhZSfPW+K6G1QVaM1d
+	 HHW20R2OnC3Iw3mVSiV2KkcKEcLQKKDND8PzEVoEk1IcED076A1X/no9RF8pfPUf688yx
+	 srzLgs6o9ipBhn4rvozQFlJrStRn7JEPsxH3c3tdUUPBHQqxOix+gC5NZZvxxL/J5yA5g
+	 MSVhJeLDrRTkfY6w+NYjvyO/AGbLDmRSqKzi0eJqPY5xzZsL145WC5nldr2CGVrSpKfNa
+	 HOihi8cgOwzr/cjF6aqxHeJeHw57ldQhnzTAo+eKpcbY+gO98FLkCKM3AYvtcvlUfdA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=CC9azs65;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1562F606A322;
-	Tue, 15 Dec 2026 08:45:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1562F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63029606A31D;
+	Tue, 15 Dec 2026 08:45:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63029606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=FFLWQKa/
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dnhHGWxkv/2ja1eRc3qaf5UmnesBPC/K9mBw70xo0MdbxKlJI8cko69r2EAUBG+QwRPqQmb85WDGb66MsRAlyv36Ne9h3hMS6/ZpSHs4sOZdMozFBJRLc3ZzMVn3V2FMfCZTpqQA/Y65RQiRutZ+w5EDGz0NqzeNj+GyQJ6Gg3YvfigBSWBiTXRmSp4qoo0cjy5InqvQVZ3/l7bUBw7gPX75CGMFRzAcccI4GPGN4u9hPC/eqmqi/JGvDMURSi+cxlDnWBZYjdVFu2F++lOlyZyzNIeGo/rxaQKLUalusEYUoh8GJw4XwPfeBhEvDl8HKgaPM591kK5LU+9XhoDZWA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=9U8Vs7uZYJDVJYxbWrTSCEMASsE0cWXon5uIJsugHdM=;
- b=la4hBGrFceXsNjXC8pkbXbnnutUG1x9aYda09zdB4Qc7FnUBnRUtEkGrhvMhZBHkeCQPL0BMXxcZY5areqALRxngB9IxdVEVo6p6RhA9OpUBRdEtJ0xjepJaagMj/2EAKSuYTQoRBY9KsUq6BwD+/0AmSLbPE3rFEPUurVNNq+Ir44cb5JKQVni3Ty1l2J+aGvLHyz7lmzDg+MIkS1zoD36CF+71ldGV6ezkOjZhHkylcAKn6+d247VN/YGgi9eJ/nELwwO4k9GdDTF2E6oBtPnn0NrDgvCNnEPml1Q4yN7NatZsHvuWPw7A8onO+H+uq3bb/OlOlS0+ZTgtggQqxg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=9U8Vs7uZYJDVJYxbWrTSCEMASsE0cWXon5uIJsugHdM=;
- b=FFLWQKa/IpN7U13+5EWmwRNtmOIIpQA720jwOdrOq8muDBfPa/ngcKSyQQZcJwTOPJDwLCmbS/cRGYsXblCi2acVL4hlFS1tJM85MEsx9lCrr/RTaKzYJeiMXCk3EjrQ4bNbi1MwAMOWLJjDZqx8zweDkkhcVBlwHV1LqamdLdM=
-Received: from PH0SPRMB0091.namprd12.prod.outlook.com (2603:10b6:510:2a3::9)
- by SJ0PR12MB7459.namprd12.prod.outlook.com (2603:10b6:a03:48d::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 08:45:00 +0000
-Received: from PH0SPRMB0091.namprd12.prod.outlook.com
- ([fe80::6a7e:1c1f:2fec:2f46]) by PH0SPRMB0091.namprd12.prod.outlook.com
- ([fe80::6a7e:1c1f:2fec:2f46%6]) with mapi id 15.21.0688.013; Tue, 15 Dec 2026
- 08:45:00 +0000
-From: "Zhang, Yifan" <Yifan1.Zhang@amd.com>
-To: "bhelgaas@google.com" <bhelgaas@google.com>, "Deucher, Alexander"
-	<Alexander.Deucher@amd.com>
-CC: "amd-gfx@lists.freedesktop.org" <amd-gfx@lists.freedesktop.org>,
-	"linux-pci@vger.kernel.org" <linux-pci@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "Deucher,
- Alexander" <Alexander.Deucher@amd.com>
-Subject: RE: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe
- switch upstream port
-Thread-Topic: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe
- switch upstream port
-Thread-Index: AQHdhiUH3HPcPohr3U6qHZGnO1BNebdd1Fiw
-Date: Tue, 15 Dec 2026 08:45:00 +0000
-Message-ID:
- <PH0SPRMB00912111BB38EBB38B39F05EC15F2@PH0SPRMB0091.namprd12.prod.outlook.com>
-References: <20261207082844.3937459-1-yifan1.zhang@amd.com>
-In-Reply-To: <20261207082844.3937459-1-yifan1.zhang@amd.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
- MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Enabled=True;MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_SetDate=2026-12-15T08:43:49.0000000Z;MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Name=AMD
- Public
- v26;MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_ContentBits=3;MSIP_Label_2d0b1989-8fc8-4a69-bcac-d46889461ba5_Method=Privileged
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: PH0SPRMB0091:EE_|SJ0PR12MB7459:EE_
-x-ms-office365-filtering-correlation-id: 2a423287-1de8-45bf-0dd3-08df5a87b474
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|376014|1800799024|366016|11063799006|56012099006|38070700021|22082099003|18002099003|261021121427099003|261102123227099003|261028144727099003|261009223027099003|261026121527099003|261022075727099003|261026140227099003|261022105027099003|10067099003;
-x-microsoft-antispam-message-info:
- FHwDPDBYpoV60w7BK+hzHASS2qpfMorzajHyma27t7TWrnES95Jzxh0wcAcEs9LJtr5ADgzyPhhapl9h0WFVtj9sdgubK5M0NC8P3JmQzGjTrawBRLwk0ToTelBXNJIQa1NQHsDy1y4jCVou+UZPA0HiyKVuzOpv8Mfm+cXLD1ToEzywh+HnNxffZvKKGu2f9pysUaK7IqdSalnTAJBtX0g30BtqBmeh9cMuwkgvsrNpgBArZfAedm9pWSsyC2vbHY0oDXMoxv6c32kVIdosnD1dGH5F9qfHbfAbI5h7m6TOGbxLt9OX0NUCl0bQfGQ5C1Q9l+bQkMrjMBLq/nxrjjDylUt/ieoPXrQ1KRITQhYIo/AABcJJ9p30HxjMQbbkMVeIl1SOoK1sFi/AQhV7t7kxjmPpLsW9J4TjwUoiRr0dwvk9JaeT/hEmcXX7udN+KlFHPV4ydvQZSYG35Wg0B1oCUD3UtCr03wLuEEbIDo3cZlXFB6E+rlx72eNdv6ccWcs24ZD/sBm2dhFYcfox3eNLvDGeBe7HtxvDpqkgbSVH25GoP+akOQfQXBh7a5rzeHHTJOYpt2DuQxK7wR9ObA+lsk0U3u42s5S106q6Ja4vBzByeFnybOUBlRxC7vMr+qKIwKao5PYO5DAI4iFFYtfmJJ3m2t3NK38VxsvuHR/pEt0/I/5rZLrH+kTlScF/r4HaJ+hmk3K25B3nwirEmA8ir4qL6Tb29fklwsE52Vk=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH0SPRMB0091.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(11063799006)(56012099006)(38070700021)(22082099003)(18002099003)(261021121427099003)(261102123227099003)(261028144727099003)(261009223027099003)(261026121527099003)(261022075727099003)(261026140227099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?n8O0OQ8hn1Q6LpufedyOxtO6KslEtfx3mFuaqrxDwSTRAB533jd/nDHNrZHw?=
- =?us-ascii?Q?8DFVzdIR4YBFOspxtURlg+fwJjcGw+ZHle7kF6e1M+zuQkLSxtD+RCbBy9/L?=
- =?us-ascii?Q?PWIu/CoGTXCQLQKDV/4mvj6DMFUBt8IyAxAbH07MCQdalmh+c4gnWcF7p5wo?=
- =?us-ascii?Q?tpuDGUc7vt42iuT5XxIZSWW5eCPmM04VjpTa0QW37YaEizYP1apfpMpu4SIN?=
- =?us-ascii?Q?1wYP8VQsGoIHZHD0SBx+UbM8b74OfUJlQtGs3oLmeQhFkymimjdH22zcKvWW?=
- =?us-ascii?Q?+1lfUqOpSeoPCJr5pahXjzsnf0fRufo8jClAF01XqrKOQr6MY2NTRXKFUejy?=
- =?us-ascii?Q?XCYrcEvidt7+RtjCte9+r7NMx5b+S1gTbOvX+MsOopI44z5XYLyRPHc8AVPn?=
- =?us-ascii?Q?5yu9o3xcqIXpV7au1Q3h4d5+ZdNb/Q/T9A680eAeZLRJad6D1apM8nj1hRx5?=
- =?us-ascii?Q?NkovXcpAZn3Kn38c3nP5gJhMKo/1C64d0siar+0coL7MQV3TCzbrGjSvvFST?=
- =?us-ascii?Q?206y3kGwrdPNaG0pZc2WrqiO5sQc/2mxOHaYpQuTHI8QThvv9VlEnVlk2Afc?=
- =?us-ascii?Q?0OyL4fYWCoAKr+bnKmnz/8IV93mikNKgoLbknbcPH63OStxZWIquJguMRguS?=
- =?us-ascii?Q?J28EHJXrJxqdRuXC07+G1uQvdPlxu9xIf4SiO7c0I1KnpBk/DmRXi2ztOHT2?=
- =?us-ascii?Q?hj/etqBWWf1vu/CsmTEt3EE7uavROOIG1oH4k9rTDRukEq3NFnifkuKhTIsA?=
- =?us-ascii?Q?ujTIfiA/BU4ip+GP6J25iemdNc6Ap6V7HxOTRGVjHCSPfjazB0IJ9P/55Syw?=
- =?us-ascii?Q?EzhUAcyCP3mIpe91DN7f5iyJEDW8WRchl63tf0GwaG3cL+weG4u2KXT9Sukj?=
- =?us-ascii?Q?ekauBXZ08gZOBeptEahVwr1TVc8N+U2uIG2ixLxLAQwug1hjIrwCv4KkUgIz?=
- =?us-ascii?Q?G4WlUakZp/kX/vbvxlnFS3jYNGcx30rNlYo+4Ciu4wlNVZi/pUv+nrJEbrMe?=
- =?us-ascii?Q?Mi11l/8FirRkqZYFGg/HE0KQD5eMlBp8/kINjAA11OijApt2JZk9I/0eN0xv?=
- =?us-ascii?Q?OFrDQW0EktYPaL//oFTqsoDTcitWfZF0dFpLHjkuD3rbiue1tHcHdw/IEI8D?=
- =?us-ascii?Q?Lq3gtHehBXC1iKp6BOvkFuEi87HhafVXpTlRqD0F+v/FfKo7S8GOVYTZ/VCN?=
- =?us-ascii?Q?+xCrIqozCxfHbD3sZU03w2wMa8ZjiVsyso2lpTtR4XHJGSYJyUVyla18jM01?=
- =?us-ascii?Q?jvYF7nBHO2ygzvKaYub4ujhxSVWjF0cyqTRCscz0G0Oyai2fYdlMpvquz1w9?=
- =?us-ascii?Q?D4/LmgSvaqOHqF8dUPni+Sxzh4B+IWC3F9zQrOFcwWP6cRPSRlRdyCAmX2sg?=
- =?us-ascii?Q?6n2Cqj9nE0YRz5xm8QbLzqyVs09ad4O+1SRtPZMQAkJxx3m4LCtlBStaTTOo?=
- =?us-ascii?Q?6Gx8Jwz7+44bg+DU7p4DdPll49Kl3lJAY+4Rra32dBsvlHDEp7JGU9WcSOMq?=
- =?us-ascii?Q?H4hvIiCJ7nU+hYLzdxxFwgyHuRY0Erq1/vQEcdyUeNZdxf8PAVo4mouPlXpz?=
- =?us-ascii?Q?8uEBnSpgQjx0KLFhgn6Kj8V+mdFlKzHrLWysTrza16NdVbm8eLJjwGEKNGln?=
- =?us-ascii?Q?BWR9eM5fEXRcnjOfEcMv52j5k7GBipzbJrllyj1SCNGgZ04UHhQTgWi6gyCV?=
- =?us-ascii?Q?LvnMJws6fd8S830l8s7NN9ItdeOKB8Pe93Xfj0XhKumk5MkF?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=CC9azs65
+Received: from pps.filterd (m0360083.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3U6SD3624780;
+	Tue, 15 Dec 2026 08:45:29 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=Ia47f2Tk2LFAL6TFVdwOz7bmWaDCcb09EHiZEEfZe
+	ww=; b=CC9azs65vjK6qASeaCqdb9yrD0PyxoIXNouzrM1nVyUorri6XjllcVD6e
+	cMYe0PIJP7Ap1dzWx0Ih8GmW86mp297jiWdOeyZYQu6nGKbKwb2XPLDJTIOpOEAG
+	u8aXPoFr1eFB9i46YwgSxGmnHcQNOJVzrM1WmIXFRg/p42ke2/lq5lr47GsSED+I
+	wtARDrBdnnDyJaUC0rDKAB7n/BQf0H1O+OKKCNSXRwTzQ8LM93VgF1eBk8A1f5se
+	xg50eoxysQlCkoQTfNd7Mkpcfy8YNC3LY66eS2kq3UCH5txC+Bm2pW61ryxMJhBV
+	TXlT6xQRsIqjRQroY9PBsLxDgu7uQ==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jhhjpjtra-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 08:45:28 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF8IWFq740338;
+	Tue, 15 Dec 2026 08:45:27 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhjtggeg6-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 08:45:27 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BF8jPDD13042324
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 08:45:26 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id B420558060;
+	Tue, 15 Dec 2026 08:45:25 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1BE055805C;
+	Tue, 15 Dec 2026 08:45:20 +0000 (GMT)
+Received: from li-fc74f8cc-3279-11b2-a85c-ef5828687581.ibm.com (unknown [9.67.122.238])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 08:45:19 +0000 (GMT)
+From: Srish Srinivasan <ssrish@linux.ibm.com>
+To: linux-integrity@vger.kernel.org, keyrings@vger.kernel.org,
+        linuxppc-dev@lists.ozlabs.org
+Cc: maddy@linux.ibm.com, ritesh.list@gmail.com, sshegde@linux.ibm.com,
+        mpe@ellerman.id.au, npiggin@gmail.com, christophe.leroy@csgroup.eu,
+        James.Bottomley@HansenPartnership.com, jarkko@kernel.org,
+        zohar@linux.ibm.com, linux-kernel@vger.kernel.org,
+        linux-security-module@vger.kernel.org, nayna@linux.ibm.com,
+        rnsastry@linux.ibm.com, ssrish@linux.ibm.com
+Subject: [PATCH v7 0/9] Extend PKWM to support user-created wrapping keys
+Date: Tue, 15 Dec 2026 14:15:07 +0530
+Message-ID: <20261215084516.445037-1-ssrish@linux.ibm.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -150,121 +95,143 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: PH0SPRMB0091.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 2a423287-1de8-45bf-0dd3-08df5a87b474
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 08:45:00.4449
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: POpJ9WZDrobwcfrJncl+CMj6zSacNvzKlqQytA5GwxFoqGTZ0lxRuIZphHwyIwY2
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ0PR12MB7459
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Proofpoint-GUID: G9G8QD2aLlyccLTZ-A0934grKLwNoLi4
+X-Authority-Analysis: v=2.4 cv=cZZHPXDM c=1 sm=1 tr=0 ts=6b20fe29 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=iQ6ETzBq9ecOQQE5vZCe:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=nZs6LokO8riUzepm8dwA:9
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfXwj1tjjejovn5
+ 5WeeQqsjeVO3BWoh82PsUs1HQ+Ata8Ody/TPM7vC5TzHQm1hHk8EZsbbpXdf2BDaTfibBrOz9tD
+ +Kg14m89+BuKA9kZgW+94uqtOj2eoaI=
+X-Proofpoint-ORIG-GUID: 7wuFVtPuVLv7PSgngMG3bXNGmC7KIhMY
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX+W9wy7JbnatL
+ 0kkixKqT14QwgseAKIsm/Zligsp9Ni6UTZ66Gdlk2aEcLgWuu0dVfKnAvGkOaACEaFf3/C2ckXC
+ Aq/0rN2hc0lZsPNeGBsNMp0qx0Z3rVXcEg48ecq8Y8uzJps5ju4obUwj6epHQljAwvmCuMFOIYX
+ g6I+Z7/+IABzAfHtYx6EstbQhGcOUgQoRFJ2RuJUnWIrBnu79hHgK7sYFpw6bZNQWiZSHgaYCDA
+ f5tDLWEsd6KCuARbHpnswtBIxzvcYhgWnIxL/Q7eRPzMqm4MJe+DTsKSGwGAmPj40KzpDils5Zx
+ aZrcF24Q4izh4075AedvEUgKyK15Pmtpt2QdZ+SZrqpihZO0qj8LYSUpJpbKmg68zcqa1F41Kw7
+ 8zMLmy0WBoenkTop25xlHsyROWYMsCsgoUUi8fWc5zoeoJYzPcr12vwc8atJ5SYOqUM/3qESb56
+ JV1gXD9yYyfGc/jWvtg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 lowpriorityscore=0 phishscore=0 priorityscore=1501 adultscore=0
+ spamscore=0 impostorscore=0 bulkscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150033
 
-Public
+The PKWM trusted source currently uses a single default wrapping key per
+LPAR. This key is created during trusted source initialization, and all
+trusted keys backed by PKWM are sealed and unsealed using it.
 
-Ping
+Recent versions of PKWM allow users to create and manage their own wrapping
+keys through a set of lifecycle operations. This patch series brings these
+PKWM capabilities into the kernel, allowing users to create, manage, and
+select wrapping keys for sealing their trusted keys, rather than requiring
+all trusted keys to use the default wrapping key.
 
------Original Message-----
-From: Zhang, Yifan <Yifan1.Zhang@amd.com>
-Sent: Monday, December 7, 2026 4:29 PM
-To: bhelgaas@google.com; Deucher, Alexander <Alexander.Deucher@amd.com>
-Cc: amd-gfx@lists.freedesktop.org; linux-pci@vger.kernel.org; linux-kernel@=
-vger.kernel.org; Zhang, Yifan <Yifan1.Zhang@amd.com>; Deucher, Alexander <A=
-lexander.Deucher@amd.com>
-Subject: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe switch=
- upstream port
+This series extends PKWM to support user-created wrapping keys. It adds
+the required HCALLs, allows users to select a wrapping key by label when
+creating PKWM-backed trusted keys, and introduces a sysfs interface for
+managing wrapping keys from userspace.
 
-The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot lock fast e=
-nough when the link above the switch upstream port [1002:1478] exits L1.  T=
-he link enters L1 whenever that port is in D3hot and exits it for any traff=
-ic, so putting the port into D3hot can hang the system.
+This patchset also includes six preparatory fixes. These correct double
+conversion of PLPKS write, remove, and wrapping key flush errors; align
+wrapping length types with the underlying HCALL interfaces; preserve the
+original error returned when default wrapping key generation fails;
+initialize PKWM output buffer pointers before cleanup; and clear sensitive
+PKWM seal and unseal buffers before freeing them.
 
-Do not put the port into D3 at runtime.  It can still runtime suspend:
-the PCI core then saves its config space and sets up wakeup as usual, but l=
-eaves it in D0. System suspend is not affected due to different power seque=
-nce and still uses D3.
+Changelog:
 
-Signed-off-by: Yifan Zhang <yifan1.zhang@amd.com>
-Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
----
- drivers/pci/quirks.c | 57 ++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 57 insertions(+)
+v6 -> v7:
+- Addressed issues reported by Sashiko:
+  - Fixed handling of no-match and empty H_CONTINUE responses in
+    plpks_get_object_labels()
+  - Replaced the PAGE_SIZE-limited list_active and list_revoked
+    attributes with per-key directories
+  - Serialized wrapping key lifecycle operations to prevent races
+    between deletion and state changes
+- Replaced the revoke and unrevoke attributes with a per-key state
+  attribute
+- Excluded the default wrapping key from the sysfs interface
 
-diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c index b09f27f7846f=
-..b83f8c077544 100644
---- a/drivers/pci/quirks.c
-+++ b/drivers/pci/quirks.c
-@@ -2085,6 +2085,63 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e0, q=
-uirk_ryzen_xhci_d3hot);  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e1,=
- quirk_ryzen_xhci_d3hot);  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x163=
-9, quirk_ryzen_xhci_d3hot);
+v5 -> v6:
+- Hardened wrapping key lifecycle HCALL helpers
+  - Default wrapping key check
+  - Component prefix and wrapping key handling
+  - Label length validation
+  - -ENXIO when revoke/unrevoke are unsupported
+- Rejected non-ASCII characters in wrapping key labels
+- Added stable prerequisite to the wrapping key flush error fix
+- Re-ordered the stable fixes
 
-+/*
-+ * The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot lock
-+fast
-+ * enough when the link above the switch upstream port [1002:1478] exits L=
-1.
-+ * The link enters L1 whenever that port is in D3hot and exits it for
-+any
-+ * traffic, so putting the port into D3hot can hang the system.
-+ *
-+ * Do not put the port into D3 at runtime.  It can still runtime
-+suspend: the
-+ * PCI core then saves its config space and sets up wakeup as usual,
-+but
-+ * leaves it in D0.  System suspend is not affected and still uses D3.
-+ *
-+ * The switch has the same device ID on all Navi cards, so the affected
-+ones
-+ * are identified by the major and minor revision of the port, which
-+are the
-+ * upper and lower nibble of the PCI Revision ID.
-+ */
-+#define AMD_NAVI_SWUS_REV_MAJOR                GENMASK(7, 4)
-+#define AMD_NAVI_SWUS_REV_MINOR                GENMASK(3, 0)
-+
-+static bool quirk_amd_gfx12_swus_match(struct pci_dev *pdev) {
-+       u8 major =3D FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision);
-+       u8 minor =3D FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision);
-+
-+       /* gfx v12 sw.us revision id 2.4 - 2.5 */
-+       return major =3D=3D 2 && minor >=3D 4 && minor <=3D 5; }
-+
-+/* Only log that the quirk applies, the suspend fixup below handles the
-+flag */ static void quirk_amd_gfx12_swus_no_d3(struct pci_dev *pdev) {
-+       if (!quirk_amd_gfx12_swus_match(pdev))
-+               return;
-+
-+       pci_info(pdev,
-+                "Switch upstream port (rev %lu.%lu), disabling runtime D3\=
-n",
-+                FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision),
-+                FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision)); }
-+DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATI, 0x1478,
-+quirk_amd_gfx12_swus_no_d3);
-+
-+/*
-+ * pci_fixup_suspend runs before the PCI core selects the power state,
-+for
-+ * runtime suspend as well as for system suspend.  Keep the port out of
-+D3
-+ * only for the former.
-+ */
-+static void quirk_amd_gfx12_swus_suspend(struct pci_dev *pdev) {
-+       if (!quirk_amd_gfx12_swus_match(pdev))
-+               return;
-+
-+       if (pm_suspend_in_progress())
-+               pdev->dev_flags &=3D ~PCI_DEV_FLAGS_NO_D3;
-+       else
-+               pdev->dev_flags |=3D PCI_DEV_FLAGS_NO_D3; }
-+DECLARE_PCI_FIXUP_SUSPEND(PCI_VENDOR_ID_ATI, 0x1478,
-+                         quirk_amd_gfx12_swus_suspend);
-+
- #ifdef CONFIG_X86_IO_APIC
- static int dmi_disable_ioapicreroute(const struct dmi_system_id *d)  {
---
-2.53.0
+v4 -> v5:
+- Addressed issues reported by Sashiko
+  - Added HCALL-defined length validation for wrapping operations
+  - Cleared stale PLPKS sysfs kobject pointers on initialization failure
+  - Documented "default-wrapping-key" as a reserved label without assuming
+    it exists
+- Dropped Tested-by tags from modified patches
+
+v3 -> v4:
+- Addressed issues reported by Sashiko
+  - Fixed double conversion of PLPKS object flush errors
+  - Initialized PKWM output buffer pointers before cleanup
+  - Corrected the documented H_PKS_GET_OBJECTLABELS output field order
+  - Prevented stale policy use and caller data modification during
+    revocation checks
+  - Fixed wrapping key sysfs kobject cleanup
+  - Restricted wrapping key sysfs initialization to pseries
+- Dropped Tested-by tags from modified patches
+
+v2 -> v3:
+- Moved most of the refactoring and hardening patches into a separate
+  series:
+  https://lore.kernel.org/all/20260923182816.151451-1-ssrish@linux.ibm.com/
+- Added a fix to clear sensitive PKWM seal and unseal buffers before
+  freeing them
+- Added Nageswara's Tested-by tag
+- Refined error handling and documented default wrapping key restrictions
+
+v1 -> v2:
+- Addressed parameter validation issues reported by Nageswara
+- Tweaked PLPKS_WRAPKEY_SYSFS Kconfig help text
+- Added two preparatory bug-fix patches
+- Cc'd stable@vger.kernel.org where applicable
+
+Srish Srinivasan (9):
+  keys/trusted_keys: propagate wrapping key generation errors
+  keys/trusted_keys: fix PKWM output buffer cleanup
+  keys/trusted_keys: clear sensitive PKWM buffers
+  pseries/plpks: fix double conversion of write and remove flush errors
+  pseries/plpks: fix double conversion of wrapping key flush errors
+  pseries/plpks: fix length types for wrapping operations
+  pseries/plpks: add HCALLs for PKWM wrapping key life cycle management
+  keys/trusted_keys: enable PKWM wrapping key selection by label
+  pseries/plpks: expose PKWM wrapping key management to userspace via
+    sysfs
+
+ .../ABI/testing/sysfs-firmware-plpks          |  97 +++
+ Documentation/arch/powerpc/papr_hcalls.rst    |  33 +
+ .../security/keys/trusted-encrypted.rst       |   4 +-
+ arch/powerpc/include/asm/hvcall.h             |   5 +-
+ arch/powerpc/include/asm/plpks.h              |  40 +-
+ arch/powerpc/platforms/pseries/Kconfig        |  15 +
+ arch/powerpc/platforms/pseries/Makefile       |   1 +
+ arch/powerpc/platforms/pseries/plpks-sysfs.c  |  14 +
+ .../platforms/pseries/plpks-wrapkey-sysfs.c   | 363 +++++++++++
+ arch/powerpc/platforms/pseries/plpks.c        | 600 ++++++++++++++++--
+ include/keys/trusted_pkwm.h                   |   3 +
+ security/keys/trusted-keys/trusted_pkwm.c     |  52 +-
+ 12 files changed, 1165 insertions(+), 62 deletions(-)
+ create mode 100644 arch/powerpc/platforms/pseries/plpks-wrapkey-sysfs.c
+
+-- 
+2.52.1
 
