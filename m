@@ -1,62 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.25
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797297497;
-	b=ftROFL1PEBUhtrw0UP1ND5iYqGc8fgdU91usemn6LIX6zVCp/JpRjMqBR2oO1FFP/dOB
-	 XnLeOxY+oTDRKFNkuvP01aOtOrfyQM2pE4CgrW5O1kX458kDv21EfWA1ECOIAZOvE4Zxt
-	 CkwFS3Ee0k824vQBlz0WL5yBla1cXc9CE6tUsNeU0Sdpelqklh9WFBhBjedW/tauw2ZOm
-	 aSyWwP4iyr5+VWcUxtSQ1uXxY3txBFwQ7sHHprqQ/cY9T/d/uhXF7aS2dcs49eJIZTzwX
-	 R9O/WS0ADF4xyOE5W9WtTA8eYW8pVaYlOYflk8zVmlIh9dfTCmS/0meJ6besAZGgw/w==
+	t=1797297532;
+	b=QYi3Cu/+09zwAYZkn7z/xXFmVOz+14xS4NT/7osZcx1icr5tfyGqAYP+/XVgHYZAcjBk
+	 7KWdvrNMCoWfWlqvxHz7RepwbeIutvoMwNb2flUnMi4cqhsWEEw/2zI+OpyIcm5/r7u2y
+	 b/vDGf0R7aE3SV2oSKwHtiu587XGx5N+qA2ca6VmLxWwUHZyLSWuHsjlCd9+Eq9YehWMX
+	 0h0xgyg5yEgg00L0I+A/1gXCPDWhraZzKZdn/wwher5zy2Nal3tSZll9qhkaIvzohWRMI
+	 JDHBafdhbEkhZkBQ1BVXi6lzx5Gj8sWXCuGjgd5FdAfrJKjwS6Bh2cEDDSo0pbocwIA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797297497;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=yox8zVkfEBQGftmJpQX9TA9XWoZrXilcNqYWh65slUc=;
-	b=GDSlkTmzJA1d9oJ25/qU8Gd1CMHmZheTtyecpiY1NOf3KGHYzOVf5ruuSDFbH1RgXbGT
-	 N/vwSN85Ffae+zL5vV3RrSC6lMbqgmEWdSDhgNMNjuiLD0mgEToR3g7twAOKrTqijJERD
-	 75+cpCSd/+qBrINGx8jot4iN3z+5oZO1ZEcwkeuWbcvqRPocxZEAb3cSSKtXzpRXFiXJm
-	 kMg4P6C40fhw6HojoJAJjrGia4YB76FdiCopyRYKO6V3dCHYSGP47M3yh7WKk47XMoUWX
-	 hmjILRt89eMvABeInHpWVhRPl9Il5W0zWFdwVRnUHfPUnnaO5CKnhL+Y1Dro/3MBPYQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297532;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 In-Reply-To:References:Feedback-ID:X-Pm-Message-ID:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=B6K6tymuHpJ3RTZ3mkY9HmmzfIm0kBIFKtJ9Ke6lasQ=;
+	b=sFH3QYULrIR/Tl5gaNdxcGHMPpu+/AXQfKkfgrPa+r8gdOVAOnQphz9S9KCk0ihlIWw/
+	 3oDUo+Y1sSxWv53XGpzerBk2ckujQgOyIlgGa2jojRQn7etYDg5ZDY+4xjkJG7aDHcAkw
+	 jvIkDAuVqBZfOKnoenidqiGIX6awv2s9NL6Xr432493cl8EFEKj6Mkb9qezwudNHmelLW
+	 GpUrj3DEmbPWDfOPAti34X5xu2qPWOxdY7JPcyNnwNS8YDVEIv7eP0RfKVeJJRxcpgaIM
+	 tK8+BLoLKEHB3a+zNRaFJspa804V3jcd+aO/701pbIVGiKdHqN+lS9d7LtgZtOru+wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=HKG9PXzN;
-	arc=none smtp.remote-ip=115.124.30.101
-Received: from out30-101.freemail.mail.aliyun.com (out30-101.freemail.mail.aliyun.com [115.124.30.101])
+	dmarc=pass header.from=proton.me;
+	spf=pass smtp.mailfrom=proton.me;
+	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=fiv3rbg2;
+	arc=none smtp.remote-ip=109.224.244.25
+Received: from mail-24425.protonmail.ch (mail-24425.protonmail.ch [109.224.244.25])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97C9F606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 01:18:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 97C9F606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94E15606A31D;
+	Tue, 15 Dec 2026 01:18:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94E15606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=HKG9PXzN
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797297494; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
-	bh=yox8zVkfEBQGftmJpQX9TA9XWoZrXilcNqYWh65slUc=;
-	b=HKG9PXzNzVh+fEH+vDB/CLUqVYg8y5hK/RMZcmVAISvVCi13psTcrvW40zHvNacI3vnHJyVbmcfxRsr9TB0Y6a5CWwKM/5cxKMijq8fbHipbwBlsvc097M0qR45Ch1RrQybxyWtjE7PGnpeDNMBngirToDkYOkiQiGFBPt/EanU=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R811e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033071064103;MF=feng.tang@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XHLIj.G_1797297492;
-Received: from localhost(mailfrom:feng.tang@linux.alibaba.com fp:SMTPD_---0XHLIj.G_1797297492 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 15 Dec 2026 09:18:13 +0800
-Date: Tue, 15 Dec 2026 09:18:12 +0800
-From: Feng Tang <feng.tang@linux.alibaba.com>
-To: Leon Hwang <leon.hwang@linux.dev>
-Cc: Jia Zhu <zhujia.zj@bytedance.com>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Lance Yang <lance.yang@linux.dev>, Petr Mladek <pmladek@suse.com>,
-	Masami Hiramatsu <mhiramat@kernel.org>,
-	"Paul E . McKenney" <paulmck@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 2/2] hung_task: honor the default kernel_sys_info mask
-Message-ID: <ayCVVAHvHyCmCgAx@U-2FWC9VHC-2323.local>
-References: <20261211103100.8425-1-zhujia.zj@bytedance.com>
- <20261211103100.8425-3-zhujia.zj@bytedance.com>
- <axyjaEx1EgPe20Qc@U-2FWC9VHC-2323.local>
- <12c6e46e-3f70-4b84-a1d2-ccc052f9cf7b@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=fiv3rbg2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
+	s=protonmail2; t=1797297529; x=1797556729;
+	bh=B6K6tymuHpJ3RTZ3mkY9HmmzfIm0kBIFKtJ9Ke6lasQ=;
+	h=Date:To:From:Cc:Subject:Message-ID:In-Reply-To:References:
+	 Feedback-ID:From:To:Cc:Date:Subject:Reply-To:Feedback-ID:
+	 Message-ID:BIMI-Selector;
+	b=fiv3rbg28Ux31pyxQXHoobe6HNdK5is/8mHwoa0SW2umJ+MxHk9HbU9S2vcUPhtrV
+	 +eX8fdX3FMzNelKbevIab1reKl7BmMyCAJYMlYMNtG8jIYv8/WVWt5F3me4DbNtC/5
+	 NGCQoNdklVCe02Vxt2W4K5mqIF08PLu+IwZ4ku7SxarkNNddKvhKZsQj2U0VR6xteT
+	 r8hNMcLq56JUT1XxGEf7kfdnLWYqoFeVr1IwKlq6WaWrNCCWftL9oI2cU2ykskTYJc
+	 lvzm98C5Q8PDzvQkL4WWEmRH6xPKCwREOWnqBVarc/h2u617Sdk5FoaWYQhzhr5iDU
+	 IhQCqMwZwybLA==
+Date: Tue, 15 Dec 2026 01:18:43 +0000
+To: liubaolin <liubaolin12138@163.com>
+From: Ernest Borowski <ernest.borowski.git@proton.me>
+Cc: Namjae Jeon <linkinjeon@kernel.org>, Hyunchul Lee <hyc.lee@gmail.com>, Christian Brauner <brauner@kernel.org>, Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>, ntfs@lists.linux.dev, linux-fsdevel@vger.kernel.org, linux-xfs@vger.kernel.org, linux-kernel@vger.kernel.org, Zhan Xusheng <zhanxusheng1024@gmail.com>, stable@vger.kernel.org, Baolin Liu <liubaolin@kylinos.cn>
+Subject: Re: [PATCH v9 18/18] ntfs: check and reserve free clusters in one step
+Message-ID: <179729751328.1302536.7003727731836310568.b4-reply@b4>
+In-Reply-To: <91afc923-e7da-445b-88b6-b74953b56f9f@163.com>
+References: <20261211-b4-ntfs-delalloc-fixes-v9-0-989a44664d2d@proton.me> <20261211-b4-ntfs-delalloc-fixes-v9-18-989a44664d2d@proton.me> <91afc923-e7da-445b-88b6-b74953b56f9f@163.com>
+Feedback-ID: 236360163:user:proton
+X-Pm-Message-ID: a4d98561f34cfc4a22b06137e566ee070a4cabfd
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,44 +65,15 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <12c6e46e-3f70-4b84-a1d2-ccc052f9cf7b@linux.dev>
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 10:07:13PM +0800, Leon Hwang wrote:
-> On 2026/12/12 09:29, Feng Tang wrote:
-> > On Fri, Dec 11, 2026 at 06:31:00PM +0800, Jia Zhu wrote:
-> >> When hung_task_sys_info is unset, check_hung_uninterruptible_tasks()
-> >> adds SYS_INFO_LOCKS before calling sys_info(). The nonzero mask bypasses
-> >> the sys_info(0) fallback, so kernel_sys_info is ignored on hung task
-> >> reports and before panic().
-> >>
-> >> Add sys_info_with_extra() to keep the default fallback inside sys_info
-> >> while appending caller-supplied extra bits, and use it in hung_task.
-> >>
-> >> Fixes: 03ef32d665e8 ("sys_info: add a default kernel sys_info mask")
-> > 
-> > The patch looks fine to me. And is this really a fix? I think the commit
-> > itself provides a basic function for other modules' use, while this
-> > patch is an improvement for error-dump of task hung.
-> > 
-> > Also just curious, do you use an unified 'kernel_si_mask' to cover
-> > multiple modules like task-hung, lockup, etc?
-> > 
-> Quick test for softlockup:
-> 
-> echo all_bt,mem > kernel_sys_info
-> echo all_bt > softlockup_sys_info
-> 
-> sys_info() could dump all bt because all_bt is excluded in lockup and
-> '__sys_info(si_mask ? : kernel_si_mask);'.
-> 
-> This issue should be fixed btw.
+Hi Baolin,
 
-Good catch! I'll look into this, maybe one more 'exclude' parameter
-besides the 'extra' parameter added by Jia. 
+Agreed. v10 has one helper, ntfs_take_reserved_clusters(), which takes
+only the number of clusters taken and keeps the clamp.
+ntfs_cluster_alloc() now calls it in one place for both kinds
+of allocation.
 
 Thanks,
-Feng
+Ernest
 
-> Thanks,
-> Leon
