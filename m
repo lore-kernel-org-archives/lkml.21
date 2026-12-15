@@ -1,47 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797300809;
-	b=vbQu2aa5QLaQMizrHxwTef370c/19VQgN18+cF26f8hbS38/2hhGNeVNhyB+2RREJxuk
-	 jwhVU0NUVWK9HeZ5oKgoM39fgyDr/7Nugr3IPUrOEbSTSHKanB4TaywW7plBWaF9Hy7Tp
-	 0XAK/nSxAUWOzZNYVbDp1qoaHenUrUZYsUR2isrkEjuNj/zwdaM3WaiOwkITnI/8Nabl6
-	 mGGwTKgphf5LOztGJiZWx9pn+WG9LQbi44ClebGFRvcQNjHb8NmnKqlplmMw+TbH3AN+G
-	 jlr+mOuWOZP2uC6+qDIr3MTcYAEQK2oKF1fl2pOvy+RO5GhQMJE8rirb0O3whPb8mZw==
+	t=1797300827;
+	b=rIVoPx1+N0Gz+v4m8lV6hTQid4rqkq7ZNKBUD3b8jacXziEzbnSWPcltA6VRF0io96i1
+	 PiO8xaUJuxsa/9cXPoe8e52Wn010oP4M4KMjktkAvV/+Qa3EpKXBm0ADG+XBtE8n8htXN
+	 0eRuGbXVSj2fmdUN07LDRJM898F/uUVtqmw6TpYB6jGv0kFPEt7nzAFZwKFlZ12s5mn9I
+	 IzcrphOe8OSAvrqhcA82xSHmky9Qr82jcqdow8m2ve+r5qMKnulY9qb3N7AcUoFWJWugt
+	 dVmyy3CKAm8B/JMh35rv9O7uRNx0nmgAYOyatUIEFtPSZOwi6npxZI23DnUnLgzby9g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797300809;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=P8aAEb+UiRC9xT5MlniuMKUnVQuRII5v1yT7wiO0pVQ=;
-	b=g+GzbHtaaTSaRkHp3kuKB0PkKTBfyDrDvy7lh041L7gmMQVJFgUMOID7IwfrmUg1NlD3
-	 Ya2tLGvbxwfI3hfHI0HOfH3VWFDEw/UIKEZmTKjpxlJeQxrw33Gz5cKe+qjCgmjMCCYvb
-	 oZTS+idacWC7uvPRtD8rbCkF8HxQe/m8lyi9SocvQBSM2463aKp1g8w993nvV4hk30gxh
-	 u0o015BS6o6Zvf7z86t25CI1ZMRD8oGeRuEQENuEpboL6ou9qdMLK1mTXopEgsUOBn9L+
-	 iUTm4CjNCjWF0Vobsn4QJkpptFhMVKpO20dPN8nQ9Oa5uyYyPj0F8rqCLDJZMzpH+Wg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797300827;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=hv35K6sJMfXNF+C5Wc/kFE6Yu8FnauCrrThLf+iIXd8=;
+	b=qdCDHvTA6uXuor1YT2Lfml0Si5We5WecxGpon2+/vDDY1L/KU1RXuieq04i8HdOJciRR
+	 u+wj0VKL8MH/j/bqMqKyMzBlw3ANxsi98ZR2gPi/UIHvVGMj7R4IqAgeo8NiSzi2oGAkj
+	 ow4xDGkeOyk39QFc4rGiMzH0551jijLIZHQnK9mVBMOEp4BmxL7PX5r5HHyliBQyHuS7C
+	 wQ+qAMBVmucqrKdj1H/WSiDso0OjKZX0EzQTS+7QRYtXZFa2dbKkPmVq8CcEVQKJCGOkp
+	 CSjTbu31pV6zj7qJihMb4oRMGZte90T7GA8jZ87nAL6+Sy6exLPPJTbuCdwHlQUaEeg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="nCs/Q4Bc";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b9VAbClc;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A84B606A31D;
-	Tue, 15 Dec 2026 02:13:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2DF7606A31F;
+	Tue, 15 Dec 2026 02:13:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D2DF7606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nCs/Q4Bc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A354E1F00936;
-	Tue, 15 Dec 2026 02:13:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797300809;
-	bh=P8aAEb+UiRC9xT5MlniuMKUnVQuRII5v1yT7wiO0pVQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=nCs/Q4Bci6lQWaXCcjDz+AGOmtqfjjR0OaxgwUecaYHfwakPNY15cH0oYuuRRnuxS
-	 uSE96UKDk6fUJ/9jbwzWmyuFbxcM4blbYlYTtEJ4VDsGl2CXC+Jyx6gGyxOyoFD4vI
-	 McPUM3W4DVkvS5tOLSqYE+PtiAfM7v0RGVZ7XJDv7RsjbtStB4gHXWr72G6Rl8mXuj
-	 UEsN+oEoxErw7sAVk7GvTFXyC+uRr6iZMj34PuPUz2oh+V9GiC/6HGwGHGcdtTeFMP
-	 +lLPir3cWu7FUdv/IrzdL9Yb2kqBWtZ7v8xCMEXfdQgrFdNhRVHbBf2vC6Ymiu3Tuk
-	 Gop80cdZdtwIA==
-Message-ID: <c2877d3d-0f1a-4c89-b2a6-4dedcfc7dfcb@kernel.org>
-Date: Tue, 15 Dec 2026 03:13:18 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=b9VAbClc
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797300827; x=1828836827;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=hv35K6sJMfXNF+C5Wc/kFE6Yu8FnauCrrThLf+iIXd8=;
+  b=b9VAbClcf2v2SPVzxRkSuSptBfgBW/Y6k0OVuoBsDFXUlByHO8+WWwz+
+   z7KZq6SJEpRuvzj8U7MjK9+zF11mV8YiKbG/dRaFXG7Kj3AQBTCYxYNP+
+   TtK+U2D+fC1MU6gVkPKIb2BEVwaD6pP1WZWfWnuIJWoj5d3gK3lUiaIZq
+   lyiCWBzlnrW1Lvjq7GVGWbzB3xxqQr3G4ih9ldMHc9JlFRHWoJ4LUtnNQ
+   2QeP4/6wanwQOg/3zRiGr2Cxjp0LO7xaCyLldoHE/WNLAPylo285el0WC
+   UwNFeNV+EsSgHTm45HLeE/Bc21lj0r3x4dJDEs8JUG3B+xDspS4SGIiFw
+   Q==;
+X-CSE-ConnectionGUID: CKwCfOXZSgurMaUw2JVHUg==
+X-CSE-MsgGUID: LxiPzzemSPSrqdAbIr+INg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6240667"
+X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
+   d="scan'208";a="6240667"
+Received: from orviesa002.jf.intel.com ([10.64.159.142])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 18:13:45 -0800
+X-CSE-ConnectionGUID: g7d/N06WSf6m5We/TzqAzA==
+X-CSE-MsgGUID: /LSQuGoYR3OllyYT3EVqDQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
+   d="scan'208";a="16843558"
+Received: from unknown (HELO [10.238.0.101]) ([10.238.0.101])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 18:13:38 -0800
+Message-ID: <59fdb87b-c777-4eff-a7f7-1384aba096b7@intel.com>
+Date: Tue, 15 Dec 2026 10:13:35 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,114 +73,74 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 5/8] drm/msm/hdmi: Add HDMI for Eliza SoC
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
- Rob Clark <robin.clark@oss.qualcomm.com>, Dmitry Baryshkov
- <lumag@kernel.org>, Abhinav Kumar <abhinav.kumar@linux.dev>,
- Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
- Marijn Suijten <marijn.suijten@somainline.org>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, Vinod Koul <vkoul@kernel.org>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
- freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
- linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261207-drm-msm-hdmi-eliza-v2-0-844fad3d958d@oss.qualcomm.com>
- <20261207-drm-msm-hdmi-eliza-v2-5-844fad3d958d@oss.qualcomm.com>
- <9d778a65-4e7f-4a75-877c-05147196a117@oss.qualcomm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
+Subject: Re: [PATCH v6 2/6] x86/virt/tdx: Configure add-on features on TDX
+ module init
+To: Xu Yilun <yilun.xu@linux.intel.com>
+Cc: x86@kernel.org, linux-coco@lists.linux.dev, linux-kernel@vger.kernel.org,
+ Kiryl Shutsemau <kas@kernel.org>, Rick Edgecombe
+ <rick.p.edgecombe@intel.com>, Dave Hansen <dave.hansen@linux.intel.com>,
+ dave.hansen@intel.com, kvm@vger.kernel.org, yilun.xu@intel.com,
+ sohil.mehta@intel.com, adrian.hunter@intel.com, kishen.maloor@intel.com,
+ tony.lindgren@linux.intel.com, peter.fang@intel.com,
+ baolu.lu@linux.intel.com, zhenzhong.duan@intel.com, chao.gao@intel.com,
+ artem.bityutskiy@linux.intel.com, nik.borisov@suse.com
+References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
+ <20261202-tdx-module-ext-v6-2-f6d8510fe498@linux.intel.com>
+ <25e8579e-f2cf-43b6-99eb-b1e505160580@intel.com>
+ <axuLaoHHqyCEM0bl@yilunxu-OptiPlex-7050>
 Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- xsFNBFVDQq4BEAC6KeLOfFsAvFMBsrCrJ2bCalhPv5+KQF2PS2+iwZI8BpRZoV+Bd5kWvN79
- cFgcqTTuNHjAvxtUG8pQgGTHAObYs6xeYJtjUH0ZX6ndJ33FJYf5V3yXqqjcZ30FgHzJCFUu
- JMp7PSyMPzpUXfU12yfcRYVEMQrmplNZssmYhiTeVicuOOypWugZKVLGNm0IweVCaZ/DJDIH
- gNbpvVwjcKYrx85m9cBVEBUGaQP6AT7qlVCkrf50v8bofSIyVa2xmubbAwwFA1oxoOusjPIE
- J3iadrwpFvsZjF5uHAKS+7wHLoW9hVzOnLbX6ajk5Hf8Pb1m+VH/E8bPBNNYKkfTtypTDUCj
- NYcd27tjnXfG+SDs/EXNUAIRefCyvaRG7oRYF3Ec+2RgQDRnmmjCjoQNbFrJvJkFHlPeHaeS
- BosGY+XWKydnmsfY7SSnjAzLUGAFhLd/XDVpb1Een2XucPpKvt9ORF+48gy12FA5GduRLhQU
- vK4tU7ojoem/G23PcowM1CwPurC8sAVsQb9KmwTGh7rVz3ks3w/zfGBy3+WmLg++C2Wct6nM
- Pd8/6CBVjEWqD06/RjI2AnjIq5fSEH/BIfXXfC68nMp9BZoy3So4ZsbOlBmtAPvMYX6U8VwD
- TNeBxJu5Ex0Izf1NV9CzC3nNaFUYOY8KfN01X5SExAoVTr09ewARAQABzSVLcnp5c3p0b2Yg
- S296bG93c2tpIDxrcnprQGtlcm5lbC5vcmc+wsGPBBMBCgA5AhsDBgsJCAcDAgYVCAIJCgsE
- FgIDAQIeAQIXgBYhBJvQfg4MUfjVlne3VBuTQ307QWKbBQJp2mE8AAoJEBuTQ307QWKbeaIP
- /ihHTkTW4KsN/DQ945JJbyu5tI0J80Wue7QyyLPglyKfhgb5cLLNPpOC8cCIJsc7+W3i2P38
- s2c1cOH6CYGE7E9ur3Vfme8NW2S2I/Z8VC7bZnzyS23wT17LrsdS/qCpx4o8U+pt/xdXDKph
- EGRYrIEmMpUWvyYzyYKGIe25FtaayIIKpq8eZYyFcp2f/sG5IkOW5uZzHPMPdcm87jU7fyuQ
- rAU2vx9r+ulUfQ/q9Z2roC/ode3l7t2pN7BCBCsUDp6JCrUyZrtT1e7EbA0ZRP3aOBNk2P2E
- DQOgJGjGdO5Yx2Y9LFtltu6JbsBJHi1syGRX3AtQYOMc4Y1WGoeZJmMlvKj2ZqqXNkcWi2DS
- IQEWB0uW6CqFsBBIMGDa+6OzdaVO/uAVXWDWml02Men3CILdI1MbVjoh8ECqYUY7OQ+JJvNN
- vnliuq5WM3Ghd3jg/LZZrxXjdIginRHFQCjIJYLKpLZWm1/iDFedcfzqRNYmTtqscdCNHW41
- oT3Z7BmO9xwdjuwBS6nmS6JJwkbf5Ot2QR4pB/DRU7ZwjT1qHe+9r9gF32wXVQatHNGK/VVu
- sfwOnkdxCWkp/qb2gdQRmZh+SedStWshigH6sNfuHBloF/q+hjMRc8b2m326OZdrbSHwY1Sz
- vti8Hn7n8NjdHO9LKB7BIdjkA9DA5WsqOuVCzsFNBFVDXDQBEADNkrQYSREUL4D3Gws46JEo
- Z9HEQOKtkrwjrzlw/tCmqVzERRPvz2Xg8n7+HRCrgqnodIYoUh5WsU84N03KlLueMNsWLJBv
- BaubYN4JuJIdRr4dS4oyF1/fQAQPHh8Thpiz0SAZFx6iWKB7Qrz3OrGCjTPcW6eiOMheesVS
- 5hxietSmlin+SilmIAPZHx7n242u6kdHOh+/SyLImKn/dh9RzatVpUKbv34eP1wAGldWsRxb
- f3WP9pFNObSzI/Bo3kA89Xx2rO2roC+Gq4LeHvo7ptzcLcrqaHUAcZ3CgFG88CnA6z6lBZn0
- WyewEcPOPdcUB2Q7D/NiUY+HDiV99rAYPJztjeTrBSTnHeSBPb+qn5ZZGQwIdUW9YegxWKvX
- XHTwB5eMzo/RB6vffwqcnHDoe0q7VgzRRZJwpi6aMIXLfeWZ5Wrwaw2zldFuO4Dt91pFzBSO
- IpeMtfgb/Pfe/a1WJ/GgaIRIBE+NUqckM+3zJHGmVPqJP/h2Iwv6nw8U+7Yyl6gUBLHFTg2h
- YnLFJI4Xjg+AX1hHFVKmvl3VBHIsBv0oDcsQWXqY+NaFahT0lRPjYtrTa1v3tem/JoFzZ4B0
- p27K+qQCF2R96hVvuEyjzBmdq2esyE6zIqftdo4MOJho8uctOiWbwNNq2U9pPWmu4vXVFBYI
- GmpyNPYzRm0QPwARAQABwsF2BBgBCgAgAhsMFiEEm9B+DgxR+NWWd7dUG5NDfTtBYpsFAmna
- YUkACgkQG5NDfTtBYptX+BAApg32CkxwNucNEi8WfWA8oKkW0y8YDuY6ORMo9FWNGiT/OTy0
- vyJrLocrpn86zwfjVp+eCrssPYh8eqJfnWqmYv6ACQtHPYzPZQ3mSo8H97Z01oUxITzCxpXm
- ZkLgPIqtDPcC2E3dPM/fVxcyowM8XsaMA9wcsaUYrta8toOq2b9tKcjleKMfMrm0gQ9u7wUc
- QbLkwj6TCLOwucb07GXzLTNF9PZmaDUpKAZjMjmrW+le+SFvQbhamx0rxLWPR0NWntXpbCn+
- +ACch03p/JyTBVktxFsFyCt7pTPE1kEaeuXBTe/a2D9iQvRxRW19LvuO2e59/u1wYUiH/orz
- wbIC2S4dBsPAPihL3ztOU1yE86GPyQtSE0kU+/7snnLt4QGi6PChf3t5gnNjAzjUUovO8rgI
- c+5yN5heq5loYHgK6OQ9OlHzsPHO9e9MOQcKlFycs1pyijFGzDwdNUm/SchK8iWT2QApTx4A
- K9bCVaboTA2T77QYkRcRJYSsO1alGX0ome/hMLD1daXlkrNUp1HWa3K4iytLRXjCSIorWiGs
- n+q3krnpXu3TFkA8qtOFZMdnIiFuiq1yLT8hptsV5xh1TA2nsVvSYiaCr3q4s4BKjS/KrLDb
- qoxzw8ISjdUp4pA85vb6YLCmb39NgidD+7PmAr65lBNveIFynTgsja1rRQ4=
-In-Reply-To: <9d778a65-4e7f-4a75-877c-05147196a117@oss.qualcomm.com>
+From: Xiaoyao Li <xiaoyao.li@intel.com>
+In-Reply-To: <axuLaoHHqyCEM0bl@yilunxu-OptiPlex-7050>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 14/12/2026 14:40, Konrad Dybcio wrote:
-> On 12/7/26 6:00 AM, Krzysztof Kozlowski wrote:
->> Qualcomm Eliza SoC with DPU v12.4 comes with HDMI on INTF_11 with
->> additional INTR registers.  The device clocks look different comparing
->> to last variant of HDMI from MSM8998.
+On 12/11/2026 1:34 PM, Xu Yilun wrote:
+>>>  #define TDX_SYS_CONFIG_DYNAMIC_PAMT	BIT(16)
+>>>  
+>>> +/* List kernel-supported add-on features0 bits here */
 >>
->> Signed-off-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
->> ---
+>> This comment helps nothing. I think we can drop it.
 > 
-> [...]
-> 
-> 
->> --- a/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
->> +++ b/drivers/gpu/drm/msm/disp/dpu1/dpu_hw_interrupts.c
->> @@ -206,6 +206,21 @@ static const struct dpu_intr_reg dpu_intr_set_7xxx[] = {
->>  		MDP_INTF_REV_7xxx_INTR_EN(8),
->>  		MDP_INTF_REV_7xxx_INTR_STATUS(8)
->>  	},
->> +	[MDP_INTF9_INTR] = {
->> +		MDP_INTF_REV_7xxx_INTR_CLEAR(9),
->> +		MDP_INTF_REV_7xxx_INTR_EN(9),
->> +		MDP_INTF_REV_7xxx_INTR_STATUS(9)
->> +	},
->> +	[MDP_INTF10_INTR] = {
->> +		MDP_INTF_REV_7xxx_INTR_CLEAR(10),
->> +		MDP_INTF_REV_7xxx_INTR_EN(10),
->> +		MDP_INTF_REV_7xxx_INTR_STATUS(10)
->> +	},
->> +	[MDP_INTF11_INTR] = {
->> +		MDP_INTF_REV_7xxx_INTR_CLEAR(11),
->> +		MDP_INTF_REV_7xxx_INTR_EN(11),
->> +		MDP_INTF_REV_7xxx_INTR_STATUS(11)
->> +	},
-> 
-> cf. https://lore.kernel.org/linux-arm-msm/112c78cd-68ea-44f9-8e6d-1523c889be9f@oss.qualcomm.com/
+> I tend to keep it. Defining the bitmap macro as 0 is a bit wierd to me
+> without a note. Also give a hint to following feature developers to
+> notice the touchpoint.
 
-IOW, this here is better as it covers all of them?
+Then write a comment to explain why it is 0, not something repeat the name of
+the MARCO.
 
-Best regards,
-Krzysztof
+>>
+>> Other than it,
+>>
+>> Reviewed-by: Xiaoyao Li <xiaoyao.li@intel.com>
+>>
+>>> +#define TDX_KERNEL_SUPPORTED_ADDON_FEATURES0	(0)
+>>> +
+>>> +static __init u64 get_tdx_usable_addon_features0(void)
+>>> +{
+>>> +	return tdx_sysinfo.features.tdx_features0 &
+>>> +		TDX_KERNEL_SUPPORTED_ADDON_FEATURES0;
+>>> +}
+>>> +
+>>>  static __init int tdx_sys_config(u64 *tdmr_pa_array, unsigned int nr_tdmr_pa,
+>>>  				 u64 global_keyid)
+>>>  {
+>>> +	u64 addon_features0 = get_tdx_usable_addon_features0();
+>>>  	struct tdx_module_args args = {
+>>>  		.rcx = __pa(tdmr_pa_array),
+>>>  		.rdx = nr_tdmr_pa,
+>>> @@ -1047,6 +1057,15 @@ static __init int tdx_sys_config(u64 *tdmr_pa_array, unsigned int nr_tdmr_pa,
+>>>  		args.r8 |= TDX_SYS_CONFIG_DYNAMIC_PAMT;
+>>>  	}
+>>>  
+>>> +	/*
+>>> +	 * Avoid unnecessarily using version 1 when no add-ons to request. This
+>>> +	 * retains compatibility with older modules that don't recognize v1.
+>>> +	 */
+>>> +	if (addon_features0) {
+>>> +		args.r9 = addon_features0;
+>>> +		args.version = 1;
+>>> +	}
+>>> +
+>>>  	return seamcall_prerr(TDH_SYS_CONFIG, &args);
+>>>  }
+
