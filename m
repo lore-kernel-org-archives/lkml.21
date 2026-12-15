@@ -1,152 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=3.110.59.178
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797313553;
-	b=F2/Ury5BPj4KEbrniZeWigfOcaBNVcUZmpAyBoGckW0RrfHGxQrr7+3oBpPM5giArqY+
-	 3djqoaUvZsSstLjZ7VS1pvMXsibWflG3DG5dbFzIqHirMdYEASH0mVtZ+9EzNBbi3gd0d
-	 0GvsPdkTcp6MUCmwnPVV0ZBik8stee5nm90QwZJGsokpkKL6DlEWBwWAtff3h0XKjVBae
-	 uJPjwzI/+2SwJJ5fVXQbZgeiaSUnnvf99jjlmH0dNCDflh2f2sln9KgyBXvLTPXvAzznV
-	 TLiomTQod2Kz/usfSaZ/zahekqn1m+5nHcKNw1oDplhxprZkt/cvoFI6LrqWqKZY56w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313553;
-	h=DMARC-Filter:Received:X-TM-MAIL-RECEIVED-TIME:X-TM-MAIL-UUID:
-	 Received:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:Accept-Language:Content-Language:
-	 X-MS-Has-Attach:X-MS-TNEF-Correlator:msip_labels:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-TM-AS-ERS:
-	 X-TMASE-Version:X-TMASE-Result:X-TMASE-MatchedRID:X-TMASE-XGENCLOUD:
-	 X-TM-Addin-Auth:X-TM-Addin-ProductCode:X-TM-Deliver-Signature;
-	bh=NOPmMl1UEytfhHGZGxROKri2b92ojSv62YHhhrcrLuw=;
-	b=SwEbUCk1xcdEC7yYr71f0GtnGvCBG7DTu2XOgvSKXE9Uy4XYq1aAwJ/5EXCfr7y8UIKr
-	 sB+t5L3wXqJ3T3E42grKiv8pOeN9oo75+uTGjLFWJopDgofBf4z/F8fVrW/nFDNhodN2f
-	 vJfIPA96GbMHd2N569RyuMEZ6M1VQZw84eMhTZ2YbmCzRb+62RG13M8zmwtN5/ptMot7D
-	 wNLAcGAnYIAIodf0YVuBpQVK+SAcpSI/JXCa+7u4YDnAwVclDLFKQ2ZhdZce64qvipAy/
-	 VP/TOtSSM8v1MQlQ2DBk1NV0Z19rxJ5E5TUKY/zQMt4p54kIaQFzqTyQvIpTxrRE4Ng==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=electrifex.com;
-	spf=pass smtp.mailfrom=electrifex.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=3.110.59.178
-Received: from repost.tmes-in.trendmicro.com (repost.tmes-in.trendmicro.com [3.110.59.178])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797313719;
+	b=w6nhMMf2qD0cTggsOfTM0XlnHByox9C5RZlYV+hUVGuv1c0VLF1qgT+A5Ul7p/66kL6i
+	 q1PbjjgM1gKYlDDHjoxiJxIQ+H/y1JfWSlnLIGJ/38fLigYWIm0wqgLtV0Yig9foDpY12
+	 /pg5rA1FvUWNPPTXQTHltX1wgr0oliIi2Kkymds/SR1oaT66BGyFlbrNTi4Dgycx4PKoh
+	 TDyebyqVt+DsrASAfCAE1lQ1nuukrcQ4YMzxRJTxjFCgTOvnGFQASoeUNgRv9gejC1YPy
+	 EhXuv1ca6bKPxJ0wSD9cJdRYrSL66Coj9jVFn7AUjCJWNw6/lc0m9d+pfTagDSQDv/A==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797313719;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=gRqwH/b3DJ/PuxWGo0UN36z63tBfAq5TTbigbPhKf0c=;
+	b=W7mB2wb7PoD/MqADRY1iNDxF1jQnWvVWRTiof+AcDXJG5LIGBzyzSUAFiT1tIdvj7Bwa
+	 Pbg3aRLXR7ylAmpdfKMJmnuP10iYlbFbXfryKN5FZ1Vqd+vuGBJNee4daggR3JM666fEd
+	 ZahBAhdJYhfCySqt/8vIVcEtZ+X10qIf34exk3PrlREImiHaDeWT5gwGa1dLB19UzRNvl
+	 CmL9rYr7i5ilmyp0oE68TIQ20p1TXnCRShEgqeSU3lyCrwVB9iH9THAAUGbbcRZZOwmmQ
+	 lJBU0wZWioKyfjLOERr600SsiPPGi2SyVP1PDC7nlzndQ747hfpPaeAbQpU37yLQsOA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=foxmail.com;
+	spf=pass smtp.mailfrom=foxmail.com;
+	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=YMeM01G0;
+	arc=none smtp.remote-ip=43.163.128.52
+Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.52])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53562606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:45:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53562606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=electrifex.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=electrifex.com
-Received: from 40.107.51.130_.trendmicro.com (unknown [172.26.73.106])
-	by repost.tmes-in.trendmicro.com (Postfix) with SMTP id 892FEC0000A0;
-	Tue, 15 Dec 2026 05:45:43 +0000 (UTC)
-X-TM-MAIL-RECEIVED-TIME: 1797313538.771000
-X-TM-MAIL-UUID: b23526b7-f484-4abd-879e-af97c54ead8e
-Received: from PNZPR01CU001.outbound.protection.outlook.com (unknown [40.107.51.130])
-	by repre.tmes-in.trendmicro.com (Trend Micro Email Security) with ESMTPS id BC8A0C000428;
-	Tue, 15 Dec 2026 05:45:38 +0000 (UTC)
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=NNyY1DHYzpdUubWrFkyb0ap4rWDg2EPQ9MY3rgDDMxHOeQ0P9UaWpM5XH102EzuA871gD8qY0d0VpEgVt81khg4uSBijIgQtC/uql2cpaIkEPE5pp7F4CTa1D7tIaGIik7XtZSA2bRiWPwnNM8BLeRtW4n6983s7mQLpHxBrUK4YtaaqZm4ykVcDuK9pDnWzUr11DbCv95jDCLd2UQSZt1D/vpCJlzGWYS2aC7kB9bHmnoMbz4Kqh7OxvGs4hcf9HUD0N92cl6EmtspPoA5F7rUpEwOHKsP4HkikUeHPpRh28KbE4cf2BswNtm7nHLgPYyKcREk0181lfS7sYxKY4Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=NOPmMl1UEytfhHGZGxROKri2b92ojSv62YHhhrcrLuw=;
- b=J+JnuHvOY8f25NepCKTDXKPC0TC9IgxXmL4jx41eYe0Tpf2Rlq66i4zjp/EJqlrebUMasrR9HJcA9fn18/Tb1RLo6NQAwnLxjJdSRj2v5edV7uM/8gG2w0/6qmFr30qXAj9qRIBM3HU8XA8Up0PeczzNovVKG8MR473fzQ1TfoGVN5whtml8/lodw1cjN/jQP4WFNmH38w2r2G2rQ4UJBeR77IVLlXyD2cda/YDT1kMnOqhBuo3+R0sywjG4I89EomVAf17dXBja95N3YDPZw3CcfoQFXW8x2lHjSkBZYZe9EO9fvOOKSJuTf2QgpZvhOxWwdQxCiidAhY3eqgmSnw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=electrifex.com; dmarc=pass action=none
- header.from=electrifex.com; dkim=pass header.d=electrifex.com; arc=none
-Received: from MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM (2603:1096:a01:cc::6)
- by PNXPR01MB7339.INDPRD01.PROD.OUTLOOK.COM (2603:1096:c01:a2::14) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Tue, 15 Dec
- 2026 05:45:35 +0000
-Received: from MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM
- ([fe80::c284:c893:95b6:d2a3]) by MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM
- ([fe80::c284:c893:95b6:d2a3%5]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 05:45:35 +0000
-From: Anandu Padinhare <Anandu.Padinhare@electrifex.com>
-To: Teddy Astie <teddy.astie@vates.tech>, "xen-devel@lists.xenproject.org"
-	<xen-devel@lists.xenproject.org>
-CC: Juergen Gross <jgross@suse.com>, Boris Ostrovsky
-	<boris.ostrovsky@oracle.com>, Stefano Stabellini <sstabellini@kernel.org>,
-	Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>, David Woodhouse
-	<dwmw2@infradead.org>, George Dunlap <gwd@xenproject.org>, "x86@kernel.org"
-	<x86@kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2 7/8] x86/xen/time: Use
- VCPUOP_register_{runstate,vcpu_time}_phys_area when available
-Thread-Topic: [PATCH v2 7/8] x86/xen/time: Use
- VCPUOP_register_{runstate,vcpu_time}_phys_area when available
-Thread-Index: AQHdjFZpdr7apBZA90Gw/ME31phBUw==
-Date: Tue, 15 Dec 2026 05:45:35 +0000
-Message-ID:
- <MA0PR01MB9217FB1CF9BCE046436BF75AFD5F2@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
-Accept-Language: en-IN, en-US
-Content-Language: en-IN
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=electrifex.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: MA0PR01MB9217:EE_|PNXPR01MB7339:EE_
-x-ms-office365-filtering-correlation-id: b09df46f-7cde-45e1-19c0-08df5a6ea3f5
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|7416014|56012099006|38070700021|18002099003|261028144727099003|261102123227099003|261009223027099003|261021121427099003|261022075727099003|261022105027099003|261026121527099003|261026140227099003|10067099003;
-x-microsoft-antispam-message-info:
- n7v5N/4kiE6eTMcHks9VatYGIYXZXr7NI7prDblXooT58DGtv4VzcuiRXsQtAaxMyIJQcTnJUcod+16j7Ze5GnWfzBt82UQnHCRbAYt6QO+aBMSR2HZDWzbEYfg84AFkHhyHAy3yLOeVTt1hs5rtHb+AJhiCuKtPSoqd7c83j23+YArjo+2THCQxqTPdvrbWUJlsNumeFCOQwfNmb4lETzWAnn/Zr52Z+t5exQeqZ7C/A4ftzs77LBwymhBuYoFAZqBzDj044cHr8/ISXQYe2pvYKoBSwvuf8UYOY0NKXb/Fi0h9VTkkjnHz5QeO3kdM5yhgWBwOYduPV1TQkQ65bsT7kZjT9Bm1oLdAciwszXBLLibG3ixAEtDk8Q3rl1NazIjf3Cel/8gJ01NT5Jr5Ukc70Wy/AgdgFtVqVaCYWZexICwZseXcN9vlpzx7UtAkJJ+18Lo1lEa/WP5VCrA04uUEU0VL1E7shp2v5DczNuuDHu/G+0wfdcbNmUzFhlvQjRLdYYCceNc07WCeratwnXMX8rLfB0T/OE7+h0SCtfzdCMg+G2zPqtwrD9anJ0jHBoxkHT9rDea3nnFkeOCfhzpaNixVdT59EZDJtYqgOh1xwJFucf0TL0VccGrM56jCwdBrZvlqfzGeBWHiAW0lAkmUoftAlggXoC5JLxyJBD0epM81Nt6UYFsednfj62mxJl3fc5GNSkTYtS7YwP928HYC3ljTy7YMNwRLyTIqs5A=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(7416014)(56012099006)(38070700021)(18002099003)(261028144727099003)(261102123227099003)(261009223027099003)(261021121427099003)(261022075727099003)(261022105027099003)(261026121527099003)(261026140227099003)(10067099003);DIR:OUT;SFP:1102;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?bE34/+yyQJS7hgD02M8zjYHGcNZGTji1chf8/DDjgUp5uh9CI/muDKougT?=
- =?iso-8859-1?Q?OotDa/bT2U6wufaBwsPHTjCULF81M+wXMwx8bRQXFycBwaYZU1I+7t9leC?=
- =?iso-8859-1?Q?nu7lx9LqJrMXanRbWZtGDfq0wuGKHBKybMvFRi6Cfnc6FTlJQdSVCtta07?=
- =?iso-8859-1?Q?JAd7DySyTq8+1HuNVhgycrIrbhpbBx04BSteWQGRR7ZRwsgfF+gpcldzA4?=
- =?iso-8859-1?Q?RS5SQeuw0229Wiv/Gs/gJJo9keIMZ7lF/VpEGyi6/8zA/tMBasrhIioXBn?=
- =?iso-8859-1?Q?n2XKuYMESR7/7QfFYkSPlegi3zJzyJQp4dAG/6mTQwRy5ezSH/HJYbXwjf?=
- =?iso-8859-1?Q?vZP7xyzO0eQIrO8k3NsjjKbtFM7c3oDOcUonjwJNT16Pda7dT4wf7T45W/?=
- =?iso-8859-1?Q?cQrrVK489MpyVqVUsT2nb0BbmV5mNCFMxJFRLxjFDvct9C+IpZw7jAA8ET?=
- =?iso-8859-1?Q?DdoGb90PcZIm6JAnTiGCURIJt4y2TZeOow1itkq1lmYQO4E3Xjhxqr/A7E?=
- =?iso-8859-1?Q?HwFEr8/QLelupCo299l8q5GlDj43yuTNZukZG0JWSspVZxjNxoAnmgHsue?=
- =?iso-8859-1?Q?RSnqzN5NauvYXq7BEDu43vJYh+s5gIoAUcunapBPS7OyLFSEfXm49KPexK?=
- =?iso-8859-1?Q?9a7DZq5DYPu2bGW1iYodDdGJA9Nzgsgl4NHz0MMLXHtxh6lg8p2YDXqHx1?=
- =?iso-8859-1?Q?51unhxl4RTbFVEciGPe13Cdccmlq0s+U3exhHKea8s38RfVzixrYm8Rb70?=
- =?iso-8859-1?Q?SVKkc9AjyW+sTEKyxM/UXkIKloabmhCslQaTQgj7zeUnHCrO4H4uzy1aXd?=
- =?iso-8859-1?Q?Wufea1SuvkK6ZS+TJSizWQqW09O3VBaW1hZqViKyKhLSH0SiMmrEzsLBgy?=
- =?iso-8859-1?Q?RIPTYvd5rhr69SvRZzr8TQJ18nUaE5fF88uXkRogvAzLUGU4+vptLaZ28M?=
- =?iso-8859-1?Q?0WVqj7GIH9lrpIyA/abMdu3HXuk9H8hH695LBWCWsnCeY50vs+Q8fAI5oU?=
- =?iso-8859-1?Q?Pb2c4zd1mudhkQSvVMadIQNNH7IqZxctCtn3FvBR23Ys5iVHYEIBow9UHU?=
- =?iso-8859-1?Q?Ej1ntix1BNpGNZBm3TCoINGwKXiCQFKDAd93VN7tjDBKOZiD8127Prrdhf?=
- =?iso-8859-1?Q?+tHTKOv5dCKvBR0LZeL1GgpmQVz7Yd0RnrVdzDZIgzRNf4Hd/w7D3n/leG?=
- =?iso-8859-1?Q?a+nxQHSKIruF7CGY3YMmHrFdDYawW9HxaYua+8AlMpeE+6mNUrlhsO+RJn?=
- =?iso-8859-1?Q?9gWgB0IHh2rkV/mSgdiglY4wkCFxfCrkQuR/16L+BoIo5yI2a2nw01YkBJ?=
- =?iso-8859-1?Q?Wq0ILvdiI/flVAsKazkh6G8hzQ/okpECAdCWl++wYbEdl156SM42+m1gHR?=
- =?iso-8859-1?Q?VZ51mAI1NX/gqiaaC+eJ+I3cxdBbWuQliw8WvEGRKknjUSG7GWVjjEmUi3?=
- =?iso-8859-1?Q?nvP6NgAo44q3bxlT2y6fwCUlpVeB7UVIRoic90sC0k1ADFHmUGArRtIcxE?=
- =?iso-8859-1?Q?/Rx/8Jxe1YRsVve690Gbc6oJLniXCCvuhlnuDeymPwYYu1QayB0GM/zAf5?=
- =?iso-8859-1?Q?ufBzz66oNxPTBnmim2+1C8U95j+WipGlL7ZPvUCMr2XxlS3u9lkkE8K8fK?=
- =?iso-8859-1?Q?2Cb6i3j0aozy+kdconGBZkUeVawWgXE8RaKKtA5P0P0hrAm5NCNfTbgblf?=
- =?iso-8859-1?Q?Jie+pRHI5PLDxAklocsqaWg1UcRdNYwQmyejQxiFfkHZj+UQg149qnCp1c?=
- =?iso-8859-1?Q?MC8xiGWL6TtBysNFp7VuG5nkluUHab2OB61YpR/y+Q4cJ7tJG9tMDHYxT0?=
- =?iso-8859-1?Q?HDLy+jNoE5NA8SQr+XHEQzB16bpKVjTNucc+YRU2Cu+X89Tu1yHN?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4BB3606A31D;
+	Tue, 15 Dec 2026 05:48:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4BB3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=YMeM01G0
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
+	s=s201512; t=1797313708;
+	bh=gRqwH/b3DJ/PuxWGo0UN36z63tBfAq5TTbigbPhKf0c=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=YMeM01G0EBkaJrbyAMeRkk7reuGzjT5/1cuVwo6MqwA7/dwb4Nzn4/WOegWPzIDd5
+	 Vz5vaB36jmV3fBWNPfp5gmwFPm1/ca3HnkvzOmMJZq6joe8oQSsgO2KGoSU1Of0Ff4
+	 HMijwQX3Af54Smwba55qs7tT97bCUJjVLal5ubxg=
+Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
+	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
+	id C19822D5; Tue, 15 Dec 2026 13:48:25 +0800
+X-QQ-mid: xmsmtpt1797313705t7ofz3eni
+Message-ID: <tencent_7BDF3FCF906E60EB3A78A24BD84A3C877108@qq.com>
+X-QQ-XMAILINFO: NbgegmlEc3Juq7nKapzW0mzeXko0l2U+EqOrmd9q/bDCiQe2wrDtR45/xCXvx0
+	 YAB2DjsST3YHMi3jYxNf2aTHfw5IZZ9C3QIcrle1lPTr1rdPmLOuAVNmaV67Ic9A2X61iRcJIZCZ
+	 BxwnD+OBbuHGWNmaKSheM24YPrqaFzyTXbGAMNX30f4+z/KpJw76CJi6LAA3BX489sfdBn8jyaoX
+	 qAgLYanIMdASicL3J3sLEyt6R0mQqIFJgJoOzdWmbBpnCv3B9/BwhzZCDVa7fu5p4NiyhRLib+Xm
+	 TWVz9cGj+aAbYLnnpHK1/MtV8eZ19pPezsHP+2aiDMo4WOd+oNjl5CHujexQaE/b6pmCDxDXDUKq
+	 SV1GI0jyMZsYoRavLes0ab2OJVDtxNpkC7D00jLrlrcs93/tSOaouIIkufs97QNvGz8xO2zH3KF6
+	 mpoOMwiEqtVK/aIbJeS5nNeWMEn83o0dfSDfxLsUVNveLo/QVRG4COl+evziT6bwkZeU+cijpZkg
+	 thOVb12o7blU7jZwcHILAkvHCquYsjU1CuZlfeDR8YB1TjnEcSCe/JTBC9BTnN5O6HgdfCekbu8w
+	 tqIPuLFoKtOBpDwexCzvSYKFkGmSAlD+F8qouHBC2J89Tw2ZzEeGXG9ZRStzGr1q7ztN+sdY2BRB
+	 uZR31pyL3pZccnZ++962N6MKlH8ANtza4h2GluoQorZzFPUgzb5pHQThjBfPace5m73uKL4Ej2KO
+	 lrE2loCV4Zco8cfnqbCGI/8XPMikfUMhsHoi6KBk45Yo0aUcijZl8nx5Fhmxgb6+LajjQ6Q3hw9s
+	 5k1M2lCwaXtR4omcUFJWyAh918GiTayqnfLV6Ztkku/N2l1K////AsHHY4QSBVF8clF05wMpzJ2p
+	 orG7wbxCUjf8kXiAPu4jV4kYTGewXh1Zys/1VJN4j9A5FwB+33251PNbO1DCgn/1Ef6+bCgsfZbx
+	 +PHvfA6IvIBJ/YCsFB+qz+HdM+D29jnt9S4EZFLeyPKDCvp0cESZBeOLnMjBiuzXalrcg5q9ee7P
+	 1sEiiigvpxjQYDVA7IkJPmiXCKn/AQRUVJ0uRobXHAJ6nwP2jSRy4kj+QCaNHQITBAlbcOiMU9bT
+	 jZjA8SKoESQWesjxYW4t/S6ri8z29M9T0qOs7S0ClQMzJZnCs=
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+From: Lingfei Cheng <chenglingfei@foxmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Al Cooper <alcooperx@gmail.com>
+Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	linux-serial@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
+	Lingfei Cheng <chenglingfei@foxmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] serial: 8250_bcm7271: release DMA IRQ before freeing buffers
+Date: Tue, 15 Dec 2026 05:48:22 +0000
+X-OQ-MSGID: <20261215054822.2352638-1-chenglingfei@foxmail.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <sashiko-outbox-267728@kernel.org>
+References: <sashiko-outbox-267728@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -156,69 +88,131 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked:
-	Hqmk7b/r4fH3ot9x1OWuvCyW0msDGgkt4qzEDTCfPfobbRIt461exlfw23wIVWtXty+neFQbMc5KKZsedNO0L/N7W3Uy/aTNKUoykvQ2T9Uo6/DzYsh8/lcR+TEDHBekBfm8twBFTIadSikLTkm8/NU1E0Ixm04jukUBCtmFAR+DIM2RRVXrGbfRQLqwHkoabKrQ5yO9cY+lk2pfiXj6175YjtS4FHFosccliLYHqfTNdKs8/eEqWzCpFHOfQFvcKqewYQf6T0SEjmaI1304nugSe2uFqbBfBCEcSaXkMKvMofUSJBihyau9k+Bi8on9x+cjH3kuzhrYTpQc485HNQ==
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-ExternalHop-MessageData-0:
-	EuxWY5zHXc5lWuXG7BFN9EVQawpVB1uzz3sEdQztbKGPySgHtUG1SUv6Hw39Qe9RUR6ZKnFB81vYDaBftzJItLuOYIlyzqAvNozxtMzzg4b3k40c7Zzwm8AtCjg0D59Yy5OlHGsI30WHXh4kEMRovFPlx9IvySnWJyHnDp+eJtp281+erSIuXqErIuuJqZUkRk/BNuBmbBP5qga1yqcPqToNvGn7KxLGDft2SJCC0/uLucsnId0nHPc/74MEjZCdH178UHxSzZuVXQVh0RkYfsrrd+gSC4ZbugqfOe/NevM2BqQdE09u88+T01QmgTLTCbgcJOAKpvTyt63RXf3hqX7E2Mc7eJhXhf4bnFS20mKsBMV2BZqg9kUEgxZblI+5XCdCme5ouNR7CRcJs+SiGxgL43/oM3R1P3gc8S9HIDUCC+XEsZGOd4l7JwQbkyVd2fOo8hO2nVbt4KDmreaQlrdU3akV5ZV4J9IHRo6YWuP9JmrjPlda37GyHOUQiGsnCPdNxU3a3hW1imrFybOOz2KryvpOZ+CuIsKgAI8ZMz49eOlx9JF4y5BdWNhgIRwJqspbYNubXX8QdP8UoUlULXemrBm/c1yieytIM7X82mg=
-X-OriginatorOrg: electrifex.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-Network-Message-Id: b09df46f-7cde-45e1-19c0-08df5a6ea3f5
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 05:45:35.3460
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: f2626450-e675-4872-bae6-db17376f7643
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: nYGtbm4WDmgrMB89jIWhK61OTPx/wo0+Rw8Em9ZBGvO5rhHUHfQe91dKmVnCl0vWCXLhs8ME5CAK1qsHwfubXnSQZHfCU/luk6wOJi5uR90=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PNXPR01MB7339
-X-TM-AS-ERS: 40.107.51.130-0.0.0.0
-X-TMASE-Version: StarCloud-1.3-9.2.1014-30382.005
-X-TMASE-Result: 10--9.122900-7.000000
-X-TMASE-MatchedRID: QW5G6BKkLTqtNGTl6wdhopebF50LnN6Wh5luNxzebBm0ErHmx4qgLKyA
-	s+m+gejL283pHXOjxEopRR+Yv49dD3UEZMy/KyS13Zys1HyaJNQcqqBhuk/aHMoB3RiQz1pvEzj
-	h1p5vwpVZ6WTmi5uH0vb8ek253frCmTRxlLoBHLM70BtMXRaQwjRjb3sxK+TUeKnzndt922UbUy
-	MHypcMbUFWSWl5hgwLE7x20TMkiXUCngKphxwWrzmoMBkrmuf/mCYM4MaoFU8SCDdzAMeX/fq/n
-	ZD50miiXtGxdqmkO+LYYkR7NtuPh6JYuGaIjh0/EXXdqJ+iIE/GNmc3TBDc6felx74HWa8W1KXx
-	ceyOvsHVD53WY1/ALcSWNhD7EeKY
-X-TMASE-XGENCLOUD: e1e06986-523a-44da-9b71-5d92d3b96db0-0-0-200-0
-X-TM-Addin-Auth: 7kMq4b43vMKQ1Ex2GrHa3z8uhJm78Cx7EFz50ecO4chzYRieLIW19XQqAYD
-	qj4PlefcRKjZvjPqafmBWgdS2eoesXLrBcgzNxTAizpXTsm4JyoSvBh8QPZLCIRFQ33JDeKSX52
-	cHfQz/w+vAXr4uSnWMeVMmk2P4r0RLFhWnu745BJ08Q4tJBoEXP95V/AzlNfuyGVG90jVybKOHt
-	yAfHFVRjKXbrGQRHlye6ieCi8mnZilokhQ3j5XdNoJ42j79qnXwnWdA39LuqWipHduBN3Vqzmeg
-	DZYUItSYcxfBgkTIUPYJV6qGCoL1xbfLeeTZ/xjjajWuF7w1kC4K2ujPTQ==.laC0KknS501y8Y
-	TZiEzR4AvvUwFGrqGQeG/QHzS9FziTJvH0CTPxMPOmZnBhdK+fWw29c40pPjTpr6iGCIsOnZWUn
-	NSfil6ud8RAWzpwK9sijSe0t/93mDONhdybiYjxv6UNv6CB1hklCKvl5++KFywbAEJAM4QgqUBA
-	+Ct0KVUima/KF3qb1kfXfEbgXnxyxWn+BvKNBtD5I/B+6p9nngeaxLl8F7hUtjHBqVdyDXW7qXT
-	iWQOrUK4eInIX3Zlp+BD47T12pvOOmu/2SuHqexVgZ5UNktuNRXNlvAclEA62sJv88E1ocIep5t
-	TZ0QzSOSok7zRVNuW281IRqfXf5g==
-X-TM-Addin-ProductCode: EMS
-X-TM-Deliver-Signature: 4C78D20F1E778E2BA566DBF0F67FF639
+Content-Transfer-Encoding: 8bit
 
-On 16/10/2026 19:06, Teddy Astie wrote:=0A=
-> +	if (xen_feature(XENFEAT_runstate_phys_area)) {=0A=
-> +		op =3D VCPUOP_register_runstate_phys_area;=0A=
-[...]=0A=
-> +	if (HYPERVISOR_vcpu_op(op, xen_vcpu_nr(cpu), &area))=0A=
->  		BUG();=0A=
-=0A=
-On Arm this hits the BUG(). Xen advertises XENFEAT_runstate_phys_area=0A=
-on Arm too, but Arm's do_vcpu_op() doesn't allow=0A=
-VCPUOP_register_runstate_phys_area, so the call returns -EINVAL.=0A=
-=0A=
-I see it in QEMU and on an i.MX 8M Plus board (as a domU with default=0A=
-settings), with Xen staging and Linux b3b75d4f18c4 plus this series:=0A=
-=0A=
-  kernel BUG at drivers/xen/time.c:172!=0A=
-  pc : xen_setup_runstate_info+0xbc/0xdc=0A=
-  x0 : ffffffffffffffea=0A=
-=0A=
-In QEMU (Cortex-A57), a dom0 only shows it with "nokaslr", as KASLR=0A=
-forces KPTI there and xen_late_init() then skips the runstate setup.=0A=
-With a Xen that allows the op on Arm, the series boots fine.=0A=
-=0A=
-Could the registration fall back to VCPUOP_register_runstate_memory_area=0A=
-when the new op fails, instead of BUG()? I can also send a Xen patch to=0A=
-allow the op on Arm, if that's the preferred fix there.=0A=
-=0A=
-Anandu=0A=
+brcmuart_remove() frees the RX and TX DMA buffers while the DMA IRQ
+handler is still registered. serial8250_unregister_port() releases the
+port IRQ, but the driver requests the separate DMA IRQ with
+devm_request_irq(), so devres releases it only after brcmuart_remove()
+returns.
+
+Port shutdown masks DMA interrupts, but brcmuart_isr() does not check
+priv->shutdown. If it handles an RX completion after the buffers have
+been freed, brcmuart_rx_buf_done_isr() can copy data from the freed RX
+buffer into the tty flip buffer.
+
+KASAN reported this use-after-free with a synthetic device.
+
+  BUG: KASAN: use-after-free in __tty_insert_flip_string_flags+0x104/0x280
+  Read of size 1792
+  Call Trace:
+   __tty_insert_flip_string_flags+0x104/0x280
+   brcmuart_rx_buf_done_isr+0x1d5/0x440 [8250_bcm7271]
+   brcmuart_isr+0x3d5/0x8c0 [8250_bcm7271]
+
+The DMA IRQ handler can also run while serial8250_unregister_port()
+tears down the port and reinitializes its lock. Its out-of-sequence RX
+path can restart DMA after shutdown, leaving RX DMA active when
+brcmuart_free_bufs() frees the buffers.
+
+Use request_irq() for the named DMA IRQ, quiesce the DMA engine, and
+release the IRQ with free_irq() before serial8250_unregister_port().
+Make brcmuart_isr() ignore events after priv->shutdown. free_irq() waits
+for any running handler to complete before port teardown and buffer
+release.
+
+Fixes: 41a469482de2 ("serial: 8250: Add new 8250-core based Broadcom STB driver")
+Cc: stable@vger.kernel.org
+Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
+Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
+---
+
+Tested on Linux 7.4-rc6 (292ac9b693fa) with KASAN and a synthetic UART
+in QEMU using separate port and DMA IRQs. A kretprobe extended the window
+after dma_free_attrs() by 2000 ms during unbind. With an RX-ready DMA
+IRQ injected via hard irq_work, the unmodified driver hit a page-level
+use-after-free in all three runs.
+
+A reproducer is available privately on request.
+
+ drivers/tty/serial/8250/8250_bcm7271.c | 30 ++++++++++++++++++++++++++++--
+ 1 file changed, 28 insertions(+), 2 deletions(-)
+
+Changes in v2:
+- Quiesce DMA and free the DMA IRQ before serial8250_unregister_port(),
+  as suggested by Sashiko.
+- Replace devm_request_irq() with request_irq() and free_irq().
+- Ignore DMA events after shutdown.
+
+Link: https://lore.kernel.org/r/tencent_70081D455165EC179E8BB8BE9F2A48353007@qq.com
+
+diff --git a/drivers/tty/serial/8250/8250_bcm7271.c b/drivers/tty/serial/8250/8250_bcm7271.c
+index 65df87a..267ad60 100644
+--- a/drivers/tty/serial/8250/8250_bcm7271.c
++++ b/drivers/tty/serial/8250/8250_bcm7271.c
+@@ -211,6 +211,7 @@ struct brcmuart_priv {
+ 	const u32	*rate_table;
+ 	ktime_t		char_wait;
+ 	struct uart_8250_port *uport;
++	int		dma_irq;
+ 	struct hrtimer	hrt;
+ 	bool		shutdown;
+ 	bool		dma_enabled;
+@@ -569,6 +570,11 @@ static irqreturn_t brcmuart_isr(int irq, void *dev_id)
+ 	/* Clear all interrupts */
+ 	udma_writel(priv, REGS_DMA_ISR, UDMA_INTR_CLEAR, interrupts);
+ 
++	if (priv->shutdown) {
++		uart_port_unlock_irqrestore(up, flags);
++		return IRQ_HANDLED;
++	}
++
+ 	rval = UDMA_IS_RX_INTERRUPT(interrupts);
+ 	if (rval)
+ 		brcmuart_rx_isr(up, rval);
+@@ -949,6 +955,21 @@ static void brcmuart_init_debugfs(struct brcmuart_priv *priv,
+ }
+ 
+ 
++static void brcmuart_quiesce_dma(struct brcmuart_priv *priv)
++{
++	struct uart_8250_port *up = priv->uport;
++	unsigned long flags;
++
++	uart_port_lock_irqsave(&up->port, &flags);
++	priv->shutdown = true;
++	stop_rx_dma(up);
++	stop_tx_dma(up);
++	udma_writel(priv, REGS_DMA_ISR, UDMA_INTR_MASK_SET,
++		    UDMA_RX_INTERRUPTS | UDMA_TX_INTERRUPTS);
++	udma_writel(priv, REGS_DMA_ISR, UDMA_INTR_CLEAR, 0xffffffff);
++	uart_port_unlock_irqrestore(&up->port, flags);
++}
++
+ static int brcmuart_probe(struct platform_device *pdev)
+ {
+ 	struct resource *regs;
+@@ -1093,8 +1114,9 @@ static int brcmuart_probe(struct platform_device *pdev)
+ 			ret = dev_err_probe(dev, dma_irq, "no IRQ resource info\n");
+ 			goto err1;
+ 		}
+-		ret = devm_request_irq(dev, dma_irq, brcmuart_isr,
+-				IRQF_SHARED, "uart DMA irq", &priv->uport->port);
++		priv->dma_irq = dma_irq;
++		ret = request_irq(dma_irq, brcmuart_isr, IRQF_SHARED,
++				  "uart DMA irq", &priv->uport->port);
+ 		if (ret)
+ 			goto err1;
+ 	}
+@@ -1117,6 +1139,10 @@ static void brcmuart_remove(struct platform_device *pdev)
+ 	struct brcmuart_priv *priv = platform_get_drvdata(pdev);
+ 
+ 	debugfs_remove_recursive(priv->debugfs_dir);
++	if (priv->dma_enabled) {
++		brcmuart_quiesce_dma(priv);
++		free_irq(priv->dma_irq, &priv->uport->port);
++	}
+ 	serial8250_unregister_port(priv->uport);
+ 	hrtimer_cancel(&priv->hrt);
+ 	brcmuart_free_bufs(&pdev->dev, priv);
+
