@@ -1,91 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797302242;
-	b=nRZncezrol4yrZGXmLBqd25dIGrweD9J9ZR/LpZaZf4/lWQ19QBSfCVM4jk2UTzJbdbz
-	 DCvcB9ZEeq/tiWjojVv/seTWp2hVYGRG6DGMgur64TaE/jhl5Wgueb9ux1eCKpu0YxQ3h
-	 niODM5u4jpgtLRxjM/NyuhgJGenXH4ZSKC3F7ngPGDAam6qfDwyxZ2nY5sKD2PUnOqGjy
-	 bCcnvTnDHCHD5icg/UAd6VqQK4Mc9OtM2TsOXTghFA/xA6q70Yw+CS0x1bMDmW59I8WlP
-	 w9o7veXl2sOjHd3oih19/cn1rDfZfuwgqIhH78E0xPnAlHHIkIxCFVcvFlKauLWy/Fg==
+	t=1797302239;
+	b=GQ7ipgopIFNhuPzg3QkkI+G6S+QX+miIhueF745o076oumfIcajd6XMFKSs9HYAA+3H6
+	 GMSpTO7gFCywMqSjeNFpbcDILzt+Oe8yZst7sz3M1wpIFDhlR0V9V3The+cCxOiofxbaa
+	 daSquQKDQDOh7yk4J2nRod8QMUlNe/sNqBMXlOFnb5WmsEUyb0+b/Sa6l5pClDSmBjJ3g
+	 wxSc1qeVkvo/kMEAIuSZnwRypXi8AknfvC1CfFW4DzEirm3mWhbAJjFFc8zzoFhtT6ibj
+	 WIAZvxksMQ6lgnVVT6bb3ao/gveBslG41ZT6uIMN/medLCPgMRXXZ3nTGc/CHYAm4KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797302242;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797302239;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Sender:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=ZeF6Y/3NLIAJmLIryG7QO7wgkeWIExQGvp9r8OTO2AY=;
-	b=m46+Gvy0GUzMWxFZhbNqaz4+El01fRFE7u65hKUoXuYc+dMyv0ecm6X2IqKC270fM1/O
-	 Gcu5jvA6Dv0GwyHAvEn4qwnqkq0meEQwXvbhOjAe+qS9cgUzTLLzIJICwUZKRKhcdoVZg
-	 jSJgjPec9P/k7ZtEgLt8tbCnHOuWB/PfEXzt7Ckda+2rqJAQ4myWIDQ03taquzrL/fzth
-	 POWh6uzbnRaUe+Gnc1tmCt4kz6GytCZTslzRKVl8Unk3z5gmYXlUuRGDt/ejxTUpHsq8t
-	 oF7kRLVYzL+bXVvaRw/ME5BuDgFOonpdRQkTa1udGGHFQNfNE+ug927y06XIHfXRtWA==
+	 Sender:From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key;
+	bh=FUX2fCsJOl/3EB2399NnsNGaRfOIh3XdCXhBTI1VMCc=;
+	b=FJcZGnQTCsnFSdcCNMjQuBczW/Cl9glYYxQkyVcCe6iu5OBDzbvQh8/yLP6XItsu6TvE
+	 r0wsKbL7pQrd+x1bmRq/7bDINw5VvYjJpQr8qWudJZtkIemXb3pDluqTG4wc+Ri+5Yc19
+	 XgPOSHi2lD55Ot/kSogbDPF8vXP5hwewYanOb4V/LJwG+yZwYIgsKGGxOV409KfCwDw6Z
+	 qkYrJEQWpyy282Kg7QRNU4eibZ4/PBEu6Nb9TJ+/87TApz21xj4hIN6GijvRPc6qnACy1
+	 V7PThLl6NCik1v+wbtIW2tXEKyvmtx6J/+q9FIIaCoIpstSYg9B4XgVAyWoMwTA11pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FkjgeATW;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L05pnC5J;
+	arc=none smtp.remote-ip=209.85.128.42
+Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E625606A326
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:37:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E625606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5306A606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:37:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5306A606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FkjgeATW
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bc3442ac14so1858005e9.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:37:21 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=L05pnC5J
+Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bc1c346855so2580495e9.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:37:19 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797302240; x=1797907040; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:sender:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=ZeF6Y/3NLIAJmLIryG7QO7wgkeWIExQGvp9r8OTO2AY=;
-        b=FkjgeATWFTPJyYdJcekvKX2kS07ow1/onhdXlY5XGg3yVRz7zf9ZWvcQFABeS6EAyU
-         X75/bvFB+FvH8/TrvFqLbn1ch3n5ogEu3m09quXQyR9bk+6Cy4oxu34H2o6nIYrBISW3
-         +AAlCTkyou34Lc6DHsDbI7z++rSNauKvTC1ADwBNSyyU9W5hAuD25FdipB2IdszhqQQN
-         2dCgkqZeZCwztFBop2oAJ49S+WV85rVDsUlrr1cT4+Rwnq6eU+PqGWvTw629z9ILrTKU
-         MNglXrbIeGfd6hBlRVxITA6YXuA1AMYEk47JgRdpkiwpgczRwuB8Rf2+TlZVun8izBQx
-         ZxAA==
+        d=gmail.com; s=20260707; t=1797302238; x=1797907038; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:sender:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FUX2fCsJOl/3EB2399NnsNGaRfOIh3XdCXhBTI1VMCc=;
+        b=L05pnC5JJnOz91t6Y5jeBWnwvucNMLJHff7Rc4p+gD9qfHo/30xLwpWIR+DlOVBaQ5
+         31CYtddmmsvTNLiXMSji4u2PmPQMefQTqRFLHaq//JAUEvevpc7/XScojmFn19ub2+VD
+         0BHnYGd59/uN1dSyiBy2jTUgilGbnHwWTytRI8pLPDMrIZe8IE4tTckp54Wb8/ATvNNb
+         IWF7ta/IodgkcgtOC4A6h9ZkZTyFxQUjEVRL0nnx5lnWpiG8lib+p5Fk1irzJHH3Ibtv
+         Duvwm7Pt+AtdNAQrYyh26KJ5f6BPPdGpZyjKBosu0LyZcJLO83y4x3c0hEfHdPbu/UQ5
+         aTOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797302240; x=1797907040;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:sender:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ZeF6Y/3NLIAJmLIryG7QO7wgkeWIExQGvp9r8OTO2AY=;
-        b=ArWJkbPlKkUBsBsF4/XreANGGTBhFCrZjwkAe59jscxwAkQIKwr2LNz5EjXni7op6s
-         1t6GcdqwGY6O8oBDeAMD/CK8fb7EJG9SCBHkxJ1GoHTL5M3RHHiUDo2CV3uvw7R0kTyR
-         e4FntrDR2ik/DDEj/hRdLgvV+gJro1pwmkNeHdr4A4jJ+Z/Yg4tH81M/d4NePZBtQtjx
-         WYqWzz5nRLmRP7Fzo043y7cKpLNkKAiXrH3YGDqApH/ztTBxsCspXLnvapIbi3+tRl7s
-         aGT0/tGHDV+ftgtp67ZHNHlJo5EkWlSCBs2pyGmXAYME5DtwbrCuF4IlU2rkIQ43/KA0
-         4zKw==
-X-Forwarded-Encrypted: i=1; AL+hErGVIDJh3PSCi2njyHslhY0RfbUU2UzE6sMrCRBU8+LlphNmjY3Pyxf0K/ZozY0GHapzIfIEHOJs+l2Vbv4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/C449t49kirE5DvcaYCGUAhWG7oos/XZRAkQQrmFgJRiESlYqt
-	b+ZdMpyQ4vyFwZbHW5AzF1Cvge6P4+j6XIEpD7ij5Vku7GflBkCUL9/z
-X-Gm-Gg: AZFdTZeFnFQK64gzCjVbfnUx7V8ar5pckhVXYUf/WwbXffk93vqYk59P3fGZkVb9zSv
-	rTTqw4GE6XKxbyoqkU9XT3sL0CDVgK8DpaW7nia7PELFhybJ1N1WyzoUq5VbgXO6q4UBqo0pPDZ
-	q72iR+aobh7WJ9lIwbumwaa0Q/OECtUyPJdQ17WXbj4CtD3xfCGr+Gd9+r7+DWgqCVv75/tQRPo
-	oc0GPms9GAZrcghKa6fz4mBHvruu7H1SkWxFg/oROvS/hZ9en3JtAAA+Mrp/wd2OlkoF7uqK62Q
-	qh3mxP7JjYYg+HxRemn7tOw53uhmtKs+54wYsXDhUZ34Hn36NX1Xtfr+d6f0Vz4Z5jPDAZvRUlH
-	BFyhYH3PaTflhQeDAgUA6AVmhej/E3Y981FJWwjD+gfpsOKVnvMixRfSPZPIiZUKcMx9HqV6q2d
-	JBc1jaMe/A9F3I+CIKdUwSHynWAx4cS77AaGr4gI7sVadIHY0Qelbp7xxdKjbfI2t7Nx6Bo9bVL
-	bo6ERcIjWIHf1yR52esinfFLJtMOSbM6xounFitdJ4v715fH6Z+efUAghIRffJb7r0i2+bRZs8y
-	VOAZRAUpVNXcjeSI3K/VxY6xKri8J/kwCrV7Esc6NdvoH+W2UAqv0gDYezg3O/aFrXsxccy8kWo
-	KY/jnB/XYvbh0wr1fiAUODN0CzCM6c/DbGArzcA==
-X-Received: by 2002:a05:600d:11:b0:4bc:3ac7:ad24 with SMTP id 5b1f17b1804b1-4bd8c2f12f0mr6977655e9.19.1797302240578;
-        Mon, 14 Dec 2026 18:37:20 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797302238; x=1797907038;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:sender:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FUX2fCsJOl/3EB2399NnsNGaRfOIh3XdCXhBTI1VMCc=;
+        b=cRpx/ib6dgdV8yJkvRxOUAaKehnYfJKvzSACEFXcfO0XWHoffQUK2jChawegaTKfdn
+         lYCnZqyCD2gfZXegdg2jhXeOKlFgGdi1VNjYycTjEoPnGlg/bIxlhqkwQqyzhiF7N1Cm
+         2iQNWiG3kcuWxwoNC7wGEbK279om0OT+8pzXB1tRmPIJSa/WuWJGlECi6MhnMg+Yq0w3
+         0HnLXzW6ZoCwuP48oa1iVrUKVhYU5xx9Jm9yJS20izSuoenwRsZE9HSvrTgQgmeH0tGA
+         zvbj+fAWhqI/jpMqq5RbmjcA6EyXn0uj4mU892S1OsMkBbphUzuR9DYQ8KPx+o0TP26Z
+         6dpA==
+X-Forwarded-Encrypted: i=1; AL+hErFjprT2O8aephmDoZdnh+k+c4dClZvyTOJFjzso7FmZ6fLsJHPQ64ojvymC21tnsIqLw5dWLhCzRGuXu88=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+jA7P/Ka2aQcTm3Yh8jdeeVVriRolKzRUN/JUlWJ/b+KTIAZRk
+	SaerIppqHKik2D9SEg8Na5ZBAw0tlDKZNCWWyO23wQQiFV7/MNHboDlB
+X-Gm-Gg: AZFdTZfjS7OR1Y1qnnfimW4kOMJ9VZjOQpSMXkXnletLipez2I7Rqrpw0HY71RKL/mI
+	FWtMjhykuWVZHWP4/jTt5dLaBuRmfNDQLjXLN1ZTH03GihW7ocr9KLPs9RA77/Bya8ZPPgCyOaq
+	bpw0jpC8C//OxJ5WP4bOb5yAh/yJHy3mmTQw/saPxqeYjQHF/Z5qoaPN7nye+JdtWx9YUJqRFFV
+	l81PGOcfZkoP8VpgjuGGrNQ6lsQ2UQC2GSMpqS+t5IUZ5buB5LGM3BxawWMOkSkMr+QNhL6VPJW
+	B5Zl4PFqmCgKmuQv8V1WOvzKEUJhFv5EVwcivGLpT++lZ1+X1hDNV5reVZs29lYfejDnCGy5Glk
+	4CHnmBvJKt64UgG1PhtwYBr5Xw4ZjKvIqLz6M+nDW96h1D7d8RpT0QGn1BbWxPT8a1IsdbKAamZ
+	/GtLRWYV4M2aA2etvNQyiZY6RQLwJvm1DIxwvvxwOT4AtctSImeIZrbD3HmSNeKdkcbnWem8+HR
+	GKSJp2mGvS14J2czZXCsebkQd+3Mh0Xy15VFL2He94jCkMpbz3d4qVp5q4xBOgmzRXggkm3WzO+
+	5dqaD5F4uc9Lu2KDWfvxNGgMr71YCoHqx17Ap9B+BnbPCaRsgqVQlRIqPh5tBQdFsIj2UFd5/an
+	34Lqi0igMe6wa43/9
+X-Received: by 2002:a05:600c:6298:b0:4bc:1e19:74d2 with SMTP id 5b1f17b1804b1-4bc368d8cd1mr145856885e9.35.1797302237514;
+        Mon, 14 Dec 2026 18:37:17 -0800 (PST)
 Received: from [127.0.0.2] (195-23-151-163.net.novis.pt. [195.23.151.163])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd7dbb6sm17394385e9.1.2026.12.14.18.37.19
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd7dbb6sm17394385e9.1.2026.12.14.18.37.16
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 18:37:20 -0800 (PST)
+        Mon, 14 Dec 2026 18:37:17 -0800 (PST)
 Sender: Julian Braha <julian.braha@gmail.com>
 From: Julian Braha <julianbraha@gmail.com>
-Date: Tue, 15 Dec 2026 02:37:14 +0000
-Subject: [PATCH v2 3/3] kconfig: replace XOR with addition for
- expr_lookup() key generation
+Subject: [PATCH v2 0/3] kconfig: fix slow 'make oldconfig' by reverting
+ host header simplifications
+Date: Tue, 15 Dec 2026 02:37:11 +0000
+Message-Id: <20261215-b4-hashtable-fix-v2-0-36e49820a90e@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,9 +97,10 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-b4-hashtable-fix-v2-3-36e49820a90e@gmail.com>
-References: <20261215-b4-hashtable-fix-v2-0-36e49820a90e@gmail.com>
-In-Reply-To: <20261215-b4-hashtable-fix-v2-0-36e49820a90e@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2MQQ7CIBBFr9LM2kkKoQa9inExA6NgDDZATZOmd
+ xfU5Xv5/21QJEcpcB42yPKOJb5SA30YwAVKd8HoG4Me9VFpNSEbDFRCJX4K3uKKI5+stTQZMR7
+ abc7S9Dd5uf64LPwQV3unL5iKIGdKLnSVZK347yucqbogHvb9A6aW1SScAAAA
+X-Change-ID: 20261215-b4-hashtable-fix-0b9888a54e4d
 To: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>
 Cc: Sasha Levin <sashal@kernel.org>, 
  Sami Tolvanen <samitolvanen@google.com>, 
@@ -107,50 +108,82 @@ Cc: Sasha Levin <sashal@kernel.org>,
  linux-modules@vger.kernel.org, linux-kbuild@vger.kernel.org, 
  torvalds@linux-foundation.org, ljs@kernel.org, david.laight.linux@gmail.com
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1562; i=julianbraha@gmail.com;
- h=from:subject:message-id; bh=/0iBYYRKWdAW/C0TFWkmbmLtNvx41qUSdUD3+CT69l0=;
- b=owGbwMvMwCV2ZGrzIdbiQgXG02pJDNkKy+/cUfWRfmTo/uP7/4hC+0tV94I3eqfIXlLk9PT96
- 1F5KSO1o5SFQYyLQVZMkeXXKsvU3689xAVrfJ1h5rAygQxh4OIUgImoRDD8Mwp1Ll9ib7+PU3i6
- aNn3FYnrS/7rLWfe1bBnbhHvJWnRTwz/Q07qNf3es4UzW3u/zrHfytOX2WhfSLcyCLD7rp6m5m7
- OAgA=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3154; i=julianbraha@gmail.com;
+ h=from:subject:message-id; bh=gS6ukpb3NoZ7n2puP/nS67Sx7CreJA4CdMAGoRVB4zo=;
+ b=owGbwMvMwCV2ZGrzIdbiQgXG02pJDNkKy+/4ef8J9N2k8iF3Ujrbg9ArP9Zn/ueKvVfpNX2Dk
+ e8n0WcZHaUsDGJcDLJiiiy/Vlmm/n7tIS5Y4+sMM4eVCWQIAxenAExkSw0jw2OfDzu+lMrxuH0/
+ cf+QU07i7VuB/St4Wk73fOSTPbXgfg8jw6kL/q6maw8eMjThPv/tV9Yr/pS2tn3LpF7tm1S3dfr
+ 8pawA
 X-Developer-Key: i=julianbraha@gmail.com; a=openpgp;
  fpr=DEF5E89D3A6C6B7C39450AA90664101D2FC252D1
 
 As Linus noted when reporting the 'make oldconfig' performance issue [1],
-XOR of the hash_ptr() values will clear the shared bits, increasing hash
-table collisions when l == r. In Kconfig, this happens when two sides of
-an expression are equal, for example 'range 1 1' in fs/erofs/Kconfig.
+when the kernel's internal hash table implementation was copied over for
+Kconfig to use, it also improperly simplified these headers.
 
-Replace the XOR usage with addition, as Linus suggested.
+By passing '(key) % HASH_SIZE(table)' to hash_head(), this caused a poor
+hash table distribution due to using the clear lower bits with power-2
+hash table size, leading to a slowdown in Kconfig's expr_lookup() which
+makes heavy use of this.
 
-With this change, the longest bucket chain is shortened from an average of
-35 entries to 24.
-The number of occupied buckets has a negligible change: from an average of
-16,381.87 to 16,382.31, which may just be noise.
-Benchmarks used across 100 runs of 'make oldconfig' on x86-64.
+To speed up the host hash table implementation, use the high hash bits to
+select the hash table bucket, and replace kconfig's usage of XOR (where
+operands may be equal) with addition. While at it, revert the
+simplification of HASHTABLE_DECLARE() and HASHTABLE_DEFINE() to take
+"sizes" instead of the number of bits.
+
+As for hash table distribution, this series results in the longest bucket
+chain shortening from an average of 631 entries to 24, and the number of
+occupied buckets increasing from an average of 6,316 to 16,382 out of
+16,384. Benchmarks used across 100 runs of 'make oldconfig' on x86-64.
+
+Patch 1 is a refactor, and patches 2-3 address the performance issue
+directly:
+
+Patch 1/3 reverts the removal of the bit count parameter from
+HASHTABLE_DECLARE() and HASHTABLE_DEFINE() in scripts/include/hashtable.h.
+
+Patch 2/3 makes the primary improvement, adjusting hash_head() to use the
+high bits for bucket selection as it does in the kernel proper.
+
+Patch 3/3 provides a marginal improvement, replacing XOR with addition in
+expr_lookup() and reducing collisions when the expression operands are
+equivalent.
 
 Link: https://lore.kernel.org/all/CAHk-=wi_GuySe0L-uCAM2+nScCLYGBp5BLi6UUPR1gALmNM_3w@mail.gmail.com/ [1]
-Suggested-by: Linus Torvalds <torvalds@linux-foundation.org>
-Acked-by: Linus Torvalds <torvalds@linux-foundation.org>
-Signed-off-by: Julian Braha <julianbraha@gmail.com>
 ---
- scripts/kconfig/expr.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes since v1:
+- remove unnecessary hash table simplifications like hash_32 taking bits
+- add hash table distribution numbers
+- rebase on next-20261211, resolve conflict with Sasha's lineinfo series
+- add Linus' acked-by
+- Link to v1: https://lore.kernel.org/all/20261127000015.3662267-1-julianbraha@gmail.com/
 
-diff --git a/scripts/kconfig/expr.c b/scripts/kconfig/expr.c
-index 26b0a64b5cb5..91b4046caa76 100644
---- a/scripts/kconfig/expr.c
-+++ b/scripts/kconfig/expr.c
-@@ -35,7 +35,7 @@ static struct expr *expr_lookup(enum expr_type type, void *l, void *r)
- 	struct expr *e;
- 	int hash;
- 
--	hash = hash_32((unsigned int)type ^ hash_ptr(l) ^ hash_ptr(r));
-+	hash = hash_32((unsigned int)type + hash_ptr(l) + hash_ptr(r));
- 
- 	hash_for_each_possible(expr_hashtable, e, node, hash) {
- 		if (e->type == type && e->left._initdata == l &&
+---
+Julian Braha (3):
+      scripts: add bit count parameter back to the host hash table functions
+      scripts: use the high hash bits to select host hash table buckets
+      kconfig: replace XOR with addition for expr_lookup() key generation
 
--- 
-2.56.1
+ scripts/gen_lineinfo.c                |  2 +-
+ scripts/gendwarfksyms/die.c           |  2 +-
+ scripts/gendwarfksyms/gendwarfksyms.h |  2 +-
+ scripts/gendwarfksyms/kabi.c          |  2 +-
+ scripts/gendwarfksyms/symbols.c       |  4 ++--
+ scripts/gendwarfksyms/types.c         |  2 +-
+ scripts/genksyms/genksyms.c           |  2 +-
+ scripts/include/hashtable.h           | 29 +++++++++++++++++------------
+ scripts/kconfig/expr.c                |  4 ++--
+ scripts/kconfig/internal.h            |  8 ++++----
+ scripts/kconfig/symbol.c              |  2 +-
+ scripts/kconfig/util.c                |  2 +-
+ scripts/mod/modpost.c                 |  2 +-
+ 13 files changed, 34 insertions(+), 29 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261215-b4-hashtable-fix-0b9888a54e4d
+
+Best regards,
+--  
+Julian Braha
 
