@@ -1,56 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=129.217.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356914;
-	b=4sTCcwbw0TP2FO62Me8GtSjjwuMhSoOYjW17b/Nwo0DakNBICPI8KJDrdFxBY8FE0/Y/
-	 XtZ9pnjOEEnJ3eFXlz12VrZg9szVPCW9xYFTGZfP2UXCebVhWYbNL6K54LXtAfMsOyqiv
-	 lR6p2MUN7m3zocmqrV5DUG3V/TDacUUoxWZ7Xeo4JquqqZyzus/5IpOUylw9kCKfJvloI
-	 rdwZt1DX4MI1euP9JH46X5Pd3VLgU2qFX7eH5i9XESbJZsM28LYk5L3LWACJ+3UjLbqBH
-	 kR0CH7LamLJeVL5wJHmH9eXeiIjg7tAyZlEvAMdm5D/E8W3cHGHPhJxwZYzZscs34Xg==
+	t=1797356911;
+	b=2bx3HGhE6DLpwzz8fZ0kOEupH00VZIOGsFHmhj9ZG+G+qGDy7o9/+EZk3m9Xtw7kLLbE
+	 SMpdJR++OzrLklGOfYoOQUkOCzReMNNFSykSfQoL6ieICpf2Ow7HyhMi5YEN+6SxnKycb
+	 GRxTmJKYkVHKTPf3XoZoEbU8DsAkh3dN68vUcGCtKVa8X4eVNt56Rr8dpkCjkJUIxJL6d
+	 53hcYQx1PSrulkI8nc8VIEz+ZUOFqxvgS2R0pa4PisyTDHuIQd5Q1BQkB9Y0GJ4mY0m7u
+	 Pty7+/+nV/OmrwQ9I0nOETNriJFejU+y+jYV95Ivw7KFl4igKPBOAEvzbP0NlwgU61w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356914;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=ck1223tSU5nnQS7PVP69H3Ah9dI2WXdM1SguZ78XgIw=;
-	b=XpDkKNM27GtA/XP9y2KfHa6RFXy7QTJIcH3xbpiHJmrZCyUWHMeDyBVL12Szm4VgPF+Q
-	 7JIOaBmv3YUX0a92bm9pXWQdy4HpB58qhbEhhEwOhF2HJIp1b0nTbB2PQsBlhY4aERqA9
-	 N4OeKXCOi5kzsLVwX9wWkBz8QXAvLU060e1yvKNyyswdI0R7/UNOKz9c0FoP0vqYL9QUz
-	 I6wnAoKU0hK5Lxbm8SWRLGRWbVD5mCEQ/b1vebEJCImwYsuWSuUHsT0FYkkcpcjpFpQs6
-	 fS2FqzAQKHBY1+JgKhHEg2rNAmGURIj9kQBCrC2hw15FviizMEicdT8N/Jzaci3BHFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356911;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=eRZE+yoNejUMg9KvxZgugePLwlYNLFPelMOsG37+wvo=;
+	b=gu8+AgxYIZmmz9AeqgeuBOJBk56tr/zD6FX5Txha+V683ybwrO2fPHOFbHHlN7MptXZ7
+	 yhhCXQ5q3fN9EDsURvIr5lqDKsCCqayX4fVVM476ObdhW7GDh4vqWBMy7GESHHKnMLUzl
+	 0EE2pfDyBzJkRbLMwD5LmRmGTLT0CY68m5jzx3hclUWD1DPLS29A5q64u6EFATZmquehI
+	 wBNOGhbAx4mUZNaEMtSAq45ZNk+emiquEWE6nwIO32Y4bb2oI8eSfWOqlHLxbN5APn63F
+	 L/oMY7vtziUk/hXsqV4E78xnFjQJ18Skhf4UnS+3Yk5qbewiYC7m3Mp6vhIfbpJOIZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpJaG0Vg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=tu-dortmund.de;
+	spf=pass smtp.mailfrom=tu-dortmund.de;
+	dkim=pass header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=oeR2mKKU;
+	arc=none smtp.remote-ip=129.217.128.51
+Received: from unimail.uni-dortmund.de (mx1.hrz.uni-dortmund.de [129.217.128.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFB2D606A321;
-	Tue, 15 Dec 2026 17:48:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8251B606A31D;
+	Tue, 15 Dec 2026 17:48:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8251B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=tu-dortmund.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tu-dortmund.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mpJaG0Vg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7F8C1F00936;
-	Tue, 15 Dec 2026 17:48:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797356914;
-	bh=ck1223tSU5nnQS7PVP69H3Ah9dI2WXdM1SguZ78XgIw=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=mpJaG0VgomafJh8n4C/4whKzs/2Wld2lxXYmVDxWucRVj7fWj7Ys/C5nuX4qMBVf4
-	 7EGs6v2xNtcR2rgUmvnAP8NvPiQvtSspRcpESwe/TIQHs20wIxCwB4mRj1/0cEwBmg
-	 ID9tGQGhhF6toOuUnD2NBjHwp7Px98wMT9iSCkoNYc/E0eJ449XchRopUekVirx+R1
-	 nFVFPGdL2soYl5KNHmj3R1sK+WCOxxmQIqi2PEz3JmIOYt4i3of6LF30LMWloFdOYf
-	 ZqMGBpLIhs5QfXCwKM90rN9sVA3ELkAYai+So8WR7MMFdz4WT1FLokw1t2Ao5RRBUk
-	 Vl+3f3p6N3YBg==
-From: Lee Jones <lee@kernel.org>
-To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, 
- linux-leds@vger.kernel.org, Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: Griffin Kroah-Hartman <griffin@kroah.com>, linux-kernel@vger.kernel.org, 
- stable@vger.kernel.org
-In-Reply-To: <166FC529-0056-4D52-9A1E-F3ABA9E70561@stu.pku.edu.cn>
-References: <166FC529-0056-4D52-9A1E-F3ABA9E70561@stu.pku.edu.cn>
-Subject: Re: (subset) [PATCH] leds: lp55xx: set each->chip before
- registering the LED
-Message-Id: <179735691113.10014.13146946751980261776.b4-ty@b4>
-Date: Tue, 15 Dec 2026 17:48:31 +0000
+	dkim=pass (1024-bit key, unprotected) header.d=tu-dortmund.de header.i=@tu-dortmund.de header.a=rsa-sha256 header.s=unimail header.b=oeR2mKKU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tu-dortmund.de;
+	s=unimail; t=1797356853;
+	bh=eRZE+yoNejUMg9KvxZgugePLwlYNLFPelMOsG37+wvo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=oeR2mKKUurl9Gjhx/9umWC82CXIZfWXE4+OGa/MuXrVOe835JE37Y6hULy++3gDra
+	 n638HQtNQaXMH0ilKoAVhz/lNYE5pCf12qhktGYfVIxuZwpCi21FpV2bcaWykcA+px
+	 uJjAoS1aCEmBhS5tjcc8G6ybojF5DpwI2dW0TfpE=
+Received: from [129.217.186.229] ([129.217.186.229])
+	(authenticated bits=0)
+	by unimail.uni-dortmund.de (8.19.0.13/8.19.0.13) with ESMTPSA id 6BFHlSYT022150
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 18:47:28 +0100 (CET)
+Message-ID: <2520b5f6-0e68-448f-a5c6-a505738727dc@tu-dortmund.de>
+Date: Tue, 15 Dec 2026 18:47:28 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,27 +56,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-80538
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next v10 0/4] veth: add Byte Queue Limits (BQL)
+ support
+To: netdev@vger.kernel.org
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+        kuba@kernel.org, pabeni@redhat.com, willemb@google.com,
+        horms@kernel.org, corbet@lwn.net, skhan@linuxfoundation.org,
+        rdunlap@infradead.org, akpm@linux-foundation.org, ast@kernel.org,
+        daniel@iogearbox.net, hawk@kernel.org, john.fastabend@gmail.com,
+        sdf@fomichev.me, j.koeppeler@tu-berlin.de,
+        wang.zhan@official-ui-1649037318.cn-north-1.elb.amazonaws.com.cn,
+        david.laight.linux@gmail.com, linux-kernel@vger.kernel.org,
+        linux-doc@vger.kernel.org, bpf@vger.kernel.org,
+        Chris Arges <carges@cloudflare.com>,
+        Mike Freemon <mfreemon@cloudflare.com>,
+        =?UTF-8?Q?Toke_H=C3=B8iland-J=C3=B8rgensen?= <toke@toke.dk>,
+        Breno Leitao <leitao@debian.org>, kernel-team@cloudflare.com
+References: <20261214164113.34508-1-simon.schippers@tu-dortmund.de>
+Content-Language: en-US
+From: Simon Schippers <simon.schippers@tu-dortmund.de>
+In-Reply-To: <20261214164113.34508-1-simon.schippers@tu-dortmund.de>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, 08 Dec 2026 20:21:38 +0800, Yuanfu Xie wrote:
-> lp55xx_register_leds() registers each LED before it stores the chip
-> pointer in it: the loop calls lp55xx_init_led(each, chip, i) at
-> drivers/leds/leds-lp55xx-common.c:1070, and lp55xx_init_led() registers
-> the LED class device (devm_led_classdev_multicolor_register() at :521 or
-> devm_led_classdev_register() at :523), which publishes
-> /sys/class/leds/<name>/ with the led_current attribute before it returns
-> (drivers/leds/led-class.c:537).  The assignment each->chip = chip only
-> runs at drivers/leds/leds-lp55xx-common.c:1075 (master 292ac9b693fa).
-> 
-> [...]
+On 12/14/26 17:41, Simon Schippers wrote:
+> This series adds BQL (Byte Queue Limits) to the veth driver, reducing
+> latency by dynamically limiting in-flight packets in the ptr_ring and
+> moving buffering into the qdisc where AQM algorithms can act on it.
 
-Applied, thanks!
+I looked at the Gemini review [1] and I think no respin is needed:
 
-[1/1] leds: lp55xx: set each->chip before registering the LED
-      https://git.kernel.org/lee/leds/c/cdcb15625853
+- Patch 1, stall_thrs read per completion at step 1: these completions
+  take the slow path and read the clock anyway, the consumer is slow
+  then.
+- Patch 4, packets instead of bytes: discussed in v8 [2].
+- The Lows are very unlikely races.
 
---
-Lee Jones [李琼斯]
-
+[1] https://sashiko.dev/#/patchset/20261214164113.34508-1-simon.schippers%40tu-dortmund.de
+[2] https://lore.kernel.org/all/c9b2b22c-3f2e-4b27-a9e7-cd179e335c6a@tu-dortmund.de/
