@@ -1,112 +1,113 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797329798;
-	b=pCwhYWYG/8+5zOqLxjKOBk631QtXsFTb2k7mITuD9yYAJ6RgOA9zvg3/Gs7SMm0PsN6H
-	 Y8Pb4yjgbiVT4204X6lCa0PcqqEYrWdGhwJV1DMabPLYG54CY6nVjrBgc5fP3vdNMoHYZ
-	 uWOIq2WgYa8IdoQ044zt2xvib9M8o+EhuBFqcSzhx5+KcLvr7q3/wZ8QN8H22IJJc8My8
-	 sapjCVAPX+q549jsPf0xSjKvDXGdS1Xdg7hnyR+N2IW3T6yfu3OmsuzjbwI/wz2BdefID
-	 iJxio8i/p0uw5leqA4C15oS5okEa7ZAiRQr91QxhU231k3zxhMU/sbnJnpeXviZnK2Q==
+	t=1797329800;
+	b=eNy6B4OICo4PzVRn4+dqpNAuXICyktwbLR6LgtiTUfsFWfatrx5bvudujqBgCks56aOa
+	 +N51BGPdPs+Tbb8m63hU4Pm54XW6ib0ws9PYlWyxUS0fQ6QVIE6q1ludR3T+44x3CSsUJ
+	 TPy/BPaTbR8zgG5b34HIYBG5yp2V1Jq9CHYC2iJ0IJnaFheozZTLJG5nSft9YxAYwRsMX
+	 XnP8BtjYmTRZdMqIzIcf+W7C9SDYAUH2dBwdDsECGxJeVEKEDCpGvTzGDdBQ1bKxYWgmB
+	 20sejmIyRlUi5bp5cL/aHjRzJuN8CkPj5qfmVj3CdW4RV8954EyAYgAAOzfhGR3IhmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797329798;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797329800;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-Virus-Version:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=W0xVwDOq/V9w5OPol4DJ64zUpGdYl85BTTC99v8lo2k=;
-	b=f3PFJFpwYASV9aDorzSKuq16d2XKoIrA08Ayt+k2+5qquIriaAuqxFIUyaHzGohhGHOv
-	 KX11eDidTUrpHUDr6e837Okd5Fy9KQ7aBO1Q7PqCKDLLRjAli0mkAugCD2yPd3tvniTlb
-	 DFnUORSgB15aqcUWS4A9dVTSgTs5/ZORhErJN48mnBKRSCzCBZ1kTraNEt3W0jYMgkSUZ
-	 MSMytFex3+J6/jmV6WN1k8c9cG8gnfUPne8FEB7hpJnaryGzbER3p9sDV7J6mYin1idNz
-	 kAx2k8VkF5A05OI3LDm37Mcc93r2xyJmEd9deAIYFoCJRXUp6L8nRDkUKx0IYzbPqCg==
+	bh=OmqgHDJXlFI/Kpm9V0jQzS+0FjindM4wdQJFUIlc8Qw=;
+	b=bMorJW3UUSAAsgd+A7EHdiYSlRm2Z/+Fzpm60JxUqN6IGw45O+SHDVFls6Gu8SRT5u+q
+	 cRzzTDIJeQzOpUXjNj7G2kTMFrIkJbZ8YUSJQV3wDT59VjaP2hVF6bFowK2aGyqneE8ve
+	 dD3k0tPu8hwBU487n6V8fsmSV9ERhPgNwrkTu6ynji36ubJteFFAWFHVLQ90reLY0Arkq
+	 3I7B2ToxXvnjzS5nq9vCqgnz2kMRgpvmv0sivEpIZShNjSc2rrV9DLFZuJTcTGFDSOQJK
+	 d3dQuGiqUP3sVqOAHxu4SI5hCYIBprizukWamibgb1zLnRyn/ItgJplrWsTn8iraspw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GceZfOAY;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KRs0ZbUh;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mz3mdD6N;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=S6EqRgn5;
 	arc=none smtp.remote-ip=205.220.180.131
 Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2D20606A327
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:16:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2D20606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70782606A6A0
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:16:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70782606A6A0
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GceZfOAY;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KRs0ZbUh
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF9Lrit726373
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:16:36 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mz3mdD6N;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=S6EqRgn5
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF8edaG2932530
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:16:38 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=W0xVwDOq/V9w5OPol4DJ64
-	zUpGdYl85BTTC99v8lo2k=; b=GceZfOAYcqOyXV8uEDwk6wLA5M/bqCaKkA7N7J
-	cJccfYP8JT4ENGbpDZCfANZ5IjXa++B7HzEl/sMPhqrjLB2qiyuvBp+vfede5Mo8
-	Ob3KY9tsZkhyB08cRkaEt0in5/RwZeCHCXukNV2aQsJkMC2SgAV7Duqox+zKof2f
-	AFeMQ1epr9XD0wZ0NdS8R6PkTd4BZvLjrQew3pLNzS+fTr6whVAmaHIyLKS8OjMh
-	Vmi6l5TKa6/HglOw9xD/J16PAof4ujDvw1iVU3OOUtrfNMSKh3ZyTMbDdLXoY+JO
-	VoUKLXGluH+qC3Nr8judMgYd6V9XCBhtX63MVBaintwwKj3A==
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjtuht58t-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	OmqgHDJXlFI/Kpm9V0jQzS+0FjindM4wdQJFUIlc8Qw=; b=mz3mdD6NsCKS08UD
+	OiEIyG95TRo+8iscoPREX3vNySl83BH/+HcPDkfCYrD/G48R0sWsIayj5HSUZwdV
+	pPBO6qanvgWBhhlk1PY0PRLJtsnogsR4IvLQbmUanBydAvNH+husBmKkPtCyTMyP
+	hW5brT1ZTA56dLvUwi/r4Z+BYgimjJCtABhh787WTBfZQWOwNH5szSRFT/kHMKsC
+	Vez8VTP+hyiXduF8eW+m9fKDVAAsGdXisBE+00+eCnF/QRr0h+esUaAfwa1vno/y
+	oZmHZZyzttjLTrqPBT+w9pSAfCLJWdSN5VmH2GpjPF7q17/xTEd2VCXzsbakqfkE
+	CD1xww==
+Received: from mail-dl1-f72.google.com (mail-dl1-f72.google.com [74.125.82.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjwd51nu4-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:16:36 +0000 (GMT)
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b5fdc87860so737733c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:16:36 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:16:38 +0000 (GMT)
+Received: by mail-dl1-f72.google.com with SMTP id a92af1059eb24-1b608b74904so611245c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:16:38 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797329796; x=1797934596; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=W0xVwDOq/V9w5OPol4DJ64zUpGdYl85BTTC99v8lo2k=;
-        b=KRs0ZbUhojWluKSBwrjChJwxHpVQhp/Ql/1fEwfi1ADNhEHPZxQ2VSzgdUAgyYR/w2
-         0vAT361Z/bL7xbH9cteh//ESLgSotrzhKvOpb2wCMbVaMPGCS3enX2Ya6lhDiippXM6l
-         hv8MxFcKoCELuxz0y6Vqt9HGn3aeFQSAf0gB1a1cBb5FEUUrBeIowxQPKLpLKwZW/6k1
-         l9uKjT0876eUPus0Egb7mBuWTyV3Ee+9zxNgfbfKAlzue4VjdLKezaTssqTW0tyUfiBc
-         ExcncOlpneorx7x3UBQqNHe+0h5kGFcVwQw1OAdIHJ9WXe31Yb+iuhoPNPMhDgMR7grE
-         whrA==
+        d=oss.qualcomm.com; s=google; t=1797329797; x=1797934597; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=OmqgHDJXlFI/Kpm9V0jQzS+0FjindM4wdQJFUIlc8Qw=;
+        b=S6EqRgn5H67tcmjzVKEXGBy1kw/9uPbtCPZ2HjgQt02nbHMhMsy4q5JAnh3JwXPyDy
+         7CXDhzgCex4BMDEo5wIisnQ4GQiySktqRkv0EWbG8KFFoZD3AZFfmNF32t4m5JYEIIm3
+         YPavdq0+xzwMVsFrJwedc0fJ3YiZ4W83LKB5it16EUDnskn9g07pIqDlLNcu8NNrqP/u
+         kcc8oeXDCJCAchKQYZZ19dsJLx75bSn75ILZ3tVFQgna2QFhrL1Ss39vKWRhDV182q6n
+         uyAKpmXIQAmmVYYxzBHIdXmRpOIsRu7SmslkQYHLmSDpaUDYCS39gB2mbZ9E/oMjEb6h
+         8zhg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797329796; x=1797934596;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=W0xVwDOq/V9w5OPol4DJ64zUpGdYl85BTTC99v8lo2k=;
-        b=K4GlOHutRZqD4s2S5XavA3JOFjA7x1vn/RQAXORpBgnXyCD6iSik+QuuU7FFMGuLvY
-         1QQpBGFEpYfkNuO8jFs3aqxiMujpRROm9pHXnbY/pv/e2gqZz/yv0R3TeT0aBk2RDJcc
-         m4+A/ZIO9uIb9u8uyf8N6aKC1oKa0N2lBOPTNQzuVPst2cEBTSJ8JSHo39Wzoji6AC+/
-         A6flswHnFkjnaogxT7E6uX+ECi3WGDC7piXgE5TXxMhtfKMhbb8AgY4tTVmdrvPu1B8f
-         tYv+bI9mnm6hZhNE6pHBiiWqLyrBnqA3EU9KbNTMVXXlRFCb/hutDIyJBWxe03QbivHU
-         TIEg==
-X-Forwarded-Encrypted: i=1; AL+hErGWEl8mOM+x6V2HTEVMcb5g1qb4WY9r8MCKS9VI/us/v9pw7B0s6ITAHUzZrHE1od0jBeUgvxT8n8NLlFw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8tNvFr4zmyk4kJH9VWT1sN9stYrEny6YcM8xj7A+qIn5DLAPNF
-	rhJmvuFAiVa+jlk4QAsNkGF38omihdvrmAiR4RTn4I6IXKIQu0sf+KR8OL+EJRh9VfNhsJy/ebj
-	DdZDn6IOJZWXCShI95U6twGzVimoOrl5iYJPkbnoBYXcAqkAJr//7HsxYprQ0AT7Akhg=
-X-Gm-Gg: AZFdTZd7qLVlRpBN74RnucpybphFayL8+mBQ3xTxottWNokBpzRwNAPWqU3+OegrP/n
-	HhpOvLm/3MWzxXNq1XnwpvXwI4VAUAXPHqcFiW7zfk+PEOex8vE1vxzSDSlvdq7aL26vIrI7a3K
-	6X2vzAA2s1caQl378Kqw6mSoj30+Fwd8dV7EBARLzhHL/ibz/Xe4vZs0xWjsj2bw8VX6fFJqGLq
-	a1AvmwRV5uQ8bFGTXQHRJeEkvGPrUwKTTk1Jc9XnpnZaKxc3cGPnKu7UkvpRXGbs0xFV4Y/SwOr
-	rVv/6QVNkjXqQYtpVzoP1junRWqGUYVJR+UathzlYto0mUwghUO2BzGtLZ+K1463R6pdElYvDMZ
-	OzkafLkllxhFOjfu/lq49LHQuVrwrl/9AY7f9Znr+zaKoMfhGzWcZEw/8FYJ4zUrp+K5qE7QxLP
-	2EQutVSrp1+IVJKDjJ
-X-Received: by 2002:a05:701b:2312:b0:1b5:b04:139 with SMTP id a92af1059eb24-1b78384b178mr1388709c88.0.1797329795518;
-        Tue, 15 Dec 2026 02:16:35 -0800 (PST)
-X-Received: by 2002:a05:701b:2312:b0:1b5:b04:139 with SMTP id a92af1059eb24-1b78384b178mr1388672c88.0.1797329794822;
-        Tue, 15 Dec 2026 02:16:34 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797329797; x=1797934597;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=OmqgHDJXlFI/Kpm9V0jQzS+0FjindM4wdQJFUIlc8Qw=;
+        b=cQHzo6Ae4G4qkPhY29ekBLoiB2hR5Z38ET0LL8BgnVG/5DayUfP3oi1+6hoodcu72N
+         8+Y6MCvVXics51633LazqHvoZF6xvBGXFUi3Cao/z4knAlJTDuXI+JJvmqFLsAUrf8Zr
+         Wkz7WWl98SLn6rtmHw34P7dWfaNMX5H+sUTjOukvsGsxbQcsNkUoaCDfxybNEcYyIIPb
+         btBrtEqk3QrUHCx5yfb5ga/D1HErh/hLIUFFNNJUbHQj3EVgrPWr9DG+p1M8xhKy3h4S
+         ukwue5L2mRF6H8btbv31Z6G1HYh9SfQAO4Wxz4/OfNMaxEp4Udpn5Sx0lj62cM1+Kw9d
+         M/qQ==
+X-Forwarded-Encrypted: i=1; AL+hErEItsUJESedvctC6MGSA+ddu5Ewt7gtC8pere2C9D7m4nv7vwAyb4a4KyLPf1IAXozh9p3aqt4YYhjuuFU=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+zA8z06XBs96I45azSr2s5tCakMuRO1d6n0UBaFjO4SFPErfxi
+	Oz7LNcnjS362A85S5Zr3JJtXrw7RMNhMnzYXi/9zlrZCSJ3MCE3Qk0Fdml7+M0Ji9w+/jI+q1nD
+	iMJSJf6FELYVGibrxfTC996IqKu7RhbEuwUdUZOrUj8NEn4Y3El3qDnmDWJBAzCVLIKk=
+X-Gm-Gg: AZFdTZdcrmJe72uAuB/wWJrKH9ZTKr46AHH6FZNXSbKENW0R2AuyxWcnEwZ0vENoOqr
+	bMTNoxXQxY/UE9FQISqp1WIyrzBZZT7kh3H0/YIG63r6xGkaZg0JHcqOp7NqTXNnGUIxn4fFioF
+	RyRCXpU+vtfHQsk1wHYaQsx8w3Jk3TBZjr7dcZuKFsGYQfBtvTvyM78ixi1X/sYBeapGigOukQO
+	+yHDoMNpmctrhXLs4X7W37ZdKtAWV4Tpe7tlYhZmO+mdOf/ei7E+ZBkah942RQQgHQVUOxZxK8R
+	xM4wbkCBIYlbmf1ztuhAhhsorIKPqEjAeov3+LYMMKLoKEh0aR03jCCRNyvfv7ccQTIeD3q+rZg
+	MIIRVhQgHmPyARCHOfy+dJlrG/TgdrLKNjFjal/kx1O0jc2lHlTe9yb6BR4teuFVGbSdrwZ2ona
+	xm+6BTSXpU6Vh1u4s7
+X-Received: by 2002:a05:7022:b14a:10b0:143:5cb4:30 with SMTP id a92af1059eb24-1b6250e5d60mr7097619c88.3.1797329797002;
+        Tue, 15 Dec 2026 02:16:37 -0800 (PST)
+X-Received: by 2002:a05:7022:b14a:10b0:143:5cb4:30 with SMTP id a92af1059eb24-1b6250e5d60mr7097577c88.3.1797329796377;
+        Tue, 15 Dec 2026 02:16:36 -0800 (PST)
 Received: from hu-luoj-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a9f3sm3168854c88.2.2026.12.15.02.16.34
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a9f3sm3168854c88.2.2026.12.15.02.16.35
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 02:16:34 -0800 (PST)
+        Tue, 15 Dec 2026 02:16:36 -0800 (PST)
 From: Luo Jie <jie.luo@oss.qualcomm.com>
-Subject: [PATCH net-next v2 0/2] net: mdio: Add AHB MDIO support for
- IPQ5210 SoC
-Date: Tue, 15 Dec 2026 02:15:07 -0800
-Message-Id: <20261215-qcom_ipq5210_ahb_mdio-v2-0-3f94c718e1d1@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 02:15:09 -0800
+Subject: [PATCH net-next v2 2/2] net: mdio: Add AHB MDIO driver for IPQ5210
+ SoC
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,11 +119,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIACsTIWsC/4VOSw6CMBS8inlrS3jlU3HlPQwhBZ5SIy20hWAId
- 7fgAdxMMpnvCo6sIgfX0wqWZuWU0YHw8wmaTuonMdUGDjzmOXJENjamr9QwZhzjSnZ11bfKsKQ
- VhaBMUJJyCNnB0kMtR+8dNHmmafFQ/hQ31S9q/F67ezvlvLGf48KMR+LP2owsZiKlHOsCL5L4z
- TgXjZN8B3sfBYBy27Yv2cngnd0AAAA=
-X-Change-ID: 20261211-qcom_ipq5210_ahb_mdio-3d797e57e342
+Message-Id: <20261215-qcom_ipq5210_ahb_mdio-v2-2-3f94c718e1d1@oss.qualcomm.com>
+References: <20261215-qcom_ipq5210_ahb_mdio-v2-0-3f94c718e1d1@oss.qualcomm.com>
+In-Reply-To: <20261215-qcom_ipq5210_ahb_mdio-v2-0-3f94c718e1d1@oss.qualcomm.com>
 To: Luo Jie <jie.luo@oss.qualcomm.com>, Andrew Lunn <andrew+netdev@lunn.ch>,
         "David S. Miller" <davem@davemloft.net>,
         Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
@@ -137,87 +136,367 @@ Cc: linux-arm-msm@vger.kernel.org, netdev@vger.kernel.org,
         lei.wei@oss.qualcomm.com, quic_kkumarcs@quicinc.com,
         quic_linchen@quicinc.com
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797329793; l=1996;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797329793; l=10617;
  i=jie.luo@oss.qualcomm.com; s=20251128; h=from:subject:message-id;
- bh=puq0++jDNsAn65Si4W6rwtyPHxh6rlw7gXc+S54fk3k=;
- b=PuY9339rzWTjKkGVV5Hoo/ciJNs7LSxF98RBS2knaBWxouOi3yXqWmjcPZbGL7tsf6i5ehWwh
- xPJEaFXPiBjBATOvnSSzabDhHUI+QmZdmQ66tfVLfFVmoy+cJBP0ri8
+ bh=8giwrH0hssOb9/xnjnmUeed0y8wb2mVtTf3SBzIFH5w=;
+ b=xtDnKbJYPNvwv8BpXuFvYQJ4+WbqNBilfHNsDvZTUTGjzfS//BntZbH43z/Ui0jsnvWBYFd6w
+ hYo5a6LsHoDBGgYbi3Ic7cA7pnBb5cFQ9Z1Irpx865NMssAB3YOKIvW
 X-Developer-Key: i=jie.luo@oss.qualcomm.com; a=ed25519;
  pk=gSsYMDakxtd6UDFYDdA9y9yjIs5Etp5GK/3DoXWPyS0=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0MCBTYWx0ZWRfX3dtKZUng+oF9
- v5+3Q1QlZu0ncMpl8N6XUcw+S5qWw8OIUi7LFrXFHsRzQCIZhwPxbM3qwLFd+tBodR1kPqp5ZD/
- w4rKoh81z22ppRx578jN6IH+77+ZREDTRrUDKPYbDxOV5/m3YBmUf+ENHOBjfYbVx5xMKKIKidV
- YZnW7ib2DZVcc5w0Yfo0SwGrK8Zl7NYEb2ujvhO6lrnc0POpBlcIqDzQwfaU1UE4hvZLN8uGRKl
- CWhn9juo+zsEVWqjkoCiyTV84EVTkiBHuKk89jdSRxGGfbeaR2X4E+pHmxten5zlROrDWak3MEp
- 3XiDcUL2O7yCkZsillCV6R95cDSRRPlU/z+7GeuQ6Ds4kbO80Nb4Zn7cVl3mA9UMw6B34IOcJMp
- 1ZIWFtJd721uIv9uhNdNI2YjZxNGUGA299IsnVTScIl3Bk59BkE2sgGf5YWBOnIceM0FcXgEPGt
- +KwZgk1ItoxXaosWlcw==
-X-Authority-Analysis: v=2.4 cv=KZ5HIgYD c=1 sm=1 tr=0 ts=6b211384 cx=c_pps
- a=JYo30EpNSr/tUYqK9jHPoA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+X-Authority-Analysis: v=2.4 cv=I9Xw19gg c=1 sm=1 tr=0 ts=6b211386 cx=c_pps
+ a=bS7HVuBVfinNPG3f6cIo3Q==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=3WHJM1ZQz_JShphwDgj5:22
- a=bC-a23v3AAAA:8 a=EUspDBNiAAAA:8 a=tjBcdYvHYE-aS3iDw9QA:9 a=QEXdDO2ut3YA:10
- a=Fk4IpSoW4aLDllm1B1p-:22 a=FO4_E8m0qiDe52t0p3_H:22
-X-Proofpoint-ORIG-GUID: s10enx8Kv0Fhp_7GRABkfJmLWJX4EMV5
-X-Proofpoint-GUID: s10enx8Kv0Fhp_7GRABkfJmLWJX4EMV5
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0MCBTYWx0ZWRfX8k/q5MQudsVc
- I6EohxFpZJbnas6+nbk0+t6BsFyL6VXhlhi1T3d/j3PPG1hLtmXmVSEGaulAuSAOMEkmpUE4RkQ
- Eq86IrMBAt3yQj3A08LkK2UqeF2paOc=
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=E_i8urX0Uzc44ErhwwQA:9 a=QEXdDO2ut3YA:10
+ a=vBUdepa8ALXHeOFLBtFW:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0MCBTYWx0ZWRfX7UdalPdMuRsj
+ gRssiqfGSM39BUVTtWaI6BrOrlCBStDf9C9cIeL6E56rca6zBwmOb4dIZxrIhwZoKyY1T9VLCUN
+ zFVor7uE7yw8YsVBGwnQ/w7rhtVRMg5B34cVZIBRoZWDPCuuvQ0S3c2A1PwnBfLsPIQeRSx+vBn
+ +nTs9evY+oyPtvypcR+j0u+SJ5YDuAh1mOqo6eGW1VbxKojE4rF+hCQw0TjGU0gNuuSmlkZY5cq
+ O4NFrj0mJDt+o7Ish5Vcik4ei0p6pqkUe+xDpQugT/y3FMLtO3bNvyW04zylsv22hz+b5vStfGW
+ Prx8JdvbI3ms3eVk9sSY1jl2WQks9Y78uFwwCctgqXlgk7u4ughhk/7hOcGw9PMBvPdfmG4bQpj
+ 1pyNw6ADhJcukjmhOI3GtAw/6h4HDpjtlo01E4RBxyrhMYQxC3eh4kRDN1+AiNCTEs+usxCh0nH
+ 9RB+FWgJrOrRuzYZh4w==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0MCBTYWx0ZWRfX2XfIoyxARggO
+ MAWInzgm+bsMDdx3ORJe34R+YbPHTN/B7/5+hE7j43C4GEBSbYqTH3WhnpYMSuFNHmDxch4vXZV
+ dsiRGCOCNRqZKLbDy+FoG8UdkIeYIV8=
+X-Proofpoint-ORIG-GUID: BBLqUAQlyNJhyK2FecmG2X9ZZwvJlW7-
+X-Proofpoint-GUID: BBLqUAQlyNJhyK2FecmG2X9ZZwvJlW7-
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 clxscore=1015 malwarescore=0 spamscore=0 adultscore=0
- bulkscore=0 priorityscore=1501 lowpriorityscore=0 phishscore=0
- impostorscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ malwarescore=0 spamscore=0 adultscore=0 bulkscore=0 clxscore=1015
+ impostorscore=0 priorityscore=1501 suspectscore=0 phishscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
  route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
  definitions=main-2612150040
 
-The IPQ5210 SoC integrates an Ethernet PHY whose registers are not
-reached over a real MDC/MDIO bus; they are mapped into a 2MB AHB
-register window. Each 16-bit register occupies one 32-bit word, and
-bits [20:18] of the window offset select the MMD (MMD1, MMD3, MMD7,
-MMD31 and two debug ports) while bits [17:2] carry the register
-address.
+The IPQ5210 SoC integrates an Ethernet PHY whose registers are mapped
+into an AHB register window rather than being accessed over a real
+MDC/MDIO bus. Each 16-bit register occupies one 32-bit word, and the
+window offset is composed of:
 
-This series adds a small MDIO bus driver that translates Clause 45
-MMD/register accesses into offsets within that window, so the PHY can
-be described as a normal child of a standard MDIO bus. The PHY address
-is not part of the window, so the bus serves a single Clause 45 PHY at
-address 0.
+  bit[20:18]: MMD index (0: MMD1, 1: MMD3, 2: MMD7, 3: MMD31,
+              4: debug port, 5: analog debug port)
+  bit[17:2]:  register address
+  bit[1:0]:   reserved
 
-The controller takes the AHB clock and AHB reset for register access,
-plus the system clock and system reset, which must be enabled and
-deasserted before the window can be accessed.
+Add an MDIO bus driver that translates Clause 45 accesses into offsets
+within this window. The PHY address is not part of the window offset,
+so the bus serves a single Clause 45 PHY at address 0. Probe fails if
+DT does not describe exactly one PHY at address 0 or if the register
+window is not 2MB, and accesses to any other address return -ENODEV.
+Only the standard MMDs 1, 3, 7 and 31 are exposed. Reads of other MMDs
+return 0xffff so that they appear absent to the Clause 45 PHY ID scan,
+and writes to them return -EOPNOTSUPP.
 
-The patch series is organised as follows:
+The controller uses the AHB clock and the AHB reset for register
+access, plus the system clock and the system reset. The register
+window cannot be accessed until the system clock is enabled and the
+system reset is deasserted. Registering the bus reads the PHY ID
+registers, so the driver enables the AHB clock and deasserts the AHB
+reset, then enables the system clock, pulses the system reset and
+waits for the logic to become ready before registering the bus. The
+system reset is asserted again when the device is removed.
 
-1/2  dt-bindings for the IPQ5210 AHB MDIO controller
-2/2  AHB MDIO bus driver for IPQ5210
-
-Changes in v2:
-- Validate the register window size (2MB) at probe and drop the
-  per-access bound check.
-- Check that the PHY node is at address 0, as the binding requires,
-  and drop phy_addr and size from the private data.
-- Link to v1: https://patch.msgid.link/20261211-qcom_ipq5210_ahb_mdio-v1-0-74e61b918ae2@oss.qualcomm.com
-
+Signed-off-by: Luo Jie <jie.luo@oss.qualcomm.com>
 ---
-Luo Jie (2):
-      dt-bindings: net: add Qualcomm IPQ5210 AHB MDIO controller
-      net: mdio: Add AHB MDIO driver for IPQ5210 SoC
+ MAINTAINERS                         |   7 ++
+ drivers/net/mdio/Kconfig            |  10 ++
+ drivers/net/mdio/Makefile           |   1 +
+ drivers/net/mdio/mdio-ipq5210-ahb.c | 231 ++++++++++++++++++++++++++++++++++++
+ 4 files changed, 249 insertions(+)
 
- .../bindings/net/qcom,ipq5210-mdio-ahb.yaml        | 102 +++++++++
- MAINTAINERS                                        |   7 +
- drivers/net/mdio/Kconfig                           |  10 +
- drivers/net/mdio/Makefile                          |   1 +
- drivers/net/mdio/mdio-ipq5210-ahb.c                | 231 +++++++++++++++++++++
- 5 files changed, 351 insertions(+)
----
-base-commit: 078098e3d3c79b629bcc59bec0ee7f3f260b4d93
-change-id: 20261211-qcom_ipq5210_ahb_mdio-3d797e57e342
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 0675dbf094ac..afa46c299084 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -23178,6 +23178,13 @@ S:	Maintained
+ F:	Documentation/devicetree/bindings/regulator/vqmmc-ipq4019-regulator.yaml
+ F:	drivers/regulator/vqmmc-ipq4019-regulator.c
+ 
++QUALCOMM IPQ5210 AHB MDIO DRIVER
++M:	Luo Jie <jie.luo@oss.qualcomm.com>
++L:	netdev@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/net/qcom,ipq5210-mdio-ahb.yaml
++F:	drivers/net/mdio/mdio-ipq5210-ahb.c
++
+ QUALCOMM IRIS VIDEO ACCELERATOR DRIVER
+ M:	Vikash Garodia <vikash.garodia@oss.qualcomm.com>
+ M:	Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>
+diff --git a/drivers/net/mdio/Kconfig b/drivers/net/mdio/Kconfig
+index 6f272fae4bb5..e4c3142e5314 100644
+--- a/drivers/net/mdio/Kconfig
++++ b/drivers/net/mdio/Kconfig
+@@ -156,6 +156,16 @@ config MDIO_IPQ4019
+ 	  This driver supports the MDIO interface found in Qualcomm
+ 	  IPQ40xx, IPQ60xx, IPQ807x and IPQ50xx series Soc-s.
+ 
++config MDIO_IPQ5210_AHB
++	tristate "Qualcomm IPQ5210 AHB MDIO support"
++	depends on ARCH_QCOM || COMPILE_TEST
++	depends on HAS_IOMEM && OF_MDIO
++	help
++	  This driver supports the AHB mapped MDIO bus used to access the
++	  integrated Ethernet PHY on the Qualcomm IPQ5210 SoC. Clause 45
++	  accesses are translated into offsets within an AHB register
++	  window instead of being driven over a real MDC/MDIO bus.
++
+ config MDIO_IPQ8064
+ 	tristate "Qualcomm IPQ8064 MDIO interface support"
+ 	depends on HAS_IOMEM && OF_MDIO
+diff --git a/drivers/net/mdio/Makefile b/drivers/net/mdio/Makefile
+index e02c66a02545..bd82ad320b30 100644
+--- a/drivers/net/mdio/Makefile
++++ b/drivers/net/mdio/Makefile
+@@ -14,6 +14,7 @@ obj-$(CONFIG_MDIO_CAVIUM)		+= mdio-cavium.o
+ obj-$(CONFIG_MDIO_GPIO)			+= mdio-gpio.o
+ obj-$(CONFIG_MDIO_I2C)			+= mdio-i2c.o
+ obj-$(CONFIG_MDIO_IPQ4019)		+= mdio-ipq4019.o
++obj-$(CONFIG_MDIO_IPQ5210_AHB)		+= mdio-ipq5210-ahb.o
+ obj-$(CONFIG_MDIO_IPQ8064)		+= mdio-ipq8064.o
+ obj-$(CONFIG_MDIO_MOXART)		+= mdio-moxart.o
+ obj-$(CONFIG_MDIO_MSCC_MIIM)		+= mdio-mscc-miim.o
+diff --git a/drivers/net/mdio/mdio-ipq5210-ahb.c b/drivers/net/mdio/mdio-ipq5210-ahb.c
+new file mode 100644
+index 000000000000..340c0081e35b
+--- /dev/null
++++ b/drivers/net/mdio/mdio-ipq5210-ahb.c
+@@ -0,0 +1,231 @@
++// SPDX-License-Identifier: GPL-2.0-only OR BSD-3-Clause
++/* Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries. */
++
++#include <linux/bitfield.h>
++#include <linux/bits.h>
++#include <linux/clk.h>
++#include <linux/delay.h>
++#include <linux/io.h>
++#include <linux/mdio.h>
++#include <linux/module.h>
++#include <linux/of.h>
++#include <linux/of_mdio.h>
++#include <linux/phy.h>
++#include <linux/platform_device.h>
++#include <linux/reset.h>
++#include <linux/sizes.h>
++
++/* The registers of the integrated EPHY are mapped into the AHB register
++ * window, with one 16-bit register per 32-bit word. The offset of a
++ * register in the window is composed as follows:
++ *
++ *   bit[20:18]: MMD index (0: MMD1, 1: MMD3, 2: MMD7, 3: MMD31,
++ *               4: debug port, 5: analog debug port)
++ *   bit[17:2]:  EPHY register address
++ *   bit[1:0]:   reserved, offsets are 32-bit aligned
++ *
++ * Only the standard MMDs are exposed; the debug ports are not.
++ *
++ * The PHY address is not part of the offset. The bus serves a single
++ * Clause 45 PHY, which must be at address 0.
++ */
++#define IPQ5210_AHB_MDIO_SIZE		SZ_2M
++#define IPQ5210_AHB_MDIO_PHY_ADDR	0
++
++#define IPQ5210_AHB_MMD_MASK		GENMASK(20, 18)
++#define IPQ5210_AHB_REG_MASK		GENMASK(17, 2)
++
++/* MMD index values */
++#define IPQ5210_AHB_MMD1		0	/* PMA/PMD */
++#define IPQ5210_AHB_MMD3		1	/* PCS */
++#define IPQ5210_AHB_MMD7		2	/* AN */
++#define IPQ5210_AHB_MMD31		3	/* Vendor specific 2 */
++
++struct ipq5210_ahb_mdio {
++	void __iomem *base;
++};
++
++static int ipq5210_ahb_mdio_offset(int mmd, int reg)
++{
++	u32 index;
++
++	switch (mmd) {
++	case MDIO_MMD_PMAPMD:
++		index = IPQ5210_AHB_MMD1;
++		break;
++	case MDIO_MMD_PCS:
++		index = IPQ5210_AHB_MMD3;
++		break;
++	case MDIO_MMD_AN:
++		index = IPQ5210_AHB_MMD7;
++		break;
++	case MDIO_MMD_VEND2:
++		index = IPQ5210_AHB_MMD31;
++		break;
++	default:
++		return -EOPNOTSUPP;
++	}
++
++	return FIELD_PREP(IPQ5210_AHB_MMD_MASK, index) |
++	       FIELD_PREP(IPQ5210_AHB_REG_MASK, reg & 0xffff);
++}
++
++static int ipq5210_ahb_mdio_read_c45(struct mii_bus *bus, int addr, int mmd,
++				     int reg)
++{
++	struct ipq5210_ahb_mdio *priv = bus->priv;
++	int offset;
++
++	if (addr != IPQ5210_AHB_MDIO_PHY_ADDR)
++		return -ENODEV;
++
++	/* Unmapped MMDs read as all ones so that they appear absent,
++	 * which lets the Clause 45 PHY ID scan move on.
++	 */
++	offset = ipq5210_ahb_mdio_offset(mmd, reg);
++	if (offset < 0)
++		return 0xffff;
++
++	return readl(priv->base + offset) & 0xffff;
++}
++
++static int ipq5210_ahb_mdio_write_c45(struct mii_bus *bus, int addr, int mmd,
++				      int reg, u16 val)
++{
++	struct ipq5210_ahb_mdio *priv = bus->priv;
++	int offset;
++
++	if (addr != IPQ5210_AHB_MDIO_PHY_ADDR)
++		return -ENODEV;
++
++	offset = ipq5210_ahb_mdio_offset(mmd, reg);
++	if (offset < 0)
++		return offset;
++
++	writel(val, priv->base + offset);
++
++	return 0;
++}
++
++static int ipq5210_ahb_mdio_check_phy(struct device *dev)
++{
++	unsigned int count = 0;
++	int addr = -ENODEV;
++
++	for_each_available_child_of_node_scoped(dev->of_node, child) {
++		addr = of_mdio_parse_addr(dev, child);
++		if (addr < 0)
++			return addr;
++		count++;
++	}
++
++	if (!count)
++		return dev_err_probe(dev, -ENODEV, "no PHY node found\n");
++
++	if (count > 1)
++		return dev_err_probe(dev, -EINVAL,
++				     "only one PHY node is supported\n");
++
++	if (addr != IPQ5210_AHB_MDIO_PHY_ADDR)
++		return dev_err_probe(dev, -EINVAL,
++				     "unsupported PHY address %d, only %d is supported\n",
++				     addr, IPQ5210_AHB_MDIO_PHY_ADDR);
++
++	return 0;
++}
++
++static void ipq5210_ahb_mdio_assert_reset(void *data)
++{
++	reset_control_assert(data);
++}
++
++static int ipq5210_ahb_mdio_probe(struct platform_device *pdev)
++{
++	struct device *dev = &pdev->dev;
++	struct ipq5210_ahb_mdio *priv;
++	struct reset_control *rst;
++	struct resource *res;
++	struct mii_bus *bus;
++	struct clk *clk;
++	int ret;
++
++	bus = devm_mdiobus_alloc_size(dev, sizeof(*priv));
++	if (!bus)
++		return -ENOMEM;
++
++	priv = bus->priv;
++
++	priv->base = devm_platform_get_and_ioremap_resource(pdev, 0, &res);
++	if (IS_ERR(priv->base))
++		return PTR_ERR(priv->base);
++
++	if (resource_size(res) != IPQ5210_AHB_MDIO_SIZE)
++		return dev_err_probe(dev, -EINVAL,
++				     "unexpected register window %pR\n", res);
++
++	ret = ipq5210_ahb_mdio_check_phy(dev);
++	if (ret)
++		return ret;
++
++	clk = devm_clk_get_enabled(dev, "ahb");
++	if (IS_ERR(clk))
++		return dev_err_probe(dev, PTR_ERR(clk),
++				     "failed to get AHB clock\n");
++
++	rst = devm_reset_control_get_exclusive_deasserted(dev, "ahb");
++	if (IS_ERR(rst))
++		return dev_err_probe(dev, PTR_ERR(rst),
++				     "failed to get AHB reset\n");
++
++	/* The register window is not accessible until the sys clock is
++	 * enabled and the sys reset is deasserted, so bring them up before
++	 * the bus is registered.
++	 */
++	clk = devm_clk_get_enabled(dev, "sys");
++	if (IS_ERR(clk))
++		return dev_err_probe(dev, PTR_ERR(clk),
++				     "failed to get sys clock\n");
++
++	rst = devm_reset_control_get_exclusive(dev, "sys");
++	if (IS_ERR(rst))
++		return dev_err_probe(dev, PTR_ERR(rst),
++				     "failed to get sys reset\n");
++
++	ret = reset_control_reset(rst);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to reset sys\n");
++
++	ret = devm_add_action_or_reset(dev, ipq5210_ahb_mdio_assert_reset, rst);
++	if (ret)
++		return ret;
++
++	/* Wait for the logic to be ready after reset. */
++	usleep_range(1000, 1100);
++
++	bus->name = "ipq5210_ahb_mdio";
++	bus->read_c45 = ipq5210_ahb_mdio_read_c45;
++	bus->write_c45 = ipq5210_ahb_mdio_write_c45;
++	bus->parent = dev;
++	snprintf(bus->id, MII_BUS_ID_SIZE, "%s", dev_name(dev));
++
++	return devm_of_mdiobus_register(dev, bus, dev->of_node);
++}
++
++static const struct of_device_id ipq5210_ahb_mdio_of_match[] = {
++	{ .compatible = "qcom,ipq5210-mdio-ahb" },
++	{ }
++};
++MODULE_DEVICE_TABLE(of, ipq5210_ahb_mdio_of_match);
++
++static struct platform_driver ipq5210_ahb_mdio_driver = {
++	.probe = ipq5210_ahb_mdio_probe,
++	.driver = {
++		.name = "qcom-ipq5210-mdio-ahb",
++		.of_match_table = ipq5210_ahb_mdio_of_match,
++	},
++};
++module_platform_driver(ipq5210_ahb_mdio_driver);
++
++MODULE_DESCRIPTION("Qualcomm IPQ5210 AHB MDIO driver");
++MODULE_AUTHOR("Luo Jie <jie.luo@oss.qualcomm.com>");
++MODULE_LICENSE("Dual BSD/GPL");
 
-Best regards,
---  
-Luo Jie <jie.luo@oss.qualcomm.com>
+-- 
+2.43.0
 
