@@ -1,49 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797322587;
-	b=5nGB4ZFS+JjnnNcYie/ClU7oi6qNPTbHG1+HYJloui8Z7zlpH6eGJpBQ6k35QobYfX8S
-	 Z8PvDHqye7GL1l9WXsNcEyP0r8PWqSD5t80LPMLeuPwX7U07n+Hy6KTb8CM+mH1wuX28M
-	 HWJpqSXpqs9EXAsTNIPVR27+GjF7wuS6cZmiy0U8WWH92uGgh0akGVKxUuSp9BZ4cTjir
-	 D/fPn3wml8AB7KRR6+MNA6ZzDgCjtFS8Hh8HGDxrZHTW1dz8/d1Iik22RRY7MmijDlN4a
-	 OcgNCLfyS+jw3crxyqf4mDf5A6VLHB4WYcDk20aFNnNfPER/14SJ0mIO02zyDkCoASw==
+	t=1797322617;
+	b=SwbmUGrRpQPxp1jYaJbjTQ3qJYzflbRX/mkpBo/MaRVS2MKa32sWryLmPIhGvGKYeOnV
+	 mQR7TzuMuRctLDvR6C5ubOsmoGrIKqn0pjOoCZwf1aYw/9AbpTQAktLM3KkXBkincOSre
+	 Rb6X2acmwOxg2UojlwN25JR+AF9HWvyfx+SX93+2ddwlcMJDm7a37i1pNHV78VnfJyvmy
+	 ZfKVqeNaj9oGlZcoH7x4L9s7lePTmyvgF6o7d2ADhzMt+ASssNCILDWigdMip1V0f0Ya2
+	 wR+u+Uks1ut+xvZxeXYGcH4zAyyAF6HnfkhhqwJYMGxnL9DC9HBeg7d+gmje2Jnoh0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322587;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=uXZrqamvim8XJTNuTCeli7ruybGRi6stq6oWF/6I6E0=;
-	b=xX5G4p3Y6vG52aC6cxETR04JFrEdwXgyQ6sneqx+TOsORf4sBEPRM/3s+8ROnTXuYLLz
-	 +YlB2tYVri8TDEIEZv5U7uz3ltVbF8VcTuBxteBzYnkjR2zJt3Nf0QNZ/cKVlMHBiZ9W/
-	 KeFBBDBiU+ixdGY20IEouQy4tqDc8wP3ukXNFHg70OQNOAH5GGo+9FlPCYC3lro/MH9im
-	 XGviz6ChJJU18n0tBDATVp/KYiE046kUeELSdHtFJAClafU1iJNoWpz2leXBco7Guxo/r
-	 nyj4gVHO9QHiuWHUbFGKt2LA+/gbz9fCBFsQz2xBz6YTfWSL68b4a2vPp4qUU3BVrFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322617;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=7ivXbpmmT04mvBqB9Ove5x+J6nd6y4xo+1JE2bSV6Ik=;
+	b=PBE/YD7D8+6V28uK12jHZmrSi0LdUls2VwvmbEKjNXKFP60oF+B0kr+dSO+gv71ebU9j
+	 nrhbHIKgR6ABhu83OrRdYaSxVwjP7YhbTlvrFEspGiCHC9KoonyvX5H7Xlnac4LPoBYG+
+	 yVvvip/Aj1+M0ISDfBtDoh+QmbFGBFzOEv4nweA5Nb0bPz3JsZfXyeWPUkrByySZyO2LP
+	 s+gSw7MwzChngXrZ8LQX5Gov1LaMEWI0FNvgj/m7xCsbLZSRib/esE04iFjBe4KUWwc6Z
+	 EbXHzrOGHrkJi+6sHoRuVPxjAfZJxYjqC28wAcxZBBe7lzQTlYu3N00quJLW7icAKyg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kUZLft5+;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 98F58606A339
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:16:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98F58606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=H+Zk8L9Q;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A02F606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:16:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A02F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=kUZLft5+
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 44D9A1477;
-	Tue, 15 Dec 2026 00:16:23 -0800 (PST)
-Received: from [10.57.91.191] (unknown [10.57.91.191])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id F2F083F86F;
-	Tue, 15 Dec 2026 00:16:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797322585; bh=/2p402BmJxK8sf8V5IO+t14NqZe7im3HnKeTVyzo1G4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=kUZLft5+Sa9X3mBqo8+YWWBapC48kVB7l9FyfPR/Eg+EaR3VA4js6R5mQ9X6cUSj0
-	 360pwenRu8vAEg3bNYSYC4KmTO01s8ba64rETUpVHFNaBLT1YV98k/J+09mdOo9pwU
-	 NIczbEBI5yHdzEx3ZihSAm8DPWEMWK5YyB7HLtEg=
-Message-ID: <6ac78092-685d-46a9-9e82-61ab4b0ebff9@arm.com>
-Date: Tue, 15 Dec 2026 08:16:20 +0000
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=H+Zk8L9Q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797322615;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=7ivXbpmmT04mvBqB9Ove5x+J6nd6y4xo+1JE2bSV6Ik=;
+	b=H+Zk8L9QkmaAPrZITKwxu3XKCV4iVzE86ITu+kXr73zv6qWfeVS9cmNZPhog1zqO+SCyc8
+	8Qo9X+nGw9Gs7Bn+eD17z+7Asq+hmt+aMWOMoqzxquXfyObHv0Nsx3HN7GEPgmZFJlA1eN
+	m9/RJky1oWKQr22JlDoZWc3Tgszh1m8=
+Received: from mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-134-QM7WiH_7NC2FenfmV54fuw-1; Tue,
+ 15 Dec 2026 08:16:51 +0000
+X-MC-Unique: QM7WiH_7NC2FenfmV54fuw-1
+X-Mimecast-MFC-AGG-ID: QM7WiH_7NC2FenfmV54fuw_1797322610
+Received: from mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.12])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 77C2D180047F;
+	Tue, 15 Dec 2026 08:16:49 +0000 (UTC)
+Received: from thuth-p1g4.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 336C41956086;
+	Tue, 15 Dec 2026 08:16:46 +0000 (UTC)
+From: Thomas Huth <thuth@redhat.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Arnd Bergmann <arnd@arndb.de>,
+	Yury Norov <yury.norov@gmail.com>
+Subject: [PATCH] tracing: Replace __ASSEMBLY__ with __ASSEMBLER__ in the trace_printk.h header
+Date: Tue, 15 Dec 2026 09:16:45 +0100
+Message-ID: <20261215081645.84511-1-thuth@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,70 +78,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] mm/memory: Flush stale TLB entries before installing
- file folios
-To: Linu Cherian <linu.cherian@arm.com>, David Hildenbrand
- <david@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Kevin Brodsky <kevin.brodsky@arm.com>,
- Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>,
- =?UTF-8?Q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, linux-mm@kvack.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261215065636.3559103-1-linu.cherian@arm.com>
- <20261215065636.3559103-3-linu.cherian@arm.com>
-From: Ryan Roberts <ryan.roberts@arm.com>
-Content-Language: en-GB
-In-Reply-To: <20261215065636.3559103-3-linu.cherian@arm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.0 on 10.30.177.12
 
-On 15/12/2026 06:56, Linu Cherian wrote:
-> A file fault racing with an invalidate would normally find the
-> folio in page cache. But then, an overlapping invalidate could
-> remove the now-unmapped folio from the page cache while the
-> first invalidation's TLB flush is still pending. A fault can then
-> install a new folio before the pending TLB flush gets completed.
-> 
-> Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
-> takes care of CoW paths. Extend the pending-flush checks to
-> non CoW file-backed PTE and PMD installation.
-> 
-> Signed-off-by: Linu Cherian <linu.cherian@arm.com>
-> ---
->  mm/memory.c | 9 +++++++++
->  1 file changed, 9 insertions(+)
-> 
-> diff --git a/mm/memory.c b/mm/memory.c
-> index b0d84acd5e22..94db0d0681a1 100644
-> --- a/mm/memory.c
-> +++ b/mm/memory.c
-> @@ -5857,6 +5857,13 @@ vm_fault_t do_set_pmd(struct vm_fault *vmf, struct folio *folio, struct page *pa
->  	if (arch_needs_pgtable_deposit())
->  		deposit_prealloc_pte(vmf);
->  
-> +	/*
-> +	 * Concurrent zapping might have dropped the PTL but not flushed
-> +	 * the TLB yet. Flush before installing a new folio.
-> +	 */
-> +	if (mm_tlb_flush_pending(vma->vm_mm))
-> +		flush_tlb_range(vma, haddr, haddr + PMD_SIZE);
-> +
->  	set_pmd_at(vma->vm_mm, haddr, vmf->pmd, entry);
->  
->  	update_mmu_cache_pmd(vma, haddr, vmf->pmd);
-> @@ -5925,6 +5932,8 @@ void set_pte_range(struct vm_fault *vmf, struct folio *folio,
->  		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
->  		folio_add_lru_vma(folio, vma);
->  	} else {
-> +		if (mm_tlb_flush_pending(vma->vm_mm))
-> +			flush_tlb_range(vma, addr, addr + PAGE_SIZE * nr);
+While the GCC and Clang compilers already define __ASSEMBLER__
+automatically when compiling assembly code, __ASSEMBLY__ is a
+macro that only gets defined by the Makefiles in the kernel.
+This can be very confusing when switching between userspace
+and kernelspace coding, or when dealing with uapi headers that
+rather should use __ASSEMBLER__ instead. There are currently
+some efforts going on to standardize on the __ASSEMBLER__ macro
+that is provided by the compilers, thus let's use this macro
+in the trace_printk.h header, too.
 
-Don't you now have this in both the if and the else? Why not hoist it out?
+Signed-off-by: Thomas Huth <thuth@redhat.com>
+---
+ This fixes the "tracing: Remove trace_printk.h from kernel.h" patch
+ that is currently in linux-next. Feel free to squash it there if
+ that's more convenient.
+ Alternatively, I wonder whether the "!defined(__ASSEMBLY__)" could
+ simply be completely dropped here ... there does not seem to be
+ any compelling reason for assembly code to include this header now
+ that it has been separated from kernel.h?
 
->  		folio_add_file_rmap_ptes(folio, page, nr, vma);
->  	}
->  	set_ptes(vma->vm_mm, addr, vmf->pte, entry, nr);
+ include/linux/trace_printk.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/include/linux/trace_printk.h b/include/linux/trace_printk.h
+index 74ce4f8995c49..33b5a1ce1b510 100644
+--- a/include/linux/trace_printk.h
++++ b/include/linux/trace_printk.h
+@@ -1,7 +1,7 @@
+ /* SPDX-License-Identifier: GPL-2.0 */
+ #ifndef _LINUX_TRACE_PRINTK_H
+ #define _LINUX_TRACE_PRINTK_H
+-#if !defined(__ASSEMBLY__) && !defined(__GENKSYMS__) && !defined(BUILD_VDSO)
++#if !defined(__ASSEMBLER__) && !defined(__GENKSYMS__) && !defined(BUILD_VDSO)
+ 
+ #include <linux/instruction_pointer.h>
+ #include <linux/stddef.h>
+@@ -148,5 +148,5 @@ ftrace_vprintk(const char *fmt, va_list ap)
+ 	return 0;
+ }
+ #endif /* CONFIG_TRACING */
+-#endif /* !defined(__ASSEMBLY__) && !defined(__GENKSYMS__) && !defined(BUILD_VDSO) */
++#endif /* !defined(__ASSEMBLER__) && !defined(__GENKSYMS__) && !defined(BUILD_VDSO) */
+ #endif
+-- 
+2.56.1
 
