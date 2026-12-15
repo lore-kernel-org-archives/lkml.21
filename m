@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797364045;
-	b=coW4dtitjAsCLxNBlcJDkvY1G7DZbLM+wSXeHL9a1PO28ERg+OySQP8lJgG1j3YAbunS
-	 oa9nXrI+TgWhTdEp1EUAEwbwqwMYr5ymMQoNSlGBn5kdDh/6CbLEXs8N+dTGJpwQrRGeR
-	 8TqIPVpqsUuVMhpkQlk9QjFuB1GDa/t/aeV3ifc63ArkRK7uQp3QF5Rsy9VTdcuB94Meh
-	 jGC4QlDRZJ+ZHGJRDehC2u6wg7AFHzdC+139L6RS8b9aAZ67GzKQqNgxBAY11Qc79zROn
-	 XU2lSjFhUeFc3ofqoLLaLfcqm9nF5lNlm2aBUKY8LDa6jL1fQfEeR/qFpxJ4GCGhDDQ==
+	t=1797364046;
+	b=zrAHqweDf+5yyhccC7Qi7AAXwFRFFF/Qhr4/OG+fngduRHhgrLuD1oWGpNzhi6NUqlaX
+	 4WR4dDEYtuH+Bq3xxL1EW4D0JzzocSMzWQue0WlwO0PrnClQNwEOlwJNLsc8icDvzvmVi
+	 xKpWyJLY/rSePtFaenDaKvgyloMlNGPVKrfdJP8t0DtqtgfiKlGMQQQM2Jkxy+DyOAI5w
+	 SwLElyOwTDnkE03Gacqyd6U5UkCJ5w8qXlcOp0or6S8tlwq/ffWq/Kw3vUO4XMr4o0I/O
+	 ssBPkVpBp5eBoFx2A0sxZk9uggwsZZmppWIojB+uAHzXTJ38TOAm2Bt0H5fFtJ5/tCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797364045;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364046;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=8OoxSeA5vqPodwXSX+ooz020RaqLzicR6AqMP/fdwAI=;
-	b=dS2mq8JRb4bBDhFpvFGvpW1i6+uPw/ElAB+U8S9v9R1zgCBTWR5rjTTMcbpdh5vDBcRV
-	 m3NE11+as3OZmsnv5zGZ+r13W4mfmdajzj2yb+XKEeriIkBFrSHiImZjgZuh1+4VI0dwa
-	 L/OgygINwvMr2Ud25GeMPs7fg270ZoX+mZnNyjwW29WK2eoQgHHzUCKjV5Qmp/K5E8KxD
-	 qZhLOMRa8TULys+TIC7hC3CnpY0TMvzwmP8X/cbR0JvrzeCi6jxcY4mBigGdg5pe80/dD
-	 rqcSh0bWU66KXMJ4l0RjHlJT6KNOkWi7InGRX3jBCEyAcdNCqYVBNadiwkZ3xjziN3A==
+	bh=TSQ8RDqHTzTIRJsUe2MLSY3JHSBpEM0CnzxC+xPS/3o=;
+	b=yHGwzk/KaVabOOXPhYoK2op20chxLx9O6bA7mtemDcB3ele5/ZgT3gWIUkBM0sYA5N86
+	 zQgIxMP9ZZBTUYZwmomicjOkE3XhE0uP4YOQ/XnccVuI+egp3CZybAua8ZJ82KyL3NsFO
+	 6/eMVUCupNHDg5kipJYwGn1WBByvWDWiYH2k/ZxG3KfEsIVw7v6l1AKtXa9y9vmAMC4zy
+	 Q7QL8s+ntmC5h9LGzvnuJQo3MMIb1pWQbEv6rAfhPqsSofzDVfzYcnGTAsYjSUUsGaPHV
+	 xKowpvHqQuj8ZG4PJq+5sB0B1XwqMXTmCpkrBsHnnVz9Wyj2wezKnSxgFb1c53R4fnA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V7W9f3vf;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nzQR+frj;
 	arc=none smtp.remote-ip=192.198.163.6
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8C52E606A32D;
-	Tue, 15 Dec 2026 19:47:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8C52E606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C981D606A6A1;
+	Tue, 15 Dec 2026 19:47:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C981D606A6A1
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=V7W9f3vf
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nzQR+frj
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797364045; x=1828900045;
+  t=1797364046; x=1828900046;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=76gpQY+PmJRTqGk/0aiCQ0KJjK0s9iLmArqjVEOcxuA=;
-  b=V7W9f3vf1tTmBt6LeLtu3l0RALdLxYlHht36VVAir//YA6meJEU/QGtc
-   RUBjGCt/S59v+cSeRsgXauUKimaMeQxrFHlLYMp1V6AfVxilYKwccTi+z
-   LAMmiRq68jI3izMrcuYTPmtursi/cE9XCDkfPSMH3HUR1wFbJe0KtAotS
-   Q3TvPt+kasfBdanPQEWoGwE9kH7bR2dJfiyBGqfv4lOiOAhPOgFnvYf/o
-   ijFyMECwpxxbhQVM51Qfej02I4x/BsEkOagr3DcXLSAvTfYzJvxMCSEos
-   3GlrUrkM/tnu+73L3726tyX50N4MG0AxuA/RGZJ8NNKEHJ/hx2al9tA0/
-   w==;
-X-CSE-ConnectionGUID: MmjcBuSlT1upxor3Xi7g3A==
-X-CSE-MsgGUID: K5BczXgfTICNiVMhqBDJVw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="144199"
+  bh=kYdYAGDg0mhEun3sBrVH4ewGiVuEp9b8HvzBNxw+alU=;
+  b=nzQR+frjafkBhP8tw+0hG2wroUh+sHCzJGHb4be2mvgrEP1tK8ZIDt5k
+   KDMB+zfIBhcmR+N+GiIzBLlrh97eayIc0UHrd1sVmCUDcHrUWt4RjD+8R
+   bIvMuBbRYrYySv7GabnbUzkp2e3NlUIuHO0lCFAjqEH0HO9+i7WUdZfCu
+   yjoRHPkvlH1dcbyKO//vkRarM4W32XkmpZrspbvrsr7GkrTucAIck7//k
+   bM9z2YHQR5wrsWKzJsJLXU0DVipokuWayETANuJoM6fxVc4bODpKHYg7C
+   PsXHFXEoUTFWwAqQ++xLyiuh2i5V4sRcjnL2bE9W1vOlNcqyYQC5t2UV4
+   Q==;
+X-CSE-ConnectionGUID: TNN++AVpQXqEeqt+mFAI2Q==
+X-CSE-MsgGUID: 3SMfdYf8SAGnvpleldIrww==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="144234"
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="144199"
+   d="scan'208";a="144234"
 Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 11:47:21 -0800
-X-CSE-ConnectionGUID: ENUuaQqbTSqT7Gfo+Kg5ng==
-X-CSE-MsgGUID: TBT+3GoASqWJ9wO16YDWOQ==
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 11:47:22 -0800
+X-CSE-ConnectionGUID: k0tjlnv+SWKwtLLvoy4OCQ==
+X-CSE-MsgGUID: TmyKVze/T4mUTxE+kigBaQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="17056755"
+   d="scan'208";a="17056777"
 Received: from 9cc2c43eec6b.jf.intel.com ([10.54.77.29])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 11:47:21 -0800
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 11:47:22 -0800
 From: Zide Chen <zide.chen@intel.com>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -76,9 +76,9 @@ Cc: Chun-Tse Shao <ctshao@google.com>,
 	linux-perf-users@vger.kernel.org,
 	Dapeng Mi <dapeng1.mi@linux.intel.com>,
 	Zide Chen <zide.chen@intel.com>
-Subject: [PATCH v2 03/14] perf/x86/intel/uncore: Fix ICX UPI and M3UPI box control offset
-Date: Tue, 15 Dec 2026 12:35:12 -0700
-Message-ID: <20261215193523.985078-4-zide.chen@intel.com>
+Subject: [PATCH v2 10/14] perf/x86/intel/uncore: Drop redundant SPR_UNCORE_PCI_COMMON_FORMAT()
+Date: Tue, 15 Dec 2026 12:35:19 -0700
+Message-ID: <20261215193523.985078-11-zide.chen@intel.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215193523.985078-1-zide.chen@intel.com>
 References: <20261215193523.985078-1-zide.chen@intel.com>
@@ -93,50 +93,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-skx_upi_uncore_pci_init_box() and ivbep_uncore_pci_init_box() hardcode
-SKX_UPI_PCI_PMON_BOX_CTL (0x378) and SNBEP_PCI_PMON_BOX_CTL (0xf4).
-When shared with ICX (icx_uncore_upi and icx_uncore_m3upi), these
-hardcoded offsets cause init writes to hit unrelated PCI configuration
-space instead of the ICX-specific box control registers at 0x318 and
-0xa0.
+All discovered PCI types automatically inherit ctl_offs8 = 1 from
+uncore_update_uncore_type().
 
-Use uncore_pci_box_ctl() to get the box control offset from the uncore
-type. Existing IVB-EP and SKX users of ivbep_uncore_pci_init_box() are
-unaffected because their box_ctl already equals
-SNBEP_PCI_PMON_BOX_CTL (0xf4). skx_uncore_upi is likewise unaffected
-because its box_ctl is SKX_UPI_PCI_PMON_BOX_CTL (0x378).
+Because spr_uncore_m3upi is the only type using
+SPR_UNCORE_PCI_COMMON_FORMAT() that bypasses discovery, assign
+ctl_offs8 explicitly on spr_uncore_m3upi (matching spr_uncore_upi),
+switch discovered types to SPR_UNCORE_COMMON_FORMAT(), and drop
+SPR_UNCORE_PCI_COMMON_FORMAT().
 
-Fixes: 2b3b76b5ec67 ("perf/x86/intel/uncore: Add Ice Lake server uncore support")
+No functional change intended.
+
 Signed-off-by: Zide Chen <zide.chen@intel.com>
-Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 ---
 v2:
-- Collected Reviewed-by tag from Dapeng Mi.
+- New patch in v2, split out from dropping spr_uncore_pci_ops. (Sashiko)
 ---
- arch/x86/events/intel/uncore_snbep.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+ arch/x86/events/intel/uncore_snbep.c | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
 diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
-index e1c098214be7..583082e808f2 100644
+index 0c4aa7d4bec7..b5f8d621f6f0 100644
 --- a/arch/x86/events/intel/uncore_snbep.c
 +++ b/arch/x86/events/intel/uncore_snbep.c
-@@ -1526,7 +1526,7 @@ static int ivbep_uncore_pci_init_box(struct intel_uncore_box *box)
- {
- 	struct pci_dev *pdev = box->pci_dev;
+@@ -5938,12 +5938,8 @@ static struct intel_uncore_type spr_uncore_imc = {
+ 	.event_descs		= spr_uncore_imc_events,
+ };
  
--	return pci_write_config_dword(pdev, SNBEP_PCI_PMON_BOX_CTL,
-+	return pci_write_config_dword(pdev, uncore_pci_box_ctl(box),
- 				      IVBEP_PMON_BOX_CTL_INT);
- }
+-#define SPR_UNCORE_PCI_COMMON_FORMAT()			\
+-	SPR_UNCORE_COMMON_FORMAT(),			\
+-	.ctl_offs8		= 1
+-
+ static struct intel_uncore_type spr_uncore_m2m = {
+-	SPR_UNCORE_PCI_COMMON_FORMAT(),
++	SPR_UNCORE_COMMON_FORMAT(),
+ 	.name			= "m2m",
+ };
  
-@@ -4179,7 +4179,7 @@ static int skx_upi_uncore_pci_init_box(struct intel_uncore_box *box)
- 	struct pci_dev *pdev = box->pci_dev;
+@@ -6088,7 +6084,8 @@ static struct intel_uncore_type spr_uncore_upi = {
+ };
  
- 	__set_bit(UNCORE_BOX_FLAG_CTL_OFFS8, &box->flags);
--	return pci_write_config_dword(pdev, SKX_UPI_PCI_PMON_BOX_CTL,
-+	return pci_write_config_dword(pdev, uncore_pci_box_ctl(box),
- 				      IVBEP_PMON_BOX_CTL_INT);
- }
+ static struct intel_uncore_type spr_uncore_m3upi = {
+-	SPR_UNCORE_PCI_COMMON_FORMAT(),
++	SPR_UNCORE_COMMON_FORMAT(),
++	.ctl_offs8		= 1,
+ 	.ops			= &intel_generic_uncore_pci_ops,
+ 	.name			= "m3upi",
+ 	.type_id		= UNCORE_SPR_M3UPI,
+@@ -6500,22 +6497,22 @@ static struct intel_uncore_type gnr_uncore_imc = {
+ };
+ 
+ static struct intel_uncore_type gnr_uncore_pciex8 = {
+-	SPR_UNCORE_PCI_COMMON_FORMAT(),
++	SPR_UNCORE_COMMON_FORMAT(),
+ 	.name			= "pciex8",
+ };
+ 
+ static struct intel_uncore_type gnr_uncore_pciex16 = {
+-	SPR_UNCORE_PCI_COMMON_FORMAT(),
++	SPR_UNCORE_COMMON_FORMAT(),
+ 	.name			= "pciex16",
+ };
+ 
+ static struct intel_uncore_type gnr_uncore_upi = {
+-	SPR_UNCORE_PCI_COMMON_FORMAT(),
++	SPR_UNCORE_COMMON_FORMAT(),
+ 	.name			= "upi",
+ };
+ 
+ static struct intel_uncore_type gnr_uncore_b2upi = {
+-	SPR_UNCORE_PCI_COMMON_FORMAT(),
++	SPR_UNCORE_COMMON_FORMAT(),
+ 	.name			= "b2upi",
+ };
+ 
+@@ -6525,7 +6522,7 @@ static struct intel_uncore_type gnr_uncore_b2hot = {
+ };
+ 
+ static struct intel_uncore_type gnr_uncore_b2cmi = {
+-	SPR_UNCORE_PCI_COMMON_FORMAT(),
++	SPR_UNCORE_COMMON_FORMAT(),
+ 	.name			= "b2cmi",
+ };
  
 -- 
 2.56.1
