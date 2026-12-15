@@ -1,147 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797371125;
-	b=LnYryH3ZNOCmGZmqJilYwf7vDv0oYDbk71wxtR36yPlvqvns8D/99sJd+5FRv6nhLYdX
-	 aR4yaPJZ6SThf5oBStIV/0HLPeSTecyvLaQc4AuPeMRPZji6k0Ll4eFV9KAAmmzqf5Qd+
-	 DHW8s4XFW5n+ujxstXFgJeNxA2J2/sfFvAzYVASJbULtvirIy2svHlLp0O7hdecP3mXPC
-	 vK/6h+c7RvBbAnzaImiRvXBhFsy/lWX9KQVkhe4idPRt7GH06N6SnxAbZFtvUKvtXAcjr
-	 FFO6GfcB3zhWo4qeGrKviXZBtMPVL6AxMYCF2ebCobb1kFOgrcuwagn7oXq7pCuczzA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797371125;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Received:
-	 Received:Received:Received:Date:From:To:CC:Subject:Message-ID:
-	 References:Content-Type:Content-Disposition:In-Reply-To:
-	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:X-OriginatorOrg;
-	bh=xzl9fW4IZO8zjUL/k9rDxZ207SGi694W2YukaMKWBbo=;
-	b=CRjpGG8/T2U6PcE5u+IdlO0rzoVfOsSV44cEgrTMXECjz4/ncnKrpLQB3Pgt7szJSHVU
-	 xVb0nvg1UMT7kzaafgC3B8Nudhy6TeQPWtDtEmawPxq2t2SQhdhXy3qLRi8iT1UhvjGG9
-	 Gh083EobF14/yJcRXKPfpPkwnfYHF/erXSazEtwKRC6nw32E6U6La5IF5AjYc6KdD7Qo0
-	 OiYwr2yX4P8W7QLBwI/eQeQhuCgzHpjB6FUa7nRinL9BG6XFg829p0QluSTSWvt1rzrS9
-	 SXgXaoKjj3rvDMi6Cd1f3ES+D2uF2E2MoXlhnJb3VrlmiUZyiqAZSOEaE8T1wl8xp4Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HM5oYHoO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797371202;
+	b=3POVmsk4uluxqs0rv4PiC5tLu2DNa47lQAhPmrz0Q4zL76//JHuYoqbf2nWIp0SHHMVm
+	 YAcrYjoWcJrpsjdEIqVsbsn8SUEqCan7ZzOMxPZfQDtibQU1sAn6LDY4z61O8VJtetXP0
+	 JfGWD2xQ+XePm2hjEdUZzR8sTAGb8poe/C9alXl6EUka52VN5TfYoXf0AdkNM3pZKQaWq
+	 Je01T6F1MjR/91NO2duwWPHdT5sa7qUwnuQNsfjMT6aFCjdrbrDv4Qmd8BGtYc5LbqGlV
+	 q03M41eIH+euo1vDaDEhkxlkXGrhf6tkb1UpStmpA3i944KVuapy2aVyftS28g9aLbQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797371202;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=lAVS+9Ycj92u3RcxnX/X0nJ+L0odGAxu0/rXTSyvBpo=;
+	b=Ckvzz80nZy0Xs+/8sAL/MtwbWfpoqYW2I6jXcb1Oy4ccbULQz005Ixw5fiI6GPkDuVWx
+	 DL7WLnTn5GJLNdAz9Lh0mD+UyBaZuAgiNPHsV3ne06em9V73N/ey5slU8Sa5rnkOYTHjB
+	 DTU5RN2thSqyCMZmoH7KUDPfMTjOT7Rv8fV9QeExeTl4hyZFoD4PvhN+Iv5QbaGTCwNgA
+	 iYlGkfLURiqKstAEmIk94tD9RjDoyanzRDh9JG5CirvjuB4wT4Tx+KOg3vyUDq1DOBicE
+	 /BOraG7CUHTrgu/bzORTt/y8+voBMYgHC2ANWDHKbBFZIszmP3M3Aq/fbJZ9VcHyBXg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cdq37Anx;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7D3C606A31D;
-	Tue, 15 Dec 2026 21:45:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7D3C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97508606A31D;
+	Tue, 15 Dec 2026 21:46:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=HM5oYHoO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797371125; x=1828907125;
-  h=date:from:to:cc:subject:message-id:references:
-   in-reply-to:mime-version;
-  bh=xzl9fW4IZO8zjUL/k9rDxZ207SGi694W2YukaMKWBbo=;
-  b=HM5oYHoOo3ZLRTlCkvn0pghcVoQ4pbydlW9eTlbh5fS24zFTz/vGc+Z4
-   D/XC6P2xvqB3NRXCh8GgRWDitFdnw5Ij1hBT1un5S7ZPz0JPvTzOfr2rI
-   t1dbZHilK8XSJtwCP8rWMca6XGJY9NwXjOXjEcXfZfgLNzEPkEYejEqDp
-   3NZ6NKtDNVAnhk+3wVXmGqtF3xptn09IMn1Y9GofHkfuMOAJ9P4UlksG+
-   fJlWEdE7Taem8oQuS8exdlKFwd9DZ7rIuSmtf1YDEuO1/Q3Olc+Uh9R1T
-   7h1qTSNJEIY3WhwZW7rs9AhibGmJDsqrA5ogQJsa5qFUY8PB42wV9eODM
-   Q==;
-X-CSE-ConnectionGUID: BQ665xxzQAm8Y3aLeBfTag==
-X-CSE-MsgGUID: 3uefwzGJTD67dYIv3s3uRA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6445005"
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6445005"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 13:45:24 -0800
-X-CSE-ConnectionGUID: UtyqJZiiSoeVCwR+Dx7CJg==
-X-CSE-MsgGUID: cSxQPzYtQNyuCbnCq/J6zQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17343549"
-Received: from fmsmsx902.amr.corp.intel.com ([10.18.126.91])
-  by fmviesa007.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 13:45:24 -0800
-Received: from FMSMSX901.amr.corp.intel.com (10.18.126.90) by
- fmsmsx902.amr.corp.intel.com (10.18.126.91) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 15 Dec 2026 13:45:23 -0800
-Received: from fmsedg902.ED.cps.intel.com (10.1.192.144) by
- FMSMSX901.amr.corp.intel.com (10.18.126.90) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58 via Frontend Transport; Tue, 15 Dec 2026 13:45:23 -0800
-Received: from BYAPR05CU005.outbound.protection.outlook.com (52.101.85.12) by
- edgegateway.intel.com (192.55.55.82) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 15 Dec 2026 13:45:23 -0800
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=EyW/OqanB3iLii+SqD2ExWk2ikBAh2TXGmOzhi6eyYxL0/D0IZ3bhI1hnA59lCGJDC/E8adyOT8WAVYwAAW1mGQB+7PtfTGnmZl3faLqyCcUe2fZEaiy3eWtsM8fIt6Q58vo1a8duqa0AEKuPgF2KAemvY85l29NMiNy58kYKUC/GCnAzjd+KyZEKJd6TQ7SlBAYeuJwA+X5mklS6zp2gTXZ3HjpZ+i7c7XsYFuirnVrQJlDgyMWVFxBt3EoFBpaFNLPg740Xb9CYvwelJ2A6Zm1AdzhctVJlpDpdv8XE9idssdPiqQjv4YwvmHSkFbi5Gy0lAvmwr1g5g5r0ja2uw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=xzl9fW4IZO8zjUL/k9rDxZ207SGi694W2YukaMKWBbo=;
- b=gWJGpnWIoPVQnn1ctxa7mkMBK5C2ELadppI71NxmyhkIZSsrTmvP79/1+iRqiBhsoBVJwGKfQG4JKuedKLE6YadxqnTOdOYzqsYIrgVVi4DdM8cKjuddQsw12TGNmSehH2klzGvTs0ek8pRKOcwwJtrxhSR3s0cM/BP5z0DlyD+xZkLrVdCivl2cVPTiDELN3YOerssPP0Ys3Q4OfWRwjBLG610UCvnDlKK52FedI/Hfb37tZHfC6qOU/OShJVW4q80vK87gvm6KxcXrnsEoAdgKEXKiYH0Mj1UhtaiOqloi+YFBa4vKzph+v3tzcBt0OBJCq8fWQ0vIM19COGZaYA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=intel.com; dmarc=pass action=none header.from=intel.com;
- dkim=pass header.d=intel.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=intel.com;
-Received: from CH3PR11MB435924.namprd11.prod.outlook.com
- (2603:10b6:610:34a::8) by FT1PR11MB422970.namprd11.prod.outlook.com
- (2603:10b6:170:25::18) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.16; Tue, 15 Dec
- 2026 21:45:21 +0000
-Received: from CH3PR11MB435924.namprd11.prod.outlook.com
- ([fe80::1696:c90e:60af:a0cd]) by CH3PR11MB435924.namprd11.prod.outlook.com
- ([fe80::1696:c90e:60af:a0cd%5]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
- 21:45:20 +0000
-Date: Tue, 15 Dec 2026 13:45:17 -0800
-From: Peter Fang <peter.fang@intel.com>
-To: Xu Yilun <yilun.xu@linux.intel.com>
-CC: Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau
-	<kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>, "Sean
- Christopherson" <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, "Borislav
- Petkov" <bp@alien8.de>, <x86@kernel.org>, "H. Peter Anvin" <hpa@zytor.com>,
-	<linux-kernel@vger.kernel.org>, <linux-coco@lists.linux.dev>,
-	<kvm@vger.kernel.org>, Jason Gunthorpe <jgg@nvidia.com>, Tony Lindgren
-	<tony.lindgren@linux.intel.com>, Chao Gao <chao.gao@intel.com>, Xiaoyao Li
-	<xiaoyao.li@intel.com>, Binbin Wu <binbin.wu@linux.intel.com>, Sohil Mehta
-	<sohil.mehta@intel.com>, Adrian Hunter <adrian.hunter@intel.com>, "Kishen
- Maloor" <kishen.maloor@intel.com>, Nikolay Borisov <nik.borisov@suse.com>,
-	Elena Reshetova <elena.reshetova@intel.com>
-Subject: Re: [PATCH v3 4/8] KVM: TDX: Add KVM_TDX_GET_QUOTE sub-ioctl for
- quoting
-Message-ID: <ayG07e0o7V_4TaeD@intel.com>
-References: <20261204182022.324230-5-peter.fang@intel.com>
- <axfDVTbGgIyrU4+x@yilunxu-OptiPlex-7050>
- <axiqY_n8T2XdsADs@intel.com>
- <axrSn1pj5mbjEy44@yilunxu-OptiPlex-7050>
- <axttgROKUMxHzECu@intel.com>
- <ax+jJAe6pQ5I8zpJ@yilunxu-OptiPlex-7050>
- <ayB88djf7jh5hnp8@intel.com>
- <ayEGJ8aFRxekTJ3h@yilunxu-OptiPlex-7050>
- <ayEVSVnKtGDX15un@intel.com>
- <ayFc/OumW0wJz8Nw@yilunxu-OptiPlex-7050>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayFc/OumW0wJz8Nw@yilunxu-OptiPlex-7050>
-X-ClientProxiedBy: BY3PR04CA0014.namprd04.prod.outlook.com
- (2603:10b6:a03:217::19) To CH3PR11MB435924.namprd11.prod.outlook.com
- (2603:10b6:610:34a::8)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cdq37Anx
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 061301F00936;
+	Tue, 15 Dec 2026 21:46:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797371202;
+	bh=lAVS+9Ycj92u3RcxnX/X0nJ+L0odGAxu0/rXTSyvBpo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=Cdq37Anx5ZCbduuRBr56BqNxZclgBQpvhobrcIftomJUw9m/bz8kdttPLW1YHnggc
+	 LCajiRBk9fOPPtXaSgyhxahSTvPgj+ItAkMkDBqwp4gDdp5oFoq8HDXoJCHtddogzF
+	 sTEnb+x22kNSa7r6EyM4NzgNyjd4gLMRlDNuryyRhBonHi6leneubBtKHc6rD6zOsh
+	 Mv9rPGAzN+ezdWJ8nOY2E3RV9uegMfZSAaZF2I9+1BJAhd3a+smzUM7BH+c1/L82De
+	 oNCQLcX+KqfV8FRxs4XdX3fLGpnbow947fdLfGd1xTSsZY1Uiw4GAfVxMM05XyCzJ3
+	 3NDwbyfr5cvEg==
+Subject:
+ Re: [PATCH v2] can: kvaser_usb: reject TX acknowledges for idle contexts
+From: netdev-bot+sashiko@kernel.org
+To: zhugl3@xiaopeng.com
+Cc: mkl@pengutronix.de, mailhol@kernel.org, linux-can@vger.kernel.org,
+ linux-kernel@vger.kernel.org, kuba@kernel.org
+Date: Tue, 15 Dec 2026 21:46:41 +0000
+Message-ID: <179737120153.3133.8648909115612879187@kernel.org>
+In-Reply-To: <20261214082231.52693-1-zhugl3@xiaopeng.com>
+References: <20261214082231.52693-1-zhugl3@xiaopeng.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -151,110 +62,209 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH3PR11MB435924:EE_|FT1PR11MB422970:EE_
-X-MS-Office365-Filtering-Correlation-Id: 561d633c-9ad0-41e8-a29f-08df5af4b76f
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam: BCL:0;ARA:13230040|23010399003|1800799024|366016|376014|7416014|18002099003|22082099003|10067099003|261022105027099003|261022075727099003|261026140227099003|261026121527099003|261028144727099003|4143699003|56012099006|11063799006;
-X-Microsoft-Antispam-Message-Info: 7u2R9+YY8eIE7L4ZiYMCih9fOgwCd2ak1I2BrrW6BYXTvLnxzm44CwQnhd5MfPWwYzRQvZVQ/K4PglunhkoUT9SHVmUGk3mukrTvmC9ewfbWFKIf66GA/UaPsApAvQgVuK0ueh0kMCZlOsBBLRfSCwFBuI8F/RYuR/4eJuz8OSSWFgIc07XbGZ4qG6UOvRa/7JvYibcok8C0EcpAizK1/XEirZ/LbClzvnlRkk++d6LkfhroBkPNn5KhHFjrftlL23iEuDR51aG6ILQneD+aY6J9J70uaWpgRtTYqRXLO6Xy203OhjafPoERfx4NC6P/E+vHF8b0Mqpwcl/a98GdNeFHRqW8Tnc8cxUo3qDRIp4I0Svs+ZcQn9LQRjRngL4nA9k2Xr4QhVtrbjOEdqmzaElfOKrn2dreFylP5aZbHC/iMQG9ruO6+Fmvvr6XSFsdn76sX8y09zbNCUIOgHLJN7mGWuyhPQe+dMbmRH5dXsL+a0DFuDTtdh6JYeuPULoGnVcnL3s3hBqfWeqCKu2YT8O2PgQ4DqIJRSoLPMYbxh7+HPWdzYoeQizR5ZE1XmXBA7xR/QTXDBImPISllqeyXxh0by034pjuHMPHUWM9WJt57jlbrtkiy+KGUfhyZorQxEvUx4j/IEsqJHQ2lO4cwA/NNsKRgaJZaPyeUKRunlE=
-X-Forefront-Antispam-Report: CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH3PR11MB435924.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(1800799024)(366016)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261022105027099003)(261022075727099003)(261026140227099003)(261026121527099003)(261028144727099003)(4143699003)(56012099006)(11063799006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0: =?us-ascii?Q?yLV5S9Mr3RU9KLemp/pBIimvARjeaMrxzlXrbm/EmUkwWfPeo33uO8Z1rBn+?=
- =?us-ascii?Q?Yo1AffufgUJLFUUa3GhnhKq1CxsSIiwgWPWG2fFs15bCQgVeOok7KOCjyBQ0?=
- =?us-ascii?Q?5xkdV2Jfw7k+vPuhX1TIEcMePr8iwwlzITPLIbyFpgNz8wXwZ11SNR4gklYu?=
- =?us-ascii?Q?MNeM4XQulatTSncnhPao/JZIy8+xCj6j/zTtAYZMLByWAuS1/D+IIneI3Qm3?=
- =?us-ascii?Q?etc7A544SF7uqpg4AGR4ss2CnuOMNJEgG8bmuuZEpwDME0rmW/Nd4nefVcIs?=
- =?us-ascii?Q?BYE3ZPgCPH23fIeHn/MRlWRR5fSGJ88nUunQcR7JPGGurTBhuXBNoAbYffSu?=
- =?us-ascii?Q?xoerXmVKxtnHIERI/MvcPCnRG6s2S6OW5109dSpZlGvyf/bgAVrfejEdHrAd?=
- =?us-ascii?Q?IWHqF2LjYPOzYKjvSYwpXgQI2PA0B5AQ777IkK9VnzSzq0ntgAs5Hagv2ZcY?=
- =?us-ascii?Q?08zRDMKlIw3uMWVA+PiZcnpCo5jJwvQHEU62XV9UQWb/EINquN0cA6fS3eR5?=
- =?us-ascii?Q?fd4Dl7IsnPgaYOGm0HNLuJjIhoIZ9WrXFhSX82ZSX9RReDLSGpm/EsAzDUXw?=
- =?us-ascii?Q?z6hz5Vkf8uXe+YUITHPQEgci9B2WxSvyRWD46YV8tBmxU4VI3GxDQizibeJN?=
- =?us-ascii?Q?KPC2zChSvXFk9fcPRPgfv1WbbyuJGWH44eFd/AgHEmNnE+7oVy+WosZYXO13?=
- =?us-ascii?Q?Z4PeQha9uGqMfK9lo0R16m1meNZKfZY80qHN/Ol8Eylj8Z2fEAwYg3Ef2aQR?=
- =?us-ascii?Q?PRJ8QXhV8kV5F0UXhJGVN3xYWg+ePCQ+CHll0wB5I7kiwYcecmn4+BSJHjZ4?=
- =?us-ascii?Q?EGXZfaYLPyw2A6UFOezRo2b9vZYzMdPwxx/VtOrMMTI5TRI2klk+cpr2FY4F?=
- =?us-ascii?Q?cVdZgmhTSJPNw/2wyEA5Rp5kbbK6A5eH2c692cFX5Sy0ysPYEZijFZCsLB0Q?=
- =?us-ascii?Q?HnxXeZe2ByCmizL/xArHC5V7mjBzCP3cvA+MI+VScc2Rq0QXyJtwuO1nGV1s?=
- =?us-ascii?Q?/HzDup5bK/NmJNRRKIQjc9nUMK2azMu6jkIhTJuHqvAd5pDSfYVHTawJxwtm?=
- =?us-ascii?Q?foo71+lZl18vTjOZCSHnfUihSTlBmngzPzQzLdWmYwEgZq5d9aTz0higYDIs?=
- =?us-ascii?Q?573thJaMJ++OtXR8ogwjNqP1xgYRBMtieGwcOQxEwCw7RE5h86ezktvRsiia?=
- =?us-ascii?Q?HyFZxVuKMasn9/Gmxy1jDLBkwhBYXI1KztTm5al7bQL2brAmYWIZv5q7KcKi?=
- =?us-ascii?Q?BnHd9OsJO0mvvuqqPNwqqBD8jamb6+szOb4QTswNEcOJgeRcqHtvsxEsrlEB?=
- =?us-ascii?Q?SX3cPgRnJAQdMT2EwjMXY3Y2eXkHmEJvCc6LiYSO3g/6DnDl+Vx5ZzoJXywb?=
- =?us-ascii?Q?Y0Rd4gGZKjN6P+CWYwtzK3FgSdSKMFHghRbHhEFoM3wwM/STXlYoBrhkw8fn?=
- =?us-ascii?Q?l/V2pVPvbhNCzbGQdYTtMn4kP+DKK4c9aIPLYWDY2HNWDrDi7k3S0ck++Kuv?=
- =?us-ascii?Q?RWnxSBf8AHOjWxAjY6Y0olE1BSldcPq9F3jqJKVLyiigPcDBLMUBzVRU2Fct?=
- =?us-ascii?Q?TBxmLjWr3ISlOn/AoBiSYVuqT7nRAT6DgUssCQ/t7AKwO9LA0qIMarog2r1Q?=
- =?us-ascii?Q?RgT+tUQGEDH3apmCCw+Ju+e+EHtt5MqE9EC6r1NuFPmkC+Ty/XV1YfxNgJOl?=
- =?us-ascii?Q?HGAvqMm0frTuFlwK+0GaopKUtUbmzXtXE/yGBt48l7BnhoK0s8sJSmaJT71b?=
- =?us-ascii?Q?XapxXYzxYA=3D=3D?=
-X-Exchange-RoutingPolicyChecked: dBQPUd1WvEDAF/7+oxPybhONKUUqrVlWvDNSTJIL2Ph4L1yrRrFy1hbX2JkKOXtbPm5fECbj3JiYahUPNLrKL1qep2ohlUKodv5Z8VEo3I3+KIcHlEXfzb/o70ZgVVZVzINmoHB/gVyoumP+f/n4J4dA3cbJ2hscR0BUF3uVsexVXsuLDZYPhh+UvtYkAHdSJgXntOK2x/Z3A71oswtiOODIckLN+ajtpqi9+52iaClfqtGBdVhamRx+6p6SLM/MENKJKBtU6vupRKUdu8raAmRGkwyALjXdOrVwkyNRh7bEzKXghiQSBdKzmeceb9WmNMFCZTnMD6E03qHZbkje/Q==
-X-MS-Exchange-CrossTenant-Network-Message-Id: 561d633c-9ad0-41e8-a29f-08df5af4b76f
-X-MS-Exchange-CrossTenant-AuthSource: CH3PR11MB435924.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 21:45:20.7635
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 46c98d88-e344-4ed4-8496-4ed7712e255d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: k/+EFMP+EDzIuodbXnjbNUpAY2z4GDsuAgFlVHjubyHmDnOVBshMZPJH8rw1Ri1/OaXHTDOt2YkUE/sKgYbGCw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: FT1PR11MB422970
-X-OriginatorOrg: intel.com
 
-On Tue, Dec 15, 2026 at 11:30:04PM +0800, Xu Yilun wrote:
-> On Tue, Dec 15, 2026 at 02:31:49AM -0800, Peter Fang wrote:
-> > On Tue, Dec 15, 2026 at 05:19:35PM +0800, Xu Yilun wrote:
-> > > > > 
-> > > > > No, I'm not suggesting any TDX module change right now. I'm just asking
-> > > > > the possibility of removing the session_id IDA management to reduce LOC,
-> > > > > e.g.:
-> > > > > 
-> > > > > 	/* Explain why use hkid for session_id arg, if feasible */
-> > > > > 	ret = tdx_quote_generate(&kvm_tdx->td, kvm_tdx->hkid, virt_to_page(report),
-> > > > > 				 gq.report_size, quote_pages, gq.quote_buf_size,
-> > > > > 				 &quote_size, &cmd->hw_error);
-> > > > 
-> > > > Oh I see. So how do you propose we map kvm_tdx->hkid to
-> > > > [0, NUM_SESSIONS - 1]? The module doesn't always provide as many
-> > > > sessions as the total number of available hkids. There can be more hkids
-> > > > than the number of CPUs (the oversubscription case).
-> > > 
-> > > But from your description, we are not expected to play well with
-> > > oversubscription, is it?
-> > > 
-> > > And from your latest reply:
-> > > 
-> > >  1. TDX supported sessions < num_pcpu		=> -EIO
-> > >  2. TDX supported sessions == num_pcpu < num_vm	=> -EBUSY
-> > > 
-> > > Do we really have to make so many policies? I actually don't think
-> > > userspace can understand what they mean. Can't it just be simple:
-> > > 
-> > >    TDX supported sessions < num_vm		=> failure
-> > 
-> > Hmm... I was under the impression that oversubscription cases don't have
-> > to work well, but should not just fall over. But maybe this can be
-> > improved later and I can just keep it simple.
-> > 
-> > But even if we go with "TDX supported sessions < num_vm => failure", how
-> > would we map kvm_tdx->hkid to session ID?
-> 
-> I can think of something like:
-> 
-> int tdx_quote_generate(struct tdx_td *td, int hkid, ...)
-> {
-> 	u16 session_id = hkid - tdx_guest_keyid_start;
-> 
-> 	...
-> }
-> 
-> mm.. this is far from good. If you don't like it let's put aside this
-> HKID based approach, unless someone feels bad that KVM has to understand
-> the quote session.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Yeah I tried different patterns there as well. Didn't find a good
-identifier to use as the session ID. Thanks for the discussion!
+Critical: 0 · High: 0 (2) · Medium: 1 · Low: 1
 
-> 
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [Medium] The patch does more than add an idle-context check.
+- [Low] Removing the CMD_EXTENDED block from the top of
+  kvaser_usb_hydra_tx_acknowledge() leaves the blank lines from before…
+
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the new idle-
+  context check relies on echo_index and echo_skb[] being serialized by…
+- [High] This problem wasn't introduced by this patch, but the line the
+  patch hardens against device-supplied ids, 'context =…
+
+--
+
+can: kvaser_usb: reject TX acknowledges for idle contexts
+
+This patch makes the hydra and leaf TX acknowledge handlers drop
+acknowledges whose context is idle (echo_index == max_tx_urbs). This
+prevents an out of bounds read of echo_skb[]. It also moves the hydra one
+shot failure handling and the leaf bus-off restart handling after the echo
+handling, so spurious acknowledges skip them.
+
+> diff --git a/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c b/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
+> index 687911d764ded..a62a9aae5c801 100644
+> --- a/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
+> +++ b/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
+> @@ -1195,24 +1195,20 @@ static void kvaser_usb_hydra_tx_acknowledge(const struct kvaser_usb *dev,
+>  	if (!netif_device_present(priv->netdev))
+>  		return;
+>  
+> -	if (cmd->header.cmd_no == CMD_EXTENDED) {
+
+[ ... ]
+
+> -	}
+>  
+
+[Severity: Low]
+This isn't a bug, but removing the CMD_EXTENDED block leaves two blank
+lines in a row before the context assignment. checkpatch flags this as
+"Please don't use multiple blank lines".
+
+>  	context = &priv->tx_contexts[transid % dev->max_tx_urbs];
+
+[Severity: High]
+This isn't a bug introduced by this patch, but can this modulo divide by
+zero?
+
+dev->max_tx_urbs comes straight from the device. In
+kvaser_usb_leaf_get_software_info_leaf() it is:
+
+	dev->max_tx_urbs = le16_to_cpu(softinfo->max_outstanding_tx);
+
+The USBcan path does the same. In kvaser_usb_hydra_get_software_info() it
+is only clamped from above:
+
+	dev->max_tx_urbs = min_t(unsigned int, KVASER_USB_MAX_TX_URBS,
+				 le16_to_cpu(cmd.sw_info.max_outstanding_tx));
+
+Nothing in kvaser_usb_probe() or kvaser_usb_init_one() rejects 0.
+alloc_candev(struct_size(priv, tx_contexts, 0), 0) succeeds, so the netdev
+gets registered. Once a bitrate is configured, kvaser_usb_setup_rx_urbs()
+starts RX processing.
+
+Suppose a device reports max_outstanding_tx = 0 and then sends a TX
+acknowledge for a valid channel. The handler would evaluate transid % 0
+here, or tid % 0 in kvaser_usb_leaf_tx_acknowledge(), in URB completion
+context. The new echo_index check runs after the modulo, so it can't catch
+this.
+
+Would rejecting max_tx_urbs == 0 at probe time close this?
+
+>  
+>  	spin_lock_irqsave(&priv->tx_contexts_lock, irq_flags);
+>  
+> +	/* An idle context acknowledges nothing that was sent */
+> +	if (context->echo_index == dev->max_tx_urbs) {
+> +		spin_unlock_irqrestore(&priv->tx_contexts_lock, irq_flags);
+> +		dev_err_ratelimited(&dev->intf->dev,
+> +				    "Spurious TX acknowledge (transid %u)\n",
+> +				    transid);
+> +		return;
+> +	}
+> +
+>  	skb = priv->can.echo_skb[context->echo_index];
+>  	if (skb)
+>  		skb_hwtstamps(skb)->hwtstamp = kvaser_usb_hydra_ktime_from_cmd(dev->cfg, cmd);
+
+[Severity: High]
+This is a pre-existing issue, but this check relies on tx_contexts_lock
+serializing echo_index and echo_skb[]. Are there writers that bypass that
+lock while this handler can still run?
+
+kvaser_usb_close() does:
+
+	/* reset tx contexts */
+	kvaser_usb_unlink_tx_urbs(priv);
+
+	priv->can.state = CAN_STATE_STOPPED;
+	close_candev(priv->netdev);
+
+kvaser_usb_reset_tx_urb_contexts() then writes, without tx_contexts_lock:
+
+	priv->active_tx_contexts = 0;
+	for (i = 0; i < max_tx_urbs; i++)
+		priv->tx_contexts[i].echo_index = max_tx_urbs;
+
+After that, close_candev()->can_flush_echo_skb() frees every echo_skb[i],
+also without the lock. kvaser_usb_leaf_set_mode(CAN_MODE_START) and
+can_restart() follow the same unlocked reset and flush pattern.
+
+The RX URBs belong to the device and are only killed in
+kvaser_usb_unlink_all_urbs() on disconnect. The ack handlers only check
+netif_device_present(). So an ack can still be processed during close or
+restart, for example a late ack after dev_stop_chip() times out, or an ack
+from a misbehaving device:
+
+CPU1 (URB completion)
+kvaser_usb_hydra_tx_acknowledge()
+  spin_lock_irqsave(&priv->tx_contexts_lock, irq_flags);
+  context->echo_index == i, so the new check passes
+  skb = priv->can.echo_skb[i];
+
+CPU0
+kvaser_usb_close()
+  close_candev()
+    can_flush_echo_skb()
+      kfree_skb(echo_skb[i])
+
+CPU1
+  skb_hwtstamps(skb)->hwtstamp = ...
+
+Can this write to a freed skb? Can it double free the skb if both
+__can_get_echo_skb() and the flush pick up the same pointer?
+
+There is a second problem. If the reset sets active_tx_contexts to 0
+between the check and --priv->active_tx_contexts, the counter ends up at
+-1. Nothing resets it on open, so the max_tx_urbs check in
+kvaser_usb_start_xmit() would be off by one from then on. xmit could then
+fall through to NETDEV_TX_BUSY.
+
+> @@ -1223,6 +1219,20 @@ static void kvaser_usb_hydra_tx_acknowledge(const struct kvaser_usb *dev,
+>  
+>  	spin_unlock_irqrestore(&priv->tx_contexts_lock, irq_flags);
+>  
+> +	if (cmd->header.cmd_no == CMD_EXTENDED) {
+> +		struct kvaser_cmd_ext *cmd_ext = (struct kvaser_cmd_ext *)cmd;
+> +		u32 flags = le32_to_cpu(cmd_ext->tx_ack.flags);
+> +
+> +		if (flags & (KVASER_USB_HYDRA_CF_FLAG_OSM_NACK |
+> +			     KVASER_USB_HYDRA_CF_FLAG_ABL)) {
+> +			kvaser_usb_hydra_one_shot_fail(priv, cmd_ext);
+> +			one_shot_fail = true;
+> +		}
+
+[Severity: Medium]
+Does moving this block change the order of frames for legitimate
+acknowledges, not only spurious ones?
+
+Take an extended TX ack with KVASER_USB_HYDRA_CF_FLAG_OSM_NACK or
+KVASER_USB_HYDRA_CF_FLAG_ABL set. Before this patch,
+kvaser_usb_hydra_one_shot_fail() queued the CAN_ERR_BUSERROR error frame
+with netif_rx() and bumped tx_errors before can_get_echo_skb() delivered
+the echo. Now the echo is delivered, the context released and the queue
+woken first. The error frame describing the failure arrives afterwards.
+
+kvaser_usb_leaf_tx_acknowledge() reorders its bus-off restart block the
+same way:
+
+	if (priv->can.restart_ms && priv->can.state == CAN_STATE_BUS_OFF) {
+		...
+		cf->can_id |= CAN_ERR_RESTARTED;
+		...
+		netif_carrier_on(priv->netdev);
+
+		priv->can.state = CAN_STATE_ERROR_ACTIVE;
+	}
+
+That block now runs after the echo has been delivered and
+netif_wake_queue() has been called. At that point the state is still
+CAN_STATE_BUS_OFF and the carrier is still off. The CAN_ERR_RESTARTED frame
+now arrives after the echoed frame instead of before it.
+
+Could the idle-context check be done first under tx_contexts_lock, with the
+one shot and restart handling kept ahead of the echo handling as before?
+
+The commit message says:
+
+    The check comes before anything else the handlers do for an acknowledge
+
+It doesn't mention that valid acknowledges now report error and restart
+events in a different order. Since this is tagged for stable, should that
+change be called out in the commit message, or avoided?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214082231.52693-1-zhugl3%40xiaopeng.com
