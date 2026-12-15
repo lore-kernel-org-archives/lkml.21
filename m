@@ -1,66 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797362435;
-	b=Ae1vo8+dx++xjPZuHlmpaYICjUmyQ99Wmi9PprjTFklXPwt7oSkQmfKhfnUnz6MHcPiY
-	 YL5K0taMvQSltcizHPzLScfQG31evDpNWWJ8opeE84GC8nOVvlT5cYendXXGgS6i1dmmR
-	 Zr1HiN5va89vSv1YHA7qWbTLbrctX81LDmuD+ZnRe4cXSFqHoFmxXFQBSfmsbP5B0MMGn
-	 lXeYdO7b/jv+AikZ8t3+96x9Xx3yyuv5fKrVjg1x9mcVw9sZDfU7fpCjhc16BMsY0jBhR
-	 hFwQ7TnWoarvQ1mhVdPe6MRs25xbYmyW2rnGGpcW5gYaSFwC26rQ11VrgpFqVaQ2K8g==
+	t=1797362479;
+	b=Y2/atYcTVcOD1qdBaiAqsGx2dET7gsGNvJIROodjVBtfjb9n1PWihC6a7x/B3cNMBmG0
+	 p83yEdMHcqb7xStwe1XdB95brWqu0j/HYWEhptjQnSJ7y5N0oZqLJtc2DBbtdBm52ZzFr
+	 Hp0ubpXnFwziZ1KlnXim8QpzHTBTcUuxcz0rFuOJnn+YuMYMtbjb+aGDIwzAPV1V9Rw9n
+	 Z0Y3h+Q/hBpf4wbsVO1gzgAWx34OYkiApKwr+EWz8w3hlHhpUB0x4lKDPEhCpSI2aZrSM
+	 IAqJtNUGf9aQZyjxwNlzqKZuRwxbWbx2tE1N3Dqnh8vHXZp/8ifMWx6CTdxppZUu9PA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797362435;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DMFwcOVMtWwLAeI5J1AZ9sKRPCdiJvh4M++GquNs0Js=;
-	b=yOeB4gz4g12fFrSDFBWu9HOBRtyk1NX4m3LnXcFH8TXzHeWYS5kGSSiJEGxeGjrMEHD1
-	 ETTnMX697SjPOwTcBRtDln11Of6gZR9uLqnK+jHfqIBnguHGenx9PncX/zBFDEyp9IOUG
-	 lIsx4OwsWy4OJOmBRf/dDY5jZoIw8g/+G2dAcI8zW0A2UrLv20Pdm/qd2ZeGJLnmNpWVR
-	 rqurVL2C3TgMDu3Imz+UaBwGGP4GGRlOxTJDF6IZzNfGmG5BtELrBQSEawooIn+pbGH4V
-	 goe19b85DTRjJCEYQDWefBZHQHpU4gM38ZoFLuoKIDh1iOjfiX2vOIaYwWGhCl10Ivw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797362479;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Om833KZ8qFha+DTHu1uZE4kROp3Ex9FXBmrJYt5nxJ0=;
+	b=sk/YKa3hN0r5xWZ97rQSpHt1sUH3lYbM01kxxCOloC7VTIMgohFZHB5q0ES0oSP4od05
+	 FQ+7R9P/ms64clxk8rUbwqMtsZkD8b0BQitMsGXV5r7ZGV4AEq4WsVhESCjyzbsauca/P
+	 2rJKz0PBrl+XO24aAAnNKxO0Onz2qCuRWt5+2qTeOymwQlNQmtikxvGNk513XAjUjQxYa
+	 iWkD3fxGnlMNd+iAOyLVO4/CNiCAVzwM2vosiK7u4jVIx4PHLOgNHG1NWVfFOTh3a8tVZ
+	 UTb5Litbzm9B0n2V/bgo9j2edrnU0/4JFWNLDjroQzVX8UJFTGHCwqQ0ARUBVMjJ4tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2GYIjDg;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BK64Hz7w;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3B17606A31D;
-	Tue, 15 Dec 2026 19:20:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36F63606A31D;
+	Tue, 15 Dec 2026 19:21:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=h2GYIjDg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 479191F01565;
-	Tue, 15 Dec 2026 19:20:32 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BK64Hz7w
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 516411F00936;
+	Tue, 15 Dec 2026 19:21:18 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797362435;
-	bh=DMFwcOVMtWwLAeI5J1AZ9sKRPCdiJvh4M++GquNs0Js=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=h2GYIjDg3qwnakgDGkJ2ZADs4o4SSNBg7hwtEu1/0+vdw2xDkbUn8tT5CYIxGmibb
-	 QmhulC85rh0Hey1sdyRjaI6cnxyT9ypfSFSPSl27idzvGUayxKJ/Hxz85PAzdIn7M+
-	 dD8owFX2WKv9gGcm90sFVMmPkwJP7Alr3SjpR+bCtub1B+pX29DVLHsMdbfHzWezDL
-	 44akghQ2YfKAvxBDo+dTtppq+8WntW+X6l53Uk4V/pmOS7bgmMwS36RlG0DhKQ8zqQ
-	 htDup+PqViLI77JBKbvWadvFN6ZKPAEx3RRRHwYUW58gE1FvZ4v0j9A/j6Nnfu4Uvq
-	 kj4+enip+g85g==
-Date: Tue, 15 Dec 2026 19:20:30 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Michal Gorlas <michal.gorlas@9elements.com>
-Cc: Jean-Marie Verdun <verdun@hpe.com>, Nick Hawkins <nick.hawkins@hpe.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, netdev@vger.kernel.org
-Subject: Re: [PATCH net-next v3 3/5] dt-bindings: net: add HPE GXP UMAC
- Ethernet controller
-Message-ID: <20261215-hardened-wilt-936ef44e4a49@spud>
-References: <20261215-umac-v3-0-8197af91cffb@9elements.com>
- <20261215-umac-v3-3-8197af91cffb@9elements.com>
+	s=k20260515; t=1797362479;
+	bh=Om833KZ8qFha+DTHu1uZE4kROp3Ex9FXBmrJYt5nxJ0=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=BK64Hz7wawjT4xeccN64vKESPitajbEDDpgUEAgoz6Mo0LILItH6kzkPYVb3YgJI9
+	 uKo7NiG29uJkw2nXdXSkUvQglDmhedcW+yI1BalUJbqnN9m3n6D9+JBc9V5tGiq0i0
+	 IynYKHWTW8Ie4wIW3oEEtttUjEmmHSNDzupZs7E5BoqONwkPeDkxa1fOD9YXvOHrvO
+	 2m2B8DozXubi1lPg3pSOH1eZX0kQFWzfFBX5BLph70ePL2gQXPQDU1NeUExfdzxGjP
+	 XYdjoGOlI7gYnr1S3vf6UyVGLTJNUOIerdbswQYFO9rDcTgPfI/CaDQ97pqwizbHPu
+	 nYH215VhPoKcw==
+Subject:
+ Re: [PATCH net] net: ravb: request the IRQ after driver state is ready
+From: netdev-bot+sashiko@kernel.org
+To: yuanfuxie@stu.pku.edu.cn
+Cc: niklas.soderlund@ragnatech.se, netdev@vger.kernel.org,
+ linux-renesas-soc@vger.kernel.org, paul@pbarker.dev, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ claudiu.beznea.uj@bp.renesas.com, s.shtylyov@omp.ru,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Date: Tue, 15 Dec 2026 19:21:17 +0000
+Message-ID: <179736247783.3136.15013342413023056414@kernel.org>
+In-Reply-To: <20261211192045.2237063-1-yuanfuxie@stu.pku.edu.cn>
+References: <20261211192045.2237063-1-yuanfuxie@stu.pku.edu.cn>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,235 +65,222 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="BZspwjsQEEvkqkS+"
-Content-Disposition: inline
-In-Reply-To: <20261215-umac-v3-3-8197af91cffb@9elements.com>
 
---BZspwjsQEEvkqkS+
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+Thank you for your contribution! Sashiko AI review found 3 potential
+issue(s) to consider.
 
-On Tue, Dec 15, 2026 at 02:56:06PM +0100, Michal Gorlas wrote:
-> From: Marcello Sylvester Bauer <marcello.bauer@9elements.com>
->=20
-> Add device tree bindings for the HPE GXP UMAC Ethernet controller and
-> its associated MDIO bus. The GXP SoC is used as the BMC in HPE ProLiant
-> Gen10 and Gen11 servers.
->=20
-> The GXP includes two UMAC Ethernet controllers:
-> - One connected to an external PHY for dedicated BMC management
-> - One using NC-SI for sideband communication with the host NIC
->=20
-> The UMAC reaches an external SGMII PHY through an internal SGMII PCS,
-> accessed through a Clause 22 register on a UMAC MDIO bus.
->=20
-> The PCS sits on the NC-SI UMAC's MDIO bus, which shares that UMAC's reset.
->=20
-> Signed-off-by: Marcello Sylvester Bauer <marcello.bauer@9elements.com>
-> Co-developed-by: Michal Gorlas <michal.gorlas@9elements.com>
-> Signed-off-by: Michal Gorlas <michal.gorlas@9elements.com>
-> ---
->  .../devicetree/bindings/net/hpe,gxp-umac.yaml      | 156 +++++++++++++++=
-++++++
->  1 file changed, 156 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml b/Do=
-cumentation/devicetree/bindings/net/hpe,gxp-umac.yaml
-> new file mode 100644
-> index 000000000000..9cde099faaea
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml
-> @@ -0,0 +1,156 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/net/hpe,gxp-umac.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: HPE GXP UMAC Ethernet Controller
-> +
-> +maintainers:
-> +  - Marcello Sylvester Bauer <marcello.bauer@9elements.com>
-> +
-> +description:
-> +  The HPE GXP SoC includes two UMAC ethernet controllers for BMC
-> +  network connectivity. One is typically connected to an external
-> +  Marvell PHY for dedicated management and the other uses NCSI
-> +  for sideband communication with the host NIC.
-> +
-> +allOf:
-> +  - $ref: ethernet-controller.yaml#
-> +  - if:
-> +      required:
-> +        - use-ncsi
-> +    then:
-> +      properties:
-> +        phy-mode: false
-> +        phy-handle: false
-> +        pcs-handle: false
-> +    else:
-> +      required:
-> +        - phy-mode
-> +        - phy-handle
-> +        - pcs-handle
+Critical: 0 · High: 0 (1) · Medium: 1 · Low: 2
 
-Please move this allOf down the bottom, before the example. Only when
-something is just doing an include does the allOf appear at the top of
-the file.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-> +
-> +properties:
-> +  compatible:
-> +    const: hpe,gxp-umac
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +  interrupts:
-> +    maxItems: 1
-> +
-> +  resets:
+- [Medium] The patch moves ravb_setup_irqs(), including the
+  platform_get_irq()/platform_get_irq_byname() lookups, to after…
+- [Low] The notes below the '---' line say checkpatch.pl --strict is
+  clean 'apart from the expected Missing Signed-off-by on this unsigned…
+- [Low] On R-Car Gen4 (ravb_gen4_hw_info: .ptp = &ravb_gen4_ptp_info,
+  multi_irqs = 1), info->ptp->probe() runs ravb_gen4_ptp_probe().
 
-No clocks?
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but the patch only
+  closes the probe-time window of the race.
 
-> +    maxItems: 1
-> +    description:
-> +      Reset line of the UMAC block. The line also includes UMAC's MDIO c=
-ontroller.
-> +
-> +  phy-handle:
-> +    description: Reference to the external PHY
-> +
-> +  phy-mode:
-> +    const: sgmii
-> +
-> +  phy-connection-type: false
-> +
-> +  fixed-link: false
-> +
-> +  managed: false
-> +
-> +  pcs-handle:
-> +    maxItems: 1
-> +    description: Phandle to the internal SGMII PCS
-> +
-> +  use-ncsi:
+--
 
-Missing a vendor prefix.
+net: ravb: request the IRQ after driver state is ready
 
-pw-bot: changes-requested
+This commit moves ravb_setup_irqs() in ravb_probe() to a later point.  It
+used to run before the clock lookup.  It now runs after netif_napi_add()
+and just before register_netdev(), so priv->addr, priv->lock,
+priv->ts_skb_list and the NAPI instances are set up before the shared IRQ
+handler can run.
 
-Cheers,
-Conor.
+INIT_LIST_HEAD(&priv->ts_skb_list) moves next to spin_lock_init(), and an
+IRQ setup failure now unwinds through out_napi_del.
 
-> +    type: boolean
-> +    description:
-> +      Whether the device should use NCSI. Only one of the MACs can
-> +      support NCSI, and it requires a physical connection on the
-> +      board to be present. This property being set implies that the
-> +      physical connection is present and should be used.
-> +
-> +  mdio:
-> +    $ref: mdio.yaml#
-> +    unevaluatedProperties: false
-> +
-> +    properties:
-> +      clock-frequency: false
-> +      suppress-preamble: false
-> +
-> +    patternProperties:
-> +      '^ethernet-pcs@[0-9a-f]+$':
-> +        type: object
-> +        description:
-> +          Internal SGMII PCS bridging a GXP UMAC to an external SGMII PH=
-Y,
-> +          accessed through a Clause 22 register set.
-> +
-> +        properties:
-> +          compatible:
-> +            const: hpe,gxp-umac-pcs
-> +
-> +          reg:
-> +            maxItems: 1
-> +
-> +        required:
-> +          - compatible
-> +          - reg
-> +
-> +        additionalProperties: false
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +  - interrupts
-> +  - resets
-> +  - mdio
-> +
-> +unevaluatedProperties: false
-> +
-> +examples:
-> +  - |
-> +    ethernet@c0004000 {
-> +        compatible =3D "hpe,gxp-umac";
-> +        reg =3D <0xc0004000 0x100>;
-> +        interrupts =3D <10>;
-> +        resets =3D <&gxp_rst 2>;
-> +        nvmem-cells =3D <&mac0>;
-> +        nvmem-cell-names =3D "mac-address";
-> +        phy-handle =3D <&ext_phy0>;
-> +        pcs-handle =3D <&int_pcs0>;
-> +        phy-mode =3D "sgmii";
-> +
-> +        mdio {
-> +            #address-cells =3D <1>;
-> +            #size-cells =3D <0>;
-> +
-> +            ext_phy0: ethernet-phy@0 {
-> +                reg =3D <0>;
-> +            };
-> +        };
-> +    };
-> +
-> +    ethernet@c0005000 {
-> +        compatible =3D "hpe,gxp-umac";
-> +        reg =3D <0xc0005000 0x100>;
-> +        interrupts =3D <11>;
-> +        resets =3D <&gxp_rst 7>;
-> +        nvmem-cells =3D <&mac1>;
-> +        nvmem-cell-names =3D "mac-address";
-> +        use-ncsi;
-> +
-> +        mdio {
-> +            #address-cells =3D <1>;
-> +            #size-cells =3D <0>;
-> +
-> +            int_pcs0: ethernet-pcs@0 {
-> +                compatible =3D "hpe,gxp-umac-pcs";
-> +                reg =3D <0>;
-> +            };
-> +
-> +            ethernet-pcs@1 {
-> +                compatible =3D "hpe,gxp-umac-pcs";
-> +                reg =3D <1>;
-> +            };
-> +        };
-> +    };
->=20
-> --=20
-> 2.56.0
->=20
+> - Module build with W=1 and with default options: no new warnings.
+>   checkpatch.pl --strict is clean apart from the expected Missing
+>   Signed-off-by on this unsigned draft.  The patch applies to master
+>   b3b75d4f18c4, and the ordering is unchanged from 7.4-rc6 to master.
 
---BZspwjsQEEvkqkS+
-Content-Type: application/pgp-signature; name=signature.asc
+[Severity: Low]
+These notes call the patch an unsigned draft, but the commit carries:
 
------BEGIN PGP SIGNATURE-----
+    Signed-off-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayGS/gAKCRB4tDGHoIJi
-0pumAPoCvlq6j2l94CdxoU3S5U3vT8UuFXn0PHTa+0QdDXf0vgD+ItdMteEyYTGb
-O6/cGoXR1TxOo9Rg64gVRye68dyxJQU=
-=uRUQ
------END PGP SIGNATURE-----
+Do the notes, and the testing they describe ("Patched: no report in 1 of
+1 boot" on a simulated device), refer to an earlier revision?
 
---BZspwjsQEEvkqkS+--
+This is tagged Cc: stable.  Could you confirm that the tested and submitted
+versions are the same, and that the sign-off was added on purpose?
+
+> diff --git a/drivers/net/ethernet/renesas/ravb_main.c b/drivers/net/ethernet/renesas/ravb_main.c
+> index 5a07cc0180d8b..ddbf6004bdc75 100644
+> --- a/drivers/net/ethernet/renesas/ravb_main.c
+> +++ b/drivers/net/ethernet/renesas/ravb_main.c
+> @@ -3057,10 +3057,6 @@ static int ravb_probe(struct platform_device *pdev)
+>  		priv->num_rx_ring[RAVB_NC] = NC_RX_RING_SIZE;
+>  	}
+>  
+> -	error = ravb_setup_irqs(priv);
+> -	if (error)
+> -		goto out_reset_assert;
+> -
+>  	priv->clk = devm_clk_get(&pdev->dev, NULL);
+>  	if (IS_ERR(priv->clk)) {
+>  		error = PTR_ERR(priv->clk);
+
+[ ... ]
+
+> @@ -3180,6 +3174,10 @@ static int ravb_probe(struct platform_device *pdev)
+>  			netif_threaded_enable(ndev);
+>  	}
+>  
+> +	error = ravb_setup_irqs(priv);
+> +	if (error)
+> +		goto out_napi_del;
+> +
+
+[Severity: Medium]
+Can this make ravb_probe() return -EPROBE_DEFER after it has already
+created child devices?
+
+ravb_setup_irqs() now runs after ravb_mdio_init(), which registers the
+mii_bus and its PHY devices through of_mdiobus_register().
+
+platform_get_irq() and platform_get_irq_byname() can return -EPROBE_DEFER
+when of_irq_get() cannot find the IRQ domain yet.  ravb_setup_irq() passes
+that value straight back:
+
+ravb_setup_irq() {
+    ...
+	if (irq_num < 0)
+		return irq_num;
+    ...
+}
+
+Documentation/driver-api/driver-model/driver.rst says:
+
+    -EPROBE_DEFER must not be returned if probe() has already created
+    child devices, even if those child devices are removed again
+    in a cleanup path.
+
+Here is how that could loop:
+
+1. A PHY driver binds to one of the new PHY devices.
+2. driver_bound() calls driver_deferred_probe_trigger().
+3. driver_probe_device() sees that the trigger count changed during the
+   probe and triggers deferred probing again.
+4. ravb_probe() registers the PHYs again and defers again.
+
+Before this patch the IRQ lookup ran before ravb_mdio_init(), and none of
+the later failure points returned -EPROBE_DEFER.
+
+Would it work to keep the platform_get_irq*() lookups where the old call
+was, and only do the devm_request_irq() calls here?
+
+[Severity: Low]
+Does this leak the priv->of_gptp device_node reference on R-Car Gen4?
+
+On Gen4, info->ptp->probe() runs ravb_gen4_ptp_probe() earlier in
+ravb_probe():
+
+ravb_gen4_ptp_probe() {
+    ...
+	priv->of_gptp = of_parse_phandle(priv->pdev->dev.of_node, "ptp-timer", 0);
+    ...
+}
+
+Only of_node_put(priv->of_gptp) in ravb_remove() drops that reference.
+No probe error label drops it, and out_free_netdev frees priv along with
+the only pointer to the node.
+
+Before this patch, ravb_setup_irqs() ran before ptp->probe(), so IRQ
+failures returned before the reference was taken.  Now any of these
+failures in the Gen4 multi-IRQ setup goes to out_napi_del and leaks one
+reference:
+
+  - a missing named IRQ
+  - devm_kasprintf() returning -ENOMEM
+  - a devm_request_irq() failure
+  - -EPROBE_DEFER
+
+Each deferral retry leaks one more.
+
+The other probe failures after ptp->probe() already leak it.  So when the
+commit message says out_napi_del works "exactly like the existing
+register_netdev() failure path", that also means the new failure point
+leaks the same way.
+
+>  	/* Network device register */
+>  	error = register_netdev(ndev);
+>  	if (error)
+
+[Severity: High]
+This isn't a bug introduced by this patch, but the teardown side of the
+same race still looks open.
+
+On the single-IRQ variants (ravb_gen2_hw_info and gbeth_hw_info), the IRQ
+is requested through devres as IRQF_SHARED, with ndev as dev_id:
+
+ravb_setup_irq() {
+    ...
+	error = devm_request_irq(dev, irq_num, handler, flags, devname, ndev);
+    ...
+}
+
+The handler stays installed until devres_release_all(), which runs after
+ravb_remove() or a failed ravb_probe() has returned.
+
+ravb_remove() tears down NAPI, the MDIO bus and desc_bat.  It then calls
+pm_runtime_disable() and reset_control_assert(), and finally
+free_netdev(ndev).
+
+The probe unwind from out_napi_del does the same.  After this patch it is
+reached from a register_netdev() failure with the IRQ already registered.
+
+With CONFIG_DEBUG_SHIRQ, __free_irq() calls action->handler(irq, dev_id)
+for every IRQF_SHARED action.  So ravb_interrupt() runs with a freed ndev
+on every unbind or module removal.  A real interrupt from another device
+on a shared line would do the same.
+
+In that case ravb_interrupt() reads priv->info and priv->pdev from freed
+memory.  The guard then passes because pm_runtime_disable() has made
+disable_depth non-zero again.  The commit message gives the same reason
+for the probe-side bug:
+
+ravb_interrupt() {
+    ...
+	pm_runtime_get_noresume(dev);
+
+	if (unlikely(!pm_runtime_active(dev)))
+		goto out_rpm_put;
+
+	spin_lock(&priv->lock);
+	/* Get interrupt status */
+	iss = ravb_read(ndev, ISS);
+    ...
+}
+
+spin_lock(&priv->lock) then writes to freed memory, and ISS is read from a
+module that is clock-gated and held in reset.
+
+The same guard also lets the handler through in ravb_suspend(), after
+pm_runtime_force_suspend() and reset_control_assert() and before the noirq
+phase.
+
+Would two changes close these windows?
+
+  - use pm_runtime_get_if_active() in ravb_interrupt()
+  - free the IRQ with devm_free_irq() (or disable it and call
+    synchronize_irq()) before the NAPI, DMA and netdev teardown
+
+The submission notes describe only the probe error path replay, as a
+separate pre-existing devres ordering problem.  ravb_remove() hits the
+same problem on every unbind.
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211192045.2237063-1-yuanfuxie%40stu.pku.edu.cn
