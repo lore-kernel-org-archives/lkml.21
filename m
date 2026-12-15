@@ -1,65 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355641;
-	b=BUbT/HCceFvxFSADUNvw9BV4DcU5H4w5vGBumT1uLcfXo4c1xntQdunKCGwqVfOhzAaL
-	 zxZqn/Jh+55c6ZW77Vc7DiMm9lGmUyHMGBDLX+Mwr7cr5LbkVlAirVBZVO7mapWP0I0Ed
-	 3QxBlEyffeszbZUeOu1dD1LA1WomhFgYgzFNrH71KsS3nmS3O1ABcOonOdb4e1TWJISpB
-	 peWMdEoWoYmV1Uj8xV44baT8RrEjJHkooXEoWqug1CFp+CG8xQ3/TbtEYbykqI7e3HxHh
-	 qysW9DKcLhVmByVlVmFp2P805EJ38ZzrbhCA3cfWnBr+JHclS/U5xBii2f2y4P+QjvQ==
+	t=1797355662;
+	b=c1+Lm9UjkzBh/mPARIemgo7P5/zHvFtZF7MPXXgePpXeGxMzUTR3c6icywfaFzNQpWvG
+	 XexmVo93nocZuuhbxCTimNJIgGlL31oIIZVS2d2E7bTp5m3r+APTZvnmoT8ByKJrwgYiK
+	 fqjjaZC+l51bra+/iHw5PxG7m8+O5raJkux8zogampiHtubMEeCkUIzXsyubR6+fg8yk3
+	 /iKgpbv778hM5gK2FdaWioL5erlHnxNdmDFNAYnYe/oX+OTER4LsJKzmoEQwKHJGln2D5
+	 ONTQBjQlS6vkMYufAQ0eCW++TISK0PqQ9i8AlEy4Qsb9ERXTrxr/3vxUF352wI5K0/w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355641;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=A/ODOspoKP/15PYx4fif5lFHfdrfpCg/XTLqZde0/4E=;
-	b=uBJkki0Dx0tySPuPqRSuwuRxe8KQ2kpwbx0aG+RKRi8Z5DCtMfiuwfNDJdBeWPtxHejg
-	 gwLocrg8WYu1AeLW+i+brorXSqRQDOLcr+b+sT15ChUtDACe/KAXssSNMAD2VeippY8xC
-	 KzaCxzijl9Zdq0OV5i1Mxqrds0nC5E8ou9bSKB71AS02FuotkD0EHwwBl1Yx00zn9RnUn
-	 4axof3EH+fA6dSHQbiAoqhdzElHgM2sf6fl9l3C5ysSsVfDEQUyeFfdgAuJVar1JtZElT
-	 ulK0KoOe6WkK06rT5pRUF1ArE0d/ECLqIph9O+3XYrp87T1fUJ97mIrFlkhMdsjgTzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355662;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=YqhzpjMwdf9o9O0RDACezZuUAQ31E394QWSoAEJkCpc=;
+	b=e8LWIO/WNsAjzAkUT6hbpcjG7nwCedlFcYU4rT0bbljFZ/Qg1O4IP+QaOLRPiiZF98aA
+	 HRGM/XYIOXD4WbdXm3hGORkkxc3vOgF/LALssbynf3iMknRko6qu+JPPBbYjsde7mvCz4
+	 PgOKrOFGS+v5P3LzsgVJMa8lNq87ZNdS31mURNKA+wghFzjG3QwXx6YzbrTjJW6P4yK4u
+	 9ryFGVaR6a7puOHeXMi0vibnS1lztd0lFlO5tYR9gySbpr+tARa899jbWsBhytM0O7Lx9
+	 2egR0e5M9aDDxVXbrMbHiX9Cbi43pVZFD5tzDrQTa5N0xAocMvthEts4/klfqZU3Kog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O3sRlMot;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IUFHYoPX;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=f+7NPYdb;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD3BF606A31F;
-	Tue, 15 Dec 2026 17:27:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60FAC606A324
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:27:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60FAC606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=O3sRlMot
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F52B1F01564;
-	Tue, 15 Dec 2026 17:27:21 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797355641;
-	bh=A/ODOspoKP/15PYx4fif5lFHfdrfpCg/XTLqZde0/4E=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=O3sRlMotq/zfFZXgjKOh1q5LzqfG6E7x3W6VYDRjyFxEFjQBeTxSVUYUeGVg9weGz
-	 NQnNgScj7Nulh3mwKquMImtA79lejtOH9jKBq5j9UPA93SKUCYxQDGKwrIDjRIQbrj
-	 uOI1Ut1Bvwg0Rc3K4vdSvlG7SITJqxpGfbo4+C3IVa7/2BCxsKlQ7K9+79JVooJBN+
-	 ZVwtd6RzwIel0SN6JMM1XFoYit+HleoSm1KCwC/A6qimyNlXEto18XoyQHcVBc9d0t
-	 sHOSP1xrMkdrSYUk3El/bLZJOnX6sdmHsOWV0dhQhcAjhWr3ZSCKJgkfDk49lfq/V5
-	 BWDHYZNVSFO1A==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id 191E1CE0B98; Tue, 15 Dec 2026 09:27:21 -0800 (PST)
-Date: Tue, 15 Dec 2026 09:27:21 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Song Liu <song@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org,
-	linux-arch@vger.kernel.org, live-patching@vger.kernel.org,
-	rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com,
-	peterz@infradead.org, ojeda@kernel.org,
-	david.laight.linux@gmail.com, kernel-team@meta.com,
-	Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org
-Subject: Re: [PATCH v4 16/31] rcu: Make the Tiny RCU rcu_is_watching()
- __always_inline
-Message-ID: <3b87cdba-5f41-48f1-b8d7-a9825026979c@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <20261208212023.2149318-1-song@kernel.org>
- <20261208212023.2149318-17-song@kernel.org>
- <af934a96-156f-4d6e-9a4e-44e79d4af21c@paulmck-laptop>
- <CAPhsuW62u8YpFYpmd0oKoua911i2853YS0G=ocdFkp=BXDrYig@mail.gmail.com>
- <CAPhsuW5QUCO=+yxdEgKW56Bz81TyxP9hrL7kGidnY5RXgLQ5=g@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IUFHYoPX;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=f+7NPYdb
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFGwx4E3110055
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:27:40 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	YqhzpjMwdf9o9O0RDACezZuUAQ31E394QWSoAEJkCpc=; b=IUFHYoPXv2KKVRsH
+	wYgIsdMOshUvPwASGQkcxuHDs1JXoZRfj2ek9AJO7MUDMjZ2ALeVKDE/M5QesHdd
+	zDpzCpdfuJTWeLdEAlFgWUDqxdtxCiOBAwlE3hSAng1B6l8aLLIHL05ZpYia4xzM
+	GGkZ9CZH5DHgwHN/IlEvUnuZ4s8tHm4tWp1R395OJJjLaj8WAZ/VTRR0X1zkxTxQ
+	OGaoVgbejCeVNM3krED3Xgw5nPJPwSYEODW61UVGbnlPmjGd/MAss+cXa8Z07yKZ
+	gtMje2PiklWCcZd179sWZvwdTezFVFcTqcy6Ud0EWZB/G/FGjXQN5GBJHvuhzyKK
+	t2VLRA==
+Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjxy436g1-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:27:40 +0000 (GMT)
+Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5f01662579cso78108e0c.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:27:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797355659; x=1797960459; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YqhzpjMwdf9o9O0RDACezZuUAQ31E394QWSoAEJkCpc=;
+        b=f+7NPYdbxMhNFlElQD9k2bumJWeuIMd5UbMkq1zhaWNnty1FPYxX/B6lyqY5xC1q4S
+         WJp4lOvnBTX7Cc6E4QJ8GTgNvIxr1RL1ErUuNoIozl1feDhbI2cR5uAsEqSTz4INuvLh
+         PNe1gBKrz1apmwzhm9nrS6bR48WanqhzaNsh2UQJ7HMbdA6aeD/ZccPin7ltyYg4bMWT
+         AFAuKqDMOm5z9nzjX3ly6LPeDDXUiILsOEueYeoodBn/W/Xe8JF3q616RFVoyvhULPG/
+         JUOCvZjeYTKrixndb57/CKKnO6Knz5NSsOb7SDMTkGovJilhedxoQQ37yMyLTUuKkmM3
+         EUEw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797355659; x=1797960459;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=YqhzpjMwdf9o9O0RDACezZuUAQ31E394QWSoAEJkCpc=;
+        b=xmrKGdvYe7trbipJZei0iQB+GO9csP71hOBWo75Fv3Ks4igaEnt2wFEgKKh0yyBYqM
+         qxObyUHILimk5Zlssk0eKDKUYikws9miuKLMa7nChD/G7bnTgMeiahInF6CAzPAdpLai
+         Qq3rUyuRbZB9z3LVaNjRC/5S8ku2jMf1J0qoHkqRPj5rTGrlzSytC7ZzRqnu5ERRBaKe
+         F+DpghPyll+M4PhPIBepEgNtyokDTkdIKVrdGmpZUeSfJjMDeSj7wyGi+kB+3NirBEWf
+         P8xNqPGqs2gtiSxdbEwB7pG/JeYBPw2yvpjqN7D+29VY1D0x/6L1vDWqlcCm+eYfhyY9
+         ZpSg==
+X-Forwarded-Encrypted: i=1; AL+hErG0bfmEV/YPr9PbsSyXa9RGV4IZlajyvZsSXEyO0DiH1HFlAgrv/ju4QRW5HumuFvEBR+zJJABEloUq7as=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFdo5dTJJTW51CpRBpuVAc+SMpP9CS4EiEO3L2Pat6OrM0OwP/x
+	PloZVHbwKE11HOmryuih6u3oRzNRCwiOZN4l5HQg8NLt9K2AyQievN/KQqIINgBbF4xLY5Y0HuK
+	bLk5juQ4JMecUznj3npad03bt2pNiQj3q2yUet0AEG53XJXq9xKY7uovSlyVvigod/Ko=
+X-Gm-Gg: AZFdTZdmpxgz4FQQLL8t3ZGL8mhTYAwtg9m0JI51ftRMCRgSRW6s5hNjWncKuQnP9Is
+	dR4TDaHBeUypoOeFQp1ciAua6Mqss6gvu33d+KWB3aj39Gf5wKD4J9YbT7+H1jQNkLuZwmT1EQB
+	2tPisZVE+w2wQk9LpXHU4PiEoO96bo9L9sMAHgWWfImX5BGkHcVmz0+2M0hUGpgbBC3lQAM/uyR
+	LnYTgnyJEYt7NoKWx9JD4aTpyaoNbq0XxouakJ9sQ1a2sLXKypPxWmkXwcmVO3XVusor9l8Z3//
+	UYxor6jPptcIi8AClGx1iv+IjWkfKzMUvGRgASIU8NhukU8ee4952c4WOV8XDn5Q7f5sVPmrjvt
+	Bu2WBy8tAl8Q9Jx7R0gVPFsQHepg7zLuIRLJdQNkvnP0zxLol6xmAW5chzo3lxO5Bix0JvWc=
+X-Received: by 2002:a05:6102:a216:20b0:7db:a33b:c095 with SMTP id ada2fe7eead31-7dbd0269627mr111515137.3.1797355659434;
+        Tue, 15 Dec 2026 09:27:39 -0800 (PST)
+X-Received: by 2002:a05:6102:a216:20b0:7db:a33b:c095 with SMTP id ada2fe7eead31-7dbd0269627mr111495137.3.1797355658939;
+        Tue, 15 Dec 2026 09:27:38 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c803625f9fsm972094a12.5.2026.12.15.09.27.33
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 09:27:37 -0800 (PST)
+Message-ID: <b5f9834e-2e28-4083-9b23-e136cada9896@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 18:27:32 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,52 +115,173 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAPhsuW5QUCO=+yxdEgKW56Bz81TyxP9hrL7kGidnY5RXgLQ5=g@mail.gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFC DNM 13/15] thunderbolt: Introduce Qualcomm USB4 router
+ driver
+To: Mika Westerberg <mika.westerberg@linux.intel.com>
+Cc: Vinod Koul <vkoul@kernel.org>, Neil Armstrong
+ <neil.armstrong@linaro.org>,
+        Manivannan Sadhasivam <mani@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
+        Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Andreas Noever <andreas.noever@gmail.com>,
+        Mika Westerberg <westeri@kernel.org>,
+        Yehezkel Bernat
+ <YehezkelShB@gmail.com>,
+        Mario Limonciello <mario.limonciello@amd.com>,
+        Philipp Zabel <p.zabel@pengutronix.de>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
+        linux-phy@lists.infradead.org, linux-clk@vger.kernel.org,
+        linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
+        devicetree@vger.kernel.org, usb4-upstream@oss.qualcomm.com
+References: <20261124-topic-next-20261116-fsm-mvp-v1-0-a9b45c69cd38@oss.qualcomm.com>
+ <20261124-topic-next-20261116-fsm-mvp-v1-13-a9b45c69cd38@oss.qualcomm.com>
+ <20261201083618.GV953667@black.igk.intel.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261201083618.GV953667@black.igk.intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=c4Y+0h9l c=1 sm=1 tr=0 ts=6b21788c cx=c_pps
+ a=wuOIiItHwq1biOnFUQQHKA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=EUspDBNiAAAA:8 a=uDzOEVib7lFyEgTn5WwA:9 a=QEXdDO2ut3YA:10
+ a=XD7yVLdPMpWraOa8Un9W:22
+X-Proofpoint-ORIG-GUID: dueM24iyCYOe8YP6a0NESaw1Oc4vYig9
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2OSBTYWx0ZWRfXx1dFvEVB9Sa5
+ 0y8IwsUkzPxFJj7Wv5GA+4r3apQdUxAGMQX3IN6ra76MXwvflUHE2JurkqyyiIwbqf1CwG/WvAe
+ PkpDg8+k+PAux3qWfEbbxz+Uaw1agtn/dmznQi+hWoL3T90L+00YExuYD6vQmE9ZP5kv2A4WGr9
+ 1ID1Q7lT6O53jEYkDfeUBMOesLArXcOhMiuL4ASdTJgniE+n+7n4T8+Mmp8y0ZtKzT1YRyzufCj
+ s1PCM65Z7Q3MLDC/RFbTcyG2+lR3weI257y9jofRBJPtZbbPgglIm1xB2A0BiUTRsSxhGH+GkNt
+ C2WvMXyHjPhfKAJr11p6htagd1sqagAS692fEKF2mMxQmAM8lEZebpzgUSfS3jrGHwSsN7V+pkz
+ EUmZl3Z8rJrKvzxSAMKq3Q7CM6JovFokDzY4fkWPf3bv0NiXOnSCM8wZU00+yukzK41ARtPSh57
+ z5pXkF/CKchNhEfZseA==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2OSBTYWx0ZWRfXxcbrpowrX3gN
+ BMb0eaIMTinAR8IOcymhTRyRM1XjEHT+sc4kRVexG7oRFzDdqDYA3NPJiacygTutOT6sCym3d93
+ YWoYgNmvqr2uomtQ04VufmLRao3U/GY=
+X-Proofpoint-GUID: dueM24iyCYOe8YP6a0NESaw1Oc4vYig9
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 spamscore=0 bulkscore=0 phishscore=0 priorityscore=1501
+ adultscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150069
 
-On Mon, Dec 14, 2026 at 04:44:34PM -0800, Song Liu wrote:
-> On Mon, Dec 14, 2026 at 4:43 PM Song Liu <song@kernel.org> wrote:
-> >
-> > Hi Paul,
-> >
-> > On Tue, Dec 8, 2026 at 3:57 PM Paul E. McKenney <paulmck@kernel.org> wrote:
-> > >
-> > > On Tue, Dec 08, 2026 at 01:20:08PM -0800, Song Liu wrote:
-> > > > ftrace_test_recursion_trylock() calls rcu_is_watching() before it has
-> > > > taken the recursion lock. The Tree RCU version is a notrace function,
-> > > > but the Tiny RCU version is a plain inline function. An out-of-line copy
-> > > > of it is untraced only because inline implies notrace.
-> > > >
-> > > > Make it __always_inline, which implies notrace. No functional change.
-> > > >
-> > > > Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
-> > > > Cc: Frederic Weisbecker <frederic@kernel.org>
-> > > > Cc: rcu@vger.kernel.org
-> > > > Assisted-by: Claude:claude-opus-5
-> > > > Signed-off-by: Song Liu <song@kernel.org>
-> > >
-> > > Reviewed-by: Paul E. McKenney <paulmck@kernel.org>
-> > >
-> > > For both of these, I am guessing that you want to keep them with the
-> > > other patches in the series.  However, if you would instead prefer that
-> > > they go via RCU, just let us know.
-> >
-> > As discussed in [1], we prefer to land these changes via subsystem trees.
-> > Could you please apply these two patches to RCU tree?
+On 12/1/26 9:36 AM, Mika Westerberg wrote:
+> Hi,
 > 
-> Forgot to add [1].
+> On Tue, Nov 24, 2026 at 09:01:42PM +0100, Konrad Dybcio wrote:
+>> Introduce a driver for the in-house Qualcomm USB4 router driver.
+>> It consists of resource enablement, uC firmware loading and
+>> communication, Type-C infrastructure and power state handling.
+>>
+>> Unlike many other implementations, the power state of both the router
+>> and the native protocol controllers has to be manually coordinated,
+>> which much of this driver ends up doing.
+>>
+>> Signed-off-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+>> ---
+
+[...]
+
+
+>> +/* ROUTER_CS registers */
+>> +#define ROUTER_CS_CS_1			0x4
+>> +#define ROUTER_CS_CS_5			0x14
 > 
-> Thanks,
-> Song
+> CS_CS? And we do have ROUTER_CS alread in tb_regs.h. If these are not the
+> same perhaps prefix them QCOM_ or so to avoid confusion?
+
+I know, I know.. The router has >20 register regions, some mixing
+either backdoor-access or shadow copies of standard registers with
+proprietary tunables and I tried to make *any* sense out of it.
+
+"router_cs" is the name of the region that houses the spec
+registers as they are (with the correct r/w semantics etc.)
+
+I named it like this to say "register CS_1 in the ROUTER_CS
+space" lacking better ideas.
+
+[...]
+
+
+>> +/* ROUTER_CONFIG registers */
+>> +#define ROUTER_CONFIG_CS_6		0x18
+>> + #define CS_6_ROUTER_READY		BIT(24)
+>> +#define ROUTER_CONFIG_CS_7		0x1c
+>> +#define ROUTER_CONFIG_CS_8		0x20
 > 
-> [1] https://lore.kernel.org/live-patching/20261214152708.56270e66@gandalf.local.home/
+> Also ROUTER_CONFIG_CS and ROUTER_CS_CS? Its fine if these match the
+> datasheet but if you invented them then I suggest rethink the naming so
+> that it's not that confusing ;-)
 
-Just to make sure we are in sync, these two patches are to go via RCU,
-correct?  If not, please point me in the right direction.
+"router_config" is the set of proprietary registers housing a
+couple of backdoors to a subset of the spec registers in
+router_cs and some impl-specific tunables.
 
-https://lore.kernel.org/all/20261208212023.2149318-13-song@kernel.org/
-https://lore.kernel.org/all/20261208212023.2149318-17-song@kernel.org/
+The precise name of this region is ROUTER_CONFIG_PROP, should we
+go that route? (pun not indended ;))
 
-							Thanx, Paul
+[...]
+
+>> +	/* The router alone can't differentiate between physical and logical disconnects */
+>> +	FW_CMD_PHYS_DISCONNECT = 0x6,
+>> +
+>> +	FW_CMD_DEPRECATED	= 0x7,
+> 
+> This is not used anywhere so drop it (also ditto similar if there are).
+
+This is the only public place where the commands are enumerated,
+so I thought it would be good to plug the holes. I can drop it
+if you prefer.
+
+[...]
+
+
+>> +	/* The uC is either down, or about to be */
+>> +	if (!qcusb4->uc_online) {
+>> +		dev_warn_ratelimited(qcusb4->nhi.dev,
+>> +				     "Dropping cmd=0x%x arg=0x%x, the uC is not running\n",
+>> +				     msg, args);
+> 
+> Does this happen how often? Is ratelimited needed? Maybe this can be debug
+> instead or drop completely?
+
+This is mostly a defense against the system being in a messed
+up state.. I'll drop the ratelimit but keep the warn, as I
+foresee the PM flows breaking a nonzero amount of times in the
+future..
+
+[...]
+
+
+>> +	if (!qcusb4->fw_ev_rb_base || !qcusb4->fw_ev_ring_size) {
+> 
+> How this can happen BTW?
+
+The former can't right now I think, the latter may with a
+rogue/broken firmware, but I can check for that earlier.
+
+[...]
+
+>> +	if (next_entry_index >= qcusb4->fw_ev_total_entry_num) {
+>> +		dev_err_ratelimited(dev, "Invalid FW event index %u/%u\n",
+>> +				    next_entry_index, qcusb4->fw_ev_total_entry_num);
+> 
+> Same question about the ratelimit here. Seems it is common to get invalid
+> events from the FW?
+
+No, i can drop the ratelimit but prefer to keep the defensive
+check itself since it's externally sourced data after all
+
+Obviously ack to all the other comments
+
+Konrad
