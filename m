@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.152
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797317244;
-	b=yqgdQ/JjHaRjosWshJlGQhiBSWIwegdDRYJ7DEYRK8tvnE9NsfYhvde3HqBtPPs/f3Fv
-	 V7ySzNDFCGuat5nAsA3F+UQZezhfBpf22MrH1W0DS2AnZXcsClnY64pDsmt0dKD3X0/9W
-	 Wz0JUahNKRwlGPl7xIopQoQBY6ZGrkCNsTe985kIDQsqYdw/UrQDfxaDm4oLjHvVU5OaZ
-	 DJmbN+L2dxd7WWOVVGcFMroCW9gObQsduJpCxS7bHmx7vE2A2lmkLFbxHt4w6sQA6s1gJ
-	 iD+4rQOHl26KoKKvYklZb6p/uxR2Wnlct7PjycFfbmKJgTc5upOjiXzbi9Wbod4vq+A==
+	t=1797317248;
+	b=ZOyfIl22+3x1pHRIm4VmH31rzs9EggHBCzMKbmkNfRaOmT2NKI7vW5AeEETTGU7mvJX7
+	 iOqAllFRNuz7kM4/9aPvuqQ6EJC5/JI4CxREodgf9c+KYlNdGK1RypC+h0TP+TFdZCB+B
+	 mVshmfZ1+2c7oUH6KEICQ4ATseC4n7igi/Vxs8z/pq0ElbIrckbZNJwiXkclN0oCRFbVC
+	 7/sY/hZIs3CbAbC6wLKZBPHMlz0RRnU18w37GoeGJNUO78Da/qWTJzVKapQbDYsJNsg9E
+	 8dYd6GF/MgkE73Z+4MUHmvcc2nZCbRa0SG1NhM7Bn22ZQfzG1pVokO7qbMx1bV8QBKQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797317244;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797317248;
 	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
-	bh=/sAm3TdD8OrhqCHD8TQLCF6l8GDXf/ZPtxVQcrjwSmo=;
-	b=NtYLtjLtjp0UC3UmUenZYbZv9fy3NrW7kUM1t2K2i/V3ohd5vfNPIeOHpjZ4I+Ixp9z2
-	 ccXrBtibE7fKiFZmcdfcIg1zuvsutFk0JmgZP9Wj7LqRLKTu4jQIwO2GSfo9n5Nlvhtdl
-	 0ou8OxnUesx5eG3kHV1Sleade1suiHQBGXxW5BQSwBBPlIe49ojRcwT0tgA01R6lSkDRS
-	 mtk7jTtYTIYW+9oExaxM8lCgNdh5CcLOEwectaPbyi4Oq6Lr1/gWVMthzC+zne7WDIQMC
-	 KD0U0UjzAJu4EQvHXdU67ObE0RB+Md5lOL67nY2aWgHvLvjsPIyjJU/qFPZwRgSNrPg==
+	 Content-Transfer-Encoding:X-MBO-RS-META:X-MBO-RS-ID;
+	bh=hd8BZ9tcRG7XdwjLkteMiSvf02H8j7CK3DLw+6A5Sow=;
+	b=iCTWcnPuUizr6l5hWpH8bLPv14DgQs9+kZuoehw2TV56hgoZDl+pxJXt/12aIt3LxvC6
+	 dKx12SYj54vwgz7ya36YveIwEie6hROdhyjQHsxxgEUbqYTi/IWB8Z7iLNNhQaRD5xUsO
+	 AIMWpGQGKySB0c5mp9plXCIzST2f6JSq8wmrgsg3vjG/+x5yy/VI6sNoa3J9pziaQpG7M
+	 i2hXnX3gPZvJrwC3liqq63kR1GseB1CVtLKbzMsNBtQJpN741ICnu5yC9Dk/q9tV9G8xg
+	 KweUZ8Dh4VkXK8iwS0bNcqqYIzhJoqFn+1/5U99QxfBLRzfN3N4oNXrX/iTWQVjwLBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mailbox.org;
 	spf=pass smtp.mailfrom=mailbox.org;
-	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=HkUkqmRu;
-	arc=none smtp.remote-ip=80.241.56.161
-Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=pcT4svJK;
+	arc=none smtp.remote-ip=80.241.56.152
+Received: from mout-p-102.mailbox.org (mout-p-102.mailbox.org [80.241.56.152])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AB62606A331;
-	Tue, 15 Dec 2026 06:47:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AB62606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 84CAC606A31F;
+	Tue, 15 Dec 2026 06:47:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 84CAC606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=HkUkqmRu
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=pcT4svJK
 Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jpSK341dCzKmHC;
-	Tue, 15 Dec 2026 07:47:19 +0100 (CET)
+	by mout-p-102.mailbox.org (Postfix) with ESMTPS id 4jpSK73GCBzKqLj;
+	Tue, 15 Dec 2026 07:47:23 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
-	t=1797317239;
+	t=1797317243;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=/sAm3TdD8OrhqCHD8TQLCF6l8GDXf/ZPtxVQcrjwSmo=;
-	b=HkUkqmRuwcJ+H3tXWJgK8erfZPlD5/Wzynad6LSxuMXfpBSeN1mTPrrrFDMl6MDXD5+QUO
-	TALpSEu7PDNmV8NReEJHKX0OYV9alV1dIDdc7E6aL054Yyqo6LEkGnw3hxLfmjh0IbgHub
-	5Yf58/7FqBl1ZPhmHtHOmgLJRPIN/dlOIK4IhpF9yBcRecMvBqUNCd5oqziQQPXkA/LgzP
-	r4YYkPeHPneaqn018LqMKZ77N4PkMB5pnaAde8Pzc+Q7hslNly7DfxHrEt37nvjWMLZ2hI
-	muJ6yWsOODrXjEUCAVHd43Z6eBKeRLFgiOzCgi7dzsyk4sDTWiGwn0VSNkCXsQ==
+	bh=hd8BZ9tcRG7XdwjLkteMiSvf02H8j7CK3DLw+6A5Sow=;
+	b=pcT4svJKDTALudyWysBuzqKLucuNnFFl1qEURL5pJy+VYNUd9Eh7U3GO2YmvvIEVmsMYL1
+	A13Iu3CAA10D9FwnabNlqi09kkBfHpQbB9w9W1KBv+bcvTzbbsia8TGEJrGt0dKjaPxqxx
+	2D7KT4ugfnBo8NzorkObUxuGKg8wsfxxht8AeOzzQlXyUfZ8WYkBVC7DwXqxfPfXEUSNT6
+	cL/lUkE7SCA2F0Lv39ghxUIQV7xuJgQxnKPMnLksAU0jsWluPag0fasjzVbjlAM180hqBZ
+	hIaxKdUdrUjRMKSya9RjYkT8rNX8wJZb1uaT6WmAzAgrgtpqScNjk7sD0yuVIQ==
 From: Oancea Catalin <john3@mailbox.org>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>,
@@ -67,9 +67,9 @@ Cc: Kan Liang <kan.liang@linux.intel.com>,
 	linux-kernel@vger.kernel.org,
 	Ravi Bangoria <ravi.bangoria@amd.com>,
 	Dapeng Mi <dapeng1.mi@linux.intel.com>
-Subject: [PATCH v7 1/4] perf/core: Keep the throttle mark out of hwc->interrupts
-Date: Tue, 15 Dec 2026 08:47:09 +0200
-Message-ID: <20261215064712.2176-2-john3@mailbox.org>
+Subject: [PATCH v7 3/4] perf/core: Do not start a throttled event from perf_adjust_period()
+Date: Tue, 15 Dec 2026 08:47:11 +0200
+Message-ID: <20261215064712.2176-4-john3@mailbox.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215064712.2176-1-john3@mailbox.org>
 References: <20261215064712.2176-1-john3@mailbox.org>
@@ -83,187 +83,100 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-MBO-RS-ID: e366fb1561266ca2489
-X-MBO-RS-META: 86eqgndx94rxf5983pt8j5m6qafez598
+X-MBO-RS-META: quu5xuddtribo8bg1qofdk69qujjamqx
+X-MBO-RS-ID: e24ef16021ae4253d76
 
-perf_event_throttle() marks an event by setting hwc->interrupts to
-MAX_INTERRUPTS, and the tick unthrottles a group when it finds that
-value on the group leader. The same field counts the overflows of the
-event, and code which writes the count can remove the mark. The group
-then stays stopped until the task is scheduled in again:
+__perf_event_account_interrupt() can throttle an event, which stops
+it, and then adjusts the period of an event in frequency mode. When
+the period left is more than eight times the new period,
+perf_adjust_period() stops the event and starts it again. The event
+then runs and takes samples while it is throttled, and the unthrottle
+of its group starts it a second time.
 
- - __perf_event_account_interrupt() increments the count of an event
-   which an NMI has marked a moment before, and MAX_INTERRUPTS becomes
-   0. That happens to a software event whose hardware sibling
-   throttles the group, and to a hardware event whose NMI arrives
-   while a software sibling throttles the group, between the mark and
-   the stop.
- - watchdog_overflow_callback() sets the field to 0. With a limit of
-   one sample per tick the NMI watchdog's event is throttled at its
-   first overflow, and it never fires again.
- - intel_pmu_drain_bts_buffer() increments the count when a throttle
-   stops a BTS event. A BTS leader with a cpu-clock sibling is never
-   unthrottled.
- - On 32-bit the mark is not stored atomically.
+Tell perf_adjust_period() that the event is stopped already, as the
+tick does for an event which it has stopped itself. The period is
+still adjusted.
 
-Keep the mark in a field of its own, hwc->throttled, which only
-perf_event_throttle() and perf_event_unthrottle() write. An NMI can
-write it at any point, so use READ_ONCE() and WRITE_ONCE() for it.
+This was found in review. The x86 drivers do not get there: they set
+the period up before they report the overflow, so the period left is
+not above the period, and one adjustment lowers the period by an
+eighth at most. Judging by the code, s390 cf_diag events do get
+there, because they keep the period left at the value given at open.
+That was not tested.
 
-Set it with xchg() and leave an event alone which has it already. An
-NMI can throttle a group while a software event is on its way through
-the same group. The events are then stopped twice, and the leader
-gets two THROTTLE records.
-
-Tested in a KVM guest on a Ryzen 9 7945HX. A cycles leader with a
-sched_stat_runtime tracepoint sibling got 1532 THROTTLE and 1283
-UNTHROTTLE records in 20 seconds. With the fix it got 19975 of each.
+With the condition forced by a test-only change, in a KVM guest on a
+Ryzen 9 7945HX at one sample per tick: without the fix a cycles event
+took 240 samples while it was throttled, and as the sibling of
+another event it made x86_pmu_start() warn at the next unthrottle.
+With the fix it took no such sample and there was no warning.
 
 An AI coding assistant (Claude Code) was used in the analysis and in
 writing the patch.
 
 Fixes: 9734e25fbf5a ("perf: Fix the throttle logic for a group")
+Reported-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Closes: https://lore.kernel.org/all/ce0ace09-9e77-4082-9909-1d59e987401b@linux.intel.com/
 Signed-off-by: Oancea Catalin <john3@mailbox.org>
 Cc: stable@vger.kernel.org
 ---
-No change since v6.
+No change since v6. Dapeng found this in his review of v5 2/8.
 
-The test of the changelog counts the kernel, so it needs root or
-perf_event_paranoid at 1 or lower. The program (swloop.c) is in the
-notes of v5 2/8:
-https://lore.kernel.org/all/20261205133221.3294-3-john3@mailbox.org/
+I could not reach it on x86. All x86 handlers, PEBS and IBS included,
+set the period up before perf_event_overflow(), software events keep
+the period left at or below zero, and hrtimer events are not in
+frequency mode.
 
-"Without the fix" is mainline (09a36f3815fa), "with it" is mainline
-with this patch alone. This patch alone still gives the warning which
-patch 2 fixes.
+Of the other architectures, s390 cf_diag gets there by the code:
+cfdiag_event_init2() sets the period left once, from
+attr.sample_period, frequency mode is not rejected, and each
+adjustment lowers the period by an eighth. I have no s390 machine and
+did not test that.
 
-On a Core i7-14700T, bare metal, same commit:
+The test of the changelog, on 09a36f3815fa with patches 1 and 2 and
+with patches 1 to 3: for every third event which was just throttled,
+the period left is set far above eight periods before the adjustment.
+A cycles event in frequency mode is opened again every 100 ms, for 8
+seconds.
 
- - A BTS leader with a cpu-clock sibling, at a limit of 1000 samples
-   per second, two runs of 10 seconds: mainline 284 throttles, no
-   unthrottle, and the group stayed stopped 110 times. With the patch
-   5054 throttles and 5052 unthrottles, and it never stayed stopped.
+ - Without a group: 160 forced cases and 240 samples between a
+   THROTTLE record and its UNTHROTTLE without the fix; 318 forced
+   cases and no such sample with it.
+ - As the sibling of a counting leader, counting the kernel too, so
+   that it overflows again before the irq_work and is stopped at
+   once: 146 forced cases and the warning in x86_pmu_start() without
+   the fix; 79 forced cases and no warning with it.
 
- - The NMI watchdog is throttled like any other event when the limit
-   is one sample per tick. On mainline it then fired once in 20
-   seconds and never again, also with the default limit back. With
-   this patch the tick starts it again (61 NMIs in 20 seconds).
-   Without a tick, in a hard lockup, nothing does, so at that limit it
-   still cannot report one. Whether it should be throttled at all is a
-   different question and not part of this series.
+Stable trees which do not have 67b34211a9eb ("perf/core: Use the
+elapsed period for frequency-mode period adjustment") have
+hwc->last_period as the third argument of that call. Nothing else
+differs.
 
- include/linux/perf_event.h |  7 +++++++
- kernel/events/core.c       | 23 ++++++++++++++---------
- 2 files changed, 21 insertions(+), 9 deletions(-)
+The fix covers the event which was throttled in this call. A sibling
+which a group throttle stopped earlier would get here with a return
+value of 0, if its driver still reported an overflow for it. The x86
+handlers skip a counter which is not active.
 
-diff --git a/include/linux/perf_event.h b/include/linux/perf_event.h
-index aa8ce4f29bc8..32b4ebb7ee17 100644
---- a/include/linux/perf_event.h
-+++ b/include/linux/perf_event.h
-@@ -230,6 +230,13 @@ struct hw_perf_event {
- 
- 	int				state;
- 
-+	/*
-+	 * Set while the event is throttled. It is not kept in 'interrupts',
-+	 * which an overflow handler updates even if an NMI has throttled the
-+	 * event in the meantime.
-+	 */
-+	unsigned int			throttled;
-+
- 	/*
- 	 * The last observed hardware counter value, updated with a
- 	 * local64_cmpxchg() such that pmu::read() can be called nested.
+ kernel/events/core.c | 6 +++++-
+ 1 file changed, 5 insertions(+), 1 deletion(-)
+
 diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 0b015a868df6..48ca4d9b9c76 100644
+index ffb52184a65c..bc8e55d23fbe 100644
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -2810,8 +2810,6 @@ void perf_event_disable_inatomic(struct perf_event *event)
- 	irq_work_queue(&event->pending_disable_irq);
- }
+@@ -10959,8 +10959,12 @@ __perf_event_account_interrupt(struct perf_event *event, int throttle,
  
--#define MAX_INTERRUPTS (~0ULL)
--
- static void perf_log_throttle(struct perf_event *event, int enable);
- static void perf_log_itrace_start(struct perf_event *event);
+ 		hwc->freq_time_stamp = now;
  
-@@ -2821,6 +2819,7 @@ static void perf_event_unthrottle(struct perf_event *event, bool start)
- 		return;
- 
- 	event->hw.interrupts = 0;
-+	WRITE_ONCE(event->hw.throttled, 0);
- 	if (start)
- 		event->pmu->start(event, 0);
- 	if (event == event->group_leader)
-@@ -2832,7 +2831,13 @@ static void perf_event_throttle(struct perf_event *event)
- 	if (event->state != PERF_EVENT_STATE_ACTIVE)
- 		return;
- 
--	event->hw.interrupts = MAX_INTERRUPTS;
-+	/*
-+	 * An NMI can throttle the group while a throttle from another context
-+	 * is half way through it. Each event is stopped by one of them only.
-+	 */
-+	if (xchg(&event->hw.throttled, 1))
-+		return;
-+
- 	event->pmu->stop(event, 0);
- 	if (event == event->group_leader)
- 		perf_log_throttle(event, 0);
-@@ -2884,7 +2889,7 @@ event_sched_in(struct perf_event *event, struct perf_event_context *ctx)
- 	 * ticks already, also for a heavily scheduling task there is little
- 	 * guarantee it'll get a tick in a timely manner.
- 	 */
--	if (unlikely(event->hw.interrupts == MAX_INTERRUPTS))
-+	if (unlikely(READ_ONCE(event->hw.throttled)))
- 		perf_event_unthrottle(event, false);
- 
- 	perf_pmu_disable(event->pmu);
-@@ -4514,7 +4519,7 @@ static void perf_adjust_freq_unthr_events(struct list_head *event_list)
- 
- 		hwc = &event->hw;
- 
--		if (hwc->interrupts == MAX_INTERRUPTS)
-+		if (READ_ONCE(hwc->throttled))
- 			perf_event_unthrottle_group(event, is_event_in_freq_mode(event));
- 
- 		if (!is_event_in_freq_mode(event))
-@@ -6613,7 +6618,7 @@ static void __perf_event_period(struct perf_event *event,
- 		 * event/group now to avoid the next tick trying to unthrottle
- 		 * while we already re-started the event/group.
- 		 */
--		if (event->hw.interrupts == MAX_INTERRUPTS)
-+		if (READ_ONCE(event->hw.throttled))
- 			perf_event_unthrottle_group(event, true);
- 		perf_pmu_enable(event->pmu);
++		/*
++		 * An event which was throttled above is stopped. Tell that to
++		 * perf_adjust_period(), which would stop it and start it again.
++		 */
+ 		if (delta > 0 && delta < 2*TICK_NSEC)
+-			perf_adjust_period(event, delta, period, true);
++			perf_adjust_period(event, delta, period, !ret);
  	}
-@@ -11118,7 +11123,7 @@ static void perf_swevent_overflow(struct perf_event *event, u64 overflow,
- 	if (!overflow)
- 		overflow = perf_swevent_set_period(event);
  
--	if (hwc->interrupts == MAX_INTERRUPTS)
-+	if (READ_ONCE(hwc->throttled))
- 		return;
- 
- 	for (; overflow; overflow--) {
-@@ -11126,7 +11131,7 @@ static void perf_swevent_overflow(struct perf_event *event, u64 overflow,
- 					    data, regs)) {
- 			/*
- 			 * We inhibit the overflow from happening when
--			 * hwc->interrupts == MAX_INTERRUPTS.
-+			 * the event is throttled.
- 			 */
- 			break;
- 		}
-@@ -12538,7 +12543,7 @@ static void perf_swevent_cancel_hrtimer(struct perf_event *event)
- 	 * which guarantees that perf_swevent_hrtimer() will stop the
- 	 * hrtimer once it sees the PERF_HES_STOPPED flag.
- 	 */
--	if (is_sampling_event(event) && (hwc->interrupts != MAX_INTERRUPTS)) {
-+	if (is_sampling_event(event) && !READ_ONCE(hwc->throttled)) {
- 		ktime_t remaining = hrtimer_get_remaining(&hwc->hrtimer);
- 		local64_set(&hwc->period_left, ktime_to_ns(remaining));
- 
+ 	return ret;
 -- 
 2.56.1
 
