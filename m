@@ -1,76 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340580;
-	b=EklL7a2QnsM41bwBsm4PTfE1Xmc7aoTl89Mr0hcNolPF7VDa7l9h2C3EZ0z7oDxZtd4/
-	 ypqCaArKmEhnoWBzSnk1wyMDLtTeGBTHde/HOZDnc4HHW0+U8BhSWDrtugUOlPXHB+IeM
-	 6+jVsy8emgsXoekgExzdv/bzbdZx94YPQ7xI7ej6mF8qBrwIkRj88XVWB5bqsui7gAnfv
-	 8iCM6kp2ruXv/LQ2bpTPt5D6f6RiW1S+8Q5/rOihYHG+87p3skKMbDkJbU2CcfceM/1F3
-	 6Am0Td38tXTo5TeKPtAuzEGxwm40qxZT/snkjvfjWUYr0aUrpjKo4/U1Re85S8w8ZcQ==
+	t=1797340583;
+	b=BlAqTSQu5ET8KUuhwdVk4R3Rs6mTMLQzYe3KmDAw3Pk3l9XE+UeGjH4CRum/nmIU/hXO
+	 eksFRKwsnF6mSMvxX3ARDay2T3gj+mwljVaXIx3ptj6oBwjMnYAsRAbbXGwyoriIs0kH5
+	 htBBza/fQgJ1qWf8/xXnJjL3N2cgJpdowpNPQwgZ4DaOe7EBsfG3eUac4EztUgZ7cC35N
+	 QZFX9SoCNWw05C3mk9e2mpf6Y6A3UQpN01XxYdrbSr+x9TvcV8uqU9kWnPGQG2ylomftC
+	 rAusgfWGv2NGtaXoMUBm9rzuCkluj2D1exWNC7LSKB7T4p9C6OQ10+GsaCJmmGx2Mcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340580;
-	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
-	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
-	 X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:X-SA-Exim-Mail-From:
-	 X-SA-Exim-Scanned;
-	bh=M8oJxkPkArmg8aMbmIuOSFb0keIJIzlEvJejT7BGhOA=;
-	b=WH9JGW5oBPyNlGbRKkzT1eyVUknFtMXeVqjXvp+vlKht7O1orwm6t4buFmv4HN20UY97
-	 R5+kMkANNAHB4zxbDDI+9u7/QMQC9Qg1dDoeMlo1FIsFduND132jKNxTFmXBfkKTO6I4n
-	 0src9bmLJ05kxdWyi6r8K6zjF3XtbHbSO7pBuLBknaHZW9Oc3cXsdAovDhl8wenLDbQgS
-	 YXw3AmdqEQgspV5Y8/GiwPd2G+/DwUdiFwYBegdNjcd9RKJekRTbrWVJr4Fp2zJUveahQ
-	 LJ9j+vIkl82QQOaPtBTd4WevoCz5suVpxmnEXMEdeaEg8VDgMA75upvgTPCmqvV+zDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340583;
+	h=DMARC-Filter:DKIM-Signature:Message-Id:X-Mailer:From:Subject:
+	 Mime-Version:Content-Type:To:Cc:Date:X-Original-From:
+	 Content-Transfer-Encoding:X-Lms-Return-Path;
+	bh=oax0ltW+gIxHnLvW6CMUNEv4aohrxyCB7poiE4wbUt8=;
+	b=z6nq0lN6vyGIDtnXWGj/83oJdpHXaa3a5VaLAdVphXt7NVaRQxYZXx+dUAivQObDg8gM
+	 wG1cI409UKRx3t5K6v8T6afoQ3evGt8DBfbUPMnxlCp2OAW4UGRPcYyWLO2hkhTsX80yE
+	 knLci9yw01GhFJF/FWTCLRaouOej5Bj8W7vgBRI2sXwAs62b/ckDgaBiE7r2vItd7YeN0
+	 xsQpMbXvAQlQ2AQ9rk9O5dzghp21292WLESJdeyZAXNxZaSN8c933YpBgcQlDqETOsFoi
+	 UY7yVzlH60BlzesLkV9QvoIkZ05jeVQupzsw+SntXPEcr5YZOOZipgBC4ACatd5X84g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eidRfO32;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=be0alBAN;
+	arc=none smtp.remote-ip=209.127.230.112
+Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53981606A31D;
-	Tue, 15 Dec 2026 13:16:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA07D606A332
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:16:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA07D606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eidRfO32
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BC211F00936;
-	Tue, 15 Dec 2026 13:16:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797340580;
-	bh=M8oJxkPkArmg8aMbmIuOSFb0keIJIzlEvJejT7BGhOA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=eidRfO32Bu8Zw/mZj+YIilL427jQ75U5ba13u9nHyVOUmTE6ALEHT+MfHlBQPr51A
-	 li7UeLCFdYRAMjafP/7sMce42im0F98blaL/xNXVmGQ44CxuNO/kUZJ38KQq7yVXvx
-	 TsKTTd+mkMgx8m/F2n5t0sbiCpqh4NEcdCuP7OUn6SPp6pc7PUuEPGA+/ZlMD5hTAR
-	 QueHzCsfSVWZAiODefRl1AI/kMtpC2sTY8LTQ5J4TlDwEDcIGboPqg10lwCYO7Lg6w
-	 sTeXtaRXJxTLNYEcNp/56gc+aH23jULF6fEHn/QAQJ6houLBUR9bDVyDk1bWpuRe0C
-	 jwp7iPmRij7ig==
-Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
-	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.98.2)
-	(envelope-from <maz@kernel.org>)
-	id 1xdSO9-0000000BfNp-2vJ2;
-	Tue, 15 Dec 2026 13:16:17 +0000
-Date: Tue, 15 Dec 2026 13:16:17 +0000
-Message-ID: <868q1qvg4e.wl-maz@kernel.org>
-From: Marc Zyngier <maz@kernel.org>
-To: Jia He <justin.he@arm.com>
-Cc: Thomas Gleixner <tglx@kernel.org>,
-	nd@arm.com,
-	Radu Rendec <radu@rendec.net>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Nianyao Tang <tangnianyao@huawei.com>,
-	linux-arm-kernel@lists.infradead.org,
-	kvmarm@lists.linux.dev,
-	linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] irqchip/gic-v3-its: Work around GIC-700/700T/720AE VMAPP errata
-In-Reply-To: <20261215124701.3374208-1-justin.he@arm.com>
-References: <20261215124701.3374208-1-justin.he@arm.com>
-User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
- FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
- (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=be0alBAN
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797340576; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=oax0ltW+gIxHnLvW6CMUNEv4aohrxyCB7poiE4wbUt8=;
+ b=be0alBANSWJxJmNTS7T/Sni37vGKu0nfHR0vFBwXRnQZ4cBUnY2RpNxqWebxCRr4OMJxEN
+ 6H8nLzFQczFHvLAFQZ1ZxEqp8S+ByB9JUe0TRhHW4P+Lew4hDMzjJC5gA0ubdRcIM7WiCB
+ q903fL6GsrPS5R7GGxdElYxihNZSTelq58rPefPM5kqMUeqUfrmFzde5S3YiUCs147SlFZ
+ qctT4Gm7m8UP+RWzq9MPqJgLiWqt/s6ToXtLEKunZKhSKZ6Ur8+GvOgOcBuqDBr0o3ndCd
+ FqVO8QCuqJWOjikg/4bh66ImOsJO0yVIcA0LuzDf6o2EX4BN1oQPl2d1rbk0dA==
+Message-Id: <20261215131554.799168-1-liuxiang.277@bytedance.com>
+X-Mailer: git-send-email 2.20.1
+From: "Xiang Liu" <liuxiang.277@bytedance.com>
+Subject: [PATCH v2 0/3] mm/mglru: fix premature OOM under min_ttl_ms
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,59 +55,105 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
-Content-Type: text/plain; charset=US-ASCII
-X-SA-Exim-Connect-IP: 185.219.108.64
-X-SA-Exim-Rcpt-To: justin.he@arm.com, tglx@kernel.org, nd@arm.com, radu@rendec.net, catalin.marinas@arm.com, will@kernel.org, mark.rutland@arm.com, corbet@lwn.net, skhan@linuxfoundation.org, rdunlap@infradead.org, tangnianyao@huawei.com, linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
-X-SA-Exim-Mail-From: maz@kernel.org
-X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
+Mime-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
+To: "Andrew Morton" <akpm@linux-foundation.org>, 
+	"Kairui Song" <kasong@tencent.com>, "Barry Song" <baohua@kernel.org>, 
+	"Bo Zhang" <zhangbo56@xiaomi.com>
+Cc: "Johannes Weiner" <hannes@cmpxchg.org>, 
+	"Michal Hocko" <mhocko@kernel.org>, "Qi Zheng" <qi.zheng@linux.dev>, 
+	"Shakeel Butt" <shakeel.butt@linux.dev>, 
+	"Axel Rasmussen" <axelrasmussen@google.com>, 
+	"Yuanchu Xie" <yuanchu@google.com>, "Wei Xu" <weixugc@google.com>, 
+	"Baoquan He" <baoquan.he@linux.dev>, 
+	"Baolin Wang" <baolin.wang@linux.alibaba.com>, 
+	"Yu Zhao" <yuzhao@google.com>, "wang lian" <lianux.mm@gmail.com>, 
+	<linux-mm@kvack.org>, <linux-kernel@vger.kernel.org>
+Date: Tue, 15 Dec 2026 21:15:51 +0800
+X-Original-From: Xiang Liu <liuxiang.277@bytedance.com>
+Content-Transfer-Encoding: 7bit
+X-Lms-Return-Path: <lba+26b213d9e+9d380c+vger.kernel.org+liuxiang.277@bytedance.com>
 
-On Tue, 15 Dec 2026 12:47:01 +0000,
-Jia He <justin.he@arm.com> wrote:
-> 
-> GICv4.1 defines VMAPP {V=0} as self-synchronising, so the driver does
-> not follow it with a VSYNC. On GIC-700 (erratum 4850137), GIC-700T
-> (erratum 4860755) and GIC-720AE (erratum 4860751), the ITS advances
-> GITS_CREADR without waiting for the Distributor to complete the unmap.
-> As a result:
-> 
-> - the virtual pending table can still be read or written for some time
->   after a VMAPP {V=0, Alloc=1};
-> 
-> - a VMAPP {V=0, Alloc=0} and a VMAPP {V=0, Alloc=1} issued on different
->   ITSs can be reordered, leading to spurious VMAPP_NO_MAP errors.
-> 
-> The erratum requires a SYNC or VSYNC on the same ITS after the VMAPP.
-> Use a VSYNC: on affected parts, keep the vPE as the sync object for
-> the unmap, so that the driver follows it with a VSYNC as on GICv4.0.
-> The driver waits for the VSYNC before unmapping the vPE from the next
-> ITS, which also takes care of the reordering.
-> 
-> This VSYNC was removed by commit 80e9963fb3b5 ("irqchip/gic-v3-its:
-> Fix VSYNC referencing an unmapped VPE on GIC v4.1"), since the
-> architecture allows a VSYNC to a vPE that is not mapped to generate
-> an SError. The affected parts do not report an error in this case.
-> 
-> No fixed revision is currently documented. Match by product ID and
-> implementer, leaving the workaround enabled for all revisions of
-> these products.
-> 
-> The additional VSYNC is only issued when unmapping a vPE; it does
-> not add overhead to the normal interrupt delivery or vCPU load/put
-> paths.
-> 
-> Suggested-by: Marc Zyngier <maz@kernel.org>
-> Signed-off-by: Jia He <justin.he@arm.com>
-> ---
->  Documentation/arch/arm64/silicon-errata.rst |  6 ++++
->  drivers/irqchip/irq-gic-v3-its.c            | 33 +++++++++++++++++++--
->  2 files changed, 37 insertions(+), 2 deletions(-)
+This series fixes premature OOM kills in lru_gen_age_node() when
+min_ttl_ms is enabled, following the discussion with Barry Song and
+Bo Zhang [1] and review feedback on v1 [2].
 
-Thanks for putting this together.
+Overview:
 
-Reviewed-by: Marc Zyngier <maz@kernel.org>
+- Patch 1 skips lru_gen_age_node() during boosted reclaim
+  (!sc->may_writepage || !sc->may_unmap), mirroring
+  lru_gen_shrink_node().  Otherwise, because sc->may_swap is cleared
+  during boosted reclaim, anon-heavy workloads with few file folios can
+  hit a false OOM even while the node is balanced above WMARK_HIGH.
+- Patch 2 removes the ineffective set_initial_priority() call from
+  lru_gen_age_node(), where sc->nr_to_reclaim is still 0 on the first
+  pass and where patch 3 caps priority at DEF_PRIORITY / 2 anyway.
+- Patch 3 caps the priority passed to lruvec_is_sizable() inside
+  lruvec_is_reclaimable() at min(sc->priority, DEF_PRIORITY / 2).  This
+  lowers the first-pass per-memcg floor from 16 MiB (1 << 12) to
+  256 KiB (1 << 6) to avoid premature OOM across many small memcgs,
+  while naturally avoiding Sashiko's 1-page residual issue and
+  preventing tiny idle cgroups from aggregating to suppress min_ttl OOM.
 
-	M.
+Changes since v1 [2]:
+- Patch 1: carried Reviewed-by from Barry Song, added Sashiko
+  Reported-by/Closes tags, and quoted the relevant Sashiko bug report
+  description.
+- Swapped patches 2 and 3 per Barry Song's suggestion: patch 2 now
+  solely removes the ineffective set_initial_priority() call from
+  lru_gen_age_node().
+- Patch 3: switched from node-level summing (lruvec_reclaimable_size())
+  to capping priority at min(sc->priority, DEF_PRIORITY / 2) in
+  lruvec_is_reclaimable() as suggested by Barry Song, addressing
+  Sashiko's 1-page residual finding and keeping max_zone in
+  lruvec_is_sizable().  Added Sashiko Reported-by/Closes tags.
 
+Out of scope: per-memcg min_ttl enforcement during reclaim (the first
+issue noted in commit "mm/mglru: restrict eviction accounting to
+eligible zones") and high-order (sc->order != 0) OOM handling.
+
+Testing (512 MiB QEMU VM, MGLRU enabled, plus W=1 builds with
+CONFIG_MEMCG=y/n and CONFIG_LRU_GEN=y/n):
+
+- Many small memcgs (72->176 memcgs, <= 4 MiB clean ext4 file cache
+  each, min_ttl_ms=1000, boost=0):
+    baseline: OOM-killed reader at group 110 (oom_kill=1)
+    patched:  completed all 176 groups, reclaimed 62,150 pages
+              (oom_kill=0)
+- Protected memcg (one memcg holding 160 MiB of expired file cache below
+  memory.min=220M, alongside an unprotected young pressure memcg,
+  min_ttl_ms=20000):
+    patched: kswapd OOM-killed the unprotected memcg while the 160 MiB
+    protected cache remained intact byte-for-byte
+- Boosted reclaim (512 MiB swap, ~270 MiB of expired anon pages,
+  < 64 file pages, ~172 MiB free well above the ~10 MiB high watermark,
+  ~6 MiB watermark boost, min_ttl_ms=10000):
+    without patch 1 (patches 2+3 only): kswapd OOM-killed the anon
+    workload during boost
+    with this series: 11 boosted rounds returned early without memcg
+    walk or OOM
+- 70 x 1-page expired memcgs (70 expired memcgs holding 1 file page
+  each -- 70 pages total >= MIN_LRU_BATCH, each below 64 pages --
+  alongside a young pressure memcg allocating anon memory,
+  min_ttl_ms=10000):
+    patched: kswapd still triggered OOM on the young pressure memcg
+- Empty/tiny expired memcgs (20 expired memcgs totaling 11 file pages,
+  or 20 empty expired memcgs, alongside a young pressure memcg,
+  min_ttl_ms=10000):
+    patched: kswapd triggered OOM as expected
+
+[1] https://lore.kernel.org/linux-mm/20261203160122.1562883-1-liuxiang.277@bytedance.com/
+[2] https://lore.kernel.org/linux-mm/20261209143133.4163015-1-liuxiang.277@bytedance.com/
+
+Xiang Liu (3):
+  mm/mglru: skip lru_gen_age_node() during boosted reclaim
+  mm/mglru: drop set_initial_priority() from lru_gen_age_node()
+  mm/mglru: cap priority in lruvec_is_reclaimable()
+
+ mm/vmscan.c | 23 ++++++++++++++++-------
+ 1 file changed, 16 insertions(+), 7 deletions(-)
+
+
+base-commit: edb1ba61d5cb8543fbb3f23d745a5a87c0530ba3
 -- 
-Without deviation from the norm, progress is not possible.
+2.20.1
