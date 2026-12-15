@@ -1,93 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.148.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797229121;
-	b=fzwk5fvWrhayf8d0DSSkHR5uxHhQRWV4fCY/Feix6E6SCW5GWs36u29fmrKkCgRd96sm
-	 1dDoUI/vGQANf8LsQQwJc7jx3D7kILMFYnhRE2HCyFiPRB4y4+Yje58WxxZJTWAgB9pec
-	 6yymjWZECBhNJr/6K4a1YApMDdcpf6VRLRJlS7W2lNlwQ3ufYp3qWvJ5u8R19+2RoS9+E
-	 3LtRa8GRuUlWNMhE6Hdf+n5CSvfs/wdB38xq6SW0E30OSFBtFbxacCr6a0lfDThCCrbtD
-	 SLANlRYaY71tNRt2ybUhNotlnjj7FzQPwUhTe8VrlKimMXpwLKITzwmJrX2lNFTP6Pg==
+	t=1797229123;
+	b=uueKV9ZspqzSohhxArrWv79A+5x2RgmtEJqsnjXGxAfjntQAdfpCuyeFiUYTw5PLgwer
+	 dHdHtPZngElKZC+SMlw3xwFVaqLeQ1DgVyM7NwmrKQUTEGuFaoC3P8oBlYj4AMV96bDRE
+	 TuNUXtP39ubZViLid6hYLkz0Jq0XN3r7nfkjPwy9JIg1M4Spd/0PpmW0+jv47qnvFv34y
+	 OYFRcrKxYp1QZpacrbkRfykZWrraJ0Qc/ySaS7+DsWBHxbev/fb/1G/Nsuoxkjr+GKIpw
+	 u1+GQP0ghwAEv0f66N2fKZg3+vrb1aZpxAb1ZL4u1mXzfq9FFd4OSX3/fH6UZ3ZslKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797229121;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=JqfhIFX7bhiZBsqLwimiJ4kF9AO00IFNe1X2BZRmfqk=;
-	b=YO8LoGaRygeGapdKFugbJ4tZ4nhYdOwopkpFL0zn5WQVVBXP10sPkBR315OQbq8iq6yq
-	 ytluaR/o7TcBr/O+gBduMV8TU0ElrKDXI3Yvk/C5vK8WCsvZWJLKwk45VD3oRJyLc8tna
-	 NGbsop9zo5do9vl1Co9bxGLPNAe5GkFVBZUyKaLVN7Nc/IKgV4sFNyvgRkn31skN03auZ
-	 d5WVwCDAE1mrm5XZkW1PLXH3yQ8EU+SZGOWwMgQJcr+BdK0rbfDUHNcf8C3Vmv0OC0R0y
-	 ZzQXaWWN6LViO78Ubhfs4663a7fAo9tEHShv6cbkYztzcovr1AsGFGNWUH1/8bsOGRA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797229123;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
+	 References:MIME-Version:Content-Transfer-Encoding:Content-Type:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version;
+	bh=YDt0milL8n//ISQEzZ1eyubK9JSbqXn2GywQig2yKYw=;
+	b=W3HDMaeFrfqNGUz+LA1MKtIYb03pnSE3fWk8SEAmSMDCjVNtnuV8Q9ioYQkw9Ywy48HA
+	 SSmkVL5QH6Ra9Zgm2N+9/FzDCxRRYoQh2cjR6GxqToCamqy0rGZyPEnOG823v7QRW4oTi
+	 sao5PTlYGY60cN3ctb6TBrZ59IpRkGSvO6XkY3El2VhehYaNEvCtBPmSJKD0Fq63Jn2Kv
+	 kf+ihf82vVuH6+sZ00lXYrd84TR/7H2k0MRV9BfYa+rydcgjL1APu7oJMNy6O4+kMaxkG
+	 KnEfxFjk+iAkAbNem/Ncn8Sk2KrqtNerWR+p/xNFKgaDmWzWx6GcdsUMcYgOnRDc4mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SYfZIUNq;
-	arc=none smtp.remote-ip=209.85.160.172
-Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=marvell.com;
+	spf=pass smtp.mailfrom=marvell.com;
+	dkim=pass header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=Pd34jT12;
+	arc=none smtp.remote-ip=67.231.148.174
+Received: from mx0a-0016f401.pphosted.com (mx0a-0016f401.pphosted.com [67.231.148.174])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 842F0606A31D
-	for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 06:18:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 842F0606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 43E77606A327;
+	Mon, 14 Dec 2026 06:18:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 43E77606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=marvell.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=marvell.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SYfZIUNq
-Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-55eba406428so12047651cf.0
-        for <linux-kernel@vger.kernel.org>; Sun, 13 Dec 2026 22:18:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797229120; x=1797833920; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JqfhIFX7bhiZBsqLwimiJ4kF9AO00IFNe1X2BZRmfqk=;
-        b=SYfZIUNqrpzJioWsYRFRXCRIZzG5c9xOpYIZ4SEWywtuyEWCfDftR4J0oCT5MWEsk9
-         baV6nHGCstp9MgDZk8XQQ6C0QRlDtUY9jUc+/aeTmbaqIU/axWEnysPC+oi5Lt4/tWJw
-         ZTFje1e7A3GcHUmfIJRJ4gDqc2f6Syn/vx3fj0eYBsjx1WxlegqIzMW9ELkOo0e8L0lL
-         0nV5q6fK84HectnMPBrgMWRil7KC8ZlyYHekqCGz8OUuDnXbYK8Mbspi8n2w68ozCum2
-         LHhixrrAO0003rA7IHPUl61uGxEVwelYq1BABMtr1TV92qjQYKBCSKpyl5LytHel5lAb
-         LHQQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797229120; x=1797833920;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JqfhIFX7bhiZBsqLwimiJ4kF9AO00IFNe1X2BZRmfqk=;
-        b=hs1Wz1LFeZA4HPkSt2GjiuASvWJwts2L7yv4o7ePu06gWeD3PgRkddGo4riFFCPJWW
-         OcZy6cNL8RWktckSGa6QSNQCFCSykZ5Bhg7Xg0rXY5MJmImwu0km93XOXLgVtPThiYk1
-         mV4QJo8QOtU8s2eNld7KyaDzSZ6uQP4TwzRZHFkTMRKsVPGxUB5pB+ctOp9FszDRSOMO
-         fPLOSTY9fbi+ePVy29p/uE/V8Yx4VFxeePMr5P4d3qsqLYRGalrgs+yMY8MoX/I4yTn5
-         tvmSPhdcFbEK5PQhZnk89cDc4P8cH9gwDgv02vSNpiYHK3ETpZvP6OhRbrZnCvBKT+Le
-         GQ6g==
-X-Forwarded-Encrypted: i=1; AL+hErFo1vaEp/W4Oejbq4VcjZFqVw8jJ8MRSuOphYGiGu7VKntqaaajC0lVbcj5PaB9FIEljnG6oGRCLRnQH6k=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/6vroVJfZ2tKdfzf7Ze5nyuzAwIi/Db8BMc2VJ29Y0bHA1WNO/
-	xgaBEx1t+woBVZ+Ipwo6dCus1lLIYk64VdN0Qkmyu77d3fnCkF1y/pA3VlXXTZPCASo=
-X-Gm-Gg: AZFdTZeJkyP5wAdCe7OMRWSjKpG1OvU4AvQ/F0yhbUZbk0C3G5t5eeRf/76Gdkkhbl2
-	O+9c4YZ/8eff3Q9xyt4OefZQc5jxBkNmIN9RDtQrDiepvOVtYohIEAlYVQPY8gwMEXXSkzkaMCg
-	QzdLwYU35mJm0NgWJBjr0683Bkm5GwOUX5NpOE3NicA7q5wXePYu5Ybqa6fMCrhCXGsX/HKFGRL
-	mz0oGHGkd0DDwCH2l2fIdYJ8GSlaJAtNRJ7cCCsA40/pOrCIlWuK6vl7lTW3Xe19KRJbmuXdxpe
-	FXEhgunema/p/fr45x3jrKou2K0jOHpg3ijmSe+5vFTnnBum2EWfOkkcvP3JeTTTRW2xZPdA8ND
-	wwM4s6Bb3g2esrfDV1Pl3Jv6ktJlcoICxDg9ygevwZ9oDo0CFIn7vMEAs4IhPEYAQtt5gocvuQN
-	GHTQs6+SUY6blqY8ADqQcFzjt8cMV9kfy4mQoc+pc352YaSpkUIKUbs06mvdukQzt6q3sbjTg1R
-	VCV7OVDa07HO6AJxmHYuWZbqj2s8MEMC3OD3U/mkl0qpC1GKMRSN9WD2DWVQv34HEpIL9ZPb22W
-	nK5mQoZ6xYvmFPOcxgPEkAjZRHzE3Q8ycVxfPAnynNTAaPRee3q7GyxYbVHPC7WLqK2SUdmp1Up
-	Dlgkl820qaGmZHD5/f1foewhxJeSa/2Wa+Ucy7ZnQxOslUVeZOoo=
-X-Received: by 2002:ac8:5f4d:0:b0:55f:e8fc:6fff with SMTP id d75a77b69052e-55fe8fc7228mr59391081cf.39.1797229120485;
-        Sun, 13 Dec 2026 22:18:40 -0800 (PST)
-Received: from localhost (drmons0552w-134-41-85-211.dhcp-dynamic.fibreop.ns.bellaliant.net. [134.41.85.211])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-55f2fd2a314sm34277961cf.4.2026.12.13.22.18.39
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Sun, 13 Dec 2026 22:18:40 -0800 (PST)
-From: J Sangster <jdsangster24@gmail.com>
-To: Takashi Iwai <tiwai@suse.com>
-Cc: Jaroslav Kysela <perex@perex.cz>,
-	linux-sound@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	J Sangster <jdsangster24@gmail.com>
-Subject: [PATCH] ALSA: hda: Set up the BDL again after loading the DSP on resume
-Date: Mon, 14 Dec 2026 02:18:29 -0400
-Message-ID: <20261214061829.1024971-1-jdsangster24@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=marvell.com header.i=@marvell.com header.a=rsa-sha256 header.s=pfpt0220 header.b=Pd34jT12
+Received: from pps.filterd (m0431384.ppops.net [127.0.0.1])
+	by mx0a-0016f401.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BE3e2xK424448;
+	Sun, 13 Dec 2026 22:18:17 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=marvell.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pfpt0220; bh=Y
+	Dt0milL8n//ISQEzZ1eyubK9JSbqXn2GywQig2yKYw=; b=Pd34jT12csIURpDNz
+	tZMO8jVKO1iK2cOQuwh6aM34XV3A2qOn/B5nu5pm/2+vaME3UHLYXt7d+GiNU+By
+	neCfCbohXecS+PHkI5odNM6oN+kGfX+cHPq6Xt4FAURUaDdFra1E6YyzJukvr7yt
+	f1TrqhQNhqoU8JQ+tui68AA9OkdGLYrQN71hPN8k3s1ylY59vrKCzzJuT8ZmRuu2
+	mPIbIjHDtLNq8yEHOaW1y4mpZZzW/uYP7lu32VchaT9ilx7ck6K4bbYQjJfAT3Rz
+	irc3grwozchiLg3N7XA41I2GLLmzbjILUiTAbAxjFWDrKw37DwiCuZCOPFUP7xvv
+	yLPiA==
+Received: from dc6wp-exch02.marvell.com ([4.21.29.225])
+	by mx0a-0016f401.pphosted.com (PPS) with ESMTPS id 4jhudcsy72-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Sun, 13 Dec 2026 22:18:17 -0800 (PST)
+Received: from DC6WP-EXCH02.marvell.com (10.76.176.209) by
+ DC6WP-EXCH02.marvell.com (10.76.176.209) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.17; Sun, 13 Dec 2026 22:18:16 -0800
+Received: from maili.marvell.com (10.69.176.80) by DC6WP-EXCH02.marvell.com
+ (10.76.176.209) with Microsoft SMTP Server id 15.2.2562.17 via Frontend
+ Transport; Sun, 13 Dec 2026 22:18:16 -0800
+Received: from nitinsj-apex-workbox.marvell.com (unknown [10.28.40.177])
+	by maili.marvell.com (Postfix) with ESMTP id D3F8E3F7055;
+	Sun, 13 Dec 2026 22:18:10 -0800 (PST)
+From: <nshettyj@marvell.com>
+To: <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+CC: Nitin Shetty J <nshettyj@marvell.com>,
+        Sunil Goutham
+	<sgoutham@marvell.com>,
+        Geetha sowjanya <gakula@marvell.com>,
+        "Ratheesh
+ Kannoth" <rkannoth@marvell.com>,
+        Subbaraya Sundeep <sbhatta@marvell.com>,
+        Bharat Bhushan <bbhushan2@marvell.com>,
+        Andrew Lunn <andrew+netdev@lunn.ch>,
+        "David S. Miller" <davem@davemloft.net>,
+        Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni <pabeni@redhat.com>,
+        "Alexei
+ Starovoitov" <ast@kernel.org>,
+        Daniel Borkmann <daniel@iogearbox.net>,
+        "Jesper Dangaard Brouer" <hawk@kernel.org>,
+        John Fastabend
+	<john.fastabend@gmail.com>,
+        Stanislav Fomichev <sdf@fomichev.me>
+Subject: [PATCH net-next 1/2] octeontx2-pf: add helper to check AF_XDP zero-copy on a queue
+Date: Tue, 15 Dec 2026 05:46:48 +0530
+Message-ID: <20261215001650.323570-2-nshettyj@marvell.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261215001650.323570-1-nshettyj@marvell.com>
+References: <20261215001650.323570-1-nshettyj@marvell.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,68 +100,111 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-Authority-Analysis: v=2.4 cv=Dp/Da2/+ c=1 sm=1 tr=0 ts=6b1f8a29 cx=c_pps
+ a=gIfcoYsirJbf48DBMSPrZA==:117 a=gIfcoYsirJbf48DBMSPrZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=l0iWHRpgs5sLHlkKQ1IR:22
+ a=TtqV-g6YmW1Jfm2GSLaY:22 a=M5GUcnROAAAA:8 a=APRXMlon3OJkulxKLEwA:9
+ a=OBjm3rFKGHvpk9ecZwUJ:22
+X-Proofpoint-ORIG-GUID: aHPtlQS9KZAgCh03yF9zWt24YWY0B4pW
+X-Proofpoint-GUID: aHPtlQS9KZAgCh03yF9zWt24YWY0B4pW
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE0MDAyNCBTYWx0ZWRfX8SrthcujjUvm
+ 0hS4wzKWtpFyKuvNYgVHQQx2d4yTpLkhpZKIZyB3Nyq5D/gWyIzrxZ4Z1adruhur6MR3S4gxyaD
+ zovoOFM0TDmidtPUMcx8B17nqTqqlc0=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE0MDAyNCBTYWx0ZWRfXzim7sOO/vn9R
+ ZrVQtYEosz/dunAy0F496ysw77JPo0CuCu/pVV3E2IN9BTLWWQHcu++OWLtPrc+L2kxaW07HVNC
+ 9y2UfkW+EkAu9cCR/V3Dxs9KsNMMhKSOMvcDcp9LoyNAUUwDNJkY0eAECa9FK4fLjjRQbow0/X9
+ +gvygYJPrgC3F9UJm4szTMtigdt5ft4SLNwzDvbotczjI4YDxHhWX6TMg2MFGtNA34Hak9cW5am
+ 33+aNXwQkZGR6eFk29qYfNMUvSmX7H7l3/0qNofSfq5jMuwaiEkv/UxOb1D/Yms7yA0b1/p6P9s
+ gCMX6FZNRAvyaxFET2LXlXSGQWgN3hmUDIgl9q/c6gn/FMNZS1wgF06xywxuF2HboXmFWmaZsEq
+ jqHTZF5m+1bycD6DV6W+cX9hjO7Pn6FDSDvldNtGUSiAGpv7a5iA5X6uMPXRsHo7+TKafcamlGL
+ n+ra8yuVseyvSihKKeA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_01,2026-12-12_02,2025-10-01_01
 
-When a PCM stream is open over a system suspend, loading the DSP firmware
-on resume borrows the first playback stream from it.
-snd_hda_codec_load_dsp_prepare() saves struct azx_dev and
-snd_hda_codec_load_dsp_cleanup() restores it, but the BDL itself isn't
-saved: snd_hdac_dsp_prepare() writes the entries of the DSP buffer to the
-same memory, and that buffer is freed in the cleanup.
+From: Nitin Shetty J <nshettyj@marvell.com>
 
-The next prepare of the PCM calls snd_hdac_stream_set_params(), which
-only sets up the BDL if the buffer size, the period size or the format
-has changed.  They are the same as before the suspend, so the stream is
-started with the BDL of the freed DSP buffer.
+Add otx2_xsk_zc_active() and use it in place of the open-coded
+af_xdp_zc_qidx bitmap checks. No functional change intended.
 
-On a Sound BlasterX AE-5 Plus (1102:0012, subsystem 1102:0191) with
-kernel 7.0, playback was dead after a resume from S3 with a running
-stream: the PCM was in the RUNNING state, but the hardware pointer stayed
-at 0 and there were no interrupts until the PCM was closed and opened
-again.  The IOMMU reported:
-
-  snd_hda_intel 0000:07:00.0: AMD-Vi: Event logged
-    [IO_PAGE_FAULT domain=0x001c address=0xfec80000 flags=0x0000]
-
-snd_hdac_dsp_cleanup() does clear these parameters, but restoring the
-saved struct brings the old values back.  Clear them again after the
-restore, so that the next prepare sets up the BDL for the PCM.
-
-Tested on the same AE-5 Plus with the fix applied to Ubuntu's 7.0 kernel:
-a stream that was playing when the system went to S3 kept playing after
-the resume, a new stream played too, and there were no IOMMU faults.
-
-Fixes: eb49faa6a470 ("ALSA: hda - Fix abuse of snd_hda_lock_devices() for DSP loader")
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: J Sangster <jdsangster24@gmail.com>
+Signed-off-by: Nitin Shetty J <nshettyj@marvell.com>
 ---
- sound/hda/common/controller.c | 11 ++++++++++-
- 1 file changed, 10 insertions(+), 1 deletion(-)
+ drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c  | 6 ++----
+ drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h  | 6 ++++++
+ drivers/net/ethernet/marvell/octeontx2/nic/otx2_ethtool.c | 3 +--
+ drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c     | 3 +--
+ 4 files changed, 10 insertions(+), 8 deletions(-)
 
-diff --git a/sound/hda/common/controller.c b/sound/hda/common/controller.c
-index 18dae022b324..9f6edc71d5f1 100644
---- a/sound/hda/common/controller.c
-+++ b/sound/hda/common/controller.c
-@@ -1007,8 +1007,17 @@ void snd_hda_codec_load_dsp_cleanup(struct hda_codec *codec,
+diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
+index b476c8679265..4286fe275b57 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
++++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.c
+@@ -333,8 +333,7 @@ int otx2_set_rss_table(struct otx2_nic *pfvf, int ctx_id, const u32 *ind_tbl)
+ 	/* Get memory to put this msg */
+ 	for (idx = 0; idx < rss->rss_size; idx++) {
+ 		/* Ignore the queue if AF_XDP zero copy is enabled */
+-		if (pfvf->af_xdp_zc_qidx &&
+-		    test_bit(ind_tbl[idx], pfvf->af_xdp_zc_qidx))
++		if (otx2_xsk_zc_active(pfvf, ind_tbl[idx]))
+ 			continue;
  
- 	snd_hdac_dsp_cleanup(hstr, dmab);
- 	guard(spinlock_irq)(&bus->reg_lock);
--	if (hstr->opened)
-+	if (hstr->opened) {
- 		*azx_dev = chip->saved_azx_dev;
-+		/*
-+		 * The BDL still describes the DSP buffer, which is freed now.
-+		 * Forget the parameters so that the next prepare sets it up
-+		 * again for the PCM.
-+		 */
-+		hstr->bufsize = 0;
-+		hstr->period_bytes = 0;
-+		hstr->format_val = 0;
-+	}
- 	hstr->locked = false;
+ 		aq = otx2_mbox_alloc_msg_nix_aq_enq(mbox);
+@@ -1514,8 +1513,7 @@ int otx2_pool_aq_init(struct otx2_nic *pfvf, u16 pool_id,
+ 	if (type != AURA_NIX_RQ)
+ 		return 0;
+ 
+-	if (!pfvf->af_xdp_zc_qidx ||
+-	    !test_bit(pool_id, pfvf->af_xdp_zc_qidx)) {
++	if (!otx2_xsk_zc_active(pfvf, pool_id)) {
+ 		pp_params.order = get_order(buf_size);
+ 		pp_params.flags = PP_FLAG_DMA_MAP;
+ 		pp_params.pool_size = min(OTX2_PAGE_POOL_SZ, numptrs);
+diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h
+index 8417af94a02a..2a7add07d7e2 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h
++++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_common.h
+@@ -593,6 +593,12 @@ struct otx2_nic {
+ 	unsigned long		*af_xdp_zc_qidx;
+ };
+ 
++static inline bool otx2_xsk_zc_active(struct otx2_nic *pfvf, u32 qidx)
++{
++	return pfvf->af_xdp_zc_qidx &&
++	       test_bit(qidx, pfvf->af_xdp_zc_qidx);
++}
++
+ static inline bool is_otx2_lbkvf(struct pci_dev *pdev)
+ {
+ 	return (pdev->device == PCI_DEVID_OCTEONTX2_RVU_AFVF) ||
+diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_ethtool.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_ethtool.c
+index a05dee0085a3..71295c6ab1bc 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_ethtool.c
++++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_ethtool.c
+@@ -939,8 +939,7 @@ static int otx2_get_rxfh(struct net_device *dev,
+ 
+ 	for (idx = 0; idx < rss->rss_size; idx++) {
+ 		/* Ignore if the rx queue is AF_XDP zero copy enabled */
+-		if (pfvf->af_xdp_zc_qidx &&
+-		    test_bit(rss->ind_tbl[idx], pfvf->af_xdp_zc_qidx))
++		if (otx2_xsk_zc_active(pfvf, rss->ind_tbl[idx]))
+ 			continue;
+ 		indir[idx] = rss->ind_tbl[idx];
+ 	}
+diff --git a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c
+index 0e8a6a6486c4..ba1048052322 100644
+--- a/drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c
++++ b/drivers/net/ethernet/marvell/octeontx2/nic/otx2_xsk.c
+@@ -193,8 +193,7 @@ int otx2_xsk_wakeup(struct net_device *dev, u32 queue_id, u32 flags)
+ 
+ void otx2_attach_xsk_buff(struct otx2_nic *pfvf, struct otx2_snd_queue *sq, int qidx)
+ {
+-	if (pfvf->af_xdp_zc_qidx &&
+-	    test_bit(qidx, pfvf->af_xdp_zc_qidx))
++	if (otx2_xsk_zc_active(pfvf, qidx))
+ 		sq->xsk_pool = xsk_get_pool_from_qid(pfvf->netdev, qidx);
  }
- EXPORT_SYMBOL_GPL(snd_hda_codec_load_dsp_cleanup);
-
-base-commit: 443056e0eb0c52be46f7a54fc0e436d6cbbde09a
+ 
 -- 
-2.56.1
+2.53.0
 
