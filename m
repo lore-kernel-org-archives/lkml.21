@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797378555;
-	b=o0QJilZtYmljZvGVYbQCW0KQXp1mlKemDW1FaJjXgEjxdjUp3dNHfCsCWGxYplrMijq9
-	 kuhoUYBPyxRG7PvruJ+khoxlO+eYo86OQ4w5XUNTrYQoBOyGWksptlWoyLghfXpRJ1QG5
-	 MfXTvtKPpx+CVWzvprPseAGi3EPjunRX/Pl6USIZsa3QW/PUc4wqu+u8lGcK3HL3lx9mZ
-	 PClYON+DXhPy00YCJmT+dq5n5DZzokufcEptHBnjpNpwKGiHRy/e6I5IW0lLK4maui2Ly
-	 VJyzA6V7VCPpADhUU4/vNT3Wo46xGn3w/2eK1zieQ8hlHZ4Mut3XRZR6FpQG5paXcIw==
+	t=1797378559;
+	b=DehABHF9hpPQCez7eCDC5Rjmp5aYR7TuuJcrHshHotZDJQMS0uDho6PjlNbOdYxI4KDJ
+	 JvqKc4IhJBh76W3V+uCNeg5Ar3gWFfVNJ0ibANi7gkK0mfkFhZxQZlYwqYnE+7PZYf/g4
+	 JQeAG1ePAnLrqq0NHKomoideb6N2ANWtmWNSWN9cN+3YfhI8fQ19IrBOxt24KytrlOnQ5
+	 Tc8zcnXAs9RL8JCb6M7G12wzeGdYrUd/MMuN+BeF/fFzohV/vK/t97fMuW+LOJkCduzHV
+	 HzF+6u5LdI8Kqa0OtpZGuANrlyjtnPWXsZD40rwe+JK7w5hKplFusWCARqmLSqXe+kQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797378555;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797378559;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=+iNGcN2mybR99oEKBYhMdxH1lty/KAYgB33tf3whRHA=;
-	b=r3Vq9d0RT0qMw95aI8SNRyKhS/5BJN8tjVQyprGxCo+S9ZENkl2yU+9h0FyyAwL3lV90
-	 ZVgt2XwZUcJJTIXBk69Foe/bHM1lO9niso+IyFhIKkjPnAIC1Folv0PaKkmjuy8DwWAHP
-	 a/n8hYKHQKLdmiSl9FJCsXBySJ9myV0bh0iA8oAKqw3VChDwTwUBzjYIVZt+uCuTt03Kb
-	 ObZkR5AQsIzDvIPVTq6HE3yR0bpHFftdgwUdC0XjkwyJ6H0SiKJWuhWQR31lOgZC/NTuh
-	 PHZPPNF4i/FEbCuuio8wmAqsz750UgIIv2J1kbcg0x9gV1BlV4eimeLNN/fvOrGrrzw==
+	bh=OsQ+iIIyRpWrEwV7wfW8Fck0gTxEZY0OSHQ8BUmWZOU=;
+	b=R85aQDQT6+IWKtOuNcARvdD85VkAh5XRDs2rdvEcCInplnntYCDWEXeduBjjqwEicWwB
+	 dnbGZyXucWsL60bXtWnyQjAy/RA7SglZnuZD5/vGBF0mpe3Or7WahevDB8gtFWty8AOTi
+	 J7Kp1bsbujgW8rnZ02kz2M5LFkiIM1yBuFGrr3wFIzlcXRPjMs2RmBrD8GUcXLeeXojU9
+	 VR1NMrEFE13mg11wiJeA1Iui02u6Putmmyv8W3vWb7tzIFdZd8BE/bCnSCp/5t7y39+Kx
+	 bNaCZorZJb9pxTIj8/LxXo6Z5c8seZtgDPZWN1Ml7vTnR5/eWBLzLtuupVDlV3HsTAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lsp11MFz;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MwS3fjar;
+	arc=none smtp.remote-ip=209.85.161.69
+Received: from mail-oo1-f69.google.com (mail-oo1-f69.google.com [209.85.161.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7C102606A334
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:49:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C102606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9E80606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:49:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9E80606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lsp11MFz
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-30bcb065bfdso1587425eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:49:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MwS3fjar
+Received: by mail-oo1-f69.google.com with SMTP id 006d021491bc7-71f0c240aeeso317496eaf.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:49:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797378555; x=1797983355; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797378558; x=1797983358; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+iNGcN2mybR99oEKBYhMdxH1lty/KAYgB33tf3whRHA=;
-        b=lsp11MFzcE/gpueGTkyDGHRlpRUxXGgfrbUtx6zZDyFDEMVVyAuQjimLr4v7yAMLML
-         BGDPJk7gCWc1frqL5vtrL7zVal9ccoJKsL1D+4OKfqUgUKXOGhVobddJHBKzOTDcXfOI
-         WEp/K74UyYNTPKqdHOgWmw4jgHUHxS+/bkk9WLP1637KsME30j3+d0NuPrTbdpchPuHZ
-         KWnQgT4gAJYCjZeR83wo9feWmL7K0qkRyGYtZOzM3nKkU+oWeCvuUJ1qlSmmaLf8X9jq
-         NIvv8cDMF83oyOpqiDcj9rA99TJupRiIXw1UZ9PiYe6/jJhw3WCFNgIBOwRdzMuPFCHs
-         qTDw==
+        bh=OsQ+iIIyRpWrEwV7wfW8Fck0gTxEZY0OSHQ8BUmWZOU=;
+        b=MwS3fjarUpaXN7vzUyUPFtKDuamoLKhJr6aQTppmWM0g/4AJv3dL4M4XYHQMiDqRaj
+         lvjMeTqI2wzsT7wxNyw4CduvO7V1bOfuAkcGVdcbKcwXhmUNz1jfX+bkeoKlqDpoSoQ/
+         tsqkqDErNsKRqUcRVMfdT6Yzw6NCFrZPgCR8QLYkutheAdJ1WUctqeRil7XYr3voLcoa
+         jeN5+hJMWOjDSjdhYLArrrhi1VfzBtRv0GnOJNzW4qrumlsyxJF2CLrAaD3msIsqg0QP
+         4evA2NunWkoJQ/O2Gdzinb9NLI6vW5uyKvV4yrN6aOLbGEvax9hiMf9ur9ACi/UbdeKq
+         WSOg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797378555; x=1797983355;
+        d=1e100.net; s=20260707; t=1797378558; x=1797983358;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+iNGcN2mybR99oEKBYhMdxH1lty/KAYgB33tf3whRHA=;
-        b=y1SWJzMmL32B0WRjkfTjeqhzCtc+WWGVRmYc9sYcLk96GsJiKz1mS2RZXZS/M5w6/M
-         4vWkcdfiK12QBKUzO6p+oFvwh/EdJoEF+ftNhL3h/7jrDXfNY6SGsq2ufZSPgR7zaTpA
-         yKHICOmiill5Xad1OUfLS4b31mPnQKAyDM8Tdsay0H3+aDX6Hs/+yI0KZf/RB+OtsRWr
-         qQ2tz4l0C8+TdRi2ctFh8ocZNL/PfmLAzYM0BdSptZBZdN0lwgkeEnKV9078i4v9u14Q
-         7jdHk1B84Uq0aq8OJDPjPj0cO/xjTSfB1+BKxO+4BndBkiJhSZQaSaAKmIv1CKgNyVur
-         ZxYw==
-X-Forwarded-Encrypted: i=1; AL+hErFIl2M/kEIuH6M+Q1152cYy3/bc/oaOZyKGDiu3uZ7hCZ5mOW2WR3foonJj6QkHCyJuy31MYggeYYMTh1U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEafid7kePx0Vsr6fzOlI5we0oV9qVqPk0KHKHGf0ttHQ8jhxfC
-	AXB1RCX/ldoQxROMdw0N8gon8o05AKT0YRkqsFs++CJmEIR3aP0bBarWdS2FAEmP4kFYF55b3iD
-	zNkcNFwVEJQ==
-X-Received: from dycag4.prod.google.com ([2002:a05:7300:fa04:b0:386:9ad3:91d])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:686:b0:387:47d9:aa0e
- with SMTP id 5a478bee46e88-38a5434df40mr1388086eec.31.1797378554190; Tue, 15
- Dec 2026 15:49:14 -0800 (PST)
-Date: Tue, 15 Dec 2026 15:48:28 -0800
+        bh=OsQ+iIIyRpWrEwV7wfW8Fck0gTxEZY0OSHQ8BUmWZOU=;
+        b=QgNgYQwv1bdOK6ItvGQyXDx3hCNoe7DEW+fgdtWSi8RXQ3Jkin5mRWmgEQa3O3Lxq3
+         rmo1iv5YOt14hHStlcTuUCuhbVCd7f4HjUpkgEGLGLAQT2hwnIR7/Lkz/0Asv3/hxjr7
+         JWAdPTCzD2xIiaYIoDG+4rrFn5LX5slyL3fiIXqayoApXbDMhS1/cAtWV5UuC/x0NfOM
+         IlxV4/RibIrVNng+CuJE55MkIwsX70m0FLeqHUePhOo0gs1iwEUEIznDvuppBaxXxbL5
+         DFt/cUK6zPJ9jQJMDIuJyL9Wuj3PhBfDnMTkNgHjAU+7REDbe3iQ62NyiNPkfda7Q+8u
+         ar1Q==
+X-Forwarded-Encrypted: i=1; AL+hErE2wdk32dv0ycmsK/2FVMs3ooQZW75p8TIjd8EqFWK90HeYJ+EwmKSHXXCbBnwG9ew6XOACgIZwSCr5F/Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGar9Jb6nl9hB3s654aU/wE0fMVMIaQnnogxyg8hU3KsXDxKZGg
+	562rIfv7cO/Y0wRpFYhjglQgUAN+tHCvwiPx5OVhnl5gag2tRMD3uwb1kHYURcYgekOUHArS50A
+	9LSpb/oPmPg==
+X-Received: from ioeq1.prod.google.com ([2002:a5d:8841:0:b0:9c4:2037:88e2])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:c3ca:b0:700:371e:ee02
+ with SMTP id 006d021491bc7-71ff5630ff2mr319143eaf.53.1797378557774; Tue, 15
+ Dec 2026 15:49:17 -0800 (PST)
+Date: Tue, 15 Dec 2026 15:48:29 -0800
 In-Reply-To: <20261215234834.2625121-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261215234834.2625121-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261215234834.2625121-12-irogers@google.com>
-Subject: [PATCH v5 11/16] perf pmu-events: Pass e_machine to find_core_*_table()
+Message-ID: <20261215234834.2625121-13-irogers@google.com>
+Subject: [PATCH v5 12/16] perf header: Pass e_machine to strcmp_cpuid_str()
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -92,233 +92,332 @@ Cc: John Garry <john.garry@linux.dev>, Leo Yan <leo.yan@arm.com>,
 	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-find_core_events_table() and find_core_metrics_table() found tables by
-an architecture name, such as from perf_env__arch(), that has to match
-the pmu-events architecture directory name, for example "riscv" rather
-than the "riscv64" from uname.
+The format of a CPUID depends on its architecture, but
+strcmp_cpuid_str() is only given the two CPUID strings and its
+architecture specific implementations assume the CPUIDs are for the
+architecture perf was built for.
 
-Instead find tables by the ELF machine of the CPUID's architecture,
-using the e_machine recorded in struct pmu_events_map. The test and
-common tables are found with EM_NONE.
+Pass the ELF machine of the CPUIDs' architecture to strcmp_cpuid_str()
+so that CPUIDs can be compared according to their architecture rather
+than the host's (explicitly including <stdint.h> in util/header.h for
+uint16_t). The pmu-events tables pass their e_machine, comparisons
+against the live host's CPUID pass EM_HOST, the arm64 CPUID matching
+test passes EM_AARCH64, and expr__strcmp_cpuid_str() uses a new
+pmu_metrics_table__find_e_machine() helper so cross-architecture
+PERF_CPUID overrides (including PERF_CPUID=testcpu) use the matched
+table's e_machine instead of EM_HOST. The architecture specific
+implementations don't yet use the argument.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 Reviewed-by: James Clark <james.clark@linaro.org>
 ---
- tools/perf/pmu-events/empty-pmu-events.c | 10 ++++++----
- tools/perf/pmu-events/jevents.py         | 10 ++++++----
- tools/perf/pmu-events/pmu-events.h       |  9 +++++++--
- tools/perf/tests/expand-cgroup.c         |  3 ++-
- tools/perf/tests/parse-metric.c          |  3 ++-
- tools/perf/tests/pmu-events.c            | 11 ++++++-----
- tools/perf/util/tool_pmu.c               |  3 ++-
- 7 files changed, 31 insertions(+), 18 deletions(-)
+ tools/perf/arch/arm64/tests/cpuid-match.c | 17 +++++++++--------
+ tools/perf/arch/arm64/util/header.c       |  2 +-
+ tools/perf/arch/x86/util/header.c         |  2 +-
+ tools/perf/arch/x86/util/pmu.c            | 10 ++++++----
+ tools/perf/pmu-events/empty-pmu-events.c  | 16 ++++++++++++----
+ tools/perf/pmu-events/jevents.py          | 16 ++++++++++++----
+ tools/perf/pmu-events/pmu-events.h        |  5 +++++
+ tools/perf/util/expr.c                    |  3 ++-
+ tools/perf/util/header.c                  |  3 ++-
+ tools/perf/util/header.h                  |  7 ++++++-
+ 10 files changed, 56 insertions(+), 25 deletions(-)
 
-diff --git a/tools/perf/pmu-events/empty-pmu-events.c b/tools/perf/pmu-events/empty-pmu-events.c
-index 7b735968d40d..21dd1c9104f7 100644
---- a/tools/perf/pmu-events/empty-pmu-events.c
-+++ b/tools/perf/pmu-events/empty-pmu-events.c
-@@ -5975,23 +5975,25 @@ const struct pmu_metrics_table *pmu_metrics_table__default(void)
- 	return NULL;
- }
- 
--const struct pmu_events_table *find_core_events_table(const char *arch, const char *cpuid)
-+const struct pmu_events_table *find_core_events_table(uint16_t e_machine, const char *cpuid)
- {
- 	for (const struct pmu_events_map *tables = &pmu_events_map[0];
- 	     tables->arch;
- 	     tables++) {
--		if (!strcmp(tables->arch, arch) && !strcmp_cpuid_str(tables->cpuid, cpuid))
-+		if (pmu_events_map__e_machine_matches(tables, e_machine) &&
-+		    !strcmp_cpuid_str(tables->cpuid, cpuid))
- 			return &tables->event_table;
- 	}
- 	return NULL;
- }
- 
--const struct pmu_metrics_table *find_core_metrics_table(const char *arch, const char *cpuid)
-+const struct pmu_metrics_table *find_core_metrics_table(uint16_t e_machine, const char *cpuid)
- {
- 	for (const struct pmu_events_map *tables = &pmu_events_map[0];
- 	     tables->arch;
- 	     tables++) {
--		if (!strcmp(tables->arch, arch) && !strcmp_cpuid_str(tables->cpuid, cpuid))
-+		if (pmu_events_map__e_machine_matches(tables, e_machine) &&
-+		    !strcmp_cpuid_str(tables->cpuid, cpuid))
- 			return &tables->metric_table;
- 	}
- 	return NULL;
-diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jevents.py
-index 2dc14b3506e2..07a3acae1a10 100755
---- a/tools/perf/pmu-events/jevents.py
-+++ b/tools/perf/pmu-events/jevents.py
-@@ -2074,23 +2074,25 @@ const struct pmu_metrics_table *pmu_metrics_table__default(void)
- \treturn NULL;
- }
- 
--const struct pmu_events_table *find_core_events_table(const char *arch, const char *cpuid)
-+const struct pmu_events_table *find_core_events_table(uint16_t e_machine, const char *cpuid)
- {
- \tfor (const struct pmu_events_map *tables = &pmu_events_map[0];
- \t     tables->arch;
- \t     tables++) {
--\t\tif (!strcmp(tables->arch, arch) && !strcmp_cpuid_str(tables->cpuid, cpuid))
-+\t\tif (pmu_events_map__e_machine_matches(tables, e_machine) &&
-+\t\t    !strcmp_cpuid_str(tables->cpuid, cpuid))
- \t\t\treturn &tables->event_table;
- \t}
- \treturn NULL;
- }
- 
--const struct pmu_metrics_table *find_core_metrics_table(const char *arch, const char *cpuid)
-+const struct pmu_metrics_table *find_core_metrics_table(uint16_t e_machine, const char *cpuid)
- {
- \tfor (const struct pmu_events_map *tables = &pmu_events_map[0];
- \t     tables->arch;
- \t     tables++) {
--\t\tif (!strcmp(tables->arch, arch) && !strcmp_cpuid_str(tables->cpuid, cpuid))
-+\t\tif (pmu_events_map__e_machine_matches(tables, e_machine) &&
-+\t\t    !strcmp_cpuid_str(tables->cpuid, cpuid))
- \t\t\treturn &tables->metric_table;
- \t}
- \treturn NULL;
-diff --git a/tools/perf/pmu-events/pmu-events.h b/tools/perf/pmu-events/pmu-events.h
-index 3d1b2090f67f..31fb58d8623a 100644
---- a/tools/perf/pmu-events/pmu-events.h
-+++ b/tools/perf/pmu-events/pmu-events.h
-@@ -4,6 +4,7 @@
- 
- #include <stdbool.h>
- #include <stddef.h>
-+#include <stdint.h>
- 
- struct perf_pmu;
- 
-@@ -136,8 +137,12 @@ const struct pmu_events_table *perf_pmu__find_events_table(struct perf_pmu *pmu)
- const struct pmu_events_table *perf_pmu__default_core_events_table(void);
- const struct pmu_metrics_table *pmu_metrics_table__find(void);
- const struct pmu_metrics_table *pmu_metrics_table__default(void);
--const struct pmu_events_table *find_core_events_table(const char *arch, const char *cpuid);
--const struct pmu_metrics_table *find_core_metrics_table(const char *arch, const char *cpuid);
-+/*
-+ * Find the core events or metrics table for a CPUID of the architecture with
-+ * ELF machine @e_machine. The test and common tables use EM_NONE.
-+ */
-+const struct pmu_events_table *find_core_events_table(uint16_t e_machine, const char *cpuid);
-+const struct pmu_metrics_table *find_core_metrics_table(uint16_t e_machine, const char *cpuid);
- int pmu_for_each_core_event(pmu_event_iter_fn fn, void *data);
- int pmu_for_each_core_metric(pmu_metric_iter_fn fn, void *data);
- 
-diff --git a/tools/perf/tests/expand-cgroup.c b/tools/perf/tests/expand-cgroup.c
-index 04d62611766a..f5e092e8bb48 100644
---- a/tools/perf/tests/expand-cgroup.c
-+++ b/tools/perf/tests/expand-cgroup.c
-@@ -10,6 +10,7 @@
- #include "pfm.h"
- #include "target.h"
- #include <subcmd/parse-options.h>
-+#include <elf.h>
- #include <stdio.h>
- #include <stdlib.h>
- #include <string.h>
-@@ -178,7 +179,7 @@ static int expand_metric_events(void)
- 	evlist = evlist__new();
- 	TEST_ASSERT_VAL("failed to get evlist", evlist);
- 
--	pme_test = find_core_metrics_table("testarch", "testcpu");
-+	pme_test = find_core_metrics_table(EM_NONE, "testcpu");
- 	ret = metricgroup__parse_groups_test(evlist, pme_test, metric_str,
- 					     /*cputype_filter=*/false);
- 	if (ret < 0) {
-diff --git a/tools/perf/tests/parse-metric.c b/tools/perf/tests/parse-metric.c
-index 872d9a7aa72f..6f91e64a4123 100644
---- a/tools/perf/tests/parse-metric.c
-+++ b/tools/perf/tests/parse-metric.c
+diff --git a/tools/perf/arch/arm64/tests/cpuid-match.c b/tools/perf/arch/arm64/tests/cpuid-match.c
+index e8e3947cca18..b073ac33ea9b 100644
+--- a/tools/perf/arch/arm64/tests/cpuid-match.c
++++ b/tools/perf/arch/arm64/tests/cpuid-match.c
 @@ -1,5 +1,6 @@
  // SPDX-License-Identifier: GPL-2.0
  #include <linux/compiler.h>
 +#include <elf.h>
- #include <errno.h>
- #include <string.h>
- #include <perf/cpumap.h>
-@@ -91,7 +92,7 @@ static int __compute_metric(const char *name, struct value *vals,
- 	perf_evlist__set_maps(evlist__core(evlist), cpus, NULL);
  
- 	/* Parse the metric into metric_events list. */
--	pme_test = find_core_metrics_table("testarch", "testcpu");
-+	pme_test = find_core_metrics_table(EM_NONE, "testcpu");
- 	err = metricgroup__parse_groups_test(evlist, pme_test, name,
- 					     /*cputype_filter=*/false);
- 	if (err)
-diff --git a/tools/perf/tests/pmu-events.c b/tools/perf/tests/pmu-events.c
-index 9b479185f318..80ec45c751a1 100644
---- a/tools/perf/tests/pmu-events.c
-+++ b/tools/perf/tests/pmu-events.c
-@@ -4,6 +4,7 @@
- #include "pmu.h"
- #include "pmus.h"
- #include "tests.h"
-+#include <elf.h>
- #include <errno.h>
- #include <pthread.h>
- #include <stdbool.h>
-@@ -453,7 +454,7 @@ static int test__pmu_event_table(struct test_suite *test __maybe_unused,
+ #include "arch-tests.h"
+ #include "tests/tests.h"
+@@ -9,28 +10,28 @@ int test__cpuid_match(struct test_suite *test __maybe_unused,
+ 			     int subtest __maybe_unused)
  {
- 	const struct pmu_events_table *sys_event_table =
- 		find_sys_events_table("pmu_events__test_soc_sys");
--	const struct pmu_events_table *table = find_core_events_table("testarch", "testcpu");
-+	const struct pmu_events_table *table = find_core_events_table(EM_NONE, "testcpu");
- 	int map_events = 0, expected_events, err;
- 
- 	/* ignore 3x sentinels */
-@@ -508,7 +509,7 @@ static int __test_core_pmu_event_aliases(const char *pmu_name, int *count)
- 	struct perf_pmu_test_event const **test_event_table;
- 	struct perf_pmu *pmu;
- 	int res = 0;
--	const struct pmu_events_table *table = find_core_events_table("testarch", "testcpu");
-+	const struct pmu_events_table *table = find_core_events_table(EM_NONE, "testcpu");
- 
- 	if (!table)
+ 	/* midr with no leading zeros matches */
+-	if (strcmp_cpuid_str("0x410fd0c0", "0x00000000410fd0c0"))
++	if (strcmp_cpuid_str(EM_AARCH64, "0x410fd0c0", "0x00000000410fd0c0"))
  		return -1;
-@@ -563,7 +564,7 @@ static int __test_uncore_pmu_event_aliases(struct perf_pmu_test_pmu *test_pmu)
- 	const struct pmu_events_table *events_table;
- 	int res = 0;
- 
--	events_table = find_core_events_table("testarch", "testcpu");
-+	events_table = find_core_events_table(EM_NONE, "testcpu");
- 	if (!events_table)
+ 	/* Upper case matches */
+-	if (strcmp_cpuid_str("0x410fd0c0", "0x00000000410FD0C0"))
++	if (strcmp_cpuid_str(EM_AARCH64, "0x410fd0c0", "0x00000000410FD0C0"))
+ 		return -1;
+ 	/* r0p0 = r0p0 matches */
+-	if (strcmp_cpuid_str("0x00000000410fd480", "0x00000000410fd480"))
++	if (strcmp_cpuid_str(EM_AARCH64, "0x00000000410fd480", "0x00000000410fd480"))
+ 		return -1;
+ 	/* r0p1 > r0p0 matches */
+-	if (strcmp_cpuid_str("0x00000000410fd480", "0x00000000410fd481"))
++	if (strcmp_cpuid_str(EM_AARCH64, "0x00000000410fd480", "0x00000000410fd481"))
+ 		return -1;
+ 	/* r1p0 > r0p0 matches*/
+-	if (strcmp_cpuid_str("0x00000000410fd480", "0x00000000411fd480"))
++	if (strcmp_cpuid_str(EM_AARCH64, "0x00000000410fd480", "0x00000000411fd480"))
+ 		return -1;
+ 	/* r0p0 < r0p1 doesn't match */
+-	if (!strcmp_cpuid_str("0x00000000410fd481", "0x00000000410fd480"))
++	if (!strcmp_cpuid_str(EM_AARCH64, "0x00000000410fd481", "0x00000000410fd480"))
+ 		return -1;
+ 	/* r0p0 < r1p0 doesn't match */
+-	if (!strcmp_cpuid_str("0x00000000411fd480", "0x00000000410fd480"))
++	if (!strcmp_cpuid_str(EM_AARCH64, "0x00000000411fd480", "0x00000000410fd480"))
+ 		return -1;
+ 	/* Different CPU doesn't match */
+-	if (!strcmp_cpuid_str("0x00000000410fd4c0", "0x00000000430f0af0"))
++	if (!strcmp_cpuid_str(EM_AARCH64, "0x00000000410fd4c0", "0x00000000430f0af0"))
  		return -1;
  
-@@ -1212,8 +1213,8 @@ static int run_lookup_checks(void)
- 	const char *desc;
- 	int matched, err;
- 
--	etest = find_core_events_table("testarch", "testcpu");
--	mtest = find_core_metrics_table("testarch", "testcpu");
-+	etest = find_core_events_table(EM_NONE, "testcpu");
-+	mtest = find_core_metrics_table(EM_NONE, "testcpu");
- 	if (!etest || !mtest)
- 		return TEST_FAIL;
- 
-diff --git a/tools/perf/util/tool_pmu.c b/tools/perf/util/tool_pmu.c
-index 341ddbf507e9..9022d6fe9993 100644
---- a/tools/perf/util/tool_pmu.c
-+++ b/tools/perf/util/tool_pmu.c
-@@ -14,6 +14,7 @@
- #include <api/io.h>
- #include <internal/threadmap.h>
- #include <perf/threadmap.h>
-+#include <elf.h>
- #include <fcntl.h>
- #include <strings.h>
- 
-@@ -739,6 +740,6 @@ struct perf_pmu *tool_pmu__new(void)
- 		perf_pmu__delete(tool);
- 		return NULL;
- 	}
--	tool->events_table = find_core_events_table("common", "common");
-+	tool->events_table = find_core_events_table(EM_NONE, "common");
- 	return tool;
+ 	return 0;
+diff --git a/tools/perf/arch/arm64/util/header.c b/tools/perf/arch/arm64/util/header.c
+index 95e71c4f6c78..ee28add836b5 100644
+--- a/tools/perf/arch/arm64/util/header.c
++++ b/tools/perf/arch/arm64/util/header.c
+@@ -87,7 +87,7 @@ char *get_cpuid_str(struct perf_cpu cpu)
+  *
+  * Return 1 if the CPU type is different or the version of idstr is lower.
+  */
+-int strcmp_cpuid_str(const char *mapcpuid, const char *idstr)
++int strcmp_cpuid_str(uint16_t e_machine __maybe_unused, const char *mapcpuid, const char *idstr)
+ {
+ 	u64 map_id = strtoull(mapcpuid, NULL, 16);
+ 	char map_id_variant = FIELD_GET(MIDR_VARIANT_MASK, map_id);
+diff --git a/tools/perf/arch/x86/util/header.c b/tools/perf/arch/x86/util/header.c
+index 412977f8aa83..b65856f3b846 100644
+--- a/tools/perf/arch/x86/util/header.c
++++ b/tools/perf/arch/x86/util/header.c
+@@ -91,7 +91,7 @@ static bool is_full_cpuid(const char *id)
+ 	return false;
  }
+ 
+-int strcmp_cpuid_str(const char *mapcpuid, const char *id)
++int strcmp_cpuid_str(uint16_t e_machine __maybe_unused, const char *mapcpuid, const char *id)
+ {
+ 	regex_t re;
+ 	regmatch_t pmatch[1];
+diff --git a/tools/perf/arch/x86/util/pmu.c b/tools/perf/arch/x86/util/pmu.c
+index fd4491fda117..37269154e5e7 100644
+--- a/tools/perf/arch/x86/util/pmu.c
++++ b/tools/perf/arch/x86/util/pmu.c
+@@ -22,6 +22,7 @@
+ #include "util/debug.h"
+ #include "util/env.h"
+ #include "util/header.h"
++#include "dwarf-regs.h"
+ 
+ #define GENUINE_INTEL_SPR "GenuineIntel-6-8F"
+ #define GENUINE_INTEL_EMR "GenuineIntel-6-CF"
+@@ -41,7 +42,8 @@ static void init_snc_support(void)
+ 	char *cpuid = get_cpuid_str((struct perf_cpu){0});
+ 
+ 	for (size_t i = 0; i < ARRAY_SIZE(supported_cpuids); i++) {
+-		cached_snc_supported = cpuid && strcmp_cpuid_str(supported_cpuids[i], cpuid) == 0;
++		cached_snc_supported = cpuid &&
++			strcmp_cpuid_str(EM_HOST, supported_cpuids[i], cpuid) == 0;
+ 		if (cached_snc_supported)
+ 			break;
+ 	}
+@@ -173,11 +175,11 @@ static void init_snc_map(void)
+ 	case 2:
+ 		cpuid = get_cpuid_str((struct perf_cpu){ 0 });
+ 		if (cpuid) {
+-			if (strcmp_cpuid_str(GENUINE_INTEL_SPR, cpuid) == 0 ||
+-			    strcmp_cpuid_str(GENUINE_INTEL_EMR, cpuid) == 0) {
++			if (strcmp_cpuid_str(EM_HOST, GENUINE_INTEL_SPR, cpuid) == 0 ||
++			    strcmp_cpuid_str(EM_HOST, GENUINE_INTEL_EMR, cpuid) == 0) {
+ 				cached_imc_snc_map = spr_emr_snc2_map;
+ 				cached_imc_snc_map_len = ARRAY_SIZE(spr_emr_snc2_map);
+-			} else if (strcmp_cpuid_str(GENUINE_INTEL_GNR, cpuid) == 0) {
++			} else if (strcmp_cpuid_str(EM_HOST, GENUINE_INTEL_GNR, cpuid) == 0) {
+ 				cached_imc_snc_map = gnr_snc2_map;
+ 				cached_imc_snc_map_len = ARRAY_SIZE(gnr_snc2_map);
+ 			}
+diff --git a/tools/perf/pmu-events/empty-pmu-events.c b/tools/perf/pmu-events/empty-pmu-events.c
+index 21dd1c9104f7..d36892237062 100644
+--- a/tools/perf/pmu-events/empty-pmu-events.c
++++ b/tools/perf/pmu-events/empty-pmu-events.c
+@@ -5864,7 +5864,7 @@ static const struct pmu_events_map *map_for_cpu(struct perf_cpu cpu)
+ 			}
+ 
+ 			if (pmu_events_map__is_host_arch(map) &&
+-			    !strcmp_cpuid_str(map->cpuid, cpuid))
++			    !strcmp_cpuid_str(map->e_machine, map->cpuid, cpuid))
+ 				break;
+ 		}
+ 		if (!map && from_env) {
+@@ -5879,7 +5879,7 @@ static const struct pmu_events_map *map_for_cpu(struct perf_cpu cpu)
+ 
+ 				if (strcmp(map->arch, "common") != 0 &&
+ 				    !pmu_events_map__is_host_arch(map) &&
+-				    !strcmp_cpuid_str(map->cpuid, cpuid))
++				    !strcmp_cpuid_str(map->e_machine, map->cpuid, cpuid))
+ 					break;
+ 			}
+ 		}
+@@ -5975,13 +5975,21 @@ const struct pmu_metrics_table *pmu_metrics_table__default(void)
+ 	return NULL;
+ }
+ 
++uint16_t pmu_metrics_table__find_e_machine(void)
++{
++	struct perf_cpu cpu = { -1 };
++	const struct pmu_events_map *map = map_for_cpu(cpu);
++
++	return map ? map->e_machine : EM_HOST;
++}
++
+ const struct pmu_events_table *find_core_events_table(uint16_t e_machine, const char *cpuid)
+ {
+ 	for (const struct pmu_events_map *tables = &pmu_events_map[0];
+ 	     tables->arch;
+ 	     tables++) {
+ 		if (pmu_events_map__e_machine_matches(tables, e_machine) &&
+-		    !strcmp_cpuid_str(tables->cpuid, cpuid))
++		    !strcmp_cpuid_str(tables->e_machine, tables->cpuid, cpuid))
+ 			return &tables->event_table;
+ 	}
+ 	return NULL;
+@@ -5993,7 +6001,7 @@ const struct pmu_metrics_table *find_core_metrics_table(uint16_t e_machine, cons
+ 	     tables->arch;
+ 	     tables++) {
+ 		if (pmu_events_map__e_machine_matches(tables, e_machine) &&
+-		    !strcmp_cpuid_str(tables->cpuid, cpuid))
++		    !strcmp_cpuid_str(tables->e_machine, tables->cpuid, cpuid))
+ 			return &tables->metric_table;
+ 	}
+ 	return NULL;
+diff --git a/tools/perf/pmu-events/jevents.py b/tools/perf/pmu-events/jevents.py
+index 07a3acae1a10..b474c28068c2 100755
+--- a/tools/perf/pmu-events/jevents.py
++++ b/tools/perf/pmu-events/jevents.py
+@@ -1963,7 +1963,7 @@ static const struct pmu_events_map *map_for_cpu(struct perf_cpu cpu)
+ \t\t\t}
+ 
+ \t\t\tif (pmu_events_map__is_host_arch(map) &&
+-\t\t\t    !strcmp_cpuid_str(map->cpuid, cpuid))
++\t\t\t    !strcmp_cpuid_str(map->e_machine, map->cpuid, cpuid))
+ \t\t\t\tbreak;
+ \t\t}
+ \t\tif (!map && from_env) {
+@@ -1978,7 +1978,7 @@ static const struct pmu_events_map *map_for_cpu(struct perf_cpu cpu)
+ 
+ \t\t\t\tif (strcmp(map->arch, "common") != 0 &&
+ \t\t\t\t    !pmu_events_map__is_host_arch(map) &&
+-\t\t\t\t    !strcmp_cpuid_str(map->cpuid, cpuid))
++\t\t\t\t    !strcmp_cpuid_str(map->e_machine, map->cpuid, cpuid))
+ \t\t\t\t\tbreak;
+ \t\t\t}
+ \t\t}
+@@ -2074,13 +2074,21 @@ const struct pmu_metrics_table *pmu_metrics_table__default(void)
+ \treturn NULL;
+ }
+ 
++uint16_t pmu_metrics_table__find_e_machine(void)
++{
++\tstruct perf_cpu cpu = { -1 };
++\tconst struct pmu_events_map *map = map_for_cpu(cpu);
++
++\treturn map ? map->e_machine : EM_HOST;
++}
++
+ const struct pmu_events_table *find_core_events_table(uint16_t e_machine, const char *cpuid)
+ {
+ \tfor (const struct pmu_events_map *tables = &pmu_events_map[0];
+ \t     tables->arch;
+ \t     tables++) {
+ \t\tif (pmu_events_map__e_machine_matches(tables, e_machine) &&
+-\t\t    !strcmp_cpuid_str(tables->cpuid, cpuid))
++\t\t    !strcmp_cpuid_str(tables->e_machine, tables->cpuid, cpuid))
+ \t\t\treturn &tables->event_table;
+ \t}
+ \treturn NULL;
+@@ -2092,7 +2100,7 @@ const struct pmu_metrics_table *find_core_metrics_table(uint16_t e_machine, cons
+ \t     tables->arch;
+ \t     tables++) {
+ \t\tif (pmu_events_map__e_machine_matches(tables, e_machine) &&
+-\t\t    !strcmp_cpuid_str(tables->cpuid, cpuid))
++\t\t    !strcmp_cpuid_str(tables->e_machine, tables->cpuid, cpuid))
+ \t\t\treturn &tables->metric_table;
+ \t}
+ \treturn NULL;
+diff --git a/tools/perf/pmu-events/pmu-events.h b/tools/perf/pmu-events/pmu-events.h
+index 31fb58d8623a..5a26ea1c8858 100644
+--- a/tools/perf/pmu-events/pmu-events.h
++++ b/tools/perf/pmu-events/pmu-events.h
+@@ -137,6 +137,11 @@ const struct pmu_events_table *perf_pmu__find_events_table(struct perf_pmu *pmu)
+ const struct pmu_events_table *perf_pmu__default_core_events_table(void);
+ const struct pmu_metrics_table *pmu_metrics_table__find(void);
+ const struct pmu_metrics_table *pmu_metrics_table__default(void);
++/*
++ * Return the ELF machine of the active CPUID's pmu_events_map (including any
++ * PERF_CPUID override), or EM_HOST if no map matches.
++ */
++uint16_t pmu_metrics_table__find_e_machine(void);
+ /*
+  * Find the core events or metrics table for a CPUID of the architecture with
+  * ELF machine @e_machine. The test and common tables use EM_NONE.
+diff --git a/tools/perf/util/expr.c b/tools/perf/util/expr.c
+index f1164c4666b1..f264ddb84f70 100644
+--- a/tools/perf/util/expr.c
++++ b/tools/perf/util/expr.c
+@@ -14,6 +14,7 @@
+ #include <util/expr-flex.h>
+ #include "util/hashmap.h"
+ #include "util/header.h"
++#include "pmu-events/pmu-events.h"
+ #include "util/pmu.h"
+ #include <perf/cpumap.h>
+ #include <linux/err.h>
+@@ -485,7 +486,7 @@ double expr__strcmp_cpuid_str(const struct expr_parse_ctx *ctx __maybe_unused,
+ 	if (!cpuid)
+ 		return NAN;
+ 
+-	ret = !strcmp_cpuid_str(test_id, cpuid);
++	ret = !strcmp_cpuid_str(pmu_metrics_table__find_e_machine(), test_id, cpuid);
+ 
+ 	free(cpuid);
+ 	return ret;
+diff --git a/tools/perf/util/header.c b/tools/perf/util/header.c
+index 25845cce6dd6..184e1306f677 100644
+--- a/tools/perf/util/header.c
++++ b/tools/perf/util/header.c
+@@ -982,7 +982,8 @@ char *get_cpuid_allow_env_override(struct perf_cpu cpu)
+  * cpuid string generated on this platform.
+  * Otherwise return non-zero.
+  */
+-int __weak strcmp_cpuid_str(const char *mapcpuid, const char *cpuid)
++int __weak strcmp_cpuid_str(uint16_t e_machine __maybe_unused, const char *mapcpuid,
++			    const char *cpuid)
+ {
+ 	regex_t re;
+ 	regmatch_t pmatch[1];
+diff --git a/tools/perf/util/header.h b/tools/perf/util/header.h
+index dfd48f3efb90..92f3e2a7ff34 100644
+--- a/tools/perf/util/header.h
++++ b/tools/perf/util/header.h
+@@ -7,6 +7,7 @@
+ #include <sys/types.h>
+ #include <stdio.h> // FILE
+ #include <stdbool.h>
++#include <stdint.h>
+ #include <linux/bitmap.h>
+ #include <linux/types.h>
+ #include "env.h"
+@@ -220,7 +221,11 @@ char *get_cpuid_str(struct perf_cpu cpu);
+ 
+ char *get_cpuid_allow_env_override(struct perf_cpu cpu);
+ 
+-int strcmp_cpuid_str(const char *s1, const char *s2);
++/*
++ * Compare a CPUID from a pmu-events mapfile.csv, @mapcpuid, with @cpuid for
++ * the architecture with ELF machine @e_machine. Returns 0 on a match.
++ */
++int strcmp_cpuid_str(uint16_t e_machine, const char *mapcpuid, const char *cpuid);
+ 
+ struct cpu_domain_map **build_cpu_domain_map(u32 *schedstat_version, u32 *max_sched_domains,
+ 					     u32 nr);
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
