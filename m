@@ -1,69 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.56.165
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797329668;
-	b=EiCC2aiE43WIuOuD94J1pRPnXtALaijpRT7NzBJuyhZ+AOoYUPWP29+/6lGw325D/NcJ
-	 nxB++T3FnEOl9+KPGdhE/WHn4wSJ2OPtzlZwtmNEGTJ48jp2/IdBHNig+2S4IAz3eniCx
-	 swgldScybKilifUU+KHUoVzAzTIFmZPrUCzcDmMKMwqljYG0oOrO+qttT4fOP/hxbMqws
-	 ddqMbqolkM0+dXovLUeEijDxr8LvIKC+z0gtKywrlLbKndtYuY9Xf3KRN0xwzRtioNZPv
-	 G/5dOQi5lXtXD3M7OMnbe5LKyna8GR2uK8IzctkHeLiHp2ckFOyOdrtXkmFU3v0P6Gg==
+	t=1797329678;
+	b=Rld8RDTDJ4cOiVZ4GcWqSKFfS+Rw0wYzsAUXVHqPEi6ovc9XCMFjbOIQASegp5rJKFaY
+	 FtHamq9tYJuaBOJ5E6luTsWxwt8nvckI4zzPefUlGGCsuTLAqBlZOZXrEc568jasx0uQS
+	 XCDHk0guEVYix8QjmD1MZwnVsLlEszW2MkTPcH7yuGQOHZVGPTXKFnE4KQJgvJg1NylBa
+	 S7opwgmgPJ8d2Tlgva3DEzsjamHhxkDAfjtujjmN5adZXKiygCCxc2dG7/Oc5yp6Gb5Y5
+	 tN11aoRwE8oIP4iIrcv/Gd9HobrZINdDtrJG5S2KZk39sV0rRx0x6NsqWrA8/jBVz6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797329668;
-	h=DMARC-Filter:Received:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=ZRqu1/nbr+RvI/1MSVY4GEz/Tw4RyXcoCARiKwptCqA=;
-	b=Dc5gCZAgfLbkbDOQzMZZrCsx1IMb2rZUmt40MWG3UTW5o1jG/mo1nOX2jmgHt3Kjx46O
-	 5DcY9ULtwchvqWhWJJ352eXw6InkE26EWA0jkvlYdyKAeV3lUS5lR7fDb41F1DSs94bld
-	 3Mo9L4cnKXI6CQx/ZgItd85gO7Prn5/oNLZR1I+38hSpGSOuhMY+pR0G7QpDC01bDTn4W
-	 9475VhOrrZ2qllA1pSBplWe9GqUbHAMX2etOdB5rnvXy6XUpm9ecxfnirUu4MYl7KOjhr
-	 4UyB6f+9YYq2yUQ5JbvkrUjZ3qe+HgUIXq74Seml0GWAaRQMCQBq3eFvpXY7df75W9g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797329678;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=B6PGnq60R6LnWxetFBGUDRhuDC51+gxF99P2wYj3+Iw=;
+	b=okmZNWo3kc8S13483a7IA11HT3e8gp6wLJLYAO4u+BoYu1toIuv+R1LaiST3YmENtT/z
+	 aUhCZO6twqjYpiNh/pg9QbpZ/QwHJyVk/w5LPZlKJi70EIr8YPhvYGxWLbAeBVC/Kh/VD
+	 RSpBeP27DuLYVM0TOqajMXHVal6a5t15haJdTZFuLUbqlSwEd2BLWuHI7BIM6ZGp62yJR
+	 esx9/1bBZW55XFgRWD3/JVXPGZsKWTohsg88fZPIwsFAooAIPy8Ph1bA3J7O5EGkw21ai
+	 JvNmFc4m1CII9Q1bvDTdrMssCjQeT/wudCM8XQbLeox75FBeyX6wYceHEAXVg29gTog==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ideco.ru;
-	spf=pass smtp.mailfrom=ideco.ru;
-	dkim=pass header.d=ideco.ru header.i=@ideco.ru header.a=rsa-sha256 header.s=ics header.b=Nfc3VKky;
-	arc=none smtp.remote-ip=51.250.56.165
-Received: from smtp.ideco.ru (smtp.ideco.ru [51.250.56.165])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95394606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:14:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95394606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=ideco.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ideco.ru
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=mF0srOL1;
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 5B4FE606A336;
+	Tue, 15 Dec 2026 10:14:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B4FE606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ideco.ru header.i=@ideco.ru header.a=rsa-sha256 header.s=ics header.b=Nfc3VKky
-Received: from [169.254.254.254] (localhost [127.0.0.1])
-	by smtp.ideco.ru (Postfix) with ESMTP id E3236203B67B;
-	Tue, 15 Dec 2026 15:14:17 +0500 (+05)
-Received: from home.mcr.net (unknown [5.165.224.75])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.ideco.ru (Postfix) with ESMTPSA id 42D28203A309;
-	Tue, 15 Dec 2026 15:14:14 +0500 (+05)
-DKIM-Filter: OpenDKIM Filter v2.11.0 smtp.ideco.ru 42D28203A309
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ideco.ru; s=ics;
-	t=1797329655; bh=ZRqu1/nbr+RvI/1MSVY4GEz/Tw4RyXcoCARiKwptCqA=;
-	h=From:To:Cc:Subject:Date;
-	b=Nfc3VKky+eammy2h0kV0DxhUinJQD9Twn9BLK/skry9qQvxGTAB84Dq19GrvqpCep
-	 p/a8GI/fO4l5afKUiJSeZ/qXQuQH9uyhWxa16HOOqkTOCgrLBtcN4iGWZSqU+JuLXx
-	 vbewOWg5iHKpyzS+qIFCqX55QPojI3FxrJYkK9Wr8ZjNhKcZCy5eF4cFU9PSLWV+aj
-	 c5R734vT7fXK8g2rOAL17dEcSQStGWzPwCY+v9deT8WkcwXtg9ThJUY4rSEclV7v+c
-	 2sTiSQ/d8pn6fHX5FxOf6i0cDMNYWGm6Y+XojjlHoraCiN6+08ojDynk6h7YJojkUE
-	 Cz/hwIE7KN/ig==
-From: Andrey Mokrushin <a.mokrushin@ideco.ru>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
-Cc: Alistair Popple <apopple@nvidia.com>,
-	linux-mm@kvack.org,
-	linux-kernel@vger.kernel.org,
-	lvc-project@linuxtesting.org
-Subject: [PATCH v3] lib/test_hmm: don't allocate device memory chunks under mmap_lock
-Date: Tue, 15 Dec 2026 15:14:08 +0500
-Message-ID: <20261215101408.79581-1-a.mokrushin@ideco.ru>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=mF0srOL1
+Received: from [192.168.1.70] (unknown [52.172.102.253])
+	by linux.microsoft.com (Postfix) with ESMTPSA id 20F0020B716D;
+	Tue, 15 Dec 2026 02:14:28 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 20F0020B716D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797329671;
+	bh=B6PGnq60R6LnWxetFBGUDRhuDC51+gxF99P2wYj3+Iw=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=mF0srOL1xgoPu5uWCCuOKgL3qCvk/l47idGvZ6ro4wlSknkO3/VUAk73bX7qbD+de
+	 Vi7qlSX1wsIMzyTi9Cg6azskCT19fGDlIjrV2rOirRRFXazyZPDN4xvirCsd8VNq9L
+	 W60TqrpxMFaZUfC6D2bkRxvTsO9Xn0CWfVRzc0v0=
+Message-ID: <85537d84-94c9-4619-b5a6-105654c0a324@linux.microsoft.com>
+Date: Tue, 15 Dec 2026 15:44:29 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,409 +53,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-
-dmirror_migrate_to_device() holds mmap_read_lock() of the mirrored mm
-and, when the device runs out of free pages, dmirror_devmem_alloc_page()
-allocates a new chunk with memremap_pages(), which takes
-cpu_hotplug_lock via mem_hotplug_begin(). This nests cpu_hotplug_lock
-inside mmap_lock, while cpuset nests mmap_lock inside cpu_hotplug_lock
-and cpuset_mutex (cgroup_attach_lock() -> cpuset_attach() ->
-mpol_rebind_mm(), also cpuset_handle_hotplug() -> mpol_rebind_mm()).
-Lockdep reports it while running hmm-tests after a task has been moved
-into a cpuset with a different set of memory nodes:
-
-  WARNING: possible circular locking dependency detected
-  hmm-tests is trying to acquire lock:
-   (&mdevice->devmem_lock), at: dmirror_allocate_chunk+0xc7/0x520 [test_hmm]
-  but task is already holding lock:
-   (&mm->mmap_lock), at: mmap_read_lock+0x36/0xc0 [test_hmm]
-
-  Chain exists of:
-    &mdevice->devmem_lock --> cpuset_mutex --> &mm->mmap_lock
-
-The deadlock is real if a CPU hotplug writer is waiting on
-cpu_hotplug_lock at the same time.
-
-Don't allocate chunks from dmirror_devmem_alloc_page(). Report an empty
-free list to dmirror_migrate_to_device() instead, which allocates the
-missing chunk after dropping mmap_lock and retries the current range.
-Pages that were already migrated are skipped on the retry, as they are
-no longer system memory.
-
-A new chunk may bring no free huge pages: HPAGE_PMD_SIZE may be larger
-than DEVMEM_CHUNK_SIZE, and a DEVICE_COHERENT device has a single fixed
-range that is already in use. Then split huge pages into base pages on
-the retry, as the old code did when allocating a huge page failed. Take
-the base pages for a split all at once under the device lock, so the
-split is never left half done.
-
-Found by Linux Verification Center (linuxtesting.org).
-
-Fixes: b2ef9f5a5cb3 ("mm/hmm/test: add selftest driver for HMM")
-Signed-off-by: Andrey Mokrushin <a.mokrushin@ideco.ru>
----
-Changes in v3:
-- Take the device pages off the free list before allocating the backing
-  pages, and put them back if that fails, so a short free list no longer
-  costs nr page allocations. migration_lock, held by the caller, keeps
-  their chunk from being removed in between; assert it.
-- Re-arm HMM_DMIRROR_FLAG_FAIL_ALLOC only when the range is retried.
-  v2 re-armed it inside the loop, so it leaked into later migrations
-  when the backing pages couldn't be allocated or no chunk could be
-  added, and a later entry of the same batch could consume it before
-  the retry.
-  Both reported by Sashiko.
-- Rebased on mm-unstable fb6b8653b5d, lib/test_hmm.c is unchanged.
-- Link to v2: https://lore.kernel.org/r/20261208103012.368377-1-a.mokrushin@ideco.ru
-
-Changes in v2:
-- When a new chunk brings no free huge pages, split huge pages into base
-  pages on the retry, instead of retrying forever (HPAGE_PMD_SIZE larger
-  than DEVMEM_CHUNK_SIZE) or leaving them unmigrated (DEVICE_COHERENT).
-- Take the base pages for a split all at once under the device lock.
-  v1 checked for free pages and took them later, so it could race with
-  another user of the device and leave a split half done.
-  Both reported by Sashiko.
-- Link to v1: https://lore.kernel.org/r/20261202061535.38176-1-a.mokrushin@ideco.ru
-
-The analysis of the lockdep report, the fix and the changelog were drafted
-with an AI coding assistant (Claude Code); it was also used to run the
-tests below. I reviewed the change, checked the results and take
-responsibility for the patch.
-
-Tested on mm-unstable fb6b8653b5d in QEMU with 2 NUMA nodes and lockdep:
-cpuset.mems of a cgroup holding a task is changed, then hmm-tests is run.
-  with the patch: no lockdep reports, 2 of 2 runs; hmm-tests 39 passed,
-  0 failed, 39 skipped (no DEVICE_COHERENT);
-  without the patch (on mm-unstable 6e088131615 with the same
-  lib/test_hmm.c): the circular locking report above, 2 of 2 runs.
-DEVICE_COHERENT, with two 256M ranges reserved by memmap= and passed as
-spm_addr_dev0/1: with the patch 69 passed and 9 failed (snapshot,
-hmm_gup_test, hmm_cow_in_device, migrate_multiple and others, the same
-as with v2), with no oops and no lockdep reports. Without the patch the
-same 9 fail plus migrate_mixed, and the kernel hits a NULL pointer
-dereference in dmirror_migrate_to_device().
-Not tested with HPAGE_PMD_SIZE larger than DEVMEM_CHUNK_SIZE, nor with
-the backing page allocation failing.
- lib/test_hmm.c | 217 +++++++++++++++++++++++++++++++++++++++++--------
- 1 file changed, 185 insertions(+), 32 deletions(-)
-
-diff --git a/lib/test_hmm.c b/lib/test_hmm.c
-index 8ab6b3ea0e5..24d18d471c2 100644
---- a/lib/test_hmm.c
-+++ b/lib/test_hmm.c
-@@ -664,7 +664,7 @@ static int dmirror_write(struct dmirror *dmirror, struct hmm_dmirror_cmd *cmd)
- }
- 
- static int dmirror_allocate_chunk(struct dmirror_device *mdevice,
--				  struct page **ppage, bool is_large)
-+				  bool is_large)
- {
- 	struct dmirror_chunk *devmem;
- 	struct resource *res = NULL;
-@@ -760,29 +760,9 @@ static int dmirror_allocate_chunk(struct dmirror_device *mdevice,
- 		pfn++;
- 	}
- 
--	ret = 0;
--	if (ppage) {
--		if (is_large) {
--			if (!mdevice->free_folios) {
--				ret = -ENOMEM;
--				goto err_unlock;
--			}
--			*ppage = folio_page(mdevice->free_folios, 0);
--			mdevice->free_folios = (*ppage)->zone_device_data;
--			mdevice->calloc += HPAGE_PMD_NR;
--		} else if (mdevice->free_pages) {
--			*ppage = mdevice->free_pages;
--			mdevice->free_pages = (*ppage)->zone_device_data;
--			mdevice->calloc++;
--		} else {
--			ret = -ENOMEM;
--			goto err_unlock;
--		}
--	}
--err_unlock:
- 	spin_unlock(&mdevice->lock);
- 
--	return ret;
-+	return 0;
- 
- err_release:
- 	mutex_unlock(&mdevice->devmem_lock);
-@@ -795,8 +775,50 @@ static int dmirror_allocate_chunk(struct dmirror_device *mdevice,
- 	return ret;
- }
- 
-+#define DMIRROR_NEED_PAGES	BIT(0)
-+#define DMIRROR_NEED_FOLIOS	BIT(1)
-+
-+/*
-+ * Allocate the device memory that dmirror_migrate_alloc_and_copy() ran out of,
-+ * without holding mmap_lock. Returns true if the range should be retried.
-+ *
-+ * A chunk may bring no free huge pages: HPAGE_PMD_SIZE may be larger than
-+ * DEVMEM_CHUNK_SIZE, and a DEVICE_COHERENT device has a single fixed range
-+ * that is already in use. Then *no_large is set and huge pages are split into
-+ * base pages on the retry. It is set at most once, and every other retry
-+ * follows a successful chunk allocation, so the retries are bounded.
-+ */
-+static bool dmirror_add_chunks(struct dmirror_device *mdevice,
-+			       unsigned int need, bool *no_large)
-+{
-+	bool retry = false;
-+
-+	if (need & DMIRROR_NEED_FOLIOS) {
-+		bool have_folios = false;
-+
-+		if (!dmirror_allocate_chunk(mdevice, true)) {
-+			spin_lock(&mdevice->lock);
-+			have_folios = mdevice->free_folios;
-+			spin_unlock(&mdevice->lock);
-+		}
-+		if (!have_folios)
-+			*no_large = true;
-+		retry = true;
-+	}
-+	if ((need & DMIRROR_NEED_PAGES) && !dmirror_allocate_chunk(mdevice, false))
-+		retry = true;
-+	return retry;
-+}
-+
-+/*
-+ * Called with the mmap_lock of the mirrored mm held, so it must not allocate
-+ * a new chunk: memremap_pages() takes cpu_hotplug_lock, which nests outside
-+ * of mmap_lock (e.g. cpuset_attach() -> mpol_rebind_mm()). If the free list
-+ * is empty, *empty is set and the caller allocates a chunk after dropping
-+ * mmap_lock.
-+ */
- static struct page *dmirror_devmem_alloc_page(struct dmirror *dmirror,
--					      bool is_large)
-+					      bool is_large, bool *empty)
- {
- 	struct page *dpage = NULL;
- 	struct page *rpage = NULL;
-@@ -828,8 +850,8 @@ static struct page *dmirror_devmem_alloc_page(struct dmirror *dmirror,
- 		spin_unlock(&mdevice->lock);
- 	} else {
- 		spin_unlock(&mdevice->lock);
--		if (dmirror_allocate_chunk(mdevice, &dpage, is_large))
--			goto error;
-+		*empty = true;
-+		goto error;
- 	}
- 
- 	if (rpage && order)
-@@ -847,8 +869,84 @@ static struct page *dmirror_devmem_alloc_page(struct dmirror *dmirror,
- 	return NULL;
- }
- 
-+/*
-+ * Take @nr free device pages to split a huge page into, all or none: a partial
-+ * split would leave some subpages of a compound entry without a destination.
-+ * The pages are linked through BACKING_PAGE(page)->zone_device_data, which the
-+ * caller overwrites as it walks the list. Returns NULL if there are not enough
-+ * free device pages and ERR_PTR(-ENOMEM) if the backing pages can't be
-+ * allocated. Like dmirror_devmem_alloc_page(), never allocates a chunk.
-+ *
-+ * The device pages are taken off the free list before the backing pages are
-+ * allocated, so a short free list costs no allocations. migration_lock keeps
-+ * their chunk from being removed until they are returned or used.
-+ */
-+static struct page *dmirror_devmem_alloc_pages(struct dmirror *dmirror,
-+					       unsigned long nr)
-+{
-+	struct dmirror_device *mdevice = dmirror->mdevice;
-+	struct page *first, *last = NULL, *dpage, *rpage, *next;
-+	LIST_HEAD(rpages);
-+	unsigned long i;
-+
-+	lockdep_assert_held(&mdevice->migration_lock);
-+
-+	spin_lock(&mdevice->lock);
-+	first = mdevice->free_pages;
-+	for (i = 0, dpage = first; i < nr && dpage; i++) {
-+		last = dpage;
-+		dpage = dpage->zone_device_data;
-+	}
-+	if (i < nr) {
-+		spin_unlock(&mdevice->lock);
-+		return NULL;
-+	}
-+	mdevice->free_pages = dpage;
-+	mdevice->calloc += nr;
-+	spin_unlock(&mdevice->lock);
-+	last->zone_device_data = NULL;
-+
-+	if (dmirror_is_private_zone(mdevice)) {
-+		for (i = 0; i < nr; i++) {
-+			rpage = alloc_page(GFP_HIGHUSER);
-+			if (!rpage)
-+				goto put_dpages;
-+			list_add(&rpage->lru, &rpages);
-+		}
-+	}
-+
-+	for (dpage = first; dpage; dpage = next) {
-+		next = dpage->zone_device_data;
-+		zone_device_folio_init(page_folio(dpage), page_pgmap(dpage), 0);
-+		rpage = list_first_entry_or_null(&rpages, struct page, lru);
-+		if (rpage) {
-+			list_del(&rpage->lru);
-+			dpage->zone_device_data = rpage;
-+		} else {
-+			rpage = dpage;
-+		}
-+		/* rpage is BACKING_PAGE(dpage) */
-+		rpage->zone_device_data = next;
-+	}
-+	return first;
-+
-+put_dpages:
-+	list_for_each_entry_safe(rpage, next, &rpages, lru) {
-+		list_del(&rpage->lru);
-+		__free_page(rpage);
-+	}
-+	spin_lock(&mdevice->lock);
-+	last->zone_device_data = mdevice->free_pages;
-+	mdevice->free_pages = first;
-+	mdevice->calloc -= nr;
-+	spin_unlock(&mdevice->lock);
-+	return ERR_PTR(-ENOMEM);
-+}
-+
- static void dmirror_migrate_alloc_and_copy(struct migrate_vma *args,
--					   struct dmirror *dmirror)
-+					   struct dmirror *dmirror, bool no_large,
-+					   unsigned int *need_chunk,
-+					   bool *rearm_fail_alloc)
- {
- 	const unsigned long *src = args->src;
- 	unsigned long *dst = args->dst;
-@@ -861,6 +959,7 @@ static void dmirror_migrate_alloc_and_copy(struct migrate_vma *args,
- 		bool is_large = *src & MIGRATE_PFN_COMPOUND;
- 		int write = (*src & MIGRATE_PFN_WRITE) ? MIGRATE_PFN_WRITE : 0;
- 		unsigned long nr = 1;
-+		bool fail_alloc = false;
- 
- 		if (!(*src & MIGRATE_PFN_MIGRATE))
- 			goto next;
-@@ -877,9 +976,22 @@ static void dmirror_migrate_alloc_and_copy(struct migrate_vma *args,
- 
- 		if (dmirror->flags & HMM_DMIRROR_FLAG_FAIL_ALLOC) {
- 			dmirror->flags &= ~HMM_DMIRROR_FLAG_FAIL_ALLOC;
-+			fail_alloc = true;
- 			dpage = NULL;
--		} else
--			dpage = dmirror_devmem_alloc_page(dmirror, is_large);
-+		} else if (is_large && no_large) {
-+			dpage = NULL;
-+		} else {
-+			bool empty = false;
-+
-+			dpage = dmirror_devmem_alloc_page(dmirror, is_large,
-+							  &empty);
-+			if (empty) {
-+				/* Retried after a new chunk is allocated */
-+				*need_chunk |= is_large ? DMIRROR_NEED_FOLIOS :
-+							  DMIRROR_NEED_PAGES;
-+				goto next;
-+			}
-+		}
- 
- 		if (!dpage) {
- 			struct folio *folio;
-@@ -897,9 +1009,24 @@ static void dmirror_migrate_alloc_and_copy(struct migrate_vma *args,
- 				nr = folio_nr_pages(folio);
- 			}
- 
--			for (i = 0; i < nr && addr < args->end; i++) {
--				dpage = dmirror_devmem_alloc_page(dmirror, false);
-+			nr = min(nr, (args->end - addr) >> PAGE_SHIFT);
-+			dpage = dmirror_devmem_alloc_pages(dmirror, nr);
-+			if (IS_ERR_OR_NULL(dpage)) {
-+				/* Retried after a new chunk is allocated */
-+				if (!dpage) {
-+					*need_chunk |= DMIRROR_NEED_PAGES;
-+					/* Fail the huge page again on the retry */
-+					if (fail_alloc)
-+						*rearm_fail_alloc = true;
-+				}
-+				goto next;
-+			}
-+
-+			for (i = 0; i < nr; i++) {
-+				struct page *next_dpage;
-+
- 				rpage = BACKING_PAGE(dpage);
-+				next_dpage = rpage->zone_device_data;
- 				rpage->zone_device_data = dmirror;
- 
- 				*dst = migrate_pfn(page_to_pfn(dpage)) | write;
-@@ -909,6 +1036,7 @@ static void dmirror_migrate_alloc_and_copy(struct migrate_vma *args,
- 					copy_highpage(rpage, src_page);
- 				else
- 					clear_highpage(rpage);
-+				dpage = next_dpage;
- 				src++;
- 				dst++;
- 				addr += PAGE_SIZE;
-@@ -1310,6 +1438,9 @@ static int dmirror_migrate_to_device(struct dmirror *dmirror,
- 	int ret;
- 	unsigned long *src_pfns = NULL;
- 	unsigned long *dst_pfns = NULL;
-+	unsigned int need_chunk;
-+	bool no_large = false;
-+	bool rearm_fail_alloc;
- 
- 	start = cmd->addr;
- 	end = start + size;
-@@ -1350,10 +1481,32 @@ static int dmirror_migrate_to_device(struct dmirror *dmirror,
- 			goto out;
- 
- 		pr_debug("Migrating from sys mem to device mem\n");
--		dmirror_migrate_alloc_and_copy(&args, dmirror);
-+		need_chunk = 0;
-+		rearm_fail_alloc = false;
-+		dmirror_migrate_alloc_and_copy(&args, dmirror, no_large,
-+					       &need_chunk, &rearm_fail_alloc);
- 		migrate_vma_pages(&args);
- 		dmirror_migrate_finalize_and_map(&args, dmirror);
- 		migrate_vma_finalize(&args);
-+
-+		/*
-+		 * Out of free device pages: allocate a chunk without holding
-+		 * mmap_lock and retry the rest of this range.
-+		 */
-+		if (need_chunk) {
-+			bool retry;
-+
-+			mmap_read_unlock(mm);
-+			retry = dmirror_add_chunks(dmirror->mdevice, need_chunk,
-+						   &no_large);
-+			mmap_read_lock(mm);
-+			if (retry) {
-+				next = addr;
-+				if (rearm_fail_alloc)
-+					dmirror->flags |=
-+						HMM_DMIRROR_FLAG_FAIL_ALLOC;
-+			}
-+		}
- 	}
- 	mmap_read_unlock(mm);
- 	mmput(mm);
-@@ -1899,7 +2052,7 @@ static int dmirror_device_init(struct dmirror_device *mdevice, int id)
- 		goto put_device;
- 
- 	/* Build a list of free ZONE_DEVICE struct pages */
--	ret = dmirror_allocate_chunk(mdevice, NULL, false);
-+	ret = dmirror_allocate_chunk(mdevice, false);
- 	if (ret)
- 		goto put_device;
- 
--- 
-2.43.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] mshv_vtl: Manage per-CPU register page with its own
+ hotplug state
+To: Hardik Garg <hargar@linux.microsoft.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Michael Kelley <mhklinux@outlook.com>
+Cc: Saurabh Sengar <ssengar@linux.microsoft.com>,
+ linux-hyperv@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261214213358.547122-1-hargar@linux.microsoft.com>
+Content-Language: en-US
+From: Naman Jain <namjain@linux.microsoft.com>
+In-Reply-To: <20261214213358.547122-1-hargar@linux.microsoft.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
 
+
+On 12/15/2026 3:03 AM, Hardik Garg wrote:
+> When the hypervisor provides an intercept page, mshv_vtl_alloc_context()
+> sets up a register page on each CPU as it comes online. If allocating or
+> enabling the page fails, it only warns, and the CPU comes online without
+> a register page. The global mshv_has_reg_page is set as soon as setup
+> succeeds on any CPU, and MSHV_CAP_REGISTER_PAGE returns it to user
+> space. One flag cannot describe an operation that can succeed on some
+> CPUs and fail on others. User space checks the capability once and then
+> maps the register page of every CPU, so it gets SIGBUS on a CPU without
+> one. Commit 874194a8de75 ("mshv_vtl: Check per-CPU register page before
+> mmap") turned the NULL pointer dereference on that path into SIGBUS, but
+> the capability still reports a register page that a CPU does not have.
+> 
+> Move register-page setup to its own CPUHP_AP_ONLINE_DYN hotplug state
+> with startup and teardown callbacks, and track each CPU's overlay state
+> (disabled, enabled, or pinned):
+> 
+> - While the driver loads, a hypervisor that provides the intercept page
+>    may still reject HV_X64_REGISTER_REG_PAGE, and user space can fall
+>    back to hypercalls. If setup fails on any online CPU, the hotplug core
+>    rolls back earlier CPUs via teardown, which disables their overlays.
+>    Pages whose overlays were disabled are freed while any page whose
+>    disable hypercall failed stays pinned, the state is removed, and
+>    mshv_has_reg_page stays false. Drop the WARN() calls on setup failure
+>    so unsupported hypervisors do not trigger panic_on_warn, and log a
+>    single message on fallback.
+> - Only when every online CPU succeeds is mshv_has_reg_page published.
+>    After that, the state stays installed, so a CPU brought online later
+>    fails to come online if its register page cannot be set up. Reuse
+>    per_cpu->run in mshv_vtl_alloc_context() so retrying a failed online
+>    does not leak the previously allocated run page.
+> - On CPU offline after enablement, teardown marks the page no longer
+>    ready for new faults before disabling the overlay, and retains
+>    per_cpu->reg_page so existing user mappings keep their backing page
+>    and a CPU coming back online can reuse the same page. When the driver
+>    is removed or fails later in init (hv_vtl_remove_synic()), wait for
+>    in-flight faults via synchronize_rcu() before freeing disabled pages
+>    across all possible CPUs.
+> 
+> In mshv_vtl_fault(), check both mshv_has_reg_page and the per-CPU
+> enabled state (using acquire/release ordering) under an RCU read lock
+> before taking the page reference, and keep the NULL check for the
+> hotplug window.
+> 
+> Fixes: 7bfe3b8ea6e3 ("Drivers: hv: Introduce mshv_vtl driver")
+> Reported-by: Michael Kelley <mhklinux@outlook.com>
+> Closes: https://lore.kernel.org/all/SN6PR02MB4157E82658A24F00691EEC8BD4832@SN6PR02MB4157.namprd02.prod.outlook.com/
+> Link: https://lore.kernel.org/linux-hyperv/SN6PR02MB4157CF364DA2C0CC657A6DCBD450A@SN6PR02MB4157.namprd02.prod.outlook.com/
+> Signed-off-by: Hardik Garg <hargar@linux.microsoft.com>
+> ---
+
+The change broadly looks good to me. This has a lot of bits and pieces
+which I assume were added to address AI reviews on the original code.
+After this change, register page handling is now fatal in cases of
+failure, especially for downstream sidecar features. This is all OK. I
+would want to wait for Michael's review before we pick this up in
+Hyper-V tree.
+
+Acked-by: Naman Jain <namjain@linux.microsoft.com>
+
+Regards,
+Naman
