@@ -1,78 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.112
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324471;
-	b=EeQFj6VXe6jif6pJoMEVfIkuCvHY0sWXU/T/klOL1y/rNbczOa8CC5WUHw4Crij3QwXK
-	 dGclCrgn0ZsFa0PnxRlD1kWaILUK56NujzVWcgMO62yJ1ObWKUF2aRNiz4/JNlmLXy0iM
-	 fV+oNzYus6yVmhIBxO/kWzra2YsT4OsoqCvT6n7ZV6ck3t0MCQ88Y49p0qabSh5jHZyB7
-	 e/vUM3r+3szuE9OY2/re1LyuKvdu6GRMOijyDqSzs6+E9IpR4dvvpOt9WAoNrTQ/xdI92
-	 O7s6F5Ks+U6yacqD5oCJMgTkiyfKAJUu32+dBgZREvtUKls/7eZcDMreDAxMOUrBa6w==
+	t=1797324524;
+	b=AglAFckqFvoHR2O0w26ibzI5mBxG2xvXiExDIeI3EZitDzLrDCgAvb2rA9HtPpJah1br
+	 0sJlekXm/jrOtvFwIcLv6G0oLCqUve8Hb2Umd+wdxPevIg21vN8VN6UG8zhNmtC4uoXc+
+	 sxEIqkbG3kJPfyqoQEB2kYoRLNUUy8NUrvD50lMB49y3+ZJJMuGdy/v4jfzRHDwcjjAhG
+	 PFfnwdalKc9ggMZQ9Y7aIWrsE/4SFF5P37CM4bIYwbCIr8/gAiKVvtkttVHf0+C44wi++
+	 SEa4W0eKLBdfE6a3Yrao77APiee9o4waXAwqmSnU0mPAuMMCvB4jZgtmfjro5ogEdUA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324471;
-	h=DMARC-Filter:DKIM-Signature:X-Pm-Submission-Id:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=pljqiKovwRfjA0mm6dSw3pR9ixs8UVkJUIeYTxxU9SI=;
-	b=Mx0ST0mar/HZxpYC6Oi2ruQd9CQOJwhay3LvYOfR1Cf1XVUhdDBfsPjuhU92uErjVWXV
-	 5sQaIKAfLgOP3+weIA+en4+uPIFqb1TotxqqBiKhnVtxATORlEOKTSxZBUELmzT8djb7Y
-	 kaqYYnQ4jpWIGExuH1SX2T9unauO2VfjHr7qABZLI29RaOLe1A++jXmy98I4+1wzD94Ld
-	 Kcs+EJG61vnVZ2zyPPUwcvIiUh760WJT2AsL8lJsg0tTb9FzCsE7XnwS4b9rspmKEnJql
-	 CMAYuZQruyBN8tnSLtQWL2O2kzw0Vf8PrPq2QsDtV3pz73DhKS6qHxBdk2b72kD8QGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324524;
+	h=DMARC-Filter:DKIM-Signature:From:Date:To:X-Lms-Return-Path:
+	 X-Original-From:X-Mailer:Content-Type:Message-Id:Mime-Version:Subject:
+	 Content-Transfer-Encoding:Cc;
+	bh=Ow6f912uUIw4HxY+aR+gjbT9cjJu9+6jB8rF+T6jlAU=;
+	b=l6h59TlA9uusIxBbudw04QWuC1UKqvnQQLVAVsgqU/P4iey/HbVkjC6Q6m4UYKLXEVib
+	 qR1qIUen3O5TbIi55o39uWmtGZEwytIGc0vSvWJCrhmxa63nkrVr1vNcqFktm39+Ev+ri
+	 LpnNb7p1efBul0E+TpukXfGloOjCIaBYSnBj8Hr2QfwH2mpmmbxB3JlhnEAqtD8XvGXa5
+	 cT4f71pOYi/GLwJCUhHBPJ6i+nLivIZJguW8EQ6MT47L/Fw6GA68UlhwmOdOmdaQG8hlM
+	 bfQK3Gum50YCPIKsQFQR1oi2s+ud+U3PaAzJLdQT62x47SCjtoAYgbHlYozUrwRx+mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=onurozkan.dev;
-	spf=pass smtp.mailfrom=onurozkan.dev;
-	dkim=pass header.d=onurozkan.dev header.i=@onurozkan.dev header.a=rsa-sha256 header.s=protonmail2 header.b=GzxxgkKT;
-	arc=none smtp.remote-ip=185.70.43.170
-Received: from mail-43170.protonmail.ch (mail-43170.protonmail.ch [185.70.43.170])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=koWl57ld;
+	arc=none smtp.remote-ip=209.127.230.112
+Received: from va-1-112.ptr.blmpb.com (va-1-112.ptr.blmpb.com [209.127.230.112])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F943606A326
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:47:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7F943606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=onurozkan.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=onurozkan.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 005DA606A334
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:48:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 005DA606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=onurozkan.dev header.i=@onurozkan.dev header.a=rsa-sha256 header.s=protonmail2 header.b=GzxxgkKT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=onurozkan.dev;
-	s=protonmail2; t=1797324467; x=1797583667;
-	bh=pljqiKovwRfjA0mm6dSw3pR9ixs8UVkJUIeYTxxU9SI=;
-	h=From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:From:To:
-	 Cc:Date:Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=GzxxgkKTnUQVb1yYQi0+3S7Xh3B8U6Tr3Xuy1uILBwnCSt0cThcbolidgdwGbx5Jv
-	 j+Ydg8EV+snBpURcBuHyMR47pkfoJZSgnju+OjiTDpR3+Q+oVKN4jBEDD84i8QOJ0J
-	 d2hMdIwyxGzWorS3PuIaOBdF29ufLVPAh1KfZOVAwTuiS53tLuGjpkZ8b1F95i8zjN
-	 ek51IyWDWrDLFuStikLjupXVoaBp/FHFpt8YQLHm9XpbCjp1KN/dHWW1FoRbaC5Vm9
-	 gDpZdpYIhWhX4y1jNttWkVbdQScs2Bb/KtpUS3jWvHiz71qdjf+8X8SYfATDScUmPr
-	 eqGWSJDjOqP1w==
-X-Pm-Submission-Id: 4jpVzr3MM4z1DDLH
-From: =?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>
-To: Beata Michalska <beata.michalska@arm.com>
-Cc: rust-for-linux@vger.kernel.org,
-	lossin@kernel.org,
-	lyude@redhat.com,
-	ojeda@kernel.org,
-	alex.gaynor@gmail.com,
-	boqun.feng@gmail.com,
-	gary@garyguo.net,
-	a.hindborg@kernel.org,
-	aliceryhl@google.com,
-	tmgross@umich.edu,
-	dakr@kernel.org,
-	peterz@infradead.org,
-	mingo@redhat.com,
-	will@kernel.org,
-	longman@redhat.com,
-	felipe_life@live.com,
-	daniel@sedlak.dev,
-	daniel.almeida@collabora.com,
-	thomas.hellstrom@linux.intel.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v13 6/7] rust: ww_mutex: implement DynLockSet
-Date: Tue, 15 Dec 2026 11:47:33 +0300
-Message-ID: <20261215084734.96629-1-work@onurozkan.dev>
-X-Mailer: git-send-email 2.51.2
-In-Reply-To: <ayD8XE3adUO5G_4M@arm.com>
-References: <20261020153112.299745-1-work@onurozkan.dev> <20261020153112.299745-7-work@onurozkan.dev> <avTIMTuuFnxHhS74@arm.com> <20261112144158.278467-1-work@onurozkan.dev> <av7ur4dNCArFPTSY@arm.com> <20261211082319.61536-1-work@onurozkan.dev> <ayD8XE3adUO5G_4M@arm.com>
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=koWl57ld
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797324517; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=Ow6f912uUIw4HxY+aR+gjbT9cjJu9+6jB8rF+T6jlAU=;
+ b=koWl57ldijggPU4KLCNfPCX+PX+Z2nOFM55MwA6IRb1vtZMpldivb+XRPZJ8ZJfCHKBEm8
+ vOUbFw0Lsmylw23fEhgrFeYk2vEKNDFzW7OCtY+pZuAob1Aj2JLLTy5xWF3TwAI/uLV4fG
+ NselJORO9gEESdL7aPvigTHyyHSItUM5EdXSYRsGM0IHfJvxOswDIA/pPetrs2H5IpC6Ok
+ 7f++jeTZ/fYFDYPF78V3q6iwaymNKIeaz/v9AeosOYrQ0Zfo1/27/PJ6tpXa/nHtrsObZ6
+ At5A21nAVwPBD/WKcYY6YT+YWENpRqFnrP5UkU81FFBoW3rvkYFcn6+4QvOskQ==
+From: "Jiacheng Xu" <jiacheng.98@bytedance.com>
+Date: Tue, 15 Dec 2026 16:48:20 +0800
+To: <linux-raid@vger.kernel.org>
+X-Lms-Return-Path: <lba+26b20fee3+c8e7da+vger.kernel.org+jiacheng.98@bytedance.com>
+X-Original-From: Jiacheng Xu <jiacheng.98@bytedance.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+Content-Type: text/plain; charset=UTF-8
+Message-Id: <20261215084820.93010-1-jiacheng.98@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,305 +59,74 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+Subject: [PATCH v3] md: fix NULL pointer dereference in action_store()
+Content-Transfer-Encoding: 7bit
+Cc: "Jiacheng Xu" <jiacheng.98@bytedance.com>, "Song Liu" <song@kernel.org>, 
+	"Yu Kuai" <yukuai@fygo.io>, <linux-kernel@vger.kernel.org>, 
+	<stable@vger.kernel.org>
 
-On Tue, 15 Dec 2026 09:37:48 +0100=0D
-Beata Michalska <beata.michalska@arm.com> wrote:=0D
-=0D
-> On Fri, Dec 11, 2026 at 11:23:17AM +0300, Onur =C3=96zkan wrote:=0D
-> > On Thu, 19 Nov 2026 13:42:23 +0100=0D
-> > Beata Michalska <beata.michalska@arm.com> wrote:=0D
-> > =0D
-> > > Hi Onur,=0D
-> > > =0D
-> > > Apologies for late reply, got wrapped up in other things.=0D
-> > > =0D
-> > > On Thu, Nov 12, 2026 at 05:41:46PM +0300, Onur =C3=96zkan wrote:=0D
-> > > > On Wed, 11 Nov 2026 20:55:29 +0100=0D
-> > > > Beata Michalska <beata.michalska@arm.com> wrote:=0D
-> > > > =0D
-> > > > > Hi Onur,=0D
-> > > > > =0D
-> > > > > On Tue, Oct 20, 2026 at 06:29:42PM +0300, Onur =C3=96zkan wrote:=
-=0D
-> > > > > > DynLockSet is a high-level and safe API built on top of ww_mute=
-x=0D
-> > > > > > for dynamically discovered locks. It keeps acquired locks held,=
-=0D
-> > > > > > handles repeated objects and provides access to their data.=0D
-> > > > > > =0D
-> > > > > > When EDEADLK is hit it drops all held locks and waits for the=0D
-> > > > > > contended mutex. It then retries the given (by the user)=0D
-> > > > > > locking algorithm with that mutex held and the same acquire=0D
-> > > > > > context until it succeeds.=0D
-> > > > > > =0D
-> > > > > > Signed-off-by: Onur =C3=96zkan <work@onurozkan.dev>=0D
-> > > > > > ---=0D
-> > > > > >  rust/kernel/sync/lock/ww_mutex.rs             |   4 +=0D
-> > > > > >  .../sync/lock/ww_mutex/acquire_ctx_backoff.rs | 138 ++++++-=0D
-> > > > > >  .../kernel/sync/lock/ww_mutex/dyn_lock_set.rs | 351 ++++++++++=
-++++++++=0D
-> > > > > >  3 files changed, 489 insertions(+), 4 deletions(-)=0D
-> > > > > >  create mode 100644 rust/kernel/sync/lock/ww_mutex/dyn_lock_set=
-.rs=0D
-> > > > > > =0D
-> > > > > > diff --git a/rust/kernel/sync/lock/ww_mutex.rs b/rust/kernel/sy=
-nc/lock/ww_mutex.rs=0D
-> > > > > > index 2249214959b1c..fea2603d1bd1f 100644=0D
-> > > > > > --- a/rust/kernel/sync/lock/ww_mutex.rs=0D
-> > > > > > +++ b/rust/kernel/sync/lock/ww_mutex.rs=0D
-> > > > > > @@ -7,6 +7,8 @@=0D
-> > > > > >  //! [`AcquireCtx`] to track ordering and ensure forward progre=
-ss.=0D
-> > > > > >  //!=0D
-> > > > > >  //! [`ww_transaction`] provides automatic deadlock recovery fo=
-r ordinary guards.=0D
-> > > > > > +//! Use [`DynLockSet::ww_transaction`] for dynamically discove=
-red locks and=0D
-> > > > > > +//! separate acquisition and work callbacks.=0D
-> > > > > >  //!=0D
-> > > > > >  //! See srctree/Documentation/locking/ww-mutex-design.rst for =
-more details.=0D
-> > > > > >  =0D
-> > > > > > @@ -28,10 +30,12 @@=0D
-> > > > > >      AcquireCtxBackoff, //=0D
-> > > > > >  };=0D
-> > > > > >  pub use class::Class;=0D
-> > > > > > +pub use dyn_lock_set::DynLockSet;=0D
-> > > > > >  =0D
-> > > > > >  mod acquire_ctx;=0D
-> > > > > >  mod acquire_ctx_backoff;=0D
-> > > > > >  mod class;=0D
-> > > > > > +mod dyn_lock_set;=0D
-> > > > > >  =0D
-> > > > > >  /// A wound-wait (ww) mutex that is powered with deadlock avoi=
-dance=0D
-> > > > =0D
-> > > > [...]=0D
-> > > > =0D
-> > > > > > +=0D
-> > > > > > +    /// Acquires a dynamic set, retrying on deadlock then runs=
- `work` once.=0D
-> > > > > > +    ///=0D
-> > > > > > +    /// Each call releases existing locks and starts a new tra=
-nsaction. Retries keep=0D
-> > > > > > +    /// the same ticket. The set retains its allocation across=
- retries and calls.=0D
-> > > > > > +    ///=0D
-> > > > > > +    /// `work` runs once after acquisition and must not acquir=
-e more locks. Its errors=0D
-> > > > > > +    /// are returned without retrying. All locks and pending b=
-ackoff state are released=0D
-> > > > > > +    /// on return. The callbacks must not change the set's con=
-text or nest transactions=0D
-> > > > > > +    /// on that context.=0D
-> > > > > > +    ///=0D
-> > > > > > +    /// # Panics=0D
-> > > > > > +    ///=0D
-> > > > > > +    /// Panics if the context holds caller-owned locks outside=
- this set at a transaction=0D
-> > > > > > +    /// boundary, including forgotten guards.=0D
-> > > > > > +    ///=0D
-> > > > > > +    /// # Examples=0D
-> > > > > > +    ///=0D
-> > > > > > +    /// ```=0D
-> > > > > > +    /// use kernel::{=0D
-> > > > > > +    ///     define_ww_class,=0D
-> > > > > > +    ///     prelude::*,=0D
-> > > > > > +    ///     sync::lock::ww_mutex::{=0D
-> > > > > > +    ///         AcquireCtx,=0D
-> > > > > > +    ///         AcquireCtxBackoff,=0D
-> > > > > > +    ///         DynLockSet,=0D
-> > > > > > +    ///         Mutex, //=0D
-> > > > > > +    ///     }, //=0D
-> > > > > > +    /// };=0D
-> > > > > > +    /// use pin_init::stack_pin_init;=0D
-> > > > > > +    ///=0D
-> > > > > > +    /// define_ww_class!(CLASS);=0D
-> > > > > > +    ///=0D
-> > > > > > +    /// stack_pin_init!(let first =3D Mutex::new(1, &CLASS));=
-=0D
-> > > > > > +    /// stack_pin_init!(let second =3D Mutex::new(2, &CLASS));=
-=0D
-> > > > > > +    ///=0D
-> > > > > > +    /// stack_pin_init!(let acquire_ctx =3D AcquireCtx::new(&C=
-LASS));=0D
-> > > > > > +    /// let ctx =3D AcquireCtxBackoff::new(acquire_ctx.as_mut(=
-));=0D
-> > > > > > +    /// let mut set =3D DynLockSet::new(&ctx);=0D
-> > > > > > +    ///=0D
-> > > > > > +    /// set.ww_transaction(=0D
-> > > > > > +    ///     |set| {=0D
-> > > > > > +    ///         set.lock(&first)?;=0D
-> > > > > > +    ///=0D
-> > > > > > +    ///         if set.with_locked(&first, |value| *value > 0)=
-? {=0D
-> > > > > > +    ///             set.lock(&second)?;=0D
-> > > > > > +    ///         }=0D
-> > > > > > +    ///=0D
-> > > > > > +    ///         Ok(())=0D
-> > > > > > +    ///     },=0D
-> > > > > > +    ///     |set| set.with_locked(&first, |value| *value +=3D =
-1),=0D
-> > > > > > +    /// )?;=0D
-> > > > > > +    /// # Ok::<(), Error>(())=0D
-> > > > > > +    /// ```=0D
-> > > > > > +    pub fn ww_transaction<R>(=0D
-> > > > > > +        &mut self,=0D
-> > > > > > +        mut acquire: impl FnMut(&mut Self) -> Result,=0D
-> > > > > > +        work: impl FnOnce(&mut Self) -> Result<R>,=0D
-> > > > > > +    ) -> Result<R> {=0D
-> > > > > So I have been pondering a bit on that one, in a context of drm_e=
-xec and=0D
-> > > > > potentially having a Rust version of drm_gpuvm_exec_lock & co, an=
-d I'm having=0D
-> > > > > some doubts really. The `drm_exec` implementation, apart from loc=
-king and=0D
-> > > > > reserving fences, also plays with the `drm_gem_object` reference =
-counting.=0D
-> > > > > The `drm_exec` pairs each tracked lock with a GEM reference and r=
-eleases both=0D
-> > > > > during backoff or cleanup. Proposed implementation makes it rathe=
-r cumbersome=0D
-> > > > > to drop the reference when unlocking the mutex on a rollback (or =
-backoff in=0D
-> > > > > this series terminology). I assume that would require some sort o=
-f extension=0D
-> > > > > to the `DynLockSet` ? Or am I missing smth ?=0D
-> > > > > =0D
-> > > > > ---=0D
-> > > > > BR=0D
-> > > > > Beata=0D
-> > > > =0D
-> > > > Current API tracks the locks but leaves ownership of the objects to=
- the caller=0D
-> > > > and, yes, we need some sort of extension on DynLockSet probably tog=
-ether with=0D
-> > > > AcqureCtx and its wrapper type.=0D
-> > > > =0D
-> > > > Does current API limit your GPUVM use case? Could you share an exam=
-ple of the=0D
-> > > > flow you need? I would be happy to extend the API if that's needed.=
-=0D
-> > > > =0D
-> > > =0D
-> > > So what I have been looking into, is locking selected BO's - which is=
- where the=0D
-> > > `DynLockSet` comes into play. The tricky bit is when we need/should p=
-air each=0D
-> > > lock taken with bumped reference count on the object itself, and drop=
- that=0D
-> > > reference on releasing the lock. And as the first step is pretty=0D
-> > > straightforward, the second is the one that needs a bit of attention.=
-=0D
-> > > That said, It has been suggested (credits for Gary) that we could sim=
-ply=0D
-> > > bump the reference count before entering the retry loop, so we do not=
- have to go=0D
-> > > back and forth on each retry.=0D
-> > > I still need to explore the viability of this approach but it looks l=
-ike it is=0D
-> > > worth the shot.=0D
-> > > =0D
-> > > ---=0D
-> > > BR=0D
-> > > Beata=0D
-> > =0D
-> > Hi Beata,=0D
-> > =0D
-> =0D
-> Hi=0D
-> =0D
-> Still in the prototyping phase, with progress largely governed by the=0D
-> availability of the rather finite resource that is time.=0D
-> =0D
-> I'll share an update once there is something of technical substance to di=
-scuss.=0D
-> At this point, I don't anticipate needing any further changes to the ww_m=
-utex=0D
-> implementation itself.=0D
-> =0D
-> That said, one question has come up in the course of prototyping: is ther=
-e=0D
-> a particular reason why DynLockSet does not support interruptible locking=
-?=0D
-=0D
-Earlier versions supported it, we decided to drop it because we didn't have=
- a=0D
-usecase for it.=0D
-=0D
-I would be happy to re-introduce it if you need that feature.=0D
-=0D
-- Onur=0D
-=0D
-> =0D
-> ---=0D
-> Best Regards=0D
-> Beata=0D
-> > Is there any update regarding to the ww_mutex usage on GPUVM work?=0D
-> > =0D
-> > - Onur=0D
-> > =0D
-> > > > Thanks,=0D
-> > > > Onur=0D
-> > > > =0D
-> > > > > =0D
-> > > > > > +        let ctx =3D self.ctx;=0D
-> > > > > > +        self.clear();=0D
-> > > > > > +        ctx.restart();=0D
-> > > > > > +=0D
-> > > > > > +        let result =3D retry(ctx, || {=0D
-> > > > > > +            if let Some(guard) =3D self.ctx.take_contended_gua=
-rd() {=0D
-> > > > > > +                self.add_guard(guard)?;=0D
-> > > > > > +            }=0D
-> > > > > > +=0D
-> > > > > > +            let result =3D acquire(self);=0D
-> > > > > > +            if result.is_err() {=0D
-> > > > > > +                self.clear();=0D
-> > > > > > +            }=0D
-> > > > > > +=0D
-> > > > > > +            result=0D
-> > > > > > +        });=0D
-> > > > > > +=0D
-> > > > > > +        let result =3D result.and_then(|()| work(self));=0D
-> > > > > > +=0D
-> > > > > > +        self.clear();=0D
-> > > > > > +        ctx.clear_backoff();=0D
-> > > > > > +        ctx.assert_no_locks_held();=0D
-> > > > > > +=0D
-> > > > > > +        result=0D
-> > > > > > +    }=0D
-> > > > > > +=0D
-> > > > =0D
-> > > > [...]=0D
-> > > > =0D
-> > > > > > +=0D
-> > > > > > +        assert_eq!(set.with_locked(&mutex, |v| *v), Err(EINVAL=
-));=0D
-> > > > > > +=0D
-> > > > > > +        Ok(())=0D
-> > > > > > +    }=0D
-> > > > > > +=0D
-> > > > > > +    #[test]=0D
-> > > > > > +    fn test_class_mismatch() -> Result {=0D
-> > > > > > +        stack_pin_init!(let mutex =3D Mutex::new(5, &TEST_WOUN=
-D_WAIT_CLASS));=0D
-> > > > > > +        stack_pin_init!(let acquire_ctx =3D AcquireCtx::new(&T=
-EST_WAIT_DIE_CLASS));=0D
-> > > > > > +        let ctx =3D AcquireCtxBackoff::new(acquire_ctx.as_mut(=
-));=0D
-> > > > > > +        let mut set =3D DynLockSet::new(&ctx);=0D
-> > > > > > +=0D
-> > > > > > +        assert_eq!(set.lock(&mutex), Err(EINVAL));=0D
-> > > > > > +        assert!(!mutex.is_locked());=0D
-> > > > > > +=0D
-> > > > > > +        Ok(())=0D
-> > > > > > +    }=0D
-> > > > > > +}=0D
-> > > > > > -- =0D
-> > > > > > 2.51.2=0D
-> > > > > > =0D
-> > > > > > =0D
+Writing "reshape" to /sys/block/mdX/md/sync_action while the array is
+being stopped can dereference a NULL mddev->pers.
+
+action_store() originally checked mddev->pers before taking reconfig_mutex
+and, for reshape, suspended the array before taking the lock. If
+do_md_stop() gets the lock first, __md_stop() clears mddev->pers before the
+writer acquires the lock. With the default legacy_async_del_gendisk mode,
+MD_DELETED is not set, so mddev_lock() succeeds and mddev_start_reshape()
+dereferences the NULL pointer.
+
+A concurrent level_store() can also replace the personality with raid0
+while action_store() waits for reconfig_mutex. In that case, mddev->pers
+remains non-NULL but sync_request is NULL, so action_store() must not
+modify recovery state on the non-redundant array.
+
+Re-check mddev->pers and ->sync_request after taking reconfig_mutex and
+return -ENODEV for a stopped array or -EINVAL for an array without sync
+support. Use the existing out path so a reshape operation resumes the
+array before returning.
+
+Fixes: 6791875e2e53 ("md: make reconfig_mutex optional for writes to md sysfs files.")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jiacheng Xu <jiacheng.98@bytedance.com>
+---
+Changes in v3:
+- Move the mddev->pers and sync_request checks under reconfig_mutex.
+- Return -ENODEV for a stopped array and -EINVAL without sync support.
+
+ drivers/md/md.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index 680b34a63cb3d..ab734e3a48ce3 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -5272,9 +5272,6 @@ action_store(struct mddev *mddev, const char *page, size_t len)
+ 	int ret;
+ 	enum sync_action action;
+ 
+-	if (!mddev->pers || !mddev->pers->sync_request)
+-		return -EINVAL;
+-
+ 	action = md_sync_action_by_name(page);
+ 	if (action == ACTION_RESHAPE) {
+ 		ret = mddev_suspend(mddev, true);
+@@ -5292,6 +5289,16 @@ retry:
+ 		return ret;
+ 	}
+ 
++	/*
++	 * The array can be stopped or taken over while we are waiting for
++	 * reconfig_mutex. Re-check mddev->pers and ->sync_request after
++	 * taking the lock so the state is stable for the operation below.
++	 */
++	if (!mddev->pers || !mddev->pers->sync_request) {
++		ret = mddev->pers ? -EINVAL : -ENODEV;
++		goto out;
++	}
++
+ 	if (work_busy(&mddev->sync_work)) {
+ 		mddev_unlock(mddev);
+ 		goto retry;
+
+base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
