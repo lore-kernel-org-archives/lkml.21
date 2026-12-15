@@ -1,111 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349538;
-	b=yut2+I77XO1KREfZXyCQs4vIJiGZU8eE08xZv94/Cxq2COOV+GgPEsO+Eqc3N2uKmCGC
-	 sFyBqdDaUo8D6bm53zOmf2e640JU9n3R/ZcWAbml8/yddMuS7gEtG99WGmDzYohWlj3Zs
-	 IH2v/+ZMFpNOTW3QpPNEnw6N58qAkst7iLx8beGWPIBxdqm/6ph/fe+wKbnHywHBw1o3b
-	 //kge9z+/P/mNMQFM10zSN3rMJ2vvRG3KV+Ek7qaJEeEONyrR9Jo5Fl3JXOKpaF/xQp95
-	 TwyQwV71LTD45B1Ie5vaijHUDYgRIGCh4OqecyCLAlgbqGdkjI4XbvZSL5uDuaFI94A==
+	t=1797349604;
+	b=VvhG55k4WWtBshie5BP93NCu47Rtx8fPcJb9Bd72iJNK0Uf9gJ/pi/HqMO3+6dlvrMnX
+	 qiWh4800Vt9QPqG3RwUQ2lpGFyWi9lJMhuthWYlLTdksf2E4EhqnLIvjG1JZuNZLMRov8
+	 hJxWPwUl9ouKmziaTfpQpibzIDOmCQOFf5AssT9Dq61kjV+ATEzbqC+iD8a9EWFhtqDBG
+	 v5CVcU2MbYbXZXgF9QTj4fGFq6WHbWosvPiI2SjcqFQ2Y6RqNTUlnR7ymaMMuJYFejF4f
+	 1Cb3SoCmae/y8DMBZhd6X5UF/ebN/bbgVM0wlyq8htATvRLhSsLBthdOaHCDh5h1UkQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349538;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=fK2StTnocB+QmdhBd4plH3ksFGKxNIS5ZgbfpkqD4TA=;
-	b=LO31oE9NK48W/6aUrKKlR64btG7bbrr+6kYyi/oEbTzHhTYNaqTQiMG8nD4kayTXULhz
-	 xPInk7fs23Z9WMOgyUIb50nMsgdGVkQJOqkMHovUkS/nir5UQmiewZ01xQn/NSd99QQSB
-	 ZPO5Zy7EyGqWAIIlaPzvSi1eLXXatDnO9oVwSDYCiLKp7A3l0+ce7ZINEzAbTX+xIgrDM
-	 qQy5thF73hE3zulRBTteY8OAXmaTRzksBXXG1s27vdpjBN7QVoqhO9vI01Z0c+QvSCELA
-	 mZkl+q1bC40h14aTMu049VSeaK3SXaxrJBwD4kJS2e8mFWx3vxBVjmRpJ4IScJuvBzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349604;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=Zq+tVcR8H22Zrb1edlQyQ6lPwJrTsI7GFE80Z6w8SO4=;
+	b=WY5rnFlYqNRMEUB3aoaBDst+3ou3D1+7XHEgYN+EPgQxY6hM7+JoSgDaGX5nbS+WcaFu
+	 /BdyEddKBY2di8jnQ1n26br/5nU0AYxwBSQBXsZiRKAzcLz1OkparzRAf40+QCNqrDqkX
+	 8HFNmCdSfIy6/XkOA1LLn3J4SnCM09jfyxs0vg7UnsUuUtOCge78Gq4kBve4ylRBYnpk3
+	 UgdJwowsjWxg5WLlyDR1z5O+v/noJZus91eQPkVqk1nTQI/Dkjb//KBUDeCabw22M0EQy
+	 rmbFanLuiU5GXiJC7DA91Z2II2goT5/0X5+QknVdVcN7qME5uJmPBD25s8DlUh3j8HQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WuvRhM3J;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iMmcnPzc;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.137
+Received: from mail-oo2-f9.google.com (mail-oo2-f9.google.com [74.125.231.137])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FBDC606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:45:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FBDC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=WuvRhM3J;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=iMmcnPzc
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD1CSd2602842
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:45:36 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=fK2StTnocB+QmdhBd4plH3
-	ksFGKxNIS5ZgbfpkqD4TA=; b=WuvRhM3JOj2lb2ll07G/+gBDXgYpzXkM+Jq08z
-	u9KRwt9XZ0L7Py1hxJ+laJB4deva95NerH4BQViB99VoWhD2ZwpHBi6XMrj7urm9
-	Z9Af8EzSS4ptRSk+Wsc8s2jSSDBTDQlk8ANvtv+blCqi6+2+uSqiC3P2VL8Mokon
-	q/ejZtk7ytvvH1TYu0CfxhPBsHULNgZNZBwTd3LxkMbNThYIf2dQf5lGFPfST7p6
-	y5uboQiTXHpmJRdAGeG5NhA7n4Fq+o5Ty2qPpk1LlSX6qdvD4PPkRG1EGxDVDQWr
-	yHeSaOL2jmwKJK50Wuer9bqTyM+WlS1ZsWtMt/p8QlgsoCsQ==
-Received: from mail-ua1-f69.google.com (mail-ua1-f69.google.com [209.85.222.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk0ma2c31-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:45:36 +0000 (GMT)
-Received: by mail-ua1-f69.google.com with SMTP id a1e0cc1a2514c-990ca9607c3so370692241.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:45:36 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797349536; x=1797954336; darn=vger.kernel.org;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=fK2StTnocB+QmdhBd4plH3ksFGKxNIS5ZgbfpkqD4TA=;
-        b=iMmcnPzcWo8EqtnWB150PNIhUNjwCTtVSFoBcW7wgg2G83NgfhicZgv3EJQZIhWoVg
-         Dt3LVWnVCeloD6Wf0Chvb9uMvVqwmAmlrcgRDbrn5RfLQL/ETxkHo3D/imsdfpUPUWwf
-         YQZh9E4Wf//ywGqy3YlZD3p+CWFRjv++Il1qSjlNukFodnRR/5X78NvXc1KHXyE+vceU
-         Mde6N0zp6gqIPm4WKju+SObDIhqcxsDivzPXTziSJcIWL1tDg9tumyBgyKTptVsUDqwv
-         aS0OcABCzYeei3PzOIiNhuiNmLhLuWnTySnuTaiTxsUng5jxahyeHFwflBOxAgzali0T
-         xJdQ==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51B43606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:46:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 51B43606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f9.google.com with SMTP id 006d021491bc7-71bc47a6759so202925eaf.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:46:44 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797349536; x=1797954336;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=fK2StTnocB+QmdhBd4plH3ksFGKxNIS5ZgbfpkqD4TA=;
-        b=XsVNax+0gfWzGo0Woiz3wAWKsex1Cl1Pk7JkGyb5fNj4mZtCbLeDb9wOQksWDq+myH
-         vd8mPk67oRcycttnpYAzqaA929y/KFhNPAcyON3vNLV/HIo0r3rP6yXou2D/mkeXelyu
-         ZiQysuoMziS/PfENTogzsnt+k3lDW9UbmsEfgWTs0Z75rCornhlnSSDXLKWaER2l1D2i
-         0J1o65gmvmelTVczh4tiIDue6baEmXL/3FrSU1rAPl3PcCShPRCq5GjAhOElLEIvlx8N
-         aNMMblmkABHFMEv22cqBt1EJIlp8OKNPHa1Xj2NWg2ewtFZLK9dSkxDvPIgg+dGFcZiB
-         5AWg==
-X-Forwarded-Encrypted: i=1; AL+hErGH+OUlVh9+dUdBCd+nnDpUj0+lq8DzybGYP3yGi4sUfuTQoeM8nrqVyON9KsWqVvtgCK4/awtpV9qRf3E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2tmvTQR9hlZwpgmz1sPWXI9vBbt5q/GPbTOyBvimtZ0HAm30B
-	W+KtwoA14NoeHXQzcyW+swfzx+YpeNnGFwEXzTEy5Otospo/g5sTtGJZBogRnzxpaewR4ZcXTGe
-	wA33HbqyweLQFxDMiv26vR0VDBuPqRkACFZOMZj7k62rdFyyLHAjLvl64hn9yEkvwTgC9img5ZM
-	s=
-X-Gm-Gg: AZFdTZd4CiBXO0Krszihqa6kqCTxWHtsSfk+t9oyTR8JSIINFXf9kVoI5zivwon/ksm
-	S6r20833TgVwavUTDuEHA1qweoCp/hICBCiqhUsaFPWPVHfTiiBR9fo4M+fUfgawt0QvHyXMxze
-	iP8JAEiaRvksNh+EpHRfX/wkaI4n6HXwBZB9DsaEHvGVyTilV37E4QFdfandx2Z6o3B/eJ4RvNQ
-	Sxs7H/Eal/4fkXmp8oKHkdM4i9anR01NSbIIyNXaRprTpifpFpQQOwAgPWB58kpPXnkEjODD2zs
-	bT6FIWuIejWymz8xt1Wzn33h0BgWuKzWZX2N9MTzcXgxivlxaLNiqaadw+ZL9AMM5lmUSlVOI3c
-	d19F85VYJXLcrR11MVG/33BklAAySRS0Mw4ViWjKOeqRN1Ldw1eymHPg5E9Nf2nSIo9o7Vd3Osy
-	OHMbNQ6D8BplhCXktOxkwvOv+c0ReP27InEFk2+ozpyUp3UQ3nij01qWWwsCsbcNiZtTcDM836
-X-Received: by 2002:a05:6102:148a:b0:7c3:881f:b775 with SMTP id ada2fe7eead31-7dbbf36cac7mr1128800137.24.1797349535453;
-        Tue, 15 Dec 2026 07:45:35 -0800 (PST)
-X-Received: by 2002:a05:6102:148a:b0:7c3:881f:b775 with SMTP id ada2fe7eead31-7dbbf36cac7mr1128780137.24.1797349534915;
-        Tue, 15 Dec 2026 07:45:34 -0800 (PST)
-Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c5403f2a07sm555288e87.28.2026.12.15.07.45.33
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 07:45:33 -0800 (PST)
-From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 17:45:29 +0200
-Subject: [PATCH v3] dt-bindings: power: qcom,rpmhpd: drop duplicate defines
+        d=1e100.net; s=20260707; t=1797349603; x=1797954403;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Zq+tVcR8H22Zrb1edlQyQ6lPwJrTsI7GFE80Z6w8SO4=;
+        b=iXMciMTJRpAdDtECzCNeHG1xBf+HRxUJLbGAYxAWU+LrzCEBILrw9uAwOHE+wW0904
+         Djucv4LSXzSLR9WWy/UqTlsZa+wrczGhKcICLjjs8YZGajNa1LZar7IWfaRBty9WB68j
+         tz4vPxQP/Y1VLZuixLB6/X22MjccH1FZpKDjHYXZEtUL3iyj+3reveKk/UKJsYeEH97+
+         sLK94d+1lMCRw+P7gaiL4WxccOE5by9aYirfdzotGtOT5Dp5DKaxnDoxZtX8vbY8CdGM
+         MrFBuVmLkph2Kp61wxqABANibiL956UfMBjzhRCvz5hb9qzhYCCFGkT8IJ+L9tRwfS95
+         jLlw==
+X-Forwarded-Encrypted: i=1; AL+hErGvCIFF428Ee+rDvFMmDSz4VYm73ABWcUj8Rjcpnxkl2yOIMl03eq8HXVy569bdWqu8FLIHKkewOOKKNlA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEPHvE7mzIeVWU+Y+9xzT4Z1bFUuodd6SG8OcMERYhxMVA2fD8E
+	lEjunJR9xaupt8ZJiYXZrPJYgcaGAMIiNGVjfKLvUbh2APWWsURb+VB9xveK941RtPvRRIUUgR3
+	RPcS0iGknWG1g/22nkhkb46jlx88liw82ukgkbQD69++AYHAF4dKnWR034yA=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,156 +58,402 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-rpmhpd-drop-v3-1-5926e23c4f8f@oss.qualcomm.com>
-X-B4-Tracking: v=1; b=H4sIAJhgIWsC/23OwQ6CMAwG4FchO1uyDobgyfcwHgYUWRQ2N50aw
- rs7SPSil7/5m/RLJ+bJafJsl0zMUdBemzGWbJOwplfjiUC3sTPBhUSBCM4OvW2hdcZCx0WVNzk
- KWdQsXlhHnX6u2uEYe6/9zbjXigdctqvDt1iCo4dx5w8XR8yAwIGobRTykmTO98b79HpXl8YMQ
- xqDLWwQX+rnpSAAQRYVSSpVneXqDzHP8xte3JBT+AAAAA==
-X-Change-ID: 20251211-rpmhpd-drop-f0294c41256b
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2787;
- i=dmitry.baryshkov@oss.qualcomm.com; h=from:subject:message-id;
- bh=JfS9wUDna1H8M4yfjcjBz/dQG6CA7B22cH38rA4CWS4=;
- b=owEBbQGS/pANAwAKAYs8ij4CKSjVAcsmYgBrIWCb9SRQcTgrcKeY+As+3evyTZQQWzYrb0GNH
- Zp91YGMw0qJATMEAAEKAB0WIQRMcISVXLJjVvC4lX+LPIo+Aiko1QUCayFgmwAKCRCLPIo+Aiko
- 1TDcB/9vplqYdngYK/0K6Kq3L8tjYaLEnBVAB9PlQ7r/+AgSKFibx/S1W20jwq6pzl5EJeiu5e7
- hsUElxjpFm78306jt/6N1qDNvk7/bZ28YkktBdTUlUOj14QuAOXRatsDrIfVzogqxK5D0qey5G5
- DzEhaH0g6ALKzif+p3ddb4xDNcByKT3Ep89Ghnr/nGzxd8PyDVmY+aDn+zmerWLxYLskuPgrJli
- Z36KNoA3X/kfKmW2C0wpgsn6uTY8LP5Jrhmk4yyfiL67rYSyktETkb0KNwnpcr6SLmaVynLEVqj
- u9gMKPcVXMIe0ZEo8oz0gd8imfVUUqjbh3UjzRSBdhmfd6eZ
-X-Developer-Key: i=dmitry.baryshkov@oss.qualcomm.com; a=openpgp;
- fpr=8F88381DD5C873E4AE487DA5199BF1243632046A
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MiBTYWx0ZWRfX0bH7lAT5XkxU
- EZ91acko+uaMlz0LRPBN9ywidHCaNMFToFpu1hwiEestTMBxm8Wk8b5wQJyBhUyT3wwp34Xkz8E
- RvGFiwDF/otuf449aNAKZDE3WhsHuhA=
-X-Proofpoint-GUID: UhYjDo5_8F5ZXljrCui54aHTvJItCJFe
-X-Authority-Analysis: v=2.4 cv=Qu/LTlyd c=1 sm=1 tr=0 ts=6b2160a0 cx=c_pps
- a=UbhLPJ621ZpgOD2l3yZY1w==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=VwQbUJbxAAAA:8
- a=EUspDBNiAAAA:8 a=9tJH_HAqCXgXZ5q4hMEA:9 a=QEXdDO2ut3YA:10
- a=TOPH6uDL9cOC6tEoww4z:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MiBTYWx0ZWRfX4yGUUFbIacRQ
- ejyAMKWuSsPaq34q8aEfqQOm06cb/ZP//a2Hs9Hq5rpUog02OPdoM1GywYZe/pq0kpr/QBSipee
- GeAZoP43jW1EX/RRnd0lj3LU8CsxeKoaJjUINw6ruWOYmfFUUBEMxmHdywJkqhbt0IHgIgHnk1U
- hmtaPKxxwVllZvLId0PznktJuzLmRY7maj62dd9X74Igt97wDcTCXwuFz1R3KlJ5AcvQqeEM/Vs
- 6kW91jdPWGb8RG/spCJndNNFKr3X1g0N4ClXomExaZG/NZ+sjxp2j1G5bqKaW6iyWDF5n7O+O80
- shMlY6WlvzCyOQW3H5R5UJStMr0guXwKKIqSl0bQRLD0B91DpIHJxdfuFHw3RcwuzP/fOjOX6Wq
- uAMSnYfn1c+EFIVnbawWtx3yHdAeGoF1y32TVEk5tLdMKKGZWkvULfGAehqiwn8daZTHSVtxIH/
- zQkBFsAQmpYVQHtRvGA==
-X-Proofpoint-ORIG-GUID: UhYjDo5_8F5ZXljrCui54aHTvJItCJFe
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 clxscore=1015 suspectscore=0 malwarescore=0 priorityscore=1501
- adultscore=0 impostorscore=0 bulkscore=0 spamscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150062
+X-Received: by 2002:a05:6820:209:b0:6b3:752a:53c9 with SMTP id
+ 006d021491bc7-71c621f1c80mr9695595eaf.2.1797349603199; Tue, 15 Dec 2026
+ 07:46:43 -0800 (PST)
+Date: Tue, 15 Dec 2026 07:46:43 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2160e3.7c4039fe.7e963.0177.GAE@google.com>
+Subject: [syzbot] [nbd?] possible deadlock in hugetlb_vma_lock_read (3)
+From: syzbot <syzbot+31ecad7f62245b251cc1@syzkaller.appspotmail.com>
+To: akpm@linux-foundation.org, axboe@kernel.dk, david@kernel.org, 
+	edumazet@google.com, jannh@google.com, josef@toxicpanda.com, 
+	kartikey406@gmail.com, liam@infradead.org, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, ljs@kernel.org, 
+	nbd@other.debian.org, pfalcato@suse.de, shakeel.butt@linux.dev, 
+	surenb@google.com, syzkaller-bugs@googlegroups.com, vbabka@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-In order to prevent further confusion, drop SoC-specific defines for
-power domain indices for platforms which were converted to use
-RPMHPD_foo indices.
+Hello,
 
-Reviewed-by: Bjorn Andersson <andersson@kernel.org>
-Acked-by: Rob Herring (Arm) <robh@kernel.org>
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Signed-off-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+syzbot found the following issue on:
+
+HEAD commit:    09a36f3815fa Merge tag 'for-7.4-rc6-tag' of git://git.kern..
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=1338f97d580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=ff415f413a452da2
+dashboard link: https://syzkaller.appspot.com/bug?extid=31ecad7f62245b251cc1
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+
+Unfortunately, I don't have any reproducer for this issue yet.
+
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/b5d34cf780bb/disk-09a36f38.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/a6ed15f194ff/vmlinux-09a36f38.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/629a8308bae2/bzImage-09a36f38.xz
+
+The issue was bisected by AI to:
+
+commit 9280e6edf65662b6aafc8b704ad065b54c08b519
+Author: Deepanshu Kartikey <kartikey406@gmail.com>
+Date:   Sun Jun 21 23:52:55 2026 +0000
+
+    nbd: don't warn when reclassifying a busy socket lock
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=2c960349-d757-4a48-b6ae-bee14d0441de
+
+AI-generated root cause summary:
+Lockdep detects a circular locking dependency (&vma_lock->rw_sema -> fs_reclaim
+-> q->q_usage_counter -> q->elevator_lock -> set->srcu -> cmd->lock ->
+nsock->tx_lock -> sk_lock-AF_INET6 -> &mm->mmap_lock -> vm_lock ->
+&vma_lock->rw_sema) because drivers/block/nbd.c fails to reliably isolate its
+socket lockdep class from user-space sockets. In nbd_add_socket() and
+nbd_genl_reconnect_sock_cb(), nbd_reclassify_socket() silently returns without
+reclassifying the socket if !sock_allow_reclassification(sk) (for example, when
+another thread holds lock_sock() or softirq holds bh_lock_sock() on the
+user-supplied fd), leaving the NBD socket with the generic sk_lock-AF_INET6
+class. Consequently, lockdep conflates NBD's socket lock (acquired under
+nsock->tx_lock in nbd_mark_nsock_dead() / nbd_send_cmd()) with user-space socket
+syscalls (such as rawv6_sendmsg() faulting on user memory under
+sk_lock-AF_INET6). Moreover, because userspace retains the socket fd, concurrent
+user-space socket operations faulting on user memory can trigger a real deadlock
+with NBD block I/O during memory reclaim.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=31ecad7f62245b251cc1
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+31ecad7f62245b251cc1@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 9280e6edf656 ("nbd: don't warn when reclassifying a busy socket lock")
+
+======================================================
+WARNING: possible circular locking dependency detected
+syzkaller #0 Tainted: G             L     
+------------------------------------------------------
+syz.2.6612/28908 is trying to acquire lock:
+ffff88804f10cd70 (&vma_lock->rw_sema){++++}-{4:4}, at: hugetlb_vma_lock_read+0xaa/0x120 mm/hugetlb.c:314
+
+but task is already holding lock:
+ffff88804029f948 (vm_lock){++++}-{0:0}, at: lock_vma_under_rcu+0x11d/0x590 mm/mmap_lock.c:338
+
+which lock already depends on the new lock.
+
+
+the existing dependency chain (in reverse order) is:
+
+-> #9 (vm_lock){++++}-{0:0}:
+       lock_acquire kernel/locking/lockdep.c:5942 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
+       __vma_start_exclude_readers+0x2b4/0x870 mm/mmap_lock.c:124
+       __vma_start_write+0x11c/0x280 mm/mmap_lock.c:147
+       vma_start_write include/linux/mmap_lock.h:324 [inline]
+       mprotect_fixup+0x3f1/0x1340 mm/mprotect.c:835
+       setup_arg_pages+0x676/0xd60 fs/exec.c:675
+       load_elf_binary+0x670/0x51d0 fs/binfmt_elf.c:1028
+       search_binary_handler fs/exec.c:1777 [inline]
+       exec_binprm fs/exec.c:1809 [inline]
+       bprm_execve fs/exec.c:1865 [inline]
+       bprm_execve+0x8cd/0x1940 fs/exec.c:1841
+       kernel_execve+0x31e/0x3a0 fs/exec.c:2009
+       try_to_run_init_process+0x14/0x60 init/main.c:1561
+       kernel_init+0x141/0x1e0 init/main.c:1691
+       ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #8 (&mm->mmap_lock){++++}-{4:4}:
+       lock_acquire kernel/locking/lockdep.c:5942 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
+       __might_fault+0xde/0x140 mm/memory.c:7602
+       _inline_copy_from_user include/linux/uaccess.h:169 [inline]
+       _copy_from_user+0x29/0xd0 lib/usercopy.c:18
+       copy_from_user include/linux/uaccess.h:222 [inline]
+       csum_and_copy_from_user include/net/checksum.h:31 [inline]
+       copy_from_user_iter_csum net/core/skbuff.c:7806 [inline]
+       iterate_ubuf include/linux/iov_iter.h:30 [inline]
+       iterate_and_advance2 include/linux/iov_iter.h:302 [inline]
+       csum_and_copy_from_iter_full+0x21a/0x1fe0 net/core/skbuff.c:7818
+       ip_generic_getfrag+0x172/0x270 net/ipv4/ip_output.c:957
+       raw6_getfrag+0x22c/0x290 net/ipv6/raw.c:743
+       __ip6_append_data+0x3f85/0x4ad0 net/ipv6/ip6_output.c:1751
+       ip6_append_data net/ipv6/ip6_output.c:1904 [inline]
+       ip6_append_data+0x10b/0x410 net/ipv6/ip6_output.c:1873
+       rawv6_sendmsg+0x1696/0x4680 net/ipv6/raw.c:922
+       inet_sendmsg+0x11c/0x140 net/ipv4/af_inet.c:866
+       sock_sendmsg_nosec net/socket.c:798 [inline]
+       __sock_sendmsg net/socket.c:816 [inline]
+       ____sys_sendmsg+0x9a0/0xb90 net/socket.c:2711
+       ___sys_sendmsg+0x208/0x270 net/socket.c:2768
+       __sys_sendmsg+0x166/0x220 net/socket.c:2800
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #7 (sk_lock-AF_INET6){+.+.}-{0:0}:
+       lock_acquire kernel/locking/lockdep.c:5942 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
+       lock_sock_nested+0x41/0xf0 net/core/sock.c:3914
+       lock_sock include/net/sock.h:1717 [inline]
+       inet_shutdown+0x67/0x410 net/ipv4/af_inet.c:913
+       nbd_mark_nsock_dead+0xae/0x5c0 drivers/block/nbd.c:319
+       sock_shutdown+0x16b/0x200 drivers/block/nbd.c:420
+       nbd_clear_sock drivers/block/nbd.c:1464 [inline]
+       nbd_config_put+0x3d5/0x9b0 drivers/block/nbd.c:1493
+       nbd_genl_connect+0xd72/0x1770 drivers/block/nbd.c:2320
+       genl_family_rcv_msg_doit+0x214/0x300 net/netlink/genetlink.c:1116
+       genl_family_rcv_msg net/netlink/genetlink.c:1196 [inline]
+       genl_rcv_msg+0x560/0x800 net/netlink/genetlink.c:1211
+       netlink_rcv_skb+0x159/0x420 net/netlink/af_netlink.c:2591
+       genl_rcv+0x28/0x40 net/netlink/genetlink.c:1220
+       netlink_unicast_kernel net/netlink/af_netlink.c:1342 [inline]
+       netlink_unicast+0x668/0x950 net/netlink/af_netlink.c:1368
+       netlink_sendmsg+0x9ac/0x10c0 net/netlink/af_netlink.c:1927
+       sock_sendmsg_nosec net/socket.c:798 [inline]
+       __sock_sendmsg net/socket.c:816 [inline]
+       ____sys_sendmsg+0xa13/0xb90 net/socket.c:2711
+       ___sys_sendmsg+0x208/0x270 net/socket.c:2768
+       __sys_sendmsg+0x166/0x220 net/socket.c:2800
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #6 (&nsock->tx_lock){+.+.}-{4:4}:
+       lock_acquire kernel/locking/lockdep.c:5942 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
+       nbd_handle_cmd drivers/block/nbd.c:1143 [inline]
+       nbd_queue_rq+0x42d/0xfa0 drivers/block/nbd.c:1207
+       blk_mq_dispatch_rq_list+0x428/0x1e60 block/blk-mq.c:2141
+       __blk_mq_do_dispatch_sched block/blk-mq-sched.c:168 [inline]
+       blk_mq_do_dispatch_sched block/blk-mq-sched.c:182 [inline]
+       __blk_mq_sched_dispatch_requests+0xcea/0x1620 block/blk-mq-sched.c:307
+       blk_mq_sched_dispatch_requests+0xd7/0x1c0 block/blk-mq-sched.c:329
+       blk_mq_run_work_fn+0x130/0x380 block/blk-mq.c:2555
+       process_one_work+0xaeb/0x1b40 kernel/workqueue.c:3512
+       process_scheduled_works kernel/workqueue.c:3595 [inline]
+       worker_thread+0x5ef/0xe50 kernel/workqueue.c:3676
+       kthread+0x373/0x450 kernel/kthread.c:436
+       ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #5 (&cmd->lock){+.+.}-{4:4}:
+       lock_acquire kernel/locking/lockdep.c:5942 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
+       nbd_queue_rq+0xba/0xfa0 drivers/block/nbd.c:1199
+       blk_mq_dispatch_rq_list+0x428/0x1e60 block/blk-mq.c:2141
+       __blk_mq_do_dispatch_sched block/blk-mq-sched.c:168 [inline]
+       blk_mq_do_dispatch_sched block/blk-mq-sched.c:182 [inline]
+       __blk_mq_sched_dispatch_requests+0xcea/0x1620 block/blk-mq-sched.c:307
+       blk_mq_sched_dispatch_requests+0xd7/0x1c0 block/blk-mq-sched.c:329
+       blk_mq_run_work_fn+0x130/0x380 block/blk-mq.c:2555
+       process_one_work+0xaeb/0x1b40 kernel/workqueue.c:3512
+       process_scheduled_works kernel/workqueue.c:3595 [inline]
+       worker_thread+0x5ef/0xe50 kernel/workqueue.c:3676
+       kthread+0x373/0x450 kernel/kthread.c:436
+       ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #4 (set->srcu){.+.+}-{0:0}:
+       lock_sync kernel/locking/lockdep.c:5991 [inline]
+       lock_sync+0xb5/0x120 kernel/locking/lockdep.c:5979
+       srcu_lock_sync include/linux/srcu.h:261 [inline]
+       __synchronize_srcu+0xa2/0x310 kernel/rcu/srcutree.c:1662
+       blk_mq_wait_quiesce_done block/blk-mq.c:284 [inline]
+       blk_mq_wait_quiesce_done block/blk-mq.c:281 [inline]
+       blk_mq_quiesce_queue block/blk-mq.c:304 [inline]
+       blk_mq_quiesce_queue+0x149/0x1c0 block/blk-mq.c:299
+       elevator_switch+0x17b/0x7e0 block/elevator.c:576
+       elevator_change+0x352/0x530 block/elevator.c:681
+       elevator_set_default+0x29e/0x360 block/elevator.c:754
+       blk_register_queue+0x49e/0x640 block/blk-sysfs.c:992
+       __add_disk+0x7dd/0xf10 block/genhd.c:531
+       add_disk_fwnode+0x118/0x480 block/genhd.c:600
+       add_disk include/linux/blkdev.h:799 [inline]
+       nbd_dev_add+0x779/0xb10 drivers/block/nbd.c:2027
+       nbd_init+0x2c5/0x2e0 drivers/block/nbd.c:2744
+       do_one_initcall+0x11c/0x6f0 init/main.c:1432
+       do_initcall_level init/main.c:1494 [inline]
+       do_initcalls init/main.c:1510 [inline]
+       do_basic_setup init/main.c:1530 [inline]
+       kernel_init_freeable+0x6ea/0x7b0 init/main.c:1745
+       kernel_init+0x21/0x1e0 init/main.c:1635
+       ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #3 (&q->elevator_lock){+.+.}-{4:4}:
+       lock_acquire kernel/locking/lockdep.c:5942 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x19f/0x1c10 kernel/locking/mutex.c:821
+       elevator_change+0x1bc/0x530 block/elevator.c:679
+       elv_iosched_store+0x38e/0x440 block/elevator.c:831
+       queue_attr_store+0x25f/0x2f0 block/blk-sysfs.c:906
+       sysfs_kf_write+0xf2/0x150 fs/sysfs/file.c:145
+       kernfs_fop_write_iter+0x42a/0x680 fs/kernfs/file.c:351
+       new_sync_write fs/read_write.c:575 [inline]
+       vfs_write+0x6af/0x1040 fs/read_write.c:667
+       ksys_write+0x12a/0x250 fs/read_write.c:719
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #2 (&q->q_usage_counter(io)#66){++++}-{0:0}:
+       lock_acquire kernel/locking/lockdep.c:5942 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
+       blk_alloc_queue+0x610/0x790 block/blk-core.c:503
+       blk_mq_alloc_queue+0x174/0x290 block/blk-mq.c:4471
+       __blk_mq_alloc_disk+0x29/0x120 block/blk-mq.c:4518
+       null_add_dev+0xe19/0x1e10 drivers/block/null_blk/main.c:2018
+       null_create_dev drivers/block/null_blk/main.c:2115 [inline]
+       null_init+0x36b/0x460 drivers/block/null_blk/main.c:2179
+       do_one_initcall+0x11c/0x6f0 init/main.c:1432
+       do_initcall_level init/main.c:1494 [inline]
+       do_initcalls init/main.c:1510 [inline]
+       do_basic_setup init/main.c:1530 [inline]
+       kernel_init_freeable+0x6ea/0x7b0 init/main.c:1745
+       kernel_init+0x21/0x1e0 init/main.c:1635
+       ret_from_fork+0x730/0xd60 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #1 (fs_reclaim){+.+.}-{0:0}:
+       lock_acquire kernel/locking/lockdep.c:5942 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
+       __fs_reclaim_acquire mm/page_alloc.c:4388 [inline]
+       fs_reclaim_acquire+0xc4/0x100 mm/page_alloc.c:4402
+       might_alloc include/linux/sched/mm.h:316 [inline]
+       prepare_alloc_pages+0x166/0x5b0 mm/page_alloc.c:5165
+       __alloc_frozen_pages_noprof+0x1b9/0x31e0 mm/page_alloc.c:5490
+       alloc_pages_mpol+0x201/0x560 mm/mempolicy.c:2520
+       alloc_pages_noprof+0x1a/0x160 mm/mempolicy.c:2611
+       pagetable_alloc_noprof include/linux/mm.h:4014 [inline]
+       pmd_alloc_one_noprof include/asm-generic/pgalloc.h:143 [inline]
+       __pmd_alloc+0x3b/0x750 mm/memory.c:7101
+       pmd_alloc include/linux/mm.h:3930 [inline]
+       huge_pte_alloc+0x5ce/0x740 mm/hugetlb.c:7315
+       hugetlb_fault+0x30f/0x1470 mm/hugetlb.c:6191
+       handle_mm_fault+0x6c5/0xa30 mm/memory.c:7009
+       do_user_addr_fault+0x745/0x12f0 arch/x86/mm/fault.c:1394
+       handle_page_fault arch/x86/mm/fault.c:1483 [inline]
+       exc_page_fault+0x6f/0xd0 arch/x86/mm/fault.c:1536
+       asm_exc_page_fault+0x26/0x30 arch/x86/include/asm/idtentry.h:595
+       copy_user_generic arch/x86/include/asm/uaccess_64.h:126 [inline]
+       raw_copy_to_user arch/x86/include/asm/uaccess_64.h:147 [inline]
+       _inline_copy_to_user include/linux/uaccess.h:202 [inline]
+       _copy_to_user+0x9f/0xd0 lib/usercopy.c:24
+       copy_to_user include/linux/uaccess.h:230 [inline]
+       do_insn_ioctl+0x230/0x520 drivers/comedi/comedi_fops.c:1794
+       comedi_unlocked_ioctl+0xf68/0x3310 drivers/comedi/comedi_fops.c:2422
+       vfs_ioctl fs/ioctl.c:52 [inline]
+       __do_sys_ioctl fs/ioctl.c:598 [inline]
+       __se_sys_ioctl fs/ioctl.c:584 [inline]
+       __x64_sys_ioctl+0x18e/0x210 fs/ioctl.c:584
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #0 (&vma_lock->rw_sema){++++}-{4:4}:
+       check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
+       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+       validate_chain kernel/locking/lockdep.c:3952 [inline]
+       __lock_acquire+0x1528/0x1f40 kernel/locking/lockdep.c:5288
+       lock_acquire kernel/locking/lockdep.c:5942 [inline]
+       lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
+       down_read+0x94/0x4c0 kernel/locking/rwsem.c:1574
+       hugetlb_vma_lock_read+0xaa/0x120 mm/hugetlb.c:314
+       walk_hugetlb_range mm/pagewalk.c:348 [inline]
+       __walk_page_range+0x410/0x850 mm/pagewalk.c:425
+       walk_page_range_vma_unsafe+0x209/0x8f0 mm/pagewalk.c:735
+       walk_page_range_vma+0x63/0x90 mm/pagewalk.c:745
+       do_mincore+0x17d/0x4b0 mm/mincore.c:260
+       __do_sys_mincore mm/mincore.c:332 [inline]
+       __se_sys_mincore mm/mincore.c:290 [inline]
+       __x64_sys_mincore+0x235/0x4a0 mm/mincore.c:290
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+other info that might help us debug this:
+
+Chain exists of:
+  &vma_lock->rw_sema --> &mm->mmap_lock --> vm_lock
+
+ Possible unsafe locking scenario:
+
+       CPU0                    CPU1
+       ----                    ----
+  rlock(vm_lock);
+                               lock(&mm->mmap_lock);
+                               lock(vm_lock);
+  rlock(&vma_lock->rw_sema);
+
+ *** DEADLOCK ***
+
+locks held by syz.2.6612/28908: 1, on CPU#1:
+ #0: ffff88804029f948 (vm_lock){++++}-{0:0}, at: lock_vma_under_rcu+0x11d/0x590 mm/mmap_lock.c:338
+
+stack backtrace:
+CPU: 1 UID: 0 PID: 28908 Comm: syz.2.6612 Tainted: G             L      syzkaller #0 PREEMPT(full) 
+Tainted: [L]=SOFTLOCKUP
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
+Call Trace:
+ <TASK>
+ __dump_stack lib/dump_stack.c:94 [inline]
+ dump_stack_lvl+0x100/0x190 lib/dump_stack.c:120
+ print_circular_bug.cold+0x178/0x1be kernel/locking/lockdep.c:2087
+ check_noncircular+0x146/0x160 kernel/locking/lockdep.c:2219
+ check_prev_add+0xeb/0xe60 kernel/locking/lockdep.c:3209
+ check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+ validate_chain kernel/locking/lockdep.c:3952 [inline]
+ __lock_acquire+0x1528/0x1f40 kernel/locking/lockdep.c:5288
+ lock_acquire kernel/locking/lockdep.c:5942 [inline]
+ lock_acquire+0x1d1/0x380 kernel/locking/lockdep.c:5899
+ down_read+0x94/0x4c0 kernel/locking/rwsem.c:1574
+ hugetlb_vma_lock_read+0xaa/0x120 mm/hugetlb.c:314
+ walk_hugetlb_range mm/pagewalk.c:348 [inline]
+ __walk_page_range+0x410/0x850 mm/pagewalk.c:425
+ walk_page_range_vma_unsafe+0x209/0x8f0 mm/pagewalk.c:735
+ walk_page_range_vma+0x63/0x90 mm/pagewalk.c:745
+ do_mincore+0x17d/0x4b0 mm/mincore.c:260
+ __do_sys_mincore mm/mincore.c:332 [inline]
+ __se_sys_mincore mm/mincore.c:290 [inline]
+ __x64_sys_mincore+0x235/0x4a0 mm/mincore.c:290
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7fe5effa9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007fe5f0f2f028 EFLAGS: 00000246 ORIG_RAX: 000000000000001b
+RAX: ffffffffffffffda RBX: 00007fe5f0235fa0 RCX: 00007fe5effa9c99
+RDX: 0000200000000800 RSI: 0000000000800000 RDI: 0000200000000000
+RBP: 00007fe5f003b203 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000246 R12: 0000000000000000
+R13: 00007fe5f0236038 R14: 00007fe5f0235fa0 R15: 00007ffe6b8e9038
+ </TASK>
+
+
 ---
-Changes in v3:
-- Rebased onto the recent linux-next
-- Link to v2: https://lore.kernel.org/r/20251211-rpmhpd-drop-v2-1-569e5e8ab34a@oss.qualcomm.com
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-Changes in v2:
-- Split the patch to a separate series as all dependencies were merged
-- Link to v1: https://lore.kernel.org/r/20250718-rework-rpmhpd-rpmpd-v1-0-eedca108e540@oss.qualcomm.com
----
- include/dt-bindings/power/qcom,rpmhpd.h | 58 ---------------------------------
- 1 file changed, 58 deletions(-)
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
-diff --git a/include/dt-bindings/power/qcom,rpmhpd.h b/include/dt-bindings/power/qcom,rpmhpd.h
-index 92c8408dbc57..9f4f6100d793 100644
---- a/include/dt-bindings/power/qcom,rpmhpd.h
-+++ b/include/dt-bindings/power/qcom,rpmhpd.h
-@@ -164,64 +164,6 @@
- #define SA8155P_MX	SM8150_MX
- #define SA8155P_MX_AO	SM8150_MX_AO
- 
--/* SM8250 Power Domain Indexes */
--#define SM8250_CX	0
--#define SM8250_CX_AO	1
--#define SM8250_EBI	2
--#define SM8250_GFX	3
--#define SM8250_LCX	4
--#define SM8250_LMX	5
--#define SM8250_MMCX	6
--#define SM8250_MMCX_AO	7
--#define SM8250_MX	8
--#define SM8250_MX_AO	9
--
--/* SM8350 Power Domain Indexes */
--#define SM8350_CX	0
--#define SM8350_CX_AO	1
--#define SM8350_EBI	2
--#define SM8350_GFX	3
--#define SM8350_LCX	4
--#define SM8350_LMX	5
--#define SM8350_MMCX	6
--#define SM8350_MMCX_AO	7
--#define SM8350_MX	8
--#define SM8350_MX_AO	9
--#define SM8350_MXC	10
--#define SM8350_MXC_AO	11
--#define SM8350_MSS	12
--
--/* SM8450 Power Domain Indexes */
--#define SM8450_CX	0
--#define SM8450_CX_AO	1
--#define SM8450_EBI	2
--#define SM8450_GFX	3
--#define SM8450_LCX	4
--#define SM8450_LMX	5
--#define SM8450_MMCX	6
--#define SM8450_MMCX_AO	7
--#define SM8450_MX	8
--#define SM8450_MX_AO	9
--#define SM8450_MXC	10
--#define SM8450_MXC_AO	11
--#define SM8450_MSS	12
--
--/* SM8550 Power Domain Indexes */
--#define SM8550_CX	0
--#define SM8550_CX_AO	1
--#define SM8550_EBI	2
--#define SM8550_GFX	3
--#define SM8550_LCX	4
--#define SM8550_LMX	5
--#define SM8550_MMCX	6
--#define SM8550_MMCX_AO	7
--#define SM8550_MX	8
--#define SM8550_MX_AO	9
--#define SM8550_MXC	10
--#define SM8550_MXC_AO	11
--#define SM8550_MSS	12
--#define SM8550_NSP	13
--
- /* QDU1000/QRU1000 Power Domain Indexes */
- #define QDU1000_EBI	0
- #define QDU1000_MSS	1
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
 
----
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20251211-rpmhpd-drop-f0294c41256b
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
 
-Best regards,
---  
-With best wishes
-Dmitry
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
 
+If you want to undo deduplication, reply with:
+#syz undup
