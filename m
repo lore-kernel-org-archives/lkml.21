@@ -1,102 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797336153;
-	b=qCC0oNP05thE/8FEYcKaz9rrD6lX93+cLEz4oEFfsb8pESFhcZJnD/m9O88LWqOzSlrw
-	 U48Km2bR/it51QFfTORmRdi4ZcioeVlZ3rQ8SRzQvTM27DWhix1zeHLgnht0t71fIWjMY
-	 jBdslWQ2vnbO/5StHPoF4nk4cC/WavpNfLx3tGhlCZaV/3ab03AdY9ttpopgCaypKXJwc
-	 HYRVzjp4AV/0QObcUbuu9bDSwV4lh3vnHfqy5Y1Q23t98FvGgRGz0ioYmjFPgwPgxmj1v
-	 lcLkh7/eU29ApM40r7qja4hUI9ploAh2gmt2gqLTHoLEO4AohpPqTK6m+z0EgdLsZOA==
+	t=1797336202;
+	b=Wjr7pxFipJJo5rpYN+LMMRENEazTbB98MNdsRZpNJcGM/IPIeyXLO2a82uT7qHFkEoAX
+	 SZtHFqzZroK681vS19U+BoqU0yRya0e4+AIqF9sUPi0ABD4lZeKwIC+/YK8G9CYRHHT0K
+	 EzkN6PIr1qrXscAwvONgrusb8UxpROnqzImRtDOCfeamon61llgjEbpL+/X2XqA1c8Nog
+	 hu3jNzs3XYkce2XMu02H44NgqWWkJ33BqETShi2IBsG3bkJpbIwoq90LmjzMtYXsXP1cM
+	 9/AnCQMIcdwGa8ytykO1KuybXfrJfK9VLGE7j2DpxEsdS7z+9Od9Ht2UpIN0Qe55U2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336153;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=Tinv25q5NwXkegyqrqVXPpS4xS56Uc6/rx+28jgVlBc=;
-	b=EWGF3jy406GGR2H8/Jf5tDx6ukTgioHgQEF6wRswIzZ1JNkdHQ4yAC3YTM2C4POd+g4u
-	 ocat7rkzOwgkpxQAmr8/JqFfFkcajA21syxVzVSe/itjo0zh6cqz/m7Ggz9QfDKInSG1d
-	 1zSd6b/+eePGk3yzeD22MK5R8sHl37leNIoO/h2bMUMAPBcppULiea3sHGSH7uKHA8rKs
-	 29g822qpcy3UL7p8MvgN9tkELAEIPYdkeeYQI3U1sEn2icO/o7Md4hkdEu6D0rgdJwY5m
-	 LDOwaojXmDYb14Ful9CUAYOdRTnjO+n1AL2ThwWoQUSw2zgPuTisRdxe1SHq4BvRFog==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797336202;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=3jYHvXM109ESW0SYMofAvoNUmf3fQQKHJ5WQV43YjG8=;
+	b=Kmy/eOl1/VNofsjRu2AHP6WHRPdX/AkDespnYyBJMUgleQYfyqqWnKocsT91cvCZjljp
+	 DATGX3jFoDpETzplTZ8FehoS25x32n8XsScJiMG3D9JbIY3SGnoqHKpt3RDX6KSAYmy0a
+	 1M05XbIsz/0ivpKChjamAEsNupI5BF7Cl35RMhv/MZ1jfQO4/pVtMhtfL310LfXOZqDLK
+	 fhmXh9WAaiaQI9mIfPDVf3+XJ0CoqQexzvCFRf5H6PZRwhsy5GqTjLaWHorM2SPU2C23I
+	 iIklPAHp0sLBRcM+eVKJafSN0roDlGP1R9Duzv5eSGonaPxOMxiPPMl7NRPvwYOLzjg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lTcs0zai;
-	arc=none smtp.remote-ip=209.85.128.49
-Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L4GBLthb;
+	arc=none smtp.remote-ip=198.175.65.20
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72C6B606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:02:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 72C6B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0A18606A31D;
+	Tue, 15 Dec 2026 12:03:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0A18606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=lTcs0zai
-Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bc254f61cdso6278005e9.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:02:32 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L4GBLthb
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797336151; x=1797940951; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Tinv25q5NwXkegyqrqVXPpS4xS56Uc6/rx+28jgVlBc=;
-        b=lTcs0zaiEepYEkY8bwUhzk4oOowqAV8zazqkaumwA2+FSMOT5NEOae2CJu9SWynlFR
-         Ph2ez87Tc/5mVAZBG7yrWQWFoPDdrKHiJEKz/nFGA6M+1PJcnUDv3eL0puE1ZHqwZ2Dy
-         DwNo/lzGRgvXWrstsCeb/3l1ZuaAftXupsP1wZfYr35OQ/jXVbtZ0+n9UMuuE8NQewc6
-         C2JvFVm/anWnhgNct+hTERZf+vxr2fC3LIPeFFrkON7kq6dFwHqDwAdI/bxyt35IrSww
-         c0tCLplk/3ftlW5N25XKDinqJM2x70LNDWs+1A9wzHyaWLcOpuCcRpFFU047w1aX12ll
-         t2OA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797336151; x=1797940951;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Tinv25q5NwXkegyqrqVXPpS4xS56Uc6/rx+28jgVlBc=;
-        b=GHNq/0KQq0O9VL3cpa071jsrj4q2PY2fVeASuvi5iKEqD5GjzgPRtCDbNWtA1aOpCS
-         gYVjWQqD7zdwMG/H8MvyLeCoktT0yQKKaxMtDhd91qkA8DVApCAAEwTyyKJfyKiUQwH2
-         pxs7rbhjby1D0TfQYqU6x3UJFijvwNkti+cPd3S/7nfiJl/C/HlXY+wPpvcf/hSzjaUh
-         gaWwYCs9cGr7bzz6+YhKeVcPQsfw3tM0pOr62LeJBa62xsHQllATEaoP5LM7FO8ygpsz
-         rh4gIiWgW/jdxNFCIDxtGwNiUP5RyPBv3T8E7hZSnavjDpJmc+tR7yPUZP9Gtdn5JkiT
-         XSgQ==
-X-Forwarded-Encrypted: i=1; AL+hErGSFYcjtffopCulxqG9Yr2qR8rSmwbxKWBboQSfA4hQeyGBALvNELJHmPH+2ctcgENGpJnpxkmB43/eTdc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEUfDITB5IcaUQ6hb+tgzE4e8idwTsqnyflhpRLmONgFJ9WAxnR
-	a++qFhRla+1zbBAAs1uIB7EwR4skgD/0JSevLkLwAf9PmIfpEiGtdMWM
-X-Gm-Gg: AZFdTZeAwWxTBKUps6RkCrXD61/jg8LczuqFZVZdazLXZ/zs7RYYmYwXB5nWuzSSkOx
-	XUkcmLdFH5cwJ1lcYE2BnheqRd5WG6n4lEKgcX72N26UoPeurlAeQiGnF+M+Dm2LVJbBlY5y/eO
-	VP/TRRmtFZ6zYNc9zMZz2ZapL5HZ2pl1U+9ClG0/hnQ0QRnwL/t7gonuN7iRyCLnU7Ffk4j5Sge
-	pKkrY0HTH/fjtCIEknj/G5srIEEj6WcsNhAYJ8TayWthDLoVxQvXxnQr+1yW86HB+3D386O3Nbh
-	26ykEaslKNjO2gPVB/HL0TOwg/mCYissnQvABt1aTe6clSbCxlOQ0kMQBlMAFk5yzGH9MLP5pt4
-	dwcxdIat4W1jkuK127qnOOKM2mECuQTQSzn4v9wS9+wLPh07xdVQDZTfDfTPx4mEFuTXnnEc+7N
-	7iUZVhW1hhnmtAyTelE0sSO8vVW6voyca6lRXgFwvK7JTE0hf9Oldi9OKqhD29c2wDFlKuVHCUM
-	ZG2znOL2WXtoEM8hBaB1HwGs7Q0DESHW66XCz63ufiBeDQ4XOvgsmarUcpdDBkcApxLRRia9p0n
-	1yLbF+uVkmWTidV2SCWxZAQOngGgMlFpfxNFIFt64iuI9jEeAH4=
-X-Received: by 2002:a05:600c:5254:b0:4bd:8175:c4ea with SMTP id 5b1f17b1804b1-4bd8c1cec66mr34537355e9.7.1797336150457;
-        Tue, 15 Dec 2026 04:02:30 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8968fc11sm67333165e9.0.2026.12.15.04.02.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 04:02:29 -0800 (PST)
-Date: Tue, 15 Dec 2026 12:02:28 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Will Deacon <will@kernel.org>
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>, x86@kernel.org,
- linux-kernel@vger.kernel.org, live-patching@vger.kernel.org, Peter Zijlstra
- <peterz@infradead.org>, Joe Lawrence <joe.lawrence@redhat.com>, Song Liu
- <song@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
- linux-arm-kernel@lists.infradead.org, Mark Rutland <mark.rutland@arm.com>,
- Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
- Herbert Xu <herbert@gondor.apana.org.au>, Miroslav Benes <mbenes@suse.cz>,
- Petr Mladek <pmladek@suse.com>, ardb@kernel.org
-Subject: Re: [PATCH v5 09/22] crypto: arm64: Move data to .rodata
-Message-ID: <20261215120228.0184dd91@pumpkin>
-In-Reply-To: <ax_M3Ienu9ewumSO@willie-the-truck>
-References: <cover.1797232818.git.jpoimboe@kernel.org>
-	<3485a8b7230a5d23eb51d1c3884085161be1be80.1797232818.git.jpoimboe@kernel.org>
-	<ax_M3Ienu9ewumSO@willie-the-truck>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797336202; x=1828872202;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=3jYHvXM109ESW0SYMofAvoNUmf3fQQKHJ5WQV43YjG8=;
+  b=L4GBLthbC5Mk/qs8Ugqt0iPoMUctEDkEwK/P3PRQ4vbDra5HCXN6kIyc
+   pqt+DsqauE9Jq6dGAusn4runeq7CwqDEgzHmwmUdrdSzJWHVA8NYzpzwB
+   UUldRT5SvrK4MpjN3/2+Bdz4VXZmmBt0bYQeEAYf8SjiiMx72SKQtxxg1
+   Fz/7Ncrrj6qXUB07sP1+xbbNgx8xII8sYGXHiKKwe/UznPGRkjz91D5DI
+   7vl9e99tzkd0ox3mVRAU8r0lx6x5yiZqk/RWejCFpKKz5JDz6h+W5qBGi
+   YJxJZmu4XfMIQ2rnRLBAdjBGd+SitLZlqg1tzgI7e5/uayBGOgPcYcALD
+   Q==;
+X-CSE-ConnectionGUID: odqHlaewSjqvwTnOq+OpAQ==
+X-CSE-MsgGUID: //2+Le1sSwSrVWsEjkHnsw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6421082"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6421082"
+Received: from orviesa005.jf.intel.com ([10.64.159.145])
+  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 04:03:17 -0800
+X-CSE-ConnectionGUID: BFDH13CzSJqjAKN7MZ/ZAg==
+X-CSE-MsgGUID: AtPc0xSTS2uokY5D/mHkpw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="16790316"
+Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.129])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 04:03:12 -0800
+Date: Tue, 15 Dec 2026 14:03:10 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Freimut Diener <f.diener@pengutronix.de>
+Cc: Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org
+Subject: Re: [PATCH] serial: 8250_dw: Skip DMA setup when no DMA resources
+ are described
+Message-ID: <ayEsfsfHKgkOdvaJ@ashevche-desk.local>
+References: <20261214-8250_dw-skip-undescribed-dma-v1-1-6557b6dd6617@pengutronix.de>
+ <ax_QfJm-gOeSOhCJ@ashevche-desk.local>
+ <87mrq6u6te.fsf@theta.mail-host-address-is-not-set>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,43 +84,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <87mrq6u6te.fsf@theta.mail-host-address-is-not-set>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, 14 Dec 2026 11:02:52 +0000
-Will Deacon <will@kernel.org> wrote:
+On Tue, Dec 15, 2026 at 12:22:37PM +0100, Freimut Diener wrote:
+> Andy Shevchenko <andriy.shevchenko@linux.intel.com> writes:
+> > On Mon, Dec 14, 2026 at 11:05:07AM +0100, Freimut Diener wrote:
 
-> On Sun, Dec 13, 2026 at 11:28:01PM -0800, Josh Poimboeuf wrote:
-> > Data embedded in .text pollutes i-cache and confuses objtool and other
-> > tools that try to disassemble it.  Move it to .rodata.  
-> 
-> Sounds like an objtool problem to me... Can it handle compiler-generated
-> literal pools? What about kcfi hashes?
-> 
-> Which tools apart from objtool get "confused"? What actually goes wrong?
+...
 
-I remember a note in one of the Intel docs from the mid/late 1990s
-that said it was a bad idea to interleave data in code because it might
-get speculatively executed and that instructions like ATAN couldn't be
-aborted so the cpu stalled until it completed.
-(They can be aborted now, but I suspect even the slow decode path can
-cause grief.)
+> >> +	/* Skip DMA setup for DT devices without DMA resources */
+> >> +	if (p->fifosize && (!dev->of_node || device_property_present(dev, "dmas"))) {
+> >
+> > This looks like a hack. Can we avoid using specific firmware node type and
+> > property?
+> 
+> The DT-specific check was intended to respect the absence of the
+> optional dmas property without changing behaviour on other platforms.
+> 
+> I see the point about avoiding firmware-specific checks in the driver.
+> Looking at include/linux/dmaengine.h and the implementation of
+> dma_request_chan(), I could not find a generic API to check whether
+> DMA resources are described without requesting the channels.
+> 
+> Would you prefer extending the DMAengine API for this purpose,
+> or did you have a different approach in mind?
 
-They've known about the cpu executing past unconditional jumps for
-a long time.
+Yes, that sound right. We should not perform this kind of checks in every
+driver that may work with or without DMA.
 
-David
- 
-> 
-> > 
-> > Signed-off-by: Josh Poimboeuf <jpoimboe@kernel.org>
-> > ---
-> >  lib/crypto/arm64/sha2-armv8.pl | 18 ++++++++++++------
-> >  1 file changed, 12 insertions(+), 6 deletions(-)  
-> 
-> Worth noting that this perl script is inherited from openssl, so it
-> would be nice to avoid changing if it possible.
-> 
-> Will
-> 
+-- 
+With Best Regards,
+Andy Shevchenko
+
 
