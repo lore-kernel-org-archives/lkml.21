@@ -1,96 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.8
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797295996;
-	b=ZObuo7HXJCpFrXp0ZaQfIgFlT3o6ELNr1B/sBAdY+M0Q0VqkCVJ/b6jCNWkP3gz8IpB7
-	 LfwbGZzMTM7tB6rx5frFGgUD//dyg6Vd3dQ1sBCO9rt38V2++5iVGecWgf7u7isXcgZdF
-	 qYS3xiZ6RyRZjm56uKDQQILhnjzPCxzpTpUFQQide2qaTvX0BF6p+2UOmkmODZf/frRp1
-	 PdC/3gAVUMs8kiF6Mv7Qr8MMcOoSpJJwpOFP2tBQfceI0KXKDo1h9B6PDC4t4Ng+QPDBS
-	 f6SMXq76KuqiYyonuK0xMCr18qaAApGZWqta1cyFAuh9fjrwWfzoL9Ma7SkMW9P8fsw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295996;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-PublicTrafficType:
-	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=7rG9axnVvyJquH/KL6wN1mKVwkErdPRyGYTeQx4hG2s=;
-	b=OvjV7R5+vKHL9QjiEjzGatDRe8LBvMmS2G+W5weIL9x+RvTh3Ffs8weHVTs1Mi0gJdVM
-	 DtvCmkISxn1z8RAmkYzVpMy2EEc9EKBfvabT3lDYv2D3WRLiKrf1W8dN7QPhdNbc1ADpL
-	 iLyKy6AaYPbLrp4ZeZXdPvMP+Pi+lV3F8H8AlpzFWT87Cn9DH2CwtDjKJcl/4kJjPrF70
-	 P3cdvylbjKfXUEbAxv27n8blZ6W0BDUqSQf+XUXJOhavGNRjdY87w59HiFqzAkNWe+fV1
-	 +ALmI/Q04yJEoPFDiOftSdjJI4ulOgigZyBnFHXY2F7KXJvQqgcjjclawCNX1t3XSCw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b="NZY/ZAUz";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.23.8
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azolkn19012008.outbound.protection.outlook.com [52.103.23.8])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797296063;
+	b=Rfzj8LUl0ATFF7AmM8WTWCoxuD3x01XbpXgzlmEQUGQL1ooLz91jLsp2GaPM95ZXto6z
+	 aWuqALhYlyUJ9UvJc38h1Qa9HzwAd6/ywN/Iqre/vVzTda6wcIDEepD1628abnJ/PNjLD
+	 cOD+p9u6nwXfZ4nZc8Eu0V00FAa1tl9jBoKfqD1b/MuTDCq/jBjBTAssQNk84CP2F+uCo
+	 aYa3hsUCpLmce2B0kJ90328oLermGxF18LPjuL5CyonecwjNzcpcLDxgvMODGUd7GzVSh
+	 ZrWoK7Uy2RHoDxFlTen8Rl6ZH1TnV/z+UUCkrNP3pDw6i/qBpTglbgmP075rnon9hqA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797296063;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=TOTDqJ3zXu19n4cT2y7D6jMfo595P+e/eQ2ezOLU+/Y=;
+	b=Etpy5cGAV/hcjaZJqMqzxfyLcEwusYcWOwnSQCKF/cZm0utrL2s9E7Z074uvld12QBaw
+	 BVtmFwSE/0gWgNsKKP46iUnNnsVunm08UQE/9EMzrxoLZxeEOTeYnjcMezzvy8IXODjiU
+	 RRgbhwBtAyhDkIcBj2xyCPdBk1UPgRA22r07sRslHs/ckToAqbkDAcABNuyFm8INiWxhs
+	 l2Cggg2QgRvb0mHhxkKsg4pWqSu5Anft0kSpWrJQczrFTxW/S4JHXfra04e19kNGzaDs6
+	 uvTXTex5kmzQ+YwzGA1CA6lFFkJhR6mwAiE5pPwlAoxSXwEL3MkOuiCn9Nlzrq4Qo2A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngCSvf1H;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB1E760A261E;
-	Tue, 15 Dec 2026 00:53:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DB1E760A261E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E70A1606A31D;
+	Tue, 15 Dec 2026 00:54:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=NZY/ZAUz
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=GXWISF4HVm7dhRaZUdA4XR70FLZ7CfpquM8kj2RHpHuxtgx7J87h0bnsx6/y6qMTxDDbikNlQkttIn0ooIgBzKVP/goz+IHHtgyJYttm5QbGcG0xWPyJway6uBBqn1mTEV8kCxijdXicx1XJXFuKOElV9tW2yS+J2y4q3wMT8E5c8dRdVKHPFgfT4l7YIWi1sCBTcLAysPxFZMH2xpOpynPGmJVtYSbJTbZLGnc94IQidnMhgy8iscG4CTUf0n1DqLxXumbITcsGf7LZ1XO77fhaPtpF0P+jzy+KcSgtZn3YpCDVthuCOJUG0Wnl8ZCd3LsUuTzeEKQTP19e/vWd1Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=7rG9axnVvyJquH/KL6wN1mKVwkErdPRyGYTeQx4hG2s=;
- b=cN4Lj9TwaFrr2NvGUWw9ChLPW1AYq/Wjl1wDr7mFAtCK56iFS8VsFBj9+7K40qzoRHFurt1jeq8kbSyM6ll50xujoxkglJEgsb9whTxZoo0ZwqB38PvJV1uNTq8ZjjknyhkPMTFON0uoMxxDYOBVXu/U84xeEwMe1hpenR5iQ66ZqeAzf91UUx7jiuz1minM0uR/T/Uh5X9dpOMEBpDzQKQA52pHHHGD0bWleSj3VwTfZQSQ/3FCRz7IRlDjQWOvlCV0/eXsUvYb3tScYd8lqkpIiNLx/WtLzs/1lki5axte6cvX1uDkeG46X896FYJawqRbzI6YIFz93eOSIlPYyw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=7rG9axnVvyJquH/KL6wN1mKVwkErdPRyGYTeQx4hG2s=;
- b=NZY/ZAUzPFW985K5MXc53drxagYQUDQr4lNmmJgm3spApV7y/WRk7UwtiKR6xC2mgrqjjs92otXtEUHjqRgOK67hmJo+F5RbdZo3eMOeD6E4HEUycUI3skb4BfDwzjfXzh/vaGi0iPp+eSUoEehb6ySE7LYuKkiS0saP6s2pa+PirswZFsrog68SxVc9Qry1CgW3+Mjj5uXJFWVdYsu6TpgMzARPFvLqJitF97cZpEAvCqBm9qel0rOgPuRKImRhPI5t/PJKcpjmtlwkdqBDDzVgibNut7As1wYdEIlLSnneW1APfwPZ3TEXliXoVZR8H4Olt6hJcbflN16mIQsbaw==
-Received: from SN1PR12MB2528.namprd12.prod.outlook.com (2603:10b6:802:28::33)
- by IA4PR12MB957498.namprd12.prod.outlook.com (2603:10b6:207:100::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 00:53:14 +0000
-Received: from SN1PR12MB2528.namprd12.prod.outlook.com
- ([fe80::9875:58c0:928e:cf0a]) by SN1PR12MB2528.namprd12.prod.outlook.com
- ([fe80::9875:58c0:928e:cf0a%3]) with mapi id 15.21.0688.018; Tue, 15 Dec 2026
- 00:53:14 +0000
-From: Victor Chernyakin <chernyakin.victor.j@outlook.com>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>,
-	linux-input@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Victor Chernyakin <chernyakin.victor.j@outlook.com>
-Subject: [PATCH 10/10] hwmon: razer_pwm_pc_fan_controller: remove initialization order workaround
-Date: Mon, 14 Dec 2026 18:52:31 -0600
-Message-ID:
- <SN1PR12MB2528B58EC18FF5A881298289A55F2@SN1PR12MB2528.namprd12.prod.outlook.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <SN1PR12MB2528477FB56F241E10893D71A55F2@SN1PR12MB2528.namprd12.prod.outlook.com>
-References: <SN1PR12MB2528477FB56F241E10893D71A55F2@SN1PR12MB2528.namprd12.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ngCSvf1H
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92D941F00936;
+	Tue, 15 Dec 2026 00:54:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797296062;
+	bh=TOTDqJ3zXu19n4cT2y7D6jMfo595P+e/eQ2ezOLU+/Y=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ngCSvf1H55AITEt3mDehryfdVPhj0GRW4Re5xPLe57klYA4uoTGpnCxKqAT6Li0k3
+	 MrVbzhT8MWljIZ6ZxVR7PFR28wd1zVhb9m8AmkhfO4xypQPPaPz4H2OSXGBm/QC2mW
+	 urLTWCKCuGDsheYXQRGXFmHweWjBmWPrdPZOIdFpmsALe5IivGQSZetxrf3XfRYLCT
+	 jZUxveN7crovEyn4UUgVsZkzr+rF34Tqc+yXABawYFejv/ftZPNiBCIIxbKZmWvdUz
+	 agmEjs4WxNZEaZHv5fYWR8JEWeZ5yrITgLgShaLGQJK01SqOY3BZ3Fkaym5OI5tf6N
+	 rlkq3YDFcauVQ==
+Subject:
+ Re: [PATCH net] net/smc: bound the wire-controlled producer cursor to the RMB
+From: netdev-bot+sashiko@kernel.org
+To: hexlabsecurity@proton.me
+Cc: edumazet@kernel.org, davem@davemloft.net, dust.li@linux.alibaba.com,
+ willemb@google.com, pabeni@redhat.com, alibuda@linux.alibaba.com,
+ mjambigi@linux.ibm.com, kuba@kernel.org, sidraya@linux.ibm.com,
+ ubraun@linux.ibm.com, tonylu@linux.alibaba.com, hidayath@linux.ibm.com,
+ guangguan.wang@linux.alibaba.com, raspl@linux.ibm.com, netdev@vger.kernel.org,
+ guwen@linux.alibaba.com, horms@kernel.org, linux-rdma@vger.kernel.org,
+ linux-kernel@vger.kernel.org, wenjia@linux.ibm.com,
+ linux-s390@vger.kernel.org
+Date: Tue, 15 Dec 2026 00:54:21 +0000
+Message-ID: <179729606110.3136.639712466620901973@kernel.org>
+In-Reply-To: <20261212-b4-disp-a52c9954-v1-1-b71830deda05@proton.me>
+References: <20261212-b4-disp-a52c9954-v1-1-b71830deda05@proton.me>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: CH0PR08CA0004.namprd08.prod.outlook.com
- (2603:10b6:610:33::9) To SN1PR12MB2528.namprd12.prod.outlook.com
- (2603:10b6:802:28::33)
-X-Microsoft-Original-Message-ID:
- <20261215005236.14062-11-chernyakin.victor.j@outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,106 +68,124 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN1PR12MB2528:EE_|IA4PR12MB957498:EE_
-X-MS-Office365-Filtering-Correlation-Id: 5cfe58ef-9dc1-4653-a6a2-08df5a45ccaa
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|16051099003|24021099003|51005399006|4140399003|25010399006|24121999003|22091999003|8060799015|41001999006|5072599009|260925184616899003|19110799012|15080799012|23021999003|40105399003|26121999007|261111164911599008|440099028|3412199025|1710799026;
-X-Microsoft-Antispam-Message-Info:
-	=?us-ascii?Q?BLf5clY8DI3sfDjRrtW4yg4GpnmFjXh62xP3CZP7xVvVo777w8yxY+9HiRA8?=
- =?us-ascii?Q?SWGaQzEmZP8Fm1FhOrl2ngwhjLT72eKnnCbajZ4jQ0DdOd2RIB37iTzS3xVI?=
- =?us-ascii?Q?Pnf06CoW0cdz3ixMYSepISoCtmpfqKGiRY3vQBNqiOMp7lH4nq9TRXA55tIo?=
- =?us-ascii?Q?Zui7wkiIxHyuQIosAKXYZQSWNVNcnEj/kH5nPeO24Iki9jPf2U/uD02YLNEc?=
- =?us-ascii?Q?4A+GpQhtMSb4IPX5nzQVJGOlpp3Ur7fPkVDfRI8EtxO4gyZtXmyWslo1OQsn?=
- =?us-ascii?Q?ogdbIjWq2kUJcDx9usxwyuUAtPxLm49APsBkLukTpsUNLHRmngJCa8+zbFfK?=
- =?us-ascii?Q?2u1/2aGB+UyCwDNcBoHCl0L64lurR3MmBumiLi24NQDG/sgCQEwuaH2+ENL4?=
- =?us-ascii?Q?5gk5lfdodpGxdA1ooAAnvl5S8pagXS9GepEzn3qQJpArWzQKAyUWuwGEqKYD?=
- =?us-ascii?Q?NyW0TBYEZzItC5FQwjwv2eUqx3bf3wXJ7PSYGu8wow+u5SDVfQP+lrEHM7MB?=
- =?us-ascii?Q?KrqeBhsY4xWLnBXx8CXaXr/aWWTfskhoVimzpaUAeEvoZMKJmWjIg8geWAuJ?=
- =?us-ascii?Q?I7NB/yiPFlficCvzNpHFl2F1tYPACDMH+yHkcH/zQKed+SghY8mLeTNQ/TZf?=
- =?us-ascii?Q?sAMwNlcEhKgyIGpeXwjcOB0RcRMP55jkSuSxBGlRp1J1NrlRNyrB8WkBmVdW?=
- =?us-ascii?Q?qPw6eysyurhCTm180iN8zK49q3tfOpnhIGXs9oNuzB6Z7cGH+lserecbiFt3?=
- =?us-ascii?Q?xlGid+DV/EoVwjA/gTliscSJYrYo7inz4LsstS4Y5omAB0GbNkIWniNy1nZ7?=
- =?us-ascii?Q?7RPl5rj8YrpxGmek/oXMGFnUyFxl6TrMhHYZPQa0qDeQ2Tc6DFoaZIp/Wda7?=
- =?us-ascii?Q?U5ImmERDbSKhB9IHnuteewoeIskoUsAkyZr3oylljRwnKf+Hq2UrIFF8snwv?=
- =?us-ascii?Q?hTXeNZbTD5CCvDvyRyXSaGwE6gyBkhDUkDzs1dalPRZDfP+EJncav/yip7PQ?=
- =?us-ascii?Q?Wnk0TK/ENQg79Nd6c8P6eZRo6aIjswTHzNVPjHk50x5ZfWbBSaiR8pJpWS/3?=
- =?us-ascii?Q?xU72NDnI/6ObbrTsbUXp1a+nKQEUREm0pjgpQki1W4clAeAGvzJG4fKQ9dze?=
- =?us-ascii?Q?RjLOV/UPu9RN?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?rytNtFcI9vukZMGGf+n5qZ6m/HXAo+0JjRTQVIafWg8sP3UzIZHQ3MahEilh?=
- =?us-ascii?Q?ffT7vYvl73j9fTjCuCEC93FY/9AvHk1RNL8T1FHEhGCx78rKjcAGRrYX4cPk?=
- =?us-ascii?Q?awjMwJA07+jIJZn43yyxtW/qa9xd7EA7DhinvAWmCg2C4/K5o6M8iUeq/S8f?=
- =?us-ascii?Q?dZ4ym0xMsuWqoh/MTaNMNHF8R6xjlC0xAI5ZtXh2ESHHBT7iLaASU+LVL7Ic?=
- =?us-ascii?Q?DnX8YcTPjmu+L1+ySI7GjUE1nZDep05aqUALPRVeHckYLtT+JxSgl09f7JbU?=
- =?us-ascii?Q?PLTTTQRZ9MjNZ9juOqW735U25M9epH3Ti+Mi9gR21jRjsMb+fo+3XN/aWRUn?=
- =?us-ascii?Q?jRRTZOWI/vcXj16hA87DT3ipFmezIhGJVLbhPLI44v+g67NrpadXiw+/vHD+?=
- =?us-ascii?Q?FBWXjRISfzGo1AhcfHuzPVEy9+r6EZHw2cZKudTmDjNf6OnU40NpN9poLCMH?=
- =?us-ascii?Q?QCvAEXJJHLJ5ZwdLjUMkX+t9YEQJ4E/YCHN2oQ0FhlrjedVw8iUOciM0/qE1?=
- =?us-ascii?Q?4cGT0sW6TFFZHmR3SG2qWqedAi0XxTNnV+9cPVBT0/OBby0ufShN8rvzOf/t?=
- =?us-ascii?Q?EqM4rrBX1XVbj4rBCX/5doiX2vY7Q0mcYMbWSVoE4P82zZyXwnKAzuNeT4tG?=
- =?us-ascii?Q?9wpYYSzKTIu9oTkVHeG615BGyMeH1BSfDiy+LCM4Ab6Kv3ZeezsbgGQH5kdb?=
- =?us-ascii?Q?7HFpFnrerF/hoBiSxH+/APUBpmVTJ4esFBRxOAT1JwKd29kFOq7X0T1L0WUV?=
- =?us-ascii?Q?SL3UaWcRHDjvQf9ynws9hXkIAG0ETerO2lHaGq1mjK43PUFlyzsgWT46oK2F?=
- =?us-ascii?Q?Dh75+MxPa0+5X5VM+0Fwij/arV8hui2Az9gvDmdHaGaGn6B/DWjLb10N+eKb?=
- =?us-ascii?Q?YxvMMmksLxuSn7VkAUAn9qQC6jyjB26NMfRaLvaAlTm3Z0pa/yXZtU6RQeET?=
- =?us-ascii?Q?HI751/a1BCrlQ5f+QBayCc7WnuhZWv9Idq6pn4fIpqL6YynZ9jypLcUlrMo1?=
- =?us-ascii?Q?scxRVgkgtZStaoFMQBMrMXmQFEFsBw8kTOquFk0BFbL9QgHkAUvDlKsi3vUm?=
- =?us-ascii?Q?zZYYMavpa99Za5+gg6Arg3vDjEkqWcPeO5f5GAEkVKZD71KN1gZ8qsQLIDa8?=
- =?us-ascii?Q?CYEOpAOvIsEUzLFo10kgXvhietT70LM/kdq+XCTKP5E4R3ZhbOsrDPzxMFI2?=
- =?us-ascii?Q?3bYk3vXA+yWYR9enLQSBOX4ScNkmQkWLFc/BDzHPwStOGsCGJFXMpnmLAOBf?=
- =?us-ascii?Q?7+ZaW7zIs5xP7D1X5zEX35EesnvDocPXneAnCqWyNTD4puVt9Zk2NuVGyt3U?=
- =?us-ascii?Q?0bGAa0s3LJtDgk1drwYrlf50ibWlFjLL2xKAr9LQzuRH/fNkVobQ3GrMQQfG?=
- =?us-ascii?Q?HW/JP/oc94KLVs9aEPXW9nmh8mhsiRANTud0CafDB3C7fP30dA=3D=3D?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5cfe58ef-9dc1-4653-a6a2-08df5a45ccaa
-X-MS-Exchange-CrossTenant-AuthSource: SN1PR12MB2528.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 00:53:14.5593
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: IA4PR12MB957498
 
-This driver avoided using module_hid_driver() so that, when
-built into the kernel, it wouldn't be initialized before the
-HID bus has been registered. The init priority of the HID bus
-has now been increased, making this workaround unnecessary.
+Thank you for your contribution! Sashiko AI review found 1 potential
+issue(s) to consider.
 
-Signed-off-by: Victor Chernyakin <chernyakin.victor.j@outlook.com>
----
- drivers/hwmon/razer_pwm_pc_fan_controller.c | 15 +--------------
- 1 file changed, 1 insertion(+), 14 deletions(-)
+Critical: 0 · High: 1 · Medium: 0 · Low: 0
 
-diff --git a/drivers/hwmon/razer_pwm_pc_fan_controller.c b/drivers/hwmon/razer_pwm_pc_fan_controller.c
-index 8e2aab6663f0..9c401fc5c5d4 100644
---- a/drivers/hwmon/razer_pwm_pc_fan_controller.c
-+++ b/drivers/hwmon/razer_pwm_pc_fan_controller.c
-@@ -546,20 +546,7 @@ static struct hid_driver razer_pwm_driver = {
- 	.resume = pm_ptr(razer_pwm_resume),
- 	.reset_resume = pm_ptr(razer_pwm_resume),
- };
--
--static int __init razer_pwm_init(void)
--{
--	return hid_register_driver(&razer_pwm_driver);
--}
--
--static void __exit razer_pwm_exit(void)
--{
--	hid_unregister_driver(&razer_pwm_driver);
--}
--
--/* When compiled into the kernel, initialize after the HID bus. */
--late_initcall(razer_pwm_init);
--module_exit(razer_pwm_exit);
-+module_hid_driver(razer_pwm_driver);
- 
- MODULE_AUTHOR("Victor Chernyakin <chernyakin.victor.j@outlook.com>");
- MODULE_DESCRIPTION("Razer PWM PC Fan Controller driver");
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
+
+- [High] The fix is incomplete.
+
+--
+
+net/smc: bound the wire-controlled producer cursor to the RMB
+
+This patch limits the producer cursor count received from the peer to
+rmb_desc->len. For SMC-R this is done in smc_cdc_cursor_to_host(), and
+for SMC-D in smcd_cdc_msg_to_host(). The aim is to stop
+smc_cdc_handle_urg_data_arrival() from using a wire-controlled count as a
+raw index past the end of the RMB.
+
+> diff --git a/net/smc/smc_cdc.h b/net/smc/smc_cdc.h
+> index 696cc11f2303b..4d630a3051184 100644
+> --- a/net/smc/smc_cdc.h
+> +++ b/net/smc/smc_cdc.h
+
+[ ... ]
+
+> @@ -235,6 +236,12 @@ static inline void smc_cdc_cursor_to_host(union smc_host_cursor *local,
+>  	if ((old.wrap == temp.wrap) &&
+>  	    (old.count > temp.count))
+>  		return;
+> +	/* The urgent path uses the producer count as a raw index into our
+> +	 * RMB, so bound it. max_count == 0 leaves the consumer cursor alone:
+> +	 * it indexes the peer's RMB, which can be larger than ours.
+> +	 */
+> +	if (max_count && temp.count > max_count)
+> +		temp.count = max_count;
+>  	smc_curs_copy(local, &temp, conn);
+>  }
+
+[ ... ]
+
+> @@ -260,6 +268,9 @@ static inline void smcd_cdc_msg_to_host(struct smc_host_cdc_msg *local,
+>  
+>  	temp.wrap = peer->prod.wrap;
+>  	temp.count = peer->prod.count;
+> +	/* as in smc_cdc_cursor_to_host(): bound prod, not cons */
+> +	if (temp.count > conn->rmb_desc->len)
+> +		temp.count = conn->rmb_desc->len;
+>  	smc_curs_copy(&local->prod, &temp, conn);
+
+[Severity: High]
+
+Both hunks bound prod.count, but prod.wrap still comes from the peer
+without a check. Can a peer that moves the wrap forward still make recv()
+and splice() read past the end of the RMB?
+
+On SMC-R, smc_cdc_cursor_to_host() rejects only an older nonzero wrap, or
+the same wrap with a smaller count. A forward jump in the wrap is accepted.
+
+On SMC-D, smcd_cdc_msg_to_host() copies peer->prod.wrap as written, with
+no monotonicity check.
+
+When the wraps differ, smc_curs_diff() returns:
+
+	if (old->wrap != new->wrap)
+		return max_t(int, 0,
+			     ((size - old->count) + new->count));
+
+With new->count clamped to len, this can still approach 2 * len.
+smc_cdc_msg_recv_action() then adds the result to bytes_to_rcv with no
+ceiling:
+
+	diff_prod = smc_curs_diff(conn->rmb_desc->len, &prod_old,
+				  &conn->local_rx_ctrl.prod);
+	if (diff_prod) {
+		...
+		atomic_add(diff_prod, &conn->bytes_to_rcv);
+		/* guarantee 0 <= bytes_to_rcv <= rmb_desc->len */
+
+Repeated messages with wrap + 1, wrap + 2, and so on keep increasing it.
+
+In smc_rx_recvmsg(), readable comes from smc_rx_data_available(), which is
+just bytes_to_rcv - peeked. copylen is min(read_remaining, readable).
+
+The first chunk is limited to rmb_desc->len - cons.count. The second chunk
+has no limit:
+
+	chunk_len = copylen - chunk_len; /* remainder */
+	chunk_len_sum += chunk_len;
+	chunk_off = 0; /* modulo offset in recv ring buffer */
+
+So memcpy_to_msg() or smc_rx_splice() would read past
+rcvbuf_base + rmb_desc->len.
+
+After such a read, smc_curs_add() subtracts size only once, so cons.count
+can stay >= len. On the next pass, rmb_desc->len - cons.count underflows,
+and chunk_off = cons.count is out of bounds too.
+
+The notes below the --- line say this directly: "producer cursors forged
+one wrap ahead push bytes_to_rcv past the RMB and recv() or splice() reads
+past it. This patch alone does not close those reads; v9 2/6 is the patch
+for them."
+
+That text will not be in the merged commit. The subject says "bound the
+wire-controlled producer cursor to the RMB", and the patch carries
+Cc: stable.
+
+Could the wrap, diff_prod or bytes_to_rcv be bounded here as well? A
+tighter count clamp, such as len - 1, would not close the over-read.
+
+If that belongs in a separate patch, could the commit message say that
+only the urgent-path index in smc_cdc_handle_urg_data_arrival() is fixed?
+It could also name the recv()/splice() over-read that is still reachable.
+
 -- 
-2.53.0
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212-b4-disp-a52c9954-v1-1-b71830deda05%40proton.me
