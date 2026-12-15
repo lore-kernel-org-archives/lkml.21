@@ -1,63 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.161
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360426;
-	b=UxBN1QecLAmkYOGqrvaO5sDfONzDi/Xvus5p280DoSPGMlh6JoD1Mgnv2Ndm/vfUnJfY
-	 NR5ckSkDfi7X4b7z35rezdapQcsVLGKpM9UmJ3TqZYC7rYyTcAQQ2CMcxXT++wBEEilog
-	 v/dwQvE3pq1Dx6x0QnJ81JUg1xsrmopASJa6IQkE9zCAnK+3sdk2jSgEEmZAH0e2/pVR2
-	 thEKTbfllz/pEasHFnzxPgYy99EFu7vD08tgcfKZReZZSY//HnbR4XEwTsMWhK4W1C8lD
-	 xS/JxMI3hU7gArUw57QAXHr/DNVLWCR/NBPHJBmlgFHYVcuscIPX/zeUCoEp1WJfIcA==
+	t=1797360455;
+	b=YLAXL4z7aF9uJPJnQMaB1+lrbNOQZcaUPgXVUsMCCYR/GhDj1vB5XCRSO2uu953ZgRkx
+	 Km1V5r1NRp3VC3rHZrdB+mKnuUKIfXa2EOgHkbJmct9ho27yX30BkdAoZAYJmL0C1iccx
+	 q6N3JnBxy/cG7/kM8zD6idfYVToec+aqF9MFcOLbIJ/R0FabjPCt7nOhYEMa61c0Jj8cR
+	 GcSLAHIoZ07+pJA0jSG1GxjAYmUOW1J8P7gkUnY4o1j2QJqLQRFem9m2wHOpk/kmTv7wy
+	 8n1qW8smHG7Qb3dAenN1aSwtHbzl6SrH92mvxVLgaPeMN3DG1FhhYwxObVnB2Iymitg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360426;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=RK84Owm/F4QnTvzsPWzon2Ou69jOv1gnk++pLLhWu8A=;
-	b=E+FT/upVhHn432+H2TevRElAG5tDJCp0bB8OEO4RIAzks74VFzu7MQkGslnJJ9bY2Qi+
-	 5hyuFafXG3XEEGgIrRbEeJQp6vOTGgyMkj7AVLNekxNA3aYVEmV+4OfqFsM+FKwYWvxPy
-	 jNsGGFLLvuIlrdd7ouVEwaip3dwWwz2TYYqX+ctmprldKDL1s5+Vl62e5UyesfpDepDcs
-	 /Q+MiH89hyP6/Hgy4lYBNw7F+0F2LINHx2+WTpCobsBdV0NolTRWh3I00jjtL/Z/Ms1Jn
-	 7vVNfjK1NJCjXsdfRtIcnT+GqC7MJ8hyxg6BbrCRBtxB2qd/ZsW/+E9H5Y9nShfDNrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360455;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-MBO-RS-ID:X-MBO-RS-META;
+	bh=/vXWVHKO65jCXZHnLf4dxlCqwn8qoMwSej/pttkFWNo=;
+	b=QUPft72gcaE3JC8OMniJZn6WNg0Un14rXrUBivuZ9ube3JZrIRQVngYaQhflLAyDrgm1
+	 kIaMee6IXnP6pIJ9/rKuZFWEv16qPu82oW87iqttLkNpkYoqRxaBPOHTWCccvc1t0Fz7s
+	 wZzsH1rCPzAbqjh13JU5ViGg2301xVKBWDISs64kAfP9aNRORlG5MeB+2nShFZ4oV0/g4
+	 KO0Tgi1Re0AshrvVXCdaSyePLss7LAdFv/ME20hdbiYWOE7Xgso9/sG3bIKTUuckeLogg
+	 OAOongXSaqs7QuxC82ktt4Cb9FsCLo4KyNdN+yBzG7kJhsVTEVDFtU/j8v4WRMcyWiQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b="LzkiZ/PJ";
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BB833606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:47:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BB833606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=vs7MicMM;
+	arc=none smtp.remote-ip=80.241.56.161
+Received: from mout-p-103.mailbox.org (mout-p-103.mailbox.org [80.241.56.161])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FC57606A31D;
+	Tue, 15 Dec 2026 18:47:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FC57606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=LzkiZ/PJ
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 2FBEB497;
-	Tue, 15 Dec 2026 10:47:02 -0800 (PST)
-Received: from e129823.arm.com (e129823.arm.com [10.2.213.3])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0D0053F632;
-	Tue, 15 Dec 2026 10:47:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797360424; bh=QYpQmo910MVLwUu/9Vq1T0ddoVQ4uUzMbUYQ6kdYBzA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=LzkiZ/PJ9pPHYxEK2ZBgS5+zNs7/iVTTc4giF94EkukHClNxEllbR5wB8Zt0gZQHR
-	 9uSpxt0H4+hHWGa49NhZemV5tyxK6THO2baMZhrq/6D10ZbKdW26dJj74kZlJO5+AE
-	 gy5fE+g5B0arqFIi4P8huUkHvMe3doL4izAGVT4s=
-Date: Tue, 15 Dec 2026 18:47:00 +0000
-From: Yeoreum Yun <yeoreum.yun@arm.com>
-To: Chris Mason <mason@kernel.org>
-Cc: David Hildenbrand <david@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>, linux-mm@kvack.org,
-	Kairui Song <kasong@tencent.com>, Zi Yan <ziy@nvidia.com>,
-	Yeoreum Yun <yeoreum.yun@arm.com>,
-	Matthew Brost <matthew.brost@intel.com>,
-	Joshua Hahn <joshua.hahnjy@gmail.com>,
-	Byungchul Park <byungchul@sk.com>,
-	Gregory Price <gourry@gourry.net>,
-	Ying Huang <ying.huang@linux.alibaba.com>,
-	Alistair Popple <apopple@nvidia.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm/migrate: unqueue a freed THP before dropping it
-Message-ID: <ayGLJN25gusFmPlE@e129823.arm.com>
-References: <20261215141331.35341-1-mason@kernel.org>
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=vs7MicMM
+Received: from smtp202.mailbox.org (smtp202.mailbox.org [IPv6:2001:67c:2050:b231:465::202])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-103.mailbox.org (Postfix) with ESMTPS id 4jpmJ42T2BzKmCt;
+	Tue, 15 Dec 2026 19:47:32 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797360452;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=/vXWVHKO65jCXZHnLf4dxlCqwn8qoMwSej/pttkFWNo=;
+	b=vs7MicMM83Y4Ey9i/4iUKqBSMRen29tM6dOrtSSl3KR74uCFHMbxs7kgrIH0oKf3OokEJw
+	aWFJ1EJcoToydU9V15+TyuXwfnvVqUMGteUUomRjN2nWuuo03XGkGvceRL3A/LvVDuR+mT
+	iNo7G7YDHaTqgVL/Z1fQ/EBbKiN5CBQPFwsWe9RLiu+ABGRgOkHxCQRgFWSEAFfbjMvs8V
+	cpaKk4rnSFQzRGs6JAgq4B8I7MxzT+rsFB9MWhkvnAfU5H9x7pYMnDy2uSb5wifuwBB68Y
+	lJNl95g3jCVhpvRdKBWSLMFjEYtM+L4Dwc2/G8YqdCYs65chLMjuGh34p0SllQ==
+From: Marek Vasut <marek.vasut+renesas@mailbox.org>
+To: linux-phy@lists.infradead.org
+Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Arnd Bergmann <arnd@arndb.de>,
+	Biju Das <biju.das.jz@bp.renesas.com>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Hai Pham <hai.pham.ud@renesas.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Phong Hoang <phong.hoang.wz@renesas.com>,
+	Rob Herring <robh@kernel.org>,
+	Tam Nguyen <tam.nguyen.xa@renesas.com>,
+	Thanh Quan <thanh.quan.xn@renesas.com>,
+	Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>,
+	Vinh Nguyen <vinh.nguyen.xz@renesas.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Subject: [PATCH v4 0/3] phy: renesas: Add Renesas Multi-Protocol PHY driver for R-Car X5H
+Date: Tue, 15 Dec 2026 19:46:20 +0100
+Message-ID: <20261215184723.332083-1-marek.vasut+renesas@mailbox.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,96 +86,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215141331.35341-1-mason@kernel.org>
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: ede63a09e3eb27127ed
+X-MBO-RS-META: 9k8bjy85zzc15n7j6si3ynk3frywxq9m
 
-LGTM.
+Add Renesas Multi-Protocol PHY driver for R-Car X5H (R8A78000) SoC.
 
-Reviewed-by: Yeoreum Yun <yeoreum.yun@arm.com>
+Marek Vasut (2):
+  dt-bindings: phy: Document Renesas Multi-Protocol PHY driver for R-Car
+    X5H
+  phy: renesas: rcar-gen5-mpphy: Document how to obtain firmware
 
-On Tue, Dec 15, 2026 at 09:50:31AM -0500, Chris Mason wrote:
-> The deferred split shrinker oopses if it races with the migration of an
-> unmapped anonymous THP.
-> 
-> A THP stays on the deferred split queue when it's isolated, unless
-> migration manages to split it. If the process races in with an unmap,
-> migration sees a refcount of 1, and drops the THP without putting it
-> back on the LRU. A shrinker that grabs the THP in between is left
-> with the last reference, and splits the THP as if it were on the LRU:
-> 
->   migrate_pages_batch()         deferred_split_scan()
->     folio_ref_count() == 1
->                                   folio_try_get()
->     list_del(&folio->lru)
->     migrate_folio_done()
->       folio_put() // 2 -> 1
->                                   split_folio()
->                                     folio_ref_freeze() // succeeds
->                                     lru_add_split_folio()
->                                       // oops on poisoned folio->lru
-> 
-> This race was harmless until commit fea0f0ed65e8 ("mm/huge_memory: move
-> anon_vma handling into the anon split helper") allowed splitting an
-> unmapped anonymous THP.
-> 
-> The fix used here is to test a large folio's refcount by freezing it,
-> and to take the folio off the deferred split queue while it is frozen.
-> 
-> Fixes: fea0f0ed65e8 ("mm/huge_memory: move anon_vma handling into the anon split helper")
-> Signed-off-by: Chris Mason <mason@kernel.org>
-> ---
-> This is an AI generated fix for a regression in v7.4-rc1.
-> 
-> I do have a repro for this one, happy to send if needed.
-> 
->  mm/migrate.c | 22 +++++++++++++++++++++-
->  1 file changed, 21 insertions(+), 1 deletion(-)
-> 
-> diff --git a/mm/migrate.c b/mm/migrate.c
-> index 7841968dd1f52..7a6d2115b1c53 100644
-> --- a/mm/migrate.c
-> +++ b/mm/migrate.c
-> @@ -1829,6 +1829,26 @@ static void migrate_folios_undo_unused(struct list_head *pending_folios,
->  	list_splice(pending_folios, from);
->  }
->  
-> +/*
-> + * Returns true if we hold the last reference to an isolated folio, and may
-> + * drop it without putting the folio back on the LRU.
-> + *
-> + * A large folio has to leave the deferred split queue for that. Otherwise
-> + * deferred_split_scan() could still take a reference, and split the folio as
-> + * if it were on the LRU.
-> + */
-> +static bool folio_unqueue_if_last_ref(struct folio *folio)
-> +{
-> +	if (!folio_test_large(folio))
-> +		return folio_ref_count(folio) == 1;
-> +
-> +	if (!folio_ref_freeze(folio, 1))
-> +		return false;
-> +	folio_unqueue_deferred_split(folio);
-> +	folio_ref_unfreeze(folio, 1);
-> +	return true;
-> +}
-> +
->  /*
->   * migrate_pages_batch() first unmaps folios in the from list as many as
->   * possible, then move the unmapped folios.
-> @@ -1943,7 +1963,7 @@ static int migrate_pages_batch(struct list_head *from,
->  			 * was freed from under us, so just drop our reference.
->  			 */
->  			if (likely(!page_has_movable_ops(&folio->page)) &&
-> -			    folio_ref_count(folio) == 1) {
-> +			    folio_unqueue_if_last_ref(folio)) {
->  				folio_clear_active(folio);
->  				folio_clear_unevictable(folio);
->  				list_del(&folio->lru);
-> 
-> base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
-> 
+Thanh Quan (1):
+  phy: renesas: Add Renesas Multi-Protocol PHY driver for R-Car X5H
+
+ .../bindings/phy/renesas,rcar-gen5-mpphy.yaml |  150 +++
+ Documentation/driver-api/phy/index.rst        |    1 +
+ .../phy/renesas-rcar-gen5-mpphy-firmware.rst  |   33 +
+ drivers/phy/renesas/Kconfig                   |    8 +
+ drivers/phy/renesas/Makefile                  |    1 +
+ drivers/phy/renesas/phy-rcar-gen5-mpphy.c     | 1057 +++++++++++++++++
+ 6 files changed, 1250 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/phy/renesas,rcar-gen5-mpphy.yaml
+ create mode 100644 Documentation/driver-api/phy/renesas-rcar-gen5-mpphy-firmware.rst
+ create mode 100644 drivers/phy/renesas/phy-rcar-gen5-mpphy.c
+
+---
+Cc: Arnd Bergmann <arnd@arndb.de>
+Cc: Biju Das <biju.das.jz@bp.renesas.com>
+Cc: Conor Dooley <conor+dt@kernel.org>
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: Hai Pham <hai.pham.ud@renesas.com>
+Cc: Krzysztof Kozlowski <krzk+dt@kernel.org>
+Cc: Magnus Damm <magnus.damm@gmail.com>
+Cc: Manivannan Sadhasivam <mani@kernel.org>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>
+Cc: Phong Hoang <phong.hoang.wz@renesas.com>
+Cc: Rob Herring <robh@kernel.org>
+Cc: Tam Nguyen <tam.nguyen.xa@renesas.com>
+Cc: Thanh Quan <thanh.quan.xn@renesas.com>
+Cc: Tommaso Merciai <tommaso.merciai.xr@bp.renesas.com>
+Cc: Vinh Nguyen <vinh.nguyen.xz@renesas.com>
+Cc: Vinod Koul <vkoul@kernel.org>
+Cc: Yoshihiro Shimoda <yoshihiro.shimoda.uh@renesas.com>
+Cc: devicetree@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-phy@lists.infradead.org
+Cc: linux-renesas-soc@vger.kernel.org
 
 -- 
-Sincerely,
-Yeoreum Yun
+2.53.0
+
