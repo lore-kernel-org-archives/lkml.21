@@ -1,67 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347145;
-	b=fIa1J0U9NVTgoB/3nR6OPR49oazSO4QKPcZpt8K24D2njucN6cbPzETy799QEiupXgdn
-	 CWswU2ehyKRlp8+c6dQ9LehII6gvz8Y5iCPGSha38dobnsbz/8PfOw9RYp2XIKR7vs1wV
-	 U7BE+Yon6D9qMVt9WZX0LoaY+xtbJJt8IeOpDs5sBpCPF1scAh+WEwG44g563wmYBi8gr
-	 b0o4oSgaBUha+V/YJdUof14quUYDwzblwomxYzmw4iWqyvqnczWRpGjzXAzfHQyuXTD6g
-	 gkjvjGCncGx2gPTPewso+LhcrCNg1R3xPPhIpYZSBkgSTTSrPajBEtQ18WXpTOT8Yig==
+	t=1797347169;
+	b=y8Pu5gEwM7O3XN/BovB9NuT0O/Kg12icbsOGFjbd/vRP1whra7dCMSvjfgoaFhTuHSc6
+	 9DsekxCU+TAjwZk7fDRi3WoCE0RSiUEAtdNfWEJvBfypAFrKQCtdSD5URRK7Hc8YECKtk
+	 8nhchpsVzJgxf7JEUemb6SyenwIml12uKLPdZ6mxWLF8QZdcjWys+Yw1ABZkqHtOlrt/E
+	 ezdziaMxO1eKWFHvD4Xg3q2UWvx90k5G7pzsuCsDvXStrKD9RXnCMuzG5eLz+OPKRjpTW
+	 mEppYecI1CnC/26GkmRaDA9bpVGPjOpHY2GtPJd+Lu8LQ0d3JT+nht8UGflUlrNzPMg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347145;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347169;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=9mr8V3qV1IBGmNGTD3am0hkus1zDFrXCmY5RSfJWoag=;
-	b=oygnHN+7fcF6JSLCIL9ubtxQDz0hgoPqgLsQF/APpL69OO05R60+FvU8s5e+bW4IMRj8
-	 M4UtAGdI0KcHL7Gwv/mvT7YBha/Msl2crRxX7S//0dRviT1Js2ICKZMDjoeloibvi1RpR
-	 PvYH+IIWQBUvmva6oYGInhI2tnV96348dbIz/+6RVB01zI8WKslk2nMdWz/YWmmSa3U4V
-	 xg7r1DrZ0weOvjYo+5iOvblkAbKbUJnDCIpiOJbHMbsW9QtWPvGydH92QpMA+RGWlPuds
-	 5owWsE7ocYqu1XyJ8zmkVwEkGVIC5OaeLsDBM9vgo1OGENWVaWe51mLICNMZuMaLmLA==
+	bh=HilVXUBURp6YSVusyjBYwVESfwJRE+AO+2kG2LTHzG8=;
+	b=xs9RE7WMZRmCSWQniCrjJ/MuZ8pkI/sMUmzwLe6ZUlS5AlpoaFfVPm4Ipb/Uc6K4qOaX
+	 N3MztNj+B8P8FFjTX0FzUj8jAocPvEbBmd82tG5GvQqTkWtWaq4wA0OvLZsa1bpOwwvbk
+	 A5/goqEPlDNouZTpd2CZl91kDNHx9pyR2+MBYsub/DAfxjY4edJCAHCTq8+eRjDZl+/Jm
+	 sdFfk2tZpFq3Ldb9EQ29svzc7+pAhFBtOZ18NYG7UDkKuWXFLntSBUB9oGq3E8JY38QtV
+	 6OegMy/wkkiyewFufPnhUpv5AZ/Nt7wvw7B2FhIiViBMx3crQnNki0+7tkNoaYtiNVQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=sDCMn2s4;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D29A4606A690;
-	Tue, 15 Dec 2026 15:05:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D29A4606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CJbYv6Zo;
+	arc=none smtp.remote-ip=209.85.128.45
+Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C399606A33D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:06:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C399606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=sDCMn2s4
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 900801477;
-	Tue, 15 Dec 2026 07:05:40 -0800 (PST)
-Received: from e123648.arm.com (unknown [10.57.22.48])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id F1D7B3F632;
-	Tue, 15 Dec 2026 07:05:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797347143; bh=fo4v/qhnvbPKC5tSuR/CfXbLMs3KWQz1ScW0rsT5Zis=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=sDCMn2s4TbaNuTlDyby89VoWjo56k15Yg/jiT06/m/+xrMd96s4yZJjAbdLmPuLmD
-	 R3IsBx2iDuT31E3BrfvSEB4eDl+8MkrxXX7Mhyg7A5m1jgMwDYsc45iN3Lu6wzw3lD
-	 pTSFLiOfFp1VYCym9D0PGwmnBeU+qsQGrkka3o4c=
-From: Lukasz Luba <lukasz.luba@arm.com>
-To: rafael@kernel.org,
-	mingo@redhat.com,
-	peterz@infradead.org,
-	juri.lelli@redhat.com,
-	vincent.guittot@linaro.org
-Cc: dietmar.eggemann@arm.com,
-	rostedt@goodmis.org,
-	bsegall@google.com,
-	mgorman@suse.de,
-	vschneid@redhat.com,
-	kprateek.nayak@amd.com,
-	linux-pm@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CJbYv6Zo
+Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so7381335e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:06:05 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797347164; x=1797951964; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=HilVXUBURp6YSVusyjBYwVESfwJRE+AO+2kG2LTHzG8=;
+        b=CJbYv6ZoO4Huu12pN6lWJK0xbZOhK+SOGVk4OWCR4j3sdIf1RszpIdMHTC/oJr8wCl
+         My6DgoZF2UMWXuCfzIgWEMCv79pM3TkV6GTIFqbPjo6LFvviFG/ufhviNlQR0Pbj7eUZ
+         eg+PuoKvf+VqSggAnnIT+tG6tVA373i1/ZRDutFnhbO6GLTPMf0HeLOGyBe8HQNah8Km
+         7aPw7AELhLCDlykf/AVSpCKOmJWQDJ8afNLZ4kZbGN/g2mYFtnpOw+Fm2U/GrTZGfZId
+         2g6P2Y/Y+mfv3n0q34k/o9jcvuA255Q9jHMPnupP6S5kO0631LdZyoQKYlXXkDtnk1vK
+         soKg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797347164; x=1797951964;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=HilVXUBURp6YSVusyjBYwVESfwJRE+AO+2kG2LTHzG8=;
+        b=Tk/a/Z2U8rndDZDKbeL/zWCtnRgwPAV0IP10Eh6XX7ygBLFzOY0Qy40WsV3KbMLQ6+
+         DINPH7iSOYiJ1sVO9Yf76BALjBnSznZPe8hNa2i6ZY/NhVLUPYTCIBsO/cb5XAl3uusO
+         23N/IZWnTppWSVyjJEYQAcNIig4vtn6pTLLb1G8l6WPRxs6kMCgXkH+5K1sJHm/oEWNd
+         i7/6lAmy0gBQiwZC1O8p3DR136BA5Y90XMf8cWZTV8cYGrKe9DwzlMT94PQM21rjpZ2C
+         1kEPQAfqZFFyTFX19iOrz1NElc6it9LyGa/3Z6Y/1Y1ZtM7BcfzxCIjzHm9wT3UEzJ7Y
+         0/Qg==
+X-Forwarded-Encrypted: i=1; AL+hErFINrXOCY1DX9XajYqNYui4DkhCpp6zeeaNbzvhf02ZjBMDMf0hChD3LORHN+CzbUlDXpbp24gCLHgzWq0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUqdRG+7p/yTueiNjISYk52b8Js98uBVzP7nLWAFImGqC822EZ
+	+sWGxeVKSKs4yJx2gFBo1g/5nTukOysNP+eNvkEEHaUdv182iKbjZDZg
+X-Gm-Gg: AZFdTZeU137dR77jQHb3NJFwpbF0tED6DC0Q56sVps3bJKOJeViO5pzIBpjY9XFbQSs
+	H/3o9zst1GHiXyB146NkFh/H6tKAaC55EMK3DBSLqAbG7tGL4xpGgW42Apbch8aQUCSdT4fQ0SQ
+	Qte9gkIGqQxfZ4JYlk4JOR/KmkJTe+BSStdkq5XP4FtTrKUeZ08Q6qkA7QSqTSpOugn2tD4msr+
+	+Myh1BfO/Qljs58u99X/cma3UjgfBR9LyJBla0fKYk8k5uWqjT2AeqJfslxsQw9+OAQPpqBxX59
+	iK03VkVwLIq8owkmcuAmKJ/gbDdyEtQbqlvc91XYjLrWVVImKWnphAswy09q99IhoKB4vhQwV+Q
+	kFKfbz0dFFZiKHYeJKjHOjdmFp48T5kVMyuUH9FN1aV9g6G/kk1VLCH+1TGiIMOuYSuDru8Sss6
+	iAo9dR2l0xN1IqpnRpnGl67rS42jc0qNjznOBKsunYIrkZZzwWvbGtX52xLPRjq3soUdHoQBIMN
+	1qus/0L+hEKl7B+qfFq6992hFrSzjdJ3u6h1BVWJq35vokpzkEs+YKk99NfjpNLc6I2r2kE16yS
+	ot5PMIX6KD31TGx4oVbO1xH6/zH4ZkvDSSRHVnt68gCik+Q=
+X-Received: by 2002:a05:600c:b8d:b0:4a1:6992:f861 with SMTP id 5b1f17b1804b1-4bc368171bdmr200855975e9.1.1797347163728;
+        Tue, 15 Dec 2026 07:06:03 -0800 (PST)
+Received: from DESKTOP-7KDDCQ4 ([46.2.218.167])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28aebf83sm324668475e9.4.2026.12.15.07.06.00
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 07:06:01 -0800 (PST)
+From: Kerem KIRMACI <kerem300yt@gmail.com>
+To: Sumit Semwal <sumits@kernel.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Miguel Ojeda <ojeda@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Trevor Gross <tmgross@umich.edu>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
+	linux-media@vger.kernel.org,
+	dri-devel@lists.freedesktop.org,
+	linaro-mm-sig@lists.linaro.org,
+	rust-for-linux@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] Documentation: EM: Explain how EAS estimates energy
-Date: Tue, 15 Dec 2026 15:05:29 +0000
-Message-Id: <20261215150529.304774-3-lukasz.luba@arm.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261215150529.304774-1-lukasz.luba@arm.com>
-References: <20261215150529.304774-1-lukasz.luba@arm.com>
+Subject: [PATCH] rust: dma_buf: dma_fence: mark trivial Fence wrappers as inline
+Date: Tue, 15 Dec 2026 18:05:58 +0300
+Message-ID: <20261215150558.1359-1-kerem300yt@gmail.com>
+X-Mailer: git-send-email 2.53.0.windows.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,162 +114,92 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Placing a task on one CPU can change the performance state of all
-CPUs in its performance domain. This is why Energy Aware Scheduling
-(EAS) uses the maximum CPU utilization to select a state and the
-aggregate utilization to estimate the energy of the domain.
+When building the kernel with CONFIG_RUST=y using the kernel.org
+llvm-23.1.7-rust-1.100.1-x86_64 toolchain on x86_64, the following
+trivial dma_fence wrapper symbols are emitted in rust/kernel.o:
 
-Move the derivation from em_cpu_energy() to the Energy Model (EM)
-documentation. Explain how the EM computes the cost of a performance
-state, including the scaling used for integer division, and how an
-artificial EM can supply the cost directly.
+  - Fence::lock
+  - Fence::as_raw
+  - <FenceGuard as Drop>::drop
+  - <Fence as AlwaysRefCounted>::inc_ref
+  - <Fence as AlwaysRefCounted>::dec_ref
 
-Refer to the derivation from struct em_perf_state and clarify that
-EAS uses one table per domain when comparing placements, even though
-the EM can replace the table at runtime.
+These methods are thin wrappers around C dma_fence functions
+(dma_fence_get, dma_fence_put, dma_fence_lock_irqsave,
+dma_fence_unlock_irqrestore) or trivial field accessors, while callers
+such as Fence::is_signaled() and Fence::seqno() are already marked
+as `#[inline]`.
 
-No functional change.
+Mark them and FenceGuard::deref() as `#[inline]` so callers invoke the
+underlying C functions directly without going through Rust wrapper
+trampolines.
 
-Signed-off-by: Lukasz Luba <lukasz.luba@arm.com>
+After applying this patch, running
+`nm --defined-only --demangle=rust rust/kernel.o | grep dma_fence`
+produces no output.
+
+Suggested-by: Alice Ryhl <aliceryhl@google.com>
+Link: https://github.com/Rust-for-Linux/linux/issues/1145
+Signed-off-by: Kerem KIRMACI <kerem300yt@gmail.com>
 ---
- Documentation/power/energy-model.rst | 53 ++++++++++++++++++++++++++--
- include/linux/energy_model.h         | 45 ++---------------------
- 2 files changed, 52 insertions(+), 46 deletions(-)
+Tested on rust-next (2938a4ce7) with LLVM 23.1.7, rustc 1.100.1,
+bindgen 0.73.2, and CONFIG_RUST_DEBUG_ASSERTIONS=y: rustfmt --check,
+LLVM=1 CLIPPY=1 build of rust/kernel.o and rust/doctests_kernel_generated.o
+all pass with zero warnings, and all 5 dma_fence symbols are no longer
+emitted in rust/kernel.o.
 
-diff --git a/Documentation/power/energy-model.rst b/Documentation/power/energy-model.rst
-index 0d4644d72767..11d74878179c 100644
---- a/Documentation/power/energy-model.rst
-+++ b/Documentation/power/energy-model.rst
-@@ -97,6 +97,52 @@ is an exponential curve) can be changed according e.g. to the workload
- or system property.
+ rust/kernel/dma_buf/dma_fence.rs | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dma_buf/dma_fence.rs
+index 18a43e1bb..7c9fadf65 100644
+--- a/rust/kernel/dma_buf/dma_fence.rs
++++ b/rust/kernel/dma_buf/dma_fence.rs
+@@ -470,12 +470,14 @@ struct FenceGuard<'a> {
+ impl<'a> Deref for FenceGuard<'a> {
+     type Target = &'a Fence;
  
- 
-+1.1 How EAS estimates energy
-+^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-+
-+Energy Aware Scheduling (EAS) estimates the extra energy needed to run a
-+task on a CPU by comparing the energy of its performance domain (PD) with
-+and without the task. A placement can raise the frequency of every CPU in
-+the PD, changing the cost of work already running on the other CPUs.
-+
-+For each estimate, EAS uses the highest CPU utilization in the PD to select
-+a performance state, subject to the applicable performance limits. The EM
-+scales CPU capacity linearly with frequency. Let :math:`C_{\max}` be the
-+capacity returned by arch_scale_cpu_capacity() and :math:`f_{\max}` the
-+highest frequency in the EM table. At frequency :math:`f`, the capacity is
-+
-+.. math::
-+
-+   C(f) = C_{\max} \frac{f}{f_{\max}}.
-+
-+For a CPU with utilization :math:`u_i`, the estimated fraction of time
-+spent running is :math:`u_i / C(f)`. If :math:`P(f)` is the active power of
-+one CPU at that frequency, its average power, ignoring idle power, is
-+
-+.. math::
-+
-+   \overline{P}_i = P(f) \frac{u_i}{C(f)}
-+                  = \frac{P(f) f_{\max}}{f C_{\max}} u_i.
-+
-+All CPUs in the PD share the same performance state, so the cost per unit
-+of utilization is common to all of them. Summing their contributions gives
-+
-+.. math::
-+
-+   \overline{P}_{\mathrm{PD}} = \frac{P(f)}{C(f)}
-+                                \sum_{i \in \mathrm{PD}} u_i.
-+
-+The EM stores :math:`C(f)` in ``ps->performance``. By default, it computes
-+``ps->cost`` as ``(10 * ps->power) / ps->performance``. Multiplying by 10
-+before integer division reduces the loss of precision. An artificial EM
-+can supply the cost directly through ``get_cost()``.
-+
-+For a domain with aggregate utilization ``sum_util``, EAS computes
-+``ps->cost * sum_util``. For costs derived from power, the result is a
-+scaled estimate of average power. Over a common time interval, comparing
-+average power gives the same ordering as comparing energy.
-+
-+
- 2. Core APIs
- ------------
- 
-@@ -190,9 +236,10 @@ pointer as an argument. It depends on the subsystem which interface it is
- going to use, but in case of CPU devices both functions return the same
- performance domain.
- 
--Subsystems interested in the energy model of a CPU can retrieve it using the
--em_cpu_get() API. The energy model tables are allocated once upon creation of
--the performance domains, and kept in memory untouched.
-+The EM can replace a domain's table of performance states at runtime (see
-+Section 2.4). During a placement decision, EAS uses the same table for
-+all estimates in a given domain (see Section 1.1). The selected state can
-+differ between estimates.
- 
- The energy consumed by a performance domain can be estimated using the
- em_cpu_energy() API. The estimation is performed assuming that the schedutil
-diff --git a/include/linux/energy_model.h b/include/linux/energy_model.h
-index e7117b617dac..ff853498aeab 100644
---- a/include/linux/energy_model.h
-+++ b/include/linux/energy_model.h
-@@ -17,8 +17,8 @@
-  * @frequency:	The frequency in KHz, for consistency with CPUFreq
-  * @power:	The power consumed at this level (by 1 CPU or by a registered
-  *		device). It can be a total power: static and dynamic.
-- * @cost:	The cost coefficient associated with this level, used during
-- *		energy calculation. Equal to: 10 * power * max_frequency / frequency
-+ * @cost:	Cost per unit of CPU utilization at this performance state.
-+ *		See Documentation/power/energy-model.rst for the derivation.
-  * @flags:	see "em_perf_state flags" description below.
-  */
- struct em_perf_state {
-@@ -296,47 +296,6 @@ static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
- 	i = em_pd_get_efficient_state(table, pd, max_util);
- 	ps = &table[i];
- 
--	/*
--	 * The performance (capacity) of a CPU in the domain at the performance
--	 * state (ps) can be computed as:
--	 *
--	 *                     ps->freq * scale_cpu
--	 *   ps->performance = --------------------                  (1)
--	 *                         cpu_max_freq
--	 *
--	 * So, ignoring the costs of idle states (which are not available in
--	 * the EM), the energy consumed by this CPU at that performance state
--	 * is estimated as:
--	 *
--	 *             ps->power * cpu_util
--	 *   cpu_nrg = --------------------                          (2)
--	 *               ps->performance
--	 *
--	 * since 'cpu_util / ps->performance' represents its percentage of busy
--	 * time.
--	 *
--	 *   NOTE: Although the result of this computation actually is in
--	 *         units of power, it can be manipulated as an energy value
--	 *         over a scheduling period, since it is assumed to be
--	 *         constant during that interval.
--	 *
--	 * By injecting (1) in (2), 'cpu_nrg' can be re-expressed as a product
--	 * of two terms:
--	 *
--	 *             ps->power * cpu_max_freq
--	 *   cpu_nrg = ------------------------ * cpu_util           (3)
--	 *               ps->freq * scale_cpu
--	 *
--	 * The first term is static, and is stored in the em_perf_state struct
--	 * as 'ps->cost'.
--	 *
--	 * Since all CPUs of the domain have the same micro-architecture, they
--	 * share the same 'ps->cost', and the same CPU capacity. Hence, the
--	 * total energy of the domain (which is the simple sum of the energy of
--	 * all of its CPUs) can be factorized as:
--	 *
--	 *   pd_nrg = ps->cost * \Sum cpu_util                       (4)
--	 */
- 	return ps->cost * sum_util;
++    #[inline]
+     fn deref(&self) -> &Self::Target {
+         &self.inner
+     }
  }
  
+ impl Drop for FenceGuard<'_> {
++    #[inline]
+     fn drop(&mut self) {
+         // SAFETY: `fence` is valid because `self` is valid. `flag_ptr` is
+         // merely a pointer to an integer, which lives as long as this function.
+@@ -526,6 +528,7 @@ pub fn is_signaled(&self) -> bool {
+     }
+ 
+     /// Lock the fence. A helper only to be used internally in this module.
++    #[inline]
+     fn lock(&self) -> FenceGuard<'_> {
+         let mut guard = FenceGuard {
+             inner: self,
+@@ -547,6 +550,7 @@ pub fn seqno(&self) -> u64 {
+         unsafe { (*self.as_raw()).seqno }
+     }
+ 
++    #[inline]
+     fn as_raw(&self) -> *mut bindings::dma_fence {
+         self.inner.get()
+     }
+@@ -566,11 +570,13 @@ pub unsafe fn from_raw<'a>(ptr: *mut bindings::dma_fence) -> &'a Self {
+ // SAFETY: These implement the C backends refcounting methods which are proven
+ // to work correctly.
+ unsafe impl AlwaysRefCounted for Fence {
++    #[inline]
+     fn inc_ref(&self) {
+         // SAFETY: `self.as_raw()` is a pointer to a valid `struct dma_fence`.
+         unsafe { bindings::dma_fence_get(self.as_raw()) }
+     }
+ 
++    #[inline]
+     unsafe fn dec_ref(ptr: NonNull<Self>) {
+         // SAFETY: `ptr` is never a NULL pointer; and when `dec_ref()` is called
+         // the fence is by definition still valid.
 -- 
-2.34.1
+2.53.0.windows.1
 
