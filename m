@@ -1,87 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360965;
-	b=qqrRHKY2daiRYlMK6QhJM8NH/6JyF+yLAUF5XkMvNvP0rPTeco5/GtumcUBZ+J/yg2Hn
-	 P0cbtx6E0k6OJ6RFuClaViJV3EEdN4K+dq0NHzTXJ9VvPZz9HkIqMXxfbWne35qOWMPzC
-	 raunlNW+4Qt4f+tklTB+W61M90dGXow0qUXKCNCkPCpJWmzFNIgyIGElvxHeS9GFlo+fW
-	 VhoTJf5nPVc49S11FMQV5SKOj7y+DjzR9CjJUTx/adMB2jsBkteubr/b0lYo1maUQVZLn
-	 dfOJf795YUvTqsN3eyH8s9qflCEuchgnFG9VQsnQlT1iDr6PWKzpbbA014AFlzvfMvA==
+	t=1797361009;
+	b=2LkGV5eBgNZ9TbyYqOsAyF7CTlZiqZxHEzINKGwUJX2spadNlytaL2uKCuzKveA/rY+S
+	 PdYFisBdewidVsj7uhPNdYM5zz69Gr04QHwCIZQmdKzNYG7p0YFMicqz9G1eOogVKFBFH
+	 sB8tardU3IDE7y5HKmjvuCAy6U2NZPPV0yoQ0tG92UWR768Z4TR4FphI3qgwgeaICQDwZ
+	 2DhEB7dIaBxgIMTWb72454F24GykMypg6sQo3dniVu8u3SD94/GV84MYFFZ7rO5a4q/Y1
+	 tnnCJ7FH3yYQVqiSLs6INyKm3sTUSuVLUFABVdAntIPCHDHaW+8ROSnfw1k7qDWExAA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360965;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=WgVJE7DcAVFsQwD/Ghg0LSArPF5ceEXAoaTGWscup/k=;
-	b=bOf5pX0s8Q+aWz27TaO+by4xsX8XOOLbzOUFO45ze6klT457QuQKjjgKyUws8gM+s/El
-	 /avD5cMTDQ7MK9hdg/1e1/644uWVjWuwcJdqiToHUeU6PBOlIE5N067pFHFGkSx5yn4mx
-	 7F2QoBxyl2PSSXTRBjQXcGO+ZQRAkdm1Y3dD1VfQSgFA1GcniOxA8bJyfSLf0DtZYDyj4
-	 fV9TfJaKQNLICwO0i045luhq6S9XMEH1Ur7PGSpvY4SmtK8ywk27M/+brq9kGwYtf3cGq
-	 doq3onTGRSavrawh0LjG/O7CW+dpyepZW0HQmaVWlEqzA/u509o71nSkoEvH50JYIFg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797361009;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Scanned-By;
+	bh=iepLTNSRg8eioJQTOdyBQ9+V5JqXaRLNMYuUJY/yMg4=;
+	b=dotAFfa+wNjlLjfv4sD2R+qeAeQuPVgptKWtrwUzaO0iX617Cqk4Jn0wR23ufaPCjMu7
+	 gY6kh40Y9iyhAZHHm+Y0/NflbhfqvVfg4aPFRsMtTzDBiB+intM1dr4DiSLwivxfmI0R+
+	 yuy/2giknVTKzgFcwNQrPss5HN8cKK3QpTIsdr6zWaiFAb/mDz2Bpm2XOpbQD3kg+KOSW
+	 27zwlqCNaBMvkxAd2MC7WcMLZWVS1xz2l0ZplAwGdUjCT1+cs3hWh/HDXl0Go+UjrGkxP
+	 Mk1fFNpRhS0Z2RNvG7ClRq23fF/vGrKbIkwbq2/4TfoFBGVP2ZljE9u6LAYkvB2MjEg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WoTLzWVB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="OIvv6t/i";
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D615606A322
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:56:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 200BF606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:56:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 200BF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WoTLzWVB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 161F81F01566;
-	Tue, 15 Dec 2026 18:56:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797360965;
-	bh=WgVJE7DcAVFsQwD/Ghg0LSArPF5ceEXAoaTGWscup/k=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WoTLzWVBdOTuE7d3pfs1myrhbID23gF4TU6MbaJb016HReQlBlpGordhx38HCtIvj
-	 v4ZRRYZLhHTqOOCc4Na1YvumxDLbxdobG5tXt4ZHiDAKiYtFM8AQnywMj30cPrqtm7
-	 BZNePPiLp0ZwltJnJFb8ItBa6aXJ+2Na79EqP3IX6MUqzptSy6kgV/hz/cNZymTCaz
-	 5Ppx8/OWWOGHG22+JHI4y//piWpRVRo+0A5A/aITS0yiciVB7a+Tz7eOih5TFichVf
-	 sopMFf1pzQ2KbR4jy7f8AfyGmrNbVCAmqKNZcp2254VJ86ng7jxs52A0c/wpQ++qWo
-	 B+wXhRV9qFrwQ==
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfauth.ams.internal (Postfix) with ESMTP id F2FAF198004A;
-	Tue, 15 Dec 2026 13:55:59 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Tue, 15 Dec 2026 13:56:02 -0500
-X-ME-Sender: <xms:P40ha8oaVSYQXS1Dgn-cAbrKWu7FKCn0gthAb_96nNbmUPPCo5uxzw>
-    <xme:P40haz03qePRKinhvjk0rHdIRK1AtQyPwQNLjrH0VOwcZ4xdb6fV-7dvTXyg-_ijQ
-    AV0kXPCjygJsuIKMZ9cR16ZPvCjpXUrD8xufgIpv56SySrioiPRjkPJ>
-X-ME-Received: <xmr:P40haxo9pK3dIDYhXU0D7bEuOKJ8UtcdLiRsaJijXYBiZYgPi3hCBNMYgw>
-X-ME-Proxy-Cause: dmFkZTEp6/U3V+uIDg/7GFrDtwFo3OI1QSshaTF5aP0sg2HA+5W7FX7Fug0j7cByAnDRoh
-    YyBISBbvuOH0rYqPU+iWEdsu5eBb6X9EzBIlhRxosUtDKta4Q1BoIvRZLR2Tmt+Le/J9i8
-    5ej5qwI93q5rJM15/JRRVtJ1stxXxZj1RKpT46jAH8dA3x3R5Tkqe2Ry6mU2jj5pexU3c6
-    8x6np4y7ii3RdVZXs66EuxKCjv1k1qAAeO4sOPtMSCRLIbc98CUaGJugxBCpmvHqL1R1FK
-    LEciKJ0HKbBUIdAWIfnslLlHEF9aD1RqHggFsQvX2/c8bjmlwGyGMMzfO41iXKhaCDPfFY
-    26LF6FUx5RU97Pbv/Vr4s5xK5bqQuRmAU1lk1b7hFa2M1eaV0wPw51oCUY0O3TrOiJWMyS
-    qbjWspnPCcxG2C5gs+kfJAZ+SVXR4okhUUM27H62BPMqAbBcLvuDyccXB2tIZs7sijydPR
-    YY/zr6mFTJavvJbbYv85KeE6ar6riU/bCwP3hR0cDCzd8XLYztWRbmJkMSCOf5cSvjR+su
-    PqJ6umgNnRXdP50NOjkyvTFB+pvKMqjQgmZxBVuILNKDhxQjNH9NnMiZm9VwtXxBYj7m04
-    c3rybnQtc03TP2TOd/9VcKFgjkyi8zIBndF9bjhKr/9R67AlAzuOZyGeBagw
-X-ME-Proxy: <xmx:P40ha9TjFtqJrUgzAb8GINmTddHtL5svbztxCFKTa6TOFiyMqPIj1w>
-    <xmx:P40haxrhRHi6G9KhVlr2n3v0BPI6-JSAgUWLtFbp3vXzjskFs6cikg>
-    <xmx:P40hazwUkZXNXE16IPDlkj3Gu5JVUSpNcV0OvOjXa42vOGu3mUtWSA>
-    <xmx:P40ha8DjGbFu8xgvUXYZJ7v2XaWodqLJ7et3zDZzdS49uU6fA0GmZg>
-    <xmx:P40haxK4mbPrzsSpuEJYiHYuR1iU2h3y4zU6ArLKyQ4oRAPx1TzPWWpW>
-Feedback-ID: i10464835:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 13:55:58 -0500 (EST)
-Date: Tue, 15 Dec 2026 10:55:58 -0800
-From: "Kiryl Shutsemau (Meta)" <kas@kernel.org>
-To: Nick Desaulniers <ndesaulniers@google.com>
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Song Liu <song@kernel.org>, 
-	Peter Zijlstra <peterz@infradead.org>, Joe Lawrence <joe.lawrence@redhat.com>, 
-	Nathan Chancellor <nathan@kernel.org>, Bill Wendling <morbo@google.com>, 
-	Justin Stitt <justinstitt@google.com>, live-patching@vger.kernel.org, llvm@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, kernel-team@meta.com, Yabin Cui <yabinc@google.com>, 
-	Rong Xu <xur@google.com>
-Subject: Re: [PATCH 1/2] objtool/klp: Demangle Clang .cold subfunction names
-Message-ID: <ayGNGosxpsqG6Qck@shutemov.name>
-References: <20261214193703.143922-1-kas@kernel.org>
- <20261214193703.143922-2-kas@kernel.org>
- <CAKwvOdnjOJwdMn1x392u_-k+khRumQP4k9r-TUzOTqpBbkFFxA@mail.gmail.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=OIvv6t/i
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797361008;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=iepLTNSRg8eioJQTOdyBQ9+V5JqXaRLNMYuUJY/yMg4=;
+	b=OIvv6t/igYnVR+OsaGYdgdbcumAjQinUY6hSf+j/WSvQe/YccPiCqlj1drNiz/VA173hHX
+	LdhtHtLjBNPOiOBLaBcUpwIENqJkVArUs/pn4h92N0x/SctXFb0tCHZopQ4Bg+s2eK1rno
+	nfOA5shEwnlP7ThzDDhPTJCUWEMinGY=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-144-HzSqtSLdM0uTDmnzck8krw-1; Tue,
+ 15 Dec 2026 18:56:41 +0000
+X-MC-Unique: HzSqtSLdM0uTDmnzck8krw-1
+X-Mimecast-MFC-AGG-ID: HzSqtSLdM0uTDmnzck8krw_1797360999
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E0AE719560AD;
+	Tue, 15 Dec 2026 18:56:38 +0000 (UTC)
+Received: from bfoster (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 223091800BFA;
+	Tue, 15 Dec 2026 18:56:36 +0000 (UTC)
+Date: Tue, 15 Dec 2026 13:56:34 -0500
+From: Brian Foster <bfoster@redhat.com>
+To: Shida Zhang <zhangshida@kylinos.cn>
+Cc: Carlos Maiolino <cem@kernel.org>, linux-xfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Christoph Hellwig <hch@infradead.org>,
+	"Darrick J . Wong" <djwong@kernel.org>, zhangshida2026@163.com
+Subject: Re: [PATCH v2] xfs: optimize getbmap with a cached refcount cursor
+Message-ID: <ayGNYmsX3G9hVrOQ@bfoster>
+References: <20261215140236.1182707-1-zhangshida@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,34 +77,393 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAKwvOdnjOJwdMn1x392u_-k+khRumQP4k9r-TUzOTqpBbkFFxA@mail.gmail.com>
+In-Reply-To: <20261215140236.1182707-1-zhangshida@kylinos.cn>
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-On Mon, Dec 14, 2026 at 11:56:37AM -0800, Nick Desaulniers wrote:
-> On Mon, Dec 14, 2026 at 11:37 AM Kiryl Shutsemau (Meta) <kas@kernel.org> wrote:
-> >
-> > Clang does not mark cold subfunctions STT_FUNC.  elf_add_symbol() marks
+On Tue, Dec 15, 2026 at 10:02:36PM +0800, Shida Zhang wrote:
+> GETBMAPX reports a file's extent map: filefrag, xfs_fsr defrag and
+> imaging/backup tools call it, and on a reflinked file it must mark which
+> extents are shared.
 > 
-> Oh, hey, we have a patch out for fixing that.
-> https://github.com/llvm/llvm-project/pull/237893
-> Please help review that; then we update this patch to have a version
-> check for fixed versions of clang and link to that PR from a git
-> trailer.
+> Every written extent pays two costs.  xfs_getbmap_report_one() calls
+> xfs_reflink_trim_around_shared(), which allocates and frees a refcount
+> btree cursor, and xfs_refcount_find_shared() searches the refcount btree
+> from the root via xfs_btree_lookup().  A fresh cursor re-reads the AGF
+> and root block each time; the search re-descends root to leaf even when
+> the answer is the next slot.
+> 
+> Keep one cursor per AG and use its position: look up once, cache the
+> record, then step forward with xfs_btree_increment() instead of
+> re-searching from the root.  This gives the same answer as
+> xfs_refcount_find_shared(), with O(1) memory.  The cursor is dropped
+> when the AG changes, before the AGF buffer is released, and at least
+> every XFS_REFLINK_SHARED_BATCH (128) extents so a long walk cannot hold
+> the AGF buffer and cursor lock indefinitely.  The cached cursor uses an
+> empty transaction (as xfs_ioc_getfsmap does) so btree reads take the
+> recursive buffer-lock path and a corrupt refcount btree cycle is reported
+> as -EFSCORRUPTED instead of self-deadlocking the walk.
+> 
+> One GETBMAPX call asks trim_around_shared() once per written extent:
+> thousands of questions per walk, all about the file's physical blocks.
+> 
+> Small example: a reflinked file with three written extents:
+> 
+>   extent      answer      old code        new code
+>   10-19       shared      alloc + lookup  lookup once, cache
+>   20-29       shared      alloc + lookup  one step, cache hit
+>   30-39       not shared  alloc + lookup  one step, no overlap
+> 
+> The forward pattern is the common case: the allocator places a file's
+> blocks near the previous extent and mostly increasing
+> (xfs_bmap_adjacent), and a reflinked file's shared extents are the
+> source file's own blocks.
+> 
+> The real workload: a 10000-written-extent reflinked file.  Old code:
+> ~10000 cursor allocs and ~10000 root-to-leaf descents per walk.  New
+> code: one cursor per AG and a cache hit or single forward step per extent.
+> 
+> Measured with a kernel-isolated GETBMAPX loop (mkfs -m rmapbt=1,reflink=1
+> -d agcount=4, v7.4-rc6, Kunpeng 920 + NVMe), mean of three interleaved A/B
+> runs, srcversion verified per leg:
+> 
+>                       original    this patch
+>   walk time           12911 us    2393 us  (5.4x)
+> 
+> The batch size trades lock-hold length against re-acquire cost.  A sweep
+> of sizes, same method:
+> 
+>   batch extents    8     16    32    64    128   1024
+>   speedup          3.0x  4.0x  4.9x  5.2x  5.5x  5.6x
+> 
 
-The version is in .comment, but there is nothing to gate on it.  objtool
-has to fake the type for every clang without your fix, and on one with
-it the fake-up does nothing.
+Interesting optimization.. is the motivation purely fiemap performance
+or is there a higher level use case?
 
-Your fix does not make the objtool change unnecessary either.  With the
-cold part typed STT_FUNC, current objtool demangles foo.llvm.<hash>.cold
-to foo, its parent's name.  A changed function that loses its cold part
-in the patched build then finds no twin, is reported as new and does not
-get patched.  I checked this by retyping the symbols in a test object.
+> 128 is the lowest size that keeps most of the win: ~97% of the peak
+> here and ~98% on the scattered file below, while 64 drops to ~91%.
+> 
+...
+> ---
+>  fs/xfs/xfs_bmap_util.c |  15 ++-
+>  fs/xfs/xfs_iomap.c     |   3 +-
+>  fs/xfs/xfs_reflink.c   | 239 ++++++++++++++++++++++++++++++++++++++---
+>  fs/xfs/xfs_reflink.h   |  22 +++-
+>  4 files changed, 260 insertions(+), 19 deletions(-)
+> 
+...
+> diff --git a/fs/xfs/xfs_reflink.c b/fs/xfs/xfs_reflink.c
+> index 466415a2fec..c18279c2ad4 100644
+> --- a/fs/xfs/xfs_reflink.c
+> +++ b/fs/xfs/xfs_reflink.c
+> @@ -134,6 +134,189 @@
+...
+> +/*
+> + * Incremental variant of xfs_refcount_find_shared() for the getbmap shared
+> + * cache.  The getbmap extent walk visits extents in file offset order, which
+> + * for freshly written or reflinked files is also increasing physical order,
+> + * so the refcount cursor mostly advances forward.  Cache the record under the
+> + * cursor and the end of the consumed shared range (consumed_end): every
+> + * SHARED record before the cursor ends at or below consumed_end, so a query
+> + * at or beyond consumed_end is answered by advancing with xfs_btree_increment
+> + * instead of re-descending the btree from the root.  A backward jump, or a
+> + * forward jump more than XFS_REFLINK_SHARED_ADVANCE fsblocks ahead of the
+> + * cached record, repositions with one full lookup; this matches the per-extent
+> + * lookup cost and bounds the advance so a scattered layout cannot degenerate
+> + * to an O(N) scan per query.
+> + *
+> + * The refcount btree sorts SHARED records before COW records (the COW domain
+> + * is a high flag bit in the startblock key), so reaching a COW record or the
+> + * end of the btree means no SHARED records remain in the forward direction.
+> + */
+> +static int
+> +xfs_reflink_find_shared_inc(
+> +	struct xfs_reflink_shared_cache	*cache,
+> +	xfs_agblock_t			agbno,
+> +	xfs_extlen_t			aglen,
+> +	xfs_agblock_t			*fbno,
+> +	xfs_extlen_t			*flen,
+> +	bool				find_end_of_shared)
+> +{
 
-v2 keeps the .cold, so the demangled name is foo.cold whichever type the
-symbol has.
+One thing that stands out to me on a first pass is how much high level
+logic this function seems to duplicate from xfs_refcount_find_shared().
+That makes me wonder whether it's worth having two such implementations,
+or whether we instead could have this as a core implementation and let
+the oneshot use case wrap it. Hm?
 
--- 
-  Kiryl Shutsemau / Kirill A. Shutemov
+Brian
+
+> +	struct xfs_btree_cur	*cur = cache->cur;
+> +	struct xfs_refcount_irec *rc = &cache->rc_cur;
+> +	int			i, have, error;
+> +
+> +	trace_xfs_refcount_find_shared(cur, agbno, aglen);
+> +
+> +	*fbno = NULLAGBLOCK;
+> +	*flen = 0;
+> +
+> +	if (cache->eof_shared && agbno >= cache->consumed_end)
+> +		goto done;
+> +
+> +	/*
+> +	 * Reposition with a full lookup on the first query and on backward
+> +	 * jumps.  The lookup lands on the greatest SHARED start <= agbno and
+> +	 * records do not overlap, so all records before the cursor end at or
+> +	 * below agbno.
+> +	 */
+> +	if (!cache->positioned || agbno < cache->consumed_end ||
+> +	    (agbno > rc->rc_startblock + rc->rc_blockcount &&
+> +	     agbno - (rc->rc_startblock + rc->rc_blockcount) >
+> +	     XFS_REFLINK_SHARED_ADVANCE)) {
+> +		error = xfs_refcount_lookup_le(cur, XFS_REFC_DOMAIN_SHARED,
+> +				agbno, &have);
+> +		if (error)
+> +			goto out_error;
+> +		if (!have) {
+> +			error = xfs_btree_increment(cur, 0, &have);
+> +			if (error)
+> +				goto out_error;
+> +			if (!have) {
+> +				cache->eof_shared = true;
+> +				goto done;
+> +			}
+> +		}
+> +		error = xfs_refcount_get_rec(cur, rc, &i);
+> +		if (error)
+> +			goto out_error;
+> +		if (XFS_IS_CORRUPT(cur->bc_mp, i != 1)) {
+> +			xfs_btree_mark_sick(cur);
+> +			error = -EFSCORRUPTED;
+> +			goto out_error;
+> +		}
+> +		cache->positioned = true;
+> +		cache->eof_shared = false;
+> +		cache->consumed_end = agbno;
+> +	}
+> +
+> +	/* Advance to the first SHARED record that ends after agbno. */
+> +	while (rc->rc_domain == XFS_REFC_DOMAIN_SHARED &&
+> +	       rc->rc_startblock + rc->rc_blockcount <= agbno) {
+> +		error = xfs_btree_increment(cur, 0, &have);
+> +		if (error)
+> +			goto out_error;
+> +		if (!have) {
+> +			cache->eof_shared = true;
+> +			goto done;
+> +		}
+> +		error = xfs_refcount_get_rec(cur, rc, &i);
+> +		if (error)
+> +			goto out_error;
+> +		if (XFS_IS_CORRUPT(cur->bc_mp, i != 1)) {
+> +			xfs_btree_mark_sick(cur);
+> +			error = -EFSCORRUPTED;
+> +			goto out_error;
+> +		}
+> +	}
+> +	if (rc->rc_domain != XFS_REFC_DOMAIN_SHARED) {
+> +		cache->eof_shared = true;
+> +		goto done;
+> +	}
+> +
+> +	/* If the extent starts after the range we want, bail out */
+> +	if (rc->rc_startblock >= agbno + aglen)
+> +		goto done;
+> +
+> +	/* We found the start of a shared extent! */
+> +	*fbno = max(rc->rc_startblock, agbno);
+> +	*flen = min(rc->rc_blockcount - (*fbno - rc->rc_startblock),
+> +			agbno + aglen - *fbno);
+> +	if (!find_end_of_shared || *fbno > agbno)
+> +		goto done;
+> +
+> +	/* Otherwise, find the end of this shared extent */
+> +	while (*fbno + *flen < agbno + aglen) {
+> +		error = xfs_btree_increment(cur, 0, &have);
+> +		if (error)
+> +			goto out_error;
+> +		if (!have) {
+> +			cache->eof_shared = true;
+> +			break;
+> +		}
+> +		error = xfs_refcount_get_rec(cur, rc, &i);
+> +		if (error)
+> +			goto out_error;
+> +		if (XFS_IS_CORRUPT(cur->bc_mp, i != 1)) {
+> +			xfs_btree_mark_sick(cur);
+> +			error = -EFSCORRUPTED;
+> +			goto out_error;
+> +		}
+> +		if (rc->rc_domain != XFS_REFC_DOMAIN_SHARED ||
+> +		    rc->rc_startblock >= agbno + aglen ||
+> +		    rc->rc_startblock != *fbno + *flen) {
+> +			if (rc->rc_domain != XFS_REFC_DOMAIN_SHARED)
+> +				cache->eof_shared = true;
+> +			break;
+> +		}
+> +		*flen = min(*flen + rc->rc_blockcount, agbno + aglen - *fbno);
+> +	}
+> +
+> +done:
+> +	if (*flen && *fbno > agbno)
+> +		cache->consumed_end = *fbno;
+> +	else if (*flen)
+> +		cache->consumed_end = *fbno + *flen;
+> +	else if (cache->consumed_end < agbno)
+> +		cache->consumed_end = agbno;
+> +	trace_xfs_refcount_find_shared_result(cur, *fbno, *flen);
+> +	return 0;
+> +
+> +out_error:
+> +	trace_xfs_refcount_find_shared_error(cur, error, _RET_IP_);
+> +	return error;
+> +}
+> +
+>  static int
+>  xfs_reflink_find_shared(
+>  	struct xfs_mount	*mp,
+> @@ -141,7 +324,8 @@ xfs_reflink_find_shared(
+>  	const struct xfs_bmbt_irec *irec,
+>  	xfs_extlen_t		*shared_offset,
+>  	xfs_extlen_t		*shared_len,
+> -	bool			find_end_of_shared)
+> +	bool			find_end_of_shared,
+> +	struct xfs_reflink_shared_cache *cache)
+>  {
+>  	struct xfs_buf		*agbp;
+>  	struct xfs_perag	*pag;
+> @@ -152,15 +336,40 @@ xfs_reflink_find_shared(
+>  	pag = xfs_perag_get(mp, XFS_FSB_TO_AGNO(mp, irec->br_startblock));
+>  	orig_bno = XFS_FSB_TO_AGBNO(mp, irec->br_startblock);
+>  
+> -	error = xfs_alloc_read_agf(pag, tp, 0, &agbp);
+> -	if (error)
+> -		goto out;
+> -
+> -	cur = xfs_refcountbt_init_cursor(mp, tp, agbp, pag);
+> -	error = xfs_refcount_find_shared(cur, orig_bno, irec->br_blockcount,
+> -			&found_bno, shared_len, find_end_of_shared);
+> -	xfs_btree_del_cursor(cur, error);
+> -	xfs_trans_brelse(tp, agbp);
+> +	if (cache) {
+> +		/* Reuse the cached cursor while the extent stays in this AG. */
+> +		if (cache->pag != pag) {
+> +			xfs_reflink_shared_cache_put(cache, 0);
+> +			/*
+> +			 * Empty transaction so btree reads use recursive buffer
+> +			 * locking and detect a corrupt cycle instead of
+> +			 * self-deadlocking (as xfs_ioc_getfsmap does).
+> +			 */
+> +			cache->tp = xfs_trans_alloc_empty(mp);
+> +			error = xfs_alloc_read_agf(pag, cache->tp, 0, &agbp);
+> +			if (error)
+> +				goto out;
+> +			cache->cur = xfs_refcountbt_init_cursor(mp, cache->tp,
+> +					agbp, pag);
+> +			cache->agf_bp = agbp;
+> +			cache->pag = pag;
+> +		}
+> +		error = xfs_reflink_find_shared_inc(cache, orig_bno,
+> +				irec->br_blockcount, &found_bno, shared_len,
+> +				find_end_of_shared);
+> +		if (error)
+> +			xfs_reflink_shared_cache_put(cache, error);
+> +	} else {
+> +		error = xfs_alloc_read_agf(pag, tp, 0, &agbp);
+> +		if (error)
+> +			goto out;
+> +		cur = xfs_refcountbt_init_cursor(mp, tp, agbp, pag);
+> +		error = xfs_refcount_find_shared(cur, orig_bno,
+> +				irec->br_blockcount, &found_bno,
+> +				shared_len, find_end_of_shared);
+> +		xfs_btree_del_cursor(cur, error);
+> +		xfs_trans_brelse(tp, agbp);
+> +	}
+>  
+>  	if (!error && *shared_len)
+>  		*shared_offset = found_bno - orig_bno;
+> @@ -230,7 +439,8 @@ int
+>  xfs_reflink_trim_around_shared(
+>  	struct xfs_inode	*ip,
+>  	struct xfs_bmbt_irec	*irec,
+> -	bool			*shared)
+> +	bool			*shared,
+> +	struct xfs_reflink_shared_cache *cache)
+>  {
+>  	struct xfs_mount	*mp = ip->i_mount;
+>  	xfs_extlen_t		shared_offset, shared_len;
+> @@ -249,7 +459,7 @@ xfs_reflink_trim_around_shared(
+>  				&shared_offset, &shared_len, true);
+>  	else
+>  		error = xfs_reflink_find_shared(mp, NULL, irec,
+> -				&shared_offset, &shared_len, true);
+> +				&shared_offset, &shared_len, true, cache);
+>  	if (error)
+>  		return error;
+>  
+> @@ -292,7 +502,7 @@ xfs_bmap_trim_cow(
+>  	}
+>  
+>  	/* Trim the mapping to the nearest shared extent boundary. */
+> -	return xfs_reflink_trim_around_shared(ip, imap, shared);
+> +	return xfs_reflink_trim_around_shared(ip, imap, shared, NULL);
+>  }
+>  
+>  int
+> @@ -1803,7 +2013,8 @@ xfs_reflink_inode_has_shared_extents(
+>  					&shared_offset, &shared_len, false);
+>  		else
+>  			error = xfs_reflink_find_shared(mp, tp, &got,
+> -					&shared_offset, &shared_len, false);
+> +					&shared_offset, &shared_len,
+> +					false, NULL);
+>  		if (error)
+>  			return error;
+>  
+> diff --git a/fs/xfs/xfs_reflink.h b/fs/xfs/xfs_reflink.h
+> index 683c1841e64..872b7ba5d01 100644
+> --- a/fs/xfs/xfs_reflink.h
+> +++ b/fs/xfs/xfs_reflink.h
+> @@ -6,6 +6,8 @@
+>  #ifndef __XFS_REFLINK_H
+>  #define __XFS_REFLINK_H 1
+>  
+> +#include "xfs_types.h"
+> +
+>  /*
+>   * Check whether it is safe to free COW fork blocks from an inode. It is unsafe
+>   * to do so when an inode has dirty cache or I/O in-flight, even if no shared
+> @@ -25,8 +27,26 @@ xfs_can_free_cowblocks(struct xfs_inode *ip)
+>  	return true;
+>  }
+>  
+> +/* Release the cached AGF/cursor after this many extents to bound lock hold. */
+> +#define XFS_REFLINK_SHARED_BATCH	128
+> +
+> +/* Cached refcount btree cursor for repeated shared-extent queries. */
+> +struct xfs_reflink_shared_cache {
+> +	struct xfs_btree_cur	*cur;
+> +	struct xfs_buf		*agf_bp;
+> +	struct xfs_perag	*pag;
+> +	struct xfs_trans	*tp;		/* empty trans for cycles */
+> +	struct xfs_refcount_irec rc_cur;	/* record under the cursor */
+> +	xfs_agblock_t		consumed_end;	/* end of consumed SHARED */
+> +	bool			positioned;	/* cursor has been positioned */
+> +	bool			eof_shared;	/* no SHARED records ahead */
+> +};
+> +
+> +void xfs_reflink_shared_cache_put(struct xfs_reflink_shared_cache *cache,
+> +		int error);
+>  int xfs_reflink_trim_around_shared(struct xfs_inode *ip,
+> -		struct xfs_bmbt_irec *irec, bool *shared);
+> +		struct xfs_bmbt_irec *irec, bool *shared,
+> +		struct xfs_reflink_shared_cache *cache);
+>  int xfs_bmap_trim_cow(struct xfs_inode *ip, struct xfs_bmbt_irec *imap,
+>  		bool *shared);
+>  
+> -- 
+> 2.34.1
+> 
+> 
+
