@@ -1,111 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350508;
-	b=UZNidXNr6LhXW4a4z2rEWvz35k7gFHqigybiqIbHwSTx8zekHyhk6oO4+GDouCQ/Y+Ux
-	 3EO73mOiosTio9KN8IVo1ejqHK9FihtIHlSEuSshw0uo4vde24lNVFgLb0IIdfU4CQgGE
-	 rVVkYTXiwxfbYMKylH+TbbjckKrDPz7xVkai7NSOicJiivY9SZxw+1TZgP2d2XGvSd6kP
-	 kV1XmBt2ho27+KIS7480Pt6s5NNSNbtP2UbJ143H367zv4s+H6yzpd0/34JAJbj6cwMMq
-	 9ipLwguFMnE/6dq0gu5fa3iHW8+Lu/mqk4H/lchSabbYPoZLmTZJmRegj2ZYnq/USDA==
+	t=1797350527;
+	b=arJ76dLGEka+jCaMlU1nLQ1BdS28ufL2BOHf67CYSVLMrmLNMfFYUlv77pmJUHzXxfyT
+	 WN+tRRleuNavQSBO+q04R0uZyqlhdURF6hxT2jg9f9rUEifYmkazapmGjPcpU36Fg8zxv
+	 DLfvibUFzBsMbjItFx0TP+slqdM8IA9DiqKDRk7fw6OC7X0MFIqAXhZZ8NHydcMf27C3W
+	 JJt13Zt7IMafCx86n8O+xIN3ZDDjSsEvLTAA/VNyuFwjgipnk1m5Z9xlnFgxS6n87gVlQ
+	 PQk3TU3i/izIQEGV1IBF45/0jT0oVjx+mpyqSnyGGFxNDqVKdG0RNrIgZ2u7MBs9Paw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350508;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=SnA5wtFBysBN8oTZadaEuyI2oAvRC65ShpnOvfXLcBY=;
-	b=5skLfbOwjhtPzACHvzQdDVDRw4IQCNDbg2AzClLwtnI+xPV2hIRAxrbcMEtJ1TIgXOVj
-	 kLSfa3wM64LqSF2JH7wY2Ttf6CSj9qRwvcnz9tCcxex0qUCjAbvs6DcEi+CDyodDNvyNf
-	 yqfRm7ILkTSzAvkFwOYKqPKYtIHtPiyUbQ65Vnor8AlB4hzvOcku4UTPcWMEiQJxWRaQZ
-	 AB/t90pO+UORa1qJe5IXaWJhNG5MoWRIWehu2HdEfUyOtGc3w+rtJBf7H9QZJWuA7IqAW
-	 JmeM5YQWCj8vUD3tkzc1WkKBFQN4oPv5SpuyTNQpuZsdpFKIr83WXe6vyAFpACZW67Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350527;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=wnTyhLQsRUbk522+x1XycT27iMSaMUm1PDjUAqEZw48=;
+	b=2f04m5xCYHuFOLuonirxqb9sqzrHeJT5CqZ9VlxfQaeFvavfWFxd1bNRiu2QC4X88t9R
+	 8joOD0ahA/jT/0OfKdshqy9pYDVl4bgM0BjpEQegS5msRBkgUKwiku8UJ7DIhENj4nl8Q
+	 hoi05QaD4kmRugnci6WUzwJQPl95Ruwc+Ua0CX5WRFZsyKMKUN8APkrROhFb9PR+viuaN
+	 hvTIyBP7XHc9ajQe7jPhDnkMP6JuCK5I+VM5Ne/HRuF+a+DfJ5MqgktvVhjO7eDVOKElx
+	 r2lgAASNBKdgfSpy5mHtotyxNoHZGP94ym9uYffkxNNBEJl4AKiTaflk6Xx/HkFthqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OhPMNAyd;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ckxZhDYL;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=linux.alibaba.com;
+	spf=pass smtp.mailfrom=linux.alibaba.com;
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=OlBd8CJv;
+	arc=none smtp.remote-ip=115.124.30.133
+Received: from out30-133.freemail.mail.aliyun.com (out30-133.freemail.mail.aliyun.com [115.124.30.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5B31606A692
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:01:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5B31606A692
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0ABB606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:02:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0ABB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=OhPMNAyd;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ckxZhDYL
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD1poH469212
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:01:45 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	SnA5wtFBysBN8oTZadaEuyI2oAvRC65ShpnOvfXLcBY=; b=OhPMNAydN+M94RrV
-	EZnhRf5huNc4zj0m/ZpWILV0IOXDTrzmcATAgtgmGckD2aKmtX9MQYXXSEvbto1i
-	FhDI2dBy5ANtZVarDSundevgPfKg3Vv4SdnblE8Vb+glr6o9xgSgFLc2whMLIeOG
-	qWp04bbfzq5athxMinbBnEHr3+fbuarK/qaS0naruGzFuuIDtCmpBuwrVVRN+lq7
-	eqxIMLl4deT7eNvqaitYWp/J85wm34sQRxe+uGnYRVoZtpdldYZbiGDmzu3PlgXv
-	jeGTVejhTg///nqIVB5Po4mMnd8wP7Yu1ZPqc7SAy+dLD8uX07Rb1CkBSn0HXU7s
-	dj0j2g==
-Received: from mail-ot1-f71.google.com (mail-ot1-f71.google.com [209.85.210.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk1bgt95y-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:01:44 +0000 (GMT)
-Received: by mail-ot1-f71.google.com with SMTP id 46e09a7af769-865d811c888so158948a34.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:01:44 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797350504; x=1797955304; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=SnA5wtFBysBN8oTZadaEuyI2oAvRC65ShpnOvfXLcBY=;
-        b=ckxZhDYLOo5z43wun6nC3LCXV7B8TnHguSmQ8tHOaf0LA1cnc8yEtPwCfNEf10HL6r
-         jaugfJTRubbT1CC3IdQIoEER7AfhybQQKR7RbKOL0fPhYbdEWg5Puw/z0Qhi/Jj+kxPH
-         KTGBph4o1CVluy7AdkbVZtvL+QSxhBNNhPl5UnZoDBEzZ4A5VPdfxJ1dfv0eJ2Acl4su
-         RIvSao3GaHtpUvykRjRM+MFaefv40Orbs6HDJzj2U0jDdoyLT8rN2oihbup+mB1brSr1
-         nTkb97cPbThnvBs0oGoVw0SRIPHuQz+uJ5tdlrhvk9w/FmHqAGWYTFTMjQsdW816tcWu
-         Dl3Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797350504; x=1797955304;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SnA5wtFBysBN8oTZadaEuyI2oAvRC65ShpnOvfXLcBY=;
-        b=XLHqmworauS0SYvc5GQR+Du8DVV4/kWCAFc7Y+nzZAXvOrWvT7YcuZNLMZJmIpOPrI
-         u1RJ8OEAX0lhuV40vJH3lNAAdLxh7jei/DTWEQjpxlMx/PD5c4ezdrYtq9E4Nsg3Kr4f
-         VM0YHuvtcJcG/VQ/2PtCycA4/nCC9nrpxbWhQh3pzgpNqlCGDMGw8fuPtPDqsj1+uH4Q
-         2c2At9QY/jTV059Bh30lO6t/bdqtivt8/MbPzmJCYeGxLeuYn/5dRWAJcP4qBEhiOuOx
-         dbUZhE/wpDnpgYPN1m9AoDyF3LX2qBIiDPdv++2KOID8af1fo+NFdBo4Yg/tPA3XgxZ5
-         GSqA==
-X-Forwarded-Encrypted: i=1; AL+hErGptYobS5zPUGu26cUTJmle862UDSOe7HokOWypzM7rSrbZ22It++1rwWpsctmlHWDJnRy2ti88I5QleFg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFCpf/EzxDqw0xRpdfhVvo7PQ/2iJi1r9wKOSrKv+jB3IIRC4eo
-	Pld5+L5bj2Liwj2QSUg+2525M6mW0n4RWF26VdDcmMbPEk1G5Hj5lS1twyEjGLiSVm4tlOxts9z
-	BCjSlbTcw7R4yw5UQdFLllDr5LZeaHZGDl0uc2OAhXFoPJD+yMl13P4cdc45YgfkPeSI=
-X-Gm-Gg: AZFdTZcWU9nO8+WDLIrFt7SWpnb4JytAS3EWqgXFC2Yn3bE/ny2stCUaUv+KJVRXYyw
-	aczPO466Ci4FMzb9axk7PNBXAqstDx+LEDtvkOc33OMOwXrT/f5mxVsbk17VqTGZ7ft4E+2CvzM
-	4XvqYweu2QRQUcW0spDO6odEuAWN6TLsvffiH7B4zOkwkbdoTuzIUGNLN7242kY052SMxRCbED0
-	yjpprKflg1D+AV3Ncc09BeKtil/o4EDibwl6XEdSev9ikAcfi30WOqAdDTBFZJx5QB3AijFJMn1
-	TpX5FkGV39MTWM8cQc67sH+CtF/Ps6FaNf4V+guvunLT0yVgegS780RMKOmMGnZvb2Aep4ebXDt
-	5i89+5hLXp2Ud9fOx/e93/NjeSGNOH+nqNyIv954RQkpsRTWmqKrljBLpfMFVIOqEoGPix6g=
-X-Received: by 2002:a05:6820:4d54:b0:71a:e6d2:1e80 with SMTP id 006d021491bc7-71dfa11e16emr2495502eaf.2.1797350504094;
-        Tue, 15 Dec 2026 08:01:44 -0800 (PST)
-X-Received: by 2002:a05:6820:4d54:b0:71a:e6d2:1e80 with SMTP id 006d021491bc7-71dfa11e16emr2495437eaf.2.1797350503320;
-        Tue, 15 Dec 2026 08:01:43 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8064d8d15sm831191a12.34.2026.12.15.08.01.39
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 08:01:42 -0800 (PST)
-Message-ID: <589d8791-4e48-4299-a9ad-0f16d7b5c867@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 17:01:38 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=OlBd8CJv
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux.alibaba.com; s=default;
+	t=1797350521; h=Date:From:To:Subject:Message-ID:MIME-Version:Content-Type;
+	bh=wnTyhLQsRUbk522+x1XycT27iMSaMUm1PDjUAqEZw48=;
+	b=OlBd8CJvX0mxf1PGMneSSlL1qIlmMUk5JjUF4xJXLgvcHKTjsMT1e9KbSIcsjvFC/gq6VyFmQs7zHE3az3hkF8/MCFKlUnWzxMXlPl1F5d+zPBRwRm8OOz8VlsDZDYXyApiKuAZiYD29PVnuh9Tc34N/WeqmmPkLquEP6zXTeaY=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R131e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037026112;MF=feng.tang@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XHS7j4v_1797350519;
+Received: from localhost(mailfrom:feng.tang@linux.alibaba.com fp:SMTPD_---0XHS7j4v_1797350519 cluster:ay36)
+          by smtp.aliyun-inc.com;
+          Wed, 16 Dec 2026 00:02:00 +0800
+Date: Wed, 16 Dec 2026 00:01:59 +0800
+From: Feng Tang <feng.tang@linux.alibaba.com>
+To: Leon Hwang <leon.hwang@linux.dev>
+Cc: Jia Zhu <zhujia.zj@bytedance.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Lance Yang <lance.yang@linux.dev>, Petr Mladek <pmladek@suse.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	"Paul E . McKenney" <paulmck@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] hung_task: honor the default kernel_sys_info mask
+Message-ID: <ayFkd1e80i11-eAz@U-2FWC9VHC-2323.local>
+References: <20261211103100.8425-1-zhujia.zj@bytedance.com>
+ <20261211103100.8425-3-zhujia.zj@bytedance.com>
+ <axyjaEx1EgPe20Qc@U-2FWC9VHC-2323.local>
+ <12c6e46e-3f70-4b84-a1d2-ccc052f9cf7b@linux.dev>
+ <ayCVVAHvHyCmCgAx@U-2FWC9VHC-2323.local>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,92 +67,207 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] drm/msm/a6xx: Create preemption counter record
-To: Connor Abbott <cwabbott0@gmail.com>
-Cc: Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar
- <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Sharat Masetty <smasetty@codeaurora.org>,
-        Antonino Maniscalco <antomani103@gmail.com>,
-        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20261210-drm-msm-preempt-counter-v2-1-c4db29e89d2d@gmail.com>
- <6d804e62-fa3e-4fef-89e6-4e8082ef3a5a@oss.qualcomm.com>
- <CACu1E7Gz5S1wF=S-75iqkwDToYjJq4q4hNknVOhC8Dmb3oSotQ@mail.gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <CACu1E7Gz5S1wF=S-75iqkwDToYjJq4q4hNknVOhC8Dmb3oSotQ@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: UQ6AWu1X1s1pWJjMYltUH4Jxz6GFZbqO
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MyBTYWx0ZWRfX7VFkweO0Vnaa
- gB1UTjkpBqsZx9ikRdEuVk425ybthhB96NjVzYVNFKeYsO6FZdLLVDXrUv9lIcUFtYoIun8gFDP
- Wu5IYtV5OLdjcRQeG33Tu9Nk0tBHnuc=
-X-Authority-Analysis: v=2.4 cv=X7XHu2Te c=1 sm=1 tr=0 ts=6b216468 cx=c_pps
- a=OI0sxtj7PyCX9F1bxD/puw==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22
- a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8 a=kiGxK6nOR8XbVlsaaRQA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=Z1Yy7GAxqfX1iEi80vsk:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MyBTYWx0ZWRfXwU88nci6RY93
- Th64a98uJKUvqrhnWjI8OWRklfiYXknPk7o4polz6xie6kdjEgnSE25s+84L6xMjnMKPtwV8aOR
- p61KlcI6x0UuE2FlDfb1e6Sw9i8E+TwDgFi5quPJBdx39K6Llgf+aXxxRiHxfpGgJW3MNYtKJYQ
- PL1hPGpEQ1rA+jTnP0nLmiDyhMtqjUBoY0MItg8FHu0fHJoVc5E2dta/8kphLM32c2J+39k/DkE
- akyzoUxFNe7J/RWthaldkV+hsBO0/6ixiYAO8kU4wy9Z7NYczkFhkDHOzYcrPBpcisjbsjyMtEk
- UuhEQKLRojceqe6bjWzCrBj12RbAyNfndfLpFyVxerSNoUD4Qc6g9i6e0SIKvS/wfwzffhRzecT
- hbLFJRferPz10n/LHdved5v6FnplYz13BkKnIBNcltoLREj3vS/CXF/iq6xiG64izUpry2oj3fQ
- 8aLHuIywIOOb/izbMrA==
-X-Proofpoint-ORIG-GUID: UQ6AWu1X1s1pWJjMYltUH4Jxz6GFZbqO
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 adultscore=0 bulkscore=0 impostorscore=0
- clxscore=1015 priorityscore=1501 lowpriorityscore=0 spamscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150063
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <ayCVVAHvHyCmCgAx@U-2FWC9VHC-2323.local>
 
-On 12/15/26 4:52 PM, Connor Abbott wrote:
-> On Tue, Dec 15, 2026 at 4:02 AM Konrad Dybcio
-> <konrad.dybcio@oss.qualcomm.com> wrote:
->>
->> On 12/10/26 3:58 PM, Connor Abbott wrote:
->>> When we initially brought up preemption, we thought we could skip this
->>> because we disabled save/restore of performance counters. However it
->>> turns out that the counter record is also used to save/restore
->>> RBBM_PIPESTAT_* counters, and these do need to be saved/restored. Create
->>> the extra preemption record and set its address in CP_SET_PSEUDO_REG.
->>> This fixes save/restore of RBBM_PIPESTAT_* on preemption.
->>>
->>> Fixes: e7ae83da4a28 ("drm/msm/a6xx: Implement preemption for a7xx targets")
->>> Signed-off-by: Connor Abbott <cwabbott0@gmail.com>
->>> ---
->>
->> [...]
->>
->>>       ptr = msm_gem_kernel_new(gpu->dev,
->>> -             PREEMPT_RECORD_SIZE(adreno_gpu),
->>> +             PREEMPT_RECORD_SIZE(adreno_gpu) + A6XX_PREEMPT_COUNTER_SIZE,
->>
->> can/should this be a separate buffer?
->>
->> Konrad
+On Tue, Dec 15, 2026 at 09:18:12AM +0800, Feng Tang wrote:
+> On Mon, Dec 14, 2026 at 10:07:13PM +0800, Leon Hwang wrote:
+> > On 2026/12/12 09:29, Feng Tang wrote:
+> > > On Fri, Dec 11, 2026 at 06:31:00PM +0800, Jia Zhu wrote:
+> > >> When hung_task_sys_info is unset, check_hung_uninterruptible_tasks()
+> > >> adds SYS_INFO_LOCKS before calling sys_info(). The nonzero mask bypasses
+> > >> the sys_info(0) fallback, so kernel_sys_info is ignored on hung task
+> > >> reports and before panic().
+> > >>
+> > >> Add sys_info_with_extra() to keep the default fallback inside sys_info
+> > >> while appending caller-supplied extra bits, and use it in hung_task.
+> > >>
+> > >> Fixes: 03ef32d665e8 ("sys_info: add a default kernel sys_info mask")
+> > > 
+> > > The patch looks fine to me. And is this really a fix? I think the commit
+> > > itself provides a basic function for other modules' use, while this
+> > > patch is an improvement for error-dump of task hung.
+> > > 
+> > > Also just curious, do you use an unified 'kernel_si_mask' to cover
+> > > multiple modules like task-hung, lockup, etc?
+> > > 
+> > Quick test for softlockup:
+> > 
+> > echo all_bt,mem > kernel_sys_info
+> > echo all_bt > softlockup_sys_info
+> > 
+> > sys_info() could dump all bt because all_bt is excluded in lockup and
+> > '__sys_info(si_mask ? : kernel_si_mask);'.
+> > 
+> > This issue should be fixed btw.
 > 
-> It could, but I don't see why. We have to create and destroy it at the
-> same time, and it needs the same flags, so it would be more code for
-> no benefit.
+> Good catch! I'll look into this, maybe one more 'exclude' parameter
+> besides the 'extra' parameter added by Jia. 
 
-Non-trivial sizes bring about non-trivial bugs.. Hopefully LLMs can
-watch our hands there.
+Draft patch is here, please help to review, thanks!
 
-I don't _really_ mind either way
+---
+From 7c96405fd704ae5c5fb648bce9b5974749093bb6 Mon Sep 17 00:00:00 2001
+From: Feng Tang <feng.tang@linux.alibaba.com>
+Date: Tue, 15 Dec 2026 14:17:22 +0800
+Subject: [PATCH] watchdog: fix issues related about sys_info()
 
-Konrad
+Leon raised an issue that default 'kernel_sys_info' could be misused
+in such scenario:
+
+"
+Quick test for softlockup:
+
+echo all_bt,mem > kernel_sys_info
+echo all_bt > softlockup_sys_info
+"
+
+When a hard/soft lockup is detected, the watchdog may emit an all-CPU
+backtrace itself, either because the legacy sysctl asks for it or
+because the corresponding *_si_mask carries SYS_INFO_ALL_BT, and kernel
+then calls sys_info() with SYS_INFO_ALL_BT masked off, so that the
+backtrace is not done twice.
+
+With commit 03ef32d665e8 ("sys_info: add a default kernel sys_info mask"),
+sys_info(0) will fall back to the default kernel_sys_info mask.
+
+So in Leon's case, the sys_info() should do nothing by design, but it
+actually have both "all_bt,mem" handled again.
+
+Add sys_info_with_exclude() helper, which resolves the default-mask
+fallback first and then clears the bits the caller has already handled.
+
+It also fixes an issue of possible double all-cpu backtrace, e.g.  when
+	kernel_sys_info == "all_bt" && softlockup_sys_info == NULL
+
+Fixes: 03ef32d665e8 ("sys_info: add a default kernel sys_info mask")
+Reported-by: Leon Hwang <leon.hwang@linux.dev>
+Link: https://lore.kernel.org/lkml/12c6e46e-3f70-4b84-a1d2-ccc052f9cf7b@linux.dev/
+Signed-off-by: Feng Tang <feng.tang@linux.alibaba.com>
+---
+ arch/powerpc/kernel/watchdog.c | 18 ++++++++++++------
+ include/linux/sys_info.h       |  1 +
+ kernel/watchdog.c              |  6 ++++--
+ lib/sys_info.c                 |  9 +++++++++
+ 4 files changed, 26 insertions(+), 8 deletions(-)
+
+diff --git a/arch/powerpc/kernel/watchdog.c b/arch/powerpc/kernel/watchdog.c
+index 44f178e07531..afe2114747b2 100644
+--- a/arch/powerpc/kernel/watchdog.c
++++ b/arch/powerpc/kernel/watchdog.c
+@@ -204,6 +204,7 @@ static void watchdog_smp_panic(int cpu)
+ 	unsigned long flags;
+ 	u64 tb, last_reset;
+ 	int c;
++	bool all_cpu_bt;
+ 
+ 	wd_smp_lock(&flags);
+ 	/* Double check some things under lock */
+@@ -236,8 +237,9 @@ static void watchdog_smp_panic(int cpu)
+ 	pr_emerg("CPU %d TB:%lld, last SMP heartbeat TB:%lld (%lldms ago)\n",
+ 		 cpu, tb, last_reset, tb_to_ns(tb - last_reset) / 1000000);
+ 
+-	if (sysctl_hardlockup_all_cpu_backtrace ||
+-	    (hardlockup_si_mask & SYS_INFO_ALL_BT)) {
++	all_cpu_bt = sysctl_hardlockup_all_cpu_backtrace ||
++		    (hardlockup_si_mask & SYS_INFO_ALL_BT);
++	if (all_cpu_bt) {
+ 		trigger_allbutcpu_cpu_backtrace(cpu);
+ 		cpumask_clear(&wd_smp_cpus_ipi);
+ 	} else {
+@@ -251,7 +253,8 @@ static void watchdog_smp_panic(int cpu)
+ 		}
+ 	}
+ 
+-	sys_info(hardlockup_si_mask & ~SYS_INFO_ALL_BT);
++	sys_info_with_exclude(hardlockup_si_mask,
++			      all_cpu_bt ? SYS_INFO_ALL_BT : 0);
+ 	if (hardlockup_panic)
+ 		nmi_panic(NULL, "Hard LOCKUP");
+ 
+@@ -374,6 +377,7 @@ DEFINE_INTERRUPT_HANDLER_NMI(soft_nmi_interrupt)
+ 	unsigned long flags;
+ 	int cpu = raw_smp_processor_id();
+ 	u64 tb;
++	bool all_cpu_bt;
+ 
+ 	/* should only arrive from kernel, with irqs disabled */
+ 	WARN_ON_ONCE(!regs_irqs_disabled(regs));
+@@ -418,11 +422,13 @@ DEFINE_INTERRUPT_HANDLER_NMI(soft_nmi_interrupt)
+ 
+ 		xchg(&__wd_nmi_output, 1); // see wd_lockup_ipi
+ 
+-		if (sysctl_hardlockup_all_cpu_backtrace ||
+-		    (hardlockup_si_mask & SYS_INFO_ALL_BT))
++		all_cpu_bt = sysctl_hardlockup_all_cpu_backtrace ||
++			    (hardlockup_si_mask & SYS_INFO_ALL_BT);
++		if (all_cpu_bt)
+ 			trigger_allbutcpu_cpu_backtrace(cpu);
+ 
+-		sys_info(hardlockup_si_mask & ~SYS_INFO_ALL_BT);
++		sys_info_with_exclude(hardlockup_si_mask,
++				      all_cpu_bt ? SYS_INFO_ALL_BT : 0);
+ 		if (hardlockup_panic)
+ 			nmi_panic(regs, "Hard LOCKUP");
+ 
+diff --git a/include/linux/sys_info.h b/include/linux/sys_info.h
+index a5d0b1e684f4..af11f4b0d5d5 100644
+--- a/include/linux/sys_info.h
++++ b/include/linux/sys_info.h
+@@ -18,6 +18,7 @@
+ #define SYS_INFO_BLOCKED_TASKS		0x00000080
+ 
+ void sys_info_with_extra(unsigned long si_mask, unsigned long extra);
++void sys_info_with_exclude(unsigned long si_mask, unsigned long exclude);
+ void sys_info(unsigned long si_mask);
+ unsigned long sys_info_parse_param(char *str);
+ 
+diff --git a/kernel/watchdog.c b/kernel/watchdog.c
+index b75564260562..715ea000b666 100644
+--- a/kernel/watchdog.c
++++ b/kernel/watchdog.c
+@@ -289,7 +289,8 @@ void watchdog_hardlockup_check(unsigned int cpu, struct pt_regs *regs)
+ 			clear_bit_unlock(0, &hard_lockup_nmi_warn);
+ 	}
+ 
+-	sys_info(hardlockup_si_mask & ~SYS_INFO_ALL_BT);
++	sys_info_with_exclude(hardlockup_si_mask,
++			      hardlockup_all_cpu_backtrace ? SYS_INFO_ALL_BT : 0);
+ 	if (hardlockup_panic)
+ 		nmi_panic(regs, "Hard LOCKUP");
+ 
+@@ -909,7 +910,8 @@ static enum hrtimer_restart watchdog_timer_fn(struct hrtimer *hrtimer)
+ 		}
+ 
+ 		add_taint(TAINT_SOFTLOCKUP, LOCKDEP_STILL_OK);
+-		sys_info(softlockup_si_mask & ~SYS_INFO_ALL_BT);
++		sys_info_with_exclude(softlockup_si_mask,
++				      softlockup_all_cpu_backtrace ? SYS_INFO_ALL_BT : 0);
+ 
+ 		if (softlockup_panic && thresh_count >= softlockup_panic)
+ 			panic("softlockup: hung tasks");
+diff --git a/lib/sys_info.c b/lib/sys_info.c
+index 6b829b0d417a..0e1cb45f15ee 100644
+--- a/lib/sys_info.c
++++ b/lib/sys_info.c
+@@ -165,6 +165,15 @@ void sys_info_with_extra(unsigned long si_mask, unsigned long extra)
+ 	__sys_info((si_mask ? : READ_ONCE(kernel_si_mask)) | extra);
+ }
+ 
++/*
++ * 'exclude' is a bitmask of sys_info elements that have been handled and
++ * should be skipped by __sys_info().
++ */
++void sys_info_with_exclude(unsigned long si_mask, unsigned long exclude)
++{
++	__sys_info((si_mask ? : READ_ONCE(kernel_si_mask)) & ~exclude);
++}
++
+ void sys_info(unsigned long si_mask)
+ {
+ 	sys_info_with_extra(si_mask, 0);
+-- 
+2.43.0
+
+
