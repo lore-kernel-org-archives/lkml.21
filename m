@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797371666;
-	b=r8aGmVwwOXSK1jln5rTBhuYf14xV+eYTgXRp9N9qKYyP2AAKULMpJ43NqIUKaz1Urw46
-	 eedeFiCShvawloiqXZH9p/tPfO+o/GEgQpWeil95DdLKjuMiqXvXMzF2/gw4NSx523hMy
-	 W9wOPJXAZ8UPAE8K2YOa03AegMO+u51Etlk6/DuEksrwouv5tljF21DVasHt9h2JKZ8a2
-	 x9bmjIGCG0t9TfnJppb9lGbzH30hoEVNBtkcR4oeV9uQ3P7w3+grz5i/WHpOAz5aoD0my
-	 1Gw/bN6z4dqwfx6Qs2TSq9gD6VttFdpLJ4oWLQanQwsSab32nvJC66BBUqPW4em3XrQ==
+	t=1797371668;
+	b=DtnpdBrtWZCRv8Vs0ghgBaGZ4H+3gGGV2iSpQMyii+bOERXpGkPTQ7DkLg4esfV7n55N
+	 GwsRaQ3IG+Cd7xhm4lDj781UYOKeiJ48zEfu768+wUBIKee0XQR5TLgE4jCqmXnVPVCtQ
+	 oezNDwOO2KzsEKHrED6uuECnsZry/J1z5cVU+vy1GGFiTyx6FKuf2pCB8mh0XuDS8BXhH
+	 zpsTQjbvNOZyn9cf1FQnVYgp1jhEkI/UO0H9h2GrxxmmwwEEdybhfbDxDenU2XgQ5pJk4
+	 IH4M9MtVbunMrwp+fP4hG/42T08ZeyQgkxW8MV13saKipI7LhJQsZ7FOOK0JgNJyWeg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797371666;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797371668;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=xfDZ0ScuUyJIciljXxFtcG3cywliyGc/U7Q9nFXeUEw=;
-	b=1WD9Y8emPBL6WvMOz53UaE29Vi1dCVevMHB3TbZsS7MS2qEK3XcHvxXMBsjJhzLZGYxg
-	 3QOtQkoHbCyDPangHm0mA4qdnkDfZs/LTizhEDtP3orlumLZHHYurfj7l5KboCl3+VHoX
-	 Q+y1IBvHWYybdMsfPKbJUk70VVd0lv2ivyI9TwMFELt/hlJH+oNbAN/YSa2aFpBCEe+fc
-	 3w7GdvUFwfWzl4XK/SBrHThy62Sz9bvCGuak09w4vd06vzv2k/MvIQ+VqXHB3zfOUa+hq
-	 n2k4QOabE7kcsS6D4xtQQ28CDG4z/h9qyT3voFNml2F+ZGu9h9vI0opOKuLPv5kKRWQ==
+	bh=odQUz1mKRGScPpzyaq20nB63JF4cRIEzSWlvF78dM4k=;
+	b=xxmeN1zrpbZ83RU1pq0ofTcQpzjIwnjKQWyGtEQCI3Mp/fElpYoWwOekiPq51/4W1XsI
+	 O+L4V0e23dDM5FWRYMrSbSpGHvphV5OFAtQEG0nL0I3t8jKYCGUpCfGF5R5hryCVJe9f8
+	 Ojg+mtDrsNFf1Lv1EJGpE/TRCRIeJvMafSXbJdvbFoYvLackvBGi1rQ7Pn1H0JHnNwCjI
+	 TYXZ+BN9oft6DK5cfdMrhge/HX3YUf5GPbT+bvYAnAvM+ngXC9q7dYLbFGxrTTder9qv4
+	 i1D0dUMapd8VlfG6ZzlJtXCIOWEdZ8Y48nkSbV/UgxiMZDOTXYEz+SbBng8r81QxSFg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="C01i0zE/";
-	arc=none smtp.remote-ip=209.85.161.70
-Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZQ7elTWe;
+	arc=none smtp.remote-ip=209.85.167.198
+Received: from mail-oi1-f198.google.com (mail-oi1-f198.google.com [209.85.167.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AE7460A5BDA
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:54:25 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AE7460A5BDA
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 36A5A60A5BE6
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:54:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 36A5A60A5BE6
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=C01i0zE/
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71f0c240aeeso249388eaf.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:54:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ZQ7elTWe
+Received: by mail-oi1-f198.google.com with SMTP id 5614622812f47-574f8578e48so1295968b6e.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:54:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797371665; x=1797976465; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797371666; x=1797976466; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xfDZ0ScuUyJIciljXxFtcG3cywliyGc/U7Q9nFXeUEw=;
-        b=C01i0zE/aVfDR+5UDVEv4oObx8WW/Z6MHVaI5gApvHYr0yUdprQ8dWM6OFo7NjyIrt
-         kVdCYWE6cKu/UoWteAQWctSzMliH219uc2PCGfUY513SoTUHvLi689uMbzftv8BQ09fK
-         cTIUcbdRsQ9cvCMMsLhQ9+vuP2TRaxuhPx4OwATx92Hdur9jUVCNvDwGXgyYZV4chqQ4
-         /U2NNUgbqmKHfh+vNzQLw84joI8D1ycv71IsrcX9xOYv+2Hjgs8EaoRQG70Rp0PvZxgQ
-         zmb4GO/mWLhufYD1bQkKrLNDpT5OfYvw6hhZFdC818OSXj9tuq1Q3nDDfP6NOk8rCUju
-         hdIg==
+        bh=odQUz1mKRGScPpzyaq20nB63JF4cRIEzSWlvF78dM4k=;
+        b=ZQ7elTWeS53k217JTs+ouDfuLJnbEV5z7R9mgzT9VWi10mcImdFb+vo/1xeHCwpIyv
+         YpEWfNL1b3l+l6lnA4HzsuhJU7QcYwBVqMNuhPXRwzH6ZlpSXF9NMM8zjHnKsNAloutK
+         rL6NYDoIHgUxCTWjhkHa77qknHKDcYvAU1jF2wmwhfPZaH0xU2J26b8JU5FGQUntMJRj
+         QKIKPXp8F/gdVrcTTaY5uW+EbyOB+/GHCW0HNbt4PvK1xtlj6mirsFz3LpIVKapHddDL
+         kL0XHXwqwYSYuaSPvTnQrPQQASk1WrC+bKj58vbEuKMvBdktMIuW2mQFAMkqmh8BR447
+         LXYA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797371665; x=1797976465;
+        d=1e100.net; s=20260707; t=1797371666; x=1797976466;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=xfDZ0ScuUyJIciljXxFtcG3cywliyGc/U7Q9nFXeUEw=;
-        b=db7OMzeUL6AqhnLTFZpZduUZWRwUURWijzVZVhVvDuCIPRSw7mTZ07kBjkFeOgpOQP
-         tPfcfGmnkeshUi7f9fER5yj9A/dbhP5BCKwvUtf2Ggtn6czlnxBjG6ZOIM3WVhdPqMpL
-         ZdUSdYmZlVFXsjQnFtH+OECf5jTN5Y5JuS9hOM25j2q7mkffIPlBwvJU3USo/DtUs9wT
-         WD8TNtHKD7PtwSslIqGH/iKm4wDVFOPuL24xYrBhUsn878qiJaWsEsTioDpzyJy/Mh/k
-         M0DozhvMDgNA4Qnx/cLvGqMPleJna/+9XwQGB1tliFM1bGcevFtM7n35pzBqk0YMN/7c
-         Mndg==
-X-Forwarded-Encrypted: i=1; AL+hErEpewdF37+Ide6hnb9oU1VSjdZiap+s8VbntBM+RZ4MV4LTl4jauyfp4GmPGjzp7NGkWZRjx9tZLye2l7k=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEfOL/pgdP4WMlsynVlvzQ57sr9hyKcuAIlHeuVIgoJ/lfinZog
-	FsBwDJAkSmVCSSYM7tJgfoy7NalWV9eAzMsIJt085tuoSKff+qrOz0Hq14vvffENG9CklWwyUJM
-	vt7PBNI2RoiBJww==
-X-Received: from jagi4-n1.prod.google.com ([2002:a05:6639:44:10b0:61a:c6d0:40f4])
+        bh=odQUz1mKRGScPpzyaq20nB63JF4cRIEzSWlvF78dM4k=;
+        b=CUGgoklYdEXBfMPcbbIlYNxyzTxcT09Pzuy3eqLfGN3B1a3kaEsUu5C7bA0xMOOUGJ
+         kS/QuxaaWETWH6mibC+GsKXzaIRuJVryvJFuQT3O7gsKrVkHOceh1HppLQz0AGzA4Gl+
+         Anza6qGeWgXGQKXAGCogcX3zPXXr5JRmLTWdwZeTOhBX38mj+aCHehy0lk468rkapPsP
+         gSFqaRTl9Ape9QVTT/KMnBDU/fQNO71HLqqyn0CWEHzBlGgwQVomktHQl2/Bl1pOw6MG
+         NpCp5cOdYnk24HTRmUHu6c1nuIexJxCYztxjQHZ961ooTPg3KZ0BqfmKI3oPorGs5FLw
+         yjWA==
+X-Forwarded-Encrypted: i=1; AL+hErH6P1jtIeSpxDbNDJejiiSXpWJd6ZBiXLPMuLe8cVCCoLV2gD8fRlbyw/whuBggvQgeHcpfuTDzKLa58XQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHWyAOtGsCTkV45akcj32tYgjKBQChe6v7KdHcrZj0P4X5pl/qi
+	MuXs8z3TfRjVuaRFxOcoIQWXhk2SrEGw42vrTGLXDH/XK320sv56woohu5ERHx+2p0819/URmP2
+	wl2bLHhQAbPsjkA==
+X-Received: from jabeh26.prod.google.com ([2002:a05:6638:299a:b0:61f:f104:408])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:99b:b0:71b:87ac:6eda with SMTP id 006d021491bc7-71ff7513317mr62196eaf.73.1797371664861;
- Tue, 15 Dec 2026 13:54:24 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:54:00 +0000
+ 2002:a4a:d84e:0:b0:6e5:5dc5:14e8 with SMTP id 006d021491bc7-71ff80b15bdmr46666eaf.86.1797371666034;
+ Tue, 15 Dec 2026 13:54:26 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:54:01 +0000
 In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261215215406.985352-15-dmatlack@google.com>
-Subject: [PATCH v3 14/20] PCI/DPC: Save DPC state in the saved config store
+Message-ID: <20261215215406.985352-16-dmatlack@google.com>
+Subject: [PATCH v3 15/20] PCI: Save ACS state in the saved config store
 From: David Matlack <dmatlack@google.com>
 To: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
 	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
@@ -102,118 +102,294 @@ Cc: Alexander Graf <graf@amazon.com>, Alex Deucher <alexander.deucher@amd.com>,
 	Sourabh Jain <sourabhjain@linux.ibm.com>, Vipin Sharma <vipinsh@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Save and restore the DPC Control register through the per-device saved
-config store instead of a private pci_cap_saved_state buffer.
+Save and restore the ACS Control register and the ACS Egress Control
+Vector through the per-device saved config store instead of a private
+pci_cap_saved_state buffer.
 
-DPC Control is now saved whenever the OS has DPC control, i.e. the host
-bridge has native_dpc set, rather than only after the DPC service binds
-to the port. Reserve the register in pci_reserve_dpc_state(), called
-from pci_dpc_init(), only if native_dpc is set, and save and restore it
-only if it was reserved.
+Rename pci_allocate_acs_save_buffer() to pci_reserve_acs_state(), to
+match pci_save_acs_state() and pci_restore_acs_state().
 
-PCI Firmware r3.3, Table 4-6, bit 7 says the OS must not modify DPC
-unless firmware granted it control of DPC. Until now, DPC Control was
-only saved once the DPC service bound to the port, since dpc_probe()
-allocated the save buffer. The store has to be complete before device
-setup finishes, so check the grant itself instead. native_dpc is final
-before any device below the host bridge is enumerated.
+Factor the test for whether a device has saved ACS state into
+pci_acs_has_saved_state(), shared by pci_save_acs_state() and
+pci_restore_acs_state(). pci_restore_acs_state() still configures ACS
+from scratch with pci_enable_acs() when there is no saved state. Treat
+the state as saved only if ACS Control was reserved: the reservation is
+refused if the capability runs past the end of configuration space, not
+only if the store could not be allocated.
 
-Key the save and restore paths off dev->dpc_cap rather than
-pci_is_pcie(). The old code relied on the save buffer existing only when
-the capability did, and the store has no per-capability entry to check.
+Reserve the Egress Control Vector using the size the device reports in
+its HwInit ACS Capability register during setup, as the save buffer was
+sized before, and reserve it together with ACS Control, which it
+directly follows, so that either both are saved or neither is. When
+saving or restoring the vector, take its size from the saved copy of the
+ACS Capability register, which shares a DWORD with ACS Control and so is
+saved along with it, rather than from the save buffer's size. Limit that
+size to the DWORDs that were reserved, since a device that was
+surprise-removed reads as all ones when it is saved.
+
+pci_liveupdate_adopt_acs() checked for the ACS save buffer to make sure
+adopted controls would survive a later reset. Check that ACS Control is
+reserved instead, and say "save state" rather than "save buffer" in its
+panic message.
+
+The message for a failure to allocate the ACS save buffer goes away. A
+failure to allocate the store is reported once during device setup
+instead.
+
+No other functional change intended.
 
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
-This patch should be applied after commit b7e91bf93854 ("PCI/portdrv:
-Bind DPC service based on host_bridge->native_dpc") in the PCI tree's
-aer branch. Without that commit, the DPC service can also bind on ports
-where the OS owns AER but not DPC. DPC Control is not saved on those
-ports, so DPC is left disabled after the port is reset, e.g. during
-error recovery.
+ drivers/pci/liveupdate.c |  17 +++---
+ drivers/pci/pci.c        | 128 +++++++++++++++++++++------------------
+ 2 files changed, 77 insertions(+), 68 deletions(-)
 
- drivers/pci/pcie/dpc.c | 42 +++++++++++++++++++++---------------------
- 1 file changed, 21 insertions(+), 21 deletions(-)
-
-diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
-index 2b779bd1d861..1cf683ef813d 100644
---- a/drivers/pci/pcie/dpc.c
-+++ b/drivers/pci/pcie/dpc.c
-@@ -45,34 +45,20 @@ static const char * const rp_pio_error_string[] = {
+diff --git a/drivers/pci/liveupdate.c b/drivers/pci/liveupdate.c
+index d99d2eb4e2ad..38b717d9da47 100644
+--- a/drivers/pci/liveupdate.c
++++ b/drivers/pci/liveupdate.c
+@@ -879,8 +879,9 @@ EXPORT_SYMBOL_GPL(pci_liveupdate_finish);
+  * pci_bus_add_device(), so they are reapplied by pci_restore_state() if the
+  * device is subsequently reset.
+  *
+- * Panics if the device has an ACS capability but no ACS save buffer, since the
+- * adopted controls would be lost on the first reset.
++ * Panics if the device has an ACS capability but its ACS Control register is
++ * not saved, e.g. because its saved config store could not be allocated, since
++ * the adopted controls would be lost on the first reset.
+  *
+  * Return: 0 if the ACS controls were adopted, or -EINVAL if the device was not
+  * preserved.
+@@ -907,14 +908,10 @@ int pci_liveupdate_adopt_acs(struct pci_dev *dev)
+ 	if (pci_need_dev_specific_enable_acs(dev))
+ 		pci_warn(dev, "Ignoring device-specific ACS quirk, adopting ACS controls from previous kernel\n");
  
- void pci_save_dpc_state(struct pci_dev *dev)
+-	/*
+-	 * The adopted controls must be captured in the ACS save buffer so that
+-	 * they are reapplied if the device is later reset. Without it, e.g.
+-	 * because it could not be allocated, the first reset would silently
+-	 * drop them.
+-	 */
+-	if (dev->acs_cap && !pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_ACS))
+-		panic("%s: No ACS save buffer for preserved device\n",
++	/* Without saved ACS state, a reset would drop the adopted controls */
++	if (dev->acs_cap &&
++	    !pci_saved_config_reserved(dev, dev->acs_cap + PCI_ACS_CTRL))
++		panic("%s: No ACS save state for preserved device\n",
+ 		      pci_name(dev));
+ 
+ 	return 0;
+diff --git a/drivers/pci/pci.c b/drivers/pci/pci.c
+index 718a971dbfb3..f1f204e04aac 100644
+--- a/drivers/pci/pci.c
++++ b/drivers/pci/pci.c
+@@ -1024,51 +1024,75 @@ static void pci_std_enable_acs(struct pci_dev *dev, struct pci_acs *caps)
+ }
+ 
+ /*
+- * Layout of the ACS save buffer. @ecv holds the ACS Egress Control Vector, if
+- * implemented, and is sized by pci_allocate_acs_save_buffer().
++ * Return the number of DWORDs in the ACS Egress Control Vector described by
++ * the ACS Capability register @cap, or 0 if the device does not implement P2P
++ * Egress Control. The Egress Control Vector Size (PCI_ACS_EGRESS_BITS) is the
++ * upper byte of the ACS Capability register.
+  */
+-struct pci_acs_saved_state {
+-	u16 ctrl;
+-	u32 ecv[];
+-};
+-
+-/*
+- * Return the number of DWORDs in the ACS Egress Control Vector, or 0 if the
+- * device does not implement P2P Egress Control. The Egress Control Vector
+- * Size is HwInit, so it is read directly from the ACS Capability register.
+- */
+-static unsigned int pci_acs_ecv_dwords(struct pci_dev *dev, int pos)
++static unsigned int pci_acs_ecv_dwords(u16 cap)
  {
--	struct pci_cap_saved_state *save_state;
--	u16 *cap;
--
--	if (!pci_is_pcie(dev))
--		return;
--
--	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_DPC);
--	if (!save_state)
-+	if (!dev->dpc_cap ||
-+	    !pci_saved_config_reserved(dev, dev->dpc_cap + PCI_EXP_DPC_CTL))
- 		return;
+ 	unsigned int bits;
+-	u16 cap;
+-	u8 size;
  
--	cap = (u16 *)&save_state->cap.data[0];
--	pci_read_config_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL, cap);
-+	pci_saved_config_save_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL);
+-	pci_read_config_word(dev, pos + PCI_ACS_CAP, &cap);
+ 	if (!(cap & PCI_ACS_EC))
+ 		return 0;
+ 
+ 	/* An Egress Control Vector Size of 0 means 256 bits */
+-	pci_read_config_byte(dev, pos + PCI_ACS_EGRESS_BITS, &size);
+-	bits = size ?: 256;
++	bits = (cap >> 8) ?: 256;
+ 
+ 	return DIV_ROUND_UP(bits, 32);
  }
  
- void pci_restore_dpc_state(struct pci_dev *dev)
+ /*
+- * Return the number of Egress Control Vector DWORDs held in @save_state, as
+- * sized by pci_allocate_acs_save_buffer().
++ * Return the number of DWORDs in the saved ACS Egress Control Vector. The ACS
++ * Capability register shares a DWORD with the ACS Control register, so it is
++ * saved along with it.
++ *
++ * The saved ACS Capability register can describe a larger vector than was
++ * reserved, e.g. if the device was surprise-removed and read as all ones when
++ * it was saved, so stop at the first DWORD that is not reserved.
+  */
+-static unsigned int
+-pci_acs_saved_ecv_dwords(struct pci_cap_saved_state *save_state)
++static unsigned int pci_acs_saved_ecv_dwords(struct pci_dev *dev)
  {
--	struct pci_cap_saved_state *save_state;
--	u16 *cap;
--
--	if (!pci_is_pcie(dev))
-+	if (!dev->dpc_cap ||
-+	    !pci_saved_config_reserved(dev, dev->dpc_cap + PCI_EXP_DPC_CTL))
- 		return;
- 
--	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_DPC);
--	if (!save_state)
--		return;
--
--	cap = (u16 *)&save_state->cap.data[0];
--	pci_write_config_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL, *cap);
-+	pci_saved_config_restore_word(dev, dev->dpc_cap + PCI_EXP_DPC_CTL);
- }
- 
- static DECLARE_WAIT_QUEUE_HEAD(dpc_completed_waitqueue);
-@@ -400,6 +386,19 @@ static irqreturn_t dpc_irq(int irq, void *context)
- 	return IRQ_HANDLED;
- }
- 
-+static void pci_reserve_dpc_state(struct pci_dev *pdev)
-+{
-+	/*
-+	 * The OS may only modify DPC Control if firmware granted it control of
-+	 * DPC (PCI Firmware r3.3, Table 4-6), so only save and restore it then.
-+	 */
-+	if (!pci_find_host_bridge(pdev->bus)->native_dpc)
-+		return;
+-	return (save_state->cap.size -
+-		offsetof(struct pci_acs_saved_state, ecv)) / sizeof(u32);
++	u16 cap = pci_saved_config_get_word(dev, dev->acs_cap + PCI_ACS_CAP);
++	unsigned int pos = dev->acs_cap + PCI_ACS_EGRESS_CTL_V;
++	unsigned int dwords = pci_acs_ecv_dwords(cap);
++	unsigned int i;
 +
-+	pci_saved_config_reserve(pdev, pdev->dpc_cap + PCI_EXP_DPC_CTL,
-+				 sizeof(u16));
++	for (i = 0; i < dwords; i++) {
++		if (!pci_saved_config_reserved(dev, pos + i * sizeof(u32)))
++			break;
++	}
++
++	return i;
+ }
+ 
+-static void pci_allocate_acs_save_buffer(struct pci_dev *dev)
++/*
++ * Return true if the ACS Control register and Egress Control Vector are saved
++ * and restored, false if ACS has to be configured from scratch on restore.
++ */
++static bool pci_acs_has_saved_state(struct pci_dev *dev)
+ {
+-	size_t size;
++	if (!dev->acs_cap)
++		return false;
++
++	/* See pci_reserve_acs_state() */
++	if (pci_need_dev_specific_enable_acs(dev) &&
++	    !pci_liveupdate_was_incoming(dev))
++		return false;
++
++	/*
++	 * The reservation fails if the store could not be allocated, or if the
++	 * capability runs past the end of configuration space. Configure ACS
++	 * from scratch then, rather than leave it disabled.
++	 */
++	return pci_saved_config_reserved(dev, dev->acs_cap + PCI_ACS_CTRL);
 +}
 +
- void pci_dpc_init(struct pci_dev *pdev)
- {
- 	u16 cap;
-@@ -408,6 +407,8 @@ void pci_dpc_init(struct pci_dev *pdev)
- 	if (!pdev->dpc_cap)
++static void pci_reserve_acs_state(struct pci_dev *dev)
++{
++	unsigned int dwords;
+ 	int pos;
++	u16 cap;
+ 
+ 	/*
+ 	 * Devices that rely on device-specific quirks to enable an ACS
+@@ -1091,10 +1115,16 @@ static void pci_allocate_acs_save_buffer(struct pci_dev *dev)
+ 	if (!pos)
  		return;
  
-+	pci_reserve_dpc_state(pdev);
+-	size = struct_size_t(struct pci_acs_saved_state, ecv,
+-			     pci_acs_ecv_dwords(dev, pos));
+-	if (pci_add_ext_cap_save_buffer(dev, PCI_EXT_CAP_ID_ACS, size))
+-		pci_err(dev, "unable to allocate suspend buffer for ACS\n");
++	pci_read_config_word(dev, pos + PCI_ACS_CAP, &cap);
++	dwords = pci_acs_ecv_dwords(cap);
 +
- 	pci_read_config_word(pdev, pdev->dpc_cap + PCI_EXP_DPC_CAP, &cap);
- 	if (!(cap & PCI_EXP_DPC_CAP_RP_EXT))
- 		return;
-@@ -499,7 +500,6 @@ static int dpc_probe(struct pcie_device *dev)
- 		 FLAG(cap, PCI_EXP_DPC_CAP_SW_TRIGGER), pdev->dpc_rp_log_size,
- 		 FLAG(cap, PCI_EXP_DPC_CAP_DL_ACTIVE));
++	/*
++	 * The Egress Control Vector directly follows ACS Control. Reserve both
++	 * at once, so that either both are saved or neither is, and
++	 * pci_acs_has_saved_state() need only check ACS Control.
++	 */
++	pci_saved_config_reserve(dev, pos + PCI_ACS_CTRL,
++				 sizeof(u16) + dwords * sizeof(u32));
+ }
  
--	pci_add_ext_cap_save_buffer(pdev, PCI_EXT_CAP_ID_DPC, sizeof(u16));
- 	return status;
+ /**
+@@ -1106,27 +1136,18 @@ static void pci_allocate_acs_save_buffer(struct pci_dev *dev)
+  */
+ static void pci_save_acs_state(struct pci_dev *dev)
+ {
+-	struct pci_cap_saved_state *save_state;
+-	struct pci_acs_saved_state *acs;
+ 	unsigned int i, dwords;
+ 	int ecv_pos;
+ 
+-	if (!dev->acs_cap)
+-		return;
+-
+-	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_ACS);
+-	if (!save_state)
++	if (!pci_acs_has_saved_state(dev))
+ 		return;
+ 
+-	acs = (struct pci_acs_saved_state *)save_state->cap.data;
+-
+-	pci_read_config_word(dev, dev->acs_cap + PCI_ACS_CTRL, &acs->ctrl);
++	pci_saved_config_save_word(dev, dev->acs_cap + PCI_ACS_CTRL);
+ 
+ 	ecv_pos = dev->acs_cap + PCI_ACS_EGRESS_CTL_V;
+-	dwords = pci_acs_saved_ecv_dwords(save_state);
++	dwords = pci_acs_saved_ecv_dwords(dev);
+ 	for (i = 0; i < dwords; i++)
+-		pci_read_config_dword(dev, ecv_pos + i * sizeof(u32),
+-				      &acs->ecv[i]);
++		pci_saved_config_save_dword(dev, ecv_pos + i * sizeof(u32));
+ }
+ 
+ /**
+@@ -1136,38 +1157,30 @@ static void pci_save_acs_state(struct pci_dev *dev)
+  */
+ static void pci_restore_acs_state(struct pci_dev *dev)
+ {
+-	struct pci_cap_saved_state *save_state = NULL;
+-	struct pci_acs_saved_state *acs;
+ 	unsigned int i, dwords;
+ 	int ecv_pos;
+ 
+-	if (dev->acs_cap)
+-		save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_ACS);
+-
+ 	/*
+ 	 * Configure ACS from scratch for devices that have no saved ACS state,
+ 	 * e.g. devices that rely on device-specific quirks to enable an ACS
+-	 * equivalent (see pci_allocate_acs_save_buffer()).
++	 * equivalent (see pci_reserve_acs_state()).
+ 	 */
+-	if (!save_state) {
++	if (!pci_acs_has_saved_state(dev)) {
+ 		pci_enable_acs(dev);
+ 		return;
+ 	}
+ 
+-	acs = (struct pci_acs_saved_state *)save_state->cap.data;
+-
+ 	/*
+ 	 * Restore the Egress Control Vector before the ACS Control register.
+ 	 * The vector resets to zero, so enabling P2P Egress Control first
+ 	 * would briefly apply the reset vector instead of the saved one.
+ 	 */
+ 	ecv_pos = dev->acs_cap + PCI_ACS_EGRESS_CTL_V;
+-	dwords = pci_acs_saved_ecv_dwords(save_state);
++	dwords = pci_acs_saved_ecv_dwords(dev);
+ 	for (i = 0; i < dwords; i++)
+-		pci_write_config_dword(dev, ecv_pos + i * sizeof(u32),
+-				       acs->ecv[i]);
++		pci_saved_config_restore_dword(dev, ecv_pos + i * sizeof(u32));
+ 
+-	pci_write_config_word(dev, dev->acs_cap + PCI_ACS_CTRL, acs->ctrl);
++	pci_saved_config_restore_word(dev, dev->acs_cap + PCI_ACS_CTRL);
+ }
+ 
+ /**
+@@ -3783,8 +3796,7 @@ void pci_allocate_cap_save_buffers(struct pci_dev *dev)
+ 	pci_reserve_pcix_state(dev);
+ 	pci_reserve_ltr_state(dev);
+ 	pci_reserve_aspm_l1ss_state(dev);
+-
+-	pci_allocate_acs_save_buffer(dev);
++	pci_reserve_acs_state(dev);
+ 	pci_allocate_vc_save_buffers(dev);
  }
  
 -- 
