@@ -1,98 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797319578;
-	b=iqv3l+9gax5Pwus6wy19U6hd2L2gGbvvrXfte8K+Tr+TXZ/9y7gwMg647oinHxRiQq0o
-	 8i/MsCR0CCBXVLvarI0r9bVMf1k/3pyTrba3BMzN5AmMB5RfkxQ74hB60wTyCq1gl4oEj
-	 ubZyA/+CZZUCPfUQB0lQIQq4sW0eJLwsbYsakcm+zn7AnOVVbkZOEs3a7ubd2/jc2ZoMU
-	 aHbtaMhTz8RCjrkDEiMP6arFAEJYv5Qc4cFtR7R83bse8gWKHGwgEOixWBsFuGgCCu8XY
-	 Xp6jgaE03J4hRMBu7i1ZtkK2N7NTIIJs+Jf9zP4CJQDtfaNYd6/77yF6Mp8nSOCPzqQ==
+	t=1797319591;
+	b=Q03W1tuQX2ATWObtE+yjSj/v4QDy3FOgbk9xBMymY0Hwz3KJ81ubN06EEvqhBxhDIZbn
+	 W+rUThqrpgQbFd3qK5dVNEGd9RD+SgMelNxUDAI5MKXilYeaAVeao0tvvQFTEJRnmOET5
+	 dHzdUIr1LXJvGQhT3leJarOCuvF+P3JwZbkJwKNqYVYhjB+wI02ofYckfIJYrieFFeLnv
+	 QueruzxGZeJUrEX4kcQG5ATvhqu5OafCOW7daHgkGOXiKsP5pqnLnq6jtxSTRrDxBwqyt
+	 /qNPz81qQk4M95mtsTG97v/q/UNKJj/GAxawJKZ2hqCRA1OygTd/5f2xNQANlCeMAdQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797319578;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=1GbnnHVOdVk37Ib9QFvwKat90IepXasLMvC04YmTsgY=;
-	b=qd846cz9+UluabhuogRSoD/2fbghj9Y0V5mcl0fm/oGoeyWs16/r675RcUJYB3eJsRdb
-	 c60258U8yzX7yFM54WegxS+N+236p9Tq48rNMplYthoAH3JHTmx7BRJ1dxFvphRSX3lJA
-	 UBydClgGPdZjsr1CwfrJnq7RqPpQn4diyK4ErvvVe8qohP385K4Lno3z6BdTClW3dG6ie
-	 jXt42OHTeSNe/O0v+rjSfYMHU+JX9P1a4xgLd50UU5k8eGbS1LO5csQNx/X+iZGlTUtT0
-	 HrgNRyKKlhDmpHSkPItGY0Wke7UdvF+K9kpdzwFzICRHD35iNObHMAHV2rgWPfgtkxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797319591;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:
+	 To:Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=demUwLcCByf0UdHNI9B5ly09gdJlEIeQf3lDCs5FMq0=;
+	b=xhwWhMT5ohEV8DTVQ7CXb7dBMQGs0czRmcdVaDkiLTlEcABxjeBX1UAISa3nFmT3tvhl
+	 a11RmSNcGNC0sV4Fn79M2+1ZUPYDGSssL5PSFg3eJ75xPJj9+nGrH73fWzI/rZT8CkEja
+	 2qU6yDZzv/C5/qigpOHgVeDGopTsZnMr4bB26Nklhn4lzID1zCpj3X6dpwngik37h0OrJ
+	 wZNkk6cIMw56m5KOdFQlQfION3yuaDCvk6XhfpRgbkxreTKT6DNOW/fqg74xN+87e7k1Z
+	 hxZGXhoV2K/o1Ds7L5dWFGHH/LKMpI6mU7UPMXBL2En7CrpcEAyutCu1TLMOV+ljNJw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NUp42M5B;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XKobG0TJ;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=FUqEjKPJ;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98939606A32F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:26:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98939606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 343BE606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:26:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 343BE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NUp42M5B
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1d6df6071so166482a12.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:26:17 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=XKobG0TJ;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=FUqEjKPJ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797319589;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=demUwLcCByf0UdHNI9B5ly09gdJlEIeQf3lDCs5FMq0=;
+	b=XKobG0TJKkoP134ZTbmZ/OZoOxISRIy9AiHM4d6mrMocYZVpKPN/9jVjnNq/kN8JJFmOL5
+	+IOStatldRILMPifxXQ9alVAKMDKeYEACmiu82L1x7ASzAWKjzTFINEgegipodsPqD1z57
+	GT/smJZpLi4dulM1X1kymI7gW62jiY0=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-374-Uo5Jln4DOoaUrlsVFb_Cpw-1; Tue, 15 Dec 2026 07:26:25 +0000
+X-MC-Unique: Uo5Jln4DOoaUrlsVFb_Cpw-1
+X-Mimecast-MFC-AGG-ID: Uo5Jln4DOoaUrlsVFb_Cpw_1797319585
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4beee84c431so298471f8f.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:26:25 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797319577; x=1797924377; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=1GbnnHVOdVk37Ib9QFvwKat90IepXasLMvC04YmTsgY=;
-        b=NUp42M5B3VhqdbvIJsyuA8SXKbZKXNCQw1gnjFPjeiMmbUFvf/g7GJVAm9hsWQEl2P
-         1qGgHV1RvuH3sY36n2DlyLjpCDWNMKqdAcjaKNUW0F5ZXnlkpXiobNWR1SETsUjnUCOs
-         vJul1vnIq2+vk1ts9/f81xL3m+rxDbpV+LqvG0V2To25OUbJZtcDY27mNqdLzu6G+SNA
-         qZiozTC7HmPGIQQqF+rbpPOe7QfoOW1e3QPZ+uFOPTKnx3s5/hg4uajPLnfNEOOs+Dqk
-         grtaEe+WBcuxq+M6ggwBxTZx+e+wPUV9n2ZxXvERAVE4ypQDxfz65Kld+WsMRf8frTgp
-         BwmA==
+        d=redhat.com; s=google; t=1797319584; x=1797924384; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=demUwLcCByf0UdHNI9B5ly09gdJlEIeQf3lDCs5FMq0=;
+        b=FUqEjKPJNaWPG4g27JbljUnysY7uSfQ+7L+Lg9xE5bBQd6DzXLXOa41TYFgpHCG+tP
+         cGeMgBBB4cQpPWPBq9Q0wAXHe9tDlJqu5DdqefXHJSd7dUTowlrGoyu9Mnqe1x8EOhZ+
+         j1m8fm6jTjpLsi4K+ecFQgVJxkHQaP88aNMjl3lIaEGe3YDa0Nz7xnWr9bUKb3hHW8Pt
+         0te4Pbqer/8DjrAN67h+y4FFw6jW1zWQnn6WA3CAeEa3qXMWnqBQLVQmkctHVi2YIUPn
+         ynrT5Zs2/c0kx9r+9ie0/ihVnHzD8IvkBAcRtimtMbascK0f1RgkItRrCO1eowiy5nKm
+         pq7A==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797319577; x=1797924377;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1GbnnHVOdVk37Ib9QFvwKat90IepXasLMvC04YmTsgY=;
-        b=bwMumuh0hIqXxzI2luCM4UtufyICqe41FcQLCuq0lg3SjeWH96BP+pX0IsnpYnbYh/
-         69LhZbjS1u8eZUo87wU0VqAOgh7mQ5llFHcDeQO7fWAZZYQzhrZVa0o9gn5ByN1RRlvd
-         EFpoKxsHphuudXjDlha3rLPixJuSRQYE4JipSwv+Kfup0J6mgiZ2L8s1KnqPHqGuVaV7
-         SjU2TXuVgm/c4xdEZsI8vN7InUtrD4Gb6UE86W8ZL00btFPLsbNSbmWFiJHqhCf9reag
-         Any9E/j9UcDSyIruoouV55dEMiBIaIRxJzn8zjFgP8j9ADmilq6B2zrXRlneLnIe7J3I
-         hfmA==
-X-Forwarded-Encrypted: i=1; AL+hErHmqo61y/n4KLIpOWPxBYNxnFGSbmDQhrr0BiurN9NS1fXX0piWMEnPrhyRXK/3mefkIDwLrhMNA1BXkXo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGL//G0bhhEdCCWL08QvMb9UsDpmGlGdOlIH6iDpt0M2hQ4Phj/
-	XtDncA676UR2QLB023XnDIkJUP5gsTwPn7jhoWByNWQlomhgk2JlVnGn
-X-Gm-Gg: AZFdTZd00omLFRk91r9/Z2OBtH2UwiZgk/oewVeGyhhFqyWWM7AfyVp0DIRn76c+wlM
-	HuJV4mw4MqTlTcqa0Okfie0zuTp2uIB/XBXcsOpdB8m9HYoAhhJe2pto0o6o+U/l+86cF8xOTRq
-	dpfgmyfF2MHcYX3w3L6RRb4wvmzmWj0lS4ui7j212JPCM66PiDI+aFXd3ZaRV60L3UQM36DIRXE
-	2OczN16jeNW4MBtz6/56LOfKrMjGW8NgbscTCxcqPBjwqGUBHbPdq0QfR9ZPiR93DehsDwVkQzo
-	O8zK+xd7AVt8ybJoSeL/XrmW4Jj5mfCcROKqAyOOo9634cYkwPxMuMlEco4g/X2183DfOomGpJ3
-	MgEhGoF+cVQQnQ4hy1Psri/xsgCEgTF72xjwCxQtjE6THVwO7caV1LjFqj6tvz+VQd1J3o/Ltlb
-	hpu7FfhhGMpigC0QRMEAWt5rAxb/SeFESfwf3wuioE8yV0g0+gd0rrtkL6DIuAdWzdaJa5Gup1E
-	lBq4MtcZokWvF39iq4U30UHVqz5HOOHSqS3Cnk1TXmck1n/p3eMfFKdAZ4smU5ymVuiFIo3tPWE
-	p7C6gQxZVJ+vwK2BGP0X47kk7t6qiPRS+iOHMBt1Z2PQ6F3SlUd2rrtrw9CHRYORUoU=
-X-Received: by 2002:a17:902:ecce:b0:2f2:f9e:3abf with SMTP id d9443c01a7336-2f50459f8e9mr12409405ad.13.1797319576851;
-        Mon, 14 Dec 2026 23:26:16 -0800 (PST)
-Received: from osman.mioffice.cn ([43.224.245.178])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cfd1d0sm9392995ad.76.2026.12.14.23.26.14
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 23:26:16 -0800 (PST)
-From: Zhan Xusheng <zhanxusheng1024@gmail.com>
-To: linkinjeon@kernel.org,
-	hyc.lee@gmail.com
-Cc: liubaolin12138@163.com,
-	ernest.borowski.git@proton.me,
-	ntfs@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	zhanxusheng@xiaomi.com
-Subject: [PATCH v9 2/2] ntfs: write back the zeroes before a fault initializes them
-Date: Tue, 15 Dec 2026 15:26:05 +0800
-Message-ID: <20261215072605.3052861-3-zhanxusheng1024@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261215072605.3052861-1-zhanxusheng1024@gmail.com>
-References: <20261215072605.3052861-1-zhanxusheng1024@gmail.com>
+        d=1e100.net; s=20260707; t=1797319584; x=1797924384;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=demUwLcCByf0UdHNI9B5ly09gdJlEIeQf3lDCs5FMq0=;
+        b=fMQ8Ig8ax9bOE5CyqaSsJRjBtzklyEqSRicckGasxfBVO7VeLaJFCnbHMWlZ5vN1vf
+         lzCShBbz8mW9sLHTX3JUXtrW874njrMzzzvfshKwvpIghw1WMKgunyt2+CHQoiYzTzjB
+         V6MU3QQfxsHT9pOewFK9mK7jqy+9JgRbtU1mgdstiVNe4vU8OAgtXub2JmBE/x9dUHBn
+         KlmEN1jjFK8pghd0vAqzSwpqsw1C2zwHZMxag/mhhpsQBcSXNtsolzgBJBuI3oEDPykW
+         B9JWOEzaVzyjPhFLbUIbCv+zpvhsh8Pgk4EHuIbXbdcRi9nT8OcTU9WNmrQHxrPIYGMi
+         n18w==
+X-Forwarded-Encrypted: i=1; AL+hErGZTptnVLvCZCDtMeWgRGtcIQq7MDbjGv1dTngutE+yfMaveFwNu2D/287vZGWjbKTStdsigIqeUtEyh/8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH/rc+n7Y/SLk5ULwrvodiFNoW3hZmVCczJSNNzKAMuUoJwvG9c
+	RlJm/DbBns1AG9JkQPjKmWXaCpcbHCpLAoIuChaytRlzaWVNT1j+EC7bCaELnl1NINgxJVCcr7z
+	Vj77v+G7VYdewmCmsb1gMxm17gLpDk1YDrDuVLH6YGS6Y3PgeAy9a+lpQjy9G7n37tw==
+X-Gm-Gg: AZFdTZeLukLviaLiCnrbT15ekBMT/Q+Fl9eJj/+VrpA9OhDNrelKKhEA7aWeTb+BpwU
+	jSXCNGzIXQh3sPazp7zFFzYS3e256mI6Lc1XLHz5qwjynG0h8rmg4wxGi/4QBVSQt0W5O+ZqSAD
+	bQ6AAPGr1VFyaHBulGjc6NYWYhVWegwuKhmpey6yLE52g69QIOjIn8a7kLGLv9ygn2W6+K5WslM
+	ClC5vRk5e/7MBQOWEOo7WsXyDdj9NWlGir+b0tu+66V+YUBrdDC9MS3IHDdeEEFfZyt5fEwRRC3
+	FId9p3m2oPJI8nemgYnH8XaAVt6ao8gZ98sSw6cDffj7s+cUu3WcNRHm0cE/hNC1rfic08LgU5p
+	S4CI0bkXLOjUj6tX2IpVv8CDBObnmtcp/NQE/CTO0Mqm5s9bwDzAcxmFSNAFvFcRfpR0os+0Px/
+	skp/13mXWTNZ8Y2wxQ8rTDjqwRmwR22A+DMwcYbLZZ0yQRhIgklJEof2U=
+X-Received: by 2002:a05:6000:2312:b0:48c:585b:8825 with SMTP id ffacd0b85a97d-4e90b7ef5c1mr2382413f8f.18.1797319584631;
+        Mon, 14 Dec 2026 23:26:24 -0800 (PST)
+X-Received: by 2002:a05:6000:2312:b0:48c:585b:8825 with SMTP id ffacd0b85a97d-4e90b7ef5c1mr2382366f8f.18.1797319584119;
+        Mon, 14 Dec 2026 23:26:24 -0800 (PST)
+Received: from [192.168.88.30] (ip231-128-192-82.pool-bba.aruba.it. [82.192.128.231])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b07sm1643432f8f.19.2026.12.14.23.26.23
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 23:26:23 -0800 (PST)
+Message-ID: <f5e474bc-e0c9-433e-b19a-9a61e97ce924@redhat.com>
+Date: Tue, 15 Dec 2026 08:26:22 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,162 +112,149 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] net: dsa: qca8k: Fix EEE_CTRL_LPI_EN bit definition
+To: Tomasz Figa <tomasz.figa@gmail.com>, ansuelsmth@gmail.com
+Cc: netdev-bot+sashiko@kernel.org, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, andrew@lunn.ch, olteanv@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org
+References: <20261206174843.34371-1-tomasz.figa@gmail.com>
+ <179683144895.3148.8337214551887910303@kernel.org>
+ <CA+Ln22GxG6gxNxsegcyLwFXXFyzWTaJFqoVDcmnPvuKB3h+JDw@mail.gmail.com>
+ <da3b02cc-ef08-4c7e-a4e6-75bbf002a8b0@redhat.com>
+ <CA+Ln22ExRobLnTF9o+WySWzwUwfWmSTPSP+umDYPw=mmVvdwzg@mail.gmail.com>
+Content-Language: en-US
+From: Paolo Abeni <pabeni@redhat.com>
+In-Reply-To: <CA+Ln22ExRobLnTF9o+WySWzwUwfWmSTPSP+umDYPw=mmVvdwzg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-From: Zhan Xusheng <zhanxusheng@xiaomi.com>
+On 12/14/26 17:42, Tomasz Figa wrote:
+> 2026年12月14日(月) 21:04 Paolo Abeni <pabeni@redhat.com>:
+>> On 12/13/26 07:15, Tomasz Figa wrote:
+>>> 2026年12月10日(木) 0:50 <netdev-bot+sashiko@kernel.org>:
+>>>>
+>>>> Thank you for your contribution! Sashiko AI review found 2 potential
+>>>> issue(s) to consider.
+>>>>
+>>>> Critical: 0 · High: 0 · Medium: 1 · Low: 1
+>>>>
+>>>> If you believe none of the issues are legitimate, please reply to each
+>>>> issue of Medium severity or higher and explain why the AI is wrong.
+>>>> If any of them are legitimate and you plan to respin, please let patchwork
+>>>> know by including "pw-bot: cr" as a separate line at the end of your reply
+>>>> (one such reply per series is enough).
+>>>>
+>>>> - [Medium] The new macro BIT(2 + (_i) * 2) has no port range limit.
+>>>> - [Low] The patch fixes a long-standing, user-visible bug, but the commit
+>>>>     message has no Fixes: tag and no stable Cc.
+>>>>
+>>>> --
+>>>>
+>>>> net: dsa: qca8k: Fix EEE_CTRL_LPI_EN bit definition
+>>>>
+>>>> This patch turns QCA8K_REG_EEE_CTRL_LPI_EN() from a bit index into a
+>>>> BIT() mask, because qca8k_set_mac_eee() uses the result directly as a
+>>>> mask. It also moves the fixed offset of 2 out of the argument expression
+>>>> to address a checkpatch warning.
+>>>>
+>>>>> diff --git a/drivers/net/dsa/qca/qca8k.h b/drivers/net/dsa/qca/qca8k.h
+>>>>> index 9563388930325..c33871f63cb28 100644
+>>>>> --- a/drivers/net/dsa/qca/qca8k.h
+>>>>> +++ b/drivers/net/dsa/qca/qca8k.h
+>>>>> @@ -174,7 +174,7 @@
+>>>>>
+>>>>>    /* EEE control registers */
+>>>>>    #define QCA8K_REG_EEE_CTRL                           0x100
+>>>>> -#define  QCA8K_REG_EEE_CTRL_LPI_EN(_i)                       ((_i + 1) * 2)
+>>>>> +#define  QCA8K_REG_EEE_CTRL_LPI_EN(_i)                       BIT(2 + (_i) * 2)
+>>>>
+>>>> [Severity: Low]
+>>>> Should this patch have a Fixes: tag and go to net?
+>>>>
+>>>> The old definition has not changed since the driver was first added:
+>>>>
+>>>> Fixes: 6b93fb46480a ("net-next: dsa: add new driver for qca8xxx family")
+>>>>
+>>>> qca8k_set_mac_eee() uses the macro value directly as a mask:
+>>>>
+>>>>           u32 lpi_en = QCA8K_REG_EEE_CTRL_LPI_EN(port);
+>>>>           ...
+>>>>           if (eee->eee_enabled)
+>>>>                   reg |= lpi_en;
+>>>>           else
+>>>>                   reg &= ~lpi_en;
+>>>>
+>>>> With the old macro, port 1 gives 0x4, port 2 gives 0x6, and so on. None
+>>>> of these masks reach the per-port bits BIT(4)..BIT(12). So ethtool
+>>>> --set-eee has never set the real per-port LPI bits on any kernel that has
+>>>> this driver.
+>>>>
+>>>> Without a Fixes: tag, stable trees may not pick up the fix.
+>>>
+>>> Fair enough, happy to resend with a Fixes: tag if needed.
+>>
+>> Since this was broken from day-1, the patch basically enables a feature and
+>> is IMHO net-next material. Tag not needed.
+> 
+> That works for me too.
+> 
+>>
+>>>>
+>>>> [Severity: Medium]
+>>>> What happens with this macro for port 0 and port 6?
+>>>>
+>>>> The macro has no range limit. Port 0 maps to BIT(2) of QCA8K_REG_EEE_CTRL
+>>>> and port 6 maps to BIT(14). Ports 0 and 6 are MAC-only CPU/SerDes ports
+>>>> with no internal PHY.
+>>>>
+>>>> The vendor layout appears to define per-PHY-port LPI bits only for ports
+>>>> 1-5 (bits 4, 6, 8, 10 and 12). Nothing in the tree documents BIT(2) or
+>>>> BIT(14) as LPI enables.
+>>>>
+>>>> These ports can reach this path. qca8k_switch_ops sets:
+>>>>
+>>>>           .support_eee            = dsa_supports_eee,
+>>>>           .set_mac_eee            = qca8k_set_mac_eee,
+>>>>
+>>>> dsa_supports_eee() returns true for every port. qca8k_phylink_mac_ops
+>>>> does not implement mac_enable_tx_lpi, so the only thing
+>>>> dsa_user_set_eee() checks before calling set_mac_eee is whether the port
+>>>> has a phydev:
+>>>>
+>>>> net/dsa/user.c:dsa_user_set_eee() {
+>>>>           ...
+>>>>           if (!phylink_mac_implements_lpi(ds->phylink_mac_ops)) {
+>>>>                   /* Port's PHY and MAC both need to be EEE capable */
+>>>>                   if (!dev->phydev)
+>>>>                           return -ENODEV;
+>>>>                   ...
+>>>>                   ret = ds->ops->set_mac_eee(ds, dp->index, e);
+>>>>           ...
+>>>> }
+>>>>
+>>>> Take a user port on port 6 (or port 0) that has an external SGMII/RGMII
+>>>
+>>> Given that those are CPU ports, is that even possible?
+>>>
+>>> In any case, I think that should be a separate patch adding a bound
+>>> check to qca8k_set_mac_eee(), if really necessary.
+>> I agree that should be a separate patch.
+> 
+> If I'm reading the code correctly, port 0 is always a CPU port, but
+> port 6 could indeed be paired with an external PHY. Do you want me to
+> send a follow-up patch to address that? I wouldn't be able to test it
+> because both are CPU ports on my device.
+> 
+> Given that the QCA8K_REG_EEE_CTRL register seems to actually configure
+> the internal PHY behavior, I suppose the right implementation would be
+> to:
+>   - implement .support_eee() to return dsa_port_is_user()
+>   - change .set_mac_eee() to bail out without an error for ports 0 and >= 6.
+> 
+> Although it would be good if someone more familiar with this switch
+> than I could comment.
+Christian, WDYT?
 
-A write fault does not hold i_rwsem, so an O_DIRECT read can run while
-the fault zeroes the gap in the page cache.  If that read has written
-back the page cache before the zeroing, it reads the gap from disk once
-the initialized size covers it.  The zeroes also reach the
-disk only when writeback runs; if that writeback fails, the initialized
-size on disk still covers the old contents.
-
-For example, with 64K clusters, map a 4K file 48M shared, fallocate()
-it to 48M and store at 32M while another thread does O_DIRECT reads of
-[0, 64K) that fail: after a remount, [4K, 64K) holds old disk contents
-in 2 of 4 runs.
-
-Write the zeroes back before raising the initialized size, and fail the
-fault if that write-back fails.  A direct read that writes them back
-itself and fails clears AS_EIO, so take the error from the writeback
-error sequence sampled before the zeroing.  Clear AS_EIO and AS_ENOSPC
-there as well, as fsync() does, so the next flush of the file does not
-fail on them again.
-
-mmap() of a shared writable range extends the initialized size without
-i_rwsem too.  Do the same there, inside sb_start_pagefault() like a
-fault, and skip the extension on a read-only volume.
-
-Fixes: b041ca562526 ("ntfs: update iomap and address space operations")
-Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
----
- fs/ntfs/file.c  | 17 ++++++++++++++---
- fs/ntfs/inode.c | 49 ++++++++++++++++++++++++++++++++++++++++++-------
- 2 files changed, 56 insertions(+), 10 deletions(-)
-
-diff --git a/fs/ntfs/file.c b/fs/ntfs/file.c
-index b3393147c962..c9ce2522cfad 100644
---- a/fs/ntfs/file.c
-+++ b/fs/ntfs/file.c
-@@ -1272,7 +1272,9 @@ static vm_fault_t ntfs_filemap_page_mkwrite(struct vm_fault *vmf)
- 			return VM_FAULT_NOPAGE;
- 		}
- 		err = -EIO;
--		if (!NVolShutdown(NTFS_I(inode)->vol))
-+		if (sb_rdonly(inode->i_sb))
-+			err = -EROFS;
-+		else if (!NVolShutdown(NTFS_I(inode)->vol))
- 			err = ntfs_extend_initialized_size(inode, pos, pos, true);
- 		if (err)
- 			goto out_error;
-@@ -1316,8 +1318,17 @@ int ntfs_file_mmap_prepare(struct vm_area_desc *desc)
- 		to = min_t(loff_t, i_size_read(inode),
- 			   from + desc->end - desc->start);
- 
--		if (NTFS_I(inode)->initialized_size < to) {
--			err = ntfs_extend_initialized_size(inode, to, to, false);
-+		/*
-+		 * This writes to the disk like a write fault does, so take the
-+		 * same freeze protection, which nests inside mmap_lock.  On a
-+		 * read-only volume leave the range to the write faults, which
-+		 * fail.
-+		 */
-+		if (NTFS_I(inode)->initialized_size < to &&
-+		    !sb_rdonly(inode->i_sb)) {
-+			sb_start_pagefault(inode->i_sb);
-+			err = ntfs_extend_initialized_size(inode, to, to, true);
-+			sb_end_pagefault(inode->i_sb);
- 			if (err)
- 				return err;
- 		}
-diff --git a/fs/ntfs/inode.c b/fs/ntfs/inode.c
-index 8eecb5e007e0..21234983c3ce 100644
---- a/fs/ntfs/inode.c
-+++ b/fs/ntfs/inode.c
-@@ -2605,7 +2605,7 @@ int ntfs_show_options(struct seq_file *sf, struct dentry *root)
- }
- 
- /**
-- * ntfs_init_size_limit - how far a write fault may initialize
-+ * ntfs_init_size_limit - how far a fault or mmap() may initialize
-  * @vi: non-resident inode
-  * @size: the initialized size wanted
-  *
-@@ -2662,11 +2662,19 @@ int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
- 		goto out;
- 
- 	if (!NInoCompressed(ni)) {
-+		/*
-+		 * Another flush of the range, such as a direct read, can
-+		 * clear AS_EIO before this one checks it, so check against
-+		 * the error sequence.
-+		 */
-+		errseq_t since = filemap_sample_wb_err(vi->i_mapping);
-+		bool did_zero = false;
-+
- 		/*
- 		 * Zeroing skips holes, so discard cached uninitialized bytes
- 		 * before making them visible to writes or shared mappings.
--		 * A fault makes nothing past @new_size visible, and its own
--		 * page holds zeroes, so keep it.
-+		 * A fault or mmap() makes nothing past @new_size visible, and
-+		 * the page of the fault holds zeroes, so keep it.
- 		 */
- 		clear_size = fault ? new_size :
- 			     max_t(loff_t, i_size_read(vi), new_size);
-@@ -2675,10 +2683,37 @@ int __ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
- 		if (old_init_size < offset) {
- 			err = iomap_zero_range(vi, old_init_size,
- 					       offset - old_init_size,
--					       NULL, ntfs_seek_iomap_next,
-+					       &did_zero, ntfs_seek_iomap_next,
- 					       &ntfs_iomap_folio_ops, NULL);
- 			if (err)
- 				goto out;
-+			/*
-+			 * A direct read that is not excluded by i_rwsem and has
-+			 * already flushed the page cache would read the gap from
-+			 * disk once the initialized size covers it.
-+			 */
-+			if (fault && did_zero) {
-+				int err2;
-+
-+				err = filemap_fdatawrite_range(vi->i_mapping,
-+							       old_init_size,
-+							       offset - 1);
-+				/*
-+				 * Report the error through the error sequence,
-+				 * which also catches an earlier one that nobody
-+				 * has seen yet, and mark it seen.  Clear AS_EIO
-+				 * and AS_ENOSPC as well, as fsync() does, or the
-+				 * next flush of the file fails on them again.
-+				 */
-+				filemap_fdatawait_range(vi->i_mapping,
-+							old_init_size, offset - 1);
-+				err2 = errseq_check_and_advance(&vi->i_mapping->wb_err,
-+								&since);
-+				if (!err)
-+					err = err2;
-+				if (err)
-+					goto out;
-+			}
- 		}
- 	}
- 
-@@ -2696,9 +2731,9 @@ int ntfs_extend_initialized_size(struct inode *vi, const loff_t offset,
- 
- 	filemap_invalidate_lock(vi->i_mapping);
- 	/*
--	 * A write fault looks at the file without this lock, so a truncate
--	 * may have shrunk it since, or made it resident: don't initialize
--	 * past the end or a resident attribute.
-+	 * A page fault or mmap() looks at the file without the lock, so a
-+	 * truncate may have shrunk it since, or made it resident: don't
-+	 * initialize past the end or a resident attribute.
- 	 */
- 	if (NInoNonResident(NTFS_I(vi)) && new_size <= i_size_read(vi)) {
- 		loff_t size = new_size;
--- 
-2.43.0
+/P
 
