@@ -1,60 +1,56 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797375642;
-	b=SWTGwzVo7G3KpggzARykaRjccs4e7pVjHPeYZF4fQ64t4V75U43iNep3/bhRqfbpaWfr
-	 wNjfpUTN5j65EJplbvmG1ZGgYsm5JS50UMCodsuQFnexHiNQw8qT//0ciSuggzwj/+C2T
-	 X7J2zM6qAvZGjxf1noiWH6ePiApduqjHsrmu/SgvhweKA/sYx6ueyIC9oNApo2wk/zdbC
-	 /4UN2ercQWpvuoRQwCSTndkL7vKWfsOPw84ql74M3aNTPf8h0WkvDbO30ucLLb0aepC6E
-	 3X4tBqN4h+6MJOiHwCOCocZ4PiCxyx+DsGrR+AYZadX38qcaueNoGbXkP82fFZ5oSfA==
+	t=1797375676;
+	b=3xvj9bycGhJEOD3OX6vLrk/mwvMWfSaVDHzQEA+jtKZYwAsB8VrgS2/d5r2aH4JOTAqF
+	 JbWVhgyTG1QC4e0icBjI8lkCJPvcp6x1p+fcbhdgVrgx/hVjYgmMcVdMHqv5KiuArqwvj
+	 O4DyC8vgilBAkNKDyA9T1tDwz4RnRgml+USJkVz99kNAe4bKo4AtirVOxx9QaUlCkOSUY
+	 pJO6zNMKs5XY9vkybB2b6CF5KXhckC8gXZnQ2NssaPQa8iJyHRXFyK9O71cMR3xi/u/Iu
+	 DSUmGWEp25tcMfhbbHP/EpN2gjf0cdsABf6T18SJpFdA95sOKfulFcIix3l/sFRLAfw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797375642;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=wN4XUahkbxJ6a/PqTtW+u8NS7NNT6OnXLIcmJJY8P2c=;
-	b=Nd72n2VlL/IqFWLI4lWfMYjtzwu3T6hu13qJVuVpvOER8NJS/xfBSUcNXEeezw3B2XDB
-	 nLdpISiD1p3F0mP4mxPP8CUGcz5Uaqcg8cql1WZF/dGmtU7rdRTq8EBz5nOa/QmSVwRbm
-	 e9MIFUO2Zpf/OYdoSRKcpRYlPKJd53O3NHJ8CWNApCoy8q/YweDWjC1zl/kFB+P0bQ+Jp
-	 11ija5Yv2a1bqAhig4Usnpxh+g3snJ6h/CX4cdG6EoifJ4gmDUAKhcFRRM1mN/UXqEVOw
-	 VPjSjhIbwhmJOdc86R72RnStv/ETzvFrLs7sLukVDIBw4UEqsNJvwp50ntl7PTb4Cqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797375676;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=cBb8oJEX4KFul0cUmxOUxQr8zBv6qnKbq3kUsSUKKD0=;
+	b=z/xcXDdaocOeUUgo0i0yQ074gFKTWXGYTq70yEG5zBsHYifSIqZf2YIdrXRMeKBynqVk
+	 9u3teyWRORkmFLs4ruQovK9uKfnK+yoJt5fw6F4KvG2TsJuAHSWoNaKhjTtoMqgLyZG0S
+	 N9Ng9OVjb2kSeWDgjnhHvBD5qs2UhUxIHEFNCSmpYS5pJVsiE4bQsDpSx5BZZRhFCZh/g
+	 Lxwe/kF1idOn5I1IBlHJjjKqr98YTp+0y97OSNqM/Bu+ot32xse/0OKIGFykgkGwwfQ8T
+	 A3c5/4NM0iBVOqInrl0CDhM6ZruEsy07cXPTMgy+zL6+l58hxwGMlhy+J8qnTsb0lvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FCrGr+DO;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cq3sLZmL;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D5F0606A321
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:00:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ECDC8606A31D;
+	Tue, 15 Dec 2026 23:01:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FCrGr+DO
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8ECE41F01564;
-	Tue, 15 Dec 2026 23:00:41 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cq3sLZmL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 125461F00936;
+	Tue, 15 Dec 2026 23:01:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797375642;
-	bh=wN4XUahkbxJ6a/PqTtW+u8NS7NNT6OnXLIcmJJY8P2c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FCrGr+DOz/V9WF8ke/Cej1+RywJwswlEfdSrmhwW707nLAVhtaKAN4BDV2KceW0mT
-	 JB0aU8wTOK8hS2PhfhQYMB9ow+zXLV+F2khCzjLrie/to5O9xJZE3gqYNCoMTMggQh
-	 NWV1K47qBGwv5lb36WgaIJ9wZpWMxYuIztBWf+uBN4krwgnz9ZZFRr8qbQQSjtConX
-	 rG6Ss4+j6dzWd6GsGy18BKumkbg3OuYt9HGWwZ7e7nWWDVl7WTrhqUczLQRMccHs2m
-	 /Y+UXjTcDiY19uDwRKEpZHR+NnrGjBrPalirok0l5RXvAsFbbzeiCVjXbIIs9S8OaV
-	 55iFAX3osneKg==
-Date: Tue, 15 Dec 2026 23:00:40 +0000
-From: Eric Biggers <ebiggers@kernel.org>
-To: Dave Hansen <dave.hansen@intel.com>
-Cc: x86@kernel.org, Thomas Gleixner <tglx@kernel.org>,
-	Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	linux-kernel@vger.kernel.org, Christoph Hellwig <hch@lst.de>,
-	Dapeng Mi <dapeng1.mi@linux.intel.com>,
-	Kan Liang <kan.liang@linux.intel.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Jiaming Zhang <r772577952@gmail.com>
-Subject: Re: [PATCH 0/4] x86/fpu: Complete the removal of cpu_has_xfeatures()
-Message-ID: <20261215230040.GB3719339@google.com>
-References: <20261206051225.298193-1-ebiggers@kernel.org>
- <20261215224106.GA3719339@google.com>
- <83302be7-6529-4a36-a171-4120e07e3ef1@intel.com>
+	s=k20260515; t=1797375675;
+	bh=cBb8oJEX4KFul0cUmxOUxQr8zBv6qnKbq3kUsSUKKD0=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=Cq3sLZmLZOeycio+WNZayUDd5vzke3hnLi10F7PnoeN1i/9P/oqINq9PAXRGsUghC
+	 k+AJQ+NlzzeXWY6oP4HoSqsD+1vQQPRe4qut1q+TDaeJFWsnuuMvRwIQdAKZFvpPJj
+	 kyfFs1bvc4750DSHqEsVK7Djuv9e4xKUrZOz01S1c3+znFzegoNMRiz0J4TpTmvgsL
+	 Qsmhv8mbXDapie9O/KR/DjzgAT1sngfqD/xMg4e1ajEglErWo7UR5NiTBSOsJrUiM3
+	 KlO1ybvOFw8bcFItYY3oCKn+rjDBnH5RLFsoeJjY7IG2SdnqQhHueK+ceqcDWv2Oks
+	 YwRI9n4GTMP/Q==
+From: Christian Brauner <brauner@kernel.org>
+To: Zizhen Liu <pointerliu@126.com>
+Cc: Christoph Hellwig <hch@lst.de>, "Darrick J . Wong" <djwong@kernel.org>, 
+ linux-xfs@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <20261212125131.1483327-1-pointerliu@126.com>
+References: <20261212125131.1483327-1-pointerliu@126.com>
+Subject: Re: [PATCH] iomap: don't read iocb->ki_pos after queueing a simple
+ direct read
+Message-Id: <20261216-selten-ewigkeit-filmt-5d79644bdf2d@brauner>
+Date: Wed, 16 Dec 2026 00:01:11 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,28 +60,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <83302be7-6529-4a36-a171-4120e07e3ef1@intel.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev-61706
 
-On Tue, Dec 15, 2026 at 02:47:18PM -0800, Dave Hansen wrote:
-> On 12/15/26 14:41, Eric Biggers wrote:
-> > Can the x86 maintainers consider applying this?  Thanks.
+On Sat, 12 Dec 2026 20:51:31 +0800, Zizhen Liu wrote:
+> __iomap_dio_read_simple() should not access iocb after calling submit_bio()
+> on an asynchronous direct read because the simple direct I/O path holds no
+> submitter reference on the kiocb.
 > 
-> Good news / bad news.
+> Currently, __iomap_dio_read_simple() calls submit_bio(bio) and then reads
+> iocb->ki_pos for trace_iomap_dio_rw_queued(), introduced by
+> commit 335d4b6201ac ("iomap: decouple simple direct I/O reads from
+> iomap_dio_rw") replacing iomi->pos with iocb->ki_pos. Once submit_bio()
+> is called, iomap_dio_simple_end_io() owns the kiocb and invokes
+> iocb->ki_complete(), where asynchronous in-kernel callers such as the LIO
+> fileio backend free the object embedding iocb, resulting in a slab
+> use-after-free read when the tracepoint is enabled. This is the same
+> bug class fixed in commit a63f17c4caca ("ext4: don't use the kiocb
+> after a direct read was queued").
 > 
-> Bad news: -rc7 is not the ideal time to ask, and we generally don't
-> consider taking stuff this late.
-> 
-> Good news: You have several weeks to go find some reviews/reviewers, get
-> some acks, and time these to show up ready to go at the next -rc1. We
-> are much more likely to consider things that have even a single review
-> tag. Zero review tags lead to less consideration.
+> [...]
 
-They were sent before v7.4-rc6 and they were Cc'ed to x86@kernel.org.
-If no one from there responds before it's too late, I can't do much
-about that.  (I suspect it doesn't help that x86 still lacks a mailing
-list like the other Linux architectures have...)  Anyway, these are just
-cleanups and I'll resend them after the next rc1.
+Applied to the vfs.fixes branch of the vfs/vfs.git tree.
+Patches in the vfs.fixes branch should appear in linux-next soon.
 
-- Eric
+Please report any outstanding bugs that were missed during review in a
+new review to the original patch series allowing us to drop it.
+
+It's encouraged to provide Acked-bys and Reviewed-bys even though the
+patch has now been applied. If possible patch trailers will be updated.
+
+Note that commit hashes shown below are subject to change due to rebase,
+trailer updates or similar. If in doubt, please check the listed branch.
+
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
+branch: vfs.fixes
+
+[1/1] iomap: don't read iocb->ki_pos after queueing a simple direct read
+      https://git.kernel.org/vfs/vfs/c/b503d87d9804
+
