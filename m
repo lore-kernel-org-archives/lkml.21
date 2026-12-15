@@ -1,120 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.206.16.166
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797319092;
-	b=dj3UbmmDVJc41a8vN/0s2dcJjkQUWeJKxCe4tJ9LjaoOlry2T/gNEoZBl2fSUlwj6YIK
-	 ul9kZrENOHJYBDz4326SVD7uUujrpx52sBnhfwgLH0hJNlBZs3s3gS+AdA1O1DuqLXmyh
-	 jCLxGWe2xSJgsUsn3c+FICb2BzlddpmeRn3yTuwvA3CLs7O+zKBGqmBxq68veNtWwYxLK
-	 YJWRY0YjRKl02BYr/r7ykilL0qnMM1TGjq9xfqKeGRb1ejGwPRHmezFRNo3PtMF2xb6Qd
-	 vvkc585A7vjmPBPg099QRewlqHGJ+WiyOEYa9Gfr11Lu4BAlFb9euBfIxQak040yPTg==
+	t=1797319109;
+	b=1qjVGTOmeT8wKk/z0PGew1p+myaCb2lYp0A6LKMC75/r3MDku8gEkUdjGQXU+CnZrNf6
+	 HrVTnz/LnYBoDH9JqYCWuhm8cDZvjy6H4IYn0+7qnuyUk+5If9IPWzBFuKYRGME8z0IFX
+	 8W3fAwHfF1ACBP1MDTkPfW8IofdS3q0gjyF4rsp3KEBNYdcBPgSaA/FlhLSA1efxUgTX6
+	 Qxzb1vTmBCxAieTFP+P9SYExWzOWZ767vNLi1MyY58kb4DQGt4gYMkSxX9kRsWHAQ1SEG
+	 BimM+K1o7+ziasxqxkcdKTgz2ChG3C6774Xl96nSCNr1HpKWZtv1Bp1i9Nsc51ASnag==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797319092;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=qljhdCTfnm28pS89IJdtbzPwzheCBbwfujV9lsYLEo8=;
-	b=suFRmwLtJ2+3C4OxjHFqwvAvzcFUCVK1i5jByIuhSzYtoOJsYOsn4VbkuCnvDID7n7dx
-	 Yb962tJn55y0P+/pA64yrnQs+/5SFirU3sMd5kj96HNCB5hh14xE0OM1Rxr2yZhyCpJx/
-	 FjuxqvBeKbioXXQCdfwTpHgMtL3reZajN+x2QKgt2kS4lYJAoIpi0Aq/TQSYyxUevnQpN
-	 7mDzYe2sW3aTyzmB8eIpf9lKmehPNM4Efq08q2wyD1/QM98XxFoM9iXqdQa+ZOw0cpEZN
-	 bbnYLbQnJlrDdZOrV9qtv/XtG1sHp3pcp/YbL7mW+kD9txQvi9vqcOrft4/zVkMjzWA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797319109;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=/u+EPz4XrPa9pZ6hflSCHCfSz1QJG9IbLIasNCDGw1E=;
+	b=gBwAptnVQz4xMLLqbD9AmnZasC9oBOm08Aum0zp3GdXHLm94ui2ADyD5bMs6Yu/sQSKD
+	 lS0X+H5NLURLyhOK1T1q3X81yWPUkLd/CQ5m25FpzaMEb36tP+Jyy/1agvBdUZ1QGfb2F
+	 0BCDlkiS6OZexnQgwE1QjQB7Cy5yBAYstckC6XAPcyW6IbcOlEmJowJ5f5oHhf4gkKCfv
+	 dH83lRdlTWmRQHwzX5cULJos82+9VRnYmyA2GJDWXclov/XAUvvxRuh5fmjcHKlRWAv/g
+	 ljXxC6UMSIT8BPb0GSOZyy/6fJ0p0rugbWY7GDjDeYpDta1nZLENDMdMq+g/FHSG2+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZYMeSfce;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=a2mEq2hK;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b="eeR/TdSX";
+	arc=none smtp.remote-ip=54.206.16.166
+Received: from smtpbgau1.qq.com (smtpbgau1.qq.com [54.206.16.166])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48EC1606A33D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:18:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48EC1606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03764606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:18:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 03764606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZYMeSfce;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=a2mEq2hK
-Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF53Gdn144735
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:18:11 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=qljhdCTfnm28pS89IJdtbz
-	PwzheCBbwfujV9lsYLEo8=; b=ZYMeSfce1/W+NnqNr+1fHKYh+p9XHIuDQJ3GmQ
-	Cot60Ac2YbBxU9OiHgtGe9/RWwgHp6+V+nKeOvl4YQXsbwvh3HxMHVuDQDoo2iIC
-	K6lv84n89TkXqZ1sFZlzBQ5N8EIGqT0kZ13MlOQV/TuskLJsrqOzdbn29RRfIwMb
-	e/GPQXd/r9jsRCXB85p3S6xQvKJxLxTuaXn/9ALHymbgHvgfaPS5RjgzD2zhi8sj
-	EQiFsb6yAlsTBszEx5s2GJg1TcTT83jPKNZK6EtsGiWJjbfyGz0jFNIA7KnpPio6
-	akCYL6Mo1/XdZaylIiJakkreGcUBpB/A/O5lh8gRmSuxCmqw==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjy2mgev5-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:18:11 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8eab13d75efso286046b3a.3
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:18:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797319090; x=1797923890; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qljhdCTfnm28pS89IJdtbzPwzheCBbwfujV9lsYLEo8=;
-        b=a2mEq2hKF80an4gCzWgqF1fXEoSSAEtYgNnwzSo5vL8uxMujfHLQ0dYuwfbi2myqXu
-         Y/MBF1rh6U7lNi47lm+ijop4vRnPDUB/vFsl6/11OZzkzUKCbovCfbyh3cX+BL4tyJ8k
-         ZApq0IhEtge6/NQS/wCQJvhsna0UTvLWdYAgI/7SvbmGFpAosIDoNAboyebvR6rLbl3w
-         jpDsqHo+m6clK6wDn2PoyRGNI41pnjwvePPB/2LK64S11IUk7ZCsjIwBXxXcqNFn9kbv
-         kEEt8p9mHA4yXApQWpNnCgkF92+b8WDfxqJcYMl9B4577tgKuvh2ljTCGzgoY6PLclPO
-         iypw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797319090; x=1797923890;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qljhdCTfnm28pS89IJdtbzPwzheCBbwfujV9lsYLEo8=;
-        b=Jgurxpx+MCnO3RpX7TXL5BzoalWJEpWjvfxL56O6+Hmh35ZgHZY5F6btOlFNdwfdqt
-         FPL+YSfc8zZlhPyRZJ568bYUeQSTd9H9uZvKJlK0RucE1Y8CJy3EHV192gpzsjRDe7cf
-         gbiHTl+xWhV5BSTOrS8tK2Bdmu4x12ZG2kLf8pG74egE57g/l6xK1i6naRKljjP4/U+z
-         SLTQBolep8IwaHSsw7pZ/8tSn++WCU223++Ytb5UOq0HZupk5+cWVhyNjSQV22bVBG6v
-         N9TlV6HlHzBv7F80pqOb8QUr1pGylrgmBAWYFG69EG979G1vPEuWYmWXJsUZE6LO7xHg
-         DkwQ==
-X-Forwarded-Encrypted: i=1; AL+hErFFLIFwxVlDU4ieinx6b/K/Mz2b+GMzcjJwHEDks9ylk+WgBVdk3pHvZD2fuwJmYCtYQaex+11u9FgjBDg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHf8IVZ5BNdk/cuBATSNJWkNiEkgtTF2Gk7X+F05+tG1JSNYJ7n
-	5et2QqJcQsYA/6Rgg7bXvvRyoPu2/pTMdllbQNuW4xLo5y7wcMj+ZNheVdNQRJF/42jlj7jmEfk
-	H7Y2xs8MgB1LxuOOzmMBrlvUhRhVZ9FrXiOO2m1tFkon06pfmRBqodCDqGjIfVvm9zr8=
-X-Gm-Gg: AZFdTZeDtr1GioSuwQPNlZsHBrIIrnaU3lrl2KJARJA7LD06BqCN6KUk1dcg5LjDsMo
-	2aNgUOyibTInWXeF6BZPx4fw606KKT2zgpsMepd8qZIrLv/EwhGzwu276GXg6mzJ+4Q1wA7lCAQ
-	hMxTYn8jKYjKrmzZOCYttklhnDZtUd3x5/gCuCyo4AuNMvYDnhyvmsd7TmyawupjPlRI50NUKfE
-	f9ElSgm4Rq7yCqm+Ys4V5STgywfNlHHL/+EZWV8NB+1Zu6Bgjpj0xDw4OGNjT0o1LbpWM91U3tu
-	CFbQqi+EhraWTs1Ewc3z7TauOatAyYxm6kXrg2fIpkvYGdY3oGs2EhUpJJs5BosATb29jvJUuLc
-	TML2i8SNnfZKQuqoLXwJvueUiyF7qNCUO1SVpJtMPx1G4ucXC9Y8eXYI7EsNJTCa35NVpnkeZt0
-	l/Ofcb8c1QrA==
-X-Received: by 2002:a05:6a00:35c4:b0:8e1:af82:d3c4 with SMTP id d2e1a72fcca58-8e9ea1de553mr6313742b3a.21.1797319089962;
-        Mon, 14 Dec 2026 23:18:09 -0800 (PST)
-X-Received: by 2002:a05:6a00:35c4:b0:8e1:af82:d3c4 with SMTP id d2e1a72fcca58-8e9ea1de553mr6313729b3a.21.1797319089449;
-        Mon, 14 Dec 2026 23:18:09 -0800 (PST)
-Received: from hu-vnama-hyd.qualcomm.com ([202.46.22.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef799f81a4sm1010765b3a.25.2026.12.14.23.18.03
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 23:18:09 -0800 (PST)
-From: naidu nama <naidu.nama@oss.qualcomm.com>
-To: robin.clark@oss.qualcomm.com, lumag@kernel.org, abhinav.kumar@linux.dev,
-        jesszhan0024@gmail.com, sean@poorly.run, marijn.suijten@somainline.org,
-        airlied@gmail.com, simona@ffwll.ch
-Cc: naidu nama <naidu.nama@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
-        linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org,
-        dri-devel@lists.freedesktop.org, quic_riteshk@quicinc.com,
-        quic_vproddut@quicinc.com, quic_mkuntuma@quicinc.com,
-        mahadevan.p@oss.qualcomm.com, saurabh.anand@oss.qualcomm.com,
-        yongxing.mou@oss.qualcomm.com
-Subject: [PATCH v2] drm/msm/dp: Skip external DP detection when PHY is off
-Date: Tue, 15 Dec 2026 12:47:52 +0530
-Message-ID: <20261215071759.2700657-1-naidu.nama@oss.qualcomm.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=eeR/TdSX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1797319017;
+	bh=/u+EPz4XrPa9pZ6hflSCHCfSz1QJG9IbLIasNCDGw1E=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=eeR/TdSXGqKWQIdrGZ/W4BUUwCSQ0i1suaON4Uo9flkpqbWaq4sgyOIru6T1mMg/I
+	 tQ5NAzvo9yD0U/h9huvJC3m3YoyF9kX/xIRQQOPUwwH8Y3HttSFf24KbKzVAU7SHds
+	 Eyibug73kpjswlDTSc15Qbprge+Ep4BldAzq/B50=
+X-QQ-mid: esmtpgz13t1797319012t8b22227b
+X-QQ-Originating-IP: MaNKVKW92TyiBKAbFB/XvXSY5w6TIx8IA70N+6kzEcA=
+Received: from PECI2040 ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Tue, 15 Dec 2026 15:16:50 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 1148367608652813164
+EX-QQ-RecipientCnt: 8
+From: wangyu <wangyu6@uniontech.com>
+To: Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Heming Zhao <heming.zhao@suse.com>,
+	ocfs2-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Wang Yu <wangyu6@uniontech.com>,
+	syzbot+69c3bc471900052ecff5@syzkaller.appspotmail.com
+Subject: [PATCH v3] ocfs2: fix BUG_ON in ocfs2_clear_cow_buffer()
+Date: Tue, 15 Dec 2026 15:15:57 +0800
+Message-ID: <BD068F454F77BF80+20261215071650.180088-1-wangyu6@uniontech.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,103 +72,164 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: tUSuNu-2QxXpoY_wqG9Qtc1HuIEDVgAj
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAyOCBTYWx0ZWRfX/Zy7juIc0GXG
- 5kQ6sOOsSYdaZN+cK5gAVE2Upfk6ZBUjLA4Xx5Mpd1ZhJqqhpK8R/unL5/AJ2Xk0Wmr8QzmVZ5P
- CYuAl4SFLLKTn1H3woAad4p2mfqCuQAQ7q8uscMzyC9FVk3LszvcU+x9yQtT1WMaxODpzT/czi+
- khUiDJ2xpMgQSF/vDeVGg6ZBPSs2W+qLXCW3d3TyebOzilEo5jllzqiZmrjGo1XCZjlu9zMBGrD
- ZMDSOa8vrWFDPjsW/xRRoKWHLWY0tbGMFBXHxGdSmvaEGmCbNS1LDcYl0ReZQrmYGb15YpGNOGo
- rwg55q+5pGOXrT6aAf/3ArdoL8lg2STnOosfnoCyuKbUbAThMbCZHKyn4tKJChNpzVCRJ52f/j5
- tUO02YHIclmfnheV7A7HIYo9HOysV94Xn62GBcIx+tJoZL8O951lmH+UbgDIJyIGjafVX8kTxRJ
- OaJd5AyaV6DoBR/WXMg==
-X-Proofpoint-ORIG-GUID: tUSuNu-2QxXpoY_wqG9Qtc1HuIEDVgAj
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAyOCBTYWx0ZWRfX1UDU5U25TLms
- vb4y8G5CkXcQzrX1IRd+e45UFlpR+Ph5scomy9imc7bYOifs9nfZLTC2k8absEym6qM0Gp0xVUR
- rGSrrdqi8etnhJAIDULWbf6kvx9xYTY=
-X-Authority-Analysis: v=2.4 cv=BZlNQbt2 c=1 sm=1 tr=0 ts=6b20e9b3 cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=3dK6nm-C9oRDsrl9up8A:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 bulkscore=0 clxscore=1015 adultscore=0 spamscore=0
- suspectscore=0 priorityscore=1501 impostorscore=0 lowpriorityscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150028
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpgz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz5b-0
+X-QQ-XMAILINFO: MqzVFxpuJhRWb/2lMIpb0+cbWAmTAXBVxqlQwV7pgXenWG940/8Cojzo
+	Gjsj74ZeUx5532z52JMx3ohJ7/STk5D8OVFGSag+YOgtHyRd74Y/8JGzR8A01GgMywyo0/c
+	qGwI9CdoEbkfgJoTOOSJdbu7oL/Ku6U8LLUpSo+NW01r981RYNf5modM0QFS5ESTkjT3xVe
+	o6qbMrA8gkKeCuJg2Ut8NBE3fcmsA9/uAofecXnXMzqFiVfdciXaZf4wOdDpvkUphqaDKde
+	EirNE9l4FZhemisktcMRwOkxICrwM2VEhnv9KTis6gYtOyrlYx7jy2NLpA4Wc+RJ6QseOnt
+	5sEa8caukqPS2ezt9G9KltgNvxN5dYkJ73dYLBEYG0xRWQ5fTTUGEQylBoKZWjfauaMSLcY
+	6t3AZgUpuzkmTCmT1OJtLY0lZOjQOEMoJ0Uj2duMU/J3EnNMGz4t0SR27fWYD4YK33FUPO/
+	tciH6lOH5TxmdXDq//785W51xBPmayWbwi4fwofs7XvnSzHXGPI3+c507zB97S3gHsSLNZE
+	qeq9h0fbnpOUL5xfKFH3Oe0HQl3KylpnlWVexQdLUFZWXeFGI9PDUm27Kgnb9CrKdFIbLuY
+	rYLYQeVt8BIyLiWmuWfO/Tto8R/8TxluciV6+Ehb6ine+nr6n9J91fHyawTeV17Xh7/uk/X
+	HwBbDiyTMDZTBOTVT9ilKwFLbkPxshOC5RtGxcsS5wGDZSAgjIrqEoahl4D5Xqnl/8NOSWq
+	joTlkuE9Mny0l6L/WIGrw0Lxq9jYhPekQ999T15wk4LEqN3w0XuZbumv4BjG/wWuEmpb0+0
+	gf/vNmvJZ6F2Hmi2+t1uzUqoWeapMmRhih0wlV7jGy48+RmGn+R5eeI4zurOANfT+gaF9IL
+	cjScCzMYfVN+UHx3J/gUy7QeP5ZEYqTtItZAGNByS+sSk+5MVNhFa18NgEsI0GUIiR3q8cA
+	tuvk0GVS9yDwOzgNPDM/T931SSE3RRPvE4XYDFG56x81bFSjM+UjOk3YkUJqgNy2wmKf7YX
+	nW0t7CFo0wNh2aHK0ROzOkPJX7f4MmUSNlwh2fsMPjqpmSMdrNylSKdJf2+NxBAvbTQuce2
+	edEgKG/qdST
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-RECHKSPAM: 0
 
-A connected external DP sink can assert IRQ_HPD while the host DP PHY is
-powered down, including during a resolution switch, suspend/resume, or
-Type-C alt-mode transition. DRM may invoke the bridge detect callback
-while the link is being reconfigured.
+From: Wang Yu <wangyu6@uniontech.com>
 
-The normal detect path runtime-resumes the DP controller and probes the
-sink over AUX. If the DP PHY and its AUX path are not initialized, the
-controller may wait for an AUX completion that never arrives. Each
-transaction is retried, potentially taking around 16 seconds to time
-out. Because HPD processing performs this AUX work synchronously, the
-timeout holds up display recovery and can delay the eDP panel from
-lighting up.
+ocfs2_duplicate_clusters_by_page() assumes the folio it is about to CoW has
+no dirty buffers, and only writes back the page when folio_test_dirty() is
+set.  A buffer_head can remain dirty while PG_dirty is clear, because
+mark_buffer_dirty() returns early when BH_Dirty is already set without
+setting PG_dirty, while writeback may already have cleared PG_dirty in
+folio_clear_dirty_for_io().  The existing check therefore misses such dirty
+buffers and walk_page_buffers() passes them to ocfs2_clear_cow_buffer(),
+which triggers BUG_ON(buffer_dirty(bh)).
 
-For external DP, check the PHY state before entering the runtime-PM and
-AUX probe path. When the PHY is off, return the cached plugged status
-instead. This avoids AUX access before the PHY is ready; normal link
-preparation can initialize the PHY before communicating with the sink.
+Check the buffer_heads in the [from, to) range as well, and mark the folio
+dirty with filemap_dirty_folio() so writeback picks it up without dirtying
+clean or non-uptodate sibling buffers of a partial folio.
 
-Signed-off-by: naidu nama <naidu.nama@oss.qualcomm.com>
+Also skip ocfs2_duplicate_clusters_by_page() for unwritten extents in
+__ocfs2_move_extent(), matching ocfs2_replace_clusters().  Unwritten
+extents have no valid data to duplicate, and ocfs2_get_block() leaves
+their buffers unmapped, so the copy would otherwise retry writeback on
+dirty buffers that can never be written out.
+
+This fixes the following syzbot report:
+
+kernel BUG in ocfs2_clear_cow_buffer
+
+Fixes: 6f70fa519976 ("ocfs2: Add CoW support.")
+Reported-by: syzbot+69c3bc471900052ecff5@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=69c3bc471900052ecff5
+Signed-off-by: Wang Yu <wangyu6@uniontech.com>
 ---
+
+Changes in v3:
+- skip ocfs2_duplicate_clusters_by_page() for unwritten extents in
+  __ocfs2_move_extent(), matching ocfs2_replace_clusters()
+
 Changes in v2:
-- Updated the commit message
-- Addressed the sashiko review comments
-- If the external DP PHY is not initialized, detection returns the cached plugged status immediately.
-- It therefore avoids runtime-resuming the controller or attempting AUX/DPCD reads while the PHY’s AUX path may be unavailable.
-- Link to v1: https://lore.kernel.org/all/1a0b5d95-3d48-43b7-a0be-2f7522ea839f@oss.qualcomm.com/
+- use filemap_dirty_folio() instead of folio_mark_dirty() so clean or
+  !uptodate sibling buffers in a partial folio are not marked dirty
+- drop the retry limit and the -EAGAIN failure path, restoring the original
+  writeback/retry behaviour and avoiding new mid-operation failure points
 
- drivers/gpu/drm/msm/dp/dp_display.c | 18 ++++++++++++++++++
- 1 file changed, 18 insertions(+)
+Note: syzbot's "#syz test" patch testing is currently disabled
+(https://github.com/google/syzkaller/issues/8122), so this change was
+validated locally instead:
 
-diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
-index c0c150e2c575..736691ed64e3 100644
---- a/drivers/gpu/drm/msm/dp/dp_display.c
-+++ b/drivers/gpu/drm/msm/dp/dp_display.c
-@@ -515,6 +515,14 @@ static int msm_dp_irq_hpd_handle(struct msm_dp_display_private *dp)
- 			dp->msm_dp_display.connector_type,
- 			dp->link->sink_count);
+  base commit: 83f1454877cc
+  - before the patch: the syzbot C reproducer triggers
+    kernel BUG in ocfs2_clear_cow_buffer
+  - after the patch:  the same reproducer no longer triggers the crash
+
+ fs/ocfs2/move_extents.c | 18 +++++++++++++-----
+ fs/ocfs2/refcounttree.c | 39 +++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 50 insertions(+), 7 deletions(-)
+
+diff --git a/fs/ocfs2/move_extents.c b/fs/ocfs2/move_extents.c
+index 93b45531bf7d..ad19696bead3 100644
+--- a/fs/ocfs2/move_extents.c
++++ b/fs/ocfs2/move_extents.c
+@@ -60,11 +60,19 @@ static int __ocfs2_move_extent(handle_t *handle,
+ 	u64 ino = ocfs2_metadata_cache_owner(context->et.et_ci);
+ 	u64 old_blkno = ocfs2_clusters_to_blocks(inode->i_sb, p_cpos);
  
-+	/* IRQ_HPD handling accesses the sink over AUX; require an active PHY. */
-+	if (!dp->phy_initialized) {
-+		drm_dbg_dp(dp->drm_dev,
-+			"skip IRQ_HPD: plugged=%d phy_initialized=%d\n",
-+			dp->plugged, dp->phy_initialized);
-+		return 0;
-+	}
-+
- 	/* check for any test request issued by sink */
- 	rc = msm_dp_link_process_request(dp->link);
- 	if (!rc) {
-@@ -912,6 +920,16 @@ enum drm_connector_status msm_dp_bridge_detect(struct drm_bridge *bridge,
- 	priv = container_of(dp, struct msm_dp_display_private, msm_dp_display);
+-	ret = ocfs2_duplicate_clusters_by_page(handle, inode, cpos,
+-					       p_cpos, new_p_cpos, len);
+-	if (ret) {
+-		mlog_errno(ret);
+-		goto out;
++	/*
++	 * Unwritten extents contain no valid data to duplicate, and
++	 * ocfs2_get_block() leaves their buffers unmapped, so skipping the
++	 * page copy also avoids retrying writeback on dirty buffers that
++	 * can never be written out.  This matches ocfs2_replace_clusters().
++	 */
++	if (!(ext_flags & OCFS2_EXT_UNWRITTEN)) {
++		ret = ocfs2_duplicate_clusters_by_page(handle, inode, cpos,
++						       p_cpos, new_p_cpos, len);
++		if (ret) {
++			mlog_errno(ret);
++			goto out;
++		}
+ 	}
  
- 	guard(mutex)(&priv->plugged_lock);
+ 	memset(&replace_rec, 0, sizeof(replace_rec));
+diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
+index 4f13b5a6faa7..c2aab9df26cf 100644
+--- a/fs/ocfs2/refcounttree.c
++++ b/fs/ocfs2/refcounttree.c
+@@ -3005,10 +3005,45 @@ int ocfs2_duplicate_clusters_by_page(handle_t *handle,
+ 
+ 		/*
+ 		 * In case PAGE_SIZE <= CLUSTER_SIZE, we do not expect a dirty
+-		 * page, so write it back.
++		 * page, so write it back.  A dirty buffer_head does not
++		 * necessarily imply folio_test_dirty(): mark_buffer_dirty()
++		 * returns early when BH_Dirty is already set without setting
++		 * PG_dirty again, while writeback may already have cleared
++		 * PG_dirty in folio_clear_dirty_for_io().  Check the buffers
++		 * in [from, to) as well, matching the range walk_page_buffers()
++		 * will pass to ocfs2_clear_cow_buffer().
+ 		 */
+ 		if (PAGE_SIZE <= OCFS2_SB(sb)->s_clustersize) {
+-			if (folio_test_dirty(folio)) {
++			struct buffer_head *bh, *head = folio_buffers(folio);
++			bool dirty = folio_test_dirty(folio);
++			unsigned int block_start = 0;
 +
-+	if (!dp->is_edp && !priv->phy_initialized) {
-+		status = priv->plugged ? connector_status_connected :
-+					connector_status_disconnected;
-+		drm_dbg_dp(dp->drm_dev,
-+			"detect skipped: external DP PHY is off, plugged=%d\n",
-+			priv->plugged);
-+		return status;
-+	}
++			if (head) {
++				bh = head;
++				do {
++					unsigned int block_end =
++						block_start + bh->b_size;
 +
- 	ret = pm_runtime_resume_and_get(&dp->pdev->dev);
- 	if (ret) {
- 		DRM_ERROR("failed to pm_runtime_resume\n");
++					if (block_end > from && block_start < to &&
++					    buffer_dirty(bh)) {
++						dirty = true;
++						break;
++					}
++					block_start = block_end;
++					bh = bh->b_this_page;
++				} while (bh != head);
++			}
++
++			if (dirty) {
++				/*
++				 * Use filemap_dirty_folio() rather than
++				 * folio_mark_dirty(), which goes through
++				 * block_dirty_folio() and would dirty clean or
++				 * non-uptodate sibling buffers of a partial
++				 * folio.
++				 */
++				if (!folio_test_dirty(folio))
++					filemap_dirty_folio(mapping, folio);
+ 				folio_unlock(folio);
+ 				folio_put(folio);
+ 
 -- 
-2.43.0
+2.50.1
 
