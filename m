@@ -1,80 +1,46 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797302379;
-	b=PkCCAFKhWIDnwmkIrFbUhjyJqGDYWCAerPjMvnUJ2TjIezY6B1MECsKq78C+NaCGGopg
-	 iRnA9VdYcgQ2X/ofIIcNJLnirVxIdjnP034eMd9Mzlj/tM91Pamxm9JWXSkGgKVsl+o0k
-	 R4zeXDg1We2iF3J/Gh0WjeBiK6NlVeQ07ctiqOH5CuQIXvaND95CUBWsEiBw4Dg45syyR
-	 ck/MH+mQxtI+OC/QAmKKxWXnzSVYK5N97u00fpDEei5kBioDJa9KSf9TO8da7day+Wopo
-	 TMB7emsogkI2XOOZvIW7zTez5a6uPuW7xnUIifwcJldmOalGLbTlbFlCdeIK+iqPjHg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797302379;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=MLDiyyOcmvQ55Ncj172jlxTy8gxu4wCo2bIfoIQRaLI=;
-	b=RrPcG5DQdpx/OdDeNWtm8IKE/UWV1xIBjao+20zeoMpxZoZbsdspjC8t3cxXhKD+XKAp
-	 pwmrRdHDF1DkbI24stFQm2NIhLg5BsvdqA3N0Z+cELeyMnwbkvwXE8HoF6U+WT+DD8oT4
-	 HyYmonF2/lSplU+2ysg/Z//GkF0FFL+T7LIIkIy9xhW+G77dVTwBIoUNwXmTbCXnfTiQ3
-	 99ij6BPdZ/NkUhE7tODBKvV5kETHWkAqAYdslBXESOXOW0vqeIrxMIzjMteCfQLOpbSBA
-	 3Hrt/ojP4XBRP6m1q6WJQ7LR8u/dQ/p220bsaya8FayjEsVVILJeEpuHXyDkwXexHdQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J53wUNoE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88E86606A321;
-	Tue, 15 Dec 2026 02:39:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J53wUNoE
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797302379;
-	b=Jve6mBFV7kGc7ynDLUumxsqpH1cwnIuK7qrJWOfGDbRpmushgzKraa3g68kpizdzW9fM
-	 BrTJRumfaNB3jlt+oPnSPVsqiOWbdYgYZg69ZLgK/1VWif8/rGmf3J2bXFme5AH0LRAwO
-	 U+e4UFrmZxsMGRyOlLgSmu7PH1jdAjoxF00Q2GE1h9ts5L+TtbDL7rOyrThpMbIJqrGqh
-	 Bpodflid7Vs0FRuj6WNNo17IzPqgBMqHwFU8C46uA1+HBrJMYhlbopJgqhmtRcIYMdrXi
-	 Os7lWbPtfaNE/DO+S9wTE9QtnNXFm1Nlg3/wF9ihQOYU06eDQQDA9nK4aoBrD1lSPsg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797302379;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=MLDiyyOcmvQ55Ncj172jlxTy8gxu4wCo2bIfoIQRaLI=;
-	b=uW8Kr0JQOP/Ddf7G1gjsVd8xFEBYPkPenPd1w+i5wW34iyUi87Fn9p4yLs8WJsdInMEK
-	 i8cYwnQY0q1Zeiys7DzVSaF9y0HoEpL5UqlIqJci97Ng5BvQjyyR3l54oZr0qu2B3bt7R
-	 3ZEZlLQvd3mOqO/xLVvr1G38P+n84l9LNbD1ljoRILhErgpkIGiZr1zNEuxEGE10H6DCT
-	 8vlsrfMYubggVGXzsYaKssm6MQn/sRpefJehGocKSOvna8L4i/a2oWjlScWWUFZpwj6aw
-	 JrIL0Xr8nbfQZecJ2hSwK+Y5GRGDnH6iR8j17gSZ7QB8LyL/ZmZX1PRGOsI/ndcK9hg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 973E41F00936;
-	Tue, 15 Dec 2026 02:39:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797302379;
-	bh=MLDiyyOcmvQ55Ncj172jlxTy8gxu4wCo2bIfoIQRaLI=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=J53wUNoEI2ox8gv0h4fD5ziIVsw64WOoSGvmidhlxGd+mVyl+QR68LTd9d92Oc3pv
-	 CXRPgI7hCKksHkK81PxsriakUKHPlHOpcjv+phN9HUV1r0OXm/2C0nJYv3Hs61fEvg
-	 Wb6ihFsRzMjxpgFbBmgv+vh7MJ4qZHbCLTeBoVDsU8Cx0ggqNovxg3l8SIogf7GSQN
-	 lUkzU/gaUeyu9ez7u+XBdJlJ7nC/mWPa3hdxTFzme+Owb6tc3sGm3Ku65sxH0y7aYj
-	 IsIQcqQtyKedG89hippeaBSB/pWpxApaBMexoH0YvauFQcAr1v+ebeUlb8R2FQqQ4v
-	 sIe1QEaKXrL+Q==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id EC2B553F2A;
-	Tue, 15 Dec 2026 02:39:37 +0000 (UTC)
-From: Miqi Zhang via B4 Relay <devnull+tsubakui39.gmail.com@kernel.org>
-Subject: [PATCH v3 0/4] platform/x86: Support platform profiles on TIMI
- A29R (TM2127)
-Date: Tue, 15 Dec 2026 10:37:49 +0800
-Message-Id: <20261215-huaqin-hqwi-tm2127-v3-0-f24c0525c877@gmail.com>
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.248.49.38
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797302398;
+	b=gMlJK8DX82cyD2R5mlx3nN3TRmaHRB1qh4a3EokcHKI9Zv9X4Gj30vmV0FXVwxapQl/0
+	 2xZzIrzzo+SKNqOIXfu2OsDxw/zPMiQaTRp1XHf+K7KgDEE0ExOvT7iA1WVE3v109Q5R0
+	 HTjMTAG2JGTxRJQe0fF4GKCHAQHJUg1YUonVtdsl4+5iwmrQvqHiLY1KRvdWXuQRUyO8T
+	 8wFUfQAlqpSratqMMbIavEj62dIh2EmYnMFGw6uobwAcJN36zSA+JjqkW1cMQPY/7ReXj
+	 Zc89GbwBtyh79WDd3iw94ddS8mAF4i/44tFGfZNhYTb2s6FFQX8uLYO3x7fJSEyZIGA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797302398;
+	h=DMARC-Filter:X-CSE-ConnectionGUID:X-CSE-MsgGUID:Received:Received:
+	 Received:Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:
+	 Cc:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PfRADejE/L1mmzJa/QBar5Rh3f8+vwl9HyyLVPZWvTI=;
+	b=MuLZL52uC5VoCJyJjZ4VCufgIjSBDpjKvsGDpJNAI9BceHhcv3mn6eW3tXBEDeGibM5f
+	 NnFaAUaYwMMHeQdvvwzkHRMgc8bJQzOsFdQd6yD0JQ8GaM/63Tq6Ow03mmuS3RzBlnl3u
+	 YM3JUA1jSh/tstdffYazok/mvjMt1+msupLmi8v1jvzAlAf6C6CnqrQO6LSj29IYPKW1D
+	 fuuQMeRj5hPgRyLwqq+3zOi3juDG8uleVFqlMn18ddRJWhmmegplXOP/9BHQNBt8LetVj
+	 32JoSgG62XVqizF0A7BssEGuR26FqEyxpvaKBvWOBVfQ6Jp7j9az/KBRDtQ6lJRxvPw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=socionext.com;
+	spf=pass smtp.mailfrom=socionext.com;
+	arc=none smtp.remote-ip=202.248.49.38
+Received: from mx.socionext.com (mx.socionext.com [202.248.49.38])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B3B0B606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:39:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B3B0B606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=socionext.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=socionext.com
+X-CSE-ConnectionGUID: Y3LzNG+VRlS28P7vUkfQog==
+X-CSE-MsgGUID: 21nCrz+WRfygMBFBM8xYdg==
+Received: from unknown (HELO kinkan3-ex.css.socionext.com) ([172.31.9.52])
+  by mx.socionext.com with ESMTP; 15 Dec 2026 11:39:50 +0900
+Received: from mail.mfilter.local (mail-arc02.css.socionext.com [10.213.46.40])
+	by kinkan3-ex.css.socionext.com (Postfix) with ESMTP id 221E42069E4E;
+	Tue, 15 Dec 2026 11:39:50 +0900 (JST)
+Received: from iyokan3.css.socionext.com ([172.31.9.53]) by m-FILTER with ESMTP; Tue, 15 Dec 2026 11:39:50 +0900
+Received: from [10.212.247.167] (unknown [10.212.247.167])
+	by iyokan3.css.socionext.com (Postfix) with ESMTP id 575ED10A09A;
+	Tue, 15 Dec 2026 11:39:49 +0900 (JST)
+Message-ID: <a709d882-e6bf-4d05-be68-f9bef3f3365f@socionext.com>
+Date: Tue, 15 Dec 2026 11:39:52 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,96 +50,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32Nyw6CMBQFf4V0bU0fgMWV/2FclN5KrxGQFlBD+
- HcLblgYl5OcMzORYD3aQI7JRLwdMWDbRJC7hBinm8pShMhEMJFzwSV1g+6woa57Iu1rwcWBZml
- hWAZWGW1JPD68veJrlZ4vXw5DebOmX0zLwmHoW/9eqyNfdn8DI6eM8lLyDBRACuWpqjXe96aty
- RIYxVaR/lSIqMjSMgdQhVaSbRXzPH8APwZauQkBAAA=
-X-Change-ID: 20261213-huaqin-hqwi-tm2127-549c05de8cae
-To: Mingyou Chen <qby140326@gmail.com>, 
- Ilya Gladyshev <ilya.gladyshev@linux.dev>, Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Guenter Roeck <linux@roeck-us.net>, Armin Wolf <W_Armin@gmx.de>, 
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>, 
- Randy Dunlap <rdunlap@infradead.org>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-hwmon@vger.kernel.org, linux-doc@vger.kernel.org, 
- Miqi Zhang <tsubakui39@gmail.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797302377; l=2880;
- i=tsubakui39@gmail.com; s=20261212; h=from:subject:message-id;
- bh=Y8IGWb49mouo1wFjbImBndyP3tWNO+DUTKv5vU7WyB4=;
- b=znz8dUhP1xbpA4YlD8ra6Bu3i5RVbEfV7I2rzVFUMST4voltZ//fHoMUaf7gZiN77j2wMlh4V
- iUj0KDgdo+TDWdnMc4oyrRhju95dHIzAwDCuRjPl7E2mrGogJw2URAq
-X-Developer-Key: i=tsubakui39@gmail.com; a=ed25519;
- pk=7zM5m4NvzHr0rwn6qxLwkStlbQSHVjPH3QS34kFPSQ4=
-X-Endpoint-Received: by B4 Relay for tsubakui39@gmail.com/20261212 with
- auth_id=1857
-X-Original-From: Miqi Zhang <tsubakui39@gmail.com>
-Reply-To: tsubakui39@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] irqchip/uniphier-aidet: Use raw spinlock for register
+ update
+To: ShanShanZhang <shanshanzhang711@gmail.com>,
+ Thomas Gleixner <tglx@kernel.org>, Marc Zyngier <maz@kernel.org>,
+ Masami Hiramatsu <mhiramat@kernel.org>, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+Cc: Radu Rendec <radu@rendec.net>,
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+ Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>,
+ Rob Herring <robh@kernel.org>, linux-rt-devel@lists.linux.dev,
+ baijiaju1990@gmail.com
+References: <20261213090520.163639-1-shanshanzhang711@gmail.com>
+Content-Language: en-US
+From: Kunihiko Hayashi <hayashi.kunihiko@socionext.com>
+In-Reply-To: <20261213090520.163639-1-shanshanzhang711@gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On the TIMI A29R (board TM2127, BIOS RMATG5B2P0606), bitland-mifs-wmi
-registers a broken platform_profile provider and non-working hwmon
-sensors because the firmware echoes unsupported MIFS GET queries back
-unchanged. Profile switching is handled instead by the Huaqin HQWI WMI
-interface (method 9) and EC method FUNR(0x16), while Fn+K notifications
-still come through the shared MIFS event device.
+Hi,
 
-This series skips echoed profile and hwmon queries in bitland-mifs-wmi,
-exports its event notifier chain, and adds a huaqin-hqwi-wmi driver for
-the platform profile interface.
+Thanks for the patch.
 
-Tested on this laptop on both AC and battery, including profile reads
-and writes, Fn+K notifications, Fn+Esc hotkeys, and s2idle
-suspend/resume (the EC keeps the selected profile across suspend, so no
-PM callbacks are needed).
+On 2026/12/13 18:05, ShanShanZhang wrote:
+> The AIDET interrupt chip implements .irq_set_type(). The callback is
+> reached from irq_set_irq_type() via __irq_set_trigger(), or from
+> __setup_irq() while configuring IRQF_TRIGGER_* flags. In both cases the
+> IRQ core holds the raw desc->lock while calling the chip callback.
+> 
+> uniphier_aidet_irq_set_type() -> uniphier_aidet_detconf_update() ->
+> uniphier_aidet_reg_update() then acquires priv->lock with
+> spin_lock_irqsave(). On PREEMPT_RT, spinlock_t is a sleeping lock, so
+> this is an invalid wait context.
+> 
+> Protect the DETCONF register update with a raw spinlock. The critical
+> section only performs relaxed MMIO accesses, so it is safe to keep it
+> in atomic context.
 
-Parts of the initial analysis and drafting were done with AI tools;
-everything was reviewed and tested on hardware.
+The change looks reasonable to me.
+The lock only protects MMIO register updates, so using a raw spinlock should be safe.
+
+Acked-by: Kunihiko Hayashi <hayashi.kunihiko@socionext.com>
+
+> 
+> Fixes: 5ed34d3a4387 ("irqchip: Add UniPhier AIDET irqchip driver")
+> 
+> Signed-off-by: ShanShanZhang <shanshanzhang711@gmail.com>
+
+Weird blank line will be fixed.
+
+> ---
+>   drivers/irqchip/irq-uniphier-aidet.c | 8 ++++----
+>   1 file changed, 4 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/irqchip/irq-uniphier-aidet.c
+> b/drivers/irqchip/irq-uniphier-aidet.c
+> index dca3c6003539..a96221a0f23b 100644
+> --- a/drivers/irqchip/irq-uniphier-aidet.c
+> +++ b/drivers/irqchip/irq-uniphier-aidet.c
+> @@ -23,7 +23,7 @@
+>   struct uniphier_aidet_priv {
+>   	struct irq_domain *domain;
+>   	void __iomem *reg_base;
+> -	spinlock_t lock;
+> +	raw_spinlock_t lock;
+>   	u32 saved_vals[UNIPHIER_AIDET_NR_IRQS / 32];
+>   };
+>   
+> @@ -33,12 +33,12 @@ static void uniphier_aidet_reg_update(struct
+> uniphier_aidet_priv *priv,
+>   	unsigned long flags;
+>   	u32 tmp;
+>   
+> -	spin_lock_irqsave(&priv->lock, flags);
+> +	raw_spin_lock_irqsave(&priv->lock, flags);
+>   	tmp = readl_relaxed(priv->reg_base + reg);
+>   	tmp &= ~mask;
+>   	tmp |= mask & val;
+>   	writel_relaxed(tmp, priv->reg_base + reg);
+> -	spin_unlock_irqrestore(&priv->lock, flags);
+> +	raw_spin_unlock_irqrestore(&priv->lock, flags);
+>   }
+>   
+>   static void uniphier_aidet_detconf_update(struct uniphier_aidet_priv
+> *priv,
+> @@ -183,7 +183,7 @@ static int uniphier_aidet_probe(struct platform_device
+> *pdev)
+>   	if (IS_ERR(priv->reg_base))
+>   		return PTR_ERR(priv->reg_base);
+>   
+> -	spin_lock_init(&priv->lock);
+> +	raw_spin_lock_init(&priv->lock);
+>   
+>   	priv->domain = irq_domain_create_hierarchy(
+>   					parent_domain, 0,
+
+Thank you,
 
 ---
-Changes in v3:
-- Split the length check and memcmp() in bitland_mifs_query_echoed()
-  (Ilpo Järvinen).
-- Add an IS_REACHABLE(CONFIG_BITLAND_MIFS_WMI) stub for
-  devm_bitland_mifs_register_notifier() in bitland-mifs-wmi.h
-  (Mingyou Chen).
-- Move the hqwi_get_mode() call out of the declaration in
-  hqwi_profile_get() (Ilpo Järvinen).
-- Store dev_get_drvdata() in a local variable in hqwi_profile_get() and
-  hqwi_profile_set() (Ilpo Järvinen).
-- Link to v2: https://patch.msgid.link/20261214-huaqin-hqwi-tm2127-v2-0-54b6dd89a830@gmail.com
-
-Changes in v2:
-- Use real name for author, MAINTAINERS, and Signed-off-by tags.
-- Drop the separate mifs-wmi-events module and export
-  devm_bitland_mifs_register_notifier() directly from bitland-mifs-wmi
-  instead, as suggested by Mingyou Chen.
-- Add Mingyou Chen's Reviewed-by tags to patches 1 and 2.
-- Link to v1: https://patch.msgid.link/20261213-huaqin-hqwi-tm2127-v1-0-1b315d8dd4db@gmail.com
-
----
-Miqi Zhang (4):
-      platform/x86: bitland-mifs-wmi: Skip platform profile on echoed GET
-      platform/x86: bitland-mifs-wmi: Skip echoed hwmon queries
-      platform/x86: bitland-mifs-wmi: Export notifier registration
-      platform/x86: Add Huaqin HQWI platform profile driver
-
- Documentation/wmi/devices/huaqin-hqwi-wmi.rst |  76 ++++++++++
- MAINTAINERS                                   |   9 +-
- drivers/platform/x86/Kconfig                  |  14 ++
- drivers/platform/x86/Makefile                 |   1 +
- drivers/platform/x86/bitland-mifs-wmi.c       | 184 +++++++++++++++-------
- drivers/platform/x86/bitland-mifs-wmi.h       |  33 ++++
- drivers/platform/x86/huaqin-hqwi-wmi.c        | 211 ++++++++++++++++++++++++++
- 7 files changed, 474 insertions(+), 54 deletions(-)
----
-base-commit: 651456dcd86b1c066076ab895490e8557e2dcf9e
-change-id: 20261213-huaqin-hqwi-tm2127-549c05de8cae
-
-Best regards,
---  
-Miqi Zhang <tsubakui39@gmail.com>
-
-
+Best Regards
+Kunihiko Hayashi
