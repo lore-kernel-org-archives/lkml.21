@@ -1,101 +1,134 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.139
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797322860;
-	b=a9s/HofEmqWD8dGfsFZ1iBnLrPQ/HVJ/vLM4QQl7X12QGnxQTS8DUpaQfRKLyBq4SEdk
-	 mRJDbxUHHdRs3wpCb7d+ZIGnj0VAkENhXlobprSK5e13DSKF3mFwSNfl0c0LI6k+NW/yW
-	 9kSnpIisXweYfQUeIbXBKAu8Ji8w2DZOqXx9sNlFXRPDwXZecezJBpW9YqFqklDUe6Bfz
-	 HT9ozKWUQ9p991LVWe+S72+3Q8xVpHdtzInoxq7m4RTZ/DuohSSWEuO1pdh8hcOds7pHs
-	 VZtt70RSVSyUgnAHCdqdVbAVtFw22W0dardYsoieFw4qE2R5BBZFp8W4AxWY1/GMSpw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322860;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=JzEMMrITfKg3gHHa+GxbIFonynLi58NSlER3ufSVOpY=;
-	b=S90OXWvdm6lBEt1Eq8iHVvVtNQWbwcPFTxd+mzWELhxDwAqtNjwc5f0vhIRcQ9iVtJ3b
-	 Sq4y/yWvzrErAyTGtoV7LozZItDUR/XMtXyS703dAMbvGKnULn8gblrnd4ecj2C8o4LcP
-	 atFvuDG8YEx9tnVUahtWHDLOy4eiFtuQ/QvZLfdE1Nb9Kw6A7PiOHApphv4TPpqJoQgs0
-	 l9HnKtNfbpLPszvn0nTh0bgNCYbR7vc7WzX9MDb5uniXGiNvEfQdQ0mr2uVwpx30sFWme
-	 BrlUVVRLzD1oLTBTdoRxs45PiSeuUeKJsM52on/UkzDJYg93StgkOvBNJiKM1MHmVhg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rjk337EW;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.231.139
-Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=59.120.207.196
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797322954;
+	b=BMCMaDQ25ce3l4Z0JYui4IqDVNG4fplrnU/mrDpKlVsMuCkltIEd0cCqi34sTSMIWzQm
+	 kPwweIkyXh/MlyIri6dB7fV0tiLiAdGia8QKVVPIAQKDkY5InzfwYLNLSrN8zkZPQDaAO
+	 TL/+3xXlXJvoqX4AHZ0oorZpNnV2qVLD15GN28za7VLU1MTqC1/0cjgmx9iAeA00XqNoE
+	 D5/opXPqwUmpF+5Z8ssbj2/5ejdHzYrk2Ods3gxPz+HxgggzV6NGY2/pZw+C2WWrUSxsz
+	 9SkO6HUUGepwvPHLUuVIDTb7Cf0yonNs0xBdGkvAe97fchlz5cYPY5i3spGj0uhGsFg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322954;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:Received:X-UUID:X-CID-P-RULE:
+	 X-CID-O-INFO:X-CID-META:X-CID-BVR:X-CID-BAS:X-CID-FACTOR:X-CID-RHF:
+	 X-UUID:Received:Received:Received:From:To:CC:Subject:Thread-Topic:
+	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
+	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
+	 x-originating-ip:x-tm-as-product-ver:x-tm-as-result:
+	 x-tmase-matchedrid:x-tm-as-user-approved-sender:
+	 x-tm-as-user-blocked-sender:x-tmase-result:x-tmase-version:
+	 x-tm-snts-smtp:Content-Type:Content-Transfer-Encoding:MIME-Version;
+	bh=2gxGz9rBXJ5nzUpwX1Yaw/0DnQEyjlE5LSotXGXiosU=;
+	b=MIM30TyVoTlq4nVbfSdw1l69cdsSaPTEYdS/KibW/WSYmNkXYOHZFH5EVK9Sl5cDZuwa
+	 D3MdDbGpNecOQ4mAD3McWiJFepBS9sHkGWYvn8kXWr05L93H6bNuPDr5ZB7rW3lFa+VIl
+	 WwxpJ9xDNiohFxKPJrBairr1+8A2TYlMsJrDU3iQA4vlQr/fM+BGJeePJzJJprw7BFZl3
+	 0bKmhiVxGkYYW7iqvWjxVwd+4Rn5PeRCM6LU5DRxAfX8EZcXFoCPQqD+5c/ceSjTMxDRG
+	 zs+b/8Bfl0VcXVo0tB+LYSx9r/PTH2VbxTKyuB3U3pcAuBwqi5x3uUDbBwbk6NecpOQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=compal.com;
+	spf=pass smtp.mailfrom=compal.com;
+	arc=none smtp.remote-ip=59.120.207.196
+Received: from tpecef21.compal.com (exmail3.compal.com [59.120.207.196])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 615C6606A331
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:21:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 615C6606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Rjk337EW
-Received: by mail-oo2-f11.google.com with SMTP id 006d021491bc7-71b7aac1211so163237eaf.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 00:21:00 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797322859; cv=none;
-        d=google.com; s=arc-20260327;
-        b=Ch5zhP3NSTKW6E0E11IXi6akxfdRt+cQ0zWCG4vovI0NVSTjP0a/ckAeoUpGtlf8Op
-         rYaJjEslmhL1i97KLjYbWn4FUnLOYvk8jaA2RgOniu05DLervNTjb0IoGftRfpuBELuY
-         b19UHljt4V/wM+n05YLbo3Dd56duI+BFIeTh3l+KeFThC1U41SMPSrC7ps+cVakmLmvw
-         np+Tv8AMsVHsKi3FYuGKVMi9Jj/ru7UwjrywoA+JQLm1cHw54jrM4MlZL8etC2GJk1SW
-         x9m1KP8TpOqBhrmggj81VRykt0POy/lNiKuU0ksnj8aeug/Xo2PQp7SdTd+yyicSYbE9
-         gCxQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=JzEMMrITfKg3gHHa+GxbIFonynLi58NSlER3ufSVOpY=;
-        fh=q8yJ48JxhmHeR8taJDmqOMemZgw/8D32THXkB+7KYb0=;
-        b=AZv0eHa+CfzndIIVhTNH4730jS14V9CUIXa5eB+AwwfE77KsVIJrBSkBNHpygdmkt9
-         zehze4sNLP4wFg29zYyTkTvHI1xdUFo8eNLUm8fGidgPvih2vRh+wEt38+sJBXpGrYEg
-         dXdVaBSr+GS2BE3hKgeXL5DUQUYIgSr8dEdpyJZkRWSoRpItUEfG124fW5LyYx6CI960
-         MPYHmDnSqj5q8+EH0vrSLViWTS+15UOcNQ+SwR8T25AyTSEGkoW0Ilncjf44+IaFsBVO
-         MQ2JMXVCV4d0Q3e+7bo8nK8xIBXRR5EsqfHs7qEhp6gtDApPKkfaE0COyQtuTk5wT3ir
-         Tzkg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797322859; x=1797927659; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JzEMMrITfKg3gHHa+GxbIFonynLi58NSlER3ufSVOpY=;
-        b=Rjk337EW2gtR8UMgHKJTYWEwFaDmwrphpZsoKwTpVixelQY0Vmhah6rbNn54HiEvTj
-         DPlOJU1LtO/bu56ay8l4+HhrtoNsosOFFTRYOg6wfZbnls7jIL4Lv9hU9Qt2c/K9vZlv
-         MatXknHne4e+vLhUNZa/wDoW+L4yYW5fNboSKM3cR6zH4dBzoamerzvjb9b3q1Tuga8C
-         2ZsCBdbKJSfdX2Ad6t3yDQsF7QyIZXyBfxWtRA6qKz3LNPonontZbsUGqVFZeiJhEzcL
-         YazO3S0V0G1ClrssIk+pNOLfJ5inVtSsnfgxRnHpHW1uL6FRLJ/eNF0WlI8W8fPT/UiR
-         VWbw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797322859; x=1797927659;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=JzEMMrITfKg3gHHa+GxbIFonynLi58NSlER3ufSVOpY=;
-        b=sm5TWkYceb92hggyvhVyYhXsy2sa50p0Ls8yBhen4vuGZVJI6VyIHTDiec/GpF2u7s
-         oX3chwehtLVj0/FYGdeJGlq3G0pEdD0yW3rHPH0fpsZSkwVtQT8rTcN83y81RE+wNc3x
-         E5HkkdjAVj4coI4fWFQhwee01UPmrDsNw6cvttyD92Kds5v9XCc16wp0hCZENALBXJZi
-         LXcY2knBctsGM3Ml9NB2IKJkXefdFBRAiiZSwydVs3Q2ipiurGfc2sNxVGWgAdSRVU2s
-         4OeHrLNm0oHao5IIpJD0TROy7JaPOpDUbcUgfHBzMP4ulyHkDFzEuNZ/ySkSJEybGDwQ
-         V0zA==
-X-Forwarded-Encrypted: i=1; AL+hErFyCjWIGhA/P143BCBUZ5cCSpTA8fptMVadIZ3A6nohj3zeuFU5RSfcgT6uAq/JcOuBQK8+tnieICh4sfw=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+DZu9GCmPlDRiOvF5IzhbiNJ/dYBswklTmBdquvQmFt4VHXupK
-	7zsZLMJTsG14DwvS7+Sa4uHV3E9ORsc5P3RJU8C2n9fhrKz7GFKLoQWkDlVOeYR2Jx7HnJZ+MUF
-	LIFdbnd2loEV2AmbRbKVYd5oGieGzBJs=
-X-Gm-Gg: AZFdTZcwxG02QWrF6i8jos9X3z3IscRTMwJh6IocabmfJ5k+IygKR1rvX5h2nxurSkL
-	6xhnqUda+MAwf7JLokRQHRRqnAclzA5gNDCyu4rPsk1vEAD4Qdx6B0ldNQrww19lVpYyi44tY2F
-	fUMxp0rsGSLOYmh5yNHv6e3lE1bNhZpRGTSHXymj4Q3yF1wb4txjyMgEzCAeRGGBTzXfvFZ9SWw
-	/Hg2vF+x4SQ7KSJKx8X+vIKVDBjmmI3mFYCLnWk8lztwi/t6SplW6N5bLgBy4dpu3WDC5sdwaeL
-	cB4VRo0ObKRERqn4h12rrXV8nA1m3xY4317WiUcRBCKzLovoB2X7MSH19wM56Y9ETFfRv6tJmTp
-	3RYLHl9B+bYEH6VTanWHYtOBGSCSZgp6cSJ0Dh67kzXA5FUkQp9TzFMikQWTx8jzf67cUiIduLS
-	vQ1jbxbesOmLgIlV3+MsUo8X1Mu52027hcr4yNuyU7Z2iJIGz9nPP/q+9pxY+4GSt79ZhUeklXD
-	0teYDPrvdBvzKc/0YcGW/Q=
-X-Received: by 2002:a05:6820:2915:b0:71a:f794:49cd with SMTP id
- 006d021491bc7-71c623d86aamr7748052eaf.65.1797322859397; Tue, 15 Dec 2026
- 00:20:59 -0800 (PST)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CC64606A31D;
+	Tue, 15 Dec 2026 08:22:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CC64606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=compal.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=compal.com
+X-UUID: aafcc6aef86011f1b2470fb4f881575f-20261215
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.20,REQID:dd4a9558-31c4-4445-af9d-bb1d0ca6b71b,IP:0,U
+	RL:25,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:25
+X-CID-META: VersionHash:291e20b,CLOUDID:a049d98a-04ee-40ef-95bc-e8a74dffca2e,B
+	ulkID:nil,BulkQuantity:0,SF:81|82|83|102|110|111|160|836|865|888|898,TC:-5
+	,Content:0|15|50|99,EDM:-3,IP:nil,URL:11|95|82|106|1,File:130|132|133,RT:0
+	,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,B
+	RR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULN
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: aafcc6aef86011f1b2470fb4f881575f-20261215
+Received: from sdmg12.sdbg.compal.com [(10.113.168.10)] by tpecef21.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1320055309; Tue, 15 Dec 2026 16:22:29 +0800
+X-UUID: a8747e54f86011f1ac5ad32317dbfffb-20261215
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.15,REQID:e8d32a46-3ea5-4c86-a57c-72e58f667744,IP:0,U
+	RL:25,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION
+	:release,TS:25
+X-CID-META: VersionHash:e276073,CLOUDID:ae347480-c576-464b-9e08-55dc2457f29e,B
+	ulkID:nil,BulkQuantity:0,Recheck:0,SF:81|82|83|102|110|111|160|836|865|888
+	|898,TC:-5,Content:0|15|50|99,EDM:-3,IP:nil,URL:11|95|82|106|1,File:130|13
+	2|133,RT:0,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,OSA:0,AV:0,LES:1,SPR:NO,DKR
+	:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR,TF_CID_SPAM_ULN
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: a8747e54f86011f1ac5ad32317dbfffb-20261215
+Received: from sdbmbx11.tpe.compalcomm.com [(10.113.2.135)] by sdmg12.sdbg.compal.com
+	(envelope-from <jackbb_wu@compal.com>)
+	(Compal Mail Service with TLSv1.2 ECDHE-RSA-AES128-SHA 128/128)
+	with ESMTP id 909055440; Tue, 15 Dec 2026 16:22:25 +0800
+Received: from SDBMBX13.tpe.compalcomm.com (10.113.2.137) by
+ SDBMBX11.tpe.compalcomm.com (10.113.2.135) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.58;
+ Tue, 15 Dec 2026 16:22:19 +0800
+Received: from SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207]) by
+ SDBMBX13.tpe.compalcomm.com ([fe80::fba0:8cce:ba05:6207%11]) with mapi id
+ 15.02.2562.058; Tue, 15 Dec 2026 16:22:19 +0800
+From: "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
+To: Loic Poulain <loic.poulain@oss.qualcomm.com>, Sergey Ryazanov
+	<ryazanov.s.a@gmail.com>, Johannes Berg <johannes@sipsolutions.net>, "Andrew
+ Lunn" <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>,
+	"Jakub Kicinski" <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Wen-Zhi
+ Huang <wen-zhi.huang@mediatek.com>, Shi-Wei Yeh <shi-wei.yeh@mediatek.com>,
+	"Minano Tseng" <Minano.tseng@mediatek.com>, Matthias Brugger
+	<matthias.bgg@gmail.com>, AngeloGioacchino Del Regno
+	<angelogioacchino.delregno@collabora.com>, "Simon Horman" <horms@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	"Yu. Robert (GSM)" <robert_yu@compal.com>, "Chang. Jeff (GSM)"
+	<Jeff_Chang@compal.com>, Eric Dumazet <edumazet@kernel.org>, Eric Dumazet
+	<edumazet@kernel.org>, "Wu. JackBB (GSM)" <JackBB_Wu@compal.com>
+CC: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
+	"netdev@vger.kernel.org" <netdev@vger.kernel.org>,
+	"linux-arm-kernel@lists.infradead.org"
+	<linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org"
+	<linux-mediatek@lists.infradead.org>, "linux-doc@vger.kernel.org"
+	<linux-doc@vger.kernel.org>
+Subject: RE: [PATCH net-next v15 0/6] net: wwan: t9xx: Add MediaTek T9XX WWAN
+ driver
+Thread-Topic: [PATCH net-next v15 0/6] net: wwan: t9xx: Add MediaTek T9XX WWAN
+ driver
+Thread-Index: AQHdjG1mSiyG1WCaBEyzkpENXueV3A==
+Date: Tue, 15 Dec 2026 08:22:19 +0000
+Message-ID: <f269bbadf63d4bda9647c1137f910aa8@compal.com>
+References: <20261209-t9xx_driver_v1-v15-0-14d1ca382e75@compal.com>
+In-Reply-To: <20261209-t9xx_driver_v1-v15-0-14d1ca382e75@compal.com>
+Accept-Language: zh-TW, en-US
+Content-Language: zh-TW
+X-MS-Has-Attach:
+X-MS-TNEF-Correlator:
+x-tm-as-product-ver: SMEX-14.0.0.3239-9.1.2019-30382.006
+x-tm-as-result: No-10-1.140300-8.000000
+x-tmase-matchedrid: 53GNlzVSQfQuv++HU7VXryRFbfQbCufdN0X64jGy2dbVc/AFNTvLS/iZ
+	ZN0os1WwHuuwN1q4zctObGioDMW/ZRHh5mn/yjXrAZiMK6zpatXn0oaU6WM+++biR+ph1AkZbSL
+	vWXHFfnY40bcirnOZncq80Y2YbRJTr54JIx46I6RsGRtqiNjgbFmur05CscKy0Um8j0thxXcibG
+	dC+CRqLQObIzLs3GAW/qYMLDrWyWNoJrF8WyJAD0/BLx+/Q8pBaLOT04gKgM3CeEkTYgnf3RvjL
+	ePnqBYXHUX8iasvtFnB2ioifc+0GRnR4liyF12tCBZOW01Z1h7f0ic5zgpSMaAgCgKCG9lmDP7y
+	s8dRrrEdy+NYmKKLmVrVflnGTvH9
+x-tm-as-user-approved-sender: No
+x-tm-as-user-blocked-sender: No
+x-tmase-result: 10-1.140300-8.000000
+x-tmase-version: SMEX-14.0.0.3239-9.1.2019-30382.006
+x-tm-snts-smtp: 6FF1C8103105EECC3B52D9EAFED7DB92548D44BACA8C5F4D067C27E0A2DB91CA2000:8
+Content-Type: text/plain; charset="big5"
+Content-Transfer-Encoding: base64
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,30 +138,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261210234108.29596-1-dennylin0707@gmail.com>
- <20261210234108.29596-2-dennylin0707@gmail.com> <c24c7682ce79bb8e60810c78e4234304a51720a9.camel@kernel.org>
-In-Reply-To: <c24c7682ce79bb8e60810c78e4234304a51720a9.camel@kernel.org>
-From: Hungyu Lin <dennylin0707@gmail.com>
-Date: Tue, 15 Dec 2026 00:20:48 -0800
-X-Gm-Features: Aa3M54pAmhdY6DH01EBQ7qUP4JDnxXWps_cpAH-z6yBC_VyRJAYxiRoz_K9vj5U
-Message-ID: <CAGEkeHdgbtk=9MnHTBEJgDH9cDyJtzPsy0RQoLJ8DPyrFLWdZg@mail.gmail.com>
-Subject: Re: [PATCH v4 1/2] filelock: don't hand out a delegation that was
- just recalled
-To: Jeff Layton <jlayton@kernel.org>
-Cc: cel@kernel.org, alex.aring@gmail.com, viro@zeniv.linux.org.uk, 
-	brauner@kernel.org, jack@suse.cz, mjguzik@gmail.com, dai.ngo@oracle.com, 
-	zhaogongyi@bytedance.com, rostedt@goodmis.org, mhiramat@kernel.org, 
-	mathieu.desnoyers@efficios.com, linux-fsdevel@vger.kernel.org, 
-	linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Dec 14, 2026 at 4:54 AM Jeff Layton <jlayton@kernel.org> wrote:
-> The more I think about this, the more I think we need to unify the
-> bloom filters. Would you be amenable to lifting the bloom filter code
-> out of nfsd and into the filelock code?
-
-Yes, v5 does that:
-https://lore.kernel.org/all/20261215081231.96219-1-dennylin0707@gmail.com/
-
-Thanks,
-Hungyu
+SSd2ZSByZXZpZXdlZCB0aGUgU2FzaGlrbyByZXBvcnQ6DQoNCiAgaHR0cHM6Ly9uZXRkZXYtYWku
+Ym90cy5saW51eC5kZXYvc2FzaGlrby8jL3BhdGNoc2V0LzIwMjYxMjA5LXQ5eHhfZHJpdmVyX3Yx
+LXYxNS0wLTE0ZDFjYTM4MmU3NSU0MGNvbXBhbC5jb20NCg0KYW5kIGNvbW1lbnRlZCBvbiBhbGwg
+NiBNZWRpdW0gZmluZGluZ3MgYWNyb3NzIHRoZSBwYXRjaGVzLg0KDQozIG9mIHRoZSBNZWRpdW0g
+ZmluZGluZ3MgKHR3byBvbiAxLzYsIG9uZSBvbiA2LzYpIGFyZSBsZWdpdCwgYWxsIHdpdGgNCmxv
+dyBwcmFjdGljYWwgcmlzazoNCg0KLSBTYXZlZCBjb25maWcgc3BhY2UgKDEvNik6IEkgY2FuIGFk
+ZHJlc3MgaXQgaW4gdGhlIGZvbGxvdy11cCBzZXJpZXMNCiAgdGhhdCBhZGRzIHJlc2V0IHJlY292
+ZXJ5Lg0KDQotIExhdGUgZG9vcmJlbGwgcmVzZXQgKDEvNik6IEkgd291bGQgcmF0aGVyIGxlYXZl
+IGl0IGFzIGl0IGlzLiBJdCBpcyBhDQogIHJhcmUgZGV2aWNlIGZhdWx0LCBhbmQgYSBsb25nZXIg
+d2FpdCB3b3VsZCBob2xkIHVwIHRoZSB3aG9sZSBob3N0Lg0KDQotIEJsb2NraW5nIHdyaXRlICg2
+LzYpOiBpdCBpcyBiZXR0ZXIgYWRkcmVzc2VkIGluIHRoZSBXV0FOIGNvcmUsIGFzIHQ3eHgNCiAg
+YmVoYXZlcyB0aGUgc2FtZSB3YXkuIElmIG5lY2Vzc2FyeSwgSSBjYW4gc2VuZCB0aGF0IGFzIGEg
+Zm9sbG93LXVwLg0KDQpUaGFua3MsDQpKYWNrDQoNCg==
