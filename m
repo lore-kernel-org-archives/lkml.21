@@ -1,59 +1,60 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797311124;
-	b=iAe+HDEsBOrI4yJ7gEbkzWrtuoPO6TO8HVCEO1P01dRbHFHjTEZLS6mNFR7VGiZgO+PR
-	 FqE0G9YJjVYOO9uoGC1yfXwH/keMmf/ZJoLepwxtbz4Jqvb1zyfx2jJLRvxvc7CHzySGO
-	 Yi6oTstQzLCsSP3yQQrzQPwCew2orl4LRskd8OtLPlycUb0fXSEJGIELH4gVCQ24fIDSb
-	 LltCKAyDlbZIhzs2JCznE8mt/gax8VIRrhAUKi4hGOcs72Iqm1pfzQHvrc1jADrzy+vcw
-	 /ecJ/QSTcr8EH5D10+DPqusO0/8gtqqpsZjtpwn134TbWtjhVhye0Wj5LHcgMl6j8MQ==
+	t=1797311151;
+	b=OUiFMa+r6FNcA6g2N3VAVhsj1xXO77wwOr95L3T3ifkV2wvTkCXfWflyfFKGVcprjaZs
+	 qhc2CZ/MZ9+m74091LZ1IkhBurqpYxwzUcOoAG8xf4lqAjkbLx41Y8r4Kr9GwkflPGMPe
+	 tSn1Eb8rvTiNjdPzXIiAvgsbpRuoatbQro2z0u/JPwNIzyzvdKCFtGtsQPiMUmYPKfXRV
+	 50581Bb7aboRMoUfSfzC0FpaJyPo7ZUhHPDyt3cpxFqvpfPpVU/+qjAhuJdaOAeQvFzIH
+	 JcWCg7MMSJ9A27ylHMxLf06t16i2Ffml7B+Gg5JGN3y2lz9MxUdBw08JMz6+0WwOUaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797311124;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797311151;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fhAR7WdwFlZ+WyV/0K7gWoIOT7noXbI47TKeGesHWds=;
-	b=J1INp0vRefYZt06agWpNHGRzG02u641FmrUQv4ZIj2JDxyAPMNG/X+i9EcxGseHrcKa9
-	 J3yPF7JoFCXRu5mrtwj/RMKP2stY/qpAv2rSEuVeEuJ/cX2sPlfgWVWj/IJqutvOjlFvx
-	 frdwfUN3/WwoP89dI2fMMa9EfDgL5Ip1sOQktsGm/j8RnuIMinyv9PwkfPMZvXS9+m7LO
-	 PZW/r6AMPe7BqKPCjG9Q3+qGNNg7V/2YMZ6cEUT8i7DrNUmVCVkwH4P0WDZtXANU1d9Ye
-	 UlqurJTFLcE9Nj/AYIFy5g+37BBIIXZIger6976rtXkKYCFu8zCjrQz3r75MDJlnkfw==
+	bh=K9p5AUdikKfOD+Ulp1RbpLfozCeBl08IX8/1MgIjqLo=;
+	b=lOSJs1dEPAUCrswSWsJAp9GkMrAGSWnbb5ift5XAfBZvD0xdPzW+NzaPfz3aBq9C4ICQ
+	 bS3nsVVRPIEn2CR1xbIEMlDYyMwbKughSTPpSsNgM6yYdOmPewovY7NiF9NTfyTCBYHYk
+	 cqGTw5cyAGdL73IrfrJB4UFhy1yu79ydx4skcIt0G23xmT4xePmTtaqBjvm/Gz0/6llGd
+	 OOYnL6L9LjP/1oR7nt/XV4DknY1r4MUb2X3N5BriRiEUHEFrXW7n2Yol69hxs8KUZOJji
+	 /2hzTcNjIi9Y8mZ3Ffdfde5ATAdf+wf0yX2dKBQqXx7WVbB5SAvfeRR42rMgRngdg4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMJ4dFtS;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUAw4OPh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 879EA606A31D;
-	Tue, 15 Dec 2026 05:05:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1B2CB606A31D;
+	Tue, 15 Dec 2026 05:05:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AMJ4dFtS
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 624981F00936;
-	Tue, 15 Dec 2026 05:05:23 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OUAw4OPh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2DD411F01565;
+	Tue, 15 Dec 2026 05:05:49 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797311124;
-	bh=fhAR7WdwFlZ+WyV/0K7gWoIOT7noXbI47TKeGesHWds=;
+	s=k20260515; t=1797311151;
+	bh=K9p5AUdikKfOD+Ulp1RbpLfozCeBl08IX8/1MgIjqLo=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=AMJ4dFtSMULdhhSg+d5tSzEQaQW+s10ESGCIF+lc4j6n5R23tWlotSyPhhZvebDm3
-	 4XwwmBlKByKC/6THRac4iq835Iy81ovWP2m3bO/GVeNkGtPstp4MXUoL/tr7WhGaxs
-	 eZ8gp9Qk8ww96Zi9ZnVWOCqhKNY5Vc2vdc5AwDh7PdvwXr37kQnKZ5nzISy2OG6Bft
-	 A59EKqJOVIR2SVqs6oIu59OOufy6WniPDYaS+gf3UcejtUNYWInSqhn+enObKFZqdl
-	 xiVnFXmJHGhP5PAuqrYD7glzbv2HB584dNzh45dHe0LPtChfaC/UxkjYuqzYYqEnS4
-	 T043QIxxacyQw==
-Date: Tue, 15 Dec 2026 06:05:20 +0100
+	b=OUAw4OPh6GXpLbuOWtJWux4I/aymezQ2lZ7giYoAZxh11apc8K5POECHmHz8/ogGu
+	 +4ggIbYQe1DvbcupQazro/N6cdsGqfUc+FdVvDJ8xmHoaN53X6DP62vcCdANVfN2VJ
+	 47nhyvFYOom8zIar078/Dnc82fPYLCB6Yhhr8ECDi3S04QqnUHPY+GaxFyHsap/HJ3
+	 o3NVW5B6qj3o4m/qLi3uSZlquh2mLPiQX6gSnTLbnR4w7VVKOHodzPOi0+grAWGSk3
+	 7vnAUtlq4mwCjwD+bkQ84NIaVAiKsmFq2cdwzkfXL6A/2WXvmrKEZnPVdE2F84zy8z
+	 +Cdv9/7tJXggw==
+Date: Tue, 15 Dec 2026 06:05:47 +0100
 From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Andreas Kemnade <andreas@kemnade.info>
-Cc: Russell King <linux@armlinux.org.uk>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
-	Fabio Estevam <festevam@gmail.com>, Daniel Lezcano <daniel.lezcano@kernel.org>, 
-	Thomas Gleixner <tglx@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	Shawn Guo <shawn.guo@linaro.org>, linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org, linux@yoavmoshe.com
-Subject: Re: [PATCH v3 3/5] dt-bindings: timer: fsl,imxgpt: allow to use 32K
- clock input
-Message-ID: <20261215-inventive-vigilant-dormouse-6f69ef@quoll>
-References: <20261209-imx6-idlestop-v3-0-802ae284208c@kemnade.info>
- <20261209-imx6-idlestop-v3-3-802ae284208c@kemnade.info>
+To: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+Cc: Conor Dooley <conor+dt@kernel.org>, 
+	Chunfeng Yun <chunfeng.yun@mediatek.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Conor Dooley <conor.dooley@microchip.com>, Rob Herring <robh@kernel.org>, 
+	Mathias Nyman <mathias.nyman@intel.com>, linux-mediatek@lists.infradead.org, 
+	Matthias Brugger <matthias.bgg@gmail.com>, linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	kernel@collabora.com, 
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 1/4] dt-bindings: usb: mtu3: fix
+ mediatek,syscon-wakeup enum indentation
+Message-ID: <20261215-broad-malkoha-of-blizzard-da0aeb@quoll>
+References: <20261210-mt8189-add-usb-support-v3-0-c013073fe561@collabora.com>
+ <20261210-mt8189-add-usb-support-v3-1-c013073fe561@collabora.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,19 +66,26 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261209-imx6-idlestop-v3-3-802ae284208c@kemnade.info>
+In-Reply-To: <20261210-mt8189-add-usb-support-v3-1-c013073fe561@collabora.com>
 
-On Wed, Dec 09, 2026 at 09:53:49PM +0100, Andreas Kemnade wrote:
-> The clock of the timer can be selected, to allow that to happen, add
-> a clock with the name "32k" to give the possibility to alternatively
-> wire up a 32K clock.
 
-I do not understand this explanation.
+On Thu, 10 Dec 2026 11:03:49 +0100, Louis-Alexis Eyraud wrote:
+> Fix the enum indentation in the mediatek,syscon-wakeup property
+> description, so devicetree checks can validate again the third cell
+> given value with the ones allowed by this enum.
+> 
+> Fixes: 0cde051e5465 ("dt-bindings: usb: mtu3: add support mt8196")
+> Signed-off-by: Louis-Alexis Eyraud <louisalexis.eyraud@collabora.com>
+> ---
+>  Documentation/devicetree/bindings/usb/mediatek,mtu3.yaml | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+> 
 
-You describe here clock inputs. Device either has given clock input or
-not, but it is not a OR choice like same device sometimes has and
-sometimes does not have.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
 Best regards,
 Krzysztof
+
+
+
 
