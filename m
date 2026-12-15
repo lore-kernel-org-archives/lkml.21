@@ -1,84 +1,85 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797370600;
-	b=mgcrb14iz3eV6YMcVWw3xdOXB/aH3GeOp393xoeFT9KoQvg0t1PRaF6FM7yAYPRuU6xV
-	 wguhJJL+CW9NIHO17CFh2KjdW5IowUMPDfPVOR7kmiHy82VgLzB/iymRv/N5wC+hJ0YNe
-	 FTqiI489sdzTiKDkk/DfktvPFEkezSPQCl6t9XbQ+2pzIHlm0Wgp2haY+Nx4fqdiDVyjv
-	 Saz4pYoaIbO01GT8iJGN7Nbc2QVDsO6JflAXURG016F/1XzRjeal70x2WPC00xmKdC+nd
-	 E1tbLJgeKkkGe+S0RZ5IYd1Xpu6hTcQ9HIP8pvm1eXOgXEMHTQwXbsp3tIVfFM4EfgA==
+	t=1797370622;
+	b=WWvYN0c5BEdU05B5jviOz57LNIISw+YjbUmnWDDPtNHjtMHVfDno9exvKEFzsXZ6/bPc
+	 qoDkzL6wRwa4rfWzd4toYasnQXkX5lOBzY9f+QCvG9hLfdR/MyxdY0iEE4OBLu32yZc2f
+	 4mBLAF8ir78alRRSGJunavyAM/OpPiDfAqs7W/I9qYdzS904hWdqZHr7HznrtFFDpr4ru
+	 JITGp5wL//cn/R1FCOG0Vg8xlCYqI4QfsPUsUa/N3N763ITsZse3UseDDgqhx/V2/VMHb
+	 ucP4OYh/byL/L7hK3SJ7Ngw/yl6uUmGZZIRHTbHufnJFPg951BZBDSISBb8E7zrbpFg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797370600;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797370622;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fcrhQjg5C+TCeSuanQdyjrYJGf8GomylpPGkuuiw1xU=;
-	b=5D5ewQtRbtNoyarSaTMT1Z1wM2p0NJp16iBiwPZpuEJgM1a5y+aFGPDjwp47imTl47QX
-	 SvDgNTZIyMWl0wne01YTMkHUgiB5Iauvx0X1oF2PnAAgcLqtiemNNXdEXkkMa4fx5F89t
-	 7XP77EYcLlP9LglqYpKNrMLs0lSn8VkTqwOxRChxCOFFqBt8PKPZBXRtlX6/xMy1YEnWy
-	 SOTQ27p6UlE67qRUl1P1q+Bzl3M1Qd66/G41Bt2mVFvzBPhyVvrK9xPUojatVYuXHqmCE
-	 zxB4klOxz+45klQnHVSRV0z583XTtyyBa7Yy4QIT9yjjXHKlXTQf9J+g+oIIxCpYwtA==
+	bh=dQJh3V5S3TxrxWiVmrrLTMBlrCyc7WzBNfDUXx0vQV4=;
+	b=J2+7wZ9cz3ZlaWw/5I2oMScby0cMRT+FOrH89y3GEF/BUbhc+5XcA80SzknTvDsth2So
+	 pKiTQdD5bkhklhhr7s5chLzXjIUMPEWWR3xJ9ZhDCwRYzEonJ/5ibpAREW9HNuZTziRvD
+	 tOXvAFJ9AGYyqBKcZM3yEtMdUoqOkVOH3qgWVH0wydwqCgZKSPfCqy1jVg6rvqA7SLiHJ
+	 rnLBotVQxgiXxnGJNcsLOnkA3Oo+KAgU4gTaSBFSL0FG8xdZCh4qV3KZl7zpPm3pESbmp
+	 oqOja1iNbQMDE3zEFkCWYd/SGu1Q0xhnWkbtRqUlhDO4GCiTWIlnmgvEKJhjsXzMljw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VWSHgo39;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNOA9B1L;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 559EC606A31D;
-	Tue, 15 Dec 2026 21:36:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9239C606A31D;
+	Tue, 15 Dec 2026 21:37:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VWSHgo39
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 620661F00936;
-	Tue, 15 Dec 2026 21:36:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YNOA9B1L
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 806621F00936;
+	Tue, 15 Dec 2026 21:37:01 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797370599;
-	bh=fcrhQjg5C+TCeSuanQdyjrYJGf8GomylpPGkuuiw1xU=;
+	s=k20260515; t=1797370622;
+	bh=dQJh3V5S3TxrxWiVmrrLTMBlrCyc7WzBNfDUXx0vQV4=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=VWSHgo39AZTe65SOa7BQa2QGM5FpKvfbjAtbF7y73XbrMVPzHw8HBitxUF5LNTUEK
-	 06aJLLYNQZvwzMQK+FS8Uz610tbnMaFkpcNPfxb6uqxA/Vyc3AP8COibJz51KV9nVv
-	 uhq1WF5z7/BWteABc5hZMwHdS4QueiUahz90x9T9+N/Ejuuwr/kLmLodFlNs3Rrrmz
-	 S9yZRrnIoqPiT5ewGm5ekJ7RtVD2EzPBTUYYYHuaywbgXywFVQR5/npjyMnBTActgw
-	 z/Ax+kwLNl44+d4YruXAf8V8RxTxJujQGwJpXVYj6WMHZ883ZhlbTdfJewtpxI6qzh
-	 it+OAVCG9iosQ==
-Date: Tue, 15 Dec 2026 13:36:38 -0800
+	b=YNOA9B1L2jtR8h/ljhaiz+495FGEYvIEDuJaWBVotn8eYm7fKys1WmlKYQcB29uue
+	 Ukxp6Hvay1NYRN//37KHciUx5mw1JRAHAWC1osmkqoKUNDUGL42nDKL5pcQkKAZxr+
+	 7mxy4/rBtX0sFTRUZseJn2HD/y3Xc6U7vR9bjq0aTmp2WmC+yD5+9dFHZoSH6HFxqL
+	 HrFRu5FyJigpfJRy2yEkeuIppBSRM/gfofAV92Z6KdmDAGI3c9mVcz+9AOpZ8/J3m8
+	 XnvvWOkBopUdRFFp3A0spdrFEPavJvSxhNmdL1x48RcqxBo+YxToeLkCoInUbL40tU
+	 MHTC+AuZ+6NqQ==
+Date: Tue, 15 Dec 2026 13:37:00 -0800
 From: Drew Fustini <fustini@kernel.org>
-To: Conor Dooley <conor@kernel.org>
-Cc: Adrien Ricciardi <aricciardi@baylibre.com>,
-	Alexandre Ghiti <alex@ghiti.fr>, Albert Ou <aou@eecs.berkeley.edu>,
-	Atish Patra <atish.patra@linux.dev>,
-	Babu Moger <babu.moger@amd.com>, Ben Horgan <ben.horgan@arm.com>,
-	Borislav Petkov <bp@alien8.de>, Chen Pei <cp0613@linux.alibaba.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Conor Dooley <conor+dt@kernel.org>,
+To: "Rob Herring (Arm)" <robh@kernel.org>
+Cc: Albert Ou <aou@eecs.berkeley.edu>, Zeng Heng <zengheng@picoheart.com>,
+	Adrien Ricciardi <aricciardi@baylibre.com>,
 	Dave Hansen <dave.hansen@linux.intel.com>,
-	Dave Martin <Dave.Martin@arm.com>, Fenghua Yu <fenghuay@nvidia.com>,
-	Gong Shuai <gong.shuai@sanechips.com.cn>,
-	Gong Shuai <gsh517@gmail.com>, guo.wenjia23@zte.com.cn,
-	James Morse <james.morse@arm.com>,
-	Kornel =?utf-8?Q?Dul=C4=99ba?= <mindal@semihalf.com>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, liu.qingtao2@zte.com.cn,
-	Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
-	Palmer Dabbelt <palmer@dabbelt.com>, Paul Walmsley <pjw@kernel.org>,
-	Peter Newman <peternewman@google.com>,
-	Radim =?utf-8?B?S3LEjW3DocWZ?= <radim.krcmar@oss.qualcomm.com>,
-	Reinette Chatre <reinette.chatre@intel.com>,
-	Rob Herring <robh@kernel.org>,
-	Samuel Holland <samuel.holland@sifive.com>,
-	Sunil V L <sunilvl@oss.qualcomm.com>,
-	Tony Luck <tony.luck@intel.com>, Weiwei Li <liwei1518@gmail.com>,
+	Chen Pei <cp0613@linux.alibaba.com>,
+	Catalin Marinas <catalin.marinas@arm.com>, x86@kernel.org,
+	Gong Shuai <gsh517@gmail.com>, liu.qingtao2@zte.com.cn,
 	yunhui cui <cuiyunhui@bytedance.com>,
+	linux-riscv@lists.infradead.org,
+	Gong Shuai <gong.shuai@sanechips.com.cn>,
+	Peter Newman <peternewman@google.com>,
+	Fenghua Yu <fenghuay@nvidia.com>, guo.wenjia23@zte.com.cn,
+	Reinette Chatre <reinette.chatre@intel.com>,
+	linux-doc@vger.kernel.org, Weiwei Li <liwei1518@gmail.com>,
 	Zhanpeng Zhang <zhangzhanpeng.jasper@bytedance.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Jonathan Cameron <jic23@kernel.org>,
+	Alexandre Ghiti <alex@ghiti.fr>,
 	Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
-	Zeng Heng <zengheng@picoheart.com>, linux-kernel@vger.kernel.org,
-	linux-riscv@lists.infradead.org, x86@kernel.org,
-	devicetree@vger.kernel.org, linux-doc@vger.kernel.org
+	Samuel Holland <samuel.holland@sifive.com>,
+	Tony Luck <tony.luck@intel.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Conor Dooley <conor+dt@kernel.org>, Paul Walmsley <pjw@kernel.org>,
+	Radim =?utf-8?B?S3LEjW3DocWZ?= <radim.krcmar@oss.qualcomm.com>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	James Morse <james.morse@arm.com>, Ben Horgan <ben.horgan@arm.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	Atish Patra <atish.patra@linux.dev>,
+	Sunil V L <sunilvl@oss.qualcomm.com>, devicetree@vger.kernel.org,
+	Conor Dooley <conor@kernel.org>, Babu Moger <babu.moger@amd.com>,
+	Dave Martin <Dave.Martin@arm.com>, linux-kernel@vger.kernel.org,
+	Liu Zhiwei <zhiwei_liu@linux.alibaba.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Kornel =?utf-8?Q?Dul=C4=99ba?= <mindal@semihalf.com>,
+	Palmer Dabbelt <palmer@dabbelt.com>
 Subject: Re: [PATCH v14 4/5] dt-bindings: cache: Add Tenstorrent Ascalon
  Shared Cache
-Message-ID: <ayGy5sTHQ79Zw/6l@x1>
+Message-ID: <ayGy/AR86stztWK5@x1>
 References: <20261211-dfustini-atl-sc-cbqri-dt-v14-0-bd3fd85c9eff@kernel.org>
  <20261211-dfustini-atl-sc-cbqri-dt-v14-4-bd3fd85c9eff@kernel.org>
- <20261215-retention-facedown-b0aad6edddcb@spud>
+ <179727458570.1477561.13975790814068843616.robh@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,29 +89,22 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha256;
-	protocol="application/pgp-signature"; boundary="jAKVZMZLk9+myYTL"
-Content-Disposition: inline
-In-Reply-To: <20261215-retention-facedown-b0aad6edddcb@spud>
-
-
---jAKVZMZLk9+myYTL
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+In-Reply-To: <179727458570.1477561.13975790814068843616.robh@kernel.org>
 
-On Tue, Dec 15, 2026 at 05:44:56PM +0000, Conor Dooley wrote:
-> On Fri, Dec 11, 2026 at 07:13:19PM -0800, Drew Fustini (Tenstorrent) wrot=
-e:
+On Mon, Dec 14, 2026 at 12:56:26PM -0600, Rob Herring (Arm) wrote:
+> 
+> On Fri, 11 Dec 2026 19:13:19 -0800, Drew Fustini (Tenstorrent) wrote:
 > > Document the Tenstorrent Ascalon Shared Cache, the L2 cache shared by
 > > harts in an Ascalon cluster. Its register space contains a RISC-V CBQRI
 > > capacity controller, so the cache node carries the registers and lists
 > > riscv,cbqri-capacity-controller after its own compatible.
-> >=20
+> > 
 > > Describe the properties that CBQRI controllers have in common in
 > > riscv,cbqri.yaml for device bindings to reference. These are the reg
 > > entry named cbqri, riscv,cbqri-rcid and riscv,cbqri-mcid.
-> >=20
+> > 
 > > Co-developed-by: Adrien Ricciardi <aricciardi@baylibre.com>
 > > Signed-off-by: Adrien Ricciardi <aricciardi@baylibre.com>
 > > Signed-off-by: Drew Fustini (Tenstorrent) <fustini@kernel.org>
@@ -118,42 +112,14 @@ e:
 > > Dropped the Reviewed-by tags from Conor and Zeng Heng in v14,
 > > since the binding was reworked.
 > > ---
->=20
-> >  .../cache/tenstorrent,ascalon-shared-cache.yaml    | 76 ++++++++++++++=
-++++++++
->=20
-> Acked-by: Conor Dooley <conor.dooley@microchip.com>
->=20
-> > +additionalProperties: true
-> > diff --git a/MAINTAINERS b/MAINTAINERS
-> > index 1ba75a57c77b..f1f65bf15f57 100644
-> > --- a/MAINTAINERS
-> > +++ b/MAINTAINERS
-> > @@ -24137,6 +24137,8 @@ M:	Drew Fustini <fustini@kernel.org>
-> >  R:	yunhui cui <cuiyunhui@bytedance.com>
-> >  L:	linux-riscv@lists.infradead.org
-> >  S:	Supported
-> > +F:	Documentation/devicetree/bindings/cache/tenstorrent,ascalon-shared-=
-cache.yaml
->=20
-> Putting this in here seems a bit odd, probably should go with ascalon
-> support rather than what I assume is the cqbri entry, but I can see a
-> world where this makes sense too.
+> >  .../cache/tenstorrent,ascalon-shared-cache.yaml    | 76 ++++++++++++++++++++++
+> >  .../devicetree/bindings/riscv/riscv,cbqri.yaml     | 58 +++++++++++++++++
+> >  MAINTAINERS                                        |  2 +
+> >  3 files changed, 136 insertions(+)
+> > 
+> 
+> Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 
-I see your point. I'll change it if I send another rev.
+Thanks! Your suggestions were very helpful.
 
-Thanks,
 Drew
-
---jAKVZMZLk9+myYTL
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYIAB0WIQSy8G7QpEpV9aCf6Lbb7CzD2SixDAUCayGy4gAKCRDb7CzD2Six
-DIi5AQC9tSwg5SyzOSAf2QQvkTo+X74Al/PX8dDNt0bTAWgbQAEA4e2/hXWkc40L
-n7FhJnSmqIB7JbPVGGX1PNBhb7FJ8w4=
-=+Rg2
------END PGP SIGNATURE-----
-
---jAKVZMZLk9+myYTL--
