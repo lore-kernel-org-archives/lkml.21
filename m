@@ -1,75 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.53
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376093;
-	b=D+Kc0jXfMV7VBoA9aTCnFkQ++eukFHDBUbThvOCXcDBNmo5hMEJfloNxQWUYu0G+c3us
-	 xnWKlzf3MX23NYcypsNxcdOePeFKlwC+156MM7SHACgiR8FHy1b7z2TQbjbV6O+6LAUO9
-	 YUW6h6i2vc52d3Ukhdk777TTkDZMsoM99UwcpKCiVSHQIZTAmS2+PL9M0aw5IWem1t0Tb
-	 o5S5rbWoE1GQ1EjkRC6W/ANVSKDrFRcldpEkC1a6NpUctfNpfL21Jeh/xe0/MH4qirjKX
-	 y/lgekRj26LdNwKk2wM14H21RS4e7Zfqz25o0SerNGevBjEwrMGx5H7jrF1zsda/Tzg==
+	t=1797376244;
+	b=BB3sf5sFF+C5fTwtjslIk+rhphsg7FjWEG/9dUBD6yEEd0aPnVH+JGPJTjqxo7cG4U7O
+	 gh/c5o1DYJ8zP8Y+pnqIF+CWI76tCHhIpP+Y959MTm7iVgmEopX08OaYTgY+wGUZCjiGn
+	 2nntHZ/31F8LFMOWgb6fTHIPeIGQlskirREhV6rKzLhvaqa6jjSpvbBdZIGbX+OVnzJ1M
+	 cAZkYmXF/Df9edMZIKnbvq5fHlQEJD2lY/lGHnWLCxyJJHKIdUvrFERhl8R4RhTDOer7y
+	 wWgHZrPGjteRg/AR9/++0bJnk3gyYtnZ5DNtSnpFfjCJVT5iQTzPO4wIYXpLArz/oQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376093;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=KSNJnIp3X7Puk/fZgZ6gZFlswCnGWRTc6YHxzLYpaXI=;
-	b=zipL+8YLymnCmwuu5gsC4rm0WaBGbfVqRCBjGJRt3XLsYfJvLMplq0/fuI//XpNw5GXt
-	 4BRaLAWjUxT9iDuAFxof9a6TLsUozZxTWOO/lavb689U4QKz8xi4nXqr0sSs+OdXTKRPu
-	 hFBxcsDfRWWoAWFOVOMkT09YKa944aCx1TUGQgzoa2k+Cy4hhjWiLgh44hhrUJkABvp0z
-	 FJ50re9SUlnZXjFfh1qTE/CHKqEDR/2OhR6rfzN558EoZ2flHnGnnTO4wBrGI14qDtecH
-	 Bbc8i0X0kf7vsmsq3Oj+JjbqKKt+T2AAlOjLGUxsHMe4fnrKJy3wuICmvA7MSNEgSMg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376244;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=YuOoJ3jrhHVtnrivqhB5SpM0iVg7bCpDR6z2mGuVI24=;
+	b=TsNzlwIGPXCPZ8j0fcRviqzMNapUBhoDXQy4H1KAYIufApnOiJvD8LTs6aA9J3mUauKJ
+	 7NssHQapIf4LG6PFNs/lRaBxw2EyKf0YKrUP4EixvoUI1hIzAzMrArvSd28BdzGJyRNfP
+	 NBTZPrbCBDdJEFf5/CF9Y9+mDoXcMaWIxVA2rRe9hHzhIfEw99+hJdiAR6OB1FSYZ6TTU
+	 aRtpcghGjicDijcOyN5Kw2/Yem/W9iPvhwZeHWwdbM6VcMZ10UpcGeJcdHPJ1pPKdeTem
+	 hFrH0EgCWzxgfUd1ltooNZBvP36AEjE8nwrry0/6zyepWb+73W+cTkTVHVXTXhsBKEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=5WlP7iAn;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=b4+ndRH0;
+	arc=none smtp.remote-ip=209.85.219.53
+Received: from mail-qv1-f53.google.com (mail-qv1-f53.google.com [209.85.219.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46BFA606A31D;
-	Tue, 15 Dec 2026 23:08:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46BFA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6996B606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:10:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6996B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=5WlP7iAn
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
-	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
-	bh=KSNJnIp3X7Puk/fZgZ6gZFlswCnGWRTc6YHxzLYpaXI=; b=5WlP7iAnCLkeyEa2YsXOkSFOsC
-	Fm1q8O1FBO0Bl7hlulWeqj2GYxqX4weTFXeXHh9wsrmLvPjRYdRX3mebUJtz5XPItaTm54oNx9J66
-	eosjgCccPbPG58ChXztpMA1U94FlcCSEJgGX9bo6ui5FJUIWDrMZ+PGV6d16x6lygIYQ=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xdbci-005Mek-LR; Wed, 16 Dec 2026 00:07:56 +0100
-Date: Wed, 16 Dec 2026 00:07:56 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: Rustam Adilov <adilov@disroot.org>
-Cc: Linus Walleij <linusw@kernel.org>,
-	Luiz Angelo Daros de Luca <luizluca@gmail.com>,
-	Alvin =?utf-8?Q?=C5=A0ipraga?= <alvin.sipraga@analog.com>,
-	Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, netdev@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Taiga Ogawa <zectaiga@gmail.com>
-Subject: Re: [RFC PATCH v2 net-next 1/6] net: dsa: tag_rtl8_4: add support
- for RTL9607C tag variant
-Message-ID: <775b5c14-f21b-4cd2-ab52-17bad95bb8b7@lunn.ch>
-References: <20261213174812.54542-1-adilov@disroot.org>
- <20261213174812.54542-2-adilov@disroot.org>
- <7482ab00-16ac-4335-990a-812f0c4cedb9@lunn.ch>
- <18f875f55868396d0849392ec30c5b47@disroot.org>
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=b4+ndRH0
+Received: by mail-qv1-f53.google.com with SMTP id 6a1803df08f44-923f3cc84f5so10066726d6.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:10:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1797376242; x=1797981042; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=YuOoJ3jrhHVtnrivqhB5SpM0iVg7bCpDR6z2mGuVI24=;
+        b=b4+ndRH0qAgEuKFFVOyKFNuiFu7Pypw9ooesLPVsx9Owfoy0Bwfoah8z4TMEUZXhWr
+         AH2sAANrD2oOVpj/ZWdnLLbyHYn+kw8FRf/cKsZXeesvOA0w23bLPekJ8fuLcJnVpAGB
+         HqUNM9WKf5zkLVANXF+0vSA3miYPVbdzghVsSxHBWRryBzpLEnEKZNXjxZb0QseBPM1J
+         uONaIinY4voF7a7LuiMwcZ5NYRDLwdzizt6m8lZeSUMVV6j71h4UGg6+CKPmtpEZwTw2
+         fgsWWH9IUF4aV8xtk7+moY3xSh9ecq3sl+Vhh0LtC3UWgfpKufvdST1CEYT6Xk2i1LgM
+         EIVA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797376242; x=1797981042;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YuOoJ3jrhHVtnrivqhB5SpM0iVg7bCpDR6z2mGuVI24=;
+        b=Op62+UJqMHPf5/EwWXw8J+gOCqaqebahl7a+Wc5X0QYDKh2uyZpPHUIs/qf/0sU0cA
+         00zqVa+hZR2m+j+N1iV1Sac8EgDLYrFJUb9aZfkTNgM6MfQHWUljRc68EYedaoIh+duD
+         zB8UWSk9u7a726ft/Z5ef0mtTj0Ur77WrLsbiqXK/FHxlxp+ErY9dnCMwCPPZZuA3laE
+         XDZN9/SsvMQid7qv13d1fxjD6o/2WO+M9J1JMdvmfZ4LyJLukRX0W8OnJ8SrwTdMpIeE
+         Wysez5GFSHWEPJLRNecaNXX2xY6CCC4xFiHWhL5Ju21KrjQA4LOoariEev7Ie8/Fd4Er
+         8How==
+X-Forwarded-Encrypted: i=1; AL+hErF51u0s3sOcdWVEOeWUis3jF2NaXjheWcXzfYUTqrASsNWrk+p4McbYNnZxHLOzFwhsc03wMES+Xt8JsFk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHxSH8kWUXALkFA+o+XoubKPhFapW4BJoqCuVaodUJ3ODdMDH61
+	3t0NaF/2tpt+vND7AtQVIGPuMtgzCJ+1RkeTy603rKgktWRYzN5mGMbFZigO9iOG6N8Nf4Mrs4k
+	qgFbK
+X-Gm-Gg: AZFdTZd4O4ktAu4qJAZJqJ+uSkAH7qLaeVBFBhfMIkE259d83CbAwuRHGBYZcvDjNjH
+	MyDVsztj4WaX4pyn6sLetVvcqYFohfJf0oVgbt8Y7mArovN22ZHAV8TWupgTjZ7D6p1P0P75jNg
+	alSumBxK/YhDz5c986KNU8dQFrklOOMhsXLpm9G0Fz5SL3t1gny45SC3nKUy4A2ZylKjQx18Xf+
+	ynh7vZeHp7l+OTB4w69u3X+ZkS/5OzWaof/eH0NUofklUiBrdb/pHoReDIDKCeRLH/a0mPT0Igk
+	moHMXjnx0jhuPba4yGe30ZOb3IWHRqp/OeuUawCQKR7fO2M699i329oH/p0D0WnTqx6Lvf2gUQb
+	YSquOvhXV09s2mqZgRwj2qSWKEuVWW8VY6MLTTofjTlJmq+dNRw+DP9XM274x3MI2o2nIJ+pItf
+	UrtSNFTjKgAC1HjbZ+GYFTUi8gibjViLXaThp8v8a7b4/Gcutfp4LnioLf5Eb/ZV/EdCWzIKRgP
+	eDZxldSZLUdM8dluOv/FbJLrLntntpWpfjkfiy2YlWqKwFazbKCDOvIHny/5EJU9w5a9ehgy8FZ
+	ppZUJ4GYI4SEHaV8y1JYL16vtXY8cgLnqbRJAAwIIqBcB4jJ1QcGcclHU8uxiOR5quUEiuUdx9w
+	9ad1ikQ==
+X-Received: by 2002:a05:6214:46a0:b0:921:5577:a429 with SMTP id 6a1803df08f44-924364b1a28mr11177726d6.6.1797376242190;
+        Tue, 15 Dec 2026 15:10:42 -0800 (PST)
+Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-924355be14csm5650586d6.3.2026.12.15.15.10.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 15:10:41 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,17 +90,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <18f875f55868396d0849392ec30c5b47@disroot.org>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH 1/4] mm: support PFN remap mmap actions on nommu
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, James Houghton <jthoughton@google.com>, 
+ Peter Xu <peterx@redhat.com>, 
+ =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
+ Muhammad Usama Anjum <usama.anjum@arm.com>, Arnd Bergmann <arnd@arndb.de>, 
+ Andrei Vagin <avagin@gmail.com>, Stephen Rothwell <sfr@canb.auug.org.au>, 
+ Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+ Ying Huang <huang.ying.caritas@gmail.com>, linux-mm@kvack.org, 
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
+In-Reply-To: <20261215-sashiko-bug-fixups-v1-1-8973fe8293d6@kernel.org>
+References: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
+ <20261215-sashiko-bug-fixups-v1-1-8973fe8293d6@kernel.org>
+Date: Tue, 15 Dec 2026 18:10:41 -0500
+Message-Id: <179737624109.1830275.8748936692473404601.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-> Oh yes... i found about this soon after from sashiko review. Clearly i
-> shouldn't have blindly trusted myself to spot all build issues without
-> compile testing it first. I spent some time yesterday trying to make
-> backporting this patch series work on OpenWrt so i can actually build
-> instead going back and forth with local files like it was originally.
+On 2026-12-15 14:22 +0000, Lorenzo Stoakes (ARM) wrote:
+> Commit ab04945f91bc ("mm: update mem char driver to use mmap_prepare")
+> converted /dev/mem to specify a PFN remap mmap action rather than invoking
+> remap_pfn_range() directly.
+> 
+> However, on nommu, mmap_action_prepare() and mmap_action_complete() treat
+> PFN remap actions as unsupported, issuing a warning and failing the mapping
+> with -EINVAL.
+> 
+> This is despite nommu providing remap_pfn_range(), which simply checks that
+> the address matches the PFN and sets the appropriate VMA flags.
+> 
+> As a result, mmap() of /dev/mem on nommu, which previously worked, now
+> fails.
+> 
+> Fix this by having the nommu mmap action handlers invoke remap_pfn_range()
+> and io_remap_pfn_range() for these actions.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Fixes: ab04945f91bc ("mm: update mem char driver to use mmap_prepare")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-Ideally, you should be testing net-next. Are there other things
-missing from the kernel which stops you running OpenWrt with net-next?
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 
-	Andrew
+-- 
+Gregory Price (Meta) <gourry@gourry.net>
