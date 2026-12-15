@@ -1,131 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376877;
-	b=bPNukzhml9p9lUh6vcrqQFJKTdxqZOoKxdYUq+jiwdKe9t7DgpWQ9nNN2jIx7qjdxCWl
-	 VgcrqJ4Ycl75iZxjGHnlj0T01Ochamf8dfZ0Bw9Rm2Zo5J0XxsvL0JAtPDZOaj3fhvmXr
-	 keYEqOzQdPxcXeAIi5+/AvHXjifHY7szfjvjslMRmoyo4tolRLonwuWumvqiSJdMoB6jH
-	 INN5w5nI49twYGo6NNEEHNR/Df5W87PUOvcSsr44Db0uDrFgR2KL/DarIVv7EqzKLAdNY
-	 N6IYe0JVyYlpdwH3mWxQzV5BVQUEBIYRkUx4LscxBhujY4oWtf4BoKJ1yBz0FJqLjHw==
+	t=1797376952;
+	b=xUY6luiON/7KX/cREcobdSbITfkbpafQMCe2G+PTK42H3coW1kztk7nf8yGVY0EQMK6a
+	 XYCKlYRw6kZJ3/PfOvWP5dwIvYCHH+YnvPquYSJEARAqLvUthsJg2j2cRJvsTHS+VFfqE
+	 Uf0ZmHg1aCJLhpZGNk48fd/sQdui1vTkWRvQlCatEYE4WsQA8L4DnE4SCMGW2kjs1vec1
+	 S+OMzRv/ob7V8SKZJy7AIyXZclGYqO733RT0dB+JbDFW0PMWNgebZLjq3jbGTrl+fI7Ti
+	 OqqSUONb1ETrsFYGYJ1UE1XsY8cUkKoERgkwCyC3QlQD73YZL9/tfdedMmeWbbCe/eQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376877;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=fBQ4NlHXy4b0/a9Xd4soXCbykygUWX2FjUSiMBjNv3Q=;
-	b=LqbIzC8zxujU0LIWQZYZr5C23VBXrWsjPx5w+E7BUj/ovGDDMl1inDFw7TvQC1RwZ9TY
-	 7q+jvFG190nnpahdEr2JOQpvoLXUx/7dHqWNwmo3Mc474vUyHp1gwbcW6hQuwTHPqN8q8
-	 EEcA7Jm0sKJOYqB/eABpPdYKJkTemZIXo0djk5TZdJ8voqpG/9mg3/rWP/MHupRUkcZfK
-	 YTKwMMSF5LTbeD/lIX2d1O/enTleCD8Rvbb/JUew5EXuvCRcv3+Mcg/ygH/Kr+K7kQLNw
-	 vU2h1WFxJNJ/AEuMnZ2chygrOSldsMohGpJzaUVMNYvSTv9D9wtbSi5IoEMEThyF+uA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376952;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lqkFkDfOugtiLBdmheR2PDKYJWn88ZecZcPF37hJ8Yc=;
+	b=GgolkoSutUcYYZTVQwJZDX/NEwkFtpakFO1pBL1ye+a6NtvPS6deyYMYEohTEWjMO1Wo
+	 4rIPQrpwiaRp/pHsun9uxC34z4VYnRFn2KSUylwJle91aXgZz9jqfUwN/eI1oxuRwylY+
+	 u+ygDx78rrGXOLrh3KlIgWKl+s6PapsYbfiLTvk6JZDGXZzlI5kzRsBz2Z9anOEvBTztv
+	 gXqrMa1KiOnaiQ6jKKiKeh1UWPRRVMLtY5ZLM8YMORLSdaxECcwhlj3lzjg+oBloqIPMT
+	 Dr3KDHOOfDILdLnbE/zoEcoZq3X6umtoL7PlLjNFAQKcPaVu4uykBTMZ8rxzvN0e9mw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=queasysnail.net;
-	spf=pass smtp.mailfrom=queasysnail.net;
-	dkim=pass header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=yNM90Yf9;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Iqm4dT4e;
-	arc=none smtp.remote-ip=103.168.172.153
-Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S8e4XMrn;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED0F1606A324
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:21:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ED0F1606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=queasysnail.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queasysnail.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 357D3606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:22:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 357D3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=yNM90Yf9;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Iqm4dT4e
-Received: from phl-compute-04.internal (phl-compute-04.internal [10.202.2.44])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 32CEB1400209
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:21:16 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 18:21:16 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
-	 h=cc:cc:content-type:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm2; t=1797376875; x=
-	1797463275; bh=fBQ4NlHXy4b0/a9Xd4soXCbykygUWX2FjUSiMBjNv3Q=; b=y
-	NM90Yf9y8NJa0GJwc9M6l34OHCaE7ReSS2VdAh7caSkvElXcm19y2AKH0YIa8ymH
-	eGXiHygxR3STr68nVmDIuoBmZuBTwSi/59BBqtrHU53Nj4cW46D9SIzwrGC6F3Xz
-	RbghRy6iicuihAxCn7a4UUBDipMm74rGHbOkfOGXkkGI2KOawtGyv3OW+RV2pGTa
-	u/4FHV6ZEGCSKWaKQbv5LEBUeC4EluuZEYRSLmTWrbKXIcHydPu6HgDtQi1QJnnq
-	ecNulRPmrxVNnLIHMf2H5TKvI44wvK2SyOJ+uXPUuD/WLliFy3aMAozcdnSH/Jyv
-	UmavSawhkIi1NEN7D1tCQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797376875; x=1797463275; bh=fBQ4NlHXy4b0/a9Xd4soXCbykygUWX2FjUS
-	iMBjNv3Q=; b=Iqm4dT4eduECD5yoIyH0Kp9bWfgVL35CWSkjLryyBfARJDuL12R
-	vor7wFJ746sVtrelKRyok1m4u1YDTpxxx0ebalMMHABggKqWiGEVxW1AbT8q31mw
-	P4tTyqRNROBSwF+MVSbo4x+243+X7JV5ANy585hQvGQTEmg+PQTkFYlYImiAvP32
-	KxvNWvIAzhe06GVhm/a3e4oPnJ9441iZ5spd8Xnea7tIB1M83atvYjuLntByjjcg
-	fSh9m3uoQjJ8O3qkjhKrLIEEJliB7f8im6s6SvRFVhXOwZMjv6J4yw0OUzUOUVOv
-	TkE9WW5uRVsZP7vFpQo/7mPWYTF9BLzQDtQ==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=queasysnail.net a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797376875; d=queasysnail.net;
-	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:tyUw7GQf5k3WLRoZln7Vdm1vizRrymP8B4d0N0J8DAFtuu8
-	Hh5Ancl1Ruzh7XYMndnCPkwHkLgNWSP0O3B8xLqBXf3t8XdJknd1XLUrSj6wapUp
-	+6ESIL8MycmNVP6hsPjNxHMrsxMF1ifr2FsG2WJE/7njB7AZH//yoYHBWJtiQbKq
-	hezbE1/++M23yPD6tKoWrsS2OVgds3nLyYOCreaNhKbzybyTSkpSyx0MVTRGiwTW
-	kbRv2fCyi6NzeuPXJjKsDM7I6RenWD85GCJz64owX38S6Iers8tB8bkGmU6BgIMA
-	iwZ6J3gUKMwvfRIdRJh4C9zCc65NMyxKd9cCz8A==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:z7yK0XbV8ByAHyKcQZab9lWkxUxhkf6PVMbso7Wd+ok=:+TY8ahejE/tU13nMfKSz1JebZXm151DFA0XQJt2sDak=;
-X-ME-Sender: <xms:asshawjOMy66ItUEpOIWfJQkKRqmrxMUBb0d28-AYiiFF3iCuUzA8A>
-    <xme:assha59nwlJBYIPviOc4XB7oFp7DNQKUsY8zoEG1ushRB8yfndqC7poPzNwRkznMl
-    ixYpO94YdK5vNPRtT5jlLG-Jm2P3lXNuSQpWe1Yd9DI52xrAgtEgfbv>
-X-ME-Received: <xmr:assha4b-Hy2PR2TC-ItHVeTZ9eRygMimr4_o45UuV7ohNlRR1wdgyrdf44o>
-X-ME-Proxy-Cause: dmFkZTGAj/wGb5+K8JXoCrUJJtrKojdzlLsgVSmmLq5viG36B7LWoIc2MRGvDtEZnbqWEV
-    NvgG2Lzw4CSgRjg2pJjrOsBJzaxvrpucSHARZfNg/zRgfaxmQzsX+hAAYVdlio20sJpyxN
-    y/pvIKGqWMkFsctjBru11mgV/4xtQdVhz2cdZMRYc6rwMTfIePaeOb2kfKtrqHZt4ljrUW
-    HndAHsWW/jcI/1tqsQnkbwxkWsNFaUgc6pFttIYy+uYFL1eHe64bqOcG0Njyg8n79zdNLD
-    qLakDzQbo2mQywmAlMc3VEmwJMSx3m4rH8NxcLzRZK0PNGF8GN9C+QIyrJDQQ01sAdH0Hy
-    cg9RjVpmQ82tjo5TzyMdyl8bcCSOlpAm8aU9QjrWpRo6673xy8BStXCv97pirwEMLFLQIw
-    +P7duCQJEhyeXCxTluXN9DciQW4JvxuQyCecQw6ViaqDKOKR9GxqUJHQT5Rx4D1iZQizvq
-    I5OhtYRyp+R0EX+h2RdGMcCYDYGaEiJMNeJ3b8BCoSsvvCDlNTCKIZ2sQ+HLNtkzD2qCeO
-    T1r39NKg0FM2Buzseagazkaug4z2rJJBjLILatEFwixmUGA9RhQpZuBxZAA4gyevonWkGd
-    slbPCccKyOCTaAkMrbXCeG/ER2dekuHubuf+lj3nLani7rKHp4oIjd9j4itA
-X-ME-Proxy: <xmx:assha_uMVXrNmYoQL8vQHzzCRZ6folNZiQ7pgVTBYzBg3v_0apJOkg>
-    <xmx:assha0krcE4Osh80XEEtKn-QhodE6-liy2EzGNEfqcWqjSRT4qAapg>
-    <xmx:assha_zCNqufjG6TV9pwwQEc6rW6kdRA84hB48D-CdZmbIXB3uGWxg>
-    <xmx:assha4wJsSSSE-PiHXvT26rzmpdda2vm_sxsjxCHJVufeCcTwnoZYw>
-    <xmx:a8sha-UEXhPcrZoEWN3SGcokK7tYRx6C94ViJdh1nEtZCWmOpbcDZ-7Z>
-Feedback-ID: i934648bf:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 18:21:14 -0500 (EST)
-Date: Wed, 16 Dec 2026 00:21:12 +0100
-From: Sabrina Dubroca <sd@queasysnail.net>
-To: Ralf Lici <ralf@mandelbit.com>
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>, netdev@vger.kernel.org,
-	ipsec@lists.linux.dev, linux-kselftest@vger.kernel.org,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=S8e4XMrn
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so847093f8f.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:22:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797376950; x=1797981750; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lqkFkDfOugtiLBdmheR2PDKYJWn88ZecZcPF37hJ8Yc=;
+        b=S8e4XMrnQvQvaJNt708EDS5SpjNNwFeiEFsZ3FvjZhq2X5qMPwSrLYm5FoYy4Eez+H
+         GkRJqjUMVRAPCEdnd77vEfiSpjTIiS1+SYkCSSXCJNvpil57P30DQ5brltAwKbPAXxNp
+         46SHDyXhqmIWW88Sj450ma0FBZnMY44F8CUUcWy0tyNWibUTGnjW8KA7RP0raOTs6Y4j
+         FpCvNU4RyQTa84640QYyhbt4Fo0TSwjm8jj9tbSyfMRIrMRvKYTXEtvuob2NzRCnPXKQ
+         DsUynjuHCE4AHEDRJuOWMUpvljKSahHuTnwkwBhpshyGAt18+v/58ENn8jVVALGQtesE
+         tEOg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797376950; x=1797981750;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=lqkFkDfOugtiLBdmheR2PDKYJWn88ZecZcPF37hJ8Yc=;
+        b=CPkwzV3OwtbT6KM994etbN6bZeDVXQSQBeM9fIBR8Onz58gigaz3WKntbeHJGoe1ir
+         LBT1JTIXK+15q7kvkQ398EpvYEnuGrWEEV9TZ7+lXkfHmof59e5l5sGXozoyidvBAOnM
+         twbEBb4sc+YvI9aNCBafOFnFeXM4qJ8mhXv6kabAP3X9Be3OxU6G69c066FokVeVNt1u
+         jeL4FB1BcXCrQnbPABMDl9m0dsRP3zV8LoUiY4bZerG99weI7FuG1hbPVUO+dqbZhXzS
+         f9sOa9OXCM3SD+qDA8YFiqouwqCv4Qc2FzU1jMxrOmyTZkILEzzwU9N+j4DPuZb+fVNk
+         JQGA==
+X-Forwarded-Encrypted: i=1; AL+hErE6oj26qNvIVrjUnLkSGBPLz/4RuQ/4XSLOqvGxjuTERr4SgJ+gpCDtrsS03GFaQUtMh4XM4PRrHfXMR30=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGnIgxXE9B2AajOYFsrsuZnBQ2Y9kPAUW83bjb+oScqmrOatVGU
+	/a5GBBGEhZlGaUUmK8ZrBnPBxb6RSnWFXzP4AULPKcBmVNRarzBEWGpH
+X-Gm-Gg: AZFdTZfuKLfS7FI1MT2XPmJrWVXca3xKuK4UpeT4F6S+Blp50w2qX4tAChIC+XtIAJ3
+	9iX962SWjPNTLS9yjgJJaWhZO2gzf/k6eFxk+5roCTMeYo/Krhp0Ac68D41/Qpj1M4pT4JnLC9A
+	i4cZjeEWtjj/8o8EqS7YlRUSQz37elwszsjxk6qgp6qkrVfot2qU3bnzKnM7Gv7tzRdsjuY/pWb
+	3Ov0slahKTmIbakvSGubCYFSiVc/7QAoRFNszzVmkVW990vRJgXOBZupF75CJmfdguc0nLXKjQH
+	nHxo66AgBM6ePb0EyGXetUCy9+dxvb7NCQV7hAX+G/cP3W5viu0Ct++SzVJsAyFt92wIOFgAR+w
+	w+2UpBAcmiGtZk0gQ0K4JR6ULra5+4ga0bRlUrPcxcacBwixZ3xu24WNdKDMt16FVUlmsK8LEtf
+	biDblHYpa2yKsQjE6u0AG0uRgkd4/HMvyJ4U5cs4pPy9YGigTDraGlI8nq6QwIH6SbNed7NQgwq
+	xI4kJUgxaMnMNTwtbV7qPqAk+lV8dvd5iSf22DUvb9ThjBsmN9sV8RB39Q0Jmk0uGHwv4urxsUn
+	CZCb8Q/Ij4aamkVaARke/aEp2eNRP/WkTmarY8t79/g00dKyEjRKuXEeQg3qYIcubilS3M0oJOt
+	/Qjd7fU7J0HlZF5sLDaM0/tahvWrpP8wer9SrQuJmtuloLnCQdpEkUAppWaLb2ELxuTSD643WFJ
+	uCyV0e7Jik/wfVRtfvkhkXqnbz
+X-Received: by 2002:a05:6000:1445:b0:4a6:5a2a:f5a3 with SMTP id ffacd0b85a97d-4ea7ad5e69amr745351f8f.3.1797376950488;
+        Tue, 15 Dec 2026 15:22:30 -0800 (PST)
+Received: from fw13.fritz.box (62-178-148-172.cable.dynamic.surfer.at. [62.178.148.172])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3280b0sm1559812f8f.39.2026.12.15.15.22.29
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 15:22:30 -0800 (PST)
+From: =?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>
+To: Mark Brown <broonie@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Daniel Mack <daniel@zonque.org>,
+	Haojian Zhuang <haojian.zhuang@gmail.com>,
+	Robert Jarzmik <robert.jarzmik@free.fr>,
+	linux-spi@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: Re: [PATCH ipsec v4 1/2] xfrm: advance the route generation when
- policies are removed
-Message-ID: <ayHLaDK1OWAzQZt1@krikkit>
-References: <cover.1796810617.git.ralf@mandelbit.com>
- <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com>
- <ayFWqb2CbFa7azzv@krikkit>
- <20261215163012.1029849-1-ralf@mandelbit.com>
+	=?UTF-8?q?Christoph=20M=C3=BCllner?= <christophm30@gmail.com>
+Subject: [PATCH] spi: pxa2xx: Load idma64 before the platform driver
+Date: Wed, 16 Dec 2026 00:22:27 +0100
+Message-ID: <20261215232227.2415847-1-christophm30@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -135,31 +103,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261215163012.1029849-1-ralf@mandelbit.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-2026-12-15, 17:30:10 +0100, Ralf Lici wrote:
-> So for v5 my plan is: __xfrm_policy_unlink itself advances the
-> generation when it unlinks an output policy, as only output policies
-> decide which routes get cached. The IPv4 bump is a plain atomic
-> increment, so it stays inline, and the IPv6 one always goes through the
-> work item, which can be queued under the policy lock and from the timer.
-> Insert does the same for the policy it links. The callers in process
-> context then flush the work after dropping the lock, so that IPv6 routes
-> are still invalidated by the time they return.
-> 
-> Nicolas, with that, there is nothing left for a caller to choose, so I'd
-> rather not add the bool. A caller that forgets to flush the work only
-> delays the invalidation until the work runs, as for the timer, instead
-> of losing it. I'll state this in the __xfrm_policy_unlink's kdoc.
-> 
-> This also keeps the FIB walk out of xfrm_policy_lock, as Sashiko
-> suggested on this version.
+On Intel LPSS, the DMA channels of the SPI controller come from idma64.
+If both drivers are modules, spi-pxa2xx-platform may probe the controller
+before idma64 is loaded. As it requests the DMA channels only when it
+probes, the controller then stays in PIO mode:
 
-Ok, I think this could make sense. But please write the commit message
-in a much clearer way, it took me a while to parse this (also the
-commit message for v4).
+  pxa2xx-spi pxa2xx-spi.5: no DMA channels available, using PIO
 
+This happens on every boot of a Huawei MateBook 16s (CREF-XX) with the
+Fedora kernel: spi-pxa2xx-platform is loaded from the initramfs, and
+idma64 about three seconds later from the root file system.
+
+In PIO mode the interrupt handler can't keep the Tx FIFO filled. On this
+machine a loopback transfer takes about 4.5 us per byte at 5 MHz as well
+as at 10 MHz, so at 10 MHz the clock is stopped for most of the time. With
+DMA it takes 0.8 us per byte at 10 MHz, which is the time on the wire.
+
+The fingerprint reader of this laptop (Goodix GDIX51C0) needs the DMA
+mode: it drops the end of a reply that is read with pauses or at less
+than about 4 MHz.
+
+intel-lpss has a soft dependency on idma64, but this has no effect if
+intel-lpss is built-in, as e.g. in the Fedora kernel. So other machines
+with an LPSS SPI controller are probably affected, too.
+
+Add idma64 to the soft dependencies of spi-pxa2xx-platform, so that it is
+loaded first and gets added to the initramfs, too.
+
+Signed-off-by: Christoph Müllner <christophm30@gmail.com>
+---
+Tested with 7.4-rc5 and the Fedora config on a MateBook 16s: no PIO
+message any more, and the reader works.
+
+The times per byte were measured with spidev and SPI_LOOP, 4000 bytes per
+transfer (PIO forced by binding pxa2xx-spi.5 while idma64.5 was unbound):
+
+          DMA      PIO
+ 1 MHz   8.06 us  8.02 us
+ 5 MHz   1.63 us  4.52 us
+10 MHz   0.80 us  4.47 us
+
+The data was correct in all cases.
+
+ drivers/spi/spi-pxa2xx-platform.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/spi/spi-pxa2xx-platform.c b/drivers/spi/spi-pxa2xx-platform.c
+index f59079824520..f58c67b8d047 100644
+--- a/drivers/spi/spi-pxa2xx-platform.c
++++ b/drivers/spi/spi-pxa2xx-platform.c
+@@ -215,4 +215,4 @@ MODULE_DESCRIPTION("PXA2xx SSP SPI Controller platform driver");
+ MODULE_LICENSE("GPL");
+ MODULE_IMPORT_NS("SPI_PXA2xx");
+ MODULE_ALIAS("platform:pxa2xx-spi");
+-MODULE_SOFTDEP("pre: dw_dmac");
++MODULE_SOFTDEP("pre: dw_dmac idma64");
+
+base-commit: 10eb184050eeae1661a69eb59b8094633d1a9e94
 -- 
-Sabrina
+2.56.1
+
