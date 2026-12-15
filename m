@@ -1,102 +1,141 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339670;
-	b=BLhuplBzn1E2Z+gzQw0ZAeHC7+lUxxmizwfy2mZJQls8qfXeq9A6ut1XsMj/2Pn4V7eL
-	 DtgGzjffe/7BmptMyKWtGmI1nRmOEwWkUfra3vachc+MqEBYVHvg+44YuWcvikD9Gaxyn
-	 YkDPSh0IjnR0GSa6Jy1NMoNpMJ2bFzv4JFSHJW6SGGv+7mEfTcOnrepj93d6BEJtH1Zoz
-	 T4y8VG3BE3FVRqvd1/guwx2d702vd92+D2mZSiA/OfvEq7V8dTczHOSNPneBnKMojjWgJ
-	 +uqrd3AI/dvTyv3J3wp6Xhf2McsHMhGDWruFpyZ5FasMNEHvdQzdJcoIeAm85q8enUA==
+	t=1797339755;
+	b=vcF6MtEyG6gMOKZlGHDRRYOXQQcjoM+ZvyKyijlTA3DaHWSShFVEz41XY2ncWI5vvyDe
+	 oDFSAyZ/4nnjszR5f7jjIxBepaJtdZvYAP6HiRR+C0pQuM5Lfz/HHuhxB0W7fWy7+/uC5
+	 1eunu5P1bV61nABNRFr8JZG2lqc9EohESDjHOKbw3gY4TSdTPfhoKB+vvzTV2ggAxOtsf
+	 HnK/xJJjWyLH1NdPcVxa0hT/rtT893irwzXY7jiEtjyagrIUofJgq7u5wJVzVUXhQsQs1
+	 XhMCtgfIiPmI0aXbEi2UjcZ0RNqP3v2g+37SmdXXRdmQ9nKywnzFcOUBdyUV74o3jzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339670;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=II7YcOjGAY63NO3s2oBax+gDmewnntP5aWOOa0yNnJI=;
-	b=QHHYSVCSfxVGq+qxdqe1BZCCB9iMPVPVtk8/sLwGw0QhzRAr/TT4YfMtvlax6mAJHg70
-	 LR5mm5PsNdXKl6WV7YbWtB1JuhF0K62visbPJubeuhVqbtL9iLw7XqFKyCURhT5rolaz0
-	 OqsOQ1yHN16aBgZksCLChEmag357DX4IlqOCAtr8Ygho7FBdyp80Zwhh1saG1JAnalpsF
-	 u8+jsr9BDJbcRvKCOFg3p6pWsEYVdVV/ZLfN/LwHBzXoECMVBAustXSryzQUCGpZAJxea
-	 /IHhSJ70IeIg7ztPPyu0sfjWBerWMU8KJtO77VhvfQFxiNcFc+PKhJioCHw8E95xS1g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339755;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=uFowEm92RMk6KBePYiDU42dOnmA3j65l/EByt12Vp3M=;
+	b=zgtNy3qOcu0I9wcBmRUNgm9BcuWplOmIactD0oO7z6Rtypb54RrhrlOUaQNxh6syTu8P
+	 flGtcWUbD43X3WfzFWRkiT+obkxXnNvq4G411WrELsTMbFj2b6yjAA3AldLsiNf/VZF8q
+	 4DB4U9gZF8AzynmerfJwNoymv98ZYujNM/LqQS7TN5txOGo80GW7Xr1eLC/lAKHUP3/AL
+	 pLRGp0x0fky6iVI+25m27zCEo3Tcy88E3bwbWwJTZwQ7H9dDDtUonuIlST8lY0JzPdOvl
+	 3RnAb9r3uN6yXofhuAalGk32BOmBsJwKaMTcbcSkHfIoP4nyV8y3SR3xMYcFaVy9i2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YtJNdSLK;
-	arc=none smtp.remote-ip=209.85.128.42
-Received: from mail-wm1-f42.google.com (mail-wm1-f42.google.com [209.85.128.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bp7jShYf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC3F9606A321
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:01:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC3F9606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 159B6606A31D;
+	Tue, 15 Dec 2026 13:02:35 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=YtJNdSLK
-Received: by mail-wm1-f42.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso6881865e9.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:01:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797339668; x=1797944468; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=II7YcOjGAY63NO3s2oBax+gDmewnntP5aWOOa0yNnJI=;
-        b=YtJNdSLKK84f7MgjWzswGyRNu0nkOWdi78gPorVy/d/I0MZTaYNNUY7OCacruLGGWd
-         EWVkDsFp97TB3bngF+30WkvSqc07aC0tTh/NIoFYtg7/bzPiRz3r4/2tFaWSpAH+YE6T
-         NR1zR6Jr5qbex0mFvG0CSoiAzkRS2hzdIsxDhc9Stpw3PKKMFD4L4ZmDUE8wUCgUeXy5
-         cXTnBoppYD3KoU8FYEtl+bMUvnG3hC6pstKifamiJMNqUXnFdfcB25NzioiNbFfeXXal
-         4mIn0IqigNvf8J21tKbJs9RYZE9ZXCiVcHB/SINS02LJZNd42xtnheEtDdAFYLBRiBin
-         T6oA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797339668; x=1797944468;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=II7YcOjGAY63NO3s2oBax+gDmewnntP5aWOOa0yNnJI=;
-        b=aloxiocDclzVdHA2/c66S5tl4rmh3v2KB8UccSI/adoVRg6EFUBOnpp/2df/w3K+xC
-         x3oSvckhwuN1eSMRupxIvLihfacE3qxjcmlEEgs8Y3MocDaWcl6iPnxdJZlaDE2k1HeE
-         l+JsPdT8VBRFUEqEauFy0ajYLIvJFEY8QTn/iwXjHvVqj0vzRu9X1jJI996EgM30usL7
-         46fGrZFo1/2Ad77T0bZDcoUgWKKqew1XIXXjyE5DueT8vwrw0XM+RPO6ex2CuwNDxg30
-         Bn+h+wZzKuQNSl4WhQYhlNkslP+W9gFdR9/xaVjx9/6EQGduzcPTIsAEb5s1ve5dRava
-         lF5A==
-X-Gm-Message-State: AB4q+uHzOQei1ulg/KLRpuxhSsDGaagO76La/cqyPaJ4Nen5PYN3WXh3
-	of96uUuVkDwSraitSJqNnVAIpSEWZODfOCJng7y+0SDKQaMlniCzFEYqt5QKmM7n2ps=
-X-Gm-Gg: AZFdTZewX4gRPEKaroUKGSTFsH8YNWIDn2cQj5Q/giMfe4TNF7IxXV1eOI0Cs4mZpUH
-	P890qxWrzKbgx8EU32HaKpc8yjESBSN17SebT4P+n/f8TAlOA5K2z5roITagyuqPZjQdEI4hZgd
-	cQfVynlsNDt5Lmt8LOTitHsdYKvy5EIQVpHirvb3QcXSmNvOpzOEvkEJwBKuesPiu4/dHskIksv
-	bpzkwf9h1nnL/FpVSC7YhhbZ9mzdzstvtlAvdTWjW0P731+H9zFXg/25PImb6sF9Eu3xdoD+nNs
-	aCuu+NS+2l1oYwU+p341S4RRG8MuNzhnoB9voBZdq2eBX8O/6JARMF8HlnsLJuttnQLchrMzk5f
-	N7VnWPNZGcMGMDAgICSd/f3xkjiERTcdvYSH0bXaqhmCsMbND5riA8yqyQ5Lh1PzadPeWlpgIrD
-	oHfmX9Sac8MIptLFoR7xbq18Xr9pUSwWmInVF6e+YFaY6Yauf156FCV5VmNndtk9yUHlYqzuX5I
-	6lDy4cTgvYDbVQ1YgESJSOhDSWSsRZbJllzbldZKHuuymIJc1mHl4LIqS+cpsoYl3q0QB50dJna
-	Gkn27FjeGuFmaCqcpET87Euk0NYlLHTGUOETNSciA4XUFx3aiP/pEPdCSE81l4fJ3tS3f++Z/CK
-	PQ1ha/ahJUOwt
-X-Received: by 2002:a05:600c:4686:b0:4bd:8248:bb01 with SMTP id 5b1f17b1804b1-4bd8248bc8fmr106798525e9.20.1797339667612;
-        Tue, 15 Dec 2026 05:01:07 -0800 (PST)
-Received: from pathway.suse.cz (nat2.prg.suse.com. [195.250.132.146])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfc2144sm46080475e9.8.2026.12.15.05.01.06
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 05:01:07 -0800 (PST)
-Date: Tue, 15 Dec 2026 14:01:04 +0100
-From: Petr Mladek <pmladek@suse.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: linux-kernel@vger.kernel.org,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	Tony Lindgren <tony.lindgren@linux.intel.com>, kernel-team@fb.com,
-	Joel Granados <joel.granados@kernel.org>, printk@lists.linux.dev,
-	Breno Leitao <leitao@debian.org>,
-	Xuanqiang Luo <xuanqiang.luo@linux.dev>, kernel-team@meta.com
-Subject: Re: [PATCH v9 08/18] printk: Add synchronisation for concurrent
- console state changes
-Message-ID: <ayE6EKwD0RpJlxaM@pathway.suse.cz>
-References: <cover.1796617059.git.chris@chrisdown.name>
- <94ea2351bc9fef9ac069d6b842f14af4597b627c.1796617059.git.chris@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bp7jShYf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBBA11F00936;
+	Tue, 15 Dec 2026 13:02:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797339754;
+	bh=uFowEm92RMk6KBePYiDU42dOnmA3j65l/EByt12Vp3M=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=bp7jShYfhJWLJsjgREo390C3MRCQ4F/cUCi/U0FLzLGb5R26k6Q7cV2N7UN09tG9z
+	 G6qlOCS7K/NiSXJ8iTqtrOIhDNxIEEfOm9zXNZMu+DWiiAg7v6ItczXhiRjiA9vgAA
+	 N2mD7oTkVUnwFOO4fmPBR91yWQbAHkCwFdIj+2I2rJyk+KWGKFY866SnknBNbL94z1
+	 ch2cDL95Q/+4miMVFmpO/XRT2ow8vPFKyWiNkwTpoQcb0ccmJYG8AV2OiSnzoimRad
+	 7dXKJYQkrlaZU02CV8COJeUjcaRV1afImGUi/lELrXrVVD26jsSbr3Ey/IvetDNWTF
+	 mwDNjvAS+Fs+g==
+Message-ID: <b80df8df8f3b362ba516f0fe86c5a4bd9b166c6e.camel@kernel.org>
+Subject: Re: [PATCH v5 1/9] filelock: move nfsd's delegation bloom filters
+ into file locking
+From: Jeff Layton <jlayton@kernel.org>
+To: Tianyi Chen <hi@tychen.cc>, Hungyu Lin <dennylin0707@gmail.com>
+Cc: cel@kernel.org, alex.aring@gmail.com, viro@zeniv.linux.org.uk, 
+	brauner@kernel.org, jack@suse.cz, tytso@mit.edu, adilger.kernel@dilger.ca, 
+	libaokun@linux.alibaba.com, ojaswin@linux.ibm.com, ritesh.list@gmail.com, 
+	yi.zhang@huawei.com, neil@brown.name, okorniev@redhat.com,
+ dai.ngo@oracle.com, 	tom@talpey.com, rostedt@goodmis.org,
+ mhiramat@kernel.org, 	mathieu.desnoyers@efficios.com, mjguzik@gmail.com,
+ zhaogongyi@bytedance.com, 	linux-fsdevel@vger.kernel.org,
+ linux-nfs@vger.kernel.org, 	linux-ext4@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, 	linux-kernel@vger.kernel.org
+Date: Tue, 15 Dec 2026 08:02:30 -0500
+In-Reply-To: <179733587047.496706.13511428046225938253@tychen.cc>
+References: <20261215081231.96219-1-dennylin0707@gmail.com>
+	    <20261215081231.96219-2-dennylin0707@gmail.com>
+	 <179733587047.496706.13511428046225938253@tychen.cc>
+Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
+ keydata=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
+ QZIQXVeAA+smfTT0tDrisj1U5x6ZB9b3nBg65kc=
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,63 +145,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <94ea2351bc9fef9ac069d6b842f14af4597b627c.1796617059.git.chris@chrisdown.name>
 
-On Sun 2026-12-06 20:25:18, Chris Down wrote:
-> The syslog actions SYSLOG_ACTION_CONSOLE_OFF and
-> SYSLOG_ACTION_CONSOLE_ON currently run without any locking. This creates
-> a race condition if two processes attempt to toggle the console state
-> simultaneously.
-> 
-> This race has existed for donkey's years, and it can already lose the
-> saved loglevel, as shown below. Upcoming changes will introduce a second
-> piece of state (saved_ignore_per_console_loglevel) to be saved and
-> restored, which would be lost in the same way.
-> 
-> SYSLOG_ACTION_CONSOLE_OFF and SYSLOG_ACTION_CONSOLE_ON are only reached
-> through the syslog() syscall, so they run in user context. That context
-> is allowed to sleep, so acquiring a mutex there is safe. We also already
-> make use of syslog_lock in SYSLOG_ACTION_SIZE_UNREAD and
-> SYSLOG_ACTION_READ, so this is consistent.
-> 
-> --- a/kernel/printk/printk.c
-> +++ b/kernel/printk/printk.c
-> @@ -1900,16 +1900,20 @@ int do_syslog(int type, char __user *buf, int len, int source)
->  		break;
->  	/* Disable logging to console */
->  	case SYSLOG_ACTION_CONSOLE_OFF:
-> +		mutex_lock(&syslog_lock);
->  		if (saved_console_loglevel == LOGLEVEL_DEFAULT)
->  			saved_console_loglevel = console_loglevel;
->  		console_loglevel = minimum_console_loglevel;
-> +		mutex_unlock(&syslog_lock);
->  		break;
->  	/* Enable logging to console */
->  	case SYSLOG_ACTION_CONSOLE_ON:
-> +		mutex_lock(&syslog_lock);
->  		if (saved_console_loglevel != LOGLEVEL_DEFAULT) {
->  			console_loglevel = saved_console_loglevel;
->  			saved_console_loglevel = LOGLEVEL_DEFAULT;
->  		}
-> +		mutex_unlock(&syslog_lock);
->  		break;
->  	/* Set level of messages printed to console */
->  	case SYSLOG_ACTION_CONSOLE_LEVEL:
+On Tue, 2026-12-15 at 20:57 +0900, Tianyi Chen wrote:
+> > +=09return jhash_3words(lower_32_bits(inode->i_ino),
+> > +=09=09=09    upper_32_bits(inode->i_ino),
+> > +=09=09=09    inode->i_generation, inode->i_sb->s_dev);
+>=20
+> I tried v5 on btrfs. Only the original got a recall, but the
+> snapshot copy hit deleg_blocked too. :) F_SETDELEG returned EAGAIN
+> on the copy and succeeded on a new file in the same snapshot.
+>=20
+> The original and its copy share s_dev, i_ino and i_generation.
+> Their filehandles differ in root_objectid (256 vs 257 here).
+>=20
+> I wonder if we can keep that distinction here.
+>=20
+>=20
 
-Note that the race can be fixed without any locking also by
-forcing the minimal loglevel via a global variable, see
-the POC at
-https://lore.kernel.org/all/axhNCyVB6UzOxJe9@pathway.suse.cz/
+Right. I tried to articulate that when I responded to the earlier
+version, but this is not unique enough.
 
-IMHO, the right approach is to avoid temporary manipulation of
-various loglevel values. Instead, we somehow need to define
-ordering between the various global requests to make the consoles
-quiet or noisy.
+I think instead of doing this, you should generate a filehandle for
+each entry and use that as the key. Some notes:
 
-That said, feel free to keep this patch in the patchset. We could
-rework it later when resolving conflicts with Xuanqiang's patch.
+1. nfsd will need to be switched to use the exportfs-fid-based key
+instead of a hash of the knfsd_fh.
 
-Best Regards,
-Petr
+2. When setting a delegation, you'll likely want to keep a copy of the
+filehandle in the file_lease struct, since trying to do allocations at
+lease break time is sketchy.
+
+I'd replace delegation_hash(inode) with an "encode fid, hash it, fall=20
+back to ino/gen on error" helper, called only from sleepable context,
+with the result cached in nfs4_file and file_lease. That fixes btrfs
+subvolumes (and anything else whose handle carries more than ino/gen)
+without making encode_fh run under a spinlock.
+
+--=20
+Jeff Layton <jlayton@kernel.org>
