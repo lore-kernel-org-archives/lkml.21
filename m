@@ -1,89 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355821;
-	b=vA3IgHwEixNKcYdJAV6rvKIYMb7BlTWZE6N6PYU8Ner7VjAzkXRxZvirntpdEQQKdmG1
-	 bJk5Q/t9NzF5oGpqrLNsdvG/AzotppHy3QEJitKIofzdKGLLi+vTh4YsTMM4b7UNFzdiB
-	 +k1DVQuYS7u8CwNMW/8aO/u0un72PprHD/p30iOGvyGHIsKe2wwUGzQ2QTp7/VoIGzCIz
-	 SQr0UMOOr+SLKjAB2ZylJGHh6wMXDZeyWygZSBiYKiy08tPCUb8dsa2JUu72M8fDDQOxD
-	 LGHsDPDeDF7YxLXi5vIoUifiItyCZL4mXLeTKF1vw+Qiso/2GtvW8vLryqimgil2wHA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355821;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=NSl6FzPTEq58lfAf0bucytefPlTDtqdh6yRukqdu4JA=;
-	b=oildatUydUahVrDLyj8LF9dfM3nxQNmph/nVah4IxCS4bauJcStQ4D/FUUFi653GWov3
-	 SpRNurVUv4v76YloZm8g5cWsDepHlWwvxVmsGNaxpwBeaF29ufM+XkzssV3o7xNZZ1dth
-	 y+HOC+vLLBNBpzKvYLtViCwhQ1jcg9S4n4bZeEAkcHyDzZLsSWlc9gHA1HgaYELFTe7zs
-	 PefhTBHhF11B4fhaTzZf1FH2in7F0P8iJ9N9ORhY4156t1iZ3uI1uMqnHwG8qKw/P9Fd8
-	 oyqkmics3xLHzTe2OsjXdJsR54z/tihdyee2YV4ihSbv0uW14SpbZ2fWTB8BR7+f9Qg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=WDEP6YQX;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797355859;
+	b=ondR5S31cWK6GqBLo90tqrLrbDo9loq5bW1gKMbIreyAanNDOT7+sEdDIdVWoGSzvkB3
+	 13vQR0+Yy0Qi7kNSdTsidiQgEWa40DixtfOz6TXszp3eS8DVyGkHQXQ1GXaZig66vuvz5
+	 Yugg7lo/9669A7Bt0DpdudNiaSdNp7HHUHPnlu6vSolQE4zj9xcYdcxcY2+fUtprvlj/3
+	 raNbjxa4Xv/lJIxNKO1hZFTRe9m7jGIWZQ3Til4zsjrRn42iaIXMxyProNNJ13vdLchWF
+	 uSMn0N06ZmD9y4jAYlIrxP3q2lGu5mdCY6D5nMoSui0SrAt1uJYCi2PuoKcP3UTBnKQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355859;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=EoAEdz3Jqsh9MXUAhqjm7Syf7wCYLsMe3KVjlmJzrk8=;
+	b=GuCR0YbpXB/0Ck4yp0cWxvjJwDGp+A/mgbCyZ23MvQUxWP8y08t34QsOk42QycKbbtYg
+	 2Spfxe7GzZEAJuJKmVjt2MQpuAXquGHin19lPiTjiXr+WUZYB6hsaBYY94j1Ed9/MnCmZ
+	 rNWPwukRsmTJ6CYfS1FjNqTzkT8KFGisIHTfpKzZSNpt9GV2OyFbnQuS06Rx61IEBYjcW
+	 tFyExGcWbz068AKHfxf7kEPMBQNdkE9aAhZMY5B2ayH3B9KOODPyIHCc5o0eYaSO+TUVQ
+	 a56nlseFTCSjFplFHbks8Pon7GSjxJT7BMxJTfSWqvUL2WwkaG4d4eRncsQKpeMRA2Q==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLOFNTK3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EC80606A31D;
+	Tue, 15 Dec 2026 17:30:58 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aLOFNTK3
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797355858;
+	b=1XY+z1pf1NtHg6MJ+xZDnB9ajA8zah4PDUnpKNkPchZZmgZIBSaCILaOmjGP57oF3MG8
+	 SzGloLlTeZ37PprbsY14d6rWEWmGlz/VSWDV5XITewYUEpeJlPDZEQqHGytRyzkeok4g1
+	 bkUMivQ8XbMpRYuVqDEXJ/IfIUBg3Xra7ucwqoUvGRIryIFOiBn+MC/G5F+hK8e8rOXLB
+	 DcrCu+ICAfMxcZdtvm8wTwUPeqgLJKN7DT6/1L+MCZkkhagkF5WiUVITTnigjKC5TnVwS
+	 D8fBk9/AFfOrmWK52FDvxyyFx5rWTd6BK7rfloZMmupTSXQG5THegVC072sbfsX8R0Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797355858;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=EoAEdz3Jqsh9MXUAhqjm7Syf7wCYLsMe3KVjlmJzrk8=;
+	b=kRRwNc5q/s4vFNpfpY5nThwXv6JcbCrjv8ODokSewPMKx74ZklBaBLY6JzqXntO4dCCc
+	 77wbbLOf3p8nq4cJtQUvlTuvElY7venhqttRdmS4eRfrzv/9NAnKqhm4IbPBkiMEJx2gp
+	 +ZgHrfvW5+vannUZePOtvlvFwwEind27/cCLCwYJr9Oq/lA7LF83NkKv6FklmTrIX47A0
+	 yU7MVKur+QWx4dVW4DtR8gmvvR6Mr5yx/OqpWcEIlSVhWFEdqt0kN8ksPmhmvWvIQmRNo
+	 4wzKiNkoMNzLRUcj9dHgMeOXr3vbz8hjlZxi5AocwbL510YR0Z3ng/4VnV3Q2PAR29Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A401606A32C
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:30:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A401606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=WDEP6YQX
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so729584f8f.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:30:21 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797355820; x=1797960620; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
-         :content-language:from:references:cc:to:subject:user-agent
-         :mime-version:date:message-id:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=NSl6FzPTEq58lfAf0bucytefPlTDtqdh6yRukqdu4JA=;
-        b=WDEP6YQXwiDJJpKY7px64g5SnlfcfbvAbEM2pW+hvikuODCFxA/n2BMqf6j7LnateL
-         lAE0c9je3NyNA8mZCLBWMCRJA+3SerC/6b4ZsA1/BnOWH+Sdg0KSIRA1T2fwHx1BH7lB
-         b/RJVZJNCbuLpnOCwjhMDyUVGtBZqVpb50XHwdaE+gGEaVz/zRdxwmjnwZjtgQpXWnSB
-         AvtndAoF/76GTCcT2PWVpW/n62NNnQqQYLGcW9eJ6cRyNsiQKG0MQw9seNqQBUiOAov9
-         m2zvuKbwq3GAUA5Hrbic3UEkz8awrYulS9m/3X8vFU+FI9HcnjzyN0UKGLAXcr8r1yhe
-         eVXg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797355820; x=1797960620;
-        h=content-transfer-encoding:content-type:in-reply-to:autocrypt
-         :content-language:from:references:cc:to:subject:user-agent
-         :mime-version:date:message-id:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=NSl6FzPTEq58lfAf0bucytefPlTDtqdh6yRukqdu4JA=;
-        b=PtTmzhhwEbZsNl7pqY5bBJhKlcTDqxTL+RrkW1XTqcwi3tsaYiPYX3ky9qkaZUePoP
-         LWQ5RKTRhuIIiJJEoHIZqwP1YLfmnb3I1zN1h0DrIvlzROArRU10VxLrSkirLHK9EM4+
-         4T9aSamSLNKEo7GaEhOLRRvo2h4g0/jPo0DpQahKiJ8MrwHPVBI4Zric/CJinjcAm4+7
-         lU0it3VyDwudZ0fx4tPf5TNJyu6v9+/MbeuHHeJ9vaA3zqPqRxkhA4tyekO9pz0ejFYj
-         pxFiM6ZMawYm1aomA+pVNYMIHNZn1mvezjgkfIffyI28Q/C/tHwQKrrCAWm609Kbhj4C
-         1Vhw==
-X-Forwarded-Encrypted: i=1; AL+hErGLTOMLWnpLkcfhTyvTmPY87uDGttc2K+AoXZ8rkT1CFbsZv9dwGseE8dzFxiilBZqsE+EhCOqCxlWoH04=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFKrfToVQcYjDsRAxNzukXlzru7BRa5i2eKCqPtaWzrmzaV0MwS
-	BDw9YVlleo6or/dMeJNsdbw54qGNFs8QtypvJzZqQs5GxBr8RPbA4PMoztAKPi6V8Ac=
-X-Gm-Gg: AZFdTZe1y28/7ppvRZP6V3qeutuRvfbgdUqJw2uyR6jje36zphch2hp80rknlqaMHA0
-	79SUucGCtzP7chqoB1YR8Bv+hz46tw1KsU5jEj/TpbOw9zhSowY1ByHqWYwNfXhL22NWLkAeHHs
-	BXR9JA0U7NqTgoCVJiF+AEXtc4bCNmRVK8Eja70G7SmhmHx5XdPWwjS9TiFfUlCl5MAKP6k/4zm
-	m3Lw4jivSSDSI9rnMMUzQhf+VzFIQsF2ruOE8aLLPVmRSTuvnSiMGFkTLkWv2Jh8feD0vK90Pu7
-	zuWgJCxKTPR+nruNcmmhanwYT7SeA3ZF7EjqVsXpIqopt4OGHco9wUzps/luxkk6RurHzcN8tlf
-	2RQdXpD2a4yfgovN1Xkm4fzv+CxplMu+Jw5ATNGjFK4GddkIB0vz6WbjqeTW3ismjFi0rlsJoES
-	C1qSr3AAnR7s7c/65W83hTsrMe5ZUswb9OAt92irm8hmTQuqsFOBLMVjAZwK99PzvOXoCC7GlqO
-	1XTntOm+4fqlyCTobq/CyjN42rqIDqIV+bzJud6P00SB5s2Um09dNWMjf78KpXQn1Zz00Pz8Taj
-	MSo1IiLpdPNoHkKC1p+FK50m28nv0BA87R+b1G+5OqWJQ8e553Ln0GOR0X2uCRd3oZWz5M5BAVZ
-	6KByTeOlvAwJXsm2+2D0J
-X-Received: by 2002:a05:6000:2908:b0:4e4:93e9:6bbe with SMTP id ffacd0b85a97d-4e55a6e4bb5mr18810591f8f.33.1797355819685;
-        Tue, 15 Dec 2026 09:30:19 -0800 (PST)
-Received: from [192.168.0.20] (nborisov.ddns.nbis.net. [85.187.216.251])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e42947bsm4888615f8f.16.2026.12.15.09.30.17
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 09:30:19 -0800 (PST)
-Message-ID: <77408748-ac8d-4d18-8a51-a394eac53d62@suse.com>
-Date: Tue, 15 Dec 2026 19:30:17 +0200
+	by smtp.kernel.org (Postfix) with ESMTPS id 2E5951F00936;
+	Tue, 15 Dec 2026 17:30:58 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797355858;
+	bh=EoAEdz3Jqsh9MXUAhqjm7Syf7wCYLsMe3KVjlmJzrk8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=aLOFNTK3sFPpKDRnW0akhEqBIvrHb1IJBwD4cXBxytoFcELAWfWgWpcn3tovTnT0o
+	 2+gDouA/MCVR8myt7X7Ld1aZqIgVsmBkGfmx+Rd0VUPPzTob14uf0vg7A9UONkDzn6
+	 U14DQXr7cJiAAVGXz3SBFk9IXjZ/Qf84jnFFlJBh48T/7b4jpHp3LVDXBicUzsVbiQ
+	 vJrGGj7yivg9mEbnNsggJDII9AoSEgbOsnxY6UwU2zqz/AMlthYW+xwk86qofRQ7yK
+	 tBGD5o4CP9vti0d0b4VNbYM9I+C6InZmg/kRSm5LpgxDyNYMfU1FlgtBaFpB4fkiRl
+	 S38/sCYRwE60Q==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 89E4E5428E;
+	Tue, 15 Dec 2026 17:30:57 +0000 (UTC)
+From: =?utf-8?q?Andr=C3=A9_Jerleke_via_B4_Relay?= <devnull+andre.nadox.se@kernel.org>
+Date: Tue, 15 Dec 2026 18:30:56 +0100
+Subject: [PATCH] thunderbolt: icm: Keep the domain powered while an event
+ is handled
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,201 +83,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 6/8] KVM: TDX: Document KVM_TDX_GET_QUOTE
-To: Peter Fang <peter.fang@intel.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Sean Christopherson <seanjc@google.com>, Paolo Bonzini <pbonzini@redhat.com>
-Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
- Borislav Petkov <bp@alien8.de>, x86@kernel.org,
- "H. Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org,
- linux-coco@lists.linux.dev, kvm@vger.kernel.org,
- Xu Yilun <yilun.xu@linux.intel.com>, Jason Gunthorpe <jgg@nvidia.com>,
- Tony Lindgren <tony.lindgren@linux.intel.com>, Chao Gao
- <chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>,
- Binbin Wu <binbin.wu@linux.intel.com>, Sohil Mehta <sohil.mehta@intel.com>,
- Adrian Hunter <adrian.hunter@intel.com>,
- Kishen Maloor <kishen.maloor@intel.com>,
- Elena Reshetova <elena.reshetova@intel.com>
-References: <20261204182022.324230-1-peter.fang@intel.com>
- <20261204182022.324230-7-peter.fang@intel.com>
-From: Nikolay Borisov <nik.borisov@suse.com>
-Content-Language: en-US
-Autocrypt: addr=nik.borisov@suse.com; keydata=
- xsFNBGcrpvIBEAD5cAR5+qu30GnmPrK9veWX5RVzzbgtkk9C/EESHy9Yz0+HWgCVRoNyRQsZ
- 7DW7vE1KhioDLXjDmeu8/0A8u5nFMqv6d1Gt1lb7XzSAYw7uSWXLPEjFBtz9+fBJJLgbYU7G
- OpTKy6gRr6GaItZze+r04PGWjeyVUuHZuncTO7B2huxcwIk9tFtRX21gVSOOC96HcxSVVA7X
- N/LLM2EOL7kg4/yDWEhAdLQDChswhmdpHkp5g6ytj9TM8bNlq9I41hl/3cBEeAkxtb/eS5YR
- 88LBb/2FkcGnhxkGJPNB+4Siku7K8Mk2Y6elnkOctJcDvk29DajYbQnnW4nhfelZuLNupb1O
- M0912EvzOVI0dIVgR+xtosp66bYTOpX4Xb0fylED9kYGiuEAeoQZaDQ2eICDcHPiaLzh+6cc
- pkVTB0sXkWHUsPamtPum6/PgWLE9vGI5s+FaqBaqBYDKyvtJfLK4BdZng0Uc3ijycPs3bpbQ
- bOnK9LD8TYmYaeTenoNILQ7Ut54CCEXkP446skUMKrEo/HabvkykyWqWiIE/UlAYAx9+Ckho
- TT1d2QsmsAiYYWwjU8igXBecIbC0uRtF/cTfelNGrQwbICUT6kJjcOTpQDaVyIgRSlUMrlNZ
- XPVEQ6Zq3/aENA8ObhFxE5PLJPizJH6SC89BMKF3zg6SKx0qzQARAQABzSZOaWtvbGF5IEJv
- cmlzb3YgPG5pay5ib3Jpc292QHN1c2UuY29tPsLBkQQTAQoAOxYhBDuWB8EJLBUZCPjT3SRn
- XZEnyhfsBQJnK6byAhsDBQsJCAcCAiICBhUKCQgLAgQWAgMBAh4HAheAAAoJECRnXZEnyhfs
- XbIQAJxuUnelGdXbSbtovBNm+HF3LtT0XnZ0+DoR0DemUGuA1bZAlaOXGr5mvVbTgaoGUQIJ
- 3Ejx3UBEG7ZSJcfJobB34w1qHEDO0pN9orGIFT9Bic3lqhawD2r85QMcWwjsZH5FhyRx7P2o
- DTuUClLMO95GuHYQngBF2rHHl8QMJPVKsR18w4IWAhALpEApxa3luyV7pAAqKllfCNt7tmed
- uKmclf/Sz6qoP75CvEtRbfAOqYgG1Uk9A62C51iAPe35neMre3WGLsdgyMj4/15jPYi+tOUX
- Tc7AAWgc95LXyPJo8069MOU73htZmgH4OYy+S7f+ArXD7h8lTLT1niff2bCPi6eiAQq6b5CJ
- Ka4/27IiZo8tm1XjLYmoBmaCovqx5y5Xt2koibIWG3ZGD2I+qRwZ0UohKRH6kKVHGcrmCv0J
- YO8yIprxgoYmA7gq21BpTqw3D4+8xujn/6LgndLKmGESM1FuY3ymXgj5983eqaxicKpT9iq8
- /a1j31tms4azR7+6Dt8H4SagfN6VbJ0luPzobrrNFxUgpjR4ZyQQ++G7oSRdwjfIh1wuCF6/
- mDUNcb6/kA0JS9otiC3omfht47yQnvod+MxFk1lTNUu3hePJUwg1vT1te3vO5oln8lkUo9BU
- knlYpQ7QA2rDEKs+YWqUstr4pDtHzwQ6mo0rqP+zzsFNBGcrpvIBEADGYTFkNVttZkt6e7yA
- LNkv3Q39zQCt8qe7qkPdlj3CqygVXfw+h7GlcT9fuc4kd7YxFys4/Wd9icj9ZatGMwffONmi
- LnUotIq2N7+xvc4Xu76wv+QJpiuGEfCDB+VdZOmOzUPlmMkcJc/EDSH4qGogIYRu72uweKEq
- VfBI43PZIGpGJ7TjS3THX5WVI2YNSmuwqxnQF/iVqDtD2N72ObkBwIf9GnrOgxEyJ/SQq2R0
- g7hd6IYk7SOKt1a8ZGCN6hXXKzmM6gHRC8fyWeTqJcK4BKSdX8PzEuYmAJjSfx4w6DoxdK5/
- 9sVrNzaVgDHS0ThH/5kNkZ65KNR7K2nk45LT5Crjbg7w5/kKDY6/XiXDx7v/BOR/a+Ryo+lM
- MffN3XSnAex8cmIhNINl5Z8CAvDLUtItLcbDOv7hdXt6DSyb65CdyY8JwOt6CWno1tdjyDEG
- 5ANwVPYY878IFkOJLRTJuUd5ltybaSWjKIwjYJfIXuoyzE7OL63856MC/Os8PcLfY7vYY2LB
- cvKH1qOcs+an86DWX17+dkcKD/YLrpzwvRMur5+kTgVfXcC0TAl39N4YtaCKM/3ugAaVS1Mw
- MrbyGnGqVMqlCpjnpYREzapSk8XxbO2kYRsZQd8J9ei98OSqgPf8xM7NCULd/xaZLJUydql1
- JdSREId2C15jut21aQARAQABwsF2BBgBCgAgFiEEO5YHwQksFRkI+NPdJGddkSfKF+wFAmcr
- pvICGwwACgkQJGddkSfKF+xuuxAA4F9iQc61wvAOAidktv4Rztn4QKy8TAyGN3M8zYf/A5Zx
- VcGgX4J4MhRUoPQNrzmVlrrtE2KILHxQZx5eQyPgixPXri42oG5ePEXZoLU5GFRYSPjjTYmP
- ypyTPN7uoWLfw4TxJqWCGRLsjnkwvyN3R4161Dty4Uhzqp1IkNhl3ifTDYEvbnmHaNvlvvna
- 7+9jjEBDEFYDMuO/CA8UtoVQXjy5gtOhZZkEsptfwQYc+E9U99yxGofDul7xH41VdXGpIhUj
- 4wjd3IbgaCiHxxj/M9eM99ybu5asvHyMo3EFPkyWxZsBlUN/riFXGspG4sT0cwOUhG2ZnExv
- XXhOGKs/y3VGhjZeCDWZ+0ZQHPCL3HUebLxW49wwLxvXU6sLNfYnTJxdqn58Aq4sBXW5Un0Q
- vfbd9VFV/bKFfvUscYk2UKPi9vgn1hY38IfmsnoS8b0uwDq75IBvup9pYFyNyPf5SutxhFfP
- JDjakbdjBoYDWVoaPbp5KAQ2VQRiR54lir/inyqGX+dwzPX/F4OHfB5RTiAFLJliCxniKFsM
- d8eHe88jWjm6/ilx4IlLl9/MdVUGjLpBi18X7ejLz3U2quYD8DBAGzCjy49wJ4Di4qQjblb2
- pTXoEyM2L6E604NbDu0VDvHg7EXh1WwmijEu28c/hEB6DwtzslLpBSsJV0s1/jE=
-In-Reply-To: <20261204182022.324230-7-peter.fang@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-icm-rpm-v1-1-1d8cea17ed08@nadox.se>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMywqAIBCF4VeJWSekkEqvEi3MxpqgC1oRiO+e1
+ fKD/5wIAT1hgKaI4PGiQNuawcsC7GTWERkN2SAqIbngNSO7ML8vjBuFwiqpnZaQ692jo/t7arv
+ f4exntMc7h5QeXoSohmsAAAA=
+X-Change-ID: 20261215-icm-rpm-1a7e2c768f86
+To: Andreas Noever <andreas.noever@gmail.com>, 
+ Mika Westerberg <westeri@kernel.org>, 
+ Yehezkel Bernat <YehezkelShB@gmail.com>
+Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Andr=C3=A9_Jerleke?= <andre@nadox.se>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797355857; l=3246;
+ i=andre@nadox.se; s=20261214; h=from:subject:message-id;
+ bh=HGcYPBW8d0240gbE7n1bTRkAqdpLkHgyexOJBGDWlHU=;
+ b=xL4HLE5HQqqzhj96XCYsvhWKTSbJogwN+k4DBescw0m7rE8pthTTiORcx67Z1880R5q2GvHTw
+ 5Wi/8+Bg71tB0M81X0vh3ceetPVcyJUPvCHA+dcc9ez7sktwI2wwITS
+X-Developer-Key: i=andre@nadox.se; a=ed25519;
+ pk=zdBmHvbvz6IHNfuYxvu6VS/9FTpJ+Am188Habh4YLsQ=
+X-Endpoint-Received: by B4 Relay for andre@nadox.se/20261214 with
+ auth_id=1879
+X-Original-From: =?utf-8?q?Andr=C3=A9_Jerleke?= <andre@nadox.se>
+Reply-To: andre@nadox.se
 Content-Transfer-Encoding: 8bit
 
+From: André Jerleke <andre@nadox.se>
 
+icm_handle_notification() runs from the domain workqueue and sends
+requests to the ICM, for example icm_ar_get_route() when a device is
+connected. It doesn't hold a runtime PM reference, and
+icm_fr_device_connected() only takes one for the parent switch after
+get_route() has returned. So the NHI can runtime suspend while that
+request is still queued. tb_domain_runtime_suspend() then calls
+tb_ctl_stop() with the request in the queue:
 
-On 4.12.26 г. 20:18 ч., Peter Fang wrote:
-> Document the KVM_TDX_GET_QUOTE command, which lets userspace request
-> DICE-based Quotes from the TDX module, without using a Quoting Enclave
-> on the host.
-> 
-> Signed-off-by: Peter Fang <peter.fang@intel.com>
-> ---
-> v3:
->   - New patch based on the redesigned Quote generation path.
-> ---
->   Documentation/virt/kvm/api.rst           | 21 ++++++-----
->   Documentation/virt/kvm/x86/intel-tdx.rst | 47 +++++++++++++++++++++++-
->   2 files changed, 58 insertions(+), 10 deletions(-)
-> 
-> diff --git a/Documentation/virt/kvm/api.rst b/Documentation/virt/kvm/api.rst
-> index e95c9cda085d9..f6418e91aa3e4 100644
-> --- a/Documentation/virt/kvm/api.rst
-> +++ b/Documentation/virt/kvm/api.rst
-> @@ -7561,15 +7561,18 @@ inputs and outputs of the TDVMCALL.  Currently the following values of
->   ``nr`` are defined:
->   
->    * ``TDVMCALL_GET_QUOTE``: the guest has requested to generate a TD-Quote
-> -   signed by a service hosting TD-Quoting Enclave operating on the host.
-> -   Parameters and return value are in the ``get_quote`` field of the union.
-> -   The ``gpa`` field and ``size`` specify the guest physical address
-> -   (without the shared bit set) and the size of a shared-memory buffer, in
-> -   which the TDX guest passes a TD Report.  The ``ret`` field represents
-> -   the return value of the GetQuote request.  When the request has been
-> -   queued successfully, the TDX guest can poll the status field in the
-> -   shared-memory area to check whether the Quote generation is completed or
-> -   not. When completed, the generated Quote is returned via the same buffer.
-> +   from a TD Report, signed by a certified attestation key.  Userspace can
-> +   get it from a TD-Quoting Enclave on the host.  Or, if the TDX module
-> +   supports quoting, the ``KVM_TDX_GET_QUOTE`` command can generate a
-> +   DICE-based Quote.  Parameters and return value are in the ``get_quote``
-> +   field of the union.  The ``gpa`` field and ``size`` specify the guest
-> +   physical address (without the shared bit set) and the size of a
-> +   shared-memory buffer, in which the TDX guest passes a TD Report.  The
-> +   ``ret`` field represents the return value of the GetQuote request.  When
-> +   the request has been queued successfully, the TDX guest can poll the
-> +   status field in the shared-memory area to check whether the Quote
-> +   generation is completed or not.  When completed, the generated Quote is
-> +   returned via the same buffer.
->   
->    * ``TDVMCALL_GET_TD_VM_CALL_INFO``: the guest has requested the support
->      status of TDVMCALLs.  The output values for the given leaf should be
-> diff --git a/Documentation/virt/kvm/x86/intel-tdx.rst b/Documentation/virt/kvm/x86/intel-tdx.rst
-> index d8d9409120e61..1bd95f6df49d6 100644
-> --- a/Documentation/virt/kvm/x86/intel-tdx.rst
-> +++ b/Documentation/virt/kvm/x86/intel-tdx.rst
-> @@ -38,6 +38,7 @@ ioctl with TDX specific sub-ioctl() commands.
->             KVM_TDX_INIT_MEM_REGION,
->             KVM_TDX_FINALIZE_VM,
->             KVM_TDX_GET_CPUID,
-> +          KVM_TDX_GET_QUOTE,
->   
->             KVM_TDX_CMD_NR_MAX,
->     };
-> @@ -92,7 +93,12 @@ to be configured to the TDX guest.
->           __u64 kernel_tdvmcallinfo_1_r12;
->           __u64 user_tdvmcallinfo_1_r12;
->   
-> -        __u64 reserved[250];
-> +        /* Maximum size of a Quote for KVM_TDX_GET_QUOTE, or 0 if quoting isn't
-> +         * available
-> +         */
-> +        __u64 quote_max_size;
-> +
-> +        __u64 reserved[249];
->   
->           /* Configurable CPUID bits for userspace */
->           struct kvm_cpuid2 cpuid;
-> @@ -197,6 +203,45 @@ Complete measurement of the initial TD contents and mark it ready to run.
->   - hw_error: must be 0
->   
->   
-> +KVM_TDX_GET_QUOTE
-> +-----------------
-> +:Type: vm ioctl
-> +:Returns: 0 on success, <0 on error
-> +
-> +Generate a DICE-based Quote from a TD Report.  @report_uaddr points to the
-> +TD Report, and @report_size is its size.  @quote_buf_uaddr points to the
-> +buffer for the Quote, and @quote_buf_size is its size.  On success, KVM
-> +writes the Quote to the buffer, and the size of the Quote to @quote_size.
-> +This needs to be called after KVM_TDX_FINALIZE_VM succeeds.
-> +
-> +@report_uaddr and @quote_buf_uaddr must be page-aligned, and @report_size
-> +must not exceed the size of a page.  @quote_buf_size must be at least the
-> +quote_max_size reported by KVM_TDX_CAPABILITIES.
+  thunderbolt 0000:07:00.0: dangling request in request_queue
+  WARNING: drivers/thunderbolt/ctl.c:760 at tb_ctl_stop+0x64/0xe0
+  Workqueue: pm pm_runtime_work
+   tb_domain_runtime_suspend
+   nhi_runtime_suspend
 
-Instead of having this "wall of text" why not create a 1 sentence 
-documentation per line :
+and when the request times out:
 
-@report_uaddr - pointer to TD report. Must be Page Aligned
-@report_size - size of report. >= quote_max_size as reported by 
-KVM_TDX_CAPABILITIES
-@quote_buf_uaddr - quote buffer. Must be Page Aligned
+  list_del corruption. prev->next should be ffff88c0843f1468, but was ffff88c08c1b95c8. (prev=ffff88c08c1b95c8)
+  Workqueue: thunderbolt0 icm_handle_notification [thunderbolt]
+   tb_cfg_request_dequeue
+   tb_cfg_request_sync
+   icm_request
+   icm_ar_get_route
+   icm_fr_device_connected
+   icm_handle_notification
 
-> +
-> +When TDs are oversubscribed, i.e. when there are more TDs than logical
-> +CPUs, KVM returns -EBUSY if there are as many Quote requests in progress
-> +as logical CPUs, and userspace can retry later.  KVM never returns -EBUSY
-> +when TDs aren't oversubscribed.
-> +
-> +- id: KVM_TDX_GET_QUOTE
-> +- flags: must be 0
-> +- data: pointer to struct kvm_tdx_get_quote (in/out)
-> +- hw_error: must be 0 (out)
-> +
-> +::
-> +
-> +  struct kvm_tdx_get_quote {
-> +          __u64 report_uaddr;
-> +          __u64 report_size;
-> +
-> +          __u64 quote_buf_uaddr;
-> +          __u64 quote_buf_size;
-> +          __u64 quote_size;
-> +
-> +          __u64 reserved[27];
-> +  };
-> +
-> +
->   KVM_TDX_GET_CPUID
->   -----------------
->   :Type: vcpu ioctl
+The software connection manager already holds the domain in
+tb_handle_hotplug(). Do the same in icm_handle_notification().
+
+Seen once on a ThinkPad X1 Carbon Gen 6 (Alpine Ridge) with a ThinkPad
+Thunderbolt 3 Dock, when the dock was plugged in right after resume
+from S3.
+
+To reproduce it, I added a test-only 3 s delay after the first request
+of each ICM event was queued, set the NHI autosuspend delay to 100 ms,
+and plugged the dock in after everything had runtime suspended. The
+NHI resume takes about 1.4 s, so the delay keeps the request queued
+after the resume is done. Without this patch I got the warning and the
+list corruption in 3 of 5 tries. With it, the control channel stayed
+running in both of my 2 tries. Two tries isn't much, so please take
+that part as a hint, not as proof.
+
+I worked this out together with an AI assistant, Claude Code. It was
+used for debugging, for reading the logs, and for writing the patch and
+this text. I made the decisions, reviewed the code myself, and tested it
+on my laptop.
+
+Signed-off-by: André Jerleke <andre@nadox.se>
+---
+ drivers/thunderbolt/icm.c | 10 ++++++++++
+ 1 file changed, 10 insertions(+)
+
+diff --git a/drivers/thunderbolt/icm.c b/drivers/thunderbolt/icm.c
+index 3237ac54b..250dd5215 100644
+--- a/drivers/thunderbolt/icm.c
++++ b/drivers/thunderbolt/icm.c
+@@ -1755,6 +1755,13 @@ static void icm_handle_notification(struct work_struct *work)
+ 	struct tb *tb = n->tb;
+ 	struct icm *icm = tb_priv(tb);
+ 
++	/*
++	 * Keep the domain powered while the event is handled. The
++	 * handlers send requests to the ICM, and runtime suspend stops
++	 * the control channel under them.
++	 */
++	pm_runtime_get_sync(&tb->dev);
++
+ 	mutex_lock(&tb->lock);
+ 
+ 	/*
+@@ -1793,6 +1800,9 @@ static void icm_handle_notification(struct work_struct *work)
+ 	kfree(n);
+ 
+ 	tb_domain_unregister_unplugged_xdomains(tb);
++
++	pm_runtime_mark_last_busy(&tb->dev);
++	pm_runtime_put_autosuspend(&tb->dev);
+ }
+ 
+ static void icm_handle_event(struct tb *tb, enum tb_cfg_pkg_type type,
+
+---
+base-commit: e0bc59811c86cfeacf85c25f794c5893504d4658
+change-id: 20261215-icm-rpm-1a7e2c768f86
+
+Best regards,
+--  
+André Jerleke <andre@nadox.se>
+
 
