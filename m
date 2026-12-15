@@ -1,47 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797301255;
-	b=nRMYG5VEsOhRnLkWJo49i3lE6Bby81rIgxqKhcBu7XAkNF09j/PF4kpXG0Z8YpOXtvWK
-	 RUz/M1wGXAzGE7sDr76FqMG4K8jQhRH5/XgXAYm8RSIlUUlC4LXosbLGMxeoXpgjrONSA
-	 ZpZLCVIEGK1y+hlSdZwm1OpYeovRoV976UPW4llk75yStbcnOW6/I+lkedzy5/tDqOItz
-	 M5F+7u7N3LDHybudZjIv5mViA4+0ETFNvNjkeEE6b08I/gkimHAulXu0Sd6AqbgaSxYcZ
-	 yMfdN/KJC6xEH3Xs5c5fP5VBmc7+WStSRttaxvmvs44HpjDyP2g5GK7t5GKtaddQvFQ==
+	t=1797301310;
+	b=4SwB5qWuo/iY/RWFmAkNPMu+kce9S0+kFkp7FhwYsB86n28BvkhFyZ3KEVwOi9ILwlp2
+	 FcsJYWN6977JFh+9mfp9geOUjdwKtu7Naikr0zJxN+gfx37lhYoQOyFJvr+48TfYdl+c/
+	 S2oSTQ9Qd/5eq5VBZlrvX4bfglIVgqfDQshrOk4JU1zpFJTgoEzgcy0fhPrZJ5igZUnTN
+	 ryPL2sYrhFLT3fZX+8Uks6PgTnloK76AWkpRlPJNYYqxqAJxyFd9FZDd9iKdKFEEP1Qc7
+	 Cw5oo7RV8p3Wc7X0b+X54fGN2lMB/0gZDvbQXPtYWJLcXjNYE2R9CGWDCTfopg7UIUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797301255;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=o/rQuLRZLT1owN9/akNAig959yjgRE7IQluOg5CjXjg=;
-	b=2mp3ww3T7bppnkTMm/AbFrM/AwEsqWwbbGhuhqfEYsCT2XU07j9n3zbjdoZMG4lketHr
-	 FtLHpUnUZ/3Pw+C8oG1hRLBGkkB8VrkNsknGVppBsXZMyb2hbTZ9aabu4/szj7xMxaHnI
-	 Y5DnfijLuLdirTfduy8xPCyEceyf6WfNZXiQi0cV4tPLnZFtIG+Q+M3Si14KSTi7JTKZJ
-	 yYQ4SnT/rl3DM5lqcLOmGYvcwGUKLUhqSUIaj388bn9iIWq7Yuzimokdl8ypHVPWIIjuJ
-	 j5jtjvvdIMd8Uxt1JzKe7gX3Nc8csLgR7GfoS3zUI4/Ue8XuMC4npPuZDk4zD0ggAJA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797301310;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=AHL4gS+ij8+UuK0glEfepWShGDcb/LL5O6ilK4gPD1w=;
+	b=Jlw7kErCLLP0e+SBMOFmjUdzwvniSapLiZwHIl9TXflewl3iXxuLWMvtmOBaF4kUEZ1q
+	 qsea29Q7xHgeLsvh8GYL0gxEZeR3hV33fGX8un85jMIYkFf2Wm5P8DHmMHeJx8GSw1rFj
+	 9517Iqk6ThzMKyC6WiK7pGuj29DXDPkh/Hl9+bQTk5rErkutNfzktJW7nAgxb2415a4nc
+	 gXH/kByzNf4yeg6GvGeJcS4kbEkZtETjjWDUtOukhiA+rFaUHEW/YbdjvG464rV0RSgsr
+	 YZv8us/3HhQ0VvVobjvocDzc3Un6in+d2zcTiT7l5L2BIzKdlGfauWPfqKLH2vSxUjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GzVmafv0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bFOc9Pqf;
+	arc=none smtp.remote-ip=209.85.219.72
+Received: from mail-qv1-f72.google.com (mail-qv1-f72.google.com [209.85.219.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B7A7606A322;
-	Tue, 15 Dec 2026 02:20:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3820606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:21:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3820606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GzVmafv0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C91CF1F00936;
-	Tue, 15 Dec 2026 02:20:50 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797301255;
-	bh=o/rQuLRZLT1owN9/akNAig959yjgRE7IQluOg5CjXjg=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=GzVmafv0esMlhMFv/NMDFYGCUoXJ/LAt3W99ZhiD2vd95ejotV8p8Ntcn0it8znNn
-	 8Jy3maqq2IUOV8ngys5c2lVUDLY9Xbuj5iFqFSOygo9rVu4LBkZNpH0M+f8li1uQF6
-	 rtv4jjDZtcoi5bGzfb27106qu437F3VZnnM1IkMh5i2jkyUW7cicITALydEVElX6I4
-	 qvK4QDB7DJFN7sEakcw73jk0pqjyXwLwqy99W7Xhtf+AJ1skNdLLbpUets1+sB+nn2
-	 ho0nvnRTfuC61hKL8MkIdnQTaFsiLT0ct6JziV5XtlnVA+nw1yoXR5819aW+1GEjMN
-	 QwMQ87eLjCtrg==
-Message-ID: <8d4c2dc0-a720-4e9e-a37a-ee005b5ae9f6@kernel.org>
-Date: Tue, 15 Dec 2026 03:20:48 +0100
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bFOc9Pqf
+Received: by mail-qv1-f72.google.com with SMTP id 6a1803df08f44-921df40991cso2231746d6.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:21:49 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797301309; x=1797906109; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=AHL4gS+ij8+UuK0glEfepWShGDcb/LL5O6ilK4gPD1w=;
+        b=bFOc9Pqfyw88/pBtOjSeWmz4G2wqgVIFdYFSAywOS2NxUsoIPFsS5Kg3rg6IfaYo1W
+         nghaZjtqPSfr8DL+TfF+4XwBAuss9x+ia4ZB2i4dnWkIJY99GQqjAl3CiYj0Zd/4yo/k
+         p80toNaOvGyJgwyXwKOKxSmzCAsHbVYKgBCJekvBXXFEVzZe57yhRVEfU5SfyICFRdH0
+         O+YSZYDWuA3t8CssNDkupz0/FFgy7t/HYHZGUCIQbCjRFEjrxSo+G9EUVvUoOBD/UPu8
+         uD4bdATMwkIjjJjgXi8lter9Fx0Lnk8Hj9Q8nj2v5JYYFsw7P1NC2IH43PqJlZ78XYFj
+         yj8g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797301309; x=1797906109;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=AHL4gS+ij8+UuK0glEfepWShGDcb/LL5O6ilK4gPD1w=;
+        b=FROd0K7ZOHBv9QZJgxHJ1oEupxjX8c1CZc/Y9qmGg2qMpIttXzAYqInao9S2PX9Iir
+         KcnlhdPvlfE0gyHo7DlR7a4RPDFRQvckeli2EUgNTGDIGwAwrAggHQ+3Bchx2gKc+wSu
+         LgDIoIcofCKdR2UAOn+ZKrxImWdvFPdB8fp9H8V6NWds66TQRwxDJtydyOf1SUUUpcvC
+         G1MlIMlsVvkDeALiOBrote8UwdZ/Fgfq0O3gHwYenXcFtKhtkvtA8Zh0UfX4TN62sqOw
+         tdAEAvLJVQW4NhZoQ0bwTTYLWWbR3CWOngH9KohJfd7NYlt2WgPEK2TNJ5ZJSkRWNlZI
+         pOhQ==
+X-Forwarded-Encrypted: i=1; AL+hErEx76DTDQimBGtHYw355Bk1hCIZ3a1+JjEjkRwsIsjCO/9imOCw7QxuKEtwmWU6QKGWGtm7LIKI3RZYU1U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+6b+C8qdFdTi8Z0UxjFXAePNnCEAHiiKKmt2oRBEBt6fT/SIDY
+	Oti0pqYi0BAFSIiX7sfUZPQejS03K4BMVo03kFiLXGNIGhOQIy3UvnV8ZGa5M3DUxQ1x8S36Jyq
+	lDXdBgy3Rew==
+X-Received: from qvbme7.prod.google.com ([2002:a05:6214:5d07:b0:923:e1c0:9c26])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:620a:471f:b0:94a:b3de:28b7
+ with SMTP id af79cd13be357-94b0027e5dcmr1724473785a.53.1797301308528; Mon, 14
+ Dec 2026 18:21:48 -0800 (PST)
+Date: Mon, 14 Dec 2026 21:21:47 -0500
+In-Reply-To: <f3b8a801-6ee2-42a4-8cf2-e06ceda6a3f4@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,82 +77,92 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH RESEND v5 2/3] dt-bindings: pinctrl: sun55i-a523: one
- interrupt per implemented bank
-To: Pablo Mazzini <pmazzini@gmail.com>
-Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
- Jernej Skrabec <jernej.skrabec@gmail.com>,
- Samuel Holland <samuel@sholland.org>, Alastair D'Silva
- <alastair@d-silva.org>, Andre Przywara <andre.przywara@arm.com>,
- Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
-References: <20261210182619.377618-1-pmazzini@gmail.com>
- <20261210182619.377618-3-pmazzini@gmail.com>
- <f48a2b76-24fe-4240-825e-8e4f0182e199@kernel.org>
- <CAAxh=jtci-wmVAiQy7dLV_FHGYvwvOW2hfgQU4nxW0c5ngV9Fg@mail.gmail.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <CAAxh=jtci-wmVAiQy7dLV_FHGYvwvOW2hfgQU4nxW0c5ngV9Fg@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
+References: <20261207213652.1989-4-xiexinet@gmail.com> <179693874679.3148.16785131524602559735@kernel.org>
+ <f3b8a801-6ee2-42a4-8cf2-e06ceda6a3f4@gmail.com>
+Message-ID: <willemb.34976ac9d67fe@google.com>
+Subject: Re: [PATCH net v11 3/3] selftests: net: hsr: verify segmentation and
+ ordered forwarding
+From: Willem de Bruijn <willemb@google.com>
+To: Xin Xie <xiexinet@gmail.com>, netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, andrew+netdev@lunn.ch, 
+	willemb@google.com, shuah@kernel.org, kees@kernel.org, petr.wozniak@gmail.com, 
+	qingfang.deng@linux.dev, fmaurer@redhat.com, luka.gejak@linux.dev, 
+	bigeasy@linutronix.de, xiaoliang.yang_1@nxp.com, skhawaja@google.com, 
+	liuhangbin@gmail.com, stable@vger.kernel.org, sdf.kernel@gmail.com, 
+	lukma@denx.de, fmancera@suse.de, danishanwar@ti.com
+Content-Type: text/plain; charset="utf-8"
 
-On 14/12/2026 12:25, Pablo Mazzini wrote:
-> On 14/12/2026 09:41, Krzysztof Kozlowski wrote:
->> And how does driver going to behave with older DTB?
+Xin Xie wrote:
+> On 10/12/2026 22:39, netdev-bot+sashiko@kernel.org wrote:
+> > Is the order that verify_udp(..., input_order=True) checks here
+> > guaranteed by anything other than timing?
 > 
-> DTBs from v6.16 to v7.1 have 10 interrupts (PB to PK) and work again.
-> DTBs from v7.2 and v7.3 have 11 (PA to PK) and break.
+> > Is one second enough for the cutoff phase?
+> 
+> Both are timing margins in the test, not kernel behaviour. I have not
+> seen either fail, and the test passes on the netdev CI in the normal
+> and in the debug build. 
+> 
+> -- 
+> Xin
 
-That's not good and should have been clearly expressed in the commit msg
-of bindings and driver.
+These are deterministic test synchronization bugs.
 
-Best regards,
-Krzysztof
+Please make both deterministic in v12 and add
+> CONFIG_NET_SCHED=y to the hsr selftest config.
+
+pw-bot: cr
+
+---
+
+- Local batches 1 and 3 are transmitted synchronously in hsr_dev_xmit(),
+  whereas SAN batch 2 traverses veth_xmit() -> veth_forward_skb() ->
+  __netif_rx() (drivers/net/veth.c:326) onto softnet_data's backlog.
+
+- On CONFIG_PREEMPT_RT (which Patch 2 explicitly supports) or when
+  booted with thread_backlog_napi, use_backlog_threads()
+  (net/core/dev.c:219-229) is true and draining always happens
+  asynchronously in the backlog_napi kthread rather than inline at
+  local_bh_enable(). Even on non-RT kernels, ksoftirqd deferral under
+  load/debug (especially when gso=True expands 16 aggregates into 512+
+  veth frames on one pinned CPU) breaks the 100 ms assumption.
+
+- If batch 2 has not completely drained within lab.observe(0.1), batch 3
+  synchronously claims earlier HSR sequence numbers and fails
+  verify_udp(..., input_order=True) ("input order differs"), which also
+  aborts all subsequent ordered test cases.
+
+- Fixing this is trivial and removes the sleep assumption completely:
+  wait for lanes_hold(caps, expected, {5100, 5101}) (bounded by a
+  deadline via lab.observe()) after batch 2 before sending batch 3.
+
+
+---
+
+- On CONFIG_PREEMPT_RT (which Patch 2 explicitly supports) or when
+  booted with thread_backlog_napi, use_backlog_threads()
+  (net/core/dev.c:219-229) is true and draining always happens
+  asynchronously in the backlog_napi kthread rather than inline at
+  local_bh_enable(). Even on non-RT kernels, ksoftirqd deferral under
+  load/debug (especially when gso=True expands 16 aggregates into 512+
+  veth frames on one pinned CPU) breaks the 100 ms assumption.
+
+- If batch 2 has not completely drained within lab.observe(0.1), batch 3
+  synchronously claims earlier HSR sequence numbers and fails
+  verify_udp(..., input_order=True) ("input order differs"), which also
+  aborts all subsequent ordered test cases.
+
+- Fixing this is trivial and removes the sleep assumption completely:
+  wait for lanes_hold(caps, expected, {5100, 5101}) (bounded by a
+  deadline via lab.observe()) after batch 2 before sending batch 3.
+
+
+
+
+~                                                                                                                                               
+
+
+
