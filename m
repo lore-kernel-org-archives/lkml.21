@@ -1,84 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=43.163.128.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797313719;
-	b=w6nhMMf2qD0cTggsOfTM0XlnHByox9C5RZlYV+hUVGuv1c0VLF1qgT+A5Ul7p/66kL6i
-	 q1PbjjgM1gKYlDDHjoxiJxIQ+H/y1JfWSlnLIGJ/38fLigYWIm0wqgLtV0Yig9foDpY12
-	 /pg5rA1FvUWNPPTXQTHltX1wgr0oliIi2Kkymds/SR1oaT66BGyFlbrNTi4Dgycx4PKoh
-	 TDyebyqVt+DsrASAfCAE1lQ1nuukrcQ4YMzxRJTxjFCgTOvnGFQASoeUNgRv9gejC1YPy
-	 EhXuv1ca6bKPxJ0wSD9cJdRYrSL66Coj9jVFn7AUjCJWNw6/lc0m9d+pfTagDSQDv/A==
+	t=1797313735;
+	b=zFq4MUix8/bE7U6rKdomvWDJwqlUUM5avuz3SwlhloQQP4d1Gn41/ydnAs8xT+PUxf3T
+	 R4jQ4YRgnpxCo0TevyprIUvMn3a8nEQYf4Hudkwb8DtHlvWbeiXa/p2M+7oDQQSaWtRQH
+	 SqWAG7kGeqoqrH2Xu+de8hERtqI9CdR2ROsmu6Z6dZDyqEzvQoNAzu56XrmIkmOY7QnCc
+	 puoWmX+ZApVsDND0M+7B0DGj71uCPoStt/i+GKJ0AmEau7uDz2kRV412vf0Xeof5AP/l6
+	 ME7Y2EyhGz4c6CrqrUu0csJUXEDJlf5h8VT+1TW032rmUbIK4ao+ZVwmR9KelV9PcNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313719;
-	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
-	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797313735;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=gRqwH/b3DJ/PuxWGo0UN36z63tBfAq5TTbigbPhKf0c=;
-	b=W7mB2wb7PoD/MqADRY1iNDxF1jQnWvVWRTiof+AcDXJG5LIGBzyzSUAFiT1tIdvj7Bwa
-	 Pbg3aRLXR7ylAmpdfKMJmnuP10iYlbFbXfryKN5FZ1Vqd+vuGBJNee4daggR3JM666fEd
-	 ZahBAhdJYhfCySqt/8vIVcEtZ+X10qIf34exk3PrlREImiHaDeWT5gwGa1dLB19UzRNvl
-	 CmL9rYr7i5ilmyp0oE68TIQ20p1TXnCRShEgqeSU3lyCrwVB9iH9THAAUGbbcRZZOwmmQ
-	 lJBU0wZWioKyfjLOERr600SsiPPGi2SyVP1PDC7nlzndQ747hfpPaeAbQpU37yLQsOA==
+	bh=u7VDhc/hAPkVsN66DW4ufNVLqKISMapG1IazI0W1doU=;
+	b=4XYmC8WYXrZ/iaRusZmH5RlyqzDzwlE1MKyYpM2PTrIW5Iw47zIlL1Ws+7JbTlMU3hsi
+	 ws9KgTrJaDb9MkBcqjConlhMlFWmixo1n6d8p9/y+9+sRl0PEbPvoxUc/AyBmTYibaOfC
+	 IuOTpCiyBnbnqoDZnbu/y3y+Z8zEAhANvcVN3pWWEeSL8/Ed6rC2GEoB6A8NTUArsZXIz
+	 T7G0aaDpHzMJfruMiyBkPeovL1x3f52TDN7j8zVmy0PatobmyQ0drf59A5gRPtkppFb36
+	 j1P5kTTlv6v3TIegs/IDsSXHzxg0vE1DoWr8BtfkheHn6Y30ty2IuU5jRT057p0mz+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foxmail.com;
-	spf=pass smtp.mailfrom=foxmail.com;
-	dkim=pass header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=YMeM01G0;
-	arc=none smtp.remote-ip=43.163.128.52
-Received: from xmbghk7.mail.qq.com (xmbghk7.mail.qq.com [43.163.128.52])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e0q5ApQ5;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4BB3606A31D;
-	Tue, 15 Dec 2026 05:48:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4BB3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foxmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foxmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5BA1606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:48:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5BA1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=foxmail.com header.i=@foxmail.com header.a=rsa-sha256 header.s=s201512 header.b=YMeM01G0
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foxmail.com;
-	s=s201512; t=1797313708;
-	bh=gRqwH/b3DJ/PuxWGo0UN36z63tBfAq5TTbigbPhKf0c=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=YMeM01G0EBkaJrbyAMeRkk7reuGzjT5/1cuVwo6MqwA7/dwb4Nzn4/WOegWPzIDd5
-	 Vz5vaB36jmV3fBWNPfp5gmwFPm1/ca3HnkvzOmMJZq6joe8oQSsgO2KGoSU1Of0Ff4
-	 HMijwQX3Af54Smwba55qs7tT97bCUJjVLal5ubxg=
-Received: from inspur.tailcf5bc0.ts.net ([58.206.232.74])
-	by newxmesmtplogicsvrsza63-0.qq.com (NewEsmtp) with SMTP
-	id C19822D5; Tue, 15 Dec 2026 13:48:25 +0800
-X-QQ-mid: xmsmtpt1797313705t7ofz3eni
-Message-ID: <tencent_7BDF3FCF906E60EB3A78A24BD84A3C877108@qq.com>
-X-QQ-XMAILINFO: NbgegmlEc3Juq7nKapzW0mzeXko0l2U+EqOrmd9q/bDCiQe2wrDtR45/xCXvx0
-	 YAB2DjsST3YHMi3jYxNf2aTHfw5IZZ9C3QIcrle1lPTr1rdPmLOuAVNmaV67Ic9A2X61iRcJIZCZ
-	 BxwnD+OBbuHGWNmaKSheM24YPrqaFzyTXbGAMNX30f4+z/KpJw76CJi6LAA3BX489sfdBn8jyaoX
-	 qAgLYanIMdASicL3J3sLEyt6R0mQqIFJgJoOzdWmbBpnCv3B9/BwhzZCDVa7fu5p4NiyhRLib+Xm
-	 TWVz9cGj+aAbYLnnpHK1/MtV8eZ19pPezsHP+2aiDMo4WOd+oNjl5CHujexQaE/b6pmCDxDXDUKq
-	 SV1GI0jyMZsYoRavLes0ab2OJVDtxNpkC7D00jLrlrcs93/tSOaouIIkufs97QNvGz8xO2zH3KF6
-	 mpoOMwiEqtVK/aIbJeS5nNeWMEn83o0dfSDfxLsUVNveLo/QVRG4COl+evziT6bwkZeU+cijpZkg
-	 thOVb12o7blU7jZwcHILAkvHCquYsjU1CuZlfeDR8YB1TjnEcSCe/JTBC9BTnN5O6HgdfCekbu8w
-	 tqIPuLFoKtOBpDwexCzvSYKFkGmSAlD+F8qouHBC2J89Tw2ZzEeGXG9ZRStzGr1q7ztN+sdY2BRB
-	 uZR31pyL3pZccnZ++962N6MKlH8ANtza4h2GluoQorZzFPUgzb5pHQThjBfPace5m73uKL4Ej2KO
-	 lrE2loCV4Zco8cfnqbCGI/8XPMikfUMhsHoi6KBk45Yo0aUcijZl8nx5Fhmxgb6+LajjQ6Q3hw9s
-	 5k1M2lCwaXtR4omcUFJWyAh918GiTayqnfLV6Ztkku/N2l1K////AsHHY4QSBVF8clF05wMpzJ2p
-	 orG7wbxCUjf8kXiAPu4jV4kYTGewXh1Zys/1VJN4j9A5FwB+33251PNbO1DCgn/1Ef6+bCgsfZbx
-	 +PHvfA6IvIBJ/YCsFB+qz+HdM+D29jnt9S4EZFLeyPKDCvp0cESZBeOLnMjBiuzXalrcg5q9ee7P
-	 1sEiiigvpxjQYDVA7IkJPmiXCKn/AQRUVJ0uRobXHAJ6nwP2jSRy4kj+QCaNHQITBAlbcOiMU9bT
-	 jZjA8SKoESQWesjxYW4t/S6ri8z29M9T0qOs7S0ClQMzJZnCs=
-X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
-From: Lingfei Cheng <chenglingfei@foxmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	Al Cooper <alcooperx@gmail.com>
-Cc: Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>,
-	Lingfei Cheng <chenglingfei@foxmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] serial: 8250_bcm7271: release DMA IRQ before freeing buffers
-Date: Tue, 15 Dec 2026 05:48:22 +0000
-X-OQ-MSGID: <20261215054822.2352638-1-chenglingfei@foxmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <sashiko-outbox-267728@kernel.org>
-References: <sashiko-outbox-267728@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=e0q5ApQ5
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce170fb9dd4so181336a12.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:48:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797313734; x=1797918534; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=u7VDhc/hAPkVsN66DW4ufNVLqKISMapG1IazI0W1doU=;
+        b=e0q5ApQ5tPB4t4gQs9PiPNjQ+K45VO/pAUm4D7bWC1NgilbTDAOBoUODSaa9i78sKx
+         UZVMuSZIBxcqga5c52pOn2qXThyDOAg/Jy+TSaVWSU2W8HBlYqGtG88FNIR7y2AlbTwg
+         ZPr3FtbJZh+VJnzJ/difAGQ2s+OLqpsSkHTdZD8T3kvpx7Kk+LxyNeYMUDBRxna2wUEC
+         JtaDCdthQEKrF4B6kQvosU9VhDwaD+Vplnefg/KIHpNStqMehpSVa1t1gO+NAYxy9/IT
+         04VgnZFZleUvt0mzco0Xet+P+wh+0Nl+VczF4pasWt8NpKWfBPDTCsY6O2E7pMsQ/2dT
+         jFeQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797313734; x=1797918534;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=u7VDhc/hAPkVsN66DW4ufNVLqKISMapG1IazI0W1doU=;
+        b=lzojBSRoks421FUBqqtDWT+yucOzHVOkixQcETItmzDuFxDmsYaLvc7ukDUf1KjEKA
+         8jy1v7Ferjt/JPIa39xpK6z6CplKBqTg2G7RWva5HurWdi4HTsyBfLPr595sntw/u7HY
+         MEwnBo9y52WyN5q91JEtANLTaobzt3B2tElyDhQYBugLc2UUIL/jlVCYcPmaStaa6k76
+         3cW79l9HzCVHW2DGiGmgxflwyyLrD3/erQX7wZtmVEi3tTD0ta79pRcbOtMOESesQn6d
+         x4+4BAS1uSOR66g2La/KNqmrGih/cVLutPTslH1FpSdHw9zmfTYkfTzDP3X6ABpTc8WV
+         0A0Q==
+X-Forwarded-Encrypted: i=1; AL+hErGUlJXGgEVk31+zvkA7InAR9Tjumlo2rrCxd5dwxK9cFf+KsdW36WXMptlo6lTj25fa2T8XdnHJVc8OBNY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFSathaeDjWd2kWhEkfS0gozWYgxNS1HAnyIpmhwjqd4rlsV08G
+	B0TnE/tue9Ji8X8+GD9S6pu8E+Rslde+cHBcOnKSZh/TqJrahSw+qY50
+X-Gm-Gg: AZFdTZeaoPNX0ITh/SbKubgdwBGpb0/219efP4zpoMFbJ+z8jyC8jX8ZNVuGTygoQV+
+	39T1woSNoGQ/DfrKw8hNI/KwaXsbkass29bGQpkTwhqdJFz6qbjSczzSQzR90Da1a6td7JSnjCI
+	W9ed65slloQiLl9MFQ7pFmTBsvBamSv/2fI45SFZJISEGLb1AazJSqUU5TYpWcy2t6hE5a9H+kk
+	ZvK1eidZgqcLxJe7W7+5jZgaLaEaoOM1u1ZNDLCt3TkISXBK0ZqQ/Z7wKNN1fbr78uDzyf+wVEx
+	qkZwXhXEr7g2lrvYN9aOJsrK6SYY7eKtW7fByOKBhPf4xAijUZGwMCEQ6ts2gRaj/P4RVWe43cz
+	l4vjR9ALGytR0Gr7Hit5iQiJJel6O1HWQSEgEiKzRpDEunnue5340QaVb1qIo3yMLwBVvaFjsKo
+	nZaddurVK9OKIO+O6PLsMWOKMuOGNA3GCg7DULsLRWBjrKDXXPLnTYTpB0rzM+RlLr9R0llfhRh
+	rba5WuPss8eGvrb/70fqlITwKpjca4mSEIuVoR1enWTy+DUPXtUs5tI4M8PQHz5zjzujN1Llubw
+	T6VqhsKAFVSyP9plRC4gkE3jFsonZXOtXdmQ4ZOWIgxoy7dG9UMj+MGZA/xaAngHt35by+utLnK
+	895KW6mE2cj5w/d5rQsi5ShPHv0DUSZ4=
+X-Received: by 2002:a17:90b:1dc1:b0:3b5:776f:b4e8 with SMTP id 98e67ed59e1d1-3b931377806mr1244302a91.65.1797313734016;
+        Mon, 14 Dec 2026 21:48:54 -0800 (PST)
+Received: from [172.19.1.47] (60-250-196-139.hinet-ip.hinet.net. [60.250.196.139])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934dbbd9bsm1487343a91.17.2026.12.14.21.48.49
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 21:48:53 -0800 (PST)
+Message-ID: <eccdeb0a-bf8f-4320-aa4f-80c1653ba03c@gmail.com>
+Date: Tue, 15 Dec 2026 13:48:48 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,131 +93,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 1/2] arm64: dts: nuvoton: ma35d1: Add LXT crystal and
+ clock-names
+To: Miquel Raynal <miquel.raynal@bootlin.com>,
+ Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>,
+ Andrew Jeffery <andrew@codeconstruct.com.au>,
+ Avi Fishman <avifishman70@gmail.com>, Tomer Maimon <tmaimon77@gmail.com>,
+ Tali Perry <tali.perry1@gmail.com>, Patrick Venture <venture@google.com>,
+ Nancy Yuen <yuenn@google.com>, Benjamin Fair <benjaminfair@google.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
+Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Steam Lin <STLin2@winbond.com>, linux-arm-kernel@lists.infradead.org,
+ openbmc@lists.ozlabs.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>,
+ stable@vger.kernel.org
+References: <20261210-perso-ma35d1-upstream-dts-v4-0-67e778368c77@bootlin.com>
+ <20261210-perso-ma35d1-upstream-dts-v4-1-67e778368c77@bootlin.com>
+Content-Language: en-US
+From: Jacky Huang <ychuang570808@gmail.com>
+In-Reply-To: <20261210-perso-ma35d1-upstream-dts-v4-1-67e778368c77@bootlin.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-brcmuart_remove() frees the RX and TX DMA buffers while the DMA IRQ
-handler is still registered. serial8250_unregister_port() releases the
-port IRQ, but the driver requests the separate DMA IRQ with
-devm_request_irq(), so devres releases it only after brcmuart_remove()
-returns.
 
-Port shutdown masks DMA interrupts, but brcmuart_isr() does not check
-priv->shutdown. If it handles an RX completion after the buffers have
-been freed, brcmuart_rx_buf_done_isr() can copy data from the freed RX
-buffer into the tty flip buffer.
+> The clock controller takes its two crystal oscillator inputs from the
+> board: HXT and LXT. The LXT crystal is not described at all: add the
+> fixed clock node for it and reference both inputs from the clock
+> controller node, with their respective clock-names.
+>
+> Fixes: b69af0984732 ("arm64: dts: nuvoton: Add initial ma35d1 device tree")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
+> ---
+> ---
+>   arch/arm64/boot/dts/nuvoton/ma35d1-iot-512m.dts | 6 ++++++
+>   arch/arm64/boot/dts/nuvoton/ma35d1-som-256m.dts | 6 ++++++
+>   arch/arm64/boot/dts/nuvoton/ma35d1.dtsi         | 3 ++-
+>   3 files changed, 14 insertions(+), 1 deletion(-)
+>
 
-KASAN reported this use-after-free with a synthetic device.
+Reviewed-by: Jacky Huang <ychuang3@nuvoton.com>
 
-  BUG: KASAN: use-after-free in __tty_insert_flip_string_flags+0x104/0x280
-  Read of size 1792
-  Call Trace:
-   __tty_insert_flip_string_flags+0x104/0x280
-   brcmuart_rx_buf_done_isr+0x1d5/0x440 [8250_bcm7271]
-   brcmuart_isr+0x3d5/0x8c0 [8250_bcm7271]
-
-The DMA IRQ handler can also run while serial8250_unregister_port()
-tears down the port and reinitializes its lock. Its out-of-sequence RX
-path can restart DMA after shutdown, leaving RX DMA active when
-brcmuart_free_bufs() frees the buffers.
-
-Use request_irq() for the named DMA IRQ, quiesce the DMA engine, and
-release the IRQ with free_irq() before serial8250_unregister_port().
-Make brcmuart_isr() ignore events after priv->shutdown. free_irq() waits
-for any running handler to complete before port teardown and buffer
-release.
-
-Fixes: 41a469482de2 ("serial: 8250: Add new 8250-core based Broadcom STB driver")
-Cc: stable@vger.kernel.org
-Reported-by: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Signed-off-by: Lingfei Cheng <chenglingfei@foxmail.com>
----
-
-Tested on Linux 7.4-rc6 (292ac9b693fa) with KASAN and a synthetic UART
-in QEMU using separate port and DMA IRQs. A kretprobe extended the window
-after dma_free_attrs() by 2000 ms during unbind. With an RX-ready DMA
-IRQ injected via hard irq_work, the unmodified driver hit a page-level
-use-after-free in all three runs.
-
-A reproducer is available privately on request.
-
- drivers/tty/serial/8250/8250_bcm7271.c | 30 ++++++++++++++++++++++++++++--
- 1 file changed, 28 insertions(+), 2 deletions(-)
-
-Changes in v2:
-- Quiesce DMA and free the DMA IRQ before serial8250_unregister_port(),
-  as suggested by Sashiko.
-- Replace devm_request_irq() with request_irq() and free_irq().
-- Ignore DMA events after shutdown.
-
-Link: https://lore.kernel.org/r/tencent_70081D455165EC179E8BB8BE9F2A48353007@qq.com
-
-diff --git a/drivers/tty/serial/8250/8250_bcm7271.c b/drivers/tty/serial/8250/8250_bcm7271.c
-index 65df87a..267ad60 100644
---- a/drivers/tty/serial/8250/8250_bcm7271.c
-+++ b/drivers/tty/serial/8250/8250_bcm7271.c
-@@ -211,6 +211,7 @@ struct brcmuart_priv {
- 	const u32	*rate_table;
- 	ktime_t		char_wait;
- 	struct uart_8250_port *uport;
-+	int		dma_irq;
- 	struct hrtimer	hrt;
- 	bool		shutdown;
- 	bool		dma_enabled;
-@@ -569,6 +570,11 @@ static irqreturn_t brcmuart_isr(int irq, void *dev_id)
- 	/* Clear all interrupts */
- 	udma_writel(priv, REGS_DMA_ISR, UDMA_INTR_CLEAR, interrupts);
- 
-+	if (priv->shutdown) {
-+		uart_port_unlock_irqrestore(up, flags);
-+		return IRQ_HANDLED;
-+	}
-+
- 	rval = UDMA_IS_RX_INTERRUPT(interrupts);
- 	if (rval)
- 		brcmuart_rx_isr(up, rval);
-@@ -949,6 +955,21 @@ static void brcmuart_init_debugfs(struct brcmuart_priv *priv,
- }
- 
- 
-+static void brcmuart_quiesce_dma(struct brcmuart_priv *priv)
-+{
-+	struct uart_8250_port *up = priv->uport;
-+	unsigned long flags;
-+
-+	uart_port_lock_irqsave(&up->port, &flags);
-+	priv->shutdown = true;
-+	stop_rx_dma(up);
-+	stop_tx_dma(up);
-+	udma_writel(priv, REGS_DMA_ISR, UDMA_INTR_MASK_SET,
-+		    UDMA_RX_INTERRUPTS | UDMA_TX_INTERRUPTS);
-+	udma_writel(priv, REGS_DMA_ISR, UDMA_INTR_CLEAR, 0xffffffff);
-+	uart_port_unlock_irqrestore(&up->port, flags);
-+}
-+
- static int brcmuart_probe(struct platform_device *pdev)
- {
- 	struct resource *regs;
-@@ -1093,8 +1114,9 @@ static int brcmuart_probe(struct platform_device *pdev)
- 			ret = dev_err_probe(dev, dma_irq, "no IRQ resource info\n");
- 			goto err1;
- 		}
--		ret = devm_request_irq(dev, dma_irq, brcmuart_isr,
--				IRQF_SHARED, "uart DMA irq", &priv->uport->port);
-+		priv->dma_irq = dma_irq;
-+		ret = request_irq(dma_irq, brcmuart_isr, IRQF_SHARED,
-+				  "uart DMA irq", &priv->uport->port);
- 		if (ret)
- 			goto err1;
- 	}
-@@ -1117,6 +1139,10 @@ static void brcmuart_remove(struct platform_device *pdev)
- 	struct brcmuart_priv *priv = platform_get_drvdata(pdev);
- 
- 	debugfs_remove_recursive(priv->debugfs_dir);
-+	if (priv->dma_enabled) {
-+		brcmuart_quiesce_dma(priv);
-+		free_irq(priv->dma_irq, &priv->uport->port);
-+	}
- 	serial8250_unregister_port(priv->uport);
- 	hrtimer_cancel(&priv->hrt);
- 	brcmuart_free_bufs(&pdev->dev, priv);
+Best regard,
+Jacky Huang
 
