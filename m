@@ -1,61 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.137.202.133
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797355209;
-	b=3vs79B4mAzneNrM6ivoKAR3hDmSh7/aerhHuTrRLgCWM0tqTiC5y113C6EnfU1mvIWuB
-	 h/a8xavnjOAUPQ3DJgu+bDxFrGJ/ve2+20/RL6gNTmt5TXckxjI9iIWzFLNCfpLed+KjC
-	 HDCzCvXYiQ0gEMHP+SRI7PucWppfdT2JjX9a61EALM1zwEwd58dhWIoEEE5ZktvzFRXJz
-	 vUFzWzK+vmMNbk2vFUD1C0YafK5lwkB6vQe+6UogLKlPvfh3uLISmSB0f05yv/nH9/uAf
-	 SyWPXVfNdjznHBYMnM/UaZTbUF6mDHIRFhkTjzw++rf82i4SUF0c3H0T7FPUleqK/iA==
+	t=1797355214;
+	b=gDMQixVqASy+QpEpGp0xX9uiqNHJnl5zkZ3uf17qTvdngXLI/352WxnD6LfNZwSVw1rc
+	 RZdl9nCsOiVQ7xYlOHeawpdEvOK6YGTEZCf7vVzK8sliwIDAw/PHn3nCA1vEs2rTaDHmd
+	 0a61vhL9jzflKWH6vcop0vOm3gF2WupNLBEPALs+6300BWp1iLTy0zJqevYq1wAmkkQdb
+	 G9PDAe2TZaoNOO/N2YyTgf93l1u2o/lnyd2rhoR0QqMgMH+GPCPARxaqs+9NGok+GzYDQ
+	 869IdsiA6+CnZeuPZHBZ/cpkAVx/pemiWfYgcdK3bFi2zwOeQs280GIjZ+wiZ9jtKBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797355209;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=1DvVvoR4YMmA4LJ35tWSj1ANG2evutDTyta/7p6Io7k=;
-	b=d/iqtLjBPUWnPwG6TblzNB9ONscBx4Rt8MNBX5yI7qdzEbaf/BK0kb9ZujjhuO+5Wn1k
-	 dzthM/5Q5oU7FGbv7KKgGUwBPV5z0H5VNcl6He6JV3TPbZKzPxobasNB6nrIJ//vXlt3j
-	 OQO8udW+Y+6imBSrmLnfXe4+rT7wluKbA2l3AQ8m5iIAThZKeQhzi1KNnMoDGMUK9LWwo
-	 k87I+GA5W4PcR/0Qh/sPoEgldxUEWa6T7AYnpnLi/9q+5isAL8UAnDaTr/2DqsIgQSoZI
-	 A6D4bWCKH42LU10bFoxyLdwRNXfthmGahpCGQLu7+Ygnt1JGMgGRlmlJFi6C/M2gHMA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797355214;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=EcC08TyvqnuHng//pGCLh/b6WVNfQatnddg0kCeGf14=;
+	b=VXAouxsM0qSZv1kV02OsB627UW/eAVcdLKnvM5mzudWbETXpaZzIeEC5NC1GD0OQeD3F
+	 YjoObbiEi56Td9FfwjzYTnX7+ggXopw23J3/3fxVa213kj3pBBt9YPHs7L7wB1HIHZkaa
+	 KFJbUGVrLK4sB+aXL7/IRCQFx2MbJQtls7Js+k0fNB1p8zLBFaxgQXeF4bXsfya0o4pgB
+	 RGgEf70l8ErgEqrZJAO6jr8+DPga8S77ftgaw0Y/M9a9y/FMAQyaGkq4Q/sptXQI8Pnuw
+	 WNzLFF+e/8v41zjmGBFScdGX1ODFUzz2/YXE3Lyaghm7j/LBy/JmckbJHKnnnfhpyuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZVwYgsU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b="lWJ1XU/8";
+	arc=none smtp.remote-ip=198.137.202.133
+Received: from bombadil.infradead.org (bombadil.infradead.org [198.137.202.133])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CF18606A32F;
-	Tue, 15 Dec 2026 17:20:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 301CA606A321;
+	Tue, 15 Dec 2026 17:20:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 301CA606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZVwYgsU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F27D71F01570;
-	Tue, 15 Dec 2026 17:20:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797355208;
-	bh=1DvVvoR4YMmA4LJ35tWSj1ANG2evutDTyta/7p6Io7k=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IZVwYgsUuteBsNwsw3zkrza3/z+moZ0KDDrOYnip5d9Y9H+28qp/KJ54HhRNJ6Fg2
-	 nNWIQ+bh9YEgcBt+p9/D+jN7ydmYKRqDO/gUvvwq0iYn4j+/ppzwcQPX/zcrUHsXEO
-	 eF5sYfhKmjT1lg8WGGGPxKQlyYpIsgkF64H8T1WMmU1kT7yBNjVp9o2N7JncCm4Hyf
-	 mKyenawET2xumUglbspFNoOAR9yJ2UaPIPNREl1eii/1mae7MAvzpwx/sCZDeqzJZF
-	 l9Cc+jaCSHK4quWVmGBdxfl1AihT6ioRsJRh4XuZk5Z2cpiVSfx/jIaSnbllM3nOaN
-	 u3crIM5a4IU4A==
-Subject: Re: [PATCH net v4] ipv6: bound routing header recursion
-From: netdev-bot+sashiko@kernel.org
-To: dickson.wu@certik.com
-Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- willemb@google.com, horms@kernel.org, david.lebrun@uclouvain.be,
- alex.aring@gmail.com, andrea.mayer@uniroma2.it, rostedt@goodmis.org,
- bigeasy@linutronix.de, clrkwllms@kernel.org, linux-kernel@vger.kernel.org,
- linux-rt-devel@lists.linux.dev
-Date: Tue, 15 Dec 2026 17:20:07 +0000
-Message-ID: <179735520752.3136.7988930761694782830@kernel.org>
-In-Reply-To: <20261211-ipv6-rthdr-bound-v4-1-fe0e0d233aff@certik.com>
-References: <20261211-ipv6-rthdr-bound-v4-1-fe0e0d233aff@certik.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=bombadil.20210309 header.b=lWJ1XU/8
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=bombadil.20210309; h=In-Reply-To:Content-Type:MIME-Version
+	:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=EcC08TyvqnuHng//pGCLh/b6WVNfQatnddg0kCeGf14=; b=lWJ1XU/8DIgJhSXi+wHG/OmNRc
+	vQBiyfoYoDUc4pZVvYZ5rGWLolAIuYCFXwumDMoWT8l8vEyU2Av8ZN0epPJnC59N6xi5MzU6atuM8
+	ngiThl2bWqSOfCAGzbudvinpE36aXWXPLxGaNyLKGd3MWBBEImuwKELBZIlnvYKreH9zSKifhpl8k
+	YJfp/ls/0Zdu3aU3m44eSsvExWc9DZqHXcpYJqOqOBj7s/RJRYrbDNb6yg5LMk3VH79GxRwNjC5KP
+	LayuVWLHs3b1iVa532NCSnwlsvac8Ctp9xGmpCEGiC51yiIml9zIF7kkHAr+9x9MgVhE7SdyITyoK
+	07yyuz8Q==;
+Received: from [38.23.173.19] (helo=localhost)
+	by bombadil.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdWC7-0000000BG0I-0RUT;
+	Tue, 15 Dec 2026 17:20:07 +0000
+Date: Tue, 15 Dec 2026 12:20:02 -0500
+From: "Liam R. Howlett (Google)" <liam@infradead.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: "David Hildenbrand (Arm)" <david@kernel.org>, 
+	Hirotaka Yamagata <hiro@pisnp.net>, akpm@linux-foundation.org, linux-api@vger.kernel.org, 
+	chrisl@kernel.org, kasong@tencent.com, rostedt@goodmis.org, mhiramat@kernel.org, 
+	arnd@arndb.de, hannes@cmpxchg.org, mhocko@kernel.org, roman.gushchin@linux.dev, 
+	shakeel.butt@linux.dev, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	linux-fsdevel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, linux-arch@vger.kernel.org, 
+	cgroups@vger.kernel.org, jstultz@google.com, minchan@kernel.org, raging@google.com, 
+	ishitatsuyuki@google.com
+Subject: Re: [RFC PATCH 1/5] mm/madvise: add MADV_UNFREE to keep what is left
+ after MADV_FREE
+Message-ID: <vjmebl6dtxlgwhv3thvuxy2pdbkn5gj2464u2yjhnasznvozul@z4wbsgvmmhcn>
+References: <m2rlaymsgsd4klnonfg323szdnpfmfrj5ljpdre2pab4lhfhaa@xgxxltxmpy4w>
+ <20261209183228.1312235-1-liam@infradead.org>
+ <20261209183228.1312235-2-liam@infradead.org>
+ <11f63899-4729-43ee-b0c6-d6eeb605a1fa@kernel.org>
+ <m3dcg36gq3dlnehkypdng66znrxkvqmtgy54ofwdjiemn4wvzc@uxqsptkwnb6l>
+ <839efdca-ba0f-42de-8256-231e682c4a23@kernel.org>
+ <xqkqu3f5bmi3y22qmeoa3skp276qume5xv2tyjgtf6idoii5fe@ygzofdf7f4uz>
+ <fdfc40cc-236b-480c-83bd-6696e7447e58@kernel.org>
+ <ayAK8nY1eVuuVirb@gremlin>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,181 +79,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayAK8nY1eVuuVirb@gremlin>
 
-Thank you for your contribution! Sashiko AI review found 3 potential
-issue(s) to consider.
+On 26/12/14 03:42PM, Lorenzo Stoakes (ARM) wrote:
+> On Sat, Dec 12, 2026 at 04:55:20PM +0100, David Hildenbrand (Arm) wrote:
+> > On 12/11/26 21:10, Liam R. Howlett (Google) wrote:
+> > > On 26/12/10 05:58PM, David Hildenbrand (Arm) wrote:
+> > >> On 12/10/26 15:38, Liam R. Howlett (Google) wrote:
+> > >>>
+> > >>> It is, sometimes, but not with threads.  As ASCII tables are awesome, I
+> > >>> will now use one.
+> > >>>
+> > >>>                                pte dirty   folio dirty   folio dirty
+> > >>>                                                           + patch 5
+> > >>>     64K                              922           683           490
+> > >>>     1M                              2902          6493          4089
+> > >>>     16M                            38996        102127         62346
+> > >>>     64K, 3 other threads           10303          1377          1003
+> > >>>     1M,  3 other threads           12191         11341          7440
+> > >>>     16M, 3 other threads           65322        139170         87777
+> > >>>
+> > >>>
+> > >>>
+> > >>> The pte is cheaper for a large buffer in a single threaded task, but it
+> > >>> costs a TLB flush on the next MADV_FREE.
+> > >>
+> > >> You'd assume that if you unfree that you actually want to use it and write to it? :)
+> > >
+> > > I guess if you want to use it instead of make better numbers for ASCII
+> > > tables.. ;)
+> >
+> > ;)
+> 
+> Yeah I think this is best overall, both ways get the lazyfree'd range to be
+> not-freed, but khugepaged will collapse a pte_dirty()'d range (not dirty folio
+> range if pte clean), and NUMA balancing will also not skip if pte_dirty().
+> 
+> So get some 'bonus' properties too that way.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 2
+That'll be addressed in v2, it marks the ptes as dirty.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+> 
+> And yeah, the flush might be pricey but obviously as David says you would expect
+> somebody to be wanting to write to that range afterwards.
+> 
+> I guess there's also a bit of a philosophical problem here  - if I may (sorry
+> :P) - presumably MADV_UNFREE has no way or rather doesn't at least see value in
+> failing if it encounters already-freed parts of the range.
+> 
+> So what does it mean if a tree fal... err, a range is 'un' freed having been
+> freed?
 
-- [Medium] ipv6_rthdr_dst_input() in net/ipv6/exthdrs.c uses the shared
-  transmit recursion counter as an input-side budget.
-- [Low] ipv6_rthdr_dst_input() (net/ipv6/exthdrs.c:376) reports
-  SKB_DROP_REASON_RECURSION_LIMIT when an SRH/RPL packet has too many…
-- [Low] ipv6_rthdr_dst_input() raises the transmit recursion level around
-  the whole synchronous dst_input() subtree.
+In v2 it will return 1 to let you know, or you use the uffd to keep
+track yourself.  The return of 1 seems to be a good 'simple' use.
 
---
+> 
+> I guess as long as you manage expectations - if there's stuff still there it
+> saves it from lazyfree, if it was already freed tough luck right?
+> 
+> But the invariant being that after you've done it, nothing more in that range
+> will be lazyfreed.
+> 
+> Actually, how does it work in terms of ranges that are currently non-present,
+> e.g. undergoing migration?
 
-ipv6: bound routing header recursion
+v2 will wait for migrations to finish, it was a bug here.
 
-This patch adds ipv6_rthdr_dst_input(), which wraps the non-loopback
-dst_input() calls in ipv6_srh_rcv() and ipv6_rpl_srh_rcv() with the shared
-dev_xmit_recursion() counter. Deeply nested SRH/RPL segments that re-enter
-ip6_input() through non-loopback dsts are then dropped with
-SKB_DROP_REASON_RECURSION_LIMIT instead of overflowing the kernel stack.
+> 
+> Because if it skips those, then that invariant doesn't hold, so I think the
+> series really should be clear about establishing that invariant.
+> 
+> For me I'd find it very confusing if I marked a range as 'unfreed' only to find
+> that some of it got migrated, retaining lazyfree, then got freed later.
+> 
+> I think that would have to definitely be locked down right?
 
-> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
-> index 843f78d2c6c08..2c3516f9a181b 100644
-> --- a/net/ipv6/exthdrs.c
-> +++ b/net/ipv6/exthdrs.c
-> @@ -368,6 +368,20 @@ static void seg6_update_csum(struct sk_buff *skb)
->  			   (__be32 *)addr);
->  }
->  
-> +static void ipv6_rthdr_dst_input(struct sk_buff *skb, struct net *net,
-> +				 struct inet6_dev *idev)
-> +{
-> +	if (dev_xmit_recursion()) {
-> +		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INDISCARDS);
-> +		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
+Yes, that has to hold.  When you say you need the data it cannot
+disappear because you said you can live without it sometime in the past.
 
-[Severity: Low]
+Thanks for looking at this,
+Liam
 
-This isn't a functional bug, but the kernel-doc for this drop reason in
-include/net/dropreason-core.h only covers virtual device dead loops:
 
-	 * @SKB_DROP_REASON_RECURSION_LIMIT: Dead loop on virtual device, e.g. a
-	 * tunnel whose route to its remote end goes out of the tunnel device
-	 * itself.
-
-Here it is used for a routing header nesting limit. That limit can trip
-on a plain physical ingress device, for example with an
-RTN_ANYCAST/RTN_LOCAL route without RTF_LOCAL, with proxy NDP, or with
-CONFIG_NET_VRF=n. The VLAN priority tag depth drop in
-__netif_receive_skb_core() already uses this reason more broadly than
-documented.
-
-Should the kernel-doc be widened to cover generic nesting depth limits,
-or would a more specific drop reason fit better here?
-
-> +		return;
-> +	}
-> +
-> +	dev_xmit_recursion_inc();
-> +	dst_input(skb);
-> +	dev_xmit_recursion_dec();
-
-[Severity: Medium]
-
-This is the same counter the transmit side checks. It stays raised for
-the whole synchronous dst_input() subtree, and that subtree can run all
-the way to egress:
-
-ipv6_rthdr_dst_input()
-  dst_input()
-    ip6_forward()
-      dst_output()
-        ip6_finish_output2()
-          __dev_queue_xmit() / iptunnel_xmit() / ip6tunnel_xmit()
-
-The check here runs before the increment. So the deepest admitted
-dst_input() runs with the counter at XMIT_RECURSION_LIMIT + 1 (9, or 5
-under KASAN).
-
-Suppose the final segment then forwards out a noqueue device such as
-veth, VRF or a tunnel. Won't __dev_queue_xmit() hit this check?
-
-net/core/dev.c:__dev_queue_xmit() {
-    ...
-		if (dev_xmit_recursion())
-			goto recursion_alert;
-    ...
-}
-
-If so, it logs "Dead loop on virtual device ... fix it urgently!" at
-net_crit, bumps tx_dropped, and drops a packet that the rthdr check has
-just admitted.
-
-The tunnel transmit paths have a tighter bound:
-
-include/net/ip_tunnels.h:
-#define IP_TUNNEL_RECURSION_LIMIT	5
-
-net/ipv4/ip_tunnel_core.c:iptunnel_xmit() {
-    ...
-	if (unlikely(dev_recursion_level() > IP_TUNNEL_RECURSION_LIMIT)) {
-    ...
-}
-
-ip6tunnel_xmit() has the same check.
-
-Consider a packet with 6 to 9 nested non-loopback local SRH/RPL segments
-(VRF-local, anycast/local routes without RTF_LOCAL, or proxy NDP) whose
-final hop leaves through an ip, ip6 or UDP tunnel. It would pass the
-check here, then be dropped as a tunnel dead loop and counted in
-tx_errors on the tunnel device. Before this patch such a packet was
-delivered.
-
-Ordinary SRH transit also reaches egress with the counter at 1 now, so it
-has one less level of tunnel nesting budget.
-
-The comment above IP_TUNNEL_RECURSION_LIMIT describes this counter as
-tunnel transmit nesting used for routing loop detection.
-
-Should these receive-side increments count against that budget? The
-drops would then be reported against the egress virtual device instead
-of the routing header depth.
-
-[Severity: Low]
-
-Raising the transmit recursion level around the whole dst_input()
-subtree also affects code that treats dev_recursion_level() != 0 as
-"nested inside a virtual device transmit":
-
-net/core/sock.c:sk_mc_loop() {
-    ...
-	if (dev_recursion_level())
-		return false;
-    ...
-}
-
-include/net/ip6_route.h:ip6_skb_dst_mtu() {
-	const struct ipv6_pinfo *np = skb->sk && !dev_recursion_level() ?
-				inet6_sk(skb->sk) : NULL;
-    ...
-}
-
-ip6_fragment() has the same test before it uses np->frag_size.
-
-Take an SRH whose next segment resolves to a VRF-local address:
-
-ipv6_srh_rcv()
-  ipv6_rthdr_dst_input()    <- counter is now 1
-    ip6_input()
-      ... segments_left == 0, L4 delivery
-
-Any reply that TCP or ICMPv6 sends inline from softirq would now see
-dev_recursion_level() == 1. The local socket's pmtudisc and frag_size
-settings would then be skipped.
-
-A multicast next segment would be affected too. If it is routed through
-ip6_mc_input() -> ip6_mr_input() -> ip6_finish_output2(),
-sk_mc_loop(NULL) would return false instead of true. That suppresses the
-looped-back copy for local listeners on the outgoing interface.
-
-lwtunnel_input() already has this side effect for seg6local. Is it
-intended to extend it to plain SRH/RPL non-loopback processing?
-
-> +}
-> +
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-ipv6-rthdr-bound-v4-1-fe0e0d233aff%40certik.com
