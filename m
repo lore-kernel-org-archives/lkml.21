@@ -1,55 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359011;
-	b=IMN3v4Nc86fKOhJdmBq4k+9Q5voLPqy8brb426G8pIewaFKRRkLK+wzlbyjP0UW4mQnD
-	 JygaPvCgTNz4ifrEu7iraaw+f1os5MM6ZPcltC2B+pvL8YDuOKhs2ZZS5XOHhCOvCTYfR
-	 iy1V8IHGSO1s7E2mR+y9wlju67T/Jeb/0bW7yyrNYg7nZ1cKRzQ2JmWzfesVF7PyqUtPW
-	 Jl6b6tDD9nZ/pEK012UBCEqinkO4koSnY7FdUNW+viXQjrtNi2QfC84xUYBTN8S06wYsR
-	 sbU1MKDxz8eGVczYwqu6Yzq5Q8WXVF76C+OQVv9Cu78DH33qpVA2SZjfup9E9kbMWmA==
+	t=1797359079;
+	b=L6zhqNceFDZ2FV96inL6YfTRd0npVxNQ8gsGoyKCQR6BkiEAfmNdz9TKEiWFT7Z4RxHY
+	 ND20MRnVx7vdSSmegGGuvYrFPjtrwIErtjlLc6Ltl1XZ3m5IPS4lbikcZdYEXSq9ng11E
+	 WHHVK37lxYOJZqUfYDXMA2vp7Bvit97tyXzwm+Gmo8UKEZmNy469a+pAj34g6+m0p3tJC
+	 S3PkED41/cXhWhpckHC47kN1e+ajpHlqHklpT/iMc9d0yVBeAvoXyw62nbBKWXf1UFczF
+	 o7yk/2+klaT9GxxqqH/3Upa80Pz8c4stR5MSY6s5lBHxDqhxmPxxrfH8R0X8f/MuylQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359011;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=D05rV5vK4xKdx8QBaJfdvfr7Xeypy+JApvWmPQVPpyk=;
-	b=YGpu+0nmtw1VO4bUCuiWHnijvsxcuU2HQeOxKsktU2vmt5JycOss8jHfGY12LPcB75Lz
-	 xyeBQ3DLbmtOKHQ3UAIvcf6tH2HmStmpDTbnlLbPPnVTc6ueKsrNouEiiMr1SmtMNnQGf
-	 QhRq3xkAplVmEfZl2C2ozvIbzvSlcQpEt2zCiRvHsaeucfXkvlt/jeZnnGWEYahoy+4sw
-	 avwYCCSq/TWaZoYt2fDk3RM40xZFFDwhULeYSCUvKlqs0DcKQ1rf3YTs+BGDazq/POVo9
-	 Tn6LNun0W13ov7SnADx9NwYBBdb247QxCqt2ACIneqmH3di9t/K3j9eVOzmxvq37ntg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359079;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=YBZbMqlOrTQlw9bc8LtnUGxeT2OymNewHOO14JjNcws=;
+	b=1fjQmlgXxCnTNaQNJsGSoe2XplJwiqNf14E/hovyefii6hkcg4dlvJz1v7ZzCoMki97q
+	 spjDaCsZoZGcwvrzWE8Vzq7tTY/c/J86OX4v0Yv2GBnPmYB6YkHjVXrxmf88NaJu/iTwv
+	 jyri9yF1XXwDUM0e8rzOF1En1xPILH43zdcZz2NIQxDwTNU8HaaYzLO9+6DmB8OUDl6Ib
+	 scpebe6ccxFr6vy8zlZyMEBZgch0FpJHQG9s3PqiwyibYesp5THr0N2uMUgrr7HCwGi7b
+	 3sTR82G80s+811RNu7UUuDTaxSDVaVvCrU9FY11yWdei2zlYy1YRyoZM7t6tbtfsbWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aa5s6fT+;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=es53N4H0;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F595606A329
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:23:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B705606A31D;
+	Tue, 15 Dec 2026 18:24:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aa5s6fT+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D60D1F0156C
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:23:31 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=es53N4H0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B8871F00936;
+	Tue, 15 Dec 2026 18:24:38 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797359011;
-	bh=D05rV5vK4xKdx8QBaJfdvfr7Xeypy+JApvWmPQVPpyk=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=aa5s6fT+3jNdv8T8J3khRwGRbFanEm5h42qvSIniYoaOcoK+OIsOEblXSbK2mFeEH
-	 Grm53FupVfEGOX1wKkjGgYg1enrCy6o13SO6eXzT9lePYj0vc8nfHrjLwySui5NIEO
-	 6h4xOKpLObNUyKFKv9ipA2DON/Si9M6dvqUbWmXWFYENrqTZjsMviGUiL8VrqpHK+1
-	 NkrNpMV6PTRkR3rOHTY92G/IAPx4ZzK64pnv4CaxFd5gWVeR61SqxX3SO82vzZOLlI
-	 7M7U2U6Si6CskJoel4t3QkFD0YeoQifMJsEiJ7H7oJr499jyhZywcRyDGfwd4FlByg
-	 OXYMbHZOFsUVw==
-Received: by mail-lf1-f44.google.com with SMTP id 2adb3069b0e04-5c39dfe8f97so1015301e87.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:23:31 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErGXVI/Kx7g10HnVPJbNXmwQFEgIfcDAaBw0yvCIXtXO9U0pHOx/a3CpTHNDR7fIGSo9xffScVUvqPdZuhA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdVS3WnQ2ZA0RS2ancGXAFHhKkd5EcIUbfV/h/blvvpP1VE+tj
-	pKwPCfPr/DSIzZ2YsCqD76cxn50YikQziZKCCnCYnTldL+iXb5HKn9VmwWRF9CRXoaaaV8TGlkL
-	22VsX1TOxXooq3sqd9pOih1+6MBwi/rjlrTzJJswf
-X-Received: by 2002:a05:6512:3d8b:b0:5bf:f1fe:6c0e with SMTP id
- 2adb3069b0e04-5c51892208fmr3611703e87.30.1797359009561; Tue, 15 Dec 2026
- 10:23:29 -0800 (PST)
+	s=k20260515; t=1797359078;
+	bh=YBZbMqlOrTQlw9bc8LtnUGxeT2OymNewHOO14JjNcws=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=es53N4H0CZXoqIegu6HN2kFQI0ZlrpFuAFaR2KDlJ7IOXczx918V6/nhVchW1OfC6
+	 TxLEEuOAXdrynVtoIxtkrEkx3lQ84dCiDlwrp4VrV31w72T5uXJpcEysPRztIF0uAh
+	 quWic8AVAmND9eSSBZvKAEtoKtmx0kawTZww9SnaTTANidcvDfuW+dtuN1lEY4BmHa
+	 3PWC0Xv9sqvKLcTcvb8aZzgStiTvQfsc2GPmB+kD+lZJ0VqeVw9O479Y9YSPFLlXUQ
+	 LTtEdl+DIXwkKmY29RNpDQTe+x9+MRnXetdufwsiIqw4u/sJMp0iyCtRVByYNESKs7
+	 +w4ffMzo9ueRg==
+Date: Tue, 15 Dec 2026 12:24:37 -0600
+From: Lucas De Marchi <demarchi@kernel.org>
+To: Petr Pavlu <petr.pavlu@suse.com>
+Cc: Luis Chamberlain <mcgrof@kernel.org>, 
+	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
+	Shuah Khan <shuah@kernel.org>, Aaron Tomlin <atomlin@atomlin.com>, 
+	linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH] selftests: kmod: Remove the kmod binary and version
+ checks
+Message-ID: <ayGEKhyljBfIN7B5@rpl>
+References: <20261215142518.11252-1-petr.pavlu@suse.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,94 +59,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io>
- <CALCETrWJRV3PZOphC-5ovKwzVN6=ddKQEQd+T3-XnFBmYjLDDg@mail.gmail.com> <1797358464.571a96e4613e0f53@bacik.io>
-In-Reply-To: <1797358464.571a96e4613e0f53@bacik.io>
-From: Andy Lutomirski <luto@kernel.org>
-Date: Tue, 15 Dec 2026 10:23:15 -0800
-X-Gmail-Original-Message-ID: <CALCETrV_-TC3tnuFLWKmZbBJU_9JuTj-h87-mB5qNrTVkw6Xeg@mail.gmail.com>
-X-Gm-Features: Aa3M54ouitX7TZbrAoDiPFUzh6mJ6AYq3zJHUidXlMZBIyukaVbPTYx0M0vhiko
-Message-ID: <CALCETrV_-TC3tnuFLWKmZbBJU_9JuTj-h87-mB5qNrTVkw6Xeg@mail.gmail.com>
-Subject: Re: [PATCH RFC 00/13] fs: add seals to open files
-To: Josef Bacik <josef@bacik.io>
-Cc: Andy Lutomirski <luto@kernel.org>, Christian Brauner <brauner@kernel.org>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, Jeff Layton <jlayton@kernel.org>, 
-	Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, Miklos Szeredi <miklos@szeredi.hu>, 
-	Aleksa Sarai <aleksa@amutable.com>, Alexander Mikhalitsyn <alexander@mihalicyn.com>, 
-	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, =?UTF-8?B?TWlja2HDq2wgU2FsYcO8bg==?= <mic@digikod.net>, 
-	=?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>, 
-	Jens Axboe <axboe@kernel.dk>, Eric Dumazet <eric.dumazet@gmail.com>, 
-	Kuniyuki Iwashima <kuniyu@google.com>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, 
-	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@gmail.com>, 
-	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
-	linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
-	io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Disposition: inline
+In-Reply-To: <20261215142518.11252-1-petr.pavlu@suse.com>
 
-On Tue, Dec 15, 2026 at 10:20=E2=80=AFAM Josef Bacik <josef@bacik.io> wrote=
-:
+On Tue, Dec 15, 2026 at 03:24:46PM +0100, Petr Pavlu wrote:
+>The kmod selftest checks that the kmod utility is present and that its
+>version is 20 or higher. The version is parsed using
+>"kmod --version | awk '{print $3}'". However, "kmod --version" prints two
+>lines: the kmod version and a list of compiled-in features. Because awk
+>prints the third field of every line, the result also includes a spurious
+>feature if more than two are reported. The version comparison then fails
+>with:
 >
-> On Tue, Dec 15, 2026 at 09:26:46AM -0800, Andy Lutomirski wrote:
-> > I've actually thought about this quite a lot, and I like the concept.
-> > Sadly I think the formulation you gave has a big hole in it that will
-> > either make it have quite limited utility with normal software or will
-> > make it unsound: non-OFD paths.  The big obvious ones are cwd and
-> > root.  If you have an F_OFD_SEAL_WRITE OFD to a directory (did you
-> > really mean to omit that from the list?) and you fchdir to it, then
-> > you have just exposed the struct path without the associated struct
-> > file.
+>  ./kmod.sh: line 119: [[: 34.4
+>  +ZLIB: arithmetic syntax error: invalid arithmetic operator (error token is ".4
+>  +ZLIB")
 >
-> It's the first one.  A sealed directory always has F_OFD_SEAL_BENEATH, an=
-d
-> then fchdir(), fchroot(), open_tree() and everything else that turns the =
-file
-> into a path fails.  That's in patch 7, I should've put it in the cover le=
-tter
-> too.
+>The version parsing could be easily fixed, but kmod 20 was released back in
+>2015, so the check is no longer very useful. Checking for the kmod binary
+>itself is then unnecessary as well because the test only invokes modprobe.
+>Therefore, remove both checks.
+>
+>Signed-off-by: Petr Pavlu <petr.pavlu@suse.com>
+>---
+> tools/testing/selftests/kmod/kmod.sh | 19 -------------------
+> 1 file changed, 19 deletions(-)
+>
+>diff --git a/tools/testing/selftests/kmod/kmod.sh b/tools/testing/selftests/kmod/kmod.sh
+>index 7189715d7960..77b6b1ce14a2 100755
+>--- a/tools/testing/selftests/kmod/kmod.sh
+>+++ b/tools/testing/selftests/kmod/kmod.sh
+>@@ -104,25 +104,6 @@ test_reqs()
+> 		exit $ksft_skip
+> 	fi
+>
+>-	if ! which kmod 2> /dev/null > /dev/null; then
+>-		echo "$0: You need kmod installed" >&2
+>-		exit $ksft_skip
+>-	fi
+>-
+>-	# kmod 19 has a bad bug where it returns 0 when modprobe
+>-	# gets called *even* if the module was not loaded due to
+>-	# some bad heuristics. For details see:
 
-Oh, so "BENEATH" doesn't mean that openat is restricted to only
-operating beneath?  It means that you can't use it for resolution at
-all?
+I believe it, but can't see :)
 
->
-> So you can use it as a dirfd, but not as the cwd or root of normal softwa=
-re.
-> That's enough for what I want it for, and FreeBSD doesn't allow fchdir() =
-with
-> FD_RESOLVE_BENEATH either.  If somebody needs more than that, we can put =
-the
-> seals into fs_struct like you say, and then fchdir() can keep them instea=
-d of
-> failing.
->
-> > Less insurmountably, there are whole lot of code paths that use
-> > struct path and forget the association with the struct file
-> > internally.  And there is even code that never has a struct file to
-> > begin with, including basically every *at API that doesn't actually
-> > open the result.
->
-> That's why I left out F_OFD_SEAL_WRITE.  For a directory you'd have to ch=
-eck
-> it in all of those places, and for a file you can just open it read-only =
-and
-> add F_OFD_SEAL_REOPEN.  F_OFD_SEAL_BENEATH doesn't have that problem, bec=
-ause
-> it's only about the lookup, and that has the file.
->
-> If you want to pass a read-only directory, you can clone the mount with
-> open_tree(), make that read-only and seal it.  In v2, mount_setattr() is =
-going
-> to fail for a sealed directory too.  But you need CAP_SYS_ADMIN to clone =
-it,
-> so it's not as nice as what you describe in your brain dump.
+glad it's fixed for a long time. We do have stable releases now and distros
+have always backported fixes, so it was always odd to check for version.
 
-Hmm.
+Reviewed-by: Lucas De Marchi <demarchi@kernel.org>
 
-How would this interact with my brain dump if someone were to
-implement the latter?  I think my brain dump is both prettier and more
-generally useful :)
+thanks,
+Lucas De Marchi
 
---Andy
+
+>-	#
+>-	# A work around is possible in-kernel but its rather
+>-	# complex.
+>-	KMOD_VERSION=$(kmod --version | awk '{print $3}')
+>-	if [[ $KMOD_VERSION  -le 19 ]]; then
+>-		echo "$0: You need at least kmod 20" >&2
+>-		echo "kmod <= 19 is buggy, for details see:" >&2
+>-		echo "https://git.kernel.org/cgit/utils/kernel/kmod/kmod.git/commit/libkmod/libkmod-module.c?id=fd44a98ae2eb5eb32161088954ab21e58e19dfc4" >&2
+>-		exit $ksft_skip
+>-	fi
+>-
+> 	uid=$(id -u)
+> 	if [ $uid -ne 0 ]; then
+> 		echo $msg must be run as root >&2
+>
+>base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+>-- 
+>2.56.1
