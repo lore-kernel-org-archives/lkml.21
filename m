@@ -1,83 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.58
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797364736;
-	b=IodHvjflav9Rs6F4nIHUQsKGSp16AtL2DZPpPLZTVYPzKB5AxI4bGjqfdKGpeE8fjWYt
-	 ZC6sBkIyQnIwVTOUKKITz2n6HTJPy7bZWDuLbRCmNAq8adgtWdYyGNzgBfFbBHHKdcIy1
-	 RpVLGCWNlI6Dx6USm9vdzMG0+eQ6VkJxR9th/21HKnr+YsvlmD3WAdC4VevxvrD5+GVkl
-	 cL5SqhlNnepBIbUKhx8+p0onVZ3TPUaoN/KVYOPNt2wbo5bxp2WpovtxeVkQoy0zuHYKK
-	 r1By8AadAs9C80sGBjkwm9uVmEJnAsjUaNOzGUqb1DBg6a4tKY7f6hzhQBd0K8u7CpQ==
+	t=1797364766;
+	b=ZNzjPIwma9JutHFXwwBKVa6fvrfo4XR0oaUEJMsNJQ0SavTaVq4Wh5m2al8W7fwzFBOa
+	 fdRaKLPG2gcQniAvD3l8b2P2FNtLLTclgnwq3YBmHkSa/OuE3JMx925UigPbmN5B6hAgJ
+	 zcoKB1N9j8nNjRzirLmdL5K4iLp1t9LilXjQmP01XkdxUj95dMeGwltEBuXgcKxvk6Ygm
+	 HjDx8NhoNuxT5xjk0QnSDofTXVTlaTcZDz4x8cYGNQWq+OrwuCoUrjmkGxnhrYryYszak
+	 oeQU0NtgIdSgTBflKipXFM3tVD0xbZjNIaRk1fs+erwlfX+o0qsDmdQPj6Z4wT49idA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797364736;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=f9wHJRTL2cWJRozkSGyhTTvxp4Mo5l13ASzsV2YwGzM=;
-	b=2KgK2UNxfRDET9/0B1rc8fFFu38WSU+eI6185l1d/qFJs1h6lqVhMFNRrsYEWsDVDHv3
-	 1VmPTLawa6F8chmTa4bz7gZJG7ceTP8OkzUaI4IMyOyoaIP6f5omF9F0EsZ6fPJF4da6f
-	 0Jrnd9ZXkw7FyFouxKgXsGc9/v2EGKAUDk1oul7plhmNPthFxxyGUHdIgsgPrrreTcV8Q
-	 sETLwQ08pcLqZ/6Jm5xs1EhNcwcoOpwQmipa5gCcu/8k7sz5fO9+qsf4X5aJyHqfztm8N
-	 EVo7nttVR3LH8iUx8k0RSp+Su4crG4d2UPGn0yEgROqBffVF0FtmkaPWpnTdmC9fMQg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364766;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=GkHnrUKXbtMD2T/l24QiGP2EZyENJNLIw9o5ZnU3sTI=;
+	b=JvJshZ6B5umwwiRNrwnwmhr9x/G65A1WR7y2RaiD3hwV0Db9tR9Orpm09Ec8O/S/C4t+
+	 0UQe4CcsCfpPtkfCJNn2FRdpU/wQiIB/7WRixZ5Tt9o+iI95H+/zh25jqFzq9USMVdKZf
+	 QKpGn6QhPZNuMPbh+qDEkIh71+YB7GN2cdbM/rZgVYiW4Bt56iSUyuZB7nFvA16W68o6R
+	 ZCMkTPthjcl8fA3stYfUBIW2zzcJfaXLdclpGznfBbucxpvJrxYotLUdL8Pek/hrU0smh
+	 uO9aFjc2S9PD4GenZ3JmG9c9woCzZdC8muKQZTIR3VV3oir1D9+F7rxu64VFVnd/cXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=iZnn58Ls;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OmRN6Gs6;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rbeysta8;
+	arc=none smtp.remote-ip=91.218.175.58
+Received: from mta0.migadu.com (out-58.mta0.migadu.com [91.218.175.58])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC051606A31D;
-	Tue, 15 Dec 2026 19:58:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC051606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BADD606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 19:59:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BADD606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=iZnn58Ls;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OmRN6Gs6
-Date: Tue, 15 Dec 2026 20:58:51 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797364733;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=f9wHJRTL2cWJRozkSGyhTTvxp4Mo5l13ASzsV2YwGzM=;
-	b=iZnn58LswyewfUuJpwilTEKXzIqW9dwGwyMAjqosUYNEbdj+jeqTrCo74PVg0UDeKtpTrM
-	uvVrn1ShJxQEUVC7/JvKgGs3EyTruOiuZreloRPWcPz7MOTRwxnnyARXucnOmfF8YgmaI/
-	Tit5l6Fvy9TAf/0zOLJU/5d2Crw5JWhtcGjywtfRDNJWVmCrwBQEjgrDSvMquS4VKGA6Qn
-	kyZuAa11x63lGRL/gJbGxtwybgoUqDy3Ly5BNxASvCOeIABVgrC3hNUH78Wt5MwhVBCnML
-	N/3TGQMU8sEBcv4E43vPwao+/scFrqSMASvbFFWf4QxFBMTy7dl/9nWUcPx49Q==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797364733;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=f9wHJRTL2cWJRozkSGyhTTvxp4Mo5l13ASzsV2YwGzM=;
-	b=OmRN6Gs6XBf/xGAusnGvp4KiMTJVWTgobjg9+GITdcIxQR2vkGa16Ty2EwujmL7hKHVwVc
-	t0GpBpKcaAj3qvCg==
-From: "Ahmed S. Darwish" <darwi@linutronix.de>
-To: sashiko-reviews@lists.linux.dev
-Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
-	Julian Braha <julianbraha@gmail.com>,
-	Emanuele Rocca <ema@debian.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Derek Barbosa <debarbos@redhat.com>,
-	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
-	Daan De Meyer <daan.j.demeyer@gmail.com>,
-	Luca Boccassi <luca.boccassi@gmail.com>,
-	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 04/11] Documentation: Describe kconfig-audit usage and
- design
-Message-ID: <ayGb-9riIZ-gNrzj@lx-t490>
-References: <20261203224916.118064-1-darwi@linutronix.de>
- <20261203224916.118064-5-darwi@linutronix.de>
- <sashiko-outbox-250776@kernel.org>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=rbeysta8
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=BX+nHrAvB1EFiKBwbvc9u1ivUSKtHS5lcKlDysbhEZQ=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797364762; v=1; x=1797969562;
+ b=rbeysta8cCMF1C9kVuUpMKu1PuuxIotvMEcJ1DTI1NLnPU6h2NSTGZ1wuLLvZGYPAU22g+EX
+ SYAZCyFzTYK4lN2T9ZP2Wb5PR3zsrUVzZMb7jOGNXHvHYa0W9xEzkW/p7ay/yBaHUHQ4d1rRZnm
+ VUkuAXj7KtdznEuXRSkjwua8=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e945475a1753e408;
+	Tue, 15 Dec 2026 19:59:22 +0000
+X-Mizu-Trace-ID: e945475a1753e408
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Mark Brown <broonie@kernel.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Shuah Khan <shuah@kernel.org>,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	Fuad Tabba <tabba@google.com>
+Subject: Re: [PATCH v2 08/11] kselftest/arm64: Add a very simple VMM for use in fp-stress
+Date: Tue, 15 Dec 2026 19:59:21 +0000
+Message-ID: <20261215195921.1188347-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261105-arm64-fp-stress-kvm-v2-8-81a5172468f0@kernel.org>
+References: <20261105-arm64-fp-stress-kvm-v2-0-81a5172468f0@kernel.org> <20261105-arm64-fp-stress-kvm-v2-8-81a5172468f0@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,41 +75,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-250776@kernel.org>
+Content-Transfer-Encoding: 8bit
 
-On Fri, 04 Dec 2026, sashiko-bot@kernel.org wrote:
->
-> - [Low] docs: kconfig-audit exact-rule precedence contradicts
->   _map_pattern_rules()
+Hi Mark,
 
-In draft v3, for correctness, _map_pattern_rules() skips symbols covered by
-exact rules.  Thus, the documentation is OK as is.
+On Thu, 05 Nov 2026 14:01:21 +0000, Mark Brown <broonie@kernel.org> wrote:
+[...]
+> diff --git a/tools/testing/selftests/arm64/fp/fp-stress-vmm.c b/tools/testing/selftests/arm64/fp/fp-stress-vmm.c
+[...]
+> +static void setup_vm(const char *path, struct kvm_run **run)
+[...]
+> +	if (ioctl(kvm_fd, KVM_GET_API_VERSION, 0) != KVM_API_VERSION)
+> +		die("KVM API version mismatch");
+> +
+> +	vm_fd = ioctl(kvm_fd, KVM_CREATE_VM, 0);
 
-> - [Low] docs: kconfig-audit enabled pattern rule misses zero-match
->   failure
+Should this, and kvm_get_vcpu() in fp-stress.c (patch 11), pass the IPA
+size from KVM_CAP_ARM_VM_IPA_SIZE in the VM type? Type 0 selects a
+40-bit IPA space, and KVM_CREATE_VM fails with -EINVAL on a host that
+supports less (unless KVM is in protected mode). fp-stress would then
+report the FPSIMD guests as failed.
 
-Nice catch. The docs in v3 now mention that an enabled pattern rule also
-fails if it matches no symbols, unless an exact rule in the policy matches
-the pattern.
-
-> - [Low] docs: kconfig-audit Invocation section omits -P / --policy-file
->   option
-
-The -P / --policy-file allows passing an explicit file system path for
-policy.  This is mostly for tests rather than everyday usage by users.
-Thus, it's omitted on purpose from the document.
-
-Interested users can stil find this option through --help.
-
-> - [Low] docs: kconfig-audit omits duplicate name_pattern rule rejection
-> --
-
-That's on purpose as well.  If a kconfig symbol matches multiple pattern
-rules with the same priority, the tool will generate an error.  That's also
-documented elsewhere, so there's no need to make the manual unnecessarily
-verbose.
-
-Thanks!
-Ahmed
+Cheers,
+/fuad
