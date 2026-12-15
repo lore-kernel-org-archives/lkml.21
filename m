@@ -1,71 +1,93 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=150.107.74.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797313972;
-	b=eIwic0JEgHUZWYFPPfumuN1G8SaCT5U24ofkSkPIVNRQXasXmFmFspMPLCdgrijB4ZZp
-	 /729NvT+QvRdxtnlBZBIYiJz7JEIsq3TND6t0866SoPGLKtJQD+R47QKYmzWBeAgJDpZT
-	 S0XVF5I2slXsd1Inm0SjVV1PNdFT//oDSgaDSjIk0Rx/YEaw/zWiA/foKlzOY9lIO04kR
-	 8gKhY/4V5vixrPB0AnuvYpxgNV/IkVB7/tqwJHwTO9n7+eqgog3kceP+KTA0Daw0YupuQ
-	 vtf4i3FyVIG4BQ/5eVQYCHsaJUPVTbYa2JqHLDM0wtAGcNc96Eec5whUCugp0nfFZEg==
+	t=1797314151;
+	b=hmY8shZvyAA8kA43IW8dFd/WwruKkjREl33zqKSuFA50hwcixWXke5xx+UEaoZu9C4CT
+	 oUml5sAaeB7Le1442DYtlw91Dsr+mfaCyIS/fBSlFJDG3gMcxMEnrxl2/glURlm9Q/vOM
+	 h91fdCOu8xiGzZudmtrofBXIEIrZ5e8ApFGQxtnKjjD03LXvtUzCzSf9g6QdwbSeT7v5y
+	 ba99/bjlMXTgsycyv4hBbPXe7f+bKqrPW/3WMzt71r2KZuY49qyM0X4ph6iregaVGbCnB
+	 wjtj2sOGA9WsVhLmrwNASUFApiVTrfi4Mp14/NAtiHrEymFgSHDLWD7VjBollQHFJDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313972;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=Wrxbg2bhyy9IpNBsu+VaLey0szvuIjcMqBL0zgkI6yY=;
-	b=oSRJ0CZ7NHLeLG7Olje8mrOf47itW6+xVoVhWYC23BJRslvi89ztX9zOrLEol/jBs0PY
-	 qeFMB0u7RLRHhgEKp39AvF4Qr6yTDPHVaGkbsf7XfUxE7M+P4Nmb8pn6vTLIJJsWs1VsL
-	 I+tEUTbrTg5AhYKtsPv1LukxGPdapkPMWefZRw6ST5sCXgBK5P1PYJh4YxdcUn7LwXKGV
-	 iuCMYVlB/JTMgJkX0bDUG6eMs/WFvSi0Mql4RE6M+aqO7nprLo59H1Cl0MCLJRI2QZrqG
-	 ry4oYah0xe2xLymhWXWO9EsPC2FE8KSPCHRgdWuQAbQHu/iDt0gFpfv9X8tVqpFsfRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797314151;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
+	 Content-Type;
+	bh=JYTgpWCHMTdLGHZPFo0BfR6aq/PdFcH/MhRuC9RwceA=;
+	b=Dac+5Rlthu/oQZMnOa/Wdhtvsdykb+/kBt35tL2Rs72ju9SINS0RI9ZegIBDvRJioA+k
+	 S6zAPN5lgTo5rokcHcYTft2pdwCgPnKtHVcASwxdebc9mVj2vyLSVrg6LIoAfDbTX8rjH
+	 3C5f4prTlLClMgs8PnJf9DkFmuHNq0LjLWbxsSXudHio7qiO62K9H9Nx8S/vjYTmzYzTn
+	 ZCEUQWe3Y55KDuWzi7nrMRWQKK1A+TpaUZNGxpuZ0OQPUiR6BzkfiIywmHYSvTRkh7Ojv
+	 9G7jDeXYcYuxzNTJYrpCFDql8CiB2uoFuhY98k+SDIaPY8Jz5gIPnJaLuqHg5qKCcoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gibson.dropbear.id.au;
-	spf=pass smtp.mailfrom=gandalf.ozlabs.org;
-	dkim=pass header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=FoTicRL8;
-	arc=none smtp.remote-ip=150.107.74.76
-Received: from mail.ozlabs.org (gandalf.ozlabs.org [150.107.74.76])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=gGiM6MKn;
+	arc=none smtp.remote-ip=209.85.215.228
+Received: from mail-pg1-f228.google.com (mail-pg1-f228.google.com [209.85.215.228])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7B0B606A31D;
-	Tue, 15 Dec 2026 05:52:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7B0B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gibson.dropbear.id.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gandalf.ozlabs.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E32C606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:55:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E32C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=FoTicRL8
+	dkim=pass (1024-bit key, unprotected) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=gGiM6MKn
+Received: by mail-pg1-f228.google.com with SMTP id 41be03b00d2f7-ce1af1d8f9cso224504a12.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:55:51 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797314150; x=1797918950;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
+         :from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JYTgpWCHMTdLGHZPFo0BfR6aq/PdFcH/MhRuC9RwceA=;
+        b=1FARp2HgK4/L7Ikk8utfwbwQdnPp/PCA6/ZRWrKKyua8HaPiwGXwGi+z5QJhhaeGo6
+         Nx66ukukRWHjMBMzRxw741M1Xm75+ltU4UWi959heRQNs55B7w4KtdjcoYM5FKE/xD8l
+         U+xxsQzz58apjCNv8t7jNNBlibqfx1+rVxenQ5OT4S7g9GLbtFOXU5g7gszIKa04H6gT
+         gln4QEEYJo8Kq+xRmBHMKHiSk8Hy04cb6wZK/f7jG4nC9/FR0SV2KaqlOhPmYhYsLpXT
+         XltGTjYs6YfnNfk1qDwFAMKwnz+2l5NZWplSMRwNLE2rZPU7R8GW1qnq2aFAXvLYtx7/
+         FdAw==
+X-Forwarded-Encrypted: i=1; AL+hErEsfqJAwVQrIQzOHgvmfVDHmSZj3RRt9WqK3Zy5Ejj11RS1D3csHfFUX4AFFc1ojrsqy+//IhaM8SNGW78=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEAmoq3RXxKPQ7+XHYhN4vtfV/1CUKRbjYNWmdNL0CUm/a5wcIm
+	+I6kb0FV4y8/hTM+SOc72vmQKcZ+VGc6AkFKTUoyHoTMPvFeCGw49VzgU6ajGvrNaMmetqvema9
+	lBB6YVDFUw/fNE5V33+plWX4/N7AfnJjW1sDwKCCAESYzsc/8oarRX+p2JkDMTWMHUg0LVgVoaa
+	mcOF128Y53GXC73MDjt3/VA8LQ7knNgAgTOEx3oEn/PJ8fQuw50MKaFyQpUII5cEppWXsTmphBL
+	vv6UeJypn2t85xLZqExBMbnFA==
+X-Gm-Gg: AZFdTZcFn3G0aHsJtHT2ZeGQDC2hK1nvdfvBOQmBSuAhWCIvNSwXKCh4MvLlhzXowb5
+	a5GWsx6zJyastidBcxttz3C6PRLWQ1G94APdPUwVx13LzoNgJgZ5tiAncUC7vJ4KeUC9xBM4GLy
+	3kJoQvgtD4uJsKGtUvgUILZd+4NEKOoKsP9aX+AQ375j8rjkClrBFrx6+hu8MpKCi0xrk+kmllZ
+	I41Du4lA1lztYhUWq4aeDkoSLBNv8Lan6e3Sfa0xZRicxyWI/8H2DPeSxidkAF9j3fxCcHn9NGv
+	3AQZf80tO187R1b8k/Sz3u/66VVqnpNLjqTGgrYMP59wgD1UbLE8mtJoQ8Fwic7rYrooHNCJ1nL
+	bBfr0ETTBrQOcyzS5ISfJzQG8hMgtiprxipMf/XF5whXKft3PyVsZCWC9zo1fw4a+Ew==
+X-Received: by 2002:a17:90b:1c0e:b0:3b0:9deb:d990 with SMTP id 98e67ed59e1d1-3b8ea01bc78mr6351638a91.39.1797314149812;
+        Mon, 14 Dec 2026 21:55:49 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b9350da9b8sm371412a91.7.2026.12.14.21.55.49
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Mon, 14 Dec 2026 21:55:49 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38355b03cb8so391581eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:55:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=gibson.dropbear.id.au; s=202612; t=1797313968;
-	bh=Wrxbg2bhyy9IpNBsu+VaLey0szvuIjcMqBL0zgkI6yY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=FoTicRL8ECvkguqacNsMRosvEtBBMhsT2qzQX33zSwrAUi5DtXb88gDMEamkXdKw4
-	 exTAsGrQme3aV7vNxMjyo8ZGhane7IJqpxWrqeODQZgMMFBi+kr9MySzKzEFz3615p
-	 HhwfLO+MD1dsgYChI2L26fg6TfEt17XM3xA70zsPZD4Y5XBy27xA4u0IPK8/JqlNyI
-	 5XJYfSYFBKxnRYL7rbRPrVMv9NjVdVSlZ/WsaDeni1yFvo2y3aOWpKo9/HWIJOhoq+
-	 9qesZ/0VvhAGlvIXtwMVZD8zAW1/9ZXRF/38/b7W4oxRuPn6XogTxrrSekHuC+TvvJ
-	 k0ql37dbg0l2A==
-Received: by gandalf.ozlabs.org (Postfix, from userid 1007)
-	id 4jpR685XCWz4wJg; Tue, 15 Dec 2026 16:52:48 +1100 (AEDT)
-Date: Tue, 15 Dec 2026 16:52:43 +1100
-From: David Gibson <david@gibson.dropbear.id.au>
-To: Herve Codina <herve.codina@bootlin.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Kieran Bingham <kieran.bingham@ideasonboard.com>,
-	Frank Li <Frank.Li@nxp.com>, David Lechner <dlechner@baylibre.com>,
-	Ayush Singh <ayush@beagleboard.org>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	devicetree-compiler@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, devicetree-spec@vger.kernel.org,
-	Hui Pu <hui.pu@gehealthcare.com>,
-	Ian Ray <ian.ray@gehealthcare.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH v4 01/22] libfdt: Don't assume the root node is available
- at offset 0
-Message-ID: <ayDVjzC26dZ4Xl2T@gractus.seuss>
-References: <20261126112239.636284-1-herve.codina@bootlin.com>
- <20261126112239.636284-2-herve.codina@bootlin.com>
+        d=broadcom.com; s=google; t=1797314148; x=1797918948; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=JYTgpWCHMTdLGHZPFo0BfR6aq/PdFcH/MhRuC9RwceA=;
+        b=gGiM6MKntg/ruIXs/g1LAP7VIWuIerB78bPa+K2ap9IeaQdkOJAsRtr2x223LlmqqQ
+         OcaGoBHitFqT+UAB5zu8wlvdsDsQxJPYblswqawb33EDyXWnwE3fLxuLfqQqwAtlsHdL
+         usA1QqStI22UxiQ3f7t3UWLSEN2/hwXcM8I3s=
+X-Forwarded-Encrypted: i=1; AL+hErGeDTbLr0L5Gm+5pRPgu9rLtSwgcM0Df1Epm5aiUajPvjsKeq97zU1uc7djTEbqnZWmLiGkwE33+YtUq0g=@vger.kernel.org
+X-Received: by 2002:a05:7300:2215:b0:376:6aea:ab with SMTP id 5a478bee46e88-389fc803b01mr11171556eec.3.1797314148192;
+        Mon, 14 Dec 2026 21:55:48 -0800 (PST)
+X-Received: by 2002:a05:7300:2215:b0:376:6aea:ab with SMTP id
+ 5a478bee46e88-389fc803b01mr11171510eec.3.1797314147471; Mon, 14 Dec 2026
+ 21:55:47 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,447 +97,220 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="aSMSmz9VCbgZ6A8o"
-Content-Disposition: inline
-In-Reply-To: <20261126112239.636284-2-herve.codina@bootlin.com>
+References: <179730623930.3231201.14266343274211646282@gmail.com>
+In-Reply-To: <179730623930.3231201.14266343274211646282@gmail.com>
+From: Bhargava Chenna Marreddy <bhargava.marreddy@broadcom.com>
+Date: Tue, 15 Dec 2026 11:25:35 +0530
+X-Gm-Features: Aa3M54rUZnAfGPB2KcVtZLBNclD2CX4KjqwtJtlBIrUXKlyNAE4MZNYyfmrWsF8
+Message-ID: <CANXQDtZBO-39dR8be9K7h35c1vzuZTZ8=Uufj5XN+WBPKCOzvg@mail.gmail.com>
+Subject: Re: [PATCH net v2] bng_en: add the 800G CR8 and SR8 PHY types to bnge_phy_types
+To: Alex Guo <alexguo1023@gmail.com>
+Cc: Vikas Gupta <vikas.gupta@broadcom.com>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+	"David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
+Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
+	boundary="000000000000626c670662a5cf92"
 
---aSMSmz9VCbgZ6A8o
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+--000000000000626c670662a5cf92
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 26, 2026 at 12:22:18PM +0100, Herve Codina wrote:
-> In several places, libfdt assumes that the root offset (i.e. the first
-> FDT_BEGIN_NODE tag) is present at offset 0 of the structure block.
->=20
-> This assumption is not correct. An FDT_NOP tag can be present at offset
-> 0 and this is a legitimate case. Indeed, the device-tree specification
-> [0] defines the FDT_NOP tag as follows:
->=20
->    The FDT_NOP token will be ignored by any program parsing the device
->    tree. This token has no extra data; so it is followed immediately by
->    the next token, which can be any valid token. A property or node
->    definition in the tree can be overwritten with FDT_NOP tokens to
->    remove it from the tree without needing to move other sections of
->    the tree=E2=80=99s representation in the devicetree blob.
->=20
-> Nothing specifies a location for this tag, so it has to be simply
-> ignored. Having this tag at offset 0 doesn't make an exception; the tag
-> has to be ignored.
->=20
-> Introduce fdt_root_offset() in order to get the offset of the root node
-> (first FDT_BEGIN_NODE tag) available in an FDT blob taking care of
-> FDT_NOP tags.
->=20
-> Use this function to get the root node offset instead of looking for
-> this node at offset 0.
->=20
-> [0] https://github.com/devicetree-org/devicetree-specification/blob/main/=
-source/chapter5-flattened-format.rst?plain=3D1#L317
->=20
-> Signed-off-by: Herve Codina <herve.codina@bootlin.com>
-> Reviewed-by: Frank Li <Frank.Li@nxp.com>
+On Tue, Dec 15, 2026 at 9:14=E2=80=AFAM Alex Guo <alexguo1023@gmail.com> wr=
+ote:
+>
+> bnge_phy_types[] translates the PHY type reported by firmware into a medi=
+a
+> type, but it ends at 400G_BASEER4 (0x37). The bnge firmware interface
+> defines PHY types up to 800G_BASEDR8 (0x3d), so for the 800G types
+> (0x38-0x3d) the index is past the array and bnge_get_media() returns
+> BNGE_MEDIA_UNKNOWN.
+>
+> The 800G row of bnge_link_modes[] has CR8, SR8 and KR8 entries. On an
+> 800G CR8 or SR8 port the media is unknown, so bnge_get_link_mode()
+> returns BNGE_LINK_MODE_UNKNOWN, link ksettings fall back to the default
+> speeds, and the preference for the installed media in
+> bnge_set_ethtool_speeds() never matches.
+>
+> Map 800G_BASECR8 to BNGE_MEDIA_CR and 800G_BASESR8 to BNGE_MEDIA_SR.
+>
+> Leave 800G LR8, ER8, FR8 and DR8 unmapped. The 800G row has no
+> LR_ER_FR entry, and ethtool has no 800G LR8, ER8 or FR8 link mode, so
+> mapping them to BNGE_MEDIA_LR_ER_FR would not help. It would also hide
+> the 800G modes that the unknown-media path reports for them today.
+>
+> Fixes: 169f6e8dd149 ("bng_en: add ethtool link settings, get_link, and nw=
+ay_reset")
+> Signed-off-by: Alex Guo <alexguo1023@gmail.com>
 
-Mostly looks good, but a few minor things to fix.
+Reviewed-by: Bhargava Marreddy <bhargava.marreddy@broadcom.com>
 
 > ---
->  libfdt/fdt.c             | 43 ++++++++++++++++++++++---
->  libfdt/fdt_ro.c          | 69 ++++++++++++++++++++++++++++++----------
->  libfdt/fdt_rw.c          |  8 ++++-
->  libfdt/libfdt.h          | 15 ++++++++-
->  libfdt/libfdt_internal.h |  2 +-
->  libfdt/version.lds       |  1 +
->  6 files changed, 113 insertions(+), 25 deletions(-)
->=20
-> diff --git a/libfdt/fdt.c b/libfdt/fdt.c
-> index c7cedfba..a5ec7f95 100644
-> --- a/libfdt/fdt.c
-> +++ b/libfdt/fdt.c
-> @@ -253,16 +253,49 @@ uint32_t fdt_next_tag(const void *fdt, int startoff=
-set, int *nextoffset)
->  	return tag;
->  }
-> =20
-> -int fdt_check_node_offset_(const void *fdt, int offset)
-> +int fdt_root_offset(const void *fdt)
->  {
-> +	int nextoffset =3D 0;
-> +	int offset;
-> +	uint32_t tag;
-> +
-> +	do {
-> +		offset =3D nextoffset;
-> +		tag =3D fdt_next_tag(fdt, offset, &nextoffset);
-> +		switch (tag) {
-> +		case FDT_END_NODE:
-> +		case FDT_PROP:
-> +			return -FDT_ERR_BADSTRUCTURE;
-> +
-> +		case FDT_BEGIN_NODE:
-> +			return offset;
-> +
-> +		default:
-> +			break;
-> +		}
-> +	} while (tag !=3D FDT_END);
-> +
-> +	return (nextoffset < 0) ? nextoffset : -FDT_ERR_BADSTRUCTURE;
-> +}
-> +
-> +int fdt_check_node_offset_(const void *fdt, int *offset)
-> +{
-> +	int nextoffset;
-> +
->  	if (!can_assume(VALID_INPUT)
-> -	    && ((offset < 0) || (offset % FDT_TAGSIZE)))
-> +	    && ((*offset < 0) || (*offset % FDT_TAGSIZE)))
->  		return -FDT_ERR_BADOFFSET;
-> =20
-> -	if (fdt_next_tag(fdt, offset, &offset) !=3D FDT_BEGIN_NODE)
-> +	if (*offset =3D=3D 0) {
-> +		*offset =3D fdt_root_offset(fdt);
-> +		if (*offset < 0)
-> +			return *offset;
-> +	}
-> +
-> +	if (fdt_next_tag(fdt, *offset, &nextoffset) !=3D FDT_BEGIN_NODE)
->  		return -FDT_ERR_BADOFFSET;
-> =20
-> -	return offset;
-> +	return nextoffset;
->  }
-> =20
->  int fdt_check_prop_offset_(const void *fdt, int offset)
-> @@ -283,7 +316,7 @@ int fdt_next_node(const void *fdt, int offset, int *d=
-epth)
->  	uint32_t tag;
-> =20
->  	if (offset >=3D 0)
-> -		if ((nextoffset =3D fdt_check_node_offset_(fdt, offset)) < 0)
-> +		if ((nextoffset =3D fdt_check_node_offset_(fdt, &offset)) < 0)
->  			return nextoffset;
-> =20
->  	do {
-> diff --git a/libfdt/fdt_ro.c b/libfdt/fdt_ro.c
-> index 05903e39..1a4b3aec 100644
-> --- a/libfdt/fdt_ro.c
-> +++ b/libfdt/fdt_ro.c
-> @@ -291,7 +291,7 @@ int fdt_path_offset_namelen(const void *fdt, const ch=
-ar *path, int namelen)
->  		while (*p =3D=3D '/') {
->  			p++;
->  			if (p =3D=3D end)
-> -				return offset;
-> +				goto terminate;
->  		}
->  		q =3D memchr(p, '/', end - p);
->  		if (! q)
-> @@ -304,7 +304,13 @@ int fdt_path_offset_namelen(const void *fdt, const c=
-har *path, int namelen)
->  		p =3D q;
->  	}
-> =20
-> -	return offset;
-> +terminate:
-> +	/*
-> +	 * Return a single canonical offset for the root node: if the path
-> +	 * resolved to offset 0 but the blob has FDT_NOP tags before the root,
-> +	 * report the real root offset instead.
-> +	 */
-> +	return offset ? offset : fdt_root_offset(fdt);
+>
+>     Changes in v2:
+>     - Map only 800G_BASECR8 and 800G_BASESR8. v1 also mapped LR8, ER8, FR=
+8
+>       and DR8 to BNGE_MEDIA_LR_ER_FR, but the 800G row of bnge_link_modes=
+[]
+>       has no LR_ER_FR entry, so those ports still got
+>       BNGE_LINK_MODE_UNKNOWN and lost the 800G modes that the unknown-med=
+ia
+>       path reports today (Sashiko review). Leave them unmapped.
+>     - Reword the subject and commit message to match.
+>     - v1: https://lore.kernel.org/r/179707933665.2595447.7615587290635743=
+770@gmail.com
+>
+>     Evidence that the bug can trigger:
+>     bnge_get_link_ksettings() -> bnge_get_link_mode() -> bnge_get_media()=
+ (bnge_link.c:514-516): link_info->phy_type 0x38 (CR8) or 0x39 (SR8) is not=
+ in bnge_phy_types[], so BNGE_MEDIA_UNKNOWN is returned and bnge_link_modes=
+[800GB][PAM4_112][UNKNOWN] is 0. Needs an 800G PHY reported by firmware. (4=
+00G DR4/FR4 are not defined in the bnge firmware interface header, unlike b=
+nxt, so they are not added.)
+>
+>     Similar fixes:
+>     - 2a6d8f2de222 ice: fix 200G PHY types to link speed mapping (missing=
+ PHY types in a translation table; the seed's shape)
+>     - 4a3a940059e9 ice: fix ICE_AQ_LINK_SPEED_M for 200G (same family of =
+missing-200G-entries fixes)
+>     - The sister driver bnxt_en has the same gap in bnxt_phy_types[]; not=
+ touched here.
+>
+>     How it was found: by an LLM-based static analysis tool that starts fr=
+om
+>     existing bug fixes and looks for other code with a similar bug patter=
+n,
+>     then confirmed by reading the code. It has not been reproduced at
+>     runtime. Compile-tested only (x86_64 allmodconfig); not tested on rea=
+l
+>     hardware.
+>
+>  drivers/net/ethernet/broadcom/bnge/bnge_link.c | 2 ++
+>  1 file changed, 2 insertions(+)
+>
+> diff --git a/drivers/net/ethernet/broadcom/bnge/bnge_link.c b/drivers/net=
+/ethernet/broadcom/bnge/bnge_link.c
+> index 3b0dfcf27376..dca72ba6575a 100644
+> --- a/drivers/net/ethernet/broadcom/bnge/bnge_link.c
+> +++ b/drivers/net/ethernet/broadcom/bnge/bnge_link.c
+> @@ -50,6 +50,8 @@ static const enum bnge_media_type bnge_phy_types[] =3D =
+{
+>         [PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASESR4] =3D BNGE_MEDIA_SR,
+>         [PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASELR4] =3D BNGE_MEDIA_LR_ER_F=
+R,
+>         [PORT_PHY_QCFG_RESP_PHY_TYPE_400G_BASEER4] =3D BNGE_MEDIA_LR_ER_F=
+R,
+> +       [PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASECR8] =3D BNGE_MEDIA_CR,
+> +       [PORT_PHY_QCFG_RESP_PHY_TYPE_800G_BASESR8] =3D BNGE_MEDIA_SR,
+>  };
+>
+>  static u32 bnge_fw_to_ethtool_speed(u16 fw_link_speed)
+> --
+> 2.43.0
+>
 
-It would be more natural to unconditionally initialise offset to
-fdt_root_offset() at the top of the function rather than special
-casing this for path=3D=3D"/".  With this draft it gets handled here for
-path=3D=3D"/" but for other cases fdt_root_offset() is still called, but
-hidden within fdt_subnode_offset_namelen() -> fdt_check_node_offset_().
-Clearer to always do it up front.
+--000000000000626c670662a5cf92
+Content-Type: application/pkcs7-signature; name="smime.p7s"
+Content-Transfer-Encoding: base64
+Content-Disposition: attachment; filename="smime.p7s"
+Content-Description: S/MIME Cryptographic Signature
 
->  }
-> =20
->  int fdt_path_offset(const void *fdt, const char *path)
-> @@ -314,14 +320,17 @@ int fdt_path_offset(const void *fdt, const char *pa=
-th)
-> =20
->  const char *fdt_get_name(const void *fdt, int nodeoffset, int *len)
->  {
-> -	const struct fdt_node_header *nh =3D fdt_offset_ptr_(fdt, nodeoffset);
-> +	const struct fdt_node_header *nh;
->  	const char *nameptr;
->  	int err;
-> =20
-> -	if (!can_assume(VALID_DTB) && (((err =3D fdt_ro_probe_(fdt)) < 0)
-> -	    || ((err =3D fdt_check_node_offset_(fdt, nodeoffset)) < 0)))
-> -			goto fail;
-> +	if (!can_assume(VALID_DTB) && (err =3D fdt_ro_probe_(fdt)) < 0)
-> +		goto fail;
-> +
-> +	if ((err =3D fdt_check_node_offset_(fdt, &nodeoffset)) < 0)
-> +		goto fail;
-> =20
-> +	nh =3D fdt_offset_ptr_(fdt, nodeoffset);
->  	nameptr =3D nh->name;
-> =20
->  	if (!can_assume(LATEST) && fdt_version(fdt) < 0x10) {
-> @@ -354,7 +363,7 @@ int fdt_first_property_offset(const void *fdt, int no=
-deoffset)
->  {
->  	int offset;
-> =20
-> -	if ((offset =3D fdt_check_node_offset_(fdt, nodeoffset)) < 0)
-> +	if ((offset =3D fdt_check_node_offset_(fdt, &nodeoffset)) < 0)
->  		return offset;
-> =20
->  	return nextprop_(fdt, offset);
-> @@ -584,6 +593,7 @@ int fdt_get_path(const void *fdt, int nodeoffset, cha=
-r *buf, int buflen)
->  {
->  	int pdepth =3D 0, p =3D 0;
->  	int offset, depth, namelen, err;
-> +	int root_offset;
->  	const char *name;
-> =20
->  	FDT_RO_PROBE(fdt);
-> @@ -592,10 +602,17 @@ int fdt_get_path(const void *fdt, int nodeoffset, c=
-har *buf, int buflen)
->  		return -FDT_ERR_NOSPACE;
-> =20
->  	if (!can_assume(VALID_INPUT)
-> -	    && ((err =3D fdt_check_node_offset_(fdt, nodeoffset)) < 0))
-> +	    && ((err =3D fdt_check_node_offset_(fdt, &nodeoffset)) < 0))
->  		return err;
-> =20
-> -	for (offset =3D 0, depth =3D 0;
-> +	root_offset =3D fdt_root_offset(fdt);
-> +	if (root_offset < 0)
-> +		return root_offset;
-
-I don't think you need to add the temporary and separate check...
-
-> +
-> +	if (!nodeoffset)
-> +		nodeoffset =3D root_offset;
-> +
-> +	for (offset =3D root_offset, depth =3D 0;
-
-=2E.. if you set offset =3D fdt_root_offset() here, then...
-
->  	     (offset >=3D 0) && (depth >=3D 0) && (offset <=3D nodeoffset);
-
-=2E.. the offset >=3D 0 should catch failures from fdt_root_offset() just
-like it does for fdt_next_node().
-
->  	     offset =3D fdt_next_node(fdt, offset, &depth)) {
->  		while (pdepth > depth) {
-> @@ -641,13 +658,21 @@ int fdt_supernode_atdepth_offset(const void *fdt, i=
-nt nodeoffset,
->  {
->  	int offset, depth;
->  	int supernodeoffset =3D -FDT_ERR_INTERNAL;
-> +	int root_offset;
-> =20
->  	FDT_RO_PROBE(fdt);
-> =20
->  	if (supernodedepth < 0)
->  		return -FDT_ERR_NOTFOUND;
-> =20
-> -	for (offset =3D 0, depth =3D 0;
-> +	root_offset =3D fdt_root_offset(fdt);
-> +	if (root_offset < 0)
-> +		return root_offset;
-> +
-> +	if (!nodeoffset)
-> +		nodeoffset =3D root_offset;
-> +
-> +	for (offset =3D root_offset, depth =3D 0;
-
-Same comments as for fdt_get_path()
-
->  	     (offset >=3D 0) && (offset <=3D nodeoffset);
->  	     offset =3D fdt_next_node(fdt, offset, &depth)) {
->  		if (depth =3D=3D supernodedepth)
-> @@ -677,12 +702,15 @@ int fdt_supernode_atdepth_offset(const void *fdt, i=
-nt nodeoffset,
->  int fdt_node_depth(const void *fdt, int nodeoffset)
->  {
->  	int nodedepth;
-> -	int err;
-> +	int offset;
-> +
-> +	offset =3D fdt_supernode_atdepth_offset(fdt, nodeoffset, 0, &nodedepth);
-> +	if (offset < 0)
-> +		return offset;
-> +
-> +	if (!can_assume(LIBFDT_FLAWLESS) && offset !=3D fdt_root_offset(fdt))
-> +		return -FDT_ERR_INTERNAL;
-> =20
-> -	err =3D fdt_supernode_atdepth_offset(fdt, nodeoffset, 0, &nodedepth);
-> -	if (err)
-> -		return (can_assume(LIBFDT_FLAWLESS) || err < 0) ? err :
-> -			-FDT_ERR_INTERNAL;
->  	return nodedepth;
->  }
-> =20
-> @@ -690,13 +718,20 @@ int fdt_parent_offset(const void *fdt, int nodeoffs=
-et)
->  {
->  #if FDT_PARENT_MAX_DEPTH
->  	int supernode[FDT_PARENT_MAX_DEPTH];
-> -	int offset, depth;
-> +	int root_offset, offset, depth;
->  #endif
->  	int nodedepth;
-> =20
->  #if FDT_PARENT_MAX_DEPTH
->  	FDT_RO_PROBE(fdt);
-> =20
-> +	root_offset =3D fdt_root_offset(fdt);
-> +	if (root_offset < 0)
-> +		return root_offset;
-> +
-> +	if (!nodeoffset)
-> +		nodeoffset =3D root_offset;
-> +
->  	/*
->  	 * Walk the tree once, remembering the most recent node seen at each
->  	 * depth. On reaching the target node, its parent is the last node
-> @@ -708,7 +743,7 @@ int fdt_parent_offset(const void *fdt, int nodeoffset)
->  	 * happens when nodeoffset does not name a node. Fall back in that
->  	 * case, so that the checks below reject it
->  	 */
-> -	for (offset =3D 0, depth =3D 0;
-> +	for (offset =3D root_offset, depth =3D 0;
-
-Same comments as for fdt_get_path().
-
->  	     offset >=3D 0 && offset <=3D nodeoffset;
->  	     offset =3D fdt_next_node(fdt, offset, &depth)) {
->  		if (depth < 0)
-> diff --git a/libfdt/fdt_rw.c b/libfdt/fdt_rw.c
-> index 1f2c56f4..ee1e94e6 100644
-> --- a/libfdt/fdt_rw.c
-> +++ b/libfdt/fdt_rw.c
-> @@ -226,7 +226,7 @@ static int fdt_add_property_(void *fdt, int nodeoffse=
-t, const char *name,
->  	int err;
->  	int allocated;
-> =20
-> -	if ((nextoffset =3D fdt_check_node_offset_(fdt, nodeoffset)) < 0)
-> +	if ((nextoffset =3D fdt_check_node_offset_(fdt, &nodeoffset)) < 0)
->  		return nextoffset;
-> =20
->  	namestroff =3D fdt_find_add_string_(fdt, name, namelen, &allocated);
-> @@ -390,6 +390,12 @@ int fdt_add_subnode_namelen(void *fdt, int parentoff=
-set,
-> =20
->  	FDT_RW_PROBE(fdt);
-> =20
-> +	if (!parentoffset) {
-> +		parentoffset =3D fdt_root_offset(fdt);
-> +		if (parentoffset < 0)
-> +			return parentoffset;
-> +	}
-> +
-
-Won't fdt_subnode_offset_namelen() already do the equivalent of this?
-
->  	offset =3D fdt_subnode_offset_namelen(fdt, parentoffset, name, namelen);
->  	if (offset >=3D 0)
->  		return -FDT_ERR_EXISTS;
-> diff --git a/libfdt/libfdt.h b/libfdt/libfdt.h
-> index c69a18ed..7a1915a5 100644
-> --- a/libfdt/libfdt.h
-> +++ b/libfdt/libfdt.h
-> @@ -503,6 +503,19 @@ int fdt_num_mem_rsv(const void *fdt);
->   */
->  int fdt_get_mem_rsv(const void *fdt, int n, uint64_t *address, uint64_t =
-*size);
-> =20
-> +/**
-> + * fdt_root_offset - Get the offset of the root node
-> + * @fdt: pointer to the device tree blob
-> + *
-> + * The root node can be located after the offset 0. Indeed FDT_NOP tags =
-can be
-> + * present at offset 0. fdt_root_offset() takes care of those possible F=
-DT_NOP
-> + * tags.
-> + *
-> + * returns: offset of the root node or negative libfdt error value other=
-wise
-> + */
-> +int fdt_root_offset(const void *fdt);
-> +
-> +
->  /**
->   * fdt_subnode_offset_namelen - find a subnode based on substring
->   * @fdt: pointer to the device tree blob
-> @@ -1025,7 +1038,7 @@ int fdt_get_path(const void *fdt, int nodeoffset, c=
-har *buf, int buflen);
->   * at a specific depth from the root (where the root itself has depth
->   * 0, its immediate subnodes depth 1 and so forth).  So
->   *	fdt_supernode_atdepth_offset(fdt, nodeoffset, 0, NULL);
-> - * will always return 0, the offset of the root node.  If the node at
-> + * will always return the offset of the root node.  If the node at
->   * nodeoffset has depth D, then:
->   *	fdt_supernode_atdepth_offset(fdt, nodeoffset, D, NULL);
->   * will return nodeoffset itself.
-> diff --git a/libfdt/libfdt_internal.h b/libfdt/libfdt_internal.h
-> index eefea2a3..8df9ffba 100644
-> --- a/libfdt/libfdt_internal.h
-> +++ b/libfdt/libfdt_internal.h
-> @@ -20,7 +20,7 @@ int32_t fdt_ro_probe_(const void *fdt);
->  		}							\
->  	}
-> =20
-> -int fdt_check_node_offset_(const void *fdt, int offset);
-> +int fdt_check_node_offset_(const void *fdt, int *offset);
->  int fdt_check_prop_offset_(const void *fdt, int offset);
-> =20
->  const char *fdt_find_string_len_(const char *strtab, int tabsize, const =
-char *s,
-> diff --git a/libfdt/version.lds b/libfdt/version.lds
-> index cbfef546..d0b71669 100644
-> --- a/libfdt/version.lds
-> +++ b/libfdt/version.lds
-> @@ -7,6 +7,7 @@ LIBFDT_1.2 {
->  		fdt_string;
->  		fdt_num_mem_rsv;
->  		fdt_get_mem_rsv;
-> +		fdt_root_offset;
->  		fdt_subnode_offset_namelen;
->  		fdt_subnode_offset;
->  		fdt_path_offset_namelen;
-> --=20
-> 2.56.1
->=20
->=20
-
---=20
-David Gibson (he or they)	| I'll have my music baroque, and my code
-david AT gibson.dropbear.id.au	| minimalist, thank you, not the other way
-				| around.
-http://www.ozlabs.org/~dgibson
-
---aSMSmz9VCbgZ6A8o
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iQIzBAABCgAdFiEEO+dNsU4E3yXUXRK2zQJF27ox2GcFAmsg1Y8ACgkQzQJF27ox
-2GdMSA//X5A+rqAeB09Xdbk2DokBWhZOpJpf+hPN+bHalYV9uX1NwUWDO0gKeF9h
-cpV11Do5c5546O3/THbP8FIOKH/Y0Whp+ok1gJoINWX9Q66WQHUhpV++I++QWI7p
-B406qvENFbSMUlkUPzgRipdv8kTZnwMNXK0c1sigVvWJazlDNfgv2rjo+MJlOnG5
-9mW++tUWqc4tilOSDJsswsvAN7gH7RZVYhfpSGEShFjwHkvr30JbZrsLw0sH6K29
-v5gIqPK+WWUPHX4MumJfCSFi4E7ijTW4b4BsWT+e8YBRE9M1ur9EF8SMubRZG5Or
-xmw/SiJG6f8V8APoD3vy3fmqclmL/DrxctrVbEOpYEf+zp5ubBRQOPhRHCp8Q7Xl
-Gn9IZQLoRWLtoWHstMdMDaZYQmUFQXgMvdFwdnRY7/SMu1epHWn/RjJpj1mUyIaN
-CoyNJjfSg/aIlvQ8TWuA9aCQsUwDjhPj5uCjIp8AyzzPAh/UWoxaZwQUcDL2mL/I
-oWfhGvIOTLS6zgeW81WfO4uy/zrzkeZ9yGTeayn80xRj+JHMd5WKKX1hgL0caaii
-fJnsZkT9uZMvVjvDBdF5+dEi4obnAnuTZXc9bmAyt5jz49QWvlvLCo5zoU8g7qVE
-EVofvppow4BAOdo59AjajtS7GLGzKkL6unjGS+3ktV4xV5qAqXk=
-=fLac
------END PGP SIGNATURE-----
-
---aSMSmz9VCbgZ6A8o--
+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
+tJVewHuOmXgWQxNWV7Oiszu1d9xAcqyj65s1PrEIIaHnxEM3eTK+teecLEy8QymZjjDTrCHg4x36
+2AczdlQAIiq5TSAucGja5VP8g1zTnfL/RAxEZvLS471GABptArolXY2hMVHdVEYcTduZlu8aHARc
+phXveOB5/l3bPqpMVf2aFalv4ab733Aw6cPuQkbtwpMFifp9Y3s/0HGBfADomK4OeDTDJfuvCp8g
+a907E48SjOJBGkh6c6B3ace2XH+CyB7+WBsoK6hsrV5twAXSe7frgP4lN/4Cm2isQl3D7vXM3PBQ
+ddI2aZzmewTfbgZptt4KCUhZh+t7FGB6ZKppQ++Rx0zsGN1s71MtjJnhXvJyPs9UyL1n7KQPTEX/
+07kwIwdMjxC/hpbZmVq0mVccpMy7FYlTuiwFD+TEnhmxGDTVTJ267fcfrySVBHioA7vugeXaX3yL
+SqGQdCWnsz5LyCxWvcfI7zjiXJLwefechLp0LWEBIH5+0fJPB1lfiy1DUutGDJTh9WZHeXfVVFsf
+rSQ3y0VaTqBESMjYsJnFFYQJ9tZJScBluOYacW6gqPGC6EU+bNYC1wpngwVayaQQMIIGqjCCBJKg
+AwIBAgIMFJTEEB7G+bRSFHogMA0GCSqGSIb3DQEBCwUAMFIxCzAJBgNVBAYTAkJFMRkwFwYDVQQK
+ExBHbG9iYWxTaWduIG52LXNhMSgwJgYDVQQDEx9HbG9iYWxTaWduIEdDQyBSNiBTTUlNRSBDQSAy
+MDIzMB4XDTI1MDYyMDEzNTI1NVoXDTI3MDYyMTEzNTI1NVowge0xCzAJBgNVBAYTAlVTMRMwEQYD
+VQQIEwpDYWxpZm9ybmlhMREwDwYDVQQHEwhTYW4gSm9zZTEZMBcGA1UEYRMQTlRSVVMrREUtNjYx
+MDExNzERMA8GA1UEBBMITWFycmVkZHkxGDAWBgNVBCoTD0JoYXJnYXZhIENoZW5uYTEWMBQGA1UE
+ChMNQlJPQURDT00gSU5DLjEnMCUGA1UEAwweYmhhcmdhdmEubWFycmVkZHlAYnJvYWRjb20uY29t
+MS0wKwYJKoZIhvcNAQkBFh5iaGFyZ2F2YS5tYXJyZWRkeUBicm9hZGNvbS5jb20wggEiMA0GCSqG
+SIb3DQEBAQUAA4IBDwAwggEKAoIBAQCq1sbXItt9Z31lzjb1WqEEegmLi72l7kDsxOJCWBCSkART
+C/LTHOEoELrltkLJnRJiEujzwxS1/cV0LQse38GKog0UmiG5Jsq4YbNxmC7s3BhuuZYSoyCQ7Jg+
+BzqQDU+k9ESjiD/R/11eODWJOxHipYabn/b+qYM+7CTSlVAy7vlJ+z1E/LnygVYHkWFN+IJSuY26
+OWgSyvM8/+TPOrECYbo+kLcjqZfLS9/8EDThXQgg9oCeQOD8pwExycHc9w6ohJLoK7mVWrDol6cl
+vW0XPONZARkdcZ69nJIHt/aMhihlyTUEqD0R8yRHfBp9nQwoSs8z+8xZ+cczX/XvtCVJAgMBAAGj
+ggHiMIIB3jAOBgNVHQ8BAf8EBAMCBaAwDAYDVR0TAQH/BAIwADCBkwYIKwYBBQUHAQEEgYYwgYMw
+RgYIKwYBBQUHMAKGOmh0dHA6Ly9zZWN1cmUuZ2xvYmFsc2lnbi5jb20vY2FjZXJ0L2dzZ2NjcjZz
+bWltZWNhMjAyMy5jcnQwOQYIKwYBBQUHMAGGLWh0dHA6Ly9vY3NwLmdsb2JhbHNpZ24uY29tL2dz
+Z2NjcjZzbWltZWNhMjAyMzBlBgNVHSAEXjBcMAkGB2eBDAEFAwMwCwYJKwYBBAGgMgEoMEIGCisG
+AQQBoDIKAwIwNDAyBggrBgEFBQcCARYmaHR0cHM6Ly93d3cuZ2xvYmFsc2lnbi5jb20vcmVwb3Np
+dG9yeS8wQQYDVR0fBDowODA2oDSgMoYwaHR0cDovL2NybC5nbG9iYWxzaWduLmNvbS9nc2djY3I2
+c21pbWVjYTIwMjMuY3JsMCkGA1UdEQQiMCCBHmJoYXJnYXZhLm1hcnJlZGR5QGJyb2FkY29tLmNv
+bTATBgNVHSUEDDAKBggrBgEFBQcDBDAfBgNVHSMEGDAWgBQAKTaeXHq6D68tUC3boCOFGLCgkjAd
+BgNVHQ4EFgQUkiPQZ5IKnCUHj3xJyO85n4OdVl4wDQYJKoZIhvcNAQELBQADggIBALtu8uco00Hh
+dGp+c7lMOYHnFquYd6CXMYL1sBTi51PmiOKDO2xgfVvR7XI/kkqK5Iut0PYzv7kvUJUpG7zmL+XW
+ABC2V9jvp5rUPlGSfP9Ugwx7yoGYEO+x42LeSKypUNV0UbBO8p32C1C/OkqikHlrQGuy8oUMNvOl
+rrSoYMXdlZEravXgTAGO1PLgwVHEpXKy+D523j8B7GfDKHG7M7FjuqqyuxiDvFSoo3iEjYVzKZO9
+NkcawmbO73W8o/5QE6GiIIvXyc+YUfVSNmX5/XpZFqbJ/uFhmiMmBhsT7xJA+L0NHTR7m09xCfZd
++XauyU42jyqUrgRWA36o20SMf1IURZYWgH4V7gWF2f95BiJs0uV1ddjo5ND4pejlKGkCGBfXSAWP
+Ye5wAfgaC3LLKUnpYc3o6q5rUrhp9JlPey7HcnY9yJzQsw++DgKprh9TM/9jwlek8Kw1SIIiaFry
+iriecfkPEiR9HVip63lbWsOrBFyroVEsNmmWQYKaDM4DLIDItDZNDw0FgM1b6R/E2M0ME1Dibn8P
+alTJmpepLqlS2uwywOFZMLeiiVfTYSHwV/Gikq70KjVLNF59BWZMtRvyD5EoPHQavcOQTr7I/5Gc
+GboBOYvJvkYzugiHmztSchEvGtPA10eDOxR1voXJlPH95MB73ZQwqQNpRPq04ElwMYICVzCCAlMC
+AQEwYjBSMQswCQYDVQQGEwJCRTEZMBcGA1UEChMQR2xvYmFsU2lnbiBudi1zYTEoMCYGA1UEAxMf
+R2xvYmFsU2lnbiBHQ0MgUjYgU01JTUUgQ0EgMjAyMwIMFJTEEB7G+bRSFHogMA0GCWCGSAFlAwQC
+AQUAoIHHMC8GCSqGSIb3DQEJBDEiBCCxaaRIQguJQeSQs1P1yId+zzKCASeHRNFBNKtaDdfAEjAY
+BgkqhkiG9w0BCQMxCwYJKoZIhvcNAQcBMBwGCSqGSIb3DQEJBTEPFw0yNjEyMTUwNTU1NDhaMFwG
+CSqGSIb3DQEJDzFPME0wCwYJYIZIAWUDBAEqMAsGCWCGSAFlAwQBFjALBglghkgBZQMEAQIwCgYI
+KoZIhvcNAwcwCwYJKoZIhvcNAQEHMAsGCWCGSAFlAwQCATANBgkqhkiG9w0BAQEFAASCAQAZjqui
+ktdDGoOKtAZkAmFlLPKwJVtjVNsju6IY4zuuD8TGIm03CZ54G/mIBMQNcFe7O0KzCNUxP6MKh152
+woB3+bzBU1rrsa6d9W5YaiqvhqJ+v7pMtxje0qxbCdu5HDFekRw+yoaRUEM7IXsuOzQ5Uy3HvyWI
+XMS35PeZ+LVh+3MT11NQYWeXeHuaOO156P3m6DMOWahh8hkdiVxuVvr6He8EFV8wg1nDPyZ+5kF+
+74v6yeZP3KLpWpqec+h9ya1BZbjzOm2Elm33zRDRYKAJhc8RfjNOpOcTbu3NgyrcQnf9g3ADsVQT
+9zNS41NyWXf8V1CLON0gMl6max00SYm0
+--000000000000626c670662a5cf92--
