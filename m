@@ -1,54 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797343511;
-	b=4Wtm9TYwHMTXKimQY5XNXZXEMa8NDQlywcBHmEJ1PetsjObM/eNJ3DeBeRjrc4VAYJbp
-	 WLkRncvFLCW38J89bcp5ZCNs6uX1Asovg9QEEeIPxxhKSuoyK9/W1OJ/MLCk9PbLGrK2h
-	 fs1yWMqNig5t2yenvdEHwCbe6SRQk10VbmsQvEl8jt7Fv/m4sO9+oE9tdFATWqSbzMAt9
-	 CI6WU9o2nBEZsPuYa6SiHvVHr0L9FxAju6iAPPBjLw4BVBy6GUfoYeCEqggJ3Ul8dstwS
-	 Db7CMwR4LSjsF/wpe4FQQ3y5mOwRyyiSNE8YyhjmRf9u5oTWeWeEYvtPjUDXPQDJ3ew==
+	t=1797343542;
+	b=qzi+RK5aa2rGECSPbNeBU67wX+5VN2JCVOmGa/P0itpPJJut4P2SairlxWxX3yOMMVNm
+	 Bu+Gw/MKw5lFKQIXApEEToZF5c8LVmQl43SKmgYi96iC9TsWkldhJcYIhBNjYS9D3I3nB
+	 SMS/z173JTeHIwBatYCpGRbaZjjMVb67/trNd3gA8mzy0qKQZ5L8TCghDAx+6Omc3rX7U
+	 AKN6HzEnaBxvBlne1QnhBAuxoeJEZ4hH2nFQsorp1HQBINUiaTiIJBR0PvldqxugDZjdM
+	 H2Q2HBJU/51M9ZlPaiILLW4MJMckKwYqTIwt1lo7kmNWuledPwZqSXE2uYIMhtroqMg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343511;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ZohoMailClient;
-	bh=Pgu90TejOfRIEyS+bGcECkW38y0aYmyRaE2lpLixy2w=;
-	b=1pbIAuM+TUhythcaXBZrAP4GiQMYVOk4T9numFtZgnanWAbbHBwmLmBYWLpPuAJXhn3S
-	 7guw/LnvKSuvt9JkIFZo97YF06BkMnmfsM2eGdrXCedfIwmigzxCldJj6i6UpZy24kdhB
-	 eh2bUIv7QU1xuFFZaREEiv/4PPY3aUrselui20kc3pBz4nDqaF0pQfNY3D203XwFRSjsQ
-	 jWaEOyyXk0XdMPbOCGZZerrItjwURXSPXXDn6EEG9sQYhsJB4/ZcRMt0i2Djp6y2muy3w
-	 hBTE0pLi0OK/2W/ZYnbnrCxYVBZJjQsBmxKnv+ncfy61VMEudsrK+X7cPNYX4x1Ur1Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343542;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=PW/L3chJm6ix82aRJkMx/YQaSY1Gah5v/L+wN0FaQZQ=;
+	b=czSCbRuwvzFLBabuoEET5EPWv6MiYh7+yDsG+7Pv1T4lvSBesyoxER4fyMO95pJgDRuP
+	 FmRRdIQY9QJ2sRDDlTjY/ln5vTcIboYvr9zY+oQpB7u58WIXcBt/+m97isC2G6AocuM7N
+	 cyzlGdVAcR3QDpW+cXMtz0riiv7GICUVABseR7RwMUnSJMHUmrm5bdZJXjlYCgQlf/LT9
+	 jNcaAdJnXsPJNDOjsRXnJ8jSWsTHHM364xatGmgtjAWzggHNAMr4Qq1zg6D3nR/I+5QPd
+	 yp/guA7gvafQnIc7wPnandpvOxjQAllDPuAaOmd1VRIBdPvoH0VPW7SKm9krF5zwlvA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=AXYACpzI;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="JGDhiL/e";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.41
+Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C1C69606A31F;
-	Tue, 15 Dec 2026 14:05:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C1C69606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7EDCC606A326
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:05:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7EDCC606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=AXYACpzI
-ARC-Seal: i=1; a=rsa-sha256; t=1797343444; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=NxzAmvw7NOis1AIGQGuR+QpRw+nzjrajeUD7u4to8ISZl9lQ5ErG7uHcVq1DVY3vWJNPZQXLU5vbsyaUFcmP2OMXQfptxctZUvxVNzsjwZ3S+wal/vY6vIrB1wP+lT3BJpGWQseG15OiH4myc/ZikLB7GR338hF9hZ2V7F4cstk=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797343444; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Pgu90TejOfRIEyS+bGcECkW38y0aYmyRaE2lpLixy2w=; 
-	b=Mh/yqMJ14jjMT2IOxFiG+OHfnpc90XZF5NfoxFGQRBw/fMSbUubhdMWXCVWUOfV2i4dYX5r3ed7VdGTEzvV08RTrjfqeHEu73kHEbA+HXLGGOpgZVEN2l/KcPcH8yafEIxnorgAxuNBUWF55kRiyEWup+C0aKYP+wyX09tyuKWY=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=dmitry.osipenko@collabora.com;
-	dmarc=pass header.from=<dmitry.osipenko@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=AXYACpzIF+j06xPvGWtO81tZ90tSYlydEeU6CYKoi0p/tiTw4T0W8Y/rovCU8hoULcU9bmiUL16O16+sVNUP3Hlma+FkNRDdyEp+oJUllBVfnEzJYwNrt1j5J5xb6oRN+cJkDC5s+yJa5oa/vnLArkLDW9HpPP8K43dfPcmqe6k=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=Pgu90TejOfRIEyS+bGcECkW38y0aYmyRaE2lpLixy2w=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797343437238210.03193804655336;
-	Tue, 15 Dec 2026 06:03:57 -0800 (PST)
-Message-ID: <798cef54-e6c0-4e79-bfb4-9101fde716af@collabora.com>
-Date: Tue, 15 Dec 2026 17:03:50 +0300
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=JGDhiL/e
+Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6b8c60e0d39so949255a12.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:05:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797343541; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fbL9T307lUo/K3oTkRrS/3NbbDd/7TSB1CkMIoo2mfNuuPuUyrrcddH57pvi8q8D1t
+         8PMRCVlbFdHOwm0vcdTW521p/r1oKOntCF6LPgrHuv3YUEi6BAWpt6jN5ROp/fRkbs14
+         Y3ZQopvMwCno/y887UFsKFuyt3BCt4FjaxR69OLKrakLSbMBwkTFFHDsknvpLRUm49YZ
+         vrYyjlw0KqGrhHkNKpvTIHy3fP12exqSzcwGvPTG0Z5YlFwqjk8NfDgAyoc1EW95zgAr
+         Aq4Q+CK+Nk7eOI5stFi3SJ/i1MiVyf5o0MQfZ0n8qjtkN3oRqekpryECl+ePQKIKfXbc
+         srwA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=PW/L3chJm6ix82aRJkMx/YQaSY1Gah5v/L+wN0FaQZQ=;
+        fh=sBXEuc9UJcTx/oLerjrc/0Q7Mjz+vQIgznPTh1u5aZg=;
+        b=pwBEN4HRntiYcp6Ho8ucM5l6x5p35Ng6JXp4vO4GbXNdodGUiuqKJIh01ozNZVGZ5s
+         u7F4j/VATXJ4MicgPF+ElMcUCkzObXMb2naB9NTJjlh1QLv8R1VI8Ltb1V4OU6GPlxun
+         KPDQOzLsSKfz+tmGNlqN3RNIt9iG6EiXNdBRA0dI9afTCCdO40rMukmOxGirjMpCyPbU
+         t46nAlPJxl5787T59EWAfK68966qrSL3LHOGjAM1Q0b/4eHZHBIo9cjG+2VOA5nGTX7D
+         A1+5dp+JK/Emi7DuR7yfUGTiKj7bjQYltSx3S1jLZ7h7V9Svfzlm00hqbddRyCl5cZN6
+         MaRA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797343541; x=1797948341; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PW/L3chJm6ix82aRJkMx/YQaSY1Gah5v/L+wN0FaQZQ=;
+        b=JGDhiL/ewVf34lw90TjwUB5Uxg+aF0/dzXwz420VhskmYL32mx7cL7BkpjYYOyT/7I
+         0W9A2euzGl35tDj0VajgWgYFREFg39uTWw4FWvI4nInrh5WKEqvmePiDLEwWkXWtuZek
+         ZT3VTEEOzTXX9Ueu5L07cFO99UGif1ruEOt/Q5Q2nF4emT1kOyUGwj6Y08EUUlcroDr/
+         aNAciOPkv3qAm4g25KZPWhPJ2JHn15VN8qMesN2TMbmdEHVwU7EInbbUbtN9fWF+rmHb
+         0hYDVYVQCnswThU1iB2q+PsxXzRk75YNKf0fqbieKPcEiNVPSYiGr5AeI/wGB8eTWMcX
+         XP8w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797343541; x=1797948341;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=PW/L3chJm6ix82aRJkMx/YQaSY1Gah5v/L+wN0FaQZQ=;
+        b=dfG81gABbdGn+ZaM1pzGs+7UjHzWHKsEWl25SAFHXybYjeeZNCcpK/1oY5H1n0e5d2
+         lT46AWxmbxKye+4msF7mMh3qQ+Xsp635KgCqJy5bbdvXXiL/to9/k8VAowO+B1jitOmv
+         F6kx4EkdrGbMpxRfJScVnshsnEDh4nYivzZ+ctB3cFbXwiSyivwxPLKn4f2nLHajGjoT
+         rPYtDpFFZVGLrO0uz/+neAc54GuEowTgbhXmTpMfmN1BZdUO7vRmNdPwUgfQYGtbGvUo
+         n8c471SXNox8+a+oKSgWuDgfDWymcwU/JXAIMmAcZxdgGcq2CvKOsZqA7nbi83XXrnDG
+         3rnA==
+X-Forwarded-Encrypted: i=1; AL+hErGylOzjdfFO10NEWqSQgkQWMFFMLmvllBIchM0/GFvSmwMGT1g+yefHmsCfDq0GkBXWTnx9Mc4QL7E5Njo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEGTr3swfXNcwxC69qU+D73tIJEPQPGLe6nkJ1v0t6joOOQewer
+	sycCNH89K34q1A9OXlIWbOgWdKhATHgEyrerc0rj6YLIyb+Fax4G53vxqL2lF8GSb9+rYvCWzah
+	rp53aNMYFtjHOZzCnxFRsIlesm82xJPAnUSJYdDiZzg==
+X-Gm-Gg: AZFdTZf6uBJmraniMmtiicjOUDVUxkFoENWPJyaNgZJrO1V+k5LJcSVGR50QU96HkX6
+	U7FyiHMbRogTf2y3aJKa4duFHJ8yJGuOs0UkW68FTrOG0R6xuRbsDk4jd7wX/ySBA+7rubPKZWr
+	TfAhdvFYcz6jc/YHdakEZA02ckXATiI5JavK3VZsgCHTg5yRJCYJbXFlgeJ9jOOGnAhL2Vw5EZT
+	O2T+Y+qdMHExjhDJ+762I1Btr4HFaUE3xyGjo1XmBCLuqUWGreb9xyc5Zz28McLUtg0k6d/iwlp
+	KnH+Re5q9k2f0/b9VVobdvFG2F8CARChywQnG1+owIJgP2EM5UA7bY/uoUa2HMT12xYJ75Wq7qP
+	E1AGxZywazlt/1z7Q8iUJf9ZtRJSp/5CZ3D/DZFwGFo5OYiXMIbVUQdCKMPsm3VLf+yCLj6Z2rt
+	UPRpWCXjRf+6Llaw==
+X-Received: by 2002:a05:6402:1f88:b0:6c7:2194:ce60 with SMTP id
+ 4fb4d7f45d1cf-6c721a41141mr3134274a12.45.1797343540057; Tue, 15 Dec 2026
+ 06:05:40 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,58 +104,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 3/4] arm64: dts: rockchip: add HDMI RX audio on RK3588
-To: Ricardo Pardini <ricardo@pardini.net>,
- Igor Paunovic <royalnet026@gmail.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>, linux-media@vger.kernel.org,
- linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
- kernel@collabora.com, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20260721064115.64809-1-royalnet026@gmail.com>
- <20260721064115.64809-4-royalnet026@gmail.com>
- <2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net>
-Content-Language: en-US
-From: Dmitry Osipenko <dmitry.osipenko@collabora.com>
-In-Reply-To: <2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ZohoMailClient: External
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <20261211141119.1442608-17-vincent.guittot@linaro.org> <20261215124419.GA2160990@noisy.programming.kicks-ass.net>
+ <CAKfTPtB9xinMP+0EZEcKVDbt9m7u6Ge+q79Fvpi1pzcjs5OK7w@mail.gmail.com> <20261215135657.GC2160990@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261215135657.GC2160990@noisy.programming.kicks-ass.net>
+From: Vincent Guittot <vincent.guittot@linaro.org>
+Date: Tue, 15 Dec 2026 15:05:27 +0100
+X-Gm-Features: Aa3M54o_I0i5uLHRl3Z0VNXWUHVUSv3ZRwCqjd0_Fe6mdMLNtwg5xDg5t-q4FHc
+Message-ID: <CAKfTPtAMO629GOrWFRoSKoBh41-qW6Bmh3nXaVo=B1Z5Q2Kmpw@mail.gmail.com>
+Subject: Re: [PATCH 16/20 v4] sched/eevdf: Try to push misfit task on a better CPU
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com, 
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
+	kprateek.nayak@amd.com, linux-kernel@vger.kernel.org, lukasz.luba@arm.com, 
+	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org, 
+	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, 
+	sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, 
+	pierre.gondois@arm.com, sshegde@linux.ibm.com, kayracizmeci@gmail.com, 
+	tim.c.chen@linux.intel.com, elif.topuz@arm.com, qiliang.yuan@linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On 12/15/26 15:36, Ricardo Pardini wrote:
-> On 21/07/2026 08:41, Igor Paunovic wrote:
->> Add a shared simple-audio-card routing the receiver I2S DAI to
->> i2s7_8ch, the receive-only I2S interface dedicated to HDMI RX, with
->> the receiver as bitclock and frame master.
-> 
-> Tested on a Mekotronics R58X-Pro (RK3588), on 7.4-rc6 with this patch
-> and a board DT that enables &hdmi_receiver_sound and &i2s7_8ch. The
-> board's HDMI0 output is looped back into its HDMI input (3840x2160@30,
-> default EDID). A 440 Hz / 1 kHz L/R tone played on HDMI0 comes back
-> on the "RK3588 HDMI-IN" card with the right frequencies and level, at
-> 48 kHz and 44.1 kHz; 60s at 48 kHz without xruns or dropouts.
-> 
-> Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
-> 
-> About the cold-start issue from your v3 testing note (EIO until a
-> video stream has been started once): the driver sets AUDIO_ENABLE but
-> never resets the audio domain, while the vendor driver writes
-> AUDIO_SWRESETREQ right after it. Doing the same in
-> hdmirx_audio_setup() fixes it here: capture works right after boot
-> and after each replug, without any video stream. I'm sending that as
-> a separate fix to linux-media eventually.
-> 
-> Heiko: the binding (ee6a964dca65) and the driver (d667a3c4d003) are
-> in mainline since v7.4-rc1, so 3/4 and 4/4 left behind, do you need
-> anything else for those? Sorry for pestering, let me know.
+On Tue, 15 Dec 2026 at 14:57, Peter Zijlstra <peterz@infradead.org> wrote:
+>
+> On Tue, Dec 15, 2026 at 02:30:49PM +0100, Vincent Guittot wrote:
+> > On Tue, 15 Dec 2026 at 13:44, Peter Zijlstra <peterz@infradead.org> wrote:
+> > >
+> > > On Fri, Dec 11, 2026 at 03:11:14PM +0100, Vincent Guittot wrote:
+> > > > When a task is put back in the runnable list, we check if we should try to
+> > > > push it on a better CPU, i.e. when fair is preempted by a higher class or
+> > > > the task is preempted by another fair task.
+> > > >
+> > > > Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
+> > > > ---
+> > > >  kernel/sched/fair.c | 17 +++++++++++++++++
+> > > >  1 file changed, 17 insertions(+)
+> > > >
+> > > > diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+> > > > index 9599645b8cb5..1272226c7c3e 100644
+> > > > --- a/kernel/sched/fair.c
+> > > > +++ b/kernel/sched/fair.c
+> > > > @@ -10180,11 +10180,28 @@ static inline bool check_pushable_short_task(struct rq *rq, struct task_struct *
+> > > >       return false;
+> > > >  }
+> > > >
+> > > > +static inline bool check_pushable_misfit_task(struct rq *rq, struct task_struct *p)
+> > > > +{
+> > > > +     int cpu = cpu_of(rq);
+> > > > +
+> > > > +     if (!sched_asym_cpucap_active())
+> > > > +             return false;
+> > > > +
+> > > > +     if (arch_scale_cpu_capacity(cpu) != p->max_allowed_capacity &&
+> > > > +         !task_fits_cpu(p, cpu))
+> > > > +             return true;
+> > > > +
+> > > > +     return false;
+> > > > +}
+> > >
+> > > Ah, this is misfit stuff. But doesn't this wholly duplicate the the
+> > > existing misfit thing?
+> >
+> > It's faster than the current misfit because it doesn't need to wait
+> > for a periodic load balance and it prevents cpu from being set to
+> > overutilized. We might even consider that the one in periodic load
+> > balance would be not needed anymore but we are not yet there
+>
+> The only 'problem' is that we're building a new CONFIG_HZ dependency
+> again. Because now people who run HZ=1000 will get more frequent
+> balancing over those that run HZ=100 and we're back at that game.
+>
+> That is, I thought we wanted to remove things from the tick. We spoke
+> about moving load-balance softirq trigger into a (hr)timer as well.
 
-Thanks for the testing. Feel free to send fixes.
-
-Heiko, could you please apply the device-tree patches?
-
--- 
-Best regards,
-Dmitry
+Qais raised this while we were discussing moving arm64 to HZ=1000 by default.
