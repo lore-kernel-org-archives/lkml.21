@@ -1,54 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797357307;
-	b=bHYulBLLXKczuCghUATTD59JdBfPYF5CUR3VXsrt9QtM/iaGEEMKpmirkcWwtkzrcSN7
-	 lVI/0/QZdIHB9sx7ucqvw5Qo503YAWsq/VAs3UUUM3KmRrTWW0fUP/NLEqWCF4zL+TCBg
-	 LZbFz2xfF0OMZc8ELkZfhT90YcRK8qJztHo4kFNEDnBmtYzPuFc59lorT8n3/u6xbPtTy
-	 hzSWxDDimOxRmrFwfYTyMBNb/WiIzA+ai+fOsrmZf0sPVfinDCgmbb6K1pEXRVsaweSui
-	 5ay7yJ3XcxGlsT0vs/Nv3wHBPtO0IJA/P7kF3hJYDVd6W+z8uLkfWDZWBHl4AL9Pkmg==
+	t=1797357337;
+	b=hV9EMXH1Rsd+0s1HK+MrF8M7Xh4jY6v4QVfu3dDq8SYDSFPhOzOGSxm6lVdXjKXAbgO0
+	 Iyp6A7G/85zWZyWNdErDBLCqIihBZVg6qpQ1wRASwJMgIX9gH7qtkrlfEJ9k8tqPcANjJ
+	 eCmPYcOMTGjQKfdkjfWZo/gpNiPUcI4uzxVhyXPsLy7T84nSsl2KZg3mX+tevVTlJExVN
+	 hytnET6810TNngZrKwt4K7jMhL7ql2yQ4MO6NnlhWI2IyADbiv2USdVUK1WsXaeRgZvGq
+	 ypaKire+uM62wDyvZwCZsH9m09h7P3651TEzdH7U29nYC0ie0LBCwgrMjTUzT5jVJEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797357307;
-	h=Received:DKIM-Signature:Received:X-Gm-Message-State:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=UZ1kCRChQoq94Cm5oI+crrH031INtYO81oFt6IsQ6iU=;
-	b=TYgoD8awEuZxLyhgHMCdrb/WigkQoEOWH6I0uIwxVvwfGIicHOTfaLPDsQsg6wN4qfau
-	 dRN3Hq++jn4d2bRjqD6N7kwwjP7tF4WSSm7PBkkXMn38UDLkVxtDPg5hNf1Wn2/ASt+Wt
-	 DKCM9ZYIWhgQujO6una1/a4FpASSiJXK5Z4C/5bNIMBBtcZTNxm5zJXZpn/5RZKjdwZbF
-	 TS4TsuR4kERb5AFRE7jASPSPeboC8eZrEiTLIic07DaF+DWQB3Cj63N8sq2bssHipgcQG
-	 8N9Kcu1M50v9FD1UAOnSxarNV9oyAne6mf0LZjX41nGztDFxQW7x2y6RjqmJVCzNBJw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797357337;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=aLaqtzZ+g2SsZqAbXp3wupYiVcRzjPtnriBy/cZ5K/0=;
+	b=L2TZ/qpkXdUf0C2je2iZ3NO9ysvbYaagMdnnp+mDst96GiNFhmSqSL1huB6G8dZfaTKu
+	 iKMyNvALNFxwf4gT4qXN/I7a/+WuD733eyQQ2408EA7s5jC/E5EAZ4froMINtdbwuiDIg
+	 Ssqh1T7vDeZQxvVkfOFkUR/38iZfmZ/DS4ZgeWlbEY0wTsRq0rc6opNGyax0TrnpF1k5h
+	 aIAIkrHF5V/X3e2L46lDQL3YPlBCAtZWhZcTxDT/TR5QGygePjbSUYqFiZsglFbrsi8hw
+	 neQ4OH06a6qTpzF3ctXxSmguQRZ/UX5Tw8ge7VNoNMPxrZrzSjaPC1/QMFgyy245lyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1fm09wM;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZBRjH9Xw;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2EFBC606A329
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:55:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F95E606A31D;
+	Tue, 15 Dec 2026 17:55:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y1fm09wM
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CCFFE1F0156C
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:55:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZBRjH9Xw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 94F8A1F00936;
+	Tue, 15 Dec 2026 17:55:36 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797357306;
-	bh=UZ1kCRChQoq94Cm5oI+crrH031INtYO81oFt6IsQ6iU=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=Y1fm09wMzitA+6oid3ywoOauO31ioX8G5rLNNDWwxOwcA1Owaz2z9R64k5GVaec9e
-	 2U6vv6HUxQ8Lzaef30OmcQxFWoEykQ1xzrvcU1o5Xgqx1ub2UkC1dxLglsFFSFTLVw
-	 a5lWF+5zNZxwaY/Z/ZaZgAl7VLIw/h+8ZU/hNic1UTxIFW48WgygEg/kxJDw1YC4rf
-	 QGNWZy0lHRfJ1Js11X81BTP67S7HgyQWltKbWcw7mdKLW09tIYylcTwWKAGH06CYxk
-	 jtxFuXPmZwaZPM0G19z+pWj+TIc+E21dCp83bHfKt5uafX/5SOwEyNKELh+YlqBmtp
-	 NN9xakGM3YWLw==
-Received: by mail-qv1-f52.google.com with SMTP id 6a1803df08f44-92123f02faeso9171996d6.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:55:06 -0800 (PST)
-X-Gm-Message-State: AB4q+uGgWD+jSMMlv/oOVIq8GRueclgEqCkpt3r5oXf6vvKsKBVY/QwZ
-	W7rr50EiUDNSD7KtrTFrQsILuhBeRerdqEM89f+ZeLsP7Iac7tdFdjFI8kxJka4qB/xl3ZB6soj
-	+JdsFjw6zH47s+PVxsys8OnQ+fy+cY44=
-X-Received: by 2002:a05:620a:1a08:b0:94a:7e2d:e0bb with SMTP id
- af79cd13be357-94b003638b9mr1992318785a.40.1797357306062; Tue, 15 Dec 2026
- 09:55:06 -0800 (PST)
+	s=k20260515; t=1797357336;
+	bh=aLaqtzZ+g2SsZqAbXp3wupYiVcRzjPtnriBy/cZ5K/0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZBRjH9Xw6ZcpMXOefdWtRQoJKxHAkUv6RtL/iBAbRSwtFUpimmO1oHmnp4lxzdg1g
+	 ddpNL12Bv/asaVR3KWVF+Nu9pdsz3jTkonJSGrLIA8L8eK9Ni8NIAE0HtYyit8WGR4
+	 5n71tOmpuNs0NLw2ur6lPHTT0ZT6NZL8oW4pyE6oeJbywnIa4Id9FZnoGBuz7OHYpr
+	 cc/YqpgmeKnOggcA7jbXtzhNYG4p5cyMKT+gn16NuHuIQJm2V13mANTj3cyPFJT5Wx
+	 wcapDyj4mCVtDWx2W+yOpWc05ZGvmEbTR2GN6v3PTHZZQkEsJWWQSYdnZXL4z9vxr1
+	 Q21v1Q6PD+7sg==
+Date: Tue, 15 Dec 2026 11:55:35 -0600
+From: Rob Herring <robh@kernel.org>
+To: Igor Velkov <iav@iav.lv>
+Cc: Heiko Stuebner <heiko@sntech.de>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Anand Moon <linux.amoon@gmail.com>,
+	Dennis Gilmore <dgilmore@redhat.com>, devicetree@vger.kernel.org,
+	linux-usb@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 1/4] dt-bindings: usb: vialab,vl817: Use usb-hub.yaml
+Message-ID: <20261215175535.GA2739550-robh@kernel.org>
+References: <20261203-h64-usb-fault-leds-v1-0-8d2ff6b6c742@iav.lv>
+ <20261203-h64-usb-fault-leds-v1-1-8d2ff6b6c742@iav.lv>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,42 +63,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208212023.2149318-1-song@kernel.org> <20261208212023.2149318-17-song@kernel.org>
- <af934a96-156f-4d6e-9a4e-44e79d4af21c@paulmck-laptop> <CAPhsuW62u8YpFYpmd0oKoua911i2853YS0G=ocdFkp=BXDrYig@mail.gmail.com>
- <CAPhsuW5QUCO=+yxdEgKW56Bz81TyxP9hrL7kGidnY5RXgLQ5=g@mail.gmail.com> <3b87cdba-5f41-48f1-b8d7-a9825026979c@paulmck-laptop>
-In-Reply-To: <3b87cdba-5f41-48f1-b8d7-a9825026979c@paulmck-laptop>
-From: Song Liu <song@kernel.org>
-Date: Tue, 15 Dec 2026 09:54:53 -0800
-X-Gmail-Original-Message-ID: <CAPhsuW5TVhuOSme0f+wbfoJPj0y3GdB_RgtMHpu38r_q7_aozw@mail.gmail.com>
-X-Gm-Features: Aa3M54pz5kgyj4yLAZ1WiEj5iW0W6qJsJEnPTymtdEVm6LWT5E4VBH86_wGMGpQ
-Message-ID: <CAPhsuW5TVhuOSme0f+wbfoJPj0y3GdB_RgtMHpu38r_q7_aozw@mail.gmail.com>
-Subject: Re: [PATCH v4 16/31] rcu: Make the Tiny RCU rcu_is_watching() __always_inline
-To: paulmck@kernel.org
-Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	linux-arch@vger.kernel.org, live-patching@vger.kernel.org, 
-	rostedt@goodmis.org, mhiramat@kernel.org, mark.rutland@arm.com, 
-	peterz@infradead.org, ojeda@kernel.org, david.laight.linux@gmail.com, 
-	kernel-team@meta.com, Frederic Weisbecker <frederic@kernel.org>, rcu@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261203-h64-usb-fault-leds-v1-1-8d2ff6b6c742@iav.lv>
 
-Hi Paul,
+On Thu, Dec 03, 2026 at 08:50:59PM +0000, Igor Velkov wrote:
+> Reference usb-hub.yaml instead of usb-device.yaml, so that a board can
+> describe the downstream ports of the hub and the devices wired to them.
+> Drop the peer-hub definition, which usb-hub.yaml already provides.
+> Limit the port numbers to the four downstream ports.
+> 
+> Signed-off-by: Igor Velkov <iav@iav.lv>
+> ---
+>  .../devicetree/bindings/usb/vialab,vl817.yaml       | 21 +++++++++++++++------
+>  1 file changed, 15 insertions(+), 6 deletions(-)
 
-On Tue, Dec 15, 2026 at 9:27=E2=80=AFAM Paul E. McKenney <paulmck@kernel.or=
-g> wrote:
->
-[...]
-> >
-> > [1] https://lore.kernel.org/live-patching/20261214152708.56270e66@ganda=
-lf.local.home/
->
-> Just to make sure we are in sync, these two patches are to go via RCU,
-> correct?  If not, please point me in the right direction.
->
-> https://lore.kernel.org/all/20261208212023.2149318-13-song@kernel.org/
-> https://lore.kernel.org/all/20261208212023.2149318-17-song@kernel.org/
+There's a similar patch already applied.
 
-Yes, these patches should go via RCU.
-
-Thanks!
-Song
+Rob
