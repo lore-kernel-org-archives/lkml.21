@@ -1,94 +1,44 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=47.88.81.156
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797316122;
-	b=gvv0seMQzzQKwX0NLuAD/aY/2sL+qsdNKv5yRVe69boh9DSyu1aurmjtEZ71rhD38J8E
-	 gq1NeWf595NhuTH1G62e1zW7YG2tfyzRpHAOQ1KNw7So0c9lejsx9gPozCGQNQ5aPt8Wo
-	 k5DnBl1t5/zqeWpKdRpDmEhsBJefl8/iDtFv+LsgstqwQGQwPM0xEdpt/+uoRYVoTWvcp
-	 EZyiZ7R9lkVb9HJjl37iBukebeW/1aHQqlQqQewtDxn1LweWCri/iH/Kgv853aseiuLq5
-	 rZBWEWNThTh5SxhdiWkcCfS2MH1cDqM+53Cib1WFu1obaY8vWB6+dZMDE7vXBwnhiVA==
+	t=1797316229;
+	b=03B4Df6yAzvgh77pPdpBbAFlMC9Y9+4D6iE2wlgoWY1E+gGxk+hJDt3T/MaEt7tv1fGN
+	 WXLUYdvcp8It6JVs9eaEsId+eJnq4tutyIiiBw/f0rzqJ4TgUebeSDI35/gBAVHbF6FUJ
+	 nj7VF/q3u/UKq3oGGu3kaoV7SdFusN3b1qG9teOXMUypjOjDhd+qtk9Agxyld4+qBzNep
+	 yp9HirroK3IBpB6QY6FsswXrJLrZUTG27UjamC/GMeM+il9wjs1dmvZBGIWXrLUYIMJQa
+	 +3HCnfr3Y0DZ97d9JZAVcJe4oKUD1xTr6VgWih4TkmeXJ024KnEvhMHL74xKDM/rgrg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797316122;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=zxqLiQaCHDXOS7gtRaxQdrnTennr5rVwsGKL5lHf404=;
-	b=aLXgYeeRwxQFLhF+pwNggk7xzxwoflNy74XghtA9XLdrB9n9or6zQS/dlFlcM9+7lWvp
-	 FH6z+p6/wFsWwAPJvHN8h8fK/Phd4PWznWJ+FOqGH9nZ9a4e9USGVBFqFiUK2U2CB6Ix9
-	 gdCJjGDH4dDpnPC/epZ/wYe95Y1uJFo94jgSTuX25fXyLYpcVUpnAIrX0/OebgKG3wL3E
-	 61IZVSvScHUDOheVwpxCa4gaLHLcD7+n05k0aXKr8SVd+aqsx9lbmIWln0NPyKns+QumU
-	 jrEvicgLcdRK2ftfvbHSiZYiu+Dz1PKZPue++bOKtl4nWRh0LAXtPvT99tffnVAvpeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797316229;
+	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
+	 X-HM-Spam-Status:DKIM-Signature;
+	bh=P8kIDm3zbCsbnC30rxLYasjos8fcB8+IwaKBeqndQ2A=;
+	b=QeVyzJuVYVeHLnq+Q/KelmEBBsntuRe0XQMUhLd3PS4rbPEAPGpJiNNMIYdn3dIHFtlV
+	 qpnLEZnWHUNtPAB2jRA11/wAhAd1I6cLDLr4OJ+yBxSgd41K5APqWb0vIr6CIIU+t56jM
+	 gldQwlGM/EA7QI9r+h/bl9dh+HWQAcr+jHi6Wy6pIy9j3+M0++95EP1FLJYR4Vt2hN0j1
+	 kjcVLXDufnOhGJXg6QDzPTAa0rB75TcIYP0JIBCFH8Ya2YO1d3iQw1mKgfIs3XlH+F/Zt
+	 JROOzsC5rX6Kj7X1uczfr1TpI/pU0+0MJ2CwWUfblaMYsEFFJSzPWe46+aXqy9ohfvQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BRIR5763;
-	arc=none smtp.remote-ip=74.125.229.6
-Received: from mail-dy2-f6.google.com (mail-dy2-f6.google.com [74.125.229.6])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=rock-chips.com;
+	spf=pass smtp.mailfrom=rock-chips.com;
+	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=IoKDmZAz;
+	arc=none smtp.remote-ip=47.88.81.156
+Received: from mail-m81156.netease.com (mail-m81156.netease.com [47.88.81.156])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E0D68606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:28:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E0D68606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0469B606A31F;
+	Tue, 15 Dec 2026 06:30:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0469B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=BRIR5763
-Received: by mail-dy2-f6.google.com with SMTP id 5a478bee46e88-389ac2a1c91so48341eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 22:28:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797316121; x=1797920921; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=zxqLiQaCHDXOS7gtRaxQdrnTennr5rVwsGKL5lHf404=;
-        b=BRIR5763T9s0jgcV+QjMT9A3uF76O5Sh8TbvDMKX5dvWma7XBOpac+u6lYCihJnZAy
-         W27mAVC+RvJAZiXhi7HdQx4NKMMI5foHHM4CoQPxCa3vmKoKpFlTbsr4PHmIDYmcbpbD
-         W72OSoh6sfUM6RDd1wJBWeqbxJQyTdfzCZYTmwaoUZHkPhtH/mUyf6BRrmCYbPcl7viy
-         pvbdMr8s9CKxqnZOvqk7p7nyoQpbqkRJT3MKTwNcJUs/PSyJdKCkydsn9ERPVYy1aePw
-         SRuolhz7PsI+TwmY0d9OAUyeCQ5FnH6J0tUYN9nWdLwTu6V6PmpLedW4mUU6kJaA7UEX
-         r/CA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797316121; x=1797920921;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=zxqLiQaCHDXOS7gtRaxQdrnTennr5rVwsGKL5lHf404=;
-        b=IEJS7CTR73gKipn9W41JC9unokU/MqTUOXrQJ+b8VzkYWE6QlHA9yDS1EkDNuz5AOj
-         nAvaXracw1QGxf6rZEmj+gUPuBGj+QcklpTSOPdRF/XfjArOx+4je7pzXWY5QRdBfufy
-         CFp/Yu7vDuXZnksC61pj8rEx6lw2bN9ajxNim35gM6D4aBUMBTzpjYR8EeH/jslfQQdc
-         LvdNXDShH5MI0Ruy1D7Qb65aYcL1+CmhxpCLgBO/lruXQDmtt2vbrcqPJocu6Ge3aEGT
-         HjQ+0K29ZCig2HLEbjqC4UtbnKQkTezCTK54I7OieLG9rp1z3mTc6vRV1GSUKiHWFEMr
-         0neA==
-X-Forwarded-Encrypted: i=1; AL+hErFFU9xFFe5+NCTZRli0e7uTn3Fm4H3rxQmNsxTB/U5Q0hRvm4He4eHGRPEXdFYIHk2B1P+w9ZpoYeTU2ww=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHPwT2RiurnH6ApfQLgRIUk0P0UVLEc7LBZnMN6Q/W06QiStRy1
-	+1ocWBzopUm7Vic2c8Ity27W6m6RmmxE3i1fVxas1EYg03dnASUDWe9q
-X-Gm-Gg: AZFdTZckN5aAonoP9SYBPJ+TWzA/4ZRsoMXaaYIOSvXSpiKvcJqBx4KmPSorCy+0gmo
-	7KbFvo3QvyoXq+9OLqX3Rb1FjW17JDBj6wdyzKtYbg6pm+qw9LBTOhYFqemOO3crpx4m8Eu/FGs
-	i1jziGhDw8xroJC9H0aa/ToiU6JWA5OwgFi5P9x9rH2MTkUYNoi7p4IyDlpOYmQVY9IHWlcnrQk
-	NQYfC5CfcQ8uaozPPTrtS2PDVNIA16on93SdU9dZ5PT/kq2CEVi1v2FpYvcfD/5GF6aPkPHkOsF
-	PKqOhl7KXvouIZaK1JEDaXx0LLqRCeJI4N2xWiglcxV/xO9NipkYjbL4pjO1Gi3sxuSEm98WvB6
-	FCAd5p0VlBa65Z9+RK0R1sUGVQORpCj5eUHrwbCM5QfppQP1zpImjuAUjUS9exKzlCcJgg5F7F+
-	wbNap2n/pp30w8Rf69L/nKP3lBScDuXx0/7QIQXZKw/oKHgfcZsRg7KlpX1ghcY3rMkRT9HAtcI
-	+jwcoAI5kU7a2a2GVB1iqHFj2AjmuUiUGXIQsn8DFu99ZEnsqIQ967FYhGoP8iATIuTEyhRiqNF
-	L120PYQoW+fMffb0abD6eaJZGU/xR5RYpGNrgqpX/9MnXuHw7q6aN3Hbm2YKSw==
-X-Received: by 2002:a05:7300:3203:b0:387:312c:1d5f with SMTP id 5a478bee46e88-38a40ae2996mr1545946eec.21.1797316120836;
-        Mon, 14 Dec 2026 22:28:40 -0800 (PST)
-Received: from kernel-lab.tail5e91bb.ts.net ([38.80.189.151])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a66bd1sm2421176eec.26.2026.12.14.22.28.37
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 22:28:40 -0800 (PST)
-From: Yingjie Wang <flashhhhha@gmail.com>
-To: Lee Jones <lee@kernel.org>,
-	Pavel Machek <pavel@kernel.org>
-Cc: Griffin Kroah-Hartman <griffin@kroah.com>,
-	Florian Eckert <fe@dev.tdt.de>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-leds@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] leds: ledtrig-tty: Fix double free in ttyname_store()
-Date: Tue, 15 Dec 2026 14:28:35 +0800
-Message-ID: <20261215062835.3268931-1-flashhhhha@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=IoKDmZAz
+Received: from [172.16.12.90] (unknown [61.154.14.86])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 70f5c617a;
+	Tue, 15 Dec 2026 14:30:12 +0800 (GMT+08:00)
+Message-ID: <a6e2b934-02bd-4591-9dfb-5c1387b73fbd@rock-chips.com>
+Date: Tue, 15 Dec 2026 14:30:12 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,190 +48,592 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] drm/bridge: Add Rockchip RK628 HDMI to LVDS bridge
+ driver
+To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+Cc: Neil Armstrong <neil.armstrong@linaro.org>,
+ Dmitry Baryshkov <lumag@kernel.org>, Robert Foss <rfoss@kernel.org>,
+ Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Luca Ceresoli <luca.ceresoli@bootlin.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Maarten Lankhorst
+ <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, Heiko Stuebner <heiko@sntech.de>,
+ =?UTF-8?Q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>,
+ dri-devel@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-rockchip@lists.infradead.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261214183334.133780-1-gianfranco.mariotti94@gmail.com>
+ <20261214183334.133780-3-gianfranco.mariotti94@gmail.com>
+Content-Language: en-US
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+In-Reply-To: <20261214183334.133780-3-gianfranco.mariotti94@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-HM-Tid: 0aa27864f70503a7kunm58be42b57cf5dc
+X-HM-MType: 1
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkaTkoaVhgYGB1ISkJITh8aTVYVFA
+	kWGhdVEwETFhoSFyQUDg9ZV1kYEgtZQVlNSlVKTk9VSk9VQ01ZV1kWGg8SFR0UWUFZT0tIVUpLSE
+	pKQkxVSktLVUpCS0tZBg++
+DKIM-Signature: a=rsa-sha256;
+	b=IoKDmZAzfqWAkiYo8VQ7WiwDD2AYCUNyBjHTlIDA9aqjHNELZ4u5pZ+ObLKz33+dptttP8XVBqWxGC9Dc8wyU18kXyx4e4DsbRMV0rWqU6K4/Vz4zAgFCOekUZfvSGTIAdiMEVO1JsB3bXNNqa1LqrO/NsAzP9tbR2b/jWsUgyU=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
+	bh=P8kIDm3zbCsbnC30rxLYasjos8fcB8+IwaKBeqndQ2A=;
+	h=date:mime-version:subject:message-id:from;
 
-Since commit 76675f69bed5 ("leds: ledtrig-tty: Replace mutex with
-completion"), ttyname_show() and ttyname_store() take no lock. They
-reinitialize the sysfs completion, wait until the worker calls
-complete_all() at the end of its next pass, and then use
-trigger_data->ttyname and trigger_data->tty.
+Hi,
 
-This does not keep them apart from each other. complete_all() wakes
-every waiter, so two writers of ttyname can both kfree() the same old
-name and drop the same tty reference, and a reader can print the name
-while a writer frees it. Writing ttyname from two threads at once
-triggers:
+On 12/15/2026 2:33 AM, Gianfranco Mariotti wrote:
+> Add an atomic DRM bridge driver for the Rockchip RK628 (RK628D and
+> RK628F) video interface bridge. While the RK628 hardware integrates
+> multiple input/output blocks, this initial driver implements the HDMI RX
+> (port@0) to single- or dual-link LVDS TX (port@1, port@2) pipeline and
+> explicitly rejects unsupported port configurations during DT parsing.
+> 
+> Note that the RK628 HDMI receiver requires true HDMI TMDS framing
+> (preambles and guard bands) to lock symbol alignment and color depth;
+> raw DVI signalling from the upstream transmitter is not supported.
+> 
+> The driver supports:
+> - Atomic DRM bridge chain integration (DRM_BRIDGE_ATTACH_NO_CONNECTOR)
+> - Single-link and dual-link LVDS output (odd/even or even/odd pixel
+>   ordering via drm_of_lvds_get_dual_link_pixel_order()) with bus format
+>   negotiation for VESA 24-bit, JEIDA 24-bit, and JEIDA/SPWG 18-bit panels
+> - HDMI 1.4/2.0 RX PHY adaptive equalization and CDR lock (COMBRXPHY on
+>   RK628D and Synopsys HDMI 2.0 RX PHY on RK628F), including automatic
+>   horizontal-blanking expansion in .atomic_check when the panel pixel
+>   clock is not in RK628D's fixed auto-CDR table
+> - Internal CRU fractional clock generation, post-processor timing
+>   retiming/scaling, YCbCr-to-RGB BT.709 CSC, and COMBTXPHY LVDS link
+>   bring-up
+> 
+> Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
+> ---
+> Changes in v2:
+> - Drop redundant <linux/mod_devicetable.h> include (Uwe Kleine-Koenig).
+> - Document the RK628D GPLL/CPLL/pclk_logic bring-up sequence in
+>   rk628_cru_init() (Chaoyi Chen).
+> - Check regmap_read_poll_timeout() return value and log an error on CPLL
+>   lock timeout in rk628_cru_set_cpll_rate() (Chaoyi Chen).
+> - Clarify RK628F 13-bit signed Q3.10 CSC coefficients comment in
+>   rk628_post_process_csc() (Chaoyi Chen).
+> - Switch rk628_parse_dt() to scoped __free(device_node) cleanup (Chaoyi
+>   Chen).
+> - Add missing 1 ms settle delay after switching CPLL to normal mode in
+>   rk628_cru_init() and align RK628F y2r_bt709_dc[] rounding with
+>   rockchip_calc_post_csc(), spotted while cross-checking Rockchip's
+>   reference driver.
+> - Add clarifying comments for RK628F CRU_MODE_CON00 reset defaults,
+>   COMBRXPHY channel alignment, Q2.14 bilinear downscale mode 0, and
+>   unhalved sclk_vop COMBTXPHY PLL reference scaling in dual-link LVDS
+>   mode.
+> 
+>  MAINTAINERS                             |    1 +
+>  drivers/gpu/drm/bridge/Kconfig          |   16 +
+>  drivers/gpu/drm/bridge/Makefile         |    1 +
+>  drivers/gpu/drm/bridge/rockchip-rk628.c | 1938 +++++++++++++++++++++++
+>  4 files changed, 1956 insertions(+)
+>  create mode 100644 drivers/gpu/drm/bridge/rockchip-rk628.c
+> 
 
-  BUG: KASAN: double-free in ttyname_store+0x1cc/0x310
-  Free of addr ffff888101738d80 by task ledtty_test-sta/303
-  Call Trace:
-   ...
-   kfree+0x25c/0x5c0
-   ttyname_store+0x1cc/0x310
-   dev_attr_store+0x58/0x80
-   sysfs_kf_write+0xf2/0x150
-   kernfs_fop_write_iter+0x3a7/0x570
-   vfs_write+0x6be/0x11e0
-   ...
-  Freed by task 302:
-   ...
-   kfree+0x160/0x5c0
-   ttyname_store+0x1cc/0x310
+[...]
 
-Nor does it keep them apart from the worker, which runs again 100 ms
-after complete_all(). A writer that is delayed that long can free the
-name and put the tty while the worker is using them.
+> +
+> +static int rk628_power_on(struct rk628 *rk628)
+> +{
+> +	int ret;
+> +
+> +	if (rk628->powered)
+> +		return 0;
+> +
+> +	ret = clk_prepare_enable(rk628->ref_clk);
+> +	if (ret) {
+> +		dev_err(rk628->dev, "failed to enable reference clock: %d\n",
+> +			ret);
+> +		return ret;
+> +	}
+> +
+> +	ret = regulator_bulk_enable(ARRAY_SIZE(rk628->supplies),
+> +				    rk628->supplies);
+> +	if (ret) {
+> +		dev_err(rk628->dev, "failed to enable power supplies: %d\n",
+> +			ret);
+> +		clk_disable_unprepare(rk628->ref_clk);
+> +		return ret;
+> +	}
+> +
+> +	usleep_range(10000, 11000);
+> +	gpiod_set_value_cansleep(rk628->reset_gpio, 0);
+> +	usleep_range(10000, 11000);
+> +	gpiod_set_value_cansleep(rk628->reset_gpio, 1);
+> +	usleep_range(10000, 11000);
+> +	gpiod_set_value_cansleep(rk628->reset_gpio, 0);
+> +	usleep_range(10000, 11000);
+> +
 
-Protect ttyname and tty with a mutex again, taken by ttyname_show(),
-ttyname_store() and the worker, as before that commit. The sysfs
-callbacks use guard(), so no return path can leave the mutex held. The
-completion has no other user and is removed, so reading and writing
-ttyname no longer wait for the worker and no longer fail with
--ETIMEDOUT.
+Wrap this code with if (r628->reset_gpio) {}
 
-Fixes: 76675f69bed5 ("leds: ledtrig-tty: Replace mutex with completion")
-Cc: stable@vger.kernel.org
-Signed-off-by: Yingjie Wang <flashhhhha@gmail.com>
----
-This applies on top of the two ledtrig-tty fixes in for-leds-next,
-c9c2bd69ced6 ("leds: trigger: tty: fix overflow in ttyname show") and
-78dade4e33cb ("leds: ledtrig-tty: Fix memory leak in ttyname_store() on
-timeout"). It removes the timeout path that the second one fixed.
+> +	rk628->powered = true;
+> +
+> +	return 0;
+> +}
+> +
+> +static void rk628_power_off(struct rk628 *rk628)
+> +{
+> +	if (!rk628->powered)
+> +		return;
+> +
+> +	gpiod_set_value_cansleep(rk628->reset_gpio, 1);
+> +	regulator_bulk_disable(ARRAY_SIZE(rk628->supplies), rk628->supplies);
+> +	clk_disable_unprepare(rk628->ref_clk);
+> +
+> +	rk628->powered = false;
+> +}
+> +
+> +static void rk628_power_off_action(void *data)
+> +{
+> +	rk628_power_off(data);
+> +}
+> +
+> +static void rk628_hdmirx_hpd_ctrl(struct rk628 *rk628, bool assert_hpd)
+> +{
+> +	/* Configure GPIO1_B0 (offset 8) as output and drive HPD level */
+> +	regmap_write(rk628->regmap, GRF_GPIO1AB_SEL_CON,
+> +		     RK628_HIWORD_UPDATE(0, 8, 8));
+> +	regmap_write(rk628->regmap, RK628_GPIO1_BASE + GPIO_SWPORT_DR_L,
+> +		     RK628_HIWORD_UPDATE(assert_hpd ? 1 : 0, 8, 8));
+> +	regmap_write(rk628->regmap, RK628_GPIO1_BASE + GPIO_SWPORT_DDR_L,
+> +		     RK628_HIWORD_UPDATE(1, 8, 8));
+> +}
+> +
+> +static void rk628_pwr_consumption_init(struct rk628 *rk628)
+> +{
+> +	u32 mask, val;
+> +
+> +	/* Set unused RGB/BT.1120 pins to GPIO input with pull-down */
+> +	regmap_write(rk628->regmap, GRF_GPIO2AB_SEL_CON, 0xffff0000);
+> +	regmap_write(rk628->regmap, GRF_GPIO2C_SEL_CON, 0xffff0000);
+> +	regmap_write(rk628->regmap, GRF_GPIO3AB_SEL_CON, 0x010b0000);
+> +	regmap_write(rk628->regmap, GRF_GPIO2C_P_CON, 0x003f0015);
+> +	regmap_write(rk628->regmap, GRF_GPIO3A_P_CON, 0x00cc0044);
+> +
+> +	if (rk628->version == RK628F_VERSION) {
+> +		mask = SW_HDMITX_EN_MASK;
+> +		val = SW_HDMITX_EN(1);
+> +	} else {
+> +		mask = SW_OUTPUT_MODE_MASK;
+> +		val = SW_OUTPUT_MODE(OUTPUT_MODE_HDMI);
+> +	}
+> +
+> +	/* Power down unused HDMI TX PHY clock/data channels and bandgap */
+> +	regmap_update_bits(rk628->regmap, GRF_SYSTEM_CON0, mask, val);
+> +	regmap_write(rk628->regmap, HDMI_PHY_SYS_CTL, 0x17);
+> +	regmap_write(rk628->regmap, HDMI_PHY_CHG_PWR, 0x00);
+> +	regmap_update_bits(rk628->regmap, GRF_SYSTEM_CON0, mask, 0);
+> +}
+> +
+> +static void rk628_cru_init(struct rk628 *rk628)
+> +{
+> +	unsigned int val = 0;
+> +	bool mcu_mode;
+> +
+> +	regmap_read(rk628->regmap, GRF_SYSTEM_STATUS0, &val);
+> +	mcu_mode = !(val & I2C_ONLY_FLAG);
 
-The worker keeps mutex_lock()/mutex_unlock(), as it exits through goto
-and cleanup.h asks not to mix goto with guard() in one function.
+The mcu_mode is very likely 0? In this case, no additional read is needed.
 
-Tested on for-leds-next 0e99ba6ce299 in a QEMU x86_64 guest with KASAN,
-lockdep and PROVE_RCU, using the tty trigger on an input LED and ttyS0,
-which the serial getty keeps open:
-- Before: two threads writing "ttyS0", "ttyS1" and names of no tty to
-  ttyname, and one thread reading it, give the KASAN report above
-  within seconds.
-- After: 120 s of the same (about 4.3 million writes and 2.2 million
-  reads), then 60 s with another thread switching the trigger between
-  "none" and "tty": no reports. Writing and reading back ttyname works,
-  and the LED blinks while ttyS0 transmits.
-- I did not reproduce the race with the worker; that part comes from
-  reading the code.
+> +	/*
+> +	 * Unlike RK628D (which resets with CPLL and GPLL in 24 MHz slow mode),
+> +	 * RK628F resets with CLK_CPLL_MODE (bit 0) and CLK_GPLL_MODE (bit 2)
+> +	 * already in normal PLL mode (1), while only APLL (bit 4) resets to
+> +	 * slow mode (0). RK628_HIWORD_UPDATE(1, 4, 4) switches bit 4 via its
+> +	 * high-word write mask (BIT(20)) without clearing bits 0 and 2.
+> +	 */
+> +	if (mcu_mode || rk628->version >= RK628F_VERSION) {
+> +		regmap_write(rk628->regmap, CRU_MODE_CON00,
+> +			     RK628_HIWORD_UPDATE(1, 4, 4));
+> +		return;
+> +	}
+> +
+> +	/*
+> +	 * On RK628D in I2C-only mode, ping-pong pclk_logic between GPLL and
+> +	 * CPLL while ramping both PLLs from slow mode so I2C register access
+> +	 * remains clocked without glitching:
+> +	 * 1. Stage GPLL at ~99 MHz, switch GPLL to normal mode, and move
+> +	 *    pclk_logic onto GPLL / 4.
+> +	 * 2. Stage CPLL at ~400 MHz, switch CPLL to normal mode, and move
+> +	 *    pclk_logic onto CPLL / 12.
+> +	 * 3. Program GPLL to 983.04 MHz, move pclk_logic onto GPLL / 12,
+> +	 *    program CPLL to 1188 MHz, and park pclk_logic on CPLL / 12
+> +	 *    (99 MHz).
+> +	 */
+> +	regmap_write(rk628->regmap, CRU_GPLL_CON0, 0xffff701d);
+> +	usleep_range(1000, 1500);
+> +	regmap_write(rk628->regmap, CRU_MODE_CON00, 0xffff0004);
+> +	usleep_range(1000, 1500);
+> +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff0080);
+> +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff0083);
+> +	regmap_write(rk628->regmap, CRU_CPLL_CON0, 0xffff3063);
+> +	usleep_range(1000, 1500);
+> +	regmap_write(rk628->regmap, CRU_MODE_CON00, 0xffff0005);
+> +	usleep_range(1000, 1500);
+> +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff0003);
+> +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff000b);
+> +	regmap_write(rk628->regmap, CRU_GPLL_CON0, 0xffff1028);
+> +	usleep_range(1000, 1500);
+> +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff008b);
+> +	regmap_write(rk628->regmap, CRU_CPLL_CON0, 0xffff1063);
+> +	usleep_range(1000, 1500);
+> +	regmap_write(rk628->regmap, CRU_CLKSEL_CON00, 0x00ff000b);
+> +}
+> +
+> +
 
- drivers/leds/trigger/ledtrig-tty.c | 38 +++++++-----------------------
- 1 file changed, 9 insertions(+), 29 deletions(-)
+[...]
 
-diff --git a/drivers/leds/trigger/ledtrig-tty.c b/drivers/leds/trigger/ledtrig-tty.c
-index e73fb8e5be53..626e8f7ec59b 100644
---- a/drivers/leds/trigger/ledtrig-tty.c
-+++ b/drivers/leds/trigger/ledtrig-tty.c
-@@ -1,9 +1,9 @@
- // SPDX-License-Identifier: GPL-2.0
- 
--#include <linux/completion.h>
- #include <linux/delay.h>
- #include <linux/leds.h>
- #include <linux/module.h>
-+#include <linux/mutex.h>
- #include <linux/slab.h>
- #include <linux/tty.h>
- #include <uapi/linux/serial.h>
-@@ -13,7 +13,7 @@
- struct ledtrig_tty_data {
- 	struct led_classdev *led_cdev;
- 	struct delayed_work dwork;
--	struct completion sysfs;
-+	struct mutex mutex; /* protects ttyname and tty */
- 	const char *ttyname;
- 	struct tty_struct *tty;
- 	int rx, tx;
-@@ -41,30 +41,13 @@ enum led_trigger_tty_modes {
- 	TRIGGER_TTY_RNG,
- };
- 
--static int ledtrig_tty_wait_for_completion(struct device *dev)
--{
--	struct ledtrig_tty_data *trigger_data = led_trigger_get_drvdata(dev);
--	int ret;
--
--	ret = wait_for_completion_timeout(&trigger_data->sysfs,
--					  msecs_to_jiffies(LEDTRIG_TTY_INTERVAL * 20));
--	if (ret == 0)
--		return -ETIMEDOUT;
--
--	return ret;
--}
--
- static ssize_t ttyname_show(struct device *dev,
- 			    struct device_attribute *attr, char *buf)
- {
- 	struct ledtrig_tty_data *trigger_data = led_trigger_get_drvdata(dev);
- 	ssize_t len = 0;
--	int completion;
- 
--	reinit_completion(&trigger_data->sysfs);
--	completion = ledtrig_tty_wait_for_completion(dev);
--	if (completion < 0)
--		return completion;
-+	guard(mutex)(&trigger_data->mutex);
- 
- 	if (trigger_data->ttyname)
- 		len = sysfs_emit(buf, "%s\n", trigger_data->ttyname);
-@@ -79,7 +62,6 @@ static ssize_t ttyname_store(struct device *dev,
- 	struct ledtrig_tty_data *trigger_data = led_trigger_get_drvdata(dev);
- 	char *ttyname;
- 	ssize_t ret = size;
--	int completion;
- 
- 	if (size > 0 && buf[size - 1] == '\n')
- 		size -= 1;
-@@ -92,12 +74,7 @@ static ssize_t ttyname_store(struct device *dev,
- 		ttyname = NULL;
- 	}
- 
--	reinit_completion(&trigger_data->sysfs);
--	completion = ledtrig_tty_wait_for_completion(dev);
--	if (completion < 0) {
--		kfree(ttyname);
--		return completion;
--	}
-+	guard(mutex)(&trigger_data->mutex);
- 
- 	kfree(trigger_data->ttyname);
- 	tty_kref_put(trigger_data->tty);
-@@ -204,6 +181,8 @@ static void ledtrig_tty_work(struct work_struct *work)
- 	int status;
- 	int ret;
- 
-+	mutex_lock(&trigger_data->mutex);
-+
- 	if (!trigger_data->ttyname)
- 		goto out;
- 
-@@ -277,6 +256,8 @@ static void ledtrig_tty_work(struct work_struct *work)
- 	}
- 
- out:
-+	mutex_unlock(&trigger_data->mutex);
-+
- 	switch (state) {
- 	case TTY_LED_BLINK:
- 		led_blink_set_oneshot(trigger_data->led_cdev, &interval,
-@@ -293,7 +274,6 @@ static void ledtrig_tty_work(struct work_struct *work)
- 		break;
- 	}
- 
--	complete_all(&trigger_data->sysfs);
- 	schedule_delayed_work(&trigger_data->dwork,
- 			      msecs_to_jiffies(LEDTRIG_TTY_INTERVAL * 2));
- }
-@@ -326,7 +306,7 @@ static int ledtrig_tty_activate(struct led_classdev *led_cdev)
- 
- 	INIT_DELAYED_WORK(&trigger_data->dwork, ledtrig_tty_work);
- 	trigger_data->led_cdev = led_cdev;
--	init_completion(&trigger_data->sysfs);
-+	mutex_init(&trigger_data->mutex);
- 
- 	schedule_delayed_work(&trigger_data->dwork, 0);
- 
 
-base-commit: 0e99ba6ce299a80dee3bc03c5f1789ae3aacfca0
+> +}
+> +
+> +/* --- LVDS TX & COMBTXPHY --- */
+> +
+> +static void rk628_lvds_enable(struct rk628 *rk628,
+> +			      const struct drm_bridge_state *bridge_state)
+> +{
+> +	bool data_mirror = !!(bridge_state->output_bus_cfg.flags &
+> +			      DRM_BUS_FLAG_DATA_LSB_TO_MSB);
+> +	u32 rate_khz = rk628->dst_mode.clock * 7U;
+> +	enum rk628_lvds_format lvds_fmt;
+> +	u32 rate_div, mask, val, phy_mod;
+> +	unsigned int status = 0;
+> +	int ret;
+> +
+> +	switch (bridge_state->output_bus_cfg.format) {
+> +	case MEDIA_BUS_FMT_RGB888_1X7X4_JEIDA:
+> +		lvds_fmt = LVDS_FORMAT_JEIDA_24BIT;
+> +		break;
+> +	case MEDIA_BUS_FMT_RGB666_1X7X3_SPWG:
+> +		lvds_fmt = LVDS_FORMAT_JEIDA_18BIT;
+> +		break;
+> +	case MEDIA_BUS_FMT_RGB888_1X7X4_SPWG:
+> +	default:
+> +		lvds_fmt = LVDS_FORMAT_VESA_24BIT;
+> +		break;
+> +	}
+> +
+> +	if (rk628->version == RK628F_VERSION) {
+> +		mask = SW_OUTPUT_COMBTX_MODE_MASK;
+> +		val = SW_OUTPUT_COMBTX_MODE(OUTPUT_MODE_LVDS);
+> +	} else {
+> +		mask = SW_OUTPUT_MODE_MASK;
+> +		val = SW_OUTPUT_MODE(OUTPUT_MODE_LVDS);
+> +	}
+> +	regmap_update_bits(rk628->regmap, GRF_SYSTEM_CON0, mask, val);
+> +
+> +	switch (rk628->lvds_link_type) {
+> +	case LVDS_DUAL_LINK_ODD_EVEN_PIXELS:
+> +		val = SW_LVDS_CON_CHASEL(1) | SW_LVDS_CON_STARTSEL(0) |
+> +		      SW_LVDS_CON_DUAL_SEL(0);
+> +		phy_mod = SW_MODULEA_EN | SW_MODULEB_EN;
+> +		break;
+> +	case LVDS_DUAL_LINK_EVEN_ODD_PIXELS:
+> +		val = SW_LVDS_CON_CHASEL(1) | SW_LVDS_CON_STARTSEL(1) |
+> +		      SW_LVDS_CON_DUAL_SEL(0);
+> +		phy_mod = SW_MODULEA_EN | SW_MODULEB_EN;
+> +		break;
+> +	case LVDS_SINGLE_LINK:
+> +	default:
+> +		val = SW_LVDS_CON_CHASEL(0) | SW_LVDS_CON_STARTSEL(0) |
+> +		      SW_LVDS_CON_DUAL_SEL(0);
+> +		phy_mod = SW_MODULEA_EN;
+> +		break;
+> +	}
+> +
+> +	val |= SW_LVDS_CON_SELECT(lvds_fmt) |
+> +	       SW_LVDS_CON_MSBSEL(data_mirror ? 1 : 0) |
+> +	       SW_LVDS_CON_CLKINV(0);
+> +	regmap_write(rk628->regmap, GRF_LVDS_TX_CON, val);
+> +
+> +	/* Power down TX PHY while configuring PLL */
+> +	regmap_update_bits(rk628->regmap, COMBTXPHY_CON0,
+> +			   SW_TX_IDLE_MASK | SW_TX_PD_MASK | SW_PD_PLL_MASK,
+> +			   SW_TX_IDLE(0x3ff) | SW_TX_PD(0x3ff) | SW_PD_PLL);
+> +
+> +	regmap_update_bits(rk628->regmap, GRF_POST_PROC_CON,
+> +			   SW_TXPHY_REFCLK_SEL_MASK, SW_TXPHY_REFCLK_SEL(1));
+> +
+> +	val = (rk628->version == RK628F_VERSION) ?
+> +	      TX_COM_VOLT_ADJ(3) : TX_COM_VOLT_ADJ(0);
+> +	regmap_update_bits(rk628->regmap, COMBTXPHY_CON7,
+> +			   SW_TX_RTERM_MASK | SW_TX_MODE_MASK |
+> +			   BYPASS_095V_LDO_MASK | TX_COM_VOLT_ADJ_MASK,
+> +			   SW_TX_RTERM(6) | SW_TX_MODE(3) |
+> +			   BYPASS_095V_LDO(1) | val);
+> +
+> +	regmap_write(rk628->regmap, COMBTXPHY_CON10, TX7_CKDRV_EN | TX2_CKDRV_EN);
+> +	regmap_update_bits(rk628->regmap, COMBTXPHY_CON0,
+> +			   SW_BUS_WIDTH_MASK | SW_GVI_LVDS_EN_MASK |
+> +			   SW_MIPI_DSI_EN_MASK | SW_MODULEA_EN_MASK |
+> +			   SW_MODULEB_EN_MASK,
+> +			   SW_BUS_WIDTH_7BIT | SW_GVI_LVDS_EN | phy_mod);
+> +
+> +	/*
+> +	 * SW_TXPHY_REFCLK_SEL(1) feeds the unhalved pixel clock (sclk_vop =
+> +	 * dst_mode.clock) to COMBTXPHY with fixed SW_REF_DIV(0) (ref_div = 1)
+> +	 * and SW_PLL_FB_DIV(14) (fb_div = 14). Even in dual-link LVDS mode
+> +	 * (where the PHY splits odd/even pixels across Module A and Module B),
+> +	 * the PLL VCO locks against the full sclk_vop reference, so rate_div
+> +	 * must be selected from dst_mode.clock * 7 rather than halved.
+> +	 */
+> +	if (rate_khz < 500000U)
+> +		rate_div = 4;
+> +	else if (rate_khz < 1000000U)
+> +		rate_div = 2;
+> +	else
+> +		rate_div = 1;
+> +
+> +	regmap_write(rk628->regmap, COMBTXPHY_CON5,
+> +		     SW_REF_DIV(0) | SW_PLL_FB_DIV(14) |
+> +		     SW_PLL_FRAC_DIV(0) | SW_RATE(rate_div / 2));
+> +
+> +	regmap_update_bits(rk628->regmap, COMBTXPHY_CON0, SW_PD_PLL_MASK, 0);
+> +
+> +	ret = regmap_read_poll_timeout(rk628->regmap, GRF_DPHY0_STATUS, status,
+> +				       status & DPHY_PHYLOCK, 50, 2000);
+> +	if (ret)
+> +		dev_err(rk628->dev, "COMBTXPHY LVDS PLL failed to lock\n");
+> +
+> +	usleep_range(100, 200);
+> +	regmap_update_bits(rk628->regmap, COMBTXPHY_CON0,
+> +			   SW_TX_IDLE_MASK | SW_TX_PD_MASK, 0);
+> +}
+> +
+> +static void rk628_lvds_disable(struct rk628 *rk628)
+> +{
+> +	regmap_update_bits(rk628->regmap, COMBTXPHY_CON0,
+> +			   SW_TX_IDLE_MASK | SW_TX_PD_MASK | SW_PD_PLL_MASK |
+> +			   SW_MODULEB_EN_MASK | SW_MODULEA_EN_MASK,
+> +			   SW_TX_IDLE(0x3ff) | SW_TX_PD(0x3ff) | SW_PD_PLL);
+> +}
+> +
+> +/* --- DRM Bridge Callbacks --- */
+> +
+> +static int rk628_bridge_attach(struct drm_bridge *bridge,
+> +			       struct drm_encoder *encoder,
+> +			       enum drm_bridge_attach_flags flags)
+> +{
+> +	struct rk628 *rk628 = bridge_to_rk628(bridge);
+> +
+> +	if (!(flags & DRM_BRIDGE_ATTACH_NO_CONNECTOR)) {
+> +		dev_err(rk628->dev, "connector creation is not supported\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	return drm_bridge_attach(encoder, rk628->bridge.next_bridge,
+> +				 bridge, flags);
+> +}
+> +
+> +static enum drm_mode_status
+> +rk628_bridge_mode_valid(struct drm_bridge *bridge,
+> +			const struct drm_display_info *info,
+> +			const struct drm_display_mode *mode)
+> +{
+> +	struct rk628 *rk628 = bridge_to_rk628(bridge);
+> +	unsigned int max_lvds_clk = (rk628->lvds_link_type == LVDS_SINGLE_LINK) ?
+> +				    RK628_MAX_LVDS_LINK_CLK_KHZ :
+> +				    2 * RK628_MAX_LVDS_LINK_CLK_KHZ;
+> +
+> +	if (mode->flags & (DRM_MODE_FLAG_INTERLACE | DRM_MODE_FLAG_DBLCLK))
+> +		return MODE_BAD;
+> +
+> +	if (mode->hdisplay < 2 || mode->vdisplay < 2)
+> +		return MODE_BAD;
+> +
+> +	if (mode->clock < RK628_MIN_HDMI_CLK_KHZ)
+> +		return MODE_CLOCK_LOW;
+> +
+> +	if (mode->clock > min(RK628_MAX_HDMI_CLK_KHZ, max_lvds_clk))
+> +		return MODE_CLOCK_HIGH;
+> +
+> +	return MODE_OK;
+> +}
+> +
+> +static u32 *
+> +rk628_bridge_atomic_get_input_bus_fmts(struct drm_bridge *bridge,
+> +				       struct drm_bridge_state *bridge_state,
+> +				       struct drm_crtc_state *crtc_state,
+> +				       struct drm_connector_state *conn_state,
+> +				       u32 output_fmt,
+> +				       unsigned int *num_input_fmts)
+> +{
+> +	u32 *input_fmts;
+> +
+> +	*num_input_fmts = 0;
+> +
+> +	switch (output_fmt) {
+> +	case MEDIA_BUS_FMT_RGB888_1X7X4_SPWG:
+> +	case MEDIA_BUS_FMT_RGB888_1X7X4_JEIDA:
+> +	case MEDIA_BUS_FMT_RGB666_1X7X3_SPWG:
+> +	case MEDIA_BUS_FMT_FIXED:
+> +		break;
+> +	default:
+> +		return NULL;
+> +	}
+> +
+> +	input_fmts = kmalloc_objs(*input_fmts, 2);
+> +	if (!input_fmts)
+> +		return NULL;
+> +
+> +	input_fmts[0] = MEDIA_BUS_FMT_RGB888_1X24;
+> +	input_fmts[1] = MEDIA_BUS_FMT_YUV8_1X24;
+> +	*num_input_fmts = 2;
+> +
+> +	return input_fmts;
+> +}
+> +
+> +static int rk628_bridge_atomic_check(struct drm_bridge *bridge,
+> +				     struct drm_bridge_state *bridge_state,
+> +				     struct drm_crtc_state *crtc_state,
+> +				     struct drm_connector_state *conn_state)
+> +{
+> +	struct rk628 *rk628 = bridge_to_rk628(bridge);
+> +	struct drm_display_mode *adj = &crtc_state->adjusted_mode;
+> +	unsigned int i;
+> +
+> +	if (rk628->version != RK628D_VERSION)
+> +		return 0;
+> +
+> +	if (adj->clock <= 0)
+> +		return -EINVAL;
+> +
+
+Do we really need this check? It seems no one does that.
+
+> +	/*
+> +	 * RK628D COMBRXPHY auto-CDR only locks to the discrete TMDS frequencies
+> +	 * in rk628d_cdr_rates_khz[]. Match an exact CDR rate when within 0.5%;
+> +	 * otherwise expand horizontal blanking to reach the next supported CDR
+> +	 * rate while preserving the vertical refresh rate.
+> +	 */
+> +	for (i = 0; i < ARRAY_SIZE(rk628d_cdr_rates_khz); i++) {
+> +		u32 r = rk628d_cdr_rates_khz[i];
+> +
+> +		if (abs((long)adj->clock - (long)r) <= adj->clock * 5 / 1000) {
+> +			adj->clock = r;
+> +			return 0;
+> +		}
+> +	}
+> +
+> +	for (i = 0; i < ARRAY_SIZE(rk628d_cdr_rates_khz); i++) {
+> +		u32 r = rk628d_cdr_rates_khz[i];
+> +		u32 new_htotal, extra_hblank;
+> +
+> +		if (r < (u32)adj->clock)
+> +			continue;
+> +
+> +		new_htotal = ALIGN(DIV_ROUND_CLOSEST_ULL((u64)r * adj->htotal,
+> +							 adj->clock), 2);
+> +		if (new_htotal > 4094 || new_htotal < adj->htotal)
+> +			continue;
+> +
+> +		extra_hblank = new_htotal - adj->htotal;
+> +		adj->clock = r;
+> +		adj->hsync_start += extra_hblank / 2;
+> +		adj->hsync_end += extra_hblank / 2;
+> +		adj->htotal = new_htotal;
+> +		adj->flags &= ~(DRM_MODE_FLAG_NHSYNC | DRM_MODE_FLAG_NVSYNC);
+> +		adj->flags |= DRM_MODE_FLAG_PHSYNC | DRM_MODE_FLAG_PVSYNC;
+> +		return 0;
+> +	}
+> +
+> +	return -EINVAL;
+> +}
+> +
+> +static const struct drm_crtc_state *
+> +rk628_get_crtc_state(struct drm_bridge *bridge,
+> +		     const struct drm_atomic_commit *state)
+> +{
+> +	const struct drm_connector_state *conn_state;
+> +	struct drm_connector *connector;
+> +
+> +	connector = drm_atomic_get_new_connector_for_encoder(state,
+> +							     bridge->encoder);
+> +	if (!connector)
+> +		return NULL;
+> +
+> +	conn_state = drm_atomic_get_new_connector_state(state, connector);
+> +	if (!conn_state || !conn_state->crtc)
+> +		return NULL;
+> +
+> +	return drm_atomic_get_new_crtc_state(state, conn_state->crtc);
+> +}
+> +
+> +static void rk628_bridge_atomic_pre_enable(struct drm_bridge *bridge,
+> +					   struct drm_atomic_commit *state)
+> +{
+> +	struct rk628 *rk628 = bridge_to_rk628(bridge);
+> +
+> +	if (rk628_power_on(rk628))
+> +		return;
+> +
+> +	rk628_pwr_consumption_init(rk628);
+> +	rk628_cru_init(rk628);
+> +	rk628_hdmirx_pre_init(rk628);
+> +}
+> +
+> +static void rk628_bridge_atomic_enable(struct drm_bridge *bridge,
+> +				       struct drm_atomic_commit *state)
+> +{
+> +	struct rk628 *rk628 = bridge_to_rk628(bridge);
+> +	const struct drm_bridge_state *bridge_state;
+> +	const struct drm_crtc_state *crtc_state;
+> +	int ret;
+> +
+> +	if (!rk628->powered)
+> +		return;
+> +
+> +	bridge_state = drm_atomic_get_new_bridge_state(state, bridge);
+> +	crtc_state = rk628_get_crtc_state(bridge, state);
+> +	if (!bridge_state || !crtc_state)
+> +		return;
+> +
+> +	drm_mode_copy(&rk628->dst_mode, &crtc_state->mode);
+> +	drm_mode_copy(&rk628->src_mode, &crtc_state->adjusted_mode);
+> +
+> +	ret = rk628_hdmirx_enable(rk628);
+> +	if (ret)
+> +		return;
+> +
+> +	rk628_post_process_enable(rk628);
+> +	rk628_lvds_enable(rk628, bridge_state);
+> +}
+> +
+> +static void rk628_bridge_atomic_disable(struct drm_bridge *bridge,
+> +					struct drm_atomic_commit *state)
+> +{
+> +	struct rk628 *rk628 = bridge_to_rk628(bridge);
+> +
+> +	if (!rk628->powered)
+> +		return;
+> +
+> +	rk628_lvds_disable(rk628);
+> +	regmap_write(rk628->regmap, GRF_SCALER_CON0, SCL_EN(0));
+
+I think it's rk628_post_process_disable()? Add a simple helper inline
+function for it? 
+
+> +	regmap_update_bits(rk628->regmap, HDMI_RX_DMI_DISABLE_IF,
+> +			   VID_ENABLE_MASK, VID_ENABLE(0));
+
+And rk628_hdmirx_disable()?
+
+> +	rk628_hdmirx_hpd_ctrl(rk628, false);
+> +}
+> +
+
+
 -- 
-2.43.0
-
+Best, 
+Chaoyi
