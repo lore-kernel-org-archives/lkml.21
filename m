@@ -1,94 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797319755;
-	b=SuyflZhuZOzfFm3OT/mZCEv1aqNLtEj+evsMV3Kbqno3GUuPJlY6p57gwj1q9+oKUHGi
-	 WTrNB9On+jMZ+aCdWErq8yiwV/Ycy2Lr+XXpLtVWkPLjMFpOHJi0n0+LbbecL2j1ZWjxB
-	 e5C2x7jya0mPtm/6XyLQeV72YGfVHdIVTgx4dnq2NWYJ1b7Z8t+3P2/mYjB7Hs+vlNJSm
-	 UBhyRznX5HWDBDJIjZBQGIMNK85H6AjWD/n4lt+lI6XbCVWqZOk12XujuiVTi0KSbP2cc
-	 Ht0moLkbVicubrUGzFfzXvALczjO71nX5nrN/yECfElSDB0ExzRsx5+e1iEs/Oz/EeQ==
+	t=1797319819;
+	b=gjQwVtC9T+BnrFFLFOzvNLZut7jWRO7tpYJldUyJQJTGQYPLPEgPDUNi+ulomYSYiRDG
+	 lW27j7rJEBs20Nc/3fWUtI/UamsaqG1Ew+jOApzLnR/EhYJexONTX1V05cGtDGPx+tg3G
+	 1eVSfYRlT5zYpQyV0Ov6fOMpxTZ/mJlI7j6QoikiqnOSf69Eqw0lJY1BK7zM+UMLV0siw
+	 dHYQb3r0xVWKbcWYi94cQ/RvhtA6RYo6oo7RYjw6X35UvcmjeDilqt6tPlKR/u7GDGIt/
+	 oJtVOBZeTmvIart7UAhjTGHrsFbiIt3TiISbCozrYtSodTd24hgmHs6bpcc6oaY75CA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797319755;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/lLcbfqxlGLscnrFMdcOfYWbT4123W7lWJ9kMVcZySY=;
-	b=NOva+QB7H8/Rad+RW7YrHaJsJC/pSgn4cDFOkzNrOFquHUPVUdDBFwJ5cQ+4hE5VqUUM
-	 M7lPucZPFHZcsG8iQ4UsddzXQGajIULQCQmaaOmFCFSPgWccUw2jaESHxSjTF3EfyqjBI
-	 6Vg0PRmRQDjclGD05CiIwpMtCtYqwd3MiOKpBIBbsjfyTXn/4FKeKdix3P6vVIuwYiBZK
-	 wOtNAxoA90Kh5/LLarFpZ71sSXoC4epG9KE75kmzbIMeJtCxwu0kBVsG5tTzq4CiyEfzy
-	 WkO/Tq350/Ceu3HdjS0l+omhreszHHlEnwe7yIFDLz5y3GBtgEowIpWAJHlUo4osNqA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797319819;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
+	 Subject:Content-Type:Content-Transfer-Encoding;
+	bh=2vEnH2b430ddfTf2uMxk0jQZ/vzxnrfovRIyHCowLh0=;
+	b=qR/c9yqUoQgpwF13zrpyJ8FMDEmu0hFvKr/tMBprXQo617KDnYb3C5nWY+CiH3RNYXab
+	 iYaUuGVBWq21TgYlLndP3jYCsMUyxDIFryCfXMsJoO2sGxlZLGasG8Vqhcj6DYc2gfpnU
+	 juHjmNgvkZuCnYh8qkyqwE2i2ySVexz74QcBvDAdiTOFFNyEFoGOburEWdVzOvPoVmDBx
+	 tV9E+vflu7/aOWMAcwqBZY6bfcXoXsxFcVwR0bEZQIGoA+4/r/peDM2Etum9g4o6Y42hZ
+	 TEqpFmCX7TXOZHsvJkksd7f6L1g2TgFLIOASk82+jK56cmywrOFFyD0Dx5w1Ot1EynQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=suse.com;
-	spf=pass smtp.mailfrom=suse.com;
-	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=fGBbalLp;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWJ1prbh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3BF4606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:29:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3BF4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3278D606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:30:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=fGBbalLp
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a9be758734so226296f8f.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:29:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=suse.com; s=google; t=1797319753; x=1797924553; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/lLcbfqxlGLscnrFMdcOfYWbT4123W7lWJ9kMVcZySY=;
-        b=fGBbalLp6gBage/lBjsC+TUqN7y73+SokQnr+o5YyBGmbY6EpRmTbfm5OnRfB8puqo
-         +x9t71tUYz20NJ/B7VIK9+id6umE6QxNKcOK8Tj4RH4DOytNDpCMwWTjj60VygJRRZam
-         pNzU0wUzuR9s0I3i6yZiAYVSjuWt1T2y2gopePAolZGk6u+MuiwCtuCP7+eSv7hZtqQj
-         yn+cuIWOuzov7NK5y+m4UBmIqiGJkpyE5mzcoLTpwWlEGLqXfZevV1jtfnvV0D7PiA68
-         7iDlTKILO4rYHVCbkRu0E/CKANbcr3UXnaNZBPqOhhEdBTLMAePd/YC85zJH5hFKTm2a
-         cIDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797319753; x=1797924553;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=/lLcbfqxlGLscnrFMdcOfYWbT4123W7lWJ9kMVcZySY=;
-        b=LLngDKdo5aMM45pWuZ/XkSFsYVdUWmKxdOE8ZD1F5yv8QevdL2RnrvQwIW+66ofUqp
-         uKQ9vIUjK8jNhtsCQTrw6GMTElA5xwwb6dSDCE36MDQG7vngBgwGD+78D3zWmOllQEkV
-         tAPsX6RBolAccwmLG9bIXPR6FTjLTkTQVrXauxrFvjpepvY7tZYjoGbulPBrjad8k4VL
-         2iNvPEisJt/Qp9hv5kDdEOYcb2En2Wv2KstoN73P4hKFgW+rw1XuLWcktClMzbiXis/t
-         7hc6TGxSqwo0d09C+59vIG0MRWOvw2p9jY4OeZlfuDg5HDBBr5XXPY+TC8YCpaObcHYT
-         YjFg==
-X-Forwarded-Encrypted: i=1; AL+hErFHzGkIK0uocyIiBe4jRcT6lNHx0t+xieXuBl0MsvYAbU3SPZmVUwy7hFFJlPZH11jXrvd1LSWAKOIh0oQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHG7uQCTSjRyIldIlDGo4C7cTMUG+1/HwLRV0zwC2Xf7tkODZb+
-	TOkS1lbzHbhOpgpWNd2mzt7d9zySziHJ67K0IRdWODGibsAreM4gu1JY4vWXic5rBObU2OAQ2MC
-	y+/vznUQl
-X-Gm-Gg: AZFdTZdxCL67W8Ufp2/wIlhy1tJBionwfJA73nq8Ubs/JG/hbEyPEo52qFOrgQ22n1p
-	YhreEuRb5iw9qvXPW7H7ej4gz9q6JA64W60gJyDQa46wv8pThwT86sARMg/o4+05bT9g6ARytiD
-	3eH+3bMQXwj+qoPQi3auErI9pLI75qPToixx3Xim+t1Q0Bb13G4ij7NRZf2nOmYGl09qVNSIVVa
-	+289VeIXRfehWUXfXqKLP5lZnD6EB1oRsOolW99TyoyEWiqqrGu39V3TSpBWoOZ1A+aLaPsg7ay
-	9VuzZOVsJkO0J3pQO6K+ePh4B0fZ83nFxOMrRkNCGzc4RQCxPt7kDjqsjvYcyQJ6qtnfEwvtG18
-	o+EM/ITYEMtueO0xap8nk+ppd1M1+Y+eI4nxxZZGn8wTB+U62aziPaQgyLPVLgipHqi+0OanQ8M
-	Q0KhVVMT2ixIeuhiWFsuw8UB0Ps3t81xYsFAXOf4lXkRNEiNTJsyazVXOkyBrZcqW5k0n0FHswi
-	4u3zZa3NErq5rijyeDKe4Zs6qwpv8Nxhb2Qv33hfSTeAG34l/EqHRufY7v50OIkT55z18t4XZVq
-	5UJbO/aBwr3sYpqiPVBmi3+Xz5u+WTRNI2X/O+2SKmq1owPBtPpw54CVW+3vWfdPGNz9sYvJRbE
-	ja8VIh2ixXmsNdHM1+dzJF+IhkruUzotRZw==
-X-Received: by 2002:a5d:59ca:0:b0:4a6:c3f:9d0e with SMTP id ffacd0b85a97d-4e9257de8c5mr1626197f8f.44.1797319753256;
-        Mon, 14 Dec 2026 23:29:13 -0800 (PST)
-Received: from localhost ([2a07:de40:b240:0:2ad6:ed42:2ad6:ed42])
-        by smtp.gmail.com with UTF8SMTPSA id ffacd0b85a97d-4e95edc6b55sm1625174f8f.37.2026.12.14.23.29.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 23:29:13 -0800 (PST)
-From: Wei Gao <wegao@suse.com>
-To: Konstantin Komarov <almaz.alexandrovich@paragon-software.com>
-Cc: Wei Gao <wegao@suse.com>,
-	ntfs3@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] fs/ntfs3: add swap_activate support
-Date: Tue, 15 Dec 2026 07:29:01 +0000
-Message-ID: <20261215072904.15855-1-wegao@suse.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWJ1prbh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FE0A1F01564;
+	Tue, 15 Dec 2026 07:30:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797319818;
+	bh=2vEnH2b430ddfTf2uMxk0jQZ/vzxnrfovRIyHCowLh0=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=RWJ1prbhpMP3VSRVS59fh2MMFaGBA1RXUZwQYgTNMYGwlrAxHC1WTM0VfDTZgxvNT
+	 WB4T8FwyufruKqVPiLOXFoHNRUtir8VDU1RXJrlymZKvV5uWjKKNb8urRbRWMOLNAm
+	 c+eCFWvVJqNZTW6BQbncdfETzF7Xb+C1hvkTmFOjEvb+FGG66tSTyrNTwydG9lpORK
+	 hiTE9kgD32InfxExjqXH9QqgwIXFyIwtwWDfwOlcBGlN1ltDtgUtUH+zmCbzvOGLw3
+	 EiW19/NYLbl8c1NSDfyXGS2yEHKf454ymT3QuWNgak8847GGEpGI0i5y4q7MpviUtW
+	 jqMghpqSbCdtQ==
+Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
+	by mailfauth.ams.internal (Postfix) with ESMTP id 35AF71980058;
+	Tue, 15 Dec 2026 02:30:16 -0500 (EST)
+Received: from ams-imap-11 ([10.64.2.31])
+  by ams-compute-02.internal (MEProxy); Tue, 15 Dec 2026 02:30:16 -0500
+X-ME-Sender: <xms:hewga_or5j1qtTa2QPqoZXx9NgHZFku7yVt4OfXKPjNpjXwztmxiew>
+    <xme:hewga0cpilghZN3KAbAHvkc3EKAeG455O5kOlwe7w43S1zVSwcc1BY0wbIw6hP5wK
+    i7bdA4lvHyfXtYQ3iJV5E_XVMj2_dkKIPaGa8WuCrOgcmyftAuBZ1it>
+X-ME-Proxy-Cause: dmFkZTGs6ouOAABTukYtajmUZDfh4Z5vE4mZ+8i6J23VIUzdms8Q0aFzLLoMYunPiVFTbP
+    L85s36Fe12nRR5tqO7yOynFZ1zyrj6ZQR1FNNCFDtuPLwq0sK86y76BeYp8ktaRl62XY8Q
+    y02IcwsafJ5xDSzEOryld+mHVCU71mFkAdo/EhCVN2bXeGbR2xxS6WMvua8S3ix+UWzuJs
+    SuxRFq03zLHL7tSTfKji7kOBLl8J648XHj3qNccK5QedHEe5bg4SR5bGh5qlCk0inDdku0
+    gTe7gCyOzw7A4MRV072BNifeHOV/PYFzXxTdVY1fUDXGlsl4phfeKQM+n50QUlVN9rkhWc
+    +j7Of5Rflt2M6qPQzMa81aA/R9Ed/d6re+pVK3sBj17m0QknVbeNHs3Am7eVE/HxrxKwz8
+    +jCtiqDOAb7DZFQmMGSSztkQddR1vPB6oUNJtngg0HiIlMAFdMgilJCqyJyeC+0KenmsyD
+    skCYLgqiZQT00/MtKa58PnlxaoUgb9HX6eB8JW0fAWu67T1MXDXeqqfjjIU1b/uQgBN2Wt
+    0PF9YshNzMDAvM9xjP+Yzh+bEBEMp9mBNsZDrtbyMqra0njBq5XaELY077GBEHWiJ3FnUL
+    0fvXso4PopHQwDQq7eP6t0EzAR/gxDwlYmk2snkj0BwWBHAhYQBkNWEOOGiA
+X-ME-Proxy: <xmx:iOwgazxe5-wPu709WxQNm2NDVxt8wfiDrMlmnDYGGGO1vXi-uN-lQw>
+    <xmx:iOwga8OFteAM5MYm0S2nezIMuJ73QZpaj35jeb1nIMJtl8QHJ3v6fw>
+    <xmx:iOwga9or6AvApyVKrE0fu3wuX9vL5XspX_9qcJpFi45VHolmO7299A>
+    <xmx:iOwga79Rus8NIuyGROgJZwMzIhzTWlnFsiixBVJq7J0uKuIaHCezcw>
+    <xmx:iOwga70K0I_pu_aAhMdu7PqmIY64xed7wb6TTkNn-1BngGXTxbIvEgen>
+Feedback-ID: ice86485a:Fastmail
+Received: by mailuser.ams.internal (Postfix, from userid 501)
+	id EEF10F8009A; Tue, 15 Dec 2026 02:30:12 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,56 +77,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 08:29:52 +0100
+From: "Ard Biesheuvel" <ardb@kernel.org>
+To: "Josh Poimboeuf" <jpoimboe@kernel.org>, "Will Deacon" <will@kernel.org>
+Cc: x86@kernel.org, linux-kernel@vger.kernel.org,
+ live-patching@vger.kernel.org, "Peter Zijlstra" <peterz@infradead.org>,
+ "Joe Lawrence" <joe.lawrence@redhat.com>, "Song Liu" <song@kernel.org>,
+ "Catalin Marinas" <catalin.marinas@arm.com>,
+ linux-arm-kernel@lists.infradead.org, "Mark Rutland" <mark.rutland@arm.com>,
+ "Nathan Chancellor" <nathan@kernel.org>, "Nicolas Schier" <nsc@kernel.org>,
+ "Herbert Xu" <herbert@gondor.apana.org.au>,
+ "Miroslav Benes" <mbenes@suse.cz>, "Petr Mladek" <pmladek@suse.com>
+Message-Id: <b332dfb0-3280-4b8c-8fb3-0524a483a769@app.fastmail.com>
+In-Reply-To: <ayBktu4oEAfNciYw@jpoimboe>
+References: <cover.1797232818.git.jpoimboe@kernel.org>
+ <ax_LyYftvekbzc5t@willie-the-truck> <ayBktu4oEAfNciYw@jpoimboe>
+Subject: Re: [PATCH v5 00/22] objtool/klp: Port klp-build to arm64
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-Commit 099ef9ab9203 ("fs/ntfs3: implement iomap-based file operations")
-converted ntfs3 to iomap, but did not add a .swap_activate handler to the
-address_space_operations.
 
-Add ntfs_swap_activate() and hook it into ntfs_aops so ntfs3 uses
-iomap_swapfile_activate() for swapfile activation.
+On Mon, 14 Dec 2026, at 22:53, Josh Poimboeuf wrote:
+> On Mon, Dec 14, 2026 at 10:58:17AM +0000, Will Deacon wrote:
+>> On Sun, Dec 13, 2026 at 11:27:52PM -0800, Josh Poimboeuf wrote:
+>> > This is basically just a rebase of v4.  I hope to merge this set soon if
+>> > there are no objections.
+>> 
+>> No, that's not how this works. Lack of objections just means nobody has
+>> had a chance to look at this, or they don't care enough to review it
+>> ahead of everything else.
+>> 
+>> The most likely reviewer for this would be Ard, but you didn't even cc
+>> him.
+>> 
+>> The arm64 stuff needs to be reviewed before it gets merged, at which
+>> point it will go via the arm64 tree.
+>
+> Ok, I'll split the series up and post the arm64 stuff separately as a
+> prereq, copying Ard.
+>
 
-This also fixes the LTP swap tests where an ntfs3 swapfile fails with
-EINVAL.
+Since we seem to have reliable mapping symbols and a fixed instruction
+length, could we omit decode_file() on arm64, and just go over the $x
+regions 4 bytes at a time, and look for branch opcodes specifically?
+I don't think klp needs more from objtool than that, right?
 
-Link: https://lore.kernel.org/ltp/awQuj0rKcuvA5ro9@yuki.lan/
-Signed-off-by: Wei Gao <wegao@suse.com>
----
- fs/ntfs3/inode.c | 14 ++++++++++++++
- 1 file changed, 14 insertions(+)
+Having to add annotations to the code and restrict what we can do in
+assembler just to keep decode_file() happy is something I'd prefer
+to avoid introducing on arm64 if we can.
 
-diff --git a/fs/ntfs3/inode.c b/fs/ntfs3/inode.c
-index 45f894d182dd..f844a1301f23 100644
---- a/fs/ntfs3/inode.c
-+++ b/fs/ntfs3/inode.c
-@@ -2318,6 +2318,19 @@ const struct inode_operations ntfs_link_inode_operations = {
- 	.fileattr_set	= ntfs_fileattr_set,
- };
- 
-+static int ntfs_swap_activate(struct swap_info_struct *sis,
-+			      struct file *swap_file, sector_t *span)
-+{
-+	struct inode *inode = file_inode(swap_file);
-+	struct ntfs_inode *ni = ntfs_i(inode);
-+
-+	if (is_resident(ni) || is_compressed(ni) || is_encrypted(ni) ||
-+	    is_dedup(ni) || unlikely(is_bad_ni(ni)))
-+		return -EINVAL;
-+
-+	return iomap_swapfile_activate(sis, swap_file, span, ntfs_iomap_next);
-+}
-+
- const struct address_space_operations ntfs_aops = {
- 	.read_folio	= ntfs_read_folio,
- 	.readahead	= ntfs_readahead,
-@@ -2327,6 +2340,7 @@ const struct address_space_operations ntfs_aops = {
- 	.migrate_folio	= filemap_migrate_folio,
- 	.release_folio	= iomap_release_folio,
- 	.invalidate_folio = iomap_invalidate_folio,
-+	.swap_activate	= ntfs_swap_activate,
- };
- 
- const struct address_space_operations ntfs_aops_cmpr = {
--- 
-2.55.0
+
+
+
 
