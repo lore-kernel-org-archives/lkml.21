@@ -1,85 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.90
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797321580;
-	b=lJkOdxeCNfHbRrNYFsOhl+iZl1IIvJBkLslZuC3p7aVaOO+jgtO48K9981a+WmJ6VZlb
-	 3x/bRnzkFPS2Vci62JszpGJUYyNRl2SOZG+j9k3IZwlEKFnJa9ZZ0RrrlNoo9xPlPXrCT
-	 IA0058MAq/WHyapRlmqr+t76WDbYv85CmtE5oZu3kRGXcCVL4V47RUeCzGn55w6eJ9lKv
-	 +vf8LJR1gjV8kw7vQwb7saBcEdzzBx0JYOIdRGe4STeOGS0hOLUI5uVxIgwod0k9oj7mA
-	 nQz9UXhzmUvMZBs8AOfGu6J9XtwziVaEATa98ucp7FXgfkDJxXeCsGNrenCs8Xg2WIg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797321580;
-	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-Id:
-	 X-Mailer:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=j70Q30a1EY5HF0yOcxTjEhV51zkaer3ekfZa9OkswUI=;
-	b=z2lFnUq+Y1EJ0gnaS7J2kj5D7Bafe/VXZNKNzEIG3pFUwb1EoIChSIwoKMVqpN9XML3+
-	 Y3orO9gVvi3fh8FH4/LnJmZHLXTm63CdyGYP3xDlK0878GslMdjEbx7zK/74UDVGpOH4H
-	 RrPcQOJgSf+kfK+2dc2GjEMFpaDD7aBED100EjEo6g9ryD2e2hEjStXaRKNXLkmnLM/MV
-	 GSFwpBO4AEU687fsUB8q8ItMJ2J/IQnPSG7d9UE2XJRFSL6eYhi9gj/DX0hu4KGnSOyHo
-	 4bbZhn9MxZxRmmsJq9x1RvgNppOzcOyaEIpm87Jqh63qq/EU9itDcP62lJ9b50kb2sw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=starfivetech.com;
-	spf=pass smtp.mailfrom=starfivetech.com;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=139.219.17.90
-Received: from CHN02-BJS-obe.outbound.protection.partner.outlook.cn (mail-bjschn02on2090.outbound.protection.partner.outlook.cn [139.219.17.90])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.53
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797321644;
+	b=GhdyGmwq10QUHK5fnk0UiGfBqt2BXgqh+Y2OJ1vzpE8/ltBxSdEqnSL7gIPy1cn/hjzP
+	 cL7avIaJFZABLrheEpbJmbSV1i5FVtnX1VJLB7vhU4iiaLdlZd84fUoASKqgu8cbv3jgL
+	 QF++E0CM1zGSwCzkMz/QSxnp67OP8vt4q7Wyn0pbrPd9XrPcYwGt7ilxQc6Si/Ik8BBGf
+	 NC1nu2+Mq34lUzbPpv5/lgI5KgAKWNm3Qp/EkW3wBL8T1Egxaao9QenlhZjX1tT0kPqu2
+	 pNQO+Md9A1V6RUu+XQHvNpk5+u41n/g9X+aAf6yE3g9cWYdavVW6ZZERBU5cSapSwEg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797321644;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=jJL2dJyxmmQhJO8TBs0t5x3r4WD40aXDzg7HIfeHVdc=;
+	b=d71beGxnSVuFz7orz72jOGIi/mIns9SswPfhVDkyOPtPGk1TxWg/+Fs3qxbpznM8AS8s
+	 QyQmY/kqQStKbiE5n/o7FyKCmxHlOG7x/0PCRn86YHhJFOQF/XxWOaLCuiC/sXXC7JNP4
+	 crQszIEIeabPkDxtyFEZ7VBSUR54WFSwNOS2d74VMriFIwcUAKjn+BP9nSvxn7c/rRva1
+	 L1guL9T7H6DE1XX4B0IigeKJxQ/PPnIxM9qUBxwTz8E782rRajaMpCW+o+kZztJMc9Nfl
+	 lVcSLyKOgod0aWcovbXjcG8QaEZWzhWzWKpY9HqKiDN4+N8+FlfnWZlAqmTsw4nOLtw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zehajRsi;
+	arc=none smtp.remote-ip=209.85.161.53
+Received: from mail-oo1-f53.google.com (mail-oo1-f53.google.com [209.85.161.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0CB9606A339;
-	Tue, 15 Dec 2026 07:59:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0CB9606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=starfivetech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=starfivetech.com
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector9901; d=microsoft.com; cv=none;
- b=lTBQG2YlL3Mt7fKQoCdA9ytEyIju7MngCfpUaXS7SMdhjKa9F5U3cQIXDbzd1XLlQHQT4s4ug6BCtQQ2MYEKdOz/Q3DeknO9yOaz7xxbjL8TeD0x7D97B2+Ye40kmv3u7rRyI0n1yRGbLzBqV1jcP3uWksybFZ9lAaYPw5mrQ7SRufa5Mpfc8bim5xFNdH9ptFs2WRcas9fsSWuty5xk9SByD5zaQIVH55vPehWYwZzoiV7iUWSoBRlKlOYSa3alnLHR3eLCIZs4EprqgYkKusnMrqeClwi5dAJ/YlIizSYfTHWnJ/94pw1dbzOJfIxyxUMLbdcpXVfWlK7OIx1qJg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector9901;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=j70Q30a1EY5HF0yOcxTjEhV51zkaer3ekfZa9OkswUI=;
- b=W3YZBYv+kQUsoMiK8QBjeD5EXTPjQ85OWGfmZzyANdY5fq+HwqoR5nT2oD7D90fs97sHzVU0MonDdWC9YnNIvMgNECe6OXWN4S58u7517xwoUSLjJ61vjBWRPOVDiyrX4TUBvRk+IJ04xEciKWRYEEgvGuPkMQ+C0SqSl2SmNE9OtExqHTJgtbUpRpdXBxcdxTiuu//ParMBpXMC9gxRSb5Plby5i4MXkFKL9sfUjY7RRM6r4oy/1ArSBwALtSVfcB5AD4rUs8kFZkkI2qBPO1Akr679K3zdtLVlLUstI/FHtFWloEja9XnoIuGIqOlSbQ/9+ujZp3KVYsQEb0LbrA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=starfivetech.com; dmarc=pass action=none
- header.from=starfivetech.com; dkim=pass header.d=starfivetech.com; arc=none
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=starfivetech.com;
-Received: from ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:e::7) by ZQ0PR01MB1304.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:19::10) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Tue, 15 Dec
- 2026 07:59:25 +0000
-Received: from ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn
- ([fe80::d777:e23a:d111:5fa1]) by
- ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn ([fe80::d777:e23a:d111:5fa1%4])
- with mapi id 15.21.0688.013; Tue, 15 Dec 2026 07:59:25 +0000
-From: Minda Chen <minda.chen@starfivetech.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
-	Rob Herring <robh+dt@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor@kernel.org>,
-	linux-usb@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	Minda Chen <minda.chen@starfivetech.com>
-Subject: [PATCH v5 0/3] Add StarFive JHB100 host field USB device controller driver
-Date: Tue, 15 Dec 2026 15:59:12 +0800
-Message-Id: <20261215075916.107206-1-minda.chen@starfivetech.com>
-X-Mailer: git-send-email 2.17.1
-Content-Type: text/plain
-X-ClientProxiedBy: SH0PR01CA0006.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c311:5::18) To ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn
- (2406:e500:c550:e::7)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E7F1606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:00:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E7F1606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zehajRsi
+Received: by mail-oo1-f53.google.com with SMTP id 006d021491bc7-717080a2d50so331744eaf.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 00:00:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797321643; x=1797926443; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=jJL2dJyxmmQhJO8TBs0t5x3r4WD40aXDzg7HIfeHVdc=;
+        b=zehajRsiB+j5ri6JSN9oaVTQIzRxbw7BHEvtdAJJbXmS4QoI6UQFICV+XjKy3DFsKS
+         a8pz8ju14mtBJ8qwmu5NrJBmh8quHcxrhikML/e3q2JNFgSAcuzbvcI07KVouTVtOiPn
+         Hg5Rbu6FZPII4p2C4XeiLb06+W2z/zQ5okEzc5zyml4ObXt4V03pVuED1zTkvckBlxLy
+         tYsw+h5KoAOFcJtU9gCgfC2YeEyOu2orui//Kymf5EdN2iebHNQazywh7dWCPurkcNyV
+         8iQ/Hx8mus4hFdxR7U6qnC/fD+XrdsecKFy0zXFi6hF8sZTO/N2xACsGUE+I9//PJw2I
+         dl1A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797321643; x=1797926443;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=jJL2dJyxmmQhJO8TBs0t5x3r4WD40aXDzg7HIfeHVdc=;
+        b=ufGF1pP7DYiCir3lblgMAOckg1LmZW/X2FiY2PE1wusKFwMPErZRjmkQtKRn6Ki8xV
+         Uhc/kGfzIoa9269jNNVI6fZxZsFwarW1ahEtFFqvpRechTU/VCn3u5KCVPNnkWhT8ypq
+         ygjLMxi4iRUJlWPFFXYHTpcedN1xuhzzpNXKwamoRR4mxJa7bWO3Hf+JKOgBa4sfjUc9
+         u+pStNC9c1qyh4YKoOaO4NlVeZb+ke9/EswGkUGicrkxl4+BrtplBg0TD6xHMzCXrPvJ
+         5OsOlNAYmu2rSBDNXBBBf/I9sO+4+/WZfE18bJSvDOK1AnPMAcigLIkYWcKr8VIiEQZT
+         7msA==
+X-Forwarded-Encrypted: i=1; AL+hErFB1Yd2Eo87b9ObczC4ie9Y9+7Tk5yUTZH7io9qZY303jSMvEQqufcrrUUURnTW8sEFAVDz7p/TpLLCuXY=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9hEsXGaxxsiy9DS6GaZoZpt6Km2TAZRSZgGTJI5FF85LDEWUlD
+	POJDXgt07wAjKNZyQRQaNA1gukJWSsKxWwK3VjU4etfnK6zW5Cdbr9Z6
+X-Gm-Gg: AZFdTZcNJwKBPBnMHrGeijxtj+SUg2R34DnkePnUFlGJtTsv4jGbrTWzyrugUpI/7eX
+	Cm6TGnit9VX9unFjm6CWuE0nF0VdvrKW1+1tOK1MOHMY7l0JPwzSg0tDvz14mUXXD5ZulQWzzaJ
+	kfIXigWeJCPFNxZyexktPkUoSWV/eMHADZ8xg0B/W5tfJ9+dC197CltNdksTKz084KBBqA+tm3C
+	S+eAm9mXKhpcRmqIvKSQ8DACggZ3PTZY2p9OUt626e/v5jFHcn68OwhVitwTTx/Yt8v+tPBcsGY
+	MgDA+VdcE3DYJm7q7ad0k8iWtwPm6rOwkrt1yWv7ZaGaispPn5kYkeYc00tEdgrPpIyoqGMdjJ4
+	FTdlbeiyla9naZ2/c8ob/6ZLHHc42YcHiX0iGSM+KE7Lvq7zrLVXmpVozHcCRnH0tGjKFGZogoM
+	7sakkWdOUkn/TDRKna+3mgrBPE5Umk15ViEZtnHNvsKb88sJRHBdX4lbUI2+MB6U69KGJeYW3qf
+	HVRusM7sF9yEFYSfeG4UnPDSLzMMYL1sZz8ZToATP7nNX9+SgzySj6P47UViQMQn6O+fkeDpbmb
+	ISrolY2q61mkHnJx81+O7GYWdlRwi1IQv6DDwa15/XHgqZVUReaak29Lipn5IUuOrekm8/eBS9q
+	+Gyw0tT9CnqCLJe0C/Zx0LxgPPXuuPRLLaEaYXI555txykUybb4/+aB9Wd4GZdGJcnfxENii6kB
+	f43ywPhE2sl1xXeMRMAanoXS8sUvW9O/J0z0/pc5AqkibZpi9Z/c2J9VRhPd6/valW/Qe2IZR27
+	q7i
+X-Received: by 2002:a05:6820:e007:b0:71b:911c:9d6c with SMTP id 006d021491bc7-71c623939d9mr6294220eaf.26.1797321642661;
+        Tue, 15 Dec 2026 00:00:42 -0800 (PST)
+Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
+        by smtp.gmail.com with ESMTPSA id 006d021491bc7-71dfa2d0271sm1076671eaf.9.2026.12.15.00.00.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 00:00:42 -0800 (PST)
+From: James Hilliard <james.hilliard1@gmail.com>
+Subject: [PATCH 00/16] serial: 8250: fix port reuse, runtime PM and DMA
+ handling
+Date: Tue, 15 Dec 2026 01:00:25 -0700
+Message-Id: <20261215-submit-serial-8250-fixes-v1-v1-0-3bdc9adf25a1@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,136 +95,246 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: ZQ0PR01MB1111:EE_|ZQ0PR01MB1304:EE_
-X-MS-Office365-Filtering-Correlation-Id: 7b272d2a-e6df-4d23-cdcb-08df5a815622
-X-MS-Exchange-SenderADCheck: 1
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|376014|52116014|18002099003|38350700014|10067099003|260925022911599003|260925021911599003|260925021311599003|56012099006|261102130727099003|261102123227099003|261026121527099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261021123027099003|261009223027099003;
-X-Microsoft-Antispam-Message-Info:
-	3w2ErnINUsxAE09RD6bDhliuOWSni+hpxjzWNB3iBmMTrFDNwi77Kwkj8R03sWWOO2ZmBzrGJagujK5iqof3WJIIcuTZV1RZvdL1i6dawcKtacUsN2FNmMy0ruCn96s3vCrpnIInqrtvaZHv1LHsgqHkSrjonDkj7+hF/glw7T6vEAWfQvEutKGYRJyCrEIq00GTx+RYWCM2owasMc487Zpf89W0mbINCDPhXxbJ4FM5/KHq6K7GzBj5e8l5TdHSqvrCJvAvs4pAtIq49rmKLQG8cvgmif4jnt06oGoSZJDc5cU5bbTRwO2gJhEYpi8AezB4Vv6nzS2XVcae783EyzRCLL3vmkY03LlCqLCSGEp6hjpBJiC9I05qDgYgFbyrLLcxCVmtJKsjr+cUvc2u6IZyKtBtpqTKI8yrqA5JnqhJyDsu3k425l1/F6nO9H4Tm3V5UiJnpcVG8HRj7d3iVXePTIX2ArTb+faz/ailUugWGma1O1q/uz5y918Ik28ZI7BrBz4Na/S+ZA3CjbjL8LxYgiHJD9Or5wCdjdBRd1EqsWIochBvn9O1ALPLNmvE
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(376014)(52116014)(18002099003)(38350700014)(10067099003)(260925022911599003)(260925021911599003)(260925021311599003)(56012099006)(261102130727099003)(261102123227099003)(261026121527099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261021123027099003)(261009223027099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?d4CuKSSC+ChOnz1GfbqNAqFAi+DfxSDeQjAwHDvQ6W/oRubUhXiYCKucwbCH?=
- =?us-ascii?Q?qCH4yYtNHxZW/Vf9HGZm51c6b26EIPVsSikVYXkkwg4VryOhEqYjDWuE+URI?=
- =?us-ascii?Q?WIJaNVq5manBXgX3sHt/PDmHr4UDgPpsBi9gSSnWd6tcVTjtISIOi1PqBw31?=
- =?us-ascii?Q?tfG7obW0O05H01U3fOlAi07rIkGNYiNxAQp+wtOEGhy/vB5/Des2gCJ4fsla?=
- =?us-ascii?Q?unBV/fmHjEHG4U0w+eCez2vmhYedMSJEgbywocK2VsiIOd5GgOqzP6cJdPmH?=
- =?us-ascii?Q?sVSWtMhjsEx0WCQkkDIke4c5Tt3c2qbB/K3v60qTOcgxVLA39O2AVC7grAOZ?=
- =?us-ascii?Q?a5RVhlFJ8ZbbyS0BKP9IX2FsiTWHXIBaQUy2rmEo/j0LImh4BNnedWNl79B7?=
- =?us-ascii?Q?5rsqZbRHXI1+fwmOvdPhA7G+FT4fc0huWi5RqndSObOAu23S50j9Azfq/a6B?=
- =?us-ascii?Q?ClXXWA8mnqGFfMubGUhmWz4q6/8raUV3ijhFX8cJvNHcvSI7aDVgSrL/2VUZ?=
- =?us-ascii?Q?t6uglVXA2fzvb6xoHGSzkrX4e8KqoeQEE63v5nAK7yiEZoSUIM0Q4OtUS6Ym?=
- =?us-ascii?Q?AiCfKrihTA6VdMYbZN6gzvZ1IY0QJhGkyItQrORNAiOW+dl+NvkLwS9/yIbN?=
- =?us-ascii?Q?+uQRHoaIGtEIw85PMYHTUQSa0a7fKdeilqmykzi5z8XSvtE/lVKa+3wEqqLn?=
- =?us-ascii?Q?M/8eMBqdgIX5M4T0Pcs2Sa5ZS8xvycxb7GKUGTJfzY8OI5kJOJ5Lp99M3ruE?=
- =?us-ascii?Q?sGgI4o/zd2b/F3scI7FLPczoguapwZjjNCleb73OSkaGTAbv01BkI66P+rRJ?=
- =?us-ascii?Q?sJ33PViY19swWbOUfwnW3tIKe1rlJu9V7eMv7PxCe2VrH5islwxvPEtGFv0R?=
- =?us-ascii?Q?VLhwWEy7ZSgyZu0CIw3q4/tXF36J1w2tQPpfNgQ1gFq4nSU0FPhxTLiAfjz4?=
- =?us-ascii?Q?OI+LnS3Fr3rfiaAwz01YeF4NgxhTG6Nf8W7hB3hl6CG/JAOXNLgwsDZauwFq?=
- =?us-ascii?Q?5R8JZgjm4JhwLV68Ix+GpsjeNVXZVql98DRnqYck9F0wuMiNlqNma+Mcqp8z?=
- =?us-ascii?Q?Pw0kagMopq+dYXXKTs2/QoSqw+V6vmt9W6BiHDrRskOBjfqzX05vZpw7+boY?=
- =?us-ascii?Q?va2TS2px/d0ZnFwJFSLLzxq6xq0hyL/LFP6M6sMy94XKmrSVSLmYuE3hRpJ+?=
- =?us-ascii?Q?yb4s0YcLZoOI0xIwinOUnkoLbTk1Xpd+1T250FLkdDcQ5fn9wXNb+DEnZODp?=
- =?us-ascii?Q?lExb2XgCNqS4KLj0eKLvb3rUInKroHuYdgYZa/0jcsHzcNbaQ2iklImnGJRr?=
- =?us-ascii?Q?2qupp1TJhfpy4fp/zq/XKeNX+lHLIwRhQk38kQAQgwfOdH4vJgAszYPODrbI?=
- =?us-ascii?Q?gZdQn8nbmnIqrsBlFte2VwfUq7p8uokkzRIVdADnnXLEf5cZZSMqsBmyz2Sg?=
- =?us-ascii?Q?PK+gW+A66BCsSyvhgvGu38iOoAkWfHAAX+foyoCCaSgpX5U/BwpuXJRcRcx5?=
- =?us-ascii?Q?noN+goXuYKMPn4vTCYB35VEdfkWACfY0OnKI/C47sOMiYxUZ/p2l6HdUxk8/?=
- =?us-ascii?Q?tYoB37bo8a6Qz7ggF8FhC1MuS/xQx5qbopC42TftCBR5Bs72CqAGbtcfbNsp?=
- =?us-ascii?Q?wxPH0tHU1y2tEjZzFNby8ruoROls/WLNg1SZRbdCYZl3wZx+LeOLuuV9LU0Y?=
- =?us-ascii?Q?0uVfuyrtxuZ9KIGnx3wMB+dBaoS8b0YlL/oWhNQ0WtN1J8QGXF2VEYiRiUiD?=
- =?us-ascii?Q?cgbN94x/2y1yqGgbq7izCL0c4eFm4dk=3D?=
-X-OriginatorOrg: starfivetech.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7b272d2a-e6df-4d23-cdcb-08df5a815622
-X-MS-Exchange-CrossTenant-AuthSource: ZQ0PR01MB1111.CHNPR01.prod.partner.outlook.cn
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 07:59:25.5981
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 06fe3fa3-1221-43d3-861b-5a4ee687a85c
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: A/q4WkBe1mh1cMvDjdMcz7S7KqU7EyUvERNSwJ1rPflBR3V6yBd9lChPNw+k2qpJ0WJixZd6wMRMENT/z7Ev9b+mukH4B1tgH8XQ1d4xsJs=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: ZQ0PR01MB1304
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/y2NQQ6CMBBFr0K6dqiggnAVw6LFoVSgYDslGMLdL
+ eJq8vLf/7Myh1ajY2W0Mouzdno0AZJTxOpWGIWgn4FZek6zJE2u4LwcNMFeEz3c09sZGr2ggzm
+ BIhN5fcllUzTIwsJk8ZeFgUd1cKi/sKZ98m9YfPvwlg6NSeEQyCKWUUs0uZJzpSnu0Brs49EqP
+ nnJXT3wXhu/8CPYHa4sqq7lRJ84YBQuGFyIVdv2BWUsT6zoAAAA
+X-Change-ID: 20261214-submit-serial-8250-fixes-v1-96a7c37bf9fe
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-serial@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ James Hilliard <james.hilliard1@gmail.com>, 
+ Jisheng Zhang <jszhang@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, stable@vger.kernel.org, 
+ Leo Yu-Chi Liang <leo.liang@sifive.com>, 
+ Raul E Rangel <rrangel@chromium.org>, 
+ Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
+ Crescent Hsieh <crescentcy.hsieh@moxa.com>, 
+ "Chuah, Kim Tatt" <kim.tatt.chuah@intel.com>, Vinod Koul <vkoul@kernel.org>, 
+ Miquel Raynal <miquel.raynal@bootlin.com>, 
+ Ferry Toth <ftoth@exalondelft.nl>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Tony Lindgren <tony@atomide.com>, "Matwey V. Kornilov" <matwey@sai.msu.ru>, 
+ Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+ John Keeping <jkeeping@inmusicbrands.com>
+X-Mailer: b4 0.17-dev
 
-JHB100 is a Starfive new RISC-V SoC for datacenter BMC (BaseBoard
-Managent Controller). Similar with Aspeed 27x0.
+This series combines eight previously posted 8250 submissions and
+applies directly to tty-next.
 
-JHB100 BMC soc contains Synopsys dwc3 multi-port host controller.
-And export its xhci controller to host server through PCIe. xhci
-contains 8 ports and each connect with one dwc3 device controller
-through an PHY adapter. Server host USB subsystem includes
-one multi-port dwc3 USB host, multiple dwc3 device controllers
-and their adapters.
+Patches 1-5 prevent a reused port from calling the previous driver's
+divisor or RX trigger handlers and fix baud rate changes on busy
+DesignWare UARTs.
 
-The simple arch graph is below.
-|-----------------------------------------
-|Server PCIe field                       |
-|(usb xhci working in server but it      |
-| located in BMC soc)			 |
-|   --------------------------------     |
-|   |    multi-port xhci controller|     |
-|   |       .....      port7 port8 |     |
-|   --------------------^-----^-----     |
-------------------------|-----|-----------
-------------------------|-----|-----------
-|        .....    --------- ---------    |
-|                 |adapter| |adapter|    |
-|                 -----^--- -----^---    |
-|                      |         |       |
-|               ------------ ------------|
-|    ......     | device   | |device    ||
-|               |controller| |controller||
-|               ------------ ------------|
-|   BMC field				 |
-------------------------------------------
+Patches 6-8 serialize Intel MID receive timeouts with DMA completion,
+account for dropped input and fall back to PIO if DMA setup fails.
 
-The patch base on  usb-testing patch and add Thinh's patch
-https://patchwork.kernel.org/project/linux-usb/patch/81a4efa20537f9e134a82d4664acdca73528b8bb.1797296827.git.Thinh.Nguyen@synopsys.com/
+Patches 9-10 program the Renesas RZ/N1 UART with the length of the
+current DMA block, including when the transmit buffer wraps.
 
-previous verions link:
-v1:
-https://patchwork.kernel.org/project/linux-usb/patch/20260918071103.24482-2-minda.chen@starfivetech.com/
-v2:
-https://patchwork.kernel.org/project/linux-usb/cover/20261103064836.71059-1-minda.chen@starfivetech.com/
-v3:
-https://patchwork.kernel.org/project/linux-usb/cover/20261125083736.50606-1-minda.chen@starfivetech.com/
-v4:
-https://patchwork.kernel.org/project/linux-usb/cover/20261208060048.53286-1-minda.chen@starfivetech.com/
+Patch 11 accounts for completed transfers and stops DMA callbacks
+from restarting a closing port. Patch 12 lets serial core shut down
+OMAP ports on removal so shutdown cannot race the first open.
 
-changes:
-v4:
-Add new patch3 and patch4 add shutdown callback function
-to fix sashiko AI review report issues 
-patch2 no chaned
-patch1 add back "regs" and reg-names" items and Move "AllOf" items
-after "required" item (follow maintainer's comments);
-v3:
-Add patch2 review tag.
-patch1 remove contitions properties "regs" and reg-names" items.
-v2:
-All modify commit message.
-patch1: Add new descriptions and add new property branch
-patch2: Add new usb device-only dts example. 
-v1:
-patch1 and patch2: Correct the title and add more descriptions.
-patch3: Correct the get iomem code and follow the comments by Thinh
+Patches 13-15 keep software RS-485 direction changes in sync with
+the transmitter across timer expiry, DMA flushes and live changes
+to the port configuration.
 
-Minda Chen (4):
-  dt-bindings: usb: starfive,jhb100-dwc3: Add adapter register region
-  dt-bindings: usb: starfive,jhb100-dwc3: Add clock number limit
-  usb: dwc3: gadget: Add rolling back code on gadget start timeout path
-  usb: dwc3: starfive: Add JHB100 USB device adapter port enable quirk
+Patch 16 blocks late TX starts during shutdown, honors the RS-485
+post-send delay and releases the transmit runtime PM reference.
 
- .../bindings/usb/starfive,jhb100-dwc3.yaml    | 61 +++++++++++++++++--
- drivers/usb/dwc3/dwc3-generic-plat.c          | 57 ++++++++++++++++-
- drivers/usb/dwc3/gadget.c                     | 12 +++-
- 3 files changed, 122 insertions(+), 8 deletions(-)
+Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+---
+Changes since the separate submissions:
+- Clear stale divisor callbacks on removal and direct replacement.
+- Pick up Leo's Tested-by for the DesignWare divisor fix. Try DLAB
+  first on fractional ports, retry the full update on BUSY and
+  preserve the console's interrupt mask.
+- Split RX trigger cleanup on removal from replacement on registration.
+- Keep a full aligned RZ/N1 buffer in one DMA block and synchronize
+  the buffer and arm the UART before submitting the descriptor.
+- Account for completed TX DMA blocks during shutdown on both generic
+  8250 and OMAP so resume does not retransmit them. Preserve RX data
+  from completed transfers and paused timeout flushes, and serialize
+  the final OMAP RX flush with its callback. Let an in-flight MediaTek
+  RX callback finish copying data without submitting another transfer.
+- Separate OMAP removal, RS-485 timer expiry, DMA flushes and live
+  configuration changes from the TX runtime PM fix.
+- Mask THRI and clear pending DMA retries when blocking TX at shutdown.
+  Honor the RS-485 post-send delay even when shutdown precedes the
+  final TX interrupt. Keep the original deadline if already armed.
+- Consume the RS-485 start timer before synchronous TX and ignore
+  stale callbacks when either timer has been rearmed.
 
+Previous submissions and their revision histories:
 
-base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
--- 
-2.17.1
+1. DesignWare fractional divisor (v5)
+https://lore.kernel.org/r/20261204-submit-serial-8250-dw-divisor-v1-v5-1-722389dea6aa@gmail.com/
+
+Changes in v5:
+- Rebase on current tty-next for resubmission.
+- Add Andy's Reviewed-by.
+- Link to v4: https://patch.msgid.link/20261027-submit-serial-8250-dw-divisor-v1-v4-1-41714a75e15a@gmail.com
+
+Changes in v4:
+- Leave fractional-divisor calculator selection in dwlib, removing the
+  platform driver's DLF capability check and getter assignment.
+- Preserve dwlib's existing getter callback through a static wrapper
+  around the shared calculator, as requested by Andy.
+- Link to v3: https://patch.msgid.link/20261026-submit-serial-8250-dw-divisor-v1-v3-1-7dbd194e1f38@gmail.com
+
+Changes in v3:
+- Move the fractional-divisor support check into the shared DLF setter,
+  allowing the BUSY-safe platform setter to call it directly, as requested
+  by Ilpo.
+- Rebase onto current tty-next.
+- Link to v2: https://lore.kernel.org/r/20261024-submit-serial-8250-dw-divisor-v1-v2-1-032ca5338359@gmail.com
+
+Changes in v2:
+- Share the fractional-divisor calculation and DLF write through exported
+  dwlib helpers, and use them in the platform driver as requested by Andy.
+- Select the fractional calculator only when DLF is implemented, preserving
+  the existing core calculation for integer-only ports.
+- Link to v1: https://lore.kernel.org/r/20261023-submit-serial-8250-dw-divisor-v1-v1-1-f452d4bb1b1f@gmail.com
+
+Previously included in the DMA cancellation series v4:
+https://lore.kernel.org/r/20261023-submit-serial-8250-dma-cancel-v1-v4-0-e759de1839de@gmail.com
+
+Changes in DMA cancellation v4:
+- Keep DesignWare's BUSY-safe divisor setter after fractional-divisor
+  discovery, writing DLF and DLL/DLH only after confirming DLAB.
+- Link to v3: https://patch.msgid.link/20261023-submit-serial-8250-dma-cancel-v1-v3-0-d78f9e4c4932@gmail.com
+
+2-3. RX trigger callbacks (v3)
+https://lore.kernel.org/r/20261210-submit-serial-8250-rxtrig-lifetime-v1-v3-1-967a51d48f23@gmail.com/
+
+Changes in v3:
+- Rebase on tty-next after c7f84eab214a, keeping its GPIO cleanup
+  before clearing the RX trigger callbacks.
+- Link to v2: https://patch.msgid.link/20261204-submit-serial-8250-rxtrig-lifetime-v1-v2-1-86264f63cefa@gmail.com
+
+Changes in v2:
+- Rebase on current tty-next for resubmission.
+- Explain why access through sysfs does not require an open port.
+- Link to v1: https://patch.msgid.link/20261024-submit-serial-8250-rxtrig-lifetime-v1-v1-1-731b78d5003d@gmail.com
+
+4. Intel MID receive timeout (v2)
+https://lore.kernel.org/r/20261204-submit-serial-8250-mid-rx-lock-v1-v2-1-7c773895f58d@gmail.com/
+
+Previously included in the DMA cancellation series v4:
+https://lore.kernel.org/r/20261023-submit-serial-8250-dma-cancel-v1-v4-0-e759de1839de@gmail.com
+---
+Changes in v2:
+- Rebase on current tty-next for resubmission.
+- Link to v1: https://patch.msgid.link/20261024-submit-serial-8250-mid-rx-lock-v1-v1-1-2b9afdf869d7@gmail.com
+
+5. RX DMA accounting (v2)
+https://lore.kernel.org/r/20261204-submit-serial-8250-dma-rx-accounting-v1-v2-1-f84eb4abbb2d@gmail.com/
+
+Changes in v2:
+- Rebase on current tty-next for resubmission.
+- Link to v1: https://patch.msgid.link/20261021-submit-serial-8250-dma-rx-accounting-v1-v1-1-c11795914ab4@gmail.com
+
+6. DMA channel configuration (v2)
+https://lore.kernel.org/r/20261204-submit-serial-8250-dma-config-errors-v1-v2-1-fbfbd59a41bc@gmail.com/
+
+Changes in v2:
+- Rebase on current tty-next for resubmission.
+- Link to v1: https://patch.msgid.link/20261021-submit-serial-8250-dma-config-errors-v1-v1-1-c067587d1ef2@gmail.com
+
+7-8. TX DMA length and flow control (v5)
+https://lore.kernel.org/r/20261213-submit-serial-8250-dma-tx-length-v1-v5-0-954aa7c4fabf@gmail.com/
+
+Changes in v5:
+- Point patch 2’s Fixes tag at the change that first submitted both FIFO
+  segments in one TX DMA descriptor.
+- Link to v4: https://patch.msgid.link/20261210-submit-serial-8250-dma-tx-length-v1-v4-0-e955a693166c@gmail.com
+
+Changes in v4:
+- Keep the reviewed length-ordering fix as patch 1.
+- Limit peripheral-controlled TX to one contiguous block per handshake.
+- Link to v3: https://patch.msgid.link/20261204-submit-serial-8250-dma-tx-length-v1-v3-1-7a6250992bd6@gmail.com
+
+Changes in v3:
+- Rebase on current tty-next for resubmission.
+- Add Miquel's Reviewed-by.
+- Link to v2: https://patch.msgid.link/20261023-submit-serial-8250-dma-tx-length-v1-v2-1-c3106ef4d2df@gmail.com
+
+Changes in v2:
+- Correct the Fixes tag to the kfifo conversion, as pointed out by
+  Miquel Raynal.
+- Add Cc: stable@vger.kernel.org.
+- Link to v1: https://patch.msgid.link/20261022-submit-serial-8250-dma-tx-length-v1-v1-1-18cecc89a099@gmail.com
+
+9. DMA shutdown (v2)
+https://lore.kernel.org/r/20261204-submit-serial-8250-dma-shutdown-v1-v2-1-ebc7ee4852f1@gmail.com/
+
+Changes in v2:
+- Rebase on current tty-next for resubmission.
+- Link to v1: https://patch.msgid.link/20261021-submit-serial-8250-dma-shutdown-v1-v1-1-3d3ce383c614@gmail.com
+
+10. TX runtime PM (v4)
+https://lore.kernel.org/r/20261213-submit-serial-8250-tx-pm-shutdown-v1-v4-1-5047034d69be@gmail.com/
+
+Changes in v4:
+- Restore the RS-485 idle direction after masking IRQs and releasing DMA,
+  before the final FIFO reset.
+- Stop late TX interrupts and DMA callbacks from refilling the transmitter.
+- Link to v3: https://patch.msgid.link/20261210-submit-serial-8250-tx-pm-shutdown-v1-v3-1-4b7771301ee2@gmail.com
+
+Changes in v3:
+- Drain software RS-485 timers before generic or OMAP shutdown.
+- Serialize the final TX PM put with CTS changes and allow TX on reopen.
+- Link to v2: https://patch.msgid.link/20261204-submit-serial-8250-tx-pm-shutdown-v1-v2-1-f32936284ef7@gmail.com
+
+Changes in v2:
+- Rebase on current tty-next for resubmission.
+- Link to v1: https://patch.msgid.link/20261022-submit-serial-8250-tx-pm-shutdown-v1-v1-1-0e894afa3bb8@gmail.com
+
+---
+James Hilliard (16):
+      serial: 8250: clear divisor callbacks when removing a port
+      serial: 8250: replace both divisor callbacks on registration
+      serial: 8250_dw: preserve BUSY-safe fractional divisor programming
+      serial: 8250: clear RX trigger callbacks when removing a port
+      serial: 8250: replace both RX trigger callbacks on registration
+      serial: 8250_mid: lock RX DMA timeout flushing
+      serial: 8250: account for partial receive DMA delivery to TTY
+      serial: 8250: check DMA channel configuration errors
+      serial: 8250: calculate TX length before preparing DMA flow control
+      serial: 8250: limit peripheral-controlled TX DMA to one block
+      serial: 8250: prevent DMA callbacks from restarting a closing port
+      serial: 8250_omap: let serial core shut down the port on removal
+      serial: 8250: ignore stale RS-485 timer expiries
+      serial: 8250: keep RS-485 direction through TX DMA completion and flush
+      serial: 8250: serialize live RS-485 changes with transmission
+      serial: 8250: release the transmit PM reference on shutdown
+
+ drivers/tty/serial/8250/8250.h       |  75 ++++++++++-
+ drivers/tty/serial/8250/8250_core.c  |  26 ++--
+ drivers/tty/serial/8250/8250_dma.c   | 101 ++++++++++----
+ drivers/tty/serial/8250/8250_dw.c    |  98 +++++++++-----
+ drivers/tty/serial/8250/8250_dwlib.c |  13 +-
+ drivers/tty/serial/8250/8250_dwlib.h |   1 +
+ drivers/tty/serial/8250/8250_mid.c   |   6 +-
+ drivers/tty/serial/8250/8250_mtk.c   |   3 +-
+ drivers/tty/serial/8250/8250_omap.c  | 112 ++++++++++------
+ drivers/tty/serial/8250/8250_port.c  | 249 ++++++++++++++++++++++++++++-------
+ drivers/tty/serial/serial_core.c     |  72 +++++++---
+ include/linux/serial_8250.h          |   1 +
+ include/linux/serial_core.h          |   4 +
+ 13 files changed, 580 insertions(+), 181 deletions(-)
+---
+base-commit: c1bfad76b83cd66f588688f3bed274c497bd9677
+base-tree: https://git.kernel.org/pub/scm/linux/kernel/git/gregkh/tty.git tty-next
+change-id: 20261214-submit-serial-8250-fixes-v1-96a7c37bf9fe
+
+Best regards,
+--  
+James Hilliard <james.hilliard1@gmail.com>
 
