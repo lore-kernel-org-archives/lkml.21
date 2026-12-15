@@ -1,131 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797365736;
-	b=dHWmNDuJwbGbep94SEJhVLJ10bj5YGGHUArooSjlaqWkhZOfE4bSyXlKwm25wT7qBefZ
-	 9aPYfcmlV7bZViY2gTz3uejgY9sbSwtl++z8ifLRPLvS0PU7b0yM0bTDyAShvsUP4ioPe
-	 PUwkucdTrgbnl7IVdnI3Wajtgu327mFgjLPTw+XsCqKQnCnKiani75D4/sEB4B0pzpChY
-	 VYZcrvu1l+64JiVhnBu+A4w745k7t4fFuxF7Pkv8b72+dlmdooCE2wgpWsuWfIp/72w0t
-	 gDnCy5BHqV/ArTtK1EbsBORBw9dpPLsMOlKWB2USN44YnXtRbax0cKHuu390yMqITkA==
+	t=1797365759;
+	b=oVTcBZtcMWxvLn3WDKZ7tO2SA1yJz9YwHvpnRDKi6lLe5lMztxplduNTLzjrSj1B/DZI
+	 xx42LOLmU1KkMmlkfHXWDLv5AG0Y2NNb6kGKsT/j78gd7jaDC0GMql/tT1CaeiJG3ZwFU
+	 h8sDuB0bX+KLyhRPIOallmB/dJMoZlp7ZyYx7fJS8R+UX4tMebJ0pfam/04zG5SBhRHVs
+	 aPI37MgADQjfMsND9fxhqLgEO5gobsBJ62v7SrFT6y/gBtkr435Y/ue2dEoslkbh3ziH8
+	 So+gRYu9WRimq5hKl9rnqEq2sngB7Yc14/TI8KPdMJuAR5REarzkKD0LK21Q5XJPUXA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797365736;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:
-	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=sfoTdBx7crHx4uwbnBDsfKtdw2Cw3BKa2Z7CwSSEBTY=;
-	b=d+fbPOmhzIU11CvWzy/k4AZvSSWeV1EHBlEY0n6oh7d5PsqvdOrI4BewByTLLG1b50E6
-	 VpUJGr3MCCcC46eHFO57nZA9xxRseI2RBSIXU9SujqiXjbR63qimnW8T8MGUPVsKF+QXr
-	 ftDFCNGRnDBbeRKBtGNe7DUZGydlR65Z55gjzWUTj2OHwQ7YGfSSJryWLVVyDmyMq/Eou
-	 xI6/tPZven/tvnUntyzZVKuplHiVUqYaETXaG7X0vc3WrzsjyLRGyxxQvAIDL/mv/Xq0v
-	 u6StlqaeL4gF54li75+tXaEaVXckPvuxj2WPpp7PQc1pfkJon2WxftnTaPE6QI4av/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797365759;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=oaW9UAHp4Vzl1FDFXnRYg6NPZyVhpYtU8VbhaBuYKm8=;
+	b=IzQ4nqaIl5Rd5RskNh/sXdZOEItvz+dhp3uF9YRVSUfqekhqPFhV5rsHVGvLKG2A7alo
+	 iMxqnHHV1BOX2daGsoRai7UcJiVQnNBGAuNMXsb9jskcYlZ3E6+4SQSIgcY3KxuiXFIxc
+	 0aBMdBPVGh7ZkSBg192/QkuFd/gKHO9qeNxBQ/gH2PXcptlbilbl/rjlY/FW5ENaPHLdo
+	 uLL89NLbI51ETznO3AlDfhI4pbq4J0tFpw07YS4oZy4sjOzPnpZ4cyZ2GElGimotSpYqs
+	 v2ZAZfuHsESZ3z7TFKqUHUv3hntlwD3J5TDRBgOZMut/PRvmYqIPP1v8j2ezkn9Jafw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=shazbot.org;
-	spf=pass smtp.mailfrom=shazbot.org;
-	dkim=pass header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=gqjfhBqP;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=p3mnGqkP;
-	arc=none smtp.remote-ip=202.12.124.151
-Received: from fout-b8-smtp.messagingengine.com (fout-b8-smtp.messagingengine.com [202.12.124.151])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aMZLKMGg;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82CCC606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:15:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82CCC606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=shazbot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=shazbot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D85F4606A31D;
+	Tue, 15 Dec 2026 20:15:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=shazbot.org header.i=@shazbot.org header.a=rsa-sha256 header.s=fm3 header.b=gqjfhBqP;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=p3mnGqkP
-Received: from phl-compute-08.internal (phl-compute-08.internal [10.202.2.48])
-	by mailfout.stl.internal (Postfix) with ESMTP id EFBD41D00095
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:15:34 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-08.internal (MEProxy); Tue, 15 Dec 2026 15:15:35 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=shazbot.org; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797365733;
-	 x=1797452133; bh=sfoTdBx7crHx4uwbnBDsfKtdw2Cw3BKa2Z7CwSSEBTY=; b=
-	gqjfhBqPW9rTq6+ErYQqBPknNjuYrjHhMcYMY9l7dB1l2x6I3ug/wza5jTFpol9j
-	HPXv5JKO8D5Ef/Rf1FeP5GUPxRMSHBun4Cv8EOHXx8SXZKHQTnSMvDbIEfwD5U4s
-	Tnoiewm/pOKh2vzi49gzTBq212CS3JcUDOqZUFhnt0eLqVKPYq41XQv85JO2S43c
-	VCElI8fSDarIdQjmRlw4WnF9DS6LDrhk/DpwOgdj0Z11hySl52f67+LaWUhR1y7f
-	yz9DCRLZsIzjnKUJn6td3twaahMsaf/0inhpxZq2KEHgIBjsmSHbhVLMB2CmZ64z
-	b3941sP466A72p9RmBbraA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797365733; x=
-	1797452133; bh=sfoTdBx7crHx4uwbnBDsfKtdw2Cw3BKa2Z7CwSSEBTY=; b=p
-	3mnGqkPuZkUuR4N8URE8sAAm4Bk6PxCH1qkfiQqU7Pkmo2pehikZ60khZtrAtLjR
-	JU9rZVPOd7uf3VfWYUJS5mOMTkIGJ/6JwwYvvh7+Yi6fFBeXXQmPgPgk2/xF8zur
-	WqVZ/Kc3EMzfIP2lPG4Ruh0NtcXSU0cPU5Pm+qr1mrUzqinmpYI+H4onWmSXZC6r
-	YyfKzNK9jD7MTFuNjXZuihzc2amPG9FlXGkGVsIxz8RIBbG39JZ7HO8ohnMWo8vt
-	NXkChow4BLeIfVOayYPxRLmvR92l2m6H8rXR3n+1flDYKl/NoppZbVaCl+uvt8h5
-	rO2W297gl3tQVxvaPEXIw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=shazbot.org a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797365733; d=shazbot.org;
-	mf=PGFsZXhAc2hhemJvdC5vcmc+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:VjrPBsvAu+6zOPYHduu7vEuAcJaS9Mfkjf24GOxEouRJb1r
-	ma03aa6Lg5AMjpnMunwxBPiF3hTTDrphDuLLLV4FmccHLJVtEdCmGuVibD+0lbSY
-	PBhLN6vGYzMvw8xwm3Kkx06zuGtauCMxFxHgn+qRyCAXBE+PmJLn0DGCZXqiQSkk
-	kMxGEbWbfhTNXEUJSRX9uWueGubvz/eD5HNvfGaDSq+xVV46/hS2ilT8HI8tcDdp
-	RKYHtCzR9aFR49Mhk+H29E5CobVMormbIYEfD/jDtIw31B8bVckk0lZbabbhfk68
-	b2jd9TQVK/8dGWgtxPcpRfMA+U3BYJnQEQQaWzQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:UHVhRMFQNFnV/6LNX53POWreJzdGHHIcukuvhAOm2YQ=:yxxY+o8w1fJCqvAs7Z3WY/add0TDovnkYXPapgsICTY=;
-X-ME-Sender: <xms:5J8ha2GgFNbVXhnqUdEoPQZZnN_X3KuVPYzH2X3Gwqpn1to7X4VAjQ>
-    <xme:5J8ha90OuQs9392__qsk82UMu1w6Nrq5Psqu0H2vtardxWT3mr7XxrMceXiR1oF7Y
-    y5spdkyDNyZCBJU1lyPUy_ZBrXvvbWk8CiapoxLsyoiFUnkU_zC6UI>
-X-ME-Received: <xmr:5J8ha-LsyzMfYX5jFYaxqHpVY6nLkJLfPreJezMkq17z9XVfYbNG1vOdOvDK_Q>
-X-ME-Proxy-Cause: dmFkZTGVNQu2bUPlCZRqghHzqMJE7A33f1YGkX2oMKP5TQ7qqXGx8J6NfurCwyqvGl4ET2
-    Q3jrzejLdi9nioriFnbzJWSn9rc4KwopL4zZGLh9QBNZPclF2ktqfNUdFO3pK15ztYBdGY
-    CyidF3+PcPop2owsrGghZFl+0/kF1ivgV8lksW+iMEimzBFpwybDZs5MpGQM1us8ztUrhY
-    COiWTZMOMtQK2KmxhWXKpO6L41psu8HBgLTVFBmE6XbY7dwsmjtC/3C6UZm3GZRma6i0lI
-    iuW0vEJVBYzCqXJaT0RJOFP2OJTLi5LMPovNaNeQrh1C8D9UqfGvIw8WOJMaJxa2yyRKG3
-    OLOYdnEDS+WcxVn5dCv3sUrb/G++hgKBYboEH+TKuEy0hvjf/weUeiep/E4vfigF9sefBQ
-    zh6oqrjJkC6bGVMuphpiAFAgkAaBToqlm8qAC2TRPSWQd4OU6SNBP8RU8Tjh7qsWsbFrYk
-    z1KBiVR0lT5l5G9p/sJKuToipceZIklE9hGqw+5x8Odcnnq3Udz6tHxSAM4rL3TG4U6meR
-    358Tysv5qlQi3oZosNAC0QvlLYjIq80vMwlOGK0OM7vIk7J4jDuWjLP4OS/wNO+DUgMIBh
-    wnkn/OcnCmIK3xtliSIDCGo/PadLIUjgSOBeuzAm4P3N8aBM62WvO+iAyCPw
-X-ME-Proxy: <xmx:5J8hay00qa7ZS2GTah6oOJ1nCSt7r_uBsD3xz2HqkbGLE4zr49tJ9w>
-    <xmx:5J8haymIVfx7NVt6Y1XyixxvU7nN4MR3J2hY3jna3GhpS83ewe_u1w>
-    <xmx:5J8ha9jCUfoQz_fQRgRPpN4kfzoleN2XGqSmnQFwdo57bEMfS02ggg>
-    <xmx:5J8ha5RTdcAvBae6lblVhe4W_5GqjausjX-DvLg3gLq1ZZjrQvOUgw>
-    <xmx:5Z8ha9-c_Ag2oZATcvd-lr3qWHxNJXPBkyh4IWLRyNwY-4aw3vhp_IDj>
-Feedback-ID: i03f14258:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 15:15:31 -0500 (EST)
-Date: Tue, 15 Dec 2026 13:15:28 -0700
-From: Alex Williamson <alex@shazbot.org>
-To: Christoph Hellwig <hch@lst.de>
-Cc: David Matlack <dmatlack@google.com>, Jens Axboe <axboe@kernel.dk>, Josh
- Hilke <jrhilke@google.com>, Keith Busch <kbusch@kernel.org>, Sagi Grimberg
- <sagi@grimberg.me>, linux-nvme@lists.infradead.org, kvm@vger.kernel.org,
- linux-kselftest@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-kernel@vger.kernel.org, alex@shazbot.org
-Subject: Re: [PATCH v2] vfio: selftests: Add NVMe driver
-Message-ID: <20261215131528.1c2ac29f@shazbot.org>
-In-Reply-To: <20261214072131.GA8257@lst.de>
-References: <20261204015203.318020-1-jrhilke@google.com>
-	<20261204082456.GA17602@lst.de>
-	<20261204091115.6a24dd76@shazbot.org>
-	<20261211161142.GA26447@lst.de>
-	<DNI4AKYE1PJ0.31TGFTR8ZY1E0@google.com>
-	<1d84211d-e593-4e2a-9c46-6241ae889c48@kernel.dk>
-	<DNI4ZZ9P0FC7.1U8ED3BZ4FCMD@google.com>
-	<20261214072131.GA8257@lst.de>
-X-Mailer: Claws Mail 4.4.0 (GTK 3.24.52; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aMZLKMGg
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7F7A81F00936;
+	Tue, 15 Dec 2026 20:15:57 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797365759;
+	bh=oaW9UAHp4Vzl1FDFXnRYg6NPZyVhpYtU8VbhaBuYKm8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aMZLKMGgGnhgDmj99TRNNlQqMIMXMKweSej9zrJet+tXa5T3x/u3EcFqBzs56ndsN
+	 ycjLC+daMEvfZbwOMaeJB5DO3SLAsHsPhVvLCXwaGmCTc4D8wmAzxp+T79m8TvoYhb
+	 NSAWPEdVdLOoehF7E5pFkf139HZa+69qgKCoJ5jU0rgiIfmlRpIpu2XeCtxv7bHMlQ
+	 ZTtao2Y9oV50KjRbXEWNvdHIwJpWfjr4p0IJOU9yQ1s78VW0qjcv+L16kP2AeepUU8
+	 RcmWdhDuTUSEgKxsOZjrqbWw2VklMTOg+ubLaPz+8lZ6w5ja0c0/iMHzsBt4/7ltyJ
+	 mZxF9Ft3n5Ccw==
+Date: Tue, 15 Dec 2026 20:15:55 +0000
+From: Simon Horman <horms@kernel.org>
+To: Bilal =?utf-8?B?WWF6xLFjxLFvxJ9sdQ==?= <ahmetbilalyazicioglu@gmail.com>
+Cc: netdev@vger.kernel.org, David Heidelberg <david@ixit.cz>,
+	oe-linux-nfc@lists.linux.dev,
+	Luiz Augusto von Dentz <luiz.von.dentz@intel.com>,
+	Kyle Pepper <cochcoder@proton.me>, Jakub Kicinski <kuba@kernel.org>,
+	Krzysztof Kozlowski <krzk@kernel.org>,
+	Johan Hovold <johan@kernel.org>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net v2] nfc: nfcmrvl: free skb of deferred TX URBs
+Message-ID: <20261215201555.GZ192805@horms.kernel.org>
+References: <20261207082901.75050-1-ahmetbilalyazicioglu@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -135,56 +61,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261207082901.75050-1-ahmetbilalyazicioglu@gmail.com>
 
-On Mon, 14 Dec 2026 08:21:31 +0100
-Christoph Hellwig <hch@lst.de> wrote:
-
-> On Fri, Dec 11, 2026 at 11:06:17AM -0800, David Matlack wrote:
-> > NVMe is a standard PCIe device that is present on almost every modern
-> > server across Intel, AMD, and ARM64, and supports both DMA and MSI-X.
-> > Without it, most bare-metal machines, especially AMD and ARM64 hosts
-> > without Mellanox NICs or NV GPUs, simply can't run vfio_pci_driver_test
-> > or KVM's irq_test at all.  
+On Mon, Dec 07, 2026 at 11:29:01AM +0300, Bilal Yazıcıoğlu wrote:
+> While the device is suspended, nfcmrvl_usb_nci_send() does not submit
+> TX URBs but anchors them on drv_data->deferred, so that
+> nfcmrvl_play_deferred() submits them on resume. Until then the driver
+> owns the skb in urb->context, which is normally freed by
+> nfcmrvl_tx_complete().
 > 
-> The kernel tree is still not the right place for this.
+> When these URBs are dropped instead of submitted, only the URB itself
+> is freed:
+> 
+>  - nfcmrvl_usb_nci_close() and the failed path of nfcmrvl_resume()
+>    discard them with usb_scuttle_anchored_urbs(), leaking the skb.
+>  - nfcmrvl_play_deferred() frees the setup packet but not the skb,
+>    both when usb_submit_urb() fails and for the URBs left on the
+>    anchor after that.
+> 
+> This driver was based on btusb and has the same leak that was fixed
+> there by "Bluetooth: btusb: free skb and setup packet of deferred TX
+> URBs" (in bluetooth-next). Commit 8a4d480702b7 ("nfc: nfcmrvl: Fix
+> memory leak in nfcmrvl_play_deferred") already ported the earlier btusb
+> play_deferred() fix to this driver, without the skb.
+> 
+> Add nfcmrvl_free_deferred(), which frees the setup packet, the skb and
+> the URB of every URB on the deferred anchor, and use it in
+> nfcmrvl_usb_nci_close(), nfcmrvl_resume() and nfcmrvl_play_deferred().
+> Also free the skb when usb_submit_urb() fails in
+> nfcmrvl_play_deferred(). nfcmrvl_resume() calls nfcmrvl_play_deferred()
+> with interrupts disabled, so free the skbs with dev_kfree_skb_any().
+> 
+> Compile tested only, with W=1 and sparse; I do not have the hardware.
+> The same fix in btusb was verified on a ThinkPad T480 with kmemleak.
+> 
+> Claude Code pointed out that this driver shares the btusb leak. I wrote
+> the fix.
+> 
+> Fixes: f26e30cc6b50 ("NFC: nfcmrvl: Initial commit for Marvell NFC driver")
+> Fixes: 8a4d480702b7 ("nfc: nfcmrvl: Fix memory leak in nfcmrvl_play_deferred")
+> Signed-off-by: Bilal Yazıcıoğlu <ahmetbilalyazicioglu@gmail.com>
+> ---
+> v2:
+> - Use dev_kfree_skb_any() instead of kfree_skb(), as nfcmrvl_resume()
+>   calls nfcmrvl_play_deferred() with interrupts disabled (Sashiko review).
+> - v1: https://lore.kernel.org/netdev/20261201072922.16127-1-ahmetbilalyazicioglu@gmail.com/
 
-If I'm not mistaken, kselftest exists to provide unit and regression
-testing of kernel internals and uAPI interfaces.  That's all this is.
+Reviewed-by: Simon Horman <horms@kernel.org>
 
-The driver here stops at the minimum necessary to issue DMAs and
-interrupts.  Nobody is trying to make a userspace NVMe stack with this
-driver.  The device is simply the means to exercise the uAPI
-functionality, with real DMA and real interrupts.
-
-Until recently, testing vfio-pci had relied on having physical systems
-and specific hardware to exercise each interface.  Even with such
-hardware available, this has been historically restricted to broad
-functional testing through things like SPDK, DPKD, and QEMU.
-
-These vfio-pci selftests have unlocked unit testing, where we can
-sequence specific scenarios with real hardware, scenarios that have been
-troublesome in the past.  The igb driver further unlocked that we can
-perform that sort of unit testing in a VM, removing the requirement for
-specific physical hardware.  The NVMe driver here continues along that
-path.  The physical device is even more ubiquitous than igb, there are
-emulation models available, and eventually it will likely allow us to
-test p2p DMA and migration interfaces.
-
-This driver would (and should) be better characterized as "a vfio-pci
-selftest driver for NVMe devices", rather than "an NVMe driver".  The
-description and purpose need to make that clear in the commit log.
-
-There's a proposal here to link an nvme header from the NVMe subsystem;
-that can be dropped if it's an imposition.  Otherwise, I don't see how
-this selftest driver infringes on or contends with the NVMe subsystem in
-any way.  From my perspective as maintainer of the vfio subsystem, it
-provides a useful and desirable mechanism for generating specific
-responses from the device for unit testing.  It just happens to be an
-NVMe device.
-
-If there's a line between an acceptable kselftest and what we're trying
-to do here that I'm not seeing, please identify it precisely.  Thanks,
-
-Alex
