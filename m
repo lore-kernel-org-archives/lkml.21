@@ -1,100 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797341771;
-	b=UWYpe2bBMHw+1o4+k7/Gn2gSoZ8KxhnwW3+nEvVdI611U8hEJ6PlVIhIlrXrcUQvAwcn
-	 mMwmWuGDMROxxxbSY+AH7DxqiqSS04luH7yR+jsJOqYL/97UrtQ+J3IoqXLLrk9YdSgMc
-	 C5Rata78p+Opr3doLW0UBpz3HTKlRgGlEf4nrqt/WQjoM3tBNQjPvxgqZ+0qusSUL94Om
-	 xiN3WH1Q9/YKNSkoKunAYXcbhemRQdT+HBSL1zg8k++W7/FaagMKQNNYLo5ZG4EuE0MfA
-	 S52zCDeSyP1+awl3JxuPal+1rAM+7niAwz+enReMpwkQ7xwneES0lapuhNKiyBwZmqA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341771;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=KgcwscjvSBm8+ZJzyQukJDoS4Yu5NENWsiawx08mOcA=;
-	b=Gl3onTPpdXHQnFvdP6XnfhzjsIGXiXyKDOX7vCeza5e9YwgnYuvW6jIkp/izSETxwutW
-	 Ny9DgIInpQqFEurST9kve5JE64qSzR+qEASGxIUSWFz7oareEPp7hbhP1Djoq1Pui98il
-	 pE852UjW3lF+5fpAvtX/K4gnSoKFa6tYUcgpuYvFbBm8kRu4uowKNwzGHS7b44shoNGJU
-	 VIoS0O/RBiJwCj2O9du5g/dTnaipJEc9e35T5UNQkZwKWsNaS8Gef/G4RZPDSTeN9ROTw
-	 e9Plgs1s0qIUHWf0HLYT+/5BzEX6+lClkuxFvfMzTJZLnUYQ2d5aHvs92tstez+21Jw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tBxGxcXv;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.45
-Received: from mail-ed1-f45.google.com (mail-ed1-f45.google.com [209.85.208.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797341775;
+	b=RGWG+JNufaN2TwcN7MOmMxHIvGDc29ux1oiGaBHQmfSP0+0PsJ/pBHMEBXzE500Uf/Cw
+	 1WCD0JmSDAHPubznMiXi8shi0huf+4Y/HH7SBi9x7IJVXaScduu+FlbVS44tU1IiDWVmV
+	 zOx0V7K8FqegskrlbyUgRtFIMbzEjZxsu1tksBAhbja24CehifUKvkoe3zwgvxOELz8rN
+	 +NsMrKP44J2GPjA8sRlum+XK8DEHy5LO73QUPggSFIDnKsZZLG3FSMokJXRSPJAsM1fl9
+	 YjRdwOOXopJfkZvjYUXZpAouV2Qea1kilbMgtkId+LAHwyxpsAHsEFyxX3kDtrFDAZw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341775;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:Date:Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:Content-Type:X-Last-TLS-Session-Version;
+	bh=I6QU5+MX3aXwxY+yFwMLniHHnxyoMhaGjwBPKgiVhLA=;
+	b=GjK79vpNqQ1QCsF5NAP9G52OvJqdY54VRmXlCmxhA4wH5SkxTvOhY+yWCwa3QzZXLBmR
+	 Oq55tQ7hwZDfyxwMecva025ZTNOqcU0/bU9CD2RcAjTnjEmCpjV1FAFQaBPHY5uTJ6Dlb
+	 dZ+rOahpMLdiS2qynh8O3nn1asakhu9QnQZKdb5ewk3/4o2Ev84zyyZ4fzA+IZ4i3FbaP
+	 W2M7TFUM0pb1Pz8aqQ2YwTUtxcT3GDNzqgvwQgt8j/Dnf2/gyWdz5V0FntbxxCTOKJlKA
+	 V1tfpbbwfxrWVEGB62LnqNnD5OYyrtkDStji1aw5NiDGqtebRAEgLAwoOE94NW5XPXg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="P+w6/BcL";
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0E19D606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:36:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0E19D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5716606A32D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:36:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5716606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=tBxGxcXv
-Received: by mail-ed1-f45.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1cbso1936589a12.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:36:10 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797341769; cv=none;
-        d=google.com; s=arc-20260327;
-        b=UFFMr5uv9tp6nJXQnqdYiw1bqUNYw3/IwmROEg+3+DD+YU7kGmKoC8rr7Q/cbyLXzN
-         pzksWz+QByOpvZaZCP6zZ1d8FhxvrEXZlDcCtnUA7FchETHzni1OxtzTVyAVPedxwEcr
-         EZaeg2AkaRFwad1NU36cHKCm9qjtsPFRe6Dj0rLMgt2XXfvDNus04xIsNlKJMEdRwdJE
-         KRagoswkgTRBv+uidENheYP4I3YQKzQAx4b8m7PD/Fvi/vSzEloHjDblYzP311Jzi1hq
-         9s8L/IP+JQkQZNhyCc3uCDFuvcSADChQ/bP//QEloxFX5KBOU1DRRONT3IcKGhKCOPwp
-         WAAw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=KgcwscjvSBm8+ZJzyQukJDoS4Yu5NENWsiawx08mOcA=;
-        fh=F3clouhhUq5fC8nOj0maZJ0yPma1Z5o7KjQNn3TRy+4=;
-        b=ZX92VvusTqWseamXJ7KFXjWPTugh/E7dDUBdf2WX22hR1M0x76PROqybWnDeZUV/6L
-         fdl25X8S2VwUDwtvDbrhvHo0KoA8rRVYeFyltmWny2l8RYsOolp3RQ9fda74RX2N6BQ2
-         Zmf1oR3mX8qggYb5iT3FDXveFTcH9fIwNpAxw8YHeiIpI91CYomw/NTyE9bbdYoRmpTa
-         NTcU+iF0uu2JeH59EG/KbCpH4HFyUrk+eKeibIJJPZJ4Aj7eIPnG1UueOsr6RR2uqPvQ
-         WK+AWQf+Cg8LtlCGcY+jUFk+BFhCDADaH6pbvrSjWUDP2gU0SYyjyAaL+tKViHHVgXdR
-         aeaA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797341769; x=1797946569; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KgcwscjvSBm8+ZJzyQukJDoS4Yu5NENWsiawx08mOcA=;
-        b=tBxGxcXvRFplS1wxS6DwSVahQ7iDOihq+q5hp7beENNfX0QNF2IpwWXR0sRWOzjw5a
-         nohvnFVmrrdriIwclV7frLm5ezNMwYg/79BzELfpEzIOLO8dq3loZGPxM08Mvn7Hngd3
-         ZwWihiFl5+IKlKIg7JcHBbIgczIAlWTyOx3mvlehdrRghHNbi+pQg0h4gklypRoqkNd2
-         Uls8ekAEjoR0wyF8Xrso9UuW7NFPLWpCM0+MguilKlq8aNDwYDlua79Gu7jCHw2nR/3Z
-         FBZcwNJNHupLXTx+1dwE/BpwL7FZx4ppM5QpGZbbd7GkuASEEWYonmXlhwU63cokMrn0
-         tjSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797341769; x=1797946569;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=KgcwscjvSBm8+ZJzyQukJDoS4Yu5NENWsiawx08mOcA=;
-        b=vsmP2eQ3HbQV0RinFksH4aH7tNFJPWahr3y13JwqgokLSCCeiRU4iwE55wNX8AmQ2a
-         9Nc9LpOlH5FF83LguamFpa0laebF2df+sVOLtYlSzBHH7+JVtpDSWsxhIrprVWfqWPDk
-         5lRyU/uYPfFLXaunlZloSMhRGghEuW6RIK49hBcall9+EIq4/9LcXQ+umE99UjNwQ9ZS
-         anL4IgPseHYF1g2OahE1bIyeqKBVuqi2naFwxkl+SEc0oN9ljgBL/oClWLpWdBNZCbk3
-         DILGzQSTN3FPlcstBf8qYyY451X0jyrMykFnnAzkuXUYQ/7lnHjM6KrzxDiWZVo7rc0P
-         XvJA==
-X-Forwarded-Encrypted: i=1; AL+hErECaWNrRb7ljuH9gWhNTBDaGf4IHolIRyUqGTrK8fo9nEDW6nRfWDtYTC+4Qh7S1eLyTwiI0CO1LwmuD6s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGeo0tMVx7dXNG7aYQ2w0gnolQHrtIzusb0/IcSZP3nJtze1b9i
-	9StWq+Ikeb6D8dG5RN61CNxp5qKXLLaw9nMmBeMd8twkZHn8vOUKmhvvT2u0GL4zgrcHxCh43IZ
-	idQ5cmZ/KR37dDZeBBydX8eFFpsSiYLZroQeg198PMg==
-X-Gm-Gg: AZFdTZdO8AnsZOcko7DKu4KiFXkfMRpIblltEbYkFMPWfp+oubKovMXJOjhm/vwAwfL
-	sxhHC5ZudhwTYJai41LAnEhSvvYCiS9PKf6VhwVu2nenNhFX3fGpuNJB73qrIW9aeXwlqu801CS
-	ftaRODU4dYbVXQ1+Jq8Huwd3WdwAtqQ/exm8031NmwnQ35s2G1JlkpLNa1UHqG6arVrlCjrVJlV
-	oePSMshpTzljR3G4NVeleUIzljvyXm2zDl/1hvV2+fP6rhxsbWBg9+3t1i0RhnM+QvNSvVc0bi/
-	WPeymjiHQEjJ8VbUpRTdY/BHec5Do+ERGmRrtur9Ol7EU+02puw5sP5M++/TZdYpwfLO9GUscpU
-	swQY/bEE/MnVoUK44Ii1nsf85PWBSkA5uCSg1fZbFj2xYrryPLxbRWxe9opy3QJ8IaGGVIJ/WeU
-	3R3MGeaP5xPGIyng==
-X-Received: by 2002:a05:6402:249e:b0:6b7:8b02:726e with SMTP id
- 4fb4d7f45d1cf-6c7c9ef6ff9mr1711795a12.18.1797341769335; Tue, 15 Dec 2026
- 05:36:09 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=P+w6/BcL
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 04E551A1AC7;
+	Tue, 15 Dec 2026 13:36:12 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id CDA3E60080;
+	Tue, 15 Dec 2026 13:36:11 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 2B67C103C1BAB;
+	Tue, 15 Dec 2026 14:36:00 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797341767; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=I6QU5+MX3aXwxY+yFwMLniHHnxyoMhaGjwBPKgiVhLA=;
+	b=P+w6/BcLE2rpZx3cNfDOs1AwneN1UIe0bebM4KBhLx3VxM57g6HPl9+tfOw0mcTizJ5kWE
+	HsRQWnDFyad7hpwbReZQuZJLcXBUD/WyXVxyjFq7lwHqSz9SdgPsEnKzFgW4DwX1/maYLz
+	yEwTEC4ps+eJQdfZJW6vZD37XkyvcZjR0J1Ig7H1xUZ8Xy66Rw0TvHZ5pFDgBmCmcfa3Yj
+	7TaOtoJNYEs4TK9DJpXlPI6MSuw/L8el4laJC9/iDWhTTSTl6189+4o8g99qwJTs3MtjaF
+	AuQMxTCEmQqX6KgurQpttXVtARUK76aP0TuxH+i3tbCtopWqeF3N7f1T4fR8hw==
+From: =?UTF-8?B?QmVub8OudA==?= Monin <benoit.monin@bootlin.com>
+To: Conor Dooley <conor@kernel.org>
+Cc: Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+ Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ Jun Chang <jun.chang@metanoia-comm.com>,
+ Thomas Petazzoni <thomas.petazzoni@bootlin.com>,
+ Randolph Sheng-Kai =?UTF-8?B?TGluKOael+iBluWHsSk=?= <randolph@andestech.com>,
+ linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject:
+ Re: [PATCH v2 2/4] dt-bindings: clock: add Metanoia MT2824 CFG gate clocks
+Date: Tue, 15 Dec 2026 14:36:00 +0100
+Message-ID: <VtbeW-xmTXWCfvlE6LK4cA@bootlin.com>
+In-Reply-To: <20261215-morbidly-work-6c7e47f96967@spud>
+References:
+ <20261214-mt2824-clk-v2-0-ef58d51270ff@bootlin.com>
+ <20261214-oxidizing-jujitsu-51c2ab687cef@spud>
+ <20261215-morbidly-work-6c7e47f96967@spud>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,93 +78,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-6-vincent.guittot@linaro.org> <ayExeq9UAtv8jdDf@scheduler.schedules>
-In-Reply-To: <ayExeq9UAtv8jdDf@scheduler.schedules>
-From: Vincent Guittot <vincent.guittot@linaro.org>
-Date: Tue, 15 Dec 2026 14:35:57 +0100
-X-Gm-Features: Aa3M54pF1-5ATgT41EY8np-CJN3QqscH8kfwDAjAHjtFmZnn6VR163ZcVA33ssU
-Message-ID: <CAKfTPtDtcNx2_teK9YWRk8E1j3w2KNjqNvU8iHDfoacYHeNg6A@mail.gmail.com>
-Subject: Re: [PATCH 05/20 v4] sched/eevdf: Reset lag when waking up on idle cpu
-To: Kayra Cizmeci <kayracizmeci@gmail.com>
-Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, 
-	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
-	linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org, 
-	linux-pm@vger.kernel.org, tj@kernel.org, void@manifault.com, 
-	arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev, 
-	qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com, 
-	sshegde@linux.ibm.com, tim.c.chen@linux.intel.com, elif.topuz@arm.com, 
-	qiliang.yuan@linux.dev
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Tue, 15 Dec 2026 at 13:48, Kayra Cizmeci <kayracizmeci@gmail.com> wrote:
->
-> On Fri, Dec 11, 2026 at 03:11:03PM +0100, Vincent Guittot wrote:
-> > When several tasks wake up simultaneously on an idle CPU but their prev
-> > CPUs were not idle, their final vlag will depend on the enqueue ordering
-> > as the first one will lose its lag but not the next ones.
-> >
-> > Reset the lag during the enqueue if no fair task has already been picked
-> > and set as the running task.
-> >
-> > As a typical example:
-> > - CPU0 is idle
-> > - TA with vlag 0ms and TB with vlag 5ms wake up on CPU0 simultaneously.
-> >
-> > Depending which task grabs the lock 1st, the behavior will be different:
-> >  - If TA is enqueued 1st, TB will be enqueued with a positive lag and will
-> > be picked 1st.
-> >  - If TB is enqueued 1st, it will lose its positive vlag and both TA and
-> > TB will have 0 vlag when eevdf picks next task.
-> >
-> > Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
-> > Reviewed-by: Kayra Cizmeci <kayracizmeci@gmail.com>
-> > ---
-> >  kernel/sched/fair.c | 9 +++++++++
-> >  1 file changed, 9 insertions(+)
-> >
-> > diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> > index b0bfa5d98760..be48bca84081 100644
-> > --- a/kernel/sched/fair.c
-> > +++ b/kernel/sched/fair.c
-> > @@ -939,12 +939,21 @@ static __always_inline
-> >  void clear_entity_local_lag(struct cfs_rq *cfs_rq, struct task_struct *p, int flags)
-> >  {
-> >       struct sched_entity *se = &p->se;
-> > +     struct rq *rq;
-> >
-> >       WARN_ON_ONCE(se->on_rq);
-> >
-> >       if (unlikely(se->vlag == 0))
-> >               return;
-> >
-> > +     rq = rq_of(cfs_rq);
-> > +
-> > +     /* You can't claim any lag when waking on idle CPU */
-> > +     if (rq->curr == rq->idle) {
-> > +             se->vlag = 0;
-> > +             return;
-> > +     }
->
->
-> Shouldn't we do this when there is no fair task in the rq? Instead of
-> looking at this? Let's say we have only an RT task TB in CPU0 and TA is
-> waking up there.
->
-> In that case this is false, so we don't reset TA's lag. I think we
-> should, no?
+On Tuesday, 15 December 2026 at 01:21:35 CET, Conor Dooley wrote:
+> On Mon, Dec 14, 2026 at 11:38:24PM +0000, Conor Dooley wrote:
+> > On Mon, Dec 14, 2026 at 04:38:49PM +0100, Beno=C3=AEt Monin wrote:
+> > > Document the MT2824 CFG clock gate provider. In hardware the gates are
+> > > a sub-block at offset 0x404 of the shared CFG system controller. The
+> > > gate provider consumes the platform clock pclk/2 and pclk/4 dividers
+> > > and exposes the peripheral gates.
+> > >=20
+> > > Co-developed-by: Jun Chang <jun.chang@metanoia-comm.com>
+> > > Signed-off-by: Jun Chang <jun.chang@metanoia-comm.com>
+> > > Signed-off-by: Beno=C3=AEt Monin <benoit.monin@bootlin.com>
+> > > ---
+> > >  .../bindings/clock/metanoia,mt2824-cfg-clk.yaml    | 64 ++++++++++++=
+++++++++++
+> > >  .../dt-bindings/clock/metanoia,mt2824-cfg-clk.h    | 35 ++++++++++++
+> > >  2 files changed, 99 insertions(+)
+> > >=20
+> > > diff --git a/Documentation/devicetree/bindings/clock/metanoia,mt2824-=
+cfg-clk.yaml b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg-=
+clk.yaml
+> > > new file mode 100644
+> > > index 000000000000..dc6f49c75a34
+> > > --- /dev/null
+> > > +++ b/Documentation/devicetree/bindings/clock/metanoia,mt2824-cfg-clk=
+=2Eyaml
+> > > @@ -0,0 +1,64 @@
+> > > +# SPDX-License-Identifier: (GPL-2.0 OR BSD-2-Clause)
+> > > +%YAML 1.2
+> > > +---
+> > > +$id: http://devicetree.org/schemas/clock/metanoia,mt2824-cfg-clk.yam=
+l#
+> > > +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> > > +
+> > > +title: Metanoia MT2824 CFG Clock Gates
+> > > +
+> > > +maintainers:
+> > > +  - Jun Chang <jun.chang@metanoia-comm.com>
+> > > +
+> > > +description:
+> > > +  The MT2824 CFG block is a shared system controller (syscon/simple-=
+mfd).
+> > > +  The clock gates described here are a sub-block of the CFG register
+> > > +  space. The gate provider consumes the platform clock dividers and
+> > > +  exposes one gate clock per peripheral.
+> > > +
+> > > +  The parent "metanoia,mt2824-cfg" syscon node is described by its o=
+wn
+> > > +  binding.
+> >=20
+> > Sashiko's comments here are correct. This ideally should be part of the
+> > parent syscon node, unless there's some mitigating circumstance.
+>=20
+> I probably should have seen this on v1, but idk why I never reviewed
+> that binding.
+> Maybe my eyes passed over it...
+>=20
+Ok, I will rework that into the parent syscon.
 
-This change is really useful when there are more than one task wakes
-up and is queued simultaneously. So for the 2nd fair taks being
-enqueued after 1st task wakeup and enqueue but before sched switch
-happens, there is a cfs task enqueued
+> >=20
+> > pw-bot: changes-requested
+>=20
 
->
-> Ugh. I'm going to lose my mind missing too many things in my reviews in a
-> row :-(.
->
->
-> Thanks,
->
-> Kayra
+Thanks for the review,
+=2D-=20
+Beno=C3=AEt
+
+
+
