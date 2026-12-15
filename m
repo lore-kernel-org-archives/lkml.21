@@ -1,66 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.204.27.37
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797301442;
-	b=HZA/IdyRGnyZmxCubv0abiH0yb3raJUAScD72oJjhOlN0ksy8RFkoYW/GPKcEIxldQda
-	 21kQftBV9mvhw/va3ynXqqyohwButEd66ikrIW9X35MX9Z/9kHGLbYiAbe16iPWUHjx9H
-	 yOVOWMXH7U8Mv7kqqJv3+0XSbGMHzrkE4dO/+ymkkQYZ/9FKy2N4m+V3S6cG5i5uFnQWq
-	 XB3V6YKZvoQ/xFzs+L+JOfmjxvrc9E3Es0U6/3nt7P7Irof7uhZLSwY4eXjbyN/0hJ44Z
-	 bVGOuQfnr5CxBz0w1R9dVfBpZXzt24h/Tm4Lef7FGsYNA8GEveTrAO8mpMJnoJN5/Ng==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797301442;
-	h=DMARC-Filter:Received:Received:Received:Received:Date:From:To:CC:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 X-Originating-IP:X-ClientProxiedBy;
-	bh=b62ttaTqGnFQb4ou7VAxBHZhjo9O4M0qRk5f9ssY/Hs=;
-	b=Mf2O2FPQ22DJkZ4Hrq3vs0tTYKTNBkkkwSXnOcx5/7m9QISSvg+JZlYChNPy1ygFOIBz
-	 2OYmXRZwKmL/AcgZtnwMH7UmkB+Zk/GATUosnoopGH2x4eOguxxHeTNl+iKToULw58THI
-	 4jJJV6MNsAY0ByjoMBK1+3ddF/u7mvNtmOGSLX0esFC6ZCViC3OUhAbIt3p0T8QPrZeRg
-	 w5+eNFD/HOIRfh722huxpRZcSCz5OdD7wyNl/+XvyrTslGCEIo6AiE6uwKsgvmJhximM9
-	 SQ8FbMo4SfbRSvVoQ4JmDiIgM75YVqasgPyAHNa4gQgh4ryOgkaYKNiND5ocgDSVvJQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hygon.cn;
-	spf=pass smtp.mailfrom=hygon.cn;
-	arc=none smtp.remote-ip=101.204.27.37
-Received: from spam01.hygon.cn (unknown [101.204.27.37])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 893CC606A31F;
-	Tue, 15 Dec 2026 02:23:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 893CC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=hygon.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hygon.cn
-Received: from maildlp2.hygon.cn (unknown [127.0.0.1])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jpLT06ZMDzg1cV;
-	Tue, 15 Dec 2026 10:23:48 +0800 (CST)
-Received: from maildlp2.hygon.cn (unknown [172.23.18.61])
-	by spam01.hygon.cn (Postfix) with ESMTP id 4jpLSy5kKXzg1cV;
-	Tue, 15 Dec 2026 10:23:46 +0800 (CST)
-Received: from cncheex04.Hygon.cn (unknown [172.23.18.114])
-	by maildlp2.hygon.cn (Postfix) with ESMTPS id 1BE7C3392CE9;
-	Tue, 15 Dec 2026 10:22:00 +0800 (CST)
-Received: from hsj-2U-Workstation (172.19.24.226) by cncheex04.Hygon.cn
- (172.23.18.114) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.1544.36; Tue, 15 Dec
- 2026 10:23:45 +0800
-Date: Tue, 15 Dec 2026 10:23:43 +0800
-From: Huang Shijie <huangsj@hygon.cn>
-To: Christian Brauner <brauner@kernel.org>
-CC: Andreas Gruenbacher <agruenba@redhat.com>, Christoph Hellwig
-	<hch@infradead.org>, <viro@zeniv.linux.org.uk>, <jack@suse.cz>,
-	<axboe@kernel.dk>, <gnoack@google.com>, <paul@paul-moore.com>,
-	<jmorris@namei.org>, <serge@hallyn.com>, <legion@kernel.org>,
-	<aleksa@amutable.com>, <libaokun@linux.alibaba.com>, <ebiggers@kernel.org>,
-	<djwong@kernel.org>, <sandeen@redhat.com>, <zhongyuan@hygon.cn>,
-	<fangbaoshun@hygon.cn>, <yingzhiwei@hygon.cn>, <wujianyong@hygon.cn>,
-	<shijie8@gmail.com>, <wangfengyu@hygon.cn>, <linux-fsdevel@vger.kernel.org>,
-	<linux-kernel@vger.kernel.org>, <linux-block@vger.kernel.org>,
-	<gfs2@lists.linux.dev>
-Subject: Re: [PATCH v5 02/10] vfs: add for_each_inode()
-Message-ID: <ayCkr6j7Oma1HxrG@hsj-2U-Workstation>
-References: <20261201064639.811114-1-huangsj@hygon.cn>
- <20261201064639.811114-3-huangsj@hygon.cn>
- <aw6GYtXXhsLm3Eox@infradead.org>
- <CAHc6FU5L5oc7gnsDZb-TwMDYhg1Ha9Oi5qUyB_0hCtSbFGz5Dg@mail.gmail.com>
- <20261214-zupft-beinbruch-arztbesuch-4483b55a9075@brauner>
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=74.125.224.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797301455;
+	b=tYWBVhqE1XTPZ8TRzMbZC9xDlHKnfWW9718lJY0/JXjWFrShh9KHr0yt86YC/6Y//6bg
+	 DMkjCc5AFxZweouDb4Ns8sMWcrQERLTkFQJrQZKprhNjG15LN6t7HsRPaIl9KbtvwUa+B
+	 0WCIHaws+ptkGLL97JmK7t6bxZENh7w14R88PSx6vCjSKvUtPO3k97EpmZ+vY3Upnsdg0
+	 eKmXWe/vV5oMyKHdKycq3TVYeLeMRaURpFITVVBWAn09EjNiEL1JNt5qmIdcPb9ZONK0L
+	 AaT2PYTrml9Dn9Wbwy15w9lzCXQSALs/qgjQuYEXlDgl66lcICfZXIvFLljtJAJsdrg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797301455;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=V42L3K4HUcxa9n869X49joZIeJqoe+wCE7LkyviOhE0=;
+	b=T1/peIKIiQtv6LSyG8Bmm1OM1b+EGm+kBxsJeHWFYUpEIFiuDA+FgsKizGemw/Qc+MkO
+	 iXNVhZOgYxGrmnbrVHqHu+/vm9UenuOoXzU2OdjwuXXiOSc2qmSIoxriyxqmlpcH6RnTk
+	 zxRlYEEL+3prSafljMOaRN9RzzU3gSqf+WvM/+ZsPuAHQ1dsctVnnCfnN6QFCO9oz/qm6
+	 ph5XUbbVaaCdy0e/q0zdhSPxI2QnYh9gfyG+WNtvnNKw7Wcht23orY5oloVURr3LQ5kpt
+	 FMpeSpsxsegQtCyULabOSqYsqurCBXPyP+OteAXPZ7RP1dU3Jl8UyDnbsNV4NKKLiPA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tiuLesN3;
+	arc=fail smtp.remote-ip=74.125.224.44
+Received: from mail-yx1-f44.google.com (mail-yx1-f44.google.com [74.125.224.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 380D0606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:24:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 380D0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tiuLesN3
+Received: by mail-yx1-f44.google.com with SMTP id 956f58d0204a3-677bc4704cbso285788d50.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:24:15 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797301454; cv=none;
+        d=google.com; s=arc-20260327;
+        b=reVZ8mSPMSBFn5VGoebgYh8oQUeuIvb8e5g6eQNDw7KXz22/LVC6KpxFGxjtww03XC
+         /ZA6ITRqpshoFxgTuYFdAEntF9Yfsu9V55a8BLkN5gO6JASA+pcwZg12qwIiAbpkRn+F
+         6JW6HvBUih4pKHM0tAehK11jnXOFq7BEGVL3t+kvR1i/7oSZV2dnJPNp9TbNwQP12bHr
+         /cOKXeywNJQhHgRWurfWJAVx7yO1eiGt4We5eNcWSWTrAjntzKppD23SOCveD3VnxMLG
+         po3dzgs09sD8vDxD75enBPQHdNO/Kt3pzJAzggazP7hhCf1IcgOJMDnx2qlrBqCvZfXM
+         AcvQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=V42L3K4HUcxa9n869X49joZIeJqoe+wCE7LkyviOhE0=;
+        fh=wo0m+o+6byq5pRxeJY9kkJv+dW5/3ykx+Dx9WgBSdN0=;
+        b=qrEghOPtZ/xAWSwbUa5SH8o671P1MFvsXlw1b6Fhnno63Lw+t/yRunDQnHPtcS2ZFW
+         9BHLPzHrg8OA2xbhZB+dRa0KiQMvk7ivmJZffMFGkYe5jWLowG09ZxF4sNT1Z3k7uLg1
+         VgKg5VPX4kXV7XjdI+vssCv+pxfcPqi3VTnH8OzzJn1Ie9i2zTbghit6vQfauqHRWgo/
+         ZFw7SALNcSUPQjq+ijLhvf44j/hgPWJt+Of+2OLVVCBrRg/6hCe07/be3HJclBl+XoMx
+         6HPcCsQROK/BnhqFmLrR6blx74gRfgF+75Wyd7zbiVYdy61lWU9Y0/dlkJE4m/EypJlh
+         /iQw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797301454; x=1797906254; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=V42L3K4HUcxa9n869X49joZIeJqoe+wCE7LkyviOhE0=;
+        b=tiuLesN3D6RGcHpMRlqWrU0HQas8kAQsIJKNBdJoMyV8MeLbKBPs7GtSNIXkrMzKAD
+         eXep1x7LxH3+TfsiYrtn13DxS2KfVVmEYfhRIQa3i5XTwM41JCJvO5xDOEalzZnlopQG
+         GRSZ6imxWQyloo2pB5H2AvF5Y6x7Z2W0MyuH8Q53E3xcRK5K4btOwt/tFNp2rXv9esG0
+         JnfxHRxV82vLWXFuxbJUkKB0VxBFxH2ojVel1gjD+D9xywDbiq2d4BNTSt4fq5I+rk+p
+         oATvN49e2suTtzZVNrMto2OmH3QKduAh7GQOdsiO+ijBfu6qPbz3vSAiEEwSk02+Ca3p
+         8UwQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797301454; x=1797906254;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=V42L3K4HUcxa9n869X49joZIeJqoe+wCE7LkyviOhE0=;
+        b=OOgL9Gx9WPXCa6MjgafhQSWkSqD073FwWHb6GdYc/SbDUYANR1WkQtZUxyDv+drwIx
+         ucxFakD/4r8iA5UDlgYNS4Ym7MB2miRpmAAfu4tyxIhm2YqM0UY6FhmlleJMbjuYkaf9
+         Ne/t25nSzgR2+nVopCrl3JniEv8nTI+aloWd460lf/qDZtM1zxTNJm+7oVYtX5KVORTs
+         k87C7hlci6u3TPA3weRwGYLTiUHTQonUR69LBQb0/IBvBmT91UqNkxSbuxJbXJzagymO
+         Kdn2NgNLue59ZLBVqrPb7xWKdbSwEPlYRiCAxJ4YiAFMh9kg7JjvrkwzYojujy95a2K9
+         RcFw==
+X-Forwarded-Encrypted: i=1; AL+hErG6M1OQhkP2BH6wC33gMrcx05gksmZx6uoulsDrmlQ6OEpTlTsil7x2iDHnfe8EQnDpEmVZKx8sZtA2OM4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHNa5wP+Kd8Nm6ch6Yx+/n2khe54QbiszfVgDofdyaiNf6f0R/h
+	axwD6v4QrQJbGELecxNLHdZv5WPN1MY+WKL8bm6JnHg4cuor27YC7qQ0BslDCVU7aJ38UWwWm+9
+	TDnq4LzMMc2anQ2+uJZSSzKIvyWv+xyk=
+X-Gm-Gg: AZFdTZeFCjv+7izu3/xTMzlZnlKvXu6LtTdi38mfvUolrB4bSi4ZRcdpOElR51GHtcO
+	DrB47drOi5QgLqkw+kXcGasNQdRJtgWmK+yC8xDxX+BFCk4E5NCe37iLIHixJvvimNMT9Q55s/E
+	cn2ABKSJHvdYKf8oNLtOrEAC1JxfM8wYpkTCwRO7VdXhRZswuQ9RvT/zEZfeLMwyZi44rwAl9KM
+	X/ZKeda2OmJjGNt8xZO0Fa0aA10HOGVt1twIlKg0E94L4J5IcF72oGCILClb2xBjlwR/9ZnQyE9
+	kDLjgWvi1gitSapw9OJIOdgUyUVdypoltXKc1N+5GKLaK0UUjq8wZk4uoJz8I/a1LgNYwZq8adx
+	bqdi66xla6iArNJzT3Si2HDFJTcY/2M74MVcjdA==
+X-Received: by 2002:a05:690e:1383:b0:67d:b8a9:2575 with SMTP id
+ 956f58d0204a3-68067dc6783mr2595257d50.30.1797301454290; Mon, 14 Dec 2026
+ 18:24:14 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,64 +103,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261214-zupft-beinbruch-arztbesuch-4483b55a9075@brauner>
-X-ClientProxiedBy: cncheex05.Hygon.cn (172.23.18.115) To cncheex04.Hygon.cn
- (172.23.18.114)
+References: <20261126105325.2521938-1-luolongjuna@gmail.com>
+In-Reply-To: <20261126105325.2521938-1-luolongjuna@gmail.com>
+From: Longjun Luo <luolongjuna@gmail.com>
+Date: Tue, 15 Dec 2026 10:24:02 +0800
+X-Gm-Features: Aa3M54qVcY5dQI1gK-dAqVDaTOxqC6w3mipipTgLAnAolo8KAI0odqipIE4HlMo
+Message-ID: <CAKL4jwVsRsuCM4wQ-wWvAaMu5xzAjmgfitDTaxTQLGNK2=iQFQ@mail.gmail.com>
+Subject: Re: [PATCH 1/2] objtool/klp: Fix the offset and length used to read
+ SHF_STRINGS data
+To: jpoimboe@kernel.org, peterz@infradead.org
+Cc: mbenes@suse.cz, pmladek@suse.com, joe.lawrence@redhat.com, song@kernel.org, 
+	puranjay@kernel.org, nathan@kernel.org, ndesaulniers@google.com, 
+	morbo@google.com, justinstitt@google.com, live-patching@vger.kernel.org, 
+	llvm@lists.linux.dev, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-在 Mon, Dec 14, 2026 at 12:47:50PM +0100，Christian Brauner 写道：
-> On Tue, Dec 01, 2026 at 12:36:48PM +0100, Andreas Gruenbacher wrote:
-> > The problem is that in some of those loops, we need a custom
-> > precondition checked while the inode is locked. In the
-> > for_each_inode() implementation from this posting, that precondition
-> > is macro expanded. In a writeback_iter() type approach, that
-> > precondition needs to go into a callback, and that is a really, really
-> > bad idea we should rather avoid. A "simple" writeback_iter() interface
-> > simply doesn't work here.
-> 
-> I don't think a callback is that bad here. It's also what Jan could get behind
-> on v1 (cf. [1]). That way drop_pagecache_sb() can keep skipping inodes without
-> pages without a pointless __iget()/iput() roundtrip. It isn't a callback that
-> does the actual work for the caller.
-> 
-> > On top of that, we still have evict_inodes() with a
-> > for_each_inode_locked() type loop with an additional precondition that
-> > is checked before the inode is locked, and hook_sb_delete() with a
-> > for_each_inode() type loop with the same kind of precondition. We
-> > could leave those as they are, or we could complicate the iterator
-> > infrastructure to make it fit those cases as well.
-> 
-> Leave them as they are for now. They look at i_count before they take
-> i_lock and Jan already said that evict_inodes() is special enough to
-> leave it alone.
-> 
-> > So what's the conclusion: that we don't really want to change things
-> > at all? Or that we want to change things towards a filesystem specific
-> > iterator construct as a first step towards eliminating the inodes
-> > list?
-> 
-> Neither. Let's go back to the plain iterator I sketched on v2 (cf. [2])
-> that v4 implemented but without the cleanup class and without the
-okay.
-
-I will remove the cleanup class and the flags for v6.
-
-Thanks
-Huang Shijie
-
-> flags. So it takes s_inode_list_lock, grabs a reference to the next
-> eligible inode, drops the lock again and hands the inode out:
-> 
-> 	while ((inode = sb_inode_iter_next(&iter))) {
-> 		/* inode is referenced and unlocked */
-> 	}
-> 	sb_inode_iter_end(&iter);
-> 
-> with the optional ->eligible() callback from above as the only extra.
-> 
-> [1]: https://lore.kernel.org/all/wrknznlm52ffratfpdoe3otqhkgyd45vgmvtjkixrvurwpplyu@sfpz3yiwhidy
-> [2]: https://lore.kernel.org/all/20261120-mitverantwortlich-drehbaren-kantholz-241300d20168@brauner
-> 
-
+Gentle ping on this series.
