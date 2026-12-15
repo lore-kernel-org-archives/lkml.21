@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797310753;
-	b=JGERJGca6IF98/Bcs/TTPuWPa3ybzWGA9ABor6N44zFIKFQpDnFX945ZsYLyH3D7FLO3
-	 DuqOWtgBAWRs2lX52IpFwf8hSwSrYBViYx8paJeFJ0geq9CVUh5kTUy7uXqJ+xC1+NoTJ
-	 4C9ADw1X3++OqTJE/92vPNhNN8iXOePmGmT21XWilzDNF6Vf7Q6XWZe7Ev0gLy5P7OdgV
-	 thnKlHPYOc6iMAfpHfSd1oVc4YYJTX683SV/gEZ41RWwfY18pA638h7+PnN+iCidqXGVE
-	 eSOKxDkw5vxTTx7CUVxowNk9M7jUSKkUPdEUfnFtpWzXt5TQl5jOmSqWMJfTGifXcQQ==
+	t=1797310838;
+	b=VoN6ddR1QQ0not22sUGclViy3N95H0jk8LNkFh1cQcxN+K8uzVB/DB7Q7FEXUBiRt37N
+	 2fpn8mbVq5INNhCZtQDsVUhXHz1OQdmTpR8wut6DBgV/UFtz69DU9ZuFBNWFXJKT3ZAPu
+	 cO9Ryy3W/PsWti/rQs0jpPbGsxb+9ho5weYFXgQgXfh4sQK05ohToAg5dY631rH1TX+7X
+	 AnArxZGBDl8uPAxwU1dOxV1gjlpLn1IxtVW0Trd8faed2/EvB7GxcZehIXmAJkQBzzUFL
+	 UU1rJz6cDKgIVNHmMejG/SxO2tfkNg+vyGlNLtBTLIjjlYkgd9TZ2TNcOyxy9uTggMQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797310753;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=OoJaX+tTTFP5f3HKlauTUFK5la4OULBGRsqbvtHJuhw=;
-	b=h6eid6hfLTtG93AgW8AS0AyZfd0PTOr6XDcPVmP8d1JTjhmCIJI5lXTQRv7Cw40vIRDT
-	 rZveNR96x/MJVt30wFS9kqmkhsc/J4Bm13y9yUvYBvTMm36sQv22XGehvxIigvW5+Ijqf
-	 gkaqWq7HkKzQjRicKIHIENEwJilnwCJPPsrtMgTw2gwWQU4Iur70NV7ynllFaySU8NGWX
-	 0+vk0ZhvfqCX8aKt8DwuBoqo2r0FhVBML34XG/rexTsp1KVh8OJvOTcK4KhRR+dCeH6hO
-	 FSR2dJbRof0SEf4DaAc3aiIgxHg5MMoBDhquVVs6l8e4MgkGid8OkMTyXsLRd6+Axhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797310838;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mnD0rX1XbDDpFzro87Ft8elBx0jTnVAPGCxOI017Ktw=;
+	b=ehHgL6RwDMPL8jD/zSwETosiFe78Ew3RnZcTdqY7fxPevJ3+5bB0p82ZcHkQR9hEScwG
+	 zf+q9RCzsTa8w3Lwy4FUc8ptlT02Q2Ur/L2OMSOSs9yyvrHijUs/JeG3vSZqq8JKQU2OC
+	 2IIV0nrRYzaI2eNfzOI6aQ6OSzLoeJujYpU73jEIpSnT24DY75n+UX8d89YKC0CozsxLy
+	 bidwxE+5ca45WaYtUldG4EeA9E498YCTsmQkx71lIvLZh6mHTA3r//1kjVmrObJnhzWf8
+	 SglIU+f0ltDWal12+VPZY+zEO8vLhTJSLnX8WoTKe0EFzYb7ewiw0NR/Ay3+DtrP+mg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IrFRR3yZ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GzY9ws8f;
+	arc=none smtp.remote-ip=209.85.214.177
+Received: from mail-pl1-f177.google.com (mail-pl1-f177.google.com [209.85.214.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3E7FC606A31D;
-	Tue, 15 Dec 2026 04:59:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A7B7606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:00:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A7B7606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IrFRR3yZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E94D11F00936;
-	Tue, 15 Dec 2026 04:59:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797310752;
-	bh=OoJaX+tTTFP5f3HKlauTUFK5la4OULBGRsqbvtHJuhw=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=IrFRR3yZfd+TAO8zoeYFCQM/hq2LuwK43iuPxnEh1N60WMllK30Lz3I7bIEXm7tRQ
-	 CZdrae8AYpItWd4V9yWF2a9QDZkwOJZec0D1ftMBf9FogVL5aQjlf1B7kpZmgTJCbk
-	 EWG8Y21KLhkbo/8EFCKoifT+1RTnSoO3lM5GND3R+MGjNKT/MN/642Z7AdgNbDPH+l
-	 MXz3t5pypsO8b32z3Rr8Ms8BpKr04Ab1xpjJCFTNgp2VABXNCnM6aqwyGwOPkem3o6
-	 aTG7Fq4FbldjvkdbD+Ymwlx1vUCEm+pkg/WyehRomzeGSQU8b/8br4vtcgZQ40f6ZY
-	 IU45iLtPgfSIw==
-Subject: Re: [PATCH net-next v8 1/2] arp: Add arp_no_learn_l2_multicast sysctl
-From: netdev-bot+sashiko@kernel.org
-To: starchang@google.com
-Cc: netdev@vger.kernel.org, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, willemb@google.com, horms@kernel.org,
- dsahern@kernel.org, idosch@nvidia.com, andrew+netdev@lunn.ch, ja@ssi.bg,
- corbet@lwn.net, rdunlap@infradead.org, skhan@linuxfoundation.org,
- linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Date: Tue, 15 Dec 2026 04:59:11 +0000
-Message-ID: <179731075149.3136.8756434883537302489@kernel.org>
-In-Reply-To: <20261211021618.3608436-2-starchang@google.com>
-References: <20261211021618.3608436-2-starchang@google.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GzY9ws8f
+Received: by mail-pl1-f177.google.com with SMTP id d9443c01a7336-2f06ff94acfso2320355ad.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:00:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797310837; x=1797915637; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mnD0rX1XbDDpFzro87Ft8elBx0jTnVAPGCxOI017Ktw=;
+        b=GzY9ws8fJXJf9AXVrw5kM63aD7ozkrRzfOJXU/8MKxH1WXM8On1PVLnLcsqJwPhYdW
+         q3SxkhMiIyIp/IQqH6kMUop2pfuRsn3avXEqCjjJ8lF9b7AfbG6BeNkhOuMnENqIgwm/
+         97ATaifMlDzILIpNpejZM5aQlHaiZOKtBLJeV3PV2qmou+QH4Z/qgY9GIrd0alXov9Ye
+         YBU8hIqq5a3KSLUeDzzdMz/J6U+iLiHGEbclzKV4lMAHKTzLxXAgCqEyV2hhb2C+cVnK
+         N6p0MjtnP5rAD6xzkwgCoVwdeSedqxyFhJKc0PEXvIn6pjsSUEF1JEU5m3ZpV6sxAJD/
+         Ae5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797310837; x=1797915637;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mnD0rX1XbDDpFzro87Ft8elBx0jTnVAPGCxOI017Ktw=;
+        b=lLeagAgT69/nvKICUTYUsRJEhuCd2MV3ZsVtTJW/x5gCQQVMhBAgqqbQcZS5RP9CHD
+         zVi+9AiIfDZRiMOo5YJbhIHmYvoJhBu8Ly9iq8HHFc0tOXHs01117Eu4OArAO2+Jfof4
+         KXUBjRs8ldJ+UcB66KddXGLgL9lhuezXw8RJNQ7F+LQG27P9mz39qnkeeOvSG1wAQ7T+
+         gLSixMPve+zqWgdFiXqIAjT5G8mAXCtg3ShzFPwsWXOnAjvsMaeiC+I2K8AZtxQkJh6a
+         Ou+uuJdAB2acVYk4cLuJFY7nT9TP2FR1oC21aJjPpqzQEd3OlVDAAbwEu1wc8SW22/4W
+         D+lQ==
+X-Forwarded-Encrypted: i=1; AL+hErGNCkLNYxio0f8IMmarApeL7Cgb6GplRxYNhMp3dyH41/TzIDBJDjmSUsi9NVx3ebueA4YYBt+fNHdQlcI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEUB/yLCyivOdK6irl1G0mgh6PEn0aVfTdaPcXoAK3fSoVAOWAn
+	9yYIP//DPOw8m15BqPCGiqDuKuJkoGr5lrqPz7wrqJgeE/XKhP6LZXIIDWwW2A==
+X-Gm-Gg: AZFdTZdByzPmMNv/D7VpljEAAMplbU6bInqcFs46XnMkLPcN+9JA9mJVD2442BY6uU6
+	YMTCt8RYSY9djVPwLGFzGXGe2ZN0jUcNxtHgayHPBEZGdWVrveNQgYcqAIAAP65QLspAs5HMS8W
+	juMsiCTkI2OADubwf+6/G1+LcjUbN30zPzSMy6ZWHO9XvlTfPFG+7qTmEN2O8n2jpYjQJwCmcMj
+	Q2tmobHgGGQM9Z/G4VG8GHdWEn6rqt6tAse5i9Yhrk7jrQyKB7Zm8ZXhLJtg1jTRiErmwE3fXAZ
+	MNszP8AXegTm8kN5yIhVDkuQOlSenLNwrMRdE4i5kcCxRFyTb5407ixt3mgyt115QpRqdbZAlqX
+	YJSNR8IeeHs1kNrM/f1mMLf7Go5SpAg3BOufGyi4fREemcIF6BfyI2GILhCrX1v/UHBCELNdonk
+	84hsDvA9lTpk3sj1lAZzSfQEney1Xxs0ZJZwc4r2+8GLvk1jJUdlnNIqbaIAMEAspYVm107Dm2O
+	UfhfBiIY9fJv5amBASoXLajPArYCXwDilvvPNaSIoMzIjKQKwhX9/2Kd9vejc++uV3obkqpR+Oo
+	ZqMEhGZi8PboHtMAiMye7w0nJ+ESlvya7K7Yd8jXyu4q1fFzdGKYLn4rKWUOhrVcot4UVo4UVE+
+	psy3k0qq7XXj5u7cJrRxONmcUHfmQT7ws9r6/eXtIY3EBz/uGlpD6/r8W96omC7x2dW4S
+X-Received: by 2002:a17:90b:3b85:b0:3b4:e3e:647 with SMTP id 98e67ed59e1d1-3b9313ebbcfmr1074485a91.0.1797310837350;
+        Mon, 14 Dec 2026 21:00:37 -0800 (PST)
+Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7970579fsm571829b3a.20.2026.12.14.21.00.32
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 21:00:36 -0800 (PST)
+From: Yaohan Li <shunsheng1218@gmail.com>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>,
+	Wei Fang <wei.fang@nxp.com>,
+	Frank Li <frank.li@nxp.com>,
+	Shenwei Wang <shenwei.wang@nxp.com>,
+	Richard Cochran <richardcochran@gmail.com>
+Cc: imx@lists.linux.dev,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net v4 0/3] net: fec: ptp: guard disabled PTP clock with tmreg_lock and preserve reload_period
+Date: Tue, 15 Dec 2026 13:00:27 +0800
+Message-Id: <20261215050030.1809001-1-shunsheng1218@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,199 +104,63 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+This series replaces fep->ptp_clk_mutex with fep->tmreg_lock, guards the
+remaining PTP register accesses when clk_ptp is disabled, disarms
+FEC_TCSR before gating clk_ptp, and avoids overwriting an active PEROUT
+reload_period when a PPS request fails.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 1
+The initial clock-off register access and reload_period issues were
+found by source inspection with AI-assisted analysis.  During review,
+Wei Fang pointed out the atomic IRQ and hrtimer paths and clarified the
+i.MX WoL stop-mode and FEC_TCSR hardware behavior, and Sashiko flagged
+the shared-clk_ptp level-IRQ, delayed perout_timer, clock-off PPS
+disable, and driver-removal PEROUT cleanup cases.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Changes in v4:
+- Patch 1/3: Add Cc: stable@vger.kernel.org for the prerequisite
+  tmreg_lock conversion (no Fixes: tag).
+- Patch 2/3:
+  * Keep fec_ptp_clock_off() in fec_enet_clk_enable(ndev, false) with no
+    fec_suspend() changes.
+  * Keep fep->ptp_clock non-NULL in fec_ptp_stop(), and use
+    fep->ptp_present under fep->tmreg_lock to track whether local PTP
+    state is initialized for channel use and clock-off/stop cleanup.
+  * Follow the existing FEC_TCSR readback convention until TF, TIE, and
+    TMODE clear on clock-off and teardown, leaving normal PPS/PEROUT
+    disable writes unchanged.
+  * Cancel fep->perout_timer and disarm FEC_TCSR after
+    ptp_clock_unregister() in fec_ptp_stop(), and note the patch 1/3
+    prerequisite in the commit message.
+- Patch 3/3: No code changes from v3; update stable metadata.
+- Link to v3: https://lore.kernel.org/all/20261210060936.3482778-1-shunsheng1218@gmail.com/
+- Link to v2: https://lore.kernel.org/all/20261207114906.2893788-1-shunsheng1218@gmail.com/
+- Link to v1: https://lore.kernel.org/all/20261207070110.2593457-1-shunsheng1218@gmail.com/
 
-- [Medium] The commit message says: 'Packets that would have changed the
-  link-layer address of an existing entry are dropped with…
-- [Low] The patch adds the uAPI enum value
-  IPV4_DEVCONF_ARP_NO_LEARN_L2_MULTICAST in include/uapi/linux/ip.h.
+Notes on scope and testing:
+Pre-existing PHC teardown ordering in fec_drv_remove()
+(ptp_clock_unregister() vs the devm-managed PPS IRQ and ethtool tsinfo)
+and PTP-core pincfg_mux serialization are left out of this series.
 
---
+Build-tested after each commit on x86_64 and arm64 with W=1.  fec_ptp.c
+was tested in QEMU x86_64 (KASAN + PROVE_LOCKING) using a simulated
+MMIO, clock-gating, shared-clk_ptp, and level-IRQ harness; fec_main.c
+was only compile-tested and reviewed by inspection, and the series has
+not been tested on i.MX hardware.
 
-arp: Add arp_no_learn_l2_multicast sysctl
+Assisted by AI (Claude/Gemini); reviewed by the author.
 
-This adds a per-device sysctl, arp_no_learn_l2_multicast. When it is set,
-ARP packets received in link-layer multicast or broadcast frames can no
-longer create or update neighbour entries. Requests for local and proxied
-addresses are still answered, and packets that try to change an existing
-entry are meant to be dropped with SKB_DROP_REASON_UNICAST_IN_L2_MULTICAST.
+Yaohan Li (3):
+  net: fec: ptp: replace ptp_clk_mutex with tmreg_lock
+  net: fec: ptp: guard PTP register accesses when PTP clock is disabled
+  net: fec: ptp: do not overwrite reload_period when PEROUT is active
 
-> diff --git a/include/uapi/linux/ip.h b/include/uapi/linux/ip.h
-> index 5bd7ce934d746..52a44d7aae6f8 100644
-> --- a/include/uapi/linux/ip.h
-> +++ b/include/uapi/linux/ip.h
-> @@ -189,6 +189,7 @@ enum
->  	IPV4_DEVCONF_DROP_GRATUITOUS_ARP,
->  	IPV4_DEVCONF_BC_FORWARDING,
->  	IPV4_DEVCONF_ARP_EVICT_NOCARRIER,
-> +	IPV4_DEVCONF_ARP_NO_LEARN_L2_MULTICAST,
->  	__IPV4_DEVCONF_MAX
->  };
-
-[Severity: Low]
-Should Documentation/netlink/specs/rt-link.yaml be updated along with this
-new enum value? The ipv4-devconf enum there still ends at
-arp-evict-nocarrier:
-
-      -
-        name: bc-forwarding
-      -
-        name: arp-evict-nocarrier
-  -
-    name: ipv6-devconf
-
-The conf attribute in ifla-attrs is documented as "u32 indexed by
-ipv4-devconf - 1 on output, on input it's a nest". With this patch,
-inet_devconf_policy in net/ipv4/devinet.c accepts the new index, and the
-kernel emits it in IFLA_INET_CONF. YNL-generated code and the YNL CLI have
-no name for the new slot, so they can't decode it or set it by name.
-
-The ipv6-devconf enum in the same file is kept in sync with
-include/uapi/linux/ipv6.h. The selftest patch that follows in the series
-doesn't touch the spec either.
-
-Would adding "name: arp-no-learn-l2-multicast" after arp-evict-nocarrier
-cover it?
-
-> diff --git a/net/ipv4/arp.c b/net/ipv4/arp.c
-> index 3bc8db6ccd68e..e770564681f40 100644
-> --- a/net/ipv4/arp.c
-> +++ b/net/ipv4/arp.c
-
-[ ... ]
-
-> @@ -853,14 +862,19 @@ static int arp_process(struct net *net, struct sock *sk, struct sk_buff *skb)
->  			if (!dont_send && IN_DEV_ARPFILTER(in_dev))
->  				dont_send = arp_filter(sip, tip, dev);
->  			if (!dont_send) {
-> -				n = neigh_event_ns(tbl, sha, &sip, dev);
-> -				if (n) {
-> -					arp_send_dst(ARPOP_REPLY, ETH_P_ARP,
-> -						     sip, dev, tip, sha,
-> -						     dev->dev_addr, sha,
-> -						     reply_dst);
-> -					neigh_release(n);
-> +				n = NULL;
-> +				/* Still answer, but do not learn the sender */
-> +				if (!l2_bmc_no_learn) {
-> +					n = neigh_event_ns(tbl, sha, &sip, dev);
-> +					if (!n)
-> +						goto out_consume_skb;
->  				}
-> +				arp_send_dst(ARPOP_REPLY, ETH_P_ARP,
-> +					     sip, dev, tip, sha,
-> +					     dev->dev_addr, sha,
-> +					     reply_dst);
-> +				if (n)
-> +					neigh_release(n);
->  			}
->  			goto out_consume_skb;
->  		} else if (IN_DEV_FORWARD(in_dev)) {
-> @@ -869,9 +883,11 @@ static int arp_process(struct net *net, struct sock *sk, struct sk_buff *skb)
->  			     arp_fwd_pvlan(in_dev, dev, rt, sip, tip) ||
->  			     (rt->dst.dev != dev &&
->  			      pneigh_lookup(tbl, &tip, dev)))) {
-> -				n = neigh_event_ns(tbl, sha, &sip, dev);
-> -				if (n)
-> -					neigh_release(n);
-> +				if (!l2_bmc_no_learn) {
-> +					n = neigh_event_ns(tbl, sha, &sip, dev);
-> +					if (n)
-> +						neigh_release(n);
-> +				}
->  
->  				if (NEIGH_CB(skb)->flags & LOCALLY_ENQUEUED ||
->  				    skb->pkt_type == PACKET_HOST ||
-> @@ -890,6 +906,24 @@ static int arp_process(struct net *net, struct sock *sk, struct sk_buff *skb)
->  		}
->  	}
->  
-> +	if (l2_bmc_no_learn) {
-> +		unsigned char ha[MAX_ADDR_LEN];
-> +		bool changed;
-> +
-> +		/* Only an attempt to change an existing entry is a drop;
-> +		 * broadcast requests from other hosts are not.
-> +		 */
-> +		n = ipv4_neigh_lookup(dev, &sip);
-> +		if (!n)
-> +			goto out_consume_skb;
-> +		neigh_ha_snapshot(ha, n, dev);
-> +		changed = memcmp(ha, sha, dev->addr_len) != 0;
-> +		neigh_release(n);
-> +		if (!changed)
-> +			goto out_consume_skb;
-> +		goto out_drop_l2_bmc;
-> +	}
-
-[Severity: Medium]
-The commit message says:
-
-  Packets that would have changed the link-layer address of an existing
-  entry are dropped with SKB_DROP_REASON_UNICAST_IN_L2_MULTICAST.
-
-Does arp_process() do that for request-based poisoning?
-
-Take a broadcast ARP request where sip is the gateway, sha is the attacker
-MAC and tip is one of the local addresses. It takes the RTN_LOCAL branch
-above. neigh_event_ns() is skipped, a reply is sent, and the branch always
-ends in:
-
-			goto out_consume_skb;
-
-So the packet goes through consume_skb() and returns NET_RX_SUCCESS. Before
-this patch, the same packet went through neigh_event_ns() with
-NEIGH_UPDATE_F_OVERRIDE and overrode the gateway entry.
-
-The proxy/forward branch behaves the same way. It either replies and goes
-to out_consume_skb, or calls pneigh_enqueue() and goes to out_free_dst.
-Neither path reaches this check.
-
-That makes this memcmp() block the only way to reach out_drop_l2_bmc. Drop
-monitors would see reply-based attempts, but never the request-to-us form.
-
-There is also a problem in the other direction. The memcmp() compares only
-the hardware address and ignores nud_state. Would a broadcast ARP whose sha
-differs from a NUD_PERMANENT or NUD_NOARP entry be counted as a change drop
-here? Without the knob, __neigh_update() would not have changed that entry:
-
-net/core/neighbour.c:__neigh_update() {
-    ...
-	if (!(flags & NEIGH_UPDATE_F_ADMIN) &&
-	    (old & (NUD_NOARP | NUD_PERMANENT)))
-		goto out;
-    ...
-}
-
-Learning is suppressed on every path while the knob is set. The mismatch is
-between the drop accounting, the return value and the commit message.
-
-> +
->  	/* Update our ARP tables */
->  
->  	n = ipv4_neigh_lookup(dev, &sip);
-
-[ ... ]
-
-> @@ -953,6 +987,11 @@ static int arp_process(struct net *net, struct sock *sk, struct sk_buff *skb)
->  	dst_release(reply_dst);
->  	return NET_RX_SUCCESS;
->  
-> +out_drop_l2_bmc:
-> +	dst_release(reply_dst);
-> +	kfree_skb_reason(skb, SKB_DROP_REASON_UNICAST_IN_L2_MULTICAST);
-> +	return NET_RX_DROP;
-> +
+ drivers/net/ethernet/freescale/fec.h      |   4 +-
+ drivers/net/ethernet/freescale/fec_main.c |  29 ++--
+ drivers/net/ethernet/freescale/fec_ptp.c  | 170 +++++++++++++++-------
+ 3 files changed, 135 insertions(+), 68 deletions(-)
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211021618.3608436-1-starchang%40google.com
+2.34.1
+
