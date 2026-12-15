@@ -1,67 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.78.231
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797378863;
-	b=Y1/MGqhF5UZZD/O3/HSUwCNdd8UnTHnejpXWlvjPu0FDqMzIXmdhqa7Yrqy+rxOcvSyL
-	 ey8wLf/4Z7mnKjxzPovY6FF+4fA+a14PHlliglvnd+spo0MZqt37yczpHXH7EEE7codgl
-	 aOevC+aIbtG+KcZKnJMbHO9Li6q4TWnWRDG4yWd5uUBjUDGiBFQGfOWSIUikQBspAkkIO
-	 7B8wt63XZHj6Le9qFPnPc/ryRSS7axg0b8u+OTVU0ddGekrF3g78e/bqAVBEXQAdTE25f
-	 ULZ177Eh+sLIYMjYQe2ndX0wPvIQ9JpCHLN7K6dQww2gdNCZzHiZWCfUD5rRfSJIOOg==
+	t=1797379100;
+	b=SWHgGUjzYNCL9U/Er3jUh9HY8FVhLysO+rM50pU721NuDkjgRIkG50q+i1Cd3nwzw6M5
+	 wteUS+jpaccwua9qqhxIX76ajaM3h+3zTz8J8551kMlfFw07HevSQhiLO/2vlVaLXvCYv
+	 WJI/b/Jl4IA9XQgRXx4Z6fiiUi9R+KXCPK00mPIilr+cv1nwSsAiFzLLyZtw/iZn4zES3
+	 Fq1DxZum7jfvf7aBlXv81+grRtutPqh+bO6sIjm9zY2UZgUfVsjzG86lMTDMfo6N6Y2Gn
+	 ROQq/fSfR9poIFHABY+rPFzJI6r0y8duoei0Wyu2auEp75vktijS0vvRA7t3A8KgiNg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797378863;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Authority-Info-Out:X-Proofpoint-Spam-Info:X-JNJ:
-	 X-Apple-Category-Label;
-	bh=D3p7PaPiir2W/rHKPXGmSgtAUyv8L8kKilKDcExSDRA=;
-	b=kwXXrPOJuDNtF9atalRnQjgmHBRd9przJCk9UUQD+OgMe9WtZLZrKK6G2XIXzsCxDpuP
-	 QvBGqF1F276qDYxPcDtxkIsUeVGtK/ZYyhDjA4L2gQmfoMDA0Ze1rEO+daBJYxmggWjDC
-	 wXjENAYdFs45juhTfYGmJ1T+OrglimJQGAPT7gumhBWj6hurhqTfX9RPQaJxYt4tme3p7
-	 i7jYhDNnGWI+DIIkureZEwiWB8FQzsaeYCzs2416lAWaKMdEQiAW9UPGgTDcxZgHP6jA8
-	 hCe9Lhx7sdRKa66nRJV72sLe2jyFYKe0RZhYGSFYwykTFGYCzmM7aeRG7rKzMk5koDA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797379100;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=K/cptAyP7zODICWRJG/QaiTBX0XwqaUfoyxYMd3eGZQ=;
+	b=vY23aPFsbCVi1zVkTOA3S8nGTcN2c6h+zUHRzrKAmVh+Cr3LzQZsxop3WEpAjxcYKSOr
+	 HswKv+vk+q6bnin+7FqqyBCzfI1OgGnXttfuRISi1yroBccKMIoIxhZ1sYImkBCBawWmM
+	 z48drMMl4idw9axUXOMFjMJxeeiJjJ8MUmWdDGp5BImxYidK1pHP4kmwFle/Ikwk2mxqN
+	 TnKwrJ/VVim/XWg/W5FOXb/BLo4GC4sqjJ9OYSlt3mr+PnjQYGaLcsKkFY0AKzj5Ioygl
+	 Ak0DUOO57i19zi+lxFt2MLq9CCfRNuEjD68XltcnOYaFHqLPw7EPN6u+vYAPmS8DcdQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=fYhbyHBY;
-	arc=none smtp.remote-ip=57.103.78.231
-Received: from outbound.st.icloud.com (st-2004j-snip4-11.eps.apple.com [57.103.78.231])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rp27arQa;
+	arc=none smtp.remote-ip=192.198.163.10
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 280CD606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:54:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 280CD606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8313606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:58:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8313606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=fYhbyHBY
-Received: from outbound.st.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-east-1a-60-percent-6 (Postfix) with ESMTPS id 11AA418005EB;
-	Tue, 15 Dec 2026 23:54:19 +0000 (UTC)
-X-ICL-RepId: 01a27c20-e3db-7830-8caa-ccc6f29ee24e
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797378862; x=1828914862; bh=D3p7PaPiir2W/rHKPXGmSgtAUyv8L8kKilKDcExSDRA=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=fYhbyHBYW1WXo2dzPzTJqAhOoGpcq5OLAP81u6O/ADnJIZFMS57LSSy2rbp0abl1fHMKHzJIsSeDdtLSyyfz48WSuHFMRGAhCzWW4ZgTI5qLPw97iCPEo1ZskHnGg3cleB3v3riobvjSZCJjBozMyZfI2hJcrYe5RkyRrQdKHGO85cY9YyZMj8mnumTwaENQOpvM55nXWeGPK+Mz0GWOAhKSTmcJBKC4sMZbvT83+ZQxtZQlAgxqgJrM/94Otip0+Bx6xhc/pT4Nw09KN5ZSfOa6Ppx9nJCA8RQKG2mnaix0jjSkE4MthaVNpgUGs4RLAMPsmfSH/VSTwtSlzT/NYA==
-Received: from komputa (unknown [17.156.216.30])
-	by p00-icloudmta-asmtp-us-east-1a-60-percent-6 (Postfix) with ESMTPSA id CFFB118005FC;
-	Tue, 15 Dec 2026 23:54:18 +0000 (UTC)
-From: Cristian Mazzotta <cmmazzo@icloud.com>
-To: i@rong.moe
-Cc: aczubak@google.com,
-	aer@tuxedocomputers.com,
-	bentiss@kernel.org,
-	ciro.pedrini@gmail.com,
-	cmmazzo@icloud.com,
-	dmitry.torokhov@gmail.com,
-	jikos@kernel.org,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	rydberg@bitmath.org
-Subject: Re: On the hid-lamparray design
-Date: Tue, 15 Dec 2026 17:54:17 -0600
-Message-ID: <20261215235417.10116-1-cmmazzo@icloud.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <e2b475b209db1673d51da3b86b249443ff6a7684.camel@rong.moe>
-References: <e2b475b209db1673d51da3b86b249443ff6a7684.camel@rong.moe>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rp27arQa
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797379100; x=1828915100;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=K/cptAyP7zODICWRJG/QaiTBX0XwqaUfoyxYMd3eGZQ=;
+  b=Rp27arQa+vQpform78XdJnsQJLFTdZwJph/tA3uEWjIn7YHc622YOHw6
+   6l6m78hbSdVwwjbkOgpTEMAyq2fHLtORwvPrpNywmx10yvxVTeSez+SFo
+   Lu3/Vp6jwZj2it3CetmEmOn/NX6Gl7pyWdOZ/Pq2N7Vxe0C1Tcd6E47dU
+   BzviWUMVwtlmwOJZRfpecfSbeS3MxdGraeM/Bib/SG052RL9P0bHIdqCA
+   Myq+lfbewz8W5RJr1ywcvoYZXzA9sC4FylSNGc2VGdDzSVMDaVAlAvVtV
+   w/MbjBOvTsEw06CDH/gJZygyM4WTtDDSEHMkeC5blNFii88FLsdtQu9TF
+   g==;
+X-CSE-ConnectionGUID: 4ugiIJEdQVa9SOBCKG63oA==
+X-CSE-MsgGUID: kkWsAA2QSrez8I3VrG0rZQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6343629"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="6343629"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa104.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 15:58:19 -0800
+X-CSE-ConnectionGUID: z5ZqOsyPR9O0mywkwJvYfA==
+X-CSE-MsgGUID: vhd2fmoySDSuSFzaw/+ejQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="17091894"
+Received: from dnelso2-mobl.amr.corp.intel.com (HELO [10.125.110.24]) ([10.125.110.24])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 15:58:19 -0800
+Message-ID: <253ac1e0-a2b5-4a99-b519-453a669bd5a8@intel.com>
+Date: Tue, 15 Dec 2026 15:58:18 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,82 +73,97 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Proofpoint-GUID: Kw564JUatTkjMgwdkIQElkWp4u9Pr17n
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA5NSBTYWx0ZWRfXxiz5YrWbL3VB
- MdYs4CLnIQNBGd2FkTJjIecDWXcuzj2ikXr4xzs6DYZm/YsmysoOQPi9jExEWgpZfpUQT0nO1Se
- pxYtM6gf1aFzz+j2EPjNfkU9c1xABXOzqgAkkmvJr2F4q/T2l7LeZK3p7FSaNubrGy6Df08nPrI
- KouAKoVQobruRCk/3qDLj5HrT5Fv9MRdoSqVLQ3uzOxahd6jabdbOhqNKZnnJQJyUqJskfTAt/Y
- Fe5idRwbKI7Q6Lm7iugwN9hZoCxSQQn9k9ShkH7U3kau24nBpspQctRPSpLpz3QMnwS2LjVshzz
- DNJyg1f4DpApc8dQy8f130pOz46MiDpAlyjm22iyGXPOboU2/0uweT939wFOZo=
-X-Proofpoint-ORIG-GUID: Kw564JUatTkjMgwdkIQElkWp4u9Pr17n
-X-Authority-Info-Out: v=2.4 cv=S4lMU4sP c=1 sm=1 tr=0 ts=6b21d32d
- cx=c_apl:c_pps:t_out a=oyWFxbOnq+dmhQrAPgaJYA==:117
- a=oyWFxbOnq+dmhQrAPgaJYA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=zMoZyIPnO1cA:10 a=VkNPw1HP01LnGYTKEx00:22 a=fajnDIswKVxD1YtQT70F:22
- a=M9Sav1zvfn_GK7Wt-FcF:22 a=bC-a23v3AAAA:8 a=daMFw9xkCSoqZpxIXPEA:9
- a=FO4_E8m0qiDe52t0p3_H:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA5NSBTYWx0ZWRfX445PZexBzQVN
- wPaWNOrpYLSe86UhlKR/7t6aou5fSalhlLECjRERlBTWn7/SL1ugKGV07R4etJb7n4IwyR8xJe1
- LJlSLAYJO11N2gtiA/aqpaR1wM0Rhj8=
-X-JNJ: AAAAAAAB5Q9hKntiFoKsMWjPQ/D9Nujq5nqj4aRiDWvCfNXG4xlvafAvc6PIQHMhbTMHeL
- dOjGF3TmSfQJTgKvXrxtHOg+Nnm487amXivrjp7shW48Q5321HyhTHOrcx3BDLyCbrRox2
- 5z0DZCWlW08x9h8nSnRhywtx/MHAeae2Xvs0RyUn81eLptbaRHva6BvJvZMqR1S0lTnqX1
- DKrzOOyPr/GySwuMwjOKXjwD5K2lD4vwTfN7jDvbuhryGIdubzHFB516Qtv1UACDqWDcr1
- rEe1NBic1OBC9mSn7Ym5if8En1xugi5PqAOO7/Cd+KDao3+09KDb5qSc+2QfVyYfgAlJOi
- jq/ZDzWSktDjpbn/3U6iM5jRrtiSIwz9w8r7HD9NPynmajkIMXF6zAGzRKIvKI/PMWpOFR
- /Askx+f4Gx1eVV/Mchd+JHAYb+/RJjjJEY60sa8yadqz6/Jx/itRDs+PAOMIOzq5u/4X4Y
- XO1tILUSJkV4hr3i0MbDhHVftoRmCGk/mp15eQ36kIZlNN+dvxWjvzgp7+l71kO3HY0nN4
- /NDQlmQwrTtcEP/AqKR+yi+ztuBglWsapEF1IsBParvGAcDYgx40VH3qeZYhpf/KpIZ7FS
- dwv6Ich+l1qSd3IeBm9mAQihYIC5J/gyLcMJhYJmpMFK5vDTh9ntcMZo0BsBBltgO4lkQ7
- 5RL8yWSqe7Ir3LgpgJfm9lwqchcT5dOloGRyJF09DVDzo0TPpJ9Y1mZY4CEpKWepxiK7PA
- 4VFxN3QriRyZTX+H83ZG4yB16R5v0CgcmWFcDQZh3GYkAKCf9Tth3SNEBBOxByJgJGJiWA
- hZYxTm+i2ZlnjPfh4528eP4dpR1h7eK+rYESXsvSxvHgfPdxh/Wqrxzdra55A4c2QLEnor
- 08YEzT8JIqXPReHS5HO+7BMrPzSMUqou4EdaVUNrhkCj8gvrNkXJqZoJcZ7RlKuXafQ+Yl
- RY8di3x6vChvNZxjS6nFZiNb7dfKyOdI0iRkOcyVd17vlqLnTeZJQZNno88mM4G3q7ygyp
- u2cRjSuosC27Hu7u99xZYnzrx0fMEQ/4scY5/C9vWuuWYEw1lmTffFrCR1jRRWD0EVeNZv
- hpcnicJ4HwQHtkUrBN1nPvsxzq8glFu7RoZPKouVRnRGWBas+UabDdwj37JJ2Z+d++YvmU
- jlrG3Lg5fjpfHZFjmHP/UPMUlOZjzrg4agopEj5voLGhJbItUMtYmDev3Lu1BNvrpCZaUI
- jVEwmaxnlz6ph0HoFqR8a5xWkJX1M0F7XW6i7g+m1t+vvw0rkuTeXMKKe0SiW23JWmWJ7O
- HeafmnwFZkyQbgviIxDCcPTKddn5Gf0Rs6mDwI5XZ9T1PG0jmBGEEsOg==
-X-Apple-Category-Label: MTAwOTY2NDY3NDc6JGNhdGVnb3J5JF9QZXJzb25hbCw=
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/4] x86/fpu: Complete the removal of cpu_has_xfeatures()
+To: Eric Biggers <ebiggers@kernel.org>
+Cc: x86@kernel.org, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, linux-kernel@vger.kernel.org,
+ Christoph Hellwig <hch@lst.de>, Dapeng Mi <dapeng1.mi@linux.intel.com>,
+ Kan Liang <kan.liang@linux.intel.com>, Peter Zijlstra
+ <peterz@infradead.org>, Jiaming Zhang <r772577952@gmail.com>
+References: <20261206051225.298193-1-ebiggers@kernel.org>
+ <20261215224106.GA3719339@google.com>
+ <83302be7-6529-4a36-a171-4120e07e3ef1@intel.com>
+ <20261215230040.GB3719339@google.com>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261215230040.GB3719339@google.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Rong,
+On 12/15/26 15:00, Eric Biggers wrote:
+> On Tue, Dec 15, 2026 at 02:47:18PM -0800, Dave Hansen wrote:
+>> On 12/15/26 14:41, Eric Biggers wrote:
+>>> Can the x86 maintainers consider applying this?  Thanks.
+>> Good news / bad news.
+>>
+>> Bad news: -rc7 is not the ideal time to ask, and we generally don't
+>> consider taking stuff this late.
+>>
+>> Good news: You have several weeks to go find some reviews/reviewers, get
+>> some acks, and time these to show up ready to go at the next -rc1. We
+>> are much more likely to consider things that have even a single review
+>> tag. Zero review tags lead to less consideration.
+> They were sent before v7.4-rc6 and they were Cc'ed to x86@kernel.org.
+> If no one from there responds before it's too late, I can't do much
+> about that.
 
-On Wed, 16 Dec 2026 02:04:52 +0800, Rong Zhang wrote:
-> Thanks a lot. If you are interested in working on this together I will
-> happily add your Co-developed-by wherever your contributions are
-> significant.
+I have lots of suggestions for what you can do! I had a few high-level
+suggestions above, but feel free to ask if you need help finding what
+you can do.
 
-I'd be happy to!
+> (I suspect it doesn't help that x86 still lacks a mailing
+> list like the other Linux architectures have...)
 
-> Actually I am thinking about introducing a generic helper for
-> GET_REPORT() in my hid-plugin series, see
-> https://msgid.link/67d8f436a393757c594ffebd82f9cfbc33ebbb60.camel@rong.moe
+I've asked, more than once. The consensus is that virtually all x86
+stuff goes to LKML itself, so folks can use lei or other tooling to find
+x86 topics.
 
-That would cover my keyboard too -- assuming it sends the exact report
-length like mt_get_feature() does. It might also be a useful data point
-for that discussion. Besides the probe contract issue, the
-hid_hw_request() path actually fails on real hardware under usbhid
-because of the wLength rounding. I hit the same LampCount=0 on Aaron's
-v5 as well. I can post the usbmon trace on that thread if you think it
-would help.
-
-> I'd prefer to reduce MAX_LAMP_COUNT and initialize
-> collected_lamps with `= {}'.
-
-Sounds good, I'll redo it that way.
-
-> - We need a wrapper between {hid_device,hid-plugin} and per-application
-> hid-lamparray devices.
-
-I'll start with the hid-core hook, since I need it before I can test
-anything on the ENE controller. After that, I'd like to work on the
-wrapper. Do you have a struct shape in mind? I was thinking the plugin
-priv becoming a per-hdev container that holds a list of the existing
-per-collection hid_lamparray structs, keyed by the application's index
-in hdev->collection[], but I'd rather match whatever you're planning
-before I write much of it.
-
-Thanks,
-Cristian
+> Anyway, these are just cleanups and I'll resend them after the next
+> rc1.
+I'm looking forward to seeing them ... with appropriate review tags ...
+even for "cleanups"!
