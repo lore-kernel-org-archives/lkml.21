@@ -1,111 +1,128 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332171;
-	b=N5Vq/SMrXiN4himnreYjV9cJ42D32LVoO76Mosg81Ep/xj5NB7H4wh9oluwwOsk71FbT
-	 NfRZnx3ewS0UdQITCgrvDAhSrdlnRSZo79ZaOv49jmJAS0YVT91cuXMMFVEqf9WvBRyZQ
-	 3CRW8wm9+UuBSZlcYkOpSA9eR96eaYj6WEqzuhXrwdoqNNWyrF8Xgub+abqpCD5MsmXhs
-	 11vfiRrw7gZrdueRQDX7pH63Ogb5bgePFFSlTks1vnemXYjDOA2fLN9QARbvWmuS4Q0DT
-	 2QWqDuwga345inD5mRdXZlzNZzXX7EXo8hSHbHMjT6+AxU0Er6VH+kRbaWcim2+1QqA==
+	t=1797332223;
+	b=CNpauOAA9EbGIXW4ZJEO2dMq054U07quD7pUAlpYM1XGvDreLKvXN4RVIOMeMca3epbs
+	 2f7XMW4h/VBSBAPdye8U8osoWvwXCqOTo+aJ5Q7sF9F+opHSY5RpFy1D6tz9klbzIc637
+	 7IE4SPvcZ/WUnXyVtFHRMCaFJBQMl5/7ZSjqfGgTws8SqJdySXT36mSQ3ntvtprNlPnKL
+	 azuMDJsxhAQ9pQ8lPoA02+i9/hLZmiHVqEa/33jDEvS1QcJbOcO00WgT9+5cpik/D0LqB
+	 ci+45XPXxYj1yuVpRXoyXgFzmSDj+vFgW/5iPI7S9n7SK+fq9VqhCYQyAVsFyTHD8Zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332171;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=V7Qx3H7zv47EHb3ThmlFVfPlQc8U+/z3kb4RVtJ+YXc=;
-	b=nxQiTh8YiOngOEIqH7krgdxCvnaPyzrf45nYs2qehN3Mtqhjga6L7Mn8M4ksBYwqh+PG
-	 pB6HdJHNIWBqYK4yfNqsz/IwfCpd62boxYYPP3v05czsjQdtH+RkmEa6W5H0K/ZhqaaiB
-	 UruNALhxbNtUjtGMg9JcD9xW2MhuTq9he+fTesGaftQQsm22CaRBFaKeNrMd5fzB/NtBN
-	 A6Se14J6/QPFDY6yE3l3HxwthB9TO1FM4tlT4dDSynAfQkIfNSPP2YNNFaASDlbN05sIh
-	 Iyw/fNHgY2LtsmGGXJjSIoMaMrnkCfPLyQ3EjUl8JTNkXy1U3U12kFZ8R+h3/zSp5cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797332223;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=pI2yx7B7RgdoduBDR2VG+OLJAmeKMvyPMdtidILJHSs=;
+	b=NrhVLa9+47s8uoBm3XbMqDhrST/AJZVhNoKlrYLLmoGJGM2PhyQkDR+z2+TtwGFxU+8q
+	 tnKD3nr8H5PBiQfqw3yxyT3Cel1MiAfwQFA04zSAyfjdTRM4eCFz4VTVoYjkAnrFyq8EZ
+	 eScUOdqQt3mqJgRbcmUDZnrhP8cX23Os3fRE3ipa+BBmbVka3Y8UGSoJKVHo7B0kqHc8T
+	 9rWvBS0dL2uJlOZ3TiHe/N9IXb0kwSYTxpmUt5bgdiUlEGp9Pr8ZC3zZslZg4gpJlqZdF
+	 L1uaQwuY1wUK8tnkk6ooyCneg0FFhlkDv9es5rP60NFwLO8oH0r+w4rxsgGB2B3iG7w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pqX+odEM;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=C7VgWnJU;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dmarc=pass header.from=csail.mit.edu;
+	spf=pass smtp.mailfrom=csail.mit.edu;
+	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=yToEsoFz;
+	arc=none smtp.remote-ip=128.30.2.78
+Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1F83606A322
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:56:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1F83606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 96693606A31F;
+	Tue, 15 Dec 2026 10:57:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 96693606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pqX+odEM;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=C7VgWnJU
-Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFAIKm14029583
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:56:10 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	V7Qx3H7zv47EHb3ThmlFVfPlQc8U+/z3kb4RVtJ+YXc=; b=pqX+odEMewbFhP4o
-	uD7NXmEt/5SBgDR/JkJOa2Jl709JPhS8FRLNX18/JreQU3cF4fd25v/pp7yoqN5y
-	2dYPN9ZTxJnJPOzaEFdCBoyPd2trtHxEelDyDOa+9xGXwfh5sdqJ+o9ia78lrTcB
-	5mTOhhY/QNInMuHMmK8/HV+UfDCjiCVrnLIZWmaTK9wgNobpJEfMbyugnIgUJC3n
-	0c7WE+BF3RCl0vfl1NMpwBzzaGtJzZsCcIqsI81H11NvnZT2R1oG7QuMAWBjK3fD
-	e7WiPPE9ZXQ0aqcU4Xqgem06Q8UKuz9H80D/T4e3HJbjgaf0TeAJkI2prFOtOK7v
-	skxtlQ==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjyh09cu7-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:56:10 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-94c4b74fe36so10146285a.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:56:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797332169; x=1797936969; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=V7Qx3H7zv47EHb3ThmlFVfPlQc8U+/z3kb4RVtJ+YXc=;
-        b=C7VgWnJUhjcY/FyGWk3yvDh3/c6Ktv83KvQf8SJx1I1TVMAs4wj3qJYOUEY0qxosuF
-         bFbS+86uIIE/p+Cjfndmssnh7DBUFglIM7xOiRObS+X9PT6Lf8ZnwtGxhyLD1SII/aM2
-         A2SEV3mcWzyIbctrFZxoh/Soo84IIegkmuzbfLaQNdJNogp/jkxeAfJCkY2cj36BUS1b
-         q9SUxs+O2MLO3WKs9LG22MN/iulO9MpoJ9lltDtYK9hxFRpLB/nw/x6Gkni1LKTDoXep
-         z+CzRLgL6TqvuFPPAJyasmd7PE+z5q+naZTugPKS8Rs5xZPvGmNvJC6dnHRoa7zrH1U8
-         KLjw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797332169; x=1797936969;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=V7Qx3H7zv47EHb3ThmlFVfPlQc8U+/z3kb4RVtJ+YXc=;
-        b=LuBTd8FBG+yn36Qw8KSgeaL2RB43ySZxAXamCbhxtJEL/D/eTun5XHA4GNJMNL4EPP
-         PYVn3lQdg9xWX7KnojRIt8ufIYqg/vMm6bxVTglw+kNBIdNuzqGy66JAp7smf43Gd5zd
-         /7Wfg9F+bc6HziFaOQol9QPl030fyesJydV9CVeNb69Xb5E3RHNJUKxhcIh+1AXL+VrY
-         35NyhdT2zXmr8HlJPQnIpgCIkeQi4ajfNh1yf1yxzrxemWRSKooi9+SVapyfvKRboXGN
-         SQMvOG2zUKb7cY7T1FK/MaDSBE94KR885X6os1gB/knYjN85xGb0dZH7cc1iAK8yzB25
-         3mMg==
-X-Forwarded-Encrypted: i=1; AL+hErFyu6dFHwyDpI8YHd5DC6kxGsxiudL3C8aG35petcHl2rA1nxEWfAirbJHRlegKb7ktxePdbeA3n6yAJqE=@vger.kernel.org
-X-Gm-Message-State: APuU4Z9j9+Yc6tkfh/GesMVPtytjZaPiI0PWKRQW60G59MkEjtOdP1ui
-	FPhUFHPQZFZHf1axsdmmH+Yx6VjkSCtyDQl7Qwn60suDfxFjeg13QLVGKoWX2rQYOvWD+jumG7S
-	iO+qVtdak7pu97vh0Jts1J5KjGb01RQ5s/b6yu19mNuptF1jJtBoldb/dI8AhEl5s69M=
-X-Gm-Gg: AZFdTZd92i+U2EmFJdusVm5jf57EQiwFjKfXNr5fXvHXaLkbrHvjPZ87pzm9LaKq3BC
-	ukvjTnxI+DnuMxfcSVmiqWx9Sdh4d1wlk7JoFVOxuAcjB+jPtZ4ry20sODsBoiU3hvqtmo4CFnZ
-	QGcyHbayDJXF1N0A8llCIknr29l+fNbqltXaZ3hL9hPA9LKqgxnQarw3gAPVG0QTPclTwTGuOuE
-	hhR3QUvKQyADQV0LW6Hq3kpbQ/7iSiRNhpL4Vz39eoSLzLvktAf3lz2Q7vOqDKogyzXh2uAJWSA
-	ZvtrkPZ5EliZJtfl9nDwIQFLErt4hFs5fHhnSFQ+mT7Epocg6lWvbW026V09jyFtT8Jeb+ydpIx
-	EIanJYm/uJchbnKg/X3lb3D5XFxXggGK62IPQ1jbVu7MkMtxFHfTxvK7Xap6X5psWJXhr/qo=
-X-Received: by 2002:a05:620a:2e3:b0:94a:3a7c:f21d with SMTP id af79cd13be357-94aef1bfbd3mr2249344285a.1.1797332169083;
-        Tue, 15 Dec 2026 02:56:09 -0800 (PST)
-X-Received: by 2002:a05:620a:2e3:b0:94a:3a7c:f21d with SMTP id af79cd13be357-94aef1bfbd3mr2249342485a.1.1797332168692;
-        Tue, 15 Dec 2026 02:56:08 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805b28470sm557320a12.19.2026.12.15.02.56.06
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 02:56:07 -0800 (PST)
-Message-ID: <a2a1279e-9ee3-439c-860d-8d46d3596342@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 11:56:05 +0100
+	dkim=pass (2048-bit key, unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=yToEsoFz
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=outgoing.csail.mit.edu; s=test20231205; h=In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
+	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=pI2yx7B7RgdoduBDR2VG+OLJAmeKMvyPMdtidILJHSs=; t=1797332222; x=1798196222; 
+	b=yToEsoFzOmZZnOLR7xb2QFFuY0NsyuyjFt2ePJjvzAnXJXmeZiCFr4KW3H1q8+i+CfN0oPfxW5J
+	ofUL1Bb2WuD6+L4bnrvZghngATeJGFc1XTYvDWhuCT516FebkznhqaEASrKnDYS+whAIRSCDq60IM
+	D5L54NjeybYZOsFnqMa/oDtxkCFkn96WguFpN3mDIQa9cQEZubBoEbppmaBNaARc98VPitJvm4xMY
+	p7OQOJEr9PDU6hm0Rozac4dNhGYUOgte6b/DhJm1v53+YkR5XUd7qe/xdTaWvAvdSNKarTzA+2PCl
+	jt3/0XaiD4dXDeNWN489HBCFSR3esXDpI5kA==;
+Received: from [167.220.238.95] (helo=csail.mit.edu)
+	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.95)
+	(envelope-from <srivatsa@csail.mit.edu>)
+	id 1xdQCr-009DgX-1E;
+	Tue, 15 Dec 2026 05:56:29 -0500
+Date: Tue, 15 Dec 2026 16:26:03 +0530
+From: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
+To: Lee Jones <lee@kernel.org>
+Cc: Jassi Brar <jassisinghbrar@gmail.com>,
+	Michal Simek <michal.simek@amd.com>,
+	Saeed Nowshadi <saeed.nowshadi@amd.com>,
+	Tanmay Shah <tanmay.shah@amd.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+	Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
+	Anup Patel <apatel@ventanamicro.com>,
+	Conor Dooley <conor.dooley@microchip.com>,
+	Caleb James DeLisle <cjd@cjdns.fr>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>,
+	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+	Alexandre Torgue <alexandre.torgue@foss.st.com>,
+	Herve Codina <herve.codina@bootlin.com>,
+	Chris Packham <chris.packham@alliedtelesis.co.nz>,
+	Markus Stockhausen <markus.stockhausen@gmx.de>,
+	Sander Vanheule <sander@svanheule.net>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Ulf Hansson <ulfh@kernel.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Christian Loehle <christian.loehle@arm.com>,
+	Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Mike Leach <mike.leach@arm.com>,
+	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
+	=?utf-8?B?QmrDtnJuIFTDtnBlbA==?= <bjorn@rivosinc.com>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Lukasz Luba <lukasz.luba@arm.com>,
+	Jens Wiklander <jenswi@kernel.org>,
+	Sumit Garg <sumit.garg@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Zqiang <qiang.zhang@windriver.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>,
+	Namhyung Kim <namhyung@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>,
+	Ian Rogers <irogers@google.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>,
+	Mete Durlu <meted@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Alexander Gordeev <agordeev@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Sven Schnelle <svens@linux.ibm.com>, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	Palmer Dabbelt <palmer@rivosinc.com>,
+	linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org,
+	linux-stm32@st-md-mailman.stormreply.com,
+	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+	coresight@lists.linaro.org, linux-leds@vger.kernel.org,
+	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
+	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
+	Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
+	Saurabh Sengar <ssengar@linux.microsoft.com>,
+	Thara Gopinath <tgopinath@linux.microsoft.com>
+Subject: Re: [PATCH v2 10/15] leds/trigger/cpu, hotplug: Update name &
+ callbacks to match their hotplug states
+Message-ID: <ayEcw7JiXovulerM@csail.mit.edu>
+References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
+ <20261208-fix-cpuhp-state-names-v2-10-c358f263e6de@csail.mit.edu>
+ <20261208100152.GS12361@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,70 +132,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 1/3] arm64: dts: qcom: talos: add ethernet controller
-To: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Richard Cochran <richardcochran@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-        Andrew Lunn <andrew+netdev@lunn.ch>,
-        Yijie Yang
- <yijie.yang@oss.qualcomm.com>,
-        Yijie Yang <quic_yijiyang@quicinc.com>
-References: <20261215-qcs615_eth-v5-0-9866182bb24d@oss.qualcomm.com>
- <20261215-qcs615_eth-v5-1-9866182bb24d@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261215-qcs615_eth-v5-1-9866182bb24d@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0MyBTYWx0ZWRfX2T4MLubELAii
- JurcE0XYrOuHpW6BlDZuYlKQtIpnyQJmXj6EiNclTpKHznrnQ8VWC22fBDkQGhdh/gR+f2Ni8Jx
- 0BtMNCLT1FNpJfh2OPwDe99txrdzIpgihHMPCDxUA4OW9GsCZE9RYPxbe/y8YXbjJeDWlKGlJ6a
- eQTGnV1/dgAxesLp1RD6lIUIkcV+qjTh3cz77Ede6NnSByJwWM6rPQVwtIpHKc5GXHAdRIB907t
- kVx1Uh66uHx0FCwlB/729YJ57F/OK55ajAOCY8z0/YwvqYUVqzQy1N1QO64OneLUf+CHwQ70YCS
- c4JRSx2Tplg+sUt5R9HfUX3L9+4ba6N+pUSCk0hiFo66yIRBoC0+wOc7aiKOQU951E9fJvXrXEG
- e4UKIncm4L3xGuyV9TpuVYXbXmsgZ4mC3Y6EGnjDaTldeT9VBt/LnJoExzdbTTT5zF0eqTrHme0
- I90Qh9/7zB+JrHaIFbQ==
-X-Authority-Analysis: v=2.4 cv=TdwDJhQh c=1 sm=1 tr=0 ts=6b211cca cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
- a=COk6AnOGAAAA:8 a=EUspDBNiAAAA:8 a=EuTBLmSbXJQZNHQ0zrEA:9 a=QEXdDO2ut3YA:10
- a=NFOGd7dJGGMPyQGDc5-O:22 a=TjNXssC_j7lpFel5tvFf:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0MyBTYWx0ZWRfXwb7pjRYLvLlZ
- NBy41utGdNC9+n5M+7fzApfCkpMRmaj2kRFUr1JY0CUsQXFIALQgBjFWsrHqqnBwssfpUaGZoYs
- zB0YaiF29zWY1aZqxNxVek7npQieFZ4=
-X-Proofpoint-ORIG-GUID: GolCmzIYBGv3TeAHVcY47HbpTEYH-bvV
-X-Proofpoint-GUID: GolCmzIYBGv3TeAHVcY47HbpTEYH-bvV
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
- impostorscore=0 clxscore=1015 phishscore=0 suspectscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150043
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261208100152.GS12361@kernel.org>
 
-On 12/15/26 7:23 AM, Mohd Ayaan Anwar wrote:
-> From: Yijie Yang <quic_yijiyang@quicinc.com>
+Hi Lee,
+
+On Tue, Dec 08, 2026 at 10:01:52AM +0000, Lee Jones wrote:
+> I'm not against the patch necessarily, but all of your subject lines are
+> whack!  Please use Git and align with the subsystems that you're
+> submitting to:
 > 
-> Add the Ethernet controller node for the Talos SoC, along with its RGMII
-> pin configuration.
+> `git log --oneline -- <subsystem>`
 > 
-> Signed-off-by: Yijie Yang <quic_yijiyang@quicinc.com>
-> Signed-off-by: Mohd Ayaan Anwar <mohd.anwar@oss.qualcomm.com>
-> ---
-> Changes since v4:
->  - Rebased onto talos.dtsi.
->  - Moved over the common pinctrl and MTL queue setup to talos.dtsi.
-> ---
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Thank you for the review! Even Sashiko suggested using a subject prefix like
+this for this particular patch: "leds: trigger: ledtrig-cpu:". I'll make that
+change in the next version.
 
-Konrad
+(However, git log for this particular file does show at least 3 other upstream
+commits which used the same prefix that I used originally (leds/trigger/cpu),
+but I guess they were probably the odd ones out rather than representations of
+the accepted convention for this subsystem).
+
+Thank you!
+
+Regards,
+Srivatsa
+
+> On Tue, 08 Dec 2026, Srivatsa S. Bhat (Microsoft) wrote:
+> 
+> > The CPU LED trigger registers its CPU hotplug callbacks at
+> > CPUHP_AP_ONLINE_DYN, but names the state "leds/trigger:starting".
+> > This is misleading because the 'starting' suffix denotes the earlier,
+> > interrupts-disabled STARTING section, and not the ONLINE section.
+> > 
+> > Rename it to "leds/trigger:online", following the naming convention
+> > documented in Documentation/core-api/cpu_hotplug.rst.
+> > 
+> > Also, rename the registered CPU hotplug startup and teardown callbacks
+> > to match the states that they are associated with.
+> > 
+> > No functional change intended, except for the update to the name string,
+> > which gets reflected in sysfs output and instrumentation.
+> > 
+> > Reviewed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+> > Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+> > ---
+> >  drivers/leds/trigger/ledtrig-cpu.c | 8 ++++----
+> >  1 file changed, 4 insertions(+), 4 deletions(-)
+> > 
+> > diff --git a/drivers/leds/trigger/ledtrig-cpu.c b/drivers/leds/trigger/ledtrig-cpu.c
+> > index 679323c2ccda..5e3cb6c98843 100644
+> > --- a/drivers/leds/trigger/ledtrig-cpu.c
+> > +++ b/drivers/leds/trigger/ledtrig-cpu.c
+> > @@ -120,13 +120,13 @@ static struct syscore ledtrig_cpu_syscore = {
+> >  	.ops = &ledtrig_cpu_syscore_ops,
+> >  };
+> >  
+> > -static int ledtrig_online_cpu(unsigned int cpu)
+> > +static int ledtrig_cpu_online(unsigned int cpu)
+> >  {
+> >  	ledtrig_cpu(CPU_LED_START);
+> >  	return 0;
+> >  }
+> >  
+> > -static int ledtrig_prepare_down_cpu(unsigned int cpu)
+> > +static int ledtrig_cpu_offline(unsigned int cpu)
+> >  {
+> >  	ledtrig_cpu(CPU_LED_STOP);
+> >  	return 0;
+> > @@ -163,8 +163,8 @@ static int __init ledtrig_cpu_init(void)
+> >  
+> >  	register_syscore(&ledtrig_cpu_syscore);
+> >  
+> > -	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:starting",
+> > -				ledtrig_online_cpu, ledtrig_prepare_down_cpu);
+> > +	ret = cpuhp_setup_state(CPUHP_AP_ONLINE_DYN, "leds/trigger:online",
+> > +				ledtrig_cpu_online, ledtrig_cpu_offline);
+> >  	if (ret < 0)
+> >  		pr_err("CPU hotplug notifier for ledtrig-cpu could not be registered: %d\n",
+> >  		       ret);
+> > 
+> > -- 
+> > 2.43.0
+> > 
+> 
