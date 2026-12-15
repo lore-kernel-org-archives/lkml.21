@@ -1,100 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.54
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797336613;
-	b=uEz0iiiiXtOhnzm0K42MAtQsnLSB/e+TAKcK5/LLCqOJnSefgIAmeGtxKO+VwmufWYfm
-	 NAs+AE6OShkN4TrqynHn6DgcZbo2yKeSIIWAjPKeW9ywTi3SI0PVGpvnouQifd+emOcYV
-	 4yEVyT3iXpz/6YhicLihXMVSFXyUtEPK5qAKLr97vORqOlKcvh7L0n4CHkvnc7kUlIOr3
-	 zQqQK1ZsmTOYjH9BQI4ksufWqIfS292cYF5gN5QWbRaSr/FbRhbfTjzLATzlUfyzsimdY
-	 UnYCDssHFMnTBxJMOq5gmj178EQrJs/446WqddNeGStueTDx0t/gqcxj1UOXpatCIkg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336613;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=uGUMrXMLvCW0BNEvLggvcwvHq0hFbPX31lhOn9xwF34=;
-	b=H6/tDTs/jChBpYQpkKGS9VDYKaWZXtqBksDIhiOsujCvi5d9IwAUG08oKmy0k+25+4+z
-	 Sr/vLUMzv7nUWgQDrcGM+aJJBWiOA9v+pM34hSLHK8XrG8vyOywbOJzAEbKYuhyZO7T4q
-	 MuzC7dn0XKBPX00hgbskJAnCq00nuPWhbHE4o9FIccT91iZtzgwPTn4x+/q4uNbO2C/Ha
-	 O4omHhGfY7meBWWYMywgu+7BEFkYcTyafDaTWUs4aSXhf1AdVvSdrcy1NzATk5F80CIHK
-	 eL+6sZhZioujBTJNubcsWgnIhhdFBNCYrDI9Nom8ztS3LNIXawCH4rDfEeKcaeO/1sQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b="f/bCdmGA";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.54
-Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797336672;
+	b=hiRXpyT0prZb8cz7xZ1SbRiwIGB2BAZrJ792JfhS6Jm8r4hr+L7QeE4S+2UoC2ZhV2VC
+	 ooBjSbw+C/1MZ5meerhg5oput7BfOm5DNbC1rzLBSU8tsrPqk92o2A57taUECl7vVeLbx
+	 tjNDHqyTuWzADk84v5s1/xWHpDQl0opGg6OjHoYBXA/nG/gQMF4XBKzuAFKnNQtwvqaTb
+	 19tim/kODOU+zbeKmSzNFc/RiuBURwfQY0f6pyiWkH68tng0LvFkw0JozBUBvvcSeGnqp
+	 Vit9rM14COtDcLRZBKl7ChkRNIHvdrfeYjLDjFj2GTuwWRQDGgplOD1sDRqd13JdmoQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797336672;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=WmCmJwQzYIng0WNvun60ISQDyeDMTXWH5nq+Vm/bed0=;
+	b=d4uOYeAL1ERaUJ0tBfCUheSIG+ZPg/KelTLNh+YsuCAb1I03YD9r05mFjrtfQdwhWckJ
+	 dBkk0Xrmy7+CGpYOQpjOfNHvVth2Hjajv0hDg6WcfKI6sk5OBRFzwjsuimjRGSoLU4vqK
+	 giOI0Ry1TL3bA/xoj8+sJ1tX/+50X77I8qcqEyd6lBBzknCxTQWYKq0EGEWSQJvtpUcQ7
+	 /WxyvAPCdA4wUdD3MeEckb3Itb69ZY/oLwFl21g9GhxJuZCJko/buYdf4K01sGlztny9D
+	 BVMHcFZj5kTdl3fwrowZCdY38O9XBkM6ZKuaJ2JYy6hkcFpozO58Tj3wAOmSvbN/0/g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xca+j4ws;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FCF8606A322
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:10:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FCF8606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67C6C606A31D;
+	Tue, 15 Dec 2026 12:11:12 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=f/bCdmGA
-Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-6e560e00a86so359746eaf.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:10:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797336612; cv=none;
-        d=google.com; s=arc-20260327;
-        b=pZGeBvKp/Y0KKepT7fpBqTv8MyygjHxPCvAGh8ypLmy1JXEHSgd7kLJW6vEXV8GVzN
-         c+P6dEd+fSsnax1cdSl1+p04mWq5gcyU7Vf0sZHqhBX+QSVsuaP5S6308NmNXoPPLrGs
-         YLxzdgCual957/8D/5ClPHEYM5L38J2ENgZsOJxU1QMTx/6ErBnhwdELLR3ECe/hyCH7
-         4nrYAjDZ2Z+RQL5PrPRZEreoG8eRrgLn1tgfXMH/hqmolJxkiP3XdgEimhvK+z5M149J
-         PyOmii1kHkUVIaShzgxQ37uyHhZtQZU+TuONlchHoUbW8q6u0pPvLGnawuQ91yMaT+/m
-         OljA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=uGUMrXMLvCW0BNEvLggvcwvHq0hFbPX31lhOn9xwF34=;
-        fh=bvitP63AJ3ujpKAkcL66eml7m2ov5Nzn8TzAlYtgXSA=;
-        b=FEAm0HSO9Q9yCFfTLH7Ocz0wPoPg9yx+Fr8OmU3wnjafv49lx6vSoTV0yCtPLpR6jw
-         3Q1MfOypzvRL25GouVV8Bs+0M6SB4LSrb4/4jeHSon8IJl87J6iC2uAKtNCsWLNlKLlG
-         a4AouKScQEzjWwNZ9POJPzc2lkf+xeqDCpTORqlxwvvMjlhgeXFaGAFWAnc6jWR9Mn+G
-         0fVQFzOi6YaNsZQaAE+CWqzvxinAieZr6lOZwGo2cltPSaSDoWzp84OoDCNue+wtq4dj
-         u8a/+FibpPEiRrNC4XqI3c0w89eOj/+rScWQCCcwx7GSLC+SomEVvytFbq7g6PmCLuu3
-         NMUw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=bytedance.com; s=google; t=1797336612; x=1797941412; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=uGUMrXMLvCW0BNEvLggvcwvHq0hFbPX31lhOn9xwF34=;
-        b=f/bCdmGAhryg8iyCDKZ1INRjc7/ptzN6wPt+ibKTiZBBiKZiihZrnS11b/ClQSzRa7
-         krCEm1hTIfR/ft6WVBqSBlV+fTU9mFbDhzIa3r48X+VAfe5gE3iJR/0POGISyGlQp3KO
-         vcgIqK9RaUUTe8NGHTOHhx3QH6qne13P5ioYuzUIzIroQl+P8ao1wyas5FZtD1bWZedR
-         QpRRiNQ2e3tawQxCt2kD/PNuLFU2EQCk8gaF24bh4KFa4+EboNyUkIBP5aLcXe+nLtZ2
-         owfZf4Lv/qwe0Y7u8roDceWvIkT7UQGKT0r4tGKGDXlwTpNV65gz7GdANTpIViTQqcQG
-         fRIA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797336612; x=1797941412;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=uGUMrXMLvCW0BNEvLggvcwvHq0hFbPX31lhOn9xwF34=;
-        b=DyF0zbhUArQmRNw/zzROcIw1/oeUtRjrUnH2O387bs8Fdn2WrkO6eDrQ+AForGeqrr
-         IRTfB7rQfYGsNrRIIG5XZ5HOpTnd72X/lR9yctMRY6uQg1mRdTDCZDINYYgoGsF/OF+V
-         rlEshVSMTDGY4DSvjZ0o2yz7gIaHdX5nsFEzc4v3W+XEClDFlGIiifX7ENrPevJIL3Uu
-         BQIsFIVclUunh4WhAfUUqHKvfa01aZN2A2NgQx9niWf30llAE69kFwFXhbEvuA7EZY1I
-         PhnR3iGvZg/Us9piaU0zcP6rrcpz3Q6+88yrVRj/ZFhmavUnMuTB142/gE3TRkUmCmNy
-         YlwA==
-X-Forwarded-Encrypted: i=1; AL+hErHKSoehv2fm2g+UjVMY9YLSYWGUfxTkl3xQFWR/UaTOW8OIxcgFmTA7OL6srwfTUFzQZcW4GR3X7k+rluk=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+FSm+YnHLP3ULkXTWeFodX568I4L4W5nhsI9dq0mTfvX6sjI0A
-	23YjO00VP8a2vb+vtN3zQL8IIiDxbUfBQXGfPNOhS+NvCyT844cbzNoXe9T2Dm3vQS9Msdm16cP
-	08a+/UwFz/vFtOVvTB2+T8zDlV9xw+6CNnCsEMgWrnw==
-X-Gm-Gg: AZFdTZfNsgrnIzbI48iErx/0xlP12MjsH4gIiabredaw79WOb7IyDI1oEwnvylV+/vS
-	n00LJbJ8EL3isS/y1d3Z288SMkfv3ISwBLRR8E/MCvzsy4JYRlm8wtPakC16TEOX9Jy5xrDS/fW
-	FWwsYqVcKadJHBLCNBW6t1ttyhKbmYJAmtp2UYlQBT4e4/TjUn83sRwGuPR80Q7YwAeDpZdYMJ+
-	Qny/LysM8v7IIodvfuGy4oWZDenwNxLE8lwQjHyvJnGCrhnNKW/bpzquJ12yKVuYcNdsG1efyw9
-	8hfNs0AF80q1fejNu+Ih0aZP5WwbwrSoy9DxuwFZSzCkd+xyZVGxMFKv8G3G+CJV1y7Lt57FGy4
-	OuCZ/hsHz7rIYwKuWekMm7YXYyxNjtXPmwaemWrQZR0A=
-X-Received: by 2002:a05:6820:3090:b0:71c:5dc6:e36f with SMTP id
- 006d021491bc7-71dfa16681emr1387938eaf.36.1797336612196; Tue, 15 Dec 2026
- 04:10:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xca+j4ws
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D8A251F00936;
+	Tue, 15 Dec 2026 12:11:07 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797336672;
+	bh=WmCmJwQzYIng0WNvun60ISQDyeDMTXWH5nq+Vm/bed0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Xca+j4wssWfWAdNDvuXkLc7MrwwNet2Eo+pPiJtoirCwdg7mkxYjyvBOUbkykBOFw
+	 /+plrIcU1mjYsnC0l8MIV+/Rp/QZwqUUWtJ4L+007VJqWLYL5A9XcnyPPCmYGtcHIU
+	 pszPEY1iEMvr77/IHWZBjN6VOrns5LYd0y2+0fcCpHd0ZQG1O1m00xaABgN2Pm5gDB
+	 NqROZVByCt5xrzpvU64LlNQpcLqE0DEYtQTPmuVMGxClsgBbEwLim7KDWM4HCG1cqd
+	 ZJd/IWm2A6QGzd++jugwRDWec+Q21lDzIbmPCbDpmxuJp3OazRMbCw+xFPadBZvdHC
+	 vMv44CAYdDtqw==
+Message-ID: <0e35f308-31e0-47fc-b2d2-45601d46209f@kernel.org>
+Date: Tue, 15 Dec 2026 13:11:05 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,101 +51,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <b06e1fc2-87f1-4004-8102-c8cc8928345c@intel.com>
- <awOwIrJLVLJJVWNq@chenyu-dev> <c8f156fd-bf29-463b-9b42-fa572ce87c5f@intel.com>
- <awZtxwVxIRx/oyOB@chenyu-dev> <89f56594-9088-4b3e-ac7f-0cf911e08731@intel.com>
- <aw66r2eyLGOTHXXF@chenyu-dev> <b093f7b6-384a-4d16-9b98-caeb4161d825@intel.com>
- <CAEEQ3wmAWvd4Tk8SneS8UGoCpSdWrnyD0Nud5gfnyCGC4P03eA@mail.gmail.com> <7b299558-29e9-4f44-9870-28677efa54a3@intel.com>
-In-Reply-To: <7b299558-29e9-4f44-9870-28677efa54a3@intel.com>
-From: yunhui cui <cuiyunhui@bytedance.com>
-Date: Tue, 15 Dec 2026 20:10:01 +0800
-X-Gm-Features: Aa3M54qENpxos7YCL2xSmjVrT94usLVQjxhdhrAWu6Z7inOVWCih87jpr1ab6sY
-Message-ID: <CAEEQ3wnDP6HR-WW=pm30w7YYcEiBjHvNgNdHhH_t5ZQdA59A_A@mail.gmail.com>
-Subject: Re: [External] Re: [RFC v3] arm,x86,fs/resctrl: Generic schema
- description Proof of Concept
-To: Reinette Chatre <reinette.chatre@intel.com>
-Cc: Chen Yu <yu.c.chen@intel.com>, Tony Luck <tony.luck@intel.com>, 
-	Ben Horgan <ben.horgan@arm.com>, James Morse <james.morse@arm.com>, 
-	Dave Martin <Dave.Martin@arm.com>, Babu Moger <babu.moger@amd.com>, 
-	Drew Fustini <fustini@kernel.org>, Fenghua Yu <fenghuay@nvidia.com>, 
-	Jinjie Ruan <ruanjinjie@huawei.com>, Borislav Petkov <bp@alien8.de>, 
-	Thomas Gleixner <tglx@linutronix.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
-	Peter Newman <peternewman@google.com>, 
-	"chen.yu@linux.dev x86@kernel.org" <x86@kernel.org>, 
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] mm/memory: Use a level-agnostic TLB flush for arm64
+ CoW faults
+To: Dev Jain <dev.jain@arm.com>, Ryan Roberts <ryan.roberts@arm.com>,
+ Linu Cherian <linu.cherian@arm.com>,
+ Andrew Morton <akpm@linux-foundation.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Kevin Brodsky <kevin.brodsky@arm.com>,
+ Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>,
+ =?UTF-8?Q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, linux-mm@kvack.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261215065636.3559103-1-linu.cherian@arm.com>
+ <20261215065636.3559103-2-linu.cherian@arm.com>
+ <44a3bfde-8269-4479-9789-78a4754e180d@arm.com>
+ <eb7e1ff8-c9e1-44c7-87e3-976ecbe333f1@arm.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <eb7e1ff8-c9e1-44c7-87e3-976ecbe333f1@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi Reinette,
+On 12/15/26 11:07, Dev Jain wrote:
+> 
+> 
+> On 15/12/26 1:42 pm, Ryan Roberts wrote:
+>> On 15/12/2026 06:56, Linu Cherian wrote:
+>>> Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
+>>> flushes pending TLB invalidations before installing a CoW folio, but
+>>> uses flush_tlb_page. On arm64, that issues an invalidation with
+>>> a level 3 TTL hint. This can go wrong if the old entry was at the L2
+>>> level (block mapped).
+>>>
+>>> Use flush_tlb_page_any_level for this fault path, which defaults to
+>>> flush_tlb_page for other architectures and flush_tlb_range for arm64.
+>>
+>> No; either flush_tlb_page() is correctly spec'ed for this job and arm64's
+>> implementation is wrong, or it is incorrectly spec'ed for this job and we must
+>> use flush_tlb_range() for all arches.
+>>
+>> I was the one who added the optimisation to the arm64 implementation. From the
+>> generic docs at Documentation/core-api/cachetlb.rst:
+>>
+>>   4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)``
+>>
+>>         This time we need to remove the PAGE_SIZE sized translation from the
+>>         TLB...
+>>
+>> So my interpretation is that we can only use flush_tlb_page() when we know the
+>> TLB translation is PAGE_SIZE. In this case we have no idea what might have been
+>> there previously because we dropped the PTL before flushing, so we have to use
+>> flush_tlb_range().
+>>
+>> I vote for changing this to flush_tlb_range(). Alternatively, if others think
+>> I've misinterpreted the spec, then we should improve the spec and fix
+>> flush_tlb_page() to conform.
+> 
+> A PMD-sized pagecache folio can be mapped with a PMD-leaf when we read from a
+> private-file mapping. A concurrent zap can come, then we write on this mapping,
+> CoW will install a PTE mapped page.
+> 
+> So we should use flush_tlb_range().
 
-On Tue, Dec 15, 2026 at 3:16=E2=80=AFAM Reinette Chatre
-<reinette.chatre@intel.com> wrote:
->
-> Hi Yunhui,
->
-> On 12/13/26 11:49 PM, yunhui cui wrote:
-> ...
-> >
-> > control_mode can currently be switched at any time, including after the
-> > resource is already in use: the default group holds tasks and CPUs, its
-> > schemata may already be configured, and non-default groups may exist.
-> > Since control values may be reset on a mode switch, switching on a live
-> > system can change the effective controls, not just the interface the us=
-er
-> > sees.
-> >
-> > Is a switch on an already-configured resource intended to be allowed, a=
-nd
-> > if so, what should happen to its existing control values?
-> User space can switch the control mode at any time after resctrl mount. F=
-or
-> controls that have 1:1 relationship between legacy and backing control th=
-e
-> control mode switch is expected to not impact existing resource allocatio=
-ns.
-> When a single legacy control needs to be backed by multiple controls then
-> the architecture may be forced to adjust or reset existing resource alloc=
-ations.
->
-> For example, if MB is backed by MB_L3_MAX as it could on MPAM then switch=
-ing
-> control mode back and forth should not result in control value change and=
- thus no
-> hardware reconfiguration.
-> Alternatively, if MB is backed by multiple controls (as with Intel's regi=
-on-aware MBA)
-> then there may not be a clear way to translate control values back and fo=
-rth and
-> the control values may need to be reset.  Please do keep in mind such res=
-et is only
-> expected when user space switches control mode, modifies the control valu=
-es of some of
-> a legacy control's backing controls, and then switches control mode back =
-to "legacy".
-> A user familiar with all available controls is not expected to do so as p=
-art of
-> regular use.
+That's not a scalable approach. What if we had PUD-sized folios, should we zap a
+PUD range?
 
-Control mode switching is not part of regular use. Could we use a mount
-option instead of a per-resource writable control_mode file, following the
-mba_MBps precedent?
+Simply because of a corner case scenario?
 
-A runtime switch adds the mode-change path and reverse translation/reset
-semantics, and as you noted, control values may need to be reset. That seem=
-s
-like a lot of machinery for an operation users are not expected to perform.
-With a mount option we could default to legacy, select native at mount time=
-,
-fall back to legacy (or fail) when unsupported, and report the effective
-mode through show_options; the tradeoff is unmount/remount to change mode.
+There must be a better way ;)
 
-What do you think?
+-- 
+Cheers,
 
-Thanks,
-Yunhui
-
->
-> Reinette
->
->
->
+David
