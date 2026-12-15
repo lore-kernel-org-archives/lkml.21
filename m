@@ -1,101 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797331604;
-	b=ztOX7ovyiyKjBajJf3MN+09CLIzJntTWTQe58JbaEKm6J6QmPJcpf6Vamyz7HKfTCE5a
-	 pIcit3kft+wDt2XaT0wAJXrURzUGEAWcAQ//qcZ0VwyGZcuUxKIE84wxPEwVWPmWyhGA4
-	 je64UDxp6tfm3+VK7GiJy4+4yvYWUghMn1rDLp1nv+5H3Cech1sDknECsnPUolq6uI2/3
-	 JeI8qKkZCaAVC6jWGxeR8qZmituoBZ0OJtKz0pZ1tZ5OZVPMDhoJwHbhJhtuDGQ/uygB1
-	 cSfNbyTHci3LYN9KcptzIxHQ0xpSTiu34JriqIFcc3B1Gy9x6kW/m0Gc9Wf/M0FBmQg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331604;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=IEMJ8OO1+zfiDFNHeq46iIvIblp9spBWESSAfrUqR9w=;
-	b=MvjJG7vFUjv0d+pdIQSrxBBY2Z+5BnhtcORC6mJfWlhnEu6VSCHFRCbj6669JrK+W6EH
-	 2QQprMC9aZ0OIT7AmnhEYuWXo34OEjrtN8vU+hxUlxD+pVqNX+wQRJGUJHFjL3M8ZcJCI
-	 O/IcmB7y1jrKmxzTKTom3F6AWTpKH6nIsn885kTeymA8IReedv3qruQn/qOXDh/2zkKdG
-	 BGLvtyIY5tJyL3avpzKFd4MqCn3YfW69SH4SVD6Q7NL0564Q9CBjgjstJMDtiNHjBFcFz
-	 0UQk5RqzsPp5WNQS/MwtavA1ACuUzmeV92p6oBaAm7mtJyxWw0LQa1QSBVmpLbbXjnw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OWDkGA+O;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.171
-Received: from mail-yw1-f171.google.com (mail-yw1-f171.google.com [209.85.128.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=160.30.148.35
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797331610;
+	b=PxvuVXaqW/iex1HEpro8CmWJW+JhVSTJvh2kuLDMXjSTDBYtyQ3/6Xu99eJXLmuLUUFQ
+	 Z+5s3s87XXK9eTDacvJA8Ks1yZKK584xNfH0xOmkq0oMpc7xKp66p9v6BAnX1iEX+ujEB
+	 nfUvok4yAscFQ+w3Kmvn1nEVy0dN2O/2jwbD6F5j0XY/6QEpVwhN5giHqkscXeL78dQcA
+	 Yb9iIEGPHNVrKGIRC5fwv3LnBodiND7BUwjA9qtPLLsEoMDuS/1lbFu0lRED1TRlNCbu9
+	 cgEtXXAg8eKbV2upJgo4WKMSS834JV3EAlj3unAwNoQN73iNE4nvonB62BFM+oxJ5gg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331610;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 X-Zmail-TransId:X-Mailer:Message-ID:Date:Mime-Version:From:To:Cc:
+	 Subject:Content-Type:X-MAIL:X-TLS:X-ENVELOPE-SENDER:X-SOURCE-IP:
+	 X-CLEAN:X-Fangmail-Anti-Spam-Filtered:X-Fangmail-MID-QID;
+	bh=S6BOpcmRBLktrLZK1CdyMmMzMchsEu6I4iG1gcp4UKE=;
+	b=4dHMQYGW+4eGwXfkYfR1DO+uS0w9N0XMNYUXGo/9L7+bmbIoELrvJ7HHP7zS2/uyPpHH
+	 nio3bTz/Iv6WJ9s3s23CwhvlnX3LPlwVl4epqsGIjt3Azl1evRCjytOV5o3DwUKjf1DrW
+	 8efc+RiwldefLcIlKR/a7QBgReaLikD4vi/A4eW04GIenzIB5b+XMNIol58PAotGFGWzh
+	 fn7rK9yblX1BHSpmnf1/PHWvnl0IcnhsJFCibIUp0ilMScXnbRrHT8HFKrdDWDylnyDh+
+	 9u1KZodoye52ep0M4JkY8i8PZlKMG8+DRlGLpEko/inGSKqUsSKN4Nc2YO3TZCg61DA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=zte.com.cn;
+	spf=pass smtp.mailfrom=zte.com.cn;
+	dkim=pass header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=veg0cFfC;
+	arc=none smtp.remote-ip=160.30.148.35
+Received: from mxhk.zte.com.cn (mxhk.zte.com.cn [160.30.148.35])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 555AE606A321
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:46:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 555AE606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EB2F606A31F;
+	Tue, 15 Dec 2026 10:46:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EB2F606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=zte.com.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=zte.com.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OWDkGA+O
-Received: by mail-yw1-f171.google.com with SMTP id 00721157ae682-8b5c0d8a835so5941037b3.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:46:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797331603; cv=none;
-        d=google.com; s=arc-20260327;
-        b=haUx9pGaAbwm2pEV1S9Jx46PLgzOVXGaDz9F6JmyaAkmW5SAS/JN6nUTzIvsxPKLNT
-         1315lqTtwvnJAGZl1dCAYOVRx0itGhrlMM7eHNTJXjzF8k5OhQKPsIzBy42lwuBu7GRb
-         4OJDclsDjzSGYiKpu98W4ANbR+mqWAoLJaAUSyaJlVJD9Art9bg8ojWSMU/CohFjHCPe
-         8kzclxFy+r4fpgS9hXcGDCIxa/E9uxwWRyonWWBmHISkjHwNd4d84pPSwzx6Q7jxGiWo
-         40jc62vW2AWwgKH/ui0qurZBsMpFz49zLi9KfiVkmeLC5Mb8wqMv23vimck9hTWtvayN
-         EiPA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=IEMJ8OO1+zfiDFNHeq46iIvIblp9spBWESSAfrUqR9w=;
-        fh=STbd87H2LBbprHrs7xCl3y4vYGTXnnPlUnP3lxlPlqE=;
-        b=hGN5BmEYipnKpRG3UyJPOrTw8Ut52l+QBTKooiOXi2QI65yPgujWnJGFCF7godEAAj
-         UtMQh1nC71IOZNQUG3Rvo83f1U4gRd0j0zgmi22C/P5+0qkUMmf0uzk/e+dVGX+5Zk37
-         HubopfNrinwCZiu13Oo+v67/TDR066vlVBzYZyz0/7JDuB1/gn6oT69JX0sAL4lH5FNT
-         1nZmk+JSyWcBoLSOBXUvKd0v+nbB5UNg3DZjAzCS0LQaodQ3mr+8xBinRG99vDkOk1iA
-         H61Ki0LAjKS1ZtFx0rFOgPZ/8rERv2LXIGC0w15Cs9RDqV4maSC2c7m5X1xjvdQ9brds
-         4yIQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797331603; x=1797936403; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=IEMJ8OO1+zfiDFNHeq46iIvIblp9spBWESSAfrUqR9w=;
-        b=OWDkGA+ODIp53gp8Fl+stkDx+LSG32wk5LIAx6rHPLZexAN8L/qJ1zWUlDA+H6z81b
-         ACT7bbCUDmqCGlXHdIIhkpzi88XBbeSn/rkcA7SKTFrRVRGyjuSnTKd6gmVhUXzXhqM2
-         KDPYBTd9ElT46viwa4Alsjownt+xBhTuqu+8/HkqAcTM8VsPMiOE9L7hZtRZienfI7Um
-         Yozgvv+tDgeV9907HMkHgOaQrNIOTIBkz10JvlgketBNAHW1F5Uj1e8oE1oYLUbRw2MU
-         XX3aPv073MsBhLWJInYbmjhNEyoISj0a8uanb6l8fYRQ2vFzLxDjIByKWVcNyz28qHH/
-         uzoQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797331603; x=1797936403;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=IEMJ8OO1+zfiDFNHeq46iIvIblp9spBWESSAfrUqR9w=;
-        b=ZUBV/AqWswvx8uAvvW1aH1tz56y7KO2UU9uzMr1CwHVgSXTpQXLZQFdlZghkuUrzsd
-         rsj+QRAzJTn/rh9mUC3WxDOB6FJK09p/GDEOtUsM0iS7AiEfp7ckpGKsKD9pzu/qSBgj
-         5ms34qZN/C32nKbRV530yyB2dJcIffDJqKkCsdWSM9eRrNnZwpTsawe5K3L8GCyuipjF
-         EuqlxPTwFEljGHi9IQuBtVweZu8I9Ud0FgsxwC2x6WKiKVZeDamBBik3kpNa+FIRUK2r
-         hR5nkN1jr30MhV0n6+PvqijndfCFblaTY7lZmvwpVxIIFRz031RGPCMVKZQ11vr5I+BO
-         dY7A==
-X-Forwarded-Encrypted: i=1; AL+hErH+mlRJ0tDcjZuIRaD72MZH6WLD02QeYfmTybOZgsflPhTDmVuBqZfR5a1YZY5I1ACAryletoq1CFDWvvU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEX0CYp4Dk4gqHf/3QDGAAArprY0ow4lOKzpz15sZL7rEqWEYQV
-	Uk2OJTDnMgdgQaNqVrMCMJm6hIiIzTrJe8k4D2rIWkizCrz0KhR6CLYYTcvJ70ZB9VXFupZnx55
-	wl9Lu7lAJElW6a6PBVLI0/B6WN4yxGpNci2RA
-X-Gm-Gg: AZFdTZdZYS4BfwHtxUBtOLLHHtHx7yGvyc6nFGzPCye51ls5hHsVlOZqBWFtd901Wx7
-	9MAXtICvL7JGM/jpn0J+xVjecqs0ywm1/evX4HyDx+u2T5A+Rc5gzs/Vrh45DlLrVFC56QD9q51
-	qwLP9WDAORX+eIwuk0/+8xfSi0ne/hJPtHF4jLQPKQSRRnRk+EHoO41qJy3mSOjh5Rm18YrM9Dh
-	OhzLHVJJe8AQirXW2H29nRqV8nywIY/VeCTtScZTpgOEu2XC+Vuvi0eQsQHSjl2YbgNwaehciXv
-	8CQtodG3c+h0+lqoj37jQsHvXLD8lvG83y37Xr4CnH6svDj47DW1oqBL1HY5n1IXkuP3UFRZsei
-	4dl59rZD/JQHKItlC6Jou9L+G3i6DS6D10fv/vHG4mhkNRDZUMwe5o8BR/78ZYd9dtvzaIgRheS
-	1Im8AgNBrnkV5DzjA=
-X-Received: by 2002:a53:da42:0:b0:67d:a3f0:7d98 with SMTP id
- 956f58d0204a3-68093d711d9mr565019d50.81.1797331603304; Tue, 15 Dec 2026
- 02:46:43 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=zte.com.cn header.i=@zte.com.cn header.a=rsa-sha256 header.s=z202610 header.b=veg0cFfC
+Received: from mse-fl1.zte.com.cn (unknown [10.5.228.132])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mxhk.zte.com.cn (FangMail) with ESMTPS id 4jpYdL6t8Pz8XrrM;
+	Tue, 15 Dec 2026 18:46:46 +0800 (CST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=zte.com.cn;
+	s=z202610; t=1797331607;
+	bh=xzJSqJCxIrS1I/Vf0rUFXZOUJY4i/7rsd757kjqA2nM=;
+	h=Date:From:To:Cc:Subject;
+	b=veg0cFfCYTS1FOU+ljBk4/2jKbXInyKOr3WLB4AC92/XUxmX3Qa2u+a440X7p7E5i
+	 jc/5VmaTgY60YPmm96ZKwf4gpAKQ+d9a1Cb76cunZDNYHlqxCLo97tIHwzKP5kjxbp
+	 2yYU9pr3+GB1D1XRhhsOrGYSYk2bC/eWfsqwpkWuDTqOAbFaQGlBljEhO+08vRHR14
+	 Xd1+3PS+p4PS/3uk9XYC2HEd9IxybQWDWqqqPgorF8VKZUkl1GXlOYWyMnSJjiNPXh
+	 2cWtIuNjcfZTJQcsl0qbj4XaRznDqTrF+vR3eh16xuxZ+zcAEKAgk10RXV5/fjwzxc
+	 VbjmJXs1bbnLA==
+Received: from xaxapp04.zte.com.cn ([10.99.98.157])
+	by mse-fl1.zte.com.cn with SMTP id 6BFAkf67087419;
+	Tue, 15 Dec 2026 18:46:42 +0800 (+08)
+	(envelope-from shao.mingyin@zte.com.cn)
+Received: from mapi (xaxapp02[null])
+	by mapi (Zmail) with MAPI id mid32;
+	Tue, 15 Dec 2026 18:46:44 +0800 (CST)
+X-Zmail-TransId: 2afa6b211a9419d-e3cf9
+X-Mailer: Zmail v1.0
+Message-ID: <20261215184644721-Buy_p__uAu63yawS9PKP@zte.com.cn>
+Date: Tue, 15 Dec 2026 18:46:44 +0800 (CST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,53 +69,79 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261212-pvr-unmap-all-loop-v2-1-e1a86e3d491e@gmail.com> <CAKbEznsmp3MfRkjtE1GMUBPBTxAKgb3yptd+ENM1h4b-u4w9HQ@mail.gmail.com>
-In-Reply-To: <CAKbEznsmp3MfRkjtE1GMUBPBTxAKgb3yptd+ENM1h4b-u4w9HQ@mail.gmail.com>
-From: Gyeyoung Baek <gye976@gmail.com>
-Date: Tue, 15 Dec 2026 19:46:32 +0900
-X-Gm-Features: Aa3M54orxetobHLGsyvjZvCwpTKVZOnklcqOwd1Yq_n8zDtvqw5rTl-npc3YnqE
-Message-ID: <CAKbEznsd+Ha8Oa7hNRVz4=NPhr0OG=RNVz2Wkq3tFiyQg+V+9w@mail.gmail.com>
-Subject: Re: [PATCH v2] drm/imagination: Don't retry a failed unmap in pvr_vm_unmap_all()
-To: Alessio Belle <alessio.belle@imgtec.com>, 
-	Luigi Santivetti <luigi.santivetti@imgtec.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
-	Matt Coster <opensource@mtcoster.net>, Brendan King <Brendan.King@imgtec.com>
-Cc: imagination@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>, 
-	stable@vger.kernel.org, Alexandru Dadu <alexandru.dadu@imgtec.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+From: <shao.mingyin@zte.com.cn>
+To: <axboe@kernel.dk>, <linux-block@vger.kernel.org>
+Cc: <linux-kernel@vger.kernel.org>
+Subject: =?UTF-8?B?W1BBVENIXSBibG9jazogcGFydGl0aW9uczogYXZvaWQgb3ZlcmZsb3cgaW4gdGhlIGVuZC1vZi1kaXNrIGNoZWNr?=
+Content-Type: text/plain;
+	charset="UTF-8"
+X-MAIL:mse-fl1.zte.com.cn 6BFAkf67087419
+X-TLS: YES
+X-ENVELOPE-SENDER: shao.mingyin@zte.com.cn
+X-SOURCE-IP: 10.5.228.132 unknown Tue, 15 Dec 2026 18:46:47 +0800
+X-CLEAN: YES
+X-Fangmail-Anti-Spam-Filtered: true
+X-Fangmail-MID-QID: 6B211A96.001/4jpYdL6t8Pz8XrrM
 
-On Sat, Dec 12, 2026 at 11:02=E2=80=AFPM Gyeyoung Baek <gye976@gmail.com> w=
-rote:
->
-> Sashiko's review raised two points.
->
-> Point 1 (L1/L0 table leak) is the TODO we agreed on, so I'd leave it as i=
-s.
->
-> Point 2 (GPU DMA UAF) is new with this patch: after a failed unmap, the S=
-W
-> cleanup drops the GEM reference while the PTEs are still live, so the pag=
-es
-> could be freed under the GPU.
->
-> A proper fix (an unmap that cannot fail) looks hard, and I don't know how
-> long it would take. Until then, I think we have to accept one of these tw=
-o
-> on failure:
->  - keep the VA and GEM ref as v1 did: no UAF, but a leak, or
->  - free in SW as v2 does: less leak, but a possible UAF.
+From: Shao Mingyin <shao.mingyin@zte.com.cn>
 
-Looking at it again, I think an unmap_all() that cannot fail is feasible.
-I'll send a new patch.
+blk_add_partition() limits a partition to the end of the disk, but the
+check computes the sum of the partition start and size in sector_t. A
+parser that reports a sector count close to the end of the address
+space can make that sum wrap, which skips the limit.
 
-> I believe either is better than the hang we have today. Which would you
-> prefer?
+For example, the EESOX parser derives each partition size from the
+difference to the next table entry, so descending starts underflow to a
+huge count. The partition is then created with that count, and
+bdev_set_nr_sectors() stores the shifted value in a signed i_size that
+turns negative. Reads on the partition return EOF, writes fail with
+-ENOSPC and lseek fails with -EINVAL.
 
+Compare the size with the capacity remaining after the partition start
+instead. The preceding check rejects a start beyond the end of the disk,
+so the subtraction cannot underflow, and the existing warning and
+truncation still apply. A parser check would cover EESOX only; the
+end-of-disk limit should not depend on every parser validating its
+input.
 
---=20
-Thanks,
-Gyeyoung
+Fixes: ac0d86f58095 ("block: sanitize invalid partition table entries")
+Signed-off-by: Shao Mingyin <shao.mingyin@zte.com.cn>
+---
+Tested on 7.4.0-rc5-next-20261130 (253f86660c1f) with an x86_64 QEMU
+guest and CONFIG_ACORN_PARTITION_EESOX=y.  The 8 MiB virtio-blk image
+has an XOR-encoded EESOX table at sector 7; its first entry starts at
+sector 4096 and the second at 1024, so the size of the first partition
+underflows.  The unpatched and patched kernels are separate builds of
+the same commit and configuration, use the same initramfs, and differ
+only by this diff.  A static probe opens /dev/vda1, reads 512 bytes at
+offset 0, seeks to offset 512, and writes 512 bytes.
+
+                            unpatched              patched
+  vda1 size (sectors)       18446744073709548544   12288
+  read 512 B (bytes)        0                      512
+  lseek to 512 (offset)     -1 (EINVAL)            512
+  write 512 B (bytes)       -1 (ENOSPC)            512
+  vda2 size (sectors)       15360                  15360
+
+The patched kernel logs "vda: p1 size 18446744073709548544 extends
+beyond EOD, truncated"; neither kernel oopses or hangs.
+
+ block/partitions/core.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/block/partitions/core.c b/block/partitions/core.c
+index b5c59b79ca7c..ab9aa8da3b03 100644
+--- a/block/partitions/core.c
++++ b/block/partitions/core.c
+@@ -547,7 +547,7 @@ static bool blk_add_partition(struct gendisk *disk,
+ 		return true;
+ 	}
+ 
+-	if (from + size > get_capacity(disk)) {
++	if (size > get_capacity(disk) - from) {
+ 		printk(KERN_WARNING
+ 		       "%s: p%d size %llu extends beyond EOD, ",
+ 		       disk->disk_name, p, (unsigned long long) size);
+-- 
+2.43.0
