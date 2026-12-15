@@ -1,102 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797296700;
-	b=ERTZFq7tMsRuSYgw8hEEokKxZxsUv8HxobxecCLeE0rpzJy04sTJiYNReEi8Xmz7gKi1
-	 s/KZXkN1In2J2Ykj+0rOKiH52WzPw4Qacgxj5M0Luj5PGk39Rew3kZhRwQ9yjn3pkKAGG
-	 o+StqbNv6Is30XMF1cueaxBcqDJ20SnHyBE4EUZdr1qGSMh8ydBuisy4tt727OaWxewS7
-	 AvSW0TOS1Mo6vbI608QCjtwmd1qPbLLkidtomu+fGVUF5fTobYWfHCgad4/DNwGvmUDk6
-	 884/tsh+ugEEtti0jt9DvfXQq42YSuZQRTgpr1vZRfPVOf5aMY8sfzdObRo1DBnw79A==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797296700;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:X-Google-Original-From:Date:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cXdZt3abkek6W+Zf6YbeznyDmGowVM6ieW4ooDxgPIE=;
-	b=DGVafAB0sAVkzRVeBRq8rMCAmJpjbWEsQ/zkbJhMadHgZp4NKQZDvEkxOeoHGKAZ/TPF
-	 ONTfIT9uHTrI/kg3lvdh8Mq2rKsmkNCqt9nBu0lktfTaxJg7ta15GeldpH4v0s3s/nTsw
-	 nm8fzrMD/i1o3IDeyyk07xvFEoF3V3giSyC3dsmn8k60YIDnBlw+tjzP7vsXimNg1zLeO
-	 2t/P95JDJOoEQ12VHIHzopcANhDbvbpedZDux+MM5noFnxp3DAvRafQDpKTnOIoCgI6NF
-	 AFXfU9U3d73VLEgajIoGoZj7VbY4FCkAAJaOKN+5F/t08k/Pumb3TrjsJZbbw74nzDQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ej6HHXi1;
-	arc=none smtp.remote-ip=74.125.82.172
-Received: from mail-dy1-f172.google.com (mail-dy1-f172.google.com [74.125.82.172])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797297074;
+	b=SAKrTXosKnmSUfT2fawNmYqbFqf1GmXurqoPSiB1OMuEY81iHyOhcTWYp+yv4C5gt1F5
+	 aYv9eRy409/qY2KUSwhKoyKedgOXDRFMv9u6bU2loR+i591UNv7QsmQ9FSCl/Tkuv6pSD
+	 4G3xi9y9Alt11ODAV51QYhT8b/7AiM/EN/qvrbowtQ3eAT48V2/upibHoQZ0gyzia1BWm
+	 0ZcdDKWS4OBg72pnrXeupcPjVZDPXdyf4/c2b1Q6SmYTgR0ETnWQDNUGFmhdEEaBFbNE1
+	 OYS5QcR4qS4lm5cfdqO2kAz3HN1rJ38tbqCR8f5cVEqw5QtYhU50qByj2Hq28ADRhvA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797297074;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=D5LD1vkJir1Tosag36wSrFt0PuicoFbEUAa9wnSPrUE=;
+	b=K2QUubyNUzu6DfhStzFqHVLVpwz5N5hTz6hLqX4b7M2cOPzJPIT5XQpMT1V4jnHb6ufF
+	 +1nWdvIbA/O2d61nxKplDKvSDMIA/1cqEbsQmJqRrZ1wkYIkfV/+XCW3LGl72hM34m22s
+	 8PjQHJr+buhLpSrppykJaIsL9MASSoKfzuOyPVcYHMmBec/0giLxr7LjvKps/VBJ8+E8S
+	 I6kDdiaTFcVaDAwbC+tY7jV2j16ml4TtXWAMZ9WBtz+Kt/+IRi4qRSpSsx5Y2U4ip+dOY
+	 ci5zYJcYfBl9OpnRmYi+fg6gYw8smAdld6UIlGJp0B51jlJuLxXH/jsMjXgkGBV4vOA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iD02w5ed;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F93B606A321;
+	Tue, 15 Dec 2026 01:11:14 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iD02w5ed
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797297074;
+	b=UtHXLZSeDaF7uteSRAXiXuLTdKSIxmRJoOc2VVgoqQ25zdTS5l5Y3u4oozON8x4+JplC
+	 4QRSP6lgYZKSUsW0Ah88FYmsLxp0ju0rQFYwpkRYdcRn/CbZ/HeNPcxa+zRtl2oeswkeb
+	 RFT/XMLWImm2J+toQhCyi+3BehhIIt6mXSiV2aqBVLvz5DtPCv+hi6RLJCk5ozAEzlouQ
+	 5qBP1KHlPPFHh4onPA5vN6Iwt6qMbIGFH7SQfpGmZe5gFcZW0UYg4uEpQ1gDn50du2RTb
+	 zrO040pdEBfM8YEplwr4l8OgCMz/kJb6Nvk2Ii+3BVfQJQ2R4yV8v0EGiwlPNX/G6ag==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797297074;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=D5LD1vkJir1Tosag36wSrFt0PuicoFbEUAa9wnSPrUE=;
+	b=ifAM0ojOGv/7WvFNDoSDPON1PSoQqZR6jR2Gyll6BBAj8oWe9V8Nq/5Zq/9ASj/inNMA
+	 0oPrB0ZJtpYjSWxg9DG2nhQaODC5fdSC1OyswQSUWz3u7o1zYUUtBx3KYtlGG+UIP/UZT
+	 5n54tG9BFxjMFelnn2znqjS9zYBOh0k6jLDBYZdie1HxMME8VFvuabj26GhJfbzAz+QgK
+	 AwEGZES0hmTe/2KLiBTCSVze5lMWfknqrPwe6HwWLTpw0Irov6NQFsaiyHCrv/pBPX4zO
+	 fAH30QtRHG5iA7HdXgsZItI27CF7YZBfP9BbDKIELmYKiZCl9RJqxT9SWClnl/ll9rw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2BDD3606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 01:04:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2BDD3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ej6HHXi1
-Received: by mail-dy1-f172.google.com with SMTP id 5a478bee46e88-389abda70cbso268265eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 17:04:58 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797296698; x=1797901498; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=cXdZt3abkek6W+Zf6YbeznyDmGowVM6ieW4ooDxgPIE=;
-        b=ej6HHXi1MVKKfyB6HB3I5O/8LJjw0ke6EoPUb2TV8mKymZ87uArczhLGUrAJsowAfV
-         FnclSooZuiJIbF7hpPDXAlY18l9W6i9mUPtaaEe6ze2RfpRJhE8trzj3AY0EQD+xEXrP
-         xDuYCef4eAR2yOBtyR5UpTokq3bJy6VPMdAcpfaBjW84jvR5yJLlVmtY3hkw+2AkVl1u
-         9Cgs1OWI33uHK27/f4DNrZsAtGLntgYWI6dEbRrhnHNfV1pFlIgORHgnLeoZo4JFGedX
-         BXlH7FJl7+Otb+2eaktTNMenwMSgWQzmZYU46mkp7ZwUDvofJOayfMIWhBwTRvBvFZH3
-         p1Mw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797296698; x=1797901498;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cXdZt3abkek6W+Zf6YbeznyDmGowVM6ieW4ooDxgPIE=;
-        b=nMs+6fFlIE42tQSsQhJlhQH5hVz7N67YX5g3YvpboZWJTMbASXvBswjjOTgI5+qnvx
-         s5MtFn1F1sta4Hd7Lbi/VCraubYAdh1KU+aQvTe3KQNJ2eC7DDZyiecGtIV7paiN2CIG
-         tDiTvTB4nkcmi+5ml5VGPWyTtGYorDCksr1n+TKBD0UzDnehqMA3A42pCJzM+X/e9bg2
-         Evei4sY5J3ZX7z8kaOOXuu3tCKMIY3i9eTP5O0RO3zZXE2vziE3h2QEE/BMTI5J+lykx
-         MG4gC1omEtO781ApvPeTp9uEeSEthsPsEche+GBKWQycv4LQnVgsiUwA4F2XmQWfsvg7
-         GsJQ==
-X-Forwarded-Encrypted: i=1; AL+hErHVfHJ2r8OfQfrx28CGYUWnvcIHDTEgub310X0tuw0d4rK28Qi3Pvytx2i5NAXFW13M0bGvyj2RYxP+DWs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEwwBAhfqu+5HQ3AkwJ8Rx/toco+vk6kNXmD68jXmhUL2M0YYwA
-	3n2YLk+BTwX41CV+1JbRVSRH16FqC3ZFQiJqw2Z5892vzwMQAt99KO+6
-X-Gm-Gg: AZFdTZfAiOZgIUyXNzMtqtCyiJrONdzaebR3LW1Tr2REnb1uq0qd2riH8wtipCHLX7b
-	6ArJMmR/4xhDst+ck/nFlGDuGZKh7WldiP+xrvSbZFFY3KRn24SMVytFtyekF3+BtqQzi4tJO4e
-	k3l/pMfVZHBoNE6s2AEw+Kq+8V/e8hUFr5mMGY55v2SXLSHgfu4EHhi1TbQfMdtY5qctCbrsayn
-	k8vARnYX/HpnkxMWN8A3jlXudaBEqYSYlQOU5h9b2ZU8lo/NPjJL52m1fdCKph78xV0ZisLMmDa
-	HlG+S3A8TPaulgth5wiExxfkMGYxrQgHw0KrRLtGbd0y5ZJlvl7PSk+JNTrnY9Gtt60njtRWgqd
-	lMUMQtV9JCk2pEC6p3gbjinwHXpS27iGqEUdLNNdLohzSEcxv+kmK9dIC+oHKCVuTbKB74qNQP0
-	rzzHWS7x0YH0IHfwRXHfiRJGEK34mpGmco2gu/zMOvqMomywEo1TFd2+EHP4vJ0OqfUh/SQ0Vji
-	57Gzf5huNKzDTDauONQ4LDHDIB60yQmN8FET2vgUgE0ir+0t471YQkjeq2irMAslB+pI52xsm1s
-	DjvZKBcfvrnVucC1ITOvhlBMGJB7BHmGRPVYi/ObbtbD+hLJ8RMKszr6zZQ=
-X-Received: by 2002:a05:7300:542:b0:389:9758:295f with SMTP id 5a478bee46e88-38a40b4e207mr624606eec.29.1797296697885;
-        Mon, 14 Dec 2026 17:04:57 -0800 (PST)
-Received: from cxlqual ([220.120.90.131])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a66bd1sm719940eec.26.2026.12.14.17.04.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 17:04:57 -0800 (PST)
-From: Anisa Su <anisa.su887@gmail.com>
-X-Google-Original-From: Anisa Su <anisa.su@samsung.com>
-Date: Tue, 15 Dec 2026 10:06:33 +0900
-To: Alison Schofield <alison.schofield@intel.com>
-Cc: Anisa Su <anisa.su887@gmail.com>, linux-cxl@vger.kernel.org,
-	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org,
-	Dave Jiang <dave.jiang@intel.com>,
-	Jonathan Cameron <jic23@kernel.org>,
-	Davidlohr Bueso <dave@stgolabs.net>, Ira Weiny <iweiny@kernel.org>,
-	Vishal Verma <vishal.l.verma@intel.com>,
-	Fan Ni <nifan.cxl@gmail.com>, Li Ming <ming.li@zohomail.com>,
-	Benjamin Cheatham <benjamin.cheatham@amd.com>,
-	Gregory Price <gourry@gourry.net>,
-	Richard Cheng <icheng@nvidia.com>
-Subject: Re: [PATCH v1 00/14] DCD CXL Series: Dynamic Capacity extent handling
-Message-ID: <ayCSmVueSGaawz57@cxlqual>
-References: <20261104230445.66625-1-anisa.su@samsung.com>
- <aw4bopwSt4cxdttI@aschofie-mobl2.lan>
+	by smtp.kernel.org (Postfix) with ESMTPS id 79F7B1F01565;
+	Tue, 15 Dec 2026 01:11:13 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797297074;
+	bh=D5LD1vkJir1Tosag36wSrFt0PuicoFbEUAa9wnSPrUE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=iD02w5edLubdE5jWsBiMGt9CeeNHIXqOw2KvRUYyJsXmbl/1H4puxHer1YmNjsGSP
+	 PcOmVzQ5pEgZAyFan4zQ4ux5ih3dt7IOBmgyXQOz40Yv5NPRINFzpW2Tikixi/prTP
+	 m2pDpchbgPWcDGbBUxrbPSqWRSb7lOKDX14ea39zayiPNWjWP3RmiEFxTIWhvGj8Hh
+	 twtr8Kvi7yDcN/BPxpAV6dTqhuPugiZBsdTxHLzhWPI0+e2pnzM50ca5yb5sdU76I8
+	 JPAiqDsNSLlslV2DfZXeZ2aXXWg7TSnvA1Yvs6g1yJMZizqXjen8PSVp4iXLYXodj2
+	 lGj2GlrlBvB5w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0620253E6E;
+	Tue, 15 Dec 2026 01:11:13 +0000 (UTC)
+From: Bryam Vargas via B4 Relay <devnull+hexlabsecurity.proton.me@kernel.org>
+Date: Mon, 14 Dec 2026 20:11:13 -0500
+Subject: [PATCH mt76 2/2] wifi: mt76: check the WED state only for MMIO
+ devices
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,380 +83,177 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw4bopwSt4cxdttI@aschofie-mobl2.lan>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-b4-disp-a0e973f2-v1-2-066a18287ea7@proton.me>
+References: <20261214-b4-disp-a0e973f2-v1-0-066a18287ea7@proton.me>
+In-Reply-To: <20261214-b4-disp-a0e973f2-v1-0-066a18287ea7@proton.me>
+To: Lorenzo Bianconi <lorenzo@kernel.org>, Felix Fietkau <nbd@nbd.name>, 
+ Ryder Lee <ryder.lee@mediatek.com>
+Cc: linux-mediatek@lists.infradead.org, 
+ Peter Chiu <chui-hao.chiu@mediatek.com>, Sean Wang <sean.wang@mediatek.com>, 
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+ Sujuan Chen <sujuan.chen@mediatek.com>, linux-wireless@vger.kernel.org, 
+ Shayne Chen <shayne.chen@mediatek.com>, 
+ Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797297071; l=7234;
+ i=hexlabsecurity@proton.me; s=default; h=from:subject:message-id;
+ bh=v0wMXLc//ktIJai6ZDZ7CfmGSneN2xb6h3Gk4IxY/l0=;
+ b=5sRI5HdPN32ClD+K26LNfTONmGa/Qv1xUqBzlcrkYCukmkejBk43+QnV9TJ9It/pfCBDeBwmB
+ BbSjxKPrZt7ATcfBlobHPzylBreT7gGxbebb/8gGAbJwrObaMvXL1kS
+X-Developer-Key: i=hexlabsecurity@proton.me; a=ed25519;
+ pk=xw1AhCtQdvuoQc+bOQIYy9o8G++cp4/VniI2G/tc3G8=
+X-Endpoint-Received: by B4 Relay for hexlabsecurity@proton.me/default with
+ auth_id=893
+X-Original-From: Bryam Vargas <hexlabsecurity@proton.me>
+Reply-To: hexlabsecurity@proton.me
+Content-Transfer-Encoding: 7bit
 
-On Mon, Nov 30, 2026 at 04:58:10PM -0800, Alison Schofield wrote:
-> On Thu, Nov 05, 2026 at 08:02:24AM +0900, Anisa Su wrote:
-> > As discussed previously, the remaining DCD series will be split for
-> > reviewability. I made the following split:
-> 
-> Describing the split is important, yet I'd still like a blurb for 
-> those not reading the history. ie  - say what Dynamic Capacity Devices are,
-> what the kernel cannot do with them today, then what this half adds (as
-> you write below).
-> 
-Makes sense, will add to v2 cover letter.
+From: Bryam Vargas <hexlabsecurity@proton.me>
 
-> 
-> > 
-> >     DCD CXL Core half (current series) enables:
-> >         - pointing an endpoint decoder at a DC partition
-> >         - creating dax_cxl region for DCD (0-sized until resources added)
-> >         - processing Add / Release Capacity events
-> >         - sending DC Add/Release Response back to the device.
-> > 
-> > DCD stays disabled here too. The follow up:
-> > 
-> >   DCD DAX Series:
-> >                 - create dax_resources from accepted extents
-> >                 - build DAX devices from tag groups
-> >                 - prevent opening devdax w/write permission on read-only partition
-> >                 - expose tag_groups / extents in sysfs,
-> >                 - create_dynamic_ram*_region root decoder files for manual region creation
-> >                 - tools/testing/cxl additions for DCD
-> >                 - enable DCD
-> > 
-> > 	^ NDCTL set goes with this one
-> > 
-> > Nothing in this series is reachable at runtime as posted: with
-> > dcd_supported false no DC partition exists, the decoder mode store
-> > refuses the dynamic_ram modes, no DC region can be created, and no
-> > DCD event is ever read.  The intent is to get the extent handling
-> > reviewed on its own while the DAX side follows.  Testing below is done
-> > with the full series.
-> > 
-> 
-> I'll start a separate thread on testing this series (since nothing
-> here is reachable).
-> 
-> 
-> 
-> > Patch Organization
-> > ==================
-> >    1: (helper) region search returns the endpoint decoder for a DPA.
-> >    2: Add dynamic_ram* endpoint decoder modes.
-> >    3: Set up DC DAX region: 0-size seed device, with 0 HPA until extents
-> >       are added as children
-> >  4-5: Set up event handler pipeline with stubbed add/release logic
-> > 6-10: Add Capacity: Fill in add logic, introduce cxl_dc_tag_group /
-> >       dc_extent objects, verify extent alignement, shared_extn_seq,
-> >       check tag uniqueness, etc.
-> >   11: Release Capacity: release tag groups as a whole, send Release
-> >       DC response.
-> >   12: Recover existing extents when a DC region's dax_region probes
-> >   13: Rrace event for Dynamic Capacity event records.
-> >   14: Documentation of the extent handling.
-> > 
-> > It will probably be useful to read over patch 14 (documentation) first
-> > which explains how tags/shared extent sequence #s are handled.
-> > 
-> > 
-> > [RFC] Sysfs interface
-> > =====================
-> > Since the sysfs interface spans both series, it's described here as
-> > a whole so the decoder modes in patch 2 can be read in context. The
-> > whole section is RFC, but especially endpoint decoder mode and the
-> > root decoder create region files.
-> > 
-> > Memdev partition (exposed in follow up series):
-> >         memX/ram/{size,qos_class}
-> >         memX/pmem/{size,qos_class}
-> >         memX/dynamic_ram_1/{size,qos_class,shareable,read_only}
-> > 
-> > Currently, only 1 DC partition is supported, but multiple would look
-> > like this:
-> >         memX/dynamic_ram_1/{size,qos_class,shareable,read_only}
-> >         memX/dynamic_ram_2/{size,qos_class,shareable,read_only}
-> >         ...
-> >         memX/dynamic_ram_8/{size,qos_class,shareable,read_only}
-> > 
-> > dynamic_ram_X tells users which index they are looking at.
-> > 
-> > * Endpoint decoder mode (patch 2):
-> >         decoderX.Y/mode/{dynamic ram |
-> 
-> s/dynamic ram/dynamic_ram
-> Note this is correct as 'dynamic_ram' in actual ABI file, just not
-> here for reader.
-> 
-> 
-> >                          dynamic_ram_shared |
-> >                          dynamic_ram_ro |
-> >                          dynamic_ram_shared_ro}
-> > 
-> > The code exists in the current series, but is not exposed because
-> > dcd is turned off. It is necessary to keep in the current series
-> > rather deferred for the follow up because extents need a parent
-> > DAX_CXL region that is dc-capable, which requires an endpoint decoder with
-> > dynamic_ram* mode
-> > 
-> > A decoder's DPA is allocated from a DC partition by writing one
-> > of dynamic_ram, dynamic_ram_shared, dynamic_ram_ro or
-> > dynamic_ram_shared_ro to decoderX.Y/mode. We only support 1 DC
-> > partition today, so it must match the partition's read_only
-> > and shareable attributes exactly. But for multiple, the intent
-> > is to iterate over DC partitions and find the first one that
-> > matches. If none match, it's refused with -ENXIO.
-> 
-> Code returns -EINVAL from cxl_dpa_set_part(), the same for an
-> unknown string. -ENXIO is only from mode_store() we DCD disabled.
-> 
-Yes, thanks for correcting that
+struct mt76_dev keeps the MMIO, USB and SDIO state in one union.
+mt76_rx_poll_complete() and mt76_tx_status_skb_add() run for every bus,
+and they check mtk_wed_device_active(&dev->mmio.wed). With
+CONFIG_NET_MEDIATEK_SOC_WED, that check reads wed.ops, which on a USB or
+SDIO device is a field of struct mt76_usb or struct mt76_sdio. On USB it
+is part of usb_ctrl_mtx: a pointer that was never NULL before commit
+25500ba7e77c ("locking/mutex: Remove the list_head from struct mutex").
+Since that commit, it is not NULL while a task waits for the mutex.
+While it is not NULL, RX frames can skip mt76_rx_aggr_reorder(), and
+mt76_tx_status_skb_add() returns MT_PACKET_ID_WED for data frames that
+expect an ACK and do not ask for a TX status.
 
-> 
-> > 
-> > So users can specify "I want to use the shareable partition", or
-> > "I want to use the read_only partition".
-> > 
-> > But if there were a device with multiple DC partitions that have
-> > the same shareable/read-only attributes, the user will not be
-> > able to select the specific partition.
-> > 
-> > So the other choice is to have dynamic_ram_{1-8} as the possible
-> > modes (so in this series with only the first partition enabled,
-> > the only choice would be dynamic_ram_1).
-> > 
-> > * Root decoder create files & region mode (in follow-up series):
-> >         decoder0.0/create_dynamic_ram_region |
-> >                    create_dynamic_ram_shared_region |
-> >                    create_dynamic_ram_ro_region |
-> >                    create_dynamic_ram_shared_ro_region
-> > 
-> >         regionX/mode/{dynamic ram |
-> >                       dynamic_ram_shared |
-> >                       dynamic_ram_ro |
-> >                       dynamic_ram_shared_ro}
-> > 
-> > The decoder0.0/create_dynamic_ram_* fixes the region's mode at creation,
-> > and every endpoint decoder attached must match the same mode.
-> > 
-> > The alternative is to have a single file:
-> >         decoder0.0/create_dynamic_ram
-> > 
-> > which will create regionN with no mode. The mode is set when endpoint
-> > decoderX.Y is written to target0 by inheriting the decoder's mode.
-> > 
-> > Tag Groups & Extents (in follow-up series)
-> > 
-> >   dax_regionX/tag_groupX.Y/{uuid,size}
-> >                           /extentX.Y/{offset,length[,shared_extent_seq]}
-> 
-> Should directory layout be described here?
-> 
-Sorry is this asking if directory layout belongs in the cover letter at
-all or somewhere else?
+Check mt76_is_mmio() first, as commit 5683e1488aa9 ("wifi: mt76: connac:
+do not check WED status for non-mmio devices") did for another WED
+check. Do the same in mt76_connac2_mac_fill_txs(): a USB or SDIO device
+does not reach its WED branch today, so that part changes nothing.
 
-> 
-> > 
-> >   dax_regionX/untagged/{uuid (0000-000....)}/
-> >                         extentX.Y/{offset,length}
-> > 
-> > Accepted capacity appears under the region's dax_regionX grouped by tag.
-> > Under each tag_groupX.Y directory, is the group's UUID, combined size
-> > of all extents in the group, and each extentX.Y in the group.
-> > Each extentX.Y shows its offset, length, and if shared: shared_extn_seq.
-> 
-> 
-> The attribute is shared_extent_seq in the tree above and shared_extn_seq
-> here. Match those.
-> 
-Everything should read "shared_extn_seq" in v2
+Fixes: 4f831d18d12d ("wifi: mt76: mt7915: enable WED RX support")
+Fixes: f39d499345dd ("wifi: mt76: mt7915: rework tx bytes counting when WED is active")
+Cc: stable@vger.kernel.org
+Signed-off-by: Bryam Vargas <hexlabsecurity@proton.me>
+---
+Which field the check reads, from two builds with the symbol defined
+(x86_64, no lock debugging):
 
-> A couple of things to tidy up:
-> 
-> 1) Some patches are authored as anisa.su887@gmail.com but signed off
-> as anisa.su@samsung.com. Those need to match.
-> 
-Fixed for v2
+  USB, v7.0:  wed.ops is usb_ctrl_mtx.wait_list.next, which points to
+              the list head, or to the first waiter while a task
+              waits, so it is never NULL
+  USB, mt76 tree (b46b0a6506b6):
+              wed.ops is usb_ctrl_mtx.first_waiter, which is set while
+              a task waits for the control request mutex
+  SDIO:       wed.ops is txrx_worker.state, which is not zero while
+              the txrx worker is scheduled or running (the layout is
+              from the mt76 tree build; no SDIO device was run)
 
-> 2) shareable vs sharable both are valid spelling, but using only one spelling
-> lets a single grep find every place that deals with it. CXL subsystem already
-> follows CDAT here and uses shareable, so I think as the second comer, DCD
-> should do same. There is a mismash now of uses, please make all shareable.
-> 
-v2 says "shareable" everywhere
+In the mt76 tree, the RX check also calls mtk_wed_get_rx_capa(), which
+reads one more byte of the bus struct (a byte of status_worker.fn on
+USB, 0xff in this build), so that call returned true here.
 
-Thanks,
-Anisa
-> 
-> -- Alison
-> 
-> > 
-> > Untagged extents appear under a general "untagged" directory, with
-> > UUID = null uuid and *no size*, since each untagged extent is its
-> > own logical allocation.
-> > 
-> > Git Info:
-> > =========
-> > Based on v7.4-rc1.
-> > 
-> > GitHub branches:
-> >   this series:  https://github.com/anisa-su993/anisa-linux-kernel/tree/dcd-cxl-v1
-> >   DAX series:   https://github.com/anisa-su993/anisa-linux-kernel/tree/dcd-dax-v1
-> > 
-> > NDCTL:
-> > https://github.com/anisa-su993/anisa-ndctl/tree/dcd-v8
-> > 
-> > Testing
-> > =======
-> > Build: every patch of the series builds drivers/cxl and drivers/dax
-> > with CONFIG_CXL_REGION=y and =n.
-> > 
-> > NDCTL cxl_test:
-> > - no regressions
-> > - cxl-dcd.sh also passing although ndctl set is not posted with this series and
-> > the tools/testing changes for mock DC regions is in the follow-up series
-> > 
-> > Hardware: a DCD with one sharable, writable 128 GiB DC partition:
-> > [   26.524021] cxl_core:cxl_get_dc_config:2377: cxl_pci 0000:0b:00.0: Read 1/1 DC partitions
-> > [   26.524024] cxl_core:cxl_dc_check:2327: cxl_pci 0000:0b:00.0: DC partition 0 start 0x0 size 0x2000000000 blk_size: 0x10000000
-> > [   26.524028] cxl_core:cxl_dev_dc_identify:2473: cxl_pci 0000:0b:00.0: Returning partition 0 0x0 size 0x2000000000
-> > [   26.524031] cxl_core:cxl_configure_dcd:778: cxl_pci 0000:0b:00.0: Adding dynamic ram partition; 0x0 size 0x2000000000
-> > [   26.524036] cxl_core:add_dpa_res:468: cxl_pci 0000:0b:00.0: DPA(dynamic_ram_1): [mem 0x00000000-0x1fffffffff flags 0x200]
-> > 
-> > Test the following driven by a fabric manager over MCTP from the platform BMC (Initiate
-> > Dynamic Capacity Add and Release, prescriptive and tag-based):
-> > 
-> > - FMAPI Add (one More-chain): Tag_A{extent_1}, Tag_B{extent_2-4}
-> >         - extents 2-4 with shared seq num 0, 1, 2
-> > 
-> > - Create DAX device from extent 1 and try mmap:
-> >         anisa@cxlqual:~/ndctl$
-> >         sudo python3 - <<'EOF'
-> >         import mmap, os
-> >         dev, size = "/dev/dax0.1", 0x80000000
-> >         fd = os.open(dev, os.O_RDWR)
-> >         m = mmap.mmap(fd, size)
-> >         m[0:8] = b"DCDHEAD!"                # first page
-> >         m[size - 8:size] = b"DCDTAIL!"      # last page
-> >         m.close(); os.close(fd)
-> >         fd = os.open(dev, os.O_RDONLY)
-> >         m = mmap.mmap(fd, size, prot=mmap.PROT_READ)
-> >         print(m[0:8], m[size - 8:size])
-> >         m.close(); os.close(fd)
-> >         EOF
-> >         b'DCDHEAD!' b'DCDTAIL!'
-> >         anisa@cxlqual:~/ndctl$
-> > 
-> > Try to add a tag that is already committed:
-> > [ 1119.080597] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x4801
-> > [ 1119.080646] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 0ms
-> > [ 6606.397305] cxl_core:cxl_mem_get_event_records:2053: cxl_pci 0000:0b:00.0: Reading event logs: 10
-> > [ 6606.397322] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x0100
-> > [ 6606.397359] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 0ms
-> > [ 6606.397427] cxl_core:cxl_handle_dcd_event_records:1955: cxl_pci 0000:0b:00.0: DCD event add : DPA:0xb0000000 LEN:0x10000000
-> > [ 6606.397439] cxl_pci 0000:0b:00.0: Tag 1b2c3d4e-5f60-4718-9a2b-3c4d5e6f7081: dropping group, tag already committed (firmware/orchestrator bug)
-> > [ 6606.397451] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x4802
-> > [ 6606.397484] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 0ms
-> > [ 6606.397491] cxl_core:cxl_clear_event_record:1092: cxl_pci 0000:0b:00.0: Event log '4': Clearing 27
-> > [ 6606.397497] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x0101
-> > [ 6606.397536] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 0ms
-> > [ 6606.397544] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x0100
-> > [ 6606.397569] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 0ms
-> > 
-> > Reject untagged extent on sharable partition:
-> > [ 6820.356969] cxl_core:cxl_handle_dcd_event_records:1955: cxl_pci 0000:0b:00.0: DCD event add : DPA:0xc0000000 LEN:0x10000000
-> > [ 6820.356981] cxl_core:cxl_validate_extent:341: cxl_pci 0000:0b:00.0: DC extent DPA [range 0x00000000c0000000-0x00000000cfffffff] (DCR:[mem 0x00000000-0x1fffffffff])(00000000-0000-0000-0000-000000000000)
-> > [ 6820.356993] cxl_pci 0000:0b:00.0: DC extent DPA [range 0x00000000c0000000-0x00000000cfffffff]: sharable-partition extent has null tag (firmware bug)
-> > [ 6820.357003] cxl_core:cxl_realize_group:1612: cxl_pci 0000:0b:00.0: Tag 00000000-0000-0000-0000-000000000000: dropping group, failed to add extent DPA:0xc0000000 LEN:0x10000000
-> > [ 6820.357013] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x4802
-> > [ 6820.357046] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 0ms
-> > [ 6820.357053] cxl_core:cxl_clear_event_record:1092: cxl_pci 0000:0b:00.0: Event log '4': Clearing 28
-> > [ 6820.357059] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x0101
-> > [ 6820.357099] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 0ms
-> > [ 6820.357105] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x0100
-> > [ 6820.357130] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 0ms
-> > 
-> > Unbind dax_cxl driver releases extents:
-> > [ 6922.815346] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x4803
-> > [ 6922.815824] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 1ms
-> > [ 6922.815830] cxl_core:unregister_tag_group:737:  extent0.2: DAX region rm extent HPA [range 0x0000000080000000-0x000000008fffffff]
-> > [ 6922.815858] cxl_core:unregister_tag_group:737:  extent0.3: DAX region rm extent HPA [range 0x0000000090000000-0x000000009fffffff]
-> > [ 6922.815866] cxl_core:unregister_tag_group:737:  extent0.4: DAX region rm extent HPA [range 0x00000000a0000000-0x00000000afffffff]
-> > [ 6922.935361] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x4803
-> > [ 6922.935542] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 1ms
-> > [ 6922.935547] cxl_core:unregister_tag_group:737:  extent0.1: DAX region rm extent HPA [range 0x0000000000000000-0x000000007fffffff]
-> > 
-> > Refuse add extents while dax_cxl not bound:
-> > [ 7064.900283] cxl_core:cxl_handle_dcd_event_records:1955: cxl_pci 0000:0b:00.0: DCD event add : DPA:0xc0000000 LEN:0x10000000
-> > [ 7064.900296] cxl_core:cxl_validate_extent:341: cxl_pci 0000:0b:00.0: DC extent DPA [range 0x00000000c0000000-0x00000000cfffffff] (DCR:[mem 0x00000000-0x1fffffffff])(55555555-5555-5555-5555-555555555555)
-> > [ 7064.900313] cxl_core:__cxl_dpa_to_region:3137: cxl decoder9.0: dpa:0xc0000000 mapped in region:region0
-> > [ 7064.900320] cxl_pci 0000:0b:00.0: DC extent DPA [range 0x00000000c0000000-0x00000000cfffffff]: dax driver not ready, refusing
-> > [ 7064.900327] cxl_core:cxl_realize_group:1612: cxl_pci 0000:0b:00.0: Tag 55555555-5555-5555-5555-555555555555: dropping group, failed to add extent DPA:0xc0000000 LEN:0x10000000
-> > [ 7064.900337] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x4802
-> > [ 7064.900370] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 0ms
-> > [ 7064.900377] cxl_core:cxl_clear_event_record:1092: cxl_pci 0000:0b:00.0: Event log '4': Clearing 33
-> > [ 7064.900384] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x0101
-> > [ 7064.900453] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 1ms
-> > [ 7064.900461] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x0100
-> > [ 7064.900486] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 0ms
-> > 
-> > ------ Reboot --------
-> > 
-> > Read previously accepted extents on reboot:
-> > [   26.570494] cxl_pci:cxl_event_config:801: cxl_pci 0000:0b:00.0: Event config : BIOS DCD supported
-> > [   26.872701] cxl_core:cxl_bus_probe:2412: cxl_pmu pmu_mem0.0: probe: 0
-> > [   27.514742] cxl_pci:__cxl_pci_mbox_send_cmd:264: cxl_pci 0000:0b:00.0: Sending command: 0x4801
-> > [   27.514797] cxl_pci:cxl_pci_mbox_wait_for_doorbell:75: cxl_pci 0000:0b:00.0: Doorbell wait took 0ms
-> > [   27.514826] cxl_core:cxl_read_extent_list:2546: cxl_pci 0000:0b:00.0: Got extent list 0-3 of 4 generation Num:10
-> > [   27.514829] cxl_core:cxl_read_extent_list:2570: cxl_pci 0000:0b:00.0: Processing extent 0/4 [range 0x0000000000000000-0x000000007fffffff] (e5407b12-9a68-4c31-8d5e-2f0916bd73a4) seq 0
-> > [   27.514833] cxl_core:cxl_read_extent_list:2570: cxl_pci 0000:0b:00.0: Processing extent 1/4 [range 0x0000000080000000-0x000000008fffffff] (1b2c3d4e-5f60-4718-9a2b-3c4d5e6f7081) seq 0
-> > [   27.514836] cxl_core:cxl_read_extent_list:2570: cxl_pci 0000:0b:00.0: Processing extent 2/4 [range 0x0000000090000000-0x000000009fffffff] (1b2c3d4e-5f60-4718-9a2b-3c4d5e6f7081) seq 0
-> > [   27.514838] cxl_core:cxl_read_extent_list:2570: cxl_pci 0000:0b:00.0: Processing extent 3/4 [range 0x00000000a0000000-0x00000000afffffff] (1b2c3d4e-5f60-4718-9a2b-3c4d5e6f7081) seq 0
-> > [   27.514843] cxl_core:cxl_validate_extent:341: cxl_pci 0000:0b:00.0: DC extent DPA [range 0x0000000000000000-0x000000007fffffff] (DCR:[mem 0x00000000-0x1fffffffff])(e5407b12-9a68-4c31-8d5e-2f0916bd73a4)
-> > [   27.514849] cxl_core:__cxl_dpa_to_region:3137: cxl decoder9.0: dpa:0x0 mapped in region:region0
-> > [   27.514852] cxl_core:cxl_add_extent:570: cxl decoder9.0: Add extent [range 0x0000000000000000-0x000000007fffffff] (e5407b12-9a68-4c31-8d5e-2f0916bd73a4)
-> > [   27.514855] cxl_core:cxlr_add_extent:496: cxl_dax_region dax_region0: Alloc new tag group
-> > [   27.514873] cxl_core:online_tag_group:842:  extent0.1: dc_extent HPA [range 0x0000000000000000-0x000000007fffffff] (e5407b12-9a68-4c31-8d5e-2f0916bd73a4)
-> > [   27.514875] cxl_core:cxlr_notify_extent:470: cxl_dax_region dax_region0: Notify: type 0 tag e5407b12-9a68-4c31-8d5e-2f0916bd73a4
-> > 
-> > 
-> > Anisa Su (5):
-> >   cxl/port: Add dynamic capacity options to endpoint decoder mode
-> >   cxl/mem: Add 20 second timeout for stalled DC event chains
-> >   cxl/mem: Enforce tag-group semantics
-> >   cxl/extent: Enforce cross-region tag uniqueness
-> >   Documentation/cxl: Document DCD extent handling
-> > 
-> > Ira Weiny (9):
-> >   cxl/core: Return endpoint decoder information from region search
-> >   cxl/region: Add dynamic DAX region support
-> >   cxl/mem: Introduce DC event handlers
-> >   cxl/extent: Handle DC Add Capacity events
-> >   cxl/mem: Drop misaligned DCD extent groups
-> >   cxl/extent: Validate DC extent partition
-> >   cxl/extent: Handle DC Release Capacity events
-> >   cxl/region: Read existing extents on region creation
-> >   cxl/mem: Trace Dynamic capacity Event Record
-> > 
-> >  Documentation/ABI/testing/sysfs-bus-cxl       |   30 +-
-> >  .../driver-api/cxl/linux/cxl-driver.rst       |  181 +++
-> >  Documentation/driver-api/cxl/maturity-map.rst |    2 +-
-> >  drivers/cxl/core/Makefile                     |    2 +-
-> >  drivers/cxl/core/core.h                       |  105 +-
-> >  drivers/cxl/core/extent.c                     |  754 ++++++++++++
-> >  drivers/cxl/core/hdm.c                        |   21 +-
-> >  drivers/cxl/core/mbox.c                       | 1073 ++++++++++++++++-
-> >  drivers/cxl/core/memdev.c                     |    4 +-
-> >  drivers/cxl/core/port.c                       |   55 +-
-> >  drivers/cxl/core/region.c                     |   74 +-
-> >  drivers/cxl/core/region_dax.c                 |  131 +-
-> >  drivers/cxl/core/trace.h                      |   79 +-
-> >  drivers/cxl/cxl.h                             |  121 ++
-> >  drivers/cxl/cxlmem.h                          |   84 ++
-> >  drivers/cxl/pci.c                             |   20 +-
-> >  drivers/dax/bus.c                             |   23 +
-> >  drivers/dax/bus.h                             |    1 +
-> >  drivers/dax/cxl.c                             |   40 +-
-> >  include/cxl/event.h                           |   37 +
-> >  tools/testing/cxl/Kbuild                      |    5 +-
-> >  21 files changed, 2792 insertions(+), 50 deletions(-)
-> >  create mode 100644 drivers/cxl/core/extent.c
-> > 
-> > 
-> > base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> > -- 
-> > 2.43.0
-> > 
+Tested on a software model of the MT7921U (raw_gadget on dummy_hcd)
+under KASAN. Only the mt76 directory is built with the WED symbol
+defined; the rest of the kernel has no WED. Test-only counters in
+mt76_rx_poll_complete() count the frames on each branch. 2000 frames in
+each case; the tables show how many skip mt76_rx_aggr_reorder().
+
+v7.0 plus commit 7981aca2bd28 (6.18.y has that commit and the same
+struct mutex), with this patch backported to it. No task waits for the
+mutex and nothing in the test touches it:
+
+                                      before   after
+  built with the WED symbol           2000     0
+  built without the WED symbol        0        not run
+
+The mt76 tree, where a test-only hook makes one kthread hold
+usb_ctrl_mtx for 3 s while a second one waits for it:
+
+                                      before   after
+  while a task waits for the mutex    2000     0
+  no task waits                       0        0
+  1 s after a 0.5 s wait ended        0        not run
+  built without the WED symbol        0        not run
+
+In the two rows that go from 2000 to 0, wed.ops still read non-zero
+for all 2000 frames after the patch.
+
+On mt7921u with the mt76 tree, I could make a task wait for that mutex
+only with the hook. In steady state, the driver's register access runs
+under the device mutex, including the debugfs regval file, so two
+readers queue there and not on usb_ctrl_mtx. With one or two processes
+reading a register through debugfs in a loop (about 1000 reads while
+the 2000 frames arrived), no frame skipped the reorder, before or
+after. By reading, a task can wait for usb_ctrl_mtx more often on
+mt76x0u and mt76x2u, where the TX status work and the pre-TBTT work
+read registers without the device mutex, and on mt7663u through its
+ext_mac_addr debugfs file.
+
+OpenWrt's filogic and mt7622 targets build 6.18 with
+CONFIG_NET_MEDIATEK_SOC_WED=y, and its mt76 package has the USB and
+SDIO drivers. I did not run anything on OpenWrt.
+
+Not tested: what a skipped reorder does to a Block Ack session (the
+model has no station); the two TX checks; SDIO; v6.2 to v6.19 (v6.6 and
+v6.12 have the same struct mutex and the same start of struct mt76_usb
+as v7.0, by reading); realtime and 32-bit builds, where struct mutex is
+laid out differently; a whole kernel built with the WED symbol; a real
+adapter.
+
+By reading, a frame fails the PN check in mt76_check_ccmp_pn() or goes
+up out of order if it arrives after a later frame of its TID and is
+not reordered. Also by reading, mt7921u, mt7925u and mt7663u treat
+MT_PACKET_ID_WED like MT_PACKET_ID_NO_SKB; on mt76x0u and mt76x2u,
+which do not put the rate in MT_PACKET_ID_WED, the TX status of such
+a frame is dropped.
+---
+ drivers/net/wireless/mediatek/mt76/mac80211.c        | 3 ++-
+ drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c | 2 +-
+ drivers/net/wireless/mediatek/mt76/tx.c              | 3 ++-
+ 3 files changed, 5 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/net/wireless/mediatek/mt76/mac80211.c b/drivers/net/wireless/mediatek/mt76/mac80211.c
+index 33eb003eccc9..c7c36505531a 100644
+--- a/drivers/net/wireless/mediatek/mt76/mac80211.c
++++ b/drivers/net/wireless/mediatek/mt76/mac80211.c
+@@ -1847,7 +1847,8 @@ void mt76_rx_poll_complete(struct mt76_dev *dev, enum mt76_rxq_id q,
+ 
+ 	while ((skb = __skb_dequeue(&dev->rx_skb[q])) != NULL) {
+ 		mt76_check_sta(dev, skb);
+-		if ((mtk_wed_device_active(&dev->mmio.wed) &&
++		if ((mt76_is_mmio(dev) &&
++		     mtk_wed_device_active(&dev->mmio.wed) &&
+ 		     mtk_wed_get_rx_capa(&dev->mmio.wed)) ||
+ 		    mt76_npu_device_active(dev))
+ 			__skb_queue_tail(&frames, skb);
+diff --git a/drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c b/drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c
+index 653d5162358e..5fa262b6af96 100644
+--- a/drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c
++++ b/drivers/net/wireless/mediatek/mt76/mt76_connac_mac.c
+@@ -639,7 +639,7 @@ bool mt76_connac2_mac_fill_txs(struct mt76_dev *dev, struct mt76_wcid *wcid,
+ 	txs = le32_to_cpu(txs_data[0]);
+ 
+ 	/* PPDU based reporting */
+-	if (mtk_wed_device_active(&dev->mmio.wed) &&
++	if (mt76_is_mmio(dev) && mtk_wed_device_active(&dev->mmio.wed) &&
+ 	    FIELD_GET(MT_TXS0_TXS_FORMAT, txs) > 1) {
+ 		stats->tx_bytes +=
+ 			le32_get_bits(txs_data[5], MT_TXS5_MPDU_TX_BYTE) -
+diff --git a/drivers/net/wireless/mediatek/mt76/tx.c b/drivers/net/wireless/mediatek/mt76/tx.c
+index 04a4de04d573..55103e791fa4 100644
+--- a/drivers/net/wireless/mediatek/mt76/tx.c
++++ b/drivers/net/wireless/mediatek/mt76/tx.c
+@@ -139,7 +139,8 @@ mt76_tx_status_skb_add(struct mt76_dev *dev, struct mt76_wcid *wcid,
+ 
+ 	if (!(info->flags & (IEEE80211_TX_CTL_REQ_TX_STATUS |
+ 			     IEEE80211_TX_CTL_RATE_CTRL_PROBE))) {
+-		if (mtk_wed_device_active(&dev->mmio.wed) &&
++		if (mt76_is_mmio(dev) &&
++		    mtk_wed_device_active(&dev->mmio.wed) &&
+ 		    ((info->flags & IEEE80211_TX_CTL_HW_80211_ENCAP) ||
+ 		     ieee80211_is_data(hdr->frame_control)))
+ 			return MT_PACKET_ID_WED;
+
+-- 
+2.56.1
+
+
