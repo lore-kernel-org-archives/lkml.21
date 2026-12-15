@@ -1,61 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348733;
-	b=ZQIz1BRCRYJegg7kT8upIt6sWulVxylZb5UAe16cQT6bHE1CTl8Ca+EIYprTZAjup4DW
-	 AmJC92A2gaemD/JZV5oMEsN3A1Nvac2KVnNLtLRC5P+G7tli9fn3Pc5pXLL2QwvXoq1c3
-	 baZZQo/MMlrXwLIQVEk/e3GaKVN0SjbfY7Ic73wm+/dBmTVcRnUE172k0pAU3wxllvZ2h
-	 63NfCwlCMSgP7P5jqIbU3xLGGDnv+vqtdOtiVbQfaCGONuWMo/U1KxC0Lqy/PjViTAJub
-	 97UxTlfKLBIbFdfgepbLMDJcVYbJJg7leK3aW6V2ziUDBPKejetX6YZDROy7w4RckIA==
+	t=1797348792;
+	b=UjirxYBWQHWYjiQctTyCjO6OYpso+Wepee3n4QxEZlRR4SrG61pMRDuQAHQNzaKpGogu
+	 LUX+2+uSFlTWaCzWkp+xt6hpxYrntw7hoG30V/9fhPzFXBPL0KXlCuebKxgx1Nx/rvKXW
+	 8ANEcaJlUWI1u6tiAbxiSvO+aSS0GDJtPnLJwWX87/ivaeVfLxJPN9ZPvXVADYQFyLUdJ
+	 A0tsLIMusrsn7GeXDG8EjRXPWFOIpK7k0tQ9aAZNJc9u2YWRdcgGOS3Vx8r/ZksvyOrRn
+	 AHZfhfiGBn2X5f4660FASdiRIwZkO5hx6II4hwM6SsgIlxwpPSRViX+9YsAfPGFNFbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348733;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=DAvLQ6pr4mBgu01yFLBLRPBTRLe0M83dtgELtFule4s=;
-	b=465qPypdedZQmdfw2UDfvHr8V0VMi3O9MQUF28E9FGWhfNx4fQYutuiD9JY7eBbp+8WD
-	 FzaaZ7mXVgiiEF6E8VrFlQBKupViezYY4It8T3ANSe9R+RuubyST/R5ByJgNnJSFVgWqZ
-	 UvOw1q3vS2H2bzOLQLyW1qWlme8HeooYFzx77dQx7ElDMxehnJOHdfs1Y9hHVfJfYrmj+
-	 cE91IuPrXhrSSClq5nr7EmKdjON3ge2BOAuZPH+TIKl7/oHOabxXy3fJqImpwEsWeX4jI
-	 iCmDibJ3Djb5B0xOQ9qGSXV3ISKGyfEq9dBwoCtZYtmJZg4FIF43U/B3C0uapuQ5Veg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348792;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=/RtE1qPtxs/R9q1wXGYcFd4m3a9fluXgjB9wCnXvhrg=;
+	b=BqToDYedPjhaH+kXAs7oZeFDQOEdvD2K1Aq5NOEWYOHUCMsIH+xTmPGVDOCdBIQiw7Fm
+	 N+uh4Vzjx5DCio6dcoFGbee4La61+Qz4cGIgHONT/2bW+4cFfhq5AkFckt5RpRMy6Hehw
+	 d9r/jMgQrlbAQTkhMeYn87ba/sZOMpr2ocSUcG842deogvBIjK67ZBdkwFtmAZFKHCvC1
+	 rRkTndphjWw4qYhj6Ve6G2+R8EghKlPYfqu4LlJMm2fLLOtbjj/KTXVce/McRll2emRnT
+	 OQ8wsJ/97o+vDGjuu3CldVTtHYzoaZ6ZBDr5v07qqkuH2lsv50iQjYysN+4eh0j4FNw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+DJzYGb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=AvTpKeAJ;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61819606A321;
-	Tue, 15 Dec 2026 15:32:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5754A606A321;
+	Tue, 15 Dec 2026 15:33:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5754A606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+DJzYGb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 32B6B1F01568;
-	Tue, 15 Dec 2026 15:32:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797348733;
-	bh=DAvLQ6pr4mBgu01yFLBLRPBTRLe0M83dtgELtFule4s=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=k+DJzYGbkJB+KKtK/gQZtfDIVCweocgutTwQM9DsYjEgs9Z8ppSOtMKOG5z2CCzJM
-	 A+jYfOJxKh7m4ll3EXjTxRWWBKvoZnYtyM4pE36zjONfyRbKkbC1qOJioKq2aR5ChC
-	 9vZL+YcaTpJHhmdggIScAweZtWpxiQ3R7+B0Ljd9BFOBW3E/BgeihVwUKsJpoWfOzj
-	 XwibYn0+QMAGvQFRw3STDWZQti673/+/a26Vso533r/aEbvoVyAUI8tUFXx1xm8kxc
-	 cIRNaHSRAliwcV3oz4s+eY1ef5mzxPVs4R05JjkyrTw+Pq9wSEGF0x1TQCSSssXshk
-	 Aybqq0GJgAxTg==
-Subject:
- Re: [PATCH net-next v9 2/3] net: mdio: Add Cortina CS7542 bus controller
-From: netdev-bot+sashiko@kernel.org
-To: filipp.dunsky@gmail.com
-Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
- andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
- andrew+netdev@lunn.ch, willemb@google.com, netdev@vger.kernel.org,
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 15 Dec 2026 15:32:11 +0000
-Message-ID: <179734873172.3136.1440095438694665432@kernel.org>
-In-Reply-To: <20261211-b4-cs7542-mdio-v9-2-a51569316896@gmail.com>
-References: <20261211-b4-cs7542-mdio-v9-2-a51569316896@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=AvTpKeAJ
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0PPt665064;
+	Tue, 15 Dec 2026 15:33:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=/RtE1q
+	Ptxs/R9q1wXGYcFd4m3a9fluXgjB9wCnXvhrg=; b=AvTpKeAJfHJJ4YRZnLlaLb
+	/VZa5ABG/FRPUW6jPIJlNf9KXgtNRKMUPUy9lq9AwHYyQpPBWXkHv6O6I9WTHgiN
+	RA0hmpqqcdC3wz1pRVB5QrinMzqGPYKWK3d1ETVnq66O+s+lXdF5nnq4JRkMsIlT
+	wXYBbs9HbN0au6yDQ/6TdqURpSuTkUZgnzo7HTSulZ/MhsfB6s94o2e/1zOBpncd
+	8ApjZwuIC/EhHOdL7UcbaLY8zk0nv9/5U+oMP9u/XGOjkeWT9CI6xQ/3d7Q2SrUU
+	C0FJdkwJ/KaO79I1c3BZspJ74NDPCzOVT4sTEI48FuWB52lmvFgjVIE9k227KUYw
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygmfjys-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 15:33:10 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD4Jfs3958439;
+	Tue, 15 Dec 2026 15:33:10 GMT
+Received: from smtprelay04.dal12v.mail.ibm.com ([172.16.1.6])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jk3k31557-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 15:33:10 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
+	by smtprelay04.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFFX8E818219592
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 15:33:08 GMT
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7C24258050;
+	Tue, 15 Dec 2026 15:33:08 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 465F658045;
+	Tue, 15 Dec 2026 15:33:07 +0000 (GMT)
+Received: from [9.61.48.250] (unknown [9.61.48.250])
+	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 15:33:07 +0000 (GMT)
+Message-ID: <b4f986d5-bfd4-4dfc-8391-c1f5e0a93372@linux.ibm.com>
+Date: Tue, 15 Dec 2026 10:33:06 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,251 +85,139 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/7] s390/vfio-ap: Fixes for queue reset and AQIC
+ handling
+To: "Jason J. Herne" <jjherne@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        linux-s390@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, akrowiak@linux.ibm.com,
+        agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
+        frankja@linux.ibm.com, imbrenda@linux.ibm.com, jrossi@linux.ibm.com
+References: <20261211183954.526982-1-jjherne@linux.ibm.com>
+ <762892c1-48d2-47f9-a0f9-2bf7fc36347b@linux.ibm.com>
+ <0fa48041-a151-4840-9181-47a82124e0c2@linux.ibm.com>
+Content-Language: en-US
+From: Matthew Rosato <mjrosato@linux.ibm.com>
+In-Reply-To: <0fa48041-a151-4840-9181-47a82124e0c2@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b215db7 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=h6VAtI0b6u3ej9aYqgsA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: jZr72SGDnst_HdDj6oqdZ_SteN900t1k
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MSBTYWx0ZWRfXy9PzeL/ymZnv
+ NB6oWX5XmHSdO0cmDH1vGC8MirEInS2Z3xQTQGFYGOLGusDTvU1qoWMBg4TCbhyo5T9GXu6UQA6
+ Q8DCw7i71m969fY797xiiPkDHR8J8H8=
+X-Proofpoint-GUID: jZr72SGDnst_HdDj6oqdZ_SteN900t1k
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MSBTYWx0ZWRfX6RXbMQukw5qj
+ v7pUlVOsZ6lJGts47FIa4Ddqr4Y2XSQa7bVqgl0lkLJK4XR2ycOQHl+/GNCc46HZDF0gUzWexvD
+ ctlhc5vLssoOucI3JScYvPP39b74nHySogF3d7O72eVjKA8byYb8EYjassAUbm09ODQzWzbgWlz
+ RmW4LnDRGrH172c90fD59+aNxqA1OAfe1SdCzfZ7vbMfaLry6H2ZREUfjuEcD2CFFKZQNDjFUlX
+ K0dBks+i9HsPx8ImB/mMknyIZQGMCSM7vE9gGuYwTqvjskIGpSOdokJKdsf8pay7dmHULL7Wosb
+ kQrP3gs7ShEryUJJF8s8m7+R+o0bor6X4ZTsE0ld8jxtoxgRU/NX6IUjFqcJs9MVXB4ROi8miA3
+ M2Qtq6YdxLBbr8O6WSscA8BbeT+rNUYLNfw8jllZ+BzPYfSasO9dsKtPsb1mWdDQtXm5Or4Lg/1
+ yWGK4VBgEjKNC3bADeQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
+ phishscore=0 suspectscore=0 adultscore=0 priorityscore=1501
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150061
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+On 12/15/26 9:13 AM, Jason J. Herne wrote:
+> 
+> 
+> On 12/15/26 5:27 AM, Christian Borntraeger wrote:
+>> Am 11.12.26 um 19:39 schrieb Jason J. Herne:
+>>> This is a bugfix series to address problems found during ai lead code
+>>> review.
+>>> Its focus is primarily reset & data security related.
+>>>
+>>> Summary of patches:
+>>> - Patch 1: Prevent passing unreset, checkstopped, or deconfigured queues
+>>>    through to guests so we don't risk leaking sensitive leftover data.
+>>> - Patch 2: Re-filter queues when a guest is attached to avoid passing
+>>> unreset
+>>>    queues.
+>>> - Patch 3: Bound the queue reset verification loop (2s timeout) to avoid
+>>>    infinite hangs if resets fail to complete (rare or impossible).
+>>> - Patch 4: Hold a private page reference on unconfirmed resets to
+>>> satisfy
+>>>    VFIO DMA unmapping while preventing page reuse/corruption by
+>>> hardware.
+>>> - Patch 5: Reject guest requests to mess with interrupts for queues
+>>> the guest
+>>>    does not own.
+>>> - Patch 6: Clear dangling matrix_mdev references and clean up AQIC
+>>> resources
+>>>    for filtered queues during adapter/domain unassignment.
+>>> - Patch 7: Fix resource handling and state tracking for rejected or
+>>>    non-NORMAL AQIC enable requests.
+>>>
+>>> Changelog:
+>>> v3:
+>>> - Patch 2: Changed Fixes tags to be more accurate
+>>> - Patch 3: Refactored apq_reset_check() loop order:
+>>>      - Check for successful reset completion immediately after TAPQ.
+>>>      - Check for timeout before re-issuing a ZAPQ on -EAGAIN or
+>>> deferred resets.
+>>> - Patch 4:
+>>>      - Fixed missing parameter to vfio_ap_irq_disable() in
+>>>        vfio_ap_irq_enable
+>>>      - vfio_ap_irq_disable() updated to leak nib on unconfirmed
+>>> reset, this
+>>>        needed vfio_ap_wait_for_irqclear() to return status.
+>>>      - A new Fixes tag added to cover new work
+>>> v2:
+>>> - Added two new patches. #2, #5
+>>> - Patch 1: Changed Fixes tags to be more accurate
+>>> - Patch 4 (v1's #3): Stopped NIB page leaking in a guest initiated
+>>> path to avoid
+>>>    potential adversarial guest from causing host memory leaks
+>>>
+>>>
+>>> Jason J. Herne (7):
+>>>    s390/vfio-ap: Prevent passing unreset queues
+>>>    s390/vfio-ap: Re-filter the shadow APCB when a guest is attached
+>>>    s390/vfio-ap: bound the wait for queue reset verification
+>>>    s390/vfio-ap: Hold a private NIB page reference when a reset is
+>>>      unconfirmed
+>>>    s390/vfio-ap: Reject PQAP(AQIC) for queues filtered from the guest's
+>>>      APCB
+>>>    s390/vfio-ap: clear matrix_mdev link for queues not reset on unassign
+>>>    s390/vfio-ap: Fix resource handling for rejected AQIC enable requests
+>>>
+>>>   drivers/s390/crypto/vfio_ap_ops.c     | 268 ++++++++++++++++++++------
+>>>   drivers/s390/crypto/vfio_ap_private.h |   2 +
+>>>   2 files changed, 206 insertions(+), 64 deletions(-)
+>>>
+>>
+>>
+>> Jason,
+>>
+>> 1,2,5 and 6 seems ok, 3 and 4 need work and 7 depends on 4. Would it
+>> make sense to pick only those 4 for now?
+> 
+> I think this would be an okay thing to do.
 
-Critical: 0 · High: 0 · Medium: 2 · Low: 2
+FWIW if you are thinking of what could be included for the merge window
+PR then I would vote for taking those 4 patches and splitting the series.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Thanks,
+Matt
 
-- [Medium] cs75xx_mdio_suspend() sets priv->suspended in the regular
-  .suspend phase (DEFINE_SIMPLE_DEV_PM_OPS), and cs75xx_mdio_resume()…
-- [Medium] When cs75xx_mdio_wait() returns -ETIMEDOUT, cs75xx_mdio_xfer()
-  returns immediately.
-- [Low] The MDIO_CS75XX Kconfig help says the driver keeps the MDC
-  prescaler set by platform firmware.
-- [Low] net: mdio: commit message re-adds Sashiko and review Link
-  trailers
+> 
+> 3, 4 and 7 are pretty close to being ready, but splitting them out into
+> a new followup series would be fine.
+> I'm okay with it either way, just let me know what you decide and I'll
+> adjust accordingly.
+> 
 
---
 
-net: mdio: Add Cortina CS7542 bus controller
-
-This adds a platform driver for the Cortina CS7542 Clause 22 MDIO
-controller, which is clocked from APB. The driver programs the MDC
-divider from clock-frequency, or keeps a nonzero divider left by
-firmware. It requires firmware to leave the controller in manual mode
-and blocks transfers across system sleep.
-
-Link: https://lore.kernel.org/all/09627779-b27f-40e1-b93a-6092d267e3ab@lunn.ch/
-Link: https://lore.kernel.org/all/sashiko-outbox-261883@kernel.org/
-
-> diff --git a/drivers/net/mdio/Kconfig b/drivers/net/mdio/Kconfig
-> index 6f272fae4bb55..3fd35d6be760c 100644
-> --- a/drivers/net/mdio/Kconfig
-> +++ b/drivers/net/mdio/Kconfig
-> @@ -87,6 +87,18 @@ config MDIO_BCM_UNIMAC
->  config MDIO_CAVIUM
->  	tristate
->  
-> +config MDIO_CS75XX
-> +	tristate "Cortina Systems CS7542 MDIO controller"
-> +	depends on OF_MDIO && HAS_IOMEM
-> +	help
-> +	  Support Clause 22 PHY register access through the CS7542 MDIO
-> +	  controller, retaining the prescaler configured by platform firmware.
-
-[Severity: Low]
-Does this help text match what the driver does? In cs75xx_mdio_probe(),
-the firmware prescaler is kept only when there is no clock-frequency
-property and the firmware divider is nonzero:
-
-	if (device_property_present(dev, "clock-frequency")) {
-		...
-		divider = DIV64_U64_ROUND_UP(priv->apb_rate, 2ULL * freq);
-	} else if (!divider) {
-		divider = DIV64_U64_ROUND_UP(priv->apb_rate,
-					     2 * CS75XX_MDIO_DEFAULT_HZ);
-	}
-
-In both of those cases, cs75xx_mdio_configure() writes the new divider to
-PER_MDIO_CFG.
-
-The help text also leaves out that probe fails unless firmware has
-already set MDIO_CFG_MANUAL:
-
-	if (!(cfg & MDIO_CFG_MANUAL))
-		return -EOPNOTSUPP;
-
-Only the commit message describes this requirement. The
-cortina,cs7542-mdio.yaml binding in the same series does not mention it
-either.
-
-Could the Kconfig help describe the divider behaviour correctly and
-mention the manual-mode precondition? Could the binding mention the
-precondition too?
-
-> +	  Transactions use bounded polling.
-> +	  Device Tree describes the PHYs sharing this management bus.
-
-[ ... ]
-
-> diff --git a/drivers/net/mdio/mdio-cs75xx.c b/drivers/net/mdio/mdio-cs75xx.c
-> new file mode 100644
-> index 0000000000000..3865b42a59d16
-> --- /dev/null
-> +++ b/drivers/net/mdio/mdio-cs75xx.c
-> @@ -0,0 +1,221 @@
-
-[ ... ]
-
-> +static int cs75xx_mdio_xfer(struct mii_bus *bus, u32 addr, u16 data)
-> +{
-> +	struct cs75xx_mdio *priv = bus->priv;
-> +	int ret;
-> +
-> +	if (priv->suspended)
-> +		return -EHOSTDOWN;
-> +
-> +	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
-> +	writel(addr, priv->base + PER_MDIO_ADDR);
-> +	if (!(addr & MDIO_ADDR_READ))
-> +		writel(data, priv->base + PER_MDIO_WRDATA);
-> +	writel(MDIO_CTRL_START, priv->base + PER_MDIO_CTRL);
-> +
-> +	ret = cs75xx_mdio_wait(priv);
-> +	if (ret)
-> +		return ret;
-
-[Severity: Medium]
-What happens to the abandoned frame when cs75xx_mdio_wait() times out
-here? Nothing acknowledges DONE, waits for the frame to finish, or aborts
-the engine before the error is returned.
-
-The next cs75xx_mdio_xfer() clears DONE, rewrites PER_MDIO_ADDR (and
-PER_MDIO_WRDATA for writes) and sets MDIO_CTRL_START. DONE is the only
-completion signal, and it does not say which transaction finished.
-
-If the old frame completes after that DONE clear, could
-readl_poll_timeout() treat its DONE as completion of the new frame?
-
-If so, the read path would return PER_MDIO_RDDATA for the previous
-PHY/register as a successful read. A write could be reported as done
-without being sent. Rewriting ADDR/WRDATA while a frame is on the wire
-may also corrupt that frame.
-
-For this to happen, the hardware would have to run more than 2x slower
-than the APB/(2*divider) frame-time model, or stall and then finish late.
-cs75xx_mdio_configure() already allows for a frame still being in
-flight:
-
-	/* Finish any outstanding manual frame at its original MDC rate. */
-	fsleep(cs75xx_mdio_frame_us(priv, previous ?: U16_MAX + 1U));
-
-Should the timeout path also wait for the frame and acknowledge DONE
-before returning the error?
-
-> +
-> +	if (addr & MDIO_ADDR_READ)
-> +		ret = readl(priv->base + PER_MDIO_RDDATA) & 0xffff;
-> +	writel(MDIO_CTRL_DONE, priv->base + PER_MDIO_CTRL);
-> +
-> +	return ret;
-> +}
-
-[ ... ]
-
-> +static int cs75xx_mdio_suspend(struct device *dev)
-> +{
-> +	struct mii_bus *bus = dev_get_drvdata(dev);
-> +	struct cs75xx_mdio *priv = bus->priv;
-> +
-> +	guard(mutex)(&bus->mdio_lock);
-> +	priv->suspended = true;
-> +	return 0;
-> +}
-> +
-> +static int cs75xx_mdio_resume(struct device *dev)
-> +{
-> +	struct mii_bus *bus = dev_get_drvdata(dev);
-> +	struct cs75xx_mdio *priv = bus->priv;
-> +	int ret;
-> +
-> +	guard(mutex)(&bus->mdio_lock);
-> +	ret = cs75xx_mdio_configure(priv);
-> +	if (ret) {
-> +		dev_err(dev, "manual MDIO mode was lost during sleep\n");
-> +		return ret;
-> +	}
-> +
-> +	priv->suspended = false;
-> +	return 0;
-> +}
-> +
-> +static DEFINE_SIMPLE_DEV_PM_OPS(cs75xx_mdio_pm_ops, cs75xx_mdio_suspend,
-> +				cs75xx_mdio_resume);
-
-[Severity: Medium]
-Can this gate leave a PHY in PHY_ERROR after system resume?
-
-cs75xx_mdio_suspend() and cs75xx_mdio_resume() run in the regular
-.suspend/.resume phase. The suspend side does not power down or unclock
-anything, since the APB clock stays enabled through
-devm_clk_get_enabled().
-
-Only the mii_bus and PHY child devices are guaranteed to suspend before
-this controller and resume after it. The Ethernet MAC is a separate
-device, and fw_devlink does not create a link from phy-handle. A MAC
-that is earlier in dpm_list therefore suspends after this controller and
-resumes before it.
-
-On the way down, if the PHY has mac_managed_pm set,
-mdio_bus_phy_suspend() returns early without stopping the state machine:
-
-	if (phydev->mac_managed_pm)
-		return 0;
-
-The phylib polling work, or the MAC calling phylink_stop(), phy_stop()
-or phy_suspend(), would then get -EHOSTDOWN from cs75xx_mdio_xfer().
-
-On the way up, the MAC's phy_start() or phylink_start() can run while
-priv->suspended is still true. _phy_state_machine() ignores only -ENODEV:
-
-	if (err == -ENODEV)
-		return state_work;
-
-	if (err < 0)
-		phy_error_precise(phydev, func, err);
-
-The PHY would move to PHY_ERROR, and phy_start() refuses to restart from
-that state. The link would stay down until the interface is cycled.
-
-There is no CS7542 MAC driver in the tree yet. Whether this happens
-depends on the MAC driver and DT layout that end up using this bus.
-
-Would moving the gate to .suspend_late/.resume_early
-(LATE_SYSTEM_SLEEP_PM_OPS), or to the noirq phase, keep it outside every
-regular .suspend/.resume callback, including the MAC's?
-
-[ ... ]
-
-[Severity: Low]
-Should these two Link: trailers be in the commit message?
-
-The second one points at a Sashiko review report for an earlier
-revision of this driver, which has not been merged yet. In the v6
-review, Andrew asked for the Reported-by: Sashiko tag and the
-sashiko-outbox Link: tag to be dropped. His reasoning was that this is
-new code, so the issues the bot found have not affected any users. v7
-removed both tags, but v9 adds the Link: back.
-
-The first one points at the v8 review thread. Links to earlier
-postings normally go in the per-version changelog below the ---
-separator, as Documentation/process/maintainer-netdev.rst describes.
-The useful context from those threads is already in the commit message
-body, for example why automatic polling mode is rejected on Almond+.
-
-Documentation/process/5.Posting.rst also says a Link: tag should only
-be added when it leads to information that is not in the commit
-itself.
-
-Could both links move below the --- separator, into the changelog for
-the next version?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-b4-cs7542-mdio-v9-0-a51569316896%40gmail.com
