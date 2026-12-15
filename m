@@ -1,65 +1,62 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797308049;
-	b=lj9j9sHCRy3bUeLAg8GBE2nFnRcwiknGrkSbYYBKhKhnWiFpZI9OILkKlE1VagmZorSu
-	 SZN87/IiinXb8P/HaMIH+GaIqmKES3Thlckhh+vQVxcaO5ZNbh1msbtd12A1W4hSJRRWm
-	 J/Qj4ABU9Ec9yoPtahJFC/Hgja+pxJ7ew1jxtHS3ddegWnRPpnVovjIQYTO0gRtibZUjd
-	 qrwg7zSNxChCbsRjeVntgD678ztoxheGsZEW+5/GEJDefXStRAsyc+u7sUbJBGu5j3B2i
-	 BWgv4Yn3FybQtiBrYso5ZUT6Npxlh+WskIwsBBGnCbhMODyo6SEQ/T5L0hUr/OregOQ==
+	t=1797308055;
+	b=e96tgkYlom2dnnjbin8lUrc6PNrnfPsayEOIzN9SeYLDArYPkclvcSAhfOGra9rUs49N
+	 Oq002W289Tfcz3TIJGu7+lzvop8AZwF5MBmDzjJ1sJVGW+SmHjVezaVo7c2MiU8IcgazX
+	 ym+V0Oa3rukqiMinQeqn+QvSnEAYTMvGQ38oycm1r8f/PST5R1oD1ORdSdsPgOs4StHeW
+	 grMx7trxKAMzPXHgyPjPHe1UDHoyAEheVRch3afTHvQc7COAe4T0Uch7weVtWjVZMUI1r
+	 nOg0Qz7+gIFaF+eabtnTvhpEAiRhLky/nzwkiGvZUP6jgo2/MCfa+uXS6mD6CM1yFZw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797308049;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308055;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=erH7IIloAb8befQWNNT71alyfsRoFN3aGbgNTy8FIAM=;
-	b=G1kDJ2majZidYOClSPQOK5TS39xFLu2dHqonipVHgEmjoLbCjBtIdu3AdmWpKN2Xj9aP
-	 KAeIOyu5XRKebg79uV7oc1va8phijuQSbsZZ8CPgtBPkjp6n6vSkO0v3GoDu9zKG1W79M
-	 7W5Kj+nfb+IUCuT9QpNU0DSmPbKMJHPGEO80C9uTIfeeuhnzqoWiYsEqRYWpT3Ur1VdTI
-	 d/X9dZwG/Lf4LiDViQ1txyButFR5Jq5EiBPcQ5svSbtLFFSDv+ndoSKYFNcvt22IWUo4G
-	 CHAnBGc8fegIG+8Uvcqx+eQx1vO4k4OpQ+l/6t+eNUbyXJZ6dbQRe+sG6CVuOO2OwgA==
+	bh=CsMb5djk8pAoyJTxlZMUBQL4pEB78lCskW+AEXlDZKo=;
+	b=UR/kf/rUglsMvSO1jksQZcpOALkaVpyePhCWmK/2fX54//Z1QsO2DvCNfOk4gcTyzGz2
+	 4pfZ7AVvC1YkqN6Pvglt+ikn8004F8cnOWwwtB+mYc2iZUMQp8QyUn4bHDd1ZudUSShnH
+	 /wJIfIXnrkwhjIbqFxkt5vDUep7zW/EpPFLfL6f9jyaptvV4C8ECP4NAO3yflmvBGccNh
+	 8MNFPYw14UAO2Ak8iZSnkM2b+kOI0O9AjxeTx2hCMl/XgQDsiTHmjXKCXNxa2U8B6OPFb
+	 fHhJpjLAvsEW4WRas3gus4/YlFC6jvTZEKp6VClDHnRSo2DJgESZA2+/rqB9+UCYx/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ata+2UPP;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEnHPhHe;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AAA32606A31D;
-	Tue, 15 Dec 2026 04:14:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13921606A33A;
+	Tue, 15 Dec 2026 04:14:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ata+2UPP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E22831F01565;
-	Tue, 15 Dec 2026 04:14:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEnHPhHe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 892741F00936;
+	Tue, 15 Dec 2026 04:14:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797308049;
-	bh=erH7IIloAb8befQWNNT71alyfsRoFN3aGbgNTy8FIAM=;
+	s=k20260515; t=1797308054;
+	bh=CsMb5djk8pAoyJTxlZMUBQL4pEB78lCskW+AEXlDZKo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ata+2UPPWNrB6SdjpthP5kjV2f16fUpQEowZKtsRnQdyP6jlkwPoQC8EEaXQYytKW
-	 iQQzzKRyFjYfqsJJC3yo5UWGd9BZiVZVB5lDBPQHlARQwi6k3rj+CkVddAv2yGByAU
-	 9Uc5IHSM5f9TKrYGRRqmBW3DPI2178hHpYCzo/zt/vZzdpefdQR6+Kj9MTZVjLONhG
-	 cqBh6Jh7pIdpaC5feaRhq/GIxI4vECiMfpVPGWjc7GgqpB+Vi3lShwxIOA9AFnzE2w
-	 vyqOq/SF2uLurBKzPQkrW/ODXoNjnoMHng3626XkN6JlfoTseaPKCFkMLBiGjVErqL
-	 GGQjWNbL+WXQw==
+	b=AEnHPhHe+XFCErgYxU7q9YeQM7uImYxzkzJC8Nxr01MFGGqVX5BjFMKj7lAjVEB3q
+	 YM1DBmI64pbWoIcdhC6+4a4sczVOQsCGVMqB7dcbS6o1pAjasRsKHxZHZ014sf8gvO
+	 bomAmeU5RMR9dElrKvKlKbNixBLu3zeYv0zdl/N5nW4Jy33ID7u2kH6UHkrPGREHyC
+	 SY0BmKDgmU0i6IlyDU68XE9o8VsYyrkg8yR0audm3JqdMJ+TBIpGQnA6qqnkTPrdjc
+	 uXWw9btZ9mg1eyU8CfAPlrEsHVLMurYnv+HP3OdZa1sW0/zka6M8BFIz7j4zNYVsFz
+	 B/5KSiQ3wzAFA==
 From: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
-To: Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	Tyrel Datwyler <tyreld@linux.ibm.com>,
-	Brian King <brking@linux.vnet.ibm.com>,
-	Brian King <brking@linux.ibm.com>,
-	Dave Marquardt <davemarq@linux.ibm.com>
+To: linux-scsi@vger.kernel.org,
+	Nayeon Kim <nayeoni.kim@samsung.com>
 Cc: "Martin K . Petersen" <mkp@kernel.org>,
-	linux-scsi@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v21 00/13] scsi: ibmvfc: make ibmvfc support FPIN messages
-Date: Mon, 14 Dec 2026 23:13:49 -0500
-Message-ID: <179730176518.1442515.1777196518807820075.b4-ty@b4>
+	Alim Akhtar <alim.akhtar@samsung.com>,
+	Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>,
+	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+	Bean Huo <beanhuo@micron.com>,
+	Bart Van Assche <bvanassche@acm.org>,
+	linux-kernel@vger.kernel.org,
+	Stanley Jhu <stanleyjhu@google.com>
+Subject: Re: [PATCH] scsi: ufs: rpmb: Return -EIO instead of SCSI result on failure
+Date: Mon, 14 Dec 2026 23:13:53 -0500
+Message-ID: <179730176499.1442515.11195778113813627907.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261202-ibmvfc-fpin-support-v21-0-f678de2c7bb4@linux.ibm.com>
-References: <20261202-ibmvfc-fpin-support-v21-0-f678de2c7bb4@linux.ibm.com>
+In-Reply-To: <20261124-b4-ufs-3-rpmb-errno-v1-1-65b54643ca21@samsung.com>
+References: <20261124-b4-ufs-3-rpmb-errno-v1-1-65b54643ca21@samsung.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,48 +69,22 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Wed, 02 Dec 2026 11:28:54 -0600, Dave Marquardt wrote:
+On Tue, 24 Nov 2026 13:52:01 +0900, Nayeon Kim wrote:
 
-> This patch series adds FPIN (fabric performance impact notification)
-> support to the ibmvfc (IBM Virtual Fibre Channel) driver. This comes
-> in three flavors:
-> 
-> - basic, to recognize existing FPIN messages from the virtual I/O
->   server (VIOS) (patch 6)
-> - full, supporting additional FPIN information and using its own
->   asynchronous sub-queue and interrupt (patches 8-12)
-> - extended, supporting FC-LS-5 (patch 13)
+> rpmb_route_frames() is documented to return a negative errno on
+> failure, but ufs_sec_submit() returns the value of scsi_execute_cmd()
+> as is. When a SECURITY PROTOCOL IN/OUT command fails, that value is a
+> positive SCSI result such as SAM_STAT_CHECK_CONDITION or
+> DID_ERROR << 16. ufs_rpmb_route_frames() passes it up and logs it as
+> "ret=%d". Since scsi_execute_cmd() sets RQF_QUIET, the sense data is
+> not logged anywhere.
 > 
 > [...]
 
 Applied to 7.5/scsi-queue, thanks!
 
-[01/13] scsi: ibmvfc: fix IRQ leak and guard deregister on channel reg failure
-        https://git.kernel.org/mkp/scsi/c/2144ffd13822
-[02/13] scsi: ibmvfc: fix potential clobbering of rc after failed irq setup
-        https://git.kernel.org/mkp/scsi/c/782e07579d78
-[03/13] scsi: ibmvfc: fix potential NULL pointer dereference on failed queue allocation
-        https://git.kernel.org/mkp/scsi/c/c762968fbba6
-[04/13] scsi: ibmvfc: fix stale rc and IRQ mapping leak in ibmvfc_register_channel()
-        https://git.kernel.org/mkp/scsi/c/1962e80246ad
-[05/13] scsi: ibmvfc: fix resource leaks on partial queue allocation failure
-        https://git.kernel.org/mkp/scsi/c/19f958f5a2b5
-[06/13] scsi: ibmvfc: add basic FPIN support
-        https://git.kernel.org/mkp/scsi/c/00a5c93d9660
-[07/13] scsi: ibmvfc: add NOOP command support
-        https://git.kernel.org/mkp/scsi/c/2bf55056fe26
-[08/13] scsi: ibmvfc: add FPIN extended flag and async sub-CRQ queue handle
-        https://git.kernel.org/mkp/scsi/c/f65a480442c4
-[09/13] scsi: ibmvfc: extend async event handlers for async sub-CRQ events
-        https://git.kernel.org/mkp/scsi/c/247a0efc1cd9
-[10/13] scsi: ibmvfc: add interrupt routine for asynchronous sub CRQ
-        https://git.kernel.org/mkp/scsi/c/2d29dc2f37c9
-[11/13] scsi: ibmvfc: extend channel registration for async sub-CRQ
-        https://git.kernel.org/mkp/scsi/c/91c51cc60bd8
-[12/13] scsi: ibmvfc: register and use asynchronous sub CRQ for events
-        https://git.kernel.org/mkp/scsi/c/d0bc9a4bea0a
-[13/13] scsi: ibmvfc: handle extended FPIN events
-        https://git.kernel.org/mkp/scsi/c/e7ede6d693b3
+[1/1] scsi: ufs: rpmb: Return -EIO instead of SCSI result on failure
+      https://git.kernel.org/mkp/scsi/c/8bcfd8f64734
 
 -- 
 Martin K. Petersen
