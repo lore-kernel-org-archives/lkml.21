@@ -1,101 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797370424;
-	b=uEZMZe7UgPQ+75tr1xPdosKDIqYI1uWmdWplyVe22zIv7255aCJKlhRIf8lEHHXy6rPL
-	 lPF+EteJCoOHqQW7WHkDExJ5lYeeB2HkhJPU53Y8m7LP/KnsczY2l0a0dGTTbwpuMI2b4
-	 u8fvrD9D7HNCOFMmZcUEFZEa7G1dNY7LRQe3RakANT/BsH3ZEBZ8C3Ea61obkeYfvoaPF
-	 kjL0hjonea5666K+9AFxvyS7ZQp9+EVmklIqoyqINXPc3rkWVYTaUd50DyezjI2WrTNSQ
-	 Mhnd02F1Nzetnt0JxD/ddNNOqS3j3nLPCaHSsxIewcz/6jZGiIIgjPQMOVlbzxmzs8Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797370424;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797370425;
+	b=gzSN6NPr/S1F7T/BoxzfFicDH6pHlUsytIipZa7ufVWc6oYnRbOc46k6ms0+qML3qlMc
+	 yMSfkAM+NsrChd7j8T8mIXpd9cxL7gglRB75i4v6CzoCYLQyHZ84WN5YESdFeS1Dyl2/H
+	 bECb2oChCaRypR+U/9K/8ad/To2gQCIrTkt/Asx4m25csWQ+nLKMO9DQU+nMHwoQXPE8W
+	 uNEbK8Y8Y+/pcMIN3Jykvik3j3A/LmkGq8qMZoyRW7E9QgS1PC1+gq/kO6nB4V/ep7MQp
+	 NipX7cj12LBPfNSugRxJCct0EhE8ilVbZPgsZtRy+ojT4kxrACXw9+PtE4eTnKgiF/w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797370425;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=H9jMDX83306j42SfVootr20RMYOBeYj6TbOWtAlKuus=;
-	b=I+qkaV9y6iJ5iTQzbLZVPj4cnX22y14Y8vHPL2+hTC+fR2sRPKtnHQ1EzdNbbrcaohHm
-	 +ppRQs7jyJYoPQFCQoGxzz6lufmNaBaWaLBZ0IRkkpbKvk8kZeFgR4fJpSfg4pVpaoYil
-	 8vv7ZEcVdhrAXMDzTU4Xb4OXImzmjv1jyPV+8rwC4ErTK0veLLuiaI3ZfZdhauRt/2KiX
-	 oiOxfgxSnHssLAUOo4v55fdVuRNTNznKpjX4VWg8IM+8zWhj7OKkWwm1/3kA6a5yI+akN
-	 Md715XOcVKq+IITPhnJyEttaS2xI+asz/UwwRbLljdwfu9FJjEcDmKCSfRJuWzZUF+Q==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tHsWDGtG;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.47
-Received: from mail-yx1-f47.google.com (mail-yx1-f47.google.com [74.125.224.47])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=+GmZfrJopJWAAs0cu5qbYicmWKhJeDXkxefHv0+d718=;
+	b=prqUKxg71pKHEioCq0FOSKfIaQMPbHn6nCO0uOEtPI+G3FOvFSfoH3bboQ9JLg6hayzX
+	 EYyWp3vlICltBiZ/OBBVWHtxBn70FTaRk2cYsC73B4M4fichqU5/7oVp/rU3HilfLLS3W
+	 BEL2ZDWHpp2x0r9wrQlHzsPcEAhCRIV0YxNlR01BaoF+c6g94Jheh79pt+Qk/GwZo+juW
+	 lMhqZCrnU53hAo9on5TfTFlDjK7S+WOhMr91xTRBaGabVU2YuB4IlrxGFmEUjujtdxbBm
+	 t2i5Ny3CX0ZbMCcaLmzJH6PtyETuJMqW2EMP+e0NuwzYm74LeYRkVwxbG8qS37G3qQw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fztkuUXG;
+	arc=none smtp.remote-ip=209.85.161.71
+Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7AD32606A337
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8722606A32C
 	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:33:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7AD32606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8722606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tHsWDGtG
-Received: by mail-yx1-f47.google.com with SMTP id 956f58d0204a3-67db35e7953so1235094d50.0
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fztkuUXG
+Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71c802b53deso1004020eaf.0
         for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:33:44 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797370423; cv=none;
-        d=google.com; s=arc-20260327;
-        b=CewWeQ++CgULPuDi9NR085JIM/NEAySwxMOTTFotlbo3VUmjUc1nLalLw4n69jAFnC
-         TKf4ltLFJonQS6+wArhNARMXwoZZXEss+SvKHzplnqzxxIoDGDAVbtnaCm332XwL0PJZ
-         pg+4q3pih7tlTGSXaNnwD6mQuH66CpRy65bmEwHNIRxPjgGbFMnr8bmYw+gjtDr/Sqqj
-         M1xnqvFy3Fpdc5BSRdit0X71UUa6KustHXQ+1NQ/ifkSu09r3PNtjGZ3nGeMSpNdSyGp
-         hJZC6JuMn5P3SgPNFsH79M/WKZeQpNNuVWzA7AmFfJtnjah+wgiTMXIBTK21/PgfoqmM
-         oYqg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=H9jMDX83306j42SfVootr20RMYOBeYj6TbOWtAlKuus=;
-        fh=ARSSSYf7V/Jlt4+LtyGLqeHWWi0Plc4s9lSEzddwTXA=;
-        b=npgYbdpg/NB36uViw0MsCO2haalmpiAYf0zpiV8vvEFjdgyPnnaaPjBRN7qySG3IHK
-         Hvs0hc66WG7InBiS1qA2LvWv0COlqhMV74osa9oTPI5v5q5w3krtLnTDnCYeukYRs0FN
-         /oJy9j1R6TINItzc9GmZ9bxlK3gIno+NkVII03ATujyDqLMSRhakyAMPeyaIBn4k+l1K
-         X9sij/hfSyfi6zYvAUwOpJhlLX/xSfjvxzs/ThA5h4XbsaaDg0QfCJVp+/B1O3e5PiFT
-         yzt5P9bXBEQqMVPT8K4ejWKYqyGrywXl4vAgva6TBdI5uhi5PZc38+bIwvLFp8QM8/EL
-         X75g==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797370423; x=1797975223; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=H9jMDX83306j42SfVootr20RMYOBeYj6TbOWtAlKuus=;
-        b=tHsWDGtGaYoarE3pV+lPIc8HRc7krSeEyjwrDxxS09dKQjYrAQcDnEwJSWSJgNv6NP
-         0qClRfHNCYqpPrk+wZX+PiSoSlsOMfao2mteQh5aFxAYDI+17E1cZ0k9Mi22uz3OGhot
-         FrMtVK8RBl7d71dCO4/8pRDtsDNcbDxOL3AWD71Ba1825slr6KfrQgKXJow5OBnlQP2+
-         wR5iqiYHKfkQeMVR+uDqwRrylTRbF6Wp+5uSL/BK+9CFO/2yh0LTJXhd2gTpgs8ObBO6
-         nnjzDmJhY77eVeDLrS0x5N3Ialy8Xy4JQu6Q8jtMSAegvjmEoGbGGlwDAu/CrnTHh73a
-         xUDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797370423; x=1797975223;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797370424; x=1797975224; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=H9jMDX83306j42SfVootr20RMYOBeYj6TbOWtAlKuus=;
-        b=X7Ke/sWTOfOKCl217ed0sGgnroTW2jtbQkzIiZbDJh5ubtudeM74boNzjBxmeDoHA/
-         5OQfv1fH+Sh7cxbxiTuO7vk5wCXBjUtpK9PA0rmvspfwQ2pJ+i38WT044IRd8okON9Oz
-         lbX28Al7WNzM2VW2JT+f1LZLlvE+adirQgglMjIAggtySvIXlV17J9dk92eIwc9mobwT
-         NpDD4dQn1KgXyXTzJmDOrTapQkUrYe01+kzE1/RELrSSDUWZFzbYkmPdkuzTvwVoEpIa
-         9s2ocvBmiIO6zoni3olfMkUOCkWqh1UzidgAfOT9bDZaPQuuRaP9Q+f0gdjUPLkojqrR
-         Cvrg==
-X-Forwarded-Encrypted: i=1; AL+hErHuWcS2pe6piZm1EpzYP6g+IZ7CWFEHKEbu5C/7BgzPR+d6Z3zYXwh6exMOkH/+h9kt6SITWBY8phFP0Zw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGe2Hjt4dRFn5F87SxMkRBr2wBShuSgl+vIJjLYw2ft5gQskbgP
-	9MdzsYq2ITLcrWOp3ZOeaDSLsDJy3RRg4rKfMg6sJch0o9vDIJzCkypSslJRUZcAbwJzrOL8pIW
-	stHVmYSQQscNWpWdtGVfwuVMiIcN5Ekw=
-X-Gm-Gg: AZFdTZc7sw+i/S1ouByvAuALwepBMJ3pjohrVJbv7viQhrGaZBVBXZJ4mA2vS1oNv2C
-	1F1cfaTAoSiLN268XCxI858Qa9VJOV9cZfEjau/rQXEFWJTZ7e2QU16Lqy36ptxSaSF6VPSsyna
-	vtck7ntJktpEf7PypFpmESznMGBU7AAbx9SoYYLXA3f1n5lS9nI76GzBoMhfDF5zsdJjpGNZqFS
-	XxPRKW3hV37CYP0MX+hXg5mt6oMQzIVc5lnGLqo9XHZhZGrUpnXDTEHQFftaWJd6HPZhQLBKCoi
-	TJFbGND108bUoJV+gfmhtyPHEXMAmwA8zphrLg42dXPh69DnuTk1YifkwLHAO7FSBwLTjAgfKIo
-	oqKIG+LM9fzP+n+1tqzEOB9GPOH8uFwBxC5diBxi5veD2TFxkQBwDGoL14IlWWyrGzdQgqcqxuY
-	g28LDszNMYJlV29f6koLEXLW6TzGNVaEbPtyIVxWRJfBTlTsskWE4/gg6yJQ==
-X-Received: by 2002:a05:690e:47a1:10b0:680:47e1:3267 with SMTP id
- 956f58d0204a3-680a5c06f5cmr28982d50.107.1797370423257; Tue, 15 Dec 2026
- 13:33:43 -0800 (PST)
+        bh=+GmZfrJopJWAAs0cu5qbYicmWKhJeDXkxefHv0+d718=;
+        b=fztkuUXGpUfXjkSUjdttq1wb/2S2IaN0mNyPvzltPw6ovGRMTqR6goB8Owp60pWsua
+         ww0XqdqczRa1HII8o64/fd57CT2WQugUhDiY0+q6rLEv8QThf4mfWV6jEUAqaZoY8HQp
+         3WRjrqwB0VmPc2ZIpWGaAyWdrkdTmNd7ScO8AlykvPmAo7dF8/oYRXgbkKA7+cR0UZzs
+         WsTdsMZL8c6CKnaw69p9USj7xAXXR6qFYTOIRK+mDJTNIULleCamrWtVYS23HnQIeoys
+         cZxl5E7mVFLwvCqeadPaz65uPaRfniM8yYyoB8MIl5gViX650peYcJ2wlPNq04ZF03cQ
+         qh0g==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797370424; x=1797975224;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+GmZfrJopJWAAs0cu5qbYicmWKhJeDXkxefHv0+d718=;
+        b=nSw2q6ewCqE+4SBHqbK40FEeNWm8O3s5M16kNnF4eBZE8du2hic/iyDHOnat5yh59a
+         qZ1jcEWdgJ1O9foNdsyqF+imP0vAxd8rTqXAPslxHhRm6rYnnkaTYaHcd0FU1lcDSK/E
+         XXvlOL3UAjJsQvuzhLvobom0OVn+X22/Y2COCyKJO1tqjuDgRU5pH7icRb7Fi+Vu9De3
+         kRPorRlLoMlUfSkUwTxQE1LywH7CgNbyzZFESELXgCZuOKc0EHVKhKEWjOJwCSichBo4
+         GNXtGCjg8GtpRuBwpG45QUQAbK3RpQreKVMiTrBDyFQx9h3WnLuGYywajWmlW+wtivw1
+         Gn4w==
+X-Forwarded-Encrypted: i=1; AL+hErHB7zY/ucMwQ6wZTaavczJtiETOegfByd2QtLQcU2NVCiG7ZnmCO7Iviq/FNf/cO+ScltMuZTqwMStk9+E=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGgcvgRaaPSukALJF7a7iKx19MsevPq0vpNqCj45UypKFLn1gLk
+	3FseCQjVQIp3Rwf4npOkS28wA/5YSNXLaexd9d0QLl7p/BVkJQ9xudsSzTZ8UMB6eh52l0Id2Gh
+	hh0nl7zwCWw==
+X-Received: from jaqa7.prod.google.com ([2002:a05:6638:187:b0:624:57b0:1408])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:c748:b0:71b:8658:f0a9
+ with SMTP id 006d021491bc7-71ff5ce98abmr24440eaf.64.1797370423617; Tue, 15
+ Dec 2026 13:33:43 -0800 (PST)
+Date: Tue, 15 Dec 2026 13:32:28 -0800
+In-Reply-To: <cover.1797367001.git.irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,83 +78,216 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261215-tracepoint-batch-v2-0-16398b5669ca@gmail.com>
- <20261215-tracepoint-batch-v2-1-16398b5669ca@gmail.com> <20261215211338.GB2982931@noisy.programming.kicks-ass.net>
-In-Reply-To: <20261215211338.GB2982931@noisy.programming.kicks-ass.net>
-From: jim.cromie@gmail.com
-Date: Tue, 15 Dec 2026 14:33:17 -0700
-X-Gm-Features: Aa3M54rSJBGD4ua4MHJIWrxD3DhiU9kxB1D-Q8yrAdDzQRrosi3jcltEy2rS0bU
-Message-ID: <CAJfuBxzOEL2pfnj4MsgD4FibxSzwq7tPGfqwNkogjvS=FqVWQA@mail.gmail.com>
-Subject: Re: [PATCH RFC v2 1/6] x86/static_call: Add arch_static_call_transform_queue()
- and apply()
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Josh Poimboeuf <jpoimboe@kernel.org>, Jason Baron <jbaron@akamai.com>, 
-	Alice Ryhl <aliceryhl@google.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	Ard Biesheuvel <ardb@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, 
-	Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
-	"H. Peter Anvin" <hpa@zytor.com>, Masami Hiramatsu <mhiramat@kernel.org>, 
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Shuah Khan <shuah@kernel.org>, 
-	linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
+Mime-Version: 1.0
+References: <cover.1797367001.git.irogers@google.com>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <d1aecb034096bc62552466fc17933daa270ac01a.1797367001.git.irogers@google.com>
+Subject: [PATCH v2 09/11] perf vendor events intel: Update novalake events
+ from 1.05 to 1.06
+From: Ian Rogers <irogers@google.com>
+To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>, James Clark <james.clark@linaro.org>, 
+	Dapeng Mi <dapeng1.mi@linux.intel.com>, Zide Chen <zide.chen@intel.com>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>
+Cc: Thomas Falcon <thomas.falcon@intel.com>, Perry Taylor <perry.taylor@intel.com>, 
+	Ed Baker <edward.baker@intel.com>, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 2:13=E2=80=AFPM Peter Zijlstra <peterz@infradead.or=
-g> wrote:
->
-> On Tue, Dec 15, 2026 at 11:34:00AM -0700, Jim Cromie via B4 Relay wrote:
-> > From: Jim Cromie <jim.cromie@gmail.com>
-> >
-> > arch_static_call_transform() on x86 patches each trampoline and inline
-> > callsite through smp_text_poke_single(), sending a full set of
-> > cross-CPU text-poke IPIs for every individual site even within a
-> > single static_call_update().
-> >
-> > Expose queued static_call patching hooks mirroring jump_label, while
-> > isolating static_call from jump_label's global text_poke_array:
-> >
-> > 1. Define HAVE_STATIC_CALL_BATCH in arch/x86/include/asm/static_call.h
-> >    and declare arch_static_call_transform_queue() and
-> >    arch_static_call_transform_apply() in include/linux/static_call.h.
-> >
-> > 2. Factor smp_text_poke_array_try_add() and smp_text_poke_array_finish(=
-)
-> >    out of text_poke_array in arch/x86/kernel/alternative.c so callers
-> >    can stage entries in a private struct smp_text_poke_array without
-> >    holding text_mutex between queue and apply, then flush atomically
-> >    under text_mutex.
-> >
-> > 3. Add a batch flag to __static_call_transform() that skips live-text
-> >    memcmp() short-circuiting and queues pokes into sc_poke_array via
-> >    smp_text_poke_array_try_add().
-> >
-> > 4. Implement arch_static_call_transform_queue() (falling back to
-> >    arch_static_call_transform() while SYSTEM_BOOTING) and
-> >    arch_static_call_transform_apply() via smp_text_poke_array_finish()
-> >    under text_mutex.
->
-> I'm a little confused -- probably because its late or something. But why
-> do you need multiple arrays?
+The updated events were published in:
 
+  https://github.com/intel/perfmon/commit/7ed0e4838fa7adc3fccb2ab13091d476ea4b25ac
 
-  In v1 both arch_jump_label_transform_queue() (under jump_label_mutex)
-  and arch_static_call_transform_queue() (under static_call_mutex) dropped
-  text_mutex between queue() and apply() while sharing the single global
-  text_poke_array.
+Re-generate novalake events with create_perf_json.py:
 
-  Because cpus_read_lock() is shared, concurrent jump_label and
-  static_call updates can interleave on text_poke_array (e.g. CPU0 flushes
-  on full and drops text_mutex, CPU1 refills all 256 slots before CPU0's
-  BUG_ON(!arch_jump_label_transform_queue(...)) retry), and
-  smp_text_poke_single() can flush an in-progress batch early.
+- Deprecate cpu_core L1D.REPLACEMENT.
+- Update the cpu_core ARITH.IDIV_ACTIVE and cpu_atom UOPS_RETIRED.MS
+  descriptions.
+- Only list PDIST counters the MEM_TRANS_RETIRED.LOAD_LATENCY* events
+  can be scheduled on, dropping counters outside the event's Counter
+  list from the "Available PDIST counters" text.
 
-  Keeping sc_poke_array separate avoids holding text_mutex across
-  static_call_batch / static_key_batch (which wrap GFP_KERNEL allocations
-  in static_call_add_module() and dyndbg queries) and avoids changing
-  jump_label's existing queue()/apply() locking.
+Fixes: 42a93c514e04 ("perf vendor events intel: Add novalake v1.00 events")
+Signed-off-by: Ian Rogers <irogers@google.com>
+---
+ tools/perf/pmu-events/arch/x86/mapfile.csv    |  2 +-
+ .../pmu-events/arch/x86/novalake/cache.json   |  4 ++--
+ .../pmu-events/arch/x86/novalake/memory.json  | 24 +++++++++----------
+ .../arch/x86/novalake/pipeline.json           |  5 ++--
+ 4 files changed, 18 insertions(+), 17 deletions(-)
 
-If you'd prefer a single text_poke_array serialized by holding text_mutex
-(or a batch lock) across the batch instead, I can look at that.
+diff --git a/tools/perf/pmu-events/arch/x86/mapfile.csv b/tools/perf/pmu-events/arch/x86/mapfile.csv
+index 55a7f4bec439..f19227366946 100644
+--- a/tools/perf/pmu-events/arch/x86/mapfile.csv
++++ b/tools/perf/pmu-events/arch/x86/mapfile.csv
+@@ -27,7 +27,7 @@ GenuineIntel-6-BD,v1.28,lunarlake,core
+ GenuineIntel-6-(AA|AC|B5),v1.24,meteorlake,core
+ GenuineIntel-6-1[AEF],v4,nehalemep,core
+ GenuineIntel-6-2E,v4,nehalemex,core
+-GenuineIntel-18-[13],v1.05,novalake,core
++GenuineIntel-18-[13],v1.06,novalake,core
+ GenuineIntel-6-(CC|D5|E5),v1.08,pantherlake,core
+ GenuineIntel-6-A7,v1.06,rocketlake,core
+ GenuineIntel-6-2A,v19,sandybridge,core
+diff --git a/tools/perf/pmu-events/arch/x86/novalake/cache.json b/tools/perf/pmu-events/arch/x86/novalake/cache.json
+index 808858f1871e..079ac99f6348 100644
+--- a/tools/perf/pmu-events/arch/x86/novalake/cache.json
++++ b/tools/perf/pmu-events/arch/x86/novalake/cache.json
+@@ -29,11 +29,11 @@
+         "Unit": "cpu_core"
+     },
+     {
+-        "BriefDescription": "Cachelines replaced into the L0 and L1 d-cache. Successful replacements only (not blocked) and exclude WB-miss case",
++        "BriefDescription": "This event is deprecated.",
+         "Counter": "0,1,2,3,4,5,6,7",
++        "Deprecated": "1",
+         "EventCode": "0x51",
+         "EventName": "L1D.REPLACEMENT",
+-        "PublicDescription": "Counts cachelines replaced into the L0 and L1 d-cache.",
+         "SampleAfterValue": "1000003",
+         "UMask": "0x5",
+         "Unit": "cpu_core"
+diff --git a/tools/perf/pmu-events/arch/x86/novalake/memory.json b/tools/perf/pmu-events/arch/x86/novalake/memory.json
+index 02ad16eaf444..442f364bab65 100644
+--- a/tools/perf/pmu-events/arch/x86/novalake/memory.json
++++ b/tools/perf/pmu-events/arch/x86/novalake/memory.json
+@@ -162,7 +162,7 @@
+         "EventCode": "0xcd",
+         "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT",
+         "MSRIndex": "0x3F6",
+-        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than any number of cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
++        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than any number of cycles.  Reported latency may be longer than just the memory latency.",
+         "SampleAfterValue": "100003",
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+@@ -175,7 +175,7 @@
+         "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_1024",
+         "MSRIndex": "0x3F6",
+         "MSRValue": "0x400",
+-        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 1024 cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
++        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 1024 cycles.  Reported latency may be longer than just the memory latency.",
+         "SampleAfterValue": "53",
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+@@ -188,7 +188,7 @@
+         "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_128",
+         "MSRIndex": "0x3F6",
+         "MSRValue": "0x80",
+-        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 128 cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
++        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 128 cycles.  Reported latency may be longer than just the memory latency.",
+         "SampleAfterValue": "1009",
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+@@ -201,7 +201,7 @@
+         "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_16",
+         "MSRIndex": "0x3F6",
+         "MSRValue": "0x10",
+-        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 16 cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
++        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 16 cycles.  Reported latency may be longer than just the memory latency.",
+         "SampleAfterValue": "20011",
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+@@ -214,7 +214,7 @@
+         "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_2",
+         "MSRIndex": "0x3F6",
+         "MSRValue": "0x2",
+-        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 2 cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
++        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 2 cycles.  Reported latency may be longer than just the memory latency.",
+         "SampleAfterValue": "100003",
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+@@ -227,7 +227,7 @@
+         "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_2048",
+         "MSRIndex": "0x3F6",
+         "MSRValue": "0x800",
+-        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 2048 cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
++        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 2048 cycles.  Reported latency may be longer than just the memory latency.",
+         "SampleAfterValue": "23",
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+@@ -240,7 +240,7 @@
+         "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_256",
+         "MSRIndex": "0x3F6",
+         "MSRValue": "0x100",
+-        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 256 cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
++        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 256 cycles.  Reported latency may be longer than just the memory latency.",
+         "SampleAfterValue": "503",
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+@@ -253,7 +253,7 @@
+         "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_32",
+         "MSRIndex": "0x3F6",
+         "MSRValue": "0x20",
+-        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 32 cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
++        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 32 cycles.  Reported latency may be longer than just the memory latency.",
+         "SampleAfterValue": "100007",
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+@@ -266,7 +266,7 @@
+         "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_4",
+         "MSRIndex": "0x3F6",
+         "MSRValue": "0x4",
+-        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 4 cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
++        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 4 cycles.  Reported latency may be longer than just the memory latency.",
+         "SampleAfterValue": "100003",
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+@@ -279,7 +279,7 @@
+         "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_512",
+         "MSRIndex": "0x3F6",
+         "MSRValue": "0x200",
+-        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 512 cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
++        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 512 cycles.  Reported latency may be longer than just the memory latency.",
+         "SampleAfterValue": "101",
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+@@ -292,7 +292,7 @@
+         "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_64",
+         "MSRIndex": "0x3F6",
+         "MSRValue": "0x40",
+-        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 64 cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
++        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 64 cycles.  Reported latency may be longer than just the memory latency.",
+         "SampleAfterValue": "2003",
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+@@ -305,7 +305,7 @@
+         "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_8",
+         "MSRIndex": "0x3F6",
+         "MSRValue": "0x8",
+-        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 8 cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
++        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 8 cycles.  Reported latency may be longer than just the memory latency.",
+         "SampleAfterValue": "50021",
+         "UMask": "0x1",
+         "Unit": "cpu_core"
+diff --git a/tools/perf/pmu-events/arch/x86/novalake/pipeline.json b/tools/perf/pmu-events/arch/x86/novalake/pipeline.json
+index 382d08f79416..9b0dbe677683 100644
+--- a/tools/perf/pmu-events/arch/x86/novalake/pipeline.json
++++ b/tools/perf/pmu-events/arch/x86/novalake/pipeline.json
+@@ -31,12 +31,12 @@
+         "Unit": "cpu_atom"
+     },
+     {
+-        "BriefDescription": "Cycles when integer divide unit is busy executing divide or square root operations.",
++        "BriefDescription": "Cycles when integer divide unit is busy executing divide operations.",
+         "Counter": "0,1,2,3,4,5,6,7",
+         "CounterMask": "1",
+         "EventCode": "0xb0",
+         "EventName": "ARITH.IDIV_ACTIVE",
+-        "PublicDescription": "Counts cycles when divide unit is busy executing divide or square root operations. Accounts for integer operations only.",
++        "PublicDescription": "Counts cycles when divide unit is busy executing divide operations. Accounts for integer operations only.",
+         "SampleAfterValue": "1000003",
+         "UMask": "0x8",
+         "Unit": "cpu_core"
+@@ -2413,6 +2413,7 @@
+         "Data_LA": "1",
+         "EventCode": "0xc2",
+         "EventName": "UOPS_RETIRED.MS",
++        "PublicDescription": "Counts the number of uops that are from the complex flows issued by the micro-sequencer (MS).  This includes uops from flows due to complex instructions, faults, assists, and inserted flows. Available PDIST counters: 0,1",
+         "SampleAfterValue": "1000003",
+         "UMask": "0x4",
+         "Unit": "cpu_atom"
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
-I have a v3 now, fixing sashiko's v2 findings.
