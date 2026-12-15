@@ -1,97 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324000;
-	b=WrOw40zgWzlwIjUzIOF0PRHHpSYDKFasBrr65W+tJu34NMKAmU6RYUO15FqtyxYNZ9dV
-	 T6/NQ3enqQ4wyzcpm9j8vrAlVxn/F3jHZQogq7TQbvkapnuIG2c4Va0YTnJAJ7G8fk2/2
-	 OxYTGxERlwKS4/EylCT0A1F/LVuollj6GPTkUUihk/15Ni0LvcvKdhxTlA5gthPHjhVn2
-	 quIYWcA2MM8hwd6oe+CvhgQt1LFgsvSrwzd/tVuyWC+hPPklVB+8ioaROHeanRzXoT2Io
-	 NIZI46gcBPUqXMJOB8xeZxXrO+krFNA/KAXTEADqqFNhqP015rMXECLs1+cuEI5708g==
+	t=1797324070;
+	b=M3zFFy16tpo5IrqZPXC3djgtaE+Mz7RVJY9a9Jz0v4nB+RgC+nF1tpxBpEfa/CT6BoCr
+	 Fn7cOhNjzbLREuG6Zm/8VRTapB/VLobFJw1XF8l9x51zoKIe3t2h/d+e1Xc4NEwXxgUn3
+	 YST/DqGwXVmMDGSd7x75O/f35hjcv98MdK5FbAKS4ilmSDLIYLHWXTSwvKyZ8OiOwkgwh
+	 L0o7fLuwliQ8B3lExxCrbIl76RTvlCMw69HUGnp3x/8HmuqXujnFzHvrX9HsngTXRdkM5
+	 aWYyHKLXMd2tpB85Ep5ZRRW5QAmEJghDA7+3nbogcxp2pzGSpRvDkDJfi1B0nB6SeXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324000;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=0uoDLqFdTHavGQrONMRqMmdZdzRZwoAmsfFbfhReQEw=;
-	b=utXGDxlX8NlShRCrBqM3BiqtDwc+yakVkHJgnLrzacJrh2ELa+4VyA0uYZ5PkaKtLELm
-	 9eFqfbR9Hb1rDL072l559wrQZ3mx1y0mThA8fw57y/y6jBQT4OXsJiEwJDnzm6lDbeGXk
-	 OobjMqLr9ZklUXa6j4oe5tcVV/MnuxF0ohCK+XiaxLq77X2rv12EixLFD7h8CEWV4aWP/
-	 dUGmN3eNtLnhil6kggYHtDmdu1MEFt0LwedLz8Q2ztjAfx7lRtwXg3lXqpbTVko5f0lDw
-	 z5+VWTP6hvF32fxhhYh6+7FT+4bje9TCgSmeyOUdAuxRCvwLPf4qn++CZe8ARlnmXuQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324070;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:X-Google-Original-Message-ID:Date:From:To:Cc:Subject:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=dVibm1WDBUHFBewpUfG1Dq91TATLOHARkyfHuVU/XPQ=;
+	b=tnW+uenEgAjeyu5bs/3Wdiw1o3MxPx3qxlN4o1Vh6XaZiRRLsoqqSDCcJHXx1pWLEm8/
+	 WkE3C++19o5rCrXzxTVNMe9gCYyRXpLh0L0q5H0y78tB0FLMJVLuZjqGzEmEd87cU8NXI
+	 PVgfnbVTZcR/Vf78vXKlYGJ//dX/gIlxdU0Eu89rZzEGEZxk7yyO/wzKMBsvfu+D1Fgil
+	 4aTQ3D+7AYNrm9uEQEN9QKHbYkb1INbyh/YraYmrMS3vo7bjR+AWGLJqyLjy3XEmviNX1
+	 PMal1u8ymE65Ya8oBpMTnZUKIHrjsdh34zWiSVztrqSbrKsfYE+g6pDxuxan2EluDTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rb6cNxT8;
-	arc=none smtp.remote-ip=192.198.163.8
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sk7yFxmZ;
+	arc=none smtp.remote-ip=209.85.221.48
+Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ADD75606A31D;
-	Tue, 15 Dec 2026 08:39:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ADD75606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DCCC606A324
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:41:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DCCC606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Rb6cNxT8
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sk7yFxmZ
+Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so340294f8f.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 00:41:10 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797323999; x=1828859999;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=0uoDLqFdTHavGQrONMRqMmdZdzRZwoAmsfFbfhReQEw=;
-  b=Rb6cNxT8H9VnnnWtdC2lBBB16G6j3V83XvH4ENpt2upfF9GqAHPrVtG1
-   4dlY05IWhQSwsyZtlFvtBbaOyT0kFT1jZpxEcqPh1X16dzJjvQxIImptO
-   x+klnZSY1jLBUFrNBlSSWf3wh4F9Ht7X2VvCH9UjERQFAs/jQKzbIAsCr
-   RR+WhoVGjl4ZJyFnpOGT/HagNSVjVC/N6pyYR2DrI9Ahgx+wp6iKlV1CC
-   msFyWqGjcvPl75A+Stru6UT67nmcBUNVy8bYAu5+TrYjq2NhYWysw0rl/
-   VglhqCdYi9gMsdwR/seRFsvRHSLjJTV1iTwlTiac4qT12ozM76d41P5n6
-   w==;
-X-CSE-ConnectionGUID: 3MinR+J+RXu8OBTRJmk6jw==
-X-CSE-MsgGUID: apOHp5otQPCPwWs489aq/w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6244220"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6244220"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 00:39:58 -0800
-X-CSE-ConnectionGUID: HiUE9BNqTUKbx5hOjWiQjA==
-X-CSE-MsgGUID: bQSjMcNQSYO/r0ZLzWJnlw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="17004289"
-Received: from yzhao56-desk.sh.intel.com ([10.239.47.61])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 00:39:53 -0800
-From: Yan Zhao <yan.y.zhao@intel.com>
-To: seanjc@google.com,
-	pbonzini@redhat.com,
-	david@kernel.org
-Cc: kvm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	x86@kernel.org,
-	rick.p.edgecombe@intel.com,
-	dave.hansen@intel.com,
-	kas@kernel.org,
-	ackerleytng@google.com,
-	michael.roth@amd.com,
-	tabba@google.com,
-	vannapurve@google.com,
-	sagis@google.com,
-	vbabka@suse.cz,
-	thomas.lendacky@amd.com,
-	nik.borisov@suse.com,
-	pgonda@google.com,
-	fan.du@intel.com,
-	jun.miao@intel.com,
-	francescolavra.fl@gmail.com,
-	jgross@suse.com,
-	xiaoyao.li@intel.com,
-	binbin.wu@linux.intel.com,
-	chao.p.peng@intel.com,
-	chao.gao@intel.com,
-	yan.y.zhao@intel.com
-Subject: [RFC PATCH 0/7] KVM: guest_memfd: Add buddy-based 2MB private memory allocator for TDX testing
-Date: Tue, 15 Dec 2026 15:58:03 +0800
-Message-ID: <20261215075803.737250-1-yan.y.zhao@intel.com>
-X-Mailer: git-send-email 2.50.1
+        d=gmail.com; s=20260707; t=1797324069; x=1797928869; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:subject:cc:to:from:date:message-id:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dVibm1WDBUHFBewpUfG1Dq91TATLOHARkyfHuVU/XPQ=;
+        b=Sk7yFxmZMZRa0+h3f4A9SamRGAqQr7XZC0LpRIybmzE8VJEw6cvzyCzZouqz6R0QPh
+         5id4vCloi/oGQHNKXTks/QItgyblnFFrFESW/6MpQQkl/H+HYMjheFujc9f5iSpAHToC
+         tH/TeHO/Zxiw5sBSMQDjtzAKq5afitO0izUdZbe02nB+HeVZhWypUscvd1BhcI3sa1Ss
+         3GrRn8r5Y/PEqErNQC39PTM6RR0/Nmoz/nxhTVunTBAK0nCfenekd+Y8aAP7Ykg+LSml
+         H3LKOT7U95jTmUxsHQIhauekENvxFUWUoEIB//8U4XhJh+mzZ9crDsIt7UrS51r7WxJe
+         iESQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797324069; x=1797928869;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:subject:cc:to:from:date:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dVibm1WDBUHFBewpUfG1Dq91TATLOHARkyfHuVU/XPQ=;
+        b=vG9N/a3cMSCKOltzew9PL4FQ78rL7+vsir2C0zof8NsVomi9lnFf52TJXAh6z8jLqi
+         8jO6auhK5yJCFXt5f15pdA0s3+DbjassQ9oE3BX68M/JhP+l+dEXoHkE50iz/twvibIo
+         DbWuoyLQ8XE9opmhSOAf/g0V7L54rws4tJg/JGYNXrZWPpieCBkz3BQnXpRi0kGHtdQ5
+         Ah02QdmoNF9OXiklEsf2x8zuI2AKy/n1voMghcMdF6hZDWWViP8sN2mOI9CLUnIS0Y1Z
+         g/ySxK9zj5WGdA5YnuUgMaguYYnlAhbFWRdDOy93EimjH5AaUNNulu+Y/52ZC4+gLy9b
+         sVng==
+X-Forwarded-Encrypted: i=1; AL+hErG3S/piDtshm4MLyCpju0j/OdxC+r9bBZrcudQ9bFN9qx0euQgDrI0BWyecvc3AwCg7V/Fr5t9m2ghq7Ak=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEDhst0AX6QIQz5sZ1/vcSDYmuIcnML2tW1dvXA6r2DQ18dgLAx
+	2msJZ42CrJQ6Ff52x/c1sJfeivFsxebSMotUWxT0BFtQrxR8MmW8/b4z
+X-Gm-Gg: AZFdTZf8G1acm32j2eFG9ylWHceareSKVcnNmbTduuMgbQtDVqHh6t43W4DADYzSfTO
+	NvJ2fniQQB2vJJMW06P43OPJc1vhPV873XW7peC2Tqbug1wzYxTM12Ve6g7O1v32UmY4F47EA6s
+	SE5qw+Sq5Y8aFDCYmSXVItg/99FKdfQNbUCH/9rZ426HyyPaWRviHJN3+Lqi/bx/KE2yji0UM9O
+	y3a/jzPpKmq+HlgR1VrQJbW41orwBJzm85PuDyF/P8EG1+kXytC8CJXRxY9Nn8aQkCeLgYkBALc
+	7y9c8KBS+bs+neB6GRoUCMrbCCzB2RGkaZ+Ros/Zj4FjxxTju0lFAOYoG4oj5hrsiyKcexVBEgX
+	qo0ZHg34EFegMaIb7hSunBAEr7EY31nGGqY1rZjKthn2A/+xwTrjYMe8wofB+4FeXbx6mun3Ypn
+	HyfLfeKHop4Yeh0rkNOWq0DiVrmm8SW+Vinzu5z1e4dQa8KDYjzTl+ZPRY6Pn1mhAQNwi4NTciC
+	HFUB0Iurranbil1dJn5ghUXDNMB1XA4F+9Bpx3Kf207YvzHhKn0Rc2S4oM/NQS8n4zN619OAgHv
+	4b9yel/IKipY+UOQ3Fpl0kFvaMOsCfMTwRlWUz735Tplwn432FEXc4GveNqn/YF2oNDltzEHl6u
+	3EFk/5n57QbW/1Y/fV8D+jm99/lK8KKR6j6GzFA==
+X-Received: by 2002:a05:6000:4285:b0:4a8:1b63:215d with SMTP id ffacd0b85a97d-4e5599705f4mr13804080f8f.27.1797324067838;
+        Tue, 15 Dec 2026 00:41:07 -0800 (PST)
+Received: from Ansuel-XPS. (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95ae5fde7sm2156824f8f.7.2026.12.15.00.41.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 00:41:07 -0800 (PST)
+Message-ID: <6b20fd23.5864288d.3ac8ac.4edf@mx.google.com>
+X-Google-Original-Message-ID: <ayD9ILxU8_16T5GM@Ansuel-XPS.>
+Date: Tue, 15 Dec 2026 09:41:04 +0100
+From: Christian Marangi <ansuelsmth@gmail.com>
+To: Willem de Bruijn <willemb@google.com>
+Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Daniel Golle <daniel@makrotopia.org>,
+	Qingfang Deng <dqfext@gmail.com>,
+	SkyLake Huang <SkyLake.Huang@mediatek.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	Joris Vaisvila <joey@tinyisr.com>,
+	Ahmed Naseef <naseefkm@gmail.com>, linux-kernel@vger.kernel.org,
+	netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org
+Subject: Re: [PATCH net-next v7 0/7] net: phy: mediatek: calibration for
+ AN7581/3
+References: <20261207013537.329845-1-ansuelsmth@gmail.com>
+ <willemb.16d57a3650fc6@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,112 +113,138 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <willemb.16d57a3650fc6@google.com>
 
-This is a "show and tell" series, sharing the hacked-up code we use for
-testing. It is a followup to the discussion we had in the guest_memfd call
-around adding a testing only huge buddy mode to gmem to help development
-while we wait for the HugeTLB mode. I know Michael Roth has worked on a
-huge buddy implementation in the past. This is shared just to inform the
-community direction and continue the conversation.
+On Mon, Dec 14, 2026 at 10:20:59PM -0500, Willem de Bruijn wrote:
+> Christian Marangi wrote:
+> > This small series adds calibration support for Airoha AN7581 and
+> > AN7583 integrated PHYs.
+> > 
+> > The calibration logic is quite big so I decided to split
+> > the driver from the mediatek one to keep things organized.
+> > 
+> > Minor change were needed and just additional symbol to use what
+> > is common between mediatek and airoha PHYs.
+> > 
+> > I followed the naming pattern of mtk by calling the new source
+> > airoha-ge-soc and related config.
+> > 
+> > The calibration use lots of static table and software calibration
+> > at runtime instead of using efuse to calibrate.
+> > 
+> > There is one pecularity where some register and calibration needs
+> > to be done on port0 first and then with the related port.
+> > 
+> > This is O.K. as port0 presence is mandatory for the functionality
+> > of the integrated switch and it's assumed to be always present
+> > on the MDIO bus.
+> > 
+> > MAINTAINERS is updated to reflect the changed code.
+> > 
+> > (this was tested from a long time and also verified by Airoha for
+> > correct order of calibration)
+> > 
+> > Changes v7:
+> > - Readd missing patch for __mtk_tr_write
+> > - Better handle EEE
+> > - Better handle master-slave config
+> > - Better handle locking on trasformer selection
+> > 
+> > Changes v6:
+> > - Fix deadlock with phy_package
+> > - Lock the bus when using the MMD package OPs
+> > - Better clear and handle cross PHY register
+> > - Fix non negative offset in calib table
+> > - Add imply for Airoha SoC DSA driver
+> > - Fix wrong documentation description for function
+> > 
+> > Changes v5:
+> > - Add review tag
+> > - Add additional helper for phy package
+> > - Use __phy_package helper instead of phydev_p0
+> > - Better use lock and unlock for phy package
+> > - Configure base address for the phy package
+> > 
+> > Changes v4:
+> > - Fix typo in Kconfig
+> > - Prevent out-of-bounds for zcal_ctrl
+> > - Protect concurrent rext_sw_calib_done
+> > - Validate port 0 presence for calibration
+> > - Correctly set shared local variable
+> > - Use phy_package_init_once for shared tables
+> > - Better handle early exit restore
+> > - Better handle phy_select_page
+> > 
+> > Changes v3:
+> > - Address comments from sashiko bot
+> > - Apply review and suggested changes from Airoha
+> > - Rebase on top of net-next
+> > 
+> > Changes v2:
+> > - Split header register patch from cal_cycle part
+> > - Fix missing EXPORT_SYMBOL_GPL
+> > 
+> > Christian Marangi (7):
+> >   net: phy: mediatek: export __mtk_tr_write
+> >   net: phy: mediatek: move MTK GE SoC registers define to dedicated
+> >     header
+> >   net: phy: add additional helper for PHY package
+> >   net: phy: mediatek: split Airoha code to dedicated source
+> >   net: dsa: mt7530: mmio: Impl AIROHA_GE_SOC_PHY for Airoha SoC
+> >   net: phy: mediatek: add calibration logic for AN7581
+> >   net: phy: mediatek: add calibration logic for AN7583
+> > 
+> >  MAINTAINERS                              |    9 +
+> >  drivers/net/dsa/Kconfig                  |    1 +
+> >  drivers/net/phy/mediatek/Kconfig         |   23 +-
+> >  drivers/net/phy/mediatek/Makefile        |    1 +
+> >  drivers/net/phy/mediatek/airoha-ge-soc.c | 2056 ++++++++++++++++++++++
+> >  drivers/net/phy/mediatek/mtk-ge-soc.c    |  523 +-----
+> >  drivers/net/phy/mediatek/mtk-ge-soc.h    |  374 ++++
+> >  drivers/net/phy/mediatek/mtk-phy-lib.c   |   77 +-
+> >  drivers/net/phy/mediatek/mtk.h           |   16 +
+> >  drivers/net/phy/phy_package.c            |   59 +
+> >  drivers/net/phy/phylib.h                 |   78 +
+> >  11 files changed, 2686 insertions(+), 531 deletions(-)
+> >  create mode 100644 drivers/net/phy/mediatek/airoha-ge-soc.c
+> >  create mode 100644 drivers/net/phy/mediatek/mtk-ge-soc.h
+> > 
+> > -- 
+> > 2.55.0
+> > 
+> 
+> Please fix the 8 new kernel-doc warnings introduced by patch 3/7 in
+> drivers/net/phy/phy_package.c (missing return value descriptions), which
+> failed the kdoc and contest gate checks, and repost as v8.
+>
 
-The series introduces a "2MB private memory allocation from buddy" mode to
-gmem (patch 4 provides the main implementation). This mode is for testing
-purposes only. By serving as a gmem huge page allocator, it allows gmem to
-allocate 2MB folios, and consequently enables testing of the TDX huge page
-series.
+Ok but it's getting quite annoying to post revision... sashiko signal a
+single medium problem... fix it and they magically become 14... and on
+other series you post patch, they are ok... then after 5 days magically
+"cross-review" and you have even more problems and you also have those
+review embargoed (for not a specific reason since the embargo is to prevent
+user from spamming net mailing list and wait for the 24h wait time, so you
+have to wait even more days to check what the bot imagined as an issue...)
 
-In this mode, gmem always allocates private memory at 2MB granularity when
-the gmem inode size is 2MB-aligned. To keep the implementation simple,
-besides disallowing non-2MB-aligned punch hole requests, this mode
-leverages out-of-place conversions. With out-of-place conversions, there is
-no need for private folio split/merge logic. Upon a private-to-shared
-conversion, a 2MB folio is not split and is instead retained in the gmem
-inode filemap cache, even though parts of it have been unmapped from the
-private page table. After a subsequent shared-to-private conversion,
-merging back is also not required, and the same 2MB folio can be reused as
-private memory. In this way, fragmentation can still be avoided.
+This is personally not working out at all.
+ 
+> Also, you have 22 outstanding patches on net-next, above the limit of 15.
+> 
 
-Due to the use of out-of-place conversions, this mode is not enabled when a
-gmem inode supports mmap.
+I'm greatly confused on this now. Considering the patch gets flagged as
+changes requested when sashiko found the minimal error, I'm not sure where
+the 22 outstanding patch are. To my count it's really 3 pending (actually 0
+due to cross-review) on net and they are some fix to phylink.
 
-This mode is enabled only when gmem_in_place_conversion is true, though it
-currently only supports out-of-place conversions. This is because the TDX
-huge page series depends on the enabling of per-gmem memory attributes.
-Therefore, patch 7 provides a workaround to still allow out-of-place
-conversions when both gmem_in_place_conversion and
-gmem_huge_private_mem_from_buddy are true.
+Also "above the limit of 15. Did something change and now the 15 patch
+limit transitioned to "from each series" to "globally for each email?"
 
-In summary, this "2MB private memory allocation from buddy" mode is enabled
-when all of the following conditions are met:
+Last time I checked the rule it was 15 patch max for series...
+Would really appreciate if you can clarify this to me...
 
-- Userspace selects the following module parameters:
-  kvm.gmem_in_place_conversion=on
-  kvm.gmem_2MB_private_mem_from_buddy_for_testing=on.
+> pw-bot: cr
 
-- The gmem inode does not support mmap .
-
-- The gmem inode size is 2MB-aligned.
-
-=== Patches layout===
-Patches 1-3 are preparation patches.
-- Patch 1 allows explicitly specifying the folio allocation order.
-- Patch 2 introduces a page_order field to gmem_inode (which defaults to 0)
-  and always allocates folios of the gmem_inode's page_order.
-- Patch 3 disallows punch hole operations that are misaligned with the
-  gmem_inode's page_order.
-
-Patch 4 is the main patch introducing the "2MB private memory allocation
-from buddy" mode. When this mode is enabled, gmem_inode's page_order is set
-to PMD_ORDER.
-
-Patch 5 sets gmem_in_place_conversion as the prerequisite for the "2MB
-private memory allocation from buddy" mode, and uses the per-gmem memory
-attributes to determine the max_order returned from __kvm_gmem_get_pfn().
-
-Patch 6 adds a module parameter to allow userspace to enable the
-"2MB private memory allocation from buddy" mode, taints the kernel, and
-warns that this feature is for testing purposes only.
-
-Patch 7 is a workaround patch that allows the "2MB private memory
-allocation from buddy" mode to use out-of-place conversions even when
-gmem_in_place_conversion is true. To remove this workaround, the "2MB
-private memory allocation from buddy" mode would need to support huge page
-splitting/merging upon memory attribute conversions.
-
-    Note for the workaround:
-    This testing code has been in use for approximately one year. When it
-    was originally written, there was no gmem_in_place_conversion and
-    per-gmem memory attributes were selected by disabling
-    vm_memory_attributes. At that time, per-gmem memory attributes and
-    out-of-place conversions could coexist. The workaround to enable
-    out-of-place conversions was added much later, around v13 of the gmem
-    in-place conversion series, and initially simply reverted commit
-    2e646bcfcf90 ("KVM: guest_memfd: Always fault from guest_memfd if
-    in-place conversion is enabled"). I reworked it after the gmem call so
-    it still looks like a workaround but has less impact to other in-place
-    conversion users.
-
-
-Yan Zhao (7):
-  KVM: guest_memfd: Get folios with explicit orders
-  KVM: guest_memfd: Alawys allocate folios of gmem inode's page order
-  KVM: guest_memfd: Reject non-folio-size aligned punch hole
-  KVM: guest_memfd: Add feature "2MB private memory allocation from
-    buddy"
-  KVM: guest_memfd: Update max_order when allocating huge pages from
-    buddy
-  KVM: guest_memfd: Add a module param to turn on 2MB private mem from
-    buddy
-  [WORKAROUND] KVM: guest_memfd: Allow out-of-place conversion for gmem
-    buddy testing
-
- Documentation/virt/kvm/api.rst |   3 +-
- virt/kvm/guest_memfd.c         | 137 +++++++++++++++++++++++++++++----
- 2 files changed, 124 insertions(+), 16 deletions(-)
-
-
-base-commit: f03e9a4f0579f53cb258933107a4788bc67c98b5
 -- 
-2.50.1
-
+	Ansuel
