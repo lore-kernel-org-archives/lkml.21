@@ -1,64 +1,67 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366941;
-	b=uHDtxpbkm8Km0OtAg2S1kU9ML5QB/9NXD2v0hSOp+hBMjvIad29b59qw8Vao/Gp9QFod
-	 SUSOJU4mcBTyQrNfVhZ56w8Y9CyR1/DYiGge7WhTjQgsm6WCJMGAsa6FjiFQreaH6xFVZ
-	 Kw9iPvuEd2Qd9vth61IFh7f4KrEu/juZZ+DG/o/LTyaUevjdtRI0y6dyuARKX2YjkkjwR
-	 qRJpOMnG2uFEKrqE2InHJd6JxdJR3ouy9NHHvuUnYPDgZ+2vDh8o09XXrPL+f+/DQstSu
-	 qZwBpQBTEEFu3Xrep2GndiaNsta+nJG6nwHdK78qv0i5p/7sGSD3+8KFc2gP9DEa08w==
+	t=1797366947;
+	b=bafiM2m75ZWbPVn6NfyMWNhw9sebHqCfF0C+KI0mbZwV3tlmyGBx+2HsvzOrRfka+LSq
+	 1bdrTQ7+MThjoe7dJdD+i8iHCgNaCJyrj4gOJTJ1VRArbucYZQewms6dRcfgiHGKN5Wy0
+	 T8Tqgob4DTJjxNmFWqfAKN52zALzoU+kydXZ1QO/Zaf43bGqlJFZiKFrQowCfX6/7HcC4
+	 HNT9E1F1q3yhfpkIv4xHUBOi12xG2xYmGeIut7f6b2Ri2sPb9K2MXgjn8e8ucLxCVHc5u
+	 ZC41XVesU2MwofU6WBnEf+Y88U5SZD83B/IMx1DmcMgmcR6iMp8nf5uZcEUcW8c1MVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366941;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797366947;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=lv9L/r4gHDvhm7Dn8VEn17uVaJB//bDqeZk4lSHmQXk=;
-	b=kWjqNSTRAB/0zu150fe4zRiZauX3dv+LDJvDRzEg86m9/BrIcGfMTJ6a9hmqmG+0f9oV
-	 +vUNNOkdyoxQG56QmaBHW50VhJxYynsXpJs8Ev4It9voh4xEVLhWQNSwrBqLtuneEKyj4
-	 3WErw1Lc2vTDkg69wFkOu+11e4in8behXOnvl/Pv+piBskYY1v71Bc93m4jIUV1/oh3X+
-	 KWON0s+gfntWl3aN4bAMKPe38+Gfn9sPJjAJ+pEaasxa1I5gRFLNPDw03nzE/HmkbG+gI
-	 Za8lmMod0/1belUmTjUdWSyBaVbCSjyhbRSzgC+xC6W2+dHahd/FkvokqtdGXgg6Ilg==
+	bh=tLANiCby2hEH4TSe85X/eLnh5jrtfM745sUamylH1C4=;
+	b=oILzm6ed/u1kkqoLflrZbXb3C6pbQwbvD3i0c/AVdomryhDIW7XMGI8/Bnov7JemNCsn
+	 1IveeiFc6+rchIAMqB7k8H6+tjHAwjKTbHePLxITBUgtB7PbraM/tlQubzWSz3r/avkmd
+	 BmWxARBh65weSFlRmQi/lxSH1pE+7Blw8v2D+WF5RG1+5BJAFIEovezgCisTye/ybZsMf
+	 aXUP4/TafRvmPcbgLMTpq7swAtwXBWFdJaWzCVT2hsp0IdRH2+nVuA+8bnyvDCasvBHrF
+	 COjgyQvVKzccPvixx0upYwhg0IlLoNLgompMiZ01pNyYaSTjN+85ehcr2CJHHHqkw1Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHinI6D3;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mUnljjyH;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DEAC606A31D;
-	Tue, 15 Dec 2026 20:35:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 143F3606A696;
+	Tue, 15 Dec 2026 20:35:47 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lHinI6D3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBEFD1F0156B;
-	Tue, 15 Dec 2026 20:35:39 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mUnljjyH
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 4D2631F01564;
+	Tue, 15 Dec 2026 20:35:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797366941;
-	bh=lv9L/r4gHDvhm7Dn8VEn17uVaJB//bDqeZk4lSHmQXk=;
+	s=k20260515; t=1797366946;
+	bh=tLANiCby2hEH4TSe85X/eLnh5jrtfM745sUamylH1C4=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=lHinI6D3QmLBdSLwnNvpKrDvIMEqu5zYruiHSckji0KN7gf96n/StuukgywSyQFlp
-	 m5y2o8pDSzmecIMowNCfRNstL1j+UF+cJ3xUjVdf60KRZajR3lhiQ4qQFm0uQ3YGxm
-	 5m6Y7vbsOBnwkxED9Da9WAKSLORYmeMlm/SVbkLOtabbV0OBeZZBI0hK9jUqxRJbU7
-	 82QglCgMz0zdOT3ViPMDz8NrSaaCdCueTkmV64sNMtHDgFGVX9J6zNogGfHdKoHYgQ
-	 nN3kFBcxzxlrJkSy75Ed4Or534vK8z86S+t5YmRNc3Z4ey4NwfNTJ+XbfTpWXkwRSW
-	 MCQjYnJfbMb7w==
+	b=mUnljjyHJZHZCPFLeTMLd3I19bIJvFEnci//uviUZVAmjyhmAm0ifRA0PxVCLnjwV
+	 2JazsJO/49v47XDGS5d/If6nZVu8GMQPzsssDJaIBIrNdILaaRUi/RdERyWqgrgjqk
+	 g8ZP6AHVBzC2wKfchd4ZcB+N0LrXs7GnrIn8SvlEWXbUKMB/rMWrGQHOqRNaYUy/9b
+	 bintnLpIqNvJ2ntEU0sHZP0noO98aftTsSuCW5+q+m4v2nhCQB8a7PsCtwF/7+Urjj
+	 F97DANznPwmduIzA9qDcwc7vl2siLttdcgsBLeu+vn+KS4t/4wCTevcXDOb+tczPCZ
+	 qLlojnxfzXOHQ==
 From: Sasha Levin <sashal@kernel.org>
 To: stable@vger.kernel.org
 Cc: Sasha Levin <sashal@kernel.org>,
-	Shengjiu Wang <shengjiu.wang@gmail.com>,
-	Xiubo Li <Xiubo.Lee@gmail.com>,
-	Fabio Estevam <festevam@gmail.com>,
-	Nicolin Chen <nicoleotsuka@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Stefan Ghetu <stefan.ghetu@nxp.com>,
-	linux-sound@vger.kernel.org,
-	linuxppc-dev@lists.ozlabs.org,
+	Song Liu <song@kernel.org>,
+	Yu Kuai <yukuai@fygo.io>,
+	Yu Kuai <yukuai@fnnas.com>,
+	Xiao Ni <xiao@kernel.org>,
+	Li Nan <magiclinan@didiglobal.com>,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>,
+	Alasdair Kergon <agk@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	joseph.qi@linux.alibaba.com,
+	linux-raid@vger.kernel.org,
+	dm-devel@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	Ye Weihua <yeweihua4@huawei.com>
-Subject: Re: [PATCH 6.6.y 1/2] ASoC: fsl_asrc: fix lock leak in request_pair() on repeated hw_params
-Date: Tue, 15 Dec 2026 15:35:21 -0500
-Message-ID: <2026-12-15-1-daily-reply-0003@kernel.org>
+	Yunye Zhao <yunye.zhao@linux.alibaba.com>
+Subject: Re: [PATCH 6.6.y 12/17] dm-raid456, md/raid456: fix a deadlock for dm-raid456 while io concurrent with reshape
+Date: Tue, 15 Dec 2026 15:35:24 -0500
+Message-ID: <2026-12-15-1-daily-reply-0006@kernel.org>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215024037.2817460-1-yeweihua4@huawei.com>
-References: <20261215024037.2817460-1-yeweihua4@huawei.com>
+In-Reply-To: <20261215094737.97638-13-yunye.zhao@linux.alibaba.com>
+References: <20261215094737.97638-13-yunye.zhao@linux.alibaba.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,13 +73,21 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Use guard(spinlock_irqsave), as upstream does, so every return path
-> releases the lock.  This is a 6.6.y-only fix; mainline uses guard() and
-> is not affected.
+> -	md_handle_request(mddev, bio);
+> +	if (unlikely(!md_handle_request(mddev, bio)))
+> +		return DM_MAPIO_REQUEUE;
 
-Queued both patches for 6.18, 6.12, 6.6 and 6.1, thanks. 6.18, 6.12 and
-6.1 have the same leak from their own backports of the ownership fixes,
-so the copies there point Fixes: at that tree's commits.
+This regresses dm-raid456 on 6.6. 6.6 lacks 03e792eaf18e ("md: change
+the return value type of md_write_start to void"), so md_write_start()
+still returns false when the array is suspended while a write waits on
+MD_SB_CHANGE_PENDING. With this patch that false goes back to dm as
+DM_MAPIO_REQUEUE, and dm_handle_requeue() on 6.6 fails the IO with
+BLK_STS_IOERR unless a noflush suspend is in progress.
+r5c_disable_writeback_async() after a member disk failure gets there.
+
+The 6.6 version should return false to dm only for STRIPE_WAIT_RESHAPE
+and keep the retry when md_write_start() fails. sashiko-bot raised this
+one on the list too.
 
 -- 
 Thanks,
