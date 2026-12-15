@@ -1,59 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.119
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797365885;
-	b=jpR47FliVPAKPZv9wIMmevyizjL52CwN/+AV6bZVDfgQb7YMx79dJS8Xi9lHlvcuMg13
-	 Cc5epEdBQf6vc3hULOUmya4XQ7rDQTknhP54KYUAVUAp1hIlzgta/blM1rDX0NjZpL3jG
-	 qN5npx98J4st2nwDVvd06BxjG+rjgYnYXdKt8BJnbYqalahED5fpKqckDpDRIIFd8QK13
-	 EeBJ3ZyhFkfBf+x4Q/VtN4Vu6/F0T11HcILmhHPq0I8EyxDUWxjm0zDxkiUxgOn9+lTWf
-	 lf1AflW4iuHaU2A9YfhY6u1fRUEw9Ldsjvd1EPftYxfSadYc1n3fo0w+W1I5+wfZkWw==
+	t=1797366066;
+	b=LkBgXW37bK0HN57mc47EMCnrgo6Be3V5iNYJnckVwmqRrgc9CcrldU7qbp/9xypEuZgl
+	 60sB0BMiHrv3NbXTxcNzQMrSKqGaDk1gnO6f8huajIzMwZreVbCSzWx01lRD1VpRRIsy3
+	 0uzYOAf7DfzfQh4ZapblnLAffxeQdYEC7vIQVLYnfWhJrm8+spgYJaHXnR1JXnySJKC3H
+	 vGXEYPmwK32HqUz/ZQgTBc5jiNsvRytudm7uTBvYzanmHq3NrCR4apR0z71p+/hkr97Oa
+	 B6zaCxddICEv24qpiAGl8PJXObzcQkWuFeVBOHzP2xf3JrDD/rdkrfCoHURA9igJaYQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797365885;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Xz5lM66JRxIfvY5Cs7FOQ4N8pdBNnmyzMaObs+zfyMM=;
-	b=H7NAIhq6aJDzGuIFxaBHMnxCvuzhiBxLEd2J2CPjWDNlLoiTydDVRGocKXhgGtsLzjKs
-	 BP5uT/ij2Y7StaxQgbOWSeD1UnYjMUBeORZ7BwDwAviLlPalZjqfMjKd4wz0KycRTRCtS
-	 or5i8wug0+IBoUvKrNiN6kbyvpDsmnQVSGNE5EtEw0dd9jWSwwhlxTYAB4W0Yu8mfUDul
-	 Sr30KrGNQXvnWNNriNw2RAzmMX9qsk1GQ+t0ClvTLFEVonfO/9IhiiHgQTVsWIP19/6L4
-	 ZSFTK3Hme73Af9/YhvM1jppt12YOW7QdgrGrhzXqadnBxRCQLR2hj8qJXkZIfGmbv/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797366066;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=RQGO0ZSNeypvh1nMYobWprLzNCzis4XUYxJk3y50/S0=;
+	b=jz+VTAZwltv5wLnSWSVhAwaI+2HD/UPbORa3XeqA0YbxBsVrYULavKe1yNmQdWyFwfno
+	 IsROzlQMthdNxiBpl7Z2aFKAyQ7JwfBrebkBX3cO5w2JedXqsVjzjtSu7zIuoPtm11nzy
+	 5QpwYJTNvhQqzD07SIccnNsF0pBkDVvY0OetHEbseEpPTUxYFpsgXP9sErHXxuyne/0G/
+	 KaLtp0sZmJceNWYs7aaWgO7lkvVCtahuY7vzF19AA/Dd9m+Eo+ZKTHeKg14Ld8G9jxkva
+	 JiXXWqX9W2zrUHxfQ2BhwVY5z8ZysBlWnShHjwh1t0Jelo4CwUmTCdBJFawvbLw5Y0w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ndu6bXcR;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IJYiMuXN;
+	arc=none smtp.remote-ip=95.215.58.119
+Received: from mta1.migadu.com (out-119.mta1.migadu.com [95.215.58.119])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CECC6606A31D;
-	Tue, 15 Dec 2026 20:18:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A1EF7606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:21:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A1EF7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ndu6bXcR
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D3CA41F00936;
-	Tue, 15 Dec 2026 20:18:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797365885;
-	bh=Xz5lM66JRxIfvY5Cs7FOQ4N8pdBNnmyzMaObs+zfyMM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ndu6bXcR8/nqjbwHFCk6ZUcG6nKH0H1QVOH29SIK9xu1AeJ7a5KeXDm0TuUGbv2Ok
-	 KbhuIuL9VO2zgMiGmxQhnzJj2OFD4I/SPbf8YPR99lozUKFlJ04/zYf0GFf0cudsm2
-	 PpLtH6rvtwfR4Hm3cp3JUSDQbbrvvmh3v8VVJ9LalwWz5zNzbyIHwsFlDrHwRjCGk8
-	 GXu3A2L9NHdpOLAtq3Ny0+tOXntDG/Zm1/Rs3FTTQhPqB8AFQ5jb6h8/qEw3TfdxFR
-	 l0HgHlU+dRgdzurlFskaDqYP7uiijQHyk3g1jopwZFNioTTWJhn9dfGgXU9+wdM4uv
-	 DIUcXjFfObH9A==
-Date: Tue, 15 Dec 2026 20:18:03 +0000
-From: Eric Biggers <ebiggers@kernel.org>
-To: Volker Diels-Grabsch <v@njh.eu>
-Cc: Mimi Zohar <zohar@linux.ibm.com>, David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>,
-	Paul Moore <paul@paul-moore.com>, James Morris <jmorris@namei.org>,
-	"Serge E. Hallyn" <serge@hallyn.com>,
-	Dan Williams <djbw@kernel.org>, keyrings@vger.kernel.org,
-	linux-integrity@vger.kernel.org,
-	linux-security-module@vger.kernel.org, linux-crypto@vger.kernel.org,
-	nvdimm@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] KEYS: encrypted: Don't fail module init if cbc(aes)
- is unavailable
-Message-ID: <20261215201803.GC3183571@google.com>
-References: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=IJYiMuXN
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=t4qiYxl7uBSxs71/PccU+vQcrdW6JpdHYiLZ95ULMJo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797366063; v=1; x=1797970863;
+ b=IJYiMuXNdKWLQHK9xOWqyxqAQL2bppFyrgM33ScRL5+CYQ1XLYc9PnwlRFICPWP6hwSdYsa0
+ UB8n/JphBPmYKeGDzmzXEgCr/B1vOaP0QRiOg79wLKuRduYrXbCRN8lB2Oj0k5Bb62vy5Lzt+Bz
+ jXL3407MVKPgDazjk0Tf6p5M=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 4df47c93b372b4e5;
+	Tue, 15 Dec 2026 20:21:03 +0000
+X-Mizu-Trace-ID: 4df47c93b372b4e5
+X-Migadu-Flow: FLOW_OUT
+From: Fuad Tabba <fuad.tabba@linux.dev>
+To: Mark Brown <broonie@kernel.org>
+Cc: Will Deacon <will@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Shuah Khan <shuah@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	kernel-team@android.com,
+	Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kselftest@vger.kernel.org,
+	Fuad Tabba <tabba@google.com>
+Subject: Re: [PATCH v2 00/11] kselftest/arm64: Add coverage of interactions with KVM to fp-stress
+Date: Tue, 15 Dec 2026 20:21:00 +0000
+Message-ID: <20261215202100.1264462-1-fuad.tabba@linux.dev>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <6b0178c3-f455-4417-bf55-2a225c7c8788@sirena.org.uk>
+References: <20261105-arm64-fp-stress-kvm-v2-0-81a5172468f0@kernel.org> <179710104258.2795047.9674963313956268958.b4-ty@kernel.org> <6b0178c3-f455-4417-bf55-2a225c7c8788@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,55 +76,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayGX-DLLSRHTFDHe@6153f789-1cf1-4ca3-8cea-6fa7ae195a8b.njh.eu>
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 08:41:44PM +0100, Volker Diels-Grabsch wrote:
-> init_encrypted() allocates "cbc(aes)" only to read its IV size and
-> block size, and fails the module init if the cipher cannot be
-> instantiated at that moment. That is the case where the modules
-> providing it are neither loaded nor loadable through request_module(),
-> as in an initramfs or VM image whose module set was computed from
-> modules.dep: encrypted-keys has no symbol dependency on them.
-> 
->   (with CONFIG_CRYPTO_AES=m on >= v7.3)
->   (with CONFIG_CRYPTO_CBC=m on < v7.3)
-> 
->   # echo /bin/false > /proc/sys/kernel/modprobe
->   # modprobe encrypted-keys
-> 
->   trusted_key: encrypted_key: failed to alloc_cipher (-2)
-> 
-> With NVDIMM_KEYS enabled, libnvdimm needs key_type_encrypted, so it
-> cannot be loaded either, nor can nd_pmem, nd_btt and virtio_pmem. A
-> pmem device is then unusable although no encrypted key is involved:
-> 
->   libnvdimm: Unknown symbol key_type_encrypted (err -2)
-> 
-> This was found on a 6.18 VM whose initramfs lacked cbc.ko.
-> 
-> Both sizes are AES_BLOCK_SIZE for "cbc(aes)", and encrypted.c already
-> relies on that for its IV buffers and padding. Use the constant and
-> drop the allocation, so that the module can always be loaded. The
-> cipher is still allocated whenever a key is encrypted or decrypted. If
-> it is unavailable then, only that operation fails, with:
-> 
->   trusted_key: encrypted_key: failed to load cbc(aes) transform (-2)
-> 
-> Tested in QEMU (x86_64) on v7.4-rc7 and v6.18.68 with CRYPTO_CBC=m and
-> with CRYPTO_AES and CRYPTO_ECB built in or modular. In the
-> configurations named above, the commands fail without this patch. With
-> it, encrypted-keys, libnvdimm, nd_pmem, nd_btt and virtio_pmem load
-> with insmod in modules.dep order and no modprobe. Key blobs written by
-> an unpatched kernel load on a patched one and the other way round.
-> 
-> Not tested on real hardware or on other architectures.
-> 
-> Fixes: 7e70cb497850 ("keys: add new key-type encrypted")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Volker Diels-Grabsch <v@njh.eu>
+On Mon, 14 Dec 2026 01:50:20 +0000, Mark Brown <broonie@kernel.org> wrote:
+> On Sun, Dec 13, 2026 at 01:22:37PM +0000, Will Deacon wrote:
+>
+> > I think kvm already has selftests with a harness for running guest code,
+> > so it feels like we should probably leverage that for the actual
+> > fp-stress extensions. It would be good to hear from the KVM folks (esp
+> > Fuad), either way.
+>
+> I did consider this, and did actually try that way a while back.  In
+> general my experience with selftests referencing code from other
+> selftest suites has been that it's a relatively frequent source of
+> breakage, the typical pattern is that the tree being referenced will
+> make some change and not check their dependencies (or not check them in
+> all configurations) leaving things broken for a while and/or making work
+> for their dependencies.  That tends to bias me towards wanting a strong
+> positive motivation for linking two suites.  The selftests build system
+> doesn't provide much support for this either, and KVM builds it's
+> selftests in a slightly unusual way too.
 
-Reviewed-by: Eric Biggers <ebiggers@kernel.org>
+I tried porting fp-stress-vmm to the KVM selftest library, with the
+magic of AI, to see what it would involve. I think the library is the
+better place for it, but it's not straightforward, as Mark noted. Other
+suites can't build against the library, since it doesn't have an
+equivalent of libcgroup.mk, so fp-stress would have to run a binary
+built under kvm/.
 
-- Eric
+> In this specific case the actual KVM interfacing is fairly minimal and
+> is a bit disjoint from what the KVM tests are trying to accomplish.
+> They want to run some guest code embedded in the test program and then
+> return to the host, typically with some interaction between VMM code and
+> guest.  This wants to run guest code from a separate binary that ideally
+> doesn't interact with anything outside itself until the host gets bored
+> and kills it.  It felt like it'd be a lot more work to bring the
+> fp-stress loads into a model where they play nicely with the KVM
+> selftests framework, and I think you'd still end up with something that
+> looks a bit weird compared to other users of that library.  There is
+> duplication but I'm not sure it's in things that are likely to change
+> much, and the effort in bringing the two existing sets of code together
+> just didn't seem worth it.
+
+The port is about half the size, and it runs the guest images as they
+are. I had to work around the library's constructor, which prints to
+stdout and creates a VM before main() runs, but with that it passes
+fp-stress on QEMU, EL2 guests included.
+
+In this series, the duplication already isn't free. The IPA size is one
+place where the two differ (see my reply to patch 8). If other suites
+could build against the library, moving the VMM to it should be easy
+(famous last words).
+
+FWIW, I tested this series on QEMU (VHE, NV and pKVM hosts) and on an
+Apple M4 (pKVM).
+
+Cheers,
+/fuad
