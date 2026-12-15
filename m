@@ -1,47 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797312870;
-	b=oExWU3sS+l3ks+hPyo/r1vzKuCun++YLRj1UbK0Hj86f4WljjJaTu9HFsrIYsb3AHBoV
-	 1CR7HVIrt2ImasKPcpd/96A1Uye2TVIhr1edy9jsXl4P15A8d/2u1SLmUY4oJGkjI/qTb
-	 7lQF55q12pghu+G+P60zLLTVJzkZOpRClPyN6z3pc7rQsgsOVkDCDadiDoIak9N+IsJXZ
-	 Tu80h5I6+eBT03Qscc2XOsEscOx2Jd1/Mnz0zaVBsC30KZrAJch2jBCt9etVXvcu6hQZN
-	 qLYPzZdjD4Ddfo5Ao5pkqkX/EKU0qYhgl50foHg7xAVwFks7EH5+UNdrTlf/ZWNANIQ==
+	t=1797312908;
+	b=glmi03csstIOAvaonRp5IyxIMRHza0UOsUkKOZ+ootBAWbkb4Aj6pB2SeB37U30b4mfi
+	 8N3NFQaL9D0xIioNJFMw3R31vZtpsX7O3DFJmLjnHl8Gc0cKml0c0mzyhnSavk/JqH9qq
+	 /q0cwIbw7O6MRI9Nrc7/7IfndR+ATvavq9iS3400JoDFxJMQriopBw5KYbgRT6tPLFArv
+	 S/lWClK/h4kPs6ANr0u/JFU+RbLv370HGpCFWdDhZfkGOsQsyGFFqp9qvhW365c0l5hrF
+	 x3nEsYICXGHid4ktajJgJbqEe5hFcn2QyyMrTEs9lZc9m8Q5KaEqrk88o1S9F4XRxuA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797312870;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:Organization:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=AR10iomPaTv+D0Ssj5Q2CVRCKiki6X9ODC9ESM0EDBo=;
-	b=N4A7BaOVe0Qmne8HN2tYFP+L1bzD5ZXIDsXsjzN3PFhUfj9FZtPvJwA7cXd61potUrEZ
-	 98P0aY2otntCEDNhUeyP2AcUCWAoL8EXY58VeW9gheWKDvO0QdvbgfSyZnGBceAf0txN/
-	 6pXL75j6mdxyH4goW0HPTGpCfw7L0Pxz+aA+yKjHAypBUgqlfoAqzMc7JoM9hQMeEgm00
-	 Jo6DpA3FgN8BAYoDhKvrP8FxiMhI5KGAt78SIVSPAwpWGl8pbkcQ3GlhI7ENXwPSBlK7C
-	 mLE1wzFa5kKiu5GxrEIE5bnOaKdCe05Y4+qgC6V7fms87SDHFPmf7+kAs5LuDsVNFEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797312908;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=U0kbDQ2DfavA66iV73QjOgDFGwNZG5NpMnDT4wr6lP0=;
+	b=euVP9Bgr2CLDcWla2gk4oHZ2V7xhai41wBoxhLh7tvtQMAOfBxJJragu/NzwvAK++2XA
+	 Gj0GODrj7bFzBh0FJg5BLJFFXpeQ7kWNxi/G/mCHFFLhhHM5O1pZXENyRSSbrfV7jFakA
+	 MJgnaBS2chBDRRyu2juTykz5C31E6voRfaB3dRZs2glbv3WATX8nJILoQzhKW8TzTU77z
+	 ox5S4EpZos7cpETOr2wgDLQVtsx8CfMcckb1pRuR8uj8Sx/z6JtPD50YVjylWopQn9E99
+	 l/WU21kYvuWnHoaF1X4ClnIhFiQG/MswRMWd603CeT9dzWddzl+VGVTEat+rwu4UMSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtKQSkqq;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M2y+TeaU;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8701606A31D;
-	Tue, 15 Dec 2026 05:34:30 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC009606A31D;
+	Tue, 15 Dec 2026 05:35:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtKQSkqq
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDB681F01564;
-	Tue, 15 Dec 2026 05:34:27 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M2y+TeaU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D5E6D1F00936;
+	Tue, 15 Dec 2026 05:35:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797312870;
-	bh=AR10iomPaTv+D0Ssj5Q2CVRCKiki6X9ODC9ESM0EDBo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=gtKQSkqqe0wzu9sofirYj4a702E2pdDQiDdlS6+th/ulh4188//7+seS5QEInT1C6
-	 2tmh4QsuNepuZ1p9GaWRhDCI4MP674thpTAOB9HUPzoph7MD6f0fTTWQPJ+NRagxkH
-	 y9cSMrn2qkB/x+TeOBsluUonHXV/GFFtL+MVX72xE1EolpHqAy2kcQkS1KdVSdUg8U
-	 xz8Tb3XfbR2tJBehMLftB/D59eY+4Np10vXbVGkaopmRPDDorNNLfJpRhmzMS/yn+h
-	 CmM7n4LIwvzemVaMuE8fkktpazqz4FyIAXeHKo9Tksvd+DxIkwPjmR9rN3bgkjxXWh
-	 jehwjmkPKTKBQ==
-Message-ID: <dc29e41f-48c1-4f07-ad96-0fbe57555644@kernel.org>
-Date: Tue, 15 Dec 2026 14:34:26 +0900
+	s=k20260515; t=1797312907;
+	bh=U0kbDQ2DfavA66iV73QjOgDFGwNZG5NpMnDT4wr6lP0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=M2y+TeaUnG6EU5d9dT2kHL1PXgi8NbmYbfsE2CwZge7VuX11Ck1Ihw8knirb7Ut/Z
+	 iNCDJT38DrxWq4bwT+9t5JorzQz5xw2BioXjgX+umQuEHN4ZBAhFXGD6V/Mua3UpF3
+	 7CUchDiPF21eHNH/fvGkVeRNhcui37Afnr60039T2HWFtPHP3FA42KAM5NzCQNEWlT
+	 G6d3lY4WAlFHvUtM3mhaDnjK7ICU6ejI1PxspLl0NOJGfSaOkl4FWcy/G2LnbZ9oQk
+	 rKHMQ61jWVzO3v3SKrfnA9VX1dFX71sUfAxd/UnokjYVXAVDMhCT7fG2ywKyiym8cl
+	 gK4bomWvXSdNg==
+Date: Tue, 15 Dec 2026 06:35:03 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Bhargav Joshi <j.bhargav.u@gmail.com>
+Cc: Tony Lindgren <tony@atomide.com>, Conor Dooley <conor+dt@kernel.org>, 
+	Aaro Koskinen <aaro.koskinen@iki.fi>, Roger Quadros <rogerq@kernel.org>, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, Rob Herring <robh@kernel.org>, Mark Jackson <mpfj@newflow.co.uk>, 
+	Andreas Kemnade <andreas@kemnade.info>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+	linux-omap@vger.kernel.org, Kevin Hilman <khilman@baylibre.com>
+Subject: Re: [PATCH v3 6/9] dt-bindings: arm: omap: fix CompuLab SBC-T3517
+ compatible
+Message-ID: <20261215-victorious-super-pelican-a1cdef@quoll>
+References: <20261214-ti-omap-dts-fix-v3-0-9d26a909f619@gmail.com>
+ <20261214-ti-omap-dts-fix-v3-6-9d26a909f619@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,38 +61,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/9] ata: Fix probe unwind, DMA, and lifecycle issues
-To: Lee Jones <lee@kernel.org>
-Cc: linux-kernel@vger.kernel.org, "Grant R. Guenther" <grant@torque.net>,
- "Martin K. Petersen" <mkp@kernel.org>,
- Alexandre Torgue <alexandre.torgue@st.com>, ATI Inc <hyu@ati.com>,
- Francesco Virlinzi <francesco.virlinzi@st.com>,
- Hannes Reinecke <hare@kernel.org>, Jeff Garzik <jgarzik@pobox.com>,
- Jens Axboe <axboe@kernel.dk>, linux-arm-kernel@lists.infradead.org,
- linux-ide@vger.kernel.org, Mans Rullgard <mans@mansr.com>,
- Mark Miesfeld <mmiesfeld@amcc.com>, Niklas Cassel <cassel@kernel.org>,
- Ondrej Zary <linux@zary.sk>, Patrice Chotard <patrice.chotard@foss.st.com>,
- Stefan Roese <sr@denx.de>, Tejun Heo <tj@kernel.org>,
- Viresh Kumar <vireshk@kernel.org>
-References: <20261211114020.3542807-1-lee@kernel.org>
-Content-Language: en-US
-From: Damien Le Moal <dlemoal@kernel.org>
-Organization: Western Digital Research
-In-Reply-To: <20261211114020.3542807-1-lee@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261214-ti-omap-dts-fix-v3-6-9d26a909f619@gmail.com>
 
-On 12/11/26 20:40, Lee Jones wrote:
-> These issues were reported by Sashiko.
+
+On Mon, 14 Dec 2026 00:45:47 +0530, Bhargav Joshi wrote:
+> omap.yaml lists "compulab,omap3-sbc-t3517" as a plain AM35 board, but
+> omap3-sbc-t3517.dts uses "compulab,omap3-sbc-t3517",
+> "compulab,omap3-cm-t3517", "ti,am3517", "ti,omap3", so dtbs_check
+> fails on it.
 > 
-> This series fixes nine probe-unwind, DMA-mapping, error-handling, and
-> lifecycle bugs across libata and ATA controller drivers.
+> Drop it from the AM35 list and give it its own entry with the CM-T3517
+> fallback, like the existing SBC-T335 entry.
+> 
+> Signed-off-by: Bhargav Joshi <j.bhargav.u@gmail.com>
+> ---
+>  Documentation/devicetree/bindings/arm/ti/omap.yaml | 9 ++++++++-
+>  1 file changed, 8 insertions(+), 1 deletion(-)
+> 
 
-I applied 1 to 4, 6, 7 and 9 to for-7.5.
-Patches 5 and 8 had comments from Sashiko that I think are valid and need to be
-addressed. Thanks!
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
--- 
-Damien Le Moal
-Western Digital Research
+Best regards,
+Krzysztof
+
+
+
+
