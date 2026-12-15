@@ -1,84 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797310844;
-	b=UzxxEUN6gGmIHFrfUvtMEdzr2PU3Lf1eXHVyUpH6hjEmI95ymUSmfr65TBn6yESC/Ek6
-	 jhxp0pyoRTsmOt0e5EoSIlYHXxK/Xd5tGleqgpIOFh0mld1T8hvMXrShYLHi9MVpkUriC
-	 KcwvP9jOm5ICtKzhdEN8Hvzh8OnvL4qi9UwaJYnl2xhwgNjKk9QFEVfy+v9WUyqz3yo4R
-	 8n3/zF5zEWSR9j8uq9Xl92b0rCl3V93mrtACw2w4TVs98ZVB/kr6CWJ23HLenJ14Q4+Dd
-	 qMp/tjeOD+4Qmo3StDJc+qnSEcIX6LD+nRSRg6vlUnGe0vgTjfO3BIcuMTT9DpZlrKw==
+	t=1797310850;
+	b=xKk27yithgPaxWKU1joKJKaUGZ1TXBwflI8CFvICsPbMVkVb2DMpqrg/XEKySEkl8u+q
+	 akYZLirCNav47Cjvv5EN8HUZ5wu0tbP86pgx7ZoITXQtMxsYVs2VKZk7kKFZi0Knzg/oX
+	 /V1WI68L5x6IuD0sUxTyExXBZwVQEA4NjTWAhQRmn+sFXJRbmH7m26o9iwMA77gRJdPaA
+	 o5zZzQLxpxcOaraTawjNIJ6ai7F38f4xPLKxYLETLx13e2XA4C0H3JgJkUQ65SDbIDpMG
+	 m4mFrKy+Qp+QnuBjMjTQSsCRsYUJJI6NAulYGI3bcB2a+L6Opan0CKwVzzO2Ag7JA0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797310844;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797310850;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=LlpcLMf2mqdoVHTzenez1BUKbRlo9eGarxjBP3jcguk=;
-	b=vZC1N4urpirxZXMG3Z09NDOjr7XO/D7DJHX3bQn+oaW/VYeQ5A4kJpkQNIyCN5MESlqc
-	 FDD4V7E9cSBgIKYvldxqinq7LI0wQypkFDvEnP43l7LvoFwL4BOJtHvLER8E+7aYuw7eb
-	 YVqDbrEJ8YsqzN/xb8avTrnb1XQSOt40eDwWelM0s+Tf2TABgbxjOoSHCLno6bAopN3hp
-	 7wSLGgQwKMeWvS6z3W0gUJIXun1ncw+7fSKPbjXOxjixIRwfvgeUaJhvDi2kaPMc4xRCo
-	 B3xeNfADIV0I9i0FnbEuKdWK+g6AkOovApuYjrB0ceFWCGrHcvMJU0ivo03Z7InIepA==
+	bh=oEpx+ziGN5XnAjyMbafLEz+BItSXaFXAuCBklKML4XY=;
+	b=Zl0yK+8R9sjBFcSeCLCUI889MPWN6gogEsB5KvlMhTJKTTZwnJbYN4fEUWgB1S8FL1Za
+	 avjlu4wgkqdzbN/r4u4J8a+eJc/C+wGLyMtSkeYoPKaqNB7NuVfRFo/zvbcC10JaReKBj
+	 n0mvPGxDsLGozz1MrYfhCq2qBuecEl7tVNazgJKBXClNeUjvNheSRhpHJjOpW7neZpHsY
+	 REYn7gG9/iD0IAPWb3HAT7UCXmoz4Z7qijwHpk2ljR+naz225gaC45XoNVYPERQ+lBHJS
+	 HbHD+bGAgLNR4T4jt/eywC/HlNf/9aRrKCln5n/ayB3uDxUZGDhxsqZfDbU2CMToAlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bxsvXm+u;
-	arc=none smtp.remote-ip=209.85.210.182
-Received: from mail-pf1-f182.google.com (mail-pf1-f182.google.com [209.85.210.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="Aq8wUm/Z";
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABE76606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:00:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABE76606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4E9B606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:00:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4E9B606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=bxsvXm+u
-Received: by mail-pf1-f182.google.com with SMTP id d2e1a72fcca58-8e62bd929acso148815b3a.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:00:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Aq8wUm/Z
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce1b586179dso129333a12.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:00:49 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797310843; x=1797915643; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797310848; x=1797915648; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=LlpcLMf2mqdoVHTzenez1BUKbRlo9eGarxjBP3jcguk=;
-        b=bxsvXm+u9psYugoeBi2gmPqNJhhay4Cnq6sxLntiYAXC9Jv6s44ckh7sZPwQPG/gxP
-         htJquOoR7XetRp9mjQLFI9fd4oo3ZW50q0bL6c4iZcUb9SUnewTtcNv12zj9XvrgFXJo
-         Y7mQbDDA6WgzciBwI3kKjFskqbJ6lo99CytMnkIiuxFbHm1VWQeXEB6ygRcReokUDCaD
-         oW7ae5Pz7Oatk7tYU3OsD9JY2FOf+zjGhpW8c3UfsHNJhlR3Uun1m743EoX9b6G3xKaF
-         tA97qRQhc6v4JllEekPmX0WGkC8RgPS67ZhHmlnBTF8T6duNS1UoII+2EkWTpjayl4Qy
-         y8oQ==
+        bh=oEpx+ziGN5XnAjyMbafLEz+BItSXaFXAuCBklKML4XY=;
+        b=Aq8wUm/ZSflCoCtj9RYc2KsTfGpF0UIxh0iMDkkECw/vFYxL3HjqEAp27BnBHbgQNK
+         iw9VeRC1+FMKKmMCAcvcf6JP9lzldF8X5Kn0Bx8sFlMK7DkiTwNY3HO7LyNLQ4c+MNlo
+         gwyETF1D/24ZuvaSgRVZpPIWAxhuEku+JolTZV4O6fpfoeWOkIgis1965lnOp/xfETol
+         huu8x9op07XNcYM+oTgyhogGg1EC0Y4ZxsagXDINkio4DHdVK677FNRm6SwHExKMfIM1
+         K5Ayrz3HbmLqrXW7bJi0lXYZS71vsCIHVwVsa+61kXpxse2pgyL7dRzz0aOVJv9jkqCP
+         b4XA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797310843; x=1797915643;
+        d=1e100.net; s=20260707; t=1797310848; x=1797915648;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=LlpcLMf2mqdoVHTzenez1BUKbRlo9eGarxjBP3jcguk=;
-        b=eDwd5RyNxuOYCl28rpvaKPIby8NSHYBV8bWQm3J1g1NyZTuRiqrwcBbfh4r2hjzqbj
-         BXoDIWAX6RAq8sWxEPWMVrrXBJJDGmGE/eYKMwJ1CVOZKQtPhaMh//xtM1yyOG51ZCnN
-         NkenfYrhtuHUr/HEVMDF4CQw3tqB5EP9B50aCqK1nkbAoQ2AoAdzSFrlEdidNXDPd8mr
-         c9EzCfYTgJ8HMmB1Hxv/H8CT3aHT1Ea9iFhyOiiN4AewYrzhYdIDGV0+ubCehJJx60Ez
-         7cy8at0y8uGjFGCihrULgeE5mYzflqUMO1TQh3GlftNxWdWU3jWnXCCO/Henb2ICYbVu
-         z0RQ==
-X-Forwarded-Encrypted: i=1; AL+hErGIZlUCCSUi5PFSdpIYCrTZte/PD486TXDSpO+G5OAQGXhhHPaqZu3dhmMd0S5lIvM7CrGSIiebNL5YOhE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFQ4mcO9shP4sPkLh+Yh83eXeNeOh92C89AablR8S7VfwXlGO3p
-	P/7FuyEi3fmOhvov7EBmFSqply5QNpilgzI3xKm3mSlxa9GiHl1TqwSs
-X-Gm-Gg: AZFdTZem+GMV2S2u91U25YoFDBmw5GzAg1xhlK9ttxtdY1sBTsZliSJCXCqbrf5kS49
-	eItFqMeY0rfhu0Rv9OATz999+YD86sqgpa6GY+Zr9w/2TgKAxaahlrlPgpE7sq8QcWqYHmPBZ3b
-	PvF+AWv6vokV1GEBqeRCxS1h6Cf3xEzZWMesaUKKkVQC0fZ0AqtV8FBPA8FL4Qma2k803NMdtoW
-	NE1LjQhnulkWs6ITon2i2vrOnHx+XFxAH117RoIxSqELkAHP4ndZXx1a89cg8uvyMwRn9252JjF
-	QN1c43ndKT3fAhBM8DLbw3sprMbHePjRHk+7iCHQZt5Y63JX6FcV1nBI9fLElWYpx5BgnbSXWCw
-	4ixgxK4qsC+nC5bhSo7QEoUmBcv+rJhnJ7ahciXsdj7eAVjVZhbo+5xWgGH9Ib5RJ1AxCtTQt4s
-	QKZ1WbTYjpocZ/XqQqZCEr0x52zUj9iSNfds5gB0xUY8i0GPTFHLN4DGYtoEAXTUhXBiKdj0Yfm
-	+tvI9ncovpOanzNvkRybFEMKtrEFnn5TR1Ql9s/Fy89czxMuiw4qzZe4dGEPk2ppeFpWyuXv5Ff
-	iIS0RCit+HwlOJEeQyln9X9DNG1+iHCLiv0yucV5ZY+qLwq5tp3TmcVMcslf0indmMm9ht4ILRu
-	N9G6T7URB/N6pyspegF/zJrMZHrsUlp2SdVzsRMNx7tmZVY6gR4shboPoAFk05ALdkHRn
-X-Received: by 2002:a05:6a00:b43:b0:8e2:9858:6e88 with SMTP id d2e1a72fcca58-8e9ea9bb277mr6349410b3a.43.1797310842864;
-        Mon, 14 Dec 2026 21:00:42 -0800 (PST)
+        bh=oEpx+ziGN5XnAjyMbafLEz+BItSXaFXAuCBklKML4XY=;
+        b=hgG978djWQ1n3cPrvIpeuHsSEXRmAj9Dd6djUgjoIca2tHENolj+Jh28Z8pEMlU1rC
+         tWqjYi3oJv0D3KxCwklZ4JOOtcnvjZXJQGuSVp+u7krpIyAsyADlfARpfnIQXNeMxZaF
+         qbjLpQESKnyQIsMefakcEA+fy+0SKzqnKaK0Z1rEEbSw+aRkqIyeaEPgsduhcm6ZZZKX
+         j5QnPnpUTkUO24bXFyI4I18Rsu31dop64H2sT41gUmNwFAlNItHzYXLxymhJD9rtOik8
+         fg5dcF61oVl68K4BtyKZAf3pW6r9Dz0HlsJbGxL+2gadSd96ExNbwxtlQTS9bMtMJ8qu
+         EZnQ==
+X-Forwarded-Encrypted: i=1; AL+hErHk9c73UT1nxLVDcOn8jg5BI0s25IIkvjjq/JWml0dbhHAHMMeWBx51sfnlz1/7gZFCBUJc5KFW8kyRZCA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGHD9JMrg3UjwYcbyiAcdgGy9FS2zYrrg1UhEq0woiVjmvyN3yN
+	ZepwMm7qG2FBofTBvlhMA1jSHAb9OO02UozhIsHvrUNcDv5ibEYL6+cc
+X-Gm-Gg: AZFdTZf1PY2xWfkKMfQOmHpBF7tfNysKmxkNMt+j9eIiYdsym7zNlK40RyZixI3DOTW
+	5qQ1YIGRTRZUCST282Uv9cYfFORVi/lrq6DfdOlXmKDGrYZEv2TF6V6APumJpSFo1HO1GgUmhY1
+	MeIx/hsUP2MFtHFlAxDMyEFEu1Y/H/YgNvDGT2noF+pjuKtoiP7tgJMhLwiXnkzd5uoxCldSiOi
+	/Ipm2sm0MleIEcaKCaP0gP57qE2Y8PoWxPnIgr8U3H8HCeFpqgqHkrHIhw97wU0cJeRYY2gbCh+
+	jZIaxLzv4Ba0INJZ82t4xl5ReHtz83pW1qgTvOhxyrkEbd5WVkG7LM0nYVQ7vyOJpzwl8EYH8uk
+	W/2GhlpcnPa5ai0rKtzeZNlu2lj/9mpkz54a6ynKwFpQJMyUzX6ZLHTkshD+s37St8LSPLCSa5Q
+	/DcxiOfIScdPVzaxqaIhm6ebx1bHYZorT1uyd6/MrItwY+qu5ubzPNkECcm2XSZs1JF0+CQQjGG
+	kMF9r7DSMpU78OOJaUoZD22YUg56vKHmeNmP0fiTzUNeyqPUqCyu0uQtw8NOPJ03DMwiuD16SiF
+	FqjhazA8oG6/Iteh5V+TojFBCtazttNv7GKev691onO8wHubG0KeESL3gm0vSx7ybUfyHfu16nL
+	WKzJCl0vSwRHt/j7yZ9upv9C2s50374gZD7rmhf7SF6YE3a6h4cMiFs3ViKdYiHpiS4kh38Zhdy
+	TqIFxxI3k87nA9Ew==
+X-Received: by 2002:a17:90b:33c1:b0:3b0:99f8:72f4 with SMTP id 98e67ed59e1d1-3b9319acdb7mr809084a91.23.1797310848063;
+        Mon, 14 Dec 2026 21:00:48 -0800 (PST)
 Received: from lwq-server.tail118c18.ts.net ([74.176.208.23])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7970579fsm571829b3a.20.2026.12.14.21.00.37
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7970579fsm571829b3a.20.2026.12.14.21.00.43
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 21:00:42 -0800 (PST)
+        Mon, 14 Dec 2026 21:00:47 -0800 (PST)
 From: Yaohan Li <shunsheng1218@gmail.com>
 To: Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
@@ -92,9 +93,9 @@ To: Andrew Lunn <andrew+netdev@lunn.ch>,
 Cc: imx@lists.linux.dev,
 	netdev@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH net v4 1/3] net: fec: ptp: replace ptp_clk_mutex with tmreg_lock
-Date: Tue, 15 Dec 2026 13:00:28 +0800
-Message-Id: <20261215050030.1809001-2-shunsheng1218@gmail.com>
+Subject: [PATCH net v4 2/3] net: fec: ptp: guard PTP register accesses when PTP clock is disabled
+Date: Tue, 15 Dec 2026 13:00:29 +0800
+Message-Id: <20261215050030.1809001-3-shunsheng1218@gmail.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261215050030.1809001-1-shunsheng1218@gmail.com>
 References: <20261215050030.1809001-1-shunsheng1218@gmail.com>
@@ -109,233 +110,378 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Guarding PTP register accesses in atomic contexts such as
-fec_pps_interrupt() and fec_ptp_pps_perout() cannot use the sleeping
-fep->ptp_clk_mutex.
+When the interface is down, fec_enet_clk_enable() gates clk_ptp before
+runtime PM gates clk_ipg and clk_ahb.  Accessing ENET/PTP registers while
+these clocks are off can hang i.MX6SX and i.MX8MQ systems, as noted in
+commit 91c0d987a978 ("net: fec: ptp: avoid register access when ipg clock
+is disabled") and commit 6a4d7234ae9a ("net: fec: ptp: avoid register
+access when ipg clock is disabled").
 
-Remove fep->ptp_clk_mutex and protect fep->ptp_clk_on with
-fep->tmreg_lock instead, initializing fep->tmreg_lock in fec_probe()
-before fec_enet_clk_enable() runs.
+Five paths still access PTP registers without checking fep->ptp_clk_on:
+fec_ptp_adjfine(), fec_ptp_enable_pps(), fec_ptp_pps_perout(),
+fec_ptp_pps_disable(), and fec_pps_interrupt().
 
-Keep clk_prepare_enable(fep->clk_ptp) and
-clk_disable_unprepare(fep->clk_ptp) outside fep->tmreg_lock so sleeping
-clock calls are never made in atomic context: set ptp_clk_on only after
-all clocks in fec_enet_clk_enable(ndev, true) succeed, and clear it
-before disabling clk_ptp and the other clocks in
-fec_enet_clk_enable(ndev, false).  Clock enable/disable calls are
-already serialized by single-threaded fec_probe() and the RTNL lock in
-open/close and suspend/resume.
+In addition, fec_stop() re-arms FEC_TCSR via fec_ptp_restore_state()
+when PPS is enabled, and writing 0 to FEC_ECNTRL on
+FEC_QUIRK_HAS_MULTI_QUEUES parts does not reset FEC_TCSR.  On dual-FEC
+SoCs sharing clk_ptp (such as i.MX6SX), closing one interface while the
+other stays up leaves the shared PTP counter running, so an armed
+FEC_TCSR can keep asserting the level-triggered PPS IRQ while
+fec_pps_interrupt() returns IRQ_NONE.
 
-Tag this conversion for stable backporting as the prerequisite for the
-following atomic PTP clock-gating fix.
+Add fec_ptp_clock_off() and call it from fec_enet_clk_enable(ndev, false)
+before disabling clk_ptp:
+- Track whether local driver PTP state is initialized and eligible for
+  channel use and clock-off/stop cleanup via fep->ptp_present under
+  fep->tmreg_lock (set in fec_ptp_init() before ptp_clock_register(),
+  and cleared on registration failure or in fec_ptp_stop()).  This keeps
+  fec_probe()'s failed_clk_ipg unwind MMIO-free after clk_ipg is disabled
+  without clearing fep->ptp_clock.
+- Disarm FEC_TCSR by writing FEC_T_TF_MASK and reading back until TF,
+  TIE, and TMODE clear across the 1588 clock domain, clear
+  fep->perout_enable and fep->ptp_clk_on (preserving fep->pps_enable for
+  reopen/resume), and cancel fep->perout_timer outside fep->tmreg_lock.
+- Start fep->perout_timer under fep->tmreg_lock in fec_ptp_enable() and,
+  in fec_ptp_stop(), cancel fep->perout_timer and disarm FEC_TCSR after
+  ptp_clock_unregister() drains POSIX clock callers so active or
+  in-flight PEROUT requests are cleaned up on driver removal.
 
-Suggested-by: Wei Fang <wei.fang@nxp.com>
+Guard all five PTP paths under fep->tmreg_lock when !fep->ptp_clk_on:
+- fec_ptp_adjfine(): return -EINVAL.
+- fec_ptp_enable_pps(): return -EOPNOTSUPP on enable (or after
+  fec_ptp_stop() clears fep->ptp_present); on disable while clock-off,
+  clear fep->pps_enable and fep->ptp_saved_state.pps_enable without MMIO
+  and return 0.
+- fec_ptp_pps_perout(): clear fep->perout_enable and return -EOPNOTSUPP.
+- fec_ptp_pps_disable(): cancel perout_timer, and if fep->perout_enable
+  was set, clear it and write FEC_TCSR only when fep->ptp_clk_on is set.
+- fec_pps_interrupt(): return IRQ_NONE when !fep->ptp_clk_on and call
+  ptp_clock_event() after dropping fep->tmreg_lock.
+
+This commit depends on the preceding tmreg_lock conversion ("net: fec:
+ptp: replace ptp_clk_mutex with tmreg_lock"), which is also tagged for
+stable backporting.
+
+The initial fec_ptp_adjfine(), fec_ptp_enable_pps(), and
+fec_ptp_pps_disable() issues were found by source inspection with
+AI-assisted analysis.  Wei Fang pointed out fec_pps_interrupt() and
+fec_ptp_pps_perout() and clarified the i.MX WoL stop-mode and FEC_TCSR
+behavior, and Sashiko flagged the shared-clk_ptp level-IRQ, delayed
+perout_timer, clock-off PPS disable, removal PEROUT cleanup, and TCSR
+readback cases.
+
+Fixes: 6605b730c061 ("FEC: Add time stamping code and a PTP hardware clock")
+Fixes: 278d24047891 ("net: fec: ptp: Enable PPS output based on ptp clock")
+Fixes: 4ad1ceec05e4 ("net: fec: Let fec_ptp have its own interrupt routine")
+Fixes: 350749b909bf ("net: fec: Add support for periodic output signal of PPS")
+Fixes: c0a1f3d7e128 ("net: fec: do not allow enabling PPS and PEROUT simultaneously")
+Reported-by: Wei Fang <wei.fang@nxp.com>
+Link: https://lore.kernel.org/all/AS4PR04MB9338FA575C86EB22B071D85588572@AS4PR04MB9338.eurprd04.prod.outlook.com/
+Link: https://lore.kernel.org/all/sashiko-outbox-256326@kernel.org/
+Link: https://lore.kernel.org/all/AS4PR04MB93388C602C9956393B26A6BB88552@AS4PR04MB9338.eurprd04.prod.outlook.com/
+Link: https://lore.kernel.org/all/179684288104.3148.2757972105626924328@kernel.org/
+Link: https://lore.kernel.org/all/179723042794.3136.11401010496797351553@kernel.org/
+Link: https://lore.kernel.org/all/AS4PR04MB9338ADECB38BC89B9337DD2388502@AS4PR04MB9338.eurprd04.prod.outlook.com/
 Cc: stable@vger.kernel.org
 Signed-off-by: Yaohan Li <shunsheng1218@gmail.com>
 ---
 v4:
-- Add Cc: stable@vger.kernel.org so stable trees pick up this
-  prerequisite before patch 2/3 (no Fixes: tag).
- drivers/net/ethernet/freescale/fec.h      |  1 -
- drivers/net/ethernet/freescale/fec_main.c | 32 +++++++++----------
- drivers/net/ethernet/freescale/fec_ptp.c  | 38 ++++++++---------------
- 3 files changed, 28 insertions(+), 43 deletions(-)
+- Keep fec_ptp_clock_off() in fec_enet_clk_enable(ndev, false) with no
+  fec_suspend() changes.
+- Keep fep->ptp_clock non-NULL in fec_ptp_stop() and track local PTP
+  cleanup eligibility with fep->ptp_present under tmreg_lock.
+- Follow the existing FEC_TCSR readback convention until TF, TIE, and
+  TMODE clear on clock-off and teardown, leaving normal PPS/PEROUT
+  disable writes unchanged.
+- Cancel perout_timer and disarm FEC_TCSR after ptp_clock_unregister()
+  in fec_ptp_stop(), and note the patch 1/3 prerequisite above "---".
+
+Testing: x86_64 and arm64 W=1 build-tested.  fec_ptp.c was tested in
+QEMU x86_64 (KASAN + PROVE_LOCKING) with a simulated MMIO, clock-gating,
+shared-clk_ptp, and level-IRQ harness; fec_main.c was compile-tested and
+reviewed by inspection only, not tested on i.MX hardware.  Broader
+PHC/IRQ teardown synchronization in fec_drv_remove() remains separate.
+Assisted by AI; reviewed by the author.
+ drivers/net/ethernet/freescale/fec.h      |   3 +
+ drivers/net/ethernet/freescale/fec_main.c |   5 +-
+ drivers/net/ethernet/freescale/fec_ptp.c  | 124 ++++++++++++++++++----
+ 3 files changed, 108 insertions(+), 24 deletions(-)
 
 diff --git a/drivers/net/ethernet/freescale/fec.h b/drivers/net/ethernet/freescale/fec.h
-index 8831da37326b2..23b2b0ccd6034 100644
+index 23b2b0ccd6034..3942a5bad5d6a 100644
 --- a/drivers/net/ethernet/freescale/fec.h
 +++ b/drivers/net/ethernet/freescale/fec.h
-@@ -600,7 +600,6 @@ struct fec_enet_private {
+@@ -600,6 +600,8 @@ struct fec_enet_private {
  	struct clk *clk_2x_txclk;
  
  	bool ptp_clk_on;
--	struct mutex ptp_clk_mutex;
++	/* Local PTP state ready for channel use and clock-off/stop cleanup */
++	bool ptp_present;
  	unsigned int num_tx_queues;
  	unsigned int num_rx_queues;
  
+@@ -694,6 +696,7 @@ struct fec_enet_private {
+ int fec_ptp_init(struct platform_device *pdev, int irq_idx);
+ void fec_ptp_restore_state(struct fec_enet_private *fep);
+ void fec_ptp_save_state(struct fec_enet_private *fep);
++void fec_ptp_clock_off(struct fec_enet_private *fep);
+ void fec_ptp_stop(struct platform_device *pdev);
+ void fec_ptp_start_cyclecounter(struct net_device *ndev);
+ int fec_ptp_set(struct net_device *ndev, struct kernel_hwtstamp_config *config,
 diff --git a/drivers/net/ethernet/freescale/fec_main.c b/drivers/net/ethernet/freescale/fec_main.c
-index f7636f23d1ebb..64814d9a0fde4 100644
+index 64814d9a0fde4..bae057d8f7d8b 100644
 --- a/drivers/net/ethernet/freescale/fec_main.c
 +++ b/drivers/net/ethernet/freescale/fec_main.c
-@@ -2892,6 +2892,7 @@ static void fec_enet_phy_reset_after_clk_enable(struct net_device *ndev)
- static int fec_enet_clk_enable(struct net_device *ndev, bool enable)
- {
- 	struct fec_enet_private *fep = netdev_priv(ndev);
-+	unsigned long flags;
- 	int ret;
- 
- 	if (enable) {
-@@ -2900,15 +2901,9 @@ static int fec_enet_clk_enable(struct net_device *ndev, bool enable)
- 			return ret;
- 
- 		if (fep->clk_ptp) {
--			mutex_lock(&fep->ptp_clk_mutex);
- 			ret = clk_prepare_enable(fep->clk_ptp);
--			if (ret) {
--				mutex_unlock(&fep->ptp_clk_mutex);
-+			if (ret)
- 				goto failed_clk_ptp;
--			} else {
--				fep->ptp_clk_on = true;
--			}
--			mutex_unlock(&fep->ptp_clk_mutex);
- 		}
- 
- 		ret = clk_prepare_enable(fep->clk_ref);
-@@ -2919,15 +2914,22 @@ static int fec_enet_clk_enable(struct net_device *ndev, bool enable)
- 		if (ret)
- 			goto failed_clk_2x_txclk;
- 
-+		if (fep->clk_ptp) {
-+			spin_lock_irqsave(&fep->tmreg_lock, flags);
-+			fep->ptp_clk_on = true;
-+			spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-+		}
-+
+@@ -2923,10 +2923,7 @@ static int fec_enet_clk_enable(struct net_device *ndev, bool enable)
  		fec_enet_phy_reset_after_clk_enable(ndev);
  	} else {
--		clk_disable_unprepare(fep->clk_enet_out);
  		if (fep->clk_ptp) {
--			mutex_lock(&fep->ptp_clk_mutex);
--			clk_disable_unprepare(fep->clk_ptp);
-+			spin_lock_irqsave(&fep->tmreg_lock, flags);
- 			fep->ptp_clk_on = false;
--			mutex_unlock(&fep->ptp_clk_mutex);
-+			spin_unlock_irqrestore(&fep->tmreg_lock, flags);
-+
-+			clk_disable_unprepare(fep->clk_ptp);
+-			spin_lock_irqsave(&fep->tmreg_lock, flags);
+-			fep->ptp_clk_on = false;
+-			spin_unlock_irqrestore(&fep->tmreg_lock, flags);
+-
++			fec_ptp_clock_off(fep);
+ 			clk_disable_unprepare(fep->clk_ptp);
  		}
-+		clk_disable_unprepare(fep->clk_enet_out);
- 		clk_disable_unprepare(fep->clk_ref);
- 		clk_disable_unprepare(fep->clk_2x_txclk);
- 	}
-@@ -2938,12 +2940,8 @@ static int fec_enet_clk_enable(struct net_device *ndev, bool enable)
- 	if (fep->clk_ref)
- 		clk_disable_unprepare(fep->clk_ref);
- failed_clk_ref:
--	if (fep->clk_ptp) {
--		mutex_lock(&fep->ptp_clk_mutex);
-+	if (fep->clk_ptp)
- 		clk_disable_unprepare(fep->clk_ptp);
--		fep->ptp_clk_on = false;
--		mutex_unlock(&fep->ptp_clk_mutex);
--	}
- failed_clk_ptp:
- 	clk_disable_unprepare(fep->clk_enet_out);
- 
-@@ -5322,7 +5320,7 @@ fec_probe(struct platform_device *pdev)
- 	}
- 
- 	fep->ptp_clk_on = false;
--	mutex_init(&fep->ptp_clk_mutex);
-+	spin_lock_init(&fep->tmreg_lock);
- 
- 	/* clk_ref is optional, depends on board */
- 	fep->clk_ref = devm_clk_get_optional(&pdev->dev, "enet_clk_ref");
+ 		clk_disable_unprepare(fep->clk_enet_out);
 diff --git a/drivers/net/ethernet/freescale/fec_ptp.c b/drivers/net/ethernet/freescale/fec_ptp.c
-index 0574a1a187020..2e634d3effddb 100644
+index 2e634d3effddb..cadc4dc087939 100644
 --- a/drivers/net/ethernet/freescale/fec_ptp.c
 +++ b/drivers/net/ethernet/freescale/fec_ptp.c
-@@ -445,16 +445,14 @@ static int fec_ptp_gettime(struct ptp_clock_info *ptp, struct timespec64 *ts)
- 	u64 ns;
- 	unsigned long flags;
+@@ -112,6 +112,16 @@ static u64 fec_ptp_read(struct cyclecounter *cc)
+ 	return readl(fep->hwp + FEC_ATIME);
+ }
  
--	mutex_lock(&fep->ptp_clk_mutex);
-+	spin_lock_irqsave(&fep->tmreg_lock, flags);
- 	/* Check the ptp clock */
- 	if (!fep->ptp_clk_on) {
--		mutex_unlock(&fep->ptp_clk_mutex);
-+		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
- 		return -EINVAL;
- 	}
--	spin_lock_irqsave(&fep->tmreg_lock, flags);
- 	ns = timecounter_read(&fep->tc);
- 	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
--	mutex_unlock(&fep->ptp_clk_mutex);
- 
- 	*ts = ns_to_timespec64(ns);
- 
-@@ -479,13 +477,6 @@ static int fec_ptp_settime(struct ptp_clock_info *ptp,
- 	unsigned long flags;
- 	u32 counter;
- 
--	mutex_lock(&fep->ptp_clk_mutex);
--	/* Check the ptp clock */
--	if (!fep->ptp_clk_on) {
--		mutex_unlock(&fep->ptp_clk_mutex);
--		return -EINVAL;
--	}
--
- 	ns = timespec64_to_ns(ts);
- 	/* Get the timer value based on timestamp.
- 	 * Update the counter with the masked value.
-@@ -493,10 +484,14 @@ static int fec_ptp_settime(struct ptp_clock_info *ptp,
- 	counter = ns & fep->cc.mask;
++static void fec_ptp_disarm_tcsr(struct fec_enet_private *fep, uint channel)
++{
++	u32 val;
++
++	do {
++		writel(FEC_T_TF_MASK, fep->hwp + FEC_TCSR(channel));
++		val = readl(fep->hwp + FEC_TCSR(channel));
++	} while (val & (FEC_T_TF_MASK | FEC_T_TIE_MASK | FEC_T_TMODE_MASK));
++}
++
+ /**
+  * fec_ptp_enable_pps
+  * @fep: the fec_enet_private structure handle
+@@ -128,6 +138,15 @@ static int fec_ptp_enable_pps(struct fec_enet_private *fep, uint enable)
  
  	spin_lock_irqsave(&fep->tmreg_lock, flags);
-+	/* Check the ptp clock */
+ 
++	if (!fep->ptp_clk_on || (enable && !fep->ptp_present)) {
++		if (!enable) {
++			fep->pps_enable = 0;
++			fep->ptp_saved_state.pps_enable = 0;
++		}
++		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
++		return enable ? -EOPNOTSUPP : 0;
++	}
++
+ 	if (fep->perout_enable) {
+ 		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
+ 		dev_err(&fep->pdev->dev, "PEROUT is running");
+@@ -235,6 +254,12 @@ static int fec_ptp_pps_perout(struct fec_enet_private *fep)
+ 
+ 	spin_lock_irqsave(&fep->tmreg_lock, flags);
+ 
++	if (!fep->ptp_clk_on || !fep->perout_enable) {
++		fep->perout_enable = false;
++		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
++		return -EOPNOTSUPP;
++	}
++
+ 	/* Update time counter */
+ 	timecounter_read(&fep->tc);
+ 
+@@ -396,6 +421,10 @@ static int fec_ptp_adjfine(struct ptp_clock_info *ptp, long scaled_ppm)
+ 		corr_ns = fep->ptp_inc + corr_inc;
+ 
+ 	spin_lock_irqsave(&fep->tmreg_lock, flags);
 +	if (!fep->ptp_clk_on) {
 +		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
 +		return -EINVAL;
 +	}
- 	writel(counter, fep->hwp + FEC_ATIME);
- 	timecounter_init(&fep->tc, &fep->cc, ns);
- 	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
--	mutex_unlock(&fep->ptp_clk_mutex);
- 	return 0;
- }
  
-@@ -566,13 +561,12 @@ static int fec_ptp_enable(struct ptp_clock_info *ptp,
- 			start_time.tv_nsec = rq->perout.start.nsec;
+ 	tmp = readl(fep->hwp + FEC_ATIME_INC) & FEC_T_INC_MASK;
+ 	tmp |= corr_ns << FEC_T_INC_CORR_OFFSET;
+@@ -502,8 +531,11 @@ static int fec_ptp_pps_disable(struct fec_enet_private *fep, uint channel)
+ 	hrtimer_cancel(&fep->perout_timer);
+ 
+ 	spin_lock_irqsave(&fep->tmreg_lock, flags);
+-	fep->perout_enable = false;
+-	writel(0, fep->hwp + FEC_TCSR(channel));
++	if (fep->perout_enable) {
++		fep->perout_enable = false;
++		if (fep->ptp_clk_on)
++			writel(0, fep->hwp + FEC_TCSR(channel));
++	}
+ 	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
+ 
+ 	return 0;
+@@ -562,7 +594,7 @@ static int fec_ptp_enable(struct ptp_clock_info *ptp,
  			perout_stime = timespec64_to_ns(&start_time);
  
--			mutex_lock(&fep->ptp_clk_mutex);
-+			spin_lock_irqsave(&fep->tmreg_lock, flags);
- 			if (!fep->ptp_clk_on) {
+ 			spin_lock_irqsave(&fep->tmreg_lock, flags);
+-			if (!fep->ptp_clk_on) {
++			if (!fep->ptp_clk_on || !fep->ptp_present) {
  				dev_err(&fep->pdev->dev, "Error: PTP clock is closed!\n");
--				mutex_unlock(&fep->ptp_clk_mutex);
--				return -EOPNOTSUPP;
-+				ret = -EOPNOTSUPP;
-+				goto unlock;
- 			}
--			spin_lock_irqsave(&fep->tmreg_lock, flags);
+ 				ret = -EOPNOTSUPP;
+ 				goto unlock;
+@@ -596,12 +628,6 @@ static int fec_ptp_enable(struct ptp_clock_info *ptp,
+ 			fep->perout_stime = perout_stime;
+ 			fep->perout_enable = true;
  
- 			if (fep->pps_enable) {
- 				dev_err(&fep->pdev->dev, "PPS is running");
-@@ -604,7 +598,6 @@ static int fec_ptp_enable(struct ptp_clock_info *ptp,
- 
- unlock:
- 			spin_unlock_irqrestore(&fep->tmreg_lock, flags);
--			mutex_unlock(&fep->ptp_clk_mutex);
- 
- 			if (ret)
- 				return ret;
-@@ -681,13 +674,10 @@ static void fec_time_keep(struct work_struct *work)
- 	struct fec_enet_private *fep = container_of(dwork, struct fec_enet_private, time_keep);
- 	unsigned long flags;
- 
--	mutex_lock(&fep->ptp_clk_mutex);
--	if (fep->ptp_clk_on) {
--		spin_lock_irqsave(&fep->tmreg_lock, flags);
-+	spin_lock_irqsave(&fep->tmreg_lock, flags);
-+	if (fep->ptp_clk_on)
- 		timecounter_read(&fep->tc);
--		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
--	}
--	mutex_unlock(&fep->ptp_clk_mutex);
-+	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
- 
- 	schedule_delayed_work(&fep->time_keep, HZ);
- }
-@@ -771,8 +761,6 @@ int fec_ptp_init(struct platform_device *pdev, int irq_idx)
- 	}
- 	fep->ptp_inc = NSEC_PER_SEC / fep->cycle_speed;
- 
--	spin_lock_init(&fep->tmreg_lock);
+-unlock:
+-			spin_unlock_irqrestore(&fep->tmreg_lock, flags);
 -
- 	fec_ptp_start_cyclecounter(ndev);
+-			if (ret)
+-				return ret;
+-
+ 			/* Because the timer counter of FEC only has 31-bits, correspondingly,
+ 			 * the time comparison register FEC_TCCR also only low 31 bits can be
+ 			 * set. If the start time of pps signal exceeds current time more than
+@@ -611,9 +637,16 @@ static int fec_ptp_enable(struct ptp_clock_info *ptp,
+ 			if (delta > FEC_PTP_MAX_NSEC_COUNTER) {
+ 				timeout = ns_to_ktime(delta - NSEC_PER_SEC);
+ 				hrtimer_start(&fep->perout_timer, timeout, HRTIMER_MODE_REL);
+-			} else {
+-				return fec_ptp_pps_perout(fep);
+ 			}
++
++unlock:
++			spin_unlock_irqrestore(&fep->tmreg_lock, flags);
++
++			if (ret)
++				return ret;
++
++			if (delta <= FEC_PTP_MAX_NSEC_COUNTER)
++				return fec_ptp_pps_perout(fep);
+ 		} else {
+ 			fec_ptp_pps_disable(fep, fep->pps_channel);
+ 		}
+@@ -687,9 +720,15 @@ static irqreturn_t fec_pps_interrupt(int irq, void *dev_id)
+ {
+ 	struct net_device *ndev = dev_id;
+ 	struct fec_enet_private *fep = netdev_priv(ndev);
+-	u32 val;
+ 	u8 channel = fep->pps_channel;
+ 	struct ptp_clock_event event;
++	irqreturn_t ret = IRQ_NONE;
++	bool pps_enable = false;
++	u32 val;
++
++	spin_lock(&fep->tmreg_lock);
++	if (!fep->ptp_clk_on)
++		goto unlock;
  
- 	INIT_DELAYED_WORK(&fep->time_keep, fec_time_keep);
+ 	val = readl(fep->hwp + FEC_TCSR(channel));
+ 	if (val & FEC_T_TF_MASK) {
+@@ -704,16 +743,19 @@ static irqreturn_t fec_pps_interrupt(int irq, void *dev_id)
+ 		/* Update the counter; */
+ 		fep->next_counter = (fep->next_counter + fep->reload_period) &
+ 				fep->cc.mask;
++		pps_enable = fep->pps_enable;
++		ret = IRQ_HANDLED;
++	}
+ 
+-		if (fep->pps_enable) {
+-			event.type = PTP_CLOCK_PPS;
+-			ptp_clock_event(fep->ptp_clock, &event);
+-		}
++unlock:
++	spin_unlock(&fep->tmreg_lock);
+ 
+-		return IRQ_HANDLED;
++	if (pps_enable) {
++		event.type = PTP_CLOCK_PPS;
++		ptp_clock_event(fep->ptp_clock, &event);
+ 	}
+ 
+-	return IRQ_NONE;
++	return ret;
+ }
+ 
+ /**
+@@ -733,6 +775,7 @@ int fec_ptp_init(struct platform_device *pdev, int irq_idx)
+ 	struct net_device *ndev = platform_get_drvdata(pdev);
+ 	struct fec_enet_private *fep = netdev_priv(ndev);
+ 	struct device_node *np = fep->pdev->dev.of_node;
++	unsigned long flags;
+ 	int irq;
+ 	int ret;
+ 
+@@ -784,10 +827,17 @@ int fec_ptp_init(struct platform_device *pdev, int irq_idx)
+ 			return ret;
+ 	}
+ 
++	spin_lock_irqsave(&fep->tmreg_lock, flags);
++	fep->ptp_present = true;
++	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
++
+ 	fep->ptp_clock = ptp_clock_register(&fep->ptp_caps, &pdev->dev);
+ 	if (IS_ERR(fep->ptp_clock)) {
+ 		ret = PTR_ERR(fep->ptp_clock);
+ 		fep->ptp_clock = NULL;
++		spin_lock_irqsave(&fep->tmreg_lock, flags);
++		fep->ptp_present = false;
++		spin_unlock_irqrestore(&fep->tmreg_lock, flags);
+ 		dev_err(&pdev->dev, "ptp_clock_register failed\n");
+ 		return ret;
+ 	}
+@@ -847,16 +897,50 @@ void fec_ptp_restore_state(struct fec_enet_private *fep)
+ 	}
+ }
+ 
++void fec_ptp_clock_off(struct fec_enet_private *fep)
++{
++	bool cancel_timer = false;
++	unsigned long flags;
++
++	spin_lock_irqsave(&fep->tmreg_lock, flags);
++	if (fep->ptp_clk_on && fep->ptp_present) {
++		/* Disarm compare output and clear pending TF before gating
++		 * clk_ptp.  Keep pps_enable intact for reopen/resume, while
++		 * clearing perout_enable below.
++		 */
++		fec_ptp_disarm_tcsr(fep, fep->pps_channel);
++		cancel_timer = true;
++	}
++	fep->perout_enable = false;
++	fep->ptp_clk_on = false;
++	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
++
++	if (cancel_timer)
++		hrtimer_cancel(&fep->perout_timer);
++}
++
+ void fec_ptp_stop(struct platform_device *pdev)
+ {
+ 	struct net_device *ndev = platform_get_drvdata(pdev);
+ 	struct fec_enet_private *fep = netdev_priv(ndev);
++	unsigned long flags;
+ 
++	cancel_delayed_work_sync(&fep->time_keep);
++	fec_ptp_pps_disable(fep, fep->pps_channel);
+ 	if (fep->pps_enable)
+ 		fec_ptp_enable_pps(fep, 0);
+ 
+-	cancel_delayed_work_sync(&fep->time_keep);
+-	hrtimer_cancel(&fep->perout_timer);
+ 	if (fep->ptp_clock)
+ 		ptp_clock_unregister(fep->ptp_clock);
++
++	hrtimer_cancel(&fep->perout_timer);
++
++	spin_lock_irqsave(&fep->tmreg_lock, flags);
++	fep->ptp_present = false;
++	fep->perout_enable = false;
++	fep->pps_enable = 0;
++	fep->ptp_saved_state.pps_enable = 0;
++	if (fep->ptp_clk_on)
++		fec_ptp_disarm_tcsr(fep, fep->pps_channel);
++	spin_unlock_irqrestore(&fep->tmreg_lock, flags);
+ }
 -- 
 2.34.1
 
