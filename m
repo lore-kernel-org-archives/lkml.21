@@ -1,116 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344387;
-	b=Yn8wELtoDS6V/MVEJBufDouvlb/VnNkxC7n0BIhBFwYD2SXMA5Q7JOSO1ZitIZFex7pf
-	 7UgPL5RQ2D0iHo0g8mFzTQOkvhstox/7dWF8mFOGnPBtoIutaq7p5PnravdQ1S30ZcOSz
-	 BY0Q4QzeDcUALNZD4QI/hNoIG+xbflw5VgiyrqZCnFtGvJ8eSIjMPC7uMldCK1dWb6uKF
-	 1bDCq61tuSEQaIE5LLA4S89z5NgbW0crld1tRschg1RY8nSyV8ltnPNUFUVFrmlmzI7q5
-	 tLKSGbKZjxyXPgLOpPwNv2eSWFNBsGrUt02lqYygNrxwnvKk8oDHWvO7TK8bvOOiKJA==
+	t=1797344391;
+	b=hAlMciom39JZi4WMkRJiNbwxavoUJCo2RiXtMkmh0ephMaF6r2tyldZOJDqkdOu35hU4
+	 Ail4LlUh1P42onP6LKRXpBQWVSHnyOnjFYSb2RDDEfPmaQkzz9hODAEW7vDTz0KSO3ck/
+	 d4jHLzEAb+PFsa0djC5z5oV60wjxdHbfUVjbQBWov+42ZXXmVSf+pyToBZy83XQcltv7z
+	 7KQVTKxiav1PB50enyaKhgVdDAQJ9T26+yDKUvADWS2Fl3NLy64HikrBzIBopW8dJIZZ8
+	 f9VtOqr++UL+P8IUI2PgTCjf0WtAlSIdrOn9aF1WpkJHA+h1X/zBBMlLaamI76g7SZQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344387;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=FT3xo+l8/o1gEsMiRkST8mDyurXGqdIFaG+1Mqt+T8k=;
-	b=qfUZPvL5oNESdOsRY9No4/aGozpq8KCayiEwB8f2NvnqcfoP9nAkxWxSa9hrmuTEVdTg
-	 ybeRG0TTR/rnELcUYZ4ySHSFPzk+mC/rjsVlJufx8afWb52HmZ74SSfoe5VZr93RHAQbA
-	 F1KIUKaX6LS1DqaA46VVH2wAe1GwN3KCzQgT9vsx4redlfq8gheo6TP8WcMH5qtv/6AqX
-	 yV8e3f85PrZ+iFCzvkriu+iH/TIlYzb2gCpgnCKQ2XccaE1LX1IleXW+V0oXas1aakOBV
-	 nIqpXas34MOCKZyRnAyM0cEnHPrykPqrZvCu+szR0IrQ9x4K1WN1p9H8tyW5e4TdbbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344391;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=20e+TxMjZZ03KuznHuf+52whHmUVvByfnGqSh1V96xU=;
+	b=n1sCdMH/zojyYqsiByQ2v7qYAstU6lR1HrUqOpkzyyx858CWDe+wGveFiUE3Po5UsOxx
+	 fIoFc9Nnzc7HKmmhqSo0AuIYGTFD4kSLerM+40sMjaKNjnu51Cdoc8j/2b5InPise5fgE
+	 LUBwX5K1k6QV62jp7TRqmgzssJ29PmLVa3rAzs80S3kXKmHmTg1kHXeuHONLIFU2FW/z3
+	 zD9A7A8px+eXnVf49T9dn/1WeoQoyObHULtxGYxb1NyK9Q3d+PT/eKg/u7mBfLjeEaPzZ
+	 Bpk/2d8Zj7caMWVHIBWl8AIWMmw6Qpbf8MglNyUaFQgQT8qhAQFH7ZQDGh4nCsbsnAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zyhdU1LS;
-	arc=none smtp.remote-ip=209.85.210.175
-Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="dnW1/jd4";
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCA0B606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:19:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCA0B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DC9CA606A327;
+	Tue, 15 Dec 2026 14:19:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DC9CA606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zyhdU1LS
-Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e0efd1bd5aso388628b3a.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:19:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797344386; x=1797949186; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=FT3xo+l8/o1gEsMiRkST8mDyurXGqdIFaG+1Mqt+T8k=;
-        b=zyhdU1LSXD8d+6kf48e42sXTB9OIWlKSU4G296l1s4+zovn/KLrV6g0UfhNhdpObhf
-         KNPDIB/yZ079YaGb1lkMKMRYqX4/h7WV4M6MjPWx1EFBoGKkKWyncynnkYlyBKrWs+fu
-         JwLHgKwt4IBiu7+/uwi27OrVs6uaU8DDE0l+6kW6chkI2qfbjP2CQ5H+sPPra0oC3YyE
-         mXst3tOcq/xBh6RYKnMsxSaDCr3EHXYpZmca5GlJQca9Hbc+Ex7tNkqu5eCtCH5rNP9k
-         68ZR44Nm9KNXekmnHQjix0fa9WXr3pGPKnKCyFDyXWu59XON51whYi/TFbYNLO8Adh8u
-         v7Ew==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797344386; x=1797949186;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=FT3xo+l8/o1gEsMiRkST8mDyurXGqdIFaG+1Mqt+T8k=;
-        b=bvZRHZxUcju1MzVI4G8+glAd3ijpQ13vzyCypmaCsi8m8iuQThUhPjre03XuA1raoe
-         562VGBIAoHOv3buDJNB+4V0wKHS+XNuSMr4h1J8a7TurT5CHjrfvd634fJ48FDuHEAcO
-         5GErwSwa9kJqREIu7VJbY8l3RGxBLQ+ZTRqTgYwLI5hwIY6wCzfor9HQzSqK1ol3NvDL
-         Ovb2rdApDEJobXH7GGU2v86jwPG7oY6xd7SBhL7S8G8I75Yty6qTjjOBXz9PHcvIYptP
-         KhdluR5CryI8watHHQrrNMwHIZdPT9qrB5xTM7DuPZJVTQbD6aKfBCUWJUY6IT8zlkbf
-         vCkA==
-X-Forwarded-Encrypted: i=1; AL+hErEtqVlxfjj4HFRA+78Rbl75KBFBiw3wSPabMpqxqtNW9gBz5RgIcsNIANnojBKyVPZbk+7TexTUVPJQyMs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFXVvrPkniQZKcKAGF0q8BSvPmLbA/+25F8muL3Iw4Pf5ZCugS4
-	3UDZIT6M8Jk5uj9bqFe/GZ8mZ76RXTfscNXvfw3CIFEFydOutSxwOw/R
-X-Gm-Gg: AZFdTZdYeQwU0bV7XejKSMcXs4QihakoZX3OrmeoCW/I/0Cl0ZlFoQhvbxDFO/L28bL
-	aMjfDJsovOdFMPqBsMt3HPOvxZxCRNzAc50QIguJwTwv0PQmkDTYTVO6LTTaSf9Nrb/cVBIk+As
-	LceqNUAsOgac6CVIJaIqaQPDRWCBPUHUAkE9nre/MZEoARinvhfF5HMPIJ5OCBsM88KKB7KLwRU
-	WAdc7J2ifjnKFtMA4sIBtb9A74NS7UZRdCw5r1/A7UzzN5wiJNBQkQfCppr3a+CitXpw1Ak0r21
-	8YEFgElKKjT3+G0rtELrAJ/gtOMUKI9+AwVS+ytcAoPdAe/6fYnG2vKJHe4J/Td1hjEpYMISnv7
-	AR0bWqk93QTek9bueOZyPHGDIUckQrmRPDxUJXDSL8k6Oz8dV8T396JrKA3RTvS5dxLImUd0FQE
-	THDzmQd9Kail91e4/5GdZxMUm4XAllDNHnD+ExIYYpQC+5OtSdk6MjYFASsVNMTUXxqXPvUc1QQ
-	ngR6qVQD/S3MvqUodvo3HfDwGDxnCpgAswrSyUte8nd+AU3VI26raB0oXu972TYrN9NjqG6bmxk
-	j+sdM43kq1gNxqYoEUDWDn6TEMvRKkkl7hb/4IOwQwm7Y6uAXg==
-X-Received: by 2002:a17:90b:3c11:b0:3b5:a01a:2bde with SMTP id 98e67ed59e1d1-3b93147a250mr1972311a91.20.1797344386119;
-        Tue, 15 Dec 2026 06:19:46 -0800 (PST)
-Received: from localhost.localdomain ([2a09:bac5:55f0:137d::1f1:1d1])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc43a4b3sm14301244a91.4.2026.12.15.06.19.34
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 06:19:45 -0800 (PST)
-From: Ding Feng <dingf3ng@gmail.com>
-To: Andrew Morton <akpm@linux-foundation.org>,
-	David Hildenbrand <david@kernel.org>,
-	Jason Gunthorpe <jgg@nvidia.com>
-Cc: Yiming Qian <yimingqian591@gmail.com>,
-	Keenan Dong <keenanat2000@gmail.com>,
-	John Hubbard <jhubbard@nvidia.com>,
-	Peter Xu <peterx@redhat.com>,
-	"Liam R . Howlett" <liam@infradead.org>,
-	Vlastimil Babka <vbabka@kernel.org>,
-	Mike Rapoport <rppt@kernel.org>,
-	Michal Hocko <mhocko@suse.com>,
-	Gerd Hoffmann <kraxel@redhat.com>,
-	Vivek Kasireddy <vivek.kasireddy@intel.com>,
-	Sumit Semwal <sumit.semwal@linaro.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	Kevin Tian <kevin.tian@intel.com>,
-	Joerg Roedel <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>,
-	Robin Murphy <robin.murphy@arm.com>,
-	linux-mm@kvack.org,
-	iommu@lists.linux.dev,
-	dri-devel@lists.freedesktop.org,
-	linux-media@vger.kernel.org,
-	linaro-mm-sig@lists.linaro.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm/gup: check write access in memfd_pin_folios()
-Date: Tue, 15 Dec 2026 22:19:24 +0800
-Message-ID: <20261215141926.23005-1-dingf3ng@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <5992ea98-c733-4b0f-86dc-9e5adaf60866@kernel.org>
-References: <20261213005548.9685-1-dingf3ng@gmail.com> <5992ea98-c733-4b0f-86dc-9e5adaf60866@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=dnW1/jd4
+Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0QLd665107;
+	Tue, 15 Dec 2026 14:19:49 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=20e+Tx
+	MjZZ03KuznHuf+52whHmUVvByfnGqSh1V96xU=; b=dnW1/jd4nJsbeGFKUE0p0F
+	RB4JfSsBm3Tu3cGTKt3cUvWWcaFMPb6A7SN0ObPpVyloX4kdleSu7F4owljQ9D+N
+	ULRnsNnQSEPunGNPSvlQ3/y3TycgXiTm5yahtmVQrjX/FFSVa8ihfCPINFtqjeDP
+	NEIE7NdVW8I/+VSxdi5HG1E4+Vhsqntx8xjdvZuT1LoMuxx3pYQKC1Kq72QtquMC
+	meXBLskH4l/QVL+UMEQHWbiB/3MDdgHpSW+CjQLpsjrIrhuqtHHaViE7za9mWRZF
+	aucpzCAyVYTQ1AzIYXZ43icharIZVg7oOvxFc+7hEsRMEP9Vh+w14j7B2LJbSYJg
+	==
+Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygmf5wk-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 14:19:49 +0000 (GMT)
+Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD4OIQ1780460;
+	Tue, 15 Dec 2026 14:19:49 GMT
+Received: from smtprelay04.wdc07v.mail.ibm.com ([172.16.1.71])
+	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhgyvhthp-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 14:19:49 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
+	by smtprelay04.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFEJmh051839246
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 14:19:48 GMT
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 6B35F58050;
+	Tue, 15 Dec 2026 14:19:48 +0000 (GMT)
+Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1EE6558045;
+	Tue, 15 Dec 2026 14:19:47 +0000 (GMT)
+Received: from [9.61.48.250] (unknown [9.61.48.250])
+	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 14:19:46 +0000 (GMT)
+Message-ID: <0a84ffa2-f546-4661-a82c-8d563d3ff770@linux.ibm.com>
+Date: Tue, 15 Dec 2026 09:19:46 -0500
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,60 +85,66 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 5/7] s390/vfio-ap: Reject PQAP(AQIC) for queues
+ filtered from the guest's APCB
+To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, akrowiak@linux.ibm.com,
+        borntraeger@linux.ibm.com, agordeev@linux.ibm.com, gor@linux.ibm.com,
+        hca@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
+        jrossi@linux.ibm.com, stable@vger.kernel.org
+References: <20261211183954.526982-1-jjherne@linux.ibm.com>
+ <20261211183954.526982-6-jjherne@linux.ibm.com>
+From: Matthew Rosato <mjrosato@linux.ibm.com>
+Content-Language: en-US
+In-Reply-To: <20261211183954.526982-6-jjherne@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b214c85 cx=c_pps
+ a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=VwQbUJbxAAAA:8
+ a=VnNF1IyMAAAA:8 a=wz-q9LsIGq0B9sU6xaoA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: KCmo6Xd7WtpFFer6JF1nX_Wfb3pzYZPZ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1NSBTYWx0ZWRfX9DV1nJG3y/g1
+ FADXiX9dfb549r80u8+nPEDInecVQqGVYEMkMIxtnNH4eCLvDKiIUbcg8ss+PrKQD440traXuUX
+ qvRn3YvR2KDybFIIf7o1Bwjlnk61X7k=
+X-Proofpoint-GUID: KCmo6Xd7WtpFFer6JF1nX_Wfb3pzYZPZ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1NSBTYWx0ZWRfXxDSLSGz2FHVv
+ SdiDoHdgrWnRUXZOZ67g1bJAXK0R1UU+w2l5QWT333nOerS7azGqi6MLzUazBulvcgDBtS3hjqT
+ J7CJ7NBhNZn/dh8749wVch5GxhlDnnY64vRF3BE5jYN2olpRx2DrBHV+SAlYdSuVCpLzyG0oywi
+ fy1fFO5j/urxAc0MxTX/K/VP7wSiiU2V0LCoOoMSPJUOo+Ov6o9IMGl3gIYEVejwqL8Zs8giirF
+ 8VnxevRD3fdjWkaTawSD8hbP6aYdXEYloikLrJvtuC7HGH8cxulHYUyxAssuWLNJFWCRmTS5+nS
+ qXqnJ1Spm29U0fZB1MXXmfBacBblBZs6yh0a8jGzAgbgnAFif3kWjt40k9bPLUC2COmP4UIlMLt
+ QbVjQ4UiAvM37QEaTLHABLQ9JiOvAtOGEMGgSpfhKiyXKvT2kOPYq75INHc049MgsQBathduRuM
+ MI+nCnR8cL85rO0Cmkg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1011 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
+ phishscore=0 suspectscore=0 adultscore=0 priorityscore=1501
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150055
 
-On 12/14/26 21:54, David Hildenbrand (Arm) wrote:
-> Do both of these interfaces allow for passing in a read-only file?
+On 12/11/26 1:39 PM, Jason J. Herne wrote:
+> handle_pqap() looks up the target queue in the mdev's queue table but
+> does not check whether the queue is in the guest's shadow APCB. A queue
+> that has been filtered from the APCB stays in that table, so a guest
+> can still issue PQAP(AQIC) against it, pin a NIB page, register a GISC
+> and arm interrupts.
+> 
+> A filtered queue is not available to the guest. Fail the request with
+> AP_RESPONSE_Q_NOT_AVAIL, as is done for a queue that is not bound to
+> the vfio_ap driver. This also ensures that a filtered queue holds no
+> AQIC resources that later paths would have to clean up.
+> 
+> Fixes: 48cae940c31d ("s390/vfio-ap: refresh guest's APCB by filtering AP resources assigned to mdev")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
+> Reviewed-by: Anthony Krowiak <akrowiak@linux.ibm.com>
 
-Yes. udmabuf checks the seals of the memfd but not its access mode, and
-exports the dma-buf O_RDWR. With an fd opened O_RDONLY, for example
-through /proc/self/fd, UDMABUF_CREATE succeeds, and a shared writable
-mmap() of the dma-buf stores into the file. iommufd accepts an O_RDONLY
-fd for IOMMU_IOAS_MAP_FILE with IOMMU_IOAS_MAP_WRITEABLE, and the device
-can then write to the file.
+Reviewed-by: Matthew Rosato <mjrosato@linux.ibm.com>
 
-> I don't quite like the WRITE indication, because it gives users the
-> opportunity to mess up :)
-
-> Ideally we'd just not support read-only pinning ...
-
-The one user is iommufd: IOMMU_IOAS_MAP_FILE with only
-IOMMU_IOAS_MAP_READABLE accepts a file that is open read-only today. If
-Jason is fine with requiring a writable file for every
-IOMMU_IOAS_MAP_FILE, the flag can go away.
-
-> I assume memfd_luo_preserve_folios() doesn't need care (read-only)? Worth
-> spelling that out.
-
-It does not call memfd_pin_folios(). It takes its own references to hand
-the contents to the next kernel, and nothing writes to the file through
-them. v2 says so in the commit message.
-
-> s/will/may/ ?
-
-Done.
-
-> But also, why do we have to specify that only this flag is for
-> memfd_pin_folios?
-
-The comment meant that the flag goes to memfd_pin_folios() and not into
-gup_flags. The type says that now, so in v2 the comment only says what
-the flag means.
-
-> We should probably have a dedicated __bitwise type for that. See
-> fop_flags_t as an example.
-
-Done: memfd_pin_flags_t.
-
-> This function is getting ever longer and uglier :(
->
-> Any chance we can move that into a helper?
-
-v2 leaves the pinning code as it was, renamed to __memfd_pin_folios().
-memfd_pin_folios() is now a short wrapper: memfd_pin_writable() does the
-two checks and raises i_mmap_writable, and the wrapper lowers it after
-the pins are taken. The kernel-doc moves down to the wrapper.
-
-Thanks for the review. v2 follows.
-
-Ding Feng
