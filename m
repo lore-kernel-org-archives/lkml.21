@@ -1,66 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=57.103.65.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354090;
-	b=rNpC8sh2Xhsuz0Q62HL095vftf1Rh6pLs90O84c2TYug8g0Yzbb3rRQSUOWaYY7ialEv
-	 MDnqYBNRo+gHFyjs6RXiX+e3HQ+PPE3BLIUakCbge7kC/w0v2T+iwWiUZn6h0yNWSAl2h
-	 aOH2I4zzUK4tY19XY2ktrTC/N473FxMXs1GRS8dusTgLx3mKqwYmtsJvCy2vi0NMnwVsl
-	 SZTSLyoNNIeKCh6pIMLxy1b2zqDkav4u+UFeYI1KDWRL9ics1P4msD0rLSLJ7Dvqyewmp
-	 praovvSF4M4sQYwsK8HYHfF9AHsFxNZmCCjwfqerZxUOlcXuRzGH7iT0/nZnfzP68Pg==
+	t=1797354191;
+	b=JBr6lNtbNZK0GYGy81tPoVIOjidJgnydmspn8wVwrDVO4Tj3NRGmGDvxWtoNyn0UFGSQ
+	 l7jo41++X43s/bD3SYOy5/55gSFMQTR5ASwxkDYCNshi2tce9bVtrlzP+eNYK8/nUt0l6
+	 FSrfIkKZROhYhXlX0R2kGwJ72Zx+MN98PXX409DiXRGq5aqUNVvjndVeqrg8bsK3YpwGr
+	 rrejitjAXcQh3mod4S8R7cFlBIADUM7AkNGRyNdvY92ausexdEziBX/wpzM9H+N7LKfPO
+	 HlEMcGG8++18MdERNZvO6LuOf5fdZRIEkHRC+24/5BW8IX3YkwHCXPVRhE8OSh+Nu0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354090;
-	h=DMARC-Filter:Received:X-ICL-RepId:Dkim-Signature:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Info-Out:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-JNJ:X-Apple-Category-Label;
-	bh=du8rnFebGE3Z8718DkyOXpkGOhaKaolKlu2cQgJSwfc=;
-	b=RhdfRxgqPEOfEkPvJPcAWTYsf6Lw+8BlVL6qNHAj58polPiuECAeX2vVzK1tCA86vUDk
-	 3bOJWO0amlvSehsPBdomJQnlYKyiMpOtCM+suR7u1OUbpqICqJ82rZtitgnr5RCDCx+R8
-	 5zRaHw27YcSaxD1YvYDpbD7MEeV/fT5GLS5aW7v35KqT4bX+z+chug/UABmV053c+PxKs
-	 IsdRDe/r1Ott92wR4gWq6rc/4kgd9FsLb+YknYLweq2DnxZ2HO/2nJo7gOmamoBj7Gd8N
-	 0fEqvAZalQZ92Q15PIleFZWJyX1sw6GTW0UnGPB2yIcEQeErRjt5lp0gDO6Gc2uWaZQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354191;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=j9UOCmJVE5E6WbBxsNf+CQf3IamBzPvSh+pGwSGP2/g=;
+	b=iBE1qHmMXOzPVBXhO2vRD7DgeMcBHWK1f2xqRacLBFvcGX5ay1aZhH+ZR/RGz9kf2NMT
+	 1XqOfDaVrhn/wYtkeqC6lUH0KOest8iF3tRmW6HTpjZnZ1YYglNKvpfjSTt0eu1nZI9Qv
+	 V7bU9wwIap8j7tmJJIILq+uzPZYnOItxbBHLVcfO+kbsx6Jp+Ly1PSypEbdHrTMM3uhRH
+	 1cWMeAz5LlI8UBHD6zXxq5ngfE9Nt5gFQIqnuAnXwxN6u+33JMHRSypnIB0L5VpRWZwkc
+	 OZ/g2kC5AAQR7R8Qn8BP3aL6dW5jCLNnDxGUlSYd8TWifKSZ6pkZE6SvcvKmDXkuiew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=icloud.com;
-	spf=pass smtp.mailfrom=icloud.com;
-	dkim=pass header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=hFV6DyJ2;
-	arc=none smtp.remote-ip=57.103.65.197
-Received: from outbound.pv.icloud.com (pv-2004c-snip4-6.eps.apple.com [57.103.65.197])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqIgq+3o;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FC9E606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:01:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FC9E606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=icloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=icloud.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98E7F606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:03:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=icloud.com header.i=@icloud.com header.a=rsa-sha256 header.s=1a1hai header.b=hFV6DyJ2
-Received: from outbound.pv.icloud.com (unknown [127.0.0.2])
-	by p00-icloudmta-asmtp-us-west-1a-10-percent-0 (Postfix) with ESMTPS id 4463518075C2;
-	Tue, 15 Dec 2026 17:01:26 +0000 (UTC)
-X-ICL-RepId: 01a27aa6-df12-7ba8-9d11-a1618f173d94
-Dkim-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=icloud.com; s=1a1hai; t=1797354089; x=1828890089; bh=du8rnFebGE3Z8718DkyOXpkGOhaKaolKlu2cQgJSwfc=; h=From:To:Subject:Date:Message-ID:MIME-Version:x-icloud-hme; b=hFV6DyJ2J06j4mlmcdo9tm9+uO98d2TLzQoq1UTYj0AQz9pQAYw/z/UUR6P3VLWkw0ybAVaHzRZFy4YXDeF9P/p8S2CV44mt9aF6FWhH9wRXqPcl5loVUJ8TTBZ4k6rgbI5qzAUY6w09znyDa3zZCvQ75ccMJ5c6hLOFbVjyaaJ4sp1xf7cOhl0tJTIit5iKivVpkXPmmzrF99oQop1OcgRkhdnu7+Iuf3EdqwtGb0rGrBAtrQgWXN/ZI6LzTfP7nWT+QW4sRsX749/KhQGxQ5BkxuTbgKo2YZRBVDrt6GbIeXOfVaGylgXmzqcLMzGaplB2128OfZEpTxuAVTkp5g==
-Received: from komputa (unknown [17.156.192.29])
-	by p00-icloudmta-asmtp-us-west-1a-10-percent-0 (Postfix) with ESMTPSA id 81DB818075EF;
-	Tue, 15 Dec 2026 17:01:24 +0000 (UTC)
-From: Cristian Mazzotta <cmmazzo@icloud.com>
-To: i@rong.moe
-Cc: aczubak@google.com,
-	aer@tuxedocomputers.com,
-	bentiss@kernel.org,
-	ciro.pedrini@gmail.com,
-	cmmazzo@icloud.com,
-	dmitry.torokhov@gmail.com,
-	jikos@kernel.org,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	rydberg@bitmath.org
-Subject: Re: On the hid-lamparray design
-Date: Tue, 15 Dec 2026 11:01:23 -0600
-Message-ID: <20261215170123.35860-1-cmmazzo@icloud.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <071db323b22febc8f47119dca345a8400e1d2ddd.camel@rong.moe>
-References: <071db323b22febc8f47119dca345a8400e1d2ddd.camel@rong.moe>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqIgq+3o
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED781F00936;
+	Tue, 15 Dec 2026 17:03:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797354191;
+	bh=j9UOCmJVE5E6WbBxsNf+CQf3IamBzPvSh+pGwSGP2/g=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=kqIgq+3ogz1Tl67EY09Abrcgo9zRUVr/IwVpJOWSXdsXcBITvo7ihzhNOQSPZjbwz
+	 Ujz+vk+b8fKN3ilvCqjq2pFFvg/Lh9mjeJ0BcXgfAxj/GwnTT+Qc/J8xz4l9Q1WUNc
+	 OFds4stWWXln+GFnU0wZS8qXZfL1XYgM7jq6oMQ4xCbaKxqDtiNHbN2C1uxtWW32B0
+	 ztgeL6vYJVDbaEri4E/qLL3Ypgp6JP1qBYE1vYBZCJ5YMCQJPnm60OsnvJTsTJbATi
+	 rFIW+3O3KG+S9ZIfoJb6sSYdi07l9UXcKqBYpj+0NA50QnCSAUIclpDkkO7u9ffRmt
+	 DHcDRMUzk72WQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,97 +49,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Authority-Info-Out: v=2.4 cv=SKjXx+vH c=1 sm=1 tr=0 ts=6b217267
- cx=c_apl:c_pps:t_out a=aW9mcIavGNWWFvFFKOxBSA==:117
- a=aW9mcIavGNWWFvFFKOxBSA==:17 a=pUM-KoujPXoA:10 a=x7bEGLp0ZPQA:10
- a=zMoZyIPnO1cA:10 a=VkNPw1HP01LnGYTKEx00:22 a=FseGFa0Ubrda8wqeEFuV:22
- a=0NB-3GSlFr1h2OzbEROb:22 a=NEAV23lmAAAA:8 a=vCvq732Bi2OKnoYuf3UA:9
-X-Proofpoint-ORIG-GUID: qW44JYuOq4zIII2hLKVuX8VzxrMXVEhI
-X-Proofpoint-GUID: qW44JYuOq4zIII2hLKVuX8VzxrMXVEhI
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2NyBTYWx0ZWRfX/ywPIV6LcXgs
- /hh9Db+ReKWY/WOBMrc41XPhz2Op2p8S+FHj4so1psJWFw67ZaMU+H+HWvDpeb9BaqXDFuubaMT
- b9NsN7jekPLr8wCmxpc/Dtfp+AKWlvQ=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2NyBTYWx0ZWRfX5xlmslLCbWyb
- OLC8brnunPIIsBMV3Rvny+GnuCf+CEo3gtu5VTebD9U2YyXoQjZKribP0P79ThgKSp8CzNdppYn
- 7MjW3lmJwHit+JkFcHqsmdbrclyBXSwKyXdiBTLEP4h8yWOdjf9rz86CgKokEt3VVq9PPQJ0L7D
- SHQJixAlcEwPMNNv7OgCBsimiy3aXhsC9dwZmz5wwLsI8Hu1i26DB4Nwao8Rcn4BnaLyp4nyzrU
- a166LTR3CUUPh8rBrNUGMJ7LV8gMKLS57FLdDU8l6k+omzNnsnsgZt62RwaWX2piaTC6vgrLRJL
- 7uNIeeF7KQEbjOFzusZ7+eghjT/me/Jg9qA6br+KrXjzttAkLVwZW8PCVWWnbQ=
-X-JNJ: AAAAAAABKLRSk7KJirkiq9scEEDM7ui3Zg5z2nEyb7MOEzk9y+PfunE+k+AbzviUhVn+Jj
- /tsjug2E78gzKBRSwJ407NFXdUwgUDabt9b6KehDcsbcxuwKzOXZIZMh9La05qSvDtgU8V
- KM4s5WtjN9SvWYodCAMbvlgciiovV71AzSU1cpprwjPY2S6UR1k6u3iU3zT0mhNxIbFpKk
- 9vfXqF79FcxK1yPaiZzmZ8g1u905BKYpD6RFpBMSPKwb5+2N3Y9OhtEpYmxt1fx7E8G9x7
- JgnArz+YfQjHDBEcEhRbaM4F1WjKMAeWYz9plsxI9zcPKCXiDy/W6H6BiFnyMxR4SObMYT
- +714w/FKbIwtxOLt35eJrPd6qPLHo7yEJaBk+RmYg7oLDDQ/8mee/nekcbKIvrmBsBc+8F
- 3HrpTbZpaTJ5WppPYVyoLfRu/zRKX76WiWLgtC+yd2soVRYLjTpowOYy2+kY1uU2vOvDGP
- tgcf6AF3aupV79cprMSQpTL5sI8bN7wzC3QjmiNx/7MYnqSjeF8hIec7++StfDNndEKZkl
- H+v5OFlIBT1A3pJBTF2VPX/1JpfVcQbAIeBG22QrraZy/JDFVuaWf3WgpXeBnzlRYIAE+d
- PqUVmNbb2JOtffCRtKHNCXOqqP9R8Ai1IUvltiulfGSHPq/PlmddRW1pEoTh4okGjhRoqm
- VK+ScU+sEXm/Un2o1rItacvVUP5wF2C85/1xZBQU4fin4GY9GcoS+8HHUTV+ZRzFn4/s3t
- xwy1mzSbDgFC6kEn4LClhQmaMsBELvUNGnyiIpO85iWzeOXJAl10XIWyps93WkpChCM4Hr
- MO1nEwUN0eTvBrDCdqwDmpyqtHHZlpl+wXB+oa+bl+/vDi1B4r4hfzy2bRguIX9hS9lxhx
- nPtOumggsoxNq+DPDAktr8G1ogMP1R0D+7LZBXo+gJNlGiFpsrmjdzcT7GExpim06mU1l4
- ggSF3yRERavgSbAQq7SPX9PwXiAMMo3tk9Bs7ydL69lWPCNjt0Wf0lKUxtKWPqX4AW4OXX
- GBaRWVijKuuE0SD/wi5o7Ve2qwIsHCXOquAVbARxu2+2P6SA6suMrXcJTdgD7Gbsu4Nsip
- +yTOhuLdWHKG7UDmINH1ZKzVNbKQW3+01WAx7xmSfZl08HJFvz5dhlqp5MIUCfPyCWNFOL
- C2TPu7pjjQEx2MK9U73ZbHcO5tPYbyOpRLrlM8DRvLIinrDAKb9sRG8ZfM3JVfoC5hxOVp
- mq/9drmQ3+DJklfTokB8LkEORGJWYjvvae2oDMY7c6rf0fMmkzWQBtRZVF4Uud9PqWojNh
- RiQXGQm+ftELa844cxpMb9maU=
-X-Apple-Category-Label: MTAwOTY2NDY3NDc6JGNhdGVnb3J5JF9QZXJzb25hbCw=
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] regulator: core: report suspend states correctly
+From: Mark Brown <broonie@kernel.org>
+To: Chaosheng Qu <quchaosheng000406@163.com>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
+ linux-kernel@vger.kernel.org
+In-Reply-To: <1797343273.110868.107083561148464@gmail.com>
+References: <1797343273.110868.107083561148464@gmail.com>
+Date: Tue, 15 Dec 2026 17:03:06 +0000
+Message-Id: <179735418677.5619.1602464399834261161.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=690; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=YAi5EAEDYnA5cZRvuQVxwgj+V19IhEWmznHYKoWe878=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVi05HveQPiFshGlS2g0VU+qTIrbNK7FKlKrnHZK1vf
+ LD5fl+wo5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABMpMWVkuH9UM/xoWca6E6Wh
+ dy6tUuY7eC3oy0W/52p1D01evmNT/s7I0D1f4sfbA/JTz72usA2v0xeLNwsQzJax0Fwk2L2nni+
+ MFQA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-Hi Rong,
+> suspend_mem_state, suspend_disk_state and suspend_standby_state are
+> printed with regulator_print_state(), which interprets its argument as
+> the regulator's on/off state.  The suspend state values are not that:
+> DO_NOTHING_IN_SUSPEND is 0, DISABLE_IN_SUSPEND is 1 and
+> ENABLE_IN_SUSPEND is 2, so a "do nothing" suspend configuration is
+> reported as "disabled" and a disabled one as "enabled".
 
-On Mon, 14 Dec 2026 03:20:46 +0800, Rong Zhang wrote:
-> It's not a big deal, as we can extend IS_INPUT_APPLICATION() ;-)
+> +static ssize_t regulator_print_suspend_state(char *buf, int state)
+> +{
+> +	switch (state) {
+> +	case ENABLE_IN_SUSPEND:
+> +		return sprintf(buf, "enabled\n");
 
-Thanks for publishing the branch. I tested it on my PT14-52T, and I
-got the keyboard to work after two small fixes, but the ENE controller
-still doesn't come up, even with IS_INPUT_APPLICATION() extended. The
-fixes are here if you want to squash them in:
-https://github.com/BoiledEggs18/linux/commits/lamparray-pt14-fixes
+It would be better to use sysfs_emit(), that's more modern and robust.
 
-The keyboard was failing with "Invalid Lamp Count: 0". This is because
-usbhid rounds GET_REPORT's wLength to the max packet size (23 -> 64),
-and firmware stalls on anything that isn't the exact size. It happens
-in hidraw too; HIDIOCGFEATURE works with a 23-byte buffer and gets
-EPIPE with 64. So the first commit reads the attribute reports with
-hid_hw_raw_request() instead, which replaces the hid_device_io_start()/
-stop() pair. After that, all 81 lamps show up and work. The second
-commit just moves the collected_lamps bitmap off the stack since it
-was tripping -Wframe-larger-than at ~8 KiB.
-
-For the ENE controller, I added HID_LAI_LAMP_ARRAY to
-IS_INPUT_APPLICATION() and binded it again. It gets further, but the
-device has no input or oupt reports, so hidinput_connect() ends up with
-no inputs, unwinds through hidinput_disconnect(), and the LampArray gets
-torn down right after it registers:
-
-    lamparray1: Lamp Array Attributes: count=1, kind=5
-    lamparray1: Lamp #0 Attributes: r=255, g=255, b=255, i=255, programmable=1
-    lamparray1: Array Control: autonomous=1
-    lamparray1: MCLED classdev #0 registered
-    leds lamparray1-scene:rgb:lamp0: Setting an LED's brightness failed (-19)
-    lamparray1: Array Control: autonomous=1
-    hidraw7: I2C HID v1.00 Device [ENEK5130:00 0CF2:5130] on i2c-ENEK5130:00
-
-Since LampArray is feature-only, what do you think about hooking it
-from hid_connect()/hid_disconnect() in hid-core instead of from
-hid-input? I can help write it if it sounds reasonable.
-
-Another thing I noticed with the device:
-
-It has two LampArray collections (report IDs 1-6 and 7-12), and the
-second one gets dropped with 58 "Ignoring duplicated report" warnings
-(one per usage, printed in decimal). How do you want to handle more
-than one array per device? Multi-zone keyboards will hit the same thing.
-
-I also noticed a few things in the snoop path while reading it that
-I haven't tested yet: the range update clamps idx_end to lamp_count
-instead of lamp_count - 1, the snoop path uses the multi/range/control
-reports without checking they exist, and the array control error message
-says "Range Update". There's also no suspend handling yet. I'll send
-fixes for those once I've actually tested them.
-
-Thanks,
-Cristian Mazzotta
+-- 
+Mark Brown <broonie@kernel.org>
