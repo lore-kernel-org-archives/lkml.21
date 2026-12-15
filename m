@@ -1,105 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343992;
-	b=JJml0xLrX/VSYh+kBbMUdqfkTIiyualJeuYA+G+Y4vpzIK/L6febQmg0M22KMyvkBWxM
-	 MUypq2Sx7CMQ1KdJ58qSarg5rnS/44f1EtLq+JQ8zna0vY04saqkEBx3kDoNhJc9/xHhW
-	 78H1lS2GQzxTA2dZi8Z7qEAe2cakTgKTDqShzlmZ5dq3nqefZcd4ZxfTXOTw++b3TNJHM
-	 jOoXmWx2+w0685BeBkCxL0wI66ZDw2YxKjRewwAWzPxfsKbBqWHcrExXvkDyJKk55nZFU
-	 5iPfN/29BrLAhaGiNbEizuZzRqa8p7CWrbqPvtzqTKalsKIJ1i1Lu+Dtk3DH2fzJnyw==
+	t=1797343996;
+	b=IQ8peUQ5A2sTb71y8S8l7//bvx47B9zLg8QLDa81kYhY6b6ZfbqPlLbIRzElkDoVJstD
+	 y6sJf8Qj9ypuMej/4V76/uqfhF048FAfeS2NO89ljJ6fwn3qyUlFr68sTVmDmv0wfqwmf
+	 7xokEpY7Vjgbo7cbiPb719V7LM4Sr4FyFnO9GBPA8IU2M8GHvSVZPpdX60OG3xMO5uNE8
+	 ZAkhPn8b4aNhSXF6b5L/6RgJci4o/VsleF/1kB2S+P4XsW7tMhSYHM55M+z4dvJj6O2CQ
+	 JKiVupEPMtt9EWeYCwJKM7jMrf2WaZMwmIig5TnUE9aMDzj55HA/s9gObk4cyjqzqTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343992;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=jdxb0cKVn4FKy7EiamIbOzHtf5mcxdISdCKzmho17DE=;
-	b=sKCqoQjeclx+b7wpHmRj8BDSNbsr5eqRCxYXCkLriajwDsfkDjqDpIHwWQbRBFyfj5gv
-	 8surVThpP2FP7q3kKUwAFysLvrPUssIAFlLEKuSYD/bketGKpjv4S6bUuZgzOIKo/4oUw
-	 +NOn+recsf3HgLylyeoURKlj6qvoG8K2FJdDGVKW493zAQCjv6+OByRavUYJLSn8aUbHJ
-	 17NF+XuLJmkW873ns64TcUVkfWZ+elEDnZ9baTv5fF3jakCa9glvdObNngSVzTfcE3PQA
-	 52NVouY+Bn20U8K6EmHCR7pZBhcORF8CKpoY9F/bH4/ADWBA/RZUgBW5zKVId1G4UyQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343996;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=HsOcP+ZMskrpRO7YvOknJ7VAHMgDVV6ifXWiorREXLA=;
+	b=rt2VR+Jho4R4YP2RhVGtjzD6mpsmp9f1oh0iNjAHpDu+Mwr3vH1FNMnc2bpxWOCa6lgp
+	 o2tyBpXWv8aGjOkT8QPhVOI46F/zHyLowvsFz+lqRUDbNPpR3Pi0rom0FYceq+mxB5Yop
+	 EIq7BsmP+e42A5lK1lr8vWs4FT38Uxc4WFIXYPRvdVFWLouZsWiiIV6Xx9EPNDTn3a66t
+	 3ZltsoVFiFnF16MiEtqvyih8Y1IdCJp5kme59+kMTPCGXnkIn1VdoWFG07HZHCKxTaZVB
+	 VXMZUwXdTN9T/d7RCYQoVi2oRlVbKGdKgz71HG66P+Brly/lBrQsXrGfXo3kxkxquXg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oettCebm;
-	arc=none smtp.remote-ip=209.85.216.45
-Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VacsB31l;
+	arc=none smtp.remote-ip=220.197.31.2
+Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B07ED606A682
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:13:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B07ED606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 495BE606A327;
+	Tue, 15 Dec 2026 14:13:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 495BE606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oettCebm
-Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b9070d53a7so394596a91.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:13:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797343991; x=1797948791; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=jdxb0cKVn4FKy7EiamIbOzHtf5mcxdISdCKzmho17DE=;
-        b=oettCebm7l6rgWJeMdTulWuk0FEFrmz3WdNxodE9y2at2S2z8+FAYX0ybRQaByvJRH
-         See+brFsfkHcrUrYiaJZn9il6kNawiPdVKXFBKb1XJx6xM6xxkDhzmT9yRifBHemq6q9
-         JEjB9LfGKF9OKkt1IELMPExZaLGGiKfYu+Mm2EtKi94hL7I9XFn5TTAfl84eOI/pG24o
-         4ap1VgsPu7g6uf5KcBFkNWVwhNQeu+Y7GTMh2IoCw6uGQOZyE3fZGYwsqCK9CGvGX9fm
-         pyxGKKTROuukEzD9l0Rc0DCZjNPEy53ZOCsqK8MhpHPzuyRvyErqIQM7ztlBNBEoHhYy
-         tmuA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797343991; x=1797948791;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=jdxb0cKVn4FKy7EiamIbOzHtf5mcxdISdCKzmho17DE=;
-        b=uIAQ54BXyXnl/aAtjMcxJbUYlokgKWsLN+pY9rvzoLiBKT26vpquaQ+6exTEgit85p
-         EN2q1PZnGLlWOOk457Wqc9iU76MHpRTd6BCbtzFj4Qdu1EAQjP59cO6fdz75S2Uz+XFL
-         2GK/FB1CBJLACvHLvz3kQOvL7exSjrEW0gEOvsEk5XaCLNZWO4k2nO2I5JF2R8pb13hU
-         PEk38Cez4BWGyjWvHqe8Xd2tydCzFwLt4UWIqS7nll1qP3g0Y5l3vZ8ezAkC+Dky/mFW
-         LWpNkRw9aNrZsDfiYUeSbl37z/ayI5hQ7VEOMtMSoG2o1JI4urkdqXTMMxPd3i1rPJkR
-         GUAA==
-X-Forwarded-Encrypted: i=1; AL+hErFubxvNlbihImbtUDcn51o+IKFyf0u/VJsvGeL/ZMbNyhgVtWop8cc20SNqVF6sRjnR5q2ZjdvldKyvOBg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGUo7RS5TdKi3NoRSrVgFlmstEckNg3RIPBa6lNft1U6v2oEdhu
-	H+ANWTQ4okbyDqwlv6kz2mG6ypK7iSNC64Rw7ImUyF6mn0B15xz9AIUu
-X-Gm-Gg: AZFdTZesbSmjmWQJmo80fFVdGXxqqJBzK2FWwU5cJ0JeNF9T+WcuUZYHjSGycWY0NNS
-	sRS9zDJIs5CXKJi3nI/dMtR2ly6KsrQ4pHBxd3wwDRoQIUgO+bONc2nhxXwUpExLZRZJa+PSr5k
-	kJvYt2WSzizKVvj3VnXWNbuDPbW4I/YY164wfw0Mee/PVa0R8sTR8AvfdyzhZ3cLfUsuQBlJrol
-	jHjGsUAWQbxnB1i+HNRZxgqZa3cVVCseovIwn/8zml4EUYKxp//6dsEgcaYa1luuJtjGnhmxAmM
-	EyXQOlFnvP+XQOzl5iVOXrM4phS2G+QJDmVT+VjZoRP56t88tFTmRj2H6a2JwwwAcR7vtUQgsHO
-	UTbRaf/81OhgfGIU77hf6Ujm/y/Y5DzHit5DwntBayFBXGs1+m8QDs+Zqa+Vh/hktWHDG4JGsPJ
-	X2DAeQKPR6GDhP2VItJaeLEBeLv4C9RMZWwTIJJ5FDzQrR2Grv5Fn9/WbekjJGHLQFpienqYShY
-	mqpMZc2DbqARNUfI9VLgDxKW/GahFBpzNN0hC/2b2453sOV62RsGvc4sgWGvtRdqTTQ9sGV4xhB
-	q3uw8NqDahgtCpxDc8kpvOOLATjNCIxDk1z5BrAK6tVZs3zrkt4bn0+dxa2JSNPUAH32pPYQswE
-	Ykw==
-X-Received: by 2002:a17:90b:1c12:b0:3b4:c66c:ba01 with SMTP id 98e67ed59e1d1-3b8ea01a38fmr8525893a91.50.1797343991039;
-        Tue, 15 Dec 2026 06:13:11 -0800 (PST)
-Received: from arch.localdomain ([107.175.82.149])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934e35153sm4522258a91.1.2026.12.15.06.13.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 06:13:10 -0800 (PST)
-From: Jun Yan <jerrysteve1101@gmail.com>
-To: Lee Jones <lee@kernel.org>,
-	Sebastian Reichel <sre@kernel.org>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Weihong Guan <weihong.guan@gmail.com>,
-	mfd@lists.linux.dev,
-	linux-pm@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Jun Yan <jerrysteve1101@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v3 8/8] regulator: bq257xx: Add platform device ID table
-Date: Tue, 15 Dec 2026 22:12:09 +0800
-Message-ID: <20261215141210.617139-9-jerrysteve1101@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215141210.617139-1-jerrysteve1101@gmail.com>
-References: <20261215141210.617139-1-jerrysteve1101@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VacsB31l
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
+	Content-Type; bh=HsOcP+ZMskrpRO7YvOknJ7VAHMgDVV6ifXWiorREXLA=;
+	b=VacsB31lE9ABooykNfr6eysy4UhIDrMAc6nQmtQ9MBvWJuNl26ZQXBXpowycR0
+	4NbTgp8XagQGIE4uNoGO3N77lVCciG+O5+Z3WBM9PkePG0aXFq+xzVWQ7kypBh21
+	KWpuZZUDadSMr5lNuSLIqjpdv8GuVfxzYbmu27XQF0B10=
+From: Chaosheng Qu <quchaosheng000406@163.com>
+To: Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH] tracing: show tracepoint_string() strings from modules in printk_formats
+Date: Tue, 15 Dec 2026 22:12:17 +0800
+Message-ID: <1797343937.113119.213280381830014@163.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -109,40 +54,165 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:PygvCgC3EGPZSiFrioIQMA--.61110S3
+X-Coremail-Antispam: 1Uf129KBjvJXoWxXF4ruryDXrW5Zr1xZrW7CFg_yoWrKFWkpF
+	13Ar9xtrs8JF4IgFWFg34qkrW3GrZ5CryUtFZ09r1fZwn0qryqg3W7t398ZryrC34UWrya
+	kF1F9rnrGr48Z3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07joApnUUUUU=
+X-CM-SenderInfo: xtxfxtprvkv0bjqqikiqw6il2tof0z/xtbC4xvrYWshStvNGwAA3-
 
-The bq257xx MFD core registers the regulator sub-device as a platform
-device using MFD_CELL_NAME(), so udev reports a "platform:<name>"
-modalias. Add a platform_device_id table with MODULE_DEVICE_TABLE() so
-the driver is auto-loaded when the parent MFD device probes.
+tracepoint_string() stores the string pointer in the __tracepoint_str
+section so that userspace can map the pointer in a trace event back to
+the text.  For built-in code the section is walked when printk_formats
+is generated, but a module's __tracepoint_str section is never recorded:
+its tracepoint strings are missing from printk_formats, and
+trace_is_tracepoint_string() does not recognise them either.
 
-Fixes: 981dd162b635 ("regulator: bq257xx: Add bq257xx boost regulator driver")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+Record the module section in struct module and handle it the same way as
+__trace_printk_fmt: copy the strings when the module is loaded so they
+stay valid, add them to the format list and mark them as tracepoint
+strings.
+
+Link: https://bugzilla.kernel.org/show_bug.cgi?id=217196
+Signed-off-by: Chaosheng Qu <quchaosheng000406@163.com>
 ---
- drivers/regulator/bq257xx-regulator.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+ include/linux/module.h      |  2 ++
+ kernel/module/main.c        |  3 ++
+ kernel/trace/trace_printk.c | 61 ++++++++++++++++++++++++++++++++++++-
+ 3 files changed, 65 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/regulator/bq257xx-regulator.c b/drivers/regulator/bq257xx-regulator.c
-index f45c14970332..8a0477244789 100644
---- a/drivers/regulator/bq257xx-regulator.c
-+++ b/drivers/regulator/bq257xx-regulator.c
-@@ -372,11 +372,18 @@ static int bq257xx_regulator_probe(struct platform_device *pdev)
- 	return 0;
- }
- 
-+static const struct platform_device_id bq257xx_reg_id[] = {
-+	{ .name = "bq257xx-regulator" },
-+	{ }
-+};
-+MODULE_DEVICE_TABLE(platform, bq257xx_reg_id);
-+
- static struct platform_driver bq257xx_reg_driver = {
- 	.driver = {
- 		.name = "bq257xx-regulator",
- 	},
- 	.probe = bq257xx_regulator_probe,
-+	.id_table = bq257xx_reg_id,
+diff --git a/include/linux/module.h b/include/linux/module.h
+index 96cc98568eea..18a1c186e7a5 100644
+--- a/include/linux/module.h
++++ b/include/linux/module.h
+@@ -510,6 +510,8 @@ struct module {
+ #ifdef CONFIG_TRACING
+ 	unsigned int num_trace_bprintk_fmt;
+ 	const char **trace_bprintk_fmt_start;
++	unsigned int num_tracepoint_str;
++	const char **tracepoint_str_start;
+ #endif
+ #ifdef CONFIG_EVENT_TRACING
+ 	struct trace_event_call **trace_events;
+diff --git a/kernel/module/main.c b/kernel/module/main.c
+index c1b34dc1e89a..481b719c2c82 100644
+--- a/kernel/module/main.c
++++ b/kernel/module/main.c
+@@ -2740,6 +2740,9 @@ static int find_module_sections(struct module *mod, struct load_info *info)
+ 	mod->trace_bprintk_fmt_start = section_objs(info, "__trace_printk_fmt",
+ 					 sizeof(*mod->trace_bprintk_fmt_start),
+ 					 &mod->num_trace_bprintk_fmt);
++	mod->tracepoint_str_start = section_objs(info, "__tracepoint_str",
++					 sizeof(*mod->tracepoint_str_start),
++					 &mod->num_tracepoint_str);
+ #endif
+ #ifdef CONFIG_DYNAMIC_FTRACE
+ 	/* sechdrs[0].sh_size is always zero */
+diff --git a/kernel/trace/trace_printk.c b/kernel/trace/trace_printk.c
+index 98171a2398e4..76fb7d0bdf00 100644
+--- a/kernel/trace/trace_printk.c
++++ b/kernel/trace/trace_printk.c
+@@ -33,6 +33,7 @@ static DEFINE_MUTEX(btrace_mutex);
+ struct trace_bprintk_fmt {
+ 	struct list_head list;
+ 	const char *fmt;
++	bool tracepoint_str;
  };
  
- module_platform_driver(bq257xx_reg_driver);
+ static inline struct trace_bprintk_fmt *lookup_format(const char *fmt)
+@@ -73,8 +74,9 @@ void hold_module_trace_bprintk_format(const char **start, const char **end)
+ 		if (tb_fmt) {
+ 			fmt = kstrdup(*iter, GFP_KERNEL);
+ 			if (fmt) {
+-				list_add_tail(&tb_fmt->list, &trace_bprintk_fmt_list);
+ 				tb_fmt->fmt = fmt;
++				tb_fmt->tracepoint_str = false;
++				list_add_tail(&tb_fmt->list, &trace_bprintk_fmt_list);
+ 			} else
+ 				kfree(tb_fmt);
+ 		}
+@@ -84,6 +86,39 @@ void hold_module_trace_bprintk_format(const char **start, const char **end)
+ 	mutex_unlock(&btrace_mutex);
+ }
+ 
++static void hold_module_tracepoint_str(const char **start, const char **end)
++{
++	const char **iter;
++	char *str;
++
++	mutex_lock(&btrace_mutex);
++	for (iter = start; iter < end; iter++) {
++		struct trace_bprintk_fmt *tb_fmt = lookup_format(*iter);
++
++		if (tb_fmt) {
++			if (!IS_ERR(tb_fmt)) {
++				tb_fmt->tracepoint_str = true;
++				*iter = tb_fmt->fmt;
++			}
++			continue;
++		}
++
++		str = NULL;
++		tb_fmt = kmalloc_obj(*tb_fmt);
++		if (tb_fmt) {
++			str = kstrdup(*iter, GFP_KERNEL);
++			if (str) {
++				tb_fmt->fmt = str;
++				tb_fmt->tracepoint_str = true;
++				list_add_tail(&tb_fmt->list, &trace_bprintk_fmt_list);
++			} else
++				kfree(tb_fmt);
++		}
++		*iter = str;
++	}
++	mutex_unlock(&btrace_mutex);
++}
++
+ static int module_trace_bprintk_format_notify(struct notifier_block *self,
+ 		unsigned long val, void *data)
+ {
+@@ -95,6 +130,13 @@ static int module_trace_bprintk_format_notify(struct notifier_block *self,
+ 		if (val == MODULE_STATE_COMING)
+ 			hold_module_trace_bprintk_format(start, end);
+ 	}
++	if (mod->num_tracepoint_str) {
++		const char **start = mod->tracepoint_str_start;
++		const char **end = start + mod->num_tracepoint_str;
++
++		if (val == MODULE_STATE_COMING)
++			hold_module_tracepoint_str(start, end);
++	}
+ 	return NOTIFY_OK;
+ }
+ 
+@@ -259,7 +301,24 @@ bool trace_is_tracepoint_string(const char *str)
+ 		if (str == *ptr)
+ 			return true;
+ 	}
++#ifdef CONFIG_MODULES
++	{
++		struct trace_bprintk_fmt *p;
++		bool found = false;
++
++		mutex_lock(&btrace_mutex);
++		list_for_each_entry(p, &trace_bprintk_fmt_list, list) {
++			if (p->tracepoint_str && str == p->fmt) {
++				found = true;
++				break;
++			}
++		}
++		mutex_unlock(&btrace_mutex);
++		return found;
++	}
++#else
+ 	return false;
++#endif
+ }
+ 
+ static const char **find_next(void *v, loff_t *pos)
+-- 
+2.43.0
+
+
