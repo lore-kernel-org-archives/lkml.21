@@ -1,171 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.84.0
-ARC-Seal: i=3; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797314575;
-	b=QMp+2avUYR8LvUoyByX42D69tr0rUFaNlhr5LhG6aeCgtIxp1niieFwY14MzwqALdCvu
-	 DnrzDnF/qdyLmlkUwM1ubWelyxbdbUqUlm4N12j35DH8jMJDeqksMa7rhf6yRb6WqlkQm
-	 yQRY7HHfnvuYsNWVLwR/lYn5HhB00EomHG6Y2gR1G4ykLdLpKsIpv7W67P0nx8vD33u05
-	 LBwyEqdsc8ElTEYNnDkRsAQ2lwt5HCsEwR/+e1oJk7Q9b3DKTlX59MKRkOkvyYKQXrdCy
-	 SfIhb37q9n+KXc+kuTClz1yGoAcJ3yxkk10lst6tYdhJY/LYnSK04oGbgfM4MZ4RX7A==
-ARC-Message-Signature: i=3; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797314575;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:
-	 DKIM-Signature:Received:Received:From:To:CC:Subject:Thread-Topic:
-	 Thread-Index:Date:Message-ID:References:In-Reply-To:Accept-Language:
-	 Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 Authentication-Results-Original:x-ms-traffictypediagnostic:
-	 client-request-id:request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 x-checkrecipientrouted:nodisclaimer:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam-Untrusted:
-	 X-Microsoft-Antispam-Message-Info-Original:
-	 X-Forefront-Antispam-Report-Untrusted:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:
-	 X-Exchange-RoutingPolicyChecked:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped:
-	 X-EOPAttributedMessage:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStripped:
-	 X-MS-PublicTrafficType:X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=msOsuMQgVoP2rd7hZ0qRUf084qIMeBUnQO9bkkGyWto=;
-	b=FV1IKdFVzffFR1+s3IkjOaAY7zGDxPiLNTb6KA8XA2boiG7eXSKQoZ5qfjaEEHbqpIHJ
-	 lmMOKN+X24IhzPoKwO3QVb7nP9nRNRE9/zklVHhdWxoMwI43PEWOp3ksTZ1Uh+pF4tRJY
-	 IXSYrrugVC7rcHPZsKsPwFSAkPnnaVQyCXJRgCCsSolWhyjqP/+7eXjlhkS8hb1I/WyOl
-	 JsBo6LeYFHRyOCoVsxzu9+wK2A0t2LwWro8KfDgPf9VjB4fqROKRyDgNaURBMEeffX0t4
-	 ng4egqnQ+xEprad4xpcfWWgVrgD5HTagvIq7Elz2ubmHBXfy2IipQYQS36bt9ky8sRw==
-ARC-Authentication-Results: i=3; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b="b8/1At5J";
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b="b8/1At5J";
-	arc=pass header.oldest-pass=2 smtp.remote-ip=52.101.84.0
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010000.outbound.protection.outlook.com [52.101.84.0])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=150.107.74.76
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797314748;
+	b=q96ZE7BAA5FL5vYPRl46z3FCS8ZJJ673ygTVOOxFc0t+8V4Y16WsbD5bz1vETgNPT3wh
+	 WaouAJYYgpAgzw7iq/UnLiRnBKoPByXAoggHutucmKlvyMhUqHGm8VUlIPuwDPBOfZa/w
+	 5Xoo4uIdnCSCui0efwOvp/PqAT/An/zeak4wxBcrtlPrm6WRLzMLbfe3UGe1RyXtHC2Y9
+	 x3Ho+VtfKRgzu4TJ4Ryw8cwshJW1wF0ceSVNB5je5n39pt3ot12EJ4S6fuXPOmvWDxa36
+	 NQ3cpA6M34GN2Ug5h5gbmZGQYraBTPncsBzDAw7E+SXKlNTiEJzZFr+y0v5/2iF+GyA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797314748;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=3hPXbcbGa5HTi7VcsiFreANsdEavr1HonulEC4hWnZs=;
+	b=gVksuqH2raNVd55ydxxOOKEBdqq4aiCzHUbaErBILFkrWBDRjq6fCY4Mbk8aUd3cCD+7
+	 6IBXaHCAN67SmSd0s2d56bqqTGU0z+1w+DIDzluP1h/ZWUriYC2HRfXnKQbJqB2jc/Q04
+	 y5jdtl7Kzes3sGfpQL45LCwSTYAq+HjjAD1z3/onlM4LMX3t47O585sZr1E1mFA+loI5d
+	 KK8Ym45Ln7F4W+Vv6sjOOKmFrZn6s0CLPjQq+LYXue7aaqRw+63776wKd9HvioU9bmIVx
+	 fWeg2zciLGmkirtil+LYhbl2aBnZTP0vkN5rIJNCTaOWqMfNAe8+Rlw/2mS4bIaxd2A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=gibson.dropbear.id.au;
+	spf=pass smtp.mailfrom=gandalf.ozlabs.org;
+	dkim=pass header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=OcH86xV4;
+	arc=none smtp.remote-ip=150.107.74.76
+Received: from mail.ozlabs.org (gandalf.ozlabs.org [150.107.74.76])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27882606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:02:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27882606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3A08606A31F;
+	Tue, 15 Dec 2026 06:05:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E3A08606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gibson.dropbear.id.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gandalf.ozlabs.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=b8/1At5J;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=selector1 header.b=b8/1At5J
-ARC-Seal: i=2; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=pass;
- b=k8yeVKJp3PVCn7EGHg1z48U4znrKfVNQIneo0tGl3L+ERy/YDDZqRzzXG9nqB/C7dH1r8MNCE4W5EKouGzwgFaF6EszZ7LSLgdWaOtD30DKB1jIMY3+kYmKDh9l8aBPycsQY+FW/NeDowDzgT9mjvL0SJq3YBx8QJ5XbPX0usGHjs2s/NCnO0siLyPjiupsuOk7vP8CZVQ3oKmhX0QxyNpFMQIAbaSi2B2askcMz1zNNdD6tNoVi5QqCj/SJVZS+tCzCNCz3LJGvqM5uPmO6gT9wj0VRfRGGTxOBYDY5+U7kYII/FZYQoVNMQEh+65EIWbgLjGov8y+6q/ehSbOYHg==
-ARC-Message-Signature: i=2; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=msOsuMQgVoP2rd7hZ0qRUf084qIMeBUnQO9bkkGyWto=;
- b=bFbfqyV0aWcrF0heIIrC1FE4NSoeU7u14o/NtvRVB8PYtOlgPqgij1WEuKlf1rhRefM3ICCGAwQ4WoXCwFZ9wp0qTI55mCe13gAfH+bOm/Fg4gabaSP9d5vxk4iF7aE0g7nKepyoeSwsK4qVWniAkWEorVHIgkpmofUZobaODDwAH5bSeed+MMQRkdik/0tKNCtPPUe6hEhudCJ3CCMPhIb+MQvn6aDZVSz68NkP5S2cLqZ0viYcj9Htlf1s03k5oMuYdGwdz/v6CdvimghowrsH7PrZyWTUrtgqPui6hoUOBw0llKbMsq9eiNNQaFZDrsKIHZCl15f2RCwJ7UTEEQ==
-ARC-Authentication-Results: i=2; mx.microsoft.com 1; spf=pass (sender ip is
- 4.158.2.129) smtp.rcpttodomain=kernel.org smtp.mailfrom=arm.com; dmarc=pass
- (p=none sp=none pct=100) action=none header.from=arm.com; dkim=pass
- (signature was verified) header.d=arm.com; arc=pass (0 oda=1 ltdi=1
- spf=[1,1,smtp.mailfrom=arm.com] dkim=[1,1,header.d=arm.com]
- dmarc=[1,1,header.from=arm.com])
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=msOsuMQgVoP2rd7hZ0qRUf084qIMeBUnQO9bkkGyWto=;
- b=b8/1At5J5WnXYnlXGrh0CMatpfnPVrPiAIpoRPsykd12I/rpV/t0yz2B+onEpzCJ+Iekp3vs/R42gvX0150cLv5FpuCdmhVTzMwR5P1P93jLq+hiBJejd3g5pEY/Pp06miKbm4YRfC2dM8wK0K6pocJR084L6C4GiZSxPZ0pYFE=
-Received: from DU7P189CA0001.EURP189.PROD.OUTLOOK.COM (2603:10a6:10:552::27)
- by AS2PR08MB8880.eurprd08.prod.outlook.com (2603:10a6:20b:5f7::7) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 06:02:45 +0000
-Received: from DB1PEPF000509E4.eurprd03.prod.outlook.com
- (2603:10a6:10:552:cafe::3a) by DU7P189CA0001.outlook.office365.com
- (2603:10a6:10:552::27) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
- 15 Dec 2026 06:02:45 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 4.158.2.129) smtp.mailfrom=arm.com; dkim=pass (signature was verified)
- header.d=arm.com;dmarc=pass action=none header.from=arm.com;
-Received-SPF: Pass (protection.outlook.com: domain of arm.com designates
- 4.158.2.129 as permitted sender) receiver=protection.outlook.com;
- client-ip=4.158.2.129; helo=outbound-uk1.az.dlp.m.darktrace.com; pr=C
-Received: from outbound-uk1.az.dlp.m.darktrace.com (4.158.2.129) by
- DB1PEPF000509E4.mail.protection.outlook.com (10.167.242.54) with Microsoft
- SMTP Server (version=TLS1_3, cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.6
- via Frontend Transport; Tue, 15 Dec 2026 06:02:44 +0000
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=czpufPfku77HAqNUnWfeKQdi92kjvzi2LrW6puZJdKO7A2uG9rEMZWY6IjjSON+jWhXmdYEL4M8Con0xcyTRoIlQ1FoQ9d/lBOJ2JtpLcY98lfGJ8pdbUU+aH5harZ+VxHs74ZDHHSPyBoxds63AUbKonT/2RWLXsVrKsbriW+3Hy3lcYDMqIZTpsYUpdioqu5Blo5gxp+oYD8U2GmEHumTuux/txocS1YznPFyp+bykzNOdqnVVIGCq7oxX9w3Poi47O+kGNWT23Ti0syYgX1Zt8QYHoE9HWxPXov64sBD8cjuljN6RSyBfOVx8MEs+SIKHcU8l5BS/R1EHokL9Hg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=msOsuMQgVoP2rd7hZ0qRUf084qIMeBUnQO9bkkGyWto=;
- b=wV92JJLNLIYW98sVyTUgTYlKRIZ/WwCQ6em1pB4gEzQ4omSWrBnzvRiVN00Aw39D39serUYFhaL5M2spbxH4RD9qMfKvIgqiOFOhY41tTbUjr6uVu2EvR0maZLb8rR7EGt5TNE4wuSNMrgnhpvIXUczfYWeAQd95549TQqhpCkOkkLFUkjtNT9Ij/YYlfpTHtnmnojLOzsvAH9JUJhv3uydX7Uhom3fOiUREk6uaN8F7x6Xw5RcslEJ5YZgl0TkVI6+exxjXUQai5EA7OredMitnorUBPwWMDbk8cKyIvYy6aynLoHcB6NxfbWKclhnQgf50Fa97eIrbjdLfBFXh3Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=arm.com; dmarc=pass action=none header.from=arm.com; dkim=pass
- header.d=arm.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=arm.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=msOsuMQgVoP2rd7hZ0qRUf084qIMeBUnQO9bkkGyWto=;
- b=b8/1At5J5WnXYnlXGrh0CMatpfnPVrPiAIpoRPsykd12I/rpV/t0yz2B+onEpzCJ+Iekp3vs/R42gvX0150cLv5FpuCdmhVTzMwR5P1P93jLq+hiBJejd3g5pEY/Pp06miKbm4YRfC2dM8wK0K6pocJR084L6C4GiZSxPZ0pYFE=
-Received: from AS2PR08MB9786.eurprd08.prod.outlook.com (2603:10a6:20b:605::22)
- by PAWPR08MB8815.eurprd08.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 06:02:07 +0000
-Received: from AS2PR08MB9786.eurprd08.prod.outlook.com
- ([fe80::d721:dfdb:2f83:155]) by AS2PR08MB9786.eurprd08.prod.outlook.com
- ([fe80::d721:dfdb:2f83:155%6]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 06:02:07 +0000
-From: Justin He <Justin.He@arm.com>
-To: Marc Zyngier <maz@kernel.org>
-CC: Oliver Upton <oupton@kernel.org>, nd <nd@arm.com>, Sascha Bischoff
-	<Sascha.Bischoff@arm.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>, Joey
- Gouly <Joey.Gouly@arm.com>, Suzuki Poulose <Suzuki.Poulose@arm.com>, Zenghui
- Yu <yuzenghui@huawei.com>, Fuad Tabba <fuad.tabba@linux.dev>, Steffen Eiden
-	<seiden@linux.ibm.com>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	"linux-arm-kernel@lists.infradead.org"
-	<linux-arm-kernel@lists.infradead.org>, "kvmarm@lists.linux.dev"
-	<kvmarm@lists.linux.dev>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "linux-rt-devel@lists.linux.dev"
-	<linux-rt-devel@lists.linux.dev>
-Subject: RE: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a
- separate lockdep class
-Thread-Topic: [PATCH v3 1/3] KVM: arm64: Give the host timer interrupts a
- separate lockdep class
-Thread-Index: AQHdiulcvCoTgiFMnEqQXKb1OSbIw7dbGfoAgAC3vzCAARfhgIAAsKQA
-Date: Tue, 15 Dec 2026 06:02:07 +0000
-Message-ID:
- <AS2PR08MB97869EA200D80B59F3939235F75F2@AS2PR08MB9786.eurprd08.prod.outlook.com>
-References: <20261213100043.741587-1-justin.he@arm.com>
-	<20261213100043.741587-2-justin.he@arm.com>	<878q1tnqd1.wl-maz@kernel.org>
-	<AS2PR08MB9786959E3B6B9B8D24187B4FF7502@AS2PR08MB9786.eurprd08.prod.outlook.com>
- <86fqvzvfii.wl-maz@kernel.org>
-In-Reply-To: <86fqvzvfii.wl-maz@kernel.org>
-Accept-Language: en-US, zh-CN
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-Authentication-Results-Original: mx.microsoft.com 1; dkim=none (message not
- signed) header.d=none;dmarc=none action=none header.from=arm.com;
-x-ms-traffictypediagnostic:
-	AS2PR08MB9786:EE_|PAWPR08MB8815:EE_|DB1PEPF000509E4:EE_|AS2PR08MB8880:EE_
-client-request-id: 83887283-fb48-45cb-b0f0-f042aee4f02f
-request-id: 514a11b7-bd33-4884-91a1-08df5a70f317
-X-MS-Office365-Filtering-Correlation-Id: 744e37b5-cdf9-4de0-01c1-08df5a7109ac
-x-checkrecipientrouted: true
-nodisclaimer: true
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam-Untrusted:
- BCL:0;ARA:13230040|366016|23010399003|376014|7416014|1800799024|56012099006|11063799006|4143699003|261009223027099003|6133799003|38070700021|22082099003|18002099003|261026121527099003|261028144727099003|261026140227099003|261102123227099003|261022075727099003|261022105027099003|261021123027099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info-Original:
- jJ8opvUsA/mgnIZjRvjC4kYOWLmtIuo3RhUVRqHckaHCPiZtcBNlvmAgj97+PUcndTwbBsHT3xlPoX7fazvqpXb0AOpLUmDYvgcVf0M0LOmJqt1ktsDXYdIURTZsdZcDz8KTl5ixGRdpWAjNg7xu11jbGuZlxw08kDh8V6KLePz6YqpqLjaZaJY0bbAEufO4ezFqRHbxBTyjaPTE/00CGPNvx+gxQPOHL0X8TruLEv8RVGy8oeeZkpeTUjLzMlU99SlQEvdEFuHOURkegRkgcN+NzUDhbXdA/lhfLCEwYNRoHa9/DFWMH9zOkfUtWoafbg6CC7QAKsz21kJ6asXZYKwbsRwmiiOasWORdy36ECq63WbmtF+GwMsfy/gGNhdy9hfggaYtSsQNlwi0D3s88b04jlCT07NtAgbY2ie7vSOXyUej9FpUtzzmquftoIGnkxnddvDh44BFyUFXDjinOJiVhfUQpWkSVHzNJpie098skk8Hin+9HHW37X3Vn7Z8GKqhocJpHu9WozqQWDRwQtJ1XU+SGGcsuHG+zrIp1vqUdd1XWBrVpCkQTuiCq2cXBd3jzLtFlXYx0cKvxSXteE5++C0ZgMXNg/dlGmTkinkgYPOuaSvZotnfK5pmYtzY0fvQxV3Cvf6kH5XmnaRC/s3CY9X3xI9fly52DXxS4W6WGMXwy4CKtsIkr5Yyi9pzY4Jhvr5L6mX1jUNqp4Wj3cbutTYinZXhvF4jV0UlUfY=
-X-Forefront-Antispam-Report-Untrusted:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(376014)(7416014)(1800799024)(56012099006)(11063799006)(4143699003)(261009223027099003)(6133799003)(38070700021)(22082099003)(18002099003)(261026121527099003)(261028144727099003)(261026140227099003)(261102123227099003)(261022075727099003)(261022105027099003)(261021123027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=OcH86xV4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=gibson.dropbear.id.au; s=202612; t=1797314746;
+	bh=3hPXbcbGa5HTi7VcsiFreANsdEavr1HonulEC4hWnZs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=OcH86xV4qA71J9POiY8vWvSA752wlEmHRl60onswZ4HpVbebnyG/Icd7mmxjmPmvR
+	 Bd7I6pQIhbpmMiknB1Pds/rkKoCZT2phYbbPnCTzps59hvOqS9ZKiF80/NLJuPzdEC
+	 32tBuNXO2NBpctS41ij2H3ToPuQsePEYRiU/FCCzrh6rUE9YxIDuglImDZvO00DFiQ
+	 IhVDeLIJNhMUrqUQqtyFhJLVQTBT2gpAkQHEAFoymN4DsUjyl0rStx/PT4jk1J1qwY
+	 vrgk8OPzePiVM6J+VyLwbaWIV1JeYSR3o8ez7oFcFOf16e/rKbqWVAgbM4wD4Gaplv
+	 X7ifrCbFJbE3A==
+Received: by gandalf.ozlabs.org (Postfix, from userid 1007)
+	id 4jpRP62hSNz4wC0; Tue, 15 Dec 2026 17:05:46 +1100 (AEDT)
+Date: Tue, 15 Dec 2026 17:05:42 +1100
+From: David Gibson <david@gibson.dropbear.id.au>
+To: Herve Codina <herve.codina@bootlin.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Kieran Bingham <kieran.bingham@ideasonboard.com>,
+	Frank Li <Frank.Li@nxp.com>, David Lechner <dlechner@baylibre.com>,
+	Ayush Singh <ayush@beagleboard.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	devicetree-compiler@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, devicetree-spec@vger.kernel.org,
+	Hui Pu <hui.pu@gehealthcare.com>,
+	Ian Ray <ian.ray@gehealthcare.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH v4 06/22] dtc: Skip possible FDT_NOP before the root node
+ and before FDT_END tag
+Message-ID: <ayDYtQFfs3CGWVs5@gractus.seuss>
+References: <20261126112239.636284-1-herve.codina@bootlin.com>
+ <20261126112239.636284-7-herve.codina@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -175,185 +75,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Exchange-RoutingPolicyChecked:
- OFKZCGFH2jaALLBa5+KGAmiJeqe/kwGooe5QNxWxvsHSB4E0rl2pjerk56upO7Z96qNtD5FtJ9YUEKHaHRklV0SB1aCltNTYFzRd3kHszf//5gTMbxnQhtwkcS621M+2wUDuIheK91xL4K0ChM7Rp+Y4ygrTFe1hPTnX0No2KudAVS4sv1X8ND/VhrUndATd2JIMXzVOIyaWDAfcBsOn0r+Z+kqp562uHKhS3nJcqsYFZKu5cUUXk+8C8qD5Dl7+lL2OcvUdZIgVEgJHOo4ugDTOW2VfrlylCYqxXZE1K+cuHnNwpOFWBGVBPZ/vUhjs9MFF1IKeoSB39No+cQ9Qwg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR08MB8815
-X-EOPAttributedMessage: 0
-X-MS-Exchange-Transport-CrossTenantHeadersStripped:
- DB1PEPF000509E4.eurprd03.prod.outlook.com
-X-MS-PublicTrafficType: Email
-X-MS-Office365-Filtering-Correlation-Id-Prvs:
-	514a11b7-bd33-4884-91a1-08df5a70f317
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|35042699022|82310400026|36860700016|14060799003|23010399003|1800799024|56012099006|11063799006|4143699003|261009223027099003|6133799003|22082099003|18002099003|261028144727099003|261026121527099003|261022075727099003|261102123227099003|261026140227099003|261021123027099003|261022105027099003|261021121427099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	OriRlPvt9V0APdIvv1I1BoBfOsbbCgP1q4ZcX2X/YlRgqr74dPYAAnpkWh1SQuBf6ZI3i0l1x+RNSe8OqNi1mcNd7NBzM/i8hwFVJPVL14nWjOg8uDEjuiURWyk+h9sT+lQTDCvGq73NoigoZJtQLrZg/ErWXOl0UYfZkTbFJGslRxHrs8c4NmxsQkb8V+tXnzuKk38PyIpXfT7EtskuxGTMdB8JljzMQLNvj0D7TbMR89y/IxibNtRVJKlS4mGeqcJ6It1oCZ1huJQe0yWjlE4DwfZY13qFPy1JGGfNRAoeHrotzNVY0RpQtVvH2xmV46NU1c4dKbEOlBfOEVC7nbgkLbeAkxeFRmh/BejL0R25tp9jPr5xAeyW97RkFXShr7C+KhNQ649k+B9O9zcYOzUgw/bian+R9hubxxbWHBFqXKdbKf7W1/IjGqWtTm7XTWhpcLjz+wMYJTcszhe3xM4c8t8435XpS9JHXw7AihZtHlvuEjhgToWL90AJfTQZ0sS7BK99UJrAY2RWptt/y5J9oFPbP+EDk2TAbIIKmJoWHiTDJ1jts1I5ktR47fK4JX6J08iCKN/tudvzwYqViF8xv4+BlwtqtG4+Jnli8Cltte6/bM7/DouBf9KCjQ6zJEXRBty2fVUDShC65iN3+jMm5BFCuxOk8LbNVv9246T0A9p4qyXKZMBltx9d0cGeWFh+vF4YKxVh/BiqUsfK7w==
-X-Forefront-Antispam-Report:
-	CIP:4.158.2.129;CTRY:GB;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:outbound-uk1.az.dlp.m.darktrace.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(376014)(7416014)(35042699022)(82310400026)(36860700016)(14060799003)(23010399003)(1800799024)(56012099006)(11063799006)(4143699003)(261009223027099003)(6133799003)(22082099003)(18002099003)(261028144727099003)(261026121527099003)(261022075727099003)(261102123227099003)(261026140227099003)(261021123027099003)(261022105027099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	8mPBSV9nGAnMSqMkvfhElg9A/0wnvrpT5NG1NHFp2QH54fzyYNV5wwlu4UUnr7dRaS3FXs7a/hhCEnZ67c7xtCpCYy1nA8OPCELvVRK0Nhh2MmO5Falj+zk0lE/pYYhyz3IabWDMuLGFs7TmKirUPqkpz9qkUJWJ8mEFjAjdU+Lk7b7d9qR9m5w4lr4RgTcAfyZLRSO2erB6gNOowVlMuuLFcQ5t/8YUzwGCKhj6owY5MU+XGJHLAA9HsZcq5+cQcE+T7qqrP0cSUJtEF7TCTxvgeyYwecLUl3FeAa9pa4ISxqpDtzYShQwqibIKVpk78hrOPkgMI/FihP55XrCjQFt2fGBoQdPuMcUhkl48iEFd5HR2LA8wBWh+qzfBJwBWJvUyBHQpQMvDwhRbX+Jpktlmwth8TiFvBf7FHi9yF9FqfpKoeMpl3usHD0W7TpmV
-X-OriginatorOrg: arm.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 06:02:44.8833
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 744e37b5-cdf9-4de0-01c1-08df5a7109ac
-X-MS-Exchange-CrossTenant-Id: f34e5979-57d9-4aaa-ad4d-b122a662184d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=f34e5979-57d9-4aaa-ad4d-b122a662184d;Ip=[4.158.2.129];Helo=[outbound-uk1.az.dlp.m.darktrace.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DB1PEPF000509E4.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS2PR08MB8880
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="fxg2H8PqcN8IBBqz"
+Content-Disposition: inline
+In-Reply-To: <20261126112239.636284-7-herve.codina@bootlin.com>
 
-Hi Marc,
+--fxg2H8PqcN8IBBqz
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-> -----Original Message-----
-> From: Marc Zyngier <maz@kernel.org>
-[...]
-> Which reproducer? I can't see any. If this is something that can be
-> triggered easily, please share such reproducer.
+On Thu, Nov 26, 2026 at 12:22:23PM +0100, Herve Codina wrote:
+> dtc assumes that the root offset (i.e. the first FDT_BEGIN_NODE tag) is
+> present at offset 0 of the structure block.
+>=20
+> This assumption is not correct. FDT_NOP tags can be present at offset 0
+> and this is a legitimate case.
+>=20
+> Also it assumes that the FDT_END tag is present right after the last
+> FDT_END_NODE tag. Here also FDT_NOP tags can be present after the last
+> FDT_END_NODE tag and before the FDT_END tag.
+>=20
+> Handle those possible FDT_NOP tags.
+>=20
+> Signed-off-by: Herve Codina <herve.codina@bootlin.com>
+
+> ---
+>  flattree.c         | 11 ++++++++---
+>  tests/run_tests.sh |  5 +++++
+>  2 files changed, 13 insertions(+), 3 deletions(-)
+>=20
+> diff --git a/flattree.c b/flattree.c
+> index 14546f96..b7d81d60 100644
+> --- a/flattree.c
+> +++ b/flattree.c
+> @@ -909,14 +909,19 @@ struct dt_info *dt_from_blob(const char *fname)
+> =20
+>  	reservelist =3D flat_read_mem_reserve(&memresvbuf);
+> =20
+> -	val =3D flat_read_word(&dtbuf);
+> -
+> +	/* Skip possible FDT_NOP available before the root node */
+> +	do {
+> +		val =3D flat_read_word(&dtbuf);
+> +	} while (val =3D=3D FDT_NOP);
+>  	if (val !=3D FDT_BEGIN_NODE)
+>  		die("Device tree blob doesn't begin with FDT_BEGIN_NODE (begins with 0=
+x%08x)\n", val);
+> =20
+>  	tree =3D unflatten_tree(&dtbuf, &strbuf, "", flags);
+> =20
+> -	val =3D flat_read_word(&dtbuf);
+> +	/* Skip possible FDT_NOP available before FDT_END */
+> +	do {
+> +		val =3D flat_read_word(&dtbuf);
+> +	} while (val =3D=3D FDT_NOP);
+>  	if (val !=3D FDT_END)
+>  		die("Device tree blob doesn't end with FDT_END\n");
+> =20
+> diff --git a/tests/run_tests.sh b/tests/run_tests.sh
+> index 65ea5894..a9be92a9 100755
+> --- a/tests/run_tests.sh
+> +++ b/tests/run_tests.sh
+> @@ -597,6 +597,11 @@ dtc_tests () {
+>      tree1_tests_rw dtc_tree1.test.dtb
+>      run_test dtbs_equal_ordered dtc_tree1.test.dtb test_tree1.dtb
+> =20
+> +    # Check that FDT_NOP are well skipped and not present in the generat=
+ed dtb
+
+Nit: either s/well/correctly/ or drop it entirely, "well skipped"
+reads strangely in English.
+
+> +    run_test nopulate dtc_tree1.test.dtb
+> +    run_dtc_test -I dtb -O dtb -o dtc_out_noppy.dtc_tree1.test.dtb  nopp=
+y.dtc_tree1.test.dtb
+> +    run_test dtbs_equal_ordered --noskip-nop dtc_out_noppy.dtc_tree1.tes=
+t.dtb dtc_tree1.test.dtb
+> +
+>      run_dtc_test -I dts -O dtb -o dtc_escapes.test.dtb "$SRCDIR/propname=
+_escapes.dts"
+>      run_test propname_escapes dtc_escapes.test.dtb
+> =20
+> --=20
+> 2.56.1
+>=20
 >=20
 
-Sure, here it is (on a GICv5 FVP with CONFIG_PROVE_LOCKING=3Dy):
+--=20
+David Gibson (he or they)	| I'll have my music baroque, and my code
+david AT gibson.dropbear.id.au	| minimalist, thank you, not the other way
+				| around.
+http://www.ozlabs.org/~dgibson
 
-1. Loaded the module below against a movable SPI (e.g. the pl011 UART IRQ)
-   to register an affinity notifier and toggle its affinity between CPUs
-   0 and 1, recording irq_desc_lock_class -> p->pi_lock -> rq->__lock.
-2. Ran the KVM vgic_v5 selftest pinned to CPU 0 alongside a busy loop
-   (e.g. `taskset 1 sh -c 'while :; do :; done' & taskset 1 ./vgic_v5`)
-   so kvm_sched_out() -> kvm_timer_vcpu_put() close the cycle.
+--fxg2H8PqcN8IBBqz
+Content-Type: application/pgp-signature; name=signature.asc
 
---- affnotify_test.c ---
-// SPDX-License-Identifier: GPL-2.0
-#include <linux/cpumask.h>
-#include <linux/interrupt.h>
-#include <linux/module.h>
+-----BEGIN PGP SIGNATURE-----
 
-#include <linux/workqueue.h>
+iQIzBAABCgAdFiEEO+dNsU4E3yXUXRK2zQJF27ox2GcFAmsg2LUACgkQzQJF27ox
+2GeMsw//Wu7uIN08dYm9tlFj8KOuizkFMWzHCrkUCTxEuCDArqqzPd2kXSGNlPZq
+MmGiDoNiGAuVU0D0GKERCn3n7M3GH3v9MJjR9BSfpuY82ies56Nl1/az29aPCNQ1
+qiMSLoWfybgQuqgZoSc5k4qhf52m0E3kfux5Z1rvt9acFb3aKhaBL8pGZzykgKRQ
+vZ8UuY2yJYw/8XaBSUOxg+edOJzidGgWJLOWWvllYKadUosBBO4ydAOrYss3TozE
+2wxZSOMM6hYxkzzm/22xlAMdUUr2xuofRoqqJ3UZoJtV8eKnLTtHeBZ+52SOL3Gu
+QjlQ9ErUVVmbQNkLJsQrr4KyDl1tVU4WFrs9gjp5udhmhOghzQlof1/L93C+yoAf
+gMa5rexN9dmhj/JXAM+BX7WjCNRgIFk6v4WTqFPDEa432IOPdgfiAcbRtEztmlUi
+Zb5XNEVQ5NZBDW+cjaV/ESHIqVXKZf8/DW5D99K9AwRBsqLNRtKLyfQcgR/6ja4u
+YjrRQY1FoymLrXhh2++1jjUGDBccUiGZtejfO2E3CWfGAt5bSdUYDszYkbstbaqV
+xg004L83yDm163jRtz8esDSnuE58G/AHcLp9Pz/CHlJ4tsc0G+4xpajeXBBUOO9Z
+n+G1k8Cg9pLfhH8XpjJO9pdG/JXcoGd01Uc7xjRGElupY3c68D8=
+=ukAY
+-----END PGP SIGNATURE-----
 
-static int irq =3D -1;
-module_param(irq, int, 0444);
-
-static void affnotify_notify(struct irq_affinity_notify *n, const cpumask_t=
- *m)
-{
-}
-
-static void affnotify_release(struct kref *ref)
-{
-}
-
-static struct irq_affinity_notify affnotify =3D {
-	.notify =3D affnotify_notify,
-	.release =3D affnotify_release,
-};
-
-static int __init affnotify_init(void)
-{
-	int i, ret;
-
-	if (irq < 0)
-		return -EINVAL;
-
-	ret =3D irq_set_affinity_notifier(irq, &affnotify);
-	if (ret)
-		return ret;
-
-	for (i =3D 0; i < 4; i++) {
-		irq_set_affinity(irq, cpumask_of(i % 2));
-		flush_work(&affnotify.work);
-	}
-	return 0;
-}
-
-static void __exit affnotify_exit(void)
-{
-	irq_set_affinity_notifier(irq, NULL);
-}
-
-module_init(affnotify_init);
-module_exit(affnotify_exit);
-MODULE_LICENSE("GPL");
----
-
-> >
-> > > > notifier work under its descriptor lock, closing this cycle in lock=
-dep:
-> > > >
-> > > >   rq->__lock -> desc->lock -> pool->lock -> p->pi_lock -> rq->__loc=
-k
-> > > >
-> > > > The timer PPIs have fixed affinity and no IRQ thread to wake. Give =
-them
-> > > > their own lockdep class in kvm_irq_init().
-> > >
-> > > Honestly, this commit message makes no sense. What is the relationshi=
-p
-> > > between taking the PPI desc_lock to clear the active state and some
-> > > random device IRQ changing affinity?
-> >
-> > On sched-out, KVM takes the timer PPI's desc->lock while holding
-> > rq->__lock. When the UART IRQ changes affinity, the IRQ core queues
-> > notifier work while holding the UART IRQ's desc->lock. Queuing the
-> > work can wake a worker and take p->pi_lock.
->=20
-> Again: how are the two related? Why is the pi_lock problematic here?
->=20
-
-Both descriptors share irq_desc_lock_class. Changing the UART IRQ's
-affinity queues notifier work under desc->lock, and __queue_work() ->
-try_to_wake_up() takes p->pi_lock (which already nests above rq->__lock
-from wake_up_new_task()). KVM taking the timer PPI's desc->lock under
-rq->__lock on sched-out closes the cycle in lockdep.
-
-> >
-> > The two descriptor locks share the same class (irq_desc_lock_class).
-> > So lockdep combines the two paths and sees a cycle through
-> > p->pi_lock back to rq->__lock. The timer PPI has fixed affinity,
-> > so it can't trigger that notifier.
-> >
-> > > Why is it something that needs to
-> > > change in the KVM subsystem? Why aren't other GIC implementations
-> > > affected?
-> > >
-> >
-> > Only the GICv5 path clears the host timer PPIs' active state in
-> > kvm_timer_vcpu_put(). At that point the scheduler still holds
-> > rq->__lock. On earlier GICs, KVM updates the active state on
-> > sched-in, after finish_lock_switch() drops rq->__lock.
->=20
-> Why can't GICv5 be moved to the exact same model?
-
-It can. I'll drop the lockdep class patch.
-
-Host timer PPIs are not used by the host itself, and timer_save_state()
-already disables the timers on put, so we can drop the two
-set_timer_irq_phys_active(..., false) calls from kvm_timer_vcpu_put().
-
-The only path that relies on them being unmasked is switching to a
-GICv3-on-GICv5 guest: timer_irq_set_irqchip_state() passes
-IRQCHIP_STATE_ACTIVE through to the parent, which updates the active
-bit but leaves the PPI masked. Calling irq_chip_unmask_parent() on that
-passthrough path after restoring the active state handles it.
-
->=20
-> >
-> > KVM already knows which PPIs it uses for the timers. Giving them
-> > a separate lock class in kvm_irq_init() leaves all other per-CPU
-> > IRQs alone.
->=20
-> To me, this looks like papering over a more fundamental problem. What
-> if we have interrupts that are not PPIs that need affinity update,
-> such as (oh wait!) the doorbells?
-
-That's what patch 3 is for: keeping the vPE non-resident while IN_WFI
-is set preserves the doorbell request across preemption, so a sched-out
-after migration during WFI returns early without calling
-irq_set_affinity() under rq->__lock.
-
-What do you think?
-
-
-___=A0
-Best Regards,
-Jia He (Justin)
+--fxg2H8PqcN8IBBqz--
