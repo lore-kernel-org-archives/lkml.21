@@ -1,81 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347269;
-	b=vhUciU2bwqETdHwQ/jfJXaaOn4Etk1vXQB/56Fd/WccprSsyqDPnrjXzCHMgKjDXEmMm
-	 v3gIme+ibadKWm7n4RciTjTMXkP7N/vy9ub5oi9zG904lNel/rtX88w/dzi4lzyCuWxZ2
-	 AKqfsM26TFEnfck+BEvu5LKKz8hcQAzVkDI7U6TE/eC4rI7WcsJDPR88B1I/cy0Jm6kKF
-	 9Qc0has0a0yfU/99o4CG5LtgQKkBQdYj05l0MVJcLR9B/ywC5g57oi3atJJ0Czqr96356
-	 F06OGTNDSOeLvPjJNTnm+g/BhuPK9rrW9On1p7C89Xtm05I8DtTowKZrknfklLq/Hmg==
+	t=1797347283;
+	b=IfLz6be78LcQsi6+oIhkNKNNtbgCtmHI5ZCPgPeox+aIYiRoJsUMnj0hkjBRp8/2p/Pl
+	 6EEIforrp1BFEX7ZAkidHEKnv7KtoXOjG+q9wKVVlPXCuy/c9evXW62YBaH/I0VOWy8MT
+	 uRXVzk5BMNv2QAME0denVA44b/2CoHmJvxsNnOPoy8R3yF7kSUYGW1vt/MzI29uUXf/L6
+	 B/9rmnHeUtNN6E7GsY/sfoQxWjPPP+qXCT4s6uNfmHGekgq/MY8HkylF3lzJe2MKnQwps
+	 YTBiHQczWmFwKDDSskGYBcRY95SthfDyQlPrIHftEYlPnWZmP0E3MNUzUTSdR+lbkjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347269;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=chaBUVVKxqRGmWFtP6PtKvwtQ1X/Q+0ZfgaWhf5kR7c=;
-	b=v1QJi7A/ohb991DYKff6HKgc8FFJdUoNMJllhPgcmmh9U59UbiPbAqNlbTVmNzFd+6+V
-	 rthAurD3XbEqVj+Y+d31A6uDq1flW/1PTas/lXTjigtVbsX26o+Hx0pf3sJvnurCh8I8U
-	 Z8YIgjTlFnbgwmF2ODzuBmMJaUgR3JdDhGuxpYRrh5MS5HHm84XxgW+ZQ974oUyHybGZO
-	 BJNUU5HuQHQ+lLrNfQdNUprRRo1ol2joPRcg8qX+MFq9kTMaoiFFiB6sJX2EK+zRDuUb7
-	 Ns1UMJbQIwmjNzL4ouVqGB52b8UKIQKCOAKcMbk6YRvjXe3nwS64Sg0L5zTOAHISY2Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347283;
+	h=Received:DKIM-Signature:Date:From:To:cc:Subject:Message-ID:
+	 MIME-Version:Content-Type;
+	bh=TlXRz6LAdTss5LA2k/6L7RI2nt8lyTh8kDqZbfsynXI=;
+	b=bfzOpD/m4a0cKonz8PZv4Q8agiHNVX0xP+FqwFYuj077+ClhbOLef91mEXfJOAcb4Yhg
+	 mUjxyn2SPmiJwCGDWD4CnPB0ERS35a++J1ySZbRzzcN9Rd6zWj3kMLLmc5u5eDdJi1X7Z
+	 YA9C2xMXc8VRZGokNZYQGDgkfTtK5Yy7O217t3mtK88v29UcdjHfiSpwBaFCYgTqhe5S/
+	 W+WifmRCZkHE70Q9F86XAg7TUK528wBj1SrGt/U/HY4ImQQXZ1AJax4PZs61BRlm0JDbH
+	 uuX+HYcqRohnQW+oOBVu8g4dk6lTo6m7uhlOMtUNW/lF4+mz7zYLcv/yfk91dHnWf4g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="Q5b/Xt+A";
-	arc=none smtp.remote-ip=148.163.156.1
-Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAL37GIK;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8B1B606A33D;
-	Tue, 15 Dec 2026 15:07:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8B1B606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0E0F606A31F;
+	Tue, 15 Dec 2026 15:08:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Q5b/Xt+A
-Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD0ALb3134661;
-	Tue, 15 Dec 2026 15:07:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=chaBUV
-	VKxqRGmWFtP6PtKvwtQ1X/Q+0ZfgaWhf5kR7c=; b=Q5b/Xt+AwGN8/qA1EubaFb
-	1TXqW8/dAMTToMiYiaXerXG7v9p5tlNDqXLOzO/8Icp84ixmILcaL46EjjGVRCvZ
-	JXMIM3RkDjCNR3Lkk77Q92Ke4FMTV8u3pJTqskqO0MX+Z+cu/tpqbpb3vkvC40JF
-	RqJ3d3vWdVygKhALKyShkFLvyaBGPd+2dLZuGoXnStuSMg98RyyfyDX7vWfZJJ1w
-	t8vmY9cbsOkLb5OuPVz7YB/0cSQkYgmwQTbVGCL5EeEPJeFrFwZPYliAmRZge7s3
-	Za94cKG+UgP+LHh8xgXN8KiviBxETysMhtvUN2Hs/TosjqGTVfVNPGKYWjbBva/A
-	==
-Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemg2xk-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 15:07:46 +0000 (GMT)
-Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
-	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD4L5v1379055;
-	Tue, 15 Dec 2026 15:07:46 GMT
-Received: from smtprelay07.wdc07v.mail.ibm.com ([172.16.1.74])
-	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhjtghr4d-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 15:07:46 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (smtpav04.wdc07v.mail.ibm.com [10.39.53.231])
-	by smtprelay07.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFF7iop26346128
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 15 Dec 2026 15:07:44 GMT
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id BEF625805E;
-	Tue, 15 Dec 2026 15:07:44 +0000 (GMT)
-Received: from smtpav04.wdc07v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 7C94358045;
-	Tue, 15 Dec 2026 15:07:43 +0000 (GMT)
-Received: from [9.61.48.250] (unknown [9.61.48.250])
-	by smtpav04.wdc07v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 15 Dec 2026 15:07:43 +0000 (GMT)
-Message-ID: <de65499e-1b10-4584-9610-ecb4a03b72f7@linux.ibm.com>
-Date: Tue, 15 Dec 2026 10:07:43 -0500
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BAL37GIK
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 31A591F00936;
+	Tue, 15 Dec 2026 15:08:02 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797347282;
+	bh=TlXRz6LAdTss5LA2k/6L7RI2nt8lyTh8kDqZbfsynXI=;
+	h=Date:From:To:cc:Subject;
+	b=BAL37GIKbqV//TCAIrR3cFJAs0lDrEmzuCCGgst32dbJSqoRKxNGjttfs95pB9t1f
+	 Ryei+vZVLlsNoz14vfCt0ZjqfjnyytAcINm7zzjoH46OVc+B1J2AE4Nz3HaR0dUmYO
+	 K9W5BGdlkUfbeb5Rw4D1MxrFtzGLwZClQnacBpDtRhG0xpjM6cA48pLt3GZcOwd5fY
+	 vQVzTyM/i1aYXuE4Ign2QuM1Wi/t1G8MCHffY2y9sgwu2h75ELlv7AC6kzaubNWewy
+	 NDpipyGMP8f2xBUerTI8AVbX81d6uokzIs1CnpgqOsMQHK6AQxy4WTt7T8skJc9zet
+	 86tBrGBXEruPQ==
+Date: Tue, 15 Dec 2026 16:07:59 +0100 (CET)
+From: Jiri Kosina <jikos@kernel.org>
+To: linux-input@vger.kernel.org
+cc: Benjamin Tissoires <bentiss@kernel.org>, linux-kernel@vger.kernel.org, 
+    Peter Hutterer <peter.hutterer@who-t.net>
+Subject: [PATCH] HID: hidraw: wake sleeping readers on HIDIOCREVOKE
+Message-ID: <so9q5764-6425-6762-pqn4-8pp670nr9899@xreary.bet>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,68 +55,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 2/7] s390/vfio-ap: Re-filter the shadow APCB when a
- guest is attached
-To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org, akrowiak@linux.ibm.com,
-        borntraeger@linux.ibm.com, agordeev@linux.ibm.com, gor@linux.ibm.com,
-        hca@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
-        jrossi@linux.ibm.com, stable@vger.kernel.org
-References: <20261211183954.526982-1-jjherne@linux.ibm.com>
- <20261211183954.526982-3-jjherne@linux.ibm.com>
-Content-Language: en-US
-From: Matthew Rosato <mjrosato@linux.ibm.com>
-In-Reply-To: <20261211183954.526982-3-jjherne@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1OSBTYWx0ZWRfXzr5Rvz98mKv+
- b4WJeOOw79m0Kqp2zfluFfoipODvYnBTwB+qb1hiW9BEkDpQAUtm/nEwz/U/ZgUfLZ2s1MTmxYy
- jNeYI0K5l96jrCUTHr/5oGk4TLLxoe4=
-X-Proofpoint-GUID: Oqovko2P8ItpanyHV5h-YFZe8kLpc9Qp
-X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b2157c2 cx=c_pps
- a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
- a=_zktLtGPTbP3E2KA:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=uAbxVGIbfxUO_5tXvNgY:22
- a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=3ACDWcLBB9VNUGnJh7wA:9 a=QEXdDO2ut3YA:10
-X-Proofpoint-ORIG-GUID: Oqovko2P8ItpanyHV5h-YFZe8kLpc9Qp
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1OSBTYWx0ZWRfX2Wxl7zLBXJRn
- NjH0W7xiLkRyp4CwCJcC4vcaHTwF1G1jIxsf9yPJjkF/3NH7kY56ODv7FNh+nMPOIPx0sYJBOQE
- CjNrH5OwAn2/psaVNEesZ4EWSjupAW9DLDXBSnPGoGi4fKIpbC7Li4KRCfxN2tkwDvaZE/m8C3V
- DD14rCvU0LJapE876qWS6SBHtcUoqeux7oQPeV6rZ1wCi4ZpWvPPPTZDSmaz1aoLVCBen/LbpLr
- 0E2oEyIyCzlGXyqtznm9j6tLAlOYxBW3QFdFpI73L/EspK6LaWDlwICHHi+U0fEUAwlhoSFsupr
- XGGwNtWKKv8PZtFf/hKSaqGzpkuMW72qyIm2D9Xt2sLBtZrzAjOuFz2I0uY93q9ShgsXl0vblzR
- AJjNPtH8wjr7A86GfMoj+W2ZVuNbCEFsGaw0f1sSv1l/DfGszOmjHw+1+v9dx/hybNzqFMBFi/z
- 2bfo4x9XHoE+BwF4ThA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- lowpriorityscore=0 clxscore=1015 malwarescore=0 phishscore=0 adultscore=0
- suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150059
+Content-Type: text/plain; charset=US-ASCII
 
-On 12/11/26 1:39 PM, Jason J. Herne wrote:
-> vfio_ap_mdev_set_kvm() pushes matrix_mdev->shadow_apcb to the guest
-> without recomputing it. The shadow APCB is only updated by
-> vfio_ap_mdev_filter_matrix(), which runs when the configuration
-> changes, not when a guest is attached. A queue whose reset was not
-> confirmed during the previous guest's teardown (reset_status is not
-> AP_RESPONSE_NORMAL) can therefore remain in shadow_apcb and be handed,
-> unreset, to the next guest that opens the mdev, breaking guest-to-guest
-> isolation.
-> 
-> Re-run vfio_ap_mdev_filter_matrix() before updating the guest's APCB so
-> a queue that is not passable is never made available to the new guest.
-> 
-> Fixes: 48cae940c31d ("s390/vfio-ap: refresh guest's APCB by filtering AP resources assigned to mdev")
-> Fixes: 51dc562af09d ("s390/vfio-ap: allow hot plug/unplug of AP devices when assigned/unassigned")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
-> Reviewed-by: Anthony Krowiak <akrowiak@linux.ibm.com>
+From: Jiri Kosina <jkosina@suse.com>
 
-Reviewed-by: Matthew Rosato <mjrosato@linux.ibm.com>
+hidraw_revoke() only sets list->revoked. A reader already asleep in 
+hidraw_read_report() is not woken, and its wait loop never looks at the 
+revoked flag. hidraw_report_event() skips revoked lists, so such a reader 
+never gets data either and stays blocked until a signal arrives or the 
+device goes away. poll() waiters likewise are not woken to observe 
+EPOLLERR | EPOLLHUP.
 
+Wake the device wait queue when revoking, and make the wait loop return 
+-ENODEV once the list is revoked. The flag is now accessed locklessly from 
+several contexts, so use READ_ONCE()/WRITE_ONCE().
+
+Fixes: b31c9d9dc343 ("HID: hidraw: add HIDIOCREVOKE ioctl")
+Signed-off-by: Jiri Kosina <jkosina@suse.com>
+---
+ drivers/hid/hidraw.c | 7 +++++--
+ 1 file changed, 5 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/hid/hidraw.c b/drivers/hid/hidraw.c
+index 8615a6a387df..b4eb3efedac7 100644
+--- a/drivers/hid/hidraw.c
++++ b/drivers/hid/hidraw.c
+@@ -41,7 +41,7 @@ static DECLARE_RWSEM(minors_rwsem);
+ 
+ static inline bool hidraw_is_revoked(struct hidraw_list *list)
+ {
+-	return list->revoked;
++	return READ_ONCE(list->revoked);
+ }
+ 
+ static ssize_t hidraw_read_report(struct kiocb *iocb, struct iov_iter *to)
+@@ -435,7 +435,10 @@ static int hidraw_release(struct inode * inode, struct file * file)
+ 
+ static int hidraw_revoke(struct hidraw_list *list)
+ {
+-	list->revoked = true;
++	WRITE_ONCE(list->revoked, true);
++
++	/* kick readers and pollers sleeping on this device */
++	wake_up_interruptible(&list->hidraw->wait);
+ 
+ 	return 0;
+ }
+
+-- 
+Jiri Kosina
+SUSE Labs
 
