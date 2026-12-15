@@ -1,96 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797295130;
-	b=wBTXfnyP5sQVQ22nRVXTEI4hxYVy+wJZoTx7X/fa42BeKv/ZGCM4mHhqYgSuUTxSjcK4
-	 CCSmWt2akiQYATeursGPunJBKNlHuNGlMWzNp9plYqDr1kdT5cyx712lXzCm+EaMRgceL
-	 5dMa1iS9rVUxrzIufWbje+NAteOSG3mpb4J40tzGgj0Xbs1jHJxmN6K1Htt+dT89wEt+g
-	 e7l8T1Fb2OnDAY4CdeXKZOUc+rw3BWojfjYhWpu+B35ToQr679yo5jb9J5udaWRIVthQJ
-	 oxenDJShWfa8BgGGzsh6+VuY8anoLJFuq4hXlrxg/oWD2ZXWSyzhE6xoGvp9/FlKTlA==
+	t=1797295187;
+	b=u+y8/ZjWfLQ71MZPWZZK2u6ZYjQRZH7ofBBDRhI+UgUvmNpSDNqZgZ9+o8R7WSOAvhm9
+	 bd3KKAKIpS97U7PUKyPuAXfWDVOiUnwUJuiFu9G88hMyMqlxT2x2xN2P5D0X16Lcnvmqg
+	 6ipuTcWxfZg7A3PIjbmqFDV8LF1LPxbiKIy/x7d4UwYDEUB5o2EaIsWGIAkYTOahdQQK+
+	 4b4PweoQcwd46NBV60Kuic6le4REUKkjuhunW99F+nQz7WQT++PuKpa31ix3fFFHJTtiw
+	 3t6nPtk57vezoaOpZw0dcjbJGluqVzxzFAVpabHOee9PTQecrtNNOzT9JnJzbcJvH3w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295130;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:X-ME-Received:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=kVK63PF65xemrNecGKbFfNL1X0byKEsO3+oaI3WzfQ0=;
-	b=XyMQO+sKvKY2TBkVNmrwN9uEDps1doiy7AblY3q5KG/fsQAQOz6nue+6fs5DjN9+hi8c
-	 JNWDSTtOBEdQdVJc6GBdvCK1I8mmFoVBlPfdWW44lVCuLHgeSvOLkK6V9wvpIZGO3cRLo
-	 a+CEm5inGwduexo8ZkspBuyOK2eVhOsLyt8cVRF3PkCy+C9s/SYtug7pi4G3MRDQvfXCl
-	 ZKG+fv9TZwBeDkIF/A8IVKbSKifgVKL5jTxDjFJ/SjsF/87aSPqo4tUs5ZaIkiZ+8Dl6W
-	 KDBuRXdnV5pUbJyJNPaHa8BHjeA0LMTIqCq73q8jC3KmUGmtAomSdGdfUipx999Cv1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797295187;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=X9HOM7Bd2fIwevMxWpU61czXTjjIhbP+1mgKBTRhIPc=;
+	b=I+5P3jA9380uCGoJmFZ/f6i4rDa0dsBTst/wlSQuVi8cnIqKYRNiryp5pQYAPg2paVm0
+	 qvFzdmpQ8Tvekew7cCMG6le0hoZH/TdAAJ6hi7K2l9s61FBhRnarUjoNueefuT1pgxdNC
+	 uoDUo4H/aoCaijJI8kQJKKyAbm3w6T0hFbBN473W/kK2Bzjeu0ce4g1+IJ3m+QztUe0Ji
+	 qTw1adXf+fCIdtTSzDEoaQycW9jJzhPuAV99w9RWnN8PKYU8srBuo2QemWGYANhoBnpYf
+	 3keJMESTNEa0iA53Xhc8nblmarBUu0IUMycmueNuRCN2h2PBpD3cOqVDEw+X6xi0KLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ihYHcCnN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gML76qau;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AF5C6606A321;
-	Tue, 15 Dec 2026 00:38:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12750606A31D;
+	Tue, 15 Dec 2026 00:39:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ihYHcCnN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C9E431F01565;
-	Tue, 15 Dec 2026 00:38:49 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gML76qau
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEE651F00936;
+	Tue, 15 Dec 2026 00:39:45 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797295130;
-	bh=kVK63PF65xemrNecGKbFfNL1X0byKEsO3+oaI3WzfQ0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ihYHcCnND4f1EV3+aA/I5PvHP5Ts5J3+45EPs6rwvQJjdhFAxdul/ZRt9pS8h3vXb
-	 4vofOC8w7yaIJ209UlNOyDMIZDGLX34L1esmefAqH2vU5B66G39vlhNcKNG0QilCuk
-	 jj8rpNXg1UMtlvu3QoMkbzr3DmePvd0CpbW3yj9vH/QVyj6/gkal+enHvVFzC1MSEV
-	 nT1lv9lmzwwCtJ2yLxnfWvWd7lw5ZGdqoLZT9wn54Ud19i/QbdlVEFS+IbWodkRUjL
-	 CgLTOfMb2NYBnTLm+fXXXKrqbNJ4cxz35UUH69fUnP2clrHVpvaVFvQQlPsqsz2ujl
-	 Ega5o0AB9iiwA==
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfauth.phl.internal (Postfix) with ESMTP id 1D551F40066;
-	Mon, 14 Dec 2026 19:38:49 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-02.internal (MEProxy); Mon, 14 Dec 2026 19:38:49 -0500
-X-ME-Sender: <xms:GYwga8D3Ecfewy-Cl7dgsVumxi6-CmLr7k0HIiZ8yt78J1jn-Opr1g>
-    <xme:GYwga2ezM9ALxAx-q7XnI9Nmi-BSzwyoUKqjy9MGPTc7AgOuS0-zW5qC0V1qrYln_
-    FuBiDhhXF3JnWSGEqmTPYrFHcep_3hMSUOyrl6Tm3dTYIbzBd1y3qM>
-X-ME-Received: <xmr:GYwga2z2y-Nejy-ArnRSPZBN2uyfW8_GpEludV3an8iIms-UOXE1Y4GKXNBISYEP76j_myJw9ynhxZhbVI49bB8S742XbQuK>
-X-ME-Proxy-Cause: dmFkZTEJMTOv07GniRiwtMiQg8HbJUylJPvSDBasB9AmKCHRd3Dm0YBTfgt7O7UnxGixdm
-    7uqPLXtDId8N1CbWT03H19mJBsUzTrDC9NXi9bKQlLyWczhSKkj19CqSBVjBXIMVDkgZOM
-    g7wYT4CAz6bJRec2SX0pSqbi/H7930m7foU/OhPs7hj8Nrv1xKaTgk4bBwkmuHKy7jeGrR
-    gAPNES+Ig6KewxkT9nRgsLXC7j6z/xWhIlJgEitwyqflc4iHKQ4+Qq0f8y1EDY+7enXmjv
-    5I0fWcxRi7YEJMJxkgd356Wlrz7kO3qXQDWWma/vlOQO6KOOjHYffYTOINC4JE2SV3UqWB
-    gbLk8WoTDpVjSjLfaHroElY9K0Q3ibR6dhSV2gMR9NEI7MWN35YJE/7LL7RrU5GlnRIDR6
-    Hzp0/SGOFNCEoT6+ajzfYaVyKKCGnsRfXpzkfXJI+IOsqASVfRvXwZB5pc1NpMAVt6aYJO
-    46Jcl7HLwVbUIh6y9ENzjJzRylMLBfznEY0Ahv5o31S0+A4LnfG+OZK1XA2H5OIML0OiOG
-    IhrzkVZchvfU4pv2FPnN4s5Eo4BrDCpRBXAKCsfq7wmrO/SHaGQDOMf2AQhfb7gAvVqzLj
-    NbIpvkJi2/9t8avPXfs8+CtcZtgBjOl8VDctVMwAuYADTNQPGQeH71T3q1QQ
-X-ME-Proxy: <xmx:GYwga5NRsCUmQw9VJCtlDD2hirHjRAkZ1BLUY7fA2G0IKuGhOC8nUw>
-    <xmx:GYwga9Yf0NRZysDcz0Tujs8Hj-Xj5rGcyej8phUsSIQUNRyBsy9whg>
-    <xmx:GYwgazoKNqvgoxEMkYskxw96gSWW6V8x6IZtwlExx0n309xyMR7rDg>
-    <xmx:GYwgayxrCUcxkd9rae9CVQDF1eF7i1QeHdvzahKpG05CidIeT-2PKQ>
-    <xmx:GYwgazIBribEBnie1OhpGoHOPRBnS8YzgirjHg_pRjxE9AjKcUkfDLsA>
-Feedback-ID: i8dbe485b:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Mon,
- 14 Dec 2026 19:38:48 -0500 (EST)
-Date: Mon, 14 Dec 2026 16:38:47 -0800
-From: Boqun Feng <boqun@kernel.org>
-To: Alice Ryhl <aliceryhl@google.com>
-Cc: Gary Guo <gary@garyguo.net>, Lyude Paul <lyude@redhat.com>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	Miguel Ojeda <ojeda@kernel.org>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Wedson Almeida Filho <walmeida@microsoft.com>,
-	Martin Rodriguez Reboredo <yakoyoku@gmail.com>,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] rust: sync: condvar: call finish_wait() before relocking
-Message-ID: <ayCMFwlgei6NFoCJ@tardis.local>
-References: <20261126-condvar-finish-wait-v1-1-296b5a05045b@google.com>
- <ayAfScldC2BpU4qS@tardis.local>
- <20261214214340.1448666-1-aliceryhl@google.com>
+	s=k20260515; t=1797295186;
+	bh=X9HOM7Bd2fIwevMxWpU61czXTjjIhbP+1mgKBTRhIPc=;
+	h=From:To:Cc:Subject:Date;
+	b=gML76qauU8NN0Wm7HLnxYrWSaLkGz2sUkmsKttbKNt+KzDiU5lTd3CulozDVZ8EK+
+	 wTCaeXoqKSq5f0lp1CpahyA8Ps8sQV0gU0AFmsrtx1aPC7N/Dt/xToeaztvX+fokfu
+	 4hZZMdV4KnFcR2eFeX7qqQtPpPRcmw6CvYQRZD96KN9EdV/PPd+5f870cn2NJs03Hy
+	 UKWxIaakQjYhxPdZXMOUr2XoPcIx8pdXpuy/uphDtQlCVlAXjvJ2DYNOEu0lFE3zJB
+	 cvZnwtYT0LV2OHW/sQRNtas1IYaShxPdH63PmT8J6MH171iOqeOThlduJquaTBsBWH
+	 HrM3p3F2Tc2Aw==
+From: Sasha Levin <sashal@kernel.org>
+To: Rob Herring <robh@kernel.org>
+Cc: Sasha Levin <sashal@kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>,
+	Saravana Kannan <saravanak@kernel.org>,
+	linux-kbuild@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] kbuild: Build the dtbs target directly in the DTS tree
+Date: Mon, 14 Dec 2026 19:39:44 -0500
+Message-ID: <20261215003944.737513-1-sashal@kernel.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,49 +61,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214214340.1448666-1-aliceryhl@google.com>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 09:43:40PM +0000, Alice Ryhl wrote:
-> On Mon, Dec 14, 2026 at 08:54:33AM -0800, Boqun Feng wrote:
-> > On Thu, Nov 26, 2026 at 12:32:00PM +0000, Alice Ryhl wrote:
-> > >      /// Performs a single non-exclusive prepare-to-wait / finish-wait cycle, calling `schedule_fn`
-> > >      /// in between. Non-exclusive waiters are all woken by [`wake_up()`](Self::wake_up).
-> > > +    ///
-> > > +    /// `schedule_fn` receives a [`WaitFinish`] token and must call [`WaitFinish::finish_wait`]
-> > > +    /// before returning (e.g. before reacquiring a lock).
-> > 
-> > I think we should be more accurate about when finish_wait() because of
-> > its subtlety, we want to make sure 1) it must be called before return,
-> > and 2) it must be called before the `schedule_fn` doing any thing that
-> > might be blocked (i.e. we need to restore to RUNNABLE before we go to
-> > the block path).
-> > 
-> > I also tried myself a bit to see if I can come up with any type-checking
-> > solution to capture this "must be called before blocking" requirement,
-> > but no joy. So I think we can ship with the current design and improved
-> > documentation, but we might have a choice to rework it a bit in the
-> > future.
-> > 
-> > Thoughts?
-> 
-> Sounds good to me - thanks for the Acked-by!
-> 
-> How about this wording?
-> 
->     /// `schedule_fn` receives a [`WaitFinish`] token and must call [`WaitFinish::finish_wait`]
->     /// before returning, and before doing any potentially blocking operations. This ensures that
->     /// the RUNNABLE bit is restored before the thread goes back to sleep.
->     ///
->     /// As an example, if the closure acquires a mutex, it must call `finish_wait` before locking
->     /// the mutex.
-> 
+Since commit bb95b7759d50 ("kbuild: Support directory targets for
+building DTBs"), "make dtbs" goes through the single target path for
+$(dtstree)/. That runs Makefile.build with obj=., which parses the
+top-level Kbuild and the .cmd files of its existing targets, such as
+kernel/.bounds.s.cmd.
 
-Yes, thank you! @Danilo, feel free to fold this change when you apply it
-into your tree.
+dtbs only depends on dtbs_prepare, so in a parallel build of the default
+target it can run at the same time as prepare. When prepare rebuilds
+kernel/bounds.s, fixdep writes kernel/.bounds.s.cmd in place, and if the
+dtbs side reads it half written, the build fails:
 
-Regards,
-Boqun
+  kernel/.bounds.s.cmd:5: *** unterminated call to function 'wildcard': missing ')'.  Stop.
+  make[3]: *** [Makefile:2253: .] Error 2
+  make[2]: *** [Makefile:1671: dtbs] Error 2
 
-> Alice
+Build $(dtstree) directly again, as dtbs did before that commit. Pass
+need-dtbslist=y rather than the old need-dtbslist=1, since Makefile.dtbs
+now uses the value as an always-/dtb- suffix. The DTS directory targets
+added by that commit still go through the single target path.
+
+Fixes: bb95b7759d50 ("kbuild: Support directory targets for building DTBs")
+Link: https://files.kernelci.org/kbuild-clang-21-arm64-android-allmodconfig-6b2033cd1849c4b872180392/build.log.gz
+Signed-off-by: Sasha Levin <sashal@kernel.org>
+---
+KernelCI hit this once so far. To check the mechanism, I truncated
+kernel/.bounds.s.cmd in the middle of its first $(wildcard) line after
+"make prepare" on arm64 defconfig: "make dtbs" then fails with the same
+error, and with this patch it builds and leaves the file alone. The
+arm64 defconfig DTBs, overlays and dtbs-list files are byte-identical
+with and without the patch, also for a clean "make -j24 prepare dtbs".
+
+ Makefile | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/Makefile b/Makefile
+index 64f6eb726a865..0e5ce53a8f57b 100644
+--- a/Makefile
++++ b/Makefile
+@@ -1677,7 +1677,7 @@ ifneq ($(dtstree),)
+ 
+ PHONY += dtbs dtbs_prepare dtbs_install dtbs_check
+ dtbs: dtbs_prepare
+-	$(Q)$(MAKE) $(dtstree)/
++	$(Q)$(MAKE) $(build)=$(dtstree) need-dtbslist=y
+ 
+ # include/config/kernel.release is actually needed when installing DTBs because
+ # INSTALL_DTBS_PATH contains $(KERNELRELEASE). However, we do not want to make
+-- 
+2.53.0
+
