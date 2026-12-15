@@ -1,103 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.178
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366091;
-	b=szxj0qQ7QGmQ7MTmCciwRI83nxah/PFdSu6nfofZ4NMlbbGKc6pBCabBPujWa8YT7lRZ
-	 NPkL0YDigsUYSzvBq9rR6joYG/HM3/UEFrUuwhSQjbl9Q46rVV9NKUZ78eW3wli6yO5zj
-	 z7uzgK8iBFQ8oVMcV9vBwUGg8H/SipuCREESQMjdzp+Q2M6oiU4JuYQQuLHWCD+dQ/8pg
-	 hLE0r+I9ysg63YcyXyrpdJPgbPC03FxS1hKwDZKPiy+AtaxHtv33MOtN9kjFsg+9wFvQr
-	 n5GrzgGYBwRDorvwQAxjEfSNtx6VeinoHmHKFGzh0KjKqlqKYxDr6vB92QNm4KImszg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366091;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797366254;
+	b=PpUZJ/L0yiUM31IrYBE9pXsFLJhzqK1WLrqXEd8ve6nUfvlYmrL5D0elFd8AiS/MmMpx
+	 M05GWoZDS/Q/KFhy+UMiaF8lbOT+6FRycqQ4hiBy57btUvr7GRFxQ74+4j/AgzbY6Vkbc
+	 1I/K5gOsLYiEwbYmRy3y064BpKiokl6zVcvWGMyQhNPsdHINpjwmPGaH+YaYHFDzj8Xcj
+	 BTo9ziz/822kq/QaGiay/2m0C4oLHoJfQ861ws9fupGZZg8X2JLroYHNL0kfAHDnsHokT
+	 sLf+U48QgrJHeE8OgfNbqKrHolPP+EJorBDm4CkEP+RUwn9CLScwMeuaipHl7BD7MZA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797366254;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:In-Reply-To:References:Date:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=QBNDKaYA79i4awbeOxLv7kEgbZgiM+U3+qzYO+Y+0dI=;
-	b=whFf7kksnev7i7GtCO6KYmjG3e+uVeClgzf2t3QIdh795UjN51tWxKnr6XVFrdjCpUwG
-	 /jIdBtBpaO+DlNHvo1wIc7bE2ZOrhsdU0GZavL4e9atTMwTbLlhrh0cxyOIbU0wC9LZ74
-	 HU/snfpEA+o52SGez5m0n2o/XWChEbOTiIt8qREAIC+R8s6sNSFhcY1vaD+cvjf/xuDxo
-	 r/GUNVCPSa210w29pvMDEo4E6dJ0ygIVgazCIDDXU4/kGj4mQs0LkpAvub7LT+uDGq9+w
-	 IMeHb9EXYPNSTY4MuWLorjmQhz7xfUGjv/bUtjUy28y5epDBFmI8kF5MbfBq3TsqNiw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=baylibre.com;
-	spf=pass smtp.mailfrom=baylibre.com;
-	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b="nCM/FgqH";
-	arc=none smtp.remote-ip=209.85.215.178
-Received: from mail-pg1-f178.google.com (mail-pg1-f178.google.com [209.85.215.178])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=RGiFMgfxy3ZYdmHypwI6oda20NTkvEcRQTMO4sNrLzE=;
+	b=4C433XGGeNVHHpd7X0btcLN4n0Ako+30UUZYY3nfMJ/b9cHgDa2j9CYIkXQMwuUeA1Jv
+	 PmC+/A+ifxsUTfj9zHNidBGntb0o9LawmntuPs6/YOnSqPDTrf7cFcZ5FFDC+7wbS4TuJ
+	 jgdQdScwkLUTb9dKrDxSo+3gqQv1eEHEOl1vxREZTA23P3qHV1aOeI/KvOpt82T3rc3BH
+	 0sTgpeXGbFhMx5wTRrvBRECho34s5fx4UwjVJ5yGPNVLDoob2Id5+ElcpUEIDpZkTpiA9
+	 GFIml92jahgvHbrctR3OAml9DK3esRTNptMdJd6lWvQ+laNhyAS7WkleNSQLVVHwFPQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jljSZvPx;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
+Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55798606A324
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:21:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55798606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D42C606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:24:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D42C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=nCM/FgqH
-Received: by mail-pg1-f178.google.com with SMTP id 41be03b00d2f7-ce3cb325425so350069a12.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:21:30 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jljSZvPx
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3b049886bb1so8480811fa.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:24:14 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797366252; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cc6JpTtJoJzDbxYT73tYXFsxIJkzLtZgRD6WBJwRjPiHdzMEYMSvZYOgEjgOqm10q9
+         vEm/nxoM/E1mMnf/lVyThZg+fLmYsNlP7VQWEuKZaAnbaw/WdVJ1spUFO04GrMK+eUfA
+         JamuM7+E/VTAtNyflwnHCMnLsQ4Nk8zURtCjHVKdjg6S34+Pe28Tz6J2aAACedX7HroK
+         wRsCiqQ3z0sj89wTm9XhX1cQrNBpdQ/n4J/u6G9LU88g/VMQzQ/jTZBwc3cg020lho4t
+         ei/Py2Jw5MZ2eGhBGWV/Hv7M9zyxr3qPDRHfbVUba6wcY5M9/RoLVOmspqKy91OjAA3Y
+         Rxlw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=RGiFMgfxy3ZYdmHypwI6oda20NTkvEcRQTMO4sNrLzE=;
+        fh=wSr4XDanunN+0vtmuFvDhsstZcwQUGFDzRH7ausRaDo=;
+        b=Ai7bGm2tnLr6m0rvMqWImdiw5iwGGKs8hU095l9F33JK62DssMaUET+2q6JWkWxFdj
+         KgGpNS8AnK7Cbi/q2QuCKek/mryPsjdeUAbFahRWiS7ukDGi8FrLnR8t8rGmTw+jN1cU
+         mttJavE5ukeMmsdGG6GJaquwpyA4UgjNsaPSqaM8/4isgWQ6aRHbZLnBDF5uie0j3azS
+         ydrRMLDocX2opAG37AOXlmID0R9arWg6lK7hoWmkp7oCf2om6QjdkVqeJi6E2udKD2HJ
+         4ZhHN6KQFK4ZiiU1E2QEq0DNkSGa2hmpSONAP6pRzHJRmV7btic03RGx69tBiHcS8P68
+         x2TQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=baylibre.com; s=google; t=1797366090; x=1797970890; darn=vger.kernel.org;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=QBNDKaYA79i4awbeOxLv7kEgbZgiM+U3+qzYO+Y+0dI=;
-        b=nCM/FgqHR39zGawGNQZlx1xFJCGujsI7UdtDMFwAp/QV10MCBT7AZwjORlkTaqIWqL
-         b5XliUQ01Ybft/QR2KjmJ0zh5SOLlW9Fpa0hBXxpRMaLo0JQTUhpcdELkI9kLfTozF6Y
-         bUSvhZB9M44oE0I2OvXp8YHmcuCjwYZKW0P4/EWwLnyV4SsayUp34mh5c2WVOPUSgZUk
-         VOphDi1m0Avu/SOJ2vwHLH1G1rJ2IyJh9TV5RtGVCYtZ0fGk3TdwRT0T64WbAZvtZyRe
-         HbITO22dFOTrvmsZ5Eq3Og74MxtqHcza1rA3nBqptzliKZejvUBsFL3T6afcfcaLYbji
-         oDYQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797366090; x=1797970890;
-        h=content-type:mime-version:message-id:date:references:in-reply-to
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+        d=gmail.com; s=20260707; t=1797366252; x=1797971052; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=QBNDKaYA79i4awbeOxLv7kEgbZgiM+U3+qzYO+Y+0dI=;
-        b=uUaSUb/78hB/R4x6yftRhFztxuAZ3de/pNBLCxvheoptOmVtMX1owC8BNxTMGogWmn
-         AH231EWq/fRwRqo5FOIBi6oUQf8j+MoTPo/8Wp/CE9kUHbL/KkXjpILgPRGHeZC46JJK
-         iiKaESDrhfm6XeV/DtKkK9ttcrI7metejIsiYlcc5KiN6vczdKTdXO+IhGuaX2374uPo
-         x6OIAi09BDfziMn9vxu1Rn5jVPUJmwIggzeT0mAhcMu4ML9lveXeVlksyK9srm+EemPd
-         NVsTEeqakQsU9l69WooGoiI2XuWTxc95loFQdxHK6YiI0gJepoNRNCD+iV2rLis0+T/T
-         JQXw==
-X-Forwarded-Encrypted: i=1; AL+hErGW0+ksUO1Hzj9kCANjBIc546An/h3SXU8xKTVxZgiWSZmTSZlp1kFLjXDX1fySsp9+h+qk4chc6Vo40/w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGJJ/0owRSzFiT+tqX/X+95KvDmLJhLSdTaHC0XidClRN3wNFhT
-	gc4WG1Qy57lcVMjJsC+8ZvnEXlnuLSFE64tXwU9XPs7UQNARggf//bbTSEoCBm70irA=
-X-Gm-Gg: AZFdTZfaljJGmZmhkvK+UCiCISl5vsuEN6mgAbBDPZJZIC4uA4hQRu7Qr6Y8yUUh0xM
-	qiC3wS0vU1Ta1YfRovbBiJhfBRCOqueAYXxdq1a+/TWk+CG8CaJ2otJ8y+arqhSgxJI/O/pUgIb
-	0QZzDlDGTtiauRokgOEz9K9QkPxBepL373wg2iqkVs8Byh5+l7DgiU7ZWM0aZacCuChnBU5tB4Y
-	npXN/jO//H9aBa98TiVae58FFd6kWsJGsI6HNqy/4rCO723dN1MWIIit0/Q4mgl+9lr1acbqhSQ
-	vPhOLGLYSECRMLw3LZlWpGWfJ6qvWJmvkf4evYtvQ2+YjMfHePjc0an3+XoY9PbWFZrYQXGdu8N
-	jYFjeTr7jpFF/6gH9iIto9umE49v7HZQm/na3sokHS2w2Il8OA6yEreN3so64Nkgc9uQ8ESmR67
-	6qESw/m12a8e1KYVQJTQcoeY1/huHCxOhtlljIcte23firNZPb0jQzBtYkNxzsZcNRrwCrO78/N
-	nKaSmFJpBXJWtUakCB1EpzBRNXMBj+JMeT8Q0UAGwi4vcrJWF6QSvY0uRs0C4v9o8Z3CFMSlQE8
-	vaHAbZMw3Vm/GXPIiV7ey/HXTsEBn4w9lqdAUx7j1g0sPFQ=
-X-Received: by 2002:a05:6372:4584:b0:3eb:affa:32c9 with SMTP id adf61e73a8af0-428585ff141mr48200637.0.1797366089648;
-        Tue, 15 Dec 2026 12:21:29 -0800 (PST)
-Received: from localhost ([71.212.200.170])
-        by smtp.gmail.com with UTF8SMTPSA id 41be03b00d2f7-ce3dae66eaesm244496a12.8.2026.12.15.12.21.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 12:21:29 -0800 (PST)
-From: Kevin Hilman <khilman@baylibre.com>
-To: Ulf Hansson <ulfh@kernel.org>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Sudeep Holla <sudeep.holla@kernel.org>,
- "Rafael J. Wysocki" <rafael@kernel.org>,
- Daniel Lezcano <daniel.lezcano@kernel.org>,
- Christian Loehle <christian.loehle@arm.com>,
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
- Clark Williams <clrkwllms@kernel.org>, Steven Rostedt <rostedt@goodmis.org>
-Cc: Scaria Kochidanadu <s-kochidanadu@ti.com>,
- Maulik Shah <maulik.shah@oss.qualcomm.com>, linux-pm@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- linux-rt-devel@lists.linux.dev
-Subject: Re: [PATCH v2] cpuidle: psci: Allow domain idle states in s2idle for
- all CPU idle states
-In-Reply-To: 
- <20261117-topic-lpm-psci-domain-callbacks-v2-1-744884105846@baylibre.com>
-References: 
- <20261117-topic-lpm-psci-domain-callbacks-v2-1-744884105846@baylibre.com>
-Date: Tue, 15 Dec 2026 12:21:28 -0800
-Message-ID: <7h7bhal2gn.fsf@baylibre.com>
+        bh=RGiFMgfxy3ZYdmHypwI6oda20NTkvEcRQTMO4sNrLzE=;
+        b=jljSZvPxfTXvQ+WJnC2ueitHMsDRSpn56zZRbxRrFW6a936M/ywkoH8Bco1QaR/F/S
+         0Llw5HSUzwvZPyZ1aXyVg3vj6l6FM1ClPdqOhLOJ3KsZJxtgg474rnvN6vbSGPvfg/Cg
+         aF1Qlmp6qBF128TEaMKPplcyAhd5uoifQvHeaR+ZeF3qDapPVMVEh2jqzL1OR/Zh7XlR
+         9k4R4GcNyWihravirdMB+iStscx2GP3qdkZ1FCnHlZSpyQxahACudgsSX5WJkFPa00Yr
+         x4mOavbjfUXqQPD26xDrF6NSPoBUbQM6mDDqAez23T+J9gCHvntKaH+UmeThxVpcgd/0
+         rpsg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797366252; x=1797971052;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=RGiFMgfxy3ZYdmHypwI6oda20NTkvEcRQTMO4sNrLzE=;
+        b=naMP8RY0+dxOKjVHYxmDsRKFr0v8ZgeWYGPuSK1svsF/rx8ewCPQu0Z+C/Ri6VGgLF
+         fRm5Y9Kb7j6Y9B3IZ9ttoqZYk7gL+OfOj4i3bORgw0Q168x+k5AzsvHqfbqhGDdcbkIa
+         nwEfdLFHvpPXlUcsWFWTcVV5/iQ10XGhoETY5slfCrXh1URGkCPYYqXKABJ8aQ7zWaif
+         94pTxpn8iSJJCvZ2P3a6oDbfEliCk9km9HYDWx/xgK6eHGUktDBxRKdDnDpVrggZVDTi
+         kFCwMUQGgPGpKxT3j2MFKF8H8LPREinYz9cQR+G9ucwGY8Ug4cedyBhtPHXdz/muaaI6
+         xqsQ==
+X-Forwarded-Encrypted: i=1; AL+hErHABYY/L8NWp5P5nHTtyF8nlsXwRaykkBafK9VC6a9C7XlIbVGfpu3bgeqfhwgQeCAPKiysrMTLvu9n35g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG5HsttHSei7AAfR8WkBhcAVthkgFNvmdvUR2K07ZVeU0HRL8xf
+	PD5Shkng+yjq6rv7XUAMPUNzKujF9h7faH306+zc18yCB7ME/1SBrtDFLXXjFBBd8jq/Qz/rC4M
+	r+vtoAqHg+xR7DnYKZbiejmzYEfVNPhM=
+X-Gm-Gg: AZFdTZdUE9qF3tltWIJGpxmKlK/4xZwpwdfMsBQ5gDHPem3NJLy4Hdnw8ypXg9Y/H8Q
+	b3m3asVkwZMHLo3CmgQuyno/0JMtO4n6BpIWj2NwV/jiKsRDVT5BaoMZR6MX4nwpy6esdDomMlp
+	P1E6/GdwSpGZvt/O9QBay8VXHv9H9yntIVN47TZxMbQQBgTNvfgMjUuB4hBo3tAgaRmdDFofEJ3
+	D7rHVV+U00n0Vf8wdC+gmP9Fip49ywtZ67Aumnzb3MrMBW6I+Qk6o4hXdIgZsR7tEXwH5dXDNbb
+	A1BBru9vokkvuUBqA0ebD5q0G7shY+kXNg+a485irEHOeLVSjZF5WnZ5h+wnHzvrp0yuEs4Fmgb
+	zJb/6KsQ12wTMqSw+162WG9eZVKDmKaYB+Yuh
+X-Received: by 2002:a05:6512:1042:b0:5bf:dc95:3817 with SMTP id
+ 2adb3069b0e04-5c54c01beb6mr70819e87.15.1797366252109; Tue, 15 Dec 2026
+ 12:24:12 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,38 +104,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+References: <20261215084216.426-1-kanchanapsridhar2026@gmail.com> <CAO9r8zP77ff9HRTCQw=n-Va=VhVK+2HsMGA=ZZ8-MeWN-tvsFw@mail.gmail.com>
+In-Reply-To: <CAO9r8zP77ff9HRTCQw=n-Va=VhVK+2HsMGA=ZZ8-MeWN-tvsFw@mail.gmail.com>
+From: "Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Date: Tue, 15 Dec 2026 12:23:59 -0800
+X-Gm-Features: Aa3M54ooP-HferUYMg8Hsin9oten7UoLgRXQpgZZmU4UoMkw2wACmghifeGc6NU
+Message-ID: <CACpmpoeM0rzM4afEoJJAHdyuR6hZYzZtUASdSnVR8AvqcA3L0w@mail.gmail.com>
+Subject: Re: [PATCH v7 00/10] Batched zswap_store() framework with compression batching
+To: Yosry Ahmed <yosry@kernel.org>
+Cc: hannes@cmpxchg.org, nphamcs@gmail.com, chengming.zhou@linux.dev, 
+	akpm@linux-foundation.org, linux-mm@kvack.org, herbert@gondor.apana.org.au, 
+	davem@davemloft.net, linux-crypto@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, rientjes@google.com, willy@infradead.org, 
+	senozhatsky@chromium.org, 
+	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-Hi Ulf,
+On Tue, Dec 15, 2026 at 11:26=E2=80=AFAM Yosry Ahmed <yosry@kernel.org> wro=
+te:
+>
+> On Tue, Dec 15, 2026 at 12:42=E2=80=AFAM Kanchana P. Sridhar
+> <kanchanapsridhar2026@gmail.com> wrote:
+> >
+> >
+> > v7: Batched zswap_store() framework with compression batching
+> > =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+>
+> In case it wasn't clear, my NACK still stands, and will remain
+> standing until the feedback I have given in previous versions is
+> properly addressed. Sending a new version after a NACK without a
+> response or any attempt to actually address it is.. a choice.
 
-In the v1 discussion, you pointed out that genpd needs to know about the
-per-CPU idle states, since it can otherwise select a domain idle state
-that doesn't fit the state of the CPUs below it.
+Hi Yosry,
 
-While testing this v2 on a TI AM62L, I was able to reproduce that. When
-the CPU's power-down state is disabled through sysfs, or excluded by the
-QoS limit while a domain state is not, the CPUs only enter a retention
-state in s2idle, but genpd still selects a power-off domain state above
-them.
+I have addressed all your comments, and Sashiko's. Please see the
+"Changes since v6" section of v7. I have posted incremental data on
+patches 3, 4, and 10 to clearly quantify the gains with the Silesia
+dataset, where there is no ambiguity wrt zsmalloc page locality
+because Silesia is an industry standard compression dataset.
 
-In OSI mode, the TI firmware rejects this state, so this series still
-works as expected.  However, s2idle keeps retrying it until wakeup so
-there is lots of wasted cycles repeatedly attemping a PSCI state that
-the firmware rejects.
+I realize you have objected to zswap_compress() batching that I have
+included in the latter half of v7. However, I urge you to take a look
+at incremental data on batch compression gains in zswap_store()
+latency posted in patch 10 and reconsider.
 
-To address that, I've posted a separate series that lets genpd know
-which domain idle states keep the power, and which devices (here, CPUs)
-are suspended in retention, and limits the domains above them to
-retention states:
+I hope we can agree that the data should guide your decision on Ack/Nack.
 
-  https://lore.kernel.org/r/20261215-topic-lpm-genpd-retention-v1-0-733b7cdacbd2@baylibre.com
+Thanks for providing the folio_memcg_zswap_writeback_enabled() API.
+Based on Sashiko's suggestions, some of your other feedback was either
+directly addressed, or covered/obviated by the v7 changes.
 
-There's no build dependency between the two, but the new series keeps
-this patch from hitting the case above. It's also a first step towards
-making genpd aware of the per-CPU idle states, limited to s2idle for
-now, like this patch.
+Benchmarking data:
 
-Feedback on both would be appreciated.
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+    usemem30 with Silesia, ZSTD, PMD folios, 100% over-commit
+                Average across 10 iterations
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+                    mm-unstable            p3           p4
+p6          p10    Gain
+                     12-12-2026
+                  v7
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+ Workload metrics:
+ -----------------
+ Sys time (sec)       3,737.9983   3,725.2198   3,731.5372
+3,710.4901   3,698.1512   -1.07%
+ CoV Sys time              0.85%        0.85%        0.63%
+0.69%        0.67%
+ Throughput (KB/s)        63,311       63,329       63,260
+63,705       63,815   +0.80%
+ CoV Throughput            0.99%        0.88%        0.71%
+0.86%        0.80%
+ zswap_store()        2,285.2471   2,271.4653   2,265.9400
+**   2,262.5814   -0.99%
+  aggregate latency
+  (sec)
+ CoV zswap_store()         0.04%        0.04%        0.03%
+**        0.03%
+  latency
 
-Kevin
+ zswap_store() bpftrace latency distribution - PMD folios:
+ ---------------------------------------------------------
+ Average (us)         16,006.664   15,925.824   15,850.314
+**   15,772.051   -1.47%
+ p50 (us)             16,883.760   16,801.496   16,713.317
+**   16,638.863   -1.45%
+ p95 (us)             20,323.428   20,269.154   20,199.495
+**   20,106.987   -1.06%
+ p99 (us)             20,689.746   20,591.615   20,543.885
+**   20,442.296   -1.20%
+ Calls                   922,601      922,600      922,607
+**      922,600
 
+ zswap_store() bpftrace latency distribution - 4K folios:
+ --------------------------------------------------------
+ Average (us)            29.383        29.155       29.203
+**       29.345   -0.13%
+ p50 (us)                29.310        29.068       29.114
+**       29.283   -0.09%
+ p95 (us)                31.924        31.695       31.709
+**       31.817   -0.34%
+ p99 (us)                33.835        33.533       33.509
+**       33.642   -0.57%
+ Calls              275,147,524   275,130,861  275,170,246
+**  275,162,578
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=
+=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+
+Thanks,
+Kanchana
