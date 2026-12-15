@@ -1,101 +1,135 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350034;
-	b=x4XJJLlKGezWT6DR2OCRwRRa7cOkSobiDYbCwJQvhNhaX9zMxE+n6CLiTevXhYGoNmkF
-	 9EWGHfvfh7ZRo/qciuuDrjQNiS/c06Ug+bInsZwQuhVziI7TfNiDhU+FK73f1K7wH4vdP
-	 p8iRiRCHT4Fu5LMrd+DGYdUVlDo6uCt/ScnvjOE0JcOSbxHG2eKqVy3xGPUo0yfzC0D2U
-	 jleMPeA0x0u9l2bH5f99f6Y4ET9K6dzhaLXfW1wdOTHEZnx5ncvG2ZSL00fmQroF4cm5m
-	 GVG8E5lVczMlbH+LYvf3UUn3l+E2QtL/zIPi1WQfM1ZyOBybDHs5LQf+bsENGgl8unA==
+	t=1797350076;
+	b=nXNuO4fTGcJCDuW94AEkHfMzS9GFVGcr3fS2Ma2aoKSwBt+C9DHeaO0GzFDfrBMkCXUX
+	 bevH71Un2w6e8mKyNqmL0mpwB6PPLQi5cQJXTlnFwdZj8z/ecf/1yM/Ooy5DYP3HUbGZ4
+	 nrPuHQRXV7GbLzhECBqhVP+xJENybcv3ej2HWqNlN55jd36F/i+whVXGQoMq5C6nohHJU
+	 tlCRJmwRB0mH7prjGJDMHds8MAzRYCQfW6P/JE7496CI0GR94FBdNY3W/tEYg3YPU6+rS
+	 9T2XRaC+3YOXUdn89Wk9UNUI/gqbB8iQE9+6bkQ6NXVsP4PYqvS0XASRJlYGOfI+ODw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350034;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=Gc/93OghR3hYWj7TU7ySK9VhyAJZHr6xotWki0h56Ic=;
-	b=R57Wz7zAuvWccvhCRNvE6fMrvGMeFkaB5g2seQIS/yKHM/TpuHptLlF4LITTGA1LGBDG
-	 ZzH/rrEslrFbYS4gBk0WynsgUgrg6eqaJyL+PUQyTmTueJFQ5oYh+1KDwAiQ1MlX6mJp9
-	 GeFYENZswiHlRzibWihoqGx3kacq8TPhRtzOi6ikL0Z31DMaLkWTfj1XDxQDm1gtJ+FC7
-	 IFu0uxy3w8H7FOq7SV2K9cvaOolx/Rlx/ozs6UQqPeEWGhUzw0r34mNRQ4VMkRMiA9pqK
-	 whmYfolz+fyTqvgHc030pKOxEuG0TWdz1+3l9oX0HFDYZT52s6aCkoIbSTgYkR14J8g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350076;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=jyy9NObLGNr7kPLSRNH+PrKl/9cHCAHV+ktk5GZz3y8=;
+	b=G/TI5V6QNFaD/6A2LBaRlqhwpIex+b5a1hYgrzsFynAY8U4YKVU38GpxNx63CrJJ5Z4D
+	 bhjNfyJX8WplLp6F2G0GSZqtCzri47dtGXA+pQDxFwyL3/TdMeF2Y728wAaCaCR4qKrAV
+	 GxQJH9f/JKAiaHv/1SULcL2QrTf+fnxy6o3l1j6PYC188KffrIvW0cZg2PDp89vyCr0du
+	 ltxnfVivnlabjVkJTRPQTrozXfw0w0XoEpGVDj9jpedF++ddTie1lkpwiHuKlay8Id5Lq
+	 BFRrZF8n3WUZB2JBVw/eLcEatiuWnEAy6yajEYge2pxJm+JnQwwGq9NmFBrZ8VbtZ2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ft9Uf5+L;
-	arc=none smtp.remote-ip=209.85.215.169
-Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F829ocWN;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aLq9PJJl;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E845D606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:53:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E845D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9E997606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:54:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9E997606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=ft9Uf5+L
-Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cd6028ff33fso544336a12.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:53:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=F829ocWN;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=aLq9PJJl
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD1ttA3493819
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:54:34 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	jyy9NObLGNr7kPLSRNH+PrKl/9cHCAHV+ktk5GZz3y8=; b=F829ocWNVTEe1jqS
+	9HJPAKQXPqzNER4/fODVwsaEwXEjbqSmEvEYX/+dKV4CcI93rpn8FqJ5MqhSfX9b
+	1fi5hdyXyROdNc0DEfoaCnNaaK3CFBA4zcAuBbWPgadcv0QznfUn6yF1DnidXzMv
+	kfYA1nw0o/ebB95q+kkPqtkQ1B4UQ/vy5e/9ckp/3sTfihmI5bIjnXv5wanvpovZ
+	buKEZJqMVfuGG73JCXBX2hrMAqaIc6gjFNU/srEE93moL79jawLrR2jTiw0oc2I5
+	mlThwzi9Mvhr/6htl4JaQKvfGYvY95aY02HwBcnNFDJl/VUafzl/ydg96izadfTh
+	0qV1pQ==
+Received: from mail-qt1-f200.google.com (mail-qt1-f200.google.com [209.85.160.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjvjab8w6-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:54:34 +0000 (GMT)
+Received: by mail-qt1-f200.google.com with SMTP id d75a77b69052e-53639e47be2so13228271cf.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:54:34 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797350032; x=1797954832; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+        d=oss.qualcomm.com; s=google; t=1797350074; x=1797954874; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=Gc/93OghR3hYWj7TU7ySK9VhyAJZHr6xotWki0h56Ic=;
-        b=ft9Uf5+LmtOLqV0qULHxEKUMqqdrDaczijofDK80xFWDqSLIz1QRmllaQ5FtAZX6pF
-         ZhRf5AJO3CXEfw8/8ARc5D/uOyUk6MbpS3RryHtEbRdHo2AGVrV4SBcQYRjrz4IB/0qj
-         Y+W7N1/sgeYEKHwGHz7IVeHalB9Yw3dLBXrDigjH0Y0tNfwS9/lFPyUTm6WJwZj/lC9T
-         2tpLapdq14INtLy/63Swd9232++LLw3GY6L+kfC91EiQ73/jwMKnWv68FE8YRP5w2NZ+
-         GR/mXupFOQjkXusaqzKIKRrT6Ij2uZLJduu1NJMUp7E+C4aMT4ExECvfEaRBW0j3E5w7
-         uVuQ==
+        bh=jyy9NObLGNr7kPLSRNH+PrKl/9cHCAHV+ktk5GZz3y8=;
+        b=aLq9PJJlGY4li6qviDHPN8zJk1yAzdZf2WpavonZsI0EuQ2SGxGBa0atYLQBrgVrEv
+         w/sppcF15wVKmwc6Gy6UAMLuLoXunbCKF+/M4bAmwLcVTCDz7newGnTiuCr+aNnfx0Cy
+         pU+PtfITlvBgjYwrzVKIBIzlldo9HFR6IjxYzUcyNrInzjSHlCj21FECTof+6qgAKAkU
+         l/Dpt5GpKjbKY4M8jR+V9AIv2MEEnpAvIFa4hlNZz9SeeZ7vL5OIgUaqkZBevB0NjIF/
+         rAZ7jholjuCYXU5lcU45DniddzZCnaBtdJR9KwDIwHKkAcZdhpiy79Ea79acl4c4d7rv
+         rhcw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797350032; x=1797954832;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797350074; x=1797954874;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=Gc/93OghR3hYWj7TU7ySK9VhyAJZHr6xotWki0h56Ic=;
-        b=1KURKyCeyrCzMNbHZVy69V5BMwLJ4ZBWPGw/UHFle40Wpj/3F/X9jHVSLWQZp3rht8
-         sygHx+PAhKzFCWlD/sGhuCyrEoEBirm0jTnqDoTA1zPporp3zU4OmfuVUDeQjdaJQ/L8
-         p75vhMFlJJwsx0er+YIN/mVLedqfuQC2zphaKvr4L9g7AiXe5tsXASI29yQtU5wjKYT2
-         7iYr0V9x/WKS465c10DXXbg0tVBTKgrD0oaYWR2rZ9hAzjBl3fNayksjWHdMBpmXTMCn
-         LiLhPL7sz66gv27m8dROBmIDQNI6J5UBT/5H1e1R96IhKhPiWz82MwwuS63cPBGOpn4C
-         cmTw==
-X-Forwarded-Encrypted: i=1; AL+hErE9/VkDuUYjPeFwOjPqsHQVdtjQORXh91HtoLKYJ9QJewc+3uVmRHIhUs/JI88EsuvEdFFN34wrVvwCziE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEXrUlM6+d6OxP5lG9FfOqDDU4OSdfUIvoYqMzLVHgLLfmSdBv8
-	330MFvhapaggcZWS3YiT8pFxlajFiseQm/MslgYblXsrWZeW6Lg/V3xsOpFz/PjBuLo=
-X-Gm-Gg: AZFdTZf/SDWeOtlkyNyGhA3/ab1jcG7ZvtoTdK5V2ckQYbo8632AchCj8nbwJZP5U27
-	mbVfAy1PUqngukUZ3iVntFBijX7zHXPJZCkbNwELsNLEd2N009rYvy+gzg8bSxF0gHPOnreKYk4
-	Sv+ACKePlGAU90Ogg97sI50PzsfFGPSe5XKRiwOFc9OS4w1Sl2u7r+/XChWDUkuz7IZDVVBetEt
-	LfGILuVNEMfgH350xCY9pk+GovW2v/6FL664GEcxtSt7KJk7IRr5oWyzluk0Q5UdrivVhQDuNDe
-	bw1EjudX1z4MizWLT1GJla5rWbpaM69PSlsSBADTtOjTPl3g3CjejTPo/1J5LVilhm/g5b8TMyk
-	RGQGfzBJKrdZU5pQrO5WGZdfqGXMF0LlWncafMVUZEwGBnkDjcbqqPiSq98dJ46yRpXtNXaA/RU
-	6H3gG0z0JT2/q0UxSpO14ck7U2d5uS8p1C4pX6l3cb9ag8A5+nNGDme8q9uenrjH+5CCuIP2+3g
-	xu2V6rzHL1b+PIRpzwQNiBkfBy02PP7UiE39LrwXS5XMM0gAj0yEQigExjGs6+Jm4o8253XXy8K
-	U9XoO9bhKO5rykZf8Rb3VkZ1TBwx7c9X/ClU/DsQLxpmCPbup2pC3g==
-X-Received: by 2002:a17:90a:e70c:b0:3b5:32db:117 with SMTP id 98e67ed59e1d1-3b8ea03471amr8996886a91.53.1797350031965;
-        Tue, 15 Dec 2026 07:53:51 -0800 (PST)
-Received: from p14s ([2604:3d09:148c:c800:a847:ecde:8aee:8e8c])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9457f8b5esm14620a91.0.2026.12.15.07.53.50
+        bh=jyy9NObLGNr7kPLSRNH+PrKl/9cHCAHV+ktk5GZz3y8=;
+        b=DdvkR8eY6dND99vyUJzp3qsAuC2qz1/MxSiQFeJio7d91JxAtt5aFukoCTy6YiOs0+
+         397DmRK+GiyUe+6hODPbK+nZdpXyBX1rWo0T2GyIrtGC9FSEaPbTPvtpFpASN9Czz8/G
+         cvu+aGS6Z6n5gx8Ba2hKTBSuw2yp/LfQw5eQqKbMTEDZRWSuBp7eIIWIsoCyEOx0IWy/
+         336vohE/S+anvp77rw0pJMvGavT3ARwDsHSy9jaoadUvLeBmsI2dRaGFlC/0CRJm7Yos
+         A593DPeAqUQXm++N3Z0DwAPqj0K/SimARONYrXx12l4CME/4vjUpLZviOi5aHB8vzCYD
+         DgEQ==
+X-Forwarded-Encrypted: i=1; AL+hErF3jFztq4I+HG5MHT7HIWOVPx/03iVsPmUeXzCZ73mKxDxHlCLxGg+BdbXQWXo8lLmfPzavUZyiV9J1gRw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF3ZeHVSqGXw1wYCqswwKjZP/gqOQBQk9ZFOj2cOOlBbJ3kNftL
+	schq9IPa1OjXWtgZ4MomX0J04Z9Bhj6vSsNML3kN55kkObNSwZS9Rcdt4zUjb9N6ov1yWfEBmGl
+	+YQScLFPv9zLCwRbyxUq5AKP93mVoqfBepOuvtioqNhDdLm+OMf/Y36TrSHc9psT915I=
+X-Gm-Gg: AZFdTZcBJvaPRnsAyTqJqBc9S9aLBz/yw34jx5CWcy+EqeMAoJdBpygrFfGh326X1pP
+	V8dQEqs8T/jn76f7tZMKxDEDM8PYiCdrcdROq8CMMHfNd6yt+chcUdlPXkHFNCTx4Yi9RSHncM2
+	FUL1hBuYHLuPRwSOt6F7iy2wkvEAinRGDIpdG90khsHHvoweveYdNHmwVnS7+tVBERW1rWtLADG
+	7lB6qAko8Y7Mz0j2MzaT4sAFv7pxSWmZdQEy2038hcEZRN/Dp72l0dzzN3YjSHHlPFkF2E5nHaM
+	iEHjjVaEfq3DjG4fNJsog4v7MCL4sIQwqEQ32dxOL6Ggzs+W+kfcmyKnUBzipHqFEmsnTs7xgt6
+	cH3Ih16Nw5Dm/7KLXZwKtczPqpwlHZbt+o/qSbb/NNoETxoyJBaj4miJUklxWh+29q3+NZLKZYa
+	d4Gd8o6HSWMYu96Qr4CEVi7qjDZSk/qRl9lgS8trORBUaJS8uoqSto/PFDTewn3+YdwdS/QraW
+X-Received: by 2002:a05:622a:7b8a:b0:560:2e2e:fd9a with SMTP id d75a77b69052e-5602e2efe48mr42336571cf.49.1797350073801;
+        Tue, 15 Dec 2026 07:54:33 -0800 (PST)
+X-Received: by 2002:a05:622a:7b8a:b0:560:2e2e:fd9a with SMTP id d75a77b69052e-5602e2efe48mr42335851cf.49.1797350073107;
+        Tue, 15 Dec 2026 07:54:33 -0800 (PST)
+Received: from umbar.lan (2001-14ba-a073-af00-264b-feff-fe8b-be8a.rev.dnainternet.fi. [2001:14ba:a073:af00:264b:feff:fe8b:be8a])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54043d4e3sm556400e87.75.2026.12.15.07.54.31
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 07:53:51 -0800 (PST)
-Date: Tue, 15 Dec 2026 09:53:48 -0600
-From: Mathieu Poirier <mathieu.poirier@linaro.org>
-To: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Fabien Dessenne <fabien.dessenne@foss.st.com>,
-	Philipp Zabel <p.zabel@pengutronix.de>,
-	linux-remoteproc@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v24 6/6] remoteproc: stm32: add OP-TEE backend support
-Message-ID: <ayFijOUWBSMRC-rb@p14s>
-References: <20261211-rproc_tee_v23-b4-v24-0-d447103b16aa@foss.st.com>
- <20261211-rproc_tee_v23-b4-v24-6-d447103b16aa@foss.st.com>
+        Tue, 15 Dec 2026 07:54:32 -0800 (PST)
+From: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+To: Rob Clark <robin.clark@oss.qualcomm.com>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
+        Marijn Suijten <marijn.suijten@somainline.org>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
+        Jordan Crouse <jordan@cosmicpenguin.net>, linux-media@vger.kernel.org,
+        Nicolas Dufresne <nicolas.dufresne@collabora.com>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Robert Mader <robert.mader@collabora.com>,
+        Neil Armstrong <neil.armstrong@linaro.org>
+Subject: Re: (subset) [PATCH v2 0/8] drm/msm, media: define the UBWC buffer layout
+Date: Tue, 15 Dec 2026 17:54:29 +0200
+Message-ID: <179735004975.27374.15240727808991324667.b4-ty@b4>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <20261106-ubwc-format-docs-v2-0-82949f88f030@oss.qualcomm.com>
+References: <20261106-ubwc-format-docs-v2-0-82949f88f030@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,329 +139,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211-rproc_tee_v23-b4-v24-6-d447103b16aa@foss.st.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MyBTYWx0ZWRfXz60VEtx4045H
+ rgO26xk+1C0E5lT06Z1ADcwCr8W6f/877g5hntcHqajaV1uP4yZ0yEBeXY3m17RKiCHdr/7iK26
+ HT+HHZcEXJIOYaxqwqYHO2HIwTW7zpw=
+X-Proofpoint-GUID: SE8TCRaI-W59XaqSp6WvcMQyCzSRWkDH
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MyBTYWx0ZWRfXzdMkNKKFPCgg
+ 1RHVv+qpNAMQ5uyq0KZ2zVnlwIY6k309W1rP15PFIrJST+Oyh6ccy9WckwjOWtGfmWDGyy7yd7n
+ 2BrE7D7C5MAPJ1wMp4rz4sdmiwpxWvTzpiV4+LQN3+hFmS52gCrq4vFGlCy6QInohAAlTMiC21U
+ bCG6Wddr4q0m2btito2v8du7SAB8ywrdfQTaVDOiF2E1G4ygMR3XAJ24V7soC/C6nB04rjV1sBh
+ OW3X/YtzP9DmNzznA6jr6GBvS4xPAp0CdGteMBDUh5dbeui/KoCWg3uX8DpReA/DJfhUAi3xh1R
+ MgiOZuyRyoraZXLKxIWw7m2NgqFiTvrbIwGT+2VyTBzWxubCXS9TjiyLA0oWEmKtOHeC/N8CxhS
+ FPPFFPoVuvpoVUgcscP/OLrIpFrYCw==
+X-Authority-Analysis: v=2.4 cv=ba/+w+PB c=1 sm=1 tr=0 ts=6b2162ba cx=c_pps
+ a=JbAStetqSzwMeJznSMzCyw==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22 a=0ZTk9OPTGWwGhhKpy7gA:9
+ a=QEXdDO2ut3YA:10 a=uxP6HrT_eTzRwkO_Te1X:22
+X-Proofpoint-ORIG-GUID: SE8TCRaI-W59XaqSp6WvcMQyCzSRWkDH
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ adultscore=0 lowpriorityscore=0 phishscore=0 malwarescore=0 suspectscore=0
+ bulkscore=0 spamscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150063
 
-On Fri, Dec 11, 2026 at 02:51:56PM +0100, Arnaud Pouliquen wrote:
-> Integrate OP-TEE-controlled firmware loading into stm32_rproc, adding
-> support for the st,rproc-tee devicetree property.
+On Fri, 06 Nov 2026 15:44:06 +0200, Dmitry Baryshkov wrote:
+> The layout of UBWC buffers (DRM_FORMAT_MOD_QCOM_COMPRESSED, V4L2 QC08C
+> and QC10C) has never been written down. The V4L2 formats are documented
+> as opaque with four or eight planes, the DRM modifier as "macrotiles".
+> In practice the video decoders, the GPU and the display controller
+> exchange these buffers, so each side has to reverse-engineer the layout
+> from the other drivers. Nicolas Dufresne asked for a contract to know
+> what the V4L2 plugins have to compute when passing decoded frames to
+> DRM.
 > 
-> When st,rproc-tee is present, the driver:
-> - parses the OP-TEE node phandle and the remote processor ID from DT;
->   they are checked when registering with the remoteproc TEE backend
-> - uses the remoteproc_tee operation set and registration path
-> - keeps reset/holdboot handling only for the non-TEE case
-> - uses a TEE-specific stop sequence.
-> 
-> Notice that the attach/detach is not yet supported and should be part
-> of a separate patchset.
-> 
-> Signed-off-by: Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>
-> ---
-> V23 updates:
-> - parse st,rproc-tee once in probe, before selecting the rproc ops
-> - fail with -ENODEV instead of deferring forever when the st,rproc-tee
->   node is disabled
-> - unregister the rproc before freeing the mailboxes and the workqueue,
->   as before this patch
-> - v22: https://lore.kernel.org/all/20260414152904.1679724-8-arnaud.pouliquen@foss.st.com/
-> 
-> V21 updates:
-> - reapply the V19 patch as the stm32_rproc-tee driver can no more
->   be used.
-> - update v19 patch to support the st,rproc-tee phandle.
-> - rework the commit message.
-> ---
->  drivers/remoteproc/stm32_rproc.c | 170 ++++++++++++++++++++++++++++-----------
->  1 file changed, 122 insertions(+), 48 deletions(-)
-> 
-> diff --git a/drivers/remoteproc/stm32_rproc.c b/drivers/remoteproc/stm32_rproc.c
-> index 6edf9a99e7d3..b2645baa9d03 100644
-> --- a/drivers/remoteproc/stm32_rproc.c
-> +++ b/drivers/remoteproc/stm32_rproc.c
-> @@ -18,6 +18,7 @@
->  #include <linux/pm_wakeirq.h>
->  #include <linux/regmap.h>
->  #include <linux/remoteproc.h>
-> +#include <linux/remoteproc_tee.h>
->  #include <linux/reset.h>
->  #include <linux/slab.h>
->  #include <linux/workqueue.h>
-> @@ -89,6 +90,7 @@ struct stm32_rproc {
->  	struct stm32_rproc_mem *rmems;
->  	struct stm32_mbox mb[MBOX_NB_MBX];
->  	struct workqueue_struct *workqueue;
-> +	struct of_phandle_args tee_phandle;
->  	bool hold_boot_smc;
->  	void __iomem *rsc_va;
->  };
-> @@ -226,6 +228,19 @@ static int stm32_rproc_release(struct rproc *rproc)
->  	return 0;
->  }
->  
-> +static int stm32_rproc_tee_stop(struct rproc *rproc)
-> +{
-> +	int err;
-> +
-> +	stm32_rproc_request_shutdown(rproc);
-> +
-> +	err = rproc_tee_stop(rproc);
-> +	if (err)
-> +		return err;
-> +
-> +	return stm32_rproc_release(rproc);
-> +}
-> +
->  static int stm32_rproc_prepare(struct rproc *rproc)
->  {
->  	struct device *dev = rproc->dev.parent;
-> @@ -653,6 +668,17 @@ static const struct rproc_ops st_rproc_ops = {
->  	.get_boot_addr	= rproc_elf_get_boot_addr,
->  };
->  
-> +static const struct rproc_ops st_rproc_tee_ops = {
-> +	.prepare	= stm32_rproc_prepare,
-> +	.start		= rproc_tee_start,
-> +	.stop		= stm32_rproc_tee_stop,
-> +	.kick		= stm32_rproc_kick,
-> +	.load		= rproc_tee_load_fw,
-> +	.parse_fw	= rproc_tee_parse_fw,
-> +	.find_loaded_rsc_table = rproc_tee_find_loaded_rsc_table,
-> +	.release_fw	= rproc_tee_release_fw,
-> +};
-> +
->  static const struct of_device_id stm32_rproc_match[] = {
->  	{ .compatible = "st,stm32mp1-m4" },
->  	{},
-> @@ -710,58 +736,59 @@ static int stm32_rproc_parse_dt(struct platform_device *pdev,
->  		dev_info(dev, "wdg irq registered\n");
->  	}
->  
-> -	ddata->rst = devm_reset_control_get_optional(dev, "mcu_rst");
-> -	if (!ddata->rst) {
-> -		/* Try legacy fallback method: get the first reset */
-> -		ddata->rst = devm_reset_control_get_exclusive(dev, NULL);
-> -	}
-> -	if (IS_ERR(ddata->rst))
-> -		return dev_err_probe(dev, PTR_ERR(ddata->rst),
-> -				     "failed to get mcu_reset\n");
-> +	if (!ddata->tee_phandle.np) {
-> +		ddata->rst = devm_reset_control_get_optional(dev, "mcu_rst");
-> +		if (!ddata->rst) {
-> +			/* Try legacy fallback method: get the first reset */
-> +			ddata->rst = devm_reset_control_get_exclusive(dev, NULL);
-> +		}
-> +		if (IS_ERR(ddata->rst))
-> +			return dev_err_probe(dev, PTR_ERR(ddata->rst),
-> +					"failed to get mcu_reset\n");
->  
-> -	/*
-> -	 * Three ways to manage the hold boot
-> -	 * - using SCMI: the hold boot is managed as a reset
-> -	 *    The DT "reset-mames" property should be defined with 2 items:
-> -	 *        reset-names = "mcu_rst", "hold_boot";
-> -	 * - using SMC call (deprecated): use SMC reset interface
-> -	 *    The DT "reset-mames" property is optional, "st,syscfg-tz" is required
-> -	 * - default(no SCMI, no SMC): the hold boot is managed as a syscon register
-> -	 *    The DT "reset-mames" property is optional, "st,syscfg-holdboot" is required
-> -	 */
-> +		/*
-> +		 * Three ways to manage the hold boot
-> +		 * - using SCMI: the hold boot is managed as a reset
-> +		 *    The DT "reset-mames" property should be defined with 2 items:
-> +		 *        reset-names = "mcu_rst", "hold_boot";
-> +		 * - using SMC call (deprecated): use SMC reset interface
-> +		 *    The DT "reset-mames" property is optional, "st,syscfg-tz" is required
-> +		 * - default(no SCMI, no SMC): the hold boot is managed as a syscon register
-> +		 *    The DT "reset-mames" property is optional, "st,syscfg-holdboot" is required
-> +		 */
->  
-> -	ddata->hold_boot_rst = devm_reset_control_get_optional(dev, "hold_boot");
-> -	if (IS_ERR(ddata->hold_boot_rst))
-> -		return dev_err_probe(dev, PTR_ERR(ddata->hold_boot_rst),
-> -				     "failed to get hold_boot reset\n");
-> +		ddata->hold_boot_rst = devm_reset_control_get_optional(dev, "hold_boot");
-> +		if (IS_ERR(ddata->hold_boot_rst))
-> +			return dev_err_probe(dev, PTR_ERR(ddata->hold_boot_rst),
-> +					     "failed to get hold_boot reset\n");
-> +
-> +		if (!ddata->hold_boot_rst && IS_ENABLED(CONFIG_HAVE_ARM_SMCCC)) {
-> +			/* Manage the MCU_BOOT using SMC call */
-> +			err = stm32_rproc_get_syscon(np, "st,syscfg-tz", &tz);
-> +			if (!err) {
-> +				err = regmap_read(tz.map, tz.reg, &tzen);
-> +				if (err) {
-> +					dev_err(dev, "failed to read tzen\n");
-> +					return err;
-> +				}
-> +				ddata->hold_boot_smc = tzen & tz.mask;
-> +			}
-> +		}
->  
-> -	if (!ddata->hold_boot_rst && IS_ENABLED(CONFIG_HAVE_ARM_SMCCC)) {
-> -		/* Manage the MCU_BOOT using SMC call */
-> -		err = stm32_rproc_get_syscon(np, "st,syscfg-tz", &tz);
-> -		if (!err) {
-> -			err = regmap_read(tz.map, tz.reg, &tzen);
-> +		if (!ddata->hold_boot_rst && !ddata->hold_boot_smc) {
-> +			/* Default: hold boot manage it through the syscon controller */
-> +			err = stm32_rproc_get_syscon(np, "st,syscfg-holdboot",
-> +						     &ddata->hold_boot);
->  			if (err) {
-> -				dev_err(dev, "failed to read tzen\n");
-> +				dev_err(dev, "failed to get hold boot\n");
->  				return err;
->  			}
-> -			ddata->hold_boot_smc = tzen & tz.mask;
->  		}
-> -	}
->  
-> -	if (!ddata->hold_boot_rst && !ddata->hold_boot_smc) {
-> -		/* Default: hold boot manage it through the syscon controller */
-> -		err = stm32_rproc_get_syscon(np, "st,syscfg-holdboot",
-> -					     &ddata->hold_boot);
-> -		if (err) {
-> -			dev_err(dev, "failed to get hold boot\n");
-> -			return err;
-> -		}
-> +		err = stm32_rproc_get_syscon(np, "st,syscfg-pdds", &ddata->pdds);
-> +		if (err)
-> +			dev_info(dev, "failed to get pdds\n");
->  	}
-> -
-> -	err = stm32_rproc_get_syscon(np, "st,syscfg-pdds", &ddata->pdds);
-> -	if (err)
-> -		dev_info(dev, "failed to get pdds\n");
-> -
->  	*auto_boot = of_property_read_bool(np, "st,auto-boot");
->  
->  	/*
-> @@ -812,6 +839,7 @@ static int stm32_rproc_probe(struct platform_device *pdev)
->  	struct device *dev = &pdev->dev;
->  	struct stm32_rproc *ddata;
->  	struct device_node *np = dev->of_node;
-> +	struct of_phandle_args tee_phandle = {};
->  	const char *fw_name;
->  	struct rproc *rproc;
->  	unsigned int state;
-> @@ -826,11 +854,29 @@ static int stm32_rproc_probe(struct platform_device *pdev)
->  	if (ret < 0 && ret != -EINVAL)
->  		return ret;
->  
-> -	rproc = devm_rproc_alloc(dev, np->name, &st_rproc_ops, fw_name, sizeof(*ddata));
-> -	if (!rproc)
-> +	if (of_property_present(np, "st,rproc-tee")) {
-> +		ret = of_parse_phandle_with_fixed_args(np, "st,rproc-tee", 1, 0,
-> +						       &tee_phandle);
-> +		if (ret)
-> +			return dev_err_probe(dev, ret, "failed to parse st,rproc-tee\n");
-> +
-> +		if (!IS_ENABLED(CONFIG_REMOTEPROC_TEE)) {
-> +			of_node_put(tee_phandle.np);
-> +			return dev_err_probe(dev, -ENODEV,
-> +					     "st,rproc-tee requires REMOTEPROC_TEE support\n");
-> +		}
+> [...]
 
-Please don't add IS_ENABLED() macros throughout the code, it is very difficult
-to read and even harder to maintain.  Instead, add functions with different
-behaviors enclosed by the macro and call them when needed.
+Applied to drm-misc-next, thanks!
 
-I am done reviewing this set.  
+[5/8] drm/fourcc: describe the Qualcomm UBWC layout
+      commit: 6362d9ef102b9333a5089f4ce2df928318817ad3
 
-Thanks,
-Mathieu
+Best regards,
+-- 
+With best wishes
+Dmitry
 
-> +	}
-> +
-> +	rproc = devm_rproc_alloc(dev, np->name,
-> +				 tee_phandle.np ? &st_rproc_tee_ops : &st_rproc_ops,
-> +				 fw_name, sizeof(*ddata));
-> +	if (!rproc) {
-> +		of_node_put(tee_phandle.np);
->  		return -ENOMEM;
-> +	}
->  
->  	ddata = rproc->priv;
-> +	ddata->tee_phandle = tee_phandle;
->  
->  	rproc_coredump_set_elf_info(rproc, ELFCLASS32, EM_NONE);
->  
-> @@ -838,6 +884,12 @@ static int stm32_rproc_probe(struct platform_device *pdev)
->  	if (ret)
->  		goto free_rproc;
->  
-> +	if (ddata->tee_phandle.np &&
-> +	    !of_device_is_available(ddata->tee_phandle.np)) {
-> +		ret = dev_err_probe(dev, -ENODEV, "st,rproc-tee node is disabled\n");
-> +		goto free_rproc;
-> +	}
-> +
->  	ret = stm32_rproc_of_memory_translations(pdev, ddata);
->  	if (ret)
->  		goto free_rproc;
-> @@ -846,8 +898,14 @@ static int stm32_rproc_probe(struct platform_device *pdev)
->  	if (ret)
->  		goto free_rproc;
->  
-> -	if (state == M4_STATE_CRUN)
-> +	if (state == M4_STATE_CRUN) {
-> +		if (ddata->tee_phandle.np) {
-> +			dev_err(dev, "TEE support not yet compatible with attached state\n");
-> +			ret = -EINVAL;
-> +			goto free_rproc;
-> +		}
->  		rproc->state = RPROC_DETACHED;
-> +	}
->  
->  	rproc->has_iommu = false;
->  	ddata->workqueue = create_workqueue(dev_name(dev));
-> @@ -863,7 +921,10 @@ static int stm32_rproc_probe(struct platform_device *pdev)
->  	if (ret)
->  		goto free_wkq;
->  
-> -	ret = rproc_add(rproc);
-> +	if (ddata->tee_phandle.np)
-> +		ret = rproc_tee_register(dev, rproc, &ddata->tee_phandle);
-> +	else
-> +		ret = rproc_add(rproc);
->  	if (ret)
->  		goto free_mb;
->  
-> @@ -880,6 +941,11 @@ static int stm32_rproc_probe(struct platform_device *pdev)
->  		dev_pm_clear_wake_irq(dev);
->  		device_init_wakeup(dev, false);
->  	}
-> +	if (ddata->tee_phandle.np) {
-> +		of_node_put(ddata->tee_phandle.np);
-> +		ddata->tee_phandle.np = NULL;
-> +	}
-> +
->  	return ret;
->  }
->  
-> @@ -888,11 +954,19 @@ static void stm32_rproc_remove(struct platform_device *pdev)
->  	struct rproc *rproc = platform_get_drvdata(pdev);
->  	struct stm32_rproc *ddata = rproc->priv;
->  	struct device *dev = &pdev->dev;
-> +	struct device_node *tee_np = ddata->tee_phandle.np;
->  
->  	if (atomic_read(&rproc->power) > 0)
->  		rproc_shutdown(rproc);
->  
-> -	rproc_del(rproc);
-> +	if (tee_np) {
-> +		ddata->tee_phandle.np = NULL;
-> +		rproc_tee_unregister(dev, rproc);
-> +		of_node_put(tee_np);
-> +	} else {
-> +		rproc_del(rproc);
-> +	}
-> +
->  	stm32_rproc_free_mbox(rproc);
->  	destroy_workqueue(ddata->workqueue);
->  
-> 
-> -- 
-> 2.43.0
-> 
