@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797371653;
-	b=yi6zxkbUG7WAyTOZn0T6kH8XQj1iwEdzPOYRhccie2gkkMy9x6h014pLwCcAjRKL6lM2
-	 xgaOWQ0xhDoh++NEbGTNYSZPQAnWU4I4oMpb3iCgvREHwIPUnnFaN/7iAQZLAqxtl2Md+
-	 6IkpJbFhFimZKeQ16tg2xKTI8NOOmzhyvjqSiqQKcPg8tvQeM+5nK27ouN4++Mimgavk2
-	 HaBpR7soj9kjqarU9CXvYmYNNth4V8tudWHfGA8gCLNmLUg9dtihVwH/S1tfm+Goi/GBZ
-	 6s/wVnXX/hN5niDNxdbHomXl8QqRZRMEYcvOzg7p+mfXaEVcM7TXvYoJLolXBf7+wtg==
+	t=1797371654;
+	b=f+IPd1c0RxQUkV5JI8u1jHG9ISM7kzgr0fcnTJFZ04kZ1r9vO8J8yPIMCYOaE3o5fYDI
+	 j3U+rLOTAF0d6aihgNyGUAs/4zM38B/1BTyKaw234ks47ZDR144lHrQM68K+anGzzmJbB
+	 lNmK8UU8wyF0N0PAro5fjfOBj555CpnC7r/kFJL2/YaTLAN/jUAZ3NZZ7liEvIqlAswuu
+	 d9P7qEZl0XZBQlXo24A9MD8uhk98J3W0kn+Pnokj+IXMGJYBBhksIrSFhSopJP5PaCGHI
+	 Sl8XN+dQqek83UReBNhuQPw8r584PP5Jtj45j+xVUr7iJVD4SmgLSLoGcnbF1BjGFRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797371653;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797371654;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=zbMW+n5kyV12zr4TtTy7hxMLixvPStLS4MYB5Q1mJpY=;
-	b=l+QvdAggzPUcBxw907V6RoTWSxdLRX1E74aDySikjk+ANpcUldAaHLNvUqEQp7l35KjM
-	 ytkEp4cWttTVVQJZglroC1yeNOiFUAaLu7LXd46lJk/giPWfeRlFZdEPjYskyJB0cNhCN
-	 eeUmoeVQuXckQ/hBMiBW/WNqiubTmRMfQiIYhrkGp8I73j4RPB/CehhFh5gi/Gj/eUe8X
-	 4hEX2vclUKh6HTFqotB0EAm4uBeUg0WnOFVfz9L4bkVAK40YYQhRx9wu+wPDfNu2otzsr
-	 fmXTMaToQ3AyDFXEc5xa32aBFln5MD2IaHrbp6OrdshPgZr7leXLEOhvkk1rHK16duw==
+	bh=3YBgAP+ZRAu+6ihCPkk9KpDiY5NgcqvUZlpXHYuwyj8=;
+	b=Mg7jE3ume4BzMSFEsvMEy/lZZTE5Re58b6iKYq9pTPYxgoZ+cGuCT/MKbqbIH2zBGJSa
+	 U5OdRmwZejke5LPfwQfy1RFSpMgtdgLpXwfo3FPPpnNO5JQ1e8BJqTh/V134VNDXu3eWd
+	 xr8UNd0olUiweZ1VN/CAOA//6rIOg7bqkPWJkM56fmcKHvXKOdczoQFooXZmLLvIGcIpa
+	 9mrtQeBTlhudPgdIL2ofl5ES6jEVwoiyQA9ZAUq0xMH7LbihrfChNbQADura+7/v74dSG
+	 3Qrl1Y2lj33Nr70UH6LlNGGW3gSoOgdYLqPubL2IJp7N9kUectUv5V4Jk9fnBqkQS8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="p/LnMUNc";
-	arc=none smtp.remote-ip=209.85.161.71
-Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ogqubgtY;
+	arc=none smtp.remote-ip=209.85.160.72
+Received: from mail-oa1-f72.google.com (mail-oa1-f72.google.com [209.85.160.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CCDD606A688
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:54:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CCDD606A688
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0928606A698
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:54:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0928606A698
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=p/LnMUNc
-Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71e03f31ff9so578976eaf.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:54:12 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ogqubgtY
+Received: by mail-oa1-f72.google.com with SMTP id 586e51a60fabf-4a72bcd6599so1090065fac.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:54:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797371652; x=1797976452; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797371653; x=1797976453; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=zbMW+n5kyV12zr4TtTy7hxMLixvPStLS4MYB5Q1mJpY=;
-        b=p/LnMUNcE6aXrW5ag7g6dJxSO6Ra9953coAVAmrw8ktcxIRyXxvhpzQgcB+yclSTI6
-         noygSnOSBkoiGuF8u5+mMbCTi3Y5zbQraVv71XjuX6/lCRkLnPRMDlCUK42Dh2fxYxUf
-         zYfpAsEY7NWjzsnyt+NjGOQCFJm1OF+72fC3SkBiA5cntjw7mR4tCGJC5jMoP+6WzoHW
-         q2oFGhAAFuaxY4onx9osLTMntSurS8WDb/KitkwvHc6O8mBILIq9sqgL9aTZ9TPL3fYq
-         zGLw8YfAZF/NWa4Av/lJ67BuVkmvLpMb5SigqB1QPv0ENb8D1b82QERFaeUXg/jHvZ6+
-         SJ3A==
+        bh=3YBgAP+ZRAu+6ihCPkk9KpDiY5NgcqvUZlpXHYuwyj8=;
+        b=ogqubgtYadb4lkWA1enm7PNfV84gYXcpMYnFYTofTd4LekaW/pruFTDjG84A4UPk0X
+         Bo3iUCWisKLGu6NrcW4DAupHgi6VvQ2nSqyoKdRiLnyLlDekDQucoVxaD/61q0/JOJQb
+         MYLrMjyqv87RGIT6LFQkePa2lUUlc15GUhk3DZl0Hrwtccqx6T4/d1UiiDUa7T/yAuWF
+         zJIYKw0iUMJT0ye9SfCBR3ovuF6unNMUU8fWeUv1csLMFCX+aJYIQb9A3l9swBSfHmBr
+         1fdx7nBY6KlxMBS7SPadVkQmIguEBTwVltZNqMoI8nm3/nfFmzJ4J2+qaIvsuXR2PJby
+         bV9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797371652; x=1797976452;
+        d=1e100.net; s=20260707; t=1797371653; x=1797976453;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=zbMW+n5kyV12zr4TtTy7hxMLixvPStLS4MYB5Q1mJpY=;
-        b=jgGojL3DkwKsfUFU8K9+r5L6YTIwyGmYeElIeEROADvvo2qWxoxAK5tT+YfcFlzIou
-         rQzpJ5ePdjBUfigEfiSM5GVgrG7mF1yOsIahWzpTj/wabNQEFhxOhQ6BhhKQbt93xLmu
-         aqsW6xYVg0OM+yPWg9ZbvHmxi6UvNnt+x0kKb10eDTW8MOphN8M+BXdabVhC7839AtD9
-         HA4gr1LJ1LxnTpD916+51aQ5kvOtzZta/VTRFK/pDgFPI5wD2Ds7XIpMLjSLbpv6PsMu
-         phSaVBSGMWt3RrGTG5hYHM9r4m3u0gfiPaA+jPgefL9gVZF/TmoO7ipvYbcqA6xiQ0Fd
-         AUMg==
-X-Forwarded-Encrypted: i=1; AL+hErHMxScRkk76H7tjnMIiAuo6LGdC0L7czuE8NAhaqynBNawouzFGmYXVu2xekqevYQ7HyCOsTtLPso0/zgM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjzv3unSpVcz+u2e2xWZEDntEgLdBtkAqz1W97lDpoqJiSOKS0
-	8SAVb1btl5AxtADeFRaGoIweoCFCkgpKpOa/kUywKFMvGCxJVYVoPYxHweRJ6OC6C9FYomtu9vt
-	tHAjlXQxa8EWPhQ==
-X-Received: from ilnv4.prod.google.com ([2002:a92:c804:0:b0:53c:f2dd:1e17])
+        bh=3YBgAP+ZRAu+6ihCPkk9KpDiY5NgcqvUZlpXHYuwyj8=;
+        b=o+gKOrSw+Rk39/j1wy5c2BylFmYKJEK1YM5TYeaIB1GHo46VfJD5N5AG7kjqlJyTxm
+         UU0Ov8ioXJzTBrzcBUdPQulrwUZWjukG/tKmVuygLoShP0pYB78z2alu5pehXSM67tAv
+         MQ0OSD5PRC49wyKVOUEsJoisu9+iz9XqvlZTl3mZ5lzSI5dklkOZrtYgrCdC4qro1QRN
+         01LBHlD6iRFqYhvBjxz+a5XtRxGS5FAIv+ev1oWUu0jQF4PiGWUWsTTL9hX2FJkDMPoC
+         siVhUOa8NKSXFpWJ+s5W9qyqGXzT7vpF3/3Xav9vIWyAbo3DUxixg4bmi5qVr/Hr5poH
+         oBKA==
+X-Forwarded-Encrypted: i=1; AL+hErEcmRVyVR1Ti2UcE4PY/rhY3h/GQw88rfK5GI4FTwspsOg1xbrr4kkk0gwRcGoxDpJvybvBahd2tFIM8e4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE/rFsmECWeC62mN2dplWwyIMDxs8eFdzMWwDMyolRTXQh96qqQ
+	bA4pGLaFOopsNDJqoOh2uOp8YBEdufCyYRB36csN3MqSkHVCB3WlDnB+DL+rliOsjpD81MdjLO1
+	lP7oCWxldQPgDJg==
+X-Received: from ilax3.prod.google.com ([2002:a92:d303:0:b0:552:f0ad:7d64])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:83d8:20b0:71b:bfdb:69c5 with SMTP id 006d021491bc7-71f69c4bae6mr363579eaf.53.1797371651528;
- Tue, 15 Dec 2026 13:54:11 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:53:48 +0000
+ 2002:a05:6820:81c9:b0:71a:fb4b:a99b with SMTP id 006d021491bc7-71ff0434898mr86984eaf.45.1797371652564;
+ Tue, 15 Dec 2026 13:54:12 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:53:49 +0000
 In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261215215406.985352-3-dmatlack@google.com>
-Subject: [PATCH v3 02/20] PCI: Add accessors for the saved configuration space header
+Message-ID: <20261215215406.985352-4-dmatlack@google.com>
+Subject: [PATCH v3 03/20] drm/amd/pm: Use pci_saved_config_get_dword() to
+ restore config space
 From: David Matlack <dmatlack@google.com>
 To: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
 	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
@@ -102,155 +103,42 @@ Cc: Alexander Graf <graf@amazon.com>, Alex Deucher <alexander.deucher@amd.com>,
 	Sourabh Jain <sourabhjain@linux.ibm.com>, Vipin Sharma <vipinsh@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Add pci_saved_config_get_dword() and pci_saved_config_set_dword() to read
-and change the configuration space header that pci_save_state() saved,
-and use pci_saved_config_set_dword() in pci_std_update_resource() instead
-of writing pci_dev.saved_config_space[] directly.
+Read the configuration space header saved by the PCI core with
+pci_saved_config_get_dword() in smu_v13_0_6_restore_pci_config(),
+instead of reading pci_dev.saved_config_space[] directly.
 
-The PCI core is about to change how it stores a device's saved
-configuration space, so code outside the PCI core must stop accessing
-saved_config_space[] directly. Export pci_saved_config_get_dword() for
-amdgpu, which writes the saved header back by hand after a reset.
-pci_saved_config_set_dword() is only needed inside the PCI core.
-
-For now, both accept only DWORD-aligned offsets within the header and
-are backed by saved_config_space[].
+The PCI core is changing how it stores a device's saved configuration
+space, and saved_config_space[] is going away.
 
 No functional change intended.
 
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
- drivers/pci/Makefile       |  3 +-
- drivers/pci/pci.h          |  2 ++
- drivers/pci/saved-config.c | 56 ++++++++++++++++++++++++++++++++++++++
- drivers/pci/setup-res.c    |  4 +--
- include/linux/pci.h        |  1 +
- 5 files changed, 63 insertions(+), 3 deletions(-)
- create mode 100644 drivers/pci/saved-config.c
+ drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_6_ppt.c | 8 ++++----
+ 1 file changed, 4 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/pci/Makefile b/drivers/pci/Makefile
-index e8d003cb6757..55a32db2566f 100644
---- a/drivers/pci/Makefile
-+++ b/drivers/pci/Makefile
-@@ -5,7 +5,8 @@
- obj-$(CONFIG_PCI)		+= access.o bus.o probe.o host-bridge.o \
- 				   remove.o pci.o pci-driver.o search.o \
- 				   rebar.o rom.o setup-res.o irq.o vpd.o \
--				   setup-bus.o vc.o mmap.o devres.o
-+				   setup-bus.o vc.o mmap.o devres.o \
-+				   saved-config.o
+diff --git a/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_6_ppt.c b/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_6_ppt.c
+index 95e288327e45..db133cbde761 100644
+--- a/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_6_ppt.c
++++ b/drivers/gpu/drm/amd/pm/swsmu/smu13/smu_v13_0_6_ppt.c
+@@ -2947,13 +2947,13 @@ static ssize_t smu_v13_0_6_get_gpu_metrics(struct smu_context *smu, void **table
  
- obj-$(CONFIG_PCI)		+= msi/
- obj-$(CONFIG_PCI)		+= pcie/
-diff --git a/drivers/pci/pci.h b/drivers/pci/pci.h
-index 8fc4b18738bf..f703a00a3e41 100644
---- a/drivers/pci/pci.h
-+++ b/drivers/pci/pci.h
-@@ -267,6 +267,8 @@ struct pci_cap_saved_state *pci_find_saved_cap(struct pci_dev *dev, char cap);
- struct pci_cap_saved_state *pci_find_saved_ext_cap(struct pci_dev *dev,
- 						   u16 cap);
+ static void smu_v13_0_6_restore_pci_config(struct smu_context *smu)
+ {
+-	struct amdgpu_device *adev = smu->adev;
++	struct pci_dev *pdev = smu->adev->pdev;
+ 	int i;
  
-+void pci_saved_config_set_dword(struct pci_dev *dev, unsigned int off, u32 val);
-+
- #define PCI_PM_D2_DELAY         200	/* usec; see PCIe r4.0, sec 5.9.1 */
- #define PCI_PM_D3HOT_WAIT       10	/* msec */
- #define PCI_PM_D3COLD_WAIT      100	/* msec */
-diff --git a/drivers/pci/saved-config.c b/drivers/pci/saved-config.c
-new file mode 100644
-index 000000000000..8c0addc496c4
---- /dev/null
-+++ b/drivers/pci/saved-config.c
-@@ -0,0 +1,56 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * Saved configuration space.
-+ *
-+ * pci_save_state() saves a device's configuration space header, and
-+ * pci_restore_state() writes it back. Code that needs to read or change the
-+ * saved values in between uses the accessors below, so that it does not
-+ * depend on how the PCI core stores them.
-+ */
-+
-+#include <linux/pci.h>
-+
-+#include "pci.h"
-+
-+static bool pci_saved_config_valid_off(unsigned int off)
-+{
-+	return !WARN_ON_ONCE(off >= PCI_STD_HEADER_SIZEOF ||
-+			     !IS_ALIGNED(off, sizeof(u32)));
-+}
-+
-+/**
-+ * pci_saved_config_get_dword - get the saved value of a 32-bit register
-+ * @dev: the PCI device
-+ * @off: offset of the register in configuration space
-+ *
-+ * Only the configuration space header can be read with this, i.e. @off must
-+ * be a DWORD-aligned offset below PCI_STD_HEADER_SIZEOF.
-+ *
-+ * Return: the value of the register saved by pci_save_state(), or 0 if @off
-+ * is not valid.
-+ */
-+u32 pci_saved_config_get_dword(struct pci_dev *dev, unsigned int off)
-+{
-+	if (!pci_saved_config_valid_off(off))
-+		return 0;
-+
-+	return dev->saved_config_space[off / sizeof(u32)];
-+}
-+EXPORT_SYMBOL_GPL(pci_saved_config_get_dword);
-+
-+/**
-+ * pci_saved_config_set_dword - change the saved value of a 32-bit register
-+ * @dev: the PCI device
-+ * @off: offset of the register in configuration space
-+ * @val: value to save
-+ *
-+ * Only the configuration space header can be changed with this, i.e. @off
-+ * must be a DWORD-aligned offset below PCI_STD_HEADER_SIZEOF.
-+ */
-+void pci_saved_config_set_dword(struct pci_dev *dev, unsigned int off, u32 val)
-+{
-+	if (!pci_saved_config_valid_off(off))
-+		return;
-+
-+	dev->saved_config_space[off / sizeof(u32)] = val;
-+}
-diff --git a/drivers/pci/setup-res.c b/drivers/pci/setup-res.c
-index 376f09630a4a..539d276c1248 100644
---- a/drivers/pci/setup-res.c
-+++ b/drivers/pci/setup-res.c
-@@ -102,7 +102,7 @@ static void pci_std_update_resource(struct pci_dev *dev, int resno)
- 	}
+ 	for (i = 0; i < 16; i++)
+-		pci_write_config_dword(adev->pdev, i * 4,
+-				       adev->pdev->saved_config_space[i]);
+-	pci_restore_msi_state(adev->pdev);
++		pci_write_config_dword(pdev, i * 4,
++				       pci_saved_config_get_dword(pdev, i * 4));
++	pci_restore_msi_state(pdev);
+ }
  
- 	pci_write_config_dword(dev, reg, new);
--	dev->saved_config_space[reg / 4] = new;
-+	pci_saved_config_set_dword(dev, reg, new);
- 	pci_read_config_dword(dev, reg, &check);
- 
- 	if ((new ^ check) & mask) {
-@@ -113,7 +113,7 @@ static void pci_std_update_resource(struct pci_dev *dev, int resno)
- 	if (res->flags & IORESOURCE_MEM_64) {
- 		new = region.start >> 16 >> 16;
- 		pci_write_config_dword(dev, reg + 4, new);
--		dev->saved_config_space[(reg + 4) / 4] = new;
-+		pci_saved_config_set_dword(dev, reg + 4, new);
- 		pci_read_config_dword(dev, reg + 4, &check);
- 		if (check != new) {
- 			pci_err(dev, "%s: error updating (high %#010x != %#010x)\n",
-diff --git a/include/linux/pci.h b/include/linux/pci.h
-index c77bfcc1d759..a8075a246b18 100644
---- a/include/linux/pci.h
-+++ b/include/linux/pci.h
-@@ -1541,6 +1541,7 @@ int pci_load_saved_state(struct pci_dev *dev,
- 			 struct pci_saved_state *state);
- int pci_load_and_free_saved_state(struct pci_dev *dev,
- 				  struct pci_saved_state **state);
-+u32 pci_saved_config_get_dword(struct pci_dev *dev, unsigned int off);
- int pci_platform_power_transition(struct pci_dev *dev, pci_power_t state);
- int pci_set_power_state(struct pci_dev *dev, pci_power_t state);
- int pci_set_power_state_locked(struct pci_dev *dev, pci_power_t state);
+ static int smu_v13_0_6_mode2_reset(struct smu_context *smu)
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
