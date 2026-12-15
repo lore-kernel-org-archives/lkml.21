@@ -1,88 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331615;
-	b=UbqDGeE7MrcUF5TYPkFZBBR9wL+aksvZ/YvZFDMXAy6IBOGjDUwls4xU/masHOwC2FQ5
-	 Mvr0ICseEmcOW/n3LmO4la2SQvtoGii47FjPS7FzTUzm52X6qZWWmnyyMV39ZERtFRivB
-	 Y6CoZ2uBvOTjna3baOOFmL5YoT8k0GTup7djw7F2A4Kf+v78rWkcZWdKisECun/HdyAD7
-	 NbXgHuqbMCAcDWWoFntRXQBbuM8F4567KDhiefdkTFeS8f0r0XHnXFsTB5b2avLpdKacm
-	 slQhylBoaVAnj6zOVTHU6kMYtfwUDKeYOUk6l3qGVGZuI9MN/pq24n88ezR1qcVgdrQ==
+	t=1797331670;
+	b=hctRhCM16sPjjswlAi4wxat0q0+8yQpbT+8aeWLn20NsxjoQb7QoQzmpIiIrrwPdTgKb
+	 bXb0Mg9vyLJmg/9xlX3RDfeRejC8Pv8UIGev4xvkCQHCYljp4S88jwXazCEpc8NwUovY9
+	 tfe+xPItGJ7f0R+YvikUVIpGO4ET8Sev4EvWsUmzu/7+pBTjKJc9qooIN6ZlHLCqMjqyj
+	 hKi6vaq608qQCnjoppOZ663B+V+oPdaL/OdboVBezeCMcI9D4SLEDi7UjnR+G3LPEYgZo
+	 duHfxHzhsvsnipDsovaXsnBKki+3n42DybxBd1m73pTm/h9hLqalffAUgPIjbOix2yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331615;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331670;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=bBKG6qEUjnX4IS215UMAx3sP86bEZd2cA4GtDh8k01M=;
-	b=OoxPS7KF4rkEfi6CMu+brhNTGViLSmYw/ufdkjUq51jc32m4oz8FPJXxOp1h1aHI/Ag0
-	 PFuALyK/vULXCG9frQbFNpqW/H4stC29Yn0W6h+cILODay8s/HW9uvipsXK2HLuzBUO36
-	 AjZNbqahR87KDatBbZDpZyiWNmrSp11jZkjElsGK94iBMfRRs6fBl/mtLaLJb6uQFHrsF
-	 zR3sTjfqzvMQfBPeQ5CUChXInK8vaP9/qZWBotQaVDwwRO47hC7NVllCACfROGYS8nf24
-	 42YCXLNuf24FYPegc2ii0DIOCPh2+G6Lmvwn+dXZUBsvNNziNSkeL0bhwH60aBLrjsQ==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=qMA6klQyICpl2xCVUh+N7gGARjLC7rIRuJGXaAT0iUw=;
+	b=FmAGo3QIaWRFHWKqB2NFrbXqRyR2p44mlSMGv3pnZg25PeWal/+ZS91RpEg6oksLijzZ
+	 z4n0kh/SJalqyEVkDnOPkxMGg951Aoh0AgT3pK1FS79erT2Noyc/iOkc4nKeIfjG82vwd
+	 kf8rLMjNtPVgDWR46wGYMqFBt6/qFNvQmn0mryv+w1ZMGoAG6Zxkb+bQBnFwwOBcpAfEs
+	 tmWtzyOOCIl5uQ3H2F1rKpEKdufr7rhvlmohfQjG99yThtm0C2bEnqNtZlbovWwe3gHQl
+	 ToW9CdOy7NBtvxE2DzbF9AZONcheH/t5kFJ9OMCbBCdwk9ayK6rWQbbPlVpKVm+wjAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VqBf3gub;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dmarc=pass header.from=resnulli.us;
+	spf=pass smtp.mailfrom=resnulli.us;
+	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=Oy7RQuhB;
+	arc=none smtp.remote-ip=209.85.208.173
+Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7E85F606A322
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:46:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7E85F606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A7AD606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:47:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A7AD606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=VqBf3gub
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a42b34e930so450480f8f.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:46:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=Oy7RQuhB
+Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b02426c82cso6257421fa.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:47:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797331614; x=1797936414; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=bBKG6qEUjnX4IS215UMAx3sP86bEZd2cA4GtDh8k01M=;
-        b=VqBf3gub0QEVsbVf8ciT4l028EeASnMuiygjvdEaBo0ffvON6SLk3sKzippBWOQXyT
-         uaeaOnuDxZmpRyZIgxm5hjMDMbRruRQkLAW1PpYExL2ssdRdUMyhh9ArLNwjukiDw5Gs
-         x92YUkrxSidpYELfRRQpe5zPv88gEqjPC53I5p9Xuo7XstL7VQpQjen3vT76gLuFL9Dk
-         RCI21XLu/MxejVShF1h2v5g0BetXdpiLU2fBAZPjuwe+gtjMtUXH+gwNkABRXcRLTAMs
-         93vKwnFEYzLdopO3sO1ik0iIt3dJuyW97tTjK9CPnLnZLDmlahIaPeOnPSZRdo/50DoP
-         /cuA==
+        d=resnulli.us; s=google; t=1797331667; x=1797936467; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qMA6klQyICpl2xCVUh+N7gGARjLC7rIRuJGXaAT0iUw=;
+        b=Oy7RQuhBlc9bAzGcw4PJ8LRTzkmbC5yeIP+m5JXjubxw+ySpVxiyf/nscKevnOxBLv
+         E2eMWov6BGE2aO9FTgpgkSUEYbOLXtxhKkNRdPp0JFE6luFw2jJmK4pdL4R42AhAAQ38
+         ReWy8nCR40yIGyYNo5zInhVDhPfjPob0cyVUDO8rJoQDBQCJd2P3s5/BrJxyYt8n1y7w
+         Un8+TCixFtnap/aB/S4zK4pXUNwcgDN0RuKLVrOqM1rqgGY2eVyoIYs/OpLCQagEm/LN
+         fZ2HN/xqi8L2Vq00D196dq8bf0dLOzLfEcO/BEdR6oJgBcM1vASQix0u2F3Qi7HHTZ3u
+         DsWA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797331614; x=1797936414;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=bBKG6qEUjnX4IS215UMAx3sP86bEZd2cA4GtDh8k01M=;
-        b=GV5alQF8oOx9TY9r9fs0iA3CEfeX8URWLdD3cRkS1jKod0JzVg0UWpv5NKVp0UEk8m
-         AdiQQXOrlpqZqPCFcr/0dP8KpdjYvWNT9iWGHHkvvHR9w3s8O7Q3yEiKEzHm47puhJvw
-         3l9jq26cHqY0JTmQjLvZjNykh5dP+jsw8J7ZN0jAy9fdFSBmLEFpycDV1Jhnhqj/mTgh
-         QZdKSLIFfzFpdazqUhhBPxF6g64JVJDc69daxwBxXrKdCgvKSo7WXVZxjfo4hNKNvXOi
-         c5XiQNXcN52DJ3Cffy55Rmk8WOkoz87TOVGb4rhQKqm1yqHb454LbHXxbKGRSwzpKv/X
-         szAQ==
-X-Forwarded-Encrypted: i=1; AL+hErEopRmEKT4xK6rb75+cLop8FJur760pqDA9hun1Ma6+P/LQlFnANUapa3I0IF/zTmZ/B8MuQi1MrqfI990=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFopQdXjasC7J9g47piFcltyiA3jXTZXtfj3r8nspRRVxal1S+3
-	kDm3Hk5UbRsAFNPpvlgp+dTPXKKxfk9wHv5bQP26G2RFPBmSCrkIt26ffGF2nBAmdAo=
-X-Gm-Gg: AZFdTZddfWuICTIC9C7FEDHM3tPPKaKrN3GRxnfTfxP5SiKiOj3OMlU0O16VhPhC8PZ
-	mfmURumqbQWlwmJQcxTxGeUBOGqvsyXUTaRyJEgDP98ZaZWww0qtlSxOZeiKXh5yrTgVdPQAnZL
-	9Q9SQR+xHIVqs5NIxBpWMEBnz2FGgJToAA9xBodaiMGRTl2BCcFkLSdQXphciBcSZxM1jn2Pgek
-	++2h+Ba9CwN4jnA6VgKsTzvBSA9a6pvKdZ1eYks7qCSt7jSzqKKdT2tVnoHCbeLI8envD2KP/+o
-	W4dhTrc0ZXy1xj0Y3mY8WUzDuX8yErsTEdkZYbmuNyJndZ6TbIiLuCNWW5CoBEj+O7F6pJd1IsN
-	XaqB32Hs2x2q0/qLwZi01DzNhBjjfTLTigt8ylRkfU4JW7AbAMJ+vFWeLt6CcjCnrHSQrIPBdV/
-	X2ocSUvZZwxe75ow6G71x0Z04WpQLT8b6RHVGVO88HRHDk3MeVirmWxQt/OAVcaMn/lmMHAg8/9
-	3SpdThCF+Htxr8nQvyu1lY5/TGoMyUvUfSPqFxEQN6GONqzZwRgm/v1e9BLlCHoOldUe4c9BWy5
-	NtNNccpysDQ0DBXWaC4=
-X-Received: by 2002:a05:6000:1a86:b0:4a6:4ac6:d952 with SMTP id ffacd0b85a97d-4e92468c6d9mr2817494f8f.31.1797331612235;
-        Tue, 15 Dec 2026 02:46:52 -0800 (PST)
-Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b65sm2884349f8f.12.2026.12.15.02.46.51
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 02:46:51 -0800 (PST)
-Message-ID: <41625f53-dc09-4eaa-9503-424e6fcf130a@linaro.org>
-Date: Tue, 15 Dec 2026 10:46:50 +0000
+        d=1e100.net; s=20260707; t=1797331667; x=1797936467;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qMA6klQyICpl2xCVUh+N7gGARjLC7rIRuJGXaAT0iUw=;
+        b=uHOVdzDnEhPLLjvhgNPUD0dIuC4Q8fYasNzFjRQqTrNrV2qhSCnhF5RDgTDwQkuH0E
+         GbAT5Jo/rhbZ3e3IB32N30mDcekwdsrpt9sLVaYue8817L7HKSlL7KSZrD44x2BBq0dJ
+         2SQrqXFMe7EMw0sWDVQ0XQn/Jk1JJ6Sh5Qs6vuU0Vm8C6MvAuLqBL0DAZiGhwR/TjC4Y
+         ocvfKqEQ17rOitDbQnsUF6Z4Xi3U2xLIPsegJUVIrHjSOZXoyPjEtB4ekjKncXMuZACc
+         0PVuQINGXLAlJVxVVqiLQydK5/Lf1PaYVZCAv5nvX7Nj0AVM3KsTcGbsyXcDwC6RArat
+         Ny8g==
+X-Forwarded-Encrypted: i=1; AL+hErE035REN0fmNim0DJ+viafv3QZOski0UBcVxjMCOF7vY2FL98XFoUrnKAWYoC064UsPFtfxNGhcplN+Kj4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG3qYEPHF3tvdmIOE4NL1BgX8VY4Iu+ovYxAfzsZoHOhh8DC01g
+	1rqqUkDb6SAWpbprszltHizdnF0Ug3eS7mRVpZtHq9qd4mfKF2sXJp11DZkjyumcHq0=
+X-Gm-Gg: AZFdTZd6+QCkVUOn8q6G6o4kaPiOxqhlLgUc0OTWFjTz3jsFHOLW0v2rujfb9mzchD9
+	leGCYUEY5SKoIWEDbFKK3DCI4bILrs3AVXd9kdKT0bQXE3Mj/J3ED7gJyJ3vQPAa0L+zoeHTRxL
+	zO/q43uRzoixlSgR+xUS7qLIv3bJ8KOipIEJClThxBWB+FHT4sm6A9TFv8JTbywFSOpWn+Ino1J
+	rj2c7+Z+f43ZBACZUji1MlcgiO2KGJinTuIyafnfRXA0dB1uwbr+qkXmYn/WgPA+8WFKhm7ySW/
+	3/RZowWFlZuUGZ2E+RSkHS2yBRz2sVWsNhed3oEAff0a3nQ97WZ1QA85AEwADgNxr1H74aJvIEI
+	Ng1vzT4dpxmrpY3kjTv8YIERHcbPi3Lmne4mnq5fR6RUmNcgVGO2bXenZNFB0WyQkUpi4Yqz6MU
+	LFQrJBENsdNxS7zm618HunRVWu7JAlYx/Wku7xJf1Yl0PcV+VIZ9gzWY2e0bcTRn8jwcGCIlGA9
+	iioFHMWelbM1ymS8sHZDUTibTensNI34GBfOrweLedOO1VVv8DvOEWxIqgAvu/lEXvLajz7gkIt
+	cc1DJFN8iCeTUexZYKA0q3gWFK7wpVxmDdjTMk8=
+X-Received: by 2002:a05:651c:a147:b0:3b0:1749:a49b with SMTP id 38308e7fff4ca-3b87523e587mr6483211fa.8.1797331667196;
+        Tue, 15 Dec 2026 02:47:47 -0800 (PST)
+Received: from localhost ([140.209.217.212])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b8da356b9dsm3069641fa.14.2026.12.15.02.47.45
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 02:47:46 -0800 (PST)
+Date: Tue, 15 Dec 2026 11:47:42 +0100
+From: Jiri Pirko <jiri@resnulli.us>
+To: Peter Fang <peter.fang@intel.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, 
+	"Edgecombe, Rick P" <rick.p.edgecombe@intel.com>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>, 
+	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>, "drdeeglaze@gmail.com" <drdeeglaze@gmail.com>, 
+	"James.Bottomley@hansenpartnership.com" <James.Bottomley@hansenpartnership.com>, "aik@amd.com" <aik@amd.com>, 
+	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>, "Xing, Cedric" <cedric.xing@intel.com>, 
+	"alistair.francis@wdc.com" <alistair.francis@wdc.com>, "linux-api@vger.kernel.org" <linux-api@vger.kernel.org>, 
+	"Reshetova, Elena" <elena.reshetova@intel.com>, "kas@kernel.org" <kas@kernel.org>, 
+	"ankita@nvidia.com" <ankita@nvidia.com>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
+	"Jiang, Dave" <dave.jiang@intel.com>, "Quigley, David" <david.quigley@intel.com>, 
+	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>, "x86@kernel.org" <x86@kernel.org>, 
+	"jpiotrowski@nvidia.com" <jpiotrowski@nvidia.com>, "suzuki.poulose@arm.com" <suzuki.poulose@arm.com>, 
+	"lukas@wunner.de" <lukas@wunner.de>, "Vivi, Rodrigo" <rodrigo.vivi@intel.com>, 
+	"jic23@kernel.org" <jic23@kernel.org>, "ksinyuk@kernel.org" <ksinyuk@kernel.org>, 
+	"sameo@meta.com" <sameo@meta.com>, 
+	"sathyanarayanan.kuppuswamy@linux.intel.com" <sathyanarayanan.kuppuswamy@linux.intel.com>, "qinkun@google.com" <qinkun@google.com>, 
+	"pgonda@google.com" <pgonda@google.com>
+Subject: Re: [PATCH RFC 20/20] attestation: Add the TDX family implementation
+Message-ID: <ayEawgCqrhJFX_Sr@FV6GYCPJ69>
+References: <20261103005851.GH3889730@ziepe.ca>
+ <au5LCE1jau0yDo5S@intel.com>
+ <20261109171236.GP663069@ziepe.ca>
+ <cbef9bda9241ffe98652172edb67fab3eb1c35ee.camel@intel.com>
+ <20261109234252.GR663069@ziepe.ca>
+ <4c75b369b68c98c5c35e296895b6935342dc7dc1.camel@intel.com>
+ <20261110131114.GV663069@ziepe.ca>
+ <avNfZ0lLl-OrkCHs@intel.com>
+ <ax5DREt0LSqhMPp6@FV6GYCPJ69>
+ <ayCDIjHKfWztvA9x@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,79 +119,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] coresight: tmc: Add support for Embedded Trace
- Streamer (ETS)
-To: Eric Chan <ericchancf@google.com>
-Cc: sashiko-bot@kernel.org, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, coresight@lists.linaro.org,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Suzuki K Poulose <suzuki.poulose@arm.com>, Leo Yan <leo.yan@arm.com>,
- Mike Leach <mike.leach@arm.com>
-References: <20261211191316.1122535-1-ericchancf@google.com>
- <20261211191316.1122535-3-ericchancf@google.com>
- <sashiko-outbox-264408@kernel.org>
- <18f065ab8afd178a.3137322e31362e3134372e313234.1f41ed.0000sendgmr@google.com>
-Content-Language: en-US
-From: James Clark <james.clark@linaro.org>
-In-Reply-To: <18f065ab8afd178a.3137322e31362e3134372e313234.1f41ed.0000sendgmr@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayCDIjHKfWztvA9x@intel.com>
 
+Tue, Dec 15, 2026 at 01:00:34AM +0100, peter.fang@intel.com wrote:
+>On Sun, Dec 13, 2026 at 08:16:15AM +0100, Jiri Pirko wrote:
+>> Tue, Nov 10, 2026 at 07:16:07PM +0100, peter.fang@intel.com wrote:
+>> >On Tue, Nov 10, 2026 at 09:11:14AM -0400, Jason Gunthorpe wrote:
+>> >> On Tue, Nov 10, 2026 at 01:30:16AM +0000, Edgecombe, Rick P wrote:
+>> >> > On Mon, 2026-11-09 at 19:42 -0400, Jason Gunthorpe wrote:
+>> >> > > > So we have this SGX based quote format that is fixed because it already
+>> >> > > > exists
+>> >> > > > in the wild. Going forward we are moving to DICE, but that is a standard
+>> >> > > > format.
+>> >> > > > So also somewhat fixed. I guess the question is: is there some combo of bits
+>> >> > > > in
+>> >> > > > each blob we could check that could deterministically distinguish between
+>> >> > > > the
+>> >> > > > two? To do this we would need to analyze the quote formats.
+>> >
+>> >Yes the first few bytes of the quote are a tell. The SGX quotes start
+>> >with a fixed header (04 00 02 00 or 05 00 02 00). The DICE quotes are
+>> >CBOR Web Token based and start with the CBOR magic bytes (d9 d9 f7).
+>> 
+>> Getting back to this one. The TDX provider tells a DICE quote by these
+>> three bytes, and I can't match them with the only public sample I
+>> found [1]. That one is a single CBOR item and starts with:
+>> 
+>>     d8 3d    CBOR tag 61, CWT
+>>     d2       CBOR tag 18, COSE_Sign1
+>>     84       array of 4: two headers, claims, signature
+>> 
+>> d9 d9 f7 is CBOR tag 55799, the optional "self-described CBOR" magic
+>> (RFC 8949, section 3.4.6). The sample does not have it, at the start
+>> or anywhere else. The parser that comes with the sample [2] detects a
+>> DICE quote by "d8 3d" or "d2 84" and refuses any other outer tag, so
+>> it would not even take a quote with tag 55799 in front. The quoting
+>> extension document [3] only says "EAT encoded as a CWT" in Table 3.8.
+>> 
+>> So what does a DICE quote returned by GetQuote start with?
+>> 
+>> 1) tag 55799 and then the CWT, as you wrote
+>> 2) tag 61, as in the sample
+>> 3) tag 18 directly, without the optional CWT tag
+>> 
+>> Is the sample perhaps older than what you describe? And is the answer
+>> going to stay the same, or does it depend on who produces the quote?
+>
+>Thanks for letting me know. I wasn't aware of that repo actually.
+>Please treat it as a POC thing and not a documentation of the quote
+>format. The "d9 d9 f7" (CBOR tag 55799) byte sequence is the current
+>plan for Intel's DICE-based quotes. The plan is to publish the official
+>format soon. The attestation folks just did a redesign to better align
+>with industry standards.
 
-
-On 12/12/2026 04:00, Eric Chan wrote:
-> On Fri, Dec 11, 2026 at 07:28:49PM +0000, sashiko-bot@kernel.org wrote:
->> [Severity: Medium]
->> Can tmc_shutdown() and tmc_disable_ets_sink() disable and disclaim the
->> ETS device twice during kexec?
->>
->> tmc_shutdown() calls tmc_ets_disable_hw(), clearing the self-hosted
->> claim tag while leaving csdev->mode as CS_MODE_SYSFS.  During arm64
->> kexec, device_shutdown() runs before machine_shutdown() offlines
->> secondary CPUs via coresight_dying_cpu() -> tmc_disable_ets_sink().
->>
->> tmc_disable_ets_sink() then calls tmc_ets_disable_hw() again, even if
->> csdev->mode were already CS_MODE_DISABLED.  The second
->> coresight_disclaim_device() hits dev_WARN_ONCE("External agent took
->> claim tag") in coresight_disclaim_device_unlocked().
->>
->> Setting csdev->mode to CS_MODE_DISABLED in tmc_shutdown() and skipping
->> the hardware disable in tmc_disable_ets_sink() when already disabled
->> would avoid the double disclaim.
-> 
-> Hi Suzuki, Leo, James,
-> 
-> I verified this Sashiko report and it is a real issue during arm64
-> kexec: device_shutdown() -> tmc_shutdown() runs before
-> machine_shutdown() offlines secondary CPUs via coresight_dying_cpu().
-> 
-> Fixing this cleanly for ETS requires both setting CS_MODE_DISABLED in
-> tmc_shutdown() (skipping the second hardware disable in
-> tmc_disable_ets_sink()) and tracking a shutdown flag in tmc_drvdata so
-> concurrent enables on still-online CPUs cannot re-enable the sink after
-> tmc_shutdown().
-> 
-> While auditing this path, I noticed ETR appears to have the same
-> pre-existing issue in tmc_shutdown(), where subsequent CPU offline can
-> re-enter tmc_disable_etr_sink() (and tmc_update_etr_buffer() in perf
-> mode) after tmc_etr_disable_hw() has already disclaimed the device and
-> cleared drvdata->etr_buf.
-> 
-> Would you prefer that I:
-> 1. Keep this series scoped to ETS only in v2 (fixing the shutdown path
->     for ETS) and send a separate fix patch for ETR, or
-> 2. Include the ETR shutdown fix as a preceding patch in v2?
-> 
-> Thanks,
-> Eric
-
-I think because this is a pre-existing issue and it only happens when 
-kexec is used while a session is also active, it's not necessary to fix now.
-
-I wouldn't even fix the shutdown path for ETS, I'd just use the same 
-pattern as ETR and then both can be fixed at the same time later.
-
+Cool. Thanks!
