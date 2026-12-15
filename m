@@ -1,49 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332537;
-	b=hMmlaCN4Rf6EOGXdx01Z0X12s50A/K8RvA/33atXhzwGbpZHO8KMukeULegt45fW8Vxh
-	 zVo9fZX6dcgqjSLqFX9o77do2AvNe3m2xWybTf3Y9irBTFI995xB89iCk8r2U8FaIgaED
-	 MKASgL+jD+dGI0Ulue2d89KwZE13SaeJjWjML0B9HSWgvHj0XD2njYaybb3xgjizeHKw9
-	 8LA0qvYlvScklSy8LvJKmvSO4wQiStEqLa86ViLn/INiimyPiDPP2NRa72kacEYw7T/wx
-	 x+uwsgWfd9QPdUySVnIIGxmJDBKGyrWm4GY7lFNhb2UjS1z5pKJMMhD+NTz+1gJ3GFQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332537;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=jxMLgqZs/iJs2R6eZ+2WHoa5Cs2Dy71MEE0b1GXAtzA=;
-	b=PCw3XIqxrT+V5M/w08Ab8sR3aq0ygCriwJlsy8FELcba+GTHbWCkGVYM6q0j9004MjpH
-	 9XPzdxeFN9klB/mPev1QVRIaRiobeKea13WnxmAIjSvrYqykxVA+CtG3dHnONDtxZuDeT
-	 UreQ2cTseeJCqLvMj+snhphGvP+rHvjYbny5VEkhM1ssbEC6OOfPlz3qx4sD3o/IBMEHy
-	 v36jewtwgzYln9wHDv2xnXp3NVqKPGHxdG+FuiUnPvESpCLQEcXDPJKVss/x1JY3xZ23N
-	 AKfUPUs7J830WaFsdw2QbpOndhGJLbGVVZVN7fxc2zE9lonJKfl0Mx+eGxvgKodXE5w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hBDT3Zzq;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 92791606A31D;
-	Tue, 15 Dec 2026 11:02:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92791606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797332548;
+	b=318pR2cfvwVfjCxeKTw3LqaolzeAAdTq751e8eVM0YAQ15IABvNQKIE4WEh98XzX1v37
+	 pS6rSkOt7Bv/nRH0x9bbmRm8SkXLQfBKVxXXGLxYdmyaXdFYypsvqjdfveotw5JhFZ3Oj
+	 /yPTiFf25XS54LLCh+qOs8xLvfCcTYjX1cmkKQwxsT8KM00h0IpexwwppFy3MoJ7+wD3c
+	 9gaO7l9pCTHoba1YRg5vdXjTJ6zIvBh3nWgxq4MIjnhO4s9RhrhpXaRoUNsJEAQClMC7Z
+	 StikCw66gFPv7no7ps3w5AJozH8nwHMCPcLGl+XWSCzYDr4/AtAMFPYX1lPTz137+uQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797332548;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Qp9pEYhOD9JZxmPYgk1bSCF0RkjNBgIk4tOnwkHmdiE=;
+	b=ek+wMKn4cFG2jnR7o9WolqOOlFCq90HsCzznkP6BaBybvKc4NkbpXouCw8j6lD7ADD6c
+	 0z8CPlLmdb+nqpGjYNQJn53/f9SJJFXVz+pOYz9E95j1WpRr5KyrTbyuk/hzDJNr3Kxqo
+	 b2ECojdiqZPQTO9JK14ICl+HXmVYR0B0BnHa6gPScggXpn75xwNwLuYpl/tzrAKNk9f9g
+	 Oy2AP5ggy2qwee6rk3szzYsj64SVsmsRgzIonzG4plPZe+YoQKrjK9hqcW1e2dyEnSD9Q
+	 olaHVwhhJB/v7gjIzR/jgmIz6/Q1qh0//9a8TMDtCtRsolVs/ENk1VJLFqHjO38miHA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=KWevsIiT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.44
+Received: from mail-ot1-f44.google.com (mail-ot1-f44.google.com [209.85.210.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F898606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:02:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F898606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=hBDT3Zzq
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 432E2143D;
-	Tue, 15 Dec 2026 03:02:13 -0800 (PST)
-Received: from [10.57.34.6] (unknown [10.57.34.6])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 246853F86F;
-	Tue, 15 Dec 2026 03:02:14 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797332535; bh=M/4Wximbo0NEnMQi3JbpJ9FOIhFArERX9p5C06kTsHk=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=hBDT3Zzq+IHn/aXVfmiGU0qreoFZPllf7+sc94yUjyi1O69xyqS5WTpwF6E1hWF93
-	 mgkXl/Gc/95RW30yIKsMnMhhdevof3koh/eDJuVXB9uxCvZkXkgi+pHOaOkiDBb6w3
-	 K8pBHTafGyJut+G0w8QA8lCt3ca3MkXPc2ExvzgY=
-Message-ID: <b05cd9dd-f6c8-4b9d-937b-5d6d1765a14a@arm.com>
-Date: Tue, 15 Dec 2026 11:02:12 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=KWevsIiT
+Received: by mail-ot1-f44.google.com with SMTP id 46e09a7af769-86473d9d91eso255207a34.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 03:02:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797332547; cv=none;
+        d=google.com; s=arc-20260327;
+        b=msNX7v7miTY5deIpd6PemEoAuMhCsnAkdzLiC8l3Sj0VRwN0aG1J3q9udHYaGd1tgq
+         5EMq0L5jT/N90iBNta0jTxVqwus2hORtSoLqB89OY1+M4Sdv9Vw8aRG8Qh7sbMTTkYMl
+         Kf9CK2w4ugpX3ASWSVkLUOpxcEixvsbV8BW5MmXjBP8SDsfIiWBD8aKWifOrroMI6SQF
+         q7rAQm2Ucrqaaw8qwBCK4BGKpSUBrGiaXxrRsGiGfvRNRGVkIvaGqueeQUvsvNTnIn+3
+         piFNyAZdiDNK0CqW1a0WU1/+6fIvPrAwZCzVp6HmsnINf+sTqGnOemUmKattzA52fpXp
+         ap+g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Qp9pEYhOD9JZxmPYgk1bSCF0RkjNBgIk4tOnwkHmdiE=;
+        fh=YKwOzArzQmlOYFBXNUwyho74QWCxz5yU6v+4L02w8DM=;
+        b=R0HzDsdRWBN16gLo9CMTjeRRPph5UJzm6pKe534IVNZuBaBPdTjLiGtU0P5LgUq7oJ
+         HIpL2IwfPt5trG55EI4XFTOJDGlDmuY4Pqk2ThGbu566ybMSBT6Ai9ycuEhRpDKnHFq4
+         pyFHBcfcKSRiTo2Oe0adnREDz9jqXSUDuMMAKJmnGJwm661gOt1OOhziz9PYW3NLHikI
+         ZueFDMrL7U/FvRfI8xBC1DzECDsAz194UI5nVBnxpSQp0Yfe8+VLkOkebIKuwQnsuVgk
+         Ko/pxIy4xMw1574WWN0M3RNYk+ieBkDI1dMTdFo8klXn/d0Cj0Vrh4q/IOUpnj1dL5oF
+         SNjg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=bytedance.com; s=google; t=1797332547; x=1797937347; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Qp9pEYhOD9JZxmPYgk1bSCF0RkjNBgIk4tOnwkHmdiE=;
+        b=KWevsIiTazbG+qQc0cmwnCcFEI4tGaRkMBFogQOfGiZBpQ0FPZ0rpVDhygXNSzmcOP
+         fW+fQK/Si5rPb+EdoRcOW1XBClsTtmzd5QF9gk354DKBVneyyMiERpkZeWgglDNuyx82
+         Nq5H3ncmFkNYImDeez7ly2YwHMBLArNwYQxFS+02lzH39HEQ1HAk3XTmlyUwhgqdfu62
+         xKIsQfzTIbtIXH/Cw4rcCfIAUx6lDCxN8ujE9i/VPPTaKThRinCVQXrxeE5+vzAMAcrU
+         WyqWHefmf3KYn2ddcLfjLTVeSvFXa8o61YjgaUOSiql1Dylh6CZ1tp2SaYPMpdXNXJQH
+         y7+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797332547; x=1797937347;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Qp9pEYhOD9JZxmPYgk1bSCF0RkjNBgIk4tOnwkHmdiE=;
+        b=oO8uMypYRojRBiJgVP3b1f7pjhXiVfLo08gubFvrwI6UOOogcrr49JuEJGmy0ILD0h
+         ihaVBI0HKYoxfpjATMc97MG7MclpWy3D/mTE61FU7birDpNDGmC3XWqRCshPHocSo/yL
+         +Z76DPKGk9oCo+IH9v3SSxyP+D1/iwShCzAIs57aQcS4FaimKg7IsfJjjpXDOYVemUQ/
+         ZGalIapWNBpicltsViPccXeTBOOel+4Tb9PxasNwkyPeKrqeBPpf+I+RrXJ3Scp53Q6K
+         Kt3qlEPG1ZKJFPxw8GIE/5fS5mGMmsdXctpBstHpwb289PumzTZB6G7Zzxp48Q5qLOKP
+         vjmA==
+X-Forwarded-Encrypted: i=1; AL+hErGL6YQmNQwOHax/66SdGXmpucfcVPlpcoIV1mBLGMoVzo8k1qqi82K9owRy667nulZpL1OiVfuBbWzJSTE=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8+DucEhneNCFUnkrSEpCsrIKtyyKQ3HdtxgrnObigWiqphjV24
+	PMbyuDS0NrmIPXST11IqCKzDvU1lXHAgP/DJIHiF6QMdgrT3V6V6qQkLioYZEni48ovHxrKupC2
+	LVBvqaOczMbijOIn35xaNLRyv6ed24dILu1X2ZG18IA==
+X-Gm-Gg: AZFdTZc695Uk8rgpW5/ZpA3ALbM8aSxMAWQR26N2pODR4PbOnVE4fKDL6pwr6px84C5
+	x39SGlw0DsLpfarlHoiZGSGhyTCaiaPlPfNV3F8Yvgg/cH8vYSecwoadfGxZjT6iEf2v19izH1U
+	BlXIXiVsa/IRbjp8pLVmDhSi10pWgvMwoG4t0x+NKcKV9R/QmXmxaWN8pgIGSQraltOzhhIUaWd
+	P+4ylUXb4FCHJ42CeT/XZ/CztWBxSH1HiNotcfBtaHMU+oDmid4sB78ANQ+u76/c+C2ZGxgFEZx
+	3bm9LsJm1p04Z1GlLamQ+7e+h+YXQmt3djfobeCcDm8NnHljlyv6MVfLM2x3pVpNtUt4Z8yrWzu
+	s67ujH0+9uvK9MSN24KnP3trDM56IDIlJeMW2V1v9mfn3
+X-Received: by 2002:a05:6830:84d6:b0:864:c57b:1a59 with SMTP id
+ 46e09a7af769-864c57b287amr1719197a34.8.1797332547109; Tue, 15 Dec 2026
+ 03:02:27 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,84 +104,123 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 2/2] coresight: tmc: Add support for Embedded Trace
- Streamer (ETS)
-Content-Language: en-GB
-To: James Clark <james.clark@linaro.org>, Eric Chan <ericchancf@google.com>
-Cc: sashiko-bot@kernel.org, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, coresight@lists.linaro.org,
- linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Alexander Shishkin <alexander.shishkin@linux.intel.com>,
- Leo Yan <leo.yan@arm.com>, Mike Leach <mike.leach@arm.com>
-References: <20261211191316.1122535-1-ericchancf@google.com>
- <20261211191316.1122535-3-ericchancf@google.com>
- <sashiko-outbox-264408@kernel.org>
- <18f065ab8afd178a.3137322e31362e3134372e313234.1f41ed.0000sendgmr@google.com>
- <41625f53-dc09-4eaa-9503-424e6fcf130a@linaro.org>
-From: Suzuki K Poulose <suzuki.poulose@arm.com>
-In-Reply-To: <41625f53-dc09-4eaa-9503-424e6fcf130a@linaro.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+References: <cover.1794437052.git.babu.moger@amd.com> <CAEEQ3wn8n6R8CTxp4Z0ZWL+PZtgThCE4wbEbx6+M4vDqV3+6fg@mail.gmail.com>
+ <e7a33d55-a988-4e80-8986-db790e3e2376@amd.com>
+In-Reply-To: <e7a33d55-a988-4e80-8986-db790e3e2376@amd.com>
+From: yunhui cui <cuiyunhui@bytedance.com>
+Date: Tue, 15 Dec 2026 19:02:15 +0800
+X-Gm-Features: Aa3M54p03GwtqKS0uun0KL62WJ31fqP_a6pC5vqh2FPaBoxAA89Ag7soMawBYu0
+Message-ID: <CAEEQ3wmfHq6txCtD20Y3PQFe4x2RV3vpyxqM-wNv7GioPi_Yjw@mail.gmail.com>
+Subject: Re: [External] [PATCH v7 00/19] x86,fs/resctrl: Add kernel-mode
+ (e.g., PLZA) support to the resctrl subsystem
+To: Babu Moger <babu.moger@amd.com>
+Cc: tony.luck@intel.com, reinette.chatre@intel.com, ben.horgan@arm.com, 
+	Dave.Martin@arm.com, james.morse@arm.com, bp@alien8.de, corbet@lwn.net, 
+	skhan@linuxfoundation.org, rdunlap@infradead.org, x86@kernel.org, 
+	fustini@kernel.org, tglx@kernel.org, mingo@redhat.com, 
+	dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com, 
+	rppt@kernel.org, arnd@arndb.de, kmehltretter@gmail.com, 
+	dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com, 
+	jlayton@kernel.org, seanjc@google.com, ewanhai-oc@zhaoxin.com, 
+	binbin.wu@linux.intel.com, nikunj@amd.com, ashish.kalra@amd.com, 
+	peterz@infradead.org, superm1@kernel.org, thomas.lendacky@amd.com, 
+	prathyushi.nangia@amd.com, kim.phillips@amd.com, 
+	ricardo.neri-calderon@linux.intel.com, darwi@linutronix.de, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On 15/12/2026 10:46, James Clark wrote:
-> 
-> 
-> On 12/12/2026 04:00, Eric Chan wrote:
->> On Fri, Dec 11, 2026 at 07:28:49PM +0000, sashiko-bot@kernel.org wrote:
->>> [Severity: Medium]
->>> Can tmc_shutdown() and tmc_disable_ets_sink() disable and disclaim the
->>> ETS device twice during kexec?
->>>
->>> tmc_shutdown() calls tmc_ets_disable_hw(), clearing the self-hosted
->>> claim tag while leaving csdev->mode as CS_MODE_SYSFS.  During arm64
->>> kexec, device_shutdown() runs before machine_shutdown() offlines
->>> secondary CPUs via coresight_dying_cpu() -> tmc_disable_ets_sink().
->>>
->>> tmc_disable_ets_sink() then calls tmc_ets_disable_hw() again, even if
->>> csdev->mode were already CS_MODE_DISABLED.  The second
->>> coresight_disclaim_device() hits dev_WARN_ONCE("External agent took
->>> claim tag") in coresight_disclaim_device_unlocked().
->>>
->>> Setting csdev->mode to CS_MODE_DISABLED in tmc_shutdown() and skipping
->>> the hardware disable in tmc_disable_ets_sink() when already disabled
->>> would avoid the double disclaim.
->>
->> Hi Suzuki, Leo, James,
->>
->> I verified this Sashiko report and it is a real issue during arm64
->> kexec: device_shutdown() -> tmc_shutdown() runs before
->> machine_shutdown() offlines secondary CPUs via coresight_dying_cpu().
->>
->> Fixing this cleanly for ETS requires both setting CS_MODE_DISABLED in
->> tmc_shutdown() (skipping the second hardware disable in
->> tmc_disable_ets_sink()) and tracking a shutdown flag in tmc_drvdata so
->> concurrent enables on still-online CPUs cannot re-enable the sink after
->> tmc_shutdown().
->>
->> While auditing this path, I noticed ETR appears to have the same
->> pre-existing issue in tmc_shutdown(), where subsequent CPU offline can
->> re-enter tmc_disable_etr_sink() (and tmc_update_etr_buffer() in perf
->> mode) after tmc_etr_disable_hw() has already disclaimed the device and
->> cleared drvdata->etr_buf.
->>
->> Would you prefer that I:
->> 1. Keep this series scoped to ETS only in v2 (fixing the shutdown path
->>     for ETS) and send a separate fix patch for ETR, or
->> 2. Include the ETR shutdown fix as a preceding patch in v2?
->>
->> Thanks,
->> Eric
-> 
-> I think because this is a pre-existing issue and it only happens when 
-> kexec is used while a session is also active, it's not necessary to fix 
-> now.
-> 
-> I wouldn't even fix the shutdown path for ETS, I'd just use the same 
-> pattern as ETR and then both can be fixed at the same time later.
+Hi Babu,
 
-Ack
+On Sat, Dec 12, 2026 at 1:18=E2=80=AFAM Babu Moger <babu.moger@amd.com> wro=
+te:
+>
+> Hi Yunhui,
+>
+>
+> On 11/26/26 06:33, yunhui cui wrote:
+> > Hi Babu,
+> >
+> > On Thu, Nov 12, 2026 at 6:56=E2=80=AFAM Babu Moger <babu.moger@amd.com>=
+ wrote:
+> >>
+> >>
+> >> Hi All,
+> >>
+> >> This series adds support for AMD's Privilege-Level Zero Association (P=
+LZA),
+> >> which allows the CPU to use a different CLOSID and/or RMID association
+> >> while executing in kernel mode than it does in user mode.
+> >>
+> >> The implementation is integrated through a generic kernel mode ("kmode=
+")
+> >> framework in fs/resctrl, enabling future architectures to support simi=
+lar
+> >> functionality without requiring changes to the core resctrl code. The
+> >> intent is to provide a common infrastructure that architecture-specifi=
+c
+> >> implementations can hook into, minimizing future resctrl core
+> >> modifications.
+> >>
+> >> The features are documented in:
+> >>
+> >>     AMD64 Zen6 Platform Quality of Service (PQOS) Extensions,
+> >>     Publication # 69193 Revision 1.00, Issue Date March 2026
+> >>
+> >> available at https://bugzilla.kernel.org/show_bug.cgi?id=3D206537
+> >>
+> >> The patches are based on top of commit (tip/master):
+> >>
+> >>    c6279551a44c Merge branch into tip/master: 'x86/sev'
+> >>
+> >> Any feedback is appreciated.
+> >>
+> >> Background
+> >> =3D=3D=3D=3D=3D=3D=3D=3D=3D=3D
+> >>
+> >> When memory bandwidth associated with a CLOSID is aggressively throttl=
+ed,
+> >> and a task with that CLOSID moves into kernel mode, the kernel operati=
+ons
+> >> are also aggressively throttled. This can stall forward progress and
+> >> eventually degrade overall system performance.
+> >>
+> >> Privilege-Level Zero Association (PLZA) allows the user to specify a C=
+LOSID
+> >> and/or RMID for execution at Privilege Level Zero. When PLZA is enable=
+d on
+> >> a CPU, kernel work at PL0 uses the CLOSID and/or RMID from MSR
+> >> PQR_PLZA_ASSOC; otherwise, the CPU uses the CLOSID and RMID from PQR_A=
+SSOC.
+> >
+> > Could you please share any available performance data on the benefits
+> > of enabling PLZA on your platform?
+>
+>
+> This feature helps prevent priority inversions in certain cases.
+>
+> Here is the text from PATCH 1.
+> "When memory bandwidth associated with a CLOSID is aggressively
+> throttled, and a task with that CLOSID moves into kernel mode, the
+> kernel operations are also aggressively throttled. This can stall
+> forward progress and eventually degrade overall system performance."
+>
+> Sorry, I don't have any performance data for this feature.
 
-Suzuki
+In the RFC thread you mentioned "We have seen this happening in certain
+workloads" -- a throttled thread holding a global kernel lock, stalling
+a high-priority thread -- and earlier cover letters mentioned a
+customer-identified issue with QoS bandwidth control.
+
+Could you describe what that workload or scenario was, and what was
+observed after enabling PLZA? Even a qualitative before/after (workload
+type, symptom, whether the stall disappeared) is fine.
+
+Thanks,
+Yunhui
+
+>
+> Thanks
+> Babu
+>
