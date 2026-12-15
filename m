@@ -1,100 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797341466;
-	b=Qy4ANfy7NaIyPiYoWkWQr00CxIggy9gQ+LcjmyY27Ec71rahnbxJpPL7f5zSj5Wt7GCq
-	 YBdf8MYtrGQYbifaaHZeDjC9w60pedkIe+1aoJr2ToPcobp3MTjedVCNofh5s9XOpQjoK
-	 l8xG8otN/8NP9bh1UFvSULTP5YwW1rlnyOVmWE1sm3AvDa8CNFgeGmD5X9Caj01UrroRX
-	 kvhx7TE26ngXQ5MF3ElST7eqWYks500SDdTN3kf49BlR6FP44R8mbuHe4QubOrEB8p8Lz
-	 scWUrrkM91szo8bSEChdBx/pJksSbCvqWWGBiF4iK1oZsQg6b3iXKbYhUsw5WtQ+n0w==
+	t=1797341508;
+	b=h6QWpku04xf+Em8a9LOJoxbh3EXRSJuuQeQ6ykt45LDMeJASwz7LEXaZb/DHRFDW8k8A
+	 Dn6iwZhoP9EhoNrPRuh7Z9LckZC/wC13IYQrdfg5mljxcThWSmMgylGeulzQKqA5KWvij
+	 S+XPPnOiS+/bIEFpacuTwaXGqQROWSLPSBr9//5juZWGP5zPEezS3WJDWaSfZ7zccMT5Z
+	 6x0CRcgnGdbLucFY0r824IXyw11elQQphPqKOb0Vf2m12ZGhgPRecljcWbpIpMSjJ56+c
+	 3EqSDVp3UGsQcDIr1Gw8/huOILGSVr+UDi7W8OsElmFBlZ1QDazxvIntIcdPPtkAphw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341466;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341508;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
 	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=07GiIK4rmR5VD0ZpzxmEx05XKGMYrmFAasRdkyUBWjQ=;
-	b=ZqyHXVzRSs8VI6ogS0h/HZzLB82r7HgwJlhtbboSbDq5szAGE1ZMk9+V9KHypwitHxZI
-	 8MgXYzkV0hEFHENV6b0kMf27/cUyKN6FMY6zwM5EWOqdlmvzYSYz6aOPnj8PY8UwOxhp1
-	 FMrQLzj1Jxk6j487PF1/eghJMMusvtYe+u5W4PE76rqMPVhaeX06/JFwTmQx40pCMzeJy
-	 TLvR2js9Qbw2B74neQ3lj1R2pZkTSmvgzMPprLTR4mt6Vs2CcOdXBjz7MUifeaHQIRbrn
-	 f4+fqstIlPDi4NfXXFEJ5QKeJDsR0hoJf0Ge885twvkGN+mCUm3/hP9OJg68lkYQNeA==
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=tDWFQVYQikk+lntDxCewa0zNiG+luQdTSB3E6At/dJo=;
+	b=MReSTpP5Wd6QSFTTCJiCg5LmoVZm6CIsNhfRp7gkximWxF1II3j5Q3PynpXXZ+L53LGP
+	 2luIqm/C8barQL+E1k63MtbbytuEU1VsrRGe5a1dCdNZafZoKp3x+RMFixvET1EsSLAzc
+	 86QwOrXXwQByKObSRJdsclykX0L2eFW+etxuer9Vq/HZGNBUfs2ApleIs7IETAudE9Ve6
+	 H7xjdulZH4gWyEBAYxKh/WXHoDcUgp8G37zawNh/pREzF4Sk3DkB8tgmaVRQfbydgEx/O
+	 8kE9Pid/3dxtz0rN9uH3oMMnb3L3jhZdzFyP0sqFbFLP1BZNkmXtstI7PcMAK1piGmw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=CIkMbOGK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.46
-Received: from mail-ed1-f46.google.com (mail-ed1-f46.google.com [209.85.208.46])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TJ9KLFyH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.175
+Received: from mail-qt1-f175.google.com (mail-qt1-f175.google.com [209.85.160.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B7EB606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:31:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B7EB606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC08F606A324
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:31:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC08F606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=CIkMbOGK
-Received: by mail-ed1-f46.google.com with SMTP id 4fb4d7f45d1cf-6b47c1a3c74so847018a12.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:31:06 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797341465; cv=none;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=TJ9KLFyH
+Received: by mail-qt1-f175.google.com with SMTP id d75a77b69052e-5365f9a04c5so7523021cf.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:31:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797341507; cv=none;
         d=google.com; s=arc-20260327;
-        b=WmfN7IXKAfnHXOIm041QPza0FDalZTfWTnPExT4Uh5e9kT68qzBlk9I+2LXoZ5qipY
-         pWOCPjDKUhIe0c0Qb9hKWLVHELzJJbAmtFvxmjW+QFYDCQy8lUVMXQQqJ9w5u4ft6Itw
-         NnKdb5CnwLVQLztYeCLiQek/fZQ/qfnS2axP6o5i8b1cpV01l8eHNUO2xwFLXwXM/uGC
-         OmDztNj1LqD2ghdHSGZtf3CZBOJ1XwUSXV/AKr6cwY27OyapHRxpy6HDeqlGd3TL+bVh
-         8r9b2Nze874E1jqJWN5IITKZgNvVzr6Ekh73FbgY0f43vqqKbgI/+KN8c1J5y1Tns8ic
-         +MZA==
+        b=ZAKxyPShIQOKF5/WFqu+1ZRcMI4H1ozobJdeLjSf1/Lg3UWmSaAl9VBx++94SNACti
+         Mf9j1ofokxe/5pCSW/fvD7V1FkLamAPYznWO6sgOG8aFT0cUUCK39YonqrJTJ2M/78WR
+         AhJY8piHT1y9dXSmhAEgMytE8HeyMwmTKMRNYDlEqzvAACSa63zBsF0sZfOkxSZ/gJCu
+         KG28WPkztrT30Zsp/Cy948Pa7vuxzTBpGfmoCSGzEf+j6ZqFompVGp8PAqIeeGKnFewB
+         bksVF07eGxsCVFR/J0/z/aAbCj+fwDnk74aAl2lRMXXKf+MFHR9Q43YuwcXGSJOxkTuL
+         xjdA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=07GiIK4rmR5VD0ZpzxmEx05XKGMYrmFAasRdkyUBWjQ=;
-        fh=1Wn3j3c9P4h9dYoTh2vm/snMBjwYarIa3mEK64MSCr8=;
-        b=TVVllKBAIXTGdVkKijKcoflF/Bi+XlAwM9jGJdoJOF3CwlHShKA9rDg0iV06CwfMTn
-         +bjCtGHjrKOQe4Ykuf8dpu+1JuC9PrsfPJz/IYfxAiaeQ1U4hN8U1jI9T80cZtB1/MKE
-         24p44Su5Mq+rBoFTM75H09SzQNpatVtjlHWMyJnVhmQNO95p+uY2zKUfMpSigVsi1FBM
-         gR/xIlCo4zwLlzsVBuhEQcPNmF5uIFfqBfzever9HLjc8B2+EumSy10UTbUqxVxQooer
-         7Ely93EDsPvzE6tFgs8yiKg8YWTVD9ePJ+RNEpKJwaBbP5hahkzsZ3cRNRHSwKIOOS9L
-         JXtg==;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=tDWFQVYQikk+lntDxCewa0zNiG+luQdTSB3E6At/dJo=;
+        fh=TdBk09Th1WK+jSG9vp3VhVRuPIYmMwR6g0hJrC5YnWc=;
+        b=VOnDwNqTe0Kow3GXuhdUUg2eZb2qzrwg4czOIpzjrC7YOn1R0yozRR8PfkThAudg6a
+         SZ83866vLWtecunh4qcosX951jXMIxLOgxGye11jOgKCg4sQV9tWJceajFvwcMxIZoCb
+         fkJgg8CMvI0JufxnPT9ib3Jr5naeBnv+6w10B7epHpE42U8DStehNhgN79fMMXmRlCE0
+         SY6eQ4G9pzpIvdHf/Pn0ySys8o50arf+IboKibFSAIea2X2azHLVy5Wg9eGAe+mG/Ulo
+         X9JETXAAVpdTibf/xjCiG4CaBsE6AQ48FCtF9NopEmiX6Wal00lDYCtXWxbUYltWnqE1
+         6tBQ==;
         darn=vger.kernel.org
 ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797341465; x=1797946265; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=07GiIK4rmR5VD0ZpzxmEx05XKGMYrmFAasRdkyUBWjQ=;
-        b=CIkMbOGKbZhOA77pkg54Sd9EkX7wnEoBpYS0YsAljQQ9bAEn8lf6HhX63FYkzMszop
-         zxTLbp8XFyB9/mQpKbCpjKqOifVNmZmybqx1RjBvzN7iRshOcmkcAglPeFdE9acW7nGj
-         FSx/U31czDvFHy1WLmm3EQNNLJlsniHpfpm7uJY8Rs+IJdfD/RkhqCRU7ryk+zOtJizK
-         v5MvK4Dpp4f5BUOJGkYV8Ivu/VLwTiL2IF8YNEs+9hQpnBml3hAHWpfB9yW4SKFkOWMT
-         zrwELg0GQcq+o6InIh5uZbeIjXKr8ZIsqPZd6q2TjKWk2LnmX2XGT1XXQcHHUrILrK+8
-         qpng==
+        d=gmail.com; s=20260707; t=1797341506; x=1797946306; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=tDWFQVYQikk+lntDxCewa0zNiG+luQdTSB3E6At/dJo=;
+        b=TJ9KLFyHyTs0i5yazu887o4x8tsxBkCxFP7zKwZ0BBWtK88zfLHFuBUCjL0E/pNkh7
+         8LrSovoHdFGeoHHwjs/K1AmIlyZjIoy04ZEBv6Hu/pxIjQdKSJvZ6M+VZjaDQ5XNbA6X
+         /6+XCMuZx8gA2AYv3PvZJtAEqUbV0irELcWCfSgKBwoJj5ABOV1rcKNny58OJ0KLKWFQ
+         t4KE/4oOEurE0hjEbpu3F3SIbAhfy0ULoxkhMrET8Omj5/tVdEk25+tS8sSb4MdbW01i
+         Sho420nw6XmqiG3N2qe1ouDPLGtdeqEgasKXW3yXx+C+srUWw6ZtzW7z+h4o01nZvzvn
+         w1iQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797341465; x=1797946265;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=07GiIK4rmR5VD0ZpzxmEx05XKGMYrmFAasRdkyUBWjQ=;
-        b=LzWvhr/439pzmZgBFkNdt+Lw3eI0BTJz+mX33eNlmc58fZOo87opoVqLKfdkfPda3R
-         efrj+7dwFxx7u0pw/CFvJV0Q4HjzeWtU47eArxRdFnsMcoQYUYlI+DHVi7PqTzdHBJzo
-         UmPwKpQEnBQbS9dq4FUA9QPtE1tGflEqcqIe52aJOMEP76AZfiy5JId0wc9ILXHv4JWI
-         smire5MqCZSZTl+BER1+IHRxtIPHDubF/NQfKXvViJtAzSrSxC1ejA2nh9tlCmdOj/5E
-         CgFno5THzw1738KJS6Wo6q6JckopHUTmUe3FzEkjQUseHHkqqhJJzsmMlhKcLuTyt8yx
-         wpxA==
-X-Forwarded-Encrypted: i=1; AL+hErGej6PXcED2OAkH5ICPnRHuU9IxX9bh1xJT7kNi22c62mRBZxttU/nveAs4r/FAbvXpHL49HBHDIr+TayM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFz20MtQ04XF02MEW2JG8T3gxM8dSmYfTo8N/Y5wzL1Fhb5H87a
-	JN74wf/aW8Lx89TSox9h5m+xkf9Bf7DFXKBOETUhzilvFmv4PsguqBbf25IBGfPmQ0vVmgS1uQ2
-	y9+GBBlf/Xq1ais/+G+8N1KUKUdQmL0IwPNpY14zNlg==
-X-Gm-Gg: AZFdTZfRio8J3kpMwSm1m+Lp5Q1dgR4K5RKlRvocFaa5/RQdHhFhB7sSztM5AqUnmvi
-	R7Z8EFECqvjiEc0GuBL2n0ZVr1m+SKa28TasKz3EGscRTxckNorqHmAvW05Nr7k5MHKFRZrPd9H
-	k16PzPqv+Ng0l0oFZjgSG57j0l29yZ+pPm7SFeOmObjpF655hRJZzEmx5+Ubu65zN0sGI52dfcO
-	Tfwb5ItrGKJLIIwCgjRW8ddH8rIMC6nz3gTOtzO21YqT7P5hFGXIZjXj/S8wMh7gx3C35aF0j5X
-	w90zday+IH0oHX7ys87KL/4sLkYxsvn3se3fMQKlwTwH0QEcL6ThJw2nheJZCeMOx7NVKKSYl36
-	kLXBVXvB2m8VDfd9d27jMlTH6hFnsKyg6RSVKnzakXecqoL31txKTct5cXgKt/BJcJa2LGalcKT
-	GJnwjiC74RP9aIEEg=
-X-Received: by 2002:a05:6402:42ca:b0:6bc:ab23:6fb0 with SMTP id
- 4fb4d7f45d1cf-6c7f9ec1d1dmr1464505a12.11.1797341464285; Tue, 15 Dec 2026
- 05:31:04 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797341506; x=1797946306;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tDWFQVYQikk+lntDxCewa0zNiG+luQdTSB3E6At/dJo=;
+        b=A4OBYkiPg6epOT99caSjO7PAOLIJrWzGW7SUnkPrkwGqXtK/29PYWdz+6CRWu1CTB1
+         CjVpMgDF0HTEpisYbV/mBIqJ7PR7WaUmgHX3h5gag0kd6/giE6WrQVld90zW+/OnXYok
+         fpLUn+ELcMhPbsTLNbnXYDgq+dPDBganmgeqdVwMwxmRGlI8B0DUH7x3TGMLyiKPITHn
+         5Imr8+IhW3bSIACJyWXc9aH15Gs0E+kDcZP+AdsVulXIoiGo7iMsXJwhFXMJPD2HCA3l
+         7Qu/3mtOzoGeeg1zGxjdpn4u6ENQOmXRA5adgapEWLbyUE+cj/w4M8dYLynt00oPgPmC
+         zliQ==
+X-Forwarded-Encrypted: i=1; AL+hErEZalKMjvx3cru2nW6RM80P5WlfA3evcs7DfmWugrOjODwzrQE4P8C9U+hOHWIaOU4lqb9prh/Xf7Uc8NY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHifAT2yXztxS5c8nmHuCTFMIbWFjE5hJDAQ35jBiYKNrcrcQ8J
+	kFbfN/HKGs7FsMq270/hJKw3U1IlPXGTjQxgM+Qg3pSibZ/uHUtl50SZlFhKFW4vrqANE9Zjr44
+	euXbWW4qojrqU8GsAaUzSTa7tnDF+SWg=
+X-Gm-Gg: AZFdTZcOsSowAba7H7FzWvR1ta3F03b6skWyVrY6UIb0hUWNMUHLn5QOKOcLgwoS9+d
+	0C3l0RHtXzGXftSFLnuf4H/BdBXvqtWUUKo/psnnD6+TXena0LuL+ppGW/UEFGFAvYpo+KfbB+E
+	w3TIJvx/BwHbQT2ExvI5ArzPTk+taw7B8BOg1ZHshD+Ehui+UkPS3vu0b980BucFiWEPuRYZlcr
+	vQYhhC2b0D+RVyx4uuVE2lqiBbwaK3RB61Nwc2GSS9CefDdu/OZCDY/AJKZdYiRFJSqEEybkAxs
+	J/PqKLW8ekW1Yf+F1e/t3UPMJJx6Hg5ubpgg+Er2Ipj8Xe+0o+Twj3XTdxiatyidM3Bpx0Yamad
+	tiK7vva1dlvqA6Bjh0z3fBHBlsZwq8dYeT9AyRlZtap5aoDChXjeAVAUHDQ==
+X-Received: by 2002:ac8:6549:0:b0:536:e29:e774 with SMTP id
+ d75a77b69052e-55eab5fcb1fmr171719981cf.77.1797341504605; Tue, 15 Dec 2026
+ 05:31:44 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,63 +104,284 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-17-vincent.guittot@linaro.org> <20261215124419.GA2160990@noisy.programming.kicks-ass.net>
-In-Reply-To: <20261215124419.GA2160990@noisy.programming.kicks-ass.net>
-From: Vincent Guittot <vincent.guittot@linaro.org>
-Date: Tue, 15 Dec 2026 14:30:49 +0100
-X-Gm-Features: Aa3M54qhuChX2yTUu49v6XWjctvpi5vpmgj5aMQ-aSsxqsC0Zv-cf78rCev-lO4
-Message-ID: <CAKfTPtB9xinMP+0EZEcKVDbt9m7u6Ge+q79Fvpi1pzcjs5OK7w@mail.gmail.com>
-Subject: Re: [PATCH 16/20 v4] sched/eevdf: Try to push misfit task on a better CPU
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com, 
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
-	kprateek.nayak@amd.com, linux-kernel@vger.kernel.org, lukasz.luba@arm.com, 
-	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org, 
-	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, 
-	sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, 
-	pierre.gondois@arm.com, sshegde@linux.ibm.com, kayracizmeci@gmail.com, 
-	tim.c.chen@linux.intel.com, elif.topuz@arm.com, qiliang.yuan@linux.dev
+References: <20261211025655.17892-4-physicalmtea@gmail.com> <179731547525.3136.9935476033637926237@kernel.org>
+In-Reply-To: <179731547525.3136.9935476033637926237@kernel.org>
+From: Jia Jia <physicalmtea@gmail.com>
+Date: Tue, 15 Dec 2026 21:31:07 +0800
+X-Gm-Features: Aa3M54rml-_ZNZGQHJp_xJZiBdcQgY6uQG9HOBXcm91GccA7Sl9C0_cTx1WE930
+Message-ID: <CAJwVaMJ3coybfYQq09ZdL67Mn0LCAx=BtpL+aGyBywcpvODBSQ@mail.gmail.com>
+Subject: Re: [PATCH net-next v9 3/3] vsock/virtio: amortize RX socket locking
+ for stream packets
+To: netdev-bot+sashiko@kernel.org
+Cc: sgarzare@redhat.com, bobbyeshleman@gmail.com, mst@redhat.com, 
+	jasowangio@gmail.com, eperezma@redhat.com, xuanzhuo@linux.alibaba.com, 
+	stefanha@redhat.com, davem@davemloft.net, edumazet@kernel.org, 
+	kuba@kernel.org, pabeni@redhat.com, horms@kernel.org, 
+	virtualization@lists.linux.dev, kvm@vger.kernel.org, netdev@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Tue, 15 Dec 2026 at 13:44, Peter Zijlstra <peterz@infradead.org> wrote:
 >
-> On Fri, Dec 11, 2026 at 03:11:14PM +0100, Vincent Guittot wrote:
-> > When a task is put back in the runnable list, we check if we should try to
-> > push it on a better CPU, i.e. when fair is preempted by a higher class or
-> > the task is preempted by another fair task.
+> Thank you for your contribution! Sashiko AI review found 3 potential
+> issue(s) to consider.
+>
+> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 2 =C2=B7 Low: 1
+>
+> If you believe none of the issues are legitimate, please reply to each
+> issue of Medium severity or higher and explain why the AI is wrong.
+> If any of them are legitimate and you plan to respin, please let patchwor=
+k
+> know by including "pw-bot: cr" as a separate line at the end of your repl=
+y
+> (one such reply per series is enough).
+>
+> - [Medium] virtio_transport_rx_work() (net/vmw_vsock/virtio_transport.c)
+>   now keeps lock_sock() on an established STREAM socket for up to=E2=80=
+=A6
+> - [Medium] When virtio_transport_rx_work() reaches the 64-packet cap, it
+>   calls release_sock(batch_sk) and then, on the next iteration, takes=E2=
+=80=A6
+> - [Low] When the connected lookup misses,
+>   virtio_transport_recv_pkt_batch() runs the same lookup twice.
+>
+> --
+>
+> vsock/virtio: amortize RX socket locking for stream packets
+>
+> With this commit, the guest virtio-vsock RX worker keeps the connected
+> lookup reference and lock_sock() on an established STREAM socket across a
+> run of up to 64 RW packets for the same flow. The batch ends on a flow
+> change, non-RW traffic, a socket state change, or the 64-packet cap. A
+> connected lookup miss falls back to virtio_transport_recv_pkt().
+>
+> > diff --git a/net/vmw_vsock/virtio_transport.c b/net/vmw_vsock/virtio_tr=
+ansport.c
+> > index 4f9aa9c4c3aa5..a21579c4d2650 100644
+> > --- a/net/vmw_vsock/virtio_transport.c
+> > +++ b/net/vmw_vsock/virtio_transport.c
+> > @@ -22,6 +22,12 @@
+> >  #include <linux/mutex.h>
+> >  #include <net/af_vsock.h>
 > >
-> > Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
-> > ---
-> >  kernel/sched/fair.c | 17 +++++++++++++++++
-> >  1 file changed, 17 insertions(+)
-> >
-> > diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> > index 9599645b8cb5..1272226c7c3e 100644
-> > --- a/kernel/sched/fair.c
-> > +++ b/kernel/sched/fair.c
-> > @@ -10180,11 +10180,28 @@ static inline bool check_pushable_short_task(struct rq *rq, struct task_struct *
-> >       return false;
-> >  }
-> >
-> > +static inline bool check_pushable_misfit_task(struct rq *rq, struct task_struct *p)
-> > +{
-> > +     int cpu = cpu_of(rq);
+> > +/*
+> > + * Bound the number of packets processed while an RX worker owns a soc=
+ket
+> > + * lock. The 64-packet policy uses VHOST_NET_BATCH as a reference.
+> > + */
+> > +#define VIRTIO_VSOCK_RX_BATCH_MAX    64
+>
+> [Severity: Medium]
+>
+> How does this interact with the af_vsock paths that take lock_sock(sk) on
+> the same socket?
+>
+
+Those paths use the same socket lock, so they can wait longer while
+the RX worker processes a batch. That's the trade-off for fewer
+lookups and lock/unlock calls.
+
+The ping-pong results in the cover letter show no noticeable mean
+RTT regression at 64B, 256B and 4K. These tests cover request/response
+latency; they don't measure waiter latency under sustained RX load.
+
+> Before this patch, virtio_transport_recv_pkt() took and dropped the socke=
+t
+> lock once per packet. Now each of these can wait for a whole batch instea=
+d
+> of one packet:
+>
+> - the connectible branch of vsock_poll()
+> - vsock_connectible_sendmsg()
+> - __vsock_connectible_recvmsg()
+> - vsock_connectible_wait_data(), when it takes the lock again after a
+>   wakeup
+> - shutdown, setsockopt, getname and release
+>
+> VIRTIO_VSOCK_DEFAULT_RX_BUF_SIZE is SKB_WITH_OVERHEAD(1024 * 4), so 64
+> packets is about 237 KB. VSOCK_DEFAULT_BUFFER_SIZE is 256 KB.
+>
+> One batch can therefore queue almost a full receive buffer, and fire its
+> sk_data_ready() wakeups, while the woken reader is still blocked in
+> lock_sock(). Credit updates driven by the reader's dequeue are delayed by
+> the same amount.
+>
+> The commit message only covers cheaper lookup and lock/unlock. Could it
+> also describe this trade-off? Latency, request/response, bidirectional or
+> poll()-based results would help, since the vsock_perf poll()+read()
+> receiver was replaced with a custom blocking recv() receiver.
+>
+> The commit message also has this table:
+>
+>     Fixed-syscall stress test
+>     (receiver recv() size =3D sender write size; Gbit/s):
+>
+> At 64K it shows:
+>
+>            recv() calls (baseline/series): 50990/33103
+>
+> 2G/64K is 32768, so the series reader gets almost full-size reads. The
+> recv() count is not fixed for payloads of 4K and above.
+>
+> Could part of the reported gain come from the reader being held off longe=
+r
+> and reading larger chunks, rather than only from cheaper lookup and
+> locking?
+>
+
+At 4K-64K, larger reads and fewer recv() calls can contribute to the
+end-to-end gain. At 64B-1K, however, both baseline and series make
+1,048,577 recv() calls in the AB/BA benchmark while throughput still
+increases by 91%-129%. A full batch of 64 same-flow packets needs one
+connected lookup and one lock_sock()/release_sock() pair instead of 64,
+so the gain is not just from fewer recv() calls.
+
+> [ ... ]
+>
+> > @@ -685,11 +694,45 @@ static void virtio_transport_rx_work(struct work_=
+struct *work)
+>
+> [ ... ]
+>
+> > +                     prev_batch_sk =3D batch_sk;
+> > +                     if (!virtio_transport_recv_pkt_batch(&virtio_tran=
+sport,
+> > +                                                          skb, NULL,
+> > +                                                          &batch_sk)) =
+{
+> > +                             batch_pkts =3D 0;
+> > +                             continue;
+> > +                     }
 > > +
-> > +     if (!sched_asym_cpucap_active())
-> > +             return false;
+> > +                     if (batch_sk !=3D prev_batch_sk)
+> > +                             batch_pkts =3D 0;
 > > +
-> > +     if (arch_scale_cpu_capacity(cpu) != p->max_allowed_capacity &&
-> > +         !task_fits_cpu(p, cpu))
-> > +             return true;
+> > +                     if (++batch_pkts >=3D VIRTIO_VSOCK_RX_BATCH_MAX) =
+{
+> > +                             release_sock(batch_sk);
+> > +                             sock_put(batch_sk);
+> > +                             batch_sk =3D NULL;
+> > +                             batch_pkts =3D 0;
+> > +                     }
+>
+> [Severity: Medium]
+>
+> Does this cap actually let a waiting task take the socket lock?
+>
+
+The 64-packet cap bounds each uninterrupted lock hold, but it does not
+guarantee handoff to a waiter; lock_sock() provides no such guarantee in
+the per-packet path either. Keeping the socket locked across a batch
+avoids repeated lookups and lock/unlock calls, at the cost of fewer
+opportunities for other socket users to acquire the lock. Each RX worker
+invocation is still bounded by the posted RX buffers, since refill only
+happens at out:.
+
+> After release_sock() here, the next loop iteration runs only these steps
+> before virtio_transport_recv_pkt_batch() calls lock_sock(sk) on the same
+> socket again:
+>
+> - virtqueue_get_buf()
+> - the length checks
+> - virtio_transport_deliver_tap_pkt()
+> - vsock_find_connected_socket_net()
+>
+> lock_sock() does not hand ownership to a waiter. A task woken by
+> release_sock() still has to be scheduled and recheck ownership:
+>
+> net/core/sock.c:__lock_sock() {
+>         for (;;) {
+>                 prepare_to_wait_exclusive(&sk->sk_lock.wq, &wait,
+>                                         TASK_UNINTERRUPTIBLE);
+>                 spin_unlock_bh(&sk->sk_lock.slock);
+>                 schedule();
+>                 spin_lock_bh(&sk->sk_lock.slock);
+>                 if (!sock_owned_by_user(sk))
+>                         break;
+>         }
+>         ...
+> }
+>
+> If the RX worker already owns the lock again, the waiter goes back to
+> sleep. The gap lasts about one packet's processing time, which is often
+> shorter than a cross-vCPU wakeup. The loop has no cond_resched() and no
+> waitqueue_active(&sk->sk_lock.wq) check.
+>
+> Before this patch, a waiter got this window after every packet.
+>
+> Can a blocked recvmsg(), close()/shutdown(), setsockopt(), or vsock
+> delayed work such as close_work or connect_work now be kept out until
+> rx_work finishes? That happens when the virtqueue is empty, the flow
+> changes, or a non-RW packet arrives.
+>
+> The wait is bounded by the RX buffers posted at entry, because refill onl=
+y
+> happens at the out label. Even so, it can be much longer than the
+> 64-packet ownership interval the commit message describes.
+>
+> [ ... ]
+>
+> > diff --git a/net/vmw_vsock/virtio_transport_common.c b/net/vmw_vsock/vi=
+rtio_transport_common.c
+> > index bebf63115b263..8764405c07c4b 100644
+> > --- a/net/vmw_vsock/virtio_transport_common.c
+> > +++ b/net/vmw_vsock/virtio_transport_common.c
+>
+> [ ... ]
+>
+> > @@ -1912,6 +1923,72 @@ void virtio_transport_recv_pkt(struct virtio_tra=
+nsport *t,
+>
+> [ ... ]
+>
+> > +     if (!sk) {
+> > +             sk =3D vsock_find_connected_socket_net(&src, &dst, net);
+> > +             if (!sk)
+> > +                     goto recv_pkt;
 > > +
+> > +             if (sk->sk_type !=3D SOCK_STREAM) {
+> > +                     sock_put(sk);
+> > +                     goto recv_pkt;
+> > +             }
+>
+> [ ... ]
+>
+> > +recv_pkt:
+> > +     virtio_transport_recv_pkt(t, skb, net);
 > > +     return false;
 > > +}
 >
-> Ah, this is misfit stuff. But doesn't this wholly duplicate the the
-> existing misfit thing?
+> [Severity: Low]
+>
+> When the connected lookup misses, or finds a socket that is not
+> SOCK_STREAM, does this run the same lookup twice?
+>
+> virtio_transport_recv_pkt_batch()
+>   vsock_find_connected_socket_net()      <- takes vsock_table_lock, misse=
+s
+>   virtio_transport_recv_pkt()
+>     virtio_transport_find_socket()
+>       vsock_find_connected_socket_net()  <- same src/dst again
+>       vsock_find_bound_socket_net()
+>
+> So every RW/STREAM packet without a connected match takes vsock_table_loc=
+k
+> twice. Examples are packets for a flow that was just closed, which get an
+> RST reply, and type mismatches.
+>
+> The commit message says a miss "falls back to the existing receive path"
+> but does not mention the repeated lookup. Could the fallback skip the
+> connected lookup that was already done, or could the commit message note
+> it?
+>
 
-It's faster than the current misfit because it doesn't need to wait
-for a periodic load balance and it prevents cpu from being set to
-overutilized. We might even consider that the one in periodic load
-balance would be not needed anymore but we are not yet there
+The fallback repeats the connected lookup on a miss or a
+socket-type mismatch. Packets matching an active batch reuse the
+socket without another table lookup.
+
+I'd keep the existing receive path as the fallback rather than add
+a parameter to virtio_transport_recv_pkt() just to skip this lookup.
+
+> --
+> Sashiko AI review =C2=B7 https://netdev-ai.bots.linux.dev/sashiko/#/patch=
+set/20261211025655.17892-1-physicalmtea%40gmail.com
