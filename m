@@ -1,49 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797323483;
-	b=0OlifNkDyw9X+a/pdLflhqrQf1vRW+j6RNaTjhNf3sr6KbVIY6chUTN9iOJgQ7vcQJcf
-	 wNvY5QKeCaKOxLuGyrCcNiNv/rReU/1lR4eMzWb9/P0dRC+TRjvDw0BNX2St2BNbHbFCD
-	 kkVzncxxFHuQOqXPkPej3MeX8/bDzHVoUx20sPNBQrFKm57Tav7g/Oxd9zr+1KGW5prwc
-	 DV0ZvVkS+dCvmyEGOnbwi6V2EkdPgmFNJFyJAjyslDD5+R7vZHu0TkUFPkjip/UeHOQm3
-	 7T2e9t08g62hQx9ges5+iVz3H6/Be+0X6c8lgtjcmnZlH+IRBMwfwAhk7UsUhwJw2Kg==
+	t=1797323504;
+	b=Nq2iMrd8Vqr8SmDspXI9qaauJ1hkbI9UjM9AQZwxTZR+ZHSA5Y0siTy0kyvqs+KfUZ/b
+	 ZrSWIt6H3XcIf7druDQwyZAnK/P/pGVLVY3xXCiVGEbV4xIFwCYdBFroh9Z2nLDyMdn4h
+	 aVd3lcN2PUkrsiLkwuAOvNcTS5JgH9YLtNC0q2DaDwsJJ5lFYgzVgSNGGDGM0m3J45tLe
+	 nfy+Z5S43MORfS7dyL0UQ9o7i4cx7oPwrBXrT02oD23Zgt8RfZ04t7BefA1R44Qklwg8Q
+	 udK1TnVrsVhfLsYXapHF6idtLajgkf+ot4gc9TDSIw52M7STu1wNaJfZnbIz27LcXOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797323483;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=vifPSlP/pXTr4ibsmtgQl2GlXeMPjVBSZSotJJr/1Qg=;
-	b=sRivj7vl3tkrPTZPxwDnxME/k0gKzHb7U7ONB5xNiggXQfdxsJrj9yxNJmR3cQGCUSgH
-	 NOvtsYSuNK38kXdreccx84jJ51rrI433tVMDF4crted6haAfpwXo/UPnwvq4e8KHRG8jk
-	 c3OqaLWD+fMCVSnJo2KiSUqJxQrsApLSaby3SyL1LF7L772WzV/IYDEMY+Sg7/WEtJ0tA
-	 P71OvgdO5GxkCxGaMx3NnD6pVDtGmE7pFzzyynXmBq8uKuXOOpwmH7isPpODBJ+QyeYgN
-	 eu20uGKomj/rzBWaKIAqervzLJxyGkhH1djFDmObf2Kd42nNPprv/PRp6ANpCl+4Elg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797323504;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=/Mp1draI+RQDwcL65oyrE/eLSGoqX0XsUInAs51c4po=;
+	b=djyRYzrPq+UG5gSjhF47xPXuu4cutIB1zX1rKcGMxIN1HkxVrniFmEddkMzbt+VWoDnZ
+	 bHciNjn1mHTEEgFmEdwco8uxJW+75bPX+HKQ+oEiMnb/am1QK0OshUs//QQbYlSzlMk4O
+	 a4WVhPbEx8ynEShpH6xvc15UKuVoTBAXYmaHRDukvNqDyjpxn2X+hoONQJmHUjcq6zpSE
+	 ody7UWL0b2s1RuBL1QybHil31B6J6zyc0ARVSAUUBS27dOMlRmYNWU87+YfS2oi1gsgZq
+	 xd173v0Fuajq7A6wotrtM31lhb6Rj4j+tDWiFxsTmW4ebUNKY7aK+5VVVcFGCzucplA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SrUsvV7w;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id BE327606A31D;
-	Tue, 15 Dec 2026 08:31:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE327606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Jo6qhziu;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dTY8yDEs;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6E04E606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:31:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6E04E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=SrUsvV7w
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 4CD061477;
-	Tue, 15 Dec 2026 00:31:19 -0800 (PST)
-Received: from [10.57.91.191] (unknown [10.57.91.191])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 7BFFB3F86F;
-	Tue, 15 Dec 2026 00:31:18 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797323482; bh=p6jFi1Cu71dg8s/g+63Lx8hlEdeWypOVfUVIatT2WF8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=SrUsvV7w2L1tJZPV7sTU0ZvjkImsPNUNwf2g0cmFNsYN7aMQTqc089WZeNqxhT5p/
-	 UdcyJEhjzxGvj4TgQFg7AeG+cyOqiKZkDt6nVqpEYcfpfvbTi9mdKqDQOck7NA6s4C
-	 YVJ8yIrb2TiC+A/Tzh6IapZBvpo4n3kU5b67oc70=
-Message-ID: <2b4308e1-f90e-4966-8aa8-bbcdb0822110@arm.com>
-Date: Tue, 15 Dec 2026 08:31:16 +0000
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Jo6qhziu;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=dTY8yDEs
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF53Gu8144735
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:31:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	/Mp1draI+RQDwcL65oyrE/eLSGoqX0XsUInAs51c4po=; b=Jo6qhziu79O50YqS
+	ZE9vfqt5Gaf5zvcrZIez31cnXoeA3mCwOWEwjSsBNcNMQ4NdbmethzcySyHkW1EG
+	P6U3qDnCatTNQuKhFUzVD0DJFHHv2OoMmsjRAEpko/mfvW3XF95UQGK1WD0zLnXB
+	uLL4i9A+U0ao0vpYfDsewKSsTY+xlhjF3UR9mmjAiLq7SY/OZtQ4h0Y9K55boBkn
+	dUBF6nFCcbYa4qUkGHwNgMrZB9Rl8LcC8bLsxlYlOXFnzhDQtRihlxF7MS9v0Ill
+	n8K4cSvTbr13fiuQa/eE9fAASWjOZ3fQm//AmTK8RkqJ2NLVqxMHWwl34j9gKZlF
+	er7vnQ==
+Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjy2mgrr8-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:31:43 +0000 (GMT)
+Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-73a1cf1638fso10000137.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 00:31:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797323503; x=1797928303; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=/Mp1draI+RQDwcL65oyrE/eLSGoqX0XsUInAs51c4po=;
+        b=dTY8yDEsgdC6J6l3mlB8PKGNNhPXNE1LHDeiIDB4nm9Q4FzitFl8q3to2Fe36rIkQ7
+         6GrC6WuVi2XYRuGp0cpLMNMTRzfHwf2DfWD1rs86ziR28Xku1kwfxyC2cMPlW93vVAff
+         1kGdSZNm98jSKkl8jxjVwc4d2TJMp00dQnaEoYjVOalTSAxm96qiuC+KVydO4f2lRsHD
+         98xdAyQxO4HhZPKHGSBFSyVJFvEvrlOftLVhKBxU1BFiclFrAhaSSm7Tc961G8yDg8g7
+         5OBwKdxSvuNctBxDUpBR3wQNbLfVbI+6Zxq6pXEehRchAY8wPj446CTxBoqfz0Eg/OJG
+         FIsA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797323503; x=1797928303;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=/Mp1draI+RQDwcL65oyrE/eLSGoqX0XsUInAs51c4po=;
+        b=mctkRnvxDdZWJNQFUfzTG6R4EHr4pmCFilpzIGqQdbvDWd9YIIvSGK7MPmL0sxrIAu
+         qOOvjfHoKL4TdWMYvXJtMPs2sol8koRvdyGRSOsU1GOs0IZ+nZPUr+vC7ZoOBlYzB8Rz
+         0VNCXA1IKDYO3SIy4Ez8Rq+2oOT4C5iSKoZj9mXrDNQUEVxCp3eRHhzsMTSWIfDaowrZ
+         14j3fJcpJmJVvbSoxksWsiRtcaaxf20z6L+GO1H+0ycIHlWNCAyCGgP9czzY1tXTPulE
+         7yz3G7lRqE21V4uDddKFnrOwh2AYt4lgX2pz5zPDkDyswZsA4bGyVWi0/Ih2bqNeJKAD
+         CJbQ==
+X-Forwarded-Encrypted: i=1; AL+hErEcmD7tToss1SEuw2XntCvDBoBCBUGaQ4oxPhzKeyTwp7CzkXmvEYCYYqo/k+ZXsyzKIqUgAl+XeXl+p4U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVU9tgiA9zjtZkPgLrHG/rP745o7eG4r2ptMvKTvAqWuFZJPrm
+	4X5Z1ppc1HmZGnNuxdPgejgnoLhacyAyOdLbn5E7lK6RumNJY+y/OKPhQkCyaXAQxTGl5ZEN2J1
+	TrwFiydChCy/6tncTKTEXofFYaX71hyTd93uSwW548yqXddVhcX/4t2kV/iptMHZ9vc8=
+X-Gm-Gg: AZFdTZfoV7wnmqxrx6ELBONjCEMz8APH1PLXnYzxnt41hOFlKu9YYaLAxw2lJUynRmf
+	6wPTPkg19Mvb1KLtn+AKonmRRrc6YqqSR3q0ioNySptjRtzhcyGzNdJEdvMLdOlAoczm8YpDyLV
+	0wVwOWQKPjA4DPWO5dm4NFKzPNTddb3LR6r8KR7ZrQ8S8XkRi6L4PM5N1QHikofUR/A9P8CG4Os
+	N3Pl2WWBgi90YEQjudR2207oW+A8AI3enAcv9ACFHZMhh2VKdxaGT3miKgHecNwF97fNKtLMJ7K
+	xkEhWDmMQ5xOiRNLzLWIRVBqOy2h9Q1jmTjHnuXrub+fcEg7vuJY0gnarpwMKPv7Ub2OSNJXv+n
+	WAm+IOHmXNc2GXdHKDQ87R3DtNjf3i4KViEit73lAq1/2d4crh004QvRf/YpvghSfRWG4v18=
+X-Received: by 2002:a05:6102:6389:20b0:7db:228f:226b with SMTP id ada2fe7eead31-7dbbf0dbc2cmr355800137.1.1797323502654;
+        Tue, 15 Dec 2026 00:31:42 -0800 (PST)
+X-Received: by 2002:a05:6102:6389:20b0:7db:228f:226b with SMTP id ada2fe7eead31-7dbbf0dbc2cmr355777137.1.1797323502220;
+        Tue, 15 Dec 2026 00:31:42 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805f0f282sm457590a12.23.2026.12.15.00.31.36
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 00:31:40 -0800 (PST)
+Message-ID: <35060222-90ce-4c7b-bf48-5b939bd61ad7@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 09:31:35 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,208 +116,76 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v1 03/14] mm: synchronize pending TLB flushes before
- installing page tables
-To: "David Hildenbrand (Arm)" <david@kernel.org>,
- Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>,
- "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>,
- Andrew Morton <akpm@linux-foundation.org>, Nick Piggin <npiggin@gmail.com>,
- Peter Zijlstra <peterz@infradead.org>, "Liam R. Howlett"
- <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Dev Jain <dev.jain@arm.com>,
- Linu Cherian <linu.cherian@arm.com>
-Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mm@kvack.org, stable@vger.kernel.org
-References: <20261214164156.176202-1-ryan.roberts@arm.com>
- <20261214164156.176202-4-ryan.roberts@arm.com>
- <aa672b22-ca2e-433d-a162-f13361217184@kernel.org>
- <abac76c8-958a-45c0-948d-717501933bf7@arm.com>
- <0f86e4c8-4c40-46f8-a161-ff0ec27b813e@kernel.org>
-From: Ryan Roberts <ryan.roberts@arm.com>
-Content-Language: en-GB
-In-Reply-To: <0f86e4c8-4c40-46f8-a161-ff0ec27b813e@kernel.org>
+Subject: Re: [PATCH v5 4/4] arm64: dts: qcom: shikra-iqs: add M.2 Wi-Fi and
+ Bluetooth overlay
+To: Linghui Wu <linghui.wu@oss.qualcomm.com>,
+        Bjorn Helgaas <bhelgaas@google.com>,
+        Manivannan Sadhasivam
+ <mani@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>
+Cc: Lorenzo Pieralisi <lpieralisi@kernel.org>,
+        =?UTF-8?Q?Krzysztof_Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>,
+        Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>,
+        Sushrut Shree Trivedi <sushrut.trivedi@oss.qualcomm.com>,
+        Miaoqing Pan <miaoqing.pan@oss.qualcomm.com>,
+        Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>,
+        Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
+        Cheng Jiang <cheng.jiang@oss.qualcomm.com>,
+        Wei Deng <wei.deng@oss.qualcomm.com>, linux-pci@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261112083355.3884737-1-linghui.wu@oss.qualcomm.com>
+ <20261112083355.3884737-5-linghui.wu@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261112083355.3884737-5-linghui.wu@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
+X-Proofpoint-GUID: M2XwaxYKHoKSY_ve4Af5wKDBwaNbG98P
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfX6Kg3Wms05aVR
+ RF2AGOpgENVdxUlLGlNZfW18mahjVJKfRkRsi/wFIlg/ahZ5EUqPBrhpDPLboDCFQ6Q4ZB852Ub
+ sR8PEIGELn0nTgyfrJH6ghjiWXaPYwB4zm5Luj0BNR5MkCDSY7dt0ijbRcXe5FLbYZ4yew2Pnul
+ dYqy9mMePtdU1zDR4aAbR/+TUikIZgT687DEMaoSOkLpUxv+GM6NV12GMKxaLGMpju1kRmJBIQ/
+ 32oKUB4Feub0YZYgC+CpmaB2toyUdbxcvwh2k0UUVXWOlY7TQosv54Ul7tULL6l79Lspsi0qlwW
+ AWVs9JpxO2E93FMd6B9w10bHHVo2d5t3LAhYRg7LUyylOH+KuLqT2Rha596mOH2uFRPwF4P6OlA
+ qXrWhFcZagbCS/iJ7Ixk/s3XttfvADr57Vsi+YQ/2BDZiru53DmjShE0sBYU1JzPQVivuNQsE3E
+ atLgNocS5ruyp0CT4eQ==
+X-Proofpoint-ORIG-GUID: M2XwaxYKHoKSY_ve4Af5wKDBwaNbG98P
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzMyBTYWx0ZWRfXxwmj99LCBxSj
+ VDrRzKCtRjK7hSU8j2O3Wgldn9C1EL7eQh3ANjkuKKfRxRuYosRXCEKOn/OpQlmx7PBsp0Qtjy6
+ XGCoVRfwGFzsBbHn4UuSZ/tMfQAcveY=
+X-Authority-Analysis: v=2.4 cv=BZlNQbt2 c=1 sm=1 tr=0 ts=6b20faef cx=c_pps
+ a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=VwQbUJbxAAAA:8 a=m0GooqhY6AUxzO5ot4wA:9 a=QEXdDO2ut3YA:10
+ a=crWF4MFLhNY0qMRaF8an:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 bulkscore=0 clxscore=1015 adultscore=0 spamscore=0
+ suspectscore=0 priorityscore=1501 impostorscore=0 lowpriorityscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150033
 
-On 14/12/2026 19:35, David Hildenbrand (Arm) wrote:
-> On 12/14/26 18:17, Ryan Roberts wrote:
->> On 14/12/2026 16:57, David Hildenbrand (Arm) wrote:
->>> On 12/14/26 17:41, Ryan Roberts wrote:
->>>> A PMD may be none while translations through its previous entry are
->>>> still cached. Zapping a huge PMD can leave its invalidation in an
->>>> mmu_gather after dropping the PMD lock. Reclaiming an empty PTE table
->>>> can similarly clear the PMD and defer the invalidation. Either way,
->>>> pmd_install() can acquire the lock and link a new PTE table before the
->>>> old translations have been invalidated.
->>>>
->>>> For most architectures, this is not a problem (actually in general it
->>>> could lead to loss of coherency if different CPUs transiently translate
->>>> the same VA to different PAs, but I think the only way this particular
->>>> race can be triggered is via a syscall (e.g. MADV_DONTNEED) which
->>>> doesn't guarantee coherency if user space concurrently accesses the
->>>> memory the syscall is operating on).
->>>>
->>>> But arm64 requires break-before-make (BBM) here (see R_WHZWS, Arm ARM
->>>> DDI 0487 M.c, D8.17.1).
->>>>
->>>> Introduce ARCH_NEEDS_TLB_FLUSH_FOR_BBM and sync_tlb_flush_for_bbm(). If
->>>> the arch opts in, flush the mm if it has any pending tlb flushes when we
->>>> install the table. Apply the same check when linking a PMD table on
->>>> architectures that can zap a transparent huge PUD.
->>>>
->>>> This could have been done more optimally if pmd_install() had the VMA
->>>> and VA, but it's a lot of churn to add those, so let's live with
->>>> flushing the whole mm here, on the assumption that installing a PTE
->>>> table is fairly rare, and racing a concurrent flush is even rarer.
->>>>
->>>> Fixes: af07484863e0 ("ARM64: mm: THP support.")
->>>> Cc: <stable@vger.kernel.org>
->>>> Signed-off-by: Ryan Roberts <ryan.roberts@arm.com>
->>>> ---
->>>>  arch/Kconfig              |  8 ++++++++
->>>>  include/linux/mm_inline.h | 24 ++++++++++++++++++++++++
->>>>  mm/memory.c               |  3 +++
->>>>  3 files changed, 35 insertions(+)
->>>>
->>>> diff --git a/arch/Kconfig b/arch/Kconfig
->>>> index 1163736de1f9..d06e2e264a05 100644
->>>> --- a/arch/Kconfig
->>>> +++ b/arch/Kconfig
->>>> @@ -1110,6 +1110,14 @@ config HAVE_ARCH_HUGE_VMALLOC
->>>>  	depends on HAVE_ARCH_HUGE_VMAP
->>>>  	bool
->>>>  
->>>> +config ARCH_NEEDS_TLB_FLUSH_FOR_BBM
->>>> +	bool
->>>> +	help
->>>> +	  For architectures like arm64, which require break-before-make
->>>> +	  semantics when changing a page-table entry. This ensures any pending
->>>> +	  TLB invalidation is completed before installing a replacement present
->>>> +	  page-table entry.
->>>> +
->>>>  config ARCH_WANT_HUGE_PMD_SHARE
->>>>  	bool
->>>>  
->>>> diff --git a/include/linux/mm_inline.h b/include/linux/mm_inline.h
->>>> index 034575d7c5ea..7009d24f7e1b 100644
->>>> --- a/include/linux/mm_inline.h
->>>> +++ b/include/linux/mm_inline.h
->>>> @@ -11,6 +11,10 @@
->>>>  #include <linux/leafops.h>
->>>>  #include <linux/page_idle.h>
->>>>  
->>>> +#ifdef CONFIG_ARCH_NEEDS_TLB_FLUSH_FOR_BBM
->>>> +#include <asm/tlbflush.h>
->>>> +#endif
->>>> +
->>>>  /**
->>>>   * folio_is_file_lru - Should the folio be on a file LRU or anon LRU?
->>>>   * @folio: The folio to test.
->>>> @@ -821,6 +825,26 @@ static inline bool mm_tlb_flush_nested(const struct mm_struct *mm)
->>>>  	return atomic_read(&mm->tlb_flush_pending) > 1;
->>>>  }
->>>>  
->>>> +/**
->>>> + * sync_tlb_flush_for_bbm() - Synchronize an address space for break-before-make
->>>> + * @mm: Address space.
->>>> + *
->>>> + * A non-present page-table entry can still have a cached translation if the
->>>> + * thread that cleared it dropped the page-table lock before flushing. On
->>>> + * architectures requiring break-before-make, flush the whole mm before setting
->>>> + * replacement ptes if the mm has a pending invalidation.
->>>> + *
->>>> + * Context: The caller must hold the page-table lock protecting the entries
->>>> + * until the replacement is installed.
->>>> + */
->>>> +static inline void sync_tlb_flush_for_bbm(struct mm_struct *mm)
->>>> +{
->>>> +#ifdef CONFIG_ARCH_NEEDS_TLB_FLUSH_FOR_BBM
->>>> +	if (unlikely(mm_tlb_flush_pending(mm)))
->>>> +		flush_tlb_mm(mm);
->>>> +#endif
->>>> +}
->>>> +
->>>>  #ifdef CONFIG_MMU
->>>>  /*
->>>>   * Computes the pte marker to copy from the given source entry into dst_vma.
->>>> diff --git a/mm/memory.c b/mm/memory.c
->>>> index bf132a3bef2e..20a4b10a374e 100644
->>>> --- a/mm/memory.c
->>>> +++ b/mm/memory.c
->>>> @@ -427,6 +427,7 @@ void pmd_install(struct mm_struct *mm, pmd_t *pmd, pgtable_t *pte)
->>>>  	spinlock_t *ptl = pmd_lock(mm, pmd);
->>>>  
->>>>  	if (likely(pmd_none(*pmd))) {	/* Has another populated it ? */
->>>> +		sync_tlb_flush_for_bbm(mm);
->>>>  		mm_inc_nr_ptes(mm);
->>>>  		/*
->>>>  		 * Ensure all pte setup (eg. pte page lock and page clearing) are
->>>> @@ -7181,6 +7182,8 @@ int __pmd_alloc(struct mm_struct *mm, pud_t *pud, unsigned long address)
->>>>  
->>>>  	ptl = pud_lock(mm, pud);
->>>>  	if (!pud_present(*pud)) {
->>>> +		if (IS_ENABLED(CONFIG_HAVE_ARCH_TRANSPARENT_HUGEPAGE_PUD))
->>>> +			sync_tlb_flush_for_bbm(mm);
->>>>  		mm_inc_nr_pmds(mm);
->>>>  		smp_wmb(); /* See comment in pmd_install() */
->>>>  		pud_populate(mm, pud, new);
->>>
->>> I don't enjoy us having to throw that in at magical places. Can't we somehow
->>> have that closer to where the magic happens? (pud_populate etc)
->>
->> pud_populate() is called from lots of places where the race can't happen and
->> given this path has to do a full mm flush (there is no VA), I thought that was
->> best avoided.
+On 11/12/26 9:33 AM, Linghui Wu wrote:
+> Add an overlay for M.2 Key-E Wi-Fi and Bluetooth modules on the
+> Qualcomm Shikra IQS EVK.
 > 
-> Hm. Maybe we need a new set of helpers that wrap this and clearly document why
-> it is required, maybe?
-> 
-> Right now it's really magic where we have to use it. And people will easily get
-> this wrong.
-> 
->>
->>>
->>> Same applies to the other patches: Isn't set_pte_at etc the right place for that?
->>
->> I don't love it either, but set_pte_at is defined as set_ptes(..., 1), and as
->> per my cover letter, putting it in set_ptes() has a number of drawbacks - the
->> main one being that it is circular; mprotect, mremap and split huge page, all
->> call set_ptes() while in an mmu_gather section which guarantees that we always
->> flush.
->>
->> I tried special casing those call sites with set_ptes_bbm_safe() but that's
->> pretty ugly too, and still doesn't cover some cases in mremap.
-> 
-> Its all pretty ugly.
-> 
->>
->> I can share that alternative implementation if you want to take a look?
->>
->> From cover letter:
->>   I initially tried burying this in arm64's set_ptes(), but it introduces
->>   circular dependencies since there are a number of cases where set_ptes() is
->>   called while inside a mmu_gather section. I tried working around that but
->>   didn't manage to resolve all the performance regressions.
->>
->>   So I ended up introducing sync_tlb_flush_for_bbm[_range](). The upside is that
->>   it removes the circular dependencies, we only do the check (and conditional
->>   flush) on paths where it really is needed, and since it takes a vma, we can
->>   optimize by tracking pending flushes per-vma. The downside is that the calls
->>   need to be sprinkled through the core-mm.
->>
->> If you have any better ideas, I'm all ears!
-> 
-> Maybe also for the setting part we need some proper helper functions that wrap
-> both operations, and clearly document when/how/why they are used?
+> The Shikra product design supports either the onboard Apache WCN3988
+> path or the M.2 HSP Cologne path at a time. The overlay describes the
+> board after hardware rework selects the M.2 path. Disable the inherited
+> onboard Wi-Fi and Bluetooth nodes when this overlay is selected.
 
-If we want to make this less magical, I think we should try the approach of a
-special helper for an *opt-out* case; that makes it safe by default, and
-performant where it really matters. That's the approach I tried (and so far
-failed at) with burying it in set_ptes(). Let me have another go.
+You can keep resending patches all you want, but if you keep
+ignoring comments, they simply won't be merged.
 
-If I can't make progress there, I'll try to formulate a clear spec for an opt-in
-helper. But it's hard to be clear about "if some completely unrelated previous
-operation could be racing with this one"...
+https://lore.kernel.org/linux-arm-msm/3v7ya2xot7tjklzw2docgzt3vq2d2lwqxnaiux3ehjqg424rne@ealrgump25o6/
 
+Konrad
