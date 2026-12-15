@@ -1,45 +1,70 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345969;
-	b=CS9BktsPJajANm15o20UIX9dP6tii8+3XXUlEbAacW9+aCMyhh3Dylc12Z5J87S+SM1k
-	 JPaFMUDFltqMjXNpNvPcK2zJAvM1O23pws7cYQojDAUvEZBT/YFEIoyAuntUPv9KZvPP/
-	 YFOv5iBKCr8l3rRxKzQYBubkW6SOTV0Q+76/6WRaFyz4787HktNAbpZSjWoNb+/ddrERJ
-	 LXnptlr1+janr5D/7PY8sCQkklgbNVEW4feI946DgIXA/iA7nxd/o4LM/xsCO6kddEW2m
-	 Jr4rUENbR60DWKk69e38d3aqX/A49OW8Z3Dg9wGBMMhZWJRit2pIUWji9EfSTOsVUCA==
+	t=1797345985;
+	b=kD6JvXuaV5lhiYiZHT0b3CKQ7o3XhKYLB3I3DPe7kriyR18oLenhaNpfRXTlgOKuYOOT
+	 CTcF4UxAZLpBVwgLoqeDJ92f4xD0D17cwdzdA7cwTbb3ozP/n5iHq+66t5w6VWUEBJkGC
+	 nUdRF3d1gAMkrN2QwXeVrCJHaCn2ViGFMKkfyczRu3yg+iktGcyXPEq/qQvZAVh1cDC03
+	 5b3BT1N/LPYTmVjGZ2dJ4eJEXqzYzYvoOs72J8m9Y0r3mS4ah17DMhVOgbUMddh2aC/+P
+	 4EUCYz36ad4KxjZM7S53L7FHoY/PBRivZFJNjm1SPDxktx+f/7Y8zKa9dvIjPtGUTTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345969;
-	h=Received:DKIM-Signature:Content-Type:MIME-Version:Message-Id:
-	 In-Reply-To:References:Subject:From:To:Cc:Date;
-	bh=OTv0msW02ajiUhUm6dyZUOAh8zQdHyXqqOMCS6Lox+A=;
-	b=EcTk2JwBASuHCP6o1RYYFO63IzNdSDhmYBurHuKZWK2AzV7MX1SS3u2WrV5aw85BEt9k
-	 CtWCMaQF6luh/um8KyvlUPR+a+CyAzR3+rKILn3NGZ+j61kVwkU/axw/z5lPfV0lv0UBz
-	 zYQue2o+WMbifWFPe/baidsC44I1ci6zTJCLQFmV+uRSWJ9GRQK9rnRk2qTdf8O5Uh/oe
-	 q9BUIY584loE/8w4Ta8OojcBH6ejqAEA0RD0Q5N49DKEpqCAMjtZjFa6JWa9lSHkYUTRs
-	 AFfetzfMyKu61vRWt1dFHpX2fy0+HLUYlIQoeugGvsXvC491l7BsxyuQOCQoCCptr2w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345985;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-AI-Review-Draft;
+	bh=aDYj03f8gZ/Dpkc94FtT83GE6OXXDBCJn21ukseHhC4=;
+	b=Xy15tM1R9P6+Z9X9Rp3XCXTRBAGWzQ69CC6Fwm3UQPpukCoOhUXy9rfclBSpc+ZHqGOz
+	 Ebsnt5J2WBFcF6FpK4RJ3WjH6h8eu6V0tslUQsgd9SWLseJp93VXUvSVTqUMCq13+Gz4W
+	 aTT4PmE8BmDIcE/v+1phtVsn2y47xgXow91xdyh/oqNwH24KixxKQv/qpWjW6us54m5kl
+	 veW7rM2SJcXkLaEZQvB7dMaxFS3god5DaKdi1UHGEVvz/+dq1iVNq+2+KDIUYBvvK2hQi
+	 jd5sn3AUwzUZEZ7CqSHKrhThlGejYfjkreVz9E0spml8EveskHCAlbgsFBZU8/ZTs/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dP+rHWNV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxiyTUoF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7F4EA606A326;
-	Tue, 15 Dec 2026 14:46:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87370606A31D;
+	Tue, 15 Dec 2026 14:46:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dP+rHWNV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 674941F01568;
-	Tue, 15 Dec 2026 14:46:06 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxiyTUoF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A6721F01564;
+	Tue, 15 Dec 2026 14:46:20 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797345969;
-	bh=OTv0msW02ajiUhUm6dyZUOAh8zQdHyXqqOMCS6Lox+A=;
-	h=In-Reply-To:References:Subject:From:To:Cc:Date;
-	b=dP+rHWNVblGR6gok3M6JA7P6wWptQKrs3tQ4DgXezsAXa3XD22dWH9Y1Db+sAlBPg
-	 moB5c3Ypa+14XS6d9knvOZ8QsLuK9A4TJF7LgxA3rfX+20QaO8fldiSdlv9yROddfR
-	 LV6HcdjZue/z4SQXNn3A9yedio5QH2WiJbQ9uZgTUaaShplHd1U4qeZkFIh4umYtJa
-	 uY8h92nmrzXtfkFAgP3VQjDtVwXNQ9zbk/TKyh9v8OukQvz6Cs5IP1U7KdZ4N7pe3E
-	 LuMN/zoDwYvhcULd3wO/vh6CN8fuYHvA0yGSOf4DV2Fq8BYBNe6nqGRFkTrmW5uXu3
-	 bu8f0DiroerhA==
-Content-Type: multipart/mixed; boundary="===============8435704266269869358=="
+	s=k20260515; t=1797345985;
+	bh=aDYj03f8gZ/Dpkc94FtT83GE6OXXDBCJn21ukseHhC4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TxiyTUoFkd+0GAkqyglaPeINWmtufbDVZvYrcb8hPPGnI+NSRvzzIYcIidl0CrqYN
+	 qhUjaH1btp0kyVG8CIvUH2gKfsCSMrAzGLVxxB3/C/L0MJcGkJoO5WPIFxT9Q5t+84
+	 ORSp9LPjeVQHFnOE3kFxsMui6npwscnze89zRZzkcijmFgiaWo/fsOtLvBT4Lxmu77
+	 ATgJ7dmMRVDAgJH30u8tqzZMh17jgycnUFhVmqdGdCdUX0iCeCAuBCsVkxPr1tEJOX
+	 tunqRrns3QxG+/SpHj16PtR+SW9XkoPTTZpRk500p+xTjTa/qEDUUKxmHdisgbCdve
+	 oKEqelUhwmNnw==
+Date: Tue, 15 Dec 2026 14:46:17 +0000
+From: Lee Jones <lee@kernel.org>
+To: Markus Probst <markus.probst@posteo.de>
+Cc: Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
+	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
+	driver-core@lists.linux.dev
+Subject: Re: [PATCH v2 4/4] leds: Add driver for disk leds in synology devices
+Message-ID: <179689859434.50849.13114356620266677521@kernel.org>
+References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
+ <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,100 +74,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-Id: <94d8917ce9de19979467bba308b8337a52df69a6ee069ef8fdba598d99c23911@mail.kernel.org>
-In-Reply-To: <20261215-clean_bpf_samples-v1-3-2095cdeda6a4@bootlin.com>
-References: <20261215-clean_bpf_samples-v1-3-2095cdeda6a4@bootlin.com>
-Subject: Re: [PATCH bpf-next 3/6] selftests/bpf: Add tests for other bpf_perf_ helpers
-From: bot+bpf-ci@kernel.org
-To: alexis.lothore@bootlin.com,ast@kernel.org,daniel@iogearbox.net,andrii@kernel.org,eddyz87@gmail.com,memxor@gmail.com,martin.lau@linux.dev,song@kernel.org,yonghong.song@linux.dev,jolsa@kernel.org,emil@etsalapatis.com,ihor.solodrai@linux.dev,danieltimlee@gmail.com,shuah@kernel.org
-Cc: ebpf@linuxfoundation.org,bastien.curutchet@bootlin.com,thomas.petazzoni@bootlin.com,bpf@vger.kernel.org,linux-kselftest@vger.kernel.org,linux-kernel@vger.kernel.org,alexis.lothore@bootlin.com,ast@kernel.org,andrii@kernel.org,daniel@iogearbox.net,martin.lau@kernel.org,eddyz87@gmail.com,yonghong.song@linux.dev,mason@kernel.org,ihor.solodrai@linux.dev
-Date: Tue, 15 Dec 2026 14:46:06 +0000 (UTC)
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
+X-AI-Review-Draft: <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
 
---===============8435704266269869358==
-Content-Type: text/plain; charset="us-ascii"
-MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
+--- checkpatch.pl (1 issue) ---
+Line 43: WARNING: please write a help paragraph that fully describes the config symbol with at least 4 lines
+----------------------------------
 
-> selftests/bpf: Add tests for other bpf_perf_ helpers
+On Fri, 04 Dec 2026, Markus Probst wrote:
 
-TL;DR: Test issue: the prog_read_value subtest checks once after a fixed
-usleep(100), so it may fail spuriously if perf_event_max_sample_rate is
-lowered (e.g. under parallel runs); polling with a timeout is suggested.
-
-> diff --git a/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c b/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c
-> --- a/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c
-> +++ b/tools/testing/selftests/bpf/prog_tests/perf_event_helpers.c
-
-[ ... ]
-
-> +static void test_prog_read_value(struct test_perf_event_helpers *skel)
-> +{
-> +	struct perf_event_attr attr = {
-> +		.size = sizeof(struct perf_event_attr),
-> +		.type = PERF_TYPE_SOFTWARE,
-> +		.config = PERF_COUNT_SW_CPU_CLOCK,
-> +		.sample_type = PERF_SAMPLE_IP,
-> +		.freq = 1,
-> +		.sample_freq = read_perf_max_sample_freq(),
-> +	};
-
-[ ... ]
-
-> +	link = bpf_program__attach_perf_event(skel->progs.read_prog_value, pfd);
-> +	if (!ASSERT_OK_PTR(link, "attach_perf_event")) {
-> +		close(pfd);
-> +		return;
-> +	}
+> Synology uses an atmega1608 microcontroller as led controller for disk
+> leds via the I2C bus on its NAS devices. This adds the driver to control
+> those leds.
+>
+> Successfully tested on a Synology DS923+.
+>
+> Signed-off-by: Markus Probst <markus.probst@posteo.de>
+> ---
+>  MAINTAINERS                        |   7 +
+>  drivers/leds/Kconfig               |   9 +
+>  drivers/leds/Makefile              |   1 +
+>  drivers/leds/leds_synology_disk.rs | 453 +++++++++++++++++++++++++++++++++++++
+>  4 files changed, 470 insertions(+)
+>
+> diff --git a/MAINTAINERS b/MAINTAINERS
+> index d4fc9f48db34..ef1db5f95a37 100644
+> --- a/MAINTAINERS
+> +++ b/MAINTAINERS
+> @@ -27144,6 +27144,13 @@ F:	drivers/dma-buf/sync_*
+>  F:	include/linux/sync_file.h
+>  F:	include/uapi/linux/sync_file.h
+>
+> +SYNOLOGY DISK LED CONTROLLER DRIVER
+> +M:	Markus Probst <markus.probst@posteo.de>
+> +L:	linux-leds@vger.kernel.org
+> +S:	Maintained
+> +F:	Documentation/devicetree/bindings/leds/synology,disk-leds.yaml
+> +F:	drivers/leds/leds_synology_disk.rs
 > +
-> +	usleep(100);
+>  SYNOPSYS ARC ARCHITECTURE
+>  M:	Vineet Gupta <vgupta@kernel.org>
+>  L:	linux-snps-arc@lists.infradead.org
+> diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
+> index 7ec2c8d78542..f8d543971847 100644
+> --- a/drivers/leds/Kconfig
+> +++ b/drivers/leds/Kconfig
+> @@ -332,6 +332,15 @@ config LEDS_WRAP
+>  	help
+>  	  This option enables support for the PCEngines WRAP programmable LEDs.
+>
+> +config LEDS_SYNOLOGY_DISK
+> +	tristate "LED Support for disk leds used in Synology devices"
+> +	depends on LEDS_CLASS=y && LEDS_CLASS_MULTICOLOR=y
+> +	depends on I2C=y
+> +	depends on RUST
+> +	help
+> +	  This option enables support for the led controller for disk leds in
+> +	  synology devices.
+
+Please capitalise 'LED' and 'Synology' here, and consider expanding the
+help text a little to describe the hardware (e.g.  the ATmega1608 I2C
+controller) and the module name.
+
 > +
-> +	ASSERT_OK(skel->data->read_prog_value_ret, "bpf_perf_prog_read_value");
-> +	ASSERT_GT(skel->bss->read_prog_value_counter, 0, "read_prog_value_counter");
+>  config LEDS_COBALT_QUBE
+>  	tristate "LED Support for the Cobalt Qube series front LED"
+>  	depends on LEDS_CLASS
+> diff --git a/drivers/leds/Makefile b/drivers/leds/Makefile
+> index 4d4b089156e2..0c53186e819a 100644
+> --- a/drivers/leds/Makefile
+> +++ b/drivers/leds/Makefile
+> @@ -91,6 +91,7 @@ obj-$(CONFIG_LEDS_SC27XX_BLTC)		+= leds-sc27xx-bltc.o
+>  obj-$(CONFIG_LEDS_ST1202)		+= leds-st1202.o
+>  obj-$(CONFIG_LEDS_SUN50I_A100)		+= leds-sun50i-a100.o
+>  obj-$(CONFIG_LEDS_SUNFIRE)		+= leds-sunfire.o
+> +obj-$(CONFIG_LEDS_SYNOLOGY_DISK)	+= leds_synology_disk.o
+>  obj-$(CONFIG_LEDS_SYSCON)		+= leds-syscon.o
+>  obj-$(CONFIG_LEDS_TCA6507)		+= leds-tca6507.o
+>  obj-$(CONFIG_LEDS_TI_LMU_COMMON)	+= leds-ti-lmu-common.o
+> diff --git a/drivers/leds/leds_synology_disk.rs b/drivers/leds/leds_synology_disk.rs
+> new file mode 100644
+> index 000000000000..6ae60bc89cac
+> --- /dev/null
+> +++ b/drivers/leds/leds_synology_disk.rs
 
-Can this subtest fail spuriously when perf_event_max_sample_rate has been
-lowered?
+This needs a Rust review.
 
-read_prog_value_ret starts at 1 and only becomes 0 after the program has
-run, and it is checked once after a fixed usleep(100).  For cpu-clock,
-perf_swevent_init_hrtimer() turns the frequency into a fixed hrtimer
-period:
-
-    event->attr.sample_period = NSEC_PER_SEC / freq;
-
-At the default rate of 100000 the period is 10us, which is fine.  But
-perf_sample_event_took() can lower sysctl_perf_event_sample_rate (down to
-HZ), and read_perf_max_sample_freq() falls back to 5000 if the sysctl
-cannot be read.  Commit d4b540544499 ("Improve perf related BPF tests
-(sample_freq issue)") notes the kernel lowers this value "when running
-tests in parallel on slow systems".
-
-This test has no serial_ prefix, so it also runs under test_progs -j.  At
-5000 Hz the period is 200us and at 1000 Hz it is 1ms, so a single window
-of about 100us after attach can contain no timer expiry on CPU 0.  Then
-read_prog_value_ret stays 1 and the ASSERT_OK() and the ASSERT_GT() checks
-fail even though the helper works.
-
-Other perf_event tests that need a program run poll with a timeout, for
-example test_perf_link():
-
-    timeout_time_ns = get_time_ns() + BURN_TIMEOUT_NS;
-    while (true) {
-        burn_cpu();
-        if (skel->bss->run_cnt > 0)
-            break;
-        if (!ASSERT_LT(get_time_ns(), timeout_time_ns, "run_cnt_timeout"))
-            break;
-    }
-
-Would polling read_prog_value_ret until it changes from 1, with a bounded
-timeout, work here instead of the fixed usleep(100)?  A fixed
-sample_period that is small compared with the wait would also avoid the
-dependency on the current sysctl value.
-
-
----
-AI reviewed your patch. Please fix the bug or email reply why it's not a bug.
-See: https://github.com/kernel-patches/vmtest/blob/master/ci/claude/README.md
-
-CI run summary: https://github.com/kernel-patches/bpf/actions/runs/49561798332
---===============8435704266269869358==--
+-- 
+Lee Jones
