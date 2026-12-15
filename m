@@ -1,125 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345683;
-	b=M6vD9Di/Kmp1fDqyEvNy71MzWgI7HubOdOR16J83jDif65oi1bX6UCHbRygSeC+PcejL
-	 CetCQLJncXmZS3G4DahCK3gccLiZLWagiJ4kltsNKSO/48dznWQePVpnkwwttPLZoggPm
-	 AhxSEv422TBw9+VGzxtUWcGBNEBN2TcIbviE3FcqD66VEeIdYyiBbynCKVzWjqcdNJwpt
-	 7KlVmI6E6kStzGNFNPDyENcCLWKkXu6G5GM28LxzjGarkA8XXzBGVLIQrrcnyLimv2VaC
-	 oY10Ot0GSfy3GXizSTLYqNz5DapLAnfF9d3y6Agdewr20lI+HKaXOvzrHZ1Fyn1b9ww==
+	t=1797345706;
+	b=sDx3HiI8epxHtQAvdN0R6ESrqaDGeEPFqPhDWJ7zhF9JtSTkueCELAqGoCbXO7rJt6sN
+	 ZPYfUMzK4gmupEPTYLfBUXG8iqhtTfnLM1X1/k1BjbY7kcw2914c+rmgh4v5vKeKr9lCT
+	 HHchC6Vcail+ZOSira5u9xaqGaWyeSbQNEq8rGIBTfR+Eisd07nThXaxhYYuRSnmkmlL7
+	 +e2v9euDHRqooAAikpLCN9opNWlYRfdfSk76rF79y4oAzu6EYlRFvQhsvxzFp3Uif7bpk
+	 4g5A+N+3NtrcRXDd08Cjc+Os3IB2nV39SJIVwL5BtdKKSJkhs10oCN09NZgDh+tSNwA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345683;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=VqlXxP+OspdZOQ2R0ClqEm2iknXapB9Ao6y9FhiKTUQ=;
-	b=I9oFXJ6cCQUH9R+Yno5zUk5vkO0eMTbwF+CIWjpdZ0GnVmvo+ASErxcq+rPyWwvDU64p
-	 jMrAJcQgeOyIKg24rBBehKWeQqSSGViqJ3BvNxnrLGUrlLtKU7tCGtOSWGeAcAu7DuwJU
-	 13PAEjdDFaG3F27Vffj0Rv5i5abyEBmviE2PzrUuEnFbITGBweGRnoYDMR+pgez9Jr2M4
-	 yY5yMWRsAehhfjWyj5cBvGbxBQzml+ujx6I5ZeoKapFiBNQFSdl6ayFhG5I2i6esxqb+w
-	 wEj74nS3NGQ1wz3VfmzMVvj9+PYlWsb763jCawPH2oobOE6QPu080HBk0EvWb1XmqYw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345706;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=Xr69791lYzoMS4VJ+ShfRVip0riXvgsuRCRyUh50KoY=;
+	b=XTvUKH2CITKi3R5C927gJ2d2bF/uPjWzkqWEXeo04sqh6EmF1fLcMYffyProiuKTgSuh
+	 lENaBJxu85+fqMQ4YkGRZvUJAQu9lzL3PRa0Pogzkx8TlA5LA/qNKpguj/8ey84bVc2gv
+	 kXTIAXX1jnon16JXV7IMbRBLactWBq7yn2bRCcQCJsqlq6PUsCP/sQuNFcV8pHWlgcG4y
+	 2dcJQJfd0xRY0wN/6pUwCtVm/yGoMM7kDyvBB7sL1HQjTHTEbGzLJDDw1sCMBQaBid4QT
+	 qVOHL/wx2eeDqsKJtMU4WqgC4HtzTi3yQTRW2SzAr15JdZTWwHZr5Ln9entNL7YyZXw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EPE9hBPx;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bB7QKi3O;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=kroah.com;
+	spf=pass smtp.mailfrom=kroah.com;
+	dkim=pass header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=ayiLswFV;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=v0BEDyUD;
+	arc=none smtp.remote-ip=202.12.124.144
+Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3157606A322
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:41:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3157606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5CE10606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:41:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5CE10606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kroah.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kroah.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=EPE9hBPx;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=bB7QKi3O
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797345681;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=VqlXxP+OspdZOQ2R0ClqEm2iknXapB9Ao6y9FhiKTUQ=;
-	b=EPE9hBPx+XsBgFFRuHXBN6kdKGBrqyf/VrRnM3Z7N0s5UHIHNeTKI2V2GFRKae7e7yF3VN
-	gj5AF8es7DmeDUWXS64/13FcgfJLCIYXiW+z5lJKDAnopztl4T5cmqO3nRbNMjWsJ9Fl9J
-	3i2gtIUltK+DpKZN74OLZvmtVb4KN24=
-Received: from mail-wr1-f71.google.com (mail-wr1-f71.google.com
- [209.85.221.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-315-FXtYBtC8PMWOK3MjHcRhig-1; Tue, 15 Dec 2026 14:41:17 +0000
-X-MC-Unique: FXtYBtC8PMWOK3MjHcRhig-1
-X-Mimecast-MFC-AGG-ID: FXtYBtC8PMWOK3MjHcRhig_1797345673
-Received: by mail-wr1-f71.google.com with SMTP id ffacd0b85a97d-48e0461e040so641835f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:41:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797345673; x=1797950473; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=VqlXxP+OspdZOQ2R0ClqEm2iknXapB9Ao6y9FhiKTUQ=;
-        b=bB7QKi3O4/ep0yqwwvqtZvKJisXSiOiwgBl0xkAz0ezxrzW8cKdNyd9ZJwsegnZe/c
-         tqlzImD72FprkYSO9my+NCUbRO9Gqr384zA2NGQqeTAEQ4tNOeCMDGbf9rz6dK+ZJQP2
-         iLJalXrBVKPCblqlFyRoZhO2awGLggtP40ediDxWA3sRXTflZTQ7lr6Pez1siUlWVaXy
-         9oPwgcrdJGRqd0bEDv7fmO+AJxa1IwAtBdkCRrBm4ODUnCGRlZhHN5YVs3lbRbquJoy6
-         A+sCvKCKqk8iPG5VlTw9ZpQk1/dQ719gqN11CmTV/eCVwYzGIq4AyTMv/lwp/YHBP1fW
-         Xq+g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797345673; x=1797950473;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=VqlXxP+OspdZOQ2R0ClqEm2iknXapB9Ao6y9FhiKTUQ=;
-        b=JGum37MKptdT7CbbTGiGuBngWNML9XJdt6TSre4SEDG/gs1fnZkAwEdSklylHFxbXF
-         FUy0kYtTPrl3MhaNYGioMOyY142yKkRnafzR18oVR6VSpd6dlST3pMGfexcdfUfpt88B
-         CL0bo3DqoukB3c6i0LbC+2oXQEK1RO6Er84/+fsAbQEB5U736ApCJzAEKz+Yz8ULpZKB
-         1yttLeTiAnBPHm7wDFagfV1szos6NP6uaG0CDg8GBcmGd9DBJCToeBmRDyqdnLT46WuI
-         XU3niyoTvTOP0XbtkrdfYRd5qaXPMflQUrB4S5uJfV+7CfUoUcHiaZKuypAto0ll2gqs
-         LsiA==
-X-Forwarded-Encrypted: i=1; AL+hErFPl1oTbNVsno8V5VSiA7/fNLCS7TP+vf9FCW8tBJdSDtgZaI8RS+rFfgOzjo0FnqCAMGGHesOhCocBM78=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEeyVkkJyjSLGXMvJvRsjW8XCLthnw/mcvA7EVzV7sWmpNcypKH
-	sdIlsfOBZGgkqNakq2mn/kCeEPk3hm26rjeOEJFjNPZLfLp6DbXbEPgC7R34FXTNbP1M91OBxdd
-	/cxx/gxpcdDfuRnyYsEAdn7Yep7atp1iTp8kVwLVWtxhcEOTxId6XN0QyPh+5GDdRqg==
-X-Gm-Gg: AZFdTZcaEyDLtskK5670fw1sKh2GJmUE46CNC+AhBeDnlW2nFePDgi2xpCdqsQOX1Oa
-	1V4EvovdRfehJFvH4uWS/Zte0Sd3+ZkvsNmEl4ny9DcNN80q4AD4b9y3pQ92eIBDpMkrydOXU68
-	ip9e9ZbSlQiUh/fco0TEZBo/PDjou4f/6up45nHxY82jyKrXolbE0MC4i8nVOpl8ozzHoqilr7J
-	dxlxW5LlS2aPGtvLuBL/xchcQJaEzhyM4bb4mO5Z4VYTOvW0H2/zVGAPumCKPxZDOMv4XVW0ozD
-	FoRI+gwUHm4FU2Z+a4op1tAUxxjYeGBKfoId8olSiA/J60tdwfu2aun98rSRqT24NK9hr8b7+ER
-	YNq+ayd9kt9sbVphdBtymJ5kG0HErpO5aL37wBGuFINOd6uORx4dxDtCG748oiO+gIpQ1K0VJRT
-	TDexl3mTY+rgl3gw==
-X-Received: by 2002:adf:e006:0:20b0:4e4:203:5ab2 with SMTP id ffacd0b85a97d-4e55aca4e03mr12885182f8f.51.1797345672710;
-        Tue, 15 Dec 2026 06:41:12 -0800 (PST)
-X-Received: by 2002:adf:e006:0:20b0:4e4:203:5ab2 with SMTP id ffacd0b85a97d-4e55aca4e03mr12885105f8f.51.1797345672176;
-        Tue, 15 Dec 2026 06:41:12 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95ae5fde7sm4123274f8f.7.2026.12.15.06.41.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 06:41:11 -0800 (PST)
-Date: Tue, 15 Dec 2026 15:41:08 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-Cc: peterz@infradead.org, mingo@redhat.com, vincent.guittot@linaro.org,
-	tglx@kernel.org, anna-maria@linutronix.de, frederic@kernel.org,
-	will@kernel.org, boqun@kernel.org, dietmar.eggemann@arm.com,
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
-	vschneid@redhat.com, kprateek.nayak@amd.com,
-	luca.abeni@santannapisa.it, tommaso.cucinotta@gmail.com,
-	mathieu.poirier@linaro.org, longman@redhat.com,
-	ridong.chen@linux.dev, tj@kernel.org, hannes@cmpxchg.org,
-	mkoutny@suse.com, shuah@kernel.org, bigeasy@linutronix.de,
-	clrkwllms@kernel.org, parri.andrea@gmail.com,
-	m.szyprowski@samsung.com, kayracizmeci@gmail.com,
-	weihengqiuu@gmail.com, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-rt-devel@lists.linux.dev, oleg@redhat.com, brauner@kernel.org
-Subject: Re: [PATCH v16 02/58] sched/deadline: Hold a reference on the
- deadline donor of a boosted task
-Message-ID: <ayFRhPKS_LTS0dRm@jlelli-thinkpadt14gen4.remote.csb>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com>
- <bc7a9cfb2d6661aac7873435e2377f0f8096603c.1797258820.git.mathieu.desnoyers@efficios.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kroah.com header.i=@kroah.com header.a=rsa-sha256 header.s=fm1 header.b=ayiLswFV;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=v0BEDyUD
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.stl.internal (Postfix) with ESMTP id 7D02B1D00063
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:41:44 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Tue, 15 Dec 2026 09:41:44 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kroah.com; h=cc
+	:cc:content-type:content-type:date:date:from:from:in-reply-to
+	:in-reply-to:message-id:mime-version:references:reply-to:subject
+	:subject:to:to; s=fm1; t=1797345703; x=1797432103; bh=Xr69791lYz
+	oMS4VJ+ShfRVip0riXvgsuRCRyUh50KoY=; b=ayiLswFVKeopAoeYbuVQ8t2Ado
+	we6Kg4fb6TiUo4t/an94fM27OhhRiupPOYFrrNNjknKGsAGbzC4wA9eI9TKicLkY
+	npZ9/D2Oj+b7H019rDTNoj272jH3dOlJWLF0GE2Bwh3QgR1oY0bzGaaJtX+h87PM
+	kLDdkhOlzryX3ECVevlcjK54oZKkCtyIIG9m9S2IDIbFcZLz3GNKhSJVWfZFAYJP
+	I5YIGSnvBSmizNNR7SPuIi3R7V6pFG5Gj1IL4S0fzOPMvblFijKwAeKCxa68oAJJ
+	+cUvoZeyDLE63kTA1pIznzIHBlM6wWwEjnEqqcZ3E/qbUYft94C8tZPJaVpg==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797345703; x=1797432103; bh=Xr69791lYzoMS4VJ+ShfRVip0riXvgsuRCR
+	yUh50KoY=; b=v0BEDyUDZBdc2WIP1IDs3jFyPqvlKSTN9F64YNl2UhWjXj6Ehno
+	ZmPeis0NB40wwrb70ruZgBv4tpTTrI+7ulsBIgCFTgUZKh3tWyYtPsbTrCx5yoNs
+	hnhLRvZa/EtCctj/8WMrc7UcFv/URlFd3l/yBMThg/zjbaKUzsWxHz/1tSIBOAfa
+	/cmVg7jDfiZQAORT7G8HvAZkdLZ7qpZ5ikuaydapBSjEDQipoolmBYOXWDFgwedw
+	1G7scx9f8L6fu92gKLaFiIAfjQRTSgFNr5JApdOkE369MXqbopZhFQvvbuyLAXcv
+	kcXi3FGo+bluBaiW9FqI4J6KM4lp1D5hSEw==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=kroah.com a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797345703; d=kroah.com;
+	mf=PGdyZWdAa3JvYWguY29tPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:msUiKikb+b0lu3YiLMwa1kukBaqikBVbYlDpYLWZbqo8KwK
+	kZGvKG4+V+CXI1zYvhm2Z4Sqvp231o7K0KnFf1jZwwiX8hp202hzCt91wC8EhzgZ
+	D6JBkdLd8+WVzs/VkB60lbauF7lehwnXoA7F5LMS0yBleHQ8IkFpdQbexLpXBbFI
+	po8MV9PBAIq4SCYazlqqbPLHoFDkwpS5Y2FgvFknAd2hOWyopa+ACBkw2Na4G5+q
+	COuamO5+X3f/A1el+dQ9lSWWIOoDQox//tcA9iqqEmHp3dW0EHjMi/1vrrA+UNBm
+	+qL1hNfaykeWFQ52KfwqtP5AejUwNsrBfuC80zA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:Uj9bXL/n2Sdz8sYWZmxknTdoktKdz4VRFhplmlJ0/68=:uvWgBEjHPZxBJHkYiBGmvPxmKsHg7GuHKAFTR1eXcp8=;
+X-ME-Sender: <xms:p1Eha-ynsGdVYBYbnulMtS3z9gOvpS0PGUF4E5nXF9dyMVoz-Q5nGg>
+    <xme:p1Eha4zFKzJA9427dkMPDC7FV2IrF81oQyiM8hMGjrWN90C0ap_-7ZZezbchRCXTX
+    58ec584-iT1fbl6xhmvqqP9rayzx6HojoNSclBd6E1W7Df_lDw>
+X-ME-Received: <xmr:p1Eha3IAK6uRNTcKKMj94zZTQdTPYKww9KPeKj8EtwmJJiZl1xOVK9YZS97LRy2u-CJAOPRb-UaWajU15f5o69y1>
+X-ME-Proxy-Cause: dmFkZTEJuPZ1PNHJl3md2chPlE7hPHCiVjUK43n1cAF5TskF+UlasBjZNljUFTUgPp5RmM
+    R4Bgr3AXDf6hfJCU7Cg1EFLpAJFrSU10uUHZtO0AL5RnarrR3J3rHHhJt98DR1r6oSr2h3
+    oskcwTZmNuq7CAKkhf6GeoicPquFD21XEc2SXq2A25wG5+mhEWj8b1AmyyifLJnUmsnUKP
+    3ITMkitqNDfn+81FBhozYlLBrPSlo7XuvE5xwsyjg8+x45sr4TNaVdXE7IhFQh904vcaFE
+    vQIfSR/DJSYMpDVcPqLp70mYFXcL2IglG3ZFUCJy2jMNY5mL8hxD7iHoLOBEdSwWQkbxeE
+    HNfxBq9m6XEIRcqbntJpkU7J0qY3bx03zCvkKxhATUlj7HiyleDHyb566CtkNs2QL0F5bb
+    JKhcsi2a3FGKsBMgq1dhbBJ0AXNlLvvoPdmb22z9D2LNIcF8KCfHlgnRinxdIJ8xMW+hcj
+    44mOSYl7jGfZuR1Grjed+0K3dtgeW/tiLwTv4qNf4B0//0/s/U0rWeh7h17LP0qSRO9pF3
+    0KkTdZOtPfcnXmv72o4kgAyAf6Nw2YIu/4Z/dQpNtF/SlkDB+LTt2ZoK2YEaCeNtPkfwU6
+    9u15M68AppqfTH279N2blpkaWyExbLOWh8liqPAFhibwEmiTUPTE47d1kbig
+X-ME-Proxy: <xmx:p1Eha0joM5qDSAfwciuUAwWnZUHrspvEw4jD1K8kgi_KRPKGCPWeeQ>
+    <xmx:p1Eha4PUKa26ls8Wa3Qdnf6FvULHkIBmo6OOgt3B9MoJe0ErwqCquQ>
+    <xmx:p1Eha_6ruQ4SJU6Vtw2I3ywaHDSnIQlMEQnyUX9AXXPdNB-Xr4sHLA>
+    <xmx:p1Eha_l0acatw0Jflgi_HK0wDexYiypXtC_dVM_DL1tAOvECkjk6sg>
+    <xmx:p1EhayJKBU5EWr7-_4NPkrHMQ64360pNLmCa57FjchyWW0pt7a5_WviS>
+Feedback-ID: i787e41f1:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 15 Dec 2026 09:41:42 -0500 (EST)
+Date: Tue, 15 Dec 2026 15:29:16 +0100
+From: Greg KH <greg@kroah.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Arnd Bergmann <arnd@arndb.de>, Dinh Nguyen <dinguyen@kernel.org>,
+	Hang Suan Wang <hang.suan.wang@altera.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Sudeep Holla <sudeep.holla@arm.com>,
+	Sudeep Holla <sudeep.holla@kernel.org>
+Subject: Re: linux-next: manual merge of the char-misc tree with the scmi tree
+Message-ID: <2026121508-cruelly-chariot-1330@gregkh>
+References: <ayFKZwM0qZipfsL2@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -131,120 +127,51 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <bc7a9cfb2d6661aac7873435e2377f0f8096603c.1797258820.git.mathieu.desnoyers@efficios.com>
+In-Reply-To: <ayFKZwM0qZipfsL2@sirena.org.uk>
 
-Hello,
+On Tue, Dec 15, 2026 at 02:10:47PM +0000, Mark Brown wrote:
+> Hi all,
+> 
+> Today's linux-next merge of the char-misc tree got a conflict in:
+> 
+>   drivers/firmware/Makefile
+> 
+> between commit:
+> 
+>   49c49ca0c4d02 ("firmware: arm: Group interface drivers under arm/")
+> 
+> from the scmi tree and commit:
+> 
+>   582960514c4db ("firmware: socfpga-fcs: add Altera SoCFPGA FCS driver with SDOS feature")
+> 
+> from the char-misc tree.
+> 
+> I fixed it up (see below) and can carry the fix as necessary. This
+> is now fixed as far as linux-next is concerned, but any non trivial
+> conflicts should be mentioned to your upstream maintainer when your tree
+> is submitted for merging.  You may also want to consider cooperating
+> with the maintainer of the conflicting tree to minimise any particularly
+> complex conflicts.
+> 
+> diff --cc drivers/firmware/Makefile
+> index 926855c83f3f5,d52cb48c9f386..0000000000000
+> --- a/drivers/firmware/Makefile
+> +++ b/drivers/firmware/Makefile
+> @@@ -2,6 -2,11 +2,8 @@@
+>   #
+>   # Makefile for the linux kernel.
+>   #
+> + obj-$(CONFIG_ALTERA_SOCFPGA_FCS) += altera-fcs.o
+> + altera-fcs-y := socfpga-fcs.o socfpga-fcs-core.o
+>  -obj-$(CONFIG_ARM_SCPI_PROTOCOL)	+= arm_scpi.o
+>  -obj-$(CONFIG_ARM_SDE_INTERFACE)	+= arm_sdei.o
+>  -obj-$(CONFIG_ARM_SDEI_NMI)	+= arm_sdei_nmi.o
+>   obj-$(CONFIG_DMI)		+= dmi_scan.o
+>   obj-$(CONFIG_DMI_SYSFS)		+= dmi-sysfs.o
+>   obj-$(CONFIG_EDD)		+= edd.o
 
-On 14/12/26 09:44, Mathieu Desnoyers wrote:
-> A task boosted by a SCHED_DEADLINE waiter runs on the parameters of a
-> donor, dl.pi_se. The top waiter can be a boosted SCHED_OTHER task,
-> with no deadline parameters of its own. So
-> commit 2279f540ea7d ("sched/deadline: Fix priority inheritance with
-> multiple scheduling classes") made rt_mutex_setprio() copy the donor
-> of the top waiter to the owner. Each owner along a chain then points
-> at the deadline task at its head.
-> 
-> rt_mutex_setprio() keeps the top waiter as a plain pointer, because a
-> blocked task cannot exit. The donor further up the chain can exit. An
-> owner keeps its donor until a chain walk reaches it, and that walk can
-> be preempted.
-> 
-> M, O and P are SCHED_OTHER tasks. W is a SCHED_DEADLINE task. L1, L2
-> and L3 are rt_mutexes, such as PI futexes. A task points to the lock
-> it waits on, and a lock points to its owner. At the start, M, O and P
-> run on the parameters of W:
-> 
->     W --> L1 --> M --> L2 --> O --> L3 --> P
-> 
-> Then:
-> 
->   P                   M                         W
-> 
->                       times out on L2
->                         O deboosted
->                         walk from O: preempted
->                                                 times out on L1
->                                                   M not blocked: no walk
->                                                 exits
->   runs out of runtime
->     replenish_dl_entity() reads P->dl.pi_se:
->       W's freed task_struct
-> 
-> P would read freed memory until the walk of M reaches it. If the memory
-> was reused, P would run on whatever values it holds. By reading, it
-> could run before every deadline task of its CPU, with no limit. Only W
-> needs CAP_SYS_NICE. The FUTEX_LOCK_PI calls with a timeout need no
-> privilege.
-> 
-> KASAN reported this use after free through the case which "rtmutex:
-> Pass a deadline donor change down the chain" fixes. The preempted walk
-> was found by reading. No test covers it.
-> 
-> Fix this by holding a reference on the donor, for each task whose
-> donor is another task. P can still run on the parameters of an exited
-> W, but they stay readable. Once they are cleared, replenish_dl_entity()
-> gives P a deadline of now and no runtime. It already does so for a
-> donor which left the class.
-> 
-> The comment of dl_set_donor() explains its lockless read of the donor,
-> its bound of 8 tries, and its fallback when they all fail. In that
-> fallback, a task can run with a deadline of now, ahead of the deadline
-> tasks of its CPU. This lasts until the walk of the CPU which changed
-> the donor reaches the task.
-> 
-> Stable trees need these with this patch:
-> - "rtmutex: Pass a deadline donor change down the chain".
-> - Before v6.17: 8671bad873eb, named in the Cc: stable tag. From it on,
->   put_task_struct() frees every task through call_rcu(), and
->   dl_set_donor() relies on it.
-> - Before v6.12: tryget_task_struct(), added by
->   commit a8532fac7b5d ("sched_ext: TASK_DEAD tasks must be switched
->   into SCX on ops_enable"). Only that helper is needed.
-> 
-> Fixes: 2279f540ea7d ("sched/deadline: Fix priority inheritance with multiple scheduling classes")
-> Signed-off-by: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
-> Cc: stable@vger.kernel.org # 6.16.x and older: 8671bad873eb: sched: Do not call __put_task_struct() on rt if pi_blocked_on is set
-> ---
 
-The changes since v13 look good to me: no WARN after DL_DONOR_TRIES
-(as Peter asked), the narrower fallback, and the old donor now put
-after the rq lock is released.
 
-Nit, not blocking: I found the comment above dl_set_donor() hard to
-follow. Maybe start from the big picture and then go into the details?
-Something like:
+Looks good to me, thanks,
 
-/*
- * Make the deadline donor of @pi_task the donor of @dl_se, and hold a
- * reference on it: a preempted chain walk can reach @dl_se after the
- * donor stopped waiting and exited.
- *
- * pi_task->dl.pi_se is read without @pi_task's locks, so another CPU
- * can replace it and put the last reference on the old donor. That CPU
- * stores the new donor first, so if tryget_task_struct() fails, read
- * pi_se again. The rq lock holds off the RCU grace period, so the old
- * task_struct stays readable meanwhile.
- *
- * Interrupts are off, so give up after DL_DONOR_TRIES reads. This is
- * safe: the CPU that changed the donor also walks the chain, and that
- * walk will set the donor of @dl_se.
- *
- * Until then, if @dl_se is already boosted, it keeps its old donor.
- * If it is not, it needs one now (enqueue_task_dl() would not queue a
- * non-deadline task without it), so use @pi_task: it is blocked on the
- * lock and cannot exit.
- *
- * That gives @dl_se the parameters of @pi_task itself, not those of its
- * donor. If @pi_task is not a deadline task (it is only boosted), they
- * are all zero, and replenish_dl_entity() handles it as a donor that
- * left the class: the task of @dl_se gets a deadline of now, and runs
- * ahead of the deadline tasks on its CPU until the walk fixes it.
- *
- * Called with the rq lock and the task's pi_lock held. Returns the old
- * donor, to be put after the rq lock is released.
- */
-
-Reviewed-by: Juri Lelli <juri.lelli@redhat.com>
-
-Thanks,
-Juri
+greg k-h
