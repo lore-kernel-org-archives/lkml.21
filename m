@@ -1,55 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.9
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797359079;
-	b=L6zhqNceFDZ2FV96inL6YfTRd0npVxNQ8gsGoyKCQR6BkiEAfmNdz9TKEiWFT7Z4RxHY
-	 ND20MRnVx7vdSSmegGGuvYrFPjtrwIErtjlLc6Ltl1XZ3m5IPS4lbikcZdYEXSq9ng11E
-	 WHHVK37lxYOJZqUfYDXMA2vp7Bvit97tyXzwm+Gmo8UKEZmNy469a+pAj34g6+m0p3tJC
-	 S3PkED41/cXhWhpckHC47kN1e+ajpHlqHklpT/iMc9d0yVBeAvoXyw62nbBKWXf1UFczF
-	 o7yk/2+klaT9GxxqqH/3Upa80Pz8c4stR5MSY6s5lBHxDqhxmPxxrfH8R0X8f/MuylQ==
+	t=1797359135;
+	b=hHh1oMw3NRGt8Ueie495MXWp+2872kIWPdJUymoJ2lPCSGO46J9i2WX9aISYCuQrk8y+
+	 ZnsqDY+VYEYeFVSX2Ezs6/gBE2d82gxVQVQYi+fjrKhiNkQtkmFDOhteFrAFjnzghRt7v
+	 JIE2ls2IvqEYBLLdiXzLG+UjPW1s2PiPewEt1NqAfp4R42J8dS9eTE6p1+JuKG4QtBbn0
+	 1UTmWoczgArllB3Ldo6EoxO4OrcpJKHacX/IW0/ob7np6yOlM4v/7DDXvP1foVrgErzBK
+	 pAKvyqyGtHFXkNPKqOB7pCB8dBakHcIxRaUy6M1Y3WZlTS8v0KtUKrYfjyWojKHcPRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359079;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=YBZbMqlOrTQlw9bc8LtnUGxeT2OymNewHOO14JjNcws=;
-	b=1fjQmlgXxCnTNaQNJsGSoe2XplJwiqNf14E/hovyefii6hkcg4dlvJz1v7ZzCoMki97q
-	 spjDaCsZoZGcwvrzWE8Vzq7tTY/c/J86OX4v0Yv2GBnPmYB6YkHjVXrxmf88NaJu/iTwv
-	 jyri9yF1XXwDUM0e8rzOF1En1xPILH43zdcZz2NIQxDwTNU8HaaYzLO9+6DmB8OUDl6Ib
-	 scpebe6ccxFr6vy8zlZyMEBZgch0FpJHQG9s3PqiwyibYesp5THr0N2uMUgrr7HCwGi7b
-	 3sTR82G80s+811RNu7UUuDTaxSDVaVvCrU9FY11yWdei2zlYy1YRyoZM7t6tbtfsbWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359135;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=ecx9MXq/iX2GXiPpAGzzCaUSZArCMsuW78rfzy7qA5k=;
+	b=08KK1n0I2RzAuFk2hNnb8D+ig4+Qhye6BMDzBucPl8DTweD4UFjTrniD6ajIZDnlX5h2
+	 MDYRwKjO1j6Aru4Eb6U5LS7bjQ19nUaiIhWiD0kbBuq7X7saBmnzUhrJH+R1dsmfWGA3B
+	 mT4EgxH+cUrtcKyOMiXopDNt9XBlqVriXX+aq/JlIG08CR6njjq2D9LQzlDbCvIz6R3yZ
+	 nWzmwgXLLKUPNfAC0bROj0KTbvL2tQ4hPE6390bSCg6gqwK1634PnK3/jByMMmXe7iIfc
+	 4g3xyXBFRLKKl6xwb3fnVfEvhzWtBr9H9tO2CEA8oWILGA0LCrCh01XqukUzSm60Jxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=es53N4H0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=126.com;
+	spf=pass smtp.mailfrom=126.com;
+	dkim=pass header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=nQTBJKSX;
+	arc=none smtp.remote-ip=117.135.210.9
+Received: from m16.mail.126.com (m16.mail.126.com [117.135.210.9])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B705606A31D;
-	Tue, 15 Dec 2026 18:24:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31A18606A31D;
+	Tue, 15 Dec 2026 18:25:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 31A18606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=126.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=126.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=es53N4H0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3B8871F00936;
-	Tue, 15 Dec 2026 18:24:38 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797359078;
-	bh=YBZbMqlOrTQlw9bc8LtnUGxeT2OymNewHOO14JjNcws=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=es53N4H0CZXoqIegu6HN2kFQI0ZlrpFuAFaR2KDlJ7IOXczx918V6/nhVchW1OfC6
-	 TxLEEuOAXdrynVtoIxtkrEkx3lQ84dCiDlwrp4VrV31w72T5uXJpcEysPRztIF0uAh
-	 quWic8AVAmND9eSSBZvKAEtoKtmx0kawTZww9SnaTTANidcvDfuW+dtuN1lEY4BmHa
-	 3PWC0Xv9sqvKLcTcvb8aZzgStiTvQfsc2GPmB+kD+lZJ0VqeVw9O479Y9YSPFLlXUQ
-	 LTtEdl+DIXwkKmY29RNpDQTe+x9+MRnXetdufwsiIqw4u/sJMp0iyCtRVByYNESKs7
-	 +w4ffMzo9ueRg==
-Date: Tue, 15 Dec 2026 12:24:37 -0600
-From: Lucas De Marchi <demarchi@kernel.org>
-To: Petr Pavlu <petr.pavlu@suse.com>
-Cc: Luis Chamberlain <mcgrof@kernel.org>, 
-	Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen <samitolvanen@google.com>, 
-	Shuah Khan <shuah@kernel.org>, Aaron Tomlin <atomlin@atomlin.com>, 
-	linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH] selftests: kmod: Remove the kmod binary and version
- checks
-Message-ID: <ayGEKhyljBfIN7B5@rpl>
-References: <20261215142518.11252-1-petr.pavlu@suse.com>
+	dkim=pass (1024-bit key) header.d=126.com header.i=@126.com header.a=rsa-sha256 header.s=s110527 header.b=nQTBJKSX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=126.com;
+	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version; bh=ec
+	x9MXq/iX2GXiPpAGzzCaUSZArCMsuW78rfzy7qA5k=; b=nQTBJKSXJHvSUcEKXR
+	f5tTPzpTklm8fQ5eVBJCjrNpDT841RhRyjsmxAz5ui2lMi5SknA4UiUC+ZSHQTWr
+	2MGvwKHP52z8yj4lMj08a90MDMBbwVvrlUDI5kRfTo1WnA0cZP7/QaUA2VAPZ1TO
+	F6La+Ifv2YpDe1RdqyFE1hkVI=
+Received: from pbo.. (unknown [])
+	by gzga-smtp-mtada-g0-1 (Coremail) with SMTP id _____wD3F07jhSFrxRojEg--.31608S2;
+	Wed, 16 Dec 2026 02:24:37 +0800 (CST)
+From: Zizhen Liu <pointerliu@126.com>
+To: Jay Vosburgh <jv@jvosburgh.net>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Jianbo Liu <jianbol@nvidia.com>,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Zizhen Liu <pointerliu@126.com>
+Subject: Re: [PATCH net] bonding: wait for an RCU grace period before freeing slave SA state
+Date: Wed, 16 Dec 2026 02:24:29 +0800
+Message-Id: <20261215182429.2291667-1-pointerliu@126.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261212101552.1371904-1-pointerliu@126.com>
+References: <20261212101552.1371904-1-pointerliu@126.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,76 +69,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
-In-Reply-To: <20261215142518.11252-1-petr.pavlu@suse.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:_____wD3F07jhSFrxRojEg--.31608S2
+X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjTRsYFZUUUUU
+X-CM-SenderInfo: hsrl035huox3a6rslhhfrp/xtbBlwW9RWshheVGeAAA3+
 
-On Tue, Dec 15, 2026 at 03:24:46PM +0100, Petr Pavlu wrote:
->The kmod selftest checks that the kmod utility is present and that its
->version is 20 or higher. The version is parsed using
->"kmod --version | awk '{print $3}'". However, "kmod --version" prints two
->lines: the kmod version and a list of compiled-in features. Because awk
->prints the third field of every line, the result also includes a spurious
->feature if more than two are reported. The version comparison then fails
->with:
->
->  ./kmod.sh: line 119: [[: 34.4
->  +ZLIB: arithmetic syntax error: invalid arithmetic operator (error token is ".4
->  +ZLIB")
->
->The version parsing could be easily fixed, but kmod 20 was released back in
->2015, so the check is no longer very useful. Checking for the kmod binary
->itself is then unnecessary as well because the test only invokes modprobe.
->Therefore, remove both checks.
->
->Signed-off-by: Petr Pavlu <petr.pavlu@suse.com>
->---
-> tools/testing/selftests/kmod/kmod.sh | 19 -------------------
-> 1 file changed, 19 deletions(-)
->
->diff --git a/tools/testing/selftests/kmod/kmod.sh b/tools/testing/selftests/kmod/kmod.sh
->index 7189715d7960..77b6b1ce14a2 100755
->--- a/tools/testing/selftests/kmod/kmod.sh
->+++ b/tools/testing/selftests/kmod/kmod.sh
->@@ -104,25 +104,6 @@ test_reqs()
-> 		exit $ksft_skip
-> 	fi
->
->-	if ! which kmod 2> /dev/null > /dev/null; then
->-		echo "$0: You need kmod installed" >&2
->-		exit $ksft_skip
->-	fi
->-
->-	# kmod 19 has a bad bug where it returns 0 when modprobe
->-	# gets called *even* if the module was not loaded due to
->-	# some bad heuristics. For details see:
+On Sat, 12 Dec 2026 18:15:52 +0800, Zizhen Liu wrote:
+> Move deleted SAs onto a temporary list in the first pass, call
+> synchronize_rcu() once if any deleted SA requires xdo_dev_state_free(), and
+> then restore the entries to bond->ipsec_list and free their driver state.
 
-I believe it, but can't see :)
+Please drop this patch. It misses the symmetric
+XFRM_STATE_DEAD delete path in bond_ipsec_add_sa_all() and calls
+synchronize_rcu() under RTNL.
 
-glad it's fixed for a long time. We do have stable releases now and distros
-have always backported fixes, so it was always odd to check for version.
+Sorry for the noise,
+Zizhen Liu
 
-Reviewed-by: Lucas De Marchi <demarchi@kernel.org>
+pw-bot: rejected
 
-thanks,
-Lucas De Marchi
-
-
->-	#
->-	# A work around is possible in-kernel but its rather
->-	# complex.
->-	KMOD_VERSION=$(kmod --version | awk '{print $3}')
->-	if [[ $KMOD_VERSION  -le 19 ]]; then
->-		echo "$0: You need at least kmod 20" >&2
->-		echo "kmod <= 19 is buggy, for details see:" >&2
->-		echo "https://git.kernel.org/cgit/utils/kernel/kmod/kmod.git/commit/libkmod/libkmod-module.c?id=fd44a98ae2eb5eb32161088954ab21e58e19dfc4" >&2
->-		exit $ksft_skip
->-	fi
->-
-> 	uid=$(id -u)
-> 	if [ $uid -ne 0 ]; then
-> 		echo $msg must be run as root >&2
->
->base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
->-- 
->2.56.1
