@@ -1,136 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.161.220
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797294961;
-	b=f5q+tpFG9iEqiq3U1/mSVbrqK0GKty6RfiARSM5kM3LTpD86biVDl32WIcxfedaVLq1u
-	 2gGVPXh4gXEKgLChC991BgGCPzRP5+sOX9WLdjMWcZuit1p75hpyR1iaWr1oby5P8UlUO
-	 /7KymQmI80N24NlBHkM5axcrrYxxQWQz0RnXL5VKhgws+Op1JM+pDSdMJ9GFJDYyrzT1K
-	 q5jxT/8bKjlw/tRsI3ZkhZRL+CHD5+G7D+kZmCqfxLQPR9Zm/mkygpRxOj0OD0W8Q+Rnt
-	 Q25e5Th+wb1P6l3QHVcvhj1iNV3jDweDWz5e7rfCcvlXDld9EKrQ/yMu1iLvroBHdfw==
+	t=1797295017;
+	b=UFkS9KfqQGTGC16ONHS2DBPCmKdeRfBuxYs5yIkFO1w0yDkNzGaRuqSQ8YLQ2rOHPhTz
+	 XJ86mpFnZNeZtyowtCE5f6HVFBjSdX87nGYqt44CegEAWYYvIWctLzcvugZKFu6x2DBmz
+	 1JxVvdpNAg2absWSnWRv8kM6Aay1ajzBzH9IzIRA5OWxxiTNU2Xng7D4WxRFGMDeJ3YJE
+	 r6e2W4TEYIcIeSIQtV/1EP/e6Q07pm1bankDxvRbDVNKRhYm3MPNBtMkfhZvqhTRX9l/U
+	 luV+oGMQ891X6C5VTLcJPyWHne52+lNTZkMoD/dneHgVs5QnURPAO9XjQj3/l6ZspMw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797294961;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=+SvJxEUMOwzeM5u6+GYNwOrUql43931Uql29uvOSdC8=;
-	b=Rc9uTASLq6/p6VT12tHtqQpywfEVrcEp9DVC8VVEz83HTVk0rhfgNNQ1+g0e0kmqkOOT
-	 tzK26YTFviFiS/QHGtEesxr5xLO2+Or3dnT/z+6wdF8abTOO0MbjtDNm8OtXdxiYbLiNV
-	 R+Q3cF/HpTLqfvtYOE0V7TdG+IUuqw5NAsXXvo2VTNw9ftOZkFitLsMWY61vXiHtSHMM0
-	 0Jgv83JJd9oalnk5j82hLmkZhC/DLoPxKvURt8dbOJKZokBdLNSnkmj5vlyQYLy9/tFiR
-	 HcbNEVVVkJPCfngdxCDS6W1IR9hGrIbZ9Gj1iSObFPUSx0HDWkBShhcgcJlDeX68ByA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797295017;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=/QuRBKJZzdp4sOL60ybTf2vEWCG6Caw0o0FXot6DrOI=;
+	b=M71c/I1f16E2DdvGnkZAGWrMj1GscHj5XSIeCAHMzyIcw3yOXRvtOEggqP9498Qx8yhL
+	 2lrdRR159LSpqgiCUd0b9zzyXvB0W6Jei83HFFnEi8rbApSIA2O7PZDfMuK3z6vWA1WZ9
+	 J5xO4f+1Nl2pioEsuGBGNK3t5Thj+9wpjtW8AjxNbw2Ddd+eRrzw8bV8DeLGA24hx8kpr
+	 XcQjtdY2RphWIwfG5Hcy7trGpQt6kwegGrBKc/LuzdMu8tzI0wfcVmFH2h2ewszuDlZ4T
+	 dBbUaG70PN3xwh8bZkP/bc5/JY23nJ8beT6DX9q7UcCquYSMZabIAU/29e7HuxeUiMw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FUAi54yH;
-	arc=none smtp.remote-ip=209.85.128.174
-Received: from mail-yw1-f174.google.com (mail-yw1-f174.google.com [209.85.128.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28EDB606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 00:36:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28EDB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WhoIfAbG;
+	arc=none smtp.remote-ip=162.243.161.220
+Received: from zg8tmtyylji0my4xnjeumjiw.icoremail.net (zg8tmtyylji0my4xnjeumjiw.icoremail.net [162.243.161.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 12DC8606A31D;
+	Tue, 15 Dec 2026 00:36:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12DC8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=FUAi54yH
-Received: by mail-yw1-f174.google.com with SMTP id 00721157ae682-8b76a7ecf59so2095777b3.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 16:36:00 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=WhoIfAbG
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797294960; x=1797899760; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+SvJxEUMOwzeM5u6+GYNwOrUql43931Uql29uvOSdC8=;
-        b=FUAi54yHRfeEiCEcWed/N3PvHG87v7IFRo3VwJL4Y0Rseqs/emutgie06RoxxdYrjp
-         TqG9M8G8BM1SU+uRqMDqP1X6X3scIAaeNK6+gfFrN3Rvy0KlW7uWN1WHnY46V0Vfr8ve
-         jNlZvPMPh1bdBzEah/YMDEERkr7O54PSZErFxY7Kq22UF53LtQ7dGQFMK9vmLg4Lc5Qc
-         RRWCGouvU789gty/VSYVQ+i+tW3YdyTfystm9xOMjIjumJgM0jQRYtZzx3MhV3vmWxNw
-         1NwkGCrnZL+Tvh9/wF+KULbJAtPIOcK2DDOzqYUfZYcq8OXDaHMmfQBjb58x953CnphU
-         T2PQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797294960; x=1797899760;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=+SvJxEUMOwzeM5u6+GYNwOrUql43931Uql29uvOSdC8=;
-        b=HbkDKLa25QTBj0RT5nH+mdh6EH2XQxLR6zDqVeySfNnkKq3Yuz6a5D5WYB+CF+kaG2
-         1U5K/kGFrq7gxc70ghDz7z4DVZuCFtv9q9LdBRCmQGIZMFH5DxpNxK9TG47U40ccivw4
-         8EC3WnPCJHBovFE2XxuYQAvmy8l4ow/NOykHavDF8yjDAsd6Qn8h0sG/Tg9HkVl2xwjA
-         zwsfF6dGBey07G4sKu5yrs3o1X9TYWisiAjnW3I73SXOXO6cBa/cfX/tne8OhFyfsbrm
-         oycpyHFLJWCniEtgsGCp/RpsXI3i0z+Vk+IRuC8mUSjJB/GbKvfjHgUAn/H0Yrt9FOkO
-         /ZIQ==
-X-Forwarded-Encrypted: i=1; AL+hErGGb/6jFaYtNtVJdqzZIwR69ejrvIE94kXsKzx4vUtC+558T+EaDkQp4ndBfesfqRCSF5wES5tQUMW41MU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGz8ivG125NM4bRxLEpoztmrW+XV7emqgXWgnuitaS5PrmpuvUQ
-	/ZOiM4iVgw+BxcrqnSO9dBRU8lHxYaXWIDIPCeG+7NLahDXQ8CvEdClJEPFWZDb7nFXVQgy90g2
-	+4kcoUdU=
-X-Gm-Gg: AZFdTZc/2E0/KtXwdiN9WyCgihYLgIxoSkAzFVFOzLhW0N/piH7Ks4ZxkyWkGdkvveF
-	89+XuSCsvSPQHDLyoPX07Ar6NhuLaGfaJo3zosROPkjEF+NM0XoWoikWPJTQiIWQE3itwu6nPT4
-	SwaD8jh4kEAPuw9Foj2ygRxvPlhR/vC8Qz9/Te5WcyUqiQBrUPV5Jm0FUdqEy7aLcxnDZNKAsml
-	QwKODJKQFFi5Nd1PV79V8ASTesSZx+qvwioM27FtP67yo1TLJjPyV/TyxdzInmoY0wAvVg5QLri
-	2AHtg7fHZBiucDFidhpIkoT0PZf3MneIDs+jEDnL3B2TkURYdD7Q7Q7/QGlYACLyN4CTVZxINJJ
-	6+/BkQZEQvGBMbqFJOq2HSXSJg4Kxj0cojLHh+T4/AxYRueDWpv65A/TftvS1jXh6/OUNRO6LWp
-	GTZ/VNcT1IW+Bj+ixfl2qCwaBGS/osGRAhkXHNGtP8YPsUERGveje0QG4qpkfPKh24M/pBaXFyk
-	/T1rPLD8lLPP2hlYRy3azPWKkCIMqWzOo9Is94QLwMaER30lRXOPXAGFGgr98FJCWudQ/oPsK0X
-	oHv0fkds4upZ+/k/Qt9eG3XspI9XxzcNbdxCcb2i8oUdDoqSn4aHw7gV7PPnF3Tg3zmyiz5ZtNl
-	zESDaikPG+yPqkAD85mrgfx0522yO8mGA/6R43OHW7TRCw78q8hjE5AHECUPJ573uTJVYrBcw3v
-	8uXg4bTWmRh6Me2ZYaPBQ=
-X-Received: by 2002:a05:690c:112:b0:8b5:6b8d:13fa with SMTP id 00721157ae682-8b7776c9f0cmr23938777b3.63.1797294959863;
-        Mon, 14 Dec 2026 16:35:59 -0800 (PST)
-Received: from ?IPv6:2600:1700:6476:1430:bfed:7aa0:59e3:d6a4? ([2600:1700:6476:1430:bfed:7aa0:59e3:d6a4])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a8356042sm1408887b3.5.2026.12.14.16.35.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 16:35:58 -0800 (PST)
-Message-ID: <9a9becf8354554cea62943dc519afdb5957eb7db.camel@dubeyko.com>
-Subject: Re: [PATCH v6 1/2] hfsplus: check the parent lookup after a node
- split
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>, John Paul Adrian Glaubitz
-	 <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>
-Cc: Ozgun Kultekin <ozgunkultekin@gmail.com>, Andrew Morton
-	 <akpm@linux-foundation.org>, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Date: Mon, 14 Dec 2026 16:35:57 -0800
-In-Reply-To: <6af0abe1941ea8587df84abccda25c742151b4b9.1796980840.git.kyuwon.cho@skku.edu>
-References: <cover.1796980840.git.kyuwon.cho@skku.edu>
-	 <6af0abe1941ea8587df84abccda25c742151b4b9.1796980840.git.kyuwon.cho@skku.edu>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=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
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:MIME-Version:Content-Transfer-Encoding; bh=/QuRB
+	KJZzdp4sOL60ybTf2vEWCG6Caw0o0FXot6DrOI=; b=WhoIfAbGSgodTBTF8ZJ5j
+	jAShcN6/qgwoFRsGY110dTvDDBRQweQGZ6iro6h4ZEfJCv4yEY05RJywAOIxClxp
+	ZreezdrVxPpZeROSjtmx5NXVj1V5XJ022y/PDYMcr3a+55Y9lgPAq75OLXsy57Qo
+	jYc52h5vk4ct/kI/K+DZLk=
+Received: from jbt.. (unknown [59.66.223.33])
+	by web2 (Coremail) with SMTP id yQQGZQA3YWWTiyBr87SvAQ--.38000S2;
+	Tue, 15 Dec 2026 08:36:41 +0800 (CST)
+From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org,
+	Andreas Larsson <andreas@gaisler.com>,
+	sparclinux@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+Subject: [PATCH net-next v2] net: sunqe: fix TX_BUFFS_AVAIL() wraparound causing DMA buffer overwrite
+Date: Tue, 15 Dec 2026 08:36:34 +0800
+Message-ID: <20261215003634.725555-1-jbt24@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -140,132 +64,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:yQQGZQA3YWWTiyBr87SvAQ--.38000S2
+X-Coremail-Antispam: 1UD129KBjvJXoWxWr17uF1kuw13Kw4rAFy8uFg_yoW5Cw18pa
+	yYqayFvws3JryUKan5Aw48CFy3Zan7t34UWF48t34Fvr1fJF18ZF17KrW5KFnrZr48Wa4Y
+	9F40v398C3WDA37anT9S1TB71UUUUUJqnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUPK14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
+	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
+	1l84ACjcxK6xIIjxv20xvE14v26ryj6F1UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26F4j
+	6r4UJwA2z4x0Y4vEx4A2jsIE14v26F4UJVW0owA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Cr
+	1j6rxdM2kKe7AKxVWUXVWUAwAac4AC62xK8xCEY4vEwIxC4wAS0I0E0xvYzxvE52x082IY
+	62kv0487Mc02F40EFcxC0VAKzVAqx4xG6I80ewAv7VC0I7IYx2IY67AKxVWUXVWUAwAv7V
+	C2z280aVAFwI0_Jr0_Gr1lOx8S6xCaFVCjc4AY6r1j6r4UM4x0Y48IcxkI7VAKI48JM4x0
+	x7Aq67IIx4CEVc8vx2IErcIFxwACI402YVCY1x02628vn2kIc2xKxwCY1x0262kKe7AKxV
+	WUtVW8ZwCY02Avz4vE14v_twCF04k20xvY0x0EwIxGrwCFx2IqxVCFs4IE7xkEbVWUJVW8
+	JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r1rMI8E67AF67kF1V
+	AFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWUJVWUCwCI42IY6xII
+	jxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r1j6r1xMIIF0xvEx4
+	A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1UYxBIdaVFxhVjvjDU
+	0xZFpf9x0JU2385UUUUU=
+X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAQEBDGsfrIni+wADsG
 
-On Sat, 2026-12-12 at 06:12 +0900, Kyuwon Cho wrote:
-> hfs_brec_insert() and hfs_brec_update_parent() look up the parent of
-> a
-> newly split node with hfs_bnode_find() and pass the result to
-> __hfs_brec_find() without checking it for an error pointer. They also
-> ignore the result of __hfs_brec_find(), which fails with -EINVAL on
-> an
-> invalid record or key in the parent. fd->record is then -1, and the
-> new index record is inserted at record 0 of the parent, out of key
-> order.
->=20
-> Return both errors instead, and leave fd->bnode on a node the caller
-> holds: hfs_brec_insert() puts the old node only after the lookup
-> succeeded, and hfs_brec_update_parent() resets fd->bnode to the node
-> it
-> holds, as on its other exits. -ENOENT from __hfs_brec_find() only
-> means
-> that the key has no exact match, so it is not an error here, as at
-> the
-> start of hfs_brec_update_parent().
->=20
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Fixes: 9250f925972d ("hfsplus: handle more on-disk corruptions
-> without oopsing")
-> Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
-> ---
-> =C2=A0fs/hfsplus/brec.c | 32 ++++++++++++++++++++++++++++----
-> =C2=A01 file changed, 28 insertions(+), 4 deletions(-)
->=20
-> diff --git a/fs/hfsplus/brec.c b/fs/hfsplus/brec.c
-> index c56ca7a852b1..6663a6a79954 100644
-> --- a/fs/hfsplus/brec.c
-> +++ b/fs/hfsplus/brec.c
-> @@ -78,6 +78,7 @@ int hfs_brec_insert(struct hfs_find_data *fd, void
-> *entry, u32 entry_len)
-> =C2=A0	int data_off, end_off;
-> =C2=A0	int idx_rec_off, data_rec_off, end_rec_off;
-> =C2=A0	__be32 cnid;
-> +	int res;
-> =C2=A0
-> =C2=A0	tree =3D fd->tree;
-> =C2=A0	if (!fd->bnode) {
-> @@ -154,12 +155,19 @@ int hfs_brec_insert(struct hfs_find_data *fd,
-> void *entry, u32 entry_len)
-> =C2=A0	}
-> =C2=A0
-> =C2=A0	if (new_node) {
-> -		hfs_bnode_put(fd->bnode);
-> +		struct hfs_bnode *parent;
-> +
-> =C2=A0		if (!new_node->parent) {
-> =C2=A0			hfs_btree_inc_height(tree);
-> =C2=A0			new_node->parent =3D tree->root;
-> =C2=A0		}
+In sunqe, the hardware TX descriptor ring has TX_RING_MAXSIZE (256)
+entries indexed modulo 256 via NEXT_TX(), while only TX_RING_SIZE (16)
+TX packet buffers (tx_buf[]) are allocated and indexed via
+entry & (TX_RING_SIZE - 1). In TX_BUFFS_AVAIL(), the wrapped branch
+(tx_old > tx_new) computes tx_old - tx_new - 1, which assumes
+TX_RING_MAXSIZE == TX_RING_SIZE and overestimates free buffers by 240.
 
-The return value of hfs_btree_inc_height() is ignored here, and the
-same happens in hfs_brec_update_parent(). If it fails, new_node->parent
-is set to the old tree->root. The code already behaved this way before
-your patch, so it can be fixed in a later patch.
+Once tx_new wraps past 255 with tx_old > tx_new (e.g., tx_old = 250,
+tx_new = 9 with 15 descriptors in flight), TX_BUFFS_AVAIL() returns
+240 instead of 0. qe_start_xmit() fails to stop the queue and unmask
+TX interrupts; subsequent packets alias entry & 15 and
+skb_copy_from_linear_data() races with QEC DMA on live tx_buf[] slots
+(TXD_OWN set), silently corrupting in-flight frames and potentially
+leaking later packet payload onto the wire under an earlier frame's
+destination (e.g., entry 10 overwrites tx_buf[10] while qe_txd[250]
+is still in flight). The queue is not stopped until 255 descriptors
+are in flight; reclaiming even one descriptor then causes
+qec_interrupt() to wake the still-full queue and qe_tx_timeout() to
+skip the qe_init() reset on a TX hang.
 
-> -		fd->bnode =3D hfs_bnode_find(tree, new_node->parent);
-> +		parent =3D hfs_bnode_find(tree, new_node->parent);
-> +		if (IS_ERR(parent)) {
-> +			hfs_bnode_put(new_node);
-> +			return PTR_ERR(parent);
-> +		}
-> +		hfs_bnode_put(fd->bnode);
-> +		fd->bnode =3D parent;
-> =C2=A0
-> =C2=A0		/* create index data entry */
-> =C2=A0		cnid =3D cpu_to_be32(new_node->this);
-> @@ -169,7 +177,11 @@ int hfs_brec_insert(struct hfs_find_data *fd,
-> void *entry, u32 entry_len)
-> =C2=A0		/* get index key */
-> =C2=A0		hfs_bnode_read_key(new_node, fd->search_key,
-> =C2=A0				=C2=A0=C2=A0 HFS_BNODE_FIRST_REC_OFF, fd-
-> >key_capacity);
-> -		__hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
-> +		res =3D __hfs_brec_find(fd->bnode, fd,
-> hfs_find_rec_by_key);
-> +		if (res && res !=3D -ENOENT) {
-> +			hfs_bnode_put(new_node);
-> +			return res;
-> +		}
-> =C2=A0
-> =C2=A0		hfs_bnode_put(new_node);
-> =C2=A0		new_node =3D NULL;
-> @@ -466,12 +478,24 @@ static int hfs_brec_update_parent(struct
-> hfs_find_data *fd)
-> =C2=A0			new_node->parent =3D tree->root;
-> =C2=A0		}
-> =C2=A0		fd->bnode =3D hfs_bnode_find(tree, new_node->parent);
-> +		if (IS_ERR(fd->bnode)) {
-> +			res =3D PTR_ERR(fd->bnode);
-> +			hfs_bnode_put(new_node);
-> +			fd->bnode =3D node;
-> +			return res;
-> +		}
-> =C2=A0		/* create index key and entry */
-> =C2=A0		hfs_bnode_read_key(new_node, fd->search_key,
-> =C2=A0				=C2=A0=C2=A0 HFS_BNODE_FIRST_REC_OFF, fd-
-> >key_capacity);
-> =C2=A0		cnid =3D cpu_to_be32(new_node->this);
-> =C2=A0
-> -		__hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
-> +		res =3D __hfs_brec_find(fd->bnode, fd,
-> hfs_find_rec_by_key);
-> +		if (res && res !=3D -ENOENT) {
-> +			hfs_bnode_put(fd->bnode);
-> +			hfs_bnode_put(new_node);
-> +			fd->bnode =3D node;
-> +			return res;
-> +		}
-> =C2=A0		hfs_brec_insert(fd, &cnid, sizeof(cnid));
-> =C2=A0		hfs_bnode_put(fd->bnode);
-> =C2=A0		hfs_bnode_put(new_node);
+Fix the wrapped branch to subtract TX_RING_MAXSIZE and add
+(TX_RING_SIZE - 1), keeping signed arithmetic and preserving
+in_flight < TX_RING_SIZE across wraparound.
 
-I tested the series on the hfs tree for-next branch (a3d51b7e9f42), on
-top of Ozgun Kultekin's key buffer size patches, in a KASAN/lockdep VM.
-xfstests -g quick on HFS+ has the same 8 failures as the baseline, with
-no new KASAN or lockdep reports, and the attributes tree tests pass.
+Found by a formal verification tool under development and confirmed by
+code inspection. Validated against unmodified sunqe.c/sunqe.h via an
+out-of-tree ARCH=um KUnit test with minimal SBus register shims
+reproducing the wraparound overwrite, premature queue wakeup, and
+skipped timeout reset. Built sunqe.o with W=1 for ARCH=sparc and
+ARCH=sparc64 (CONFIG_SUNQE=m) using GCC 13.3 without warnings; no
+physical SPARC SBus hardware is available for runtime testing.
 
-Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
-Tested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Signed-off-by: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+---
+Changes in v2:
+- Drop Fixes: and Cc: stable tags and target net-next.
+- No code changes.
 
-Thanks,
-Slava.
+v1: https://lore.kernel.org/netdev/20261212162129.788304-1-jbt24@mails.tsinghua.edu.cn/
+
+Checked sibling drivers in drivers/net/ethernet/sun/ (sunbmac, sunhme,
+sungem, cassini): all wrap TX descriptor indices modulo their TX
+buffer/skb ring size, so none have this mismatch.
+
+AI tools assisted in writing the local KUnit reproducer and
+polishing the English commit message; I verified the bug, the
+fix, and all test builds myself.
+
+ drivers/net/ethernet/sun/sunqe.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/net/ethernet/sun/sunqe.h b/drivers/net/ethernet/sun/sunqe.h
+index 300631e8ac..6e7e9dc5aa 100644
+--- a/drivers/net/ethernet/sun/sunqe.h
++++ b/drivers/net/ethernet/sun/sunqe.h
+@@ -299,7 +299,7 @@ struct qe_txd {
+ #define TX_BUFFS_AVAIL(qp)                                    \
+         (((qp)->tx_old <= (qp)->tx_new) ?                     \
+ 	  (qp)->tx_old + (TX_RING_SIZE - 1) - (qp)->tx_new :  \
+-			    (qp)->tx_old - (qp)->tx_new - 1)
++	  (qp)->tx_old + (TX_RING_SIZE - 1) - TX_RING_MAXSIZE - (qp)->tx_new)
+ 
+ struct qe_init_block {
+ 	struct qe_rxd qe_rxd[RX_RING_MAXSIZE];
+-- 
+2.43.0
+
