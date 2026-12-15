@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797295207;
-	b=IWX4Dz+88FKOp/KXZ9ROJJsNKDAzY9x1wSjw2c6JIzl7fXkm5D1vdC+tWfu9yGo/mhXa
-	 GD23/5MvN3MbF5jj+Na4SCdLkYTk7TgcJPEZKzUSvNRhpQCQJsFVVIBxFdNlzgAJPshVI
-	 ZqnSUUn+eP8SjRNX80+SrAq7FiOfcFX7KsNpDRxKbJESBmYQZ3UHiVhrC4R6lGBJS2C/K
-	 icWMSvF8WmxW+ItdfzIqepb7JH0DTRlISm62lt//OQWkgQS76Le1dVLIhpumBsnWzx8ZI
-	 MApXPZ71MVJemWUfxnETmfXbhVWpBmrPjHQ244vUnX2UzlIJn6Csaa8q/e/c/vVkZbA==
+	t=1797295216;
+	b=bJsutsGQ6xGEKgSH+Go3/gvMO9o2haRPr3cBWvaia0zHndhmuoWgvLVjWdr7WUu39QOZ
+	 KcfeH42FNfOvWqYjzzULTYvt4oG3b1nXs6sK4OP8Wi7cAFpbHLMhA6qWs+vvKF9CfbV/u
+	 34RD4Dsug2gW4Tp4EQgm02xqXKqTl8omE41VF2l7hgZXvPnhhtZLxYWezVujtADVfpBcu
+	 Q96+NZ4/22pUH+zGXHDqCDxswPEyWZa+C+tqx1IGUmYxgto19eNX3s+TIgtxlS9vJNcLS
+	 NpBuTa+eYbwwKdBBgZEkFoScOp+csVNNu38JxH/sqPxC9Qz0Hfc9PBd8vdB5E6s8CiA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295207;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797295216;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=iSV3tc8lWQzh+rPEG2tL+torv2+Iqe9oeLrPl6ZBshs=;
-	b=JqJ4jt6aWoXHeEnVIcIoSc2zTan3B5r9g+1l9W/ZxuoHqG+OfsiXMuz5Tp87rwAZWlqA
-	 8F/VnnhkLxlrk44p6j3J3yAk+6z3HC/QldZROi8ejNQ6MkGg5uO29/DvwowDuejUy1iZL
-	 rN3rA4Lk8TBmrAsqWVoHNhnSG7xm6v+RDblSghUGFO4c2CB+qeejUvGV7U0sQXYku7DAx
-	 wdpmaHMpnAHTSr26PNvHlwdeNYTIuiVdhDvfjxUss3sMYSzERNyvInvRWKJaKkAQqqwJQ
-	 r9cdlxtdlEXpTmpIVJjIc5QAQpxLGcqMth127SZR3ohKcXwWoHP08UoKdaom2dHbptg==
+	bh=KebKLjx8kKbKcahnZNZmUwLfLm+jIDKj+LBOmylEnW0=;
+	b=ItithK5X/lIHmaMK2az/N6gJB+aNhrN29Afc3kwD4IigoB+rr6KCPK7YrXKf1f20Cwzb
+	 qc7oMaIDSz2vEPCYgbA/YnoD9fdTFxjMlx1kU4oV/+KknNrJH1tou6GzZH4hOr8BfKtbL
+	 vyBhOMEn/poZDVLrgmxR41Mr4s0o/S9+6Wbq7u3DE1KP7MSahY6ZmBPsc1l/YHk3MHYdE
+	 EakabGXseZ7xBL9A3ioCWdcwp/bcHTWhzbPDJGq6tgWZx1tBoOLSiJtkKXjX4unVvLtEZ
+	 DRSzrETLfSKG7RDv6MJqcHt26iBjbpYN5Y6R/LtpKwWyBYqYO1Lnm/IWe/HpauOWiGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HuoTbLf8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hu0bbe1C;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AC971606A337;
-	Tue, 15 Dec 2026 00:40:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83FA4606A31D;
+	Tue, 15 Dec 2026 00:40:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HuoTbLf8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 61E951F01564;
-	Tue, 15 Dec 2026 00:40:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hu0bbe1C
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261971F00936;
+	Tue, 15 Dec 2026 00:40:16 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797295207;
-	bh=iSV3tc8lWQzh+rPEG2tL+torv2+Iqe9oeLrPl6ZBshs=;
+	s=k20260515; t=1797295216;
+	bh=KebKLjx8kKbKcahnZNZmUwLfLm+jIDKj+LBOmylEnW0=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=HuoTbLf8v5HFstmKUSNRVYmfpfOBv5fOh0GZrtwsh40PSlQ1F10n9iXOi7y4N0rVL
-	 XSvw9c4VsmDmh1LHgHIq/zMxniB15KfM4Ov3FUra8ZOHRRK/JtLAy+N+ie/GsLqHYm
-	 8qMNAFbJG+BuFgHWcXyM0B+AQCcz4zGg0IqO2wJ1WpRuuV4dffR/5e6nmVBn4f7oYQ
-	 eqhTfiuNK8eXgSk4Fg2mcAVdEsfm0K5aRka3Ma9CfaPl8EtKj8MGpUfTyo/PSJO6pL
-	 ifGVhRndqZwbD+YvVFdnmxLyZ9eXzwwx/ktHGG1g40XvJheelvvz+rvpIk5lyKOKxs
-	 LniByBR6zC98A==
+	b=hu0bbe1Cd+6pGYhHNC3E5m80ereNnKtvh1IQ7BETAmT2nB2b/F7QpYULpyaas2AkV
+	 5pdL63xG0fMBka40S20sUIdG/VL2kaW1gtOGCA6RA/ZcMITWCjzTiscM4q9dc8jw5R
+	 fXyJWZE7B12GuxjSNlsxBKyQOb1MMIJduyBEXg5rkd+1E04faKl3UUq7ve0wVy4rNI
+	 MaIlKpt8jV2UhKAsvmPr7lt0acgic8O2ihZo0fdApBbnW+OlmWhP4oazlyrZGAcjmO
+	 UZptYeJZ21JfqXvkqTmbTljxqAaAnE3TxdJdzb0Qp/QgKz3P+zg4VnwDHyd1RfXtna
+	 CAufAgi4WVu4Q==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 599FB3805DAD;
-	Tue, 15 Dec 2026 00:40:07 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9C23805DAD;
+	Tue, 15 Dec 2026 00:40:16 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,40 +54,44 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net v2] net/sched: fix rate estimator use-after-free when
- clearing NOLOCK
+Subject: Re: [PATCH net] net: dsa: mt7530: skip multicast entries in
+ mt7530_port_fdb_dump()
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179729520590.3760603.12359613187910213571.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 00:40:05 +0000
-References: <20261208171230.2285426-2-bestswngs@gmail.com>
-In-Reply-To: <20261208171230.2285426-2-bestswngs@gmail.com>
-To: Weiming Shi <bestswngs@gmail.com>
-Cc: jhs@mojatatu.com, jiri@resnulli.us, davem@davemloft.net,
- edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, horms@kernel.org,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- cenzhang@linux.microsoft.com, xmei5@asu.edu, stable@vger.kernel.org
+ <179729521465.3760603.10530168856115277146.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 00:40:14 +0000
+References: <179665763555.1182088.8020433850367911296@gmail.com>
+In-Reply-To: <179665763555.1182088.8020433850367911296@gmail.com>
+To: Alex Guo <alexguo1023@gmail.com>
+Cc: chester.a.unal@arinc9.com, daniel@makrotopia.org, andrew@lunn.ch,
+ olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, matthias.bgg@gmail.com,
+ angelogioacchino.delregno@collabora.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-mediatek@lists.infradead.org
 
 Hello:
 
-This patch was applied to netdev/net.git (main)
+This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue,  8 Dec 2026 09:12:31 -0800 you wrote:
-> qdisc_create() sets up the TCA_RATE estimator before qdisc_graft() runs.
-> When a lockless qdisc with per-CPU stats (such as pfifo_fast) is
-> attached under a locked classful parent, gen_new_estimator() saves
-> sch->cpu_bstats in est->cpu_bstats and arms est->timer, after which
-> qdisc_graft() calls qdisc_clear_nolock() and frees sch->cpu_bstats.
+On Mon, 07 Dec 2026 15:33:55 +0000 you wrote:
+> mt7530_port_fdb_dump() walks the whole ARL table and reports every
+> entry whose port map contains the port. Since MDB support was added,
+> mt7530_port_mdb_add() installs multicast groups as static entries in
+> the same ARL table, so these groups are also reported through the
+> unicast FDB dump.
 > 
-> Creating the dangling estimator needs CAP_NET_ADMIN in a user/network
-> namespace:
+> This happens whenever a multicast group is offloaded to a port, e.g.
+> with "bridge mdb add dev br0 port swp0 grp 239.1.1.1" or by IGMP/MLD
+> snooping: the group address then shows up in "bridge fdb show" as a
+> static FDB entry of that port.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net,v2] net/sched: fix rate estimator use-after-free when clearing NOLOCK
-    https://git.kernel.org/netdev/net/c/870e839194ae
+  - [net] net: dsa: mt7530: skip multicast entries in mt7530_port_fdb_dump()
+    https://git.kernel.org/netdev/net-next/c/2df679bae0f9
 
 You are awesome, thank you!
 -- 
