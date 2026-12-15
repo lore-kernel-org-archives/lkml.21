@@ -1,53 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797306708;
-	b=vKl8AUweSPJhaLomnvBrEC95sqSHIVYBQpbOuqN/tvN2k6PlmtQcZe1+6+5tkPu1Frog
-	 Vp9BLpmXEr5j48Q8Dwy+LqNmPy7KrQUpm4neuDtRl1wWpdbhreeTOqyMvN2/YNmgUtRrD
-	 mQvCucOXsEnD/PdOfTY7LPiRObWmQ+KZMx7cMtKBQFgtNYTmIIrpaDhZyK0AMKm+J99dW
-	 xnd/ULdvDOdvc0qINEupa75F3pO3Hsv5LSGF1dB+pMq3K69O4A5ePzGTkIoaqJZv+0YKE
-	 b+8cz+TcZbcW6q51iFoweC4CFGLTskfkgxy8XF5Vh7i3Bz6m2IuTKsm3ZSM7zOUOJdQ==
+	t=1797306720;
+	b=I72HshtUwDdc8/zOifod6MUQIIPPmeFt4nNIzkjWEhKg4sBo6kaSbsO2C7FMhn3kKvzk
+	 QSjJQA6/R0OHyaRS6PTHnJVQZZRKyAygVCwUE2NnK+MGu/MI3CZ7cp/IHUmT9JJunZWjR
+	 fGnHEA3ewTCn9wJ1omU3LgvOH3xzsxNtqDUl9+Hwov6iyfSHovcWCaXqeo+KST70u1juu
+	 xE1Q7Y3UaZkN9bgur85EKGRk7jvD0pmYCMclsMJLclh1TgI6GU48LeLRmkMdh4Am1vKHA
+	 RKQY1fc869/XctGzerT+i1Mzm4V6tvZpkp3/aBWrtnlw8gtm10oSmT8igD8fJ5Mdz8A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797306708;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:User-Agent;
-	bh=rE1fo7M08eJSXguOave92h5U40O1Evf+nUNSAKIQdpA=;
-	b=0r+oYStmL3/drdIQEs702IumA2yrI1wUgOgh//HUiwFaesdQ6r4M7ik/F9vQ82MN0XuN
-	 UabXiHYZnZS15RfnM/QrFpfAhYo1e2LVUZJg2NDsKJCvtfeGFWu0uKlUM+wcw0kwiv7f1
-	 QcwW/sBVE1mRefOgg97hudTEpHfDNKETBFbMUMJpAZrkLtniaIdvVkKdyNjFtZeWKEK/7
-	 CjV2WFa3o+5DQ6WaezzajbUgu9tkIGEu526EFkWQ14Zsv5HWCylpuREGoj/zimm/0nHwu
-	 J7VtQIKKA5jEMiUOkUiwnx9QfK9plT4iTOTKF0gp/KFq0IMH0zmZoVShR2WdY4KPhGQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797306720;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=InrY1Kf3seZWHaj096jNqKOGLe3J6AER85HpDZ2kgpI=;
+	b=ACxfrcQeN5NcfkJ96mYVgcM572kkFT+wI3YVZn0xl9k/dLiXpN6oZVZa7l2I9ipw4OkB
+	 zJll4Nxr44eDL69E2WDwOyNm7vyvYtg0KfLffbqZTpwuxPUEDjDO4CwI8V2AnIWQnvo8y
+	 TatKQaAzgQE/FTrQIVTORLdWQHGUtCZuAKjvZxUujof8cxdrwbZxesLUhiwteCbOrsKR9
+	 Z762tSCqdzkiN2UW4qxvShQVvDHVXgQwY2GDnaORzRqebEU7Pi19BCa4ufIIzIEhZicaE
+	 9wo8bEFqStq2cIJjmnQMqLihkXdk0INBK6CQ+KcZWhXDUlCWHwNwIhUS5KCrhkL6hhg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GQFuUrQu;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=sifive.com;
+	spf=pass smtp.mailfrom=sifive.com;
+	dkim=pass header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=C3sPZJxH;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6F9F606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 03:51:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 771E2606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 03:52:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 771E2606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=sifive.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sifive.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GQFuUrQu
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A1391F00936;
-	Tue, 15 Dec 2026 03:51:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797306708;
-	bh=rE1fo7M08eJSXguOave92h5U40O1Evf+nUNSAKIQdpA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=GQFuUrQuohQsDPnD5+AQ7VQXopedK86TOg6qcH6ovRTwAfqtxckeqaP2RWeaBxuWH
-	 Ga30oJFoutxjCrctrbcM/yNowxAanxIihAlkjEdpGQkvJdiO6n7sAV+oHQrAq+D9Mp
-	 yxTuy/z9idoToLuD1cEsSFBRRORi5I3eNp5K2tJs5KEyxX8mH37E4bFJ9+7ubD9Vgj
-	 4RPG/Z2bk3kAwbGwXCsviSHnA3XuoB7NQ3jLNrEcA7GtbtckjdUd+j8P9njZHG1ytY
-	 GrBXEiehm464HA9J7N8hIi5Yru1tIT3BITuGizsvlLOvzhkMpvkTKmIeTpIUMLZvHb
-	 LZVQzsjB0abiQ==
-Date: Tue, 15 Dec 2026 03:51:47 +0000
-From: "Jaegeuk Kim" <jaegeuk@kernel.org>
-To: "Chao Yu" <chao@kernel.org>
-Cc: "Daeho Jeong" <daehojeong@google.com>, "Zhiguo Niu" <zhiguo.niu@unisoc.com>, <linux-f2fs-devel@lists.sourceforge.net>, <linux-kernel@vger.kernel.org>, <niuzhiguo84@gmail.com>, <ke.wang@unisoc.com>
-Subject: Re: [PATCH v2 2/3] f2fs: fix atomic block accounting on write retry
-Message-ID: <20261215035147.6ab0b6b88a8164eb@kernel.org>
-In-Reply-To: <4b185c54-bdfd-4510-ab41-3afeacaf18db@kernel.org>
-References: <20261211025157.2630393-1-zhiguo.niu@unisoc.com> <20261211025157.2630393-2-zhiguo.niu@unisoc.com> <20261211081812.3305626-1-zhiguo.niu@unisoc.com> <4b185c54-bdfd-4510-ab41-3afeacaf18db@kernel.org>
+	dkim=pass (2048-bit key) header.d=sifive.com header.i=@sifive.com header.a=rsa-sha256 header.s=google header.b=C3sPZJxH
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-389abda70cbso442864eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:52:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=sifive.com; s=google; t=1797306719; x=1797911519; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=InrY1Kf3seZWHaj096jNqKOGLe3J6AER85HpDZ2kgpI=;
+        b=C3sPZJxH5Xk1/1rrLuv7xJ6ri7k8rNpGrwndBXfiwds3LB7OXYe4upFdunv4IiLtWr
+         tVHrJKDjckpwegtDOjqoaWdookSgVBeyaz+PSUp4yIhxq7X0Oqw3mMtFac+vULfaU6MV
+         pM+5FBXcfaVcO+/SWl6mSEUedfRfjvV3F0cZNpoUYUjsCsljqRCzSxVsxZqG5q4kNAdF
+         mssk3uK7Ui1hAZ1Z/UOG40z5e96pxgMyPEHH0/TOcTydcCLARi9iIETBOCuh3xhzXEu1
+         WzuOwv4hChEssw/ThTIKbmLH3igDw3jInGwtAxxJh8xW4iFkHy18guV/y8kQC9j2sHxd
+         xP4Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797306719; x=1797911519;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=InrY1Kf3seZWHaj096jNqKOGLe3J6AER85HpDZ2kgpI=;
+        b=2CfY7FuNlQf43YScekmj15Q58WlReRGikXAZ1m0EEsgz6NuGjt07pEza6tyd5sv9uR
+         qArq8GIhpBQH+PnyTrkbu6sratrxf9HQRJpYa+HRS+Qrjm8p+DDmvzoJRrsnYSKDrkAa
+         Vg1WjBUNkRkzOHz98DlL4PFCC9JF9+ChSXf8oOE0rP/rdxz+m4A2Wj1xCSvqd+fW7wgC
+         Oe/bz+BH+5smycxuO/fuJR4O6PgkKHlDfmcc8LRHOtwEodRUkgpebkD3sRio1c+F6A3J
+         YJVQeXQWp2hmaDHfU/1WzVJ5kzgzKnTmtuvhyivJSDlyFMa/EU6TOzOWx6bj8XMVvQWi
+         sPRw==
+X-Forwarded-Encrypted: i=1; AL+hErHmErmlOO6uvBoBGlxXN2D8jxreyde5xTt/J1X1HDZYSet3lTwf5HnSDNQVHvBel9xuZVSe28CU0dfRoPI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHc0r+/M1gLiJ/C+A2IQumXAbuHGxXG/UgNntfW5PVRvwASFinV
+	YKpHPM/4x6Si7Ya1Gfc2yK5QO06OqiOGZTXcW9x64Yct76kjYoj10XRwg54tospc7/0=
+X-Gm-Gg: AZFdTZepzublcXNTiQOIIRMqRmvQdrCtBy9YU8G9H/ETZA+xdVv7fjdjUHY9B3cM+zc
+	OKIyIXe+4bE4ZvOWLYTzQLWIFi5pszqEYDsm/zrcKXp51LhBv6TZ6m8RBO7nMEFsWF2SjlMF4lv
+	KdyvN1MkqcgUAwi1vaCsgZiRyi/x2Hf5AcRK9lqbUCEniHPbKCwWggumnMgLFXnKbtR1/rHKNDN
+	oxS4jZHKGfxaIboPGbe+QVe0xkDeO++9OT8qMFdqgBmzp+qYOIZqLWO1jVzv+Yb1ASbE9as36BU
+	D8uODFKtlsVT1kiw9UEYx5gwd0mjTcuZ5pAg4lGjvFxwnCJHh/iOeV2OT0gxZu7f4aXHYxGNFTh
+	YgalG+pLYCvasjMYHxTu2c8bxYG7EvgzJG9E3kElUL1TPLyq0sd9iX06M/ifRt6zD8JrDxfwuxG
+	btiIGT8ZjZ19uVWTVrzHnkrn1iM2snqMwyioq7YtyoXZoSZJGQjfGDupsfVoeH54biSH5dM7oYm
+	tqLPO1mAbiXDQiaaZVPtXav/IHDpCUEgVmo4dE6CzXy+qfT77UnPPPA40TGDAmFABPdday6C0iY
+	Br5LdZXCVlaiq1QpQIAVzHZ8rKhABPcoiFSKD44e0A==
+X-Received: by 2002:a05:7300:8c14:b0:38a:654:a30d with SMTP id 5a478bee46e88-38a40a8cd38mr994108eec.6.1797306719480;
+        Mon, 14 Dec 2026 19:51:59 -0800 (PST)
+Received: from sw04.internal.sifive.com ([4.53.31.132])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a60b81sm1726943eec.22.2026.12.14.19.51.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 19:51:59 -0800 (PST)
+From: Zong Li <zong.li@sifive.com>
+To: tomasz.jeznach@linux.dev,
+	joro@8bytes.org,
+	will@kernel.org,
+	robin.murphy@arm.com,
+	pjw@kernel.org,
+	palmer@dabbelt.com,
+	aou@eecs.berkeley.edu,
+	alex@ghiti.fr,
+	mark.rutland@arm.com,
+	andrew.jones@oss.qualcomm.com,
+	guoren@kernel.org,
+	david.laight.linux@gmail.com,
+	zhangzhanpeng.jasper@bytedance.com,
+	yang.yicong@picoheart.com,
+	nutty.liu@hotmail.com,
+	iommu@lists.linux.dev,
+	linux-riscv@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	linux-perf-users@vger.kernel.org
+Cc: Zong Li <zong.li@sifive.com>
+Subject: [PATCH v17 0/2] RISC-V IOMMU HPM support
+Date: Mon, 14 Dec 2026 19:51:52 -0800
+Message-ID: <20261215035156.3008945-1-zong.li@sifive.com>
+X-Mailer: git-send-email @GIT_VERSION@
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,251 +111,195 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-User-Agent: Routine-Desk/1.0
 
-Hi,
+This series implements support for the RISC-V IOMMU hardware performance
+monitor.
 
-Note, I haven't merged this yet.
+The RISC-V IOMMU PMU driver is implemented as an auxiliary device driver
+created by the parent RISC-V IOMMU driver. Therefore, the child driver
+can obtain resources and information from the parent device, such as
+the MMIO base address and IRQ number.
 
-Thanks,
+It seems sashiko-bot is giving conflicting advice about whether to add
+a lock to ->read(). No matter if we add it or not, the sashiko-bot always
+suggests the opposite:
 
-On 2026-12-12, Chao Yu wrote:
-> On 12/11/26 16:18, Zhiguo Niu wrote:
-> > A short copy on a non-uptodate folio makes f2fs_write_end() return zero
-> > copied bytes. generic_perform_write() then calls f2fs_write_begin()
-> > again for the same append position. The block was already reserved in
-> > the first attempt, but the append fast path reserves again and counts
-> > the existing reservation a second time.
-> > 
-> > This is not limited to large folios: a full-page order-0 write also
-> > returns a non-uptodate page from f2fs_write_begin(), so a short copy
-> > rejects the page and hits the same retry.
-> > 
-> > The simplified failing flow is:
-> > 
-> > generic_perform_write()
-> >    f2fs_write_begin()                  /* first attempt: append */
-> >      prepare_atomic_write_begin()
-> >        __reserve_data_block()          /* hole: reserve NEW_ADDR */
-> >        inc_atomic_write_cnt()          /* first reservation */
-> >    copy_folio_from_iter_atomic()       /* short copy */
-> >    f2fs_write_end(copied=0)
-> >    f2fs_write_begin()                  /* retry: append again */
-> >      prepare_atomic_write_begin()
-> >        __reserve_data_block()          /* NEW_ADDR: no allocation */
-> >        inc_atomic_write_cnt()          /* counted twice */
-> > 
-> > The COW block is allocated only once, but atomic_write_cnt and
-> > current_atomic_write are incremented twice, inflating the committed or
-> > revoked atomic block statistics later.
-> > 
-> > Let __reserve_data_block() report whether a new block was really
-> > allocated, and count the reservation only in that case. The retried
-> > parameter becomes unnecessary and is dropped.
-> > 
-> > Fixes: f8e2f32bcde5 ("f2fs: introduce sysfs atomic write statistics")
->
-> Daeho, can you please help to confirm whether we really need the accurate
-> atomic write stat numbers?
->
-> Thanks,
->
-> > Signed-off-by: Zhiguo Niu <zhiguo.niu@unisoc.com>
-> > 
-> > ---
-> > Changes:
-> > - check FI_ATOMIC_REPLACE after the cow_inode lookup.
-> > Changes in v2 (per sashiko review suggestions):
-> > - keep the append fast path and let __reserve_data_block() report
-> >    whether a new block was allocated, instead of always looking up the
-> >    COW inode first
-> > - point the Fixes tag to the commit that introduced the accounting and
-> >    note that order-0 append retries are affected as well
-> > ---
-> >   fs/f2fs/data.c | 58 +++++++++++++++++++++++++++++---------------------
-> >   1 file changed, 34 insertions(+), 24 deletions(-)
-> > 
-> > diff --git a/fs/f2fs/data.c b/fs/f2fs/data.c
-> > index aecedd3a4298..3ee8bc753d3d 100644
-> > --- a/fs/f2fs/data.c
-> > +++ b/fs/f2fs/data.c
-> > @@ -1686,7 +1686,8 @@ int f2fs_reserve_new_block(struct dnode_of_data *dn)
-> >   	return ret;
-> >   }
-> >   
-> > -int f2fs_reserve_block(struct dnode_of_data *dn, pgoff_t index)
-> > +static int __f2fs_reserve_block(struct dnode_of_data *dn, pgoff_t index,
-> > +		bool *newly_reserved)
-> >   {
-> >   	bool need_put = dn->inode_entry ? false : true;
-> >   	int err;
-> > @@ -1695,13 +1696,21 @@ int f2fs_reserve_block(struct dnode_of_data *dn, pgoff_t index)
-> >   	if (err)
-> >   		return err;
-> >   
-> > -	if (dn->data_blkaddr == NULL_ADDR)
-> > +	if (dn->data_blkaddr == NULL_ADDR) {
-> >   		err = f2fs_reserve_new_block(dn);
-> > +		if (!err && newly_reserved)
-> > +			*newly_reserved = true;
-> > +	}
-> >   	if (err || need_put)
-> >   		f2fs_put_dnode(dn);
-> >   	return err;
-> >   }
-> >   
-> > +int f2fs_reserve_block(struct dnode_of_data *dn, pgoff_t index)
-> > +{
-> > +	return __f2fs_reserve_block(dn, index, NULL);
-> > +}
-> > +
-> >   static inline struct fsverity_info *f2fs_need_verity(const struct inode *inode,
-> >   						     pgoff_t idx)
-> >   {
-> > @@ -5309,7 +5318,8 @@ static int __find_data_block(struct inode *inode, pgoff_t index,
-> >   }
-> >   
-> >   static int __reserve_data_block(struct inode *inode, pgoff_t index,
-> > -				block_t *blk_addr, bool *node_changed)
-> > +				block_t *blk_addr, bool *node_changed,
-> > +				bool *newly_reserved)
-> >   {
-> >   	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
-> >   	struct dnode_of_data dn;
-> > @@ -5328,7 +5338,7 @@ static int __reserve_data_block(struct inode *inode, pgoff_t index,
-> >   
-> >   	if (!f2fs_lookup_read_extent_cache_block(dn.inode, index,
-> >   						&dn.data_blkaddr))
-> > -		err = f2fs_reserve_block(&dn, index);
-> > +		err = __f2fs_reserve_block(&dn, index, newly_reserved);
-> >   
-> >   	*blk_addr = dn.data_blkaddr;
-> >   	*node_changed = dn.node_changed;
-> > @@ -5341,21 +5351,17 @@ static int __reserve_data_block(struct inode *inode, pgoff_t index,
-> >   
-> >   static int prepare_atomic_write_begin(struct f2fs_sb_info *sbi,
-> >   			struct inode *inode, pgoff_t index,
-> > -			block_t *blk_addr, bool *node_changed,
-> > -			bool check_reserved)
-> > +			block_t *blk_addr, bool *node_changed)
-> >   {
-> >   	struct inode *cow_inode = F2FS_I(inode)->cow_inode;
-> >   	int err = 0;
-> >   	block_t ori_blk_addr = NULL_ADDR;
-> >   	bool cow_has_reserved_block = false;
-> > +	bool newly_reserved = false;
-> >   	bool append = F2FS_BLK_TO_BYTES(sbi, index) >= i_size_read(inode);
-> >   
-> > -	/*
-> > -	 * On the first attempt, an append write can skip the COW lookup and
-> > -	 * reserve directly.  On retry, check the COW block first so the same
-> > -	 * block is not reserved and accounted twice.
-> > -	 */
-> > -	if (append && !check_reserved)
-> > +	/* If pos is beyond the end of file, reserve a new block in COW inode */
-> > +	if (append)
-> >   		goto reserve_block;
-> >   
-> >   	/* Look for the block in COW inode first */
-> > @@ -5369,7 +5375,7 @@ static int prepare_atomic_write_begin(struct f2fs_sb_info *sbi,
-> >   	if (*blk_addr == NEW_ADDR)
-> >   		cow_has_reserved_block = true;
-> >   
-> > -	if (append || is_inode_flag_set(inode, FI_ATOMIC_REPLACE))
-> > +	if (is_inode_flag_set(inode, FI_ATOMIC_REPLACE))
-> >   		goto reserve_block;
-> >   
-> >   	/* Look for the block in the original inode */
-> > @@ -5381,12 +5387,20 @@ static int prepare_atomic_write_begin(struct f2fs_sb_info *sbi,
-> >   	/* Finally, we should reserve a new block in COW inode for the update */
-> >   	if (!cow_has_reserved_block) {
-> >   		err = __reserve_data_block(cow_inode, index, blk_addr,
-> > -					   node_changed);
-> > +					   node_changed, &newly_reserved);
-> >   		if (err)
-> >   			return err;
-> > -		inc_atomic_write_cnt(inode);
-> >   	}
-> >   
-> > +	/*
-> > +	 * Count the reservation only when a new block was really allocated,
-> > +	 * so that a write_begin() retry, either internal or started by
-> > +	 * generic_perform_write() after a short copy, won't account the
-> > +	 * same block twice.
-> > +	 */
-> > +	if (newly_reserved)
-> > +		inc_atomic_write_cnt(inode);
-> > +
-> >   	if (ori_blk_addr != NULL_ADDR)
-> >   		*blk_addr = ori_blk_addr;
-> >   	return 0;
-> > @@ -5461,7 +5475,7 @@ static int prepare_large_folio_write_begin(struct inode *inode,
-> >   			bool node_changed = false;
-> >   
-> >   			err = __reserve_data_block(inode, idx, &blkaddr,
-> > -						   &node_changed);
-> > +						   &node_changed, NULL);
-> >   			if (err)
-> >   				return err;
-> >   			if (balance &&
-> > @@ -5545,7 +5559,7 @@ static int prepare_large_folio_write_begin(struct inode *inode,
-> >   
-> >   static int prepare_large_folio_atomic_write_begin(struct inode *inode,
-> >   		struct address_space *mapping, struct folio *folio, loff_t pos,
-> > -		unsigned int len, bool retried)
-> > +		unsigned int len)
-> >   {
-> >   	struct f2fs_sb_info *sbi = F2FS_I_SB(inode);
-> >   	size_t ori_off = offset_in_folio(folio, pos);
-> > @@ -5571,8 +5585,7 @@ static int prepare_large_folio_atomic_write_begin(struct inode *inode,
-> >   		size_t off = f2fs_folio_byte_offset(sbi, folio, index);
-> >   
-> >   		err = prepare_atomic_write_begin(sbi, inode, index,
-> > -						&blkaddr, &node_changed,
-> > -						retried);
-> > +						&blkaddr, &node_changed);
-> >   		if (err)
-> >   			return err;
-> >   
-> > @@ -5629,7 +5642,6 @@ static int f2fs_write_begin(const struct kiocb *iocb,
-> >   	struct folio *folio;
-> >   	pgoff_t index = pos >> PAGE_SHIFT;
-> >   	bool need_balance = false;
-> > -	bool retried = false;
-> >   	block_t blkaddr = NULL_ADDR;
-> >   	fgf_t fgp = FGP_LOCK | FGP_WRITE | FGP_CREAT;
-> >   	unsigned int blen;
-> > @@ -5733,13 +5745,13 @@ static int f2fs_write_begin(const struct kiocb *iocb,
-> >   
-> >   	if (f2fs_is_atomic_file(inode) && !f2fs_is_multiblock_folio(sbi, folio)) {
-> >   		err = prepare_atomic_write_begin(sbi, inode, folio->index,
-> > -					&blkaddr, &need_balance, retried);
-> > +					&blkaddr, &need_balance);
-> >   	} else if (!f2fs_is_multiblock_folio(sbi, folio)) {
-> >   		err = prepare_write_begin(sbi, folio, pos, blen,
-> >   					&blkaddr, &need_balance);
-> >   	} else if (f2fs_is_atomic_file(inode)) {
-> >   		err = prepare_large_folio_atomic_write_begin(inode,
-> > -					mapping, folio, pos, len, retried);
-> > +					mapping, folio, pos, len);
-> >   	} else {
-> >   		err = prepare_large_folio_write_begin(inode, folio, pos, blen,
-> >   				false,
-> > @@ -5748,7 +5760,6 @@ static int f2fs_write_begin(const struct kiocb *iocb,
-> >   	}
-> >   	if (err) {
-> >   		if (err == -EAGAIN) {
-> > -			retried = true;
-> >   			f2fs_folio_put(folio, true);
-> >   			goto repeat;
-> >   		}
-> > @@ -5756,7 +5767,6 @@ static int f2fs_write_begin(const struct kiocb *iocb,
-> >   	}
-> >   
-> >   	if (f2fs_balance_fs_folio_locked(folio, mapping, need_balance)) {
-> > -		retried = true;
-> >   		f2fs_folio_put(folio, true);
-> >   		goto repeat;
-> >   	}
+  - Taking pmu->lock in ->read() (which is literally the diff suggested
+    here) was in v7-resend. It was rejected: a BPF program reading an
+    IOMMU PMU event from NMI context via bpf_perf_event_read() invokes
+    pmu->read(), and if that NMI lands on a CPU already holding
+    pmu->lock in the IRQ handler or in ->add(), the read callback spins
+    forever.
+  - raw_spin_trylock_irqsave() in ->read() was the v13 answer to that.
+    It was rejected in v14: on cross-CPU contention the trylock fails,
+    ->read() returns without updating, and userspace silently gets a
+    stale count.
+  - The lockless form is what v15 and v16 are objecting to.
+
+So the three obvious shapes for ->read() have each been rejected, in
+each case for a valid reason. That is a strong hint that ->read() is
+the wrong place to fix this: the actual root cause is that the
+overflow handler may run off the bound CPU at all. PCI MSI/MSI-X on
+IMSIC sets IRQCHIP_MOVE_DEFERRED, so the affinity change is only
+recorded and takes effect on a later interrupt. Until then, the overflow
+handler can run on a CPU other than on_cpu, which is what actually
+breaks the prev_count/hardware-counter pairing that ->read() depends on.
+
+Fix the actual race instead: split overflow handling into a hardware ack
+that can run on any CPU (clear the OF bits and PMIP, record which
+counters overflowed) and a software update that only ever runs on
+on_cpu (update prev_count and reprogram the counter), bounced there with
+irq_work when the interrupt lands elsewhere. prev_count is then only
+ever touched on the same CPU, and with interrupts disabled, that ->read()
+runs on, so the two cannot interleave and ->read() goes back to being
+lockless like the rest of drivers/perf/.
+
+v10 (75c5173ad403) already tried an irq_work bounce and was reverted in
+v11 for CPU hotplug races. This version differs from it in three ways:
+
+  - pmu->lock is kept. The hotplug race v10 hit is ->add()/->del()/
+    ->start()/->stop() running on a different CPU while on_cpu is
+    changing, not the overflow path - bouncing the IRQ handler does
+    nothing for that, so it still needs the lock.
+  - disable_irq() is not brought back. That line is IRQF_SHARED with the
+    IOMMU's command and fault queues, and masking it stalls command
+    completion and page faults. irq_work_sync() in the CPU offline path
+    replaces it.
+  - Both the overflow bit and PMIP are cleared in the ack stage, not
+    deferred with the rest. ipsr.pmip only latches on a 0->1 edge of a
+    counter's own overflow bit, so leaving it set would stop that
+    counter from ever interrupting again until the deferred work
+    happens to run.
+
+Changed in v16:
+- Rebased onto v7.4-rc7
+- Add irq_work mechanism for IRQCHIP_MOVE_DEFERRED
+
+Changed in v15:
+- Rebasd onto v7.3-rc6
+- Use devm_add_action() instead of devm_add_action_or_reset() for pmu
+  unregister. Reported by sashiko-bot
+- Move local64_set() before riscv_iommu_pmu_set_counter() in
+  set_period(). Reported by sashiko-bot
+
+Changed in v14:
+- Rebased onto v7.3-rc5
+- Support sparse counters and the different width of each counter
+- Accecpt custom event ranges
+- Verify IDT supported in event
+- Add warning message if riscv_iommu_hpm_enable is failure
+- Remove raw_spin_lock for ->read() flow
+
+Changed in v13:
+- Reorder the registration of cpuhp action
+
+Changed in v12:
+- Rebased onto v7.3-rc4
+- Add raw_spin_trylock_irqsave for ->read() flow
+
+Changed in v11:
+- Rebased onto v7.3-rc3
+- Add riscv_iommu_hpm_disaable to destroy aux dev before MSI is freed
+- Fix CPU hotplug race risks reported by sashiko-bot as follows
+- Re-validate pre_count after reading hw counter
+- Move hwc-state into atomic critical section (pmu->lock)
+
+Changed in v10:
+- Optimize hi-lo-hi by do while for hypervisor case
+- Add raw spinlock for cpu hotplug race and IRQCHIP_MOVE_DEFERRED
+- Remove irq work mechanism for IRQCHIP_MOVE_DEFERRED
+
+Changed in v9:
+- Clear PMIP in irq handler on wrong CPU for re-triggering IRQ
+- Add a lock in offline_cpu to avoid cpu hotplug race condition
+
+Changed in v8:
+- Rebased onto v7.3-rc2
+- Add irq work mechanism for IRQCHIP_MOVE_DEFERRED case
+- Filter multiple cycle event case
+
+Changed in v7:
+- Rebased onto the v7.3-rc1
+- Remove raw spinlock
+- Check CPU matching at the beginning of irq handler
+- Add PERF_HES_STOPPED check before overflow handling
+
+Changed in v6:
+- Rebased onto the latest v7.3-rc
+- Use sysfs_emit instead of cpumap_print_to_pagebuf
+- Set up on_cpu and irq affinity by cpuhp callbacks
+- Change type of on_cpu from unsigned int to int
+- Reject filter operands of cycle event in event_init
+- Check return value of counter number and  masks in probe
+- Add raw spinlock for race condition (third commit)
+
+Changed in v5:
+- Pick up suggestions from sashiko-bot as follows
+- Fix event group validation for sw event
+- Bind IRQ to aux PMU dev instead of parent IOMMU dev
+- Clear OF bit when event is NULL
+- Improve hi-lo-hi patten
+- Add back IRQF_SHARED flag due to mismatch
+- Manage cpuhp and pmu register by devre
+
+Changed in v4:
+- Rebased onto v7.3-rc
+- Use is_sampling_event() instead of accessing vairable directly
+- Rename the matching name from "iommu.pmu" to "riscv-iommu.pmu"
+- Change the naming of PMU device for avoid ":" in PCIe case
+- Add suppress_bind_attrs attribute
+- Remove IRQF_SHARED flag
+- Set irq affinity to local CPU of IOMMU
+- Allocate ID by IDA for auxiliary device
+- Pick up suggestions from sashiko-bot
+
+Changed in v3:
+- Rebased onto v7.2-rc3
+- Use hi_lo_writeq/readq to access register
+- Pick comments from sashiko-bot as follows
+- Set IRQ CPU affinity
+- Remove IRQF_ONESHOT flag when request irq
+- Adjust cycle event check by checking event_id field only
+- Fix bug for group events verificaiton
+- Fix KASAN issue about casting 32-bit variable to unsigned long pointer
+- Clear IPSR pending bit before starting counter
+- Clear OF bit in event selector register in irq handler
+- Release irq by devm instead of explicit free_irq
+
+Changed in v2:
+- Rebased onto v7.2-rc1
+- Use hi-lo-hi mechanism to read counter.
+  Suggested by Guo Ren and David Laight
+
+Changed in v1:
+- Rebased onto v6.19-rc8
+- Pick all suggestions and feedbacks from v1 series
+- Add cpu hotplug implementation to avoid race enablement
+- Move PMU-related definition from header to c file
+- Change PMU driver to auxiliary device driver
+
+Changed in RFC:
+- Rebase onto v6.13-rc7
+- Clear interrupt pending before handling interrupt
+- Fix the counter value issue caused by OF bit in the cycle counter.
+- Invoke riscv_iommu_hpm_disable() instead of riscv_iommu_pmu_uninit()
+  in riscv_iommu_remove()
+
+Zong Li (2):
+  drivers/perf: riscv-iommu: add risc-v iommu pmu driver
+  iommu/riscv: create a auxiliary device for HPM
+
+ drivers/iommu/riscv/Kconfig      |    1 +
+ drivers/iommu/riscv/iommu-bits.h |   61 --
+ drivers/iommu/riscv/iommu.c      |   58 ++
+ drivers/iommu/riscv/iommu.h      |    4 +
+ drivers/perf/Kconfig             |   12 +
+ drivers/perf/Makefile            |    1 +
+ drivers/perf/riscv_iommu_pmu.c   | 1200 ++++++++++++++++++++++++++++++
+ 7 files changed, 1276 insertions(+), 61 deletions(-)
+ create mode 100644 drivers/perf/riscv_iommu_pmu.c
+
+-- 
+2.43.7
+
