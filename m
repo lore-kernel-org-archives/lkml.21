@@ -1,87 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.50
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348060;
-	b=StkwbICRTdfAPUAd4YjuF+WjIsRrLQfN9yPK0weVX+iVx9OeJWaMM4JroBjK+MaVlNzr
-	 nqsbV4l0EW3u1U2/6u5qNpNUs5ib7Fbs0ml1enqJviZHvMyjTXocdHTuIB4R1ocPN3Y4z
-	 cPIbUp4yFai6+SYyXoxoNNowKjoUuF6Vf5oakOnPcQ81T6jz9xy4uLyH+fGTH6bIeO700
-	 fLb3ds5VnuMlX6gc/27+NuYXgwQKrUdELsRj99ruE4FBlo6S1LG/BAlZNRDhpwAG6TbF7
-	 pVuBB8MYjBs8tmpLeFR5CLW/VckJ2nXtnh2pf4TAdWBX4/c/78WvbGUsw0pNXB/E7HA==
+	t=1797348061;
+	b=GcxBLdfZvGfyH2+O20lYj4bDCELELav5FdGeM1v9GfZOUbvzpUy3r+DxBo7KDq268YNd
+	 R8zkPRSZmVUmwZRU0Tg1bZunb2uTlTSkSNv3K8ZVzkyK79y/DvymRAkvtKUv2GKs69NsX
+	 Itotr75fm0wSfeBcf81W5cfJAv+8Pmc9cqRHuYrZDind6naxmujqYMyBeIUU8v+sSA5qF
+	 +2u7Tic/bYJyZ0gVYGslVkGCHseFFDYDi+VIWMcK3nK265I1/NdEqWH2DvKkutp0Rhjui
+	 9DlPDB6W+9gjQINFanXlMioW9zVf2qIA52XRZHfjgw99rhRO7VEBs8GOhWgLF65uo3Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348060;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=Mqr350NJfa2n/g52UlhyBB8kSUE6GQXqOv71EkSAclA=;
-	b=3Q9yG+I8r/W2pl+PCmQ0idcZymGs56xz9Cx+HWKSKiVSnSVVtd4NrVlz4RbbXo0z/auR
-	 S3F2cRbBaVu/NmyKn8QIAc17A+dBD7tZ85sgDtGcsmq1qo1nR9dZAQDgBZEicwIc0Y5uP
-	 U3ZlMwXOSsU3gmbkARDed2hx6XrMjm5LxVJ65jfwLEcu/pPuAwy0K1UATGVn+wbYbf0se
-	 ivempAc9fWEICUDFF/5OCcGKtcIhw54gxKC7fdSO9QxIJZDxsdiEfIHR/QY3SOAeNEWZU
-	 kQGXAhlhRKNyvv7PlIO5znrqxZrYMM3MDWgtL4tfBmAU0G2AbJxGGdc7XgN9x5IDWrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348061;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=DKvdYcA4SkN+QTbpOmBLCJhdln5w4d++CA1W4/eWRI4=;
+	b=a+bHWC5Q5ndMtFrRWcEmh/KTdS+DUcRMZmYyUp7XJL/R9dwLrDxCIVdy/55P1kKfT4pD
+	 Pup4qdqe/9QHqUiP9+KvNs88QIrrySdMcSh7nJSK9IjsYM5Q46nBcxbKIHrzjQrDsnP5f
+	 qlxEZuVJ2lqiikP/xBPloL/Y0ApUWprz1ZJvRc05F5ShDiwKMsV+tvvxqMQkkBS3SZJXi
+	 422BOtSrk3+rknSXNOkXsnfcuks5euxrmrmM6N6JKrhmiZ4G1vzYkAuDFbGeI6JC2tl5S
+	 UJn1DgsAEOwZp4eZfWeUF3UsiSjA7gEBY6jAj7wlK47sPbGt0tLNpdt/9w6onEy5qzA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chromium.org;
-	spf=pass smtp.mailfrom=chromium.org;
-	dkim=pass header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b="G1k/t4bk";
-	arc=none smtp.remote-ip=209.85.167.50
-Received: from mail-lf1-f50.google.com (mail-lf1-f50.google.com [209.85.167.50])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=sakamocchi.jp;
+	spf=pass smtp.mailfrom=sakamocchi.jp;
+	dkim=pass header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=A3lbJZx+;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=GAnDfI8m;
+	arc=none smtp.remote-ip=202.12.124.144
+Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F727606A321
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:20:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F727606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=chromium.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chromium.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABEAE606A336
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:21:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABEAE606A336
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sakamocchi.jp
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakamocchi.jp
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=chromium.org header.i=@chromium.org header.a=rsa-sha256 header.s=google header.b=G1k/t4bk
-Received: by mail-lf1-f50.google.com with SMTP id 2adb3069b0e04-5c3a76cd7f5so641235e87.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:20:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chromium.org; s=google; t=1797348058; x=1797952858; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Mqr350NJfa2n/g52UlhyBB8kSUE6GQXqOv71EkSAclA=;
-        b=G1k/t4bk4HNml3AB1KGA8n1A7BGVvlvkokLyO9QJ3uJT5ZBicNVVSWGwtorWaQPdyN
-         +pYt7qcWKHPV2/iFxPINC0zPH4AvZUF7wIP8qt0zq5MnDw31H+JJkdgLTeqXw4Wo6DjU
-         OYjXo4k8N5Ez+Ovar06IgQwNQXALafUeahiSw=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797348058; x=1797952858;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Mqr350NJfa2n/g52UlhyBB8kSUE6GQXqOv71EkSAclA=;
-        b=Rsa6L5UE5z/OoJYP7elETGodkrhzksFfBk1jhcmjiq+O/JAnNInHxVOvDsDyS+gLNA
-         zT7MhZempUSI185AH5dRmDLtF2gknfx3wUXmeCu1v5Rj50uMrCC+yTzmZw6c54sQvt+g
-         RR/eBM5Z+a4cN4fUCU4KY4mjeLibzZz/MwICveeRe5ZwHjpHLcfqJ6Cne6PLof4sTctU
-         SlIRuiTtucCf691uA1wodXcAj92DMuUPwfgU/bZFGSqzFbX/yZBq7R1z22oFYcuLfCg6
-         IAD3yx3VWklfl/D46QnTfeXn8lQdFTX5ZDlcI9U7GSviomJsQm/wtlRGUvIDStV1EpN5
-         eWew==
-X-Forwarded-Encrypted: i=1; AL+hErGdrFcvLsrdCm7bYYB77dzKmoh/S7EOiUSo4QSrYndfvn5Rho3cF1auxGG+C+Fbanc09DgHZ8m55Cr0wLY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE5wUb0u168Kmf/xfrYCEUNR4yWcD1RM0hADxOE0KN1313qaB9n
-	gPqGbUQaaPHL6MHumdlt+BzHlwwttB4nD2VfSFrZZp4Ugv3ZsT4Fe+GX8Q8ZrKmzQX0Of2lCkU5
-	xNDPC2Q==
-X-Gm-Gg: AZFdTZe/7391jxTEq8Mps2O/dFBv7GOhFp6cPVkGxNylMTs4A5jOCeql3LiLXh1mcQM
-	ZGU/59DozcEVh6ePmZOYiGKagMyaPgYje2PYVwTv+CWEO+lrO93nHa0GXKWQm7i2n6jqV0kL/Md
-	ntZ55YPVm/V0Z1LrKfeVpgqspkeWWv4b9AUHC31x7KI2ZS34jR+TlsiP7FdkYdZCSsv4W6ER6dI
-	R1irCLJnuf2o1f1Fio4fvl0BozvvPZ5ykYIJbA7vpa4JO8XIza+Cqw8BUokNcSE22C5GJN+V+Y7
-	+x0W25A6bgFdPJM1jju9sZifPy/jHXswnL9dNjwuj+XwPPoBMZ7C5t0MlcuChPTC2MoYsqOEtvF
-	8cdhFj4h8TpRrbl8B/MkKdCYqJt0iJ0TVogELFFhA9Zhq3lZfzXq1I3s/Usqh5Z2srysB8nXMvK
-	b5QRyL1AfxOdMschIrjzlzPjuWwkmY4A+6c/V1UUw8t1SgZvLXrHqGOPX8IWJb2mBF+R3hmze+k
-	d32hASTYZCKiNcjaNHhvNk8EPzcEJio38yuJ/4Dmxy8KnpEBuhD6auQqBVw6zedm6LIzzyU8f1w
-	2wMNXX4LLT4c6BTPmoNvx8oJPd6jYaoH/O4heh5/UMfrLFXA4orGfai8g25C3kj1D5yR+2YR7oZ
-	w29LdJGh1PQ==
-X-Received: by 2002:a05:6512:124d:b0:5c3:ab61:26e6 with SMTP id 2adb3069b0e04-5c51835fef0mr2800840e87.7.1797348057689;
-        Tue, 15 Dec 2026 07:20:57 -0800 (PST)
-Received: from ribalda.c.googlers.com (214.118.88.34.bc.googleusercontent.com. [34.88.118.214])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b8db105bf3sm5263641fa.37.2026.12.15.07.20.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 07:20:55 -0800 (PST)
-From: Ricardo Ribalda <ribalda@chromium.org>
-Date: Tue, 15 Dec 2026 15:20:50 +0000
-Subject: [PATCH 2/2] usb: common: move remaining OF helpers from common.c
- into of.c
+	dkim=pass (2048-bit key, unprotected) header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=A3lbJZx+;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=GAnDfI8m
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.stl.internal (Postfix) with ESMTP id 165CC1D0006B
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:21:00 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-02.internal (MEProxy); Tue, 15 Dec 2026 10:21:00 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sakamocchi.jp;
+	 h=cc:cc:content-type:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm1; t=1797348059; x=
+	1797434459; bh=DKvdYcA4SkN+QTbpOmBLCJhdln5w4d++CA1W4/eWRI4=; b=A
+	3lbJZx+NlpUA5h+YGPgC/ddZ1HDpEQBaxz6Qw5E9o1i5y1L1zVqfqLtHpwXp+xnH
+	z+LmyOMJC/Ra5gSa/1qiKP3d+1OuoZvj5xWZtR25b2m+fpy+dQlpeKS833olQGyy
+	nrLM9hHgvsvNe05F/WUk47CS92Y4yZoyLnZZU1ilagb9WM1nlEpKXW3jq9HydC3y
+	TCJEg+Fy6lpCSbr+HhxJvvsS/tWhvwpWgQCeZvH7BorJViea0BrbohRvwzQ5724L
+	3UoNQpzWjGIAb0fe1g3xG5dynPEMwz0HKoB9c5xEESfEhcl2ZshM2C5gy+HX4sWB
+	EP7hrVX/7oUtrxx/D8I4A==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797348059; x=1797434459; bh=DKvdYcA4SkN+QTbpOmBLCJhdln5w4d++CA1
+	W4/eWRI4=; b=GAnDfI8m+pa1IXj3wg4yvWvNZT166+7Y/DCN73G0cYSpewDytBA
+	iF1xs0hwyh8XICbN84fyNe1vN2tTCDknz1gNSoQQjKc2f42HtU9GQdEkjdetnq5P
+	9SnEyVW+4W3TvqQWInk1qk+tlxfMoWOkfaWtTgk+ptfh9rMoEagYkHdv5iUETS80
+	bwwi4tHTDdv6wRRQ5aQXxBHXZ3apDioJdHFMaLFILgyK1JIrOCXXsp4EoLIRE1c3
+	cGo7GSg6722XkpMOBU+eMDpO75NHRGpUmebo5lW8uXqZHDARhJ4xNHHH6sAnzueD
+	r0K1YSt2LF6uFx9ooR5016xsMSBhmRlzI2w==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=sakamocchi.jp a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797348059; d=sakamocchi.jp;
+	mf=PG8tdGFrYXNoaUBzYWthbW9jY2hpLmpwPg==;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm1:rsa-sha256:PSkDJEJ0yRUirRerdZanBAVXWIRRgLKrNAeu4ZH3UJ8LMe2
+	UjYuHWbIc7HUklRnwrH+HqGmdQ6QuSom5oQNDCgYj6+UebQj1nDEhQRn50OjU4BM
+	0TT9ixVxo40dy00OuhA8mscKnT2WY4QxPuJmaHRCYfQLOkq1GPz7F66M/uT6fLg8
+	PrhzbplIaGrsPjfTb7NOrzSpkS8ejfqKqn+2I/LgRcbkLGA0ubRUJTANEibPvS+f
+	prnJmbDJ8Gs9OxJJsWVJYBg8oFbCV1VDwSsJOpZ4NGczhWihrMiU4uidkgSckc1j
+	14A0HvFgybhVveD/ZOLBI0s1Aeg61WGOGpB6p9g==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,mail-followup-to,message-id,mime-version,references,
+	subject,to;
+Message-Instance: m=1; h=sha256:PC6XSFSoFCBneeyMyIYWSgV3cNWLo/xbIgxwXjL+e1g=:HNUp07QfphuT77G058XiYJr0zYl6BeBGgVmOOHkxZvU=;
+X-ME-Sender: <xms:21ohaxXIx1CHQUYhSCjDurf-uS1hJGSN9egfBXBMcYvKh0YpGsTfJQ>
+    <xme:21ohaxuQwJYgasQTvINj3v_Ghp_drAd5qj0xhttYL9iVsejl1HnuFrMvXTUywKX-i
+    o9QWBKdMIMETMO1neoYvslnQkEHXl5BnNUIVJCAhlAVP6UzmCR9dEIB>
+X-ME-Received: <xmr:21oha1WnLOIwbZgmy69ePR3owaoZeh9s2dI6JvVsC4KvMQcq2tzGfs4V8zHdgjeWzF6Pgv70hWpw0QwBhjaCLEi1CcX8H4Y>
+X-ME-Proxy-Cause: dmFkZTGm5n11AQkAbP79yza702RGLv2dTvn6qm+0hrRKsMfSvBQB4s/khzSPfnqN4LHPu9
+    P6ERndoO8QjwFeo9ILs4pJzbEYpyTmb911PM5CROl28msH4IYdFt42/EFXElVg38rlhx+B
+    5adCOCONgFVsUhUuL53CSGnWzj1Z/niT62RYGX0nROuyFtoOf3Kvv6WqG1VeXkzo7Z93Zh
+    qPHGSQj9Ba704xPIRJCB0cvWPqNz0wp9vMn9W1X8HqbQbIJv+HPgX+Onl7IVbhCiUfAiEG
+    umqFuNUHdfNmLzjjopQIycxCiTxMBMbBCS1FPVO4MCF+vGk3RUhpxwgN/so6KEGbFD4iW2
+    s5mAYOsuyqZgr9XDmhmFKm+wvu7aQsti4T6fHQOCiz4NpvkxJEy/BoqgXNiaXcY3khFNlM
+    u6w4g0rAvQn61/8fZmEaUS5T6EMqnmHzPFyDof6fkKJw0kUQalteRMeT1+b8W/h1LcdrPN
+    zlwR2GUux0l+IgVf3rgB+lG9+sC5c6wmbXb+cQCQK3Ml5jg+qve0hjPVBZ5JIPsJXxrVjI
+    S4uzOAaCMhe3y1xpYIjAasA6dbSNiMqBDTVjwMJBNxH35tpYDhkfmIBUq0b3Nc8h4JbEvT
+    8T4asUI1BnZdh2+wMpRHvr+jVyNS/WdAkkXmp+QidJkKWeiLF37NC163aVYQ
+X-ME-Proxy: <xmx:21oha8ld5MaHRMJwYYj64WJ01o0zFCxyD9H0K242WQNnn9De0jdM_w>
+    <xmx:21oha2aStAyVhbddP-aWVS_9erm8x64jlxYfEKOWhUAFPHcbT1ZtnA>
+    <xmx:21oha3MHkueFXJDlUawrVgfpZo4Q2gxwK9c60EUfaWUNZEvUf8yp2g>
+    <xmx:21oha7azIxEf4wWzmnlC3yLkeVXj-8FGFxpInH5QZZuHV3ZmDTP_rw>
+    <xmx:21oha9JGRLxG_ESwggglZjrmm6TYk3xzNbCp1WQGOOtdiXtTgcuG8hfW>
+Feedback-ID: ie8e14432:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 15 Dec 2026 10:20:58 -0500 (EST)
+Date: Wed, 16 Dec 2026 00:20:55 +0900
+From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
+To: linux1394@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org, linux1394-devel@lists.sourceforge.net
+Subject: Re: [PATCH 0/3] update linux1394 mailing list address
+Message-ID: <20261215152055.GA90295@sakamocchi.jp>
+Mail-Followup-To: linux1394@lists.linux.dev, linux-kernel@vger.kernel.org,
+	linux1394-devel@lists.sourceforge.net
+References: <20261214093100.13389-1-o-takashi@sakamocchi.jp>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,414 +124,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-usb-common-v1-2-b8cf586ae8a2@chromium.org>
-References: <20261215-usb-common-v1-0-b8cf586ae8a2@chromium.org>
-In-Reply-To: <20261215-usb-common-v1-0-b8cf586ae8a2@chromium.org>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-Cc: linux-usb@vger.kernel.org, Hidenori Kobayashi <hidenorik@chromium.org>, 
- linux-kernel@vger.kernel.org, Ricardo Ribalda <ribalda@chromium.org>
-X-Mailer: b4 0.15.2
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214093100.13389-1-o-takashi@sakamocchi.jp>
 
-Now that drivers/usb/common/of.c is built conditionally as part of
-usb-common via usb-common-$(CONFIG_OF), move the remaining CONFIG_OF
-helpers to that file.
+On Mon, Dec 14, 2026 at 06:30:57PM +0900, Takashi Sakamoto wrote:
+> Hi,
+> 
+> A new mailing list for the Linux IEEE 1394 (FireWire) subsystem has been
+> set up on lists.linux.dev[1], with support from the Linux Foundation
+> infrastructure team.
+> 
+> This series updates the mailing list address throughout the kernel tree.
+> If there are no objections, I'll send this as part of the v7.4-final
+> fixes.
+> 
+> [1] https://lore.kernel.org/linux1394/0c2ace2d-6827-48bc-88c0-7682fe08ceca@app.fastmail.com/
+> 
+> 
+> Regards
+> 
+> 
+> Takashi Sakamoto (3):
+>   Documentation: ABI: update linux1394 mailing list address
+>   MAINTAINERS: update linux1394 mailing list address
+>   firewire: sbp2: update linux1394 mailing list address
+> 
+>  Documentation/ABI/removed/dv1394            |  2 +-
+>  Documentation/ABI/removed/raw1394           |  2 +-
+>  Documentation/ABI/removed/video1394         |  2 +-
+>  Documentation/ABI/stable/firewire-cdev      |  2 +-
+>  Documentation/ABI/stable/sysfs-bus-firewire | 12 ++++++------
+>  MAINTAINERS                                 |  6 +++---
+>  drivers/firewire/sbp2.c                     |  2 +-
+>  7 files changed, 14 insertions(+), 14 deletions(-)
+ 
+Applied to for-linus branch.
+ 
+> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+> -- 
+> 2.55.0
+ 
+Regards
 
-This keeps all helpers dependent on OF in a single file and removes
-unneeded #ifdefs.
-
-Narrow of.c's SPDX identifier from GPL-2.0+ to GPL-2.0 to match the
-GPL-2.0-only code moved from common.c.
-
-Signed-off-by: Ricardo Ribalda <ribalda@chromium.org>
----
- drivers/usb/common/common.c | 160 +-------------------------------------------
- drivers/usb/common/common.h |   4 ++
- drivers/usb/common/of.c     | 155 +++++++++++++++++++++++++++++++++++++++++-
- 3 files changed, 161 insertions(+), 158 deletions(-)
-
-diff --git a/drivers/usb/common/common.c b/drivers/usb/common/common.c
-index fc0845f681be..466f03f02490 100644
---- a/drivers/usb/common/common.c
-+++ b/drivers/usb/common/common.c
-@@ -8,15 +8,12 @@
-  * compiled as module, this file is compiled as module as well.
-  */
- 
-+#include <linux/debugfs.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
--#include <linux/of.h>
--#include <linux/platform_device.h>
-+#include <linux/property.h>
- #include <linux/usb/ch9.h>
--#include <linux/usb/of.h>
- #include <linux/usb/otg.h>
--#include <linux/of_platform.h>
--#include <linux/debugfs.h>
- #include "common.h"
- 
- static const char *const ep_type_names[] = {
-@@ -193,7 +190,7 @@ static const char *const usb_dr_modes[] = {
-  * corresponding enum usb_dr_mode. If no match for the string could be found,
-  * 'USB_DR_MODE_UNKNOWN' is returned.
-  */
--static enum usb_dr_mode usb_get_dr_mode_from_string(const char *str)
-+enum usb_dr_mode usb_get_dr_mode_from_string(const char *str)
- {
- 	int ret;
- 
-@@ -275,157 +272,6 @@ unsigned int usb_decode_interval(const struct usb_endpoint_descriptor *epd,
- }
- EXPORT_SYMBOL_GPL(usb_decode_interval);
- 
--#ifdef CONFIG_OF
--/**
-- * of_usb_get_dr_mode_by_phy - Get dual role mode for the controller device
-- * which is associated with the given phy device_node
-- * @np:	Pointer to the given phy device_node
-- * @arg0: phandle args[0] for phy's with #phy-cells >= 1, or -1 for
-- *        phys which do not have phy-cells
-- *
-- * In dts a usb controller associates with phy devices.  The function gets
-- * the string from property 'dr_mode' of the controller associated with the
-- * given phy device node, and returns the correspondig enum usb_dr_mode.
-- */
--enum usb_dr_mode of_usb_get_dr_mode_by_phy(struct device_node *np, int arg0)
--{
--	struct device_node *controller;
--	struct of_phandle_args args;
--	const char *dr_mode;
--	int index;
--	int err;
--
--	for_each_node_with_property(controller, "phys") {
--		if (!of_device_is_available(controller))
--			continue;
--		index = 0;
--		do {
--			if (arg0 == -1) {
--				args.np = of_parse_phandle(controller, "phys",
--							index);
--				args.args_count = 0;
--			} else {
--				err = of_parse_phandle_with_args(controller,
--							"phys", "#phy-cells",
--							index, &args);
--				if (err)
--					break;
--			}
--
--			of_node_put(args.np);
--			if (args.np == np && (args.args_count == 0 ||
--					      args.args[0] == arg0))
--				goto finish;
--			index++;
--		} while (args.np);
--	}
--
--finish:
--	err = of_property_read_string(controller, "dr_mode", &dr_mode);
--	of_node_put(controller);
--
--	if (err < 0)
--		return USB_DR_MODE_UNKNOWN;
--
--	return usb_get_dr_mode_from_string(dr_mode);
--}
--EXPORT_SYMBOL_GPL(of_usb_get_dr_mode_by_phy);
--
--/**
-- * of_usb_host_tpl_support - to get if Targeted Peripheral List is supported
-- * for given targeted hosts (non-PC hosts)
-- * @np: Pointer to the given device_node
-- *
-- * The function gets if the targeted hosts support TPL or not
-- */
--bool of_usb_host_tpl_support(struct device_node *np)
--{
--	return of_property_read_bool(np, "tpl-support");
--}
--EXPORT_SYMBOL_GPL(of_usb_host_tpl_support);
--
--/**
-- * of_usb_update_otg_caps - to update usb otg capabilities according to
-- * the passed properties in DT.
-- * @np: Pointer to the given device_node
-- * @otg_caps: Pointer to the target usb_otg_caps to be set
-- *
-- * The function updates the otg capabilities
-- */
--int of_usb_update_otg_caps(struct device_node *np,
--			struct usb_otg_caps *otg_caps)
--{
--	u32 otg_rev;
--
--	if (!otg_caps)
--		return -EINVAL;
--
--	if (!of_property_read_u32(np, "otg-rev", &otg_rev)) {
--		switch (otg_rev) {
--		case 0x0100:
--		case 0x0120:
--		case 0x0130:
--		case 0x0200:
--			/* Choose the lesser one if it's already been set */
--			if (otg_caps->otg_rev)
--				otg_caps->otg_rev = min_t(u16, otg_rev,
--							otg_caps->otg_rev);
--			else
--				otg_caps->otg_rev = otg_rev;
--			break;
--		default:
--			pr_err("%pOF: unsupported otg-rev: 0x%x\n",
--						np, otg_rev);
--			return -EINVAL;
--		}
--	} else {
--		/*
--		 * otg-rev is mandatory for otg properties, if not passed
--		 * we set it to be 0 and assume it's a legacy otg device.
--		 * Non-dt platform can set it afterwards.
--		 */
--		otg_caps->otg_rev = 0;
--	}
--
--	if (of_property_read_bool(np, "hnp-disable"))
--		otg_caps->hnp_support = false;
--	if (of_property_read_bool(np, "srp-disable"))
--		otg_caps->srp_support = false;
--	if (of_property_read_bool(np, "adp-disable") ||
--				(otg_caps->otg_rev < 0x0200))
--		otg_caps->adp_support = false;
--
--	return 0;
--}
--EXPORT_SYMBOL_GPL(of_usb_update_otg_caps);
--
--/**
-- * usb_of_get_companion_dev - Find the companion device
-- * @dev: the device pointer to find a companion
-- *
-- * Find the companion device from platform bus.
-- *
-- * Takes a reference to the returned struct device which needs to be dropped
-- * after use.
-- *
-- * Return: On success, a pointer to the companion device, %NULL on failure.
-- */
--struct device *usb_of_get_companion_dev(struct device *dev)
--{
--	struct device_node *node;
--	struct platform_device *pdev = NULL;
--
--	node = of_parse_phandle(dev->of_node, "companion", 0);
--	if (node)
--		pdev = of_find_device_by_node(node);
--
--	of_node_put(node);
--
--	return pdev ? &pdev->dev : NULL;
--}
--EXPORT_SYMBOL_GPL(usb_of_get_companion_dev);
--#endif
--
- struct dentry *usb_debug_root;
- EXPORT_SYMBOL_GPL(usb_debug_root);
- 
-diff --git a/drivers/usb/common/common.h b/drivers/usb/common/common.h
-index 424a91316a4b..008b781855e3 100644
---- a/drivers/usb/common/common.h
-+++ b/drivers/usb/common/common.h
-@@ -3,6 +3,10 @@
- #ifndef __LINUX_USB_COMMON_H
- #define __LINUX_USB_COMMON_H
- 
-+#include <linux/usb/otg.h>
-+
-+enum usb_dr_mode usb_get_dr_mode_from_string(const char *str);
-+
- #if defined(CONFIG_USB_LED_TRIG)
- void ledtrig_usb_init(void);
- void ledtrig_usb_exit(void);
-diff --git a/drivers/usb/common/of.c b/drivers/usb/common/of.c
-index 1ab134f45d67..73f4ec5c09ce 100644
---- a/drivers/usb/common/of.c
-+++ b/drivers/usb/common/of.c
-@@ -1,4 +1,4 @@
--// SPDX-License-Identifier: GPL-2.0+
-+// SPDX-License-Identifier: GPL-2.0
- /*
-  * USB of helper code
-  */
-@@ -6,8 +6,11 @@
- #include <linux/kernel.h>
- #include <linux/module.h>
- #include <linux/of.h>
-+#include <linux/of_platform.h>
-+#include <linux/platform_device.h>
- #include <linux/usb/of.h>
- #include <linux/usb/otg.h>
-+#include "common.h"
- 
- static const char *const usbphy_modes[] = {
- 	[USBPHY_INTERFACE_MODE_UNKNOWN]	= "",
-@@ -41,3 +44,153 @@ enum usb_phy_interface of_usb_get_phy_mode(struct device_node *np)
- 	return USBPHY_INTERFACE_MODE_UNKNOWN;
- }
- EXPORT_SYMBOL_GPL(of_usb_get_phy_mode);
-+
-+/**
-+ * of_usb_get_dr_mode_by_phy - Get dual role mode for the controller device
-+ * which is associated with the given phy device_node
-+ * @np:	Pointer to the given phy device_node
-+ * @arg0: phandle args[0] for phy's with #phy-cells >= 1, or -1 for
-+ *        phys which do not have phy-cells
-+ *
-+ * In dts a usb controller associates with phy devices.  The function gets
-+ * the string from property 'dr_mode' of the controller associated with the
-+ * given phy device node, and returns the corresponding enum usb_dr_mode.
-+ */
-+enum usb_dr_mode of_usb_get_dr_mode_by_phy(struct device_node *np, int arg0)
-+{
-+	struct device_node *controller;
-+	struct of_phandle_args args;
-+	const char *dr_mode;
-+	int index;
-+	int err;
-+
-+	for_each_node_with_property(controller, "phys") {
-+		if (!of_device_is_available(controller))
-+			continue;
-+		index = 0;
-+		do {
-+			if (arg0 == -1) {
-+				args.np = of_parse_phandle(controller, "phys",
-+							   index);
-+				args.args_count = 0;
-+			} else {
-+				err = of_parse_phandle_with_args(controller,
-+								 "phys",
-+								 "#phy-cells",
-+								 index, &args);
-+				if (err)
-+					break;
-+			}
-+
-+			of_node_put(args.np);
-+			if (args.np == np && (args.args_count == 0 ||
-+					      args.args[0] == arg0))
-+				goto finish;
-+			index++;
-+		} while (args.np);
-+	}
-+
-+finish:
-+	err = of_property_read_string(controller, "dr_mode", &dr_mode);
-+	of_node_put(controller);
-+
-+	if (err < 0)
-+		return USB_DR_MODE_UNKNOWN;
-+
-+	return usb_get_dr_mode_from_string(dr_mode);
-+}
-+EXPORT_SYMBOL_GPL(of_usb_get_dr_mode_by_phy);
-+
-+/**
-+ * of_usb_host_tpl_support - to get if Targeted Peripheral List is supported
-+ * for given targeted hosts (non-PC hosts)
-+ * @np: Pointer to the given device_node
-+ *
-+ * The function gets if the targeted hosts support TPL or not
-+ */
-+bool of_usb_host_tpl_support(struct device_node *np)
-+{
-+	return of_property_read_bool(np, "tpl-support");
-+}
-+EXPORT_SYMBOL_GPL(of_usb_host_tpl_support);
-+
-+/**
-+ * of_usb_update_otg_caps - to update usb otg capabilities according to
-+ * the passed properties in DT.
-+ * @np: Pointer to the given device_node
-+ * @otg_caps: Pointer to the target usb_otg_caps to be set
-+ *
-+ * The function updates the otg capabilities
-+ */
-+int of_usb_update_otg_caps(struct device_node *np,
-+			   struct usb_otg_caps *otg_caps)
-+{
-+	u32 otg_rev;
-+
-+	if (!otg_caps)
-+		return -EINVAL;
-+
-+	if (!of_property_read_u32(np, "otg-rev", &otg_rev)) {
-+		switch (otg_rev) {
-+		case 0x0100:
-+		case 0x0120:
-+		case 0x0130:
-+		case 0x0200:
-+			/* Choose the lesser one if it's already been set */
-+			if (otg_caps->otg_rev)
-+				otg_caps->otg_rev = min_t(u16, otg_rev,
-+							  otg_caps->otg_rev);
-+			else
-+				otg_caps->otg_rev = otg_rev;
-+			break;
-+		default:
-+			pr_err("%pOF: unsupported otg-rev: 0x%x\n",
-+			       np, otg_rev);
-+			return -EINVAL;
-+		}
-+	} else {
-+		/*
-+		 * otg-rev is mandatory for otg properties, if not passed
-+		 * we set it to be 0 and assume it's a legacy otg device.
-+		 * Non-dt platform can set it afterwards.
-+		 */
-+		otg_caps->otg_rev = 0;
-+	}
-+
-+	if (of_property_read_bool(np, "hnp-disable"))
-+		otg_caps->hnp_support = false;
-+	if (of_property_read_bool(np, "srp-disable"))
-+		otg_caps->srp_support = false;
-+	if (of_property_read_bool(np, "adp-disable") ||
-+	    (otg_caps->otg_rev < 0x0200))
-+		otg_caps->adp_support = false;
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL_GPL(of_usb_update_otg_caps);
-+
-+/**
-+ * usb_of_get_companion_dev - Find the companion device
-+ * @dev: the device pointer to find a companion
-+ *
-+ * Find the companion device from platform bus.
-+ *
-+ * Takes a reference to the returned struct device which needs to be dropped
-+ * after use.
-+ *
-+ * Return: On success, a pointer to the companion device, %NULL on failure.
-+ */
-+struct device *usb_of_get_companion_dev(struct device *dev)
-+{
-+	struct device_node *node;
-+	struct platform_device *pdev = NULL;
-+
-+	node = of_parse_phandle(dev->of_node, "companion", 0);
-+	if (node)
-+		pdev = of_find_device_by_node(node);
-+
-+	of_node_put(node);
-+
-+	return pdev ? &pdev->dev : NULL;
-+}
-+EXPORT_SYMBOL_GPL(usb_of_get_companion_dev);
-
--- 
-2.56.1.987.g2ec0ab4260-goog
-
+Takashi Sakamoto 
