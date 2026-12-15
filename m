@@ -1,46 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797317818;
-	b=rPhk7HI5vn2K+yKzhhgMEXjrvuN1Uo4Vn7M76oCB4WfZAaSUyPma3Z+51joD2DAwqfgl
-	 MWou16A+fuIAhNqxKOKP49La5QZH7D40azYyDr+HTd/2JNZ+WC4RFXDKuOjNQz7K2qoor
-	 w5n8ZpQQOJ4ACBQJFUEuc/ntm3UvaYkDD8405b9yW4b4R75ufcRNaDMRK/pNT8eNo7pYr
-	 dbGD13zHMuNKDZ9zzoapac3asFFY4ZAmUqYaZjvPB6Fs+voGiyXjZQ0jy9O+NpzRaXNn+
-	 tbckiqjP8wVR3U+UJKS6M5Clj1ByWr5KzpNA7FdlH2Z2wSyBztJDtaz4JICUe+1Tzqg==
+	t=1797317824;
+	b=2Evnc+as2o3Q0GU3rdZQEw/oguaCR/9bSmHtZu7D1s46B1uMb/ljF4hAZQ4ZbwLActKM
+	 CpM+91a8rokv6grWURiholL5OYV16JwSAhkFm6HuakoNG/ktZ6tKFSF0asZaGXHcMH99J
+	 izpdaNd5WaanbNJKe5o4BGO+08HEdpgCm3kLg0YbcU0C3tQVR530ER6DMofJrHd6YDpAU
+	 C32l3lirWQ98HEsVvChTiMPPFS5k2x0IPqvQjaWesSMyVxgQzz357YtM8288J99ylWz+y
+	 7H1qVCrip2ePUVwhJZPwG/+PHxAEKHz7at6B1bxDUP3MKEYzHsWihcG48/HDcAlydtg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797317818;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797317824;
 	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=1Bj16xb1cFACCrZSB8l3qRJQ4v/ZekTcTJj0QAijPLg=;
-	b=isxlg1J1U1B7xbsB4wfLiRmi47avze8IkDh2UoXA/waFkBpAnpVAATpAJdIvx/Bxg92A
-	 56OEKRJekiodJdLgqnaxyebjSDFm1WEO96GAs3lIjEZjtO3HKfTcRF3oUovN21vmCAA6H
-	 K2dx6Xi1Rf41kDGSrCd9DaauSfqKoyStZ6SXXq7Zyf5SXyzrgM6MpXSn+aBE5t5eHHBvF
-	 vvJTcW/IWhATr0fDittMOAevvl7tBYsddu7kYzaosOdzbhaBcIJOkklfHwyMbq9U0fZAs
-	 lO43km88urCSQY0zE5LANkx5qQHBm7wWms+RocZlJRiQksHyNTj+nBHgtCQCgvDBb3A==
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Dhv4mj5yjWWbwHcAehDUD5dmhgne9aT3CDPJX1fwOX0=;
+	b=avoHZq6B1rVROPK17Nj2G2MIFitTCqMSTqJKeqbXGM4zhDiyX/blEPN/4LqT9/mDJLnw
+	 6BSm/LMfRCzU9eVkBmWNrwMSdoyNDfhJZJvIoUB4TjifkzG1UV/Vk5KJ4U9L0oeS16N2Y
+	 gaF6Y4WfOLZ+tuBJeikBweijwP9PVfDw4KaU11d8nGfoAn2tyHRLfUJIRzAWzPP/xrpzA
+	 HE20NIyFbgfsygP8ifmIutMhjfBZ167ZqV60yvPLfhDX6Iz1DYKyRkNz6FcbXpyEmfrNz
+	 h7/he6FMLELKHMKua6rNTCbCr+3dgyW4FwGaXWD1WJ3+CsD/eSjhJ1WfzzbZECVoEvg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=arm.com;
 	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Oz7EAgjp;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=MEpnqWwp;
 	arc=none smtp.remote-ip=217.140.110.172
 Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 60BCC606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:56:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60BCC606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9CBD4606A31D;
+	Tue, 15 Dec 2026 06:57:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CBD4606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=Oz7EAgjp
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=MEpnqWwp
 Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id B53111477;
-	Mon, 14 Dec 2026 22:56:54 -0800 (PST)
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 48CC81692;
+	Mon, 14 Dec 2026 22:57:00 -0800 (PST)
 Received: from a079125.blr.arm.com (a079125.arm.com [10.164.21.43])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 9E97B3F86F;
-	Mon, 14 Dec 2026 22:56:48 -0800 (PST)
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id EAAF43F86F;
+	Mon, 14 Dec 2026 22:56:57 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797317817; bh=mAJrTWh+KA6TIZlKJkqeg2Uvqb//ppCfWYcVassMmUA=;
-	h=From:To:Cc:Subject:Date:From;
-	b=Oz7EAgjp09ua8QMQSH5sgCeoLlTfEp8B9ctvXjM+zLl5Qgy16GBc/mk9qGeepNwwm
-	 raFfr9wMsU5CJYtkX11AXGhJJiGw4X9WBvllRTDbvg2TmzvDy7JxQUbXBfGh/r7nXy
-	 wKR4YjH96PqCCQbtEs7IyquHyBu9COKN7D0XxYVk=
+	t=1797317822; bh=l5qpUA1+p5sa4cDwygo+rmByBLqcB2x5yE6BMP6N2fo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=MEpnqWwprga3t2kekbtR4Gt31A9YspIt5U2txPxrEf3iq5yllpM0YCiJmWiXmkLiU
+	 Gop+8kBX1tzc1AHCayvKhURM/G4sRTDYXJcuOHKtiq/kC8rVf6rO6JR4fnwJ8lDu68
+	 OBQGah0sk46ZWGQbPVO9O7meYeJgs/FwkmwHBtPk=
 From: Linu Cherian <linu.cherian@arm.com>
 To: David Hildenbrand <david@kernel.org>,
 	Andrew Morton <akpm@linux-foundation.org>
@@ -59,11 +60,14 @@ Cc: Catalin Marinas <catalin.marinas@arm.com>,
 	linux-mm@kvack.org,
 	linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
-	Linu Cherian <linu.cherian@arm.com>
-Subject: [PATCH 0/2] mm: Fix stale TLB entries during file faults
-Date: Tue, 15 Dec 2026 12:26:34 +0530
-Message-ID: <20261215065636.3559103-1-linu.cherian@arm.com>
+	Linu Cherian <linu.cherian@arm.com>,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] mm/memory: Use a level-agnostic TLB flush for arm64 CoW faults
+Date: Tue, 15 Dec 2026 12:26:35 +0530
+Message-ID: <20261215065636.3559103-2-linu.cherian@arm.com>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261215065636.3559103-1-linu.cherian@arm.com>
+References: <20261215065636.3559103-1-linu.cherian@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,35 +79,66 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-  Hi,
+Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
+flushes pending TLB invalidations before installing a CoW folio, but
+uses flush_tlb_page. On arm64, that issues an invalidation with
+a level 3 TTL hint. This can go wrong if the old entry was at the L2
+level (block mapped).
 
-  This series addresses two gaps in flushing stale TLB entries before
-  installing mappings during file faults.
+Use flush_tlb_page_any_level for this fault path, which defaults to
+flush_tlb_page for other architectures and flush_tlb_range for arm64.
 
-  The first patch fixes the arm64 CoW fault path. flush_tlb_page() uses
-  a level-3 TTL hint, which may leave a stale level-2 block translation
-  uninvalidated. Introduce flush_tlb_page_any_level(), using
-  flush_tlb_range() on arm64 and retaining flush_tlb_page() elsewhere.
+Fixes: a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
+Cc: stable@vger.kernel.org
+Signed-off-by: Linu Cherian <linu.cherian@arm.com>
+---
+ arch/arm64/include/asm/tlbflush.h | 3 +++
+ include/linux/pgtable.h           | 4 ++++
+ mm/memory.c                       | 2 +-
+ 3 files changed, 8 insertions(+), 1 deletion(-)
 
-  The second patch extends pending-flush checks to non-CoW file-backed
-  PTE and PMD installation. Overlapping invalidations can remove an
-  already-unmapped folio from the page cache before the first
-  invalidation's TLB flush completes. A subsequent fault can then
-  install a different folio while stale translations remain.
-
-  Testing on arm64 found no additional MM self-test failures and no
-  performance regressions detected by our Fastpath performance system
-  relative to the reference kernel.
-
-Linu Cherian (2):
-  mm/memory: Use a level-agnostic TLB flush for arm64 CoW faults
-  mm/memory: Flush stale TLB entries before installing file folios
-
- arch/arm64/include/asm/tlbflush.h |  3 +++
- include/linux/pgtable.h           |  4 ++++
- mm/memory.c                       | 11 ++++++++++-
- 3 files changed, 17 insertions(+), 1 deletion(-)
-
+diff --git a/arch/arm64/include/asm/tlbflush.h b/arch/arm64/include/asm/tlbflush.h
+index a05520d3a013..d318a1d4cf7b 100644
+--- a/arch/arm64/include/asm/tlbflush.h
++++ b/arch/arm64/include/asm/tlbflush.h
+@@ -66,6 +66,9 @@
+ #define TLBI_TTL_TG_16K		2
+ #define TLBI_TTL_TG_64K		3
+ 
++#define flush_tlb_page_any_level(vma, addr)			\
++	flush_tlb_range(vma, addr, addr + PAGE_SIZE)
++
+ static inline unsigned long get_trans_granule(void)
+ {
+ 	switch (PAGE_SIZE) {
+diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
+index b920984c4c4b..727967ce2613 100644
+--- a/include/linux/pgtable.h
++++ b/include/linux/pgtable.h
+@@ -1503,6 +1503,10 @@ static inline void arch_swap_restore(swp_entry_t entry, struct folio *folio)
+ #define flush_tlb_fix_spurious_fault_pmd(vma, address, pmdp) do { } while (0)
+ #endif
+ 
++#ifndef flush_tlb_page_any_level
++#define flush_tlb_page_any_level(vma, address)		flush_tlb_page(vma, address)
++#endif
++
+ /*
+  * When walking page tables, get the address of the next boundary,
+  * or the end address of the range if that comes earlier.  Although no
+diff --git a/mm/memory.c b/mm/memory.c
+index 7a0ed3a9ed2d..b0d84acd5e22 100644
+--- a/mm/memory.c
++++ b/mm/memory.c
+@@ -5921,7 +5921,7 @@ void set_pte_range(struct vm_fault *vmf, struct folio *folio,
+ 		 * the TLB yet. Flush before installing a new folio.
+ 		 */
+ 		if (mm_tlb_flush_pending(vma->vm_mm))
+-			flush_tlb_page(vma, addr);
++			flush_tlb_page_any_level(vma, addr);
+ 		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
+ 		folio_add_lru_vma(folio, vma);
+ 	} else {
 -- 
 2.43.0
 
