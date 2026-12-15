@@ -1,82 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.62
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.132.180.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797352234;
-	b=JOo2SI8a17OjHgmHKPe45M1biNqHEoS/ocKamoEViPQT6avoKuCtg/+HWnqTQqglDlvM
-	 ten7fkIatavcq1zxoXdz96DuhM5tII0tMNH6hyKbaAFKO0ZxAT0nA8bpURt7KaeqeGzr7
-	 P3xDsGWwLJn8NlsORgQpzFE8BpT0PbIkC4xELDyL13u2jAN4DZkJ46G3lW0ayy3k8VZYy
-	 fxPZebpxpAH/x5sEtS77+RV/w6XiLlkddRqjzgKKJixJFPQTa8Sy7xJkzK9XLcgfFiWUe
-	 sXcDROEgXosmy96otSF8sI5+L899fwcOjcjI5I0gCK36vRk31EPsPY94osupauR7atA==
+	t=1797352279;
+	b=k/aeZYxL1VwcEFgbQalySbyEnKv4M1zbu6qiepqZ+YNLRWmtYanmYmspiKB1cVjztjGm
+	 3HNUP7ujAPzArZGLAO+hFfIlDieuBEE/5zHd97Jnj3zayfN++O1lhvC6alSbeRAGqMGP6
+	 fNG9+9ygNTzbKm+a6NJa7QtbfkEO+PLDPy6Q0/gNL/G7ZmO0XIO3gwZXOsIeCztRp9QsS
+	 MdvFpkobny0ZtOOxzdbW7OIdD33AEXhQOE/pMxZmGoRDt2pRmcry9kiCubSoOtJmg8XR9
+	 ecFm3RdssR8/5xBx4mZXrgA+iruMbKGzwsYLwCfpN9GgZwlt37WXNb+HH+Os7NXhbQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352234;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=fN3sl/tHQ8miF0uDFy2sHaHsPUoigzlOkbCcZFTb2dg=;
-	b=tIUtaKh6ghZaehvnsduRKRg4Pk/QEpOj244KoJYzKpm9ke72Can3Niy5UNDBrOy1Xw2l
-	 9U2xv4wXYIVNz8gZdU1EwonqGqQKgx7m3xVzWosOnyQlbT3PomKUL5EWBk5oB3B/m6+XL
-	 TJfMBM5DqWxAm0mJ22QfqLXo7U6NYzuB7Iw/GhrX260aTS+xeDmjWPNIIKolFiXlj/UMm
-	 +GKB1/CWl4j9rY3PwN+G0gCgZ+uFC+eLaAMl5KI0uTvWCO7xZhFdGoo4pPTNCWaqs8jWx
-	 ZbJxh1hmucRdgP146AsZLcYxgx086su02UKFdzX1sJ2HXE4FA64xNVeza59L3kYkB2A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352279;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
+	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info;
+	bh=qmeoKyCgAuHZuuREyxaYf/ZIn7xPJ60SuKhCgmWD6Vo=;
+	b=V0FMu/7bmabTE9VCAYB35K+jjkWCGzQo3dw8sbsUBBzR+jchiP4/i3jIziE4A/crpjdi
+	 TMTCkmnxylB+nanG+JzZKf2s78zIXM8UrAyrKr/WFi6458Ro7NBWiySQzsURFU+QmgMkt
+	 /KM60pmGXoPPunumlxTCCdgY4uAlnBPYnPSrPC/wXNpZPHpPyHhnNSndxacfb465Dvqcl
+	 vcV8qyktGbiBvbZx/BEgHagRNiJ54TMRcZODqnxDJ2vDfwdyaI5nKpqKcjjbqQnka0OWH
+	 J4J7hjvl0BzomGtK0wccX+X0oFucpoVB6l1ZAUk1FNqrxsMEP+EqqjNkqjPhGquhjeQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=QN+6dcy7;
-	arc=none smtp.remote-ip=195.10.208.62
-Received: from mout-b-202.mailbox.org (mout-b-202.mailbox.org [195.10.208.62])
+	dmarc=pass header.from=imgtec.com;
+	spf=pass smtp.mailfrom=imgtec.com;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=wjxbXoiO;
+	arc=none smtp.remote-ip=185.132.180.163
+Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com [185.132.180.163])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02B44606A31F;
-	Tue, 15 Dec 2026 16:30:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02B44606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C199606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:31:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C199606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=QN+6dcy7
-Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-202.mailbox.org (Postfix) with ESMTPS id 4jpjFq2MBbzKnXr;
-	Tue, 15 Dec 2026 17:30:23 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797352223;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fN3sl/tHQ8miF0uDFy2sHaHsPUoigzlOkbCcZFTb2dg=;
-	b=QN+6dcy7ORa44q1HK5z1ZMzVw8NZCDm0ZVu4rx1ABHHGjzwDOqzVLxYg0bmlF9EysKTCJf
-	/NL/83Tz4Vg3wmCjToqEr+YELlnd+CgKgcR8EKLhNojkX4061DVHXW/pj0q0hxZzyj82xJ
-	BHKHFfP4DGhPX8BbF6N3l660UAFMlhnSmiOeaIYmy/sfTu2BREElh6rYI7kxMiG5OQNTro
-	bOGx2evkrPNh/ei72MKE/6o/Kz7OxD2yJxMJGsqH2bsaiVSl7Wp/wue2cF85cfIOMUhyWi
-	emsXyZ83s++SFNAbSAAMSDJZnm9hDFh1ABpqa4AnEvSuj+Dzcj3D2N7AVMHHuQ==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::1 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: Sabrina Dubroca <sd@queasysnail.net>
-Cc: Steffen Klassert <steffen.klassert@secunet.com>,
-	Herbert Xu <herbert@gondor.apana.org.au>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>,
-	Shuah Khan <shuah@kernel.org>,
-	Nicolas Dichtel <nicolas.dichtel@6wind.com>,
-	netdev@vger.kernel.org,
-	ipsec@lists.linux.dev,
-	linux-kselftest@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Antonio Quartulli <antonio@mandelbit.com>
-Subject: Re: [PATCH ipsec v4 1/2] xfrm: advance the route generation when policies are removed
-Date: Tue, 15 Dec 2026 17:30:10 +0100
-Message-ID: <20261215163012.1029849-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <ayFWqb2CbFa7azzv@krikkit>
-References: <cover.1796810617.git.ralf@mandelbit.com> <6e2fa09f775662abfd36f301c1946fd8dba1ad61.1796810617.git.ralf@mandelbit.com> <ayFWqb2CbFa7azzv@krikkit>
+	dkim=pass (2048-bit key, unprotected) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=wjxbXoiO
+Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
+	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BF7j9mF266977;
+	Tue, 15 Dec 2026 16:30:59 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=dk201812; bh=qmeoKyCgAuHZuuREyxaYf/Z
+	In7xPJ60SuKhCgmWD6Vo=; b=wjxbXoiOXHm01t2sPmRNXhk1HBE0/JRz3hz5ciy
+	3jnFn7Mz65J7Rk23TvTqqpN88gtxwXJF5pBAOWZeHniKYqDRjYpJRhPIgTotU3N6
+	iCvUBA+xWL0AJVOqasaxDLOYg8SJgspwwoPlh/opXLUF3CTcET6tvNdGT438Ef+7
+	G89+LOYpotOg619gHatv7SlyAQHRCXxXDJd0u3g+h77Y427nAyqkvg4J4m2Mqwii
+	FFX5MyjHVFQjxAFnJPeIcSJi09d5EP3k/SkdNkEU8GcVFxB4wrNhsE4g8UeQIydc
+	NNCm11ehF0xjSvN0toGUydZlBEP1H1z+F7oWa4t39xfd/Ew==
+Received: from hhmail02.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
+	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jgy80aueb-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
+	Tue, 15 Dec 2026 16:30:59 +0000 (GMT)
+Received: from NP-A-BELLE.kl.imgtec.org (172.25.5.34) by
+ HHMAIL02.hh.imgtec.org (10.100.10.20) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Tue, 15 Dec 2026 16:30:57 +0000
+From: Alessio Belle <alessio.belle@imgtec.com>
+Date: Tue, 15 Dec 2026 16:30:33 +0000
+Subject: [PATCH] drm/imagination: Clarify expectations of experimental
+ support
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,68 +69,92 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jpjFq2MBbzKnXr
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-ID: <20261215-exp-hw-support-doc-update-v1-1-3a0543cad5f7@imgtec.com>
+X-B4-Tracking: v=1; b=H4sIAChrIWsC/yXMPQ7CMAxA4atUnrFEojb8XAUxhMRQMzRWnEClq
+ ndvCuM3vLeAUmZSuHYLZPqwcpoazKGDMPrpRcixGezROmPNgDQLjl/UKpJywZgCVom+EJ6j870
+ bwunSW2i9ZHry/Hvf7n9rfbwplH0I67oBByUJCX0AAAA=
+X-Change-ID: 20261215-exp-hw-support-doc-update-8d6a465c7942
+To: Luigi Santivetti <luigi.santivetti@imgtec.com>,
+        Maarten Lankhorst
+	<maarten.lankhorst@linux.intel.com>,
+        Maxime Ripard <mripard@kernel.org>,
+        Thomas Zimmermann <tzimmermann@suse.de>,
+        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
+        <linux-kernel@vger.kernel.org>,
+        Alessio Belle <alessio.belle@imgtec.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1840;
+ i=alessio.belle@imgtec.com; s=20260628; h=from:subject:message-id;
+ bh=wBv8R1dRtQcSACWnw8+E1HFvOE2L+YePlJvWlqGU7hc=;
+ b=owGbwMvMwCUm4nVW5aiD4lnG02pJDNmK2Y7sL57NkZy8N3R2RfHH5fsfv0jMf+4/v+LqucDsl
+ RNDfq5Y21HKwiDGxSArpsjyYd/G/7Z6H2qlGLZfhJnDygQyhIGLUwAmIr2U4X+ekwjDfz/2Q25n
+ epztmPnYpnpHFN62+yXJNr+gXPUj4zZGhm2e2cwsS37r/DPb7l+y9ze71vKdnVsWLz3OqiS7NOW
+ uAAMA
+X-Developer-Key: i=alessio.belle@imgtec.com; a=openpgp;
+ fpr=F0BEB1FF3D2EF07D1A00B7D1144ACD24C54021CD
+X-Authority-Analysis: v=2.4 cv=UfLE26SN c=1 sm=1 tr=0 ts=6b216b43 cx=c_pps
+ a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
+ a=N6VODb3arUUA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
+ a=r_1tXGB3AAAA:8 a=xt8kF_hdWRnP0w8MlboA:9 a=QEXdDO2ut3YA:10
+ a=t8nPyN_e6usw4ciXM-Pk:22
+X-Proofpoint-GUID: reGtgG7khpa9Bn2dvGWHFoqQk_IM84uJ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2NSBTYWx0ZWRfX0zT/HowRCrKv
+ g+u5yF0tC0GgoOLUvu0cijofiAUNLFQbaZEL/6R+dhJr8e0BL3UOCjHhJgSOEh17rwRaJ0nQu5i
+ BQlWaMpqEVAJc10gysbBg/nsJEwnbEXtBrALDf5fINMdlLlp6FN5LMx+2II6Se7Wrjf+sEvVqDO
+ kS+hHAism+r7vkcBYdrPm0jXFQnMmGXUlYCvASXpWQR5H+V7BExQtCgHiJlK6L2NvVLmQFxLQ4+
+ IGlFtN6xaJ6zBNnJIV95l0A8WBkqACAgEmqG71n0aCLBGtXkIxhIn8XA1VH8Vw3aesT5TNFX635
+ Oh4kcxTvkS1HnRWMCjrOL3Zqi+fbhnpafGWHMA3zz1EIqKxRfe+aAOBW7eg9qxnaX6vs2YhC7V+
+ pBifqA/Z/u4CxczW1kHopxHRqGYg2reMZeYHFHLcnHj8nXzL9pISfqkBKRXe2hGz9BkmwmFabXm
+ r5C2hLomv4V4a3HYwLg==
+X-Proofpoint-ORIG-GUID: reGtgG7khpa9Bn2dvGWHFoqQk_IM84uJ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2NSBTYWx0ZWRfXxYtB63AgJNGK
+ fAZt1bw1xzSfCwK8KdQ9P9iO3E/H/iDr3K/PczYC3/i3oK1QmtHP+/XVZP7kh+UbDAMI5sQqwd2
+ Rt71LkoqYrhozfb2sC9/4a8m+Q8rXJI=
 
-Hi Sabrina,
+Cores marked as experimental are those known to be somewhat working
+beyond booting the firmware, but are missing the level of testing
+required to confirm that UAPI, driver and firmware won't need any
+further updates to fully support them.
 
-On Tue, 15 Dec 2026 16:03:05 +0100, Sabrina Dubroca <sd@queasysnail.net> wrote:
-> 2026-12-09, 11:37:52 +0100, Ralf Lici wrote:
-> > @@ -1695,6 +1711,7 @@ xfrm_policy_bysel_ctx(struct net *net, const struct xfrm_mark *mark, u32 if_id,
-> >  				return pol;
-> >  			}
-> >  			__xfrm_policy_unlink(pol, dir);
-> > +			xfrm_policy_bump_rt_genid(net, pol->family);
->
-> Depending on developers to add this every time they unlink a policy is
-> pretty fragile. We can't simply move it inside __xfrm_policy_unlink
-> (at least not in its current form), but we at least need something to
-> prevent us from re-introducing the bug because "oops I forgot" (yeah,
-> sashiko would probably catch it, but ¯\_(ツ)_/¯).
+Signed-off-by: Alessio Belle <alessio.belle@imgtec.com>
+---
+ drivers/gpu/drm/imagination/pvr_device.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Agreed, I tried to keep the patch contained initially (given this is a
-bugfix) but it grew with revisions and now the unlink+bump pattern is
-indeed a hidden contract and is also duplicated all around.
+diff --git a/drivers/gpu/drm/imagination/pvr_device.c b/drivers/gpu/drm/imagination/pvr_device.c
+index 992509d95d28..7a6cdad4ea6b 100644
+--- a/drivers/gpu/drm/imagination/pvr_device.c
++++ b/drivers/gpu/drm/imagination/pvr_device.c
+@@ -518,7 +518,9 @@ MODULE_PARM_DESC(exp_hw_support, "Bypass runtime checks for fully supported GPU
+  * version of the driver.
+  *
+  * @PVR_GPU_UNKNOWN: Cores that are unknown to the driver. These may not even exist.
+- * @PVR_GPU_EXPERIMENTAL: Cores that have experimental support.
++ * @PVR_GPU_EXPERIMENTAL: Cores that have experimental support. This type of support
++ *                        comes with no guarantees: it may be broken, require UAPI,
++ *                        driver and/or firmware updates, and may be removed.
+  * @PVR_GPU_SUPPORTED: Cores that are supported and maintained.
+  */
+ enum pvr_gpu_support_level {
+@@ -560,7 +562,7 @@ pvr_check_gpu_supported(struct pvr_device *pvr_dev,
+ 			return -ENODEV;
+ 		}
+ 
+-		drm_warn(drm_dev, "Running on unsupported hardware; you may encounter bugs!");
++		drm_warn(drm_dev, "Running on hardware with experimental support; you may encounter bugs!");
+ 		break;
+ 
+ 	/* NOTE: This code path may indicate misbehaving hardware. */
 
-> It can be in a separate patch, but then there's a 50/50 chance that it
-> never gets done.
+---
+base-commit: a7ab3246e5632c92a100e7582d08b1b86ba4205d
+change-id: 20261215-exp-hw-support-doc-update-8d6a465c7942
 
-Sure, this also lets me address some of Sashiko's findings.
+Best regards,
+--  
+Alessio Belle <alessio.belle@imgtec.com>
 
-So for v5 my plan is: __xfrm_policy_unlink itself advances the
-generation when it unlinks an output policy, as only output policies
-decide which routes get cached. The IPv4 bump is a plain atomic
-increment, so it stays inline, and the IPv6 one always goes through the
-work item, which can be queued under the policy lock and from the timer.
-Insert does the same for the policy it links. The callers in process
-context then flush the work after dropping the lock, so that IPv6 routes
-are still invalidated by the time they return.
-
-Nicolas, with that, there is nothing left for a caller to choose, so I'd
-rather not add the bool. A caller that forgets to flush the work only
-delays the invalidation until the work runs, as for the timer, instead
-of losing it. I'll state this in the __xfrm_policy_unlink's kdoc.
-
-This also keeps the FIB walk out of xfrm_policy_lock, as Sashiko
-suggested on this version.
-
-> > @@ -4318,6 +4352,10 @@ static void __net_exit xfrm_net_pre_exit(struct net *net)
-> >  	xfrm_policy_flush(net, XFRM_POLICY_TYPE_SUB, false);
-> >  #endif
-> >  	xfrm_policy_flush(net, XFRM_POLICY_TYPE_MAIN, false);
-> > +	/* Before IPv6 goes away. A policy deleted by its timer before the
->
-> I'm not sure what "before IPv6 goes away" means, and why we should
-> care here. It's pretty obvious that we need to disable the work when
-> we kill the netns, but this comment is just confusing.
-
-The work walks the IPv6 FIB, which is freed by IPv6's pernet exit, hence
-disabling the work in pre_exit. But I agree the comment doesn't help so
-I'll drop it.
-
-Thanks for the review!
-
--- 
-Ralf Lici
-Mandelbit Srl
