@@ -1,97 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797306449;
-	b=arKaVDN19lWjGlLgkQpeKrwvwp9IT0rrNTbx9kzHZIXOVvxOGypg9G3n6V0GXO0rS76V
-	 NS9EY0/o8tdjjt05c2e5l9IS+jwt7Gp3GCFuxFX9m1CH6x2dHKO11sSv3CZxAO2STZmwt
-	 C/rRGuGfp+9XK1ONTa4PMtY7DhEcoATwRv6JVG7jT5WF1u4u02OaSd2LVMEA1aB6yKdU+
-	 JJoU4B8TpB06UUnC5xDG1i0u44KpkgHDZHYjRNWawGvVrzLzf2N+V9oVbiBLXJER1+qIX
-	 3RxYd9x1Gn+hb4gZaMaDHffu7ioUhBxI0NbGRNKJudtFPJsY4xcka2a51sYdyRwRUPA==
+	t=1797306560;
+	b=Uo1xROEdThkPRaDW7PQws/N8jA9HCHv4NiRi3Gc4kFKJxrDfdpDqgJ+of+cvoN0aIe/r
+	 E9FQyWHUTJTEI6SmCWsi3/uHyldZgKPm0S3ViBcZ824V0WYeyTx1Vaqt5Vj74gWih0R27
+	 esoT/1/lhx2GaQl6FrrXSFhvgQrioWPFVAKmLrzb9fJSKPWkfTI+ALSco3W6XnpXUiM1r
+	 8oOeiGPPIc0+t+VyCC7djdkK6EXJ+5V+zJ8fszvluowc9SKXY+kTGZ2gWDzRQ2SRb3dBd
+	 5X1mwK8+lfdY9fNdCSJjAxaSpAtR2zRXpH0R0bNB6lNQjpE8a/0zth/jNjF6HRsTJDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797306449;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=UM3/6XZJlXKPR60/SunBjbP8VTbOMnvUay/nk99wCMU=;
-	b=E86cChE2dupKz1DM3zoOBaO3z8Vjg+gT4RaADOrK4eRkEkt+TTFNl3LPXCeRtHJpkGqH
-	 IwKy1rfSVNCIxnlZoq8ZfhR4gMc4Y4GnSD94ko6aKde/sRdLQOR+IM9Jkutc/69d0BBIT
-	 KuHobSDVlqOwqJKYJPnXRe6+V41D6szLSjGVCIq+FO+Aw+3UlTV395+hmYuC6Q7R48jHv
-	 /vfCnG66mFPwvOchUQo5jRj8EJOIbKhdDBhK7k34s5JuIdbKsLte1AOhmBC3+DkqbtFCZ
-	 3kYylJuY7DlH8E0AvPoC8mBlTfqQJm9pI0f/LebZS8s8LJHT/2tBE0DgS+5e/5Z3jBQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797306560;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=Djel1yRWKvzEZFdaaIFTXzzBWUZGk3FZ/Bt1aSiMOmo=;
+	b=IWYTBAQitD/27MhxgH5bszWPgnOBt1UA+HI/GJlZfI7xGPFLUF8nvGdHGvS67XVjTlJl
+	 quh/C6hyntei1QWKkJ3KT40dgWRifsg73x0jSu8W3VY6eOboo5Q7JzZles6qV96BKoIfv
+	 33XWknXZZrBFcgSrO+zhZmgA9BdpIVNH2SC0YjqqgR9fzjrn/XcjTrTHZBcii+5+2cr1I
+	 PMDER7Wg2GJEleDF9Tpn1WcG9lbUX6w2Tm6OZePAOptfnW+Lyx92NL1mKFDkS3o04etAc
+	 BeMFR5mVi9SSijqc/ofAKLx6KmyGj06d/VIIERijGRlY9HaDwYpBKYX93h82KcdadDQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sr5e1qNQ;
-	arc=none smtp.remote-ip=209.85.128.182
-Received: from mail-yw1-f182.google.com (mail-yw1-f182.google.com [209.85.128.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fY4mgXEN;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EAAB606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 03:47:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EAAB606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DC7E606A31D;
+	Tue, 15 Dec 2026 03:49:20 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sr5e1qNQ
-Received: by mail-yw1-f182.google.com with SMTP id 00721157ae682-8b0d126f631so2763377b3.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:47:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797306448; x=1797911248; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=UM3/6XZJlXKPR60/SunBjbP8VTbOMnvUay/nk99wCMU=;
-        b=sr5e1qNQ0bHnC/40rSYkHrjVE0jUFgF6sqNCcIsKL43XMFO1yhskBjYCWiFesH7289
-         XmaPML5VyR1yY49LtrWidfg3WavdSff7nKckNoxPP8jMYWs0L2DUSVM4z8CsblNzw5/i
-         t1Cts/eQdgYy1uPmtU5Y666FN2e5SNjQRMQkFxGbP2nFKFfD7ht7oltvLW9pJhophpEH
-         9Csser0h7Akm9TRR8PsqgfbYkFw+ghBeZsn7ZKt3GNnXJ0KwifybULPKpj58qs6TH4B2
-         iT2wZUmWbB8ld1CMku0KeSTAdi+n12/hGpbvlvgoElAR8RJDVDmuVd9lttNbFbSsKLMc
-         3E2g==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797306448; x=1797911248;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UM3/6XZJlXKPR60/SunBjbP8VTbOMnvUay/nk99wCMU=;
-        b=Y5Guk0kT+xmYEA51i7tirdfAnpTv7BhNXmSMTSjhlbObGQD7gp1eyYfLaheDpjZ8/h
-         WCg+TEpo4LCc8irIlRYspmCGCFv8fLxZgQ4Jiobm3GWMr1sYSLvxVkzMEEM+nazHz+NK
-         iR6mHLYg658/toGwWzsTzYvDK9IpQIwpw15TaqARQbrrNH0WG2Dcc0Tb6pWvxvtfHwGv
-         boPkAUfR6Eai+1H+C9IDcfaprEtCS3KQgsv5INS2bwbwUgQkZv+A3cjN2N4CuW6Rz+Nr
-         2TWJnuxqmgtM6AAgzkQBXsJEk21YIjREZNDNxu9jGMgK99xnlHDxgnYgW5pH3jxQ1tpM
-         Xz2w==
-X-Forwarded-Encrypted: i=1; AL+hErFpNyOT7QDmNHDLhCXU6CJquTC6u7Wnp0DgQ9Ia8hZfaeF54BSer3H3R2uXaNyqJv4fiCyIuFQXs3tey+o=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHBdKm+0nQyI73HI08lF7O8+LXntT5xn6eCxGFC/v2CKJ/lAZCE
-	E2iQVf3E/K/4Dd8HLQfFOudT5Tz/cwIjMjg+DHM6b/f1QYPSFAiRjBro
-X-Gm-Gg: AZFdTZdIZnzXvs/88RUXAfUPHkFYYAj75hgj8yGob+Z1kFxx6Ny3qoXvgbhvPw6N5tT
-	Em4zvUWJM4U81DPemzg/w2iNeEu4oO9+RA4njoZ3ejHMunWeLOPk/5VQQ7conqa7R42Zf62oksn
-	DKUpk7SAuL+XSMjvueNhS1vOYn0QUtPSTGQvvfswvWVWNc+mhpiCDf4qbSPkmvfWPjl0+CPCOfn
-	msikB2G/OI4fWD7ib4NAlMoslyS7KU97D/TgyX2ZqD7dAB13LOuIlTySbMgV0YxCq1l5AmTdCmB
-	3EbIb74m88+Hh9ttw6mrJt3SelayxMf1QnPxrcmuBV2rNcMn/6MfHgyCxInsOt3Z7/D945vSqz3
-	qWa/avhx/IzlthxsDCRKG71yX58+N4ASrJWK+vaGZkvkSCuDYSS++tPNWmnnx5IJ63l5jNir9ux
-	oGUCNhkLmcElmuvChcfKavz4eJaLxk7hHWR6jvIwAfUzSePiYUvVM1VdTZ4RlnKsNIgi59EbYsT
-	hIZWfrrwoxLPpR6J6pIkpa2S+SudicofqBbj0TTyMr3tmPR7X7gchVziJbONzigG7mKe6rcJBFG
-	qwabTjnbYG+3SjRmrtjfZt16TgAYZVBPD6w8C9TBYsZ5kpfpIVvfvAmvwvTSq0mdlpVLX+wnHrF
-	8BSvdsBjlOMi6WVdz5cAKVhNzKxcjnTvMlZL86Mq6j9J1r44GKKcZ0ZyNyImcp9viDpJYrSABD6
-	MJWc7CvVg=
-X-Received: by 2002:a05:690c:c50d:b0:8b3:15c2:24d3 with SMTP id 00721157ae682-8b77793f701mr47834557b3.58.1797306448144;
-        Mon, 14 Dec 2026 19:47:28 -0800 (PST)
-Received: from alsa-dev.int.suenodeluz.com.do ([74.244.193.145])
-        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a843392esm3321437b3.12.2026.12.14.19.47.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 19:47:27 -0800 (PST)
-Date: Mon, 14 Dec 2026 23:47:23 -0400
-From: Frank van de Pol <fvdpol@gmail.com>
-To: Randy Dunlap <rdunlap@infradead.org>
-Cc: tiwai@suse.de, perex@perex.cz, corbet@lwn.net, 
-	khan@linuxfoundation.org, linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v6 01/13] ALSA: jockey3: Add probe skeleton for Reloop
- Jockey 3 DJ controllers
-Message-ID: <o2swjh2xa2alh6p73w6fgqw6lhr2lkoqnzydqyxbs4e7cbke4f@oec4c6gs5vxz>
-References: <20261214182100.412414-1-fvdpol@gmail.com>
- <20261214182100.412414-2-fvdpol@gmail.com>
- <2dba1b7e-794e-4b92-a71e-dd7754ba65c0@infradead.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fY4mgXEN
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id F37B51F00936;
+	Tue, 15 Dec 2026 03:49:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797306560;
+	bh=Djel1yRWKvzEZFdaaIFTXzzBWUZGk3FZ/Bt1aSiMOmo=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=fY4mgXENmAAqnCL6N2LUduqXsdmNsrfVq58+QP6O9yXXPuZFSMH9nvXNxbfbW4t82
+	 8Dbu9Hk8ObZtmnq6ECUnA86I2VbgvqihpghrTIbQnw4xiN5jH75pXiIvEJr3/EKwsz
+	 YU1ZCAmidmIWE7qZpTpPgjUzvY6GUAbTl8ddHEptsBH9PUw3VHrkDpIJCRwXOpPMCJ
+	 4Gp64LrF+j4L8GXLD9pDlWhQdhiHEjO+CkWn45pmO/F9X0IiJ2jww3kqIGQcUjEuwC
+	 nEPekfFWff7Q5QY9rQEBZh1Ir8tRPn4ECat3zLJo5dooc9iQMHTfL7/OgtMGl3Js62
+	 hnHFppMXgPisA==
+Subject: Re: [PATCH net-next v22 07/15] net: dsa: realtek: rtl8365mb: add VLAN
+ 4k/IVL for family D
+From: netdev-bot+sashiko@kernel.org
+To: namiltd@yahoo.com
+Cc: linusw@kernel.org, andrew@lunn.ch, olteanv@gmail.com, kuba@kernel.org,
+ davem@davemloft.net, edumazet@google.com, pabeni@redhat.com,
+ linux@armlinux.org.uk, luizluca@gmail.com, maxime.chevallier@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ alvin.sipraga@analog.com, gusfmora@gmail.com, kuncy7@gmail.com,
+ fabianotassotti@gmail.com, gabonpivovich@gmail.com, contact@c127.dev,
+ o.rempel@pengutronix.de
+Date: Tue, 15 Dec 2026 03:49:18 +0000
+Message-ID: <179730655844.3136.10323497716437365813@kernel.org>
+In-Reply-To: <93918098-e75e-4b3d-814d-34b5ede06189@yahoo.com>
+References: <93918098-e75e-4b3d-814d-34b5ede06189@yahoo.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,39 +67,129 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <2dba1b7e-794e-4b92-a71e-dd7754ba65c0@infradead.org>
 
-On Mon, Dec 14, 2026 at 02:10:53PM -0800, Randy Dunlap wrote:
-> 
-> 
-> On 12/14/26 10:20 AM, Frank van de Pol wrote:
-> > diff --git a/MAINTAINERS b/MAINTAINERS
-> > index 80912177a33aa..7e746de948e27 100644
-> > --- a/MAINTAINERS
-> > +++ b/MAINTAINERS
-> > @@ -23698,6 +23698,13 @@ F:	Documentation/filesystems/relay.rst
-> >  F:	include/linux/relay.h
-> >  F:	kernel/relay.c
-> >  
-> > +RELOOP JOCKEY 3 DJ CONTROLLER DRIVER
-> > +M:	Frank van de Pol <fvdpol@gmail.com>
-> > +L:	linux-sound@vger.kernel.org
-> > +S:	Maintained
-> > +W:	https://github.com/fvdpol/alsa-jockey3
-> > +F:	sound/usb/jockey3/
-> > +
-> >  REGISTER MAP ABSTRACTION
-> >  M:	Mark Brown <broonie@kernel.org>
-> >  L:	linux-kernel@vger.kernel.org
-> 
-> sigh. That entry is not in alphabetical order, but then the one above
-> it is not either. :(
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-Ouch, sorry about that; placed it next to RELAY, but didn't notice that
-RELAY itself is out of order already.  
-Fixed for v7: it now goes between REGISTER MAP ABSTRACTION and REMOTE
-PROCESSOR.
+Low priority / nit picks for your consideration:
 
-Thanks, Frank
+- [Low] The commit message and a new code comment say the recovery path
+  relies on something DSA never does.
+- [Low] Two new comments describe a narrower case for invalidating the
+  cached IVL state than the code implements.
+
+--
+
+net: dsa: realtek: rtl8365mb: add VLAN 4k/IVL for family D
+
+This adds a two-word 4K VLAN table pack/unpack for family D chips. It also
+makes IVL_EN on active entries follow a switch-wide policy derived from the
+ports' VLAN filtering state. Used VIDs are tracked in a bitmap so a toggle
+only rewrites entries in use, followed by an L2 flush, with best-effort
+rollback on errors.
+
+> diff --git a/drivers/net/dsa/realtek/rtl8365mb_vlan.c b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
+> index 566c6bc1449af..e2b97f1239fc6 100644
+> --- a/drivers/net/dsa/realtek/rtl8365mb_vlan.c
+> +++ b/drivers/net/dsa/realtek/rtl8365mb_vlan.c
+
+[ ... ]
+
+> @@ -277,6 +326,179 @@ int rtl8365mb_c_vlan_4k_write(struct realtek_priv *priv,
+
+[ ... ]
+
+> +/* Set IVL_EN of every 4K entry in use to @want_ivl. If the current state is
+> + * known, a failed update is rolled back to it. If it is unknown after an
+> + * earlier rollback failure, leave it invalid on error so a later call retries
+> + * the complete scan. Must be called with &priv->vlan_lock held.
+> + */
+> +static int rtl8365mb_d_vlan_4k_set_ivl(struct dsa_switch *ds, bool want_ivl)
+> +{
+
+[ ... ]
+
+> +	lockdep_assert_held(&priv->vlan_lock);
+> +
+> +	fi = rtl8365mb_get_family_info(priv);
+> +	can_rollback = priv->vlan_4k_ivl_valid;
+
+[Severity: Low]
+
+Is the header comment above accurate? It says the state is left invalid
+only "after an earlier rollback failure". The rollback label, though,
+clears the flag every time, before the rollback is even tried:
+
+rollback:
+	...
+	priv->vlan_4k_ivl_valid = false;
+
+	if (!can_rollback)
+		return ret;
+
+Any failed read, write or flush therefore invalidates the state, even when
+the rollback then restores every entry.
+
+can_rollback comes from that same flag, so the next call runs with
+can_rollback == false. If that second attempt also fails, it returns
+without rolling back. The used 4K entries can then be left with mixed
+IVL_EN values until a later refresh succeeds.
+
+The comment in rtl8365mb_vlan_4k_port_set() uses the same narrower
+wording: "If the cached state is invalid after a rollback failure, use the
+last known state here".
+
+The commit message does say the state is invalidated "even if the table
+rollback succeeds", so that the L2 flush is retried. One flag now covers
+both "table state known" and "L2 flush pending". Could the comments be
+updated? Alternatively, could rollback permission be tracked separately
+from the flush retry?
+
+[ ... ]
+
+> +rollback:
+> +	/* Even a successful table rollback cannot rule out dynamic entries
+> +	 * learned with the temporary IVL/SVL key. Force the next filtering
+> +	 * operation (including DSA's error restore) to rescan the table and
+> +	 * retry the L2 flush instead of accepting the cached state.
+> +	 */
+> +	priv->vlan_4k_ivl_valid = false;
+
+[Severity: Low]
+
+Does DSA's error restore ever call back into the driver after a failure
+here? This comment and the commit message both rely on it:
+
+  Invalidate the state after any failed transition, even if the table
+  rollback succeeds, so DSA's error restore or the next filtering operation
+  rescans all used VIDs and retries the L2 flush. This also removes dynamic
+  entries that may have been learned with the temporary IVL/SVL key.
+
+In dsa_port_vlan_filtering() in net/dsa/port.c, a driver error returns
+right away:
+
+	err = ds->ops->port_vlan_filtering(ds, dp->index, vlan_filtering,
+					   extack);
+	if (err)
+		return err;
+
+The restore: label only runs when dsa_user_manage_vlan_filtering() fails
+after the driver op has succeeded. By then
+rtl8365mb_d_vlan_4k_refresh_ivl() has returned 0 and vlan_4k_ivl_valid is
+true again.
+
+Suppose rtl8365mb_d_vlan_4k_set_ivl() fails on a table access or an
+l2_flush error. The dynamic entries learned under the temporary key are not
+flushed, and nothing calls the driver again. They stay until they age out,
+or until a later real filtering transition reaches refresh_ivl().
+dsa_port_vlan_filtering() returns early when the state does not change, so
+a retry needs an actual transition.
+
+The commit message also says such entries "must not occupy LUT slots".
+
+Should this error path flush the dynamic entries itself? Or should the
+comment and the commit message drop the reference to DSA's error restore?
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/4ed49960-855f-4c31-b009-3ecb9ac7fb5e%40yahoo.com
