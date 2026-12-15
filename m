@@ -1,60 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.79.88.28
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351222;
-	b=T98a9RPDIgT9WDXmxKeg5zQVFIATIqpfEuvZ4r5qBqZFyQ4V7Iu80aXoUnhAHVNj5V1n
-	 yO3CF+FlUW9jU/0Yuk8ggDrZSp5vjs163aJdamelD5VQKoJE9VW8/5efpWrWG6nVEeaJq
-	 MaECg+4b45ZSenCcSxN4A3JYC9CbbtC4pH+hZIXIiuL9RnfLy3Sex9G15/Cdvip7ADUnf
-	 V6YHm7SmVxr106qN5JiyXdYWkZZL7RKPAanptJd467d3O6vfOfrorE5eKkFoFSf1YBCEu
-	 UAPU9ovzKwFlx6lhdgak1K86at4Lu/J0VgBgdXhFKg8b/OkKYWut1wGLLArtULMF6wA==
+	t=1797351225;
+	b=ZMmg6Rul6U65m5B2oYS0ShXo2ftT4nU2jJC5zX58w6jfrHj1X1BNhQwhFRUWb/beAd7W
+	 tnBMHXOmzXk0RX+pOcMv7mRfumcQtpHDlAiI7H9n2YpxGpn8T7msSblZfZx2sa2doxH21
+	 wAtzGV3syuptKqgs3i/98fVc0Nqo5qMGk5Z5YpD8PtkFpIaR75uI9smbxK6+GkqCSk07N
+	 zo2H/oGzGoyxvVVnjHlbef619V54rwynjA+QPaC9Hgo0/k0J+wU2OEY4INZ6/WMgLue6E
+	 uHP57Fyw6Qqgf/hyp9KnVss8RCL0qUyEgAGngFrmx9uwNK1C6aaJuEnDjbR+u78638Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351222;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=JRDdtsZCXeDfRYirGnstUcpKkKP3c7reXr53jOkUrJ0=;
-	b=0Vgh+OfhpZYEoKO4vrFAOLE8bVSaDAPlUdorEBhTuXCX6mPrf2Io7DTH4nmVpC4o2hfd
-	 9qG8+g25FwJ7GNUAefDRGg4eFx6BNwLkYivxCdignpZAMwHVjZqiK0AlU1b427Sv1NAYu
-	 Ep01Wgks/eVPR07P2VZ8styhZQIkXeV+A0dwvcIOsQdTs52BzMFQqM3f750Z8WWI/8swk
-	 NnrS4JlIy8avInwdRF7cECB1m72hvmO9whksq2Cd8WoprdDwp6zaunnICaULxLCxrqKHJ
-	 67f9MS6nZGgHogz5LV+JwRd0A1eDwEEn6mwvbn56MLDgahWFQD9ca6oofhw/WvbvLwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351225;
+	h=DMARC-Filter:DKIM-Filter:DKIM-Signature:Received:From:To:Cc:Subject:
+	 In-Reply-To:References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=thEtJYN1OlmSbmKaUyvZ7oRLZ4omVQSNrB867DptlTA=;
+	b=kkqgTSO930ooHP54PVQUbhvwl/B5vlurQAoEWi03uOIjxPAJGOH3/jDZ8mEntvADOTbe
+	 u4MMZZ+DX4K1ReObVlpzjeOX3/2sGcwvNwopMwVanDFp4IhbcI0vECt9ufxqFtTEHEFAM
+	 cTFSqt5UVZGyFlkQ8DYClf21r141nkozpUuImdY+8RKAoPrkqHaa8pPb6EUxHcuqj66aT
+	 tgQt0Mw6Wu6DKZebLVm0rBvjWO1mTOhPEHAoR3IYjKb/6pbrnsKayseb9RM1so7PQdqLa
+	 oNx8Hlj/Ch0muLfZiHq29ixvQUDn+FwA5o2+fcKneKnkVvlr5C9C4vNJ3D8yfhcDLpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vdfYVKS9;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id CF6DE606A31D;
-	Tue, 15 Dec 2026 16:13:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF6DE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=lwn.net;
+	spf=pass smtp.mailfrom=lwn.net;
+	dkim=pass header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b="XcJC/8vL";
+	arc=none smtp.remote-ip=45.79.88.28
+Received: from ms.lwn.net (ms.lwn.net [45.79.88.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B824606A339;
+	Tue, 15 Dec 2026 16:13:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B824606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lwn.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lwn.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=vdfYVKS9
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 7547A497;
-	Tue, 15 Dec 2026 08:13:38 -0800 (PST)
-Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 251CC3F632;
-	Tue, 15 Dec 2026 08:13:39 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797351221; bh=FVb5e+j1S5UOKei1zvFYIT38m8/KNk9zcIT209uSZ8g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=vdfYVKS9figsWbVp4McWdVXNX6nx5TnEB1C3tf3X5yont39bp2V4JzQ1WPgDByONl
-	 qGxQcAV69nm08vgia/ocMtOe61QaYPk6fHvTaHFe2xh/LkdnyRj3uenDLMRsXr/XDT
-	 uo64cuI68whJG7b3l6Z8gEm0YfkW6udcLZNDtw6E=
-Date: Tue, 15 Dec 2026 16:13:35 +0000
-From: Catalin Marinas <catalin.marinas@arm.com>
-To: Vladimir Murzin <vladimir.murzin@arm.com>
-Cc: Yu Zhao <yuzhao@google.com>, Will Deacon <will@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Ard Biesheuvel <ardb@kernel.org>, Mike Rapoport <rppt@kernel.org>,
-	liulhong617 <liulhong617@gmail.com>,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] arm64: mm: Reserve unmapped sub-page gaps in map_mem()
-Message-ID: <ayFnLzHvpB8I-nyc@arm.com>
-References: <20261211011419.3785272-1-yuzhao@google.com>
- <7908eaf3-e0b9-465d-b0e0-7392c1c6acad@arm.com>
+	dkim=pass (2048-bit key, unprotected) header.d=lwn.net header.i=@lwn.net header.a=rsa-sha256 header.s=20201203 header.b=XcJC/8vL
+DKIM-Filter: OpenDKIM Filter v2.11.0 ms.lwn.net 12F244065D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=lwn.net; s=20201203;
+	t=1797351218; bh=thEtJYN1OlmSbmKaUyvZ7oRLZ4omVQSNrB867DptlTA=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date:From;
+	b=XcJC/8vLm0SHv+RqDKnbAczNmzk5DIi/l8DB/oGKr/mnatAOx8ufJYajVnUXKuOXD
+	 Mz/h+nNAHlZa6tDmn2M0DU4E/6IRKL+MjQVBG90zs3y8uRWgSqILE7HIqss7GQi6Fq
+	 lBKShNe9sXzLW3aBLrJYriP0NgvFVFw0YWs+ecw+tcKO/Rpd8n/v3JDP06uC662cB/
+	 b248shmFpZ9UslzC54587bwUNRtSZrgVVe3bOSFtBhyc0XNMAWzui44d6Ni9YSQtUB
+	 1szvRXFMN8tzhyGkmvlxdyMKCwc9sbkOSlt1p6iVEwCoIwDpM+KQ+tk2zxDmJcJRkU
+	 q0y/LrH/Y/2vw==
+Received: from localhost (unknown [67.162.132.96])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by ms.lwn.net (Postfix) with ESMTPSA id 12F244065D;
+	Tue, 15 Dec 2026 16:13:38 +0000 (UTC)
+From: Jonathan Corbet <corbet@lwn.net>
+To: Weijie Yuan <wy@wyuan.org>
+Cc: Chen-Yu Yeh <chenyou910331@gmail.com>, alexs@kernel.org,
+ dzm91@hust.edu.cn, si.yanteng@linux.dev, linux-doc@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 00/13] docs/zh_TW: process: add translations of 13
+ documents
+In-Reply-To: <ayDeuerOiK5MDg8x@wyuan.org>
+References: <20261123110637.172045-1-chenyou910331@gmail.com>
+ <axFX9FWlnpyuoXUd@wyuan.org> <ax93PbuIcWfS9Y0C@wyuan.org>
+ <87pkv3x3ew.fsf@trenco.lwn.net> <ayDeuerOiK5MDg8x@wyuan.org>
+Date: Tue, 15 Dec 2026 09:13:37 -0700
+Message-ID: <87cxr2v7wu.fsf@trenco.lwn.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,46 +70,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <7908eaf3-e0b9-465d-b0e0-7392c1c6acad@arm.com>
+Content-Type: text/plain
 
-On Mon, Dec 14, 2026 at 01:26:51PM +0000, Vladimir Murzin wrote:
-> On 12/11/26 01:14, Yu Zhao wrote:
-> > Commit 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-map
-> > reserved memory") rounds each memblock range inward to page boundaries
-> > in map_mem(), so that a no-map reserved-memory region that isn't page
-> > aligned doesn't end up in the linear map.
-> > 
-> > However, the sub-page fragments that this leaves unmapped at either end
-> > of a range are still free in memblock. An early memblock allocation can
-> > then return memory that isn't in the linear map, and the kernel faults
-> > on the first access to it. For example, a 128-byte no-map region at
-> > 0xffb87000 on a MediaTek MT8189 board leaves [0xffb87080, 0xffb88000)
-> > unmapped but free, and the kernel crashed early in boot when it zeroed
-> > memory that alloc_reserved_mem_array() got from there. The page
-> > allocator isn't affected, as memblock_free_all() only frees whole pages.
-> > 
-> > Reserve the unmapped fragments in map_mem(), so that memblock doesn't
-> > allocate from them.
-> > 
-> > Fixes: 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-map reserved memory")
-> > Cc: stable@vger.kernel.org # v7.3+
-> > Signed-off-by: Yu Zhao <yuzhao@google.com>
-> 
-> There is another issue with sub-page NOMAP still remains [1] open.
-> 
-> Ard, Mike,
-> 
-> It seems that conversation on [1] ended up without any conclusion, or I've
-> missed something?
-> 
-> [1] https://lore.kernel.org/linux-arm-kernel/20260908162033.74509-1-vladimir.murzin@arm.com/
+Weijie Yuan <wy@wyuan.org> writes:
 
-I'd rather go with Ard's suggestion of rounding outwards in
-memblock_mark_nomap(). IIUC it fixes both this crash and the
-pfn_is_map_memory() problem. With the rounding in place, I think we
-could also revert 7ace06a01efa.
+> On Mon, Dec 14, 2026 at 08:55:35AM -0700, Jonathan Corbet wrote:
+>> Weijie Yuan <wy@wyuan.org> writes:
+>> 
+>> > If nothing else happens, I will send the merged version of these two
+>> > series to Jon by Wednesday at the latest, to avoid getting too close to
+>> > the merge window.
+>> 
+>> It's already too close to the merge window, really; I've already
+>> settled docs-next for this cycle.  
+>
+> Sorry, I was being very unreasonable. I've noticed days ago that
+> docs-next is already frozen, so I definitely should not try to do
+> something before final release. I must have been out of my mind,
+> sorry.
 
--- 
-Catalin
+Please - no need to be so hard on yourself!  You've been doing great
+work pulling this community together, and it is much appreciated.  We
+can work out the details :)
+
+Thanks,
+
+jon
