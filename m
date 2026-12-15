@@ -1,57 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=157.90.84.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344201;
-	b=0YNEOigiFwq9ZxfBZoO1Gf6UzYuDoq5aY24dM6BFef8zsGTv9sXB9+R9ND3FIFaAxHvA
-	 hQVTXNH994AQpNG4jOfvlWiCEVAa0kRwiaS+5HPesAmdmUwaQVvFPJEDGHI0R6XX4Uc6T
-	 69ESIGexydUSfmyTwtZtjwy8GAMiEfDJ5oIemWoCL8sQHYR4Jl+NzgkSbdjttQFQQUTSe
-	 8YrO4jOi7e6nFfg2uu9TiML+9jkBx1A8fv400xKIdsWJwJbXdMqz8tI7njft9hAHwMwDL
-	 pXCtMGdkSsb84jzpUxtThagkr5nz5t87bPlU+Il/eSCegEgZtw1rGaT1aLCV/1Z2KDw==
+	t=1797344220;
+	b=3aHfsarYRWXnIqexO2xvSDOIkLxTMlilJkqXa/iXHBiluHN80xIvHH56BXe47T927XU2
+	 F3GJYRVrSOBAuXhFbJF4HPiB0164CY/6Hn6umyvMTQJ31RTLc0iX7+L2AwfW2uDo30uCS
+	 jeE6HQaa4sujD9BN44vqNhbOnUneqZ7upWZCLROZKfYZXc5VaNc5kVhOeeY9eqYLN3il7
+	 KQVDvV3MVL9s1m1WCFf6Un7yLKlY8px8yO1Yw3ub1FWg5+3fEH9lzgGFrzICuNjOzzBWL
+	 lx62dIfhC/7ES6R9F8aV+xtG2Pgx/0nudFrsfvGjEU6HSifj76pf8kpNASqWrxdZUXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344201;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer;
-	bh=IdK1L3DT1hlTOfZhGA+MZyIGd5CCabWEfwU9oNMVoNM=;
-	b=FS/U1XXJdJXvLPYLox+ZEj5Yn1M2CxfMFfHNlNvTgrpaE2lfWuyp9noHVFQ/5g9VUsvs
-	 1IjqZkBs4DRuR3ZGYhqQcn9hOdzm2IbnLqGN9BSZFnpqA+xgSxr+yfnuRxOyDW+eg7gfP
-	 8d3qw3IPnqTtmrXHT2dO4mc0B7Sphx+gkfT3TJyjqSedaRaBnMDTSM/EVWjrDUgZcBqoF
-	 M1Yvgu0FMs/MtdkIR4ws9pS+G5fyEUiVKb50Ft5qim6fl0Ndc0UZu9SlktUdJKZS1dyCg
-	 blMQ9lPpa4U2P6pCSdqHXiqVRWHIQrY0Qkn0vptpLXCByCoJn7OuFen/mUSHuS39wrQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344220;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=M1c7UN/hnrJQA3vzEEXJ/3IfcXUFghqwE5EHhybxEPA=;
+	b=oPxckASsyENkfmwOHEnw2vwEJMdLofGmXiNmHzPqLYDGXl2xdoUR4okkH76KBL814w7A
+	 KrggHTSgDJOiQsnzRlKSn7CRqs/bOxBIk76DmAQiWBKssZTad04QmLEU/agy6uiio86oG
+	 6evQdYAhaadNOhdjgXORBydcXFK6zAqrIQSVTR/cyLfFIFlGCkVEY8PHP+hK9PKBzb/On
+	 9sM8E98sUHtlQBwY8/B87CEM2tAYsZIdxsNoTCi5ifmUB8wd+O8CxTSQYSjvHybdLkaXn
+	 0cDGiLqv4vSOzaa+YAazMxr7zVq5TZ+nfkwRhfLOCRZLOl04ry4/hIyPtT72R+uP0qg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=tuxedocomputers.com;
-	spf=pass smtp.mailfrom=tuxedocomputers.com;
-	dkim=pass header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=FBmeZ6X0;
-	arc=none smtp.remote-ip=157.90.84.7
-Received: from mail.tuxedocomputers.com (mail.tuxedocomputers.com [157.90.84.7])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EJwlh5L1;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eYgkpcSD;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20E76606A31D;
-	Tue, 15 Dec 2026 14:16:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 20E76606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tuxedocomputers.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxedocomputers.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 70375606A324
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:16:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 70375606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=FBmeZ6X0
-Received: from [127.0.1.1] (business-024-134-105-141.24.134.pools.vodafone-ip.de [24.134.105.141])
-	(Authenticated sender: a.erhardt@tuxedocomputers.com)
-	by mail.tuxedocomputers.com (Postfix) with ESMTPSA id 59AB52FC006C;
-	Tue, 15 Dec 2026 15:16:31 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tuxedocomputers.com;
-	s=default; t=1797344192;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=IdK1L3DT1hlTOfZhGA+MZyIGd5CCabWEfwU9oNMVoNM=;
-	b=FBmeZ6X00LzknT94A4gSJ2ZJ34vzfYg3RBB9jigTv/OBq3+a7AupiGhlAn2CMglLwmhMVh
-	/kJmb+QhXyJGsDiepsetv7kxl2yAyrD6aGUMf/Z6k3Jnmdu6KjNJVbXMMYf5uquZQemqVM
-	gRX9QVq0+sR48WxKi3vPthUMGwNOd80=
-Authentication-Results: mail.tuxedocomputers.com;
-	auth=pass smtp.auth=a.erhardt@tuxedocomputers.com smtp.mailfrom=aer@tuxedocomputers.com
-From: Aaron Erhardt <aer@tuxedocomputers.com>
-Date: Tue, 15 Dec 2026 15:16:30 +0100
-Subject: [PATCH v4] platform/x86/tuxedo: Implement TUXEDO TUXI ACPI TFAN
- via hwmon
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=EJwlh5L1;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=eYgkpcSD
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD1dsk4090967
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:16:57 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	M1c7UN/hnrJQA3vzEEXJ/3IfcXUFghqwE5EHhybxEPA=; b=EJwlh5L1R1eRvImf
+	JdKfLYJ1fwWEp6+ir5kuR4w6Okovya+HdEEgkSRw2vV9LmoIrhSeRJhrh27Q+tCA
+	InTEhbjLihQITcR8QpLzFxm/Nl0sM99R6GAP3ne1AEUof2Jo68VBoQZMVoG+El7z
+	iT1/1oZiodAXJMrsKD9lJgiIzJaVz19Tp2xShL5RWpNOWoIxNLEkM63WIIhGGS/N
+	dI+MCZ99HNhxVl6uzm9oh7/EDhiPnaCUolRzzfLRnfJHbUp+UtB2rbgazoDmSxWY
+	4FZZDKaU34hD0FeD5UCBrWwugxcCRDbqw+nlctu5L90P5iLbky6grnrVGIq3ELEB
+	8NOkmQ==
+Received: from mail-pf1-f197.google.com (mail-pf1-f197.google.com [209.85.210.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjr5sbrxq-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:16:57 +0000 (GMT)
+Received: by mail-pf1-f197.google.com with SMTP id d2e1a72fcca58-8e119cacab1so756809b3a.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:16:56 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797344216; x=1797949016; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=M1c7UN/hnrJQA3vzEEXJ/3IfcXUFghqwE5EHhybxEPA=;
+        b=eYgkpcSD6neI0+z+ySUCA/Sw4pH/TteXAZ2+dpdP8PpnJJToZr6YS0TvaQ4uJJspWk
+         pQPFDVdljs/4GUg6ah5lfGCDdwX5vwmD9Pklkj8EtrS0oTZaHzWmScrqA42dJbNCx6VK
+         OfYp36t+kSsDU9pbkE9s5ESXXbxn1CZ07l7QtDQiB2fA2hf1JMDQxYGWFUconqC9MUyO
+         5eA2tw+QHJ3snS38nHIskXKRAQcKT96V/utKH/TUplmyUUzH4bpoB0omgaQBk9mpa5FT
+         Qmgi1K9cQMebiaCZodRnWwgh22Tv31AaRpNo6sv8Vr6ATpRaihFFGrz3JqNIdB/r3QHR
+         UZcA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797344216; x=1797949016;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=M1c7UN/hnrJQA3vzEEXJ/3IfcXUFghqwE5EHhybxEPA=;
+        b=bqqBefRlCRAkMHew5cLpcwpGK3dMeuwKPjUrzYm7kqUUxImGUiQavV2/wmCXO0wkd6
+         DZSfO0xLbf4yftDONlt0Et4V635N+k/BWznDXxhgsqCC2tgGWbUy3Nb2R40fsA+bl9M+
+         uSnJNs1/LAKZDkW1s+Iw/KSXOtTxW/3M1/kPc7D8evH2gFiTHb2ksOtdNelDnWXTdiqq
+         Tf68Zepajfhpn5hpoovbny92Gz6rJbrqHONLdrmQPaPpIkADzTTApFyRIxVp4OR9BbOV
+         gjiysgB/qMZ0G28+OhPbjBN0xQipVRtg+w3vbyijRJ4XnGKVJadxqKU+sdg1tiVLvNFk
+         oOcw==
+X-Forwarded-Encrypted: i=1; AL+hErGQZQfF917ilyXJR9mJqdktEWjUhmcxe5xhbroOidB/Sq5A9JX2v9gdkTnNW2sc7h5xk1I9qH4oF3kPO90=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHbruikJRMJvCn4MAgF1/zXQZ2eadBY0fbu4ZuxXWnGnlsfBx1G
+	dtQqgqwL2h57BTpLu5uuJI3IxpMJ79TJKf7Qkl0Y8bVV6ddunGmXiKb9hl+xyBhfmYVGx336e1b
+	HCHnvMci4CmIlIoYTexM7s78xm1VHHLUkuh9/0bQtER5R4KFh94vP90G/Xkc9DihiW44=
+X-Gm-Gg: AZFdTZe5dp6+8A9r6G/ZaCD80PDXVaMYzWk260G+HUNVVNqWsTA8vqXHPW2C651eFXw
+	vt2xbpUXUXFS+or0++NBkigOVeqv94gx8cgeIsIcNYtAALFbloCRw4iPUUBqpPzO6BfK4J+oSOc
+	sA03BDTHG27tJEWzB25PmPAH8gCn1kkt7OeW5lD4iHcbDDWpYrdJFKzu2+7qVv2JJAU35X7TM5g
+	+HY5/GKumxV30KTPCUaONYxmqv+TfvxwcKm9eiApBGhXniwurPdZYKMIulMCdAZF7MgqkQ8GemS
+	lKP/WvcVNg7zj/V1A4Ksc+GCL/LkD6XMd3snsv1Kh50wL46L+twqMr39OmPA4GxhWGQy8egn5uG
+	hILEnHFONpxV3UDL+db75oPMKMqsJbOJZ4e+hLGnrd2/FosQ0LIeOwAYzW8SchYtVdalmNsfXOs
+	vY
+X-Received: by 2002:a05:6a00:340c:b0:8e2:1ff5:1314 with SMTP id d2e1a72fcca58-8e9e9fe25e2mr7810863b3a.28.1797344216065;
+        Tue, 15 Dec 2026 06:16:56 -0800 (PST)
+X-Received: by 2002:a05:6a00:340c:b0:8e2:1ff5:1314 with SMTP id d2e1a72fcca58-8e9e9fe25e2mr7810827b3a.28.1797344215474;
+        Tue, 15 Dec 2026 06:16:55 -0800 (PST)
+Received: from [10.206.111.19] ([202.46.23.25])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8f01bef44e6sm516907b3a.9.2026.12.15.06.16.50
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 06:16:55 -0800 (PST)
+Message-ID: <612231c3-3640-4bb3-8831-1a98a460447e@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 19:46:48 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,861 +116,396 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 3/3] media: qcom: camss: Add support for Hawi
+To: Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>,
+        Bryan O'Donoghue <bod@kernel.org>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>
+Cc: Suresh Vankadara <svankada@qti.qualcomm.com>,
+        Vikram Sharma <vikram.sharma@oss.qualcomm.com>,
+        linux-media@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261203-hawi-camss-v6-0-6a30cc09a064@oss.qualcomm.com>
+ <20261203-hawi-camss-v6-3-6a30cc09a064@oss.qualcomm.com>
+ <484b9219-da7c-4808-a543-1457dc84b4ad@oss.qualcomm.com>
+Content-Language: en-US
+From: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+In-Reply-To: <484b9219-da7c-4808-a543-1457dc84b4ad@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261215-b4-tuxi-v4-1-3d280240ef4c@tuxedocomputers.com>
-X-B4-Tracking: v=1; b=H4sIAL1LIWsC/yXMSwqAIBSF4a3EHSeoaEFbiQZpt7oNKnxEIO49q
- +EH/zkJPDpCD12VwOFFno69QNUV2HXcF2Q0FYPkshFScGYUC/Emxs2sRWuF1i2HUp8OZ7q/p37
- 47aPZ0IZ3Djk/icDHoGsAAAA=
-X-Change-ID: 20261210-b4-tuxi-0bf517c15570
-To: Werner Sembach <wse@tuxedocomputers.com>, 
- Hans de Goede <hansg@kernel.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Guenter Roeck <linux@roeck-us.net>
-Cc: linux-kernel@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
- linux-hwmon@vger.kernel.org, Aaron Erhardt <aer@tuxedocomputers.com>
-X-Mailer: b4 0.16.0
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1NiBTYWx0ZWRfX+GYFd/FDkjo2
+ 7qboZI+4UIzZxUd4cSQNTfX/pyhzVSGkDo8anvwvTWn1NCD3YGBk1AUFDKoXTXKEYuTzoUUmmNn
+ slCoJGkZg5+yZMY66kl40rR2gLur0Ns=
+X-Proofpoint-GUID: 9wQBWWmaDaiT6czkCZ3EPZSwXIKrV2Qx
+X-Authority-Analysis: v=2.4 cv=N8S8hG9B c=1 sm=1 tr=0 ts=6b214bd9 cx=c_pps
+ a=rEQLjTOiSrHUhVqRoksmgQ==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=tTyydk7Zz_FBNzDmDagA:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=2VI0MkxyNR6bbpdq8BZq:22
+X-Proofpoint-ORIG-GUID: 9wQBWWmaDaiT6czkCZ3EPZSwXIKrV2Qx
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1NiBTYWx0ZWRfX3F6Ute9Ft0lS
+ 415tpHMYDhEAGWAdlODdSqZkWDvv3NVrOuOM9SWwX3iw/3yq9aqCRI8PEmzbN83VwWVrVE8+ubr
+ tVmUmm6Nar3zgm7EH6DK4HXbqtEKvSDZ7gonTEVJUT9yhszlrfmcdl62aSg+BYcqryCmzIS0OV9
+ PuOF/gkdoIbe3kmcXHYUKyMWcDML0M0CzfPKy6ZXL2VICOJUMtRmPwZcFOWWewsBqwycyjBN58U
+ wOEOCKmQss1X7c6V52GZHQTrPTu+1GvE1wNr6byVRItcNhJ1lDNQxADuAl5gi7HDZShH3i/2D2c
+ uj82aWN6Axv+BHLBcv/N2io6foc9GRoJZdWvK9v4rtq2yhKZHTbcx320rLAebvG/oL+1HC5bz6p
+ 9fSk8pQs0MvncWAsw32uSK2mMpau3l3Im6XoWxSTZ9yCwkmvqW86Eknu7nBTyN+iMIhlaY/z5m5
+ 9Uz5Nmom6yNN/8TXD/g==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 impostorscore=0
+ lowpriorityscore=0 bulkscore=0 malwarescore=0 spamscore=0 priorityscore=1501
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150056
 
-The TUXEDO Sirius 16 Gen1 & Gen2 have the custom TUXEDO Interface (TUXI)
-ACPI interface which currently consists of the TFAN device. This has
-ACPI functions to control the built-in fans and monitor fan speeds and
-CPU and GPU temperature.
+Hi Vijay,
 
-This driver implements this TFAN device via the hwmon subsystem with an
-added temperature check that ensures a minimum fanspeed at certain
-temperatures. This allows userspace controlled, but hardware safe,
-custom fan curves.
+On 08-12-2026 09:00, Vijay Kumar Tumati wrote:
+> 
+> 
+> On 12/3/2026 12:17 AM, Nihal Kumar Gupta wrote:
+>> From: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
+>>
+>> Add CAMSS support for the Hawi SoC. The CSIPHY resource table is reused
+>> from Kaanapali and the TPG table from X1E80100.
+>>
+>> Hawi calls its front-end blocks TFEs (Thin Front Ends), but the VFE 1190
+>> driver keeps the VFE naming for consistency. The common CPAS clocks are
+>> managed as PM clocks of the CAMSS resources rather than per-VFE clocks.
+>>
+>> CSID 1190 splits RUP and AUP updates into separate registers committed
+>> through a SET register, so the driver provides separate reg_update and
+>> addr_update operations, and VFE 1190 wires up addr_update. The SOF and
+>> EOF INFO bits are also defined.
+>>
+>> Signed-off-by: Hangxiang Ma <hangxiang.ma@oss.qualcomm.com>
+>> Co-developed-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+>> Signed-off-by: Nihal Kumar Gupta <nihal.gupta@oss.qualcomm.com>
+>> ---
+>>   drivers/media/platform/qcom/camss/Makefile         |   2 +
+>>   .../media/platform/qcom/camss/camss-csid-1190.c    | 417 +++++++++++++++++++++
+>>   drivers/media/platform/qcom/camss/camss-csid.h     |   1 +
+>>   drivers/media/platform/qcom/camss/camss-vfe-1190.c | 217 +++++++++++
+>>   drivers/media/platform/qcom/camss/camss-vfe.c      |   1 +
+>>   drivers/media/platform/qcom/camss/camss-vfe.h      |   1 +
+>>   drivers/media/platform/qcom/camss/camss.c          | 233 ++++++++++++
+>>   drivers/media/platform/qcom/camss/camss.h          |   1 +
+>>   8 files changed, 873 insertions(+)
+>>
+>> diff --git a/drivers/media/platform/qcom/camss/Makefile b/drivers/media/platform/qcom/camss/Makefile
+>> index 42a14e8fe1b7f28ba5ffcbe59769093b08db4d6b..e48df14933fa0e2b1910de5e68bec0b5c57dd1b2 100644
+>> --- a/drivers/media/platform/qcom/camss/Makefile
+>> +++ b/drivers/media/platform/qcom/camss/Makefile
+>> @@ -9,6 +9,7 @@ qcom-camss-objs += \
+>>           camss-csid-340.o \
+>>           camss-csid-680.o \
+>>           camss-csid-1080.o \
+>> +        camss-csid-1190.o \
+>>           camss-csid-gen2.o \
+>>           camss-csid-gen3.o \
+>>           camss-csiphy.o \
+>> @@ -27,6 +28,7 @@ qcom-camss-objs += \
+>>           camss-vfe-480.o \
+>>           camss-vfe-680.o \
+>>           camss-vfe-1080.o \
+>> +        camss-vfe-1190.o \
+>>           camss-vfe-gen1.o \
+>>           camss-vfe-gen3.o \
+>>           camss-vfe-vbif.o \
 
-Co-developed-by: Werner Sembach <wse@tuxedocomputers.com>
-Signed-off-by: Werner Sembach <wse@tuxedocomputers.com>
-Signed-off-by: Aaron Erhardt <aer@tuxedocomputers.com>
----
-v4:
-- Use platform_driver instead of acpi_driver
-- Rework safeguard and HWMON interface
-- Simplify ACPI handling
-- Added locking
-- Fix several style nits
+...
+>>   +static const struct camss_subdev_resources vfe_res_hawi[] = {
+>> +    /* VFE0 - TFE Full */
+>> +    {
+>> +        .clock = { "vfe0_fast_ahb", "vfe0", "cpas_vfe0",
+>> +               "camnoc_rt_axi", "camnoc_nrt_axi", "qdss_debug_xo",
+>> +               "cpas_mnoc_hf", "cpas_mnoc_sf" },
+>> +        .clock_rate = { { 0 },
+>> +                { 238200000, 397000000, 440000000, 480000000,
+>> +                  630000000, 750000000, 833000000 },
+>> +                { 0 },
+>> +                { 171428571, 240000000, 300000000, 400000000,
+>> +                  480000000, 600000000 },
+>> +                { 0 },
+>> +                { 0 },
+>> +                { 0 },
+>> +                { 0 } },
+>> +        .reg = { "vfe0" },
+>> +        .interrupt = { "vfe0" },
+>> +        .vfe = {
+>> +            .line_num = 3,
+>> +            .has_pd = true,
+>> +            .pd_name = "ife0",
+>> +            .hw_ops = &vfe_ops_1190,
+>> +            .formats_rdi = &vfe_formats_rdi_845,
+>> +            .formats_pix = &vfe_formats_pix_845
+>> +        }
+>> +    },
+>> +    /* VFE1 - TFE Full */
+>> +    {
+>> +        .clock = { "vfe1_fast_ahb", "vfe1", "cpas_vfe1",
+>> +               "camnoc_rt_axi", "camnoc_nrt_axi", "qdss_debug_xo",
+>> +               "cpas_mnoc_hf", "cpas_mnoc_sf" },
+>> +        .clock_rate = { { 0 },
+>> +                { 238200000, 397000000, 440000000, 480000000,
+>> +                  630000000, 750000000, 833000000 },
+>> +                { 0 },
+>> +                { 171428571, 240000000, 300000000, 400000000,
+>> +                  480000000, 600000000 },
+>> +                { 0 },
+>> +                { 0 },
+>> +                { 0 },
+>> +                { 0 } },
+>> +        .reg = { "vfe1" },
+>> +        .interrupt = { "vfe1" },
+>> +        .vfe = {
+>> +            .line_num = 3,
+>> +            .has_pd = true,
+>> +            .pd_name = "ife1",
+>> +            .hw_ops = &vfe_ops_1190,
+>> +            .formats_rdi = &vfe_formats_rdi_845,
+>> +            .formats_pix = &vfe_formats_pix_845
+>> +        }
+>> +    },
+>> +    /* VFE2 - TFE Full */
+>> +    {
+>> +        .clock = { "vfe2_fast_ahb", "vfe2", "cpas_vfe2",
+>> +               "camnoc_rt_axi", "camnoc_nrt_axi", "qdss_debug_xo",
+>> +               "cpas_mnoc_hf", "cpas_mnoc_sf" },
+>> +        .clock_rate = { { 0 },
+>> +                { 238200000, 397000000, 440000000, 480000000,
+>> +                  630000000, 750000000, 833000000 },
+>> +                { 0 },
+>> +                { 171428571, 240000000, 300000000, 400000000,
+>> +                  480000000, 600000000 },
+>> +                { 0 },
+>> +                { 0 },
+>> +                { 0 },
+>> +                { 0 } },
+>> +        .reg = { "vfe2" },
+>> +        .interrupt = { "vfe2" },
+>> +        .vfe = {
+>> +            .line_num = 3,
+>> +            .has_pd = true,
+>> +            .pd_name = "ife2",
+>> +            .hw_ops = &vfe_ops_1190,
+>> +            .formats_rdi = &vfe_formats_rdi_845,
+>> +            .formats_pix = &vfe_formats_pix_845
+>> +        }
+>> +    },
+>> +    /* VFE3 - IFE Lite */
+>> +    {
+>> +        .clock = { "vfe_lite_ahb", "vfe_lite", "cpas_vfe_lite",
+>> +               "camnoc_rt_axi", "camnoc_nrt_axi", "qdss_debug_xo",
+>> +               "cpas_mnoc_hf", "cpas_mnoc_sf" },
+>> +        .clock_rate = { { 0 },
+>> +                { 200000000, 400000000, 480000000 },
+>> +                { 0 },
+>> +                { 171428571, 240000000, 300000000, 400000000,
+>> +                  480000000, 600000000 },
+>> +                { 0 },
+>> +                { 0 },
+>> +                { 0 },
+>> +                { 0 } },
+>> +        .reg = { "vfe_lite0" },
+>> +        .interrupt = { "vfe_lite0" },
+>> +        .vfe = {
+>> +            .line_num = 3,
+>> +            .is_lite = true,
+>> +            .hw_ops = &vfe_ops_1190,
+>> +            .formats_rdi = &vfe_formats_rdi_845,
+>> +            .formats_pix = &vfe_formats_pix_845
+>> +        }
+>> +    },
+>> +    /* VFE4 - IFE Lite */
+>> +    {
+>> +        .clock = { "vfe_lite_ahb", "vfe_lite", "cpas_vfe_lite",
+>> +               "camnoc_rt_axi", "camnoc_nrt_axi", "qdss_debug_xo",
+>> +               "cpas_mnoc_hf", "cpas_mnoc_sf" },
+>> +        .clock_rate = { { 0 },
+>> +                { 200000000, 400000000, 480000000 },
+>> +                { 0 },
+>> +                { 171428571, 240000000, 300000000, 400000000,
+>> +                  480000000, 600000000 },
+>> +                { 0 },
+>> +                { 0 },
+>> +                { 0 },
+>> +                { 0 } },
+>> +        .reg = { "vfe_lite1" },
+>> +        .interrupt = { "vfe_lite1" },
+>> +        .vfe = {
+>> +            .line_num = 3,
+>> +            .is_lite = true,
+>> +            .hw_ops = &vfe_ops_1190,
+>> +            .formats_rdi = &vfe_formats_rdi_845,
+>> +            .formats_pix = &vfe_formats_pix_845
+>> +        }
+>> +    },
+>> +};
+>> +
+>> +static const struct camss_subdev_resources csid_res_hawi[] = {
+>> +    /* CSID0 */
+>> +    {
+>> +        .clock = { "csid", "csiphy_rx" },
+>> +        .clock_rate = { { 200000000, 300000000, 480000000 },
+>> +                { 200000000, 300000000, 480000000 } },
+> Just realized in a different context, we don't seem to be really scaling this clock in camss-csid.c. It only does for specific clock names ("csi0"–"csi3").
+> Also, once we fix that, we may need to handle the shared nature of the CSID clock using the changes similar to what have been done in
+> https://lore.kernel.org/all/20261028132403.3505037-5-atanas.filipov@oss.qualcomm.com/
+> This is a pre-existing issue on other chipsets with the "csid" clock name, not introduced here. Not blocking, but worth a follow-up fix.
 
-v3:
-- Coding style fixes
-- Add cover letter
+Patch 2 already covers this for Hawi.
 
-v2:
-- Coding style fixes
-- Different safeguard values
----
- drivers/platform/x86/tuxedo/Kconfig          |   1 +
- drivers/platform/x86/tuxedo/Makefile         |   1 +
- drivers/platform/x86/tuxedo/nbxx/Kconfig     |  15 +
- drivers/platform/x86/tuxedo/nbxx/Makefile    |   4 +
- drivers/platform/x86/tuxedo/nbxx/acpi_tuxi.c | 743 +++++++++++++++++++++++++++
- 5 files changed, 764 insertions(+)
+The CSID clocks are matched as link-rate dependent clocks: the core clock via
+the "csid" suffix and the RX clock via the "phy_rx" suffix. Both go through
+csid_match_scaled_clock_name().
 
-diff --git a/drivers/platform/x86/tuxedo/Kconfig b/drivers/platform/x86/tuxedo/Kconfig
-index 80be0947dddc..3d4da9d9628f 100644
---- a/drivers/platform/x86/tuxedo/Kconfig
-+++ b/drivers/platform/x86/tuxedo/Kconfig
-@@ -6,3 +6,4 @@
- #
- 
- source "drivers/platform/x86/tuxedo/nb04/Kconfig"
-+source "drivers/platform/x86/tuxedo/nbxx/Kconfig"
-diff --git a/drivers/platform/x86/tuxedo/Makefile b/drivers/platform/x86/tuxedo/Makefile
-index 0afe0d0f455e..28325096bd20 100644
---- a/drivers/platform/x86/tuxedo/Makefile
-+++ b/drivers/platform/x86/tuxedo/Makefile
-@@ -6,3 +6,4 @@
- #
- 
- obj-y	+= nb04/
-+obj-y	+= nbxx/
-diff --git a/drivers/platform/x86/tuxedo/nbxx/Kconfig b/drivers/platform/x86/tuxedo/nbxx/Kconfig
-new file mode 100644
-index 000000000000..4d0c4967674a
---- /dev/null
-+++ b/drivers/platform/x86/tuxedo/nbxx/Kconfig
-@@ -0,0 +1,15 @@
-+# SPDX-License-Identifier: GPL-2.0-or-later
-+#
-+# TUXEDO TUXI PLATFORM DRIVERS
-+#
-+
-+config TUXEDO_NBXX_ACPI_TUXI
-+	tristate "TUXEDO TUXI ACPI HWMON Driver"
-+	depends on ACPI
-+	depends on HWMON
-+	help
-+	  This driver implements the TUXI ACPI interface found on
-+	  some TUXEDO notebooks and exposes fan control to
-+	  userspace via HWMON.
-+
-+	  When compiled as a module it will be called tuxedo_nbxx_acpi_tuxi.
-diff --git a/drivers/platform/x86/tuxedo/nbxx/Makefile b/drivers/platform/x86/tuxedo/nbxx/Makefile
-new file mode 100644
-index 000000000000..a56b8c742978
---- /dev/null
-+++ b/drivers/platform/x86/tuxedo/nbxx/Makefile
-@@ -0,0 +1,4 @@
-+# SPDX-License-Identifier: GPL-2.0-or-later
-+
-+tuxedo_nbxx_acpi_tuxi-y			:= acpi_tuxi.o
-+obj-$(CONFIG_TUXEDO_NBXX_ACPI_TUXI)	+= tuxedo_nbxx_acpi_tuxi.o
-diff --git a/drivers/platform/x86/tuxedo/nbxx/acpi_tuxi.c b/drivers/platform/x86/tuxedo/nbxx/acpi_tuxi.c
-new file mode 100644
-index 000000000000..6a9a2edc9e11
---- /dev/null
-+++ b/drivers/platform/x86/tuxedo/nbxx/acpi_tuxi.c
-@@ -0,0 +1,743 @@
-+// SPDX-License-Identifier: GPL-2.0-or-later
-+/*
-+ * This driver implements the ACPI TUXI device found on some TUXEDO notebooks.
-+ *
-+ * For the most part, the driver simply maps HWMON to the TUXI ACPI interface.
-+ * However, there are three caveats:
-+ * 1. pwmN_enable can only be set to 1 (manual) or 2 (auto).
-+ * 2. pwmN_enable is only writable for pwm1 and changes the value for all
-+ *    devices. This is because TUXI only allows dis-/enabling of fan modes
-+ *    globally.
-+ * 3. A background worker makes sure that userspace cannot damage hardware by
-+ *    writing low pwm duty cycles at high temperatures. This periodic safeguard
-+ *    makes sure that a minimal pwm duty cycle is applied for high temperatures.
-+ *
-+ * Copyright (C) 2024-2025 Werner Sembach <wse@tuxedocomputers.com>
-+ * Copyright (C) 2026 Aaron Erhardt <aer@tuxedocomputers.com>
-+ */
-+
-+#include <linux/acpi.h>
-+#include <linux/array_size.h>
-+#include <linux/cleanup.h>
-+#include <linux/container_of.h>
-+#include <linux/delay.h>
-+#include <linux/dev_printk.h>
-+#include <linux/device/devres.h>
-+#include <linux/devm-helpers.h>
-+#include <linux/hwmon.h>
-+#include <linux/init.h>
-+#include <linux/jiffies.h>
-+#include <linux/limits.h>
-+#include <linux/minmax.h>
-+#include <linux/module.h>
-+#include <linux/mutex.h>
-+#include <linux/platform_device.h>
-+#include <linux/pm.h>
-+#include <linux/types.h>
-+#include <linux/units.h>
-+#include <linux/workqueue.h>
-+
-+#define TUXI_SAFEGUARD_PERIOD		1000	/* 1s */
-+#define TUXI_PWM_FAN_ON_MIN_SPEED	0x40	/* ~25% */
-+
-+/* If this is increased, new lines must be added to tuxi_hwmcinfo below. */
-+#define TUXI_MAX_FAN_COUNT		8
-+
-+#define TUXI_ACPI_RESOURCE_ID		"TUXI0000"
-+#define TUXI_TFAN_HANDLE_PATH		"TFAN"
-+
-+static const struct acpi_device_id tuxi_acpi_device_ids[] = {
-+	{ TUXI_ACPI_RESOURCE_ID, 0 },
-+	{ },
-+};
-+MODULE_DEVICE_TABLE(acpi, tuxi_acpi_device_ids);
-+
-+enum tuxi_tfan_fan_type {
-+	TUXI_TFAN_FAN_TYPE_GENERAL	= 0,
-+	TUXI_TFAN_FAN_TYPE_CPU		= 1,
-+	TUXI_TFAN_FAN_TYPE_GPU		= 2,
-+};
-+
-+#define TUXI_TFAN_FAN_MODE_AUTO		0
-+#define TUXI_TFAN_FAN_MODE_MANUAL	1
-+
-+/*
-+ * Set fan speed target
-+ *
-+ * Set a specific fan speed (needs manual mode)
-+ *
-+ * Arg0: Fan index
-+ * Arg1: Fan speed as a fraction of maximum speed (0-255)
-+ */
-+#define TUXI_TFAN_METHOD_SET_FAN_SPEED	"SSPD"
-+
-+/*
-+ * Get fan speed target
-+ *
-+ * Arg0: Fan index
-+ * Returns: Current fan speed target a fraction of maximum speed (0-255)
-+ */
-+#define TUXI_TFAN_METHOD_GET_FAN_SPEED	"GSPD"
-+
-+/*
-+ * Get fans count
-+ *
-+ * Returns: Number of individually controllable fans
-+ */
-+#define TUXI_TFAN_METHOD_GET_FAN_COUNT	"GCNT"
-+
-+/*
-+ * Set fans mode
-+ *
-+ * Arg0: 0 = auto, 1 = manual
-+ */
-+#define TUXI_TFAN_METHOD_SET_FAN_MODE	"SMOD"
-+
-+/*
-+ * Get fans mode
-+ *
-+ * Returns: 0 = auto, 1 = manual
-+ */
-+#define TUXI_TFAN_METHOD_GET_FAN_MODE	"GMOD"
-+
-+/*
-+ * Get fan type/what the fan is pointed at
-+ *
-+ * Arg0: Fan index
-+ * Returns: 0 = general, 1 = CPU, 2 = GPU
-+ */
-+#define TUXI_TFAN_METHOD_GET_FAN_TYPE	"GTYP"
-+
-+static const char *const tuxi_fan_type_labels[] = {
-+	"general",
-+	"cpu",
-+	"gpu"
-+};
-+
-+/*
-+ * Get fan temperature/temperature of what the fan is pointed at
-+ *
-+ * Arg0: Fan index
-+ * Returns: Temperature sensor value in decikelvin (offset to celsius is 273°C)
-+ */
-+#define TUXI_TFAN_METHOD_GET_FAN_TEMP	"GTMP"
-+
-+/*
-+ * Get actual fan speed in RPM
-+ *
-+ * Arg0: Fan index
-+ * Returns: Speed sensor value in revolutions per minute
-+ */
-+#define TUXI_TFAN_METHOD_GET_FAN_RPM	"GRPM"
-+
-+struct tuxi_drv_data {
-+	struct device *dev;
-+	acpi_handle tfan_handle;
-+	struct mutex safeguard_lock;		/* Serialize races of the safeguard with hwmon */
-+	struct delayed_work sg_work;		/* Safeguard work */
-+	u8 fan_count;
-+	const char *fan_types[TUXI_MAX_FAN_COUNT];
-+	bool fan_mode_is_manual;		/* Global TUXI fan state: Auto = 0, Manual = 1 */
-+	u8 req_duty[TUXI_MAX_FAN_COUNT];	/* Requested by user */
-+	u8 curr_duty[TUXI_MAX_FAN_COUNT];	/* Applied by driver */
-+	u8 min_duty[TUXI_MAX_FAN_COUNT];	/* Limit based on temperature reading */
-+};
-+
-+/* ACPI abstractions */
-+
-+static int tuxi_eval_int(acpi_handle handle, acpi_string pathname, u64 *params,
-+			 u32 param_count, long long *retval)
-+{
-+	struct acpi_object_list arguments;
-+	union acpi_object obj[2];
-+	long long data = 0;
-+	acpi_status status;
-+	int i;
-+
-+	if (param_count > 2)
-+		return -EINVAL;
-+
-+	for (i = 0; i < param_count; i++) {
-+		obj[i].type = ACPI_TYPE_INTEGER;
-+		obj[i].integer.value = params[i];
-+	}
-+
-+	arguments.count = param_count;
-+	arguments.pointer = obj;
-+	status = acpi_evaluate_integer(handle, pathname, &arguments, (unsigned long long *)&data);
-+
-+	if (ACPI_FAILURE(status))
-+		return -EIO;
-+
-+	/* TUXI uses Ones as error code */
-+	if (data == -1)
-+		return -EIO;
-+
-+	if (retval)
-+		*retval = data;
-+
-+	return 0;
-+}
-+
-+static int tuxi_eval_get(struct tuxi_drv_data *data, acpi_string method, long long *retval)
-+{
-+	return tuxi_eval_int(data->tfan_handle, method, NULL, 0, retval);
-+}
-+
-+static int tuxi_eval_get_1(struct tuxi_drv_data *data, acpi_string method, u64 arg,
-+			   long long *retval)
-+{
-+	u64 args[1] = { arg };
-+
-+	return tuxi_eval_int(data->tfan_handle, method, args, ARRAY_SIZE(args), retval);
-+}
-+
-+static int tuxi_eval_set_1(struct tuxi_drv_data *data, acpi_string method, u64 arg)
-+{
-+	return tuxi_eval_get_1(data, method, arg, NULL);
-+}
-+
-+static int tuxi_eval_set_2(struct tuxi_drv_data *data, acpi_string method, u64 arg1, u64 arg2)
-+{
-+	u64 args[2] = { arg1, arg2 };
-+
-+	return tuxi_eval_int(data->tfan_handle, method, args, ARRAY_SIZE(args), NULL);
-+}
-+
-+/* Hardware safeguard */
-+
-+struct tuxi_temp_limit {
-+	long temp;	/* Temperature in Millicelsius */
-+	u8 min_duty;	/* Duty cycle [0-255] */
-+};
-+
-+/*
-+ * The thermal limit of any TUXI device is around 100°C,
-+ * so ramp up the fan to max when passing 90°C.
-+ * This policy is somewhat arbitrary, but necessary to
-+ * protect the hardware of existing TUXI devices.
-+ */
-+static const struct tuxi_temp_limit temp_limits[] = {
-+	{ 70000, 0x4d }, /* ~30% */
-+	{ 80000, 0x80 }, /* ~50% */
-+	{ 90000, 0xff }, /* 100% */
-+};
-+
-+/* This function requires a lock on safeguard_lock. */
-+static int tuxi_sg_write_duty(struct tuxi_drv_data *data, int channel, u8 duty, bool force)
-+{
-+	u8 min_duty, new_duty;
-+	int ret;
-+
-+	/*
-+	 * The heat pipe across the VRMs is shared between both fans and
-+	 * the VRMs are the most likely to go up in smoke. So it's better
-+	 * to apply the minimum fan speed to all fans if either CPU or
-+	 * GPU is working hard.
-+	 */
-+	min_duty = max_array(data->min_duty, data->fan_count);
-+	if (min_duty)
-+		new_duty = max(min_duty, duty);
-+	else if (duty < TUXI_PWM_FAN_ON_MIN_SPEED / 2)
-+		new_duty = 0;
-+	else if (duty < TUXI_PWM_FAN_ON_MIN_SPEED)
-+		new_duty = TUXI_PWM_FAN_ON_MIN_SPEED;
-+	else
-+		new_duty = duty;
-+
-+	if (force || new_duty != data->curr_duty[channel]) {
-+		ret = tuxi_eval_set_2(data, TUXI_TFAN_METHOD_SET_FAN_SPEED,
-+				      channel, new_duty);
-+		if (ret)
-+			return ret;
-+	}
-+
-+	data->curr_duty[channel] = new_duty;
-+	return 0;
-+}
-+
-+/* Match temperature with limits. */
-+static long tuxi_sg_temp_to_duty(long temp)
-+{
-+	int i;
-+
-+	for (i = 0; i < ARRAY_SIZE(temp_limits); i++)
-+		if (temp_limits[i].temp > temp)
-+			break;
-+
-+	if (i)
-+		return temp_limits[i - 1].min_duty;
-+
-+	return 0;
-+}
-+
-+/* This function requires a lock on safeguard_lock. */
-+static void tuxi_sg_calc_min_duty(struct tuxi_drv_data *data)
-+{
-+	u8 new_duty, hold_duty;
-+	int i, ret;
-+	long temp;
-+	long long retval;
-+
-+	for (i = 0; i < data->fan_count; i++) {
-+		ret = tuxi_eval_get_1(data, TUXI_TFAN_METHOD_GET_FAN_TEMP, i, &retval);
-+		/*
-+		 * If reading the temperature fails, or an invalid value
-+		 * is reported (< 200K), default to a high value (100°C)
-+		 * to be on the safe side.
-+		 */
-+		if (ret || retval < 2000)
-+			temp = 100000;
-+		else
-+			temp = deci_kelvin_to_millicelsius(retval);
-+
-+		/* Apply a histeresis of 2°C. */
-+		new_duty = tuxi_sg_temp_to_duty(temp);
-+		hold_duty = tuxi_sg_temp_to_duty(temp + 2000);
-+		data->min_duty[i] = clamp(data->min_duty[i], new_duty, hold_duty);
-+	}
-+}
-+
-+/*
-+ * In the unlikely case, IO with the ACPI interface fails, try to fall back to
-+ * auto mode so the EC can protect the hardware. Ever reaching this fallback
-+ * already is highly unlikely and failing here has never been recorded so far.
-+ *
-+ * This function requires a lock on safeguard_lock.
-+ */
-+static void tuxi_sg_bail_to_auto_mode(struct tuxi_drv_data *data)
-+{
-+	int ret, i;
-+
-+	for (i = 0; i < 3; i++) {
-+		ret = tuxi_eval_set_1(data, TUXI_TFAN_METHOD_SET_FAN_MODE,
-+				      TUXI_TFAN_FAN_MODE_AUTO);
-+		if (!ret) {
-+			data->fan_mode_is_manual = TUXI_TFAN_FAN_MODE_AUTO;
-+			break;
-+		}
-+
-+		msleep(20);
-+	}
-+
-+	if (ret)
-+		dev_alert(data->dev,
-+			  "TUXI safeguard fallback to auto mode failed\n");
-+}
-+
-+/*
-+ * Make sure the device doesn't overheat due to too low pwm duty cycles.
-+ * Periodically query the temperature and apply minimal pwm duty cycles.
-+ */
-+static void tuxi_sg_periodic_work(struct work_struct *work)
-+{
-+	struct tuxi_drv_data *data = container_of(work, struct tuxi_drv_data, sg_work.work);
-+	unsigned int i, k;
-+	int ret;
-+
-+	guard(mutex)(&data->safeguard_lock);
-+
-+	/* Stop background work if not in manual mode. */
-+	if (!data->fan_mode_is_manual)
-+		return;
-+
-+	tuxi_sg_calc_min_duty(data);
-+
-+	for (i = 0; i < data->fan_count; i++) {
-+		for (k = 0; k < 3; k++) {
-+			/* Reapply requested duty cycle with the new min_duty. */
-+			ret = tuxi_sg_write_duty(data, i, data->req_duty[i], false);
-+
-+			if (!ret)
-+				break;
-+
-+			dev_warn_ratelimited(data->dev,
-+					     "Failed to write pwm duty cycle from safeguard\n");
-+			msleep(20);
-+		}
-+
-+		/* Writing the new pwm duty failed. Let the EC take over for safety. */
-+		if (ret) {
-+			dev_crit(data->dev,
-+				 "Failed to write pwm duty cycle, falling back to auto mode\n");
-+
-+			tuxi_sg_bail_to_auto_mode(data);
-+		}
-+	}
-+
-+	schedule_delayed_work(&data->sg_work, msecs_to_jiffies(TUXI_SAFEGUARD_PERIOD));
-+}
-+
-+/* HWMON interface */
-+
-+static umode_t tuxi_hwm_is_visible(const void *data, enum hwmon_sensor_types type,
-+				   u32 attr, int channel)
-+{
-+	struct tuxi_drv_data const *drv_data = data;
-+
-+	/* Hide unused channels from sysfs. */
-+	if (channel >= drv_data->fan_count)
-+		return 0;
-+
-+	switch (type) {
-+	case hwmon_fan:
-+		return 0444;
-+	case hwmon_pwm:
-+		/*
-+		 * Tuxi only allows setting the fan modes globally.
-+		 * Make every channel except the first one read-only.
-+		 */
-+		if (attr == hwmon_pwm_enable && channel)
-+			return 0444;
-+
-+		return 0644;
-+	case hwmon_temp:
-+		return 0444;
-+	default:
-+		break;
-+	}
-+
-+	return 0;
-+}
-+
-+static int tuxi_hwm_read(struct device *dev, enum hwmon_sensor_types type,
-+			 u32 attr, int channel, long *val)
-+{
-+	int ret = 0;
-+	long long retval = 0;
-+	struct tuxi_drv_data *data = dev_get_drvdata(dev);
-+
-+	guard(mutex)(&data->safeguard_lock);
-+
-+	switch (type) {
-+	case hwmon_fan:
-+		if (attr != hwmon_fan_input)
-+			return -EOPNOTSUPP;
-+
-+		ret = tuxi_eval_get_1(data, TUXI_TFAN_METHOD_GET_FAN_RPM,
-+				      channel, &retval);
-+		break;
-+	case hwmon_temp:
-+		if (attr != hwmon_temp_input)
-+			return -EOPNOTSUPP;
-+
-+		ret = tuxi_eval_get_1(data, TUXI_TFAN_METHOD_GET_FAN_TEMP,
-+				      channel, &retval);
-+
-+		/* TUXI uses 273°C as constant for temperature conversions. */
-+		retval = deci_kelvin_to_millicelsius_with_offset(retval, 273000);
-+		break;
-+	case hwmon_pwm:
-+		switch (attr) {
-+		case hwmon_pwm_enable:
-+			retval = data->fan_mode_is_manual ? 1 : 2;
-+			break;
-+		case hwmon_pwm_input:
-+			/*
-+			 * Report the requested value. There's no benefit in making
-+			 * the safeguard visible to userspace.
-+			 */
-+			if (data->fan_mode_is_manual)
-+				retval = data->req_duty[channel];
-+			else
-+				ret = tuxi_eval_get_1(data,
-+						      TUXI_TFAN_METHOD_GET_FAN_SPEED,
-+						      channel, &retval);
-+			break;
-+		default:
-+			return -EOPNOTSUPP;
-+		}
-+		break;
-+	default:
-+		return -EOPNOTSUPP;
-+	}
-+
-+	if (!ret)
-+		*val = min(retval, LONG_MAX);
-+
-+	return ret;
-+}
-+
-+static int tuxi_hwm_read_string(struct device *dev, enum hwmon_sensor_types type,
-+				u32 attr, int channel, const char **str)
-+{
-+	const struct tuxi_drv_data *data = dev_get_drvdata(dev);
-+
-+	if ((type == hwmon_fan && attr == hwmon_fan_label) ||
-+	    (type == hwmon_temp && attr == hwmon_temp_label)) {
-+		*str = data->fan_types[channel];
-+		return 0;
-+	}
-+
-+	return -EOPNOTSUPP;
-+}
-+
-+static int tuxi_hwm_write(struct device *dev, enum hwmon_sensor_types type,
-+			  u32 attr, int channel, long val)
-+{
-+	struct tuxi_drv_data *data = dev_get_drvdata(dev);
-+	u64 param;
-+	int ret, i;
-+
-+	if (type != hwmon_pwm)
-+		return -EOPNOTSUPP;
-+
-+	guard(mutex)(&data->safeguard_lock);
-+
-+	switch (attr) {
-+	case hwmon_pwm_input:
-+		if (!in_range(val, 0, U8_MAX + 1))
-+			return -EINVAL;
-+
-+		data->req_duty[channel] = val;
-+
-+		if (data->fan_mode_is_manual)
-+			return tuxi_sg_write_duty(data, channel, val, false);
-+
-+		return 0;
-+	case hwmon_pwm_enable:
-+		switch (val) {
-+		case 1:
-+			param = TUXI_TFAN_FAN_MODE_MANUAL;
-+			break;
-+		case 2:
-+			param = TUXI_TFAN_FAN_MODE_AUTO;
-+			break;
-+		default:
-+			return -EINVAL;
-+		}
-+
-+		/* Don't do anything if the value hasn't changed. */
-+		if (data->fan_mode_is_manual == param)
-+			return 0;
-+
-+		ret = tuxi_eval_set_1(data, TUXI_TFAN_METHOD_SET_FAN_MODE, param);
-+		if (ret)
-+			return ret;
-+
-+		data->fan_mode_is_manual = param;
-+
-+		if (param == TUXI_TFAN_FAN_MODE_MANUAL) {
-+			tuxi_sg_calc_min_duty(data);
-+
-+			/* Write last requested duty cycle. */
-+			for (i = 0; i < data->fan_count; ++i) {
-+				ret = tuxi_sg_write_duty(data, i, data->req_duty[i], true);
-+				if (ret) {
-+					/* Try reset fan mode. */
-+					if (tuxi_eval_set_1(data, TUXI_TFAN_METHOD_SET_FAN_MODE,
-+							    TUXI_TFAN_FAN_MODE_AUTO))
-+						return -EIO;
-+
-+					data->fan_mode_is_manual = TUXI_TFAN_FAN_MODE_AUTO;
-+					break;
-+				}
-+			}
-+
-+			schedule_delayed_work(&data->sg_work,
-+					      msecs_to_jiffies(TUXI_SAFEGUARD_PERIOD));
-+		}
-+
-+		return 0;
-+	}
-+
-+	return -EOPNOTSUPP;
-+}
-+
-+static const struct hwmon_ops tuxi_hwmops = {
-+	.is_visible = tuxi_hwm_is_visible,
-+	.read = tuxi_hwm_read,
-+	.read_string = tuxi_hwm_read_string,
-+	.write = tuxi_hwm_write
-+};
-+
-+static const struct hwmon_channel_info *const tuxi_hwmcinfo[] = {
-+	HWMON_CHANNEL_INFO(fan,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL,
-+			   HWMON_F_INPUT | HWMON_F_LABEL),
-+	HWMON_CHANNEL_INFO(pwm,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE,
-+			   HWMON_PWM_INPUT | HWMON_PWM_ENABLE),
-+	HWMON_CHANNEL_INFO(temp,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL,
-+			   HWMON_T_INPUT | HWMON_T_LABEL),
-+	NULL
-+};
-+
-+static const struct hwmon_chip_info tuxi_hwminfo = {
-+	.ops = &tuxi_hwmops,
-+	.info = tuxi_hwmcinfo
-+};
-+
-+static void tuxi_set_auto_mode(void *arg)
-+{
-+	struct tuxi_drv_data *data = arg;
-+
-+	tuxi_eval_set_1(data, TUXI_TFAN_METHOD_SET_FAN_MODE, TUXI_TFAN_FAN_MODE_AUTO);
-+}
-+
-+static int tuxi_hwmon_init(struct platform_device *pdev)
-+{
-+	struct tuxi_drv_data *data;
-+	struct device *hwmdev;
-+	int i, ret;
-+	long long retval;
-+
-+	data = platform_get_drvdata(pdev);
-+
-+	ret = devm_mutex_init(&pdev->dev, &data->safeguard_lock);
-+	if (ret)
-+		return ret;
-+
-+	/*
-+	 * The first version of TUXI TFAN didn't have the GTMP method
-+	 * which is integral to this driver. So probe for existence and
-+	 * abort otherwise.
-+	 *
-+	 * The GSPD method is also missing in that version, but both were
-+	 * added in the same version so it doesn't have to be probed separately.
-+	 */
-+	if (!acpi_has_method(data->tfan_handle, TUXI_TFAN_METHOD_GET_FAN_TEMP))
-+		return -ENODEV;
-+
-+	/* Check fan count. Quit if no or too many fans exist. */
-+	ret = tuxi_eval_get(data, TUXI_TFAN_METHOD_GET_FAN_COUNT, &retval);
-+	if (ret || !retval || retval > TUXI_MAX_FAN_COUNT)
-+		return -ENODEV;
-+
-+	data->fan_count = retval;
-+
-+	/* Default to auto */
-+	ret = tuxi_eval_set_1(data, TUXI_TFAN_METHOD_SET_FAN_MODE, TUXI_TFAN_FAN_MODE_AUTO);
-+	if (ret)
-+		return -ENODEV;
-+
-+	for (i = 0; i < data->fan_count; ++i) {
-+		ret = tuxi_eval_get_1(data, TUXI_TFAN_METHOD_GET_FAN_TYPE, i, &retval);
-+		if (ret)
-+			return ret;
-+		if (retval >= ARRAY_SIZE(tuxi_fan_type_labels))
-+			return -ENODEV;
-+		data->fan_types[i] = tuxi_fan_type_labels[retval];
-+	}
-+
-+	/* Make sure the device is reset to automatic mode after the driver is removed. */
-+	ret = devm_add_action_or_reset(&pdev->dev, tuxi_set_auto_mode, data);
-+	if (ret)
-+		return -ENODEV;
-+
-+	ret = devm_delayed_work_autocancel(&pdev->dev, &data->sg_work, tuxi_sg_periodic_work);
-+	if (ret)
-+		return -ENODEV;
-+
-+	hwmdev = devm_hwmon_device_register_with_info(&pdev->dev, "tuxedo_nbxx_acpi_tuxi",
-+						      data, &tuxi_hwminfo, NULL);
-+
-+	if (IS_ERR(hwmdev))
-+		return PTR_ERR(hwmdev);
-+
-+	return 0;
-+}
-+
-+/* Platform driver */
-+
-+static int tuxi_platform_probe(struct platform_device *pdev)
-+{
-+	struct tuxi_drv_data *data;
-+	struct acpi_device *acpi;
-+	acpi_status status;
-+
-+	acpi = ACPI_COMPANION(&pdev->dev);
-+	if (!acpi)
-+		return -ENODEV;
-+
-+	data = devm_kzalloc(&pdev->dev, sizeof(*data), GFP_KERNEL);
-+	if (!data)
-+		return -ENOMEM;
-+
-+	data->dev = &pdev->dev;
-+
-+	/* Find subdevices. */
-+	status = acpi_get_handle(acpi->handle, TUXI_TFAN_HANDLE_PATH,
-+				 &data->tfan_handle);
-+	if (ACPI_FAILURE(status))
-+		return -ENODEV;
-+
-+	platform_set_drvdata(pdev, data);
-+
-+	return tuxi_hwmon_init(pdev);
-+}
-+
-+static int tuxi_suspend(struct device *dev)
-+{
-+	struct tuxi_drv_data *data;
-+
-+	data = dev_get_drvdata(dev);
-+	cancel_delayed_work_sync(&data->sg_work);
-+
-+	return 0;
-+}
-+
-+static int tuxi_resume(struct device *dev)
-+{
-+	struct tuxi_drv_data *data;
-+	int ret, i;
-+
-+	data = dev_get_drvdata(dev);
-+	guard(mutex)(&data->safeguard_lock);
-+
-+	/* Restore state. */
-+	ret = tuxi_eval_set_1(data, TUXI_TFAN_METHOD_SET_FAN_MODE, data->fan_mode_is_manual);
-+
-+	if (ret)
-+		tuxi_sg_bail_to_auto_mode(data);
-+
-+	if (data->fan_mode_is_manual) {
-+		tuxi_sg_calc_min_duty(data);
-+		for (i = 0; i < data->fan_count; i++) {
-+			ret = tuxi_sg_write_duty(data, i, data->req_duty[i], true);
-+			if (ret)
-+				dev_warn(data->dev, "Failed to restore pwm duty cycles\n");
-+		}
-+
-+		schedule_delayed_work(&data->sg_work, msecs_to_jiffies(TUXI_SAFEGUARD_PERIOD));
-+	}
-+
-+	return 0;
-+}
-+
-+static DEFINE_SIMPLE_DEV_PM_OPS(tuxi_pm_ops, tuxi_suspend, tuxi_resume);
-+
-+static struct platform_driver tuxi_platform_driver = {
-+	.driver = {
-+		.name = "tuxedo_nbxx_acpi_tuxi",
-+		.acpi_match_table = tuxi_acpi_device_ids,
-+		.pm = pm_sleep_ptr(&tuxi_pm_ops),
-+	},
-+	.probe = tuxi_platform_probe,
-+};
-+
-+module_platform_driver(tuxi_platform_driver);
-+
-+MODULE_AUTHOR("Werner Sembach <wse@tuxedocomputers.com>");
-+MODULE_AUTHOR("Aaron Erhardt <aer@tuxedocomputers.com>");
-+MODULE_DESCRIPTION("Driver for TUXEDO ACPI interface");
-+MODULE_LICENSE("GPL");
+The shared-clock case follows Atanas' VFE clock model: CSID votes a minimum
+rate with clk_set_rate_range() and drops it with clk_drop_range(), so a later
+CSID user cannot lower the shared clock under an active one.
 
----
-base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
-change-id: 20261210-b4-tuxi-0bf517c15570
+>> +        .reg = { "csid0" },
+>> +        .interrupt = { "csid0" },
+>> +        .csid = {
+>> +            .id = 0,
+>> +            .parent_dev_ops = &vfe_parent_dev_ops,
+>> +            .hw_ops = &csid_ops_1190,
+>> +            .formats = &csid_formats_gen2
+>> +        }
+>> +    },
+>> +    /* CSID1 */
+>> +    {
+>> +        .clock = { "csid", "csiphy_rx" },
+>> +        .clock_rate = { { 200000000, 300000000, 480000000 },
+>> +                { 200000000, 300000000, 480000000 } },
+>> +        .reg = { "csid1" },
+>> +        .interrupt = { "csid1" },
+>> +        .csid = {
+>> +            .id = 1,
+>> +            .parent_dev_ops = &vfe_parent_dev_ops,
+>> +            .hw_ops = &csid_ops_1190,
+>> +            .formats = &csid_formats_gen2
+>> +        }
+>> +    },
+>> +    /* CSID2 */
+>> +    {
+>> +        .clock = { "csid", "csiphy_rx" },
+>> +        .clock_rate = { { 200000000, 300000000, 480000000 },
+>> +                { 200000000, 300000000, 480000000 } },
+>> +        .reg = { "csid2" },
+>> +        .interrupt = { "csid2" },
+>> +        .csid = {
+>> +            .id = 2,
+>> +            .parent_dev_ops = &vfe_parent_dev_ops,
+>> +            .hw_ops = &csid_ops_1190,
+>> +            .formats = &csid_formats_gen2
+>> +        }
+>> +    },
+>> +    /* CSID_LITE0 */
+>> +    {
+>> +        .clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
+>> +        .clock_rate = { { 200000000, 300000000, 480000000 },
+>> +                { 200000000, 300000000, 480000000 } },
+>> +        .reg = { "csid_lite0" },
+>> +        .interrupt = { "csid_lite0" },
+>> +        .csid = {
+>> +            .id = 3,
+>> +            .is_lite = true,
+>> +            .parent_dev_ops = &vfe_parent_dev_ops,
+>> +            .hw_ops = &csid_ops_1190,
+>> +            .formats = &csid_formats_gen2
+>> +        }
+>> +    },
+>> +    /* CSID_LITE1 */
+>> +    {
+>> +        .clock = { "vfe_lite_csid", "vfe_lite_cphy_rx" },
+>> +        .clock_rate = { { 200000000, 300000000, 480000000 },
+>> +                { 200000000, 300000000, 480000000 } },
+>> +        .reg = { "csid_lite1" },
+>> +        .interrupt = { "csid_lite1" },
+>> +        .csid = {
+>> +            .id = 4,
+>> +            .is_lite = true,
+>> +            .parent_dev_ops = &vfe_parent_dev_ops,
+>> +            .hw_ops = &csid_ops_1190,
+>> +            .formats = &csid_formats_gen2
+>> +        }
+>> +    }
+>> +};
+>> +
+>> +static const struct resources_icc icc_res_hawi[] = {
+>> +    {
+>> +        .name = "ahb",
+>> +        .icc_bw_tbl.avg = 38400,
+>> +        .icc_bw_tbl.peak = 76800,
+>> +    },
+>> +    {
+>> +        .name = "hf_mnoc",
+>> +        .icc_bw_tbl.avg = 2097152,
+>> +        .icc_bw_tbl.peak = 2097152,
+>> +    },
+>> +};
+>> +
+>>   static const struct camss_subdev_resources csiphy_res_x1e80100[] = {
+>>       /* CSIPHY0 */
+>>       {
+>> @@ -6403,6 +6620,21 @@ static const struct camss_resources sm8650_resources = {
+>>       .vfe_num = ARRAY_SIZE(vfe_res_sm8650),
+>>   };
+>>   +static const struct camss_resources hawi_resources = {
+>> +    .version = CAMSS_HAWI,
+>> +    .pd_name = "top",
+>> +    .pm_clks = { "cpas_fast_ahb", "cpas_ahb", "gcc_axi_hf" },
+>> +    .tpg_res = tpg_res_8775p,
+>> +    .csid_res = csid_res_hawi,
+>> +    .vfe_res = vfe_res_hawi,
+>> +    .icc_res = icc_res_hawi,
+>> +    .icc_path_num = ARRAY_SIZE(icc_res_hawi),
+>> +    .csiphy_num = 6,
+>> +    .tpg_num = ARRAY_SIZE(tpg_res_8775p),
+>> +    .csid_num = ARRAY_SIZE(csid_res_hawi),
+>> +    .vfe_num = ARRAY_SIZE(vfe_res_hawi),
+>> +};
+>> +
+>>   static const struct camss_resources x1e80100_resources = {
+>>       .version = CAMSS_X1E80100,
+>>       .pd_name = "top",
+>> @@ -6436,6 +6668,7 @@ static const struct camss_resources x1p42100_resources = {
+>>   };
+>>     static const struct of_device_id camss_dt_match[] = {
+>> +    { .compatible = "qcom,hawi-camss", .data = &hawi_resources },
+>>       { .compatible = "qcom,kaanapali-camss", .data = &kaanapali_resources },
+>>       { .compatible = "qcom,msm8916-camss", .data = &msm8916_resources },
+>>       { .compatible = "qcom,msm8939-camss", .data = &msm8939_resources },
+>> diff --git a/drivers/media/platform/qcom/camss/camss.h b/drivers/media/platform/qcom/camss/camss.h
+>> index 734023839abe9ec6a89b1a5c2a0bd5e545846c0e..97373d6103d0a50fc435df2f53190bd8b4b8d31a 100644
+>> --- a/drivers/media/platform/qcom/camss/camss.h
+>> +++ b/drivers/media/platform/qcom/camss/camss.h
+>> @@ -97,6 +97,7 @@ enum camss_version {
+>>       CAMSS_8550,
+>>       CAMSS_8650,
+>>       CAMSS_8775P,
+>> +    CAMSS_HAWI,
+>>       CAMSS_KAANAPALI,
+>>       CAMSS_X1E80100,
+>>       CAMSS_X1P42100,
+>>
+> 
+> Thanks,
+> Vijay.
 
-Best regards,
---  
-Aaron Erhardt <aer@tuxedocomputers.com>
+-- 
+Regards,
+Nihal Kumar Gupta
 
