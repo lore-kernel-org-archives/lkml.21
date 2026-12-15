@@ -1,55 +1,57 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797362683;
-	b=nfqdIPd2v1gbqS4zYYIhjoLRhfWGD29NDo32UfYN3YmIMK/w4Re5bnzUDv9B0crbx+2W
-	 KaN47YJgRkyoupUZ9BM3klhCEqgh54cgUegLRA2D4lz1T/5GxUgnjaWczidRpCcetBdvH
-	 Wrax+NSn9GXWiInBKuDeQHRw8i1zaQXmEOlQNH8ixAjJ1kKSDi3oKPO3DvKSEDQj+vxJ/
-	 d0K47sPAqxajIFWcdglSArqGMZIuzq40owj138MKMB35uZ/jrPZ5ykMtQT+KHTsrb961h
-	 30J4aUJXCbHhDBq3b7aYDw775Yz+aMXyDkCoEkFAzsSTLic+BT3kNZ5I6BAL2Zrh9gg==
+	t=1797362728;
+	b=vXZuWej8wkmPvtvEFCQ5Ge0vPPNkEnxhhsxzzSiHcEczjY4du58fKU9dEAdUyA5lWL1J
+	 57uhxWva3XOWEBL9Sf/JKI9+7Z7jwLlE7ots0YSMTpIhVZ1xvqi+XJ/3GW8QeBAiyLgE+
+	 akuRB4u46VPHaMjqjRtgf+/oOiT9EFh/ZPMEiFfdkwVxXJ/2JlxTLfs/z5VXk7qwgJjCe
+	 PGCH8vGhtGOueU6N/Ez75LTZWYEEs8I4GG6L6DZU3KXRnctH/ljfVuAteP+qHffR5VGdI
+	 eLnBwhVc3p0D2XU2ng4zLaCMc0jKM+bwmUMuez6YVIsjk5SfY97mfzeDGFDYgwQZH2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797362683;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=+Ii1ohZ3jh6dFCpuxyEs39HIpJN7ndr+mhfsywEoOlg=;
-	b=Gb1W1RBYMVEwGIrq1b/HL6mCuCcuasNAJYvQayatQbPD4KS86XE5ieo/SY7ORlZze7jg
-	 Rpz4xaiqM9HM8KfmCvPih+S7XVKFwbE0OaL/CBxo9wUu6SnZrMdL3lMYSEWphYA/P6UbS
-	 ELrtilBIEqn5tdoMx+hwoKF/UnEBbj+7FKdHqWaqfsfg2nNLXdyi1Xu8LPmgrgit2K+cA
-	 yzM1NIx+ci3hVIns8e3ECgXymawWaWWtLzkccw9hc+FxgaW7H3ubUExD5/a5feoB7nNVI
-	 J5ac055gqV1kwNQBt1t4tkfO8E+bjbq2OmWfWUGZV0Q9kfdi63uLVvsLhM1agtffcvQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797362728;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=Ne/8zhKb2N95/DaQPacuAutEm+26PUlbfEsinZGfGTo=;
+	b=d1JeEVc/+6TsjotkmZgR1w4Cfasd+M6ZJoUrIiWw2WB7stR0V4Yr4+Bz9HVAmdaRgl7z
+	 2EiVW0ootyNN1YIX1J7A3sd2QBuCwX1fBdbwlnA1SVIrX50W5tWpPLvsZ8VQjxmOEL1i0
+	 qb3OE9k6JRhsNtZNbYVKvsTQ5kfR0EC8zLH+i5kywYsMQsjdYl32FlRqmiZ1MwwABr/X0
+	 c05RVKsUGST8IDONdQFvEogXHbrTH34TZGXo5fDlCXaPnuDYCHqzKwWtAF84B58Cixo+T
+	 MfcKs3lAAjz7CnemmOVMSOuH4lqPkbEW/kGw9AEvl86Q6xVR0CyyLvdjtTS1ZOipZMg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLi52uIs;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYGNO1Ez;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 89D13606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 19:24:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FFCD606A32D;
+	Tue, 15 Dec 2026 19:25:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WLi52uIs
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6777F1F01569
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 19:24:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HYGNO1Ez
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 70A251F00936;
+	Tue, 15 Dec 2026 19:25:26 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797362683;
-	bh=+Ii1ohZ3jh6dFCpuxyEs39HIpJN7ndr+mhfsywEoOlg=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=WLi52uIstU9XWL6SPIyE8x3MaYyyyOiMbMECLrS5JJAO2l07azla9Zp3+BX5aoiLP
-	 g9BZyVhqotXr1Dyp5plZ2aD2TgcC2+mdy4JtxWjrUWnhtO/8l2bdv4MXd5shk9BMT7
-	 DIqmwUJlVzVbCsAxCfY28rsxFXEY1jK01exdDGif80mqB10oPSWyzd6C5YgGhCg09U
-	 EK8bEXdqfiCZ6dQfVhsqZZVuSBiILarr1EC/SXyruqt5GxftvF9kzWm88NFoy1zAKR
-	 kP5OdFRjjezg9+zxI3DK0236+MXIJcWPOsBvPxvRYNax+BdI9mOkAphx9lbJS0lfl+
-	 XnU2Xn8x5Rc1Q==
-Received: by mail-ej1-f44.google.com with SMTP id a640c23a62f3a-c5235be7be9so183752466b.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:24:43 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErFiVBgNvih9IMAd0sZcsXtorHwzGd2R5GihaSoyhQS231lLTxngZ//tmLIJA7g9xsrQHRoqhrk52Lr6NVM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFMPsiNtag1BaAQSXqy8v7vtPAxHNHoDG4Zh4zFY2F9I9yeTHgr
-	Fl2UUFNWy44HM+z6WnIc9xtTyB5Sott5ZaB5Qpq/OrAStO+YKNfv+X7MHtyTGpPb6++XDscuVA5
-	lKZZbf5maEIMiqhRlLvvglVhiZezh4MA=
-X-Received: by 2002:a17:907:c641:10b0:c55:c939:6ddf with SMTP id
- a640c23a62f3a-c566e7588c5mr40865166b.40.1797362682387; Tue, 15 Dec 2026
- 11:24:42 -0800 (PST)
+	s=k20260515; t=1797362728;
+	bh=Ne/8zhKb2N95/DaQPacuAutEm+26PUlbfEsinZGfGTo=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=HYGNO1EzUxWQ6Mni/JRfA25eCWbQaPzxc45opAEP3IoFdOYgOoieC8mLQDZMkGiGf
+	 XKvp1DqVF0htlDClbrgcD6UDhY2KmKpuf1uNkI4pqITVNmVt5/1OS7unJYL6HuNLHp
+	 Bl9rI1RT64FIgCWipxWRxnwd4O15j2KnyKJ0yeDj46S3TRNGVQ7KGUiGNQYph3c3N1
+	 ESxBVawB3vY8ZICGVuBJT+Y6SOmLikaR9OJrUhL7vbaLIt09xeCMJCfmws4LXLvVb2
+	 bSFZz/G6yyiBsRHMOcjFoyn6B3AzK1V0Fi9BzOHp2TWFFfk8LsxQgjd5opsM+aDrU+
+	 q53Xj6nwMteCA==
+From: Mark Brown <broonie@kernel.org>
+To: Srinivas Kandagatla <srini@kernel.org>, 
+ Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Ziheng Wei <zihengw03@163.com>
+Cc: linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org
+In-Reply-To: <20261214132900.228033-1-zihengw03@163.com>
+References: <20261214132900.228033-1-zihengw03@163.com>
+Subject: Re: [PATCH] ASoC: codecs: pm4125: use request_threaded_irq() for
+ watchdog IRQs
+Message-Id: <179733549735.5619.2665132865889196692.b4-ty@b4>
+Date: Tue, 15 Dec 2026 11:51:37 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,89 +61,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261120041906.5785-1-kanchanapsridhar2026@gmail.com>
- <CAKEwX=MLrDn55wmVKKba5=PcU+qFpkEbMmN2SjGTfTBiFKX8cw@mail.gmail.com>
- <awXr6iHBR54wBB05@google.com> <179732683649.64448.17440753114125554794@gmail.com>
-In-Reply-To: <179732683649.64448.17440753114125554794@gmail.com>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Tue, 15 Dec 2026 11:24:29 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zPz8oWBusGcEoKLNRDjYYxUV3RetrxgFXWtaTp1__i94w@mail.gmail.com>
-X-Gm-Features: Aa3M54oYZDo9CSl4BD5azqCThsc1l-RqQFaznKOjr5Gji1Zbg51UqPzGYAiIvrg
-Message-ID: <CAO9r8zPz8oWBusGcEoKLNRDjYYxUV3RetrxgFXWtaTp1__i94w@mail.gmail.com>
-Subject: Re: [PATCH v4 0/8] Batched zswap_store() framework with compression batching
-To: Lian Wang <lianux.mm@gmail.com>
-Cc: Nhat Pham <nphamcs@gmail.com>, 
-	"Kanchana P. Sridhar" <kanchanapsridhar2026@gmail.com>, hannes@cmpxchg.org, 
-	chengming.zhou@linux.dev, akpm@linux-foundation.org, linux-mm@kvack.org, 
-	herbert@gondor.apana.org.au, davem@davemloft.net, 
-	linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	rientjes@google.com, willy@infradead.org, senozhatsky@chromium.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1148; i=broonie@kernel.org;
+ h=from:subject:message-id; bh=PeTcXD9XoNEDQM7XZ44xGYkbZyFDa/iZRhKaG/zHlMo=;
+ b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVp6i4KZcY5W1NYv9vKsJydaFg18RlluWCbr+rpq4pF
+ eJq8DLuKGVhEONikBVTZInL4n5ZX/J6Dd/BhW0wc1iZQIYwcHEKwET65BkZptQYXFAOsmX98tq8
+ 5NCO7lWzuVr7V/TEha9/bXHY+iJ/HiPDuthDcnXbvyq2Vd7waitlPpM5a1nx8kveor8nSV/OufG
+ CAQA=
+X-Developer-Key: i=broonie@kernel.org; a=openpgp;
+ fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
 
-On Tue, Dec 15, 2026 at 1:28=E2=80=AFAM Lian Wang <lianux.mm@gmail.com> wro=
-te:
->
-> Hi Yosry,
->
-> On Tue, Nov 24, 2026 at 08:29:33PM +0000, Yosry Ahmed wrote:
-> > [...] I confirmed this by a hacky patch to shard the class lock
-> > into 32 locks, which caused the same usemem improvements [...]
->
-> I saw a similar bottleneck in zsmalloc with a single zram device.
-> What stood out was how much the page contents mattered. Depending on
-> the workload, many workers could end up contending for the same
-> class->lock during reclaim or when faulting pages back in.
->
-> In one controlled test with zstd and 32 memcgs, most objects landed
-> in the 288-byte class. Splitting that class four ways roughly doubled
-> refault throughput. Splitting the 32-byte class instead had little
-> effect. With a mix of object sizes, the gains were much less
-> consistent.
->
-> Sandboxes running similar workloads on a shared zram device might
-> also put most of the pressure on one class lock. I haven't verified
-> that in production yet.
+On Mon, 14 Dec 2026 21:29:00 +0800, Ziheng Wei wrote:
+> ASoC: codecs: pm4125: use request_threaded_irq() for watchdog IRQs
 
-It would be interesting to see how real data from production workloads
-is disturbed across classes.
+Applied to
 
-FWIW, I have an RFC series that batches zsmalloc class->lock on the
-freeing path, it won't help refaults but it is attacking the
-class->lock from a different angle.
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
->
-> I've also been working on the swap queue series with guidance from
-> Kairui Song and Chris Li. In my tests with the series, spreading
-> swap writes across four zram devices reduced lock contention and
-> improved reclaim throughput. Within each pool, though, a single hot
-> class can still become a bottleneck.
+Thanks!
 
-I am honestly not a fan of alleviating kernel lock contention in
-userspace. Userspace cannot control things like fragmentation among
-the different devices here for example. I think lock contention should
-be addressed in the kernel.
+[1/1] ASoC: codecs: pm4125: use request_threaded_irq() for watchdog IRQs
+      https://git.kernel.org/broonie/sound/c/243a6b62524d
 
-> For the single-device case, I'm exploring selective sharding. The
-> idea is to measure contention per size class, leave lightly contended
-> classes alone, and choose the number of shards for each hot class
-> based on how much contention we see. That could improve throughput
-> while keeping metadata overhead down and limiting the number of
-> partially filled zspages.
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
 
-Do you mean collect the data statically, or dynamically shard classes
-at runtime? I assume the latter and that sounds interesting, and
-eliminate the need to batch class->lock critical sections as I have
-done in the RFC. However, sharding classes like that will often come
-with fragmentation so we need to take that into consideration. Could
-be the case that it's not a concern in practice.
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
 
-> I'm still working on an RFC and would appreciate feedback on whether
-> this seems like a reasonable trade-off.
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
 
-Sergey would provide better feedback for sure, but I think generally
-there is a theme of class->lock contention in zsmalloc and I think we
-need to find an approach to address it in the kernel. I would honestly
-start by looking into the current locking schemes and if they can be
-changed or optimized to get similar results without sharding. But it
-could very well be the case that sharding is the way to go here.
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
