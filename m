@@ -1,77 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797313779;
-	b=cz6VCHCCtd1kKQ2LzGYMciemVBigGgiFiNz1hj8yX4s2bGyCoUW1hLu1d0971i6mojB/
-	 yscMm6tByWlxL23H1wZ602/yZpaOggpKepDVMFA8ynYLUSRuMAzi5giuHPm3ip3UTJH0L
-	 ZjRV4s14C+96tpAq7pqWJ1++KtLu1bXhEt8uz+7LVvUBL68CiMkF8zOtjjrLsum8DkzME
-	 eQj5qf8tCkCQ1qUry/JTWXOjimnvfYYRMjcGVP8N+RsDvpd/dg/iGZE3p/woAksDt0fEf
-	 pQ5IseorHT00e0Y2zHh4pAHHYZhn7nN7g6z/BAYLGCa/RDZUPWJmTILbcELmeHq0MRg==
+	t=1797313921;
+	b=bhhc6otAr+N2F3sTDEeqTEDe4kxF56zk1PvyNLPtYpaRomvezKkhPhpnB70L4UE9jIkf
+	 txzcdtJXlvCudZsGMixnpk3h44ro5PFCOiZRuPWluVgXhxmZe7j35DsX6SmTgjM1Ue9fb
+	 fKV7TtSHi9qhVo5+qFuuCtwN710VQqsdVtKKmsl21u8pkpuWSNPy3prUxL2rw71LklsvO
+	 utVQcDhjBTrP2hx9oNWM0+977YzXRnqhCZHvozextPHo8R82nZ+0E8/bb32rT2vJjwMzT
+	 6Qm50iDGdyFOXqhXSBjvpSh7aD/soXrx8dAjJNUlnGY4zI4MFAKckH8s+2KCxGQLd+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797313779;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=DizuDRffC0nLVylGSHyU+1DZ7D6X0wn/78kMBLbVZMI=;
-	b=UPE6ZzsA2lkr7DJNjFpdyMToIBf5EsIGFGRqCqxtN8KcPNX9JE55Y8ZDpgjsRCQ9STra
-	 8AKmf7MXHmbHpu/iM1BFAHVInIGKmMiqB82n5rjcOdMZRcXACAdxh/pzf+IUKzHlexNM6
-	 WFFLRbJ3v2DEzoiT9Srr8QtaHq73+TUh2Upt8UY6i5eRqVmACkjBOuCzgCWwkbEA8pGyc
-	 UpR5RohWVjIIEXZg/7EsmDnhtxOFTcMaxxGZne5bgOcDR46wUtgez084VomjhIaSW0ryI
-	 evLQoghZ8CGC6obY1AXpAZIB9AOYP1gnME4BNMSq1nwMp5UMpezGfp/fAPy+Qf7zUAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797313921;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=WmqIqLzw/uxdsD5g8FeRvJbn10lbzfd3kUVSZ7CTOAo=;
+	b=jzyiJbZUJ0jvWh/vL8z9xIGPa8jnNZqORZ6OWCpsUNveOFonlu4VqKB0Dx6JZyTeQy1t
+	 Tl29nHGAgDMtgT06Sqqz0ISbLcpnNf6Y7eUpoCDREmMICx5pMGI2xe38CARH7KNAaLe6R
+	 5+WG5BG0uWLs+p02dW65gXxJi1ZEes8bDIzH8qcxGtj6p2ByJrpx5fae3yh6ofapNzy5z
+	 M2pSS4RF6vSDTSGAgxkNzZx+rn2sk180sWgWf+tdQIHo2ZG3HgeB3nmjKk7ssVb/4dMGy
+	 6kmPYGs/GvK3vPqoTle7c6L1uDJJ9jXaRKvm3q+gc5Ec7D3v22LMEfHZf0nUzV11fYg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="SI4EGm/h";
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 623A7606A32C;
-	Tue, 15 Dec 2026 05:49:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 623A7606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b="Ir4/Rf5i";
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 39DB3606A31D;
+	Tue, 15 Dec 2026 05:51:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 39DB3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=SI4EGm/h
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Ir4/Rf5i
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797313778; x=1828849778;
-  h=from:to:cc:subject:date:message-id:mime-version:
-   content-transfer-encoding;
-  bh=DizuDRffC0nLVylGSHyU+1DZ7D6X0wn/78kMBLbVZMI=;
-  b=SI4EGm/hluNQYe36AuoAga1znHR27wHEn/F/oXT0iBB3hrEO3m7FSyiI
-   nONpYjJTVzMvUipcktjU7MiD6LWiB8x0AP5MttZ96iSONQgHtiDwyN+Oj
-   1Ysu7HFsLiXbLSZRzX1Lst5ZGgAGS56pIMLwQW0ng0tUqaz4nDP11kEQT
-   7S33nXYo6WCjERJIHaSHPsO9woqqTVoDbP4T5NQbGZ/0TEWjhid5IlHsB
-   n2IYdlRYz1Arpr2oUiQKKho2pJY0JFo53pkdDDBWVzXSfvSh5naHiQkCI
-   5FX3dphwA5Cm0Jj6m/t3OqfQCz3lQaKTYlPtkR0k+wpST2HISldJYww2Z
-   g==;
-X-CSE-ConnectionGUID: 7xD5mi09TwuwZyFVmpus+A==
-X-CSE-MsgGUID: ++LJSkcYTmumOSCRRJks0Q==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6353739"
-X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
-   d="scan'208";a="6353739"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 14 Dec 2026 21:49:37 -0800
-X-CSE-ConnectionGUID: 5muH8MLzQjGUGTSw6lQ/Gw==
-X-CSE-MsgGUID: uHchPUUxQiSUp1ZaO5qMLA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,102,1794902400"; 
-   d="scan'208";a="16966068"
-Received: from allen-box.sh.intel.com ([10.239.48.101])
-  by fmviesa005.fm.intel.com with ESMTP; 14 Dec 2026 21:49:36 -0800
-From: Lu Baolu <baolu.lu@linux.intel.com>
-To: iommu@lists.linux.dev
-Cc: Kevin Tian <kevin.tian@intel.com>,
-	Peter Nouza <pe3cek@gmail.com>,
-	Robin Murphy <robin.murphy@arm.com>,
-	linux-kernel@vger.kernel.org,
-	Lu Baolu <baolu.lu@linux.intel.com>,
-	stable@vger.kernel.org
-Subject: [PATCH 1/1] iommu/vt-d: Share RMRRs among functions of a root-bus PCI device
-Date: Tue, 15 Dec 2026 13:36:23 +0800
-Message-ID: <20261215053623.1221286-1-baolu.lu@linux.intel.com>
-X-Mailer: git-send-email 2.53.0
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=WmqIqLzw/uxdsD5g8FeRv
+	Jbn10lbzfd3kUVSZ7CTOAo=; b=Ir4/Rf5ic3F+p/Lvkb7FO/P67iIGbE2L97eyj
+	1T+lAND3AoS8DZukOz3Ht253eQzoc++KvDFm0VrMY84swNflWMrqMnZH7cefQbaM
+	joMdG3Ow7A0YmdPJXBjwJU9ue3V+no1t/eKXcSA/R+289L+AitRGFhcJP+D2bsoN
+	88K3Es=
+Received: from [127.0.1.1] (unknown [114.214.190.185])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgD3bzR11SBrfQllAQ--.258S2;
+	Tue, 15 Dec 2026 13:51:49 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ freedreno@lists.freedesktop.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, konradybcio@kernel.org, lumag@kernel.org,
+ abelvesa@kernel.org, Bjorn Andersson <andersson@kernel.org>,
+ Rob Clark <robin.clark@oss.qualcomm.com>
+Subject: Re: [PATCH v7 1/3] dt-bindings: display: msm: mdss-common: describe
+ additional block resets
+Date: Tue, 15 Dec 2026 13:51:48 +0800
+Message-ID: <179731390898.2248249.1404454949053631449@mail.ustc.edu.cn>
+In-Reply-To: <20261215-married-asp-of-artistry-bc5aed@quoll>
+References: <20261212045832.2974122-1-xiaqinghuan@mail.ustc.edu.cn>    
+ <20261212045832.2974122-2-xiaqinghuan@mail.ustc.edu.cn>    
+ <20261215-married-asp-of-artistry-bc5aed@quoll>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,117 +68,37 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:3pYKCgD3bzR11SBrfQllAQ--.258S2
+X-Coremail-Antispam: 1UD129KBjvdXoWrJF45GryfKFyrCr4fZF4fZrb_yoWxArbE93
+	W2qr4vga93XrWvgw1rKrWavF4jk398ZFykZayFq3WIg3s8GF15Ca4vk39Y9F1UZwsrZr9r
+	GF1akF4a9a4aqjkaLaAFLSUrUUUUjb8apTn2vfkv8UJUUUU8Yxn0WfASr-VFAUDa7-sFnT
+	9fnUUIcSsGvfJTRUUUbakYjsxI4VWDJwAYFVCjjxCrM7AC8VAFwI0_Gr0_Xr1l1xkIjI8I
+	6I8E6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM2
+	8CjxkF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW7JVWDJwA2z4x0Y4vE2Ix0
+	cI8IcVCY1x0267AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv67AKxVW0oVCq3wA2z4x0Y4vEx4
+	A2jsIEc7CjxVAFwI0_GcCE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IE
+	w4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMc
+	vjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvEwIxGrwACI402YVCY1x02628vn2kIc2xKxwCY
+	1x0262kKe7AKxVWUtVW8ZwCY02Avz4vE14v_GrWl42xK82IYc2Ij64vIr41l4I8I3I0E4I
+	kC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWU
+	WwC2zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr
+	0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWU
+	JVWUCwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJb
+	IYCTnIWIevJa73UjIFyTuYvjxU2XdbUUUUU
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARECB2sgfCUFzQA8sz
 
-On an HP ProLiant MicroServer Gen8, slot 00:1f is a multi-function
-device on the root bus with only two functions, both conventional PCI
-functions without a PCIe or ACS capability:
+> Some platforms provide more than one reset for the MDSS hardware block.
 
-  pci 0000:00:1f.0: [8086:1c54] type 00 class 0x060100 conventional PCI endpoint
-  pci 0000:00:1f.2: [8086:1c02] type 00 class 0x010601 conventional PCI endpoint
-  pci 0000:00:1f.0: Adding to iommu group 10
-  pci 0000:00:1f.2: Adding to iommu group 10
+Only SM8750 has a second MDSS core reset (DISP_CC_MDSS_CORE_INT2_BCR).
 
-The ISA bridge (00:1f.0) and the AHCI controller (00:1f.2) are therefore
-not isolated from each other and share IOMMU group 10 and its default
-DMA domain. The firmware declares an RMRR (0xf1f7e000-0xf1f94fff) whose
-device scope lists only 00:1f.2.
+> Only some? But you change it for everyone. You need to restrict such
+> properties per each variants.
 
-The default DMA domain is initialized by iommu_dma_init_domain() for
-the first device of the group, 00:1f.0, and only that device's reserved
-regions are carved out of the IOVA space. As a result, the RMRR range
-stays allocatable although it is identity mapped in the domain. AHCI
-then gets IOVAs inside the RMRR, which shows up as
-
-  DMAR: ERROR: DMA PTE for vPFN 0xf1f80 already set (to f1f80003 not 167119001)
-
-on older kernels, and as failed FPDMA commands with "Emask 0x40
-(internal error)" on newer ones, with silent data corruption under
-write load in both cases.
-
-intel_iommu_get_resv_regions() already reports RMRRs for every device
-downstream of a PCI bridge. Do the same for the functions of a
-multi-function device on the root bus that share an IOMMU group, and
-hence the default domain, so that whichever function initializes the
-domain reserves the RMRR. Compare the IOMMU groups rather than test
-ACS as pci_device_group() does, since ACS quirks may sleep and the RMRR
-scopes are walked under rcu_read_lock().
-
-This covers devices present at boot, where bus_iommu_probe() adds all
-group members before setting up the default domain. Handling
-late-joining devices dynamically attaching to an already initialized
-domain will be addressed separately in the core.
-
-Fixes: c588072bba6b ("iommu/vt-d: Convert intel iommu driver to the iommu ops")
-Cc: stable@vger.kernel.org
-Reported-by: Peter Nouza <pe3cek@gmail.com>
-Closes: https://lore.kernel.org/r/CAGvcwsDdKSZe0reeuT0eQabaSbM6+KAfwFimxiqhvKrjD2nQeg@mail.gmail.com
-Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221713
-Suggested-by: Robin Murphy <robin.murphy@arm.com>
-Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
+The shared mdss-common schema describes one or two resets, and each
+variant states its own bound: the other 28 platform schemas set
+maxItems: 1 and SM8750 sets minItems: 2.  dt_binding_check passes, and
+dt-validate rejects two resets on sm8650 and one or three on sm8750.
+This is in the next revision; it is not posted yet.
 ---
- drivers/iommu/intel/iommu.c | 33 ++++++++++++++++++++++++++++++---
- 1 file changed, 30 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-index 5a2e705a2f2e..058f2108688d 100644
---- a/drivers/iommu/intel/iommu.c
-+++ b/drivers/iommu/intel/iommu.c
-@@ -409,6 +409,29 @@ is_downstream_to_pci_bridge(struct device *dev, struct device *bridge)
- 	return false;
- }
- 
-+static bool is_root_bus_func_sibling(struct device *dev, struct device *rmrr_dev)
-+{
-+	struct pci_dev *pdev, *rmrr_pdev;
-+
-+	if (!dev_is_pci(dev) || !dev_is_pci(rmrr_dev))
-+		return false;
-+
-+	pdev = to_pci_dev(dev);
-+	rmrr_pdev = to_pci_dev(rmrr_dev);
-+
-+	if (!pci_is_root_bus(pdev->bus) || pdev->bus != rmrr_pdev->bus ||
-+	    PCI_SLOT(pdev->devfn) != PCI_SLOT(rmrr_pdev->devfn))
-+		return false;
-+
-+	/*
-+	 * Compare groups rather than test ACS, as ACS quirks may sleep under
-+	 * rcu_read_lock(). At boot, all group members are probed before the
-+	 * default domain is set up.
-+	 */
-+	return dev->iommu_group &&
-+	       dev->iommu_group == READ_ONCE(rmrr_dev->iommu_group);
-+}
-+
- static bool quirk_ioat_snb_local_iommu(struct pci_dev *pdev)
- {
- 	struct dmar_drhd_unit *drhd;
-@@ -3533,17 +3556,21 @@ static void intel_iommu_get_resv_regions(struct device *device,
- 	for_each_rmrr_units(rmrr) {
- 		for_each_active_dev_scope(rmrr->devices, rmrr->devices_cnt,
- 					  i, i_dev) {
-+			struct device *type_dev = device;
- 			struct iommu_resv_region *resv;
- 			enum iommu_resv_type type;
- 			size_t length;
- 
- 			if (i_dev != device &&
--			    !is_downstream_to_pci_bridge(device, i_dev))
--				continue;
-+			    !is_downstream_to_pci_bridge(device, i_dev)) {
-+				if (!is_root_bus_func_sibling(device, i_dev))
-+					continue;
-+				type_dev = i_dev;
-+			}
- 
- 			length = rmrr->end_address - rmrr->base_address + 1;
- 
--			type = device_rmrr_is_relaxable(device) ?
-+			type = device_rmrr_is_relaxable(type_dev) ?
- 				IOMMU_RESV_DIRECT_RELAXABLE : IOMMU_RESV_DIRECT;
- 
- 			resv = iommu_alloc_resv_region(rmrr->base_address,
--- 
-2.53.0
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.
 
