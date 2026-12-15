@@ -1,98 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797346423;
-	b=nOXtlacYeGTdHJFNZOtU9o5G1pMeE11VmDT9jJbEivsO5th+HVeqT0aWSxTW1esRALnv
-	 AVqpuP/rTs6+AjYBJ9XQm2gMJQUXWgQVMyXPOLG8K5N8WITu+fxh77Hd8xl+ny4blmZhZ
-	 gCsF4jvxQQtlWPMWJiSfiE3HSzUbbZU+Q0Q5gFFLCxIlKYPByQS5A0FgVxdaLWxQKX2Gd
-	 97fVbmcfzubSCz3rgZjen2jJIEj6dedsdEUkDz58So4VxQLnWAJkYbDIIQ5VMHMXWZvC1
-	 VMAkNqb8GGvkiUcJ/nWFmmHXLv0cmhcWu7so4cRMPBiZ2XL1GV7peHID0cpSxD4wJ2Q==
+	t=1797346427;
+	b=ZT6ENu/7O7ptZCpylpW75DHZkZNnpXeWgM7b22aOtma0H2FXBqPdsDowxAMZu0CWtHSJ
+	 jAKQOc5jJsp6qVXPl7sJEqhNdmlsbOE0tbfg3PeWZLbNMSHlAVsItNc/IQqEOOhJB9Yex
+	 x4XEww/vXKT34QLkeVzzIWN1z5dNRqD18LWHLnp9OvhSf7bPqfBlcwY6QxN04RmpzAmit
+	 1nhn/jXltYrC1NC9J/hZdlvjXG3JXlwCxAueosP68OHjFZJZAj6anKxQotn1TSLneHg8s
+	 Ea8mR/gNe597j9m1oG0isJlq8KYyN//YAMRZ5e0zZMUkjiiqe6Z/ACORHP00Z3a3ynQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346423;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
-	 Content-Type;
-	bh=oA/w3dtKIXGu9GqhZUXRqpGAJEQV3SXWGGgg+fC1G8Q=;
-	b=vxqR+yTeTe7QVo6kyo5//dBggl2GabX9bpPnFpEH/NOTAVW+VMJ5bSCn6GbT6BJ3h/8B
-	 EE6G+UfZnz+KOVJv00wNRPE1dJeJ7BqvUnzbTKzdZz06xIgiLMnUoUsCPJPKaZ9TD1zo7
-	 LLHqDkU8DxEjtorJNHe8fNHHe0vqq5vTGFzaBlK9h5DJ7KZiDN2bWZ6A7n1PcGYJdF5pK
-	 IT6Mg4D6jgMHaY4RtYAfqQeEbEz/FY+zcO7tph5KIMENkSm6l8kULezWLQb5VIfnwUfqI
-	 0QupMzMKziQ14cfcML5gQgKUOXw6FQLdu+5PzwMqm7j69rFLgQJnJXK0PbeyetKDeuA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346427;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=OV9liL4zI4fL/GoaFC2Tmmzm0HSb5UUtxJlDATm7KSQ=;
+	b=dNU8gf/bswWHR8dJtlBPqNpDTN/VPDsc6A/uvfxrEgSGetJVPwawo7Ljek/AnsqpZoms
+	 MGp9b8LgLms5qkcJSVYcdfscovEmNvSPfKh01Vhub5SvrJqZ5faabGKTZ430c2qOxSTQn
+	 4sMkDmHLvMf3tE1ydJqGFZIwR/rr5ZIEE/3HMh6NtnwKRhFSuKDemP549A6G3KAh7KXkZ
+	 QhwPciTs2PSEOrNjkRIIFcUTnUnQXpF9QYA9NZC4+V0FxgRfoC5iAl2vnXqgXMKn6Iw8n
+	 CA/n8tkOpi2Pc5k/J8FtnpEEK8Ncns6WuFRhsDKcofwe5lKGuZXTrz6AVMaVVHe6//g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=hifiphile.com;
-	spf=pass smtp.mailfrom=hifiphile.com;
-	dkim=pass header.d=hifiphile.com header.i=@hifiphile.com header.a=rsa-sha256 header.s=google header.b=O8sEwUbp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
-Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cfMI8Dne;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D75E9606A6AA;
+	Tue, 15 Dec 2026 14:53:47 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cfMI8Dne
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797346427;
+	b=oD7gPUKRbE6mtwBC02/fb6f3Q+Sv/6IR02DEcoZuEu7LTfIOr8XeRJi9TfuyZVqDpmYb
+	 e8mdpHdL7Jlyy9qmF9I2/WRXsFRSTRgPh6sOkYNq2Xi540CQ3O079NUkx39EBqnrGAaT1
+	 iXHElY1yEd66vmRSXuVvz4s0/zPLxuyrVi1SR6v4SO/gZ45yVIuy7PVPMvoCVGBBCvabS
+	 18jtXWHivtUcmvkwI3KakkS2WVnbV2a4pu07yxwCzMWOZH4vEockt/+IUXM30OnPOl54I
+	 oqkaOqh2vRXoNCIO2nynbzz1TEJejsopzyPA6+zuAK2yTMWA1bB647MihF+9SYQJ2Lg==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797346427;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=OV9liL4zI4fL/GoaFC2Tmmzm0HSb5UUtxJlDATm7KSQ=;
+	b=jtVgYdIPIBZ7NFyFeQxi4zufrLi7GyeyqTGEI9CTiHE+raPxJ9lgwl0BOrVWJhdSTHrZ
+	 +jF27gdQUwQJfsWAvA3jYpWPRNcmyDMa6sWbEW+U3hHZBjqLduvabtnVa7Z6ovPpW0BK4
+	 2JjH/h+3RiulpWGwtHLjPXLmvl36oBwUO/0/0SkAY0ZeifPXTU+UE6vdG2YHjoQLaY3F2
+	 /zb1njutH+2HlURZvfn2ieOKQrYZgOjt6srO9x4IwMpi8UwvuAG+d9weLkvRnINnwMGlg
+	 0xAk9pL23o+HPxKu9gGHuhnIrGuJUFc4jCopyo/eddJXomvXygqWwt3JaQ/zBp5voxQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D966B606A689
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:53:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D966B606A689
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hifiphile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hifiphile.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=hifiphile.com header.i=@hifiphile.com header.a=rsa-sha256 header.s=google header.b=O8sEwUbp
-Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3b03abeb440so6649711fa.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:53:42 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797346421; cv=none;
-        d=google.com; s=arc-20260327;
-        b=G6SNoXh7nN8zdYLYhysUjiYgP1uxDVjLB34/P8dMlew7l+01ZNv5PhdV++uOK6bXf4
-         9UavtfuucX+mog/hKUY+wlCZX/FYUiUwF/NQaQ60UI2kJMexbP/xAZp4pGdFAT6L6SyJ
-         DE4ZLhijbRZimVIfNkictQipvNjJt6KSEUGYeKx3qy5H29D6qLgAYrSyfWfSGz6fjz6C
-         F8fx0hsw3BZN+W6B+d1G+KecKGb1gkzFC0Em6K/gHlsuxJnZimfoTUOY0fWcStCSVTx0
-         TCQXTig4WjytKQWTwPAcwu/2c8btz/mNOlt0daIOt+g3xxdatnd5Aao3rXSH9p3urXrE
-         Pr9Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
-        bh=oA/w3dtKIXGu9GqhZUXRqpGAJEQV3SXWGGgg+fC1G8Q=;
-        fh=6JgvdaFFkvgO9EN3NCR/m1lCA7F/Fuy5gn8ypOBf/HE=;
-        b=fIVe/4XKnNT4iAnyEBbq6hD4Qii0xzKTqH3Cmlt8ePW1AIXm0Me0AFMiC8PXYWs8EG
-         AKSgvzaOVnUoJDbs0lonRHsS7sp/t6XEuG1c8P9WiKD/Ksj0NfCnxheIhOHY6ER28T2a
-         mJF6mO+ET1aOugzPs3XZ5cQi85WHDzsdxIcqlPMN3iLc9dhtrVhMV7rMJg+WGacb9Ymj
-         8nU0tHsGT9zGlcd7G1H/+qkFdrM5QM7Z+FrtZhF/0ykQ1XamB1HRblyoyk1Si0kcaavE
-         w+xoWcQGx3WOB73s0CC9EbBqf+y/BhE230mLt5LMokdxQZGIHMf82A0xiR/XDAQppd98
-         c6sw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=hifiphile.com; s=google; t=1797346421; x=1797951221; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=oA/w3dtKIXGu9GqhZUXRqpGAJEQV3SXWGGgg+fC1G8Q=;
-        b=O8sEwUbphvk4/2OIz2V3m3JQXdD4wWlSUzo+LUqRhTuZeOeo6HxeIZj111byYttelo
-         FI/N0i5zlYoD96fPNEUAo7xsVgo5BRUSo1dHRpynz+384ARSZDGmF7nphjjy0FCMFz+U
-         e2Tpa7Xe+1IzNSXMFGHesYw95PRe1x50Sv7SN9tN9IXAUXM3Z+Eq4PH6qZvLmpz/3dAp
-         /z48SivXryPhJ78j9pVzlgqlrOmaRBcSu81w8M4rP29DnuVORbdlSSd+JT5h9QD+K8KK
-         UYT4RUNC0E/Cydf+qXrIGQrQ8VotyXFj+lxVwHj0CFpr5VcFRby/dfbPCLcjC4kqojrn
-         bxLA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797346421; x=1797951221;
-        h=content-type:cc:to:subject:message-id:date:from:mime-version
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=oA/w3dtKIXGu9GqhZUXRqpGAJEQV3SXWGGgg+fC1G8Q=;
-        b=w4RRPIJbG23/IeNuaFtchSh3ViGpx5e/RfWtDp02O1z8q7MhfTlKCINirxFfBvt36E
-         g94VN6yDOcgl/YrJ9LghnVSH5YY75e7K2Ck1uMACnj+FfWsKcEsZwCqACKGuG4rgzXYa
-         WvwUQzvHi5LEbgiG1wZohrR3vNd5ZFlNALVCLgGA861Qjfw6WTuj3QfROO1gEvbxjiWl
-         TD/Eoew9LA7R3sky2c/Gys8s1z8MLOF9jAe0vV18xsv0yaPM04xlrGq/CBPhx07PO/GD
-         3tWuv+OGJeOq15YF++MBm3bZjD26mFCHW9DjIRm81t5IwU1T5ibDoCtWeQJ26X9ISM/N
-         TipQ==
-X-Forwarded-Encrypted: i=1; AL+hErGIjo5FjVTfCBvwruJf4F3HE7ui4ZRWJZJn/dcPstT1l7rKr/ByIMnL18UpXwcPlUNUqtj8FQ58i6H2yrM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUpjWeiU3KTLnmK5jPf3/5EKPQGh6Z6JMKCcUkOfXb5wgGZW4L
-	VVfRvlmLxDJ+Ls3ns9RMM3ZGn9h6EJxsDSSbx5w4nYfsFPSfxrBQPQGp04gPV8Np9AFqIc1pPse
-	s9DcqSDmF5JTYadbQveYyRnolB5REv8acwNHclx7BeYmMSKu/wodcuGskfWqB
-X-Gm-Gg: AZFdTZc/1KOXEw4f1n3SggrtaqmjcFLyrZXnH04I3MtkowS8UGi9v+Q0AI2trZnQQME
-	twSjMfiEv5AixBzw1MMnulx6lHxsTfVuesdr8VzANgMRMseTXBPTMkFM/YJR2ij1kaLpyiFKbTM
-	4U1Ftpk7nwRLUsHsp71/D/Sd6kJRyYOcBrKkk7TlXNxls83CGgZofN/wECHPbd1qP/AJBtSKicM
-	B7jr/kBL1kQEqqT8RMD5RgnTeSacSRMgAySVzha9dlhJXeYDnTRk0AQBmqFQpSt9ohlmI/fDZew
-	9LlU2wr9YnsArY/frL+Wzpiyks+VgLC2mjQhqdpSJf0uiYgzKjyXOEOW3nsWUV/DO5ceStkUlj9
-	iYmGCGNLt/g8ux461BB4W/uFUbCiUUZrXHAlAP21ZiWJv8smHX3wNQjnckCMnE4CNBLP6cupvy3
-	aXsmQ=
-X-Received: by 2002:a05:651c:1594:b0:3ac:fe79:5a6f with SMTP id
- 38308e7fff4ca-3b871de8f8fmr9365591fa.3.1797346420427; Tue, 15 Dec 2026
- 06:53:40 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 0F5471F01566;
+	Tue, 15 Dec 2026 14:53:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797346427;
+	bh=OV9liL4zI4fL/GoaFC2Tmmzm0HSb5UUtxJlDATm7KSQ=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=cfMI8DneDIT/z5b3hYsUYho7x6ENyOEZqStWuA9/sbun3K2EH16AgjDyRr0BDMfKt
+	 JrpGtESDcbguC5hNdDbc0BcU6RRTcCo3a98i2zuoFGMPhORRrd17DBWi4uW+J6T7D9
+	 Rc2Qh9xnaveCreFwnPXPQP788ftlK9/0AF3GhgrtvET7YLka7sMnPmKhwaUfqbYZLh
+	 oJFoHl7hq8NsOj9kGb6YrVL3R2KE6hdt8Y2g2bTUafZS7V2hLm9cX7upYpsvC9thvX
+	 vzPqf3EnrtZMh6AjJP11nRBgXBKEBzKTlF4r4MW69vMsMcAOi7MbcQX5YUSIHaLiAL
+	 LzajKWp7/tMqA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 67A08541D5;
+	Tue, 15 Dec 2026 14:53:46 +0000 (UTC)
+From: Bagus Hanindhito via B4 Relay <devnull+hanindhito.bagus.my.id@kernel.org>
+Subject: [PATCH v2 0/2] drm/xe: Fix dma-buf import of large system-memory
+ BOs behind an IOMMU
+Date: Tue, 15 Dec 2026 14:53:45 +0000
+Message-Id: <20261215-xe-dmabuf-segsize-v2-0-bfeb50d8494d@bagus.my.id>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,183 +84,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-From: Zixun LI <admin@hifiphile.com>
-Date: Tue, 15 Dec 2026 15:53:29 +0100
-X-Gm-Features: Aa3M54qvjaFDBknjeAnRlWGu0iAmoIdY90I_Oi6Dvvndwj1eKR_VfCmjTTkpxzU
-Message-ID: <CA+GyqeZdUb0DVrXG5EA_A7kEK49f2jf8emX3tv4oyR6SPF3RPQ@mail.gmail.com>
-Subject: [BUG] vt: keyboard: kbd_start() resets the LEDs of every keyboard
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>
-Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
-	Samuel Thibault <samuel.thibault@ens-lyon.org>, linux-serial@vger.kernel.org, 
-	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAHlUIWsC/32Oyw6CMBREf4V0bUkfQtSV/2FY9HGBa8IjvUBA0
+ n+34N7lSWbOzM4IAgKxR7azAAsSDn0CdcmYa03fAEefmCmhSqnEja/AfWfsXHOChvCT8O6d0TW
+ 4UmqWemOAGtfT+ap+TLN9g5sO0ZFokaYhbOfoIo/cP/8iueCgnPbFVQhpi6c1zUx5t+XpWxVj/
+ AKhmJ8dxgAAAA==
+X-Change-ID: 20261208-xe-dmabuf-segsize-d9dca3fec613
+To: Matthew Brost <matthew.brost@intel.com>, 
+ =?utf-8?q?Thomas_Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>, 
+ Rodrigo Vivi <rodrigo.vivi@intel.com>, David Airlie <airlied@gmail.com>, 
+ Simona Vetter <simona@ffwll.ch>
+Cc: intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Bagus Hanindhito <hanindhito@bagus.my.id>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797346426; l=3383;
+ i=hanindhito@bagus.my.id; s=20261208; h=from:subject:message-id;
+ bh=oqDGB2Z8O/D+lndnCPUGkuG7bK8jSQal1klPrt5rOLE=;
+ b=5xBWGKE+/rxBmRITsI+UG556tEsxyzQFrNqZ9ipwPEd9lzTFnhuBS2UrTTWbOQlV+tJZXBdVw
+ mPJ4oIo+136A2ksp01TPEi6Nq79PSNDlpl6b8SuaaysOi/eqERQ8aO8
+X-Developer-Key: i=hanindhito@bagus.my.id; a=ed25519;
+ pk=0+Cz2ZVMrTO0M0BA4K5O3pTzRtODR/t9e15u1KX/sz4=
+X-Endpoint-Received: by B4 Relay for hanindhito@bagus.my.id/20261208 with
+ auth_id=1807
+X-Original-From: Bagus Hanindhito <hanindhito@bagus.my.id>
+Reply-To: hanindhito@bagus.my.id
 
-Hi,
+With two Arc Pro B70 GPUs and the Intel IOMMU in DMA translation mode,
+an 8 GiB host USM allocation in a Level Zero context that spans both
+GPUs cannot be used from the second GPU. The first GPU exports the BO
+and the second imports it; xe_dma_buf_map() builds the sg table with
+drm_prime_pages_to_sg(), whose segments can come close to 4 GiB, and the
+boundary padding in iommu_dma_map_sg() overflows sg->length.
 
-With CONFIG_INPUT_LEDS and CONFIG_LEDS_TRIGGERS enabled, kbd_start()
-sets the lock LEDs of every keyboard to the lock state of the
-foreground VT, not only the LEDs of the keyboard it is called for. The
-input core calls it when a keyboard is opened, when it is uninhibited,
-and when a process that grabbed it (EVIOCGRAB) releases it. So
-connecting any keyboard, or ending a grab on any keyboard, rewrites the
-LEDs of all the others.
+On 6.17 this leaks IOMMU PTEs and floods the log with "DMA PTE ...
+already set" (the IOMMU side is fixed by commit 1c8f6308e557
+("iommu/dma: Catch scatterlist length overflows"), which turns it into
+-EINVAL). xe then returns -EBUSY from VM_BIND, which the compute runtime
+retries forever. On drm-tip (7.4.0-rc5) there is no leak, but the
+process still spins in VM_BIND -> xe_dma_buf_map() until it is killed
+(56 minutes in one run).
 
-This breaks the LEDs under a Wayland compositor. The compositor owns
-the VT and drives the LEDs itself from its own keyboard state, which
-usually differs from the VT's: NumLock is OFF on the VT by default but
-often ON in the session. When kbd_start() runs, the other keyboards'
-LEDs switch to the VT state, and the compositor does not write them
-again because its own state has not changed. Those keyboards then show
-NumLock OFF while NumLock is ON. Users press NumLock to "fix" the LED,
-and that turns NumLock OFF. This happens often in practice: remote desktop
-tools create a uinput keyboard per connection, and barcode scanner
-applications grab and release their scanner.
+Patch 1 caps the segment size with xe_sg_segment_size() of the
+importer, as xe already does for its own TT sg tables, rounded down to
+a multiple of 2 MiB. Patch 2 returns
+the real mapping error instead of -EBUSY, so that a mapping failure is
+reported instead of retried.
 
-Reproduced on Debian 13, kernel 6.12.121+deb13-amd64
-(CONFIG_INPUT_LEDS=y, CONFIG_LEDS_TRIGGERS=y; every input*::numlock LED
-has [kbd-numlock] as its active trigger), with KDE Plasma 6.3 (KWin,
-Wayland). I have not run mainline; I read the code involved in
-mainline 741be8d29b7e (after v7.4-rc7), and it is unchanged.
+Bug report: https://gitlab.freedesktop.org/drm/xe/kernel/-/issues/9944
 
-Reproduction 1: grab release, no compositor needed
---------------------------------------------------
+The fix is in xe only. An alternative is to cap the segment size in
+drm_prime_pages_to_sg() for all drivers, but that function only knows
+the exporting device, while the boundary that matters is the
+importer's.
 
-Needs read/write access to two keyboards' event nodes (root or the
-input group), python3-evdev, and the VT holding NumLock on:
+Tested on drm-tip 7.4.0-rc5 (64148b3cf): with v1 of the series, host
+buffers of 1 GiB to 24 GiB (17 runs, including 3 rounds of
+8/12/16/24 GiB) copy correctly to and from the second GPU with no DMAR
+errors or warnings, and host<->GPU bandwidth is unchanged from 1 to
+12 GiB on both GPUs. Without it, the second 8 GiB run after boot hung
+as above. Patch 1 was also tested backported to Ubuntu 6.17.0-41. The
+series builds on drm-xe-next with W=1 and CONFIG_DRM_XE_WERROR.
 
-  import evdev, fcntl, os, struct
-  EVIOCGRAB = 0x40044590
-  a, b = "/dev/input/eventA", "/dev/input/eventB"   # two keyboards
-  def numl(p):
-      return evdev.ecodes.LED_NUML in evdev.InputDevice(p).leds()
-  def ev(t, c, v):
-      return struct.pack("llHHi", 0, 0, t, c, v)
-  fd = os.open(a, os.O_WRONLY)       # switch A's NumLock LED off
-  os.write(fd, ev(17, 0, 0) + ev(0, 0, 0))   # EV_LED/LED_NUML, SYN
-  print("A after writing off:", numl(a))
-  d = evdev.InputDevice(b)           # grab and release B
-  fcntl.ioctl(d.fd, EVIOCGRAB, 1)
-  fcntl.ioctl(d.fd, EVIOCGRAB, 0)
-  print("A after a grab release on B:", numl(a))
+The v2 change to patch 1 (the 2 MiB rounding) was tested backported to
+Ubuntu 6.17.0-41: host buffers of 4 GiB + 4 MiB, 8 GiB and 12 GiB copy
+correctly to and from the second GPU, and in all 12 traced sg tables of
+4 GiB or more, the DMA address minus the BO offset stays constant
+modulo 2 MiB.
 
-Output, with A a USB keyboard and B a uinput keyboard: A's LED stays
-off (it stayed off for a second in another run) until B's grab is
-released, and then follows the VT state:
+---
+Changes in v2:
+- Patch 1: round the segment size limit down to a multiple of 2 MiB.
+  The boundary padding after segments of 2 GiB - 4 KiB can be a
+  non-multiple of 2 MiB, which shifts the DMA addresses of the rest of
+  the BO off their 2 MiB phase and rules out 2 MiB GPU pages there
+  (pointed out by Sashiko).
+- Patch 1: explain in the commit message why drm_prime_pages_to_sg()
+  does not use the limit that xe sets with dma_set_max_seg_size():
+  it reads dma_max_mapping_size(), not max_segment_size (Matt).
+- Patch 2: add Matt's Reviewed-by.
+- Rebase on current drm-xe-next.
+- Link to v1: https://patch.msgid.link/20261208-xe-dmabuf-segsize-v1-0-e2c3d54001b5@bagus.my.id
 
-  A after writing off: False
-  A after a grab release on B: True
+---
+Bagus Hanindhito (2):
+      drm/xe: Limit the sg segment size of dma-buf mappings of TT BOs
+      drm/xe: Return the mapping error from xe_dma_buf_map()
 
-Same result with B a USB barcode scanner (HID keyboard), the case that
-applications grabbing a scanner hit. Taking the grab leaves A's LED
-alone; releasing it resets A's LED.
+ drivers/gpu/drm/xe/xe_dma_buf.c | 43 ++++++++++++++++++++++++++++++++---------
+ 1 file changed, 34 insertions(+), 9 deletions(-)
+---
+base-commit: 9d9f429ed638b953f817678dda9d258e2283eab7
+change-id: 20261208-xe-dmabuf-segsize-d9dca3fec613
 
-Reproduction 2: connecting a keyboard, under Wayland
-----------------------------------------------------
+Best regards,
+--  
+Bagus Hanindhito <hanindhito@bagus.my.id>
 
-1. Log in to a Wayland session whose compositor sets the keyboard LEDs
-   (KWin here), with NumLock on in the session. The session's VT keeps
-   the default NumLock off.
 
-2. Connect another keyboard, or re-authorize one:
-
-     # echo 0 > /sys/bus/usb/devices/<port>/authorized
-     # echo 1 > /sys/bus/usb/devices/<port>/authorized
-
-3. Read the LEDs:
-
-     # grep . /sys/class/leds/input*::numlock/brightness
-
-   The keyboard that appeared has NumLock lit (the compositor sets it).
-   Every other keyboard's NumLock LED is off, while NumLock is on.
-
-4. Switch NumLock on in the VTs (setleds -D +num < /dev/ttyN) and
-   repeat step 2: every LED stays lit.
-
-Output. The scanner is a USB HID keyboard and the RustDesk keyboard a
-uinput device. The Logitech LED was already off from an earlier event:
-
-  VT NumLock off, before:
-    Newland Auto-ID DM13 USB KBW: 0
-    Logitech USB Keyboard: 0
-    RustDesk UInput Keyboard: 1
-  after re-authorizing the scanner:
-    Logitech USB Keyboard: 0
-    RustDesk UInput Keyboard: 0
-    Newland Auto-ID DM13 USB KBW: 1
-  VT NumLock on (setleds -D +num), after re-authorizing the scanner:
-    Logitech USB Keyboard: 1
-    RustDesk UInput Keyboard: 1
-    Newland Auto-ID DM13 USB KBW: 1
-
-Analysis
---------
-
-kbd_start() is the kbd handler's ->start(), which include/linux/input.h
-describes as called "when device is open and ready to process events,
-and also when device is uninhibited or when a process that "grabbed" a
-device releases it". Its own comment speaks of one keyboard:
-
-  /*
-   * Start keyboard handler on the new keyboard by refreshing LED state to
-   * match the rest of the system.
-   */
-  static void kbd_start(struct input_handle *handle)
-  {
-          tasklet_disable(&keyboard_tasklet);
-
-          if (ledstate != -1U)
-                  kbd_update_leds_helper(handle, &ledstate);
-
-          tasklet_enable(&keyboard_tasklet);
-  }
-
-Without LED triggers, kbd_update_leds_helper() injects EV_LED into that
-one handle. With CONFIG_INPUT_LEDS and CONFIG_LEDS_TRIGGERS, since
-commit 5235552273e6 ("tty/vt/keyboard: define LED triggers for VT LED
-states"), it ignores the handle and fires the triggers:
-
-  static int kbd_update_leds_helper(struct input_handle *handle, void *data)
-  {
-          unsigned int led_state = *(unsigned int *)data;
-
-          if (test_bit(EV_LED, handle->dev->evbit))
-                  kbd_propagate_led_state(~led_state, led_state);
-
-          return 0;
-  }
-
-kbd_propagate_led_state(~state, state) treats every LED as changed and
-calls led_trigger_event() on each kbd-* trigger. input-leds binds those
-triggers to the LEDs of every keyboard by default, so the refresh meant
-for one keyboard reaches all of them.
-
-The compositor cannot easily correct it either: KWin, for one, writes
-the LED state to a keyboard that appears and leaves the others alone,
-since its own state has not changed.
-
-Possible directions
--------------------
-
-The refresh is still needed for the one keyboard: after a grab is
-released, its LEDs may have missed trigger updates made during the
-grab. Two ways to keep it to that keyboard:
-
-- Inject EV_LED into the handle only, as the build without triggers
-  does. Simple, but it also overrides an LED that the user has moved to
-  another trigger, or to none, through sysfs.
-
-- Refresh only those LEDs of the handle's device that are still
-  attached to a kbd-* trigger. This respects sysfs choices, but
-  kbd_start() would need to reach the device's LED class devices.
-
-Workarounds until then:
-
-- Give the VTs the session's lock state: setleds -D +num < /dev/ttyN
-  for each VT. Tested here; every LED stays in step.
-
-- Detach the triggers: echo none > /sys/class/leds/inputN::numlock/trigger.
-  Not tested. From led-triggers.c, removing a trigger also switches the
-  LED off, so it stays off until the compositor next writes it.
-
-Thanks,
-Zixun LI
