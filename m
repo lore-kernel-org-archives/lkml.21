@@ -1,123 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.251.105.195
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358080;
-	b=hGzkMIW/Nky5xvpuqrvfzo/LTs/aM+PmGAVocPEffCA1PS1Yr+fKV3RS5rdtHfad/SxH
-	 Oj5CK0/nbaHQ7Xg4jm72DZntPFiiBHggrR+412gvKWrQoq2ZqqD6il4R7oQ4SAWZ1V254
-	 RbCgqaKgIWXVIseYqZe/VRsugnOnBzJMsxzZ8NhccjCRZX/6jhMEqozn+dMZO46kDT7lu
-	 9Ns4QkObr/Ji4WSeVRCTVFNUf4ph/pH7hDE4OX0sTZ70UDOWaB8lBKrpIOfKoTx8Sn5r3
-	 nByWUSz28w4z/jW2s+mFwNVVKDTd/ej5+PLkvmdGDBBtuC4YrB2A/ZGSZs6En9loglQ==
+	t=1797358099;
+	b=vIEvRcbECyTecwbgx0CsavSXpv5J4L5QU0k7ei2WmGfZY01sUBVX54BWdfK6CqLWHhx7
+	 Ij1IaFfn92EHIQw8+VzYryfaCt8W/WjStEldSZRSewCF2b0ov5c9WYXzLaIElyt0dfBvM
+	 NIyelT/6k5qkYQw72TXuhpmLOZ83YJjD17yOdV7qRvyvuSgbfOw3+UpYmA3IjWOG5Kdtb
+	 iFHUFBR31b9Vxv2u37q+2IHS6aXFH/2lZyiLtRukaowUKh7CuQFuDU3NkDVld1M21G0s7
+	 QInXu4MDHLK50XacQz8TXGk7ZlGLiuoM6VezQRJsaTDzjsaIq6L6pcM0LgiDKf7/Rdg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358080;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To:User-Agent:X-Spamd-Result:
-	 X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=g+8quJ2r3018YdAmCZsh8whOOgD8eGCXS7n+W5sXdcA=;
-	b=PDwyOOPA5TecLGYVj6pzjW6ACBoSwVkA/jFIf38SnUx5cBLSmXFf+H8j62KQS8DGNpV5
-	 0gzVkB6myPQx39DdbaB4P0c++sdMj8VjYt06Pm89POQ/cjGXj20c75ZjFt5G74JGOdylL
-	 ukVIo5ewiOBHRRNFASVTiJdktN0vbrEV999iIAcGxybC9KyR2xpu45KJv6snTFAMKd4tT
-	 vjRah+mOVr+d1e7jKbPZkjMHaBX5tvDmNfpL+vunc2UemdXvPtrSdjHUCTuuvcTPtvYGA
-	 b1UyUS/p7/RHas1cRi8dzRwMBnQAtAcxen4MkwkTmyt27DCKaUi/zmVv3wIOB1pdipA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358099;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Vq83UKD9lJgxI10NwL6QlSwob0vH28wp7tW8qNXXW3k=;
+	b=4yCm6TOHUgyLL3ZFitF4+oG7DGonuRTXQWeVHjHG9ORsUQeUDGahFI/GJKQAkO0lMEKF
+	 v4WCBx2uOJi82T6euI7F1dktuyPjbehWgynG69e1ba18X2vPd7KwoZWV+W585lcLhHv7O
+	 oMDx2fs16ZirAfHCozR6R8u5Wo96j/2eTFitZsoHCGNb8EOq7ygY+dVXBBaa3CyxUB6vX
+	 yrF6vOqxwZVrKMoVi14QAB1puBj/Hf7m5wJV/2ITxNNI2/zurUapZFKmI4/BO3N8Ni4F7
+	 bJmfzUBSNeNS0IXQKjZYt9gL2bUuaA5DOeidnN638STst8Cp+uTwShnj+NW7VNnX7rA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QyWkl55Z;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/vikD0Vf";
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QyWkl55Z;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b="/vikD0Vf";
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dmarc=pass header.from=collabora.com;
+	spf=pass smtp.mailfrom=collabora.com;
+	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ehxFdfSm;
+	arc=none smtp.remote-ip=148.251.105.195
+Received: from bali.collaboradmins.com (bali.collaboradmins.com [148.251.105.195])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 067D3606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:07:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 067D3606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6881E606A31D;
+	Tue, 15 Dec 2026 18:08:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6881E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QyWkl55Z;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/vikD0Vf;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=QyWkl55Z;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=/vikD0Vf
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	dkim=pass (2048-bit key, unprotected) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=mail header.b=ehxFdfSm
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=collabora.com;
+	s=mail; t=1797358096;
+	bh=6DNvYy9noeTBo3J5eR1k2DdRW+F89q9wA3wg9YuStck=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To:From;
+	b=ehxFdfSm1G2K/P/9SXVxdO7tT9sGKDujdZWOlF3vOQf0KwdjeosD2ST6c1Fie4hdR
+	 IBq/TTwHUBU7VJxN72G96MDAmWAr5GVMgegZjC6VfkwlFTS2vDbxqvhRY5aM/EtT8b
+	 ivBukLcudBxZLfzmyHiYjLfrO5VVhcwN1x6z55dP4awIss5sWbAKnCItsRzRDk/VV3
+	 tE4UOMTJqvNqDq8DehTDWnVkk8qk6Wa4bjsVsrLfYu/s8QpbbAkF/hmM6Gp0/pPLLn
+	 6fVZhMgA7SRaFDdLoWRpV7e32+uqzH3fROpPlSYMYITNn2fNvOiGJqPGBglsSdQzOW
+	 LkrwJJUB/7YmQ==
+Received: from [100.64.0.241] (unknown [100.64.0.241])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange x25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
 	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 9D35C22702;
-	Tue, 15 Dec 2026 18:07:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797358077;
-	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
-	 cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=g+8quJ2r3018YdAmCZsh8whOOgD8eGCXS7n+W5sXdcA=;
-	b=QyWkl55ZIITfauLJrxYXZjVkiS8apNvOUQzxfXs5laW0FEEx3FtV5zALnxHsX5g0xCB+Kf
-	vLJkgQcxlSB8b+1g6ivdbtzVt5MMzPYEnb2sKNvcoawV40eA5xhFcJHz8ME0cd5wClsLTd
-	p4CO3xGXK9HBm7UXFMXpsK1B8DwJ+Kk=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797358077;
-	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
-	 cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=g+8quJ2r3018YdAmCZsh8whOOgD8eGCXS7n+W5sXdcA=;
-	b=/vikD0VfuaOxxdzNbJVoOu/JZC0EMTo22rGr1UQ1TmDaytA7G43BpVG/d3ULcLhiXfjMdc
-	XyaJ7RZCoaSVdkAA==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797358077;
-	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
-	 cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=g+8quJ2r3018YdAmCZsh8whOOgD8eGCXS7n+W5sXdcA=;
-	b=QyWkl55ZIITfauLJrxYXZjVkiS8apNvOUQzxfXs5laW0FEEx3FtV5zALnxHsX5g0xCB+Kf
-	vLJkgQcxlSB8b+1g6ivdbtzVt5MMzPYEnb2sKNvcoawV40eA5xhFcJHz8ME0cd5wClsLTd
-	p4CO3xGXK9HBm7UXFMXpsK1B8DwJ+Kk=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797358077;
-	h=from:from:reply-to:reply-to:date:date:message-id:message-id:to:to:
-	 cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=g+8quJ2r3018YdAmCZsh8whOOgD8eGCXS7n+W5sXdcA=;
-	b=/vikD0VfuaOxxdzNbJVoOu/JZC0EMTo22rGr1UQ1TmDaytA7G43BpVG/d3ULcLhiXfjMdc
-	XyaJ7RZCoaSVdkAA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 3022E1344F;
-	Tue, 15 Dec 2026 18:07:57 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id yWbsCP2BIWvUawAAD6G6ig
-	(envelope-from <dsterba@suse.cz>); Tue, 15 Dec 2026 18:07:57 +0000
-Date: Tue, 15 Dec 2026 19:07:55 +0100
-From: David Sterba <dsterba@suse.cz>
-To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Cc: kernel test robot <yi1.lai@intel.com>, oe-lkp@lists.linux.dev,
-	lkp@intel.com, linux-kernel@vger.kernel.org,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>, Will Deacon <will@kernel.org>,
-	Boqun Feng <boqun@kernel.org>, Waiman Long <longman@redhat.com>,
-	Nick Terrell <terrelln@fb.com>, David Sterba <dsterba@suse.com>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nick Desaulniers <ndesaulniers@google.com>,
-	Bill Wendling <morbo@google.com>,
-	Justin Stitt <justinstitt@google.com>,
-	"David Hildenbrand (Arm)" <david@kernel.org>, llvm@lists.linux.dev
-Subject: Re: [PATCH v2] locking/rwsem: don't let readers retain the lock past
- a queued writer
-Message-ID: <20261215180755.GA1008238@suse.cz>
-Reply-To: dsterba@suse.cz
-References: <20261126-rwsem-dont-steal-from-queued-writer-v2-1-9772914de49e@kernel.org>
- <202612080935.7463565b-lkp@intel.com>
- <axf1QXPmOhWJg5UA@gremlin>
+	(Authenticated sender: cristicc)
+	by bali.collaboradmins.com (Postfix) with ESMTPSA id 01B2617E02FC;
+	Tue, 15 Dec 2026 19:08:15 +0100 (CET)
+Message-ID: <25a4b0d1-3e15-481a-bb94-9de6d1cc0e97@collabora.com>
+Date: Tue, 15 Dec 2026 20:08:15 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,72 +61,90 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <axf1QXPmOhWJg5UA@gremlin>
-User-Agent: Mutt/1.5.23.1-rc1 (2014-03-12)
-X-Spamd-Result: default: False [-13.00 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	HAS_REPLYTO(0.30)[dsterba@suse.cz];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	TO_DN_SOME(0.00)[];
-	RCPT_COUNT_TWELVE(0.00)[18];
-	RCVD_TLS_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	MID_RHS_MATCH_FROM(0.00)[];
-	REPLYTO_ADDR_EQ_FROM(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_COUNT_TWO(0.00)[2];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:replyto,imap1.dmz-prg2.suse.org:helo]
-X-Spam-Score: -13.00
-X-Spam-Flag: NO
-X-Spam-Level: 
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 04/25] drm/display: hdmi-state-helper: Reject
+ connectors lacking HDMI funcs
+From: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+To: Helge Deller <deller@gmx.de>, Thomas Zimmermann <tzimmermann@suse.de>,
+ Sam Ravnborg <sam@ravnborg.org>,
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Maxime Ripard <mripard@kernel.org>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>
+Cc: kernel@collabora.com, linux-fbdev@vger.kernel.org,
+ dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20261202-drm-conn-hdmi-cleanup-v2-0-ba7d32550ea4@collabora.com>
+ <20261202-drm-conn-hdmi-cleanup-v2-4-ba7d32550ea4@collabora.com>
+Content-Language: en-US
+In-Reply-To: <20261202-drm-conn-hdmi-cleanup-v2-4-ba7d32550ea4@collabora.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 08, 2026 at 12:35:54PM +0000, Lorenzo Stoakes (ARM) wrote:
-> On Tue, Dec 08, 2026 at 10:57:05AM +0800, kernel test robot wrote:
-> > 05441d697f7f9a92 38bd80d9177fe074c62293387f2
-> > ---------------- ---------------------------
-> >          %stddev     %change         %stddev
-> >              \          |                \
-> >     441.35 ±  6%     -10.6%     394.54        fxmark.ssd_btrfs_DWAL_128_directio.iowait_sec
-> >       6.98 ±  6%     -10.6%       6.24        fxmark.ssd_btrfs_DWAL_128_directio.iowait_util
-> >       9.31           -10.3%       8.35 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.irq_sec
-> >       0.15           -10.3%       0.13 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.irq_util
-> >       1.50           -21.4%       1.18        fxmark.ssd_btrfs_DWAL_128_directio.softirq_sec
-> >       0.02           -21.4%       0.02        fxmark.ssd_btrfs_DWAL_128_directio.softirq_util
-> >    1395077           -31.0%     962636 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.works
-> >      27859           -31.0%      19209 ±  2%  fxmark.ssd_btrfs_DWAL_128_directio.works/sec
-> >      32961 ±  5%     -42.5%      18968 ±  7%  fxmark.time.file_system_outputs
-> >       8165 ±  5%     -24.5%       6164 ± 12%  fxmark.time.voluntary_context_switches
-> 
-> The bigger deltas seem scheduling-related?
-> 
-> The fact that I can't even get this test to even delta on this _at all_ let
-> alone this much makes me wonder if there's something else at play here.
-> 
-> I do note that btrfs seems to be relying on rwsem implementation details
-> though (!)- 'The rwsem implementation does opportunistic spinning which
-> reduces number of * times the locking task needs to sleep.' - which seems
-> to not be a great strategy.
+Hi Maxime,
 
-We used to have own locking primitive for b-tree nodes which did more
-than spinning (reader preference, recursive). Removed in 196d59ab9ccc97
-("btrfs: switch extent buffer tree lock to rw_semaphore") with
-explanation. The switch to common locking was desirable for many reasons
-and the optimistic spinning is the only thing we rely on. In general a
-heavy seamphore does not need to go to sleep for possibly short locked
-sections, which we do have and I guess many other subsystems too.
+On 12/2/26 4:19 AM, Cristian Ciocaltea wrote:
+> Connectors not initialized via drmm_connector_hdmi_init() may still end
+> up in drm_atomic_helper_connector_hdmi_check(), e.g. when a driver
+> reuses parts of the HDMI state helpers.  Such connectors used to fail
+> gracefully: with max_bpc and supported_formats both zero,
+> hdmi_compute_config() found no usable format/bpc combination and
+> returned -EINVAL before hdmi_generate_infoframes() dereferenced
+> hdmi.funcs.
+> 
+> Upcoming changes replace the max_bpc and supported_formats fields with
+> drm_connector_hdmi_funcs counterparts, which would cause a NULL pointer
+> dereference in hdmi_compute_config() for such connectors.  Preserve the
+> existing behaviour by returning -EINVAL early when hdmi.funcs is not
+> set, along with a debug message, instead of running the format/bpc
+> computation only to have it fail with misleading messages.
+> 
+> While at it, fix an indentation issue in a later drm_dbg_kms() call.
+> 
+> Signed-off-by: Cristian Ciocaltea <cristian.ciocaltea@collabora.com>
+> ---
+>  drivers/gpu/drm/display/drm_hdmi_state_helper.c | 14 ++++++++++----
+>  1 file changed, 10 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/gpu/drm/display/drm_hdmi_state_helper.c b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
+> index c50cedc7fa65..37f4810db7c6 100644
+> --- a/drivers/gpu/drm/display/drm_hdmi_state_helper.c
+> +++ b/drivers/gpu/drm/display/drm_hdmi_state_helper.c
+> @@ -676,12 +676,18 @@ hdmi_compute_config(const struct drm_connector *connector,
+>  		    struct drm_connector_state *conn_state,
+>  		    const struct drm_display_mode *mode)
+>  {
+> -	unsigned int max_bpc = clamp_t(unsigned int,
+> -				       conn_state->max_bpc,
+> -				       8, connector->max_bpc);
+>  	enum drm_output_color_format fmt;
+> +	unsigned int max_bpc;
+>  	int ret;
+>  
+> +	if (!connector->hdmi.funcs) {
+> +		drm_dbg_kms(connector->dev, "Missing HDMI connector funcs.\n");
+> +		return -EINVAL;
+> +	}
+> +
+> +	max_bpc = clamp_t(unsigned int, conn_state->max_bpc,
+> +			  8, connector->max_bpc);
+> +
+>  	if (conn_state->color_format != DRM_CONNECTOR_COLOR_FORMAT_AUTO) {
+>  		switch (conn_state->color_format) {
+>  		case DRM_CONNECTOR_COLOR_FORMAT_AUTO:
+> @@ -701,7 +707,7 @@ hdmi_compute_config(const struct drm_connector *connector,
+>  			break;
+>  		default:
+>  			drm_dbg_kms(connector->dev, "HDMI does not support color format '%d'.\n",
+> -				conn_state->color_format);
+> +				    conn_state->color_format);
+>  			return -EINVAL;
+>  		}
 
-I do not see it as implementation detail but semantics of the locks, a
-soft promise that short locked sections will not cause sleep and
-potential delays or latency spikes. An implementation detail would be
-something like how long it will spin and such.
+Just a kind reminder on this one, so that we can merge the first 20 patches of
+the series.
+
+I'll resend the remaining 5 patches once the commits mentioned in the cover
+letter land in drm-misc-next, since they're required to get some of these tests
+passing.
+
+Thanks,
+Cristian
