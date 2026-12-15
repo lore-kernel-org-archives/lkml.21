@@ -1,79 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797327128;
-	b=JnIa03oG3moKNgV8mJXnRiV/1DJy9alOQv1OUzwb8kaTUiwHhSdn4lyIb396aLuP+prl
-	 fxJWfwjG6x2XHiHkoXN6aZqfB+W0NGhlQ4s89tUv6Sx7gJ49NGB52pPX5HOhq80RuvQX/
-	 JNkIi+adTE7yGL2kVBPphc81plTsvzSmPfa1zsFH7Y6xnAlYhpodEjilIIxd8zjaMWCJH
-	 4Nt8I3wX/hOcGPV9DX7aQl0XPuYkcogD3JZL6mkWyBpu86KUoC4Q3iDA+cjWvBYzxsHNY
-	 t5WDFHFmSheQg5jRFxoYVvTfOZWzZHbIsKNd7tYUzyofaHdR28M+eTAXHEeJimcI3oQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797327128;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CYARxRdgjyRx24H+tS4+R+9s4RuTfMVDbwTiML0gNQQ=;
-	b=AL4m6npyrumH1sDmhxDUb0YzXRFF+tiUdT+xvJORl5lBQHfKHs4Wr0NjNzfX4P+/Wpw8
-	 DF4ho/L1MEaOwLP3WVKB7SO+PyJykdjBcdAX8zVpfA2bJBQgmPMBCBup6duqpPqBo9lro
-	 j2LW/L/BXWDRZlBLj6QTM50RbvFE/XJ4X2mxWIVOuiVqeKfwYQyxOBcqmktfcv14OhUJz
-	 V8F0fPqoYK5Ss+SrN59b6VLm9liWOphtqQqHfxPyijTijINbsJy7A8M3ilPf5EQSlyRYW
-	 2K2QDVLX15aF5paX+NF+vicb91qT2nkvRNTeQB3iiD31yqOsl9xxoPypCtb7CfYaH8w==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ko4ZQW7X;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797327146;
+	b=m3EK5YA28L5uzNptBV+MQIsY7xYwCPdz9qqiiJcM9M9rqnTdRsrGKHATdVzO2SSGml+f
+	 /oPofhE1kwYkSBgCZRISI9+kqE2UNcORwFu8sglFRdICsCKYgR5RBMaQQU0NWWzskwors
+	 gHnL9YRgjqLZuhqyZpaxh5N/G55Z7HAQsus/37PdiUXRsytK8X9y6AWijOMe3x4iGV3Uw
+	 zpB5iRhhcIqdeFl/NUmG+mmq2AMv9D+vgdaEnn6WWlwr7lOjv4Adr9lcmfOABM46LKILY
+	 OywXL7dOm4+nqPlCi4Pzgb9EJg6YeMg5BXOXjgvXSYfmP/29vUSmXleBeKYsVWQPuRg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797327146;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=UUyEbeBW2J+2EnuQiFDpZCAjTU839mS4adzWKNlNtQg=;
+	b=EQQ41EOzTBrvAgIKWla5zF9V8rO8uXE2Jqh4wXC4AuH2q5jdaRsc2VgA7itovBbrwyQX
+	 Qv3mg5GuRobMDEQtn4BFkFEohfFsyl8xbKXMXD8vKLoGnz6RfMAJZO9B+MMdD4e5yFl96
+	 LRHYn/mAKjmxxeQQj+aTJNpayEasC0jEfBj1WRzimwstrT3DXG8etAm42rqdyRzwxp2z4
+	 wFH4YXNz3jsXa7RODk3xl/vcmL1DGGluDiQd3hXg2eLPYMGNZ/gMHV4y2FhIupz2sIeT3
+	 kqBh8n8x9PIEWefTn3X29oqw8bvlmXs2H3+OHjT2b4dawxpz84loD+hycnpmcmvQbpw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NBPNf9u9;
+	arc=none smtp.remote-ip=198.175.65.11
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2626F606A33B
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:32:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87DDF606A31F;
+	Tue, 15 Dec 2026 09:32:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87DDF606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ko4ZQW7X
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797327128;
-	b=d+b4Rss7i7gsN1YF1kH8lygyyfVmp4KhSUMNeaM5udV8/rzBAmW63Ckif7pUoQUBCRvl
-	 +0zXCEX+xnlXNkHFNm6X11CZIbKtSsKZBV9HAWeIYNcDXO9jpV1fiGcKrviD1VELn91yx
-	 dxEXA08NlYNiGgHuZq6YP58mnPrAbu8WQNHr4bmGFJ8YgNA47BGFnXt+DYul9+KFftM0L
-	 bi29QvIcrcR1tcH4pNWhb/nvkerBqfU8Pqy3WNwjOjLxDWnzpHTzYEWp1yF5NvIa6Mr2H
-	 hZHRuIVgZXEnMd2TxHodztO/aJuu4qBhrqZdiNPWGX+4BTuarcpFbeXutKsVN60nX+Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797327128;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CYARxRdgjyRx24H+tS4+R+9s4RuTfMVDbwTiML0gNQQ=;
-	b=dMHX/5opFKcMR0oj8BOhrFU3vWpNvcgC/AG8yrQ5O52Lz4btzCrN9wpWQm1az38DjXRx
-	 n1SWrczw38nR2d7v3kBbQiNuycHLh/iniolQttXdw2ekektGYrs3eXrn+TkIn8OzbaF++
-	 QLnE9q9lTdHr9x2aP4rzMgW8yTW0cliHj/Z3XPEhbVBOAPR85joN1GxKwak4UgEteWwdg
-	 mkzinpxJh2TC60mkKuzkpGwxpOK6V/fWAZtdb1zMAJAH1cSbq+TVEjqGH97cpv+noWi5e
-	 4KBx4T6OHMC8RHHTqXm16rPyNUA707AHmsvwjLnhJ9BwIwI6O+iX3iD3DQ9i8vbWu6A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 40C371F01569;
-	Tue, 15 Dec 2026 09:32:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797327127;
-	bh=CYARxRdgjyRx24H+tS4+R+9s4RuTfMVDbwTiML0gNQQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=ko4ZQW7XGhIW+yc+0LHJDcyev6vmWWIPuSV6R6AbeJUpAuu9rrnNQjpQfV1xnQKBE
-	 7jDMyXCxBmSaJ2g20oUcdNnKXV3dFV/23js4oMKIt9yPwljv6CB16TQv9QTPLNfUGO
-	 EZItyIxO/4PrGK5rm0YXQLQ4hVXmXs/bh31R0dXKL57MSre+oQx+asq4JzmpAWqLHI
-	 +AbJMXWUvyAHkWO11K/WVHIgq9qPW9tslKcK17JpzD/0F7kD+w+8UQkyGA7cF5OPQi
-	 2iwtEXK/FL9hJ3z153ljo/znxbhm9nrA3eOq3uUCf+MjiTXrtG7EvCrpQquwzTOI+1
-	 VKW0m2ynR+uMg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C12D55408F;
-	Tue, 15 Dec 2026 09:32:06 +0000 (UTC)
-From: Joshua Horne via B4 Relay <devnull+hornejd.etsu.edu@kernel.org>
-Date: Tue, 15 Dec 2026 04:30:47 -0500
-Subject: [PATCH v5 5/5] drm/amd/pm: stop disabling overdrive on Carrizo and
- Stoney
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=NBPNf9u9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797327146; x=1828863146;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=UUyEbeBW2J+2EnuQiFDpZCAjTU839mS4adzWKNlNtQg=;
+  b=NBPNf9u9494Z0+qC+2ZrMfLl9NYZotz1UsnwkIT3el+FJIcEP05JUTs/
+   ZJo3e/Mdiix6R+RgWxDRLFO59wupQA3hyYpKx4lVPhlrM3HX4fReB4yOZ
+   PUJHMVtR5WuGJrO7XE7Yzwl3bb62ZXXtdVZi5L3RZxVWprY69/9tCWtY/
+   5uure7j+AjYLkOOusliCk1RwFsAhFfjUjONXNSutA4+2/gYkDEppfmUN7
+   YC6NrgPYSfTP3Z8npoyYYCHDBuRXUhDheVEus8+5kSzLW/ihbCgL3ugoU
+   mtpy5rzMLHAfr3lZ5LXcFNQXN0tTh20AePvHGLY8oldN+KYEvOnCSmWGn
+   Q==;
+X-CSE-ConnectionGUID: ZKyxeJ//Tiy6jE8jV2b3YQ==
+X-CSE-MsgGUID: qeYLqvQHRL+EM7o6iJvs9w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6270351"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6270351"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 01:32:25 -0800
+X-CSE-ConnectionGUID: 2HvRkl71Tcu8Ufw8sf/cvg==
+X-CSE-MsgGUID: 8kJAA6whRjud+b7AQM1CYw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="17154854"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by fmviesa007.fm.intel.com with ESMTP; 15 Dec 2026 01:32:19 -0800
+Date: Tue, 15 Dec 2026 17:19:35 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: Peter Fang <peter.fang@intel.com>
+Cc: Dave Hansen <dave.hansen@linux.intel.com>,
+	Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Sean Christopherson <seanjc@google.com>,
+	Paolo Bonzini <pbonzini@redhat.com>,
+	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org,
+	linux-coco@lists.linux.dev, kvm@vger.kernel.org,
+	Jason Gunthorpe <jgg@nvidia.com>,
+	Tony Lindgren <tony.lindgren@linux.intel.com>,
+	Chao Gao <chao.gao@intel.com>, Xiaoyao Li <xiaoyao.li@intel.com>,
+	Binbin Wu <binbin.wu@linux.intel.com>,
+	Sohil Mehta <sohil.mehta@intel.com>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	Kishen Maloor <kishen.maloor@intel.com>,
+	Nikolay Borisov <nik.borisov@suse.com>,
+	Elena Reshetova <elena.reshetova@intel.com>
+Subject: Re: [PATCH v3 4/8] KVM: TDX: Add KVM_TDX_GET_QUOTE sub-ioctl for
+ quoting
+Message-ID: <ayEGJ8aFRxekTJ3h@yilunxu-OptiPlex-7050>
+References: <20261204182022.324230-1-peter.fang@intel.com>
+ <20261204182022.324230-5-peter.fang@intel.com>
+ <axfDVTbGgIyrU4+x@yilunxu-OptiPlex-7050>
+ <axiqY_n8T2XdsADs@intel.com>
+ <axrSn1pj5mbjEy44@yilunxu-OptiPlex-7050>
+ <axttgROKUMxHzECu@intel.com>
+ <ax+jJAe6pQ5I8zpJ@yilunxu-OptiPlex-7050>
+ <ayB88djf7jh5hnp8@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,79 +102,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-smu8-overdrive-v5-5-e67f37990220@etsu.edu>
-References: <20261215-smu8-overdrive-v5-0-e67f37990220@etsu.edu>
-In-Reply-To: <20261215-smu8-overdrive-v5-0-e67f37990220@etsu.edu>
-To: Alex Deucher <alexander.deucher@amd.com>, 
- Kenneth Feng <kenneth.feng@amd.com>
-Cc: =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- =?utf-8?q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>, 
- Lijo Lazar <lijo.lazar@amd.com>, Melissa Wen <mwen@igalia.com>, 
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Joshua Horne <hornejd@etsu.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797327124; l=1929;
- i=hornejd@etsu.edu; s=20261109; h=from:subject:message-id;
- bh=Zf0jn86JKDO6GCBscdwCMG/0Y1fKqx0BwqtPwHnywDo=;
- b=EwTvBdpfgjUpG1zuRxaNulaEEc7ZRDL4dxV3UXfwmcHOJ2EhOX2wCD0qemLsxgTaNcey1Eqi/
- W51kQFn46KwA/F1bkPWExNk+xIEoMh4a+CtaKSFRI3OWNYLfPgItoiD
-X-Developer-Key: i=hornejd@etsu.edu; a=ed25519;
- pk=HNOtiwerBbrJhfhzLHLxj3GDsUH9udRXflqnaI8sQmQ=
-X-Endpoint-Received: by B4 Relay for hornejd@etsu.edu/20261109 with
- auth_id=1469
-X-Original-From: Joshua Horne <hornejd@etsu.edu>
-Reply-To: hornejd@etsu.edu
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayB88djf7jh5hnp8@intel.com>
 
-From: Joshua Horne <hornejd@etsu.edu>
+On Mon, Dec 14, 2026 at 03:34:09PM -0800, Peter Fang wrote:
+> On Mon, Dec 14, 2026 at 04:04:52PM +0800, Xu Yilun wrote:
+> > On Thu, Dec 10, 2026 at 07:26:57PM -0800, Peter Fang wrote:
+> > > On Fri, Dec 11, 2026 at 12:26:07AM +0800, Xu Yilun wrote:
+> > > > > > 
+> > > > > > Why does the TDX module expect the host to provide the session_id, and
+> > > > > > given that the host just picks an arbitrary value and frees it anyway,
+> > > > > > what's the point of needing/choosing the argument?
+> > > > > 
+> > > > > My mental model is that sessions are a global resource in the TDX
+> > > > > module, and the session ID points to a slot inside the module. We
+> > > > > actually discussed having the module allocate states internally or
+> > > > > having the guest provide state pages in the TDG thread [1]. But now we
+> > > > > are returning to the host-based approach so the kernel does the session
+> > > > > allocation. In theory you could have more than one session per TD but
+> > > > > it's not a common case.
+> > > > 
+> > > > The changelog says the kernel only allow one Quote request per TD at a
+> > > > time. So I'm wondering if we really need a dedicate ida to manage the
+> > > > session_id. Why not leverage some existing TD identifier? kvm_tdx->hkid?
+> > > 
+> > > Hmm... That was an effort to protect the uABI so that a greedy TD
+> > > wouldn't be able to make other TDs wait. For example a userspace VMM
+> > > could in theory flood the kernel with quoting ioctls (even if there is
+> > > no guest vCPU asking for a quote). So to me it feels more like an
+> > > implementation choice. Using kvm_tdx->hkid (or any per-TD identifier) is
+> > > an interesting idea. I think the tradeoff is that it puts a new
+> > > restriction in the quoting architecture.
+> > 
+> > No, I'm not suggesting any TDX module change right now. I'm just asking
+> > the possibility of removing the session_id IDA management to reduce LOC,
+> > e.g.:
+> > 
+> > 	/* Explain why use hkid for session_id arg, if feasible */
+> > 	ret = tdx_quote_generate(&kvm_tdx->td, kvm_tdx->hkid, virt_to_page(report),
+> > 				 gq.report_size, quote_pages, gq.quote_buf_size,
+> > 				 &quote_size, &cmd->hw_error);
+> 
+> Oh I see. So how do you propose we map kvm_tdx->hkid to
+> [0, NUM_SESSIONS - 1]? The module doesn't always provide as many
+> sessions as the total number of available hkids. There can be more hkids
+> than the number of CPUs (the oversubscription case).
 
-Commit b7e919b9403f ("drm/amd/pp: Disable OD feature on APU/Iceland")
-disabled overdrive on these APUs, which the smu8 backend did not
-implement then. Now that it does, let the PP_OVERDRIVE_MASK bit of
-amdgpu.ppfeaturemask decide.
+But from your description, we are not expected to play well with
+oversubscription, is it?
 
-Document the pp_od_clk_voltage format for Carrizo and Stoney.
+And from your latest reply:
 
-Signed-off-by: Joshua Horne <hornejd@etsu.edu>
----
- drivers/gpu/drm/amd/pm/amdgpu_pm.c             | 7 +++++++
- drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c | 1 -
- 2 files changed, 7 insertions(+), 1 deletion(-)
+ 1. TDX supported sessions < num_pcpu		=> -EIO
+ 2. TDX supported sessions == num_pcpu < num_vm	=> -EBUSY
 
-diff --git a/drivers/gpu/drm/amd/pm/amdgpu_pm.c b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-index 48c52ac0fc77..12d178591c4b 100644
---- a/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-+++ b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-@@ -705,6 +705,13 @@ static ssize_t amdgpu_set_pp_table(struct device *dev,
-  * "c" (commit) to the file to commit your changes.  If you want to reset to the
-  * default power levels, write "r" (reset) to the file to reset them.
-  *
-+ * < For Carrizo and Stoney APUs >
-+ *
-+ * As for Vega10 and previous ASICs, for the engine clock only: there is
-+ * no OD_MCLK, no mclk range in OD_RANGE and no "m" command. The voltages
-+ * are those of the graphics (VDDGFX) rail. A clock is rounded down to one
-+ * the hardware can generate; OD_SCLK shows the result.
-+ *
-  *
-  * < For Vega20 and newer ASICs >
-  *
-diff --git a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c
-index 4d553be56396..1567b8fa2a6b 100644
---- a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c
-+++ b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c
-@@ -120,7 +120,6 @@ int hwmgr_early_init(struct pp_hwmgr *hwmgr)
- 		break;
- 	case AMDGPU_FAMILY_CZ:
- 		adev->pm.pp_feature &= ~PP_GFXOFF_MASK;
--		hwmgr->od_enabled = false;
- 		hwmgr->smumgr_funcs = &smu8_smu_funcs;
- 		hwmgr->feature_mask &= ~PP_GFXOFF_MASK;
- 		smu8_init_function_pointers(hwmgr);
+Do we really have to make so many policies? I actually don't think
+userspace can understand what they mean. Can't it just be simple:
 
--- 
-2.56.1
+   TDX supported sessions < num_vm		=> failure
 
-
+> 
+> > 
+> > > But there is no hard security
+> > > requirement for a TD to only get one quote at a time (even though it's a
+> > > common design choice).
+> > 
+> > The kernel doesn't have to retain the same flexibility as the module
+> > provides. If per-TD quoting is what we want and the fw ABI doesn't stop
+> > us from doing that , we can implement our code that way, is it?
+> 
+> Same question as above.
