@@ -1,79 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797321086;
-	b=Okp3+OvxxEhub5VZsvAqGtXnkQYZTdylD5AZX+YMYZWaBAmd1DD8VWo6qUmCSOhvXfSR
-	 iwFiXPzHHtwz7GXMvtdMGWuvbiV4mj/IZYqSEiUG5DOkBUhI1b4Meoy96n/qkYl5Kjj1v
-	 z+ZvqWQsMBYntOyLf4hN7xfKYZULVHMVi+kYNcXHb/Kj8PZd1ppz4RJTmPgtbz6MUdglN
-	 8nf31AdL+LpMI3wYYmWEgVeEEc7rQMDUv4IuEVX+uiRWafyFs5dQL3PDXa+VXZcFricOD
-	 oaI15LKG0So7lDM+i30vnortMvPjloD8AQhhJXj9TmmB1cfOMmDB4b2+GToNTaZOc3Q==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797321086;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4B7e1m4HlqdVzupjkqNXoxY1iuIm0levaoimqIdmJyA=;
-	b=LZnDjPVhjuOrCoo/IanRxZe1bgahwbWLBBHKb0PIRcKRCoBMd8BRIGXlom/LH/7io57p
-	 SWtz/cnf8d0xQrQ6aJGnn8HI50VnmHEWP/+InRKQWVV+q+8YfnS4NM5SLRyVcsOpkYwlx
-	 becLitHuzZHZcFRY0nop9MXEXZyw8qCN2Bu/uHiHqISGxKjJ8nUPyQixI5xxskbG06T0b
-	 nA/IwcSCzYKRLZOwVplZhisIxNRhIvMfQydWuOfC7BrdVeSomnUAlAqvdd1NWNyWiSeIM
-	 PJ0dEk/frtQu5C19arjpt9mMTb4U/hrAZi6cpcHDOLFdzLQLv8EZ7UOGWKQ0axhIFtA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gj2jP0aH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797321127;
+	b=npE21VRZkx8y7xg1i1GiWs0jFqE6VFyknM0227z3706VsAFMq/GCbBVyK2p+3EIAMZOk
+	 L5x8LLqpRKq3qy3JygSVCL1WrW/bGjBC512QLhgMjockYQVeszhmBOKJPO29WLj2FKHMR
+	 sy1SpFMTt4LfKXo2pbkXUfPb71XeVF6UDc7m+nD6tyC0hXBsU2XLfxBck2Apq9qmbGM3a
+	 OZvvuQL0QNtuCdiSp+P/Vfe8JVZ4FPOHfTkvc6hOmK148A9D9SNHdzlLkdE4OyTYkit5B
+	 m3UwthgUW6WrCDsH0kGaXpEwcISmNRCi8DAZ/9I9uGKgTslXCnUivDaf0iKGn/FPIKA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797321127;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=6/MiKnF2MTC4kSOKro8T1UFA2XqFpJ6SJm/SoUDG24w=;
+	b=NW6ZpeRLShNzPFT4qyGqQKfaMTh7vEckIbJI4qR+JUw5M23PjJoi57w1v8bDEqz7eSJr
+	 V4yPFRTz6YEONztMGqJt/gPi7ADLr7YwnCYuDTBpl1YFC6Px0xhHQfbqTDVKK5EsNr6bD
+	 Kr9gpNE8QuBlerGwuoABqKwgjoV/K76USUJEqqKSXgPtChSRupC3EcqyKcoV7/da+fO8G
+	 kxjwvsWY4qRR2cL5tsvDuN+sQjR/0adQzFB+C45w2h8bMnWrfyw+FRWzUqB6du5uo6a8q
+	 DVbuK1CeReD4myYnIVfKCa6HRHSZWrqzuMaMp0f7vUqqO3WOBPpYx3btiWz/IrfuIdg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b="AN/hOS/Z";
+	arc=none smtp.remote-ip=54.243.244.52
+Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73081606A31D;
-	Tue, 15 Dec 2026 07:51:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FEB8606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:52:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FEB8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gj2jP0aH
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797321086;
-	b=EreL0Gov1ZwcKDbCZ4UzgW8uUlIzEwuLbnkyzCwW1ln68M3KJ7n+sByBl50vpAHxCJkR
-	 6ZtIJIG7C8BhmwXB2WeKpBIjUVdeo44j2WO5Lxog5EQhdl7QTloRy/B+K6AJjFyjJSweB
-	 nYBIwCkphOq3ZUE8qqTjuqE4tAiZuyzWpRceg4od+scwn7fwEbovd1gtKldG/1s6XYSoK
-	 Sz7nW5apIjFzvX77dKm68oh5z5i5/PieLeQgHSd0TOFXE51cP6iBCpEjscXyEkSd9x6cr
-	 MeQpNiIZOEJZZdeQvdjucEmayzO7bsiQHop8NGGhZj6tMHxRS028hkz6J1+u5YD7L2Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797321086;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4B7e1m4HlqdVzupjkqNXoxY1iuIm0levaoimqIdmJyA=;
-	b=fMkeHsw5Bn3m6B2VbwKL4FRma9IHN0BH0YNwR1L2rQV+7YeR481QSlNkQ8cqnR8XobqY
-	 JTgVjT679+3MIxMdi+jhpvWVSTH9yJ4p8zUQpVTykSRwOw2HJKD1GqvxM69rav0fTsC3I
-	 URTXsWkhOaXGK4KLC68ZFkMDQa1m6ITiRajvZZ+l9HuhkSHW/uyyR47h9qESh/JK5JgBZ
-	 QEWZ+TdlQeUeyyOplauG0dxdRYr5X+vFO1qHHHyeqWCzBswYQQuw4r4Tpdn42HKUT8D/s
-	 SfqXmLxJTV8iSBHnmQ+/yL3nbCE3vBPDx7vy21BPVDIvxhKy/3M0N1bQuliecjEKk/A==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 670B61F01564;
-	Tue, 15 Dec 2026 07:51:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797321085;
-	bh=4B7e1m4HlqdVzupjkqNXoxY1iuIm0levaoimqIdmJyA=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=gj2jP0aHtl0G7f4PYsK/eteFfL+GzdyPkKU5V7PqpqeP89vijj4llNEm1fpUfgOiw
-	 xW8H9uFdp1OhaoNzTMW6q25/u6KWLmLY4dlAw+zFK+XlNnJzyWGeUBsDkXC3XMLFSH
-	 87drAu174yGCGEx3yHNgurkhX1u+Ff9HRhDCQKU61KGirEZeopWiWN18kwDmbFTiUm
-	 8JkomyyXQoilgzcK4DLxY4gMzfTm8lD0gEgKR9K9xjJWF5QeTMbf4/jvXAteNlZQpB
-	 uNhe66+QFi8Y8VDF+8W53qiSxoON6xwbwqsNcGUYAqIielHxAlfsvyly6IhJj3SGPa
-	 3HaxiwbRZpJOg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id BD3785401F;
-	Tue, 15 Dec 2026 07:51:24 +0000 (UTC)
-From: Anh Nguyen Hoang via B4 Relay <devnull+anhnh.4work.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 14:51:24 +0700
-Subject: [PATCH] m68k: Bound the frame format index in
- mangle_kernel_stack()
+	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=AN/hOS/Z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1797321068;
+	bh=6/MiKnF2MTC4kSOKro8T1UFA2XqFpJ6SJm/SoUDG24w=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=AN/hOS/Z/OiV4KH4tgM6oqSHUx0BkKX3xdFvzaQIh3EG6RzEYX49+3y8uqMB3wOci
+	 cH0mfNX1YkBQqRgCXXuYwhC+scKts1j5h8hSaWfH6wV1E/waaXUq2hAodFH97L1u+k
+	 sviC570L22M+GgFenoLQR4Nka9szElx6DDpXWzT4=
+X-QQ-mid: zesmtpgz3t1797321063t5cffc8a5
+X-QQ-Originating-IP: emLkWJYeAU+9O8Dq+uCevpjk6Dc4CSwH3295GEXAZNw=
+Received: from PECI2040 ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Tue, 15 Dec 2026 15:51:01 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 10338869728662354634
+EX-QQ-RecipientCnt: 8
+From: wangyu <wangyu6@uniontech.com>
+To: Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Heming Zhao <heming.zhao@suse.com>,
+	ocfs2-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Wang Yu <wangyu6@uniontech.com>,
+	syzbot+69c3bc471900052ecff5@syzkaller.appspotmail.com
+Subject: [PATCH v4] ocfs2: fix BUG_ON in ocfs2_clear_cow_buffer()
+Date: Tue, 15 Dec 2026 15:50:37 +0800
+Message-ID: <172256155716348E+20261215075101.194419-1-wangyu6@uniontech.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,84 +72,187 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-kbug-l2821-v1-1-d860f6573661@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAHvxIGsC/yXM3QpAQBBA4VfRXNsyUySvIhf7MxiEdpGSd7e4/
- C7OuSCwFw5QJRd4PiTIMkdgmoDt9dyxEhcNlFGBhLkazd6piUpCZTQZh22OttAQg9VzK+c3q5v
- fYTcD2+09wH0/Pyxi/24AAAA=
-X-Change-ID: 20261215-kbug-l2821-ba2bd1f51c6a
-To: Geert Uytterhoeven <geert@linux-m68k.org>
-Cc: Al Viro <viro@zeniv.linux.org.uk>, linux-m68k@lists.linux-m68k.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- Anh Nguyen Hoang <anhnh.4work@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797321084; l=2045;
- i=anhnh.4work@gmail.com; s=20261210; h=from:subject:message-id;
- bh=SBYvxZT7jvaGxELUin4GnY4qUv/vKLo1vJqDr81kC/c=;
- b=iOCF6kusGhM87wj0aiNhLhYWI8AEixDVqEx89bPRaROsoiZdZnSiwGnofYCdhYlocS4cn80rZ
- otdO+2OCZRmA9VFF52wrLFPRWvorKq+sq0EqgxoJjj9PMZzQyR8k3CN
-X-Developer-Key: i=anhnh.4work@gmail.com; a=ed25519;
- pk=qep3A1lIz9kbrRbJzMKJBUqwrN9O7QoQUSno6aVko3g=
-X-Endpoint-Received: by B4 Relay for anhnh.4work@gmail.com/20261210 with
- auth_id=1820
-X-Original-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
-Reply-To: anhnh.4work@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: zesmtpgz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz5b-0
+X-QQ-XMAILINFO: N8/bw4T4KgrYCHG32p59ja9w3YgRUPNRRZ5wn9GsfW6l+qgA6cFyVjHr
+	GG6j/76V14FGggNb8hYNpzPx6EHZWq4xCA/l+M7lT990WklCSZwA/oTJlC+OviURt3lyiTB
+	BR7ItIa1P0dlteFjeRFNoJjLp7b0eS40RTEhn/HB330U+cHDqgEEDVHZkjALBltypBvKClM
+	7Ss+lRFCMlxkNj1A6DCphnrA2rn/wVr9VG4hSmxVJyYD4r9E/akhT+vkd1o4JuD2qaAr5l1
+	NCC8AzAZ8EwW2Tgi6+uBoyRRluOXVnUHgLO9f8/O6+Ui2BANZnrNQfXbrae0r8BVl0PJLDJ
+	zQmYLehU09cvpjaRuXN5Y6RaUGTfTWlDm4l/ndTB6cWMlknusefmBvGDc3EKu+G17P7/NyT
+	eOojgJDQO9RuNN2Y1iH37Jt94ctpK0W+2osqaJNnYynkwV+u00St4Kkm6cqAQiZ9fFrL2y5
+	MO336alunjIOzpKrydL+4vk6T14hAJfc2xpLtJHBQ57YKYJtxOi5rfRcdvpQhLGOGILcqBS
+	RaVu7EParxGekQTIlpAsio2yRTMuw/9szA7p/JbGBZaJI17d3HM9zc03B5rFf+NN62jiTpb
+	f3jVkXuhcRsud9d99hpP4HpMxPZxGrth5oC0lIvZRdXSr1Ikm1NS8iuz9fYselleddKoxBj
+	IldyBN7K6iBjh0sM7YZNYRSlD6qMJXGZyqyypoGeAVdl3SPxOyMBn1E0+/74qE85saeKFpB
+	gKm+xq6rBc1+6rAPtAlemw1EOyBUe7UJMJW1Ay9IVAEF5NpDpZo6srzRbmU2xHscI+cjpMr
+	RzEwgw4Lo8iUz+oBd82jGvpKCa3Z9oTHUXrsd1QtZPQUKSmHW0a16coY4SKUAvzsrVVoK3u
+	Kz5uhgszhTV5IN80JsyksySwKXnPP7jmNmMESL4+X578/uDoxbgxtkzCNLDqZZz5zearqCf
+	qxUyYzqkuiHei+F9/6mu0+28kGn4rVJ5mCI8yg+1aFjDJl0nXBCr+RanuZzbb1g20o/7L3u
+	vIO4UjQuOXLfvUmjxweav3YKfPz3BsMPR+wupzq7H1+ya36aRGyLHcXEpaFEljFuNKjNDdC
+	nHWUOBK81spav7RTNmS4kfC2DWd0JRgxUiU6E6kQAQW0RgP2ZUj/rbzMPxj9sm1PA==
+X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
+X-QQ-RECHKSPAM: 0
 
-From: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+From: Wang Yu <wangyu6@uniontech.com>
 
-rt_sigreturn passes the 32-bit uc_formatvec from the user's ucontext to
-mangle_kernel_stack(), which uses formatvec >> 12 unmasked as an index
-into the 16-entry frame_size_change[]. regs->format only keeps the low
-4 bits, so a small positive value read from outside the table moves the
-kernel stack by an amount that does not match the frame format being
-returned through, corrupting the kernel stack, while a larger value
-triggers a usercopy buffer overflow warning.
+ocfs2_duplicate_clusters_by_page() assumes the folio it is about to CoW has
+no dirty buffers, and only writes back the page when folio_test_dirty() is
+set.  A buffer_head can remain dirty while PG_dirty is clear, because
+mark_buffer_dirty() returns early when BH_Dirty is already set without
+setting PG_dirty, while writeback may already have cleared PG_dirty in
+folio_clear_dirty_for_io().  The existing check therefore misses such dirty
+buffers and walk_page_buffers() passes them to ocfs2_clear_cow_buffer(),
+which triggers BUG_ON(buffer_dirty(bh)).
 
-Mask the index to the 4-bit frame format.
+Check the buffer_heads in the [from, to) range as well, and mark the folio
+dirty with filemap_dirty_folio() so writeback picks it up without dirtying
+clean or non-uptodate sibling buffers of a partial folio.
 
-Tested on QEMU m68k virt (virt_defconfig, m68040): on the unpatched
-kernel an unprivileged process can trigger a usercopy WARN and a kernel
-stack corruption panic via rt_sigreturn, while the patched kernel
-handles the return cleanly and rejects invalid formats with SIGSEGV.
-Built cleanly with m68k-linux-gnu-gcc (W=1).
+Also skip ocfs2_duplicate_clusters_by_page() for unwritten extents in
+__ocfs2_move_extent(), matching ocfs2_replace_clusters().  Unwritten
+extents have no valid data to duplicate, and ocfs2_get_block() leaves
+their buffers unmapped, so the copy would otherwise retry writeback on
+dirty buffers that can never be written out.  A racing MAP_SHARED fault
+can still leave buffers mapped to the old clusters, which are freed below,
+so unmap and truncate the cached range before replacing the extent.
 
-Found by a static analysis tool.
+This fixes the following syzbot report:
 
-Fixes: ea52b58ccbda ("m68k: Fix stack mangling logics in sigreturn")
-Cc: stable@vger.kernel.org
-Signed-off-by: Anh Nguyen Hoang <anhnh.4work@gmail.com>
+kernel BUG in ocfs2_clear_cow_buffer
+
+Fixes: 6f70fa519976 ("ocfs2: Add CoW support.")
+Reported-by: syzbot+69c3bc471900052ecff5@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=69c3bc471900052ecff5
+Signed-off-by: Wang Yu <wangyu6@uniontech.com>
 ---
-This patch was drafted with AI assistance (Claude, claude-fable-5-2).
 
-Testing:
-- Not compiled: arch/m68k/kernel/signal.c (m68k code, cannot be built on
-  x86).
-- checkpatch.pl --strict: no errors or warnings.
----
- arch/m68k/kernel/signal.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Changes in v4:
+- unmap and truncate the cached range for unwritten extents before
+  replacing the extent, to handle a racing MAP_SHARED fault that can leave
+  buffers mapped to the old clusters
 
-diff --git a/arch/m68k/kernel/signal.c b/arch/m68k/kernel/signal.c
-index e628b859ef21..71432d739199 100644
---- a/arch/m68k/kernel/signal.c
-+++ b/arch/m68k/kernel/signal.c
-@@ -644,7 +644,7 @@ static inline void siginfo_build_tests(void)
- static int mangle_kernel_stack(struct pt_regs *regs, int formatvec,
- 			       void __user *fp)
- {
--	int extra = frame_extra_sizes(formatvec >> 12);
-+	int extra = frame_extra_sizes((formatvec >> 12) & 0xf);
- 	char buf[sizeof_field(struct frame, un)];
+Changes in v3:
+- skip ocfs2_duplicate_clusters_by_page() for unwritten extents in
+  __ocfs2_move_extent(), matching ocfs2_replace_clusters()
+
+Changes in v2:
+- use filemap_dirty_folio() instead of folio_mark_dirty() so clean or
+  !uptodate sibling buffers in a partial folio are not marked dirty
+- drop the retry limit and the -EAGAIN failure path, restoring the original
+  writeback/retry behaviour and avoiding new mid-operation failure points
+
+Note: syzbot's "#syz test" patch testing is currently disabled
+(https://github.com/google/syzkaller/issues/8122), so this change was
+validated locally instead:
+
+  base commit: 83f1454877cc
+  - before the patch: the syzbot C reproducer triggers
+    kernel BUG in ocfs2_clear_cow_buffer
+  - after the patch:  the same reproducer no longer triggers the crash
+
+ fs/ocfs2/move_extents.c | 27 ++++++++++++++++++++++-----
+ fs/ocfs2/refcounttree.c | 39 +++++++++++++++++++++++++++++++++++++--
+ 2 files changed, 59 insertions(+), 7 deletions(-)
+
+diff --git a/fs/ocfs2/move_extents.c b/fs/ocfs2/move_extents.c
+index 93b45531bf7d..35ff8a7a1b18 100644
+--- a/fs/ocfs2/move_extents.c
++++ b/fs/ocfs2/move_extents.c
+@@ -8,6 +8,7 @@
+ #include <linux/types.h>
+ #include <linux/mount.h>
+ #include <linux/swap.h>
++#include <linux/mm.h>
  
- 	if (extra < 0) {
-
----
-base-commit: af32c3cb72529b14bfb2685bbdaa2b1514496b58
-change-id: 20261215-kbug-l2821-ba2bd1f51c6a
-
-Best regards,
---  
-Anh Nguyen Hoang <anhnh.4work@gmail.com>
-
+ #include <cluster/masklog.h>
+ 
+@@ -60,11 +61,27 @@ static int __ocfs2_move_extent(handle_t *handle,
+ 	u64 ino = ocfs2_metadata_cache_owner(context->et.et_ci);
+ 	u64 old_blkno = ocfs2_clusters_to_blocks(inode->i_sb, p_cpos);
+ 
+-	ret = ocfs2_duplicate_clusters_by_page(handle, inode, cpos,
+-					       p_cpos, new_p_cpos, len);
+-	if (ret) {
+-		mlog_errno(ret);
+-		goto out;
++	/*
++	 * Unwritten extents contain no valid data to duplicate, and
++	 * ocfs2_get_block() leaves their buffers unmapped, so skip the page
++	 * copy to avoid retrying writeback on dirty buffers that can never be
++	 * written out.  However, a racing MAP_SHARED fault can still leave
++	 * buffers mapped to the old clusters, which are freed below, so drop
++	 * the cached ranges first.
++	 */
++	if (!(ext_flags & OCFS2_EXT_UNWRITTEN)) {
++		ret = ocfs2_duplicate_clusters_by_page(handle, inode, cpos,
++						       p_cpos, new_p_cpos, len);
++		if (ret) {
++			mlog_errno(ret);
++			goto out;
++		}
++	} else {
++		loff_t start = ocfs2_clusters_to_bytes(inode->i_sb, cpos);
++		loff_t end = ocfs2_clusters_to_bytes(inode->i_sb, cpos + len);
++
++		unmap_mapping_range(inode->i_mapping, start, end - start, 0);
++		truncate_inode_pages_range(inode->i_mapping, start, end - 1);
+ 	}
+ 
+ 	memset(&replace_rec, 0, sizeof(replace_rec));
+diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
+index 4f13b5a6faa7..c2aab9df26cf 100644
+--- a/fs/ocfs2/refcounttree.c
++++ b/fs/ocfs2/refcounttree.c
+@@ -3005,10 +3005,45 @@ int ocfs2_duplicate_clusters_by_page(handle_t *handle,
+ 
+ 		/*
+ 		 * In case PAGE_SIZE <= CLUSTER_SIZE, we do not expect a dirty
+-		 * page, so write it back.
++		 * page, so write it back.  A dirty buffer_head does not
++		 * necessarily imply folio_test_dirty(): mark_buffer_dirty()
++		 * returns early when BH_Dirty is already set without setting
++		 * PG_dirty again, while writeback may already have cleared
++		 * PG_dirty in folio_clear_dirty_for_io().  Check the buffers
++		 * in [from, to) as well, matching the range walk_page_buffers()
++		 * will pass to ocfs2_clear_cow_buffer().
+ 		 */
+ 		if (PAGE_SIZE <= OCFS2_SB(sb)->s_clustersize) {
+-			if (folio_test_dirty(folio)) {
++			struct buffer_head *bh, *head = folio_buffers(folio);
++			bool dirty = folio_test_dirty(folio);
++			unsigned int block_start = 0;
++
++			if (head) {
++				bh = head;
++				do {
++					unsigned int block_end =
++						block_start + bh->b_size;
++
++					if (block_end > from && block_start < to &&
++					    buffer_dirty(bh)) {
++						dirty = true;
++						break;
++					}
++					block_start = block_end;
++					bh = bh->b_this_page;
++				} while (bh != head);
++			}
++
++			if (dirty) {
++				/*
++				 * Use filemap_dirty_folio() rather than
++				 * folio_mark_dirty(), which goes through
++				 * block_dirty_folio() and would dirty clean or
++				 * non-uptodate sibling buffers of a partial
++				 * folio.
++				 */
++				if (!folio_test_dirty(folio))
++					filemap_dirty_folio(mapping, folio);
+ 				folio_unlock(folio);
+ 				folio_put(folio);
+ 
+-- 
+2.50.1
 
