@@ -1,59 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797371296;
-	b=E0vpSlD5cOEbt91rTiYCHA+AmXHHMUckNQ1y/TMkIGz145vblOQnJSY/F3WgvntgpG86
-	 jxGIFnQB2F2kTuIXvJmVX5fvdhl3C/auqPW7CQwwaNVKgc/MzIUly+uGmRdN7ESlEtxwq
-	 JIFsy6TwbY2g2ZhP8DDxMwy7D33Q7KOceOLqLpU/H5Nh1XMRVxRWM3om4S2tmO4hK93Uq
-	 wMyHuYcgMIyVGXcM9o/jv4mnpyFBVANIotEiCHyT8MH6hTzQ36v1C2F36ouqBEJKzoNvR
-	 YkhbvWB0JKKZV788RvxtGWgsyB5QgvEgEPb60EOZ1jUO8DdXV0pjpSA5rb4gbsbsJzA==
+	t=1797371366;
+	b=QbqhyiVLkndew1cGnN6GAAnO+HIHFhWJIpdnv5wHYuy8gNAkGxGrwQJzn+xBxNwlwFkB
+	 F/22dyG3zS4W1u2VUarTEoi+WzGVDogUA0YSzkEq9QE1H3XRjiga1OqlQQJCxuzusqViK
+	 4x8jVsvdgP79f2CekrL7g2imcb20pp8YJDQGXAc2IqrHNWcM11MSzXU3YegBfeLuH2sx+
+	 zco7gU0kLVtKaj0VjyGAqM2+f7yZT9BsCJZXSIGSZVFbQXd1Xw/8ExbEOIH4u/XIgaYmU
+	 SIK1DtGnvkls4goxpncx6EE4l1Igvw/l5GI8NUN6bhS7qGeZTgy1Saipu8sl2NnHVDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797371296;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
-	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=8ugskKx30Y7V+s2vjg9NJcUEkBC1MADeVqdNtQlBdHM=;
-	b=FD17SXCSrgH9XP6QXrVnLZQM8L6Jdx0KittBfRnO0BiM6gwbrbkRCc4LCG7fIotJILMR
-	 vNnpsiXG0727gs73zQ8C505+eQy+kTO7HeOqyD6uaVWXyM0TgirwEFEYBtOKUdLp93hJT
-	 J+H8sz793EAaaWBJLcCVYnLrfZnSK3FFqmSb+JR/RB1ka4QGN6U+eeeIXxqSsdU1t7YNV
-	 r0TQ3YcEa83nWRPSvh2HvR+NVvEHbVXoAr4KCDOBIt7lS+SVHOw+GLaTMKo3kDp9Tbm60
-	 4uvRTJh5MqknomP5YNWUu8QtbfGZBkkL+VORcuJkV7Nc5aCs2Uv+GW2F4n9DFSIUEhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797371366;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=WQWBNqnxD2kvXmdQkvZ2ZgynBD9ukKc0xQBXk8PVrNE=;
+	b=0cUoWnxC0dL57dNxrfMbfdbASVbVJ7S9sCMByz1mDBpyhwx7ckL7ShovBZ8cJ+KIRYLC
+	 SScoUhfNDrUqtfxEFTLPWgNqgzsWOGUnJhvg0CHhSUMP4TVRSX0YEa/BHxAD91hOko2iR
+	 gMXhQUmMCIxr5oq3qXqgtXtAaCJninck+iIQZt2RiXm9/3EuhvRuhc260hAbbZyUeFeLn
+	 muZXnl4B2UCo4aCI7d9JQGvaadq1zOXC3qlGVfWudlmTekHjPiefkBLEp/A/s2kqVyFA5
+	 WFo6CRDI8IFj4b5nj4xK4bgKdZ/W7jpJfGqkpyFymVjakTl40yU8jOlg9M/xIL3X4pw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b="wnrCi/6i";
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=JjfcBUUC;
+	arc=none smtp.remote-ip=209.85.222.177
+Received: from mail-qk1-f177.google.com (mail-qk1-f177.google.com [209.85.222.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CEB0606A696;
-	Tue, 15 Dec 2026 21:48:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CEB0606A696
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0889606A6A2
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:49:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0889606A6A2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=wnrCi/6i
-Received: from omf19.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay01.hostedemail.com (Postfix) with ESMTP id 878711C4887;
-	Tue, 15 Dec 2026 21:48:12 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf19.hostedemail.com (Postfix) with ESMTPA id B520D20026;
-	Tue, 15 Dec 2026 21:48:10 +0000 (UTC)
-Date: Tue, 15 Dec 2026 16:48:09 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: linux-trace-kernel@vger.kernel.org, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>,
- "Tzvetomir Stoyanov (VMware)" <tz.stoyanov@gmail.com>, Donggeun Yoo
- <donggeunyoo.kernel@gmail.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/4] tracing: Clear RECORDED_CMD and RECORDED_TGID
- flags on register failure
-Message-ID: <20261215164809.0d08ff1d@gandalf.local.home>
-In-Reply-To: <20261206215935.55714-2-mhiramat@kernel.org>
-References: <20261206215935.55714-1-mhiramat@kernel.org>
-	<20261206215935.55714-2-mhiramat@kernel.org>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=JjfcBUUC
+Received: by mail-qk1-f177.google.com with SMTP id af79cd13be357-94b0361b7cfso121869185a.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:49:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1797371358; x=1797976158; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=WQWBNqnxD2kvXmdQkvZ2ZgynBD9ukKc0xQBXk8PVrNE=;
+        b=JjfcBUUCF0FyzA9kGB6E9POPYRjZASScT5GXGTJ3iRbzT5blzRqTSLgt/9LKzClWbO
+         /DwIXHGZHU+jXInonhoz3JiUg5kmSGZW0q+nqK/4RUbqHq7D+cSa28sfEiFdNJ3d/KAr
+         Y2exN9iou5nuJxeEzaB3QW3G9fHRby5tF6xXiedok6eRzXD+hln6GelIlu8GOVD/09q8
+         On92/1DoW7ktf+xW6GhZdfhohzZy1M7DU/Utow3JN7/Zblp82KTL+klU4MZI3BNmVK7U
+         bBc9d8BcqGWJRTVwEMC0S+6vElPacZgmzIeuQDengy4Xc4wq+WRqPKdOmh3H9aGRCaTl
+         Y1qg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797371358; x=1797976158;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WQWBNqnxD2kvXmdQkvZ2ZgynBD9ukKc0xQBXk8PVrNE=;
+        b=jLFFEoxLM0OEADpP2mg+5p+aOAs4s5qnU2u18gyjmmc7K6MxmKtyUKaeoFc0+y4PiQ
+         zg19RX3PD5gvC+Y1oud1xeMJrgBz9MqkBK8HYJx02qnQk9BKxAU3u1NIsxS/16tl5XNA
+         tZYmCt3DWMz2IkD7f+wxa+JjbVncBZYbxpMU4/ffiadT9Dmx3lE95QsBaLrjCl4m5w2O
+         HLGzoUY6LkR6lOiPfC2DCWtFY31he7gRpaosQCrz+8ASM1sPDEnToL2u/SHDVP+reiX6
+         OBUJIvPOAnzVCnZqYvkfHFkrJXhWcy53JDByzh3e7P7L2vjhwhFBHn/+W9oAanC2g842
+         42xQ==
+X-Forwarded-Encrypted: i=1; AL+hErECiRPSJJBi2bQPN5sX2zoS4ZOrGIGQhHT82u9XUi/IzCXOc1CGLRYnNgyGSIKO8k9ggRJCcxTWbwegzCc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH+nnbIz379PLRkwKohMA2O7paY1c29ZXPBt38hXNf1bGxkH9sO
+	K26CUhhKfVjrLYfRuyvF6ck+bs7WPRrxL2p+QhD7pvOb8lKjZdQ9K5GUtq++Hm2kKcvgbd4UNOo
+	FD8TF
+X-Gm-Gg: AZFdTZed+XFDM3rce4v9uN3RaLuUv3WLhC5oh50kXilKx0brqWq+lMbURWr2O4+z+9b
+	iPl7XQuHnpDkSG5GBQWpLL1FvHJyER/jYgW0+GRi/1cTTLSvzloaOYOuAeH8XxMwFC2zByN5Izr
+	+iCGpBJLGGirAkXWYmjN9KKP7JkYKD6gK0K1NZF0GzpbE3r2mN6LPpa5MuN976dCfeOp6KgjXM4
+	smqf/aZnT2/IfNCU4TZienHuIPdHhGp3uBQwJ/OK3ZnCYP9B0p4Nashh6V/O+X1HJ6sHyDW7WXO
+	iKhGNpgbH40+LqtK7SXfNaooWWwvJ1uqpAp95zJxHYbRHFOherUo3HpWmZ9Uet509T8prQmLtXO
+	TB4FMHAwdRNRaQ8jI91BZ5S04g6ugZWOt7MOZhljqoAIMb6BYxc/JRBCiqKzJqmJcu419jKYpkU
+	XQ6cgIYQ18fPg0VzXjToN1umStMLXn1g4YkUxG1XrzTHDgRlx1CIMV2oTCqpt0exegv5PMOgyij
+	/4VAPoe25vN8WrMhgf0Mc5ni+W227qN7HFXIQgaiGjLR9082hHjY0w5JRUg/0Up18R7NsXIvK4x
+	J7KKExyputQDc+GFAYtrmeMo15uJTa6b+eR4fvJgZQYCRhYgJh4RoXuTfkbCAlo18c1PNTxkKZr
+	u/VfD0gs=
+X-Received: by 2002:a05:620a:25cd:b0:947:b201:fabb with SMTP id af79cd13be357-94d49343fe9mr94487785a.58.1797371357494;
+        Tue, 15 Dec 2026 13:49:17 -0800 (PST)
+Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3e554c0dsm42034385a.20.2026.12.15.13.49.16
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 13:49:17 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,54 +90,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Stat-Signature: kjwn6byjddabztpn7sgwzqgb6yo9zmcx
-X-Rspamd-Server: rspamout02
-X-Rspamd-Queue-Id: B520D20026
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1+Cnf42J8FCRhvsjUTq7CZ4XG+PNVDztlg=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=8ugskKx30Y7V+s2vjg9NJcUEkBC1MADeVqdNtQlBdHM=; b=wnrCi/6i6WE7TOoP37EOchfxk5GT1p12KR5Z7v3aTbNEzQVdzgW96NkG32iuHxsmFDEyocChX/WzPXlZNuEKRvwvYVcP7Iec9yyfnpH4besNDki/8B1JitK3iPkNLk+qhJ03MHDbyOazuOmZbqLDPcsuIob50m25+xo/Cmy7zmg=
-X-HE-Tag: 1797371290-209811
-X-HE-Meta: U2FsdGVkX1+I/H9jr2w0DKXOTTIvTPqgJv3qgW7CmkmcAG3iDV+s1p0wf00pAkusLHBnsafhAe3UhNLUM/eGXj9scLcrlK7oRUDBpe4UPvxc4Nff5dz9TrUijXEz/N/Yu3eqmcNI3HF0RXLQkhC8mkN7YIDERnPuHUxYhTN3DLlsaCN8e5kY1L4/DURz8dMINJFmp9COZ2uK8LMH12/SgRzIXt8vIyYa9Iif++nNjkPYAsG4Xi2t2EzH27RdG06jqbg+YLTa5zuf6JyW8TO/WDxAN3mcWDtoM4jlLqlIgmK7ElyG+yOHBbK70ito6p1oA2AMvWYMEP7PzOdIIq2XhT8Ok6voWy1E
+Subject: Re: [PATCH 2/4] mm/mprotect: do not add error to page count on
+ page table alloc failure
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, James Houghton <jthoughton@google.com>, 
+ Peter Xu <peterx@redhat.com>, 
+ =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
+ Muhammad Usama Anjum <usama.anjum@arm.com>, Arnd Bergmann <arnd@arndb.de>, 
+ Andrei Vagin <avagin@gmail.com>, Stephen Rothwell <sfr@canb.auug.org.au>, 
+ Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+ Ying Huang <huang.ying.caritas@gmail.com>, linux-mm@kvack.org, 
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ Sashiko <sashiko-bot@kernel.org>
+In-Reply-To: <20261215-sashiko-bug-fixups-v1-2-8973fe8293d6@kernel.org>
+References: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
+ <20261215-sashiko-bug-fixups-v1-2-8973fe8293d6@kernel.org>
+Date: Tue, 15 Dec 2026 16:49:16 -0500
+Message-Id: <179737135641.1830275.10699053583235927448.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Mon, 07 Dec 2026 07:29:43 +0900
-"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
-
-> Fixes: e870e9a1240b ("tracing: Allow to disable cmdline recording")
-> Fixes: d914ba37d714 ("tracing: Add support for recording tgid of tasks")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
-> ---
->  kernel/trace/trace_events.c | 10 ++++++++--
->  1 file changed, 8 insertions(+), 2 deletions(-)
+On 2026-12-15 14:22 +0000, Lorenzo Stoakes (ARM) wrote:
+> Since commit d1751118c886 ("mm/uffd: detect pgtable allocation failures"),
+> change_pmd_range(), change_pud_range() and change_p4d_range() can return
+> -ENOMEM if a page table allocation fails when populating uffd-wp markers.
 > 
-> diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
-> index 60720d9236a1..f33fd00d2604 100644
-> --- a/kernel/trace/trace_events.c
-> +++ b/kernel/trace/trace_events.c
-> @@ -912,10 +912,16 @@ static int __ftrace_event_enable_disable(struct trace_event_file *file,
->  
->  			ret = call->class->reg(call, TRACE_REG_REGISTER, file);
->  			if (ret) {
-> -				if (cmd)
-> +				if (cmd) {
-> +					clear_bit(EVENT_FILE_FL_RECORDED_CMD_BIT,
-> +						  &file->flags);
->  					tracing_stop_cmdline_record();
-> -				if (tgid)
-> +				}
-> +				if (tgid) {
-> +					clear_bit(EVENT_FILE_FL_RECORDED_TGID_BIT,
-> +						  &file->flags);
->  					tracing_stop_tgid_record();
-> +				}
->  				pr_info("event trace: Could not enable event "
->  					"%s\n", trace_event_name(call));
->  				break;
+> However their callers add the returned value to the running page count and
+> continue the walk.
+> 
+> This means that the error is either reported to userspace as a bogus error
+> code or, if enough pages were otherwise updated for the sum to be
+> non-negative, not reported at all, leaving part of the range without
+> uffd-wp markers on apparent success.
+> 
+> Fix this by checking for an error at each level and propagating it.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Fixes: d1751118c886 ("mm/uffd: detect pgtable allocation failures")
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-This looks good so I'll pull it in. The other 3 patches can come in v4.
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 
-I'm going to send this in the next merge window and not for v7.4.
-
--- Steve
+-- 
+Gregory Price (Meta) <gourry@gourry.net>
