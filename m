@@ -1,47 +1,65 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.145.42
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797302859;
-	b=izM0SSmt7LDOzK+qkeU3nY1rt4AcxjzrDqll10vCML0svIANWMXWJn3QCmCcHq4NI/ut
-	 4WXDf7tDMAM6cMlfUPtH1bcamaXtr9eaF9ZNJ3qsamD41PcpowNEDZ9ww0bJdEex1qxnC
-	 IhbooHWcq6DsWK1tm1Qww4r4J6dZxQCvnoVw55nhSN60bLIG4p2vESj8MgbwFGGxPKexS
-	 pafWuqo8t9RwNGsUDsdUAOCALm/GaNUR5mR2Rdd70SNzRXFJ4U4/K4GOGWwkmmOdrF+0G
-	 /DpMao0akKpxJ7Hg/ykTpfopvtCwxAhhp7E8hPdZGnN5H8WamffRTp+8NDUyBoRJuaQ==
+	t=1797302878;
+	b=aqD+z+CrKbjEz4jws6PmEaJorvXPysoUUU2ljVZNU0ctlDkRVr/rsVIskIP9WhmqjTLp
+	 OwOaJtYlRNN66p4PhUfANus+20SpQCj+254ipM2sD8uBnWRnffat8RIDUtzvM420q7w2v
+	 UuhnmLUNt3JztzHy40f84Va0MWIx2dET6Do6uJos3N0XTGMzx5serkwNPFxOihRevnCUJ
+	 D1PPMqhCJw66FatARlyjbbdQeMqYyNek3zA8H/vuz4GsZThK0VIKT9IgRCIXuczTCbHBM
+	 T9Z+3Ayt64gKD7ixCBozjxSu9QARVsdQMT0GqnAPi8tAcA3claWvMK8bcnYRJVyRCYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797302859;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=452c9us1x1WwjeHf48Tzay43SXidFEpTHRokg/D/DyQ=;
-	b=hi0aIYk5/77col2RzZQJdkJaLVJVWatf025s1AO3AsJQMasPl9T9re1e3SzwKi7erEPS
-	 Pkm6t837VndsDYYkBphpi2QHESNZ+fBAxOkcEJ3N628LzpE3UYOEDtC9nbWvqgFwAqcAM
-	 xVVEC/ckQR0XT3trGmIqf34nRedADd0sdBpQmPwx29SHM0umHKZIVfrf4CDkTPQgiczNq
-	 uWQv8dEXgaDQJkZWvH6la0nckUGIqZrSpuP6Vba1O4Znzl9r7LBvZxy0CQxY/w3+8Y2P9
-	 pRYGPanlrc7Tuafb9o20GvxAigoTKxndrjVVL345MEIscsCmYgOPmEdys/vUtHGlXUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797302878;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-ID:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Originating-IP:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version;
+	bh=aGvDnSP+ZBAcwdCO+W+1xlx0k7WxKKrQ+5Zucxf0StU=;
+	b=AKTwV0Ml3B6S2B3z8vBtXnY1FBPYh/GYc/D87gRBK7otpV2PFzBpnO7kRJqXg8otHLxO
+	 deVzAqSqppx+VntvbpLXCbqNGdkYFP0ZFoMBhjCME1gSbwCccNhS+4PMNlkOgkAiTRTs4
+	 DeG4DAOiCgOcVhJWsOCbfPlWb81RVS0E3OM2+5pL0TKmqO/Uzn8Pgc6JqPcYZpdE0ymFS
+	 ZgvWNVxM2RPg/k/SZGn/Jd1Jd2tqApBhBVhHNLfS5mGR/f5+oelquwEmJgPovWYhYno58
+	 rNyKD27rPlLpXwFATA5zPrd4BeaubpsfWCxkUoPVce+y6yGYLgT2uPEuwaC0DTCo2XQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpM2WifJ;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=meta.com;
+	spf=pass smtp.mailfrom=meta.com;
+	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=iZ2d3riz;
+	arc=none smtp.remote-ip=67.231.145.42
+Received: from mx0a-00082601.pphosted.com (mx0a-00082601.pphosted.com [67.231.145.42])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5568F606A31D;
-	Tue, 15 Dec 2026 02:47:39 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 74984606A31D;
+	Tue, 15 Dec 2026 02:47:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 74984606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OpM2WifJ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id F35C41F00936;
-	Tue, 15 Dec 2026 02:47:28 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797302858;
-	bh=452c9us1x1WwjeHf48Tzay43SXidFEpTHRokg/D/DyQ=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=OpM2WifJjzmLlZiLIgCV3/9431uU2ScWXepUpHNIQr6VGd2C3lA9u9WhinZnKqOmV
-	 T0iUlIEwO82+2xYKKKBlTavxu6uXBlegBIsJjVLhHZZVlBuQ8Ivf3t3J2R6i/nA6Cm
-	 BsZNEuWKKTOUMBa1bZiaxdKOvuPm56vUsdnROTXcZnX9lf6BlHTiA1/SnaquH3dRs6
-	 sOfiJaM0RCux3DzIyola1kFVwkLXgUowZTwVQx4ViUJ92vMyPCTQiNh7uIy1O2Hq7T
-	 sDVNBsri2AMdjtpsh1Fgh+aXqWflyf215G2KSUOiiwhbDsiJ4sN4FLhIqrP/kQmroX
-	 rJhc9w8NE+XVw==
-Message-ID: <df0ddc64-45d5-4de2-90bc-d8a66bfb742f@kernel.org>
-Date: Tue, 15 Dec 2026 03:47:26 +0100
+	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=iZ2d3riz
+Received: from pps.filterd (m0109334.ppops.net [127.0.0.1])
+	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF020iA2327504;
+	Mon, 14 Dec 2026 18:47:51 -0800
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=pps82601-s2048-2026-q3; bh=aGvDnSP+Z
+	BAcwdCO+W+1xlx0k7WxKKrQ+5Zucxf0StU=; b=iZ2d3rizoGtxZTdi30TXrCuWf
+	wwM8qkuiyPk0pt0LyB9AHMI+jMFFzjvFRo6IurARSUVZXgkB+4aPJYCQDIzAMXug
+	BE4OJtHuxlO4OMs5E2LxvliBmEPOdGHI5KJwfCSXBWPnrhN/kJ4l52oYxSC2zesa
+	dGTu7lZtLmOvvZ1IaLZavirdJ0GtV4940Gpk9SkzpI9dQhe9s1hH9LscgPibPwjr
+	FuhjAvwq22wvtuwaBL4wTex8hxfVqoAtlG0kRTcQcMaE2Ah0GxD7ulbM9YIQzVLZ
+	QawtL74kmOLCdjoPnPW+fhP5HMfLH9E3nk3wgOi2PLiBquLKkJTOS/8yfeN7g==
+Received: from maileast.thefacebook.com ([163.114.135.16])
+	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jh6eknpsc-3
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
+	Mon, 14 Dec 2026 18:47:51 -0800 (PST)
+Received: from localhost (2620:10d:c0a8:1b::8e35) by mail.thefacebook.com
+ (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Tue, 15 Dec
+ 2026 02:47:50 +0000
+From: Bobby Eshleman <bobbyeshleman@meta.com>
+Date: Mon, 14 Dec 2026 18:47:46 -0800
+Subject: [PATCH net] vhost/vsock: do not use SS_UNCONNECTED for sk_state in
+ reset_orphans
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,93 +69,85 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH 19/22] arm64: defconfig: enable the Amlogic T7 display
- driver
-To: Lucas Tanure <tanure@linux.com>,
- Neil Armstrong <neil.armstrong@linaro.org>,
- Jerome Brunet <jbrunet@baylibre.com>, Stephen Boyd <sboyd@kernel.org>,
- Brian Masney <bmasney+clk@redhat.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Maarten Lankhorst
- <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>,
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
- Simona Vetter <simona@ffwll.ch>, Lee Jones <lee@kernel.org>,
- Kevin Hilman <khilman@baylibre.com>, Vinod Koul <vkoul@kernel.org>,
- Ulf Hansson <ulfh@kernel.org>
-Cc: Martin Blumenstingl <martin.blumenstingl@googlemail.com>,
- Manivannan Sadhasivam <mani@kernel.org>,
- Xianwei Zhao <xianwei.zhao@amlogic.com>, Jian Hu <jian.hu@amlogic.com>,
- Jianxin Pan <jianxin.pan@amlogic.com>, linux-amlogic@lists.infradead.org,
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
- dri-devel@lists.freedesktop.org, mfd@lists.linux.dev,
- linux-arm-kernel@lists.infradead.org, linux-phy@lists.infradead.org,
- linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org
-References: <20261213100421.907799-1-tanure@linux.com>
- <20261213100421.907799-20-tanure@linux.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261213100421.907799-20-tanure@linux.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
+Message-ID: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
+X-B4-Tracking: v=1; b=H4sIAFGqIGsC/x3MQQrDIBAF0KvIX2dAYyrUq5QubDKts9HgDKEQc
+ vdC3wHeCeUhrMjuxOBDVHpDdmFyWGtpHybZkB1mP6cQoqejdjUarGzUx15LU1IrxlTuryX59RZ
+ jSJgc9sFv+f7vBxobntf1AyrJy7xwAAAA
+X-Change-ID: 20261130-vhost-reset-orphans-state-a9b460c53316
+To: Stefan Hajnoczi <stefanha@redhat.com>,
+        Stefano Garzarella
+	<sgarzare@redhat.com>,
+        "Michael S. Tsirkin" <mst@redhat.com>,
+        Jason Wang
+	<jasowangio@gmail.com>,
+        =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
+        "David S. Miller" <davem@davemloft.net>
+CC: <kvm@vger.kernel.org>, <virtualization@lists.linux.dev>,
+        <netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+        Eric Dumazet
+	<edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+        Paolo Abeni
+	<pabeni@redhat.com>,
+        Bobby Eshleman <bobbyeshleman@meta.com>
+X-Mailer: b4 0.14.3
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxMCBTYWx0ZWRfXynKZ8ezY2iO+
+ JygKsd99rrwynyuShNFF21UwaiYjepgtcL3rPF3vteDINBE3iaO7YnZWAU37pb7/0dp5Gg8SJU0
+ TG6nSNFqNVK/NXRVYtLrnuSTVyQWI78=
+X-Authority-Analysis: v=2.4 cv=Ut72pOwB c=1 sm=1 tr=0 ts=6b20aa57 cx=c_pps
+ a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=7x6HtfJdh03M6CCDgxCd:22 a=crHB47gyY4rKiduisYu9:22 a=VabnemYjAAAA:8
+ a=M905cZCzUW-1RQNOmxcA:9 a=QEXdDO2ut3YA:10 a=gKebqoRLp9LExxC7YDUY:22
+X-Proofpoint-GUID: oiTvTisLQP_TGrL8tj0ilgGnYoU0jZIx
+X-Proofpoint-ORIG-GUID: oiTvTisLQP_TGrL8tj0ilgGnYoU0jZIx
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxMCBTYWx0ZWRfXzKR5WeUO+l2H
+ jR+VPOOPNWs1cAcG+qDYGj71U4L0IkF805Q0l3rdw5KUI1XjC877GBYOD7Hj4qCb88QRrfaZbrM
+ bC11Gf41it/4MWiweY54eiRvsuMjNqaLy394rOnbZPUjb5CN5BgeIgoH6YOgrXsXvs9nMsSHOuq
+ MSGXFQaHsG1lQnYb2aQUWes7OwcXbrRGn6qgoOCNn3Lm6K5+sp9J/M/D8uBzzf7KcEMfUM7dgTX
+ +UHOjV3s7zEEWN3527vGlKLUjfTQhx7jiXMFi4DBnCuQq5Bq+IXil0EkBuZ+ogTXBhLJQYXMa92
+ nzCWB/nOG4hfwinEWeHdX0Sro185bMDtU/Be5Jeu/IzIg3nqR//5mnxcu3LkkVgxnOR/TKfNAtY
+ Khfg4xmCSZ0btgVTdr5OUnL+q9rZ33a74t3kc49PvHHobkJi+MHz4EQO9FEZXAONuK0I++FFgo8
+ 1BJAo5LFNFCBECdH2QA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-14_06,2026-12-14_01,2025-10-01_01
 
-On 13/12/2026 11:04, Lucas Tanure wrote:
-> Build the T7 VPU and HDMI TX driver and its HDMI TX PHY driver as
+Commit 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
+intended to change SS_UNCONNECTED to TCP_CLOSE, but missed
+vhost_vsock_reset_orphans(), which still sets sk_state to
+SS_UNCONNECTED. That value is 1, i.e. TCP_ESTABLISHED.
 
-"Amlogic Meson T7 VPU" or something similar. You are adding to
-kernel-wide defconfig, so be explicit which products are you enabling
-here. I have no clue what is T7 and whether I should search for it in
-Qualcomm (and commit msg is not enough).
+Set sk_state to TCP_CLOSE. Like other cases of the peer going away
+(e.g., RST), recv() now returns EOF instead of -ECONNRESET.
 
-> modules, for the HDMI output of the Khadas VIM4.
-> 
-> Signed-off-by: Lucas Tanure <tanure@linux.com>
-> ---
->  arch/arm64/configs/defconfig | 2 ++
->  1 file changed, 2 insertions(+)
-> 
+Fixes: 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
+---
+Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
+---
+ drivers/vhost/vsock.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/drivers/vhost/vsock.c b/drivers/vhost/vsock.c
+index 88a310390eb0..fd224f7681d9 100644
+--- a/drivers/vhost/vsock.c
++++ b/drivers/vhost/vsock.c
+@@ -789,7 +789,7 @@ static void vhost_vsock_reset_orphans(struct sock *sk)
+ 
+ 	sock_set_flag(sk, SOCK_DONE);
+ 	vsk->peer_shutdown = SHUTDOWN_MASK;
+-	sk->sk_state = SS_UNCONNECTED;
++	sk->sk_state = TCP_CLOSE;
+ 	sk->sk_err = ECONNRESET;
+ 	sk_error_report(sk);
+ }
+
+---
+base-commit: 533ec433efdc11196f438da90d683053a57257ff
+change-id: 20261130-vhost-reset-orphans-state-a9b460c53316
+
 Best regards,
-Krzysztof
+-- 
+Bobby Eshleman <bobbyeshleman@meta.com>
+
