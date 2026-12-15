@@ -1,71 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=150.107.74.76
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.63
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797314749;
-	b=1VDdBwnsY40JBTSPwC5JQgBALugrocn/F6OkBvFZ9SkmUSCtt2pmBMmqXbV7IB7sKYc9
-	 7od60/WzxU5X6mafXj4JPs/qTdFLAHQ9CdK+lQioS9kehYXL5tWVeylt/ReRN6xkfBmKc
-	 5REBekPZpeJeGOYBHHsgT3WwmpHMik0A10nWgmW1bcvLVIi9FVBwmfmo8cAoD3urZ/UR0
-	 WKyVs2TLVOWhJIF4oZAFyIcBBkU+AlrPJKAip4F1fFwRDHusPJqBgGWP/vSzZS0x6/Szs
-	 7MsXgMXniEKzW1tg9iNHy6kUYGju2jnB3207Re5sIEc5+z9/C2zk8FJ99FYMPqpqWqg==
+	t=1797314833;
+	b=J3E4f+6OScrfLR9rQGonYdTqrLTRajpu/bAMvTLzf/m+KNjB31kJ4JqZYTe+k430yqKq
+	 AHepwe9nKneFaQ8DfegzJoWgd0PaoRIGP19XFHR+pgHUP7Wjmq0DRAgLYyym6Ks6pygDb
+	 RkHCCZfJ/P9aQRgkCHxZ/lZvQlRlhzjsRfYxa6nYra3RMsAVA1pUd+KwXHfRHXB7Fmj4i
+	 tTCILTYXIfFjKKMmEVadmCGE3NnGWyfA+fddznSPQz9OOnoEvjVbOMdhGUEUMxEmlNKil
+	 RWTYzJWaTE/y+AajTkYCdRxI7GxvMxkLYyvI86hI9FMtVPE4UI45GDXbN5gPVmYXiLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797314749;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=e0KGtD8OFYAtNbsd30y0jGKz4Tsav+gGnuLWpXW3xi8=;
-	b=UXwIuTb8rcFdKlmuz7sOvhwL+1G49jWUWcyj9fXnXzv3MMGgaD3EYOJK7tfaVvaCbJXf
-	 x5JvcXkq+Bk1rdWgEqulYIiUWNEJ1sBdEVst3o0RbfD45yQ/owGsF7sT3s3HRmQ8G2KJC
-	 lsnsCLyhGgS0KDWS06f/Q7L5RsyceDIqrQjjrKckR/k2ZiXJ8mL4ARLm4AnFmogoHzAry
-	 H8BXDRicY+K5/SJNIR0MjFF3z9DFhyV/OGn5zZtog612suWqaswMN7JcoAKD0Y+XtrZ9h
-	 3QhDkOk9t0HDmFIA7zzb40uRBo9dioH1zuyORrP4YQhk9xzHtyrTtrUjf6BASOmxfXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797314833;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=FklEl0hbFI+KdHs+5tdEpnBDtiFO66Hd0IT2+LeZJQ4=;
+	b=TzhzrZZrSwZhYgCQtFg/xm9fiBehe5lJXGKNlzW9hX6Gbs2t+czC2cbLWA+ghXvWOYcp
+	 semyMtb0D8/xBKEsATHfv/XkikzLMDHtPXw9I1ZnaymfLD6akjZtTs6XIeGA3dh+Ug2kt
+	 c5LNH7Ns5JFOvRo2X9DEZcBPl8pUKRYVb+RrGXueNjEGoASexxcB36ERJsKyr5EhDkZCR
+	 rXA17DpOrNBiSOVWsBnplIhDaaRP29crT5fThjT6Zg40Hntb+iL00HkK1py4l6c2iACkR
+	 BY7G1c8c/S0tzE47UDlaOiw86/RWdRqncB6H5SOXIDnIVf388nXMRHPupZblMakOalw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gibson.dropbear.id.au;
-	spf=pass smtp.mailfrom=gandalf.ozlabs.org;
-	dkim=pass header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=IwehCanK;
-	arc=none smtp.remote-ip=150.107.74.76
-Received: from mail.ozlabs.org (gandalf.ozlabs.org [150.107.74.76])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sHK32yvA;
+	arc=none smtp.remote-ip=91.218.175.63
+Received: from mta0.migadu.com (out-63.mta0.migadu.com [91.218.175.63])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E393E606A31D;
-	Tue, 15 Dec 2026 06:05:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E393E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gibson.dropbear.id.au
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gandalf.ozlabs.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09B41606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:07:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09B41606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=IwehCanK
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=gibson.dropbear.id.au; s=202612; t=1797314746;
-	bh=e0KGtD8OFYAtNbsd30y0jGKz4Tsav+gGnuLWpXW3xi8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=IwehCanK/oO2vr9c6/EnzDFe12XkI+KeWt2r5q4rt10m8/McmHLSmQToS8xrz19ZI
-	 7Pc7E2js7RmE7JBMPEFfsOcHvm2E0tOyWdO3vAH5niwmseIfl5WV73ZW9HgQqe2fsz
-	 5TUr5aKrro8ng+9YzT50XIq8DUzI2QiZkxwGqMrAeL1dzWXMZgkrqdBKslUIpwinaX
-	 fM1qr4dOfpFY5Kw+Sg/3AHDh8IusB1W5skhsSCwPoAKSg7rkJBW77U2cV/z5lIyXCi
-	 Iqp2Jc2HkxZEHb0bwKhB1LktNze80v8hLvRJ8ju8UkMc3FlzP0cXeONcKWt50OWTAR
-	 zYBdUKUaev4gA==
-Received: by gandalf.ozlabs.org (Postfix, from userid 1007)
-	id 4jpRP62bYYz4wDm; Tue, 15 Dec 2026 17:05:46 +1100 (AEDT)
-Date: Tue, 15 Dec 2026 17:03:33 +1100
-From: David Gibson <david@gibson.dropbear.id.au>
-To: Herve Codina <herve.codina@bootlin.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Kieran Bingham <kieran.bingham@ideasonboard.com>,
-	Frank Li <Frank.Li@nxp.com>, David Lechner <dlechner@baylibre.com>,
-	Ayush Singh <ayush@beagleboard.org>,
-	Geert Uytterhoeven <geert@linux-m68k.org>,
-	devicetree-compiler@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, devicetree-spec@vger.kernel.org,
-	Hui Pu <hui.pu@gehealthcare.com>,
-	Ian Ray <ian.ray@gehealthcare.com>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-Subject: Re: [PATCH v4 05/22] tests: dtbs_equal_ordered: Add --noskip-nop
- option
-Message-ID: <ayDYJS-mh-bXtefN@gractus.seuss>
-References: <20261126112239.636284-1-herve.codina@bootlin.com>
- <20261126112239.636284-6-herve.codina@bootlin.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=sHK32yvA
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=1UeVnzCM45U5UZ6YLFwU3DuRaO2GZkJefS4d6nSfuzM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797314829; v=1; x=1797919629;
+ b=sHK32yvAiDd42KyWw4b8xE4w7ZYDwa3fVw9AxOdeH5Vghg4YRmEEHRjelVHDTyAH5x36Few2
+ SsWm4R0eC4WbCFNpBnO0oX8v635RL8aMqPpbfLS+gRAJtLt22/lNQE8jL+sv2a2EGDI5l53r9FH
+ IxAWHXMcFEiEVc86WPG0Hong=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta10.migadu.com with ESMTPS id 128ed5c61acfb77b;
+	Tue, 15 Dec 2026 06:07:09 +0000
+X-Mizu-Trace-ID: 128ed5c61acfb77b
+X-Migadu-Flow: FLOW_OUT
+From: Hangbin Liu <hangbin.liu@linux.dev>
+Subject: [PATCH net-next 0/3] bonding: fix ignore_updelay for
+ balance-rr/broadcast and update selftests
+Date: Tue, 15 Dec 2026 14:06:38 +0800
+Message-Id: <20261215-bond_balance_rr-v1-0-9a19f8aedac3@kylinos.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,146 +61,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="GvLQLP+hYRkIpDno"
-Content-Disposition: inline
-In-Reply-To: <20261126112239.636284-6-herve.codina@bootlin.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWM0QqDMAwAf0XyvEJSQXC/Moa0NWrGiCOtQxD/f
+ d32eBx3B2Q24QzX5gDjt2RZtQJdGkhL0JmdjJXBo+/IY+viquMQwzNo4sHM0YSE2PXUxxZq9TK
+ eZP8db6BcnPJe4P43eYsPTuU7hPP8AEHZVEJ9AAAA
+X-Change-ID: 20261203-bond_balance_rr-1f01006919b3
+To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
+ Jakub Kicinski <kuba@kernel.org>, Willem de Bruijn <willemb@google.com>, 
+ Paolo Abeni <pabeni@redhat.com>, 
+ Jonathan Toppins <jon.toppins+linux@gmail.com>, 
+ Shuah Khan <shuah@kernel.org>
+Cc: Hangbin Liu <hangbin.liu@linux.dev>, 
+ Jay Vosburgh <jay.vosburgh@canonical.com>, netdev@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+ Hangbin Liu <hangbin.liu@linux.dev>
+X-Mailer: b4 0.16.0
 
---GvLQLP+hYRkIpDno
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
+When a bonding interface has no active links, bonding.rst 13.1 says
+the first link that comes up must be reused immediately even if
+updelay is set. For active-backup this is implemented with
+curr_active_slave; other modes were switched to usable_slaves by
+f8a65ab2f3ff ("bonding: fix link recovery in mode 2 when updelay is
+nonzero").
 
-On Thu, Nov 26, 2026 at 12:22:22PM +0100, Herve Codina wrote:
-> dtbs_equal_ordered skips FDT_NOP tags by default when it compares dtbs.
->=20
-> Add an option to override this behavior and take into account FDT_NOP
-> tags in dtbs comparison.
+balance-rr never builds usable_slaves (bond_update_slave_arr() is
+only called for xmit-hash modes), and broadcast discards the array
+in bond_set_slave_arr() after 45fc134bcfad. In both modes
+ignore_updelay stayed false forever, so a bond with no active links
+had to wait the full updelay before recovering.
 
-Logic looks fine, but "no skip nop" is an awkward double-negative (or
-triple, if you could the "no" in "no-op").
+Use curr_active_slave for those two modes as well, same as
+active-backup. Modes that maintain usable_slaves are unchanged.
 
-I'd suggest --compare-nops or --cmp-nops instead.
+The issue is discovered by Sashiko when review other patches. The fix
+could be verified with the updated selftest.
 
->=20
-> Signed-off-by: Herve Codina <herve.codina@bootlin.com>
-> ---
->  tests/dtbs_equal_ordered.c | 42 +++++++++++++++++++++++++++++---------
->  1 file changed, 32 insertions(+), 10 deletions(-)
->=20
-> diff --git a/tests/dtbs_equal_ordered.c b/tests/dtbs_equal_ordered.c
-> index 90c7344d..488e08b8 100644
-> --- a/tests/dtbs_equal_ordered.c
-> +++ b/tests/dtbs_equal_ordered.c
-> @@ -16,6 +16,7 @@
->  #include "testdata.h"
-> =20
->  static int notequal; /* =3D 0 */
-> +static int ignore_nop =3D 1;
-> =20
->  #define MISMATCH(fmt, ...)			\
->  	do { \
-> @@ -76,11 +77,11 @@ static void compare_structure(const void *fdt1, const=
- void *fdt2)
->  		do {
->  			offset1 =3D nextoffset1;
->  			tag1 =3D fdt_next_tag(fdt1, offset1, &nextoffset1);
-> -		} while (tag1 =3D=3D FDT_NOP);
-> +		} while (ignore_nop && (tag1 =3D=3D FDT_NOP));
->  		do {
->  			offset2 =3D nextoffset2;
->  			tag2 =3D fdt_next_tag(fdt2, offset2, &nextoffset2);
-> -		} while (tag2 =3D=3D FDT_NOP);
-> +		} while (ignore_nop && (tag2 =3D=3D FDT_NOP));
-> =20
->  		if (tag1 !=3D tag2)
->  			MISMATCH("Tag mismatch (%d !=3D %d) at (%d, %d)",
-> @@ -126,26 +127,47 @@ static void compare_structure(const void *fdt1, con=
-st void *fdt2)
->  					 offset1, offset2);
->  			break;
-> =20
-> +		case FDT_NOP:
-> +			break;
-> +
->  		case FDT_END:
->  			return;
->  		}
->  	}
->  }
-> =20
-> +static void badargs(char **argv)
-> +{
-> +	CONFIG("Usage: %s [-n] --noskip-nop <dtb file> <dtb file>", argv[0]);
-> +}
-> +
->  int main(int argc, char *argv[])
->  {
->  	void *fdt1, *fdt2;
->  	uint32_t cpuid1, cpuid2;
-> +	char **args;
-> +	int argsleft;
-> =20
->  	test_init(argc, argv);
-> -	if ((argc !=3D 3)
-> -	    && ((argc !=3D 4) || !streq(argv[1], "-n")))
-> -		CONFIG("Usage: %s [-n] <dtb file> <dtb file>", argv[0]);
-> -	if (argc =3D=3D 4)
-> -		notequal =3D 1;
-> -
-> -	fdt1 =3D load_blob(argv[argc-2]);
-> -	fdt2 =3D load_blob(argv[argc-1]);
-> +
-> +	args =3D &argv[1];
-> +	argsleft =3D argc - 1;
-> +
-> +	while (argsleft > 2) {
-> +		if (streq(args[0], "-n"))
-> +			notequal =3D 1;
-> +		else if (streq(args[0], "--noskip-nop"))
-> +			ignore_nop =3D 0;
-> +		else
-> +			badargs(argv);
-> +		args++;
-> +		argsleft--;
-> +	}
-> +	if (argsleft !=3D 2)
-> +		badargs(argv);
-> +
-> +	fdt1 =3D load_blob(args[0]);
-> +	fdt2 =3D load_blob(args[1]);
-> =20
->  	compare_mem_rsv(fdt1, fdt2);
->  	compare_structure(fdt1, fdt2);
-> --=20
-> 2.56.1
->=20
->=20
+Before the fix:
+  TEST: mode (0) bond recovery updelay 2000                           [FAIL]
+   No connectivity
+  TEST: mode (0) bond recovery updelay 5000                           [FAIL]
+   No connectivity
+  TEST: mode (0) bond recovery updelay 10000                          [FAIL]
+   No connectivity
 
---=20
-David Gibson (he or they)	| I'll have my music baroque, and my code
-david AT gibson.dropbear.id.au	| minimalist, thank you, not the other way
-				| around.
-http://www.ozlabs.org/~dgibson
+  TEST: mode (3) bond recovery updelay 5000                           [FAIL]
+   No connectivity
+  TEST: mode (3) bond recovery updelay 10000                          [FAIL]
+   No connectivity
 
---GvLQLP+hYRkIpDno
-Content-Type: application/pgp-signature; name=signature.asc
+After the fix:
+  TEST: mode (0) bond recovery updelay 500                            [ OK ]
+  TEST: mode (0) bond recovery updelay 1000                           [ OK ]
+  TEST: mode (0) bond recovery updelay 2000                           [ OK ]
+  TEST: mode (0) bond recovery updelay 5000                           [ OK ]
+  TEST: mode (0) bond recovery updelay 10000                          [ OK ]
 
------BEGIN PGP SIGNATURE-----
+Note:
+1. In default modes 5 and 6, enslaving links that are still waiting for
+   updelay can build an empty usable_slaves array. This is not related
+   to this patch and should be fixed separately.
 
-iQIzBAABCgAdFiEEO+dNsU4E3yXUXRK2zQJF27ox2GcFAmsg2CUACgkQzQJF27ox
-2GepGxAAphrULV/jSIEnYEbvwNUFUbdAidvYHXq2IK5Y+UvJwTlx1BQHMFowOVaf
-ipWFzhYfznaoX5wrPPoiOvhJilZ/L2HbxwbZOCGyD+9ABNlbTVR3vWeylA4Cm6Go
-x0E613adIOgIznlCiUn9f45shwZzzaI3HcDHHRAPaPzS8ACOp0mbJRcYzNHO5VAD
-pLUxjO1sXDEoNNQ/e5KYKe0lZQf3U7Wzg7DY9fGyLSIBuwvjlPlKt8sAni6lp+1w
-WXi85aRtLF1At2mneaVrm7AxkO47F2tZA2ERTcQwDEF2g8ruBCXoSFql/9/ZnGG0
-bsR/Euboks1Zc5q43rFAPk73x2LhqaM57pE9uCkIIguUrbHrmKvDaICzdhR3aIpM
-qw7vxP3P6gCa2YRvy55/wt0IpnLO83VptRvIJmszYmQO8k3F6XgPTmsmdKaU+kbg
-SiLzwYS6fBrfcVzn23BJDWx0yGVnuwruvTBcUN2fQufgcQ49PZdAT19Osp40fvBb
-q+8IKFQ1VDp17QrJPw1e1JFch7YhcndtHe4xkw5AdPbdRbKwn5dXK5qKJLsddp3b
-5G/U3Vtw7s6wmvoIfY96meQ/YNMrHcOcI2fK2aKXHh0X8s7ARD/mfsQ29BmB0Z5N
-u0ITevlql62UEpD8joKsy4eOEMP/Pxqy6VhFnk0cNO354Dc3V4Q=
-=9+i3
------END PGP SIGNATURE-----
+Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+---
+Hangbin Liu (3):
+      bonding: use curr_active_slave for ignore updelay if available
+      selftests: bonding: test recovery updelay for all bonding modes
+      selftests: bonding: add tests to verify updelay is honored
 
---GvLQLP+hYRkIpDno--
+ drivers/net/bonding/bond_main.c                    |  4 +-
+ .../testing/selftests/drivers/net/bonding/Makefile |  3 +-
+ .../selftests/drivers/net/bonding/lag_lib.sh       | 49 +++++++++++++++++++++-
+ .../drivers/net/bonding/mode-2-recovery-updelay.sh | 45 --------------------
+ ...e-1-recovery-updelay.sh => recovery-updelay.sh} | 21 ++++------
+ 5 files changed, 61 insertions(+), 61 deletions(-)
+---
+base-commit: 7a02f53f22e1a15e214072636238e042583d0d89
+change-id: 20261203-bond_balance_rr-1f01006919b3
+
+Best regards,
+--  
+Hangbin Liu <liuhangbin@kylinos.cn>
+
