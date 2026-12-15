@@ -1,62 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797368600;
-	b=K4rTkYInKfeuJv5aEN9SvLKFtEENmTNmbfzuU8ZrfB+KRShWkMd5YA4cW2Hhs+eCECce
-	 VTNo+1eP8GaM8dMBf05dDY+nXkiP2GpF5E72XDAcKftZwRuzxW3rhoe96CWDZvc85Ix7E
-	 dkEDEgQWz4XvjU1p1zOkYj1d3vP8A/kzrgNPPOsp9zucP4MHvYVegDTPcYK9o3eaoNS5Y
-	 DQbh03QhamA2bYrWyRTF1KY0uyypTildLW6E3LXDOzHnIozBHq2mseNBwqfdZ1irLurae
-	 C8mCgUq5x6wMTBGf19Dvjli/6DuOfM2eyriqBlwK21uMp1CeKE7bGRELmLdcFH0Zsog==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797368600;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
-	 Date:Message-ID:MIME-Version:Content-Type;
-	bh=ucEeIvCmyNj5dL7S6MdoDjGPBRyl0CqvoHW8+rrkRV0=;
-	b=u0gSiGACEN4V6CV2jdZop9B9qb6NL8Tp3zGLwfo8QahZ8OEn3+XRIwmdaNVkl1GXItGr
-	 IXfcK6oXP+RcnwOm60BUZRZ5ry9sUqsxtZdPWxBvpjFDpTAYD/6xR7eKVhMzE5nMlY9Pb
-	 JSm2SiKG5isP0IzBFaC3Xhd5gyCkolRByYfeRG1uAxDlNV2C13D/RH6OkTtQfkPMZ1Wbf
-	 ILe3/z0BldWLvLQXAWuPtfQTw8OxN3q55S7FX/8zYvDjbZld8ILkiuZ8vGoHOYb9y+dOV
-	 b+AjZ5C1Ps2TikpsMVh5pSWp4pARwAyPuOpGCpWt3vFAQapf4tCkCgLOwQ6aSB1ihRQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4eieYvg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797368645;
+	b=Z2EFcYyLHCh+AZS2u8rkk+Uz/KLjlwYRIwkZCvcHG2LZdxFa3m51sTvmwXmqTsdrrxaK
+	 kGvJ1C9rmkSdbcg1pxU3ZLEU43U6C36yx+l0yJqwODX/lxozmRlSBKbKvAGR3JATEdUxZ
+	 LMtGy6DOIxVMucn2rIMDSbs8z4Iwf/tAiQ8mFqA9sqkeD+BxT2R0kw1gose/vUgXx9d1h
+	 X6RX0L7boCAX4kTOaSmnNL3mPrZnjXfa8fnnRjr9wWu/99vQOq4SWkKCUZX2G2ULQMKoM
+	 Q9fANwuWsZ0ZhtJvEe+NIDMsogUyZE59SIzWyyfAJDVbj5jFl9UIeLi2snoVQS1gmLg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797368645;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=Y/3wu21Z1p74aX4YZ6vE92mow2KDh5erhAV79UYUXAE=;
+	b=dKby/pAqn9f9eq31cxdz6RLV35N7pA2ei047pZ2zcSFy9mr6cTzTO25/jxuLXd2xj/pY
+	 mrHPcQpPL3Xx/5RNxQmKn+UaBphhsRvrHtqyXyAE2qc998DCqZT4YRNxab2+rI6yLfziS
+	 grhRnbhojXxSr4nLkCsCNAW2iDyvpm1poHEVjnRFHbT9j5Uuv38sckIzDYKMVon0wM48o
+	 pJzrYHA7M9PW9sxWLxef4Hqovo/oTRyapKCrSyV1HFktc5FwIwVJsSvDyRlv29BUAgt2H
+	 OsFQPO8oiSaq+bU1tGPkXqg+cpaTC329DeBqC8klGyluvCPK23CEaVqt/2kGfbHlhXA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bbt7+JMK;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04CDA606A684
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:03:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B509B606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:04:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B509B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c4eieYvg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C7AF91F01564;
-	Tue, 15 Dec 2026 21:03:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797368599;
-	bh=ucEeIvCmyNj5dL7S6MdoDjGPBRyl0CqvoHW8+rrkRV0=;
-	h=From:To:Cc:Subject:In-Reply-To:References:Date;
-	b=c4eieYvgRl8OvTfrNUCvIDADJOhuMdFD8RdJNQ+eq1gBcOaPwo9yTZIpE7eFyYOm7
-	 TVWCch7ufGP+kaKIjrHEa2oi6EdwQsDplmiCoUdMrool1vdiUEgvdzMWRKmBV7EjpE
-	 0IfiCYAeUzZgUUv8aGslbnUgwhBhGlVnK/VjeuesCJDazBt7oWL7/t8q0hmvWP/a9b
-	 R6wbNTEAqmkTl5pTYrD5bTJTeYT1+ktYP2Hoy1mIA1hjsXyP1g5y89oCuDwHl6SwFw
-	 laMYHwtANBQzTmFtFnj5hL8NA/JpynGvlQBLUAXBUVD/hFzVwaO4SZNKinUkCkwW3w
-	 H8XsNk2Di7S1w==
-From: Thomas Gleixner <tglx@kernel.org>
-To: Vladimir Murzin <vladimir.murzin@arm.com>, Ashok Raj
- <ashok.raj@oss.qualcomm.com>, Linux ARM Kernel
- <linux-arm-kernel@lists.infradead.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, Catalin
- Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, Mark
- Rutland <mark.rutland@arm.com>, Lorenzo Pieralisi <lpieralisi@kernel.org>,
- Jinjie Ruan <ruanjinjie@huawei.com>, Liaochang <liaochang1@huawei.com>,
- Marc Zyngier <maz@kernel.org>, Radu Rendec <radu@rendec.net>, Jonathan
- Cameron <jonathan.cameron@oss.qualcomm.com>, Sathvika Vasireddy
- <sathvika.vasireddy@oss.qualcomm.com>
-Subject: Re: [RFC PATCH v1 1/2] genirq: Add migratable NMI registration mode
-In-Reply-To: <47108a8e-f5db-478a-bcaa-051485db7d3e@arm.com>
-References: <20261114234946.818072-1-ashok.raj@oss.qualcomm.com>
- <20261114234946.818072-2-ashok.raj@oss.qualcomm.com> <87fqw8kaq2.ffs@fw13>
- <47108a8e-f5db-478a-bcaa-051485db7d3e@arm.com>
-Date: Tue, 15 Dec 2026 22:03:15 +0100
-Message-ID: <87sdzydzos.ffs@fw13>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=bbt7+JMK
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5be3cff0f6cso1067462e87.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:04:04 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797368643; cv=none;
+        d=google.com; s=arc-20260327;
+        b=ZIDembgV0xbVpNiqVKHkGY2GiXDbS5qjvI4ne41m91dGqN9HDbMXwtRfYlku4CJfp4
+         YlXomfzFbjtAvIc1ayYxJwU5EewhRTFs0SeLBv1bHOiFTK59q1c6CnyXxWgtZ25T/Nls
+         sghIOH+GLOpeulbL8wvveDxcchGixghC+Rl8LOLsheOJEXgQ4HfbuJRxEa4CcCpK5csW
+         BMZemQxBkxka6o7uJM5wpe/sV8YndNIjGkvukPgZyncSs2fMpGNOUPYPblEji7Vvbc3l
+         nBNUXo4h7rIAvVhxRSU1p0qxzYPO6yskL6P6SxuSL8hkup3xBDeL+LmvI7kANEJi1bwZ
+         ES6Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=Y/3wu21Z1p74aX4YZ6vE92mow2KDh5erhAV79UYUXAE=;
+        fh=ykgV+4Rwsj1/kO9q1IiZPEF6d9SPZNTLKMsyTOYBX44=;
+        b=ld30PCRFrFWJ2u56nlyCyxzSW2ZHaSc6i7Egv9kpAxB2oSjgt+RtUOr9I33gxxRsBp
+         MVbUVWloJ2RaSQfIKA5ueUoVZWv0cEAg1Pwe1f4XmB4dL0qpESO9QP6JiHIcqa4G/XZn
+         6ujHieFaIpKp+5/fB7thMfruz9z17jp0Fd/DCiGtS7lnupm/WHMJppVj//n7yMkX4uNY
+         73bWPyhHuShHK4fln+ZfuOrK3AaPrlpuX00bbw4HNoJPOV3KYnxbwgTL0iXZKQuLWMhJ
+         xEHtTy0rTidX5Qfx3sXrWFAmASrPmfCPassxtP2SeElUojo0+JI3gz/oEZhOCTUO6Lso
+         bsMg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797368643; x=1797973443; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=Y/3wu21Z1p74aX4YZ6vE92mow2KDh5erhAV79UYUXAE=;
+        b=bbt7+JMK648SHln+CGbIg8luQF9fvTtUjkeKqZWqaAg2Zw9lfR/SCsJoYvVYIvOsJC
+         bltHBLPkd7NZcE0XjDIvxzQhVjETZqH0tS3Zs1+Jh4dygSCW0YIjLCkC47wSTxfx4L49
+         XYHL4CTtnLf9HjKo2YO1r4Uy747FFdL/WGM1SbsCDiVfiXzoEK7aNTbcAGDMcz1WAuyH
+         ZXDm1QDUW3IxZ4C/2RnJRR8GY8eQMGBNipthSFWe8omn2b0nNTxicXojUG0WgoEAq3Ch
+         9ZwB+kGdzh6H3qduY5Th63Xu7Q+Osyr9ElPfYQy7sxQjjTiW/0uOJy5D8bAMopbTDS3J
+         MUBA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797368643; x=1797973443;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Y/3wu21Z1p74aX4YZ6vE92mow2KDh5erhAV79UYUXAE=;
+        b=bLDLKcJaTlzYrHC1wLeFEjsEq+VlXkiMxcN/sUWa8jBC05CX7sI5YLGNIzC5LEDOD6
+         W2UzCc4ZvtyJpBQjr2Pf+nvg9XA7fYJu+KJUlDGitKKPIqRvrCpTW8l3NHaIYipER8Ze
+         Syd+xXlsFGyhCpacET20d254dWr+ujFXphXGFG8bHAhbflyDej0taRXsXIMs97E4Jpt7
+         Lm6BVCXzlkw3FG153SyKEE8kQCy3G+Xy6dinZFjoWqTD6Jj8DMFrzlT1cdY297kpqMB5
+         CMPiUxM4teX6P8/0/VKUSFZ8bZwrcZ4ypzpdBoEfl/TuzB+UDAsEKiqoGHEwx89eICWq
+         6KQw==
+X-Forwarded-Encrypted: i=1; AL+hErGBrDXvmB0z3nrytX4S1cxb9l6SwUd14scxim/MM22uSRt4WV+w9+Y40Oef9oxo/o/2p5zC4NOuEBtaEUs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFxIIz4+EHCV+1OXRtmZ/n6KIjXyriUYc6pOeCN4zdGz0GejYc8
+	wLBsls4qhMDUnmZ1zSJR1ENw8gqRCDfayFnh9wZpIqEpEwzPyJA+Fx0lv7kVj+gX7Q+f0hfAb50
+	F9iW7q6/0h/PTJtIh2B2wONhsuyPolt6eToURRIBm
+X-Gm-Gg: AZFdTZd9uMrpiK+d0jXuztsbDrwra4tUuYZVxYAPIuRdQKC3EmvRxaSgZ72jApsHKgS
+	6sfL6IXebypaNPI6IkoyYhUzlKQk8S4O2uYxHHMtfrRPUJhQhTH3ysBis6NzZEqKBpgs8ahhZgM
+	YT2858wJdNLDaG7aiFwRAnOeVagKg1OC1GcTG2JcAAsQHy9vayyDN9o8LAJaQUcqx7wPUmlt2gq
+	tn3RzVNPGGYGsGPR6BSeCYLs1T73LLcsd7eBrI7DAPmf+9325xb5UAUM27VDUm+HSCS6PZl3Ect
+	mmraPg646Tjlh8N3SvioA+mwSe1KgfWgFeoXaYerj6RypN0fH0YORaLdhjIF2as78M5Wsz+NT8h
+	KHODy+zEavd8jNZ2BLU0eZNmsLY+3F5URArsSCI8fr4gDv8VR15Djqlo=
+X-Received: by 2002:ac2:4f09:0:b0:5c0:a65:ad2 with SMTP id 2adb3069b0e04-5c54bff6dc7mr114505e87.49.1797368642387;
+ Tue, 15 Dec 2026 13:04:02 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,82 +103,70 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain
+References: <20261211011419.3785272-1-yuzhao@google.com> <7908eaf3-e0b9-465d-b0e0-7392c1c6acad@arm.com>
+ <ayFnLzHvpB8I-nyc@arm.com>
+In-Reply-To: <ayFnLzHvpB8I-nyc@arm.com>
+From: Yu Zhao <yuzhao@google.com>
+Date: Tue, 15 Dec 2026 14:03:25 -0700
+X-Gm-Features: Aa3M54pakps7b5Eochw4xvlGK3sJNLQCW2etb93GAWyTsddnzLhABthVyj6gL00
+Message-ID: <CAOUHufZ9Xi0G011GJ3qBZCRS5iNPYMS8W_Yw3fY8ogZoUhcQ3w@mail.gmail.com>
+Subject: Re: [PATCH] arm64: mm: Reserve unmapped sub-page gaps in map_mem()
+To: Catalin Marinas <catalin.marinas@arm.com>
+Cc: Vladimir Murzin <vladimir.murzin@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Ard Biesheuvel <ardb@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	liulhong617 <liulhong617@gmail.com>, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14 2026 at 14:04, Vladimir Murzin wrote:
-> On 12/7/26 22:05, Thomas Gleixner wrote:
->>> +#ifdef CONFIG_SMP
->>> +static bool irq_is_migratable_nmi(struct irq_desc *desc)
->>> +{
->>> +	return irq_is_nmi(desc) && desc->action &&
->>> +	       (desc->action->flags & IRQF_NMI_MIGRATABLE) &&
->>> +	       desc->irq_data.chip->irq_set_affinity;
->>> +}
->>> +#endif
->> Just distinguishing this via the existance of the set_affinity() callback is
->> as wrong as it gets. The underlying chip has to indicate that it can
->> support affinity changes of NMIs. The chip can have the SUPPORTS_NMI
->> flag set and provide a set_affinity() callback but relies on the core code
->> to prevent invoking it. You cannot assume that this just works because
->> it did not explode in your face right away.
->> 
+On Tue, Dec 15, 2026 at 9:13=E2=80=AFAM Catalin Marinas <catalin.marinas@ar=
+m.com> wrote:
 >
-> Do I understand correctly that an example would be an chip that
-> defers an NMI affinity change until the next delivery, but would
-> then need to run the migration code from NMI context?
-
-The point is that we have interrupt chips which have an affinity
-callback _and_ the SUPPORTS_NMI flag set.
-
-But because NMIs are only supported as per CPU there is no way to modify
-the affinity, e.g. via /proc/irq/$N/.... because per CPU interrupts are
-excluded there.
-
-So if you suddently lift the per CPU restriction for NMIs the interrupt's
-affinity setter interface gets exposed.
-
-What guarantees that the affinity setter of the IRQ chip is safe
-vs. NMIs?
-
-The delayed setting is just one (unrealistic) example, but there might
-be other restrictions to that.
-
-So blindly enabling this on any chip which advertises SUPPORT_NMI is
-just asking for trouble down the road.
-
->> request_nmi() want's to be renamed to request_percpu_nmi() and then
->> request_nmi() can be used for these magic mushroom NMIs.
->> 
+> On Mon, Dec 14, 2026 at 01:26:51PM +0000, Vladimir Murzin wrote:
+> > On 12/11/26 01:14, Yu Zhao wrote:
+> > > Commit 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-=
+map
+> > > reserved memory") rounds each memblock range inward to page boundarie=
+s
+> > > in map_mem(), so that a no-map reserved-memory region that isn't page
+> > > aligned doesn't end up in the linear map.
+> > >
+> > > However, the sub-page fragments that this leaves unmapped at either e=
+nd
+> > > of a range are still free in memblock. An early memblock allocation c=
+an
+> > > then return memory that isn't in the linear map, and the kernel fault=
+s
+> > > on the first access to it. For example, a 128-byte no-map region at
+> > > 0xffb87000 on a MediaTek MT8189 board leaves [0xffb87080, 0xffb88000)
+> > > unmapped but free, and the kernel crashed early in boot when it zeroe=
+d
+> > > memory that alloc_reserved_mem_array() got from there. The page
+> > > allocator isn't affected, as memblock_free_all() only frees whole pag=
+es.
+> > >
+> > > Reserve the unmapped fragments in map_mem(), so that memblock doesn't
+> > > allocate from them.
+> > >
+> > > Fixes: 7ace06a01efa ("arm64: mm: fix accidental linear mapping of no-=
+map reserved memory")
+> > > Cc: stable@vger.kernel.org # v7.3+
+> > > Signed-off-by: Yu Zhao <yuzhao@google.com>
+> >
+> > There is another issue with sub-page NOMAP still remains [1] open.
+> >
+> > Ard, Mike,
+> >
+> > It seems that conversation on [1] ended up without any conclusion, or I=
+'ve
+> > missed something?
+> >
+> > [1] https://lore.kernel.org/linux-arm-kernel/20260908162033.74509-1-vla=
+dimir.murzin@arm.com/
 >
-> request_percpu_nmi() already exists for per-CPU NMIs. AFAICS the Arm
-> PMU driver appears to be the only request_nmi() caller that explicitly
-> pins the NMI to a specific CPU. The other callers appear to be
-> mushroom NMIs that pass IRQF_PERCPU to satisfy the request_nmi()
-> check.
+> I'd rather go with Ard's suggestion of rounding outwards in
+> memblock_mark_nomap(). IIUC it fixes both this crash and the
+> pfn_is_map_memory() problem. With the rounding in place, I think we
+> could also revert 7ace06a01efa.
 
-Indeed. What a mess....
-
->> That also requires to have a dedicated flow handler function. Just
->> because the GIC happens to work for you does not mean it's actually
->> bullet proof given the amount of broken GIC implementations out
->> there. Aside of that this just opens a door for other architectures to
->> provide "NMI" support that way.
->> 
->> The flow handler must provide some basic re-entrancy protection which
->> prevents that the thing is executed on two CPUs in parallel. If that's
->> detected it needs to warn and ignore the NMI. That might result in the
->> originating device becoming stale due to a non-handled NMI, but that's
->> better than dying from silent data corruption in a non-debuggable way.
->> 
->
-> Do I understand correctly that flow handler would bail out as early as
-> possible, without even issuing an (optional) EOI for that NMI?
-
-It obviously has to EOI that NMI on the CPU it's running on.
-
-That's all a massive pain in the ... and needs a lot of careful thought
-how to handle all of this in a sane way.
-
-Thanks,
-
-        tglx
+SGTM.
