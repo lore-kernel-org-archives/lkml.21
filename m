@@ -1,58 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797333707;
-	b=rhH+G9RVxNGrZj7/zPi6a9E0yNCb6I/D/pipuEM25jYFhRA9J7hDQe5rpCDp7D0DYrqN
-	 VqgvzqnJf0eUl+WbwRyBFWMGATcbJ2oEuipYyPvMEqoGerE/8ES4O9BaCJQl0CWtetPGZ
-	 XmbJwplnk37WYj7Zoq4R7Qz8/gIAtEAy3TYOeRjOEzRdxLcJnw7mgOCm+osIshd1QHEh1
-	 TlG7zBFPnrSF7aeA3oNhD3/+2ZXKVJTq3OQH2Qp088ZuZBSDg1n58grKMiFkzZ/cv8kiX
-	 ifv6PdiYK7EN4OJS4FnZfbz58nyD1hSR/lyTrc9FtFw7Eh3OSy97kKdivOOhjkHYLfA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797333707;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TgZECHRnjRkSes4WWp9IFx+rsNgknnUjsVUKU/2uTxg=;
-	b=RiX6wT3BnHhvXsDaiZNSLf8aoKcPZHj7UP/MkAJMoX3aUsF0stL8sBNdhOQEiVbvpVMm
-	 wp+3Dr9Nb8sdzK6MOVxAbg5X+rW48QHbb7Um5DywTOVKmq4pcvY4bliuGbmZEqXZP1HVt
-	 9/+pUW7hpzfmydn9FKd0COZQYGd//9JPbqORU0ZK9Hs6eGrHvtHalfMdA8H2f00WtMaE4
-	 8lgH6SCRZOwVldV65pev8+2HnMqjwbRa0MgZQxjv4bSnpe5J0KFSm9XsqOtxIEi8QxoWY
-	 aR7p9OUhOGR8lhu1yTv34Q6tEw/4rxN0AsYiJGTXV+QPLb1BG9UXtECNwfRJ2X8BuZQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c72N0H1m;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797333761;
+	b=ICXldUP3FS72L9IQ49qa4bgpf609/T7pGcawSUhWYzdaqMabiHheM8uvPUJ0aOaXffW8
+	 6vbE20gzlqrNkRthuzr3mWe3vLmLy8ki18JG1CRTljCKIBdylCOq69DMGZlH1XtGNcANo
+	 mYAya4rER+6eHOUa+AqrFnKli6DcpxouigQGhgXJtTlA83GCKFi6xugkb0MijdqRK5uUE
+	 5NBZN4Wga9W4mezKWLuh0nkuu/YectbTwXhdzSBah3w9kMDmy60iSYW0g5mnkMhG9tUw7
+	 EwqMA4WUgqQ0M6in4LivxzOA6h03b7SRy4MV54G8z70Gkyhr97Qv3BCWPMQxxq6O0ag==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797333761;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
+	 References:Date:Message-ID:MIME-Version:Content-Type;
+	bh=KVHQr3ejAxd8BZxTyCfBsKTivQsVEQCukedPezLIdNw=;
+	b=3wF89ynk8f5Q0nHhWz0ZO6uo+zfjxcIqacc83wGHKQmHVnL+yPCQ5hP3REkFOBzRcmf1
+	 sk/D8OJfgyhXWtVaLfEDQv3VPa2DGqcjIILr5oykccfXqgpxcsRO99OaxyJesNZe7KYZM
+	 F427IfD3ZL5/vRs36nWLTgsMYzeJbWdRZznK53i53tRPfNoFymIyup0EYgD5QiksQ++4R
+	 cBOVMpL/dw1NKgAeD5lAHZgrBJx1JU/ISsE2qxcafDUn/LUgI3qaJOd4ny0e6C1QtSziF
+	 ToJwszXvyYYOa6ZHIBv3GxB5e4bDe3xfyTidxpCXj+xwFNmTsogDe0yu4GzsGbfYsfg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Wgb5kwkj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEEF3606A31D;
-	Tue, 15 Dec 2026 11:21:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D89D606A31D;
+	Tue, 15 Dec 2026 11:22:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D89D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=c72N0H1m
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E6CB91F01564;
-	Tue, 15 Dec 2026 11:21:44 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797333706;
-	bh=TgZECHRnjRkSes4WWp9IFx+rsNgknnUjsVUKU/2uTxg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=c72N0H1m4K1s15PHzzc4HqTejGTk3V8BQ4Wr+e5Jo3Vu8GkIG5ZTOkYCPz4RYt+E3
-	 Y8uigBz0B54KNp7dIdG7DOtwU/t3pT41bTuN38mhOupacucy53eAuQJPuJo3cutTiv
-	 7Y5ugSJgvdkwayOW1Ws9pOvOYyHin94nhwEqyyTB8GksvWdmHxwELtgyzx7e7hcNQJ
-	 EEwhXvwdiUMUymZEClzUeuLayoj7ss+K/6FcZzEZYePeqpyjL8gI/bLf6XCBMcI32J
-	 Oo7IjHGHtNqwhx3FfWQFSlkHQ+hkQce7Z5KWEC1f4hRZfCQHpZYnwBnS3idlqW363d
-	 0TvgEBFJJL4pw==
-Date: Tue, 15 Dec 2026 11:21:42 +0000
-From: Lee Jones <lee@kernel.org>
-To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-Cc: Wolfram Sang <wsa+renesas@sang-engineering.com>, andi.shyti@kernel.org,
-	niklas.soderlund+renesas@ragnatech.se, linux-i2c@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/9] i2c: sh_mobile: Terminate DMA before freeing
- bounce buffer in sh_mobile_xfer()
-Message-ID: <20261215112142.GY4353@kernel.org>
-References: <20261208163248.1658285-1-lee@kernel.org>
- <20261208163248.1658285-4-lee@kernel.org>
- <axmF0oMsCPJ5B_12@shikoro>
- <20261209170434.GU12361@kernel.org>
- <20261215104452.11273-1-gianfranco.mariotti94@gmail.com>
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=Wgb5kwkj
+Received: from localhost (unknown [IPv6:2a0a:edc0:0:701:a561:f886:2c7b:94d8])
+	(Authenticated sender: fdi@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id D0BDF201E6E;
+	Tue, 15 Dec 2026 12:22:37 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797333757;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KVHQr3ejAxd8BZxTyCfBsKTivQsVEQCukedPezLIdNw=;
+	b=Wgb5kwkjM63mOEGHm/Hh7JtZeLAs0pCYj0VfmFtjaYtXSE56J6uMGGa/0Fn2+UqwopYDkI
+	AbJUujDz/r7tQ8AllAmqy0aBqy99ShjFTzME/TLSBz2jvMM3xWAvmpiLgjDhsFnYSmOGKM
+	faEUdbU1Vnn6b1CJIQQg1nrmKO8H4YcHJ/5D8l444kF11RS4RENu/FukynNHCDWyV9wosa
+	9DZoqp7Zs+KVwGwNV7wr/6SevvQngUu7N02VtZE912jQRCGGhcLOSqF857n+9j7Z1+Epcd
+	p0m9FozOXcitCIgw73lHBxvoX55fmxuDAY2ucOTLDrrVttxZTCDbRQqr5Wuteg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797333757;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=KVHQr3ejAxd8BZxTyCfBsKTivQsVEQCukedPezLIdNw=;
+	b=EAeakhtbaeUM06uzfCAsxQfqaDUXVry43jgaPr6wj155aCHIfs/AU7PEPLvU0dAzWgWvSi
+	rnK+dNlIb+gfaq8XpYcvXAAc3DcHofRFunE9B9nqdF+twSQ1meijrRggRsRL2YQ2nPrRjW
+	mlzSUsHr/DZm60gVMlTCyzQp6jQjeUimaVaUTdRiIZhcMjSHbQWk7QaccfzQrYkmb40rhk
+	b8qxkC3RqvXB4yyPgi3Vl7X50EjqXjso5UQUPvnzfZZr/qL5mzALDCc/Io1osZO/KsoUVe
+	Tb1sP1PRhaptMLt8vJecUXHwcuHO2wV9ntBGCjImoXa3TpnaKU8dvLUC2d6oEQ==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=fdi@pengutronix.de smtp.mailfrom=f.diener@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797333757; a=rsa-sha256;
+	cv=none;
+	b=KI9QWzcK2HEPZKGlQzkAQCPdtwtKEWCdAcz6kp6r17cspl38+viZbA4rJ2WNTSBjICPHJP
+	BgDbXY9mSzudz8tf1Uvvdkz1uwOAGDZuEBXjjOq/sg9fqMGDGwj1rnuSiFct2t+JCt1PUj
+	8aDP1i5th4c5O2ZXYtWv9L2lDGJpLqmTvFXrTPC90MY7VHtvjKx6r3LI833MXWhbb7YERw
+	Osr/k0S4rt/Gzzy2jDrM2SRsS9rJPUvqXT1Xq/A38q/sMf+HnMzEWar4sE5VZ+O+OZpC1l
+	ib9AQVJecsmz/DWu8s2q5W0qgMYukGSr561dBrONpUV95+rsHxo5Sgpgjaaqhw==
+From: Freimut Diener <f.diener@pengutronix.de>
+To: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Cc: Ilpo =?utf-8?Q?J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, Greg
+ Kroah-Hartman
+ <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org
+Subject: Re: [PATCH] serial: 8250_dw: Skip DMA setup when no DMA resources
+ are described
+In-Reply-To: <ax_QfJm-gOeSOhCJ@ashevche-desk.local>
+References: <20261214-8250_dw-skip-undescribed-dma-v1-1-6557b6dd6617@pengutronix.de>
+ <ax_QfJm-gOeSOhCJ@ashevche-desk.local>
+Date: Tue, 15 Dec 2026 12:22:37 +0100
+Message-ID: <87mrq6u6te.fsf@theta.mail-host-address-is-not-set>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,77 +91,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215104452.11273-1-gianfranco.mariotti94@gmail.com>
+Content-Type: text/plain
 
-On Tue, 15 Dec 2026, Gianfranco Mariotti wrote:
+Hi Andy,
 
-> Hi Lee, Wolfram,
-> 
-> On Wed, Dec 09, 2026 at 05:46:15PM +0100, Wolfram Sang wrote:
-> > > @@ -682,15 +687,15 @@ static int sh_mobile_xfer(struct sh_mobile_i2c_data *pd,
-> > >  					pd->sr & (ICSR_TACK | SW_DONE),
-> > >  					pd->adap.timeout);
-> > >
-> > > +			if (pd->dma_buf && (!time_left || (pd->sr & ICSR_TACK)))
-> > > +				sh_mobile_i2c_cleanup_dma(pd, true);
-> > > +
-> >
-> > Hmm, instead of handling all these corner cases when to do cleanup, why
-> > not move i2c_put_dma_safe_msg_buf() to a later point when we know that
-> > the cleanup has definitely been done?
-> 
-> I was looking at this same bug recently and Andi pointed me to this
-> thread.
-> 
-> +1 to Wolfram's suggestion to move the cleanup and
-> i2c_put_dma_safe_msg_buf() after poll_busy()/poll_dte(). If
-> wait_event_timeout() returns early on ICSR_TACK with time_left > 0 (and
-> SW_DONE not set), calling sh_mobile_i2c_cleanup_dma(pd, true) before
-> poll_busy()/poll_dte() terminates DMA and resets pd->dma_direction to
-> DMA_NONE while ICCR_ICE and ICIC interrupts are still enabled during the
-> poll loop. Any WAIT interrupt firing during that window sees
-> pd->dma_direction == DMA_NONE in sh_mobile_i2c_isr() and falls back into
-> the PIO handlers on pd->msg->buf (or if ICIC_TDMAE/ICIC_RDMAE stays set
-> and masks WAIT interrupts, OP_TX_STOP/OP_RX_STOP is never issued and
-> poll_busy() spins until -ETIMEDOUT instead of returning -ENXIO).
-> 
-> One thing to watch out for when moving i2c_put_dma_safe_msg_buf() after
-> poll_busy()/poll_dte() is that sh_mobile_i2c_cleanup_dma(pd, true) also
-> has to run there, not just under !time_left. Otherwise an early
-> ICSR_TACK wakeup with time_left > 0 skips !time_left, fails in
-> poll_busy() with -ENXIO, and still frees pd->dma_buf without terminating
-> or unmapping DMA.
-> 
-> Also, if we drop sh_mobile_i2c_cleanup_dma(pd, false) from
-> sh_mobile_i2c_dma_callback() and always unmap in sh_mobile_xfer()
-> (checking !pd->stop_after_dma under pd->lock before calling
-> dmaengine_terminate_sync()), only the transfer thread ever touches
-> pd->dma_direction. That avoids the callback race on pd->dma_direction
-> altogether without adding dmaengine_terminate_sync() overhead to normal
-> transfers, e.g.:
-> 
-> 		if (!time_left)
-> 			err = -ETIMEDOUT;
-> 		else if (pd->send_stop)
-> 			err = poll_busy(pd);
-> 		else
-> 			err = poll_dte(pd);
-> 
-> 		if (!pd->atomic_xfer) {
-> 			if (pd->dma_direction != DMA_NONE)
-> 				sh_mobile_i2c_cleanup_dma(pd, true);
-> 
-> 			/* 'stop_after_dma' tells if DMA xfer was complete */
-> 			i2c_put_dma_safe_msg_buf(pd->dma_buf, pd->msg,
-> 						 pd->stop_after_dma && !err);
-> 		}
-> 
-> 		if (err < 0)
-> 			break;
+Thanks for the review.
 
-Thanks for this.  Very helpful.
+Andy Shevchenko <andriy.shevchenko@linux.intel.com> writes:
+> On Mon, Dec 14, 2026 at 11:05:07AM +0100, Freimut Diener wrote:
+>> The change also allows DMA setup for kernel console ports to be
+>> skipped by omitting/deleting the DMA properties from their device
+>> tree nodes, avoiding the following warning:
+>> 
+>>   dw-apb-uart feb50000.serial: forbid DMA for kernel console
+>
+> No, this should stay as it deliberate action that user needs to be informed of.
 
--- 
-Lee Jones
+This patch leaves the warning unchanged for console ports with DMA
+resources described.
+
+I've submitted an RFC to discuss whether omitting the DMA properties
+at board level is appropriate for the designated serial console:
+
+  https://lore.kernel.org/r/20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de
+
+>> -	/* If we have a valid fifosize, try hooking up DMA */
+>> -	if (p->fifosize) {
+>> +	/* Skip DMA setup for DT devices without DMA resources */
+>> +	if (p->fifosize && (!dev->of_node || device_property_present(dev, "dmas"))) {
+>
+> This looks like a hack. Can we avoid using specific firmware node type and
+> property?
+
+The DT-specific check was intended to respect the absence of the
+optional dmas property without changing behaviour on other platforms.
+
+I see the point about avoiding firmware-specific checks in the driver.
+Looking at include/linux/dmaengine.h and the implementation of
+dma_request_chan(), I could not find a generic API to check whether
+DMA resources are described without requesting the channels.
+
+Would you prefer extending the DMAengine API for this purpose,
+or did you have a different approach in mind?
+
+Best,
+Freimut
