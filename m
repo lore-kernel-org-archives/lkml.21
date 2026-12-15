@@ -1,88 +1,121 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.149
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351487;
-	b=p6Bfycm4MfKjSlZdPRgJMo4VnMfddGIxs6tbXI8KFioE0As6tPzuRvBKk85jTn7oS/zB
-	 bq1HI/ouWjEpUBpNNQKpagtwG9IgjjM6y/wAI2mpDmoZgjcUITTKNdMqHiErvWSGyjn8A
-	 ArFKSf8+wTE67BIpTbZv2OG/oyqfwoWwRzS+rf9dFl48oKZ7eKnnNJduc7UacE9p+cHoD
-	 VbK4/xDkNPYGquX9ddfHKaeZK+v/IRNxh1ocFgd0h4bj1NiXwcpAtibR45EY/E4TUHHyw
-	 I1drI2i8KtfVG6XRgaDO+IO6wihXL1QL9gqI1q8kpWJZr74rbFTZnuy3+IhIf01s77g==
+	t=1797351504;
+	b=AD7ppYZtaYO1AL9cElprkhws4KBw9pHgZJ6rc23ArAkOypdvD5qPQeZyNq64VLgFKulL
+	 rKPzBDpmgfx7Y4RgpJnMDjVaQ0SauyPIBMim1o9WV3v3hgE1zV5aSviC9b8jMbjjEj7z+
+	 XY02E5bLs8h+ibSpkfJkXmYNGOiLUZnjNGorXEpdJ6TjTEzGPDEOFCIc9XYljO4EI/7Qp
+	 L8qJAh0tYPFJcWm+iTDZDEa7URAiaZaSRfr8q/jmaTkdfUsfxEAt2J/NAmitqMmgx+j3s
+	 SKB6qlJ/fQqEyNKHz0IndN6OFGv4rrDU/pwooDy6BELw0JSTueCdPSrPrkmXMZoldtQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351487;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yqqvGM1fs9RgPyiugoCz8znPdjJv/t4EQENRQYsNl9U=;
-	b=s7zlHvFDnlFwUSOZFhHoKz1egE29BHhjxabC8q+N8n9V8fL2UCcb9ox9UY6fUdenomkD
-	 aUvPXA4eFxf6AnzsVE3ImjgoxlnG9CFpd3BmRuCXcMh8F0tO5s1LIibF8GGrXZu3R1CMv
-	 EKas0OmQ0s0UHAYxbW4p8Y38+Mu0ffSBXqBxQeeyqXbgpYAW0Gr/L3ly6RgpUL2il371i
-	 5vIZd5KX7mU1v1/CJUw1ZhLoSBKdmbBhTUt/WChe4+YkIguAYrh4hOVpYUpNSBsAfFaVD
-	 Ytz2mUTHlSESyacMiQAtBC7HiJ9be0IvNvlMkjZzkS/AbSiXrDy3EsGuwEDhXakbh8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351504;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=VexE2fJLP76zvlQjHIBMU54rH83AeD5Ss2/ZqfY6+DE=;
+	b=sgq8pGscaEFhh+gsT8pjcJtGdrgMP0CgE0jHwdhoyDXAGPiajZ+GKOVTWyEVWOWrWa1Q
+	 oK78akNA8aToTkzZS/aILuJhr27Eq6ZnAKW4vDVO9ED/xD/hwg+xCGhTvg3ZgEnNwwn3L
+	 66SexYhgWnOBCJVeUuyxQvFfKvlJH0p8CNmezXe2c5GZcbHkm7P1yXIMfcMH5Z6NEy2l4
+	 aNyehaeedz7q4b8v88XYWyM1UaxwudVuaEvQ5yEooRbGN3AoUAmgRnGP2EDCRPGBf8iN0
+	 ezg3bcW1iDlJmXwQlMGFNqI37OwkvacP2qXBEwnyxAna+ApwSGsoOLBT/uWztczIIyQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PriUh9ZG;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=queasysnail.net;
+	spf=pass smtp.mailfrom=queasysnail.net;
+	dkim=pass header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=sldUuFEo;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kU9JAFQU;
+	arc=none smtp.remote-ip=103.168.172.149
+Received: from fout-a6-smtp.messagingengine.com (fout-a6-smtp.messagingengine.com [103.168.172.149])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A7EB5606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:18:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A7EB5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48E64606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:18:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48E64606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=queasysnail.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=queasysnail.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=PriUh9ZG
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bb64ef5a00so6714685e9.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:18:06 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797351485; x=1797956285; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=yqqvGM1fs9RgPyiugoCz8znPdjJv/t4EQENRQYsNl9U=;
-        b=PriUh9ZGGQQ+Xn/k5ztH0SaMnaJ4eHsyfwnEs+eZftfz4CLRhV2YhpyeQAVe2eIYTz
-         ortOTeVznb/JVUZPPTThlxX769vU/0k2LJkFjLAUdCfxbU8e+gms7ukOLHAy/rkQo03w
-         QSgl1IndWI2gmZ2dTV1qs+xsxKtLJNUYvogOcVfXI1mMBzZdw9LOhk7dwkPYklmoDLl/
-         1WGOtachSr64lidcM8B3YwyrQLxYVV0U8tMmq/eYMZzlVIS8kR46ZHJp5+x12bFWWZZQ
-         4qLZUhygaf/xwu958y+BltmbCkP0M24wzPtu4uT1PyoBNr7dmIv1dWWfXRUNmPtKb0ms
-         1nAw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797351485; x=1797956285;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=yqqvGM1fs9RgPyiugoCz8znPdjJv/t4EQENRQYsNl9U=;
-        b=env7S7FrI2wwb6eodLHHmWZek80HY8McWBRsO8MJ4x0lN5WIrFKdetFdYMr6gYCxpy
-         PUmMD6bkD/I3W3fQ8RDPD5scCFI8H74TMj6hdmoG+m5ld/8HkQVgl/g1eTudO/5dHTEh
-         4Br1svq78dJJQl1FunJ1W9pa+sTvC1EK2A0iJW/kPppfxT/6Ui8Erb+SiVni79SYMKKw
-         ZfyrrmfRerj4opWYaXNqysP1s3StEuGmwWKUF92XPsuQeG6so5KYyElaeIPpvbQbCmIt
-         /stIm4C7DCQC2sFeAt3kW1SNxcbgsbvo9PFcXm6F1eaH7/rH7WpUwMuHSaHk9OYU8X3e
-         x5Rw==
-X-Forwarded-Encrypted: i=1; AL+hErHmTWIK4lU0Dnku12DvjNpOsG5ymoFNOsaaYldwCJjUkGgjL1K5sTtw5O/7oVo7tndUH7R271tPBxht8L8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFPheQ4iyuw3sww415NJUOETHPwVuD1EIwh72AuNvM/mKeMZbPp
-	cfnaHRinxj8ZBvD0Fl9MFbKoiuSMDNWCvo2ha9zztswTZXDeWFss36XcMQM96xSM95E=
-X-Gm-Gg: AZFdTZdqu7acXFTCvs4jtytYY08PhdRCt/9iXBIfiD0J2gXBM+ap8/rKQh0+6tNbovR
-	dFsSPpmQLiALFP9p8e/zVRynS4VSYqIQxwVB8b9gzR+kMZIjX6vAiZA6IJU53OBi64Z9rpAq1I0
-	NDoCVS2dqV3vKdDOQNI/soe28q+VkVcGefgsza/5LUJbOT9J00ysxAt9iR9YKZZmwCn46ke3u6u
-	FAuNuINa2YfGP9fVpS2uLjJx/wz3sCrWne6yfi/61MyOugklLCusVQTHg0lBghWxxcixiR0wpLr
-	WeBX36SKXUjCnZCp9MULL/Oa96Lk48zQTmCR+qFaJWrfrcdRsNRpMCgyiwx10dZkoqubUtVt0wJ
-	CBVv3WciLkrEFPpuHO6yzVBpU/RG7Tg2nRv4k7HSy7ytJEbWXjz+OjErIq+/8nimj4mjKHjfwCE
-	Rli8VORFVT6Ig7l2olWXeH/0JEg+rwFc6oNyu+2TgBb/9oyhrY0UyuE9LjOYo4CEJ1F65koRsja
-	5juqn5BKn1n6onco390ZEZ/ZMW2HGGClQ8JnpoR0jhnM7HPyZjUzDcHaUNv2VSG5NEJY+Y8n1zr
-	tN2VzxUsTjE0AR+iy09JUiYdX2rOUhS4aORz9u5hifwfiGNMajOWB/U=
-X-Received: by 2002:a05:600c:548d:b0:4a1:d459:db4b with SMTP id 5b1f17b1804b1-4bc368c4184mr203516065e9.24.1797351485064;
-        Tue, 15 Dec 2026 08:18:05 -0800 (PST)
-Received: from [192.168.1.3] ([37.18.141.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89790d6esm90228235e9.8.2026.12.15.08.18.04
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 08:18:04 -0800 (PST)
-Message-ID: <625a7f4c-69e6-4eb5-a24d-5ea8873e68d4@linaro.org>
-Date: Tue, 15 Dec 2026 16:18:03 +0000
+	dkim=pass (2048-bit key, unprotected) header.d=queasysnail.net header.i=@queasysnail.net header.a=rsa-sha256 header.s=fm2 header.b=sldUuFEo;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=kU9JAFQU
+Received: from phl-compute-05.internal (phl-compute-05.internal [10.202.2.45])
+	by mailfout.phl.internal (Postfix) with ESMTP id 9282DEC0436
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:18:22 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-05.internal (MEProxy); Tue, 15 Dec 2026 11:18:22 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=queasysnail.net;
+	 h=cc:cc:content-type:content-type:date:date:from:from
+	:in-reply-to:in-reply-to:message-id:mime-version:references
+	:reply-to:subject:subject:to:to; s=fm2; t=1797351502; x=
+	1797437902; bh=VexE2fJLP76zvlQjHIBMU54rH83AeD5Ss2/ZqfY6+DE=; b=s
+	ldUuFEodpf4cm6nF2F5YkJDv+WDqOT6I9eYf+2evio44CXqTs2n4sBI7hpUPZT3h
+	pHumXF/JW9AAS/5Abppvsx1VBwMjO9xkWDc137Ca5SFTL6AUjWvWB26vwdETRLcZ
+	7vrgCKUOcw/YnqYJkd+C6U8Snt9vlRSkiX4I43VKh3qPvc0KvhmYQz5eMxvr0yKW
+	krLWwQScRON4oTFOWDY5qbQZ8qzuYYeUcG9w+exdrLEYmUzibTLgyvhHqI8ZWA2+
+	AYqkMLsWcdsrI0+4cqkfqlVd9vzGVKa3NaRDN/t0cQDItwUi9zRD8nVTgakW46iI
+	BsyCIaVG0WI8uSZ9PM/HQ==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797351502; x=1797437902; bh=VexE2fJLP76zvlQjHIBMU54rH83AeD5Ss2/
+	ZqfY6+DE=; b=kU9JAFQUI8ugY0rhGUQqZHKL+pmJhonaGzQK1xghrGL9Sgm28jq
+	QOHPRzSxV3A6TkQmLngFEzYJrzqbUM1ilri4xLFQD2u2cOGwS8ujWoBB5wjhvnoz
+	/vKOtC9LZknWwlOV+3YkN30AdOAkHX+QMJu0zHeAnwTlBK4DvE80ligU1lrt2CCr
+	jeh8lBVbuJpo22F5x4arnQ7QHBARzDb6IV3Kg1Pa+jVyCIL4g6XgyzvliJSQYGVR
+	E/1wXDyD76i8qiiweJxJBcBxqAN23Io4QUhHOx0pe5pt6FAggQT3vFtZI6Ht/xG0
+	2DCzo8ADamtczlMyHfIaHyhX/zKLd7bC13Q==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=queasysnail.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797351502; d=queasysnail.net;
+	mf=PHNkQHF1ZWFzeXNuYWlsLm5ldD4=;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:EX4mdOUTmPJ+KhlgD1pe6mrhTYG8KaVWHyZD3O3ZXyJgbik
+	NXOiGguZCXASzFjx3bhWOSdyMGRvGJ/y7ACbzNRlQZZMj2CJcFv8IvVkwPAarGQg
+	oqg04olbGZTMOypB95JrYJG6EHv1+zr5mxkwFlWoH4vmn8KQVezafHF9updV6dTI
+	sSj1z8IL2QEUGF8nmdaQwQ/ZnvvKWO+UqXjeN6ztnnLd6+jEpdq6lWKVREApfUgn
+	FaGxLQb7j9ln1eKohsGZV2jJGqxszzsT5xwwmtL/GQkemSjSZg1kudJTRWedL8oS
+	yiIfUqqKAQgOuhpXY3WZ5H0aH9tXIUWKCl4ZKPg==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=12;
+	hn=cc,content-disposition,content-type,date,feedback-id,from,
+	in-reply-to,message-id,mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:vvcDZVBKvepPpbnxm1Oy1UI4NDm067cDStbX/OlhqIU=:trNohwbigKljqMf4AFAUAAOXnkMigGBJh1NAkoKecfM=;
+X-ME-Sender: <xms:TWghawR3R9-jLRMm-6EhdAgGeuHx_XVpjy8pdNgenFweuQeBgoZvyg>
+    <xme:TWgha8DKg9je2NSjSG8nE8aDEz7g6jlx2AWfGDjJXrXLaUPi-ESKOolEPVjiVL5B4
+    QfGIyQvg8lnrYtjV6vEi6s0QYBduoHV8c085fpfSRxc1Mpe3ehwCwv6dw>
+X-ME-Received: <xmr:TWgha3IXlPjdCnYSC7_mlWsInGEjgGmlrKQpHbDIlPBYfCX5-Tg6gJFaI2o>
+X-ME-Proxy-Cause: dmFkZTEkZt7rGq05iecmq6ahuVrpAjQ5OmrXY+UE/vg9uUUL/cT9MxYNLFLxxRDsUqQO0t
+    rpzuT/G+5DPZXDo3D1CZ7OM6uovtm3vWAWQd3sfecWKQjKef8XxKwwKuJwoSCCJkBW7tMG
+    i6zZgqEqRePFgNPgdvBOX44wl9Y8UBzDec34b47xSHRyBS+NtyGhEOmIf9o9H64Vtko/cs
+    azzbbPdVnIkg79OxR64IPYZxK7xztgFGs3Ce0dUmYMF6PgGiZ8mXtHVfbyw5yUyJEuH/eP
+    7KwwoI3RWXywGlUsqfZRTiW5Xpzwvspb1NvXBka0jGygsElyJh9ZOSn5w5T/nVQRdqKkhz
+    jmbcAD3vedS/qUvmROj5NYL6YxuL922qfr1pWVf7Ei17Y4meMtb3f6Um/xYeGl7Frbiygq
+    U9Z0UQU/oUu1ZO64PC92rdL5lFi2HDKllmSleacMLGMYGUmYrfvl4PyfKkwjGqRXRPjHe8
+    6q2C3dJOdmoKS13s7lVRgsufKXWdSQ0nHMyEmZt1ROjyGFTDbL46gYCTjLHOss14HXIr5l
+    aSLkOX30VrqhewlwXmKFtq+YW6dnou0XMCpg/qCYolsn88B2QQW/1Ou+vMtcGS40IN0CuU
+    kFeKkNYzItbt3GA3A+o6Jz6Wb1HU//AhzP3IkqOrRuvf1vP5s/5Pa9lTF2/w
+X-ME-Proxy: <xmx:TWgha3A6G1RXfVnY7qvmO4yUluIapsC7oArDcjVqh7trb7R9na37wQ>
+    <xmx:TWgha8ucIxWzqjs18sRR72m4TtpxeK3gpSH0OXxdic1Zwlw5_0l_Ag>
+    <xmx:TWgha1SPXVFWG3gxjjpHhzaBPkJsRBwX5nMTnazDvoHpqKCiv4gVIg>
+    <xmx:TWghazK4XHUIq0OxvttaJCOcJCZ_VOEXJxb_FQuxQSNWZbi6O86U5w>
+    <xmx:TmghawG6I6nZbONPNReD5bCqVBF5oUJILVMq9zIhwGAWUukC_W_gx3iU>
+Feedback-ID: i934648bf:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 15 Dec 2026 11:18:21 -0500 (EST)
+Date: Tue, 15 Dec 2026 17:18:19 +0100
+From: Sabrina Dubroca <sd@queasysnail.net>
+To: Chris Mason <mason@kernel.org>
+Cc: john.fastabend@gmail.com, kuba@kernel.org, netdev@vger.kernel.org,
+	davem@davemloft.net, edumazet@kernel.org, pabeni@redhat.com,
+	willemb@google.com, horms@kernel.org,
+	Rishikesh Jethwani <rjethwani@purestorage.com>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] tls: fix length underflow in tls_enc_record()
+Message-ID: <ayFoSx8R16WC1KwO@krikkit>
+References: <20261209193735.17030-1-mason@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,32 +125,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v4 00/16] perf: Per-env PMUs, cross-arch CPUID matching,
- and perf_pmu_event cleanup
-To: Ian Rogers <irogers@google.com>
-Cc: John Garry <john.garry@linux.dev>, Leo Yan <leo.yan@arm.com>,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
- Arnaldo Carvalho de Melo <acme@kernel.org>,
- Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>,
- Adrian Hunter <adrian.hunter@intel.com>
-References: <20261214234747.2858617-1-irogers@google.com>
-Content-Language: en-US
-From: James Clark <james.clark@linaro.org>
-In-Reply-To: <20261214234747.2858617-1-irogers@google.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261209193735.17030-1-mason@kernel.org>
 
-
-
-On 14/12/2026 23:47, Ian Rogers wrote:
-> This series collects the shared foundational prerequisites for upcoming
-> perf work -- including per-env PMU reconstruction for recorded perf.data
-> metrics / 'perf sysinfo' and layered PMU event/metric support -- into a
-> self-contained series that can be reviewed and applied independently.
+2026-12-09, 14:42:27 -0500, Chris Mason wrote:
+> The software fallback for TLS offload can panic the host if a record is
+> too short for its IV and tag.
 > 
-Other than the build failure reported:
+> tls_enc_record() subtracts their sizes from the record length without
+> checking that they fit.  A length of 20, for example, becomes 65532, and
+> the cipher runs past the end of the packet.  Lengths that are too long
+> are already trimmed to the packet.
+> 
+> TLS never builds a record that short.  But if a send() from before TLS is
+> still under way, its data can end up between the records, and be mistaken
+> for one.
+> 
+> The fix used here is to drop packets whose record is too short.
 
-Reviewed-by: James Clark <james.clark@linaro.org>
+Reviewed-by: Sabrina Dubroca <sd@queasysnail.net>
 
+-- 
+Sabrina
