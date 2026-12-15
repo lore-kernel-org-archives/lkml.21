@@ -1,77 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331850;
-	b=0YmF5Uk/rkF3fZrMCipbQJfyUwfyTrRArSXMYU9YvMO6rcBrP9DYCSFP+/pa61rvC3p+
-	 R5bZNy/sSpMAv4lk3D72lPv0IYHtfZsfIfThbKPhzdEibWWOI/ZVj0wpe86Lud6zad6Pz
-	 9C0FvZSXHMKpr8Z3RwtK1RHsHbn9zk9vCfbXzBX1J2uKYL/O9HtMpIYb/ytuXeuGETy9Q
-	 nsd/4XNpNss0JCZLMqJHgBV8R0mJrbFY8wTOI9yxFLAdOC9Dw/m+PHflhMQnbDYxRforQ
-	 J4R9509Kutl4osy8rnqOxaHIy3WixDZU8Evv45yNdNKE+xmJr0E6wLxU6EH5AsI405A==
+	t=1797331897;
+	b=fLmG79Cyeq47nQh26+80h1dOLiZqpdtayYrBzWIDc9jBB1Rrk4cjyEHMlxdOM8/joYxQ
+	 y8EChldbMpjpnepmKr1NiBD8hkUeYRcRRL3jJiDt+jeiK/vpwpx4BTYA8cwrr8GfEde3/
+	 ovJD2asfi3aKXwWEwz5FCxo2039dI9qvtkQ6kICkMskZkBaY3MslPO+x8YdfxPY+n2DvK
+	 mECm6mb4TwbzMw/3VAsOM/aibem4E+W6URs+S2hPsulERMthmvbq1pkEcpCCnMLwedyCa
+	 D5KabQ/J1A5jVCOfCXAhp+2C/07IB1LC5jM7TucWMEJUfU4H2dpXz8iKuM7cpTCRK7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331850;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:User-Agent;
-	bh=wFeDpuIuMozsNOiMzIjIm+Ckutvx3CaQf+gSpYTy3Vo=;
-	b=wT+9lcYtif4TA7msTr9kBSSIXfWG2mMFiewmpIhx/SWuf3UsMH5tAt2OwVC9IMXe2gg1
-	 j3StXGN6IYwO7BssvUQicIvx8daWHK6kUiA8w8epJlopJAwvee0i/+ns54WblPLLR1gss
-	 48WRJO5/xe8cQ6bVz2Ao3frovThxYActHz1AxHxUtu6+FAipisHF2t7woVV/7DIJnv/1b
-	 uFcH08/ad2oRnSZtf35GTxFwOQfX6QvnrCXhWL8wl+qMgdL0FBYbThETP9l3EfuWJJgaY
-	 nxN1texTdEexP0Ffe+WRZoCy0oJ6G9M/BHaSu0wR2RLyZIuLxAe1FmWMTwYQnKuPjlQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331897;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=uPxHwgJAdRdtpXVZCmD9PxcS7E+dUTv+WGao82J8ecM=;
+	b=aZSVdZhq0x6SQubLLD8nrfcJlRoyLmCntorjf5cYuMKLUw3rRn6IrgHDblMrWKLl76lW
+	 Qz++Q+UPhZs1ScJ/q4QmhFJSVjKOeUnLP/ZW9D96YMdX7T/6hIUXgPfYdhkwJbTkHY0BU
+	 kd2JL+lcJE9IEOR7fmcSKIZnPYa0TqZ/dqi3CCqIlUtnxTyAFrtROmkhMBIJEofZqmXk+
+	 Vinv9G6tB1J286KUc00Vwqw60dI5oV7QgUd7f5WU2OA5gYuijQaGPAMhT6QyICdSpDFsX
+	 QEDtrpaPPP+WfR6Ssgi8q6a+DmRkP6jdg8LjCFbCcVGasg5fOy4Jir+QbFQV6CH7gLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YImXGNlt;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YB9/x5b3";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3CB83606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:50:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3CB83606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2039606A31D;
+	Tue, 15 Dec 2026 10:51:37 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YImXGNlt
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797331850; x=1828867850;
-  h=date:from:to:cc:subject:message-id;
-  bh=UJH7NlKj6zLIkh6cKE/iGhd9ZZkAnrrvFrxh82dXPe8=;
-  b=YImXGNltFW1NC+hikceN4uH8PG4GM8Pqf168ICcQoxBeCwbLxEmBKvvy
-   WZHPFJlevbeN5kBGnGs6e9vYAqFBMASmoW15seirS2jIBNoGIj897glEc
-   kx325UqIxoz/VPM8KM4IpdA/3hDDPZBIIHKbnljmzUxLA7s4y9E8J3WhR
-   O7n7CbU8v2qe9IwJM8oyeD5tHsYTwJYPNeha/e52/vui75wPUiC0TXJkc
-   oyiYc6ItGwpJUUKDJdG2qBmfb1iGt5dOPMvrdYBBWxNEejqrE9X/UBGYB
-   Xl3PWx7Qjqz/9haTMWXy0tpM70ycRZT9w1ffHEIxqyFWpfE5/45eyznDP
-   A==;
-X-CSE-ConnectionGUID: tf5YCPeCQdOKjuWYouFrJA==
-X-CSE-MsgGUID: YF3qOfCTRNiAQCGjUJyMIA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="1142206"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="1142206"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 02:50:49 -0800
-X-CSE-ConnectionGUID: k7lbfZuPTEGE1/yAWMpcrQ==
-X-CSE-MsgGUID: NoVcRdaPRqaob4Wuc0b/qQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="18710406"
-Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
-  by fmviesa011.fm.intel.com with ESMTP; 15 Dec 2026 02:50:47 -0800
-Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdQ7I-000000003FB-3ltr;
-	Tue, 15 Dec 2026 10:50:44 +0000
-Date: Tue, 15 Dec 2026 11:49:53 +0100
-From: kernel test robot <lkp@intel.com>
-To: Finn Thain <fthain@linux-m68k.org>
-Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
- Jens Axboe <axboe@kernel.dk>
-Subject: drivers/block/swim.c:287:9: sparse: sparse: cast truncates
- bits from constant value (1f9 becomes f9)
-Message-ID: <20261215114333.vpWUOi0k-lkp@intel.com>
-User-Agent: s-nail v14.9.25
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YB9/x5b3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2821D1F00936;
+	Tue, 15 Dec 2026 10:51:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797331897;
+	bh=uPxHwgJAdRdtpXVZCmD9PxcS7E+dUTv+WGao82J8ecM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=YB9/x5b3CsU5jj7+m8sYOqB9fr1pa6dq5kiwM76otqtjc8z9ZJXwSy/WfDJJ/naqu
+	 Ov3sOaFVL7ASAveHVD6BUn66BHOAC2NEVacHSw7Qy4nxIF3NYkaix2Fi7mnt0DYILf
+	 q7IHmtMLSJUebBCRXUv9W/TnlYlmNsFXRxK242L5gwacRBOPs2gDIjEmGSvseGiH8k
+	 kW4yuBzdxBaPhfnlVH/Gv4YqoSeAc6z3slZ4DzAiXHOuZ/cjI4TllHvJWzWolX1m/6
+	 yHc2j8na36x1ga2ztnVRQQzt5utVMwrV0q57pE2SO4zzl7A6IWJJ/OInFMr77pNjKX
+	 FcD3841066glg==
+Date: Tue, 15 Dec 2026 10:51:31 +0000
+From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+To: Marc Zyngier <maz@kernel.org>
+Cc: Oliver Upton <oupton@kernel.org>, Fuad Tabba <fuad.tabba@linux.dev>, 
+	Joey Gouly <joey.gouly@arm.com>, Steffen Eiden <seiden@linux.ibm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Christoffer Dall <christoffer.dall@linaro.org>, 
+	Jintack Lim <jintack.lim@linaro.org>, Leonardo Bras <leo.bras@arm.com>, 
+	Wei-Lin Chang <weilin.chang@arm.com>, Yanan Wang <wangyanan55@huawei.com>, 
+	linux-arm-kernel@lists.infradead.org, kvmarm@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Usama Arif <usama.arif@linux.dev>, stable@vger.kernel.org
+Subject: Re: [PATCH v2] KVM: arm64: Unconditionally top up the mmu memcache
+ on user fault
+Message-ID: <ayEbpjGg9z3zkXf1@gremlin>
+References: <20261203-fix-nv-cache-topup-v2-1-afc8fc1f87a2@kernel.org>
+ <ax_5V6wh9zQuTesm@gremlin>
+ <875wwvobud.wl-maz@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,46 +65,33 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
+MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <875wwvobud.wl-maz@kernel.org>
 
-tree:   https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git master
-head:   741be8d29b7ed4f9410ff8e70589e93b816f150a
-commit: adcc410bfb41715fef198a0975db4ed594a49bb7 swim: Assert strobe with stable outputs
-date:   3 months ago
-config: m68k-randconfig-r2310-20261215 (https://download.01.org/0day-ci/archive/20261215/20261215114333.vpWUOi0k-lkp@intel.com/config)
-compiler: m68k-linux-gcc (GCC) 8.5.0
-sparse: v0.6.5-rc1-360-g56b9aef7
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215114333.vpWUOi0k-lkp@intel.com/reproduce)
+On Mon, Dec 14, 2026 at 08:18:18PM +0000, Marc Zyngier wrote:
+> On Mon, 14 Dec 2026 14:39:11 +0000,
+> "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
+> >
+> > A gentle ping on this one! :)
+> >
+> > There's an existing bug fixed here (and no measurable cost), and Usama's
+> > patch [0] relies on this (it happens to make the bug that this fixes far
+> > easier to hit).
+>
+> Please see [1], and specially the last paragraph. I mean every single
+> word of it.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Fixes: adcc410bfb41 ("swim: Assert strobe with stable outputs")
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261215114333.vpWUOi0k-lkp@intel.com/
+Ack, OK will resend in NY.
 
-sparse warnings: (new ones prefixed by >>)
->> drivers/block/swim.c:287:9: sparse: sparse: cast truncates bits from constant value (1f9 becomes f9)
->> drivers/block/swim.c:289:9: sparse: sparse: cast truncates bits from constant value (1f1 becomes f1)
+>
+> 	M.
+>
+> [1] https://lore.kernel.org/r/20261211135514.2777344-1-maz@kernel.org
+>
+> --
+> Jazz isn't dead. It just smells funny.
 
-vim +287 drivers/block/swim.c
-
-   278	
-   279	static inline void swim_action(struct swim __iomem *base, int action)
-   280	{
-   281		unsigned long flags;
-   282	
-   283		local_irq_save(flags);
-   284	
-   285		swim_select(base, action);
-   286		udelay(1);
- > 287		swim_write(base, phase, LSTRB | action | PHASE_PIN_DIR);
-   288		udelay(1);
- > 289		swim_write(base, phase, action | PHASE_PIN_DIR);
-   290		udelay(1);
-   291	
-   292		local_irq_restore(flags);
-   293	}
-   294	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+--
+Cheers, Lorenzo
