@@ -1,66 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797358227;
-	b=Aihy6TNWcND28vYHU0+LXjApAWei4yUqIPwIDXJ5g4uhRHh74L1wkOpR33sflo2dg3jI
-	 4MJ5T3l+ygDyzr67u90PYG5XhUpOh342AiGNvNfFG0mR1EYDJd8NsPdLjnPvHp1uRtnqm
-	 xC4doYBGjVkSCuRmqKurDv98lh2rb4Jjl1g+L9a4qFafRFr+vOVbdGIdgZ7qQ3DjpiaZ5
-	 DpFdO4AlOzaLO679PhpUQOQom82ygc8PInNXCStqPpozIC1+F+Y3yDQZwsOezcYiR8QhF
-	 bjvc40Dlbx3OuQbomb9NER4v6Rb3LiygUvztS3cdeQQh3dlm+7Lni7AeDSu2QXTB1Ow==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358227;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=PmC+2cyqH7w3S7N2N5GAcKHS0Hhg6IsexQlI9zMmbGE=;
-	b=GFQA6ByldeNzzxeec4ke0ELUrBLrLOAJ/q+CQMZfAY+Aih8THx5hcfbfeulJ4c9TfsHL
-	 AJdK1yAkY9S3BaVWEbnQA8JY3Zct4bPtD9YwZdTz9kqto50JqLUUyHSHkgPsc0nGxPTtW
-	 cM7Y1GpqBgitDchSA4vwS1IzxIkU3tIqHktctN1Wa93YNz4NWG9KvhKmw/8IT5xMtJ6eP
-	 njM8iTVYFi3UsBFMm1xk3inpW7Ad2hCPQ3+XADdwDYCMGNaIAicw8fKtUKWXCT2qwApE3
-	 Qs2DMH21FabEZJcNZ3q06wlZF3QvSCsZKZMmUHwim+n6bdZ9vW/3OEwR2e+xqsAFZsA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=cXNiGcsS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.11
-Received: from sender6-op-o11.zoho.com (sender6-op-o11.zoho.com [165.173.180.11])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AA7D4606A31D;
-	Tue, 15 Dec 2026 18:10:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AA7D4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797358392;
+	b=NLI+fSr9ZkIlxwa9CyVK6cNRXrsJlpdSdBLxY3PcRYn0IiXVNtzZS0t73FnyLglO4PVj
+	 p24F7GDYGBqOke4zaJrP/fxAFbM4Z/yHOjxsgjl4VkwXhVsAfNA33NNX0wvJvbulFIz1m
+	 RfEEoPKqT8w7iatMGiu0tjPvzkYgQu0h1O2N+V738DBYSvmc/6o1sSmIbBFlQlYriKc8Z
+	 GYeu1EdDAmQWi4AFo+ESCtH2r+RPtCIRyGdLz+Ocq+ABBn3drtQTPf+JpwD5bAzbsWSLC
+	 j3S3MsNqUe8rZOl9gJ8F1lBTu7mp2gQloYPePPaahmHvNmNOhJ4EalXIJdnHKQ6TTCg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358392;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
+	 X-CM-SenderInfo;
+	bh=ZmVenn0psJZwQfmc/acFscFATWql/oJnzHm7vIxAMs4=;
+	b=zic34sUW1fgTCr48w6I7xCOA2hm5sNB+XsABDWFDBYkyJ7VON8AqggYE7U4naXOruBxY
+	 Wtp4R6ZyxSumv1Eez3oTP1woaDhOOoKXysf0kO2jqEOJeX4gjbRRHkteLzN6vzbKnXWtD
+	 teaxKRMyEz/VREkNYqZI6pKjlViH1gd2dGoTc0E1kXfVhYsaJ7v8jyUygFEcF/LLRWD1o
+	 2JWjvgNWVRaZ1BCoRBznX2xn4YmDB3PXhmvqPrjvIH2QMUnQy/qWD5vq/cMRTSR+SuR2T
+	 bw9Pd/yIVeDHhnWMqu6PdlIzCJjdNWUNfOd3nlKnrrRN2KRQiToXFy1arU24qVrl9iA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mails.tsinghua.edu.cn;
+	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
+	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Z0NO6fpe;
+	arc=none smtp.remote-ip=52.187.6.220
+Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D240F606A31D;
+	Tue, 15 Dec 2026 18:13:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D240F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=cXNiGcsS
-ARC-Seal: i=1; a=rsa-sha256; t=1797358201; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=CQa6oHR1GsywmFX09gWK6KIH7ta+og1Iqgj9g5Hkvi7MhW4hG2bzwt9Cb3iHlGCeQ3bizFGfp6PR/549i6pueU8ppV1seuaBgSkryX4cPX6scNuiWp+KmfkReBZ+G7T0WOGJOVpVCOnD2NuDkpR5MDNq/BYQmig+ncqWnhH8Lk8=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797358201; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=PmC+2cyqH7w3S7N2N5GAcKHS0Hhg6IsexQlI9zMmbGE=; 
-	b=O8nnuYvK+IesuZoo+weUbQXS960C9nXLt/ZtdwOI/WTm9Pf9Xg558wdWs1OOJsfaJCjbVApFYa1rnnuoe9wjQt2wRppxZIjnavJKR1k04c6y60OVYsVJIOajOC5A12XthpjmCcInJ9BQlY0l02H3J6IlUhm5ngYkUVPnpvS9VHY=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=cXNiGcsStaTb7dHvxpMcBUNyTXcg3QHianAH90UR3gJ/GGs6WHjukf0dzFyWwj5xHHOo8o5R3LEegPbvJW1RxQgQO6O4g79k89gx4w447E8PRyZKiJAUeBV3979nbhKNOXBUesBUwCGv2pCEccocUtrmLmPqS+hhOICEYXIJ3FbLUghq7ndrx8/zqowG5J64tZNqt1yZS9guftp6XIK9iqr0TojBtgEGOECBWlRUEw9oDb8bbyov4GcilYD9eTQCbgFFZpYCY9/cbI47ht2x/EoeOOdx9E3ph7vLvBH6cDiZC4gzDdNJ8mVTt7yj3ImT+MdTs/KcpJ70yxmIjMXPqA==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=PmC+2cyqH7w3S7N2N5GAcKHS0Hhg6IsexQlI9zMmbGE=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797358198868670.7463167829444;
-	Tue, 15 Dec 2026 10:09:58 -0800 (PST)
-Message-ID: <e2b475b209db1673d51da3b86b249443ff6a7684.camel@rong.moe>
-Subject: Re: On the hid-lamparray design
-From: Rong Zhang <i@rong.moe>
-To: Cristian Mazzotta <cmmazzo@icloud.com>
-Cc: aczubak@google.com, aer@tuxedocomputers.com, bentiss@kernel.org, 
-	ciro.pedrini@gmail.com, dmitry.torokhov@gmail.com, jikos@kernel.org, 
-	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org,
- rydberg@bitmath.org
-In-Reply-To: <20261215170123.35860-1-cmmazzo@icloud.com>
-References: <071db323b22febc8f47119dca345a8400e1d2ddd.camel@rong.moe>
-	 <20261215170123.35860-1-cmmazzo@icloud.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 16 Dec 2026 02:04:52 +0800
+	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Z0NO6fpe
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
+	Date:Message-ID:In-Reply-To:References:MIME-Version:
+	Content-Transfer-Encoding; bh=ZmVenn0psJZwQfmc/acFscFATWql/oJnzH
+	m7vIxAMs4=; b=Z0NO6fpeRZHYLKbJqWRgnR5nq5Y2x5BH5rv4fRImZTXxU2f4nN
+	qJBLDoxnsgxb+cCipArcNzclztL5/I8re58OP7UKMBZC3a1MFPTPMccaIJVKStX9
+	jBDnXZqfXkJM5NEUYxHvkph8dUSvRV0bsVzWj9USB8jjzdaMRuN//TIGU=
+Received: from jbt.. (unknown [59.66.223.33])
+	by web2 (Coremail) with SMTP id yQQGZQDXAGUYgyFrjnu0AQ--.44898S2;
+	Wed, 16 Dec 2026 02:12:50 +0800 (CST)
+From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
+To: Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>,
+	Paolo Abeni <pabeni@redhat.com>
+Cc: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>,
+	netdev@vger.kernel.org,
+	Moritz Fischer <mdf@kernel.org>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net 0/2] net: nixge: fix ring release UAF and TX buffer leak
+Date: Wed, 16 Dec 2026 02:12:38 +0800
+Message-ID: <20261215181238.3502693-1-jbt24@mails.tsinghua.edu.cn>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261214174123.3822696-1-jbt24@mails.tsinghua.edu.cn>
+References: <20261214174123.3822696-1-jbt24@mails.tsinghua.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,132 +66,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:yQQGZQDXAGUYgyFrjnu0AQ--.44898S2
+X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
+	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYX7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
+	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
+	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8I
+	cVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87
+	Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28I
+	cVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx
+	0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwAC
+	jI8F5VA0II8E6IAqYI8I648v4I1lc2xSY4AK67AK6ryl42xK82IYc2Ij64vIr41l4c8EcI
+	0Ec7CjxVAaw2AFwI0_Jw0_GFyl4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AK
+	xVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrx
+	kI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v2
+	6r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8Jw
+	CI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x0JUrpnPUUUUU
+	=
+X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAgECDGshAaW7CwAAsT
 
-Hi Cristian,
+Sorry for the noise, please ignore and drop this series.
 
-Thanks for testing it.
+As the Sashiko review [1] pointed out, nixge_stop() does not wait for
+the AXI DMA engine to halt or reset before releasing buffers, so freeing
+in-flight TX skbs there is unsafe without fixing nixge_stop() first.
+Fixing the teardown and error paths properly involves several coupled
+issues in this driver and is not straightforward to do safely without
+NI XGE hardware for testing, so I am withdrawing this series.
 
-On Tue, 2026-12-15 at 11:01 -0600, Cristian Mazzotta wrote:
-> Hi Rong,
->=20
-> On Mon, 14 Dec 2026 03:20:46 +0800, Rong Zhang wrote:
-> > It's not a big deal, as we can extend IS_INPUT_APPLICATION() ;-)
->=20
-> Thanks for publishing the branch. I tested it on my PT14-52T, and I
-> got the keyboard to work after two small fixes, but the ENE controller
-> still doesn't come up, even with IS_INPUT_APPLICATION() extended. The
-> fixes are here if you want to squash them in:
-> https://github.com/BoiledEggs18/linux/commits/lamparray-pt14-fixes
->=20
-> The keyboard was failing with "Invalid Lamp Count: 0". This is because
-> usbhid rounds GET_REPORT's wLength to the max packet size (23 -> 64),
-> and firmware stalls on anything that isn't the exact size.=C2=A0
->=20
+[1] https://sashiko.dev/#/patchset/20261214174123.3822696-1-jbt24%40mails.tsinghua.edu.cn
 
-Ouch, that hurts! The device is quirky.
+pw-bot: rejected
 
-Actually I am thinking about introducing a generic helper for
-GET_REPORT() in my hid-plugin series, see
-https://msgid.link/67d8f436a393757c594ffebd82f9cfbc33ebbb60.camel@rong.moe
-
-> It happens
-> in hidraw too; HIDIOCGFEATURE works with a 23-byte buffer and gets
-> EPIPE with 64. So the first commit reads the attribute reports with
-> hid_hw_raw_request() instead, which replaces the hid_device_io_start()/
-> stop() pair. After that, all 81 lamps show up and work. The second
-> commit just moves the collected_lamps bitmap off the stack since it
-> was tripping -Wframe-larger-than at ~8 KiB.
-
-In the last minute I decided to increase the limit to U16_MAX. Perhaps
-it's a horrible decision...
-
-I really don't want to unnecessarily introduce a temporary slab
-allocation. I'd prefer to reduce MAX_LAMP_COUNT and initialize
-collected_lamps with `=3D {}'.
-
->=20
-> For the ENE controller, I added HID_LAI_LAMP_ARRAY to
-> IS_INPUT_APPLICATION() and binded it again. It gets further, but the
-> device has no input or oupt reports, so hidinput_connect() ends up with
-> no inputs, unwinds through hidinput_disconnect(),=C2=A0
->=20
-
-That's indeed a legit reason not to use hid-input.
-
-> and the LampArray gets
-> torn down right after it registers:
->=20
->     lamparray1: Lamp Array Attributes: count=3D1, kind=3D5
->     lamparray1: Lamp #0 Attributes: r=3D255, g=3D255, b=3D255, i=3D255, p=
-rogrammable=3D1
->     lamparray1: Array Control: autonomous=3D1
->     lamparray1: MCLED classdev #0 registered
->     leds lamparray1-scene:rgb:lamp0: Setting an LED's brightness failed (=
--19)
->     lamparray1: Array Control: autonomous=3D1
->     hidraw7: I2C HID v1.00 Device [ENEK5130:00 0CF2:5130] on i2c-ENEK5130=
-:00
->=20
-> Since LampArray is feature-only, what do you think about hooking it
-> from hid_connect()/hid_disconnect() in hid-core instead of from
-> hid-input? I can help write it if it sounds reasonable.
->=20
-> Another thing I noticed with the device:
->=20
-> It has two LampArray collections (report IDs 1-6 and 7-12),=C2=A0
->=20
-
-What? This is really quirky and weird.
-
-> and the
-> second one gets dropped with 58 "Ignoring duplicated report" warnings
-> (one per usage, printed in decimal).=C2=A0How do you want to handle more
-> than one array per device?=C2=A0
->=20
-
-What I can think of now:
-
-- We should be able to distinguish reports from multiple applications of
-the same usage ID by scanning and matching hid_device.collection[] and
-hid_report.field[].usage.collection_index.
-
-- We need a wrapper between {hid_device,hid-plugin} and per-application
-hid-lamparray devices.
-
-> Multi-zone keyboards will hit the same thing.
-
-I supposed any devices, even multi-zone ones, shouldn't have taken this
-approach anyway, but perhaps they just overfit the Windows driver and
-utilize the hack to display the device as multiple dynamic lighting
-devices, sigh...=20
-
->=20
-> I also noticed a few things in the snoop path while reading it that
-> I haven't tested yet: the range update clamps idx_end to lamp_count
-> instead of lamp_count - 1, the snoop path uses the multi/range/control
-> reports without checking they exist, and the array control error message
-> says "Range Update". There's also no suspend handling yet.=C2=A0
->=20
-
-Because these changes were written quite casually (that's also why some
-commit messages are empty).
-
-I finished the original implementation several months ago, but later I
-redesigned many things. I just couldn't find enough time to seriously
-polish them ;)
-
-> I'll send
-> fixes for those once I've actually tested them.
-
-Thanks a lot. If you are interested in working on this together I will
-happily add your Co-developed-by wherever your contributions are
-significant.
-
-Thanks,
-Rong
-
->=20
-> Thanks,
-> Cristian Mazzotta
