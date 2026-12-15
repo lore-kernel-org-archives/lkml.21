@@ -1,67 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797369653;
-	b=lkt/yXH12eWycVeM6rpcPOA1LCGyZ2TytVrarJNUCT6DCKRCG3Ld+CAtnnTxobX9QA/Z
-	 D36X/k4Y+cKd431GPpIas/izHXz9WuxZKJ7aBU+X3cTUdMcSEZ7PUrZe9rBkftv1QWV6X
-	 89zTPTcgv5fEm8/h2uvB9aKGad0qhWHlDKe+3AHbynWMHJ+8bANFxs2mRA+bdeiuqrAiw
-	 44yQy2v5ue2BlP0r8wQGKFjEXMaEh3NNmAqnD13M3MhzOLcJPokk2pYVUsQ7F1Gh5tKYE
-	 wPoEWKTxA6wnJyxx5+VvFfEWyZQVLkTnlUaPYh3dFU0PEmqtDINkDqrp4D7xz93KNdA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797369653;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=xJ1h1UaErlQs3UXT8oYQZgjy1stgcTOORdJ18KdVxi0=;
-	b=4qb5VVaIWJny36CQkQ+K3tr9xp+ueqXE+9P/NOIwWAMQnLRhqObJnhp3TwLrCnz7L50x
-	 HtoeKK/9ckHwAH/sjpJmfICs/v2zo0KkhYQgg1EKhDILIVn0leim5N+n5bwXNKSIO5xK7
-	 5bBrBJ9E2gGGehiY8ADnab7mNxepdKdlJvuBYJIFh14tKZIkj268f/AGUqVHBjR3yT2qD
-	 PmIdjbDhcHHUDzBPW76ubc/4A4mH/eXTQft/UWGU8QiACOQ5xXuaGTTkhD+atENJ+KN6o
-	 wwKM2r6hdlfiiFvu12aRcHv7nnJqprL+vYbHE1+3K/kDMm9wO/gV044qfxnoLneC4Nw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=hrs1d8bG;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797369689;
+	b=JSo6g1+ERaOCatadHv7wP12jZkd3nz1u263iVv0gmF/+H0TVRoEzoa9ZZXm3tRGfPdZD
+	 lGrnyBa22L0zqBJWcFVRtbc9i4gepRR74uey/QABSGVXuNChDndN8FcAxrfGt0racAX/l
+	 +mWhh+UFk47v95pMtvlri3sUX8QIHJDvrsKs+L6ed8Fz2w7Uo+bn3NIblpWwUsO5z6DTQ
+	 ycHHHE2l9X61fSbsh+9HiuxtyEpvWtDCZxMhV6WXfsYbh8/uGgUPkdsVqMGjNWd6pLF5p
+	 wob4l4p2QxWqcWhHK0g877f/I43LnGSAtL2niIEeMdeKVTp4wB/fm8bupBYQ1nAockQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797369689;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Received:MIME-Version:Received:In-Reply-To:References:From:Date:
+	 X-Gm-Features:Message-ID:Subject:To:Cc:Content-Type;
+	bh=nz/5edDGhAXPejN+Nr7AvpN+o+WDviJ4r7JSqBGlrxs=;
+	b=pfwZaviZsu5ls+qBZ1J552LWviVME8H6NDkHLJqDXV6r0aJRE19FwqG+sNZlkG/15JJr
+	 Ln2U11K1NxEuu3dIN4eKMtYZn77F+v0AZMggILfTDmQ4nXfDEsExALsjJ0t2fR1lmx07M
+	 yfAdo7zBioCIz0hFhv+P+sRMUznSjJ90XhECcmX2OOxoz6tGTj6L8WKLKMvALyLD2Zj3g
+	 32beCihs4S17SCy9Mf2rsoDemHtiWUD6WZvZJKzWMiCTkduZMaEXEMd4sQYbc3TN8HSvX
+	 WhudglDtOnKbDjEMPw4DPmTeNBvkw+34RtudaLweyXVNwbtlWKG6X4X7f4Gxo6sv8sQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=certik.com;
+	spf=pass smtp.mailfrom=certik.com;
+	dkim=pass header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=evGbWYfg;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.51
+Received: from mail-yx1-f51.google.com (mail-yx1-f51.google.com [74.125.224.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EAE57606A31D;
-	Tue, 15 Dec 2026 21:20:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EAE57606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EDA1606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:21:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EDA1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=certik.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=certik.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=hrs1d8bG
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=xJ1h1UaErlQs3UXT8oYQZgjy1stgcTOORdJ18KdVxi0=; b=hrs1d8bGlyVqjA3d5OioXjS6Ok
-	t9/iFqQBdDubooWYHS9VU/ot1NiyConrJIfwP6P3vr2QsSOWJra5uGLlvQc7wjRU6DS80BPca9BLq
-	hF69tk/l6H44XB7F+3pXo+pqesE3ykf356/MbCEfv1/zDAfFjOjxYjeB+Jsk2DCVpFlFOf9X4Co7t
-	rOBBETS1OvVmVJy903YxbWixd2TtCiAyMBpbsscV8YFFOFxU+UitsqhBEnYJi4oOuj0HBqpyA/VSJ
-	SmBg5Eln+42ZGeR1e7xw1CK8l/rm7IMDmeHFr5uY8ImT1//EX24j/wvu74kqXP+GHXcnZZuazI2Mw
-	gevqKEVA==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdZx4-00000005x0x-1aLS;
-	Tue, 15 Dec 2026 21:20:50 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 7A35C300324; Tue, 15 Dec 2026 22:20:49 +0100 (CET)
-Date: Tue, 15 Dec 2026 22:20:49 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Tejun Heo <tj@kernel.org>
-Cc: Kuba Piecuch <jpiecuch@google.com>, David Vernet <void@manifault.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Changwoo Min <changwoo@igalia.com>, Ingo Molnar <mingo@redhat.com>,
-	sched-ext@lists.linux.dev, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 1/2] sched/core: Preserve WF_RQ_SELECTED across queued
- wakeups
-Message-ID: <20261215212049.GC2982931@noisy.programming.kicks-ass.net>
-References: <20261130130447.2225810-1-jpiecuch@google.com>
- <20261130130447.2225810-2-jpiecuch@google.com>
- <aw2qhkq7hgv6fsP6@slm.duckdns.org>
+	dkim=pass (1024-bit key) header.d=certik.com header.i=@certik.com header.a=rsa-sha256 header.s=google header.b=evGbWYfg
+Received: by mail-yx1-f51.google.com with SMTP id 956f58d0204a3-67db8985419so1414538d50.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:21:29 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797369688; cv=none;
+        d=google.com; s=arc-20260327;
+        b=fymqsM9icioCTJ0SoXuRsjfLCM0OsLvwIZ6lCTYd9JwHSGPvtX1zVeFY1TvG0w+u0J
+         aAo8L2v5ggVsMbBwwq+NEvW8myIvfHlwsR55buKsPRMvhtqWj+3VDynE1KhXjjdQ7c1S
+         nHid1jGjp3CU/xTR+eLhR16rN75kxLHii99h9bbSmDBlZQd0+QaVJ8/4NiTR39R395og
+         3/dKEV4FB+OBRpVUA5gfJrWVgkEORjMdqAmtJ7YF62I0uUapciidTpCGfhlKvkIJIikJ
+         qQjZdnOezT5mz9MnaJVo7H18C6Ovmx3hvQAcMiF9/Yqg3QXOQKwmqijLK5HIpN2hm6GJ
+         3Uyw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:references:in-reply-to
+         :mime-version:dkim-signature;
+        bh=nz/5edDGhAXPejN+Nr7AvpN+o+WDviJ4r7JSqBGlrxs=;
+        fh=Ml2SYzpL+ghPu0WfrWX/viah9iszi5uFxJn4DefJgYc=;
+        b=VyraVe6hGiyHw5gfOzHMhqe5oZa7l4PpyKLNieWYB5pNNEGMtnEZF+1suLKvALKMjy
+         AMK5mVFJ4qX3oQbVZ918UADWQsPKnLkZLbE8U2U+GXCQqziv0SRaueAhscvXmREImK3l
+         XdnGFFCJJILrCD1hWWazKJzPTFjBVKKOEFGilBchnjwLc8ytkwYwhBASdMsHq08ubfGW
+         NHnI/5ZchAQcmTrk7y5TZoSLTlItmwzq4XWi+OmNG86XDfkDqk9qvrit6Kz+RmHX+YY8
+         E52dBAGRU2V2d8f+rR3uqTU6Jh4B+pHh+ibSILoYUlLumQ6NeTI8UpcoDWz+g/lBUYk6
+         XEqA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=certik.com; s=google; t=1797369688; x=1797974488; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=nz/5edDGhAXPejN+Nr7AvpN+o+WDviJ4r7JSqBGlrxs=;
+        b=evGbWYfg9hbi5jkwizaK/GBZOewWmG4fl+TpHD7Dhvh4bwzaw4lfo4S37oGS1Op5kQ
+         drVuFLUGmu8g6u4ts/vgjsy2eCVD7JrbhAZkkz1YmCjE+TkLpvLjkz66E0IugobKhEr6
+         IasPT86OWHPwPf95VswHr1R6Ew+Vju9WPm2yM=
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797369688; x=1797974488;
+        h=content-type:cc:to:subject:message-id:date:from:references
+         :in-reply-to:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=nz/5edDGhAXPejN+Nr7AvpN+o+WDviJ4r7JSqBGlrxs=;
+        b=zaasQG8vTOIyT0UhlNm0zHJIpT+KZRSg8MVl3HVarv5PPRdq8lMXvgu+ae/ZXpvQwc
+         w+wB122DyBSNPixPqOeUDXMDu/XNabcsjqYVQWdmN9WEFVcYokRr/V7S7XXQ8UGZ+tBF
+         4u+PPrNFNQAF7uUvtmooe+A1XSbxjSNYCjVTDGfFnCML256gbwgLFkZ9XU2ctREpH21b
+         Xh3QpLJ60roR7eLbmrLSQNhRRlXZ22wd69f37su5qFa1B4lNmJZrc8DZJyzOF930D8CV
+         bQX5ODnLErE6/uq4dB0n1mTExXAmBo/9IKPI5XE3lZab2WAiMEYcpLJ4wzOGzS7sHDi/
+         R/Ag==
+X-Forwarded-Encrypted: i=1; AL+hErF4F0BfpbdyvbXfaIHqPNRTlJXdnYGyKtVGYLIcbP4o85tboAm9aCq9k/+tVXk//wvrw6jXGWbyezXkj0o=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE22mH4XxpFkmtUffc7KJ7N5YSLRy02C0MD+0Y551h928v7+8Rf
+	R06xBT4LfDMypeSGjnVDsnLTdQWPDv8iTj6Uae8nQGPng3KqVr2OCie8uk3CqQhcqztd6Ag/I8N
+	pC28c4lsR+qKtMZFSVHoABjmKRVKvKmafItKK0FhaXw==
+X-Gm-Gg: AZFdTZcDHZj5QSMfedHTIZLWM+nMzYUQN6LlmmXvjao65Hv3M7qpPqmb7Phet2SSUnQ
+	rVMi5SrG/Bc2uSI33IDvVz8iHRyu4lA7BGe5E8Ok8LK8ktxgMku6Ege4mkaQuT8xcFJyALXrW67
+	z/PTyEzt7oUBEW/+dz/vrUCDU9is7zfWo6zhJzzKYnRiw0cFC2N+CI3Y/9xtVNpU1GptszcfA+J
+	e6Wtq6L/JxCAzJ50NblwBfDs8y19U8giflOfy9t5WvtNUsoPjKSQVL5vAJJ6C8u6IrzzzOQ9/GZ
+	NUpb/mVPhkVwPkOtRBEbJxq91oCr6bsRrybx4ZBvPsdKBL8X9a+AQMaaYIE27l1GrwLJQZUUivu
+	7jVXOEmXU431W++l1p0PY1rJN4wF0gLUHmkuvR+FqxzfQejYJ7SAS0ylqN9dBKC0m1i0+vLNSRR
+	fjCfaXJW8k8MZ5Rux/W6V6S25EaWd7WNaFCE7Hd63DflaFBPvfqXlI5UjDerZNn+FOhiSqKw1NX
+	MBxYzinCmfEgQYi/abQKN6I3YOGVsCV3Sp2t+NnWU4Ef20X/FweXFGIUQ==
+X-Received: by 2002:a05:690e:4085:b0:67d:c638:4a0e with SMTP id
+ 956f58d0204a3-680a3e3212emr183354d50.2.1797369688497; Tue, 15 Dec 2026
+ 13:21:28 -0800 (PST)
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Tue, 15 Dec 2026 13:21:28 -0800
+Received: from 77377267392 named unknown by gmailapi.google.com with HTTPREST;
+ Tue, 15 Dec 2026 13:21:21 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,44 +106,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <aw2qhkq7hgv6fsP6@slm.duckdns.org>
+Received: from 77377267392	named unknown	by gmailapi.google.com	with HTTPREST;
+ Tue, 15 Dec 2026 13:20:58 -0800
+In-Reply-To: <179735520752.3136.7988930761694782830@kernel.org>
+References: <20261211-ipv6-rthdr-bound-v4-1-fe0e0d233aff@certik.com> <179735520752.3136.7988930761694782830@kernel.org>
+From: Dickson Wu <dickson.wu@certik.com>
+Date: Tue, 15 Dec 2026 13:21:28 -0800
+X-Gm-Features: Aa3M54o9pCF81QovAcrrfQQPRFpxxcwPFTKObgAk_3waYxDVWaLnIzckvnjsTKI
+Message-ID: <CAFaZ9eresdPmsQR9GvQ8s1_-HwjAq1E-0x2jhZx3rhcoWu_PiQ@mail.gmail.com>
+Subject: Re: [PATCH net v4] ipv6: bound routing header recursion
+To: netdev-bot+sashiko@kernel.org
+Cc: netdev@vger.kernel.org, dsahern@kernel.org, idosch@nvidia.com, 
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com, 
+	willemb@google.com, horms@kernel.org, david.lebrun@uclouvain.be, 
+	alex.aring@gmail.com, andrea.mayer@uniroma2.it, rostedt@goodmis.org, 
+	bigeasy@linutronix.de, clrkwllms@kernel.org, linux-kernel@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On Mon, Nov 30, 2026 at 06:55:34AM -1000, Tejun Heo wrote:
-> On Mon, Nov 30, 2026 at 01:05:57PM +0000, Kuba Piecuch wrote:
-> > ENQUEUE_RQ_SELECTED tells a sched_class that ->select_task_rq() was
-> > called for a task wakeup. sched_ext exposes this flag to BPF schedulers
-> > as SCX_ENQ_CPU_SELECTED.
-> > 
-> > When a BPF scheduler sets SCX_OPS_ALLOW_QUEUED_WAKEUP, a wakeup can be
-> > delivered through the ttwu wakelist in two ways:
-> > 
-> >  1) from the p->on_cpu path, before ->select_task_rq() is called. In this
-> >     case WF_RQ_SELECTED is not set and SCX_ENQ_CPU_SELECTED is correctly
-> >     clear;
-> > 
-> >  2) from ttwu_queue(), after ->select_task_rq() has been called. In this
-> >     case WF_RQ_SELECTED is set in wake_flags, but sched_ttwu_pending()
-> >     only carries WF_MIGRATED across the wakelist, so the flag is dropped
-> >     and ops.enqueue() is wrongly told that ops.select_cpu() was skipped.
-> >     This also results in undercounting SCX_EV_SELECT_CPU_FALLBACK events.
-> > 
-> > Fix case 2 by preserving WF_RQ_SELECTED across the wakelist in the same
-> > way WF_MIGRATED is, so that ttwu_do_activate() passes
-> > ENQUEUE_RQ_SELECTED to activate_task(). Case 1 is unaffected.
-> > 
-> > Fixes: 3539c6411a7c ("sched_ext: Implement SCX_OPS_ALLOW_QUEUED_WAKEUP")
-> > Cc: stable@vger.kernel.org # v6.15+
-> > Acked-by: Tejun Heo <tj@kernel.org>
-> > Reviewed-by: Andrea Righi <arighi@nvidia.com>
-> > Signed-off-by: Kuba Piecuch <jpiecuch@google.com>
-> 
-> Peter, would it be okay to route this through sched_ext?
+On Tue, 15 Dec 2026 17:20:07 +0000, Sashiko AI review wrote:
+> - [Medium] ipv6_rthdr_dst_input() in net/ipv6/exthdrs.c uses the shared
+>   transmit recursion counter as an input-side budget.
 
-Sorry; I had confused this with that earlier SCX_ENQ_CPU_SELECTED fix
-and marked it done with.
+Agreed on all three. v5 keeps a task-local routing header depth instead
+of raising the transmit counter, checks the combined depth in
+lwtunnel_input() too, and rewords the drop reason:
 
-Hmm, yeah, you take it through the ext tree I suppose.
+https://lore.kernel.org/r/20261215-ipv6-rthdr-bound-v5-1-aeec68f8d318@certik.com
 
-Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+pw-bot: cr
+
+Best,
+Dickson
