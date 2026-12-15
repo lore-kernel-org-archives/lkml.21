@@ -1,95 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.238.236.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324230;
-	b=1jMOXua3wMKJK7GYgvulOgRUZZ38WhqcRmRK2vqdm8oiRCK/l6nw0ZN7qOY9d5u2PtrV
-	 UAY4jSRu7qYt1WHwW248T+CuUdn3z5erT/OVqsDHH1BWz+FW0fI0VjmbbgYPRzmui+tBs
-	 6UUjJ10pgGrS+7WPU23COpYDZIWDutOb20Av2g4fnLJEwJ5PrCAURYkYzSbQUvbxg/zlD
-	 kMHCsxunVVmd2fazkXGdFNXYGon5kxFpG5Zfp0cyIVgir+dS+Muy2mNrMW8Hun85hZe6D
-	 uLFQldVZfPg+pERvb5QwJyNpRgN+unkfCBshLOFbdCjVFxZ/R6mY2SPtJBllhsOmzBQ==
+	t=1797324286;
+	b=n5HDl4+1QgGlKe78dumTjXHCRPb/+1rX5yM4z8NGvGljBpIlknuU+xd27Cj34SspXusf
+	 JZvO/ywn00qWjWk3u/2/RsCOtEQiywM/pzEmdtvb2opIPyqj9TlhrmpyS/41QEUjq5vKN
+	 SUirGWruzqB7i+J7KJfnUF4VhYtZnGiQfXJIcRC1ahxnehpGYk44EpC+7X3SJTpfip/yB
+	 Khk7muGLykrTJk99BAF1qafFkw79bah2iVf0adfW/xVuVeZZfPwGwk96s9VECt50MxplP
+	 EfePBX10IuRCmdLLWhRk5DzNEAVQ90zZ0hTNG3//UW01bBja3ksk9GFnEL1kiDIYRoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324230;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=aWc9Xqnf3Ybq56/vI9WIxwZyJcaC77oKJOXv1+461tE=;
-	b=lNCNti10Ncl0QZ2B2tVRioOJSt0h9kjv2HjmqKUQFa4A1Afxr/IJlar7WvOVDZ4VVoa3
-	 fRcLOHR7t6Uepx3DrSkcu8C9W5MtWH08dqfyRwywfmv6btEhVwnAslpMw69YWhjnchu2o
-	 VCwnGhpnGyrGCkIZXDXz2nD3pr0eju+cKWF9NmxmjOIbbgnBny2Wq+c5nLbRtPkX+ddhF
-	 vASV9bqfv5zaH6aOxPH3aBHE73e6+lAFz857tUtNvucG2JTESY7zkG/AERdTEFh47di9z
-	 sqAVGBeuIMxq4HcvVV9WZK2tc+JQKCeNNRcXxI8w2KdOetNMa/09nptmsPnOldJXJtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324286;
+	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=C9f5prAP8aM12XyG2SwiwOApAQmOaIi+HKEm8g0itEE=;
+	b=F7zhaT8R81VMreRHa7yvfahTsXLBFtxkqnNS5givVWQMA9YnyKH5n//bwAkdvRhJTWrf
+	 /Zzq9OsUUh+AjgxUEFiPHs7xgD/E8z2ElnTIaEPHLmILQV5IDM949TlbiCvKjI0vdqrDK
+	 aZ+ET7zDNrYkEBw7T7vhIUf05VfuyfqHcVrGCE4H4DiFzPDxlL5LLFDzEKoXvYIChFwsn
+	 GcO61+CoukVW/yFbgRCUhDDtEs8GG0dU68DO2y9wleGCgiDRBK/4sfzYzTQ1/c64SXQRN
+	 zYq69u82ZtewhJHvGy3Z0xQpWPy3mCnBosHAeSS1dAqANIsw1QQKCN6NMF9o+M3VZbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="r6/x95w+";
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=kemnade.info;
+	spf=pass smtp.mailfrom=kemnade.info;
+	dkim=pass header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b="l/Xu1c8t";
+	arc=none smtp.remote-ip=178.238.236.174
+Received: from mail.andi.de1.cc (mail.andi.de1.cc [178.238.236.174])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9528606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:43:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9528606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87B4B606A31D;
+	Tue, 15 Dec 2026 08:44:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 87B4B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kemnade.info
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kemnade.info
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r6/x95w+
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f05b465cd1so3005525ad.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 00:43:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797324229; x=1797929029; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aWc9Xqnf3Ybq56/vI9WIxwZyJcaC77oKJOXv1+461tE=;
-        b=r6/x95w+Kkc/Xv91y7Q9EKoD71eSDzSAFZHGCqrsK2FrvPHlDxDgYhOkZrJz+ANMln
-         URdGMWmWvmoRs8kdirIfxeDn6jYi+jQbRHAwBlblO0kbP+ZFvi9muwHpPAbClZ1dLDpy
-         WXg9QLwMBSU11tfPHxfy11RcNzdu8t3GCDzfPorOVf+CxY+S5NIdiQoQgq1sQQastlrS
-         XM9N1rn7hM6MoktsHwuBAkZ8Nb89aTgdZBg6BSYeF8zOmIXkavH8GacaxS/eVhjWKB2+
-         gyrWVQYWAeikiTaWsAnRhZLMIqeTOIm6W1bOdCby2Gq7CW0lnrJPThfnerPLz9w++mW7
-         YWng==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797324229; x=1797929029;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aWc9Xqnf3Ybq56/vI9WIxwZyJcaC77oKJOXv1+461tE=;
-        b=s24drp0sdv4r1vkNDKdsJLWw2pW0EYysVgyF32DbceesnR5FdmksFrITkvY7BoWFDC
-         F9IIQgpu5N+c8PJSRWdHVTlQGyzCP6dT+qgix3ChQJuS08hPlGfG664r6dOSCcBzqF6K
-         kIeGhY+zHxXEVeF8c/RjKArN/FOTbYakB/RledViwyD7eral5qQXhwRo+22WuZQPmSNc
-         s1BdwVDppytZuujS5yNU9FoD8DgE/fQSAJAHMDth46p4mE/0IZJja2Leaju3X/xPiMqw
-         qRFYENERn5LMgLmYLMXJ2dkcnfPY+gKrhFInH290BRD9pDJSXcta1TBqKU5M2OI0qVOK
-         J1EQ==
-X-Forwarded-Encrypted: i=1; AL+hErE4bARa8O+82jWoGbV4jg1Iv5CeJwTlKMG6b7tOKeEVxzMeHjgAHSnBnG7YpuCYWIMlDHOO3AaGbKOJzI4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGA6cDiKpIc4749IwJzb+RGyP8sg9+J1GAMxpivdl+cTP1+Xkg3
-	UF01ffws5EOKSQNN41RA6IVV3NX71u1Au0Tz+Phv3wFtoK7mpEOdZVq8
-X-Gm-Gg: AZFdTZeX5+p/ge5b3StBxRX5TPsRRwklxk9U72H6NXuDdDtA3F83GrIwy9PyP/cmXsn
-	mnJXxjXCQHBTz1i+X4eu662r8DLPUv6q66lCCvJqXhcXYJ6/q70GB46/xwaBXt4i4CNtc6M7jOf
-	ifg6xr+ZFXF96qilNoHwlzdtLGCDLdYu7yPsXlk7AVEYCQws/Js43yQqUtmvndMbU5JM+xYCtL9
-	2IqeEUqP4ftItVtjiUoHj70uiNZxczE9hU2ZXyhfyxF08sYtsk8sMcasaR7Jg6PDaVT0+8jBuMq
-	UtgwvKRq3CxAAqTDpoiOrh3F9pUohfnUk65FGKvUeDjbgCTwyh08/5E0CbAuw1UfijAGxUMT54O
-	iZ/BoEtxFR+p3orG3E7Eq5kcPuV13NRI3rryAGu52zRIiUxZXDSvLCskb+Lu2Ct5zoFeNOHwoZl
-	gJ8g9QWvQ+xf4qeLnk3wjzaHT5Eh4XZq7ygF6AmcAwfwvKUNhlw6JTABRoNIIjajQ+n9z3W4nRv
-	/rTs2Fae6xgDG3HIZaycIZTKiOqc/ItlIT/LKVl7mVLHXRVRjql50fjSp9/ZWNLSHiQLvPCOzlP
-	+iHivvq1oi04/UrYiqHzetFXIS/TyIHxyQ==
-X-Received: by 2002:a17:902:fd83:b0:2e9:9a19:c43 with SMTP id d9443c01a7336-2f5045b1fbamr12959825ad.15.1797324228909;
-        Tue, 15 Dec 2026 00:43:48 -0800 (PST)
-Received: from gigadevice ([218.17.198.186])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509cf9fafsm11622585ad.70.2026.12.15.00.43.46
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 00:43:48 -0800 (PST)
-Date: Tue, 15 Dec 2026 16:43:43 +0800
-From: Teng Wu <gigadevice2025@gmail.com>
-To: Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>
-Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org,
-	Tudor Ambarus <tudor.ambarus@linaro.org>, teng.wu@gigadevice.com
-Subject: [PATCH 3/3] mtd: spinand: gigadevice: place GD5F1GM9 entries before
- GD5F1GM7
-Message-ID: <ayD9v6FulR6A3dXo@gigadevice>
-References: <919d62a832ad49a38ebc6bff4fb469e0@gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kemnade.info header.i=@kemnade.info header.a=rsa-sha256 header.s=20220719 header.b=l/Xu1c8t
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=kemnade.info; s=20220719; h=References:In-Reply-To:Subject:Cc:To:From:
+	Reply-To:Content-ID:Content-Description;
+	bh=C9f5prAP8aM12XyG2SwiwOApAQmOaIi+HKEm8g0itEE=; t=1797324285; x=1798533885; 
+	b=l/Xu1c8tDVrnSukR+P/tPLIg0TkQHNBL8vo19X0jzPgJ1OUxOzQKBfWaGs2DwVJA7e6mlKQNFTN
+	fybAmPy4LPzUXZyBCRzB+Sz7TCjPomLBYdqZvBLtlNr6wM1z/Qzay0zsRw0jdErPn5jMuivIktIQg
+	VtOI6ENbQicLWdcZ7peuYfFixchqjIitZZHS/qN8FeBXGi30WY/dvWGz75OOanj9fsVRQr5TEcaQd
+	JTnMxub5Yw6mjaYB3hffWX1Sy6Yq/XQ//Lw5lfqMhu7ZgshARItrCwRu9RVsz8W/rt4WmT0ZsFlpp
+	EKQ2enJRmaoagmFzc1yqAH3dhZsXsBWNCxHA==;
+Date: Tue, 15 Dec 2026 09:44:38 +0100
+From: Andreas Kemnade <andreas@kemnade.info>
+To: Bitterblue Smith <rtl8821cerfe2@gmail.com>
+Cc: Jes Sorensen <Jes.Sorensen@gmail.com>, linux-wireless@vger.kernel.org,
+ linux-kernel@vger.kernel.org, hns@goldelico.com, pkshih@realtek.com
+Subject: Re: [PATCH RFC 0/7] wifi: rtl8xxxu: add SDIO support
+Message-ID: <20261215094438.5e24f6f9@kemnade.info>
+In-Reply-To: <8248c901-0e3e-42be-a0b1-937673f849d2@gmail.com>
+References: <20261214-rtl8xxxu-sdio-v1-0-d3c2f1705eb1@kemnade.info>
+	<86fef26c-dc51-4f2a-907d-142e7a7d9754@gmail.com>
+	<20261214223048.73385bef@kemnade.info>
+	<8248c901-0e3e-42be-a0b1-937673f849d2@gmail.com>
+X-Mailer: Claws Mail 4.3.1 (GTK 3.24.49; aarch64-unknown-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,91 +64,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <919d62a832ad49a38ebc6bff4fb469e0@gmail.com>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-GD5F1GM7 uses a 1-byte device ID (0x91 / 0x81), whereas GD5F1GM9 uses a
-2-byte device ID sharing the same first byte (0x91 0x01 / 0x81 0x01).
-Because spinand_match_and_init() matches table entries in order using
-each entry's devid length, GD5F1GM7 shadowed GD5F1GM9 and prevented
-continuous read from being enabled.
+On Tue, 15 Dec 2026 00:43:39 +0200
+Bitterblue Smith <rtl8821cerfe2@gmail.com> wrote:
 
-Move GD5F1GM9UExxG and GD5F1GM9RExxG before GD5F1GM7UExxG so the longer
-2-byte IDs are matched first.
+> On 14/12/2026 23:30, Andreas Kemnade wrote:
+> > On Mon, 14 Dec 2026 20:06:51 +0200
+> > Bitterblue Smith <rtl8821cerfe2@gmail.com> wrote:
+> >   
+> >> On 14/12/2026 18:04, Andreas Kemnade wrote:  
+> >>> Most of the code can be reused to support SDIO cards with the same
+> >>> chip but having s in the end to indicate SDIO instead of u for USB.
+> >>> There are several SDIO chips which are only supported by out-of-tree
+> >>> drivers. This driver seems to be the most promising place to add them.
+> >>>  
+> >>> As an information source was
+> >>> https://github.com/jwrdegoede/rtl8189ES_linux.git
+> >>> used. Testing was done with the Kobo Clara HD. containing
+> >>> a 8189F. In the the above-mentioned driver it is treated as equal
+> >>> to the 8188F. Tested was association with a WPA3 accesspoint and an
+> >>> unencrypted access point, iperf in both directions, system upgrade,
+> >>> pings with differnt payloads.
+> >>>
+> >>> A RTL8188EU stick was used for regression testing, Performance
+> >>> was comparable.
+> >>>
+> >>> Regarding firmware: On the Kobo Clara HD the linux-firmware file
+> >>> rtlwifi/rtl8188fufw.bin was used. No hint about using different firmware
+> >>> on USB vs SDIO variants was found in the above-mentioned source.
+> >>>
+> >>> Development process:
+> >>> Initial implementation was done using ChatGPT under the author's
+> >>> supervision, pointing it to the above-mentioned driver, the commits
+> >>> reviewed, After that some manual bugfixing and rework was done. Final
+> >>> commit messages were written without such assistance.
+> >>>
+> >>> This is RFC, before any further cleanup I would like to know whether I
+> >>> am on the right track and SDIO is generally accepted in this driver.    
+> >>
+> >> rtw88 is a better driver and RTL8188F is pretty similar to other chips
+> >> it already supports (RTL8703B, RTL8723B).
+> >>  
+> > I had my head into 8188f.c, so I am practically producing derived work
+> > of it. rtw88 files have BSD/GPL dual licensing. Is there any policy
+> > requiring that for new files there?  
+> 
+> I don't remember, but all the files contributed by community members
+> have the same dual license as the other files.
+> 
+The point is, BSD allows binary-only redistribution, so if I take GPL
+code from the rtl8xxxu driver and put it under Dual BSD/GPL and then
+someone to reuse it under BSD-only License and then only binaries get
+redistributed.
+So then we have the a GPL violation.
+The only clean way out would be to have permission from all major
+copyright holders in that rtl8xxxu driver.
+Even the above-mentioned driver which is a deriviate of the vendor
+driver, is GPL v2.
 
-Fixes: 49b925421704 ("mtd: spinand: gigadevice: Add continuous read support")
-Signed-off-by: Teng Wu <gigadevice2025@gmail.com>
----
- drivers/mtd/nand/spi/gigadevice.c | 48 +++++++++++++++----------------
- 1 file changed, 24 insertions(+), 24 deletions(-)
+> > Or will I just run into a massive backend and  the only
+not backend, dead end, typo.
 
-diff --git a/drivers/mtd/nand/spi/gigadevice.c b/drivers/mtd/nand/spi/gigadevice.c
-index b6c1590eb80f..78c19f2ca4d9 100644
---- a/drivers/mtd/nand/spi/gigadevice.c
-+++ b/drivers/mtd/nand/spi/gigadevice.c
-@@ -617,6 +617,30 @@ static const struct spinand_info gigadevice_spinand_table[] = {
- 		     SPINAND_HAS_QE_BIT,
- 		     SPINAND_ECCINFO(&gd5fxgqx_variant2_ooblayout,
- 				     gd5fxgq5xexxg_ecc_get_status)),
-+	SPINAND_INFO("GD5F1GM9UExxG",
-+		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0x91, 0x01),
-+		     NAND_MEMORG(1, 2048, 128, 64, 1024, 20, 1, 1, 1),
-+		     NAND_ECCREQ(8, 512),
-+		     SPINAND_INFO_OP_VARIANTS_WITH_CONT(&read_cache_variants_1gq5,
-+							&write_cache_variants,
-+							&update_cache_variants,
-+							&cont_read_cache_variants_gm9),
-+		     SPINAND_HAS_QE_BIT,
-+		     SPINAND_ECCINFO(&gd5fxgqx_variant2_ooblayout,
-+				     gd5fxgm9_ecc_get_status),
-+		     SPINAND_CONT_READ(gd5fxgm9_set_continuous_read)),
-+	SPINAND_INFO("GD5F1GM9RExxG",
-+		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0x81, 0x01),
-+		     NAND_MEMORG(1, 2048, 128, 64, 1024, 20, 1, 1, 1),
-+		     NAND_ECCREQ(8, 512),
-+		     SPINAND_INFO_OP_VARIANTS_WITH_CONT(&read_cache_variants_1gq5,
-+							&write_cache_variants,
-+							&update_cache_variants,
-+							&cont_read_cache_variants_gm9),
-+		     SPINAND_HAS_QE_BIT,
-+		     SPINAND_ECCINFO(&gd5fxgqx_variant2_ooblayout,
-+				     gd5fxgm9_ecc_get_status),
-+		     SPINAND_CONT_READ(gd5fxgm9_set_continuous_read)),
- 	SPINAND_INFO("GD5F1GM7UExxG",
- 		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0x91),
- 		     NAND_MEMORG(1, 2048, 128, 64, 1024, 20, 1, 1, 1),
-@@ -717,30 +741,6 @@ static const struct spinand_info gigadevice_spinand_table[] = {
- 		     SPINAND_HAS_QE_BIT,
- 		     SPINAND_ECCINFO(&gd5fxgqx_variant2_ooblayout,
- 				     gd5fxgq4uexxg_ecc_get_status)),
--	SPINAND_INFO("GD5F1GM9UExxG",
--		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0x91, 0x01),
--		     NAND_MEMORG(1, 2048, 128, 64, 1024, 20, 1, 1, 1),
--		     NAND_ECCREQ(8, 512),
--		     SPINAND_INFO_OP_VARIANTS_WITH_CONT(&read_cache_variants_1gq5,
--							&write_cache_variants,
--							&update_cache_variants,
--							&cont_read_cache_variants_gm9),
--		     SPINAND_HAS_QE_BIT,
--		     SPINAND_ECCINFO(&gd5fxgqx_variant2_ooblayout,
--				     gd5fxgm9_ecc_get_status),
--		     SPINAND_CONT_READ(gd5fxgm9_set_continuous_read)),
--	SPINAND_INFO("GD5F1GM9RExxG",
--		     SPINAND_ID(SPINAND_READID_METHOD_OPCODE_DUMMY, 0x81, 0x01),
--		     NAND_MEMORG(1, 2048, 128, 64, 1024, 20, 1, 1, 1),
--		     NAND_ECCREQ(8, 512),
--		     SPINAND_INFO_OP_VARIANTS_WITH_CONT(&read_cache_variants_1gq5,
--							&write_cache_variants,
--							&update_cache_variants,
--							&cont_read_cache_variants_gm9),
--		     SPINAND_HAS_QE_BIT,
--		     SPINAND_ECCINFO(&gd5fxgqx_variant2_ooblayout,
--				     gd5fxgm9_ecc_get_status),
--		     SPINAND_CONT_READ(gd5fxgm9_set_continuous_read)),
- };
- 
- static int gd5fxgm9_spinand_init(struct spinand_device *spinand)
--- 
-2.34.1
+> > solution would be to duplicate that driver and strip off BSD licensing
+> > in that copy?  
+> 
+> I'm not sure what this means. Why would you duplicate rtw88?
 
+duplicate things that are under dual license and have a GPL-only copy,
+so anything added to it but derived from a GPL source can not somehow fall
+under BSD.
+
+Regards,
+Andreas
