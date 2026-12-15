@@ -1,71 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349029;
-	b=C83gjcggyy3hnILWUC4RCDe4EshvDtX48BPq1a+RVrkd6suyOSC+UiLf4M1V1+OWMEBq
-	 5enZ7Ow6pmuAhHGLscgX3mP+j4s+kuUxD5tH6EvqzPHLEzWRYdbYSf0+OHw6h2Dqb/pDz
-	 VgLKWwF2PIQXlEs+ZjXp8L1tAJUZSDeAHIqnBxz3AbeD8vqcUIa3UEQ1BmBuE/YCovsgW
-	 CeZ9qKpEmzIxToo2yswPBPxiCbwD3cyJeJPmYaxNSGJL3x6K7La8xOu8vkpHMTslshbfz
-	 U3tHxXSML1DkUrzEuqPTDbRCn6uPlHxy05PgBtZiKH10z1OQufZkz//Gpswyuw5noCA==
+	t=1797349078;
+	b=H5A8ZJpHPBDLapyMQ9FBVshPBm3PN7AewkL6dTB3Y9CJXwiwDs0ZJdmXWQqnBhG3DRa5
+	 Hxi3U/m+KxgXAv5gBIC9i2k+4b7CGpyV71xwTsDXJ2SOQkfekTwCK0HpHaPACul7gQJMB
+	 iMozP/HAfDYZ1tXVQJO3wFreieSIekl1G6pCe+PmwbQh/B0A52afAt7rQI5+F1nxXukDD
+	 H97XTwF42xQlMW/QjeVF1MOkq3xkFv77LgQQ5ubsMLMFbclkpXgizPyTuAE4AnX941jeq
+	 0+z+Q6X9U08srpKU+CwA5XLHok9VgeotnFUT2ydBj5qkcmv+QvF0SPesBnOY8Wuw+lA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349029;
-	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
-	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
-	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
-	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
-	bh=qWCXkEpMkfFhZ3c3pd3yaH8eHG9up96WJtIGzJBaTGE=;
-	b=NffDxKeEkP3BlWQeoeNFc7Z5I6sDX40l6c+NrSTzAURk1/6npRexICxwxYnsIG+l3t1d
-	 3q/lkxuo6hSVhJpl42zg9Xp4lexdV4FoP7Vp0jgfdLQvpPMdmi62FOW6q18ECQWc1T6CA
-	 4GuHZ63xbXKMIu2/q1Z7C2Ng5fqL63TEtEyW+7tW8E/saf/At2neSawbLN58kaHraN8kG
-	 t5YFIbEcRVqjAoKOJDgqHrt1Xq5NNZT0tfpwtZhxxm6/oGVoXlDlnMtN7abZJhQpNM7m9
-	 XOMSoK44iNkyRZUx9nvDYIWs8Pj21pDJeUkpY5wSGI1x1zMOHzek/6yE0D4DJjVG7mQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349078;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=rr452V8aI0P7uRpgno85ptmiQpj/k6IadJ5SqaunxYA=;
+	b=FXGLTsnsF+qZSsUS6HV98dRADBa8uJwr3JKBa3IRV4AkAMCdN2yWnRq9fo8IcMdofbRQ
+	 fMp5nUXvkbos4ZfNXfURV4uSjDfLkM/u3fAQYVZhgUkiKnBvkr6h4WV1f1aYikOT8fSG3
+	 sJUW20/Dx/uPOSEbq92OCrOWLYcqgkURoLiwskLICknQKW+tw1CX0EAfvodKkeztRS02b
+	 NkFQRy5GWZaJUQrXudS8BTW7NHrJIJEtpiwF4f9mc4KcaMDCMa2b4pNL+IQ+TZvNwyweG
+	 DvkaDwaH2LDeiGR1ZbynCilhej32nQvLXN18aGCY9j0+l9OhDlJper3sdI5tUwaasZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=roeck-us.net;
-	spf=fail smtp.mailfrom=roeck-us.net;
-	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=RkAZhdFM;
-	arc=none smtp.remote-ip=44.202.169.39
-Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dx74mjMb;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C77606A321
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:37:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82C77606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59154606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:37:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59154606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=RkAZhdFM
-Received: from eig-obgw-6001b.ext.cloudfilter.net ([10.0.30.143])
-	by cmsmtp with ESMTPS
-	id dMW5xMr3LOOJndUaRx4hdF; Tue, 15 Dec 2026 15:37:07 +0000
-Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
-	by cmsmtp with ESMTPS
-	id dUaQx1EgSqJ31dUaQxTvoe; Tue, 15 Dec 2026 15:37:07 +0000
-X-Authority-Analysis: v=2.4 cv=X5VSKHTe c=1 sm=1 tr=0 ts=6b215ea3
- a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
- a=v2_CzakI-DRcYXprdukA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
-	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
-	List-Archive; bh=qWCXkEpMkfFhZ3c3pd3yaH8eHG9up96WJtIGzJBaTGE=; b=RkAZhdFMjJMC
-	Vg/j6P7HZpDASEUh0q1xf5t2ibhPZkFebvqtZlWdWPKPn9gmM+Nj2QU4u0dMMyYDbUVcFD6FALhAT
-	SACW5N3DHKEOjTmHl/hHPj2YcuOlNRF5fEUyaQGGbw7y0+W4BFbHD+aVXJUPPbtErWfimKW4YCMkN
-	Hc86LMoDwBgojUctPCElQibFgT22WqIo/Rvw40TqrCfGQfKtzxX/hXANAaD2y2zmR3jkgOIyIs1gI
-	zJGLRPxPMvG7ewN/05zhBxDL6O6K2+pkYq2ffLmJY39piYLJr+wIyu0CCkoPPi1uqHbsvD83ANTqY
-	x5dQp5AURMtCKl+gTLoJ/g==;
-Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:40324)
-	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
-	(Exim 4.100.3)
-	(envelope-from <linux@roeck-us.net>)
-	id 1xdUaP-00000000KYj-0Yu1;
-	Tue, 15 Dec 2026 21:07:05 +0530
-Message-ID: <ae43e4fc-ee40-42fb-b58a-a253fe2c040e@roeck-us.net>
-Date: Tue, 15 Dec 2026 07:37:02 -0800
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dx74mjMb
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797349077;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=rr452V8aI0P7uRpgno85ptmiQpj/k6IadJ5SqaunxYA=;
+	b=dx74mjMbLbu5mLkaSXaKNM5vulgIkOx3+TjzRdLRz2lRCBog8+kPt+GAG5XrvuC7BA3PJW
+	BO6WSh2MjF8CMzCoHGOIKdq8MyMsZMxkAlqRF/Wb4Dq6lzWGIH+IGySXIjidFWIBghHyKZ
+	dDL7YZIX73UcTqTgo3t/QhV61g6UQLE=
+Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-383-2sITFzpkN-OvxY1diklF0g-1; Tue,
+ 15 Dec 2026 15:37:53 +0000
+X-MC-Unique: 2sITFzpkN-OvxY1diklF0g-1
+X-Mimecast-MFC-AGG-ID: 2sITFzpkN-OvxY1diklF0g_1797349072
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 7630019560B6;
+	Tue, 15 Dec 2026 15:37:52 +0000 (UTC)
+Received: from gmonaco-thinkpadt14gen3.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id A9B1018004F5;
+	Tue, 15 Dec 2026 15:37:50 +0000 (UTC)
+From: Gabriele Monaco <gmonaco@redhat.com>
+To: linux-kernel@vger.kernel.org,
+	Tomas Glozar <tglozar@redhat.com>,
+	Steven Rostedt <rostedt@goodmis.org>
+Cc: Gabriele Monaco <gmonaco@redhat.com>,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH 0/2] tests/rtla: Fix unit tests build on Debian derivatives
+Date: Tue, 15 Dec 2026 16:37:46 +0100
+Message-ID: <20261215153748.520313-1-gmonaco@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,155 +76,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 5/5] watchdog: w83627hf_wdt: Add minute mode counting
-To: Paul Louvel <paul.louvel@bootlin.com>,
- Wim Van Sebroeck <wim@linux-watchdog.org>
-Cc: Tzung-Bi Shih <tzungbi@kernel.org>, linux-watchdog@vger.kernel.org,
- linux-kernel@vger.kernel.org, Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-References: <20261020-w83627hf_wdt-improvements-v5-0-90b226684fc7@bootlin.com>
- <20261020-w83627hf_wdt-improvements-v5-5-90b226684fc7@bootlin.com>
- <865349b3-77a5-406e-96e6-f8187ae112ad@roeck-us.net>
- <DNKIOMKAAJIK.1TPD4UJV37E4K@bootlin.com>
- <67048da5-16e1-4133-a7e2-c07a79f1769f@roeck-us.net>
- <DNL74TCCRTI1.3FMIACOS51KBT@bootlin.com>
-Content-Language: en-US
-From: Guenter Roeck <linux@roeck-us.net>
-Autocrypt: addr=linux@roeck-us.net; keydata=
- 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
- np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
-In-Reply-To: <DNL74TCCRTI1.3FMIACOS51KBT@bootlin.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
-X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
-X-AntiAbuse: Original Domain - vger.kernel.org
-X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
-X-AntiAbuse: Sender Address Domain - roeck-us.net
-X-BWhitelist: no
-X-Source-IP: 108.223.40.66
-X-Source-L: No
-X-Exim-ID: 1xdUaP-00000000KYj-0Yu1
-X-Source: 
-X-Source-Args: 
-X-Source-Dir: 
-X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:40324
-X-Source-Auth: guenter@roeck-us.net
-X-Email-Count: 8
-X-Org: HG=direseller_whb_net_legacy;ORG=directi;
-X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
-X-Local-Domain: yes
-X-CMAE-Envelope: MS4xfM1piW2lscGYPLRZIcMe+eK6dmAq3Hh9H21iHF7R0DZJJXl+NjYHL7wWz0XFdguncawiRW4YpaQlAwWjh5y5or8H8h5lZK8tQsGdQ8GsIOpnM91JyG8k
- SZTecDj3JNyhISHkzQgOZ+7KMqflq9Lt9QenQUFhOCC0m4N4VdyRO5TD2ZnHtb7Cs54flrrG6eWAokeZJG8zaBm8h3DAuyAGZo/7/Yl++gGy2V4rY76p7iq9
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-On 12/15/26 01:24, Paul Louvel wrote:
-> Hi Guenter,
-> 
-> On Mon Dec 14, 2026 at 7:33 PM CET, Guenter Roeck wrote:
->> On 12/14/26 06:15, Paul Louvel wrote:
->>> Hi Guenter,
->>>
->>> I am coming back on this series after a while.
->>>
->>> On Tue Oct 27, 2026 at 8:35 PM CET, Guenter Roeck wrote:
->>>> On 10/20/26 01:11, Paul Louvel wrote:
->>>>> @@ -526,10 +545,27 @@ static int wdt_probe(struct platform_device *pdev)
->>>>>     	watchdog_set_nowayout(wdd, nowayout);
->>>>>     	watchdog_stop_on_reboot(wdd);
->>>>>     
->>>>> +	wdt_set_timeout(wdd, wdd->timeout);
->>>>> +
->>>>>     	ret = w83627hf_init(wdd, chip);
->>>>>     	if (ret)
->>>>>     		return dev_err_probe(dev, ret, "failed to initialize watchdog\n");
->>>>>     
->>>>> +	if (data->early_timer_val) {
->>>>> +		if (early_disable) {
->>>>
->>>> The purpose of this flag is specifically to disable the watchdog
->>>> "at module load time or kernel boot time". Moving it into the probe
->>>> function would delay that and is therefore undesirable.
->>>
->>> Does it really matters here ? Because the probe function would be called
->>> synchronously and immediately after calling platform_device_register_data(), so
->>> the delay would be minimal.
->>>
->>> Still, I agree that the meaning of the flag is still violated because now it is
->>> taken into account during probe.
->>>
->>> So to fix this issue, w83627hf_init() would need to be called in the module init
->>> function? What bothers me is the wdog->timeout value that is used:
->>>
->>>    superio_outb(cr_wdt_timeout, wdog->timeout);
->>>
->>> It is validated and optionally modified by the core with
->>> watchdog_init_timeout(). If it is called from the module init function, there is
->>> no watchdog device yet.
->>>
->> A more radical possible solution: How about retiring the parameter instead ?
->> Ignore it and issue a warning in the probe function if set, and still set
->> WDOG_HW_RUNNING if the watchdog is running.
->>
->> Ultimately the parameter was needed when WDOG_HW_RUNNING was not supported,
->> so keeping it just for the sake of it doesn't really make much sense.
->>
->> Thanks,
->> Guenter
-> 
-> Yes, I have thinked about that too, but what refrained me from doing it is that
-> users with CONFIG_WATCHDOG_HANDLE_BOOT_ENABLED disabled and the early_disable
-> flag would loose that early refresh.
-> 
-> Maybe I am overdoing it.
-> 
-I fail to see why it would make sense to have the watchdog enabled by the BIOS
-just to disable it in probe, while at the same time preventing the kernel to
-handle the situation. CONFIG_WATCHDOG_HANDLE_BOOT_ENABLED is set by default,
-so one would have to explicitly disable it and then set early_disable to deal
-with the consequences. Let's just try and see if anyone complains. I am looking
-forward to the explanation why CONFIG_WATCHDOG_HANDLE_BOOT_ENABLED=n together
-with early_disable would be needed.
+Steve reported that rtla unit tests don't build on Debian although check
+is installed, this is because the build system assumes -lcheck is enough
+to build, which oddly isn't on Debian.
 
-Thanks,
-Guenter
+To: Tomas Glozar <tglozar@redhat.com>
+To: Steven Rostedt <rostedt@goodmis.org>
+Cc: linux-trace-kernel@vger.kernel.org
+
+Gabriele Monaco (2):
+  tools/build: Fix ldflags check for libcheck
+  rtla/tests: Fix ldflags for unit tests
+
+ tools/build/Makefile.feature                |  2 --
+ tools/build/feature/Makefile                |  2 +-
+ tools/tracing/rtla/Makefile.config          | 11 ++++++++---
+ tools/tracing/rtla/tests/unit/Makefile.unit |  2 +-
+ 4 files changed, 10 insertions(+), 7 deletions(-)
+
+
+base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
+-- 
+2.56.1
 
