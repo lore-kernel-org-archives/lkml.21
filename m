@@ -1,85 +1,87 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.174
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797307502;
-	b=2F/+V11eHrOoXh+zW+D5xuw8XuAeK0DunAlFXkEISVbiNLNLw6HVwHuq87lWtlDFa1E2
-	 Tcz1TdcKtVX7CjPK07suHfPwHqdcmlkuXFcy6af4L2aTXBIxVArfMP5ay4qnHXFE7cL4M
-	 FIFIGW6DPV8S6R9iD8YEkZcPxeFH3l6M/rFciq/9gyrYE5vTM9BtUIZFS2r8DTZoFHuaE
-	 k9STgHHK/gHzAGAULJERkvX3+HPiZON0Thuo7/XnPJqeUCfLyLrkNCjy5zpHJfEc5bO/r
-	 yekX6+Y3eUGa2vhhQwhrzaO0te564xmhYDgyrcGheHpPmaukKEjYsZsxZq96mRTMo+g==
+	t=1797307510;
+	b=oJcJVL4GE4BcpeO+0WAZQe+Z326MBc9uq83pqg25DOE3ijsxhQYiAbyzYMKwxAm+PB/U
+	 1+QIaYZ6JX+aOZR977qHh9Z6tPsUBllbybrR/jr6KquC7RxQvtOxHxRPjMq6qfN+jPeGE
+	 vOtl2lFwJ9YeiYwqH4vbqD6R6z6DZFVisjhg1vbSvspfmS/rHQe99eHWTR46EhcgAx2iE
+	 UOuaJHxENpicMnio3nre8jKabxDaa+DsAg136C16gebfuMYPM3KvHu6FfvPAX1TrOoCZD
+	 n3zc5SqIeX/ZpsxV22n7Q4i07HLcrXbJQFVb6QEV5d3eUkYjzV3w9MCsSF7kaThMlTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797307502;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797307510;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=6QpconkseaPz3w6lKelMvbphkaKWMFcLvgQGEpoqDY8=;
-	b=TAlqABhl3yn9dGT3cp+grztRZmrhd+L+Q5LKgRv7Leht9MNEKEllHuVISIuahBXyyDaH
-	 RW+MYlDgv68ER07nsvwH+gRIHl9EQzgJTMUdhmtIOq42hcMrm26oLeP0+Ca/u7+FWnNfN
-	 OYF5BhxoKxW9gLis8VpOgfJLLmMRCvBZzm2j78r4uHiD2AYvNK2e6pSWvejzlIwkjNO6y
-	 z3gB+ZOH1icLPu53WCvBU5sKfIuI/CjUuMNAbia2cxDHRb64rcoApBLjkGlnyfRRNs/Kg
-	 MaYBR4yU7BhEyJoa9Ix36Lpr+OfGkTTKCgz/aETBl/eWCK29318ub0NSF7osDFR8bBQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=GxyyuBRitidTxkiuxS+n+CnKKj90Hgf9c5z5IcZIvQ0=;
+	b=ZlbTZrMmVudPvIgK6DFu6J3MNACGM3UADUV922S/+1bjyeFM2sCFjpPmimCDmkvZeRvd
+	 MTXilxZQmSvbNogK8VRpLt+r96faXOdRPdWn8j0nas5L7t1znDlwf+u9E+8hM/ZrUrYmz
+	 gyXM/kD1HsnCmNMBmyyh4xDtk8Q6PD8CiY0rIoUcFiyXrJAsQPGPjqMOsAmDW4bN67wEu
+	 6EP5CWzeP+GR16dPwPLSPJual0fvcnttT2h1K6mFb/wsm2p8o3RjUvyiIATCDsDMQ33Rq
+	 91YW+ojNlLwM0LGwrFOPBZIwHtDu2uAD+5HUqSyrFZcus5evQT/c14rKjz6oTUqow4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nwLb98Ux;
-	arc=none smtp.remote-ip=74.125.82.174
-Received: from mail-dy1-f174.google.com (mail-dy1-f174.google.com [74.125.82.174])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ih16gXGS;
+	arc=none smtp.remote-ip=74.125.82.179
+Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 220F7606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:05:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 220F7606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0634D60A260E
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:05:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0634D60A260E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=nwLb98Ux
-Received: by mail-dy1-f174.google.com with SMTP id 5a478bee46e88-386bd881d39so571810eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:05:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ih16gXGS
+Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-387486ad5abso534754eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:05:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797307501; x=1797912301; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=6QpconkseaPz3w6lKelMvbphkaKWMFcLvgQGEpoqDY8=;
-        b=nwLb98UxrB99abG6j+uQkYFkb7kBewTzhpzTwOfUM+CR7SfFohMzngjNyCuRuqtyRW
-         QeS0hWTzvqGC1N/wv3UW3kTofyNI7UsDnz+JRs8LEX8x1NNzDQcuDpRj0rPkf2bXsKvR
-         YaN3qPzqs/753iJ6YrEs6UZrOOgAQ8+nd/7I1GfSwKdgyhw09csz7NOTINhsnT1sqCzF
-         IbRqURh/uwTr60o75qM0PG5gNcWP4i3eMUYxfWwipZAHYKsi5pr9HwqMkSh3CtY9gpCs
-         cDo9mnOh8hS7kVgUcuPqNdUTUoFPnhrOMCw+eSjdE7nfcRHQ5MYm4Ozhbs+01y8ww9wG
-         KUAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797307501; x=1797912301;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=gmail.com; s=20260707; t=1797307509; x=1797912309; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=6QpconkseaPz3w6lKelMvbphkaKWMFcLvgQGEpoqDY8=;
-        b=01lZlvX00nm2UZR24fYNtODmHpZpTBqQ7+r3Ys1JIY/+Q9X/t4F/M1USP/CuvUrj8Z
-         GsFlwKs3nZytWOz4GmHR0rWLsP6+z+bgmnVOg8eDead5Lh7J97s48hIqyecCEmZD2/L5
-         riCV4ApwNmKOSxjbQ/p48HHFqm+qKAMPWqN7kDFSdtEsTHjrd1F3IX/gmOtlCJghs0Bk
-         IThCDToApmg1+5S7gR1P2kN/pwtNwz7J/lSg+ApBUrFu2VxvjcXoUnhfc7qp0OGy1f5+
-         rBfQoZB8lNKzqlN4tTA8ewabG5uThfRuo07f4R9DFqZOp6XIZt6gR0ElTC4Wl1Wu1f4H
-         fwSA==
-X-Forwarded-Encrypted: i=1; AL+hErHPjKCctkx194xwzbXmMN0OdgN3j14drfMXEOfvh1Xg6/y1n5MJJeq+pu9LeHqrI4HVh1+BreMoQo7biYw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHdBaPeagJKhgC95crE4jFmyHpZwmD9YCZtUCgtlDFXvOecjNAI
-	0bk+L7i4ct73GPauyiu1MML83IprHkH2Hvm8rfpWczU7DdRyRI8SbVa8
-X-Gm-Gg: AZFdTZfrheYFnE7o5cDU385zMKUL8mfH6EsiVSQ6fqYad69tSNIKfoDpRkIYvD+elYr
-	0diittGr8sXC53dG0gxRuT21bqObYNi+TQfFl6G832ahnQWeewNmuUYQD5wP+/XOMAo/rwJpAG3
-	3DEyn9SvyTxJzYgYgDqhM/qkp5kmY2SgFWb6MmS1wDn611dy6XzitNlRHhUfnERe6TEj/qwldRk
-	cmYCasbomPhiS1X2XGuu9o2aURnGYnUBF146BjLaruzuoBpNfailiHL4Xvp3gV+nUw/bcV2WwzA
-	vCILazU8EzSNc01q1HABPnZYezTuc+NymLBivJfQtS7xjlLjGswKyB+koxwP4KdQKBuzPGhB0WC
-	fR8MfW4ntn3ldW9IJm5Rpq7rjgODexjDLz8wQCbG3q02ZdOJ6+s7p4txe19pSwc1mUsPOsf9u79
-	k3bRJqb8cjvHYjM+3qWg7XOzVDCQrbwWnenmao+U2w5Zr9l/v6cCFfcNwfXQowL9T7Tq6x5YOzO
-	QV/9x7XpxmeI93nige5L+eiMfm/xHNFjwf8AT1KAJZFcE7kVbhnULQE7E6o39MIaA/wpLWFrVif
-	v+qefrlqvn7hO84C/CYTj0z9CDChWA==
-X-Received: by 2002:a05:7300:7315:b0:381:c532:3d88 with SMTP id 5a478bee46e88-389fc95358emr11696492eec.23.1797307501055;
-        Mon, 14 Dec 2026 20:05:01 -0800 (PST)
+        bh=GxyyuBRitidTxkiuxS+n+CnKKj90Hgf9c5z5IcZIvQ0=;
+        b=Ih16gXGSIPm/QkAIdeOnUT7ndXGcKHvCtkmK53XYp77YEhLkwDSzt55Kk7PyDUM1EL
+         DJHkTRHy58S0zsSXLydijCpUUZuaeigWP75A8fDG9xLDd5nQzBXq6E8xzTQfQ9VOMTl3
+         mcvvdbHRzkEQx/1OE16UIWfrhMCMfn50T/x4Tv+QM9+VTFXJJCbp8XxPFLe6EyAxcAH2
+         Hn3uruifMdbuzXHdBNbqqOtSiISBeqHa/VRDjXs8E96uqLe6zXy/5+ZioOVAqkyVOSFF
+         F78UbwLL0RzmBdgvRxBFEBH/fVpD7/MZjOjz2oOTjyyfEDoswl21UdkOvA0vwUBQpmtf
+         KnCw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797307509; x=1797912309;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=GxyyuBRitidTxkiuxS+n+CnKKj90Hgf9c5z5IcZIvQ0=;
+        b=h1S6WpZ9dWOfRP6OIvUNmJnZdr9sTPIBGxXzF0E6sa7WO4wAO+3NHlVKrcm8I37VUZ
+         P5NpX2iGULondigKS82MV5exoLa2WzqcA8eqAzFGX5eZxMChL9AdxcrOJICwkM0Y+hG+
+         TaZtunDhTLdBSAni9wdX61gyhJnM3i1Z8fyWpcoDYgGpxYmHAaNX3n+Jpr407iaiOlgR
+         KC2GSFa3rXhFY/mVVOXzyqDEeuBrGpmys68TGvaaXl+slyZ7QfdTix4/mlfA8577soVJ
+         uhPwEmR+X0jKqqPVPtsErDqQchm7tI7us4W36t5nOUQ7tiYNoM19yt1jL0q3ab22iIBp
+         kfpQ==
+X-Forwarded-Encrypted: i=1; AL+hErGzGzYVF7tsrPd4oBFcCJ5lunvmKOahDTb2cAREDbBTvGge4DcCicp+eIlXNHY5Hb3BtIEuYXXlHQoRKbs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHKIqE+/Sq1mXpX71sraLWYd3riYefCPJtnXVvowQJ9bIeCKwHc
+	q4fDo1W/qo9u3sAcBzOkWfZt0GVCjuHx1mWnFVBXIA13XlECtO9GjhdP
+X-Gm-Gg: AZFdTZd6bV/Y0ffz1SCsSREvlFCuQlzts2oWQO658jw0xCnRB/kBC1WQ+FH8Kl3chbu
+	sftwQm9hCYmNYZEEyyEoGSYjvyVckuWdOIkeNV/X0TBN3j/OkukkhUSHiWLAFN/qJLYLLmsJoez
+	njvocXsFh7N8j2re1gg5NDoYhQ38DwFE7yX1G6NmznWXi7E3ggtvzfJYkGqE9HB1JDWyA63ZO5Q
+	9dTRafIxLFJwX8W5Ayo0WJZf22kzdUsFEFaoq9yqC0kabq2oerqNOGtfD+vXj46aYp8cD6kwyom
+	Dlmt45kvAGbkO7ERIqoiFcjjEIjVROM1RjEovEEjMBHvNg3DpEpkr4NJICG4I3WXXJ/ejrixHgB
+	PNdwEU/ZBQ26nYfYDO1DaR8UjreiAhuwJhAdInZ4edDBZBuWwnpyKswYdVyKrOTPc7AHtOBYk6O
+	wyCucsVRXSqqI78LMuB0zheygExB2w7mdgIdzpwZpVV3mzL7LTEOwSnr6LFdEknUHlQtN2viHKc
+	JDTlTmth+uSRGNGr/+IN0RMIyz6fYwB7axE03l1G7kzPl2cNyVYa6cH9Ef7qnifVcvnQVjW1Ar1
+	q+D9bZys
+X-Received: by 2002:a05:7300:6404:b0:387:47d9:aa0e with SMTP id 5a478bee46e88-38a40bb3c7bmr1137360eec.31.1797307508936;
+        Mon, 14 Dec 2026 20:05:08 -0800 (PST)
 Received: from eldorado ([2600:8802:b00:1f88::287])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a417b1d4fsm1823932eec.1.2026.12.14.20.04.59
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a417b1d4fsm1823932eec.1.2026.12.14.20.05.07
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 20:05:00 -0800 (PST)
+        Mon, 14 Dec 2026 20:05:07 -0800 (PST)
 From: Florian Fainelli <f.fainelli@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Florian Fainelli <f.fainelli@gmail.com>,
+	Simon Horman <horms@kernel.org>,
 	Andrew Lunn <andrew+netdev@lunn.ch>,
 	"David S. Miller" <davem@davemloft.net>,
 	Eric Dumazet <edumazet@kernel.org>,
@@ -88,7 +90,6 @@ Cc: Florian Fainelli <f.fainelli@gmail.com>,
 	Heiner Kallweit <hkallweit1@gmail.com>,
 	Russell King <linux@armlinux.org.uk>,
 	Jijie Shao <shaojijie@huawei.com>,
-	Simon Horman <horms@kernel.org>,
 	Runyu Xiao <runyu.xiao@seu.edu.cn>,
 	David Yang <mmyangfl@gmail.com>,
 	Herbert Valerio Riedel <hvr@gnu.org>,
@@ -97,10 +98,12 @@ Cc: Florian Fainelli <f.fainelli@gmail.com>,
 	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
 	linux-kernel@vger.kernel.org (open list),
 	Manuel Lauss <manuel.lauss@gmail.com>
-Subject: [PATCH net v7 00/10] net: au1000: Bug fixes
-Date: Mon, 14 Dec 2026 20:04:45 -0800
-Message-ID: <20261215040455.33732-1-f.fainelli@gmail.com>
+Subject: [PATCH net v7 05/10] net: au1000: serialize TX completion with packet submission
+Date: Mon, 14 Dec 2026 20:04:50 -0800
+Message-ID: <20261215040455.33732-6-f.fainelli@gmail.com>
 X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261215040455.33732-1-f.fainelli@gmail.com>
+References: <20261215040455.33732-1-f.fainelli@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,163 +115,112 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-This series fixes RX descriptor recycling, receive filtering, MDIO error
-reporting, TX ring synchronization, MAC/PHY lifecycle ordering, and TX
-bounce-buffer bounds in the Au1xxx Ethernet driver. It adds a LAN83C183
-resume delay required to recover the MTX-1 MII clocks after PHY power-down.
+TX completion runs in hard IRQ context while ndo_start_xmit updates the
+same descriptors and ring state without locking. An interrupt between
+netif_stop_queue() and setting tx_full can miss the wakeup and leave the
+queue stopped until the watchdog runs. Use the existing IRQ-safe device
+lock in both paths to serialize reclamation and queue state changes.
+Keep the packet copy and padding outside this lock so uncached DMA
+buffer writes do not extend the IRQ-disabled critical section.
 
-Discovery and reproduction:
+When submission reclaims a completed descriptor at tx_head, advance
+tx_tail and clear TX_T_DONE before dropping the lock so the interrupt
+handler cannot reclaim it twice. The TX queue lock reserves the idle
+descriptor while its buffer is filled; completion stops at a descriptor
+without TX_T_DONE and never accesses its payload. Reacquire the device
+lock to publish the length, DMA ownership and tx_head together. Consume
+the copied skb after releasing the lock with dev_consume_skb_any(),
+which also handles netpoll entry with hardware interrupts disabled.
 
-The MTX-1 open/close/open hang was reproduced during live testing. After
-closing and reopening eth0, the MAC could run while the LAN83C183 had
-stopped its MII clocks or was still recovering. The interface stopped
-responding. The PHY resume delay in patch 8 and MAC/PHY sequencing in
-patch 9 address this observed failure.
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
+Reviewed-by: Simon Horman <horms@kernel.org>
+---
+ drivers/net/ethernet/amd/au1000_eth.c | 22 ++++++++++++++++++----
+ 1 file changed, 18 insertions(+), 4 deletions(-)
 
-The other driver fixes were identified through source review and
-regression analysis of descriptor ownership, MDIO completion, teardown,
-filter restoration, and RX restart paths. The TX buffer bounds issue was
-identified by code review of the unchecked copy into the fixed-size DMA
-buffer. Those paths were not reported by syzbot, and the AF_PACKET
-oversized-frame path was not triggered on hardware. Patches 1-7 and 10
-have Simon Horman's Reviewed-by tag. Patch 9 changed during review and
-has no Reviewed-by tag.
-
-The detailed PM cases in patch 9 were found by Sashiko review and manual
-inspection. We confirmed the recursive WoL locking path in a host harness
-using a PHY driver with get_wol(). We also forced PHY setup and resume
-errors and interface opens between the separately RTNL-locked suspend and
-resume callbacks. These are host reproductions, not observed MTX-1 hangs.
-The MTX-1 LAN83C183 has no get_wol callback, and the callback interleaving
-was not reproduced on hardware. The v6 harness comparison fails the
-WoL locking and interleaving cases. The v7 harness passes all 27 cases.
-
-Changes in v7:
-- Add phy_init_hw_and_resume() to phylib so partial PHY power-up cleanup
-  updates the suspend state under its mutex and calls phy_suspend() after
-  unlocking. Preserve the original setup error if cleanup also fails.
-- Detach the netdev during the full sleep interval, including when it is
-  down. Track whether suspend disabled the IRQ so resume can skip hardware
-  restart after an intervening close.
-- Add host coverage for the WoL locking path, PHY setup failures, suspend
-  callback state changes and recovery. Rebuild and retest on MTX-1.
-
-Changes in v6:
-- Clarify patch 5's AI attribution and move its earlier harness results
-  below the patch separator. Identify the locked-copy comparison and
-  the oversized-frame test's dependency on patch 10.
-- Keep an administratively down PHY suspended across system resume in
-  patch 9. Restore PHY configuration and power on the next ifup.
-- Attempt PHY power-down after failed initialization or resume before
-  gating the MAC. Preserve the original error.
-- Record the MTX-1 reopen hang and distinguish the hardware tests from
-  the PM and alias cases found by inspection and review. Repeat the
-  hardware and sanitizer campaigns, including a direct BMCR check.
-
-Changes in v5:
-- Add Simon Horman's Reviewed-by to patches 1-8 and 10. Patch 9 has
-  changed and does not carry his tag.
-- Mark every PHY registered on the MAC's MDIO bus as MAC-managed for
-  system sleep, including unattached aliases. Prevent independent bus
-  PM from powering down the physical PHY before the MAC stops or
-  accessing MDIO after its clock is gated. Manage the attached PHY once
-  rather than issuing duplicate power/reset operations through aliases.
-- Reinitialize and resume the attached PHY after system sleep even when
-  the interface is down, then reset and clock-gate the MAC again. Leave
-  the IRQ and PHY state machine stopped for an inactive interface.
-- Allow ifdown/ifup recovery after a failed system resume: skip
-  phy_stop() for an already halted PHY and restore netdev presence after
-  freeing the IRQ. Initialize the PHY on open so the next ifup retries
-  both initialization and resume without requiring driver rebind.
-- Extend the PM reproducer with alias ordering, lost PHY configuration,
-  and initialization/resume error recovery. Rebuild and repeat MTX-1
-  boot, Ethernet lifecycle and device-PM regression testing.
-
-Changes in v4:
-- Correct the PHY-disconnect commit message: the attachment path uses
-  polling, so describe device/module reference leaks and the stale
-  netdev attachment instead of surviving PHY interrupts. Document the
-  existing repeated-reset hazard after register_netdev() failure.
-- Narrow the TX critical sections to descriptor reservation and final
-  publication. Copy and pad the packet outside the IRQ-disabled lock.
-  Clear TX_T_DONE and advance tx_tail before dropping the lock when
-  submission reclaims a completed descriptor, preventing double reclaim
-  by a completion interrupt during the unlocked copy.
-- Document that the SMSC PHY driver must bind before MAC attachment.
-  The tested early-boot configuration uses CONFIG_SMSC_PHY=y; loading
-  smsc.ko after genphy has attached does not replace that binding.
-- Add the LSI/SEEQ OUI/model comment and document that the LAN83C183 PHY
-  ID is shared with the L80227, which receives the same conservative
-  resume delay. L80227 hardware remains untested.
-- Add MAC-managed system-sleep callbacks. Explicitly stop and quiesce
-  MAC RX/TX before stopping the PHY, including PHY states without a
-  link-down callback. Restore the PHY before MAC initialization on
-  resume. Handle inactive interfaces and keep failed resumes detached
-  with the MAC reset; prevent IRQ-disable nesting on a subsequent retry.
-- Move the link-down quiesce wait outside the device lock and use a
-  sleepable wait with local interrupts restored. Retain existing atomic
-  waits in the duplex-change and reset paths.
-- Extend validation with TX/PM sanitizer harnesses, simultaneous TX/RX
-  traffic, RX-stop descriptor observations, and device suspend/resume
-  tests on MTX-1.
-
-Changes in v3:
-- Drop the no-platform-data MAC-address patch: in-tree platform devices
-  always supply platform data, so this is defensive hardening rather
-  than a fix for an in-tree configuration.
-- Drop the buffer descriptor free-list insertion patch: the affected
-  list is only rebuilt during teardown and is never consumed again.
-  The series now contains 10 patches instead of 12.
-- Distinguish MDIO write-completion timeouts from pre-write busy
-  timeouts in the diagnostic message.
-- Clarify that the LAN83C183 recovery-delay patch and the following
-  au1000 MAC/PHY sequencing patch are both required to fix MTX-1 reopen.
-  Keep the PHY patch first so its delay is available to the MAC fix.
-- Remove the unreachable initialization-error branch and PHY rollback
-  from au1000_open(). Correct the commit message to distinguish the new
-  synchronous PHY resume from the existing initialization-before-
-  phy_start() ordering, and reconcile the reset comments.
-- Expand the TX bounds-check commit message to cover plain AF_PACKET
-  sendmsg(), PACKET_TX_RING, and oversized software-GSO segments.
-- Rebuild the kernel and root filesystem and repeat MTX-1 regression
-  testing after the review changes.
-
-Changes in v2:
-- Rebase onto net.
-- Reset the MAC after PHY/MDIO teardown, and avoid MAC control accesses
-  when its clock is already disabled.
-- Use sleepable polling for MDIO write completion.
-- Advance tx_tail when submission reclaims a completed TX descriptor,
-  and consume transmitted skbs outside the lock with an IRQ-safe helper.
-- Restore receive filtering before enabling RX, with the address-list
-  and device locks held to keep the programmed filter consistent.
-- Resume the PHY synchronously before MAC initialization, clear cached
-  link state on open, and use acknowledged link/duplex state under the
-  device lock. Place the LAN83C183 recovery-delay patch before this fix.
-- Add a TX length check to prevent overflowing the DMA bounce buffer.
-
-Florian Fainelli (10):
-  net: au1000: recycle RX descriptors on allocation failure
-  net: au1000: clear all-multicast mode when restoring hash filtering
-  net: au1000: disconnect the PHY before freeing the MDIO bus
-  net: au1000: report MDIO transaction timeouts
-  net: au1000: serialize TX completion with packet submission
-  net: au1000: restore receive filtering before enabling RX
-  net: au1000: restore RX buffer addresses when restarting the MAC
-  net: phy: smsc: wait for LAN83C183 power-down recovery
-  net: au1000: keep the MAC stopped until the PHY link is ready
-  net: au1000: reject frames larger than the TX bounce buffer
-
- drivers/net/ethernet/amd/au1000_eth.c | 296 ++++++++++++++++++++------
- drivers/net/ethernet/amd/au1000_eth.h |   4 +
- drivers/net/phy/Kconfig               |   2 +-
- drivers/net/phy/phy_device.c          |  36 ++++
- drivers/net/phy/smsc.c                |  27 +++
- include/linux/phy.h                   |   1 +
- 6 files changed, 305 insertions(+), 61 deletions(-)
-
-
-base-commit: 145480b28ca82e9fae789427cc4569e596515a32
+diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
+index 1935b1d4b173..60631f0dce18 100644
+--- a/drivers/net/ethernet/amd/au1000_eth.c
++++ b/drivers/net/ethernet/amd/au1000_eth.c
+@@ -872,7 +872,9 @@ static void au1000_tx_ack(struct net_device *dev)
+ {
+ 	struct au1000_private *aup = netdev_priv(dev);
+ 	struct tx_dma *ptxd;
++	unsigned long flags;
+ 
++	spin_lock_irqsave(&aup->lock, flags);
+ 	ptxd = aup->tx_dma_ring[aup->tx_tail];
+ 
+ 	while (ptxd->buff_stat & TX_T_DONE) {
+@@ -889,6 +891,8 @@ static void au1000_tx_ack(struct net_device *dev)
+ 			netif_wake_queue(dev);
+ 		}
+ 	}
++
++	spin_unlock_irqrestore(&aup->lock, flags);
+ }
+ 
+ /*
+@@ -972,21 +976,27 @@ static netdev_tx_t au1000_tx(struct sk_buff *skb, struct net_device *dev)
+ 	u32 buff_stat;
+ 	struct db_dest *pDB;
+ 	int i;
++	unsigned long flags;
+ 
+ 	netif_dbg(aup, tx_queued, dev, "tx: aup %x len=%d, data=%p, head %d\n",
+ 				(unsigned)aup, skb->len,
+ 				skb->data, aup->tx_head);
+ 
++	spin_lock_irqsave(&aup->lock, flags);
+ 	ptxd = aup->tx_dma_ring[aup->tx_head];
+ 	buff_stat = ptxd->buff_stat;
+ 	if (buff_stat & TX_DMA_ENABLE) {
+ 		/* We've wrapped around and the transmitter is still busy */
+ 		netif_stop_queue(dev);
+ 		aup->tx_full = 1;
++		spin_unlock_irqrestore(&aup->lock, flags);
+ 		return NETDEV_TX_BUSY;
+ 	} else if (buff_stat & TX_T_DONE) {
+ 		au1000_update_tx_stats(dev, ptxd->status);
++		ptxd->buff_stat = buff_stat & ~TX_T_DONE;
+ 		ptxd->len = 0;
++		wmb(); /* drain writebuffer */
++		aup->tx_tail = (aup->tx_tail + 1) & (NUM_TX_DMA - 1);
+ 	}
+ 
+ 	if (aup->tx_full) {
+@@ -995,22 +1005,26 @@ static netdev_tx_t au1000_tx(struct sk_buff *skb, struct net_device *dev)
+ 	}
+ 
+ 	pDB = aup->tx_db_inuse[aup->tx_head];
++	/* The TX queue lock reserves this idle descriptor until submission. */
++	spin_unlock_irqrestore(&aup->lock, flags);
++
+ 	skb_copy_from_linear_data(skb, (void *)pDB->vaddr, skb->len);
+ 	if (skb->len < ETH_ZLEN) {
+ 		for (i = skb->len; i < ETH_ZLEN; i++)
+ 			((char *)pDB->vaddr)[i] = 0;
++	}
+ 
+-		ptxd->len = ETH_ZLEN;
+-	} else
+-		ptxd->len = skb->len;
++	spin_lock_irqsave(&aup->lock, flags);
++	ptxd->len = max_t(unsigned int, skb->len, ETH_ZLEN);
+ 
+ 	ps->tx_packets++;
+ 	ps->tx_bytes += ptxd->len;
+ 
+ 	ptxd->buff_stat = lower_32_bits(pDB->dma_addr) | TX_DMA_ENABLE;
+ 	wmb(); /* drain writebuffer */
+-	dev_kfree_skb(skb);
+ 	aup->tx_head = (aup->tx_head + 1) & (NUM_TX_DMA - 1);
++	spin_unlock_irqrestore(&aup->lock, flags);
++	dev_consume_skb_any(skb);
+ 	return NETDEV_TX_OK;
+ }
+ 
 -- 
 2.53.0
 
