@@ -1,60 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338589;
-	b=EPP+bz0qSb3iSWzb3E1gztkwe5JT42NHLyuEFUSxdXLHxcLYZyprRXVo4PG9zMxol1yh
-	 4HjwlQJKDcB+9IywwtEd0t9jGF9svgE+FjxuUJR+94xscGvqgBVGqQcWEoFFHlTpCJDfj
-	 pPHpCImaQ30TjWAuJluBRKIbZTVvUHb7JjUR+jER+/mKPX6AJw5icxCCiP9EifMk648gc
-	 fyO+wJAQylMEhsH991lPrHzG4Y7yBf0z3weGW2zka4HYlZYvURanxeJD8YpA1es+CyfAe
-	 tqezp3msGeaZvZKw2wxKSdMm4mevT1yChIAcDb5vbbb/ue/MzU/3uSQdPGfcLqGtHNA==
+	t=1797338676;
+	b=saZZgH+KOt6I/yVlsoXxRocZIuCOZvppdn2RmzYMFSfUhHZauytck4KbYNISwOLKARXY
+	 wL/WV94NDA/hlbPkMgr+WgwLPnsE4yoI5HAGRbD6RdsHY/X1SA3Gg7nwAiNT8mW9aitzp
+	 neekpQqI/+daFFJpGBwaZ4ZWkd/EAZZWCN2AgKALMYoEr6EJ5Uipju3hR7yf4yecfeg00
+	 ohD7I+YudpeYUoHLj8ENn/b+f8dn/Ws2Us9D543OoWl0D+xPmGBXdbqQxwBDIzjG6HHCT
+	 8ubYIUTI64OuOYZ2adnJcpqBEDQdX8740bF4J33xLg+vpP+csmjHtpGJcJZXE0cblhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338589;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=sfNsPwpYo1s9ciXmF/Y1C1FK/AUDHE8HRdfnzGR64q4=;
-	b=SmZjRiamn+osnnRXXzCsaKHacZXK4APsKSsw6GLptkGcKzpz2sPG9AI/MaCLDnmKKcLp
-	 AgbAux9Ty83+ASFLce1q5TcXuMytHtV30GLd1h+gBME4ydExVqkE+TjfUL33KQeUD/J/e
-	 dOlYwkbIPQlgtynmpxBhfdAU0HlxmdPkpPZrMRdwE5R/Z29oMl0ibE+vRRr9v1KWo9uZy
-	 tEjxfmIrWuGFG6z8tuH6vm4U0mE2RgME3tB6FKpFUubFvSClJStoau+BtEGDEs5GtzGat
-	 WdZ7G1tO76J9IV9YYcQjbTmZJTulg5Xlx6cx1u97SgP51t7JUxC861D54adO3fsBWMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338676;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=fjCWg/5+O/GoagU2/voSM/r6QWQ5G13G5t1Thj4Bvx0=;
+	b=PjdXoYCAUUHzCGm+0ktne+781ib+TnOZFQvHb4v60dfi6Ad5arY78hGRGefiGHQwEA5p
+	 Ci95oqVhiWBqICbPU3hbzbKd6QDFQofcqqhvHDcEKrqfjseuQktrcWuDCeyWvb10cXE6h
+	 5fd601ah8tkBwYLWg/4m2znTkcbhrHUjyHVz44QgSHzSJLPCFn/VfL3Yup8UWorKjHXDH
+	 lV0QqLwqRcL6sL0mWUF3EoL9n4T39w0ebsQqZqb1hF6OVScQaw+HL/flTeLWMDNCHJY2B
+	 nnkrKRQocEQ9Ej/LBvhY1hPh/cFmidfEdt8oy+oXDacHCvicoDEDjRTkI4SHPyhBkfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="QLN/JC3V";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Cjht6ywx;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD7C606A322;
-	Tue, 15 Dec 2026 12:43:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 998CF606A31D;
+	Tue, 15 Dec 2026 12:44:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 998CF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QLN/JC3V
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C50A91F00936;
-	Tue, 15 Dec 2026 12:43:03 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338589;
-	bh=sfNsPwpYo1s9ciXmF/Y1C1FK/AUDHE8HRdfnzGR64q4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=QLN/JC3VuvRzp1xAY7h2/Oj97bJ0QsOQ/zTm5QBeYcRumCYB9mqY5gAzltpILtUA/
-	 qDp3n+uYT78yHnC+mDWEp4L80g7Oy3EGjmIYBzSrJfzjFsY7J02Wb8eWEK8iiXr9Ib
-	 ZalBQJp3Rywd5Eit6AsNJab+xyHcXtE6clpTMnH83RGSt0Rq6hTfgdZfuTrcLkRfVf
-	 Fdr92zpfFy3EbfE0HNOD/EH54uO4kUufnSDq+B4eOm4YhNkeGCPGXBshvJ3+TzrXUd
-	 Nj0qvTniMMAh7PWVTkZOCIUI9SpqM7/MPieOKMYi0NugKRovTd8ePCy0lfUqleJDUb
-	 Z30OQkmaJDlEA==
-Date: Tue, 15 Dec 2026 12:43:00 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
-	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
-	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
-	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
-	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org, 
-	Linus Torvalds <torvalds@linux-foundation.org>
-Subject: Re: [PATCH RFC 05/10] mm: tell lockdep about page faults in kernel
- mode
-Message-ID: <ayEwt50fJJelS42B@gremlin>
-References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
- <20261214-work-lockdep-nofault-v1-5-0c9180dc78a5@kernel.org>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=Cjht6ywx
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=fjCWg/5+O/GoagU2/voSM/r6QWQ5G13G5t1Thj4Bvx0=; b=Cjht6ywx4bzP1ozlO5NaDSorgf
+	dVOppj8v8kcFeBH6jBtGj8caVn+AVjvEOLqd+02qFEgKAoizmlRLoY+iC5t9je/iIVqK2NHR9BzEB
+	JCQIQZuVxeZlt/Q1Gqqa214p5vQOTyl/kTmPfuRi/BDvmj3s5555DUF4RzsO/+R+hTKwxENN0Ay2K
+	WmNE60+TyyqZrA4Yk1AnpTpD92pRmGUXQNuEFFXOXYQVP6DWGIkmNtrxzVbURVHZfr7kbBXoVEva8
+	4FSnnU7NHsy9NQKwdQiK0CUJHmmCHmAS6ftFxTJiLlpBiRjY4m1zdJT3lIWzhIddQCB7uIc0/ym8E
+	GYb8kg1Q==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdRtF-00000005b5t-1qxU;
+	Tue, 15 Dec 2026 12:44:21 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id 6411330024A; Tue, 15 Dec 2026 13:44:19 +0100 (CET)
+Date: Tue, 15 Dec 2026 13:44:19 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Vincent Guittot <vincent.guittot@linaro.org>
+Cc: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com,
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
+	vschneid@redhat.com, kprateek.nayak@amd.com,
+	linux-kernel@vger.kernel.org, lukasz.luba@arm.com,
+	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org,
+	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com,
+	sched-ext@lists.linux.dev, qyousef@layalina.io,
+	christian.loehle@arm.com, pierre.gondois@arm.com,
+	sshegde@linux.ibm.com, kayracizmeci@gmail.com,
+	tim.c.chen@linux.intel.com, elif.topuz@arm.com,
+	qiliang.yuan@linux.dev
+Subject: Re: [PATCH 16/20 v4] sched/eevdf: Try to push misfit task on a
+ better CPU
+Message-ID: <20261215124419.GA2160990@noisy.programming.kicks-ass.net>
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <20261211141119.1442608-17-vincent.guittot@linaro.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,73 +79,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214-work-lockdep-nofault-v1-5-0c9180dc78a5@kernel.org>
+In-Reply-To: <20261211141119.1442608-17-vincent.guittot@linaro.org>
 
-On Mon, Dec 14, 2026 at 07:38:18PM +0100, Christian Brauner wrote:
-> A page fault in kernel mode takes mmap_lock with mmap_read_trylock()
-> and only sleeps on it when that fails. Lockdep doesn't record a
-> dependency for a trylock. So it only learns that the locks of the
-> faulting task are held across mmap_lock when the fault happens to race
-> with a writer.
->
-> Use might_lock_read() before the trylock. The fault may sleep on
-> mmap_lock after all.
-
-It's only really by convention that kernel-mode faults take the mmap lock
-via get_mmap_lock_carefully() (though I don't imagine that's going to
-change).
-
-But if VMA locks were used this assumption would break, is worth saying so
-in the commit msg in any case.
-
->
-> Signed-off-by: Christian Brauner (Amutable) <brauner@kernel.org>
+On Fri, Dec 11, 2026 at 03:11:14PM +0100, Vincent Guittot wrote:
+> When a task is put back in the runnable list, we check if we should try to
+> push it on a better CPU, i.e. when fair is preempted by a higher class or
+> the task is preempted by another fair task.
+> 
+> Signed-off-by: Vincent Guittot <vincent.guittot@linaro.org>
 > ---
->  mm/mmap_lock.c | 4 ++++
->  1 file changed, 4 insertions(+)
->
-> diff --git a/mm/mmap_lock.c b/mm/mmap_lock.c
-> index 83b7d3ded0dc..9cf9706c872b 100644
-> --- a/mm/mmap_lock.c
-> +++ b/mm/mmap_lock.c
-
-This file has listed maintainers who weren't cc'd :)
-
-> @@ -536,6 +536,10 @@ EXPORT_SYMBOL(__mm_reset_vma_seqcounts);
->
->  static inline bool get_mmap_lock_carefully(struct mm_struct *mm, struct pt_regs *regs)
->  {
-> +	/* A fault in kernel mode sleeps on mmap_lock if the trylock fails. */
-
-Only if there's an exception table entry.
-
-> +	if (regs && !user_mode(regs))
-> +		might_lock_read(&mm->mmap_lock);
+>  kernel/sched/fair.c | 17 +++++++++++++++++
+>  1 file changed, 17 insertions(+)
+> 
+> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+> index 9599645b8cb5..1272226c7c3e 100644
+> --- a/kernel/sched/fair.c
+> +++ b/kernel/sched/fair.c
+> @@ -10180,11 +10180,28 @@ static inline bool check_pushable_short_task(struct rq *rq, struct task_struct *
+>  	return false;
+>  }
+>  
+> +static inline bool check_pushable_misfit_task(struct rq *rq, struct task_struct *p)
+> +{
+> +	int cpu = cpu_of(rq);
 > +
+> +	if (!sched_asym_cpucap_active())
+> +		return false;
+> +
+> +	if (arch_scale_cpu_capacity(cpu) != p->max_allowed_capacity &&
+> +	    !task_fits_cpu(p, cpu))
+> +		return true;
+> +
+> +	return false;
+> +}
 
-I think you should only do this if it's not a kernel bug i.e. only if
-there's an exception table entry.
-
-Because, otherwise, you get a confusing, spurious lockdep report ahead of
-the oops every time that happens in a kernel with lockdep enabled.
-
-Also obviously, you can't sleep in that situation:
-
->  	if (likely(mmap_read_trylock(mm)))
->  		return true;
-
-	if (regs && !user_mode(regs)) {
-		unsigned long ip = exception_ip(regs);
-		if (!search_exception_tables(ip))
-			return false;
-	}
-
->
->
-> --
-> 2.53.0
->
->
-
---
-Cheers, Lorenzo
+Ah, this is misfit stuff. But doesn't this wholly duplicate the the
+existing misfit thing?
