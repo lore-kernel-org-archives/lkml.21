@@ -1,57 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797364563;
-	b=zeqdfCdq+kNevTeN8FZgS4ZrnB51p0rGFChN/YoxxwAPkzdGgOmmv7w/bUb7qHqig9Vi
-	 LC9nzxDHSar1DFt2ffBHkhT44NQduiaBEaczn5IjtMz8mBeZOdHVAPGoJ8NnmM+k4cBO7
-	 4+mTXp1DgYphTSKnqfiV1lGbUGVSBqaQeFNxLpOM+z9Xb4W9TpV7rWCtJPNV1wQwG6lkC
-	 rAtRZ5x1IKKJodTttt7lBU89COfDgcLiJmSDoEnKcsTXc/Zz/R/KiOB9jwrgZIsqfVAOo
-	 gc8uQz+tlv878WDhgoptQX66EKGPaa6eAlcJhS+Ilb2Uf42rNBy3jF4BHswhVP+LRgA==
+	t=1797364736;
+	b=IodHvjflav9Rs6F4nIHUQsKGSp16AtL2DZPpPLZTVYPzKB5AxI4bGjqfdKGpeE8fjWYt
+	 ZC6sBkIyQnIwVTOUKKITz2n6HTJPy7bZWDuLbRCmNAq8adgtWdYyGNzgBfFbBHHKdcIy1
+	 RpVLGCWNlI6Dx6USm9vdzMG0+eQ6VkJxR9th/21HKnr+YsvlmD3WAdC4VevxvrD5+GVkl
+	 cL5SqhlNnepBIbUKhx8+p0onVZ3TPUaoN/KVYOPNt2wbo5bxp2WpovtxeVkQoy0zuHYKK
+	 r1By8AadAs9C80sGBjkwm9uVmEJnAsjUaNOzGUqb1DBg6a4tKY7f6hzhQBd0K8u7CpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797364563;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=0mAo+ICMWVwu5ijgV4tZz2sN9KFXF/28BSwjcDpxIQc=;
-	b=sa+WEYkMfZsqV3rlIpE7heCTPLQQ+UoOFxu02Bs9Zw/hYhDQzEcou0r6yIjeRf+aU/d5
-	 zcOVznMiNUQVdkMoeYnbKRPt2t9HWOIKDIWmDY5gw/6AYl6FGBpMnstuPD21eS5DySYfc
-	 wQmM1EbDVbZs55K/12zXYbXrsfNjb39WKITLWeWYt64WbRINxjM6357tfVt9VkZpIpn/v
-	 3bGkc94jv6+Jj69IIXECpdyA0mrqLxO6dCGEpqnfFwbazF1yn87TLsIdZsn/h4NsAlUay
-	 jvQlqcsqPjta1/ocOyt6MU26j/B+KMYjRn+6Kwuahkc4QDS+0gwWJosPxczoYgkjK9w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364736;
+	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=f9wHJRTL2cWJRozkSGyhTTvxp4Mo5l13ASzsV2YwGzM=;
+	b=2KgK2UNxfRDET9/0B1rc8fFFu38WSU+eI6185l1d/qFJs1h6lqVhMFNRrsYEWsDVDHv3
+	 1VmPTLawa6F8chmTa4bz7gZJG7ceTP8OkzUaI4IMyOyoaIP6f5omF9F0EsZ6fPJF4da6f
+	 0Jrnd9ZXkw7FyFouxKgXsGc9/v2EGKAUDk1oul7plhmNPthFxxyGUHdIgsgPrrreTcV8Q
+	 sETLwQ08pcLqZ/6Jm5xs1EhNcwcoOpwQmipa5gCcu/8k7sz5fO9+qsf4X5aJyHqfztm8N
+	 EVo7nttVR3LH8iUx8k0RSp+Su4crG4d2UPGn0yEgROqBffVF0FtmkaPWpnTdmC9fMQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TqLzaEEb;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linutronix.de;
+	spf=pass smtp.mailfrom=linutronix.de;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=iZnn58Ls;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OmRN6Gs6;
+	arc=none smtp.remote-ip=193.142.43.55
+Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 333FB606A31D;
-	Tue, 15 Dec 2026 19:56:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC051606A31D;
+	Tue, 15 Dec 2026 19:58:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC051606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TqLzaEEb
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3666C1F00936;
-	Tue, 15 Dec 2026 19:56:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797364563;
-	bh=0mAo+ICMWVwu5ijgV4tZz2sN9KFXF/28BSwjcDpxIQc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TqLzaEEbIvshI74zsQhqtsc6OZ/LEHEUbwXvjSW7gDZynCmDuZafObrNypSWylIIs
-	 OvnFY9lTWojDgchvE+zYoQs6vk7oUm4CHfiyMZY22JBdFh5GOuXFwssAIBZ52EmN3w
-	 Z2dzIU/eSBRmwiaKaJH1ZQgkG/ZdJNsCrEcXgZBZQ11dwlveDf0n6ZCptaqXrHBmsy
-	 5Kq9cJrhbRpaTdt+kxPDxHUKpVZHC4uPLpkzhizVJxVZhHcajUpXrUY3sqQSMbf4dt
-	 sIJR1QBNFW10U2DYYeHoZa64bKsZnHvlb8Hbit5TKgbRYlhLkU27WveGIsbl+lRw9M
-	 CqSKNg5jeCn7Q==
-Date: Tue, 15 Dec 2026 19:55:59 +0000
-From: Simon Horman <horms@kernel.org>
-To: Bin Luo <luob87709@gmail.com>
-Cc: David Heidelberg <david@ixit.cz>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	oe-linux-nfc@lists.linux.dev, netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH net v2] nfc: rawsock: serialize sock->state and dev read
- in rawsock_sendmsg()
-Message-ID: <20261215195559.GX192805@horms.kernel.org>
-References: <20261207065308.498-1-luob87709@gmail.com>
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=iZnn58Ls;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=OmRN6Gs6
+Date: Tue, 15 Dec 2026 20:58:51 +0100
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020; t=1797364733;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=f9wHJRTL2cWJRozkSGyhTTvxp4Mo5l13ASzsV2YwGzM=;
+	b=iZnn58LswyewfUuJpwilTEKXzIqW9dwGwyMAjqosUYNEbdj+jeqTrCo74PVg0UDeKtpTrM
+	uvVrn1ShJxQEUVC7/JvKgGs3EyTruOiuZreloRPWcPz7MOTRwxnnyARXucnOmfF8YgmaI/
+	Tit5l6Fvy9TAf/0zOLJU/5d2Crw5JWhtcGjywtfRDNJWVmCrwBQEjgrDSvMquS4VKGA6Qn
+	kyZuAa11x63lGRL/gJbGxtwybgoUqDy3Ly5BNxASvCOeIABVgrC3hNUH78Wt5MwhVBCnML
+	N/3TGQMU8sEBcv4E43vPwao+/scFrqSMASvbFFWf4QxFBMTy7dl/9nWUcPx49Q==
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
+	s=2020e; t=1797364733;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=f9wHJRTL2cWJRozkSGyhTTvxp4Mo5l13ASzsV2YwGzM=;
+	b=OmRN6Gs6XBf/xGAusnGvp4KiMTJVWTgobjg9+GITdcIxQR2vkGa16Ty2EwujmL7hKHVwVc
+	t0GpBpKcaAj3qvCg==
+From: "Ahmed S. Darwish" <darwi@linutronix.de>
+To: sashiko-reviews@lists.linux.dev
+Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
+	Julian Braha <julianbraha@gmail.com>,
+	Emanuele Rocca <ema@debian.org>,
+	Clark Williams <clrkwllms@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	John Ogness <john.ogness@linutronix.de>,
+	Derek Barbosa <debarbos@redhat.com>,
+	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
+	Daan De Meyer <daan.j.demeyer@gmail.com>,
+	Luca Boccassi <luca.boccassi@gmail.com>,
+	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
+	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 04/11] Documentation: Describe kconfig-audit usage and
+ design
+Message-ID: <ayGb-9riIZ-gNrzj@lx-t490>
+References: <20261203224916.118064-1-darwi@linutronix.de>
+ <20261203224916.118064-5-darwi@linutronix.de>
+ <sashiko-outbox-250776@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,48 +89,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261207065308.498-1-luob87709@gmail.com>
+In-Reply-To: <sashiko-outbox-250776@kernel.org>
 
-On Mon, Dec 07, 2026 at 02:53:08PM +0800, Bin Luo wrote:
-> From: Bin Luo <luob87709@gmail.com>
-> 
-> rawsock_sendmsg() currently loads dev = nfc_rawsock(sk)->dev before
-> checking sock->state != SS_CONNECTED, without holding lock_sock(sk) or
-> using acquire/release ordering.
-> 
-> Meanwhile, rawsock_connect() sets nfc_rawsock(sk)->dev and transitions
-> sock->state to SS_CONNECTED under lock_sock(sk).  If an unprivileged
-> SOCK_SEQPACKET socket invokes connect() and sendmsg() concurrently on
-> two threads, rawsock_sendmsg() can read dev == NULL, then observe
-> sock->state == SS_CONNECTED and pass NULL into nfc_alloc_send_skb(),
-> dereferencing dev->tx_headroom and crashing the kernel.
-> 
-> Discovered during Sashiko AI review of a related rawsock patch series
-> and reproduced live in QEMU KVM on an unmodified kernel using
-> /dev/virtual_nci without delay injection:
-> 
->   KASAN: null-ptr-deref in range [0x0000000000000590-0x0000000000000597]
->   RIP: 0010:nfc_alloc_send_skb+0x35/0x1b0
->   Call Trace:
->    rawsock_sendmsg+0x15b/0x4d0
->    __sys_sendto+0x36f/0x3c0
-> 
-> Acquire lock_sock(sk) around the sock->state check and dev load in
-> rawsock_sendmsg() (matching llcp_sock_sendmsg()), releasing the socket
-> lock before calling nfc_alloc_send_skb().
-> 
-> Verified fixed in QEMU KVM (KASAN, LOCKDEP, DEBUG_OBJECTS) across 400
-> concurrent connect()/sendmsg() race iterations (0 Oops, 0 warnings) and
-> tools/testing/selftests/nci/nci_dev (8/8 passed).
-> 
-> Fixes: 23b7869c0fd0 ("NFC: add the NFC socket raw protocol")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Bin Luo <luob87709@gmail.com>
-> ---
-> Changes in v2:
-> - Resend with 8bit transfer encoding; v1 failed to apply because
->   quoted-printable mangled 'if (skb == NULL)' into 'if (skb = NULL)'.
->   No code changes from v1.
+On Fri, 04 Dec 2026, sashiko-bot@kernel.org wrote:
+>
+> - [Low] docs: kconfig-audit exact-rule precedence contradicts
+>   _map_pattern_rules()
 
-Reviewed-by: Simon Horman <horms@kernel.org>
+In draft v3, for correctness, _map_pattern_rules() skips symbols covered by
+exact rules.  Thus, the documentation is OK as is.
 
+> - [Low] docs: kconfig-audit enabled pattern rule misses zero-match
+>   failure
+
+Nice catch. The docs in v3 now mention that an enabled pattern rule also
+fails if it matches no symbols, unless an exact rule in the policy matches
+the pattern.
+
+> - [Low] docs: kconfig-audit Invocation section omits -P / --policy-file
+>   option
+
+The -P / --policy-file allows passing an explicit file system path for
+policy.  This is mostly for tests rather than everyday usage by users.
+Thus, it's omitted on purpose from the document.
+
+Interested users can stil find this option through --help.
+
+> - [Low] docs: kconfig-audit omits duplicate name_pattern rule rejection
+> --
+
+That's on purpose as well.  If a kconfig symbol matches multiple pattern
+rules with the same priority, the tool will generate an error.  That's also
+documented elsewhere, so there's no need to make the manual unnecessarily
+verbose.
+
+Thanks!
+Ahmed
