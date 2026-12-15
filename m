@@ -1,101 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797352629;
-	b=gF4u+/3NmQzJ5JOV8dk0tMmiwTdlGgG/Lk/SFc2ix/NgK9kcfC+Rvr27gQfhwvKHhK0Y
-	 bG5ihZHzmLSWYWTfOy63tjDfAwEseb+rzhTJziEfEi702MOuuBby3UnkfM4id6MOnL0/5
-	 SlFh/hSCRKhEQZoiYKyiCWKVAPBQ6M0tEW0gz8P26NhIbthC/de9FFVvQ7pUeYJ/8E4D3
-	 VgHXtiKzMWgF9rrwZPd/lf6tsw9JZwhWhgtvtNdrHeYUGYD9lcEHEc5n6rN69xQcCwtcm
-	 TMh2B8yU3olMprZRI1BlbolKHIBMSiXeQQ0+3Cb87XfLSEVSat4BI62KtP1318iXpSA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352629;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=Awx0TdpZTeN0MPdJoPeUXvJMHm1/Iq6gSi6jrCbhj+I=;
-	b=gzQ5lrNmapthzqij8JnCOuIlXN/NvryO4FwVbLeBcm6Sya1QgW8vLXj1yGv52q3UWEWi
-	 SBaFyJXwUMaOjsqb4Yaspn/DpdXiCMn9PEix+kdl5ivAnTEGmDem0W8F0Sf843ifUA0kT
-	 kX9ZwcA5tnQQxgNsPjFw1f0cRUcNty4nAfaaG24brGBBNgahWlWFvlLH2wuWeTWQ5e60S
-	 wwp6UwlRr6d7y9zz/eXrgbIWCiYrXOYY5LQD5g+gex9BXIh+8BS4+8RWh88aK52pVEjCB
-	 1hvnQCY9auOpXIkGZ4gf74bjD3T56RdKBtHibT9KkkAdtZGtfP/z0fGel0Un5lUVHHg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nadox.se;
-	spf=pass smtp.mailfrom=nadox.se;
-	dkim=pass header.d=nadox.se header.i=@nadox.se header.a=rsa-sha256 header.s=google header.b=RuJ3X4Sq;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.47
-Received: from mail-ej1-f47.google.com (mail-ej1-f47.google.com [209.85.218.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797352670;
+	b=D7yXvp6mn3V+/p9EUQIGJ1PdXB8EpKEc+AfUxAOJYPc273u/NhJnEq2+QKL4MGeBFiRw
+	 9hWGRQq4upylfDcmUNBKtdKG9lOspEy/Dmuj/c0IxgTTqq4DmXwbZRLJrzAQHQOnciM8m
+	 RZbjaYf4Ub7iM+mqRpCzWd/gbOQVoj1W/6uhfhKGsjKzepOisnEca8+RB9Tj+zn2FTWMm
+	 dCV4y+71VH+51nCvrUB7+JExCpR0GE2KLCYj1/TskV27MU6g1u7jlyLDbpqRiO2+gEoYT
+	 GLr6jFBG5wYwhYy/7NsDdTvsCbGIO8tCqF1127bNGRGtlPyoJcchtov02mRPCFUwUcA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352670;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=5lxRM6mHepPCoE3cJRvQsjOS9jw53hLD5pJRrBm/K6o=;
+	b=1n4NJ0XcNxZYNx2zjhgxq33I0RiOgrQ4qJU0Suzy84CgRvmggg4WpYRTRwFOLX6zZMI5
+	 y3H49TIR67U5Bnkeit638CFRngFI0EiheEd/8iRGrbPpuWjyAa6arTC9O1x35/AhL/1jb
+	 K+VcXA5yAsscAFwZGLY0l/qF7Q1pozCcoFBNtUCYoDxSV74J0aMstDIKEvIX4b3sQHhw7
+	 j6GC2FrNnF9oFlL37nTnz+cmxOf/WYx9KjyUus2wEk6LnsELttUpvG1hsJrgY3uHGyauK
+	 yemqCRGsOI6qKhfa37bmFsFGVRhqfy4dZZe9fcbntU3TF/jIuYzWuAvNmnSqlGDyxwg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNNpNBbh;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9853F606A326
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:37:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9853F606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nadox.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=nadox.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 074D6606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:37:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=nadox.se header.i=@nadox.se header.a=rsa-sha256 header.s=google header.b=RuJ3X4Sq
-Received: by mail-ej1-f47.google.com with SMTP id a640c23a62f3a-c5273da69b9so168165366b.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:37:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797352627; cv=none;
-        d=google.com; s=arc-20260327;
-        b=IxkCuGpud/c7WOOOE2VfnGhLwEoMVD+zwxZsIEz2gDDYCDqtEnoEslrL/hGg20gfwe
-         C6/oTLI1DQXR+3Rytr6GGBAyVBe8VSHtoIH7J1Gbcv8ja8bNR+6SiV4C2+MOlkRpqwtj
-         W3DgHmDQ3WM9cS+5QaKFls2QiVpsXL+oK4+XgeWlak+lEmBodaPXuC+8IU9MXzjQdgGC
-         s/6C/XTvek8hD2mzqxA7q2thWnhZzpwFMepybBW7GOSzltvE9/FQCcp8VwlgbczoUyQc
-         pSXOuOlPYQx9mRlgVVgBia2qAUGcbqcHj3VBB/D6uhHm/JQhTf1dOvdkgurc8p1YoTQJ
-         zQ1Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=Awx0TdpZTeN0MPdJoPeUXvJMHm1/Iq6gSi6jrCbhj+I=;
-        fh=0YErHNPhHQIAJZTUNIqHZpGjDKDp9lyrvyyeUGpt5Sk=;
-        b=qBF6Qk951xU89w2bdHa1XDiH61uCAvJDxM2FXxi6fhldVs1Zvo8p5QbZ9+Kd26AlUs
-         2eqviUV78tjxY+r1SCftz5I6/KGOAYgO8rUe7YUIIZdawCVtSihvep4vfVSUU9DQFj04
-         /ssfX7g7QUuIXwRJFLKxgUN7KxmF9que9f1EfjcaIJxNatm+d+5syZC2BhMosuQjXSov
-         yQxY1W7/xgSdHe1nXoibpDHLOH7a5YIR+oslQHVEdGJmRnnaHDxLrLWzm94SyvQjIzkp
-         tQqhqa/Ob04Oodi6zGkuU0zwxn0/jemjJdVY5qyij4QZv9W7ujZQXERvC4FqvU5l+LfG
-         CR4w==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=nadox.se; s=google; t=1797352627; x=1797957427; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=Awx0TdpZTeN0MPdJoPeUXvJMHm1/Iq6gSi6jrCbhj+I=;
-        b=RuJ3X4Sq5gdGZ9hgX63HEbGMAybzDUNscOWH+tF6rAh3WgqDol2AJeUH2jLfvXb7yQ
-         zNLNEHHqzSrmt4j6lTKFDSQWycQJEJ340GZedvdwpQUtZ6VUJaOc5aNe4u63A4ailrtF
-         ipLrnfpwTXusiUrdlHqUVhvWAo04RPR3Ivn3ftghu2fPygx9VXVHAw+Xmr7uFtubbJUF
-         JwaL3fqkUb9SeWTZK09GKIeliQW3dNqY6Eew3i8tc4rnyKuLZce4YBq4jYVRAILu2okS
-         QOwWpwAj37puxz225sXiO0eWAJ/16jfYpncOLiIfZ7mzvJZkTgEM8IIdCXoq0ELrERk7
-         Oa1w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797352627; x=1797957427;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Awx0TdpZTeN0MPdJoPeUXvJMHm1/Iq6gSi6jrCbhj+I=;
-        b=BKb1NszNjwv2X4k4uzxQlXvEzd50030rXHuj/SatulyWqgXzn9HXAtKlXkPtvmsqdV
-         q5v3GxIjmFvpmkwL/1TeZI9wScVLU8frZPoCAWE/+jIo9E10tXs5spWnZlaHi4bpJq2e
-         Pe0FtuPOc+JrTqBHTVb6l9GHp5Imc/YlC0j+kNtM0icQW4HJFwNCDAz+uvJKGYg/z+SA
-         g+GsmlTjFM/m+03FAUODuRrad5EF1QHBTtm1CWEWfkacUcwIo39iK+7W4DKI8roYA+ip
-         A1q4PiiUuFNEfQexJPbQjket6Gezo0Sd2DlCoicwSWHjNRC8BfSnA1/wa1HXzYEbw+Ac
-         EHCg==
-X-Forwarded-Encrypted: i=1; AL+hErH9k/SFVhkuMhxWRAMX3cAaEfxVelm0QOMzb7NAq6b2DGo81kahe1TmZAweEH2rtKUIPZBJfx71Q6DZnGU=@vger.kernel.org
-X-Gm-Message-State: APuU4Z/HM9jeA6i6Av7XoIksEK26Ida3+aLjqmylHVXt5T2smVVba6Su
-	Em/tHcIy3l8z6EFWuV0kHzE4eUUk7TelOrk7OBM4h1kpwMKEcIQwPZFQa3Wl7Z6QKuWqg9lVwmJ
-	4PgRxq9Lr7/P0QSz+ZFxgywJrFwBSRN2k+N7YSijC
-X-Gm-Gg: AZFdTZcTcMWv45JBYOis4ic6dL7Bb+DC918RgUR5zb9mP47kU7hqXfddcMI1e2TJS/+
-	eTMluLazT5pyIVY+9EZL2d1Iyd/xWyPx/WBEVTpzLLYTOk3nbEDjD/LWRlSSuBVjIP1mEq67/r3
-	JcIZJRbG/bNCvkesM1BwBGsqftSpPrd4BAr2o2SBe0SCSKZ9hSh1M4LDDsbhY0IkMYYvBUk+bNG
-	29h6RwDEiqAzf5jKnl0mS0UIkIoSWrTjbInTvIGurhict+DfxPYEkQ1V8n3FC14iwPPjrGBs0Ns
-	lJdl4bBQJ6F2AA42wopiOyZKIUcR9S7DZtmzVbWYdHQjbk/Gp0p9yGb+ydwvXgj6QkdD6TYjERn
-	miIRQpyQYWybo7nAwSbX82VMhdx+wA4Oe+7kU0fGWi61g9mqx8LYbMGpTNzYqDXEEuNyBdjTto6
-	is4uHwNK4lMBEM0tbgTCIyOZU+VdW7LNL8pqYAiSr5uPZ8sWbVC0O//m4=
-X-Received: by 2002:a17:906:4fd2:b0:c55:90dd:4ab2 with SMTP id
- a640c23a62f3a-c566e261253mr15414266b.3.1797352626738; Tue, 15 Dec 2026
- 08:37:06 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=oNNpNBbh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9A3DA1F01568
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:37:49 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797352669;
+	bh=5lxRM6mHepPCoE3cJRvQsjOS9jw53hLD5pJRrBm/K6o=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=oNNpNBbhSSWQLz/Fvjv7d143Ki/bxD8FOMC1wldXtSQ9NZnoCn8Pg2WwzYwjfc8kG
+	 6IKEeBtIpoguPZQHv1ujKKsQWf7M9hcxLqV3RaLOX1wC3kFQ+K5Mp6nTXnFHjp3QNY
+	 5pQmXNLNLtRZxKRFgXCRo93ol/rd1+XDylv/oylkmqd/4t1bCZMIhxMLbKtc+sAIFw
+	 CgDl8c6GoBNmM3UdfTiIfSmi/dKBaLF9Ijni2IFAHmsK8EHUW8P7x0Q2XUiMRLhLzz
+	 D85tpnwA6c7Dng/yN1tSzSdW8GJeZfa818KUPuhZbE/J/M+J/qJxdjGZqEVbslgKNm
+	 1UzkMraNP+7SA==
+Received: by mail-lf1-f54.google.com with SMTP id 2adb3069b0e04-5c39f13dde3so603156e87.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:37:49 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErFx/rTIodSlSvZkV7tj3zJy9ADhutBQYiBhSjompj/xK5n0EJb2rpWkcdWB0EycMacUHKH8/y1xnPCLEz4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFhDxeu+vhwar3owSdScTzXmWNW3XkdqCNLBsMh4gq0ZIzPRx5F
+	1Rh3gqLJ8VarB3LNauQT2XSLSUCpDzygTHPimMLkoGZRZl2qJlmW6eWVyWPaeEKjSZJ2FyLbB4Z
+	kZvZEB1+mw3mKUrcQ7CV95uE0243v2Zk=
+X-Received: by 2002:a05:6512:3b93:b0:5c3:a0f1:c37 with SMTP id
+ 2adb3069b0e04-5c53f096f9emr1078727e87.50.1797352668016; Tue, 15 Dec 2026
+ 08:37:48 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,43 +59,176 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215-i915-edp-ssc-v1-1-24763ef7a783@nadox.se> <ayFkUqImPsDgcfkU@intel.com>
-In-Reply-To: <ayFkUqImPsDgcfkU@intel.com>
-From: =?UTF-8?Q?Andr=C3=A9_Jerleke_=2D_NaDox?= <andre@nadox.se>
-Date: Tue, 15 Dec 2026 17:36:54 +0100
-X-Gm-Features: Aa3M54qAEJJMxjfPPkVaNhv0DlhhK70aJtldoGgPjzYwOuHSRG8neO82bB-BNvc
-Message-ID: <CAMN5Sjb38h-JtvOT_2j2mwqaXPDoGDNZSx=pUs75y4N0qoY+wQ@mail.gmail.com>
-Subject: Re: [PATCH] drm/i915: Avoid a modeset at boot if only the SSC of the
- eDP PLL differs
-To: ville.syrjala@linux.intel.com
-Cc: rodrigo.vivi@intel.com, uma.shankar@intel.com, 
-	joonas.lahtinen@linux.intel.com, tursulin@ursulin.net, airlied@gmail.com, 
-	simona@ffwll.ch, intel-gfx@lists.freedesktop.org, 
-	intel-xe@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
-	linux-kernel@vger.kernel.org
+References: <2026121513-creative-circus-9015@gregkh> <20261215145612.1295861-1-neelx@suse.com>
+In-Reply-To: <20261215145612.1295861-1-neelx@suse.com>
+From: Filipe Manana <fdmanana@kernel.org>
+Date: Tue, 15 Dec 2026 16:37:11 +0000
+X-Gmail-Original-Message-ID: <CAL3q7H5H3gwB8LGTBUkW8Z44Bj_pk6AYzFhqipfJPO9DF=2ojA@mail.gmail.com>
+X-Gm-Features: Aa3M54qJeGq65xhJvtK6V6zisSiq7eDTk4UXi3FPGXsodHBjqGIvI5EBxl_nzEw
+Message-ID: <CAL3q7H5H3gwB8LGTBUkW8Z44Bj_pk6AYzFhqipfJPO9DF=2ojA@mail.gmail.com>
+Subject: Re: [PATCH] btrfs: fix a livelock in wait_for_commit() on PREEMPT_RT
+To: Daniel Vacek <neelx@suse.com>
+Cc: gregkh@linuxfoundation.org, Chris Mason <clm@fb.com>, 
+	Josef Bacik <josef@toxicpanda.com>, David Sterba <dsterba@suse.com>, 
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>, Clark Williams <clrkwllms@kernel.org>, 
+	Steven Rostedt <rostedt@goodmis.org>, Filipe Manana <fdmanana@suse.com>, Omar Sandoval <osandov@fb.com>, 
+	PeterNaulls@eaton.com, stable@vger.kernel.org, wqu@suse.com, 
+	linux-btrfs@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	linux-rt-devel@lists.linux.dev
 Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 06:01:22PM +0200, Ville Syrj=C3=A4l=C3=A4 wrote:
-> We're not going to add these kind of fastset hacks back. They are
-> basically unmaintainable. The correct solution would be to actually
-> implement proper SSC support.
+On Tue, Dec 15, 2026 at 2:56=E2=80=AFPM Daniel Vacek <neelx@suse.com> wrote=
+:
+>
+> Peter reported [1] that running multiple RR tasks doing sync() on fully
+> preemptible kernel may starve other/normal sync() tasks due to
+> fs_info::trans_lock turned into rt_mutex.
+>
+> This is caused by RR tasks contending over the mutex with priority over
+> other tasks, which in turn lack progress and they are no longer able to
+> remove TRANS_STATE_COMPLETED transactions from the fs_info::trans_list.
+>
+> The offenders start looping in wait_for_commit() expecting the completed
+> transactions to get off the trans_list but since they're bouncing the
+> trans_lock the tasks with other/normal priority which are about to delist
+> such transactions never get a chance to do so due to lower priority.
+>
+> A simple reproducer can be found in the mentioned email thread [1].
+>
+> The situation can be resolved by boosting the priority of the starved
+> tasks or dropping priority of the offenders. Thought this fix prevents
+> the situation from happening in the first place. We simply delist the
+> transactions before changing them to completed state. That breaks the
+> loop condition.
+>
+> [1] https://lore.kernel.org/linux-btrfs/SJ0PR17MB4288C46458DCE2C015839D0F=
+BB9E2@SJ0PR17MB4288.namprd17.prod.outlook.com/
+>
+> Reported-by: Naulls, Peter <PeterNaulls@eaton.com>
+> Fixes: 5fd76bf31ccfe ("btrfs: fix relocation crash due to premature retur=
+n from btrfs_commit_transaction()")
+> CC: stable@vger.kernel.org # 5.15+
+> Tested-by: Naulls, Peter <PeterNaulls@eaton.com>
+> Reviewed-by: Qu Wenruo <wqu@suse.com>
+> Signed-off-by: Daniel Vacek <neelx@suse.com>
+> Signed-off-by: David Sterba <dsterba@suse.com>
+> (cherry picked from commit 6b456f4640f5319f1f3223cba5faddb5970ae809)
+> Signed-off-by: Daniel Vacek <neelx@suse.com>
 
-Hi Ville,
+Why are you sending this again?
 
-Thanks for looking at it. Understood, no more fastset special cases.
+It's in v7.4-rc5+, with the stable tag and so on.
+There's also a repeated Signed-off-by tag in this submission.
 
-I'd like to add proper SSC support for eDP on the SKL DPLLs instead:
-set DPLL_CTRL1_SSC, account for the downspread in the M/N values, and
-set DP_SPREAD_AMP_0_5 in DP_DOWNSPREAD_CTRL. Then the state that i915
-computes is the same as what the GOP programs.
+Or is this meant to be sent to a specific stable branch where the
+original patch does not apply?
 
-Which signal should decide when to enable it? On this laptop the GOP
-enables SSC, but the VBT has lvds_use_ssc 0, so intel_panel_use_ssc()
-(what intel_cx0pll_update_ssc() checks) is false. The panel sets
-DP_MAX_DOWNSPREAD_0_5. The VBT general features block also has
-dp_ssc_enable, which i915 doesn't read today. Should it be that bit,
-the DPCD bit, or both?
-
-Thanks,
-Andr=C3=A9
+> ---
+> cherry-pick: A simple prototype change:
+>
+> --      btrfs_cleanup_one_transaction(trans->transaction);
+> +-      btrfs_cleanup_one_transaction(trans->transaction, fs_info);
+> -+      btrfs_cleanup_one_transaction(cur_trans);
+> ++      btrfs_cleanup_one_transaction(cur_trans, fs_info);
+>
+> ---
+>  fs/btrfs/disk-io.c     | 18 +++++++-----------
+>  fs/btrfs/transaction.c | 15 +++++----------
+>  2 files changed, 12 insertions(+), 21 deletions(-)
+>
+> diff --git a/fs/btrfs/disk-io.c b/fs/btrfs/disk-io.c
+> index c6b43e61460f..b5781ff4c813 100644
+> --- a/fs/btrfs/disk-io.c
+> +++ b/fs/btrfs/disk-io.c
+> @@ -4178,10 +4178,6 @@ static void warn_about_uncommitted_trans(struct bt=
+rfs_fs_info *fs_info)
+>                            trans->transid, dirty_bytes);
+>                 btrfs_cleanup_one_transaction(trans, fs_info);
+>
+> -               if (trans =3D=3D fs_info->running_transaction)
+> -                       fs_info->running_transaction =3D NULL;
+> -               list_del_init(&trans->list);
+> -
+>                 btrfs_put_transaction(trans);
+>                 trace_btrfs_transaction_commit(fs_info);
+>         }
+> @@ -4848,7 +4844,13 @@ void btrfs_cleanup_one_transaction(struct btrfs_tr=
+ansaction *cur_trans,
+>                                      EXTENT_DIRTY);
+>         btrfs_destroy_pinned_extent(fs_info, &cur_trans->pinned_extents);
+>
+> -       cur_trans->state =3DTRANS_STATE_COMPLETED;
+> +       spin_lock(&fs_info->trans_lock);
+> +       if (cur_trans =3D=3D fs_info->running_transaction)
+> +               fs_info->running_transaction =3D NULL;
+> +       list_del_init(&cur_trans->list);
+> +       spin_unlock(&fs_info->trans_lock);
+> +
+> +       cur_trans->state =3D TRANS_STATE_COMPLETED;
+>         wake_up(&cur_trans->commit_wait);
+>  }
+>
+> @@ -4884,12 +4886,6 @@ static int btrfs_cleanup_transaction(struct btrfs_=
+fs_info *fs_info)
+>                 }
+>                 btrfs_cleanup_one_transaction(t, fs_info);
+>
+> -               spin_lock(&fs_info->trans_lock);
+> -               if (t =3D=3D fs_info->running_transaction)
+> -                       fs_info->running_transaction =3D NULL;
+> -               list_del_init(&t->list);
+> -               spin_unlock(&fs_info->trans_lock);
+> -
+>                 btrfs_put_transaction(t);
+>                 trace_btrfs_transaction_commit(fs_info);
+>                 spin_lock(&fs_info->trans_lock);
+> diff --git a/fs/btrfs/transaction.c b/fs/btrfs/transaction.c
+> index ea0382b1a8b3..c430f70799f6 100644
+> --- a/fs/btrfs/transaction.c
+> +++ b/fs/btrfs/transaction.c
+> @@ -2091,12 +2091,7 @@ static void cleanup_transaction(struct btrfs_trans=
+_handle *trans, int err)
+>
+>         spin_unlock(&fs_info->trans_lock);
+>
+> -       btrfs_cleanup_one_transaction(trans->transaction, fs_info);
+> -
+> -       spin_lock(&fs_info->trans_lock);
+> -       if (cur_trans =3D=3D fs_info->running_transaction)
+> -               fs_info->running_transaction =3D NULL;
+> -       spin_unlock(&fs_info->trans_lock);
+> +       btrfs_cleanup_one_transaction(cur_trans, fs_info);
+>
+>         if (trans->type & __TRANS_FREEZABLE)
+>                 sb_end_intwrite(fs_info->sb);
+> @@ -2588,6 +2583,10 @@ int btrfs_commit_transaction(struct btrfs_trans_ha=
+ndle *trans)
+>                 btrfs_clear_space_info_full(fs_info);
+>
+>         btrfs_set_last_trans_committed(fs_info, cur_trans->transid);
+> +
+> +       spin_lock(&fs_info->trans_lock);
+> +       list_del_init(&cur_trans->list);
+> +       spin_unlock(&fs_info->trans_lock);
+>         /*
+>          * We needn't acquire the lock here because there is no other tas=
+k
+>          * which can change it.
+> @@ -2596,10 +2595,6 @@ int btrfs_commit_transaction(struct btrfs_trans_ha=
+ndle *trans)
+>         wake_up(&cur_trans->commit_wait);
+>         btrfs_trans_state_lockdep_release(fs_info, BTRFS_LOCKDEP_TRANS_CO=
+MPLETED);
+>
+> -       spin_lock(&fs_info->trans_lock);
+> -       list_del_init(&cur_trans->list);
+> -       spin_unlock(&fs_info->trans_lock);
+> -
+>         btrfs_put_transaction(cur_trans);
+>         btrfs_put_transaction(cur_trans);
+>
+> --
+> 2.53.0
+>
+>
