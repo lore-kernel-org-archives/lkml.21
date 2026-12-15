@@ -1,61 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797319449;
-	b=uU8zdjHcsNh2X3H8fdRFdcYRC6/cGcZYxY8a0BM/jMUFg4iJ2XqEQ88adqQebK94DzjL
-	 ziS7L1Nx3xWCyJoy4DuXyxO8Raw6e2fsDOOR2i2DLbkhqtQSF6gNvuP8GwBRGtsbgzVwI
-	 5oOTamHAMvB+VdzIrGfkDaBAFewGGXfGG8Uv8BOiLrHIqJ0jWvR3wtpqd8SdKlSZu/2sn
-	 K2CvxO6tbwPcGCD8EslisCmaTqcS/Iq+EqhYXRcKNCmfSKD1zlZ5gFKI8LU9SkKm0TPN5
-	 bpFyIsGn5wsnIcvJBFpZmGjsFlnvhyHbKWdwXDvkJoS+Rst3ggHXAwPme4VZHbNzd9w==
+	t=1797319452;
+	b=C4s+OeWxonxAaRERLMsIMNDwm9XcuQeJgA0HfpCBH0T0J9J538G7e7017KXhPJ+A1H8j
+	 xk9CdyMu5mjYNQvD0gGtin2ZSllIjqBfz4M68JRWIBEzxmbHCDaLSimwfRKrXxgjXzBa4
+	 lT8iEFo0UwmABKzdWvOoNNMBSAgnJ6S+ccduskJGAhrkEfO5JMpGzWD2kSYhx1n7feIMM
+	 N5hE/E1Nt/2K7sgq/VUtQvtSMLsKmQ9/jMv8yBciH1GdeCS7aWcLAHwuLVNKGdzEKAHHw
+	 fVE920wbjnFW4WxAZ0tSeTtZRAzoWPWtuqsso2GKXbtnzMfNDcrkhJQcvoGJsWLcMjw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797319449;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=m3s33zCuwbnc9CadCxzjr9tMR/KeGN0ErgAFSkX/CBc=;
-	b=FV3DXUJZVJXVd2jU2Didam4YhFk2amIfl4HveSyq6IP9Ica6+sreC0WtOat2B43RynX5
-	 d7rRW0paPGf2ohUss3ngvgsc9dMIqoBVj0vdpxboMVcoPNR2NgjJSgmKy28svYx5+KaLn
-	 Z432FOiDV63yTm8JTAQLrRJj6HTsofQWXQOqEM98TZIRFfY2+J3KeVob44jdsaDsidqDa
-	 nK94oBhmEwzbTxmcGldEqWSsjPZIwvDHELI8DuuFe/CB7SUPgkIG+gQccQ+vSBn7zBd4F
-	 qg+AyZ6iI9M2acuQRtuiRIFoC4h1lB6VU5ishNYa7SKUYaWKs4OOo6tGkAKnyXHp5cw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797319452;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ZQ3czM6C2JOxxxle3p12Ars3p8vObi7I5+541ztQfLc=;
+	b=OtUzfwrzcOA31T8KLToJPs7l513brWEHyPXD/CYaNSVmCz5YeBREB7dEyNkkxRk4XJfN
+	 3Fjjk14gfZKFFL1KVLnFH3uBTKCGbozh+uvWZ+qGNAMqr6s+ICCcn8CoKDOTSFv5DmlDp
+	 IPFktXxhrSVFyvTZcU73u8g0YcmTD/2NtfpCC+CLzJDtbCo84rYQAdKSXY2qkUu2zu2ns
+	 UWxImN28ye0vBl9vORkGqwpJ3xj8UoZXKIQUclUzQV0RJzKbrzQwchf1MbUrXLngZKxw9
+	 GuDUOFmOmDYCo9erZmiECa14bZHW1kivU6Nm64TLb4jUXoWcSG7pkBOnJnSTOieKfuw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="X9/PHTRf";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Otv5GTsa;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Wtx0rv3a;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 50502606A31D;
-	Tue, 15 Dec 2026 07:24:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A62606A33B
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:24:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91A62606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=X9/PHTRf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CCB21F01564;
-	Tue, 15 Dec 2026 07:24:04 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797319448;
-	bh=m3s33zCuwbnc9CadCxzjr9tMR/KeGN0ErgAFSkX/CBc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=X9/PHTRfiBLS566pJ849Z311K4nuYwbZrPpeDuNyFUryGgsoX5yDRuj37FvmXkNCp
-	 Vc10qLJZoRDF5/fP+vIn6ySmtdWyUXjjmvxOcVquNNt2xYxPLzwng/Q63HnPhyS6L1
-	 QX3iyC6Q13BijNvuQXeGudUWOvvGGUv5OM5bTHOGlizCt4HwBN7V0/DAFz9G7GjVs7
-	 W4V5KBPS32KMlbAhD46foOS8AIwABXgD6gTDVIb7X0KPRmgdY2GBPwx6m0lmxgYOHf
-	 EIESJf0Lck0d30Taf5P/G8mSVsKNl+vvZwtcbBdiirzX41BcZpHuQVoN4aOfpJvOza
-	 65oThoJpfW3Pg==
-Date: Tue, 15 Dec 2026 09:24:00 +0200
-From: Mike Rapoport <rppt@kernel.org>
-To: Mark Brown <broonie@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Chen Pei <cp0613@linux.alibaba.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Mimi Zohar <zohar@linux.vnet.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>
-Subject: Re: linux-next: manual merge of the liveupdate tree with the
- integrity tree
-Message-ID: <ayDrENj259IjFFqB@kernel.org>
-References: <ayAg5CjfVGTRC7lg@sirena.org.uk>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Otv5GTsa;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Wtx0rv3a
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797319450;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ZQ3czM6C2JOxxxle3p12Ars3p8vObi7I5+541ztQfLc=;
+	b=Otv5GTsatTG0dom0JV2b+uGAiKcVR8XNoOc7sgot3x7E1Q9YkU9CbNSa9IAbrbTj36y/Yb
+	UXiBfJ0UNAqKDOwPKZqdHOxd4rAjvAYBdSxWaEJ2Mrgi0tMriq9MJKvHO+O8QvPUSHjdO1
+	1E+jqu94146Xuvx5FK6mUFBdI3WTy/c=
+Received: from mail-wm1-f70.google.com (mail-wm1-f70.google.com
+ [209.85.128.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-637-uK35IzbKOd6xLPnrgcuy3A-1; Tue, 15 Dec 2026 07:24:08 +0000
+X-MC-Unique: uK35IzbKOd6xLPnrgcuy3A-1
+X-Mimecast-MFC-AGG-ID: uK35IzbKOd6xLPnrgcuy3A_1797319448
+Received: by mail-wm1-f70.google.com with SMTP id 5b1f17b1804b1-4bc3441999fso6214175e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:24:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797319447; x=1797924247; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ZQ3czM6C2JOxxxle3p12Ars3p8vObi7I5+541ztQfLc=;
+        b=Wtx0rv3aTARHhOgGhEiry3hPWXgtXZ85TS4zTBMOj+2SGNXhtCp7wFfS46NJuzZtpU
+         rlTGPL+ObEuEcmPw4k9UWUM92c6N8nmgow2d0LgWBkVnQNlm5CsE4AL5ksKRJinDFi7D
+         PO4fXh5Mw82cHF/+u3DMMDq9+IMPkWpVHSEcqhvhPDLyJRRrT6NP5tvD+ZuLdEfzi6Ob
+         QkzXZK6mbRRxWabxyH46EOM8KpZkdVNE5RXnZmP7fz0hOwE6iDxZmxFKaQwsHoCgsq3M
+         t8KNTW37UxfT7wDcRFA1Y20Rim2IGtUmjRe0fetB+aQWmXMc17beI/PwQbeTncy00l/9
+         TiWA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797319447; x=1797924247;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ZQ3czM6C2JOxxxle3p12Ars3p8vObi7I5+541ztQfLc=;
+        b=bzE1NtYaC8A0CfOWnAMS9Ex1Dz0d4UuDx3zGHL87i+PWs0/XblmsP1I603ME3YdQ4/
+         TDBIkcPEiSXMTQ71vLWbOjWxUQICpYKfsyEL19GUQqov19zeauV2RWLvgiolpVs88BrZ
+         W/QI+ZkfNdoUmVYCiwWqZSz4Zn6POEcDEbuChvZdaB5iFXHnENaUItYqwC++mC0QteZi
+         AvJXNz5EN7i9U9EPmzBTSJ5pDpv5ESnJU/tlmlG8TyIUHDWWo+0JK/ouwVC4MEfU5TsJ
+         jEbi2S3Ldrk0DfYByHRkq212QcSYBEsNIPXp4xld+qGeBlOl103RnB/IXAWDhBspLgTD
+         +lZA==
+X-Forwarded-Encrypted: i=1; AL+hErGC/yVTzJmNkXml7lWc4FIV8Bj3bF/gQwLdYvGLRtS6BZfmBlxq8YOUVaYu2B3twEI8hD8FEr+6g3poxwQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/5Mjtf84vI4jolHkKrbLJN9CjLhVp8K5Irhg6IJwzOJTVyrSAU
+	SCDQHwdZs7kOVEAsQBzT4HbARoUUJxipk1nyhzTtpeuW50wXBCn6s7OTlMxOuTZ8PeyjfPrd4cf
+	8VHASFOk73aJ3FG8t8NR834ltJod0A50RkEUa0X1Kg8apDkwyVH6PM8boZXSbU6PtGA==
+X-Gm-Gg: AZFdTZef6zrSHSNwNmqpQyrrIjWxJsWLuADyb/cjj02DqUMeCfiIMBxrDpaxQg/A23D
+	V2AMpdqw54EdedZWojrYXiho+Qg41G4oy4yk3A+ZENRtOC0Gbge2AcERWxwLu1Ih0VCoUVh0SH6
+	xABtRI1PhqCMlry9jHhAhqS+3R+hPSj4A0S3/Pr0IOyYsSe0abFlbGg8hpOyF9P2nCQ/0alVmx1
+	VhdgfG2ecaZcbCJ3Zzn+Gjk5iYaQ+tN5QEdcTL1/lDgbqMg5e+KuVYb6wU1UAQCcEDgaE79Jd6I
+	Rk85cO4YF3QveE+6Wi7kkk2rVeY+/PUPuXLT7fiVMrn968XYgAlNPc66STinPeMd7Q1vtrK9J9S
+	M890UdRp4C/6DT+KrJXZxKEGGb1YRgxOEL+ibNCP7Sw==
+X-Received: by 2002:a05:600c:4f04:b0:4bd:8802:bf39 with SMTP id 5b1f17b1804b1-4bd8b66dd48mr25768155e9.0.1797319447367;
+        Mon, 14 Dec 2026 23:24:07 -0800 (PST)
+X-Received: by 2002:a05:600c:4f04:b0:4bd:8802:bf39 with SMTP id 5b1f17b1804b1-4bd8b66dd48mr25767705e9.0.1797319446762;
+        Mon, 14 Dec 2026 23:24:06 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8977c55dsm54772075e9.3.2026.12.14.23.24.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 23:24:06 -0800 (PST)
+Date: Tue, 15 Dec 2026 02:24:03 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+Cc: Amit Shah <amit@kernel.org>, Arnd Bergmann <arnd@arndb.de>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Rusty Russell <rusty@rustcorp.com.au>,
+	Jiaming Fan <fan.jiaming@hotmail.com>,
+	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org, Jia Jia <physicalmtea@gmail.com>,
+	Stjepan Poljak <stjepan.poljak@gmail.com>
+Subject: Re: [PATCH v3] virtio_console: treat the ports as unplugged after a
+Message-ID: <20261215022235-mutt-send-email-mst@kernel.org>
+References: <20261214023313.477-1-zhaimingbing@cmss.chinamobile.com>
+ <20261215030407.370-1-zhaimingbing@cmss.chinamobile.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,224 +122,127 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <ayAg5CjfVGTRC7lg@sirena.org.uk>
+In-Reply-To: <20261215030407.370-1-zhaimingbing@cmss.chinamobile.com>
 
-Hi Mark,
+On Tue, Dec 15, 2026 at 11:04:06AM +0800, Mingbing Zhai wrote:
+> virtcons_freeze() frees the virtqueues, but the ports keep their
+> in_vq/out_vq pointers.  If virtcons_restore() then fails in
+> init_vqs(), the driver stays bound and those pointers dangle.
+> 
+> Mark the ports unplugged in the restore error path, like unplug_port()
+> does: the buffer paths already bail out on !port->portdev.  Plug them
+> back in on a later successful restore, make remove_vqs() idempotent,
+> skip the freeze() teardown when it has already run, and guard the paths
+> that dereference port->portdev unconditionally (unplug_port(),
+> resize_console(), splice_write -- the latter even on a plain unplug).
+> 
+> Fixes: 2b8f41d84699 ("virtio: console: Add freeze and restore handlers to support S4")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
 
-On Mon, Dec 14, 2026 at 05:01:24PM +0000, Mark Brown wrote:
-> Hi all,
-> 
-> Today's linux-next merge of the liveupdate tree got conflicts in:
-> 
->   arch/arm64/Kconfig
->   arch/loongarch/Kconfig
->   arch/riscv/Kconfig
->   kernel/Kconfig.kexec
-> 
-> between commit:
-> 
->   4e15e8ed59e07 ("kexec: Select ima_get/free_kexec_buffer() with CONFIG_HAVE_IMA_KEXEC(_OF)")
-> 
-> from the integrity tree and commits:
-> 
->   3ee61b107303f ("riscv: Add support for KHO")
->   458b1223ebda8 ("arch, kexec: declare kexec and crash capabilities in Kconfig.kexec")
-> 
-> from the liveupdate tree.
-> 
-> I fixed it up (see below) and can carry the fix as necessary. This
-> is now fixed as far as linux-next is concerned, but any non trivial
-> conflicts should be mentioned to your upstream maintainer when your tree
-> is submitted for merging.  You may also want to consider cooperating
-> with the maintainer of the conflicting tree to minimise any particularly
-> complex conflicts.
+I am confused by all the warring patches here.
 
-Thanks!
+How is this related to the issues reported by Jia Jia
+and Stjepan?
 
-It seems that diff shows a lot of unrelated changes here :/
-
-> diff --combined arch/arm64/Kconfig
-> index 03a027f7642ec,c47a2e8d781b3..0000000000000
-> --- a/arch/arm64/Kconfig
-> +++ b/arch/arm64/Kconfig
-> @@@ -97,7 -97,6 +97,7 @@@ config ARM6
->   	select ARCH_SUPPORTS_SCHED_CLUSTER
->   	select ARCH_SUPPORTS_SCHED_MC
->   	select ARCH_WANT_BATCHED_UNMAP_TLB_FLUSH
->  +	select ARCH_WANT_BPF_JIT_ALWAYS_ON
->   	select ARCH_WANT_COMPAT_IPC_PARSE_VERSION if COMPAT
->   	select ARCH_WANT_DEFAULT_BPF_JIT
->   	select ARCH_WANT_DEFAULT_TOPDOWN_MMAP_LAYOUT
-> @@@ -206,6 -205,7 +206,6 @@@
->   		if DYNAMIC_FTRACE_WITH_ARGS
->   	select HAVE_SAMPLE_FTRACE_DIRECT
->   	select HAVE_SAMPLE_FTRACE_DIRECT_MULTI
->  -	select HAVE_SHARED_GPIOS
->   	select HAVE_BUILDTIME_MCOUNT_SORT
->   	select HAVE_EFFICIENT_UNALIGNED_ACCESS
->   	select HAVE_EXIT_THREAD
-> @@@ -305,11 -305,11 +305,11 @@@ config ARCH_MMAP_RND_BITS_MI
->   	default 18
->   
->   # max bits determined by the following formula:
->  -#  VA_BITS - PTDESC_TABLE_SHIFT
->  +#  VA_BITS - PAGE_SHIFT - PTDESC_ORDER
->   config ARCH_MMAP_RND_BITS_MAX
->   	default 19 if ARM64_VA_BITS=36
->   	default 24 if ARM64_VA_BITS=39
->  -	default 27 if ARM64_VA_BITS=42
->  +	default 23 if ARM64_VA_BITS=42
->   	default 30 if ARM64_VA_BITS=47
->   	default 29 if (ARM64_VA_BITS=48 || ARM64_VA_BITS=52) && ARM64_64K_PAGES
->   	default 31 if (ARM64_VA_BITS=48 || ARM64_VA_BITS=52) && ARM64_16K_PAGES
-> @@@ -1781,7 -1781,7 +1781,7 @@@ config PARAVIRT_TIME_ACCOUNTIN
->   config ARCH_SELECTS_KEXEC_FILE
->   	def_bool y
->   	depends on KEXEC_FILE
->  -	select HAVE_IMA_KEXEC if IMA
->  +	select HAVE_IMA_KEXEC_OF if IMA
->   
->   config TRANS_TABLE
->   	def_bool y
-> @@@ -2222,23 -2222,18 +2222,23 @@@ config ARM64_BT
->   	  BTI, such binaries can still run, but you get no additional
->   	  enforcement of branch destinations.
->   
->  +config LD_HAS_BTI_STUBS
->  +	# A linker may need to insert a veneer when a call to a function with
->  +	# static linkage in the same compilation unit but in a different
->  +	# section is out of range for a direct branch instruction. Such a
->  +	# veneer performs an indirect call, and thus requires a landing pad
->  +	# under BTI, which the static function may lack. Only recent linkers
->  +	# are guaranteed to emit those landing pads correctly in all cases.
->  +	def_bool (LD_IS_BFD && LD_VERSION >= 24200) || \
->  +		 (LD_IS_LLD && LLD_VERSION >= 200000)
->  +
->   config ARM64_BTI_KERNEL
->   	bool "Use Branch Target Identification for kernel"
->   	default y
->   	depends on ARM64_BTI
->   	depends on ARM64_PTR_AUTH_KERNEL
->   	depends on CC_HAS_BRANCH_PROT_PAC_RET_BTI
->  -	# https://gcc.gnu.org/bugzilla/show_bug.cgi?id=94697
->  -	depends on !CC_IS_GCC || GCC_VERSION >= 100100
->  -	# https://gcc.gnu.org/bugzilla/show_bug.cgi?id=106671
->  -	depends on !CC_IS_GCC
->  -	# https://github.com/llvm/llvm-project/issues/215547
->  -	depends on !CC_IS_CLANG || CLANG_VERSION < 210000
->  +	depends on !LIVEPATCH && LD_HAS_BTI_STUBS
->   	depends on (!FUNCTION_GRAPH_TRACER || DYNAMIC_FTRACE_WITH_ARGS)
->   	help
->   	  Build the kernel with Branch Target Identification annotations
-> diff --combined arch/loongarch/Kconfig
-> index 2331ecab5f401,f7738e7b829de..0000000000000
-> --- a/arch/loongarch/Kconfig
-> +++ b/arch/loongarch/Kconfig
-> @@@ -124,7 -124,6 +124,7 @@@ config LOONGARC
->   	select HAVE_ARCH_JUMP_LABEL
->   	select HAVE_ARCH_JUMP_LABEL_RELATIVE
->   	select HAVE_ARCH_KASAN if 64BIT
->  +	select HAVE_ARCH_KASAN_VMALLOC if 64BIT
->   	select HAVE_ARCH_KFENCE if 64BIT
->   	select HAVE_ARCH_KGDB if PERF_EVENTS
->   	select HAVE_ARCH_KSTACK_ERASE
-> @@@ -192,7 -191,6 +192,7 @@@
->   	select HOTPLUG_SMT if HOTPLUG_CPU
->   	select IRQ_FORCED_THREADING
->   	select IRQ_LOONGARCH_CPU
->  +	select KASAN_VMALLOC if KASAN
->   	select LOCK_MM_AND_FIND_VMA
->   	select MMU_GATHER_MERGE_VMAS if MMU
->   	select MODULES_USE_ELF_RELA if MODULES
-> @@@ -593,6 -591,22 +593,6 @@@ config ARCH_IOREMA
->   	  protection support. However, you can enable LoongArch DMW-based
->   	  ioremap() for better performance.
->   
->  -config ARCH_WRITECOMBINE
->  -	bool "Enable WriteCombine (WUC) for ioremap()"
->  -	help
->  -	  LoongArch maintains cache coherency in hardware, but when paired
->  -	  with LS7A chipsets the WUC attribute (Weak-ordered UnCached, which
->  -	  is similar to WriteCombine) is out of the scope of cache coherency
->  -	  machanism for PCIe devices (this is a PCIe protocol violation, which
->  -	  may be fixed in newer chipsets).
->  -
->  -	  This means WUC can only used for write-only memory regions now, so
->  -	  this option is disabled by default, making WUC silently fallback to
->  -	  SUC for ioremap(). You can enable this option if the kernel is ensured
->  -	  to run on hardware without this bug.
->  -
->  -	  You can override this setting via writecombine=on/off boot parameter.
->  -
->   config ARCH_STRICT_ALIGN
->   	bool "Enable -mstrict-align to prevent unaligned accesses" if EXPERT
->   	default y
-> @@@ -673,7 -687,7 +673,7 @@@ config ARCH_SELECTS_KEXEC_FIL
->   	depends on KEXEC_FILE
->   	select KEXEC_ELF
->   	select RELOCATABLE
->  -	select HAVE_IMA_KEXEC if IMA
->  +	select HAVE_IMA_KEXEC_OF if IMA
->   
->   config ARCH_SELECTS_CRASH_DUMP
->   	def_bool 64BIT
-> diff --combined arch/riscv/Kconfig
-> index 9f7bcfbb929fd,acb67a073829d..0000000000000
-> --- a/arch/riscv/Kconfig
-> +++ b/arch/riscv/Kconfig
-> @@@ -74,6 -74,7 +74,7 @@@ config RISC
->   	select ARCH_SUPPORTS_HUGETLBFS if MMU
->   	select ARCH_SUPPORTS_KEXEC
->   	select ARCH_SUPPORTS_KEXEC_FILE		if 64BIT
-> + 	select ARCH_SUPPORTS_KEXEC_HANDOVER	if 64BIT && MMU
->   	select ARCH_SUPPORTS_KEXEC_PURGATORY	if 64BIT
->   	select ARCH_SUPPORTS_LTO_CLANG if CMODEL_MEDANY
->   	select ARCH_SUPPORTS_LTO_CLANG_THIN
-> @@@ -668,6 -669,17 +669,6 @@@ config RISCV_ISA_
->   
->   	  If you don't know what to do here, say Y.
->   
->  -config RISCV_ISA_V_DEFAULT_ENABLE
->  -	bool "Enable userspace Vector by default"
->  -	depends on RISCV_ISA_V
->  -	default y
->  -	help
->  -	  Say Y here if you want to enable Vector in userspace by default.
->  -	  Otherwise, userspace has to make explicit prctl() call to enable
->  -	  Vector, or enable it via the sysctl interface.
->  -
->  -	  If you don't know what to do here, say Y.
->  -
->   config RISCV_ISA_V_UCOPY_THRESHOLD
->   	int "Threshold size for vectorized user copies"
->   	depends on RISCV_ISA_V
-> @@@ -1109,7 -1121,7 +1110,7 @@@ config ARCH_SELECTS_KEXE
->   config ARCH_SELECTS_KEXEC_FILE
->   	def_bool y
->   	depends on KEXEC_FILE
->  -	select HAVE_IMA_KEXEC if IMA
->  +	select HAVE_IMA_KEXEC_OF if IMA
->   	select KEXEC_ELF
->   
->   config COMPAT
-> diff --combined kernel/Kconfig.kexec
-> index b7e29e4d4ad07,af03cc773145b..0000000000000
-> --- a/kernel/Kconfig.kexec
-> +++ b/kernel/Kconfig.kexec
-> @@@ -20,10 -20,6 +20,10 @@@ config KEXEC_EL
->   config HAVE_IMA_KEXEC
->   	bool
->   
->  +config HAVE_IMA_KEXEC_OF
->  +	bool
->  +	select HAVE_IMA_KEXEC
->  +
->   config ARCH_SUPPORTS_KEXEC
->   	bool
->   
-
-
-
--- 
-Sincerely yours,
-Mike.
+> ---
+> The bot review of v2 found the holes this closes: unplug_port() and
+> resize_console() dereference port->portdev unconditionally, and a
+> later successful restore never plugged the ports back in (in_intr()
+> NULL deref).  The unplugged store is now WRITE_ONCE, to match the
+> READ_ONCE in __send_to_port().
+> 
+>  drivers/char/virtio_console.c | 29 +++++++++++++++++++++++++----
+>  1 file changed, 25 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
+> index 69046ae583ba..9cc7dd98165b 100644
+> --- a/drivers/char/virtio_console.c
+> +++ b/drivers/char/virtio_console.c
+> @@ -935,6 +935,9 @@ static ssize_t port_fops_splice_write(struct pipe_inode_info *pipe,
+>  	};
+>  	unsigned int occupancy;
+>  
+> +	if (!port->portdev)
+> +		return -ENODEV;
+> +
+>  	/*
+>  	 * Rproc_serial does not yet support splice. To support splice
+>  	 * pipe_to_sg() must allocate dma-buffers and copy content from
+> @@ -1205,6 +1208,8 @@ static void resize_console(struct port *port)
+>  	/* The port could have been hot-unplugged */
+>  	if (!port || !is_console_port(port))
+>  		return;
+> +	if (!port->portdev)
+> +		return;
+>  
+>  	vdev = port->portdev->vdev;
+>  
+> @@ -1522,9 +1527,11 @@ static void remove_port_data(struct port *port)
+>   */
+>  static void unplug_port(struct port *port)
+>  {
+> -	spin_lock_irq(&port->portdev->ports_lock);
+> -	list_del(&port->list);
+> -	spin_unlock_irq(&port->portdev->ports_lock);
+> +	if (port->portdev) {
+> +		spin_lock_irq(&port->portdev->ports_lock);
+> +		list_del(&port->list);
+> +		spin_unlock_irq(&port->portdev->ports_lock);
+> +	}
+>  
+>  	spin_lock_irq(&port->inbuf_lock);
+>  	if (port->guest_connected) {
+> @@ -1962,6 +1969,9 @@ static void remove_vqs(struct ports_device *portdev)
+>  	struct virtqueue *vq;
+>  	bool multiport = use_multiport(portdev);
+>  
+> +	if (!portdev->in_vqs)
+> +		return;
+> +
+>  	virtio_device_for_each_vq(portdev->vdev, vq) {
+>  		struct port_buffer *buf;
+>  		unsigned int len;
+> @@ -1987,6 +1997,8 @@ static void remove_vqs(struct ports_device *portdev)
+>  	portdev->vdev->config->del_vqs(portdev->vdev);
+>  	kfree(portdev->in_vqs);
+>  	kfree(portdev->out_vqs);
+> +	portdev->in_vqs = NULL;
+> +	portdev->out_vqs = NULL;
+>  }
+>  
+>  static void virtcons_remove(struct virtio_device *vdev)
+> @@ -2188,6 +2200,9 @@ static int virtcons_freeze(struct virtio_device *vdev)
+>  
+>  	portdev = vdev->priv;
+>  
+> +	if (!portdev->in_vqs)
+> +		return 0;
+> +
+>  	/*
+>  	 * Block TX paths (put_chars, __send_to_port) before resetting the
+>  	 * device and tearing down virtqueues.  This prevents races with
+> @@ -2245,12 +2260,18 @@ static int virtcons_restore(struct virtio_device *vdev)
+>  	portdev = vdev->priv;
+>  
+>  	ret = init_vqs(portdev);
+> -	if (ret)
+> +	if (ret) {
+> +		list_for_each_entry(port, &portdev->ports, list)
+> +			WRITE_ONCE(port->portdev, NULL);
+> +		portdev->in_vqs = NULL;
+> +		portdev->out_vqs = NULL;
+>  		return ret;
+> +	}
+>  
+>  	virtio_device_ready(portdev->vdev);
+>  
+>  	list_for_each_entry(port, &portdev->ports, list) {
+> +		port->portdev = portdev;
+>  		port->in_vq = portdev->in_vqs[port->id];
+>  		port->out_vq = portdev->out_vqs[port->id];
+>  
+> -- 
+> 2.53.0.windows.1
+> 
+> 
