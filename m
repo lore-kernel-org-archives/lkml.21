@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797328225;
-	b=fbJrhGqUZ89D0CLGkVUEJERgHmQE1YBHcVXRuXOCCpJTkrvZzYtUOr63KWAMELnrf1M3
-	 Xlmej58gWfxElaKbeu6V23zR++xWnRuSXmYH7yuawLB/+tKYjhCXPQDpaMkuunL/T3YAt
-	 bdfiQYFXTF55UVz++QxXoTj4mQxHr1NbsEkO+1qnsWPbBsXu3kwEBPKB+Kpp5Hag0bkIU
-	 6nTRZW7SkVO+uwXbr3jUwNiVrIHPYEYUWrgEriC6rLr4nTLBn/yA3gyLv+iU72r/9NPQj
-	 gWo/bM6VMvqqWJYEi7PMIAAmEbXK+MQQ65sbJHjW2cggYZTqNW4Vju53QduJ5PWux9Q==
+	t=1797328228;
+	b=DZYiw/4am79e9LLN/vOs4qFMC0HTAOHvMAk9ETthRX6/u81hNeWXKI2rxBl/mt5EBhhv
+	 D8WMwuSMogLKM+QN+sdU/fRqn0kyhTtyoifpT+coyPnkCUGo78onEuefIA15+rlZxzgM0
+	 fi6Xaqyy3e55y2XN+CF26WB9tcu5Mp3/EYB+jqhSHnJwrnOXvtLfAAqzKfHkeTjJDftE4
+	 PRBdhMaAOg0ep9m0ayMYG0Od87WaxjsXZbtH53eqLb1HUq9WnpPMPMl0yCbnR2Vw5AMCR
+	 B2MWNstewkgLFpSValsyHa9Z9ckgIEJ2lfyuWU8ry74GShPmLmjBV7B0WWTAPGLmCJQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328225;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328228;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=O2Ye25I1lebcX3rvwKtc97coonvhDSH6BFDyaDQ4qNU=;
-	b=cInJjXWjUp91hGSVbB1IfHP6ZcCjrzFD3y9ejynus+r83QGj7e8Lr/FaETbUVFhB/FDN
-	 jNejfJU9MOMxbEAgMee0dDR7m5OXhyFH+o0x3iWJwsgyKBxR8QtYtg3lPYeYpukpWTpoL
-	 bGlis8QP7ipBE/u9MWGz2ir3U/KSdgqf0EpZjoweM6bSAqbk1fTxytpL4BY/cwXHHQQGL
-	 kbmRYB8xp0O6NuwskYGU5wyjhFXaK5VnvNiGV0NobXz3zkfmE16Um2OXTvQC8W7nf0/ej
-	 cxfiIPEWPlE3jpQhZE86r9OuCnZIGj5gMbSp0rwELEHOBoxNNDpJCpCRwfst53be4zw==
+	bh=szVUStsqF1MCjfPl775nX0TCrP83N8bXIwOjQ8V+Dwo=;
+	b=GdYM902emBiwDtjWfd9pAB4pUqNw8yFfCwQUyr/a6JtRx7bdlvxF8jfuWO76z/XUlvKk
+	 ea+ZFjrcJ1AXrRL4RsgKrAT8FpcHDr1Tgt87aTJxYxoS8stAOaDPH0vW8wuQMHBFQejSg
+	 EW/F54LN4TRIVLCZHlxfGqr6oEf+LEh6PXsl5HXPq4pIj6hBkEi+X0POzUbRmPoxf9LIJ
+	 yAf/IcRYfVqx5QqNe2rRtGr6fJ+wBxc3qXyaHiGTXG4nnOkzx8nylJPIqmRAxv+uP7jr0
+	 JGaHgfuz2FDfJk4LCwMrmgOf9nFLPxYGHz3rSmIqHsIfvi+AgOdQYJYvjFmePE9uycw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=m1JpsRoY;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HrSOdIrV;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A492C606A32D;
-	Tue, 15 Dec 2026 09:50:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A492C606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4F6C606A322;
+	Tue, 15 Dec 2026 09:50:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4F6C606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=m1JpsRoY
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=HrSOdIrV
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id 41EB54E419C8;
-	Tue, 15 Dec 2026 09:50:23 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id 72A401A1AC9;
+	Tue, 15 Dec 2026 09:50:26 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0C63560080;
-	Tue, 15 Dec 2026 09:50:23 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 9E6C3103C1CB3;
-	Tue, 15 Dec 2026 10:50:20 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 40D2960080;
+	Tue, 15 Dec 2026 09:50:26 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 5B594103C1CB0;
+	Tue, 15 Dec 2026 10:50:22 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797328221; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797328223; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=O2Ye25I1lebcX3rvwKtc97coonvhDSH6BFDyaDQ4qNU=;
-	b=m1JpsRoYwIOxs1q2ea03gDc2+kg5ix4cyY8DY3pDgdVwSaEm8QnZIHR82csw2Hr/0Ke/YH
-	GCun5LV4WrEB+LBsHTfSKdCtJv5uCdxHu/ngIPQijOkwcPcl+4Zw8/aVzlbvM6R+x28cmt
-	T2rsisvfbMio1kk2ChMqcC8/JN0rqI0+iVLUuCVEvCKwtO2u+QYg4JkkTvzp6nMlpnTiK9
-	8N7KElbo3EWEjkqoDgbSsU/u01CeaPdRlrTbpkI/I7aOT1gMuOncYy+mSMqV7/plPsadf8
-	siliR6crAE2Hr/u9ssM492ok8FnZtlKIaMat73ZLZyet2/Ez+DDzrnpMfgxZtw==
+	bh=szVUStsqF1MCjfPl775nX0TCrP83N8bXIwOjQ8V+Dwo=;
+	b=HrSOdIrVTlqSHxREEzeD9eS7/EzI6FDZiFH488uuk6dZPYBkIuwomLtEEuUdrkgUFiAygp
+	4fcMUSUUYi26vahCDaJpar7HqsFG+KTbZ1qbEZuxkNlsIxhAoldkmM9/smX0Smk1M9XoDJ
+	HF5JRxcFgxTUOhSNbRg8licJ5501mJiasSFk5waCRbOLZDAlph4XHS8hqeHy1X0BxuyaaD
+	+aeOB/Dz78lom/9HfX7l/Psq7z2/n6yI4eKzdfzTL/YGvPdyeSnsn5U2wFUB0oTUkGJi1K
+	jrYttMa1avwOAUTSRVSHSwRV0GNrQsiiiYk+otgkpVLmJ4rwPcUC/ChHXgNRuA==
 From: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
-Date: Tue, 15 Dec 2026 10:49:56 +0100
-Subject: [PATCH net-next v3 01/10] dt-bindings: pse-pd: ti,tps23881: Add
- VDD and VPWR regulator supply
+Date: Tue, 15 Dec 2026 10:49:57 +0100
+Subject: [PATCH net-next v3 02/10] net: pse-pd: Add a voltage check to
+ avoid integer overflow
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-feat_tps23861-v3-1-a6c9edeaf9e8@bootlin.com>
+Message-Id: <20261215-feat_tps23861-v3-2-a6c9edeaf9e8@bootlin.com>
 References: <20261215-feat_tps23861-v3-0-a6c9edeaf9e8@bootlin.com>
 In-Reply-To: <20261215-feat_tps23861-v3-0-a6c9edeaf9e8@bootlin.com>
 To: Oleksij Rempel <o.rempel@pengutronix.de>, 
@@ -80,72 +80,80 @@ Cc: roman@damex.org, maxime.chevallier@bootlin.com,
  linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com, 
  devicetree@vger.kernel.org, 
  "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>, 
- Conor Dooley <conor.dooley@microchip.com>
+ Netdev Sashiko <netdev-bot+sashiko@kernel.org>
 X-Mailer: b4 0.16.1-dev-17221
 X-Last-TLS-Session-Version: TLSv1.3
 
-The TPS23881 takes a 3.3V power supply on VDD and a 54V supply on VPWR.
-Document the VDD and VPWR supply properties.
+The calculation of uA in pse_pi_get/set_current_limit() can overflow an
+int if the power is at its maximum of 99900 mW and the voltage is below
+46.5 mV. As the PoE standard specifies the operating voltage to be
+between 44 V and 57 V, this overflow is highly theoretical. Let's still
+fix it in the code to avoid such an issue.
 
+Reported-by: Netdev Sashiko <netdev-bot+sashiko@kernel.org>
+Link: https://lore.kernel.org/all/179686506770.3148.2838849342671972061@kernel.org/
 Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
 ---
-Change in v2:
-- Extend the vpwr supply description
-- Modify the vpwr supply devicetree example.
----
- .../devicetree/bindings/net/pse-pd/ti,tps23881.yaml     | 17 +++++++++++++++--
- 1 file changed, 15 insertions(+), 2 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
-index 0b3803f647b7b..0c7427335c988 100644
---- a/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
-+++ b/Documentation/devicetree/bindings/net/pse-pd/ti,tps23881.yaml
-@@ -30,6 +30,18 @@ properties:
-   reset-gpios:
-     maxItems: 1
+Changes in v3:
+- New patch
+---
+ drivers/net/pse-pd/pse_core.c | 14 ++++++++++++++
+ include/linux/pse-pd/pse.h    |  2 ++
+ 2 files changed, 16 insertions(+)
+
+diff --git a/drivers/net/pse-pd/pse_core.c b/drivers/net/pse-pd/pse_core.c
+index ae31175921a07..515a0e0026cb9 100644
+--- a/drivers/net/pse-pd/pse_core.c
++++ b/drivers/net/pse-pd/pse_core.c
+@@ -785,6 +785,11 @@ static int pse_pi_get_current_limit(struct regulator_dev *rdev)
+ 	}
+ 	if (ret < 0)
+ 		goto out;
++	if (ret < MIN_PI_UV) {
++		dev_err(pcdev->dev, "Voltage too low\n");
++		ret = -ERANGE;
++		goto out;
++	}
+ 	uV = ret;
  
-+  vdd-supply:
-+    description: Regulator that provides 3.3V VDD power supply.
-+
-+  vpwr-supply:
-+    description: |
-+      Regulator that provides 54V VPWR power supply. This supply powers
-+      the controller and is also the source of the power delivered to the
-+      PSE PIs, therefore the vpwr-supply property of the PIs references
-+      the same regulator. This is why the same vpwr naming is used.
-+      Describe the supply both at the controller and PSE PI levels to
-+      keep the power topology explicit.
-+
-   channels:
-     description: |
-       Defines the 8 physical delivery channels on the controller that can
-@@ -83,6 +95,7 @@ examples:
-         reg = <0x20>;
-         interrupts = <8 IRQ_TYPE_LEVEL_HIGH>;
-         interrupt-parent = <&gpiog>;
-+        vpwr-supply = <&vpwr>;
+ 	tmp_64 = mW;
+@@ -822,6 +827,11 @@ static int pse_pi_set_current_limit(struct regulator_dev *rdev, int min_uA,
+ 	}
+ 	if (ret < 0)
+ 		goto out;
++	if (ret < MIN_PI_UV) {
++		dev_err(pcdev->dev, "Voltage too low\n");
++		ret = -ERANGE;
++		goto out;
++	}
  
-         channels {
-           #address-cells = <1>;
-@@ -111,7 +124,7 @@ examples:
-             pairset-names = "alternative-a", "alternative-b";
-             pairsets = <&phys0>, <&phys1>;
-             polarity-supported = "MDI", "S";
--            vpwr-supply = <&vpwr1>;
-+            vpwr-supply = <&vpwr>;
-           };
+ 	tmp_64 = ret;
+ 	tmp_64 *= max_uA;
+@@ -1976,6 +1986,10 @@ int pse_ethtool_set_pw_limit(struct pse_control *psec,
+ 			       "Error reading PSE voltage");
+ 		return ret;
+ 	}
++	if (ret < MIN_PI_UV) {
++		NL_SET_ERR_MSG(extack, "Voltage too low");
++		return -ERANGE;
++	}
+ 	uV = ret;
  
-           pse_pi1: pse-pi@1 {
-@@ -120,7 +133,7 @@ examples:
-             pairset-names = "alternative-a";
-             pairsets = <&phys2>;
-             polarity-supported = "MDI";
--            vpwr-supply = <&vpwr2>;
-+            vpwr-supply = <&vpwr>;
-           };
-         };
-       };
+ 	tmp_64 = pw_limit;
+diff --git a/include/linux/pse-pd/pse.h b/include/linux/pse-pd/pse.h
+index 17738ffcd224f..c0c83b5b0873f 100644
+--- a/include/linux/pse-pd/pse.h
++++ b/include/linux/pse-pd/pse.h
+@@ -16,6 +16,8 @@
+ #define MAX_PI_CURRENT 1920000
+ /* Maximum power in mW according to IEEE 802.3-2022 Table 145-16 */
+ #define MAX_PI_PW 99900
++/* Minimum voltage in uV according to IEEE 802.3-2022 Table 33-11 */
++#define MIN_PI_UV 44000000
+ 
+ struct net_device;
+ struct phy_device;
 
 -- 
 2.43.0
