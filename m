@@ -1,20 +1,20 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.3
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.119
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797301515;
-	b=ukct5uyTDCWEMtAG+tKCr9E5FAH1kPhnqAycaj7VVzN3IvhroDhMIK49foWmYELA3uNB
-	 Apf5XxR0cv1RS04QV/2goT6cQoAatxMABV9phaHX+k5UFhbP3GkF3YW/znIzyxENk9zr9
-	 xrkvc+/LYUGk4KyM3xarZL5aRBwKn9VK212HpNYKVWAm+6cRdGrwli0E6MexueVtUPst2
-	 wIACflP5DmbBhjqyTUa8XHb1K1VUBdu3sYyOzjf6TCiEjxCVYx6H7d4O66nRm6JQ0nYtJ
-	 b8B09SMbWkJ4V5mRQM8hNAAbYJcM/4GQeE0tf4w1EF12/Nv/KVhphnBFUTqzYWZXxUA==
+	t=1797301648;
+	b=nTDFuSV9v8rMshQeNCRwToTt5gtr0VepCX7B1LCg/9M7cWDP/XOpkuJMYB25eu4592Ck
+	 /ZlUHERbneUkBNogyjd9HOfCD4NtueUNwRCbWej3BQ1vk0zBFX0rEotGLcEdRs7pPN+xB
+	 R6M7LSIErrGt/rzcq0T7d8xBVfbziHac8xsBOTfQ9xgsSjzKyb9pHYiexRW/Eb4BB73AP
+	 nNSfA6t6ULBNt6qGKjD4Mri4J2BHdHcOj6pkg32eKXY+wJ8QNUJPvcC8OVgl1lUOFi0en
+	 9EAt+6k2sBRifEHJqMzDwh2jyEoE4UE6SB48qVXLau0l/jk4uDjPAV8w7pVI0htvdUQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797301515;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 Content-Transfer-Encoding:Content-Type:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797301648;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
 	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
 	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
 	 X-MS-Exchange-CrossTenant-Network-Message-Id:
@@ -24,102 +24,75 @@ ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
 	 X-MS-Exchange-CrossTenant-UserPrincipalName:
 	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=YuxcWYr4hPt/N6l2YDlYjSmNEkrD/zgX/EjojgxIa/g=;
-	b=ZQAZrjqlwNqcCbWMIBnoHuLO64PsABjPkjKXzGz1EzaqGhHgT9IwKYZN1kcoxh7ObUdH
-	 6oQcFdT2cVJCyX2PkSylZTB2qa+Y7A9b5/WAjOwqElmL5RVwvMKjDIax/8uRBisSZg27B
-	 eOZEkc+fFiDxGQNA1MDBbzRaj5jLqHr3j5VQ5aSFxDunKyw01nWD0RYrw5xqLuzqjkjWB
-	 8Jv0nKpc3PJnfSe0iMm/bWpf9DzVwrJahA5Bh+yW3woaaRQqXzddJLZStkvf6Jav1zHp9
-	 rbS9l2l6AK3gX4kc0yTzDBKS9L/0eoo8aYUG70Y5TxJEnQ/381Kp6geR0l6sxuhqKFQ==
+	bh=5QBavyBb8uuAr1iVzIDn2EKbZGxcGL8jhSIi7zmxiAs=;
+	b=1lOoPB73DO9u1YwfVIzDDjnMTKHHF3IoXi8X7g8G6OQscRnEkZqhA+ehEH1+LIJobYPq
+	 xmZytE8BKPoFg0MBAyvhd/XuMcRTsbK4OwaA53A/H31mmDFAGz+dPPm13lwdZPN/n2ZRV
+	 rkiKW91wMObBLBo/M1VLvWfz0ZCMNt0poKiJ4s8nu4yvIxR1CmJEZYY3TNwtQTUGaoaT/
+	 sci6yxUwWEfxB3MAbbnau/C+b85SbdYkalAHiETlXRj18mClRUfWsyk5ks0ukxELI/yT1
+	 SXTIxFiGbqzmiXC6SLosbAXuKxaI83KtYXxrpPJbIs0zaDxsbejMVjhaaIaPtwPq32g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cSz9rXNV;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.3
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010003.outbound.protection.outlook.com [52.101.56.3])
+	dmarc=pass header.from=amlogic.com;
+	spf=pass smtp.mailfrom=amlogic.com;
+	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=rbAGxLiU;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.44.119
+Received: from SEYPR02CU001.outbound.protection.outlook.com (mail-koreacentralazon11023119.outbound.protection.outlook.com [40.107.44.119])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49FA260A260E;
-	Tue, 15 Dec 2026 02:25:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49FA260A260E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99F9E606A690;
+	Tue, 15 Dec 2026 02:27:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99F9E606A690
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=cSz9rXNV
+	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=rbAGxLiU
 ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=kefe5RpdkShg71dvhxJn9KxhmqORite3PJORevNhfmOeiwlTuIF/2F9X5/f4d8MnHsRd7xad8SQsjRCAy8Ya8FgE6BK1yKYHaeOEqKo6/zqZBGn424nX4D4+aXA9GrVjNTbYfb2D+UyhQtfjcoP5EqiuWuYiiayZ2ieUdgyym2sNbwWIEmlCwLDOqe0te2B2paJpYMj10PBNNjQbHSFnugqD6nE5vbUys7JFgVyYprKn+wESSL01zQFp/lrbpdjzjHKXCVVoB7+alhJEb9HdyUqLcFnJMs/MA8wiC+9wIpbL7M/3qD+9KvH15QcoiFL9D8ZgC1df7xaReK5X/GNjHw==
+ b=ff3tSOkFIgIWmtCz379WiA05FriTo1pJAARe4Z1Te903ErNG2kxqzBfPOPWYUwKU1Z423VHDUQ7vV0vvcVPigi5tNowDgrQWZ+ymTAgK5i+hBd9TJpTu35vZt+Ug4+qYEp6zoXjrQOcPBo3jDUUqzdzX2jssIZ87bwmU4EYJbLYxH4QS3UzfwGuKLPOd2ji3t8+eygLNA7iJcBpYun2FZ/MEF95aBNYj99AykSQyylbV7vKmdJADB8p1PtAvfdes74UjIMQfPawzGOpmXR27s2ULT8w/O1hy3Kx7N2PrRFzmadfF+eKYCMEgG6YT/Y0tsBgq/vMMoPenT7/4bqA2Fw==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
  s=arcselector10001;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=YuxcWYr4hPt/N6l2YDlYjSmNEkrD/zgX/EjojgxIa/g=;
- b=ThhC6jehs9hcSNyp+xs/BZovElb9yW2Cg4B8nc5Uoinp8txpxJoboJxc2+u7OBJ8TRqVSHOd3WskCfjQ9gn06pIEJl8LzDR3T9sh6YUcJ9954XEqj6JlNs9IiFpZ7VMYdGXl9vdlFkZMXpWQH//zLm+IS4+qvUn3+wW+iNCbAAeXmAoAS7AMzMN7gadPDXx6zEwUaJJPRyzVZ75p78iKhzujg9coPGH7+GHfaLUot3K/Y0UbrG95cGskOhFTFm5L54lJnSAlatY/8QUtTzBzr2tUdsaeZs/kmw8TXwf0n88AdaRMPQEI5bJN3Gk2bEO3M9BGFl+5kPwae/hs/6EkzA==
+ bh=5QBavyBb8uuAr1iVzIDn2EKbZGxcGL8jhSIi7zmxiAs=;
+ b=qEcKZHVhwrOjfEljd8aORVgZCJA7MMU0iy314dE5lG4+4mwlmnJb3S1/kdvGU4qXmJxPERxHcaSKgej6060WiRkKdmu17T4vQgcuJOVQ2rL1ELKmvw+7r1MnIJjnFR9xn/Nn+qbxHbpUl2HgmZHygDMrY7N5YDr3mt9g3raYGBrDNbwqk95OEcATvpUr70L8sChq8FKLWCRKWghX24RvwTW/TNWQTkwXjE5aPEWVwG7VR8l+9w2RzaC5DSUCVc6om8KWEvyuh31ye+uiyrALiMigVWQvY3yI+D9EkCbAy6a3UrTYUszok8D7pm49udhdPuW3145sg7HXf5uDaWr1Lg==
 ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
+ smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
+ dkim=pass header.d=amlogic.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
+ s=selector1;
  h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=YuxcWYr4hPt/N6l2YDlYjSmNEkrD/zgX/EjojgxIa/g=;
- b=cSz9rXNVKTok1O8K99gFTIPH/URcLVKUc830SgVWsol6zCVYWtWXeG3wbj/mtXbu2VDTL9D2sJ+tBtUra0UzCKqPSHUg454DW2I7nqLwrqHPxi7h+xTMh7QEBfZ+uIpaTsusPEicsjrcaPJ1+MRJ2Xj/OfhYPtBI5DANQxfWb8v72ULEYbUecOh8UsDAEkTBVSwe6s/uqeENFHa6LNIjrbq7yXDrdMPTZNAmn0TGtS9o/obnDDLIctdYLotX2QEYyNot+idShVjgVO0xlhVtTE5ONYz9wql6Rwk6dBkZHSnUVZxR4BNCVsFnIWQ0SQfxr3Q6eUYIdg/CS5JqTpiwhg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from SN6PR12MB2814.namprd12.prod.outlook.com (2603:10b6:805:72::33)
- by SJ2PR12MB9005.namprd12.prod.outlook.com (2603:10b6:a03:53d::10) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
- 2026 02:25:02 +0000
-Received: from SN6PR12MB2814.namprd12.prod.outlook.com
- ([fe80::9a18:413c:9702:8f59]) by SN6PR12MB2814.namprd12.prod.outlook.com
- ([fe80::9a18:413c:9702:8f59%5]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 02:25:02 +0000
-From: Yury Norov <ynorov@nvidia.com>
-To: Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>
-Cc: Yury Norov <ynorov@nvidia.com>,
-	Yury Norov <yury.norov@gmail.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Andrea Righi <arighi@nvidia.com>,
-	Ben Segall <bsegall@google.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Ilya Leoshkevich <iii@linux.ibm.com>,
-	Johan Hovold <johan@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	Maxim Kuvyrkov <maxim.kuvyrkov@grdncc.com>,
-	Mel Gorman <mgorman@suse.de>,
-	Mete Durlu <meted@linux.ibm.com>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Rasmus Villemoes <linux@rasmusvillemoes.dk>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Sven Schnelle <svens@linux.ibm.com>,
-	Valentin Schneider <vschneid@redhat.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	linux-kernel@vger.kernel.org,
-	linux-doc@vger.kernel.org,
-	driver-core@lists.linux.dev,
-	linux-s390@vger.kernel.org,
-	sashiko-bot@kernel.org
-Subject: [PATCH v2 6/6] virt: steal_governor: warn on invalid preferred CPU masks
-Date: Mon, 14 Dec 2026 21:24:48 -0500
-Message-ID: <20261215022449.1757605-7-ynorov@nvidia.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215022449.1757605-1-ynorov@nvidia.com>
-References: <20261215022449.1757605-1-ynorov@nvidia.com>
+ bh=5QBavyBb8uuAr1iVzIDn2EKbZGxcGL8jhSIi7zmxiAs=;
+ b=rbAGxLiUXBatrcbziwZjxSwoyZBy05xDN9WLJEL6IOOeI2yieXcmEk1hRbxhDX4dacyJL0WCpZoW2DKdTpa9/CG1REZhR2gkvsMkwWmjx7jKorf7ewbaaMz2l+/0fcU9motDaSoO8tE7BQ+B8DitTYrNdGL8DLJuoifp4pytVcuAnn7hFgt0d51p+8krshjsqQ7rBG3NPtCchG+AxynqJi8zqo2x1WzC3VmYEH//UYXtncLuOffVUAa8WA23KAuyRXQ+Tl/KscpEsckX8qSjWgBxKTEs7gobTwORVo8bZYHlNSfdtK42KojqH7EE9NfswyaEgdVn0ihvAClJ8urKfQ==
+Received: from KL1PR03MB5778.apcprd03.prod.outlook.com (2603:1096:820:6d::13)
+ by SEZPR03MB8124.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 02:27:19 +0000
+Received: from KL1PR03MB5778.apcprd03.prod.outlook.com
+ ([fe80::e1e:5c95:a889:828e]) by KL1PR03MB5778.apcprd03.prod.outlook.com
+ ([fe80::e1e:5c95:a889:828e%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 02:27:19 +0000
+Message-ID: <86775261-ba4f-4583-b046-412cb1b5480f@amlogic.com>
+Date: Tue, 15 Dec 2026 10:27:14 +0800
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/3] opp: Use the first clock for multi-clock frequency
+ lookup
+To: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+ Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
+ Stephen Boyd <sboyd@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
+ Viresh Kumar <viresh.kumar@linaro.org>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+References: <20261210-opp_core-v2-0-ee08f482ac24@amlogic.com>
+ <20261210-opp_core-v2-1-ee08f482ac24@amlogic.com>
+ <def3cb80-7bfc-4011-96ac-ea1bf2239582@oss.qualcomm.com>
+ <f6b8951e-3629-4a5a-9141-91b2a7a67c3c@amlogic.com>
+ <dabaa604-5375-43a5-add4-3f66c2d5b6ee@oss.qualcomm.com>
+ <c80baa1b-362d-4617-8a23-1e39204c7430@amlogic.com>
+ <3c628151-b794-4077-9ff5-20f9f121b611@oss.qualcomm.com>
+From: Chuan Liu <chuan.liu@amlogic.com>
+In-Reply-To: <3c628151-b794-4077-9ff5-20f9f121b611@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: MN2PR05CA0060.namprd05.prod.outlook.com
- (2603:10b6:208:236::29) To SN6PR12MB2814.namprd12.prod.outlook.com
- (2603:10b6:805:72::33)
+X-ClientProxiedBy: TP0P295CA0017.TWNP295.PROD.OUTLOOK.COM
+ (2603:1096:910:5::11) To KL1PR03MB5778.apcprd03.prod.outlook.com
+ (2603:1096:820:6d::13)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -129,106 +102,311 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-TrafficTypeDiagnostic: KL1PR03MB5778:EE_|SEZPR03MB8124:EE_
 X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN6PR12MB2814:EE_|SJ2PR12MB9005:EE_
-X-MS-Office365-Filtering-Correlation-Id: a8c20f8a-4327-4d80-0c80-08df5a529fa6
+client-request-id: beaf8147-bd20-45d4-81b3-26251b4fbcda
+request-id: 5fa0e971-fd30-4581-3844-08df5a52f101
 X-MS-Exchange-SenderADCheck: 1
 X-MS-Exchange-AntiSpam-Relay: 0
 X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|10070799003|7416014|376014|22082099003|18002099003|10067099003|261021121427099003|261022075727099003|261026140227099003|261028144727099003|261021123027099003|261026121527099003|261022105027099003|261102123227099003|261009223027099003|11063799006|56012099006;
+	BCL:0;ARA:13230040|366016|376014|1800799024|56012099006|11063799006|4143699003|6133799003|261009223027099003|22082099003|18002099003|261026121527099003|261021121427099003|261102123227099003|261102130727099003|261022075727099003|261028144727099003|261021123027099003|261026140227099003|261022105027099003|10067099003;
 X-Microsoft-Antispam-Message-Info:
-	zC59m89zpFtbtOFk5LicBwPos95c5+/buw412bFz1XDgPYJe7V11/ojMsZM5OrNIew8/2ukGbinMIPUk8TCEi/y2G/bY0qqbBWLN2qQBWUe5LVxebkrCGqmMVRmXIMdeWU3RKc51nyoSBiDzdLo4nLP8Dwv895dajoNgph/o6vSINp9VaLDlzA9GRAs7h3KLw2qsVvf0zNK3RRdCiwR+Rx7seoNgw1baq2THxMD43FIsR4F6lKiC7dRAx+ek+4tBbKBn0SazQ+XB0I8fib/4/AYLiEoQyav8PeFeUft7LrHJsfRgUa0kvUbQKvUoJbsN2NqVIbPxedcC5x6VNLwEB0DzobIc3zvYTqOAp4LgSdo437kYe3K4IsBtGvYd7+FSnSx0C1BYA3oho90T6HO0rc5zttL1DO5zFbr7Dm5l2h+x7g0zXcr2fFz8euT/Eb3O4zXVmpaoujHB3Yy9ViY54xXXJrGwRVFWugFcQS7b8CPkGxaFcAw0UQrD6lnTv7QMJ+l0yKD3WcPkg7Vlf2pWPWa30eMmTbjN+kPLHv0yh5t/LyILPjfIu2zgsscmzoZkX2FuEXPw/2vQLOM7X8fhsw+mSNDjg1XfOXTzSYVkFciq3/0wm7AqyS2yvKKjGRhsly6QtE3Pnse2+VHJUDXRGnhg6szYxI94lotBPI2Y/QI=
+	Ss6HMHt7tS8HMG0VJVI0KUYjOZCW1LkfjPzKP6rgJeZZlMFJdZvqLBIUdVL7vBAq6HtbwpZ8eqFaUqosYDH1UXK/x53SshdHT1fT8ebiMvVCmMJ9Vd939n4soJologyb+Z5n4tuT2OPPo1vwe57wkWcIjXauL2mb+X8vz7lDkhzETdIaDZ8p/A5eOnSryXEBBNRe71mCe8YmpnYdJw4lYeP5aF8gilOaXEcAPg2+wtmmSb+6+qNjJDXWfVXFv/cffXDtEx64JRtfl2JUik/ay7ZoncBSVFbot5DXK9yWRCFpv/SNsoMR6PfUPAzPQy+Znj+d/lvqZQsRvbe0bGEpnB0JlK/wYXIyl7xSZo9o0YkEaEr6YU7RlANIbuZhsYkMyiaLxDiLTymp3YtPLfXWqoONRXB6U2oUjk1y5ZRsPqpkn/y7Ny8e3uPhzAxnW0h5PrY6N41CqiCJJc6TQiV8xgJd2SrAznRS5CpgJEduT+YUQAouuutGt7I01zK0LcedOgqWcqTATGUH30Z3dUH4Sd/xE84ExEWmQmTWYFmmBMT7cCN+x7wWDeIWSXoJjTtpSuXcmpaxQCsYgWr2vUeamdKLWBfX4983qx1W7pemFz0=
 X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN6PR12MB2814.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(10070799003)(7416014)(376014)(22082099003)(18002099003)(10067099003)(261021121427099003)(261022075727099003)(261026140227099003)(261028144727099003)(261021123027099003)(261026121527099003)(261022105027099003)(261102123227099003)(261009223027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(376014)(1800799024)(56012099006)(11063799006)(4143699003)(6133799003)(261009223027099003)(22082099003)(18002099003)(261026121527099003)(261021121427099003)(261102123227099003)(261102130727099003)(261022075727099003)(261028144727099003)(261021123027099003)(261026140227099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1102;
 X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
 X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?uXWrBggRpR1j82+VTJmbq+r6bJ2Qo34ohwauPU4W14Nc/GMqImlCAClyKJij?=
- =?us-ascii?Q?BMwkPW+E/AjyYqVwYZuIv4SPUorC4G3OoUMeV0YoOQ9dk/Tn084wLNH3iFNs?=
- =?us-ascii?Q?Yi/VerykrOYLQZo+W3wVse4g3qDsV7uIxhqDcD6Ab70MQLvfeNSz8r1u3PWJ?=
- =?us-ascii?Q?2EM1W0ELGb7of+mcEWHyWT3m1vwUI5QLlz/N6TqtBA/G2G/eIW0RT6UuK3dF?=
- =?us-ascii?Q?RRK32Birw4uHpnag/pdulJA0f0+6hyoMkDLqrOJlxmkKyHlqRQd0pixlQ1vZ?=
- =?us-ascii?Q?wyaIXh/dGdrMBnL18nG9nOS6y7moNM3MbIqlmlS4sZRqqcMRCXcbAWYP69Pu?=
- =?us-ascii?Q?X4h95w/rktT1cbVgh8yjt+GFacslGmOtokVygGFychqdDBh+H2FN2N5LwQBR?=
- =?us-ascii?Q?AErYkhvfailXQQ7feG/ZLwG/Shlm0JD1D6HHUnrBRU344afZD9bVVphHQcaj?=
- =?us-ascii?Q?H5AKIemiuyQgc99j6Q1wiNLBkoF7s6DhAG2dIUWz5GU7VQC7+kPrqDr3X57w?=
- =?us-ascii?Q?jbZDa6Au1q9rDAsjV9IpXT2H7cbP9PZb2trV6x7AhqvUs+bPxFEcSuvZ89zk?=
- =?us-ascii?Q?qe7lj98PU/j7sxnc2RgloIiIy21UWrbhcGQLLY+AuYcD2K07lGfQ7PG8IfK2?=
- =?us-ascii?Q?3djRS8+BxqNli0hMMRRqOOxEJBCrMF5wD/zHmCNNaPd383CQMHp5mbFI65ll?=
- =?us-ascii?Q?scBSqhCFmNi0Y8UI0nKIHUObhEnNEsT5oKjzS42wsW6/qf+0H6KFrOLBKGfj?=
- =?us-ascii?Q?Mdv5SvV5v5i/+8cKm26gcvGkAfmQw5ewLRtpwOx3Fko728KKGEqiXxTG8OXR?=
- =?us-ascii?Q?fj4a+8TVLYOMLsuTRLwPKd7ALreOHTMZaNT9Rql5ulCmWtPZt1awe5Tjok2T?=
- =?us-ascii?Q?r9HqCSNFsbdcgJojd9He2bNcXpzCzYIHMuZrhoNAMBgOz1zssTeD0/LPvU/0?=
- =?us-ascii?Q?XFesdgxdk9cw8Om1/o3fcz9OLibY4Bc6dDEIXj6H3BTXjvUJF2TnuX3qs9/K?=
- =?us-ascii?Q?/CSu8ESu5K3Jif6QTGZsOFXay29wK+FpH0g3x55IO15HMzXdamd0XsGSubN+?=
- =?us-ascii?Q?At1bUO0h/pvfX48q/6orig1W9AmqVRlcpfLIyD1+vNdlXGB+f0xGhAcpcyPr?=
- =?us-ascii?Q?tAg83cmFeyHuYAbfNPH4tn4CeyQJzr08/MwrwAyLwqDH6JRa3KPWRnuqOBND?=
- =?us-ascii?Q?Oble4Q2h58kwlD8RihkX7CikxAt48ATuHT+yVv0J9JLQWb2sF6qGjppgxQiH?=
- =?us-ascii?Q?sSVPM8y6LVAt2ATUleNS7PtSZ+/C+0PJZdIOBVG8VFY8l2Hd72Lq/i2DTYHX?=
- =?us-ascii?Q?x4Y50l7X84nSOY9iWOmXIuHfSmzTKeZqE8DkDUCbvIOlyoFzNOSIHKrbBxCX?=
- =?us-ascii?Q?jKtYnoauX5uyUMiY1Cq5sClUKkz+ztJRdiMswgFSNfgyOo4dAuK8klkEkXZN?=
- =?us-ascii?Q?/Xj9ynVJsDoyWYerwaX5eNUNeuDhVD716iiQAvxt1x600Uwg1aSMznSWu6Rk?=
- =?us-ascii?Q?v8Nq6I9RwtUzHxor39avKAbMwZ5lm/LB25AHQnG33VOF/TdcYELR5Sbkrd/R?=
- =?us-ascii?Q?p97ihHJEJW5zgsWX7xJByaUjWP6AirEVcVSaAWlWImmsPfX15wIqTcvdEIhz?=
- =?us-ascii?Q?Gw7ESPttfVRiLjOEqp5/gYP0q/Jn8auKQx/Xn8JwVX3pGheP/1hUdAA73W0B?=
- =?us-ascii?Q?sAk106UYCYngwztg45MU5N+e2Ug9auDT58hoEwxJvItZpVXFF80VLFWFCIIx?=
- =?us-ascii?Q?/r9FMAHpW+99CM/1+pUU2Dkpr/CB9PKftcIDldBkbFNmJHzbYxjR?=
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a8c20f8a-4327-4d80-0c80-08df5a529fa6
-X-MS-Exchange-CrossTenant-AuthSource: SN6PR12MB2814.namprd12.prod.outlook.com
+	=?utf-8?B?RDQyTEJudlByT1VONWpjcGZySU5EOFFraGhPRHdXUkc4VmtVdzN0TVVuRFVX?=
+ =?utf-8?B?dnhBT1QzSWVZUk1WS1hYcnFBeGNaanVHZHl0UUdEMmR1Wm1zbVBHeDBvZnFi?=
+ =?utf-8?B?eDF3YkpGNUExZkpBdTE0SUJqeUxvQXNDZ0xNQTBXRXhJM0ZwV0RnOGRZMWlB?=
+ =?utf-8?B?dUFXTHRFeXdSWEVqMm1YUWxXVW9jcDVaTGdzaTZYUFR0TDZSZWxvOUZmbEgr?=
+ =?utf-8?B?NCtUb0UxMEo4TW1jc01qWFQ3eE9kZDlmSGtLRUZkMkYzRS90NmxVdkM5VnRS?=
+ =?utf-8?B?VGR3M0NOT3NPRjNWWXVnK2hUdXY0MEorNzZuSDhObzB1aWhJdDAyZ01XcW52?=
+ =?utf-8?B?WTJsemEzU0U5Z3dEbUlYWkRObkpTRDFDa0hNRlF0N3NKUHVpaEdqNGtweENV?=
+ =?utf-8?B?VnF3TUN3MnlIb05kRktCa1dOQ3VwRHNUd0RlOFdzejJtaUtDNDVYK0tTeDh4?=
+ =?utf-8?B?SWhuU3NzbTk5WGdVdjQ1eHFrTW56RjFDbTZrMGZDN0VFNDVSSDN2OVRpOUl0?=
+ =?utf-8?B?bjdMSHZvejd3aVBiSzU0a1F5NU5HTEpkc2hOV1gwd05lRXdRUmNucjBaS2pZ?=
+ =?utf-8?B?RDg0ZFNqdUthWkpPNUFQZTcvZXorcm0yMDAxWC8yazNtV1dLVlZrUW5pNlV6?=
+ =?utf-8?B?TWY3ZkRoM2Rqc2Fzejd2ekt1VzZFQ1BtZWtCbmN4NWI5Y1k1SGtZMFpQcEln?=
+ =?utf-8?B?TkYrTXlHdXozZS85djhONWhHU1NsMENiV3kxU1JMQStGZWk2alpzNTRuYkJT?=
+ =?utf-8?B?bTlmNklQSFpxZWdSVFpJV1hva0taZUlIMnBvUFd4N010bWhYWmxrdVlRRWVk?=
+ =?utf-8?B?OVVlNldmYWVKOHdlb3F2cGRVaEsvOE5oekpaUTZSSFlmTEV0blQ5ZHB4dER3?=
+ =?utf-8?B?eld6UHB5NXpNaGxzMFJsSnRpQXZQcngxdU45TUk5RTEzbW9CS1FSTm9nTVZS?=
+ =?utf-8?B?NFQxbUVjY1laVDZjMlV6WFV1OTNGMGxSSnc5R2RJcHZ0TEJjUVFyYkhia3Ro?=
+ =?utf-8?B?bGhENlU1RjVpcDRQd3pOVEcvbkxnVy90QXZsOGE5UjZNcFNRRXlvUjJDdll4?=
+ =?utf-8?B?WC9LUndJVUg1K0Fidk9WUlR2MmJ6Wjl0ZTErQU5NaWgrS0V5US9rdnVYV0lU?=
+ =?utf-8?B?K2pCdmwzWVA2aHRnSDlZbUlNQ0gwVjVLV3dEckNZNmJvbFdQY1hoSFlEN0M0?=
+ =?utf-8?B?THB1NncydlBSRGt2SlQxQmVyenIwOURmWUZ3RW5RUWZEOG1QOUw5WisxSkFs?=
+ =?utf-8?B?cUdJQmpTQW5wV1Y3bUhSQ3FMN0JjeUNTRjBqL0FvRmpiRzhtcFY1VWdQUkZM?=
+ =?utf-8?B?M01VdWxWMnBoS085OC9Ld2RPd2pwajhIeWNiUUhlZ2NJT1VIdy8rT3ExZ2hN?=
+ =?utf-8?B?cm5TVytXbDRJSXZleTgxMnA4bzBGcUVrS2lwOENUZGlKSHV3YWY2bzNqWUNt?=
+ =?utf-8?B?RG1SYmg2TEtOK1pSbjZVK0lNM2F0SG8vQzdwRmFrQkVscDgzaWN0U28xRU9U?=
+ =?utf-8?B?K0YyRW1tTm1kc0dVQ1FyN1BVQ2d2R29SZGVUTm84MXMrNno4bGRVNGJBeTBM?=
+ =?utf-8?B?NXFjSHJrM1FRa3VNdXJEQ0piOUZZODRRZVhhNzZVMGk3VTJUSFRkM04vcjRN?=
+ =?utf-8?B?UytwZmI5RDBOWXRpRDlROHRvVUZwZysrdUNmeDVzVFRoUTJUMTVnK0lkdGNC?=
+ =?utf-8?B?S2xXMzBFM1NRVE9jckdwcFlndHpDQlk1aDlsLzk3Z2hrbkRyMW9YaDBJVXJx?=
+ =?utf-8?B?NTZPM1VMMDViZmJ2emZYNCszNSs0Yk0zdW9zYTd5TW1nR0lid3lhc1orUzh2?=
+ =?utf-8?B?MFcvOGlyaWltbHpHSi9qTXhLc1hpMUE1L1luMGVIVHlYNURmYUcrS3d0MEt5?=
+ =?utf-8?B?RWlLckp4WXF4WmJpanZPZ1VYdHZERlU2eW1kVjFQSUV0WFpBUmQ5cW9Ma2Nr?=
+ =?utf-8?B?UW80bGhiWldqRDBvY2ppZWF2WStpaGc5MFZESEthMlNQejhuWTZjbUhva2po?=
+ =?utf-8?B?RkRVbTZHVEFJWURpNldDYUh5cWxEWXEwM2ZoSnpxRTlwRWlKRWRSVXQwRXc4?=
+ =?utf-8?B?Q1F5YVpCSlNzVUxZUzlqWFpFZXhKaHZTb3R2NzRLMWE1a2F3RDBEZ0ZjRC9F?=
+ =?utf-8?B?aWRkNEMxY1AvcDVjL3pSbjRiekpZc2NsbGt6Y0haYm56cVZQQ2t5RHhRSlV0?=
+ =?utf-8?B?b0piYjI4eWxXOGlSUTVMZHhteTJabDh3cUpQdlRVbGZOaDIrY0xCV0FnZDA0?=
+ =?utf-8?B?RmdCMjFsSEFOQUU1bU1xVVF1ejdPc0NUSytOZGNhTlRkWGV4bm9MK0I0UlBi?=
+ =?utf-8?B?QUpHeDIxSzZ3NFNaVCtxSFlzWDY2OHdUaU5CRHBBc2NaY3dTY3hTZz09?=
+X-OriginatorOrg: amlogic.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 5fa0e971-fd30-4581-3844-08df5a52f101
+X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB5778.apcprd03.prod.outlook.com
 X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 02:25:02.4024
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 02:27:19.2293
  (UTC)
 X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
 X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: H78VggDKMSmtkSmEPd8mTB9F5vONE8+WxExJcncXM129NYXHel6K6chXdqOe5kTTYiLjZt8YLjCt2fZJ71nPMQ==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB9005
+X-MS-Exchange-CrossTenant-UserPrincipalName: X5CRA/i1/yvn3LN7CrEBIiLqlN3kbjA8FMSzbKt7CcuFBY3MSjo2LrSYtW4HexQsHxa4aXKyIYZzO7wFZIx3gA==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SEZPR03MB8124
 
-CPU hotplug now restores the preferred mask when the last preferred
-CPU goes offline, and the governor holds cpus_read_lock() throughout
-the sampling loop.
+Hi Zhongqiu,
 
-An empty preferred mask or one containing inactive CPUs therefore
-indicates a bug. Warn once per detection and restore the preferred
-mask to the active mask.
+Thanks for the review.
 
-Drop the redundant cpumask_last() bounds check in
-decrease_preferred_cpus(). The preceding housekeeping CPU lookup
-already guarantees that the preferred mask is nonempty.
+On 12/14/2026 9:01 PM, Zhongqiu Han wrote:
+> [ EXTERNAL EMAIL ]
+> 
+> On 12/11/2026 5:16 PM, Chuan Liu wrote:
+>> Hi Zhongqiu,
+>>
+>> On 12/11/2026 4:48 PM, Zhongqiu Han wrote:
+>>> [ EXTERNAL EMAIL ]
+>>>
+>>> On 12/11/2026 4:27 PM, Chuan Liu wrote:
+>>>> Hi Zhongqiu,
+>>>>
+>>>> On 12/11/2026 3:34 PM, Zhongqiu Han wrote:
+>>>>> [你通常不会收到来自 zhongqiu.han@oss.qualcomm.com 的电子邮件。请访问
+>>>>> https://aka.ms/LearnAboutSenderIdentification，以了解这一点为什么很
+>>>>> 重要]
+>>>>>
+>>>>> [ EXTERNAL EMAIL ]
+>>>>>
+>>>>> Hi Chuan,
+>>>>>
+>>>>> On 12/10/2026 11:00 PM, Chuan Liu via B4 Relay wrote:
+>>>>>> From: Chuan Liu <chuan.liu@amlogic.com>
+>>>>>>
+>>>>>> The OPP core supports configuring multiple clocks through the
+>>>>>> config_clks callback. However, frequency-based OPP lookup and
+>>>>>> initial current OPP detection still assume a single clock in
+>>>>>> some paths.
+>>>>>>
+>>>>>> For multi-clock OPP tables, use the first clock as the primary
+>>>>>> clock for frequency-based OPP lookup. Keep the single-clock-specific
+>>>>>> helpers unchanged, and use indexed lookup for initial current OPP
+>>>>>> detection.
+>>>>>>
+>>>>>> Also allow dev_pm_opp_find_freq_ceil() to use clock index 0.
+>>>>>> This is needed by users such as CPUFreq table initialization
+>>>>>> and Energy Model registration, which use this API without an
+>>>>>> explicit clock index.
+>>>>>>
+>>>>>> The primary clock is used only to identify the target OPP.
+>>>>>> The OPP configuration callback remains responsible for applying
+>>>>>> all clocks associated with the selected OPP.
+>>>>>>
+>>>>>> Signed-off-by: Chuan Liu <chuan.liu@amlogic.com>
+>>>>>> ---
+>>>>>>   drivers/opp/core.c | 18 +++++++++++++++---
+>>>>>>   drivers/opp/opp.h  |  3 ++-
+>>>>>>   2 files changed, 17 insertions(+), 4 deletions(-)
+>>>>>>
+>>>>>> diff --git a/drivers/opp/core.c b/drivers/opp/core.c
+>>>>>> index 4ccce7b6afcb..69a872522da4 100644
+>>>>>> --- a/drivers/opp/core.c
+>>>>>> +++ b/drivers/opp/core.c
+>>>>>> @@ -769,13 +769,22 @@ static noinline struct dev_pm_opp
+>>>>>> *_find_freq_ceil(struct opp_table *opp_table,
+>>>>>>                                       assert_single_clk);
+>>>>>>   }
+>>>>>>
+>>>>>> +static noinline struct dev_pm_opp *
+>>>>>> +_find_freq_ceil_indexed(struct opp_table *opp_table, unsigned long
+>>>>>> *freq,
+>>>>>> +                     u32 index)
+>>>>>> +{
+>>>>>> +     return _opp_table_find_key_ceil(opp_table, freq, index, true,
+>>>>>> _read_freq,
+>>>>>> +                                     assert_clk_index);
+>>>>>> +}
+>>>>>> +
+>>>>>>   /**
+>>>>>>    * dev_pm_opp_find_freq_ceil() - Search for an rounded ceil freq
+>>>>>>    * @dev:    device for which we do this operation
+>>>>>>    * @freq:   Start frequency
+>>>>>>    *
+>>>>>>    * Search for the matching ceil *available* OPP from a starting 
+>>>>>> freq
+>>>>>> - * for a device.
+>>>>>> + * for a device. For multi-clock OPP tables, the primary clock is
+>>>>>> used
+>>>>>> + * for frequency-based lookup.
+>>>>>>    *
+>>>>>>    * Return: matching *opp and refreshes *freq accordingly, else
+>>>>>> returns
+>>>>>>    * ERR_PTR in case of error and should be handled using IS_ERR.
+>>>>>> Error return
+>>>>>> @@ -790,7 +799,7 @@ static noinline struct dev_pm_opp
+>>>>>> *_find_freq_ceil(struct opp_table *opp_table,
+>>>>>>   struct dev_pm_opp *dev_pm_opp_find_freq_ceil(struct device *dev,
+>>>>>>                                            unsigned long *freq)
+>>>>>>   {
+>>>>>> -     return _find_key_ceil(dev, freq, 0, true, _read_freq,
+>>>>>> assert_single_clk);
+>>>>>> +     return _find_key_ceil(dev, freq, 0, true, _read_freq,
+>>>>>> assert_clk_index);
+>>>>>
+>>>>> With only this patch applied, a platform that sets up a multi-clock 
+>>>>> CPU
+>>>>> table via dev_pm_opp_set_config() now gets past cpufreq-dt probe, but
+>>>>> set_target() still calls dev_pm_opp_set_rate(), which passes ERR_PTR(
+>>>>> ENODEV) to clk_round_rate() and then oops, until patch 3/3 switches
+>>>>> set_target() to dev_pm_opp_set_opp() for such tables.
+>>>>
+>>>> Are you suggesting that replacing assert_single_clk() with
+>>>> assert_clk_index() could trigger the oops related to clk_round_rate()?
+>>>
+>>> Yes, but only if this patch is applied first, alone. Probe would
+>>> succeed, but the existing set_target() -> dev_pm_opp_set_rate() path
+>>> would then oops until patch 3/3 is applied, right?
+>>
+>> Not exactly. The oops is not caused by replacing assert_single_clk()
+>> with assert_clk_index().
+>>
+>> Even without this patch, calling set_target() -> dev_pm_opp_set_rate()
+>> for a multi-clock OPP table would hit the same issue. The root cause is
+>> that opp_table->clk is not initialized for multi-clock tables; their
+>> clock handles are stored in opp_table->clks instead. However,
+>> dev_pm_opp_set_rate() still relies on opp_table->clk and eventually
+>> passes the error pointer to clk_round_rate().
+>>
+> 
+> Agreed, the root cause is in dev_pm_opp_set_rate(): it passes
+> opp_table->clk to clk_round_rate() before its own assert_single_clk()
+> check in _find_freq_ceil().
+> 
+> But without this patch that path can't be reached, because cpufreq-dt
+> fails cleanly in probe (dev_pm_opp_init_cpufreq_table() ->
+> dev_pm_opp_find_freq_ceil() -> assert_single_clk()), right?
 
-Signed-off-by: Yury Norov <ynorov@nvidia.com>
----
- drivers/virt/steal_governor.c | 10 +++-------
- 1 file changed, 3 insertions(+), 7 deletions(-)
+Yes, right.
 
-diff --git a/drivers/virt/steal_governor.c b/drivers/virt/steal_governor.c
-index 3d35b242c863..34a91121a2e1 100644
---- a/drivers/virt/steal_governor.c
-+++ b/drivers/virt/steal_governor.c
-@@ -151,8 +151,6 @@ static void decrease_preferred_cpus(void)
- 	/* Always leave first housekeeping core as preferred. */
- 	first_hk_core = topology_sibling_cpumask(cpu);
- 	cpu = cpumask_last(cpu_preferred_mask);
--	if (cpu >= nr_cpu_ids)
--		return;
- 
- 	/* Find the last CPU which doesn't belong to that first hk_core. */
- 	if (!cpumask_test_cpu(cpu, first_hk_core)) {
-@@ -252,11 +250,9 @@ static void steal_governor_loop(struct work_struct *work)
- 		decrease_preferred_cpus();
- 	else if (steal_ratio <= sg_ctx.low_threshold)
- 		increase_preferred_cpus();
--	/*
--	 * else: steal ratio is within bounds. Still do design checks so that
--	 * module restores to active if CPU hotplug breaks those assumptions.
--	 */
--	if (!preferred_cpus_valid()) {
-+
-+	/* The preferred mask must always be a nonempty subset of active CPUs. */
-+	if (WARN_ON(!preferred_cpus_valid())) {
- 		reset_preferred_cpumask();
- 		return;
- 	}
+> 
+> So how about reordering the series so that this patch comes last,
+> i.e. the current 2/3 becomes 1/3, 3/3 becomes 2/3, and this patch
+> becomes 3/3?
+
+OK, makes sense. I'll follow this order for the next version.
+
+> 
+> 
+>>>
+>>>>
+>>>> I don't think these two are related. In fact, the oops you mentioned is
+>>>> one of the issues I am trying to address with this series. When 
+>>>> cpufreq-
+>>>> dt is extended to support multi-clock OPP tables, registering the 
+>>>> Energy
+>>>> Model can hit the existing single-clock restriction in this lookup 
+>>>> path.
+>>>> This change allows the lookup to use clock index 0, which is the 
+>>>> primary
+>>>> clock, and avoids that failure.
+>>>>
+>>>> Viresh also reviewed this change earlier and considered the risk
+>>>> relatively low [1] (PS: If my understanding is correct).
+> 
+> OK, makes sense. Just FYI, floor() and exact() still WARN on multi-clock
+> tables, while ceil() now works. Not sure if they should be converted
+> too.
+
+Viresh previously pointed out that dev_pm_opp_find_freq_exact() is 
+intended for single-clock OPP tables, and changing it to use 
+assert_clk_index() would implicitly allow multi-clock tables to be 
+accessed using clock index 0, changing the existing API semantics [1].
+
+So it's probably safer to keep floor() and exact() for now? or what does 
+Viresh have to say about this case?
+
+[1] https://lore.kernel.org/all/20241129090457.4ibsyulffydnc3ns@vireshk-i7/
+
+> 
+>>>>
+>>>> As mentioned in the cover-letter, I was not particularly keen on
+>>>> modifying this part of the OPP core either. However, without this
+>>>> change, cpufreq cannot register the Energy Model for multi-clock OPP
+>>>> tables. I therefore decided to make this targeted change rather than 
+>>>> let
+>>>> the issue spread into more places in the OPP core.
+>>>>
+>>>> [1] https://lore.kernel.org/all/awgLGFpH73_fcnbC@vireshk-B250M-D3H/
+>>>>
+>>>>>
+>>>>> Documentation/process/submitting-patches.rst asks that "the kernel
+>>>>> builds and runs properly after each patch in the series".
+>>>>
+>>>> Thanks for the reminder.
+>>>>
+>>>>>
+>>>>>
+>>>>>>   }
+>>>>>>   EXPORT_SYMBOL_GPL(dev_pm_opp_find_freq_ceil);
+>>>>>>
+>>>>>> @@ -1242,7 +1251,10 @@ static void _find_current_opp(struct device
+>>>>>> *dev, struct opp_table *opp_table)
+>>>>>>       struct dev_pm_opp *opp = ERR_PTR(-ENODEV);
+>>>>>>       unsigned long freq;
+>>>>>>
+>>>>>> -     if (!IS_ERR(opp_table->clk)) {
+>>>>>> +     if (opp_table->clk_count > 1) {
+>>>>>> +             freq = clk_get_rate(opp_table->clks[0]);
+>>>>>> +             opp = _find_freq_ceil_indexed(opp_table, &freq, 0);
+>>>>>> +     } else if (!IS_ERR(opp_table->clk)) {
+>>>>>>               freq = clk_get_rate(opp_table->clk);
+>>>>>>               opp = _find_freq_ceil(opp_table, &freq);
+>>>>>>       }
+> 
+> Without the _find_current_opp() change, the initial OPP of a
+> multi-clock table is always taken as the lowest one, so the first
+> switch down is treated as scaling up and the voltage is lowered
+> before the clocks. The device then briefly runs at a high frequency
+> with a low voltage, which may cause random crashes or data
+> corruption.
+> 
+> Maybe it should be a separate patch.
+
+Agree. I'll move this change into a separate patch in the next version.
+
+> 
+>>>>>> diff --git a/drivers/opp/opp.h b/drivers/opp/opp.h
+>>>>>> index 9eba63e01a9e..59f6df40e2de 100644
+>>>>>> --- a/drivers/opp/opp.h
+>>>>>> +++ b/drivers/opp/opp.h
+>>>>>> @@ -182,7 +182,8 @@ enum opp_table_access {
+>>>>>>    * @supported_hw_count: Number of elements in supported_hw array.
+>>>>>>    * @prop_name: A name to postfix to many DT properties, while
+>>>>>> parsing them.
+>>>>>>    * @config_clks: Platform specific config_clks() callback.
+>>>>>> - * @clks: Device's clock handles, for multiple clocks.
+>>>>>> + * @clks: Device's clock handles, for multiple clocks. The first
+>>>>>> clock is
+>>>>>> + *        used as the primary clock for frequency-based OPP lookup
+> 
+> Nit: maybe explain "primary clock" as "the first clock (index 0)",
+> since it isn't defined in the OPP core. Also a missing period here.
+
+Thanks for pointing out, I'll fix it.
+
 -- 
-2.53.0
+Best regards,
+Chuan
 
