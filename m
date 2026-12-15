@@ -1,79 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797374797;
-	b=4oNOlfDn5YGRJaw1x0iOA/viSup2Sa7fBXF1PO63iHVYhaCmW/nRFSn0BhW3g3XZIpjC
-	 Y1VkYZ4ByFbcnsPP13C253UNqABA9Qyz1r/faJP+fJXeme3Bi46e0JOcMb2UmB+63Vi9i
-	 MFipwvo1oiDOXfv5EGZm9RMkYM7aqwYDMVLo+o3EZD74nNP44pajBuapXQsMiSQKiSEY+
-	 lNjIK3IhTWXzAX7HuMl1yywV4qufCWCJyb3AKNX4TcMzHNK2oGKQzR0ORGkFXCnlol1ln
-	 sLUWfO8upf6rXRifjP7pPzh7EYX7cFH+mQrPeXKu2X4NqXE8ftpxKt8KZKOqYU3EBBw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374797;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QK1CltMfR1n3dQg72W+MEKOQq8l2lQQ5J1s0iYTk+eM=;
-	b=MxZSVNxgsqyIJluwv+s5T1yhCpRq1Jviqt9uAJF0GFmyeiyhZNmhwJS24aqIE7VVY67W
-	 +j84FCz5iZRardH1mMBoPLH3r/wukDRfou9njIEr8zzrdnXPjzTo2PB8TaiNWdzvcr50O
-	 IZO5GvByhuUJXHDrYTaNlXRVNqZt9CzUE6t35P1OGsycR29dOe82re2GOsHZch3ceytEf
-	 Zyrp1lsI+zgO0bhH2juzI4IpTOYdXPQXijKskROvYLUc2i2B6daKkY9zgtPw1P1yx4c5E
-	 +sAPVjnRcg2D3tRkxl/T2PoJLe1ecgT3DfnvAepYkP3JNZTxrk8m5xwVy95UKUAozZQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d4gOmL1H;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.9
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797374844;
+	b=5EfIqisMVICa2ep0eOqsfVGxTFdH3aLOZCE7+E+IJSR7VWhpiG+s2iYIaIeDM+MWgCxm
+	 I0ub0HFqogbvD6+yWidbUeMEtyUELgy9qYYZPVBLjXGu8spktrXy3w4uEwgRfYxhOuTgK
+	 +ZykFeVBgn9/w5sHxzYNXsYf4VqqveCN0WM0nmO2k9nbBk4FbA8nwI5/2S0BilYptW9Ld
+	 7wZ3FGpTyQFqlBaRtq+NKH8O+dekedbG+j7cBjt1FlPTsAWwqy68AGYzTvJGvzMDaJzuX
+	 cWiOeDxhS9oJJc3hN3YbUqh2/a5nZ47qEEAHMJaFtENQOqgxPk4zYaNL1Nb51p/bwkA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374844;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=jKK6MxO9vdUkF7fCCqG3nzrq7eql19X9nnFStCtMFXg=;
+	b=CVTVA7B1yIl4pMySqlzdstc9Bf85cy2Dtm2IL+LDQv3Dy1SPYRPXAMQL3y3SR6WAVIUU
+	 JTJD1wMk+58nrLy5MK4MfLLaD6xEJjrTfL13l6Yc5w1KMh1gSaas+jJ6BIgx3uaiGcWNR
+	 Pj87oQPgrwrOrfMILAV/aotteKDOm4dPytw5J0MncDiM6RIDzLvBOby+tupqQZQvK/H/1
+	 RXn8p8cLcbrmRFze2mdSlEgNsT+GM5ODcZxxVqzgk7tIQSAEOEem8sks+IJWuxYzBNtxr
+	 rz0HXRTdHj3ImNAfzAIPXbop3/sXHRd6fUkleaf2S9gjk1ZVtPA6kAk3mzvDhBFH0nQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="epFF/zh+";
+	arc=none smtp.remote-ip=198.175.65.9
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.9])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B52EB606A322
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:46:37 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5ACBF606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:47:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5ACBF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=d4gOmL1H
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797374797;
-	b=JCWxyFtopiHZuUJEZJ6vdEtpi4h9nR8j6HJx39NXcFQogcX6vN05JTOH21CPohrOO/en
-	 JIuYbFIEn9qHsrVbcpmqm+4ovsIHsLSQUL4Cihs4LJTzHSFf24azWTBYztOj88Qsh6SSZ
-	 qoWlet2o9QR8bvsGr2Ef+cofmkWiqpNPxhHXGn2qOCt+i/IIqIRMyEkrpk3ZHRbPdCbd/
-	 71gBUKgMY0RYJyd0YTRQuaBcjJkrSeh2+6WQVDEFe7ZHiC40d6E+/ohXM/P4X2ZDk/Thq
-	 0+NvwXY2uZfk2NCNim2agvfbJ8CmvAEpc77SCCOL+iETd+M4bDSh2GAvXTHBy8PSrzQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797374797;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=QK1CltMfR1n3dQg72W+MEKOQq8l2lQQ5J1s0iYTk+eM=;
-	b=ESTewGi0yNlIa9FUUYWcuGXUfeUh7uW3GqUCV1hRSuQhYKRXC6q3Rzl0lP6AkGcZ7bpM
-	 ZYI2GPk1N8eY3tk1HXkaQCdhphDHZ78ZzY5ZUM0c7GkBnYH0LDvjbLTF5bUIbk8g5dXdi
-	 oWXf7acYs8tP3i3ilL9zhhJNRyFKVd/3gUN3Rn/wRNefzGQyclYx84mljNqsyZxy7ZkHl
-	 XHMJRYEnseEKkujbmLwJkqYnOSCByVeA6WW81Sms/ShQYQzB4Yk4KpeWMZha21usTdFKw
-	 T69YajQrP041WMa8LrCVh6SklJBBVJ77S7eKC5Fb3YiWLWyV9a8c0oFF9qjgMLY+hFw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CBB851F01568;
-	Tue, 15 Dec 2026 22:46:36 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797374797;
-	bh=QK1CltMfR1n3dQg72W+MEKOQq8l2lQQ5J1s0iYTk+eM=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=d4gOmL1HH+PwOEMC5agLLV38OkpRWeN4GZNT7xDo4h66zDIxgBtJdsiBIK98936jo
-	 H5Teph/7PQGwbF0YPKd+4juaaVKcg1zFABRWU3P6G9TS6pelTVCt3GL75YdyA7/JSK
-	 He4P0Go+irjduK9Lpr37PBgt8gX6FyPzwFSD+nzI6p47sSlrmPq4qLDkEwIEFmTz6M
-	 nWa8vVoT50dSutSU9RvtuigrHZzhUeOp8nCWkHCoRZbHcpwyDwYgwYPw2Hnk8J3ATY
-	 T7zFZOWFwTdAkZ+w+oHb1olvabjJU8kNHyaSuI+SFUjVeWv7x1tFXkznVkqZwBhdn4
-	 f2bKPG39GJM+g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 2BE28543A7;
-	Tue, 15 Dec 2026 22:46:36 +0000 (UTC)
-From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 15:46:22 -0700
-Subject: [PATCH] include/drm/drm_print.h: Consolidate printk prefixes at
- runtime to save rodata
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=epFF/zh+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797374842; x=1828910842;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=jKK6MxO9vdUkF7fCCqG3nzrq7eql19X9nnFStCtMFXg=;
+  b=epFF/zh+5emhvY//Qfobl/kRcgQOgraV6qZYxqDN+0TkLxM/tPvbokfU
+   cYskdjvqu9prdJUMlfKLwy7UdE6AAsuK0XgDAt3K2YOQNdkJfde6YE8Ug
+   0qkIMqY6+VZFBt4om/ERHIeMpknnVxR+XHoZ2eNgHnZeUkhka9+Qnt/YW
+   S8pNe0x08/eUPH3hJYwlM/KtxiNxRNokb5pRt12+7fRfb1ZPrM8lNzQqb
+   wHmBqQ90fTvyMYxCqqfeCCSSYUCFIs/BZGs1tgOaeBgIewGlIMLBnkDwc
+   KR9FF9ZQZWfxxCLa+XqvZMVhqIUUAM5cbYfTV/59Gbi8vTBTvVzHjPrB7
+   g==;
+X-CSE-ConnectionGUID: H50EY6+KT6+5Kl/9uxMmmw==
+X-CSE-MsgGUID: LZA5jhcsSE6co16kvyJM/g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6394561"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="6394561"
+Received: from fmviesa007.fm.intel.com ([10.60.135.147])
+  by orvoesa101.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 14:47:22 -0800
+X-CSE-ConnectionGUID: lo4a2NrDQnOVoPWVIS661w==
+X-CSE-MsgGUID: bs2h1SaZTpubETRC8iFTDQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="17360750"
+Received: from dnelso2-mobl.amr.corp.intel.com (HELO [10.125.110.24]) ([10.125.110.24])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 14:47:21 -0800
+Message-ID: <83302be7-6529-4a36-a171-4120e07e3ef1@intel.com>
+Date: Tue, 15 Dec 2026 14:47:18 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,273 +73,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-drm-err-shrink-v1-1-5a985ef13379@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3MQQqEMAwF0KuEvzZgq47Sq4gLaaOGwSopiCDef
- WDeAd6DIqZSEOiByaVFj4xAriLEbc6rsCYEgq/9x3nXcbKdxYzLZpq/HGM9pL6b26aJqAinyaL
- 3Pxyn9/0BYD7BzWAAAAA=
-X-Change-ID: 20261215-drm-err-shrink-cc08d75a433c
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Jim Cromie <jim.cromie@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797374795; l=9847;
- i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=giwl3nN4h5CDXnVA+a4J7OSltBoOCPIw0Oc+SjC47JE=;
- b=H+eXbCAnHnHI1PPWg89cmjMwpjs3jl59PaIHbqXRnD3mpzKKSqUvQBeg7+GwyN5leDL0HjVge
- yrkOgqFl5wvAc7Y2oYCzVMrOOAd9usV+sX3Y2G+dq/KXrYdHB+MvK5c
-X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
- pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
-X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
- auth_id=958
-X-Original-From: Jim Cromie <jim.cromie@gmail.com>
-Reply-To: jim.cromie@gmail.com
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/4] x86/fpu: Complete the removal of cpu_has_xfeatures()
+To: Eric Biggers <ebiggers@kernel.org>, x86@kernel.org,
+ Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+ Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>
+Cc: linux-kernel@vger.kernel.org, Christoph Hellwig <hch@lst.de>,
+ Dapeng Mi <dapeng1.mi@linux.intel.com>, Kan Liang
+ <kan.liang@linux.intel.com>, Peter Zijlstra <peterz@infradead.org>,
+ Jiaming Zhang <r772577952@gmail.com>
+References: <20261206051225.298193-1-ebiggers@kernel.org>
+ <20261215224106.GA3719339@google.com>
+From: Dave Hansen <dave.hansen@intel.com>
+Content-Language: en-US
+Autocrypt: addr=dave.hansen@intel.com; keydata=
+ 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
+In-Reply-To: <20261215224106.GA3719339@google.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-From: Jim Cromie <jim.cromie@gmail.com>
+On 12/15/26 14:41, Eric Biggers wrote:
+> Can the x86 maintainers consider applying this?  Thanks.
 
-Measured before/after on x86_64 (v7.4-rc7, b0-dd config:
-CONFIG_DRM=y, CONFIG_DRM_I915=y, CONFIG_DRM_BOCHS=y,
-CONFIG_DRM_VIRTIO_GPU=y, CONFIG_DYNAMIC_DEBUG=y,
-CONFIG_CC_OPTIMIZE_FOR_PERFORMANCE=y, CONFIG_DRM_AMDGPU=n,
-CONFIG_DRM_ACCEL=n):
+Good news / bad news.
 
-  vmlinux `size`:
-    text: 28486961 -> 28484136 (-2825)
-    data:  8749366 ->  8667494 (-81872)
-    dec:  38458635 -> 38373938 (-84697, -82.7 KB)
-  vmlinux ELF .rodata: 7202894 -> 7121006 (-81888, -80.0 KB)
-  drivers/gpu/drm/built-in.a (433 objs):
-    .rodata: 771011 -> 746618 (-24393, -23.8 KB)
-    .text:  2992038 -> 2993516 (+1478)
-  drivers/gpu/drm/i915/built-in.a (323 objs):
-    .rodata: 611184 -> 592366 (-18818, -18.4 KB)
-    .text:  2379174 -> 2380368 (+1194)
+Bad news: -rc7 is not the ideal time to ask, and we generally don't
+consider taking stuff this late.
 
-In non-debug DRM logging (drm_info, drm_notice, drm_warn, drm_err,
-their _once and _ratelimited variants, and DRM_DEV_ERROR), the
-preprocessor prepends "[drm] " and "*ERROR* " to the format string at
-every callsite. Because concatenation happens at compile time, those
-prefix strings are replicated across object files. Across
-drivers/gpu/drm/, there are 2,432 non-debug callsites, with 656 (27.0%)
-in drivers/gpu/drm/i915/.
-
-Eliminate compile-time prefix concatenation by passing raw format
-strings to a new __drm_dev_printk() helper that omits the caller origin
-and calls __drm_dev_vprintk(). Prepend "*ERROR* " once at runtime inside
-__drm_dev_vprintk() when the level parameter is KERN_ERR. Add
-__drm_printk_once() and __drm_printk_ratelimited() wrappers, update
-drm_warn_ratelimited() to use the ratelimited wrapper, and adapt
-DRM_DEV_INFO() and DRM_DEV_ERROR() (dropping its now-redundant error
-prefix) as well as __drm_err() to avoid duplicate prefixes.
-
-This preserves existing "[drm] " and "[drm] *ERROR* " dmesg formatting
-without adding caller symbol suffixes.
-
-Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
----
-Build-tested on x86_64 (b0-dd config, CONFIG_DRM=y, CONFIG_DRM_I915=y,
-CONFIG_DRM_ACCEL=n). Note that moving DRM_DEV_INFO() and DRM_DEV_ERROR()
-to __drm_dev_printk() also drops the caller origin suffix from those
-deprecated macros.
----
- drivers/gpu/drm/drm_print.c | 36 ++++++++++++++++++------
- include/drm/drm_print.h     | 67 +++++++++++++++++++++++++++++----------------
- 2 files changed, 71 insertions(+), 32 deletions(-)
-
-diff --git a/drivers/gpu/drm/drm_print.c b/drivers/gpu/drm/drm_print.c
-index 86cef1a37678..82d199ffadbc 100644
---- a/drivers/gpu/drm/drm_print.c
-+++ b/drivers/gpu/drm/drm_print.c
-@@ -187,24 +187,26 @@ static void __drm_dev_vprintk(const struct device *dev, const char *level,
- 			      struct va_format *vaf)
- {
- 	const char *prefix_pad = prefix ? " " : "";
-+	const char *err_prefix = (level && level[0] == KERN_SOH_ASCII &&
-+				  level[1] == '3') ? "*ERROR* " : "";
- 
- 	if (!prefix)
- 		prefix = "";
- 
- 	if (dev) {
- 		if (origin)
--			dev_printk(level, dev, "[" DRM_NAME ":%ps]%s%s %pV",
--				   origin, prefix_pad, prefix, vaf);
-+			dev_printk(level, dev, "[" DRM_NAME ":%ps]%s%s %s%pV",
-+				   origin, prefix_pad, prefix, err_prefix, vaf);
- 		else
--			dev_printk(level, dev, "[" DRM_NAME "]%s%s %pV",
--				   prefix_pad, prefix, vaf);
-+			dev_printk(level, dev, "[" DRM_NAME "]%s%s %s%pV",
-+				   prefix_pad, prefix, err_prefix, vaf);
- 	} else {
- 		if (origin)
--			printk("%s" "[" DRM_NAME ":%ps]%s%s %pV",
--			       level, origin, prefix_pad, prefix, vaf);
-+			printk("%s" "[" DRM_NAME ":%ps]%s%s %s%pV",
-+			       level, origin, prefix_pad, prefix, err_prefix, vaf);
- 		else
--			printk("%s" "[" DRM_NAME "]%s%s %pV",
--			       level, prefix_pad, prefix, vaf);
-+			printk("%s" "[" DRM_NAME "]%s%s %s%pV",
-+			       level, prefix_pad, prefix, err_prefix, vaf);
- 	}
- }
- 
-@@ -331,6 +333,22 @@ void drm_dev_printk(const struct device *dev, const char *level,
- }
- EXPORT_SYMBOL(drm_dev_printk);
- 
-+void __drm_dev_printk(const struct device *dev, const char *level,
-+		      const char *format, ...)
-+{
-+	struct va_format vaf;
-+	va_list args;
-+
-+	va_start(args, format);
-+	vaf.fmt = format;
-+	vaf.va = &args;
-+
-+	__drm_dev_vprintk(dev, level, NULL, NULL, &vaf);
-+
-+	va_end(args);
-+}
-+EXPORT_SYMBOL(__drm_dev_printk);
-+
- void __drm_dev_dbg(struct _ddebug *desc, const struct device *dev,
- 		   enum drm_debug_category category, const char *format, ...)
- {
-@@ -360,7 +378,7 @@ void __drm_err(const char *format, ...)
- 	vaf.fmt = format;
- 	vaf.va = &args;
- 
--	__drm_dev_vprintk(NULL, KERN_ERR, __builtin_return_address(0), "*ERROR*", &vaf);
-+	__drm_dev_vprintk(NULL, KERN_ERR, __builtin_return_address(0), NULL, &vaf);
- 
- 	va_end(args);
- }
-diff --git a/include/drm/drm_print.h b/include/drm/drm_print.h
-index 0805903c093b..f6a51bf9d0d8 100644
---- a/include/drm/drm_print.h
-+++ b/include/drm/drm_print.h
-@@ -507,6 +507,9 @@ static inline struct drm_printer drm_line_printer(struct drm_printer *p,
- __printf(3, 4)
- void drm_dev_printk(const struct device *dev, const char *level,
- 		    const char *format, ...);
-+__printf(3, 4)
-+void __drm_dev_printk(const struct device *dev, const char *level,
-+		      const char *format, ...);
- struct _ddebug;
- __printf(4, 5)
- void __drm_dev_dbg(struct _ddebug *desc, const struct device *dev,
-@@ -521,7 +524,7 @@ void __drm_dev_dbg(struct _ddebug *desc, const struct device *dev,
-  * @fmt: printf() like format string.
-  */
- #define DRM_DEV_ERROR(dev, fmt, ...)					\
--	drm_dev_printk(dev, KERN_ERR, "*ERROR* " fmt, ##__VA_ARGS__)
-+	__drm_dev_printk(dev, KERN_ERR, fmt, ##__VA_ARGS__)
- 
- /**
-  * DRM_DEV_ERROR_RATELIMITED() - Rate limited error output.
-@@ -546,7 +549,7 @@ void __drm_dev_dbg(struct _ddebug *desc, const struct device *dev,
- 
- /* NOTE: this is deprecated in favor of drm_info() or dev_info(). */
- #define DRM_DEV_INFO(dev, fmt, ...)				\
--	drm_dev_printk(dev, KERN_INFO, fmt, ##__VA_ARGS__)
-+	__drm_dev_printk(dev, KERN_INFO, fmt, ##__VA_ARGS__)
- 
- /* NOTE: this is deprecated in favor of drm_info_once() or dev_info_once(). */
- #define DRM_DEV_INFO_ONCE(dev, fmt, ...)				\
-@@ -611,41 +614,59 @@ static inline struct device *__drm_to_dev(const struct drm_device *drm)
- }
- 
- /* Helper for struct drm_device based logging. */
--#define __drm_printk(drm, level, type, fmt, ...)			\
--	dev_##level##type(__drm_to_dev(drm), "[drm] " fmt, ##__VA_ARGS__)
-+#define __drm_printk(drm, level, fmt, ...)                        \
-+	__drm_dev_printk(__drm_to_dev(drm), KERN_##level, fmt, ##__VA_ARGS__)
-+
-+#define drm_info(drm, fmt, ...)                                 \
-+	__drm_printk((drm), INFO, fmt, ##__VA_ARGS__)
- 
-+#define drm_notice(drm, fmt, ...)                               \
-+	__drm_printk((drm), NOTICE, fmt, ##__VA_ARGS__)
- 
--#define drm_info(drm, fmt, ...)					\
--	__drm_printk((drm), info,, fmt, ##__VA_ARGS__)
-+#define drm_warn(drm, fmt, ...)                                 \
-+	__drm_printk((drm), WARNING, fmt, ##__VA_ARGS__)
- 
--#define drm_notice(drm, fmt, ...)				\
--	__drm_printk((drm), notice,, fmt, ##__VA_ARGS__)
-+#define drm_err(drm, fmt, ...)                                  \
-+	__drm_printk((drm), ERR, fmt, ##__VA_ARGS__)
- 
--#define drm_warn(drm, fmt, ...)					\
--	__drm_printk((drm), warn,, fmt, ##__VA_ARGS__)
- 
--#define drm_err(drm, fmt, ...)					\
--	__drm_printk((drm), err,, "*ERROR* " fmt, ##__VA_ARGS__)
-+#define __drm_printk_once(drm, level, fmt, ...)                 \
-+({                                                              \
-+	static bool __print_once __read_mostly;                 \
-+	if (!__print_once) {                                    \
-+		__print_once = true;                            \
-+		__drm_printk(drm, level, fmt, ##__VA_ARGS__);   \
-+	}                                                       \
-+})
- 
-+#define drm_info_once(drm, fmt, ...)                            \
-+	__drm_printk_once((drm), INFO, fmt, ##__VA_ARGS__)
- 
--#define drm_info_once(drm, fmt, ...)				\
--	__drm_printk((drm), info, _once, fmt, ##__VA_ARGS__)
-+#define drm_notice_once(drm, fmt, ...)                          \
-+	__drm_printk_once((drm), NOTICE, fmt, ##__VA_ARGS__)
- 
--#define drm_notice_once(drm, fmt, ...)				\
--	__drm_printk((drm), notice, _once, fmt, ##__VA_ARGS__)
-+#define drm_warn_once(drm, fmt, ...)                            \
-+	__drm_printk_once((drm), WARNING, fmt, ##__VA_ARGS__)
- 
--#define drm_warn_once(drm, fmt, ...)				\
--	__drm_printk((drm), warn, _once, fmt, ##__VA_ARGS__)
-+#define drm_err_once(drm, fmt, ...)                             \
-+	__drm_printk_once((drm), ERR, fmt, ##__VA_ARGS__)
- 
--#define drm_err_once(drm, fmt, ...)				\
--	__drm_printk((drm), err, _once, "*ERROR* " fmt, ##__VA_ARGS__)
- 
-+#define __drm_printk_ratelimited(drm, level, fmt, ...)                  \
-+({                                                                      \
-+	static DEFINE_RATELIMIT_STATE(_rs,                              \
-+				      DEFAULT_RATELIMIT_INTERVAL,       \
-+				      DEFAULT_RATELIMIT_BURST);         \
-+				                                        \
-+	if (__ratelimit(&_rs))                                          \
-+		__drm_printk(drm, level, fmt, ##__VA_ARGS__);           \
-+})
- 
--#define drm_err_ratelimited(drm, fmt, ...)				\
--	__drm_printk((drm), err, _ratelimited, "*ERROR* " fmt, ##__VA_ARGS__)
-+#define drm_err_ratelimited(drm, fmt, ...)                              \
-+	__drm_printk_ratelimited((drm), ERR, fmt, ##__VA_ARGS__)
- 
- #define drm_warn_ratelimited(drm, fmt, ...)				\
--	__drm_printk((drm), warn, _ratelimited, fmt, ##__VA_ARGS__)
-+	__drm_printk_ratelimited((drm), WARNING, fmt, ##__VA_ARGS__)
- 
- 
- #define drm_dbg_core(drm, fmt, ...)					\
-
----
-base-commit: a7adef83e9f82291b13f1fa9b6effbb06c2d925d
-change-id: 20261215-drm-err-shrink-cc08d75a433c
-
-Best regards,
--- 
-Jim Cromie <jim.cromie@gmail.com>
-
-
+Good news: You have several weeks to go find some reviews/reviewers, get
+some acks, and time these to show up ready to go at the next -rc1. We
+are much more likely to consider things that have even a single review
+tag. Zero review tags lead to less consideration.
