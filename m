@@ -1,125 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797344423;
-	b=jFRALzyB33tsPPWNK7VDhC66YOcg27E2wfB7x/r0er4m99Gaxm8c57AgOsw3bxU59DJk
-	 jkcXYjpsdqkQ6fHMjIV8D01cU+8OABBOTxjc3GLBqi/6WjNKt0ReoXAofgvlltOa9CRQH
-	 HrF6JpfG+ZH+l3YZJywSSiXGF4zexboOktFtjReV9efNn4iuHgs5NoRgxCz+PlkyoYpyt
-	 wYarSRqbST/yY2NjigEM7DrsYsqp3NkTkpZPhN3wrdPlyaLme5QMNE4639wR26zzPe1eR
-	 B0zn5Rx9uO0k37O5kN1I02yY4wYPnnnkiWdxQaKdNR8zvlDEtoUzuScg54d3Yt582QA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	b=HiZMA3RD9PKHgxgyVX8ZSLZQTVSeKP5gO/K38hW+5BmYUdUlxl/gg/ZxC7AhUVZLZLyx
+	 RIbqvmx+B6YtSUfxO4Zx9IEFxBXpG8C4hh0Ea8nwTIqoxqmBw5PiF4MphJbiuqsJGmXeQ
+	 DiXlG1NnEjT3+P6TAWHqDIbm7jA7ha/LS3o7rsftcInhqihDkoTpUrscEZ1lMjM8OXD3d
+	 /Hs182gav/6CMcGt8ZE3nmrcIrg5oaw24fqy9FPtnYAsJUKyv1IIInQN+/vzXf8cPw3ld
+	 pRzO8msFQyQs/pfoRniVjX/CNfhp+Le7mkRjB+f+I6ynQdvwrnrbogsjPraG0XdiAZQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797344423;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=JFc/f6NGxT5Z7dSc0LCeGMQrolebl0dv9fhE/xEkffQ=;
-	b=qmqEbsnJChlCTjNWfj34i6/QK7N4CZBbilgkoVtHvTzev4TWzK/aLcnaV2mwsANd+iGH
-	 joz85sLjU+x6SKLGcNXembpldspjWv0LX+EkZoIIV1AQBtSb9BQ6zRYpTYVDKXVhnAJL7
-	 FKMZWC8lGLWBzMg1hHYcRRiUkm7s2B1feYykHcl4yh4C7WhQPSLUG7AAxUqsrNApao3fN
-	 vg7xXW+VKL6bttHYe3HZw0RFMx7LUN3yXSVBkxHzW51z/QjaH8dGNsAxRWnUqj6/QwCsf
-	 6o/cH74+ij2m+pTprYmMY4rXn+JXsG14ONka8dsmVNlFRxQ1VncQqZLiC+yQ+OxsgAw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bJelh8bC;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B358hy0y;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4Qf+hP8VVbJcok98KdDOif9cAt6MUBhH468/IX9R+0g=;
+	b=TS05ZB6E+G7gP4FkxkGqBk4UcX/2aBUx0iMBYgLa0W+4wOTi7/kSNBx2l7o1YQ55HImJ
+	 dmaRrxUEIGsEjG1PlaENPe3w5fDORkJO20o+kPfS8EU8kj6Tr03/naPjEuF1WcsoW6vft
+	 wC1ln7f5wETgRx4QWVFHGeLZuAwzOU3gEMBpNkCA0CldZ8WbASNAUL4fNkhFFpW1qWtJy
+	 E0Olao2gZlab7Fed0jWNKWYt4HwBynUtmWTXQBeZ3BxsjTBsrZZG85qKMRT7R2uDR8Br9
+	 QWd8YJYizqZl2sYa6axax1T/nn2jf8uRwb7eMQ0/wdt7zxo0QF+O0IDSAbsq8FQPDsQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="ivd/to12";
+	arc=none smtp.remote-ip=209.85.216.44
+Received: from mail-pj1-f44.google.com (mail-pj1-f44.google.com [209.85.216.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F9B9606A321
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:20:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F9B9606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 25F10606A332
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:20:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 25F10606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=bJelh8bC;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=B358hy0y
-Received: from pps.filterd (m0279871.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFE3hYR2187554
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:20:21 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	JFc/f6NGxT5Z7dSc0LCeGMQrolebl0dv9fhE/xEkffQ=; b=bJelh8bCO9qW0uxq
-	jP2BMPFlNGZgcKhPKyK66ISzGAbVuDQc7e/i3aqbjfk3pjYOUiI2o/neOOfCRTCP
-	Z+kIPMzNdvC+kMWugXt9DT0suTqVgF6x75YJa3OSLvn+V18fsmfXnJ4zQF0BTmZV
-	ddChGcqxWCHFbbORgqIFzZMg26NzDKfsR43loBFTbDk5Ax0FOgObpQ4fRrvQCSUf
-	0dJ30xhjddV+ZzijxrquDxiWp+esiCrqhYVsPxlKNg2hNbP97oAdWuJG1WeN1n/+
-	x8esivOIfjmNLlpg9iNzcaNSC3QyMJgqoD2+u/bhMGWvNR7VnqYryIhp2743Y4Gk
-	moIP/w==
-Received: from mail-qk1-f197.google.com (mail-qk1-f197.google.com [209.85.222.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk6yy82e1-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:20:21 +0000 (GMT)
-Received: by mail-qk1-f197.google.com with SMTP id af79cd13be357-946038e22f5so210978185a.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:20:20 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797344420; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DQ5h2jbRVZeIQnsqDoi5qEAGScZrSgBzRVS6Nf9xxbXuuPrcjPAVbj0WUZ/6IYN/qR
-         3bMiDneoONR4jqZmn4OypT8c91VeidQm6uiQJKJKwV/GjdRNkAI7beVwUL7lJ5KA47Ux
-         Q0wkR/ghTU7Z+FXRR5SPUmNz3W03khBWvavLn4T+ARYouiveFiiPo7Y0YoiuvJFgWq0P
-         6jJINaQYZG1l8WTRnR+slPWI71ms8rVl/DIDPyzRUdSbF4HRkiuku60U5vR4eTMaOEJM
-         tyLCfA1AVihjePHwmB38nuOVxrJVakiXW3Xe/2kKpfPGILso/MJRSxt7QPrhOJMU/l7u
-         iDtA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=JFc/f6NGxT5Z7dSc0LCeGMQrolebl0dv9fhE/xEkffQ=;
-        fh=N8WqVON1upGREFbbb+GKBCdMftPdstVI/FXo8pU2UJM=;
-        b=KyGMreGp6nmGCTfH45rXOPwhLlYDtGt/V7HOW7+USscQyXu1nZO9/YR833ryqB1MfR
-         f/yA8CR9zPdSLv7GuzUtKps7TppwbXrEXFW7RBvD7vAlmsp17u35vIVb0Cl9yDpoUc4m
-         TAbHx7X3WtwbnMwwtNG4zWDeqvWFIehPP77nzqCK/tZ4fPfdC12Elv8AyVxOTOIE3p6A
-         FCnSLulFm0spGA8A8Z9IA5MXzAuYumXd++mO18onEFncWZLQZuIHcB7Fogfpya1V7nUH
-         QW0v+aq4alUJPm5DbViKf1l37cP6GdwGXilkw7e71OQvO65USOHi0q3QzbTYvfSP7p2w
-         YSnw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ivd/to12
+Received: by mail-pj1-f44.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso883816a91.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:20:22 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797344420; x=1797949220; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=JFc/f6NGxT5Z7dSc0LCeGMQrolebl0dv9fhE/xEkffQ=;
-        b=B358hy0ygbnf+viIIi/cbLCQgwszQSawXtHschoGygaSIMeJi/BKc41vLUv+OP4AQ5
-         yhFfmkYBWRkaU6DoYTeKpB57ZvQDo4c80Zm67azjeF7tkJcGhHGrSrhkQwC/dZMYUEGT
-         k/oKOSu+H2RAXd/ehT2Led3OxthF2kgsEFKUJL1YOOqF+fVO9n12yHigoqUUtSTVFjwF
-         UTgLGinonC2555SZL0YyLuPMlcvhBfyxY24hHRV5xEXSXz4nO665mWZTkERDxp/gtBZH
-         ZnqjD/7WeLPVEqQLqV5awXjmm9iiLpuA4l8EB2wl7MsSZBVW9WdtGBmSxScO3md3R5i8
-         RKnQ==
+        d=gmail.com; s=20260707; t=1797344422; x=1797949222; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4Qf+hP8VVbJcok98KdDOif9cAt6MUBhH468/IX9R+0g=;
+        b=ivd/to12QygXiGstK25AoT0KCDa1s/lYhr6AIWzK4i0zYoRjrD7ttuJLufF2Lv0dGa
+         dO3RcPgotBlk4oVArYZuktvW5fT2AEfCCjYCRbpZ6oTt1oWONSEI91WXyTcCZ6b34Rt0
+         8qViyUihH33bIpVd4g6AorHlt3cAcrrOunbXiylD1DixQVpCSvOY9zYhsAflEW8RCdyK
+         yf09yAt7Wu5Lj1pBGNla3znEBgDObuVpNI4Oty4SwbC15IxeGlSpMLYc0+gl94ahRiXa
+         4a6kAwkvc5Q4Io+0OyH0OjCHhiYjijBYPD7svKxBEvVGMlEtHpS6hcL7wVNrzSFizA+t
+         +TmQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797344420; x=1797949220;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JFc/f6NGxT5Z7dSc0LCeGMQrolebl0dv9fhE/xEkffQ=;
-        b=iM6wK0AodUkqFVQUP1W/5XBAaOmA5iNkQVxtePce+l9Pf7d9hQX7NEl05dM73Zu64f
-         wHFq0+ErjvaOaHw5/fLrAlEibZ2R+uH3rwxWjd6sVu2eZa1XoQYUU8ryE3bXicG7xzwc
-         OgbKkNij63rurIh3WnfjZbKtMAayg5VKWUyyhZSQuMKQoJ7U2xoB2BbTZTA/zUleP0Px
-         rI7K+Q0qD5Ca1jWkrS7qiWU4sCSUQLiONaEVhIrSbo/rmk4MXwqeDU9uBjsrrKCw+OCr
-         MzC7FUglYHsiWqTcPFytuNnF5+egIwmE5k3/R5DUFdRMa9oVdeIXj+5qJobvIP8leX1x
-         aNPA==
-X-Forwarded-Encrypted: i=1; AL+hErGf2rSfkX7lo2qupcDHurmkr4Vh7V0ZlaKgkzb7pi7Go2gyrsZHGKMWrn3wgbEFSeT9SYI3Ie4rL+jp5Pk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHs4KDXIzpqfyyPPk22odCQe/YflpNlGWSKlzJ5hyTOBSJSql88
-	VlQz4fh0rwMDPdMsKqLWoeV+7zuQNSQgWjshrRhIP6DiL3a2tgCmgBnVCYOgCG/DWRij+GZhU+g
-	wrKj/s/zJzXjgIxeqfium9xvB2PmFaGeRLCAKbrOeidURW0MOei9mLNId4V5AAGcS/l17hU7QGn
-	qiBf1QCDfXZrc+l3y88LvSdDEJapuE9taiPz5r5NpH0A==
-X-Gm-Gg: AZFdTZfXO6ylUwavONBx4jgG9Wzq3gvnSc2jV7yI1xMxLykx77fHzA0OIcu8Gw2TI9k
-	uqmDyNArraH7lThCCvXmZKfVcaIvqow0rcvUgDXdAIiUJGl/TEg/S+mwHPYTBYSLQGu0s/dOsQN
-	2GTbElWytwA5dn6xmBGEwgE9v+KDTagoobTxJoc48tKyg4A/jBS0NZkTFFRjLRoMCp16Kry25sV
-	PpafHIKrtzSUrICclHIwJ7jL7ypaGqPT3pM5FZRxX7MPxjrgwQAY/WMl++hODmXtZpzZlADWLA/
-	Mgi/F/nCsT5Iw0MG3PXB4i2brwQVpnxXzPuowPw=
-X-Received: by 2002:a05:620a:2888:b0:94c:8f72:5c3b with SMTP id af79cd13be357-94cae915370mr441287885a.26.1797344420223;
-        Tue, 15 Dec 2026 06:20:20 -0800 (PST)
-X-Received: by 2002:a05:620a:2888:b0:94c:8f72:5c3b with SMTP id
- af79cd13be357-94cae915370mr441280285a.26.1797344419622; Tue, 15 Dec 2026
- 06:20:19 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797344422; x=1797949222;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4Qf+hP8VVbJcok98KdDOif9cAt6MUBhH468/IX9R+0g=;
+        b=RWBRB3uAv1CCKRjXEz9LYw4JlnZINrRNBzgKCAxvHIAYmgHTM/y3eqvc8F2UMtKs8F
+         0F4qz95FP2FOjLQOnmPPdfpinYKI5hyFeegzRbsA4CkO4g8M1pdaVWs9F3AxdNM3o/kY
+         Pn068PaXoOOMYlCGjoae2K/CIXIm96gTOJZ10Qowls5Kb8YP7SfBw9e+EqoZFC6UUspy
+         lclqmw2czpjLkO5E60Uv0Og94ZqnLG5Kx/5wzzB+Kgft+3zwj2Q68FsRYf6DB363GyS9
+         T0wa1Cx8/GxeRzAcrgsM4+kr9fkqrq6U8dBRzVWTAyF1HaYTRVRVVXNRW+MEVCmy2TsG
+         xEXQ==
+X-Forwarded-Encrypted: i=1; AL+hErHCY5NgQwEAvPUUx0kzHMm+Z352bT9HqB9RBYBf31Ee+ueHO9on6CR8cr9YDJU6JB7ELmQm3FeVtXtkVIg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG3Ih9BWCdru0VG0nVwSxjG4z8V1u6+L83be09Yeedj2qlVcDYX
+	n+0REGQdgRqAHl3H/gMNE1lnc9E+FUqkdKyJcByFhi/vfDRHLbgjY2NS
+X-Gm-Gg: AZFdTZebQsJdUOnMVKZSiCFXdCQVPtso1Jsc6SNEG8e/SUlQslvUx11CWKFwvuIwjKY
+	zm/j83u41Qg1Jj9h+solQ1IjnyInQL1WQpy3L2lx8v4bG9UESfAr29TRRVUYKZcuCnM2hxJ8irF
+	c+HpKOt8cbwyzEOV25bu/zo2XeXGq0PTRSPYHCDUHK/hLboCGVHLYdUQXxiMi6LvQpVTo6qRnhS
+	hO5heDl1H4gWuAgP2NtOHbGWb616sYCqzUtRjXGt8XDl+IJRwqQJ3LUCdqUQy29KyV+TtYkPe3Q
+	RMfYiAlh/KQV37XGQolMClZmv8f9kIuhc0FTI89ObfEfyrvfnBOTrx/Fala2Y22nHVTxd7aU8HH
+	sZxroCT8DngnLgzUTFqXqeagaNaEG9NLEBEledRMK4W6SVSjb2M1BmyZfXTVl8twuq2AWVP2U2+
+	UJUQKVqUxSEvAMSEytfNdRdcbOhqZ2pccGqgr332fbyC4/3rD4W+onuaKfEB5YOzVaFkWr/BSbR
+	jJENj4TiYMYFGgYfZ/NEJoBy3n7bq8z78pdAEa6Ik6BFNys29koUWhh2Zp+5bDKg5y1zhe0g4/f
+	tGvCeWn8QSxU3uRNpq5yjF9+meXRdoKTUDFQfn/BFpbDgqXav8c=
+X-Received: by 2002:a17:90b:3ec8:b0:3ac:36c7:c144 with SMTP id 98e67ed59e1d1-3b931cfded8mr1502508a91.28.1797344422039;
+        Tue, 15 Dec 2026 06:20:22 -0800 (PST)
+Received: from localhost.localdomain ([2a09:bac5:55f0:137d::1f1:1d1])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934dbba1asm4473302a91.15.2026.12.15.06.20.11
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 15 Dec 2026 06:20:21 -0800 (PST)
+From: Ding Feng <dingf3ng@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Jason Gunthorpe <jgg@nvidia.com>
+Cc: Yiming Qian <yimingqian591@gmail.com>,
+	Keenan Dong <keenanat2000@gmail.com>,
+	John Hubbard <jhubbard@nvidia.com>,
+	Peter Xu <peterx@redhat.com>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Gerd Hoffmann <kraxel@redhat.com>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-mm@kvack.org,
+	iommu@lists.linux.dev,
+	dri-devel@lists.freedesktop.org,
+	linux-media@vger.kernel.org,
+	linaro-mm-sig@lists.linaro.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2] mm/gup: check write access in memfd_pin_folios()
+Date: Tue, 15 Dec 2026 22:20:06 +0800
+Message-ID: <20261215142008.23424-1-dingf3ng@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -129,119 +118,256 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209133448.1144601-1-mick@yoxcu.de> <20261209133448.1144601-4-mick@yoxcu.de>
-In-Reply-To: <20261209133448.1144601-4-mick@yoxcu.de>
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 15:20:06 +0100
-X-Gm-Features: Aa3M54ry6ZJ1suuba2dqwLSAK41IVlJgRQOIhni_7s6G8rPX2olCg8_Lv_WWkTo
-Message-ID: <CAFEp6-1+OAsTMesu_EUXfqBHjzZG3wUvktqfPCVwVHEwuFiGog@mail.gmail.com>
-Subject: Re: [PATCH v3 3/3] wifi: ath10k: report WoW wakeups to the PM core
-To: Michael Auer <mick@yoxcu.de>
-Cc: Jeff Johnson <jjohnson@kernel.org>, linux-wireless@vger.kernel.org,
-        ath10k@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Authority-Analysis: v=2.4 cv=JJWuIMKb c=1 sm=1 tr=0 ts=6b214ca5 cx=c_pps
- a=50t2pK5VMbmlHzFWWp8p/g==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=3WHJM1ZQz_JShphwDgj5:22 a=IwHb7meqg8fBAX_03v4A:9 a=QEXdDO2ut3YA:10
- a=IoWCM6iH3mJn3m4BftBB:22
-X-Proofpoint-ORIG-GUID: 91_pb009PMPRC7eyrU36nR-e-1JFb_1g
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1NiBTYWx0ZWRfX1O7Lmv9FplgL
- PHhl3XHFokmjkHhO0QX5NuhZjoshtXEqZ7Ls8RrmCMSoeiFbF017Wh7Bs3do3ev+ZZHiPHsWv1T
- 9o4Wx1zQL/K2JhPcC8ohNOVYr58zpZ9tWxyQbE6c6SmF04oMPd1ZvEJ17xGwMsdYgzBffPyALbt
- iBdzkH2auxjUD/G30/RW6UGjAYXT+Cn9LsHe46vJaLHqK2hoVgnOpt+GAna/mADyCvQzbRjoPC6
- Aea/mHlSvBEYRy5+5S1eTEt2gQKbZY6+pQfJnU4XdFaZQw4FOOxnez8VO8ZBQX12jqOUAT/EyNd
- dX2SQjlw5cfBiTlQOpclOP50ykmekA+fcOvRvrl04SX7wU0UuP1GOBuya2l74mZtGKR4NSPWuJJ
- ggaswaWOkasIF/RxpJgLhH4uOI2nGr93gb04WuTl6KAnfWKglHqKIEgo5vGZ3SLla9AuRHH+vov
- 0YKrR3kM/D/vnElUWag==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1NiBTYWx0ZWRfXy8KR7QQAQDHv
- ExIGizEDZ49yiYFUSwv9ubyDR1O8pJcPVfalKTCtWIb9ZEYmE0t863Dd6ZcVTXaDmJ2/QRg6p95
- g6jaS7Ak2GT9pNKiU0XW9+yrYJBCM30=
-X-Proofpoint-GUID: 91_pb009PMPRC7eyrU36nR-e-1JFb_1g
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- adultscore=0 priorityscore=1501 bulkscore=0 clxscore=1015 impostorscore=0
- suspectscore=0 phishscore=0 spamscore=0 lowpriorityscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150056
+Content-Transfer-Encoding: 8bit
 
-Hi Michael,
+memfd_pin_folios() pins the folios of a shmem or hugetlbfs file, but does not
+know whether its caller is going to write to them. udmabuf does, and so does
+iommufd for a writable IOMMU_IOAS_MAP_FILE. Neither of them checks that the
+file is open for writing, and iommufd does not check the write seals.
 
-On Wed, Dec 9, 2026 at 2:35=E2=80=AFPM Michael Auer <mick@yoxcu.de> wrote:
->
-> ath10k does not report a WoW wakeup to the PM core, so the wakeup
-> source of the device never counts it, and user space cannot tell a
-> network wakeup from other resumes. Plasma's powerdevil, for example,
-> checks the wakeup_count of each wakeup source after resume. It keeps
-> the display off after a network wakeup and turns it on otherwise.
->
-> Call pm_wakeup_event() when the firmware reports a wake reason other
-> than WOW_REASON_UNSPECIFIED, which it uses when the host resumed for
-> another reason. iwlwifi does the same since commit 06ae2ad413d2
-> ("iwlwifi: mvm: report wakeup for wowlan").
->
-> Report it before completing wow.wakeup_completed. Once the resume path
-> continues, the system resume can finish and stop counting wakeup
-> events before the report.
->
-> On a OnePlus 6 the wakeup source of the WLAN device now counts WoW
-> wakeups, and powerdevil keeps the display off for them.
->
-> Tested-on: WCN3990 hw1.0 SNOC WLAN.HL.2.0.c8-00050-QCAHLSWMTPLZ-1
->
-> Signed-off-by: Michael Auer <mick@yoxcu.de>
-> ---
-> v3: unchanged
-> v2: report the wakeup before complete(), also on the parse error path
->
->  drivers/net/wireless/ath/ath10k/wmi.c | 13 ++++++++++---
->  1 file changed, 10 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/net/wireless/ath/ath10k/wmi.c b/drivers/net/wireless=
-/ath/ath10k/wmi.c
-> index eca6bb189577..e12fdd5aabc8 100644
-> --- a/drivers/net/wireless/ath/ath10k/wmi.c
-> +++ b/drivers/net/wireless/ath/ath10k/wmi.c
-> @@ -4665,16 +4665,23 @@ void ath10k_wmi_event_wow_wakeup_host(struct ath1=
-0k *ar, struct sk_buff *skb)
->         struct wmi_wow_ev_arg ev =3D {};
->         int ret;
->
-> -       complete(&ar->wow.wakeup_completed);
-> -
->         ret =3D ath10k_wmi_pull_wow_event(ar, skb, &ev);
->         if (ret) {
->                 ath10k_warn(ar, "failed to parse wow wakeup event: %d\n",=
- ret);
-> -               return;
-> +               goto out;
->         }
->
->         ath10k_dbg(ar, ATH10K_DBG_WMI, "wow wakeup host reason %d %s\n",
->                    ev.wake_reason, wow_reason(ev.wake_reason));
-> +
-> +       /* UNSPECIFIED: the host resumed for another reason. Report befor=
-e
-> +        * the completion, so the system resume cannot finish first.
-> +        */
-> +       if (ev.wake_reason !=3D WOW_REASON_UNSPECIFIED)
-> +               pm_wakeup_event(ar->dev, 0);
+Add a flag, MEMFD_PIN_WRITE, for callers that write. With it, the rules of a
+new shared writable mapping apply: the call fails with EACCES if the file is
+not open for writing, and with EPERM if it is sealed against writing.
 
-Do we also get this kind of wakeup event when resuming from the host
-side? In that case, the wakeup is likely triggered by the device event
-IRQ. So even if the device doesn't report a specific wakeup reason,
-this IRQ is probably the underlying cause of the resume?
+Raising i_mmap_writable during the call keeps F_SEAL_WRITE from being added
+before the folios are pinned. After that, memfd_add_seals() sees the pins.
 
-> +
-> +out:
-> +       complete(&ar->wow.wakeup_completed);
->  }
->
->  void ath10k_wmi_event_dcs_interference(struct ath10k *ar, struct sk_buff=
- *skb)
-> --
-> 2.43.0
->
+Both users now refuse a file that is open read-only. iommufd still accepts
+one for a mapping that is only readable.
+
+memfd_luo_preserve_folios() does not call memfd_pin_folios(). It takes its
+own references to hand the contents to the next kernel, and nothing writes
+to the file through them.
+
+Yiming Qian and Keenan Dong reported this for iommufd and sent a fix there.
+In that thread Jason Gunthorpe asked for the check to be in
+memfd_pin_folios(), and David Hildenbrand suggested a flag for it.
+
+The udmabuf part was found with the AI coding assistant Claude. Claude was
+also used to write the patch and this text.
+
+Fixes: fbb0de795078 ("Add udmabuf misc device")
+Fixes: f4986a72d6e4 ("iommufd: Add IOMMU_IOAS_MAP_FILE")
+Reported-by: Yiming Qian <yimingqian591@gmail.com>
+Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
+Reported-by: Keenan Dong <keenanat2000@gmail.com>
+Closes: https://ratatoskr.run/linux-iommu/2026/06/17098367/t
+Suggested-by: Jason Gunthorpe <jgg@nvidia.com>
+Suggested-by: David Hildenbrand <david@kernel.org>
+Cc: stable@vger.kernel.org
+Signed-off-by: Ding Feng <dingf3ng@gmail.com>
+---
+v2:
+- memfd_pin_flags_t, a __bitwise type for the flag (David)
+- the comment on MEMFD_PIN_WRITE says "may be written to" (David)
+- the checks are in memfd_pin_writable(); the pinning code is unchanged,
+  renamed to __memfd_pin_folios(), and memfd_pin_folios() wraps it. The
+  kernel-doc moves down to the wrapper (David)
+- the commit message says why memfd_luo needs no change (David)
+- v1: https://lore.kernel.org/all/20261213005548.9685-1-dingf3ng@gmail.com/
+
+Based on next-20261211. Tested in QEMU with the udmabuf and iommufd
+selftests. With the selftests as they are, the results are the same with and
+without the patch: udmabuf passes tests 1 to 5 and then stops in the hugetlb
+test, and iommufd passes 236 tests, including all that map a file, and fails
+5 (area_auto_iova in four variants and reserved_overflow).
+
+I also have tests, which I can send to the maintainers privately. A read-only
+file is refused with EACCES by udmabuf and, for a writable mapping, by
+iommufd; iommufd still maps it readable. iommufd refuses a file with
+F_SEAL_FUTURE_WRITE or F_SEAL_WRITE with EPERM for a writable mapping and maps
+it readable, and F_SEAL_WRITE fails with EBUSY while a writable mapping pins
+the file. All pass with the patch; without it, the read-only cases fail.
+
+The check runs when the folios are pinned. From reading the code, an
+IOMMU_IOAS_MAP_FILE on an IOAS without a domain still succeeds for a
+read-only file, and the error comes when a domain is attached. If you prefer
+the error in the ioctl, iommufd needs a check of its own as well.
+
+Kernels before v6.11 have no memfd_pin_folios(), so udmabuf needs a
+different patch there.
+
+ drivers/dma-buf/udmabuf.c     |  3 +-
+ drivers/iommu/iommufd/pages.c |  6 ++-
+ include/linux/mm.h            |  8 ++-
+ mm/gup.c                      | 98 ++++++++++++++++++++++++-----------
+ 4 files changed, 83 insertions(+), 32 deletions(-)
+
+diff --git a/drivers/dma-buf/udmabuf.c b/drivers/dma-buf/udmabuf.c
+index 0189374..b77ad3c 100644
+--- a/drivers/dma-buf/udmabuf.c
++++ b/drivers/dma-buf/udmabuf.c
+@@ -320,7 +320,8 @@ static long udmabuf_pin_folios(struct udmabuf *ubuf, struct file *memfd,
+ 
+ 	pgcnt = size >> PAGE_SHIFT;
+ 	end = start + (pgcnt << PAGE_SHIFT) - 1;
+-	nr_folios = memfd_pin_folios(memfd, start, end, folios, pgcnt, &pgoff);
++	nr_folios = memfd_pin_folios(memfd, start, end, folios, pgcnt, &pgoff,
++				     MEMFD_PIN_WRITE);
+ 	if (nr_folios <= 0)
+ 		return nr_folios ? nr_folios : -EINVAL;
+ 
+diff --git a/drivers/iommu/iommufd/pages.c b/drivers/iommu/iommufd/pages.c
+index 7187a3f..dff0f04 100644
+--- a/drivers/iommu/iommufd/pages.c
++++ b/drivers/iommu/iommufd/pages.c
+@@ -836,6 +836,10 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
+ 	struct page **upages = user->upages;
+ 	unsigned long end = start + (npages << PAGE_SHIFT) - 1;
+ 	long nfolios = user->ufolios_len / sizeof(*user->ufolios);
++	memfd_pin_flags_t flags = 0;
++
++	if (user->gup_flags & FOLL_WRITE)
++		flags |= MEMFD_PIN_WRITE;
+ 
+ 	/*
+ 	 * todo: memfd_pin_folios should return the last pinned offset so
+@@ -843,7 +847,7 @@ static long pin_memfd_pages(struct pfn_reader_user *user, unsigned long start,
+ 	 * if upages == NULL.
+ 	 */
+ 	nfolios = memfd_pin_folios(user->file, start, end, user->ufolios,
+-				   nfolios, &offset);
++				   nfolios, &offset, flags);
+ 	if (nfolios <= 0)
+ 		return nfolios;
+ 
+diff --git a/include/linux/mm.h b/include/linux/mm.h
+index f5c9519..c719aa3 100644
+--- a/include/linux/mm.h
++++ b/include/linux/mm.h
+@@ -3637,9 +3637,15 @@ long get_user_pages_unlocked(unsigned long start, unsigned long nr_pages,
+ 		    struct page **pages, unsigned int gup_flags);
+ long pin_user_pages_unlocked(unsigned long start, unsigned long nr_pages,
+ 		    struct page **pages, unsigned int gup_flags);
++
++typedef unsigned int __bitwise memfd_pin_flags_t;
++
++/* The pinned folios may be written to. */
++#define MEMFD_PIN_WRITE		((__force memfd_pin_flags_t)(1 << 0))
++
+ long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+ 		      struct folio **folios, unsigned int max_folios,
+-		      pgoff_t *offset);
++		      pgoff_t *offset, memfd_pin_flags_t flags);
+ bool file_is_memfd_compatible(struct file *file);
+ int folio_add_pins(struct folio *folio, unsigned int pins);
+ 
+diff --git a/mm/gup.c b/mm/gup.c
+index ace9e68..1b98aa9 100644
+--- a/mm/gup.c
++++ b/mm/gup.c
+@@ -3598,35 +3598,9 @@ bool file_is_memfd_compatible(struct file *file)
+ }
+ EXPORT_SYMBOL_GPL(file_is_memfd_compatible);
+ 
+-/**
+- * memfd_pin_folios() - pin folios associated with a memfd
+- * @memfd:      the memfd whose folios are to be pinned
+- * @start:      the first memfd offset
+- * @end:        the last memfd offset (inclusive)
+- * @folios:     array that receives pointers to the folios pinned
+- * @max_folios: maximum number of entries in @folios
+- * @offset:     the offset into the first folio
+- *
+- * Attempt to pin folios associated with a memfd in the contiguous range
+- * [start, end]. Given that a memfd is either backed by shmem or hugetlb,
+- * the folios can either be found in the page cache or need to be allocated
+- * if necessary. Once the folios are located, they are all pinned via
+- * FOLL_PIN and @offset is populatedwith the offset into the first folio.
+- * And, eventually, these pinned folios must be released either using
+- * unpin_folios() or unpin_folio().
+- *
+- * It must be noted that the folios may be pinned for an indefinite amount
+- * of time. And, in most cases, the duration of time they may stay pinned
+- * would be controlled by the userspace. This behavior is effectively the
+- * same as using FOLL_LONGTERM with other GUP APIs.
+- *
+- * Returns number of folios pinned, which could be less than @max_folios
+- * as it depends on the folio sizes that cover the range [start, end].
+- * If no folios were pinned, it returns -errno.
+- */
+-long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
+-		      struct folio **folios, unsigned int max_folios,
+-		      pgoff_t *offset)
++static long __memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
++			       struct folio **folios, unsigned int max_folios,
++			       pgoff_t *offset)
+ {
+ 	unsigned int flags, nr_folios, nr_found;
+ 	unsigned int i, pgshift = PAGE_SHIFT;
+@@ -3753,6 +3727,72 @@ err:
+ 
+ 	return ret;
+ }
++
++/*
++ * Checks what a new shared writable mapping of @memfd would check. On success,
++ * i_mmap_writable is raised, so F_SEAL_WRITE cannot be added until the caller
++ * lowers it with mapping_unmap_writable(). Once the folios are pinned,
++ * memfd_add_seals() waits for the pins instead.
++ */
++static int memfd_pin_writable(struct file *memfd)
++{
++	int seals = memfd_get_seals(memfd);
++
++	if (!(memfd->f_mode & FMODE_WRITE))
++		return -EACCES;
++	if (seals > 0 && (seals & F_SEAL_FUTURE_WRITE))
++		return -EPERM;
++	return mapping_map_writable(memfd->f_mapping);
++}
++
++/**
++ * memfd_pin_folios() - pin folios associated with a memfd
++ * @memfd:      the memfd whose folios are to be pinned
++ * @start:      the first memfd offset
++ * @end:        the last memfd offset (inclusive)
++ * @folios:     array that receives pointers to the folios pinned
++ * @max_folios: maximum number of entries in @folios
++ * @offset:     the offset into the first folio
++ * @flags:      MEMFD_PIN_WRITE if the folios may be written to, or 0
++ *
++ * Attempt to pin folios associated with a memfd in the contiguous range
++ * [start, end]. Given that a memfd is either backed by shmem or hugetlb,
++ * the folios can either be found in the page cache or need to be allocated
++ * if necessary. Once the folios are located, they are all pinned via
++ * FOLL_PIN and @offset is populatedwith the offset into the first folio.
++ * And, eventually, these pinned folios must be released either using
++ * unpin_folios() or unpin_folio().
++ *
++ * It must be noted that the folios may be pinned for an indefinite amount
++ * of time. And, in most cases, the duration of time they may stay pinned
++ * would be controlled by the userspace. This behavior is effectively the
++ * same as using FOLL_LONGTERM with other GUP APIs.
++ *
++ * With MEMFD_PIN_WRITE, the rules of a new shared writable mapping apply:
++ * @memfd must be open for writing (-EACCES) and must not be sealed against
++ * writing (-EPERM).
++ *
++ * Returns number of folios pinned, which could be less than @max_folios
++ * as it depends on the folio sizes that cover the range [start, end].
++ * If no folios were pinned, it returns -errno.
++ */
++long memfd_pin_folios(struct file *memfd, loff_t start, loff_t end,
++		      struct folio **folios, unsigned int max_folios,
++		      pgoff_t *offset, memfd_pin_flags_t flags)
++{
++	long ret;
++
++	if (!(flags & MEMFD_PIN_WRITE))
++		return __memfd_pin_folios(memfd, start, end, folios, max_folios,
++					  offset);
++
++	ret = memfd_pin_writable(memfd);
++	if (ret)
++		return ret;
++	ret = __memfd_pin_folios(memfd, start, end, folios, max_folios, offset);
++	mapping_unmap_writable(memfd->f_mapping);
++	return ret;
++}
+ EXPORT_SYMBOL_GPL(memfd_pin_folios);
+ 
+ /**
+-- 
+2.56.1
+
