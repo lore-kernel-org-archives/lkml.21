@@ -1,73 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797319819;
-	b=gjQwVtC9T+BnrFFLFOzvNLZut7jWRO7tpYJldUyJQJTGQYPLPEgPDUNi+ulomYSYiRDG
-	 lW27j7rJEBs20Nc/3fWUtI/UamsaqG1Ew+jOApzLnR/EhYJexONTX1V05cGtDGPx+tg3G
-	 1eVSfYRlT5zYpQyV0Ov6fOMpxTZ/mJlI7j6QoikiqnOSf69Eqw0lJY1BK7zM+UMLV0siw
-	 dHYQb3r0xVWKbcWYi94cQ/RvhtA6RYo6oo7RYjw6X35UvcmjeDilqt6tPlKR/u7GDGIt/
-	 oJtVOBZeTmvIart7UAhjTGHrsFbiIt3TiISbCozrYtSodTd24hgmHs6bpcc6oaY75CA==
+	t=1797319830;
+	b=CeKcdFm0f01zXIErHecW0gYU0R00JXMRIO0lZAvCDNk4uQuC63TXzBONG8WhcgtaNlbd
+	 lsg7o+7vGl4/+RXEuwis3lQdcrqnFKGKUpXxTdC2wKNZHnKM4t1eJ6+m2j2A85xw97hpP
+	 b1y/0pG4OuOddmUpP9RoX66GzW+ma+BvFkHg2w29Q/UJTPwwpWcXvmlFQ4DWjL9n2FcXW
+	 H1b8m21eblOpA4vRxiqCajmErRKvnha0x8IBt6PdZERgoCy9BF2BBOfR+oZDrqEI9En5L
+	 D5droMsWKqbfj2EvUDvgxvg+1PnTxZRXRssOz/yv3X0czqVf6kOKnM8VqmW+djwhbCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797319819;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:Date:From:To:Cc:Message-Id:In-Reply-To:References:
-	 Subject:Content-Type:Content-Transfer-Encoding;
-	bh=2vEnH2b430ddfTf2uMxk0jQZ/vzxnrfovRIyHCowLh0=;
-	b=qR/c9yqUoQgpwF13zrpyJ8FMDEmu0hFvKr/tMBprXQo617KDnYb3C5nWY+CiH3RNYXab
-	 iYaUuGVBWq21TgYlLndP3jYCsMUyxDIFryCfXMsJoO2sGxlZLGasG8Vqhcj6DYc2gfpnU
-	 juHjmNgvkZuCnYh8qkyqwE2i2ySVexz74QcBvDAdiTOFFNyEFoGOburEWdVzOvPoVmDBx
-	 tV9E+vflu7/aOWMAcwqBZY6bfcXoXsxFcVwR0bEZQIGoA+4/r/peDM2Etum9g4o6Y42hZ
-	 TEqpFmCX7TXOZHsvJkksd7f6L1g2TgFLIOASk82+jK56cmywrOFFyD0Dx5w1Ot1EynQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797319830;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=1cvCuovqJEDs3E7rIOrfMZDT3Vh0xsShF/AQC/W18X4=;
+	b=crolAzmGzofc+cvFnQVb6XcD74ldTUn8Yh6byVo2sGYbUp7dBiEsf+vJ23DU3OtH3soF
+	 YHemYB6oUTUBGySJho8cXhwC9hkNW4F5Nal8Vxj5wMW3XAOZIiSfn666eW3SuBl7qt4/w
+	 ZP4Qpvuk3jurtCEPekdD1FPpsoOhrl5nlSddYW3uQljLd5YuIZZ6X+t2UaWmxdC3FRT5E
+	 GrnSjy2D8AbD5QdqkM7PA0YTLa0yRb8WxXcpkFUamY0NTJuD5ZiPDB/5WEDwvCWcMlWe3
+	 VaGXDNE30u3Ujcz3jDRmpelnP3MghzqElg3Ge0cokCy95ZUoIzmgK92l7QY+KmdmAKA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWJ1prbh;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vxYuJYSF;
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3278D606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:30:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9BB3606A326
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:30:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9BB3606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RWJ1prbh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FE0A1F01564;
-	Tue, 15 Dec 2026 07:30:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797319818;
-	bh=2vEnH2b430ddfTf2uMxk0jQZ/vzxnrfovRIyHCowLh0=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=RWJ1prbhpMP3VSRVS59fh2MMFaGBA1RXUZwQYgTNMYGwlrAxHC1WTM0VfDTZgxvNT
-	 WB4T8FwyufruKqVPiLOXFoHNRUtir8VDU1RXJrlymZKvV5uWjKKNb8urRbRWMOLNAm
-	 c+eCFWvVJqNZTW6BQbncdfETzF7Xb+C1hvkTmFOjEvb+FGG66tSTyrNTwydG9lpORK
-	 hiTE9kgD32InfxExjqXH9QqgwIXFyIwtwWDfwOlcBGlN1ltDtgUtUH+zmCbzvOGLw3
-	 EiW19/NYLbl8c1NSDfyXGS2yEHKf454ymT3QuWNgak8847GGEpGI0i5y4q7MpviUtW
-	 jqMghpqSbCdtQ==
-Received: from ams-compute-02.internal (ams-compute-02.internal [10.64.2.62])
-	by mailfauth.ams.internal (Postfix) with ESMTP id 35AF71980058;
-	Tue, 15 Dec 2026 02:30:16 -0500 (EST)
-Received: from ams-imap-11 ([10.64.2.31])
-  by ams-compute-02.internal (MEProxy); Tue, 15 Dec 2026 02:30:16 -0500
-X-ME-Sender: <xms:hewga_or5j1qtTa2QPqoZXx9NgHZFku7yVt4OfXKPjNpjXwztmxiew>
-    <xme:hewga0cpilghZN3KAbAHvkc3EKAeG455O5kOlwe7w43S1zVSwcc1BY0wbIw6hP5wK
-    i7bdA4lvHyfXtYQ3iJV5E_XVMj2_dkKIPaGa8WuCrOgcmyftAuBZ1it>
-X-ME-Proxy-Cause: dmFkZTGs6ouOAABTukYtajmUZDfh4Z5vE4mZ+8i6J23VIUzdms8Q0aFzLLoMYunPiVFTbP
-    L85s36Fe12nRR5tqO7yOynFZ1zyrj6ZQR1FNNCFDtuPLwq0sK86y76BeYp8ktaRl62XY8Q
-    y02IcwsafJ5xDSzEOryld+mHVCU71mFkAdo/EhCVN2bXeGbR2xxS6WMvua8S3ix+UWzuJs
-    SuxRFq03zLHL7tSTfKji7kOBLl8J648XHj3qNccK5QedHEe5bg4SR5bGh5qlCk0inDdku0
-    gTe7gCyOzw7A4MRV072BNifeHOV/PYFzXxTdVY1fUDXGlsl4phfeKQM+n50QUlVN9rkhWc
-    +j7Of5Rflt2M6qPQzMa81aA/R9Ed/d6re+pVK3sBj17m0QknVbeNHs3Am7eVE/HxrxKwz8
-    +jCtiqDOAb7DZFQmMGSSztkQddR1vPB6oUNJtngg0HiIlMAFdMgilJCqyJyeC+0KenmsyD
-    skCYLgqiZQT00/MtKa58PnlxaoUgb9HX6eB8JW0fAWu67T1MXDXeqqfjjIU1b/uQgBN2Wt
-    0PF9YshNzMDAvM9xjP+Yzh+bEBEMp9mBNsZDrtbyMqra0njBq5XaELY077GBEHWiJ3FnUL
-    0fvXso4PopHQwDQq7eP6t0EzAR/gxDwlYmk2snkj0BwWBHAhYQBkNWEOOGiA
-X-ME-Proxy: <xmx:iOwgazxe5-wPu709WxQNm2NDVxt8wfiDrMlmnDYGGGO1vXi-uN-lQw>
-    <xmx:iOwga8OFteAM5MYm0S2nezIMuJ73QZpaj35jeb1nIMJtl8QHJ3v6fw>
-    <xmx:iOwga9or6AvApyVKrE0fu3wuX9vL5XspX_9qcJpFi45VHolmO7299A>
-    <xmx:iOwga79Rus8NIuyGROgJZwMzIhzTWlnFsiixBVJq7J0uKuIaHCezcw>
-    <xmx:iOwga70K0I_pu_aAhMdu7PqmIY64xed7wb6TTkNn-1BngGXTxbIvEgen>
-Feedback-ID: ice86485a:Fastmail
-Received: by mailuser.ams.internal (Postfix, from userid 501)
-	id EEF10F8009A; Tue, 15 Dec 2026 02:30:12 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=vxYuJYSF
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-ce23d98e37cso207881a12.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:30:29 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797319829; x=1797924629; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=1cvCuovqJEDs3E7rIOrfMZDT3Vh0xsShF/AQC/W18X4=;
+        b=vxYuJYSFRxlNWbBvuwrs+cBSRPkDW+Uu12e7k+nJ48V0o9AF+5cBat+CoxVa4Ms8eY
+         RPOzHcNBayDTGandlmL76gKYf5abcLICX5AKqKwU+n0+niH9rvNJCpT4NmJw0d+Qnway
+         QYcShlTN7P7LBJi57bnYWLEK6dvvdYdfdv3Zd4czAEcIoXc+0mxC1BVsURRSAfRlrGFn
+         9HSZDDMOOlNB8aybf2TeuKUqRMv+QcaLRsoJ2t6p3g27OW92U8CPdO0a/Jbyyjc51P3n
+         fB8Wmwz44qtpFG/enSYrt98WEdAVrbUXCmvS9AKTC9fAJKhB/awm5wVizL6XPoKt1bXL
+         si2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797319829; x=1797924629;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=1cvCuovqJEDs3E7rIOrfMZDT3Vh0xsShF/AQC/W18X4=;
+        b=Oi8LbuVXrDrKgTr8742NISgPLGZM4/i53t8Yd7k1ug5QjgS9bY9/r052CVs7eQGBbg
+         nLG+sRVE0WQF7SvU+YyBC7vV0N6zYCI93g1/0CsO3GdZLmqQVo+Bfs+Blwe5M8MvDySP
+         VsDzeZvpg7Il909CDngHjCOlFbA6MyjSYHqgihAVFCahHg65Xtgos7FpfNgYBISQLMdT
+         XuPzRZdDAT8R0nbuy3VwaB37ENQ95LVLVRGZHAerAAb8kUeX3qagIr3NPa8RIO+d9MeL
+         UUftn4Of9XZb1vJVtDb6houlayKdPIWT1WNNbdBG9eCUG7INzSAkKBQdh0OGmAqVYZlH
+         8Q1A==
+X-Forwarded-Encrypted: i=1; AL+hErGAhqRvK1mGFU4fUtAANO1xAq8uqJb0PNynqh6hokHavvL8eKNfFnKawvWIvd06zQlNq1H0lvkLlDqbIuk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+qMwCc1fdmsdH8Afxp8qdtJIdVazMdIXLz5Uu74/sRzRL6PBx5
+	u1/lNon25UjH9cc6R9ltLPSiaZcojRGeTC5r5hh/UuMFo77UvxnRxpPK
+X-Gm-Gg: AZFdTZfA4kvSXJZT3/aPY7SA+jitv95YhSZq/ST0GzWSa6FLvc2w4Aww8LkC1U/VXpv
+	npZkN9jTKElV8JF/2f1zo/dXrR58L4YWTgIGuwB/NxsibZBX/jhAojKR08r0JD5DyLsB06dK4U+
+	mF6Kwf74f1pA7AXeEK5KlTckl68aXbwF+Cas59KG1dfHDuGMB2P/X8TTeRCNhDmcxfA0VFUrMNG
+	xpZniwWb0uIm+lIVkO9HCkR1mthHJ0e1E0z9RoEwzWfQSJhjxubXYn2v9hp1vBOirNI/egdIPA2
+	K1Vi1aqQdUbJQmv3fcyoyJJdhdH8lkaU8z0zVKg1U+HyB15w2RWF/b6a2i8JMeEWg9Mqsns684+
+	r7ozmIURmanuSwNVUB4biwCQynbnzQ+pbhWThwZtb9xzmew2NUTKkDCekhd5l7x9XpPaAdNK7Xb
+	Vpgtg10+c7ClocsgCG2avJX+AQg6Q4u3Rx1am+UBZ2OvMJ+i5N/svP/4UaLSHY8quBhmPrYawyr
+	KthpDdY4OT1A/Je23IjZO1e0DqCyDeQMFL0orSX2ScdpGf5eK7uNNoUhtwqBAhTpBcXzYtMZ8sI
+	3ZlcfmxxYISmokpkD+P4oA7dmHoI7zYXuFCCNzp7qA6uH08dN1H/R9jJdXDXLjeCOpyZr6QGVAO
+	W1XDXfvN9+VOl95wXKDcI9D8tR01rcDHnSipcpxImbvomt3DE5D/uboe3NDNGdY6vbDe9AzEuVz
+	0FGZHBlwz+/ZJgMAvbSB/spIddGR+XUck5eQDX8JTP9pmUsUk56dSzyHh59AuZ9nuMKg==
+X-Received: by 2002:a05:6372:458d:b0:3eb:b9e1:4341 with SMTP id adf61e73a8af0-42707bff512mr1427093637.67.1797319828965;
+        Mon, 14 Dec 2026 23:30:28 -0800 (PST)
+Received: from lcwang-Precision-3630-Tower.. (125-227-154-99.hinet-ip.hinet.net. [125.227.154.99])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3c83c89d2sm840244a12.1.2026.12.14.23.30.25
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 23:30:28 -0800 (PST)
+From: LiangCheng Wang <zaq14760@gmail.com>
+To: Maxime Ripard <mripard@kernel.org>
+Cc: "Thakkar, Devarsh" <devarsht@ti.com>,
+	Javier Martinez Canillas <javierm@redhat.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	"Menon, Nishanth" <nm@ti.com>,
+	"Raghavendra, Vignesh" <vigneshr@ti.com>,
+	Tero Kristo <kristo@kernel.org>,
+	dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	"SAHU, JEEVAN KUMAR" <j-sahu@ti.com>,
+	"Hegde, Yogesh" <y-hegde@ti.com>,
+	"Sadik, Shaik Mahammed" <s-sadik@ti.com>,
+	"Bajjuri, Praneeth" <praneeth@ti.com>
+Subject: Re: [PATCH v3 00/14] Add DRM driver for Solomon SSD16xx e-paper display controllers
+Date: Tue, 15 Dec 2026 15:30:03 +0800
+Message-Id: <20261215073003.3145228-1-zaq14760@gmail.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <ax-zZGuTCiZkyrHR@houat>
+References: <20261019213726.4145532-1-devarsht@ti.com> <xlv1o6bweu88.fsf@fmartine-thinkpadx1carbongen12.rmtes.csb> <avMWcdpHuf8CX41p@houat> <ff738606-0ca7-44d9-8389-43bafd624b9e@ti.com> <ax-zZGuTCiZkyrHR@houat>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,56 +118,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 08:29:52 +0100
-From: "Ard Biesheuvel" <ardb@kernel.org>
-To: "Josh Poimboeuf" <jpoimboe@kernel.org>, "Will Deacon" <will@kernel.org>
-Cc: x86@kernel.org, linux-kernel@vger.kernel.org,
- live-patching@vger.kernel.org, "Peter Zijlstra" <peterz@infradead.org>,
- "Joe Lawrence" <joe.lawrence@redhat.com>, "Song Liu" <song@kernel.org>,
- "Catalin Marinas" <catalin.marinas@arm.com>,
- linux-arm-kernel@lists.infradead.org, "Mark Rutland" <mark.rutland@arm.com>,
- "Nathan Chancellor" <nathan@kernel.org>, "Nicolas Schier" <nsc@kernel.org>,
- "Herbert Xu" <herbert@gondor.apana.org.au>,
- "Miroslav Benes" <mbenes@suse.cz>, "Petr Mladek" <pmladek@suse.com>
-Message-Id: <b332dfb0-3280-4b8c-8fb3-0524a483a769@app.fastmail.com>
-In-Reply-To: <ayBktu4oEAfNciYw@jpoimboe>
-References: <cover.1797232818.git.jpoimboe@kernel.org>
- <ax_LyYftvekbzc5t@willie-the-truck> <ayBktu4oEAfNciYw@jpoimboe>
-Subject: Re: [PATCH v5 00/22] objtool/klp: Port klp-build to arm64
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
+On Mon, Dec 14, 2026 at 01:26:39PM +0100, Maxime Ripard wrote:
+> I guess part of that issue is that you don't have a compositor that
+> always run, and maybe that's your issue right there. Having one always
+> running would solve both of these issues.
 
-On Mon, 14 Dec 2026, at 22:53, Josh Poimboeuf wrote:
-> On Mon, Dec 14, 2026 at 10:58:17AM +0000, Will Deacon wrote:
->> On Sun, Dec 13, 2026 at 11:27:52PM -0800, Josh Poimboeuf wrote:
->> > This is basically just a rebase of v4.  I hope to merge this set soon if
->> > there are no objections.
->> 
->> No, that's not how this works. Lack of objections just means nobody has
->> had a chance to look at this, or they don't care enough to review it
->> ahead of everything else.
->> 
->> The most likely reviewer for this would be Ard, but you didn't even cc
->> him.
->> 
->> The arm64 stuff needs to be reviewed before it gets merged, at which
->> point it will go via the arm64 tree.
->
-> Ok, I'll split the series up and post the arm64 stuff separately as a
-> prereq, copying Ard.
->
+Hi Maxime, Devarsh,
 
-Since we seem to have reliable mapping symbols and a fixed instruction
-length, could we omit decode_file() on arm64, and just go over the $x
-regions 4 bytes at a time, and look for branch opcodes specifically?
-I don't think klp needs more from objtool than that, right?
+I'd like to share some experience that supports this.
 
-Having to add annotations to the code and restrict what we can do in
-assembler just to keep decode_file() happy is something I'd prefer
-to avoid introducing on arm64 if we can.
+I previously wrote a standalone DRM driver for the Mayqueen
+PIXPAPER-426M (SSD1677) [1]. As discussed in that thread, the plan is
+to fold support for this panel into Devarsh's SSD16xx driver.
 
+Using a downstream version of that driver, I brought the panel up as
+the primary display of an RK3588 board running Android 14, with
+drm_hwcomposer and without any custom KMS properties. Since the driver
+uses GEM SHMEM, drm_hwcomposer imports the ClientTarget through its
+regular PRIME path. (The slides also mention a CPU-copy workaround in
+drm_hwcomposer; it was only needed with GEM DMA and is no longer
+used.)
 
+SurfaceFlinger acts as an always-running compositor, so the DRM master
+never changes; apps starting and exiting are handled entirely in
+SurfaceFlinger. Screen off/on simply disables and re-enables the CRTC.
 
+The main kernel-side gap was not a property but the vblank and commit
+completion events. The panel has no scanout or vblank, and a refresh
+takes several seconds, so the demo driver fakes a vblank (downstream
+only) and sends the commit event only once the refresh has finished.
+drm_hwcomposer waits for the previous present fence before the next
+commit, so the pipeline throttles itself to the panel's speed.
 
+The driver currently always does a full refresh with 1-bit monochrome
+output.
 
+I presented this at OSS Japan 2026; the slides are at [2].
+
+[1] https://lore.kernel.org/all/20260529-bar-v3-0-5c2ac1c751ee@gmail.com/
+[2] https://ossjapan2026.sched.com/event/2YNRL/
+
+Best regards,
+Liang-Cheng Wang
