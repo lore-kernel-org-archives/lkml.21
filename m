@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.226
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797364410;
-	b=pLz/MIg1mIJTqqpqEnRyNsu+B/3EhedxEDtGNraGSwxJqQCxXs05KJ/nnLdxSL42Q5mU
-	 Ga+SK1PEzW8yMrWQsEl5TFpfS1XkPLpg6Fx9GqiOH0ViD8nYbaYbMOUEn6hUH6y+7XDVv
-	 7QNECB3C0okWdw3b46m9HkaWHbquyApeJepssEQc+CbE9qPZtg18TnVstHlQfdCc2lbQG
-	 pzTLqumK91/htldTzjuQe/RLDwwO870NauGmedfjNY0lYjn7h+WyCTiHLk79C8vlvZqlq
-	 Onwpw9x9zVojgfE2DgKWYgrbWw6DQXrjINj7L1QxyW1y7n9nqQdv8norebGKvRrd8jg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797364410;
-	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
-	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Received:X-Received:MIME-Version:References:In-Reply-To:From:Date:
-	 X-Gm-Features:Message-ID:Subject:To:Cc:X-DetectorID-Processed:
-	 Content-Type;
-	bh=W+ay3yMXRQTb1Vy8ZddH2e/coe7M5weg8t4853QgMdI=;
-	b=gePOd03nZgrf9c0SzBxt1KMlinQsdxo9fOr3GDt6+JEuk0oQnEsrX7hTxFXPfPOC2XQf
-	 D9aCPrM4hInVsJXr1UeRGWibZHBxwfa5dx4ZeMdTTFfXQTDqyHdteDKLjRAcNxNfh5gC9
-	 H/KhHjHXICSOHcwWe/9S4ap6avwVEPAVvveEyJ+KJJp1GypXJgp50vc9GQXVDWKfcdhvS
-	 V1Xw3ugSdz2rhF2Wvo0zk/RPnSHjElX0f7Uo4ktqQhSw9Wlis1ZFurSOpEuqhJWcm0lfA
-	 Y2IxVIXdhW9bUk6cZSLkAqeAK+RpiYSYp9V1x7boBhZqWgBKnRVR06O50WzugpDj4kg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=broadcom.com;
-	spf=fail smtp.mailfrom=broadcom.com;
-	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=XGGqPooa;
-	arc=none smtp.remote-ip=209.85.210.226
-Received: from mail-pf1-f226.google.com (mail-pf1-f226.google.com [209.85.210.226])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797364440;
+	b=XVHJJvFZL6EDJim2a8gYMyW1bU/wLeToPpkRTKwf4/Hs6RbNkv1qwzS6aAdo22LFo4rU
+	 9JVIVEF1jnVCOvvMmqMBzB6PjzCUGnzTpFPCpT6A2WBNJA7tJd1n0204nnXks8DBP8+OD
+	 mBUAqzfvsHABGddLboHOLLS3sFJbsUBAf0p+TWfRNM1njs9F359ZurPeQzU9YjqUIU5Um
+	 sqAGRTdkPzhKG0ShCRdytm3U0bSm96qzThRXZGDvMsl9UVb1TCgetNVKuz7vMpTzZXmp8
+	 KMlifsEKcs//z+D56367r6xttBn9RT++hxzOnFhBGirgV8xtElbpS5lJt1Rw3wf6cXw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364440;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=mFYI6LQAj/hG74nL5pusXw8UmHp71Fv8Oyn/IfpLpm8=;
+	b=l33CVi9pBt8eOE19zag+tbVdYXgRTlf8sHi9QlCae7aiBlfK0ezMdrQeRsV8kxq2yx4L
+	 ZiOrHFS2NYzcNI7x3vCOG4KELUIBgLTHEmVMy+nU7z2h3ggHyr1fxlXj8v2jrJUHjvlx3
+	 Ktr2zzK9v5u3wmS2O60BEZ57ucjn5uTKyejVfQGuj7n5jB5O7omvEbzSOQPbL7sNrYqhZ
+	 9jRcX8THYcW5B3yTnB3obEwHAsDwJ2xzsOWkRkvMAxcDtqVm+tgmeNsZidC3P6I2ZFSVk
+	 b/fqYTSqZE1W4MnMMTPh17XK8NR1G3PcEy7TyzCnIiCtLMcxkaj1a5shY9jS1fILYqA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XArCtJI+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16162606A31D;
+	Tue, 15 Dec 2026 19:54:00 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=XArCtJI+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797364439;
+	b=lH1vFrSLTuLmF7A7AizmrH0DMAx/0zGZeOX5coMVd40aWWNQnnpMOcigYsHpVuoF2UM4
+	 uOn/aVEE+s8T6Vit7j4lWJF9BfnNpIlLpen3y4+NDODaNeZ1qCgGos7nyV+gsVGFDPu9I
+	 GSh/qiwpl1IDGCc2aLyuDR19BO25pb1bD4/27/VSy8EKOjC4JUlZrSlou2q8piN2wU/cX
+	 qW7baZdzAECl/BtNu3GA16jAQ+IaGRj2tB8sS5+Owsf6KQDSdFWxMkCrCP90dwnM4PGUG
+	 cSXuNJjCTs229heHpl4N3PnK7G0AdjtpeUXHrId9gPKMPlghXhK2vF9TcPaYO081Nug==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797364439;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=mFYI6LQAj/hG74nL5pusXw8UmHp71Fv8Oyn/IfpLpm8=;
+	b=Xe2WlrrX3ci36OjWsunSAXpeq0+qwV+iGYdZsVcVlpt2qNOTN4jcqoPwmE/wbp9h+P5w
+	 VjADD6QTHvfyfJ9Q1mFDSnbf6ROOi24HltDMA3+bgd57X9r963JIM7dCWGaaS+GIf4Ps8
+	 LO4rhlODhJob/qw8QeYxp9V3bGn7kk2mLxAp+ODbX+y7SrtPwdzeSjZ6Y32psqXnVsNH4
+	 8nOAf7hMqCTgeUfKqTO1u1sGR7Qp2fmPgbR4SqRQW8DLtkkBtagDkSL6IAoGAevWVXzJm
+	 vpACpKn2iL9KOPYaiEGIjGSyZpsVyWAfAmW1nhV8ffAdDVVrPFK4RhajWQK4qFDkqKQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2B4C606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 19:53:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2B4C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=XGGqPooa
-Received: by mail-pf1-f226.google.com with SMTP id d2e1a72fcca58-8e0bcaeed37so835406b3a.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:53:29 -0800 (PST)
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797364409; x=1797969209;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:dkim-signature:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=W+ay3yMXRQTb1Vy8ZddH2e/coe7M5weg8t4853QgMdI=;
-        b=MdzI28JsW3MFPnbvTbM6hAFmckhQoduqlWGU9593811qubB27FcYyQXrpiXYywvMRz
-         5fN15KNrgcr3Bc2faWXr8D7mUyp+ttAR0Ui7yfmxsBT/gps5lOA4BDfLdNebjOHfUnjL
-         4QF+K3gugzvchYWG6dU6ADwunlLi+MaNN5qlWNVbwPAAbvXdQz/kLTSmPVEGLEga6Un7
-         3X5socR+5YCqvLTPzQda1L6T+IYHNRunUB7CbJJRzl4268vN+heBL9z3YfEEMZMUTtbx
-         IrsOtPmJ4uGTE1Z9tPhRR57Pj+EgpOe2jFk93J2WMG75QeQZWijq0Im4fBopZiAlWwyq
-         z1OQ==
-X-Forwarded-Encrypted: i=1; AL+hErEQCp416gr7WRzTNxtUExM5IEftOhcx/UghjLESgeo7m3TjVyUDenHONPGUSd651VR6+EP9i/0TASF1e/E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYmeAFcCdPOyagS64UvHCUb/CbfJgA3rQfGsY8Wot3+B44cDNj
-	+JCiExyztqRaGnwKUeb5JdzECW1h6wehnOWqERGUES22jt2RrHZCCpG4/tF/MdiiDGlRpOU0F/I
-	TUhIhJ6+HIYoitgOinSQqTxHESTbDundtc+J4UUfOUPDh3LSaZNCVH9YYXWbkjUpg2e4Txn2pwU
-	LKom6bTT4sTu7SEJRyZTJBFCR6ObBXt+hpax5YzLO3it9wBcoJs+Mgqh6rBEPIRrjeUWvV5KQiV
-	YifEMlI4vQpSGc8
-X-Gm-Gg: AZFdTZcp4iCCx/pejgVmWhoKy9/+q7ZODohRQ9VH1Hs5+08osfILW3YjQMHCjTCaZnr
-	uhHDOBmxUOhyFos3xEwI3n5B2pZ7sL/Yj39oOetom8pl6arB+NAOXbSVOYM9JyV2WPtFfJjnhQp
-	50Z75cEauX+KuzK6HqY0yqD0dZ5sYnWRRj5LQmc4hsL5y2tojJ5n6OE4Bj/oKZzkXx57Pt1WYV0
-	aCH4VVrFKAlZ8ylZ4JbHjyfTZ8WuSAbvNUs2OFSrt8gzIZgcvCrhb5v0sbA2PaLM4uhmwzdh32C
-	GGNYwrA8NBoxWhkGUvQh0/hgNFb0h4lGkF/MRIhkrRSeq4fcHSjPW1B7fP0uaq+xOu+9tyNzOA0
-	X7QPDMH6kxEm0ZtPckKPTgMtRAVyygpzbPbg/keyOTzbePUHZr6/Z6cvR
-X-Received: by 2002:a17:90b:254a:b0:3b8:b407:3e2 with SMTP id 98e67ed59e1d1-3b9461cd694mr359501a91.56.1797364408908;
-        Tue, 15 Dec 2026 11:53:28 -0800 (PST)
-Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com ([144.49.247.127])
-        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b93488f5f4sm1274163a91.0.2026.12.15.11.53.28
-        for <linux-kernel@vger.kernel.org>
-        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
-        Tue, 15 Dec 2026 11:53:28 -0800 (PST)
-X-Relaying-Domain: broadcom.com
-X-CFilter-Loop: Reflected
-Received: by mail-ej1-f69.google.com with SMTP id a640c23a62f3a-c5593d26e60so115242866b.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:53:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=broadcom.com; s=google; t=1797364407; x=1797969207; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=W+ay3yMXRQTb1Vy8ZddH2e/coe7M5weg8t4853QgMdI=;
-        b=XGGqPooavaoAbDnjzv5Eq3pOR0n/09WJN0hYSgXzIXWnaTeN/B3ArTJIxrslmnstws
-         jPxd0qklkugH5rTkAkKgMJs3l7NN0Pih4+ud/jwLjP+CY8laqIIZiAJGOk7SPHCxVzUO
-         czFVIx9d6dhy9ZJMSikQXqr8r0WRZ70if8TfM=
-X-Forwarded-Encrypted: i=1; AL+hErE+0kr5tKbQwMMnT0GDCHJWy4BnOOpq1AW359e22OQSpqodJzzB4B+6WV1AlJ7MrN4Edw0HnVsPNtBM07o=@vger.kernel.org
-X-Received: by 2002:a17:907:73c1:b0:c55:6b54:d327 with SMTP id a640c23a62f3a-c566e4648b7mr58628066b.24.1797364407033;
-        Tue, 15 Dec 2026 11:53:27 -0800 (PST)
-X-Received: by 2002:a17:907:73c1:b0:c55:6b54:d327 with SMTP id
- a640c23a62f3a-c566e4648b7mr58626966b.24.1797364406566; Tue, 15 Dec 2026
- 11:53:26 -0800 (PST)
+	by smtp.kernel.org (Postfix) with ESMTPS id 597AC1F00936;
+	Tue, 15 Dec 2026 19:53:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797364439;
+	bh=mFYI6LQAj/hG74nL5pusXw8UmHp71Fv8Oyn/IfpLpm8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=XArCtJI+xWu0eGI+/WtXbHEttuATfsINMGgRDCrLAOLsFex0uDvT+kchNVDNwo92u
+	 t/S5ZysRBAvfCTFQMmLm9iUayMRShbThvZo/hf94DcymebiLiojhi4XG3XYgtAhXN6
+	 9TIzwtGgJVdAITXGEEwXP81puys6xscVnoRuLjDJiRRR3nuVoza7zEaxV0vxERbnge
+	 2/lNoLpr13Oh0zwhw6uwJrJ/hU9Cb7gXboTwSmwZGbN8HhlXBtRaKAkk3AZluVUMDt
+	 tRLOBMrL6D+ul1oCyCK5KyAyy4wexpc+rTremlJSBZLt9gNvEHlYIqx9vcOyMCMW89
+	 4tNHfes+VTfBQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id AD10B5430E;
+	Tue, 15 Dec 2026 19:53:58 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 19:53:57 +0000
+Subject: [PATCH] media: i2c: ov7251: Power off the sensor if subdev
+ registration fails
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,155 +83,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261109-uet-ib-core-v3-0-3e7e7ffed2e9@broadcom.com>
- <20261116143656.GA34010@dev-dsk-mrgolin-1c-b2091117.eu-west-1.amazon.com>
- <20261116144830.GN2532299@ziepe.ca> <20261116152652.GA8275@dev-dsk-mrgolin-1c-b2091117.eu-west-1.amazon.com>
- <20261116160344.GB2299285@ziepe.ca>
-In-Reply-To: <20261116160344.GB2299285@ziepe.ca>
-From: Eric Davis <eric.davis@broadcom.com>
-Date: Tue, 15 Dec 2026 11:52:58 -0800
-X-Gm-Features: Aa3M54oMHAc9iYDnCJU8bI0ydjUWID0_p8THEhUzbhyGw-pT9jtEi5bCUPyCi48
-Message-ID: <CAMouMYL5vc1fQyuV70RJc9Xd8JLvPpU2wBbbCKFsOSzoKmPy-A@mail.gmail.com>
-Subject: Re: [PATCH rdma-next v3 00/13] RDMA/core: Ultra Ethernet transport verbs
-To: Jason Gunthorpe <jgg@ziepe.ca>
-Cc: Michael Margolin <mrgolin@amazon.com>, Leon Romanovsky <leon@kernel.org>, linux-rdma@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
-Content-Type: multipart/signed; protocol="application/pkcs7-signature"; micalg=sha-256;
-	boundary="000000000000085c5c0662b18306"
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-ov7251-v1-1-f050dad09f20@gmail.com>
+X-B4-Tracking: v=1; b=H4sIANWaIWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0NT3fwycyNTQ91U45SkFGOT1MREszQloOKCotS0zAqwQdGxEH5xaVJ
+ WanIJSLdSbS0ANfJ4KGoAAAA=
+X-Change-ID: 20261215-ov7251-e3dbd34eaa6f
+To: sakari.ailus@linux.intel.com, mchehab@kernel.org
+Cc: djrscally@gmail.com, antoine.pichot@gmail.com, 
+ linux-kernel@vger.kernel.org, andriy.shevchenko@linux.intel.com, 
+ linux-media@vger.kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797364437; l=2223;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=EQL0tWknfag+PvOS80N2Pa30ZCG0zRAPC28VT2weGHY=;
+ b=UCPEyM1aTjcUsU3cHqvgj29m7/0x3QY1hFkMB57kaSq4aZhsk58bA/iJbVte0JvWh/lvcprMc
+ rKta9iTQ5dnD7qFrFawPyQoSO9HIeLsPo1HtfXnk4kUoj2FwNkWCra/
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Reply-To: shyckless@gmail.com
 
---000000000000085c5c0662b18306
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-On Mon, Nov 16, 2026 at 8:03=E2=80=AFAM Jason Gunthorpe <jgg@ziepe.ca> wrot=
-e:
-> That sounds like you are saying you have a job for the entire
-> node. Which isn't the UET model at all.
->
-> I haven't looked at these patches, but I understood job should come
-> from outside verbs as it is something an external entitiy is creating
-> and then sharing across alot of processes.
->
-> If so then EFA could still have a singleton job object and that could
-> be the deviation. One job only, and the job doesn't actually do
-> anything to limit access.
+ov7251_probe() drops its runtime PM reference before it registers the
+async subdev, and the registration error path skips the runtime PM and
+power cleanup:
 
-Right, that is how jobs work in the series. Allocating a job needs raw
-capability, so a privileged launcher creates it and the unprivileged
-processes of the job import its fd. I'll make that clearer in the 07
-commit message.
+	pm_runtime_put_autosuspend(&client->dev);
 
-The RU QP itself doesn't need a job though. Jobs are optional on top of
-RU, a device without them leaves out the job ops and reports
-"max_job_ids =3D=3D 0". So EFA wouldn't need a singleton job, it just doesn=
-'t
-have jobs. A UET device does and follows the UET model in full. I'll add
-a paragraph about this to the v4 cover letter.
+	ret = v4l2_async_register_subdev(&ov7251->sd);
+	if (ret < 0) {
+		dev_err(dev, "could not register v4l2 device\n");
+		goto free_entity;
+	}
 
-Thanks,
-- eric
+Runtime PM is left enabled and the sensor is not powered off. If
+autosuspend has not run before the failed probe is cleaned up, the
+sensor is left powered on, with the regulators and the clock that
+ov7251_set_power_on() enabled still on.
 
---000000000000085c5c0662b18306
-Content-Type: application/pkcs7-signature; name="smime.p7s"
-Content-Transfer-Encoding: base64
-Content-Disposition: attachment; filename="smime.p7s"
-Content-Description: S/MIME Cryptographic Signature
+Keep the runtime PM reference until the subdev is registered, and use
+the existing err_pm_runtime label on failure. It disables runtime PM,
+drops the reference and powers the sensor off.
 
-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
-THSLCC9N61nO6/woOMp7U0lttATSMIeibGPNnU8AizWyI5DxXKkIG5jv1EosjdJwBsJ8ZntvpfIx
-+KplEkYfqN7Sy+7LOzXXkl5KhTkDELRuftv+sahPNzVHW1cJgj0HjMb1sCrFjzcAuO27JA4geQXW
-cl+gyZDv53xtHnMSNmIoqDEINo4yoSHYPGK+cTtGC4K9a6yCXdP2zyLkkSQtZ+hEUOru4dQ1gIZf
-4bWVHOILQGaMbqVAVA1OrjpUNGktgz0CAwEAAaOCAdswggHXMA4GA1UdDwEB/wQEAwIFoDAMBgNV
-HRMBAf8EAjAAMIGTBggrBgEFBQcBAQSBhjCBgzBGBggrBgEFBQcwAoY6aHR0cDovL3NlY3VyZS5n
-bG9iYWxzaWduLmNvbS9jYWNlcnQvZ3NnY2NyNnNtaW1lY2EyMDIzLmNydDA5BggrBgEFBQcwAYYt
-aHR0cDovL29jc3AuZ2xvYmFsc2lnbi5jb20vZ3NnY2NyNnNtaW1lY2EyMDIzMGUGA1UdIAReMFww
-CQYHZ4EMAQUDAzALBgkrBgEEAaAyASgwQgYKKwYBBAGgMgoDAjA0MDIGCCsGAQUFBwIBFiZodHRw
-czovL3d3dy5nbG9iYWxzaWduLmNvbS9yZXBvc2l0b3J5LzBBBgNVHR8EOjA4MDagNKAyhjBodHRw
-Oi8vY3JsLmdsb2JhbHNpZ24uY29tL2dzZ2NjcjZzbWltZWNhMjAyMy5jcmwwIgYDVR0RBBswGYEX
-ZXJpYy5kYXZpc0Bicm9hZGNvbS5jb20wEwYDVR0lBAwwCgYIKwYBBQUHAwQwHwYDVR0jBBgwFoAU
-ACk2nlx6ug+vLVAt26AjhRiwoJIwHQYDVR0OBBYEFIjgxJwMJZ5pkTAB1796PUvJ+W7DMA0GCSqG
-SIb3DQEBCwUAA4ICAQCM/INVouXcD/gHdJNCPtF31BpLUwHGTj4BlO4083w8xuxt0iSjyb0EKv7S
-LBz29Dw9scSTMRS/sY9dotjJ03vVvzceiGB4FbMIZNSKHTy1PTNu0oZR7TwhBEEZHC4RtST9S2hU
-MvDagOAWRM/56PG6FH2i7dnhwtcnsBX8CMeVJQc6SB21LuxJVqgULli/kbrkr1DBVMh2f7oCFHVu
-0VgtvRtACeQVi7ny8wspKNV/WXN2IqT06c0vtUmFUPkidlgGxMzYCfQXbXcE3YvA7+xYqmCY0zdQ
-f/ira3VJoAytznhfRSBRV4gmlChdSg8yoaM6LHNE7igDDqhVFT2QCqkRkIcPOCQYxNE4kViiDKKo
-3VFnREnYmLzRbJkdGY4X3m+N7HOU8R99Zeatx6hN02eJQH1vZ1J9cH4SqxuqDxKi05n3SGE7J4Wc
-oNsgfaIDL28JX+2JBG+gKr/vvjocja5y9G43gvIOs9yEzGBt91FCuuwPedXIIREUcqJtq6+MOvAq
-ZMEsct9jQXibihTD7z9wLTIkXqOHumCc6f53zhsQCRofr8m7Tm0YrckGCHd0BowU12A6oVax5xEQ
-6j1hyszkhFPrlLKAlaFU7VuIwlcjKvN9XYrmOfXfTnYoVV6f1IDwhgbtJNlKnJksqoCzfsbAVd0e
-usA704DOznTCfAYJqjGCAlcwggJTAgEBMGIwUjELMAkGA1UEBhMCQkUxGTAXBgNVBAoTEEdsb2Jh
-bFNpZ24gbnYtc2ExKDAmBgNVBAMTH0dsb2JhbFNpZ24gR0NDIFI2IFNNSU1FIENBIDIwMjMCDFfq
-Ldxf930IzIe8izANBglghkgBZQMEAgEFAKCBxzAvBgkqhkiG9w0BCQQxIgQgQFVsHzxld8GrZr+0
-b7rneCUq0bowt8/XM3OGPe03/dowGAYJKoZIhvcNAQkDMQsGCSqGSIb3DQEHATAcBgkqhkiG9w0B
-CQUxDxcNMjYxMjE1MTk1MzI3WjBcBgkqhkiG9w0BCQ8xTzBNMAsGCWCGSAFlAwQBKjALBglghkgB
-ZQMEARYwCwYJYIZIAWUDBAECMAoGCCqGSIb3DQMHMAsGCSqGSIb3DQEBBzALBglghkgBZQMEAgEw
-DQYJKoZIhvcNAQEBBQAEggEAR+v6LDQHfGrQxiW9ntLQbQc+n5/DpTnxEFRk1jV7+uy58rKCjfcp
-NoH3CTNC5gTvfabFGGsT0VJW4T5P7JRKGcmiC4cwSopJBD29c78OzDA0NVlx+lxsA7CbeW84IPpt
-XQBh7YSW1aiaOhK95Y94nA+9S7A9MQtdSjYxg2Hargll4QrCx5nBdGk5mOjaycwcFIteJN2wQNZp
-Yr8od92LqXlO21QO5TWsBe5GEI2EUh4ifM3sUD9joLnyEgljWDULVD3mhKF3QYBNFlrZ4HgCVaq/
-zHNTkKNgZv1LsA46om7nOsTMdYaXriSuQNJD66VzdgeGABWPezE3Hp2emuq3Kg==
---000000000000085c5c0662b18306--
+Found with a static analysis tool and checked by hand.
+
+Fixes: 207f4162f1c9 ("media: i2c: Add pm_runtime support to ov7251")
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+---
+This touches the same error labels in ov7251_probe() as patch 5/9 of
+Antoine Pichot's v3 series, so the two conflict textually. The fixes do
+not overlap, and I can rebase on top of that series if it goes in first:
+https://lore.kernel.org/all/20261113024059.1087031-1-antoine.pichot@gmail.com/
+
+Compile tested on x86_64 (W=1). I don't have the hardware.
+---
+ drivers/media/i2c/ov7251.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/media/i2c/ov7251.c b/drivers/media/i2c/ov7251.c
+index 9b9bc1226e88..6e19438bac0f 100644
+--- a/drivers/media/i2c/ov7251.c
++++ b/drivers/media/i2c/ov7251.c
+@@ -1748,14 +1748,15 @@ static int ov7251_probe(struct i2c_client *client)
+ 
+ 	pm_runtime_set_autosuspend_delay(&client->dev, 1000);
+ 	pm_runtime_use_autosuspend(&client->dev);
+-	pm_runtime_put_autosuspend(&client->dev);
+ 
+ 	ret = v4l2_async_register_subdev(&ov7251->sd);
+ 	if (ret < 0) {
+ 		dev_err(dev, "could not register v4l2 device\n");
+-		goto free_entity;
++		goto err_pm_runtime;
+ 	}
+ 
++	pm_runtime_put_autosuspend(&client->dev);
++
+ 	ov7251_init_state(&ov7251->sd, NULL);
+ 
+ 	return 0;
+
+
+
+
