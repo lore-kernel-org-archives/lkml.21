@@ -1,94 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.194.8.81
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797314393;
-	b=xJ8A7wF3UhBxislnrxTgkZuEC76R8HvVeUIDZZ0WIzjZYlYXngCB8Lqp5YhFo26aZyHl
-	 dbNto/tAlpzt8SY4D2ehZSojne7LygGxqzj01FEhtLXD5U+G8MH1lNOL6PoBMSJ/nMYzH
-	 CzPsWAXONQnmUO3JzEGObimaMbFUcjjC4mHzCFBninHa3ewiIonhePEBTBoB8g/I1OX3D
-	 RrOXEPkPgVFK3wrjVf9e5pFXxdkZZOLAuqwUaVsXzpwhUHmzVx3ty3WwgC/Gti8Jx/QQx
-	 BqRsLillxsnv2ZQ+MXpnLyXdRMNf34fLsBXVO9iZO+KRG6RFrrx7rAMHrEn7aXjxiJQ==
+	t=1797314453;
+	b=bFk5oKSUIqz5+lOsmuPqamGhTDCKUo0DRcVfMsCfRaVSOyYO/yw5Dh3hKznvJputABWD
+	 QH24iR70ETmqLjguGnI26bX+zkVt1gXo4NyH6F7fmrANY3SzXRV3Y8IRs7w82Q1T3DxhP
+	 4stu/JY6EN1U8je/DzO6zXEF9IQ1IHPr0EzBI8KeGHXx1UXpjQUtTEO7NfFBbCJ1EOYEX
+	 v/4JyqvoOvdConYl+HqcwVxTo/tT9jxhoXFDFh3S0xQ2W8sevd7Ii8O2VGZwuLsExlGMt
+	 rQ+dnDZxZ8nmfjdAYC6Tl3C5y6Q4BIB5ZidkGFEu9t0O0WeYn5J/XIHHJi+nSeMZW4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797314393;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=TtdbR4qFODsfXeXlFHCh13LOcm9tltZYrdg5wt7S4BU=;
-	b=lIdcVL5yo+s7BIXqBWef26/nl/V77fVZwn1u/4cxOdTt7hamo46ng1b1W5iY6pEwkycU
-	 QUsh1tgIB22I89dcD2U7cQqNcFhZ1opwaV9SvWVPG9c7Sli77COKe2BKf2CMCgn0xGE+a
-	 xK229InLBf4dqxE9gilHT6NzgO7cf0GB5JAgevXmfHpyww0juOzls4V+hkBy1riOqeMJL
-	 SCsyA4wwh5EXU4MxXv4TAKGyCAQnvWweJBKgEx7O/2cbUw7Oi+yAFGKyenQCt41l+pJhP
-	 C7OvkH4L0pNZFyxo3GCw7SqB9NEAqu/dP1P/zSCXDOzWY4hg2IlrH/YAjLsIajk9oNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797314453;
+	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=6M3R2/444oYNIjuBkcCu6iZU0xdg5oZ3j4XLN606xFM=;
+	b=KpL7qkCdEjBxQlWIYnMMlnOpu/lOU1tGtAzr3buVKijDUatswEf0wlZsncflka6fw4xV
+	 jajwnq25GDSemH1/cgNbKMUYMbh1Hx4bV+3lonQmem8Wp2xe6PxTQwyyOOA2D8JVCii2+
+	 Rwr9pvd/62E5eRx6fvwny958dK4zSTLKreyJ/+SncI+rGR0MUAX/gIH80QKbOsm2z9dqU
+	 RNfVkJQGaitV9hZTp+aiXnFzS0OHJknqVFMFB0+lr/BoeDZ3EVVrqXOHikxCYaruioTSn
+	 MGZZUVm4S4SSFVIEu4khVJ7+Wezd1QAEjQHuEn+fnXdJa0lKVOzIbma8B5hGyjq9nUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=morsemicro.com;
-	spf=pass smtp.mailfrom=morsemicro.com;
-	dkim=pass header.d=morsemicro-com.20260707.gappssmtp.com header.i=@morsemicro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BVk3CFPz;
-	arc=none smtp.remote-ip=74.125.82.176
-Received: from mail-dy1-f176.google.com (mail-dy1-f176.google.com [74.125.82.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=dolcini.it;
+	spf=pass smtp.mailfrom=dolcini.it;
+	dkim=pass header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=I4xo2tGF;
+	arc=none smtp.remote-ip=217.194.8.81
+Received: from mail11.truemail.it (mail11.truemail.it [217.194.8.81])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5799D606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:59:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5799D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=morsemicro.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=morsemicro.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2023B606A31D;
+	Tue, 15 Dec 2026 06:00:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2023B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=dolcini.it
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dolcini.it
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=morsemicro-com.20260707.gappssmtp.com header.i=@morsemicro-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=BVk3CFPz
-Received: by mail-dy1-f176.google.com with SMTP id 5a478bee46e88-38692f62b22so683578eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 21:59:53 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=morsemicro-com.20260707.gappssmtp.com; s=20260707; t=1797314392; x=1797919192; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TtdbR4qFODsfXeXlFHCh13LOcm9tltZYrdg5wt7S4BU=;
-        b=BVk3CFPzPWxiDR2Rb2wxjPm++oVRxb65euUAblWpGUflzA9mkonrY7u4G7d82BPM2K
-         NQENApkv6/4QxDIL3P6Mcm4jEsjSdPSEaMFG4wTEJdlmqlIHCcxADRnuxp3XLi552hbS
-         wshQrOtUJDXKpAJ+i2CCSRqN7q6oQ0nTv/Am8XuswU19XzhM9TaE3sMWngGc+SW9SKAT
-         LP7IR0vwv3qpe85ljse2gWjHx1+t09QKUzkV9gO1WldD2eR7XOiYKjjD9H+aXd1B1qvk
-         oQJxtQr4NDIs0+y7mEp1IW4htOBH3/YASkTe4Tng5yypS788kA35jfjt8DdSUDLtSizN
-         +3tQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797314392; x=1797919192;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TtdbR4qFODsfXeXlFHCh13LOcm9tltZYrdg5wt7S4BU=;
-        b=q87/mTQq2PKgfssRAJzTIEqmnu8pjTpPDUioJ6KaslG3G2/dXt8vo9A8IK6+4PCJAD
-         z2RRBvSaHUKLX9K7r6nu5u/rLj5EYEnK3UyppkOtLeGqbdQdqrSivX8w3WYouaLGA28C
-         W09gzoUwUDH8CR2lCmwlaLyQ+DUyYtKbjSRtkBzzLabyI54FSCtt+Yg0KHOGI4P6UEii
-         Ori8qa6TuuZNLg0eGUbKuhYjjx7Jz4g7NsSnxYyLs3cFjx5Zf961POVDIVayjRGOD0lt
-         sindvB+rKYQwAibkILvm8jbMhv0N1sBlqu5bLwzONBuvq9EEA9UY6I/GM/w37NWKjbnM
-         LSuQ==
-X-Forwarded-Encrypted: i=1; AL+hErGrSMcITB29YbskOrUSS1Vkn4wZGWXk9lFcw+2QmKz8Ap9XaQdC2XaldbQAxmSkiQYhwqMzFHXqCH4+wQE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG73HtzqefOYVzh7uOQg1I6E7BUun/0FL0WE4aNNHKaUOK4Mlak
-	KPjJuZjxSwwjADHBl+3og4+iDdOTtwu2lvsNrwCErqs5wx8mLkUDOUtxPsAPg7RFiHg=
-X-Gm-Gg: AZFdTZeV8gdFskHmPTTkX+IzN8zRz904DGsAm3oWZP3r0FCRA1o5Y1PVCHA5a+QBD5K
-	74SWv46chdhnkvD4lzPVJx6At5Mus1jIvKRJR05cbnydGLJuekk3A0875hUppz+gglnULUK6uYa
-	kDCCo+CHZZto3HhxBj/o8lPde9waJt576p1q86jGs2VzATKaLFssXi1AgwWArBsWFz139C0GXTG
-	Okh+kcj7B7OmKNMuzmgMBSfVla+IwO0W0BFhgFXJAhf/+egnqNo4SdqErIPEdOH8pKmZLoJJ326
-	8+T7zpKN9BP+srWbZI2afLO4Q0PHjl8+YLIwqGwME1md/5upfrLE0IKJ7tJuf9iiXyAky45kcxa
-	g3gE9pfi6uRzDh8jLTGKWbTZWwy6ajxTs6xHSPtQTV+4RgGKESo2HZe9qL5ty1qJXMjDsfkucow
-	yBf9YgPfqISRHt7yVH+uM88yDkEOZNwyby8vPxHy7sJwv+XIEiKAObiKBVLzbzy1YDZogr2zHGQ
-	LHKN0FpT8tfOeGxQnk5pUsoxUjAn5IbALhgxju/wVoHPfZCvmWJmAt69iJkb+03sUJa+nJ0OIKk
-	2V3XjlCPEEBV9YjlwRfyCbGq3Oa7yjnhGyfYTbbXioUgo3igSveFQRDz0nKRqCCQEo2/
-X-Received: by 2002:a05:7300:434c:b0:386:a554:1074 with SMTP id 5a478bee46e88-38a40b11b3bmr1421066eec.25.1797314392366;
-        Mon, 14 Dec 2026 21:59:52 -0800 (PST)
-Received: from localhost ([60.227.218.91])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a9f3sm2016183c88.2.2026.12.14.21.59.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 21:59:52 -0800 (PST)
-Date: Tue, 15 Dec 2026 16:59:48 +1100
-From: Lachlan Hodges <lachlan.hodges@morsemicro.com>
-To: Ziheng Wei <zihengw03@163.com>
-Cc: Dan Callaghan <dan.callaghan@morsemicro.com>, 
-	Johannes Berg <johannes@sipsolutions.net>, Arien Judge <arien.judge@morsemicro.com>, 
-	linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] wifi: mm81x: fix multicast filter count truncation
- and allocation overflow
-Message-ID: <b74nn45ognuit5sczufuvme3awd7wzcuq6fzpcef4wi2sw53bs@uvtanfhqhenc>
-References: <20261214044023.209167-1-zihengw03@163.com>
+	dkim=pass (2048-bit key, unprotected) header.d=dolcini.it header.i=@dolcini.it header.a=rsa-sha256 header.s=default header.b=I4xo2tGF
+Received: from francesco-nb (93-38-165-215.ip71.fastwebnet.it [93.38.165.215])
+	by mail11.truemail.it (Postfix) with ESMTPA id 926E32195C;
+	Tue, 15 Dec 2026 07:00:47 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=dolcini.it;
+	s=default; t=1797314448;
+	bh=6M3R2/444oYNIjuBkcCu6iZU0xdg5oZ3j4XLN606xFM=; h=From:To:Subject;
+	b=I4xo2tGF1cY/GL4aAVBSt2v9f+CkHym8+pUnVgSzenjv034wLardZnUImVq407puH
+	 7JMIy7+6qYu2BxQc1Qn1vgQLw+/l5tXnzwAh+JpTbcyFw9eRXXxm8E6GAk9kCwDBYY
+	 IJqkYmBTBMDPjCgEgFy2b/C7p27vEjDKRlzFbva5lNAzSg+j4IhYOe7GHUuuTJELqz
+	 8qutSE1D+p5Xq22CeINfi2ONCxWOAzMhLFL3MuLEXw6vUGA+A/yq6S/cvsx7+fdaQn
+	 GFx48hBeom03dIGVrRPWaMGqHt4IP/lGO7YMJ3Fj8MMR2pwLF6SclWfT/NLiGK/eQ1
+	 XMhcl9izeYv6w==
+Date: Tue, 15 Dec 2026 07:00:43 +0100
+From: Francesco Dolcini <francesco@dolcini.it>
+To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
+	andy.shevchenko@gmail.com
+Cc: brgl@kernel.org, conor+dt@kernel.org, devicetree@vger.kernel.org,
+	emanuele.ghidoli@toradex.com, francesco.dolcini@toradex.com,
+	francesco@dolcini.it, krzk+dt@kernel.org, linusw@kernel.org,
+	linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	mwalle@kernel.org, robh@kernel.org
+Subject: Re: [PATCH v2 1/5] gpio: fxl6408: Fix reserved register access and
+ disable burst transfers
+Message-ID: <20261215060043.GA6383@francesco-nb>
+References: <20261214170603.121255-1-gianfranco.mariotti94@gmail.com>
+ <20261214170603.121255-2-gianfranco.mariotti94@gmail.com>
+ <CAHp75VffHUre=AeXp3f5Xb9mVTH7=sKBW5+fuv+WWY-w+dviyA@mail.gmail.com>
+ <20261214203913.140479-1-gianfranco.mariotti94@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,34 +70,68 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <20261214044023.209167-1-zihengw03@163.com>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261214203913.140479-1-gianfranco.mariotti94@gmail.com>
 
-> +	if (addr_count < 0 || addr_count > MCAST_FILTER_COUNT_MAX) {
+Hello,
 
-Can addr_count be negative? Its just the mcast address list count...
-Why would it be < 0 when we receive it?
+On Mon, Dec 14, 2026 at 09:39:13PM +0100, Gianfranco Mariotti wrote:
+> On Mon, Dec 14, 2026 at 07:27:25PM +0200, Andy Shevchenko wrote:
+> > On Mon, Dec 14, 2026 at 7:06 PM Gianfranco Mariotti
+> > <gianfranco.mariotti94@gmail.com> wrote:
+> > >
+> > > All valid registers on the FXL6408 are at odd addresses (0x01..0x13),
+> > > while all even addresses (0x02..0x12) are marked Reserved in the
+> > > datasheet. In addition, the FXL6408 datasheet explicitly states that I2C
+> > > burst read and write modes are not supported.
+> > >
+> > > Currently rd_range and wr_range specify { FXL6408_REG_IO_DIR,
+> > > FXL6408_REG_OUTPUT } (0x03..0x05), exposing the reserved register 0x04
+> > > and causing REGCACHE_MAPLE to group 0x03..0x05 into a contiguous block
+> > > that regcache_sync() attempts to restore with a multi-byte raw I2C write
+> > > on resume. Meanwhile, the read/write OUTPUT_HIGH_Z register (0x07) was
+> > > omitted from rd_range, and setting num_reg_defaults_raw without
+> > > reg_defaults_raw causes regcache_hw_init() to issue raw reads across all
+> > > addresses 0x00..0x13 (bypassing rd_table and volatile_table) and to
+> > > snapshot pre-existing register values as hardware defaults, which skips
+> > > restoring OUTPUT_HIGH_Z on resume if it was already 0 at probe time.
+> > 
+> > I read this, I saw in the cover letter that you have a real HW, but I
+> > still didn't get it. Does any of this (except maybe Hi-Z case) doesn't
+> > work or work in an unexpected way?
+> > 
+> > > List only valid odd registers in rd_range and wr_range, include
+> > > FXL6408_REG_OUTPUT_HIGH_Z in rd_range, enable use_single_read and
+> > > use_single_write, and drop num_reg_defaults_raw so the Maple cache is
+> > > populated on access (priming FXL6408_REG_OUTPUT during probe) and synced
+> > > unconditionally on resume.
+> > 
+> > Yes, yes, but no reason why. Datasheet may list reserved registers and
+> > so on, but is it not working?
+> 
+> Yes, multi-byte writes actually fail on the hardware with -EIO because
+> the chip NACKs after the first data byte:
+> 
+>   # i2ctransfer -f -y 6 w4@0x43 0x03 0x08 0x00 0x08
+>   Error: Sending messages failed: Input/output error
+>   # i2cget -f -y 6 0x43 0x03
+>   0x08
+>   # i2cget -f -y 6 0x43 0x05
+>   0x00
+> 
+> So when regcache_sync() tries to sync 0x03..0x05 as a block on resume,
+> only 0x03 is written and regcache_sync() aborts with -EIO before
+> restoring 0x05.
+> 
+> I will include this in the commit message for v3 so the actual failure
+> is clear.
 
-> +		dev_warn(mors->dev,
-> +			 "Multicast filtering disabled - too many groups (%d) > %d",
-> +			 addr_count, MCAST_FILTER_COUNT_MAX);
-> +		filter = kzalloc_obj(*filter, GFP_ATOMIC);
-> +		if (!filter)
-> +			return 0;
-> +		filter->count = 0;
+For what is worth the original FXL6408 chip this driver was written for
+just works. It seems something specific of the new (not-so)-compatible
+chip you are working on.
 
-nit: don't need to set filter->count after a kzalloc
+Francesco
 
-> +		return (u64)(unsigned long)filter;
-> +	}
->  
-> +	len = struct_size(filter, addr_list, addr_count);
->  	filter = kzalloc(len, GFP_ATOMIC);
->  	if (!filter)
->  		return 0;
 
-Is there a way we can combine these allocs and then only init if we
-have an address count > 0 ? Im sure we can merge these into one.
-
-lachlan
