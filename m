@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339529;
-	b=g3deqDhHxM2wROAoWuFURew+qAdkI+7qpLDnji0K56qtW6wL0TudX03KjJTW9RJpY95P
-	 BWY6myBzNFJEZhBWMNKU9Y13bT8w2vblhmXnZkmzNjreu4FM80QmCvzLvZ5ITCbPm6xQ4
-	 0aKXoNxgm3+JfOtvpqbTFGmm8JxOUPqeaDLPE1vnOwMuhi7qmOwgwa9gVrDdc4uQ1adhA
-	 4nm8BKMzDgloqs61WEQNg2R8FaaJ+p3rJztjzUAFGEQKlJCPShhG+9xCipz6k91K4cQ1e
-	 N+//s3m0LzZTl+llwjThIBCZSUnyVuOiR05IBGWf64R6enfU96YPr1HiyPH9C6LW77Q==
+	t=1797339535;
+	b=w7imxlYv9sz7PzZYh/ZzYD1Bb6kElWNLtw+U5VtomorhW0tOHA590UIkAI8kbhPZ1uFy
+	 1hl321vfeS9pnTQdS+Cxeug2q8w9AKLiPfQQlpUzk5iO/fa69/KV2qaYYCtzacYvCvRfp
+	 eiqX+dh18E615/Oqw5wDPQJgu+FsTHgwFpXRmH8Bmylz2CLT5P9yppnGnkYKl3EBN8Wxi
+	 snJsvR6IFKkLDyI8VNH3fwdiFH7Owz9UV0Z76xClMG87E1LyaWTVdF8nKaoT0/nC0H2rO
+	 y5pVQY1kdjNSFhy1t1yB48rT9LFp59jbwg4QwM+IuxKmvsKc7Ht5uhzFdEvHvZYpwNA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339529;
-	h=Received:DKIM-Signature:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=p5Kru2A+4FCTpAVE/dnqsDu5WFjHqFDb73x+kEQamcE=;
-	b=y8xybYktIAeL/riimyxz1VNgWw60T/FeRn1QA5X9jp+eycUuaggcwG5JkhebMQ8YXIK/
-	 O6m06oGwGJ+HBxlFH7yHjBaeCEmZeoaqt2ieV1kwl8wgPKq36dk+9n008qJ+/lP+xX/T5
-	 376lBKGmc7IDhNm6bkVkLT5Eu+bZGECMyJH1Cbv+aDtVJQfUCUYkA4oopFtSxTiXYY7aV
-	 dVgR9nF0eIyKUKwLtCe2c30G8eov5ohj6A5xJ5Nbz6WbY7TYbN6giT5Gt8I+RYg5JJ+NR
-	 8PC+N1DrxcT+X06dGj+/unYcHSBvojh0tn9yPmvym0XzlI0jwGNNqf4wjlGrWM8EIGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339535;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=A6RgIbAS9erAdMrBj7J7wLFdFhvDEYvSBXjzulBsBMY=;
+	b=JpFdKK89mzythnrGbq7xgcxCHm4hzrLmhZsJziec80rD5YDToy/jbewJMNhYvu3Gd7Rk
+	 RNzvHH1tscPX8gI6yvHM9K4YyB8G++m4rCxcyx1FrXyAKOwXvbsjDKk8CsLhdDEoMsoiO
+	 TYVmx4QhzN9LMVGIrOHTKB6dySVe5iMBBdUyvbWpsX4ZJ0ITlChmpjjJ0xHTeGoxb00eV
+	 i344c8RJGq8JA4QpDd3Y7k2J82YKEc5h1J5vtiCQkYIRYsgyF1r70LwHeJMVILl8EO02Q
+	 TCJRE8KtQ5r+7NbAsu5n3AIo5bqt/cJgWiT2sESbhg79Sg0aFIWBnRLv38ELFnN0/OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUqgO0D1;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RalJChMq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 216BF606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:58:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77EF6606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:58:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UUqgO0D1
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id EE5461F00936;
-	Tue, 15 Dec 2026 12:58:47 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RalJChMq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 993C11F01564;
+	Tue, 15 Dec 2026 12:58:54 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797339528;
-	bh=p5Kru2A+4FCTpAVE/dnqsDu5WFjHqFDb73x+kEQamcE=;
-	h=From:Subject:Date:To:Cc;
-	b=UUqgO0D1//TgmWcuyWTIeEixX3aOWmEtXUKFwNos58IlFAxzfDZX8+EXIPO2NJXs0
-	 QZwiUA9JwM0DjeXKL6fngILxGKqNKJ5SUWpEKtTmNwI4F4WC/zZr3SEu1I1itzBTal
-	 +tHzebpfc61+Aiame9eeewZ20ZgTd3gtMsHc5/5JRaDhYi1zEDbDMdZ5PEFiq0tEjE
-	 nEctzVNtJJSAVljgt1suARd7agX6lqsUE0CKrorfXq/ujTT49W+Rjtem56FYZjHYER
-	 e/BngQwdEvuj3o2M4q5dHzXKbTegroooT47oEFpbCugo4Gh75AZ9YizPtskiRwAhXd
-	 4Sq70O73zWtmg==
+	s=k20260515; t=1797339535;
+	bh=A6RgIbAS9erAdMrBj7J7wLFdFhvDEYvSBXjzulBsBMY=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=RalJChMqHgydDRK5WzThv0FWZGhbVNzZrca54eSevJ8hNQ7oLF479UyxHSQPE9+73
+	 FIs0iN8c4zKt2LSp80KAjdQ1NMonAJKm/IHllI7Mp2eDd5WdMAyEd8jJfUopGh2VHV
+	 pLNEsNOdhjdxNUb9nk3ww16zLxNoqSrR4rs0trUT9sCEh1PsWjrm01k8FeYGHdOBos
+	 aoEFFkJH98N6bUqnkP2v8deighuZu5SfYuPZHs3meP+QxYI8oGvLUWKaa+PWZ5BquR
+	 R+Dj1j04XP4/6jZEjiGXGYZTM8I7Bsi2yCYGjnfO/sZP+SpMzgitiW0mVjgUASwtEQ
+	 KcAA+s9tf6wjQ==
 From: Maxime Ripard <mripard@kernel.org>
-Subject: [PATCH v14 00/10] drm: Add DRM_MODE_ATOMIC_RESET flag
-Date: Tue, 15 Dec 2026 13:58:35 +0100
-Message-Id: <20261215-drm-reset-state-flag-v14-0-40835a6ec943@kernel.org>
+Date: Tue, 15 Dec 2026 13:58:37 +0100
+Subject: [PATCH v14 02/10] drm/atomic: Add
+ drm_atomic_implements_create_state() helper
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,15 +55,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/4XTTW4bMQwF4KsMtDYLUr8jr3qPIgtpRDlCY7sdT
- YwEge9eKAHqKQShWy0+kQ+PH6LyWriK4/QhVr6VWq4XcZxIHyaxPIfLiaEkcZyERGnR4QxpPcP
- KlTeoW9gY8ks4gcxRRuOIsnfiMIlfK+fy9un+eDpM4rnU7bq+f35zo/b6H/BGgLAolxY/Gz2b9
- P0nrxd++XZdT6KJN/lQZpIDRQICe7swKUUu9Yp6KH44iwIEj8Y4zGp2QXeK3ik0UjQgmJAIrXK
- Y0XSK+asQkh0oBhBSSDJZHa1XsVPsTpGjXCwgZGWT1RgdO9spbqcoHCgOEDQbw4ED21l1yvxQC
- EcbzS0XzAm1jQ5N7hS/U2g0i2+5pIgsrZI6YKcQ7plRMIStd5xDIE5obN8Yor0zWopaf5Wbo8o
- uclayd+TOkaO1qDVYy2RVcppcXnrnUWGSqEZO63BEn8lnq9n+2+H718mu/Pu11LJ93a2IoTIs1
- /O5bMepsedSF7jw2wbtNyAJJMXT/f4HQKQwA0YEAAA=
-X-Change-ID: 20260708-drm-reset-state-flag-2fb2b5711f97
+Message-Id: <20261215-drm-reset-state-flag-v14-2-40835a6ec943@kernel.org>
+References: <20261215-drm-reset-state-flag-v14-0-40835a6ec943@kernel.org>
+In-Reply-To: <20261215-drm-reset-state-flag-v14-0-40835a6ec943@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
  Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
  Simona Vetter <simona@ffwll.ch>, Louis Chauvet <louis.chauvet@bootlin.com>, 
@@ -78,197 +72,119 @@ Cc: Daniel Stone <daniels@collabora.com>,
  Sebastian Wick <sebastian.wick@redhat.com>, Simon Ser <contact@emersion.fr>, 
  Victoria Brekenfeld <victoria@system76.com>, 
  Xaver Hugl <xaver.hugl@kde.org>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Maxime Ripard <mripard@kernel.org>, 
- Javier Martinez Canillas <javierm@redhat.com>, 
- Daniel Stone <daniel@fooishbar.org>, Leo Li <sunpeng.li@amd.com>, 
- Rodrigo Siqueira <siqueira@igalia.com>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- amd-gfx@lists.freedesktop.org, 
- Dave Stevenson <dave.stevenson@raspberrypi.com>, 
- =?utf-8?q?Ma=C3=ADra_Canal?= <mcanal@igalia.com>, 
- Raspberry Pi Kernel Maintenance <kernel-list@raspberrypi.com>, 
- Rob Clark <robin.clark@oss.qualcomm.com>, 
- Dmitry Baryshkov <lumag@kernel.org>, 
- Abhinav Kumar <abhinav.kumar@linux.dev>, 
- Jessica Zhang <jesszhan0024@gmail.com>, freedreno@lists.freedesktop.org, 
- Oarora Etimis <oaroraetimis@gmail.com>
+ linux-kernel@vger.kernel.org, Maxime Ripard <mripard@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=7713; i=mripard@kernel.org;
- h=from:subject:message-id; bh=Y6pdnPRj0wdijXjhdaor8MQ+Kf01u6DI0UJb2j7Zdco=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNmKlvVFHFn60vy8a44nHeEsY1Wr27lM9HZb0EyezqMWC
- zf0HE7qmMrCIMzJICumyPJEJuz08vbFVQ72K3/AzGFlAhnCwMUpABNxCWJseOJ3Jehm8/UKs6iU
- Iw6vNvBx3z3XceuU7uzabwmLbfqDyvl6jMuy1QWzyg0nzQxuj3vBWGe1eYGH8bb6D5ML1y9nYXd
- 77LJzhbjyZGmRyLwDygfPSNVp3dWJF3Txj7p99ferVSe9IwE=
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3692; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=rKW8DA98aCEg3NqRoxz5AvHxJ9V5da6fVnqSuTD+Tp8=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNmKlg274rzrNpYYK7ydeWTlBkkH1YnnvsxrWv14bzn73
+ JYasyfHOqayMAhzMsiKKbI8kQk7vbx9cZWD/cofMHNYmUCGMHBxCsBEQkoYGxoXvPrzQj/drUKn
+ QnrqyiyxVT82WOZsDc2Suvt5xpNG0y3rfs+caxgoXhW5dbvjZPkZexgbNjt4vZaWVFx75c+yYwe
+ 2zHARPfbHLKT91qGN9rIL62fLfuLRDdtf9Vli90r1fEvrEFYNAA==
 X-Developer-Key: i=mripard@kernel.org; a=openpgp;
  fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 
-Hi,
+The atomic reset path will need to create pristine default states from
+scratch for every plane, CRTC, and connector. This requires all of them
+to implement the atomic_create_state hook.
 
-Userspace currently has no atomic way to bring a display pipeline back
-to a pristine state. A compositor that wants to start from a known
-baseline must explicitly set every property on every KMS object to its
-default value, which requires tracking which properties exist and what
-their defaults are. This is fragile and must be updated every time a
-new property is added to the kernel.
+Introduce a drm_atomic_implements_create_state() helper that iterates
+over all planes, CRTCs, and connectors and returns whether they all
+provide the hook. Color operations are excluded since they always use
+drm_atomic_helper_colorop_create_state() directly.
 
-This series introduces a new DRM_MODE_ATOMIC_RESET flag for the
-atomic ioctl. When set, the kernel fills the commit with default
-states for all KMS objects before applying the properties supplied in
-the request. Properties not explicitly included remain at their
-defaults. This allows userspace to describe the desired end state
-declaratively, without caring about the current state or the full set
-of properties.
+This will be used both as a precondition before filling a commit with
+default states, and to report the device capability to userspace.
 
-A driver-specific property is added to vkms planes for testing.
-Standard properties are impractical for this: compositors like Mutter
-enumerate all known properties, making it hard to isolate the reset
-behavior in a test.
-
-Mutter has a working implementation using the new flag, with a
-vkms-based test exercising the reset behavior:
-https://gitlab.gnome.org/GNOME/mutter/-/merge_requests/5309
-
-And we have IGT tests as well:
-https://lore.kernel.org/r/20261112162147.766264-1-mripard@kernel.org/
-
-Let me know what you think,
-Maxime
-
+Reviewed-by: Daniel Stone <daniels@collabora.com>
+Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
 Signed-off-by: Maxime Ripard <mripard@kernel.org>
 ---
-Changes in v14:
-- Fixed more sashiko stuff for amdgpu and msm
-- Fix documentation reference to drm_master.leases
-- Update drm_atomic_commit_fill_with_defaults doc with the new EACCES
-  error code, and mention EDEADLK
-- Add helper for kunit test to allocate an acquire context that won't
-  leak if an assertion fails.
-- Link to v13: https://lore.kernel.org/r/20261203-drm-reset-state-flag-v13-0-b09f19f64e64@kernel.org
+ drivers/gpu/drm/drm_atomic.c | 49 ++++++++++++++++++++++++++++++++++++++++++++
+ include/drm/drm_atomic.h     |  2 ++
+ 2 files changed, 51 insertions(+)
 
-Changes in v13:
-- Return EACCES when accessing a resource we don't have a lease for,
-  instead of ENOENT
-- Use a scoped mutex for drm_lease_revoked()
-- Link to v12: https://lore.kernel.org/r/20261120-drm-reset-state-flag-v12-0-42d63d7417fc@kernel.org
+diff --git a/drivers/gpu/drm/drm_atomic.c b/drivers/gpu/drm/drm_atomic.c
+index 61381faf1186..b6f9f2536d63 100644
+--- a/drivers/gpu/drm/drm_atomic.c
++++ b/drivers/gpu/drm/drm_atomic.c
+@@ -1670,10 +1670,59 @@ drm_atomic_get_new_bridge_state(const struct drm_atomic_commit *state,
+ 
+ 	return drm_priv_to_bridge_state(obj_state);
+ }
+ EXPORT_SYMBOL(drm_atomic_get_new_bridge_state);
+ 
++/**
++ * drm_atomic_implements_create_state - check if a device supports creating pristine states
++ * @dev: DRM device
++ *
++ * Check whether every plane, CRTC, and connector in @dev implements the
++ * &drm_plane_funcs.atomic_create_state, &drm_crtc_funcs.atomic_create_state,
++ * and &drm_connector_funcs.atomic_create_state hooks respectively. These hooks
++ * are required to create default states from scratch rather than duplicating
++ * the current state.
++ *
++ * Color operations are not checked because they always use
++ * drm_atomic_helper_colorop_create_state() and do not have a per-driver hook.
++ *
++ * Returns:
++ * True if all objects implement atomic_create_state, false otherwise.
++ */
++bool drm_atomic_implements_create_state(struct drm_device *dev)
++{
++	struct drm_connector_list_iter conn_iter;
++	struct drm_connector *connector;
++	struct drm_plane *plane;
++	struct drm_crtc *crtc;
++
++	/*
++	 * colorops don't have an atomic_create_state hook but
++	 * drm_atomic_helper_colorop_create_state()
++	 */
++
++	drm_for_each_plane(plane, dev)
++		if (!plane->funcs->atomic_create_state)
++			return false;
++
++	drm_for_each_crtc(crtc, dev)
++		if (!crtc->funcs->atomic_create_state)
++			return false;
++
++	drm_connector_list_iter_begin(dev, &conn_iter);
++	drm_for_each_connector_iter(connector, &conn_iter) {
++		if (!connector->funcs->atomic_create_state) {
++			drm_connector_list_iter_end(&conn_iter);
++			return false;
++		}
++	}
++	drm_connector_list_iter_end(&conn_iter);
++
++	return true;
++}
++EXPORT_SYMBOL(drm_atomic_implements_create_state);
++
+ /**
+  * drm_atomic_add_encoder_bridges - add bridges attached to an encoder
+  * @state: atomic state
+  * @encoder: DRM encoder
+  *
+diff --git a/include/drm/drm_atomic.h b/include/drm/drm_atomic.h
+index 6babffaa7733..4d5063141e10 100644
+--- a/include/drm/drm_atomic.h
++++ b/include/drm/drm_atomic.h
+@@ -705,10 +705,12 @@ int drm_crtc_commit_wait(struct drm_crtc_commit *commit);
+ 
+ struct drm_atomic_commit * __must_check
+ drm_atomic_commit_alloc(struct drm_device *dev);
+ void drm_atomic_commit_clear(struct drm_atomic_commit *state);
+ 
++bool drm_atomic_implements_create_state(struct drm_device *dev);
++
+ /**
+  * drm_atomic_commit_get - acquire a reference to the atomic state
+  * @state: The atomic state
+  *
+  * Returns a new reference to the @state
 
-Changes in v12:
-- Re-add drm_lease flag to differentiate an empty from a revoked lease
-- Link to v11: https://lore.kernel.org/r/20261116-drm-reset-state-flag-v11-0-378b3f7bef32@kernel.org
-
-Changes in v11:
-- Reorder object state allocations to be more robust against lease revocation
-- Bring back lease revocation check
-- Link to v10: https://lore.kernel.org/r/20261112-drm-reset-state-flag-v10-0-cefaa1ed056d@kernel.org
-
-Changes in v10:
-- Stop trying to make partial lease work, they aren't meant to exist, so
-  we can simply error out when they happen
-- More tests for zpos and color management
-- Fix DPU1 issues reported by sashiko
-- Link to v9: https://lore.kernel.org/r/20261110-drm-reset-state-flag-v9-0-ddb0e26324a0@kernel.org
-
-Changes in v9:
-- Add a flag to know if leases have been revoked or are empty
-- Handle the situation where a leased plane or connector being reset
-  would disable an unleased CRTC
-- Add more kunit tests to cover the new issues reported by sashiko
-- Fix reset-related bugs in amdgpu, vc4 and msm DPU
-- Add a vc4 kunit test for its reset related bug
-- Link to v8: https://lore.kernel.org/r/20261106-drm-reset-state-flag-v8-0-50fd046b705f@kernel.org
-
-Changes in v8:
-- Fix more leases issues
-- Drop applied patches
-- Link to v7: https://lore.kernel.org/r/20261030-drm-reset-state-flag-v7-0-4e55eaeae683@kernel.org
-
-Changes in v7:
-- Fix a whole bunch of sashiko issues to deal with color_mgmt_changed,
-  leases, partially leased devices (like a plane leased but it's crtc
-  isn't) and the interaction with PAGE_FLIP_EVENT better
-- Fix crtc create_state implementation for ssd130x
-- Actually make it possible for a compositor to recreate the same whole
-  state without passing ALLOW_MODESET
-- Fix EDEADLK bugs with kunit tests
-- Don't report DRM_CAP_ATOMIC_RESET on !atomic drivers
-- Fix error handling in vkms for the new property
-- Add more kunit tests for the new corner cases
-- Link to v6: https://lore.kernel.org/r/20261022-drm-reset-state-flag-v6-0-f36d640b7e76@kernel.org
-
-Changes in v6:
-- If using a lease, only considered the leased objects
-- Fix amdgpu plane atomic_create_state implementation
-- Link to v5: https://lore.kernel.org/r/20261016-drm-reset-state-flag-v5-0-dad2d64b693b@kernel.org
-
-Changes in v5:
-- Fix bisection issue
-- Improve the documentation
-- Fix connector hotplugging issue
-- Added kunit tests for drm_atomic_commit_fill_with_defaults()
-- Link to v4: https://lore.kernel.org/r/20260918-drm-reset-state-flag-v4-0-5ad106370f05@kernel.org
-
-Changes in v4:
-- Improve the drm_atomic_get_private_obj_state and
-  drm_atomic_get_connector_state array reallocations
-- Return void on functions to insert an object state into a commit when
-  it cannot fail
-- Rename drm_atomic_can_create_state() into
-  drm_atomic_implements_create_state()
-- Move capability check from drm_atomic_commit_fill_with_defaults to its
-  caller 
-- Added IGT test
-- Link to v3: https://lore.kernel.org/r/20260908-drm-reset-state-flag-v3-0-905570f387a4@kernel.org
-
-Changes in v3:
-- Rebased on top of the latest atomic_create_state series
-- Sebastian Wick created and tested this work with mutter and vkms
-- Fix colorop locking
-- Link to v2: https://lore.kernel.org/r/20260812-drm-reset-state-flag-v2-0-e96ce13317dd@kernel.org
-
-Changes in v2:
-- Fix bisection
-- Add capability to let userspace know if it can reset the state
-- Link to v1: https://lore.kernel.org/r/20260708-drm-reset-state-flag-v1-0-c37dc985485d@kernel.org
-
----
-Maxime Ripard (9):
-      drm/lease: Add a helper to tell whether a lease was revoked
-      drm/atomic: Add drm_atomic_implements_create_state() helper
-      drm/atomic: Allow filling a commit with pristine object states
-      drm/tests: kunit: Add a modeset acquire context helper
-      drm/tests: atomic: Add tests for drm_atomic_commit_fill_with_defaults()
-      drm/amd/display: Take over the current stream and dc_state
-      drm/vc4: Carry the HVS channel over to created CRTC states
-      drm/msm/dpu1: Carry the mixers over to created CRTC states
-      drm/vkms: Add driver-specific plane property for testing
-
-Sebastian Wick (1):
-      drm/atomic-uapi: Add DRM_MODE_ATOMIC_RESET flag
-
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c |  80 ++++
- drivers/gpu/drm/drm_atomic.c                      | 374 +++++++++++++++++++
- drivers/gpu/drm/drm_atomic_uapi.c                 |  44 ++-
- drivers/gpu/drm/drm_ioctl.c                       |   5 +
- drivers/gpu/drm/drm_lease.c                       |  29 ++
- drivers/gpu/drm/msm/disp/dpu1/dpu_crtc.c          |  57 +++
- drivers/gpu/drm/tests/drm_atomic_test.c           | 429 +++++++++++++++++++++-
- drivers/gpu/drm/tests/drm_kunit_helpers.c         |  47 +++
- drivers/gpu/drm/vc4/tests/vc4_test_pv_muxing.c    | 103 ++++++
- drivers/gpu/drm/vc4/vc4_kms.c                     |  16 +-
- drivers/gpu/drm/vkms/vkms_drv.h                   |   3 +
- drivers/gpu/drm/vkms/vkms_plane.c                 |  63 +++-
- include/drm/drm_atomic.h                          |   4 +
- include/drm/drm_auth.h                            |  11 +
- include/drm/drm_kunit_helpers.h                   |   3 +
- include/drm/drm_lease.h                           |   2 +
- include/uapi/drm/drm.h                            |  10 +
- include/uapi/drm/drm_mode.h                       |  22 +-
- 18 files changed, 1292 insertions(+), 10 deletions(-)
----
-base-commit: 4f445f7f4db101fc25cdb70c6a4add597b458195
-change-id: 20260708-drm-reset-state-flag-2fb2b5711f97
-
-Best regards,
 -- 
-Maxime Ripard <mripard@kernel.org>
+2.56.1
 
