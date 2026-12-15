@@ -1,63 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797310012;
-	b=3/SOSPyK0jQQQQZaSq7THoUfQgFVYvcK2vUzXJ/3Tp7oSeqBJNr+z3Z9t9Ky4s7fb3//
-	 SsBzR+bYj2yDYKvbOp/qjQbcpKTkGzqtDEVoAXTd2Ts1NxpHZvjWQlpdayhzkktEfnwXY
-	 L6xIjqQzzTZjh69pjpfUqvdSBoppVhOOa7PZQjrCRjdneRrSXFou/7CCo4ysibxLiQZ0S
-	 TCSx021Z107wmvNXkzFNh7sAwWiHK8iwc337A7x4C5k4ZMluSzhXexJ7BleHey0OIOv/O
-	 TwhDBi9hWxxYzN72KgRqfSiXmkKoaEWwUeAS6j/qNoJE2VOx/USeyJCY052/OYjW5UQ==
+	t=1797310086;
+	b=NBHlp9KR0TOQ0WpvWtS0UVAs5aa9Hedp5tQgPaQ9JQtYtuFtvO2C2XArFkQ64MTpvR9E
+	 4+eKR1XbEp4BkK1aGWfha/aetZXQ19SCgV7u2eiYGgVsW5upvzTaLOh/xeqqRgRq7APXS
+	 9/+chxcWdefCOZZjpxSF9cAG+l7Emmbje61vNhkWz9/xZ29ABb9I1dNlB3y8lsm8JUsPk
+	 scdZqnw4cEt22mgW6mmZcGOtA1YF9XEQTp60wkT99bXl+i0rm9+0fZlSFzUGyfnp2oeen
+	 mWsptLK+vLpQEuPUdNCLyu25VXOnzzMaenMdHUUAHrxIH3GwZvaMorKaM6pYymu3PDQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797310012;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=omOy7ix2v8p7mhRogFiVU30/sohsQaw1/BI63LX15lg=;
-	b=n94pYq3no2X2OR1nOIfdrFjX3d+cGDgRtoy+3ffqayhOd0rNFnxoOB5D4eOK0SBFVXKu
-	 ZKBwz8tBAJnU9ypRj0y6pDjFJ7+5ps8iJDA5Nwo/3vSSCmEXvXyqgj10LlBw/wVhIilb7
-	 Tz5B4l/GiBQDqJWcV7egpOfiTjRb5CmYhjXN+aK8/lABi2wMRYvStDIvmk787VrzsCPon
-	 vbZyrZSe4jbzyFP/+j/HRO6X9e/356JZ/y370324glaV5Xi3BxmmpZVx1gAEfKGUk18Id
-	 2RenedWzN6eo6H6cTVqhuCv+24tBiXy5u+1Hrcgtv5gvT+71+YEcRqlp0nXWY7UsLmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797310086;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:Cc:
+	 Subject:To:References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=SOd5FNmmaPXJmV393eDvunfZNkubpYjbpB/aWVCRopI=;
+	b=xh/r6r12ekZFAe05vtrYutkB0wzb5BFmufjKJA+HzRLdqUzyOdOyoNSZumPeh6O4Qkl9
+	 NkUvumlEbtf1WbOKxcjXtadFegkCYM9+l7EPI8mAyfNZHsia/L50VCmHBHsrQwpP3D+xz
+	 dkZLMrXmDnVlB3qRziq/B7OmCK4/1/VzBue6WfBRDXcykuPh6l0d+v+IxJxMDtt9ky7l5
+	 FPN6TPnEM74pdjMtnW2Gw6lzrq8KHiFVfMiuP8eqszjivyE2gk0tsjD6zk2WJ1t7WuT87
+	 r2gFAOHy1dD1VPyGQBKTyJDGwJoaPO7Ew2cz5w0PaODe1DI1Nh0KMfbsfS/OT4lsaIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BMpAPQo4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="gW/+FJfh";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 896D1606A31D;
-	Tue, 15 Dec 2026 04:46:52 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4529606A31D;
+	Tue, 15 Dec 2026 04:48:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BMpAPQo4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1722E1F00936;
-	Tue, 15 Dec 2026 04:46:52 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gW/+FJfh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1A8DD1F00936;
+	Tue, 15 Dec 2026 04:48:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797310012;
-	bh=omOy7ix2v8p7mhRogFiVU30/sohsQaw1/BI63LX15lg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=BMpAPQo4BlQZJsbqvfQ75KPHVw5ZZ7D1eEMp/N7i5SSJJOzWkxWoeaDobKridVgFd
-	 CVffUJ6IL1gfTu9T27fSn+BiHuCyTEKuq8pUgNKJpe/Qzd85H7qn4Txu9zw7db8QmQ
-	 vywz515KrphmI/y4vOfnKj8TeRlacGcEJsj9OCAILQP4lDu9oTPxESCkvQI2QLp61X
-	 qLKWp+Etv+4MT4zKh3d1g3q2+4LQPfVloEGhbUXr6qxd1k7px5SfG/hZGZCpVgP3Bd
-	 Zr9VxkhV8ihWqsqF5ackhOHu475d0xran5URkGmrS5TawIlVrT4jYDwGoQHzk5vl23
-	 aLU4DbisFdMnA==
-Date: Mon, 14 Dec 2026 20:46:51 -0800
-From: Kees Cook <kees@kernel.org>
-To: Chris Mason <mason@kernel.org>
-Cc: akpm@linux-foundation.org, david@kernel.org, ljs@kernel.org,
-	linux-mm@kvack.org, liam@infradead.org, vbabka@kernel.org,
-	rppt@kernel.org, surenb@google.com, mhocko@suse.com,
-	jannh@google.com, pfalcato@suse.de, shakeel.butt@linux.dev,
-	oleg@redhat.com, peterz@infradead.org, mingo@redhat.com,
-	juri.lelli@redhat.com, vincent.guittot@linaro.org,
-	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
-	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
-	tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com,
-	x86@kernel.org, hpa@zytor.com, ning.sun@intel.com, ardb@kernel.org,
-	ilias.apalodimas@linaro.org, tboot-devel@lists.sourceforge.net,
-	linux-efi@vger.kernel.org, linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm: make mm_count an atomic_long_t
-Message-ID: <202612142045.45B97A1B0@keescook>
-References: <20261209214808.21440-1-mason@kernel.org>
+	s=k20260515; t=1797310086;
+	bh=SOd5FNmmaPXJmV393eDvunfZNkubpYjbpB/aWVCRopI=;
+	h=Date:Cc:Subject:To:References:From:In-Reply-To;
+	b=gW/+FJfhR5VJsbfKT/+2HOjf8gnPt4GRB3RVQutk2hCUIGRCyYR//oeKEzayAJHF9
+	 /7POM/CKRHDSyUiqae+BvdJPwhgBDnL8cQhNdnNTlPVFvPaP2T+l/QEdMHApMsHRD7
+	 +zJjziecqVumisl6XnlT71+9XrkQlIzKvEmCDGlX2L+js/kpd2A7yGIQE2Xocq44nO
+	 15vksx+At5qYI29ozeQ0j1XNbnC7hB8euqd///S45u8AS4ht6rJJp68ZnqIJUrNBkB
+	 2MnicDG2Zd4olY+XNvaY2HyuI5CYVaXwyrUMeVQbPB7ieAS3c/RJJ3OtL5Q0aF+UI7
+	 BYmbKRFkxDbEA==
+Message-ID: <fa5535fb-5596-49f6-83f1-8cb32d192efe@kernel.org>
+Date: Tue, 15 Dec 2026 12:48:03 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,28 +51,44 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209214808.21440-1-mason@kernel.org>
+User-Agent: Mozilla Thunderbird
+Cc: chao@kernel.org, linux-f2fs-devel@lists.sourceforge.net,
+ linux-kernel@vger.kernel.org, zhanxusheng@xiaomi.com,
+ Guikun Yang <yangguikun19@qq.com>, stable@vger.kernel.org
+Subject: Re: [PATCH] f2fs: don't WARN on a dentry of a missing inode in
+ roll-forward recovery
+To: Zhan Xusheng <zhanxusheng1024@gmail.com>, jaegeuk@kernel.org
+References: <20261209020959.752505-1-zhanxusheng1024@gmail.com>
+Content-Language: en-US
+From: Chao Yu <chao@kernel.org>
+In-Reply-To: <20261209020959.752505-1-zhanxusheng1024@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 09, 2026 at 05:00:14PM -0500, Chris Mason wrote:
-> Once an mm_struct has more than 2^32 references, mmdrop() frees it
-> while it's still in use.
+On 12/9/26 10:09, Zhan Xusheng wrote:
+> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
 > 
-> mm_count is a 32-bit atomic_t that mmgrab() doesn't check for overflow.
-> Files like /proc/<pid>/mem hold a reference to the mm while open:
+> When roll-forward recovery puts back the name of an fsynced inode,
+> recover_dentry() looks the name up in the parent directory and, if
+> another inode has it, loads that inode to unlink it.  If that inode
+> fails to load, for example because its NAT entry is missing on a
+> corrupted image, the WARN_ON(1) fires at mount, which panics a machine
+> booted with panic_on_warn.  The error is already returned and recovery
+> fails.
 > 
->     open 2^32 such files
->       proc_mem_open()
->         mmgrab()               /* mm_count wraps back to 1 */
->     close one of them
->       mem_release()
->         mmdrop()               /* mm_count drops to 0 */
->           __mmdrop()           /* frees the mm while it's in use */
+> To reproduce, create a file, sync, remove it, create and fsync another
+> file with the same name, crash, and clear the block address of the old
+> inode in the NAT journal of the checkpoint pack.  The next mount gives:
 > 
-> The fix used here is to widen mm_count to 64 bits on 64-bit kernels.
+>   WARNING: fs/f2fs/recovery.c:231 at f2fs_recover_fsync_data
+> 
+> Print a warning instead.
+> 
+> Reported-by: Guikun Yang <yangguikun19@qq.com>
+> Closes: https://lore.kernel.org/all/tencent_BB8EEFED1178A776D3B5A8151FED28F55407@qq.com/
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
 
-If we gain another such 64-bit user, perhaps we need refcount_long_t?
+Reviewed-by: Chao Yu <chao@kernel.org>
 
--- 
-Kees Cook
+Thanks,
