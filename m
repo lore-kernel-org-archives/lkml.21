@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.242
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.104
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344458;
-	b=abqKTYLV2F3/KL01XquI5/lZgXw4qdazvOuHHhq6pfRjqoHhS9R5eEB/buu2g8t/eAci
-	 DIpkyPXK8qVUn067oNOk0ZFwk7jwZjhKyQw5PiPQNMQn12h0zTzv2jqmUC4rOlKnNzHoL
-	 DLftffIgPoVtyoDN3vkAySRCH/JzFAWrfwzX4VEYd3OWsDtrUcUP6RAo2MONsk2u5m9zm
-	 sUKKjNivcxq5CErLRwY75hxDSJB+SyaWxPBEwO/x0JCQ7Zt0LubfpDaqXCKgarqgLhHvb
-	 5oRMFT+/rsvCIvQRIUnMpwpaR0OTHkqT/P4F6UFfMO2LnLaw+nIHeVLZMcMPt+oJKSw==
+	t=1797344470;
+	b=fejoG+Fg8K8vG+8Rl8oDaFccpXlCKiDYdoLlRtlVTgWAPt43doEeqdqGZaOBdhDopGPE
+	 eUfd1WCy5UvX+25P7w/2Zb5sQslJ9ph5F77rvwFklIwTWwiCBoSIzrjk7aI3FC5lh7kBG
+	 A7k6IzbgZK+qCUp8F+S8+lzI6w79ZfJAfeqkAbncYbmg7Wvqe+a5ZNQI8ARXCeo9sog1Z
+	 xuvaOgCkIcPaOOqcWcdXOX/KUxwdKRmBUZzMNk+f2g+liUYwTFWO7hIYeDl61eM6XN5Sc
+	 Oy5X1FT0Wv5fD1dG+bJIC/SDJCxLIKYrQrN9GTj9eiqhJyxbfPwXfFvmVuF9hUk7hsw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344458;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344470;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=VuePtBniSDPZPeeEq6C54oOdcNvTr9D9YsEaTfKkEh8=;
-	b=XldzcDCrCilpJWjeoPeWh6yEQdduvhGcUwZ06s8A49fJGM8x8KCPjWo7QS5Ul3N1N9ds
-	 ItOSa4GSPtXFuhkkX2Z5CLWfV0Tu95IAlTwJ0YlHoO7VeISEC2/RFiqQP/SFZkn4frbqY
-	 7cFJ+oQn5s8Eyf57kLBDcX8/Hap54jXEhWtJYrY4YsYalC9pQcv6AokyWnlmVlHx7mPY7
-	 YfQgxC8nuuxzP3i32GpGcBCbEy+JAYg+oYkpPtLfr2sYqPchu6EnxvlxCazhBt4Ayi08R
-	 GsU/n8w6VUkPrhJxft/0Cz0pBg++vMx47tuAxQOaPUx8/tWXbPgYYXoXKn2SuFwRHLQ==
+	bh=EWcRZhKhQu5o1aPhK6+YBxDVS33fjnpStAXcCWEpvl4=;
+	b=UiClSP9o3RIgcVj9Vo3/NCgltTsrDG132O/jwJQ6mHJvgZhSgX+PQsQCLvOW3AqbEzLL
+	 x8lZU0uk0I38wuXLwiawWkO6tk4ENe7Qgz8qkAryl8E3lHmRTqf0MrAH48TYRKtPMYn14
+	 H4Sd2zJJAaUStEbdlow2cOOvyAtgfPFTnF/8M/17QEiYki6B79B6SM1h8yxvAlyjhYy8K
+	 xm5ORlVcmWXimS98oAUixASHBFJm5lhej2LrNocWDdqSozGKHjNKSvqg5SERXCQoSS6yk
+	 W5sRJVnSUhBFSUkt5oJm6o2DE8oVlP2Ij0h3M9qXIHVwxC+GYNsHXMeIDSom6luZiZQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VNvmSsKm;
-	arc=none smtp.remote-ip=91.218.175.242
-Received: from mta0.migadu.com (out-242.mta0.migadu.com [91.218.175.242])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=q2z2rprz;
+	arc=none smtp.remote-ip=95.215.58.104
+Received: from mta1.migadu.com (out-104.mta1.migadu.com [95.215.58.104])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 874ED606A327
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:20:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 874ED606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE472606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:21:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE472606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VNvmSsKm
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=q2z2rprz
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=3Hr7CRp9Na+QBR0tt9n1MXsDemSYmHqokISpF4NYCo8=;
+DKIM-Signature: a=rsa-sha256; bh=pmxWuISWsrJ9V8Xa4ga+31UiRpn2OdGOZrqC7q3qLKM=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797344455; v=1; x=1797949255;
- b=VNvmSsKmFV3BajicvqEfgkilugoUXLVEJnnjDBv/nwvaOyKCswGNAsKN1qpqirJ6fRfZQVRX
- KPcv4eo0u1b5JqiPE2ROeyW8STDuA9ETwR1TiAKTeAfjjm5Krg91IAyx5Lv/NjGRB6nNuRsB71f
- qyh5V1xCUq2dFcQVYn8UzXnA=
+ t=1797344467; v=1; x=1797949267;
+ b=q2z2rprz9kx3UeUn70ysudbhLfkbsrsQymSF9glPWbNLRsk72lUyNN8YJYkSwjjWuK6ZICwm
+ vBSf/XPvnWj4YF3tEWErUdVEbap4h/6vje7k8q8Nb11APrNNiJcwKIw5VFPaR9ahkRvvkFYHCvZ
+ Ol7fbF6+dD+YXlKBy7nldO7g=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id f2c1519a43d4625d;
-	Tue, 15 Dec 2026 14:20:54 +0000
-X-Mizu-Trace-ID: f2c1519a43d4625d
+Received: by smtp.migadu.com with ESMTPS id b8138abfe4895a50;
+	Tue, 15 Dec 2026 14:21:06 +0000
+X-Mizu-Trace-ID: b8138abfe4895a50
 X-Migadu-Flow: FLOW_OUT
 From: George Guo <dongtai.guo@linux.dev>
 To: chenhuacai@kernel.org,
@@ -72,11 +72,10 @@ Cc: kernel@xen0n.name,
 	loongarch@lists.linux.dev,
 	live-patching@vger.kernel.org,
 	llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	WangYuli <wangyl5933@chinaunicom.cn>
-Subject: [PATCH v5 08/19] objtool/LoongArch: Add arch_adjusted_addend() for KLP support
-Date: Tue, 15 Dec 2026 06:19:05 -0800
-Message-ID: <20261215141916.16384-9-dongtai.guo@linux.dev>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v5 09/19] objtool/LoongArch: Enable inline alternative cloning for KLP
+Date: Tue, 15 Dec 2026 06:19:06 -0800
+Message-ID: <20261215141916.16384-10-dongtai.guo@linux.dev>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261215141916.16384-1-dongtai.guo@linux.dev>
 References: <20261215141916.16384-1-dongtai.guo@linux.dev>
@@ -93,33 +92,39 @@ Content-Transfer-Encoding: 8bit
 
 From: George Guo <guodongtai@kylinos.cn>
 
-Implement arch_adjusted_addend() to return the relocation addend value.
+An ALTERNATIVE() emits its replacement instructions into a .subsection 1
+placed after the patched function.  When objtool clones the function into
+a livepatch module, clone_inline_alternatives() clones that replacement
+block too, but only for architectures that define ARCH_HAS_INLINE_ALTS.
 
-Co-developed-by: WangYuli <wangyl5933@chinaunicom.cn>
-Signed-off-by: WangYuli <wangyl5933@chinaunicom.cn>
-Co-developed-by: Kexin Liu <liukexin@kylinos.cn>
-Signed-off-by: Kexin Liu <liukexin@kylinos.cn>
+LoongArch uses the same .subsection layout as arm64, and its alternative
+macros now mark the replacement with ANNOTATE_DATA_SPECIAL (see "LoongArch:
+Mark special sections for KLP support").  Define ARCH_HAS_INLINE_ALTS so
+the replacement is cloned; otherwise a livepatch for a function containing
+an ALTERNATIVE() fails to build with "can't find new instruction".
+
+Reproduced by building a livepatch for a function containing an
+ALTERNATIVE() (the base-vmlinux test).
+Link: https://lore.kernel.org/all/ak7QBSm3mmDlB-4u@redhat.com
+
+Reported-by: Joe Lawrence <joe.lawrence@redhat.com>
 Signed-off-by: George Guo <guodongtai@kylinos.cn>
 ---
- tools/objtool/arch/loongarch/decode.c | 5 +++++
- 1 file changed, 5 insertions(+)
+ tools/objtool/arch/loongarch/include/arch/elf.h | 1 +
+ 1 file changed, 1 insertion(+)
 
-diff --git a/tools/objtool/arch/loongarch/decode.c b/tools/objtool/arch/loongarch/decode.c
-index eaf248a82979..e4b968b1dd80 100644
---- a/tools/objtool/arch/loongarch/decode.c
-+++ b/tools/objtool/arch/loongarch/decode.c
-@@ -378,6 +378,11 @@ int arch_klp_convert_reloc_to_got(struct elf *elf, struct section *sec,
- 	return 0;
- }
+diff --git a/tools/objtool/arch/loongarch/include/arch/elf.h b/tools/objtool/arch/loongarch/include/arch/elf.h
+index f3df4d02fd85..a1b7a4deab4b 100644
+--- a/tools/objtool/arch/loongarch/include/arch/elf.h
++++ b/tools/objtool/arch/loongarch/include/arch/elf.h
+@@ -58,6 +58,7 @@
+ #define R_TEXT32		R_LARCH_32_PCREL
+ #define R_TEXT64		R_LARCH_32_PCREL
  
-+u64 arch_adjusted_addend(struct reloc *reloc)
-+{
-+	return reloc_addend(reloc);
-+}
-+
- bool arch_pc_relative_reloc(struct reloc *reloc)
- {
- 	return false;
++#define ARCH_HAS_INLINE_ALTS	1
+ #define ARCH_HAS_PAIRED_RELOCS	1
+ #define ARCH_HAS_KLP_GOT_RELOCS	1
+ 
 -- 
 2.53.0
 
