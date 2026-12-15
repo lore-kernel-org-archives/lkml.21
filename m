@@ -1,51 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347350;
-	b=1Wl8ZCMv1AglVhedAv0QUJ0+Dqtrtrm/0FLI8fPD0RwJJLMwrKsfJpkxDyvvnANK3OL6
-	 lwCausUpAEMVHezMODhFdGFc9GE2yZ6MOkYOrMu88SizuM4yN++Qd3WVcR4AfAuFK6rUy
-	 oVOAv2YyLVmC/+QTBDW7TRuhZrvV6KsCkfMN1l1K4FXEUzKx4hfz6tVWW588YdCcnViNG
-	 UtKvlohuhIzUeSxUT3XuYod7u/bWbn4H+LRbKplHuVKcptLFhF0xX8lK1cUUFs4FU2gC/
-	 wHOPdg/8wyadI5jqjz1F2C3x4U7wiXnm7IX6Wb1t0wNacMedjZW7oT2bISRktQhCYzA==
+	t=1797347360;
+	b=W3RqyppHbZbdOCrQAAE2T/Cx8WIAPwxtaVwwvIUZx+uOSSfT3YDpWyTsk5FBkn7gbRgo
+	 muWVmsh/tDM3Rkv/lhbdgHWsk6btIQdtR8vLrVnywYyvg78p1EUXA8ZjrEnctUnMzvZFS
+	 JI+xcG4J2TE88SOBCTZz/14WGN1D/hy9ckLiMalswrnoVhPkr2i5Jcj7fMpZDig0SCk3H
+	 wyJAR7TAm5tSCUStwCVwYT0edI4R82qWu3K3r6fhPeOlDMjou+r++aYM4dkr5RNjyPFCL
+	 CuKWLfTrvDAhkrq6mpQZk0GANhoKY6SoV8S/p081y0Xf/qQfodS7eWiI2Im9uGEMDnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347350;
-	h=Received:DKIM-Signature:Date:From:To:cc:Subject:Message-ID:
-	 MIME-Version:Content-Type;
-	bh=3jEXBF+eJIG811MiiqT+o2S0ZF7HvwoTelTuf+niV5s=;
-	b=OWihIQJHUn5b29V49oyV4oJvYSF1CVnl3K99x6t+GyBfjweZi/tml7opLMlaLoqTEWW2
-	 pBNm7GvaZRadAtlQVJN4QtNmgIceyy1NA5ysAhE7NfjbZOQwoXoRZ3WgnQlWjdQ2SNUz8
-	 rcNtwfp3yZHTFqC7RpPBq9T2hi326YkksiaQu2neSPLSOWdjdcpmp3wCAl+WXnM46iBWz
-	 kShy0OFotZkwbx0UCukUN4iT0Ik8DWts+tDW32OhSAf+Rhh2qAlso34V9EacUf8gmF8Nr
-	 5ZkjjNkJerUzWmp0XvimKxwUGNmXDpEhmXb00zTsxq89HuYImsmaM9FAQ8R3HEp50qA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347360;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
+	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
+	bh=UOKfwFV3pciVqmuezu1FiWNwnd8Uu132C7RVhXyUgrk=;
+	b=GFN+tnZMLhOLW3/x/kG3F7yEwX0Zgn8kLEnt095P7h9FgoWpqyJ2L1ohdNzZUzkWXaFw
+	 nrreU+UE56fIjSzk/fV2uBlqvoF7GNnpakJS0IugXed3J3Om0FeDseoCTlheWUl7OpY5L
+	 OvUDEhK30PzdKYHP+mNQiJeY+xrc28wrMtwuROFwQjTFCHjgnlJmEoDHyH3KOyfJ33TGk
+	 e5Q7xCyXe/L9KP4EcQv4LG5BU0Uyh85oX6xyqaSn3ObcrILsJgmHTMlrAcZjPA00kR7Ce
+	 v4TEBmUr9Od2MUAwt3rEJ5FRQAhw4y0SYGni2en1OWW9oVhwQs4f3PtgXPliWlcAckQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BkPDBZS4;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="Q1jt/9SD";
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=GF+4uXjW;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=aHqkC8jW;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=gZrcFMgF;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65B6A606A322;
-	Tue, 15 Dec 2026 15:09:10 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4C71606A31D;
+	Tue, 15 Dec 2026 15:09:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4C71606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BkPDBZS4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98BBE1F01566;
-	Tue, 15 Dec 2026 15:09:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797347350;
-	bh=3jEXBF+eJIG811MiiqT+o2S0ZF7HvwoTelTuf+niV5s=;
-	h=Date:From:To:cc:Subject;
-	b=BkPDBZS4y5k6rEbOCi0KNI3Kw/4PLjxyvF0yP+ze1UmsXE9Gmr9wcat/v5Cag1U6c
-	 exbDSL2R5qWZFTTuMGQyn8uYgX5e84cWz9bkw72YeMo9f2JFxJvesZtZKBfr1tPu3g
-	 x+rgbmQ8PTrw5ZqFPeS0yTUir+D4OvvFwxr+YgvuQLAqD3rviVB67uIZORYlCWzlZF
-	 DvVJIGMG06+Ub9heg9LbX5Hl6JRcRYzeT0eHfQ80qi+rYqmrcAA4Q7OC32IJ1NQmqw
-	 mIg/F8WF1lXgbormWE3BwRpKGWki6Lt9avQ1keRl6txA3/aaluyYkEwmxN9BObCOxH
-	 TGiE5l1cfBE7Q==
-Date: Tue, 15 Dec 2026 16:09:07 +0100 (CET)
-From: Jiri Kosina <jikos@kernel.org>
-To: linux-input@vger.kernel.org
-cc: linux-kernel@vger.kernel.org, Benjamin Tissoires <bentiss@kernel.org>, 
-    Peter Hutterer <peter.hutterer@who-t.net>
-Subject: [PATCH] HID: hidraw: allow fasync removal on a revoked file
-Message-ID: <09s521n3-s59n-83rs-p7s1-15p28r6q27s2@xreary.bet>
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Q1jt/9SD;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=GF+4uXjW;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=aHqkC8jW;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=gZrcFMgF
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 5BAC722801;
+	Tue, 15 Dec 2026 15:09:15 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797347356; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=UOKfwFV3pciVqmuezu1FiWNwnd8Uu132C7RVhXyUgrk=;
+	b=Q1jt/9SDP97DWa53MGTq823b0L+PdOK+mKXWA11gb6/nTyDi3wwNFpD0Ak7ytc/3dBupnO
+	+fEvpXBmLUc8x3M2j2QS2U+MWQEsehbD0mLDaMMKGqdpT5zbVc8Ffkv5cLSn5PA4Iv+0KN
+	uFnPUZO7+/QdwUXo3qSdKkikTYk/Kdw=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797347356;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=UOKfwFV3pciVqmuezu1FiWNwnd8Uu132C7RVhXyUgrk=;
+	b=GF+4uXjWnG+SN/6DD/QLXWk9qfxKJ1Kpwqa09hWd9yKLozyAmYcBfuTGEpTHYDXcRrF52Q
+	w/2xdILtJeGn7xBw==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=aHqkC8jW;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=gZrcFMgF
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797347355; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=UOKfwFV3pciVqmuezu1FiWNwnd8Uu132C7RVhXyUgrk=;
+	b=aHqkC8jW/bHmrSqLBOu5nDt8mx0SlD4h9wjt8myIJq87Bjev/uP1iU+Cxa0B2uzocGsJEp
+	/9JyXkyPtKHF8S2Dhz2+7gxU7Z4ZyWiTOIPedHbrIbO+sN02RGQCkjTjPohx6mqAkV3tyk
+	sxU9LYO6/GiNHBGRFcZmvSyeYmo6W04=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797347355;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=UOKfwFV3pciVqmuezu1FiWNwnd8Uu132C7RVhXyUgrk=;
+	b=gZrcFMgFVPaoFZt2CUjbp0GNX5ffj71Wg7l2Zbl3X7JlRpfTemMg2d94/5+U7/CMWYrXD5
+	7RWhCYM/Q08V74Bg==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id D577C1344F;
+	Tue, 15 Dec 2026 15:09:14 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id WjXiLxpYIWtLCAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Tue, 15 Dec 2026 15:09:14 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 5C63211EA40; Tue, 15 Dec 2026 16:09:10 +0100 (CET)
+Date: Tue, 15 Dec 2026 16:09:10 +0100
+From: Jan Kara <jack@suse.cz>
+To: Piyus Kedia <piyus@iiitd.ac.in>
+Cc: Theodore Ts'o <tytso@mit.edu>, linux-ext4@vger.kernel.org, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Zhang Yi <yi.zhang@huawei.com>, linux-kernel@vger.kernel.org, 
+	Kapil Vaswani <kapil@presceralabs.ai>
+Subject: Re: [PATCH v3] ext4: check a cached xattr block before comparing it
+ for sharing
+Message-ID: <nqboxttshsro6gfjaeyawdq53qwfvsxw7ct5enc3zieagjc7un@x43akahan3v3>
+References: <20261207135714.2574316-1-piyus@iiitd.ac.in>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,42 +115,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207135714.2574316-1-piyus@iiitd.ac.in>
+X-Rspamd-Queue-Id: 5BAC722801
+X-Rspamd-Action: no action
+X-Spam-Flag: NO
+X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
+X-Spamd-Result: default: False [-11.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	ARC_NA(0.00)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	MIME_TRACE(0.00)[0:+];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	FREEMAIL_CC(0.00)[mit.edu,vger.kernel.org,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,huawei.com,presceralabs.ai];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[11];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from]
+X-Spam-Level: 
+X-Spam-Score: -11.51
 
-From: Jiri Kosina <jkosina@suse.com>
+On Mon 07-12-26 19:27:14, Piyus Kedia wrote:
+> @@ -3196,7 +3198,31 @@ ext4_xattr_block_cache_find(struct inode *inode,
+>  						 (unsigned long)ce->e_value);
+>  			mb_cache_entry_put(ea_block_cache, ce);
+>  			return bh;
+> -		} else if (ext4_xattr_cmp(header, BHDR(bh)) == 0) {
+> +		}
+> +		/*
+> +		 * The mbcache entry outlives the buffer: if the buffer was
+> +		 * dropped since the block was checked, this is a fresh read
+> +		 * that nothing has checked, and ext4_xattr_cmp() trusts the
+> +		 * value offsets.
+> +		 */
+> +		error = ext4_xattr_check_block(inode, bh);
+> +		if (error) {
+> +			/* Do not offer this block for sharing again. */
+> +			clear_bit(MBE_REUSABLE_B, &ce->e_flags);
+> +			brelse(bh);
+> +			/*
+> +			 * The corruption has been reported.  Unless that stopped
+> +			 * the filesystem, look on rather than fail: the caller
+> +			 * may already have changed its own block in place.
+> +			 */
+> +			if (ext4_emergency_state(inode->i_sb)) {
 
-hidraw_fasync() returns -ENODEV for a revoked list regardless of @on. The 
-VFS calls ->fasync(-1, file, 0) from __fput() to unlink the fasync_struct, 
-so if a file with FASYNC enabled is revoked and then closed, the unlink is 
-skipped, the fasync_struct is leaked, and the list that anchors it is 
-freed by hidraw_release().
+I think this is just an overengineering. If the filesystem is corrupted,
+returning error to userspace is fine (even though we could avoid it in
+principle). We just should not scribble over random memory... So I'm for
+using your v2.
 
-Only refuse new registrations on a revoked file; always allow removal.
+								Honza
 
-Fixes: b31c9d9dc343 ("HID: hidraw: add HIDIOCREVOKE ioctl")
-Signed-off-by: Jiri Kosina <jkosina@suse.com>
----
- drivers/hid/hidraw.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/hid/hidraw.c b/drivers/hid/hidraw.c
-index b4eb3efedac7..35697674cbbd 100644
---- a/drivers/hid/hidraw.c
-+++ b/drivers/hid/hidraw.c
-@@ -378,7 +378,11 @@ static int hidraw_fasync(int fd, struct file *file, int on)
- {
- 	struct hidraw_list *list = file->private_data;
- 
--	if (hidraw_is_revoked(list))
-+	/*
-+	 * Removal (on == 0) must always go through: the VFS calls this on
-+	 * close and the fasync_struct is otherwise leaked.
-+	 */
-+	if (on && hidraw_is_revoked(list))
- 		return -ENODEV;
- 
- 	return fasync_helper(fd, file, on, &list->fasync);
+> +				mb_cache_entry_put(ea_block_cache, ce);
+> +				return ERR_PTR(error);
+> +			}
+> +			ce = mb_cache_entry_find_next(ea_block_cache, ce);
+> +			continue;
+> +		}
+> +		if (ext4_xattr_cmp(header, BHDR(bh)) == 0) {
+>  			*pce = ce;
+>  			return bh;
+>  		}
+> -- 
+> 2.34.1
+> 
 -- 
-Jiri Kosina
-SUSE Labs
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
