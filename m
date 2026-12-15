@@ -1,96 +1,91 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.51.79
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797364169;
-	b=amYWnmDuXbtKDYsnkPdfFDOBlIrOhc5bH8ni1F9KR0oJfbFkEnu5TPmuBSCw4iCV5MJi
-	 pmtge1yDtQ2r5Z/BEedzhnZToTWjbwm5YiiiptesZGTwD9dsWiRTz4PkuzaqyNp6rI/+z
-	 JLBEfhr60lUCJgTakK1VZub80K75+sFvZQuPU+FvT1DMWOVa+k0BzRkJy/4BWimWhjY1Q
-	 hlRdW8jKL0WEnTaRovrxe061qmVdfwqVOYcUyXdQCSdOeSAbKT6sy97vQFUri//3ILf+Y
-	 HfHGIGyubbZw9w9HbHlsbV1TUDA7ETtPbcUYDqlZc7sWuxWjAoLpcOYDWQgp9D6d+5w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797364169;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:To:Cc:References:Subject:From:Content-Language:Reply-To:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
-	 X-Microsoft-Original-Message-ID:MIME-Version:
-	 X-MS-Exchange-MessageSentRepresentingType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=4GSkyQfc0qhY+NQbqmr8ioeYVRDfwQDLMQqpAWBXO7k=;
-	b=XFzh5aF9UmyLolETycTHG4eP6qko4AzJYsOrN9d4C2gXA7v2BfEYpibn7YpsTUrtxaFj
-	 onLG9bmgapAvynYeuz5OVoFIuBNr/GQGCIUzm9FDuH9sbd7Z1JB/dB5PLBC5TnPESURXM
-	 3mDMB5MI3xD6dvNwUlgsaCbHnhAT4JSe3oCFOmcZ5Jjxnudkisj3f0kgXX+TuUSeec8FE
-	 AtlVAukwnhziYn4NjRzWdO+6Cx11Qs1GmnHSeaJambNHb3AfvjCeC1z6l93pf24fZiS2H
-	 UbPIPxDha7opl0IFC9lh2pVQVN/LFDB4d7J4Ju+FrDVo7LrN4LvUgXV31ruvsRGI0tQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=outlook.com;
-	spf=pass smtp.mailfrom=outlook.com;
-	dkim=pass header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=Gk9V5Lm5;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.103.51.79
-Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazolkn19013079.outbound.protection.outlook.com [52.103.51.79])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797364212;
+	b=1iTVSwSMh9kquHcLIdndzViMwrkZxNbc4XikfEorbgQWLxkllQbAbW7c/q3kZCEMzfH4
+	 bG5zVHKTX8SX/tB+cjsBQfHU4TW/E6brD6eRoeWnZMRvs9C+BrJTVYwFbHPVy9XTLjQNE
+	 HfhrnbyrSTN1PjpCmygV17mSdKFv0kwhvs7P1E9YgN78+Yq8EoAMTtIOdgO2t83Wr7gXn
+	 0vJl8HoGqUj4WYOelpGo2OjrjM/3JNhfxTAVu6CJjLeYcilvHU2Fvqkgn2h79jMyD3Rq4
+	 QnHqRktK+ViVuwwr6XlYikszlkBym5IEf3QCiQ3MC99Bqpi7r92aJ8hz7J59JTuS6+w==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364212;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-TM-AS-GCONF:X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=vE0WpVZE/WBnfx/9WD2hu8SmNA55yUqLe9gxGKypkys=;
+	b=M0LOvM5VPWXgzBeQQZdk68IWC6QEQGsTmO/4Or5YgC512kr8D+dTuyi+5yNNylJ+Qomq
+	 bOxGPCkCxNCaBxSUx3Ew9/+PctK9qzDRKhWKeIdWwgvoUFRk9BUmjVSy0wG+J2cuvmzLK
+	 FAxdjDq/ZFuaICc/hMrgoRF+piXVLPDFYOF65rB59NncbkswKzDDMPSC35tRucXv7ixjH
+	 WB9bviZqtHtpFPPVdbTVShOjSj3KszIJjSC1iw3gE8lb18mv7mwXAfnlkltq6aH13qg8m
+	 qOQ+Xr05U1moamPu7QhrPmZQZ+XkFr/3lY9hk2c3ppyIjnsNKoS7KTK+rGzKZvPFpbw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="Y3/uKVXL";
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6DE8606A31D;
-	Tue, 15 Dec 2026 19:49:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C6DE8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=outlook.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=outlook.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C7D0606A31D;
+	Tue, 15 Dec 2026 19:50:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C7D0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=outlook.com header.i=@outlook.com header.a=rsa-sha256 header.s=selector1 header.b=Gk9V5Lm5
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=DaBjFQVNCqqQ6jv4IxpJ9nSWfG1c25S28AC8WaWStD/tvSMNgqMcYD7wWoKM1nurc/eOpbzsqsloobn7S3fUVLDGaOOeGvM2hZc/B2st/SMYrZuTvXzYs19DnfcLL9xVSuZcoSjUyy3Qh2x6aDHNQPbY2RP/NTVm/ErdgceurGj4peAiNl6vYm2ZrpQlbW+QvK6gPR4iZ1ONNZLiJW/MDDz6gzsemdpx9KN0/0xOWceBP6bx5HFdipbfU2x1GeIjYKjWzb2nPO5FdAZlSnZuAdXjuquQyUvMPYx1ws0eUqSeZ2eFRELdsed7PK47EBM1WfvG/f6A7UWqrFKd2EOuOA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=4GSkyQfc0qhY+NQbqmr8ioeYVRDfwQDLMQqpAWBXO7k=;
- b=FYsliy60aYLMkv9RKvPSzh+am+TUudqvP6J3wInCVTFEEXxgscvo8+GqeKE6PsKThioMIzp2qYJHZzk8iC4GC0hoeRBF8DBhxZCA7jm4A66Byykni7R+m7OykiQZ0jKqrWfxk5MzjyQzry+1ndERFckp9C3u4McWHLrGWdD2f9hMXEdBjJi6OdVXiZV+HLA2ho4vn2OurIIBudfG6Fvd9+Sm9OWE0ld2hZqB/Sp6Le6ZklEXo65a6Gk+MddT6gs8vg/AxycaQs4pns37rA0N8ecqcA1weaXxK23MhEhgN0As0/2kFjt8lYd2Nu/QYmv2eTsoU/11JfDKbgmNYBeXTg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=none; dmarc=none;
- dkim=none; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=outlook.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=4GSkyQfc0qhY+NQbqmr8ioeYVRDfwQDLMQqpAWBXO7k=;
- b=Gk9V5Lm5pWJn57WpsvwRmVrfMoUlykn68Kzjd4k4wrr3la5NduiTCWw/uM/UNPkNXwBpdjmptj5pJOmVvirOqYdYgMlzToJGlJEZunyhcfaOGafnbJWnqmDAv0AWIvkFekuLGqErMmbAdQIAY/BnZXogIqPsBRDa4w8Srv4oRgp1LUhYO1E28UEGag0nmZGnfxKRW8GRnL/OXIFTQNg8+RHSa2GTypfYgZrXn/6K8m8HJQWIJZVGrNyHCAlVhyphBulZO2AtmaMCIV4p4VE3nQJp6Cj+7xrgKeXP1pAOgsn1VUJFD7MIMrdYeuOECLh62lXgKs0wJeZty6yYbbQ9EQ==
-Received: from AM8P190MB0963.EURP190.PROD.OUTLOOK.COM (2603:10a6:20b:1c6::7)
- by BR2P190MB2797.EURP190.PROD.OUTLOOK.COM with HTTP via P2P; Tue, 15 Dec 2026
- 19:49:23 +0000
-Received: from AM8P190MB0963.EURP190.PROD.OUTLOOK.COM
- ([fe80::b71:5336:8fd0:af6]) by AM8P190MB0963.EURP190.PROD.OUTLOOK.COM
- ([fe80::b71:5336:8fd0:af6%6]) with mapi id 15.21.0709.009; Tue, 15 Dec 2026
- 19:49:22 +0000
-Message-ID:
- <AM8P190MB0963B733E6D0C22BC201D4078F5F2@AM8P190MB0963.EURP190.PROD.OUTLOOK.COM>
-Date: Tue, 15 Dec 2026 20:49:21 +0100
-User-Agent: Mozilla Thunderbird
-To: alessio.ferri@mythread.it
-Cc: b43-dev@lists.infradead.org, egc112@msn.com,
- linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org,
- linux-wireless@vger.kernel.org, m@bues.ch, ville+git@takio.fi,
- vit9696@protonmail.com, zajec5@gmail.com
-References: <20261109-bcma-ac-rev1-v4-0-de1262c18b54@mythread.it>
-Subject: Re: [PATCH wireless-next v4 00/10] bcma-ac-rev1: support 4352/4360
- rev3 chips
-From: egc <egc112@outlook.com>
-Content-Language: nl, en-GB
-Reply-To: egc112@msn.com
-In-Reply-To: <20261109-bcma-ac-rev1-v4-0-de1262c18b54@mythread.it>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: AS9PR06CA0336.eurprd06.prod.outlook.com
- (2603:10a6:20b:466::6) To AM8P190MB0963.EURP190.PROD.OUTLOOK.COM
- (2603:10a6:20b:1c6::7)
-X-Microsoft-Original-Message-ID:
- <f728476b-d73b-4823-ad93-5aaba700deb5@outlook.com>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=Y3/uKVXL
+Received: from pps.filterd (m0353729.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFH0bQL3677706;
+	Tue, 15 Dec 2026 19:49:52 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:date:from:message-id:mime-version
+	:subject:to; s=pp1; bh=vE0WpVZE/WBnfx/9WD2hu8SmNA55yUqLe9gxGKypk
+	ys=; b=Y3/uKVXLuIA6SrikYn2A7rlPvY1B9ZaP8pfyHI6hRbe7auVIpcSpF+jgp
+	E5kEMl/JBAjltR+1cYLcFhOZBy4w+JkdtErEOjiKXHTl52ugbgKpvAMsTd0lxu8L
+	Lq6rgIjc+ZNuSCdMxROaEurPIP9KOfrEhYrsWGoFvrwTCjk1xa3/yMp1W7/jBcMW
+	Q0DJKwsNks9A6UplL5FKdYsY5X1XD1aPYOP9uv/d21fFPbP+rRWfCR4Jfl+1y0G7
+	mvZ3auT5JALkXNRBdsE90/JrR5tn7l9ckH71yPi5wMrUd6hpQi75xZVVa4Hvdk0B
+	LxJ4eG39u4W5ABiTBAtIES7Jp3gSg==
+Received: from ppma23.wdc07v.mail.ibm.com (5d.69.3da9.ip4.static.sl-reverse.com [169.61.105.93])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyemhtf4-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 19:49:51 +0000 (GMT)
+Received: from pps.filterd (ppma23.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma23.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFJk01L3889772;
+	Tue, 15 Dec 2026 19:49:50 GMT
+Received: from smtprelay06.wdc07v.mail.ibm.com ([172.16.1.73])
+	by ppma23.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhj3h36ft-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 19:49:50 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (smtpav03.dal12v.mail.ibm.com [10.241.53.102])
+	by smtprelay06.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFJnn4I14877276
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 19:49:49 GMT
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 257685803F;
+	Tue, 15 Dec 2026 19:49:49 +0000 (GMT)
+Received: from smtpav03.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7BB1C5805A;
+	Tue, 15 Dec 2026 19:49:45 +0000 (GMT)
+Received: from localhost.localdomain (unknown [9.39.29.62])
+	by smtpav03.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 19:49:45 +0000 (GMT)
+From: Amit Machhiwal <amachhiw@linux.ibm.com>
+To: Anna-Maria Behnsen <anna-maria@linutronix.de>,
+        Frederic Weisbecker <frederic@kernel.org>,
+        Thomas Gleixner <tglx@kernel.org>
+Cc: Amit Machhiwal <amachhiw@linux.ibm.com>, linux-kernel@vger.kernel.org,
+        linuxppc-dev@lists.ozlabs.org,
+        Harsh Prateek Bora <harshpb@linux.ibm.com>,
+        Anushree Mathur <anushree.mathur@linux.ibm.com>,
+        Gautam Menghani <gautam@linux.ibm.com>, stable@vger.kernel.org
+Subject: [PATCH] timers/migration: Size the hierarchy for uneven NUMA CPU distribution
+Date: Wed, 16 Dec 2026 01:19:38 +0530
+Message-ID: <20261215194938.27061-1-amachhiw@linux.ibm.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,127 +95,170 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-Exchange-MessageSentRepresentingType: 1
-X-MS-TrafficTypeDiagnostic: AM8P190MB0963:EE_|BR2P190MB2797:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 7e7f55dd-a29e-42d4-a556-57bf651a0c12
-request-id: 1909a7f9-2a50-43bd-90e1-08df5ae4833a
-X-MS-Office365-Filtering-Correlation-Id: 1909a7f9-2a50-43bd-90e1-08df5ae4833a
-X-Microsoft-Antispam:
-	BCL:0;ARA:14566002|24021099003|39105399006|4140399003|25010399006|8060799015|22141099003|37011999003|6090799003|5072599009|19110799012|15080799012|23021999003|40105399003|3412199025|26104999009|440099028;
-X-Microsoft-Antispam-Message-Info:
-	=?utf-8?B?TmpMK0g2SXdic3dlZ01SQjg1Z05JZ2dzdjl2YWtEUWdyVURhN3hwL2hxd0Vi?=
- =?utf-8?B?TVhPQVU0L3lPVDVWN2tPNm5sZURqWEEwL054VEE3bzlmRzRobUNyUTJwekkx?=
- =?utf-8?B?dEVCbU5BRDJTaVZ5RlljaWJMQ3BTbnExZ0NyVzRvSkVsbUt1eTlpSjMyV29L?=
- =?utf-8?B?M2g3WDRSMEZoVFhDNDZkMndoWmxZdkZOcXV0eFc0RjJlaWRrS1QwZUE3bERH?=
- =?utf-8?B?ei95RW5NelpWWENsRmQ4OFZibk1SSzJZQVZlcmV4a2loVDZ2aEJqOXY5QlRu?=
- =?utf-8?B?MUNyTFkvK2NLR3hVL0lKcDFYSDhZMmhDWVlQRENYUVlOc28vLzNxektGeGVJ?=
- =?utf-8?B?aFFlR1B3YmNLU2ZPOVVtQ09RZ1U5YkRLemFmZEV6aEZ2SHhyV3JQcFM3ZjRG?=
- =?utf-8?B?M004c1poYW13cXZWMHd1bXY3QzIxa3hoY0UvZytudlJHNnpPUFRLbTQ1V3FU?=
- =?utf-8?B?QlFoc0lKdGJRd0REN0pNT1VxcDJEbEZoM2Jha0pZNzRsRGNSTmZkZE4zZUY4?=
- =?utf-8?B?VTlNRlBTMDczSGVDZlJ6Y1dXa085bUJUL2FvczljZXhHSWpvZHhBSDhDSk9v?=
- =?utf-8?B?VWxxcDcycHh5N2ZaQW5ZRW96aU9vSWsvQlRCdVJKWnZ5R1JDd21GWjVCN2sr?=
- =?utf-8?B?NEhFTjJ3ZU1NNFpiS3hZeFlRTUMrck5vdFhIUjdHbTdZRjc0akhuOExHVVY0?=
- =?utf-8?B?bU9ydWdRWGFPVVpTdUViN2x4azhzeVZnenVpSUpJN1NCZVBIbkt5NERreWVh?=
- =?utf-8?B?Z3NrdWw2VE00QW5SdnlYUlpnYklHbnMrcVNkeTQ1eEh0UkV0MG9wSklTNGYv?=
- =?utf-8?B?aEcwOG5uWVVuR2wrM3VqTW5VVUgyMFBmVzJQdVl3WGdBbHZrS1FhUk55eGNV?=
- =?utf-8?B?cE9aTjUxMGUrQyttMm5LeHRtajR1QlluSlBuTWIvL1pGV1M5MndEWW1HL0ds?=
- =?utf-8?B?NUVWd2REUzUwalhyR3JtN0E4c0s5M1dlVzBOMjFzRm5BdUVuWmNsYW9tS3lM?=
- =?utf-8?B?bHEza0k0SEdRU3RBMjY4dnNmdFI1TUJkTjBKOVJabzVNYSt1U3RzbzBTZ3Ru?=
- =?utf-8?B?U3I1VWJ2bGZVQUd1Q05EY2IxUktVK3dWejJHQ1EzLzM5OFUxb01HSDVpeDNP?=
- =?utf-8?B?QWVyUXZ4dDBybkp5RlppZ095bkJKSHhmcmpvdlFhajVXa2Vyd1NBWEo2Wk5O?=
- =?utf-8?B?YzJVTVBUT2RTZ29wMnBSZ2RiSzRReXcyNzhQQ3RORnFOK3RvOVNWUEk1T1Jx?=
- =?utf-8?B?dmEwYkRwcUswZHZrRWgvcnJHNlZ4Z212L2lveWJMQVEwL0Q5VlpFYlMzZUlU?=
- =?utf-8?B?bnpEd0ZXenpWbzlwNzNkUG9MMU9wYjRoU3ozd0xtYW5MbEFTVXdVeWhkMVBL?=
- =?utf-8?B?cTZUZVV2L05maEE9PQ==?=
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ZkFBV1lBakhSQUVGK1BOUW5IR1lZOXp4NGRJYkxESXU0VUVyN20wWStNajVL?=
- =?utf-8?B?aElhTDBOdnI5ekJibklkZXVaNU56SXA1ZXFDU0RrUGg0SThmMDY3VndIdHpX?=
- =?utf-8?B?NHE0cXM5cnQ0U2dJSTl5K2cxbFJ1dkRBODFJWXUvQWYwang4UWQ5MXpZdXVh?=
- =?utf-8?B?UnU1R2lXR01OWFl1eG13MXRPOCtnSGJtdm9IWEV6WmtMaWMwTXdCK1I0dUx2?=
- =?utf-8?B?ZmZQeW9INEF4dkh4cVB3R0FEUXQ5b3E1YjRWekdSMWJhOG5ITFhDK3h3S1Rs?=
- =?utf-8?B?cTFnT2NubzQzYjd5WVU4WnF1b0N2S3k3STNiLzVGSlk5bEFHL2dLbitSQ0lE?=
- =?utf-8?B?aHM3UkNvSXl1R3kwd2xzV1lybE5mTXRXU2tUWSs5U1RuS25jN1R5MHNpR0Q4?=
- =?utf-8?B?VGRLNGNjaUpRVC9xN1AvYWFiL2JiVUJtQ284RnB1QVA2LytHR0JUYTh1Q0Uv?=
- =?utf-8?B?RktoSlFuQXd4WjNIaURlYXhqTWdNYzRHbm11ZXZuQXNybWFKM3VpMmp6Tlh0?=
- =?utf-8?B?RElQV29YdU5rTkNKUTg1YzNURVEvelY0UnpzdDBERi9yN3JZUC9hQ1ZtNlI0?=
- =?utf-8?B?bjhaYjZmb2ZnbTVYUUpmK0xINFVyU3dSYkJCRENpMjcrdTZJTDE0dDduVTkx?=
- =?utf-8?B?N1hwSGJWWFpkTDVwNGw2WnZQNDNzblRhNTNHZ1hxMkZ5ckZwOU9wSUVzT2Ry?=
- =?utf-8?B?emw2OG5FUzhzbVZvUnhBVUVLeWM0K3c1c21MckU4RkE2VkxXUjdaY2I2dWUr?=
- =?utf-8?B?RG9jQnBRc2JXdkN0dEExOURuU3IwUDFqbzd6bkVzeS9Sdk5UTUxPSkNvMlJE?=
- =?utf-8?B?SW8wSkhMb1lvRURRSTF0K1JGS2Vvd2d2elQ2TEdrUkhBMmNQbzlNUm1GbkdX?=
- =?utf-8?B?V3FGSUR0b2ZhZllGUktPeG5KYSs1cWdlMTYzRFUzMElIc3lVOWJYcTlnRnla?=
- =?utf-8?B?K2ZTU3h3VFpWbXpOSk1Felk0S200YU92YXE5SktGVGQxekROYVZDMDJ6OUF6?=
- =?utf-8?B?ZVNUYkp0bnFUQmlCNWxxc0xOTll2VkdqWGpBU0J5Y3Iwd3EzWVFQR0xIOUFx?=
- =?utf-8?B?YXhCN0NGdG9NaGx6Q1FxS2tiOHZTZkhRbjZDK1BsR0dLZlBYUGVwT0p1b09n?=
- =?utf-8?B?U0k2RUVheFZuRTVrczlzalpFak5YT1ZJaEZlSGJvN0NpU01KdlRDMXlnUmxC?=
- =?utf-8?B?M0c2b0pBckRsZUF6VFpSeWlmOUF2Q2ZvQ0VVYytLNmFveCtFQXNJNmJRY0VK?=
- =?utf-8?B?S3VORDBiUHduSFFGTUhHN1N5Y3ZWUVQwNm54RHZWUWZTVEF5eXU4aGYrNDd4?=
- =?utf-8?B?TkMwRVJ2eWZzbFNrdGg0V01heGcxb2xTUzBBT0E2VFEwUlhsdm42Sk1zcFJy?=
- =?utf-8?B?bk5WdDZIa04vaEc0MTRNbUFkM3pDZVRIVStWTCt5RDRSWVQ1V3JvNEdyS1FE?=
- =?utf-8?B?Y3EvZk93SmN4ek1yL2xCZFcxcSt5aWY4UGRHcXI1aFVHUlpIWHZmbnJNWk1r?=
- =?utf-8?B?R3IxMTI4R0grODh1VGd5eFptUG1tbzNqcFpvQjBzOG1xMHNRZUExSEdWeXho?=
- =?utf-8?B?RDZyZXR2L3hZdUMwNTNFVDhWQkszOUx4dFQ3UGJGUjRjWUhhN3F1THFibWhW?=
- =?utf-8?B?M3hGKzFWNStzL0RsR1Z4bEwwbFVtcExlbjJIdTV0NWE5QlB4TU40NUFFenJC?=
- =?utf-8?B?eElmQTdoZHhJMTAzUDhqalR2T0pETHhRWmxsVnhZcy9wMDVzOXYzc2psMzZF?=
- =?utf-8?B?d29RYVlpRUxiMzNXeHAybEpsL1pKVFFDNHdpZW1CNEM0RGpESk1xTTgwOVF1?=
- =?utf-8?B?cE4zelY1aUt5Smg0M3BLR2s0bkJEandGc2JwRy9icXNQYjh2UXgrNlF6R3RF?=
- =?utf-8?B?ektQSk9CZnQrbm9xYnJ2S1l2aysvUUFSSFkwK1NnY0t6VDRFcXZhQUZFKzhF?=
- =?utf-8?Q?DO6LFUJ9QUhHqRdyhrkiiJQjBHN1HhaU?=
-X-OriginatorOrg: outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 1909a7f9-2a50-43bd-90e1-08df5ae4833a
-X-MS-Exchange-CrossTenant-AuthSource: AM8P190MB0963.EURP190.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 19:49:22.7574
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 84df9e7f-e9f6-40af-b435-aaaaaaaaaaaa
-X-MS-Exchange-CrossTenant-RMS-PersistedConsumerOrg:
-	00000000-0000-0000-0000-000000000000
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: BR2P190MB2797
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA3NyBTYWx0ZWRfX9LUsdE4RaaA8
+ 864DGhOvB3W2rFFkBdGlCTh3ZIFDRkzjjVedMx0wkpBi1bNHYaE5ueljQAadYxGBqmPs/5ycPuh
+ OSjXT7DteTHw3XL2VWFavs9y/lMqezc=
+X-Proofpoint-GUID: d2wduEJCZo50h2B2F9BGRjBLTHMSKNmk
+X-Authority-Analysis: v=2.4 cv=Z4N5j3RA c=1 sm=1 tr=0 ts=6b2199df cx=c_pps
+ a=3Bg1Hr4SwmMryq2xdFQyZA==:117 a=3Bg1Hr4SwmMryq2xdFQyZA==:17
+ a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22
+ a=uAbxVGIbfxUO_5tXvNgY:22 a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8
+ a=7FGrlDcDUbapXiNsixcA:9
+X-Proofpoint-ORIG-GUID: d2wduEJCZo50h2B2F9BGRjBLTHMSKNmk
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA3NyBTYWx0ZWRfX21kDiUk2Vyu5
+ /P61dp3iFgt2tnuSDtETKm0bqh1uMJ0wJz87y2oBOr1Y5G4kRcaylgPrB3kWV93fd4yWPzYMiz8
+ D/hlK0rvEYcoxfDr8/8XJ1qi7VWhTLiL9Fe0mXXFQ6qmrDjIKaW/diEtwuq15SMApIcdeM764ZH
+ 3D7tyPG11OZ7C960/tr98uSQXeNzrser6TfxhVxsdKMti6iWSmj56AffDBidrmJnCqDQSvUbcu3
+ W3RYIuDK3Lsl0H0mtDcxTL+SRE2qBEtv92KIh8ww1eBAhC4bQzZodZ9qY0LdwRmExSnJzwWuIup
+ zLZGb7R7ugfrBNepJCWq+PHfN37KfXu0MGdadNi/tkoqDzoS++QdWAjQsd4Tq9ha81Io1QimdxV
+ NqlXRPEs5IAD6oF7hZoagoujVEmAX5ZrDQ9/zWxdNtBeHX4S4vwHZUfBGuxVjZKAD8vqynDpkFJ
+ kpmNWP5EeyIyP6J91ww==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 clxscore=1011 malwarescore=0 phishscore=0 adultscore=0
+ suspectscore=0 impostorscore=0 priorityscore=1501 spamscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150077
 
-On Mon, Nov 09, 2026 at 02:17:50AM +0100, Alessio Ferri wrote:
- > Most of the series was tested by Erik Conijin and Ville Takio, both are
- > cc-ed, but i don't know if i can put their tested by directly in the
- > commit myself or if it is a very suspicious thing to do.
+tmigr_init() computes the number of hierarchy levels once, at early
+boot, from the number of possible CPUs and possible nodes.  It assumes
+that CPUs are spread evenly across nodes: the node-local levels (cpulvl)
+are sized for DIV_ROUND_UP(ncpus, nnodes) CPUs per node, and the levels
+that connect the nodes (nodelvl) are sized from nnodes alone.
 
-Tested-by: Erik Conijn <egc112@msn.com> # Netgear R7000, Linksys EA6900, 
-Netgear R6400 v2
+Groups below tmigr_crossnode_level are never shared between NUMA nodes,
+so each node rounds up on its own and may leave a partially filled group
+behind at every node-local level.  When nodes have different sizes, the
+number of groups at the last node-local level can exceed what a single
+crossnode group (TMIGR_CHILDREN_PER_GROUP children) can take, although
+nnodes alone suggests that one level above is enough.
 
-What this covers, so it is not read as more than it is:
+This was seen on a ppc64le KVM guest with 512 possible CPUs, 64 CPUs
+online at boot and 8 NUMA nodes of very different sizes, when the guest
+is grown to 512 CPUs with CPU hot-add.  The same topology fails the same
+way on x86_64 (QEMU Q35, ACPI CPU hot-add), so this is not specific to
+the architecture or the hotplug driver:
 
-Most of my testing ran on the same changes as carried in OpenWrt
-(the bcma patch of the kmod-b43-next pull request), on OpenWrt main
-with 6.18, not on v4 byte for byte. All boards are Northstar routers
-without an SROM on the radios, so the radio data comes through the
-NVRAM fallback (sromrev=11), and all their BCM4360s are chip rev 3:
+  node:  0  1  2  3    4    5   6    7
+  CPUs:  8  8  8  8  169  101  99  111
 
-- Netgear R7000 and Linksys EA6900: both BCM4360s (core rev 42) come
-   up and have run the out-of-tree b43-next driver under load for many
-   hours, with no bcma errors.
-- The PMU/PLL, the PCIe2 HT request, FORCEHT and the NVRAM parts
-   (revision 11 fields, ledbh4-15, boardflags3) run on these boards.
+  cpus_per_node = 64 -> cpulvl = 2, nodelvl = 1, 3 levels, crossnode = 2
 
-I then applied v4 01-09 to the same 6.18 sources and compared the
-result with what I tested. The BBPLL values v4 computes come out at
-the constants I tested (PLL_CTL2 0x0c31, PLL_CTL3 0x100e). The two
-behaviour changes that reach these boards I checked on a Netgear
-R6400 v2 (BCM4331 + BCM4360 rev 3) from a cold start:
+but the topology needs 66 groups at level 0, 13 at level 1, 2 at level 2
+and one root at level 3, which does not exist.  The single crossnode
+group at level 2 takes 8 level-1 groups: one each for nodes 0-3, three
+for node 4 and one for node 5.  CPU 265 is the 65th CPU of node 5, needs
+a 9th level-1 group, and the setup runs out of levels in
+tmigr_setup_groups():
 
-- 02/10 skips the BBPLL when HT is already up: on this board the
-   BCM4360 comes up without HT (CLKCTLST 0x00010040) and with a 40 MHz
-   ALP clock, so v4 programs the PLL. That matters here: the PLL starts
-   at PLL_CTL3 0x00133333 on this board.
-- 04/10 sets ASYNCGPIO on every chipcommon rev >= 21: CORECTL goes
-   from 0x39 to 0x3d on the SoC (ccrev 42) and from 0x08 to 0x0c on the
-   BCM4331 (ccrev 37); the BCM4360 already has it. Both radios come up
-   and pass traffic, and the GPIO buttons are still registered.
+  WARNING: kernel/time/timer_migration.c:1850 at tmigr_setup_groups+0x6d0/0x820
+  Workqueue: pseries hotplug workqueue pseries_hp_work_fn
+   tmigr_setup_groups+0x1a0/0x820
+   tmigr_add_cpu+0xec/0x4f0
+   tmigr_cpu_prepare+0x8c/0xd0
+   cpuhp_invoke_callback+0x1e0/0xa00
+   ...
+   dlpar_online_cpu+0x210/0x290
+   dlpar_cpu_add+0x218/0x660
+  pseries-hotplug-cpu: Failed to online cpu PowerPC,POWER11, rc: -22,
+  drc index: 10000109
 
-Not covered: chip rev 4 and later (02/10, 03/10), the single-band PCI
-IDs 0x43a1/0x43a2/0x43b2, a radio with a real SROM, and 10/10 (b43
-itself; these boards run b43-next).
+The WARN_ON_ONCE(i >= tmigr_hierarchy_levels) fires and the function
+returns -EINVAL from the CPUHP_TMIGR_PREPARE callback.  The CPU hotplug
+operation fails, and so does every following CPU (265 to 511 here), so
+the guest stays at 265 CPUs instead of the requested 512.  Kernels
+without this check (added by commit 6c181b5667ee ("timers/migration:
+Convert "while" loops to use "for"")) do not fail the CPU hotplug
+operation: the hierarchy ends up with a second parentless top level
+group.  Depending on the version this is reported by the single root
+assertion added by commit 868c9037df62 ("timers/migration: Fix
+off-by-one root mis-connection") and by a follow-up WARN in
+__walk_groups(), as observed with a RHEL 10.2 guest, or not at all.
 
-Erik
+Fix this by sizing the crossnode levels from a bound on the number of
+groups at the last node-local level instead of from nnodes.  Per-node
+CPU counts are not available at this point, because CPUs that are
+possible but not yet present have no meaningful node, so the bound can
+only use ncpus and nnodes: ncpus divided by the number of CPUs a group
+at that level can hold, rounded up, plus one partially filled group for
+every node but one.
 
+For the topology above this gives 4 levels (cpulvl = 2, nodelvl = 2).
+For evenly distributed systems the tree built at runtime is unchanged,
+because tmigr_setup_groups() stops at the first level with a single
+group.  At most one level is added, which costs one more entry in
+hier->level_list[] and in the temporary stack array.
+
+The bound is conservative and not tight: it may allocate one level more
+than strictly needed for some layouts.
+
+Tested on KVM guests with the topology above, 64 CPUs at boot and
+hot-add to 512 CPUs:
+
+  ppc64le (v7.4-rc7)
+    without this patch: "Timer migration: 3 hierarchy levels", WARN at
+                        CPU 265 as above, nproc stops at 265
+    with this patch:    "Timer migration: 4 hierarchy levels; 8 children
+                        per group; 2 crossnode level", all 512 CPUs come
+                        online, no warning in the kernel log
+
+  x86_64, QEMU Q35 (v7.4-rc7)
+    without this patch: 3 hierarchy levels, same WARN at line 1850 from
+                        online_store(), nproc stops at 288 (nodes 0-7
+                        have 8/8/8/8/128/64/64/0 CPUs online)
+    with this patch:    4 hierarchy levels, all 512 CPUs come online,
+                        no warning in the kernel log
+
+Fixes: 7ee988770326 ("timers: Implement the hierarchical pull model")
+Cc: stable@vger.kernel.org
+Reported-by: Anushree Mathur <anushree.mathur@linux.ibm.com>
+Signed-off-by: Amit Machhiwal <amachhiw@linux.ibm.com>
+---
+ kernel/time/timer_migration.c | 18 +++++++++++++++---
+ 1 file changed, 15 insertions(+), 3 deletions(-)
+
+diff --git a/kernel/time/timer_migration.c b/kernel/time/timer_migration.c
+index f920e73fff51..d3903a7ecd1b 100644
+--- a/kernel/time/timer_migration.c
++++ b/kernel/time/timer_migration.c
+@@ -2109,7 +2109,7 @@ static int tmigr_cpu_prepare(unsigned int cpu)
+ 
+ static int __init tmigr_init(void)
+ {
+-	unsigned int cpulvl, nodelvl, cpus_per_node;
++	unsigned int cpulvl, nodelvl, cpus_per_node, ngroups;
+ 	unsigned int nnodes = num_possible_nodes();
+ 	unsigned int ncpus = num_possible_cpus();
+ 	int ret = -ENOMEM;
+@@ -2141,8 +2141,20 @@ static int __init tmigr_init(void)
+ 	cpulvl = DIV_ROUND_UP(order_base_2(cpus_per_node),
+ 			      ilog2(TMIGR_CHILDREN_PER_GROUP));
+ 
+-	/* Calculate the extra levels to connect all nodes */
+-	nodelvl = DIV_ROUND_UP(order_base_2(nnodes),
++	/*
++	 * Groups below the crossnode level are never shared between NUMA
++	 * nodes, so every node may leave one partially filled group behind at
++	 * the last node-local level. When the CPUs are not spread evenly, a
++	 * node can also need more groups than a single crossnode group can
++	 * take as children. Bound the number of groups at the last node-local
++	 * level and calculate the extra levels needed to connect them.
++	 */
++	ngroups = DIV_ROUND_UP(ncpus, 1U << (ilog2(TMIGR_CHILDREN_PER_GROUP) * cpulvl));
++	if (cpulvl)
++		ngroups += nnodes - 1;
++
++	/* Calculate the extra levels to connect all groups */
++	nodelvl = DIV_ROUND_UP(order_base_2(ngroups),
+ 			       ilog2(TMIGR_CHILDREN_PER_GROUP));
+ 
+ 	tmigr_hierarchy_levels = cpulvl + nodelvl;
+
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+-- 
+2.54.0 (Apple Git-157)
 
