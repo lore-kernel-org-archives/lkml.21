@@ -1,47 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358631;
-	b=QoPvO5NZlX5GExY9WEjOHZBgqEZNIdeGq5GD1uOUnLFx93KcVsYNiKX5r1vRdTRiQzJN
-	 PkvfR2ldpNNukSaarRJoSITlTP78KnqhZ1sfSgA0DNS5d2KxZxOhuDAVBAINdUUQZiIe1
-	 7WsqP21e0fL233781TcgqUvSpmqWOw3+/prIEwQO2YrrukIfmX/W+a5Z+nrmdU+xZttyT
-	 hXsAalBGSiznXWBEyKDOuFI65YZubUFixrn5BxkuLE81f9gB9jrTMngyQs7f0wRfCw0Jl
-	 SQjeSWRNLNeK0nlOKb6CU6Q3szVeNXeyYQ0rf5u/NAxDXqHDNB87TOsgGyepw1WKOdg==
+	t=1797358785;
+	b=a3kEV/sbEeXX5FdUDNkbljphxudEkLqwlloZGC+2A3qg1zB3Xk1VQGS5UWR4puzZSkxe
+	 xgktLqi7E7ZzNnHHf4dXId7xvsOgAbW2aEjBIq3ZaBs/crF/STHKWY85UYxv8BOC9dzzf
+	 0qitTLA61/eJYDQFsQTdhjhn/lq1LR9k+RbSF57Goa2D0fD8PNLueavK4NgddL8NXSzYq
+	 guW6ATdYEijXZwmPRHwnrbgMQiujvVzHVTaVxzQdAmN3sH6Fs3iv7xyAVsSQSFI+z/nCz
+	 2/wlYEYZ4es1bZlLLZOBN+Dt877aTVcuhMqabm0tVVaZKHF6qemSLtrjmlU3UXHMccw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358631;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=BsCUBoMA+6FAtpSgdTlPwOvJG13WmNE2lsFCpTuoZD8=;
-	b=Zr9Oo6FFGBaAn12fJlWASs4wfrHZctUE3UA2N6s0R87irGu+f5xTvaNUEQ24aLGuMDns
-	 +elTnG3lBGgOsOn5q8lsD9nV0w/l4H6naamxSQuFNDuxrH0DiPPfArpBx12qvCWbnAqc8
-	 P6ML7dVcUyXk6WnW1BziSGH/NhiczFBGkQTDgB3c+mSGlVwCil2f5SSBdQa5lp8jMfD/j
-	 ZELcIxRu5p5zOHaNZLchcMhT7qok75J9vK4fCJYicN+2gWP+yTWvlSzuNfEtJ3fdLqYsS
-	 MjICLEe+xZm8+U1ptc/8QOMsHcT/fwxoN7cHNUbAD6SLq6QerPLbyIa22zFZ93WkCzw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358785;
+	h=Received:DKIM-Signature:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=NqiUPYJSib3UPLDLR0MQX084q8majRUPCD2aUgyZaRo=;
+	b=RcK7MwN03Ocn42KXGi7BdgxovRMfIHyREHvqtD4GSl3YaSkBtnAGdEweXBVo0M46axUp
+	 u6ZyNPtp+JQP8DKN4WjHw6ZThYG5e1t3RngjKdTdMUiJLp68YKJ/15JH4f2K+Y5M32wim
+	 2Oh53g+ifwKTyk/HID6+Pi1Ldzf6c/U3BxaXalRHgx5s4JiWNxFCUtodmTeFZe82CXA38
+	 eaoMhtEOZbmr5ppQCwUCiLa4cxB01Si+iUyXXQUaThaeds271NmPuXEnrSDcR5YE0Kptj
+	 318SZPQQi9K4fQ6qnGaLtzf7Ta33JSo0Io8DQyYmnza+wAqRjWbdnsdqO1qAkmPFuVw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkO7zfJQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViMsKRc4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 778D0606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:17:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 287E1606A31D;
+	Tue, 15 Dec 2026 18:19:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YkO7zfJQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D37091F00936;
-	Tue, 15 Dec 2026 18:17:08 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ViMsKRc4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 212A41F00936;
+	Tue, 15 Dec 2026 18:19:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797358631;
-	bh=BsCUBoMA+6FAtpSgdTlPwOvJG13WmNE2lsFCpTuoZD8=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=YkO7zfJQu3B67WeWK3TTlXQB8FV+F9pSpS4jjxz2V3KdnPKjYv47fls3YqSKWqtqq
-	 af+auDoCLvrNhHDAbt56Pz3Og8KygKICjaK584A5YldhOpDM1+hEe0i75mZL+cxV84
-	 Tl2fRqFO7wUto6+oM3/7iVV8J2kzLyhL/8k1BS3sqoA/B7F4u/wPxfBrMy4W9ADLDS
-	 J5J5YoW1nnSxZaNup2REDJV8f11WDNfW74uBLubRDpWl+PValv7fQ8wpUFXI4PnLih
-	 o0HpI5tc2p1JHii0X2GML/X1UjKAXjXWWkUQz328cDaaOvYx3Zx905r3sMPIwMYhyJ
-	 RwJo7FGgREmsQ==
-Message-ID: <8f0537dd-b1fa-4b91-aa7d-3cbbe32f42ad@kernel.org>
-Date: Tue, 15 Dec 2026 19:17:04 +0100
+	s=k20260515; t=1797358784;
+	bh=NqiUPYJSib3UPLDLR0MQX084q8majRUPCD2aUgyZaRo=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=ViMsKRc4kMvIXzRXeKzmGcx2nF/jmqFJE3HwVyDFuU0erBHMmXCc6wQJ7lcipKfPA
+	 wkTsSedsX6nxz0VCHgZ1Mfj0ry+/KpJyjq4S1LctfTNqFF92zDv+BBoywh8IsWMPFb
+	 /JSkzbrUR0GRE0srsizzTxNrM/l7XGcfjbV5bI3bnuwysxTOnHPgBlumDufLb1Aq9R
+	 AAGbuT7i/gBX6ObLsG6nvBKY3OujlEO4C/6B86t2jdQes7dZt+6y2KPMk91sS1NAdl
+	 VQxlz+h6vovDa7vVn1nsgzg9cKGRgxx9YcXGHvsc8ShZNAMKJl1yE9atz9FjJgQY7V
+	 TvOpVvBJ5LXmQ==
+Date: Tue, 15 Dec 2026 08:19:43 -1000
+Message-ID: <68e3aa79415ea1a5723e84915d089728@kernel.org>
+From: Tejun Heo <tj@kernel.org>
+To: Johannes Weiner <hannes@cmpxchg.org>, =?UTF-8?Q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: cgroups@vger.kernel.org, linux-kernel@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
+Subject: Re: [PATCHSET cgroup/for-7.5] cgroup: Don't miss migrated tasks in task walks
+In-Reply-To: <20261209221939.1602535-1-tj@kernel.org>
+References: <20261209221939.1602535-1-tj@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,44 +57,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] soc: fsl: dpio: Unlink the notification context on
- registration failure
-To: Ioana Ciornei <ioana.ciornei@nxp.com>, Josua Mayer <josua@solid-run.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Haiying Wang <haiying.wang@nxp.com>, Stuart Yoder <stuart.yoder@nxp.com>,
- Roy Pledge <Roy.Pledge@nxp.com>, linux-kernel@vger.kernel.org,
- linuxppc-dev@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org
-References: <20261214-dpio-notify-ctx-unlink-v1-1-7290298d033b@solid-run.com>
- <zkwxokeuu7ggjohospgavaq43lprnvcruzwmh5vyf6d2etca3a@xhrulmducwzc>
-Content-Language: fr-FR
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-In-Reply-To: <zkwxokeuu7ggjohospgavaq43lprnvcruzwmh5vyf6d2etca3a@xhrulmducwzc>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
+> This patchset contains the following 2 patches.
+>
+>  0001 cgroup: Convert css_set_table to rhashtable
+>  0002 cgroup: Move tasks only to new css_sets
 
+Applied 1-2 and the two follow-up patches, 3/2 as v2 and 4/2, to
+cgroup/for-7.5.
 
-Le 15/12/2026 à 17:36, Ioana Ciornei a écrit :
-> On Mon, Dec 14, 2026 at 12:41:56PM +0100, Josua Mayer wrote:
->> dpaa2_io_service_register() adds the notification context to the DPIO's
->> list before enabling CDAN generation. If enabling fails, the error is
->> returned with the context still on the list. Callers such as
->> dpaa2_eth_setup_dpio() then free the channel that embeds the context,
->> leaving a dangling list entry that later list operations write through.
->>
->> Remove the context from the list when enabling CDAN generation fails.
->>
->> Fixes: 780b626323d7 ("bus: fsl-mc: dpio: add the DPAA2 DPIO service interface")
->> Assisted-by: LLM
+Thanks.
 
-This is outdated, see commit 1e035297ffda ("docs: remove Assisted-by 
-references")
-
-I will remove it while applying.
-
->> Signed-off-by: Josua Mayer <josua@solid-run.com>
-> 
-> Reviewed-by: Ioana Ciornei <ioana.ciornei@nxp.com>
-> 
-
+--
+tejun
