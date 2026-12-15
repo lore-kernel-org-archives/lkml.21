@@ -1,54 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.226
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344580;
-	b=hA2ZQDC6qG8qDEnBq9HHV3fTitZxXnIUElBptWX2vhKtLABQPdrhvjA7fh1Wf+Hi7VSN
-	 Z3O+t5afHRs5v0hI4HsO5udYFEfyIZzO8uYkkhsKIlTG37PUuXxb1TAkYCNZxWK4GCunD
-	 v6nOwPnsFWo9YQYCVr0+BfPF5AQAcyKID99rlU+P9uMCjDfJzLKzIlM/dNLCHpstNMKxF
-	 sMswbOcdFJi98gZLFznP5gfdetx5qFjBgj3IcBLwlIC00AoZhz+d3CZTRkiHaDC/xRFbl
-	 pGlFohtvQr8Abtr2L5TtI3rqm1lS6zQWyjUONxp2MqySOKXvX7Uvz6K4F3N1WFP01dw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344580;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=TpYKclUkeUPV8AGqIjY6bgsacVbfJtpmWg88ior7IX4=;
-	b=PD/XomDHz2JqbgabMwEKuezFDrtzZIRdbu7TO6wXf98ro9cmcQ4erXASAEsNCsEzwwYR
-	 5PMRun6yzuUMiQQPmsVyhTG2S4nPA3RNE9+vAbhLlput+GfB/x8S8+4TXapxxAv6gATHd
-	 v/sabQ47tr3zHrHw9bEhVoa7zXyMS8oZVMTK8ztcmWlxlzO4PpW7qCzlP8zjxUK5faZB1
-	 4tgCaINxmRbp0X5/vchv8IslRGxFMuYR0YKNbDPA4rD30YfFoKoi5bg2eLrQw3cDwELp2
-	 UZdf/E9DehtkpNKEN1usYdvlgWczYgR5pmF7LMEHHf/z8UN6gEuiIYGGaSsjl55fkwQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=peUfmF2E;
-	arc=none smtp.remote-ip=95.215.58.226
-Received: from mta1.migadu.com (out-226.mta1.migadu.com [95.215.58.226])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797344611;
+	b=cw96NXOdSoCqSpNmIuxMtBRY7v49YNc4wWgc/GNwuQ6npGqgDH4GMLI+pM77q+yfIBI8
+	 ip/RwGr05pCLxeAVTlF2L49InwZwCzOG6saK6ItlSTcTrsjiZLgvgZbJlkN7bOibeEB6e
+	 37G8SYp+4ldfGo62kpix0ijltghC2z96N2qBX3PGmhEgZUQxI6E/i+c66RC3H0HIMuFXV
+	 dcHgOZlxK17/JTFDw3yYu0b7B1aAy1seHuCmHugmlv2h/X+Lk5t0PqvhA6oj0VwlZf77w
+	 CikkfN47woDBXgLbdnvSWYKk7XE0qiexoamLU7zCCGSXs7aRIgEFOi0EEUwEZvCFIRg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344611;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=C+UKLNQUEzeJfjCEj3yURyntiFiwH3o9eIWBx7hO5po=;
+	b=AfiGajI18RBfV4CriQNyvylW3pKg5Cc3qa7MzozvDGuOAHXZA9MnJkdMZpkiqIBhKY6k
+	 42dxEkI59/U3CwzqXgF9jsU9mk9xi4yi023F/hu6d08xeIksaF1Z2rIFbaKjplvvM2pzn
+	 QjRg5xOQMCp0lwF1mjZeVGEQ4ZZ9POXiHPTVcZvtecNTYFv1qQ1TEmmT1bZzfeHlwxaRq
+	 RH6uA6MaEFaKMYuHUf0Fau1dAJeM5MTSdgJq9JyjkXWx/AkqNtP90vCsobYnaj6dt4z6o
+	 WtECZkymr97NFbTSzFov2W5FCTclUuU7lOKUZ5q7qRPQlyhajmCiecTNjZYD8JMQqfw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zt97p+13;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.52
+Received: from mail-oo1-f52.google.com (mail-oo1-f52.google.com [209.85.161.52])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4819606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:22:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A4819606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3637E606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:23:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3637E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=peUfmF2E
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=JtsDETcC580Ydw9xs2JlFzjk/DN5LvGqKX5dCSZ67ig=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797344577; v=1; x=1797949377;
- b=peUfmF2EgpyQy6c2aTQUs9e4AjDI96farOJw1p/NxGwuJLpyR1KeeJO7p00nlqiUW1uFRD2l
- Dq0nUR6vSfa0mpsUUhcyL5IYLFKPQr05aRm6HGh83eKyKobi0NDuaoex0vc1ZIwqrUcJdb3+me1
- c+/HwAOYexRD/obJbnUdYDIk=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id dca5a2ff85360666;
-	Tue, 15 Dec 2026 14:22:57 +0000
-X-Mizu-Trace-ID: dca5a2ff85360666
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <4cb3e413-b8d2-4769-aa5b-5d5195046e0e@linux.dev>
-Date: Tue, 15 Dec 2026 14:22:53 +0000
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zt97p+13
+Received: by mail-oo1-f52.google.com with SMTP id 006d021491bc7-6df5e315bd1so711936eaf.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:23:31 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797344610; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cohPDrb+BCaTqeLzaINXD1yfUfamC29y2soJ6r/S90jHYagpLD23w8Wf98AKmNwnJR
+         MJipT+D5+LnpCTzL/Py2aDAqKS4JZhmBgXSOclbA8pEpAZJHOdkBXUKoKiNKjpgnH6eq
+         Bg/+KaubJE3YmWndr/852M2vwqE9RVa4LmxdXxDqRhjcfuZNTmXuT2kYshjzAie4wolP
+         1si3ur9sktOAiy+vGKiGZf3bjsxGv9BswiIr2to/02DBaLRDwpLO0ncjybsJ+14TpGS3
+         smH48RX2c8FTtyqszDWlsOOCV4zQ93X9Z7adEM/3pBmKYluZuY4SaWwhsDQEFiHO/Z+d
+         cH6A==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=C+UKLNQUEzeJfjCEj3yURyntiFiwH3o9eIWBx7hO5po=;
+        fh=bZM1o2f4Sk0vb4Tu8M1Q1WaijIb/AmlqLgzelXMOQcE=;
+        b=XnUXZtWnYGVFdWmgQW+Ube8WGwx6tS6UO+w3GjAPyTScgToSohWRFtsWV11Nc+walj
+         eYJai+ZOI7bforcH53lA+5Q76FkMdKNqNLQp1iz27DP6khJQZc4unGoXnAbmhsjWFkh6
+         3H57MRCIw2HPg2mhjJ/IJ2Z0F5f71PZfdcfAOd6cvImlojcbCo1OLQOHn1OqpdfOHOyZ
+         4HSdhLnFikn1Igs9Y9gtkw9VWr0R35zfs4/upEclriR63iIjgPR05AyMGxvOLfua8AuX
+         I+kb6eRGIKwnfanUdxJKvntehERrRoS14gSaX2SSH3tROEc379D8JihJpxV/eJFV0QJ9
+         1n6w==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797344610; x=1797949410; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=C+UKLNQUEzeJfjCEj3yURyntiFiwH3o9eIWBx7hO5po=;
+        b=zt97p+13INrXeJJbesehp2xZepLnxpl4CbwlpFSRZ4a3v2T6Rm3PTue6u0DIH2Sh4i
+         BZ8c97QuY8GSiE+YHwrQ9niQyMLv+o/i1B8myXq6KwMwuto9KAK5URdfRUz7DVG+qwvy
+         sWqsIIKvigh4UHpOz9IyEjr8AeSAJodmQmk0wT7KubvwRg7BZUAAW0W2XDtIO2kyEq+/
+         FCj7kOevDVVR3fRDiS/RjuJYH/PfZmWnMEpTzB/9Xe5GMp/6dy+g/vRo4WRsCwlFaheb
+         SSqVUSAc6xMLn0eYbapDp9mxiXxOyGiOUAnTQV0UCKu7gJlttHWU2KjfmvPLGfQBVuuq
+         Rs9w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797344610; x=1797949410;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=C+UKLNQUEzeJfjCEj3yURyntiFiwH3o9eIWBx7hO5po=;
+        b=hcD+qHAxZDKZAx8oWfy4KTkb8/Am858mQyLqEzOeQdS4BdujGF7ovMdaPIL/4ebovW
+         OIZyLp2yChWupeqzxzi9UN+O4bleugRFAxGHTqXb7QZ+PyG5c7f6mxF5V1vOG7jlNark
+         H8Uhtu5lrmwvfbVN9zVD/4dYnn6VMTBBpnq6XpZL/H51S6xbsKqTNsGi8TfPb6/4Ep/d
+         CLnVasGrbTvdH1heXZL1yoVHlxvnn/QT03N4lopHZR6y/P7DO0KB2g+7gflPXV/zbbz+
+         vj+cd6udHBy73tgN7hOqRI/Jmyl6CLTHtjhDMj6pfFE9Q92mkU0tZORDE7ectO/0pHW4
+         ceFw==
+X-Forwarded-Encrypted: i=1; AL+hErGiia11cIFb3W2i81R9MytjhotReL4YCp1cXizU0u+bONtKENrRiaVTSxX54VYoY8iMPbCJSzA0wc3pL8Q=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/x3PhBmj9q1Mm/LbWo/AyxqAwxPuRzvXUYVz+Sg7A1nTj3aH+x
+	SeRIb4GaZ7My9/ytlIASz7s8p+qI3RO5ZeIQiTjS4hWzOAVhjyhSes3GQC7NIYUdM4i0S/v0IKw
+	94OxYRcR3zSNJa191W02ypk9cPO5qbS4=
+X-Gm-Gg: AZFdTZdi9Er4qkcPGOFeWG7MJbDXiNzV4IhFcQFk/UW+M0qCpnOYyKqdaOlvbpzhlpN
+	q7IhjHytmqO0mgRcAt+qGWkEOrBGRM7iGOUYkYWLjldXRBeUNoRvlTHdZO9ZcFD2Lsu/1ZMapVH
+	d/pFfQ9TuhLrwKC0WALMhXfTGY8MtbHivIiNux+qe+4dmKmh0r66hKxdSZGSXGJcSM46HM/PC6A
+	R/kAaj2wIlUeMwMzqgRk8aqxew4AAEjJ8EmbEC2t1Z4mh0Vo9voeda7IsJuV7TNNpzeCakKD0Jf
+	nWv+4gn6WY9ZJRPoZ0nptU4Ur93DR/9+FaG1jStF8xVerTOXa9Jk6aEk+f8sExzBmZEnubPo83q
+	YGsXh9IcY8mv76lAezKoML3NCmL3Nxb4UKLrMX9mDyY/F9LH0N9DIiNCAF/Bw9+KoVC55wKkGas
+	iEvLExnTy7K3RJ017QTtCI
+X-Received: by 2002:a05:6820:708c:20b0:71b:3f10:c4ce with SMTP id
+ 006d021491bc7-71dfa176d5fmr1244375eaf.41.1797344610022; Tue, 15 Dec 2026
+ 06:23:30 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,49 +104,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] posix-clock, ptp: Split posix_clock_init() to set vclock
- subclass early
-To: Prabhakar Reddy K <k.prabhakarr84@gmail.com>, tglx@kernel.org,
- anna-maria@linutronix.de, frederic@kernel.org, richardcochran@gmail.com,
- yangbo.lu@nxp.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261213163226.460433-1-K.Prabhakarr84@gmail.com>
-Content-Language: en-US
-From: Vadim Fedorenko <vadim.fedorenko@linux.dev>
-In-Reply-To: <20261213163226.460433-1-K.Prabhakarr84@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+References: <20261214191639.58031-1-shriwand@gmail.com> <44f92269-fc38-44d7-91f2-045e72852953@kernel.org>
+ <ayCE2-MasvOopBgL@ddadap-lakeline.nvidia.com>
+In-Reply-To: <ayCE2-MasvOopBgL@ddadap-lakeline.nvidia.com>
+From: i sh <shriwand@gmail.com>
+Date: Tue, 15 Dec 2026 15:23:19 +0100
+X-Gm-Features: Aa3M54oBD8c_TRCYfNrEf2bXsmKu_q8pC5Trm8Sbn669cPXqUF3PsTljtT89G_I
+Message-ID: <CAPe849hKxgdu=WC8zXeRtLS0uqGESQUuWBLDtbXU2HtLAq1oag@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/1] platform/x86: nvidia-wmi-ec-backlight: Support HP
+ OMEN hybrid backlight via CBL1 quirk
+To: Daniel Dadap <ddadap@nvidia.com>
+Cc: Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On 13/12/2026 16:32, Prabhakar Reddy K wrote:
-> Commit 8db547d3ecd3 ("posix-clock: Initialize cdev state before
-> publishing") added a down_write(&clk->rwsem) error path to
-> posix_clock_register() when cdev_device_add() fails.
-> 
-> For PTP virtual clocks, n_vclocks_store() holds &ptp->n_vclocks_mux while
-> calling ptp_vclock_register() -> ptp_clock_register() ->
-> posix_clock_register().
-> Because ptp_vclock_register() only calls lockdep_set_subclass() to assign
-> PTP_LOCK_VIRTUAL after ptp_clock_register() returns, the virtual clock's
-> &clk->rwsem still has the default (physical) lockdep class during
-> cdev_device_add() and its failure path. This triggers a lockdep circular
-> locking dependency splat against clock_settime()/clock_adjtime() on the
-> physical clock, which takes &clk->rwsem before &ptp->n_vclocks_mux.
-> 
-> Split initialization into posix_clock_init() so ptp_clock_register() can
-> assign PTP_LOCK_VIRTUAL to &ptp->clock.rwsem before posix_clock_register()
-> publishes the character device via cdev_device_add(). This fixes both the
-> cdev_device_add() error path and the window where userspace could open the
-> virtual clock before its subclass was set.
-> 
-> Fixes: 8db547d3ecd3 ("posix-clock: Initialize cdev state before publishing")
-> Reported-by: syzbot+8814eb62f4237492f201@syzkaller.appspotmail.com
-> Closes: https://syzkaller.appspot.com/bug?extid=8814eb62f4237492f201
-There is another patch [1] on the mailing list, fixing the same issue,
-and it was posted slightly earlier. Let's wait for its review first.
+Hi Daniel, Hans,
 
-[1] 
-https://lore.kernel.org/netdev/20261213145847.1992-1-kerem300yt@gmail.com/
+On Tue, Dec 15, 2026 at 12:07:55AM +0000, Daniel Dadap wrote:
+> So if I am understanding the description of the problem correctly, this is
+> distinct from our usual "the WMI interface reports the wrong device, which
+> causes Linux to register the wrong backlight handler" problem addressed by
+> the current quirks to override handler detection. It sounds to me like what
+> is happening here is that:
+>
+> * The backlight driver is /supposed/ to be the EC backlight driver, and the
+>   WMI/ACPI method is correctly reporting this.
+> * The implementation of the WMI method has a bug which makes it completely
+>   ignore what's getting passed in the WMI method buffer and instead gets
+>   brightness levels from a mailbox in the Intel OpRegion.
 
+Yes, that's right.
+
+> Ivan, I assume you had already done an experiment to establish that forcing
+> the backlight handler to "native" doesn't work around this issue? If it is
+> enough to just force "native", maybe the CBL1 issue is a red herring, and
+> this is just an ordinary "detect" bug.
+
+Yes, I tested booting with acpi_backlight=native in Hybrid (MSHybrid)
+mode. Both intel_backlight and nvidia_0 are exposed under
+/sys/class/backlight/, and writing to either one has no visual effect on
+the panel. In Hybrid mode, panel PWM is controlled by the EC via the WMI
+path (unlike UMA and Discrete modes, where intel_backlight and nvidia_0
+work natively).
+
+> So it's possible that the "backlight proxy" we've been talking about might
+> help, but that depends on facts we have not established yet, and we might
+> need to enforce an order (native first for set operations, assuming the
+> Intel iGPU driver updates CBL1 indirectly somehow). If it happens to work on
+> Windows e.g. because the Windows driver for Intel iGPUs updates CBL1, but
+> the Linux one doesn't, we'd need to update the Linux driver accordingly.
+
+I checked this on the machine (Arrow Lake-S [8086:7d67] running i915)
+and in the driver code. Even after adjusting brightness via
+/sys/class/backlight/intel_backlight/brightness, OpRegion offset 0x208
+(CBL1) remained at its BIOS boot default of 0x80000064 (100%).
+
+In drivers/gpu/drm/i915/display/intel_opregion.c, i915 only updates
+asle->cblv (Mailbox 3) in asle_set_backlight(), and doesn't touch
+Mailbox 2 CBL1 on normal sysfs brightness writes.
+
+So with the current Intel driver, calling native before
+nvidia-wmi-ec-backlight in a proxy wouldn't update CBL1 yet -- we'd
+either need i915/xe to sync CBL1 on brightness updates as well, or
+handle it another way.
+
+On Mon, Dec 14, 2026 at 08:25:23PM +0100, Hans de Goede wrote:
+> Please coordinate with Daniel to see what you can do to help with
+> implementing the solution which I outlined in the second email
+> linked above.
+
+Makes sense -- I'm ready to help implement or test another approach on
+my hardware if so.
+
+Best regards,
+Ivan
