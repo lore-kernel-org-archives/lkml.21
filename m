@@ -1,144 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.53
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797329868;
-	b=2CzlfawsmDYv6RM9uFZ47R5yNe9FnAybEAKj0OGjcltODgXOqLuFmjSIBwYgRoXX0ZxN
-	 2lAeEHKDxaARsTxsUvSJ+raIPchK9/jIohUPNTVKa02PAtK0WXA+GU6K+YMEwPAlyZz77
-	 KvgZeVG6goXk0A2CDZ4rIH+/XFwa8Hi0qCC8WDx3VLn8Ej6DAgTDPCln7UDKTkVOz3lQs
-	 WXUFLNYMMBLWaA5NF66kV18i7WG+ik6wfBFbZqrLiyk+OfyNELl2DbYgTrd/EP6vu1lne
-	 O4+zMA+V8uXX6WLv4k6UPQBGLEL4rrdHbp3BF3eMoMZoKa93zJhHc311qJIbOjOZNRg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797329868;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Cc:Subject:To:References:Content-Language:From:Autocrypt:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ebjtklehmvw/PaKTdrmLwtqHezQxSnh2KKsz7YzvcQ4=;
-	b=b067Rw9ohBe11A0EJ2IduKNMikMuKES6GPHjBhw8yuXPqx39c1Tn8oPp1ej0hfZSX8WJ
-	 K4QeoANJ4k9c0xi9+5vQcMnq7BnPIgUJ1hRQNEbBlikHVvdXstEVxjLTQ9PCt9JERArCA
-	 oCTs3cjP7Bz1cFq+XSeOMMsfOh91QDnKHCb43UNDQQSzZJsQMoB9haQz4+TLYP0bA0LJR
-	 ySePQU5n+f6lsrFBqVwE38G4nezXVgR0l97BR88l+PM8iiTeKZ+U38sgFF5mHkAi8SgmB
-	 nVSS5nC0Rhab8hjLoqzXAPefMpezPiyvoATwReMa4y5ELdGbiZdwq3xfaVopt8J3McA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=citrix.com;
-	spf=pass smtp.mailfrom=citrix.com;
-	dkim=pass header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b="VOZYF8s/";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.53
-Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010053.outbound.protection.outlook.com [52.101.56.53])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD6BB606A322
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:17:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD6BB606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=citrix.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=citrix.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797329895;
+	b=YiSLT3RYdDbyrRVV+Vr8vhfTE7HtMczw8Ery4Tgb7KiU8+wdzE3xyCv7eg37UcOf8EGB
+	 X4fvKTRa/0cnb/HSNsKvmENmTpqK4zz64zAeBb4Iqp9kjaII1QpYR7dQk+U9+lMONRDLx
+	 Hfs3HlYOxZtM61MPTVde9XWaM9B7tRxu8D88PJU86FrtmkD/39tTdxVD+oe3BhGrvTPOh
+	 hFci3q5XjAXpn6aeUpTNwaZBWe+hqOUW9/LsVCHYJRAmVSz+/hSB5lp2YtCtHSjjO05w5
+	 GWEQkOaJMpVAOGSMERXLzMK2HEqCHcwfoWX6O+FbL3QvnhM515sUL+geg8PgXWbqMlg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797329895;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=z/5jGgShL1hDR415Nd8wecSn//qkqwdNqwqhCt82W3k=;
+	b=A/Ia7OAiuQoCDsgYhZ3saJYnRsbWOTHhRrbwIj9YpnXrDfXve6dQ9JawzHfob3zu420l
+	 4I54K6kaHcmSmW3fm4Tp2RP03JyCsShaqRdc8Rmt+v6ZNjs66Tz302V5nfq3MSIER46Hb
+	 cuO2zAAq1mLD00KTb4p+P2RpGe1FI8OOD138QQW228CCx0HRJYg7McIow9Y0077tiA+Vv
+	 w28UOC95JXRcMAU74KMh270UWG6dX0d7l6EiKfX3b7P0RQ/PiE81e3XfPDJpHC01aIInt
+	 pTcpZJHL3sBEI0/FTD26jFGm74krFZHtELbAPlAd7UdXkVoIKRreLpiuTPap4gGMj1A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=K4lGMg6L;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4495B606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:18:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4495B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=citrix.com header.i=@citrix.com header.a=rsa-sha256 header.s=selector1 header.b=VOZYF8s/
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=J3R7GhVi8Gwd4JRbWPUl6YdyGZlgtvwLXufPqMA/2OlqhyQsjgME/eAgvn8vVha1J2Te3hh36Fc5Thgeh6WGrx0rLrEkGh6Tq1SJ4e7La6f9JN9GrgzcvnyjpkgIKdyeJfksYK60XubPZa6Pp/rGpKDvm7MO2awLIdwr01oC9zZwfyNOltp+JbABJe8JsKN1qEjaBpiizW+rkeWUPg0+dFayqrUTFEepOt+tiw3QRR2abeH2QILz+6E27A2AlmirNS/d/SjtLIwZfbOOsR9d/CSV7LtKVW4hboiFWL2KcV50T8el+HNANQ497sbva7LhuRcMjMmn7xI8qjELL0fgIg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ebjtklehmvw/PaKTdrmLwtqHezQxSnh2KKsz7YzvcQ4=;
- b=xOVklEbZZyGZ1ELNPF1WEFrmAxyQ598okCuI/Y+jAFkCQjpPwOED/GktyhOY2qLp0l3g5qNv24hXyaMONExyylhkTFwsFyTmlej6J94jbz5zm1XIQOJZ9MULVqXzB+O3hCjYQJFIGfxgXGX7nTUeiwGucoG8LWncLOkqcrATjiU0X9SyV69sNgmJA/eIuhc4qCbBKhOCGGppR5dvmUV+thWFOqcNPhg4Kwza1IU7WB3lPTXPlvVCmdpD/BbNOCgyJUsFY3JbjP8Z8aJHadWlqgK18sNSEUG2CjsfvbgQUFs3uNuxEyv2qZAd1IyH2aXrx/3VXW0KnXeA4oqr2bglhA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=citrix.com; dmarc=pass action=none header.from=citrix.com;
- dkim=pass header.d=citrix.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=citrix.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ebjtklehmvw/PaKTdrmLwtqHezQxSnh2KKsz7YzvcQ4=;
- b=VOZYF8s/gYAzFDRFPLd641gS+O0GvvKTCa+FFX0D4CMb06HxX0swZMswAw69KXhemk1+0ORsQ9OEcayYKiw0YxAj+BiJAP11UyjGcBpvHm7441NPv8qdJ2GJNCS1dAugQkopj0hMxcZ8AhWPu0mgorAjz4fz6Y0fHCz8FyWy2JA=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=citrix.com;
-Received: from CH8PR03MB8275.namprd03.prod.outlook.com (2603:10b6:610:2b9::7)
- by LV8PR03MB7446.namprd03.prod.outlook.com (2603:10b6:408:186::19) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Tue, 15 Dec
- 2026 10:17:44 +0000
-Received: from CH8PR03MB8275.namprd03.prod.outlook.com
- ([fe80::a70d:dc32:bba8:ce37]) by CH8PR03MB8275.namprd03.prod.outlook.com
- ([fe80::a70d:dc32:bba8:ce37%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 10:17:44 +0000
-Message-ID: <4ad73dde-e3a8-45b8-8912-e5d92d320500@citrix.com>
-Date: Tue, 15 Dec 2026 10:17:34 +0000
-User-Agent: Mozilla Thunderbird
-Cc: Andrew Cooper <andrew.cooper3@citrix.com>, Juergen Gross
- <jgross@suse.com>, Boris Ostrovsky <boris.ostrovsky@oracle.com>,
- Stefano Stabellini <sstabellini@kernel.org>,
- Oleksandr Tyshchenko <oleksandr_tyshchenko@epam.com>,
- David Woodhouse <dwmw2@infradead.org>, George Dunlap <gwd@xenproject.org>,
- "x86@kernel.org" <x86@kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: Re: [PATCH v2 7/8] x86/xen/time: Use
- VCPUOP_register_{runstate,vcpu_time}_phys_area when available
-To: Anandu Padinhare <Anandu.Padinhare@electrifex.com>,
- Teddy Astie <teddy.astie@vates.tech>,
- "xen-devel@lists.xenproject.org" <xen-devel@lists.xenproject.org>
-References: <MA0PR01MB9217FB1CF9BCE046436BF75AFD5F2@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
-Content-Language: en-GB
-From: Andrew Cooper <andrew.cooper3@citrix.com>
-Autocrypt: addr=andrew.cooper3@citrix.com; keydata=
- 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
- 6+ahAA==
-In-Reply-To: <MA0PR01MB9217FB1CF9BCE046436BF75AFD5F2@MA0PR01MB9217.INDPRD01.PROD.OUTLOOK.COM>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: CW1P265CA0002.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:29e::9) To CH8PR03MB8275.namprd03.prod.outlook.com
- (2603:10b6:610:2b9::7)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=K4lGMg6L
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8EF23143D;
+	Tue, 15 Dec 2026 02:18:11 -0800 (PST)
+Received: from J2N7QTR9R3.cambridge.arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 2D6653F86F;
+	Tue, 15 Dec 2026 02:18:13 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797329894; bh=5JXpnbcDzH1bVmlHI5doeXjuTY0VeQz51hNEPOJ6Mi0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=K4lGMg6LzfWdmoJ2M5uMLgUn4wMdigSDvnH+J7PLpPh3FYVJKfxpxF+KQVursYM72
+	 yeV5GOTz8VWXSABb+fo3LOr3y39Kg25PbGXCQNX8SnYgLr0y1mXrT43vT5+jsk+Mu2
+	 ELNQajZSKKTOPcxPolmwQgHJmmKtpcMh4Hj8FhTQ=
+Date: Tue, 15 Dec 2026 10:18:07 +0000
+From: Mark Rutland <mark.rutland@arm.com>
+To: Bradley Morgan <bradley.morgan@linux.dev>
+Cc: Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>, Mark Brown <broonie@kernel.org>,
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 2/2] arm64: signal: drop redundant bounds check in
+ parse_user_sigframe()
+Message-ID: <ayET3_DQvKMBdD48@J2N7QTR9R3.cambridge.arm.com>
+References: <20261110221836.3265929-1-bradley.morgan@linux.dev>
+ <20261110221836.3265929-3-bradley.morgan@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -148,98 +62,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CH8PR03MB8275:EE_|LV8PR03MB7446:EE_
-X-MS-Office365-Filtering-Correlation-Id: 08cef3f1-2b2a-4000-f4e9-08df5a94a8ac
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|7416014|366016|23010399003|1800799024|56012099006|11063799006|261009223027099003|18002099003|22082099003|261026121527099003|261028144727099003|261102123227099003|261026140227099003|261021121427099003|261022075727099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	WkPIpC7ba1DV0mVVdgpvFFgDF8SWYf2nlN0LQuhSLOqnsirSLoYKd7+fE9/rB3MUTMRrJEPQhIp6WJEXWETJW2M6mEqn03RtHmAGVMGN/aP3KHNQ4+YUHSpORyEcow7CUgNZ+8f4c7raTO8S4UvAnOaYNJwQ5pFpvZGlTJDsp0g3yGRykGAplrYE+6ErnMnl6a/EB8eAQ099U8ix970aCaRiBw2y0tAVk+eYKQDjaE1MulqXEeAi2rt7CPLnGqPqjw/tIG8Eof/zr1Uw+fYT6AaabrHRkqwGnsEceTzPlaD8/35WNJ4RrlYef3esTV0Uc2V7i6nAsEmOUG0BrHzfMa1XK3keiGMIGY9gy/1h9UkrY60H3oWx7psMEUu53zvoxrf83jzq6BoY9YBErfiC0TH9Frp2Lua7aP0XfAp1k/KQF0/NwAcSve0yFv2G75kwWs+HDNzV6pSgf44x0Js3izvOJkFRyFz5UhUaKD2KpBgU31JFA+6Wed9EQR+oBv3KGmDTF3RSTqAEj0Yh0FUjKGhaZjyRN40VMOWJJH/pAGRx1oy1xdtXzhKKBD7wG4W+bRZuKx0YxJsTo2PKn03Om4DWwf3xzGyZZvfoCrG0wJYhdro0a3uWSrs8YSk27BD4XMCWnT8gm1D1GVImMYWktp9o8AT11mtVvYG03jtrttw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CH8PR03MB8275.namprd03.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(366016)(23010399003)(1800799024)(56012099006)(11063799006)(261009223027099003)(18002099003)(22082099003)(261026121527099003)(261028144727099003)(261102123227099003)(261026140227099003)(261021121427099003)(261022075727099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?d1NmMDBZWTVPa0QyTHNBbm92Y1J5bDZsMzRaUnhsTE1kN1gwcDlOZzJuVWZi?=
- =?utf-8?B?ZjllZFFWTEt6bG1kdFBMdThmZmlIZ3dsR1R1aFhMZzdxUkJBaWNyNGRIakpo?=
- =?utf-8?B?MERRNXNVL2x5NzlkOTFSK29YNXRDbGpnenFCRittLzJ0UU5melR4WXh1WEU2?=
- =?utf-8?B?eSsvYlBuYThmaGZsUHo2WjlDdUVVVmx0MnJJYnQ4UHFZUzVVMzdhRmNYcC8x?=
- =?utf-8?B?c1hxWG80cWRwSStaUkRqUjVlVWFrTjJoaFdVZ0hUZXR3cWdzOVY4Z0FuQUhD?=
- =?utf-8?B?SDdIWElqTldqS3NNQVM1THNnU0NmNDBIWkdDcDlhMjJTQVp6b1dCYSszdXpS?=
- =?utf-8?B?YUpJRzJEc2cyOHEvbkIwT3YyWFMyZWx4dzFKaU9pMzFnUmxjQmpUL2x0Q0o0?=
- =?utf-8?B?SExFOWVpNW5RNlhRbDlCL0tZQlZSSUdDMGpIWllFRnRoMmYzR0R2cEVJS2JK?=
- =?utf-8?B?NEdDYmZET0EzbjEzZ1RjKytOTGM2ZlRBK2E2MWIyUlkvSGlpeGVBUVFMdVh3?=
- =?utf-8?B?WEQwZitobHlpRmhSZVM4RFJqRHRHZTNYZFk3VFVjOUF1M00xV2IxZkNlcmpP?=
- =?utf-8?B?djRjOFNpbTZtQi8vT0U1MFhIcmZlbzVZV25FQzBpajlPd1ErQjV0Q1NFZTlF?=
- =?utf-8?B?WVUzVExmM0kwdHBQbStmQ3BiVXhpcVozOHdSbCtUQ1RwQllqUTgzazhkSXI2?=
- =?utf-8?B?cVVEYWhoQjg4TjQ1TjdvdVlBNWFZeGJXcGFwNGFSRW1HWWlzamFxSXlzZlVU?=
- =?utf-8?B?ZHN2RUlRYkM5Kzh0UGl4cUx1ZThjYzJZZ1JRN2xUZi9wOXFheld0QllFa3JI?=
- =?utf-8?B?U05mR041WER1MTlBVW5wMkdvQzhXRkJySVJDTFE1NjFtcE5iU3N3UXFiemwr?=
- =?utf-8?B?eC9Hb3ZUWDE1V3h2YlRLREZTUHJpazF0bUZLNHp2MHVidjZJaXZNNVQwSkVt?=
- =?utf-8?B?cnlwZU1HZy9DU2hhS1hSdHZKL0l3aFlZU1JZOVhMdDFqY0tLbnY0NUh1WHow?=
- =?utf-8?B?b3JFK3VwK1FEUk9ZQVVjNGNIaFdRWjIzN1FhUHBsOWZZT1YxSzlwV0p3UUdR?=
- =?utf-8?B?VW05dTJ0SHZZWXlyVDJnbmNXMnpaUk5YVTJqMGdzZ3NaWGdsWkcwZjBIbUZN?=
- =?utf-8?B?V2hESFM4VHBWVmVyaTVjdWVHR3FKelFQVXBRWllYTk03UnBIaERtTkxLVklS?=
- =?utf-8?B?UkNJOU9rTjVhZXZzVmIvUUtzS3hBWWQ0TGIwcW9YQm1LTmZraDJjZ3BZWUIz?=
- =?utf-8?B?WU9TUEZjMkl4OGdBUVdnK20xbmgrblRyK2htK2FSZU9GV0wyMlhwV2VEU0Ir?=
- =?utf-8?B?cmpvam5sZ2xkZHBqS0lpYjlkTlU1RU9uUEdCVkF2MkZIbFZTb3hzZERYMStU?=
- =?utf-8?B?bGJLajJWVDdheXhvR0svQ1BSaVk0Sy8yVStmYlBtUGZYa3RvUEh3c3k3MmNV?=
- =?utf-8?B?NFZPd1R3bytJNGIrM3gzSzhMK0JUUHlnSDh6dHZSemwrWGF3YzVNYXpaOUtj?=
- =?utf-8?B?dUs0Qi9VNmhuTnpwUGkvamNxWlNSdlpJQTViLy90alJrcXFkYkp5TDhZTkRR?=
- =?utf-8?B?NllzQUEzM1VOTjJISXEvK0dRUFJDM0N0U2xuVjcyN3pSbitaSFEwYy9NVVh5?=
- =?utf-8?B?QzFKMEEvR1BCKzVrR0JzVDZhR0JXSW40dy8zb1Q4U3RNb0lkcVNxWmZCeXp2?=
- =?utf-8?B?Y2dDVXBkV3NvR2VIeXljZ2dZQXVlYjUrMDZqa0Q4SWlHanpoQ1NDRXRjSHdn?=
- =?utf-8?B?TjFhOXNaV0V4UWplZzRNOWxlZGRLSDlCZHh2MnNvazhmb0RMNVJxM3p4MFRn?=
- =?utf-8?B?citDU3BuaGlYVk0vRjBWUDZDR2RyN0hnRmxEQjUrR3BnQlY0VDlFUjcwcHo3?=
- =?utf-8?B?d3FkSWg0UFdqQkxKWGozcnowWTJ1MlhmVXBKSjd1M3ZFRVdKZDhHL2drWk8v?=
- =?utf-8?B?TVdpT2p2U1h5WnFWcjdoL1JMMEdnOE9JZGZUVTZPYnJMK3BrR1ZXakt0cWFG?=
- =?utf-8?B?VmNKbFlMOGIwaUppRG5UNy90Q01VZG1GVHN2MVRZSm50OTArTW13WmFyUjZY?=
- =?utf-8?B?VFM5aUxyTG9qNHkyM0NrZExJSWNQS3FRTmFnZ0RZYmdaK3NYUWxMb1podTAv?=
- =?utf-8?B?YWlwek9jSGF1ZWNkUVlOMFpYRzhLMHBNMUdsYWtFWXVTc2JBRHdYSGJqM0pr?=
- =?utf-8?B?M3EwdkFxd0JXTitIOHd6M0xLT1hMZngwYS9CV1MvUHBadE16OEZMc0s4NGFH?=
- =?utf-8?B?QklrdXhKKyt0WXYxNU4yeVdTd1dGbDF0WEwwQTd3N01NTFhpVWllQ0Yrd1dW?=
- =?utf-8?B?c0FZRk9Xa0hxWkZFVEpvTUViT2VkUjNzSzFjK0xkc2czdDdhTUFyRFZ1MS9U?=
- =?utf-8?Q?9JU/81ekpxRPoz2M=3D?=
-X-OriginatorOrg: citrix.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 08cef3f1-2b2a-4000-f4e9-08df5a94a8ac
-X-MS-Exchange-CrossTenant-AuthSource: CH8PR03MB8275.namprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 10:17:44.3321
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 335836de-42ef-43a2-b145-348c2ee9ca5b
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 91EozVxgt47qV53GjL9plGntzIUsTBaW4P28UYU8i2LR3J1CQlwCy8L3K2vcQi3eptj0hfmJ/KW241Wd6JyZTLzpXXm19E83gyUjBY4neWA=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV8PR03MB7446
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261110221836.3265929-3-bradley.morgan@linux.dev>
 
-On 15/12/2026 5:45 am, Anandu Padinhare wrote:
-> On 16/10/2026 19:06, Teddy Astie wrote:
->> +	if (xen_feature(XENFEAT_runstate_phys_area)) {
->> +		op = VCPUOP_register_runstate_phys_area;
-> [...]
->> +	if (HYPERVISOR_vcpu_op(op, xen_vcpu_nr(cpu), &area))
->>  		BUG();
-> On Arm this hits the BUG(). Xen advertises XENFEAT_runstate_phys_area
-> on Arm too, but Arm's do_vcpu_op() doesn't allow
-> VCPUOP_register_runstate_phys_area, so the call returns -EINVAL.
->
-> I see it in QEMU and on an i.MX 8M Plus board (as a domU with default
-> settings), with Xen staging and Linux b3b75d4f18c4 plus this series:
->
->   kernel BUG at drivers/xen/time.c:172!
->   pc : xen_setup_runstate_info+0xbc/0xdc
->   x0 : ffffffffffffffea
->
-> In QEMU (Cortex-A57), a dom0 only shows it with "nokaslr", as KASLR
-> forces KPTI there and xen_late_init() then skips the runstate setup.
-> With a Xen that allows the op on Arm, the series boots fine.
->
-> Could the registration fall back to VCPUOP_register_runstate_memory_area
-> when the new op fails, instead of BUG()? I can also send a Xen patch to
-> allow the op on Arm, if that's the preferred fix there.
+On Tue, Nov 10, 2026 at 10:18:36PM +0000, Bradley Morgan wrote:
+> We already check limit - offset < size right after reading head->size
+> before the magic switch. Then once the switch finishes, we turn around
+> and check the exact same thing again.
+> 
+> None of the switch cases touch offset, limit, or size before reaching
+> the bottom, and extra context branches off with continue anyway. So the
+> second check is completely dead. It has been sitting here since the 2017
+> frame layout rework.
 
-That is a substantial blunder.  We need to fix that in Xen.  I'll do a
-patch.
+When you say "the 1027 frame layout rework", I assume you're referring
+to commit:
 
-~Andrew
+  bb4891a6c3551f27 ("arm64: signal: factor frame layout and population into separate passes")
+
+... right?
+
+That's the commit which added the 'if (limit - offset < size)' check at
+the start of the loop body.
+
+It'd be helpful to say so explicitly, as it removes the need for
+reviewers to go digging to find the context.
+
+I agree this seems to be a vestigal check that we could have removed
+back then.
+
+> 
+> Drop the duplicate check.
+> 
+> Signed-off-by: Bradley Morgan <bradley.morgan@linux.dev>
+> ---
+>  arch/arm64/kernel/signal.c | 3 ---
+>  1 file changed, 3 deletions(-)
+> 
+> diff --git a/arch/arm64/kernel/signal.c b/arch/arm64/kernel/signal.c
+> index 20d5f19921e0d..d152735d632e5 100644
+> --- a/arch/arm64/kernel/signal.c
+> +++ b/arch/arm64/kernel/signal.c
+> @@ -1003,9 +1003,6 @@ static int parse_user_sigframe(struct user_ctxs *user,
+>  		if (size < sizeof(*head))
+>  			goto invalid;
+>  
+> -		if (limit - offset < size)
+> -			goto invalid;
+> -
+>  		offset += size;
+
+Looking at this, it's also odd that we check "size < sizeof(*head)"
+right at the very end, but it looks like we have to do that for the
+final terminator, which has size == 0.
+
+How about we rework that, e.g. 
+
+---->8----
+diff --git a/arch/arm64/kernel/signal.c b/arch/arm64/kernel/signal.c
+index 80398ac83c3b1..066ed712b0f2c 100644
+--- a/arch/arm64/kernel/signal.c
++++ b/arch/arm64/kernel/signal.c
+@@ -813,16 +813,17 @@ static int parse_user_sigframe(struct user_ctxs *user,
+                if (err)
+                        return err;
+ 
++               /* The size of the final ctx is always zero */
++               if (!magic && !size)
++                       return 0;
++
+                if (limit - offset < size)
+                        goto invalid;
+ 
+-               switch (magic) {
+-               case 0:
+-                       if (size)
+-                               goto invalid;
+-
+-                       goto done;
++               if (size < sizeof(*head))
++                       goto invalid;
+ 
++               switch (magic) {
+                case FPSIMD_MAGIC:
+                        if (!system_supports_fpsimd())
+                                goto invalid;
+@@ -980,18 +981,9 @@ static int parse_user_sigframe(struct user_ctxs *user,
+                        goto invalid;
+                }
+ 
+-               if (size < sizeof(*head))
+-                       goto invalid;
+-
+-               if (limit - offset < size)
+-                       goto invalid;
+-
+                offset += size;
+        }
+ 
+-done:
+-       return 0;
+-
+ invalid:
+        return -EINVAL;
+ }
+----8<----
+
+That way we do all the size checks up front, in one place, so there's
+one obvious place to add new checks in future. That's simpler and
+clearer, and as a bonus we get rid of the needless 'goto done', which
+hasn't been necessary since commit:
+
+  8cd969d28fd2848d ("arm64/sve: Signal handling support")
+
+As a follow-up cleanup, we could apply the same treatment to all the
+'goto invalid' cases, replacing each of them with 'return -EINVAL'. We
+can remove the redundant line spacing for the common checks so each case
+would consistently have:
+
+	case FOO_MAGIC:
+		if (!system_supports_foo())
+			return -EINVAL;
+		if (user->foo)
+			return -EINVAL;
+
+... which would bring all the cases into line with the style we have for
+FPSIMD_MAGIC, and would remove a few lines.
+
+AFAICT, the 'invalid' label has never been necesssary. Ever since its
+introduction, we've only ever returned -EINVAL.
+
+Mark.
