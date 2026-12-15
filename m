@@ -1,97 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358172;
-	b=jncIHxY+HneNUsWFLc9Af3cOKsTbw9Tl+QXDuY+vl/brluDfWJFACjs0n5sT7l8xAGKM
-	 VbH6S9500DWAvap1UExIvk95od+rc7mPQ7xYlpK1K/LUlI/nKZnk4RVlPEHxE1CUtuXTh
-	 vvK3AUCyDOy3FSeiFl0P2d4sJTz0gU4355qGvcZUl5yioHlz0VUZMXHWG2YpzVI1N3d67
-	 I6Z59gnGYclZcZM6l3ND4B/jKT3tPlTbSpeKZbhLmm/QmXvsXrsMu7nFR1BtGRcwkgBDx
-	 zN4iHZO2bU77b1CCf+p9Xbxyu8pILpcQBoBj3tAARWvTsiO0gZZlVQWhYL5ZQDgkDYQ==
+	t=1797358179;
+	b=gOyIY1VWED/azIqu4eOYw1fgMFM+tiL9YtT06ns4lzfA95zLCCKmReKJJUwqjjAA5iBo
+	 SwtzOZ1UTrMOixhqHIJvLxmh4W1l0EGhgYlubkJaq+0MJimkrk/GYyNR9cK8MKDq9/1xF
+	 YU0uaFZhfK9hwYlA+mxLrgHsd0jPDOIEHEoylI2TImSMWMvIrD4in6sbLceYDpy4/bfqV
+	 a2xUEZM/1HXHzs/0r1nh26SIhwsWmXgQrmEhBkgY4H4Z1i8LrXVAuGuSoJL54zgMzyu5B
+	 V/FCsUVRC8vZaHVZ2O0hIMv36iPabsMk1dZSFtlqZZjiMhpMLRt5o6QyxEIkO0pMVzA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358172;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=jkRzF7HmVN1wwTrroCDL+f4+mZB4a1h0jr+ws11eZs8=;
-	b=5jctee5wnxIQrbmQqnx15BMWJxdtqUcPOx/HC+U1rrYFk9yG83PZmLoySYKw22O0gMX/
-	 hLFJcxPnIFj7s2lMAkn+v0himm2PLjxyJ5tlV8JDjJp/3Q4WS9fesVQ+0gDym+ixKc4Ez
-	 uM4Ox0wBnCxz1ivgfRkkIjohueLBBkj68YMsg/UOxkCA4sVvFFIv7ELPp0fxXy12jpBTT
-	 1tAEESY/sWhqH6Bu71PbwtraviP15HxIR/Xf2mcNgyw0+4c2MhXbBH2m0S19VC9LI7n2y
-	 SD37545V5yhNe/MA6WPdMAlMU1BvFt2JYlP5EG6mg/s0PQM7oYINJW8NTf1aCRY3DHA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358179;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=iijPgKzU+ysXSYp+1VcaD4TkZoUymk78ll5VyPHuEvU=;
+	b=4Xcnfd/8d0KFNRNR98Sj+KkHWQDzKY+a6OF1+vaUa9zW9SnGjhe7Y7lU/OsFzjRAYVLR
+	 POwMbnqXvIGvLsN3wk5grSXBBgIK5NK6GHi7JkPF5ERkSqNPFsBwffNAPdH54itryNBDf
+	 /nu4TNsPKIMo0TdBEANZ7P9Mu5BQWU2jxismolVx3Bz3H+53acLog3DdEOWJ6UJItUv/u
+	 Q8sZme20I7H/0i57J7+7+wEK3X6y6ovTHcH7ICN160hBCC5/cVlgDnhkD7UCf7IsO5XWF
+	 r40DKgD6cV+zuKNmHJTNapL9pwzPAOX5GpTtwm5zhbTlnQU8eoEdrmg6Wcn5BJ8r+/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="QR//VXKf";
-	arc=none smtp.remote-ip=209.85.214.178
-Received: from mail-pl1-f178.google.com (mail-pl1-f178.google.com [209.85.214.178])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=acm.org;
+	spf=pass smtp.mailfrom=acm.org;
+	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=wTtKd4Sn;
+	arc=none smtp.remote-ip=199.89.1.14
+Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF6F060A2608
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:09:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF6F060A2608
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73E5D606A31F;
+	Tue, 15 Dec 2026 18:09:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73E5D606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=QR//VXKf
-Received: by mail-pl1-f178.google.com with SMTP id d9443c01a7336-2f429e7f22eso73545ad.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:09:31 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797358171; x=1797962971; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=jkRzF7HmVN1wwTrroCDL+f4+mZB4a1h0jr+ws11eZs8=;
-        b=QR//VXKf45U07pN8cnYjmrycgUyQaTRlw8I9JErxupramNbncoksvCbnUO28iJmdvJ
-         i6nifjjFwnvyWuWnavYbwixXkhOL0F6eahW9h3I6qeYVQCBIHpC0CAISGf4EM9znA57E
-         OG0YwYv4Ec//giergceC90Ex7CfkFb2Y5MevvDhRsEc+EIv8/dzJevBWZd6bSZWhqTOL
-         0GipPgWFp9nMsXdbGyYslnhNCm+2lP7hz1XBB4K+AKPoYUx8zPrseC2Ka/GTy30v9nwC
-         13oMOGa0Lx3An9qVtOmQFo8QNms2ZYoi0S/aD++SQvXrbtfsMrDU11NQDw2uFbNtkArc
-         bOSA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797358171; x=1797962971;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=jkRzF7HmVN1wwTrroCDL+f4+mZB4a1h0jr+ws11eZs8=;
-        b=tZ8uMHcspG/xurOzsPZ2tNgBxtOLugaqduuIuf2z9zJri7GkA7iRgx4quNMy/Jjind
-         4lMI0uGDfa2c7S9lPxj4E97oJfy0XI00ghFxNgBvOSmYvDbe40MHdGc15UVIfs+UCtAP
-         +bbW5ZFCowCg0sSc6YUFbzmXWndpiy2i6NqUkedSWHm3Pjyky80M49ShrQCBDgAtVo6P
-         hYQtspe8uKjokIykzqPOdInZrczpKhXmoYHJ0QFoa0e/qUUXw+Cu1Dgnmpu72p47kGpO
-         k5fsw7lNkACYaVgk3WM/q8G1AgBjThKuo+J38z7g2v011TSbkv5Dvz2dU21BwzEbDhgq
-         54qQ==
-X-Forwarded-Encrypted: i=1; AL+hErFr4db1Uz66jLz7vrgW27qx2LPop8QcnHuYwvqH2cox/S5KImmHRkFNzuNVOmDrBZBTIPXh94s73qY0pT4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHxReiGmtzFEeXcnPgdJ+1vkPSisuQeuVHPXekVpv0UKmIZ0ouq
-	ul5C2w5GMV8uG7hxf+/oPrxKb4i+5YDuUeSkuFzshBrZpArNUsXhdxS2W45iMj02yw==
-X-Gm-Gg: AZFdTZcyvsdAljD8U9yTqfCpk/RSBNik2VfULChsMspnsB7jgRo5E77eIPEveFpnmIf
-	7UL9Eq7nnpc82FjWXca2YbdY/Ffqwg2ykNRV/rKdt0ZiAPyQRlhvWVk6GgSm8GaF3eodZMIPny4
-	BIkcfqoHgMnGFap2kqxDfppAHU6QVyG22lv1Jaew67ar04wtQboOu5jW6s9izHwvR+B4uiG60gj
-	PSrdqNwM48NBHVMoGFyVvjJ8RZdLQi1TCv4DpRm64DlcNTgXuZpPBkJRdIIK8XWaMh3XuHMMElT
-	dca8WwmEM9J74ytQVqzxbZGJ6UwiUtdotXGV+MSIPJRlOR5p5Zg0aSAZ+BWV23w0GW0vYlEEJMb
-	cQZa7sW/Bg/0wBHX0VaijQSsGcr+ahoItJQMOYbhz/5lRg50jCFjmKi7brYfD7qvoCpkJ31JBye
-	yy4p171zv8J2ig4h0lhCuKyXs/IeDlkcklbGQsyv7rDW0raIyx2J055YJj06g5ngCsZ7DFX/Okl
-	43A+M9J9SgF6AjAzTTeTqPJ2hhbuxAUtxGdZB8bfaaSpLyiu2sPuHvMqGc6OOp9Vux+VWThYs2Y
-	wUR5OuNntoIjnIHHZaNjrp7jyE85XlgUSMj3sXjTQPYK6Gq293yfghfrvhgrIZbLipfy9BFINPY
-	N/Z7T2L8RxGQhGt6pu3AXePDgUoo0SudthjT7eNtaz8M=
-X-Received: by 2002:a17:902:cf42:b0:2f4:7ac4:8532 with SMTP id d9443c01a7336-2f503167ee6mr3560905ad.31.1797358170799;
-        Tue, 15 Dec 2026 10:09:30 -0800 (PST)
-Received: from google.com (25.75.145.34.bc.googleusercontent.com. [34.145.75.25])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934bbc445sm5368906a91.14.2026.12.15.10.09.29
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 10:09:29 -0800 (PST)
-Date: Tue, 15 Dec 2026 18:09:26 +0000
-From: Samiullah Khawaja <skhawaja@google.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
-	Vivek Kasireddy <vivek.kasireddy@intel.com>, Gerd Hoffmann <kraxel@redhat.com>, 
-	Dave Airlie <airlied@redhat.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm/gup: recheck i_size under the folio lock in
- memfd_pin_folios()
-Message-ID: <ayGBOgWFVb-gjbfl@google.com>
-References: <20261214222854.2845225-1-skhawaja@google.com>
- <a63f397a-7b42-4273-8e18-76afaf7b2b01@kernel.org>
+	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=wTtKd4Sn
+Received: from localhost (localhost [127.0.0.1])
+	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jplSK6Y21z1XMYJp;
+	Tue, 15 Dec 2026 18:09:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
+	content-transfer-encoding:content-type:content-type:in-reply-to
+	:from:from:content-language:references:subject:subject
+	:user-agent:mime-version:date:date:message-id:received:received;
+	 s=mr01; t=1797358176; x=1799950177; bh=iijPgKzU+ysXSYp+1VcaD4Tk
+	ZoUymk78ll5VyPHuEvU=; b=wTtKd4SnJYsFTZk68/9wh0A1BS1QU9Hd81RHA0Ae
+	CgZvSQbbjjzb+8fBAf4dMDhKjZl1azYZh+LiPbWdA5JO/CiNQVJncGvPkZxiZnum
+	59KMQX3Q6LFs6EVHhqtZgUH3gsmcMKGv2dRcScj71CQD0BMh0tPUeKYkYrXOYreR
+	KTikQOPyjSR685yBWgG7JvVI8zaqTf/40WVhN30ErougFIs5XMkVawlHu+OqLRO4
+	vjOKSAHBys/37Ew3/t74/nPyE3Fn5zt2SDT7HfpPB8ByOoCSjGWAdZLm9fJa6FRE
+	2hgIEX981l7QZhfW1RoYzU03tWkotgz8x4dOt/pEidfQTg==
+X-Virus-Scanned: by MailRoute
+Received: from 011.lax.mailroute.net ([127.0.0.1])
+ by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
+ id XQB8JMUa3Dfc; Tue, 15 Dec 2026 18:09:36 +0000 (UTC)
+Received: from [IPV6:2a00:79e0:2ed2:d:e96a:9afb:b8db:9c4a] (unknown [104.135.182.42])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	(Authenticated sender: bvanassche@acm.org)
+	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jplSJ2V3rz1XM6JF;
+	Tue, 15 Dec 2026 18:09:36 +0000 (UTC)
+Message-ID: <42d03a12-1d75-44df-8a02-1e8554d819c6@acm.org>
+Date: Tue, 15 Dec 2026 10:09:35 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,42 +70,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
-Content-Disposition: inline
-In-Reply-To: <a63f397a-7b42-4273-8e18-76afaf7b2b01@kernel.org>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] block: partitions: avoid overflow in the end-of-disk
+ check
+To: shao.mingyin@zte.com.cn, axboe@kernel.dk, linux-block@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+References: <20261215184644721-Buy_p__uAu63yawS9PKP@zte.com.cn>
+Content-Language: en-US
+From: Bart Van Assche <bvanassche@acm.org>
+In-Reply-To: <20261215184644721-Buy_p__uAu63yawS9PKP@zte.com.cn>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 15, 2026 at 11:48:12AM +0100, David Hildenbrand (Arm) wrote:
->On 12/14/26 23:28, Samiullah Khawaja wrote:
->> memfd_pin_folios() checks the requested range against i_size once at
->> entry and then walks the page cache without looking at i_size again. If
->> the memfd is truncated and the same range is filled again with
->> fallocate(FALLOC_FL_KEEP_SIZE) while the pin is in progress, the lookup
->> finds folios past EOF and pins them.
->>
->> Check the folio position against i_size under the folio lock, next to
->> the folio->mapping recheck, and fail the pin if the folio is past EOF.
->>
->> Tested with a reproducer that truncates the tail of a memfd and fills it
->> again with fallocate(FALLOC_FL_KEEP_SIZE) while IOMMU_IOAS_MAP_FILE maps
->> it into an iommufd mock domain. Without this patch 121 of 2000 maps
->> pinned folios past EOF, with it none did. The iommufd selftests show no
->> change.
->
->Why do we care? it's such an obscure scenario, and if no reasonable workload
->triggers this we can just ignore it.
+On 12/15/26 2:46 AM, shao.mingyin@zte.com.cn wrote:
+> diff --git a/block/partitions/core.c b/block/partitions/core.c
+> index b5c59b79ca7c..ab9aa8da3b03 100644
+> --- a/block/partitions/core.c
+> +++ b/block/partitions/core.c
+> @@ -547,7 +547,7 @@ static bool blk_add_partition(struct gendisk *disk,
+>   		return true;
+>   	}
+>   
+> -	if (from + size > get_capacity(disk)) {
+> +	if (size > get_capacity(disk) - from) {
+>   		printk(KERN_WARNING
+>   		       "%s: p%d size %llu extends beyond EOD, ",
+>   		       disk->disk_name, p, (unsigned long long) size);
 
-Sashiko found this while I was working on the liveupdate iommu series,
-Basically this means that iommufd might have mapped some memory that is
-not preserved by memfd as it is after EOF. So this might have UAFs in
-the next kernel.
-
-This might be rare, but maybe we should fix this? I can drop this if
-you think we can ignore this.
->
->-- 
->Cheers,
->
->David
+Since this code is modified, how about caching the get_capacity(disk)
+result instead of calling get_capacity(disk) twice? Caching the
+get_capacity(disk) result will add protection for concurrent disk
+capacity changes.
 
 Thanks,
-Sami
+
+Bart.
