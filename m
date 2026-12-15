@@ -1,82 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797310603;
-	b=ZgCvSBi1bS5e9Ptz3+2bhpVG426OFnEZGhj2OofZV2XaoRKpR6IEAay4Z77hP7V+ajwj
-	 oTqKxPFsc9bxax650t61ccGhUBmn/f8cTBQJhFTb7baohtBXM9lCNDrNcYVSEb7Mq6JzG
-	 TK7uO1FPlotkIkwvRwedC/EB9vYXjT1prLVjLE322a1WZ8nN+mcNOuGJqDxQCDNOLId1z
-	 JOoxwqpgJT+nGfrxkEXd2TEwRIc/TERcBHIXmY7w9KAV3gu7+4NWWUn8N3e2NZZSm/GHy
-	 ElU38aLCPXJHo406QKe8paJPekeGeYX5033+Jl3b41DOSVBRw6yBBk8CPu9eO7hWrvg==
+	t=1797310736;
+	b=zlpOfghbmkz2kmvlFQZZJqiet6NEK3hN1Z8xFrU6SfZK9j2ERdVAdMh/1oTEsuGTRJ6V
+	 WPZhK0XwelDeasQOzTkXA+rxfLuGI5NhGYWhQWTyRbzNEwrkrgYX2CBk8kKVXX7GmAeEj
+	 2awsNo+3zWzRLQMmSr5fMPuzo73sbfKr72YgK7yrH1+shX3tRY4eCfZWgEjC333syCgWt
+	 sLMffOZxokh5ANcXAIvqgl9oe5ejLtcBbeo1OOL/r2EO7tnzCnvYNZHCl35SoTP7bXBR1
+	 X8nsHFcu2sFzv8BuJXQXIuh8wc+epzG6aXQNDR1KuE9GiSSiNCnbWtIAIhbTHR/TNyA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797310603;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
-	 X-Proofpoint-Reinject:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=SKphM7f0TSkffXFAKIVeCWN3MJPpZiB9eQHfO/FtRb8=;
-	b=VfQm/ar+HDePKordLtVnvpbJF4f8JQm2pweyEpvHVfD2qfdBWFeXhC9oHv1YbC15HugL
-	 KjWdPXw6gRsIgLfYIzVS0o5EC1daCH39l7gfOPw9NcwgKXzYTT9iN5Rr95nLvN9E3K7NY
-	 EvoCwo1B95KNJ7f0Z9CQHOWyT7O0/5Gth/NBObIayYXdCMrk01RskxbKhLXrZ7NpTkA94
-	 jnjSD8YOW7opyOvihvIKtxnl8fbuyWMItVMZoJbpC6YESzj9O/FB4JCjb1mvyUMNayuM3
-	 wMdjm83siVBtAFx7yXtUkt75j+lUTHUhcH1jANiLTF94IvdcIRMNUsLas0hOsw6tJvg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797310736;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=6V3zM9kUoB8ow3f2KCdHw9fMq+vSha2oyxoKPVyZXSs=;
+	b=cwj0nMTlUgpUL7rO8W+5z7SznE6qF+cWoVWXOvAUDKKrNKJ7tlChkFQ0dU451rX1sNTD
+	 0JcZqNxmr+f40JbxWVwabANhXy4pkvgj9BU/0Z2rfJO89+FJeuhbcZHUKzVm82LtOMMeV
+	 Ygv2dqxu2s5eumOno4Rs9aBSXhaMLyZz17CRXgW45ZmA56YaUsYrxkvqBCWC3GgQlsPIf
+	 RrL15p09tI/Z2bkiDzuLIDleHtpUvmeJlwEcRDK5voCDUbbg0PXLK0eWjyeSk/z91B4MN
+	 dlHbbpM9YLHM79RJE+r7LDkntuRwtqfI5c4oPk96Fg8N+9948aQz8qA4dhPjnTCnoFw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.ibm.com;
-	spf=pass smtp.mailfrom=linux.ibm.com;
-	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rMT1z8os;
-	arc=none smtp.remote-ip=148.163.158.5
-Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChMRtgy2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7D6F606A31D;
-	Tue, 15 Dec 2026 04:56:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7D6F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31789606A31D;
+	Tue, 15 Dec 2026 04:58:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=rMT1z8os
-Received: from pps.filterd (m0356516.ppops.net [127.0.0.1])
-	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3UQnu3546745;
-	Tue, 15 Dec 2026 04:56:24 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=pp1; bh=SKphM7
-	f0TSkffXFAKIVeCWN3MJPpZiB9eQHfO/FtRb8=; b=rMT1z8osG86VLAGeeQgOOB
-	Lz3V/StaFCSAPqZBL/NJPZkw7mifiMUq2tYUYb0A2SUXMCXTNZFzvu2hX6b4Ildh
-	C5RPaukvh5XFL4GChTc1pVaFWywdwHg4lNFg5VO5Mtk3EeNzdNfADOCPSAGyCvcB
-	55eEZx9vWhKS9g6yv5Od8dcTosCk4LzblhUd2PLMSj9eRNowBUHUR/F5SDxH7j8v
-	u2ym8+a7oH6KMSvLsul8ejXyouDzwY1XBPeAuIZXd35dWrFBs8afylIqtzMOjx3g
-	gVng/ji5+bpKkt9rxq5PhJ+9u4ZxFjHeWlUwkfOKr1k2dfUA2FrSaZlGa6eLS44w
-	==
-Received: from ppma22.wdc07v.mail.ibm.com (5c.69.3da9.ip4.static.sl-reverse.com [169.61.105.92])
-	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygmd1x1-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 04:56:23 +0000 (GMT)
-Received: from pps.filterd (ppma22.wdc07v.mail.ibm.com [127.0.0.1])
-	by ppma22.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3JHr61140803;
-	Tue, 15 Dec 2026 04:56:23 GMT
-Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
-	by ppma22.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jhgyvg3r3-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
-	Tue, 15 Dec 2026 04:56:23 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
-	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BF4uL8b49152340
-	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
-	Tue, 15 Dec 2026 04:56:22 GMT
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 93E3958064;
-	Tue, 15 Dec 2026 04:56:21 +0000 (GMT)
-Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
-	by IMSVA (Postfix) with ESMTP id 9974F58052;
-	Tue, 15 Dec 2026 04:56:16 +0000 (GMT)
-Received: from [9.123.0.66] (unknown [9.123.0.66])
-	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
-	Tue, 15 Dec 2026 04:56:16 +0000 (GMT)
-Message-ID: <12867a06-756d-48d0-b3a9-3a3f4bd0f2fc@linux.ibm.com>
-Date: Tue, 15 Dec 2026 10:26:15 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ChMRtgy2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFA2B1F00936;
+	Tue, 15 Dec 2026 04:58:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797310735;
+	bh=6V3zM9kUoB8ow3f2KCdHw9fMq+vSha2oyxoKPVyZXSs=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ChMRtgy2inA/RRBXg0IhKgbiM44Snb01Wope2ZL7onXxbQpmEbod8XHieGKssJGua
+	 VyW8gfMIuUCTi7KqKymfyq5tHQuLwagTmnGtHbkGoOV781OdJRwGGMCwH0X6Ag5Eqx
+	 +d5WFYHmootmQG0isXai3tkAqVwlQNbgVxD59rB182Gihif/HcNSALJyfjyWDwInBw
+	 yzSX1IeUdABLvj/OnFJBSH/HrQyFmoMWpyJb2Bl4Sag3dvOo6hKQKFhhzFhjPjj8Kl
+	 mv8az3JejLZhlu1CnPPZYnJnovQc0RtGeKA0b5sovehuL+F/477Z0oZox0dGNZAOdo
+	 DZOyruJmZj6SA==
+Date: Tue, 15 Dec 2026 05:58:52 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Xianwei Zhao <xianwei.zhao@amlogic.com>
+Cc: Conor Dooley <conor+dt@kernel.org>, linux-kernel@vger.kernel.org, 
+	Kevin Hilman <khilman@baylibre.com>, linux-amlogic@lists.infradead.org, devicetree@vger.kernel.org, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	linux-arm-kernel@lists.infradead.org, Jerome Brunet <jbrunet@baylibre.com>, 
+	Lukasz Luba <lukasz.luba@arm.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
+	Daniel Lezcano <daniel.lezcano@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Martin Blumenstingl <martin.blumenstingl@googlemail.com>, Zhang Rui <rui.zhang@intel.com>, linux-pm@vger.kernel.org, 
+	Guillaume La Roque <glaroque@baylibre.com>, Liming Xue <liming.xue@amlogic.com>
+Subject: Re: [PATCH v5 1/2] dt-bindings: thermal: amlogic: Add C3 CPU thermal
+ compatible
+Message-ID: <20261215-handsome-discerning-pheasant-8a610b@quoll>
+References: <20261215-c3-thermal-v5-0-6f240546e666@amlogic.com>
+ <20261215-c3-thermal-v5-1-6f240546e666@amlogic.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,420 +64,31 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v7 1/4] powerpc/rtas: Handle ibm,open-errinjct return
- format
-To: Sourabh Jain <sourabhjain@linux.ibm.com>,
-        Madhavan Srinivasan <maddy@linux.ibm.com>,
-        "Oliver O'Halloran" <oohall@gmail.com>,
-        Timothy Pearson <tpearson@raptorengineering.com>,
-        Alex Williamson <alex@shazbot.org>
-Cc: Michael Ellerman <mpe@ellerman.id.au>,
-        Nicholas Piggin
- <npiggin@gmail.com>,
-        Christophe Leroy <chleroy@kernel.org>,
-        Ritesh Harjani <ritesh.list@gmail.com>,
-        Shrikanth Hegde <sshegde@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org,
-        linux-kernel@vger.kernel.org, kvm@vger.kernel.org, sbhat@linux.ibm.com,
-        harshpb@linux.ibm.com
-References: <20261123102237.95860-6-nnmlinux@linux.ibm.com>
- <20261123102237.95860-7-nnmlinux@linux.ibm.com>
- <86778b05-d5e6-490f-a627-5da925799491@linux.ibm.com>
-Content-Language: en-US
-From: Narayana Murty N <nnmlinux@linux.ibm.com>
-In-Reply-To: <86778b05-d5e6-490f-a627-5da925799491@linux.ibm.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-TM-AS-GCONF: 00
-X-Proofpoint-Reinject: loops=2 maxloops=12
-X-Authority-Analysis: v=2.4 cv=etlKXYpX c=1 sm=1 tr=0 ts=6b20c878 cx=c_pps
- a=5BHTudwdYE3Te8bg5FgnPg==:117 a=5BHTudwdYE3Te8bg5FgnPg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=RnoormkPH1_aCDwRdu11:22 a=Y2IxJ9c9Rs8Kov3niI8_:22 a=1mVJ_uiqAAAA:8
- a=VnNF1IyMAAAA:8 a=QhHtQOMjjckTRDLuB5wA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=O8hF6Hzn-FEA:10 a=h67g7WpEjx8dfGT80pje:22
-X-Proofpoint-ORIG-GUID: lGAEG1hm1iAeecwpZiHQtcx7N4z4Sr2H
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxNyBTYWx0ZWRfX35cL5O5K8a2r
- Nxc9N6HIMKBkV4v1fsh1+VHJsVLg8q0VoOxV/lWkFsbUVBqrGYSQJdlu4YhJDgvKLr8e3BHXswk
- 6Rqu7W1Yyyw3QJ58hN182QqGLY4oBWo=
-X-Proofpoint-GUID: 9rDvMe6a9k745sercmsik-5226b54KE5
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxNyBTYWx0ZWRfXwgWDPgPPl7Xn
- 0XgZwBEBKZyyWtrKmYPekSi43Mddi7MdxogOz6AHqKJffL1cTqDXAWm+5PokM8nmGs9LeEIKha4
- G/svzdJtoNp4rTKaP6xF82Ot41oUIar31TXzoj9oK2YjO0Hynxen2gMNoNgDMrnN3TGlf12RPb7
- qXPjDt7HDsxE66LJpg2jN2Ljp+UcupVrpgdwC/V5+Ry0dXZJZbwQunmWeqC2GwKylzciAlRGVPf
- 9FfGKlEHn2vyn/BqdP7w4kdvrVHdkD9V1Y7/dLsrpAzDbOcjm/w2XhwOJKAwMIXCHhuZZx+OLqK
- w0xHx4sWCKtxwnqbOnVPYrHS6OKXIbqIaRQXz2kUxQhd47wbPvTWLc7w5h+W2A5343HjLu+MXf+
- Z7UVvsHg3nja8RH6LZJ1BfTm6g+112xqT6UEiPB9lPJhYfg4vsILC6YBcCcCzQuYFeNZ4svhxuF
- GqK4wB8Z9KqGwjej05Q==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 spamscore=0 malwarescore=0 bulkscore=0
- phishscore=0 suspectscore=0 adultscore=0 priorityscore=1501
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150017
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261215-c3-thermal-v5-1-6f240546e666@amlogic.com>
 
-Hi Sourabh,
 
-Thanks for the detailed review.
-
-On 12/12/26 7:30 PM, Sourabh Jain wrote:
-> Hello Narayana,
+On Tue, 15 Dec 2026 02:33:23 +0000, Xianwei Zhao wrote:
+> Add amlogic,c3-cpu-thermal as a variant of amlogic,t7-thermal in the
+> thermal binding.
 > 
-> On 23/11/26 15:52, Narayana Murty N wrote:
->> ibm,open-errinjct returns the session token in rets[0] and the status in
->> rets[1], unlike other RTAS functions, which return the status in rets[0].
->> rtas_call() would report the session token as the status and drop the
->> real status.
->>
->> Take the status from rets[1] for this function and return the session
->> token in outputs[0].  This needs exactly two return cells, so reject any
->> other count from kernel callers with -EINVAL and a one-time warning, and
->> document the exception in the rtas_call() kernel-doc.
->>
->> Give the rtas_output tracepoint the index of the status cell, so that it
->> reports rets[1] as the status and the session token as an additional
->> output for this function.  A call with no return cells reports status 0
+> C3 follows the same thermal data access method as T7, allowing it to reuse
+> the existing driver implementation without additional driver changes.
 > 
-> Using 0 for an unknown status doesn't seem right to me. In both RTAS and
-> the Linux kernel in general, 0 indicates success. Using 0 to represent an
-> unknown RTAS return value feels counterintuitive. See my inline comment
-> below to know more.
-> 
-> 
-Agreed. The intention was to avoid accessing a nonexistent return
-cell, but reporting zero in the tracepoint could incorrectly imply
-that the RTAS call succeeded.
-
-I'll use -EINVAL for an unavailable status in the tracepoint, while
-retaining the existing rtas_call() return convention.
->> instead of reading a cell that does not exist.
->>
->> Ensure __fetch_rtas_last_error() and sys_rtas() initialize rtas_args.rets
->> to point into rtas_args.args[] after copying local arguments, preventing
->> tracepoint handlers from dereferencing uninitialized memory or reading
->> stale on-stack values.
-> 
-> IIUC, this issue can affect existing code regardless of the changes 
-> introduced
-> in this patch. I recommend fixing it in a separate patch.
-> 
-> I have a few comments on the changes below regarding the update to the
-> args->rets pointer.
-> 
-Yes, this is independent of the ibm,open-errinjct return format
-handling. I'll move the rets pointer corrections into a separate
-preparatory patch and address the other instances mentioned below.
->>
->> sys_rtas() still copies the raw return cells to userspace.  It uses the
->> status from the right cell for hardware-error (-1) detection and, after
->> the lockdown check, rejects fewer than two return cells for this 
->> function.
->>
->> Link: https://files.openpower.foundation/s/XFgfMaqLMD5Bcm8
->> Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
->> ---
->>   arch/powerpc/include/asm/trace.h | 26 +++++++---
->>   arch/powerpc/kernel/rtas.c       | 83 ++++++++++++++++++++++++++------
->>   2 files changed, 88 insertions(+), 21 deletions(-)
->>
->> diff --git a/arch/powerpc/include/asm/trace.h b/arch/powerpc/include/ 
->> asm/trace.h
->> index a7b69b25296b..d731f70aead7 100644
->> --- a/arch/powerpc/include/asm/trace.h
->> +++ b/arch/powerpc/include/asm/trace.h
->> @@ -146,25 +146,37 @@ TRACE_EVENT(rtas_input,
->>       )
->>   );
->> +/*
->> + * @status_idx is the index in rets[] of the status cell: 1 for
->> + * ibm,open-errinjct, which returns its session token in rets[0], and 
->> 0 for
->> + * every other function.  The remaining cells are reported as other 
->> outputs.
->> + */
->>   TRACE_EVENT(rtas_output,
->> -    TP_PROTO(struct rtas_args *rtas_args, const char *name),
->> +    TP_PROTO(struct rtas_args *rtas_args, const char *name,
->> +         unsigned int status_idx),
->> -    TP_ARGS(rtas_args, name),
->> +    TP_ARGS(rtas_args, name, status_idx),
->>       TP_STRUCT__entry(
->>           __field(__u32, nr_other)
->>           __field(__s32, status)
->>           __string(name, name)
->> -        __dynamic_array(__u32, other_outputs, be32_to_cpu(rtas_args- 
->> >nret) - 1)
->> +        __dynamic_array(__u32, other_outputs,
->> +                be32_to_cpu(rtas_args->nret) ?
->> +                be32_to_cpu(rtas_args->nret) - 1 : 0)
-> 
-> This underflow check is needed for the old code too. Can you make it a 
-> separate patch
-> in the series, before this one?
->
-Agreed. I'll move the zero-return-cell handling into a separate
-patch preceding the ibm,open-errinjct changes. >>       ),
->>       TP_fast_assign(
->> -        __entry->nr_other = be32_to_cpu(rtas_args->nret) - 1;
->> -        __entry->status = be32_to_cpu(rtas_args->rets[0]);
->> +        u32 nret = be32_to_cpu(rtas_args->nret);
->> +        u32 *other = __get_dynamic_array(other_outputs);
->> +        u32 i;
->> +
->> +        __entry->nr_other = nret ? nret - 1 : 0;
->> +        __entry->status = nret ? be32_to_cpu(rtas_args- 
->> >rets[status_idx]) : 0;
-> 
-> How about?
-> __entry->status = status_idx < nret ? (s32)be32_to_cpu(rtas_args- 
->  >rets[status_idx]) : -EINVAL;
-> 
-> It handles two things:
-> 1. Ensures that status is never read beyond valid nrets
-> 2. Sets status to -EINVAL if, for some reason, there is no return cell
-> 
-> We can define RTAS_UNKNOWN_STATUS if you prefer not to use -EINVAL.
-> 
-The suggested check looks good to me. I'll use -EINVAL directly
-and validate status_idx against nret before accessing the return
-cell. I don't think a separate definition is necessary here.
-
->>           __assign_str(name);
->> -        be32_to_cpu_array(__get_dynamic_array(other_outputs),
->> -                  &rtas_args->rets[1], __entry->nr_other);
->> +        for (i = 0; i < __entry->nr_other; i++)
->> +            other[i] = be32_to_cpu(rtas_args->rets[i < status_idx ? 
->> i : i + 1]);
->>       ),
->>       TP_printk("%s status: %d, other outputs: %s", __get_str(name), 
->> __entry->status,
->> diff --git a/arch/powerpc/kernel/rtas.c b/arch/powerpc/kernel/rtas.c
->> index 8d81c1e7a8db..201be33d9bd3 100644
->> --- a/arch/powerpc/kernel/rtas.c
->> +++ b/arch/powerpc/kernel/rtas.c
->> @@ -693,6 +693,32 @@ static const struct rtas_function 
->> *rtas_token_to_function(s32 token)
->>   /* This is here deliberately so it's only used in this file */
->>   void enter_rtas(unsigned long);
->> +static inline bool rtas_token_is_open_errinjct(s32 token)
->> +{
->> +    return token == rtas_function_token(RTAS_FN_IBM_OPEN_ERRINJCT);
->> +}
->> +
->> +/*
->> + * Return the index of the status cell in rets[].  ibm,open-errinjct 
->> returns
->> + * the session token in rets[0] and the status in rets[1].  Every 
->> other RTAS
->> + * function returns the status in rets[0].
->> + */
->> +static unsigned int rtas_status_idx(s32 token, u32 nret)
->> +{
->> +    return (nret >= 2 && rtas_token_is_open_errinjct(token)) ? 1 : 0;
->> +}
-> [...]
->> +
->> +/* Return the status of a completed call, or 0 if it has no return 
->> cells. */
->> +static int rtas_status_from_args(s32 token, struct rtas_args *args)
->> +{
->> +    u32 nret = be32_to_cpu(args->nret);
->> +
->> +    if (!nret)
->> +        return 0;
->> +
->> +    return be32_to_cpu(args->rets[rtas_status_idx(token, nret)]);
->> +}
->> +
->>   static void __do_enter_rtas(struct rtas_args *args)
->>   {
->>       enter_rtas(__pa(args));
->> @@ -719,7 +745,9 @@ static void __do_enter_rtas_trace(struct rtas_args 
->> *args)
->>       __do_enter_rtas(args);
->>       trace_rtas_ll_exit(args);
->> -    trace_rtas_output(args, func->name);
->> +    trace_rtas_output(args, func->name,
->> +              rtas_status_idx(be32_to_cpu(args->token),
->> +                      be32_to_cpu(args->nret)));
->>   }
->>   static void do_enter_rtas(struct rtas_args *args)
->> @@ -1034,6 +1062,7 @@ static char *__fetch_rtas_last_error(char *altbuf)
->>       save_args = rtas_args;
->>       rtas_args = err_args;
->> +    rtas_args.rets = &rtas_args.args[2];
->>       do_enter_rtas(&rtas_args);
-> [...]
->> @@ -1122,20 +1151,28 @@ static bool token_is_restricted_errinjct(s32 
->> token)
->>    * @token: Identifies the function being invoked.
->>    * @nargs: Number of input parameters. Does not include token.
->>    * @nret: Number of output parameters, including the call status.
->> - * @outputs: Array of @nret output words.
->> + * @outputs: Array of @nret - 1 output words, or NULL.
->>    * @....: List of @nargs input parameters.
->>    *
->>    * Invokes the RTAS function indicated by @token, which the caller
->>    * should obtain via rtas_function_token().
->>    *
->>    * The @nargs and @nret arguments must match the number of input and
->> - * output parameters specified for the RTAS function.
->> + * output parameters specified for the RTAS function.  @nret includes 
->> the
->> + * status cell, so @outputs normally receives the remaining @nret - 1
->> + * return cells.
->>    *
->> - * rtas_call() returns RTAS status codes, not conventional Linux errno
->> - * values. Callers must translate any failure to an appropriate errno
->> - * in syscall context. Most callers of RTAS functions that can return
->> - * -2 or 990x should use rtas_busy_delay() to correctly handle those
->> - * statuses before calling again.
->> + * ibm,open-errinjct is the exception: it returns its status in rets[1]
->> + * and a session token in rets[0].  rtas_call() still returns the 
->> status,
->> + * and @outputs[0] receives the session token.  @nret must be 2 for this
->> + * function; any other value fails with -EINVAL, a Linux errno rather
->> + * than an RTAS status, without calling RTAS.
->> + *
->> + * Apart from that case, rtas_call() returns RTAS status codes, not
->> + * conventional Linux errno values. Callers must translate any 
->> failure to
->> + * an appropriate errno in syscall context. Most callers of RTAS 
->> functions
->> + * that can return -2 or 990x should use rtas_busy_delay() to correctly
->> + * handle those statuses before calling again.
->>    *
->>    * The return value descriptions are adapted from 7.2.8 [RTAS] Return
->>    * Codes of the PAPR and CHRP specifications.
->> @@ -1198,6 +1235,12 @@ int rtas_call(int token, int nargs, int nret, 
->> int *outputs, ...)
->>               return -1;
->>       }
->> +    if (rtas_token_is_open_errinjct(token) && nret != 2) {
-> 
-> IINM, in v6, the check was nret < 2. What is the rationale for making 
-> the check stricter?
-> 
-> I also don't see this change mentioned in the changelog.
-> 
-The intention behind the stricter check was to enforce the two
-return cells specified by PAPR for ibm,open-errinjct: the session
-token in rets[0] and the status in rets[1].
-
-However, the original check in v6 is sufficient to ensure that
-rets[1] can be accessed safely. There is no particular need to
-introduce stricter validation as part of this series.
-
-I'll restore the nret < 2 check in rtas_call() and update the
-kernel-doc, commit message and changelog accordingly.
-
-> 
->> +        WARN_ONCE(1, "rtas: ibm,open-errinjct requires exactly two 
->> return cells (got %d)\n",
->> +              nret);
->> +        return -EINVAL;
->> +    }
->> +
->>       if ((mfmsr() & (MSR_IR|MSR_DR)) != (MSR_IR|MSR_DR)) {
->>           WARN_ON_ONCE(1);
->>           return -1;
->> @@ -1215,13 +1258,20 @@ int rtas_call(int token, int nargs, int nret, 
->> int *outputs, ...)
->>       /* A -1 return code indicates that the last command couldn't
->>          be completed due to a hardware error. */
->> -    if (be32_to_cpu(args->rets[0]) == -1)
->> +    if (rtas_status_from_args(token, args) == -1)
->>           buff_copy = __fetch_rtas_last_error(NULL);
->> -    if (nret > 1 && outputs != NULL)
->> -        for (i = 0; i < nret-1; ++i)
->> -            outputs[i] = be32_to_cpu(args->rets[i + 1]);
->> -    ret = (nret > 0) ? be32_to_cpu(args->rets[0]) : 0;
->> +    if (rtas_token_is_open_errinjct(token)) {
->> +        /* nret is 2: rets[0] is the session token, rets[1] the 
->> status. */
->> +        if (outputs)
->> +            outputs[0] = be32_to_cpu(args->rets[0]);
->> +        ret = be32_to_cpu(args->rets[1]);
->> +    } else {
->> +        if (nret > 1 && outputs != NULL)
->> +            for (i = 0; i < nret-1; ++i)
->> +                outputs[i] = be32_to_cpu(args->rets[i + 1]);
->> +        ret = (nret > 0) ? be32_to_cpu(args->rets[0]) : 0;
->> +    }
->>       lockdep_unpin_lock(&rtas_lock, cookie);
->>       raw_spin_unlock_irqrestore(&rtas_lock, flags);
->> @@ -1904,6 +1954,10 @@ SYSCALL_DEFINE1(rtas, struct rtas_args __user 
->> *, uargs)
->>               return err;
->>       }
->> +    /* ibm,open-errinjct needs rets[1] for its status. */
->> +    if (rtas_token_is_open_errinjct(token) && nret < 2)
-> 
-> Here, the check is < 2, which makes it inconsistent.
-> 
-Right. Restoring the v6 check in rtas_call() will also make the
-validation consistent with sys_rtas().
-
->> +        return -EINVAL;
->> +
->>       /* Need to handle ibm,suspend_me call specially */
->>       if (token == rtas_function_token(RTAS_FN_IBM_SUSPEND_ME)) {
->> @@ -1939,12 +1993,13 @@ SYSCALL_DEFINE1(rtas, struct rtas_args __user 
->> *, uargs)
->>       cookie = lockdep_pin_lock(&rtas_lock);
->>       rtas_args = args;
->> +    rtas_args.rets = &rtas_args.args[nargs];
-> 
-> This updates the rets pointer to point to the args buffer in the global 
-> rtas_args
-> variable. Otherwise, the tracepoint will access args.rets instead.
-> 
-> However, a similar update is needed when rtas_args is copied back to args.
-> See the code below.
-> 
->>       do_enter_rtas(&rtas_args);
->>       args = rtas_args;
-> 
-> Now, args.rets points to the args buffer of rtas_args rather than its 
-> own buffer.
-> Although I don't see any potential issues for now, this could cause 
-> problems in the future
-> if someone accesses args.rets without realizing that it points to the 
-> rtas_args buffer.
-> 
-> Let's fix this to avoid potential issues.
-> 
-Good point. The structure assignment copies the rets pointer
-without updating it to reference the destination's args buffer.
-
-I'll also update args.rets after copying rtas_args back to args,
-so that both structures reference their respective argument
-buffers.
-> A similar problem exists with __fetch_rtas_last_error() involving 
-> rtas_args and err_args.
-> Please fix that as well.
+> Co-developed-by: Liming Xue <liming.xue@amlogic.com>
+> Signed-off-by: Liming Xue <liming.xue@amlogic.com>
+> Signed-off-by: Xianwei Zhao <xianwei.zhao@amlogic.com>
+> ---
+>  Documentation/devicetree/bindings/thermal/amlogic,thermal.yaml | 4 ++++
+>  1 file changed, 4 insertions(+)
 > 
 
-Agreed. I'll review the save and restore sequence in
-__fetch_rtas_last_error() and make the corresponding pointer
-corrections in the same preparatory patch.
+Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-I'll address these comments in v8, keeping the independent RTAS
-fixes separate from the ibm,open-errinjct return format handling.
+Best regards,
+Krzysztof
 
-Thanks,
-Narayana Murty.
-> Thanks,
-> Sourabh Jain
-> 
->>       /* A -1 return code indicates that the last command couldn't
->>          be completed due to a hardware error. */
->> -    if (be32_to_cpu(args.rets[0]) == -1)
->> +    if (rtas_status_from_args(token, &args) == -1)
->>           errbuf = __fetch_rtas_last_error(buff_copy);
->>       lockdep_unpin_lock(&rtas_lock, cookie);
-> 
+
+
 
