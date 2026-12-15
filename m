@@ -1,56 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.82
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=150.107.74.76
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797314863;
-	b=GuJ7NWuueKg+HWUCPStEHdX5u0Yu4/HenFWdGYqECFviNWYIOeeBjBdssnZD1Gmgav9O
-	 hWfoBgogtADBb/VpaYEmMwrVf2efOgoAPMTfk20CP/aC0rY0h8awrmhus7+bhWERgIJ7d
-	 /MTaxWnkE/FobJ/A5ScLYCU4A+uIQ113P7iHLlKC8E8KomX26V3PNb/rYI8nwt4mP8J9N
-	 PKtM0R+9iGN0t4wvBqRdvC+Rfsd3L8a2ZSD0OmGE8bOtnyF7v1IJBB7EtnpHFHsSoqFl7
-	 NZprA+N59+U89DICwED//8/A2EOymBRtDGO/6amBsyiflARicB4nx05Xda2XvnyMPiA==
+	t=1797314890;
+	b=Fp13QEXsnEGR55ik/ad6EUbe8zOex2XWlV/f1NQZl9+0VmhSOr03UZOpn9c5txNanYhY
+	 aDzNBE+noaB2SaVPQKHPmCJR0a2g8r7Q99J5ukPuUdAsV+WEjd0H2ayPezX1OtOMks8Jh
+	 cfWou71EYHcPUk9v3gTzQN77DF35qIuMHu+mgOYQz3raDgFIPYDATWtS3er45EXPhKT86
+	 DhL4uxcucNIMkRTl0AhCUM+6HVS0QQycRe2y0qMEn5n3l8jEsrJvPestychiGlO0k1x4D
+	 gqqsAmEGugxSMJtOg+km6rRvnxxPIoWSiW9vCQMQueslhWu87FO1L0LtxwO/eh+Z9PQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797314863;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=po3fY4MGXx1Rwbpw/wsbRnReppmxHcAbKHnYO317PmA=;
-	b=vvyyOR07nTBaN8lx/lYbfLOWyTOQZlvJs9EEzdgZ4sDdDcEIto+VaysWaDOLihY+tXUH
-	 AR8E5myrd1MnPiSyN+Vx8SJsQJNewFhqKcy8J/YqrEyXHjS4+qXbu96jbRi4/m4v2yxq/
-	 w3danCfq6nvJ992CWRv1HIckIffJ1ZJGC0xlPeuogtLLkVRdrMzerBLOrtW07snaaY4CB
-	 Ai3adCYXunJfii9RZvHZhfkkHIIiVdwXUrZxpfLrZmhsmZfCsEJzIJCqQct89XgrlGj6Z
-	 Qd4GNoCStcSUODvjdfcFFea0mwDqwT51xktyUFyg74GJuz1rhkdmcrOpvIMDsVUKVIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797314890;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=hV+9EKUATcwhsGmzG1sZoUUVs984Iq8KkYxiUdXy79Y=;
+	b=U4PoDGMXvmipdPQNstoZts0LYGwCnLdbyRPMq6xYPdMj6/DQ9/eayr9SlUE/i6eqvoCk
+	 HgBJBm0kqPApBNo/LzjoZNKXw96UK5vjIhI+F5Ck6pqghB2VEUgErl6K4rxLBGS5z2f3b
+	 Ok9CzhAhgPZcIzc+ytiRFlPotLU5NSDiSo7p70fsC8gnrRif5lBaovMH93rcnMNIDjfCW
+	 lKZpi8h4XIoDRoZL2Va07EgdPnf4xGwPLkd2FSBmmMtWcf68ylKClEReLiw2h83V3rqrD
+	 8vJ3FN4v/vJkPPAT/HHtNvu11IyeMixHDBH7BtPan41L+n/YCv+w9GGZoo8KWgbzJ7Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jYGGUjng;
-	arc=none smtp.remote-ip=91.218.175.82
-Received: from mta0.migadu.com (out-82.mta0.migadu.com [91.218.175.82])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=gibson.dropbear.id.au;
+	spf=pass smtp.mailfrom=gandalf.ozlabs.org;
+	dkim=pass header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=pXGhitTC;
+	arc=none smtp.remote-ip=150.107.74.76
+Received: from mail.ozlabs.org (gandalf.ozlabs.org [150.107.74.76])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C741C606A33D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:07:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C741C606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 821CE606A6A5;
+	Tue, 15 Dec 2026 06:08:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 821CE606A6A5
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gibson.dropbear.id.au
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gandalf.ozlabs.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=jYGGUjng
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=y8Kf/xyPpk/kDUSBJ3SyKM7CHCg/wlCL1Hng9qRnBxk=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797314860; v=1; x=1797919660;
- b=jYGGUjngb0R93LuCQLfR3p5E50y8rPOF+wxjEjF+6dDy/IDGElXO90maL/PRSWidFZMud72m
- wnAvEzUcHrTd7COZOPDq/b1HRcRQvRt7vYY5UKwo571aWGF6EJg4zhGkS0FaMXU/hETumSWlNWw
- NKmOYjcHO+tDdsoLPPGyYq/0=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 3a0a1ea21696e247;
-	Tue, 15 Dec 2026 06:07:40 +0000
-X-Mizu-Trace-ID: 3a0a1ea21696e247
-X-Migadu-Flow: FLOW_OUT
-From: Hangbin Liu <hangbin.liu@linux.dev>
-Date: Tue, 15 Dec 2026 14:06:41 +0800
-Subject: [PATCH net-next 3/3] selftests: bonding: add tests to verify
- updelay is honored
+	dkim=pass (2048-bit key, unprotected) header.d=gibson.dropbear.id.au header.i=@gibson.dropbear.id.au header.a=rsa-sha256 header.s=202612 header.b=pXGhitTC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=gibson.dropbear.id.au; s=202612; t=1797314881;
+	bh=hV+9EKUATcwhsGmzG1sZoUUVs984Iq8KkYxiUdXy79Y=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=pXGhitTC8dXJKra2FMyBS89AFmk5mLXb8zDu7AQOJN2O/mEhqP3E+jE3WSXq6MiDE
+	 kNRA1f+QJ6lohvrY2ndnXktqOwY0MseQrD1XGBMtG1fdsrjwo85L0V9FOxsSYtOBRX
+	 RfjUdjShDDP8mono9wEdWCb9ZsbQxjIucSVB1x63pSbXquz7XEDySVWeeGha4lKU+J
+	 b49u5vgSV/9jOqV68X/EIWWJNcdMXDU4cvZbf0HxN5IqKtMRtSenZvS4SrpEe9YYY7
+	 Btvxr05XdJxO0koO0qPpC/uSNy29Y1+BaMBr+gyChh6UxWSwKbyHWpJUVOPLsXKNzE
+	 ACEjX9zcqvrBA==
+Received: by gandalf.ozlabs.org (Postfix, from userid 1007)
+	id 4jpRRj6msBz4wJL; Tue, 15 Dec 2026 17:08:01 +1100 (AEDT)
+Date: Tue, 15 Dec 2026 17:07:57 +1100
+From: David Gibson <david@gibson.dropbear.id.au>
+To: Herve Codina <herve.codina@bootlin.com>
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Kieran Bingham <kieran.bingham@ideasonboard.com>,
+	Frank Li <Frank.Li@nxp.com>, David Lechner <dlechner@baylibre.com>,
+	Ayush Singh <ayush@beagleboard.org>,
+	Geert Uytterhoeven <geert@linux-m68k.org>,
+	devicetree-compiler@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, devicetree-spec@vger.kernel.org,
+	Hui Pu <hui.pu@gehealthcare.com>,
+	Ian Ray <ian.ray@gehealthcare.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+Subject: Re: [PATCH v4 09/22] util.h: Add missing <stdio.h>
+Message-ID: <ayDZPLBQVICzVPgY@gractus.seuss>
+References: <20261126112239.636284-1-herve.codina@bootlin.com>
+ <20261126112239.636284-10-herve.codina@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,134 +74,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-bond_balance_rr-v1-3-9a19f8aedac3@kylinos.cn>
-References: <20261215-bond_balance_rr-v1-0-9a19f8aedac3@kylinos.cn>
-In-Reply-To: <20261215-bond_balance_rr-v1-0-9a19f8aedac3@kylinos.cn>
-To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Willem de Bruijn <willemb@google.com>, 
- Paolo Abeni <pabeni@redhat.com>, 
- Jonathan Toppins <jon.toppins+linux@gmail.com>, 
- Shuah Khan <shuah@kernel.org>
-Cc: Hangbin Liu <hangbin.liu@linux.dev>, 
- Jay Vosburgh <jay.vosburgh@canonical.com>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org, 
- Hangbin Liu <hangbin.liu@linux.dev>
-X-Mailer: b4 0.16.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="G5RXF63m/HH6Ywpf"
+Content-Disposition: inline
+In-Reply-To: <20261126112239.636284-10-herve.codina@bootlin.com>
 
-From: Hangbin Liu <liuhangbin@kylinos.cn>
+--G5RXF63m/HH6Ywpf
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Bonding.rst 13.1 has two halves: ignore updelay when the bond has no
-active links (covered by the recovery tests), and honor updelay when
-at least one slave is active. The second half was not tested.
+On Thu, Nov 26, 2026 at 12:22:26PM +0100, Herve Codina wrote:
+> util.h defines static inline functions which use fprintf() and similar
+> functions.
+>=20
+> In order to include util.h without the need to include stdio.h before
+> util.h, add the missing stdio.h directly to util.h.
+>=20
+> Signed-off-by: Herve Codina <herve.codina@bootlin.com>
 
-Add test_honored_updelay(), run only when updelay > 2000ms so there
-is enough time to observe the intermediate state: A slave that skips
-updelay while another link is active would fail the checks.
+Sensible independent of the rest of the series, so I've applied it.
 
-Also switch recovery-updelay.sh from net/forwarding/lib.sh to
-net/lib.sh. The test does not use the forwarding topology helpers,
-and net/lib.sh is enough for lag_lib.sh's recovery path.
+> ---
+>  util.h | 1 +
+>  1 file changed, 1 insertion(+)
+>=20
+> diff --git a/util.h b/util.h
+> index 800f2e2c..3e2ebaab 100644
+> --- a/util.h
+> +++ b/util.h
+> @@ -6,6 +6,7 @@
+>  #include <stdarg.h>
+>  #include <stdbool.h>
+>  #include <getopt.h>
+> +#include <stdio.h>
+> =20
+>  /*
+>   * Copyright 2011 The Chromium Authors, All Rights Reserved.
+> --=20
+> 2.56.1
+>=20
+>=20
 
-Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
----
- .../selftests/drivers/net/bonding/lag_lib.sh       | 49 +++++++++++++++++++++-
- .../drivers/net/bonding/recovery-updelay.sh        |  8 ++--
- 2 files changed, 51 insertions(+), 6 deletions(-)
+--=20
+David Gibson (he or they)	| I'll have my music baroque, and my code
+david AT gibson.dropbear.id.au	| minimalist, thank you, not the other way
+				| around.
+http://www.ozlabs.org/~dgibson
 
-diff --git a/tools/testing/selftests/drivers/net/bonding/lag_lib.sh b/tools/testing/selftests/drivers/net/bonding/lag_lib.sh
-index f2e43b6c4c81..71852d5a7916 100644
---- a/tools/testing/selftests/drivers/net/bonding/lag_lib.sh
-+++ b/tools/testing/selftests/drivers/net/bonding/lag_lib.sh
-@@ -140,8 +140,50 @@ create_bond()
- 	ip netns exec ${CLIENT} ip addr add ${CLIENTIP}/24 dev bond0
- }
- 
-+test_going_back()
-+{
-+	local ns="$1"
-+	local dev="$2"
-+	[[ "$(ip -n $ns -d -j link show $dev | \
-+		jq -r '.[].linkinfo.info_slave_data.mii_status')" == "GOING_BACK" ]]
-+}
-+
-+test_honored_updelay()
-+{
-+	local rc
-+
-+	# Test A: 2 ports enslaved at the same time. After a while,
-+	# one port down (eth1 already down in previous testing), then up,
-+	# the updelay should be honored
-+	ip netns exec ${SWITCH} ip link set eth1 up
-+	sleep 1
-+	# The link state from DOWN to GOING_BACK
-+	test_going_back ${CLIENT} eth1
-+	rc=$?
-+	check_err $rc "honored updelay A: link eth1 should be GOING_BACK"
-+
-+	# Test B: one port enslaved, after 2s, second port enslaved (we set
-+	# eth1 nomaster and then enslave), updelay should be honored.
-+	ip netns exec ${CLIENT} ip link set eth1 nomaster
-+	sleep 2
-+	ip netns exec ${CLIENT} ip link set eth1 master bond0
-+	sleep 0.5
-+	test_going_back ${CLIENT} eth1
-+	rc=$?
-+	check_err $rc "honored updelay B.1: link eth1 should be GOING_BACK"
-+
-+	ip netns exec ${SWITCH} ip link set eth1 down
-+	sleep 0.5
-+	ip netns exec ${SWITCH} ip link set eth1 up
-+	sleep 1
-+	test_going_back ${CLIENT} eth1
-+	rc=$?
-+	check_err $rc "honored updelay B.2: link eth1 should be GOING_BACK"
-+}
-+
- test_bond_recovery()
- {
-+	local delay="$6"
- 	RET=0
- 
- 	create_bond $@
-@@ -161,6 +203,11 @@ test_bond_recovery()
- 
- 	local rc=$?
- 	check_err $rc "Bond failed to recover"
--	log_test "$1 ($2) bond recovery"
-+
-+	if [ "$delay" -gt 2000 ]; then
-+		test_honored_updelay
-+	fi
-+
-+	log_test "$1 ($2) bond recovery updelay $delay"
- 	lag_reset_network
- }
-diff --git a/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh b/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
-index 6b2e2f2ed889..1858270966c6 100755
---- a/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
-+++ b/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
-@@ -18,14 +18,12 @@
- #  +-------------+       +-----------+
- #     172.20.2.1           172.20.2.2
- 
--
--REQUIRE_MZ=no
--REQUIRE_JQ=no
--NUM_NETIFS=0
- lib_dir=$(dirname "$0")
--source "$lib_dir"/../../../net/forwarding/lib.sh
-+source "$lib_dir"/../../../net/lib.sh
- source "$lib_dir"/lag_lib.sh
- 
-+require_command jq
-+
- cleanup()
- {
- 	lag_cleanup
+--G5RXF63m/HH6Ywpf
+Content-Type: application/pgp-signature; name=signature.asc
 
--- 
-2.56.0
+-----BEGIN PGP SIGNATURE-----
 
+iQIzBAABCgAdFiEEO+dNsU4E3yXUXRK2zQJF27ox2GcFAmsg2TwACgkQzQJF27ox
+2GcR1g//c+KncUgyMHAe3Cm9mgA91M4H6wB/mtTCUB9biLhkZSD4JgtxiqU9yJ0c
+OEXeDfsu17eD+bLLFnGu0M6j7Fbv0J8IaWrZxZzDM9l+GREEg+ePssxNAeT7wxyH
+ImYe081H+Vox7g3mWii0085BkNmrTc/KNhrsokaTb/BQulkZ451SrD8uAXcX4mmi
+Hwxj2Rgwje6J9y5FvPzhrtBnkkeEE0OQltH8F6rL6u4yN5cdzS/piXcliVcs80az
+8MHl3jlA/+8Xz8wjpB5EBT1vD/K2GBhDq8c9t3fbxqr2HQTcMW/r1h4A4SxPviyU
+mnDA80qhJZi5Yvmc3PaxNlHsfKwHxJxrCPgx7jSQx65sDDmh6FOJwTGrE6HH1o6J
+fVoz/C0mqnn0AZ7sLQojdzJCRjB+eswpYgPvJQEbNMiz5ejn9PndayNS8FRsBOSM
+49Gwwt/J/T+/ClS0rq51TkK6nOHElTFiyhiiEgmred/tAJf46JFcm6ugjYErG3Ly
+t+HipGTkuBSGAUUkpc2BwxtlYr2HRH04gTeFK6ybc5JZZg3gl8aIMn60N6OJVIl2
+FxQbqLcXQAo2qjolojbTppM4JLJ64/kggPtK5MGP9cNIr0Tqn++O4sLkPq+Z2rNE
+PvPq7n/c1MeAzxJHFyY/TgM4ynsRc6wkYZZoy9VXsyMKoFmM+3I=
+=a84U
+-----END PGP SIGNATURE-----
+
+--G5RXF63m/HH6Ywpf--
