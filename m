@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797371663;
-	b=xVn0pQGMzMfOgrfL3sdQMq/nlKpSBIqSG3HCPjaahYPdHyc6CVImYdlW1prpb/J8zJ22
-	 aG4CAxe4Z5LxQeOXDir5NzsnrhssKkuydewKPNINuK+41tVsmFOVluENILlzeB0JMPsKF
-	 +ez+aio3dBeSGnp6xmQ+TKWElk83OPEwiyqyn+ZBLWcE7UYYUUvaOowQAF6l4/wwbNfci
-	 KHO+mumNoalaOnrNOrNtHoOvyH1O4jpp391RxQhCp5kpjfyT9e6KJmvPlEHj0zCM6K6sb
-	 6NicjSdeamOSjz+z4rBE/QENb1dCJ8GTu4wN6UjvCzbjEi3WXKWy4DR1CKV4mocSaUw==
+	t=1797371665;
+	b=FWNkkr8Bzi3l+fW7Jd55xWM0cPfyahN7FAWIzHA5vXhjrTQkwtcuvp+VVpo93H/ZtshU
+	 zToenpXIg5GXfgoH2AxmYCz1gGtVyWvtB6tU2aYHMYOjvW8OlywRSy8yK56QtAYG0I47d
+	 1U9K0Hzf2kkMoZXz0RUsPEPw7I3/pBIPVOVGjckDw6+jaR4yafgN79SdVJpvBY4wtvSw+
+	 jNAwuNAelyMlFg04yZ2EmycViapboUh9DgbPiPZ2Y16jaEoZTgqAHlLU3afNLGLAvsquU
+	 IRA3t9yffZn8NvsKQRgZeIhkHdZr+sGH/PtzzQbpXnuh+xTjiMf8B3HSBM6MJ2olKxg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797371663;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797371665;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=jHm5yScMt8qnlQ1N7dF9R1exHYDbO3WeX5sEEgjs62o=;
-	b=JH43BMm/b1zuYG5ovaBHr7a8cV7UDoXNFO5AGrASWyuzEJh505kgllbOx9SRwgbuS/jl
-	 aR07iGMbb8m9aWcO08Sx6tzD4p+L71YltVVH5y5aM9TSJeaFmQVfty0un++RGebqJIp43
-	 qy2/vm14ZqLGvlidy+uEgsYnLUvQYTrbd23d9cP9nw5nmgXPNgxAG5usJ5FWzN/KaQoNe
-	 cI+eV3rbhRMP+w4n7Q/i/1PNuZbtAz4GeDLMcy4vK9TgjeH396p65gc+SjpsJ2Bip33LA
-	 Y3g8JL4ES1WpihB++W2wGljTcfjf6Mr8OjZPRMj096z1ZuwBYnOBVN/9o6Pt67rKKtA==
+	bh=Y0lc08/JHNPhTK+RcQ+puT+91T41Npxmc6M+vn0zNmg=;
+	b=nS+IbLypUqYrb0G/PJWEm9iBRcT5IHh/EMwgOYvrj4vrIn7O3z/NsLC5CWyMErgt/Oyj
+	 7gmswOFLNUqqPkMrQzEyVxjcpZtUz5gaAbnXncbddqKKh1+RVuRG3LaZfudy9nkySnEbJ
+	 A70dT/op/1qVgwgl5SaVwKLH9klnqXW43la8GVfls/cMDmLKGdvPh5u3LGkZplFFpVVWp
+	 1cTw0Vcyf9skQWmdHIN89VihOcXAi/nSJSxeuUFMiuhVauLuN5+N2G/dkUEYzcl1FF1pc
+	 4PbUx5bZ0TQ5vyL/ZbQd4oI/0rpjdG3bE4+Ak5a5iabe9DXQHQvY6+j4isn5a9455TQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YK3ue2wd;
-	arc=none smtp.remote-ip=209.85.161.70
-Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hf6FzIfV;
+	arc=none smtp.remote-ip=209.85.161.72
+Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AB7F060A3828
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:54:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AB7F060A3828
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 009AA60A5BCF
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:54:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 009AA60A5BCF
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--dmatlack.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=YK3ue2wd
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71dfa6a0734so732774eaf.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:54:22 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hf6FzIfV
+Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-71e0362f735so864372eaf.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:54:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797371662; x=1797976462; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797371664; x=1797976464; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=jHm5yScMt8qnlQ1N7dF9R1exHYDbO3WeX5sEEgjs62o=;
-        b=YK3ue2wdkJPZ0wWStCZa1xmMQ9cyuotuND4/afI4lpfKwkEXxCb82xAAWdz/URd+Mr
-         LU7txHzYM1FeQTi1MUT4qeo6N8vxtFva3QPEc8jOVnIelQjae1pbWidXTR+7EYJfQIRG
-         CAgz87d10p6+5i8C/LigdxU5XDJZyZL7B6pNKhJI29PAYaJrHAS4vozgaw55gFETIX6+
-         g71L9seAUMQm5hBucqFJB6YUPsM36XfULYQykGGgSalw7OLn96muB4AjThs1u0GoqMb8
-         H8WsET9/48zEsXnieahpT6CvI/Hj5CYlnWgcvF1oPxSOx8Z/tUXAoaEzlIabYbC/9ZPk
-         JRzw==
+        bh=Y0lc08/JHNPhTK+RcQ+puT+91T41Npxmc6M+vn0zNmg=;
+        b=hf6FzIfVocifjot6ETbQh3f3v2ibgn9jfonLavM/rZJHDdSiZm1oCWLJ4UPtaahGKP
+         7DwFgXC+Wxp2Cmob+4NkonRJopr7jOWEIukuV4M/0DHmnYt3kSIOF6NuIaMTQKUR3H4E
+         mewqZ4P2rpXRaQdj5XLkVOgAdPOFQHHiURvet/PlA2TmNnsgfCXeP7BjYF2gFSfVBs5q
+         NTikSiauE9sZaxufS+JCc507TMsA4ESe8hQpwMHLY+gzZa+j2eqBbqYicB+e+534sXZh
+         5GVrfxhu1CPCq5KA6LNvQK9igjY5ztYtSRqEXsWcARDkUtkSNRXsHQtNph74p5CYQXOA
+         zcnw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797371662; x=1797976462;
+        d=1e100.net; s=20260707; t=1797371664; x=1797976464;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=jHm5yScMt8qnlQ1N7dF9R1exHYDbO3WeX5sEEgjs62o=;
-        b=fgnghMmHOd1e5TJZyacnfgRlvcAwg+OnLu0/Gnj9Vs/BoG1SvUuILaZNtNDaEyeUDe
-         kDOvy2bYHci6zmlZVxOaJDDGMGE0qZs64cp+OLqIFLi9W/y9u+9BiC3EFvp7kwZwRgSy
-         OrTpR42JCK7+l97FOvqtojeBhmvGfvOnkbLOnIKpmjfgLA7tidXEEKXXPa/HB1XNlRPQ
-         KBYr1mifKqXYHIHzJA7gu3Fra8jsHStrFoQZv4Nqq4OEuEY3FNGy0HQqYOJxeMgXaiDx
-         dFsmUB/u9cml6l6myfhNvsbZdY6AVuys9MU5HCIxgzKP93qgKTeRmPFj+7d7hnG01QSf
-         yQQw==
-X-Forwarded-Encrypted: i=1; AL+hErE7wGp9ppP41f4YK/rz9srE0t73hUfLR2zzXLkwGJO2Pjkf6cuNdsDniI7UQw/fcXbnrX8bs//VYIhItdw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHkR3jjlGx/PW7OuD6abAMWZ5USqOo3cbV7DIBH/yRfbXJXO7BG
-	mCa6dRs4LLg+mp/MNyDcCuoWa9djDdTbVPdTTP+BbCP7XemKjaPcQ7DurDRlRGRUbR4AolHhXFj
-	lzeWXxk+zPYgNcw==
-X-Received: from iow1.prod.google.com ([2002:a05:6602:6881:b0:9c4:b80b:7605])
+        bh=Y0lc08/JHNPhTK+RcQ+puT+91T41Npxmc6M+vn0zNmg=;
+        b=fsqjrg4/KeTK9iI30Xt+OexrIKaeeFQac4d6j2s828/OGzVAn1zmO91C8OxrV6+HHf
+         5p6NMhNHUsbgvvtOrzFMMFzLzRt5sqr2oAhBdo+V9/BjaNZdnvI0oX/IzS7+7RNjJ//R
+         Chl0JRw2ZOfqmdZ5vHistKC+tsyV4lGFgTbJ+M1huWrjpMaKqTLWB4+5+b7BzPoV1STS
+         jt8duigQF4MOHtndeK9GGlMnQNuzuozHbpSIpPJMczStJl2DuqsNhPqBlnSJrKRRgip6
+         aYkhAqAnnESBr3yIbkD+Jde8EWxaDy1XbR12krGQe7s4PJn2Uuwo0ViW/WPVqdc6xVj/
+         vU/w==
+X-Forwarded-Encrypted: i=1; AL+hErE8HNQ9PMAD3KUXSWs0Z3SShAlbZhsQm2WDMYtQkwRoB/kuwY6xs3SHGsyN29oyWPsF9062A5nW3KlH4mU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHwc9tcjab+1r2fS38PMZyPxqMZ2psOQNZiwXPFvrQIjgGSqrHo
+	/Pl2C4O2o5eOaxBtqX5DLqeGY1wOoFZj3moHkWs1FhPriRR1R+V8GZV7k43uWfvLwZ/dz5lbtLt
+	yzygve8xvWeBlVA==
+X-Received: from jagi4-n1.prod.google.com ([2002:a05:6639:44:10b0:61a:c6d0:40f4])
  (user=dmatlack job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6820:3386:20b0:71d:a6cf:9da8 with SMTP id 006d021491bc7-71f6797d23amr398001eaf.36.1797371661710;
- Tue, 15 Dec 2026 13:54:21 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:53:57 +0000
+ 2002:a05:6820:a299:20b0:71a:fb0f:810c with SMTP id 006d021491bc7-71ff543cfa8mr53038eaf.63.1797371663799;
+ Tue, 15 Dec 2026 13:54:23 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:53:59 +0000
 In-Reply-To: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,8 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261215215406.985352-1-dmatlack@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261215215406.985352-12-dmatlack@google.com>
-Subject: [PATCH v3 11/20] PCI/AER: Save AER state in the saved config store
+Message-ID: <20261215215406.985352-14-dmatlack@google.com>
+Subject: [PATCH v3 13/20] PCI/TPH: Save TPH state in the saved config store
 From: David Matlack <dmatlack@google.com>
 To: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
 	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
@@ -102,17 +102,17 @@ Cc: Alexander Graf <graf@amazon.com>, Alex Deucher <alexander.deucher@amd.com>,
 	Sourabh Jain <sourabhjain@linux.ibm.com>, Vipin Sharma <vipinsh@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Save and restore the AER mask, severity, capability and root command
-registers through the per-device saved config store instead of a private
+Save and restore the TPH Control register and Steering Tag table through
+the per-device saved config store instead of a private
 pci_cap_saved_state buffer.
 
-Describe the registers in aer_saved_regs[] and drive the reservation, save,
-and restore loops from it. Previously the three had to be kept in the same
-order by hand, and pci_aer_init() encoded the register count as a bare 4 or
-5.
+The Steering Tag table is variable length, so pci_tph_init() had to compute
+a buffer size and both the save and restore loops had to walk that buffer
+in step with configuration space. Reserve the table by offset instead so
+that the loops can address the entries directly.
 
-Reserve the registers in pci_reserve_aer_state(), called from
-pci_aer_init(). pci_aer_init() ignored allocation failure of the old
+Reserve the registers in pci_reserve_tph_state(), called from
+pci_tph_init(). pci_tph_init() ignored allocation failure of the old
 buffer; a failure to allocate the store is now reported once during
 device setup.
 
@@ -120,119 +120,111 @@ No other functional change intended.
 
 Signed-off-by: David Matlack <dmatlack@google.com>
 ---
- drivers/pci/pcie/aer.c | 71 +++++++++++++++++++++---------------------
- 1 file changed, 36 insertions(+), 35 deletions(-)
+ drivers/pci/tph.c | 47 ++++++++++++++++++-----------------------------
+ 1 file changed, 18 insertions(+), 29 deletions(-)
 
-diff --git a/drivers/pci/pcie/aer.c b/drivers/pci/pcie/aer.c
-index 8708ca3257bb..3d088a3ca215 100644
---- a/drivers/pci/pcie/aer.c
-+++ b/drivers/pci/pcie/aer.c
-@@ -352,54 +352,62 @@ int pci_aer_clear_status(struct pci_dev *dev)
- 	return pci_aer_raw_clear_status(dev);
- }
+diff --git a/drivers/pci/tph.c b/drivers/pci/tph.c
+index 4d064b86befc..12b513b3a353 100644
+--- a/drivers/pci/tph.c
++++ b/drivers/pci/tph.c
+@@ -441,10 +441,7 @@ EXPORT_SYMBOL(pcie_enable_tph);
  
-+/*
-+ * AER registers saved and restored by the PCI core. PCI_ERR_ROOT_COMMAND is
-+ * only implemented by Root Ports and Root Complex Event Collectors (PCIe
-+ * r6.0, sec 7.8.4.9) and so must come last.
-+ */
-+static const u16 aer_saved_regs[] = {
-+	PCI_ERR_UNCOR_MASK,
-+	PCI_ERR_UNCOR_SEVER,
-+	PCI_ERR_COR_MASK,
-+	PCI_ERR_CAP,
-+	PCI_ERR_ROOT_COMMAND,
-+};
-+
-+static unsigned int aer_nr_saved_regs(struct pci_dev *dev)
-+{
-+	if (pcie_cap_has_rtctl(dev))
-+		return ARRAY_SIZE(aer_saved_regs);
-+
-+	return ARRAY_SIZE(aer_saved_regs) - 1;
-+}
-+
- void pci_save_aer_state(struct pci_dev *dev)
+ void pci_restore_tph_state(struct pci_dev *pdev)
  {
- 	int aer = dev->aer_cap;
 -	struct pci_cap_saved_state *save_state;
+ 	int num_entries, i, offset;
+-	u16 *st_entry;
 -	u32 *cap;
-+	unsigned int i;
  
- 	if (!aer)
+ 	if (!pdev->tph_cap)
+ 		return;
+@@ -452,29 +449,19 @@ void pci_restore_tph_state(struct pci_dev *pdev)
+ 	if (!pdev->tph_enabled)
  		return;
  
--	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_ERR);
+-	save_state = pci_find_saved_ext_cap(pdev, PCI_EXT_CAP_ID_TPH);
 -	if (!save_state)
 -		return;
 -
+ 	/* Restore control register and all ST entries */
 -	cap = &save_state->cap.data[0];
--	pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_MASK, cap++);
--	pci_read_config_dword(dev, aer + PCI_ERR_UNCOR_SEVER, cap++);
--	pci_read_config_dword(dev, aer + PCI_ERR_COR_MASK, cap++);
--	pci_read_config_dword(dev, aer + PCI_ERR_CAP, cap++);
--	if (pcie_cap_has_rtctl(dev))
--		pci_read_config_dword(dev, aer + PCI_ERR_ROOT_COMMAND, cap++);
-+	for (i = 0; i < aer_nr_saved_regs(dev); i++)
-+		pci_saved_config_save_dword(dev, aer + aer_saved_regs[i]);
+-	pci_write_config_dword(pdev, pdev->tph_cap + PCI_TPH_CTRL, *cap++);
+-	st_entry = (u16 *)cap;
++	pci_saved_config_restore_dword(pdev, pdev->tph_cap + PCI_TPH_CTRL);
+ 	offset = PCI_TPH_BASE_SIZEOF;
+ 	num_entries = pcie_tph_get_st_table_size(pdev);
+ 	for (i = 0; i < num_entries; i++) {
+-		pci_write_config_word(pdev, pdev->tph_cap + offset,
+-				      *st_entry++);
++		pci_saved_config_restore_word(pdev, pdev->tph_cap + offset);
+ 		offset += sizeof(u16);
+ 	}
  }
  
- void pci_restore_aer_state(struct pci_dev *dev)
+ void pci_save_tph_state(struct pci_dev *pdev)
  {
- 	int aer = dev->aer_cap;
 -	struct pci_cap_saved_state *save_state;
+ 	int num_entries, i, offset;
+-	u16 *st_entry;
 -	u32 *cap;
-+	unsigned int i;
  
- 	if (!aer)
+ 	if (!pdev->tph_cap)
+ 		return;
+@@ -482,21 +469,14 @@ void pci_save_tph_state(struct pci_dev *pdev)
+ 	if (!pdev->tph_enabled)
  		return;
  
--	save_state = pci_find_saved_ext_cap(dev, PCI_EXT_CAP_ID_ERR);
+-	save_state = pci_find_saved_ext_cap(pdev, PCI_EXT_CAP_ID_TPH);
 -	if (!save_state)
 -		return;
-+	for (i = 0; i < aer_nr_saved_regs(dev); i++)
-+		pci_saved_config_restore_dword(dev, aer + aer_saved_regs[i]);
-+}
- 
+-
+ 	/* Save control register */
 -	cap = &save_state->cap.data[0];
--	pci_write_config_dword(dev, aer + PCI_ERR_UNCOR_MASK, *cap++);
--	pci_write_config_dword(dev, aer + PCI_ERR_UNCOR_SEVER, *cap++);
--	pci_write_config_dword(dev, aer + PCI_ERR_COR_MASK, *cap++);
--	pci_write_config_dword(dev, aer + PCI_ERR_CAP, *cap++);
--	if (pcie_cap_has_rtctl(dev))
--		pci_write_config_dword(dev, aer + PCI_ERR_ROOT_COMMAND, *cap++);
-+static void pci_reserve_aer_state(struct pci_dev *dev)
-+{
-+	unsigned int i;
-+
-+	for (i = 0; i < aer_nr_saved_regs(dev); i++)
-+		pci_saved_config_reserve(dev, dev->aer_cap + aer_saved_regs[i],
-+					 sizeof(u32));
+-	pci_read_config_dword(pdev, pdev->tph_cap + PCI_TPH_CTRL, cap++);
++	pci_saved_config_save_dword(pdev, pdev->tph_cap + PCI_TPH_CTRL);
+ 
+ 	/* Save all ST entries in extended capability structure */
+-	st_entry = (u16 *)cap;
+ 	offset = PCI_TPH_BASE_SIZEOF;
+ 	num_entries = pcie_tph_get_st_table_size(pdev);
+ 	for (i = 0; i < num_entries; i++) {
+-		pci_read_config_word(pdev, pdev->tph_cap + offset,
+-				     st_entry++);
++		pci_saved_config_save_word(pdev, pdev->tph_cap + offset);
+ 		offset += sizeof(u16);
+ 	}
+ }
+@@ -508,16 +488,25 @@ void pci_no_tph(void)
+ 	pr_info("PCIe TPH is disabled\n");
  }
  
- void pci_aer_init(struct pci_dev *dev)
+-void pci_tph_init(struct pci_dev *pdev)
++static void pci_reserve_tph_state(struct pci_dev *pdev)
  {
--	int n;
--
- 	dev->aer_cap = pci_find_ext_capability(dev, PCI_EXT_CAP_ID_ERR);
- 	if (!dev->aer_cap)
+ 	int num_entries;
+-	u32 save_size;
+ 
++	pci_saved_config_reserve(pdev, pdev->tph_cap + PCI_TPH_CTRL,
++				 sizeof(u32));
++
++	num_entries = pcie_tph_get_st_table_size(pdev);
++	if (num_entries)
++		pci_saved_config_reserve(pdev,
++					 pdev->tph_cap + PCI_TPH_BASE_SIZEOF,
++					 num_entries * sizeof(u16));
++}
++
++void pci_tph_init(struct pci_dev *pdev)
++{
+ 	pdev->tph_cap = pci_find_ext_capability(pdev, PCI_EXT_CAP_ID_TPH);
+ 	if (!pdev->tph_cap)
  		return;
-@@ -415,14 +423,7 @@ void pci_aer_init(struct pci_dev *dev)
- 	ratelimit_state_init(&dev->aer_info->nonfatal_ratelimit,
- 			     DEFAULT_RATELIMIT_INTERVAL, DEFAULT_RATELIMIT_BURST);
  
--	/*
--	 * We save/restore PCI_ERR_UNCOR_MASK, PCI_ERR_UNCOR_SEVER,
--	 * PCI_ERR_COR_MASK, and PCI_ERR_CAP.  Root and Root Complex Event
--	 * Collectors also implement PCI_ERR_ROOT_COMMAND (PCIe r6.0, sec
--	 * 7.8.4.9).
--	 */
--	n = pcie_cap_has_rtctl(dev) ? 5 : 4;
--	pci_add_ext_cap_save_buffer(dev, PCI_EXT_CAP_ID_ERR, sizeof(u32) * n);
-+	pci_reserve_aer_state(dev);
- 
- 	/*
- 	 * Advisory Non-Fatal Errors are masked by default (PCIe r7.0, sec
+-	num_entries = pcie_tph_get_st_table_size(pdev);
+-	save_size = sizeof(u32) + num_entries * sizeof(u16);
+-	pci_add_ext_cap_save_buffer(pdev, PCI_EXT_CAP_ID_TPH, save_size);
++	pci_reserve_tph_state(pdev);
+ }
 -- 
 2.98.0.rc1.299.g237ac43ce3-goog
 
