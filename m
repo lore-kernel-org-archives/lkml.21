@@ -1,84 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797325137;
-	b=SNr0yWxqBQdDrho70wjx0QaqtqxSn2DQ1sUIISOAW41EluhlQ8Homlwp4W8Yrqg0k9BR
-	 TD6mEcEYqXsj7JO2wrWLPYT0qqUR6OcVCgMun9lOD1AELIG4lbGc7qiAV38jvpx+KncQG
-	 BN7eZATZeH6WQYUOmH+vLhcM3dOEGng506H6IaVf5IpJqqzzqJ/ReIK/2WWvRST+jSfVp
-	 dKS4uInFyg2Z6xqeBc+1ySW6vtzoDacPuednzkkMFkmwjuZRGgiXeV4vjdjrPGbtKj1OD
-	 lDV0lVszPrIBXeC9EI40nKlB5BFUUXbR3JhpwX5WtVM37fP9dltA5Cc3LrxugS6B+0w==
+	t=1797325139;
+	b=aqsJfU3bhszfi2IJL6BE/Prj6JJ8gRm0j1VWQI++KZwauWjlU01Jm298nqsiBrGeT8Dm
+	 on6H6LqH9FdY5vMiKAyvpUs0aLBHlcQyPcwUuoZaMl57EqPUEbn8PwaKp/R/6mI/aoZj1
+	 UE9ouCcYA8H1Nunrd+TcYu9Yx/x3/bK9aS206X7XE85svS3eteki7NzbwBc/e2l6aU80/
+	 rDHP1t3V2XNkRsV3mxUgnoGD4CF5QwUwFKJn9ZHDNfj004jqBVqvQhU1z7fqoDhcRjHY8
+	 MV6A7ELSqamI7bWrRsHB/Phs1xiE2lAHCMMZDNJMWscullpsB8LpoFy2ZkkW34HYoGw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797325137;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325139;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:X-Google-Original-From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=pCMnCQj4D3o891lVTUp/jCEZYXJJLyMa/mOG0ZiEEU0=;
-	b=4RWHyzM/JK6dgg88P0ClFtW52rrFfGFByOHSsia1+itmOF8rJR0nQZ+XGjc3B+ctktDG
-	 8IXbvd7UbSddoTa4wFAN0M0GsGgrKNRmSaIDc0Wo7JgBg+yqV0/cgEuLjgoUMMXaSRDmZ
-	 1NEbXYLb9tdAJk95j9W+GdDjkbcAcKx1EyOZhEC1cq8YYEI8I4WiAjLcTZEqwkku2E+xX
-	 nxD49DNFjSu+fl4adNwLOiLL7amW5UYcUsuttb6uYCU05omFVbiPiaoC+PGHu+I1IVOcf
-	 NyXYXSYWQewumSuGjt1fE/omH+LkH04oZMgZGRxiFl+NCt8NgxFKSbZu8NfZjtMB5pQ==
+	bh=qzNmse/OsppTTmKo7NbWmW+p/0PJ/SuRmtGtAdIaONM=;
+	b=fe0Wm4mLNuThjT0gJOD9Ko0NbGrT4Fce9vuxwSvNK0y0Ux2tqaaUsTyqiVE6D7gVvaoC
+	 E5CUmP2mRjjRjW5ykJ1yqljeK2zGdeFjfdV8rYPlrvbGDErdmMwufbLnoLBCFwqawKlP2
+	 NNpV7DUQRV91MBJlyh77bHW57XQIU/UHKuceOQCZJivvXB1mYjcS8Fdq86yw2ZpBkU4C2
+	 +D+i2K5hV+YvcWk0OqIlkHRHw541e7D768O+Nsr6iByLJKdU/AuSTPQTT0vOv0Zb3Z1uV
+	 5SmdpBD2Upiy2x6Pqm6eDNQ2nt3tNLKLYl/1biF0pl6PG8/RP8t3C1OH4e3DgyKx9bA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cL18V8+0;
-	arc=none smtp.remote-ip=209.85.218.48
-Received: from mail-ej1-f48.google.com (mail-ej1-f48.google.com [209.85.218.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WaqMcw5y;
+	arc=none smtp.remote-ip=209.85.218.49
+Received: from mail-ej1-f49.google.com (mail-ej1-f49.google.com [209.85.218.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 663D5606A32C
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:58:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 663D5606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D251606A685
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:58:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D251606A685
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=cL18V8+0
-Received: by mail-ej1-f48.google.com with SMTP id a640c23a62f3a-c5272b99fabso75705666b.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 00:58:57 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WaqMcw5y
+Received: by mail-ej1-f49.google.com with SMTP id a640c23a62f3a-c5552e47aa3so76268466b.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 00:58:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797325136; x=1797929936; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797325137; x=1797929937; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=pCMnCQj4D3o891lVTUp/jCEZYXJJLyMa/mOG0ZiEEU0=;
-        b=cL18V8+07ShKhmuGd4MsXVjXpEYi7TFhUuESCf9gkAk8o22e+UkZxktrbAwgA7wEPF
-         YdBT6Xdq/nOKd7/fLXBc7ah2WOvXn72s2qQ7XBMzxOub7I+VnO0FrXoNmA1k5tCsfLJv
-         EKaNt7vXS8JIrxITAHSTjdVAEoPu97a01e6ezvXKJoxa10MJnuRUDTsJt+qSbsGPpA3f
-         oA2MPoekwbfbcwdZVQzr4/oI/PCPG8UtkHecdL7iSxhvZZty5QJxz/u4fkjxz8evZxyi
-         FEdPDjBpkXT3z/B1aThw0kcLnt4P8d6ZfPVjXa5YBtVxDRuJi8Aml2s6z7f0/aVYANIL
-         RoSw==
+        bh=qzNmse/OsppTTmKo7NbWmW+p/0PJ/SuRmtGtAdIaONM=;
+        b=WaqMcw5yYaZZ3gxeTd0AKv8zu0QdD2+KdukzKgzXRpRLajK5Wo61Wev4tmrC/W+VwI
+         IpswawNWt0oFl/xOHMKTWdGIetijjMWoEtgjPElgI6lyjaPC7w/ccRfHg327joooJ8HJ
+         +fdfPHTnFcBurb8PgyT4iMeZxZJ621Pq26d1gXj1CV9rMc3/OfC1y2riPvDfeM4/crx8
+         ST/Evfm+LJLQUoDGTbrBpRWl02xW0Wcb9OLYvsxCYshAjA5boDdOm0y/EGf0zF7K1Aon
+         Iimj/n2ZnGarPfpfFdNnH8UfR2XcJa4UXFMcphdXJaBIhbPmqmmw5Ptyg2MKN4n8JJoy
+         nGIw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797325136; x=1797929936;
+        d=1e100.net; s=20260707; t=1797325137; x=1797929937;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=pCMnCQj4D3o891lVTUp/jCEZYXJJLyMa/mOG0ZiEEU0=;
-        b=rMRKcQjAEAS/2p+JmKbdlGtXGUj7CL0LOGd61rrvv+3wa5dAjSjovcam/hN+XibnBV
-         j/sJMULJ6CmUFak4WCIpcYBi0pyXaQEXdOMqykEdbhE2fDnD9QaqczBja2aKQ9tMeLtI
-         dEyyfXxfDmYmoF3ImixMh8qIOoDbMRY6ognqJ1FHmaDKTFLBBPHYrPUuqmQJlXdQdN1M
-         fq3nnNHpRc6RXPtiLJ41/2pT/HgsVbxqqoZOs0SJZC9D/YmihdY5VjvAGDtSS3NmxwI+
-         +t0RS0bOTj9YejG+NNRHEbp2iJxqQtT7Q9IVMy6hXz/1+Jwe1JgtQgVUFkOkLLVxOJnA
-         vqsQ==
-X-Forwarded-Encrypted: i=1; AL+hErEjMTxO25julSicQPprwkHR5rjaop15T5lgqX3OAtHUoAYHMaiy6f6diaDzhKwRNOuhZRZ4ajaG6cSHPrc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEpZmV3sb6eSzigTZJA2J5C4trLqZaOgglxdgCxF6W5wgc5O9Xx
-	y8U8XnSI7j945REfaULPiGOATlVySJpZyQ6/9G+ntGmdsdi9k4Du60BY
-X-Gm-Gg: AZFdTZeuQznVdmtVJJ0sLzQY1KwsO2qDiO2vyUMkfgp8jk60LFDTMiCm3CPNLlmubrp
-	cdtcpDr97gLbWsekV0Xcf53LVnnOtvnALc0bFwQaHPmkhYJOIGHMms9l7vCoCPJpZ57npGXrpcT
-	TZcsJdiImgLwD/hFa98uwjbv0mRcgqGbnxQvdJw1OFYoO5xssCap0MFoXJAhTROBe94aD+wgwAH
-	UeXpcH2jvf5Bel5rWQFG3UGK+aLVmH3B6UOZSl4yGCufFIx9lNPW+bW985tK+rQBNeNg+kUTsjp
-	1dkm2wiYQQ2A64pATCe0I5nRqjKdCvivElW1ZWnOjlpppCuIxPKY7zjOeDKmE0m2uybo8H0+R2d
-	FenIVp8cxWO0qhqc6WF9Y3153/7xN8WkVncNbtNME5dTM5MOtBjSi6SXjouWasd33nOlTNkMFKm
-	Q3zJL6cpi8LmFas4cxY1SrVAXlOVHZkDO9UANi7hbeazCaOPTV4irYvErrtcRbZedKI3gfZXYyk
-	QIJFsK3LIRfwZBma5Ot0fWD0DewoTHoOKa5eBhZOHTH+0YCUBjowjWRsGmxxuxT1eHaouK0zOsQ
-	qtXxFcgNw7bNmhwCz+fsI5q/auHvI4RKH/dPh6GciqBGaG7nISzriyKs5CRzE3XF7jOZIHQqolx
-	TPQtJPYb4i+Qf3tKA74KxQUW/hedJZPgFbU/Rxsan
-X-Received: by 2002:a17:907:da9:b0:c52:1f8f:33c6 with SMTP id a640c23a62f3a-c564b214829mr116740866b.23.1797325135612;
-        Tue, 15 Dec 2026 00:58:55 -0800 (PST)
+        bh=qzNmse/OsppTTmKo7NbWmW+p/0PJ/SuRmtGtAdIaONM=;
+        b=ogufK2dx+e1f7znVCDKA0OzHuL7VdR4+G1lOXKBtU/HuKMQnkw22PZIUipjQzJ/+4T
+         YxxnAgNmWRvb/Sl1aD7Iix9T8lNmIV7NkaBz8YYQVps76SQ7QIkl3Y49wqNtZiP86PyO
+         nDx3lf4oWk2m3qDCR/Uxwuv/li6Qj3Su6mWOzrng/e4CM/bII59vhktGO+0EF6oelYCF
+         whvATZgZBxb0o+oMpfCEcL9M29AB2LfA3WPB0E9Ti0F59WeoQiOfUNh7rtUSrAq0+j3h
+         SCCLSlSioIUcDxF7mA2HM18mIs227SkE8EUPh70EFxCBmiZ90ziG0a1wH4HCFfp8Sr+j
+         I/VQ==
+X-Forwarded-Encrypted: i=1; AL+hErGYsvp810+esfghV1oMGhUCppDhIU19LmCOQlMhRuZIzosvOv+Bp3OwTCXs6CZn1keMwM3Zn4CTljoDFjo=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/d46W7UgifocsOWdbQ49Zy2rNZ9X04xGbsgY4ikih2oU5NHAbz
+	49/cAfbcCHaX5ES4f63+zPxXBoo3UbnWYgtnbZhxzFk5K6jzbekyk5hV
+X-Gm-Gg: AZFdTZfUBMDiCwkSni1uDKhkAYJNiEh1QbGvywAwToXcnzEbbU3scFDgftAOLkoURWu
+	2zK+rhZWhPMAJDlWCdyFV6H3NEjFX9UXhkc6dlEs7AFOFlZ5hIfQhAVkpFhnBnrPgwrGoicDMWE
+	qfIzESJl0wL1/hJFMwnkEYBOJGMc2viMvYmRs6b0e79LvOxG6raGwNWyBpq5zDz4tZpp99wc+yf
+	0ssefxDW0y4Dfjck9Dmj6QCuPfvfVqhfSW6wDypK7qEeHyJoqvs3VsCGRsIO3cex3fzMCTBgjei
+	wMWbemS7kytzFact642p95ZKLxhY1IqiQdHlgCTjqYyK3OBs/bzZcV4jdoZEX/TENpm4TGWVP7h
+	Lo8ng3S0vAvHGuxjgA7eN0MSDnkGbY1TBdszOMJZmdC/gmV9bADZ8+GrBMiDzGBwDMRD9ITtrY5
+	qufTY1eWcnRrq3dijOhXXpjDTvTcrismHSDi0xxhaFQi+y2T8eL1GGxxfhltCN+eIY4cwcuQ6xx
+	IvbXNwNyAEysCqvS5bMFYfJeTXO8Jw5u3IuO68S4zsHTekkxlf+rpS4OZ3Z1VuW4SPIKpOlcCRO
+	N3PP8GBn0Gwj+iF0D6Pfrvs4tv8DrKSrWOxGHltplCGPq4pKUXL8ikhv+hs1PK2nnc1bkJUw7LN
+	z0gU05ZFSV43WYBlYTwJ2u4kPoVTfnFryFhLqsJvq
+X-Received: by 2002:a17:906:d54e:b0:c50:521f:13de with SMTP id a640c23a62f3a-c564b84208dmr119228566b.35.1797325137147;
+        Tue, 15 Dec 2026 00:58:57 -0800 (PST)
 Received: from devuan.lan ([46.8.7.52])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783ece1sm33637166b.37.2026.12.15.00.58.54
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783ece1sm33637166b.37.2026.12.15.00.58.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 00:58:55 -0800 (PST)
+        Tue, 15 Dec 2026 00:58:56 -0800 (PST)
 From: Herman Semenoff <germanaizek0@gmail.com>
 X-Google-Original-From: Herman Semenoff <GermanAizek@yandex.ru>
 To: netdev@vger.kernel.org,
@@ -93,9 +93,9 @@ Cc: willemb@google.com,
 	pabeni@redhat.com,
 	linux-kernel@vger.kernel.org,
 	Herman Semenoff <GermanAizek@yandex.ru>
-Subject: [PATCH net-next 2/6] netxen_nic: allocate ring structures and buffer arrays on device NUMA node
-Date: Tue, 15 Dec 2026 11:59:09 +0300
-Message-ID: <20261215085913.21936-3-GermanAizek@yandex.ru>
+Subject: [PATCH net-next 3/6] netxen_nic: inline P3 MMIO doorbell and status register accesses
+Date: Tue, 15 Dec 2026 11:59:10 +0300
+Message-ID: <20261215085913.21936-4-GermanAizek@yandex.ru>
 X-Mailer: git-send-email 2.55.0
 In-Reply-To: <20261215085913.21936-1-GermanAizek@yandex.ru>
 References: <20261215085913.21936-1-GermanAizek@yandex.ru>
@@ -110,107 +110,68 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Allocate tx_ring, cmd_buf_arr, rds_rings, rx_buf_arr, and sds_rings
-on the PCIe device's local NUMA node via dev_to_node(), kzalloc_node(),
-kcalloc_node(), and vzalloc_node() so hot descriptor and skb tracking
-arrays avoid remote NUMA memory traffic on multi-socket systems.
+On P3 adapters (such as NX3031), netxen_nic_io_read_2M() and
+netxen_nic_io_write_2M() are trivial wrappers around readl()/writel(),
+yet NXRDIO()/NXWRIO() dispatched through adapter->io_read/io_write
+indirect function pointers on every TX doorbell, RX buffer post, status
+consumer update, and IRQ rearm.
+
+Convert NXRDIO() and NXWRIO() into static inline helpers that call
+readl()/writel() directly for P3 while preserving the indirect fallback
+for P2.
 
 Tested on HP NC375T (NetXen NX3031, PCIe 81:00.0, eth2, 1000Mb/s Full)
 against an OpenWrt 24.10.5 MIR3G (MT7621 MIPS, Linux 6.6.119) at
 192.168.5.1 (10s runs + 40-packet ping):
 
-  Test (eth2 -> 192.168.5.1)    Stock                After (Patches 1-5)
+  Test (eth2 -> 192.168.5.1)    Stock                After (Patches 1-4)
   ------------------------------ -------------------- --------------------
-  ping -c 40 -i 0.1 min/avg/max  0.461/0.602/0.701 ms 0.452/0.531/0.720 ms
-  ping mdev                      0.068 ms             0.040 ms
-  iperf3 TX 4 streams -P 4 (10s) 905 Mbps (318 retr)  902 Mbps (485 retr)
-  iperf3 RX 4 streams -R -P 4    649 Mbps (9 retr)    656 Mbps (12 retr)
+  ping -c 40 -i 0.1 min          0.461 ms             0.434 ms
+  iperf3 TX 4 streams -P 4 (10s) 905 Mbps (recv)      922 Mbps (recv)
+  iperf3 RX 4 streams -R -P 4    649 Mbps (recv)      674 Mbps (recv)
 
-Back-to-back 6s single-stream comparison in the same router window:
-  Stock: TX1 619 Mbps, RX1 389 Mbps, ping avg 0.627 ms (mdev 0.135 ms)
-  Patched: TX1 650 Mbps (+5.0%), ping avg 0.527 ms (-15.9%, mdev 0.041 ms)
+Back-to-back 6s step measurements in the same test run:
+  Stock:   PING avg 0.658 ms, TX1 638, RX1 464, TX4 934, RX4 558 Mbps
+  Patch 1: TX1 714 (+11.9%), RX1 621 (+33.8%), TX4 954 (1 retr), RX4 626
+  Patch 2: PING avg 0.426 ms (-35.3%), RX1 620, RX4 613 Mbps
+  Patch 3: PING avg 0.411 ms (max 0.740 ms), TX4 935 Mbps
+  Patch 4: TX1 642, RX1 393, RX4 635 Mbps
 
 Signed-off-by: Herman Semenoff <GermanAizek@yandex.ru>
 ---
- drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c | 11 +++++++----
- drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c | 12 +++++++-----
- 2 files changed, 14 insertions(+), 9 deletions(-)
+ .../net/ethernet/qlogic/netxen/netxen_nic.h   | 19 +++++++++++++++----
+ 1 file changed, 15 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-index 8bc4e2b69569..006793d8d72b 100644
---- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-+++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_init.c
-@@ -184,8 +184,9 @@ int netxen_alloc_sw_resources(struct netxen_adapter *adapter)
+diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic.h b/drivers/net/ethernet/qlogic/netxen/netxen_nic.h
+index 3d36d23df0c6..121c6a41ebaf 100644
+--- a/drivers/net/ethernet/qlogic/netxen/netxen_nic.h
++++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic.h
+@@ -1688,10 +1688,21 @@ int nx_fw_cmd_set_phy(struct netxen_adapter *adapter, u32 reg, u32 val);
+ 	(adapter->crb_read(adapter, off))
+ #define NXWR32(adapter, off, val) \
+ 	(adapter->crb_write(adapter, off, val))
+-#define NXRDIO(adapter, addr) \
+-	(adapter->io_read(adapter, addr))
+-#define NXWRIO(adapter, addr, val) \
+-	(adapter->io_write(adapter, addr, val))
++static inline u32 NXRDIO(struct netxen_adapter *adapter, void __iomem *addr)
++{
++	if (likely(NX_IS_REVISION_P3(adapter->ahw.revision_id)))
++		return readl(addr);
++	return adapter->io_read(adapter, addr);
++}
++
++static inline void NXWRIO(struct netxen_adapter *adapter, void __iomem *addr,
++			  u32 val)
++{
++	if (likely(NX_IS_REVISION_P3(adapter->ahw.revision_id)))
++		writel(val, addr);
++	else
++		adapter->io_write(adapter, addr, val);
++}
  
- 	struct netxen_cmd_buffer *cmd_buf_arr;
- 	struct net_device *netdev = adapter->netdev;
-+	int node = dev_to_node(&adapter->pdev->dev);
- 
--	tx_ring = kzalloc_obj(struct nx_host_tx_ring);
-+	tx_ring = kzalloc_node(sizeof(*tx_ring), GFP_KERNEL, node);
- 	if (tx_ring == NULL)
- 		return -ENOMEM;
- 
-@@ -194,7 +195,7 @@ int netxen_alloc_sw_resources(struct netxen_adapter *adapter)
- 	tx_ring->num_desc = adapter->num_txd;
- 	tx_ring->txq = netdev_get_tx_queue(netdev, 0);
- 
--	cmd_buf_arr = vzalloc(TX_BUFF_RINGSIZE(tx_ring));
-+	cmd_buf_arr = vzalloc_node(TX_BUFF_RINGSIZE(tx_ring), node);
- 	if (cmd_buf_arr == NULL)
- 		goto err_out;
- 
-@@ -202,7 +203,8 @@ int netxen_alloc_sw_resources(struct netxen_adapter *adapter)
- 
- 	recv_ctx = &adapter->recv_ctx;
- 
--	rds_ring = kzalloc_objs(struct nx_host_rds_ring, adapter->max_rds_rings);
-+	rds_ring = kcalloc_node(adapter->max_rds_rings, sizeof(*rds_ring),
-+				GFP_KERNEL, node);
- 	if (rds_ring == NULL)
- 		goto err_out;
- 
-@@ -253,7 +255,8 @@ int netxen_alloc_sw_resources(struct netxen_adapter *adapter)
- 			break;
- 
- 		}
--		rds_ring->rx_buf_arr = vzalloc(RCV_BUFF_RINGSIZE(rds_ring));
-+		rds_ring->rx_buf_arr = vzalloc_node(RCV_BUFF_RINGSIZE(rds_ring),
-+						    node);
- 		if (rds_ring->rx_buf_arr == NULL)
- 			/* free whatever was already allocated */
- 			goto err_out;
-diff --git a/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c b/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
-index bea714563a07..62a265f577bb 100644
---- a/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
-+++ b/drivers/net/ethernet/qlogic/netxen/netxen_nic_main.c
-@@ -145,11 +145,12 @@ static inline void netxen_nic_enable_int(struct nx_host_sds_ring *sds_ring)
- }
- 
- static int
--netxen_alloc_sds_rings(struct netxen_recv_context *recv_ctx, int count)
-+netxen_alloc_sds_rings(struct netxen_recv_context *recv_ctx, int count,
-+		       int node)
- {
--	int size = sizeof(struct nx_host_sds_ring) * count;
--
--	recv_ctx->sds_rings = kzalloc(size, GFP_KERNEL);
-+	recv_ctx->sds_rings = kcalloc_node(count,
-+					   sizeof(struct nx_host_sds_ring),
-+					   GFP_KERNEL, node);
- 
- 	return recv_ctx->sds_rings == NULL;
- }
-@@ -168,7 +169,8 @@ netxen_napi_add(struct netxen_adapter *adapter, struct net_device *netdev)
- 	struct nx_host_sds_ring *sds_ring;
- 	struct netxen_recv_context *recv_ctx = &adapter->recv_ctx;
- 
--	if (netxen_alloc_sds_rings(recv_ctx, adapter->max_sds_rings))
-+	if (netxen_alloc_sds_rings(recv_ctx, adapter->max_sds_rings,
-+				   dev_to_node(&adapter->pdev->dev)))
- 		return -ENOMEM;
- 
- 	for (ring = 0; ring < adapter->max_sds_rings; ring++) {
+ int netxen_pcie_sem_lock(struct netxen_adapter *, int, u32);
+ void netxen_pcie_sem_unlock(struct netxen_adapter *, int);
 -- 
 2.55.0
 
