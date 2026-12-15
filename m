@@ -1,77 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.71.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338176;
-	b=sJEzzS8fnKjAdXRq0WF7RcN7ZTgENUqn+/hquUauoQm1Lz92g5DmXCgD3QHHJouIsk1i
-	 5raA9CqHhWdF687BeZ6Cpg/n3E2gMMBnx+8uHR7v/GQKZ8MqD4RN5XzorPUhTDc+ieFW7
-	 DvcOA2+wBqjFh9cGRx+D+wSPcLTPP0yLgzHOwipsV47pDi8FLZYy9MOIP1ImkQhe51UH7
-	 YuohIGiqO4viOQ0TpYRjZmAYvq4uj/jgr7X+liYobvbhrF4s5MN5Nn4Iko3ti3c31tqH3
-	 OYQQvsPabSuZv98kgbnuXb9JR9Og/N5d419PWGd+/pG+NyABk2sjxQoCKnnSblsTSCQ==
+	t=1797338178;
+	b=V9GkV63AbpedXds4RL4ZNvBYqIbLLlpKFA9/6v2NQRJhAjvXmbd/7cKb45dGhn5wSTUh
+	 FeVIo0Q4BBuEKjttMAuaZJpa9FvkvFSDz2+II6IpuVBEtnJOVW0eJYnRG6WocMXl+zOKI
+	 +0Qo3vS6hgHqmE/t+7/StM7zGC69REnjIRqc1bUM+aF5wZrvU6MU7rzTIUNg6Q0xFjoXS
+	 NTGXHlnhEtGLFEEqMPxj9cvQyO5i8VmwCHOfw7g88WVDBs0GbFolfA5gTV/eB4mngUVsm
+	 6ql/Rm0lchny9JWnf46skIaMuIoO73ZmxYQEPrSo3jWWsTM9y+gjmvcUSpJx2QYWizw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338176;
-	h=DMARC-Filter:Received:X-SECURESERVER-ACCT:x-originating-ip:
-	 X-CMAE-Analysis:Received:DKIM-Signature:Received-SPF:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=O0oNFRyWQhuiIeWJJMl0DN5coa5AzTyZc0RCYZn14hg=;
-	b=4oxnUwqvwp5boDoZjwaRa2kGQ49vN3nhbF4p/wDukzbQGWxjuVgaSvwdCjljhQZkbnIr
-	 RgnG0X9isxEEKi4SPUxq2tSsF8+K44I7MWABRinmg5W15giNm/zH1hbzpF6W5ckdSVzuX
-	 0oJNwlkPR6FNXO2YTR9U06U7XgCrQQCRCzZfHu+lEcfj3huIOfMTEorvhRjWDYWm3dZzz
-	 8AcfqkQuOGCes7P/ptl7/FFKkRNY8tjaqHG60CUm3XWpaBkdSaUZ0zrgPAoxwAbUu7HdQ
-	 YLZTq7FokmUOItSytp6YYCXlJHvAR+mmUAmchFYyUGgDea9SeFUTKJ6iOMbixCBeeBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338178;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=9rLrRDjsWhXM30qk7QrEv6sbEzTQXa8bWrloTWPleKU=;
+	b=F0pHp/ovk94NhBwK3sHcisp1NanHapYa3dxWDZ5FBFAshqSILdOZ9a9n2Y620QfoZU95
+	 0ovxRsiU5Luc6MvRIT2OGcvMFBITobyXy6voKuH79mIggb+DnskyjPtfmQqdhQygzaLng
+	 hCJ32B2xlYTUowFGpAnSsrT79tiL680+966UGkKZz54PUn6ttRTMvQWire5fFd4YGZc6z
+	 zCojm47qNuMf1ibCe3MyQIxZLIuLdvOMxdCcLVNqGZ+9vhGVfkwan8QI0lJZIKSK1Sa9d
+	 h8KlmiJF5wVghUlSeTqsuGdW7jyLVRYBQENvNF2HLJ52wSYlxGy2rQ7KEae28qQSFSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mowerk.net;
-	spf=none smtp.mailfrom=mowerk.net;
-	arc=none smtp.remote-ip=92.204.71.197
-Received: from sxb1nlsmtp02-03.prod.sxb1.secureserver.net (sxb1nlsmtp02-03.prod.sxb1.secureserver.net [92.204.71.197])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=pardini.net;
+	spf=pass smtp.mailfrom=pardini.net;
+	dkim=pass header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=K+ceuBLP;
+	arc=none smtp.remote-ip=209.85.218.45
+Received: from mail-ej1-f45.google.com (mail-ej1-f45.google.com [209.85.218.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF9B9606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:36:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF9B9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mowerk.net
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mowerk.net
-Received: from 64.189.205.92.host.secureserver.net ([92.205.189.64])
-	by : HOSTING RELAY : with ESMTPS
-	id dRkIxc3ihdQjGdRkJxYlmW; Tue, 15 Dec 2026 12:35:07 +0000
-X-SECURESERVER-ACCT: 92.205.189.64
-X-CMAE-Analysis: v=2.4 cv=UY3E26SN c=1 sm=1 tr=0 ts=6b2133fb
- a=CBZFPsu8XN3xZqRUUnmjPA==:117 a=CBZFPsu8XN3xZqRUUnmjPA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=hmkcLg2-ik4A:10
- a=VwQbUJbxAAAA:8 a=-38Avk4fAAAA:8 a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8
- a=-U3b7nvNy9ar18kMRFwA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=qEJGOrSQMkVTVZfT2C9t:22
-Received: from mo-e15-eos.fritz.box (p54b43e1f.dip0.t-ipconnect.de [84.180.62.31])
-	by 64.189.205.92.host.secureserver.net (Postfix) with ESMTPSA id 24031941;
-	Tue, 15 Dec 2026 12:35:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mowerk.net;
-	s=default; t=1797338106;
-	bh=O0oNFRyWQhuiIeWJJMl0DN5coa5AzTyZc0RCYZn14hg=; h=From:To:Subject;
-	b=ccQ4ZG5Kgl0S3nTC8Khb1TtciT22RDejqfJIaOxnFmHAWLp/H4XLtIXLHGdEOlFUL
-	 56xeSotEErvffPyaMsB2fPGL8+jT8RVelnJyeOr90tTt1RoS5FAIEqhWI0crSrh/eH
-	 aa2lzClV9CR7PHc443YceOq4FJkC1WRlzYX4zmayFIesiIxNeXWRYi9YDqMfiwmPCH
-	 YlPTOUXa0Tea27oAYSBfWcmvRG2giWh42yd49rjR++9skGf6kPz+EyhAiYItQa/sMz
-	 AZEHB9GD5s6E7eHcfwi/fVnalUZJ/tbmvsSR/Je2N48RlSQYxsynh+YfEk4ZTEzNBg
-	 MEn1d+hw/n5eg==
-Authentication-Results: 64.189.205.92.host.secureserver.net;
-	spf=pass (sender IP is 84.180.62.31) smtp.mailfrom=mo@mowerk.net smtp.helo=mo-e15-eos.fritz.box
-Received-SPF: pass (64.189.205.92.host.secureserver.net: connection is authenticated)
-From: =?UTF-8?q?Timo=20K=C3=B6nnecke?= <mo@mowerk.net>
-To: Bartosz Golaszewski <brgl@kernel.org>
-Cc: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
-	Majid Hajiheidari <majidhhdri@gmail.com>,
-	linux-bluetooth@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	=?UTF-8?q?Timo=20K=C3=B6nnecke?= <mo@mowerk.net>,
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH v3] Bluetooth: hci_qca: WCN3950: Drop baudrate change vendor event
-Date: Tue, 15 Dec 2026 13:34:44 +0100
-Message-ID: <20261215123444.2595003-1-mo@mowerk.net>
-X-Mailer: git-send-email 2.56.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F62E606A327
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:36:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1F62E606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pardini.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pardini.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=pardini.net header.i=@pardini.net header.a=rsa-sha256 header.s=google header.b=K+ceuBLP
+Received: by mail-ej1-f45.google.com with SMTP id a640c23a62f3a-c55ae474103so102119466b.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:36:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=pardini.net; s=google; t=1797338176; x=1797942976; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9rLrRDjsWhXM30qk7QrEv6sbEzTQXa8bWrloTWPleKU=;
+        b=K+ceuBLPhVUZ6CImK6EjaUscZKrbNvgtrFc/KHJrPK2mCiBhLlX5mqPp1oXCI7vVWy
+         8UqVFPvUE44ZgXzDVJpmsdKiHs6i/N5KCQLsvDicIbGQlmrCbNxieLzW/IMyoU7QX17t
+         JB/Hc34TPUaEzC5oJuaDFcsgDne3EmsNfekKIfbrNXqiKHhSLgQblX2TGjemkoqHmrG0
+         tzT2V0npirF9G7z56XTD+p8RnfTgJt/FSc1BSkGdneslBjd+9LREUpCUhpv/c563i3rI
+         no+AdSs+ahQU7F2h7Uw9PHoG/0V4OJ871BB38wefMW9UO8HkV24dnOs5XTCwJD0XoSVL
+         GpPA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797338176; x=1797942976;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9rLrRDjsWhXM30qk7QrEv6sbEzTQXa8bWrloTWPleKU=;
+        b=IR3Y3wilTvXMo5n1WBWJun269q/df3jxT9pwucIYudI+n4TQXAX0b/4mLP5VcKIHcT
+         dxShiORMAoEts1pZ7aIjD58enlTFdmKImtjzikSwGeA0epddqjzPd36DxLRvVTub7Lj5
+         isYd5q+8yW3BjpMafQDPsh4+DSkDufZW8/RGEe0l7V+ZflH5YP6nyDGTIRypzOE6wvvZ
+         VFiwBwB5dAQ4zqEkFJNCw4BGoJ10dODrsTPgS6BsswGRcJ4dvJSycBIXpc9NbW6PBMnu
+         MmIVE9HgVWAYVbwklTaWEcnvcLMR1Jv5p3hEWiKyXrawbCgK8gPmAf/ShvXidfgsSriY
+         iHqQ==
+X-Forwarded-Encrypted: i=1; AL+hErEcWig7Hyf0Hmdr4fc/ojx3b2INdUbiD2jT7ou9/NbZqrPlnnJ4d/YLtETO3S6JsaD0jHs1fyq+Tku6wKk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/lBjQ7VQ+O3bcugDUa9vxNQzIXFo6voD6faXHQHcf4gixEeHBp
+	/h+XuVZIZfWVhr4EHlvpkwqB+LmSWvyc/wfo1YD0/uNPMxK68iEnksjwCTSoipWfFA==
+X-Gm-Gg: AZFdTZcMVPaWb76M4mBMxwcsqQTzDhKhxdiX9OtKBi00gEIgb9eA0kQyCSC0p43nLf8
+	F5Qe71624sNTWW29x1HKVXuB7Pw5PCoPERNxZLIUDCX+/hxsTT8rtUEqZOPQUbajp8YVJZskeAo
+	Fjbu+pyDP4LDurCf23aeh2OHIaY4Cz3bXPOhfmyx8yk3oOdWlee0Zigv0Oio22C217+fAukSMpz
+	jZrv2n4ek0Bo8FbIJKiQKqtdSdCfX2kd/Jqq9xXgX0QKuN/Cu877OMv676lsQDjOaRQgmT4ymu1
+	Vg2a8+IFCr+yInAGUKOwSWSCwkGl1VCxhA7XSEDD4d3L1VfS4EvgtvDBb+e3FwMhN5sy2RakSrU
+	3aVtpo7BPDdTiaDC26RKgELQZQUS/NsaJ4pNWzdxGT0ElisKCZNc02Q6F0om9bHjm8e7aygz/qn
+	ZORsN0T14zzv4UC1VnCXSNnDzVD0CyXfdGjx9hqjDxTyf7WXx0d/Qwchmz86FLFa8a76yPzGl2C
+	Z3OwYXXwPw4szG8oj4nASPTDrNA0NUhHH+o46MFac44e6gZ4JraaXWTatyMfXZqHp84nxG4hOcZ
+	zn2mmFz6/IPOAi6TpEnZ8Axt1XdPEmZwn8dg30KclcOE6zL7iJ5AVu5/ZwW8DmkaUuuxnA11NPa
+	QR2GkP+PVYWeKrcV/UfhWZDB5Wmbkc0HKPysHpwkoqbSTQUokWPWY0ND4/dN5MYFFcd6Lkf2hjr
+	GuHmwGalcMDqnzp77yn07xWQ==
+X-Received: by 2002:a17:907:6091:b0:c55:7351:eedb with SMTP id a640c23a62f3a-c55f384cf92mr689233966b.22.1797338176307;
+        Tue, 15 Dec 2026 04:36:16 -0800 (PST)
+Received: from ?IPV6:2a02:a466:4d7a:0:708b:b0b8:18f7:2be9? (2a02-a466-4d7a-0-708b-b0b8-18f7-2be9.fixed6.kpn.net. [2a02:a466:4d7a:0:708b:b0b8:18f7:2be9])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783ee46sm54009466b.44.2026.12.15.04.36.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 04:36:15 -0800 (PST)
+Message-ID: <2fad34e7-5731-434f-aca0-2c7811d9418d@pardini.net>
+Date: Tue, 15 Dec 2026 13:36:15 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,81 +94,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 3/4] arm64: dts: rockchip: add HDMI RX audio on RK3588
+To: Igor Paunovic <royalnet026@gmail.com>,
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Sebastian Reichel <sebastian.reichel@collabora.com>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>,
+ linux-media@vger.kernel.org, linux-rockchip@lists.infradead.org,
+ linux-arm-kernel@lists.infradead.org, kernel@collabora.com,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20260721064115.64809-1-royalnet026@gmail.com>
+ <20260721064115.64809-4-royalnet026@gmail.com>
+Content-Language: en-US
+From: Ricardo Pardini <ricardo@pardini.net>
+In-Reply-To: <20260721064115.64809-4-royalnet026@gmail.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfOG4cO/JqyQy0X4WX2Dx4GBHAlfGDy5TliKsL1HFFcXd4uRaYScCu1lXJsfGTWI0My5mJFMyW7H2HwbyL88ENX7ZEOPrNKPuggPwWa5GPLAESUWuSJUb
- cVZRcB6Z2EQ/KuWaKdJxtHMaSCkCZ1azFpN+yyfsHQ6IsCAMgeApCStP3KAMrb/v2QC2NZSInyUB1peH/BVpMnURMRSajkDFC8x6SL1JrbzASxau0DuGfpe9
- RcU8fR/QOMh73Z/ZI8kRKXhwpWTZH3GVAQAACe9/rVcCa8sST3P7ZLecr/8V9c9Sy69Fm0pIysGmp/acRlj8nx3tVxgoQd5olvRzz5QFOSOJNeBpz8Wd59Vd
- aj0aRltWkH1Bpu+7kC2IxHZBwUyX4FiHzky/dFMOqQx4rE3Cedxn0ZLW8qp0IArV0d5+7vRrdJXbl/YvzNldC1hTxNLxO/slhgnqo7sineS2dYDsN7kEvnWw
- /BFKzQTIrvqbSMRhiCsZONVbelfCuoX4tfSNXYSsnK+kygAIgRQuLz+LDvrLXrwdafOA4TI9U71cas7h
+Content-Transfer-Encoding: 7bit
 
-The WCN3950 sends the vendor event for the baudrate change late, and it
-is taken as the answer to the last firmware segment:
+On 21/07/2026 08:41, Igor Paunovic wrote:
+> Add a shared simple-audio-card routing the receiver I2S DAI to
+> i2s7_8ch, the receive-only I2S interface dedicated to HDMI RX, with
+> the receiver as bitclock and frame master.
 
-  Bluetooth: hci0: QCA TLV response size mismatch
+Tested on a Mekotronics R58X-Pro (RK3588), on 7.4-rc6 with this patch
+and a board DT that enables &hdmi_receiver_sound and &i2s7_8ch. The
+board's HDMI0 output is looped back into its HDMI input (3840x2160@30,
+default EDID). A 440 Hz / 1 kHz L/R tone played on HDMI0 comes back
+on the "RK3588 HDMI-IN" card with the right frequencies and level, at
+48 kHz and 44.1 kHz; 60s at 48 kHz without xruns or dropouts.
 
-Drop it in qca_recv_event() and wait for it in qca_set_speed() on the
-WCN3950, as already done for WCN3990, WCN6750, WCN6855 and WCN7850.
+Tested-by: Ricardo Pardini <ricardo@pardini.net> # Mekotronics R58X-Pro (RK3588)
 
-Fixes: d5712c511cb3 ("Bluetooth: qca: add WCN3950 support")
-Tested-by: Majid Hajiheidari <majidhhdri@gmail.com> # sm6125-xiaomi-laurel-sprout
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Signed-off-by: Timo Könnecke <mo@mowerk.net>
----
+About the cold-start issue from your v3 testing note (EIO until a
+video stream has been started once): the driver sets AUDIO_ENABLE but
+never resets the audio domain, while the vendor driver writes
+AUDIO_SWRESETREQ right after it. Doing the same in
+hdmirx_audio_setup() fixes it here: capture works right after boot
+and after each replug, without any video stream. I'm sending that as
+a separate fix to linux-media eventually.
 
-Notes:
-    Changes in v3:
-    - Drop the sentence about the AI coding assistant from the commit
-      message (Bart), it is kept here.
-    - Add Bart's Reviewed-by.
-    - Link to v2: https://lore.kernel.org/all/20261214170334.2009473-1-mo@mowerk.net/
-    
-    Changes in v2:
-    - Add the missing "---" separator; in v1 the notes below it ended up in
-      the commit message.
-    - Shorter commit message, the tool use as one sentence instead of the
-      disclosure lines.
-    - Add Majid's Tested-by.
-    - Link to v1: https://lore.kernel.org/all/20261212220803.571116-1-mo@mowerk.net/
-    
-    The problem was found and the fix written with an AI coding assistant
-    (Claude).
-    
-    Tested on a F(x)tec Pro1-X (SM6115, WCN3950), 7.4-rc5 based: 20 of 20
-    Bluetooth power-ons, each with a firmware download at 3.2 Mbaud, no
-    baudrate timeout and no failed download. The tests were run by the
-    assistant on my device; I read the change and the results back.
-    Compile-tested on bluetooth-next.
-    
-    Shuai Zhang posted the same change for the WCN3988, the two patches
-    touch neighbouring lines:
-    https://lore.kernel.org/all/20261104095026.3414666-1-shuai.zhang@oss.qualcomm.com/
+Heiko: the binding (ee6a964dca65) and the driver (d667a3c4d003) are
+in mainline since v7.4-rc1, so 3/4 and 4/4 left behind, do you need
+anything else for those? Sorry for pestering, let me know.
 
- drivers/bluetooth/hci_qca.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
-index f695fe3c70e7..7b4a5ac4f473 100644
---- a/drivers/bluetooth/hci_qca.c
-+++ b/drivers/bluetooth/hci_qca.c
-@@ -1531,6 +1531,7 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
- 		}
- 
- 		switch (soc_type) {
-+		case QCA_WCN3950:
- 		case QCA_WCN3990:
- 		case QCA_WCN6750:
- 		case QCA_WCN6855:
-@@ -1570,6 +1571,7 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
- 		}
- 
- 		switch (soc_type) {
-+		case QCA_WCN3950:
- 		case QCA_WCN3990:
- 		case QCA_WCN6750:
- 		case QCA_WCN6855:
-
-base-commit: 9e5794dc5cbaf0469998cc094aa6c567e73c7484
--- 
-2.56.1
-
+Thanks,
+Ricardo
