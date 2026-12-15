@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.153
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344666;
-	b=4cjisYzYPNMsCaGGfrmZ0MbRu/yx+0vTpYWJld2dIegZIsS3bEUxBhlWDcq0CroCp3Vn
-	 LB9xhGlIYmDd779RH/OSgY0KIyDaJCLtFrAa+mpEYfnX7t7iMalt/20spVJS9Ji0lUm/I
-	 UW1MmCACOwchrBrF5zq72wTc50XDy6NWylr/489kYAc1tVLwkHGP06UvqSIu7XJwCDe4D
-	 iIE1z42V1r9yQ1VWY441a2uq01XGWTTh1OAZXy7EifaBqhc44vJ7DTMPlt17hw6bkKCqU
-	 i37Zpu3jZHXDOcQqVucKW2IRe/20Xsgl2WyIh5At05CEuc/MGt3dunDAkSKqagA9KOg==
+	t=1797344671;
+	b=gTftiuk/3JVzs4RPYuKssRosv/bLnGxenM0nashIR/4soCDLmUL7mJKt5zuqWMB9divF
+	 djm6tye+LG5XaZ/P9fvxdbAw9dt2JTf483HAPhvUWtSWTxDM24X73JYfZijsTj7mxnX++
+	 7F4No9FdtUt6Ebp5GXRy6NpBAmgvKEM6RK/tkKemOAbVDJlhwWmcvGRiIiKtrexLFGY23
+	 ee3ZO3zE7OCzPnNRmOUdhNh3N92qKm45nfSCJWC8N6V+1PDjGrSKqXCfu0tKQia0TY4JN
+	 ZA39w5xXjz6Fu90nfrx4leKg0eiEbwm/jRfAyRfv1eJgCEPG5K5sfdaqOtTq5ctvWxw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344666;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=e9E8ain0sPTmbn4V9ZctaCPVpGfmxpW/vtq4B61cSMc=;
-	b=xYw0JD16Xm2wvWmzTTzfCItgTupQOdezwObxFunRvslO0UfhKpuPO4mWMACbYGolNyJh
-	 J8O8JAm2FwKXbvGIsa1xNjm/0AxOx+We7+8s5mUt31qucbedj2E5RgrEL8G1jiP2ekAVv
-	 qX2uf7uUO+7h5nFFsp0n3KG1ITDWEbhQVj/CaxHke0JxpgNOkC/KxN2RMrdsgJMhcao4X
-	 ERGEpC4uInmwVesHZm2/gbNL4kTHf3yX0jXRwNsU3xPxCA+2oWNYyb4FPHBX5mLW+1n/7
-	 o8odvn3Y0AXQGczNeHeFXmTktPZUNSqqk/KHMRPjzFyn+u7xhpA/U4QlTpny2TCRK7g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344671;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=xdgUlzy3R834I4pMfPB1hlo4EVB2HGSt1LKuor26g68=;
+	b=zfN7p12pzygfaxd9C0VogKTtmxXOIePJlCk2acZZCtsfLMHzpusHsBwyuSMJDHA97qw+
+	 c+LTB76N38OWY3dZs9r11UyjVT1RvzTHZcb2YumgDkvmr4RapI5WM3rmOUHAltOa7k6FR
+	 ryNzVLmc7wrokyxYdSv8paghEsURS32a1hcUCxsuGDJVq+X0a64XDYR8VFquK2S6DGsqt
+	 8U1aP0/N/GhOxJswWmQ+Tv9GQBoCUrRBGmuEGcRGxvPP9CvHU7jHCLdOBMwAqk7pkMBCD
+	 v+lCvl5pxtnCtJwoUM4sBOy+L0+QY84QFiGB77OQnmcvYkie6EETKEbu6Zfjd/9YflA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="FrwKaAp/";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JbY+Opl9;
+	arc=none smtp.remote-ip=91.218.175.153
+Received: from mta0.migadu.com (out-153.mta0.migadu.com [91.218.175.153])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40E01606A31D;
-	Tue, 15 Dec 2026 14:24:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0ECC606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:24:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0ECC606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FrwKaAp/
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2A5E11F01564;
-	Tue, 15 Dec 2026 14:24:18 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797344665;
-	bh=e9E8ain0sPTmbn4V9ZctaCPVpGfmxpW/vtq4B61cSMc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=FrwKaAp/gZEqrLq0Wu0xvAY6GviWigP5P715mVPPt46hXGaHjkO7Ms53sV2NxX5oe
-	 LU2QyWHnsbxknWvyJci4vP8/LrlHuUTrwCm9wrumfulOG5Pg0njrp20oUpqcB03lvX
-	 z1i8dAwd+nJ+ijDiYdMtvXaP7JCQGMhfQFhY4HCrNwD8kyV03OtPO5ShlQbpY/aA6I
-	 uNyFuOYQ0O02T5gaGYhB/sBD73ffN6RCx7RpRllLJvoVXnvsWSx1CtkkrZuNeK7wMe
-	 CCHj1nstA7A9ZSiIQdj/+5nC06dduNnmN5t5brMXKUPpLL5Zb6YctjEhJzE6fMxJ3t
-	 piIOQ9UNrCEgA==
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-Date: Tue, 15 Dec 2026 14:22:50 +0000
-Subject: [PATCH 4/4] fs/proc/task_mmu: do not read young/dirty bits of
- non-present PMDs
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JbY+Opl9
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=JlPus4XnA9E54j4nHiclIeKkMabc4VpSxVMn8Q0dwzo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797344669; v=1; x=1797949469;
+ b=JbY+Opl9MSvrHKibzK0oHWx/o4D/6q+PDLAQUY4yfFXrsQQZMXlb0oNA112LMnLFqT8h3/7R
+ pG45lm5U5DH4l/vbRTNK2uK1ISrVkTv15nrPoO2n6TucNFHvAVAZ0zvMAAfKICmWkDYZiguiw7R
+ lzBuYST5DrSnlZ1aF0zzPusc=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 878d1865a7ecc582;
+	Tue, 15 Dec 2026 14:24:28 +0000
+X-Mizu-Trace-ID: 878d1865a7ecc582
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <03cdeb59-0351-4900-b99e-8c069f314887@linux.dev>
+Date: Tue, 15 Dec 2026 15:23:26 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,87 +58,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3] soundwire: bus: use pm_runtime_get_if_active() in
+ sdw_handle_slave_alerts()
+To: "Liao, Bard" <bard.liao@intel.com>,
+ Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
+ "vkoul@kernel.org" <vkoul@kernel.org>
+Cc: "broonie@kernel.org" <broonie@kernel.org>,
+ "yung-chuan.liao@linux.intel.com" <yung-chuan.liao@linux.intel.com>,
+ "Basavaraj.Hiregoudar@amd.com" <Basavaraj.Hiregoudar@amd.com>,
+ "Sunil-kumar.Dommati@amd.com" <Sunil-kumar.Dommati@amd.com>,
+ "venkataprasad.potturu@amd.com" <venkataprasad.potturu@amd.com>,
+ "Syed.SabaKareem@amd.com" <Syed.SabaKareem@amd.com>,
+ "Mario.Limonciello@amd.com" <Mario.Limonciello@amd.com>,
+ "Poojitha.N@amd.com" <Poojitha.N@amd.com>,
+ "Richard.Gong@amd.com" <Richard.Gong@amd.com>,
+ "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
+ "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+References: <20261210080704.631533-1-Vijendar.Mukunda@amd.com>
+ <SJ2PR11MB842433AAEF2A083301E73735FF5F2@SJ2PR11MB8424.namprd11.prod.outlook.com>
+Content-Language: en-US
+From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+In-Reply-To: <SJ2PR11MB842433AAEF2A083301E73735FF5F2@SJ2PR11MB8424.namprd11.prod.outlook.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-sashiko-bug-fixups-v1-4-8973fe8293d6@kernel.org>
-References: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
-In-Reply-To: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
-To: David Hildenbrand <david@kernel.org>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- Andrew Morton <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Suren Baghdasaryan <surenb@google.com>, 
- Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
- Jann Horn <jannh@google.com>, James Houghton <jthoughton@google.com>, 
- Peter Xu <peterx@redhat.com>, 
- =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
- Muhammad Usama Anjum <usama.anjum@arm.com>, Arnd Bergmann <arnd@arndb.de>, 
- Andrei Vagin <avagin@gmail.com>, Stephen Rothwell <sfr@canb.auug.org.au>, 
- Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>, 
- Ying Huang <huang.ying.caritas@gmail.com>
-Cc: linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
- linux-fsdevel@vger.kernel.org, "Lorenzo Stoakes (ARM)" <ljs@kernel.org>, 
- Sashiko <sashiko-bot@kernel.org>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1834; i=ljs@kernel.org;
- h=from:subject:message-id; bh=B6eJL5R+V6ENO8zOXGR3QCpiBUeu3/zK4mTxGYqesAo=;
- b=owGbwMvMwCV2fu7ZrsZH9SKMp9WSGLIVfUuXv02Z9qLJtMxFtHKr/BuR/GevFxf92fhI5p+Kj
- duNqiK1jlIWBjEuBlkxRZbnX8T3B4mEzeu84O8GM4eVCWQIAxenAEyk5A3D/7hA5ybfw/dmFx1e
- umln+c1ZRg47Pp4uqrzLfXBGY/jFqMmMDJ9+7xdt8n97tLvBa1bSlfcSU3bP3iw1oc/x+/8T7V2
- M5qwA
-X-Developer-Key: i=ljs@kernel.org; a=openpgp;
- fpr=E7F417BF5214569E89D04F46CF9DCD8A81E27F14
 
-smaps_pmd_entry() handles both present huge PMD entries and non-present
-ones such as migration entries, but invokes pmd_young() and pmd_dirty()
-unconditionally.
 
-For a non-present entry these bits are not meaningful, so the referenced,
-dirty and lazyfree statistics reported in /proc/$pid/smaps[_rollup] may be
-incorrect.
+>> - If the manager reference cannot be taken (ret == 0, manager is not
+>>   RPM_ACTIVE): request an async resume via pm_request_resume(mgr_dev)
+>>   and return -EAGAIN without doing any I/O. slave->status is left
+>>   unchanged and sdw_handle_slave_status() skips the update_status()
+>>   notification for that Slave, since no alert was processed. -EAGAIN
+>>   is consumed in sdw_handle_slave_status() and not propagated to its
+>>   callers. This covers RPM_SUSPENDING (the primary deadlock case) and
+>>   also RPM_RESUMING and RPM_SUSPENDED. Even if the manager is in
+>>   RPM_RESUMING or RPM_SUSPENDED at the point of the check, there is no
+>>   atomic guarantee it stays there: it can transition to RPM_SUSPENDING
+>>   before pm_runtime_resume_and_get() is called, reintroducing the same
+>>   circular dependency through a narrow race. Deferring for all ret == 0
+>>   cases closes this window. A peripheral keeps its alert status pending
+>>   until the interrupt registers are read and cleared, so it is reported
+>>   again by the first PING once the manager is active.
+> 
+> The last sentence is not accurate for Cadence-based managers. The Cadence
+> IP only raises the peripheral interrupt on a status transition, so a
+> peripheral that stays in ALERT is not reported again by the hardware.
+> 
+> On Intel platforms the deferred alert is still recovered, but by the
+> driver rather than by the hardware:
+> 
+> - RPM_RESUMING: intel_start_bus(), intel_start_bus_after_reset() and
+>   intel_start_bus_after_clock_stop() all schedule attach_dwork at the
+>   end of the resume callback. It re-reads CDNS_MCP_SLAVE_STAT 100ms
+>   later, when the link is RPM_ACTIVE, and calls
+>   sdw_handle_slave_status() with the current status, so the ALERT is
+>   handled at that point.
+> 
+> - RPM_SUSPENDING: pm_request_resume() makes the link resume right after
+>   the suspend completes, which also covers Peripherals that are not
+>   wake capable.
+> 
+> Could you reword that sentence to say that the deferred alert has to
+> be picked up again by the manager driver (e.g. attach_dwork on Intel),
+> rather than relying on the Peripheral to report it again?
 
-Fix this by only reading these bits if the entry is present, as
-smaps_pte_entry() already does.
+Ah, thank you Bard for this.
 
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Fixes: c94b6923fa0a ("/proc/PID/smaps: Add PMD migration entry parsing")
-Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
----
- fs/proc/task_mmu.c | 7 ++++---
- 1 file changed, 4 insertions(+), 3 deletions(-)
+I don't fully recall why we added this functionality in "soundwire:
+cadence: re-check Peripheral status with delayed_work" 2+ years ago.
+It's described as a defensive programming scheme but now this looks
+really needed.
 
-diff --git a/fs/proc/task_mmu.c b/fs/proc/task_mmu.c
-index 4fb8f26985d2..5aa0f757c812 100644
---- a/fs/proc/task_mmu.c
-+++ b/fs/proc/task_mmu.c
-@@ -1014,13 +1014,15 @@ static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
- 	struct vm_area_struct *vma = walk->vma;
- 	bool locked = !!(vma->vm_flags & VM_LOCKED);
- 	struct page *page = NULL;
--	bool present = false;
-+	bool present = false, young = false, dirty = false;
- 	struct folio *folio;
- 
- 	if (pmd_none(*pmd))
- 		return;
- 	if (pmd_present(*pmd)) {
- 		page = vm_normal_page_pmd(vma, addr, *pmd);
-+		young = pmd_young(*pmd);
-+		dirty = pmd_dirty(*pmd);
- 		present = true;
- 	} else if (unlikely(thp_migration_supported())) {
- 		const softleaf_t entry = softleaf_from_pmd(*pmd);
-@@ -1040,8 +1042,7 @@ static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
- 	else
- 		mss->file_thp += HPAGE_PMD_SIZE;
- 
--	smaps_account(mss, page, true, pmd_young(*pmd), pmd_dirty(*pmd),
--		      locked, present);
-+	smaps_account(mss, page, true, young, dirty, locked, present);
- }
- #else
- static void smaps_pmd_entry(pmd_t *pmd, unsigned long addr,
+>> - If the manager reference is taken (ret > 0, manager is RPM_ACTIVE):
+>>   proceed with pm_runtime_resume_and_get(&slave->dev) to resume the
+>>   slave. Holding the manager reference prevents the manager from
+>>   entering RPM_SUSPENDING while the slave resumes, closing the deadlock
+>>   window for all slave PM states.
+>>
+>> - If ret < 0 (-EINVAL, PM disabled on manager): fall through without a
+>>   manager reference. PM being disabled means no suspend/resume callbacks
+>>   run, so no deadlock risk. This is consistent with the original -EACCES
+>>   exemption for the slave.
+>>
+>> pm_runtime_resume_and_get() is used for the slave (instead of
+>> pm_runtime_get_sync()) because it does not increment the usage counter
+>> on error, simplifying the error-path accounting. Introduce have_pm_ref
+>> and have_mgr_ref booleans to guard the pm_runtime_put calls at io_err:
+>> so they are only reached when a reference was actually taken. The
+>> manager reference is released at the new mgr_put: label after io_err:.
+>>
+>> The Slave status is set to SDW_SLAVE_ALERT only after the Slave has been
+>> resumed, so a failed resume leaves slave->status unchanged.
+>>
+>> Fixes: aa79293517b3 ("soundwire: bus: fix io error when processing alert event")
+>> Signed-off-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
+> 
+> With the commit message updated:
+> 
+> Reviewed-by: Bard Liao <yung-chuan.liao@linux.intel.com>
 
--- 
-2.56.1
+feel free to add my tag as well with the commit message updated.
+
+Reviewed-by: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
+
+For AMD and QCOM, additional work might be needed but I have zero
+knowledge of the hardware.
+
+
 
