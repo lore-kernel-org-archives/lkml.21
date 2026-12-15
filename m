@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797295216;
-	b=bJsutsGQ6xGEKgSH+Go3/gvMO9o2haRPr3cBWvaia0zHndhmuoWgvLVjWdr7WUu39QOZ
-	 KcfeH42FNfOvWqYjzzULTYvt4oG3b1nXs6sK4OP8Wi7cAFpbHLMhA6qWs+vvKF9CfbV/u
-	 34RD4Dsug2gW4Tp4EQgm02xqXKqTl8omE41VF2l7hgZXvPnhhtZLxYWezVujtADVfpBcu
-	 Q96+NZ4/22pUH+zGXHDqCDxswPEyWZa+C+tqx1IGUmYxgto19eNX3s+TIgtxlS9vJNcLS
-	 NpBuTa+eYbwwKdBBgZEkFoScOp+csVNNu38JxH/sqPxC9Qz0Hfc9PBd8vdB5E6s8CiA==
+	t=1797295213;
+	b=NLkJyf5td7LwICjTeK9XGvRTF5JBp8clpSqI6SwvqMY5DP+xv14vf72YXNCOiHFTGNec
+	 luIPYQKwHpkYoy91FBioKmus4JyMJtaEKGAbtIkggEhYtYiwN2yHpJ5IAQGATSphQcpf/
+	 fQ3x3wJqsHecI0+1RWmnbYsWWQcpiL2mGbgUuJHB7o2Txq6xy5lKdcdFupL8jwJdX7akR
+	 xk3dKvlyYY7dgFVAws4c0l+5zisMXE7gGSoorLL9xazBdk4zXjjygmefh2MCkiQlf7sLd
+	 XN2/87w73vionibiel9XupUR8nuLKGnyblibP0kypvZdeUZG+8NNAQz5QZQjLUT3Ldw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295216;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797295213;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=KebKLjx8kKbKcahnZNZmUwLfLm+jIDKj+LBOmylEnW0=;
-	b=ItithK5X/lIHmaMK2az/N6gJB+aNhrN29Afc3kwD4IigoB+rr6KCPK7YrXKf1f20Cwzb
-	 qc7oMaIDSz2vEPCYgbA/YnoD9fdTFxjMlx1kU4oV/+KknNrJH1tou6GzZH4hOr8BfKtbL
-	 vyBhOMEn/poZDVLrgmxR41Mr4s0o/S9+6Wbq7u3DE1KP7MSahY6ZmBPsc1l/YHk3MHYdE
-	 EakabGXseZ7xBL9A3ioCWdcwp/bcHTWhzbPDJGq6tgWZx1tBoOLSiJtkKXjX4unVvLtEZ
-	 DRSzrETLfSKG7RDv6MJqcHt26iBjbpYN5Y6R/LtpKwWyBYqYO1Lnm/IWe/HpauOWiGA==
+	bh=Cwbo1eRFkRQ6X1yYRq0reuu1x79sC95QOXcnlUpAOKs=;
+	b=Z6EbAOt4J9jNMiZyjk1KdY3xbB51VmT35i/k/cxn/KoM4bM5B50BF/iymMODlAIbVhMD
+	 RhuwUnhjsOXiZAzGyjHYQB9HKI/PYSIuIfdsb+zkr/ET+A9D4DcdjaSe9xZC76FKMlJuH
+	 K9uA4F0Bg1JJx3lQIjICqIyiJCawdw6ApKky5mIjB2OP/F4XNBAFFOjr6je7Rv0Yz/S55
+	 hpgIN4P/L5/urLrOUkoDqgSOQes0WZOzBHc1LTTgHXiHt7aBBhVcXrS8P3XG8rgiwJ5bH
+	 F5T12DPXVjeV3XEalifpH2fOA/KO7bOsMUy/9jLDo0mBaKmRTfN1pi+rmtWjE2QtIBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hu0bbe1C;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IR8D5xjF;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83FA4606A31D;
-	Tue, 15 Dec 2026 00:40:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93751606A329;
+	Tue, 15 Dec 2026 00:40:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=hu0bbe1C
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 261971F00936;
-	Tue, 15 Dec 2026 00:40:16 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IR8D5xjF
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2658B1F00936;
+	Tue, 15 Dec 2026 00:40:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797295216;
-	bh=KebKLjx8kKbKcahnZNZmUwLfLm+jIDKj+LBOmylEnW0=;
+	s=k20260515; t=1797295213;
+	bh=Cwbo1eRFkRQ6X1yYRq0reuu1x79sC95QOXcnlUpAOKs=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=hu0bbe1Cd+6pGYhHNC3E5m80ereNnKtvh1IQ7BETAmT2nB2b/F7QpYULpyaas2AkV
-	 5pdL63xG0fMBka40S20sUIdG/VL2kaW1gtOGCA6RA/ZcMITWCjzTiscM4q9dc8jw5R
-	 fXyJWZE7B12GuxjSNlsxBKyQOb1MMIJduyBEXg5rkd+1E04faKl3UUq7ve0wVy4rNI
-	 MaIlKpt8jV2UhKAsvmPr7lt0acgic8O2ihZo0fdApBbnW+OlmWhP4oazlyrZGAcjmO
-	 UZptYeJZ21JfqXvkqTmbTljxqAaAnE3TxdJdzb0Qp/QgKz3P+zg4VnwDHyd1RfXtna
-	 CAufAgi4WVu4Q==
+	b=IR8D5xjFLiCBTXU1LkDP3OqyOpf6xyERkPQgztUc/+LP4ieAKPtWALLxYFKhZjbVZ
+	 43MHtWTA12TaiFtZDhGLq9+YL06CpF9td8G9/+sakBN4qmviK8l9dGDwTSZeBd1wdP
+	 hF2BeaAsoIrpMqI3/YpCGmSDCqxmOGqdfvTv0qbz965JvmwmI6gzuePCI98lZiwv8r
+	 9mJgOt4wO0H4T3o8VMr/YPRgF1CJY8gUw+ARzQWTbTmVBpd7NgJqctm4/kP+zrweYy
+	 4zuVYeTRxRTBi0gCL3WH8HYYd4kRGkDnuDvRQJidXW1s6OQxTJZrFw76MDIZwMPMuI
+	 W2HTe6OTDtErQ==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1C9C23805DAD;
-	Tue, 15 Dec 2026 00:40:16 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA403805DAD;
+	Tue, 15 Dec 2026 00:40:13 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,44 +54,46 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: dsa: mt7530: skip multicast entries in
- mt7530_port_fdb_dump()
+Subject: Re: [PATCH net v2 0/3] tcp: fix zerocopy leftover copy and mid-frag
+ recv_skip_hint
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179729521465.3760603.10530168856115277146.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 00:40:14 +0000
-References: <179665763555.1182088.8020433850367911296@gmail.com>
-In-Reply-To: <179665763555.1182088.8020433850367911296@gmail.com>
-To: Alex Guo <alexguo1023@gmail.com>
-Cc: chester.a.unal@arinc9.com, daniel@makrotopia.org, andrew@lunn.ch,
- olteanv@gmail.com, davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
- pabeni@redhat.com, matthias.bgg@gmail.com,
- angelogioacchino.delregno@collabora.com, netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-mediatek@lists.infradead.org
+ <179729521164.3760603.2163211152268661453.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 00:40:11 +0000
+References: <20261207215739.3458898-1-tavip@google.com>
+In-Reply-To: <20261207215739.3458898-1-tavip@google.com>
+To: Octavian Purdila <tavip@google.com>
+Cc: netdev@vger.kernel.org, edumazet@kernel.org, davem@davemloft.net,
+ kuba@kernel.org, pabeni@redhat.com, willemb@google.com, ncardwell@google.com,
+ kuniyu@google.com, horms@kernel.org, arjunroy@google.com, soheil@google.com,
+ shuah@kernel.org, linux-kselftest@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
 Hello:
 
-This patch was applied to netdev/net-next.git (main)
+This series was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Mon, 07 Dec 2026 15:33:55 +0000 you wrote:
-> mt7530_port_fdb_dump() walks the whole ARL table and reports every
-> entry whose port map contains the port. Since MDB support was added,
-> mt7530_port_mdb_add() installs multicast groups as static entries in
-> the same ARL table, so these groups are also reported through the
-> unicast FDB dump.
+On Mon,  7 Dec 2026 21:57:36 +0000 you wrote:
+> When TCP receive zerocopy is used with copybuf enabled on skbs larger
+> than the caller's mapping buffer (such as GRO, coalesced, or BIG TCP
+> skbs), two bugs in tcp_zerocopy_receive() cause sustained fallback from
+> zerocopy to copying:
 > 
-> This happens whenever a multicast group is offloaded to a port, e.g.
-> with "bridge mdb add dev br0 port swp0 grp 239.1.1.1" or by IGMP/MLD
-> snooping: the group address then shows up in "bridge fdb show" as a
-> static FDB entry of that port.
+> 1. After the mapping loop fills zc->length while >= PAGE_SIZE bytes
+>    remain in the current skb, tcp_zc_handle_leftover() still runs using
+>    zc->recv_skip_hint (the remaining skb length) and copies copybuf_len
+>    bytes out of the next mappable page, misaligning copied_seq mid-frag.
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: dsa: mt7530: skip multicast entries in mt7530_port_fdb_dump()
-    https://git.kernel.org/netdev/net-next/c/2df679bae0f9
+  - [net,v2,1/3] tcp: avoid spurious leftover copy in tcp_zerocopy_receive()
+    https://git.kernel.org/netdev/net-next/c/0c4c1066d3ed
+  - [net,v2,2/3] tcp: set exact recv_skip_hint on mid-frag in tcp_zerocopy_receive()
+    https://git.kernel.org/netdev/net-next/c/7540dae3756d
+  - [net,v2,3/3] selftests: net: add TCP_ZEROCOPY_RECEIVE leftover and hint tests
+    https://git.kernel.org/netdev/net-next/c/475d23f4ca96
 
 You are awesome, thank you!
 -- 
