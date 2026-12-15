@@ -1,58 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797293874;
-	b=G0IARCqzrgyEG6jL6xn3dwRof3DwqjJRDrbVBJw8sqmqltj1TR6gJIj9lrNVL0pgbNWB
-	 YtUDbDqxwA58szikrM5gpdyYv1jq2umgJ8YwxEIO9glHT/UE9ph83E8KS7jdpmUVkt157
-	 Of6uCOqME/GiHT5HsCI4Gts5MKcYAAp9NNZ4p9biNDD5iBd3wVDVBqCtxUk5UC7YHLu2f
-	 kwSGjumQBJzq2G3JE82I8Dti3dh5nMzcvKVXM9jsZnQr85Py5Vm3lPFQ5f+/y0GLKC9n6
-	 bqbF/zN4sLVNZHZA0DE/GwHN7UHX41M1xlzMQh4ol0SUQBRpscgkqeWBlF1RHcOqFvQ==
+	t=1797293972;
+	b=ze/+iBY9zFQjPCdYLQh/UxCqsfik9K/M/gNAz11iYlC9nq2gBrBezwJotozb1GN6fMgD
+	 LOe9WnfaqrBd3qWwxqAjTrdE6z0nX6QYPFOFz3sSRVk9mZDHE7h7vFJD95a+NRhm6O7W1
+	 fG9WiNuRZj6USRVUpxu8odWz8E6epvOBm8zIDkFlFBesv255vep8xHHDqmQwtw/41ssRZ
+	 X9wqp7DIdY+eX0qCzEAD3gJcnywgl3tcbUT16VdQgt4wN3oKtOzHT311Q1x0dfwUkcJDx
+	 mofzvgNf3QDZWqh4AiBJh2SsE1njduPeYl+q8m/74JOB8s2mVeIGKA7LOi/bX0ZRrqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797293874;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:
-	 References:Date:Message-ID:Content-Type:Content-Transfer-Encoding:
-	 MIME-Version:X-CM-TRANSID:X-Coremail-Antispam:X-Originating-IP:
-	 X-CM-SenderInfo;
-	bh=l3xbTTYVj7wPO7cDNskjZ/LH0/wPIT2esx9KdTVU338=;
-	b=YqGNii7jzrhDZGdWuTWHjr+NxsJLkuxjFnnzIbiydu8hFQXwJP+fcUs8Za+/MN05BbJ9
-	 WyghxQDZK8lzTTu4tMgac1DC0kAAhKyT3c47YkzIQCJSMkvonIGtbK0vivpZDSKdka1E0
-	 D/LGeHTxYk8AFSjKbN92qTbsqU69CyvFgOfTGeN+pAqCD569XrTPWNQz982BYwxjRyJAp
-	 Vw6QKG8xOeyMozrBG3xanUPq+76BQztY7ru3fp8cKhfya+MlQmIDB7Zz9COGAIstoGWBU
-	 BYVmA2ymXyjg3E0wtw4nsf+Urz/CCN6aCyh8yP7mtAbL6PQKy1SGdhQoxFKaqC+DZGw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797293972;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=+TdjWu4zb1IvaqZwoPWuT2F1QTzXqblw33822Kqqv+I=;
+	b=3PYs4oLdIiDPSlgyyRfaUNODjy7YRz+gMHbR9pqWQkCXn+jeRPLepHm75ulb0GGMV+1P
+	 70xpLpZvmYboWFEc/CcdzI1vcZFjcFTYnH0MkFKU8niB8HYOlXC8qJwvPQ5L2lmoC6j5p
+	 P3g9DajZpCVrNvIzCVBR+MEiHuKpUgNaaeHbPu7py/Eg0DkBPZZTRg5d65F+kOojn/n6B
+	 BRHRNTOvm/JVu8J4FVZCoh2f9PMLUROwUO9WP3qSSekMfGDaeMWGGTXGf7BUYthj2vKHz
+	 5aVYkpTPRlj3beKS7advLbXdxJewpcPkvszJaQ3b9WEGMHhZXSzFV5vZ/lXAECqkTww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Yvjci2Eu;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eD2ewQvP;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 766C4606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 00:17:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 766C4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B13D3606A31D;
+	Tue, 15 Dec 2026 00:19:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Yvjci2Eu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:Content-Type:
-	MIME-Version; bh=l3xbTTYVj7wPO7cDNskjZ/LH0/wPIT2esx9KdTVU338=;
-	b=Yvjci2Eua0bSvAVVGBc3xZLODEJ7A4VRzed/J7gQ9zr2u8UzQtRdg2vVnEK4of
-	TULfhzU9cEomIKqxl6Zyo0ofBtqihQ7ye/xG5Df23HHnbDzhzFd0atXABUEhs3yi
-	crm8QeYLiRB6K/BAdvQuugfWy3zcHQ1gIdryG7AXr2Dn8=
-From: Yong Zhang <zy349931@163.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Srinivas Kandagatla <srini@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>, linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH v5] ASoC: qcom: q6apm: drop the unused SPF state query from probe
-In-Reply-To: <179726868063.34690.13261155075089122155.b4-review@b4>
-References: <20261214-q6apm-silent-v5-1-2cadb06d5ec3@163.com>
- <179726868063.34690.13261155075089122155.b4-review@b4>
-Date: Tue, 15 Dec 2026 08:17:39 +0800
-Message-ID: <179729385921.13943.1204433054258532924@163.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eD2ewQvP
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C79B31F00936;
+	Tue, 15 Dec 2026 00:19:29 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797293972;
+	bh=+TdjWu4zb1IvaqZwoPWuT2F1QTzXqblw33822Kqqv+I=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eD2ewQvPrAb7efCi58Ze5TSKaGsHb6YtlfXAeJkylF4zqXqczj+2IoXnPhUH+U64s
+	 5bmdk+Z83rp/av0YwhCKu/XVZkj7VZdoscwB3+2S2wFtGoJgPa0unC1mYboJH1jacJ
+	 2fWXEEB6dUrfgc0fR6nP+3ngiYxGfbZ1J30flLKJ6serPpQboDDv6Y9U2XFkiJQZCA
+	 MFksW7pzFrGtd1Kds63HVvEmD5n4EWMx2DPeYyAsatRLm1OZ/ic8adN372VzHATBpZ
+	 3ubNtP0jmBAoJiIAnL7MHqmDKCTjBOisuvVgf1aPlgTJbH9s5889WuxlSoDR61zQHP
+	 pgMD4e2JzmPUQ==
+Date: Tue, 15 Dec 2026 00:19:27 +0000
+From: Conor Dooley <conor@kernel.org>
+To: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analog.com>
+Cc: jic23@kernel.org, dlechner@baylibre.com, nuno.sa@analog.com,
+	andy@kernel.org, Michael.Hennerich@analog.com, robh@kernel.org,
+	krzk+dt@kernel.org, conor+dt@kernel.org, songqiang1304521@gmail.com,
+	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux@analog.com
+Subject: Re: [PATCH 1/2] dt-bindings: iio: adc: add AD5940/AD5941
+Message-ID: <20261215-diabolic-canister-2e62cee9e748@spud>
+References: <20261211142812.852-1-johnerasmusmari.geronimo@analog.com>
+ <20261211142812.852-2-johnerasmusmari.geronimo@analog.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,22 +60,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-CM-TRANSID:_____wD3nxIkhyBrOPyMNw--.2030S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUbVbkDUUUU
-X-CM-SenderInfo: t21tkmqztrqiywtou0bp/xtbC6gTN0msghyQbsAAA3y
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="B72x7DrWCEov2wfo"
+Content-Disposition: inline
+In-Reply-To: <20261211142812.852-2-johnerasmusmari.geronimo@analog.com>
 
-Hi Mark,
+--B72x7DrWCEov2wfo
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-I think Sashiko is right.
+On Fri, Dec 11, 2026 at 10:28:11PM +0800, John Erasmus Mari Geronimo wrote:
+> From: Song Qiang <songqiang1304521@gmail.com>
+>=20
+> The AD5940 and AD5941 are high precision, impedance and electrochemical
+> analog front ends with an SPI interface. They only differ in package:
+> the AD5941 has 3 AFE GPIOs instead of 8 and no AIN6 input.
+>=20
+> Add a binding for them. The ADC mux inputs of each channel are given as
+> numbers in diff-channels, and interrupt-names selects the AFE GPIO that
+> outputs the interrupt.
+>=20
+> Link: https://www.analog.com/media/en/technical-documentation/data-sheets=
+/ad5940-5941.pdf
+> Signed-off-by: Song Qiang <songqiang1304521@gmail.com>
+> [Jem: ported from the 4.14 GSoC branch, made the schema valid and
+>  aligned it with the Rev. G datasheet: 12.5 MHz maximum SPI clock,
+>  AVDD/DVDD/IOVDD supplies, reset-gpios, AD5941 support, standard label
+>  property for channels, documented the ADC mux inputs, interrupt
+>  names for the interrupt pin]
+> Signed-off-by: John Erasmus Mari Geronimo <johnerasmusmari.geronimo@analo=
+g.com>
 
-That assumption is wrong on boards without q6prm: the query is the only
-readiness gate before the component and DAIs, so it is not dead code. If
-we drop it, q6apm_dai_memory_map() fails with -ETIMEDOUT.
+Lots of commentary here so,
+pw-bot: changes-requested
 
-v12 keeps the query and the wait, but silences the timeout log. Sorry
-again for iterating so many times in such a short time.
+Thanks,
+Conor.
 
-I'm sorry for the confusion,
-Yong
+--B72x7DrWCEov2wfo
+Content-Type: application/pgp-signature; name=signature.asc
 
+-----BEGIN PGP SIGNATURE-----
+
+iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayCHjwAKCRB4tDGHoIJi
+0vIrAPwNHkFGV5DRBot8CXv0fewAOSc7+vgvKc8ts58OFm2wDgD/fnP/uYnlTeqd
+2wOtOdRhM+l7WyPNIfFJEb7lkU6MVwE=
+=XPPD
+-----END PGP SIGNATURE-----
+
+--B72x7DrWCEov2wfo--
