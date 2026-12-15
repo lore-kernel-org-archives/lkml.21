@@ -1,99 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.114
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797330425;
-	b=HD7QTDMuuhgl+SV7yEYvfwYsyCqztCUCMmw224St/zSaxXETEBz8fJOfAkB4KpitbRuX
-	 NH71aToGQO5k7uCkKX/BrJgv4Le4ZDzq1vL022gm9qR+gstIUPihg9yD8dySu/qj6nXv0
-	 SDJEss8Cs0x0JkYQC3ptNfv63zQS5PwXQr70jgNEJ9D4GEvAqXmwgonnQjzjZJABxy3nA
-	 jDmu0ezi2BWbar9WO8QZOU0Xm7rck+M+BpaGIySac6U3IKPbs78SFE3FaY2eZX2LxERA3
-	 B2d4buCLTBt4PPruJLfhPPvb3ITPvPIPGdjPERrsVmBkYzy10GIngl9CRvxQaFotavQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797330425;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:From:To:Cc:References:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=VD0MRUIQiQumzP4PXkQR3sqE9lH1mSupbq3jj8WpVbM=;
-	b=K34SmdybjcJlL2C5bT4JLICNQQNFwYnp53D4VNkYgv/7PRDa+6yEmSEuS+fJmGdnGErZ
-	 0KB51bN65JgSPCftTtcxGtL8xQPTIOa6FSjLS0M5c9fbgacCkt6FhupGd4C2xFTsQMVGo
-	 A3FJCIcScDJTqQKipKdeJcF0IHmTA4mmRoLrAWFeI1dUlNPreBBGcE58QzLa26NnIe6xI
-	 2njdNtNN5RMKUj8JDbpJ8cZYxFbGZemFaa+tx6ItyNjaTaCyLDuf6Xqx2s4GC4Dyo/drK
-	 dbC9hpYlise0plvMnqdVm9lLYMeUCYj3q9eqfR1FJAsMguivuXgiSRTv/5VB0hxDhew==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amlogic.com;
-	spf=pass smtp.mailfrom=amlogic.com;
-	dkim=pass header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=cVPx2ePS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.127.114
-Received: from TYDPR03CU002.outbound.protection.outlook.com (mail-japaneastazon11023114.outbound.protection.outlook.com [52.101.127.114])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797330453;
+	b=Ozl0ns/4d/BHTTLBvxKtSueyZqbKf7Iti7aLbztq5wAynKD/di1yIsyJuPb+jprwMxtM
+	 4brwWtZtp0GaGVlqb3HeO5I6cKBjthNuSOdnNIQ40LQP62Ovw9dDmrLdqJzddxHJSA/dY
+	 tU1JgMvYtvSUqfcLkvrIiR2pB7nCylugxcctfrijBCsPgPWsDaQI741nCKNyh79sqpAtj
+	 +cwsps/gujn3oMmlPnqV02S+O9weQsT7hmAWc6fGy2q/gSyNl6MVyKan0wuIBuYkaKQUq
+	 iBdktWzjrNfyDI8B+SjBg66qqlpySELKxbg3qKVRIX5/m+hW5rk3SV03/3gGOIsNyTw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797330453;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=lFjbSoQfpcXAmw07Wq6+fi7F093GoXTC7PUOVBvZ9HM=;
+	b=HipQrFcW9Puc/cq1UxqK23rnr15NSStYpvACkcr+LStNRbp0Fo0te8BKZTDpMbD0+BYU
+	 jUeP5HTNeCxBbSt3KF4fqsrS6BEQwnzBNGGCH8/DOSHrmbkx1/KIk7r3xSIPTBiLCyhgH
+	 yct9/6A9TLspOtL6Sq4NJ6hIh+ejEEEirDsNRby7eQSQ6njMrg0LS68F+mkoc96QMZ8mI
+	 52mKOj7xBMdbS74qeRMzIN0kYFlaG4nM7sGlO5k38+1Vi84fMWJfcXQQLVtnUgup7hq2E
+	 WINe1Hb0Cn83NN80vKqvQhyMI6zWgzZYeDWRHpcI9WK+nQjCQBiPmHC2zbskLpMm1pg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=fkTaa+FR;
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7A09606A31D;
-	Tue, 15 Dec 2026 10:27:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D7A09606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amlogic.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amlogic.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EC72606A326;
+	Tue, 15 Dec 2026 10:27:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0EC72606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=amlogic.com header.i=@amlogic.com header.a=rsa-sha256 header.s=selector1 header.b=cVPx2ePS
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=s2dJzKpx/JZaH0nIQrN2w6WeqCaeJxjtbrF/M04ucf7TJZ9YLqpouLYLCMvbrIBzTwoL2p4hxrlWB89bcCy87p/icmiaEz+sBIBqXNxCbrGIufcid4otdy0T6yzJ1raglD0qF1bSJK9n8z/0vYT2E17Txrw7+rv4GW28PXWgvuwZTFnzuM8Yaya0WGV/evOvvSB9AoyJ96yqgOmkri2y1sL90TzRmxicNIKjIoDZ6ee3NAyqakSqVYVDHFqpAJL57+dVsbyxnnYVlLJd0l37UUgyndogCXY/5Unb06ru/6L0kWDzEq3XC0Rx1pzdul2LtxchoKJXUcir1PdqYe6vZA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=VD0MRUIQiQumzP4PXkQR3sqE9lH1mSupbq3jj8WpVbM=;
- b=VNZo7pJIm3zeq165b/ZjdXtz6GrPZDlMfECkL87kq7tnHV6cVGDezMopQRjMCq7Ob2wCJXbaX5WItvtX/Cmmkmon0bpmBaBCxie6jsVLmMas1kLigu+g8aJaasb6hUTeOqj3fnwwZSmeLAmM67LTfUAd313nW+AQcD8PZ5gX8kpBF8zjZlyQyW9uPi8IIRAtvkYPDs7RKU4Y3mawW1C0ZfGlS7ueFWhEIepPUJqBBK+g6NaW5THBAt4CezfiCnPyBJB6SxLqGKbBtfvoIDRxfb4807JsnCJtRbi5gJ9PTeErNFgjngrlAunGaNoz02/KMNe/esg8ezVN1daMjvKagg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amlogic.com; dmarc=pass action=none header.from=amlogic.com;
- dkim=pass header.d=amlogic.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amlogic.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=VD0MRUIQiQumzP4PXkQR3sqE9lH1mSupbq3jj8WpVbM=;
- b=cVPx2ePShzko58Yn7CMWvflbwwX1zkI4PTtl5qjqf6bLGYThH6wjPIBFDo9POK5KCsMTsHPv3DC2FX13FHUTleQLIYGhLLwO5xybI7Qb0H3fctOjvBmgASoNrRV8Q3+nJgSnxfbagYbRdzkvvBFSI8ZEOvsS7uiTBYOUTj6o3LcYyW+q5nacLMw6vgHpjGq7/BWrzcsDYp/iVHT3LdbSlP5xjj3rCriXFW9bvIk7ZgoCxaWTBmdpBy/W/KfUGEjDNMlgUkQgEcx2DMcbaPCL1s4tx6RUq8oDioutiOPbHVnuG0P0ThPwKpQNwyhhsip2zs6KRWwmHXG7zD7jwrsUOQ==
-Received: from KL1PR03MB5778.apcprd03.prod.outlook.com (2603:1096:820:6d::13)
- by KUZPR03MB9358.apcprd03.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 10:27:00 +0000
-Received: from KL1PR03MB5778.apcprd03.prod.outlook.com
- ([fe80::e1e:5c95:a889:828e]) by KL1PR03MB5778.apcprd03.prod.outlook.com
- ([fe80::e1e:5c95:a889:828e%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 10:27:00 +0000
-Message-ID: <70ae3424-479e-422d-b561-88d7914abcf9@amlogic.com>
-Date: Tue, 15 Dec 2026 18:26:54 +0800
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 1/3] opp: Use the first clock for multi-clock frequency
- lookup
-From: Chuan Liu <chuan.liu@amlogic.com>
-To: Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
- Viresh Kumar <vireshk@kernel.org>, Nishanth Menon <nm@ti.com>,
- Stephen Boyd <sboyd@kernel.org>, "Rafael J. Wysocki" <rafael@kernel.org>,
- Viresh Kumar <viresh.kumar@linaro.org>
-Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org,
- Martin Blumenstingl <martin.blumenstingl@googlemail.com>
-References: <20261210-opp_core-v2-0-ee08f482ac24@amlogic.com>
- <20261210-opp_core-v2-1-ee08f482ac24@amlogic.com>
- <def3cb80-7bfc-4011-96ac-ea1bf2239582@oss.qualcomm.com>
- <f6b8951e-3629-4a5a-9141-91b2a7a67c3c@amlogic.com>
- <dabaa604-5375-43a5-add4-3f66c2d5b6ee@oss.qualcomm.com>
- <c80baa1b-362d-4617-8a23-1e39204c7430@amlogic.com>
- <3c628151-b794-4077-9ff5-20f9f121b611@oss.qualcomm.com>
- <86775261-ba4f-4583-b046-412cb1b5480f@amlogic.com>
-In-Reply-To: <86775261-ba4f-4583-b046-412cb1b5480f@amlogic.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: TY4PR01CA0089.jpnprd01.prod.outlook.com
- (2603:1096:405:37d::16) To KL1PR03MB5778.apcprd03.prod.outlook.com
- (2603:1096:820:6d::13)
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=fkTaa+FR
+Received: from pps.filterd (m0353725.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3UKpu2245058;
+	Tue, 15 Dec 2026 10:27:32 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=lFjbSo
+	QfpcXAmw07Wq6+fi7F093GoXTC7PUOVBvZ9HM=; b=fkTaa+FRIWiQKhwkd5S6er
+	Q+jOlqbOp4lBl1Mw3l3eIUb1vLVHKD/NTThjgjub4Kb3AHIJM1dloL3GhLNftiEW
+	frscHp5beFnvpbcsCDEuVx4M5tuYOiu/giF0chSQ2/b+Fo8oeNL76oVwRgf6kDQ3
+	+nlpd4z4QxrPiQbdiZPwctVgw+kFawGh+gV0TCz6owvRC2nY2wp7KikW8GZZN8hj
+	NjnSVMYzRIw5AxoK6HhHNt86hZB9ybjJVBRyukmKS7pmZcBR1loFz9TCkx5GOl9a
+	4EERMTRVfJpnACyIkXx8za3fLqQ7OrPP/nFqojZYFm7XJomZy86T581oRfOSss1A
+	==
+Received: from ppma13.dal12v.mail.ibm.com (dd.9e.1632.ip4.static.sl-reverse.com [50.22.158.221])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgygfp1q2-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 10:27:31 +0000 (GMT)
+Received: from pps.filterd (ppma13.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma13.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF8aepE740315;
+	Tue, 15 Dec 2026 10:27:30 GMT
+Received: from smtprelay07.dal12v.mail.ibm.com ([172.16.1.9])
+	by ppma13.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhjtggqwc-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 10:27:30 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay07.dal12v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFART2d60162390
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 10:27:30 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 93AE35805A;
+	Tue, 15 Dec 2026 10:27:29 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 1E9625805F;
+	Tue, 15 Dec 2026 10:27:27 +0000 (GMT)
+Received: from [9.68.16.159] (unknown [9.68.16.159])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 10:27:26 +0000 (GMT)
+Message-ID: <762892c1-48d2-47f9-a0f9-2bf7fc36347b@linux.ibm.com>
+Date: Tue, 15 Dec 2026 11:27:26 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,198 +85,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: KL1PR03MB5778:EE_|KUZPR03MB9358:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 0277c933-f9df-4bd4-b18d-f37dffc226bd
-request-id: c4eb8c92-51e2-436e-9588-08df5a95f3cc
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|376014|1800799024|366016|4143699003|56012099006|11063799006|22082099003|18002099003|261028144727099003|261022105027099003|261026121527099003|261026140227099003|261009223027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	EkdslbHhD8Fm5pELo3GMJ+y2ziwndomn7umxOwV4/C7ThlZun8uqgMqc6BaZ5DKtVodqUWEvnSguYByJgktOaTW8KVM0aZukjT1IPVVG35lbmzxXPbAKUs9E9b9vfjGIkh5l2D4N70KDsZ+A7Go3Pf+vMcc/1YpzTKjhiPSClEtq7o7zgfFng9tGyjDrNvKAO2VMAuQWR86B/C9EX4vq4jgHvIUTjnIaKEbfqg9x7x0pfJI8+NWP6t1QdHG5TjNuh4FFV/C0NaXGMM9TP7gMRjZPpNVmaAr8nR/EFyf1b4tVAcgWSYPw6wDH2JyLE4SmVbmJLfJ65V9AzAihUZ4O8XPcufuclCr941lLRbX0EDqPSRUcCS4KUNQStPXpDG+InUo5A6JK2MJuZi3kjzOxkq2P/k3WDJ7aE4aTxH1y2d10XULKUIfe+t3kTpf/JH9ZpMM4UMM5DGtZuO2V512Qj10uq0gKC/WYrLDGt7wc6UbIKh+Clu8d256HHM5V7vO+5pCHwJGRks8buMWFSnxUyK5UdRt4reG161Oj0v3ceeIMh5iRT6bdVKHcEtjX+i6E+ZL7rexx2HPCz5wfu7GTOjZEDZ1r53hZrJK7DZ46VU0pDH6mErzUr9X4t2ItdPrl
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(4143699003)(56012099006)(11063799006)(22082099003)(18002099003)(261028144727099003)(261022105027099003)(261026121527099003)(261026140227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?L3JWMFNLMmxqMEhMbGptRUYyWEZaWmZIMzNHbDYyOFcwZWJ4K1lZRHRMRWsx?=
- =?utf-8?B?TlcwR3FXdWJNZ29UMDExbzRFK3B0dHEzL0tCaStXZ2tsQ1BXcFJBYm91ak5F?=
- =?utf-8?B?akViMmxjWHdiSWJvSTc0NXFkQktOS21UOGRETkZyc3hadnBaZFFaZVhwQS9F?=
- =?utf-8?B?U3VuOGFDNDJtaFJkZk81Tmx1Mk1VdlZ2SzJIbTlad3N5YlpYSUJvUUxIaVFX?=
- =?utf-8?B?enhnZ0wyWmQ1ZS9GWDdkTlVnaXVjS0tpb1c0aWI2QURLL1BYZXVISVNaa3lO?=
- =?utf-8?B?ZGVNenRjNDFhTEFDOVBySndWOE5RUjhzbnp0MGlmN2w3ZkVhQjFBT3hkWC9m?=
- =?utf-8?B?RjRXK1NEWlozNDZ6NUkwSzJ1UjJKZXJ2bWludnc3dThoVjh0eDg3Sk84V2tI?=
- =?utf-8?B?TFZrLzRrcnJKRDhxUHJVdWtZbS9ydnA2ZitCSHNlV254R0RIbnZ5RDFFMENp?=
- =?utf-8?B?Y1g1dzVsMkc5bXhzWkI4RCtKTER6RjBmRGVwQnozelErQUp0dTd6ZE1nOVFU?=
- =?utf-8?B?V0JLbnk3TVE3d3R5WDNteWhSUnR2aFJRSVc5V0gzMGtxNHpUNkxQaWlmZmQ1?=
- =?utf-8?B?NEFFV2JNYnVMY1dSNEptRWRDakVCWVcyTXFLbUozMnRkTUl3TkRIQkpXdEdM?=
- =?utf-8?B?OWIzb3RtNDZ2aXVnRjlwNWJEVnE3aHZOY1VzTlB4TWxMQ2V2S2FWQ1UxZWRa?=
- =?utf-8?B?bzkzQmJQdHRKSkErdHI0MjVsaEpyU0d2TExJQ3gvZzd1MmliNENvQXc3MjFE?=
- =?utf-8?B?djhwbDM3a2FSK1A1UlhTemIwSWxxVTYzRGRzSGdUMzVaejV0V2h6OVpvcXo1?=
- =?utf-8?B?c3EvMUxzK3l1TzZhRi85Z2JNbnczaVZIQjErY3RXRHZUbVpBRkozZ09qa1lQ?=
- =?utf-8?B?S0xoa0U4Ry9xLzJwWUl0NHJ0eUVkUVAwT3pESjdxODdqZExHczBJc0x4Q0sw?=
- =?utf-8?B?VkF1c0ppYmw1aG1BV1ZaSkdNQVQ1Z0gxVWZnNkRodVlBZVZzRmF0cXBXSUNh?=
- =?utf-8?B?VEFIOEVlck8xYUtEejRYN0ZaNTZxY1NuUndUc0wxczZmNEtvcnpzTWladmlC?=
- =?utf-8?B?dEN6dzZrMXB3bkhsZ3p4aHcvZXdVVEt1NmJlSVVkR0RmTDJ1a0NNZnVmZkZG?=
- =?utf-8?B?emtpVnNVbzdVeFF0Y1JSMjdnbnNJd1BOc2dyYUZudll5eERwL2pIdlZvZTJN?=
- =?utf-8?B?MVZNeU5LdmM1cm5tV0NpVlZRSUJLVkx3eEV3VDZ4K3g5cGJPTmlTUWJMWmZ2?=
- =?utf-8?B?OVJlTHhzaDNTaS9KZEh6U1dIbUZpajRsMVF0ZEFoQTdIdzZVeXNxVEx2RVdG?=
- =?utf-8?B?SlVGWVdMZy9wZEhUOVdKK1p3cXhsMjczRVdRTkpzS3lwUmt1emFYbTVEWGJr?=
- =?utf-8?B?aDVtdi9kSDFaZ2dpTlc5NEhmeERqeUJsTWtpcnNydVgzNWh3bUgrQTJoZjU2?=
- =?utf-8?B?dnhuSlBqVjNqUGlkVnVGeTY1RGJLdEJRT2E3dHBTQ3JOclNqOFZUUDl2Qk9S?=
- =?utf-8?B?d1FCM2VRVFR4Y0lUS2xTOHpNMW02QjB4USt2V2FQaDNIV21Ic2hjYVBOemNW?=
- =?utf-8?B?UTNaeGZHSEV1NnA0UjFPT0tkcEk0NXhHdWdIK04vb01aSW5ubUFLUUNNN2pN?=
- =?utf-8?B?S3FJWnVzdnhvdy9WbnNudFdQS21TVWhJQ2g5STdHRjViUk4xZkFDR1oxL3RU?=
- =?utf-8?B?VmloQm9kYnRnNzVoTy8reDk0VWhJSkNDL0VNc0JjUUFDN0MzUTR5ejVJUmJj?=
- =?utf-8?B?bWVJUmV3a1FNQktxMk9BRXN2VzNoV1A1ZkZKaGUrcGpTdmJKQnFRS1dnYW1H?=
- =?utf-8?B?QktUYkJYSWlvR2FiWUNCZnpnYk4xVERRTFBiUDFsVjhzdWJhN3RLM1NOWVNR?=
- =?utf-8?B?a3JtZ2lBSHN2WlZIdVpjY2dsa1Vsd0E2SlVGQ29TT3Q3WTI4Mzk4OVhZV2dw?=
- =?utf-8?B?UGE3ZXNoNlJiYytGdlRENUpFV0pYOHllQVROdWRkZlBwYy9ES09ENjdkQnM4?=
- =?utf-8?B?dGJURnh3bG96V0xvTWxkZ3dEcG5uMVB3d0Q0R3JhOHBQa0FZMTJRVmcwMURt?=
- =?utf-8?B?NWViNFZMNUVUS2JvN0VtY0V6YXJ3a3RHSXZQcTd3TnNJbUlIbHdRQkJYWTRZ?=
- =?utf-8?B?bmx6MGd0TEk0QmRZb2pySFpjbmxIK2Q4WmRVYU1hejlLclBzWnlyMHJ2Rm5N?=
- =?utf-8?B?Ky9lS0pBYUJpbzRQYjRTYktTZmVyY0p6VDFwYUVHMDlxK0NiZ1UxL3ZxdE1x?=
- =?utf-8?B?ZDN0NkpRWlJVYkZzeHZtYkxnSU1jMjR0RGpmdHRxM1VabUlHREtwT2JkTW16?=
- =?utf-8?B?R3hNRTlNRzIyK2M4clNzeVc2ODJuNm03WEs4Z0huSHFseUhnMFRYQT09?=
-X-OriginatorOrg: amlogic.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: c4eb8c92-51e2-436e-9588-08df5a95f3cc
-X-MS-Exchange-CrossTenant-AuthSource: KL1PR03MB5778.apcprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 10:26:59.9997
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 0df2add9-25ca-4b3a-acb4-c99ddf0b1114
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: kSZ0S6jVuK+rHkRgYXEPoVaMJCVEjueia0tJl9f4HTJgdIKf24AwpOqToZV0nn/kpMo6dp0p1c1TSVaH78rH+Q==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: KUZPR03MB9358
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 0/7] s390/vfio-ap: Fixes for queue reset and AQIC
+ handling
+To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, akrowiak@linux.ibm.com,
+        agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
+        mjrosato@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
+        jrossi@linux.ibm.com
+References: <20261211183954.526982-1-jjherne@linux.ibm.com>
+Content-Language: en-US
+From: Christian Borntraeger <borntraeger@linux.ibm.com>
+In-Reply-To: <20261211183954.526982-1-jjherne@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: 7XrrLtqyiGhUqawvHvrzym9FvJ1pr49U
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzOSBTYWx0ZWRfX8nmF64kY8rjP
+ E51i+KWbI3DjAZnPDeiA5gsB3MqNdXn4Crt3kNmtfAlpjzt6CJtT4NhuV28WHwkoqrqe+OR7wN8
+ JaQJrylscTUd3Zniic2lZf25PXfGrL4=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzOSBTYWx0ZWRfXyW/CGUZ+FiIB
+ VDZr4VvdUW0YsOt0evzlUEPC8DmKggeKwH3Ijzcogz+TV4UPHt4JJy6Aof022J0R7Oj4ceW9/84
+ vhUimCT6/xxDP1KW//rZfhwdUbABrpBh11GCPWBYo2oFpdbMp+ruVCpPKTtFqDdYVuVYUNd2xhb
+ wD/bAlZUbouAjtLkRyklOTB/Zg1gIVtjhrls5p4htiby8baYpzswmQ8Vmazxdol3DOZ28BT5af8
+ RDG2KXgjwNUBjXEZLF8aG9sNgehLTSZu51N+45cEwn0w13aDQwQLG0ZJUlz1lETS45PBs7Zz8ZH
+ qkc0fL8leVNFJpOTW/V0GwOsixOvVhh9YAzb32p0gapBLACXRiod9pQPUUg8yQ82p0b8VEO0uSg
+ Iw8QGNDmG9+yJmZa6mnKzdLXIKFu7N8y0e2zBeiEonKjxd/zPUCA/NILLB692ggKWnSjXCc5A34
+ V7oK2iPAivKaTlo2l6Q==
+X-Authority-Analysis: v=2.4 cv=PdVqFShd c=1 sm=1 tr=0 ts=6b211613 cx=c_pps
+ a=AfN7/Ok6k8XGzOShvHwTGQ==:117 a=AfN7/Ok6k8XGzOShvHwTGQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=V8glGbnc2Ofi9Qvn3v5h:22 a=WOd6IB-1ZnB6tbjqziUA:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-GUID: 7XrrLtqyiGhUqawvHvrzym9FvJ1pr49U
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 phishscore=0 malwarescore=0 priorityscore=1501 spamscore=0
+ lowpriorityscore=0 suspectscore=0 clxscore=1015 bulkscore=0 adultscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150039
 
-Hi Viresh, Zhongqiu,
-
->>>>>>>   /**
->>>>>>>    * dev_pm_opp_find_freq_ceil() - Search for an rounded ceil freq
->>>>>>>    * @dev:    device for which we do this operation
->>>>>>>    * @freq:   Start frequency
->>>>>>>    *
->>>>>>>    * Search for the matching ceil *available* OPP from a starting 
->>>>>>> freq
->>>>>>> - * for a device.
->>>>>>> + * for a device. For multi-clock OPP tables, the primary clock is
->>>>>>> used
->>>>>>> + * for frequency-based lookup.
->>>>>>>    *
->>>>>>>    * Return: matching *opp and refreshes *freq accordingly, else
->>>>>>> returns
->>>>>>>    * ERR_PTR in case of error and should be handled using IS_ERR.
->>>>>>> Error return
->>>>>>> @@ -790,7 +799,7 @@ static noinline struct dev_pm_opp
->>>>>>> *_find_freq_ceil(struct opp_table *opp_table,
->>>>>>>   struct dev_pm_opp *dev_pm_opp_find_freq_ceil(struct device *dev,
->>>>>>>                                            unsigned long *freq)
->>>>>>>   {
->>>>>>> -     return _find_key_ceil(dev, freq, 0, true, _read_freq,
->>>>>>> assert_single_clk);
->>>>>>> +     return _find_key_ceil(dev, freq, 0, true, _read_freq,
->>>>>>> assert_clk_index);
-
-[...]
-
->>>>> Viresh also reviewed this change earlier and considered the risk
->>>>> relatively low [1] (PS: If my understanding is correct).
->>
->> OK, makes sense. Just FYI, floor() and exact() still WARN on multi-clock
->> tables, while ceil() now works. Not sure if they should be converted
->> too.
+Am 11.12.26 um 19:39 schrieb Jason J. Herne:
+> This is a bugfix series to address problems found during ai lead code review.
+> Its focus is primarily reset & data security related.
 > 
-> Viresh previously pointed out that dev_pm_opp_find_freq_exact() is 
-> intended for single-clock OPP tables, and changing it to use 
-> assert_clk_index() would implicitly allow multi-clock tables to be 
-> accessed using clock index 0, changing the existing API semantics [1].
+> Summary of patches:
+> - Patch 1: Prevent passing unreset, checkstopped, or deconfigured queues
+>    through to guests so we don't risk leaking sensitive leftover data.
+> - Patch 2: Re-filter queues when a guest is attached to avoid passing unreset
+>    queues.
+> - Patch 3: Bound the queue reset verification loop (2s timeout) to avoid
+>    infinite hangs if resets fail to complete (rare or impossible).
+> - Patch 4: Hold a private page reference on unconfirmed resets to satisfy
+>    VFIO DMA unmapping while preventing page reuse/corruption by hardware.
+> - Patch 5: Reject guest requests to mess with interrupts for queues the guest
+>    does not own.
+> - Patch 6: Clear dangling matrix_mdev references and clean up AQIC resources
+>    for filtered queues during adapter/domain unassignment.
+> - Patch 7: Fix resource handling and state tracking for rejected or
+>    non-NORMAL AQIC enable requests.
 > 
-> So it's probably safer to keep floor() and exact() for now? or what does 
-> Viresh have to say about this case?
+> Changelog:
+> v3:
+> - Patch 2: Changed Fixes tags to be more accurate
+> - Patch 3: Refactored apq_reset_check() loop order:
+>      - Check for successful reset completion immediately after TAPQ.
+>      - Check for timeout before re-issuing a ZAPQ on -EAGAIN or deferred resets.
+> - Patch 4:
+>      - Fixed missing parameter to vfio_ap_irq_disable() in
+>        vfio_ap_irq_enable
+>      - vfio_ap_irq_disable() updated to leak nib on unconfirmed reset, this
+>        needed vfio_ap_wait_for_irqclear() to return status.
+>      - A new Fixes tag added to cover new work
+> v2:
+> - Added two new patches. #2, #5
+> - Patch 1: Changed Fixes tags to be more accurate
+> - Patch 4 (v1's #3): Stopped NIB page leaking in a guest initiated path to avoid
+>    potential adversarial guest from causing host memory leaks
 > 
-> [1] https://lore.kernel.org/all/20241129090457.4ibsyulffydnc3ns@vireshk-i7/
+> 
+> Jason J. Herne (7):
+>    s390/vfio-ap: Prevent passing unreset queues
+>    s390/vfio-ap: Re-filter the shadow APCB when a guest is attached
+>    s390/vfio-ap: bound the wait for queue reset verification
+>    s390/vfio-ap: Hold a private NIB page reference when a reset is
+>      unconfirmed
+>    s390/vfio-ap: Reject PQAP(AQIC) for queues filtered from the guest's
+>      APCB
+>    s390/vfio-ap: clear matrix_mdev link for queues not reset on unassign
+>    s390/vfio-ap: Fix resource handling for rejected AQIC enable requests
+> 
+>   drivers/s390/crypto/vfio_ap_ops.c     | 268 ++++++++++++++++++++------
+>   drivers/s390/crypto/vfio_ap_private.h |   2 +
+>   2 files changed, 206 insertions(+), 64 deletions(-)
+> 
 
-To make it easier for everyone to assess the impact of changing 
-assert_single_clk to assert_clk_index in dev_pm_opp_find_freq_ceil(), 
-the following is a modification that does not change 
-dev_pm_opp_find_freq_ceil() but instead directly adapts cpufreq-dt to 
-support multi-clock. The following changes have passed testing in both 
-single-clock and multi-clock cases:
 
-diff --git a/drivers/opp/cpu.c b/drivers/opp/cpu.c
-index 0ea69c5c50016..3070c81fbe6ef 100644
---- a/drivers/opp/cpu.c
-+++ b/drivers/opp/cpu.c
-@@ -57,9 +57,12 @@ int dev_pm_opp_init_cpufreq_table(struct device *dev,
+Jason,
 
-         for (i = 0, rate = 0; i < max_opps; i++, rate++) {
-                 /* find next rate */
--               struct dev_pm_opp *opp __free(put_opp) =
--                       dev_pm_opp_find_freq_ceil(dev, &rate);
-+               struct dev_pm_opp *opp __free(put_opp);
-
-+               if (dev_pm_opp_get_clk_count(dev) > 1)
-+                       opp = dev_pm_opp_find_freq_ceil_indexed(dev, 
-&rate, 0);
-+               else
-+                       opp = dev_pm_opp_find_freq_ceil(dev, &rate);
-                 if (IS_ERR(opp)) {
-                         ret = PTR_ERR(opp);
-                         goto out;
-diff --git a/drivers/opp/of.c b/drivers/opp/of.c
-index c02e20632fa64..60571f59b90c0 100644
---- a/drivers/opp/of.c
-+++ b/drivers/opp/of.c
-@@ -1441,9 +1441,12 @@ _get_dt_power(struct device *dev, unsigned long 
-*uW, unsigned long *kHz)
-         /* Find the right frequency and related OPP */
-         opp_freq = *kHz * 1000;
-
--       struct dev_pm_opp *opp __free(put_opp) =
--               dev_pm_opp_find_freq_ceil(dev, &opp_freq);
-+       struct dev_pm_opp *opp __free(put_opp);
-
-+       if (dev_pm_opp_get_clk_count(dev) > 1)
-+               opp = dev_pm_opp_find_freq_ceil_indexed(dev, &opp_freq, 0);
-+       else
-+               opp = dev_pm_opp_find_freq_ceil(dev, &opp_freq);
-         if (IS_ERR(opp))
-                 return -EINVAL;
-
-@@ -1494,9 +1497,12 @@ int dev_pm_opp_calc_power(struct device *dev, 
-unsigned long *uW,
-
-         Hz = *kHz * 1000;
-
--       struct dev_pm_opp *opp __free(put_opp) =
--               dev_pm_opp_find_freq_ceil(dev, &Hz);
-+       struct dev_pm_opp *opp __free(put_opp);
-
-+       if (dev_pm_opp_get_clk_count(dev) > 1)
-+               opp = dev_pm_opp_find_freq_ceil_indexed(dev, &Hz, 0);
-+       else
-+               opp = dev_pm_opp_find_freq_ceil(dev, &Hz);
-         if (IS_ERR(opp))
-                 return -EINVAL;
-
-@@ -1520,9 +1526,12 @@ static bool _of_has_opp_microwatt_property(struct 
-device *dev)
-         unsigned long freq = 0;
-
-         /* Check if at least one OPP has needed property */
--       struct dev_pm_opp *opp __free(put_opp) =
--               dev_pm_opp_find_freq_ceil(dev, &freq);
-+       struct dev_pm_opp *opp __free(put_opp);
-
-+       if (dev_pm_opp_get_clk_count(dev) > 1)
-+               opp = dev_pm_opp_find_freq_ceil_indexed(dev, &freq, 0);
-+       else
-+               opp = dev_pm_opp_find_freq_ceil(dev, &freq);
-         if (IS_ERR(opp))
-                 return false;
-
--- 
-Best regards,
-Chuan
-
+1,2,5 and 6 seems ok, 3 and 4 need work and 7 depends on 4. Would it
+make sense to pick only those 4 for now?
