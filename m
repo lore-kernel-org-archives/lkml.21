@@ -1,63 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797326777;
-	b=UtTmuhGa5jxanhGks544bQ1gR3HN/T7Tro8L5vypUvdZdCMsoQHj9w9n1A3lkU9oASqn
-	 N/XU1prntWjnQ533LdnuWFfAluHkAysPzXKjRXrIFKOE1UxneQHa3aOLgydTCIOuuY7xT
-	 9Z+vuESHssmtxQ4Et5IGLfzr4jMWxokarWUPR1jedmImoY9YxiI+r+IzLBh5f9lErf9CZ
-	 UeRt/vWND5QFZPof9RHnA6WnDQm317zWjLY7mBMhcfpkYkyP2C351l164S1vH/3kWMZRE
-	 /qDmj/Y2LAkFNqyLLarhINJLTQ1p/h4SwN9zkkoRv9CblluI9xLr2TDOu8C4/mgYjdg==
+	b=NtU1qeazqn0NuwRq5Uw5ixT2LpYsatQm+3ZWOVxI822/ko7kKN8d0orcHhp4mXuv7s73
+	 RAUHxzq3e5PsmgI27n0gSXWYMwzQr42k1YnQs21AsdoLn1S0ovWfV2AEYt2O+Ti5Up+11
+	 5NTXLF2AkL5NHmdB/oSPQNGoe0yelNy1xJunCixScmZbfU2PcAPgqplMFLhjb8m4i/5Hv
+	 3/tdS+euHu78V+yHWp6Zd7X88dzvieInzGh5mnyuFub5JS6myblvaoB9uyXQsp7FBXkKG
+	 VK59Kuy/+1Kv0MsrcrwIm02E97UpzFshZlaLMoS8ddIg4HheLqorX0B2Yym0Qx68thw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797326777;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=S9tiklkGZAmm6w4NLesjUXGKcHD9IgM84QVlc37H1w4=;
-	b=P6Oe63mJte5Cm8w5LxR1dsdZgL4rbXBgFgoA7UgCuLED+3pYFdhv4t6gxZnMQhA/U7uV
-	 wozkezyaqmTWwxnsC2lAa+EThb7kQQD8a0IHJB3OyAMTJ7bMlU209OvRQN9UtT4iA+aau
-	 rfpcW62E96oKNst6UOA4eDq9eadNZlpf7XAOT+NHx6jSfE5I4+tRDSLym4aSlxWe3fU7H
-	 HucYVFKtUFsy/A2YQqmRbsuTR/hxycAj9Ai7AWumycWmrzSTn9+Y6wwZoWcMoDteugSDH
-	 nwXmwlGE4JL4JPoZ2f+ePfrP7omAiNr/+f25/4hHaFgyK9fmajB1eHQ9TFoUVtHpFYA==
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=BgH+iDCIVFicUr1QsaTojvuAasTEX7DHawKJGUprs3I=;
+	b=Mtqk5ablu5KWq6Ay7gTZHhn+XBUL1jzLDe5J3RYtuv9p2IOb5UuCdfLup7LmpfAF+Vxb
+	 8rI+pKN3+n8lHsiVEbizOWR5XteGlwk6xkEXG+BpNiMlDFCLI0WItjBb39whIxURQs7Im
+	 rxNDgQ5sMqgqS6zdGtiL+1lshdqcwasiO8fKwElA7stShk9Kn/PtgD2BpgkZd0HjRdwT/
+	 0M7vGqeyRUJMiDHJBewUrszhIICqM31wQWUMjgc82oo4e+e9MRQgQWptyM5oHr6307K0z
+	 DEStFVQ45LiZygC/c53FvlgTLDSDmFEbwoDWP9ccpO78IxJqdN2nr9M8yNYE05WTv2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcT7c1w5;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=E2n9lkm7;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VykhzHnt;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D978606A33B;
-	Tue, 15 Dec 2026 09:26:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E731606A69C
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:26:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E731606A69C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KcT7c1w5
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0F09D1F00936;
-	Tue, 15 Dec 2026 09:26:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797326777;
-	bh=S9tiklkGZAmm6w4NLesjUXGKcHD9IgM84QVlc37H1w4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=KcT7c1w5dI8wipHrYUbLyX9OKfcsVDB/R6eT/gGvgovaUQa3JCU+Mbn6SBvhv3YWL
-	 Xz4eMszlqtLC1FzwGb0fMOwOvQR74vxn8CqOI1IMDKkQD4Xpy6c95hLIrfZ8vfWaiH
-	 PIIr++QiO6R1SDtmV6VZoBdegqSh16AWAVYVji6lnqX6a7vlalpz1N7eCKfGIAWRou
-	 W1y48muA0gy+gqmVHz7VocfGdBn1iAvt3g/GdpdHFnd05On4j4my1H0vnlz2Y8FXu2
-	 WRpFQioIEKxmIyk8/MZXhSHCk7ZtYSb1eFCLNVLmvvZPXO1YiU4mj2eUiy2eLQzenV
-	 mjqawGXV13I7Q==
-Subject: Re: [PATCH net-next v21 4/4] hinic3: Add ethtool pause param ops
-From: netdev-bot+sashiko@kernel.org
-To: gongfan1@huawei.com
-Cc: wudi234@huawei.com, tengpeisen@huawei.com, netdev@vger.kernel.org,
- davem@davemloft.net, edumazet@google.com, kuba@kernel.org, pabeni@redhat.com,
- horms@kernel.org, andrew+netdev@lunn.ch, ioana.ciornei@nxp.com,
- maxime.chevallier@bootlin.com, mohsin.bashr@gmail.com,
- dimitri.daskalakis1@gmail.com, hramamurthy@google.com,
- larysa.zaremba@intel.com, vadim.fedorenko@linux.dev,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- zhoushuai28@huawei.com, wulike1@huawei.com
-Date: Tue, 15 Dec 2026 09:26:15 +0000
-Message-ID: <179732677557.3136.1888709731342573957@kernel.org>
-In-Reply-To: <374e19dec39adf7cb9674a5bd213bef3c03998c7.1796977631.git.gongfan1@huawei.com>
-References: <374e19dec39adf7cb9674a5bd213bef3c03998c7.1796977631.git.gongfan1@huawei.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=E2n9lkm7;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=VykhzHnt
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF98dvB2932572
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:26:16 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	BgH+iDCIVFicUr1QsaTojvuAasTEX7DHawKJGUprs3I=; b=E2n9lkm7+MYLS4nD
+	q4y9z3N7nUkrl1m5S5pjwglzVBUjL4jMrzO3Tli0vN7N8Z9GiQkmqVorqQnvBbqI
+	MhDkEsEAme4KoV5v9+j38Q/Lq9zOiZpP9wjFcNIFK0eX1O5WBguJ+7YvjX5jFCVP
+	BurYwvXsLX/ZCi46lGiRnlmwhwB0lcM1iZ1SLk/r6q/bcAt6YkgTPbWthWDI5ewd
+	AaQD3ejg2s9BslmpeFJJ2lbMuGu/JaKOXc1O6YNx/WfV5NKTDkpxX6mHCZT//+5z
+	GpOVwDzrLMOagw9EPURdtP/pLkfz2ymwhGOtVSQ0VoYG4wYoFRkHNsQ0kvS28kKS
+	FkIkRA==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjwd51cwx-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:26:16 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-53657d237ddso1286261cf.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 01:26:16 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797326776; x=1797931576; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BgH+iDCIVFicUr1QsaTojvuAasTEX7DHawKJGUprs3I=;
+        b=VykhzHntdCzgBeQUDFkj5zWh/86Yj+aCQn+L0OJdPHJiYdFIo5A+akl3q13zVeBEda
+         l1XQ8GA0tn3A1LKy5J9x1G0kNcPTiw8yYV07TPBcTXUyf5s01exi777tbJ57Q8QrEdhp
+         FGYGS7iMvQiDN6AFigdTsQXg0u7jd+jsySK0uFETtT0XQ8kV4459+gMwTMueTqU3V7VT
+         puwOeZMsL8eB6j457oMMGqnwR2LKPLSCy4fHUUXBLCM5/pxEwHJQcRmKCA9zWsfU2Xva
+         eXJIfIaFls7fy4/qNgCWpf0pPwgsMy+joHeldXxay2U2+KvYiz51ztATVdi02heeH1fq
+         C/Vg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797326776; x=1797931576;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=BgH+iDCIVFicUr1QsaTojvuAasTEX7DHawKJGUprs3I=;
+        b=GRdU8AdH4pPFyFwT3pzBOXIC2H5s32WKJZXa33HLkzhEWuJ0j0PLE9peXz5QKFlKPA
+         Bdpj+/EVWLQI3LvpFjHuFNTytcEmPGKy5GEmN0r2ToaUjV6NZUkwLceCKoQLvAmnS8pg
+         LDCBWoxmgWxolPBx02EEQ7Fe6KOweJPG5dmK6EfbZlnjd8FKF1IyG6lxHwiMYBK/pIY4
+         cAMw9O5IT6klNCPOXEqSk5pxEoQ8v1RSk7l+X1PSN3IciCTDQUT+q83CUek0I2XYdZvN
+         L24l/eRM5uM7NYAwVBNJZEszCs0MIj6gMsHSGI9Vl+k2m3RkDwSEe///DDdVx+hDXp/Z
+         YvVg==
+X-Forwarded-Encrypted: i=1; AL+hErHenjDc8lhDmeOyu6PJTGFg5n+ulVQVIQISGM22/wyLW5aOk8KmYry2cNm2kb6MmP7vbimPW22cv9gAzCg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8XDRlJFrSOKxrcnfNDkOVHXbg9mmIUUC2hJGkIp4M0POM6/SWM
+	tC+E8n1P+neAoMi6BwAFcwXiAwIgUmiTIvRShqgpXm/anZKkQp7uagtBgNFMF+f/zLksiIazPmK
+	3eVP840KYjtEK/GSYWBAE6dQ3HAN6/1a6mWD15RCe2iJqgydZevBwP/l9AvHQLD5r+KU=
+X-Gm-Gg: AZFdTZcQrABFcRXg/wtf3QratYH7NoYtsbgneQPhA8SkqwIIBTtsX8QB1PRCk3ejRWX
+	6Xd5F1QDpCNoOg4Uf2OMglqslVfEDXqqUQY1IXYlQFX6kzNLCEDJZ0EAbtUft5NgeBktlATTDnK
+	XaI4HIGg/UKf6YZ+17sMwShF+D6/pUtc3ZyGFtslk70uBbxKGZo3+wZtWkB57bbWxAAOcnbycvS
+	NeYwMytyIaQCPWP1D7rbTwuCtLG1xHG7wRcWVZ+31Ch7yOKsgWWwbUKre+QUoaOBLcvId5m+4SX
+	6fEKosB47ZBnkrJMXy46ciLcpF51VdFU7aL4d+abJNQ/+/8iqMGW0FmAkt3tkiy5U452+GPY6sg
+	28c3WfY7b0WVVj2Px+a8dITBfGOoPtpd8mBWJJmxS8qKze/Aon3IRAbgrXtQl9Jnjw5K9+rc=
+X-Received: by 2002:a05:622a:a7ce:b0:55e:d23e:834f with SMTP id d75a77b69052e-56030290345mr31895411cf.4.1797326775629;
+        Tue, 15 Dec 2026 01:26:15 -0800 (PST)
+X-Received: by 2002:a05:622a:a7ce:b0:55e:d23e:834f with SMTP id d75a77b69052e-56030290345mr31895041cf.4.1797326775083;
+        Tue, 15 Dec 2026 01:26:15 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783ed40sm36128166b.38.2026.12.15.01.26.12
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 01:26:14 -0800 (PST)
+Message-ID: <8a1293b2-5088-4390-ad2c-7f62f6173f42@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 10:26:12 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,250 +115,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 08/10] arm64: dts: qcom: sdm845-lg-judyln: Enable fuel
+ gauge
+To: david@ixit.cz, Sebastian Reichel <sre@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Lee Jones <lee@kernel.org>,
+        Stephen Boyd <sboyd@kernel.org>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: Richard Acayan <mailingradian@gmail.com>,
+        Alexey Minnekhanov <alexeymin@minlexx.ru>,
+        linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+        mfd@lists.linux.dev, phone-devel@vger.kernel.org
+References: <20261209-qcom-ported-fuel-gauge-v1-0-44e9c345ec53@ixit.cz>
+ <20261209-qcom-ported-fuel-gauge-v1-8-44e9c345ec53@ixit.cz>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261209-qcom-ported-fuel-gauge-v1-8-44e9c345ec53@ixit.cz>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=I9Xw19gg c=1 sm=1 tr=0 ts=6b2107b8 cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=H5PGPPoHJ4rsCDFBmSgA:9 a=QEXdDO2ut3YA:10
+ a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzNyBTYWx0ZWRfXyeMYbycXBasf
+ /zUbHyTIfL//mSeV2a8o+uJQ5GJTv3QF6ohRtFWkMaHP3nj1xOomP9/hXj4p/13oD2XnQAyM87p
+ zM5fMsm4LN5/Qz6SkEWCMAG3Zh18tQ8MvSghMvEMGPziF22b9hrTxuM6tbeZWJ42Y5aAlIS82hr
+ SUyXc62D4Nfu7g8/1DHFcqzgjy4P48NzAjbt6xHLN6UcPw3eWJowm79zUHdlzz9uYsC2FHblPd7
+ tYakgl+yJqPfkcCxWUsVLBf51PsJ05ZbmzDFxsBIC0RQSbE0pKEmZKbTtvMrhXDlsk4QSgpK0Ej
+ GWw6ypHxqg5+mOwYHi4Tvzxra2mkpTcJzgNGcuWPkKOEb39Nzc0vzIH+sxncdng9fVVe8wqFwUY
+ aiMOfKcnCix9VR43uXUG0XIRa2AD5Rqmh862W+ZbS9cTqGq0nrQz01MPwuzThnGYpiO4nNYhONZ
+ odDIJUi3UnJb4W0Y6Yg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzNyBTYWx0ZWRfX4D5KAJkDpcis
+ 7caQF7sSDFBoo+av2252WBGtmJW972ubBqADqM+fHw8GCOzK9E3cs+n65G5LGO31NuoALRX++TQ
+ +Q9aw2+yOZLBsF/2n0T+WFZS4amRJ4s=
+X-Proofpoint-ORIG-GUID: VH9ZwV1iNjP6SRSdq4ehPPX15FWnNmxA
+X-Proofpoint-GUID: VH9ZwV1iNjP6SRSdq4ehPPX15FWnNmxA
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 spamscore=0 adultscore=0 bulkscore=0 clxscore=1015
+ impostorscore=0 priorityscore=1501 suspectscore=0 phishscore=0
+ lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150037
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+On 12/9/26 2:15 AM, David Heidelberg via B4 Relay wrote:
+> From: David Heidelberg <david@ixit.cz>
+> 
+> Enable the PMI8998 fuel gauge on LG G7 ThinQ (judyln) and configure
+> single-charger BATFET current sensing matching the board hardware.
+> 
+> Signed-off-by: David Heidelberg <david@ixit.cz>
+> ---
 
-Critical: 0 · High: 0 · Medium: 4 · Low: 0
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] hinic3_cfg_hw_pause()
-  (drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.c:719-723) now…
-- [Medium] hinic3_get_pauseparam() (hinic3_ethtool.c:823-834) queries
-  firmware successfully, but when the result has auto_neg == 0 it throws…
-- [Medium] The getter and setter use different sources for pause autoneg.
-- [Medium] After the first successful hinic3_set_pauseparam(),
-  nic_cfg.pause_set stays true for good.
-
---
-
-hinic3: Add ethtool pause param ops
-
-This adds .get_pauseparam and .set_pauseparam callbacks to hinic3. They
-cache the last configured pause state in struct hinic3_nic_cfg under a
-new cfg_mutex. The patch also changes hinic3_cfg_hw_pause() to pass
-mailbox errors through and to report a non-zero firmware status as -EIO.
-
-> diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c b/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
-> index 7d877eedb5569..6cfab7096b81b 100644
-> --- a/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
-> +++ b/drivers/net/ethernet/huawei/hinic3/hinic3_ethtool.c
-> @@ -812,6 +812,75 @@ static void hinic3_get_pause_stats(struct net_device *netdev,
-
-[ ... ]
-
-> +static void hinic3_get_pauseparam(struct net_device *netdev,
-> +				  struct ethtool_pauseparam *pause)
-> +{
-> +	struct hinic3_nic_dev *nic_dev = netdev_priv(netdev);
-> +	struct hinic3_nic_pause_config nic_pause = {};
-> +	int err;
-> +
-> +	mutex_lock(&nic_dev->nic_cfg.cfg_mutex);
-> +	err = hinic3_get_pause_info(nic_dev, &nic_pause);
-> +	if (!err) {
-> +		if (nic_dev->nic_cfg.pause_set || !nic_pause.auto_neg) {
-> +			pause->autoneg  = !!nic_dev->nic_cfg.nic_pause.auto_neg;
-> +			pause->rx_pause = nic_dev->nic_cfg.nic_pause.rx_pause;
-> +			pause->tx_pause = nic_dev->nic_cfg.nic_pause.tx_pause;
-
-[Severity: Medium]
-Suppose pause_set is false and firmware reports auto_neg == 0. This branch
-then drops the rx/tx values that hinic3_get_pause_info() just returned and
-reports nic_cfg.nic_pause instead. Is that intended?
-
-The cache is only refreshed in the else branch below and once in
-hinic3_sw_init(). The commit message says the cache stays zeroed if the
-hinic3_sw_init() query fails. Say firmware is at auto_neg=0, rx=1, tx=1.
-Would ethtool -a then keep reporting autoneg off, rx off, tx off?
-Meanwhile hinic3_get_link_pause_settings() reads firmware directly and
-advertises MODE_Pause.
-
-This also affects partial sets, because ethnl_set_pause() starts from the
-getter's output:
-
-net/ethtool/pause.c:ethnl_set_pause() {
-	dev->ethtool_ops->get_pauseparam(dev, &params);
-
-	ethnl_update_bool32(&params.autoneg, tb[ETHTOOL_A_PAUSE_AUTONEG], &mod);
-	ethnl_update_bool32(&params.rx_pause, tb[ETHTOOL_A_PAUSE_RX], &mod);
-	ethnl_update_bool32(&params.tx_pause, tb[ETHTOOL_A_PAUSE_TX], &mod);
-	...
-}
-
-With link autoneg off, "ethtool -A dev rx on" would build {autoneg=0,
-rx=1, tx=0}. hinic3_set_pauseparam() would then write tx_pause=0 to
-firmware, even though tx was never touched.
-
-Doesn't that conflict with the commit message's goal that a partial
-"ethtool -A" does not write a firmware value for the unchanged direction?
-
-This getter logic looks like it came from the hinic driver. There,
-hinic_refresh_nic_cfg() writes the cache back to hardware on link-up.
-hinic3 has nothing like that, so nothing keeps the cache and hardware in
-sync.
-
-[Severity: Medium]
-After the first successful hinic3_set_pauseparam(), pause_set stays true.
->From then on this getter throws away the firmware result and reports the
-cache. Does anything in hinic3 ever write nic_cfg.nic_pause back to
-firmware?
-
-In the hinic driver, link_status_event_handler() calls
-hinic_refresh_nic_cfg() on every link-up:
-
-drivers/net/ethernet/huawei/hinic/hinic_main.c:hinic_refresh_nic_cfg() {
-	...
-	mutex_lock(&nic_cfg->cfg_mutex);
-	if (nic_cfg->pause_set || !port_cap.autoneg_state) {
-		nic_cfg->auto_neg = port_cap.autoneg_state;
-		pause_info.auto_neg = nic_cfg->auto_neg;
-		pause_info.rx_pause = nic_cfg->rx_pause;
-		pause_info.tx_pause = nic_cfg->tx_pause;
-		hinic_set_hw_pause_info(nic_dev->hwdev, &pause_info);
-	}
-	mutex_unlock(&nic_cfg->cfg_mutex);
-}
-
-In hinic3, hinic3_link_status_change() only toggles the carrier. This
-assumes hinic3 firmware behaves like the hinic firmware, which I haven't
-confirmed. If the firmware or MAC reverts the pause configuration after a
-link flap or firmware recovery, would ethtool -a report settings the
-hardware is no longer using?
-
-This path also reports the cached autoneg, not the current state. If link
-autoneg changes after a set, would every partial netlink "ethtool -A" be
-rejected with -EOPNOTSUPP by the link_autoneg check in
-hinic3_set_pauseparam()?
-
-> +		} else {
-> +			nic_dev->nic_cfg.nic_pause = nic_pause;
-> +			pause->autoneg  = !!nic_pause.auto_neg;
-> +			pause->rx_pause = nic_pause.rx_pause;
-> +			pause->tx_pause = nic_pause.tx_pause;
-> +		}
-
-[ ... ]
-
-> +static int hinic3_set_pauseparam(struct net_device *netdev,
-> +				 struct ethtool_pauseparam *pause)
-> +{
-
-[ ... ]
-
-> +	err = hinic3_get_port_info(nic_dev->hwdev, &port_info);
-> +	if (err)
-> +		goto out_unlock;
-> +
-> +	link_autoneg = port_info.autoneg_state == PORT_CFG_AN_ON;
-> +	/* Pause autoneg follows the link autoneg state.  Reject an
-> +	 * explicit mismatch instead of silently ignoring it.
-> +	 */
-> +	if (!!pause->autoneg != link_autoneg) {
-> +		err = -EOPNOTSUPP;
-> +		goto out_unlock;
-> +	}
-
-[Severity: Medium]
-The getter takes autoneg from the L2NIC pause config. That is either the
-firmware auto_neg from L2NIC_CMD_CFG_PAUSE_INFO or the cached
-nic_cfg.nic_pause.auto_neg. This check compares against
-port_info.autoneg_state from MAG_CMD_GET_PORT_INFO instead. Can these two
-sources disagree?
-
-Both ethnl_set_pause() and the GPAUSE/SPAUSE ioctl sequence fill
-unspecified fields from the getter's output. If the sources disagree,
-"ethtool -A dev rx off" would fail with -EOPNOTSUPP even though autoneg
-was never asked to change. That rejection would not be an explicit
-mismatch, which is what the comment above describes.
-
-There are two ways this could happen:
-
-- Before any set, firmware pause auto_neg differs from the link an_en.
-  The hinic driver syncs these explicitly in hinic_refresh_nic_cfg().
-- After a set, link autoneg changes while the getter keeps reporting the
-  cached autoneg because pause_set is true.
-
-> +
-> +	nic_pause.auto_neg = link_autoneg;
-> +	err = hinic3_set_pause_info(nic_dev, &nic_pause);
-
-[ ... ]
-
-> diff --git a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.c b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.c
-> index e4a3fa6fb8db4..27ee7eee25619 100644
-> --- a/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.c
-> +++ b/drivers/net/ethernet/huawei/hinic3/hinic3_nic_cfg.c
-> @@ -716,11 +716,17 @@ static int hinic3_cfg_hw_pause(struct hinic3_hwdev *hwdev, u8 opcode,
->  	err = hinic3_send_mbox_to_mgmt(hwdev, MGMT_MOD_L2NIC,
->  				       L2NIC_CMD_CFG_PAUSE_INFO, &msg_params);
->  
-> -	if (err || pause_info.msg_head.status) {
-> +	if (err) {
->  		dev_err(hwdev->dev, "Failed to %s pause info, err: %d, status: 0x%x\n",
->  			opcode == MGMT_MSG_CMD_OP_SET ? "set" : "get",
->  			err, pause_info.msg_head.status);
-> -		return -EFAULT;
-> +		return err;
-
-[Severity: Medium]
-Can err be positive here? hinic3_send_mbox_to_mgmt() does this:
-
-drivers/net/ethernet/huawei/hinic3/hinic3_mbox.c:hinic3_send_mbox_to_mgmt() {
-	...
-	if (msg_desc->msg_info.status) {
-		err = msg_desc->msg_info.status;
-		goto err_send;
-	}
-	...
-}
-
-Here status is the u8 STATUS field from the firmware mailbox header. The
-old code turned this into -EFAULT. Now the positive value is passed
-through to callers.
-
-In hinic3_set_pauseparam(), a positive err skips the cache update and is
-returned to ethnl_set_pause(), which does:
-
-	ret = dev->ethtool_ops->set_pauseparam(dev, &params);
-	return ret < 0 ? ret : 1;
-
-Would a firmware rejection then be reported to userspace as success, along
-with a pause notification?
-
-The existing call chain is also affected:
-
-hinic3_get_link_ksettings()
-  hinic3_get_link_settings()
-    hinic3_get_link_pause_settings()
-
-hinic3_get_link_ksettings() returns early on a non-zero err, before it
-copies the link modes and fills base->autoneg/speed/duplex/port. The
-ethtool core only treats negative returns as failure. Would "ethtool dev"
-then get zeroed link settings with a success status?
-
-The commit message says "Mailbox errors are propagated and a non-zero
-firmware status is reported as -EIO". Only msg_head.status is converted,
-though.
-
-Would "return err < 0 ? err : -EIO;" here, or mapping a positive status to
-a negative errno inside hinic3_send_mbox_to_mgmt(), match that
-description?
-
-> +	}
-> +	if (pause_info.msg_head.status) {
-> +		dev_err(hwdev->dev, "Failed to %s pause info, err: %d, status: 0x%x\n",
-> +			opcode == MGMT_MSG_CMD_OP_SET ? "set" : "get",
-> +			err, pause_info.msg_head.status);
-> +		return -EIO;
->  	}
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/cover.1796977631.git.gongfan1%40huawei.com
+Konrad
