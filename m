@@ -1,47 +1,84 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344414;
-	b=hoE0ivDKa1z9v3W+JZmDW1gqQdPDJTX1Q2fFl8SWese3isr8Jc0v7QDXRLO/9T7uXeqZ
-	 v7vc2bELOBoM4s49o++KhMSQRnNe84PKhVdtmm8Inq/HqkBMKmE+Pdh6qfuON5QAo+uXF
-	 RYdCNHIq+Q4j3EvluQUXsQWxH5oJVzwRzPE2Dbs3tJQsxYGEDDPmu6r6Fpy+JHluottA7
-	 qqJpRhBig3QJJEceHwY673fpyWQvBwObI9vw8ye2iDcAhE++wCwUV/iBdjmdGfPryptdl
-	 Fu6hTE/ZrYB8jNCjk47k+GKgGxKxrbcGl7462gyP+rGVab0M93kGli6c4IXm2Ojkt2w==
+	t=1797344416;
+	b=cRrI2MfL+2y+bzoFTl3GEZW/LlH5BvUkZH7krYsxgIisqpcATdNsKaLCbHqEZ8g9R04J
+	 9+cp2TLpZ74KKfpijD4WCTjnx5VSFG/6jWWDvI7+Rm3bEddaKofFrWnlRTF+vS/Bn+gzh
+	 FD0vV18m/SLkSRzFGXNwQ8PaosUMG8wx2mgsSMvFEgpxtvDURo4AZk2Ji+DZKWi3RUEYJ
+	 o2IscqCWT+LRRhF3d25Bzm1ve5tEuEByS5ecRUJ9pL/3UsASxhBjaDVT+0oyrI1hdKfCV
+	 GviH9g+rpf661uUDwQcfD9lLZ75RObqv38o6XneWBVXNmcmqznx5K+zTCe7GQyeWEew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344414;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vh9nv2wJYzh67oVUUp4lhGq2F4F7rNfXlLbscy+943U=;
-	b=4WQ86A7mEpxRPZqAtFW7YBT+dEQdiC/Jxlunzyivx/LK60g3ZstR17x07743QXvNEmfS
-	 BsB1LP+lEPjdKNpEM3s7qsAXbo/6TFtbYsb/4FKAQyFASBZ8a/gdI+dJ86F5NXfpQMMnP
-	 FL6lt0dtnaeOOZFFj5nFKZBAa5XutIolJUkOE5xlEepYgecOpje1gFqMiigh0W0qG9nVP
-	 sVM0UQQ3x4/45VqyjcGDfdFVTlEm41h72GsKdIJDYMDl5OxiXMMpLDHykZlU5fdP6pizL
-	 rvNGy/VbYBLtzqEDlo1nXS44SdVwJE80pBGUtuFJtjRFok2rOQpuEIN9MN9jPHK7RHg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344416;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=qWPgx2Gf4bgNEigs12GLMj0c05EGYN0t0XGDnrU7gWQ=;
+	b=xdlme7dIsA8+TVlACgYHetRiWSDysR3I65bZ6iI3XWNUkpN8Cw574bgCZr4OwGzCuWfI
+	 3eZLDOYacwDxCH5WHG+DOwMxo7V93NQnjmWoG/gRlezNb/i0pm0pXXzRxnqKXg6/XPHFC
+	 UBjUU6mJGW7iFGFnihGCSH61LIi3gm17Ddl9tnNSmnOfcpCuP88CeXEDYpOjfvcdFDmW8
+	 t9hMWBztP6fi0RPqpAiUYCXxAaP+xA7FVgT348PIywk1sStRDVePsGzJfNxHo+sN7m5OW
+	 yVJWFG0st+h5LTbh+PZo+hB0rR8aKqnL7+yI9Mc/mBzo4XxmgPsztH8kLYbU3DCTuWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGKbiGZy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="k0whi/dP";
+	arc=none smtp.remote-ip=95.215.58.34
+Received: from mta1.migadu.com (out-34.mta1.migadu.com [95.215.58.34])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20583606A31D;
-	Tue, 15 Dec 2026 14:20:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5942E606A332
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:20:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5942E606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGKbiGZy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE1841F00936;
-	Tue, 15 Dec 2026 14:20:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797344413;
-	bh=vh9nv2wJYzh67oVUUp4lhGq2F4F7rNfXlLbscy+943U=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=fGKbiGZycy8N31nSeX5bccNc5OqtifVjvGdNxnQdGeSYB5uByN0Xli7opxPj8z5Rp
-	 +pdLj/wFhPfSRjUrUT8jgBMmSgQBwM0VjYPRgMuJriuXfdjl4XAMmbb6wAmFob4yML
-	 eFAOsw2La4KjnHiZCPzs4+hkvTK3Q0s75Sd6FrXVZADTkteQ1j50lTBbGDm/fr41Bo
-	 ubjnrGnSxCIeAu+hT9tvnq+6d5A8ZLEsT/w2W5JhihA47fWKu4DvK5zDg3jnReB9lw
-	 e8dLJcI24GUQVyyralNB2Et+gw9jpIjjj4g5BL57D355M3XIWP2MlpZIfNOdfT+5sc
-	 +GNA+2DI0bJkg==
-Message-ID: <cb69c56e-552c-4318-8be9-ab00ad1e423d@kernel.org>
-Date: Tue, 15 Dec 2026 15:20:10 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=k0whi/dP
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=AvDiZ3K2LU6Pet1mCsPzQ1TZsi6SGfywX9zVCpk3ZkA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797344413; v=1; x=1797949213;
+ b=k0whi/dPsdu/w35TTcDBy+grhUIXylGe9t4qiMwOkA0hHGVT4gBPNYApRrAJznwx4uERZQtr
+ zTHRUqxL2izxG4hSCGkzwvJX3Qno6gobKthxbvQBtaPHzXWWenjr2fqEbNOV6I3QfNKCu6m3Sca
+ HxUw70FNCm6C3dPbNN10/vkY=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 09d49f29ef4410eb;
+	Tue, 15 Dec 2026 14:20:08 +0000
+X-Mizu-Trace-ID: 09d49f29ef4410eb
+X-Migadu-Flow: FLOW_OUT
+From: George Guo <dongtai.guo@linux.dev>
+To: chenhuacai@kernel.org,
+	jpoimboe@kernel.org,
+	peterz@infradead.org,
+	jikos@kernel.org,
+	mbenes@suse.cz,
+	pmladek@suse.com,
+	joe.lawrence@redhat.com,
+	song@kernel.org
+Cc: kernel@xen0n.name,
+	puranjay@kernel.org,
+	rostedt@goodmis.org,
+	ardb@kernel.org,
+	nathan@kernel.org,
+	nick.desaulniers+lkml@gmail.com,
+	yangtiezhu@loongson.cn,
+	jiaxun.yang@flygoat.com,
+	wangrui@loongson.cn,
+	liukexin@kylinos.cn,
+	guodongtai@kylinos.cn,
+	xry111@xry111.site,
+	wangyuli@aosc.io,
+	loongarch@lists.linux.dev,
+	live-patching@vger.kernel.org,
+	llvm@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v5 04/19] objtool/klp: Fold LoongArch paired ADD/SUB relocations into PCREL
+Date: Tue, 15 Dec 2026 06:19:01 -0800
+Message-ID: <20261215141916.16384-5-dongtai.guo@linux.dev>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261215141916.16384-1-dongtai.guo@linux.dev>
+References: <20261215141916.16384-1-dongtai.guo@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,54 +88,177 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: Missing signoff in the mediatek tree
-To: Mark Brown <broonie@kernel.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>, linux-kernel@vger.kernel.org,
- linux-next@vger.kernel.org
-References: <avw2yoxCfKfHK9Hv@sirena.org.uk>
- <a7337b3d-2621-4c68-b165-904f7b88e4dd@kernel.org>
- <4388067b-a139-4893-b5b6-e4604404d66e@sirena.org.uk>
- <5cb58689-7317-4e8b-8b0f-66f10ef4ce7a@sirena.org.uk>
- <a8c2b438-e07b-43e4-a215-8ba55e887f4f@sirena.org.uk>
- <cf7b3009-34dc-479a-b959-d80488810746@sirena.org.uk>
- <042ed13e-195e-4452-87a2-04f93ad5b10b@kernel.org>
- <c6d364f5-c9da-4a48-a45b-9bb98e512b74@sirena.org.uk>
-From: AngeloGioacchino Del Regno <angelogioacchino.delregno@kernel.org>
-Content-Language: en-US
-In-Reply-To: <c6d364f5-c9da-4a48-a45b-9bb98e512b74@sirena.org.uk>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/15/26 12:22, Mark Brown wrote:
-> On Tue, Dec 15, 2026 at 10:16:16AM +0100, AngeloGioacchino Del Regno wrote:
->> On 12/14/26 20:25, Mark Brown wrote:
-> 
->>> Still there.
-> 
->> I remember sending a new pull request as soon as I saw your message about this.
-> 
->> https://git.kernel.org/pub/scm/linux/kernel/git/mediatek/linux.git/log/?h=mtk-clk-for-v7.5-v2
-> 
->> ...and Brian did pick it up: https://lore.kernel.org/all/axGV3Ed_D_VnzDbs@x1g10/
-> 
->> Not sure what's going on here?
-> 
-> These commits are in the mediatek tree not the clock tree, have you
-> updated the mediatek tree?
+From: George Guo <guodongtai@kylinos.cn>
 
-Wow. I just realized.
+On LoongArch, the "key - ." field of a __jump_table entry can come out
+as two relocations at the same offset, R_LARCH_ADD64 plus
+R_LARCH_SUB64.  clang's integrated assembler emits this pair when the
+key symbol is not defined in the same translation unit (for example
+__tracepoint_netif_rx); GAS, and clang for locally-defined keys,
+produce a single R_LARCH_64_PCREL instead, which is why GCC builds do
+not hit this.  objtool's elf_create_reloc() allows only one relocation
+per offset, so cloning such an entry fails with:
 
-No, I didn't update the mediatek tree, so yes I'm now sure of what's going on here.
+  vmlinux.o: error: objtool: __jump_table_23683+0x8: duplicate reloc
 
-And I also just realized that my brain is short circuiting, and that I should
-probably take some days off to rest a bit.
+When the SUB half points at the relocation's own position (the
+"sym - ." pattern), the pair means the same thing as one PC-relative
+relocation.  Add arch_normalize_paired_reloc() which rewrites the ADD
+half to R_LARCH_32_PCREL/R_LARCH_64_PCREL and skips the SUB half.  The
+LoongArch module loader supports both forms.
 
-I'm extremely sorry about that; I just forcepushed the for-next branch on the
-mediatek tree, that will fix it.
+Reported-by: Joe Lawrence <joe.lawrence@redhat.com>
+Signed-off-by: George Guo <guodongtai@kylinos.cn>
+---
+ tools/objtool/arch/loongarch/decode.c         | 62 +++++++++++++++++++
+ .../objtool/arch/loongarch/include/arch/elf.h | 18 ++++++
+ tools/objtool/klp-diff.c                      | 13 ++++
+ 3 files changed, 93 insertions(+)
 
-To gitolite.kernel.org:pub/scm/linux/kernel/git/mediatek/linux
-  + 40df324735f1...50bd86fad1ac for-next -> for-next (forced update)
+diff --git a/tools/objtool/arch/loongarch/decode.c b/tools/objtool/arch/loongarch/decode.c
+index bde8c7f54a2f..e2cdc6f2637d 100644
+--- a/tools/objtool/arch/loongarch/decode.c
++++ b/tools/objtool/arch/loongarch/decode.c
+@@ -34,6 +34,68 @@ s64 arch_insn_adjusted_addend(struct instruction *insn, struct reloc *reloc)
+ 	return reloc_addend(reloc);
+ }
+ 
++/*
++ * A cross-section difference like the "key - ." field of a __jump_table
++ * entry may come out as a paired R_LARCH_ADD plus R_LARCH_SUB relocation
++ * at the same offset: clang's integrated assembler does this when the
++ * symbol is not defined in the same translation unit (GAS, and clang for
++ * locally-defined symbols, emit a single PCREL instead).  objtool allows
++ * only one relocation per offset, so the pair breaks cloning.
++ *
++ * When the SUB half points at the reloc's own position ("sym - ."), the
++ * pair means the same as a single PC-relative relocation, which the
++ * module loader also supports: rewrite the ADD half to R_LARCH_*_PCREL
++ * and tell the caller to skip the SUB half.
++ *
++ * Return 1 to skip the reloc, 0 to proceed, -1 on error.
++ */
++int arch_normalize_paired_reloc(struct elf *elf, struct reloc *reloc)
++{
++	struct section *rsec = reloc->sec;
++	unsigned int sub_type, pcrel_type;
++	struct reloc *sub, *add;
++
++	switch (reloc_type(reloc)) {
++	case R_LARCH_ADD32:
++		sub_type = R_LARCH_SUB32;
++		pcrel_type = R_LARCH_32_PCREL;
++		break;
++	case R_LARCH_ADD64:
++		sub_type = R_LARCH_SUB64;
++		pcrel_type = R_LARCH_64_PCREL;
++		break;
++	case R_LARCH_SUB32:
++	case R_LARCH_SUB64:
++		/*
++		 * Skip only if the paired ADD (the preceding reloc) has
++		 * been rewritten to PCREL; otherwise leave the pair
++		 * intact so a failed conversion stays loud.
++		 */
++		add = reloc_idx(reloc) ? reloc - 1 : NULL;
++		if (add && reloc_offset(add) == reloc_offset(reloc) &&
++		    (reloc_type(add) == R_LARCH_32_PCREL ||
++		     reloc_type(add) == R_LARCH_64_PCREL))
++			return 1;
++		return 0;
++	default:
++		return 0;
++	}
++
++	/* The paired SUB reloc immediately follows the ADD */
++	sub = rsec_next_reloc(rsec, reloc);
++	if (!sub || reloc_offset(sub) != reloc_offset(reloc) ||
++	    reloc_type(sub) != sub_type)
++		return 0;
++
++	/* Only a "sym - ." difference is PC-relative */
++	if (sub->sym->sec != rsec->base ||
++	    sub->sym->offset + reloc_addend(sub) != reloc_offset(sub))
++		return 0;
++
++	set_reloc_type(elf, reloc, pcrel_type);
++	return 0;
++}
++
+ bool arch_pc_relative_reloc(struct reloc *reloc)
+ {
+ 	return false;
+diff --git a/tools/objtool/arch/loongarch/include/arch/elf.h b/tools/objtool/arch/loongarch/include/arch/elf.h
+index ec79062c9554..0103f27fccfc 100644
+--- a/tools/objtool/arch/loongarch/include/arch/elf.h
++++ b/tools/objtool/arch/loongarch/include/arch/elf.h
+@@ -15,6 +15,18 @@
+ #ifndef R_LARCH_64
+ #define R_LARCH_64		2
+ #endif
++#ifndef R_LARCH_ADD32
++#define R_LARCH_ADD32		50
++#endif
++#ifndef R_LARCH_ADD64
++#define R_LARCH_ADD64		51
++#endif
++#ifndef R_LARCH_SUB32
++#define R_LARCH_SUB32		55
++#endif
++#ifndef R_LARCH_SUB64
++#define R_LARCH_SUB64		56
++#endif
+ #ifndef R_LARCH_32_PCREL
+ #define R_LARCH_32_PCREL	99
+ #endif
+@@ -34,4 +46,10 @@
+ #define R_TEXT32		R_LARCH_32_PCREL
+ #define R_TEXT64		R_LARCH_32_PCREL
+ 
++#define ARCH_HAS_PAIRED_RELOCS	1
++
++struct elf;
++struct reloc;
++int arch_normalize_paired_reloc(struct elf *elf, struct reloc *reloc);
++
+ #endif /* _OBJTOOL_ARCH_ELF_H */
+diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
+index c8efe4128fd5..38beb2ff47fe 100644
+--- a/tools/objtool/klp-diff.c
++++ b/tools/objtool/klp-diff.c
+@@ -1563,6 +1563,13 @@ static bool is_uncorrelated_section(struct section *sec)
+ 	       strstarts(sec->name, ".data..Lanon.");		/* Clang */
+ }
+ 
++#ifndef ARCH_HAS_PAIRED_RELOCS
++static inline int arch_normalize_paired_reloc(struct elf *elf, struct reloc *reloc)
++{
++	return 0;
++}
++#endif
++
+ /*
+  * Convert a relocation symbol reference to the needed format: either a section
+  * symbol or the underlying symbol itself.  Return -1 error, 0 success, 1 skip.
+@@ -1570,10 +1577,16 @@ static bool is_uncorrelated_section(struct section *sec)
+ static int convert_reloc_sym(struct elf *elf, struct reloc *reloc)
+ {
+ 	struct section *sec = reloc->sym->sec;
++	int ret;
+ 
+ 	if (reloc_type(reloc) == R_NONE)
+ 		return 1;
+ 
++	/* Fold paired ADD/SUB relocs (LoongArch) into a single PCREL */
++	ret = arch_normalize_paired_reloc(elf, reloc);
++	if (ret)
++		return ret;
++
+ 	if (is_uncorrelated_section(sec))
+ 		return convert_reloc_sym_to_secsym(elf, reloc);
+ 
+-- 
+2.53.0
 
-Thanks,
-Angelo
