@@ -1,45 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.177
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354191;
-	b=JBr6lNtbNZK0GYGy81tPoVIOjidJgnydmspn8wVwrDVO4Tj3NRGmGDvxWtoNyn0UFGSQ
-	 l7jo41++X43s/bD3SYOy5/55gSFMQTR5ASwxkDYCNshi2tce9bVtrlzP+eNYK8/nUt0l6
-	 FSrfIkKZROhYhXlX0R2kGwJ72Zx+MN98PXX409DiXRGq5aqUNVvjndVeqrg8bsK3YpwGr
-	 rrejitjAXcQh3mod4S8R7cFlBIADUM7AkNGRyNdvY92ausexdEziBX/wpzM9H+N7LKfPO
-	 HlEMcGG8++18MdERNZvO6LuOf5fdZRIEkHRC+24/5BW8IX3YkwHCXPVRhE8OSh+Nu0w==
+	t=1797354266;
+	b=wiF/huNblNTo7fMAkvlKBUv+yxP+wCwDDGA71Cy3B1YnjHzjDxrFW7tNFUELEJXHPmfk
+	 otNvIb1Z53CPgrk54DyrGO8PkBN9pesB/smRpXKgOL9zs2iRvf63lypf3VHzEqzZJalMB
+	 ENcSip3PeZsJUClqvoWTt89z3C5YXbtjZ5QXDm0DiKJBUXI7+8gTemoN160GNd2tCbJoI
+	 scBOMJ4Op3ZBKJRMpBsgaWmhSz5DSQ5MWHPnjIx05PU8459fe2myHzICPVRzhgpzTyzLw
+	 74G6hfNtooENFOBXKhb3FZ8Ar6U+TLad3fllX/zlynyfjPfzRW+FOMpXhR8vEat9CEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354191;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=j9UOCmJVE5E6WbBxsNf+CQf3IamBzPvSh+pGwSGP2/g=;
-	b=iBE1qHmMXOzPVBXhO2vRD7DgeMcBHWK1f2xqRacLBFvcGX5ay1aZhH+ZR/RGz9kf2NMT
-	 1XqOfDaVrhn/wYtkeqC6lUH0KOest8iF3tRmW6HTpjZnZ1YYglNKvpfjSTt0eu1nZI9Qv
-	 V7bU9wwIap8j7tmJJIILq+uzPZYnOItxbBHLVcfO+kbsx6Jp+Ly1PSypEbdHrTMM3uhRH
-	 1cWMeAz5LlI8UBHD6zXxq5ngfE9Nt5gFQIqnuAnXwxN6u+33JMHRSypnIB0L5VpRWZwkc
-	 OZ/g2kC5AAQR7R8Qn8BP3aL6dW5jCLNnDxGUlSYd8TWifKSZ6pkZE6SvcvKmDXkuiew==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354266;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=+GoCF0XKVUKOoROktKPwtPEvT+5mgQm2Ucd7UECcddY=;
+	b=MrQF/xomzEeO1DJUtmUSToFk29o/HOjlaVswSXgHXjYg+diL2fweXtxUUwwqbbxH/N2U
+	 P5KjqpPGxkNDamPXdKMA2Pkfyva3BDJz7Pom2MF471iE985GoMFn9ABSKpHJ88qTbglv3
+	 7UFF95c8XyZdyF/TA3k7ffuvEzR6mU/7WeyOCBUvCtaNwmBVOcVv0mZotlq9OFUMpZUTG
+	 RdZOuWzL5+/vgRdUnTlq6Kjc6MeQR/ckIddxHzJzS/g5WFOBoRv93M6Tby9TkU3TxbAk/
+	 HQlcOUBhB4i+BVcW7qtMnLQX+llx1XAO8V53YvXvFFOle/s+V8K0HUX+CdSRfBjVbZw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqIgq+3o;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="n9/0eiuG";
+	arc=none smtp.remote-ip=74.125.82.177
+Received: from mail-dy1-f177.google.com (mail-dy1-f177.google.com [74.125.82.177])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98E7F606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:03:11 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2B0C606A322
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:04:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2B0C606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kqIgq+3o
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5ED781F00936;
-	Tue, 15 Dec 2026 17:03:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797354191;
-	bh=j9UOCmJVE5E6WbBxsNf+CQf3IamBzPvSh+pGwSGP2/g=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=kqIgq+3ogz1Tl67EY09Abrcgo9zRUVr/IwVpJOWSXdsXcBITvo7ihzhNOQSPZjbwz
-	 Ujz+vk+b8fKN3ilvCqjq2pFFvg/Lh9mjeJ0BcXgfAxj/GwnTT+Qc/J8xz4l9Q1WUNc
-	 OFds4stWWXln+GFnU0wZS8qXZfL1XYgM7jq6oMQ4xCbaKxqDtiNHbN2C1uxtWW32B0
-	 ztgeL6vYJVDbaEri4E/qLL3Ypgp6JP1qBYE1vYBZCJ5YMCQJPnm60OsnvJTsTJbATi
-	 rFIW+3O3KG+S9ZIfoJb6sSYdi07l9UXcKqBYpj+0NA50QnCSAUIclpDkkO7u9ffRmt
-	 DHcDRMUzk72WQ==
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=n9/0eiuG
+Received: by mail-dy1-f177.google.com with SMTP id 5a478bee46e88-38a2dca7d39so1544256eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:04:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797354265; x=1797959065; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+GoCF0XKVUKOoROktKPwtPEvT+5mgQm2Ucd7UECcddY=;
+        b=n9/0eiuGvmMF5yEw9N6mIzBet8/hBwCyLcYlJ4m17+pL749U2AcrgvIfo4u/7q5VoC
+         nIzTXVqTQXcW22EvIavGzy5YOJTrZy18myO9JsonxeTn+akMAK5Ij+UWq5j5fXOyKTvO
+         Bvz9VJLO8kf50yfLj4dLsv/LKzrVUXgrqcLU4xRBhV1eKFW4LzpkyaeQwQHyxeePV7uT
+         9OUd429QLskU/l0qhuHgFwIqCBepXeD+RlknXILbkrk4Ks6hVHFk7O7EaH9FcLFhvSFB
+         Ll+kKVFYUU5Bw6YSLj7HmBZOfd2onGOqcPX7ego9bgoT/lvemi6FMwGuxjBT1kGnDdVp
+         STqQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797354265; x=1797959065;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=+GoCF0XKVUKOoROktKPwtPEvT+5mgQm2Ucd7UECcddY=;
+        b=dI9LDtkoy6HwHI3lVwXnmR915vwrQ+smuSfa5bN2Ub+aCqMKUUS/Qz1Gb2O5kAKyjB
+         7B/WotFfwB4k7jc74EJD1FwBLPpobQ1cwLw1Stu/QTvLFyO7OVlqzBeiVMQw0elYV1jN
+         H520FO2ybKxgTJEkl+9FJ7qd6ZRTOmbDiPLlywcAZG/DpzxIN5sPvQKaqrrGtLKT2EmD
+         zCtjmprb+Hv18gbHSwgAg10df24VLCM2RjbXWNuilNu0ngMl1Xw31tmFWwVXd3DppSkG
+         VhchOxUYPoShjPuJJhOdRQuXdd9jG7ktPdacVo+hh+MN8sIiiYj5BK6B78y9EhnEMO3g
+         vKLw==
+X-Forwarded-Encrypted: i=1; AL+hErEndoz/btXe58I69j0GAIZoFf/4L6mRnoNO2qc1DuY7RK6EiQKYfnDbgKWN2/ccte/Seaf/5cfR8zZSfqY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFm4A6w910sO/cAZnMIycXuN20wRxplmBom6hlxVh1lcMtg4byq
+	D+k/eRjb6/U8m16xFuQd3gQTu5s9W8BOTC5oRd0mnex2lYXVBDJTVGdr
+X-Gm-Gg: AZFdTZfosILN+cLJKckfkjp5V/4pGX1nkv/pVbKVdpKxQkXmX/086NVWJSdPvHQ+twx
+	ifi0PPZDObJlTzMRD+h1WE4Ih8FP6HOTMYLY3K73GWUDD4pfkz4TZVELoEKWNnW5S+eKpYdwhgV
+	xudn2fkVJ9aZrERwBSjeSHG2PSAQw/AfyfI/MMdgVzyyGfspbgsWRbySg4eE5AUTVNkA2zybj+4
+	bSFOADEm3YQjll/C/dvNblGBYa4kNWXDgT2D7HZETCRhhbRSy8/jky1kvBt7v66WvyGRGW8awB6
+	pOqq+HcA9S1VuCvJ+DIX3v1XNzsQMH3ReAGduD0FeUJy2p0lW/QCFwZvdun/GjyWZYIC/L1Dooc
+	T3/6mmEbv5FwWrs3s0lwhPO/cg3TxV2gwl+G1e+yZJhTPEC/dI4HhBJc3ftkDSoAhd4PlTK+HMB
+	+CeJv63ZamFB8xpE0xnpiBxiQYiQxLzSFAikLCTSyfUa44ynhU54Oz/WbGmkhAAs3e38TvM97zK
+	d//sPEY7GYE7NA0PFsyAQEY1vpeSTgHigF/xX81eQDOtq5z7kKFRf/EhBWsfRnp7rFjU+azkV6j
+	4MonmUQff6K8b2HH4BSEaMh9ipmlZ+czBuFrw/SPG0bM6DBePCsdYXs+rAsefttZC/RG7o+iQB9
+	Tej6uveZONgMnI4IZcGFF
+X-Received: by 2002:a05:7300:b599:b0:387:474a:c46c with SMTP id 5a478bee46e88-389fc92dc25mr12616651eec.12.1797354264756;
+        Tue, 15 Dec 2026 09:04:24 -0800 (PST)
+Received: from localhost.localdomain ([96.44.128.241])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a4d8e370csm2430984eec.24.2026.12.15.09.04.22
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 09:04:23 -0800 (PST)
+From: Weihong Guan <weihong.guan@gmail.com>
+To: Jun Yan <jerrysteve1101@gmail.com>
+Cc: Weihong Guan <weihong.guan@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Lee Jones <lee@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	mfd@lists.linux.dev,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 5/8] regulator: bq257xx: Add SC8886/SC8886S OTG voltage range support
+Date: Tue, 15 Dec 2026 17:04:03 +0000
+Message-ID: <20261215170405.2073856-1-weihong.guan@gmail.com>
+X-Mailer: git-send-email 2.47.3
+In-Reply-To: <4ee1cd44-2ecf-4ebf-ba65-61ecfc3f5d0c@sirena.org.uk>
+References: <20261215141210.617139-1-jerrysteve1101@gmail.com> <20261215141210.617139-6-jerrysteve1101@gmail.com> <20261215161023.2055073-3-weihong.guan@gmail.com> <4ee1cd44-2ecf-4ebf-ba65-61ecfc3f5d0c@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,41 +108,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH] regulator: core: report suspend states correctly
-From: Mark Brown <broonie@kernel.org>
-To: Chaosheng Qu <quchaosheng000406@163.com>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <1797343273.110868.107083561148464@gmail.com>
-References: <1797343273.110868.107083561148464@gmail.com>
-Date: Tue, 15 Dec 2026 17:03:06 +0000
-Message-Id: <179735418677.5619.1602464399834261161.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=690; i=broonie@kernel.org;
- h=from:subject:message-id; bh=YAi5EAEDYnA5cZRvuQVxwgj+V19IhEWmznHYKoWe878=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVi05HveQPiFshGlS2g0VU+qTIrbNK7FKlKrnHZK1vf
- LD5fl+wo5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABMpMWVkuH9UM/xoWca6E6Wh
- dy6tUuY7eC3oy0W/52p1D01evmNT/s7I0D1f4sfbA/JTz72usA2v0xeLNwsQzJax0Fwk2L2nni+
- MFQA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: 8bit
 
-> suspend_mem_state, suspend_disk_state and suspend_standby_state are
-> printed with regulator_print_state(), which interprets its argument as
-> the regulator's on/off state.  The suspend state values are not that:
-> DO_NOTHING_IN_SUSPEND is 0, DISABLE_IN_SUSPEND is 1 and
-> ENABLE_IN_SUSPEND is 2, so a "do nothing" suspend configuration is
-> reported as "disabled" and a disabled one as "enabled".
+On Tue, Dec 15, 2026 at 10:12:06PM +0800, Jun Yan wrote:
+> +	if (option3 & SC8886_OTG_RANGE_LOW)
+> +		return field * SC8886_OTG_VOLT_STEP_UV;
+> +
+> +	return SC8886_OTG_VOLT_OFFSET_UV +
+> +	       field * SC8886_OTG_VOLT_STEP_UV;
 
-> +static ssize_t regulator_print_suspend_state(char *buf, int state)
-> +{
-> +	switch (state) {
-> +	case ENABLE_IN_SUSPEND:
-> +		return sprintf(buf, "enabled\n");
+Hi Jun,
 
-It would be better to use sysfs_emit(), that's more modern and robust.
+On the SC8886 here (RK3588 laptop, 7.4-rc6, no regulators node, OTG
+never used), with nothing in Linux writing the OTG registers, OTG_VOLT
+(0x06) is 0x0000 and ChargeOption3 (0x34) is 0x0030. The range bit is
+clear, so this returns SC8886_OTG_VOLT_OFFSET_UV + 0 steps, and
+microvolts reads 1.28 V (1280000).
 
--- 
-Mark Brown <broonie@kernel.org>
+That is below both SC8886 ranges (minimums 3.00 V low, 4.28 V high).
+With "ti,bq25703a" the same register reads as 4.48 V, the bq25703a
+minimum. What does the datasheet say the output is for OTG_VOLT values
+below the selected range's minimum? If it clamps, the getter could
+report that; if not, probe may want to program a valid value. I haven't
+enabled OTG to measure it. Here it only shows in sysfs: no consumer, no
+constraints.
+
+Thanks,
+Weihong
