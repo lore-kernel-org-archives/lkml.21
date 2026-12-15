@@ -1,125 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797343989;
-	b=sQ1kbW3CnCTOS9N0kSIL86GqgUgQFGhuNB83K7PpRaLqL/7cHBsIUuYnp9XOgokiVAsM
-	 No3fXObO8kzSNj6TRUV77s9I4yNzsnjFrzAfXvX1c1Vc0phC9TqcS0en5ahRh60Ls4A6d
-	 x8xfAfhghVuar+IwKR35CibMLh3kJrU+rACj2zahRVcw0pPy3NLE8CtvY3lseyJZSCzDw
-	 j/JEEVtvP5QiKpv8DCDWo3FCgnPx0butO5qQoxLe5LRZBqp0LfMS4+7BlSs+/Q8jQpSRX
-	 gWgzqTeVjBWzITNkU8s8jD39cI8MUxIZWN6XqquU3FODR6x5UkZirhTsjP5vzoWAXeA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343989;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=V3oXptaoQ9MHMDK3uncFHVonyXmJ7U1goPPbxqWp9Vs=;
-	b=sHCTTTATL/JGTz/CNtBgGhl4fNzZrXTviXy0YuQxqNDC5ooW1rcIWUptL3FFDXBmc4bN
-	 rdBXYJDG5cxywmxubSwf1WRcaLS9sgXQOlu+L8Ajzhj4jAdKECgtVlmWB256ouA33zHIZ
-	 +sbJaBEEK3rKp3tQ3tPBzgQuPD0/WlUhMtMfikRvC6oUxAH40M4pzWNZzs83xInbrf8J5
-	 FZINrtgKIi6gE9olafJgb4At1ANcrfvJpbW8EP2NPoXrbAvafPbW6sffWYVMGvKIcUEtd
-	 avd/g3i2jFmmtEfQCPxJIOR68Mpnln0su4swvbTnPMIIW4PEyEGZXZesLE80A9rXz9g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iackbfgt;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JK898ELh;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.45
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797343992;
+	b=JJml0xLrX/VSYh+kBbMUdqfkTIiyualJeuYA+G+Y4vpzIK/L6febQmg0M22KMyvkBWxM
+	 MUypq2Sx7CMQ1KdJ58qSarg5rnS/44f1EtLq+JQ8zna0vY04saqkEBx3kDoNhJc9/xHhW
+	 78H1lS2GQzxTA2dZi8Z7qEAe2cakTgKTDqShzlmZ5dq3nqefZcd4ZxfTXOTw++b3TNJHM
+	 jOoXmWx2+w0685BeBkCxL0wI66ZDw2YxKjRewwAWzPxfsKbBqWHcrExXvkDyJKk55nZFU
+	 5iPfN/29BrLAhaGiNbEizuZzRqa8p7CWrbqPvtzqTKalsKIJ1i1Lu+Dtk3DH2fzJnyw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343992;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=jdxb0cKVn4FKy7EiamIbOzHtf5mcxdISdCKzmho17DE=;
+	b=sKCqoQjeclx+b7wpHmRj8BDSNbsr5eqRCxYXCkLriajwDsfkDjqDpIHwWQbRBFyfj5gv
+	 8surVThpP2FP7q3kKUwAFysLvrPUssIAFlLEKuSYD/bketGKpjv4S6bUuZgzOIKo/4oUw
+	 +NOn+recsf3HgLylyeoURKlj6qvoG8K2FJdDGVKW493zAQCjv6+OByRavUYJLSn8aUbHJ
+	 17NF+XuLJmkW873ns64TcUVkfWZ+elEDnZ9baTv5fF3jakCa9glvdObNngSVzTfcE3PQA
+	 52NVouY+Bn20U8K6EmHCR7pZBhcORF8CKpoY9F/bH4/ADWBA/RZUgBW5zKVId1G4UyQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oettCebm;
+	arc=none smtp.remote-ip=209.85.216.45
+Received: from mail-pj1-f45.google.com (mail-pj1-f45.google.com [209.85.216.45])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A7C5606A32D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:13:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A7C5606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B07ED606A682
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:13:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B07ED606A682
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=iackbfgt;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=JK898ELh
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD24Zs2573062
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:13:08 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	V3oXptaoQ9MHMDK3uncFHVonyXmJ7U1goPPbxqWp9Vs=; b=iackbfgtjDQNxyOG
-	Y/7h2SWX/5zMbtHq/rYReewwTOrP/FG9j+fpbbKdVJOY0Cl5lJq/vW93BE4lEtvO
-	RZL+BMw60AFggNewg4DlmI/lrCouxIPpL4ejJ0BczMASEKiue3mrxjPV8qdE6jYo
-	c+fdZhSisvd7UoA7WPLjw2q+svpPXycaM7EYQBGSDn4rnICBipENFq8ezZQWjOV+
-	wyjAuiSxmDc4bYGCcxAwgxYPpXkilVqgvVR3WTC15iwtCyZIa9xhKMcOMq22657x
-	Es/0Yos0/y+FeNooMnT9Fk9+oUYuj36EHzye1GimzUd58c3aMoVbncFn5QovXf8H
-	6sahgQ==
-Received: from mail-qk1-f198.google.com (mail-qk1-f198.google.com [209.85.222.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjxy42a7x-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:13:08 +0000 (GMT)
-Received: by mail-qk1-f198.google.com with SMTP id af79cd13be357-949b0d322fbso123385985a.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:13:08 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797343987; cv=none;
-        d=google.com; s=arc-20260327;
-        b=imG2GKJqW2HbGSx5z2ud6dABQzkgxvB719tOsUg5mlkHQ7Xw32ydU7HJqhLrFQPCUd
-         LyvvAHoH++7gCs5vC8W9iMOrmpTfuIzCIVWFlEGB9KH/TorA4rJ6Q3uFamO+gy7bBKd2
-         B6OqSJSiJALOJmLImsn8LMtyH4TWvgxzc4Nzy9ap6GBGt2w8nEdJL3GOggKVfz2FZawy
-         zNcv9XIlHrrWiQjMqi4qCPQwjeal5kgTaIMGw7dl0Se+EKfJZYqFEp744j+I1Yt+gh12
-         FU49saYO+sC7wCv+1y8VIcmSXOvT8oTDxI8GenkX69KsykkAdpLvLvYLoeswMs46cYKB
-         gKng==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=V3oXptaoQ9MHMDK3uncFHVonyXmJ7U1goPPbxqWp9Vs=;
-        fh=UbyKqX80eclTNueTN9zLIfFnJXiBvShrtMdvoFKURns=;
-        b=UZna+X1EZhVai26CaYiiXdHoFiPchusda4/mTqhk8ald+w+x0vohHiTW3WIhTizFxT
-         E6FX7vQI+lRbmn0pAVqZG/Gg6bnnJ14wQLMrGowxqxN8nP0w5seO9gwuy0Rwl2CrjJRM
-         pi6Y3UGJuG9iztfkRPZHUfo9PwC8oGc4HO7XcKa7OIYTuKajhehfPoRHzQiFzL9H6h1C
-         q9J/c0RuabvM8heNym4Fw5uDp7+TeDjRFYT/oNogw4NnFOcOGo7QpGy3tIS6emFQqudC
-         zPyVg3zRatN9Jyry6yVU5RQMezheJ6lay2e8Ef9IXQ8BqTzNtw4pYpDTYXXeFRxiZerP
-         SZCw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=oettCebm
+Received: by mail-pj1-f45.google.com with SMTP id 98e67ed59e1d1-3b9070d53a7so394596a91.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:13:11 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797343987; x=1797948787; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=V3oXptaoQ9MHMDK3uncFHVonyXmJ7U1goPPbxqWp9Vs=;
-        b=JK898ELhMzqEqMF41zOVlVDil0zp4idlMUvNVVEZEjf5rOvH9MkHmEE3P2TDRpQhQ9
-         fWjIN8Mobouzxha//GaH7ibBTvp0aB8O+xHZo5MTdYK44Q43wQxrGkiopBrnR+jn2Ffb
-         wm1RuCUmqrqXWK0FMiHpMPBoxss6iN+j7i0X2o87fXixgiinwlr3N+GkBFinWyF+d2yy
-         y5qfslTy/yP0MxDIgM6DxfnjPn1E90xBAdRPdKY+qXb+KnsnBqLfIP83mRzBJUoNx/WK
-         kBg6c+PK14JVLn8rWZcMmeO+sCt3mYiae6+LE6fGQCtLAgh/ueoOII2cFWc3l3F+kZZz
-         g/HQ==
+        d=gmail.com; s=20260707; t=1797343991; x=1797948791; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=jdxb0cKVn4FKy7EiamIbOzHtf5mcxdISdCKzmho17DE=;
+        b=oettCebm7l6rgWJeMdTulWuk0FEFrmz3WdNxodE9y2at2S2z8+FAYX0ybRQaByvJRH
+         See+brFsfkHcrUrYiaJZn9il6kNawiPdVKXFBKb1XJx6xM6xxkDhzmT9yRifBHemq6q9
+         JEjB9LfGKF9OKkt1IELMPExZaLGGiKfYu+Mm2EtKi94hL7I9XFn5TTAfl84eOI/pG24o
+         4ap1VgsPu7g6uf5KcBFkNWVwhNQeu+Y7GTMh2IoCw6uGQOZyE3fZGYwsqCK9CGvGX9fm
+         pyxGKKTROuukEzD9l0Rc0DCZjNPEy53ZOCsqK8MhpHPzuyRvyErqIQM7ztlBNBEoHhYy
+         tmuA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797343987; x=1797948787;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=V3oXptaoQ9MHMDK3uncFHVonyXmJ7U1goPPbxqWp9Vs=;
-        b=0ivmSDYOwoFMxl5c5f11EovPMZLdSsTh8pouYM66V7hoEMr64hI4EiPBW8j1SuqjyS
-         loNFnL9VCCbhTfEzCP5kL4R8EeYQvfA05WevGp8uMe3fR2YyR1gt7yRNsI1KAJW/xAKQ
-         r3j26iQD45KqmvoHHLjBIbkWsZIA5R6vyPVtm3i+oO5cxo7XME98vyYAPvG9XGzAJ4r/
-         gtx8NSDgOOIQnjv77F80VUuUrvPFuXnyTcXphMaPWgCPOM0ni8XfBXQgTbxwidIz2n+i
-         1w0qdufNBmvE3eA8sQA8v/SsKS32ph4rO2KXNhfiPdQPNLtOi9Ty61lkhePbUEX2CbI+
-         F0IA==
-X-Forwarded-Encrypted: i=1; AL+hErGkfiHTn3jxWYA+yB7oobvUVUROVGTpUf3CpQFOKYuyQhO7hEkgq6ZAMGGrdEv4I2rezNXxd6ybBI3YLyo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHlmDpcPc1BVqG05MiPQQPTNhUHRkodaTY7FJsS+ssu0PKG38Ho
-	KyNjHvHqVzq8556xlKN+P1vTkCtm5iC9yNQP9ueBfKuBK871OK82SRiNBY1d/oqfVfG19bRww5h
-	7s5UteuR4QRE8TJ+kj3uNcWidRDhhMJ11MVrhM3i7FZfsaCUurVbjoT0Y71eJowV3UlK4ORfpsv
-	TVu3bY8wLVc9+lN76qjcwzbNDZBmgSQDQ9p3o3fMn56Q==
-X-Gm-Gg: AZFdTZcdN5lU6dkuw3qs58OUG7lvxlAiG2I1WeSTVffCo9HgelYxcanqjDVDmoK/L3h
-	3YR3UCxdPmViJ2XELV0s1FJy/5We1RDDg5w+S5byeqVKUFh5GegF6spkwm4R4u19Ht9V7sZZsaJ
-	vc/orzMBLBoTyT041ZQZWiNy+bd8SG8JLQ3i56UKrbPHgKtCWJB1y9R63lUr/JZtD0Kknr0SnNJ
-	alGCo1FWZjj8iLC0QIQn81gvrB9jQobfBQMSQu4bJKzVlABXQ82NxULRMnMInMBXaeNGTYCBb2m
-	noXjdG/aaUDG3VwZhQ/r9y4Ygyv9qX2eLI4ayhc=
-X-Received: by 2002:a05:620a:1990:b0:94c:a194:bf1 with SMTP id af79cd13be357-94ca1941069mr869410385a.23.1797343987245;
-        Tue, 15 Dec 2026 06:13:07 -0800 (PST)
-X-Received: by 2002:a05:620a:1990:b0:94c:a194:bf1 with SMTP id
- af79cd13be357-94ca1941069mr869403185a.23.1797343986640; Tue, 15 Dec 2026
- 06:13:06 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797343991; x=1797948791;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=jdxb0cKVn4FKy7EiamIbOzHtf5mcxdISdCKzmho17DE=;
+        b=uIAQ54BXyXnl/aAtjMcxJbUYlokgKWsLN+pY9rvzoLiBKT26vpquaQ+6exTEgit85p
+         EN2q1PZnGLlWOOk457Wqc9iU76MHpRTd6BCbtzFj4Qdu1EAQjP59cO6fdz75S2Uz+XFL
+         2GK/FB1CBJLACvHLvz3kQOvL7exSjrEW0gEOvsEk5XaCLNZWO4k2nO2I5JF2R8pb13hU
+         PEk38Cez4BWGyjWvHqe8Xd2tydCzFwLt4UWIqS7nll1qP3g0Y5l3vZ8ezAkC+Dky/mFW
+         LWpNkRw9aNrZsDfiYUeSbl37z/ayI5hQ7VEOMtMSoG2o1JI4urkdqXTMMxPd3i1rPJkR
+         GUAA==
+X-Forwarded-Encrypted: i=1; AL+hErFubxvNlbihImbtUDcn51o+IKFyf0u/VJsvGeL/ZMbNyhgVtWop8cc20SNqVF6sRjnR5q2ZjdvldKyvOBg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGUo7RS5TdKi3NoRSrVgFlmstEckNg3RIPBa6lNft1U6v2oEdhu
+	H+ANWTQ4okbyDqwlv6kz2mG6ypK7iSNC64Rw7ImUyF6mn0B15xz9AIUu
+X-Gm-Gg: AZFdTZesbSmjmWQJmo80fFVdGXxqqJBzK2FWwU5cJ0JeNF9T+WcuUZYHjSGycWY0NNS
+	sRS9zDJIs5CXKJi3nI/dMtR2ly6KsrQ4pHBxd3wwDRoQIUgO+bONc2nhxXwUpExLZRZJa+PSr5k
+	kJvYt2WSzizKVvj3VnXWNbuDPbW4I/YY164wfw0Mee/PVa0R8sTR8AvfdyzhZ3cLfUsuQBlJrol
+	jHjGsUAWQbxnB1i+HNRZxgqZa3cVVCseovIwn/8zml4EUYKxp//6dsEgcaYa1luuJtjGnhmxAmM
+	EyXQOlFnvP+XQOzl5iVOXrM4phS2G+QJDmVT+VjZoRP56t88tFTmRj2H6a2JwwwAcR7vtUQgsHO
+	UTbRaf/81OhgfGIU77hf6Ujm/y/Y5DzHit5DwntBayFBXGs1+m8QDs+Zqa+Vh/hktWHDG4JGsPJ
+	X2DAeQKPR6GDhP2VItJaeLEBeLv4C9RMZWwTIJJ5FDzQrR2Grv5Fn9/WbekjJGHLQFpienqYShY
+	mqpMZc2DbqARNUfI9VLgDxKW/GahFBpzNN0hC/2b2453sOV62RsGvc4sgWGvtRdqTTQ9sGV4xhB
+	q3uw8NqDahgtCpxDc8kpvOOLATjNCIxDk1z5BrAK6tVZs3zrkt4bn0+dxa2JSNPUAH32pPYQswE
+	Ykw==
+X-Received: by 2002:a17:90b:1c12:b0:3b4:c66c:ba01 with SMTP id 98e67ed59e1d1-3b8ea01a38fmr8525893a91.50.1797343991039;
+        Tue, 15 Dec 2026 06:13:11 -0800 (PST)
+Received: from arch.localdomain ([107.175.82.149])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934e35153sm4522258a91.1.2026.12.15.06.13.05
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 06:13:10 -0800 (PST)
+From: Jun Yan <jerrysteve1101@gmail.com>
+To: Lee Jones <lee@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Weihong Guan <weihong.guan@gmail.com>,
+	mfd@lists.linux.dev,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jun Yan <jerrysteve1101@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v3 8/8] regulator: bq257xx: Add platform device ID table
+Date: Tue, 15 Dec 2026 22:12:09 +0800
+Message-ID: <20261215141210.617139-9-jerrysteve1101@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215141210.617139-1-jerrysteve1101@gmail.com>
+References: <20261215141210.617139-1-jerrysteve1101@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -129,126 +109,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261209133448.1144601-1-mick@yoxcu.de> <20261209133448.1144601-2-mick@yoxcu.de>
-In-Reply-To: <20261209133448.1144601-2-mick@yoxcu.de>
-From: Loic Poulain <loic.poulain@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 15:12:55 +0100
-X-Gm-Features: Aa3M54pCBZYe9lOuJcE-eKWUZseOKOvq2soXw1v7RKz8KG5PbopuQ_8r3VolOdA
-Message-ID: <CAFEp6-24gwDEDZCNvkyZ62d7L1i96Va8hcTQjREby7wGkVEbmw@mail.gmail.com>
-Subject: Re: [PATCH v3 1/3] wifi: ath10k: add WoW wake reasons 28 to 38
-To: Michael Auer <mick@yoxcu.de>
-Cc: Jeff Johnson <jjohnson@kernel.org>, linux-wireless@vger.kernel.org,
-        ath10k@lists.infradead.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Authority-Analysis: v=2.4 cv=c4Y+0h9l c=1 sm=1 tr=0 ts=6b214af4 cx=c_pps
- a=qKBjSQ1v91RyAK45QCPf5w==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8 a=ICYLl7Pk4l7hwN0V23EA:9
- a=QEXdDO2ut3YA:10 a=NFOGd7dJGGMPyQGDc5-O:22
-X-Proofpoint-ORIG-GUID: G_CnOhCFwqjR_LvzCy43RqA9_yuKqwC7
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1NiBTYWx0ZWRfX/PRs3LusWp+X
- o/QA6+kI9oWM3yTgXcc+ttUDndEidaxfvlZVJVr9WJPaViGDDfL+XSAJN9F/wf0TH9wniGU9Srw
- LIk83L12jPBM/VwELFklkx72AMAf+9fkG+YEGyHFeeOjiDpXR4ayd0Kp4DVrGhs3QochD0iKn0g
- bo816cRq5Qe/rwXUVRqj0fNTBtIASS7hEkJgBkZuHUvHeFky8OUZMynz1siClKRp4OsHK/JX5dj
- xI8YdIvez0qrsxEM+SPXpff7FfOoTU4vTKHl5yENOoKRGj1NbpRMjJR/fpck+0TRofyz1qJv9RC
- 8z9myNqdxNK2r0OIGF0LHEtGQABnXamhlps2WuT3cisnARdCAqzBlv9pL7vlQvvXdyDzzcl3BmR
- 1jNBAjcYSSDkrQysB/RlUDjf5H7gG/fKKolcxSxM29ld1ETCrOl5yKyjT9NqU21XF2fHY5QEdgs
- lfT6z3xlC989W0O3RDQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1NiBTYWx0ZWRfX7gMPl+h26uA6
- RbpDapXpDGsJ0m7mVeiy6hYbfRIfjPaQm4dW4mPFR6aGbBm7m5CQ6ESG+iatXOq2CeW6xtt7LGz
- AYqKV2qHKs4BMB1fgLQoXJ7qe9DEpjc=
-X-Proofpoint-GUID: G_CnOhCFwqjR_LvzCy43RqA9_yuKqwC7
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 spamscore=0 bulkscore=0 phishscore=0 priorityscore=1501
- adultscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150056
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 9, 2026 at 2:35=E2=80=AFPM Michael Auer <mick@yoxcu.de> wrote:
->
-> ath10k's WoW wake reason enum stops at 27,
-> WOW_REASON_CLIENT_KICKOUT_EVENT. WCN3990 firmware also reports higher
-> reasons, for example 38 (WOW_REASON_ACTION_FRAME_RECV in Qualcomm's
-> fw-api), and the debug log then shows "wow wakeup host reason (null)".
->
-> Add reasons 28 to 38 with their fw-api names, and also print the
-> reason number, so a reason without a name is still visible.
->
-> Tested-on: WCN3990 hw1.0 SNOC WLAN.HL.2.0.c8-00050-QCAHLSWMTPLZ-1
->
-> Signed-off-by: Michael Auer <mick@yoxcu.de>
+The bq257xx MFD core registers the regulator sub-device as a platform
+device using MFD_CELL_NAME(), so udev reports a "platform:<name>"
+modalias. Add a platform_device_id table with MODULE_DEVICE_TABLE() so
+the driver is auto-loaded when the parent MFD device probes.
 
-Reviewed-by: Loic Poulain <loic.poulain@oss.qualcomm.com>
+Fixes: 981dd162b635 ("regulator: bq257xx: Add bq257xx boost regulator driver")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+---
+ drivers/regulator/bq257xx-regulator.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-> ---
->  drivers/net/wireless/ath/ath10k/wmi.c |  4 ++--
->  drivers/net/wireless/ath/ath10k/wmi.h | 22 ++++++++++++++++++++++
->  2 files changed, 24 insertions(+), 2 deletions(-)
->
-> diff --git a/drivers/net/wireless/ath/ath10k/wmi.c b/drivers/net/wireless=
-/ath/ath10k/wmi.c
-> index e57588c19c80..eca6bb189577 100644
-> --- a/drivers/net/wireless/ath/ath10k/wmi.c
-> +++ b/drivers/net/wireless/ath/ath10k/wmi.c
-> @@ -4673,8 +4673,8 @@ void ath10k_wmi_event_wow_wakeup_host(struct ath10k=
- *ar, struct sk_buff *skb)
->                 return;
->         }
->
-> -       ath10k_dbg(ar, ATH10K_DBG_WMI, "wow wakeup host reason %s\n",
-> -                  wow_reason(ev.wake_reason));
-> +       ath10k_dbg(ar, ATH10K_DBG_WMI, "wow wakeup host reason %d %s\n",
-> +                  ev.wake_reason, wow_reason(ev.wake_reason));
->  }
->
->  void ath10k_wmi_event_dcs_interference(struct ath10k *ar, struct sk_buff=
- *skb)
-> diff --git a/drivers/net/wireless/ath/ath10k/wmi.h b/drivers/net/wireless=
-/ath/ath10k/wmi.h
-> index 7f50a1de6b97..b59ec3728f13 100644
-> --- a/drivers/net/wireless/ath/ath10k/wmi.h
-> +++ b/drivers/net/wireless/ath/ath10k/wmi.h
-> @@ -7060,6 +7060,17 @@ enum wmi_wow_wake_reason {
->         WOW_REASON_DFS_PHYERR_RADADR_EVENT,
->         WOW_REASON_BEACON_RECV,
->         WOW_REASON_CLIENT_KICKOUT_EVENT,
-> +       WOW_REASON_NAN_EVENT,
-> +       WOW_REASON_EXTSCAN,
-> +       WOW_REASON_RSSI_BREACH_EVENT,
-> +       WOW_REASON_IOAC_REV_KA_FAIL_EVENT,
-> +       WOW_REASON_IOAC_SOCK_EVENT,
-> +       WOW_REASON_NLO_SCAN_COMPLETE,
-> +       WOW_REASON_PACKET_FILTER_MATCH,
-> +       WOW_REASON_ASSOC_RES_RECV,
-> +       WOW_REASON_REASSOC_REQ_RECV,
-> +       WOW_REASON_REASSOC_RES_RECV,
-> +       WOW_REASON_ACTION_FRAME_RECV,
->         WOW_REASON_DEBUG_TEST =3D 0xFF,
->  };
->
-> @@ -7095,6 +7106,17 @@ static inline const char *wow_reason(enum wmi_wow_=
-wake_reason reason)
->         C2S(WOW_REASON_DFS_PHYERR_RADADR_EVENT);
->         C2S(WOW_REASON_BEACON_RECV);
->         C2S(WOW_REASON_CLIENT_KICKOUT_EVENT);
-> +       C2S(WOW_REASON_NAN_EVENT);
-> +       C2S(WOW_REASON_EXTSCAN);
-> +       C2S(WOW_REASON_RSSI_BREACH_EVENT);
-> +       C2S(WOW_REASON_IOAC_REV_KA_FAIL_EVENT);
-> +       C2S(WOW_REASON_IOAC_SOCK_EVENT);
-> +       C2S(WOW_REASON_NLO_SCAN_COMPLETE);
-> +       C2S(WOW_REASON_PACKET_FILTER_MATCH);
-> +       C2S(WOW_REASON_ASSOC_RES_RECV);
-> +       C2S(WOW_REASON_REASSOC_REQ_RECV);
-> +       C2S(WOW_REASON_REASSOC_RES_RECV);
-> +       C2S(WOW_REASON_ACTION_FRAME_RECV);
->         C2S(WOW_REASON_DEBUG_TEST);
->         default:
->                 return NULL;
-> --
-> 2.43.0
->
+diff --git a/drivers/regulator/bq257xx-regulator.c b/drivers/regulator/bq257xx-regulator.c
+index f45c14970332..8a0477244789 100644
+--- a/drivers/regulator/bq257xx-regulator.c
++++ b/drivers/regulator/bq257xx-regulator.c
+@@ -372,11 +372,18 @@ static int bq257xx_regulator_probe(struct platform_device *pdev)
+ 	return 0;
+ }
+ 
++static const struct platform_device_id bq257xx_reg_id[] = {
++	{ .name = "bq257xx-regulator" },
++	{ }
++};
++MODULE_DEVICE_TABLE(platform, bq257xx_reg_id);
++
+ static struct platform_driver bq257xx_reg_driver = {
+ 	.driver = {
+ 		.name = "bq257xx-regulator",
+ 	},
+ 	.probe = bq257xx_regulator_probe,
++	.id_table = bq257xx_reg_id,
+ };
+ 
+ module_platform_driver(bq257xx_reg_driver);
