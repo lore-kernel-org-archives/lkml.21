@@ -1,66 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=212.27.42.6
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342232;
-	b=076W7syngNGv65bTJQCk7j+b5FPWsHtB3uvKcutdTMgJ0PWJT/MslR/KaMveU32COCai
-	 vA94Q6mgTXWZcDIV7r7LnKXhetYIdZGGKFzzja3xgsQv4gJZrMyU1SUeNsaaKr+HC3EFB
-	 MiYY5VgAMYc1pMDNUyNG4SFQsIa8Qkv9OirbdK8QGS7fIjvIIwNzeIS/rDJRhWYHrG6It
-	 L03udJxeyiGS4RPefsqy4DPRd+W0Vfcd+GG/5idzNVuq4NEsjBr6TmGxCoedC1osyz/4A
-	 h86ZiZHvPosbOUXlDLnxHbmPU0rBR+6RldTLSI4ZjzLn2qIpVJ3HpV0YuGkCj2ibZbA==
+	t=1797342282;
+	b=RnZtIH2BPrfv6ckqn3IHcrmYeeaUbvW0tdoim11WKcwgCA2MLDBpxhVq6hSLe/mITnoz
+	 27O1vNKu7v7grxiX8vhLaEtJ5zVKCIUDrO7koszd2ppUwGQ42KN0wZOAt1MSL5fQEq8xV
+	 Cqi1Ic92sBKwEUVKSD3DwV8QuIm9lvEulB3iiIFPN3DyOa1wRkmSWdRT4zngPM2jedlan
+	 Q++NG6U0zxxPpRFtclUERnXn5i2/7Bs1ZbDqDgG5k3VquWGhcWbKBz1qCCjLNHv9JBGhT
+	 bYodNwTsN+ksdGaMMC/MLoyu245qEtT5x4ksoWoE1mNVMQoolhl1fj5F/q2QBHnQEOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342232;
-	h=DMARC-Filter:Received:DKIM-Signature:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=qtE+EEbRq1h49Yq2LsQL35leoeZcHUrH/8g1NxhBMKs=;
-	b=UEIlhB0+HSeLXyJgK73a1xYrr2tszGVD5Ce8KkzZyRSoXG4RAbTyohNSDoid7oB7hXYp
-	 R6pym5wXDGDiuNB0QyMRKa3Z9sJ0HzYf/pz5oaWmrQk5Z3Vn3kzldLkh2O+tOisgo/IKB
-	 GyVaJnAxEB41dopupY717PqgZ6r3r5J1y9BQeqvjAmG+PEu+mEFV83WiC7olky8a0jMuO
-	 PYxWLbPLULwzUH9uVhDKFrtXunRbUCuh/Ynhh7ByyG+V/VRHc/g6ghkKkcVYwOoPBYFv3
-	 Q29NqE+SDf31n0JCSz+8iS0eYoV5YPxUx9GiyxJadqbFMatYtdm7ZpZb0xbikzDX14g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342282;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=0KiZdk2Yg3/ZpqPHxlWhtOXIoSLHfKYmddphEC6TA4k=;
+	b=1oFV+Gpxg8ao03byOv/dOP3doStKyA4hneeZh2fwP92IGsCur40ApWu/xUpnigo4LtIr
+	 UXY2xSmue9zDnaczgmVFp8kDi0/z08QqLQudhr4oZSrVOW6XNhPRZ/7oovFKi6bum4NgO
+	 D5Zk1QWSORqeTOw/QdBfwURQhUeI7M85LUkg6ixO39V85g4U07aA0B5nE4QXxIRpzFjGI
+	 wT9uva62g7ikQu5vuGjYJ+Mjq37qqFLKhN2d3uv6gbXz/wYnXWVQInyu01rFdjOP52CN9
+	 t21DB9QXD5VyNbbR2k7P0bzTND2RRp3av326N5p79Vogn6neJn3hhfj/V3GzmXYRhww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=free.fr;
-	spf=pass smtp.mailfrom=free.fr;
-	dkim=pass header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=ngE8Y0oN;
-	arc=none smtp.remote-ip=212.27.42.6
-Received: from smtp6-g21.free.fr (smtp6-g21.free.fr [212.27.42.6])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXymhzx+;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A67F5606A31D;
-	Tue, 15 Dec 2026 13:43:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A67F5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=free.fr
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=free.fr
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id A3E17606A31D;
+	Tue, 15 Dec 2026 13:44:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=free.fr header.i=@free.fr header.a=rsa-sha256 header.s=smtp-20201208 header.b=ngE8Y0oN
-Received: from L20747.iliad.local (unknown [213.36.7.12])
-	(Authenticated sender: vjardin@free.fr)
-	by smtp6-g21.free.fr (Postfix) with ESMTPSA id B3AE7780513;
-	Tue, 15 Dec 2026 14:43:29 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=free.fr;
-	s=smtp-20201208; t=1797342223;
-	bh=qtE+EEbRq1h49Yq2LsQL35leoeZcHUrH/8g1NxhBMKs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=ngE8Y0oNx2vD78vlOY4ID2cK2YE0n0JdySOVoh8Ixeo9cSsZggjwvoHyt/E/W70qy
-	 zbxAWju7jZPV/Xmbv8IppCoyRRZnPNFkB+ps5+k4MkmSTwWZJvvt9v5QIqnpGgCVlN
-	 nU7f4JHOKT9eEBrCwh4u8Qx0yVqSisECtJoRKc1yRgTx5lIqxJvTIF/M5ZlmWQq20Q
-	 7wS8Ga+f8TNnA02BUlYnOGZMGFcgcp/tdbDzorzO31Zwov2wC7VAyYt0uTqu/tx3g0
-	 2y8Wz30Vy8GrqLDbf6YxSjD/ldWG/AobYvvr56QoOYWv628ipWOCJpNt+tC31plugH
-	 TzyWM8/Y2PXKQ==
-Date: Tue, 15 Dec 2026 14:43:28 +0100
-From: Vincent Jardin <vjardin@free.fr>
-To: David Ahern <dsahern@kernel.org>, Ido Schimmel <idosch@nvidia.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>
-Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
-	linux-kselftest@vger.kernel.org
-Subject: Re: [PATCH net-next 0/2] ip_tunnel: add a dst cache to the ip6
- lwtunnel state
-Message-ID: <ayFEAE2vc2yJbtGV@L20747.iliad.local>
-References: <20261213-vj_ip6_tun_dst_cache_v1-v1-0-46cc060776f6@free.fr>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gXymhzx+
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 3CCD01F00936;
+	Tue, 15 Dec 2026 13:44:40 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797342282;
+	bh=0KiZdk2Yg3/ZpqPHxlWhtOXIoSLHfKYmddphEC6TA4k=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=gXymhzx+65qp9zCbbxE2lQ6Wwx/aa/h2OmYRvM139o6EDu9Jj2Gf5bRY0ckOg7rhj
+	 xn89tjHrquPGo/FFC2pXnolP32Nvyr5YJljvtaHVWXQQWb1HCRDKV40h8a23Od/Od/
+	 Vavt6OOgMqZOgclt8xm44RUaiN/duc2KX65PyuixH3pl9uSR9l4p8fsS5HgoPefMpk
+	 vUtl0kmG3K8hRg7VoYFqhJ983NLioownuNggpAYqqeMDNOUE7m7TTCpZ7ZbugKMKdz
+	 IImqQfZH3zvC48yNkQoLz4eQbgCTyEKgpxmEJoW3BjyEEJ/nR0LYuiRWoGhlMx5rvk
+	 uN6pl2itGhO0g==
+Date: Tue, 15 Dec 2026 14:44:39 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+Cc: Shawn Guo <shengchao.guo@oss.qualcomm.com>, 
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Sridhar Kovuri <skovuri@qti.qualcomm.com>, 
+	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
+	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Abel Vesa <abel.vesa@oss.qualcomm.com>, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
+Subject: Re: [PATCH v3 3/4] arm64: dts: qcom: nord-rrd: Enable USB ports
+Message-ID: <dso5t4ul52hxlnjry24udntxdsfvjxtndhghm4deezleblfklj@sgvhcnqjeg2e>
+References: <20261013-nord-usb-dwc-dts-v3-0-bcaaf3faae24@oss.qualcomm.com>
+ <20261013-nord-usb-dwc-dts-v3-3-bcaaf3faae24@oss.qualcomm.com>
+ <ayEwQDyMEHBOSlkZ@QCOM-aGQu4IUr3Y>
+ <4aa62555-cc45-4d64-a494-f8dd8053fc2f@oss.qualcomm.com>
+ <ayEzBAA7oAjBbyXG@QCOM-aGQu4IUr3Y>
+ <nlmvpgdzup4tny6c4rjyrewpp4kxt2fpqww4mnq7v3t4fqaw5o@4viomfzrlol7>
+ <0c59dbf7-7762-4557-9c95-77be6c909b92@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,14 +67,29 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261213-vj_ip6_tun_dst_cache_v1-v1-0-46cc060776f6@free.fr>
+In-Reply-To: <0c59dbf7-7762-4557-9c95-77be6c909b92@oss.qualcomm.com>
 
-Hi,
+On Tue, Dec 15, 2026 at 02:26:22PM +0100, Konrad Dybcio wrote:
+> On 12/15/26 2:22 PM, Bartosz Golaszewski wrote:
+> > On Tue, Dec 15, 2026 at 08:31:00PM +0800, Shawn Guo wrote:
+> >>
+> >> The level never changes. usb_1 is dr_mode = "host" and the hub is
+> >> soldered to the board, so the line only stands in for a host that
+> >> is always connected. No driver has a reason to toggle it. So hog should
+> >> be a good fit?
+> >>
+> > 
+> > Yes, I think a hog should be enough here unless there are objections.
+> > Thanks for the report.
+> 
+> Guess we can go that way
+>
 
-I'd like to withdrawn for now: a v2 will depend on a fix for net
-that changes the same function, udp_tunnel6_dst_lookup(). I will rework
-it.
+v4 will have to wait on the USB PHY series[1] anyway, Vinod still hasn't
+picked it up. :(
 
-pw-bot: changes-requested
+Bart
+
+[1] https://lore.kernel.org/all/20261117-qcom-nord-ahb2phy-clk-v3-0-ce5ee1073208@oss.qualcomm.com/
