@@ -1,106 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331213;
-	b=uWBgVXnpwI+zjYRdxiSdw7FJjZUJvx+5EgJ80+3aE8usWwslt2y7cQpfYlQoVhUPa+Fm
-	 w1BnGWGtjJx8XCkFIqG88i5DQ45bCcDd85uELduscUCby5BqxpwTef0iTy/uFCzAwWTPZ
-	 oDEDwP+WZCUw5kNH1rBsArbeHy8X+qhrUpvgI0NjtcRrJMRxOGP9X0Xp2g2SBowVP9MFJ
-	 JE9oWDyNUYmR10auW6J4memwMOBhvW3EdkeY99MgbPzWQ6/7zgkgIjXpsHd5Z9JpSwWLH
-	 Xv8yYkuv7Z/a6zEXj6XmRIg6AV5AFjcsGXMETntne66u2hQlx8o6E8RocnvE9iABYBA==
+	t=1797331249;
+	b=J4jhCpM5DM5wnjciuELligKUxdkEuhlSLLLSE/yEmqWiMxZ1rAJGkdmE79wEcjpsUs2C
+	 rJil9uH1VG+pN2QTRhKn41eWZSgT/Pk7RWZfAmlCB2xgMGKIOizZn40xHk0mSyQZxFHiK
+	 jYsVnGady/xDx6/h7aQq7W/nEguL6YJlXlY4Hb/DUIBROko3cyppSszcb/qCzNFGho4s4
+	 5jLLYwtpSkRKQCGzuTa2WIDU28O462ZX6ig9kKH7t+u4OuirIHCH6yCsvPjUYc/ARZ93T
+	 jyOdPhL0R9FLeBbl8hKagxS4jGjqVuu4M7P9mTvPBhCxbX/fKwZb0ubvumyelKblctw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331213;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Rspamd-Queue-Id:X-Rspamd-Action:X-Spam-Flag:
-	 X-Rspamd-Server:X-Spamd-Result:X-Spam-Level:X-Spam-Score;
-	bh=aSy7Y4gayEPEaUh32BjjrxowJDbZqSWIuy+XwUiPY78=;
-	b=ApK0GvP567pHhdixkPshAOYJn0pWdtVwsuzAIPs7a8ufI0pE6sg5a2mwfAr61c3b++Fi
-	 3Wg3BVWbnDRmUUs5s8oVzw5R5aTr1XQkWrI0LNO/OxtZFbsb6JgeCshpoh81Z0bX8Ksbi
-	 3Z8y/r0ORjBT4acimmaPbGnWimA+472TIij9+ZJkqwDB1J6cdKHOSkK9Li+dZLKpn613x
-	 J2hcwWiamOGcPEXHuJse0Yvo2lPY8BccgonxpdeC1xuLdVMQt8aD0OAUX8T/bViSPV2jZ
-	 wCcGyu1El9tcA0wbKHpb31kLjDyzBYBjp5AE6jy2IJ23f8HF7pS9TVMgkBnMGea8Oeg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331249;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=T2VJDo367xN80EsBBxR2oMhi+zknii5L8x9flIrYDrg=;
+	b=YeM4EJlF7lhSwMsB+wzImTfUPjgncD8vW04inKuF3lNaKkrrtXWc1I8NrTWqO9YEHU42
+	 Ivhyf8SzXlcVoMGipWkNq3mkzpXu3eOUCZg6HLDwIHkQTAapZjNBqh6sKhOHedj25Wceg
+	 skFy9deolaQjxFIkqemzrgVCVMvZaglml8Y3VnauGySIq4NjgM3qQMkBRZ0Vqmqn4Pr89
+	 QbXAOMdm/jVAnh//mF84wxOkxLx9i1gp/jpwl0KAJkwvHrYvMTiWlb5D3PK3rk9HlvPd1
+	 TuLLVnoM8sWHL3LevhmfM/vviFfEG89ucLq6XW1lxnhY+TbtH0HBvMPXkuZ1NAR/o9Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=uSGCAQni;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6rgWLuAz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=tmoxFmlH;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qiPlxfhF;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C6ak0DYz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6EB2B606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:40:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6EB2B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 93B3C606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:40:49 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=uSGCAQni;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=6rgWLuAz;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=tmoxFmlH;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qiPlxfhF
-Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 5A5F621BA1;
-	Tue, 15 Dec 2026 10:40:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797331209; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=aSy7Y4gayEPEaUh32BjjrxowJDbZqSWIuy+XwUiPY78=;
-	b=uSGCAQnih8BSCRzztQZW6Ykoqrhx0jfFoeUqiFzSLtUCTj2bW0QDfMovjJw/iByiX1yYKu
-	nZGMyfvEs5QMnl2G/KBxJYcDkLfGRaymPdheBHViNy8LpbYndsYEZFNISmkqSS/t7AoIer
-	vUiySNuJGBpj41YwXkp6LLw8Vt2yzCA=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797331209;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=aSy7Y4gayEPEaUh32BjjrxowJDbZqSWIuy+XwUiPY78=;
-	b=6rgWLuAzv00P4MVTafW+sLsoYCrHcaSspXEdUqh5PZJKX55+ZzQOC3HcDjmNkBLRdn+z6E
-	y+INZSqDpfhnLKBQ==
-Authentication-Results: smtp-out1.suse.de;
-	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=tmoxFmlH;
-	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=qiPlxfhF
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797331208; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=aSy7Y4gayEPEaUh32BjjrxowJDbZqSWIuy+XwUiPY78=;
-	b=tmoxFmlHnNuaq6+JZ7A2Noi5rFrBuYIhF+G4i2cUmRCpQZgbjkctcrboTZjY3i4xsXJIcV
-	YnxD/9UITHxp3WHEvNThm31qWTOcT796SMFQfJAfPYjm8C6bJQxcIBATpwISNOf5IH7cPz
-	GeVMfVXMndopzTnpCZACn3qMYJYhWjM=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797331208;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=aSy7Y4gayEPEaUh32BjjrxowJDbZqSWIuy+XwUiPY78=;
-	b=qiPlxfhFjhhr4+qPFekROIPZZpLqv7nBaXETvagPqYbeKZV8LIOcLQ5TPwG4e96eWghu9G
-	E6isRdXjjzQ9ehDA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id DCC4D1344F;
-	Tue, 15 Dec 2026 10:40:07 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id /GnUMQcZIWv5bwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Tue, 15 Dec 2026 10:40:07 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 7652E11E861; Tue, 15 Dec 2026 11:40:07 +0100 (CET)
-Date: Tue, 15 Dec 2026 11:40:07 +0100
-From: Jan Kara <jack@suse.cz>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>
-Cc: Jan Kara <jack@suse.cz>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] udf: validate partition mapping inode extents
-Message-ID: <6nqa24m6v7alclvffwuy2is4g6b5ijho5v5lnzq633ufzk2bja@zzhnwt564fe4>
-References: <179667007695.285824.8515013499126626881@skku.edu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=C6ak0DYz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CC5121F00936;
+	Tue, 15 Dec 2026 10:40:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797331249;
+	bh=T2VJDo367xN80EsBBxR2oMhi+zknii5L8x9flIrYDrg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=C6ak0DYzjlRIwtnkLq6eogGzWQZR0SlWcpi4ml9WjN/3RAOLYjgV8F/8dFELjVqBC
+	 P9RARYrqbLi69dHEgBOefgxzTi7mG9eePLeAj8F2eGSnN+LbqCXdaM+Uj9Ijp8Sowp
+	 t3TV9ehesX5ZngJ4VMSGtnR4UQh3McoUPgNOElC4Z6yY/4yfhpvmY4Wm2D2yCgU66C
+	 fEM+Y0kguJvrd2iixORMRM4nju/I/9ffCjtAvZ0XKGk0kVu8Zl9FkkdF5UH+6iBTje
+	 0E2pV/9+IvXNjdHYS/MxkTvTAgRTliANIZFILIyQdjuWWCJT3c/bouBtCGelqHzY2W
+	 UbVep2Y38w5Yg==
+Message-ID: <2ddfe8bb-c2e3-4f95-9758-291099e91866@kernel.org>
+Date: Tue, 15 Dec 2026 11:40:31 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,142 +51,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <179667007695.285824.8515013499126626881@skku.edu>
-X-Rspamd-Queue-Id: 5A5F621BA1
-X-Rspamd-Action: no action
-X-Spam-Flag: NO
-X-Rspamd-Server: rspamd1.dmz-prg2.suse.org
-X-Spamd-Result: default: False [-13.01 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	MX_GOOD(-0.01)[];
-	ARC_NA(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	MISSING_XM_UA(0.00)[];
-	TO_DN_SOME(0.00)[];
-	SPAMHAUS_XBL(0.00)[2a07:de40:b281:104:10:150:64:97:from];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,suse.cz:dkim,suse.com:email,skku.edu:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns];
-	RCPT_COUNT_THREE(0.00)[3];
-	FROM_EQ_ENVFROM(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	RCVD_TLS_LAST(0.00)[];
-	DKIM_TRACE(0.00)[suse.cz:+]
-X-Spam-Level: 
-X-Spam-Score: -13.01
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 09/13] MAINTAINERS: remove inactive zswap reviewer
+To: Johannes Weiner <hannes@cmpxchg.org>
+Cc: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Miaohe Lin
+ <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>,
+ John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+ Xu Xin <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
+ Kairui Song <kasong@tencent.com>, Barry Song <baohua@kernel.org>,
+ Qi Zheng <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Michal Hocko <mhocko@kernel.org>, David Rientjes <rientjes@google.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>,
+ Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>,
+ Tejun Heo <tj@kernel.org>, Yosry Ahmed <yosry@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Suren Baghdasaryan <surenb@google.com>,
+ Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
+ Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ linux-mm <linux-mm@kvack.org>,
+ Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
+References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
+ <20261214-cleanup-inactive-mm-maintainers-v2-9-01225afefe67@kernel.org>
+ <ayAC7-5MFPK4wEyk@cmpxchg.org> <ayAS-KtHz67wcL-3@gremlin>
+ <ba689d57-ead6-437b-a807-9fe896747bf0@kernel.org>
+ <ayAgcJRaH1a0eI_T@cmpxchg.org>
+ <25a5eda4-2793-4e50-9e9d-729790478af0@kernel.org>
+ <CA+mpNMn6huYj8u9O+zdm1LQi-c5z8+GL0z21isrY=DAwRMyYfA@mail.gmail.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <CA+mpNMn6huYj8u9O+zdm1LQi-c5z8+GL0z21isrY=DAwRMyYfA@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue 08-12-26 05:49:18, Kyuwon Cho wrote:
-> VAT and metadata files translate blocks for other partitions. If one of
-> their own extents points to a virtual or metadata partition, resolving that
-> extent can recursively map the same inode until the kernel stack is
-> exhausted.
+On 12/14/26 23:44, Johannes Weiner wrote:
 > 
-> Mark inodes used for partition mapping and require their extents to
-> reference a Type 1 partition. This covers both VAT and metadata mapping
-> inodes.
 > 
-> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> Suggested-by: Jan Kara <jack@suse.cz>
-> Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+> On Mon, Dec 14, 2026, 2:58 PM David Hildenbrand (Arm) <david@kernel.org
+> <mailto:david@kernel.org>> wrote:
+> 
+>     Let's see if they manage to even look at this email :)
+> 
+> 
+> Ha. Fair enough test ;-)
+> 
+> And good point that there are other ways to subscribe and filter for keywords.
 
-Thanks for the patch! Sashiko has some good suggestions regarding this
-implementation. One area when I'd expand its comments is that
-i_part_mapping needs to be set inside udf_read_inode(). You can detect VAT
-inode or Metadata / Metadata Mirror files by the FileType field in the
-icbtag in the FileEntry.
+It's probably a good idea to CC people explicitly when you think they could
+provide valuable input on selected patches.
 
-								Honza
-> ---
-> Changes in v2:
-> - Mark partition mapping inodes instead of checking only the VAT inode.
-> - Require extents of both VAT and metadata mapping inodes to reference a
->   Type 1 partition.
-> 
-> v1: https://lore.kernel.org/all/179620182404.1864269.501775410872007864@skku.edu/
-> 
-> This issue was found by an LLM-guided test generator used in our research prototype.
-> 
->  fs/udf/inode.c | 10 ++++++++++
->  fs/udf/super.c |  3 +++
->  fs/udf/udf_i.h |  3 ++-
->  3 files changed, 15 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/udf/inode.c b/fs/udf/inode.c
-> index 8f1f7c3da725..b9c58aaa8cc5 100644
-> --- a/fs/udf/inode.c
-> +++ b/fs/udf/inode.c
-> @@ -2373,6 +2373,16 @@ int udf_current_aext(struct inode *inode, struct extent_position *epos,
->  			  UDF_SB(inode->i_sb)->s_partitions);
->  		return -EFSCORRUPTED;
->  	}
-> +	if (iinfo->i_part_mapping) {
-> +		u16 partition = eloc->partitionReferenceNum;
-> +		u16 type = UDF_SB(inode->i_sb)->s_partmaps[partition].s_partition_type;
-> +
-> +		if (type != UDF_TYPE1_MAP15) {
-> +			udf_debug("partition mapping inode extent references partition type %u\n",
-> +				  type);
-> +			return -EFSCORRUPTED;
-> +		}
-> +	}
->  
->  	return 1;
->  }
-> diff --git a/fs/udf/super.c b/fs/udf/super.c
-> index 42d6aa339ce5..310e167147ba 100644
-> --- a/fs/udf/super.c
-> +++ b/fs/udf/super.c
-> @@ -162,6 +162,7 @@ static struct inode *udf_alloc_inode(struct super_block *sb)
->  	ei->i_strat4096 = 0;
->  	ei->i_streamdir = 0;
->  	ei->i_hidden = 0;
-> +	ei->i_part_mapping = 0;
->  	init_rwsem(&ei->i_data_sem);
->  	ei->cached_extent.lstart = -1;
->  	spin_lock_init(&ei->i_extent_cache_lock);
-> @@ -969,6 +970,7 @@ struct inode *udf_find_metadata_inode_efe(struct super_block *sb,
->  		iput(metadata_fe);
->  		return ERR_PTR(-EIO);
->  	}
-> +	UDF_I(metadata_fe)->i_part_mapping = 1;
->  
->  	return metadata_fe;
->  }
-> @@ -1293,6 +1295,7 @@ static void udf_find_vat_block(struct super_block *sb, int p_index,
->  		ino.logicalBlockNum = vat_block - map->s_partition_root;
->  		inode = udf_iget_special(sb, &ino);
->  		if (!IS_ERR(inode)) {
-> +			UDF_I(inode)->i_part_mapping = 1;
->  			sbi->s_vat_inode = inode;
->  			break;
->  		}
-> diff --git a/fs/udf/udf_i.h b/fs/udf/udf_i.h
-> index fdaa88c49c2b..bc9c8bf22b1d 100644
-> --- a/fs/udf/udf_i.h
-> +++ b/fs/udf/udf_i.h
-> @@ -45,7 +45,8 @@ struct udf_inode_info {
->  	unsigned		i_strat4096 : 1;
->  	unsigned		i_streamdir : 1;
->  	unsigned		i_hidden : 1;	/* hidden system inode */
-> -	unsigned		reserved : 24;
-> +	unsigned		i_part_mapping : 1;
-> +	unsigned		reserved : 23;
->  	__u8			*i_data;
->  	struct kernel_lb_addr	i_locStreamdir;
->  	__u64			i_lenStreams;
-> -- 
-> 2.43.0
-> 
+Not sure how often that is the case in zswap, just as an idea.
+
+(that also means that people with little review time actually only get CCed on
+stuff likely relevant to them)
+
 -- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+Cheers,
+
+David
