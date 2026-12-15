@@ -1,74 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797370425;
-	b=gzSN6NPr/S1F7T/BoxzfFicDH6pHlUsytIipZa7ufVWc6oYnRbOc46k6ms0+qML3qlMc
-	 yMSfkAM+NsrChd7j8T8mIXpd9cxL7gglRB75i4v6CzoCYLQyHZ84WN5YESdFeS1Dyl2/H
-	 bECb2oChCaRypR+U/9K/8ad/To2gQCIrTkt/Asx4m25csWQ+nLKMO9DQU+nMHwoQXPE8W
-	 uNEbK8Y8Y+/pcMIN3Jykvik3j3A/LmkGq8qMZoyRW7E9QgS1PC1+gq/kO6nB4V/ep7MQp
-	 NipX7cj12LBPfNSugRxJCct0EhE8ilVbZPgsZtRy+ojT4kxrACXw9+PtE4eTnKgiF/w==
+	t=1797370428;
+	b=PJiEXs16gtillV7nb6yZBwLc0YtXLFmL601lJLRQJ4MfZJpdCX1aRz0/swfpSXnphk8w
+	 wCrSUXj1FYuqvM0SjBIgeHoXVtsWBG7lAttnoMa+/PT8ZQIj+DJjPQLf6GTEpHGGDmLR2
+	 up05macItKEudrFtNJiWmgoezpRinOox3o9eIdwNLbyooEyTg9mnSfxeqZzeNmDdsmrRq
+	 CH7AIcxjrHNndHdN4+os4w8w9ksPSia3HuAvRYj0QAkA46aevifeYbfSt2CLIDF1BxTpF
+	 ffP+pqC+NQV4O86rZwXA7g8khoSoBF7XZiqElfsSeCtoikGMQQp/qKRJw8Cm9i0t4LA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797370425;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797370428;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=+GmZfrJopJWAAs0cu5qbYicmWKhJeDXkxefHv0+d718=;
-	b=prqUKxg71pKHEioCq0FOSKfIaQMPbHn6nCO0uOEtPI+G3FOvFSfoH3bboQ9JLg6hayzX
-	 EYyWp3vlICltBiZ/OBBVWHtxBn70FTaRk2cYsC73B4M4fichqU5/7oVp/rU3HilfLLS3W
-	 BEL2ZDWHpp2x0r9wrQlHzsPcEAhCRIV0YxNlR01BaoF+c6g94Jheh79pt+Qk/GwZo+juW
-	 lMhqZCrnU53hAo9on5TfTFlDjK7S+WOhMr91xTRBaGabVU2YuB4IlrxGFmEUjujtdxbBm
-	 t2i5Ny3CX0ZbMCcaLmzJH6PtyETuJMqW2EMP+e0NuwzYm74LeYRkVwxbG8qS37G3qQw==
+	 Content-Type:Content-Transfer-Encoding;
+	bh=xxzJK4jFAx/oGQWLzYqwJodhAUv6AOEWx0WXXXXP9Ug=;
+	b=rIQWm8K8L8Dxr+B7+z7uBc8x/rYZySqzr06kOAXsE4Fu0wl3wyO6n1JREJIB9MnKMkYd
+	 OL47O7E58sFa3Q9wYgI9adrjIznBqSnVgDdisSIBmSZutzHQFQTKjtqhdWxigYsjF3BFr
+	 oTWaNwpakKXoAB4XewvpIlZCyP7IxGuuAPawpl615uJG6HA29gim+MGpw1nFTlRxF1Lpk
+	 /pgA+RSUVAMInY5oC7Vq3E5Sy3+RMl9f/42czquCSAXBGHHZw+oUphsPMxADqrBQhb4LQ
+	 WqOniGy7XR5Qq4213B2ZRnsrS57/nuaogXZbCiCWZqTjxzj/H3sx5LPGQ2XSnSls4rg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fztkuUXG;
-	arc=none smtp.remote-ip=209.85.161.71
-Received: from mail-oo1-f71.google.com (mail-oo1-f71.google.com [209.85.161.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MwjSjIY9;
+	arc=none smtp.remote-ip=209.85.215.197
+Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8722606A32C
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:33:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8722606A32C
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D4B8606A688
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:33:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D4B8606A688
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=fztkuUXG
-Received: by mail-oo1-f71.google.com with SMTP id 006d021491bc7-71c802b53deso1004020eaf.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:33:44 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=MwjSjIY9
+Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cd5ca3840c5so1545219a12.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:33:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797370424; x=1797975224; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+GmZfrJopJWAAs0cu5qbYicmWKhJeDXkxefHv0+d718=;
-        b=fztkuUXGpUfXjkSUjdttq1wb/2S2IaN0mNyPvzltPw6ovGRMTqR6goB8Owp60pWsua
-         ww0XqdqczRa1HII8o64/fd57CT2WQugUhDiY0+q6rLEv8QThf4mfWV6jEUAqaZoY8HQp
-         3WRjrqwB0VmPc2ZIpWGaAyWdrkdTmNd7ScO8AlykvPmAo7dF8/oYRXgbkKA7+cR0UZzs
-         WsTdsMZL8c6CKnaw69p9USj7xAXXR6qFYTOIRK+mDJTNIULleCamrWtVYS23HnQIeoys
-         cZxl5E7mVFLwvCqeadPaz65uPaRfniM8yYyoB8MIl5gViX650peYcJ2wlPNq04ZF03cQ
-         qh0g==
+        d=google.com; s=20260707; t=1797370426; x=1797975226; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=xxzJK4jFAx/oGQWLzYqwJodhAUv6AOEWx0WXXXXP9Ug=;
+        b=MwjSjIY9KHGGO6qjcw5bA37SVv46c9Fo8cLEFQ4w1zDT1LpZz9+ypPk3JqwTGLrRcx
+         c1TGIkiOiGR7GPrjyXJf8ndg5w7TpJmozmlZd0TYR4xvL2S938hAVKKJz8aM50GRRaPM
+         DPU4IptJVqGuWY8wrVP2kKHc1LKqmV7s08MTPcvXt6eY4G1WVoSvBN7a6PLGsnYT0n0b
+         SY5NaskqRY+BcWUOBsqzAKsPXOIbD/pZF6DjdChhJvumFayNV8Sb0loqXyjgryTNxRN0
+         rl5OmYRXwKFlk0TQfBb+v/sN3mqvMXhzjGHTvN5A2h5NNJKYsRyofaFdurYhGRjxeh3o
+         JhJw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797370424; x=1797975224;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+GmZfrJopJWAAs0cu5qbYicmWKhJeDXkxefHv0+d718=;
-        b=nSw2q6ewCqE+4SBHqbK40FEeNWm8O3s5M16kNnF4eBZE8du2hic/iyDHOnat5yh59a
-         qZ1jcEWdgJ1O9foNdsyqF+imP0vAxd8rTqXAPslxHhRm6rYnnkaTYaHcd0FU1lcDSK/E
-         XXvlOL3UAjJsQvuzhLvobom0OVn+X22/Y2COCyKJO1tqjuDgRU5pH7icRb7Fi+Vu9De3
-         kRPorRlLoMlUfSkUwTxQE1LywH7CgNbyzZFESELXgCZuOKc0EHVKhKEWjOJwCSichBo4
-         GNXtGCjg8GtpRuBwpG45QUQAbK3RpQreKVMiTrBDyFQx9h3WnLuGYywajWmlW+wtivw1
-         Gn4w==
-X-Forwarded-Encrypted: i=1; AL+hErHB7zY/ucMwQ6wZTaavczJtiETOegfByd2QtLQcU2NVCiG7ZnmCO7Iviq/FNf/cO+ScltMuZTqwMStk9+E=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGgcvgRaaPSukALJF7a7iKx19MsevPq0vpNqCj45UypKFLn1gLk
-	3FseCQjVQIp3Rwf4npOkS28wA/5YSNXLaexd9d0QLl7p/BVkJQ9xudsSzTZ8UMB6eh52l0Id2Gh
-	hh0nl7zwCWw==
-X-Received: from jaqa7.prod.google.com ([2002:a05:6638:187:b0:624:57b0:1408])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6820:c748:b0:71b:8658:f0a9
- with SMTP id 006d021491bc7-71ff5ce98abmr24440eaf.64.1797370423617; Tue, 15
- Dec 2026 13:33:43 -0800 (PST)
-Date: Tue, 15 Dec 2026 13:32:28 -0800
+        d=1e100.net; s=20260707; t=1797370426; x=1797975226;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=xxzJK4jFAx/oGQWLzYqwJodhAUv6AOEWx0WXXXXP9Ug=;
+        b=iyKU/Ja9uHMeSbR/p8N8Fj1Q50Tng6WHB/25lI1ApQkh1gEvRcSmVmpBFQzOIUl2ks
+         OxgbOXaR0BRE7Xc8KgRS/eOWzOkQ+iiCreu76JkafGwTeE9FJYMLVJDELAINTlzw7/mj
+         zeC7gulRbauFAdPyFmdHSQNpdUwmgi0ABVq8coCCcHHY/wi17vkDiVp+3H9WR43GBzqo
+         nJ4MoSPgk3w4kU/+vyd0b+GciGPgQ6+QoKz2khVo5WQeXJseLAFyd90kkLdJN51FyQAA
+         YyqILG+u6NN2P9ELvUzUT5uOK6vfay5Uh1sae3gjisqcMTncq4qXOtvxW/nKPia6Dhx/
+         ggmw==
+X-Forwarded-Encrypted: i=1; AL+hErGUblK3oJqZScSdLElNuLjJG06DapdjxmHd5Tp8TNcENIJ00mRVbY0FV3fbgY00wDbkH0X8v1A+nv7oTHc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFMmk0CHXmGbvjUWtrxHhO4SLWFniTd2TiFvG4eg07wNnk647Ob
+	zhrTt5o78fXoIs2tVOzwfG6wxGJJRymdPsz3pnxs5crJ5u0BNYOwYmQXr8PxZi/ABWkDnyJwx1d
+	9fWdcbyujwg==
+X-Received: from pghm5.prod.google.com ([2002:a63:f605:0:b0:cdd:8b79:746e])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:6a20:3d09:b0:424:f464:c4c3
+ with SMTP id adf61e73a8af0-42830ae82ccmr553254637.30.1797370426303; Tue, 15
+ Dec 2026 13:33:46 -0800 (PST)
+Date: Tue, 15 Dec 2026 13:32:29 -0800
 In-Reply-To: <cover.1797367001.git.irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +82,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <cover.1797367001.git.irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <d1aecb034096bc62552466fc17933daa270ac01a.1797367001.git.irogers@google.com>
-Subject: [PATCH v2 09/11] perf vendor events intel: Update novalake events
- from 1.05 to 1.06
+Message-ID: <3e98a5b977af0a2e32f15dfe868219796bb62824.1797367001.git.irogers@google.com>
+Subject: [PATCH v2 10/11] perf vendor events intel: Update pantherlake events
+ from 1.08 to 1.13
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
@@ -95,199 +96,586 @@ Cc: Thomas Falcon <thomas.falcon@intel.com>, Perry Taylor <perry.taylor@intel.co
 	Ed Baker <edward.baker@intel.com>, linux-perf-users@vger.kernel.org, 
 	linux-kernel@vger.kernel.org, Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
 The updated events were published in:
 
-  https://github.com/intel/perfmon/commit/7ed0e4838fa7adc3fccb2ab13091d476ea4b25ac
+  https://github.com/intel/perfmon/commit/4311a5e092d8419612d42975824949b64=
+0875add
+  https://github.com/intel/perfmon/commit/44d616500fed54ea37bcf7df7f31303e7=
+9d1dbf9
 
-Re-generate novalake events with create_perf_json.py:
+Re-generate pantherlake events with create_perf_json.py:
 
-- Deprecate cpu_core L1D.REPLACEMENT.
-- Update the cpu_core ARITH.IDIV_ACTIVE and cpu_atom UOPS_RETIRED.MS
-  descriptions.
+- Add cpu_atom MEM_BOUND_STALLS_IFETCH.{ALL,L2_HIT,L2_MISS,LLC_HIT,
+  LLC_MISS_OTHERMOD} and BR_INST_RETIRED.{FAR_BRANCH,TAKEN} events.
+- Add cpu_core MEM_TRANS_RETIRED.LOAD_LATENCY{,_GT_2} and
+  VEC_DISPATCHED.V0..V3 events.
+- Deprecate cpu_core L1D.REPLACEMENT, update the cpu_core
+  SQ_MISC.BUS_LOCK SampleAfterValue, and update the cpu_atom
+  MEM_BOUND_STALLS_LOAD.*, ARITH.IDIV_ACTIVE and
+  MACHINE_CLEARS.MEMORY_ORDERING descriptions.
 - Only list PDIST counters the MEM_TRANS_RETIRED.LOAD_LATENCY* events
   can be scheduled on, dropping counters outside the event's Counter
   list from the "Available PDIST counters" text.
 
-Fixes: 42a93c514e04 ("perf vendor events intel: Add novalake v1.00 events")
+Fixes: 1f9e24e4df00 ("perf vendor events: Add PantherLake events")
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
  tools/perf/pmu-events/arch/x86/mapfile.csv    |  2 +-
- .../pmu-events/arch/x86/novalake/cache.json   |  4 ++--
- .../pmu-events/arch/x86/novalake/memory.json  | 24 +++++++++----------
- .../arch/x86/novalake/pipeline.json           |  5 ++--
- 4 files changed, 18 insertions(+), 17 deletions(-)
+ .../arch/x86/pantherlake/cache.json           | 71 +++++++++++++++----
+ .../arch/x86/pantherlake/memory.json          | 47 +++++++++---
+ .../arch/x86/pantherlake/pipeline.json        | 60 +++++++++++++++-
+ 4 files changed, 154 insertions(+), 26 deletions(-)
 
-diff --git a/tools/perf/pmu-events/arch/x86/mapfile.csv b/tools/perf/pmu-events/arch/x86/mapfile.csv
-index 55a7f4bec439..f19227366946 100644
+diff --git a/tools/perf/pmu-events/arch/x86/mapfile.csv b/tools/perf/pmu-ev=
+ents/arch/x86/mapfile.csv
+index f19227366946..59254df7bfaa 100644
 --- a/tools/perf/pmu-events/arch/x86/mapfile.csv
 +++ b/tools/perf/pmu-events/arch/x86/mapfile.csv
-@@ -27,7 +27,7 @@ GenuineIntel-6-BD,v1.28,lunarlake,core
- GenuineIntel-6-(AA|AC|B5),v1.24,meteorlake,core
+@@ -28,7 +28,7 @@ GenuineIntel-6-(AA|AC|B5),v1.24,meteorlake,core
  GenuineIntel-6-1[AEF],v4,nehalemep,core
  GenuineIntel-6-2E,v4,nehalemex,core
--GenuineIntel-18-[13],v1.05,novalake,core
-+GenuineIntel-18-[13],v1.06,novalake,core
- GenuineIntel-6-(CC|D5|E5),v1.08,pantherlake,core
+ GenuineIntel-18-[13],v1.06,novalake,core
+-GenuineIntel-6-(CC|D5|E5),v1.08,pantherlake,core
++GenuineIntel-6-(CC|D5|E5),v1.13,pantherlake,core
  GenuineIntel-6-A7,v1.06,rocketlake,core
  GenuineIntel-6-2A,v19,sandybridge,core
-diff --git a/tools/perf/pmu-events/arch/x86/novalake/cache.json b/tools/perf/pmu-events/arch/x86/novalake/cache.json
-index 808858f1871e..079ac99f6348 100644
---- a/tools/perf/pmu-events/arch/x86/novalake/cache.json
-+++ b/tools/perf/pmu-events/arch/x86/novalake/cache.json
+ GenuineIntel-6-8F,v1.41,sapphirerapids,core
+diff --git a/tools/perf/pmu-events/arch/x86/pantherlake/cache.json b/tools/=
+perf/pmu-events/arch/x86/pantherlake/cache.json
+index 94606f00f4fe..3e249e9e94e9 100644
+--- a/tools/perf/pmu-events/arch/x86/pantherlake/cache.json
++++ b/tools/perf/pmu-events/arch/x86/pantherlake/cache.json
 @@ -29,11 +29,11 @@
          "Unit": "cpu_core"
      },
      {
--        "BriefDescription": "Cachelines replaced into the L0 and L1 d-cache. Successful replacements only (not blocked) and exclude WB-miss case",
+-        "BriefDescription": "Cachelines replaced into the L0 and L1 d-cach=
+e. Successful replacements only (not blocked) and exclude WB-miss case",
 +        "BriefDescription": "This event is deprecated.",
-         "Counter": "0,1,2,3,4,5,6,7",
+         "Counter": "0,1,2,3,4,5,6,7,8,9",
 +        "Deprecated": "1",
          "EventCode": "0x51",
          "EventName": "L1D.REPLACEMENT",
--        "PublicDescription": "Counts cachelines replaced into the L0 and L1 d-cache.",
+-        "PublicDescription": "Counts cachelines replaced into the L0 and L=
+1 d-cache.",
          "SampleAfterValue": "1000003",
          "UMask": "0x5",
          "Unit": "cpu_core"
-diff --git a/tools/perf/pmu-events/arch/x86/novalake/memory.json b/tools/perf/pmu-events/arch/x86/novalake/memory.json
-index 02ad16eaf444..442f364bab65 100644
---- a/tools/perf/pmu-events/arch/x86/novalake/memory.json
-+++ b/tools/perf/pmu-events/arch/x86/novalake/memory.json
-@@ -162,7 +162,7 @@
-         "EventCode": "0xcd",
-         "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT",
-         "MSRIndex": "0x3F6",
--        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than any number of cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
-+        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than any number of cycles.  Reported latency may be longer than just the memory latency.",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1",
+@@ -484,7 +484,54 @@
          "Unit": "cpu_core"
-@@ -175,7 +175,7 @@
+     },
+     {
+-        "BriefDescription": "Counts the number of unhalted cycles when the=
+ core is stalled due to an L1 demand load miss.",
++        "BriefDescription": "Counts the number of unhalted cycles when the=
+ core is stalled due to an instruction cache or TLB miss. Limited to a cycl=
+e count of 1023 per stall occurrence.",
++        "Counter": "0,1,2,3,4,5,6,7",
++        "EventCode": "0x35",
++        "EventName": "MEM_BOUND_STALLS_IFETCH.ALL",
++        "SampleAfterValue": "1000003",
++        "UMask": "0x7f",
++        "Unit": "cpu_atom"
++    },
++    {
++        "BriefDescription": "Counts the number of cycles the core is stall=
+ed due to an instruction cache or TLB miss which hit in the L2 cache. Limit=
+ed to a cycle count of 1023 per stall occurrence.",
++        "Counter": "0,1,2,3,4,5,6,7",
++        "EventCode": "0x35",
++        "EventName": "MEM_BOUND_STALLS_IFETCH.L2_HIT",
++        "PublicDescription": "Counts the number of cycles the core is stal=
+led due to an instruction cache or Translation Lookaside Buffer (TLB) miss =
+which hit in the L2 cache.",
++        "SampleAfterValue": "1000003",
++        "UMask": "0x1",
++        "Unit": "cpu_atom"
++    },
++    {
++        "BriefDescription": "Counts the number of cycles the core is stall=
+ed due to an instruction cache or TLB miss which missed the L2 cache. Limit=
+ed to a cycle count of 1023 per stall occurrence.",
++        "Counter": "0,1,2,3,4,5,6,7",
++        "EventCode": "0x35",
++        "EventName": "MEM_BOUND_STALLS_IFETCH.L2_MISS",
++        "SampleAfterValue": "1000003",
++        "UMask": "0x7e",
++        "Unit": "cpu_atom"
++    },
++    {
++        "BriefDescription": "Counts the number of unhalted cycles when the=
+ core is stalled due to an icache or itlb miss which hit in the LLC. Limite=
+d to a cycle count of 1023 per stall occurrence.",
++        "Counter": "0,1,2,3,4,5,6,7",
++        "EventCode": "0x35",
++        "EventName": "MEM_BOUND_STALLS_IFETCH.LLC_HIT",
++        "SampleAfterValue": "1000003",
++        "UMask": "0x6",
++        "Unit": "cpu_atom"
++    },
++    {
++        "BriefDescription": "Counts the number of unhalted cycles when the=
+ core is stalled due to an icache or itlb which missed all the caches, a sn=
+oop was required, and hits in another core or module on same die.  Another =
+core provides the data with a fwd, no fwd, or hitM. Limited to a cycle coun=
+t of 1023 per stall occurrence.",
++        "Counter": "0,1,2,3,4,5,6,7",
++        "EventCode": "0x35",
++        "EventName": "MEM_BOUND_STALLS_IFETCH.LLC_MISS_OTHERMOD",
++        "PublicDescription": "Counts the number of unhalted cycles when th=
+e core is stalled due to an icache or itlb which missed all the caches, a s=
+noop was required, and hits in other core or module on same die.  Another c=
+ore provides the data with a fwd, no fwd, or hitM.",
++        "SampleAfterValue": "1000003",
++        "UMask": "0x8",
++        "Unit": "cpu_atom"
++    },
++    {
++        "BriefDescription": "Counts the number of unhalted cycles when the=
+ core is stalled due to an L1 demand load miss. Limited to a cycle count of=
+ 1023 per stall occurrence.",
+         "Counter": "0,1,2,3,4,5,6,7",
+         "EventCode": "0x34",
+         "EventName": "MEM_BOUND_STALLS_LOAD.ALL",
+@@ -493,7 +540,7 @@
+         "Unit": "cpu_atom"
+     },
+     {
+-        "BriefDescription": "Counts the number of cycles the core is stall=
+ed due to a demand load which hit in the L2 cache.",
++        "BriefDescription": "Counts the number of cycles the core is stall=
+ed due to a demand load which hit in the L2 cache. Limited to a cycle count=
+ of 1023 per stall occurrence.",
+         "Counter": "0,1,2,3,4,5,6,7",
+         "EventCode": "0x34",
+         "EventName": "MEM_BOUND_STALLS_LOAD.L2_HIT",
+@@ -503,7 +550,7 @@
+         "Unit": "cpu_atom"
+     },
+     {
+-        "BriefDescription": "Counts the number of cycles the core is stall=
+ed due to a demand load which hit in the L2 cache.",
++        "BriefDescription": "Counts the number of cycles the core is stall=
+ed due to a demand load which missed the L2 cache. Limited to a cycle count=
+ of 1023 per stall occurrence.",
+         "Counter": "0,1,2,3,4,5,6,7",
+         "EventCode": "0x34",
+         "EventName": "MEM_BOUND_STALLS_LOAD.L2_MISS",
+@@ -512,7 +559,7 @@
+         "Unit": "cpu_atom"
+     },
+     {
+-        "BriefDescription": "Counts the number of unhalted cycles when the=
+ core is stalled due to a demand load miss which hit in the LLC.",
++        "BriefDescription": "Counts the number of unhalted cycles when the=
+ core is stalled due to a demand load miss which hit in the LLC. Limited to=
+ a cycle count of 1023 per stall occurrence.",
+         "Counter": "0,1,2,3,4,5,6,7",
+         "EventCode": "0x34",
+         "EventName": "MEM_BOUND_STALLS_LOAD.LLC_HIT",
+@@ -521,7 +568,7 @@
+         "Unit": "cpu_atom"
+     },
+     {
+-        "BriefDescription": "Counts the number of unhalted cycles when the=
+ core is stalled due to a demand load miss which hit in the LLC, no snoop w=
+as required. LLC provided data.",
++        "BriefDescription": "Counts the number of unhalted cycles when the=
+ core is stalled due to a demand load miss which hit in the LLC, no snoop w=
+as required. LLC provided data. Limited to a cycle count of 1023 per stall =
+occurrence.",
+         "Counter": "0,1,2,3,4,5,6,7",
+         "EventCode": "0x34",
+         "EventName": "MEM_BOUND_STALLS_LOAD.LLC_HIT_NOSNOOP",
+@@ -530,7 +577,7 @@
+         "Unit": "cpu_atom"
+     },
+     {
+-        "BriefDescription": "Counts the number of unhalted cycles when the=
+ core is stalled due to a demand load miss which hit in the LLC, a snoop wa=
+s required, the snoop misses  or the snoop hits but no fwd. LLC provides th=
+e data.",
++        "BriefDescription": "Counts the number of unhalted cycles when the=
+ core is stalled due to a demand load miss which hit in the LLC, a snoop wa=
+s required, the snoop misses  or the snoop hits but no fwd. LLC provides th=
+e data. Limited to a cycle count of 1023 per stall occurrence.",
+         "Counter": "0,1,2,3,4,5,6,7",
+         "EventCode": "0x34",
+         "EventName": "MEM_BOUND_STALLS_LOAD.LLC_HIT_SNOOP",
+@@ -539,7 +586,7 @@
+         "Unit": "cpu_atom"
+     },
+     {
+-        "BriefDescription": "Counts the number of unhalted cycles when the=
+ core is stalled due to a demand load miss which missed all the local cache=
+s.",
++        "BriefDescription": "Counts the number of unhalted cycles when the=
+ core is stalled due to a demand load miss which missed all the local cache=
+s. Limited to a cycle count of 1023 per stall occurrence.",
+         "Counter": "0,1,2,3,4,5,6,7",
+         "EventCode": "0x34",
+         "EventName": "MEM_BOUND_STALLS_LOAD.LLC_MISS",
+@@ -548,7 +595,7 @@
+         "Unit": "cpu_atom"
+     },
+     {
+-        "BriefDescription": "Counts the number of unhalted cycles when the=
+ core is stalled due to a demand load miss which missed all the caches.  DR=
+AM, MMIO or other LOCAL memory type provides the data.",
++        "BriefDescription": "Counts the number of unhalted cycles when the=
+ core is stalled due to a demand load miss which missed all the caches.  DR=
+AM, MMIO or other LOCAL memory type provides the data. Limited to a cycle c=
+ount of 1023 per stall occurrence.",
+         "Counter": "0,1,2,3,4,5,6,7",
+         "EventCode": "0x34",
+         "EventName": "MEM_BOUND_STALLS_LOAD.LLC_MISS_LOCALMEM",
+@@ -557,7 +604,7 @@
+         "Unit": "cpu_atom"
+     },
+     {
+-        "BriefDescription": "Counts the number of unhalted cycles when the=
+ core is stalled due to a demand load miss which missed all the caches, a s=
+noop was required, and hits in other core or module on same die.  Another c=
+ore provides the data with a fwd, no fwd, or hitM.",
++        "BriefDescription": "Counts the number of unhalted cycles when the=
+ core is stalled due to a demand load miss which missed all the caches, a s=
+noop was required, and hits in other core or module on same die.  Another c=
+ore provides the data with a fwd, no fwd, or hitM. Limited to a cycle count=
+ of 1023 per stall occurrence.",
+         "Counter": "0,1,2,3,4,5,6,7",
+         "EventCode": "0x34",
+         "EventName": "MEM_BOUND_STALLS_LOAD.LLC_MISS_OTHERMOD",
+@@ -1608,7 +1655,7 @@
+         "EventCode": "0x2c",
+         "EventName": "SQ_MISC.BUS_LOCK",
+         "PublicDescription": "Counts the more expensive bus lock needed to=
+ enforce cache coherency for certain memory accesses that need to be done a=
+tomically.  Can be created by issuing an atomic instruction (via the LOCK p=
+refix) which causes a cache line split or accesses uncacheable memory.",
+-        "SampleAfterValue": "100003",
++        "SampleAfterValue": "503",
+         "UMask": "0x10",
+         "Unit": "cpu_core"
+     },
+diff --git a/tools/perf/pmu-events/arch/x86/pantherlake/memory.json b/tools=
+/perf/pmu-events/arch/x86/pantherlake/memory.json
+index 7bacac5190b9..49d69faf3ebf 100644
+--- a/tools/perf/pmu-events/arch/x86/pantherlake/memory.json
++++ b/tools/perf/pmu-events/arch/x86/pantherlake/memory.json
+@@ -78,7 +78,7 @@
+         "Counter": "0,1,2,3,4,5,6,7,8,9",
+         "EventCode": "0xc3",
+         "EventName": "MACHINE_CLEARS.MEMORY_ORDERING",
+-        "PublicDescription": "Counts the number of Machine Clears detected=
+ dye to memory ordering. Memory Ordering Machine Clears may apply when a me=
+mory read may not conform to the memory ordering rules of the x86 architect=
+ure",
++        "PublicDescription": "Counts the number of Machine Clears detected=
+ due to memory ordering. Memory Ordering Machine Clears may apply when a me=
+mory read may not conform to the memory ordering rules of the x86 architect=
+ure",
+         "SampleAfterValue": "100003",
+         "UMask": "0x2",
+         "Unit": "cpu_core"
+@@ -92,6 +92,18 @@
+         "UMask": "0x8002",
+         "Unit": "cpu_atom"
+     },
++    {
++        "BriefDescription": "Counts randomly selected loads when the laten=
+cy from first dispatch to completion is greater than any number of cycles."=
+,
++        "Counter": "2,3,4,5,6,7,8,9",
++        "Data_LA": "1",
++        "EventCode": "0xcd",
++        "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY",
++        "MSRIndex": "0x3F6",
++        "PublicDescription": "Counts randomly selected loads when the late=
+ncy from first dispatch to completion is greater than any number of cycles.=
+  Reported latency may be longer than just the memory latency.",
++        "SampleAfterValue": "100003",
++        "UMask": "0x1",
++        "Unit": "cpu_core"
++    },
+     {
+         "BriefDescription": "Counts randomly selected loads when the laten=
+cy from first dispatch to completion is greater than 1024 cycles.",
+         "Counter": "2,3,4,5,6,7,8,9",
+@@ -100,7 +112,7 @@
          "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_1024",
          "MSRIndex": "0x3F6",
          "MSRValue": "0x400",
--        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 1024 cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
-+        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 1024 cycles.  Reported latency may be longer than just the memory latency.",
+-        "PublicDescription": "Counts randomly selected loads when the late=
+ncy from first dispatch to completion is greater than 1024 cycles.  Reporte=
+d latency may be longer than just the memory latency. Available PDIST count=
+ers: 0,1",
++        "PublicDescription": "Counts randomly selected loads when the late=
+ncy from first dispatch to completion is greater than 1024 cycles.  Reporte=
+d latency may be longer than just the memory latency.",
          "SampleAfterValue": "53",
          "UMask": "0x1",
          "Unit": "cpu_core"
-@@ -188,7 +188,7 @@
+@@ -113,7 +125,7 @@
          "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_128",
          "MSRIndex": "0x3F6",
          "MSRValue": "0x80",
--        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 128 cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
-+        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 128 cycles.  Reported latency may be longer than just the memory latency.",
+-        "PublicDescription": "Counts randomly selected loads when the late=
+ncy from first dispatch to completion is greater than 128 cycles.  Reported=
+ latency may be longer than just the memory latency. Available PDIST counte=
+rs: 0,1",
++        "PublicDescription": "Counts randomly selected loads when the late=
+ncy from first dispatch to completion is greater than 128 cycles.  Reported=
+ latency may be longer than just the memory latency.",
          "SampleAfterValue": "1009",
          "UMask": "0x1",
          "Unit": "cpu_core"
-@@ -201,7 +201,7 @@
+@@ -126,11 +138,24 @@
          "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_16",
          "MSRIndex": "0x3F6",
          "MSRValue": "0x10",
--        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 16 cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
-+        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 16 cycles.  Reported latency may be longer than just the memory latency.",
+-        "PublicDescription": "Counts randomly selected loads when the late=
+ncy from first dispatch to completion is greater than 16 cycles.  Reported =
+latency may be longer than just the memory latency. Available PDIST counter=
+s: 0,1",
++        "PublicDescription": "Counts randomly selected loads when the late=
+ncy from first dispatch to completion is greater than 16 cycles.  Reported =
+latency may be longer than just the memory latency.",
          "SampleAfterValue": "20011",
          "UMask": "0x1",
          "Unit": "cpu_core"
-@@ -214,7 +214,7 @@
-         "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_2",
-         "MSRIndex": "0x3F6",
-         "MSRValue": "0x2",
--        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 2 cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
-+        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 2 cycles.  Reported latency may be longer than just the memory latency.",
-         "SampleAfterValue": "100003",
-         "UMask": "0x1",
-         "Unit": "cpu_core"
-@@ -227,7 +227,7 @@
+     },
++    {
++        "BriefDescription": "Counts randomly selected loads when the laten=
+cy from first dispatch to completion is greater than 2 cycles.",
++        "Counter": "2,3,4,5,6,7,8,9",
++        "Data_LA": "1",
++        "EventCode": "0xcd",
++        "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_2",
++        "MSRIndex": "0x3F6",
++        "MSRValue": "0x2",
++        "PublicDescription": "Counts randomly selected loads when the late=
+ncy from first dispatch to completion is greater than 2 cycles.  Reported l=
+atency may be longer than just the memory latency.",
++        "SampleAfterValue": "100003",
++        "UMask": "0x1",
++        "Unit": "cpu_core"
++    },
+     {
+         "BriefDescription": "Counts randomly selected loads when the laten=
+cy from first dispatch to completion is greater than 2048 cycles.",
+         "Counter": "2,3,4,5,6,7,8,9",
+@@ -139,7 +164,7 @@
          "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_2048",
          "MSRIndex": "0x3F6",
          "MSRValue": "0x800",
--        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 2048 cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
-+        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 2048 cycles.  Reported latency may be longer than just the memory latency.",
+-        "PublicDescription": "Counts randomly selected loads when the late=
+ncy from first dispatch to completion is greater than 2048 cycles.  Reporte=
+d latency may be longer than just the memory latency. Available PDIST count=
+ers: 0,1",
++        "PublicDescription": "Counts randomly selected loads when the late=
+ncy from first dispatch to completion is greater than 2048 cycles.  Reporte=
+d latency may be longer than just the memory latency.",
          "SampleAfterValue": "23",
          "UMask": "0x1",
          "Unit": "cpu_core"
-@@ -240,7 +240,7 @@
+@@ -152,7 +177,7 @@
          "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_256",
          "MSRIndex": "0x3F6",
          "MSRValue": "0x100",
--        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 256 cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
-+        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 256 cycles.  Reported latency may be longer than just the memory latency.",
+-        "PublicDescription": "Counts randomly selected loads when the late=
+ncy from first dispatch to completion is greater than 256 cycles.  Reported=
+ latency may be longer than just the memory latency. Available PDIST counte=
+rs: 0,1",
++        "PublicDescription": "Counts randomly selected loads when the late=
+ncy from first dispatch to completion is greater than 256 cycles.  Reported=
+ latency may be longer than just the memory latency.",
          "SampleAfterValue": "503",
          "UMask": "0x1",
          "Unit": "cpu_core"
-@@ -253,7 +253,7 @@
+@@ -165,7 +190,7 @@
          "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_32",
          "MSRIndex": "0x3F6",
          "MSRValue": "0x20",
--        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 32 cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
-+        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 32 cycles.  Reported latency may be longer than just the memory latency.",
+-        "PublicDescription": "Counts randomly selected loads when the late=
+ncy from first dispatch to completion is greater than 32 cycles.  Reported =
+latency may be longer than just the memory latency. Available PDIST counter=
+s: 0,1",
++        "PublicDescription": "Counts randomly selected loads when the late=
+ncy from first dispatch to completion is greater than 32 cycles.  Reported =
+latency may be longer than just the memory latency.",
          "SampleAfterValue": "100007",
          "UMask": "0x1",
          "Unit": "cpu_core"
-@@ -266,7 +266,7 @@
+@@ -178,7 +203,7 @@
          "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_4",
          "MSRIndex": "0x3F6",
          "MSRValue": "0x4",
--        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 4 cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
-+        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 4 cycles.  Reported latency may be longer than just the memory latency.",
+-        "PublicDescription": "Counts randomly selected loads when the late=
+ncy from first dispatch to completion is greater than 4 cycles.  Reported l=
+atency may be longer than just the memory latency. Available PDIST counters=
+: 0,1",
++        "PublicDescription": "Counts randomly selected loads when the late=
+ncy from first dispatch to completion is greater than 4 cycles.  Reported l=
+atency may be longer than just the memory latency.",
          "SampleAfterValue": "100003",
          "UMask": "0x1",
          "Unit": "cpu_core"
-@@ -279,7 +279,7 @@
+@@ -191,7 +216,7 @@
          "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_512",
          "MSRIndex": "0x3F6",
          "MSRValue": "0x200",
--        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 512 cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
-+        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 512 cycles.  Reported latency may be longer than just the memory latency.",
+-        "PublicDescription": "Counts randomly selected loads when the late=
+ncy from first dispatch to completion is greater than 512 cycles.  Reported=
+ latency may be longer than just the memory latency. Available PDIST counte=
+rs: 0,1",
++        "PublicDescription": "Counts randomly selected loads when the late=
+ncy from first dispatch to completion is greater than 512 cycles.  Reported=
+ latency may be longer than just the memory latency.",
          "SampleAfterValue": "101",
          "UMask": "0x1",
          "Unit": "cpu_core"
-@@ -292,7 +292,7 @@
+@@ -204,7 +229,7 @@
          "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_64",
          "MSRIndex": "0x3F6",
          "MSRValue": "0x40",
--        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 64 cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
-+        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 64 cycles.  Reported latency may be longer than just the memory latency.",
+-        "PublicDescription": "Counts randomly selected loads when the late=
+ncy from first dispatch to completion is greater than 64 cycles.  Reported =
+latency may be longer than just the memory latency. Available PDIST counter=
+s: 0,1",
++        "PublicDescription": "Counts randomly selected loads when the late=
+ncy from first dispatch to completion is greater than 64 cycles.  Reported =
+latency may be longer than just the memory latency.",
          "SampleAfterValue": "2003",
          "UMask": "0x1",
          "Unit": "cpu_core"
-@@ -305,7 +305,7 @@
+@@ -217,7 +242,7 @@
          "EventName": "MEM_TRANS_RETIRED.LOAD_LATENCY_GT_8",
          "MSRIndex": "0x3F6",
          "MSRValue": "0x8",
--        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 8 cycles.  Reported latency may be longer than just the memory latency. Available PDIST counters: 0,1",
-+        "PublicDescription": "Counts randomly selected loads when the latency from first dispatch to completion is greater than 8 cycles.  Reported latency may be longer than just the memory latency.",
+-        "PublicDescription": "Counts randomly selected loads when the late=
+ncy from first dispatch to completion is greater than 8 cycles.  Reported l=
+atency may be longer than just the memory latency. Available PDIST counters=
+: 0,1",
++        "PublicDescription": "Counts randomly selected loads when the late=
+ncy from first dispatch to completion is greater than 8 cycles.  Reported l=
+atency may be longer than just the memory latency.",
          "SampleAfterValue": "50021",
          "UMask": "0x1",
          "Unit": "cpu_core"
-diff --git a/tools/perf/pmu-events/arch/x86/novalake/pipeline.json b/tools/perf/pmu-events/arch/x86/novalake/pipeline.json
-index 382d08f79416..9b0dbe677683 100644
---- a/tools/perf/pmu-events/arch/x86/novalake/pipeline.json
-+++ b/tools/perf/pmu-events/arch/x86/novalake/pipeline.json
+diff --git a/tools/perf/pmu-events/arch/x86/pantherlake/pipeline.json b/too=
+ls/perf/pmu-events/arch/x86/pantherlake/pipeline.json
+index 5685114edddb..36c0997117bc 100644
+--- a/tools/perf/pmu-events/arch/x86/pantherlake/pipeline.json
++++ b/tools/perf/pmu-events/arch/x86/pantherlake/pipeline.json
 @@ -31,12 +31,12 @@
          "Unit": "cpu_atom"
      },
      {
--        "BriefDescription": "Cycles when integer divide unit is busy executing divide or square root operations.",
-+        "BriefDescription": "Cycles when integer divide unit is busy executing divide operations.",
-         "Counter": "0,1,2,3,4,5,6,7",
+-        "BriefDescription": "Cycles when integer divide unit is busy execu=
+ting divide or square root operations.",
++        "BriefDescription": "Cycles when integer divide unit is busy execu=
+ting divide operations.",
+         "Counter": "0,1,2,3,4,5,6,7,8,9",
          "CounterMask": "1",
          "EventCode": "0xb0",
          "EventName": "ARITH.IDIV_ACTIVE",
--        "PublicDescription": "Counts cycles when divide unit is busy executing divide or square root operations. Accounts for integer operations only.",
-+        "PublicDescription": "Counts cycles when divide unit is busy executing divide operations. Accounts for integer operations only.",
+-        "PublicDescription": "Counts cycles when divide unit is busy execu=
+ting divide or square root operations. Accounts for integer operations only=
+.",
++        "PublicDescription": "Counts cycles when divide unit is busy execu=
+ting divide operations. Accounts for integer operations only.",
          "SampleAfterValue": "1000003",
          "UMask": "0x8",
          "Unit": "cpu_core"
-@@ -2413,6 +2413,7 @@
-         "Data_LA": "1",
-         "EventCode": "0xc2",
-         "EventName": "UOPS_RETIRED.MS",
-+        "PublicDescription": "Counts the number of uops that are from the complex flows issued by the micro-sequencer (MS).  This includes uops from flows due to complex instructions, faults, assists, and inserted flows. Available PDIST counters: 0,1",
+@@ -218,6 +218,16 @@
+         "UMask": "0x2",
+         "Unit": "cpu_core"
+     },
++    {
++        "BriefDescription": "Counts the number of far branch instructions =
+retired, includes far jump, far call and return, and interrupt call and ret=
+urn.",
++        "Counter": "0,1,2,3,4,5,6,7",
++        "EventCode": "0xc4",
++        "EventName": "BR_INST_RETIRED.FAR_BRANCH",
++        "PublicDescription": "Counts the number of far branch instructions=
+ retired, includes far jump, far call and return, and interrupt call and re=
+turn. Available PDIST counters: 0,1",
++        "SampleAfterValue": "1000003",
++        "UMask": "0x100",
++        "Unit": "cpu_atom"
++    },
+     {
+         "BriefDescription": "Far branch instructions retired.",
+         "Counter": "0,1,2,3,4,5,6,7,8,9",
+@@ -528,6 +538,16 @@
+         "UMask": "0xfb",
+         "Unit": "cpu_core"
+     },
++    {
++        "BriefDescription": "Counts the total number of taken branch instr=
+uctions retired",
++        "Counter": "0,1,2,3,4,5,6,7",
++        "EventCode": "0xc4",
++        "EventName": "BR_INST_RETIRED.TAKEN",
++        "PublicDescription": "Counts the total number of taken branch inst=
+ructions retired Available PDIST counters: 0,1",
++        "SampleAfterValue": "1000003",
++        "UMask": "0x1fb",
++        "Unit": "cpu_atom"
++    },
+     {
+         "BriefDescription": "Counts the total number of mispredicted branc=
+h instructions retired for all branch types.",
+         "Counter": "0,1,2,3,4,5,6,7",
+@@ -2636,5 +2656,41 @@
          "SampleAfterValue": "1000003",
-         "UMask": "0x4",
+         "UMask": "0x100",
          "Unit": "cpu_atom"
--- 
++    },
++    {
++        "BriefDescription": "Counts number of vector uops dispatched on VE=
+C0",
++        "Counter": "0,1,2,3,4,5,6,7,8,9",
++        "EventCode": "0xb4",
++        "EventName": "VEC_DISPATCHED.V0",
++        "SampleAfterValue": "1000003",
++        "UMask": "0x1",
++        "Unit": "cpu_core"
++    },
++    {
++        "BriefDescription": "Counts number of vector uops dispatched on VE=
+C1",
++        "Counter": "0,1,2,3,4,5,6,7,8,9",
++        "EventCode": "0xb4",
++        "EventName": "VEC_DISPATCHED.V1",
++        "SampleAfterValue": "1000003",
++        "UMask": "0x2",
++        "Unit": "cpu_core"
++    },
++    {
++        "BriefDescription": "Counts number of vector uops dispatched on VE=
+C2",
++        "Counter": "0,1,2,3,4,5,6,7,8,9",
++        "EventCode": "0xb4",
++        "EventName": "VEC_DISPATCHED.V2",
++        "SampleAfterValue": "1000003",
++        "UMask": "0x4",
++        "Unit": "cpu_core"
++    },
++    {
++        "BriefDescription": "Counts number of vector uops dispatched on VE=
+C3",
++        "Counter": "0,1,2,3,4,5,6,7,8,9",
++        "EventCode": "0xb4",
++        "EventName": "VEC_DISPATCHED.V3",
++        "SampleAfterValue": "1000003",
++        "UMask": "0x8",
++        "Unit": "cpu_core"
+     }
+ ]
+--=20
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
