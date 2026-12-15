@@ -1,60 +1,66 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.243.164.118
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797320865;
-	b=0/5OtZ1j5LZSNYOX606cfHGOwyp9tU/I7iFbVYK2xJrtLH80GqNGFGgQTunf3RxHfaWP
-	 /Tuu46inrLCeRgkT4eWzKs17lXnvYeM2f+A1shrRJxg4iKlxaRcLHgdQK6Fz5FxFVDSn+
-	 DPRCNkZZTFexhSGNplcHUKq4fENEqezRzagJW9bTSazoV7bTEEB3Tvw7/vWsZePWshphw
-	 Xh2PzAjt5k08n1PkJ6IR2eimLaUcKQuR83Fip9sjNNW+1O2jxeHM4h7V6FudA4DqebRdb
-	 //j8f9TQ3L2SPdCGmqA7TSkUoNtk0aQhQVhTnqQhufe9h5SWsS6h5sTswvPYNg+bTuA==
+	t=1797320880;
+	b=Uu/185kuKrzm3eERepz4EyMvZ6n8vGudJlq2rqsQW/JNIRvm444McDKGKFiXf+36X1hl
+	 y2vJBrjGfxnJ00+3UUdfGAMVJE9fsNKKTAZSB+mWkEzJsCilZ0aHXf8UNjgxjfZNCnhTH
+	 20xb4WS92J6ZJtOXlzOFQq1srLwcYkoPVyRzHl1aARNK65BQ0TXyNK4PAi3DQ9+E9kUBM
+	 QW5Y2ovXPoY+P3pklMe55ZOmVrP1yN8F1yf6IKEoRnAPc5eXAHE5Vs19DZZ/6BBzm41Lq
+	 84Hf8uXSaNG+2ttfLOZ7jpXXEKTcseeebpl+XuePZXhAPQbgHyfYhfxQ0J1o9m+2cjQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797320865;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=vEslthl+xhxv2lSx7M4/wav1IOkGe6VzvrkqEY0a4i4=;
-	b=jtHqEcZAtASAVfFQrQuQ66rTnbMxw/zO242VYb0ijYVol+0K4UCLXonKcjva9HVvdanB
-	 AHb/eDyqFBGgIQlzbNqTEsKprwIFN+hdf/uZJZoLzszm1S0fI0PjrkcRi1dwwCjOrbsmX
-	 M5xkv6nU/P8TlVxJcOSHLs6noR4OHfhP2FE6CHKfq3ibPyMrDEkJuYwY059iUCMmGhEg7
-	 7HyGlyQ5vF407hkK72KoeF0BNkZTe8o+sm9YniIQlA3zsWrrv3FEg7jLZxu9U/R55uMBB
-	 tnWPs3vmUmxRyCeclwkJP3T3YOIZis9As4QmFt5NptVWQlrUKK6h2Qi6wRI+m4Q2jrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797320880;
+	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 User-Agent:MIME-Version:X-malware-bazaar;
+	bh=s5AotTAmUWiiEzVzdPeKYVERckiRjgdS8sd4v/r7TuM=;
+	b=pMQwBkLGUQ3jg6FDjfsijWetTz7P14/z2+R5PMNkn+7S4Zlg5HqqmZ71/LiYEIcHn3A+
+	 ZFJVa0TzJ4+3y+Q5f+xMsSLp4CHzl+DDgqsDkF8UUU53kc11FvKnrn23SwJlTxeGrBV9I
+	 WgJiGn/IEewOG/tVt5j/JYXo4LSXi8+YfXMzNVeEtmWaOx9RQbkNKz5/YNMSTtdjYqhSu
+	 6IIviXRiNZyj4V4klyeFLcu6kMaGflRhg1/aHgI+eEdXxMrAQHxPaUvTXtPfKyuuvuG2a
+	 qUOlX9qtGXmmvx9CPg0cizaQ6j3WuBVYohRMyGSmmwXhlSHl8SGaVK2LI2ES+JQsnnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=stu.xidian.edu.cn;
-	spf=pass smtp.mailfrom=stu.xidian.edu.cn;
-	arc=none smtp.remote-ip=162.243.164.118
-Received: from zg8tmtyylji0my4xnjqumte4.icoremail.net (zg8tmtyylji0my4xnjqumte4.icoremail.net [162.243.164.118])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0B3FA606A326;
-	Tue, 15 Dec 2026 07:47:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B3FA606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=stu.xidian.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=stu.xidian.edu.cn
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=stu.xidian.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
-	Message-Id:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=vEslthl+xhxv2lSx7M4/wav1IOkGe6Vzvr
-	kqEY0a4i4=; b=Ktk2YKSST2sZIztmB+nofVSZtR4al8ST+Hfz0BvWQcdOjqwIEu
-	2KDL3S4wxDZbIG2ct3pj+6rCpliw9FAY9yBRY63on2G02icCLGJ4r7/PBtHfmfIL
-	6pCf1UzYdWxrvCkoejCBsk61ctsl4/hUcdSnFo9yadjqY/Mfu+Lc6uHks=
-Received: from LAPTOP-FRMFRHCN.localdomain (unknown [2408:8670:ae1:0:54eb:1022:4e6f:51d4])
-	by hzbj-edu-front-3.icoremail.net (Coremail) with UTF8SMTPA id BbQMCkAGKpB48CBrpSJMAA--.58644S4;
-	Tue, 15 Dec 2026 15:47:37 +0800 (CST)
-From: Haoli Zhang <26031212468@stu.xidian.edu.cn>
-To: gregkh@linuxfoundation.org
-Cc: nkapron@google.com,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+87802e8946bb3ca6c325@syzkaller.appspotmail.com,
-	vineet789thakran@gmail.com,
-	tkdkei@outlook.jp,
-	25031212117@stu.xidian.edu.cn,
-	byu@xidian.edu.cn
-Subject: [PATCH v3 2/2] usb: gadget: uvc: resolve linked string IDs at bind time
-Date: Tue, 15 Dec 2026 15:47:01 +0800
-Message-Id: <20261215074701.2410546-3-26031212468@stu.xidian.edu.cn>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261215074701.2410546-1-26031212468@stu.xidian.edu.cn>
-References: <20261214152141.35250-1-tkdkei@outlook.jp>
- <20261215074701.2410546-1-26031212468@stu.xidian.edu.cn>
+	dmarc=permerror header.from=sipsolutions.net;
+	spf=pass smtp.mailfrom=sipsolutions.net;
+	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=lzop2f5N;
+	arc=none smtp.remote-ip=168.119.38.16
+Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DAF6D606A31D;
+	Tue, 15 Dec 2026 07:47:59 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=lzop2f5N
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
+	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
+	Resent-Cc:Resent-Message-ID; bh=s5AotTAmUWiiEzVzdPeKYVERckiRjgdS8sd4v/r7TuM=;
+	t=1797320879; x=1798530479; b=lzop2f5N/2aE50Rcv6BgOYSr/IZ/w3XSa+T9JX3VegjRoTr
+	qTmeshclcCVUlXSUG2XGWh3H8ydopBcpm4nZ2Qmc5ZvEphkQRrCczFGSEbZQKhrKSTU4RjiC2Nj8K
+	8i2a2K1zBA4fp00+qkkBgKdpQ8dDklR+IXRvkwhqgyrQgbLYk5hE5xcErYCkzFO4e1EKfi7xjNxDR
+	AHRMoz/Ntwd2+5mnGFKAoI/DJnil91ustzyNKhx5T3h6Pf7ispY4PginoF7sjkP5q4/qoNOCNeHg+
+	5bio2JXrsVWx6OS/MyA7R2IYCN+OlAKm7DstQTFiTcSwcJTLxRDNFzkF3xI20aEw==;
+Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
+	(Exim 4.98.2)
+	(envelope-from <johannes@sipsolutions.net>)
+	id 1xdNGH-00000003BdO-2CDn;
+	Tue, 15 Dec 2026 08:47:49 +0100
+Message-ID: <8b81891e8b57b9f09a2da754c2ed577f0da86e38.camel@sipsolutions.net>
+Subject: Re: [PATCH wireless] wifi: mac80211: fix use-after-free in
+ ieee80211_rx_h_data()
+From: Johannes Berg <johannes@sipsolutions.net>
+To: Elkin Cruz <elkin@google.com>
+Cc: linux-wireless@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	llvm@lists.linux.dev, irogers@google.com
+Date: Tue, 15 Dec 2026 08:47:47 +0100
+In-Reply-To: <20261214222909.2478813-1-elkin@google.com>
+References: <20261125221536.1417085-1-elkin@google.com>
+	 <20261214222909.2478813-1-elkin@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,218 +70,16 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:BbQMCkAGKpB48CBrpSJMAA--.58644S4
-X-Coremail-Antispam: 1UD129KBjvJXoW3JF4DZrWrZFykXw13uF1DGFg_yoWxZr1rpF
-	4Yk3yUZrW5AFs0ga48W3WkZry5CanxAa4UGry7t3Z5J3sxGFyqvrnrKr45CF13AFyxCw47
-	tFsYgryYvw4UCrDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUUmm14x267AKxVWrJVCq3wAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2048vs2IY020E87I2jVAFwI0_Jryl82xGYIkIc2
-	x26xkF7I0E14v26r4j6ryUM28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48ve4kI8wA2z4x0
-	Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1l84
-	ACjcxK6I8E87Iv67AKxVW8Jr0_Cr1UM28EF7xvwVC2z280aVCY1x0267AKxVW8Jr0_Cr1U
-	M2vYz4IE04k24VAvwVAKI4IrM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI64
-	kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8JwAm
-	72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64vIr41lF7I21c0EjII2zVCS5cI20VAGYx
-	C7MxkF7I0En4kS14v26r1q6r43MxkIecxEwVCYIwCF04k20xvY0x0EwIxGrwCFx2IqxVCF
-	s4IE7xkEbVWUJVW8JwC20s026c02F40E14v26r1j6r18MI8I3I0E7480Y4vE14v26r106r
-	1rMI8E67AF67kF1VAFwI0_Jw0_GFylIxkGc2Ij64vIr41lIxAIcVC0I7IYx2IY67AKxVWU
-	JVWUCwCI42IY6xIIjxv20xvEc7CjxVAFwI0_Gr0_Cr1lIxAIcVCF04k26cxKx2IYs7xG6r
-	1j6r1xMIIF0xvEx4A2jsIE14v26r1j6r4UMIIF0xvEx4A2jsIEc7CjxVAFwI0_Gr0_Gr1U
-	YxBIdaVFxhVjvjDU0xZFpf9x0pRl38nUUUUU=
-X-CM-SenderInfo: yswqjiasrskluy6v33wo0lvxldqovvfxof0/1tbiAgUIEWsgA2B19wAAs0
+X-malware-bazaar: not-scanned
 
-The UVC function and its extension units cache the IDs of linked configfs
-strings. Those IDs can change when another string is removed and the
-remaining strings are renumbered. A later UVC bind can select the wrong
-string or index past cdev->usb_strings.
+On Mon, 2026-12-14 at 22:29 +0000, Elkin Cruz wrote:
+> Hi Johannes,
+>=20
+> Friendly ping
 
-Store pointers to the linked strings and read their current IDs while
-binding. Protect pointer updates and use with opts->lock, and keep each
-configfs string item alive while its link exists. This prevents stale IDs
-and dangling pointers when links and string items are removed concurrently.
+FWIW, I consider all pings unfriendly since you can easily know that the
+patch is still pending by checking patchwork. Reading your mail and
+replying just took time out of whatever little time I have to _actually_
+look at patches.
 
-The pointer-based string-ID lookup follows Vineet Thakran's UVC patches 2/3
-and 3/3. This patch adds configfs dependencies to keep linked string items
-alive until their links are removed.
-
-Co-developed-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-Signed-off-by: Jinning Zhang <25031212117@stu.xidian.edu.cn>
-Co-developed-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Bin Yu <byu@xidian.edu.cn>
-Signed-off-by: Haoli Zhang <26031212468@stu.xidian.edu.cn>
----
- drivers/usb/gadget/function/f_uvc.c        |  19 ++++++-----
- drivers/usb/gadget/function/uvc_configfs.c |  48 ++++++++++++++++++++--------
- drivers/usb/gadget/function/uvc_configfs.h |   2 +-
- drivers/usb/gadget/function/u_uvc.h        |  10 +++---
- 4 files changed, 50 insertions(+), 29 deletions(-)
-diff --git a/drivers/usb/gadget/function/f_uvc.c b/drivers/usb/gadget/function/f_uvc.c
---- a/drivers/usb/gadget/function/f_uvc.c
-+++ b/drivers/usb/gadget/function/f_uvc.c
-@@ -783,8 +783,8 @@
- 	 * have one pick up the ID.
- 	 */
- 	list_for_each_entry(xu, &opts->extension_units, list)
--		if (xu->string_descriptor_index)
--			xu->desc.iExtension = cdev->usb_strings[xu->string_descriptor_index].id;
-+		xu->desc.iExtension = xu->string ?
-+			cdev->usb_strings[xu->string->usb_string.id].id : 0;
- 
- 	/*
- 	 * We attach the hard-coded defaults incase the user does not provide
-@@ -798,14 +798,15 @@
- 		goto error_unlock;
- 	}
- 
--	uvc_iad.iFunction = opts->iad_index ? cdev->usb_strings[opts->iad_index].id :
-+	uvc_iad.iFunction = opts->iad_string ?
-+			    cdev->usb_strings[opts->iad_string->usb_string.id].id :
- 			    us[UVC_STRING_CONTROL_IDX].id;
--	uvc_streaming_intf_alt0.iInterface = opts->vs0_index ?
--					     cdev->usb_strings[opts->vs0_index].id :
--					     us[UVC_STRING_STREAMING_IDX].id;
--	uvc_streaming_intf_alt1.iInterface = opts->vs1_index ?
--					     cdev->usb_strings[opts->vs1_index].id :
--					     us[UVC_STRING_STREAMING_IDX].id;
-+	uvc_streaming_intf_alt0.iInterface = opts->vs0_string ?
-+			cdev->usb_strings[opts->vs0_string->usb_string.id].id :
-+			us[UVC_STRING_STREAMING_IDX].id;
-+	uvc_streaming_intf_alt1.iInterface = opts->vs1_string ?
-+			cdev->usb_strings[opts->vs1_string->usb_string.id].id :
-+			us[UVC_STRING_STREAMING_IDX].id;
- 
- 	/* Allocate interface IDs. */
- 	if ((ret = usb_interface_id(c, f)) < 0)
-diff --git a/drivers/usb/gadget/function/uvc_configfs.c b/drivers/usb/gadget/function/uvc_configfs.c
---- a/drivers/usb/gadget/function/uvc_configfs.c
-+++ b/drivers/usb/gadget/function/uvc_configfs.c
-@@ -1190,6 +1190,7 @@
- 	struct config_item *gadget_item;
- 	struct gadget_string *string;
- 	struct config_item *strings;
-+	struct f_uvc_opts *opts;
- 	int ret = 0;
- 
- 	mutex_lock(su_mutex); /* for navigating configfs hierarchy */
-@@ -1203,7 +1204,15 @@
- 	}
- 
- 	string = to_gadget_string(tgt);
--	xu->string_descriptor_index = string->usb_string.id;
-+	opts = to_f_uvc_opts(src->ci_parent->ci_parent->ci_parent);
-+	/* Keep the target alive while the configfs link exists. */
-+	ret = configfs_depend_item_unlocked(src->ci_group->cg_subsys, tgt);
-+	if (ret)
-+		goto put_strings;
-+
-+	mutex_lock(&opts->lock);
-+	xu->string = string;
-+	mutex_unlock(&opts->lock);
- 
- put_strings:
- 	config_item_put(strings);
-@@ -1226,9 +1235,10 @@
- 
- 	mutex_lock(&opts->lock);
- 
--	xu->string_descriptor_index = 0;
--
--	mutex_unlock(&opts->lock);
-+	xu->string = NULL;
-+
-+	mutex_unlock(&opts->lock);
-+	configfs_undepend_item_unlocked(tgt);
- 
- 	mutex_unlock(su_mutex);
- }
-@@ -3659,18 +3669,27 @@
- 	}
- 
- 	string = to_gadget_string(tgt);
-+	if (strcmp(tgt->ci_name, "iad_desc") &&
-+	    strcmp(tgt->ci_name, "vs0_desc") &&
-+	    strcmp(tgt->ci_name, "vs1_desc")) {
-+		ret = -EINVAL;
-+		goto put_strings;
-+	}
-+
-+	/* Keep the target alive while the configfs link exists. */
-+	ret = configfs_depend_item_unlocked(src->ci_group->cg_subsys, tgt);
-+	if (ret)
-+		goto put_strings;
- 
- 	opts = to_f_uvc_opts(src);
- 	mutex_lock(&opts->lock);
- 
- 	if (!strcmp(tgt->ci_name, "iad_desc"))
--		opts->iad_index = string->usb_string.id;
-+		opts->iad_string = string;
- 	else if (!strcmp(tgt->ci_name, "vs0_desc"))
--		opts->vs0_index = string->usb_string.id;
--	else if (!strcmp(tgt->ci_name, "vs1_desc"))
--		opts->vs1_index = string->usb_string.id;
-+		opts->vs0_string = string;
- 	else
--		ret = -EINVAL;
-+		opts->vs1_string = string;
- 
- 	mutex_unlock(&opts->lock);
- 
-@@ -3689,13 +3708,14 @@
- 	mutex_lock(&opts->lock);
- 
- 	if (!strcmp(tgt->ci_name, "iad_desc"))
--		opts->iad_index = 0;
-+		opts->iad_string = NULL;
- 	else if (!strcmp(tgt->ci_name, "vs0_desc"))
--		opts->vs0_index = 0;
-+		opts->vs0_string = NULL;
- 	else if (!strcmp(tgt->ci_name, "vs1_desc"))
--		opts->vs1_index = 0;
--
--	mutex_unlock(&opts->lock);
-+		opts->vs1_string = NULL;
-+
-+	mutex_unlock(&opts->lock);
-+	configfs_undepend_item_unlocked(tgt);
- }
- 
- static const struct configfs_item_operations uvc_func_item_ops = {
-diff --git a/drivers/usb/gadget/function/uvc_configfs.h b/drivers/usb/gadget/function/uvc_configfs.h
---- a/drivers/usb/gadget/function/uvc_configfs.h
-+++ b/drivers/usb/gadget/function/uvc_configfs.h
-@@ -181,7 +181,7 @@
- struct uvcg_extension {
- 	struct config_item item;
- 	struct list_head list;
--	u8 string_descriptor_index;
-+	struct gadget_string *string;
- 	struct uvcg_extension_unit_descriptor desc;
- };
- 
-diff --git a/drivers/usb/gadget/function/u_uvc.h b/drivers/usb/gadget/function/u_uvc.h
---- a/drivers/usb/gadget/function/u_uvc.h
-+++ b/drivers/usb/gadget/function/u_uvc.h
-@@ -83,12 +83,12 @@
- 	struct uvc_descriptor_header			**uvc_ss_streaming_cls;
- 
- 	/*
--	 * Indexes into the function's string descriptors allowing users to set
--	 * custom descriptions rather than the hard-coded defaults.
-+	 * Strings linked by the user to set custom descriptions rather than
-+	 * the hard-coded defaults.
- 	 */
--	u8						iad_index;
--	u8						vs0_index;
--	u8						vs1_index;
-+	struct gadget_string				*iad_string;
-+	struct gadget_string				*vs0_string;
-+	struct gadget_string				*vs1_string;
- 
- 	/*
- 	 * Read/write access to configfs attributes is handled by configfs.
-
--- 
-2.43.0
-
+johannes
