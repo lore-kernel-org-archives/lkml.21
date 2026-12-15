@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339867;
-	b=TES3i7F8VQFhtXOV2zWXriHNdNq+QYqHlJQGHJhg+Zk3Bod9pYN5OZpYE1O+3NI5SfYw
-	 c86kl/KclNThuHQMncHEJ1/a/EDJp0f8hRkAq9Ic36yj/PRyos1W7QewwHJtMCB7GoChk
-	 8UAPpjRUXXOAyqprUJEY93QyuO77kiw2Ln7XcqXBy3USM6mowyIK2pmvM22uS9Ig39SRQ
-	 R4i60/urpNckRXyMU72TfU1Fn0enqcLm68FE3aOKYVit5gmwb3ZLPw/ctWHOnjMwZH29p
-	 FtK5eKFoqo9y7eRA+L6JiqQXtAMmjwgbkrvOvnz5/eRx31rmW9J0cfF0C++WzR5fL9A==
+	t=1797339873;
+	b=fxdZqfCVG2rnhPZ++Pugy9qKLpNws+fe/u5m4I0oChw6/i9Aoe/sg+edNipJUKH5MXxj
+	 zdcV2GnFmTzTKIeG+OKnOCKlri3FFmLasmI3SEoC35258VRrAzEpitZ+yEVEflYomqOpG
+	 CgyttnBHZq8EaH7bkEQCTu6DKe2pY851UuI4lZP7ehLqElvWGXvmxWBSF31QvH9F3WM8G
+	 nKOM2y7KjivYdePU179VLt3qNrHXNREoWEtUYfNmUTRmMyX2JaUsCe7BGekRls/+AL5jS
+	 cTo2ugr2tXZWXhI+ja3Vr9a5i9YrcTPI439N3hmrpbYKDZUc9Sd+N9DFH4UXXKpTcEQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339867;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339873;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=lsgCZtgrRbj3ajtnnrOyBki0Tu767W0NMp3p7zDLlFw=;
-	b=viTvSEPbCWrd3/sAb7/DQFAbSRNWgeJpOZH2ep/A2kFjAF0Iy3uKpqbRGrs7blEsEVNs
-	 XMnlfjkrhBz/rd84GohJdDM3Ezf/ZO/IlzGMVhWFLSL239yxILD5bFtj4YZG+hBYZuYiS
-	 n1NZ7h1+xhULk9UEfVpwUj3WcNpo+w8tdPEquB9LTgYb2vbBSwnluQH3y/yhWON3I+nvv
-	 8nsasWBIAVtE43w7taxJ36VVp1SWYNZFOeygzyD5gl3BKeNR+yCSc0yk8zPRee7NKaEGG
-	 NX/VMTPlTb2IMTk3z/oEtF60oB4x37iGIiPwyBDCrhCVg3xqJ6AY6P/Y4MIFyqUlASw==
+	bh=Jn9mEH6q+NuLUTnZOlzgLzsrukskN0ckZZOHfNEk9WI=;
+	b=fUZ8afQ5mboOQ2nWElsz6qbniC/68ZfiRsuPJODbVUy+QMfkvffaRW/pL6g6a7g1j9Cg
+	 Zs/uCtsTZkVtghaCbCnWnxDt+PvyxTj6o+dNdCNWsRXkcmL1rd2qjAs41e9LZFxGwR/0a
+	 qEmbm4W9itvv1xlrPkG85P5AOfRANiR/lmZE/NhM8xWw+AGhwDXUWUdfVabSM8FwbGWQz
+	 RaINg8f5stcBEvegBZ51qwm6Ik0+5raLfheI/rr6fVwJdo3x4KQNlEln9rm4jYfGHz9w8
+	 aG4UGWVrIUGkXEVEwmB2m5z9BR5HDn1s1FEsYnLPG44OA1N7ZCsvEnS4QuTrZOkUy6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SdJcGl3v;
-	arc=none smtp.remote-ip=209.85.216.47
-Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=quyE3Y9M;
+	arc=none smtp.remote-ip=209.85.215.176
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 581CE606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:04:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 581CE606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFCA8606A324
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:04:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFCA8606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SdJcGl3v
-Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b602512f9aso361767a91.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:04:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=quyE3Y9M
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ccca948203aso334594a12.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:04:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797339867; x=1797944667; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797339872; x=1797944672; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=lsgCZtgrRbj3ajtnnrOyBki0Tu767W0NMp3p7zDLlFw=;
-        b=SdJcGl3vJ+EiZdaJ3yvNt6xVsXoULzE10hjo8Vu9iPV24OKJeHCBO6SJYmIIWBfFmF
-         MnhVweqd2fM6rq9XVcu1dmXsFN9JXCZ4jJW1z1U1Z+8200WnFvYuquCg0kDsc5FLkJf9
-         fqpQ5uyuobR8cIi/l/kN02FJeWPKJXHINps4MoneSznfVZ+FZK6XDEd0DU/WUZ/0tVCS
-         rRQYHq3fG5gnarKtnbeZYf5LAqpGMFl6UDc+KYWksk+MfH69WCNI4dBoPqHVLfmW/Bjv
-         XC6VyF5i249mTNzUmC3/wn9Odi4+HsE+QPDrrpguhATeMJ8/UbvSWPU7oam7PzK1/alp
-         H5WA==
+        bh=Jn9mEH6q+NuLUTnZOlzgLzsrukskN0ckZZOHfNEk9WI=;
+        b=quyE3Y9M0lc/7VjTyYfO7eK9qAVh/nzX9e2WB1I7DSLHrTkzAZmpqLXnOHNwtpDhoS
+         P+F1e3CvG6qU1Kbp/IcrtKuHLlWQqEyAA5PgC+kkKkVGag6vScSot67pqoEXrTu80kj9
+         kdcXLOgwIIiC6vu7E95Clvi6pF1Bv6zladauHgPu8KcpPXCASc2BBlXxQZTfpi+87aB9
+         LCjar4sdDtezquKbgTfhKvTyud5lMYrZ6OkQTTmOkxl54PMUlWEBMrjFWDmKYEzS+/9p
+         LNLsSxIn9ZZ0uUEFZXIgBV6nIPmFXP+anbqTnSqZBlmaX7iD2w5oUa7pjiN2BGMcaFRi
+         YjHA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797339867; x=1797944667;
+        d=1e100.net; s=20260707; t=1797339872; x=1797944672;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=lsgCZtgrRbj3ajtnnrOyBki0Tu767W0NMp3p7zDLlFw=;
-        b=sCUorvjZLAjfcWRUEVkcMKyWa9jmDNSmfGDNBq/1jgufiUZhPIBKAnkkGNbyBwkX6B
-         B4nGhDp3XGlTL/jqiiSHecSe1FLNQLntkZOjjPpCLVOSok6it+CGMR78cTsodi+iNK+D
-         4snSshST/gwiV3ldvX8fHVzsKlkkNCSaVj4+HfSPTXDfUYNzNbkxSnmBPUzFg/HKudO9
-         HTFmi1SixWs3Qbq8mq1cwad72yP6dNGqa445V9OJrhsnGRcSY5nDk52QwjCzcN6oMPq3
-         Psdq827os/cCJJnDQToKUkvaKWOs9pSSOEFG5wZN0YF8fi5UcvFuCpgBQIg1m7OQASfy
-         qSRw==
-X-Forwarded-Encrypted: i=1; AL+hErEn9BwChdx6vvSz/gbMlGcQ+kMBs8O8XNIyCqTO47yPnj2FcT/Fn9hCLgyXr+cH0g60F7OCiA9fCCEJVd4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEjvJg1VG9d0NBJyNNkwF6UOyTPq/Gi5aPn4wxNmHFcFWAyKOZh
-	TelIpxsCOuycJuEtLZNF5RnxqGZllSDkhVD5/6OVDHJvbnvcBT2d+1O+
-X-Gm-Gg: AZFdTZfjCXVp/vsQLBY2g1hsJIoQ6uFdLKh2Uf8d/BROMX2IFgcYq5YuJlLNOItY0ac
-	lGvpr8vaNL5wwsDElR2NfPhndHTkkqQaexZ4ob6UmdlgadZFRFNJvx0UhywTAiMImWZtgi6rVdW
-	7sq936NBqy70XP2wokCMOHz6jOyr/Br/AnXQh+KhKnMHNox5GsHpNUvLoasua+ndA78/Zp9AqfT
-	RllMa93vVZIfUWhxzUOjpCh2dEfV9lG9ZDmx+tylzCglaCKkGYXLzkXF/dxkuVjtRkXrG8RkZKW
-	VRUsP/JXd9FtKQJpLBW8gklOIVVGkJyF6ngM8Yys/Y7e/is+ypVvRKZ8FuNgO+36HvXRq14Ht7I
-	+6AU5Z+m/jfxA0t5HDpq5G7YK5KqNbk9kACxag5xWAVKsXosTbmXp+TuUFJNtcPFZrGJAaaGfU7
-	GmGJz4gGiLj/KHlEV5Q2/v9100o34SEv7wTWnYKAoDCikVTdcwEsWLmm5WT7RTzxKOXtQJP8vZg
-	pp2TEyMjYRzVYHfgUUqrEzWf0D6OEXPWW7bc9YnUBQoN92S7+zQ2RH/P5yeCsVblgcOt1y2XEy6
-	R3rqQUV2eNKrxrlZZ+9DAX4t2YN/s6a8ScH0x3NdkYWZSipPN2PXA373jA7oTr7L8SDcmJty6+d
-	/58ZSczOOuQvxug0=
-X-Received: by 2002:a17:90b:2750:b0:3b0:91ce:672e with SMTP id 98e67ed59e1d1-3b93135c45emr1989598a91.17.1797339866648;
-        Tue, 15 Dec 2026 05:04:26 -0800 (PST)
+        bh=Jn9mEH6q+NuLUTnZOlzgLzsrukskN0ckZZOHfNEk9WI=;
+        b=bzx6r+7dw6Y1n6VmB3lxxA0dvqNenbIrsln+NOdxfPduz3ihJKY+Hp69TcBgNGrL3d
+         VN8YuU1TVivlWjY5MwsGRGp8ODd92qVy6GKPdijgT5fJR66veJhF7YUOvyUU5QASds6W
+         TgndEt/vFp8jnDYcwLWxQB+2Famq1PY5ncci/4ZBm7EqkIVIXUUma7XWew3VRnFHwyhy
+         iM6ghpRJrYpAH+lU9DNCaY9VtYTtsugBoPMMqqKRuInPhf3LhpggMPnNCw+rUIWOyUjS
+         CBSba1ihDymzFy44GtVH6Z5ckRReq4EWS+Ar2s287rBCyIpVVnWT4YyMteFFyyMDmm4G
+         jZUw==
+X-Forwarded-Encrypted: i=1; AL+hErFTYQFlhjMtoxH8YuCU1tDvhtzf1bb15c4i1E4bb5Y12VfJ7gACILJ7jdXR4AE1A9PbOrYSvSWogioMs9A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFbl02b5lA293zGowZ1YPI8BpW9/7UfVueZQ+HTE/TMgB6ewnlk
+	QukRiVaDxbFK8IdhSqjVbYfcaS2FDvAr9wcgiZ9rMOGgfrMRCf00wGW7
+X-Gm-Gg: AZFdTZej1MvtGmuuEvFzhtTVLn7oCdtMXQqDjP4yBwiVeNnISf2BsaA/vLoaHfPgJcB
+	Lk5Cmtskvnl31SVYu57J2BuUzs0gSxDLkjAYy/pdVMgNOyKlW3jWNu/BQwK2ESqeoFsDoDm5Vpj
+	tJ0ePhXNXajj9CH8POnr9mntIaMR6xJCmww+6HG5guJ/UPKZbD/cmhLU2mKBQpDa5jYBK82E0+L
+	5EEBrDihDvmOnRh3IpC5mJq48GF8rnQxSuFd2lK8HaJ97VZFjwH3of4ALE5cvKiUd0cteBvx5Fp
+	/+G9iozTTEhHHLVmIfbauaXFrUlTjd9DHowiHpESZi7r0FtqrQKqxnvIQee97htuU/KNpAz1o6i
+	S+RmB5cgVTKfGVAevSDp+oG7V1K8ZnaxbVimklFKbB63rdMscWCamZuUBAS7Mw5hXD95sHMvsJF
+	2EAygE5ZHB6LpMdboxz9JMcPPHQF8jDSdtaOlX4bIbO2EUaQTDkq75rrnSHIRYO8E8zKq4uP3Fq
+	QcKMVnoh+oOBzfIxABOfMZrMckZcF+8/1lrBUrppkf7vLp/4XmxAhElc8O9dLsMUQ+UkxrkxVLL
+	XSb9p+wspH/jXMQxGPhl8+/45Ss9FgfdZ+F2HNUNXf9DrFPh3qhNcTTdZDJ4MLFU1NG4vg==
+X-Received: by 2002:a17:90b:2b4d:b0:3b4:ab19:ae09 with SMTP id 98e67ed59e1d1-3b931c3bffamr1803834a91.52.1797339872143;
+        Tue, 15 Dec 2026 05:04:32 -0800 (PST)
 Received: from Vicious.localdomain ([103.37.82.147])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934b95e13sm3931458a91.5.2026.12.15.05.04.21
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934b95e13sm3931458a91.5.2026.12.15.05.04.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 05:04:26 -0800 (PST)
+        Tue, 15 Dec 2026 05:04:31 -0800 (PST)
 From: Ashmit Kumar <work.ashmitkumar@gmail.com>
 To: Jonathan Cameron <jic23@kernel.org>,
 	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
@@ -94,9 +93,9 @@ Cc: Andy Shevchenko <andy@kernel.org>,
 	linux-staging@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
 	Ashmit Kumar <work.ashmitkumar@gmail.com>
-Subject: [PATCH v3 1/2] staging: iio: addac: adt7316-spi: Fix DMA-unsafe stack buffers in SPI transfers
-Date: Tue, 15 Dec 2026 13:03:45 +0000
-Message-ID: <20261215130347.3369-2-work.ashmitkumar@gmail.com>
+Subject: [PATCH v3 2/2] staging: iio: addac: adt7316-spi: Replace spi_write_then_read() with spi_sync_transfer()
+Date: Tue, 15 Dec 2026 13:03:46 +0000
+Message-ID: <20261215130347.3369-3-work.ashmitkumar@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261215130347.3369-1-work.ashmitkumar@gmail.com>
 References: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
@@ -112,182 +111,97 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-In adt7316_spi_multi_read() and adt7316_spi_multi_write(), stack-allocated
-buffers (cmd and buf) are passed directly to spi_write(). Because SPI
-controllers may perform DMA directly on spi_write() buffers, passing stack
-memory is not DMA-safe and can trigger DMA-API warnings or corrupt memory
-when CONFIG_VMAP_STACK is enabled.
+spi_write_then_read() uses a single global mutex and bounce buffer shared
+across all SPI devices in the system, which can cause lock contention.
 
-Add a per-device struct adt7316_spi_state allocated via devm_kzalloc()
-with an IIO_DMA_MINALIGN-aligned transfer buffer, protect buffer accesses
-with a per-device mutex (devm_mutex_init() and guard(mutex)), and use
-st->buf with spi_write().
+Add an IIO_DMA_MINALIGN-aligned rx_buf to struct adt7316_spi_state (kept
+in its own cache line so tx_buf and rx_buf can both be mapped safely within
+the same spi_message), and replace spi_write_then_read() in
+adt7316_spi_multi_read() with spi_sync_transfer() followed by memcpy().
 
-Suggested-by: Andy Shevchenko <andriy.shevchenko@intel.com>
 Signed-off-by: Ashmit Kumar <work.ashmitkumar@gmail.com>
 ---
- drivers/staging/iio/addac/adt7316-spi.c | 74 +++++++++++++++++--------
- 1 file changed, 51 insertions(+), 23 deletions(-)
+ drivers/staging/iio/addac/adt7316-spi.c | 33 +++++++++++++++++--------
+ 1 file changed, 23 insertions(+), 10 deletions(-)
 
 diff --git a/drivers/staging/iio/addac/adt7316-spi.c b/drivers/staging/iio/addac/adt7316-spi.c
-index 459dd7416b1d..64b3d41b3fb3 100644
+index 64b3d41b3fb3..592b1eb10800 100644
 --- a/drivers/staging/iio/addac/adt7316-spi.c
 +++ b/drivers/staging/iio/addac/adt7316-spi.c
-@@ -6,11 +6,15 @@
-  * Copyright 2010 Analog Devices Inc.
-  */
+@@ -29,7 +29,8 @@ struct adt7316_spi_state {
+ 	 * DMA (thus cache coherency maintenance) requires the
+ 	 * transfer buffers to live in their own cache lines.
+ 	 */
+-	u8 buf[ADT7316_REG_MAX_ADDR + 2] __aligned(IIO_DMA_MINALIGN);
++	u8 tx_buf[ADT7316_REG_MAX_ADDR + 2] __aligned(IIO_DMA_MINALIGN);
++	u8 rx_buf[ADT7316_REG_MAX_ADDR] __aligned(IIO_DMA_MINALIGN);
+ };
  
-+#include <linux/cleanup.h>
- #include <linux/device.h>
-+#include <linux/iio/iio.h>
- #include <linux/kernel.h>
- #include <linux/module.h>
- #include <linux/interrupt.h>
-+#include <linux/mutex.h>
- #include <linux/spi/spi.h>
-+#include <linux/string.h>
- 
- #include "adt7316.h"
- 
-@@ -18,33 +22,44 @@
- #define ADT7316_SPI_CMD_READ		0x91
- #define ADT7316_SPI_CMD_WRITE		0x90
- 
-+struct adt7316_spi_state {
-+	struct spi_device *spi;
-+	struct mutex lock; /* serialize SPI transfer buffer access */
-+	/*
-+	 * DMA (thus cache coherency maintenance) requires the
-+	 * transfer buffers to live in their own cache lines.
-+	 */
-+	u8 buf[ADT7316_REG_MAX_ADDR + 2] __aligned(IIO_DMA_MINALIGN);
-+};
-+
  /*
-  * adt7316 register access by SPI
-  */
- 
+@@ -39,6 +40,15 @@ struct adt7316_spi_state {
  static int adt7316_spi_multi_read(void *client, u8 reg, u8 count, u8 *data)
  {
--	struct spi_device *spi_dev = client;
--	u8 cmd[2];
-+	struct adt7316_spi_state *st = client;
+ 	struct adt7316_spi_state *st = client;
++	struct spi_transfer xfers[2] = {
++		{
++			.tx_buf = st->tx_buf,
++			.len = 1,
++		},
++		{
++			.rx_buf = st->rx_buf,
++		},
++	};
  	int ret;
  
  	if (count > ADT7316_REG_MAX_ADDR)
- 		count = ADT7316_REG_MAX_ADDR;
+@@ -46,23 +56,26 @@ static int adt7316_spi_multi_read(void *client, u8 reg, u8 count, u8 *data)
  
--	cmd[0] = ADT7316_SPI_CMD_WRITE;
--	cmd[1] = reg;
-+	guard(mutex)(&st->lock);
+ 	guard(mutex)(&st->lock);
  
--	ret = spi_write(spi_dev, cmd, 2);
-+	st->buf[0] = ADT7316_SPI_CMD_WRITE;
-+	st->buf[1] = reg;
+-	st->buf[0] = ADT7316_SPI_CMD_WRITE;
+-	st->buf[1] = reg;
++	st->tx_buf[0] = ADT7316_SPI_CMD_WRITE;
++	st->tx_buf[1] = reg;
+ 
+-	ret = spi_write(st->spi, st->buf, 2);
++	ret = spi_write(st->spi, st->tx_buf, 2);
+ 	if (ret < 0) {
+ 		dev_err(&st->spi->dev, "SPI fail to select reg\n");
+ 		return ret;
+ 	}
+ 
+-	st->buf[0] = ADT7316_SPI_CMD_READ;
++	st->tx_buf[0] = ADT7316_SPI_CMD_READ;
++	xfers[1].len = count;
+ 
+-	ret = spi_write_then_read(st->spi, st->buf, 1, data, count);
++	ret = spi_sync_transfer(st->spi, xfers, ARRAY_SIZE(xfers));
+ 	if (ret < 0) {
+ 		dev_err(&st->spi->dev, "SPI read data error\n");
+ 		return ret;
+ 	}
+ 
++	memcpy(data, st->rx_buf, count);
 +
-+	ret = spi_write(st->spi, st->buf, 2);
- 	if (ret < 0) {
--		dev_err(&spi_dev->dev, "SPI fail to select reg\n");
-+		dev_err(&st->spi->dev, "SPI fail to select reg\n");
- 		return ret;
- 	}
- 
--	cmd[0] = ADT7316_SPI_CMD_READ;
-+	st->buf[0] = ADT7316_SPI_CMD_READ;
- 
--	ret = spi_write_then_read(spi_dev, cmd, 1, data, count);
-+	ret = spi_write_then_read(st->spi, st->buf, 1, data, count);
- 	if (ret < 0) {
--		dev_err(&spi_dev->dev, "SPI read data error\n");
-+		dev_err(&st->spi->dev, "SPI read data error\n");
- 		return ret;
- 	}
- 
-@@ -53,25 +68,25 @@ static int adt7316_spi_multi_read(void *client, u8 reg, u8 count, u8 *data)
- 
- static int adt7316_spi_multi_write(void *client, u8 reg, u8 count, u8 *data)
- {
--	struct spi_device *spi_dev = client;
--	u8 buf[ADT7316_REG_MAX_ADDR + 2];
--	int i, ret;
-+	struct adt7316_spi_state *st = client;
-+	int ret;
- 
- 	if (count > ADT7316_REG_MAX_ADDR)
- 		count = ADT7316_REG_MAX_ADDR;
- 
--	buf[0] = ADT7316_SPI_CMD_WRITE;
--	buf[1] = reg;
--	for (i = 0; i < count; i++)
--		buf[i + 2] = data[i];
-+	guard(mutex)(&st->lock);
-+
-+	st->buf[0] = ADT7316_SPI_CMD_WRITE;
-+	st->buf[1] = reg;
-+	memcpy(&st->buf[2], data, count);
- 
--	ret = spi_write(spi_dev, buf, count + 2);
-+	ret = spi_write(st->spi, st->buf, count + 2);
- 	if (ret < 0) {
--		dev_err(&spi_dev->dev, "SPI write error\n");
-+		dev_err(&st->spi->dev, "SPI write error\n");
- 		return ret;
- 	}
- 
--	return ret;
-+	return 0;
+ 	return 0;
  }
  
- static int adt7316_spi_read(void *client, u8 reg, u8 *data)
-@@ -90,14 +105,15 @@ static int adt7316_spi_write(void *client, u8 reg, u8 val)
+@@ -76,11 +89,11 @@ static int adt7316_spi_multi_write(void *client, u8 reg, u8 count, u8 *data)
  
- static int adt7316_spi_probe(struct spi_device *spi_dev)
- {
-+	struct adt7316_spi_state *st;
- 	struct adt7316_bus bus = {
--		.client = spi_dev,
- 		.irq = spi_dev->irq,
- 		.read = adt7316_spi_read,
- 		.write = adt7316_spi_write,
- 		.multi_read = adt7316_spi_multi_read,
- 		.multi_write = adt7316_spi_multi_write,
- 	};
-+	int ret;
+ 	guard(mutex)(&st->lock);
  
- 	/* don't exceed max specified SPI CLK frequency */
- 	if (spi_dev->max_speed_hz > ADT7316_SPI_MAX_FREQ_HZ) {
-@@ -106,6 +122,18 @@ static int adt7316_spi_probe(struct spi_device *spi_dev)
- 		return -EINVAL;
- 	}
+-	st->buf[0] = ADT7316_SPI_CMD_WRITE;
+-	st->buf[1] = reg;
+-	memcpy(&st->buf[2], data, count);
++	st->tx_buf[0] = ADT7316_SPI_CMD_WRITE;
++	st->tx_buf[1] = reg;
++	memcpy(&st->tx_buf[2], data, count);
  
-+	st = devm_kzalloc(&spi_dev->dev, sizeof(*st), GFP_KERNEL);
-+	if (!st)
-+		return -ENOMEM;
-+
-+	st->spi = spi_dev;
-+
-+	ret = devm_mutex_init(&spi_dev->dev, &st->lock);
-+	if (ret)
-+		return ret;
-+
-+	bus.client = st;
-+
- 	/*
- 	 * The device powers up in I2C mode. Switching to SPI mode
- 	 * requires sending a sequence of SPI writes as described in
-@@ -118,9 +146,9 @@ static int adt7316_spi_probe(struct spi_device *spi_dev)
- 	 *
- 	 * TL;DR: Do not change this!
- 	 */
--	adt7316_spi_write(spi_dev, 0, 0);
--	adt7316_spi_write(spi_dev, 0, 0);
--	adt7316_spi_write(spi_dev, 0, 0);
-+	adt7316_spi_write(st, 0, 0);
-+	adt7316_spi_write(st, 0, 0);
-+	adt7316_spi_write(st, 0, 0);
- 
- 	return adt7316_probe(&spi_dev->dev, &bus, spi_dev->modalias);
- }
+-	ret = spi_write(st->spi, st->buf, count + 2);
++	ret = spi_write(st->spi, st->tx_buf, count + 2);
+ 	if (ret < 0) {
+ 		dev_err(&st->spi->dev, "SPI write error\n");
+ 		return ret;
 -- 
 2.43.0
 
