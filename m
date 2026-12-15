@@ -1,91 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.17
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797367394;
-	b=C+nerXUOXyyH/WHbisV5cl94FPWGrjbM8of/cb9EA2KYC0wqVs/+bbnvfaYrzQvyFt9q
-	 0lB+F6NzD+0O6Iuo9jzpkr1v6mC0ywzrVJnWJjQhdnt46mG5HGlew1sBt+mqt88PLYGEo
-	 VkUkNPXQ/Ru1BBQBR26GTQ9IK5mvYInTApGezOyEQpX6cenCddep37A6hY5gSojgUNaDr
-	 aXx+8/Ctb6UJfjINqdsdQHI50BBPRwBWCHHfLFz7M7LWm5vs3hf/4t1SeL9Q8BtFBz6s0
-	 r1B4gaRMMk2xhBi7RhcGV6nMUEIQ730d8/stK/wfwtdDvWNsA4bvU8YkcTjU8N97piw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797367394;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=DRuBNLS5OSdnt5nnyfShlJlwBGjeK0aXC+MRaRPo4/U=;
-	b=sYjLBGbRgDRL3LffqxWy5n8X0M+YxeAQbn6pYQAL6umsLJHfoX8cnGBE3joVRUyT8/aJ
-	 szS4E9ze9chow7tSPSU+U8k244sHZLweCCFii7k4ISOUo7QNXL3u7fAUVYVm6saEHWKdj
-	 Lw5gPiOf+5iwpjetFHSgYy9yMhZEX2giCp/ekTGKbzvMTNWN8ydcqzDA5G4bXErFXxE2y
-	 gavlvSNcUwamuf3T6IufOz8p9uxDdECvH1806QGG9ejPkU7Ni2zG8QTRa18piOsDy+toH
-	 yvowtjX8QOuzI3aHxF8uYiEYMo7oUYwp6NyNuk3S76poisZH6vLm46ZujaefVtYIQ/w==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="h2/dMDl8";
-	arc=none smtp.remote-ip=198.175.65.17
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.17])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.34
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797367421;
+	b=v6ZnLtbGPfwBayAN5EulKvQVMfuP/RNY5B6XrtTp9C4/hXhRuO3EKZYHSAqciyLqEXFf
+	 LGYpGjcDAm+ViZ0ov3VwXiqzsiIP+frzpvTEeA8Cq9E+jwCSQo7X0E5gBMcGAUwfqSfJh
+	 o2/I1+avHLN5nQjGexV42Dg3WX3StnIr18xpKXdrENXiC2/tJLlMCTZWd1jcGg/VhN6Lp
+	 kZuUrXREtmpUoavq0Lcy8oaZAv8fnZfFed1PgXY5Nx765ffdVIZZDv3xx6nMmWPlGM6qW
+	 v5GC+GMebBBGjCA38E9qS1IsgRVNq0jJK+IEtFjC6RduHdPwP3xPFroujd2zDgHIOgA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797367421;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
+	 X-MS-PublicTrafficType:client-request-id:request-id:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=DuR1vO3h6/a4APrL8J3WZ+ZzFJRgHylgHvSGsmBgUPk=;
+	b=lQC9M4znGQ6KELEDZJRZcoN45PrsvRjP2nB2G4bSlGAWJZbOgKz5EVcmdfetvCpQyPTD
+	 H6g063ZFjtDuV8WohJtHardrMIw0NRXMkYkPpTK33oyOW9q0HaFr6eTxAtIUjAyrFv4jp
+	 1lvp74Rf+nefGqcheHqQI1+q4RJP1rP+k5v4lWqRYpzTO1c+/6RKlwwQ8fKa12aKEJQdA
+	 GwlZLZmBKG1U6Ly5k1WdXZvvZxM9Di4n9lRk42akZg8t8y9dE6dOMtixKwiGRyl5filZw
+	 ZfdTqH1e9NMfpC8v60hUPoVtRUOfDqDZt7JVEPh1pUE3L7djXOdzSFL8WcY9ConR/tQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ky13smsJ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.34
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013034.outbound.protection.outlook.com [40.107.159.34])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A20FE606A31F;
-	Tue, 15 Dec 2026 20:43:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A20FE606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C7820606A31D;
+	Tue, 15 Dec 2026 20:43:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C7820606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=h2/dMDl8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797367393; x=1828903393;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=DRuBNLS5OSdnt5nnyfShlJlwBGjeK0aXC+MRaRPo4/U=;
-  b=h2/dMDl8s8yBJjHCIGg8MZ5mb8W9gV/SjsNsWfvd2mgx7CjAY3uPQfgE
-   xSXUj9P2JK1UQBNv3LN9FoWuM9s/0DExHo/aEJgm55piLwVL7GwJ6DDhW
-   tuOC/QKPLfjcnw4nKMsYXeGS1v3z3MCJANoK41Do409gabFyTuCYdTWXR
-   SrLwMP5ACKRxI5Bd1OOvY1dbWVnPcfmyotoLFrHyQW1NWIV3IEQ/EUFBC
-   28ANhCedyJTDI4xB1TXM1WiJqeXWRjMK5Tb8LbTKqFVsdwdACx4vlTxb8
-   8pG1ZNmRsLqsjEpF1+s5NOlGu0H8joOm8PThLHIVtw8xhZzoOkF0aLPXa
-   A==;
-X-CSE-ConnectionGUID: 1DTumFQPRA60+jDWjU8l1g==
-X-CSE-MsgGUID: guKkrFNJQMuKlU+xOLFEZQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6440786"
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6440786"
-Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by orvoesa109.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 12:43:12 -0800
-X-CSE-ConnectionGUID: o4fn7uJuSyKH5KSZxX6XuA==
-X-CSE-MsgGUID: crOlikFuRLe59y0BPjhqyQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17068800"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by orviesa006.jf.intel.com with ESMTP; 15 Dec 2026 12:43:08 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdZMX-00000000Jmd-0mWn;
-	Tue, 15 Dec 2026 20:43:05 +0000
-Date: Wed, 16 Dec 2026 04:43:00 +0800
-From: kernel test robot <lkp@intel.com>
-To: Sven Schnelle <svens@linux.ibm.com>, Marc Zyngier <maz@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	"Joerg Roedel (AMD)" <joro@8bytes.org>,
-	Will Deacon <will@kernel.org>
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Robin Murphy <robin.murphy@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Ard Biesheuvel <ardb@kernel.org>, linux-kernel@vger.kernel.org,
-	iommu@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Hendrik Brueckner <brueckner@linux.ibm.com>,
-	Ulrich Weigand <Ulrich.Weigand@de.ibm.com>,
-	Arnd Bergmann <arnd@arndb.de>, linux-s390@vger.kernel.org,
-	Sven Schnelle <svens@linux.ibm.com>
-Subject: Re: [PATCH v3 3/3] firmware: ibm-sfa: add ARM on s390 accelerator
- driver
-Message-ID: <20261216042717.MybccWfw-lkp@intel.com>
-References: <20261214204250.1165227-4-svens@linux.ibm.com>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=ky13smsJ
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=Iqf9Gotzlv2S3OEjb14y+CSrnnssQXXyx+kjsntrOoSkp8IPr9Sns5U+mgErmmsfqE+dSNQanRcfbhwE2x9Qid44FN6aV0JtVg2ExFzEU0TO92Ra5/SP75QvLSVzn3U7j78v3ZRPb3UGpPLUHlp6sk7ncAOhUAXYm4qJhynNrwzRIHdCTynhpHCRZJPe1fnV3mQZegGpU/h+6pjzeNtS+9LmeeXpVZUejs8qX6VgVqj1Azl3z3aA+MoEr+06/XOB9Hx/ICunr8ETLIlqEN8uxmwLmENf99isywjd59MH/wZEmIOd1v26Y8J9qiiy8LQXxQxeRDOWKChBxG1GoNWhJw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=DuR1vO3h6/a4APrL8J3WZ+ZzFJRgHylgHvSGsmBgUPk=;
+ b=CE4cLzwc0lQjXV9ohiCuzvDhBeAD+9NTciHGeRT+X6ZPE7gnC6wOaNIn6O1Xny/8JuHsaonqopW9Z3NONBxf48yFn2dtKCblzdSl6iLF0Zormmzz6wtM6Oe8BSe4ELsnciTYqTtJ1MLw3ff+uALn6sba0BoxfYS/nNLrRu7vFg3SNJ5gJXQnS0jQVc0A9HS7kgxVlq/u386BoUBhX3gdhjUVDHsZudiOFAsNsMugIrVhr7jZryMC98RYu5EGLduPKfsykB4JhuMzU5XpuEXx1mjO7OveIyDKP9rN5WdcODiOZxWKZR7dwPUJAyJoLoyAFyQJWGdo9JoGxW1wGz3VVA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=DuR1vO3h6/a4APrL8J3WZ+ZzFJRgHylgHvSGsmBgUPk=;
+ b=ky13smsJLS0g83Lxyh0Y6ZLgI+Mtj3UhmsppWm6F6xXsbOSr4MbTsjJiu4pw6EWGFZQCIaNlSyZL10YAWNN517nX5EQ/KxmukviM3ov3Zs91n7MTQRChzDVFwkEozfRQqz+6zaBH0tLNq9wDDlCyIkUHIo3JXYYOQ+0v1uc+BwuvqAWJCZMMQdHu1xx0mYEISzd0iImE10w00OzdlFs2ruRlcoslZbCbQdCIMm6py2GxL5Cx8/qIaNu+68WGRK/nGqnmRvRGHAF0yAsPABEORTLq7LNq9KkUce4Gb2koK+fzhllW5QXIm8i+LMf5WV+TLb0Vn69hHxHc6kCEh5uCGw==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by VI1PR04MB9785.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
+ 2026 20:43:36 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 20:43:36 +0000
+Date: Tue, 15 Dec 2026 15:43:31 -0500
+From: Frank Li <Frank.li@oss.nxp.com>
+To: Vinicius Costa Gomes <vinicius.gomes@intel.com>
+Cc: Dave Jiang <dave.jiang@intel.com>, Vinod Koul <vkoul@kernel.org>,
+	Frank Li <Frank.Li@kernel.org>, Fenghua Yu <fenghuay@nvidia.com>,
+	Shuai Xue <xueshuai@linux.alibaba.com>, dmaengine@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+	Zhenzhong Duan <zhenzhong.duan@intel.com>
+Subject: Re: [PATCH v2 7/8] dmaengine: idxd: Do not release interrupt handles
+ on terminate_all()
+Message-ID: <ayGmc9mwi0laxqYr@lizhi-Precision-Tower-5810>
+References: <20261125-wt-idxd-fixes-v2-0-25a4691dfb9e@intel.com>
+ <20261125-wt-idxd-fixes-v2-7-25a4691dfb9e@intel.com>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261125-wt-idxd-fixes-v2-7-25a4691dfb9e@intel.com>
+X-ClientProxiedBy: CPBP307CA0017.DNKP307.PROD.OUTLOOK.COM
+ (2603:10a6:380:2::13) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -95,186 +98,145 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214204250.1165227-4-svens@linux.ibm.com>
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|VI1PR04MB9785:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: c9eef18c-5ffc-41ec-ab79-f084fb0a21e7
+request-id: 61440fce-b60f-425a-e0fe-08df5aec17bd
+X-MS-Office365-Filtering-Correlation-Id: 61440fce-b60f-425a-e0fe-08df5aec17bd
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|7416014|19092799006|366016|23010399003|1800799024|11063799006|56012099006|4143699003|261009223027099003|22082099003|18002099003|261102123227099003|261021121427099003|261028144727099003|261026140227099003|261022075727099003|261022105027099003|261021135927099003|261021123027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	vCGE8Wpb0lzzgBS+HQC3FqtRa3wIAUpLC0gdGQ1lWBnjXduDG3Kp1rP7QKZgu8ZnqR6JloEu9ev/AObD5nksp/H+ThG/wGgqIJcY46lq0viCfPwyo8CiT2tlFIH9n8yUVDFdtAvT2QCjXyWGZzUISXlzdI/ojdhkNIBOgrUeGM6dExJuYf23qqMjytK3gqvhWRgFConvW3Z2/DYgGwyZeRkAO/mjpameuQQdyBqptru7ZQCPC0r2O0pVt2ffP95nTwAQKsEBR+yQX9F2wQgJ8zutj96OVLYM4YKdH5cqcwDdjofDv7h3gFZoAfPqJzMI567KBAnNBmSKgJ1IpS7I79DWt5fE6unGOltc1DU0FRJmHg6OucR4LuaLYjP8rUxlv46y5jN4xva8EGkIFxok23KdDqvSrLCxVsE0GoawKEixCEAr0E5mpdnBWPPjMqBH6jPIp15nzHhww8gYWTquEemyrmYjCVzTx5yNLY69eyywyP9EcMWgZb1jhNeuvVjg1WUw+jC77EDKRYJKjWdRxavgT2gH4tq0eDvSLSl4YCAHCUGr9zY4wC4KcAxNRO43qGp0uJsjrkIBRSW5Iy/encUMeihpnQYV2QC2nT86hYSpc1t3s+UQ2cq/QyefMRfqag2x7rGeAWSA/ploNQk/NX1LxLtnCYmzlQYI3R0a/68=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(376014)(7416014)(19092799006)(366016)(23010399003)(1800799024)(11063799006)(56012099006)(4143699003)(261009223027099003)(22082099003)(18002099003)(261102123227099003)(261021121427099003)(261028144727099003)(261026140227099003)(261022075727099003)(261022105027099003)(261021135927099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?rzEWHVg5W7AHSbd1RnYMHKdp5KpndWyIfFulrSQp13+zVZjx1IQT6JV7Kt+Y?=
+ =?us-ascii?Q?mfls9VP46x9UsTBa4k/rU1ygBsqNH85TDMO8shzq+nnovID2vg+nwU03V2Hr?=
+ =?us-ascii?Q?yqkWTMTjaG0MtFSlbv5KkSndPUTvlz1NGBmtFuVGW4pdx/6lW5AhG87/fOdK?=
+ =?us-ascii?Q?tLq2ykZg37ONhOx92YAsdEU9JcRqGQJj2Eq16OlhsASXsuiiHKYRLo9+MeVX?=
+ =?us-ascii?Q?WBWJA8oCXpvAph4ZxYAqMdX1HhCTjaeUkzgXkY35zZiGHw1h32V27cxtRvgq?=
+ =?us-ascii?Q?mNsmZzjdjqPWGvZQ/yBPljRGrWQXjhswDmcUZB0V4VF+xUspApw6VM+/7bd9?=
+ =?us-ascii?Q?VRsvbZLwVzUwO68C0ilcZ5/qv+f7vekzPMH62oCjiA/EoLwKy0KFjFP8poGk?=
+ =?us-ascii?Q?pGvnNqi5i2OjqqOpmD7YJbLVDLIvYWXA5smiGoElaFiRZCu4qOkH5367WFY8?=
+ =?us-ascii?Q?Ui6UNCyPirTJ2I9w2h+yehJdeOoJERMyL1512kFLT24+ooZXlXJmxpiGhLpV?=
+ =?us-ascii?Q?NlC8uQ43Rhh019w7ReypKkgHH80dPsl7OYFFnMXLLTXRPoRPiCzkF4kTxfko?=
+ =?us-ascii?Q?gfowAP68+yeHqVzkesDqw+QJIQdE2astnyZFn9xhtI4JwdDwhDLZlqfIUI8o?=
+ =?us-ascii?Q?EKvsE8i0HMEBlhU06IlvsXbv64jS0tNzXx3bfJvpE3ff+jjNzyBCnIGESpeF?=
+ =?us-ascii?Q?7Jeh77Z+8RlN16+RKlHwkU38vvJkrjv5fjSxGpIvdDaM8vrKmnuvGCjV4tFU?=
+ =?us-ascii?Q?tCS8u5U8Hig8Xkwqm0odqUSZFQSGhaFHG697+K1jyJZK1G+pdulyqaiz4ds3?=
+ =?us-ascii?Q?ley0QqWvhkz+X7eLIPjc7oRG7pmtUB/1rJIZ7YnHxS92CqMjORDaN+dzjl2g?=
+ =?us-ascii?Q?0G1zKj2dCfdJVsePDbkVhowp7OuZH+flZWoog+ah2/f23sly2M6pSf2XWyDw?=
+ =?us-ascii?Q?Z5lAzX4dXTQtCfzyy3tIHwCcaqKAHvq2W/5omhaZ0n4q/ZoKrruiPJyl7AdA?=
+ =?us-ascii?Q?oetCtnkAVMKBWV8s/dGfEdGGA4hi7XqLnFTbFiLQ3LovlYnRSgQlZvImB/Ro?=
+ =?us-ascii?Q?1f+iXCIq0OcppSXgqWTD16cVQAY5ALvUxMvM0/pQYbjfr9+lv3rKBGq4p8ue?=
+ =?us-ascii?Q?nmYtkSvzg8Vrr5Rxq8Kyf0/M2s3FcS3pc+UJlMyeNsMSum3lFbT1iLuU7oah?=
+ =?us-ascii?Q?gaDZaH8am70ZcaLYHsPqXPve9KwgPbjTIDZ6FVRLblw+LXcgI1vpnIJ6Um9Z?=
+ =?us-ascii?Q?uOSN3f11E3e9ST3ihU06CedpxyljMmyKCgYMv08Q7E2L10YyCwVlOmaaCHTv?=
+ =?us-ascii?Q?kubVw4ivpKmd1krg/olh/CEXxJSsrArAuE4xKOTuj9/k5a2ys1AO7L09S+D9?=
+ =?us-ascii?Q?6lfUoxMPUc7HJqMEqo20uNeY2Gp0VNGoZIccqTDZUZQxTuAcW2C/QN0FJjnM?=
+ =?us-ascii?Q?sAThIB19zl5m+HK/Kgz3cKr+lkGC5VSFU0sVpOkO7hwnFiSwkqk1dJ6fEMEQ?=
+ =?us-ascii?Q?7uhSb5FJ1+cE8GvYlvOGnfoyIYBm278Eruxu0opRWuIb+CMADIDi+hst3Xwu?=
+ =?us-ascii?Q?OE7a0c4WQBy/rjhy5h+brUx6GnFWjjSLP9DvBXI9/v95/+ngfqt4REWTKaza?=
+ =?us-ascii?Q?Kl39M+hVBVuNgF58hbIDFU9rWaMrCRxiVrduAufEsBGreRvAkpj+8+i6p3j4?=
+ =?us-ascii?Q?g/q09z+ALuwUXjddCwcG1Tk1+m/1dyFsIangPyVj+NZRPoyujhMfR918f+aQ?=
+ =?us-ascii?Q?F6moa9Fkoi9REMGgXSNvLtfLArh2Tr5Htmsg77zxl3YuydPyTZ06?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 61440fce-b60f-425a-e0fe-08df5aec17bd
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 20:43:36.7540
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: V78X+0NWdZwajkFp9S2Tr0bCl+r7rCObH4yjlZZ+Dr8nQkzRCj4U1f7ryOSxoow741nEj8hzzoLMZKZKfUdCEByLET/Y0sX58ApxN0y3YwINxNF6xNdHOFeFe4vjNvVg
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: VI1PR04MB9785
 
-Hi Sven,
+On Wed, Nov 25, 2026 at 03:49:05PM -0800, Vinicius Costa Gomes wrote:
+> idxd_dma_terminate_all() calls idxd_wq_flush_descs(), which also
+> releases the WQ's interrupt handle. The WQ stays enabled, but the
+> handle is never requested again, so the device fails every later
+> descriptor with "Device error 0x19" (invalid interrupt handle).
+> dmatest shows it on its second run on a channel.
+>
+> Move the release to idxd_wq_release_int_handle(), called only from the
+> FLR path, which needs both. Skip a handle that is already invalid, as a
+> failed refresh after a revoke leaves it.
+>
+> Fixes: 2a93f5747d0e ("dmaengine: idxd: Flush all pending descriptors")
+> Cc: stable@vger.kernel.org # 7.0.x
+> Reported-by: Zhenzhong Duan <zhenzhong.duan@intel.com>
+> Signed-off-by: Vinicius Costa Gomes <vinicius.gomes@intel.com>
+> ---
 
-kernel test robot noticed the following build errors:
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-[auto build test ERROR on linux-review/Arnd-Bergmann/arm64-kvm-save-and-restore-ACCDATA_EL1-if-used-by-host/20261203-105700]
-
-url:    https://github.com/intel-lab-lkp/linux/commits/Sven-Schnelle/iommu-sva-allow-SVA-without-PASID/20261214-214244
-base:   https://github.com/intel-lab-lkp/linux Arnd-Bergmann/arm64-kvm-save-and-restore-ACCDATA_EL1-if-used-by-host/20261203-105700
-patch link:    https://lore.kernel.org/r/20261214204250.1165227-4-svens%40linux.ibm.com
-patch subject: [PATCH v3 3/3] firmware: ibm-sfa: add ARM on s390 accelerator driver
-config: hexagon-allmodconfig (https://download.01.org/0day-ci/archive/20261216/20261216042717.MybccWfw-lkp@intel.com/config)
-compiler: clang version 17.0.6 (https://github.com/llvm/llvm-project 6009708b4367171ccdbf4b5905cb6a803753fe18)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261216/20261216042717.MybccWfw-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261216042717.MybccWfw-lkp@intel.com/
-
-All errors (new ones prefixed by >>):
-
-   In file included from drivers/iommu/iommu-sva.c:5:
-   In file included from include/linux/mmu_context.h:5:
-   In file included from arch/hexagon/include/asm/mmu_context.h:15:
-   In file included from arch/hexagon/include/asm/pgalloc.h:14:
->> include/asm-generic/pgalloc.h:21:26: error: call to undeclared function 'pagetable_alloc_noprof'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      21 |         struct ptdesc *ptdesc = pagetable_alloc_noprof(GFP_PGTABLE_KERNEL, 0);
-         |                                 ^
->> include/asm-generic/pgalloc.h:21:17: error: incompatible integer to pointer conversion initializing 'struct ptdesc *' with an expression of type 'int' [-Wint-conversion]
-      21 |         struct ptdesc *ptdesc = pagetable_alloc_noprof(GFP_PGTABLE_KERNEL, 0);
-         |                        ^        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
->> include/asm-generic/pgalloc.h:25:7: error: call to undeclared function 'pagetable_pte_ctor'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      25 |         if (!pagetable_pte_ctor(mm, ptdesc)) {
-         |              ^
->> include/asm-generic/pgalloc.h:26:3: error: call to undeclared function 'pagetable_free'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      26 |                 pagetable_free(ptdesc);
-         |                 ^
->> include/asm-generic/pgalloc.h:30:2: error: call to undeclared function 'ptdesc_set_kernel'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      30 |         ptdesc_set_kernel(ptdesc);
-         |         ^
->> include/asm-generic/pgalloc.h:32:9: error: call to undeclared function 'ptdesc_address'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      32 |         return ptdesc_address(ptdesc);
-         |                ^
-   include/asm-generic/pgalloc.h:32:9: error: incompatible integer to pointer conversion returning 'int' from a function with result type 'pte_t *' [-Wint-conversion]
-      32 |         return ptdesc_address(ptdesc);
-         |                ^~~~~~~~~~~~~~~~~~~~~~
-   include/asm-generic/pgalloc.h:57:2: error: call to undeclared function 'pagetable_dtor_free'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      57 |         pagetable_dtor_free(virt_to_ptdesc(pte));
-         |         ^
->> include/asm-generic/pgalloc.h:57:22: error: call to undeclared function 'virt_to_ptdesc'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      57 |         pagetable_dtor_free(virt_to_ptdesc(pte));
-         |                             ^
-   include/asm-generic/pgalloc.h:57:22: note: did you mean 'irq_to_desc'?
-   include/linux/irqnr.h:10:25: note: 'irq_to_desc' declared here
-      10 | extern struct irq_desc *irq_to_desc(unsigned int irq);
-         |                         ^
-   In file included from drivers/iommu/iommu-sva.c:5:
-   In file included from include/linux/mmu_context.h:5:
-   In file included from arch/hexagon/include/asm/mmu_context.h:15:
-   In file included from arch/hexagon/include/asm/pgalloc.h:14:
-   include/asm-generic/pgalloc.h:76:11: error: call to undeclared function 'pagetable_alloc_noprof'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      76 |         ptdesc = pagetable_alloc_noprof(gfp, 0);
-         |                  ^
->> include/asm-generic/pgalloc.h:76:9: error: incompatible integer to pointer conversion assigning to 'struct ptdesc *' from 'int' [-Wint-conversion]
-      76 |         ptdesc = pagetable_alloc_noprof(gfp, 0);
-         |                ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-   include/asm-generic/pgalloc.h:79:7: error: call to undeclared function 'pagetable_pte_ctor'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      79 |         if (!pagetable_pte_ctor(mm, ptdesc)) {
-         |              ^
-   include/asm-generic/pgalloc.h:80:3: error: call to undeclared function 'pagetable_free'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-      80 |                 pagetable_free(ptdesc);
-         |                 ^
-   include/asm-generic/pgalloc.h:118:2: error: call to undeclared function 'pagetable_dtor_free'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     118 |         pagetable_dtor_free(ptdesc);
-         |         ^
-   include/asm-generic/pgalloc.h:285:11: error: call to undeclared function 'pagetable_alloc_noprof'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     285 |         ptdesc = pagetable_alloc_noprof(gfp, order);
-         |                  ^
-   include/asm-generic/pgalloc.h:285:9: error: incompatible integer to pointer conversion assigning to 'struct ptdesc *' from 'int' [-Wint-conversion]
-     285 |         ptdesc = pagetable_alloc_noprof(gfp, order);
-         |                ^ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
->> include/asm-generic/pgalloc.h:289:2: error: call to undeclared function 'pagetable_pgd_ctor'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     289 |         pagetable_pgd_ctor(ptdesc);
-         |         ^
-   include/asm-generic/pgalloc.h:292:3: error: call to undeclared function 'ptdesc_set_kernel'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     292 |                 ptdesc_set_kernel(ptdesc);
-         |                 ^
-   include/asm-generic/pgalloc.h:294:9: error: call to undeclared function 'ptdesc_address'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-     294 |         return ptdesc_address(ptdesc);
-         |                ^
-   fatal error: too many errors emitted, stopping now [-ferror-limit=]
-   20 errors generated.
-
-
-vim +/pagetable_alloc_noprof +21 include/asm-generic/pgalloc.h
-
-5fba4af4456b5d3 Mike Rapoport         2019-07-11   9  
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  10  /**
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  11)  * __pte_alloc_one_kernel - allocate memory for a PTE-level kernel page table
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  12   * @mm: the mm_struct of the current context
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  13   *
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  14   * This function is intended for architectures that need
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  15   * anything beyond simple page allocation.
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  16   *
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  17   * Return: pointer to the allocated memory or %NULL on error
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  18   */
-2c321f3f70bc284 Suren Baghdasaryan    2024-04-14  19  static inline pte_t *__pte_alloc_one_kernel_noprof(struct mm_struct *mm)
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  20  {
-05be0287955970b Huacai Chen           2025-11-07 @21  	struct ptdesc *ptdesc = pagetable_alloc_noprof(GFP_PGTABLE_KERNEL, 0);
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  22) 
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  23) 	if (!ptdesc)
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  24) 		return NULL;
-49f5996664201a3 Kevin Brodsky         2025-04-08 @25  	if (!pagetable_pte_ctor(mm, ptdesc)) {
-49f5996664201a3 Kevin Brodsky         2025-04-08 @26  		pagetable_free(ptdesc);
-49f5996664201a3 Kevin Brodsky         2025-04-08  27  		return NULL;
-49f5996664201a3 Kevin Brodsky         2025-04-08  28  	}
-49f5996664201a3 Kevin Brodsky         2025-04-08  29  
-977870522af3435 Dave Hansen           2025-10-22 @30  	ptdesc_set_kernel(ptdesc);
-977870522af3435 Dave Hansen           2025-10-22  31  
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07 @32) 	return ptdesc_address(ptdesc);
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  33  }
-2c321f3f70bc284 Suren Baghdasaryan    2024-04-14  34  #define __pte_alloc_one_kernel(...)	alloc_hooks(__pte_alloc_one_kernel_noprof(__VA_ARGS__))
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  35  
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  36  #ifndef __HAVE_ARCH_PTE_ALLOC_ONE_KERNEL
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  37  /**
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  38)  * pte_alloc_one_kernel - allocate memory for a PTE-level kernel page table
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  39   * @mm: the mm_struct of the current context
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  40   *
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  41   * Return: pointer to the allocated memory or %NULL on error
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  42   */
-2c321f3f70bc284 Suren Baghdasaryan    2024-04-14  43  static inline pte_t *pte_alloc_one_kernel_noprof(struct mm_struct *mm)
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  44  {
-2c321f3f70bc284 Suren Baghdasaryan    2024-04-14  45  	return __pte_alloc_one_kernel_noprof(mm);
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  46  }
-2c321f3f70bc284 Suren Baghdasaryan    2024-04-14  47  #define pte_alloc_one_kernel(...)	alloc_hooks(pte_alloc_one_kernel_noprof(__VA_ARGS__))
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  48  #endif
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  49  
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  50  /**
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  51)  * pte_free_kernel - free PTE-level kernel page table memory
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  52   * @mm: the mm_struct of the current context
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  53   * @pte: pointer to the memory containing the page table
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  54   */
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  55  static inline void pte_free_kernel(struct mm_struct *mm, pte_t *pte)
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  56  {
-49f5996664201a3 Kevin Brodsky         2025-04-08 @57  	pagetable_dtor_free(virt_to_ptdesc(pte));
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  58  }
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  59  
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  60  /**
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  61)  * __pte_alloc_one - allocate memory for a PTE-level user page table
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  62   * @mm: the mm_struct of the current context
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  63   * @gfp: GFP flags to use for the allocation
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  64   *
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  65)  * Allocate memory for a page table and ptdesc and runs pagetable_pte_ctor().
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  66   *
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  67   * This function is intended for architectures that need
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  68   * anything beyond simple page allocation or must have custom GFP flags.
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  69   *
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  70)  * Return: `struct page` referencing the ptdesc or %NULL on error
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  71   */
-2c321f3f70bc284 Suren Baghdasaryan    2024-04-14  72  static inline pgtable_t __pte_alloc_one_noprof(struct mm_struct *mm, gfp_t gfp)
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  73  {
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  74) 	struct ptdesc *ptdesc;
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  75  
-2c321f3f70bc284 Suren Baghdasaryan    2024-04-14 @76  	ptdesc = pagetable_alloc_noprof(gfp, 0);
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  77) 	if (!ptdesc)
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  78  		return NULL;
-d82d3bf4115217b Kevin Brodsky         2025-04-08  79  	if (!pagetable_pte_ctor(mm, ptdesc)) {
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  80) 		pagetable_free(ptdesc);
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  81  		return NULL;
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  82  	}
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  83  
-c787ae5b391496f Vishal Moola (Oracle  2023-08-07  84) 	return ptdesc_page(ptdesc);
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  85  }
-2c321f3f70bc284 Suren Baghdasaryan    2024-04-14  86  #define __pte_alloc_one(...)	alloc_hooks(__pte_alloc_one_noprof(__VA_ARGS__))
-5fba4af4456b5d3 Mike Rapoport         2019-07-11  87  
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+>  drivers/dma/idxd/device.c | 15 ++++++++++++++-
+>  drivers/dma/idxd/idxd.h   |  1 +
+>  drivers/dma/idxd/irq.c    |  1 +
+>  3 files changed, 16 insertions(+), 1 deletion(-)
+>
+> diff --git a/drivers/dma/idxd/device.c b/drivers/dma/idxd/device.c
+> index 131138483b87..21a0c32325ea 100644
+> --- a/drivers/dma/idxd/device.c
+> +++ b/drivers/dma/idxd/device.c
+> @@ -1349,6 +1349,16 @@ void idxd_wq_free_irq(struct idxd_wq *wq)
+>  }
+>
+>  void idxd_wq_flush_descs(struct idxd_wq *wq)
+> +{
+> +	guard(mutex)(&wq->wq_lock);
+> +
+> +	if (wq->state != IDXD_WQ_ENABLED || wq->type != IDXD_WQT_KERNEL)
+> +		return;
+> +
+> +	idxd_flush_pending_descs(&wq->ie);
+> +}
+> +
+> +void idxd_wq_release_int_handle(struct idxd_wq *wq)
+>  {
+>  	struct idxd_irq_entry *ie = &wq->ie;
+>  	struct idxd_device *idxd = wq->idxd;
+> @@ -1358,7 +1368,10 @@ void idxd_wq_flush_descs(struct idxd_wq *wq)
+>  	if (wq->state != IDXD_WQ_ENABLED || wq->type != IDXD_WQT_KERNEL)
+>  		return;
+>
+> -	idxd_flush_pending_descs(ie);
+> +	/* Revoked and not re-acquired, or released by an earlier FLR */
+> +	if (ie->int_handle == INVALID_INT_HANDLE)
+> +		return;
+> +
+>  	if (idxd->request_int_handles)
+>  		idxd_device_release_int_handle(idxd, ie->int_handle, IDXD_IRQ_MSIX);
+>  	idxd_device_clear_perm_entry(idxd, ie);
+> diff --git a/drivers/dma/idxd/idxd.h b/drivers/dma/idxd/idxd.h
+> index ce78b9a7c641..f4aed90560e0 100644
+> --- a/drivers/dma/idxd/idxd.h
+> +++ b/drivers/dma/idxd/idxd.h
+> @@ -804,6 +804,7 @@ int idxd_wq_init_percpu_ref(struct idxd_wq *wq);
+>  void idxd_wq_free_irq(struct idxd_wq *wq);
+>  int idxd_wq_request_irq(struct idxd_wq *wq);
+>  void idxd_wq_flush_descs(struct idxd_wq *wq);
+> +void idxd_wq_release_int_handle(struct idxd_wq *wq);
+>
+>  /* submission */
+>  int idxd_submit_desc(struct idxd_wq *wq, struct idxd_desc *desc);
+> diff --git a/drivers/dma/idxd/irq.c b/drivers/dma/idxd/irq.c
+> index 6a25e1fd0e62..26d75d744797 100644
+> --- a/drivers/dma/idxd/irq.c
+> +++ b/drivers/dma/idxd/irq.c
+> @@ -405,6 +405,7 @@ static void idxd_wqs_flush_descs(struct idxd_device *idxd)
+>  		struct idxd_wq *wq = idxd->wqs[i];
+>
+>  		idxd_wq_flush_descs(wq);
+> +		idxd_wq_release_int_handle(wq);
+>  	}
+>  }
+>
+>
+> --
+> 2.56.1
+>
