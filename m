@@ -1,102 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.46
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797351104;
-	b=JqjfHbosX1VuiejWVecIF+1p9/und/8zD4sN04fO1vdMXRuFUeCzq5YmfxMy9vJsbTh1
-	 GvwmIFEnmK16fj861J8J3dFmY7PXFNQ5hCCov7jCshYVIhpv/5ujEjLQ3PovzuZHOyLIn
-	 gnh6pspr6saytqxS8AXwkmVAnU32FiquAz8kPZ9xzzStQ0lUOdcJM9f0p/yWvEvA31nBt
-	 ctAMMoWGXp0yas3kd9fJJ6Hy090fdhFAyvpkV3zpLkQBVuLGlnEtiMydDlUMXuahfM7Pa
-	 U4FiJScFpzKxdVYUsrAgGnnqq/rLyG+hj7yD5JxJarBILQF4m17dswAjFTZNAB6++Ag==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351104;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=rzyMaAaQQf/i+kaNScRjhWaseL7/7jrCmHM9juNRQnA=;
-	b=oNogYnDCiSl42SztdjOLV/qPm4smRPIoDisVveKbYtZLkwmded7NnNN93/fuWrt0jejC
-	 tRurjNFzOP8dzVXEk87ub+BhpHluihBsPuf490nGWDg/Xk5bAToIgDl7jnr2OfeiKdnCr
-	 044ZEdXrrv6ycXPzNVaYAGfhJrhqDWNJ13E6TngVYfhCkIaL7+EhYdWQFbIc8CS09CxKC
-	 0nYzROMVJsQi8f3J8/b/iNExCc3kJAgiINQE5r1mKcHOv/xXSoiZkD3alcqkmGKTpJ34T
-	 3igUaPHVoDTUpUlGl5V0ArfVzpLyRSZj26QMENDG2THUQ4lJzkc0ggXSNuboDB5YGmA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=brainfault.org;
-	spf=none smtp.mailfrom=brainfault.org;
-	dkim=pass header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=JHilfNzy;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.46
-Received: from mail-wm1-f46.google.com (mail-wm1-f46.google.com [209.85.128.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797351164;
+	b=s+/01Rktemgfmp2/uYu7CuM/4hxnSAYuHfP4WGylenT0cEO0wuddY+cayG0DKgzZOcwm
+	 LTU6oys0sCjXW+wR1HCQrUG0NIABaRp35dX7kQpZAge0CK6kg+5yl1wPUoW2kotqKrD9x
+	 lQqowsPs4NRBieGvxq/jZnVKGpjhBXw0PUnorl2sV+ZrAaMIMt12og/x5vqvZuicVqOmX
+	 nVVEMi4Cnmx+2k4zKlPbkybqM/puPrA+Zzgylcjb/y6QbgNrYBRhzc4aiv012HzDdUWWa
+	 /ce+uNnmQqUKA8k/SrQHU7JjVZM0yWpjbDi+6MBfx/DXMDfV1dO5j0Foo+gY29y11vQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351164;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=w6bcIumFXxRIBlAJsWLRbc54Z/HjW1siAaVX/lUaZTQ=;
+	b=PHikcV3ZyGk4xno1DbX0X+0bGGjNrmwTDAZBWxMjqKRxBfphJ6FN2CWF3nNSpyhxpCc+
+	 Ticr8pCV6QfsUYICEyUxXzdefKQqHjcnqekZ3GVmAx1fZ5B9Fw3duPSs+6hAfR9J70l78
+	 B+zjKe800Nmj9zgLL+O7atjhNu+darkJiwPALMN30AbNqDSfAgDejBk+t/FNGDYX+DvXr
+	 uts0Pyf2CrV7hG/NtOviDRZIDP0fS66tu+uFMFGlnOHEVEsQkEzh94AHIWCnpVwQ4hW/o
+	 FyJZbS5+5nKRybzn2nhJ50MHUf1miEo6rWjqSN6UX/fUUvxYk5uYK/qrWN63pyJ7BTg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GCPUnKQV;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CHs3feXu;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CF50606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:11:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7CF50606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=brainfault.org
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=brainfault.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E471606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:12:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E471606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=brainfault.org header.i=@brainfault.org header.a=rsa-sha256 header.s=google header.b=JHilfNzy
-Received: by mail-wm1-f46.google.com with SMTP id 5b1f17b1804b1-4bd85564de9so7678065e9.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:11:43 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797351102; cv=none;
-        d=google.com; s=arc-20260327;
-        b=DMWT+QJ9SK4CfZ7H5xxle7rg9cOxgPOTtm4So2Da+bV0ju/TnIe5+3KY/psdISqbvI
-         ZfAaJP6/45jje0xiNbImRbeXLh6barH6yQ0mv4fYOHseacY+zbsWQ7firmsn06g2cc6u
-         9OPA+OguRuKsilXBV1WKYGVFpGSx08BUl1xAopS4vdSiHskdq9/2LS4nuBWe6KCYgyUQ
-         ddPQtnJHpnKmMtc0x6r9wnjrm8oByoCSC/Jj6+5S65gkuJVyNEg13YEtoAwJrW0JEQ/W
-         kcs5rK3gFI3JP9uNfBH8nPjqAIAZwA7Sca+s5tdP65qS95xVMnqbI78Hd1ha9nWXi3Z3
-         edAg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=rzyMaAaQQf/i+kaNScRjhWaseL7/7jrCmHM9juNRQnA=;
-        fh=oAXxwWqOXxxUCgNJbCcGw3odLpDK1rHG61SjVsfPTIE=;
-        b=k5INx/48Dyv/EwajEAwkucgUROQCM4qLiQQFKwFN82PcfuLTrfEwJAgWvMG1HcSrhW
-         bXwoywifofdU7f6POfK5nxnyU7+3Ltj0/rXy9AgqHRi8XmXTbzTi7OKXwNx5XUGxeJR/
-         z+wa+V7itwZno1i0fOZ1czWn+I2d5NY4X7KNUKx3yP/Z8AGQkMHb3Tz+HMdQiOW08ORP
-         FLDTWpJZ8nCmTXGbfEmZaKwVqNNVqBX8JiLoTth+zQGBCHXNjHNxWUivsnrKdh9WiW1y
-         1pD/Sv8i+nhv1yLVmXbXdJjqa1yusdXOgj857phUt8osqE545eSjMMZcoELqHXDNw2D6
-         EeUw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=GCPUnKQV;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=CHs3feXu
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD24jq2573052
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:12:43 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	w6bcIumFXxRIBlAJsWLRbc54Z/HjW1siAaVX/lUaZTQ=; b=GCPUnKQVXaDm/q0R
+	DtvL7AiJcDgYd3PPePrfzscUggUBSStZRM9BZx6mbQJEWP5J1iaBPma/RD4qjYY8
+	eB/qytICLHgS+J0o2E5CdeppChGJPIe6xWC9KGaY60WWlAYN359/ldkvltEY0877
+	3wCfNGM8UC7C69xKvXw92h4qi09r+0/uSdmYiS/3OQBm1iyRpFUPAY0tgQQPmcIb
+	8DMxdTuPqDOT4ei0rmP3IYbIRUebw/jpv73WhICenN3h8yn98+oGDg1qQKvhgC91
+	NkqMeNfERPWl8BSSOnmI/TDsg9bVIT8qYxnf7K3pHv8GTZjRkIC5w1yUcHIEepzC
+	lSvG+g==
+Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjxy42v5x-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:12:43 +0000 (GMT)
+Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f17b5dea10so56066e0c.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:12:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=brainfault.org; s=google; t=1797351102; x=1797955902; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=rzyMaAaQQf/i+kaNScRjhWaseL7/7jrCmHM9juNRQnA=;
-        b=JHilfNzyeDI3KFhquG9m7MsFZo36XM1orGMlqE/X//zpAqFFclHRbfh8RuodP25K0F
-         1dvD756jgBb+MDsZ3VqK503e+447a/u/dTDAZZ8UdS6zSlXimVX7jwjt8P7ThhINB0WC
-         AGVDGnvk46Yc30Eh7iGGUc+aD53P58EXRdlVUXq/zv4VI/5XBA3Xl+UVxGtU+TO7bUFg
-         j6FOrfa09RrNFXLDOnryo056okvtuB8LZckEfuvRqI99TfvCz7WzfQeptHkNhKHiQjH3
-         2jts3cLP6J8YMYrkAVX2OBU/DIOFhkA58r1+STLI3PFhpzHMCfTKGY9MvifDqrto4+F5
-         V5Ww==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797351102; x=1797955902;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797351162; x=1797955962; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=rzyMaAaQQf/i+kaNScRjhWaseL7/7jrCmHM9juNRQnA=;
-        b=rgCS0wUMWsZOtcGjXntjtrTrTReT+0zm28pJwwl8C3KG791C3tmoT6l/qEpqh8NkCP
-         ucTaf60MuhafKyRrZqPxEt8vyVG97chKZcxdKMmeOkCiz5uj4knvpZ7BrFmiqHZ2RHox
-         7T5drTPB5LcdHt1jJOVSZjHBJ5NHOWg3Gs0U9YXrQofGkDl/oapjwOSuk61dTMmoxkB5
-         qqiTsQQBoMJyZd197jN0vP7rBts7eaHDo+JVDqhU5AZs4Z+N5eopl7N0kIbr4Szig/zB
-         1hJ5n3FFYob7pbn3VewXuaF4NMLN5YvGnc6nEUQTIeNACPhHeOGm1lcbtWggWtmOqGsg
-         +8Kg==
-X-Forwarded-Encrypted: i=1; AL+hErHyi/vUPYs7Z8m5LzwjKKFuoSZw4y0KigcCCTeYk6mI3WCNCdv9NHvIBFrRqpmHprZ+wZ9y+ipbzwcUafw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHiLfCLaSzp43OSe6AXnP3Yv+I2WsGVt3GVqDR+qFqpJeOJGyjt
-	3cx6YI4snLR+xxC3apXjlTKAmjfRAzJ6+BN75Nt84twk1cQV/V9lHNQ5RZNQWxPyZbHe1a0UZY/
-	0MRA3dV2XfixzpQIO24v2XaXDQccyJT6nAAOf7poQnQ==
-X-Gm-Gg: AZFdTZeJs3k1oeLf+pXTsxT8pGpHZJ1zXDdbRsc1GeW+RtJ4RyoGRRjk3i1Zar5tWUA
-	sPGZ1/n4dfwjJBoaAHO9ddaGOjKlmo5+q0xz5S6J50dUyz5xMxBxdRD/WSLGobpzNBLoAUjJC2z
-	754ebhc4mvVG7iS1gXU9z04rLEnJT3l+2hYTFOUUKQS2fWiT9W+03ZpSgS/STH6dN1ePkszXtuQ
-	VTDKpnQszWpl/pUtCVyLOOL8xIBj7sETcxkDsZTZrYM2lUEz18PyiSWsDDyceGwHf2cpR3ajk+A
-	TEfFFJPSds9pZjR+imW0vI5cjnajH4dJumkvJps2e43GleVWZfLSMhVBRJ+MoPgfu5Rx9E+VE2l
-	0GkKhtsIi3F1hZJ7muMgIK5lZeBAbni8awH4eiKz5Svz6AnUCF2GvUZ01JPOvsWFBob+3ZTXuRy
-	ONMFC9pzk1D525savRZY8vPMioJtAY0/XQZQIMURBxpM3Qv6k/+2Dir6Z7eQw7xsQw20OAI/San
-	BbBpg==
-X-Received: by 2002:a05:600c:8b35:b0:49f:ce78:356d with SMTP id
- 5b1f17b1804b1-4bd8c4fce50mr49172425e9.30.1797351101530; Tue, 15 Dec 2026
- 08:11:41 -0800 (PST)
+        bh=w6bcIumFXxRIBlAJsWLRbc54Z/HjW1siAaVX/lUaZTQ=;
+        b=CHs3feXu3yEM3tDPcdW6UEwXQudeq/lGNZFwoNR7Eg40TvL87pykbL9Tc0APSrTpRY
+         A/LXtocMCZbU2PdBG6eWsAsPUepickzqHv4SK4BXdjiaTCKdZlMXJcHCzNyc2gIXqx5n
+         mjFPqq+9UU85onUcu8cQiXBnYqM5otQ/L1cCpt9S3eeEz8fwOMs5lftYFjYpl9ROCdx8
+         /3042/nxpcV6hwD5O7ouL+f7RK9HP9N/lxL0B0U13hhjohf73+SC3VLysTaDYPaJt7cm
+         +LOuJTzhMYd+eHVla0mF5Am8xYyiiSQ5FzUEbXdmFzI4hHQwV8pSbrvZKP4frQ52vc1j
+         A1Ww==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797351162; x=1797955962;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=w6bcIumFXxRIBlAJsWLRbc54Z/HjW1siAaVX/lUaZTQ=;
+        b=w00rSAhHFZ4KD1mWVo2effTyV3haJGTKwvJlE49A0MTSrOrQxHHlyjUxUx2a+fcRL1
+         k76EUbJkFmSKuZy8fdUYfHIwW4/+S8lIijA5uuAQJWLxGpJ6Y7E0P7SLSkcnvNMTUOLU
+         qlVYNFA7JvoZJxmS+o3aDDn48e92zzMrpcQutQaB6/4x8j7RI0JaaIXAkpKwd4/xBhOG
+         BgcHlbzmfNFrX80u/tQxDgCiqsO6vhnMezwhGThcS7trlNcoVVZWHNbsMeRVJf26jqCT
+         Y+zNdsjOle08ahUlM1fh2F9l/Lhzx+LzZ/QlE3OST2tVfQYvhEzw1jznRTLGKjxAbgcx
+         61Rg==
+X-Forwarded-Encrypted: i=1; AL+hErFsJfEsFkshhdoQZ6Nvfb7xX6CLaBnHO+SBlnPNCA/X4sqYIZSYmjO6mF0t4wbfrWJVDQ3l8Jd8HHOKsVE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF0Q7Vm/rhhoPaIEPNMbNuOhE0AU5ofES89siJUHyQjG+rwWF9E
+	tZOJzopm3TOnJnjvyd7F02FCpC9467in9P5BfvXfJaMIxoyoKGB9j3Ow9HM0QQPNrwn3KSktYn6
+	hZ24RDzpXuv2w+c/AmuLDhHDahiWcXy5t+1CPGEdBiVyrrnQH5VSRZFSuKtcvcla0eXV+jJSFUL
+	Y=
+X-Gm-Gg: AZFdTZc04Zgp0cJy719Hwk3y+kn0r4tGcj8zv+b67dyLMbaJi6SKru7Rs+DemX8mdnj
+	b8sDHZtJm598mU5lV9YSmk6XY6LLbhuYr6phJiH/lTTs0uEPHaOHpI826ANBU6Ihg+O0tvrp55R
+	46fFjrEHHoMQR8JUfHT7LFSPSFxEBmqY4PzqVAHXmLRupMAruJlwj+M+4wM6KeymPE6yuKSMvvl
+	iFM6JnS4xd1wdfwSwgPGyKn4u48zBhz41xjlLni5FlU/W47j1RMw74HDbhRzgHTDkZFa/4FmKyO
+	ZjoMqVX6QDVMnMLp351+S5EqCZfYZfVjYK7NrEpDgthCiNu4cfJ0e5X9fEUzEEQWk5kH8dcxwfS
+	/QO9H1Tcpt5DLDvpYZ/3ThUiMxcBZTOnx8bXeDE2fL9t4v/abvGBLPsRT1BWWNXBXZfrOgm0=
+X-Received: by 2002:a05:6122:860d:b0:5cf:ad27:3a67 with SMTP id 71dfb90a1353d-5f1ab6ce068mr80107e0c.5.1797351162027;
+        Tue, 15 Dec 2026 08:12:42 -0800 (PST)
+X-Received: by 2002:a05:6122:860d:b0:5cf:ad27:3a67 with SMTP id 71dfb90a1353d-5f1ab6ce068mr80041e0c.5.1797351161491;
+        Tue, 15 Dec 2026 08:12:41 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565791edb3sm79780766b.87.2026.12.15.08.12.39
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 08:12:40 -0800 (PST)
+Message-ID: <14d4e897-99ef-45fa-abce-43cfd9f18621@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 17:12:38 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,271 +116,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261125083942.3695072-1-vikram.singh3@oss.qualcomm.com> <20261125083942.3695072-7-vikram.singh3@oss.qualcomm.com>
-In-Reply-To: <20261125083942.3695072-7-vikram.singh3@oss.qualcomm.com>
-From: Anup Patel <anup@brainfault.org>
-Date: Tue, 15 Dec 2026 21:41:29 +0530
-X-Gm-Features: Aa3M54o5wles_GR7qoqerWxYQkUomor6Xm6O88PdSYyEiZvG1ux9hO9h429T7OU
-Message-ID: <CAAhSdy1D4c0Rdt_cp1qjnNZajqT7vib4TF3hCVkj8w5Nu6vVog@mail.gmail.com>
-Subject: Re: [PATCH v6 6/7] riscv: pmu: Integrate CTR Ext support in
- riscv_pmu_dev driver
-To: Vikram Singh <vikram.singh3@oss.qualcomm.com>
-Cc: peterz@infradead.org, mingo@redhat.com, acme@kernel.org, 
-	namhyung@kernel.org, mark.rutland@arm.com, alexander.shishkin@linux.intel.com, 
-	jolsa@kernel.org, irogers@google.com, adrian.hunter@intel.com, 
-	paul.walmsley@sifive.com, palmer@dabbelt.com, aou@eecs.berkeley.edu, 
-	alex@ghiti.fr, atishp@rivosinc.com, anup.patel@oss.qualcomm.com, 
-	will@kernel.org, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
-	beeman@rivosinc.com, linux-perf-users@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org, 
-	linux-arm-kernel@lists.infradead.org, Conor Dooley <conor@kernel.org>, 
-	devicetree@vger.kernel.org, Rajnesh Kanwal <rajnesh.kanwal49@gmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] remoteproc: qcom: guard against toc_size underflow in
+ qcom_minidump()
+To: Juntao Hu <hujt25@mail2.sysu.edu.cn>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Mathieu Poirier <mathieu.poirier@linaro.org>
+Cc: linux-remoteproc@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261215155959.95913-1-hujt25@mail2.sysu.edu.cn>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261215155959.95913-1-hujt25@mail2.sysu.edu.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=c4Y+0h9l c=1 sm=1 tr=0 ts=6b2166fb cx=c_pps
+ a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=XE7e8kCW_PgF7xvh2ewA:9 a=QEXdDO2ut3YA:10
+ a=zZCYzV9kfG8A:10 a=hhpmQAJR8DioWGSBphRh:22
+X-Proofpoint-ORIG-GUID: fTrlusFBksYVJuBivleNq8K_t5do0I8u
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2NCBTYWx0ZWRfX+E2UHdNBPGsl
+ sx4vudUUT1qL1thqczQIrEK0m65iJueD200OE8/Vdq5qs9cg6UD2MHw8uG5sebWrowbEYcdsqrs
+ wE2kck48cDk59qADSKxFyuIMf/MgW1DnCSFE26TpvfH03q6o8FubDzesvkFebFwINbJl1/5evTU
+ EZ6Z0+UgmB29dFFGf4Pu/bm+6vJ6R6SjiC5Ekm3FutCO/jBKmkr7MQR9Ungbkut7vGR3oMByVCJ
+ TzN2O31yulh5I1tuhyor+pwb6DbFS9dvzHGiw1a4gGo+X5i5vzud/d5/MofMevkQElD20q8qmmK
+ j8EGuKQb1BsAXkYzNtKLLR7X1/Myk4i3YmbpbM3rlfK0kPKkdfBakhMXujkn8CMjoUUqe2B/h+f
+ sjLMGu7i654yIrDkrh8ELGygTrURApakyChznuTUglQjoWOHAaZErUpqmkcBIgXGe9iaOAh2ttj
+ LIBYQuD2yg851hl/hbQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2NCBTYWx0ZWRfX1PnjILN2mrT8
+ RCIktWVSgiBXb7yb1qDTNS/JJ4f7dFjTNe3dodNS0E8pgy8b5Czt34HN/foUkWeKf/SbxEkORmR
+ LvBHVvgBn2h0YuuBKixnk9z5BG1oz58=
+X-Proofpoint-GUID: fTrlusFBksYVJuBivleNq8K_t5do0I8u
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 spamscore=0 bulkscore=0 phishscore=0 priorityscore=1501
+ adultscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150064
 
-On Wed, Nov 25, 2026 at 2:11=E2=80=AFPM Vikram Singh
-<vikram.singh3@oss.qualcomm.com> wrote:
->
-> This integrates recently added CTR ext support in riscv_pmu_dev driver
-> to enable branch stack sampling using PMU events.
->
-> This mainly adds CTR enable/disable callbacks in rvpmu_ctr_stop()
-> and rvpmu_ctr_start() function to start/stop branch recording along
-> with the event.
->
-> PMU overflow handler rvpmu_ovf_handler() is also updated to sample
-> CTR entries in case of the overflow for the particular event programmed
-> to records branches. The recorded entries are fed to core perf for
-> further processing.
->
-> Co-developed-by: Rajnesh Kanwal <rajnesh.kanwal49@gmail.com>
-> Signed-off-by: Rajnesh Kanwal <rajnesh.kanwal49@gmail.com>
-> Signed-off-by: Vikram Singh <vikram.singh3@oss.qualcomm.com>
+On 12/15/26 4:59 PM, Juntao Hu wrote:
+> In qcom_minidump(), toc->status is read and num_ss is computed from
+> (toc_size - offsetof(struct minidump_global_toc, subsystems)) without
+> verifying that toc_size is at least
+> offsetof(struct minidump_global_toc, subsystems).
+> 
+> If the SMEM item returned by qcom_smem_get() is smaller than the TOC
+> header, the unsigned size_t subtraction underflows to a huge value,
+> bypassing the subsequent minidump_id >= num_ss check and causing an
+> out-of-bounds read on toc->subsystems[minidump_id].
+> 
+> Reject SMEM items smaller than offsetof(struct minidump_global_toc,
+> subsystems) before accessing toc->status or computing num_ss.
+> 
+> Fixes: 743cfae79d24 ("remoteproc: qcom: Fix minidump out-of-bounds access on subsystems array")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
 > ---
->  drivers/perf/riscv_pmu.c     |  2 +-
->  drivers/perf/riscv_pmu_sbi.c | 72 ++++++++++++++++++++++++++++++++++--
->  2 files changed, 70 insertions(+), 4 deletions(-)
->
-> diff --git a/drivers/perf/riscv_pmu.c b/drivers/perf/riscv_pmu.c
-> index d4826eb73b16..fa9ae4e659d2 100644
-> --- a/drivers/perf/riscv_pmu.c
-> +++ b/drivers/perf/riscv_pmu.c
-> @@ -327,7 +327,7 @@ static int riscv_pmu_event_init(struct perf_event *ev=
-ent)
->         uint64_t cmask;
->
->         /* driver does not support branch stack sampling */
-> -       if (has_branch_stack(event))
-> +       if (has_branch_stack(event) && !riscv_pmu_ctr_supported(rvpmu))
->                 return -EOPNOTSUPP;
->
->         hwc->flags =3D 0;
-> diff --git a/drivers/perf/riscv_pmu_sbi.c b/drivers/perf/riscv_pmu_sbi.c
-> index b14b3acf7567..637b9d97e20a 100644
-> --- a/drivers/perf/riscv_pmu_sbi.c
-> +++ b/drivers/perf/riscv_pmu_sbi.c
-> @@ -678,6 +678,9 @@ static int pmu_sbi_event_map(struct perf_event *event=
-, u64 *econfig)
->          */
->         flush_work(&check_std_events_work);
->
-> +       if (needs_branch_stack(event) && !riscv_pmu_ctr_valid(event))
-> +               return -EOPNOTSUPP;
-> +
->         return riscv_pmu_get_event_info(type, config, econfig);
->  }
->
-> @@ -827,10 +830,14 @@ static void pmu_sbi_reset_scounteren(void *arg)
->
->  static void pmu_sbi_ctr_add(struct perf_event *event, int flags)
->  {
-> +       if (needs_branch_stack(event))
-> +               riscv_pmu_ctr_add(event);
->  }
->
->  static void pmu_sbi_ctr_del(struct perf_event *event, int flags)
->  {
-> +       if (needs_branch_stack(event))
-> +               riscv_pmu_ctr_del(event);
->  }
->
->  static void pmu_sbi_ctr_start(struct perf_event *event, u64 ival)
-> @@ -847,6 +854,10 @@ static void pmu_sbi_ctr_start(struct perf_event *eve=
-nt, u64 ival)
->         ret =3D sbi_ecall(SBI_EXT_PMU, SBI_EXT_PMU_COUNTER_START, hwc->id=
-x,
->                         1, flag, ival);
->  #endif
-> +
-> +       if (needs_branch_stack(event))
-> +               riscv_pmu_ctr_enable(event);
-> +
->         if (ret.error && (ret.error !=3D SBI_ERR_ALREADY_STARTED))
->                 pr_err("Starting counter idx %d failed with error %d\n",
->                         hwc->idx, sbi_err_map_linux_errno(ret.error));
-> @@ -864,6 +875,9 @@ static void pmu_sbi_ctr_stop(struct perf_event *event=
-, unsigned long flag)
->         struct cpu_hw_events *cpu_hw_evt =3D this_cpu_ptr(pmu->hw_events)=
-;
->         struct riscv_pmu_snapshot_data *sdata =3D cpu_hw_evt->snapshot_ad=
-dr;
->
-> +       if (needs_branch_stack(event) && flag !=3D RISCV_PMU_STOP_FLAG_RE=
-SET)
-> +               riscv_pmu_ctr_disable(event);
-> +
->         if ((hwc->flags & PERF_EVENT_FLAG_USER_ACCESS) &&
->             (hwc->flags & PERF_EVENT_FLAG_USER_READ_CNT))
->                 pmu_sbi_reset_scounteren((void *)event);
-> @@ -896,7 +910,7 @@ static void pmu_sbi_ctr_stop(struct perf_event *event=
-, unsigned long flag)
->  static void pmu_sbi_sched_task(struct perf_event_pmu_context *pmu_ctx, s=
-truct task_struct *task,
->                                bool sched_in)
->  {
-> -       /* Call CTR specific Sched hook. */
-> +       riscv_pmu_ctr_sched_task(pmu_ctx, task, sched_in);
->  }
->
->  static int pmu_sbi_find_num_ctrs(void)
-> @@ -1179,6 +1193,12 @@ static irqreturn_t pmu_sbi_ovf_handler(int irq, vo=
-id *dev)
->                 hw_evt->state |=3D PERF_HES_UPTODATE;
->                 perf_sample_data_init(&data, 0, hw_evt->last_period);
->                 if (riscv_pmu_event_set_period(event)) {
-> +                       if (needs_branch_stack(event)) {
-> +                               riscv_pmu_ctr_consume(cpu_hw_evt, event);
-> +                               perf_sample_save_brstack(&data, event,
-> +                                                        &cpu_hw_evt->bra=
-nches->branch_stack, NULL);
-> +                       }
-> +
->                         /*
->                          * Unlike other ISAs, RISC-V don't have to disabl=
-e interrupts
->                          * to avoid throttling here. As per the specifica=
-tion, the
-> @@ -1222,6 +1242,8 @@ static int pmu_sbi_starting_cpu(unsigned int cpu, s=
-truct hlist_node *node)
->                 enable_percpu_irq(riscv_pmu_irq, IRQ_TYPE_NONE);
->         }
->
-> +       riscv_pmu_ctr_starting_cpu();
-> +
->         if (sbi_pmu_snapshot_available())
->                 return pmu_sbi_snapshot_setup(pmu, cpu);
->
-> @@ -1237,6 +1259,8 @@ static int pmu_sbi_dying_cpu(unsigned int cpu, stru=
-ct hlist_node *node)
->         /* Disable all counters access for user mode now */
->         csr_write(CSR_SCOUNTEREN, 0x0);
->
-> +       riscv_pmu_ctr_dying_cpu();
-> +
->         if (sbi_pmu_snapshot_available())
->                 return pmu_sbi_snapshot_disable();
->
-> @@ -1367,7 +1391,30 @@ static void riscv_pmu_destroy(struct riscv_pmu *pm=
-u)
->                 cpuhp_state_remove_instance(CPUHP_AP_PERF_RISCV_STARTING,=
- &pmu->node);
->  }
->
-> -static void pmu_sbi_event_init(struct perf_event *event)
-> +static int branch_records_alloc(struct riscv_pmu *pmu)
-> +{
-> +       struct branch_records __percpu *tmp_alloc_ptr;
-> +       struct branch_records *records;
-> +       struct cpu_hw_events *events;
-> +       int cpu;
-> +
-> +       if (!riscv_pmu_ctr_supported(pmu))
-> +               return 0;
-> +
-> +       tmp_alloc_ptr =3D alloc_percpu_gfp(struct branch_records, GFP_KER=
-NEL);
-> +       if (!tmp_alloc_ptr)
-> +               return -ENOMEM;
-> +
-> +       for_each_possible_cpu(cpu) {
-> +               events =3D per_cpu_ptr(pmu->hw_events, cpu);
-> +               records =3D per_cpu_ptr(tmp_alloc_ptr, cpu);
-> +               events->branches =3D records;
-> +       }
-> +
-> +       return 0;
-> +}
-> +
-> +static int pmu_sbi_event_init(struct perf_event *event)
->  {
->         /*
->          * The permissions are set at event_init so that we do not depend
-> @@ -1379,6 +1426,11 @@ static void pmu_sbi_event_init(struct perf_event *=
-event)
->                 event->hw.flags |=3D PERF_EVENT_FLAG_USER_ACCESS;
->         else
->                 event->hw.flags |=3D PERF_EVENT_FLAG_LEGACY;
-> +
-> +       if (branch_sample_call_stack(event))
-> +               event->attach_state |=3D PERF_ATTACH_TASK_DATA;
-> +
-> +       return 0;
->  }
->
->  static void pmu_sbi_event_mapped(struct perf_event *event, struct mm_str=
-uct *mm)
-> @@ -1516,9 +1568,16 @@ static int pmu_sbi_device_probe(struct platform_de=
-vice *pdev)
->                 pmu->pmu.capabilities |=3D PERF_PMU_CAP_NO_EXCLUDE;
->         }
->         irq_requested =3D (ret =3D=3D 0);
-> -
->         pmu->pmu.attr_groups =3D riscv_pmu_attr_groups;
->         pmu->pmu.parent =3D &pdev->dev;
-> +       ret =3D riscv_pmu_ctr_init(pmu);
-> +       if (ret)
-> +               goto out_free;
-> +
-> +       ret =3D branch_records_alloc(pmu);
-> +       if (ret)
-> +               goto out_ctr_finish;
-> +
->         bitmap_copy(pmu->cmask, cmask, RISCV_MAX_COUNTERS);
->         pmu->ctr_add =3D pmu_sbi_ctr_add;
->         pmu->ctr_del =3D pmu_sbi_ctr_del;
-> @@ -1535,6 +1594,10 @@ static int pmu_sbi_device_probe(struct platform_de=
-vice *pdev)
->         pmu->csr_index =3D pmu_sbi_csr_index;
->         pmu->sched_task =3D pmu_sbi_sched_task;
->
-> +       ret =3D cpuhp_state_add_instance(CPUHP_AP_PERF_RISCV_STARTING, &p=
-mu->node);
-> +       if (ret)
-> +               goto out_ctr_finish;
-> +
 
-There is already a cpuhp_state_add_instance() below in the
-upstream drivers/perf/riscv_pmu_sbi.c so this results in CPU
-power-off hangs.
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
->         ret =3D riscv_pm_pmu_register(pmu);
->         if (ret)
->                 goto out_destroy;
-> @@ -1592,6 +1655,9 @@ static int pmu_sbi_device_probe(struct platform_dev=
-ice *pdev)
->                 riscv_pmu_irq =3D 0;
->         }
->
-> +out_ctr_finish:
-> +       riscv_pmu_ctr_finish(pmu);
-> +
->  out_free:
->         free_percpu(pmu->hw_events);
->         kfree(pmu_ctr_list);
-> --
-> 2.43.0
->
->
-
-Regards,
-Anup
+Konrad
