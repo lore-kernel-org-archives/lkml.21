@@ -1,99 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797364827;
-	b=kzwr+wvFhPotjdekVUPuZdBHlRA5Hjr3svani9dcj+di1TfdnX79E27jdYYT93OykXrf
-	 OchV5uHv0xkbQOx58jxNxBMUPchOUQXp3uckaaCXq9DTOI/UvpJSnypBfUILvJjacRIOt
-	 odznFB9fDiS/dQRUa5YbS7Pe6wDfn1DBTafoFb76vYICLTgDJRTVdsyGAPLgH2hQ97qw3
-	 fa15QQly7o02I6skvUgqOqcVJCebiHSAncN0+G+8MVDPTqfztSOisvJ8cUY2oyttdb9Cg
-	 AAMxcQMEdq/VN7yyrzT9Khn2kAo/LiE+pia/NKmSoZpqwNmp7yjVKFKBdrq3o7N42VA==
+	t=1797365067;
+	b=llhe+2JekwLY0h2xWon2xNWDBYZc4yp4X5OxBcAJOuX6g8Qxj1GZAJx7CVHxR4A1/AzL
+	 Ip5KliXCfNQYRUOSz3RFFwjUQSCdQ4EcBB6Z4lSvFemgBso7UUUzF+3GK5LbITxVCdGuE
+	 uejuiPk1CF9GQBwfBt7orm8AoXmIQgNpy9zntbFJdqzV6DyerkLtbDedL/ANWF3SrZ2q8
+	 zq+07vE27Cv+gLXF2NtiPNNbbBcwkFW6J0fSqsmc9Ag2uOKPc7nj0R1qEUrbiuuwCF0zT
+	 CHDv0AM7Qgs/q8R5zM++1m6Dtc58xecu+l0lCpeyTXnDNsfVSlLJeoN8bS7nnH/zwRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797364827;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=51XoOUr/tKgxSjbspCJi2NqLn2+uvcIKLUODW1ulwRE=;
-	b=oojGqJkg6YRNvp+dds1rX6H3OoWcFAHIaSD+JL1zU5/UuaTybNUfz050+JuURVL9/mOn
-	 RJRPKOgv4pL0bY0kpBowYA6EPWtRfk1FcUxpLTryapMs87uVFedo8DVcyYRBsFZiO2igf
-	 qfMNg4bs7YbrFIaNwoLn/qWY71tapMous1LfXQbN9xkSOaTvHe7bbpozYHvb/447pwu16
-	 SA8Ht8idPRfrLQxAktjxoZP0aiNBbTr1dfy3b7oiM88TpNHni8G/FBBPlW4383iNHDvIP
-	 3bJbUg49hJB7MC6ccMIwe+CE6riWtq+i+ax6auiCk/xs7Q2odam4V7nHELTwC3PTtlA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797365067;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=loKtwdiiPpU7oQBag3UwZaooKH8wUeY/ZhYntQFjTv8=;
+	b=k5PRWlX/+w4gJZSUmF+Zfh2CN4P9DexK4pUFi9CcxQhkCGYaTVaAg//rup0LADOO4AJU
+	 SLrz/QUCc/W3OEDpJhTTIs5/6qbZ9L8WCxjpt8K82I2lrQQwFdYNvJrqeyeqGmkQOghsD
+	 zrKGGp2UN1y8zNxFE/c8MDS72t9YYhyUVa3XY9PV9ziJbAaKbJP7xptpE/s/iE5fjPcZW
+	 VAFj8VTG+oGaengWMgK76SPsh4wlwa8bYaTyJj8F/SjF7CqPjdY9NVmFFduPagMq50egW
+	 UioYqnqwDJILJscE6C9IJ6SgBd9tHqGcZrq+IpklzwpK63MTd4cVqskpXNkpgoxojXA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P3aJ47Si;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eo6XMSZn;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B727B606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:00:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B727B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 303A4606A31D;
+	Tue, 15 Dec 2026 20:04:27 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=P3aJ47Si
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f0e8bbc7a4so9615ad.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:00:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797364826; x=1797969626; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=51XoOUr/tKgxSjbspCJi2NqLn2+uvcIKLUODW1ulwRE=;
-        b=P3aJ47SiILpCx+5cr8Gdwv6asU1iHJJkMCg6GKcz2Xk+fRIKw1zvUsqroJE5uD6voD
-         KLFuF/Eb+vM/jrylgW9Avz7BLGGrIXOXwDsfSSc0rNx3jD2s9O5WH1Lv0iA330FL/WiU
-         J4xsIHG9uZDKWGHaJBMG0tYlsm1KnGkahnragvsg5k6817IWnOh38cGM44eJnjtGJD8+
-         Lmct773vPwSFYJtGS2t0NhBgRpHNyymdT+K+h83HYZiFUFIl5qjb/QlcEhs51Y76LBZ+
-         2dDyVp7DAz4LX+Vxl4YJE60EYypCZeztPQyqbDOrtfu4q9OkYQ3FbiHa4DjeAxt6mJOV
-         EQ4A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797364826; x=1797969626;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=51XoOUr/tKgxSjbspCJi2NqLn2+uvcIKLUODW1ulwRE=;
-        b=c4koPFq4AhtaiJmJu6GgI5xuyRKv3UmU5pGQTLshJ7qL8z5PZa8SKTcaOlmkA7+E0D
-         AtbW4ejPds6B61RXUx4+abPwfnZCRE+W/IgF4EpRrGo2ivDiKarXhKT1TseXbPuEGj76
-         RmAgvgpjzymxmb1HGdhkFECaRYKpKPxg7t2j+8maONRoNnhFplSF8hBbrdYDwOaxql55
-         WF/SPvfAR3KNSShNdUuXGe/fdBjQR9QnoDUD1SFdoYNLeEFbMxxSXp0bioiCR85UwM+T
-         gs+1kxCNuDbAttAesQnLUNCQCsb8/LQsPDvjGpX3JjunkBPRFo9mEIPPgZxAq4LYo7KL
-         SG1A==
-X-Forwarded-Encrypted: i=1; AL+hErFhLWMQL4Pmyr/kJAHt6Gov+KmDs95H3bHEI5YfgYw9/ciNp+iug66nksiJ0PQfH8OScAmF6H70xCYjNZA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFC/Ydc2EThsVwZ4qHhwb3WGFOxeZsY+hdHSp416PoSI51sWJ7V
-	AEoiA4WVS9JD05snF44REIA1sxyoJimTKu3XhNZ3SLxM7+I64PrgxhsEcwjWW7W7/A==
-X-Gm-Gg: AZFdTZcKvEQq9YrmQo63H/UDTEfu8ALKIz6tmz6JxsuAl5Z69UQ979p08VSiQRNcoeY
-	bnL9QQwtSjT/vJw2C+Wy+FSAowpm/l/S01X9ITnf7RAUaZfQ972B2pgKn8GEB8Y4sr9I6aCmzKJ
-	Io44pHq2QZftFcyiGXc8GxmcQaWjUUL+XION52kEEvewam0JZn+WUiZ1Fr22KdBVOT+d/ZpP5bv
-	KsDlYD8fFiRmT1mqmCSTT0mC0nHmKC4QmADtJWHNu1AQD2kx0Mtwtls52ldd4MrsssxMuIKoWaQ
-	rBUoFAAYmzRJo9iXODnquIJvYy8R0AlTNv9zjf+MHA/dD39nisxM4k70KIE/yjUFnRbjDE766HJ
-	mDs2DPS2+VCqxfbS3+/s6tkPeV8bQDPAfU2SnBj1V+zakyI/zpQQi28t1shBlUa8OxZQKZ4ZMBJ
-	YQYI4UgJ5wkYzeWM2C2vlnuh2UnE2mcyfs4hDw77Dubb2hC8EfJSsNe+Vy6+LIR1Bz+RsrUgB88
-	qxjGo2tabqUbn84Aca8K8ausA4tKh31wpWbmiN9JoiMWglZR93sT7bvFORv+RqV5nXdZUgbeTPU
-	zth3Tal6zeZHxmPQAvSTdzi3SRumBvoS/RH4so09H8++ygx2jVkuvxZtdjVyE/NyDGVpOu4d6iv
-	M7tfN2KfPcNVx6iE94FBE9QeC5Qsl8cGfEY6eCMIUwxY=
-X-Received: by 2002:a17:903:476f:b0:2e6:f400:5655 with SMTP id d9443c01a7336-2f51d75c8a7mr843465ad.3.1797364825497;
-        Tue, 15 Dec 2026 12:00:25 -0800 (PST)
-Received: from google.com (25.75.145.34.bc.googleusercontent.com. [34.145.75.25])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef79703697sm3124828b3a.13.2026.12.15.12.00.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 12:00:24 -0800 (PST)
-Date: Tue, 15 Dec 2026 20:00:21 +0000
-From: Samiullah Khawaja <skhawaja@google.com>
-To: "David Hildenbrand (Arm)" <david@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Jason Gunthorpe <jgg@ziepe.ca>, John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
-	Vivek Kasireddy <vivek.kasireddy@intel.com>, Gerd Hoffmann <kraxel@redhat.com>, 
-	Dave Airlie <airlied@redhat.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] mm/gup: recheck i_size under the folio lock in
- memfd_pin_folios()
-Message-ID: <ayGWc1xgyE83Oozv@google.com>
-References: <20261214222854.2845225-1-skhawaja@google.com>
- <a63f397a-7b42-4273-8e18-76afaf7b2b01@kernel.org>
- <ayGBOgWFVb-gjbfl@google.com>
- <a8b5b566-b2fc-4c52-8a8e-10ec27e12ff9@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eo6XMSZn
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50A2F1F00936;
+	Tue, 15 Dec 2026 20:04:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797365067;
+	bh=loKtwdiiPpU7oQBag3UwZaooKH8wUeY/ZhYntQFjTv8=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=eo6XMSZnyg7ksGqpsYcfcXXZ70whF0IL0Gj4oCYUVKS2MFpSKIUCVzTZ92h3g7L8+
+	 ccL/GBpOMd0CGuYT1SiEgQFMGOt64GGBkFhL3O+0Fb1/PHMK/ZV7Sot/TX+is7hqJi
+	 bPzrt4irq861/Lsp60AL/a1aRpsll30waV5+zn4mYbTgjmQKWlmADAuNtLBD8KNZZa
+	 7LOqqT7Fewy6P+gw5Iwgyx42/sews/A+PNfYAWviGPObfAoEJzGnXRamNjuvp+Bqcc
+	 SZfMkEgK/yitRssKv0BYo5+fBYQuSXLIJqAUxL5ie9SiGRprA5ZkucauUxrBcsKzuE
+	 uzmWpTakf2HPw==
+Date: Tue, 15 Dec 2026 22:04:22 +0200
+From: Leon Romanovsky <leon@kernel.org>
+To: Edward Srouji <edwards@nvidia.com>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>, linux-rdma@vger.kernel.org,
+	linux-kernel@vger.kernel.org, Maher Sanalla <msanalla@nvidia.com>,
+	Yishai Hadas <yishaih@nvidia.com>
+Subject: Re: [PATCH rdma-next] RDMA/mlx5: Expose the default Q counter set ID
+ in query port
+Message-ID: <20261215200422.GH32164@unreal>
+References: <20261208-mlx5-default-q-counter-v1-1-88c73ad81690@nvidia.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,54 +58,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii; format=flowed
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <a8b5b566-b2fc-4c52-8a8e-10ec27e12ff9@kernel.org>
+In-Reply-To: <20261208-mlx5-default-q-counter-v1-1-88c73ad81690@nvidia.com>
 
-On Tue, Dec 15, 2026 at 08:20:24PM +0100, David Hildenbrand (Arm) wrote:
->On 12/15/26 19:09, Samiullah Khawaja wrote:
->> On Tue, Dec 15, 2026 at 11:48:12AM +0100, David Hildenbrand (Arm) wrote:
->>> On 12/14/26 23:28, Samiullah Khawaja wrote:
->>>> memfd_pin_folios() checks the requested range against i_size once at
->>>> entry and then walks the page cache without looking at i_size again. If
->>>> the memfd is truncated and the same range is filled again with
->>>> fallocate(FALLOC_FL_KEEP_SIZE) while the pin is in progress, the lookup
->>>> finds folios past EOF and pins them.
->>>>
->>>> Check the folio position against i_size under the folio lock, next to
->>>> the folio->mapping recheck, and fail the pin if the folio is past EOF.
->>>>
->>>> Tested with a reproducer that truncates the tail of a memfd and fills it
->>>> again with fallocate(FALLOC_FL_KEEP_SIZE) while IOMMU_IOAS_MAP_FILE maps
->>>> it into an iommufd mock domain. Without this patch 121 of 2000 maps
->>>> pinned folios past EOF, with it none did. The iommufd selftests show no
->>>> change.
->>>
->>> Why do we care? it's such an obscure scenario, and if no reasonable workload
->>> triggers this we can just ignore it.
->>
->> Sashiko found this while I was working on the liveupdate iommu series,
->> Basically this means that iommufd might have mapped some memory that is
->> not preserved by memfd as it is after EOF. So this might have UAFs in
->> the next kernel.
->
->UAF for the next kernel ... with liveupdate. There is nothing broken for
->non-liveupdate kernels.
->
->For live-update, can't user space pin within file size, then truncate + re-grow
->and effectively trigger the same problem?
+On Tue, Dec 08, 2026 at 07:32:58PM +0200, Edward Srouji wrote:
+> From: Maher Sanalla <msanalla@nvidia.com>
+> 
+> mlx5_ib attaches verbs QPs to a per-port default Q counter set at
+> RST2INIT, unless they are bound to an 'rdma statistic' counter. The
+> port hw_counters in sysfs and 'rdma statistic' read that set.
+> 
+> DEVX QPs bypass this. The application builds the QP context, so
+> counter_set_id is 0 or a private set, and events such as RNR NAK
+> retries and retransmissions never reach the port counters.
+> 
+> The default set is allocated with the shared UID, so firmware already
+> lets DEVX QPs use it. Userspace only lacks a way to learn its ID.
+> 
+> Report it through MLX5_IB_METHOD_QUERY_PORT with a new
+> MLX5_IB_UAPI_QUERY_PORT_DEFAULT_Q_COUNTER_SET_ID flag, in place of the
+> reserved rsvd0. The struct size is unchanged, so older userspace keeps
+> working and newer userspace sees the flag clear on older kernels.
+> 
+> Signed-off-by: Maher Sanalla <msanalla@nvidia.com>
+> Reviewed-by: Yishai Hadas <yishaih@nvidia.com>
+> Signed-off-by: Edward Srouji <edwards@nvidia.com>
+> ---
+>  drivers/infiniband/hw/mlx5/std_types.c    | 16 ++++++++++++++++
+>  include/uapi/rdma/mlx5_user_ioctl_verbs.h |  3 ++-
+>  2 files changed, 18 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/infiniband/hw/mlx5/std_types.c b/drivers/infiniband/hw/mlx5/std_types.c
+> index 40048a64f2a08dea48622562d473b1cbe9631b05..0986027531ce8a4eb4b27221794c85fd360c349c 100644
+> --- a/drivers/infiniband/hw/mlx5/std_types.c
+> +++ b/drivers/infiniband/hw/mlx5/std_types.c
+> @@ -10,6 +10,7 @@
+>  #include <linux/mlx5/eswitch.h>
+>  #include <linux/mlx5/vport.h>
+>  #include "mlx5_ib.h"
+> +#include "counters.h"
+>  
+>  #define UVERBS_MODULE_NAME mlx5_ib
+>  #include <rdma/uverbs_named_ioctl.h>
+> @@ -109,6 +110,19 @@ static int fill_multiport_info(struct mlx5_ib_dev *dev, u32 port_num,
+>  	return 0;
+>  }
+>  
+> +static void fill_q_counter_info(struct mlx5_ib_dev *dev, u32 port_num,
+> +				struct mlx5_ib_uapi_query_port *info)
+> +{
+> +	u16 set_id;
+> +
+> +	set_id = mlx5_ib_get_counters_id(dev, port_num - 1);
+> +	if (!set_id)
+> +		return;
+> +
+> +	info->default_q_counter_set_id = set_id;
+> +	info->flags |= MLX5_IB_UAPI_QUERY_PORT_DEFAULT_Q_COUNTER_SET_ID;
+> +}
+> +
+>  static int fill_switchdev_info(struct mlx5_ib_dev *dev, u32 port_num,
+>  			       struct mlx5_ib_uapi_query_port *info)
+>  {
+> @@ -183,6 +197,8 @@ static int UVERBS_HANDLER(MLX5_IB_METHOD_QUERY_PORT)(
+>  			return ret;
+>  	}
+>  
+> +	fill_q_counter_info(dev, port_num, &info);
+> +
+>  	return uverbs_copy_to_struct_or_zero(attrs, MLX5_IB_ATTR_QUERY_PORT, &info,
+>  					     sizeof(info));
+>  }
+> diff --git a/include/uapi/rdma/mlx5_user_ioctl_verbs.h b/include/uapi/rdma/mlx5_user_ioctl_verbs.h
+> index ddf05cdae8ebdda544672f370981f582a6d90340..bb62ad2e4b9893aa0e23c2ab198f46172c43196b 100644
+> --- a/include/uapi/rdma/mlx5_user_ioctl_verbs.h
+> +++ b/include/uapi/rdma/mlx5_user_ioctl_verbs.h
+> @@ -99,6 +99,7 @@ enum mlx5_ib_uapi_query_port_flags {
+>  	MLX5_IB_UAPI_QUERY_PORT_VPORT_STEERING_ICM_TX	= 1 << 3,
+>  	MLX5_IB_UAPI_QUERY_PORT_VPORT_REG_C0		= 1 << 4,
+>  	MLX5_IB_UAPI_QUERY_PORT_ESW_OWNER_VHCA_ID	= 1 << 5,
+> +	MLX5_IB_UAPI_QUERY_PORT_DEFAULT_Q_COUNTER_SET_ID = 1 << 6,
+>  };
+>  
+>  enum mlx5_ib_uapi_var_alloc_flags {
+> @@ -115,7 +116,7 @@ struct mlx5_ib_uapi_query_port {
+>  	__u16 vport;
+>  	__u16 vport_vhca_id;
+>  	__u16 esw_owner_vhca_id;
+> -	__u16 rsvd0;
+> +	__u16 default_q_counter_set_id;
 
-That is a different case, basically the memfd was modified after the
-mappings, and we agreed on tracking those truncate/re-grow etc using a
-flag. It is on my TODOs for later.
+Could you remind me why you need the
+MLX5_IB_UAPI_QUERY_PORT_DEFAULT_Q_COUNTER_SET_ID flag?
 
-https://lore.kernel.org/all/auTR9SnDLsLVmnJ7@google.com/
+rsvd0 is expected to be 0 when the q-counter is not set. Once it is set,
+rsvd0 will have a value other than 0.
 
-I think this problem is a race where iommufd/udmabuf ends up mapping
-memory that is beyond EOF. But I think the tracking solution mentioned
-above can work for the liveupdate case.
+Thanks
 
-I will drop this one.
-
-Thanks for looking at it,
-Sami
+>  	__aligned_u64 vport_steering_icm_rx;
+>  	__aligned_u64 vport_steering_icm_tx;
+>  	struct mlx5_ib_uapi_reg reg_c0;
+> 
+> ---
+> base-commit: 1d51d64fd95d2ae784474bb524241395dfa9935f
+> change-id: 20261208-mlx5-default-q-counter-e9a206b71454
+> 
+> Best regards,
+> -- 
+> Edward Srouji <edwards@nvidia.com>
+> 
