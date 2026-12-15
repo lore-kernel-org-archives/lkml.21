@@ -1,60 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.50
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797363161;
-	b=b7eC3hkioEc1iMqPKOu87nTmOWsS+VznxK1AEvdTA474vUkj4AbPaRvW7rVD9qDcKHZu
-	 k1A/Q+BQ1hb92iiOqcr0VHOKExuRLnXcxVXYv+fGjJChVGBoXx+L/w8yGiGfBvgsaFDlf
-	 OPp9dKuqAmEp4Fe+6fW0NFyseZZ8m9jXTV3BaDzOilqdwLXkqswu/AkalLAn8SzMI9Ugp
-	 nbr0JoeL588nE/bw+wrZd8t700eAdWYYypBXVes+UeNYxe+C5ttHCPTAKI2X4tfgYub70
-	 +c8ZY1xtprcQxASUNupBbmdCaqFgltkgzfaQdkK6fNC17XZj56+9wEU3zRTxMithdfw==
+	t=1797363168;
+	b=gLHwBcJ4uKRS2VJXDBIJ/SHdpAoLivxXzYg0vKa3557K8tvA8L0d/tQAoKa0cdf1T3Tx
+	 fUVq1WFBlhj55/bB0BlH2eIF3QqAjWmzvkbrsLrv+3CERZTrFdz5YIzC0T9fxg7SidZlN
+	 NGPagHR5/rdvAOfLtmCUlKpU11vwbwKV+1dIMCPfOolWhPUYv8pOvK5I/bergRql3hNHS
+	 pPxRBEAmlDwmPI+uu/jduCMXKwduBWPrP27jWzUfJud+S+jIh85ybyTT9N1xPftNFFLaG
+	 SF4oaPQmpXNXDl6QYXtgcufhIIYmDpusFYPRmKiO5hsSfCZy8qEnrLhl/Vc2LHhSL6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797363161;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Kl9sqQ6IFRwUXKNdoZDqT1q4jFPfsFiU5JIc4eaNYdk=;
-	b=i2WKKROeEP8yh/pQ3zJ+u738puynzOf4MnK/k6onOsGBMdgOLtt/YB6rZymzxvtu1teT
-	 KR8FbSEogndX4nkpGGqOdMDbthSFFgNn9OTqENiucaAjhnC0t5tybcKAW/1jxl4/eeJZF
-	 h6XFjlTwd/Pi2fWJfxSRc3VETDXOA7SWaUojdV4fh3i8ccG8Fu7Og3d8DnO/myT3PGAsC
-	 4L08QKGpXvPO5EjdPq4oSiG+KicXzqV0E+fs5BY/EK7b/CANib/6D+grAFQsscAINt6ly
-	 RUnocoAO8KmrRM8Q7gIvyAL3thSdZyq+ozXjuXB708MOJEeXaVqNh18Da9TbTKaZxSQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797363168;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=55iC76Nfp6chw6BXog5Wuy+/h/Mtc0ezkjPIHtwm/vc=;
+	b=QSk41qL5OeZO/J0zN63CzxW3ERPC5E/bV8UCj5+OfiDlzPChAQ95i32NXMH2yHrtK6tG
+	 JFZQlP0p/nc+UrEgC2vCJpYpxxmdIyj6REPi7zOWK9FtQ+K+S/5B+HjS+u5dQ7sZj67yL
+	 UuQjpr6btjaiS40B77sAJKFSIqMeOcBNkk+uO009kYX9aEwvw3t9IZ+md+fS7keIzG/gC
+	 UoA3MNdH6O9Ao3wXaAnwlcqAIgrofQJCgt7tmwQNc2LiYboHAePtHIkCQ41qmCAPD9XME
+	 WipFL/w908/KLib7S5lPnl9B/C5UkFH+S81t4f8UHASsBQIl0yoH4/U2EWg5vEZc50Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EujyV5uf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UYRnzXkE;
+	arc=none smtp.remote-ip=209.85.221.50
+Received: from mail-wr1-f50.google.com (mail-wr1-f50.google.com [209.85.221.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D2F1606A31D;
-	Tue, 15 Dec 2026 19:32:40 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CE4B606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 19:32:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2CE4B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=EujyV5uf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5E5661F00936;
-	Tue, 15 Dec 2026 19:32:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797363160;
-	bh=Kl9sqQ6IFRwUXKNdoZDqT1q4jFPfsFiU5JIc4eaNYdk=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=EujyV5ufmDY8uC11q6/AVl0+ZjUJhjfiRhcUomo3ZPNmecBJS4pRLxQucs8u+QMLQ
-	 NK5rQOVLlltvyw/JedgA3TB3nJdF95qiiTalgw22o20GjCA4V+wR4jEEYVPKjFwCJs
-	 hgX46JSuaz9Dz0B5XuEzlBYZlBmCH1UEnXXqSaDwwFJ98xv9wFoJ6BfD/a6MSqQ8GC
-	 7ZNX1WxwL90VeDQlor9XnpQpcNcvSatmSrJA0PCR1x2oL8iqwYcoPASOH37ScWq8Fl
-	 gTF2mvFF8JYJB7OuqP4ZViskLLqFIbU+AaWDJEc+pJcq+xV4mYoC9tCU8M+Jhz4Aez
-	 PocstRRTVrP+Q==
-Date: Tue, 15 Dec 2026 11:32:39 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: James Clark <james.clark@linaro.org>
-Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Mike Leach <mike.leach@arm.com>, Leo Yan <leo.yan@arm.com>,
-	Amir Ayupov <aaupov@fb.com>, Suyash Mahar <smahar@meta.com>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
-	coresight@lists.linaro.org
-Subject: Re: [PATCH v3 01/36] perf jit: Add address ranges to DWARF
- compilation units
-Message-ID: <ayGV13i1gGFB_9po@google.com>
-References: <20261214-james-coresight-jit-v3-0-ded477841da5@linaro.org>
- <20261214-james-coresight-jit-v3-1-ded477841da5@linaro.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=UYRnzXkE
+Received: by mail-wr1-f50.google.com with SMTP id ffacd0b85a97d-4a358881793so737130f8f.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:32:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797363166; x=1797967966; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=55iC76Nfp6chw6BXog5Wuy+/h/Mtc0ezkjPIHtwm/vc=;
+        b=UYRnzXkEnQ66sIiwba172TLxwn5DHjt7inoCiWCmQvjSmnSaWa0oGTKJw8g4t1tVhY
+         rgNtejmew3ORFOB61xZo9SlhjXf/K7FwOvORGyt8g9KcbKpiSQ1hRUETmLnn9aLRXC9N
+         45+Cqhc1EGT7tWUVluVQAXcnEiNPjLvkFMOAYhdkOAa/7VcREdmZMZ182UIqT7hauZ34
+         MGFjEX8EvkgmegNKtKB7290AfQUPh5g+UVBkS7/RtK/w/5f3wc0TMyxZkPQj/NHc60CL
+         6hf0xOcnz6p2GX5DAdUKnFLzX5sj+r6bCsCDnLnlagFGILhDkkgCLCZljBvHztvMp0ji
+         UOYw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797363166; x=1797967966;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=55iC76Nfp6chw6BXog5Wuy+/h/Mtc0ezkjPIHtwm/vc=;
+        b=ukDJvAfPkUYuRp2uhz1779LMz5oWxH6stqJn1pa8brsbaEFT+Nt1VFO84CrDu3Y/Pe
+         sE5XzFLlceBIeXyxObmKsCItEKBwmA3cKQpRIVJuLNrDo5fNXB0xc7N6h8WlHcCvU1s4
+         CZQspHJneZem8Xo3fFznZUVAcn3aYaKJcLunlJW1iI2lvaGLItGH8S1kmK4xwZPY+pUD
+         FmjfDduwCMWsivmDgyn8NsRTuOKuCCYuEf3CSQr1OhSwkylVi7+Wrvr8sr4U1RQD3VaS
+         Es5g4MyvClAWG6dAdre+m2Bn+M+L3BH/Uy1Rn66vWMXuJlaUrGWtl6z28mjzaDXgVYPK
+         673A==
+X-Gm-Message-State: AB4q+uEnBqCMY/XN3uxDXzyAKC2vWXJ+8Ol1ePAN0XmmlmyEyXsITxXv
+	ZeT7jHhpgbiFIwXW5ogSjkTMWnxnzHvgAJtKIhHVetOxM5kYdksbjbd1pvBImP/DIN0=
+X-Gm-Gg: AZFdTZdTqVSW83EalqK6Gne1Qht5r6OFfgOEUaZCgNZ02IIg7q81SH3sQxNV7kA8qHv
+	h/wC0l8K2GC93xavVrQ8ApKqSy9zUiywKD2/yuS4jElUOfsPMqI71QfmaYI3uJjDxu8x+4QYteR
+	ItQplFoXAXOJw9H6ti6njuxZWMCp+/6BbrZY4Z84Ud45hCBctnP351kDRx+gKjA2PAM3lN+fMwh
+	u/I5AvOtc8vx+ibC/a4lrF2YcZK2ZDnousYkbI5VeANX3T6QustiqTV28HI42sn5/+aJ8Ebr8hF
+	+lu7Nc4UiIgX4UQw0uUohSB9G0oJzahMOORPhSQ8pALTrKCoaxs5JyKSMQC1jP3Z2U8tUrrjK8C
+	v/r25IqPJbAxzWG8uhIV/SRn0cqNHAxo0VLG+P1RwNk8BfgFEBMTtYbfhLwgZi0LfJdf5G0Bu/3
+	ss/5yYcJh4S0kiTOriycOY/3qkvhIleckdt2zbqtN+4aFyGLVXbG66HlCqD9FCNN9ODKrqxi6Dn
+	x40PUKcgnFZ8YYxXq57thF6s/xlK8ZSRAMjQD4xOB+9PuhcMviv/MTeN8w6afmhBZc7L//f8E6+
+	cK6HZ+FKNr4xoil86Q4RU74l5mwIwdDbCEyvLQumnRLpidgv2X+7EDHV/xJZarmq/g==
+X-Received: by 2002:a05:6000:27c5:20b0:4e5:5137:a642 with SMTP id ffacd0b85a97d-4ea5bb7e173mr444594f8f.12.1797363166344;
+        Tue, 15 Dec 2026 11:32:46 -0800 (PST)
+Received: from alienfox ([87.201.31.233])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5be5d4cdsm424652f8f.31.2026.12.15.11.32.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 11:32:46 -0800 (PST)
+From: Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
+To: linux-kernel@vger.kernel.org
+Cc: dri-devel@lists.freedesktop.org,
+	Lyude Paul <lyude@redhat.com>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Mary Guillemard <mary@mary.zone>,
+	nouveau@lists.freedesktop.org,
+	Mohamed Ahmed <mohamedahmedegypt2001@gmail.com>
+Subject: [PATCH v2 0/3] drm/nouveau: BAR2 sparse VMM and Hopper+ UFLUSH fixes
+Date: Tue, 15 Dec 2026 23:32:24 +0400
+Message-ID: <20261215193227.60877-1-mohamedahmedegypt2001@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,245 +101,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261214-james-coresight-jit-v3-1-ded477841da5@linaro.org>
+Content-Transfer-Encoding: 8bit
 
-Hi James,
+This series addresses some BAR2 issues exposed on GSP-RM GPUs,
+including follow-up fallout from making the BAR2 io_mapping
+write-combining:
 
-On Mon, Dec 14, 2026 at 03:01:06PM +0000, James Clark wrote:
-> The JIT ELF writer emits a line table and a compilation unit containing
-> only DW_AT_stmt_list. LLVM locates the CU by address before looking up a
-> source line, but the CU address range isn't written into the DWARF.
-> Therefore it can't resolve these files even though GNU addr2line could
-> by reading the line table directly. This means that JIT src line lookups
-> when LLVM is used.
+1. Sparsify BAR2 VMM PTEs on GM200+ MMUs and keep unmapped BAR2 PTEs
+   sparse rather than invalid. Now that BAR2 is WC instead of UC-, CPU
+   prefetching during FBSR suspend can cross page boundaries into
+   unmapped BAR2 pages and trigger GPU-wide MMU faults.
 
-You mean it fails when LLVM is used, right?
+2. Implement XAL_EP UFLUSH for Hopper+ as legacy NV_PFLUSH does not exist
+   anymore. This is important as r535_bar_flush() falls back to the
+   hardware flush path while BAR2 is disabled during resume.
 
-> 
-> Pass the generated code size to the debug information writer and emit
-> DW_AT_low_pc and DW_AT_high_pc address ranges. Also mark the compilation
-> unit as childless to match its contents.
-> 
-> Add a test which writes JIT debug information at a nonzero runtime load
-> address and resolves an ELF-relative address through LLVM.
-> 
-> Fixes: c3f8644c21df ("perf report: Support LLVM for addr2line()")
-> Signed-off-by: James Clark <james.clark@linaro.org>
-> ---
->  tools/perf/tests/genelf.c      | 70 +++++++++++++++++++++++++++++++++++++++++-
->  tools/perf/util/genelf.c       |  2 +-
->  tools/perf/util/genelf.h       |  3 +-
->  tools/perf/util/genelf_debug.c | 22 +++++++++----
->  4 files changed, 88 insertions(+), 9 deletions(-)
-> 
-> diff --git a/tools/perf/tests/genelf.c b/tools/perf/tests/genelf.c
-> index 95f3be1b683a..4d23778c1979 100644
-> --- a/tools/perf/tests/genelf.c
-> +++ b/tools/perf/tests/genelf.c
-> @@ -5,6 +5,8 @@
->  #include <string.h>
->  #include <unistd.h>
->  #include <linux/compiler.h>
-> +#include <linux/kernel.h>
-> +#include <linux/unaligned.h>
->  
->  #include "debug.h"
->  #include "tests.h"
-> @@ -12,6 +14,8 @@
->  #ifdef HAVE_JITDUMP
->  #include <libelf.h>
->  #include "../util/genelf.h"
-> +#include "../util/jitdump.h"
-> +#include "../util/llvm.h"
->  #endif
->  
->  #define TEMPL "/tmp/perf-test-XXXXXX"
-> @@ -50,4 +54,68 @@ static int test__jit_write_elf(struct test_suite *test __maybe_unused,
->  #endif
->  }
->  
-> -DEFINE_SUITE("Test jit_write_elf", jit_write_elf);
-> +static int test__jit_write_elf_dwarf(struct test_suite *test __maybe_unused,
-> +				     int subtest __maybe_unused)
-> +{
-> +#if defined(HAVE_JITDUMP) && defined(HAVE_LIBDW_SUPPORT) && defined(HAVE_LIBLLVM_SUPPORT)
-> +	const uint64_t load_addr = 0x12340000;
-> +	static const char filename[] = "jit.c";
-> +	unsigned char code[16] = { 0 };
-> +	unsigned char debug[2 * (sizeof(struct debug_entry) + sizeof(filename))];
-> +	struct debug_entry *entry = (struct debug_entry *)debug;
-> +	char path[] = TEMPL;
-> +	char *file = NULL;
-> +	unsigned int line = 0;
-> +	int fd, ret = TEST_FAIL;
-> +
-> +	/* The second row terminates the first row's source-line range. */
-> +	for (int i = 0; i < 2; i++) {
-> +		put_unaligned(load_addr + i * 8, &entry->addr);
-> +		put_unaligned(42 + i, &entry->lineno);
-> +		put_unaligned(0, &entry->discrim);
-> +		memcpy(entry + 1, filename, sizeof(filename));
-> +		entry = debug_entry_next(entry);
-> +	}
-> +
-> +	fd = mkstemp(path);
-> +	if (fd < 0) {
-> +		perror("mkstemp failed");
-> +		return TEST_FAIL;
-> +	}
-> +
-> +	if (jit_write_elf(fd, load_addr, "main", code, sizeof(code),
-> +			  debug, 2, NULL, 0, 0))
-> +		goto out;
-> +
-> +	/* LLVM must find the CU from the ELF address before reading its lines. */
-> +	if (llvm__addr2line(path, GEN_ELF_TEXT_OFFSET + 4, &file, &line,
-> +			    NULL, false, NULL, NULL) <= 0) {
-> +		pr_debug("LLVM could not resolve the JIT source line\n");
-> +		goto out;
-> +	}
-> +	if (!file || strcmp(file, filename) || line != 42) {
-> +		pr_debug("Unexpected JIT source line: %s:%u\n", file ?: "??", line);
-> +		goto out;
-> +	}
-> +	ret = TEST_OK;
-> +out:
-> +	free(file);
-> +	close(fd);
-> +	unlink(path);
-> +	return ret;
-> +#else
-> +	return TEST_SKIP;
-> +#endif
-> +}
-> +
-> +static struct test_case tests__jit_write_elf[] = {
-> +	TEST_CASE("Write JIT ELF", jit_write_elf),
-> +	TEST_CASE_REASON("Resolve JIT ELF source line with LLVM", jit_write_elf_dwarf,
-> +			 "requires JIT dump, libdw and LLVM support"),
-> +	{ .name = NULL, }
-> +};
-> +
-> +struct test_suite suite__jit_write_elf = {
-> +	.desc = "Test jit_write_elf",
-> +	.test_cases = tests__jit_write_elf,
-> +};
-> diff --git a/tools/perf/util/genelf.c b/tools/perf/util/genelf.c
-> index 14882def9704..fc145f9401d2 100644
-> --- a/tools/perf/util/genelf.c
-> +++ b/tools/perf/util/genelf.c
-> @@ -449,7 +449,7 @@ jit_write_elf(int fd, uint64_t load_addr __maybe_unused, const char *sym,
->  
->  #ifdef HAVE_LIBDW_SUPPORT
->  	if (debug && nr_debug_entries) {
-> -		retval = jit_add_debug_info(e, load_addr, debug, nr_debug_entries);
-> +		retval = jit_add_debug_info(e, load_addr, csize, debug, nr_debug_entries);
->  		if (retval)
->  			goto error;
->  	} else
-> diff --git a/tools/perf/util/genelf.h b/tools/perf/util/genelf.h
-> index 9f0b875d6548..67309794239a 100644
-> --- a/tools/perf/util/genelf.h
-> +++ b/tools/perf/util/genelf.h
-> @@ -10,7 +10,8 @@ int jit_write_elf(int fd, uint64_t code_addr, const char *sym,
->  		  void *unwinding, uint64_t unwinding_header_size, uint64_t unwinding_size);
->  #ifdef HAVE_LIBDW_SUPPORT
->  /* genelf_debug.c */
-> -int jit_add_debug_info(Elf *e, uint64_t code_addr, void *debug, int nr_debug_entries);
-> +int jit_add_debug_info(Elf *e, uint64_t code_addr, int code_size,
-> +		       void *debug, int nr_debug_entries);
->  #endif
->  
->  #if   defined(__arm__)
-> diff --git a/tools/perf/util/genelf_debug.c b/tools/perf/util/genelf_debug.c
-> index 7d9ef43aa6ac..a124ab40f36b 100644
-> --- a/tools/perf/util/genelf_debug.c
-> +++ b/tools/perf/util/genelf_debug.c
-> @@ -449,9 +449,13 @@ add_debug_abbrev(struct buffer_ext *be)
->  {
->          emit_unsigned_LEB128(be, 1);
->          emit_unsigned_LEB128(be, DW_TAG_compile_unit);
-> -        emit_unsigned_LEB128(be, DW_CHILDREN_yes);
-> +	emit_unsigned_LEB128(be, DW_CHILDREN_no);
->          emit_unsigned_LEB128(be, DW_AT_stmt_list);
->          emit_unsigned_LEB128(be, DW_FORM_data4);
-> +	emit_unsigned_LEB128(be, DW_AT_low_pc);
-> +	emit_unsigned_LEB128(be, DW_FORM_addr);
-> +	emit_unsigned_LEB128(be, DW_AT_high_pc);
-> +	emit_unsigned_LEB128(be, DW_FORM_addr);
+3. Issue mb() before the WC bar->flushBAR2 read in r535_bar_flush().
+   Callers only issue wmb(), which does not prevent a subsequent WC load
+   to a different address from issuing ahead of prior WC BAR2 writes.
 
-Broken whitespaces.
+Changes in v2:
+- Patch 1: Use 12-char commit SHA for 4ffab70118f8 and set
+  vmm->bootstrapped before nvkm_vmm_boot_ptes() so a 32-bit atomic iomap
+  rollback cannot write invalid PTEs.
+- Patch 2: Split out check_completed_token() using <nvhw/drf.h> and drop
+  bar->lock in gh100_bar_flush() since each thread gets its own hardware
+  token.
+- Patch 3: New patch ordering WC BAR2 writes ahead of the flush read in
+  r535_bar_flush().
 
-Thanks,
-Namhyung
+v1: https://lore.kernel.org/all/20261214222318.17420-1-mohamedahmedegypt2001@gmail.com/
 
+Mohamed Ahmed (3):
+  drm/nouveau/mmu: sparsify bootstrapped BAR2 VMM
+  drm/nouveau/bar: implement XAL_EP UFLUSH for Hopper and Blackwell
+  drm/nouveau/bar: order BAR2 WC writes before the GSP-RM flush read
 
->          emit_unsigned_LEB128(be, 0);
->          emit_unsigned_LEB128(be, 0);
->          emit_unsigned_LEB128(be, 0);
-> @@ -459,9 +463,11 @@ add_debug_abbrev(struct buffer_ext *be)
->  
->  static void
->  add_compilation_unit(struct buffer_ext *be,
-> -		     size_t offset_debug_line)
-> +		     size_t offset_debug_line, int code_size)
->  {
->  	struct compilation_unit_header *comp_unit_header;
-> +	uintptr_t low_pc = GEN_ELF_TEXT_OFFSET;
-> +	uintptr_t high_pc = low_pc + code_size;
->  	size_t old_size = buffer_ext_size(be);
->  
->  	buffer_ext_add(be, &default_comp_unit_header,
-> @@ -469,6 +475,9 @@ add_compilation_unit(struct buffer_ext *be,
->  
->  	emit_unsigned_LEB128(be, 1);
->  	emit_uword(be, offset_debug_line);
-> +	/* DW_FORM_addr uses the address size declared in the CU header. */
-> +	buffer_ext_add(be, &low_pc, sizeof(low_pc));
-> +	buffer_ext_add(be, &high_pc, sizeof(high_pc));
->  
->  	comp_unit_header = buffer_ext_addr(be) + old_size;
->  	comp_unit_header->total_length = (buffer_ext_size(be) - old_size) -
-> @@ -476,7 +485,7 @@ add_compilation_unit(struct buffer_ext *be,
->  }
->  
->  static int
-> -jit_process_debug_info(uint64_t code_addr,
-> +jit_process_debug_info(uint64_t code_addr, int code_size,
->  		       void *debug, int nr_debug_entries,
->  		       struct buffer_ext *dl,
->  		       struct buffer_ext *da,
-> @@ -489,7 +498,7 @@ jit_process_debug_info(uint64_t code_addr,
->  		put_unaligned(get_unaligned(&ent->addr) - code_addr, &ent->addr);
->  		ent = debug_entry_next(ent);
->  	}
-> -	add_compilation_unit(di, buffer_ext_size(dl));
-> +	add_compilation_unit(di, buffer_ext_size(dl), code_size);
->  	add_debug_line(dl, debug, nr_debug_entries, GEN_ELF_TEXT_OFFSET);
->  	add_debug_abbrev(da);
->  	if (0) buffer_ext_dump(da, "abbrev");
-> @@ -498,7 +507,8 @@ jit_process_debug_info(uint64_t code_addr,
->  }
->  
->  int
-> -jit_add_debug_info(Elf *e, uint64_t code_addr, void *debug, int nr_debug_entries)
-> +jit_add_debug_info(Elf *e, uint64_t code_addr, int code_size,
-> +		   void *debug, int nr_debug_entries)
->  {
->  	Elf_Data *d;
->  	Elf_Scn *scn;
-> @@ -510,7 +520,7 @@ jit_add_debug_info(Elf *e, uint64_t code_addr, void *debug, int nr_debug_entries
->  	buffer_ext_init(&di);
->  	buffer_ext_init(&da);
->  
-> -	if (jit_process_debug_info(code_addr, debug, nr_debug_entries, &dl, &da, &di))
-> +	if (jit_process_debug_info(code_addr, code_size, debug, nr_debug_entries, &dl, &da, &di))
->  		goto out;
->  
->  	/*
-> 
-> -- 
-> 2.43.0
-> 
+ .../include/nvhw/ref/gh100/pri_nv_xal_ep.h    |  9 +++
+ .../gpu/drm/nouveau/include/nvkm/subdev/bar.h |  2 +
+ .../gpu/drm/nouveau/nvkm/engine/device/base.c | 16 ++---
+ .../gpu/drm/nouveau/nvkm/subdev/bar/Kbuild    |  1 +
+ .../gpu/drm/nouveau/nvkm/subdev/bar/gh100.c   | 64 +++++++++++++++++++
+ .../gpu/drm/nouveau/nvkm/subdev/bar/priv.h    |  1 +
+ .../drm/nouveau/nvkm/subdev/gsp/rm/r535/bar.c | 12 +++-
+ drivers/gpu/drm/nouveau/nvkm/subdev/mmu/vmm.c | 16 ++++-
+ 8 files changed, 108 insertions(+), 13 deletions(-)
+ create mode 100644 drivers/gpu/drm/nouveau/nvkm/subdev/bar/gh100.c
+
+-- 
+2.56.1
+
