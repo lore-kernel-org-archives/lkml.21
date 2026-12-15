@@ -1,102 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797377458;
-	b=dLj9fz55y8g6Q4DyMke/ZCv5K06g8sfbv4IuUf1mK0+0562NJeK87/ZJnJJ3kdTFg3gk
-	 bTwK/SKIUb/Xmiy3pM4oF0FvV1rqgQEIG7NOoTqoj/qM0o9SnwWdnxZPOU7My/1Ka4emR
-	 N2l36U7ooYtejMjz7Sn0YwP6MIvkM9XjYjx0FYYmY+7GbzQuHi1j/kGjhEe2FRVFWHUJ7
-	 OIA/dJFL0JYdYqc4xcULMreHQNnLSw/VZgFlVdZiR+Ndyzkxw88Shm9B4boqw7oMDfDQs
-	 OdO1f87R5J7h3pVbRQK6ZYpFGfevoJ79jcGgZrgz66eMf3p/bKVxpw79t2vKAeJAdmg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377458;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.44
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797377529;
+	b=tLjwwTIOLMd6rvfCmqgTKqZIdWBhQPRcQ019HS9uSGOfQci8q0XqskI4IAl2kAUM1s2i
+	 Y53eFUhMr4FuZS1h5OmZOdotl/4cCTqiVoX1uPOdbOli3+vs1SUYdIiMHLpU6EiUsxAoW
+	 m5DePieiwoUB44ZJuRAaDD3vdzBhB/zp9qsvJVWLP7cjWIrj0lW36TA0v1tns06ktIcbX
+	 nozGmeetreqEM47514ZRIKOFDnDslyn7L+oAnewIyLj0VEZsZ01xuH+IqD7YGnQE11XSE
+	 rZMNDNdhIWOyn9LaEGp9DLmM/WQS4D+1c1yULBdD3nGigDrapVupYUfxQ6j7BRp29ww==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377529;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=S4JgLlLozV/1yHh+mm8hed/PWd3A8uuy2qJpaMVoH6Q=;
-	b=5c/J/E2GrxPNaeInKkUIigWsZepF/b2U2MXoDAPhirN+Ofs2EVKZRsdeLS5NBzH7GFKr
-	 Hk4ZUyitkvT61pm5NFX0Dwj9wrRusxgxlA+k90ZzE3rovUzHMeI6bK8BGBrhbDutWrZ3D
-	 p5uHH2/zfPSyWwCkEAY8vGSdzLw4jD9k5LyYfaPBwZHBMDOZZlTelrtIkAI0c0XaoQByH
-	 OtQ6JBbEbIxhgW5D3rwlYhgy8ztQeu6KHPeAXL2cqBM8laLZSRmm8zEZ+giZ9qXFyy1Y6
-	 LiqZ4Ot4bsF8efvlT6kXy7x3fsmc+Zphev9tp/3qedvf/QOw88sguFmqbScTNxsqQyg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iHyzEONF;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.175
-Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:To:Cc:References:Subject:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=uidmqZJvZVxLtWKEHgthlGb9iukzIHsX9V7qu4BVaB8=;
+	b=W34j0s1lhGL5r3KYetvOFjOhtSIVbi5xKjPYpipPbmHMa8iB6GNAO1c0Lz11ePCLfUmA
+	 hDtb9U09WPrIvmw5R68HG9z36zQKmwjM0orfASC0JP3Ezk361AT5xO2/FmXbyhSZh1c0s
+	 RFi8K2f6dNMgayyUUlj1TEwDsqVxR6tbyRaBzEWzO78pGs2veGuj2kEJqefir9GsXBI62
+	 dc2haUojFEtfPE1jHjd5PtzJyIUotl40Zd1GZAFYg17ulLlvu5A5BVePnXUxJTl4rTVM8
+	 SVNF9HDJ5bP6Cqjiz6ogmniSZfjMaRxaFnxr3A5VyK1LTWItPmX1/5ZhNrOAXgE3QKQ==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=kernel.dk;
+	spf=pass smtp.mailfrom=kernel.dk;
+	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Kn++bKKu;
+	arc=none smtp.remote-ip=74.125.82.44
+Received: from mail-dl1-f44.google.com (mail-dl1-f44.google.com [74.125.82.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A886606A336
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:30:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6A886606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 62082606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:32:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 62082606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=iHyzEONF
-Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3b5b4497e3bso11652411fa.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:30:58 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797377457; cv=none;
-        d=google.com; s=arc-20260327;
-        b=lKtKxHHb9B1VPIut4eQAHjVlRs79zoSevsaxIip4exhvFsr3tmEzI16pY0Ae4qfoDj
-         +Oya/gBLUfMwCsXn00ZaCMbQoBjwgF7eNWZvwsnW3vayY6230U753oQkgqITjmOsNVfT
-         X11OcKzXTCmT4pUnC05C8g8f7+TA0Lowpg3OzuSijY4ekasMC3ODQq0lJl9tNR/KJzNN
-         3Dm8n7oQIR5qDSMAMsKrcL9wCj1hn6Qi1WVgilnZkE+GFUreVyrcIawW/poDg47t00fW
-         ZefKCw4IMBQv/bLbkz1wyhgBrsNJ4TUqG2W/UTyekOgimL5o9QIn2bqTo2GoSg3YtC9e
-         1bgw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=S4JgLlLozV/1yHh+mm8hed/PWd3A8uuy2qJpaMVoH6Q=;
-        fh=oW//X1CTVo16994S0DYgRL7UjXd8+uaUBZujOz6Auzc=;
-        b=JMKN0F4gt4L1fxRtDWuecrb49q3SqUOv2wHpZaCxcBYRNuleEgDHdN1i5bsmRGT/66
-         BuOaRClRSA8Ot+TSkieo+aBQdb+gq/xNP46Rq1QwTPQ5h7g3QSYSB3/lvjTvDCgWKMHd
-         FoE1vIVijBDNLr4gxnDMtWzNPbs3C0o2FM4P5GNvtmL4+tWsEDWnMsV3p9IZcuDEZyNQ
-         2NR51GQb23TYPu74UnoY1zeuBqMqBRoPAA14B1gs9VTh0aIOB3NPYW4QYqZ/S6hW5P7P
-         AVmu6CozumjoZAfrzqGpUYXaaPl/SsVZfAvDLK6wFdV250hKjJZrUEGbAMloyZXBDhBG
-         yiRg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=Kn++bKKu
+Received: by mail-dl1-f44.google.com with SMTP id a92af1059eb24-1b5ffcf160dso1326989c88.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:32:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797377457; x=1797982257; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=S4JgLlLozV/1yHh+mm8hed/PWd3A8uuy2qJpaMVoH6Q=;
-        b=iHyzEONFf9lcaQkeBlLtwZjR9h1jlM/NoVWQdD/Mn2mU8nYqGMQwNrIs76BCtcCBpK
-         yB9IId7uAyDROQ3as5XUhRCahmBwBO8joNKenkkBlQMFodw1LwyoJBleBUcbmZmYxQWD
-         n+YRdS/UQ1pI6R6doX6bERgoQyoOknWTPxIHBO7ySOxnresiI5VcLIWHa7gU5Ld5lCuJ
-         r4c6e8CnVGlWYa1V/Lw5EOOh3vmqj1wAwnhTiZ5NOY7qecp8AVRtsvx4L/WA7LapmsQA
-         4poTZyjIi/1F7tLexgr+v9C+S8Md78l8YKh9Isp2kN3Z3szsTmuXN8cjuo1mKMsosyQS
-         L4jw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797377457; x=1797982257;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=kernel.dk; s=google; t=1797377528; x=1797982328; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=S4JgLlLozV/1yHh+mm8hed/PWd3A8uuy2qJpaMVoH6Q=;
-        b=Qaw1I+GNLI2tTPcB4WrtVO0frzKHGx0oLY1alQynNeKhf5mSz6K1d4VM48CtYVUEJ/
-         r7fe3L627dKGLUDZpH1wu6pReGwEyxf8CTRFts/BwwjQl8qtGUy19oXGRoXFtcvJwOQT
-         bj3MbEGZCFsb8DmGimj0jHcOYDuXxYYAE6xK3YVMgcQCLs2ammGKIEZj4SORL8lLpK7q
-         ysTLsxO3JQmZ+abvqqmQD6AtCD2Wc6tZgnGMUe+YxA5fkli7lH5p8nXTi6wc51QijxMf
-         f+vdeZw9XINdRN+2d0MjQpzbOjpJywztfXvqEr9tE73+vT+Wd2tt6Y5k1+s2WYy4nmxO
-         SCBQ==
-X-Forwarded-Encrypted: i=1; AL+hErFW976G7mxNiRUKN2yDLaXydpLnmL4UEKA1NAVDXSbbNSoxM/aygB62d4QBGqw4BNOjzQh27lLPNPSIDYE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHyo4KDnkzY1uZjSuXTNW4NH3Pn/5X1gi2I/nfM0OJ84fropOlR
-	dPeYvhqRQL1P5jn45uqSllFwMrdUFqGde/lrQGM5WX7zAW/y72rNSHOqkUpmZ2qsg3JdGkbKBjz
-	axGiuUtYuUQWDDYvh1oaMeL7+iq4u/N4=
-X-Gm-Gg: AZFdTZcxToJ0WUN7QQ88JHbYmnkOL8BHjSSz45iy4vNsq7ksx9XRCDHkGXArI1QvSFx
-	4xVbf5brYX5p9J9+DVwH7gOZKVDO9OO/LXps6CLoM49ejauUZAE+ZxIwTxC0QFNAx+PAFdQRZBW
-	8zvErkJZ4C4WFtGZN32lld995vBowwGjEvmA54SaG7urzfl0ubCL01mQkEK/nrFzEidQTkD5aKd
-	0ZVd1KsXcCDZS01I8urhxQWMPxfI16P9aIUMna51AHXXw4QllOQX27CaaRAcn95lv6kZxX4OBDg
-	LEIw3lvPng9+zaaAtohSy1HuBaIO4Zxfv7SyvswLEhzyv5ushTBdkzfgu5vAPln0o1/ofUF9ENF
-	J1CJp9c+l9dgqbiSXtKFdRtb5orw7jxFKaZau4TP7JQcCrdcZws/uHrl8/+a75pZbEHN3jHIME2
-	vvYvjx00xlsW7CIEt/mvMNwbUyG7L1uHOZCw2XNuFBu/SY6camS4rnGKgmbh+7/R8XnW5jZBDT4
-	R0H5Aky
-X-Received: by 2002:a05:651c:b10:b0:3af:f7a4:d26 with SMTP id
- 38308e7fff4ca-3ba05285e3emr898461fa.3.1797377456449; Tue, 15 Dec 2026
- 15:30:56 -0800 (PST)
+        bh=uidmqZJvZVxLtWKEHgthlGb9iukzIHsX9V7qu4BVaB8=;
+        b=Kn++bKKujRm1C5caVKddANnAZ/KoEFrp/0P19BDLNyMUEbq/jk8zVX/z/FnKjoYuC3
+         9IaT4Q6D1hnhrqPxfg0QiZeaw2ikKKz1Xvek1m9JOVr7tAautgdw1T+fxeg33Vc64JM3
+         LU8ecCZmFDFCBQw21PYHtdQ3f/tj+0YRUjaHpSU0xLWJ6YyGg3IYWz2mpGKzyJtCaeEt
+         Su+3ceKLoR9PmnnUjr7F5h8fWpnc50BqcOK+nJvD1OjV5q35cJgmlL0rjnMX7mI4VPSl
+         UFhTHL+ERTjASiKfwVSi00V1ygwd/YFtEHpbV3KoFdjCZ11mvbR4kp3FtGqRKu1wmHuY
+         SMIw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797377528; x=1797982328;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:subject:references:cc:to:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=uidmqZJvZVxLtWKEHgthlGb9iukzIHsX9V7qu4BVaB8=;
+        b=xC+PipGlA7TcTNwQ1MiF6zB1YsxIHcezbw8v//seDo5iNFte7nNfPpnp+xCUshgFbi
+         YqG76UwNoTUHBHyAv2Dw4GWRp7GqFBBhV8eAJ3LiWqpYQUN+4MyjQo3cSNBofneEQHB9
+         5JCgIMdMH7suPB9ZZndTqIG8EYCZ4aqH3azYs2He9jEFlMFLvFKvceGZ8obyON0ZtcfS
+         Djw8ZW7b0LGhrnaw6TIdYnergE0bSJTU8b8YXSNb+xoraVuEGj3QoVXuSDr+gTaiVowZ
+         YH59yu7NA0LsBelib8dmRSWi+bRwVD6qRSD72xTuXUZTgOFbfJ7HdLuzAfEmn6pw0bBa
+         Ilmg==
+X-Forwarded-Encrypted: i=1; AL+hErEz5Z4+cNodNxEJthtVm6cKt8Bfw3r9+KsZLiVscl1gBxf6rFFIG7YZ/9bBbZo8y4IuyDEfqMPBGeqCH/4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+1tXBmQ3uRJ47Aecf0PQVJ+53dA45NCKJLYKeTPROFijbwXaa
+	4LMRtjRhTLUzP/zQkO2ILSxMJRqwJEi325wXIScbrtfi7rGQBdfJ6DVP3p5cqEydb0M=
+X-Gm-Gg: AZFdTZesjjalaPiu/jQf7p0GE47EQiHvrRZfuLzi41Hfs5dZidaHM17Cmt7am2Aemgx
+	vLJHtoGQzFaDGexR6z7NrshlHVYaVJmV7BsHrxF9caZWKmxUCTyeDOOMZOAlo1was/lP6PstLw9
+	f3ir4Vnjx9Ut7vT3dGUroaDt7isqUimWfIVdT5dRv1VdTnScdjBbu1Tahql2929xWq15xMPVhbe
+	aMImI5ux0TRrrnK/yp8mYuZx6ygtON9FQuvhNg8pqwuKYEjFom4FV1paLjbofHd/5asimO4wASy
+	PgmrtPzJSbqD30sOiQfVdOqPOCLA6y7ptCuzwPd/MeAr3K0kt/s9XMRg0rDDub+9+86IfKH39r/
+	+qT128OafmBTQ8YZBlMB8gFW4nkBZBRL8pO+j1BrwqX0h58r+1pV8BWFnpbyr4b+2w0iSCgUe13
+	mf0w4y9l7VUnhKlup7fRK+piAG/nGRMmz9qzsgl8HJgxa2KRjg6v54touVjlO+ysgu8A5Aa14DM
+	0KLscC1Ya6ARqAYzNliuLo5TQ6LHSvxCWwrTTaQfQyjIawu8Lt/XRfpqi3sYTQQChB6M6un7aQL
+	5GKlC11x2nGzKuQzlUOQvcK21XrnHyzUy11UVUsTEoUauFeSmPeUDWJItirm6y4l3fQpm2lZFvX
+	vZKLTK8YEzOkfCMkYbMEYWJlYEkWLjdgsWYnMp+mV57e8gRDU
+X-Received: by 2002:a05:7300:478f:b0:386:bc40:1508 with SMTP id 5a478bee46e88-38a57668e92mr321126eec.14.1797377528352;
+        Tue, 15 Dec 2026 15:32:08 -0800 (PST)
+Received: from [192.168.1.142] ([198.8.77.135])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a64d9dsm7684889eec.23.2026.12.15.15.32.07
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 15:32:07 -0800 (PST)
+Message-ID: <be04a081-d2ef-41f3-add1-0ac63097f20b@kernel.dk>
+Date: Tue, 15 Dec 2026 16:32:06 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -106,110 +93,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261208023702.3995197-1-christophm30@gmail.com> <f68e62b8-a563-468c-905a-09fe5fa0cd7c@gmx.de>
-In-Reply-To: <f68e62b8-a563-468c-905a-09fe5fa0cd7c@gmx.de>
-From: =?UTF-8?Q?Christoph_M=C3=BCllner?= <christophm30@gmail.com>
-Date: Wed, 16 Dec 2026 00:30:44 +0100
-X-Gm-Features: Aa3M54rTU3Xno_k-n8uVOIJLtWGvNjBnUA7lvZwHY_4wjh1PNGbAjauw2AjnGUE
-Message-ID: <CAHB2gtSXVHrjyxgXaeMUePfKmWNpLHR48APOCO9ROC3y3kWUJQ@mail.gmail.com>
-Subject: Re: [PATCH] platform/x86: uniwill-laptop: Enable more SLIMBOOK
- Executive features
-To: Armin Wolf <W_Armin@gmx.de>
-Cc: Hans de Goede <hansg@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
-	Werner Sembach <wse@tuxedocomputers.com>, platform-driver-x86@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+To: dahankzter@gmail.com
+Cc: io-uring@vger.kernel.org, brauner@kernel.org,
+ linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261209-cfr-rfc-v3-1-5384314fa09b@gmail.com>
+Subject: Re: [PATCH v3] io_uring: add support for copy_file_range
+Content-Language: en-US
+From: Jens Axboe <axboe@kernel.dk>
+In-Reply-To: <20261209-cfr-rfc-v3-1-5384314fa09b@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 8, 2026 at 3:47=E2=80=AFPM Armin Wolf <W_Armin@gmx.de> wrote:
->
-> Am 08.12.26 um 03:37 schrieb Christoph M=C3=BCllner:
-> > The initial support for the SLIMBOOK Executive (13th Gen Intel) only
-> > enabled the battery charge limit. Enable the following features as well=
-,
-> > which have now been verified on this machine:
-> >
-> > - CPU temperature and both fans (hwmon): the values match the EC
-> >    registers and follow coretemp under load; the machine has two fans
-> > - keyboard backlight: white only, three levels (off/dim/bright) cycled
-> >    by Fn+F6 with the KB_LED_LEVEL0/2/4 events, so the same settings as =
-on
-> >    the PHxPxxx devices are used (single color, maximum brightness 2);
-> >    sysfs writes, brightness_hw_changed, suspend/resume and the UPower /
-> >    GNOME idle dimming work
-> > - super key lock: toggled by Fn+F2, sysfs and the hotkey stay in sync,
-> >    the state is restored on resume
-> > - AC auto boot: with the option enabled the machine powers on when the
-> >    DC adapter is plugged in, with the option disabled it does not; the
-> >    setting is retained while powered off
-> > - USB power share: with the option enabled before power off, the left
-> >    USB-C port charges a phone while the machine is off and the USB-A
-> >    ports supply a small amount of power (the phone reports a charging
-> >    problem); the right USB-C port supplies no power. With the option
-> >    disabled, no port supplies power. The EC clears the setting when the
-> >    machine is powered on again.
-> >
-> > Fn lock (no such key on this keyboard), touchpad toggle (no touchpad
-> > toggle gesture), USB-C power priority (0x07CC has a different layout on
-> > this EC: it reports the power source) and the charging profiles (the
-> > BIOS uses the charge limit register) are not enabled. The machine has
-> > no lightbar and no discrete GPU.
->
-> Hi,
->
-> this patch looks fine to me, but i am a bit surprised that your device
-> does not support FN lock. Does Fn + ESC work?
+What follows below is an LLM review of the patch.
 
-  No, it doesn't. I logged the AT keyboard, the Uniwill WMI events and the
-  EC registers while pressing the keys:
+Applied to axboe/for-next (f99d7b73ddac). io_uring/ builds clean with
+W=1, checkpatch --strict is clean. Verdict: has issues - the one point
+from my v2 review is unchanged (length clamp vs links), the rest of v3
+looks correct.
 
-  - Fn+Esc does not toggle anything: there is no Fn lock event (0xB8), and
-    the Fn lock status bit (0x074E bit 4) stays 0. It never changed in any
-    of my EC dumps either.
-  - The F-keys are primary on this keyboard (F1-F12 without Fn, the media
-    functions with Fn), and I found no key or combination that swaps them.
-  - The only key with a lock icon is Fn+F2, and that is the super key lock:
-    it sends the SUPER_KEY_ENABLE/DISABLE events (0x41/0x40) and toggles
-    0x0768 bit 0. That one is enabled by the patch.
+v3 does what you asked for on the list: f_pos is not read or written
+any more, and negative offsets (including -1) get -EINVAL in prep. The
+two questions you answered (short copy breaks a link, audit_skip) are
+as you answered them. The clamp point below only went to you in the v2
+review, it was not raised on the list, so the author has not seen it.
 
-  Thanks,
-  Christoph
+[PATCH v3] io_uring: add support for copy_file_range
 
->
-> Thanks,
-> Armin Wolf
->
-> > Tested on BIOS N.1.10GRU10 (04/29/2025), EC firmware 1.26.
-> >
-> > Signed-off-by: Christoph M=C3=BCllner <christophm30@gmail.com>
-> > ---
-> >   drivers/platform/x86/uniwill/uniwill-acpi.c | 11 ++++++++++-
-> >   1 file changed, 10 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/drivers/platform/x86/uniwill/uniwill-acpi.c b/drivers/plat=
-form/x86/uniwill/uniwill-acpi.c
-> > index 6403621ae899..c250794fb902 100644
-> > --- a/drivers/platform/x86/uniwill/uniwill-acpi.c
-> > +++ b/drivers/platform/x86/uniwill/uniwill-acpi.c
-> > @@ -3150,7 +3150,16 @@ static struct uniwill_device_descriptor x4sp4nal=
-_descriptor __initdata =3D {
-> >   };
-> >
-> >   static struct uniwill_device_descriptor slimbook_executive_rpl_descri=
-ptor __initdata =3D {
-> > -     .features =3D UNIWILL_FEATURE_BATTERY_CHARGE_LIMIT,
-> > +     .features =3D UNIWILL_FEATURE_SUPER_KEY |
-> > +                 UNIWILL_FEATURE_BATTERY_CHARGE_LIMIT |
-> > +                 UNIWILL_FEATURE_CPU_TEMP |
-> > +                 UNIWILL_FEATURE_PRIMARY_FAN |
-> > +                 UNIWILL_FEATURE_SECONDARY_FAN |
-> > +                 UNIWILL_FEATURE_KEYBOARD_BACKLIGHT |
-> > +                 UNIWILL_FEATURE_AC_AUTO_BOOT |
-> > +                 UNIWILL_FEATURE_USB_POWERSHARE,
-> > +     .kbd_led_single_color =3D true,
-> > +     .kbd_led_max_brightness =3D 2,
-> >   };
-> >
-> >   static const struct dmi_system_id uniwill_dmi_table[] __initconst =3D=
- {
->
+> +	sp->len = min_t(u32, READ_ONCE(sqe->len), MAX_RW_COUNT);
+[ ... ]
+> +	ret = vfs_copy_file_range(in, sp->off_in, out, sp->off_out, sp->len, 0);
+[ ... ]
+> +done:
+> +	if (ret != sp->len)
+> +		req_set_fail(req);
+
+Should the comparison be against the length userspace passed, rather
+than the clamped one? As it stands a request for more than
+MAX_RW_COUNT that copies MAX_RW_COUNT bytes is not marked failed, and
+an IOSQE_IO_LINK chain carries on after a copy that was short of
+sqe->len. That is the case you described on the list as "links need
+to rely on full completion to not break the chain".
+
+Confirmed by test, same result as on v2: 3G source, sqe->len =
+0xfffff000, the CQE is 0x7ffff000 and the linked nop completes with 0
+instead of -ECANCELED ("3G sparse" line of each section in
+cfr-test.log). Read/write and splice compare against the unclamped
+length. The commit message says "(clamped)", so it is deliberate, but
+it becomes ABI once merged. Keeping sqe->len in sp->len and clamping
+only the argument would make it behave like the others:
+
+	ret = vfs_copy_file_range(in, sp->off_in, out, sp->off_out,
+				  min_t(u64, sp->len, MAX_RW_COUNT), 0);
+
+Not blocking:
+
+> The length is clamped to MAX_RW_COUNT, as the CQE result is 32 bits and
+> ->copy_file_range() and ->remap_file_range() may otherwise return more
+> than INT_MAX.
+
+Only ->copy_file_range() can. vfs_copy_file_range() already clamps
+len to MAX_RW_COUNT when the output file has no ->copy_file_range(),
+which is the only case where ->remap_file_range() is called. The
+clamp in the patch is still needed for the ->copy_file_range() case.
+
+There is still no liburing test or man page posted for the new
+opcode; the notes say they follow once this lands.
+
+What I checked and found fine:
+
+- Offsets: sqe->off and sqe->splice_off_in are rejected if negative
+  before anything is set up, so nothing needs undoing. -1 is not a
+  "use f_pos" value any more, which differs from splice with the same
+  SQE layout; the commit message says so.
+- Unused SQE fields: addr3, __pad2[0] and buf_index are rejected in
+  prep, ioprio by io_init_req() as the opdef doesn't set .ioprio.
+- Fixed input file: the rsrc node is taken under the submit lock and
+  dropped via io_splice_cleanup(), as for splice/tee.
+- Restart codes don't reach userspace: io_issue_sqe() fixes up
+  cqe.res via io_req_fail_on_error() for IOU_COMPLETE.
+- Efficiency: nothing on the submit or completion fast path changes,
+  struct io_splice and the opdef structs don't grow. Always io-wq, as
+  you noted on the list.
+- The two commits the changelog cites (33e97a6c6080, 1e035297ffda)
+  exist and say what it claims. Sign-off has a real name.
+
+Runtime: KASAN + PROVE_LOCKING kernel in vng, tmpfs, XFS (reflink) and
+btrfs. cfr-test.c is the v2 test adapted to v3: each case goes through
+the syscall and through the new opcode on fresh files, with normal and
+with fixed files. Results match the syscall for all non-negative
+offsets (short and zero copies at EOF, len 0, wrong open modes,
+O_APPEND, huge offsets, cross-fs, pipes, same-file overlap,
+RLIMIT_FSIZE, bad flags and fds); -1, -2 and LLONG_MIN offsets give
+-EINVAL and a broken link; f_pos of both files is unchanged after
+every ring op, also when it was non-zero beforehand. New in this run:
+a 768M byte copy (unaligned, so no reflink) is stopped by
+IORING_OP_ASYNC_CANCEL within 50ms and completes with a short positive
+count, and a ring closed with such a copy in flight exits right away.
+No splats in dmesg.
+
+Attachments: cfr-test.c (the test, links against liburing),
+cfr-test.log (its output from the guest).
+
+-- 
+Jens Axboe
+
+
