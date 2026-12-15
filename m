@@ -1,97 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.35
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797346418;
-	b=LFi3jf1gFRCuoBD0R/4LQkIAVOGIVBJYe52XeyKmON0e0wrEy6jOFtJek4QbjHxEjMtR
-	 IBBxqYOzbjiXuc+KPWw475FTergN905tCR+Tg4oZuBkH86BtNd0OJI82RHEaCauB2DJqt
-	 R077iVaIpr2PcwUt2+Ym7sEcZxMuJskhLby6AwxuNQKpctLhEdliTZu2BEYfARPl1ZQG6
-	 9NCxWeelKK7HjKVyo7yNklgk0j/mxgtElUk8SoOVa7hxPNbM8v+3Z3cyaE8Skruj4Txdl
-	 hhDYMdhjzyIQyte6Ahq6mhSY68QB0fwUC5+i+lgtAMqqJVJ/+yqDGpjA78OiG/P+OCA==
+	t=1797346423;
+	b=nOXtlacYeGTdHJFNZOtU9o5G1pMeE11VmDT9jJbEivsO5th+HVeqT0aWSxTW1esRALnv
+	 AVqpuP/rTs6+AjYBJ9XQm2gMJQUXWgQVMyXPOLG8K5N8WITu+fxh77Hd8xl+ny4blmZhZ
+	 gCsF4jvxQQtlWPMWJiSfiE3HSzUbbZU+Q0Q5gFFLCxIlKYPByQS5A0FgVxdaLWxQKX2Gd
+	 97fVbmcfzubSCz3rgZjen2jJIEj6dedsdEUkDz58So4VxQLnWAJkYbDIIQ5VMHMXWZvC1
+	 VMAkNqb8GGvkiUcJ/nWFmmHXLv0cmhcWu7so4cRMPBiZ2XL1GV7peHID0cpSxD4wJ2Q==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346418;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=o6DbUBcV7WqKE6JcpHNGIVffTtSrUcnraGw4Ii5beXQ=;
-	b=cTIIU5sO0l6VBD22yymrZejnurRbvkaRlfmip+580SOPD9/rzjpuTl4PgP1mimrpC7Nz
-	 ftW48TqlWH9isErY6Lj5EcI4NqDvkUebe7DSSXNae9w/WWqX0Z8Zj2v4gKsLg5RlXkecA
-	 kt+T38DNxN6fLrSG6XsqJ9RsN/rTO9hEq+qMjCdkig75BpH1k8smRcZkaGbdrt2NRSaTp
-	 uyfQzUEhASMj9jj7JHUpBCG13gBGmXLLAmnwN+BUup1UkqDp1r4j2UD5IW8pr0o7kbkls
-	 8VGNbF1XHiAA6zJTD4npL3e7EFYWSxVABPMVJrFV9oB30/aHGB0H4q9Y07Bmx8CecUg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346423;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:From:Date:X-Gm-Features:Message-ID:Subject:To:Cc:
+	 Content-Type;
+	bh=oA/w3dtKIXGu9GqhZUXRqpGAJEQV3SXWGGgg+fC1G8Q=;
+	b=vxqR+yTeTe7QVo6kyo5//dBggl2GabX9bpPnFpEH/NOTAVW+VMJ5bSCn6GbT6BJ3h/8B
+	 EE6G+UfZnz+KOVJv00wNRPE1dJeJ7BqvUnzbTKzdZz06xIgiLMnUoUsCPJPKaZ9TD1zo7
+	 LLHqDkU8DxEjtorJNHe8fNHHe0vqq5vTGFzaBlK9h5DJ7KZiDN2bWZ6A7n1PcGYJdF5pK
+	 IT6Mg4D6jgMHaY4RtYAfqQeEbEz/FY+zcO7tph5KIMENkSm6l8kULezWLQb5VIfnwUfqI
+	 0QupMzMKziQ14cfcML5gQgKUOXw6FQLdu+5PzwMqm7j69rFLgQJnJXK0PbeyetKDeuA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=fW6KsmPB;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.65.35
-Received: from DU2PR03CU002.outbound.protection.outlook.com (mail-northeuropeazon11011035.outbound.protection.outlook.com [52.101.65.35])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=hifiphile.com;
+	spf=pass smtp.mailfrom=hifiphile.com;
+	dkim=pass header.d=hifiphile.com header.i=@hifiphile.com header.a=rsa-sha256 header.s=google header.b=O8sEwUbp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
+Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C025606A31D;
-	Tue, 15 Dec 2026 14:53:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C025606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D966B606A689
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:53:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D966B606A689
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=hifiphile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hifiphile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=fW6KsmPB
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=w6+2A4kVfz0TFL8+LI3sFMJNI3i/jyhUxWV1zO1r1sYSCFZP1PNEfx7E8uUmfJ7S28tO1UfhCLcL/7fGr+JQpC3AK/O81AiCtsKsx+IPwGmfqHFiyNr/WuqYLeSmhC43YNNv9Fj73WDjlJbnFFkYekOOcAweL4pBeX8Km29r2zGG9jbDKXpZ6+Hyqcp2D4xsjT6nymaMi6rc4e9j8lhHW3TTJHP0LaEShsKeu2zr1JgMXXs9WCxBaz7suWQnsYbHW1buzvGuVDHPl2nP8a49iAZKXyuqpICpVD5CrOdTuldK8KBUwTEKetJsev7x8GtbpjybLo7s+PLnQBltV+mRKg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=o6DbUBcV7WqKE6JcpHNGIVffTtSrUcnraGw4Ii5beXQ=;
- b=Pmh4TrY1fcsRj1Q5jvx6i2tRMLZqd7DxAkbg4mU6tsyQ/GiJYNC8RqfsaLEiNnBsTZfLfn8DwCTNdf//8mg1wnvXnodlFd16ThF7r0J5iWRvG97bHB1EqDqaCFOn2wIqPTZXMjnNTgYBqzq8JuJuNK5IGvY9b2hsFC6oF6rXe0rdtUAYvRmjq/kvPfAhm9bZsZRyFmGVVnyiSJA1N0TCuPDM7INQWe6gpXGVNh3wPWdRlOUObu8wWTJpbv+nXxfgU61s9pqAhh8Z0wxAPHBNnNvWLtkTFAS2DKwIxGV2AAeMqiGGD97lnwRvPAdtUY5Aon8sDBXM4E7TdnelNMoW8Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=o6DbUBcV7WqKE6JcpHNGIVffTtSrUcnraGw4Ii5beXQ=;
- b=fW6KsmPBH2MscPNZjQxPcTgDGB5eNoOKTPPF6rtNCybJ45gMp/4O5FyfNdP+b2VqmS9JKK58M23R6Uywbphl19RAx5YFKBDtUhHRmxBp/IzfZh6g67kXajD0lY4Lg3Yp3l8speA45tiDn2eWpVkKUhoJC0J7TxXVYL9hKOex26uSellWPm6Yjm2MrY5usW2yhVOfXzhsLp9id6laCsdTy7RLS7Az566qx4Kn6Y+lJWIrNUsLZkQf682lNF/R9SkiD2rVdhodQZK4t2EqNHeFlJbrE4lKgiNJ3nwdX0p8F/vru+oVj9Gy5Jx/1z+9ol02gVd0zdWfstl6hkZcey0ImQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by PAWPR04MB10005.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 14:53:33 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 14:53:32 +0000
-Date: Tue, 15 Dec 2026 08:53:22 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Stefan Ghetu <stefan.ghetu@nxp.com>
-Cc: Wim Van Sebroeck <wim@linux-watchdog.org>,
-	Guenter Roeck <linux@roeck-us.net>, Frank Li <Frank.Li@nxp.com>,
-	Frank.Li@kernel.org, Sascha Hauer <s.hauer@pengutronix.de>,
-	Pengutronix Kernel Team <kernel@pengutronix.de>,
-	Fabio Estevam <festevam@gmail.com>, Alice Guo <alice.guo@nxp.com>,
-	LnxRevLi@nxp.com, linux-watchdog@vger.kernel.org,
-	imx@lists.linux.dev, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH v3 1/3] watchdog: imx2_wdt: Use dev_err_probe() for the
- clock lookup
-Message-ID: <ayFUYtw6xEltGioH@SMW015318>
-References: <20261215125024.2253228-1-stefan.ghetu@nxp.com>
- <20261215125024.2253228-2-stefan.ghetu@nxp.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215125024.2253228-2-stefan.ghetu@nxp.com>
-X-ClientProxiedBy: PH7PR02CA0019.namprd02.prod.outlook.com
- (2603:10b6:510:33d::25) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key, unprotected) header.d=hifiphile.com header.i=@hifiphile.com header.a=rsa-sha256 header.s=google header.b=O8sEwUbp
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3b03abeb440so6649711fa.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:53:42 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797346421; cv=none;
+        d=google.com; s=arc-20260327;
+        b=G6SNoXh7nN8zdYLYhysUjiYgP1uxDVjLB34/P8dMlew7l+01ZNv5PhdV++uOK6bXf4
+         9UavtfuucX+mog/hKUY+wlCZX/FYUiUwF/NQaQ60UI2kJMexbP/xAZp4pGdFAT6L6SyJ
+         DE4ZLhijbRZimVIfNkictQipvNjJt6KSEUGYeKx3qy5H29D6qLgAYrSyfWfSGz6fjz6C
+         F8fx0hsw3BZN+W6B+d1G+KecKGb1gkzFC0Em6K/gHlsuxJnZimfoTUOY0fWcStCSVTx0
+         TCQXTig4WjytKQWTwPAcwu/2c8btz/mNOlt0daIOt+g3xxdatnd5Aao3rXSH9p3urXrE
+         Pr9Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:mime-version:dkim-signature;
+        bh=oA/w3dtKIXGu9GqhZUXRqpGAJEQV3SXWGGgg+fC1G8Q=;
+        fh=6JgvdaFFkvgO9EN3NCR/m1lCA7F/Fuy5gn8ypOBf/HE=;
+        b=fIVe/4XKnNT4iAnyEBbq6hD4Qii0xzKTqH3Cmlt8ePW1AIXm0Me0AFMiC8PXYWs8EG
+         AKSgvzaOVnUoJDbs0lonRHsS7sp/t6XEuG1c8P9WiKD/Ksj0NfCnxheIhOHY6ER28T2a
+         mJF6mO+ET1aOugzPs3XZ5cQi85WHDzsdxIcqlPMN3iLc9dhtrVhMV7rMJg+WGacb9Ymj
+         8nU0tHsGT9zGlcd7G1H/+qkFdrM5QM7Z+FrtZhF/0ykQ1XamB1HRblyoyk1Si0kcaavE
+         w+xoWcQGx3WOB73s0CC9EbBqf+y/BhE230mLt5LMokdxQZGIHMf82A0xiR/XDAQppd98
+         c6sw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=hifiphile.com; s=google; t=1797346421; x=1797951221; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=oA/w3dtKIXGu9GqhZUXRqpGAJEQV3SXWGGgg+fC1G8Q=;
+        b=O8sEwUbphvk4/2OIz2V3m3JQXdD4wWlSUzo+LUqRhTuZeOeo6HxeIZj111byYttelo
+         FI/N0i5zlYoD96fPNEUAo7xsVgo5BRUSo1dHRpynz+384ARSZDGmF7nphjjy0FCMFz+U
+         e2Tpa7Xe+1IzNSXMFGHesYw95PRe1x50Sv7SN9tN9IXAUXM3Z+Eq4PH6qZvLmpz/3dAp
+         /z48SivXryPhJ78j9pVzlgqlrOmaRBcSu81w8M4rP29DnuVORbdlSSd+JT5h9QD+K8KK
+         UYT4RUNC0E/Cydf+qXrIGQrQ8VotyXFj+lxVwHj0CFpr5VcFRby/dfbPCLcjC4kqojrn
+         bxLA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797346421; x=1797951221;
+        h=content-type:cc:to:subject:message-id:date:from:mime-version
+         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=oA/w3dtKIXGu9GqhZUXRqpGAJEQV3SXWGGgg+fC1G8Q=;
+        b=w4RRPIJbG23/IeNuaFtchSh3ViGpx5e/RfWtDp02O1z8q7MhfTlKCINirxFfBvt36E
+         g94VN6yDOcgl/YrJ9LghnVSH5YY75e7K2Ck1uMACnj+FfWsKcEsZwCqACKGuG4rgzXYa
+         WvwUQzvHi5LEbgiG1wZohrR3vNd5ZFlNALVCLgGA861Qjfw6WTuj3QfROO1gEvbxjiWl
+         TD/Eoew9LA7R3sky2c/Gys8s1z8MLOF9jAe0vV18xsv0yaPM04xlrGq/CBPhx07PO/GD
+         3tWuv+OGJeOq15YF++MBm3bZjD26mFCHW9DjIRm81t5IwU1T5ibDoCtWeQJ26X9ISM/N
+         TipQ==
+X-Forwarded-Encrypted: i=1; AL+hErGIjo5FjVTfCBvwruJf4F3HE7ui4ZRWJZJn/dcPstT1l7rKr/ByIMnL18UpXwcPlUNUqtj8FQ58i6H2yrM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHUpjWeiU3KTLnmK5jPf3/5EKPQGh6Z6JMKCcUkOfXb5wgGZW4L
+	VVfRvlmLxDJ+Ls3ns9RMM3ZGn9h6EJxsDSSbx5w4nYfsFPSfxrBQPQGp04gPV8Np9AFqIc1pPse
+	s9DcqSDmF5JTYadbQveYyRnolB5REv8acwNHclx7BeYmMSKu/wodcuGskfWqB
+X-Gm-Gg: AZFdTZc/1KOXEw4f1n3SggrtaqmjcFLyrZXnH04I3MtkowS8UGi9v+Q0AI2trZnQQME
+	twSjMfiEv5AixBzw1MMnulx6lHxsTfVuesdr8VzANgMRMseTXBPTMkFM/YJR2ij1kaLpyiFKbTM
+	4U1Ftpk7nwRLUsHsp71/D/Sd6kJRyYOcBrKkk7TlXNxls83CGgZofN/wECHPbd1qP/AJBtSKicM
+	B7jr/kBL1kQEqqT8RMD5RgnTeSacSRMgAySVzha9dlhJXeYDnTRk0AQBmqFQpSt9ohlmI/fDZew
+	9LlU2wr9YnsArY/frL+Wzpiyks+VgLC2mjQhqdpSJf0uiYgzKjyXOEOW3nsWUV/DO5ceStkUlj9
+	iYmGCGNLt/g8ux461BB4W/uFUbCiUUZrXHAlAP21ZiWJv8smHX3wNQjnckCMnE4CNBLP6cupvy3
+	aXsmQ=
+X-Received: by 2002:a05:651c:1594:b0:3ac:fe79:5a6f with SMTP id
+ 38308e7fff4ca-3b871de8f8fmr9365591fa.3.1797346420427; Tue, 15 Dec 2026
+ 06:53:40 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,103 +102,183 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PAWPR04MB10005:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 426a9ec1-2c98-41ff-80bc-be2278341ac4
-request-id: f7fe89eb-e4a7-4d85-c9ab-08df5abb304b
-X-MS-Office365-Filtering-Correlation-Id: f7fe89eb-e4a7-4d85-c9ab-08df5abb304b
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|19092799006|366016|376014|7416014|1800799024|56012099006|11063799006|4143699003|261009223027099003|18002099003|22082099003|261026121527099003|261028144727099003|261021121427099003|261102123227099003|261022105027099003|261026140227099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	LU64zSr18hEwkt/f+gnQVULbwTRh+X7i7X/0vxJIfoLtyejVUqJ5s4352ebQxoLOGPkZL5jPYmkXLGVtwhcpzA1kJ47MQMYefGWATYRovMa01em13tsdS4ewzKixwp4swaMS6gibgInRwvPu8YQ5Zssh29e6hi2tKjKWNtjztrucR2e0UKaSqGbjlG9BIma+xI/Xh+0pir5CTa/ro/uRwHYxlEGWt6xY9UR0jVenoTMAcwr1nzl/z/Ev5YYPF5nko6wgltJ2mekO8YFw+84mZVEdL2mC8g1oYBK2TdaGLVamwtlTEYM8wCTqOZJFC14FZj8sjhIJa5BWfeSz/p31oDT+NhwRF+rfNudv99dQQvKiG6ZsVn+vq9m9NhXym1EHDDHP4MlmeXed+DBC0EdyWftAeL4zozB/HF+ZjkrqpUqyKiInbk9zmVo14zgBa1wWoZURf+VKcNkskNJ5XV/DPp7qxOhTT3LZkW1mKyazusH32GolFofY3qpmCIvRF5Cbev9s67kUv4t4JoQD4KuN4F49XEKzL/yGelY4FRqg37eGdaEJlV4zw4sCffC5y0L8XU3B1lH65UyeIvn3ZpEvDePX/p4OfSEOQl+vJTQ+Mne8V8adGmLthDNcQQ18BuU2FWySKWYprPyOm2qgUk7urZEHArUUUA/Uj9Yl3KH5v8o=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(19092799006)(366016)(376014)(7416014)(1800799024)(56012099006)(11063799006)(4143699003)(261009223027099003)(18002099003)(22082099003)(261026121527099003)(261028144727099003)(261021121427099003)(261102123227099003)(261022105027099003)(261026140227099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?YgJXZM02B6aYkoEGFiBel6TgQobm+qua9fL6VkmJXNKYhuS4v/cXDYsOhiBY?=
- =?us-ascii?Q?22qziV+HNdF4w8B9DCr4VxLFLEYM9F0WTloqxeAIryywSRXD/JrSDXtCb+zh?=
- =?us-ascii?Q?3KtpDxqgAnPosYhu3iY8G8vV3DPfOUpvyvSicGMv8aLWI7aUY7Sb/3pBtK0e?=
- =?us-ascii?Q?N6wnaycJiMNkOO3T3pXyKZ2hjCBXBG/YBpPb5U3EkraztVMfMTIwt2wprDpi?=
- =?us-ascii?Q?iUlbnbN4DfY127fzjTC2QjleB2oPG92rro1nHWvhPbkorTGl7bfYY092wePo?=
- =?us-ascii?Q?zjul/anX5bgaH2fQwFTx/5ELK8kU9XP/d6jSwQLWB4jIEznCL7UAh8eaZz9n?=
- =?us-ascii?Q?+3RhkVCIfBwMovp2hch6a6GIJr7RalbNlm15VF50pps0HE02eBlPCtCRwo9d?=
- =?us-ascii?Q?eeTt21/tZlhRCt8ivC+VtVsE6YuNk38ZgVqkuwGbdd1fvaFZxr3tZsUNu+M5?=
- =?us-ascii?Q?gFdMuvjx2WZJF1GkM3B4vfEo4OLCi8H9FrvLGVXJwyBqygkkV2/tVXsDi1sr?=
- =?us-ascii?Q?9qUtqhwLWxBQ8fdtenFWEgGid6VlNip9xwmiEc62WfiJzxkGtdzNccxKTDRY?=
- =?us-ascii?Q?BiIdKsuC36C6bMCSE/fMp/HoOpFEwY76UUmT553ZtOYHVmbgG027MXEqDW4D?=
- =?us-ascii?Q?Y6ro5qGD5//rC6lyvfbffpy456UocrVoyHaPK0ki48c/qkD2oA5aWzKjf67i?=
- =?us-ascii?Q?ZMo/oDBXU2a1oSOzxVGrWyi75yPIdQzo80GyKqGbcD28658Eid3Hsu0YeWs6?=
- =?us-ascii?Q?FIiVXZyxBa53qZscMT5W2PxsVLGxItyGlgjEb0D8FGXRbyPkx8F5k0ZCpRS5?=
- =?us-ascii?Q?k5J20rlRNQWzRUzJ6YX9583vOfyidOApbJSBvCzrRmNokRO4hsJNlr+MbVPP?=
- =?us-ascii?Q?71Lqaekf3F0syCoCz57BUUxQSZ34gaA05j2W6MCG3tXCPELGO3ZIP7M9QUYs?=
- =?us-ascii?Q?28zFlQuxOYLIdPGRkyWIb4khA9ewuyksumJRbEltXvtCwWQ2bGvB1Dep15Bi?=
- =?us-ascii?Q?P2Ot/KuN7uuA89+3yIsdir78YjikvYI/5AY9W+9J43c//gEuK9i5IhP/N0q1?=
- =?us-ascii?Q?2azxaU7HZuhK1IJ3XvlTe8Sej8tg3XabHGjtEYw5u08AuqnxbuzsA7rPEJdj?=
- =?us-ascii?Q?8PNMnrg4eoMJcLc+DBSjAfiWlfSAZsk4WDrfRv/Lext6yOzguG3GfQjNprc/?=
- =?us-ascii?Q?LTC7Bmg89JgXGnd+DYbQAqCLPmtDIpOJRXKsYt0vF7rE8qrk5gzFJBD2h2V/?=
- =?us-ascii?Q?s7jIPxYN+gzXUJ9ThPGxJFDI7g7UkVKXB3gS4ijJieGEn1w7FNasAj+MYTGv?=
- =?us-ascii?Q?9OtDNfsMeeYObRU09taNp/rF5vl2d/MmF+UR8u95emiFpvDVAQNZU6o4OyCX?=
- =?us-ascii?Q?gzd1AB20GrnQHudVhdFDSl0oE/pePCo5/6T3RbBoHA1Vv+UJpNlGkf1dpF9W?=
- =?us-ascii?Q?2auJBDuWlbIKWUt4b0Uj950CXvHI43wpVZxKB2MZFF8svnM/Qt4xbAG3EuTw?=
- =?us-ascii?Q?XpSpqIppWosUcQTtOqc6vfA4pAvEpyl4tMJ5S3BwZfgWAMgQP8U1U3jBWQqc?=
- =?us-ascii?Q?+k+kyUgGW22PBzWxCqGVtmSE19YB8gNDERbBGlBD4RUVuDxY8tD626pHzBJP?=
- =?us-ascii?Q?iKpYIUT4HZdIoPCFvEJ8gs3kGW4OH2iHG0G/1hg3AnWl6Qea3LzW0r1D2kr7?=
- =?us-ascii?Q?hZU90alBGYGpOxWj9UTL9WoaSaa6lnpBd1c7/PU5TxtYgSkzWbp0u/bWHXuX?=
- =?us-ascii?Q?6CNmFYU8DMLGS0gXbHuOkbyuEvE6cDGskTqDR/EkRfYZe8r3mBrG?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f7fe89eb-e4a7-4d85-c9ab-08df5abb304b
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 14:53:32.7669
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: iYdJjLCM+HVr+Ide/uYXWuRdbkIvDHj7N9FiF15AU9fa6m9v4WpkybWLxSHbHwWM/FBSp+SQKhVImWI0di5MYjd1qCaDY3P6FJwNOst7z2cYb4aIWGZWfYbJCprCtQDd
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAWPR04MB10005
+From: Zixun LI <admin@hifiphile.com>
+Date: Tue, 15 Dec 2026 15:53:29 +0100
+X-Gm-Features: Aa3M54qvjaFDBknjeAnRlWGu0iAmoIdY90I_Oi6Dvvndwj1eKR_VfCmjTTkpxzU
+Message-ID: <CA+GyqeZdUb0DVrXG5EA_A7kEK49f2jf8emX3tv4oyR6SPF3RPQ@mail.gmail.com>
+Subject: [BUG] vt: keyboard: kbd_start() resets the LEDs of every keyboard
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>, 
+	Samuel Thibault <samuel.thibault@ens-lyon.org>, linux-serial@vger.kernel.org, 
+	linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 15, 2026 at 02:50:22PM +0200, Stefan Ghetu wrote:
-> devm_clk_get() can return -EPROBE_DEFER when the clock provider is not
-> yet available. Use dev_err_probe() so that this case is not logged as an
-> error and the deferral reason is recorded instead.
->
-> This is a preparation for allowing deferred probe of the driver.
->
-> Signed-off-by: Stefan Ghetu <stefan.ghetu@nxp.com>
-> ---
+Hi,
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+With CONFIG_INPUT_LEDS and CONFIG_LEDS_TRIGGERS enabled, kbd_start()
+sets the lock LEDs of every keyboard to the lock state of the
+foreground VT, not only the LEDs of the keyboard it is called for. The
+input core calls it when a keyboard is opened, when it is uninhibited,
+and when a process that grabbed it (EVIOCGRAB) releases it. So
+connecting any keyboard, or ending a grab on any keyboard, rewrites the
+LEDs of all the others.
 
-> Changes in v3:
-> - None.
->
-> Changes in v2:
-> - New patch (Sashiko).
->
->  drivers/watchdog/imx2_wdt.c | 7 +++----
->  1 file changed, 3 insertions(+), 4 deletions(-)
->
-> diff --git a/drivers/watchdog/imx2_wdt.c b/drivers/watchdog/imx2_wdt.c
-> index 4b3a192ee3e82..5edb9ef8c7cd6 100644
-> --- a/drivers/watchdog/imx2_wdt.c
-> +++ b/drivers/watchdog/imx2_wdt.c
-> @@ -289,10 +289,9 @@ static int __init imx2_wdt_probe(struct platform_device *pdev)
->  	}
->
->  	wdev->clk = devm_clk_get(dev, NULL);
-> -	if (IS_ERR(wdev->clk)) {
-> -		dev_err(dev, "can't get Watchdog clock\n");
-> -		return PTR_ERR(wdev->clk);
-> -	}
-> +	if (IS_ERR(wdev->clk))
-> +		return dev_err_probe(dev, PTR_ERR(wdev->clk),
-> +				     "can't get Watchdog clock\n");
->
->  	wdog			= &wdev->wdog;
->  	wdog->info		= &imx2_wdt_info;
-> --
-> 2.53.0
->
->
+This breaks the LEDs under a Wayland compositor. The compositor owns
+the VT and drives the LEDs itself from its own keyboard state, which
+usually differs from the VT's: NumLock is OFF on the VT by default but
+often ON in the session. When kbd_start() runs, the other keyboards'
+LEDs switch to the VT state, and the compositor does not write them
+again because its own state has not changed. Those keyboards then show
+NumLock OFF while NumLock is ON. Users press NumLock to "fix" the LED,
+and that turns NumLock OFF. This happens often in practice: remote desktop
+tools create a uinput keyboard per connection, and barcode scanner
+applications grab and release their scanner.
+
+Reproduced on Debian 13, kernel 6.12.121+deb13-amd64
+(CONFIG_INPUT_LEDS=y, CONFIG_LEDS_TRIGGERS=y; every input*::numlock LED
+has [kbd-numlock] as its active trigger), with KDE Plasma 6.3 (KWin,
+Wayland). I have not run mainline; I read the code involved in
+mainline 741be8d29b7e (after v7.4-rc7), and it is unchanged.
+
+Reproduction 1: grab release, no compositor needed
+--------------------------------------------------
+
+Needs read/write access to two keyboards' event nodes (root or the
+input group), python3-evdev, and the VT holding NumLock on:
+
+  import evdev, fcntl, os, struct
+  EVIOCGRAB = 0x40044590
+  a, b = "/dev/input/eventA", "/dev/input/eventB"   # two keyboards
+  def numl(p):
+      return evdev.ecodes.LED_NUML in evdev.InputDevice(p).leds()
+  def ev(t, c, v):
+      return struct.pack("llHHi", 0, 0, t, c, v)
+  fd = os.open(a, os.O_WRONLY)       # switch A's NumLock LED off
+  os.write(fd, ev(17, 0, 0) + ev(0, 0, 0))   # EV_LED/LED_NUML, SYN
+  print("A after writing off:", numl(a))
+  d = evdev.InputDevice(b)           # grab and release B
+  fcntl.ioctl(d.fd, EVIOCGRAB, 1)
+  fcntl.ioctl(d.fd, EVIOCGRAB, 0)
+  print("A after a grab release on B:", numl(a))
+
+Output, with A a USB keyboard and B a uinput keyboard: A's LED stays
+off (it stayed off for a second in another run) until B's grab is
+released, and then follows the VT state:
+
+  A after writing off: False
+  A after a grab release on B: True
+
+Same result with B a USB barcode scanner (HID keyboard), the case that
+applications grabbing a scanner hit. Taking the grab leaves A's LED
+alone; releasing it resets A's LED.
+
+Reproduction 2: connecting a keyboard, under Wayland
+----------------------------------------------------
+
+1. Log in to a Wayland session whose compositor sets the keyboard LEDs
+   (KWin here), with NumLock on in the session. The session's VT keeps
+   the default NumLock off.
+
+2. Connect another keyboard, or re-authorize one:
+
+     # echo 0 > /sys/bus/usb/devices/<port>/authorized
+     # echo 1 > /sys/bus/usb/devices/<port>/authorized
+
+3. Read the LEDs:
+
+     # grep . /sys/class/leds/input*::numlock/brightness
+
+   The keyboard that appeared has NumLock lit (the compositor sets it).
+   Every other keyboard's NumLock LED is off, while NumLock is on.
+
+4. Switch NumLock on in the VTs (setleds -D +num < /dev/ttyN) and
+   repeat step 2: every LED stays lit.
+
+Output. The scanner is a USB HID keyboard and the RustDesk keyboard a
+uinput device. The Logitech LED was already off from an earlier event:
+
+  VT NumLock off, before:
+    Newland Auto-ID DM13 USB KBW: 0
+    Logitech USB Keyboard: 0
+    RustDesk UInput Keyboard: 1
+  after re-authorizing the scanner:
+    Logitech USB Keyboard: 0
+    RustDesk UInput Keyboard: 0
+    Newland Auto-ID DM13 USB KBW: 1
+  VT NumLock on (setleds -D +num), after re-authorizing the scanner:
+    Logitech USB Keyboard: 1
+    RustDesk UInput Keyboard: 1
+    Newland Auto-ID DM13 USB KBW: 1
+
+Analysis
+--------
+
+kbd_start() is the kbd handler's ->start(), which include/linux/input.h
+describes as called "when device is open and ready to process events,
+and also when device is uninhibited or when a process that "grabbed" a
+device releases it". Its own comment speaks of one keyboard:
+
+  /*
+   * Start keyboard handler on the new keyboard by refreshing LED state to
+   * match the rest of the system.
+   */
+  static void kbd_start(struct input_handle *handle)
+  {
+          tasklet_disable(&keyboard_tasklet);
+
+          if (ledstate != -1U)
+                  kbd_update_leds_helper(handle, &ledstate);
+
+          tasklet_enable(&keyboard_tasklet);
+  }
+
+Without LED triggers, kbd_update_leds_helper() injects EV_LED into that
+one handle. With CONFIG_INPUT_LEDS and CONFIG_LEDS_TRIGGERS, since
+commit 5235552273e6 ("tty/vt/keyboard: define LED triggers for VT LED
+states"), it ignores the handle and fires the triggers:
+
+  static int kbd_update_leds_helper(struct input_handle *handle, void *data)
+  {
+          unsigned int led_state = *(unsigned int *)data;
+
+          if (test_bit(EV_LED, handle->dev->evbit))
+                  kbd_propagate_led_state(~led_state, led_state);
+
+          return 0;
+  }
+
+kbd_propagate_led_state(~state, state) treats every LED as changed and
+calls led_trigger_event() on each kbd-* trigger. input-leds binds those
+triggers to the LEDs of every keyboard by default, so the refresh meant
+for one keyboard reaches all of them.
+
+The compositor cannot easily correct it either: KWin, for one, writes
+the LED state to a keyboard that appears and leaves the others alone,
+since its own state has not changed.
+
+Possible directions
+-------------------
+
+The refresh is still needed for the one keyboard: after a grab is
+released, its LEDs may have missed trigger updates made during the
+grab. Two ways to keep it to that keyboard:
+
+- Inject EV_LED into the handle only, as the build without triggers
+  does. Simple, but it also overrides an LED that the user has moved to
+  another trigger, or to none, through sysfs.
+
+- Refresh only those LEDs of the handle's device that are still
+  attached to a kbd-* trigger. This respects sysfs choices, but
+  kbd_start() would need to reach the device's LED class devices.
+
+Workarounds until then:
+
+- Give the VTs the session's lock state: setleds -D +num < /dev/ttyN
+  for each VT. Tested here; every LED stays in step.
+
+- Detach the triggers: echo none > /sys/class/leds/inputN::numlock/trigger.
+  Not tested. From led-triggers.c, removing a trigger also switches the
+  LED off, so it stays off until the compositor next writes it.
+
+Thanks,
+Zixun LI
