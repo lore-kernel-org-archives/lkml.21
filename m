@@ -1,64 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.71.93.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797300395;
-	b=iEH5/HV3hHl8IJOOwYxAUjbtsUmpVof7N3mz7kUkf2pQebT/ZViG3uLengnL8UO1vxUO
-	 +j5mc5rmkVtahP/jIemlcKx11TxhqtuYzfQMXm1TgZVkasQzlitdoe94qk09MiOVB8K7s
-	 q4IDlhOVDDOjRVIpFacU6o4MUhWJ7dS3uyaZN0DermNvvYf6xaxd5k31rjVtmEH9+Kh3J
-	 goEDtFFJ63i+PV0m8Yg/XqKI6T1IJ6om0ppeMWhaHLeCEQZ5bMQmvksPvwY0ynp9OOdWH
-	 4SiBEWrb/055DNoyVa7ibw0YpAp8nILgYj8KUwicaPjhEgTwxPC+gD+BTg3UCjTCkcQ==
+	t=1797300407;
+	b=hqpRNOt3Cz01CZFqUaAB2D3RCn7f1yyeHAJpKo5r2o3N8+dV5JtMB12uzd6v/MmSv0gd
+	 hvs0x7LSUi29Ero3ygz3IZM1ccZF0sNwydgkO1wEPFmWlEfQEeabv8QrKyLa50NDIuD3n
+	 WqoODTD1JuJY9T+LbUqtsv8ots5uBG1iXRT8QzbSWkrsj56SgHXbZA3SuGvbio9JmQvZG
+	 NiQbv4ROsyVl1TRCkeeNLiJ9rHhDCC9Dw0GUrwOpur1Hq4l4tMgN/buhSqNNrn/Xhv0xL
+	 kPVtqZdDGSX+asTyhOQfG0Og9QD3i5VLaVr/c4GevhYIuHK61V0Dn20lHfY62NeyKbQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797300395;
-	h=DMARC-Filter:Received:Received:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=p+Y7mpaEIm/ak6xtmDXpdnz3xwwwPkz7Vb6PWccdKUc=;
-	b=BU+bT0EB9At93ul1prZ3fS6GRwPxTzvhNSiC6bc5XXWAgIDr9xOxs47Agti+nPxSmsvw
-	 8LDz7BXDH6XhGSp8Dbgq/m22k6n8rc5nYBkpxvs1CiSxcUOu784z0OmV9xuCZllSboc9T
-	 8mV998cEd/1ey4m0ErgI1tf5shPBvHwrMxJu8rsdqFh3Wc0nlq4zVEU7gSgsnO9BxYj8w
-	 EE7AI2ar6SSsdjJX04ym+bT2RrPfKjQQ1z6/gcbd7YqQ0SLFbP2w9a+k3NKihleVNKKM8
-	 JIxjxR13Q1jlkAtBIxUWEp65mZr5ceXq1E80G84ld/bACkIgXQNAZiiF7mMXEVRw8Cg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797300407;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-Id:
+	 In-Reply-To:References:X-Mailer:Mime-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=RfrNmtJDxeh4UW5cayVFrR/eITu0q/RfUhdRpAtdnis=;
+	b=vNBlOfpZyPWeEB6yVnVhHQMA+YHumq/3QJhDplgva6My5TCeoY2KJwia35JCxcAxlsfc
+	 VChV+8wntIGZ0z5NBjEKAu6JJ4PzoDtewReT5v7Re67qn/DRlpUEjeNNYVMVENjgNO+YH
+	 i0l0x1JzW30sRfupAP0mrSgtv5tEsxwyBazXaJktfMG8IH0XeU6BcZOq/iesuc38hejE2
+	 w4HqLQo1tDKbOqAiAFMMig9BYS2pkxe8BzxchO76lrCRVR+P/1zR2yCheWlk29oV9sGY5
+	 Zbo9JdhIawnxD3yfhuPS1hai8E5WQT5iTuD4AM2zRBJy+KVLqYOAxzMvbVwF6exyFtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=huaweicloud.com;
-	spf=pass smtp.mailfrom=huaweicloud.com;
-	arc=none smtp.remote-ip=124.71.93.112
-Received: from dggmsgout12.his.huawei.com (dggmsgout12.his.huawei.com [124.71.93.112])
+	dkim=pass header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=rOig06eQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54AF6606A31D;
-	Tue, 15 Dec 2026 02:06:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54AF6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=huaweicloud.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huaweicloud.com
-Received: from mail.maildlp.com (unknown [172.19.163.177])
-	by dggmsgout12.his.huawei.com (SkyGuard) with ESMTP id 4jpL4G6CGFz1ypj;
-	Tue, 15 Dec 2026 10:05:50 +0800 (CST)
-Received: from mail02.huawei.com (unknown [10.116.40.112])
-	by mail.maildlp.com (Postfix) with ESMTP id BF6CB40715;
-	Tue, 15 Dec 2026 10:06:29 +0800 (CST)
-Received: from ultra.huawei.com (unknown [10.90.53.71])
-	by APP1 (Coremail) with UTF8SMTPA id cCh0CgDXvpWkoCBrDUd7BA--.2665S2;
-	Tue, 15 Dec 2026 10:06:29 +0800 (CST)
-From: Pu Lehui <pulehui@huaweicloud.com>
-To: bpf@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: Alexei Starovoitov <ast@kernel.org>,
-	Daniel Borkmann <daniel@iogearbox.net>,
-	Andrii Nakryiko <andrii@kernel.org>,
-	Eduard Zingerman <eddyz87@gmail.com>,
-	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
-	Martin KaFai Lau <martin.lau@linux.dev>,
-	Yonghong Song <yonghong.song@linux.dev>,
-	Song Liu <song@kernel.org>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Emil Tsalapatis <emil@etsalapatis.com>,
-	Ihor Solodrai <ihor.solodrai@linux.dev>,
-	Pu Lehui <pulehui@huawei.com>,
-	Pu Lehui <pulehui@huaweicloud.com>
-Subject: [PATCH bpf-next] bpf: Drop rcu_work from struct bpf_prog_aux
-Date: Tue, 15 Dec 2026 02:11:24 +0000
-Message-Id: <20261215021124.3640150-1-pulehui@huaweicloud.com>
-X-Mailer: git-send-email 2.34.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48B69606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:06:46 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key) header.d=linux-foundation.org header.i=@linux-foundation.org header.a=rsa-sha256 header.s=korg header.b=rOig06eQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 11CBC1F01564;
+	Tue, 15 Dec 2026 02:06:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=linux-foundation.org; s=korg; t=1797300406;
+	bh=RfrNmtJDxeh4UW5cayVFrR/eITu0q/RfUhdRpAtdnis=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=rOig06eQ3C/QuI0zQLxXcvvILdQqhu/N8OcZ3g9+cQpXeyPCBIY3gaNnoWRV7Pozj
+	 hTDZFqGRz2oKIe6QLgkorSPKZk6yYd1Vu6KFIpRHjGPYsaTq+jZGVT9kagd95pG7kT
+	 12AcR3RY1U092bG+NJ32YNLO/ryFupeb7RSqDBjk=
+Date: Mon, 14 Dec 2026 18:06:44 -0800
+From: Andrew Morton <akpm@linux-foundation.org>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Miaohe Lin <linmiaohe@huawei.com>, Naoya Horiguchi
+ <nao.horiguchi@gmail.com>, Mike Rapoport <rppt@kernel.org>, Pasha Tatashin
+ <pasha.tatashin@soleen.com>, Pratyush Yadav <pratyush@kernel.org>,
+ Alexander Graf <graf@amazon.com>, David Hildenbrand <david@kernel.org>,
+ John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, Xu Xin
+ <xu.xin@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>, Kairui Song
+ <kasong@tencent.com>, Barry Song <baohua@kernel.org>, Qi Zheng
+ <qi.zheng@linux.dev>, Shakeel Butt <shakeel.butt@linux.dev>, Axel Rasmussen
+ <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>, Wei Xu
+ <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>, Baolin Wang
+ <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>, Matthew Brost
+ <matthew.brost@intel.com>, Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul
+ Park <byungchul@sk.com>, Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Michal Hocko <mhocko@kernel.org>, David Rientjes <rientjes@google.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Hao Li
+ <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, Roman Gushchin
+ <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>, Nhat Pham
+ <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>, Lance
+ Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>, Kiryl
+ Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>, Tejun Heo
+ <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>, Yosry Ahmed
+ <yosry@kernel.org>, Muchun Song <muchun.song@linux.dev>, Suren Baghdasaryan
+ <surenb@google.com>, Pedro Falcato <pfalcato@suse.de>, Jann Horn
+ <jannh@google.com>, Rik van Riel <riel@surriel.com>, Jason Gunthorpe
+ <jgg@ziepe.ca>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, Roman
+ Gushchin <roman@kernel.org>
+Subject: Re: [PATCH v2 00/13] MAINTAINERS: remove inactive mm maintainers
+ and reviewers
+Message-Id: <20261214180644.183395f2b5f1bcaac5356e83@linux-foundation.org>
+In-Reply-To: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
+References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
+X-Mailer: Sylpheed 3.8.0beta1 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,104 +83,35 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:cCh0CgDXvpWkoCBrDUd7BA--.2665S2
-X-Coremail-Antispam: 1UD129KBjvJXoWxZF1rtFWUCF47WF15Ww45Wrg_yoW5CrW3pF
-	Z8J34UAr4UWr4UWr4kJa1jvry3KF42g34rGrWUG34F9ryFqryvg3WkCFsYyF1Y9rWkGr1f
-	Z3ZrKrnxJ340v3JanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDU0xBIdaVrnRJUUU9Y14x267AKxVW8JVW5JwAFc2x0x2IEx4CE42xK8VAvwI8IcIk0
-	rVWrJVCq3wAFIxvE14AKwVWUJVWUGwA2ocxC64kIII0Yj41l84x0c7CEw4AK67xGY2AK02
-	1l84ACjcxK6xIIjxv20xvE14v26r1I6r4UM28EF7xvwVC0I7IYx2IY6xkF7I0E14v26r4j
-	6F4UM28EF7xvwVC2z280aVAFwI0_Gr1j6F4UJwA2z4x0Y4vEx4A2jsIEc7CjxVAFwI0_Gc
-	CE3s1le2I262IYc4CY6c8Ij28IcVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E
-	2Ix0cI8IcVAFwI0_Jr0_Jr4lYx0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJV
-	W8JwACjcxG0xvY0x0EwIxGrwACjI8F5VA0II8E6IAqYI8I648v4I1lFIxGxcIEc7CjxVA2
-	Y2ka0xkIwI1lc7CjxVAaw2AFwI0_Jw0_GFyl42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x
-	0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2
-	zVAF1VAY17CE14v26r1q6r43MIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF
-	4lIxAIcVC0I7IYx2IY6xkF7I0E14v26r4j6F4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWU
-	CwCI42IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r4j6r4UJbIYCT
-	nIWIevJa73UjIFyTuYvjfUonmRUUUUU
-X-CM-SenderInfo: psxovxtxl6x35dzhxuhorxvhhfrp/
+Mime-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-From: Pu Lehui <pulehui@huawei.com>
+On Mon, 14 Dec 2026 10:13:08 +0000 "Lorenzo Stoakes (ARM)" <ljs@kernel.org> wrote:
 
-Commit 4eaf4d71b91a ("bpf: Keep the symbols of a program until it has
-ended") added `struct rcu_work rwork` to the anonymous union in `struct
-bpf_prog_aux`. On 64-bit architectures without lockdep, `struct
-rcu_work` is 56 bytes compared to 32 bytes for `struct work_struct`,
-growing `struct bpf_prog_aux` by 24 bytes.
+> mm has moved to a proactive model of maintainership, and as such,
+> MAINTAINERS needs to reflect those who are actively engaged in
+> maintainership and review upstream.
+> 
+> This series removes maintainers and reviewers from mm entries in which they
+> have not been active over the past year.
+> 
+> Activity is measured as replies on linux-mm to other people's patches which
+> touch the files listed in each entry, excluding replies to one's own work.
+> 
+> Everybody removed accounted for less than 0.5% of those replies, and only
+> entries which saw at least 100 series were considered.
+> 
+> The misc section was excluded, as this is a catch-all for stuff that
+> doesn't fit elsewhere.
+> 
+> Removals are per-entry, and a number of those removed remain active
+> elsewhere in mm.
+> 
+> This is no comment whatsoever on anybody's past contributions - it is
+> simply a bookkeeping exercise so the entries reflect those who are actively
+> engaged in the community.
 
-In `bpf_prog_free_deferred()`, the program's last reference is already
-gone, there is no concurrent requeueing, and nothing ever calls
-`flush_rcu_work()` on `aux->rwork`. Drop the unnecessary `rwork` member
-to reduce `struct bpf_prog_aux` size, and reuse the existing `aux->rcu`
-and `aux->work` fields by calling `call_rcu()` and scheduling
-`bpf_prog_free_images()` on `bpf_prog_free_wq` in the RCU callback. This
-follows the same union reuse pattern already used by
-`__bpf_prog_put_noref()` and `bpf_prog_free()`.
+Thanks, I queued this for the upcoming merge window.
 
-Signed-off-by: Pu Lehui <pulehui@huawei.com>
----
- include/linux/bpf.h |  1 -
- kernel/bpf/core.c   | 15 +++++++++++----
- 2 files changed, 11 insertions(+), 5 deletions(-)
-
-diff --git a/include/linux/bpf.h b/include/linux/bpf.h
-index 2b2d7df14575..40335120ba8c 100644
---- a/include/linux/bpf.h
-+++ b/include/linux/bpf.h
-@@ -2073,7 +2073,6 @@ struct bpf_prog_aux {
- 	union {
- 		struct work_struct work;
- 		struct rcu_head	rcu;
--		struct rcu_work rwork;
- 	};
- 	struct bpf_stream *stream[2];
- 	spinlock_t st_ops_assoc_lock; /* protects st_ops_assoc */
-diff --git a/kernel/bpf/core.c b/kernel/bpf/core.c
-index dc000a6e137f..663808b39ce8 100644
---- a/kernel/bpf/core.c
-+++ b/kernel/bpf/core.c
-@@ -3645,7 +3645,7 @@ static void bpf_prog_free_images(struct work_struct *work)
- 	struct bpf_prog_aux *aux;
- 	int i;
- 
--	aux = container_of(to_rcu_work(work), struct bpf_prog_aux, rwork);
-+	aux = container_of(work, struct bpf_prog_aux, work);
- 	for (i = 0; i < aux->func_cnt; i++) {
- 		/* We can just unlink the subprog poke descriptor table as
- 		 * it was originally linked to the main program and is also
-@@ -3666,6 +3666,14 @@ static void bpf_prog_free_images(struct work_struct *work)
- 	}
- }
- 
-+static void bpf_prog_free_images_rcu(struct rcu_head *rcu)
-+{
-+	struct bpf_prog_aux *aux = container_of(rcu, struct bpf_prog_aux, rcu);
-+
-+	INIT_WORK(&aux->work, bpf_prog_free_images);
-+	queue_work(bpf_prog_free_wq, &aux->work);
-+}
-+
- /* Nobody calls the function any more. The image goes with the owner */
- static void bpf_prog_kallsyms_del_entry(struct bpf_prog *entry)
- {
-@@ -3713,11 +3721,10 @@ static void bpf_prog_free_deferred(struct work_struct *work)
- 	if (aux->dst_trampoline)
- 		bpf_trampoline_put(aux->dst_trampoline);
- 	/* The symbols are looked up under rcu_read_lock() */
--	INIT_RCU_WORK(&aux->rwork, bpf_prog_free_images);
- 	if (ksyms)
--		queue_rcu_work(bpf_prog_free_wq, &aux->rwork);
-+		call_rcu(&aux->rcu, bpf_prog_free_images_rcu);
- 	else
--		bpf_prog_free_images(&aux->rwork.work);
-+		bpf_prog_free_images(work);
- }
- 
- void bpf_prog_free(struct bpf_prog *fp)
--- 
-2.34.1
 
