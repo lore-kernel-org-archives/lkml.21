@@ -1,45 +1,63 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797309828;
-	b=mz53ctqRWMdpVEznLOdTCtDD50z9/LFxw/h5iL15nAZ0oEx16px3pTE6WdKxYuiwApQv
-	 YamRVGrpgcNFw44JuhSL6IVThmvMjTiNruYeNhAmqUfTaZOrXMQdpAc6NE40wFl4meqQI
-	 Hsz4eh+WSfWqq7Kbf0OYMRQ62aWR1vW8KpCxKJ/YDbXxAM6uxiCXBcwt+UdS54V2ph5yy
-	 KSzjFdVB/VCFID4Ii/wVBIhEalH03sehbHFQj8os3FzawGVNX5lWhOUZbQXzNNB/MnfPR
-	 WlNbfIS07txvAk2uYB7ZR9t8Qupw8QKhIyh5tL1N1HVJ+QUrOgR2+mYx0VV3x05SS9g==
+	t=1797310012;
+	b=3/SOSPyK0jQQQQZaSq7THoUfQgFVYvcK2vUzXJ/3Tp7oSeqBJNr+z3Z9t9Ky4s7fb3//
+	 SsBzR+bYj2yDYKvbOp/qjQbcpKTkGzqtDEVoAXTd2Ts1NxpHZvjWQlpdayhzkktEfnwXY
+	 L6xIjqQzzTZjh69pjpfUqvdSBoppVhOOa7PZQjrCRjdneRrSXFou/7CCo4ysibxLiQZ0S
+	 TCSx021Z107wmvNXkzFNh7sAwWiHK8iwc337A7x4C5k4ZMluSzhXexJ7BleHey0OIOv/O
+	 TwhDBi9hWxxYzN72KgRqfSiXmkKoaEWwUeAS6j/qNoJE2VOx/USeyJCY052/OYjW5UQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797309828;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=ZR4syZ1j+x322ZRhxjG2ylkVZoHuwBFUx2X02LxgZns=;
-	b=k/2pMMVtenUoWckFojvQcbIWUxz4vXTj7ufmLwF3qrFQRwj8auA45B/eqdkfYFbP0wkC
-	 3fa2Gq9qizw71GIbhlUl+K6F5iCguJIbqYamVJozkrbjSxfcq/fPY8W1t8ioyEQC2/yrT
-	 aoSmDyyRNG4jqwHC9Ui37PWD8uMBd7OIkbi5fvJogauMfNt+6uml+BW7TdyTc5hgvETC6
-	 Yw0WMBmHJMNbm2Cl5Ive+EPAPWEKysXPD7hv2j6n3x1qToaBUtMlhD+X4810aFLajampW
-	 mj/eXPanQ4rJJErU+g12aTBy2CKQRMNhJFKt/urFNH+r96rjPD/SoF8Zby9cZx+71LQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797310012;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=omOy7ix2v8p7mhRogFiVU30/sohsQaw1/BI63LX15lg=;
+	b=n94pYq3no2X2OR1nOIfdrFjX3d+cGDgRtoy+3ffqayhOd0rNFnxoOB5D4eOK0SBFVXKu
+	 ZKBwz8tBAJnU9ypRj0y6pDjFJ7+5ps8iJDA5Nwo/3vSSCmEXvXyqgj10LlBw/wVhIilb7
+	 Tz5B4l/GiBQDqJWcV7egpOfiTjRb5CmYhjXN+aK8/lABi2wMRYvStDIvmk787VrzsCPon
+	 vbZyrZSe4jbzyFP/+j/HRO6X9e/356JZ/y370324glaV5Xi3BxmmpZVx1gAEfKGUk18Id
+	 2RenedWzN6eo6H6cTVqhuCv+24tBiXy5u+1Hrcgtv5gvT+71+YEcRqlp0nXWY7UsLmQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXuuvD+g;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BMpAPQo4;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E10EC606A31D;
-	Tue, 15 Dec 2026 04:43:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 896D1606A31D;
+	Tue, 15 Dec 2026 04:46:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GXuuvD+g
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 12AC61F00936;
-	Tue, 15 Dec 2026 04:43:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BMpAPQo4
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1722E1F00936;
+	Tue, 15 Dec 2026 04:46:52 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797309827;
-	bh=ZR4syZ1j+x322ZRhxjG2ylkVZoHuwBFUx2X02LxgZns=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=GXuuvD+gMcmEXu+fcDHDr47e+LTxNvVFMEMCYpttmZ+u6T7R660491wedI7ux12kf
-	 pqoZuK7Yd3EIlEbBncVnS4Erm74ciozJc9uEXP3Py78vlYOr2twSCAAP5yKpa+mi+q
-	 ZZYQjX2SY/meuvUyRYfvKaBgpRUdynD2by65hWMRqoBBMQIwBz80B661KDEWk5lHWf
-	 M2WUKShnkPpJQ2PCtDIpaMUC1SYU94b2m72F6CqhIR2dogg99Ckt9ILBFQ3+f4SRJg
-	 wiD5xM7rAt9sali/8QOVFzfMNyNzmpSqQcw4cJZTx9sqoiASxOfXVLQJN/JZLf8kV6
-	 8/SjnqS0DOTsg==
+	s=k20260515; t=1797310012;
+	bh=omOy7ix2v8p7mhRogFiVU30/sohsQaw1/BI63LX15lg=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=BMpAPQo4BlQZJsbqvfQ75KPHVw5ZZ7D1eEMp/N7i5SSJJOzWkxWoeaDobKridVgFd
+	 CVffUJ6IL1gfTu9T27fSn+BiHuCyTEKuq8pUgNKJpe/Qzd85H7qn4Txu9zw7db8QmQ
+	 vywz515KrphmI/y4vOfnKj8TeRlacGcEJsj9OCAILQP4lDu9oTPxESCkvQI2QLp61X
+	 qLKWp+Etv+4MT4zKh3d1g3q2+4LQPfVloEGhbUXr6qxd1k7px5SfG/hZGZCpVgP3Bd
+	 Zr9VxkhV8ihWqsqF5ackhOHu475d0xran5URkGmrS5TawIlVrT4jYDwGoQHzk5vl23
+	 aLU4DbisFdMnA==
+Date: Mon, 14 Dec 2026 20:46:51 -0800
+From: Kees Cook <kees@kernel.org>
+To: Chris Mason <mason@kernel.org>
+Cc: akpm@linux-foundation.org, david@kernel.org, ljs@kernel.org,
+	linux-mm@kvack.org, liam@infradead.org, vbabka@kernel.org,
+	rppt@kernel.org, surenb@google.com, mhocko@suse.com,
+	jannh@google.com, pfalcato@suse.de, shakeel.butt@linux.dev,
+	oleg@redhat.com, peterz@infradead.org, mingo@redhat.com,
+	juri.lelli@redhat.com, vincent.guittot@linaro.org,
+	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+	tglx@kernel.org, bp@alien8.de, dave.hansen@linux.intel.com,
+	x86@kernel.org, hpa@zytor.com, ning.sun@intel.com, ardb@kernel.org,
+	ilias.apalodimas@linaro.org, tboot-devel@lists.sourceforge.net,
+	linux-efi@vger.kernel.org, linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mm: make mm_count an atomic_long_t
+Message-ID: <202612142045.45B97A1B0@keescook>
+References: <20261209214808.21440-1-mason@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,50 +67,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v3 2/7] dt-bindings: arm: qcom: document Seca Ride
- boards
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Yadu M G <yadu.mg@oss.qualcomm.com>, 
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261214-seca-base-dts-v3-2-b0409c8f564a@oss.qualcomm.com>
-References: <20261214-seca-base-dts-v3-0-b0409c8f564a@oss.qualcomm.com>
- <20261214-seca-base-dts-v3-2-b0409c8f564a@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 05:43:44 +0100
-Message-Id: <179730982453.23258.1204559599512062668.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261209214808.21440-1-mason@kernel.org>
 
-On 2026-12-14 15:29 +0100, Bartosz Golaszewski wrote:
-> From: Yadu M G <yadu.mg@oss.qualcomm.com>
+On Wed, Dec 09, 2026 at 05:00:14PM -0500, Chris Mason wrote:
+> Once an mm_struct has more than 2^32 references, mmdrop() frees it
+> while it's still in use.
 > 
-> Seca is a Qualcomm automotive SoC and a less powerful cousin of Nord.
-> Document its two Ride reference boards:
+> mm_count is a 32-bit atomic_t that mmgrab() doesn't check for overflow.
+> Files like /proc/<pid>/mem hold a reference to the mm while open:
 > 
->  - Seca Ride, built on the GearVM variant of the SoC, where platform
->    resources are managed by firmware through SCMI.
->  - Seca Ride Embedded, where the operating system controls the same
->    resources directly.
+>     open 2^32 such files
+>       proc_mem_open()
+>         mmgrab()               /* mm_count wraps back to 1 */
+>     close one of them
+>       mem_release()
+>         mmdrop()               /* mm_count drops to 0 */
+>           __mmdrop()           /* frees the mm while it's in use */
 > 
-> As with the Nord SA8797P Ride boards, the board compatibles use the
-> SA8787P part number. Both use "qcom,seca" as the SoC fallback.
-> 
-> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
-> Co-developed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> ---
->  Documentation/devicetree/bindings/arm/qcom.yaml | 6 ++++++
->  1 file changed, 6 insertions(+)
+> The fix used here is to widen mm_count to 64 bits on 64-bit kernels.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-
-Best regards,
-Krzysztof
+If we gain another such 64-bit user, perhaps we need refcount_long_t?
 
 -- 
-Krzysztof Kozlowski <krzk@kernel.org>
+Kees Cook
