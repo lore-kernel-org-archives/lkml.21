@@ -1,84 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797336616;
-	b=tNOz+rRLFChsQR+sq9R+KLVKH4bsaxPXS6I42h0X66KxzHrtV5n/eWDpfQMCXg+pyeBS
-	 IZyuAdlozPuZTw+h830Gox8rmDL3GYc2dVhNO6xDut0YT807ge6lSjFURbJpsUcT9dBpW
-	 HrGcjnX7G5oEGZG0SRIL1ujFrWP89lwmuS4IiRpRd2VoeUWuTlwvM7Y/09IsPytfEvgeY
-	 IcwhdsjYbotzjIC2gMnfZwF6JGaZddfXvb7EbEQqI70SDlfaz+OgXuDZw9JCkk6NvGzYj
-	 e4KYjnLL8CyAaui1jFFxzYX1cPTjgLXGAcN5ksODP3KIi+dZ6Ez5GVJ4wgXN/Etvrnw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336616;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.54
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797336613;
+	b=uEz0iiiiXtOhnzm0K42MAtQsnLSB/e+TAKcK5/LLCqOJnSefgIAmeGtxKO+VwmufWYfm
+	 NAs+AE6OShkN4TrqynHn6DgcZbo2yKeSIIWAjPKeW9ywTi3SI0PVGpvnouQifd+emOcYV
+	 4yEVyT3iXpz/6YhicLihXMVSFXyUtEPK5qAKLr97vORqOlKcvh7L0n4CHkvnc7kUlIOr3
+	 zQqQK1ZsmTOYjH9BQI4ksufWqIfS292cYF5gN5QWbRaSr/FbRhbfTjzLATzlUfyzsimdY
+	 UnYCDssHFMnTBxJMOq5gmj178EQrJs/446WqddNeGStueTDx0t/gqcxj1UOXpatCIkg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797336613;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Cc:Subject:From:To:X-Mailer:References:In-Reply-To;
-	bh=mNRExZH9viOYuKCs8PHC1NP3InXd1/2egJItfgpcpmQ=;
-	b=FTljc1IAVSvKgOKifYxEhkC3EnowXnnEXBueg3HkYsDkCw0pHgAWQNyoNXuEapk8KUNX
-	 BJ+3hVBQHX3DPKKJpX+nUTU/jYrMmkhdjTPAdvg3403vvqPwykd/SnoB0SNiDPvQKtGR1
-	 rqQf++LE6CW1rh5RXNv82ByixLMG/zoj4aMT0psWbcUIn/BFFtpza3h1xBHcR9/K2ovsc
-	 iwwgFSPMpqcwWfKZ3eEgNuSceGHOwjXN355SRfO+5dwM7CdoTxBuFWYmgAe9VDOy5CCBB
-	 gsbRqYvIVXM1LSe8SnViwGNgaEG/F6AgDVfejMfTsLvWVbsCzNUQYAgYCH1NhpRfi5Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=9elements.com;
-	spf=pass smtp.mailfrom=9elements.com;
-	dkim=pass header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=X3B+asiJ;
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=uGUMrXMLvCW0BNEvLggvcwvHq0hFbPX31lhOn9xwF34=;
+	b=H6/tDTs/jChBpYQpkKGS9VDYKaWZXtqBksDIhiOsujCvi5d9IwAUG08oKmy0k+25+4+z
+	 Sr/vLUMzv7nUWgQDrcGM+aJJBWiOA9v+pM34hSLHK8XrG8vyOywbOJzAEbKYuhyZO7T4q
+	 MuzC7dn0XKBPX00hgbskJAnCq00nuPWhbHE4o9FIccT91iZtzgwPTn4x+/q4uNbO2C/Ha
+	 O4omHhGfY7meBWWYMywgu+7BEFkYcTyafDaTWUs4aSXhf1AdVvSdrcy1NzATk5F80CIHK
+	 eL+6sZhZioujBTJNubcsWgnIhhdFBNCYrDI9Nom8ztS3LNIXawCH4rDfEeKcaeO/1sQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b="f/bCdmGA";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.161.54
+Received: from mail-oo1-f54.google.com (mail-oo1-f54.google.com [209.85.161.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 965A1606A324
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:10:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 965A1606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=9elements.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=9elements.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FCF8606A322
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:10:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FCF8606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=9elements.com header.i=@9elements.com header.a=rsa-sha256 header.s=google header.b=X3B+asiJ
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-4a357b1c649so507736f8f.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:10:15 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=google header.b=f/bCdmGA
+Received: by mail-oo1-f54.google.com with SMTP id 006d021491bc7-6e560e00a86so359746eaf.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:10:13 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797336612; cv=none;
+        d=google.com; s=arc-20260327;
+        b=pZGeBvKp/Y0KKepT7fpBqTv8MyygjHxPCvAGh8ypLmy1JXEHSgd7kLJW6vEXV8GVzN
+         c+P6dEd+fSsnax1cdSl1+p04mWq5gcyU7Vf0sZHqhBX+QSVsuaP5S6308NmNXoPPLrGs
+         YLxzdgCual957/8D/5ClPHEYM5L38J2ENgZsOJxU1QMTx/6ErBnhwdELLR3ECe/hyCH7
+         4nrYAjDZ2Z+RQL5PrPRZEreoG8eRrgLn1tgfXMH/hqmolJxkiP3XdgEimhvK+z5M149J
+         PyOmii1kHkUVIaShzgxQ37uyHhZtQZU+TuONlchHoUbW8q6u0pPvLGnawuQ91yMaT+/m
+         OljA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=uGUMrXMLvCW0BNEvLggvcwvHq0hFbPX31lhOn9xwF34=;
+        fh=bvitP63AJ3ujpKAkcL66eml7m2ov5Nzn8TzAlYtgXSA=;
+        b=FEAm0HSO9Q9yCFfTLH7Ocz0wPoPg9yx+Fr8OmU3wnjafv49lx6vSoTV0yCtPLpR6jw
+         3Q1MfOypzvRL25GouVV8Bs+0M6SB4LSrb4/4jeHSon8IJl87J6iC2uAKtNCsWLNlKLlG
+         a4AouKScQEzjWwNZ9POJPzc2lkf+xeqDCpTORqlxwvvMjlhgeXFaGAFWAnc6jWR9Mn+G
+         0fVQFzOi6YaNsZQaAE+CWqzvxinAieZr6lOZwGo2cltPSaSDoWzp84OoDCNue+wtq4dj
+         u8a/+FibpPEiRrNC4XqI3c0w89eOj/+rScWQCCcwx7GSLC+SomEVvytFbq7g6PmCLuu3
+         NMUw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=9elements.com; s=google; t=1797336614; x=1797941414; darn=vger.kernel.org;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=mNRExZH9viOYuKCs8PHC1NP3InXd1/2egJItfgpcpmQ=;
-        b=X3B+asiJLW25zdn7/DcB8vitxiPbIxyHp/Qo8eHBlxj3MFfG24WUc7OEu9qOW17mQT
-         NyckVVhZHK/9QfAXR7avUoKh9rWV8O8kKpZvE8FlPc7Nsql8TnvPa5H9QdmfybXEOyzS
-         kzF1WKt6cxTeAp9xQxMKWR++9FRVnotoPQbEQEDA86fH7XgwhD7jIXojno2XDZMLwF/s
-         htqLYds7swmYXr708kkrm+TLz50UWImiMdv+WvuWXaAult4UuxW/WKy0vvTUqeG9DZ4v
-         hSj1O1bjVtTWsU8ICJr+vkH3MOjX/cJ5Pe0qoDhYxGybpohu1YSTcYt2lj5A8RjugVHI
-         imcw==
+        d=bytedance.com; s=google; t=1797336612; x=1797941412; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=uGUMrXMLvCW0BNEvLggvcwvHq0hFbPX31lhOn9xwF34=;
+        b=f/bCdmGAhryg8iyCDKZ1INRjc7/ptzN6wPt+ibKTiZBBiKZiihZrnS11b/ClQSzRa7
+         krCEm1hTIfR/ft6WVBqSBlV+fTU9mFbDhzIa3r48X+VAfe5gE3iJR/0POGISyGlQp3KO
+         vcgIqK9RaUUTe8NGHTOHhx3QH6qne13P5ioYuzUIzIroQl+P8ao1wyas5FZtD1bWZedR
+         QpRRiNQ2e3tawQxCt2kD/PNuLFU2EQCk8gaF24bh4KFa4+EboNyUkIBP5aLcXe+nLtZ2
+         owfZf4Lv/qwe0Y7u8roDceWvIkT7UQGKT0r4tGKGDXlwTpNV65gz7GdANTpIViTQqcQG
+         fRIA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797336614; x=1797941414;
-        h=in-reply-to:references:to:from:subject:cc:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+        d=1e100.net; s=20260707; t=1797336612; x=1797941412;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=mNRExZH9viOYuKCs8PHC1NP3InXd1/2egJItfgpcpmQ=;
-        b=JEz4lQtZlU4FrcB+asqEPH4lVQ6IxHrhEvKg0kKhb/hmBs5V69OeXJvzyfYKzgHr4C
-         9ewsnkAfP3EbbvVceio4zFkBrrodKVZbcqNNd3Ik40w/m4d6o8NQVuox3X4e1NzDTj3O
-         yZO2we8IXhNcU8IFv+jNMCBW0XWEMjLuPAfuqoKukeGvHF7k1fa4ivn3TZxU3kQkzb1y
-         CK+9DKHmjMbSbj8jltJDzUs48Unlcz/Oe4hzBYb6K6ovCiO0g4P0pXEeIJmxKLhfM9tF
-         LszNtT8vPY9MQycpUbYV2A1OGN14iwLIY3PuIbKelPlk/4F7G3Pt3miaqBLd895tbdjx
-         0a8Q==
-X-Forwarded-Encrypted: i=1; AL+hErG+rGxlNia3I61holg9XRPEjN5Qo+hdoAQUVGkcZDTZttQV3oySh2JLsgOf9YXUtpqQXEH0BF7P//YVQX0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFwwcBbGdirAdW8/m4d0eIjzpMMU202pkCEx9WWRXbzIT0i1s+r
-	F5JG9t8H6Ogh/tCDYVD48kyiqkd8tW2SxG7mUtobtgFiuxHOXV/rk8nZ1x2MsTN01g==
-X-Gm-Gg: AZFdTZc81YjPQNhLgWjoGZPHm6b5Lfxx3b4zhxHmjg2/o5gv9Om+DQQGjj6P8evt067
-	D6h1ICZuH8OROloljB2aDJbsQ7+n934pOaSAKaGfnkB3aKqQGOtE2H6FATtQqSs6Ic3D/nixV8/
-	jEPsAgGnF2tDP69Oe0Lby7IrkHkYe6oY8bDGjObskeiOft7nWnLU1H/xSEq0kwUPY8otLcxeLMa
-	ckx+0GVIZ5huLpMs6K+vVJpR+tq2BWgYr2uVUlQPWUmM4fktRlCAx9N8A6z9+EDEsmqPMJj847/
-	s2looVjwmB8BXPcdDjuHcrsrgaSjFifBCACEmhFjm7GQ2YaTkuqQGF5m1hMNkwv/gGjI5H4jnEv
-	jyTWVWALduo5/mKCA6sWhZFnLZDIY+XEZquXo4pgMbd61MaScXnKNv50QBMFl2DXZNJc8Um8MQf
-	C4Z3G3l3Gevw/0MoUCkR7+g7YS5rGz4H8tcEtdk3B5X7H3egYmw4dGFFDCMRAuh/fBUpPKRmruU
-	HiZAjc/Y/o6ciH+tOz5ODuawGVEMGPfYohVwCGN65dXUW/GDDwpRiyIIvsbyBrP9gXDY5GwP+g3
-	OtmXhoHieqh7XFVMqRp5LxOho8Lt1PpFWug=
-X-Received: by 2002:a05:6000:983:b0:4a4:4229:c3a2 with SMTP id ffacd0b85a97d-4e924c51b2amr3746645f8f.11.1797336613620;
-        Tue, 15 Dec 2026 04:10:13 -0800 (PST)
-Received: from localhost ([188.111.3.154])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e9636ce9cbsm3041792f8f.11.2026.12.15.04.10.11
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 04:10:13 -0800 (PST)
+        bh=uGUMrXMLvCW0BNEvLggvcwvHq0hFbPX31lhOn9xwF34=;
+        b=DyF0zbhUArQmRNw/zzROcIw1/oeUtRjrUnH2O387bs8Fdn2WrkO6eDrQ+AForGeqrr
+         IRTfB7rQfYGsNrRIIG5XZ5HOpTnd72X/lR9yctMRY6uQg1mRdTDCZDINYYgoGsF/OF+V
+         rlEshVSMTDGY4DSvjZ0o2yz7gIaHdX5nsFEzc4v3W+XEClDFlGIiifX7ENrPevJIL3Uu
+         BQIsFIVclUunh4WhAfUUqHKvfa01aZN2A2NgQx9niWf30llAE69kFwFXhbEvuA7EZY1I
+         PhnR3iGvZg/Us9piaU0zcP6rrcpz3Q6+88yrVRj/ZFhmavUnMuTB142/gE3TRkUmCmNy
+         YlwA==
+X-Forwarded-Encrypted: i=1; AL+hErHKSoehv2fm2g+UjVMY9YLSYWGUfxTkl3xQFWR/UaTOW8OIxcgFmTA7OL6srwfTUFzQZcW4GR3X7k+rluk=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+FSm+YnHLP3ULkXTWeFodX568I4L4W5nhsI9dq0mTfvX6sjI0A
+	23YjO00VP8a2vb+vtN3zQL8IIiDxbUfBQXGfPNOhS+NvCyT844cbzNoXe9T2Dm3vQS9Msdm16cP
+	08a+/UwFz/vFtOVvTB2+T8zDlV9xw+6CNnCsEMgWrnw==
+X-Gm-Gg: AZFdTZfNsgrnIzbI48iErx/0xlP12MjsH4gIiabredaw79WOb7IyDI1oEwnvylV+/vS
+	n00LJbJ8EL3isS/y1d3Z288SMkfv3ISwBLRR8E/MCvzsy4JYRlm8wtPakC16TEOX9Jy5xrDS/fW
+	FWwsYqVcKadJHBLCNBW6t1ttyhKbmYJAmtp2UYlQBT4e4/TjUn83sRwGuPR80Q7YwAeDpZdYMJ+
+	Qny/LysM8v7IIodvfuGy4oWZDenwNxLE8lwQjHyvJnGCrhnNKW/bpzquJ12yKVuYcNdsG1efyw9
+	8hfNs0AF80q1fejNu+Ih0aZP5WwbwrSoy9DxuwFZSzCkd+xyZVGxMFKv8G3G+CJV1y7Lt57FGy4
+	OuCZ/hsHz7rIYwKuWekMm7YXYyxNjtXPmwaemWrQZR0A=
+X-Received: by 2002:a05:6820:3090:b0:71c:5dc6:e36f with SMTP id
+ 006d021491bc7-71dfa16681emr1387938eaf.36.1797336612196; Tue, 15 Dec 2026
+ 04:10:12 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,175 +103,102 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+References: <b06e1fc2-87f1-4004-8102-c8cc8928345c@intel.com>
+ <awOwIrJLVLJJVWNq@chenyu-dev> <c8f156fd-bf29-463b-9b42-fa572ce87c5f@intel.com>
+ <awZtxwVxIRx/oyOB@chenyu-dev> <89f56594-9088-4b3e-ac7f-0cf911e08731@intel.com>
+ <aw66r2eyLGOTHXXF@chenyu-dev> <b093f7b6-384a-4d16-9b98-caeb4161d825@intel.com>
+ <CAEEQ3wmAWvd4Tk8SneS8UGoCpSdWrnyD0Nud5gfnyCGC4P03eA@mail.gmail.com> <7b299558-29e9-4f44-9870-28677efa54a3@intel.com>
+In-Reply-To: <7b299558-29e9-4f44-9870-28677efa54a3@intel.com>
+From: yunhui cui <cuiyunhui@bytedance.com>
+Date: Tue, 15 Dec 2026 20:10:01 +0800
+X-Gm-Features: Aa3M54qENpxos7YCL2xSmjVrT94usLVQjxhdhrAWu6Z7inOVWCih87jpr1ab6sY
+Message-ID: <CAEEQ3wnDP6HR-WW=pm30w7YYcEiBjHvNgNdHhH_t5ZQdA59A_A@mail.gmail.com>
+Subject: Re: [External] Re: [RFC v3] arm,x86,fs/resctrl: Generic schema
+ description Proof of Concept
+To: Reinette Chatre <reinette.chatre@intel.com>
+Cc: Chen Yu <yu.c.chen@intel.com>, Tony Luck <tony.luck@intel.com>, 
+	Ben Horgan <ben.horgan@arm.com>, James Morse <james.morse@arm.com>, 
+	Dave Martin <Dave.Martin@arm.com>, Babu Moger <babu.moger@amd.com>, 
+	Drew Fustini <fustini@kernel.org>, Fenghua Yu <fenghuay@nvidia.com>, 
+	Jinjie Ruan <ruanjinjie@huawei.com>, Borislav Petkov <bp@alien8.de>, 
+	Thomas Gleixner <tglx@linutronix.de>, Dave Hansen <dave.hansen@linux.intel.com>, 
+	Peter Newman <peternewman@google.com>, 
+	"chen.yu@linux.dev x86@kernel.org" <x86@kernel.org>, 
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 13:10:11 +0100
-Message-Id: <DNLANKE7UPIW.3CXCY57L3WKG4@9elements.com>
-Cc: <verdun@hpe.com>, <nick.hawkins@hpe.com>, <p.zabel@pengutronix.de>,
- <robh@kernel.org>, <krzk+dt@kernel.org>, <conor+dt@kernel.org>,
- <andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
- <kuba@kernel.org>, <pabeni@redhat.com>, <hkallweit1@gmail.com>,
- <marcello.bauer@9elements.com>, <linux@armlinux.org.uk>,
- <tan.siewert@9elements.com>, <devicetree@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <netdev@vger.kernel.org>
-Subject: Re: [PATCH net-next v2 3/5] dt-bindings: net: add HPE GXP UMAC
- Ethernet controller
-From: "Michal Gorlas" <michal.gorlas@9elements.com>
-To: <netdev-bot+sashiko@kernel.org>
-X-Mailer: aerc 0.22.0
-References: <20261210-umac-v2-3-a046cb62323c@9elements.com>
- <179729471997.3136.2198034614285024440@kernel.org>
-In-Reply-To: <179729471997.3136.2198034614285024440@kernel.org>
 
-On Tue Dec 15, 2026 at 1:31 AM CET, netdev-bot+sashiko wrote:
-> Thank you for your contribution! Sashiko AI review found 1 potential issu=
-e(s) to consider.
->
-> Critical: 0 =C2=B7 High: 0 =C2=B7 Medium: 1 =C2=B7 Low: 0
->
-> If you believe none of the issues are legitimate, please reply to each
-> issue of Medium severity or higher and explain why the AI is wrong.
-> If any of them are legitimate and you plan to respin, please let patchwor=
-k
-> know by including "pw-bot: cr" as a separate line at the end of your repl=
-y
-> (one such reply per series is enough).
->
-> - [Medium] The binding sets up a dependency between the two UMACs but
->   never documents it, and the schema cannot describe every board that=E2=
-=80=A6
->
-> --
->
-> dt-bindings: net: add HPE GXP UMAC Ethernet controller
->
-> This adds a YAML binding for the HPE GXP UMAC Ethernet controller and its
-> MDIO bus, which is the BMC NIC in HPE ProLiant Gen10 and Gen11 servers. O=
-ne
-> UMAC uses an external SGMII PHY through an internal SGMII PCS. The other
-> UMAC uses NC-SI.
->
->> diff --git a/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml b/D=
-ocumentation/devicetree/bindings/net/hpe,gxp-umac.yaml
->> new file mode 100644
->> index 0000000000000..9cde099faaea9
->> --- /dev/null
->> +++ b/Documentation/devicetree/bindings/net/hpe,gxp-umac.yaml
->> @@ -0,0 +1,156 @@
->
-> [ ... ]
->
->> +allOf:
->> +  - $ref: ethernet-controller.yaml#
->> +  - if:
->> +      required:
->> +        - use-ncsi
->> +    then:
->> +      properties:
->> +        phy-mode: false
->> +        phy-handle: false
->> +        pcs-handle: false
->> +    else:
->> +      required:
->> +        - phy-mode
->> +        - phy-handle
->> +        - pcs-handle
->
-> [ ... ]
->
->> +  resets:
->> +    maxItems: 1
->> +    description:
->> +      Reset line of the UMAC block. The line also includes UMAC's MDIO =
-controller.
->
-> [Severity: Medium]
-> Can this schema describe every board that the PCS layout in the example
-> implies?
->
-> In the example, the PHY-attached UMAC points at a PCS on the NC-SI UMAC's
-> MDIO bus:
->
->     ethernet@c0004000 {
->         resets =3D <&gxp_rst 2>;
->         pcs-handle =3D <&int_pcs0>;
->         ...
->     ethernet@c0005000 {
->         resets =3D <&gxp_rst 7>;
->         use-ncsi;
->         mdio {
->             int_pcs0: ethernet-pcs@0 {
->
-> The then branch sets pcs-handle: false, so the second UMAC never uses tha=
-t
-> PCS itself. It hosts the PCS MDIO bus for the first UMAC.
->
-> The if/else only allows two shapes. A UMAC either has use-ncsi, or it has
-> phy-mode, phy-handle and pcs-handle. How would a board without NC-SI wiri=
-ng
-> describe the second UMAC?
+Hi Reinette,
 
-Hypothetical question, there are no boards that use GXP SoCs with PHY
-UMAC only.
+On Tue, Dec 15, 2026 at 3:16=E2=80=AFAM Reinette Chatre
+<reinette.chatre@intel.com> wrote:
+>
+> Hi Yunhui,
+>
+> On 12/13/26 11:49 PM, yunhui cui wrote:
+> ...
+> >
+> > control_mode can currently be switched at any time, including after the
+> > resource is already in use: the default group holds tasks and CPUs, its
+> > schemata may already be configured, and non-default groups may exist.
+> > Since control values may be reset on a mode switch, switching on a live
+> > system can change the effective controls, not just the interface the us=
+er
+> > sees.
+> >
+> > Is a switch on an already-configured resource intended to be allowed, a=
+nd
+> > if so, what should happen to its existing control values?
+> User space can switch the control mode at any time after resctrl mount. F=
+or
+> controls that have 1:1 relationship between legacy and backing control th=
+e
+> control mode switch is expected to not impact existing resource allocatio=
+ns.
+> When a single legacy control needs to be backed by multiple controls then
+> the architecture may be forced to adjust or reset existing resource alloc=
+ations.
+>
+> For example, if MB is backed by MB_L3_MAX as it could on MPAM then switch=
+ing
+> control mode back and forth should not result in control value change and=
+ thus no
+> hardware reconfiguration.
+> Alternatively, if MB is backed by multiple controls (as with Intel's regi=
+on-aware MBA)
+> then there may not be a clear way to translate control values back and fo=
+rth and
+> the control values may need to be reset.  Please do keep in mind such res=
+et is only
+> expected when user space switches control mode, modifies the control valu=
+es of some of
+> a legacy control's backing controls, and then switches control mode back =
+to "legacy".
+> A user familiar with all available controls is not expected to do so as p=
+art of
+> regular use.
+
+Control mode switching is not part of regular use. Could we use a mount
+option instead of a per-resource writable control_mode file, following the
+mba_MBps precedent?
+
+A runtime switch adds the mode-change path and reverse translation/reset
+semantics, and as you noted, control values may need to be reset. That seem=
+s
+like a lot of machinery for an operation users are not expected to perform.
+With a mount option we could default to legacy, select native at mount time=
+,
+fall back to legacy (or fail) when unsupported, and report the effective
+mode through show_options; the tradeoff is unmount/remount to change mode.
+
+What do you think?
+
+Thanks,
+Yunhui
 
 >
-> The use-ncsi description says the property must not be set in that case.
-> So the node would have to be disabled, or it would need placeholder
-> phy-handle and pcs-handle values.
+> Reinette
 >
-> If the node is disabled, its MDIO bus is never registered. Then
-> umac_setup_phy() in the driver added later in this series ("net: ethernet=
-:
-> add HPE GXP UMAC driver") would defer forever on the first UMAC:
 >
-> 	umac->pcs_phy =3D of_mdio_find_device(pcs_np);
-> 	of_node_put(pcs_np);
-> 	if (!umac->pcs_phy)
-> 		return -EPROBE_DEFER;
 >
-> Could the binding allow a UMAC that only hosts the MDIO bus, or describe
-> the PCS in some other way?
->
-> On resets, the description says the reset line also covers the MDIO
-> controller. If so, the first UMAC's PCS access depends on gxp_rst 7. With
-> maxItems: 1, the first UMAC has no way to reference that line.
->
-> The driver asserts that line for 10-20ms in umac_drop_tx(). It is called
-> from the NC-SI UMAC's open-failure, stop and TX-timeout paths:
->
-> 	mutex_lock(&umac->reset_lock);
-> 	ret =3D reset_control_assert(umac->rst);
-> 	if (!ret) {
-> 		usleep_range(10000, 20000);
-> 		ret =3D reset_control_deassert(umac->rst);
-> 	}
-> 	mutex_unlock(&umac->reset_lock);
->
-> So "ip link set <ncsi-if> down" would reset the MDIO controller that the
-> other netdev uses to reach its PCS. Should the binding document this rese=
-t
-> coupling? It also doesn't say whether this reset clears the PCS registers=
-.
->
-> The ethernet-pcs pattern is also accepted under either UMAC's mdio node, =
-so
-> a DT that puts the PCS under the wrong bus still passes validation. Which
-> bus actually reaches the PCS blocks? And how do PCS addresses 0 and 1 map
-> to the UMAC instances? Nothing in the example references ethernet-pcs@1.
->
-> The commit message only says:
->
->     The UMAC reaches an external SGMII PHY through an internal SGMII PCS,
->     accessed through a Clause 22 register on a UMAC MDIO bus.
->
-> Could it say that this bus belongs to the other controller, and that the
-> two controllers' resets are coupled?
-
-It follows from what I wrote in the cover letter. I can mention it explicit=
-ly
-in the commit message though.
-
->
-> The binding file is not changed by any later patch in the series.
-
