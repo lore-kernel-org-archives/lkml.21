@@ -1,63 +1,81 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797333555;
-	b=5gzVbxIPFJJaay0rZr1IeTAezA4ff4DV/B2r3KKuLCZrfFCHKt1wdJO5vUTV/uTjnKll
-	 H0nUAIjEWU/JRMH1F5VAhtZ4PROM/Xd3AV4O++QYaALUvx59C8F1VfiK+xnZYaU99KF3K
-	 WipeviK9zQBPTGdEFR+90+Y72lVIWvyppGpTTOv0lH+pKI93U6f54hTK7QdgLDxSLY9HW
-	 fa6pr8PTDO7LlF86J4++BH6BFZzgYkUiN8CBOMjVHfmcUD3iymlA4suAyC3eGxwl8WSwd
-	 EHDCQXTygVHMTBaK5zkvy6X2sPZbFPf0U6v9kcluOeBkyGpzNVuiFs8D/3IJOu+7BhA==
+	t=1797333574;
+	b=P+iV0eZlL8tlwoM8Neb594bRyTYu//JKFGBQSrJX4b5bXPcsPP/q7s59YcNXwmMvqIH6
+	 HrDbbZpjEGdBZVfiOg25w1kT1ulK/Taeo7Qd8PTqG/U4tuYI1obJ4aNRaKLaOOzzgKy8D
+	 0B05Q4SJYnEpFXwIqV5HDFPkPt7LuYaLZlUMKdIMmapMyIyVBhJVg4DDvmrTwVnMIFYJi
+	 JgSXy6CWzL/w+I37gvfcLPWO6bxRgVG0kD4q+kEIxnrF/G0/kZGrMlFsLpONqtMRKCO2m
+	 rfE+STCx3SqjkFC5KcFtJ5LumJjZ5JKeEhhRFELtOEn61gIFISzLn263hgMw0E1RMNQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797333555;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-Cookie;
-	bh=SBreJBDATH7hV1klTKq+4WpzohvK3zTXe2Fq9RrZrC8=;
-	b=lZ8wPKuwyr0lmNIM6f0OIcfITohNov+w+1XnS99rdB4aCLzOlLvMJFsSZjfKQKB2uQYz
-	 o8rSMSdwaBvT+8XOoOcXbnZ3VeAj4tXc5D7rxNZHAUnSw2gq5hHlkyF8LG9mlk3NFMzr7
-	 GMA2r9AqEuTN4aSSBRWbayy+1A9h122/DrFvLjAHzE9KLxzpjhcVA4+fk13dcttaujHhF
-	 Ozo6FfzBAyplHwVr6QBKO9jFulMvBK4wYn7iarDsgDzkmRuchidO1FZfRB0J60k+xZASI
-	 xyryW+j+LqhPTDCr8Rm2iG4Ex4yapeinvrQp16ba8NkGW2PbgCi+wlvQAtFK4MdYOIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797333574;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=k+F1XpN2NrMMkEBiXQaREK4fQyaJ1J2XJAbD59gV6cs=;
+	b=Yyb51i3NYNqRRtCkwJJgAg9a1H3DQXaHw984Wx+/+0Qagqa/uvuVM42wCIgNJGB/lLiS
+	 RIJ2KLOJKrF4320B0aY1xCU6qrGA47vw6ZjU6AgjXBVjkRJkwfXkzSk1oUWhj9ZKlE2jI
+	 ZKgPFSBB28p1K/10S43oVauXR4s/bZ5sctYfeM/5wAEVN2tRMEZcxXO4/On2BvRpd5ZQN
+	 pAVtm8ZO6o/00T+ji5jtGv4WUV1A+jPuJpSCvpjfmOID5WgkrdsnSbO1FD1HgiZxfGnWV
+	 g+IfB50S3aONCFno6vPpB36y/gjHU+wIewhRY+R24iI7J4cJp3uMyMLqdMgSBGYP2zQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loKUg4rg;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WwTL79Ls;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 61949606A31D;
-	Tue, 15 Dec 2026 11:19:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDE66606A31D;
+	Tue, 15 Dec 2026 11:19:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDE66606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=loKUg4rg
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E616F1F00936;
-	Tue, 15 Dec 2026 11:19:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797333555;
-	bh=SBreJBDATH7hV1klTKq+4WpzohvK3zTXe2Fq9RrZrC8=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=loKUg4rg9D9h8zczF1RVucYsR8/oH7PHk792UZ6sCWcXBL0BhmUPHkxKjHm98tdWZ
-	 SwAjx9Nbhqoz7o5ovX+zIQJhdQeFkZOso4Ogx/0ZUwFWMKc3meD6KjI7ZaVo8XjVU6
-	 sIJPLtWROIMpUP91p6tUVr1w7bd86nKhWfEPSZxoc1pA9ruyBdJ+snWT7ATLPMZxLl
-	 12caGFQlD8om6e1J+oHj1UIva7428mh4p/PGZP1wxSMODg+ckrk0lPBJXg+on/jUe/
-	 JoZPwWbNRW9i10jUhJXHEHuicwdw1Q/RHwZjYWhSW266RKazGNR5vI0hEuzoCdjFzG
-	 9V61FjaWBAX/A==
-Date: Tue, 15 Dec 2026 11:19:10 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Mike Rapoport <rppt@kernel.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Pasha Tatashin <pasha.tatashin@soleen.com>,
-	Pratyush Yadav <pratyush@kernel.org>,
-	Chen Pei <cp0613@linux.alibaba.com>,
-	Dmitry Kasatkin <dmitry.kasatkin@gmail.com>,
-	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>,
-	Mimi Zohar <zohar@linux.ibm.com>,
-	Mimi Zohar <zohar@linux.vnet.ibm.com>,
-	Roberto Sassu <roberto.sassu@huawei.com>
-Subject: Re: linux-next: manual merge of the liveupdate tree with the
- integrity tree
-Message-ID: <0227b711-ed2f-46d4-8941-c134704b6813@sirena.org.uk>
-References: <ayAg5CjfVGTRC7lg@sirena.org.uk>
- <ayDrENj259IjFFqB@kernel.org>
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=WwTL79Ls
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3UTdJ3483509;
+	Tue, 15 Dec 2026 11:19:33 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=k+F1Xp
+	N2NrMMkEBiXQaREK4fQyaJ1J2XJAbD59gV6cs=; b=WwTL79LsXd0zR7/kmC0ftp
+	2+LtJIhBGp0IYC0SY40NbW1/GWbtoSpawZ2PQsMt6voGU2TLTr5zfuwB/jvOnHKA
+	AYH+7CzKCo7v6WW5evKlmYM8VVUPDwP+vbldRU/rA+U9sGVGWUU1iTcMolxGNrbK
+	4TKJkKMwW2nVipm8wQHxUM1ZEyVpAKuRjUa8NYKWNsVk5KWMmGgAB+dhHuQd6e6q
+	qAlSskqifMriT0E3N/a6iv7fjCORYht7qV3B/sODZLAyxhd1F8uYZvUitfxTXHJw
+	os10wJoQucXTeKKf0rDfK070ZgVmZUaXwPDLBwFkChincJo7mX5t/YcOlSZy4CMw
+	==
+Received: from ppma12.dal12v.mail.ibm.com (dc.9e.1632.ip4.static.sl-reverse.com [50.22.158.220])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfw6uy1-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 11:19:32 +0000 (GMT)
+Received: from pps.filterd (ppma12.dal12v.mail.ibm.com [127.0.0.1])
+	by ppma12.dal12v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF8Pl2t1752686;
+	Tue, 15 Dec 2026 11:19:32 GMT
+Received: from smtprelay01.wdc07v.mail.ibm.com ([172.16.1.68])
+	by ppma12.dal12v.mail.ibm.com (PPS) with ESMTPS id 4jhgkps6sr-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Tue, 15 Dec 2026 11:19:32 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (smtpav03.wdc07v.mail.ibm.com [10.39.53.230])
+	by smtprelay01.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BFBJUCV43516250
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Tue, 15 Dec 2026 11:19:30 GMT
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 65AF95805A;
+	Tue, 15 Dec 2026 11:19:30 +0000 (GMT)
+Received: from smtpav03.wdc07v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 9538D5805F;
+	Tue, 15 Dec 2026 11:19:27 +0000 (GMT)
+Received: from [9.68.16.159] (unknown [9.68.16.159])
+	by smtpav03.wdc07v.mail.ibm.com (Postfix) with ESMTP;
+	Tue, 15 Dec 2026 11:19:27 +0000 (GMT)
+Message-ID: <31b93390-2bed-4979-988e-9974ecee44e3@linux.ibm.com>
+Date: Tue, 15 Dec 2026 12:19:26 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,37 +85,100 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="69oK0bDD2vgVA6KE"
-Content-Disposition: inline
-In-Reply-To: <ayDrENj259IjFFqB@kernel.org>
-X-Cookie: Slow day.  Practice crawling.
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v3 2/7] s390/vfio-ap: Re-filter the shadow APCB when a
+ guest is attached
+To: "Jason J. Herne" <jjherne@linux.ibm.com>, linux-s390@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org, akrowiak@linux.ibm.com,
+        agordeev@linux.ibm.com, gor@linux.ibm.com, hca@linux.ibm.com,
+        mjrosato@linux.ibm.com, frankja@linux.ibm.com, imbrenda@linux.ibm.com,
+        jrossi@linux.ibm.com, stable@vger.kernel.org
+References: <20261211183954.526982-1-jjherne@linux.ibm.com>
+ <20261211183954.526982-3-jjherne@linux.ibm.com>
+Content-Language: en-US
+From: Christian Borntraeger <borntraeger@linux.ibm.com>
+In-Reply-To: <20261211183954.526982-3-jjherne@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b212244 cx=c_pps
+ a=bLidbwmWQ0KltjZqbj+ezA==:117 a=bLidbwmWQ0KltjZqbj+ezA==:17
+ a=_zktLtGPTbP3E2KA:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22
+ a=VwQbUJbxAAAA:8 a=VnNF1IyMAAAA:8 a=Q3zMm00m_7GDCfoS9HEA:9 a=QEXdDO2ut3YA:10
+X-Proofpoint-ORIG-GUID: s_Jo6-SwY2O-HrSzF1EYHHqPOkah9Qty
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0MyBTYWx0ZWRfX6AfNuF/qyXhv
+ ZVEksUa3za46aceLXja4gjft+hR1WGBVrITVlPbvHEJeEibRJ8DPrD2gejkt1h//sf/rlZDgeyf
+ +aYAwD1dKkogTXq4oP+Hv8Gk3yUl6MA=
+X-Proofpoint-GUID: s_Jo6-SwY2O-HrSzF1EYHHqPOkah9Qty
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0MyBTYWx0ZWRfX/sunixmDLZxQ
+ gtUFUtf9j/jGiOzC6tQtiLdmb4gzWDv2T8ZNKseGHhfU9kERUMblD74/7IO4+ZZyx4cfmqzXm2j
+ oj1977jrpcMAC98T87BxSqdHGamZ3h/GvWogGUhacIp9Tnb+6sJd3ej37ZroF7XoPlHIbbto7LJ
+ qL6G0c/IhA1pLnHD3WurYCMnTfSvVzxwKpiU+OWSd5fCqaVclYlYvK+Tr+3vAzE7KAYFFAgHaYB
+ fshroa07OWV/HmIDi3xXwOlpjtYASOXcEmg6hNA18FIlC2WRVimC8gmWK8w+6JE/LOzLMUjwPgy
+ rNwOY9sY8YqPo3E2Rdcq9xSeLqna2gDV1pcpcWN9C+2Tie57tzpRGXUPZ5n0owA/duUBz7j6gxw
+ N5Kmbifhl2VAujl2PrxrKG4d9sPuP3N+TThDRq78y1eM7JiTk5UVMjsvgp1hZv5h4IgSVmfflz4
+ LF97bBez5oQyOG3lg8Q==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150043
 
 
---69oK0bDD2vgVA6KE
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
 
-On Tue, Dec 15, 2026 at 09:24:00AM +0200, Mike Rapoport wrote:
+Am 11.12.26 um 19:39 schrieb Jason J. Herne:
+> vfio_ap_mdev_set_kvm() pushes matrix_mdev->shadow_apcb to the guest
+> without recomputing it. The shadow APCB is only updated by
+> vfio_ap_mdev_filter_matrix(), which runs when the configuration
+> changes, not when a guest is attached. A queue whose reset was not
+> confirmed during the previous guest's teardown (reset_status is not
+> AP_RESPONSE_NORMAL) can therefore remain in shadow_apcb and be handed,
+> unreset, to the next guest that opens the mdev, breaking guest-to-guest
+> isolation.
+> 
+> Re-run vfio_ap_mdev_filter_matrix() before updating the guest's APCB so
+> a queue that is not passable is never made available to the new guest.
+> 
+> Fixes: 48cae940c31d ("s390/vfio-ap: refresh guest's APCB by filtering AP resources assigned to mdev")
+> Fixes: 51dc562af09d ("s390/vfio-ap: allow hot plug/unplug of AP devices when assigned/unassigned")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Jason J. Herne <jjherne@linux.ibm.com>
+> Reviewed-by: Anthony Krowiak <akrowiak@linux.ibm.com>
 
-> It seems that diff shows a lot of unrelated changes here :/
+Reviewed-by: Christian Borntraeger <borntraeger@linux.ibm.com>
 
-It's a full context diff since otherwise the diff is empty which people
-complain about.
+> ---
+>   drivers/s390/crypto/vfio_ap_ops.c | 8 ++++++++
+>   1 file changed, 8 insertions(+)
+> 
+> diff --git a/drivers/s390/crypto/vfio_ap_ops.c b/drivers/s390/crypto/vfio_ap_ops.c
+> index 10430b9446db..dfb3928d4dc2 100644
+> --- a/drivers/s390/crypto/vfio_ap_ops.c
+> +++ b/drivers/s390/crypto/vfio_ap_ops.c
+> @@ -1832,6 +1832,7 @@ static const struct attribute_group *vfio_ap_mdev_attr_groups[] = {
+>   static int vfio_ap_mdev_set_kvm(struct ap_matrix_mdev *matrix_mdev,
+>   				struct file *kvm_file)
+>   {
+> +	DECLARE_BITMAP(apm_filtered, AP_DEVICES);
+>   	struct kvm *kvm;
+>   
+>   	if (!kvm_file)
+> @@ -1850,6 +1851,13 @@ static int vfio_ap_mdev_set_kvm(struct ap_matrix_mdev *matrix_mdev,
+>   		kvm->arch.crypto.pqap_hook = &matrix_mdev->pqap_hook;
+>   
+>   		matrix_mdev->kvm = kvm;
+> +		/*
+> +		 * The queue state may have changed since shadow_apcb was last
+> +		 * computed (e.g., a reset that was not confirmed when the
+> +		 * previous guest was torn down). Re-filter so a queue that is
+> +		 * not passable is never handed to this guest.
+> +		 */
+> +		vfio_ap_mdev_filter_matrix(matrix_mdev, apm_filtered);
+>   		vfio_ap_mdev_update_guest_apcb(matrix_mdev);
+>   		release_update_locks_for_kvm(kvm);
+>   	}
 
---69oK0bDD2vgVA6KE
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmshIi0ACgkQJNaLcl1U
-h9CF+gf+MsnfTGw2YpW9sLdH7bKRfwE7AlPCAVvBi81aCzKGDT9G1piavdEEUYG9
-8yB2cmQ8DQZYvKNvPmLhJVjPxslI36zHHBBftWbQ3Y83KY4HjZfHj2ilWi52rZoH
-idfwPvODzyJmbD8nV0DZ4170z3hLpqnX3MPuoULxDdaDzu7YHiLmgnjlrBhzWnm2
-C8P21pLHFkVH0UuX2pWF3WE5l379YbxDgyN0ST0RJG/57cM2li7+FQ1RFFbPRmFm
-ZtEs2YVJHUtz620oLHJktjPPVawiOPHfknX3EaHoHRoHGFVqSFLFbIjgAYWPPDgR
-LUOJv5YAlrU3TqewmcnxHjZInaPs8g==
-=+/Mr
------END PGP SIGNATURE-----
-
---69oK0bDD2vgVA6KE--
