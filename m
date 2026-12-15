@@ -1,73 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797369847;
-	b=VO1eHGY0VeFUKS2KOicwzoQNJLn8/nUHz2RtdtcK7GdNC6orBC0bUpeLBq3pl5LuuCDY
-	 7tWAsl7oDnLCLzvrTd3yLBVln3yjg+MlhdJe2vjERGqL/PBfzteedwDEE1+cteo038rRq
-	 JjOCaziBC7EsMBAq60xcxW9E8wmyNOCUAX7Okpb/HSaG2AbY89bhwVBqeLT3+3eGr7HuK
-	 sDbAvtIgrUjfW4u3Gw0lnJHYPCYMiD2QOAFcjS96xSajcyaSdApwc5KsG3p8Fkv8lwa8n
-	 rAsiLiVXMM/muFGedowA9kyyxImZewiIoEvinxjejSVm6axuski5VpoE+DpXEFwRnzQ==
+	t=1797369981;
+	b=gruay4g1EDdyY/T1ZlzZMubgHiAtQudBnPfxJcc6U3J4d+kXRjyOTWYcqXaEl0qVE0hP
+	 IvrRy2r6t+NnI/7PCDeQtCMBUD+C7OkMB1Uw/UNj6dEUAVisBc6zFPAU+L783zjLlHt0E
+	 NOSAs/I4qljd36mr04wRgvaF6B9JEAwstiVAjL3pEw3rI9ZrHbfpZf+ujedr8Ultw8wHa
+	 cteXEm0AdDIHBWpzaklzAoMm6qkuBCKJ/G+IPG3BZYL4Z/xJvc5o0N4Rt1JHgc+VDTZzT
+	 j2c18zqSH0x4SnvA5YFcs/OmMwp/GXMxNjdF9Q6s6Au7s0n+YIgiUnBVtTtGV4QfFtw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797369847;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=17kvoTuh6gN/Bzduat7+arpHJ+nt690X+QTr0+uaY2g=;
-	b=rcJWRfZZRDs/DpclIOxFw4vunfzqvJkTdCIjnOP2sdNchWHAhbnelwNPQiJOfRYs9+Cq
-	 rrZjK8nWPpTb1GzaMSqeDE3V0Vw+Kj44Un1RQL9kA+8mAutZ9Fg96imkS5CfxeNKPRpfW
-	 rznPY+z/+pVjdNvS8mT4tInqhgCLgDvW0+naLsRL6aUAT5ZLuvjd/+Ao5gO1/lRdIAXjd
-	 kbVfm6BeBhXNiy5yZ118ZBXJneSCPkOXEY05Z1XlaehVPduV19YCQS3dD6xIP0h4kkp/o
-	 Eiv2GUpd6kpMwy3egocwrGFxFkzg5eaNGS+dhnLp7kaE2QLTYDLTmvPSXK75foZ0lmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797369981;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=sm6z9EJBRCgsykuHniBTjaWcd23KtExxrZnyxK4hTlw=;
+	b=0WalIRAFl77vhQOHbtatA5SqbuJofQN8yf+2pttvCy1OE5ITj1+yKBjBAvdFcYftaOCw
+	 KEgpEzyabAuMlzXPM7duAS2whF8DJ1knN/8fBFdv1EY9pcQe8W2Gjfc0VQGv5SmFwFmkl
+	 1ERKqt5TqC7YAefGQKO1GrOdicfBgJezhaEIQRIFRJsSXdyabDHoOJK08aPrIyhCGWV8y
+	 vla3aLYhLf3/e9ATOsc2bcdz8LPjuHXUEe3zGbyEdaUlTX6g6QUE3TkKIp0uoVTcV4bOa
+	 e0DgGe3v/8nYgkfQB/BFZSpfT6m8WXAN4Nobg1lLpsLBavo3Ba9jMrrh6/ezw7SbcGw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=VtfOn5dZ;
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--elbadrym.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="lR/+V0Do";
+	arc=none smtp.remote-ip=74.125.82.71
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0567F606A31D;
-	Tue, 15 Dec 2026 21:24:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0567F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3224606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:26:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3224606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elbadrym.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=VtfOn5dZ
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=17kvoTuh6gN/Bzduat7+arpHJ+nt690X+QTr0+uaY2g=; b=VtfOn5dZN6mOVA5BVEBTKP/qOF
-	ujiXWTJGGzThUDfdplRabAFoAmDN0oLnJEUp0Ha4HztnAqqpe7F0igWDOjKT4GmnUPFGuxoNTk9K5
-	3nvqwKKpcNsOTam/a0YYpzZnehqTM5DI+5K89CTiieWXPWki6ttMm6V7wDlnFf/bOATyrhM2C/5p2
-	fymcZSoBWq8Xv8glUV/hPndSz1Yp4EFatO39mvFymiyluKKQz+2yBmMez5gaMnOUuoKFjQ3VO3EPr
-	/de0RdVtOn6hRFDS+fLZIQpE+2XOHmbfL+0Stdztuhsyh5aCXS2poN/ZorH7O8KoosrjjsEZHGmlq
-	f1x8YpnQ==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xda05-00000005x67-3HCe;
-	Tue, 15 Dec 2026 21:23:58 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 9F315300324; Tue, 15 Dec 2026 22:23:56 +0100 (CET)
-Date: Tue, 15 Dec 2026 22:23:56 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Peng Huang <penghuang@google.com>
-Cc: Tejun Heo <tj@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	David Vernet <void@manifault.com>, Andrea Righi <arighi@nvidia.com>,
-	Changwoo Min <changwoo@igalia.com>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	linux-kernel@vger.kernel.org, sched-ext@lists.linux.dev,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v4] sched_ext, sched/fair: Flush removed fair load on
- scx_switched_all
-Message-ID: <20261215212356.GD2982931@noisy.programming.kicks-ass.net>
-References: <20261209033523.680024-1-penghuang@google.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lR/+V0Do
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b6202bd4a2so3035525c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:26:20 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797369980; x=1797974780; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=sm6z9EJBRCgsykuHniBTjaWcd23KtExxrZnyxK4hTlw=;
+        b=lR/+V0Do/nevhHBx4eeUJLCgCR1arB9HbyXS+tO/W1JXtz5w554DZt0OLLw6v80FC4
+         Rhz+qHQPHNH5NLel6HCvD96c4+H97fiIJ50jKJ86ekJtAz3yVD04MEVZBg3PRS/R6BjL
+         CVkIfDCVtsRd+iAiQ2/N0S6wucNiEOz1kibMlDcse9H7den42nFFlpnbHdQUKZ0u9KAu
+         BL6kDFaApJzBGWdP4b7vvRdddFQnH4+1A7T/mNynnc0jN0o54usjO8w5ervfoULgYweA
+         8IU2MrV6yVpCsvuMpeMLuccoO0fCZQ+iqxLx5LUsawLiOi7jAnRwQ4pg+9/WwIG/64G8
+         03xQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797369980; x=1797974780;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=sm6z9EJBRCgsykuHniBTjaWcd23KtExxrZnyxK4hTlw=;
+        b=BgF9xbmJ4AmCEFkTuBlPmBK15z8JkMCPe8HQQ88oJOLqE6WJNvUG+b1JxDnskm7LnW
+         kJ3733SA0cpC85MQdIkUhR/Hvm+LlPforyeQXueM78HSgYK+Kd/ktggPxYapm/yc8pc7
+         oUG1x65wDeEtQUGNkPy9JYfoGkjGLK/vqnP+eI/Q/e31Yyjv+jdH5gczPz8OuFGSBw0C
+         WbQ4+xrcr3LqjgMuqwI6jNMEaXg+4Cdn+5yrZBufwX88rLgsN4pqvcl/sSBeIXb40oP7
+         rKGDUl2vgtkwAYoh04UU+nnbOqnY+Gmi3XIX1Oq0rKhKCvCc+u1H4cfXPToZsfm4YFAe
+         0j0g==
+X-Forwarded-Encrypted: i=1; AL+hErHgE+igeSp9wNL+clM9ecmYQgLZvyz84hOX8hk0oORaAD0xPWxYJOWfCZQcFsir792vaAZuBw+KFw7tzTQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFGyRSK7M0NGHNEN9VaCFwKbjvwlHD6ZbQ15tsdbAuQQ0fnIwlz
+	J6YzLEaJnpGetHfjBJNg45K7GUQJq1hHhAOM/s2z/bsuyMAWKK8pKSo66N8MYFUWLXBcNq7eYwS
+	XWfhdKUjzzta5zw==
+X-Received: from dyp21.prod.google.com ([2002:a05:693c:65d5:b0:378:1191:3e95])
+ (user=elbadrym job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:7300:3249:b0:385:774:fb23 with SMTP id 5a478bee46e88-38a545dce11mr771624eec.6.1797369979366;
+ Tue, 15 Dec 2026 13:26:19 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:16:37 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,41 +75,77 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261209033523.680024-1-penghuang@google.com>
+Mime-Version: 1.0
+Message-ID: <1797369397.series_1_spi_aspeed.cover.elbadrym@google.com>
+Subject: [PATCH 0/2] spi: aspeed: Speed up SPI read timing calibration
+From: Mo Elbadry <elbadrym@google.com>
+To: Chin-Ting Kuo <chin-ting_kuo@aspeedtech.com>, =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>, 
+	Mark Brown <broonie@kernel.org>
+Cc: Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>, 
+	Ryan Chen <ryan_chen@aspeedtech.com>, Billy Tsai <billy_tsai@aspeedtech.com>, 
+	linux-spi@vger.kernel.org, linux-aspeed@lists.ozlabs.org, 
+	openbmc@lists.ozlabs.org, linux-arm-kernel@lists.infradead.org, 
+	linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 08, 2026 at 07:35:23PM -0800, Peng Huang wrote:
-> When scx_root_enable_workfn() switches all fair tasks to sched_ext,
-> switched_from_fair() detaches every live fair task (runnable and
-> sleeping) and propagates the removal up to rq->cfs.avg. No fair tasks
-> stay attached to decay.
-> 
-> Tasks that exited or migrated while sleeping before the switch leave
-> their PELT averages in cfs_rq->removed instead of subtracting them
-> right away. If a cfs_rq has no live fair tasks left when the switch
-> runs, switched_from_fair() never visits it, so those removed entries
-> stay in rq->cfs.avg. Once __scx_switched_all is set, sched_tick()
-> skips sched_balance_trigger() and fair_sched_class is skipped, leaving
-> the stale rq->cfs.avg.util_sum frozen. In update_idle_rq_clock_pelt(),
-> it can combine with active RT/DL util_sum to reach divider, inflating
-> rq->lost_idle_time and stalling rq_clock_pelt().
-> 
-> Make __sched_balance_update_blocked_averages() non-static and call it
-> once per CPU after enabling __scx_switched_all. A single call is
-> enough: __update_blocked_fair() walks leaf cfs_rqs bottom-up (or
-> updates rq->cfs directly when !CONFIG_FAIR_GROUP_SCHED), subtracts
-> pending cfs_rq->removed entries, and propagates the updated
-> util_avg/util_sum to the root rq->cfs in one pass. It does not need to
-> be called again until rq->has_blocked_load == 0; that flag can stay
-> set from RT/DL/IRQ/hw averages or small rounding residuals.
-> 
-> Fixes: f0e1a0643a59 ("sched_ext: Implement BPF extensible scheduler class")
-> Suggested-by: Vincent Guittot <vincent.guittot@linaro.org>
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Peng Huang <penghuang@google.com>
-> Reviewed-by: Vincent Guittot <vincent.guittot@linaro.org>
-> ---
+This two-patch series reduces the synchronous SPI NOR read-timing
+calibration overhead in spi-aspeed-smc.c during Aspeed BMC boot:
 
-Acked-by: Peter Zijlstra (Intel) <peterz@infradead.org>
+1. Patch 1 reverses the HCLK divider sweep in aspeed_spi_do_calibration()
+   from slowest-to-fastest (HCLK/5..HCLK/hdiv_max) to fastest-to-slowest
+   (HCLK/hdiv_max..HCLK/5) with an immediate break upon the first
+   calibrated divider. This eliminates 1-3 redundant divider sweeps on
+   boards running >= 50 MHz SPI and also prevents a failing faster divider
+   on AST2400/AST2500 from clobbering the timing register of an earlier
+   passing slower divider.
+
+2. Patch 2 cuts the AST2600/AST2700 2D (hcycle, delay_ns) calibration
+   sweep from up to 10 x 16 KiB AHB MMIO reads at all 102 grid points
+   (up to 15.94 MiB per divider) to a 1 x 16 KiB scan per grid point
+   followed by the full 10 x 16 KiB verification on the chosen midpoint
+   (~1.75 MiB per divider, ~89% reduction per divider and 94.5%-97.3%
+   combined with Patch 1). If the chosen midpoint fails the 10-pass check,
+   its entry (calib_res[hcycle][delay_ns + 1]) is cleared and the next
+   best window is tried; if no 10-pass midpoint succeeds,
+   TIMING_REG_AST2600(chip) is restored to its pre-calibration value.
+
+Testing & disclosure (per Documentation/process/generated-content.rst
+and Documentation/process/coding-assistants.rst):
+- Base commit: 9e74372f2d5d (torvalds/linux post-v7.4-rc7).
+- Cross-compiled cleanly (W=1 KCFLAGS="-Werror") for both ARM64
+  (aarch64-openbmc-linux-gcc 13.2.0) and ARM32
+  (arm-openbmc-linux-gnueabi-gcc 13.2.0) under both CONFIG_PM=y and
+  CONFIG_PM=n, verified with Patch 1/2 alone and Patches 1/2 + 2/2
+  stacked; scripts/checkpatch.pl --strict reports 0 errors, 0 warnings,
+  and 0 checks.
+- Verified calibration invariants (112 x 16 KiB = 1.75 MiB pass count,
+  unstable midpoint retry/fallback preserving valid 5-point windows and
+  rejecting sub-margin 4-point windows, register restore on total failure,
+  and 25 MHz 0-sweep bypass) via standalone host ASan/UBSan tests, and
+  boot-tested backports in QEMU on emulated AST2600 (25 MHz flash) and
+  AST2700 (50 MHz flash, exercising HCLK/4 2D sweep + 10-pass midpoint
+  verification) targets with clean SPI NOR probe and rootfs mount.
+- Not tested on physical 50-100 MHz AST2600/AST2700 silicon (no physical
+  BMC test bench is attached to the build host); physical hardware dmesg
+  calibration timing logs and timing-register comparisons are not
+  attached, and Tested-by reports on 50-100 MHz hardware would be
+  appreciated.
+- Problem analysis, initial patch drafting, and changelog drafting were
+  assisted by an AI coding tool; all code, calibration invariants, build
+  checks, and commit messages were reviewed and verified by the
+  submitter.
+
+Mo Elbadry (2):
+  spi: aspeed: Iterate HCLK dividers from fastest to slowest during
+    calibration
+  spi: aspeed: Avoid 10x repeated reads per grid point during AST2600 2D
+    sweep
+
+ drivers/spi/spi-aspeed-smc.c | 65 +++++++++++++++++++++++-------------
+ 1 file changed, 41 insertions(+), 24 deletions(-)
+
+
+base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+-- 
+2.98.0.rc1.278.g4ba0cf19fe-goog
+
