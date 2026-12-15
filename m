@@ -1,59 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797319088;
-	b=JF2+w9T9DG+ogTrU5kig2IHc0KM0DWV6AF4VhjC9rjQ8oJptU9ofzM/MmcyKFzQh70AX
-	 kUDNDOJxuyMZBXnHYiUiLnC92PkiOFo96CFkLfyaKo1i39C+AlVBAZkpL8Xm5mDg0c/3W
-	 TW5/FYKP17LJIP9k1g9XVBHYoInW+6Dt9q5igAthVQwZYM4NfNrBBvErQbXaPwKmQliBM
-	 WeNK7oVDL0m5MDWEBGwvI7zBILcvnmfKad/x3fEuacYyDARL4bSFHyzODNz/9zAJB7NN7
-	 0BbGjmD5mRpqZ/fzi/qeMIrZK1zBQGa+VoV229h2XVmMi4vJzXEabAqOtU6tVMpSPvQ==
+	t=1797319092;
+	b=dj3UbmmDVJc41a8vN/0s2dcJjkQUWeJKxCe4tJ9LjaoOlry2T/gNEoZBl2fSUlwj6YIK
+	 ul9kZrENOHJYBDz4326SVD7uUujrpx52sBnhfwgLH0hJNlBZs3s3gS+AdA1O1DuqLXmyh
+	 jCLxGWe2xSJgsUsn3c+FICb2BzlddpmeRn3yTuwvA3CLs7O+zKBGqmBxq68veNtWwYxLK
+	 YJWRY0YjRKl02BYr/r7ykilL0qnMM1TGjq9xfqKeGRb1ejGwPRHmezFRNo3PtMF2xb6Qd
+	 vvkc585A7vjmPBPg099QRewlqHGJ+WiyOEYa9Gfr11Lu4BAlFb9euBfIxQak040yPTg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797319088;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
-	 X-Spam-Status:X-Spam-Checker-Version;
-	bh=Y8D5A0pAR5XxUhn0RI+qTUaoYCRsuAYuzP1rYYV31mE=;
-	b=WjMCgTFQgetlBPs4/wbYtzzMQ041N1lK3VPSSvJYPKj9fQ0m8DDJX2nHBmVHaOYPWdab
-	 AXqO52UO2OaAtacE4W0BR659nbNtMUkKPomEDzhmdFSoe5wSMZjl90txe3tvDmYDpGizc
-	 06fc5gZC0lH5ct5Cx7ayVcj115KnVMlHVYGc5RpK75OWxTc5UMt4qTzgVLoLcGlILh2ed
-	 EMoqsRniD1opvSgq5r9SbmWF15m8smI2FHLc3pvSWKMbNn9jPZxfh2Qm/+xWIXoxpvVMn
-	 QIwoxKFW3zY6Ko5zh8+iN2gaV7RoduYlMKC9AFMPc6+gD1uCrlINo6Z3Y7RBydeWlKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797319092;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
+	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
+	bh=qljhdCTfnm28pS89IJdtbzPwzheCBbwfujV9lsYLEo8=;
+	b=suFRmwLtJ2+3C4OxjHFqwvAvzcFUCVK1i5jByIuhSzYtoOJsYOsn4VbkuCnvDID7n7dx
+	 Yb962tJn55y0P+/pA64yrnQs+/5SFirU3sMd5kj96HNCB5hh14xE0OM1Rxr2yZhyCpJx/
+	 FjuxqvBeKbioXXQCdfwTpHgMtL3reZajN+x2QKgt2kS4lYJAoIpi0Aq/TQSYyxUevnQpN
+	 7mDzYe2sW3aTyzmB8eIpf9lKmehPNM4Efq08q2wyD1/QM98XxFoM9iXqdQa+ZOw0cpEZN
+	 bbnYLbQnJlrDdZOrV9qtv/XtG1sHp3pcp/YbL7mW+kD9txQvi9vqcOrft4/zVkMjzWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Kb7NMtAW;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4922B606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:18:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4922B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZYMeSfce;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=a2mEq2hK;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48EC1606A33D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:18:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48EC1606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=Kb7NMtAW
-Received: from linuxonhyperv3.guj3yctzbm1etfxqx2vob5hsef.xx.internal.cloudapp.net (linux.microsoft.com [13.77.154.182])
-	by linux.microsoft.com (Postfix) with ESMTPSA id 6E90320B716B;
-	Mon, 14 Dec 2026 23:18:01 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com 6E90320B716B
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797319081;
-	bh=Y8D5A0pAR5XxUhn0RI+qTUaoYCRsuAYuzP1rYYV31mE=;
-	h=From:To:Cc:Subject:Date:From;
-	b=Kb7NMtAWAK8DFuCaIf4MH9r7GJr28ze/f0d+qYn+DDZWYChAe3zeD9V4g5bqXx4J5
-	 b6GXZA0Jr/p1DryUe+29iaIEgfVnl/ucEJ63GbAH7wERL0nSpDXXFrXFtowEy9K5rX
-	 Z4aEUr92NvWHgXrke+vx2680emag22CL7HFWPxxw=
-From: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-To: ptsm@linux.microsoft.com,
-	linux-kernel@vger.kernel.org,
-	cocci@inria.fr,
-	nicolas.palix@imag.fr,
-	Julia.Lawall@inria.fr,
-	srivatsa@csail.mit.edu
-Cc: tglx@kernel.org,
-	peterz@infradead.org
-Subject: [PATCH v2] scripts/coccinelle: add check for cpuhp state name suffixes
-Date: Mon, 14 Dec 2026 23:18:01 -0800
-Message-ID: <20261215071801.2139537-1-ptsm@linux.microsoft.com>
-X-Mailer: git-send-email 2.43.7
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ZYMeSfce;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=a2mEq2hK
+Received: from pps.filterd (m0279869.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF53Gdn144735
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:18:11 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=qljhdCTfnm28pS89IJdtbz
+	PwzheCBbwfujV9lsYLEo8=; b=ZYMeSfce1/W+NnqNr+1fHKYh+p9XHIuDQJ3GmQ
+	Cot60Ac2YbBxU9OiHgtGe9/RWwgHp6+V+nKeOvl4YQXsbwvh3HxMHVuDQDoo2iIC
+	K6lv84n89TkXqZ1sFZlzBQ5N8EIGqT0kZ13MlOQV/TuskLJsrqOzdbn29RRfIwMb
+	e/GPQXd/r9jsRCXB85p3S6xQvKJxLxTuaXn/9ALHymbgHvgfaPS5RjgzD2zhi8sj
+	EQiFsb6yAlsTBszEx5s2GJg1TcTT83jPKNZK6EtsGiWJjbfyGz0jFNIA7KnpPio6
+	akCYL6Mo1/XdZaylIiJakkreGcUBpB/A/O5lh8gRmSuxCmqw==
+Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjy2mgev5-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:18:11 +0000 (GMT)
+Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8eab13d75efso286046b3a.3
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:18:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797319090; x=1797923890; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=qljhdCTfnm28pS89IJdtbzPwzheCBbwfujV9lsYLEo8=;
+        b=a2mEq2hKF80an4gCzWgqF1fXEoSSAEtYgNnwzSo5vL8uxMujfHLQ0dYuwfbi2myqXu
+         Y/MBF1rh6U7lNi47lm+ijop4vRnPDUB/vFsl6/11OZzkzUKCbovCfbyh3cX+BL4tyJ8k
+         ZApq0IhEtge6/NQS/wCQJvhsna0UTvLWdYAgI/7SvbmGFpAosIDoNAboyebvR6rLbl3w
+         jpDsqHo+m6clK6wDn2PoyRGNI41pnjwvePPB/2LK64S11IUk7ZCsjIwBXxXcqNFn9kbv
+         kEEt8p9mHA4yXApQWpNnCgkF92+b8WDfxqJcYMl9B4577tgKuvh2ljTCGzgoY6PLclPO
+         iypw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797319090; x=1797923890;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=qljhdCTfnm28pS89IJdtbzPwzheCBbwfujV9lsYLEo8=;
+        b=Jgurxpx+MCnO3RpX7TXL5BzoalWJEpWjvfxL56O6+Hmh35ZgHZY5F6btOlFNdwfdqt
+         FPL+YSfc8zZlhPyRZJ568bYUeQSTd9H9uZvKJlK0RucE1Y8CJy3EHV192gpzsjRDe7cf
+         gbiHTl+xWhV5BSTOrS8tK2Bdmu4x12ZG2kLf8pG74egE57g/l6xK1i6naRKljjP4/U+z
+         SLTQBolep8IwaHSsw7pZ/8tSn++WCU223++Ytb5UOq0HZupk5+cWVhyNjSQV22bVBG6v
+         N9TlV6HlHzBv7F80pqOb8QUr1pGylrgmBAWYFG69EG979G1vPEuWYmWXJsUZE6LO7xHg
+         DkwQ==
+X-Forwarded-Encrypted: i=1; AL+hErFFLIFwxVlDU4ieinx6b/K/Mz2b+GMzcjJwHEDks9ylk+WgBVdk3pHvZD2fuwJmYCtYQaex+11u9FgjBDg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHf8IVZ5BNdk/cuBATSNJWkNiEkgtTF2Gk7X+F05+tG1JSNYJ7n
+	5et2QqJcQsYA/6Rgg7bXvvRyoPu2/pTMdllbQNuW4xLo5y7wcMj+ZNheVdNQRJF/42jlj7jmEfk
+	H7Y2xs8MgB1LxuOOzmMBrlvUhRhVZ9FrXiOO2m1tFkon06pfmRBqodCDqGjIfVvm9zr8=
+X-Gm-Gg: AZFdTZeDtr1GioSuwQPNlZsHBrIIrnaU3lrl2KJARJA7LD06BqCN6KUk1dcg5LjDsMo
+	2aNgUOyibTInWXeF6BZPx4fw606KKT2zgpsMepd8qZIrLv/EwhGzwu276GXg6mzJ+4Q1wA7lCAQ
+	hMxTYn8jKYjKrmzZOCYttklhnDZtUd3x5/gCuCyo4AuNMvYDnhyvmsd7TmyawupjPlRI50NUKfE
+	f9ElSgm4Rq7yCqm+Ys4V5STgywfNlHHL/+EZWV8NB+1Zu6Bgjpj0xDw4OGNjT0o1LbpWM91U3tu
+	CFbQqi+EhraWTs1Ewc3z7TauOatAyYxm6kXrg2fIpkvYGdY3oGs2EhUpJJs5BosATb29jvJUuLc
+	TML2i8SNnfZKQuqoLXwJvueUiyF7qNCUO1SVpJtMPx1G4ucXC9Y8eXYI7EsNJTCa35NVpnkeZt0
+	l/Ofcb8c1QrA==
+X-Received: by 2002:a05:6a00:35c4:b0:8e1:af82:d3c4 with SMTP id d2e1a72fcca58-8e9ea1de553mr6313742b3a.21.1797319089962;
+        Mon, 14 Dec 2026 23:18:09 -0800 (PST)
+X-Received: by 2002:a05:6a00:35c4:b0:8e1:af82:d3c4 with SMTP id d2e1a72fcca58-8e9ea1de553mr6313729b3a.21.1797319089449;
+        Mon, 14 Dec 2026 23:18:09 -0800 (PST)
+Received: from hu-vnama-hyd.qualcomm.com ([202.46.22.19])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef799f81a4sm1010765b3a.25.2026.12.14.23.18.03
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 23:18:09 -0800 (PST)
+From: naidu nama <naidu.nama@oss.qualcomm.com>
+To: robin.clark@oss.qualcomm.com, lumag@kernel.org, abhinav.kumar@linux.dev,
+        jesszhan0024@gmail.com, sean@poorly.run, marijn.suijten@somainline.org,
+        airlied@gmail.com, simona@ffwll.ch
+Cc: naidu nama <naidu.nama@oss.qualcomm.com>, linux-arm-msm@vger.kernel.org,
+        linux-phy@lists.infradead.org, linux-kernel@vger.kernel.org,
+        dri-devel@lists.freedesktop.org, quic_riteshk@quicinc.com,
+        quic_vproddut@quicinc.com, quic_mkuntuma@quicinc.com,
+        mahadevan.p@oss.qualcomm.com, saurabh.anand@oss.qualcomm.com,
+        yongxing.mou@oss.qualcomm.com
+Subject: [PATCH v2] drm/msm/dp: Skip external DP detection when PHY is off
+Date: Tue, 15 Dec 2026 12:47:52 +0530
+Message-ID: <20261215071759.2700657-1-naidu.nama@oss.qualcomm.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,119 +124,103 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-GUID: tUSuNu-2QxXpoY_wqG9Qtc1HuIEDVgAj
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAyOCBTYWx0ZWRfX/Zy7juIc0GXG
+ 5kQ6sOOsSYdaZN+cK5gAVE2Upfk6ZBUjLA4Xx5Mpd1ZhJqqhpK8R/unL5/AJ2Xk0Wmr8QzmVZ5P
+ CYuAl4SFLLKTn1H3woAad4p2mfqCuQAQ7q8uscMzyC9FVk3LszvcU+x9yQtT1WMaxODpzT/czi+
+ khUiDJ2xpMgQSF/vDeVGg6ZBPSs2W+qLXCW3d3TyebOzilEo5jllzqiZmrjGo1XCZjlu9zMBGrD
+ ZMDSOa8vrWFDPjsW/xRRoKWHLWY0tbGMFBXHxGdSmvaEGmCbNS1LDcYl0ReZQrmYGb15YpGNOGo
+ rwg55q+5pGOXrT6aAf/3ArdoL8lg2STnOosfnoCyuKbUbAThMbCZHKyn4tKJChNpzVCRJ52f/j5
+ tUO02YHIclmfnheV7A7HIYo9HOysV94Xn62GBcIx+tJoZL8O951lmH+UbgDIJyIGjafVX8kTxRJ
+ OaJd5AyaV6DoBR/WXMg==
+X-Proofpoint-ORIG-GUID: tUSuNu-2QxXpoY_wqG9Qtc1HuIEDVgAj
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAyOCBTYWx0ZWRfX1UDU5U25TLms
+ vb4y8G5CkXcQzrX1IRd+e45UFlpR+Ph5scomy9imc7bYOifs9nfZLTC2k8absEym6qM0Gp0xVUR
+ rGSrrdqi8etnhJAIDULWbf6kvx9xYTY=
+X-Authority-Analysis: v=2.4 cv=BZlNQbt2 c=1 sm=1 tr=0 ts=6b20e9b3 cx=c_pps
+ a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=fChuTYTh2wq5r3m49p7fHw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_glEPmIy2e8OvE2BGh3C:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=3dK6nm-C9oRDsrl9up8A:9 a=3ZKOabzyN94A:10
+ a=QEXdDO2ut3YA:10 a=zc0IvFSfCIW2DFIPzwfm:22
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 bulkscore=0 clxscore=1015 adultscore=0 spamscore=0
+ suspectscore=0 priorityscore=1501 impostorscore=0 lowpriorityscore=0
+ phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612150028
 
-CPU hotplug state names passed to cpuhp_setup_state*() are exposed via
-/sys/devices/system/cpu/hotplug/states. Several callers pass phase
-suffixes that do not match the cpuhp_state phase they register under.
+A connected external DP sink can assert IRQ_HPD while the host DP PHY is
+powered down, including during a resolution switch, suspend/resume, or
+Type-C alt-mode transition. DRM may invoke the bridge detect callback
+while the link is being reconfigured.
 
-Add a Coccinelle report-mode script to flag mismatches between the
-registered enum cpuhp_state and the state name suffix.
+The normal detect path runtime-resumes the DP controller and probes the
+sink over AUX. If the DP PHY and its AUX path are not initialized, the
+controller may wait for an AUX completion that never arrives. Each
+transaction is retried, potentially taking around 16 seconds to time
+out. Because HPD processing performs this AUX work synchronously, the
+timeout holds up display recovery and can delay the eDP panel from
+lighting up.
 
-There are several cpuhp_setup_state*() callers intentionally use
-descriptive names (such as scs:scs_cache or x86/splitlock) without a
-:<phase> suffix. Flagging every name that lacks a phase suffix produces
-false-positive noise in make coccicheck. So restrict the check to names
-that end with a known phase suffix that conflicts with the registered
-cpuhp_state.
+For external DP, check the PHY state before entering the runtime-PM and
+AUX probe path. When the PHY is off, return the cached plugged status
+instead. This avoids AUX access before the PHY is ready; normal link
+preparation can initialize the PHY before communicating with the sink.
 
-Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+Signed-off-by: naidu nama <naidu.nama@oss.qualcomm.com>
 ---
 Changes in v2:
-1. Expanded the function names instead of using regexp. With this
-change, the script completes in ~14 seconds while v1 took ~13 minutes in
-my setup.
-2. Suffix ":offline" is also accepted when teardown callback is
-available and startup is not available.
+- Updated the commit message
+- Addressed the sashiko review comments
+- If the external DP PHY is not initialized, detection returns the cached plugged status immediately.
+- It therefore avoids runtime-resuming the controller or attempting AUX/DPCD reads while the PHY’s AUX path may be unavailable.
+- Link to v1: https://lore.kernel.org/all/1a0b5d95-3d48-43b7-a0be-2f7522ea839f@oss.qualcomm.com/
 
- scripts/coccinelle/api/cpuhp_state_name.cocci | 78 +++++++++++++++++++
- 1 file changed, 78 insertions(+)
- create mode 100644 scripts/coccinelle/api/cpuhp_state_name.cocci
+ drivers/gpu/drm/msm/dp/dp_display.c | 18 ++++++++++++++++++
+ 1 file changed, 18 insertions(+)
 
-diff --git a/scripts/coccinelle/api/cpuhp_state_name.cocci b/scripts/coccinelle/api/cpuhp_state_name.cocci
-new file mode 100644
-index 000000000000..82d6d4c614d7
---- /dev/null
-+++ b/scripts/coccinelle/api/cpuhp_state_name.cocci
-@@ -0,0 +1,78 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/// Check that CPU hotplug state names match their cpuhp_state phase.
-+//
-+// Confidence: Medium
-+// Options: --no-includes
+diff --git a/drivers/gpu/drm/msm/dp/dp_display.c b/drivers/gpu/drm/msm/dp/dp_display.c
+index c0c150e2c575..736691ed64e3 100644
+--- a/drivers/gpu/drm/msm/dp/dp_display.c
++++ b/drivers/gpu/drm/msm/dp/dp_display.c
+@@ -515,6 +515,14 @@ static int msm_dp_irq_hpd_handle(struct msm_dp_display_private *dp)
+ 			dp->msm_dp_display.connector_type,
+ 			dp->link->sink_count);
+ 
++	/* IRQ_HPD handling accesses the sink over AUX; require an active PHY. */
++	if (!dp->phy_initialized) {
++		drm_dbg_dp(dp->drm_dev,
++			"skip IRQ_HPD: plugged=%d phy_initialized=%d\n",
++			dp->plugged, dp->phy_initialized);
++		return 0;
++	}
 +
-+virtual report
+ 	/* check for any test request issued by sink */
+ 	rc = msm_dp_link_process_request(dp->link);
+ 	if (!rc) {
+@@ -912,6 +920,16 @@ enum drm_connector_status msm_dp_bridge_detect(struct drm_bridge *bridge,
+ 	priv = container_of(dp, struct msm_dp_display_private, msm_dp_display);
+ 
+ 	guard(mutex)(&priv->plugged_lock);
 +
-+@r@
-+expression state, label, invoke, startup, teardown, multi;
-+position p;
-+@@
-+(
-+  cpuhp_setup_state@p(state, label, startup, teardown)
-+|
-+  cpuhp_setup_state_cpuslocked@p(state, label, startup, teardown)
-+|
-+  cpuhp_setup_state_nocalls@p(state, label, startup, teardown)
-+|
-+  cpuhp_setup_state_nocalls_cpuslocked@p(state, label, startup, teardown)
-+|
-+  cpuhp_setup_state_multi@p(state, label, startup, teardown)
-+|
-+  __cpuhp_setup_state@p(state, label, invoke, startup, teardown, multi)
-+|
-+  __cpuhp_setup_state_cpuslocked@p(state, label, invoke, startup, teardown, multi)
-+)
++	if (!dp->is_edp && !priv->phy_initialized) {
++		status = priv->plugged ? connector_status_connected :
++					connector_status_disconnected;
++		drm_dbg_dp(dp->drm_dev,
++			"detect skipped: external DP PHY is off, plugged=%d\n",
++			priv->plugged);
++		return status;
++	}
 +
-+@script:python depends on report@
-+state << r.state;
-+label << r.label;
-+startup << r.startup;
-+teardown << r.teardown;
-+p << r.p;
-+@@
-+PHASE_SUFFIXES = (
-+    ":prepare",
-+    ":dead",
-+    ":starting",
-+    ":dying",
-+    ":online",
-+    ":offline",
-+    ":predown",
-+)
-+
-+s = state.strip()
-+n = label.strip()
-+if n.startswith('"') and n.endswith('"'):
-+    n = n[1:-1]
-+    expected = None
-+    if s.endswith(("_PREPARE", "_PREP")):
-+        expected = (":prepare",)
-+    elif s == "CPUHP_BP_PREPARE_DYN":
-+        su = startup.strip()
-+        td = teardown.strip()
-+        if su == "NULL" and td != "NULL":
-+            expected = (":dead",)
-+        elif su != "NULL":
-+            expected = (":prepare",)
-+        else:
-+            expected = (":prepare", ":dead")
-+    elif s.endswith("_DEAD"):
-+        expected = (":dead",)
-+    elif s.endswith("_STARTING"):
-+        expected = (":starting",)
-+    elif s.endswith("_DYING"):
-+        expected = (":dying",)
-+    elif s.endswith("_ONLINE") or s == "CPUHP_AP_ONLINE_DYN":
-+        su = startup.strip()
-+        td = teardown.strip()
-+        if su == "NULL" and td != "NULL":
-+            expected = (":offline", ":online")
-+        else:
-+            expected = (":online",)
-+
-+    if expected and n.endswith(PHASE_SUFFIXES) and not n.endswith(expected):
-+        coccilib.report.print_report(p[0],
-+            f"WARNING: cpuhp state {s} uses name \"{n}\" (expected suffix {expected})")
+ 	ret = pm_runtime_resume_and_get(&dp->pdev->dev);
+ 	if (ret) {
+ 		DRM_ERROR("failed to pm_runtime_resume\n");
 -- 
-2.49.0
+2.43.0
 
