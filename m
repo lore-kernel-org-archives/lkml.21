@@ -1,85 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346705;
-	b=uOfLODnQVSKdbT2Jq16W6pTUZUDED6v3DEhHMTWG/TfZZt/WuDOqxgZUB1ezODXuKrxR
-	 N3PBGscfIapofTnEO648A61CyRhzR5OUC/3CE793M7CGCzMTPg6hqMI7rfDOVQVFLspvG
-	 ahINvAPbxQr1/DY4bo8KPLBGSk6YuOAjFuAVNwc6Z6ichTCaCpBtCEKTHop/wY+PkPOZZ
-	 IET4mjP644aDxh4vWMSwgJkQISg10B5V/5n0WZxXt4Izaq/L3EfM0Rqvbu2Ei0NdpnoWu
-	 y4X1b9f1lvDDUIewGRvn4+OdhmfZWfv6Mg5CKa4uYsPxyA/uJBaDhNHkYX0E8aiNjWQ==
+	t=1797346718;
+	b=qQY6CWNBQo2qbCgTBDeNbTrK3u91ysCr5nif/zKxBrAA/o7eXtEW4jYmfX3T1AioQ0tE
+	 k1IowgMjsI/BYW9OEIwYawC5Kmz+BKlndmcmpnb36S2+VHMiNbgEAjgk19N9Prp0zyMN3
+	 msV2NnebjmT4M24fI3Qzs3UHlC7nYWgWdItAFIoUWkJvzXviFY4en6nIRyjUwoih3mF7N
+	 tJAW8KphvHYsgCrPpid+e9vnPUdg0q+Wqp+PJNDk2TGHDmmxSr0FFg9qxT/H0ZC8die36
+	 a4KzwZ8nJqcU4ZqAx3Hqq6Wyj5WPEOwD35Nx0BiraFgM5NcXPK0frNsGr36/WOmq0fw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346705;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=lJuCkKr0HnpmsTukD/P4cckFdoqTaEVnouSVbI+NGiE=;
-	b=foeviWRFca/HMqx18Henrlw+/09pQwjmFXnBwvvIw4FjY3ELBh88SOGqBEsWeiWssHWw
-	 RlG5j769kNXcm4kNOMOa6nZSMghZPUrr+8T9AvM248+GFliumBLngIs/nUsUCLnq06uD0
-	 qVbt1rtRtmtw+Nr72Pbq5MImbtfdmPJWsyYFsBFhlByXPQISuLUJGaqqk8/5tgl5RD3Mv
-	 vZvKGTP145lAftYeysVAH0EFp4CPqOojPKOvHQ12DInnPUBUJf/LP9z3Gqb6/opY+ySmp
-	 Q7QWPe5nr/+bVqkhZYahDk2oIcsxL1AvvSj/eInx36tFQ7wNKJnYDKHmCOs2RCyaqyA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346718;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Rspamd-Action:X-Rspamd-Server:
+	 X-Spam-Score:X-Spam-Level:X-Rspamd-Queue-Id:X-Spam-Flag;
+	bh=huVWHzTjBMQyL249bnR2ZJNDFGici83gSgLalLbVpRA=;
+	b=Nou3Uwim6uIF5m/NFqH+bqGsrbbMZ0CWSpVR15wgZLvterGP3s52CEfxexdfIlw01Xwe
+	 yC95c8sbHNngckpmH+hAahiobaPVDuCkABlgrYG4WdxiCfAM9DwKBWUXI1Ydsp3qrLAyp
+	 VK59gSSIgbtKL/oAGJclcXxX+BzEEivAynE3oXcIWMdJLg3ZIcz3i2uZ1mGo47yGZ//ig
+	 trZUCsfbuOG35UGuOz4Z0PZygARnFwliDH1rzv3v66S+D552be2HrUFal70mHLB8PuHU0
+	 V0f3HjFAXQkekAEeS8QKN02y7ZtqcGvT0lAW6V5TdBgpYY+wCR9q189H43LgOqrNPtA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L3lpkD3b;
-	arc=none smtp.remote-ip=198.175.65.10
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dJGc07kr;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1T9pSbdE;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=aQM6tT+z;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=y6aO3qJq;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330E4606A31F;
-	Tue, 15 Dec 2026 14:58:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 330E4606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2FE1606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:58:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2FE1606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L3lpkD3b
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797346705; x=1828882705;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=lJuCkKr0HnpmsTukD/P4cckFdoqTaEVnouSVbI+NGiE=;
-  b=L3lpkD3bppF6chWYsfak04/v94iKJqO3VZFH/a0GCnNg0NHDDYgqpA+c
-   cqwzc51nB0SlhXTxK8JzSO1jD3gTR9yl3xfpoIidmOWqMdETfJbD9aZVW
-   fEs7c93jRZJU+hMWoEV1v8pHfvJbaSlpjchpQq02fSSs7V8bHX+2Y8XQF
-   t7LrOktu4NybwGIt7GlBIenb5C2TJgxUS7f3wWIbk34fw8gxIzBIQxs9i
-   5iHHj+rPLKTo1WBVzWD7EJhq1yXtPqTua00CzHCgvvD5p79Tw2yz2RIJX
-   Kye83atV946CwDeOUE3fnqqOY3xdZe/IJ7lHaPl966nIawBrtnEFmWcV0
-   A==;
-X-CSE-ConnectionGUID: 8s2J7vPCSJOSKCoIFOYZHw==
-X-CSE-MsgGUID: 09n7L4MtShSyvRNcSTh7Aw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6356231"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6356231"
-Received: from fmviesa011.fm.intel.com ([10.60.135.151])
-  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 06:58:24 -0800
-X-CSE-ConnectionGUID: uCMSY5x/TzSgP2VbIH7ryQ==
-X-CSE-MsgGUID: 1MacUerMQrONMqZM3EmQGw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="18762527"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa011.fm.intel.com with ESMTP; 15 Dec 2026 06:58:19 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdTyq-00000000JFD-1fi0;
-	Tue, 15 Dec 2026 14:58:16 +0000
-Date: Tue, 15 Dec 2026 22:57:17 +0800
-From: kernel test robot <lkp@intel.com>
-To: Kyle Switch <kyle.switch@motor-comm.com>, andrew+netdev@lunn.ch,
-	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
-	pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
-	conor+dt@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
-	linux@armlinux.org.uk, Frank.Sae@motor-comm.com,
-	netdev@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: oe-kbuild-all@lists.linux.dev, ming.xu@motor-comm.com,
-	xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com
-Subject: Re: [PATCH net-next v30 3/3] net: phy: Add driver for Motorcomm Quad
- 2.5GbE phy
-Message-ID: <20261215224433.cPSNiw6U-lkp@intel.com>
-References: <20261214104254.2019202-4-kyle.switch@motor-comm.com>
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dJGc07kr;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=1T9pSbdE;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=aQM6tT+z;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=y6aO3qJq
+Received: from imap1.dmz-prg2.suse.org (imap1.dmz-prg2.suse.org [IPv6:2a07:de40:b281:104:10:150:64:97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id DEC5A22764;
+	Tue, 15 Dec 2026 14:58:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797346707; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=huVWHzTjBMQyL249bnR2ZJNDFGici83gSgLalLbVpRA=;
+	b=dJGc07krHvRWjYh0Cwfa41z/2z133uNmI5EmQCz4VCgaFihtGUqkCZKtUphnidHTOJDNkf
+	QXsFNXgYcKCMo69cz6TrlaefdDkyim76arKqHJyJqiMUM2t7pPAJ3xDJVYIueIoR+KNS79
+	kW6aomWN3ZOhZkpc7JOKeFAwIfpoEUA=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797346707;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=huVWHzTjBMQyL249bnR2ZJNDFGici83gSgLalLbVpRA=;
+	b=1T9pSbdE8nivV1wqxkkucFahTLfxCwqJ4sMJpwbI3WSUXYwXu6BiAsbzsmkQtwX8l1DR1m
+	0UvGcdazi5ItZvCw==
+Authentication-Results: smtp-out1.suse.de;
+	dkim=pass header.d=suse.cz header.s=susede2_rsa header.b=aQM6tT+z;
+	dkim=pass header.d=suse.cz header.s=susede2_ed25519 header.b=y6aO3qJq
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797346706; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=huVWHzTjBMQyL249bnR2ZJNDFGici83gSgLalLbVpRA=;
+	b=aQM6tT+zEzCZ7rlpGUtFQRXKZ89Lpt8fR6tpCtzEFvGXJiVeufB943v67K6q0YQPmDOi4x
+	nnV0dY45kgZhw83+poVhsFE994BTCUdlZsLEXQVIMB8CzAz0LqTaMp3YXX2odFrKyF17Dl
+	Dkoq3j0BZQOXi22z2yURrV6D0gQqoNQ=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797346706;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=huVWHzTjBMQyL249bnR2ZJNDFGici83gSgLalLbVpRA=;
+	b=y6aO3qJqoYqwn8Uj2G2O0YNNyXLNDBa1m2pZNjAUjSsZHz8iXos61WzZzQ+xjOqM4unzB0
+	LY7EgJnOGM1jayAA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id A3F9013408;
+	Tue, 15 Dec 2026 14:58:26 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id Iw0gJJJVIWtvfAAAD6G6ig
+	(envelope-from <jack@suse.cz>); Tue, 15 Dec 2026 14:58:26 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 3E8BC11EA37; Tue, 15 Dec 2026 15:58:26 +0100 (CET)
+Date: Tue, 15 Dec 2026 15:58:26 +0100
+From: Jan Kara <jack@suse.cz>
+To: pavee.zheng@gmail.com
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>, 
+	Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, Tejun Heo <tj@kernel.org>, 
+	Baokun Li <libaokun@linux.alibaba.com>, Liz Fong-Jones <lizf@honeycomb.io>, 
+	linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] writeback: pin bdi in inode_switch_wbs_work_fn() for
+ root wb
+Message-ID: <vvijyq5e45g5bpljsxq3bpgx7mlcwmgyohrqurcw3b57ucjd76@f3mwcnxd2fj3>
+References: <20261212-writeback-pin-bdi-root-wb-v1-1-7d677ac2f421@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,31 +116,154 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214104254.2019202-4-kyle.switch@motor-comm.com>
+In-Reply-To: <20261212-writeback-pin-bdi-root-wb-v1-1-7d677ac2f421@gmail.com>
+X-Spamd-Result: default: False [-11.51 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	R_DKIM_ALLOW(-0.20)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	MIME_GOOD(-0.10)[text/plain];
+	MX_GOOD(-0.01)[];
+	RCVD_TLS_LAST(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	RCVD_COUNT_THREE(0.00)[3];
+	RBL_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FREEMAIL_TO(0.00)[gmail.com];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	DKIM_TRACE(0.00)[suse.cz:+];
+	DNSWL_BLOCKED(0.00)[2a07:de40:b281:104:10:150:64:97:from];
+	FROM_EQ_ENVFROM(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[10];
+	TAGGED_RCPT(0.00)[];
+	RECEIVED_SPAMHAUS_BLOCKED_OPENRESOLVER(0.00)[2a07:de40:b281:106:10:150:64:167:received];
+	MISSING_XM_UA(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.com:email,imap1.dmz-prg2.suse.org:helo,imap1.dmz-prg2.suse.org:rdns,suse.cz:dkim]
+X-Rspamd-Action: no action
+X-Rspamd-Server: rspamd2.dmz-prg2.suse.org
+X-Spam-Score: -11.51
+X-Spam-Level: 
+X-Rspamd-Queue-Id: DEC5A22764
+X-Spam-Flag: NO
 
-Hi Kyle,
+On Sat 12-12-26 23:08:06, Pavee Zheng via B4 Relay wrote:
+> From: Pavee Zheng <pavee.zheng@gmail.com>
+> 
+> Commit 31c1d19ead2c ("writeback: use a per-sb counter to drain inode wb
+> switches at umount") replaced flush_workqueue(isw_wq) in
+> cgroup_writeback_umount() with a per-sb counter drained via
+> cgroup_writeback_unpin(sb).  However, process_inode_switch_wbs() calls
+> cgroup_writeback_unpin(sb) before calling wb_put(new_wb), and
+> inode_switch_wbs_work_fn() subsequently calls wb_put(new_wb).
+> 
+> For non-root cgwbs, inode_switch_wbs_work_fn() grabs a percpu_ref on
+> new_wb via wb_get(new_wb), which pins new_wb->bdi until
+> cgwb_release_workfn() drops it.  For the root writeback (&bdi->wb),
+> wb->refcnt is unused, so wb_get() and wb_put() do not keep bdi alive
+> (while wb_put() still dereferences wb->bdi).  Once
+> cgroup_writeback_unpin(sb) wakes umount, generic_shutdown_super() can
+> unregister and free bdi via bdi_put(sb->s_bdi) -> release_bdi() ->
+> kfree(bdi) before process_inode_switch_wbs() and
+> inode_switch_wbs_work_fn() finish accessing &bdi->wb:
+> 
+>   BUG: KASAN: slab-use-after-free in inode_switch_wbs_work_fn+0xf9c/0x1330
+>   Read of size 8 at addr ffff00000c632068 by task kworker/0:2/67
+>   Workqueue: inode_switch_wbs inode_switch_wbs_work_fn
+>   Call trace:
+>    __asan_load8
+>    inode_switch_wbs_work_fn
+>    process_one_work
+>   Freed by task 93:
+>    kfree
+>    release_bdi
+>    bdi_put
+>    generic_shutdown_super
+>    kill_anon_super
+>    btrfs_kill_super
+> 
+> In inode_switch_wbs_work_fn(), when new_wb is &bdi->wb and list is
+> non-empty (at which point every queued isw still holds
+> cgroup_writeback_pin(sb) and pinned inodes referencing a non-root
+> old_wb, keeping bdi alive), pin bdi directly with bdi_get() instead of
+> wb_get(), and drop it with bdi_put() after processing all items.
+> 
+> Fixes: 31c1d19ead2c ("writeback: use a per-sb counter to drain inode wb switches at umount")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
 
-kernel test robot noticed the following build warnings:
+Ho, hum, ok. I was thinking about it and yes, I think grabbing the bdi ref
+is the cleanest way out of this. But I just wouldn't bother with the
+conditional and do bdi_get() / bdi_put() unconditionally with a comment
+that this keeps root wb alive as well.
 
-[auto build test WARNING on net-next/main]
+								Honza
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Kyle-Switch/dt-bindings-net-Document-Motorcomm-YT8824-PHY-package/20261214-184252
-base:   net-next/main
-patch link:    https://lore.kernel.org/r/20261214104254.2019202-4-kyle.switch%40motor-comm.com
-patch subject: [PATCH net-next v30 3/3] net: phy: Add driver for Motorcomm Quad 2.5GbE phy
-config: sh-allyesconfig (https://download.01.org/0day-ci/archive/20261215/20261215224433.cPSNiw6U-lkp@intel.com/config)
-compiler: sh4-linux-gcc (GCC) 16.2.0
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215224433.cPSNiw6U-lkp@intel.com/reproduce)
-
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261215224433.cPSNiw6U-lkp@intel.com/
-
-All warnings (new ones prefixed by >>):
-
->> Warning: drivers/net/phy/motorcomm.c:4175 expecting prototype for yt8521_write_page(). Prototype was for yt8824_soft_reset() instead
-
+> diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
+> index 15260cf2a29b..af2e2bf3e0d3 100644
+> --- a/fs/fs-writeback.c
+> +++ b/fs/fs-writeback.c
+> @@ -593,7 +593,9 @@ void inode_switch_wbs_work_fn(struct work_struct *work)
+>  	struct bdi_writeback *new_wb = container_of(work, struct bdi_writeback,
+>  						    switch_work);
+>  	struct inode_switch_wbs_context *isw, *next_isw;
+> +	struct backing_dev_info *bdi;
+>  	struct llist_node *list;
+> +	bool is_root;
+>  
+>  	list = llist_del_all(&new_wb->switch_wbs_ctxs);
+>  	/*
+> @@ -603,11 +605,18 @@ void inode_switch_wbs_work_fn(struct work_struct *work)
+>  	if (WARN_ON_ONCE(!list))
+>  		return;
+>  
+> +	bdi = new_wb->bdi;
+> +	is_root = (new_wb == &bdi->wb);
+> +
+>  	/*
+>  	 * Grab our reference to wb so that it cannot get freed under us
+> -	 * after we process all the isw items.
+> +	 * after we process all the isw items.  For the root wb, wb_get()
+> +	 * is a no-op, so pin its parent bdi directly instead.
+>  	 */
+> -	wb_get(new_wb);
+> +	if (is_root)
+> +		bdi_get(bdi);
+> +	else
+> +		wb_get(new_wb);
+>  	/*
+>  	 * In addition to synchronizing among switchers, I_WB_SWITCH
+>  	 * tells the RCU protected stat update paths to grab the i_page
+> @@ -619,7 +628,11 @@ void inode_switch_wbs_work_fn(struct work_struct *work)
+>  
+>  	llist_for_each_entry_safe(isw, next_isw, list, list)
+>  		process_inode_switch_wbs(new_wb, isw);
+> -	wb_put(new_wb);
+> +
+> +	if (is_root)
+> +		bdi_put(bdi);
+> +	else
+> +		wb_put(new_wb);
+>  }
+>  
+>  static bool inode_prepare_wbs_switch(struct inode *inode,
+> 
+> ---
+> base-commit: 0ca54c94c5b1c4280fe344ac848faec1e425f095
+> change-id: 20261212-writeback-pin-bdi-root-wb-14e1e7fe5f30
+> 
+> Best regards,
+> --  
+> Pavee Zheng <pavee.zheng@gmail.com>
+> 
+> 
 -- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
