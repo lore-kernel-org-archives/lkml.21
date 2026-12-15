@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343566;
-	b=Y4Th2PVR1buzs+0yIzOM23SXdx/LHnXck5CDr/JdOOB5oYfXbyKCuHtZAajKFDdGzswK
-	 np7EWkc4wKeLS/VdwqiVL9ZRFCNfgv9PZm+LKo68b3T6rs5ZPmRur+lrSQ1/pk5YM694a
-	 Jjg8yC5AfN1z5gr03/yg8VmSw/Qt31VrCsYhpAkrPXIfQ71ol6o8hQ1Uv8z4Lab5SLFtE
-	 Jlfvw0vWh+IKm6VSGnV/OW4sXk6YVdKKANEB+gr7K4LFKle0uYGzsEhye3/Bwrs2mxsIy
-	 /u72NeTJ9X4EdaP7FlTlnEoRQPkM7Z7Klnfrd4ok/SWKaX2p/lxsks9fRx+2kTijcAQ==
+	t=1797343582;
+	b=Vn+hEqx34iFiTLRuyZFOTB0escb4RUm6BQ/wfpMdh1fGLUUqL6Ca1ZYpk0FEmpwNnVHI
+	 JIy9Kb1diEuj2cRYbka6g8C+BaE0nKikxJQtuPIoj3rCbaL53hTWlNpxY/ExlwK8Gkswq
+	 LfnekrSGPIxx82VGGyi9UUzkh4Uod0N3YOTVayxVH1mHpADGVXpH/OtLkQxBfyU8kC7jZ
+	 WHj95UikT5xhaCkIKDjWLhaYXG54nCQmBxB6q1x8srRVAw8VcQgG7lZaok3qocYANReVN
+	 nhvTW1L97sg6JKSZWvB5AQNCpZB2mwGlmJgX2DNLvdgm4LpBimOgR3v4h6f4naj05WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343566;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=uDlnPfSzFlFZk8NtQ7t1drnD0s/j0qp+G9vq3ELQR2w=;
-	b=IzHijG7tLPFHH5PiHkgVl+jsbhKam2uqesydj65E5nWlg1KtBQiB6Mr0E/KCoQwrdi+I
-	 s73HfTosc3KQEfCI3Qroj8aDc1VbVRFn07I0xTUEgknbSWmQxU6jvNjm1W5qHIcFKfJI7
-	 AO0PIfMMmVLuUWrSdEnZq6TdEpsWsfGZhn10+VWmNw9GfdurdwY1Ns2a4CnDqTCitPD8w
-	 z/8Hpgk1kWA5dAa4SPiec1yoGhshYs7C/36huop7xnfBzbpX7pBXkrvVIPLgSagrnoXKV
-	 3dBJJtDeAYLjM1QklGYJbOiVnAeCeAYkHsh++pp3uwV9GE/ELiOTe5YI3KuqC0tmeig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343582;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=gXiYv6P5U91NZuYBk3ziw1/wplnlU05HwFgl0UWvcw4=;
+	b=wO7np/fSoUs5ZsdvoYPMC9hh+Bj3ZTuaEGrqKS6oTGO9iTThhD2ql9Zmrz1gdONXs6Pd
+	 DuYYcIHXLYhcVXzSnhmjt3mm57U0XeK+gaHMuQwLSs0jAJSgv0Aw1pYoQzFgo9esQqLqP
+	 Zl5mlW7gw0Va5Y+9mfMNltIXwlcYYmEQoQbaivsqO50QAsRwMx9/sJN/EJdotPnNhzOCz
+	 pHtk5Ds+iDWpCuKvDWHvXEBD6lvo3p7WCCsicDJWrpBj/I9gTJGit8KahtYxOTei4OARY
+	 NpkGG6pT09Qil4/oPg+41vu2XYhm0aD9B9H9L56/VN0NMkrYvW9r5KXhFtQOWXSrn0A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=f4t244YR;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 4A0E5606A31D;
-	Tue, 15 Dec 2026 14:06:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A0E5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="LD2/474p";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5AC77606A31D;
+	Tue, 15 Dec 2026 14:06:22 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=f4t244YR
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id CB64A497;
-	Tue, 15 Dec 2026 06:06:02 -0800 (PST)
-Received: from [10.0.138.98] (LRYFGMQP07.cambridge.arm.com [10.0.138.98])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id A1B8A3F628;
-	Tue, 15 Dec 2026 06:06:02 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797343565; bh=vsJLYauaUJT6JdeZgSwTgrLEmzkHXlIIJXs8mBt6gfI=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
-	b=f4t244YRAThZzvpsou01EbuzscV4m/bAQipJlZHZ8EEFnC9UdZ9k7Z8Oowxm6AvOQ
-	 W6MILNUVbBcDzMITT3qyvYRyI+nmoeyvriTrRsj8/29/nSj3OkemO/U2goGhDlGH89
-	 p1btQ4lc4f6W6/eRhIR9qAtxeoNkqDHNt/UKeyho=
-Message-ID: <93e2a779-e525-4b67-ab3c-265ee3069a89@arm.com>
-Date: Tue, 15 Dec 2026 14:06:01 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LD2/474p
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E52D21F00936;
+	Tue, 15 Dec 2026 14:06:20 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797343582;
+	bh=gXiYv6P5U91NZuYBk3ziw1/wplnlU05HwFgl0UWvcw4=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=LD2/474pSZv3pz21DlbIH57WK92ZEKiJUNgoxTARtb5mujPZLczqrYNyGX1RT0svF
+	 ewZ5j7uUG427l/Rg4o8vR9VT5hWwyXJwuHK2+/3gaauRWITdRnPUKfUGIJ1mcqjejc
+	 qOXdD/U4H9Vx2DTKOMof9mRoAjuuuQcSN4USwgQAEq725wSCvjytPuv53vlD2IC2hy
+	 u58iMn8PYq61vmjwtNiPJTPxHasWJ4ucG5oQ/OxaqIyCPJou7BEK0UmnatCF8s7vfd
+	 uZpsIHlDhcX1GJM+LxCR3lQA8vzVYt0CSwsFwawl9ApUuYQOifcO2mvEcgX+qVHax8
+	 73NxCWM6b9Beg==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: lite luna <NicoleBarnes6102@outlook.com>
+Cc: "rostedt@goodmis.org" <rostedt@goodmis.org>, "mathieu.desnoyers@efficios.com" <mathieu.desnoyers@efficios.com>, "mason@kernel.org" <mason@kernel.org>, "linux-trace-kernel@vger.kernel.org" <linux-trace-kernel@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] tracing: fprobe: Skip coming modules in filter_match_callback()
+Date: Tue, 15 Dec 2026 23:06:19 +0900
+Message-ID: <undine-1797343579215282664-5b539b20b9be49e7@undined.local>
+X-Mailer: UndineD 0.1
+In-Reply-To: <DM5PR20MB2134B8AEEE45985FB0CF8FB9D2512@DM5PR20MB2134.namprd20.prod.outlook.com>
+References: <DM5PR20MB2134B8AEEE45985FB0CF8FB9D2512@DM5PR20MB2134.namprd20.prod.outlook.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,92 +58,82 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 1/2] mm/memory: Use a level-agnostic TLB flush for arm64
- CoW faults
-To: "David Hildenbrand (Arm)" <david@kernel.org>, Dev Jain
- <dev.jain@arm.com>, Linu Cherian <linu.cherian@arm.com>,
- Andrew Morton <akpm@linux-foundation.org>
-Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
- Mark Rutland <mark.rutland@arm.com>, Kevin Brodsky <kevin.brodsky@arm.com>,
- Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
- "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>,
- =?UTF-8?Q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, linux-mm@kvack.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org
-References: <20261215065636.3559103-1-linu.cherian@arm.com>
- <20261215065636.3559103-2-linu.cherian@arm.com>
- <44a3bfde-8269-4479-9789-78a4754e180d@arm.com>
- <eb7e1ff8-c9e1-44c7-87e3-976ecbe333f1@arm.com>
- <0e35f308-31e0-47fc-b2d2-45601d46209f@kernel.org>
-From: Ryan Roberts <ryan.roberts@arm.com>
-Content-Language: en-GB
-In-Reply-To: <0e35f308-31e0-47fc-b2d2-45601d46209f@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-On 15/12/2026 12:11, David Hildenbrand (Arm) wrote:
-> On 12/15/26 11:07, Dev Jain wrote:
->>
->>
->> On 15/12/26 1:42 pm, Ryan Roberts wrote:
->>> On 15/12/2026 06:56, Linu Cherian wrote:
->>>> Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
->>>> flushes pending TLB invalidations before installing a CoW folio, but
->>>> uses flush_tlb_page. On arm64, that issues an invalidation with
->>>> a level 3 TTL hint. This can go wrong if the old entry was at the L2
->>>> level (block mapped).
->>>>
->>>> Use flush_tlb_page_any_level for this fault path, which defaults to
->>>> flush_tlb_page for other architectures and flush_tlb_range for arm64.
->>>
->>> No; either flush_tlb_page() is correctly spec'ed for this job and arm64's
->>> implementation is wrong, or it is incorrectly spec'ed for this job and we must
->>> use flush_tlb_range() for all arches.
->>>
->>> I was the one who added the optimisation to the arm64 implementation. From the
->>> generic docs at Documentation/core-api/cachetlb.rst:
->>>
->>>   4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)``
->>>
->>>         This time we need to remove the PAGE_SIZE sized translation from the
->>>         TLB...
->>>
->>> So my interpretation is that we can only use flush_tlb_page() when we know the
->>> TLB translation is PAGE_SIZE. In this case we have no idea what might have been
->>> there previously because we dropped the PTL before flushing, so we have to use
->>> flush_tlb_range().
->>>
->>> I vote for changing this to flush_tlb_range(). Alternatively, if others think
->>> I've misinterpreted the spec, then we should improve the spec and fix
->>> flush_tlb_page() to conform.
->>
->> A PMD-sized pagecache folio can be mapped with a PMD-leaf when we read from a
->> private-file mapping. A concurrent zap can come, then we write on this mapping,
->> CoW will install a PTE mapped page.
->>
->> So we should use flush_tlb_range().
-> 
-> That's not a scalable approach. What if we had PUD-sized folios, should we zap a
-> PUD range?
-> 
-> Simply because of a corner case scenario?
-> 
-> There must be a better way ;)
+Hi Lite,
 
-I'm not suggesting the range has to cover the entire PMD/PUD. You only need to
-specify the PAGE_SIZE range, because that's the only bit you need to guarantee
-to clear:
+On Sun, 13 Dec 2026 04:47:53 +0000, lite luna <NicoleBarnes6102@outlook.com> wrote:
+> From: luna lite <nicolebarnes6102@outlook.com>
+>
+> filter_match_callback() calls try_module_get() on modules matched by
+> __module_text_address(). try_module_get() only rejects MODULE_STATE_GOING,
+> so it succeeds on a module in MODULE_STATE_COMING.
+>
+> If that module's init callback fails, do_init_module() transitions it to
+> MODULE_STATE_GOING, runs synchronize_rcu() and module notifiers, and calls
+> free_module() without checking module reference counts. register_fprobe()
+> then calls register_fprobe_ips() and module_put() on freed module memory.
+>
+> Skip modules in MODULE_STATE_COMING with module_is_coming() before calling
+> try_module_get().
 
-flush_tlb_range() spec:
-  ...after running, there will be no entries in the TLB for 'mm' for virtual
-  addresses in the range 'start' to 'end-1'...
+The code itself looks good to me.
 
-flush_tlb_page() spec:
-  This time we need to remove the PAGE_SIZE sized translation from the TLB.
+----
+>
+> The Dec 7 review of related trace-event and module-core proposals flagged
+> filter_match_callback() among unfixed callers. Mainline does not include
+> the proposed try_module_get_live() helper yet, so this patch fixes the
+> fprobe path directly.
+>
+> Assisted by Antigravity and Gemini for root-cause analysis, patch drafting,
+> and QEMU KASAN testing.
+----
 
-I've optimised the arm64 implementation of flush_tlb_page() on the basis that it
-only needs to target PAGE_SIZE translations, and is therefore different from
-flush_tlb_range(addr, PAGE_SIZE), which invalidates translations of any size
-that intersect the page sized region.
+BTW, please do not add these paragraphs to the patch description, this is
+not directly related to the code. It should be placed below the "---" line.
+
+Can you update the patch?
+
+>
+> Fixes: d24fa977eec5 ("tracing: fprobe: Fix to lock module while registering fprobe")
+> Link: https://lore.kernel.org/r/sashiko-outbox-253075@kernel.org
+> Signed-off-by: luna lite <nicolebarnes6102@outlook.com>
+> ---
+> If Chris Mason's proposed try_module_get_live() helper lands first, this
+> check can switch to try_module_get_live(mod). Verified on RISC-V QEMU
+> with KASAN and PROVE_LOCKING across 3 failing-module race iterations plus
+> pre-stress and post-stress live-module fprobe traces.
+
+Also, in the v3 (latest) patch [1], the API name is
+strong_try_module_get(). (please add this link for reference after "---"
+comment too, so that we can easily find the thread.)
+
+[1] https://lore.kernel.org/all/20261208005001.15208-1-mason@kernel.org/
+
+Thanks,
+
+>
+>  kernel/trace/fprobe.c | 2 +-
+>  1 file changed, 1 insertion(+), 1 deletion(-)
+>
+> diff --git a/kernel/trace/fprobe.c b/kernel/trace/fprobe.c
+> index 47d565a1e2..d07c5922ee 100644
+> --- a/kernel/trace/fprobe.c
+> +++ b/kernel/trace/fprobe.c
+> @@ -852,7 +852,7 @@ static int filter_match_callback(void *data, const char *name, unsigned long add
+>  	if (match->addrs) {
+>  		struct module *mod = __module_text_address(addr);
+>  
+> -		if (mod && !try_module_get(mod))
+> +		if (mod && (module_is_coming(mod) || !try_module_get(mod)))
+>  			return 0;
+>  
+>  		match->mods[match->index] = mod;
+>
+> base-commit: c7e6e95444f8ce006354c276220cbcf1948d086a
+>
+
+-- 
+Masami Hiramatsu (Google) <mhiramat@kernel.org>
