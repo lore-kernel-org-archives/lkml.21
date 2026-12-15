@@ -1,84 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.183
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344403;
-	b=gx9ZX7C8hN6x4E+pOtU2/61BotrkuTwrGZXtxaJ/xYAS6PYF4yEgemf61oydibyyzelN
-	 MreA35fCOgvfUKhu/t7nlle/9e5wBokkNfVgOLUtR32FR4yR31Zsra7WE3D1bAGN9GG+0
-	 DhBYfwxS1KcXj3XnRqKw0zG4jswd27crhpN4193/HpfJEWqDWzdfXS6g/v6+PnO2OrkBf
-	 Q4vWVYLuNrQ0UFc781g8CsdUM3s6qXa/yXSwQ034f5u0Im+oLx7OVH++w+hnBOtIjwS79
-	 r/Rc7bTuSOdSYHFPBnxEQ36gYX8OOo90LHyUPJ5IyXqMi/ppiH/oEitazz8ySLSdMSg==
+	t=1797344414;
+	b=hoE0ivDKa1z9v3W+JZmDW1gqQdPDJTX1Q2fFl8SWese3isr8Jc0v7QDXRLO/9T7uXeqZ
+	 v7vc2bELOBoM4s49o++KhMSQRnNe84PKhVdtmm8Inq/HqkBMKmE+Pdh6qfuON5QAo+uXF
+	 RYdCNHIq+Q4j3EvluQUXsQWxH5oJVzwRzPE2Dbs3tJQsxYGEDDPmu6r6Fpy+JHluottA7
+	 qqJpRhBig3QJJEceHwY673fpyWQvBwObI9vw8ye2iDcAhE++wCwUV/iBdjmdGfPryptdl
+	 Fu6hTE/ZrYB8jNCjk47k+GKgGxKxrbcGl7462gyP+rGVab0M93kGli6c4IXm2Ojkt2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344403;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=RdM6Dg9O1CKUELvlgdw11qIALIH5uik6G85J1bgacFs=;
-	b=dVHBUly7LS8lltfXnUFc3K1mvZ4yrnU8Vx8I+cC+QDSBYFvt+sXjM18H1Fei9kAnOBWW
-	 rhz0dGm+QCa6I1W8rEvpA61AnK9ugWdr6qSIxUBVWind92Nz1qKDDHlJEd8S6K/dRoMaK
-	 ONpjxY+6t/KX09U060ZcfX9X6k3Ta2507FAAZvCSnm/FQvWwcXb3cKkcvfH5F3XyI2tYP
-	 sSU6oEVAGEEiq7qgwx6xJYRtx7tjkXC8x9nh9Fe4oA07OujUpCXBcdQqwZgPEFiVEsTN1
-	 oDljs8BdBOQax0iZwQpY310IpQE5EN3DEm99WZGjmRksVTS8eFfk1n4lHcF7lIRtGtw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344414;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=vh9nv2wJYzh67oVUUp4lhGq2F4F7rNfXlLbscy+943U=;
+	b=4WQ86A7mEpxRPZqAtFW7YBT+dEQdiC/Jxlunzyivx/LK60g3ZstR17x07743QXvNEmfS
+	 BsB1LP+lEPjdKNpEM3s7qsAXbo/6TFtbYsb/4FKAQyFASBZ8a/gdI+dJ86F5NXfpQMMnP
+	 FL6lt0dtnaeOOZFFj5nFKZBAa5XutIolJUkOE5xlEepYgecOpje1gFqMiigh0W0qG9nVP
+	 sVM0UQQ3x4/45VqyjcGDfdFVTlEm41h72GsKdIJDYMDl5OxiXMMpLDHykZlU5fdP6pizL
+	 rvNGy/VbYBLtzqEDlo1nXS44SdVwJE80pBGUtuFJtjRFok2rOQpuEIN9MN9jPHK7RHg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GnGkP8Gs;
-	arc=none smtp.remote-ip=91.218.175.183
-Received: from mta0.migadu.com (out-183.mta0.migadu.com [91.218.175.183])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGKbiGZy;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 023F3606A321
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:20:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 023F3606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20583606A31D;
+	Tue, 15 Dec 2026 14:20:13 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=GnGkP8Gs
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=bJKTtc7/A1UqNllbgMTROUjHKdQPfV/viLCJhz0tIho=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797344401; v=1; x=1797949201;
- b=GnGkP8GsgB/hn5ieBkM9IEqKr7w9+p5Ep1YzC4l9GlYGYukmuLzbHrUsqMC+7NGWDsdPVAKD
- TFkewylqFnZQMA2br35BHQ/NhsxlFRr4UEQ70d4vuDp2EIhL8uQVuSjBDL1zGSHcqScpGeTkUnB
- o4GX6CzWcgx6nqj8tU1vJCjY=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 177d5e03fedafa1f;
-	Tue, 15 Dec 2026 14:20:00 +0000
-X-Mizu-Trace-ID: 177d5e03fedafa1f
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: chenhuacai@kernel.org,
-	jpoimboe@kernel.org,
-	peterz@infradead.org,
-	jikos@kernel.org,
-	mbenes@suse.cz,
-	pmladek@suse.com,
-	joe.lawrence@redhat.com,
-	song@kernel.org
-Cc: kernel@xen0n.name,
-	puranjay@kernel.org,
-	rostedt@goodmis.org,
-	ardb@kernel.org,
-	nathan@kernel.org,
-	nick.desaulniers+lkml@gmail.com,
-	yangtiezhu@loongson.cn,
-	jiaxun.yang@flygoat.com,
-	wangrui@loongson.cn,
-	liukexin@kylinos.cn,
-	guodongtai@kylinos.cn,
-	xry111@xry111.site,
-	wangyuli@aosc.io,
-	loongarch@lists.linux.dev,
-	live-patching@vger.kernel.org,
-	llvm@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 03/19] objtool/klp: Add LoongArch jump opcode bytes support
-Date: Tue, 15 Dec 2026 06:19:00 -0800
-Message-ID: <20261215141916.16384-4-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215141916.16384-1-dongtai.guo@linux.dev>
-References: <20261215141916.16384-1-dongtai.guo@linux.dev>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fGKbiGZy
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE1841F00936;
+	Tue, 15 Dec 2026 14:20:12 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797344413;
+	bh=vh9nv2wJYzh67oVUUp4lhGq2F4F7rNfXlLbscy+943U=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=fGKbiGZycy8N31nSeX5bccNc5OqtifVjvGdNxnQdGeSYB5uByN0Xli7opxPj8z5Rp
+	 +pdLj/wFhPfSRjUrUT8jgBMmSgQBwM0VjYPRgMuJriuXfdjl4XAMmbb6wAmFob4yML
+	 eFAOsw2La4KjnHiZCPzs4+hkvTK3Q0s75Sd6FrXVZADTkteQ1j50lTBbGDm/fr41Bo
+	 ubjnrGnSxCIeAu+hT9tvnq+6d5A8ZLEsT/w2W5JhihA47fWKu4DvK5zDg3jnReB9lw
+	 e8dLJcI24GUQVyyralNB2Et+gw9jpIjjj4g5BL57D355M3XIWP2MlpZIfNOdfT+5sc
+	 +GNA+2DI0bJkg==
+Message-ID: <cb69c56e-552c-4318-8be9-ab00ad1e423d@kernel.org>
+Date: Tue, 15 Dec 2026 15:20:10 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,80 +51,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: Missing signoff in the mediatek tree
+To: Mark Brown <broonie@kernel.org>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>, linux-kernel@vger.kernel.org,
+ linux-next@vger.kernel.org
+References: <avw2yoxCfKfHK9Hv@sirena.org.uk>
+ <a7337b3d-2621-4c68-b165-904f7b88e4dd@kernel.org>
+ <4388067b-a139-4893-b5b6-e4604404d66e@sirena.org.uk>
+ <5cb58689-7317-4e8b-8b0f-66f10ef4ce7a@sirena.org.uk>
+ <a8c2b438-e07b-43e4-a215-8ba55e887f4f@sirena.org.uk>
+ <cf7b3009-34dc-479a-b959-d80488810746@sirena.org.uk>
+ <042ed13e-195e-4452-87a2-04f93ad5b10b@kernel.org>
+ <c6d364f5-c9da-4a48-a45b-9bb98e512b74@sirena.org.uk>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@kernel.org>
+Content-Language: en-US
+In-Reply-To: <c6d364f5-c9da-4a48-a45b-9bb98e512b74@sirena.org.uk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-From: George Guo <guodongtai@kylinos.cn>
+On 12/15/26 12:22, Mark Brown wrote:
+> On Tue, Dec 15, 2026 at 10:16:16AM +0100, AngeloGioacchino Del Regno wrote:
+>> On 12/14/26 20:25, Mark Brown wrote:
+> 
+>>> Still there.
+> 
+>> I remember sending a new pull request as soon as I saw your message about this.
+> 
+>> https://git.kernel.org/pub/scm/linux/kernel/git/mediatek/linux.git/log/?h=mtk-clk-for-v7.5-v2
+> 
+>> ...and Brian did pick it up: https://lore.kernel.org/all/axGV3Ed_D_VnzDbs@x1g10/
+> 
+>> Not sure what's going on here?
+> 
+> These commits are in the mediatek tree not the clock tree, have you
+> updated the mediatek tree?
 
-Implement arch_jump_opcode_bytes() for LoongArch so that klp checksums
-for jump/call instructions with non-relocated destination offsets are
-position-independent, mirroring the x86 and arm64 implementations.
+Wow. I just realized.
 
-Mask out the embedded branch offset while preserving the opcode and the
-register operands, which differ per instruction format:
+No, I didn't update the mediatek tree, so yes I'm now sure of what's going on here.
 
-  - B/BL (reg0i26):                  no regs -> 0xfc000000
-  - BEQZ/BNEZ/BCEQZ/BCNEZ (reg1i21): keep rj/cj -> 0xfc0003e0
-  - JIRL/BEQ/BNE/.../BGEU (reg2i16): keep rj/rd -> 0xfc0003ff
+And I also just realized that my brain is short circuiting, and that I should
+probably take some days off to rest a bit.
 
-Co-developed-by: Kexin Liu <liukexin@kylinos.cn>
-Signed-off-by: Kexin Liu <liukexin@kylinos.cn>
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
----
- tools/objtool/arch/loongarch/decode.c | 41 +++++++++++++++++++++++++++
- 1 file changed, 41 insertions(+)
+I'm extremely sorry about that; I just forcepushed the for-next branch on the
+mediatek tree, that will fix it.
 
-diff --git a/tools/objtool/arch/loongarch/decode.c b/tools/objtool/arch/loongarch/decode.c
-index 6cd288150f49..bde8c7f54a2f 100644
---- a/tools/objtool/arch/loongarch/decode.c
-+++ b/tools/objtool/arch/loongarch/decode.c
-@@ -427,6 +427,47 @@ unsigned long arch_jump_table_sym_offset(struct reloc *reloc, struct reloc *tabl
- 	}
- }
- 
-+size_t arch_jump_opcode_bytes(struct objtool_file *file, struct instruction *insn,
-+			      unsigned char *buf)
-+{
-+	union loongarch_instruction *code;
-+	u32 insn_word;
-+
-+	insn_word = le32toh(*(u32 *)(insn->sec->data->d_buf + insn->offset));
-+	code = (union loongarch_instruction *)&insn_word;
-+
-+	switch (code->reg0i26_format.opcode) {
-+	case b_op:
-+	case bl_op:
-+		/* reg0i26: 26-bit offset, no register operands */
-+		insn_word &= 0xfc000000;
-+		break;
-+	case beqz_op:
-+	case bnez_op:
-+	case bceqz_op:		/* == bcnez_op */
-+		/* reg1i21: keep opcode + rj/cj at bits[9:5] */
-+		insn_word &= 0xfc0003e0;
-+		break;
-+	case jirl_op:
-+	case beq_op:
-+	case bne_op:
-+	case blt_op:
-+	case bge_op:
-+	case bltu_op:
-+	case bgeu_op:
-+		/* reg2i16: keep opcode + rj/rd at bits[9:0] */
-+		insn_word &= 0xfc0003ff;
-+		break;
-+	default:
-+		break;
-+	}
-+
-+	insn_word = htole32(insn_word);
-+	memcpy(buf, &insn_word, sizeof(insn_word));
-+
-+	return LOONGARCH_INSN_SIZE;
-+}
-+
- #ifdef DISAS
- 
- int arch_disas_info_init(struct disassemble_info *dinfo)
--- 
-2.53.0
+To gitolite.kernel.org:pub/scm/linux/kernel/git/mediatek/linux
+  + 40df324735f1...50bd86fad1ac for-next -> for-next (forced update)
 
+Thanks,
+Angelo
