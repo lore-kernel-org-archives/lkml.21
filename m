@@ -1,53 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348689;
-	b=t4j+qogBvr871mkbAnZDjx48uDa2usgzUvuExVTNSYPUdR2bBjID9oLxZzjZ1MzI4pRx
-	 /KybgZneT1K/gGy6PufMZWi3Q1bXPHvQdX6K6Ijb0FWB9wkLANNT+OUM4pVNxLRFlKzR3
-	 3j3ibxnrtI+l7sajjtarOQdyu0GiaxM1SWBeOR5AFGsXcnL5NF7jXYEqYwCvLoPF17mj0
-	 TuJjz60D4wTONdAQibCy8u0O02Tp5SH3RlNJtvQ383qT19gU+q13BbpO0zU3ghN1oQaAN
-	 6347gXi7OagU4sFNHg5YMYOGYvTYahM//JialttTUihtJc6bJFmvYa7mvcL0V5afiNg==
+	t=1797348731;
+	b=awXyDpjSqc5isFK6/RkQcxT04XdudRni0IH6eW62E/TErPWlEFerwKqnFOUL/YtLqanp
+	 xvxx67h1xG8nyUnCvCmTI9B4D8QrMFGv7rlsrCGki9kFcFud2Pv+1DWU5nQc1fHZ3DalR
+	 3MkMjTfWWi1umVhOp/RXxbPoaspVzbGpHPbNIi7cMD1UNC0vncmNEPtK1fB2wOdobS/v0
+	 0m/ATekwSzovUG0iup1OG9+Jv04RHspk3+BffuWCGcLrkb/dve8HhaSO/QqcjJIvHDMO5
+	 3nA5P+fuofCRu/FoXh4dEj5N1K+HxmbIb11cHWi6cNmsmt29WJaksLWVg3cOAETT4+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348689;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=UI/IOZqT2WvoLepf1Wiyx8VFKe6no6+z0kUias/YToc=;
-	b=LSqTS8FYs/6GL1YOYdmnjHYL+s6vbu0fyZ+bS7WGtnEI2HevHEO/lRzGtPAlaNH4XXtU
-	 X8vEURaMVmtTTp18jnjkvmnYPhyeM+Q/hhhm7s58G19VsM//qZzE1uR0+EVseFeoIATbS
-	 U5lhaYnZN+ke38cGv7oQsvXELWyjuGsAZnWvfIoqSD6Ote89wUoiqaHkjFz4xDY/lL5/f
-	 S7Bc3h+gJkNVLMUtQV5L4ED1Pnqnuf6IayuIyr1ojR/Ocb5F+NqlJMJWBr4Q/YHfCOiOJ
-	 XdsjxqOu5aZm6RvVyUL/1u8TZxQgFytz08Iftwf5AbzWCQ7EglW/lTpnB7bGlM0fPbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348731;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=gAImMfukq7WjO+gggn6HXzXTdminz8SC3Od14B9tfvc=;
+	b=s0jtnsTG6yfikhrcZh54Amd+4D6H3FpbIuMLfd8mtz3VrBmRcHpqkkCGV6BqsPR9Di2r
+	 BwQWmgkKXfUWQK8M52Zy/lK7AbBiKjcKUf8hSjMGH/vtF2wFku4TJ6nN1MhQzwUJDFovB
+	 K3deLcCKCVXY6jBLRA8qSU6KSfisQVWTexkQpaKHLBILwjRrX8nszNvfm1gAYwfzadJH2
+	 EZfbubt3CVXVwL6HTjDmGK6l21HT//jXaEkR4Vox5OTCUM282vLg4bob7j8oqCon3i8Rw
+	 MIdEAZoTg7HVS7rfCbHq8KuWgEANzcDC6G0PYn0DO2SYnfqdiyOiPzKjcAYHnL4idDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YnJn/N18";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="L/OqXsdC";
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0B3D606A31D;
-	Tue, 15 Dec 2026 15:31:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ACF7B606A31D;
+	Tue, 15 Dec 2026 15:32:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YnJn/N18
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E73A01F01564;
-	Tue, 15 Dec 2026 15:31:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=L/OqXsdC
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEAA21F01564;
+	Tue, 15 Dec 2026 15:32:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797348688;
-	bh=UI/IOZqT2WvoLepf1Wiyx8VFKe6no6+z0kUias/YToc=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YnJn/N18HURqKFZQwMfuuSEQxBVRSdM5OuxjkYKJkswy+gQ00pkgYa4OZmiaYOirq
-	 nTXwqevBIhY/QU5ZHJJusUvZ8fRF/S1Q0MUQfV/g+qSWiwVofywLKxKFpSZM+eHWX0
-	 i9s/8bVVoyczFitBBvoB3c+30QbKW17R8vzLlk0fdnMci+2lx16fkLnWDx9L77Z80l
-	 Ag2aUtad6AHzSCGldxmXspauYkZ/YbZP+ZLGMx0ovC0cZwT0dmHA0rDhgfwg9prurf
-	 aKsA0KiNLnpzmLrqnj3EkkPpPDmIsCGns5+Lg/iB+S8pNvV83vB3T86y/64xcNVSUH
-	 zcqxeC3+vV7kA==
-Date: Tue, 15 Dec 2026 15:31:24 +0000
-From: Lee Jones <lee@kernel.org>
-To: Julian Braha <julianbraha@gmail.com>
-Cc: aaro.koskinen@iki.fi, andreas@kemnade.info, khilman@baylibre.com,
-	rogerq@kernel.org, tony@atomide.com, linux-kernel@vger.kernel.org,
-	mfd@lists.linux.dev, linux-omap@vger.kernel.org
-Subject: Re: [PATCH] mfd: remove unused tps65911 comparator driver
-Message-ID: <20261215153124.GA87716@kernel.org>
-References: <20261206230239.3574694-1-julianbraha@gmail.com>
+	s=k20260515; t=1797348731;
+	bh=gAImMfukq7WjO+gggn6HXzXTdminz8SC3Od14B9tfvc=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=L/OqXsdCwO35DL2V7nrVzRaNmZJqJArCTzN//UfwzJdoED/wYWYUQ6eutqFIC1kPa
+	 NmYMxa8gM1En8OvNelG4x9GDI3QEG/p9ZTXTF0bXK9CQObVDUclRH1N6gdga6+X6FA
+	 DiXIIs2GQXOv1KzpWFthpiXg1Y6QJ27iN4il0xt2WLJ6mIQNR/IFGq8OWjKtg/msj+
+	 9bjN6mmRfAsavd3OtvqC7zvrZYljJ2Z2eKaMMW2Bmu3CumUjBlwciiadTXqbsrAQ1H
+	 oUomysyRu9vY8zJb+qGS/SkYrEzivdQ2dbD8VFhO08pco4XEhErUdWWzoWJ3lbc5QE
+	 XhB2wW4JGxozg==
+Subject: Re: [PATCH net-next v9 1/3] dt-bindings: net: Add Cortina CS7542 MDIO
+ controller
+From: netdev-bot+sashiko@kernel.org
+To: filipp.dunsky@gmail.com
+Cc: davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+ pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
+ andrew@lunn.ch, hkallweit1@gmail.com, linux@armlinux.org.uk,
+ andrew+netdev@lunn.ch, willemb@google.com, netdev@vger.kernel.org,
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Tue, 15 Dec 2026 15:32:10 +0000
+Message-ID: <179734873034.3136.2886018986054571639@kernel.org>
+In-Reply-To: <20261211-b4-cs7542-mdio-v9-1-a51569316896@gmail.com>
+References: <20261211-b4-cs7542-mdio-v9-1-a51569316896@gmail.com>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,35 +65,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261206230239.3574694-1-julianbraha@gmail.com>
 
-On Sun, 06 Dec 2026, Julian Braha wrote:
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-> tps65911-comparator.c has been dead since it was merged in v3.0 with
-> commit 6851ad3ab346 ("TPS65911: Comparator: Add comparator driver").
-> 
-> In reviews to add the Kconfig and Makefile entries, it was expected that
-> its config option TPS65911_COMPARATOR would later be selected [1], but
-> this has never happened.
-> 
-> Let's remove this dead code.
-> 
-> Link: https://lore.kernel.org/all/BANLkTik7kNzrCs9yv2DxTZykWGLw_QDDnw@mail.gmail.com/ [1]
-> Signed-off-by: Julian Braha <julianbraha@gmail.com>
-> ---
->  drivers/mfd/Kconfig               |   3 -
->  drivers/mfd/Makefile              |   1 -
->  drivers/mfd/tps65910.c            |   9 --
->  drivers/mfd/tps65911-comparator.c | 175 ------------------------------
->  include/linux/mfd/tps65910.h      |   2 -
->  5 files changed, 190 deletions(-)
->  delete mode 100644 drivers/mfd/tps65911-comparator.c
+Low priority / nit picks for your consideration:
 
-We'll need some time for people to complain about this.
+- [Low] In the clock-frequency property of the new binding, the
+  description says the value must be nonzero ("Desired nonzero MDIO bus…
 
-I'll take this after the merge-window.
+--
+
+dt-bindings: net: Add Cortina CS7542 MDIO controller
+
+This adds a YAML binding for the Cortina CS7542 Clause 22 MDIO controller.
+The controller takes an APB clock that feeds a 16-bit MDC divider. The
+binding documents how the optional clock-frequency property works with the
+divider that firmware leaves set, and it disallows suppress-preamble.
+
+Link: https://lore.kernel.org/all/96af4cef-4028-4681-b7d1-f7874af9c272@lunn.ch/
+
+> diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml
+> new file mode 100644
+> index 0000000000000..bdf8941702563
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/net/cortina,cs7542-mdio.yaml
+
+[ ... ]
+
+> +  clocks:
+> +    maxItems: 1
+> +    description: APB input clock
+> +
+> +  clock-frequency:
+> +    description:
+> +      Desired nonzero MDIO bus clock frequency in Hz. The lowest achievable
+> +      frequency depends on the APB clock and the 16-bit MDC divider. If
+> +      omitted, a nonzero divider configured by firmware is retained. If the
+> +      divider is zero, the default is the fastest rate at or below 2.5 MHz.
+
+[Severity: Low]
+The description says the value has to be nonzero, but nothing in the
+schema enforces that. Should this have a "minimum: 1"?
+
+The clock-frequency property in the referenced mdio.yaml only has a
+description and no range:
+
+Documentation/devicetree/bindings/net/mdio.yaml:
+  clock-frequency:
+    description:
+      Desired MDIO bus clock frequency in Hz. Values greater than IEEE 802.3
+      defined 2.5MHz should only be used when all devices on the bus support
+      the given clock speed.
+
+So a cortina,cs7542-mdio node with clock-frequency = <0> passes
+dt_binding_check, even though this binding's own text forbids it.
+writing-bindings.rst asks for device-specific constraints to be written
+in the schema, not only in the prose.
+
+The driver added later in the series rejects zero at runtime in
+cs75xx_mdio_probe():
+
+drivers/net/mdio/mdio-cs75xx.c:cs75xx_mdio_probe() {
+    ...
+	if (ret || !freq)
+		return dev_err_probe(dev, -EINVAL, "invalid MDC clock rate\n");
+    ...
+}
+
+That means there is no divide-by-zero. The bad value just shows up as a
+probe failure at boot, when it could have been caught at schema-check
+time.
+
+> +
+> +  suppress-preamble: false
+> +
+
+[ ... ]
 
 -- 
-Lee Jones
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-b4-cs7542-mdio-v9-0-a51569316896%40gmail.com
