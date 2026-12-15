@@ -1,100 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366328;
-	b=P4xKCi4CKm3OOvX+JZl6L6gryMIlZ6h4ufpLrraKh2Oma9HSkJe0bmcqTarAUWLFFAJo
-	 PFpPUkKkyH7ah0g/TPY9dIt6vDP9W0Zr4CrJKA/+XnIB4a6U4V7F/mPOpZSbWCMHDs7kC
-	 6Ww0nqQdgJ3dyfv1jczloKT1JaDFEHyKxoA3AICjKJRWwHGqXp5xKBPKFuT4aK9l5cDEI
-	 dU4gMI61SYT4i73Dh5mnQy/rHaS9wYSF5tH9RC2K7y/sWWI/aVVX9mFLYZs/EE7zDwDf7
-	 YBhA3LiRQ/bh1U4UPL8GtXcA4p//4lCIcbc0hwxVw6qixg6LEiyAAqP+NJrvZrxQmjQ==
+	t=1797366456;
+	b=uwhzUZGgnpsscn2c+pUK02LGzPzCw/ZJqEeG1GS9reHxJw4pCo6v/AqpENqdGL3/1db9
+	 Iaes7RQEY5V2gf4P1eR4hzTwi2XRoSK84TNCiXuFm+J9XAoGiMexsSnuHbRlgpw2Cge9I
+	 SLMCEFQX0WNVofLODu/2DuOSPZfxu86SBDPfV+HGrjqEPLByvOWLp+3zym6SwIlcoWRuA
+	 MPkRljgiim2Qrw0bl5SyM0ti5barH2mqw4E1Tf+dg7pWtTeJ2tlObTF+34T+31OCYq9A1
+	 zKNrykOQ4KP08k+01Uk/ygeRwod1+Xl68QvwJmtlQWc+JKzieoVQSzYsJzFz0NnpZyg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366328;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797366456;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
-	 MIME-Version:Content-Type;
-	bh=+4FZC/Hi6Bym0g/roDZzK9d7c3NriOHr2slyZ6Wjz4Y=;
-	b=qFKxykKgptJvz3pa/eJvuYLTtiVzVMCo+/tYYYPebv+g7z+LUdauxJZBsHdMpsTb2Vn8
-	 rLSf0nvYJk13+l74fLbPjoGWIH8s5OV7uh+bbnO20Ntv2J/EKHWh/wBiVRcVv7g/tPN9o
-	 q+tCsM4etbTR6ThgdG9LLaASYh7XjKhn7Y7ihR92zWdYOYJY0bFUdkiOFrN5tvpFnJn9s
-	 FCYkY8GmJfhqDo33B1vK3OKkZWdcmkRD7bOQDTImkXr74mZjvrElY/E5b8UscKa+ssyi2
-	 AYI+EVlB0AGfbI3Jp7LaLw4oq9PwK4kz8lvBliC/TNt15EylN5Ux9tfT/vQrKvS3UwQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=3nR7wisWLzYmS+jwl01BC1+1iceOm47NFwTZkLUrVsk=;
+	b=VfKeLN2S3iY2t2UyHHxkpN6hOxlnkwlyeb7FaGD7AYI1nk1baU4HuLGQqojYq+wsStAy
+	 DY5sS4ei0PIETwoc83GxSNSlNP7DLSokA3xILrnzC41VDVFYS0KW2eBA8FAZK3PDSmA+j
+	 QoTYmmFp04G0UV8wmJX1Mo5nSaq4EJanCeGF2P4zfWLTKiJVu5GL15Yl0v4/HypQ5qY8+
+	 8d6bAjM0jgvpSyZjV9/jFyk0WjgztLhcWWWjpez3UpdsLyRpH1FiepUShrHJhdA2GpoJH
+	 Ff7QCE2FxdBOwaszyyIKcObkkt2lpLxqOcIcqARcPniyl0BT311uuIsu/xBNXmwf+iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hctWXAuj;
-	arc=none smtp.remote-ip=74.125.82.54
-Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nd9uH2ce;
+	arc=none smtp.remote-ip=74.125.82.171
+Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C182B606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:25:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C182B606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE63C606A32E
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:27:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CE63C606A32E
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hctWXAuj
-Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so1341210c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:25:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nd9uH2ce
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-386d1859e1cso953239eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:27:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797366327; x=1797971127; darn=vger.kernel.org;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=+4FZC/Hi6Bym0g/roDZzK9d7c3NriOHr2slyZ6Wjz4Y=;
-        b=hctWXAuj8b4tKy6A43aAunPDBMrNmEjCW5cJPLsJW7K0Q8VAUh0eSVvt2HzF3nRRqr
-         +fKaIhoI4Ce+d80Vku5BMquZLXniTd0Fy8xJflHrwk67BH3h6pDLryLrGyCp20xwhVXU
-         +pHjpTCXM+FP1qBnpXoZ1mtpvFFmfy6TUnPp7Y14x1iT4NHxWLCTKdrWhw9Hg47M4ngR
-         nFOZlTCmetLGhCvXx2yHDC0JSngLXRfbOQcKR+rhicVY8Z33/AOm6hntJEWZywq5W1FI
-         5HRNT0niXCrTs2RuwyVPD1ZQlY4YEwvQQzFgsSI0T7bWXspeJ0fAr/+VBbjD8D4RjZjW
-         H0mw==
+        d=gmail.com; s=20260707; t=1797366455; x=1797971255; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=3nR7wisWLzYmS+jwl01BC1+1iceOm47NFwTZkLUrVsk=;
+        b=Nd9uH2ceqLCWU1JwpmXGza2zYP23qKv7UMawsK4q6oVcyF9Tod4oT1n6IrZ49R54lU
+         TBQPgGm/AMXgWsX9tD9YcOiNaQfXko6FsCrsKMPor9EP92Zm2KZ/3YZmIDYGt+uUtByJ
+         gfp59SkavtddAVgMdPCAy6/3VLPfvO+Cvi42P6ECuqOkDbtGoG5LXfqDTU3KP5MuD+p8
+         zBEBrauaIToGwi0392+fNbpKVhiFodcwkh2Uo8LDchZ/w3m00tL/nIiPMCf3Blper2Tz
+         EDiwpAbd1myf9WvO9l1BBWQP9D5VULew0QKJTeo2VEPRk8zO4j/CxRbjhbYHXrsQp51v
+         gxJg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797366327; x=1797971127;
-        h=content-type:mime-version:references:in-reply-to:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=+4FZC/Hi6Bym0g/roDZzK9d7c3NriOHr2slyZ6Wjz4Y=;
-        b=cFA5xB8dUC2YSVTpVTfykZXuzxq6+5kJMIg2Ao69YtbNH/6ZbovcYGByE8ArnNQPcZ
-         FtO4cizyo5SOJRWKPsOVb8v09iLeftjnk7q9PzfCCT/FLZUcLmJsWdBfYyukBLzi7InI
-         a7ILQzY5CI0Y4DcaH3Q67Mt+yM8A98/1RRMuHkG0p5vDnJSHmad4/p2wFmQiLWl34/Ud
-         K+FHKROp6UY4kRauf+wB0j5ZslmIrMA0//mXK2MIbgxnE0wYtrOgAmKYrLqleu0yXe4I
-         YpWapyipuKzxBlUV6h9TozdIIetpzgH8mCNn87V4FkMunu5jVvlezM4fE8e6UvyJd0dT
-         PrdQ==
-X-Forwarded-Encrypted: i=1; AL+hErE3DyQoFLVjtHsSDq2QIEv4ypdU2S8i4dqKrrq/9M+7AqfVJEfDCqInww1O36tua8O4od+hRwO8DkUPJG4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG1aEHQpfyjzWxWgEJQV6EhZ3SsZGkj3BeVPsq1de7/9w86Lbzs
-	tuFf87MBo3YEJwzSLbYYoMGVL2OGV6ww69W1hYSOdi/6bltg9STJU9Jc
-X-Gm-Gg: AZFdTZePSs8FPisTJpKvY9F6nL4RRvN68N1P4Kkm7r9YcH5o68W3snBL6VLI8KmfnA/
-	deJwD44suW8l0r0xk/8pvMNKDZ2t4ORe2uHi/wchzvOhBXwu1sXKEOloY3hPYwTn/bj8xxMJb+S
-	WY+QOEgSsxY0VXGGPI47PxOBQfnPK+L+iBJEHYLtihxebg6Jl2AQwAR3MlJ3lwRE5ZeJh3XBLYv
-	CL78DkiRk/KLgoyqkZuBj1SfKDm92xiUtp8jYjGBvztUk6h4YfsWIpbbAyCs4We7qDm4zLSc8lN
-	KScaU2EBxW2XC7Bu0/sdnRLKwVKJ7pw4q+WoEMETBxTJz5PY8P7B9Y2vioa7Mv0KopIrjCDDX7H
-	Bbz/l5GPx98mhWV2aWyR+/Xt9YbyEYiDxtg0dXztTDyHqo1UehZzVj09h4/+z3m9MXhJnxvNJw6
-	gQZjbPEAgsccspkwwqAXfaHPFmKZk3o7JJ0+/LlFVperDY4zeKqcFDGvrperbUhQbHoO65Kflde
-	8RKokfCcwaAOVkYnc/YV4D9DnuZqGcjm85jNteDaltVdcUDvjMEX36YJ1ioJQysj5t9opAKP8E8
-	dQQ14qU3BsAMajtLLCqV7QgimWtKcdQc367f3PdC1oOiqzbipySFFx9UR6fosw==
-X-Received: by 2002:a05:701a:ccd4:20b0:160:a80f:3ed2 with SMTP id a92af1059eb24-1b85bac923cmr563755c88.10.1797366326626;
-        Tue, 15 Dec 2026 12:25:26 -0800 (PST)
-Received: from strix.localnet ([197.250.59.173])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b78409a627sm6219684c88.1.2026.12.15.12.25.17
+        d=1e100.net; s=20260707; t=1797366455; x=1797971255;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3nR7wisWLzYmS+jwl01BC1+1iceOm47NFwTZkLUrVsk=;
+        b=D45G+H00/SK2nxeXnlKxVeebft5SNp770sMwB4nEKTN89zdEdCw3zVz3e630KGYAIA
+         PoC92jb9AOQ9jE5mab3ZrZaBUhdiieqtbuMJ4jdQXB3cyiIpDJ9XB25KBvT5mNbro820
+         +Ecx11eg2DMN6rsRO3LjW64ZMeGWcHFdYCyoacP7b9FWf71tDfcrCgL3t5Z7SoIsmpgF
+         WcHGWYIYHOtTt5rXmRB5jeI5FLuoUq7IP2IZlApH6W7832gJ014NCYVE2DGffob8l4Ns
+         L17vlfOEMtw1nDbQDMN04iOXFpV0LIkrV2acjigWSy6YgAG0LjCeSixL7f5Jlyr1wxVL
+         eqfQ==
+X-Forwarded-Encrypted: i=1; AL+hErEIMsBg8iWO3nFcphFdEwmCgSxhTicHZJ8hEwmChlUFLwb8pTSHrK9Q7guNFc4dF85/EyZ8XAu9CXtdyJQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8RsEphdcMpFyRzkbt4t11Cd7d6Dy+LABDUfRu48+6Cz1dZVHF
+	BWmMCaIIORwZztoOiIgEtoYMxT5/UHRG2nqmrmENsHbIJura4XA2+1+ufNiYOP2M
+X-Gm-Gg: AZFdTZfXh80HAk+xKgSJOhAdKl1zWTCcybfB4J+drRKr4TIDvGk+UIVmZ9xX/AftywL
+	EpnIKAA1SJzZQpT7ks3ki3sf+bybchLG7vLX7h6PnX5hQ0Had0w5xrPhW6uC/f9Lt21BRb0eZsu
+	rkDgkzxNr92uO4S3vxcZi1rLQcJ4otLWkktbDzKQSMezOsEKF5kQG7ShaUEDafSa25220M5I2LP
+	L0qoKALlKHbGTWJN6ZnRTgcuOse0MnP2HIMBv9VqirjeyofcdJ2VUBqh8NndeTUXuK2Pc2whoaP
+	52b+k+HehnrQhKwF+vSwKXT1ZJsY1dr/728KWBHiyLeVw1JRQAjqyBa9DhqcrJK4JZ1xjZ4H1rz
+	10jdtz4HkBNw7Sl1APC21jthQ/B2YoDJqIvsxELqYpfeI9rwK5a4cR2fhMlyVNMWdZljs/i4Jjg
+	YrDHvs8rcq/WMlWCDqpWjUHGUGThamkqEOJqVOULf2IWqmzb0ZMvnu1zPV5032W3CdJubLK5o9g
+	p5TbmbcyTvn7pnv+xcm628TtOAXZiH/8xnKwz1iW0oywqhxpXEutD5aCfoikzKG+NkuUU/lLbG4
+	3WxpkuE4Q346KIi1dGg6daOD1BdaeCUFDxFITJwxDFyX4NsRAIILPlyVRQ==
+X-Received: by 2002:a05:7300:220f:b0:386:9ff1:7f7d with SMTP id 5a478bee46e88-38a53f8d351mr891430eec.4.1797366454661;
+        Tue, 15 Dec 2026 12:27:34 -0800 (PST)
+Received: from cachybull ([2806:267:6409:13ca:7981:528e:5d0d:27ba])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419ffe03sm7395183eec.13.2026.12.15.12.27.33
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 12:25:25 -0800 (PST)
-From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
-To: Navid Ghahremani <ghahramani.navid@gmail.com>
-Cc: linux-arm-kernel@lists.infradead.org, arnd@arndb.de, krzk@kernel.org,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Subject:
- Re: [PATCH v2 04/24] dt-bindings: clock: Add ZTE ZX279128S CRM clock bindings
-Date: Tue, 15 Dec 2026 23:24:22 +0300
-Message-ID: <nR8UNBfyRruUre-ObY-mkw@gmail.com>
-In-Reply-To: <20261215160949.2137542-1-ghahramani.navid@gmail.com>
-References:
- <20261014072109.1759502-1-ghahramani.navid@gmail.com>
- <20261215081450.828949-1-ghahramani.navid@gmail.com>
- <20261215160949.2137542-1-ghahramani.navid@gmail.com>
+        Tue, 15 Dec 2026 12:27:34 -0800 (PST)
+From: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+To: Lee Jones <lee@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J . Wysocki" <rafael@kernel.org>,
+	Johan Hovold <johan@kernel.org>
+Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
+	Heikki Krogerus <heikki.krogerus@linux.intel.com>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Daniel Scally <djrscally@gmail.com>,
+	mfd@lists.linux.dev,
+	driver-core@lists.linux.dev,
+	linux-i2c@vger.kernel.org,
+	linux-acpi@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v3] mfd: core: Remove software node after unregistering platform device
+Date: Tue, 15 Dec 2026 12:27:13 -0800
+Message-ID: <20261215202713.162354-1-cesarcibrian.ai@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,85 +107,112 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; boundary="nextPart9rtjqH6vS06SYJTZRHoNLg";
- micalg="pgp-sha256"; protocol="application/pgp-signature"
+Content-Transfer-Encoding: 8bit
 
---nextPart9rtjqH6vS06SYJTZRHoNLg
-Content-Transfer-Encoding: 7Bit
-Content-Type: text/plain; charset="utf-8"; protected-headers="v1"
-From: Stefan =?UTF-8?B?RMO2c2luZ2Vy?= <stefandoesinger@gmail.com>
-To: Navid Ghahremani <ghahramani.navid@gmail.com>
-Date: Tue, 15 Dec 2026 23:24:22 +0300
-Message-ID: <nR8UNBfyRruUre-ObY-mkw@gmail.com>
-In-Reply-To: <20261215160949.2137542-1-ghahramani.navid@gmail.com>
-MIME-Version: 1.0
+mfd_add_device() attaches cell->swnode before calling
+platform_device_add(), but mfd_remove_devices_fn() calls
+device_remove_software_node() before platform_device_unregister().
 
-Hi,
+If the child driver propagates dev_fwnode() to a sub-device (for
+example, i2c-designware sharing its fwnode with the i2c_adapter
+device on Intel LPSS), removing the software node first clears
+fwnode->secondary while the sub-device is still registered. When
+platform_device_unregister() subsequently tears down the child,
+software_node_notify_remove() sees dev_to_swnode() == NULL on the
+sub-device and skips cleanup, leaking a swnode reference and
+leaving a stale sysfs symlink that triggers a warning on rebind:
 
-Am Dienstag, 15. Dezember 2026, 19:09:49 Ostafrikanische Zeit schrieb Navid 
-Ghahremani:
+sysfs: cannot create duplicate filename '/kernel/software_nodes/node0/i2c-0'
 
-> For v3 I have a small patch for the shared code in drivers/clk/zte. It
-> adds a gate type for work clocks that names the register clock gate of
-> the same device. The register clock stays on while the work clock is
-> used, and when neither has a user any more, both bits are cleared in
-> one write. I tested it on timer2: turning off the register clock first,
-> which locked up the board before, worked 200 times in a row. Your
-> zx297520v3 tables do not use it and their gates behave as before.
+Move device_remove_software_node() after platform_device_unregister()
+so the secondary software node link stays intact until the child
+driver and any sub-devices have been torn down, while still detaching
+cell->swnode synchronously before mfd_remove_devices() returns rather
+than deferring to platform_device_release().
 
-I think there is a nicer way: Use CLK_IGNORE_UNUSED or CLK_IS_CRITICAL for now 
-and let a driver for the timer handle it later. Two questions / ideas first:
+With DEV_FLAG_SWNODE_ADDED, set_primary_fwnode(dev, NULL) called from
+acpi_unbind_one() moves the secondary node attached by this device
+onto dev->fwnode and clears the shared fn->secondary, so the
+subsequent device_remove_software_node() drops the reference taken in
+mfd_add_device(). Without ACPI, dev->fwnode is not detached on unbind,
+so device_remove_software_node() clears the secondary node directly.
 
-1) Is the timer running when you turn off pclk? If it is, it might try to 
-raise an interrupt with pclk off, and that might cause the crash
+Fixes: 42e59982917a ("mfd: core: Add support for software nodes")
+Signed-off-by: Cesar Cibrian <cesarcibrian.ai@gmail.com>
+Reviewed-by: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+---
+Note on dependency and merge path:
+This change strictly depends on "driver core: swnode: only release
+owned secondary software nodes" from Dmitry Torokhov's series [1];
+without it, reordering leaves a shared ACPI primary node with a
+dangling fn->secondary (use-after-free on rebind). Danilo offered to
+take this patch through the driver-core tree on top of Dmitry's series
+if Lee is fine with providing an Acked-by [2].
 
-2) Could another part of the board be using the timer? On zx297520v3 that 
-would be some firmware running on the M0 or ZSP. On your board maybe the 
-Ethernet hardware/firmware accesses the timer?
+Changes in v3:
+- Moved the dependency note out of the commit message to below '---'
+  as requested by Andy and Lee.
+- Collected Reviewed-by tags from Andy Shevchenko and Bartosz
+  Golaszewski.
 
-3) Does the proprietary timer potentially feed the cortex-a9-global-timer or 
-cortex-a9-twd-timer? If you turn off that proprietary timer, does the Linux 
-time still increase? I don't expect a cross-link between the proprietary and 
-architected timer, but it is worth a check
+Changes in v2:
+- Rebased on top of Dmitry Torokhov's series "driver core: swnode: fix
+  release with shared primary fwnode" [1], which tracks secondary
+  software node ownership via DEV_FLAG_SWNODE_ADDED and handles
+  detaching shared primary fwnodes automatically in set_primary_fwnode().
+- Dropped the shared_fwnode / set_secondary_fwnode(dev->parent, NULL)
+  workaround from v1, which leaked cell->swnode on non-ACPI shared
+  primary fwnodes.
+- Documented why the reorder is safe with DEV_FLAG_SWNODE_ADDED in the
+  commit message and added an inline comment in mfd_remove_devices_fn().
+- Tested on Lenovo IdeaPad Slim 5 16IRL8 (Intel LPSS / i2c-designware,
+  ELAN06FA:00 touchpad: 10 intel-lpss + 3 i2c_designware unbind/bind
+  cycles) and KUnit (platform-device-swnode, property-entry,
+  software-node-links).
 
-So my proposal is this: Mark the pclks with CLK_IGNORE_UNUSED or 
-CLK_IS_CRITICAL for now to prevent them from being turned off. Later, add a 
-driver for the timer that consumes the clock and turns them off in the right 
-order on probe and turns them on and off on timer start and stop. I suspect 
-your watchdog(s) will need similar handling.
+v2: https://lore.kernel.org/r/20261206005755.27703-1-cesarcibrian.ai@gmail.com
+v1: https://lore.kernel.org/r/20261204181605.22364-1-cesarcibrian.ai@gmail.com
+[1] https://lore.kernel.org/r/20261202-swnode-shared-primary-fix-v1-0-7ff23caaa1ed@gmail.com
+[2] https://lore.kernel.org/r/DND6CYGDKSSC.1ZXTPX17DK3GF@kernel.org
 
-If however other devices have a similar wclk-then-pclk dependency, making the 
-clk driver itself know about this restriction is certainly an option.
+ drivers/mfd/mfd-core.c | 11 ++++++++---
+ 1 file changed, 8 insertions(+), 3 deletions(-)
 
-I am not aware of similar interactions on zx297520v3. There are some devices 
-where register access will stall when pclk is off - e.g. if the sram clock is 
-off, attempting to access the sram mmio region will cause the board to crash. 
-But that's something the sram driver knows how to handle.
+diff --git a/drivers/mfd/mfd-core.c b/drivers/mfd/mfd-core.c
+index 16ad4fd26..c425efce7 100644
+--- a/drivers/mfd/mfd-core.c
++++ b/drivers/mfd/mfd-core.c
+@@ -368,9 +368,6 @@ static int mfd_remove_devices_fn(struct device *dev, void *data)
+ 	if (level && cell->level > *level)
+ 		return 0;
+ 
+-	if (cell->swnode)
+-		device_remove_software_node(&pdev->dev);
+-
+ 	scoped_guard(mutex, &mfd_of_node_mutex) {
+ 		list_for_each_entry_safe(of_entry, tmp, &mfd_of_node_list, list)
+ 			if (of_entry->dev == &pdev->dev) {
+@@ -383,6 +380,14 @@ static int mfd_remove_devices_fn(struct device *dev, void *data)
+ 					       cell->num_parent_supplies);
+ 
+ 	platform_device_unregister(pdev);
++
++	/*
++	 * Sub-devices may share our fwnode; drop the software node only after
++	 * they are gone (device_for_each_child_reverse() holds a ref on dev).
++	 */
++	if (cell->swnode)
++		device_remove_software_node(&pdev->dev);
++
+ 	return 0;
+ }
+ 
 
---nextPart9rtjqH6vS06SYJTZRHoNLg
-Content-Type: application/pgp-signature; name="signature.asc"
-Content-Description: This is a digitally signed message part.
-Content-Transfer-Encoding: 7Bit
-
------BEGIN PGP SIGNATURE-----
-
-iQJPBAABCAA5FiEEQxb0tqoFWyeVMl1sPRO8yFRPGiIFAmshofYbFIAAAAAABAAO
-bWFudTIsMi41KzEuMTIsMiwyAAoJED0TvMhUTxoi4QsP/iaVP7rmuClOy3TeUIPc
-LBd72kjXCcdx4g8kL7kOx7mctoTYV4YMyL86g+YMd+OBMtKtV9QsXHQ77KqsGuJE
-DItp4F31Ox6+eckTx0VzuikVPoGNAD4jaV00Xh5YmFiSZt0b172qjR2vUE8MPrJz
-Y7niteeV+stBoaifia79+b3yZ52A836sLyzweN5cCQxnxL0lvwaLWgwJgSI0Wdcx
-DtU505TyOmGtMvagxQhTZFY+epsYvpagYIsXE+uQy5hjHGwtiN9TI1TD4Fxs2YKC
-MlBgS7Lw4YhBJk8pvFpjYqGU7YTpRjRnpzIHK17V/o+El/cimZxOIbEGtxl0mT2q
-Rr6ZnhH22oDW34sxBUj9PLveDoApQ+ZHEnQm5X+xLisrwc72np6pClujWF3D/6Uy
-D1ICYZAkfqzWUkxtiSGcECtWMroAO3kp1MXxpuIstHoj/vPd91TybHtLM/s/CZzj
-BvGiCA2B6pq5gJTPkQoTMrtB3xVqZlD3WrYqkWgNIeTMM10dscTglSym4YTLf4NH
-21/nRcdNNgcg2nh1aW8zTcZpqgtwGtKnHGu2sDJUscm2mN/6iL2PebqSP6p8fwdd
-iHvtbGSvUT1M+2g5HYTwiMtNw17Bi5ljao+y9YbRlPRmQkqnDe/urACi8O22+zZz
-9rtfiKXCAXxnGwfGOh+/eb1C
-=S+Du
------END PGP SIGNATURE-----
-
---nextPart9rtjqH6vS06SYJTZRHoNLg--
-
-
+base-commit: 253f86660c1f882fbf554db5eaa34bc5d66dc7e8
+prerequisite-patch-id: ed0efd312ca226c19c3c6916586712f824a1b169
+prerequisite-patch-id: 81bc64d09d9fff08f990ad2644078b100f3ee30d
+prerequisite-patch-id: 411121a99a0e343557184b4b20615ca0b5ceab02
+-- 
+2.56.1
 
