@@ -1,68 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797309664;
-	b=Hjbkqgca3a3OTbz4WFF2R7B7/pcpUDyparU7jUlGYRpiFaO6qL1JfoDC7eNA2pQ5T9PM
-	 VluVoziViiaO/9jVqCfKyBukxrQDORwV0vaOrtS292mSzrYlSLTy32Yd/bnie51bUKt1O
-	 dBH4/bBu19eesfjm/ljCzYK39JLlb3/d82f8uoxlNkPxXkci+K+qhhRl2mxChn2BWJ1wh
-	 Ftu6XHillAhZhD/+b9Xr+V+QrGz8XLC4L6G2YJlg+taPHQdhDs+c67a/lMq0gafJy5e24
-	 aoD7y4GKwQBZCdD7hI+xXEraNunvrG0O+D5ZerF16q3W00frahvhFmquVxAhFhrwzqA==
+	t=1797309816;
+	b=cMoIB5tXsSeWL0XCDy/e6zGqlHo3zBuxZnyZz19bsBBIFPBmP0Nrm2sJFMe9r9R0IK05
+	 Ec8gS1mO/7mj/dHZ5nC20sLu8splOpbPvmjPb4mu3DojbwfSrkxm/vNI7e/TMgduZOM8e
+	 umWFE8MWrO4wc6G2SGoq07UxX07EP5z4fTtaOEi5RAGq+SnOm93cuHVahm8aXUS5XTA4e
+	 7EwHnhpe7uXGvwp0a1JvwjVZYPqQYmIQkxaAixXHgYAJoHS193WeMZqXeUsCCf+kVzLsK
+	 GkDq19lBIsM3BNZmBXUF+3TKSTDtPer7exCW+OazsBOT99K4Ko7KoTC9CRhhs+nzOoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797309664;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=luZP97OjilzG6eAv31owiys4W3R1iFNRXDy8jEI8FSs=;
-	b=zB4xcIsFIlsmqV/9yjrBggytw3Oa2cfDDI2alNIez0whx7fh6kDS4S49iYU5vUUwO8+o
-	 tMZdeNkBmU782QDVwq0VOm9A+ga3DrZJK40JKa4C/rqHi0hpBNF66BJBr65uZj35kewEx
-	 vxKpWMRPbN54DBIkMHWV8nDCeX+/OtCWWP4UXIedazcpf4+gJtasfGJJ+hP402v1KX12I
-	 niEwgp3JQ24Ym/gfUgKwrasscOJ2xVOtO21bnjTEe8hzuiI2KOUWYFpdow4QvIciIX+0R
-	 kgMaoiboAhytIXhv3THVrJiwvFTAlWXLOTRz3oqr0f8f66XKvqrYy8ZRh4U4TW0ugeA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797309816;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=JtYc9gnHJAprnQF2mppMWbGX0FozhH3gQ+oCfNCS8Lg=;
+	b=LlcKGJv305LZRoym9T598526oM4rRspjsp7esEBc43pClHFRLakyvOncTZ6MHYzQPjR7
+	 /4wv6D86kYOTIciI2uNm8hXLmMepIN35ctTGgDpx7OcFs4UHneIevz/9Zi42KU+QXFKH/
+	 mBbq1du6di6voau8IfZW7u/QAvdGj3f4zeG8MLQZnHRX2N2DtdeP+UZvT8c2vJ9XQ70yA
+	 Wse2r+BoVTuq8n7q8Of2nhPvQJl4KLKEGhL6ST5W1fRKF4BZvBFATILLr5EZZW5sx12+t
+	 lKSoIVsMskxMgDHsjuFolnfRUrPt1HUZOwahGLj/NeZc94k0NDKHfhN+ZMY82K/wm+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=JSdwjrxL;
-	arc=none smtp.remote-ip=111.22.67.151
-Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 60F14606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:41:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60F14606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gpcBNs7M;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 770B3606A31F;
+	Tue, 15 Dec 2026 04:43:36 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=JSdwjrxL
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=JSdwjrxLIBmqsEM9mAb520XTI0KYE9fzI6BbbxnYkEwplH9rM1lASJojPNP5N0ocqqXSYLKA56k4T
-	 +ODOOg8RiFF7p3puOa8nbqtm3AtTKBDzsVpS+IQCbcWQvqZzECI2vnHfN3oOvFQ45yRc9MaMXjt64R
-	 5dtAGw0JUeQmmB8k=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app06-12006 (RichMail) with SMTP id 2ee66b20c4c9297-cf5ca;
-	Tue, 15 Dec 2026 12:40:54 +0800 (CST)
-X-RM-TRANSID:2ee66b20c4c9297-cf5ca
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from localhost.localdomain (unknown[10.55.1.72])
-	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b20c4d39f0-49ec9;
-	Tue, 15 Dec 2026 12:40:54 +0800 (CST)
-X-RM-TRANSID:2ee76b20c4d39f0-49ec9
-From: tongzhiwei <tongzhiwei@cmss.chinamobile.com>
-To: Mikulas Patocka <mpatocka@redhat.com>
-Cc: tongzhiwei@cmss.chinamobile.com,
-	Dongsheng Yang <dongsheng.yang@linux.dev>,
-	Zheng Gu <cengku@gmail.com>,
-	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] dm-pcache: fix use-after-free of cache segments on teardown
-Date: Tue, 15 Dec 2026 12:38:28 +0800
-Message-ID: <20261215043831.1065-2-tongzhiwei@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.45.0.windows.1
-In-Reply-To: <267d1742-767a-fa5c-f6db-d27b8547d486@redhat.com>
-References: <20261127032934.484-1-tongzhiwei@cmss.chinamobile.com> <267d1742-767a-fa5c-f6db-d27b8547d486@redhat.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gpcBNs7M
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5F8CA1F00936;
+	Tue, 15 Dec 2026 04:43:35 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797309816;
+	bh=JtYc9gnHJAprnQF2mppMWbGX0FozhH3gQ+oCfNCS8Lg=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=gpcBNs7MX9Eh593tnUslw5qceTZ1HJO/MIXHw5hv47beQxshZm+ogqnLFhF6SVwes
+	 VGCsL1mOLWGZr/kYofzMB9K5hSGYXrOcpVkhFk7YLfSQ+txLw0Mfhlo4ov6AjCcz4I
+	 pBdnqzF84GskhFiFojaCB+XOVbYUz6Rp2do6KLWzsBrGVcKd6Mqbinkc7NhkVRORJo
+	 2IPtBHpDlfldNfr/B6a1V31S0mAS+2TcC87NtKQt2NleS0AhOCHIDH6rKyP8/pFAqF
+	 IoVPEqUAdIt6r8+33ug1PgoLkk9ilpAq2FDT1MXYyUTNoLWjMKANO3D5gKrIfoEQfh
+	 4ofpffpmC462w==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,20 +49,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 1/7] dt-bindings: arm: qcom-soc: add Seca to
+ Qualcomm SoC names
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Yadu M G <yadu.mg@oss.qualcomm.com>, 
+ linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261214-seca-base-dts-v3-1-b0409c8f564a@oss.qualcomm.com>
+References: <20261214-seca-base-dts-v3-0-b0409c8f564a@oss.qualcomm.com>
+ <20261214-seca-base-dts-v3-1-b0409c8f564a@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 05:43:32 +0100
+Message-Id: <179730981284.23258.5386867181573539900.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-Hi Mikulas,
+On 2026-12-14 15:29 +0100, Bartosz Golaszewski wrote:
+> From: Yadu M G <yadu.mg@oss.qualcomm.com>
+> 
+> Add the Qualcomm Seca SoC to the codename patterns, so that qcom,seca-*
+> compatibles are checked against the SoC naming convention.
+> 
+> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
+> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+> ---
+>  Documentation/devicetree/bindings/arm/qcom-soc.yaml | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
 
-Thank you for the review and the cleanup.
-I duplicated the static function to avoid widening
-what cache.c exports, but I agree with your version.
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
-One minor request (feel free to disregard it if it is too late):
-could you drop the "NOTE: this fix is found by LLM but reviewed by
-human." line from the commit message?  That kind of note belongs
-below the '---' line rather than in the permanent message, and the
-LLM-claim is already on record in the list archive.
+Best regards,
+Krzysztof
 
-tongzhiwei
-
-
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
