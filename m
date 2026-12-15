@@ -1,101 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.63
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797356327;
-	b=DYVtnuDthCAKygcz/Q4DOUIXtCq4NuqdOVpbArUyAR+J6LQWl5gpysrNXqlmCCuatsgk
-	 9WWPfcaBIKzlxxk+mEgRRuHaD6S1hFDfnFMfdTqjdYXPMBaUIYQpmv8jsvtdfsKMsttc+
-	 Mhha0DVhatBPmAQOLrs40NyaCag1qudv8jjiujVAWU9UTJcUaSSWcis7n0A30p84YOEdT
-	 U3dh15CYItN37G4NRug4Vk9HFfe4V406Ma5R4pBexnkFtBh0819VQ+rZYPe5oA7cf7EBb
-	 0vfAn5UyGVNCmTKT71T3ZFXETMdo6AaJmupqX0POxo8DJH7ajn8cBtomWXBV2eK+kAg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356327;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-ID:References:In-Reply-To:To:CC:
-	 X-Mailer:X-Originating-IP:X-ClientProxiedBy:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=vLws65/ndl9+6k1mfAuRNzfWE7GflvozoUZMXmyrqHI=;
-	b=qiwD9xiGh28kEqg6PhlS932MlADnggmZnTMEI5bD/O0NJjxNRzHQBgw5mqPdglYqM9/T
-	 80ZWDUtI8TkuX/DFJSoT/z87/sv19P9wzMOIdT/b+o+Z2vbo2WTBvmzt7nQFLO2LN7Oie
-	 hcXmwu5n6mOpCV6d+t4L1yGc7UKsuS+YWrJ4rCbjUpSWfG8jDxpSYnTdanUvRb+IZeYsd
-	 EX5uSMssgmI6QZWO71yV0HutcTALMx3tEsUnJSXPm9sFbCW7/JE9QdAeNzu46xqAtKpzM
-	 pi8lKJtpmL9zSBphWri5Q3rKNDdF5vFQ2t+F8EKoc0Yp7gMARMQJMHSOQEY8JIajJoQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=foss.st.com;
-	spf=pass smtp.mailfrom=foss.st.com;
-	dkim=pass header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=dKPBOPth;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.63
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011063.outbound.protection.outlook.com [40.107.130.63])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797356341;
+	b=yw//tpdcoG+gvlMrSjrWO0MWCiQYdPvNi3FkINz3kYbYXRysNkVX5/9NTT3RaClC04K1
+	 x7W5+rISYRv8WfyeU63GkTdEkdI7J2nqbawWb6Ef3lf9vd5cgITwkDCqC/vDn4B8ipbFj
+	 Q0WiAd61j9eZoaHIYnXjvQnz9kEE2xPUtrNCd8x3ccxyrzAlglmfJqltna+5WiyNtDhz6
+	 NySbNkQOzq7ezx2Qq4n1tzTbNYDsSPwIenn89QLUHU4DKbucxSUv+/brqeNUHuhbFpZT2
+	 oDvWzuK0n00Rz0pmVY2PgoggKk+wrUKLWvz7BvBmZ0tPofEZp/mZm+4flJtpDLAJQBQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356341;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:User-Agent;
+	bh=dMIqxuj0aD3Uwixf1bUF9trkzaFgkVIxYrpD26bGTHc=;
+	b=2H8tc7w8nCkOH0/0hDQKdrA2PNyO3/Wn8LYtIRX0n7pUXphxu9flTRye8fGsTdyNxurH
+	 sEAzdbbL2y2ymaNCneayU/OB9Jdp58IPQ/gqtB8NCKuxr7TZcAKh03O02+rk0sKn86+Y8
+	 Q1zWXcfEh0A+XqwZW1Wn0ji6yUmdwd2TTPE0ooW+r5YqncJR+sNVTm7e3Lh9CJ7+5fACn
+	 pjUoCaemv//6r65e4NlAmNE9TT23e32CEZRsvAdw0rSrdFdMczyKa+NVV/SkOG7QcgdLO
+	 6fSOo5SlvbcwC0oY/scbCClxZIIBU2067JgJELwu/PazRPZLvIO5u67F1qmJFJpf0CA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DImIRTP+;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E1F20606A6BC;
-	Tue, 15 Dec 2026 17:38:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E1F20606A6BC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=foss.st.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=foss.st.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 762DB60A261A
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:38:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 762DB60A261A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=foss.st.com header.i=@foss.st.com header.a=rsa-sha256 header.s=selector2 header.b=dKPBOPth
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=sOCkkoDtqfd57zhd/A9ypfSG8srugrGbRfvjxvTEOlHFC+dqeGXVe+kdCU5QM1GjRU4Kb+2rxrr3LM4LQcTDb8qdOJyQ8/AfZOtDUXn6ks3LpB5vi1Fim1cDxaVJ1RUqhUHTcFboTSBk6QLn442GjXoz1lfIa5NJqca8OY161ZbsImPjVZDck/fAOEDuM+aI7GUH2/ndPoi5GIKfh3qqQ89zoGb5BsQNkEWxwUbizv9yTSMu1qAlSkD5QN8h01vJ8OFTDEfjiDqxZ9mcEo1wEhGaGqVLphKb1tZwMQQjlGFaC+a23tczi1EZkSLA+NjuDdmk8HNVTPkeVoAS6rSQJA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=vLws65/ndl9+6k1mfAuRNzfWE7GflvozoUZMXmyrqHI=;
- b=VVeSjQE90Wo6L9oEGUrh60SIUt9MA0iD/OQvuOV+xK/SSZYAIFVrABS/NTBxPVZiiOIUOEYjhzezHk9QvLWpDQtMConbsE5EA3T7xMvyMqil1TBdYCLciVq7vyMBShGrlmnyjD9/p1yGsXyeZ5unrSTRwpMZUXxSHmZFa4qVZG8jky2okhj+vjyTFERBqyheBEH/8V8J0q4N9Dk7VgSDD8PlBNqRN0UG3qXhFmzztdbigrSOI0LvUbRTqsf3nQY0OoFZBUrK/QAGGiBVkaqq7wjZ3z/Wy36hNKxjJRsHlBb/K8CfFI8nIFPYsryXEove6CPNYGGw5GVedCEIrDUCwg==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=fail (sender ip is
- 164.130.1.60) smtp.rcpttodomain=kernel.org smtp.mailfrom=foss.st.com;
- dmarc=fail (p=none sp=none pct=100) action=none header.from=foss.st.com;
- dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=foss.st.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=vLws65/ndl9+6k1mfAuRNzfWE7GflvozoUZMXmyrqHI=;
- b=dKPBOPth9f4qxns8eWOeLuk/oSD5pDhVwijYhUH+A9kV4wmqdUofJRI6pB03eVOjvWSNjKS0TIBXC/zU+UAXJePHj3UEIkVjp1WKJEn8TZ6c+t9uI0/V740bAH8CS0A1kKMxdW0HY3jg6YJpQbSDR0d3HS0Od9wfOqgmRnMOq6FT88vrAY9izV2azDRt4xwjss/E/xWzuqliLUbGPNGYZVOC/UdPNfTwT0rn1zrPQMKAAaXWlfohaJt8arv1vFWl8fAuzl8jWNiblwvFW26vg7KQT61Qou5tnqmpK/rTv2iTL5XfZUBoVyzmJvFBm4u5eptcUnnMOeBXlfZkdV6nEA==
-Received: from DU2PR04CA0224.eurprd04.prod.outlook.com (2603:10a6:10:2b1::19)
- by GVXPR10MB5863.EURPRD10.PROD.OUTLOOK.COM (2603:10a6:150:7::9) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.5; Tue, 15 Dec
- 2026 17:38:36 +0000
-Received: from DU2PEPF00028CFF.eurprd03.prod.outlook.com
- (2603:10a6:10:2b1:cafe::61) by DU2PR04CA0224.outlook.office365.com
- (2603:10a6:10:2b1::19) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Tue,
- 15 Dec 2026 17:38:35 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=fail (sender IP
- is 164.130.1.60) smtp.mailfrom=foss.st.com; dkim=none (message not signed)
- header.d=none;dmarc=fail action=none header.from=foss.st.com;
-Received-SPF: Fail (protection.outlook.com: domain of foss.st.com does not
- designate 164.130.1.60 as permitted sender) receiver=protection.outlook.com;
- client-ip=164.130.1.60; helo=smtpO365.st.com;
-Received: from smtpO365.st.com (164.130.1.60) by
- DU2PEPF00028CFF.mail.protection.outlook.com (10.167.242.183) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.709.6 via Frontend Transport; Tue, 15 Dec 2026 17:38:35 +0000
-Received: from STKDAG1NODE2.st.com (10.75.128.133) by smtpO365.st.com
- (10.250.44.72) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
- 2026 18:40:08 +0100
-Received: from localhost (10.252.17.104) by STKDAG1NODE2.st.com
- (10.75.128.133) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Tue, 15 Dec
- 2026 18:38:34 +0100
-From: Olivier Moysan <olivier.moysan@foss.st.com>
-Date: Tue, 15 Dec 2026 18:38:14 +0100
-Subject: [PATCH v3 09/12] iio: adc: stm32-mdf: add external timer trigger
- support
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DImIRTP+
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797356340; x=1828892340;
+  h=date:from:to:cc:subject:message-id;
+  bh=dMIqxuj0aD3Uwixf1bUF9trkzaFgkVIxYrpD26bGTHc=;
+  b=DImIRTP+qpi72+lE7pxwVEwh0LmbVBzh6d8rj6bixt0C9OruOqIi8Fd3
+   T6KWF/AnQMV+MdvPhaaplHGN9lUKRxyb5ZV5WqLeH8X9WYBS7kaZvjQRw
+   L9xNZ+o5WbWsPSQtjGXDsGiWwvd2TXiV+WO1FS+6mDeFNuor4sGwKPvMU
+   5/k+vFjfkClNiOnpLK3WDkuJY4Ge1MzC0lYXIKH/cFQ6a+/d6setbWpLk
+   jRgVTY3mDOOS76C/3Yjg8XJvlKzyJ01vjeM0Z3PvAQMYmZEWcWZutSb7l
+   bcptFBI0ru2IgQc3Y20a9xomui0V6J0//q4zc2DlsDM8M/eegLm38syfZ
+   g==;
+X-CSE-ConnectionGUID: ism4GgQ/SReeaM6h6t6omA==
+X-CSE-MsgGUID: 2K02gsYVQ/GzirRXt348Rg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6355390"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6355390"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 09:38:59 -0800
+X-CSE-ConnectionGUID: r2Ws44I6StOmQfn2U0lyiw==
+X-CSE-MsgGUID: R15wTbenQyegFLt0Mh4P1A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="17556449"
+Received: from igk-lkp-server01.igk.intel.com (HELO 3f013592f993) ([10.211.93.152])
+  by fmviesa006.fm.intel.com with ESMTP; 15 Dec 2026 09:38:58 -0800
+Received: from kbuild by 3f013592f993 with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdWUJ-000000003Mj-0e13;
+	Tue, 15 Dec 2026 17:38:55 +0000
+Date: Tue, 15 Dec 2026 18:38:36 +0100
+From: kernel test robot <lkp@intel.com>
+To: Keith Busch <kbusch@kernel.org>
+Cc: oe-kbuild-all@lists.linux.dev, linux-kernel@vger.kernel.org,
+ x86@kernel.org, Thomas Gleixner <tglx@kernel.org>
+Subject: [tip:irq/msi 2/6] ERROR: modpost: vmlinux: local symbol
+ 'disable_irq_noflush' was exported
+Message-ID: <20261215183127.63T04MIX-lkp@intel.com>
+User-Agent: s-nail v14.9.25
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,309 +80,223 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261215-upstream_mdf_v2-v3-9-62589170d6fd@foss.st.com>
-References: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
-In-Reply-To: <20261215-upstream_mdf_v2-v3-0-62589170d6fd@foss.st.com>
-To: Olivier Moysan <olivier.moysan@foss.st.com>, Jonathan Cameron
-	<jic23@kernel.org>, David Lechner <dlechner@baylibre.com>,
-	=?utf-8?q?Nuno_S=C3=A1?= <nuno.sa@analog.com>, Andy Shevchenko
-	<andy@kernel.org>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
-	<krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Maxime Coquelin
-	<mcoquelin.stm32@gmail.com>, Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>, Philipp Zabel
-	<p.zabel@pengutronix.de>, Sumit Semwal <sumit.semwal@linaro.org>,
-	=?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, Philipp Stanner
-	<phasta@kernel.org>, Arnaud Pouliquen <arnaud.pouliquen@foss.st.com>, "Liam
- Girdwood" <lgirdwood@gmail.com>, Mark Brown <broonie@kernel.org>, "Jaroslav
- Kysela" <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>
-CC: <linux-iio@vger.kernel.org>, <linux-stm32@st-md-mailman.stormreply.com>,
-	<devicetree@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
-	<linux-kernel@vger.kernel.org>, <linux-clk@vger.kernel.org>,
-	<linux-media@vger.kernel.org>, <dri-devel@lists.freedesktop.org>,
-	<linaro-mm-sig@lists.linaro.org>, <linux-sound@vger.kernel.org>
-X-Mailer: b4 0.16.0
-X-ClientProxiedBy: STKCAS1NODE1.st.com (10.75.128.134) To STKDAG1NODE2.st.com
- (10.75.128.133)
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DU2PEPF00028CFF:EE_|GVXPR10MB5863:EE_
-X-MS-Office365-Filtering-Correlation-Id: f525790e-6918-47b7-067b-08df5ad23efc
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|82310400026|376014|7416014|36860700016|1800799024|11063799006|6133799003|261009223027099003|921020|22082099003|18002099003|56012099006|261028144727099003|261022105027099003|261021123027099003|261102123227099003|261021121427099003|261026140227099003|261022075727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	TIdg303pT4WScwxXFeq2haXzv1TH9yk+U+p+no6wPP/D9SrcNBmWCHG1/WFDK27Wov+hwyRJPVb0+ncgZ5Sv4szIJPQbir64UJjWuMIgN8tZ7Gm4AcQv6rTPFdV3WSso1OPoVL0jFV1+x/wUQazX7yqyb1JxNrTsr27x2Dzne8czQh7qPGmmzwVJx+xAIQ+xPCq410RSqRPwiLViVNsBunZjq0eHjMrwct33Js4Ag3RnWGlvwzL5nw4e8MwW1TqGhdfiXvtS52VNyluF2diyOGCmM52cG2IXSoKI8OhkCIFHFghgJTdp+N7RfQRw6OasJ/i8WrTauBCr2vQETNMypzHEJtO3XWhe5R0ytg8wk/vwKeBuNF8Htv+npt0j8ELmQmUOH2Cg6hVc52m0jtgOX3hD5dm1ZobTVoGcogP5kl8tiSEi6onpHArPkLXm7/d7uRJPC6JUiJ7txtt/gypP8Mm732sBJnQfj+EcYggwlr7kxbkvbwBgMtdZXbWGfDivyjPsyk9QEs3VBgyfDLHp8z/awf7jmwp8FfIMSz+CUkUDEJVXOMWYFJaEf2lJ2iT1sqsPSwhR+JbI5eVcyVBb3G7YdmqqdaQFzjAbqSqEkV1TjyMlxQNMyYxBygN8IUbEkM0iUuJQmn5oTecVrAkZzL2wi6SAkJMBNbQBjM/C3rxtYG5rUKhpoEkUbDw94q/KlrEsCUvK79sJaSV4FNL93M9K5nJHZ9//uT+r0cRYcaMqvULx8N4YP49d1XsayPzI
-X-Forefront-Antispam-Report:
-	CIP:164.130.1.60;CTRY:IT;LANG:en;SCL:1;SRV:;IPV:CAL;SFV:NSPM;H:smtpO365.st.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(23010399003)(82310400026)(376014)(7416014)(36860700016)(1800799024)(11063799006)(6133799003)(261009223027099003)(921020)(22082099003)(18002099003)(56012099006)(261028144727099003)(261022105027099003)(261021123027099003)(261102123227099003)(261021121427099003)(261026140227099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	WsmAXNzFtCXDJZFvhry1ales9favRaniqiJ9f9EQWFlYUAMR5DcQBF6SCWBi31W3ybAIyZ5wd/yZmcIHpgGUh5vw+Qwr1No4Ld2wRzXvzXJqhUNeZNRtjFRp5lu+OuqIowqPmqpBgBEcZRONaON7PJNIKuNZh7/5G7J89HPsjy3oO3EEN2weaHJSXdaDipicwQywjQj4KXSdhZJ9ou7smRpXxFEhN0PIOu71pg4dWa3mtns2e020j0iBMkX+2GtrGslMHxJy5JUf45IIvGaGt/tkHK8pbucr+7t6GfQDST9Wo/0YRHkD7D9RaSm0jVhdjBzb4SqXB+bOrmkIRTAOEc6hQYHKFQMJyFvKgOqXOBd5re/B8OT8HIB81KW/1+Fd0p9zJHfdW7HRrmS189tapPnTVNN8FhyQL8wCylmOsXc12Vww4G9l0SsW/hRITNPX
-X-OriginatorOrg: foss.st.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 17:38:35.5242
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: f525790e-6918-47b7-067b-08df5ad23efc
-X-MS-Exchange-CrossTenant-Id: 75e027c9-20d5-47d5-b82f-77d7cd041e8f
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=75e027c9-20d5-47d5-b82f-77d7cd041e8f;Ip=[164.130.1.60];Helo=[smtpO365.st.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	DU2PEPF00028CFF.eurprd03.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: GVXPR10MB5863
 
-Introduce the STM32 timer and low-power timer trigger source definitions
-and lookup table. Add the IIO trigger validation hook and filter trigger
-source and polarity programming.
+tree:   https://git.kernel.org/pub/scm/linux/kernel/git/tip/tip.git irq/msi
+head:   fd2c105d0347f2f06959123106160d25929a9289
+commit: ed1f25c00cf94252e7d9770fd2aec410a1c038d8 [2/6] genirq: Add disable_irq_noflush()
+config: loongarch-randconfig-2002-20261215 (https://download.01.org/0day-ci/archive/20261215/20261215183127.63T04MIX-lkp@intel.com/config)
+compiler: loongarch64-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215183127.63T04MIX-lkp@intel.com/reproduce)
 
-Signed-off-by: Olivier Moysan <olivier.moysan@foss.st.com>
----
- drivers/iio/adc/stm32-mdf-adc.c | 142 +++++++++++++++++++++++++++++++++++++---
- 1 file changed, 134 insertions(+), 8 deletions(-)
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261215183127.63T04MIX-lkp@intel.com/
 
-diff --git a/drivers/iio/adc/stm32-mdf-adc.c b/drivers/iio/adc/stm32-mdf-adc.c
-index ef672e0d797b..5add4ae8edf2 100644
---- a/drivers/iio/adc/stm32-mdf-adc.c
-+++ b/drivers/iio/adc/stm32-mdf-adc.c
-@@ -20,6 +20,9 @@
- #include <linux/iio/iio.h>
- #include <linux/iio/kfifo_buf.h>
- #include <linux/iio/sysfs.h>
-+#include <linux/iio/timer/stm32-lptim-trigger.h>
-+#include <linux/iio/timer/stm32-timer-trigger.h>
-+#include <linux/iio/trigger.h>
- #include <linux/int_log.h>
- #include <linux/interrupt.h>
- #include <linux/jiffies.h>
-@@ -181,6 +184,43 @@ enum stm32_trig_type {
- 	STM32_MDF_TRGSRC_NB,
- };
- 
-+enum stm32_trig_sens {
-+	STM32_MDF_TRGSENS_RISING_EDGE,
-+	STM32_MDF_TRGSENS_FALLING_EDGE,
-+};
-+
-+enum stm32_trig_src {
-+	STM32_MDF_TRGSRC_TIM1_TRGO2 = 0x2,
-+	STM32_MDF_TRGSRC_TIM8_TRGO2,
-+	STM32_MDF_TRGSRC_TIM20_TRGO2,
-+	STM32_MDF_TRGSRC_TIM16_OC1,
-+	STM32_MDF_TRGSRC_TIM6_TRGO,
-+	STM32_MDF_TRGSRC_TIM7_TRGO,
-+	STM32_MDF_TRGSRC_EXTI11,
-+	STM32_MDF_TRGSRC_EXTI15,
-+	STM32_MDF_TRGSRC_LPTIM1_CH1,
-+	STM32_MDF_TRGSRC_LPTIM2_CH1,
-+	STM32_MDF_TRGSRC_LPTIM3_CH1,
-+};
-+
-+struct stm32_mdf_ext_trig_src {
-+	const char *name;
-+	unsigned int trgsrc;
-+};
-+
-+static const struct stm32_mdf_ext_trig_src stm32_mdf_trigs[] = {
-+	{ TIM1_TRGO2, STM32_MDF_TRGSRC_TIM1_TRGO2 },
-+	{ TIM8_TRGO2, STM32_MDF_TRGSRC_TIM8_TRGO2 },
-+	{ TIM20_TRGO2, STM32_MDF_TRGSRC_TIM20_TRGO2 },
-+	{ TIM16_OC1, STM32_MDF_TRGSRC_TIM16_OC1 },
-+	{ TIM6_TRGO, STM32_MDF_TRGSRC_TIM6_TRGO },
-+	{ TIM7_TRGO, STM32_MDF_TRGSRC_TIM7_TRGO },
-+	{ LPTIM1_CH1, STM32_MDF_TRGSRC_LPTIM1_CH1 },
-+	{ LPTIM2_CH1, STM32_MDF_TRGSRC_LPTIM2_CH1 },
-+	{ LPTIM3_CH1, STM32_MDF_TRGSRC_LPTIM3_CH1 },
-+	{},
-+};
-+
- static const unsigned int stm32_mdf_hpf_cutoff_ratio[] = {
- 	625, 1250, 2500, 9500
- };
-@@ -408,9 +448,84 @@ static void stm32_mdf_adc_stop_filter(struct stm32_mdf_adc *adc)
- 			stm32_mdf_adc_stop_filter(adc_inter);
- }
- 
-+static int stm32_mdf_adc_get_trig(struct iio_dev *indio_dev, struct iio_trigger *trig)
-+{
-+	int i;
-+
-+	/* lookup triggers registered by stm32 timer trigger driver */
-+	for (i = 0; stm32_mdf_trigs[i].name; i++) {
-+		/**
-+		 * Checking both stm32 timer trigger type and trig name should be safe against
-+		 * arbitrary trigger names.
-+		 */
-+		if ((is_stm32_timer_trigger(trig) || is_stm32_lptim_trigger(trig)) &&
-+		    !strcmp(stm32_mdf_trigs[i].name, trig->name)) {
-+			dev_dbg(&indio_dev->dev, "Trigger [%d] found\n", i);
-+			return stm32_mdf_trigs[i].trgsrc;
-+		}
-+	}
-+
-+	return -EINVAL;
-+}
-+
-+static int stm32_mdf_adc_validate_trigger(struct iio_dev *indio_dev, struct iio_trigger *trig)
-+{
-+	int ret;
-+
-+	ret = stm32_mdf_adc_get_trig(indio_dev, trig);
-+	return ret < 0 ? ret : 0;
-+}
-+
-+static int stm32_mdf_adc_filter_write_trig(struct stm32_mdf_adc *adc, u32 val)
-+{
-+	return regmap_update_bits(adc->regmap, MDF_DFLTCR_REG,
-+				  MDF_DFLTCR_TRGSRC_MASK | MDF_DFLTCR_TRGSENS, val);
-+}
-+
-+static int stm32_mdf_adc_filter_set_trig(struct iio_dev *indio_dev)
-+{
-+	struct stm32_mdf_adc *adc = iio_priv(indio_dev), *adc_inter;
-+	struct iio_trigger *trig = indio_dev->trig;
-+	u32 trgsrc = STM32_MDF_TRGSRC_TRGO;
-+	u32 val;
-+	int ret;
-+
-+	if (trig) {
-+		ret = stm32_mdf_adc_get_trig(indio_dev, trig);
-+		if (ret < 0)
-+			return ret;
-+		trgsrc = ret;
-+	}
-+
-+	dev_dbg(adc->dev, "Set trigger source [%d] on filter [%d]\n", trgsrc, adc->fl_id);
-+	val = FIELD_PREP(MDF_DFLTCR_TRGSRC_MASK, trgsrc) |
-+	      FIELD_PREP(MDF_DFLTCR_TRGSENS, STM32_MDF_TRGSENS_RISING_EDGE);
-+
-+	if (MDF_IS_FILTER0(adc))
-+		list_for_each_entry(adc_inter, &adc->mdf->filter_list, entry) {
-+			ret = stm32_mdf_adc_filter_write_trig(adc_inter, val);
-+			if (ret)
-+				return ret;
-+		}
-+
-+	return stm32_mdf_adc_filter_write_trig(adc, val);
-+}
-+
-+static void stm32_mdf_adc_filter_clear_trig(struct iio_dev *indio_dev)
-+{
-+	struct stm32_mdf_adc *adc = iio_priv(indio_dev), *adc_inter;
-+
-+	stm32_mdf_adc_filter_write_trig(adc, 0);
-+	if (MDF_IS_FILTER0(adc))
-+		list_for_each_entry(adc_inter, &adc->mdf->filter_list, entry)
-+			stm32_mdf_adc_filter_write_trig(adc_inter, 0);
-+}
-+
- static int stm32_mdf_adc_filter_set_mode(struct stm32_mdf_adc *adc, bool cont)
- {
- 	struct stm32_mdf_adc *adc_inter;
-+	struct iio_dev *indio_dev = dev_get_drvdata(adc->dev);
-+	struct iio_trigger *trig = indio_dev->trig;
- 	u32 mode;
- 	int ret;
- 
-@@ -422,7 +537,7 @@ static int stm32_mdf_adc_filter_set_mode(struct stm32_mdf_adc *adc, bool cont)
- 		}
- 	}
- 
--	if (adc->synced || MDF_IS_INTERLEAVED_FILT(adc)) {
-+	if (adc->synced || MDF_IS_INTERLEAVED_FILT(adc) || trig) {
- 		if (cont)
- 			mode = STM32_MDF_ACQ_MODE_SYNC_CONT;
- 		else
-@@ -787,7 +902,7 @@ static void stm32_mdf_adc_stop_mdf(struct iio_dev *indio_dev)
- 	clk_disable_unprepare(adc->sitf->sck);
- }
- 
--static int stm32_mdf_adc_start_conv(struct iio_dev *indio_dev)
-+static int stm32_mdf_adc_start_conv(struct iio_dev *indio_dev, bool external_trigger)
- {
- 	struct stm32_mdf_adc *adc = iio_priv(indio_dev);
- 	int ret;
-@@ -800,7 +915,7 @@ static int stm32_mdf_adc_start_conv(struct iio_dev *indio_dev)
- 	if (ret < 0)
- 		goto stop_filter;
- 
--	if (adc->trgo && !adc->resume_trgo) {
-+	if (!external_trigger && adc->trgo && !adc->resume_trgo) {
- 		ret = stm32_mdf_core_trigger(adc->mdf);
- 		if (ret < 0)
- 			goto stop_filter;
-@@ -982,15 +1097,20 @@ static int stm32_mdf_adc_postenable(struct iio_dev *indio_dev)
- 		goto err_irq;
- 	}
- 
--	ret = stm32_mdf_adc_start_conv(indio_dev);
-+	ret = stm32_mdf_adc_filter_set_trig(indio_dev);
-+	if (ret < 0)
-+		goto err_trig;
-+
-+	ret = stm32_mdf_adc_start_conv(indio_dev, !!indio_dev->trig);
- 	if (ret) {
- 		dev_err(&indio_dev->dev, "Can't start conversion\n");
--		goto err_conv;
-+		goto err_trig;
- 	}
- 
- 	return 0;
- 
--err_conv:
-+err_trig:
-+	stm32_mdf_adc_filter_clear_trig(indio_dev);
- 	stm32_mdf_adc_dma_stop(indio_dev);
- err_irq:
- 	regmap_clear_bits(adc->regmap, MDF_DFLTIER_REG,
-@@ -1014,6 +1134,8 @@ static int stm32_mdf_adc_predisable(struct iio_dev *indio_dev)
- 
- 	stm32_mdf_adc_stop_conv(indio_dev);
- 
-+	stm32_mdf_adc_filter_clear_trig(indio_dev);
-+
- 	stm32_mdf_adc_dma_stop(indio_dev);
- 
- 	regmap_clear_bits(adc->regmap, MDF_DFLTIER_REG,
-@@ -1225,7 +1347,7 @@ static int stm32_mdf_adc_single_conv(struct iio_dev *indio_dev,
- 	/* Force trgo as a workaround for STM32_MDF_ACQ_MODE_ASYNC_SINGLE_SHOT mode */
- 	adc->trgo = true;
- 
--	ret = stm32_mdf_adc_start_conv(indio_dev);
-+	ret = stm32_mdf_adc_start_conv(indio_dev, false);
- 	if (ret < 0) {
- 		regmap_update_bits(adc->regmap, MDF_DFLTIER_REG, MDF_DFLTIER_FTHIE_MASK, 0);
- 		goto err_conv;
-@@ -1399,6 +1521,7 @@ static const struct iio_info stm32_mdf_info_adc = {
- 	.write_raw = stm32_mdf_adc_write_raw,
- 	.read_raw = stm32_mdf_adc_read_raw,
- 	.read_label = stm32_mdf_adc_read_label,
-+	.validate_trigger = stm32_mdf_adc_validate_trigger,
- };
- 
- static irqreturn_t stm32_mdf_irq(int irq, void *arg)
-@@ -1532,6 +1655,9 @@ static int stm32_mdf_adc_init(struct device *dev, struct iio_dev *indio_dev)
- 		return dev_err_probe(dev, ret, "Buffer setup failed\n");
- 	}
- 
-+	/* lptimer/timer hardware triggers */
-+	indio_dev->modes |= INDIO_HARDWARE_TRIGGERED;
-+
- 	return 0;
- }
- 
-@@ -1849,7 +1975,7 @@ static void stm32_mdf_adc_complete(struct device *dev)
- 		return;
- 
- 	adc->resume_trgo = false;
--	if (adc->trgo && stm32_mdf_core_trigger(adc->mdf))
-+	if (adc->trgo && !indio_dev->trig && stm32_mdf_core_trigger(adc->mdf))
- 		dev_err(dev, "Failed to trigger resumed acquisition\n");
- }
- 
+All errors (new ones prefixed by >>, old ones prefixed by <<):
+
+ERROR: modpost: vmlinux: local symbol 'rt_mutex_base_init' was exported
+ERROR: modpost: vmlinux: local symbol 'rt_mutex_lock_nested' was exported
+ERROR: modpost: vmlinux: local symbol '_rt_mutex_lock_nest_lock' was exported
+ERROR: modpost: vmlinux: local symbol 'rt_mutex_lock_interruptible' was exported
+ERROR: modpost: vmlinux: local symbol 'rt_mutex_lock_killable' was exported
+ERROR: modpost: vmlinux: local symbol 'rt_mutex_trylock' was exported
+ERROR: modpost: vmlinux: local symbol 'rt_mutex_unlock' was exported
+ERROR: modpost: vmlinux: local symbol '__rt_mutex_init' was exported
+ERROR: modpost: vmlinux: local symbol '__raw_spin_lock_init' was exported
+ERROR: modpost: vmlinux: local symbol '__rwlock_init' was exported
+ERROR: modpost: vmlinux: local symbol 'freq_qos_add_request' was exported
+ERROR: modpost: vmlinux: local symbol 'freq_qos_update_request' was exported
+ERROR: modpost: vmlinux: local symbol 'freq_qos_remove_request' was exported
+ERROR: modpost: vmlinux: local symbol 'freq_qos_add_notifier' was exported
+ERROR: modpost: vmlinux: local symbol 'freq_qos_remove_notifier' was exported
+ERROR: modpost: vmlinux: local symbol 'lock_system_sleep' was exported
+ERROR: modpost: vmlinux: local symbol 'unlock_system_sleep' was exported
+ERROR: modpost: vmlinux: local symbol 'ksys_sync_helper' was exported
+ERROR: modpost: vmlinux: local symbol 'register_pm_notifier' was exported
+ERROR: modpost: vmlinux: local symbol 'unregister_pm_notifier' was exported
+ERROR: modpost: vmlinux: local symbol 'pm_report_hw_sleep_time' was exported
+ERROR: modpost: vmlinux: local symbol 'pm_report_max_hw_sleep' was exported
+ERROR: modpost: vmlinux: local symbol 'pm_wq' was exported
+ERROR: modpost: vmlinux: local symbol 'pm_vt_switch_required' was exported
+ERROR: modpost: vmlinux: local symbol 'pm_vt_switch_unregister' was exported
+ERROR: modpost: vmlinux: local symbol 'pm_suspend_target_state' was exported
+ERROR: modpost: vmlinux: local symbol 'pm_suspend_global_flags' was exported
+ERROR: modpost: vmlinux: local symbol 'pm_suspend_default_s2idle' was exported
+ERROR: modpost: vmlinux: local symbol 's2idle_wake' was exported
+ERROR: modpost: vmlinux: local symbol 'suspend_set_ops' was exported
+ERROR: modpost: vmlinux: local symbol 'suspend_valid_only_mem' was exported
+ERROR: modpost: vmlinux: local symbol 'pm_suspend' was exported
+ERROR: modpost: vmlinux: local symbol 'pm_hibernation_mode_is_suspend' was exported
+ERROR: modpost: vmlinux: local symbol 'hibernation_set_ops' was exported
+ERROR: modpost: vmlinux: local symbol 'system_entering_hibernation' was exported
+ERROR: modpost: vmlinux: local symbol 'hibernate_quiet_exec' was exported
+ERROR: modpost: vmlinux: local symbol 'console_printk' was exported
+ERROR: modpost: vmlinux: local symbol 'ignore_console_lock_warning' was exported
+ERROR: modpost: vmlinux: local symbol '__tracepoint_console' was exported
+ERROR: modpost: vmlinux: local symbol '__traceiter_console' was exported
+ERROR: modpost: vmlinux: local symbol '__SCK__tp_func_console' was exported
+ERROR: modpost: vmlinux: local symbol 'oops_in_progress' was exported
+ERROR: modpost: vmlinux: local symbol 'console_list' was exported
+ERROR: modpost: vmlinux: local symbol 'lockdep_assert_console_list_lock_held' was exported
+ERROR: modpost: vmlinux: local symbol 'console_srcu_read_lock_is_held' was exported
+ERROR: modpost: vmlinux: local symbol 'console_list_lock' was exported
+ERROR: modpost: vmlinux: local symbol 'console_list_unlock' was exported
+ERROR: modpost: vmlinux: local symbol 'console_srcu_read_lock' was exported
+ERROR: modpost: vmlinux: local symbol 'console_srcu_read_unlock' was exported
+ERROR: modpost: vmlinux: local symbol 'console_set_on_cmdline' was exported
+ERROR: modpost: vmlinux: local symbol 'vprintk_emit' was exported
+ERROR: modpost: vmlinux: local symbol 'vprintk_default' was exported
+ERROR: modpost: vmlinux: local symbol '_printk' was exported
+ERROR: modpost: vmlinux: local symbol 'match_devname_and_update_preferred_console' was exported
+ERROR: modpost: vmlinux: local symbol 'console_suspend_enabled' was exported
+ERROR: modpost: vmlinux: local symbol 'console_verbose' was exported
+ERROR: modpost: vmlinux: local symbol 'console_lock' was exported
+ERROR: modpost: vmlinux: local symbol 'console_trylock' was exported
+ERROR: modpost: vmlinux: local symbol 'is_console_locked' was exported
+ERROR: modpost: vmlinux: local symbol 'console_unlock' was exported
+ERROR: modpost: vmlinux: local symbol 'console_suspend' was exported
+ERROR: modpost: vmlinux: local symbol 'console_resume' was exported
+ERROR: modpost: vmlinux: local symbol 'register_console' was exported
+ERROR: modpost: vmlinux: local symbol 'unregister_console' was exported
+ERROR: modpost: vmlinux: local symbol 'console_force_preferred_locked' was exported
+ERROR: modpost: vmlinux: local symbol '__printk_ratelimit' was exported
+ERROR: modpost: vmlinux: local symbol 'printk_timed_ratelimit' was exported
+ERROR: modpost: vmlinux: local symbol 'kmsg_dump_register' was exported
+ERROR: modpost: vmlinux: local symbol 'kmsg_dump_unregister' was exported
+ERROR: modpost: vmlinux: local symbol 'kmsg_dump_reason_str' was exported
+ERROR: modpost: vmlinux: local symbol 'kmsg_dump_get_line' was exported
+ERROR: modpost: vmlinux: local symbol 'kmsg_dump_get_buffer' was exported
+ERROR: modpost: vmlinux: local symbol 'kmsg_dump_rewind' was exported
+ERROR: modpost: vmlinux: local symbol 'vprintk' was exported
+ERROR: modpost: vmlinux: local symbol 'nbcon_can_proceed' was exported
+ERROR: modpost: vmlinux: local symbol 'nbcon_enter_unsafe' was exported
+ERROR: modpost: vmlinux: local symbol 'nbcon_exit_unsafe' was exported
+ERROR: modpost: vmlinux: local symbol 'nbcon_reacquire_nobuf' was exported
+ERROR: modpost: vmlinux: local symbol 'nbcon_device_try_acquire' was exported
+ERROR: modpost: vmlinux: local symbol 'nbcon_device_release' was exported
+ERROR: modpost: vmlinux: local symbol 'nbcon_write_context_is_braille' was exported
+ERROR: modpost: vmlinux: local symbol 'prb_reserve' was exported
+ERROR: modpost: vmlinux: local symbol 'prb_commit' was exported
+ERROR: modpost: vmlinux: local symbol 'prb_read_valid' was exported
+ERROR: modpost: vmlinux: local symbol 'prb_init' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_get_nr_irqs' was exported
+ERROR: modpost: vmlinux: local symbol 'generic_handle_irq' was exported
+ERROR: modpost: vmlinux: local symbol 'generic_handle_irq_safe' was exported
+ERROR: modpost: vmlinux: local symbol 'generic_handle_domain_irq' was exported
+ERROR: modpost: vmlinux: local symbol 'generic_handle_domain_irq_safe' was exported
+ERROR: modpost: vmlinux: local symbol 'generic_handle_demux_domain_irq' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_free_descs' was exported
+ERROR: modpost: vmlinux: local symbol '__irq_alloc_descs' was exported
+ERROR: modpost: vmlinux: local symbol '__irq_set_lockdep_class' was exported
+ERROR: modpost: vmlinux: local symbol 'handle_bad_irq' was exported
+ERROR: modpost: vmlinux: local symbol 'no_action' was exported
+ERROR: modpost: vmlinux: local symbol 'synchronize_hardirq' was exported
+ERROR: modpost: vmlinux: local symbol 'synchronize_irq' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_set_vcpu_affinity' was exported
+ERROR: modpost: vmlinux: local symbol 'disable_irq_nosync' was exported
+>> ERROR: modpost: vmlinux: local symbol 'disable_irq_noflush' was exported
+ERROR: modpost: vmlinux: local symbol 'disable_irq' was exported
+ERROR: modpost: vmlinux: local symbol 'disable_hardirq' was exported
+ERROR: modpost: vmlinux: local symbol 'enable_irq' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_set_irq_wake' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_wake_thread' was exported
+ERROR: modpost: vmlinux: local symbol 'free_irq' was exported
+ERROR: modpost: vmlinux: local symbol 'request_threaded_irq' was exported
+ERROR: modpost: vmlinux: local symbol 'request_any_context_irq' was exported
+ERROR: modpost: vmlinux: local symbol 'enable_percpu_irq' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_percpu_is_enabled' was exported
+ERROR: modpost: vmlinux: local symbol 'disable_percpu_irq' was exported
+ERROR: modpost: vmlinux: local symbol 'free_percpu_irq' was exported
+ERROR: modpost: vmlinux: local symbol 'request_percpu_irq_affinity' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_get_irqchip_state' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_set_irqchip_state' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_has_action' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_check_status_bit' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_set_chip' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_set_irq_type' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_set_handler_data' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_set_chip_data' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_get_irq_data' was exported
+ERROR: modpost: vmlinux: local symbol 'handle_nested_irq' was exported
+ERROR: modpost: vmlinux: local symbol 'handle_simple_irq' was exported
+ERROR: modpost: vmlinux: local symbol 'handle_untracked_irq' was exported
+ERROR: modpost: vmlinux: local symbol 'handle_level_irq' was exported
+ERROR: modpost: vmlinux: local symbol 'handle_fasteoi_irq' was exported
+ERROR: modpost: vmlinux: local symbol 'handle_fasteoi_nmi' was exported
+ERROR: modpost: vmlinux: local symbol 'handle_edge_irq' was exported
+ERROR: modpost: vmlinux: local symbol '__irq_set_handler' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_set_chained_handler_and_data' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_set_chip_and_handler_name' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_modify_status' was exported
+ERROR: modpost: vmlinux: local symbol 'handle_fasteoi_ack_irq' was exported
+ERROR: modpost: vmlinux: local symbol 'handle_fasteoi_mask_irq' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_chip_set_parent_state' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_chip_get_parent_state' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_chip_shutdown_parent' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_chip_startup_parent' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_chip_enable_parent' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_chip_disable_parent' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_chip_ack_parent' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_chip_mask_parent' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_chip_mask_ack_parent' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_chip_unmask_parent' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_chip_eoi_parent' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_chip_set_affinity_parent' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_chip_set_type_parent' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_chip_retrigger_hierarchy' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_chip_set_vcpu_affinity_parent' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_chip_set_wake_parent' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_chip_request_resources_parent' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_chip_release_resources_parent' was exported
+ERROR: modpost: vmlinux: local symbol 'dummy_irq_chip' was exported
+ERROR: modpost: vmlinux: local symbol 'devm_request_threaded_irq' was exported
+ERROR: modpost: vmlinux: local symbol 'devm_request_any_context_irq' was exported
+ERROR: modpost: vmlinux: local symbol 'devm_free_irq' was exported
+ERROR: modpost: vmlinux: local symbol '__devm_irq_alloc_descs' was exported
+ERROR: modpost: vmlinux: local symbol 'devm_irq_alloc_generic_chip' was exported
+ERROR: modpost: vmlinux: local symbol 'devm_irq_setup_generic_chip' was exported
+ERROR: modpost: vmlinux: local symbol 'devm_irq_domain_instantiate' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_gc_noop' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_gc_mask_disable_reg' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_gc_mask_set_bit' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_gc_mask_clr_bit' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_gc_unmask_enable_reg' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_gc_ack_set_bit' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_gc_mask_disable_and_ack_set' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_gc_set_wake' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_alloc_generic_chip' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_domain_alloc_generic_chips' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_domain_remove_generic_chips' was exported
+ERROR: modpost: vmlinux: local symbol '__irq_alloc_domain_generic_chips' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_get_domain_generic_chip' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_generic_chip_ops' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_setup_generic_chip' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_setup_alt_chip' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_remove_generic_chip' was exported
+ERROR: modpost: vmlinux: local symbol 'probe_irq_on' was exported
+ERROR: modpost: vmlinux: local symbol 'probe_irq_mask' was exported
+ERROR: modpost: vmlinux: local symbol 'probe_irq_off' was exported
+ERROR: modpost: vmlinux: local symbol 'irqchip_fwnode_ops' was exported
+ERROR: modpost: vmlinux: local symbol '__irq_domain_alloc_fwnode' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_domain_free_fwnode' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_domain_instantiate' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_domain_remove' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_domain_update_bus_token' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_domain_create_simple' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_domain_create_legacy' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_find_matching_fwspec' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_set_default_domain' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_get_default_domain' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_domain_associate' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_domain_associate_many' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_create_mapping_affinity' was exported
+ERROR: modpost: vmlinux: local symbol 'of_phandle_args_to_fwspec' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_create_fwspec_mapping' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_create_of_mapping' was exported
+ERROR: modpost: vmlinux: local symbol 'irq_dispose_mapping' was exported
+ERROR: modpost: vmlinux: local symbol '__irq_resolve_mapping' was exported
 
 -- 
-2.43.0
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
