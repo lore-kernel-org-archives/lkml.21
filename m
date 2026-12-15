@@ -1,57 +1,64 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.11.138.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797335261;
-	b=dSP5WSVMDpF1JvK06stdRqhtoF2h2oFJAZxwsbVIa3HGfBXkqejuEYbPDMa/8OlG7YCM
-	 t4R+ch8I3hYzgWny+13yGJ+r85U4AzefFAeWuHNyxUX2o13fI2lffttJPUxJR4E9bmGf0
-	 KjuIlcFfoVpTc9JfxhsPJoqKHFIA44eSFDjaBSxemmri1LVQmunASN+rI6IKZVe3Uo7TP
-	 C5iPRxlyekI80PT/1/6siFJTM9e6W5/r7W1hB3aQZqPCcWjbnLANq18XzZ7djU//JtXoV
-	 t2hL3cVC8cDr9PjtdouhG3U5K1iyg+Ah+Pw7Ybtp22FVMPRl263zGZm9cXPfpF74cxA==
+	t=1797335275;
+	b=pEKfDqd5NNw1jnY2NAxbaAp3wjHZ65TQPPZeS2YX28ebHyUlJKvSOrqfxF7jqtTwJgMR
+	 QkvyCAX15Ierr4lHZyBWARoRCrBz4xN5TLjZdQoF4c9TmiR8++S03DYDumuVEsT+O1D2P
+	 gXDqC8do3ti4doVI7q7onmdVm6/ANiNNcl4TrDMx5GKiaGQiVZD93vH36UgTYm5PSjZvl
+	 78UtNdMW7Qr+69YOWMxXF42eoHzjBtIgQAGV/soN9KhSQfcPceItCe13YwlkvwAwv1rvd
+	 olhTAbbHs65MWuLTmC4+EOjVJoipujXFVhUM9A4WJjU6PmZcXoAqx/xHLj9UoU9aOWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797335261;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=svKZRGqki21l+BBQCRElj274cFvH8aisieurYWZQZSs=;
-	b=QGJ9lNrSybT/LVPBGsisEnKDshj3CjRvxfI6gRVq4XJ8DfS59yg9M74Ry+f++uBr+hON
-	 lc9MBlb0AXsGt8YgPYqjSC3/axy9TmlFSzLy+CphjZdoFKYOvKpqW868sKhgX46xfAnLh
-	 h0o+7mb7pJke5tT6WZiJ73Y6EseGQaXzjwKD1eUngNMQ+sFzEuIcFtxdBhqoAOAuBa7E3
-	 wGg9JZFhZgeEpxIkntZaXRcX7oyjYdd64LUKEIeV8FHBvhsWP5ZPBQrmHz5NBIZZ6SQTZ
-	 qjyhVpDepqiRhDqZsB6Xup9tqYOl1ivQo922b5zFFVcgpxyV3pJLPuUuywwYCb1hIgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797335275;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 Content-Type;
+	bh=mKnTGqcUFZtGc1h56HnIKkFU3M0wmJ0ch4E+wrbq8XE=;
+	b=hcElfq4DSbvlTPULB1XjLBrMxt/mxEaMl1YJ/FxyISIykyOfCKpnwy22DAT94uA4wCm+
+	 PLGM00zEWI0ICcougFy5ZxIRc7kH1dvFhhlp+6vQlWjrq3N+T8NN9RXtPjUGCsOiFbZjS
+	 fntzAnubXtmonyCLu6qKAHG4XnreBEaJ2RUCBEQnfYPhStDzva170eLp7XupqcKwPfygS
+	 sk5RjZomg+zFr02T72cD5m24kas5q+gqpc/o47zootWNjjdavvTLKFoNRFxH24abPlkGV
+	 noAfWJWZq76SFu5s1t52zvhe8qXQqRq0IrYckZCX+n7RTy2j6778q8a4g1SY0IHV1sA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=a7snv.com;
-	spf=pass smtp.mailfrom=a7snv.com;
-	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=RMjBZJPI;
-	arc=none smtp.remote-ip=185.70.43.20
-Received: from mail-4320.protonmail.ch (mail-4320.protonmail.ch [185.70.43.20])
+	dmarc=pass header.from=sntech.de;
+	spf=pass smtp.mailfrom=sntech.de;
+	dkim=pass header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=wvytTm4s;
+	arc=none smtp.remote-ip=185.11.138.130
+Received: from gloria.sntech.de (gloria.sntech.de [185.11.138.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57DC8606A31F;
-	Tue, 15 Dec 2026 11:47:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57DC8606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7D81A606A31D;
+	Tue, 15 Dec 2026 11:47:53 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7D81A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=sntech.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sntech.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=RMjBZJPI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
-	s=protonmail; t=1797335258; x=1797594458;
-	bh=svKZRGqki21l+BBQCRElj274cFvH8aisieurYWZQZSs=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=RMjBZJPI/odwZfGTzkTykZSDNDfmCfFHQYWzgTr5V/Zc8lSMakZ+TMdA6G+7kwbfc
-	 +clls/1tN0RY/CQeWAYQot2viD3Uidd9CC9RAdPX7RHfvDyC8orkfhZROT9KylIjrW
-	 JGzlMPpIoOdh1ipEpU3WXRTVrqnIDMogAtLfPq+FOlYJpC5lpU/m0n5GxIKxvN8puB
-	 wzwCM646RyTY4VOgfbD7k7V/AOhRdStBBG/y4Kf+aTZuhV1eb84hXkQX/nvodfQhsC
-	 hwabqZOibN9VH9EHkdQYd21Pft7AAEKub0fhg8jXSTYeP7Vfvb+WU+Xd23f59RA6MF
-	 3BcEOhdKPTKCQ==
-Date: Tue, 15 Dec 2026 11:47:32 +0000
-To: Michael McAllister <me@michaelmcallister.org>
-From: Yun Wang <arsenova@a7snv.com>
-Cc: marcel@holtmann.org, luiz.dentz@gmail.com, linux-bluetooth@vger.kernel.org, linux-kernel@vger.kernel.org, phone-devel@vger.kernel.org, brgl@kernel.org, zhaojinming@uniontech.com, stable@vger.kernel.org, regressions@lists.linux.dev
-Subject: Re: [PATCH v4] Bluetooth: hci_serdev: Unregister HCI before freeing the TX buffer
-Message-ID: <20261215114701.4050742-1-arsenova@a7snv.com>
-Feedback-ID: 235448903:user:proton
-X-Pm-Message-ID: 0a935dd689330ef77826953e5113c6b78b8db637
+	dkim=pass (2048-bit key, unprotected) header.d=sntech.de header.i=@sntech.de header.a=rsa-sha256 header.s=gloria202408 header.b=wvytTm4s
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=sntech.de;
+	s=gloria202408; h=Content-Type:Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Reply-To;
+	bh=mKnTGqcUFZtGc1h56HnIKkFU3M0wmJ0ch4E+wrbq8XE=; b=wvytTm4sBc6Y/uzuehnW4FuRfs
+	g45VI9opLJOloC/2NdjBlxqMvQQJ1zYLVaAOo2jDetZNiRwwVenjaU9E29WknM7OHxOd7di1l+967
+	yVY1e/P5JEp4S6AbBcG/HYrrGnocpM/sw8FcRKUw1/yny1AXTmQ0RRuzr7FPBjOq2TaBRKovdoYH8
+	Lf0TTZRcUTIhQ/mefDyJU3dQ4lK575OVt+a1ROwsF7XYcJapcCFJMtmFNmzU2YWIJQuDddKJariso
+	J/TghPOawFE17WZH1Rlh66b1JBXotK12jFZoeWmjJy2EduzlaLON2M/U5GacJAC22dHuATAD0x03q
+	DA5uzVng==;
+From: Heiko =?UTF-8?B?U3TDvGJuZXI=?= <heiko@sntech.de>
+To: Freimut Diener <f.diener@pengutronix.de>, wens@kernel.org
+Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>,
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+Subject:
+ Re: [PATCH RFC] arm64: dts: rockchip: Disable UART2 DMA on ROCK 5B/5B+/5T
+Date: Tue, 15 Dec 2026 12:47:43 +0100
+Message-ID: <oYWO2mrqSriK2pQE3wW81Q@sntech.de>
+In-Reply-To:
+ <CAGb2v6773pQeU1kYPxrU5kybhTTrM3CerBxsfJHz4uaUDo=-=w@mail.gmail.com>
+References:
+ <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de>
+ <CAGb2v6773pQeU1kYPxrU5kybhTTrM3CerBxsfJHz4uaUDo=-=w@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,56 +68,40 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset="utf-8"
 
-On Thu, Nov 26, 2026 at 06:59:41PM +0000, Michael McAllister wrote:
-> Unregister HCI first, before clearing protocol readiness and cancelling
-> write_work. Skip the HCI flush and close callbacks during unregister;
-> the transport teardown frees the frame and closes the protocol and port
-> once setup and HCI close have finished.
+Am Dienstag, 15. Dezember 2026, 12:23:12 Mitteleurop=C3=A4ische Normalzeit =
+schrieb Chen-Yu Tsai:
+> On Tue, Dec 15, 2026 at 7:17=E2=80=AFPM Freimut Diener <f.diener@pengutro=
+nix.de> wrote:
+> >
+> > Remove the DMA properties inherited from the SoC device tree
+> > to avoid unnecessary DMA setup for the designated serial console.
+> >
+> > UART2 is routed to the debug UART pins on the GPIO header of
+> > these boards and selected as the serial console via the
+> > stdout-path property in the chosen node.
+> >
+> > The 8250 driver deliberately disables DMA for kernel console
+> > ports, resulting in the following warning during boot on the
+> > ROCK 5T:
+> >
+> >   dw-apb-uart feb50000.serial: forbid DMA for kernel console
+>=20
+> You are pushing the operating system's decision into the device tree.
+> Doesn't seem right.
 
-This also fixes a crash that is new in v7.4-rc4: unbinding hci_uart_qca
-while the controller setup is still running.
+Yeah, the description is about a kernel-issue that is not hardware
+related.
 
-  __mutex_lock
-  tty_lock
-  ttyport_close
-  serdev_device_close
-  hci_uart_unregister_device
-  qca_serdev_remove
+Also it seems nobody has reported that UART/DMA/flow-control issue  [0]
+for the RK3588, so it seems they also fixed that nowadays?
 
-Since 45e28b01e4d0 ("Bluetooth: hci_qca: Don't use the serdev port after
-a failed reopen"), hci_qca sets HCI_UART_PROTO_READY again when setup
-reopens the port. hci_uart_close() then closes the port, and
-hci_uart_unregister_device() closes it a second time because of the
-proto_ready value it saved earlier.
 
-Tested on arm64 QEMU with KASAN and lockdep, hci_uart_qca bound to an
-emulated WCN3990 on a serdev UART, up to 10 unbinds during setup per
-boot:
+Heiko
 
-  v7.4-rc3:                      no boot hit this crash (12 boots)
-  v7.4-rc4:                      4 of 4 boots crash
-  v7.4-rc4, hci_qca.c part of
-  45e28b01e4d0 reverted:         0 of 4 boots crash
-  v7.4-rc7:                      14 of 14 boots crash
-  v7.4-rc7 + this patch:         0 of 8 boots crash, all 80 unbinds
-                                 complete, no KASAN or lockdep report
+[0] https://lore.kernel.org/linux-arm-kernel/CAMdYzYpXtMocCtCpZLU_xuWmOp2Ja=
+_v0Aj0e6YFNRA-yV7u14g@mail.gmail.com/
 
-The patch should also fix a hang that 21139b3ac62a ("Bluetooth:
-hci_serdev: Fix use-after-free in hci_uart_unregister_device()") added.
-Once HCI_UART_PROTO_READY is cleared, nothing is sent anymore, and setup
-waits forever in qca_set_baudrate() for txq to drain. On v7.4-rc3, 2 of 8
-boots hung this way, and 0 of 8 with 21139b3ac62a reverted (both without
-the debugfs_remove_recursive() call in qca_close()). With backports of
-your patch to 7.3, 6.18, 6.12, 6.6 and 6.1, 0 of 40 boots hung.
-
-It would be good to have this in 7.4 final.
-
-Tested-by: Yun Wang <arsenova@a7snv.com>
-
---=20
-Thanks,
-Yun Wang
 
