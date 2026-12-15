@@ -1,106 +1,106 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797334683;
-	b=DOPaImVQCuy/RkGkNY0K9LhnFnCr5aKP0HsHIrZxmAxEY1gBAnOuNZYSXQ13uvwHielY
-	 +PN1iKiil3wgsX7KPwdSfCp/CVXKGAcE9nEyK8D4YaTdqYEglmMJXwIg0c8FqJNg+CedY
-	 KaIgJJQRBMTKG6M9fVk4ildhaDev25eBtdS5DZ+2CtOj2r9sqtUabab2o9Q95dA016wEA
-	 QTfG3iJK50bIN5NQRK9I1S3rDKnSuEmFbJqM5/5PcGc+a6EjwB9LL3pFlIHFjSQ7zzCfR
-	 e8/ZWSVXSpSZV37K8Yvz93ZlDr8EkHk1G1MTRd1PKMk8TQul5sW5I8f08hUjca0FVAg==
+	t=1797334685;
+	b=JCY1/9mGBQxUbdW/7dE+QKF+x1d94cHM4hbqxNqtP83kE01uvSYecCcmYMFyR91D7pmN
+	 Oju0nkKyrogcegLQc0RAUNAmgE38epiJ3o0h2yAjlxB7fOaaSBMsEWGbK2cDOWS4mK7gV
+	 3m5D7JXnsE8xOnmB1k5XVBLWKaQNI1QZy+4YsJp4H6WOMsBnYvUNmJVZSmmUEtts/k/a5
+	 VzZSrlFVo97LIDfMF9IOHVXVH91rXYWi6GpAyFN915MtERl1g85Ox2FGPlNzHQZeHFbAO
+	 XRmsZoVJS7U96S1YlQgPmk6IKA0QMm2WSj/8B2a5S0LH0hWm8bNdP+E+66XjDnphHYA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797334683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797334685;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:Content-Type:
+	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=eBwPQZLu8l89bV3UpUXexxmh/fbam1cDZ73c7IzkJ5M=;
-	b=DBBjlmRn0c7T30TzxRKtetcXGcXaT2fqV69UotEZKRqCqJ1cZdi0zEGpPcZLqI7XjjKh
-	 0sNA2N7pZFwJt9qAYHUmeJ1tRMQ0Fe9pqfjb5RUL85/N4r2/aqirh+JfII7ddsNOThR+n
-	 pYH0R+7+STy0c/G50zo8+Nmlgt18J7q80z+ToO7mfDuWnPMBgmu/K6r5Ws7gaFlLEk8rq
-	 lDeYHaEBLvOg/A7T4Fg7eZnaXZfnP8naZVGFttJTgROxSyWq4CYyYSnhYHJU++r5cNm5u
-	 HgYn5daFBeRt4vIbD4g1BdIvRAjO7k3+5myDpXHpU7BXTHae6PwY4pm3xTnCHosEwmg==
+	bh=++VCXdWFxoBAp9f3hekT58Pn9Okw+y5o+UyGVwtKxss=;
+	b=T7vET/udmGl6gkA7653xdf1IDVYGGBQg4EVIbXnO7w0h3FkTRDUpOjfGXwbfIt7gNMmc
+	 +JMDTZGHRebkm1hXYJdRuK+5zqr3oTUSpfTVMyQBxS50POwBChmeSpoOLaoUSfLIZvH01
+	 OvffvHEuOzd7td9YwwrDLa5XIhY3R54OYh7fKNRjgZxm+yZy+e33liS/Sn8a/zJJtSbms
+	 4s8/JMmbu26X2OpYyLnodsW4g4LQHX1ayVLYZkEH+8USKBsynxzO/7opIzoIngOIMkQVx
+	 81K3tTKwnQr+J2Wy95eWm1eflDZqwcA6bhZmEVChcSCVZlsYfzcBAklJ9Fu0hrLvXDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LoeHuEOk;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jUorVKej;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="KyMcx/Aj";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DAZ4E5We;
 	arc=none smtp.remote-ip=205.220.168.131
 Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EE87606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:38:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EE87606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0EF3606A326
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:38:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0EF3606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=LoeHuEOk;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=jUorVKej
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF7U8vd2434314
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:38:01 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=KyMcx/Aj;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=DAZ4E5We
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFAKolq1465320
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:38:04 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=eBwPQZLu8l89bV3UpUXexx
-	mh/fbam1cDZ73c7IzkJ5M=; b=LoeHuEOkPMgoePs1KZ90kHMtSaIvcLy6eeNip5
-	I7ts7B29iMF3EUwPbX7t1QaPMbewPVS7WEf6Edimv3/KW7XyXujYPWzjfmLR4ran
-	NJJuTfmP++q854tTzSLDYZqUbAcQtsX1kj/N2dcPc72TqLSAxay7ldZ+JvfL9FUC
-	ji9W3xyGnkDoC1O1ujzco3vX9tyE6KS3Z9PhOwCvPPAQeT08kmpnUSv69xWRGm7w
-	w4pmg0XN66tiYyxH3Ofn8+aNK7F/D14LxV6FS9N40T7ZVcCNgYZP/F8E9HS63fb3
-	IxOR8fT+XdbmEyniH13hZ42RPpxuNrSXlVEq0H1e9n+ZUMJw==
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk17e1462-1
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=++VCXdWFxoB
+	Ap9f3hekT58Pn9Okw+y5o+UyGVwtKxss=; b=KyMcx/AjB96GLQ2gavaeeaRYetR
+	l01w7Kc48NPNJIyL6xl3TYNxDcTrxZl6GDxVtY5Z5knsCA0K2R0Zv1iDt5kq6AGI
+	rVZSo0PnOxuleFdvMILmPbOio/p4qt1mFDAsPxK4sQzBTzbVwiMOsMV2gxXGCA4E
+	oIQ9iNjuXxeQYlUtr0ozhpsN1svWvhgCIMHQ4GEyCFty480dZ1qKnpIrmHsLJEi/
+	4qmTgXWnQ5sP65CPxfk9WMr/77RXllozDhxXOCU/psT8p+aij+iSo8H+xf19w2QC
+	SaOLXN4WlgQvVBsXWB+/fwbnwyQZRYUcC9emgivFZ2wg8NlDF0DhChxBURQ==
+Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjxy41nxk-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:38:01 +0000 (GMT)
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-389f9f0bdaaso1947652eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 03:38:01 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:38:03 +0000 (GMT)
+Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-386c3309469so973923eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 03:38:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797334681; x=1797939481; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=eBwPQZLu8l89bV3UpUXexxmh/fbam1cDZ73c7IzkJ5M=;
-        b=jUorVKejc0eKC2SIe+TC4zE/i+JXocFbJzcrkxwtm54m+Erm85zCtdXYDE7ztlbHXs
-         vMvWYYweNwdTWH1F0FVOLCWWe3cWHje4OHCSumNu870GBuE2g/83T2InN6TLIBz0B46M
-         /1hoKjN6wSxS1GYK9P/KzeOOOBVBQTCqR7mmJvSachPBxMvEL0vN0cbJoR4xu4uevFup
-         Jz+Uqn4poYxvEtVw88UaRuRcrtzfFoZkhQbltI6OeTS8dMqorRadRMETJhmgyk3vRKgD
-         aL7YvXp/z6fqGhYiz3a6NRAZvmqhrfHRao/gMHEnY/xFWAJUsTPy5hvTI59nkTrBZ7Wk
-         jF7w==
+        d=oss.qualcomm.com; s=google; t=1797334683; x=1797939483; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=++VCXdWFxoBAp9f3hekT58Pn9Okw+y5o+UyGVwtKxss=;
+        b=DAZ4E5WevZviMyEvtazzUU2HpnEzfFXfwHJNedSW3JGW+CuzaYVdyDEuVM++Fy9qUh
+         B1VwCRzZKjMlOAc51te1k6fc3OeYf9r1o0ANn/FYDciwX5n7lA4s8Txkv5zIBEshAkbt
+         a9JHzss406bThYr58UMRCcJO6AN6lx+a/aIL4HMTk+wYI2nSR0SiTO+lfRXs0ytmZ8Qw
+         Kgc7R7kP/4bZ/VXtIQ7F6a7xilzOYlGPAqbO0ijTFa2HiT7/SXFxBB7keQEuVvys1Aq2
+         lMcM4iLUXxIJe/w0yTJRkmj5ZVOehSCh+67+sUEqghBHUviGIZYYsOhXoeY3i62vHr3a
+         5kiQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797334681; x=1797939481;
-        h=content-transfer-encoding:content-type:mime-version:message-id:date
-         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=eBwPQZLu8l89bV3UpUXexxmh/fbam1cDZ73c7IzkJ5M=;
-        b=LKAs7/WbMmtmpfdwhLZv3btn0LFfxfi/gGZuHE6oEMnI2y6UsthooBDEm3lWK0UVlk
-         NwFgECcmLer7wi8OLblVUYbOntLqNIcmQ/M64GCOnwEHKwiXW/dSKKmX5xe+ZGfC2id3
-         lIhwfbPxxsKHl4noFyXIQ8ZNmvM4Z72L/GJxpBkEdbaTCK1Q8oJqDosVDwB8KDLDBdqr
-         3gUVYLrOQVsqxP3qU4WTv6v9tnJpwjnVtLyc8s+NbWtq95NZefbeDFXiTRYhQMJw1zR5
-         3SrAFvbrnkKfxA5w4hFXw3EJtyQMTv+nQsyet5sqSTNLqY4LGU6Eagz97YcVcWafygRX
-         KE5Q==
-X-Forwarded-Encrypted: i=1; AL+hErGP0+wOqQyleXyjw0Sd9cF0EP/0oHznfoIVGNVwf+CxqgMfx1Nec7CU4yGlofQtiXFmjk/O7BpD5nekRGg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFfwc5i9LV4MH1cTu6CFkiZDdwyTfMewd+F4DUE416/m+pt6zX1
-	eAMG6zieOstcJk4wRjOTA2M3obXEkdw9x0jot5tlorAPnF8bXOgcPGkUQKTV8a+U2JiBxY0HT0+
-	aOEdJFGzyqsQiI3QcjhjLpqpwAD5rQxJsRBodxnbzFj/uzd3Lk0Hl3JUovBV1LjTTETA=
-X-Gm-Gg: AZFdTZd1o1mmJBiUCSu2U3rUa8j11h4RnLxqmAzaescyP0gnkekKwYyVM4ImpzX07tR
-	17Qd/2s2SHTkr7BLW/ZdBI0PchAPXNY4JjevX88Ehnyc5nPs+rLDwIEFl/ORiW435vR1XdMabZx
-	mlLrRuYHEvorsdLzofLknawJQbLkGz+Z0qqthrAXRLB63D79+kCXbTCeJjKUojid3X7fusXL3ic
-	vnMNazLEFOIr0H0S3FMZrIQTEAQU5nnRX4v+kFjBje5kkA66vfLbBLRq6PU0kQsYTTgTfCdD9FZ
-	ZTqJiugNiSNT+U+seuYAtbAFcFqKR0CYsYG9LwqLpkITP/G2NTR0QPBBOml5BCSSfWu3xzrWzAP
-	gkMb9MjEZv546vxD6PBJjypLKkI9fDplD7W2xz62Vu4QzJoQb+NCZ/3PbqeT2pawJMC49hH8paJ
-	MxrJ+TFdTGH1Vr0oqzISvXtw04DBmR8Q==
-X-Received: by 2002:a05:7300:f10a:b0:386:ad3b:a48a with SMTP id 5a478bee46e88-389fc7ffc2emr11747072eec.5.1797334680592;
-        Tue, 15 Dec 2026 03:38:00 -0800 (PST)
-X-Received: by 2002:a05:7300:f10a:b0:386:ad3b:a48a with SMTP id 5a478bee46e88-389fc7ffc2emr11746932eec.5.1797334679858;
-        Tue, 15 Dec 2026 03:37:59 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797334683; x=1797939483;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=++VCXdWFxoBAp9f3hekT58Pn9Okw+y5o+UyGVwtKxss=;
+        b=XKSOUoaWRnY0IMvSvjrj1aKrxv6gqPCyIJnD5GvTCHiPuwirjlIINnTgf86NOxcvRy
+         6pvNZBYdErT0q/wehbC3wxU/4zYKwMSIunnoECARf8Dj+DnS80eafTZ/FpJQ9umIM/kC
+         clLOYUBSQVYcK7vc/HWnJ4oytMqi2RMWSW3F0RG5M2ttimtk1/ObZuz5kXu9DUpqQwEO
+         ufpD+UQ0Bz9w2MSKDBTuCkFq2oNotcGdC97iuqxaSWikCYog3bqn09gUl0fAJYGYL31B
+         Zc6ZAJlC/DjFGfOGoFS7MY+6f6x52S7/TxYLQc8L+G4UgDbrgGD+baSSBVh2/JM+i4Ps
+         QO1A==
+X-Forwarded-Encrypted: i=1; AL+hErFFub5IkO+fTMUSmk5PvrktzYjPayjOPgd/sxBdOoJ1Tw+VDOs/7rkBXNwOtduraN8ZqKWe4qKexDus1Fg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE9ycNrnAca5IpydIeB62owRIaTTxkoCgM5eQAKXeKkfpovF8c5
+	3+MZhJknsR4Tj3VKVvlKMiCi7PBtTaLTCjdT1QVQsDnI4Xbw/6Vie76VAOasWtnOw9ILW2xTtRL
+	2OJT1jLrqommkJZQBVeoeYb647aQlITefqVS5aDMR8JJFka8m/qVYdOWlKhKCq/plsio=
+X-Gm-Gg: AZFdTZea2NrVHSSNaKNf9vtbFhCora54XZWt0ky8n6VjpMM3KaT9k2iFCW/OWsgA4D3
+	CqoUgMHrgGje/Zm4t/ZqJM3mlS0rrLLp9h04H7Juv/pvReVfyDbKUa2liJDDaB9EpLqAorUyxl6
+	1mIbXqfeeeZV9uc2JJ5ECItAj6SMAGFXHMcsiP3oC/wMSrjoUVS0qDBduLwDBu9RMv2hbM71WT7
+	NCBoI6+BgAgUk0xENuGVBk8oULmbYh/NXAdp0MzCGBQwiJ93wllDCAZzrO1wVhW3iWKI4aa/AwQ
+	I8U4Eb9ejnO7bVvOl5BgeXi7JO6x0bCaLWdjgpvenJXKTBw9mlow62+knXr39ohLZhYtlJxEfCq
+	bTjM/VdWeCInfnWd3TVzEP0vFZ6MgDhquUFQzEZbHOdp/GEb6AAnYWccS+P5YptDiX8QKKvRCg5
+	zlAEpL/gPvsguQAoT0L1Jto8588LWQng==
+X-Received: by 2002:a05:7300:1909:b0:384:6487:b155 with SMTP id 5a478bee46e88-38a40b526d2mr2598522eec.29.1797334682819;
+        Tue, 15 Dec 2026 03:38:02 -0800 (PST)
+X-Received: by 2002:a05:7300:1909:b0:384:6487:b155 with SMTP id 5a478bee46e88-38a40b526d2mr2598407eec.29.1797334682092;
+        Tue, 15 Dec 2026 03:38:02 -0800 (PST)
 Received: from hu-c-gdjako-lv.qualcomm.com (Global_NAT1.qualcomm.com. [129.46.96.20])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cb72dsm4654608eec.8.2026.12.15.03.37.58
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cb72dsm4654608eec.8.2026.12.15.03.38.00
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 03:37:59 -0800 (PST)
+        Tue, 15 Dec 2026 03:38:01 -0800 (PST)
 From: Georgi Djakov <georgi.djakov@oss.qualcomm.com>
 To: sj@kernel.org, akpm@linux-foundation.org
 Cc: damon@lists.linux.dev, linux-mm@kvack.org, david@kernel.org, jgg@ziepe.ca,
@@ -120,10 +120,12 @@ Cc: damon@lists.linux.dev, linux-mm@kvack.org, david@kernel.org, jgg@ziepe.ca,
         sudaraja@quicinc.com, sukadev@quicinc.com, pdaly@quicinc.com,
         obabatun@quicinc.com, georgi.djakov@oss.qualcomm.com,
         djakov@kernel.org
-Subject: [RFC PATCH 0/2] mm/damon: migrate pages to a specific zone within a node
-Date: Tue, 15 Dec 2026 03:37:55 -0800
-Message-Id: <20261215113757.1239042-1-georgi.djakov@oss.qualcomm.com>
+Subject: [RFC PATCH 1/2] mm/migrate: allow migration target allocation to be capped at a zone
+Date: Tue, 15 Dec 2026 03:37:56 -0800
+Message-Id: <20261215113757.1239042-2-georgi.djakov@oss.qualcomm.com>
 X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261215113757.1239042-1-georgi.djakov@oss.qualcomm.com>
+References: <20261215113757.1239042-1-georgi.djakov@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -133,108 +135,228 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0NiBTYWx0ZWRfX/Uq8WXJ1oGSv
- qgsUaX7SX/5Tn0rVbUf+I98hAYQJLUDR3DqXTQFl4oOG4xRs9LlvI9D6ne08o7jhSBVUsZ+CPPl
- L35E2Mj6njyJQYX6hlMCmI4pCButKiM=
-X-Authority-Analysis: v=2.4 cv=W8atxhWk c=1 sm=1 tr=0 ts=6b212699 cx=c_pps
- a=Uww141gWH0fZj/3QKPojxA==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
- a=583ra03oyRkfm8qM:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=7c2DSRdwlPQIyOYFp0kA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
- a=PxkB5W3o20Ba91AHUih5:22
-X-Proofpoint-ORIG-GUID: a9TztBrNoa7aS7bOekIoOrEuz0AN2W8E
-X-Proofpoint-GUID: a9TztBrNoa7aS7bOekIoOrEuz0AN2W8E
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0NiBTYWx0ZWRfX4lUeUNgKN1EY
- pCxsCl4SvPKsraKu3aHdiOeSdGrDDrONsYUsGVuoXguG3xQIa5FV4ZeZfuwwUT7XyXUPThzRcBv
- jZzc4BwHvW9CFw1Mj/nZErmMVEwsA7XzolbF+fTKG/SWn1i3oahqKgl8zecGtwGLzxh2+Ej1I09
- ANHMoKCInWyCoJkBKfan0xj/lmjcqVPMDZ+daTRH5kP95vBWext9iT4ncYI96QwRi6Zl4i6YPu1
- jJt5JqjY9oNvbA+hPkmSt/uxBBnMap5jtPdj6XmFuHFgIkagya4hUMFudDwVB+0UVdpqJlusVP+
- qjxJZo3C7l5iSixDcQBeZsQbw8ve4o9Z3F2OWumZRSZ0N7OhvYPr371FMpP0OCkpaSkNYZ3PAcX
- levbu+IqkzVBKZ77H/cXDWpCKC9mNVkmw50D2B/6+aRMws1hkLFNC7H3jQpULXEGciwMG1dtwwv
- VDXGTND4DVp9Zzdl2mg==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0NiBTYWx0ZWRfX/I8ukVjw637g
+ M8a3TMLso5r/p/mqSTo0lOyjWsRPD4M/yJqipU6Kmw3OcLgl9vORxuwNo0zZCgmjTrYEsbTNRLw
+ 7KDUP8pfCU99GmI3YMoShbPZoGs2nrQ=
+X-Authority-Analysis: v=2.4 cv=c4Y+0h9l c=1 sm=1 tr=0 ts=6b21269b cx=c_pps
+ a=PfFC4Oe2JQzmKTvty2cRDw==:117 a=ouPCqIW2jiPt+lZRy3xVPw==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22 a=EUspDBNiAAAA:8
+ a=vRBaaH-dIJbioxX5n_oA:9 a=6Ab_bkdmUrQuMsNx7PHu:22
+X-Proofpoint-ORIG-GUID: T-r6szZ06a8GnATWIoIy7rMPJ5phBjjP
+X-Proofpoint-GUID: T-r6szZ06a8GnATWIoIy7rMPJ5phBjjP
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0NiBTYWx0ZWRfX6o1LmY4JeFOU
+ DY74W+U+yU1r92WFbYs37Ba90tRSZzJApjUfjLkIbNBrJM4S0SR0j8Sj9Wg6RxooOL7XL8wpQ42
+ r2/3N76KrEkRLfwBAODi64RlN1WAmcV3MFR2QbWea1JIaSTP2Hog4MNyssmzSfXRI1czykIV7cv
+ RI/9huo8zTYFdbfVYqhM20dNjZMFHyFms1UQov3sWOAiUrMXXHsZhe4t7bGtq/7uq8lpR6rUOkg
+ sbBjTl1bJgwxC/pEOluHALh+O84PsWEx2lAQrdkxdRTEFHdX6OaeTR08leB+3N/qE5vgzPlrOHT
+ H/OSQ1SBSNE48s1s+NI7AywfITa1xlSzirNUgSdckwE6WeIqo65Z55nFB5fzcE9HZPG5UHcjX6c
+ aF1vOE2O+6k/4lOG5bDA/nk/Kvju8w==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 bulkscore=0 clxscore=1015 spamscore=0 lowpriorityscore=0
- adultscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150046
+ spamscore=0 bulkscore=0 phishscore=0 adultscore=0 lowpriorityscore=0
+ suspectscore=0 malwarescore=0 classifier=typeunknown authscore=0 authtc=
+ authcc= route=outbound adjust=0 reason=mlx scancount=1
+ engine=8.22.0-2612040000 definitions=main-2612150046
 
-This series lets a DAMOS migrate_{hot,cold} scheme move pages into a
-specific zone of a node, so that occupancy can be rebalanced between
-sibling zones of the same node under a user-defined policy.
+Migration callers can already steer the destination node of a migration
+via migration_target_control::nid, but not the destination zone: the zone
+is derived solely from the gfp mask, which can only express the coarse
+zone classes (DMA/DMA32/NORMAL/HIGHMEM/MOVABLE) and always prefers the
+highest eligible zone. There is no way to say "migrate these folios, but
+do not place the destinations above zone X of the target node".
 
+This is needed for intra-node zone balancing, where pages must be moved
+from an over-occupied zone into a specific sibling zone of the same node.
+None of the existing node-granular mechanisms (demotion, DAMON node
+migration, NUMA balancing) can express a zone target.
 
-Motivation
+Add a zone_idx field to migration_target_control that specifies the
+highest zone the destination folio may be allocated from. In
+alloc_migration_target(), when a constraint is set, reselect the gfp zone
+bits so that gfp_zone() yields the requested ceiling; the page allocator
+then naturally falls back to lower zones if the ceiling zone cannot
+satisfy the request. The field is a ceiling, not an exact target: there
+is no zone floor in the allocator, so a full ceiling zone falls back
+downward rather than failing.
 
-On single-memory-node systems that use ZONE_MOVABLE for power management
-(e.g. phones and other embedded devices that offline and online memory
-blocks to save power), a hotremove+hotadd cycle leaves the zones of the
-node badly balanced. Offlining migrates the movable pages down into
-ZONE_NORMAL; when the block is later onlined again as ZONE_MOVABLE, the
-movable zone comes back almost empty while ZONE_NORMAL stays full of the
-displaced anonymous pages. Allocation requests that must come from
-ZONE_NORMAL then run into reclaim even though there is plenty of free
-memory one zone over.
+Signed-off-by: Georgi Djakov <georgi.djakov@oss.qualcomm.com>
+---
+ mm/damon/ops-common.c |  1 +
+ mm/gup.c              |  1 +
+ mm/internal.h         |  3 +++
+ mm/memfd_luo.c        |  1 +
+ mm/memory-failure.c   |  1 +
+ mm/memory_hotplug.c   |  1 +
+ mm/mempolicy.c        |  1 +
+ mm/migrate.c          | 33 ++++++++++++++++++++++++++++++---
+ mm/page_alloc.c       |  1 +
+ mm/vmscan.c           |  1 +
+ 10 files changed, 41 insertions(+), 3 deletions(-)
 
-Nothing corrects this automatically - the page allocator fills zones in a
-fixed order and kcompactd only compacts within a zone, never across zones.
-
-This RFC adds a generic "migrate into zone X" capability driven by DAMON
-policy. It does reuse the generic DAMON/DAMOS machinery and adds a new
-capability as the existing node-to-node mechanism cannot express an
-intra-node zone target (e.g move page from ZONE_NORMAL to ZONE_MOVABLE
-of the same node).
-
-Patch 1 adds migration_target_control::zone_idx, a ceiling on the
-destination zone of a migration. alloc_migration_target() reselects the
-gfp zone bits so gfp_zone() yields the requested zone; the allocator 
-still falls back to lower zones if the ceiling zone is full.
-
-Patch 2 adds a per-scheme target_zone for the migrate actions, plumbed
-down to zone_idx. With it set, the operations layer no longer treats
-same-node migration as a no-op: a folio is skipped only when it is
-already on the target node AND in the target zone, and migrated
-otherwise. This makes intra-node zone balancing an ordinary DAMOS scheme
-(e.g. a paddr scheme over ZONE_NORMAL, action migrate_cold,
-target_zone = ZONE_MOVABLE). Exposed via sysfs next to target_nid;
-defaults to DAMOS_NO_TARGET_ZONE (-1).
-
-TODO:
-- Document target_zone (ABI + admin-guide), add sysfs selftest
-- The vaddr path not wired yet — only paddr migrate supports target_zone;
-  vaddr weighted multi-dest path stays node-only
-- Figure out if "ceiling" the right exposed semantic, or should it be an
-  exact target that fails rather than falls back
-- Check if a NUMA_NO_NODE target_nid combined with a zone target (migrate
-  within each page's own node to a given zone) is worth supporting
-- NUMA_NO_NODE + zone target (migrate within each page's own node to a
-  zone) is not supported yet
-- hugetlb - the patch1 zone constraint doesn't apply to the hugetlb
-  allocation branch, which is fine for the anon use case for now
-
-Georgi Djakov (2):
-  mm/migrate: allow migration target allocation to be capped at a zone
-  mm/damon: support migrating to a specific zone with migrate_{hot,cold}
-
- include/linux/damon.h    | 11 +++++++++++
- mm/damon/core.c          |  2 ++
- mm/damon/ops-common.c    | 23 ++++++++++++++++-------
- mm/damon/ops-common.h    |  3 ++-
- mm/damon/paddr.c         | 14 +++++++++++---
- mm/damon/sysfs-schemes.c | 28 ++++++++++++++++++++++++++++
- mm/damon/vaddr.c         |  3 ++-
- mm/gup.c                 |  1 +
- mm/internal.h            |  3 +++
- mm/memfd_luo.c           |  1 +
- mm/memory-failure.c      |  1 +
- mm/memory_hotplug.c      |  1 +
- mm/mempolicy.c           |  1 +
- mm/migrate.c             | 33 ++++++++++++++++++++++++++++++---
- mm/page_alloc.c          |  1 +
- mm/vmscan.c              |  1 +
- 16 files changed, 112 insertions(+), 15 deletions(-)
-
+diff --git a/mm/damon/ops-common.c b/mm/damon/ops-common.c
+index adbdba6dc6da..2b5026ae38e8 100644
+--- a/mm/damon/ops-common.c
++++ b/mm/damon/ops-common.c
+@@ -429,6 +429,7 @@ static unsigned int __damon_migrate_folio_list(
+ 		.gfp_mask = (GFP_HIGHUSER_MOVABLE & ~__GFP_RECLAIM) |
+ 			__GFP_NOMEMALLOC | GFP_NOWAIT | __GFP_THISNODE,
+ 		.nid = target_nid,
++		.zone_idx = MTC_NO_ZONE_CONSTRAINT,
+ 	};
+ 
+ 	if (pgdat->node_id == target_nid || target_nid == NUMA_NO_NODE)
+diff --git a/mm/gup.c b/mm/gup.c
+index ace9e6832a39..3dc4bd7d8509 100644
+--- a/mm/gup.c
++++ b/mm/gup.c
+@@ -2482,6 +2482,7 @@ migrate_longterm_unpinnable_folios(struct list_head *movable_folio_list,
+ 			.nid = NUMA_NO_NODE,
+ 			.gfp_mask = GFP_USER | __GFP_NOWARN,
+ 			.reason = MR_LONGTERM_PIN,
++			.zone_idx = MTC_NO_ZONE_CONSTRAINT,
+ 		};
+ 
+ 		if (migrate_pages(movable_folio_list, alloc_migration_target,
+diff --git a/mm/internal.h b/mm/internal.h
+index 23e4788b22e8..29b1376c5abf 100644
+--- a/mm/internal.h
++++ b/mm/internal.h
+@@ -1266,8 +1266,11 @@ struct migration_target_control {
+ 	nodemask_t *nmask;
+ 	gfp_t gfp_mask;
+ 	enum migrate_reason reason;
++	int zone_idx;
+ };
+ 
++#define MTC_NO_ZONE_CONSTRAINT (-1)
++
+ /*
+  * mm/filemap.c
+  */
+diff --git a/mm/memfd_luo.c b/mm/memfd_luo.c
+index b8b995f65e8c..7e688bb4f260 100644
+--- a/mm/memfd_luo.c
++++ b/mm/memfd_luo.c
+@@ -141,6 +141,7 @@ static int memfd_luo_migrate_folio(struct folio *folio)
+ 		/* Not movable, so the target is neither in ZONE_MOVABLE nor CMA. */
+ 		.gfp_mask = GFP_USER | __GFP_NOWARN,
+ 		.reason = MR_LONGTERM_PIN,
++		.zone_idx = MTC_NO_ZONE_CONSTRAINT,
+ 	};
+ 	LIST_HEAD(source);
+ 	bool isolated;
+diff --git a/mm/memory-failure.c b/mm/memory-failure.c
+index 227148d116dd..0e4fef9fb8ac 100644
+--- a/mm/memory-failure.c
++++ b/mm/memory-failure.c
+@@ -2893,6 +2893,7 @@ static int soft_offline_in_use_page(struct page *page)
+ 		.nid = NUMA_NO_NODE,
+ 		.gfp_mask = GFP_USER | __GFP_MOVABLE | __GFP_RETRY_MAYFAIL,
+ 		.reason = MR_MEMORY_FAILURE,
++		.zone_idx = MTC_NO_ZONE_CONSTRAINT,
+ 	};
+ 
+ 	folio_lock(folio);
+diff --git a/mm/memory_hotplug.c b/mm/memory_hotplug.c
+index d5ed0f1350c3..a6f6c2a532fd 100644
+--- a/mm/memory_hotplug.c
++++ b/mm/memory_hotplug.c
+@@ -1916,6 +1916,7 @@ static void do_migrate_range(unsigned long start_pfn, unsigned long end_pfn)
+ 			.nmask = &nmask,
+ 			.gfp_mask = GFP_KERNEL | __GFP_MOVABLE | __GFP_RETRY_MAYFAIL,
+ 			.reason = MR_MEMORY_HOTPLUG,
++			.zone_idx = MTC_NO_ZONE_CONSTRAINT,
+ 		};
+ 		int ret;
+ 
+diff --git a/mm/mempolicy.c b/mm/mempolicy.c
+index a247002148cd..846daf994038 100644
+--- a/mm/mempolicy.c
++++ b/mm/mempolicy.c
+@@ -1373,6 +1373,7 @@ static long migrate_to_node(struct mm_struct *mm, int source, int dest,
+ 		.nid = dest,
+ 		.gfp_mask = GFP_HIGHUSER_MOVABLE | __GFP_THISNODE,
+ 		.reason = MR_SYSCALL,
++		.zone_idx = MTC_NO_ZONE_CONSTRAINT,
+ 	};
+ 
+ 	nodes_clear(nmask);
+diff --git a/mm/migrate.c b/mm/migrate.c
+index ba7732389a84..64f515bcc00c 100644
+--- a/mm/migrate.c
++++ b/mm/migrate.c
+@@ -2336,9 +2336,35 @@ struct folio *alloc_migration_target(struct folio *src, unsigned long private)
+ 		gfp_mask |= GFP_TRANSHUGE;
+ 		order = folio_order(src);
+ 	}
+-	zidx = folio_zonenum(src);
+-	if (is_highmem_idx(zidx) || zidx == ZONE_MOVABLE)
+-		gfp_mask |= __GFP_HIGHMEM;
++
++	if (mtc->zone_idx != MTC_NO_ZONE_CONSTRAINT) {
++		/*
++		 * The caller requested a specific destination zone ceiling.
++		 * Reselect the gfp zone bits so that gfp_zone() yields that
++		 * zone; the allocator still falls back to lower zones if the
++		 * ceiling zone is full.
++		 */
++		gfp_mask &= ~GFP_ZONEMASK;
++		if (mtc->zone_idx >= ZONE_MOVABLE)
++			gfp_mask |= __GFP_HIGHMEM | __GFP_MOVABLE;
++#ifdef CONFIG_HIGHMEM
++		else if (mtc->zone_idx == ZONE_HIGHMEM)
++			gfp_mask |= __GFP_HIGHMEM;
++#endif
++#ifdef CONFIG_ZONE_DMA32
++		else if (mtc->zone_idx == ZONE_DMA32)
++			gfp_mask |= __GFP_DMA32;
++#endif
++#ifdef CONFIG_ZONE_DMA
++		else if (mtc->zone_idx == ZONE_DMA)
++			gfp_mask |= __GFP_DMA;
++#endif
++		/* else: ZONE_NORMAL ceiling, no zone bits needed */
++	} else {
++		zidx = folio_zonenum(src);
++		if (is_highmem_idx(zidx) || zidx == ZONE_MOVABLE)
++			gfp_mask |= __GFP_HIGHMEM;
++	}
+ 
+ 	return __folio_alloc(gfp_mask, order, nid, mtc->nmask);
+ }
+@@ -2362,6 +2388,7 @@ static int do_move_pages_to_node(struct list_head *pagelist, int node)
+ 		.nid = node,
+ 		.gfp_mask = GFP_HIGHUSER_MOVABLE | __GFP_THISNODE,
+ 		.reason = MR_SYSCALL,
++		.zone_idx = MTC_NO_ZONE_CONSTRAINT,
+ 	};
+ 
+ 	err = migrate_pages(pagelist, alloc_migration_target, NULL,
+diff --git a/mm/page_alloc.c b/mm/page_alloc.c
+index c8478bbd41b7..3637d415ebb8 100644
+--- a/mm/page_alloc.c
++++ b/mm/page_alloc.c
+@@ -7259,6 +7259,7 @@ static int __alloc_contig_migrate_range(struct compact_control *cc,
+ 		.nid = zone_to_nid(cc->zone),
+ 		.gfp_mask = cc->gfp_mask,
+ 		.reason = MR_CONTIG_RANGE,
++		.zone_idx = MTC_NO_ZONE_CONSTRAINT,
+ 	};
+ 
+ 	lru_cache_disable();
+diff --git a/mm/vmscan.c b/mm/vmscan.c
+index 173d61dec5cc..e4199510f0e5 100644
+--- a/mm/vmscan.c
++++ b/mm/vmscan.c
+@@ -1256,6 +1256,7 @@ static unsigned int demote_folio_list(struct list_head *demote_folios,
+ 			__GFP_NOMEMALLOC | GFP_NOWAIT,
+ 		.nmask = &allowed_mask,
+ 		.reason = MR_DEMOTION,
++		.zone_idx = MTC_NO_ZONE_CONSTRAINT,
+ 	};
+ 
+ 	if (list_empty(demote_folios))
