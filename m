@@ -1,109 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356627;
-	b=ML67MQPlRZukr6ehL8rZdr155S7kVAR2O/hbsyRsWcStN+sc24zwfMIb0abT4hVdxNr5
-	 4mEe+apYcuzOUYi4ossrnxUnR2ASCynKc3bQl2SrhoimCxdr+4yMmI2a0TZAbQmsK7mDG
-	 VCMDtxQELfCZ7tygvi46i8a6ega81jB2PNJDabxcYPOGK1VtVnC2s0G0QitxxivQHm1cW
-	 ej9xnDDvSTZlInZnh1j/se17jbbH6fi1Bhbtjk/GjAOllkLGpbLq+Vt3vAkgbXPCnZGxh
-	 ZYTqOULFsJMaMA3gMYSZYoXWRTDRq+Ix5/v6SixvCx8EIR6On0M3n+ieBn05kwgK/dA==
+	t=1797356639;
+	b=D/nWchc1idEOp/qFLlAZ12M4b35+S4Eam1skpPQnkMeToqvEJeF2bpJos+XAk0V9REJA
+	 xrZ+nuKDzNuYvkK6YvMkzlbXnE6dMRIRwOQjyJT5IXFnya1w20RYulIixl+KhNbzR1MUm
+	 puC28Gp+a2dxI00n2sSFtE/dtSGWKYwVDMAONdvZsQKg8g0NnGcDD09WTPWBhBstOgwpW
+	 BF4iM6jeXw4xfHRbJfQbD2iJ+a0+xyqFlDgpCl8Nc5V9n9U6fxyiTWezOw3ycal8PYcMX
+	 U1HpB1V6yZB4m90v5HnchaO7WhIDFSdJs6easY5SPnZXaEIw6xgCYYhvUZVRvFIV68w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356627;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=5Xbh71TpOZzfmquz01eeL0BhjNGgVHS1xqzXIlCI1KU=;
-	b=30qCUMZnBdJNsF7ZciQcVne4mHov+T9HpoB79RZxyCe8lbA3GrvlEyiyxRQ//0snGCjl
-	 fqdnJmwi5ZVfmkK/xgkzo7US/Gg7dXOobEju95UDGbXESqzg3egk27q+EsmFMvHtjAHOo
-	 rUVNq3tpnrOrDlEfY1ohmNclOxtw8Cl8C1gAbo/37jyObaFX5UyCEjpjjqnoc8KzMEZbV
-	 Eri7eYsMJmFZZwRcTiB8giLRhP01geF6ENAXZYsd7x4mc8GCGxgQ2pObczYZVB9RcKj0/
-	 1xfD3WdtnV9uSzlm9mugMBrZ8mTWG0OpDiDcTbGG5UyyLaKIDhXM1H46I+osvrOrCpw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356639;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:
+	 X-Source-L:X-Exim-ID:X-Source:X-Source-Args:X-Source-Dir:
+	 X-Source-Sender:X-Source-Auth:X-Email-Count:X-Org:X-Source-Cap:
+	 X-Local-Domain:X-CMAE-Envelope;
+	bh=H8sOieW4HbHyYOXFbHOaqv8J6qai5l5n3SE0MGdjuko=;
+	b=Y5633sOzOquv1xBYTB4tAKCrAvyUcQZ3oS6TjSCsGTK2prrv2djCCBFv4FzukNXDjwCB
+	 eaXEXQQ6onpLufrZiaz+s6PwJ3Aa9oZ0Sxhnuk1kgMpbbFE482/dE00W2xhfmA878dgVm
+	 axt4Bt+T+n9aUMRgWssBlVoIE4veKJELIShKUoaYbhr2K7PV3+Iz+bwxhwsQVICm5Qlv9
+	 7K/MqevRKEjDJ5aR5GZ+1h6ajlT2P8ugKH2+PFEob81fH1OMxw0mW3htGAzjOInJ8eURb
+	 dVSceg/QxR/lN15ZXag5HgEzpxYXLfV4vMCRd46BMau/xw+325TZHQlj+i/8JRu1HRg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qkT2awlC;
-	arc=none smtp.remote-ip=209.85.128.41
-Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ut3gzfTF;
+	arc=none smtp.remote-ip=35.89.44.37
+Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A62606A33E
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:43:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91A62606A33E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A78BC606A33D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:43:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A78BC606A33D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qkT2awlC
-Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-49d05d51553so8149475e9.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:43:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797356625; x=1797961425; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=5Xbh71TpOZzfmquz01eeL0BhjNGgVHS1xqzXIlCI1KU=;
-        b=qkT2awlCX+gAhEv8wZBhQwYoHNmdxFIClRQWGNSh3wdVhzoYLo9BqQKrw8H6sTcF+T
-         2Azc2Ka08A/lEmPynmh88t0BApkPrpbMU5BJ/m8ou/RwhnUruBhma4hDDcH2W0ahQ/iP
-         aMDOQfLYTN8hCdpAJJP8Mw2KH2jTI0HeweLas9qSvIxD/2mh0kJfZTQJt/f9jNFrKyCy
-         IowR30DOXPm/6g1L31uoKlU2ndJ5qhBBm2FdZ+jcDXpGaNAIY0ipI72mjmg16BVY2b8g
-         qCRE5aM1PrHU/Daj/kivPA6mSZ6QXyJnVMLj4K4pr+jgo+bOZxNKQ9xWRMZyT9vWLxkf
-         uqUw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797356625; x=1797961425;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=5Xbh71TpOZzfmquz01eeL0BhjNGgVHS1xqzXIlCI1KU=;
-        b=WeIFGaM+zZ9IUFyxmUtyu/QkhyV8zzNJhnhbD4nWickkMMSgutjDwRXRPNE/MvRrV9
-         PdB8nu3d9qkY4uuIv94QFPLErO7vXKL0YFUP/fZFfc0DLE4ZEeEP8HdadsRDVpAOqx/P
-         eIqCWHrh40d9dYnzEGbnMALC+7a7irGtnfD1uzlQY/Td4NdSwKr41bTloQjTvhk+Vjuc
-         9LUNB/5WKjZqmvB39OaRIxXbkgEgj1/teaF9motrfD0UWKAy0E2Lww9EJn/0SgiZSaJh
-         p/KjNRaS6kDOvpO3SiE041Tdk5jMV4bf2FJMcOLolsySu4D2pw84Uus/XxOLcv00GOKk
-         prOQ==
-X-Forwarded-Encrypted: i=1; AL+hErHJptk4QgKQKc8sLW+3noBodjJOy2WregTILdIVehF+XpLeZ+8botTiLNr1k9U3kq2qbruSlt5tbrlmsdM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGB9BTfoAtQvW9HNas8LVuBjE33NvBJ0ZoOA6DHazK+WLkNdJZd
-	e889vzVS1vGZWYAh2RT6qr2SZD+mLwrrBR6yMwBwVqW/iO5FMSX9PC93IlLeHc7ZNT8=
-X-Gm-Gg: AZFdTZff1UGjrMH6vVYqf/aqv7uCyAsFWdyOPcVcuhb41Hmijs3Z/yA/Jjq4n5AQ3zH
-	TRjIdcpKk+jFO/Ckt696iS3u75O4IAIL3tjh9Gsx7Djsrmav2c85rwVbR4FIx0gjBd7xDPtOTJL
-	n/XGNOGG7cdcXssjySQ+j9Ky2d3u8cs1RB7cIrx0wGOTz5whrzfDpFwz07uLGX1jc2MQYqTTPkQ
-	/PNBWDdYEbLmyeKE5wbYOA/QJ0R+QKqGczsJEqP1Q9sxAhROyQ79m1lTkzoMQAi6xsfSlXxDeCW
-	yidiKmuxmVLNAofkJXioEkgnkxBq6U++inxarAIv0UtTTrR1wzBtdKAw8Vua313fWss3p56xW76
-	l7XmYBPxMPeHi9qfT81VKhpnqxyEalHU/cRxBznApConZPyo/UJ6oXMOhfcXnxE9bVEyyG6lY54
-	+WTyVpGyHnAbDsy3QIRPa4RG72jVF4Of23ugYUAD+VmW1VB3l9lKjdko1wKlsH2kNRMcw7K/yUv
-	sYqxJyP5XTbGUeSWGCswbFomQJR/3cb+rIkI5VaVx3jLl1B56ghGwH0Dxzu0WivRQWR2S4LcBto
-	zrBHr08JMQKHWdgV7W8H+yCcinQmz5P2dahrjuoN27yMbW519Lu8KF8=
-X-Received: by 2002:a05:600c:540f:b0:4bd:46dd:e650 with SMTP id 5b1f17b1804b1-4bd46dde6f3mr157213125e9.1.1797356625059;
-        Tue, 15 Dec 2026 09:43:45 -0800 (PST)
-Received: from [10.1.1.59] ([109.255.181.4])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd7dbb6sm65675455e9.1.2026.12.15.09.43.43
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 09:43:44 -0800 (PST)
-Message-ID: <a619809a450218bd8119e0db2d11b83817764e52.camel@linaro.org>
-Subject: Re: [PATCH v4 2/7] firmware: samsung: acpm: add TMU set_hysteresis
- op
-From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
-To: Tudor Ambarus <tudor.ambarus@linaro.org>, Krzysztof Kozlowski	
- <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar	
- <alim.akhtar@samsung.com>, Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, 
- "Rafael J. Wysocki"	 <rafael@kernel.org>, Daniel Lezcano
- <daniel.lezcano@kernel.org>, Zhang Rui	 <rui.zhang@intel.com>, Lukasz Luba
- <lukasz.luba@arm.com>, Alexey Klimov	 <alexey.klimov@linaro.org>, Rob
- Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
- Dooley <conor+dt@kernel.org>
-Cc: Christian Loehle <christian.loehle@arm.com>, Juan Yescas
-	 <jyescas@google.com>, kernel-team@android.com, 
-	linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Date: Tue, 15 Dec 2026 17:44:20 +0000
-In-Reply-To: <ec68bad8-6c04-41bb-a7e7-b7e3d620248b@linaro.org>
-References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
-	 <20261215-b4-acpm-tmu-irq-storm-v4-2-46402d9fa4d8@linaro.org>
-	 <ec68bad8-6c04-41bb-a7e7-b7e3d620248b@linaro.org>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9+build1 
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=ut3gzfTF
+Received: from eig-obgw-5001b.ext.cloudfilter.net ([10.0.29.181])
+	by cmsmtp with ESMTPS
+	id dVsixrqcjVK9UdWZCxx1YB; Tue, 15 Dec 2026 17:43:58 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id dWZBxu9F9kya2dWZBxbHWC; Tue, 15 Dec 2026 17:43:58 +0000
+X-Authority-Analysis: v=2.4 cv=IqQecK/g c=1 sm=1 tr=0 ts=6b217c5e
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10 a=xNf9USuDAAAA:8
+ a=nGYPxU5S1NsEpa-GCqcA:9 a=CjuIK1q_8ugA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=In-Reply-To:Content-Type:MIME-Version:References
+	:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:Content-Transfer-Encoding
+	:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-Sender:
+	Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:List-Unsubscribe:
+	List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=H8sOieW4HbHyYOXFbHOaqv8J6qai5l5n3SE0MGdjuko=; b=ut3gzfTF3FSwFY4kNuxysEgx59
+	1UXHgqNGFrs1qnvMOxF+2L1LTkD2nylA/K/tU/KO8zTXATSgqNTlPx6F7gemMMtBSCg2GmX5lfxdY
+	02FyMROK0ApJ0o4RSsv6RwEIyn/Ktp98Uhv69ETbU5NxPnYwLVwisO0enY0qfGlr2aCzjq9o/m58+
+	pt4/jxKDOL8VReYP/mwaJ5MNHC54R7/BE2A8C2RzPw/kY9WJ1KSn6F405mzvHEgqahmDWCM0BSz5N
+	Qexf+62YWVxkWb3xFA4ikyQLUDxHQk9pBhM+59YOW4ivCAf8yZXzj4qoWpP/dj6dMx8tXSLbZppH+
+	INIRVryA==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:34662 helo=server.roeck-us.net)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xdWZA-00000001Rtb-0QVp;
+	Tue, 15 Dec 2026 23:13:56 +0530
+Date: Tue, 15 Dec 2026 09:43:54 -0800
+From: Guenter Roeck <linux@roeck-us.net>
+To: Emfox Zhou <emfox@debian.org>
+Cc: Maximilian Luz <luzmaximilian@gmail.com>,
+	Ivor Wanders <ivor@iwanders.net>, linux-hwmon@vger.kernel.org,
+	linux-doc@vger.kernel.org, platform-driver-x86@vger.kernel.org,
+	linux-kernel@vger.kernel.org, sashiko-reviews@lists.linux.dev
+Subject: Re: [PATCH v4] hwmon: (surface_fan) Expose fan1_min when
+ minimum-speed command is supported
+Message-ID: <50d2d7e7-a752-4940-87e3-b762b69aeae0@roeck-us.net>
+References: <20261214050526.924043-1-emfox@debian.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,26 +84,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214050526.924043-1-emfox@debian.org>
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xdWZA-00000001Rtb-0QVp
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net (server.roeck-us.net) [108.223.40.66]:34662
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 68
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfJ7zUlxyClBB4A7FGRXtd8zUj5EZtQAmRukRhYd4C2cYsdIdEKGWJy1tbS07msOS7ZIee9JxDcfRDr88o8qJa3vTAxcceyJ5N7RFggnvZ0BE01sfzg42
+ kfmICJp0jasn2gIQSoi7xHsePR0B/lWPm5uojjzf8JucURPuzvWGEYhSojGFAroVELUptBXUjQaEra0GtpHve4pwo6y81HrLuwTtpQ40hrluLPXXv3oITnHW
 
-Hi Tudor,
+On Mon, Dec 14, 2026 at 01:05:26PM +0800, Emfox Zhou wrote:
+> The EC FAN 0x0b command sets a minimum fan speed; 0 restores the
+> default.  Expose it as fan1_min, gated by the has_fan_min property
+> added by the platform/surface patch (Message-ID:
+> <20261213055006.1963587-1-emfox@debian.org>).
+> 
+> The EC keeps its own curve; reads return the last value written.
+> FAN 0x17 has no response on the tested Surface Pro 8.  Values are
+> clamped to 0..U16_MAX.
+> 
+> The EC cannot read the floor back; fan1_min returns the last value
+> successfully written through the attribute, and is 0 until then.  The
+> floor is cleared when the driver is unbound and re-applied after resume
+> or hibernation restore.
+> 
+> Tested on a Surface Pro 8: writing 3000 reads back 3000; writing 0
+> clears the request.
+> 
+> Signed-off-by: Emfox Zhou <emfox@debian.org>
 
-On Tue, 2026-12-15 at 15:41 +0200, Tudor Ambarus wrote:
->=20
->=20
-> On 12/15/26 2:57 PM, Andr=C3=A9 Draszik wrote:
-> > +static int acpm_tmu_set_data(struct acpm_handle *handle,
-> > +			=C2=A0=C2=A0=C2=A0=C2=A0 unsigned int acpm_chan_id, u8 type, u8 tz,
-> > +			=C2=A0=C2=A0=C2=A0=C2=A0 const u8 *data, size_t len)
->=20
-> nit: const u8 data[8] would match the ops prototypes.
-
-Updated in v5.
-
->=20
-> Fine by me to go via the thermal tree, but I guess it's
-> Krzysztof to decide:
->=20
-> Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
+Applied.
 
 Thanks,
-Andre'
+Guenter
