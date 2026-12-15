@@ -1,97 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353752;
-	b=imkzLQCav1F93DLdZre+1deRdNaZ6qvnRdljQhaV8JtJSJTqSyFZdVNKR996gMIDScxf
-	 YsNltQaEXF6EVzkRemnw+eYDtPoghI5P6XCVrni6iWDfptWhLFosfT3HhVfXFbgv3HRHf
-	 KEL9MiF489qHBTeaetPMByuQ83fJaj7rz/KWx/WbJtz+XbM6cg4gxmFkvO6uZtR0FCOvS
-	 2PwbuaUmyBeohQkj2jbvD+GLssWH7gsCyrYtNs3RdY0PBOCF05bYQiJOppjOc3t9/+0ax
-	 f8/3bv0uYcfMAJboaz1bG8HcoDY/2EnZTse9v/aen1+7/c0OYhZ/+ub/PEhzlrgk3QQ==
+	t=1797353898;
+	b=nkDuwqAJXww6vYDoTKwvf4FKlYZ5Tn+k5f77wXLPYyi+JwfJhLomcAgKsYDtQvfmR3yW
+	 jlbNCW3RJQ2aqQKsPPFj1MfF/mUrB+1zEhUYNY35H6mAKI9mNYiSVnM3dxtid/XeJ9xZ0
+	 5rRxyKbwo6mvey/Boi/mB+5pfT0U5nZStVXiMQUa4zRM4jS0WqCI2BAmndeAaIBjl2pmu
+	 gD+lTlCbZoD2OU40tllsLFHD/PkP9wOxqPOCZhyo4MENRcc10dKShMHWWZjARM60M0S8Z
+	 dGeB36PkuyZb57JL2KvO0e98s07me8ZoKzZ0lG/bIFEQAQ1xRjtvjv5fkHBw8HNDjYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353752;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=5dmZJMOgXJq8hb7b5qnRD3l37GPGqiuwQJp2FnvQcP0=;
-	b=vsaFoGOyUV4odcIJebYzf9gI7+5zERd/kttZkLbk5WGwHNCOAIq5etdGXa7pS/Eq06hj
-	 fRUuCkk6BrMkeFR94/J+uFIbHbfUdzVrlz8zfdYolllnVG7L2a+10aEk0yEJSeG7oXdbX
-	 fD6/aLYQKV0sYWdp30m8Tif7FXuoxCZpPzgNGNCVL1x903amYmpAq6yND9IuTjg4ZdDgJ
-	 kEQ0mpbRiJmFBI3jnrCaZMMqLsEAJ9GjBSmhpfziZVG8sAh1CbhWYuBf7WIxadRAmzCPe
-	 aVnLkW3gw+RqCiZkLS6mZaTYZTIyH1koh5HddkQFhM0sHLxb6qdHFQ1Dc+xMnHaQQag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353898;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=+ow+wc0nKvkLcl+3bdgGPNmJX5NbISJCVIsNLLW3yn0=;
+	b=sAXW82/gjj54sww59PQg3zKMmG9FdP5zdM95PpjrambtS2V+7aKOHZsLF7HUky8VCrqg
+	 YONeS2OV3sjW3lSYusCRU/3zlUrrnPEPszSggKiJJGMfYa9JaNTv7ZziXl3DtBZ2nG1Hz
+	 H/v5chE/XXx9S20oDTFTVy8YQ4o0NpxeInUzEdnrbi5wBn3+n9fWasKaTVrCZOVR6Nsdi
+	 CevaPZ/ZJQX8FPIWAjhzPx2OjVoHmzqBhhpps0lIGLWwAxRowOXy0EKP43I09cKxYhBpl
+	 jJX8gC4G9CFRMq7qGezVFO7RJkKVXk29ROfA1hMS3wTZFCyDAsMhRIVAOzoWMhKKzBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SIsdf6LG;
-	arc=none smtp.remote-ip=209.85.167.179
-Received: from mail-oi1-f179.google.com (mail-oi1-f179.google.com [209.85.167.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W24VVfc3;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4AAB606A321
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:55:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4AAB606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F07EC606A31D;
+	Tue, 15 Dec 2026 16:58:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F07EC606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SIsdf6LG
-Received: by mail-oi1-f179.google.com with SMTP id 5614622812f47-57f16997391so521907b6e.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:55:51 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=W24VVfc3
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797353751; x=1797958551; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=5dmZJMOgXJq8hb7b5qnRD3l37GPGqiuwQJp2FnvQcP0=;
-        b=SIsdf6LGV8i7fMKhG8jo/Fzvwcr/lFdxnmNKQB3NnoHHOZ+WaWS6sWc4rO6Rcahqmo
-         OSU7D/sYyqAE8pr3xxo8QPgZZD6N2aaUO3Kh8GcoETSTdAM+3fRpotDRbDGu7mDcROcw
-         F3OCh4kLo+HlHLFerF+LqmQaWwNVd9qI+XBLRpv/4c7aw5DnQ0zDFz3vW6oWNchQLi5G
-         0SbqXkUhvo/LmoORCqMd3+SaRYAKkTTYb1s6/276WdxdZ+/fGMRw7qwFt9jVzAcmpMOP
-         Uoz6gqs9d6+9vLGQzxG2juS1QXOxUZ6ArK9ywxZniJRSaN9NrlimBqyxhOcrMxS1BlwV
-         kXdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797353751; x=1797958551;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=5dmZJMOgXJq8hb7b5qnRD3l37GPGqiuwQJp2FnvQcP0=;
-        b=pjqL5VFLWJ925L596yfRdCvyxdXv9GY5T6xqQtA5xLp+DjMweoS54hBquzdOzWhZLb
-         2BszUxi9QA0BnIpvC+dUQzm8bfdxdvQ8g64Mzdy8O3ndqysfHp8DmKnRawrHd04pMBuP
-         BQ2NK8sEAMa5tQv/hxi/JSYb5AjWCkZwbd7/KnnofEPPJBpKf6MKnp5A7tqam28kAnAu
-         S7t+A6pOnBuuY0C2oOTfTR5XlQZhrsWV8i8/dlDkeneWytORURLfa1TWKl5TNjlvyepD
-         IsiIfnxxAvMJcTfnAbP3WCK3mjhyRoBNHwVBs3yhLBa+LF3augtdznIodkTc3OhWdudT
-         5eaQ==
-X-Forwarded-Encrypted: i=1; AL+hErFnwZH6CXGLZWMI0YYYOklqYdK67mCd5z+qCyx0ZhdZa/BVqBTURSmnhOEHxI8rB7Uc73w4rCJAxVW0u5A=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8GqlmArNMyNaLSqEh7DEB0kcJUvkNKGQWeeI5b5dntP1KES6wR
-	Ayqnej5DQzZgRWbmXN4yRG7xuvsScR7t+UX8AVOB30x7E8lDguq4q3Vg
-X-Gm-Gg: AZFdTZeLAOpeDBqpEUrAmlEd2dO8VUFYbfVEfi1ULDqt9E1d3N2Rc7Io1j6Km+jRIHs
-	aEkWGLp+PASzVik8uKIljJ5vWW2xnu7vhSTrDunEfzE5TA0w/S2/nRQgmNL5cCCZNo4CmjTSz1p
-	R4V9LN/9pd2naps+BYOZ23OUUW0Q/CPG1LAzYtJIKX9jEH/ACqE4aw2+8vLZFTEa5VuoEDaOtR0
-	/q2DMZ06FIMSnYr+g2M4h+s9XTKShJGuAvhRYYz0i0tQz8IVteR0gPVEqPkxKEeo5YrFSQJH8yI
-	Hsz45sV9CTfIatOhLerp03DUQCEQ2qoqFJzlyWZV4KaTn39e5HxeKSUwlpKgh+Vq0/eG3lDoWy5
-	lIWgwTr7ZHRr0mXQq6IFuq5iVniZBljs4pvDUH7x91uj23gXKoS9xynaN6la3LG1cmKdPYtMdES
-	H3uKLaxg664lqhbdOWYGx4dJOxBUgmoVZvPebTltR5sWk34qSwA/JbsaIaBn2S9olfkbwUJRObx
-	bHLSWICmnMOV0xqxujS+5VkXnrdp0swy2P1NCBUuIJkurOFQGOXRh6Nk3oiYBAXgQAo5i/Bq5+X
-	6fr4zyqOKMcZ7WAnFUFGF+uS7bIEg2sqtAslwrUEmCl0xAx/VhlIF/MCU93Vwi5ZQpWpCd7dGYj
-	l4mjVx/pvL1b6FhxZbzQbFeJ95KYY6uqT2h9G4HZ0foLBBGhwJ+Pjv96OAO/7RqGjHF1J//Uf3W
-	Xfp6tbOs6G9qEg21TuFnA1URHBz066qrGhjA==
-X-Received: by 2002:a05:6808:c1b4:b0:57f:86d1:6b35 with SMTP id 5614622812f47-581e574e882mr131579b6e.15.1797353750810;
-        Tue, 15 Dec 2026 08:55:50 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58043cf5f1bsm1656786b6e.3.2026.12.15.08.55.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 08:55:49 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Tero Kristo <kristo@kernel.org>,
-	Stephen Boyd <sboyd@kernel.org>
-Cc: Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	linux-omap@vger.kernel.org,
-	linux-clk@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH] clk: ti: omap5: Put the clocks used for the DPLL setup
-Date: Tue, 15 Dec 2026 16:55:35 +0000
-Message-ID: <20261215165546.3025356-1-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797353898; x=1828889898;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=+ow+wc0nKvkLcl+3bdgGPNmJX5NbISJCVIsNLLW3yn0=;
+  b=W24VVfc3GJ56yWsj8tSW9uromrtYebzs2fZkMcdUQkZR+FLzJA20mGi3
+   dkF7HSgcLZ+C/dZ82+QXtKZFl9ebVpFhFX5kBcfwVfnjZkUwdA2FY787p
+   veXOdFZS4mRdSGSDoLuhtM0uyOT5vWCipcUh/hpLBfPF2KTcPkJxefZJ0
+   l82NSQXHHmz63jBEy9yho9FJjMvbRk9RzmDCkFaMyy09MMh6LOlh/zbze
+   sN5oU41qjd9/s1AxI1zHQj7XW6QZNnCLNRpg6iOz8O92U2SGiNYUFsD11
+   HFVLSK0tw32Dq4SN4ZV0mwEBVKAn/JepwPKfp2VZdHdyR0Ekj5c2yjzSh
+   Q==;
+X-CSE-ConnectionGUID: ieJi2XeVTuS7s454dZQf0A==
+X-CSE-MsgGUID: AplYNwXuTM6ss4o4vgdXyA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6420054"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6420054"
+Received: from orviesa003.jf.intel.com ([10.64.159.143])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 08:58:17 -0800
+X-CSE-ConnectionGUID: ReDZjmD6SbaeE54M2aVKpA==
+X-CSE-MsgGUID: kxvSwdZMSgmAx3CnFxFTeQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="16991089"
+Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
+  by orviesa003.jf.intel.com with ESMTP; 15 Dec 2026 08:58:13 -0800
+Date: Wed, 16 Dec 2026 00:45:26 +0800
+From: Xu Yilun <yilun.xu@linux.intel.com>
+To: Chao Gao <chao.gao@intel.com>
+Cc: x86@kernel.org, linux-coco@lists.linux.dev,
+	linux-kernel@vger.kernel.org, Kiryl Shutsemau <kas@kernel.org>,
+	Rick Edgecombe <rick.p.edgecombe@intel.com>,
+	Dave Hansen <dave.hansen@linux.intel.com>, dave.hansen@intel.com,
+	kvm@vger.kernel.org, yilun.xu@intel.com, xiaoyao.li@intel.com,
+	sohil.mehta@intel.com, adrian.hunter@intel.com,
+	kishen.maloor@intel.com, tony.lindgren@linux.intel.com,
+	peter.fang@intel.com, baolu.lu@linux.intel.com,
+	zhenzhong.duan@intel.com, artem.bityutskiy@linux.intel.com,
+	nik.borisov@suse.com
+Subject: Re: [PATCH v6 4/6] x86/virt/tdx: Don't enable any add-on feature
+ when DPAMT is on
+Message-ID: <ayFupvqZYLXwz3XE@yilunxu-OptiPlex-7050>
+References: <20261202-tdx-module-ext-v6-0-f6d8510fe498@linux.intel.com>
+ <20261202-tdx-module-ext-v6-4-f6d8510fe498@linux.intel.com>
+ <ayE1xuBUUXGVYTTG@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,81 +89,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayE1xuBUUXGVYTTG@intel.com>
 
-omap5xxx_dt_clk_init() looks up seven clocks with clk_get_sys() to set
-up the ABE and USB DPLLs, and never puts them. Each lookup allocates a
-consumer handle, so every OMAP5 boot leaves seven of them behind, still
-listed as consumers of these clocks in debugfs clk_summary.
+On Tue, Dec 15, 2026 at 08:42:46PM +0800, Chao Gao wrote:
+> On Wed, Dec 02, 2026 at 12:43:28PM +0800, Xu Yilun wrote:
+> >The TDX module uses PAMT to track some state for private pages. The
+> >memory for the extensions needs PAMT backing because the TDX module
+> >transitions it to private pages when accepting it.
+> >
+> >The Dynamic PAMT (DPAMT) feature allows saving memory by allocating
+> >4KB-level PAMT dynamically. The kernel must install DPAMT before adding
+> >any 4KB pages to the TDX module when DPAMT is enabled.
+> 
+> >Although the
+> >memory for the extensions is tens of megabytes and the kernel allocates
+> >it in a large chunk, the TDX module accepts it in the form of an HPA
+> >array, which specifies each page at 4KB granularity. Thus, the memory
+> >is subject to this requirement.
+> 
+> I think this part can be shorter. How about:
 
-Put each clock once it has been used.
+Yeah, in this phase I'd like to make the log shorter.
 
-Fixes: 52b14728dd89 ("CLK: TI: add omap5 clock init file")
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
----
-An LLM helped write and run this reproduction test.
+> 
+>   The TDX module accepts the memory for the extensions as a list of
+>   4KB pages, so the kernel must install DPAMT for each of them.
 
-Tested on clk-fixes 65cf6d500df2 (multi_v7_defconfig with KASAN, QEMU
-"virt" with a Cortex-A15). QEMU has no OMAP5, so a test-only initcall
-called omap5xxx_dt_clk_init() on "virt", with fixed-clock stand-ins in
-the DT for the seven clocks it looks up, set up so that every
-clk_set_parent() and clk_set_rate() in it succeeds. Before the patch,
-debugfs clk_summary listed one extra "deviceless" consumer on each of
-the seven clocks, with the clock's own name as connection id. With the
-patch those seven entries are gone, the rates are unchanged, and there
-is no WARN or KASAN report. A W=1 build of the file shows no warnings.
-Not tested on OMAP5 hardware.
+Good to me.
 
- drivers/clk/ti/clk-54xx.c | 7 +++++++
- 1 file changed, 7 insertions(+)
+> 
+> >However, TDX continues to struggle with large patchsets to enable new
+> >features. Doing DPAMT maintenance for this new type of memory further
+> >complicates the initial patchset. A parallel kernel change [1] gives
+> >users the option to switch DPAMT on/off, which simplifies the initial
+> >support for TDX module extensions (and other upcoming TDX features) by
+> >starting without DPAMT.
+> 
+> We don't need to mention "TDX continues to struggle with ...". I believe
+> it matters to Rick's DPAMT cmdline patch, not to this one. Just:
+> 
+>   Since DPAMT will be off by default [1], leave installing DPAMT for
+>   this memory as future work to keep the initial support for the
+>   extensions small.
 
-diff --git a/drivers/clk/ti/clk-54xx.c b/drivers/clk/ti/clk-54xx.c
-index 74dfd5823f83..06e884d31b5b 100644
---- a/drivers/clk/ti/clk-54xx.c
-+++ b/drivers/clk/ti/clk-54xx.c
-@@ -622,6 +622,7 @@ int __init omap5xxx_dt_clk_init(void)
- 	abe_dpll_ref = clk_get_sys(NULL, "abe_dpll_clk_mux");
- 	sys_32k_ck = clk_get_sys(NULL, "sys_32k_ck");
- 	rc = clk_set_parent(abe_dpll_ref, sys_32k_ck);
-+	clk_put(abe_dpll_ref);
- 
- 	/*
- 	 * This must also be set to sys_32k_ck to match or
-@@ -631,26 +632,32 @@ int __init omap5xxx_dt_clk_init(void)
- 	abe_dpll_byp = clk_get_sys(NULL, "abe_dpll_bypass_clk_mux");
- 	if (!rc)
- 		rc = clk_set_parent(abe_dpll_byp, sys_32k_ck);
-+	clk_put(abe_dpll_byp);
-+	clk_put(sys_32k_ck);
- 
- 	abe_dpll = clk_get_sys(NULL, "dpll_abe_ck");
- 	if (!rc)
- 		rc = clk_set_rate(abe_dpll, OMAP5_DPLL_ABE_DEFFREQ);
-+	clk_put(abe_dpll);
- 	if (rc)
- 		pr_err("%s: failed to configure ABE DPLL!\n", __func__);
- 
- 	abe_dpll = clk_get_sys(NULL, "dpll_abe_m2x2_ck");
- 	if (!rc)
- 		rc = clk_set_rate(abe_dpll, OMAP5_DPLL_ABE_DEFFREQ * 2);
-+	clk_put(abe_dpll);
- 	if (rc)
- 		pr_err("%s: failed to configure ABE m2x2 DPLL!\n", __func__);
- 
- 	usb_dpll = clk_get_sys(NULL, "dpll_usb_ck");
- 	rc = clk_set_rate(usb_dpll, OMAP5_DPLL_USB_DEFFREQ);
-+	clk_put(usb_dpll);
- 	if (rc)
- 		pr_err("%s: failed to configure USB DPLL!\n", __func__);
- 
- 	usb_dpll = clk_get_sys(NULL, "dpll_usb_m2_ck");
- 	rc = clk_set_rate(usb_dpll, OMAP5_DPLL_USB_DEFFREQ/2);
-+	clk_put(usb_dpll);
- 	if (rc)
- 		pr_err("%s: failed to set USB_DPLL M2 OUT\n", __func__);
- 
+Good to me.
 
-base-commit: 65cf6d500df204cd5bb487773b26c9221d73a247
--- 
-2.56.1
+> 
+> >That said, don't worry about bisectability because the extensions can't
+> >be enabled yet until some subsequent kernel change enables a feature
+> >that uses them.
+> 
+> I don't see how this patch could break bisectability. I think this
+> paragraph can be dropped.
 
+No, Dave explicitly asked for the bisectability notes. I want to keep
+it.
+
+> 
+> Apart from the changelog nits,
+> 
+> Reviewed-by: Chao Gao <chao.gao@intel.com>
