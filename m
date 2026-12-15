@@ -1,83 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797307508;
-	b=eITWuTqhJghI7wzGBxcZ3KpcMhR1DLkiQXF+QujAzRwj5Hi14aMfpz5AHY9TE9oFFzjZ
-	 KuhC7dY3s9HcOLLnWUoneHzmWsRjU+pb4bfig3vh7CI7CZAuKzEaoyNutq87CaqGWBA1v
-	 1V+rC+g5eldhqXXxb9k7Z9Pa/JV7KiBrE7S2+AgRAYgFCX845VlaiJZh4kVE6ybP/Sv6i
-	 5nHPrPF71NoGzVW6nb266XYg4s8NdWZXEzoIyJhU0ATGf2fcLqwYNmelqVx35hw1jOcdR
-	 92HQatIHYaU5Q2u75BPIQJazXLcSvTU+1dV5r2cBUM7zZ3AkRzfmQ3TM3VS7QE/+Axg==
+	t=1797307513;
+	b=WrE5x1aHjCcXD+U+Eq2dwupBpJO3svejvvtvetNlr3IJXO5ulbuHi8/oeiYImRCRGcaj
+	 rmvdQilaBXfraqUx3qhQsgBAsZ4I2O1bHbNBXX9MFIKqKd5LDf6j5SfONMgZ3bA4qJYAN
+	 qsvifpa63SFS8GHe+F+orQRr+k31wYMGLSFfRRSuvpwh00DD0AB4jBFR+yxGITHaQOogg
+	 kpBxTC+wtsGE3AwuYqzlN0LZvFX4dsyy2WwUW1gxWeeKKxOcuCqMUJoxNXsBrnmeYertD
+	 3cfCESqQmMCMdnlfo+3MiGemp/ffMIQnPpuxB+8C4xIAl0/O6oPeWB9aaxYwJMy3vaw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797307508;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797307513;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=1lLBA6BaxcKCWNCpqn1Ea1AvG0sQeIyUMuc4idnvsdA=;
-	b=lhpvES8EYXJcYwiOLty3nm0ZWkAUPzMtmqvgFccayDj4TJk3NbvfBrnwDEp6sr/HR1wZ
-	 pZr9tbxCN2KtCc5GV1LNIEbrgDi0QDWuHlYZFJQQKsBHvFTSEi2JzOp+vF8869KwLIxWB
-	 harasMJ3Duyg0dWgZneqL5KKtWXK+LZ5BZmaZj1+Z6iqQNtqkTlvble24juCxyapTlR6s
-	 /dhqAduiyt5B9ChZ18kF7jpUfzmC6cmj1HMUu+LLsLy9+L5mCl/x1Jroek+e6kNk26txC
-	 1JCq6JRtzgvNqVRnr65ZOK3Fyy8HSkNuLwLu6OcOaET+52w6o76pbNQNeyU5FWS8z4w==
+	bh=qdNTgt7KQTj/TWKhZreny/vicXfrJvEiBFr6js6VpDQ=;
+	b=MKGeQUBYeHq43TAV5N/x9cJpmV7BKOAxU6lk9ppzlIhbP8wkkp7U1mlXJuqDGlfvIueL
+	 QZ9MgD6pU8nJhnhlcNPpLoDmzAngyqr3s2xTRSaxVCdx4EzpvlEtT3ENfvcyHPcQ0CWO0
+	 gap1MflPC5fI9e/a159nNLwQf3mXSfnTOtOfm17HNTfS8ld0rvn+OZK5wDpxEPEI7TYTX
+	 4Nn8zPDo6n4nWthSg4SGG0ZZd3opt0fEBXspe0dF1DvhDckWCWMKkU7rbS5dqNEu9cOY8
+	 fKMHJ20YkmN1G2FGkeHs4vEmoMjVrdGeZyS/QnYGy/qT6Fo6qfIQonYP4re0e+d4fWw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qp40yVV1;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x+BLNwX3;
+	arc=none smtp.remote-ip=74.125.82.175
+Received: from mail-dy1-f175.google.com (mail-dy1-f175.google.com [74.125.82.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 406C3606A6B9
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:05:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 406C3606A6B9
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6673D60A2623
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:05:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6673D60A2623
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qp40yVV1
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-38a1c3c51bfso392494eec.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:05:08 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=x+BLNwX3
+Received: by mail-dy1-f175.google.com with SMTP id 5a478bee46e88-38a2a394335so372274eec.1
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:05:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797307507; x=1797912307; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797307512; x=1797912312; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=1lLBA6BaxcKCWNCpqn1Ea1AvG0sQeIyUMuc4idnvsdA=;
-        b=qp40yVV1xj7Igfd9FF5kxDgkikkiggw6ib11Vuxreg5q58j88fAzI1XYre7tMggUPy
-         iVorIRyPVaFMwu8l+FnCD+V7bIpBhxJcGk5BeBiSIJa+GjUx+EWb71vJbHul5Rk50lTP
-         d78RkO+3C5VftIcy/wPHZj0xEOM2G5AjvdA02JFVocC2cwwGYziwzmzgEVGQL5XufTGp
-         fMTjouiIX33Hnt2fy7lmmXPO7Zr2n+sf+Ga8nrI4YzaaNuNh5qkG+R3C6kvg+z/+mq6G
-         ty9s0a7Cg1R406TsJm/aUX+6Jno0g5PrneOU47a2Kfs0ts/0FflVjqF8BhpqwBwiu5cg
-         WlzA==
+        bh=qdNTgt7KQTj/TWKhZreny/vicXfrJvEiBFr6js6VpDQ=;
+        b=x+BLNwX3KEFKW37DefTY59fJdjxUGv43yFirCoaN9mIU8PZmvUbflacbrmGr0Wx3Rg
+         TX4LNTn65aWlsc2AxYIBXTMLbcqoGLkilIS2jikoTmpfa8reAG6LrGwIJH0lJcWJpPtj
+         gi5SpbkFunfyx78GgiXZYbr5pU2aTJs8ep8F/pZNs1qIgOmM6iGhebQMqPEKnKeBDsKx
+         vWMe4g8KElfb/ZWEz2dD1ub45G4u80Ot7+VJQnk0/aprfH0HW1poN1D8IHRDyMQ82xYB
+         lLlLSYRGYNCOSWmPHEUkJDJ21YGYEt99ApfLS9MXML1us4kM05mEJTZ1VZk3rm0bJhID
+         ydiA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797307507; x=1797912307;
+        d=1e100.net; s=20260707; t=1797307512; x=1797912312;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=1lLBA6BaxcKCWNCpqn1Ea1AvG0sQeIyUMuc4idnvsdA=;
-        b=AIcvVdLbuB6x+0WoQ82jbf0dnbICSIvBD/ObAh/DyalmC6WIB9Jobdpk1V3lqGq8hd
-         U/Vet42Pow6+IIBqgfynmNOgfLiIXcefNfxDJ8nmzu2zROP7IORuAapbypWh7JgXVTEV
-         sOM/fsGD/MMjyFR7xBVkNHJcMScGCOM3R/17gaGYDZsBMtnXgicoij/4JMZHjm7rFMjr
-         SJHn2SF2uLt6edl0yXUrxsVxRz6AHx6G2lgdN9IC60/IKVAzwEkG5vYxAKVLNXcG92vj
-         EUFSGrArvWt7d7puToaNulcsXeSVplzVcFSicQVz8GXnlJ2ny59dKD0fK29E77nFK9m2
-         NRBQ==
-X-Forwarded-Encrypted: i=1; AL+hErF+JercF5NM1bKOZDxC/8RMcjZ+BYDecn6o2TX9Peesbpe4NVHGq0N9pdQ9bK2R84x1yTEdz1LKzH/lhbc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGx1R9Qb/nWLEg3KJzVQJ0fMUAGvVcj8DOpFqKDC6AGBQtrb6Zu
-	sp2LBNM1MjNXgu4yUhYp4bV3M8NNznE68xHcJ3BhdHpmQoViAGi8wwEn
-X-Gm-Gg: AZFdTZcKCQk0ZVOAwQEAbBJ9Z4Ol2a6C1sAORz+BgZDVlpqHitLdibl9XcrbrFGVx4o
-	eakmlKo93fcKcULnI4ZAkoWTNSRCpG/UDvYiO4dCqV9EI0uvVXmp+LBAmTdSKGmWUEaLOYPGIgF
-	DR2a6ip8b5k21INvh8t9NgMhPmUmhILDGLZV9/swiP03bL7ctXpOpz9gX9M1pan0av5GnCIIbHY
-	fRo7TDbSlVcIuVqEMLRSIAXs373cMf3o3aJVaxxYGnYyjAsI2BlNiFSAr4XfBEPwOn3H2zWbBtC
-	1tR243dLsr7wjPr78wHtvqoYP1Ty6//2/qlOfis/9CINujuK9UahHkIv5+K5z6JAZ5s5xEjDPJa
-	5/epcYFdl9CpPPGWbgeQsk/A+k2nruSepkuIUsCpCtouTFcRbxiV1Tj5Ema1WvO6Pno4ShMV8rb
-	4HO57qe9Us6wtgEcObtcXJqb0Vf55a0+qvb33zcDO2A3UxQYKANKVSC+xH+ZXxwXmixrHj1dspB
-	E9zrWcEDVrd9MK+uZvUb9d2Al70EeYbTRwK2/XSkj5OKndg6CimL1VgtMbSPcc4piJBF7RQ/ZMK
-	d6EFeyZ+
-X-Received: by 2002:a05:7301:1f01:b0:375:e4de:96d3 with SMTP id 5a478bee46e88-389fc98a52fmr9708630eec.31.1797307507162;
-        Mon, 14 Dec 2026 20:05:07 -0800 (PST)
+        bh=qdNTgt7KQTj/TWKhZreny/vicXfrJvEiBFr6js6VpDQ=;
+        b=yLk6LeGUg1Nas8RQn1Q58Mr7vyRXfzpngcqqcp167eur0x1XbNCp/75K8FYGpwlFk9
+         l56KJuSFT32v3aLWOfUk4tu07MltkcRLaQQfLXBtScm/V5D/y/YSaoD5TRDbfq5RwZqX
+         tqGjgKU9x5B0UjrydzQfqTgnAyBRB9nTejbGQ8MqKSqkqXFOVjs9u2MtVCEVZKoqjkwq
+         VLf29wK7vx3J8FomkhUOLFAZ+Q/mSifLrnogG4/sVjKIdZZQA8l/E9TlgYI4CQQOmGAy
+         QTWUmMOcAGAqYqpD6/hhZ3WfTQ8sr1rhIwwIpbp1diVSMc5LrSO4I5LtNA+yd7+KI7eG
+         cgJQ==
+X-Forwarded-Encrypted: i=1; AL+hErHJb1FZyorkxfUPCoNDd7TV5oDvO5RK0ALlOW9MKk63KObrs/XPC/amqaTe8PaAn2k3zL8QRpRSN1+CJok=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGzu/Oqo3y3GrOgvA6uEbSc6P1Fr+jBu5WMWLloJi/kCJjN21+d
+	RDpa3bNqU1WPNVfGUfMbwuZAceR2iuZPsSkVTJo0cUETPBYkypXslY66
+X-Gm-Gg: AZFdTZfZ3PlTD9JnUt4KcXtUHD2YdWixnNr102djWJZEBfXziB5vGarQWxoVOJTxlg+
+	0wJl6ugknYj62HxC1fkApPRzxsYbPiRUQHXcXwT15DFrnQGGyq5J2VKbLRV5cn9quycThfJHv3g
+	rkueFxeAyrTKePk/c6O1igdTckeusknazRX3ndZbNGIGUvQNuxYbICKzZaFVLlSD0O/wzYf20Pz
+	ikU2Uc5DxSQ/bZa71Ok6/YxirgtwLCxMBJjhQxs9X5n5TAEcAMOwS+cZTeNXyGd+LEPTTEpxFvm
+	J0SIKyqpljh6RK/cyV5k9VUkDShCcCAwKLfiHXbmMRUoTJH9kO0dOujBb6FozB9R/1WLy5EIN8f
+	1W4SWIrtABkzDCOkrDnVyxP98A19PGs503CZh/vTvFwSp/dld0BhTMuC9kVGEpsFG3GLx07lCJV
+	vmXWfGUvoqlx4J5pZh1fp4xan+7fsbEGtDBUC3gxBiRV2AxGA9/nMF8GncCdfoEmOW0nuVFXv5m
+	V33CKR9VdYEYd3ZSZ7E2Q3KnMrcQE/mgRsasGtxUmwdX/UrowMNVqX700Rju1dfwxhHpD9860WL
+	lpfERWaB
+X-Received: by 2002:a05:7300:2215:b0:376:37a2:87f3 with SMTP id 5a478bee46e88-389fc98155amr10791348eec.31.1797307512351;
+        Mon, 14 Dec 2026 20:05:12 -0800 (PST)
 Received: from eldorado ([2600:8802:b00:1f88::287])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a417b1d4fsm1823932eec.1.2026.12.14.20.05.06
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a417b1d4fsm1823932eec.1.2026.12.14.20.05.11
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 20:05:06 -0800 (PST)
+        Mon, 14 Dec 2026 20:05:11 -0800 (PST)
 From: Florian Fainelli <f.fainelli@gmail.com>
 To: netdev@vger.kernel.org
 Cc: Florian Fainelli <f.fainelli@gmail.com>,
@@ -98,9 +98,9 @@ Cc: Florian Fainelli <f.fainelli@gmail.com>,
 	Sebastian Hesselbarth <sebastian.hesselbarth@gmail.com>,
 	linux-kernel@vger.kernel.org (open list),
 	Manuel Lauss <manuel.lauss@gmail.com>
-Subject: [PATCH net v7 04/10] net: au1000: report MDIO transaction timeouts
-Date: Mon, 14 Dec 2026 20:04:49 -0800
-Message-ID: <20261215040455.33732-5-f.fainelli@gmail.com>
+Subject: [PATCH net v7 07/10] net: au1000: restore RX buffer addresses when restarting the MAC
+Date: Mon, 14 Dec 2026 20:04:52 -0800
+Message-ID: <20261215040455.33732-8-f.fainelli@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261215040455.33732-1-f.fainelli@gmail.com>
 References: <20261215040455.33732-1-f.fainelli@gmail.com>
@@ -115,99 +115,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The MDIO write callback reports success even if the controller stays
-busy and no write is issued. Propagate timeout errors and wait for write
-completion so failure of the final transaction is reported to phylib as
-well. Return ETIMEDOUT for read timeouts too.
+The MAC DMA engine updates each receive descriptor's address as it
+transfers data. Clearing the descriptor control bits during reset does
+not restore the buffer's starting address.
 
-Use readl_poll_timeout() for write completion with a 20 microsecond sleep
-interval and a 20 millisecond timeout. The MDIO callback runs in sleepable
-context, so avoid adding millisecond busy-waits for completion.
+au1000_init() only set RX_DMA_ENABLE on the address left in the
+descriptor. After closing and reopening the interface, a receive could
+therefore start partway through its buffer and overwrite memory beyond
+the allocation.
 
-Fixes: 0638dec01e89 ("[PATCH] net: au1000_eth: PHY framework conversion")
+Reload each RX descriptor from rx_db_inuse before enabling it, as the
+receive completion path already does.
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
 Signed-off-by: Florian Fainelli <f.fainelli@gmail.com>
 Reviewed-by: Simon Horman <horms@kernel.org>
 ---
- drivers/net/ethernet/amd/au1000_eth.c | 22 +++++++++++++++-------
- 1 file changed, 15 insertions(+), 7 deletions(-)
+ drivers/net/ethernet/amd/au1000_eth.c | 3 ++-
+ 1 file changed, 2 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/net/ethernet/amd/au1000_eth.c b/drivers/net/ethernet/amd/au1000_eth.c
-index 7063f9e5bc7c..1935b1d4b173 100644
+index ea2766343d51..ec28ed33bf69 100644
 --- a/drivers/net/ethernet/amd/au1000_eth.c
 +++ b/drivers/net/ethernet/amd/au1000_eth.c
-@@ -41,6 +41,7 @@
- #include <linux/platform_device.h>
- #include <linux/cpu.h>
- #include <linux/io.h>
-+#include <linux/iopoll.h>
+@@ -724,7 +724,8 @@ static int au1000_init(struct net_device *dev)
  
- #include <asm/mipsregs.h>
- #include <asm/irq.h>
-@@ -278,7 +279,7 @@ static int au1000_mdio_read(struct net_device *dev, int phy_addr, int reg)
- 		mdelay(1);
- 		if (--timedout == 0) {
- 			netdev_err(dev, "read_MII busy timeout!!\n");
--			return -1;
-+			return -ETIMEDOUT;
- 		}
- 	}
  
-@@ -292,26 +293,27 @@ static int au1000_mdio_read(struct net_device *dev, int phy_addr, int reg)
- 		mdelay(1);
- 		if (--timedout == 0) {
- 			netdev_err(dev, "mdio_read busy timeout!!\n");
--			return -1;
-+			return -ETIMEDOUT;
- 		}
- 	}
- 	return readl(mii_data_reg);
- }
+ 	for (i = 0; i < NUM_RX_DMA; i++)
+-		aup->rx_dma_ring[i]->buff_stat |= RX_DMA_ENABLE;
++		writel(lower_32_bits(aup->rx_db_inuse[i]->dma_addr) |
++		       RX_DMA_ENABLE, &aup->rx_dma_ring[i]->buff_stat);
  
--static void au1000_mdio_write(struct net_device *dev, int phy_addr,
--			      int reg, u16 value)
-+static int au1000_mdio_write(struct net_device *dev, int phy_addr,
-+			     int reg, u16 value)
- {
- 	struct au1000_private *aup = netdev_priv(dev);
- 	u32 *const mii_control_reg = &aup->mac->mii_control;
- 	u32 *const mii_data_reg = &aup->mac->mii_data;
- 	u32 timedout = 20;
- 	u32 mii_control;
-+	int ret;
+ 	wmb(); /* drain writebuffer */
  
- 	while (readl(mii_control_reg) & MAC_MII_BUSY) {
- 		mdelay(1);
- 		if (--timedout == 0) {
- 			netdev_err(dev, "mdio_write busy timeout!!\n");
--			return;
-+			return -ETIMEDOUT;
- 		}
- 	}
- 
-@@ -320,6 +322,13 @@ static void au1000_mdio_write(struct net_device *dev, int phy_addr,
- 
- 	writel(value, mii_data_reg);
- 	writel(mii_control, mii_control_reg);
-+
-+	ret = readl_poll_timeout(mii_control_reg, mii_control,
-+				 !(mii_control & MAC_MII_BUSY), 20, 20000);
-+	if (ret)
-+		netdev_err(dev, "mdio_write completion timeout\n");
-+
-+	return ret;
- }
- 
- static int au1000_mdiobus_read(struct mii_bus *bus, int phy_addr, int regnum)
-@@ -344,8 +353,7 @@ static int au1000_mdiobus_write(struct mii_bus *bus, int phy_addr, int regnum,
- 	 */
- 	au1000_enable_mac(dev, 0);
- 
--	au1000_mdio_write(dev, phy_addr, regnum, value);
--	return 0;
-+	return au1000_mdio_write(dev, phy_addr, regnum, value);
- }
- 
- static int au1000_mdiobus_reset(struct mii_bus *bus)
 -- 
 2.53.0
 
