@@ -1,111 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=103.168.172.153
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797373097;
-	b=nzjlwshFputO1SXvugPVoRjwts2sjJrK3UUUQRK0FZH5WY4ETL8ye6NafNdk8vFgQj/M
-	 AiRUpcCKLqzF4WfWVeY/6zU2DYHQk4upyVpPAnlciy64HJqO1dsQP03VdJyHBcyirIKKW
-	 B3LtcpAqZOZ9GzoqCwMRBQLI6baT/Anrs7iPfKbTHoiBytC1jSxyBd9jtPQG2DXrKYMkb
-	 zwbPeJ1vJBbDKaHVH9ebYLeXP2pspiYMLvNXLEJavG+DrxPzC8FxS29205ZR4f8SeWdz6
-	 hw4NH6MpTVnGQkYHzAfT1CItJAFubcc6QYf9mioaT8HhNo0BjZT+Sbene05sp3LJcMA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797373097;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=LSPPTMxQF3xRYssmnj/fWcWt4bwQajJ9xMVG5c7+TaU=;
-	b=j5crJOc5KdcDc7MapqQUMdVuadzAygzf5XAl2wcDJjBWfc3JbzT3bnCMmcle1OzM7Avf
-	 PD3JJ1uQ2vRCacvFUd6huFAt7t7mx4BOXVLPb9qynQgLbzp3XgM5Jhrhcm00rd8zKAYyC
-	 fgkO7tAt7YEL+3ZUN/NxIWEPyoF2Y8LzsHFCHJ5UHYzIgwdTWJiIOpHGZfZPliXOA6ijE
-	 SM3fk3YUkkl2QJgyNcSXdjiXhxQCFNHrUKIvOI3EiD6eIL97vWtJsKswvQDEON+AKUjA0
-	 N0mKDtUNYmjyh/knxQ8GsP6POFhbS+dMH5bnQIrt4dc0ZIPhJ/THbwrGiQCPCR2l0wA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=squebb.ca;
-	spf=pass smtp.mailfrom=squebb.ca;
-	dkim=pass header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=qIFsqBfF;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FNoNGSxD;
-	arc=none smtp.remote-ip=103.168.172.153
-Received: from fhigh-a2-smtp.messagingengine.com (fhigh-a2-smtp.messagingengine.com [103.168.172.153])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.24
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797373216;
+	b=NptAduSzgzKBTuXQUfWHjaIJSZpHApABzP1urAcaD2lwwrpAIElDtXIqpvwD17O7OkuP
+	 FGCgwyz6mRobevrBH3Td+NsmiibtMcO9N3OWHqvcBj5i2oCJzUIigi6VFBb/mTCrSM1pZ
+	 jQS2B6YNH4gRUyxsFK+FVrVNaq2OVpticj5qXRLwF14LWMN/AHOFd7QxRRxO2d+bY7xFq
+	 4zbyxtdPPMVTqKK7vcQNf0sxiRDsBFM3WPUK3WnXzrQE8jsBaxDA4H1aIZOP3oznMt6bB
+	 uCJlwkKha5/+S/68u0yhCiC2U5R+Aiy7xak2TZL2jEFsbYMdv6FyAYdvH6RrWulzzvQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797373216;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=RBkFm6MboXNCTF3dM6OcEGI8pm3R5EsmvGfOc0qXE58=;
+	b=o/2s/oDyew30PjqtIrjEdbw7v4NqYtwyeU7G5/vR1GnDBOpVqCxpQYRNE0aFcavb/tL/
+	 z0o5tpIPQySHIS/2FNyCQBSliaMfxv3RK/K/deSOQl/6I2f9el/hVgxhF7fxULP2/e/Ic
+	 goY39RPzpL/0TVwTr5+wELmcQgD/u4Sqk8WAPfsw/mGHsfldX0wSGOZwSt2wM54lxGVc3
+	 Na0nK+6lqv8drqytscLwH4zsoR0j24EJtRpUBPEF2wOPKDB0iYNEnRLkeznnhY0bjeN9Y
+	 3hZBzUYKUYrTGzTqRB3KNxWK6H+hQoX6+7SrHMQ/7zPnal5K52sl5fmjEIe2UulQ5Lw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=gugAFCFd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.61.24
+Received: from DM1PR04CU001.outbound.protection.outlook.com (mail-centralusazon11010024.outbound.protection.outlook.com [52.101.61.24])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 379B0606A321
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:18:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 379B0606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=squebb.ca
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=squebb.ca
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D461A606A31D;
+	Tue, 15 Dec 2026 22:20:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D461A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=squebb.ca header.i=@squebb.ca header.a=rsa-sha256 header.s=fm2 header.b=qIFsqBfF;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=FNoNGSxD
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfhigh.phl.internal (Postfix) with ESMTP id 58A4814001AA
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:18:15 -0500 (EST)
-Received: from stl-imap-02 ([10.204.2.93])
-  by stl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 17:18:15 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=squebb.ca; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm2; t=1797373093;
-	 x=1797459493; bh=LSPPTMxQF3xRYssmnj/fWcWt4bwQajJ9xMVG5c7+TaU=; b=
-	qIFsqBfFOaguYJAVobotUrWt5E5TKxYZyV4qw2WGT5GJ/931w8IxgCpFiBZR68Xn
-	rBb2gF/W8UaD+/f5eovM1fOwsiJL80NCiJ629utX6M44AmMup8Rfk5IR3lT6YuWB
-	k3I52oFMaAsNFa/xiXg4E+gQSRN4+MCD7lWuA5z9OCTH/Zg8TJfNVdK9rTc2jbdC
-	kdHD0eUIkFT5bS3u77xhfJLu5kTCvv6i3IUVWXL1LirYyK65r4jIxGDeBZNUjeBD
-	QCNNhipOXqf9tq3mrpxG1bB1tFNpFvbErW/g1cIg6p6M2dPd5d6izg0haB4Ie0Zc
-	cbM5MhVKP8K1txgAygnVhQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797373093; x=
-	1797459493; bh=LSPPTMxQF3xRYssmnj/fWcWt4bwQajJ9xMVG5c7+TaU=; b=F
-	NoNGSxDf9TjqrfYH4o7+zUPq+IRs5KMIFn8/Z22uXa5G4rSCKJ3TVWVAmdkaTD6x
-	GCQYHmACStMPOdjg24ir4o+SgkhI1mj6tBPadQZM6GuNx4R18p2coq3HAeh3hg4Z
-	A3Dbu7V8No+DAFTDHTFij51qoupE30TlgrjJ485GS4+yyckB737HITEpjv1i361y
-	a8fivLhAJfQT9pZ4mGVamRUo3lRqSPfmbFZihSPcqsJ8Jji78wAwdQGqvWvnBjDq
-	yAtMzBl21mP6Iv/ExnRtPVGlieXTscTxF00djGhDN7W5jhgLcGf3u7IkJmHyYAKn
-	ZCXdFA+k7kZvcrW/VEXEA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=squebb.ca a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797373093; d=squebb.ca;
-	mf=PG1wZWFyc29uLWxlbm92b0BzcXVlYmIuY2E+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm2:rsa-sha256:GCMnKR3Pvj0G8pWTa9sMW7dyFq3oZ4IIFCSB7EXt5qGnNhk
-	aSl5ya1BPBVgbLd93bO6dQcDEkQML+BFXiMAObAWBL8FMSDS0rbH6LiE4jvwBLWl
-	nqy86zQX7H9XO7sE4JA1P2DC8GFP2EoWEZ7OlBepIjDQ1LD3eW/2TJQwo3+uKJ36
-	O4a5pS2aOdur2Tt/MtuZ1ssKp5I7mVWAjiD/EPQmNt3+KkMAHPbyyRCevaYbXXg5
-	Bc0Kk0Zs2Ip499qFLseR1YUOHzlpDwWZAp9IY1D6T1yTXUbKPrELofQtdE3q0vCs
-	6qP94Q3Di76Fy2C6h2BdU2jMdaR3ks1IC8aC7Og==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:ZPwG4IfO5T995snB01GbAKpz4U3unGI6BtrmzMab+3s=:1iALTklkpZGOW4hBI0gMdbG95Y+A739ClxgnBqRzK5g=;
-X-ME-Sender: <xms:pLwha5YRElut2WFTO3Xl_5oim75DbBWBiQvveYkALVw22SbcCuMMTA>
-    <xme:pLwha7MUVSiOiKigU40YVVw8j20ZMqbzRjhcjKiCjdYOP8wcUKvfG3AGQBNKoe-Cf
-    icDwz6ySX98NJfce1OSsHixKfJxn2GXq3OeNEnTlZCdk6EtQXjsYdo>
-X-ME-Proxy-Cause: dmFkZTGWqXiBvgVE+O2V3e75NfYlMntxA71CKrv5IWokO9CGX4fLDbQKDnIE7LLx5LSGM2
-    RD+CK8+QWzqRxrgrflynn9j/i76nrHT1F3DHWcTpfCfaCkxytDFjjOI9oGEgM+KMPZO0ny
-    eIk1/Wh/k+NkWCOnbjWk7jmVNetROLPMjmBGN3rmdtX5PmIhUSxupFy+6ReZggAWlvVcT+
-    6rROmeNEokJxI68fhbfUenN4QX9dWoYicbix2oJw55LC14r8RA+K2SIiaQbV6LpMqVQOqg
-    zIDyxHau8/B3PfK4HKM3POak2CYp/ZIb4FbNBlg8opUv0eW8uOCx17gU93YCZyqnWTaWnW
-    0Go48GMBjriSF42QdxhTpSjD9p7j54zQfcxI+H6PHU/xwyzmr+SkOPa6mxwATaJObcrSpN
-    0jT/TlAO5SVXqcxMaWJPBlx/e/SldlLUsMFDlPwhkCNpOxfqwv1fCGhxgOOb5DT/F0opqB
-    yuzxM/BE1hhnAwvi5A4FF2SsDNL3L5yx43ZpPvSrQw5RMI5yFdCELtyUviO7n/uJh/Xbbd
-    2gINgQLwRJKtsyANe+ije3UCidoEiyGhP1g40OPeFPoQ0HsDLqNIkMCBzZTlRTUMG4b762
-    LYsafRRhdSiBzGHdbAGUHGZ02sJFwJidATjXlSOZsyzMdb+Grls8tJ3GPtYg
-X-ME-Proxy: <xmx:pLwha1W11YUkvPIbEq3PDNEQBkynRFSsA7gWalZ6WR-dslV9jARRFg>
-    <xmx:pLwha1C3q_iQ61g56sKUSk4_ePcc-aY9a1o3IGe3AlKc6Vtrz2UrNA>
-    <xmx:pLwhayfyuRmuAOlm3XO4-A17UIFKEpqjxoDfq6vBX1glP4mLhwJ5aQ>
-    <xmx:pLwha8qXWUUKf8cl4G1XM2-gLZRVFNP92Lkr7QW5pudh9ydKvab_6w>
-    <xmx:pbwha7w6ZTWzEHPb-TiZaLNQ8F_0GYFmxxjqIkB588QaikELXXDs40Cy>
-Feedback-ID: ibe194615:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id 8BA762C00085; Tue, 15 Dec 2026 17:18:12 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=gugAFCFd
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=oTSx2zkLdI/T2/CU4LeTPuQrgUphuHFs/pUAayfXPFL7N01rj4ro2XU/0LMDadRi+/7IIm+5l3omJm+CnCG2o62LFj2rtfGXgkjNKFffuyRmsVwcfsE+UzyE31puMYl+K78bVV8Mk1d5I3FHbaC1ue8IFesnJtl8GaZ5S0Tu2B8oOdQ0GaiHwch50jSAlQSh+LbQSFdRpG3T3RTOXiN28tHJqLRfLOJVKF+7aFxj0prE41DpxwOP6elCVA8ZgV89cM2X31UwOwk8oFNqtrGHPF3s262ArsaflLqhPyk90ItXTnNMcXffeIUab2mKxvAfDa+Xnx4kv6vSjoT1V2UkcQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=RBkFm6MboXNCTF3dM6OcEGI8pm3R5EsmvGfOc0qXE58=;
+ b=aSxHzSSL7i0yCwylH1xr8QOrB814rFx6cf2dOO1BFszykthDbuIEzGNQTJA+8IPILAL4S+lkuJclg+9u/m7o+umoya8Jf6PNrMk03Um0EIW689pda2IG7DbF+byAumW1fkpsaZOOXu6aJ5pHEsdiarZxJNu9egtOpEEb5btkFUJD/XegisIpttp9VSQn3fERTzPw4ONNC0zmswq5oe9iGgc5Opd3XAaTuNwfij49vQRTrNz7C5NiS1KnS4KRvb0AqXfBnpVp0yH8WLg4UCQ1jgDN/xj7WzHdiATkpTwjviqCatdqBdgeruQmrU0zkJ2j5DnWo53Ux+WvPMMyGbDpGg==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=RBkFm6MboXNCTF3dM6OcEGI8pm3R5EsmvGfOc0qXE58=;
+ b=gugAFCFdomVJBXilCnf3LtljPnZhhDt6BossuwqOncG1rG/XIk7eN+HavPGdC8kLlW6NeT6sIkXFuIqJtQd8Upd9XE3YzPoNhQezxjOA5r1Y8dAESeTMJ3ztJ9F4U0zBO68TKKVwjGQzTEBGMSDWptgWVNG526OcARryK+5F+qs=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from BL1PR12MB5320.namprd12.prod.outlook.com (2603:10b6:208:314::17)
+ by SA9PR12MB407125.namprd12.prod.outlook.com (2603:10b6:806:a6::18) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Tue, 15 Dec
+ 2026 22:20:11 +0000
+Received: from BL1PR12MB5320.namprd12.prod.outlook.com
+ ([fe80::1876:4a6d:2cf5:b8d1]) by BL1PR12MB5320.namprd12.prod.outlook.com
+ ([fe80::1876:4a6d:2cf5:b8d1%3]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 22:20:11 +0000
+Message-ID: <dc392f68-a402-472b-a1f2-9f701b016072@amd.com>
+Date: Tue, 15 Dec 2026 16:20:07 -0600
+User-Agent: Mozilla Thunderbird
+Subject: Re: [External] [PATCH v7 00/19] x86,fs/resctrl: Add kernel-mode
+ (e.g., PLZA) support to the resctrl subsystem
+To: yunhui cui <cuiyunhui@bytedance.com>, Babu Moger <babu.moger@amd.com>
+Cc: tony.luck@intel.com, reinette.chatre@intel.com, ben.horgan@arm.com,
+ Dave.Martin@arm.com, james.morse@arm.com, bp@alien8.de, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, x86@kernel.org,
+ fustini@kernel.org, tglx@kernel.org, mingo@redhat.com,
+ dave.hansen@linux.intel.com, hpa@zytor.com, fenghuay@nvidia.com,
+ rppt@kernel.org, arnd@arndb.de, kmehltretter@gmail.com,
+ dapeng1.mi@linux.intel.com, elver@google.com, enelsonmoore@gmail.com,
+ jlayton@kernel.org, seanjc@google.com, ewanhai-oc@zhaoxin.com,
+ binbin.wu@linux.intel.com, nikunj@amd.com, ashish.kalra@amd.com,
+ peterz@infradead.org, superm1@kernel.org, thomas.lendacky@amd.com,
+ prathyushi.nangia@amd.com, kim.phillips@amd.com,
+ ricardo.neri-calderon@linux.intel.com, darwi@linutronix.de,
+ linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org
+References: <cover.1794437052.git.babu.moger@amd.com>
+ <CAEEQ3wn8n6R8CTxp4Z0ZWL+PZtgThCE4wbEbx6+M4vDqV3+6fg@mail.gmail.com>
+ <e7a33d55-a988-4e80-8986-db790e3e2376@amd.com>
+ <CAEEQ3wmfHq6txCtD20Y3PQFe4x2RV3vpyxqM-wNv7GioPi_Yjw@mail.gmail.com>
+Content-Language: en-US
+From: "Moger, Babu" <bmoger@amd.com>
+In-Reply-To: <CAEEQ3wmfHq6txCtD20Y3PQFe4x2RV3vpyxqM-wNv7GioPi_Yjw@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: SA5PEPF00000486.namprd11.prod.outlook.com
+ (2603:10b6:80f:fc04::426) To BL1PR12MB5320.namprd12.prod.outlook.com
+ (2603:10b6:208:314::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,106 +112,160 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: AjT8BP_GmRjN
-Date: Tue, 15 Dec 2026 17:17:52 -0500
-From: "Mark Pearson" <mpearson-lenovo@squebb.ca>
-To: "Rong Zhang" <i@rong.moe>, "Derek J . Clark" <derekjohn.clark@gmail.com>,
- "Hans de Goede" <hansg@kernel.org>,
- =?UTF-8?Q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
- "Armin Wolf" <W_Armin@gmx.de>, "Jonathan Corbet" <corbet@lwn.net>,
- "Shuah Khan" <skhan@linuxfoundation.org>,
- "Randy Dunlap" <rdunlap@infradead.org>
-Cc: "Vladyslav Karpenko" <karpenkovladyslav227@gmail.com>,
- "platform-driver-x86@vger.kernel.org" <platform-driver-x86@vger.kernel.org>,
- linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org,
- Gabriele <rocchiagabriele@proton.me>, stable@vger.kernel.org
-Message-Id: <b5e68c8d-787e-42eb-963c-057b00c6fabc@app.fastmail.com>
-In-Reply-To: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
-References: <20261214-lwmi-fan-pwm-v1-0-b4d6d62811bd@rong.moe>
-Subject: Re: [PATCH 0/6] platform/x86: lenovo-wmi-other: Improve fan reporting and add
- simulated PWM control
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5320:EE_|SA9PR12MB407125:EE_
+X-MS-Office365-Filtering-Correlation-Id: 9f1a5c9e-8cbf-4257-e45b-08df5af9952a
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|18002099003|22082099003|10067099003|261022105027099003|261022075727099003|261022113327099003|261028144727099003|261021121427099003|261026140227099003|261026121527099003|261102123227099003|261102124527099003|56012099006|4143699003|11063799006;
+X-Microsoft-Antispam-Message-Info:
+	d0LnOVSuQ0z1UDMhOMLwBl75il6fofAXbunjC19RRAL75Much+LeJhauwuCf5g2wZs7Wg0bsIRScj8bBdlakTYkHUiTwZ0lBmmoLulNH2an/ivlGem9mxOBPd2tmZTlKoqQfq65nXH/1FhqO3rOMa9bW5Wye5bjQGJnk/ajwiAVVjV+TU75hC30rFWxRDToM9Au7EdksovuVR9Ljde3AGqokuY8yF/Pz3Eu3rDb4xL9WllTcXAyPusaKZ7CMJayLzATSPY1Gl+IFH5AdvkC3wP3t4qx6hqQi+n3aKieN+HmF4Zwgug6KYjr1VqdeS3Z/qbYMFiuUhnVmnC8GueKu4hjf2bc1z/fwBAbtMAo7jUsrGSHKjw3RAt8WQi9wWaWlM8p3avc0ZWIxv35T765vATuox22aLGAxmlzUGTWRXm8SQSt9TEtdqeSEjLj22WcIFksKsPPzH6w6waj5Vg8DVDaB7sQMPlAXHiBK6zctayD58YDfi8eLxWzKxDKVMAIf7KG9T017gvYv6fd5GH0BPb15ZlLedt+WoY/cuoImQsDmPrS0xU0DwL7empupF4Jol4/UY0xb6R9F8/C/6Y63qwbx7gXj25NzxKuuqMauNXub+jCctHRTi1sO/nppzEAc
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5320.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(18002099003)(22082099003)(10067099003)(261022105027099003)(261022075727099003)(261022113327099003)(261028144727099003)(261021121427099003)(261026140227099003)(261026121527099003)(261102123227099003)(261102124527099003)(56012099006)(4143699003)(11063799006);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?V2p0d2c0aFlBUGx1OHJ0bEJpWWw1UURVRDE4RldzT01ZUHN4ZGhDcGZmVDEv?=
+ =?utf-8?B?dW4yRXVIODgzR2tiTThMelBac2xyLzZrOHhpZjJwbnUyVlVjQ29ZMTRhS1lJ?=
+ =?utf-8?B?ZTMvQy9INGxMSkwrRi9ReTZ2eFRTZHRWaWxVTEtEVk9QSG00RHF4RFJMMmMr?=
+ =?utf-8?B?WE00RGxMV2NPVjdsS0R1Vzl3QWhya0pRYzNlWUoxelVXbWxXZ3E0OElhb21i?=
+ =?utf-8?B?WUp4NG5ya2pxN2QrMXZRdXZZWURhOXhsaHlIemZWV1VYYVdUSWRlNDRpbTM1?=
+ =?utf-8?B?ZzVzek9VWmUwQkIvVVpMbCtwYlZ2aUF4eU1pNStHa09VUlFpVHRyd2JzcnY2?=
+ =?utf-8?B?bjFmOTcxZVpDbjVjUXpGSk85Z3FJSDYwaktMc01jbnBBNzZBcUlsWi9sY29R?=
+ =?utf-8?B?dkROU3ZMaWxEcXIwLytabVZwR0JjNmhiTlNMR0Ixc2RPbHNtTDRYeGp4UlJD?=
+ =?utf-8?B?TEU4NzcyRnBHYTFNWGlGMGwzOW02ck1VMGE4YUlpVHljRzFBanNnb0tqZUJi?=
+ =?utf-8?B?STZXVWt2U25NMTk1bS9rSEpaWFk2UVFlTFdOTXFmcnRLNE5YVFRPWlJEQWRh?=
+ =?utf-8?B?TnFVcFFCU0hBcUNkSjhtVk5FemF5di9WRFBLcDZGMjZpR0xIRzI5RGJobzZq?=
+ =?utf-8?B?Q0tRamx1T0xuWW9PNnc4dGg2eEVTRTFCMjlMbjZBTm5GN05SMUUwSkFuQjRo?=
+ =?utf-8?B?WU1vUVJKN2JhYnhUZEx5bFo0L0FhYzZ1TXlrbmNhWEdJbUpkWkJzZmtZUzJt?=
+ =?utf-8?B?Sk9LVTJ4dmoxbytCMlN5emVJWExScjNheitrM0xGQy9XOTRsellYM3dHZlVa?=
+ =?utf-8?B?eDdJakNmK2RBM1RwV0ZkeG5uUFpaV3VOTm0yZHBxUDMyV1l4NStqT0xUMEo2?=
+ =?utf-8?B?Zzk0bnR4Qk9KYVBROHJNMTEvbDRSZXF4NWRRMURlYnFMOWx2aDNTM0k3TlhP?=
+ =?utf-8?B?TFAybzBsUi81ZEZNZnEyOVdhZ1ZCRW43UmZvRDVQejBUUmtkbFJLMDZTU2Rh?=
+ =?utf-8?B?SUxyS0FpbFl2dklZQVI4bHg3enFLT2IrbFRTdXZ2cGFXclBRMVl5ZVlJcVBH?=
+ =?utf-8?B?cWNUNVFMRE1oRTd6d3hjS2NGZ2ExY1hOak9RdmJ3bzJZNGVNdEFqWDlRWG5u?=
+ =?utf-8?B?TitacFpST3RWd0RXK1RxUXc2cDlybTk5WE1BSGR4blptOWI3UXpTZU55S0ZU?=
+ =?utf-8?B?Mjdqbzc5SUFPaXZUcWdjd1FERlZGYlBFVVFieHhGNE0xZ1RFY29sRlVZNVk0?=
+ =?utf-8?B?Q2pLdzdLUWFDYkY3aVVxTHhGbW92clllV2NPL2dENnNrS1ZVaHBxVk96NTkw?=
+ =?utf-8?B?R2IwL3hVSlkrUHBOUjI2UHJQUm5LcW1VcUNibkVjR3FxelYwdmZvUWFtUVo0?=
+ =?utf-8?B?RHZrRGE2cTI5MjdUT2ZrWHYyZC9SdXZkRGdPYXdVSkVWZW91d1JXanN1Y25E?=
+ =?utf-8?B?TzIwTm9EdUplcWdJYmM5ZUJEbWR2UWlwazdxYWFZOGlKaVlVWkxTaGJrMnlQ?=
+ =?utf-8?B?TXM2Mys4V0xqS0p4RmVTQ2diK3Mvakd0b3E4QkllNkdEMkIzQ3dUZGs2aXNw?=
+ =?utf-8?B?dDRXYVpkdGY0SHprcG5ta2dhdGhmUzJRUkcwVUMra3ZlWTNBSk42bVVBWHVC?=
+ =?utf-8?B?MDFpdTNXR1VrMmNDZUxMMno0UzIxTlU2ZnVUNEJPSU1HcGhDOVprNVNjWnBT?=
+ =?utf-8?B?eCtENkw5RjhIQ3BEcXpncU44YmpzRUtRM1AxYm5QMk9MVEE5UmZOZ3hIRTJ4?=
+ =?utf-8?B?dURMQVNjV05wMkYyL3JyVC9FRFRHNDVSaTBld0FFaGJSK29jQTkvOTczU2xF?=
+ =?utf-8?B?d2lWWnF6dDJ6YXlEQ2NpS0p1M3FUN1hvKzNiZXVhTkR6V1pKeTRMbU05bW1M?=
+ =?utf-8?B?alRvRnc4dGJJSGczSk1pVVJIUFIxWUxXbXZLMll0eDBnNVVaRnpPM3ppZnRC?=
+ =?utf-8?B?RG1RazRhQlpRSlZlTTAwaUpPd3d6TW1QdUJlcGx6azhUSm8yUnV1UEJrbGQr?=
+ =?utf-8?B?SXJUak5ZR1RFS3BkdlVzWEhEUHBDcDBpQVRleEpiYkw4NkVkaHNUdXJZQ01R?=
+ =?utf-8?B?a3hWSkhmTCtPZkNRM0UycWxnbHJta0JiMVp3Zm56eXVoZGpHaVZmSTBnRWxv?=
+ =?utf-8?B?bHVKcGtYK1I4V3BzTnpXN1g4WDdzRzZtMGlhc3l2U3R4RlhQQXR4a3Q4SDVn?=
+ =?utf-8?B?ZDdadkdxbkR4cDVhcHY5cHF1RE9YL3lhSGVDWndMNlZxN0lhcGpmV1hpZ0hq?=
+ =?utf-8?B?dGVKRkNWSEpvMy90clJ1cVQ2em82aW9JT09nRFVDeFpGMXZqQTh3SHJqeHlw?=
+ =?utf-8?Q?ST1H5n8sD9n/nutmlN?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 9f1a5c9e-8cbf-4257-e45b-08df5af9952a
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5320.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 22:20:11.0457
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: m+LguhRlAf67TFo6jNRhLORN9Yphzbjvcvt3Jlk9+iIlhUOewtGQ/n0qDFHqZO+g
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA9PR12MB407125
 
-On Sun, Dec 13, 2026, at 12:12 PM, Rong Zhang wrote:
-> Fan monitoring and tuning through lenovo-wmi-other is of limited use in
-> practice. Fan channels are hidden unless the firmware provides
-> LENOVO_FAN_TEST_DATA, even on devices that advertise working RPM
-> attributes in LENOVO_CAPABILITY_DATA_00 and return live values. The RPM
-> constraints from Fan Test Data are consumed as-is, so meaningless values
-> produce nonsensical fanX_min/fanX_max and confusing tuning behavior.
-> Some firmware uses U32_MAX to signal that a reading is invalid, which
-> the driver reports as a real RPM. Finally, the only tuning interface is
-> fanX_target, which common fan control tools do not support, and its
-> 0=auto ABI is somewhat confusing.
->
-> This series fixes these problems and adds simulated pwmX/pwmX_enable
-> channels, so that standard userspace fan control tools can drive the
-> fans. pwmX is linearly mapped onto the fan's RPM range, and pwmX_enable
-> provides the usual full-speed/manual/auto modes.
->
-> Patch 1 fixes visibility of firmware attributes that are reported as
-> supported but return 0 at probe time. Visibility is decided once from a
-> runtime value, so attributes such as gpu_nv_cpu_boost are currently
-> hidden forever depending on the active thermal profile. Prefer a mode
-> that returns a non-zero value to keep the existing behavior, and fall
-> back to a zero-returning mode only when capdata01 reports full
-> VALID|GET|SET support and a valid zero-based range.
->
-> Patches 2 and 3 harden RPM handling: Fan Test Data is sanity-checked
-> and rounded to the RPM divisor before it is used or reported, and
-> readings above the maximum representable RPM are turned into -EIO
-> instead of being passed through to userspace.
->
-> Patch 4 keeps fan RPM telemetry available on devices without Fan Test
-> Data: readable channels are probed once at registration and exposed
-> read-only, while channels absent from a delivered Fan Test Data list
-> remain hidden by default so dummy fans stay hidden.
->
-> Patch 5 is a mechanical cleanup that replaces the open-coded HWMON
-> channel arrays with a helper macro based on a designated range
-> initializer. Patch 6 builds on it to add the PWM channels.
->
-> The PWM interface was requested in [1]. Patch 1 and the fan reporting
-> fixes (patches 3 and 4) were picked from Vladyslav Karpenko's series
-> [2][3], with commit messages and documentation reworked. The rest is
-> new in this series.
->
-> Reported-by: Gabriele <rocchiagabriele@proton.me>
-> Closes: https://bugzilla.kernel.org/show_bug.cgi?id=221347 [1]
-> Link: 
-> https://msgid.link/20261212-fix-lenovo-wmi-other-ro-fans-v2-0-99106e414897@gmail.com 
-> [2]
-> Link: 
-> https://msgid.link/20261212-fix-lenovo-wmi-other-zero-valued-attr-v2-1-ff2ea7bdb8ab@gmail.com 
-> [3]
-> Signed-off-by: Rong Zhang <i@rong.moe>
-> ---
-> Rong Zhang (3):
->       platform/x86: lenovo-wmi-other: Reject bogus RPM constraint
->       platform/x86: lenovo-wmi-other: Repeat HWMON channels with 
-> designated initializer
->       platform/x86: lenovo-wmi-other: Simulate HWMON PWM channels
->
-> Vladyslav Karpenko (3):
->       platform/x86: lenovo-wmi-other: Don't hide zero-valued attributes
->       platform/x86: lenovo-wmi-other: Return -EIO on invalid fan RPM
->       platform/x86: lenovo-wmi-other: Expose fan sensors without Fan Test Data
->
->  Documentation/wmi/devices/lenovo-wmi-other.rst |  18 ++
->  drivers/platform/x86/lenovo/wmi-other.c        | 340 ++++++++++++++++++++-----
->  2 files changed, 297 insertions(+), 61 deletions(-)
-> ---
-> base-commit: 98cb5733b2254ada642ae2f42d83d790c9625018
-> change-id: afe665eb-lwmi-fan-pwm-b8b14099b062
->
-The patches make for painful reading as I wish we could just fix these in FW and not have to go through these contortions. But I can see why they're needed right now as I don't have any levers to pull on.
+Hi Yunhui,
 
-It looks like you have dev_warn/dev_info in useful places, so if a future platform that uses this driver gets added to the Linux program we have something to trigger off. Being able to identify the issue during the enablement phase would be helpful (I live in optimism). As I don't have hardware can you confirm that?
+On 12/15/2026 5:02 AM, yunhui cui wrote:
+> Hi Babu,
+> 
+> On Sat, Dec 12, 2026 at 1:18 AM Babu Moger <babu.moger@amd.com> wrote:
+>>
+>> Hi Yunhui,
+>>
+>>
+>> On 11/26/26 06:33, yunhui cui wrote:
+>>> Hi Babu,
+>>>
+>>> On Thu, Nov 12, 2026 at 6:56 AM Babu Moger <babu.moger@amd.com> wrote:
+>>>>
+>>>>
+>>>> Hi All,
+>>>>
+>>>> This series adds support for AMD's Privilege-Level Zero Association (PLZA),
+>>>> which allows the CPU to use a different CLOSID and/or RMID association
+>>>> while executing in kernel mode than it does in user mode.
+>>>>
+>>>> The implementation is integrated through a generic kernel mode ("kmode")
+>>>> framework in fs/resctrl, enabling future architectures to support similar
+>>>> functionality without requiring changes to the core resctrl code. The
+>>>> intent is to provide a common infrastructure that architecture-specific
+>>>> implementations can hook into, minimizing future resctrl core
+>>>> modifications.
+>>>>
+>>>> The features are documented in:
+>>>>
+>>>>      AMD64 Zen6 Platform Quality of Service (PQOS) Extensions,
+>>>>      Publication # 69193 Revision 1.00, Issue Date March 2026
+>>>>
+>>>> available at https://bugzilla.kernel.org/show_bug.cgi?id=206537
+>>>>
+>>>> The patches are based on top of commit (tip/master):
+>>>>
+>>>>     c6279551a44c Merge branch into tip/master: 'x86/sev'
+>>>>
+>>>> Any feedback is appreciated.
+>>>>
+>>>> Background
+>>>> ==========
+>>>>
+>>>> When memory bandwidth associated with a CLOSID is aggressively throttled,
+>>>> and a task with that CLOSID moves into kernel mode, the kernel operations
+>>>> are also aggressively throttled. This can stall forward progress and
+>>>> eventually degrade overall system performance.
+>>>>
+>>>> Privilege-Level Zero Association (PLZA) allows the user to specify a CLOSID
+>>>> and/or RMID for execution at Privilege Level Zero. When PLZA is enabled on
+>>>> a CPU, kernel work at PL0 uses the CLOSID and/or RMID from MSR
+>>>> PQR_PLZA_ASSOC; otherwise, the CPU uses the CLOSID and RMID from PQR_ASSOC.
+>>>
+>>> Could you please share any available performance data on the benefits
+>>> of enabling PLZA on your platform?
+>>
+>>
+>> This feature helps prevent priority inversions in certain cases.
+>>
+>> Here is the text from PATCH 1.
+>> "When memory bandwidth associated with a CLOSID is aggressively
+>> throttled, and a task with that CLOSID moves into kernel mode, the
+>> kernel operations are also aggressively throttled. This can stall
+>> forward progress and eventually degrade overall system performance."
+>>
+>> Sorry, I don't have any performance data for this feature.
+> 
+> In the RFC thread you mentioned "We have seen this happening in certain
+> workloads" -- a throttled thread holding a global kernel lock, stalling
+> a high-priority thread -- and earlier cover letters mentioned a
+> customer-identified issue with QoS bandwidth control.
+> 
+> Could you describe what that workload or scenario was, and what was
+> observed after enabling PLZA? Even a qualitative before/after (workload
+> type, symptom, whether the stall disappeared) is fine.
 
-Code looked good to me. Shame the FW implementation is all over the place.
+Here is the generic scenario:
 
-For the series:
-Reviewed-by: Mark Pearson <mpearson-lenovo@squebb.ca>
+While ago, a customer reported significant increase in softirq CPU 
+utilization was observed on AMD  systems when memory bandwidth limits 
+were applied using PQoS. A network-intensive online workload was running 
+alongside a bandwidth-limited offline workload. Softirq utilization 
+increased from approximately 10% to 30%.
 
-Mark
+We identified this as a priority inversion issue, where the 
+bandwidth-limited offline workload negatively impacted the performance 
+of the higher-priority online workload. The issue was resolved by 
+applying the same maximum memory bandwidth limit to both workloads.
+
+Thanks
+Babu
