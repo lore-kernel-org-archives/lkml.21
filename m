@@ -1,80 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.10.208.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332722;
-	b=g/fBQIFrsQBA46pO26yw58o+3r96sHidz7E4UlkvpGbEOXygMFQjHgBEzhr8RReJzxs0
-	 MTUGu5pyeqN5owuGfQc0cDM/47QzNs6Xx0maxXy/EBwCl7GESCgsnjcVJzvoyZ6ADc6vo
-	 WoLaU8gpw0/NQlmM8ar3XlHIlP5+xoYOGizgPywMpB/2+YUXn9Rt615henW65sEOl92rF
-	 uWXqddoDbiWeMsYZKDgdEWe1gqAP91sVce4r23GLieZEAFMpDg/poPtj6tlt9pNbUqX63
-	 WiABSOz/XElcFg8TOZyBtHfZSaP947/60w8MFxGo3GPHrQ2qoHk6CkLcDYD1tk0I6Hg==
+	t=1797332728;
+	b=IysIjB0qBKA64bUwCTMzx8TSRVrSa5k/AlhPY6sYOLyv3m1A8qjlA3r4hPYym+R6EZtI
+	 zM0qFOSuuDeFOVgry3MyX6Uc4kXvqFMVKVxnypAihfqyRb6xkY0LQaAkJvbSTD9UHeQnW
+	 ZTK750S6liW+2HOqJf8oLUy8JfZTqskPsW16EkspPUbu+2M2spesYPy8WAEuVoFzdDpd1
+	 zc+wWub8eLDjeh09CAaIsf0fSFn+hjixryYl2ZClNoK8cPDQkWM/A+mdgApmWRZTjwqxh
+	 A67AQJBKPATuuxZoPn2ZSuxiC4nNLKAN4sfy+Q9T1ff9ShxUnmG+AHNMyu/yFuh4QOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332722;
-	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Rspamd-Queue-Id;
-	bh=fsTuyHSZUs7VdYjp5f/zUi7p/ZjCFo2E9PwhgpWWrPw=;
-	b=v8H/j+5XHuEENz49HEiQpwXi5WCVhuJb/fCmg+5fDYHw51N+PuWcOss8tq69JLx49hB9
-	 hZKD6nEIsGaR17g46vtwZZzEhagyUB59CJwoBCWDVda6qDFjVS+d4CnkG+E0ybETi1Qs9
-	 a1VbuWxXgteCW7uXrGaf5xxR2huP7uYlzMzQvawbwHqJeMZwGbXJnkFi2WN8k9fNAXj5X
-	 /CJsTKdFGP7Wzqj7FqYWKjPpz9iMeUncP4BWLqI2CFir1GTfCy6YIV85zZn19ujbLhz4y
-	 dIaSU14t6jRvzZJ7HVL7+98CX++Y7RiACEDe8cWAAf8JczKWLFIywULnvM1mt5WrWJQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797332728;
+	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Dzof5qNQEQeoAorDZFYdRN4/FJifAqwY47HwO7FKgAA=;
+	b=WzWtUkHhEX3IqGOyMgnbJ7SeWIxrwI8B4Q7T8fp6X5DcR8qf+cuCwDyf6JB+FxSZcLqU
+	 /Jt9rGGGfXZiiTr4AhW5u3EUcCQ9TtIJ+YrQ71/9mdPyJ4jNCgKzOwYq8ZB+McA7qiknn
+	 KB4IuzVpAusZjEJdc9gnwVdCN31f3EX8hFXaS7HIzziFecQOYLC9jsuMZhcRsVJPxCJs6
+	 4FnCH70lbaAFHr97RXlE/zX3ETmxTsPdfsNmqohvF5aCjugNxHm8NFuKM+AVI22ASKXpx
+	 dchdpguHRuqWsX6ngSLs+IQUZsIuv9GsafKoNoii+W4hI6Arjijxq+TDBcDTit8vdyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mandelbit.com;
-	spf=pass smtp.mailfrom=mandelbit.com;
-	dkim=pass header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=wQcjfiYK;
-	arc=none smtp.remote-ip=195.10.208.47
-Received: from mout-b-107.mailbox.org (mout-b-107.mailbox.org [195.10.208.47])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFjDsVod;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 947C6606A336;
-	Tue, 15 Dec 2026 11:05:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 947C6606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mandelbit.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mandelbit.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F4D2606A68A;
+	Tue, 15 Dec 2026 11:05:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=mandelbit.com header.i=@mandelbit.com header.a=rsa-sha256 header.s=MBO0001 header.b=wQcjfiYK
-Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mout-b-107.mailbox.org (Postfix) with ESMTPS id 4jpZ2c64JDz3wrL;
-	Tue, 15 Dec 2026 12:05:12 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mandelbit.com;
-	s=MBO0001; t=1797332712;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=fsTuyHSZUs7VdYjp5f/zUi7p/ZjCFo2E9PwhgpWWrPw=;
-	b=wQcjfiYKNl3/ZdlXpGPHwEB0cVmEJwqSGojm0EzsqBsVRutt9aJcYlhHf9IPqp8n6wfM+A
-	FquaUnsHKFSfS3grQza0qWWunxze2vhYMSPtW0tFpYBab2iq/HTiYEDYk/EQwviFSV9U3/
-	myZZ0hCQSDsy6i4oRewU1bGf/DznIsKx7+lE7ASusKCEMjxP4DmPTkXN5Koe4huZG6lw+E
-	Qk8drYk5QKAyvHyUGWJRn+lz1cR+OGLkBNruKv1mIIwvL3jba8zAJhnZQ0y+kYMoB0eKtw
-	ZN5qsnj+C2KKOhC44PeW7p8jl6/buItk2S+XDEEU7JzEkdjoNRz79KZ3RDGflA==
-Authentication-Results: outgoing_mbo_mout;
-	dkim=none;
-	spf=pass (outgoing_mbo_mout: domain of ralf@mandelbit.com designates 2001:67c:2050:b231:465::2 as permitted sender) smtp.mailfrom=ralf@mandelbit.com
-From: Ralf Lici <ralf@mandelbit.com>
-To: netdev-bot+sashiko@kernel.org
-Cc: netdev@vger.kernel.org,
-	dsahern@kernel.org,
-	idosch@nvidia.com,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	willemb@google.com,
-	horms@kernel.org,
-	linux-kernel@vger.kernel.org,
-	antonio@mandelbit.com,
-	dahern@nvidia.com,
-	andrea.mayer@uniroma2.it
-Subject: Re: [PATCH net-next v3 3/4] net: dst: release a bundle's route child after a grace period
-Date: Tue, 15 Dec 2026 12:05:02 +0100
-Message-ID: <20261215110503.492354-1-ralf@mandelbit.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <179732190138.3136.8969776405552445206@kernel.org>
-References: <05b3dfa92fc5e81e8754161b6de9376e3e42b941.1796977900.git.ralf@mandelbit.com> <179732190138.3136.8969776405552445206@kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TFjDsVod
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2F0E31F01565;
+	Tue, 15 Dec 2026 11:05:28 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797332728;
+	bh=Dzof5qNQEQeoAorDZFYdRN4/FJifAqwY47HwO7FKgAA=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TFjDsVodFDTKElA2PSWhBP+uoIkQyLD2NikTUm04OK7R6ZJQcEhcjvbsK4j6mazxR
+	 8h9UzbkuIA/aBGZeGxFW1yvyR7XU/6hGyioLhXoaUaAAU7QQIFR6y4T7Wv/AOzSTxa
+	 lgQ8NcezyMyYklMeeJ/PpfQtZru/qWzP+ZMZO0J2iP9E3aTgHyHcIIBUg2IcBGcBOD
+	 k5zaDd/54/BQp+1zA+EgaUzZdK+oGBcso4WoelxaRKM2QcwKEqq2vxwPtuj7wJk5Fe
+	 PDx3+AjSWRlDtzdn+RcymsmtZH8bKHskayhMUEXKuLDBDv2c+gmw7Wcw/8nkK+fm5c
+	 H7bDCq7p/xccw==
+Received: from johan by xi.lan with local (Exim 4.100.2)
+	(envelope-from <johan@kernel.org>)
+	id 1xdQLV-0000000CIPT-3Xqx;
+	Tue, 15 Dec 2026 12:05:25 +0100
+Date: Tue, 15 Dec 2026 12:05:25 +0100
+From: Johan Hovold <johan@kernel.org>
+To: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	Peter Hurley <peter@hurleysoftware.com>,
+	linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
+	stable@vger.kernel.org, Bin Yu <byu@xidian.edu.cn>,
+	Cheng Wen <wencheng@xidian.edu.cn>
+Subject: Re: [PATCH v2] tty: do not drop hangups during reopen
+Message-ID: <ayEe9VnG86A1EmLA@hovoldconsulting.com>
+References: <20261130161204.5003-1-25031212351@stu.xidian.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,26 +64,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Rspamd-Queue-Id: 4jpZ2c64JDz3wrL
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261130161204.5003-1-25031212351@stu.xidian.edu.cn>
 
-On Tue, 15 Dec 2026 08:05:01 +0000, netdev-bot+sashiko@kernel.org wrote:
-> This seems to fix a use-after-free that can already happen before this
-> series. Should it carry a Fixes: tag and Cc: stable?
+On Tue, Dec 01, 2026 at 12:12:04AM +0800, YuanZhe Liu wrote:
+> TTY_HUPPED is only cleared after ->open() has returned.  A tty that is
+> reopened while still being referenced by another process therefore
+> remains marked as hung up for the duration of the new open, including
+> while a blocking open sleeps in tty_port_block_til_ready().
+> 
+> __tty_hangup() ignores hangup requests while TTY_HUPPED is set, so a
+> hangup (e.g. from USB disconnect) that races with such an open is
+> dropped: the line discipline and the new file reference are not hung up,
+> and the port remains initialised while the driver tears down its port
+> data.  The blocked open then calls into the driver with the port data
+> already gone.
+> 
+> Clear TTY_HUPPED when reopening the tty, while holding the tty lock, so
+> that a hangup racing with the open is not ignored and the line
+> discipline and file references are hung up in one go.
+>
+> This was found while analysing a NULL-pointer dereference in
+> pl2303_dtr_rts() on USB disconnect.  Only compile-tested on x86_64.
+> 
+> Fixes: d4855e1fc03c ("tty: Reset hupped state on open")
 
-As for the rest of the series, the cover letter explains why it carries
-no Fixes tags.
+You should also have:
 
-> Is dst_xfrm(child) a reliable way to tell the bundle's own xfrm_dst
-> entries apart from the final route?
+Fixes: cb50e5235b8a ("tty: Only hangup once")
 
-Not entirely because a partly built xfrm_dst left by a failed
-xfrm_bundle_create also has a NULL xfrm, so it is released after a grace
-period as well, which only delays its free.
+for the commit that introduced this particular issue.
 
-The series has Ido's review and net-next closes soon, so rather than
-respinning for the wording, I'll fix it in a follow-up.
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Bin Yu <byu@xidian.edu.cn>
+> Signed-off-by: Bin Yu <byu@xidian.edu.cn>
+> Co-developed-by: Cheng Wen <wencheng@xidian.edu.cn>
+> Signed-off-by: Cheng Wen <wencheng@xidian.edu.cn>
+> Signed-off-by: YuanZhe Liu <25031212351@stu.xidian.edu.cn>
 
--- 
-Ralf Lici
-Mandelbit Srl
+This looks correct, and I have reproduced the issue and can confirm that
+the patch fixes it:
+
+Reviewed-by: Johan Hovold <johan@kernel.org>
+Tested-by: Johan Hovold <johan@kernel.org>
+
+Johan
