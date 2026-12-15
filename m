@@ -1,75 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797326015;
-	b=iKqMhRpZ+cTtfj//HSGCgWw8S5DIv1PWQzCRonQCDjp3p2dF0DrzVy7YXJSJDSSiQBdd
-	 zD56au6FdXKzOMzg5A+lLAO+nsSQ5KPA+Sel9yPTaxcFGCzSjzPN3EAskzasghUHoVqZ5
-	 RmY1XWWwU06snUqkn5ZIOaVKbPzuhl+0snRg/cdpwiSuy7jLygCNcxj68jjHnb2c9J8/r
-	 vgpB48LIH2/O+auwkrbqZ7dDIrPMa9QD0Z+zICvC15xOAnZvR4zaHYM8ko77zBNgc3HlL
-	 phXuqFiWfhOqo5Tu6qlFHcghv/DDlut+0ucceJr7MUNv8DVqfCy6M5EE5GM6u5FuVJw==
+	t=1797326179;
+	b=vtuhe+nhltAfJ9/8eu0ALzi5f4v7vTWlColgdzIEJt8RV6F55sCaWzD0RzVFTDKCWfO5
+	 s+E5u4bCiCnRrLDYsuJSeRbWbHp/3NUldl6mRIMGBMC/NMqnFE9DV83IrRgplUR9EgiA9
+	 VgH6JsH7/aE0kYIAd7NM2l5NjVtCaNmXqoG/twL5yNF414sz9wlquhUxx0sAKfpOmhlnN
+	 OftKfL9dcZ7s5MJ9+rDOdnGyK8vqvUmx3CuJrHj5QERn2xVAdB3kQjVGDuKd/3ZgDW2BO
+	 4QZVWJrvNADazzsYQbvBn+Oe4bMJWAKINlUeTlGHuFDcp9SoLFXwqAr/NDeO+GTGF+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797326015;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
-	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
-	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=jZyaaAXV3ZKZ3+cLUzenWUCukjJC9ZnM2UQOdc20mHs=;
-	b=EtW76ZW4h5/8Wa94AaC6+SjA1iEYz4x8I2tB1P9+GeP/y6nRe1FikKBNt9BB+8Hdyhg5
-	 0TsoBJyZXc+a9FqoCOlVU98fgUb7LzrwfDHhWAr7zgVbJa3s9V43oRR7sKydUQPDTKp9Y
-	 XdHjgy7EHiSGhxxgEezALFY/O0MIc71xF4ZBg9E1SMrroLHBnYMd1nQ524vJthfKxueNl
-	 v2tXI5BzbpfkYk402KLCkDpqsakQZs+liIZQrq9xnRj4Z9hWjEc23oDL4boeLkrrFwr7r
-	 xgcZL/9OEonHeHzay+CwKWwM0u7kNXwFvB7GFfFxJEP9pDHfO4axKfkQCzqY7nbraJg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797326179;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=lOQrZf6HxJ/sSHkvgupBUtjpsynDozMQSZUoQTcXdi0=;
+	b=s7BzTY5tQDjpRRkEELoBwLuhXMjzhaRWaM2b7wjqEQb6CfwlLB1HX2zxoYA6er6BlNh2
+	 N0nHlyuxFyl+oJzBp2ja7cte2foxKg9qIeKnlutkuaUtJH5aox5AwQAPVU9t9CIw3QDc/
+	 6vxuqcxflV9A57kM1HMPDb6XVv8nHjFNhTUUXYiU6C2LbtDkyycKzo2K9bV3nJnMbb0OY
+	 McPClucsoypTUu5yQJ0cZZtpFIuU7v/r+wygD5KGx582Se4eZhZ6qLzyMI/oaViobgxDT
+	 BH8b2TknaKgvSbpnC92UPdQa3KSPYNffn8dyO9hYVlYv+5R+PBkTqoXTxXOmj7d9rfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=umb5Gt5P;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=26PKvMYW;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2OgrGLX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5886606A69A;
-	Tue, 15 Dec 2026 09:13:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C5886606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8D259606A33E;
+	Tue, 15 Dec 2026 09:16:19 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=umb5Gt5P;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=26PKvMYW
-Date: Tue, 15 Dec 2026 09:13:28 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797326008;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=jZyaaAXV3ZKZ3+cLUzenWUCukjJC9ZnM2UQOdc20mHs=;
-	b=umb5Gt5PIEVSdCXhrsaU/ApQSLt8v0MwS10hhuFm+UHsoIylIfODx0kWikhUuKQFpjCSwa
-	TrvHlOPhy8G8Hhf4igGRRrygJ5Rj/LQDYItQLieFDoEh6l9nlrD0Twfuhao3O5lEZHH1Nz
-	KHMaUH0zaPrFQif7ApWzDKYY5Azhsjis68JMQFQiKYPZN+bBBUOkSo079uPBhKmgmFqVuu
-	7guNRHKT714yAgz0ifFJZOelelWnqVIaeE5TflxllSIWNDmNEivdvJEjRiWZMCIr7CZFyJ
-	wH6hpyDNGO8geAAUK3DLmQ1U4yc19mJEla2sSJezIp2dORLTZZSyORGqth6FWg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797326008;
-	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
-	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
-	 content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=jZyaaAXV3ZKZ3+cLUzenWUCukjJC9ZnM2UQOdc20mHs=;
-	b=26PKvMYWo89GM3GHBpC8AZXzQmsm69KZWNboAhZzWlznWhD/tHWT3T0WkwIJCWY4vSsfd9
-	83Zl0J7sNCl2N8DA==
-From: "tip-bot2 for Ian Rogers" <tip-bot2@linutronix.de>
-Sender: tip-bot2@linutronix.de
-Reply-to: linux-kernel@vger.kernel.org
-To: linux-tip-commits@vger.kernel.org
-Subject: [tip: perf/urgent] perf/core: Fix stuck rotate_disable on fork()
- inheritance error
-Cc: Ian Rogers <irogers@google.com>,
- "Peter Zijlstra (Intel)" <peterz@infradead.org>, stable@vger.kernel.org,
- x86@kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261214143451.3517877-1-irogers@google.com>
-References: <20261214143451.3517877-1-irogers@google.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S2OgrGLX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64F081F01564;
+	Tue, 15 Dec 2026 09:16:18 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797326179;
+	bh=lOQrZf6HxJ/sSHkvgupBUtjpsynDozMQSZUoQTcXdi0=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=S2OgrGLXrnLrSItQBKx3MGoHV4m90OvhVK5NRtFeMR/546ONTos05jOA61O+rmjaR
+	 vQSu28covjR/XMxWBVCNn/W0HOMQNpq/eESuh928J7/K9rZjbdyws9XJUiLpnDe7CT
+	 9u6lurUiHKRPS18oJBd13W+uwcUVMXQy9+iL2QzqX//W5/gTEEBb/9bJiLJ68oP5+l
+	 pLHm0ZsW/eDDZ8BFrBMry9ZuACREKR0j1+DSIS2Yv5owvLi0cVeyQ0294xA0xfGpRX
+	 1A46ArGW5Zx12jPqYrn3X/AY4LkpY0mV+rhlIIqRjnDK5Kys9hyhqS/g8IRwdDBdvq
+	 jGaee+zY1keAQ==
+Message-ID: <042ed13e-195e-4452-87a2-04f93ad5b10b@kernel.org>
+Date: Tue, 15 Dec 2026 10:16:16 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,65 +51,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179732600815.3375513.6174495137724048324.tip-bot2@tip-bot2>
-Robot-ID: <tip-bot2@linutronix.de>
-Robot-Unsubscribe:
- Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
-Precedence: bulk
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: Missing signoff in the mediatek tree
+To: Mark Brown <broonie@kernel.org>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>, linux-kernel@vger.kernel.org,
+ linux-next@vger.kernel.org
+References: <avw2yoxCfKfHK9Hv@sirena.org.uk>
+ <a7337b3d-2621-4c68-b165-904f7b88e4dd@kernel.org>
+ <4388067b-a139-4893-b5b6-e4604404d66e@sirena.org.uk>
+ <5cb58689-7317-4e8b-8b0f-66f10ef4ce7a@sirena.org.uk>
+ <a8c2b438-e07b-43e4-a215-8ba55e887f4f@sirena.org.uk>
+ <cf7b3009-34dc-479a-b959-d80488810746@sirena.org.uk>
+From: AngeloGioacchino Del Regno <angelogioacchino.delregno@kernel.org>
+Content-Language: en-US
+In-Reply-To: <cf7b3009-34dc-479a-b959-d80488810746@sirena.org.uk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-The following commit has been merged into the perf/urgent branch of tip:
+On 12/14/26 20:25, Mark Brown wrote:
+> On Mon, Dec 07, 2026 at 07:05:37PM +0000, Mark Brown wrote:
+>> On Mon, Dec 07, 2026 at 06:49:42PM +0000, Mark Brown wrote:
+>>> On Mon, Nov 23, 2026 at 06:21:18PM +0000, Mark Brown wrote:
+>>>> On Tue, Nov 17, 2026 at 12:50:14PM +0100, AngeloGioacchino Del Regno wrote:
+>>>>> On 11/17/26 12:13, Mark Brown wrote:
+>>>>>> Commits
+>>>>>>
+>>>>>>     af557feaed1f9 ("clk: mediatek: mt7981: fix "emmc_400m_sel" clock mux sources")
+>>>>>>     6fe7aa32b1063 ("clk: mediatek: pllfh: clear state data in mtk_clk_cleanup_pllfhs")
+>>>>>>     a3ef44f33667d ("clk: mediatek: Move fhctl_parse_dt call into mtk_clk_register_pllfhs")
+>>>>>>     2def5260f4be1 ("clk: mediatek: pllfh: Add ops for PLLs using set/clr regs")
+>>>>>>     4587b6170ea5f ("clk: mediatek: pllfh: Add configurable clock ops to mtk_pllfh_data")
+>>>>>>     7cbf375f78def ("clk: mediatek: pll: Add ops for PLLs using set/clr regs")
+>>>>>>     b7285135ac890 ("clk: mediatek: pll: Add PLL stabilization delay definition")
+>>>>>>     efa27fb633420 ("clk: mediatek: pll: Factorise pll power on/off sequences")
+>>>>>>     696eb5f8af066 ("clk: mediatek: pll: Add BAR reset register offsets")
+>>>>>>     e998b6e82a481 ("clk: mediatek: Harmonize mtk_pll_fenc related symbol names")
+>>>>>>     294637d60bc0d ("dt-bindings: clock: mediatek: Add MT8189 system/base clocks and resets")
+>>>>>>     dc3a6ae2eeab9 ("dt-bindings: clock: mediatek: regroup MT8195 dt-bindings into MT8186")
+>>>>>>     833dc5fe7832f ("dt-bindings: clock: mediatek: regroup MT8192 dt-bindings into MT8186")
+>>>>>>     09b156611b0a8 ("dt-bindings: clock: mediatek: regroup MT8188 dt-bindings into MT8186")
+>>>>>>     3b372542144aa ("dt-bindings: clock: mediatek: reorder MT8186 compatibles")
+>>>>>>     cb47a7976bb5e ("dt-bindings: clock: mediatek: Make '#clock-cells' required for MT8195")
+>>>>>>     1a2b86804febe ("dt-bindings: clock: mediatek: Make '#clock-cells' required for MT8192")
+>>>>>>     51928be3081a2 ("dt-bindings: clock: mediatek: Make '#clock-cells' required for MT8186")
+>>>>>>     24bf5189aadf3 ("clk: mediatek: Reserve missing MT8516 top clock IDs")
+>>>>>>     8779893558124 ("clk: mediatek: Reserve missing MT8196 MDP clock IDs")
+>>>>>>     afd8231b5a434 ("clk: mediatek: Reserve missing MT8173 topckgen IDs")
+>>>>>>     3ccbdb37d10af ("clk: mediatek: Reserve missing MT8167 clock ID")
+>>>>>>     dbed26f4c4895 ("clk: mediatek: Fix MT6797 clock onecell IDs")
+>>>>>>     8dcfe9e6b3cc7 ("clk: mediatek: Fix MT6779 clock onecell IDs")
+>>>>>>     336f7db3af40c ("clk: mediatek: mt6795: fix the FHCTL DDS mask width")
+>>>>>>     351444cd006ef ("clk: mediatek: mt8173: fix the FHCTL DDS mask width")
+>>>>>>
+>>>>>> are missing a Signed-off-by from their committers
+>>>>>
+>>>>> No idea how this happened, but it's fixed.
+>>>>
+>>>> Still seeing this today.
+>>>
+>>> And today.
+>>
+>> It also looks like there's a whole lot of commits in the mediatek tree
+>> that are also in the clock tree with different hashes, eg:
+> 
+> Still there.
 
-Commit-ID:     89c272030b677ec2ce0c61030f825ef92312ab4a
-Gitweb:        https://git.kernel.org/tip/89c272030b677ec2ce0c61030f825ef9231=
-2ab4a
-Author:        Ian Rogers <irogers@google.com>
-AuthorDate:    Mon, 14 Dec 2026 06:34:51 -08:00
-Committer:     Peter Zijlstra <peterz@infradead.org>
-CommitterDate: Tue, 15 Dec 2026 09:09:02 +01:00
+I remember sending a new pull request as soon as I saw your message about this.
 
-perf/core: Fix stuck rotate_disable on fork() inheritance error
+https://git.kernel.org/pub/scm/linux/kernel/git/mediatek/linux.git/log/?h=mtk-clk-for-v7.5-v2
 
-Before iterating parent_ctx->flexible_groups in
-perf_event_init_context(), parent_ctx->rotate_disable is set to 1 so
-rotate_ctx() will not modify the flexible_groups tree from interrupt
-context while sleeping allocations run in inherit_task_group().
+...and Brian did pick it up: https://lore.kernel.org/all/axGV3Ed_D_VnzDbs@x1g10/
 
-If inherit_task_group() returns an error while iterating
-flexible_groups, jumping directly to out_unlock skips resetting
-parent_ctx->rotate_disable to 0. Because the parent task survives the
-failed fork(), rotate_ctx() permanently returns early for parent_ctx
-until a subsequent fork() succeeds, starving overcommitted flexible
-events on the parent while perf_rotate_context() continues to trigger
-on every multiplexing tick.
+Not sure what's going on here?
 
-Break out of the flexible_groups loop on error instead of jumping to
-out_unlock so parent_ctx->rotate_disable is always cleared under
-parent_ctx->lock. On error, inherit_task_group() either leaves
-child->perf_event_ctxp NULL or clears inherited_all, so the child_ctx
-cloning block is still skipped.
-
-Fixes: e7cc4865f0f3 ("perf/core: Fix event inheritance on fork()")
-Signed-off-by: Ian Rogers <irogers@google.com>
-Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Cc: stable@vger.kernel.org
-Link: https://patch.msgid.link/20261214143451.3517877-1-irogers@google.com
----
- kernel/events/core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 14ac87e..d603784 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -15318,7 +15318,7 @@ static int perf_event_init_context(struct task_struct=
- *child, u64 clone_flags)
- 		ret =3D inherit_task_group(event, parent, parent_ctx,
- 					 child, clone_flags, &inherited_all);
- 		if (ret)
--			goto out_unlock;
-+			break;
- 	}
-=20
- 	raw_spin_lock_irqsave(&parent_ctx->lock, flags);
+Cheers,
+Angelo
