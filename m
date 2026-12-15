@@ -1,100 +1,111 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797342851;
-	b=0Qp+SFYKBCwcGvXXg+arhSA81gsw3BbgG+FgVqOt2XmWSQV+mx0P6RNIVMFk0aatDGDo
-	 pTleNrs1DiSDg/GNE2mKOohEwZoOGIvd5OvsU6c/MuGcxOlDWSmSVN526RTn/glhm1Lo+
-	 GkNUVfMIWOm2Wy6D9e0Ce0oWsfhUD1vZzreFU9jtUCX1F/bZYqOkec6M32Yk3Xi+lP4Tz
-	 JyGhoxMcGELSxfDtyOMrYdq2VI020M52ntT84Q8IIbLjm9v6RYaI+pUtcqYChztJUY65m
-	 5yEioR9KP5GIIyZyVxpNcBR1UHbA44qP6baAxs+63ESEU5gIc7k754ro09WFABYI+Ag==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342851;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=njHGY5djWz6mJFRGOXguQFA8+0ganoB1ztZqqY9zmfA=;
-	b=obK8AijU/vXcrWntIpGSBeqqz/suyLXnfjzDclDu6zTqnHUdNnUtDwkfNm6yTyWOb9L3
-	 jXnHi0vhsHaQnXGRKkej0VJ/Sq5o983NnAeBMHafyGwoyoj2JR2szk/8zEudQICKZ0KSe
-	 iLkOzcmGfIxiK3Hy5fwm8cZ5eKhhLm9fxUwfuALWmhwI8XYm9p30r1+p8UybccJ0HvK4c
-	 G779YUg49s0QdNSNyvtGZ/KAspF/56NqPw+KbSX4gKE6uqJYdC5MiT6Qt+CN188uAiGqN
-	 XRWGx9vYocwdBsXM3a7YaX4+bSRm9FUnuQHnW1mIZ86RaUDp3nsqmuNiyQNn0jw7MVw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y8NdfoEA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.179
-Received: from mail-dy1-f179.google.com (mail-dy1-f179.google.com [74.125.82.179])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797342915;
+	b=WqZtUdiF0zBm6a+aEbDZCWzLKV5nj09TnhDiZwRqb+LXF8l2W1A8hEbudGXGrJ/2bMQv
+	 mffOSa8Rr0akh93a5KlmeXlzd8il5WI3Sn2r6LgPg2BeGhlPFwIhB6kX93YzvwggGZE8s
+	 wypTNPoHlY2DypsYlr171ZjFBaSlzAc/Q9K8moGowj30mvgxTpvqs9tOZpMMFH2sRMnkO
+	 8oBoedB+9/fzX0ies2EjG9ojzbG0Jqz8qt7XK9Av6usQVA3gNfm3v/QdXRuSWEjmgb0nq
+	 ZRQuAtv/Ey2jXJu2U+VNxYLGE3OcMCdcgaaHSRzCP2vT8ergh4YVUddZ5IfUZZ/HznA==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342915;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=KtmRToqlzQ5uk+5mDamRyPE33FgDRAQqytFkICtu4dQ=;
+	b=Bj3D5EY+r4R/kIDSwjjoAUTVUQfpYc540OKm/OyGhUoMROWTiszd8LFPSgOyXvmeMYRZ
+	 UgyMz8CKKDijjiHFBJNs2bjlPbOv9rdyQvDqQtOy+yOEa3kvIfSr9BVrcFOqK5bPRjIv1
+	 6nr0Po2wP0ks7FD3W9MUvHj3t0U8gAxo+m9Ro/nL/xdufNu7b4o/GzcJn12Cz1a8CnJP8
+	 lGz99MU7+APSKGgYdVaUHyD+n83D6HZokjTU6Ky/0u04yV53GLyAL84Hh/layAUmypzVf
+	 kRjU3atQtPuNbdAc1Jvewwi6Z2cz87zeZ9o9vKLLIsT9TpTux8hwJfKJyDL5WDjpvDg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dVIeLvG2;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gDIrZcOd;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5864A606A321
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:54:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5864A606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8AA0606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:55:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8AA0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y8NdfoEA
-Received: by mail-dy1-f179.google.com with SMTP id 5a478bee46e88-387486ad5abso1434412eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:54:11 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797342850; cv=none;
-        d=google.com; s=arc-20260327;
-        b=UbvRAPLyRCXdTsxvtIfSj3grkdCxFV6mGmCytFTQzNmD+I3KXWj+Soxe5tpISROYH5
-         2xGpMayrGn22tyM+Bdy2HoC10+HoUneopOPH+z/SO8ESn7diYLDvnFl65k2mGjcwIp9d
-         +JMilvdVg385mlvuSWE/pIAGaip/PgCQIfr37Qlpi0ZiX9sOOMKxMFRwmDeOGEiSb/ks
-         b2mJTSflkpj6QlT+KKIcjxFHHprKDb/7FZuBt/VFJtrv+kCLsSPzZfwCQS49Zj7WtAIT
-         KpnKfMUyxUdzpI4KR5CzTzJTECESn3TviA20deeLfx/MtkDymRGHLJFoiZxmzkNWJGIs
-         QYrg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=njHGY5djWz6mJFRGOXguQFA8+0ganoB1ztZqqY9zmfA=;
-        fh=7I1PWSIga8Zbk80Cx8EixnOi3LhucVI+8GwKcDIc2no=;
-        b=Xz/2sirZz3PBrhazMN1QJFpSYQ9ZnQKfDPCvEMo+qb8ES+/iT4K1eYONm+Bq+0onf6
-         TCeGtL6ePGloj7fF/wuzB9bxu+WxmPzQHaMOmV9XOGksLp+55l3yejgVDXqb80ra6fT6
-         PQ2D6zY++W7oUBlpjP8kQ1z5YKOe/CzbaQYHYbFe7Nd/60BKUFqUTGbOejTGeznzjCm0
-         fOE3UlrlOXmIuzfua0/D6wRXCOaN7JOgKz1jpLfkXEP1n1SRrgyQOYM43+n1vZ6U80oT
-         nCCErjEniDhnWBG7zW23m7isxFasNP4hgfBdNT7kb6krrq1yO7iEcbxDKJQAU3t+emnX
-         XFYQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=dVIeLvG2;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gDIrZcOd
+Received: from pps.filterd (m0279865.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD1Wu4866884
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:55:14 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	KtmRToqlzQ5uk+5mDamRyPE33FgDRAQqytFkICtu4dQ=; b=dVIeLvG2zE88z0MG
+	F5yJIIJHp2+EOm1YN3lhtLZGoWvoDx/k5ZM1FXg2I0JBHEg1I3rkUrp6+MgpSK+o
+	ab3iSc53Ls5xSzjuMh317ZhoG6rHnFc6MhvKuYqhaWYbusa4J4MqIEe+tsmznLi0
+	gaU8n0NhOyHkmJWKLb1goGraLBFj4UwYGs5f28i+J8rqQh7k52K6SXsdPhx6VmKj
+	7ml3Hee99/V0DiVKVifOO1H8PnZ8GXl342QijPQv91qKvafB/D+ULd9GHyB8Uebr
+	l6qsn0OqnMJwcV+8OeVFUt3teUENDPdQsgoVkZlfceE6W6J6i7dZat9r+4aqkD7s
+	F92j+Q==
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjyh0a5gn-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:55:14 +0000 (GMT)
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-53657d237ddso1768241cf.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:55:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797342850; x=1797947650; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=njHGY5djWz6mJFRGOXguQFA8+0ganoB1ztZqqY9zmfA=;
-        b=Y8NdfoEAcQTave2WaAdTWVc4CNBLMUXFprOTrJPiK8o7s1E33EY/PqcaoWqdAlDoe4
-         HFZJ2qxH7IWAf0VLUJeQ1HGu9BlHi2pLyN5qFtTtvXrAxPxe7MSREt/6CHe4/TM1NTao
-         Ud180pAl3SQjJp7dLsAsCXziLDv70dKaXcTenLUJ+IoKW/ZyIx45lkr1eSok0jveY29k
-         P9Hn+/KKNc6YF4dWEoIhTi4SJQXRJKdrKmU9wFpMTxCUBLLzx2k8qP0tiV0yaU4rgTF6
-         pSKyEC5onURyByiPe8vdnGZCeWf0+hyPfUQN+Z7cIWKPBdEi6sWUWKHY60X2m/BISuIZ
-         U7qA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797342850; x=1797947650;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=oss.qualcomm.com; s=google; t=1797342913; x=1797947713; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=njHGY5djWz6mJFRGOXguQFA8+0ganoB1ztZqqY9zmfA=;
-        b=aixJBjQvxvCkYpwnC8e4fdrwqoYY921v38xv8jQdtsHTFzrJ7dGjqVadw/6IvVgP0y
-         O/uZgPZ9pFSUwVyyyetMgvteew0Jvpi1uuydK21bh3xvX/pHpeYOmFA3CWNymTeOw23+
-         QQEJXfugCfIWHLZwqNRq6PZhSZ7a/JPE2zunq1SihEix8qdUm8Mx+Zy9A0VCUGkhoGbf
-         xz91Pz+mfvV7hS4PvskOAs4PW7XqTw38l/CoGyHffRa5e411LvM76gcxme8ufz4M1HBd
-         NTDW+Ezd+IQIMEVMnWhoiAMsBnvvZ3Zw7rzPAn8LyP71SYkxFw/9dX6axT1igHKHLNwp
-         f3Hg==
-X-Forwarded-Encrypted: i=1; AL+hErFJeNvxdPp1IKFT/IcDEdfb2EyHqAt8QElw1XHwXXg70v622rN+Vttt0NZvxxSOzapngC8ek3zHP3BH8tk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGyysRPV8vSK12poOtca6+fXbA1pzSfArppT09Z72cBIYetYill
-	hZHjLsoGdzOyrsivpnvKnhmQVK3PjEmU7+zFJ/ruNKHmIC1M4JQoPtzWcVJbFBm8A+AYKwvlkW+
-	3Z8FOTTMRKDfYEKzcZKGmfYjUssLNiyPE1PP9E8E=
-X-Gm-Gg: AZFdTZdooTsPz6x66DdWUCIowojPwGrI5WHSceZaUB5DhI3OERop/0qLW4KKSnHV9zj
-	vZoigCMXx+hzmgqEZgQAHz3oGY5nB9Ce/+5khj3gv4s4YxOufED3zaSp+jtTZKDybSqtIdyNjJL
-	ryR40R9vKV/RYm5VT3lFHteeOgVn9Pj1q590NHRRxuwMHzTUUsrC9R7vgi++DA23t6w5n7ggVCP
-	Kdiaahmtol6DzVZFCPnNd2Ej/GM1EySHWNgJYUXGVjXRomntOr4sQ/GWZ2/alljibKVuFqKGo8R
-	AJ1vOHvecvgWS5d+jDZCL22In19qbd+q/bfisucbvGHysu+dJi0nim2io6t2Q0UIsDpt72FNrZX
-	BStPlAJfOZ7N2cdegnWFOUwmXgiTwNEZFeTva
-X-Received: by 2002:a05:7300:7301:b0:389:ebb6:7d48 with SMTP id
- 5a478bee46e88-38a40b6b25bmr3096154eec.22.1797342849932; Tue, 15 Dec 2026
- 05:54:09 -0800 (PST)
+        bh=KtmRToqlzQ5uk+5mDamRyPE33FgDRAQqytFkICtu4dQ=;
+        b=gDIrZcOdNVwm2LldetJqarrM7SdSun3ZN1CvY/fbkIjXiM8ww3R98Yk3m4zaoBkBvd
+         5E6K7ciZIBhbsgmuKM4P7nw2iRHWg4oxkVc0SQiBoHQ3qaaUH/Hibl+XkwxkNjD9ma6r
+         MenCgSZ6z+lcCcNP91oJPNgFQhBAvs/xc40aaJmh6nBBifk9XCKlWKJhnnlZVD4hCwLY
+         cofcm4sD6wgjbQn5ATi84LGe/oea5GNDRJt6/a+TQhVgNDp+VieRD0y+K3LrKAtAlNzb
+         69CfsSvt3USZWENLB+9cFnb08sjCgMn0SPMkBX4b+4Jw2/kPDI44a82yvzqba6ZYJbrJ
+         9qhA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797342913; x=1797947713;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=KtmRToqlzQ5uk+5mDamRyPE33FgDRAQqytFkICtu4dQ=;
+        b=t7TI8Q32TyXCklIY++Al/cZ0IQyKkYaSdxXERNFBLDOyXmvdc8BCiuKKunAkupdddO
+         5NCSyYrrZ3MqM7eH9hT72IeAY38qhkR/VT2oFfqDYjrLoh15ZRSf1kHzCD/bB8mM/qpD
+         wWq1ZJIlq2dFa5n3KurgUAjGr3hI4mBHW8UhmJeL06O/isbuTgK+Y20tzk9hVMM/5hxi
+         SSzIa1R2lYRHOdf9cDiBVRpAAGA8zUgqr+pF9a0pLHGqOWga2CBQUzEsE9QuDDGp21rD
+         IUC0Efg58wn3CGYvMdmAV7/y5F5Q4IsoHfGA1er6zj2i1iYi5VDMzMGDqDfbjxSwTS6L
+         pblg==
+X-Forwarded-Encrypted: i=1; AL+hErHp0b7gqb2qaO4yPlX519v0benRe9+3AmS/gtQtsh/hXbRM1qNWBWBHjmRtZzK/nofiVjcP924Ole7HJcE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF9xocV6g0b/Ko6vF2fd2kGPJFZ82zDn3VzYd1bSJ13ukB5SpxM
+	dTax0g7EwCGLKeWHzAlp/5rag22WJgidouUJLDc1aFcLR/y3R1jslq8xthNMKHV2Tn7PnaPoVA6
+	8PLa/40KlIawEGlTlfZDLiT6fwnPVaO7P2r90Y9eYp6pv+7CyNp7fK97MAfOMYEmGcWs=
+X-Gm-Gg: AZFdTZeuBS4/zTUYojq8mCbB0Jbfaso4O7ohU6vTuYIobjfpyp02uUOAVQWPw7izB5J
+	inN3GXGFVcWjKmCXh2WbcbccKgy66oyrzUZE65ksZLXtVl+0aBgzmONIe7FWlec5bjhD9+xEpNK
+	TyfDw1qsxvqwH5XpbL2Q6HV+cis6LlF7m+i/FV+ael3LCz+xsj9iDF/XuaMJHrH4HE9yRyVlMwZ
+	EkydBPri2nCHPXBS6ICbRusZygM6cbUZU9H5TXP7dJXW9T63N1eoJ+8RvLnkVyreWDLYlsdNE93
+	0UY/4i/GlMdVhYaBY8pSSOaFqQGOagnkeqDhghDycSux1pHZeishd769LfMnvBYC/ZoIl3edalj
+	ujdogPYg691xXqUfbF8rZ7R3EHxoBJ8cE/wtGJ+VBUHkcmHvnih6XZuu0e3Ct61fXhqo9CHI=
+X-Received: by 2002:a05:622a:5013:b0:55f:df53:2577 with SMTP id d75a77b69052e-5603054a328mr41816741cf.5.1797342912954;
+        Tue, 15 Dec 2026 05:55:12 -0800 (PST)
+X-Received: by 2002:a05:622a:5013:b0:55f:df53:2577 with SMTP id d75a77b69052e-5603054a328mr41816321cf.5.1797342912402;
+        Tue, 15 Dec 2026 05:55:12 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8005cb5d7sm742863a12.0.2026.12.15.05.55.10
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 05:55:11 -0800 (PST)
+Message-ID: <ecb7e579-9f0d-41c1-81c8-d05da9722222@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 14:55:09 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,193 +115,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215053623.1221286-1-baolu.lu@linux.intel.com>
-In-Reply-To: <20261215053623.1221286-1-baolu.lu@linux.intel.com>
-From: Pe3k <pe3cek@gmail.com>
-Date: Tue, 15 Dec 2026 14:53:57 +0100
-X-Gm-Features: Aa3M54o9hox8pKvi3vObnRre9idytS0Gku_QO_X-vAvYCIhG_EkUMn1zwyXcW1k
-Message-ID: <CAGvcwsAKx9fizg7+n-nD3kK3EjBuZw-nSZTqX4=GXVjWF_RO2g@mail.gmail.com>
-Subject: Re: [PATCH 1/1] iommu/vt-d: Share RMRRs among functions of a root-bus
- PCI device
-To: Lu Baolu <baolu.lu@linux.intel.com>
-Cc: iommu@lists.linux.dev, Kevin Tian <kevin.tian@intel.com>, 
-	Robin Murphy <robin.murphy@arm.com>, linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RFT v2] clk: qcom: clk-alpha-pll: Fix the rate of Zonda
+ PLLs with a negative alpha
+To: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Cc: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
+        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
+        Jerome Brunet <jbrunet+clk@baylibre.com>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+        Jonathan Marek <jonathan@marek.ca>,
+        Dmitry Baryshkov <lumag@kernel.org>,
+        Taniya Das <taniya.das@oss.qualcomm.com>,
+        Satya Priya Kakitapalli <quic_skakitap@quicinc.com>,
+        linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
+        linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+        Sashiko <sashiko-bot@kernel.org>
+References: <20261207-clk-qcom-zonda-signed-alpha-v2-1-79b8bc894007@oss.qualcomm.com>
+ <621aac6f-eb74-461b-afe3-092950b4617d@oss.qualcomm.com>
+ <wznsbx5rpqyidsnfespfkhrbmwcgu2jdrfqskathrlx66dkunl@m5kducjqfpg6>
+ <54166774-d513-4bc3-8984-725ef02986fe@oss.qualcomm.com>
+ <reml5cnvvv7c7hqmrogsz3g7nwkskchy6lmawrsjgyfv3oor4f@oetxgyoj4a3o>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <reml5cnvvv7c7hqmrogsz3g7nwkskchy6lmawrsjgyfv3oor4f@oetxgyoj4a3o>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1NSBTYWx0ZWRfX320Exj9yyewh
+ 7l4D8FKDBP9QWjpqlhXMrMqVKiPqOQWMJ0+lDLld9e00YgS5lVJq7jzwEzM1GxTgbyIhXx022Xt
+ 3jlYpSvgfeR7NLACe7pmY8GWWn/l1dImqW+j57tA2msvCbGLTlVWlUzrIBMpkCzNL8nSym8HvNg
+ bHYRcfu1Rc/og9IyYdM0DziVJ0URIuJnYkQCDnbvjHE6v7QoDe3RcxJvbhssqwxaABSJ/AjUa5T
+ rDAGQXkf+Tyhp18DCpBZol4VDKeYP/4EWzOwllGsA+pkJUc45m/szrTQA7CpuIgrzB3s/HjBapS
+ mHF87GJPPLYoh8OPkGZ3TWrj3/0Ndq4ZYKl8CLRsafRhxcd4gEuMqY4g1TNm063OfL2D/Wb7Lx2
+ PS76lR2Xw/OWhqHPqtsPf4fNpDvsxA2JZAk81blyIIIZfaGk0CIXZ7cFDSob6Q+jdiJu3zMQ4it
+ 9KOP7PiBiF0zzoJUChw==
+X-Authority-Analysis: v=2.4 cv=TdwDJhQh c=1 sm=1 tr=0 ts=6b2146c2 cx=c_pps
+ a=EVbN6Ke/fEF3bsl7X48z0g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=Um2Pa8k9VHT-vaBCBUpS:22
+ a=8BLFrtxI4C2ipGD1exsA:9 a=QEXdDO2ut3YA:10 a=a_PwQJl-kcHnX1M80qC6:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1NSBTYWx0ZWRfX33kkUoJTOEQE
+ edxZa7tjSU3En+9js1epX1fEyVX6VsnrXyi6sQck1dB5Z9e76XqMj7ybOiIJhFx7BmmZSHLB7LJ
+ 0G3adzEaudA+F5xykJoZevtGdSDbspI=
+X-Proofpoint-ORIG-GUID: B_tkk1wqmI1HR-AKi6H0oehWRbo00du6
+X-Proofpoint-GUID: B_tkk1wqmI1HR-AKi6H0oehWRbo00du6
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 priorityscore=1501 adultscore=0 spamscore=0 bulkscore=0
+ impostorscore=0 clxscore=1015 phishscore=0 suspectscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150055
 
-Hi Baolu,
+On 12/15/26 2:37 PM, Abel Vesa wrote:
+> On 26-12-15 13:27:26, Konrad Dybcio wrote:
+>> On 12/14/26 10:47 PM, Abel Vesa wrote:
+>>> On 26-12-14 15:33:11, Konrad Dybcio wrote:
+>>>> On 12/7/26 1:12 PM, Abel Vesa wrote:
+[...]
 
-Thanks for the patch.
+>   without this patch: 993600000
+>   with this patch:    974400000
+> 
+> So without it, the rate is off by exactly the parent rate, as described
+> in the commit message.
+> 
+> The mclk3 RCG still stays on TCXO though, since the sensor driver never
+> calls set_rate (19.2 MHz is already the rate it reads back), so pll2
+> itself never gets enabled. But the recalc is what this patch changes,
+> and that is exercised either way, since the PLL is configured at probe.
+> 
+> So I'll respin and drop the RFT.
 
-I tested it on the HP MicroServer Gen8: v7.4-rc4 plus this patch,
-intel_iommu=3Don, translated default domain (group 10 is DMA-FQ with
-00:1f.0 and 00:1f.2). Each run is a fresh boot, 6 parallel copies of a
-10 GiB file to ext4 on an AHCI disk, drop_caches, compare hashes, with
-an iommu:map trace filtered to the RMRR (0xf1f7e000-0xf1f94fff).
+Nice, thanks!
 
-To compare, I ran the same tree without the patch (same config, same
-build), on the same day and disk.
-
-  v7.4-rc4 + patch, 4 boots: all clean. 0 of 6 copies bad, no failed
-      ATA commands, no DMAR errors, no WARN, and no mapping inside the
-      RMRR in the trace.
-
-  v7.4-rc4 without the patch, 3 boots: all failed.
-      run 1: 94 failed commands ("Emask 0x40 (internal error)"),
-             34 maps inside the RMRR (iova=3D0xf1f7e000 size=3D0 from
-             iommu_dma_map_sg <=3D ata_qc_issue); libata retries saved
-             the data
-      run 2: 68 failed commands, 9 maps inside the RMRR; retries saved
-             the data
-      run 3: failed commands and 6 maps inside the RMRR, then the ext4
-             journal aborted and the filesystem went read-only; after
-             that every command to the disk failed, including INQUIRY,
-             until reboot. SMART of the disk is clean, no errors in its
-             log, and e2fsck afterwards found no damage.
-
-All earlier runs on this machine in translated mode without a fix failed
-as well: 6.12.118, 7.3.4 (4 runs, one ended in an NMI), 7.4-rc4,
-v5.11 and c588072bba6b. 6 of them corrupted copied files. The clean runs
-were 5.10, c588072bba6b's parent (2 runs), iommu=3Dpt, Jerry's one-line
-iommu_dma_init_domain() change (2 runs) and now this patch.
-
-Tested-by: Peter Nouza <pe3cek@gmail.com>
-
-Thanks,
-Peter
-
-On Tue, Dec 15, 2026 at 6:49=E2=80=AFAM Lu Baolu <baolu.lu@linux.intel.com>=
- wrote:
->
-> On an HP ProLiant MicroServer Gen8, slot 00:1f is a multi-function
-> device on the root bus with only two functions, both conventional PCI
-> functions without a PCIe or ACS capability:
->
->   pci 0000:00:1f.0: [8086:1c54] type 00 class 0x060100 conventional PCI e=
-ndpoint
->   pci 0000:00:1f.2: [8086:1c02] type 00 class 0x010601 conventional PCI e=
-ndpoint
->   pci 0000:00:1f.0: Adding to iommu group 10
->   pci 0000:00:1f.2: Adding to iommu group 10
->
-> The ISA bridge (00:1f.0) and the AHCI controller (00:1f.2) are therefore
-> not isolated from each other and share IOMMU group 10 and its default
-> DMA domain. The firmware declares an RMRR (0xf1f7e000-0xf1f94fff) whose
-> device scope lists only 00:1f.2.
->
-> The default DMA domain is initialized by iommu_dma_init_domain() for
-> the first device of the group, 00:1f.0, and only that device's reserved
-> regions are carved out of the IOVA space. As a result, the RMRR range
-> stays allocatable although it is identity mapped in the domain. AHCI
-> then gets IOVAs inside the RMRR, which shows up as
->
->   DMAR: ERROR: DMA PTE for vPFN 0xf1f80 already set (to f1f80003 not 1671=
-19001)
->
-> on older kernels, and as failed FPDMA commands with "Emask 0x40
-> (internal error)" on newer ones, with silent data corruption under
-> write load in both cases.
->
-> intel_iommu_get_resv_regions() already reports RMRRs for every device
-> downstream of a PCI bridge. Do the same for the functions of a
-> multi-function device on the root bus that share an IOMMU group, and
-> hence the default domain, so that whichever function initializes the
-> domain reserves the RMRR. Compare the IOMMU groups rather than test
-> ACS as pci_device_group() does, since ACS quirks may sleep and the RMRR
-> scopes are walked under rcu_read_lock().
->
-> This covers devices present at boot, where bus_iommu_probe() adds all
-> group members before setting up the default domain. Handling
-> late-joining devices dynamically attaching to an already initialized
-> domain will be addressed separately in the core.
->
-> Fixes: c588072bba6b ("iommu/vt-d: Convert intel iommu driver to the iommu=
- ops")
-> Cc: stable@vger.kernel.org
-> Reported-by: Peter Nouza <pe3cek@gmail.com>
-> Closes: https://lore.kernel.org/r/CAGvcwsDdKSZe0reeuT0eQabaSbM6+KAfwFimxi=
-qhvKrjD2nQeg@mail.gmail.com
-> Closes: https://bugzilla.kernel.org/show_bug.cgi?id=3D221713
-> Suggested-by: Robin Murphy <robin.murphy@arm.com>
-> Signed-off-by: Lu Baolu <baolu.lu@linux.intel.com>
-> ---
->  drivers/iommu/intel/iommu.c | 33 ++++++++++++++++++++++++++++++---
->  1 file changed, 30 insertions(+), 3 deletions(-)
->
-> diff --git a/drivers/iommu/intel/iommu.c b/drivers/iommu/intel/iommu.c
-> index 5a2e705a2f2e..058f2108688d 100644
-> --- a/drivers/iommu/intel/iommu.c
-> +++ b/drivers/iommu/intel/iommu.c
-> @@ -409,6 +409,29 @@ is_downstream_to_pci_bridge(struct device *dev, stru=
-ct device *bridge)
->         return false;
->  }
->
-> +static bool is_root_bus_func_sibling(struct device *dev, struct device *=
-rmrr_dev)
-> +{
-> +       struct pci_dev *pdev, *rmrr_pdev;
-> +
-> +       if (!dev_is_pci(dev) || !dev_is_pci(rmrr_dev))
-> +               return false;
-> +
-> +       pdev =3D to_pci_dev(dev);
-> +       rmrr_pdev =3D to_pci_dev(rmrr_dev);
-> +
-> +       if (!pci_is_root_bus(pdev->bus) || pdev->bus !=3D rmrr_pdev->bus =
-||
-> +           PCI_SLOT(pdev->devfn) !=3D PCI_SLOT(rmrr_pdev->devfn))
-> +               return false;
-> +
-> +       /*
-> +        * Compare groups rather than test ACS, as ACS quirks may sleep u=
-nder
-> +        * rcu_read_lock(). At boot, all group members are probed before =
-the
-> +        * default domain is set up.
-> +        */
-> +       return dev->iommu_group &&
-> +              dev->iommu_group =3D=3D READ_ONCE(rmrr_dev->iommu_group);
-> +}
-> +
->  static bool quirk_ioat_snb_local_iommu(struct pci_dev *pdev)
->  {
->         struct dmar_drhd_unit *drhd;
-> @@ -3533,17 +3556,21 @@ static void intel_iommu_get_resv_regions(struct d=
-evice *device,
->         for_each_rmrr_units(rmrr) {
->                 for_each_active_dev_scope(rmrr->devices, rmrr->devices_cn=
-t,
->                                           i, i_dev) {
-> +                       struct device *type_dev =3D device;
->                         struct iommu_resv_region *resv;
->                         enum iommu_resv_type type;
->                         size_t length;
->
->                         if (i_dev !=3D device &&
-> -                           !is_downstream_to_pci_bridge(device, i_dev))
-> -                               continue;
-> +                           !is_downstream_to_pci_bridge(device, i_dev)) =
-{
-> +                               if (!is_root_bus_func_sibling(device, i_d=
-ev))
-> +                                       continue;
-> +                               type_dev =3D i_dev;
-> +                       }
->
->                         length =3D rmrr->end_address - rmrr->base_address=
- + 1;
->
-> -                       type =3D device_rmrr_is_relaxable(device) ?
-> +                       type =3D device_rmrr_is_relaxable(type_dev) ?
->                                 IOMMU_RESV_DIRECT_RELAXABLE : IOMMU_RESV_=
-DIRECT;
->
->                         resv =3D iommu_alloc_resv_region(rmrr->base_addre=
-ss,
-> --
-> 2.53.0
->
-
-
---
+Konrad
