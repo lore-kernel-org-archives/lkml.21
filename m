@@ -1,100 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797305931;
-	b=vzszb23CmMHM6P4JFfa8C8vBTeycF7BCnPHbgCe1PJt7C9eiKm+up6hay7Ibnm6e3LEY
-	 ZLgDP1/NxjDTnoczkX65AnzKpt5iv+7UqscGpsSBisromWYjcz8dHo0gKftQAVtmRNC5O
-	 tcEYruJ3xY7j/3hQJrDd+wO6YnCXeCOgn71TwS0AJGlT1tL38jDe9diR7WVpPigD3p8Cg
-	 KUTxgiUQRFGsZIwpmNRIrMrpwM3ZmODuX83O04ZbyELivohjbSc6QDyX2Ihok/Vl8g5sd
-	 /h6axmVDH5YF3eAnTofQDxEwQFm3aIIT3EiAclyZCRtYom3g8ANl0olitR8NfQc4zlw==
+	t=1797305987;
+	b=exgI8FSAUu8VEMMdioJG0zkU37Hg3EgwtegkWmbJ11FnqtVDlSBIsirRQeanv54N8PGU
+	 GfewQB/Cqtzt905WzdB2WCoAxRL/mxn9kVbS/pTcYSHaU3e1UmZGXRJFUOnPCInNEXc8e
+	 lqd2EXqNmurzxLZWrkFx5dg268f3mXU7f3jQ7+RdCUaX+4Q0H6hNF5+f0F2HYfgBBoKav
+	 /6zJqgjVkEtthqemfx5WD5C3l/+zgRRjeHy21YJh6A3fRwPv/Tph+2k2rJ3g0cFrLfiiE
+	 ErBPnJC0cVGEjgMOsAsya+tzMyKBl/Y2BUlNuuN5p+ba7n0SmC3qCZNam/6RWd5iEuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797305931;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Gir2BUWKx5ThVKKKD0gzNTkLGafFYiv5Fz88BEO4eSw=;
-	b=5MVUjkqcldbtBNfyINc7xSU5O7biq/mbF0wCzqkB9XDyqksEskH18kazwDDGDddPQoNh
-	 rZik5cpAguntCfeNNwcN+SnEmLkg//x3Co0jcplV165ltCJKk0g36WQvKrDEyCR5d3D8s
-	 ItA/4nMH5rczlEPsCY9oGsPu34TN/FAKfokkvFjkHOdvnryZuTZBTGh/WW969qcAsUuC4
-	 v2il8TCbB8P0YyQTiBz6WGa7u6NoIevt9PPyy+/nChEACmc2v+1kkUteoSIQtRrUxUZze
-	 Z2/DcCY1YdnL9jyLFqdVjV0/dLBzngQ88YGvpMcqbO1a461mVvfjtAnF67hrgDMRVWw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797305987;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=CAnsmdWZ1ZqveevxGQbLY9qJHB3T4gS2S3J06WHx8WY=;
+	b=qtP6UxJd5aX9SnKcaqGp9VTBpA4AqOBYu3C3rmlEeGLCS0rXvtDxAWAtZJLlrCxC53Jn
+	 XdjNTLYOGRDkR40+RzeiIen3yxFKKKMOSt08k3oMiSC1fzUufwMTOcO/QTanYV/f06HUe
+	 sZzIdycJKli3LYZ7V6SWm8Cq65Nidgn2oNexUFRRahUL4kAl7L3sIJezWwB2pND+uASH7
+	 qZSVsqwvEz6YFLTws9McIgc2dEvJyrLZJegEaffggT9qsajsJE89Osx82esjLdgVQoAZI
+	 1qzAvML6toZv61/FzzAdF7I46OTddxR6bUXzHLhpmJNohhDiDFtnyqz5fLZ7Oz3ds/g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=flM2JbwM;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9JB8NAe;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CEA1606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 03:38:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4CEA1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ED223606A31D;
+	Tue, 15 Dec 2026 03:39:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=flM2JbwM
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-49d05d51553so1676565e9.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:38:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797305930; x=1797910730; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Gir2BUWKx5ThVKKKD0gzNTkLGafFYiv5Fz88BEO4eSw=;
-        b=flM2JbwM+M7HJNV6czppz5dJGumnfT9S/hVhG/4J3anlcahz0PyDygzB63eVEucQ3D
-         YTpkzrufsLsKsy0hZftabNyfp7aarVDjxyz8GpYj+hKLyitLfHOolINR0ALM1g2XUbYK
-         YexyJfMoJa+57AOICCojvVPMqW1wpNgJYVfJ0vONG9g+NQbP8zOZOkD6HHygBEjFhUNw
-         S4Sjc3aVMlVsExUK207a5oF+PMElkDslIK41Bp+4OZGe+rN5mmxf5WZ1cLpoc7fCwdie
-         7L/gi6qeQJhDrDkcNaITdd0VwyZZbzgq8CA61BNiKg3wCcl5xNTSjncN8kiVOh1bOVe8
-         Y+tA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797305930; x=1797910730;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Gir2BUWKx5ThVKKKD0gzNTkLGafFYiv5Fz88BEO4eSw=;
-        b=Z8oH3xAjkTD9THU9DtgJ9Xk/cxG6ZfpCRR1KqRNUMJYLsWhWRzxPVhhbj6K94qOyoh
-         SWlY/7acstxBfDY9XAhbu+jROnXm9Zc0U8/eO8R3jg0FDUEnZZaXDjPvyly8LgVXNbeP
-         j8socp5W/u4z0uRdNYaDCaKMifEf16KdggPsJJwOWZzwdNTJn/JYehKFZsDq3C0+5Ikx
-         Hz0KYhk/qOSzmlkdk8aK2o1ZlPl412l2yH9gAWh+043TFgwdglwHkzlMFqDPnpFrwH/n
-         oJVw4s8aCQzQFcVcVKc0GLQSm8/LHetN7T6+wyfg4iBTjMH8VfPucmtosPIn4ldUQzwT
-         UE2A==
-X-Forwarded-Encrypted: i=1; AL+hErH4Khp8DDSmbWhbNNuoAholl6tVA7PgklPuLxvl15Hc8j3OVxJsSj4f/3YbG7dTLmDrWw2CLsJx29N18s4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+lQYSJKRR7EhJG1181Wfh8rkpsUVKoTQWt12UC1S5FnHRSUmqa
-	ZyEYzSjtUJuIg5NxdAHkxcl8Fllerrsf6PAvEq1D7qdM1hCeef9XC6WC
-X-Gm-Gg: AZFdTZdfZirwzr7t5uhG8EImwgJQnnQUkePG25ApQK+AFZm86OMk8j4vMhFeC+tN0tz
-	+x4MsKEsq1S6wb6MWDH9nttpIc/mLdBbhEvmQvd9vsmAoaMCBj0Ztk2H5gLn6Kf0ou+VC71oWT0
-	RuqUDJIfDq8SdKL0PzyosCVp26fh+wvlHcSdG1EjySixAXRL5RigThCLNSAaFukzG1pMD71jLFc
-	SUsNd81V6pGtr1qDca6KLDtq5esK/wLwGi0+og8SfXiVxqSBGJuGdoZ3vqQ9ZIMJdKOLCpgoL5c
-	uX8+PK+PVKZR3cjtjkl8yUz3hmGk7WA+s81m4dIOE3QYgAIAInysxvWUuVDpvWUsuYtV4Bxqf3Q
-	ZNtr6/J/JptNyZWYG7xjvxVA9GE/OyVSgjEkUqyPUl8ufqQzdBTJ6AaEOmG47LZBNl+4vbxpAUe
-	4XE6DjX5dbiguoTFBjndB/R8mIh5TGLQ8flrWeIG/UE491R6gGglE3GKWFs7OryQwN3ZZVNGZmw
-	zc9mucxUpwYnOECD13GGYku2fMje/V9Ek2sjjTQeLlUz6jt8yQtmhcns5AJiUNty7V8hYlPo36e
-	dFenmNxDX5c3bXGTG0ZIXvvQ6+hJSDpKj5ft6viCD4qr
-X-Received: by 2002:a05:600c:8584:b0:4bc:3a74:5cda with SMTP id 5b1f17b1804b1-4bc3a745ef6mr100977795e9.10.1797305929421;
-        Mon, 14 Dec 2026 19:38:49 -0800 (PST)
-Received: from fedora.tail081132.ts.net ([196.178.38.8])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897b5d08sm38655005e9.14.2026.12.14.19.38.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 19:38:49 -0800 (PST)
-From: Bedis Nbiba <bedisnbiba@gmail.com>
-To: dri-devel@lists.freedesktop.org
-Cc: amd-gfx@lists.freedesktop.org,
-	alexander.deucher@amd.com,
-	christian.koenig@amd.com,
-	Felix.Kuehling@amd.com,
-	Philip.Yang@amd.com,
-	maarten.lankhorst@linux.intel.com,
-	mripard@kernel.org,
-	tzimmermann@suse.de,
-	airlied@gmail.com,
-	simona@ffwll.ch,
-	linux-kernel@vger.kernel.org,
-	Bedis Nbiba <bedisnbiba@gmail.com>
-Subject: [PATCH] drm: Ignore device private memory in drm_need_swiotlb()
-Date: Tue, 15 Dec 2026 04:38:25 +0100
-Message-ID: <20261215033825.27519-1-bedisnbiba@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k9JB8NAe
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4DCD1F00936;
+	Tue, 15 Dec 2026 03:39:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797305986;
+	bh=CAnsmdWZ1ZqveevxGQbLY9qJHB3T4gS2S3J06WHx8WY=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=k9JB8NAeHCbSE0wLsDigK2GV5+R2tcKs8kF03sERzvKgnKdJzqgE/9rWZsqFgzfgN
+	 2QQWrdz5rHs/jUDQT0cULoJeUBKLXLblp8qJ34UuMpqa0dzyHIrjitBsoyMw0ILkoT
+	 vAOxthoWXyO5AzxQHIJTnEEQ94TfH1DHugK/Ws1Tg7G6ANIejMFdieHvFxdRRNy+cH
+	 rCKcS6i+YVfpDyjE6V3kuFPMwD/2UJiqjGukWVQyRQdz7ryHw5mr6k2zMCBzkwGNey
+	 VY+k4Ym76BnYB16VYxSf/Km9xWMu4kBimt0s48F8CmSLlNwibTMtti3N+1DtrVspxL
+	 ZLznCkSpjj+OQ==
+Subject: Re: [PATCH net] net: usb: lan78xx: Skip VLAN table programming when
+ fixed link is used
+From: netdev-bot+sashiko@kernel.org
+To: Tristram.Ha@microchip.com
+Cc: Thangaraj.S@microchip.com, nb@tipi-net.de, andrew+netdev@lunn.ch,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ o.rempel@pengutronix.de, UNGLinuxDriver@microchip.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Tue, 15 Dec 2026 03:39:45 +0000
+Message-ID: <179730598531.3136.10089302359093036309@kernel.org>
+In-Reply-To: <20261211025146.12851-1-Tristram.Ha@microchip.com>
+References: <20261211025146.12851-1-Tristram.Ha@microchip.com>
+X-sashiko-severity: Medium
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,66 +64,205 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
 
-drm_need_swiotlb() returns true when any top level iomem resource ends
-above the DMA mask. Device private memory registered with
-devm_request_free_mem_region() is placed near the top of the physical
-address space. So once amdkfd registers the HMM region of a dGPU (just
-below 2^46 here), subsequent callers of drm_need_swiotlb(44) are told
-they need swiotlb.
+Thank you for your contribution! Sashiko AI review found 4 potential
+issue(s) to consider.
 
-On a desktop with a Navi 33 dGPU and a Phoenix APU, the dGPU probes
-first and the APU's TTM pool then gets TTM_ALLOCATION_POOL_USE_DMA_ALLOC,
-so all its pages come from dma_alloc_attrs(). All real memory and MMIO
-on that machine is below 1 TiB. As a side effect GPUActive reads 0 and
-GPUReclaim grows past the size of RAM, because the DMA pool path doesn't
-keep NR_GPU_ACTIVE and NR_GPU_RECLAIM balanced. That accounting bug has
-its own fix. This patch only stops the APU from taking the DMA path.
+Critical: 0 · High: 0 · Medium: 1 · Low: 3 (1)
 
-Device private ranges only reserve PFNs for ZONE_DEVICE pages and
-impose no DMA addressing requirement. Skip them when looking for the
-highest iomem address.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Fixes: 814ab9930cfd ("drm/amdkfd: register HMM device private zone")
-Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/6208
-Signed-off-by: Bedis Nbiba <bedisnbiba@gmail.com>
----
+- [Medium] Fixed-link LAN7801 devices can lose VLAN-tagged RX traffic
+  after a USB reset-resume.
+- [Low] The commit message does not name a concrete user-visible failure,
+  even though the patch carries a Fixes: tag against 5c12248673c7, a…
+- [Low] The new comment in lan78xx_mac_link_up() gives a justification
+  the code does not enforce.
+- [Low] net: usb: lan78xx: redundant fixed_link field duplicates phylink
+  mode
 
-Notes:
-    Compile tested only (W=1, x86_64_defconfig plus amdgpu). I haven't
-    booted it, because Secure Boot makes swapping the drm module awkward
-    here.
-    
-    Lucas Frendorf's TTM patch fixes the counter imbalance on the DMA pool
-    path [1]. This one stops the APU from taking that path at all.
-    
-    [1] https://lore.kernel.org/all/20261008-ttm-gpu-stats-dma-v1-1-8660b659fe52@proton.me/
+Pre-existing issues:
+- [Low] The kernel-doc for lan78xx_set_fixed_link() says 'Return: pointer
+  to the registered fixed PHY, or ERR_PTR() on error.' The function is…
 
- drivers/gpu/drm/drm_cache.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
+--
 
-diff --git a/drivers/gpu/drm/drm_cache.c b/drivers/gpu/drm/drm_cache.c
-index 2eed55b46..98526b02a 100644
---- a/drivers/gpu/drm/drm_cache.c
-+++ b/drivers/gpu/drm/drm_cache.c
-@@ -201,8 +201,15 @@ bool drm_need_swiotlb(int dma_bits)
- 	if (cc_platform_has(CC_ATTR_MEM_ENCRYPT))
- 		return true;
- 
--	for (tmp = iomem_resource.child; tmp; tmp = tmp->sibling)
-+	for (tmp = iomem_resource.child; tmp; tmp = tmp->sibling) {
-+		/*
-+		 * Device private ranges reserve synthetic PFNs for ZONE_DEVICE
-+		 * pages and impose no DMA addressing requirements.
-+		 */
-+		if (tmp->desc == IORES_DESC_DEVICE_PRIVATE_MEMORY)
-+			continue;
- 		max_iomem = max(max_iomem,  tmp->end);
-+	}
- 
- 	return max_iomem > ((u64)1 << dma_bits);
- }
+net: usb: lan78xx: Skip VLAN table programming when fixed link is used
+
+When a LAN7801 has no PHY and runs with a fixed link, this commit stops
+lan78xx_mac_link_up() from reprogramming the VLAN and multicast hash
+tables. It adds a fixed_link flag to struct lan78xx_net, which
+lan78xx_set_fixed_link() sets. The aim is to avoid up to 400 ms of
+dataport writes when the device acts as a switch conduit.
+
+> net: usb: lan78xx: Skip VLAN table programming when fixed link is used
+>
+> The driver needs to program the VLAN and multicast hash tables everytime
+> the link is up after a link change.  However doing that takes a long time
+> like up to 400 ms and will impact other driver operation when the device
+> is connected to a switch and just acts as a conduit.  As that setup does
+> not involve a PHY these programmings can be skipped.
+
+[Severity: Low]
+Could the commit message say which driver operation is affected by the
+400 ms of programming, and how it fails? For example: timeouts, dropped
+frames, or a switch probe failure.
+
+This carries a Fixes: tag against 5c12248673c7, which was a reported and
+tested correctness fix. Without a concrete failure, it is hard for
+reviewers and stable backporters to weigh the gain against bringing back
+the VLAN traffic loss.
+
+The subject only mentions the VLAN table. lan78xx_mac_link_up() also skips
+lan78xx_write_mchash_table(). Should the subject mention both tables?
+
+The reasoning here and in the new code comment is hedged: "likely does
+not happen", "Even if it exists", "not likely those functions are used".
+
+Is it accurate that the VHF clear does not happen without a PHY? The Lite
+Reset path described below does not involve a PHY.
+
+> diff --git a/drivers/net/usb/lan78xx.c b/drivers/net/usb/lan78xx.c
+> index f7126d802b4bc..39a8c8d9f8b43 100644
+> --- a/drivers/net/usb/lan78xx.c
+> +++ b/drivers/net/usb/lan78xx.c
+
+[ ... ]
+
+> @@ -2547,6 +2548,16 @@ static void lan78xx_mac_link_up(struct phylink_config *config,
+>  	if (ret < 0)
+>  		goto link_up_fail;
+>  
+> +	/* Programming the VLAN table and hash table will take up to 400 ms.
+> +	 * This can affect other driver operation when this device is
+> +	 * connected to a switch and just acts as a conduit.  As a PHY is not
+> +	 * used the hardware problem fixed by below code likely does not
+> +	 * happen.  Even if it exists it is not likely those functions are
+> +	 * used as the device will be put in promiscuous mode.
+> +	 */
+> +	if (dev->fixed_link)
+> +		goto done;
+
+[Severity: Medium]
+With this change, can fixed-link LAN7801 devices lose VLAN-tagged RX
+traffic after a USB reset-resume?
+
+For the VLAN half of the VHF, the lan78xx_write_vlan_table() call in
+lan78xx_mac_link_up() looks like the only restore after a chip reset.
+This is the reset_resume path:
+
+lan78xx_reset_resume()
+  lan78xx_reset()
+    buf |= HW_CFG_LRST_;            Lite Reset, clears the VHF
+    lan78xx_set_features()
+      lan78xx_update_vlan_filter()  sets RFE_CTL_VLAN_FILTER_
+    lan78xx_set_multicast()         restores only the mchash
+  lan78xx_resume()
+    phylink_resume()
+      phylink_start()
+        lan78xx_mac_link_up()
+          if (dev->fixed_link)
+                  goto done;        lan78xx_write_vlan_table() skipped
+
+NETIF_F_HW_VLAN_CTAG_FILTER is on by default (DEFAULT_VLAN_FILTER_ENABLE).
+On a device that is not promiscuous, VLAN filtering would then be enabled
+against an empty hardware VLAN table. Meanwhile pdata->vlan_table still
+holds the configured VIDs.
+
+Would all VLAN-tagged RX frames then be dropped until a VID is added or
+removed? That looks like the same failure that 5c12248673c7 fixed.
+
+The claim that the Lite Reset clears the VHF rests on the datasheet text
+quoted in 5c12248673c7. lan78xx_mac_link_down() also issues MAC_CR_RST_ on
+every ifdown and suspend in fixed-link mode. It is not verified whether
+that reset clears the VHF too.
+
+dev->fixed_link is set for any LAN7801 without a PHY. The "will be put in
+promiscuous mode" assumption only holds while a DSA switch driver has
+bound the device as a conduit. It would not hold for:
+
+- a MAC-to-MAC link to an SoC
+- an unmanaged switch
+- a KSZ switch whose DSA driver is not loaded yet or has been unbound
+
+Would any of these avoid the regression?
+
+- keying the skip on the actual filter state (IFF_PROMISC or
+  RFE_CTL_VLAN_FILTER_)
+- restoring the VLAN table in lan78xx_reset()
+- making the dataport write cheaper
+
+>  
+>  	/* The RFE clears the VLAN/DA hash filter (VHF) on a link down/up
+>  	 * cycle, so reprogram both tables from their shadow copies.
+>  	 */
+
+[Severity: Low]
+The new comment says the tables are not used "as the device will be put
+in promiscuous mode". The skip only tests dev->fixed_link, though.
+
+Nothing in the driver forces IFF_PROMISC for fixed-link devices, and
+lan78xx_update_vlan_filter() keeps VLAN filtering on when the device is
+not promiscuous:
+
+	if ((features & NETIF_F_HW_VLAN_CTAG_FILTER) &&
+	    !(netdev->flags & IFF_PROMISC))
+		pdata->rfe_ctl |= RFE_CTL_VLAN_FILTER_;
+
+The only thing that forces promiscuous mode is
+dsa_conduit_set_promiscuity() in net/dsa/conduit.c. It does so only while
+the device is bound as a DSA conduit, because lan78xx does not set
+IFF_UNICAST_FLT.
+
+The new comment also sits right above this older one, and the two
+disagree about when the VHF is cleared. The Lite Reset path clears the
+VHF without any PHY involvement. Should the two comments be reconciled?
+
+[ ... ]
+
+> @@ -2645,6 +2657,7 @@ static int lan78xx_set_fixed_link(struct lan78xx_net *dev)
+>  	netdev_info(dev->net,
+>  		    "No PHY found on LAN7801 – using fixed link instead (e.g. EVB-KSZ9897-1)\n");
+>  
+> +	dev->fixed_link = true;
+>  	return phylink_set_fixed_link(dev->phylink, &state);
+>  }
+
+[Severity: Low]
+Is the new fixed_link field needed? phylink already tracks this state
+and hands it to the callback.
+
+phylink_link_up() calls mac_link_up() with pl->act_link_an_mode as the
+mode argument and pl->phydev as phy. Once phylink_set_fixed_link() has
+switched cfg_link_an_mode to MLO_AN_FIXED, lan78xx_mac_link_up() is
+called with mode == MLO_AN_FIXED and phy == NULL.
+
+lan78xx_mac_config() in this driver already checks mode against
+MLO_AN_FIXED. Could lan78xx_mac_link_up() test mode == MLO_AN_FIXED
+instead? That would let you drop the field from struct lan78xx_net and
+the assignment in lan78xx_set_fixed_link().
+
+A private copy gives two sources of truth that can diverge. In
+lan78xx_set_fixed_link() the flag is set before phylink_set_fixed_link()
+runs. It therefore stays true even if that call returns -EINVAL. It
+would also miss a fixed link that phylink set up some other way, for
+example from firmware description parsed in phylink_create().
+
+[Severity: Low]
+This isn't a bug introduced by this patch, but the kernel-doc above
+lan78xx_set_fixed_link() still says:
+
+ * Return: pointer to the registered fixed PHY, or ERR_PTR() on error.
+
+The function is declared static int. It returns the result of
+phylink_set_fixed_link(), which is 0 or -EINVAL, and lan78xx_phy_init()
+checks ret < 0.
+
+Could the Return: line be fixed while this function is being changed?
+
 -- 
-2.56.1
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211025146.12851-1-Tristram.Ha%40microchip.com
