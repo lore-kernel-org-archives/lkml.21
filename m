@@ -1,104 +1,142 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343263;
-	b=Zw/mZbRtaOvOG3ha/78ohn5d4Lrgx1EN4KWNRcm0pEo6oVt7xixRP9eyh9BbTi82xlwG
-	 kEusU8j1nzZkvddkrw71sMmkIc2bgR++AruLVyMaZYXSVCK8XsR7FkoiyAQ+dxCnO5t5m
-	 HAiTc7kgERv1wECH+KvkX/Pr//xKNpB3t+zpqYIKJHnn4IH83ScP8CbXXYwx0QmpKCFzu
-	 yW4/X5YiUBF1h50RTO0nqvP4ajjyn+np+9muczZbmsbwvs2Dsgxe33VxtlkSEY60mdW64
-	 RZ3mXtvXtyl0Ly6NjqTd5K3JaH/mizhCQanE62qjbq/7mvmXuCKQK64VESwhvx4qqww==
+	t=1797343269;
+	b=Xs9cRfdCEh8sCDhcYfaKh3wrikCKqeWcULvCPg3ZkXvxHrkjFRwSS0M5XGfxbrkBESxt
+	 RTKkDeDps54yTICAm908Kp9LJbxEG227ECSjukalQgsZepboV/jhPE+n6nO7RlbHXcsIL
+	 KklH/B3Js61tC42Mqzj7VrQHU74ttSllFkMANo0BS/6rJjqBHwUmttFqOzML47fywQyTP
+	 WGTXsDumUgFGh77kMMUAiSMLjMvDRyiN4iykH6f4/0qb4dClvhPcFy66XDZmTrFr5q2S2
+	 plZPyVh0AdKzyhJY7254NVQpwPPsefjvZ9hKBO3rRdi1M4dkEcFsb5NlDhBDpzS+ctA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343263;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=r+LTbSQF+Eg41KT6teDHhOPgCc2F856VC1YCZsp42uU=;
-	b=bmrdDNSBVrY4zXCc+t2U+jNUGt5Xklxdxo7aUrymzzx76sQVioO89lcPcyiowC97cAtn
-	 Ca6v3L2TEgfs6xyWRzVs/glDWrLjUm3ZKAVV9bYRsFXdkQtzSDHs42O2OxkYxBCFJSNHM
-	 dgaMl84pn+7CEKYI5IoMhuJlRtQ0oV2nq2EJWspCl+4PWlOqSzVnNLAd/wO2hfEVR7xPX
-	 x/E6k5ioCEl08qPLZ2MFErq9XrhUVs7iF+62VOWt1NP5b5Bc/i+svZm/Qjmtr3ZT02zDg
-	 btLzhn2qkmq2/BPvSLHoo0VxSYUD0JifWNqqzRDfnR+vZs2XagYP162UIJkMQRIeMwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343269;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
+	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=S4i0JmcxzQHtDysKw66xmPCNImWfcU+RrK7IVtQt6j0=;
+	b=HRs2xNNyyeOtDef/BI8sTvcrtjJFtKBx8pLu9lUU+qgrFUW1YcZsO1Sz3x8OGWwI/ovP
+	 5O7yVOE7QQt4IIEDGrC3abtvyYrBBd4VkBpa9c4Mo36u5C1wE2/vfL8ReCpigwavsjHi3
+	 NLmEbjU97RcsH4haTbEK+MZva4Iln1o55jfjcO2FGnNy5Z98gjQTDu0xtFOO8lSQXEN++
+	 J4SBLipsl8wcFkAtqEw/S/VrUE3JEUmRM5sEF5s0CEa+0Jo8VcWKFEel5pkClhS+hb5It
+	 ftKSDY6jPPXJYPpnlw8K5l+ZmhdPDOAXkzwBIhwq1G+aMFp6RBgXpOVvv0WpG0/yHxg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EWbSqth9;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YmabQhwS;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=iGtiD+H4;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95707606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:01:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 95707606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29399606A327
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:01:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29399606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EWbSqth9
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4bd87fca09dso967775e9.0
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=YmabQhwS;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=iGtiD+H4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797343267;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=S4i0JmcxzQHtDysKw66xmPCNImWfcU+RrK7IVtQt6j0=;
+	b=YmabQhwSYzKz+cfatPUwRrXBdAa4cyaEKaG+KHWbB3JWflTN4C1UXN5NVzGECtEmV+rXgN
+	GVgBLpOrfCvhsdCe0hNdpDmWVIVFWza5BIhRrxb1w4OfU0W0VXjVQ/DNBWO8IgO8Cz045T
+	KaTBi76FpDnNenurv8IjQMOokPhR/30=
+Received: from mail-wm1-f72.google.com (mail-wm1-f72.google.com
+ [209.85.128.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-218-UdLXMXcZNQuIV61BbLij4A-1; Tue, 15 Dec 2026 14:01:03 +0000
+X-MC-Unique: UdLXMXcZNQuIV61BbLij4A-1
+X-Mimecast-MFC-AGG-ID: UdLXMXcZNQuIV61BbLij4A_1797343263
+Received: by mail-wm1-f72.google.com with SMTP id 5b1f17b1804b1-4a1f03f2e8aso5872725e9.1
         for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:01:03 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797343262; x=1797948062; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=r+LTbSQF+Eg41KT6teDHhOPgCc2F856VC1YCZsp42uU=;
-        b=EWbSqth9Aem05z2Pnag1MXkX5Y/jYwJDBWbjhZaFOR+9i3iVA7jfbMY49OTVWWJMGK
-         z2vjayxwQOf7mN3OIe1uml1w8hnWZf11KoLCGAPJCwLytt3kvVkqjqa7zfI5SK3K2yBJ
-         tQ6VZMyQT1y2p3UJaGOAQqRdY27j6RpxTHuk/kRWcmWWxpLuMKrS+3dmiAmIlgluGwNg
-         3Rzi5Abr+d6MOQDvbs25aF3It4CW/ZT9YzXZXHe9Jn3iDLyT0YZpAjb9UCSzf5NdJYDX
-         7HvbhIzEA1+FODfFP5CAgFMoune+/pkwGsYrRNsNwsJa94BszJxMEnr1AMFct6XsXiKS
-         Omeg==
+        d=redhat.com; s=google; t=1797343262; x=1797948062; darn=vger.kernel.org;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=S4i0JmcxzQHtDysKw66xmPCNImWfcU+RrK7IVtQt6j0=;
+        b=iGtiD+H4CT3ARvOihiiV7sP6FqiIbuWYnkh68huGTrPQwCLMapDjLEhxB1zC/R2W8d
+         OphQfS9K4MFC3/GiX6QzBrfQzw89d3C1ziK4FVFx+bE+78sHxKLF2OgfwTl9fc4G7NI4
+         FCsQft70G6nlVJ2oM66Y0Bji0VkRAB4gqScDMn8gpO7OcvA3sR9HsQ9MAD00GSB0rzHX
+         XTR5fyDMoltl8uqbQyoOng3GqMZJUfpI0Lv2cnOTU1WbWxKWvSvE+yJzhlgOFRUr6I42
+         XMWq6/anACMqozq2E8xL+wsJmmh5dM7MKRpHN4DezxMICnF8MSjWF1VDBfvO4TYkZ7Na
+         KjeA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
         d=1e100.net; s=20260707; t=1797343262; x=1797948062;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=r+LTbSQF+Eg41KT6teDHhOPgCc2F856VC1YCZsp42uU=;
-        b=aJsiGB9esnCZk2ecaHNttZZuhxBHX78p+oknovkBi14bogNe2n3doFl12/vLfjFm++
-         k+ONJm/TAAKSyO/TY/0Sa13nfi8A8rmbR9r0bpaR9bQ74/k0iyjIMayMT97jaf+XhEHq
-         5jrW5bgegSH5SJ2F8SJ1YmC4Lq+jhr1OKJVNqLyjfN3tELViCEKu4GztW8MMxmwcxE2W
-         aOrdSPnVU+4n7u197MNXnVPM+RzrVR8as8B70R9n6iLImSBaD4bh00LxJD9nns1vxFHx
-         K5jmsvJgHEdwOJ1lw0+Cziey196H2lm2ZU/QN+DevRBdXvlpw4s+RbxvqxbdnftPV5Zh
-         mFRg==
-X-Forwarded-Encrypted: i=1; AL+hErHCCghl74L+C3P4QH7643UG1N//ycLbmclIdcCWPnznVDIdJqYq7m/SLj4guYHJjTRAZ4Wh84Hmnoj2ixY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGN6F7+D/JCrRikC88GhU/g/gC6wGOeozC03idgAl+jUSe7kBom
-	m+r5AtzIioBIkkct7ol7JncTobXIDPXw+3dZu8g1fNPpwm2WJR6oD5wj
-X-Gm-Gg: AZFdTZddn+Fu/ZyECvoJs6jLhFpcMWn2ndE9zJukw4owVF6Tk9X1c17QhAeRLAx6BEp
-	MxeUNWFGhDK8QxBPRcq/e908k+FDyUVlG6gtgUTGg7SXPDgSdglLPjR9ndPW+X8GdqR7VElPvyg
-	Hqyu0Mhp6F2XLSS83kIB89kDuvzTb0fr5lr87e45MWShwmoZ7hppR2wCqHFqeSE+Me0mvOmtm9Z
-	o23yDb93ayoMWnL9gF/r0AoqdU7SkBADXygALxvc1atA9REPrs9Ux//1/Sed8Q12HHy49laI3St
-	egPgZJLekThhzxA437Ir86Go3MzRHsZr05LGPG36VIIqVihnoCoClXBpck49gXkSeWVcut378M/
-	utL4tzdE0zDC/mfGzfkjTh2y2pFjJ9N5mRtHGUOT06kx3xNjPLeNBOPHm5x8iTkCSc+GWf2GRiR
-	LszKRjozJB+l17P33fz3ds0mNEJ6c831g6FoP67Y5CvUHgU33FoIko1qRExUB8q0r8XLceAnKen
-	a27w5iYFEyu2mqwRH3J1oja1OCksGFAy90cn0U966LgWrEpKk2R20MVzWk/gZE4bD/dg3xSjtXT
-	B9y9HjB0P1wYesvhXS2E+58BcDX5fbooX5YsF4mnQ+EWEW2vPnmkVhx6/5i6O7E=
-X-Received: by 2002:a05:600d:e:b0:4bc:3a46:f6fc with SMTP id 5b1f17b1804b1-4bd8c17e646mr32473255e9.1.1797343261695;
+        h=in-reply-to:content-transfer-encoding:content-disposition
+         :content-type:mime-version:references:message-id:subject:cc:to:from
+         :date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=S4i0JmcxzQHtDysKw66xmPCNImWfcU+RrK7IVtQt6j0=;
+        b=jH5mAAJBsp85SDrPSXbydNzmoblp6k0hdg7YNLKzNd5kSK0Cht3i8cF4yrsWFIiBf3
+         ruZpRV2wNGJs+nlc6+CpXc4XOMl5byApMknA2/LoCnqSHhxKjSURnkl6+nxsT4rpVXuO
+         5kF7YiMmzyblmfQBWWWxGFUBMlgxvScWrVBOikBx0RVQtHBAZuN9xTSlBeGlsTQHhFBK
+         hvinJjHfySwv1iJpYM4Us4We9hSbvX6rZxyRY2ZdGce2wQlkv6wV83jdvskzu4QHX5/L
+         XzAeYh/bdeJG04WjmmK29u+iKqrWswL1LWG0uc1t+Xf4C4Hk6+8S/Wlj92GXZKSEuwnO
+         V3vg==
+X-Gm-Message-State: AB4q+uGFF1OBDZgujf9M3eSGd1k4E+7QL0fCVy0Teku7gIml0q1ZY/kx
+	k4ZsclO03+0y5kxTpSNclb2VXpfa3XUU8wdRgq/pGq7Q9wcQ/tKtWkNksT17T0JzLkRTinTGE3y
+	dVLaIZE3YDauMfRk9XqOD/yS7wfjtRmYY5gog9r0sb0lRt40ni0s98ILNCiJkiD77UQ==
+X-Gm-Gg: AZFdTZf1yjIy0/eZ6HoVwVPeiP0BnUd9rCkNDU7ka11UyzZsehZj7MeC7BpRwMeV/ss
+	ALk9UYDfBXd7cGIG4eukj6MhSMpNT0c41sBgQ20O65mL/zIhRgKOx+4ih/kUIzHC+UJvUlVaaRS
+	jMl7dztQ3EdVEvJR50yk40iuVtqoIzRA+YndW3JRLWUs76HpgBR74N2epjMJNkW0QloWhIl+nxr
+	XA0x/XCf9dDRU417Nn1VJogjmTMtO4KFUwNRrWU/spdwRmHVUNInlNoZwt+89bovd8YoavTJxZ2
+	YmWl+F/wx//bSTvZPw4id4apidmdWt93mX9koMpb5a6rFqntWl4/0YIWgOuWvpyKoy2k+hiJsGL
+	fpcOuK31vZehsb3TujUCg6e3cTfK3Ml/SlvPc4XvIccBTY6KqRGiIq/VYFPhcyMO8/T/aTDyjkn
+	QIR3/mLUOgbzfioQ==
+X-Received: by 2002:a05:600c:83c5:b0:4bc:8888:bf00 with SMTP id 5b1f17b1804b1-4bc88d50b1dmr158517875e9.24.1797343262572;
+        Tue, 15 Dec 2026 06:01:02 -0800 (PST)
+X-Received: by 2002:a05:600c:83c5:b0:4bc:8888:bf00 with SMTP id 5b1f17b1804b1-4bc88d50b1dmr158516445e9.24.1797343261328;
         Tue, 15 Dec 2026 06:01:01 -0800 (PST)
-Received: from scheduler.schedules ([85.100.68.193])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8977c55dsm77041325e9.3.2026.12.15.06.00.58
+Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd89790d6esm82509565e9.8.2026.12.15.06.00.59
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 06:01:01 -0800 (PST)
-Date: Tue, 15 Dec 2026 17:00:57 +0300
-From: Kayra Cizmeci <kayracizmeci@gmail.com>
-To: zhidao su <soolaugust@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, 
-	Tim Chen <tim.c.chen@linux.intel.com>, Vincent Guittot <vincent.guittot@linaro.org>, mingo@redhat.com, 
-	juri.lelli@redhat.com, dietmar.eggemann@arm.com, rostedt@goodmis.org, 
-	bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
-	linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org, linux-pm@vger.kernel.org, 
-	tj@kernel.org, void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, 
-	sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, 
-	pierre.gondois@arm.com, sshegde@linux.ibm.com, elif.topuz@arm.com, 
-	qiliang.yuan@linux.dev
-Subject: Re: [PATCH 03/20 v4] sched/eevdf: Reset lag at wakeup when prev CPU
- has been idle
-Message-ID: <ayFGYs8LuRNTorAg@scheduler.schedules>
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-4-vincent.guittot@linaro.org>
- <d576a9e3f2885540895860b644f88e9272921e3b.camel@linux.intel.com>
- <20261215103723.GA1925483@noisy.programming.kicks-ass.net>
- <179733908188.2077884.4981915008191500893@mi-HP-ProDesk-680-G6-PCI-Microtower-PC>
+        Tue, 15 Dec 2026 06:01:00 -0800 (PST)
+Date: Tue, 15 Dec 2026 15:00:57 +0100
+From: Juri Lelli <juri.lelli@redhat.com>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>,
+	Andrea Righi <arighi@nvidia.com>
+Subject: Re: [PATCH v6 0/7] sched: RT throttling cleanup and a bit of
+ documentation
+Message-ID: <ayFIGU9coY0p4EoV@jlelli-thinkpadt14gen4.remote.csb>
+References: <20261211-sched_dl-v6-0-0ccc98cd8c98@linutronix.de>
+ <ayAi8h2b7k2cZ1m_@jlelli-thinkpadt14gen4.remote.csb>
+ <20261215135710.no0iC4m5@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,44 +148,52 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
-In-Reply-To: <179733908188.2077884.4981915008191500893@mi-HP-ProDesk-680-G6-PCI-Microtower-PC>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261215135710.no0iC4m5@linutronix.de>
 
-On Tue, Dec 15, 2026 at 08:51:21PM +0800, zhidao su wrote:
-> > Strictly speaking, a single fair task will, per definition, not have
-> > lag. So resetting lag on a change to the only remaining task is no-op.
+On 15/12/26 14:57, Sebastian Andrzej Siewior wrote:
+> On 2026-12-14 18:10:10 [+0100], Juri Lelli wrote:
+> > Hello,
+> Hi,
 > 
-> True for the task being re-niced, but what about other tasks sleeping on
-> the same CPU? They hold the previous idle_seq in vlag_seq:
+> > On 11/12/26 18:51, Sebastian Andrzej Siewior wrote:
+> > 
+> > >    - Sashiko complains that the sysfs interface does not verify RT_GROUP
+> > >      budget (which is marked broken). Do want that? It also complains
+> > >      about the rollback in the RT_GROUP case which I am not to worried
+> > >      about because we want to remove it…
+> > 
+> > Agreed, with RT_GROUP_SCHED depending on BROKEN I wouldn't add anything
+> > for it. If anything, I'd rather drop sched_rt_global_validate() and the
+> > rollback from the procfs handlers too, so procfs and sysfs behave the
+> > same and there is less code to remove later.
 > 
->   - the only runnable fair task calls setpriority() (DEQUEUE_SAVE)
->   - __dequeue_task() sees rq->nr_running == 0 and bumps idle_seq
->   - a task that slept before that wakes with vlag_seq != idle_seq and
->     clear_entity_local_lag() clears its positive lag
-> 
-> I reproduced this on the v4 series in a 1-vCPU QEMU guest. Three
-> setpriority() calls by the only runnable task bumped idle_seq each time,
-> and the sleeping pr/ttyS0 task lost its lag:
-> 
->   DBG idle_seq_bump cpu=0 pid=67 comm=test seq=0 flags=a
->   DBG clear_local pid=28 comm=pr/ttyS0 reason=seq vlag=19612 seq=0 idle_seq=1 flags=9
-> 
-> I also ran the control with the idle_seq increment skipped for
-> DEQUEUE_SAVE; the same guest run kept the sleeping task's lag across
-> its wakeups:
-> 
->   DBG keep_local pid=28 comm=pr/ttyS0 vlag=19612 seq=0 idle_seq=0 flags=9
-> 
-> This transient dequeue doesn't look like the CPU going idle that patch 3
-> describes, and v3 explicitly skipped DEQUEUE_SAVE here. Shouldn't
-> __dequeue_task() skip the idle_seq increment for DEQUEUE_SAVE, or is
-> dropping sleeping tasks' lag intended? I might be missing a reason this
-> transient empty rq should count as idle.
+> I rewrote that part actually in v7 and decided that it doesn't matter,
+> if we go for compatibility with proc let's do it correctly. Then I broke
+> a few things while at it and have now a v8 ready which should hopefully
+> solve all that and it got a bit simpler.
 
-FWIW, looking at DEQUEUE_SAVE alone is not enough as Prateek said
-earlier in one of the versions. Class changes use it too. And in that
-case we need to really increase it.
+Ah, cool. :)
 
+> > ...
+> > 
+> > I wonder if we should add cpuX/ext_server_{runtime,period}_ns as well,
+> > since with a BPF scheduler in switch-all mode the ext server is the one
+> > doing the job. Not to put more work on your plate (and we can leave this
+> > as a follow-up series), I've put together a few patches on top of this
+> > series doing that (plus the sched_ext selftest update), feel free to
+> > take them if they look useful:
+> > 
+> >   https://github.com/jlelli/linux/commits/wip/sched-ext-server-sysfs
+> > 
+> > Also, Andrea (Cc-ed), what do you think?
+> 
+> I am all for it if the interface suits everyone. Not sure if we want to
+> move both interfaces at once or one after the other. But they look
+> reasonable enough to pick them for the v8.
 
-Thanks!
+Not sure either. Would be nice to hear what Peter and others think about
+it.
 
-Kayra
+Thanks,
+Juri
