@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797308887;
-	b=z/PhjtChYSeVHUWnuP4oFzWcoBohWMbLyMcmJI5juBlU3F4MYzuOh1tAkPL+bgVNPua7
-	 p4Sol4ACvQRktfP647V7t5YwgoKsmlrQaTtDRGniVhz4SwZHXB8ZGtMxNT7JlDWlHz0N4
-	 j5bEx3LQ4NX/yds6HkC//4mWPkDYLOYkY9oMAdLOjavtnxvwcHdCISRzFjRuy6nsI6RPu
-	 DRTEFTuIqXfXXdCQp12QqDxA8dWANralvNMEmFwAc77w2xGk3zhW7iMK6MaGxssql6D8+
-	 PmPjRyDLByLfGnkxEF4xdEE8Mu4zfDKTeMlMi1MuY4UwSZNTMFTAdbRd4I2IB2IM4Ww==
+	t=1797308890;
+	b=j0nnMdTKCIpjHzjrp9DE/9UHqI5XeBIDN+MQm9R5C7cFsgBFR6uNGgeHDCTxJSyIF6bP
+	 vxNc3maOeiNf7/QQ3iBbpDoqI9kxAX6xuhd21A3cFEsp2HB0YSglkKIjnUyT6Oil0G1fQ
+	 46XOdrvkqnavWi83TBy1bvtNogUTayggMF35ORlc4tqcMQVFd22xrq8k6Elq8+44evHNc
+	 30/iizEJXx8p87HLc0+L27VpvxKDyn/uHR4fl9WHmuRKjPV9XmGV4ln6gs4uY2oZ95/FA
+	 GYL6tWCGIOoGlNazuef8LGL52EE2dxCGb/qKmKgAiVg10Ead5vUQaHturZ6+TdnNzgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797308887;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308890;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=9BuoUlJAjoZ14ME6gcjXq+g4MyyONuMRlvdXVI4jMDo=;
-	b=VQnbeUHePow1IBz/QeovCmhrqboMn23BtYzKOMRLH2tzqMmbJpx9G9LoNeE32weIsip7
-	 9u6lfHnqLWglRjk4mqGlRpfoECzNEb+ghACbJoFxnqgJgMxUDuRK5zEJTk64zcSNQAJCZ
-	 krh9UXo/tByWbNvoXE1r7yrQnpt8meC6AFeV3mWpNrMhpkVMyIusPJV2waXv5W/keGryk
-	 I+ldjC4OF6WEzdnuXYWoqKrTp4Yik8zOFZb1mWvinyITPifH6VrsByoqtbWqUiXymghDZ
-	 6wIGPxqcHqj5E/XiCO2N58wHl70clMRfpMz8HjYzQstprvtbfHN3qqMc0VfEe+a/I/Q==
+	bh=EkUa/J+I5O1zFStTsMh8R+PXHNhRxCQtWTg9owgsbI4=;
+	b=rqpEya3uQIHsIdMvs5ATsea2F9MCPy9QD5zkqNQRQwqT0KZy3e2oPeXJaWRnq0IMG7pR
+	 /yUPJqMNqgPWPVOcmRGqXr1ekbCao3Nn+loB2SSqemiaOU8LHJIM/l2aPQMSTjMapKNf6
+	 mO8YQvf50QdDq3DULZ1xgOo13RcUFInumPQyJm08jryGLhiwXMSwXFjrhC6r7Sd9HZV0Q
+	 oDGWeLNw7Q1em1KAQEB56ZYoxcqJ+1S5vqKw+MNYPOPtnxSJnC3R8XkzmM1FTQYjihN6/
+	 GD2Ass/zq4v9hj5t/5MWHOn0CU4DF7HHWYbqJz3RC7CQoOzhFSL7DRv4LdgArpesycg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLa+LS15;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUyAV0ih;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6463606A33D;
-	Tue, 15 Dec 2026 04:28:07 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 95051606A687;
+	Tue, 15 Dec 2026 04:28:10 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=VLa+LS15
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 64ED71F01564;
-	Tue, 15 Dec 2026 04:28:07 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DUyAV0ih
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 676011F0156B;
+	Tue, 15 Dec 2026 04:28:10 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797308887;
-	bh=9BuoUlJAjoZ14ME6gcjXq+g4MyyONuMRlvdXVI4jMDo=;
+	s=k20260515; t=1797308890;
+	bh=EkUa/J+I5O1zFStTsMh8R+PXHNhRxCQtWTg9owgsbI4=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=VLa+LS15/0IIzj7nBjzuuph2kJ1gZm/xK6fD7NSsXtoukMYqoToNVEFI4Nt+jXY1o
-	 DWgZ0+/mIkryuHsAl0RyWASrzCsY0TJYiPGto74AsQaFrBOJy0z1g5jnon7CViNDvu
-	 5O5cVyJYD5fVnY1ICvizsI9N2WuzCgMlWB5kvclR7o2IZBuM0t5jS9QNEMsGgyUfCH
-	 dUBWYCB2mpdx9uPM0Ilp1AU/GNqBZplVgnhnNsH339BLCuqWmH0zGltq2AgGWNef/w
-	 rNIrLNeOTzblQU4qIiYQ7hU7jSMmD3tnis3TxFWahZx3rVIKAe6ELGJI6udhFE2NME
-	 wRjw85bdahIUQ==
+	b=DUyAV0ihZeeRM485gVB3hstmu+281V6w0PsjJMTG8L9ibhTJ/wq4fYE9TLJRYrcQs
+	 uWpgXbAao611ybyH/pAtoJLz1apQwL2aVZUARtSlGnZ6ZgD8qw92FE0KWwPMnn95//
+	 feNbNVVMb1RaQmln+SypNddh6EAuzc0RYt/8r+OH0XlFHbOq1VvFCvErBCxi4wJZdu
+	 M2cl1KUVpA/NtVqDowAtVNjrkG6HyK9mWtcytNLU8iSA+PJkY3rUFUWAaZ1JPAQzr4
+	 BDbBb9A6Qw6dkNRWaXTuajCOCs6UIge0GDzELmFmMW+Yy7EW7zNF0TIZE64Prz6g2P
+	 xCIyP4DfV5Zrg==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59B343805CF3;
-	Tue, 15 Dec 2026 04:28:07 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59A9C3805CF3;
+	Tue, 15 Dec 2026 04:28:10 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,38 +54,39 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net] net: mvpp2: create stats workqueue before registering
- ports
+Subject: Re: [PATCH net] net: cpsw: don't disable NAPI on early open errors
 From: patchwork-bot+netdevbpf@kernel.org
 Message-Id: 
- <179730888590.3852554.14965990656610749585.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 04:28:05 +0000
-References: <3E63DD79-6039-4CFA-9C8A-A49CD75A6047@stu.pku.edu.cn>
-In-Reply-To: <3E63DD79-6039-4CFA-9C8A-A49CD75A6047@stu.pku.edu.cn>
-To: Yuanfu Xie <yuanfuxie@stu.pku.edu.cn>
-Cc: marcin.s.wojtas@gmail.com, linux@armlinux.org.uk, netdev@vger.kernel.org,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- andrew+netdev@lunn.ch, linux-kernel@vger.kernel.org, stable@vger.kernel.org
+ <179730888890.3852554.2655615248512077050.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 04:28:08 +0000
+References: <20261209-cpsw-open-v1-1-f73f2d064cae@gmail.com>
+In-Reply-To: <20261209-cpsw-open-v1-1-f73f2d064cae@gmail.com>
+To: Wong Steve <shyckless@gmail.com>
+Cc: davem@davemloft.net, edumazet@kernel.org, andrew+netdev@lunn.ch,
+ kuba@kernel.org, pabeni@redhat.com, shaozhengchao@huawei.com,
+ linux-kernel@vger.kernel.org, linux-omap@vger.kernel.org,
+ netdev@vger.kernel.org, s-vadapalli@ti.com, rogerq@kernel.org
 
 Hello:
 
 This patch was applied to netdev/net-next.git (main)
 by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 8 Dec 2026 22:47:46 +0800 you wrote:
-> mvpp2_probe() registers the network devices before it creates the
-> workqueue their open path needs: the port loop at
-> drivers/net/ethernet/marvell/mvpp2/mvpp2_main.c:7771-7776 (master
-> 292ac9b693fa) calls mvpp2_port_probe(), which ends in register_netdev()
-> (:7169), while priv->stats_queue is only created after the loop, at
-> mvpp2_main.c:7793.  priv comes from a zeroed devm allocation (:7582), so
-> the field is NULL until then.
+On Wed, 09 Dec 2026 11:48:13 +0000 you wrote:
+> From: Suyuan Wang <stevewong@hust.edu.cn>
+> 
+> cpsw_ndo_open() sets the real number of TX and RX queues first. If
+> either call fails, it jumps to err_cleanup. When no other port is open
+> (cpsw->usage_count is 0), err_cleanup does:
+> 
+> 	napi_disable(&cpsw->napi_rx);
+> 	napi_disable(&cpsw->napi_tx);
 > 
 > [...]
 
 Here is the summary with links:
-  - [net] net: mvpp2: create stats workqueue before registering ports
-    https://git.kernel.org/netdev/net-next/c/713717770366
+  - [net] net: cpsw: don't disable NAPI on early open errors
+    https://git.kernel.org/netdev/net-next/c/078098e3d3c7
 
 You are awesome, thank you!
 -- 
