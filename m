@@ -1,54 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=178.21.23.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353609;
-	b=l3xsHIJBouiZI3C5g7Xk7giKX/lA5+6ZVUoK5HXw9X8MEHtgj7ivfllyrbirvWUOJjz2
-	 2+n+UGHaOKzma/So/SJwLQ7+ceTXyQj4lgUBhF5TfZI/QsMMguaVemepNCM2ethJJ1WLo
-	 MLSsa2QXgZ3jdVOt6NUSD2Q/TWJrBAN0z926IZf1blxLUziNtz/0W8azF2YiuGt9+Zrgz
-	 1ilP6sCvVRVbQ1HJ21/rjas/GCMwt/S+sWYt6cLrrPaGcpg8kkSFxthE+mZytOT1DhGOr
-	 PP+m80CCiR9ATOAWEgnkj8GB5ckbxO+c9aCJj4R7H+X1VnDgciU//v/kmzUqeIkea1g==
+	t=1797353658;
+	b=AXsSI6aBzLeFHV0UAV2VG0iCLjDpCB2cQEgSyqHziQ8gpDTmynNaHPPyQAZgE7Mgh39i
+	 q0hlqkQ2i20VZvyfQSlAjBRd4U+5L+Ukpv8BzOySJUlbQ/xLdIuU60/sY+hknBoCEdwwT
+	 3pB2M+aLqCd9jm+tEWEQ7chV3PNNvS0JXJDj1VatXGrN6qt0K7Rhlr9PBCFbto7+edPO6
+	 t5v7VkBtOJEOtSmekDhQ6UFlfeC68NC1xQcHvoqiYbkIKNr/TNS61TAtoBn1WXuQn+A1C
+	 KXbhXds/TixmeCJZZCzMBrbFGODy5q9WSxSRmv0c0C/SxlYRubJtl2CcmJgiZV8pStA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353609;
-	h=DMARC-Filter:Received:X-Virus-Scanned:Received:DKIM-Signature:
-	 MIME-Version:Date:From:To:Cc:Subject:In-Reply-To:References:
-	 Message-ID:X-Sender:Content-Type:Content-Transfer-Encoding;
-	bh=y3lMiXkbggd6R+LKMKuCZxwP16h/0AsOBu66fT7c0DQ=;
-	b=B9CIod1/FbGIiBgkEVmLw2tB8u0Lgf3cl2JtoH6E5K6ai1XWVciAKCqHYcLtpLopKBev
-	 /3jX84G3TvcU/kL7lIhZiWGTlkMty4L8P6AHmHm13FTkJgOo71FtngCfj0Naw+7mle/mo
-	 KeevalR3pejHlUChet2HqbMDsjep+ZSxh2H1j3R6P1cLOfLEKQsxFg6Xm80hAaz3JnVIR
-	 Cm3C6d5DApkSfRoW//IJGyjEdmYfLzDo/4WC9LSynp7/dqxK4pYSr4OQ88gtFRUDkeHhY
-	 jQNqTUyb4ovwrKC/WvNUFsVBq62QzvTWnkWnhlOEABWH2LXayWyrBVSV1Wm1uWoE/Hg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353658;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=uvBHz4Scpa7NJ9gqYCfZP6SaqJ4WJiXNULPDy7sQc58=;
+	b=BHKwd1KrrrvX2Gyp4M4vxNWdb6M7X2Hr0HUwIJOC9WGWWnqsjkbfIAGKYHA7uv/k7Vu5
+	 x3uwc1WuQU3onjR4FqwI2BCyN2HdW5zaGHy8vsYbnI2YxTG91Wat2l8i6fHFk4FwOJjVZ
+	 0hIaR44rBBvtuuBSfiO5AUa2AkTuEsIcRl4yT4uk/p60srNVwMsG6aa3FihX/kWqnDki0
+	 3EE0v4Qi2goeFitU49YD+do0czJmDv4rZ6m5fJCn70SpjqrHiReEum3dy6cdnnp215oY+
+	 DGazCWmOBMmF7uQEl1MFcRN1t7G2TrdeLQGytssA19DntRdRbqE6VA+0hqaH1BrCK+A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=disroot.org;
-	spf=pass smtp.mailfrom=disroot.org;
-	dkim=pass header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=OH7vH9Bc;
-	arc=none smtp.remote-ip=178.21.23.139
-Received: from layka.disroot.org (layka.disroot.org [178.21.23.139])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aoL3daKq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18177606A31D;
-	Tue, 15 Dec 2026 16:53:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18177606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=disroot.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=disroot.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 637C0606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:54:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=disroot.org header.i=@disroot.org header.a=rsa-sha256 header.s=mail header.b=OH7vH9Bc
-Received: from mail01.layka.lan (localhost [127.0.0.1])
-	by disroot.org (Postfix) with ESMTP id A505582CF8;
-	Tue, 15 Dec 2026 17:53:20 +0100 (CET)
-X-Virus-Scanned: SPAM Filter at disroot.org
-Received: from layka.disroot.org ([127.0.0.1])
- by localhost (disroot.org [127.0.0.1]) (amavis, port 10024) with ESMTP
- id PvgYJCYXRrRE; Tue, 15 Dec 2026 17:53:20 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=disroot.org; s=mail;
-	t=1797353600; bh=5MpZb4HvY9ZIA/eG8Jt+wfTKVI29PCQnKe2zSv7hIGA=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References;
-	b=OH7vH9Bc80j732Uk/I8Bz+U9o8GKWTBl+2cvwWuAJ/9litbgrLjscxGYeUXiY0ueA
-	 s8pRxRANMEcpwVBNWft1s75/T2izKv1HxmjyvkcwGyWZGkr3HNkQrghnBS9Ch4bV+w
-	 yaTvcshwpYyYtYvEtd3E7Vquj9jYoIb/6X0rDFezspiIiQ0ZqsTi3L4ADReXdMEa7X
-	 MOSa6va7pKU1YDZ4Owofk4+9oh65mBbc6futtnBQQkVNv91+aPaQhejM3BopEYVQKt
-	 Uy88RXA28kFPGcOfW3jM37Nbsdt3Jq93plyAZ8P/+6O8jdHXb9NtcKVSnEi4U76R9g
-	 M2eEMypnZuzOg==
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=aoL3daKq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AD821F01564;
+	Tue, 15 Dec 2026 16:54:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797353658;
+	bh=uvBHz4Scpa7NJ9gqYCfZP6SaqJ4WJiXNULPDy7sQc58=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=aoL3daKqvWkBr8qh0R38J/LYUdbWaCO6h/TKvsr4figak4xMH1WATJ3qlkfXHr2og
+	 o1GhqlwPxr+SA7qZQopKNoolgVGLIWyw0OEzWye+L22O/IjasgRJalJz336IKiiNm3
+	 2Kp+RZyRw/z14+pycC9O15WdKjGIRmZ4cUiL6SfOP5wR58WJEyL2F6vvTOLIJoKDc0
+	 aq6QxvqYwFCVHxf2hifBmrcaDlYg3dVXYYI4AIn0mCr/JH/IE7nIkTdXBVlLoOHAWU
+	 7/zeGoRLnZuivTCnsh/AjOxuZ4NZuGD/JSMglEF2MDgR6Y3sQfOaxd66fQtb1PRAkM
+	 IFEMRujBSZExQ==
+Date: Tue, 15 Dec 2026 17:54:15 +0100
+From: Maxime Ripard <mripard@kernel.org>
+To: andre@nadox.se
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] drm/atomic-helper: Don't force a modeset if "max bpc"
+ changes
+Message-ID: <ayFwANyYfKsZjL6X@houat>
+References: <20261215-drm-max-bpc-v1-1-e2c4d070045e@nadox.se>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,62 +59,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Date: Tue, 15 Dec 2026 16:53:19 +0000
-From: Rustam Adilov <adilov@disroot.org>
-To: Andrew Lunn <andrew@lunn.ch>
-Cc: Linus Walleij <linusw@kernel.org>, Luiz Angelo Daros de Luca
- <luizluca@gmail.com>, =?UTF-8?Q?Alvin_=C5=A0ipraga?=
- <alvin.sipraga@analog.com>, Vladimir Oltean <olteanv@gmail.com>, "David S.
- Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub
- Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Rob Herring
- <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King
- <linux@armlinux.org.uk>, Willem de Bruijn <willemb@google.com>, Simon Horman
- <horms@kernel.org>, netdev@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Taiga Ogawa <zectaiga@gmail.com>
-Subject: Re: [RFC PATCH v2 net-next 1/6] net: dsa: tag_rtl8_4: add support for
- RTL9607C tag variant
-In-Reply-To: <7482ab00-16ac-4335-990a-812f0c4cedb9@lunn.ch>
-References: <20261213174812.54542-1-adilov@disroot.org>
- <20261213174812.54542-2-adilov@disroot.org>
- <7482ab00-16ac-4335-990a-812f0c4cedb9@lunn.ch>
-Message-ID: <18f875f55868396d0849392ec30c5b47@disroot.org>
-X-Sender: adilov@disroot.org
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha384;
+	protocol="application/pgp-signature"; boundary="t2ojvzvr4xnb34lc"
+Content-Disposition: inline
+In-Reply-To: <20261215-drm-max-bpc-v1-1-e2c4d070045e@nadox.se>
 
-Hello!
-On 2026-12-14 18:13, Andrew Lunn wrote:
-> On Sun, Dec 13, 2026 at 10:47:12PM +0500, Rustam Adilov wrote:
->> The RTL9607C family of SoCs have an embedded switch that utilizes
->> the same Realtek CPU Tag protocol 4 with 8 bytes in size but have
->> a bit different of a layout. And that layout is also different for
->> TX versus RX sides and introduces new fields not seen by RTL8_4.
->> 
->> The fields PORT, RX_PORTMASK, PRI, PRI_EN, KEEP, LEARN_DIS, PSEL
->> share the same semantics as in RTL8_4 tag. The REASON is the same
->> 8 bit field at byte 3 but numbering seem to be very different.
->> 
->> Add basic necessities for this cpu tag variant to function.
->> 
->> Tested-by: Taiga Ogawa <zectaiga@gmail.com>
->> Signed-off-by: Rustam Adilov <adilov@disroot.org>
-> 
-> This has some build problems:
-> 
->> +	if (unlikely(proto != RTL8_4_PROTOCOL_RTL9607C)) {
-> 
-> ../net/dsa/tag_rtl8_4.c:365:31: error: ‘RTL8_4_PROTOCOL_RTL9607C’ undeclared (first use in this function); did you mean ‘RTL8_4_PROTOCOL_RTL8365MB’?
 
-Oh yes... i found about this soon after from sashiko review. Clearly i
-shouldn't have blindly trusted myself to spot all build issues without
-compile testing it first. I spent some time yesterday trying to make
-backporting this patch series work on OpenWrt so i can actually build
-instead going back and forth with local files like it was originally.
+--t2ojvzvr4xnb34lc
+Content-Type: text/plain; protected-headers=v1; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
+Subject: Re: [PATCH] drm/atomic-helper: Don't force a modeset if "max bpc"
+ changes
+MIME-Version: 1.0
 
-Sorry about that :/
+On Tue, Dec 15, 2026 at 12:09:50PM +0100, Andr=E9 Jerleke via B4 Relay wrot=
+e:
+> From: Andr=E9 Jerleke <andre@nadox.se>
+>=20
+> If "max bpc" changes, connectors_changed gets set, and that always
+> causes a full modeset. i915 and amdgpu compare the old and the new state
+> and skip modesets that aren't needed, but they only clear mode_changed,
+> so it doesn't help in this case.
 
-> 	Andrew
+Then it might be what we need to fix.
 
-Best,
-Rustam
+> KWin changes "max bpc" from 12 to 10 when it starts. The internal panel
+> of my ThinkPad X1 Carbon Gen 6 (i915) only supports 8 bits per color, so
+> the output stays the same. Still, the panel turns off for about a
+> second, right before the login screen shows up.
+>=20
+> Set mode_changed instead, like drm_atomic_helper_connector_hdmi_check()
+> already does if the output bpc changes.
+
+That's not the same thing though. max_bpc is the upper limit userspace
+sets. output_bpc is the actual value used.
+
+As far as I'm concerned, the connector did change but the mode didn't
+necessarily. So it's not really where it should be fixed imo, if it even
+needs to be fixed.
+
+Maxime
+
+--t2ojvzvr4xnb34lc
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iJUEABMJAB0WIQTkHFbLp4ejekA/qfgnX84Zoj2+dgUCayFwsgAKCRAnX84Zoj2+
+dv7pAYDLBuYIRiSIuZfpNtNvJdS44SpUu2QyXD4WgEBYYhReVJy6EgGUD9gtcU/1
+LtKn1/8BgItVh7aASx8UPaPRMN/d+AQIgKqLZDhAUxtWp0CDxzBp//fk8aFHLI4B
+5zsQAQsUmQ==
+=+16X
+-----END PGP SIGNATURE-----
+
+--t2ojvzvr4xnb34lc--
