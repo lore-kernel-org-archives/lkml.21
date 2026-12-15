@@ -1,68 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.243.244.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797321127;
-	b=npE21VRZkx8y7xg1i1GiWs0jFqE6VFyknM0227z3706VsAFMq/GCbBVyK2p+3EIAMZOk
-	 L5x8LLqpRKq3qy3JygSVCL1WrW/bGjBC512QLhgMjockYQVeszhmBOKJPO29WLj2FKHMR
-	 sy1SpFMTt4LfKXo2pbkXUfPb71XeVF6UDc7m+nD6tyC0hXBsU2XLfxBck2Apq9qmbGM3a
-	 OZvvuQL0QNtuCdiSp+P/Vfe8JVZ4FPOHfTkvc6hOmK148A9D9SNHdzlLkdE4OyTYkit5B
-	 m3UwthgUW6WrCDsH0kGaXpEwcISmNRCi8DAZ/9I9uGKgTslXCnUivDaf0iKGn/FPIKA==
+	t=1797321202;
+	b=fAGT2wT37NhTVNp4aXYeGGsP2ZTDjnuuaYqz+1bVxgSx9bPVyp6tmuLxsKzsRY/cMTem
+	 nnjMUfDyRYjIncINScnTOQDEE+64yz22npnFZmG7mTVajU8/ATKB28I2Mt5EKCyJH29vH
+	 i+t2O0M+vOMA3H3HncnaasPv8WemCOkZ6QfL2+GD5dp2dVokSNOijMValOWs2C7u8OrRl
+	 V+vVejKUreZrOvVKKLbX4YVz9f9x5lV362JM4+XARpN9gbmledYeRiNQUyqSVoBXXzCB/
+	 IuPqS5M8kg3GLgQKDsz0czYi1vmTe/nxqjvNgPmfZRNv/uhaB8tQ0VFv2doVzC1UMLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797321127;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=6/MiKnF2MTC4kSOKro8T1UFA2XqFpJ6SJm/SoUDG24w=;
-	b=NW6ZpeRLShNzPFT4qyGqQKfaMTh7vEckIbJI4qR+JUw5M23PjJoi57w1v8bDEqz7eSJr
-	 V4yPFRTz6YEONztMGqJt/gPi7ADLr7YwnCYuDTBpl1YFC6Px0xhHQfbqTDVKK5EsNr6bD
-	 Kr9gpNE8QuBlerGwuoABqKwgjoV/K76USUJEqqKSXgPtChSRupC3EcqyKcoV7/da+fO8G
-	 kxjwvsWY4qRR2cL5tsvDuN+sQjR/0adQzFB+C45w2h8bMnWrfyw+FRWzUqB6du5uo6a8q
-	 DVbuK1CeReD4myYnIVfKCa6HRHSZWrqzuMaMp0f7vUqqO3WOBPpYx3btiWz/IrfuIdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797321202;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=z21IAGP80t/JbuqA1axYbSGSWIsqXMdPek567TyLfpE=;
+	b=AjU99i22dSbEjDuviIyWlG8xC1370ZriCPXvG61fdaLkyDMxOsQ69i+ewsCueen1eOyG
+	 aZfZFTVTdY4sN4uoJowVtrsvf3XUPJMog4VnnHSmGrO+EaJXrbp5G9ZLzXhtnJo4t12Bz
+	 eOvBKTXdFwy2kGOK5XrSzLxHaQ8HywS+CsvZkPE5VumOGXxwyy//znPFAhiQJIo4CDqPd
+	 g1CZcwFdzMQAonLIWISvX75b2gzU7AAFG45AaJk6iO7/AxKl5CbVBm93NQw5XKFC3CmEI
+	 zE9c9EKomtXqjKdR7yMzzxlKS1PC5utOaoiwpJozYgrAzHNdH1HaM1zlLDvNqsz+rfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=uniontech.com;
-	spf=pass smtp.mailfrom=uniontech.com;
-	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b="AN/hOS/Z";
-	arc=none smtp.remote-ip=54.243.244.52
-Received: from smtpbguseast3.qq.com (smtpbguseast3.qq.com [54.243.244.52])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=J8wKv0ot;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6FEB8606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:52:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6FEB8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C9CE606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:53:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C9CE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=AN/hOS/Z
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
-	s=onoh2408; t=1797321068;
-	bh=6/MiKnF2MTC4kSOKro8T1UFA2XqFpJ6SJm/SoUDG24w=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=AN/hOS/Z/OiV4KH4tgM6oqSHUx0BkKX3xdFvzaQIh3EG6RzEYX49+3y8uqMB3wOci
-	 cH0mfNX1YkBQqRgCXXuYwhC+scKts1j5h8hSaWfH6wV1E/waaXUq2hAodFH97L1u+k
-	 sviC570L22M+GgFenoLQR4Nka9szElx6DDpXWzT4=
-X-QQ-mid: zesmtpgz3t1797321063t5cffc8a5
-X-QQ-Originating-IP: emLkWJYeAU+9O8Dq+uCevpjk6Dc4CSwH3295GEXAZNw=
-Received: from PECI2040 ( [113.57.152.160])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Tue, 15 Dec 2026 15:51:01 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 1
-X-BIZMAIL-ID: 10338869728662354634
-EX-QQ-RecipientCnt: 8
-From: wangyu <wangyu6@uniontech.com>
-To: Mark Fasheh <mark@fasheh.com>,
-	Joel Becker <jlbec@evilplan.org>,
-	Joseph Qi <joseph.qi@linux.alibaba.com>
-Cc: Heming Zhao <heming.zhao@suse.com>,
-	ocfs2-devel@lists.linux.dev,
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=J8wKv0ot
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797321200;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=z21IAGP80t/JbuqA1axYbSGSWIsqXMdPek567TyLfpE=;
+	b=J8wKv0otWIwtNrx/uFrEPx6Ge4lW+XvUTkghQuNhVkZARzeKJRr2E+di/GO+TsYLZT316K
+	T/s9EJiAWxudc5Teiigg2hp9WFskt1RzFTpr9LMo59UQkM7TMbiNuTwL8MNW1Lktg+3VtC
+	zX5wB8GAiFIExxty3UGpq3dSTQUJGxI=
+Received: from mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-35-165-154-97.us-west-2.compute.amazonaws.com [35.165.154.97]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-621-VweYzMRVOPiJR2x304vYfQ-1; Tue,
+ 15 Dec 2026 07:53:16 +0000
+X-MC-Unique: VweYzMRVOPiJR2x304vYfQ-1
+X-Mimecast-MFC-AGG-ID: VweYzMRVOPiJR2x304vYfQ_1797321195
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id DD01A1800354;
+	Tue, 15 Dec 2026 07:53:14 +0000 (UTC)
+Received: from thuth-p1g4.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id EC4141800286;
+	Tue, 15 Dec 2026 07:53:12 +0000 (UTC)
+From: Thomas Huth <thuth@redhat.com>
+To: Magnus Lindholm <linmag7@gmail.com>
+Cc: Richard Henderson <richard.henderson@linaro.org>,
+	Matt Turner <mattst88@gmail.com>,
+	linux-alpha@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
-	Wang Yu <wangyu6@uniontech.com>,
-	syzbot+69c3bc471900052ecff5@syzkaller.appspotmail.com
-Subject: [PATCH v4] ocfs2: fix BUG_ON in ocfs2_clear_cow_buffer()
-Date: Tue, 15 Dec 2026 15:50:37 +0800
-Message-ID: <172256155716348E+20261215075101.194419-1-wangyu6@uniontech.com>
-X-Mailer: git-send-email 2.50.1
+	Arnd Bergmann <arnd@arndb.de>
+Subject: [PATCH] alpha: Replace __ASSEMBLY__ with __ASSEMBLER__ in the linkage.h header file
+Date: Tue, 15 Dec 2026 08:53:11 +0100
+Message-ID: <20261215075311.69404-1-thuth@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,186 +78,40 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpgz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz5b-0
-X-QQ-XMAILINFO: N8/bw4T4KgrYCHG32p59ja9w3YgRUPNRRZ5wn9GsfW6l+qgA6cFyVjHr
-	GG6j/76V14FGggNb8hYNpzPx6EHZWq4xCA/l+M7lT990WklCSZwA/oTJlC+OviURt3lyiTB
-	BR7ItIa1P0dlteFjeRFNoJjLp7b0eS40RTEhn/HB330U+cHDqgEEDVHZkjALBltypBvKClM
-	7Ss+lRFCMlxkNj1A6DCphnrA2rn/wVr9VG4hSmxVJyYD4r9E/akhT+vkd1o4JuD2qaAr5l1
-	NCC8AzAZ8EwW2Tgi6+uBoyRRluOXVnUHgLO9f8/O6+Ui2BANZnrNQfXbrae0r8BVl0PJLDJ
-	zQmYLehU09cvpjaRuXN5Y6RaUGTfTWlDm4l/ndTB6cWMlknusefmBvGDc3EKu+G17P7/NyT
-	eOojgJDQO9RuNN2Y1iH37Jt94ctpK0W+2osqaJNnYynkwV+u00St4Kkm6cqAQiZ9fFrL2y5
-	MO336alunjIOzpKrydL+4vk6T14hAJfc2xpLtJHBQ57YKYJtxOi5rfRcdvpQhLGOGILcqBS
-	RaVu7EParxGekQTIlpAsio2yRTMuw/9szA7p/JbGBZaJI17d3HM9zc03B5rFf+NN62jiTpb
-	f3jVkXuhcRsud9d99hpP4HpMxPZxGrth5oC0lIvZRdXSr1Ikm1NS8iuz9fYselleddKoxBj
-	IldyBN7K6iBjh0sM7YZNYRSlD6qMJXGZyqyypoGeAVdl3SPxOyMBn1E0+/74qE85saeKFpB
-	gKm+xq6rBc1+6rAPtAlemw1EOyBUe7UJMJW1Ay9IVAEF5NpDpZo6srzRbmU2xHscI+cjpMr
-	RzEwgw4Lo8iUz+oBd82jGvpKCa3Z9oTHUXrsd1QtZPQUKSmHW0a16coY4SKUAvzsrVVoK3u
-	Kz5uhgszhTV5IN80JsyksySwKXnPP7jmNmMESL4+X578/uDoxbgxtkzCNLDqZZz5zearqCf
-	qxUyYzqkuiHei+F9/6mu0+28kGn4rVJ5mCI8yg+1aFjDJl0nXBCr+RanuZzbb1g20o/7L3u
-	vIO4UjQuOXLfvUmjxweav3YKfPz3BsMPR+wupzq7H1+ya36aRGyLHcXEpaFEljFuNKjNDdC
-	nHWUOBK81spav7RTNmS4kfC2DWd0JRgxUiU6E6kQAQW0RgP2ZUj/rbzMPxj9sm1PA==
-X-QQ-XMRINFO: NI4Ajvh11aEjEMj13RCX7UuhPEoou2bs1g==
-X-QQ-RECHKSPAM: 0
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-From: Wang Yu <wangyu6@uniontech.com>
+While the GCC and Clang compilers already define __ASSEMBLER__
+automatically when compiling assembly code, __ASSEMBLY__ is a
+macro that only gets defined by the Makefiles in the kernel.
+This can be very confusing when switching between userspace
+and kernelspace coding, or when dealing with uapi headers that
+rather should use __ASSEMBLER__ instead. There are currently
+some efforts going on to standardize on the __ASSEMBLER__ macro
+that is provided by the compilers, thus let's use this macro
+in the linkage.h header, too.
 
-ocfs2_duplicate_clusters_by_page() assumes the folio it is about to CoW has
-no dirty buffers, and only writes back the page when folio_test_dirty() is
-set.  A buffer_head can remain dirty while PG_dirty is clear, because
-mark_buffer_dirty() returns early when BH_Dirty is already set without
-setting PG_dirty, while writeback may already have cleared PG_dirty in
-folio_clear_dirty_for_io().  The existing check therefore misses such dirty
-buffers and walk_page_buffers() passes them to ocfs2_clear_cow_buffer(),
-which triggers BUG_ON(buffer_dirty(bh)).
-
-Check the buffer_heads in the [from, to) range as well, and mark the folio
-dirty with filemap_dirty_folio() so writeback picks it up without dirtying
-clean or non-uptodate sibling buffers of a partial folio.
-
-Also skip ocfs2_duplicate_clusters_by_page() for unwritten extents in
-__ocfs2_move_extent(), matching ocfs2_replace_clusters().  Unwritten
-extents have no valid data to duplicate, and ocfs2_get_block() leaves
-their buffers unmapped, so the copy would otherwise retry writeback on
-dirty buffers that can never be written out.  A racing MAP_SHARED fault
-can still leave buffers mapped to the old clusters, which are freed below,
-so unmap and truncate the cached range before replacing the extent.
-
-This fixes the following syzbot report:
-
-kernel BUG in ocfs2_clear_cow_buffer
-
-Fixes: 6f70fa519976 ("ocfs2: Add CoW support.")
-Reported-by: syzbot+69c3bc471900052ecff5@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=69c3bc471900052ecff5
-Signed-off-by: Wang Yu <wangyu6@uniontech.com>
+Signed-off-by: Thomas Huth <thuth@redhat.com>
 ---
+ This is a fix for the patch "alpha: Use symbol assignment in SYM_END"
+ that can currently be found in linux-next. Feel free to squash it into
+ that patch if that's more convenient.
 
-Changes in v4:
-- unmap and truncate the cached range for unwritten extents before
-  replacing the extent, to handle a racing MAP_SHARED fault that can leave
-  buffers mapped to the old clusters
+ arch/alpha/include/asm/linkage.h | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-Changes in v3:
-- skip ocfs2_duplicate_clusters_by_page() for unwritten extents in
-  __ocfs2_move_extent(), matching ocfs2_replace_clusters()
-
-Changes in v2:
-- use filemap_dirty_folio() instead of folio_mark_dirty() so clean or
-  !uptodate sibling buffers in a partial folio are not marked dirty
-- drop the retry limit and the -EAGAIN failure path, restoring the original
-  writeback/retry behaviour and avoiding new mid-operation failure points
-
-Note: syzbot's "#syz test" patch testing is currently disabled
-(https://github.com/google/syzkaller/issues/8122), so this change was
-validated locally instead:
-
-  base commit: 83f1454877cc
-  - before the patch: the syzbot C reproducer triggers
-    kernel BUG in ocfs2_clear_cow_buffer
-  - after the patch:  the same reproducer no longer triggers the crash
-
- fs/ocfs2/move_extents.c | 27 ++++++++++++++++++++++-----
- fs/ocfs2/refcounttree.c | 39 +++++++++++++++++++++++++++++++++++++--
- 2 files changed, 59 insertions(+), 7 deletions(-)
-
-diff --git a/fs/ocfs2/move_extents.c b/fs/ocfs2/move_extents.c
-index 93b45531bf7d..35ff8a7a1b18 100644
---- a/fs/ocfs2/move_extents.c
-+++ b/fs/ocfs2/move_extents.c
-@@ -8,6 +8,7 @@
- #include <linux/types.h>
- #include <linux/mount.h>
- #include <linux/swap.h>
-+#include <linux/mm.h>
+diff --git a/arch/alpha/include/asm/linkage.h b/arch/alpha/include/asm/linkage.h
+index a3f0302c92d00..275de8ac693bb 100644
+--- a/arch/alpha/include/asm/linkage.h
++++ b/arch/alpha/include/asm/linkage.h
+@@ -6,7 +6,7 @@
+ #define SYSCALL_ALIAS(alias, name)					\
+ 	asm ( #alias " = " #name "\n\t.globl " #alias)
  
- #include <cluster/masklog.h>
- 
-@@ -60,11 +61,27 @@ static int __ocfs2_move_extent(handle_t *handle,
- 	u64 ino = ocfs2_metadata_cache_owner(context->et.et_ci);
- 	u64 old_blkno = ocfs2_clusters_to_blocks(inode->i_sb, p_cpos);
- 
--	ret = ocfs2_duplicate_clusters_by_page(handle, inode, cpos,
--					       p_cpos, new_p_cpos, len);
--	if (ret) {
--		mlog_errno(ret);
--		goto out;
-+	/*
-+	 * Unwritten extents contain no valid data to duplicate, and
-+	 * ocfs2_get_block() leaves their buffers unmapped, so skip the page
-+	 * copy to avoid retrying writeback on dirty buffers that can never be
-+	 * written out.  However, a racing MAP_SHARED fault can still leave
-+	 * buffers mapped to the old clusters, which are freed below, so drop
-+	 * the cached ranges first.
-+	 */
-+	if (!(ext_flags & OCFS2_EXT_UNWRITTEN)) {
-+		ret = ocfs2_duplicate_clusters_by_page(handle, inode, cpos,
-+						       p_cpos, new_p_cpos, len);
-+		if (ret) {
-+			mlog_errno(ret);
-+			goto out;
-+		}
-+	} else {
-+		loff_t start = ocfs2_clusters_to_bytes(inode->i_sb, cpos);
-+		loff_t end = ocfs2_clusters_to_bytes(inode->i_sb, cpos + len);
-+
-+		unmap_mapping_range(inode->i_mapping, start, end - start, 0);
-+		truncate_inode_pages_range(inode->i_mapping, start, end - 1);
- 	}
- 
- 	memset(&replace_rec, 0, sizeof(replace_rec));
-diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
-index 4f13b5a6faa7..c2aab9df26cf 100644
---- a/fs/ocfs2/refcounttree.c
-+++ b/fs/ocfs2/refcounttree.c
-@@ -3005,10 +3005,45 @@ int ocfs2_duplicate_clusters_by_page(handle_t *handle,
- 
- 		/*
- 		 * In case PAGE_SIZE <= CLUSTER_SIZE, we do not expect a dirty
--		 * page, so write it back.
-+		 * page, so write it back.  A dirty buffer_head does not
-+		 * necessarily imply folio_test_dirty(): mark_buffer_dirty()
-+		 * returns early when BH_Dirty is already set without setting
-+		 * PG_dirty again, while writeback may already have cleared
-+		 * PG_dirty in folio_clear_dirty_for_io().  Check the buffers
-+		 * in [from, to) as well, matching the range walk_page_buffers()
-+		 * will pass to ocfs2_clear_cow_buffer().
- 		 */
- 		if (PAGE_SIZE <= OCFS2_SB(sb)->s_clustersize) {
--			if (folio_test_dirty(folio)) {
-+			struct buffer_head *bh, *head = folio_buffers(folio);
-+			bool dirty = folio_test_dirty(folio);
-+			unsigned int block_start = 0;
-+
-+			if (head) {
-+				bh = head;
-+				do {
-+					unsigned int block_end =
-+						block_start + bh->b_size;
-+
-+					if (block_end > from && block_start < to &&
-+					    buffer_dirty(bh)) {
-+						dirty = true;
-+						break;
-+					}
-+					block_start = block_end;
-+					bh = bh->b_this_page;
-+				} while (bh != head);
-+			}
-+
-+			if (dirty) {
-+				/*
-+				 * Use filemap_dirty_folio() rather than
-+				 * folio_mark_dirty(), which goes through
-+				 * block_dirty_folio() and would dirty clean or
-+				 * non-uptodate sibling buffers of a partial
-+				 * folio.
-+				 */
-+				if (!folio_test_dirty(folio))
-+					filemap_dirty_folio(mapping, folio);
- 				folio_unlock(folio);
- 				folio_put(folio);
- 
+-#ifdef __ASSEMBLY__
++#ifdef __ASSEMBLER__
+ /* Alpha uses .set for assembler options, not symbol assignments. */
+ #define SYM_END(name, sym_type)				\
+ 	.type name sym_type ASM_NL			\
 -- 
-2.50.1
+2.56.1
 
