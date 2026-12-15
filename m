@@ -1,96 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.22
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.182
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797352433;
-	b=xm+7eVDih+cE3nqSEveZlNKPa/pMgBLdd2MuZrydXzyuzynJwRrN7YnCsexbqnYBvikt
-	 Tet4sACtyqR3cbClC1X+jllzdW/SrGY7WbzOLZCVF5E7c4h3MNOVV9TWipo1QQaXFMMXD
-	 xpPT5OJNgI7IF7+wV+BPLGSFCVjQ4Vyb4CjWELjaxOA/OoEAP4MfA7JPzlDsNyyXnkf7L
-	 hy/CDuEB4oYgjJfPRzpcIZPL3QXJ0OuA66MXiO9DS1xgGPeS4JdxonfbFK2tQuTPVRiwN
-	 ppa8wWhelm9C54656qvUYl+839tPzOtCRQ5EVFUNWVi5yWKKEVsoutaUXG7UfhY4lQg==
+	t=1797352448;
+	b=B0v5RHzOYX8dDGAtneQGpXytjZraNz20Uk0cWwWGanXsBBC+jf1LHbbhRe1S9+4rWGCU
+	 /t1hECvg3l2eddR36DB59d1gpJh8CS/SJIykPH/NYjbtJmcLu9OwhGEkMrQOZai+4lN2S
+	 Qg5XIe9ME6CfV24tT/TL3Ks98D4N/8OZ1gEvnHZ/nfG1HASFUgeDYzHyi94i0zhvnlyQj
+	 9Wklssj/DXmCr/TcS9NDSKrtgZ3EajNHHLZegKtts2uUWDID7t9zaVYFOdXjukZPSQalk
+	 +LU6NmYUHHFIpwZim5UlcPepS+Nhrn91dQrBn4x4hhkw+FzHAFNtFjwsSD6jsG+4TxQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352433;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=W/7+coRTezPuwbzmXAoliMqwm8woOgg5J1TBbhkLSPM=;
-	b=S/HIFbxVHhYArgRgf6bOYvX3iHnObDyitukYJquvCwbL23uoyK9KdYKlWEkXlEHJlp1R
-	 A5CBWlvqpDxvA8AY2TIwu6vMCgfi7X2WBv/R0bSA/zlD5Svk8bU7dolDOKMeCFAo298SS
-	 XH2R38qWDcPgxF2C/3n1v166cjQYAJMtaTnG5eIUXPMHz5kscTcGDHAYVGTbVtTeT42P/
-	 EYg3uduXJygomc6Da+f9EhyVHv3HFPtHWa5kV5VaX7pgRJVXmesoCzdkziO3qHsb2XYGk
-	 23/Htr0VrTkT2Vy/CyM9QlmPOdk9/KdeFfK2mvMZ1sQWGvUSf2eXDLli602tedsJW4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352448;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=0hTqIwYb0szt7nEkiRT5jGGlFYn23HNskbScPBZrXOU=;
+	b=4LwryaKfRajRF+QurOxxd+lJSduy80NsoLuen6MpNXmyNr3SYx5LZnAgJ55H2MsKZR/w
+	 uJSEly62QXZakxxL2UyRaTNaCpz9txUYkIooyQ6UMpNGpLcu0/YHO+yoRPr0C2V39Dz5w
+	 vNnPRkujoSCVUmz7czQq3dLdKuJgk8XlaXcFZhqx7G2JjjcLr2OakkAcxwiiGIMd5gzrZ
+	 wTGg0qss1W3UbI49S+SItRHtXCp4W75rnZtuvWvvlVrU6NJIF/0t3NSEnfzoUnvSn04Nv
+	 Fjv8gUpxdR/l4Ya87rBlny0w4HMq1ITtCBW48en3tmVEJVewkYCAyjhwkvGb+CqO8eQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Xq9Om1rE;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.84.22
-Received: from DB3PR0202CU003.outbound.protection.outlook.com (mail-northeuropeazon11010022.outbound.protection.outlook.com [52.101.84.22])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G+eMjNkr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.182
+Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9F4DE606A31D;
-	Tue, 15 Dec 2026 16:33:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9F4DE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5F33606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:34:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A5F33606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=Xq9Om1rE
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dT3wfcp5pX0ns4rmlapdHewCZ8kJOWaajp51d+PYTfDNMYOivry0Sbxq0+XJMx2BWHZYm7SmEH9Dm8xfiR2V+tpBO/kA/lXraYktKnLomWwM0/8GBeqRUIpxDimj/hv1QVPOe9T6D20e3JRyo4BNzxQrb5MaBxyBcuyreGNGHWLVcOORhqdwDtXHQPgnZP4vBMYUxFuVhSA2HQ5vKcwTBTC142LvZZrXHuFvIhTwnb429c7yIFuCpp3FMT9OlwkFHkrBj+xhEQDIlvTMQQhCWWHJt0kgU8q7rPKHar1cTW4Jgy9uw/PEkrOVgrSxMEV9/m4yGDVWvQpFETq5PVmYhw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=W/7+coRTezPuwbzmXAoliMqwm8woOgg5J1TBbhkLSPM=;
- b=q1L733DInzJ0FldhzbAcMaVDHgRAghUgvl5VIQhB1sE3cCxiDhGQwjxkQpRH4g2RQYX2yQs86Ou17yl+0KybI3s75TEKZ2aRLb+nZKElVRuDk63N1Uym0+eLA83ig7VX4/AqyhTw9iIjsgPXOGm1+nUlZQpzj6l67eMlup87PQwAY7kvi6yi/jNSE+9Q7VBdxq+HcPsGuvq8GynTmZ41f5lzZxx5CeoRQDcUgG+SNmv9VAUcmGbMIFsoNw8dIfih/8r/sD6GqaooHzSfvWrLNdIa8GUgOCo/0eMYpEaDminw9H5tDFiOBnkQgH3YVQ2p/6n4QwvM7UV7I05eUGK/Rw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=W/7+coRTezPuwbzmXAoliMqwm8woOgg5J1TBbhkLSPM=;
- b=Xq9Om1rEbmdKXKqfPYnDgdrI/qXnEME1pJ2OQ9JBl96coAYuj5zqA6qOGZSUxqnNbEL0yPblcubiEg96s3fKEuIag9tCR1X9MrERoQJIHeFfhrdCITs6h2a13fEnhCFaGIQCbJxoI3WKy0lL2p56AmZf0iVwtNm5/iCYxEtVraThNKZQQ7YA56KYPsPYtlQUSAOwtvCTIwVKvfhctUwUyhYNysnRvLbx8BTGzfB/2tfYsW6JBLHxvkwsp7bZx4wyjA4S1CQHJeKh2y+WhOkdp5OnBSub6KSWInAJR3Ks44eK/u9a/HyxKPcafMJ7pWuA/dEFKPWT0l/RiBiDWmp7dw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by MA9PR04MB492009.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 16:33:50 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 16:33:49 +0000
-Date: Tue, 15 Dec 2026 11:33:40 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Wei Huang <wei.huang2@amd.com>
-Cc: dmaengine@vger.kernel.org, vkoul@kernel.org, Frank.Li@kernel.org,
-	shuah@kernel.org, nathan.lynch@amd.com, mario.limonciello@amd.com,
-	Stephen.Bates@amd.com, tycho@kernel.org,
-	suravee.suthikulpanit@amd.com, rientjes@google.com,
-	John.Kariuki@amd.com, jic23@kernel.org, weixugc@google.com,
-	bhelgaas@google.com, Shyam.Iyer@dell.com,
-	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org,
-	linux-pci@vger.kernel.org
-Subject: Re: [PATCH v1 03/44] dmaengine: sdxi: define SDXI hardware layouts
-Message-ID: <ayFr5LX6WGPd-DlD@lizhi-Precision-Tower-5810>
-References: <20261119202321.1734355-1-wei.huang2@amd.com>
- <20261119202321.1734355-4-wei.huang2@amd.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261119202321.1734355-4-wei.huang2@amd.com>
-X-ClientProxiedBy: PH2PEPF00003852.namprd17.prod.outlook.com
- (2603:10b6:518:1::77) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=G+eMjNkr
+Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f066274caeso6758265ad.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:34:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797352447; cv=none;
+        d=google.com; s=arc-20260327;
+        b=DJZaFt30CWVVi8JTCyK8olZq02oJU36ZuTQR5e1fgznz6Wql9OevFsbNi2qM+0YQ/c
+         tO+hGGl4KBYNYSqQvHCvfTtQ62Ly/xIDgg+xecM1NvC2mYwgx/h0zZ8AAQ6kPaRspm6q
+         QmSDysDjDYyB0un8sd4YMM0W9Xt/iCZT1YjvTCfPTCdi5zSHmJ+Nhm8xQQZoR10JMWHr
+         q4m7wGOJJ8EUvChA+LGFI3HbN6RDa1v1JgpKOJzOQkKDG6Hp66doBCe+WLxK1eCeHF0r
+         6zPKV20u48o5hImfDZFHjIhwTd0enPaBu+2v0SsSF/T4k9O7B3N/7EHJfPv4eN8nbxJe
+         NznQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=0hTqIwYb0szt7nEkiRT5jGGlFYn23HNskbScPBZrXOU=;
+        fh=Mig+BvgFIwhX7Hkof36DW4/mNqyO1hfX8udPHs9EQFA=;
+        b=onGA41ZjKvGFUP7RTt2tKSJSbGIp2dk8cBgZ4xQlPwPOgtXfAdjAKhX4MI29gXQyTA
+         Z19uslLTZmUVpRdAmosDOqZEm696As+YhlRQJJ6sEqx0CFi51/HuIFuzdBdp535cDv9X
+         EA9KXIvfIGd7jIoIN6BJV1PT2FNzC+qcAbgcplfeY7jccT3eeCkKz2ADsnTGkD/PnNvx
+         cyyfT9O7WYgnSP1p6oF0HYYGKTz+U++WGsyK6YRs3Wy7ruBaq0CH4dl28DvzkhlNqgmo
+         mNw65QGNH7hiFHdtAfcGP7v+Ohrr1GEtuIdWlCZd0WgZlvqeEdugva0dNBX3dM1/t3nd
+         YGHg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797352447; x=1797957247; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0hTqIwYb0szt7nEkiRT5jGGlFYn23HNskbScPBZrXOU=;
+        b=G+eMjNkrnyAZ0ra1Vgm3PdmlZ19yrs8/6LOjyrWp2nif29Gtbz5S1l5NEERyqbEbsK
+         PQRYYk96C9St54L2dq8Y7GzX7hrSyeS3q9/NMy1u+5GzhS/6TfP31tZBrDLAzExwVg/H
+         ypPSnmmjlCSFAuCSea7cR50WgKtU/nD13LKLr69rE0iD+YgeugH8VZgYeKsUe3L/Xae5
+         Xxgez1xre/nI5WZMG20exTBhGfBU1pWC6YXjFMf48nDb5QX60zodSPvETuA6mD+lZm11
+         obf+LGcOAT1b7/1atAX5TfKivVKXDOmnYhTtrc2x7vgMSJfDlZNhN8lB3OqvUuOBv7vJ
+         UTZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797352447; x=1797957247;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0hTqIwYb0szt7nEkiRT5jGGlFYn23HNskbScPBZrXOU=;
+        b=hghNbG2hWISfrhAsJR0U2dEfhtWQQWsluM6SNpGGQWYMo/uRvhEyPXxIps3UDQq0C5
+         Gkx50DRriPcA4c6QQrkiKX4cv6OmGv3pQHnOxNQgDMwlPWLUg/Zmj8fPt6BFTFr4IUNO
+         7SgumOwjFMxZta/ySz2xrs5tSuVKTFcqI9Ifp6L/059W4MRRul8r8BSHPfrzmji2ycOw
+         GcY2jC2L0RPobTc8fzMdYhT5nG0ELvaIuu1eoqdFAYm9fwSZB35vDDEzAo8Zb3DnORR0
+         P+r64FXfo0Z+e5KFNGZuO3uSedyEb549y6bt77gYkXbt5tljsIJrCY+8urRKDLHXgBQB
+         w/AQ==
+X-Forwarded-Encrypted: i=1; AL+hErHB7LUEcmiN3Uke3whpEGfQx3DA7Ew2dWLE6+cmUWBhR+UNSMpzBeZR/2UPlds0Ahi+keyHw27YhvWjgiM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHsMkl45vj/QM6IhMtAwn/PpNw1xM2/+jSuoD3VUt/6YbvbgsJU
+	JY/tkhpiYw3hAE7WE+UFQwdMR41ILYEKXweivvk/ag+gZNL1kb7SUanZCONqqZVSw1FsmrgOwKf
+	EFs6pSdoSZdcFypBpnw7FLHHSGXO108w=
+X-Gm-Gg: AZFdTZd844/12q3EoYe3/uYX1Qo36Oxxcg7ggywz41NtkJdItCgnzEwIhfd8QzOtmMt
+	lkX5TEcoeQHyPOx+7e8j/Cop+JzXDXjjs7ED7iIDV2Y7NdESBolrJ7UES1HTTPmlYH0OAdgtSXA
+	LQJV8m52sXhTfmmDSl5iU+XB/6XAvRHYTek7VO5N0zQKRkXaBMWxJBrKU8F+nMj4oi3h8OC4XA0
+	Kyvwmbb9gDFdcuuk6WLSvhftbsB4LODD5REhrs61vPOpGv2dqrT+Cki5dIykx/eQHXITgwCXp/e
+	VuG4Vhes8ORpi1YALFIH/khOFuYKPT/rDzMRUOwMjZwCnImdVRAQSpISzDtN4OvtGbP4bcwmdFj
+	K0UkQueBLatGK2YeXXFUd2Z5t2QW7X56lZIl4BZQm/+IRVpc1C3UZ
+X-Received: by 2002:a17:903:378b:b0:2ed:29a5:7828 with SMTP id
+ d9443c01a7336-2f4a92b41demr87325005ad.11.1797352446937; Tue, 15 Dec 2026
+ 08:34:06 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,212 +104,143 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|MA9PR04MB492009:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: a35ec55b-2ff1-4a90-af5c-9091eb716d18
-request-id: 86e34dae-0dc9-4ed0-52ba-08df5ac932d6
-X-MS-Office365-Filtering-Correlation-Id: 86e34dae-0dc9-4ed0-52ba-08df5ac932d6
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|7416014|23010399003|376014|366016|19092799006|18002099003|22082099003|10067099003|261026121527099003|261022075727099003|261021121427099003|261102123227099003|261009223027099003|4143699003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	TMalKUCXtkxWLGawqBMWe1rdGUWzCcPcIoxwjcyVSZB5ri8WU7FXZaEP2sTToZpwEWl93hRdENi3i6iaLyn8goO5OGe+TQkxxz39j6g0BJMVYNQ+lt/hfvoaPP5YavnkiF6UPQ83VSeTfrIpwS/ZPxYSb5X00btKR00m9pvl5AucLOeVWHLyxHuYHfv9dpqZ8BS/hvqhtfAh0LBu51OGEq9OZNhDBpbSBxUv5k48gcoJQW5xitvCw7Asi7cW9wqwafy6L51uJ/5kHPzqub4MiCL55DYOOgBJIHDmBDEcgA+tg4Io2NldKITpsdQJ1OP3rtoHLA7Fe4AjOSsV+y0CedIzRwvtjQq5pK8CSISQ5QlEsNND4WyV+qBIIxN11m1112sbCCfMDoyhwwYW/S780RN9nXQYf/kAKvcKDO1gZCOCvkp4N8YAm2uEAYN2z1lIGeMY92JUqbVCaPEFI8k4Rt1XsU2uHK+ZHXh1pRsFDwGD5ArcwPi7AQFXmzEecKaWvT6TdJznc43cU9vO9UP95FR3u4F4Y1TchzzyeRCeC0Wi0s2jP660qBetmSgl+e3w5Rwlg+GAxPRJK/MjkF7+CpbztXomMMPH95GDB4sKFR2NvqNeVHMW+v+QcmCwTMZ1pVMowiZN4fV9tTVZitQNyPPjsxLyTVfmCvYQWI1Wprc=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(23010399003)(376014)(366016)(19092799006)(18002099003)(22082099003)(10067099003)(261026121527099003)(261022075727099003)(261021121427099003)(261102123227099003)(261009223027099003)(4143699003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?EANnZ0gCZmlBzNHDRNWhwihnaMd0ygZLzxpIUc/PXymLQwzqgqwNgKOR86Jl?=
- =?us-ascii?Q?R8Hh1FQwyViLB85KZ0wq973g0N5LT5duldZf3k9JEi3zHuQL5lvsizd6CY+9?=
- =?us-ascii?Q?0Ze6NugzwozIq4+kU4gFNV13k7E2anP23v3lxUs42lgi2LTIjataOvNFDkci?=
- =?us-ascii?Q?6geytxbhu1ZNlKPkevSm98te8L9KgPLy+9i/4B5Zf1VPlQlWEogdKKxr/bCb?=
- =?us-ascii?Q?5r8SasmcYzSTnH52xyEDRoWuHO9nhT1EuW7w5ybJVEUwwPPNQhbVOHCtxKW2?=
- =?us-ascii?Q?ue7BK8lqgJ7RWi7RrfxNUCuHy0jIBYlJ2n0vnpZ72glFuGpqslneFDdp8nAJ?=
- =?us-ascii?Q?nquCAOm6R+Xp1NskL2UyFBiVSHJMoDCERIUFzWYB2P64ULtat2Lybpa6/xY2?=
- =?us-ascii?Q?TlmW4owrC5Ly/sUuJ6gArePeobgB9AS+wmiBpleskBfWWs6XMngun5g14kh5?=
- =?us-ascii?Q?Cu2g6KQ1Lh/AHAFCjht89C66CpRFbaQF2nhOPih9JiXF9lYb7lvx5R7eaVwC?=
- =?us-ascii?Q?1qr27Stxb0dlvThPmPd2lOTsKQOU6bBTN6SvlpLJchyhfDRE8oR7IsVzamb3?=
- =?us-ascii?Q?/LnKe9vsESxye1ocMZJuLgzThn6nue9BQdMqCELLl9dtPy+GTF0o5UGEzMwv?=
- =?us-ascii?Q?PcnO3gR2oNjryNsXSu8weTZGJUWFp2awFSM7TOEf2qNAa3xdfayxEQxKRKct?=
- =?us-ascii?Q?QcAu0codA/DHMvqQvv5Nqd7JGPiDfy7mJz0Qfr7vqYpM5Djwv8AUgO68Biun?=
- =?us-ascii?Q?20a7TrBQIXW/kOf7hGmwszxxOjNRBSpjEUaUYRwA8crgBCDdrp+aUh/rpU+U?=
- =?us-ascii?Q?S3CQPc0M1X7P2bqu771U6f8gqdygHAeshoLP/8ySBgCgZ0nGcH2d/cfgY9D9?=
- =?us-ascii?Q?rClRUMYe6AkjqMB1IBl+9F/j2vyvhLO0JWIwtXaoUVKc7V1WUZOg8GLFQB25?=
- =?us-ascii?Q?f6g0dbAgLpqrsXZ1HrS6O/ah3J7QIf0q6meXAphpRFI9P4wNGInL+HrMVeK1?=
- =?us-ascii?Q?bc1t4O9Ac7QS0iaofEbESvxHulK7H1z9+VOnALCqx5g7btBYJvk0pBnigavH?=
- =?us-ascii?Q?BINoNFCd6+KF/XM9bnm4fNK6YH5Wx1nZbjUQaTvOjeiYSlORqlfu/rvNovsv?=
- =?us-ascii?Q?hdqjzVpIJGbxEx+Uqc2/84vAiJPL0ndTCRh8bbATc6hfV4tloZKLwVWP4f47?=
- =?us-ascii?Q?Q7F102N5EqTlI2zGO6UgucjKnmbT2EmAqqkXoyCCHEv//hGC5QH5f6Ld0c2l?=
- =?us-ascii?Q?0ii2072PT6306SYr1V6AOfbwtTh+p1Gn5MOBKOp+oKmjzqBOsA+hTu2OPQ93?=
- =?us-ascii?Q?kSZhuZHA1lNSvMNHRlIgEV4omrAYltOjnPUfhZOmEdQts1kcunQg+U5totcl?=
- =?us-ascii?Q?PIoAw1kC88SU46A1IPtVBEcfq59c697HSOGmZfSAoCbN0cteQKp2JhwRu6rf?=
- =?us-ascii?Q?JSUGc0IphknSG6zgLEw7CSubZNhSvo97kCeWqiENZiixjnU2JAI8UNEv9Mk+?=
- =?us-ascii?Q?v5Y7JQxemT2DSWxpJ98mRBrmc0EpluAAak4gqAS1oQ79zI2ahzXujkwYMbVp?=
- =?us-ascii?Q?lwS6SvMchLOpfZYcdG2QNiBdJ2Q1qZtF6ly1O5Xe4R1zK+My/XT+JkTMz2YN?=
- =?us-ascii?Q?TZkTWV48Hx+jeL5QtIFdLDCD+SI6j6kfFg6xn9yuWHNU449abbEmC2hBQ6/X?=
- =?us-ascii?Q?TVueuhGkUkr/Fu5Giia1oea5tCr3rv/ZYfM2ZFyWdonrOMddP8Wl7OprTv1B?=
- =?us-ascii?Q?uXId+f+nY9mUlKJw7qCZe5suYFSW+4zjeqvF9OmlMm1tzw4JIZtn?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 86e34dae-0dc9-4ed0-52ba-08df5ac932d6
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 16:33:49.8873
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: kEOQoV/jEnmnGkaL+jYfQsDBB3Xc+9e/Z7eDl7oc9R7g9FxB8DSSpukocV6rJI8D0wRbsn0mWszw1OHkcEBRdKiQdW30rQl+5oi9JoGTS6Bd8rG1gPw893+XtkhHjVN8
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: MA9PR04MB492009
+References: <20261214143216.238361-1-puranjay@kernel.org> <20261215160228.GI7232@e132581.arm.com>
+ <d1dcd1d6-bb27-411b-b451-724f545d5cde@linaro.org>
+In-Reply-To: <d1dcd1d6-bb27-411b-b451-724f545d5cde@linaro.org>
+From: Puranjay Mohan <puranjay12@gmail.com>
+Date: Tue, 15 Dec 2026 16:33:53 +0000
+X-Gm-Features: Aa3M54r2cuk96o9SIpI9YovTjJfr-lITVlDoowhb5wpYHr2k6VekZ1J5bSsk6YE
+Message-ID: <CANk7y0jf4LsnJuiUMDD8A8P_vyen+Dr4TUq8xZp0PahMHqHh0Q@mail.gmail.com>
+Subject: Re: [PATCH] perf: arm_brbe: Freeze on PMU overflow only when kernel
+ branches are recorded
+To: James Clark <james.clark@linaro.org>
+Cc: Leo Yan <leo.yan@arm.com>, Will Deacon <will@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, Rob Herring <robh@kernel.org>, 
+	Anshuman Khandual <anshuman.khandual@arm.com>, Kunal Pathak <kupathak@meta.com>, 
+	Andrii Nakryiko <andrii@kernel.org>, linux-arm-kernel@lists.infradead.org, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, Nov 19, 2026 at 02:22:39PM -0600, Wei Huang wrote:
-> Add the RKey and error-log entry formats, AKey fields, operation-group
-> masks, and AdminGrp descriptor layouts needed by the native SDXI
-> interface. Preserve the existing type names, alignment, and completion
-> definitions. No functional change is introduced.
+On Tue, Dec 15, 2026 at 4:13=E2=80=AFPM James Clark <james.clark@linaro.org=
+> wrote:
 >
-> Co-developed-by: Nathan Lynch <nathan.lynch@amd.com>
-> Signed-off-by: Nathan Lynch <nathan.lynch@amd.com>
-> Signed-off-by: Wei Huang <wei.huang2@amd.com>
-> ---
+>
+>
+> On 15/12/2026 16:02, Leo Yan wrote:
+> > On Mon, Dec 14, 2026 at 06:32:14AM -0800, Puranjay Mohan wrote:
+> >> BRBCR_ELx.FZP is set for every branch stack event, so the branch recor=
+ds
+> >> stop at the counter overflow, while the sampled IP and callchain are
+> >> taken when the interrupt is taken. Branches in between make the newest
+> >> branch record disagree with the callchain leaf.
+> >
+> >> The freeze keeps the overflow handler's branches out of the records,
+> >> which only matters when EL1/EL2 branches are recorded. With only EL0
+> >> recording enabled, neither the handler's branches nor the exception in=
+to
+> >> it and the return from it are recorded, since exception and exception
+> >> return records are only enabled together with kernel branches.
+> >>
+> >> Set FZP only when the merged BRBCR value, which is shared by all event=
+s
+> >> on the CPU, enables EL1/EL2 recording.
+> >
+> > I agree this improves user-only profiling. The kernel is a prohibited
+> > region for BRBE, and the PMUv3 driver already leaves PMCR_EL0.FZO clear=
+,
+> > so counting can continue after overflow. Leaving FZP clear as well lets
+> > BRBE record branches up to IRQ entry from EL0, consistent with the
+> > sampled IP and the FP callchain.
+> >
+>
+> Aren't there use cases where you do want it to stop exactly when the
+> overflow happens though? I thought the whole point of FZP was that there
+> was less skid, unlike taking the IP from the interrupt handler.
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Right, with FZP the branch records stop at the overflow, so the branch
+stack has less skid than the IP. But the IP and the callchain are still
+taken at the interrupt, so the sample describes two different points,
+which is what llvm-profgen rejects.
 
->  drivers/dma/sdxi/hw.h | 80 +++++++++++++++++++++++++++++++++++++++++++
->  1 file changed, 80 insertions(+)
 >
-> diff --git a/drivers/dma/sdxi/hw.h b/drivers/dma/sdxi/hw.h
-> index 71579eb3ac26..6f294f9b6637 100644
-> --- a/drivers/dma/sdxi/hw.h
-> +++ b/drivers/dma/sdxi/hw.h
-> @@ -45,6 +45,13 @@ struct sdxi_cxt_L1_ent {
->  #define SDXI_CXT_L1_ENT_PASID          GENMASK(19, 0)
->  #define SDXI_CXT_L1_ENT_MAX_BUFFER     GENMASK(23, 20)
->  	__le32 opb_000_enb;
-> +#define SDXI_OPB_000_ADMIN             BIT(2)
-> +#define SDXI_OPB_000_ATOMIC_FULL       BIT(3)
-> +#define SDXI_OPB_000_INTR              BIT(4)
-> +#define SDXI_OPB_000_ATOMIC_MIN        BIT(5)
-> +#define SDXI_OPB_000_ATOMIC            (SDXI_OPB_000_ATOMIC_FULL | \
-> +					SDXI_OPB_000_ATOMIC_MIN)
-> +#define SDXI_OPB_000_DISC_MASK         GENMASK(31, 6)
->  	__u8 rsvd_0[8];
->  } __packed __aligned(32);
->  static_assert(sizeof(struct sdxi_cxt_L1_ent) == 32);
-> @@ -100,9 +107,14 @@ struct sdxi_akey_ent {
->  	__le16 intr_num;
->  #define SDXI_AKEY_ENT_VL BIT(0)
->  #define SDXI_AKEY_ENT_IV BIT(1)
-> +#define SDXI_AKEY_ENT_PV BIT(2)
-> +#define SDXI_AKEY_ENT_STE BIT(3)
->  #define SDXI_AKEY_ENT_INTR_NUM GENMASK(14, 4)
->  	__le16 tgt_sfunc;
->  	__le32 pasid;
-> +#define SDXI_AKEY_ENT_PASID GENMASK(19, 0)
-> +#define SDXI_AKEY_ENT_PR    BIT(29)
-> +#define SDXI_AKEY_ENT_PH    GENMASK(31, 30)
->  	__le16 stag;
->  	__u8   rsvd_0[2];
->  	__le16 rkey;
-> @@ -110,6 +122,37 @@ struct sdxi_akey_ent {
->  } __packed __aligned(16);
->  static_assert(sizeof(struct sdxi_akey_ent) == 16);
+> I'm not sure if we can remove this unconditionally. It also makes the
+> results inconsistent because sometimes its set if someone else is
+> running a kernel event, and sometimes not, but with no transparency
+> about which version you are getting.
 >
-> +/* SDXI 1.0 Table 3-8: RKey Table Entry (RKEY_ENT) */
-> +struct sdxi_rkey_ent {
-> +	__le16 intr_num;
-> +#define SDXI_RKEY_ENT_VL BIT(0)
-> +#define SDXI_RKEY_ENT_IV BIT(1)
-> +#define SDXI_RKEY_ENT_PV BIT(2)
-> +#define SDXI_RKEY_ENT_STE BIT(3)
-> +#define SDXI_RKEY_ENT_INTR_NUM GENMASK(14, 4)
-> +	__le16 req_sfunc;
-> +	__le32 pasid;
-> +#define SDXI_RKEY_ENT_PASID GENMASK(19, 0)
-> +#define SDXI_RKEY_ENT_PR    BIT(29)
-> +#define SDXI_RKEY_ENT_PH    GENMASK(31, 30)
-> +	__le16 stag;
-> +	__u8 rsvd_0[6];
-> +} __packed __aligned(16);
-> +static_assert(sizeof(struct sdxi_rkey_ent) == 16);
-> +
-> +/* SDXI 1.0 Table 3-9: Error Log Header Entry (ERRLOG_HD_ENT) */
-> +struct sdxi_errlog_hd_ent {
-> +	__le32 opcode;
-> +	__le16 misc0;
-> +	__le16 cxt_num;
-> +	__le64 dsc_index;
-> +	__u8 rsvd_0[28];
-> +	__le16 err_class;
-> +	__u8 rsvd_1[2];
-> +	__le32 vendor[4];
-> +} __packed __aligned(64);
-> +static_assert(sizeof(struct sdxi_errlog_hd_ent) == 64);
-> +
->  /* SDXI 1.0 Table 6-4: CST_BLK (Completion Status Block) */
->  struct sdxi_cst_blk {
->  	__le64 signal;
-> @@ -141,7 +184,9 @@ struct sdxi_desc {
->  #define SDXI_DSC_VL  BIT(0)
->  #define SDXI_DSC_SE  BIT(1)
->  #define SDXI_DSC_FE  BIT(2)
-> +#define SDXI_DSC_CH  BIT(3)
->  #define SDXI_DSC_CSR BIT(4)
-> +#define SDXI_DSC_RB  BIT(5)
->  #define SDXI_DSC_SUBTYPE GENMASK(15, 8)
->  #define SDXI_DSC_TYPE    GENMASK(26, 16)
+> Should we not have some kind of opt in option, which then causes other
+> incompatible events to be rejected?
 >
-> @@ -227,6 +272,38 @@ struct sdxi_desc {
->  /* For use with sync.cflags */
->  #define SDXI_DSC_SYNC_FLT GENMASK(2, 0)
+
+That makes sense. Intel has something similar: it clears
+FREEZE_LBRS_ON_PMI in call-stack mode (to avoid LBR_TOS corruption
+rather than for consistency), and events with different LBR filters
+can't be scheduled together.
+
+For v2 I can add an opt-in format bit that leaves FZP clear. Asking for
+it together with kernel branches would fail at event init, since the
+handler's own branches would then be recorded. An event with the bit
+would not be scheduled together with branch events without it, the same
+way as differing LBR filters on Intel, and a group mixing the two
+would be rejected at open. Without the bit nothing changes. Does that
+sound right?
+
+> >> With FZP clear, BRBE is no longer
+> >> already paused when the interrupt handler calls brbe_disable(), but th=
+e
+> >> ISB in the PMCR write that follows it still orders the pause before th=
+e
+> >> records are read, so only the comment needs updating.
+> >>
+> >> On a Neoverse V3AE system, with system-wide perf record -e br_retired:=
+u
+> >> -j any,u --call-graph fp, llvm-profgen rejects 76% of the samples as
+> >> bogus traces with the freeze, and none without it.
+> >
+> > A side topic, could llvm-profgen also check the callers if the leaf
+> > doesn't match? This might help with kernel profiling, where FZP
+> > stays set.
+
+I think walking the callers would recover the samples where the program
+made calls after the overflow, but not the ones where it returned from
+the function the branch stack ends in. Kunal can say more about the
+llvm-profgen side.
+
+> >
+> >> Suggested-by: Kunal Pathak <kupathak@meta.com>
+> >> Signed-off-by: Puranjay Mohan <puranjay@kernel.org>
+> >
+> > Seems it is good to add a Fixed tag, as Sashiko suggested.
+> >
+> >> @@ -511,6 +511,10 @@ void brbe_enable(const struct arm_pmu *arm_pmu)
+> >>              }
+> >>      }
+> >>
+> >> +    /* Freeze only if the overflow handler's branches can be recorded=
+ */
+> >> +    if (brbcr & BRBCR_ELx_ExBRE)
+> >> +            brbcr |=3D BRBCR_ELx_FZP;
+> >
+> > Could we spell out why leave FZP clear for EL0-only recording?
+> >
+> >          /*
+> >           * Set FZP when recording kernel branches to keep the overflow
+> >           * handler's branches out of the buffer.
+> >           *
+> >           * For userspace only recording, leave FZP clear. The kernel i=
+s
+> >           * a prohibited region for BRBE, so recording stops on IRQ ent=
+ry
+> >           * from EL0. This keeps the branch history consistent with the
+> >           * sampled IP.
 >
-> +		/* SDXI 1.0 Table 6-19: DSC_AKEY_UPD Descriptor Format */
-> +		define_sdxi_dsc(sdxi_dsc_akey_upd, akey_upd,
-> +				__u8 rsvd_0;
-> +				__u8 vflags;
-> +				__le16 vf_num;
-> +				__le16 cxt_start;
-> +				__le16 cxt_end;
-> +				__le16 akey_start;
-> +				__le16 akey_end;
-> +				__u8 rsvd_1[40];
-> +		);
-> +
-> +		/* SDXI 1.0 Table 6-23: DSC_RKEY_UPD Descriptor Format */
-> +		define_sdxi_dsc(sdxi_dsc_rkey_upd, rkey_upd,
-> +				__u8 rsvd_0;
-> +				__u8 vflags;
-> +				__le16 vf_num;
-> +				__u8 rsvd_1[4];
-> +				__le16 rkey_start;
-> +				__le16 rkey_end;
-> +				__u8 rsvd_2[40];
-> +		);
-> +
-> +		/* SDXI 1.1 Table 6-27: DSC_DISC Descriptor Format */
-> +		define_sdxi_dsc(sdxi_dsc_disc, disc,
-> +				__le16 index_start;
-> +				__le16 index_end;
-> +				__u8 rsvd_0[8];
-> +				__le64 addr;
-> +				__u8 rsvd_1[32];
-> +		);
-> +
->  #undef define_sdxi_dsc
->  	};
->  } __packed __aligned(64);
-> @@ -249,9 +326,12 @@ enum sdxi_dsc_subtype {
+> I think this doesn't get to the end conclusion:
 >
->  	/* Administrative */
->  	SDXI_DSC_OP_SUBTYPE_CXT_UPD      = 0x01,
-> +	SDXI_DSC_OP_SUBTYPE_AKEY_UPD     = 0x02,
->  	SDXI_DSC_OP_SUBTYPE_CXT_START_NM = 0x03,
->  	SDXI_DSC_OP_SUBTYPE_CXT_STOP     = 0x04,
->  	SDXI_DSC_OP_SUBTYPE_SYNC         = 0x06,
-> +	SDXI_DSC_OP_SUBTYPE_RKEY_UPD     = 0x07,
-> +	SDXI_DSC_OP_SUBTYPE_DISC         = 0x09,
->  };
+> "... consistent with the sampled IP, which is taken later when the
+> interrupt is handled, not when the overflow happened".
 >
->  #endif /* DMA_SDXI_HW_H */
-> --
-> 2.56.1
->
+
+Will do in v2. The comment will tie FZP being clear to the new bit and
+include the point that the IP is taken later, when the interrupt is
+handled.
