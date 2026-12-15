@@ -1,119 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341913;
-	b=rRAbRsxqwyrR31EGia+LeKorWvwousP6wYobFGLonnSS3XHKEe5PwwAP0TDas8za7ATb
-	 BqmfqQ13LTdTuAoHT67kNz6akju+dlbCHtuE9xvAtV/Zqs8Pr8eSuZBjK4u3gWqLYHNne
-	 3bH08WchMqz8mITVzCS6xUKejpQbYcQHjFPagFl/vUNzlt8Xb4GkzWQZDgL9TFKR+1E9P
-	 X7CGY+I/eRr6Wn/EcbTGps483ksjjYDnPR1ucYgasdEXNjUfpIiMEsIUFE/upjSCOGZ6w
-	 rO5HU0KSKkCUSpNXswIRoVafnBMbxNmFXrlOtPObRsqVLlgZD5bWSxII0jDm+3FBFoQ==
+	t=1797341921;
+	b=pDrV+9XT493Bzze8UsZdmN+TLZcAxJDvPe/M//SzIMfqWpLRUc3P2voUJ/bQpuNIC4Mu
+	 AzlJim6wT6nkkcXJn7uOPU22jNJdCNlsm24WtiTcAgM8PuFpCZjER697Xxw44RHDQY3fH
+	 /tJXgD+cvGfWiTOEQSfF3HcnkIRKIpRerhTAO4Catp/iYgeMPQ3aqz90dVbC1wZgbrbsR
+	 AKVHQOe7XAAZ4jud4gue3JwyYA8IxsUu3lD0HirgIWMDrMm3UjS7PuDIrv+31qHHqxGWK
+	 gjtRqvsznB/a2y0YJIh5GPjvB75jkhNvxw4yPhNvRSHI9UjgYu6zD8aNsQ7sE8swjzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341913;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=HAkSY02S4oxXRffTqbyZJluRa8AzTWYAYjGxGCNzn64=;
-	b=DUDrk9UkSrgPbqSQwGFL1e4hw6QwvndEoxbfN117HN5bNLFGN6rNxSG6eTN/EBLwjry2
-	 EcMwMXByEGfAb7SFseb/wcPPeC4rf7nqOc9QhhecTXwXiNhJQ252yGCUFQvyUFIJItjhL
-	 iwNqtHI+rz2+Kc2KG63c0kjaSJJNDw4eWR3X7JZEs+3Y0W7+REfVM1iQeXc+SlI/cLtg0
-	 eK7dWfX1YnNLB9e1wzcBiFChSyysQLIZGot+1yV/7j3uyfD8rP9EaUsxSFi41osd6TwLo
-	 QN/WcwkN3j9DmDoqCfQd+jwY0Hb39pF5rih0pOPAhZKN/bVS7mx9Sz8bApFWUI2TmwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341921;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=P64k04pS8drvdhT4Ytrdj4pz8vyOZQXxlkroFtHlWRc=;
+	b=bCyViJj/Rcy7GKr7pozgq7o+WcL0z5jSe6fbUazOues6LQTW7QCsA0q4o7Urx2HMMOoF
+	 nYNI4cZqcBgQZjEk8USJBSlv+nCSfOuP8Bp0VA0yuNNZzP6sH9IGBrAIOW3B1R7zgqlYO
+	 EpMjUPSGBAtVWEXFgwczLBmzmQqoLWUT7iDhayoAprS7ZFPyHup7TsLimF8atnU1oy2QG
+	 pdugoOJs8FJ3omsiNkOhQJ52SRF5fSkDHXEuGwBX1qqpDcSBF30NTdjgyE7y6ZdfjYlN0
+	 +yeyybPPyWF1ALNMwGro6NwrBmnGdMoSuJaTrpTsoUJAsI/4sVIci50kYKYBsQfy3OQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HjE3p27Z;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Q30AFxa8;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A9188606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:38:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A9188606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=pFUT0kgr;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6DA56606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:38:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DA56606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=HjE3p27Z;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Q30AFxa8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797341911;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=HAkSY02S4oxXRffTqbyZJluRa8AzTWYAYjGxGCNzn64=;
-	b=HjE3p27ZJyG1Du/C5Jpx7YX/N5lpX6hIIauGwUnYz1tp78RDg+LNErSEPF5+/YT20ydDZy
-	ZI4iKYuy9WtJEy18Yf/X86QG7NHuBUjrzcrOUGRLTODh0Ct+Z7exRhyDthGOuzuzJG/nSc
-	SbmNlSqgP5Cp0zYps6Rmk5/hIUPsc/k=
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com
- [209.85.219.71]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-163-PsdGTMTgNN6gccSP-ayuoA-1; Tue, 15 Dec 2026 13:38:29 +0000
-X-MC-Unique: PsdGTMTgNN6gccSP-ayuoA-1
-X-Mimecast-MFC-AGG-ID: PsdGTMTgNN6gccSP-ayuoA_1797341909
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-9242a5e4479so6398976d6.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:38:29 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797341909; x=1797946709; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HAkSY02S4oxXRffTqbyZJluRa8AzTWYAYjGxGCNzn64=;
-        b=Q30AFxa8TFWkEFq+VAMP2qkb+86g7rQH9ije6TMBHiHbkA2LTPZxTpPwxwzM2vFy93
-         oXr00cp95lEXEvj0T+IBNwjcXY+deCdf2mzTtDrwrl9gPIvdgfM79KOCkj8Q2UG/VHfY
-         QxAOYwKu4+4eLlwFm8U3F3udCGu6FaeE89QdFgCel+qUOr4ZD3o1fh87uRWmuXEynecy
-         te3sbKruL0j5mwNxe5P3hpNoh6cvyIxxXU9X48LdrDalUQMlMhMjXEUer49qBrVEvruQ
-         HKAW8/ptP/43CFDWRvtooVCUUaffSHtBJuXyQKsQhIDRfxlLEDk1KlmRmFS+HtY5oQEp
-         6Cdg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797341909; x=1797946709;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HAkSY02S4oxXRffTqbyZJluRa8AzTWYAYjGxGCNzn64=;
-        b=Xn/+j9/UYpT7j/erwSG0iyWnAGpc66TcA0EBSf9jFpq5UVSrbsAMSM9X+/cCfrK58a
-         bdRc6w8fqDBxEx6fWknPLJtk3p84Rzf0VEEGPjfShBydOb8+MBLguIEUYnWHDXhWO05P
-         JZmZtFWNvkneCDkQ8a7I2f/NS2fgKi1CL7rAm32kpco3zj50jx3uAoJRL0DK7ATcL7De
-         jC8QfoVTKMU7Rfzym+oeWRitVN+mn2cJa86AJh2Mt5lIu3rxDk4Tno7OcLVziKJQVBTR
-         jv3xHIgyK+wAwONQzlKYtJQngFMz2ob9sM2bHCvfKKtMdtfTx6RVo0uLhD21BSCAYk5l
-         FmUw==
-X-Forwarded-Encrypted: i=1; AL+hErHrldSd2t4CHcXf0GZxkZUoutTNvTwYPj7MFIOKq++wQBFcquP17CQXVhyTw5BET9m+v9asR81Zduf7h8U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFkl9gLT37D7GF9HZgbasGH9zdPoXzlqWpTSVyXzLZKQU/v3uVk
-	lQP84oJlXqHuy+KPbrIFnoklqHLkZ2YEKstc27a2jNRSXbQAVhHAF/7sXQflNJBs6SsDUGKy1Hn
-	XfLYt8Mk3ym2Rk4wvI45uBvWj1nClWvOJMXSIR8OTZd/aTAk8pHM2fYDFQDXuZ9ZolA==
-X-Gm-Gg: AZFdTZcdvs6+WjdXU6paVQq9qnOq6Y/9RRouXNv8SI0kKrShWdeg2CZyIBXqWca8a9+
-	2mINetIxPdXsWnU+CfS49IkVo0DjLBpFNQDCg7bqa+JtVqwsX//9IRDGOYIInHGiasT+RrRDPJD
-	6UOVphuQNQ7qk1pQTMuiumfSskEevlMDE1dU/opI5zLejCZjQs+yLfWAb/TvqNnzdUTPMTdd1+o
-	f8DLGbo2nredsnEnkSzCa0s3g9hq7S2KY12VXYxOQXBpuql6LwteHjumoymxD7cVU1fpmSFfCQa
-	pPAWrgT94v64xa+1H+4R9k5DzdhND7QJ8sC5GHXAA98v+nNIcPzj5G8ewmbYLj3TGcU6gcgmcYN
-	U8m0JVpVDkbOdIi0GW9ioZfXi19HEON90/EqPmAEpihKn+RzxJa+ASx6bvQUam4XvftEnRhOIgR
-	PjyuON5tcgarFtHpM9qb095T/5O2MTnTV2gB/2I6NDsaT2HBQsQXFwkuO/Qbdkd1VBu9NbMf+Qo
-	MnAk4ZMOGd7912LeH1VpKzaA59cHtcSE9Jw1lBaDZ7uVd3Qmdys
-X-Received: by 2002:ac8:5a4c:0:b0:55c:6934:bfd0 with SMTP id d75a77b69052e-55eab59c507mr144377531cf.43.1797341908913;
-        Tue, 15 Dec 2026 05:38:28 -0800 (PST)
-X-Received: by 2002:ac8:5a4c:0:b0:55c:6934:bfd0 with SMTP id d75a77b69052e-55eab59c507mr144377091cf.43.1797341908355;
-        Tue, 15 Dec 2026 05:38:28 -0800 (PST)
-Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-56032f6bf1fsm12027201cf.0.2026.12.15.05.38.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 05:38:28 -0800 (PST)
-From: Alex Markuze <amarkuze@redhat.com>
-To: Zijie Zhao <zzjas98@gmail.com>
-Cc: Ilya Dryomov <idryomov@gmail.com>,
-	Dongsheng Yang <dongsheng.yang@linux.dev>,
-	Jens Axboe <axboe@kernel.dk>,
-	Jason Dillaman <dillaman@redhat.com>,
-	ceph-devel@vger.kernel.org,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] rbd: validate striping parameters read from the image header
-Date: Tue, 15 Dec 2026 13:38:25 +0000
-Message-Id: <20261215133825.3656398-1-amarkuze@redhat.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <20261210-kbug-l2494-v1-1-50785e0361ce@gmail.com>
-References: <20261210-kbug-l2494-v1-1-50785e0361ce@gmail.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=pFUT0kgr
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AAB381476
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:38:37 -0800 (PST)
+Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 299CD3F632
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:38:40 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797341920; bh=kzqA2Jm+Xk8bCbAHTeMhzfIpnwVCdCJHhAiHnSNNND0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=pFUT0kgrDmlqFWqcb9GbJu6HhNPidLuckz24Mjr5EE3PomIQgD6v57V/1r2A2tmi8
+	 iK6Z2vIx4xNjYkpiOA8AOPFJVz1PGSPBX0F9bxc0Bju41cOcN3BggMlVBXS7vPVgrK
+	 9cShgJkjz/3/OpSGapFClZ7TicDoWtUHtDPfGyyA=
+Date: Tue, 15 Dec 2026 13:38:30 +0000
+From: Liviu Dudau <liviu.dudau@arm.com>
+To: Boris Brezillon <boris.brezillon@collabora.com>
+Cc: Steven Price <steven.price@arm.com>, Akash Goel <akash.goel@arm.com>,
+	Karunika Choo <karunika.choo@arm.com>,
+	Lukas Zapolskas <lukas.zapolskas@arm.com>,
+	Chris Diamand <chris.diamand@arm.com>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Laura Nao <laura.nao@collabora.com>,
+	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] drm/panthor: Ignore FAULT_ADDRESS on SHAREABILITY and
+ CACHEABILITY faults.
+Message-ID: <ayFC1hTIvK95FsR4@e142607>
+References: <20261211174144.259762-1-liviu.dudau@arm.com>
+ <20261214100118.5c33295d@fedora-25.home>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,14 +67,115 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261214100118.5c33295d@fedora-25.home>
 
-Hi Zijie,
+On Mon, Dec 14, 2026 at 10:01:18AM +0100, Boris Brezillon wrote:
+> Hi Liviu,
+> 
+> On Fri, 11 Dec 2026 17:41:44 +0000
+> Liviu Dudau <liviu.dudau@arm.com> wrote:
+> 
+> > On GPUs before v15 the FAULT_ADDRESS information reported when
+> > a SHAREABILITY or CACHEABILITY fault occurs is corrupted and
+> > should not be trusted. Zero the value before printing it.
+> > 
+> > Related to CVE-2025-14818.
+> 
+> Here it says the physical address is disclosed, and the spec seems to
+> confirm that, so it's not really a corruption, more something we don't
+> want to expose through kernel logs.
+> 
+> > 
+> > Signed-off-by: Liviu Dudau <liviu.dudau@arm.com>
+> 
+> We should probably have a Fixes tag here.
+> 
+> > ---
+> >  drivers/gpu/drm/panthor/panthor_gpu.c | 10 +++++++++-
+> >  1 file changed, 9 insertions(+), 1 deletion(-)
+> > 
+> > diff --git a/drivers/gpu/drm/panthor/panthor_gpu.c b/drivers/gpu/drm/panthor/panthor_gpu.c
+> > index d5666264c1fe6..7bc272c1b211e 100644
+> > --- a/drivers/gpu/drm/panthor/panthor_gpu.c
+> > +++ b/drivers/gpu/drm/panthor/panthor_gpu.c
+> > @@ -104,9 +104,17 @@ static void panthor_gpu_irq_handler(struct panthor_irq *pirq, u32 status)
+> >  	if (status & GPU_IRQ_FAULT) {
+> >  		u32 fault_status = gpu_read(gpu->iomem, GPU_FAULT_STATUS);
+> >  		u64 address = gpu_read64(gpu->iomem, GPU_FAULT_ADDR);
+> > +		u32 exception_type = fault_status & 0xFF;
+> >  
+> > +		/*
+> > +		 * For GPU_SHAREABILITY_FAULT and GPU_CACHEABILITY_FAULT
+> > +		 * address data is corrupted and cannot be trusted
+> 
+> It's not so much that they are corrupted, the problem is that this register
+> reflects a physical address instead of a virtual address.
+> 
+> > +		 */
+> > +		if (exception_type == DRM_PANTHOR_EXCEPTION_GPU_SHAREABILITY_FAULT ||
+> > +		    exception_type == DRM_PANTHOR_EXCEPTION_GPU_CACHEABILITY_FAULT)
+> 
+> Hm, it seems that GPU_BUS_FAULT and SYSTEM_SHAREABILITY_FAULT are also
+> exposing a physical addresses. I'd rather make this an opt-in so we don't
+> have more of these "physical address exposed by mistake" situations:
+> 
+> 		u64 va = 0;
+> 
+> 		...
+> 
+> 		switch (exception_type) {
+> 		case TRANSLATION_FAULT_0..TRANSLATION_FAULT_4:
+> 		case PERMISSION_FAULT_0..PERMISSION_FAULT_3:
+> 		case ACCESS_FLAG_0..ACCESS_FLAG_3:
+> 		case ADDRESS_SIZE_FAULT_IN:
+> 		case ADDRESS_SIZE_FAULT_OUT0..ADDRESS_SIZE_FAULT_OUT3:
+> 		case MEMORY_ATTRIBUTE_FAULT_0..MEMORY_ATTRIBUTE_FAULT_3:
 
-Checking the stripe unit and count before narrowing them to u32 makes
-sense. This also preserves the default layout when either value is zero.
+BTW, the values that you've listed here are actually only valid for MMU_AS_CONTROL
+and not for GPU_CONTROL and the spec says that the FAULT_ADDRESS is a VA for them.
 
-Reviewed-by: Alex Markuze <amarkuze@redhat.com>
+I am tempted to change the patch into checking that only the relevant exception
+types (BUS_FAULT, GPU_SHAREABILITY, GPU_CACHEABILITY and SYSTEM_SHAREABILITY)
+are handled here and set the address to zero regardless as we don't want to
+expose the physical address to user space.
 
-Thanks,
-Alex
+Best regards,
+Liviu
+
+
+> 			va = gpu_read64(gpu->iomem, GPU_FAULT_ADDR);
+> 			break;
+> 		default:
+> 			break;
+> 		}
+> 
+> 
+> > +			address = 0;
+> 
+> nit: can we add a blank line here.
+> 
+> Regards,
+> 
+> Boris
+> 
+> >  		drm_warn(&ptdev->base, "GPU Fault 0x%08x (%s) at 0x%016llx\n",
+> > -			 fault_status, panthor_exception_name(ptdev, fault_status & 0xFF),
+> > +			 fault_status, panthor_exception_name(ptdev, exception_type),
+> >  			 address);
+> >  	}
+> >  	if (status & GPU_IRQ_PROTM_FAULT)
+> 
+> 
+
+-- 
+====================
+| I would like to |
+| fix the world,  |
+| but they're not |
+| giving me the   |
+ \ source code!  /
+  ---------------
+    ¯\_(ツ)_/¯
