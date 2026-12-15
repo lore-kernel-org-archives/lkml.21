@@ -1,97 +1,89 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.169
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303355;
-	b=5EeGRVAheIF70IBuo7ywrN1I+0cLoEu9emY28D0nKSt/z/JyGysEhIaCq9XcrkKIFw7Q
-	 xuuzgr2PqSimRZVu0EVCuUZEjsJtwKngCveIHu7m4Hd0KMIwqvLABA2Wp6s1r7rlAWsJH
-	 eVB0UMEd2bmDdw6Sbmd8epQFteD6NaKA7MmgAGXmxY6ZADeetlfiZFlwUYwOkQrPrZu6Y
-	 74AVVEu/g0rOLFglhtht8gZD7JUbu2IPEpIHOZt9BbCdclAsXFPwXI//sTPlxm477UrQu
-	 XoZyO5+Y1c9kPVfWmQDUWON9VFEJdZ0fUnO34XSdYGIueGk6Af7dzFAdu0ygto3ECIw==
+	t=1797303489;
+	b=0DWLVPamGcGBwpN3AyneoUlFUyBpnd9dGE+hkFtT5UKCJvP6wQct9/hKPeUiDrE/B6sD
+	 +hYvzH6MAGvFpPQ8gj1emou9WusOOwGx5iOml8zCc1tE8pZLyZIKiWjXGa/ufLWwdfpBQ
+	 eGlLU+u3jx6oE6TK39hF2uh4/tXQEro7MdyUqpiG3rbjnijVjlQvrR4GDSNgmEhtgo5ha
+	 m6kwoJACR8NYY2cd5EYrHR9E4DmAatLprAyO+LMC5EMCjA4bXjX18MvntKngx0FptMPCl
+	 nWTdltdPBPtM7566auDgd0wy4ZSXkK+Eb50Y3OQNSwK3bN9+YBFz1OPiP2Daq06Q7Iw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303355;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303489;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=wKw4e6HMu8wY7hU255fzwhlk1bt5p9mE3Vd6hxZYEf8=;
-	b=Qlscdoe0QCTwx0yhIoXbKziqtHmWPuV5oSGnc2lcKBMZiQIYO2EQ1sSKoGZqg+3k5liO
-	 ZGZmRYVXYey6m9EYtE/goYDxM91ZN/KxE5e4uRi4b8RtKPeHvJLz2oI8DRuYhhx5Wzp/+
-	 gqBGMREj4XDQ1UVkDd63eQBAqhp5vU8pI2YXPesVPGP5WU4+Pr+Xp8UIBmiq+8qqkyqcb
-	 Zr+pqNIL1VRYyHkdU6d52mpvOori4B9I8mggqRmAzaLDzKKkT2mKweIpKZ6TsqqsZh29n
-	 NehfiXJeLCNw6l7zrk6g74NGZRy+xqyZSLpdvE/6uHUDl9n2Jik+OOPvHkozAvscifg==
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5j+o02WXyOWeqHlwXAxN719OISp8q9FtOQ8/kTUiSK4=;
+	b=mfvZfI1DNQ8tQTR4Z5soPgqIRnxNFjF3RmePnV3F9mJtY4Vy1YAJz9PlBskTJymdUEmm
+	 Sr53VDjXcPg+2ytdSSjoAaTi50Q0eA0Y6dfdkiA9E+/jahlrHhyBJzsFxyGc1qvhqItyN
+	 /tP8YRKJcFyv0fsiFDOt9TFKNBosLLchhNX7zD9MFxhNhmWsjNaw3Ee4uMMuXqoCUVDAd
+	 SMUygBEWlzV2B1NotWj6bA4B55coazaRgcKNW6OZC9dXilcgGSWDy7H/WsAkyNwo7UZn0
+	 qmd62X+LDHuz28aeDKdDyqEcIr1rhdSY4uSqGaU1i1pC2mHVpuDHU6f+F4GpzdUlhEw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wyAdLjVe;
-	arc=none smtp.remote-ip=209.85.214.169
-Received: from mail-pl1-f169.google.com (mail-pl1-f169.google.com [209.85.214.169])
+	dmarc=pass header.from=clyso.com;
+	spf=pass smtp.mailfrom=clyso.com;
+	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=fL7eZTT+;
+	arc=none smtp.remote-ip=209.85.128.47
+Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CF9F606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:55:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CF9F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F34E606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:58:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F34E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=wyAdLjVe
-Received: by mail-pl1-f169.google.com with SMTP id d9443c01a7336-2f4f5bf835dso2122665ad.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:55:54 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=fL7eZTT+
+Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso2339965e9.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:58:07 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797303354; x=1797908154; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=wKw4e6HMu8wY7hU255fzwhlk1bt5p9mE3Vd6hxZYEf8=;
-        b=wyAdLjVelBuVhtiLVDsCtTI8+wPBgTXeAiwmuuYhIdlYfPlr2VyZW0EKfXsAyikg63
-         NZhU7epVYqVw1fRqq+H/eT0hu+7i3AjtsdZfcF2h+zgfOD1/ITRnFDglN6zTyQ2Vunrk
-         Vg+3g+mr+IrELuEmkDTTpdoxOjnlD6UiFmVw4igEAzzXMf9lk+79KjXPBelTk5VilSC8
-         NLPYPstGMQQTmERz8YfMkxa4KeCxUoocvjT1dGddxtSBkQIHfXQHgYcc/TdeTBZwPNAl
-         g2rwDFJJNfuYUubP51ugkNBXcYm5A7ML6J5jdmxUSXmYpkgBs45RdC0aOKzytEbobpU1
-         Hc0w==
+        d=clyso.com; s=google; t=1797303486; x=1797908286; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5j+o02WXyOWeqHlwXAxN719OISp8q9FtOQ8/kTUiSK4=;
+        b=fL7eZTT+F1xwfvgAbBV1arYRHRjUzWBlF3vkQI1x4P0ke2ZgzIia2bsRcwq/YBeX9i
+         +5iuJseCvAgOYoqyrv/ao+mSVaqpjRacEpGKMfrxWXGm2gZq8ir9LAdWCcR5D0O4WnLs
+         cbuW7FeQEcdt+mqjFgR1HGsQKiKL9Kzu05UlP0SG4tvUStTtKhIjMGjI0+cKRaUZXxEB
+         A5rsOfcHZrRsScwSMZvENaUfS+NIQTG5g8nqACuwIp9Bhs9w83uQ3Yk1iq1Xr43T/KIa
+         ZKu5YcFiqSZajqg89cIbT59j3wEfWcIvU3qyY6hpuWT7DgRQrmvD4eVu0JqA6pbzirQE
+         UWxg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797303354; x=1797908154;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=wKw4e6HMu8wY7hU255fzwhlk1bt5p9mE3Vd6hxZYEf8=;
-        b=o/KLvw9JR3TCHR2YBqmyFhAnN91BOzdPuVL28sz3Rr+3ciFEbR0mTidbhE6X56LtAp
-         IjShTfqJOewiZzoMYJlgafUCwo2K2aE9FpOnCRya0ItGFLvr4erkWKug6sJWhvjUrz5h
-         Is3B1C5oFIk05JtbimvUigL4zTusKon8SvEl37nvuyo5lYfwpoUJmRWjPY4lwKeHnyVT
-         8pnOUvPOx9CkySMSBcptMyTZj2VHPslafy7PF1o9TP7Mr0ngYsEkehMwegwzTlfs0pz1
-         jNNw+PxbWJeRvLE3lxEbxu757Kx+nLNyMXD+p4Qv9ODFmSPdlxiylPN5pZG1WyF94tLE
-         r/ag==
-X-Forwarded-Encrypted: i=1; AL+hErH1G2CaIvF1nzA4sqJ0Fita4aWHqOCiPkLejTsDpN3oMP+j/2TiM2lS3O0D7NCjtmHtTDL96DPIbcEp6F8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGA9s+0H/pJy4NOzq03uoKZT6JXPq+eLv01f33Y0zSFWA3EUHH5
-	UI6ZDHK/mDrjt9rLGBsflHXPCYz75V88xRVzCYQiQwo2k/ci75BHa/sc
-X-Gm-Gg: AZFdTZd9+I8zMSqQ9W2Wf1/n6mNkJjjREObbjcLFcvO1IEmFkJjgjSCrJE3URMfCYri
-	gpOyM8JSjq3olAncXOwiXNf42It2VYkHzYzVmbOp1nZTTRB+LCpTOUlKLRBlfFCqV4+LPwiYujN
-	w8GQljqhoes2OYmszQ6WW1nfP9qhL3pXfB7Y+cvvB5hBvyLjYqD01/bIodJqrTPfTue+nRNJpTT
-	rTEqj0oJPiWVgmn4G0VgSJnP6CzjwKYPZIO9zF4SnslequqCqG0/n2k8vrB3QwyRdHwkwIilsHE
-	JZdi/GyzoEG91tWZGubWyjp79F1tVZTCkKTtU+RMdMWI3VDClv5oXBuUHAtSFR8jTKeuNPAMpzQ
-	Q/V54eB+l4DCbiDGd3p5m5RAHdpY223VJ8B5QB2/7Vg2p0jz56J16cpCU/lYzom0bi26t5mYyD5
-	/OrUE7jf+dMBTrYtgH9XQ7ejgrQnXQZrfiNdUwiQ8JEBC5yLQo7dC9h/4ZrapMlo1CelBc50vx7
-	/0Q0FFRx2kbTnKawaCeEJDjXnu9Zf9VZqcW0iZ4EsrCUTOyX+WYkiwBnftBD7Nlr5V4p77i0LkK
-	ccxrj2FzYUtutbw3LQipeSGLQUEgqwM1kA==
-X-Received: by 2002:a17:902:db02:b0:2ef:fb5c:36d8 with SMTP id d9443c01a7336-2f5045b2db5mr7025745ad.29.1797303353794;
-        Mon, 14 Dec 2026 18:55:53 -0800 (PST)
-Received: from server225.. ([39.170.101.209])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e488csm3066095ad.4.2026.12.14.18.55.51
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 18:55:53 -0800 (PST)
-From: Ping Li <leeonion.muyu@gmail.com>
-To: Ben Horgan <ben.horgan@arm.com>
-Cc: Ping Li <leeonion.muyu@gmail.com>,
-	James Morse <james.morse@arm.com>,
-	Reinette Chatre <reinette.chatre@intel.com>,
-	Fenghua Yu <fenghuay@nvidia.com>,
-	linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org
-Subject: Re: arm_mpam: memory-side bandwidth QoS questions
-Date: Tue, 15 Dec 2026 10:55:49 +0800
-Message-Id: <20261215025549.104410-1-leeonion.muyu@gmail.com>
-X-Mailer: git-send-email 2.34.1
-In-Reply-To: <7370fe25-b780-4468-996c-d5ba7aa2c5a5@arm.com>
-References: 
+        d=1e100.net; s=20260707; t=1797303486; x=1797908286;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5j+o02WXyOWeqHlwXAxN719OISp8q9FtOQ8/kTUiSK4=;
+        b=O5fi6Hkcg7ityv65OCxUOjPSmGTgofhfCVzgcELnClg5Dno8wptbw8Ls7HieH4MHM6
+         S7eBn0uN2YYPU6xmxuKfKvAcbx2jvL2zj007FXkSvyZ/tJGmg53zFqZBFG2t4L6+nIKZ
+         TNmY8rUSVdxPc7hb4zdV73HQrMz6RLdMebAbUveglu4YzrTGc01SBa9awdOfsqoyjbbM
+         AlN1XThgIUV2Vs8n/YTfUMSfq6x61NAMQySnI9B38LmLxZnmFh24QfvuP5MSgBOXRQta
+         JW8tvtDV6KHw5N90wxiSs7s87bAswQMV29GLciHnNSnXBd+fmUhwea/qz7wNYGV1rx7D
+         2XnQ==
+X-Forwarded-Encrypted: i=1; AL+hErHjTNytDURwb5SHNk4vYjMBHwa7UiN+iAKIXMN2U4KD42lw49OEfrbhVcFfrMtdjlfzz1SSgyvVJC7QF5U=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/TLVP/ZOtelhqbkK7/Xgyq8H8B9SVPw1yEzrDLhGiSzREhdtDS
+	Usaz228koI15Knoev2/Oomco5yW7KA1fYPQmSwNnnHYq5AA56KbxkZdpepHEKrZbfwY=
+X-Gm-Gg: AZFdTZfrYCkyM/g0w3MWTGZ0aGMhIrNQP+jua5c2yUQTM+HziH+cDFBRyaDJEy2LbX1
+	g48sLlj1yAyYDTlOJzEza89owbleVYOWbkvFq2euydB+b+7GNb5Cvkfk6aLMsX8GeeJSBRJ4EPi
+	2sc/Pv4GrY1oDS1ntcmiFFmLIGtjS3lq/+22ouInRE3kQYU9i4CB2sze15ObrxLCzWGptGMVaTK
+	x/9OrHsAhkcEY7txc8h9I7vxTiHpjGXw8Q68YBPFBAx1oZTiB3RZreToEiu28Nnm4B7DMF08q3d
+	rMB5gdnZTeGcGi0K0lz3f9CGUBosNWHNOAtWeksAPTZunE3ieZJG7kzjSM9UOuzj6BclYfcVVjz
+	Bda75CPAtb16DdrC2fafddk596dyM94yLbgKOP1/OqjhFju78fJcc9a1K68CvwJn3T9cDVS8+Mw
+	Oy9kM4uKrDZ93xP7lowKKsu7ZAyJf3zuCuFsZ6y0oVX8btuQkOy2G92SCALUGC2/QWVe8Olec1a
+	XtCNiR4jBH5cwaoD5qn1MMBcssLOtDrdYYaPKJ/t/IteyHJYUeSoa7ugO/UIQQ4JsXaluU/j+wL
+	7FGhemZUVSxqayydm/7r5qAXmP5owXr5No0uALLP2h+ov4+EpgjjifGGMSNlrTF5POePj4mFhHY
+	Vqdeemy1RlWJyftEK0+2y+wY8X75YT2l1V4Ez/+ErpRCBjLRYok5roQSFe3hSVg==
+X-Received: by 2002:a05:600c:4f41:b0:4bb:6687:5386 with SMTP id 5b1f17b1804b1-4bc368888cemr155066965e9.19.1797303486349;
+        Mon, 14 Dec 2026 18:58:06 -0800 (PST)
+Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b90e89a9sm12176852a91.0.2026.12.14.18.58.00
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 18:58:05 -0800 (PST)
+Message-ID: <259f855b-a05c-4683-981d-4c4aa63b16ca@clyso.com>
+Date: Tue, 15 Dec 2026 03:57:55 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,168 +93,144 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v1] libceph: replace undersized receive middle buffers
+To: Jerry Jiang <kj2864@nyu.edu>, idryomov@gmail.com, amarkuze@redhat.com,
+ slava@dubeyko.com
+Cc: ceph-devel@vger.kernel.org, linux-kernel@vger.kernel.org,
+ co+a9f1a2fc804a2921@bugs.sh, stable@vger.kernel.org
+References: <20261118003641.1069010-2-kj2864@nyu.edu>
+ <CAPqbLS2h2QT=z4QXCGOTeP5BWtrCShWaLGf1UvU=cRg+fRrMdg@mail.gmail.com>
+Content-Language: en-US
+From: Xiubo Li <xiubo.li@clyso.com>
+In-Reply-To: <CAPqbLS2h2QT=z4QXCGOTeP5BWtrCShWaLGf1UvU=cRg+fRrMdg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
 
-Hi Ben,
+Hi Ka Ho,
 
-Thank you very much for the detailed answers - this gives us a clear
-picture of where things are heading.
+On Tue, Nov 17, 2026 at 7:37 PM Kaho Jiang <kj2864@nyu.edu> wrote:
+ > ceph_con_in_msg_alloc() can reuse a message whose middle buffer is too
+ > small for the incoming middle length. The receive path copies that
+ > many bytes into the buffer, causing a slab out-of-bounds write.
 
-> Hi Ping,
->
-> On 09/12/2026 11:32, leeonion.muyu@gmail.com wrote:
-> > From: Ping Li <leeonion.muyu@gmail.com>
-> > 
-> > Hi Ben, Hi James,
-> > 
-> > Four questions about resctrl's memory bandwidth interfaces and
-> > tooling, from a platform we are bringing up with five DSU clusters
-> > (each with its own L3) and ten DDR-side QoS MSCs (memory-side).
-> > The real DRAM bandwidth is around 600GB/s; each DDR MSC sits on an
-> > interconnect port whose theoretical maximum is 512GB/s, and traffic
-> > spreads roughly evenly across the ten ports.
-> > 
-> > 1. MBA granularity through resctrl
-> > 
-> > MPAM's MBW_MAX is a 16-bit fraction of the bandwidth at the MSC's
-> > location, but resctrl's MBA schema is a percentage, so the finest
-> > step userspace can express is 1%. On our platform this is coarse in
-> > absolute terms: one schemata step fans out to all ten MSCs and
-> > represents 1% of each port's theoretical maximum, i.e.
-> > 512GB/s * 1% * 10 = 51.2GB/s - about a twelfth of the real
-> > bandwidth budget.
-> > 
-> > We understand the percentage ABI is x86 heritage, and on x86 mba_sc
-> > gives userspace an absolute MB/s target by steering the same
-> > percentage knob underneath - the driver does not enable it for MPAM
-> > today. Is finer granularity, or an absolute bandwidth target, for
-> > memory-side resources something that has been discussed or planned?
->
-> Finer granularity, yes. Reinette's Generic Schemata Changes[1] introduce a native control mode where the precision is
-> that of the hardware. For MPAM the native MB_L3_MAX control will be a more precise version of MB.
->
-> For absolute bandwidth there's a series[2] but not sure if this is useful enough to justify inclusion yet. Please let me
-> know if you have view.
+Thanks for the report and the patch, and no worries about the Cc.
 
-Next I will try out Reinette's series and Jinjie's series on our
-platform. If I have suggestions or questions, I will follow up in
-those threads.
+The bug is real. I reproduced it with a fake msgr1 monitor that sends
+two AUTH_REPLY messages, the first with a 64-byte middle segment and the
+second with a 4096-byte one. The mon client reuses monc->m_auth_reply
+for every AUTH_REPLY, so the second middle is received into the 64-byte
+buffer allocated for the first one:
 
->
-> > 
-> > 2. The MBM overflow worker period
-> > 
-> > Our monitors are 44-bit. A 31-bit monitor at 10GB/s wraps well
-> > within the 1s period, so the worker is clearly needed there. For
-> > 44-bit the wrap interval depends on the traffic rate: about 29
-> > minutes at 10GB/s, but only ~34s at the 512GB/s port maximum, so
-> > the largest safe period has to be derived from the worst case
-> > rather than the expected rate - for our hardware that would be
-> > ~10s, a 10x improvement rather than 30 minutes. For 63-bit
-> > counters, 2^63 bytes is about 200 days even at the port maximum,
-> > so the overflow worker cannot serve any purpose. Since the sticky
-> > OFLOW_STATUS bit only reports "at least one overflow since the last
-> > clear", whatever period is chosen has to stay a safe fraction of
-> > the worst-case wrap interval for the counter width.
-> > 
-> > Is making the overflow worker's period depend on the counter width
-> > something you would consider - a longer period for 44-bit monitors,
-> > and no worker at all for 63-bit ones?
->
-> Hmmm, I'd certainly consider having them off for 63bit monitors. I'm not keen on an automatic lengthening on the period
-> for 44-bit monitors although maybe some way of having the user configure the period would be ok. I'm also happy to have
-> support for overflow interrupts in the driver with the overflow handler off.
+   BUG: KASAN: slab-out-of-bounds in _copy_to_iter+0x96a/0x1950
+   Write of size 4096 at addr ffff88810254d600 by task kworker/1:2/2520
+   ...
+   The buggy address is located 0 bytes inside of
+    allocated 64-byte region [ffff88810254d600, ffff88810254d640)
 
-If you are open to it, I would like to propose a small series about
-the worker for your review: turning the worker off for 63-bit
-monitors, and making the period configurable for 44-bit ones.
+However, the same issue is already fixed in the ceph-client testing
+branch by
 
-On the overflow interrupt: I checked IHI0099B.d, which states
-"MPAM MSC support of an MPAM overflow interrupt is OPTIONAL." I also
-checked with our design engineers - our hardware does not wire the
-monitor overflow out as an interrupt. So the driver would need both
-paths: use the interrupt when the firmware declares it, and keep the
-worker as the fallback.
+   5d2e1e3b4ae8 ("libceph: refresh middle buffers for incoming messages")
 
->
-> > 
-> > 3. User-space tooling
-> > 
-> > On x86, intel-cmt-cat's pqos provides a friendly interface over
-> > resctrl: monitoring views per core and per process, and allocation
-> > control. 
->
-> What's stopping this work on arm64?
->
-> On arm64 we are not aware of an equivalent - today we
-> > read the mon_data files with scripts. The kernel's resctrl
-> > selftests have grown some architecture guards but still assume
-> > CLFLUSH and CPUID in places, so they do not run on arm64 as-is
-> > either. 
->
-> Richard has been doing some work to stop requiring the CLFLUSH and CPUID e.g [3].
->
-> Are there plans for user-space tooling for MPAM systems,
-> > whether porting the existing tests and tools or something new?
->
-> I'm not aware of any non-test tooling plans. It would be good to improve the testing. I intend to do some work in that
-> direction but mainly on the kunittest side. There's a lot to do so any help is appreciated. One particular gap in the
-> resctrl selftests is testing for the mbm assignment interface.
+which carries the same Fixes: tag and Cc: stable, and makes the same
+change: when the reused message's middle buffer is smaller than
+middle_len, it is put and a new one is allocated. Your patch does not
+apply on top of the testing branch because of that commit.
 
-Thanks. Before our next-generation chips are back, I plan to put
-together a user-space tool. I will first look at what exists on the
-x86 side, and if the tool turns out to be meaningful I would be
-happy to open-source it on GitHub. I am also using the kernel-side
-test cases - if I come up with any meaningful additions, I would be
-glad to contribute them.
+For the record, I ran your patch on a mainline-equivalent base (the
+testing branch with 5d2e1e3b4ae8 reverted) with a KASAN kernel against
+the fake monitor, with middle sizes 64 -> 4096, 4096 -> 64 -> 4096,
+64 -> 0 -> 4096 and 1 -> 65536. It removes the out-of-bounds write in
+all four cases and every middle segment passes its CRC check, the same
+as with 5d2e1e3b4ae8. Without either fix, the first case gives the
+KASAN report above.
 
->
-> > 
-> > 4. Multiple DSUs and multiple DDR MSCs
-> > 
-> > We currently run a single-DSU, single-DDR-MSC bring-up
-> > configuration, which works. From reading the code, as far as we
-> > can tell the full topology is not supported today:
-> > topology_matches_l3() requires each of a class's components to
-> > have the same CPU mask as the corresponding L3, and
-> > traffic_matches_l3() requires exactly one L3 for a
-> > MPAM_CLASS_MEMORY ("There is more than one L3"). Neither
-> > mpam_resctrl_pick_mba() nor mpam_resctrl_pick_counters() then
-> > selects the DDR class, so neither the bandwidth limits nor the
-> > monitoring would be exposed. We plan to verify this on hardware.
-> > 
-> > Is a multi-L3 system with memory-side MSCs within the intended
-> > scope of MPAM's resctrl support?
->
-> Yes but not quite yet. This will come from Fenghua's numa node support [4] which relies on Reinette's generic schemata
-> changes[1].
-
-Thank you - I will apply their patches and try them on our platform.
-
->
->
-> [1] https://lore.kernel.org/all/b06e1fc2-87f1-4004-8102-c8cc8928345c@intel.com/
-> [2] https://lore.kernel.org/all/20261130032447.3400694-1-ruanjinjie@huawei.com/
-> [3] https://lore.kernel.org/all/20261114140108.36954-1-icheng@nvidia.com/
-> [4] https://lore.kernel.org/all/20261109212427.1409204-1-fenghuay@nvidia.com/
->
-> Thanks,
->
-> Ben
->
-> > 
-> > Our understanding of MPAM and resctrl here is still incomplete - if
-> > there are holes in the above, please point them out.
-> > 
-> > Thanks,
-> > Ping
->
-
-Finally, thanks again for your patient replies. Our next-generation
-products will use MPAM, and it is a pleasure that some of our
-internal patches and ideas can be of use to the community.
-
-Merry Christmas in advance!
+So I think this one can be dropped in favour of 5d2e1e3b4ae8.
 
 Thanks,
-Ping
+- Xiubo
+
+
+
+On 12/14/26 8:29 PM, Jerry Jiang wrote:
+> Hi libceph maintainers,
+> 
+> I wanted to ask if anyone has taken a look at the issue? Please let me
+> know if any issues arise from my patch and what I need to fix.
+> I also want to apologize to Xiubo, I accidentally left you off in the
+> email, my apologies.
+> 
+> Sincerely
+> Ka Ho
+> 
+> 
+> On Tue, Nov 17, 2026 at 7:37 PM Kaho Jiang <kj2864@nyu.edu> wrote:
+>>
+>> ceph_con_in_msg_alloc() can reuse a message whose middle buffer is too
+>> small for the incoming middle length. The receive path copies that
+>> many bytes into the buffer, causing a slab out-of-bounds write.
+>>
+>> BUG: KASAN: slab-out-of-bounds in _copy_to_iter (lib/iov_iter.c:77 ./include/linux/iov_iter.h:86 ./include/linux/iov_iter.h:308 ./include/linux/iov_iter.h:332 lib/iov_iter.c:197)
+>> Write of size 4096 at addr ffff888023765000 by task kworker/1:3/4983
+>> CPU: 1 UID: 0 PID: 4983 Comm: kworker/1:3 Not tainted 7.4.0-rc3-g666539eecdf4 #1 PREEMPT(full)
+>> Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+>> Workqueue: ceph-msgr ceph_con_workfn
+>> Call Trace:
+>>   <TASK>
+>>   dump_stack_lvl (lib/dump_stack.c:94 lib/dump_stack.c:120)
+>>   print_report (mm/kasan/report.c:378 mm/kasan/report.c:482)
+>>   kasan_check_range (mm/kasan/generic.c:186 mm/kasan/generic.c:200)
+>>   __asan_memcpy (mm/kasan/shadow.c:106 (discriminator 1))
+>>   _copy_to_iter (lib/iov_iter.c:77 ./include/linux/iov_iter.h:86 ./include/linux/iov_iter.h:308 ./include/linux/iov_iter.h:332 lib/iov_iter.c:197)
+>>   simple_copy_to_iter (./include/linux/uio.h:228 net/core/datagram.c:521)
+>>   __skb_datagram_iter (net/core/datagram.c:435 (discriminator 1))
+>>   skb_copy_datagram_iter (net/core/datagram.c:535)
+>>   tcp_recvmsg_locked (./include/linux/skbuff.h:4268 net/ipv4/tcp.c:2851)
+>>   tcp_recvmsg (net/ipv4/tcp.c:2955)
+>>   inet_recvmsg (net/ipv4/af_inet.c:894 (discriminator 1))
+>>   sock_recvmsg (net/socket.c:1154 (discriminator 1) net/socket.c:1176 (discriminator 1))
+>>   ceph_tcp_recvmsg (net/ceph/messenger_v1.c:34)
+>>   read_partial_message_chunk (net/ceph/messenger_v1.c:975 net/ceph/messenger_v1.c:964)
+>>   ceph_con_v1_try_read (net/ceph/messenger_v1.c:992 net/ceph/messenger_v1.c:1245 net/ceph/messenger_v1.c:1417)
+>>   ceph_con_workfn (net/ceph/messenger.c:1576)
+>>   process_one_work (kernel/workqueue.c:3495)
+>>   worker_thread (kernel/workqueue.c:3578 kernel/workqueue.c:3659)
+>>   kthread (kernel/kthread.c:436)
+>>   ret_from_fork (arch/x86/kernel/process.c:158)
+>>   ret_from_fork_asm (arch/x86/entry/entry_64.S:245)
+>>   </TASK>
+>> Kernel Offset: disabled
+>>
+>> Release the existing buffer if its capacity is smaller than the
+>> incoming middle length, then allocate a new buffer through the
+>> existing allocation path.
+>>
+>> Fixes: bb257664f748 ("ceph: simplify ceph_msg_new")
+>> Cc: stable@vger.kernel.org
+>> Reported-by: co+a9f1a2fc804a2921@bugs.sh
+>> Assisted-by: LLM
+>> Signed-off-by: Kaho Jiang <kj2864@nyu.edu>
+>> ---
+>>   net/ceph/messenger.c | 4 ++++
+>>   1 file changed, 4 insertions(+)
+>>
+>> diff --git a/net/ceph/messenger.c b/net/ceph/messenger.c
+>> index 212e7797f9e4..ccb650708663 100644
+>> --- a/net/ceph/messenger.c
+>> +++ b/net/ceph/messenger.c
+>> @@ -2098,6 +2098,10 @@ int ceph_con_in_msg_alloc(struct ceph_connection *con,
+>>          }
+>>          memcpy(&con->in_msg->hdr, hdr, sizeof(*hdr));
+>>
+>> +       if (con->in_msg->middle && middle_len > con->in_msg->middle->alloc_len) {
+>> +               ceph_buffer_put(con->in_msg->middle);
+>> +               con->in_msg->middle = NULL;
+>> +       }
+>>          if (middle_len && !con->in_msg->middle) {
+>>                  ret = ceph_alloc_middle(con, con->in_msg);
+>>                  if (ret < 0) {
+>> --
+>> 2.43.0
+>>
+
