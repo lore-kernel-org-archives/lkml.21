@@ -1,54 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344671;
-	b=gTftiuk/3JVzs4RPYuKssRosv/bLnGxenM0nashIR/4soCDLmUL7mJKt5zuqWMB9divF
-	 djm6tye+LG5XaZ/P9fvxdbAw9dt2JTf483HAPhvUWtSWTxDM24X73JYfZijsTj7mxnX++
-	 7F4No9FdtUt6Ebp5GXRy6NpBAmgvKEM6RK/tkKemOAbVDJlhwWmcvGRiIiKtrexLFGY23
-	 ee3ZO3zE7OCzPnNRmOUdhNh3N92qKm45nfSCJWC8N6V+1PDjGrSKqXCfu0tKQia0TY4JN
-	 ZA39w5xXjz6Fu90nfrx4leKg0eiEbwm/jRfAyRfv1eJgCEPG5K5sfdaqOtTq5ctvWxw==
+	t=1797344726;
+	b=HrDa6p22ZlE5X33yK/iMAJaZ0XoG9L6JItf2NUO70tcXxtd5v0b8egWYTduEADkJRRZ8
+	 jL7rtoF6IwO3ApWotTKjoW8vI0VCDr1AbcCNV7n/9WS0GTGuiZ8TwdwFbK3WXDhySz9m2
+	 EVkax04OAILnnvr1APXxdx+pxn68IbXE2vc2bsETAuFDR3x4ILQ3/108XFPKG0BNYQLXl
+	 VkC1YH7jEVFhZHoZfyl6M/V+r+RRg1MgTRGRoezZligteuVwTYkAVPfioa/1mSCVK5H08
+	 GRH/3kXcuyNdtgu6Ax7FyJUIGQd3snv5XP+SThAOTyvBMuR/gjl7BQU2TPsvetB/x0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344671;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=xdgUlzy3R834I4pMfPB1hlo4EVB2HGSt1LKuor26g68=;
-	b=zfN7p12pzygfaxd9C0VogKTtmxXOIePJlCk2acZZCtsfLMHzpusHsBwyuSMJDHA97qw+
-	 c+LTB76N38OWY3dZs9r11UyjVT1RvzTHZcb2YumgDkvmr4RapI5WM3rmOUHAltOa7k6FR
-	 ryNzVLmc7wrokyxYdSv8paghEsURS32a1hcUCxsuGDJVq+X0a64XDYR8VFquK2S6DGsqt
-	 8U1aP0/N/GhOxJswWmQ+Tv9GQBoCUrRBGmuEGcRGxvPP9CvHU7jHCLdOBMwAqk7pkMBCD
-	 v+lCvl5pxtnCtJwoUM4sBOy+L0+QY84QFiGB77OQnmcvYkie6EETKEbu6Zfjd/9YflA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344726;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=mTRbeW6mgerv4AKRvBWmVxp0RZtlX7EEfQGFTMQA7iY=;
+	b=hpmtQ0AHRwp5FBcmhl+cPiBEtk2a/poUFZ+2YoeLnrYXirUkL4X8GizoSprWT9Z2IT1z
+	 rE9DU4mTg1Dn3sY6dIvpfd8hY4s3FMyYvgcwYUIqnTj9TF3U4CSmtMEfV3SPkcPFZumFT
+	 IYk2JuLilcZ+PuPkaWBpKg0KxJaXvXxXGD9X6Z3D2og3RyAHTjD35uWXlbi3YUQjkqQer
+	 MLfMNGthtNLikc+hEzCRTLNr3H6HZYLNQH6pRuLKT0g8vC3KO7tqeFUZAXAp5wp/hspSA
+	 woiAGVKCv54a+hqDeCv8ZCTd2KJB66e42hRWd+J4fuWwuCkmvTY9oSBrtqFMLJefeew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JbY+Opl9;
-	arc=none smtp.remote-ip=91.218.175.153
-Received: from mta0.migadu.com (out-153.mta0.migadu.com [91.218.175.153])
+	dmarc=pass header.from=suse.com;
+	spf=pass smtp.mailfrom=suse.com;
+	dkim=pass header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=ZoCNBYqx;
+	arc=none smtp.remote-ip=209.85.221.41
+Received: from mail-wr1-f41.google.com (mail-wr1-f41.google.com [209.85.221.41])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F0ECC606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:24:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F0ECC606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A0CA2606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:25:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A0CA2606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=suse.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=JbY+Opl9
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=JlPus4XnA9E54j4nHiclIeKkMabc4VpSxVMn8Q0dwzo=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797344669; v=1; x=1797949469;
- b=JbY+Opl9MSvrHKibzK0oHWx/o4D/6q+PDLAQUY4yfFXrsQQZMXlb0oNA112LMnLFqT8h3/7R
- pG45lm5U5DH4l/vbRTNK2uK1ISrVkTv15nrPoO2n6TucNFHvAVAZ0zvMAAfKICmWkDYZiguiw7R
- lzBuYST5DrSnlZ1aF0zzPusc=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 878d1865a7ecc582;
-	Tue, 15 Dec 2026 14:24:28 +0000
-X-Mizu-Trace-ID: 878d1865a7ecc582
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <03cdeb59-0351-4900-b99e-8c069f314887@linux.dev>
-Date: Tue, 15 Dec 2026 15:23:26 +0100
+	dkim=pass (2048-bit key) header.d=suse.com header.i=@suse.com header.a=rsa-sha256 header.s=google header.b=ZoCNBYqx
+Received: by mail-wr1-f41.google.com with SMTP id ffacd0b85a97d-492fcbfaa88so555959f8f.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:25:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=suse.com; s=google; t=1797344724; x=1797949524; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mTRbeW6mgerv4AKRvBWmVxp0RZtlX7EEfQGFTMQA7iY=;
+        b=ZoCNBYqxWMPpl1X03h4hsy4yYQVp0lCJj02EnSRvtgybBvPm2OMTM5JjMyRwCHcY3c
+         m8CeGdSyhpA1WTDWmNtOQI7r45+kt5gqMnCLceqeyTdGI+WjLJPZjvbMN+mQhfI5TsZd
+         S0dKWLywq/i65O+eyjoMMKiM13nwzOOdIyHzqWnhKZekn5iZuhSaLoWti2PSP9Nx3L+3
+         mmO2g+cMTlEN64ELV2/JOcquf6TqJMQ95aja/Nw6k/nzulK27diQhRCfwVxPZq68gyEk
+         BMzYQNn5llHZ0vvuJA7IF9OePxJL0B+YvHfMRuFtnfS6ZEi9rlkwui17Z/CIMztwNM4f
+         c+dQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797344724; x=1797949524;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mTRbeW6mgerv4AKRvBWmVxp0RZtlX7EEfQGFTMQA7iY=;
+        b=GFc7UQWvG1usS5PeIoGjo03kLo4GBVk0yXWRYNoEZyDMvBSxjeuI56x3RbP6qXBN3A
+         tIEsi8ri9WXNIEi2vbtvvMUWgYhJDBW/fpbY0jzFTt40Vnu3hJaxFH/npDOS/x1og5+t
+         vVTubgFCcUafHwu9Wgxaxe3Awr5XZyS1ZkmaG4di5VQn3kV+GuELCObpuCmBGfC09a1x
+         r8+znJ9TRnAZMHEpDlUVN+XgWW8yMy5oeNZB48XKixUdIHT+X9JefhcF0Mnxdd6lSXwi
+         GXUxxBJf6jzO4mQk3r14/Cl78/jPhhqXcRmaozppv2ryU0SZdVw5Lr5jRKkRiBgZ36xp
+         fZpQ==
+X-Forwarded-Encrypted: i=1; AL+hErEiLcjxh7P1jrdge49hOoFTc7N6lQhu1vgLmLxrewsv0HPAk4JMkzFXzWpb4TOi2nbcxNRrlaDVIrmZLDs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEyO0kDdRgaGBeNd+G9YdUpfLCZHZs2KrhsGoE7TOFHCAEpjYgL
+	d2mQqULpc58Dw2EHj7vpPvO+zMIWWytqedh1rYFLobpnCQMs0NGP1B+qR2F6GUOwpkc=
+X-Gm-Gg: AZFdTZctxpb59LDngPczfUhKK8s1togV0LR/Lwpl3s8QBjE6xFqqqbphtWRIV3Thm83
+	IRaKhIxo/EetcaY34c1PYxp0KcwNakRFK0Vx1Je3Weuq+IKwh2MpK/qSCUqNg+fW4cRBF6WdQm4
+	pCyZ4B7Ap1QuNaSGUPv+5zQAo7mSplIHaJs4byCCljDa2/uYyBwiXy21M2zUuzoKIYFjjzrFqeV
+	xrb5WLqDwHiGTf5dMOt7HlVcXz/l5H07QHgiT8peypYxncSveiysXto3CeM5qbeWhiJ3BmFlxWb
+	vZdPGC5WB7rGCDOQbiyMsD445gDIrhJuVcpSKHnIemue2ry8jC2S2tZTIsXv5SFwEvYUP690jNF
+	zgmqA1t+qqrT2K2VTqsGO6O/0O22l9eHCnCUWlxYRncnbAHUKsaE38W5D+fv58Bbk9jtasvJGYd
+	4SvZwL0p4VP2Rt/2xwQgojjR2nTYDt/tYWLwqahLnqzU2Lz9yVKT6h/+/SckeP52zX/1zi48JaP
+	dWneFSZzjn+IgYQQWtWUYzdpg2G9jNPBZbVMJVPiq+qKZmINXo8xugjB1OjmGy9zYZPhMRI2UiJ
+	bUpi6CEFSoXuewbtuhK3iHjfDjF+1sx1dqE1SIG9wLITpyd0Zq4bNW7ULw==
+X-Received: by 2002:a05:6000:40cd:b0:4df:5f43:cdec with SMTP id ffacd0b85a97d-4e5590ce6camr16553687f8f.55.1797344723890;
+        Tue, 15 Dec 2026 06:25:23 -0800 (PST)
+Received: from localhost.localdomain ([2001:af0:8000:1409:193:86:92:181])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95f2952fcsm3831971f8f.49.2026.12.15.06.25.23
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 06:25:23 -0800 (PST)
+From: Petr Pavlu <petr.pavlu@suse.com>
+To: Luis Chamberlain <mcgrof@kernel.org>,
+	Petr Pavlu <petr.pavlu@suse.com>,
+	Daniel Gomez <da.gomez@kernel.org>,
+	Sami Tolvanen <samitolvanen@google.com>,
+	Shuah Khan <shuah@kernel.org>
+Cc: Aaron Tomlin <atomlin@atomlin.com>,
+	linux-modules@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org
+Subject: [PATCH] selftests: kmod: Remove the kmod binary and version checks
+Date: Tue, 15 Dec 2026 15:24:46 +0100
+Message-ID: <20261215142518.11252-1-petr.pavlu@suse.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,111 +100,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3] soundwire: bus: use pm_runtime_get_if_active() in
- sdw_handle_slave_alerts()
-To: "Liao, Bard" <bard.liao@intel.com>,
- Vijendar Mukunda <Vijendar.Mukunda@amd.com>,
- "vkoul@kernel.org" <vkoul@kernel.org>
-Cc: "broonie@kernel.org" <broonie@kernel.org>,
- "yung-chuan.liao@linux.intel.com" <yung-chuan.liao@linux.intel.com>,
- "Basavaraj.Hiregoudar@amd.com" <Basavaraj.Hiregoudar@amd.com>,
- "Sunil-kumar.Dommati@amd.com" <Sunil-kumar.Dommati@amd.com>,
- "venkataprasad.potturu@amd.com" <venkataprasad.potturu@amd.com>,
- "Syed.SabaKareem@amd.com" <Syed.SabaKareem@amd.com>,
- "Mario.Limonciello@amd.com" <Mario.Limonciello@amd.com>,
- "Poojitha.N@amd.com" <Poojitha.N@amd.com>,
- "Richard.Gong@amd.com" <Richard.Gong@amd.com>,
- "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>,
- "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-References: <20261210080704.631533-1-Vijendar.Mukunda@amd.com>
- <SJ2PR11MB842433AAEF2A083301E73735FF5F2@SJ2PR11MB8424.namprd11.prod.outlook.com>
-Content-Language: en-US
-From: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-In-Reply-To: <SJ2PR11MB842433AAEF2A083301E73735FF5F2@SJ2PR11MB8424.namprd11.prod.outlook.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
+The kmod selftest checks that the kmod utility is present and that its
+version is 20 or higher. The version is parsed using
+"kmod --version | awk '{print $3}'". However, "kmod --version" prints two
+lines: the kmod version and a list of compiled-in features. Because awk
+prints the third field of every line, the result also includes a spurious
+feature if more than two are reported. The version comparison then fails
+with:
 
->> - If the manager reference cannot be taken (ret == 0, manager is not
->>   RPM_ACTIVE): request an async resume via pm_request_resume(mgr_dev)
->>   and return -EAGAIN without doing any I/O. slave->status is left
->>   unchanged and sdw_handle_slave_status() skips the update_status()
->>   notification for that Slave, since no alert was processed. -EAGAIN
->>   is consumed in sdw_handle_slave_status() and not propagated to its
->>   callers. This covers RPM_SUSPENDING (the primary deadlock case) and
->>   also RPM_RESUMING and RPM_SUSPENDED. Even if the manager is in
->>   RPM_RESUMING or RPM_SUSPENDED at the point of the check, there is no
->>   atomic guarantee it stays there: it can transition to RPM_SUSPENDING
->>   before pm_runtime_resume_and_get() is called, reintroducing the same
->>   circular dependency through a narrow race. Deferring for all ret == 0
->>   cases closes this window. A peripheral keeps its alert status pending
->>   until the interrupt registers are read and cleared, so it is reported
->>   again by the first PING once the manager is active.
-> 
-> The last sentence is not accurate for Cadence-based managers. The Cadence
-> IP only raises the peripheral interrupt on a status transition, so a
-> peripheral that stays in ALERT is not reported again by the hardware.
-> 
-> On Intel platforms the deferred alert is still recovered, but by the
-> driver rather than by the hardware:
-> 
-> - RPM_RESUMING: intel_start_bus(), intel_start_bus_after_reset() and
->   intel_start_bus_after_clock_stop() all schedule attach_dwork at the
->   end of the resume callback. It re-reads CDNS_MCP_SLAVE_STAT 100ms
->   later, when the link is RPM_ACTIVE, and calls
->   sdw_handle_slave_status() with the current status, so the ALERT is
->   handled at that point.
-> 
-> - RPM_SUSPENDING: pm_request_resume() makes the link resume right after
->   the suspend completes, which also covers Peripherals that are not
->   wake capable.
-> 
-> Could you reword that sentence to say that the deferred alert has to
-> be picked up again by the manager driver (e.g. attach_dwork on Intel),
-> rather than relying on the Peripheral to report it again?
+  ./kmod.sh: line 119: [[: 34.4
+  +ZLIB: arithmetic syntax error: invalid arithmetic operator (error token is ".4
+  +ZLIB")
 
-Ah, thank you Bard for this.
+The version parsing could be easily fixed, but kmod 20 was released back in
+2015, so the check is no longer very useful. Checking for the kmod binary
+itself is then unnecessary as well because the test only invokes modprobe.
+Therefore, remove both checks.
 
-I don't fully recall why we added this functionality in "soundwire:
-cadence: re-check Peripheral status with delayed_work" 2+ years ago.
-It's described as a defensive programming scheme but now this looks
-really needed.
+Signed-off-by: Petr Pavlu <petr.pavlu@suse.com>
+---
+ tools/testing/selftests/kmod/kmod.sh | 19 -------------------
+ 1 file changed, 19 deletions(-)
 
->> - If the manager reference is taken (ret > 0, manager is RPM_ACTIVE):
->>   proceed with pm_runtime_resume_and_get(&slave->dev) to resume the
->>   slave. Holding the manager reference prevents the manager from
->>   entering RPM_SUSPENDING while the slave resumes, closing the deadlock
->>   window for all slave PM states.
->>
->> - If ret < 0 (-EINVAL, PM disabled on manager): fall through without a
->>   manager reference. PM being disabled means no suspend/resume callbacks
->>   run, so no deadlock risk. This is consistent with the original -EACCES
->>   exemption for the slave.
->>
->> pm_runtime_resume_and_get() is used for the slave (instead of
->> pm_runtime_get_sync()) because it does not increment the usage counter
->> on error, simplifying the error-path accounting. Introduce have_pm_ref
->> and have_mgr_ref booleans to guard the pm_runtime_put calls at io_err:
->> so they are only reached when a reference was actually taken. The
->> manager reference is released at the new mgr_put: label after io_err:.
->>
->> The Slave status is set to SDW_SLAVE_ALERT only after the Slave has been
->> resumed, so a failed resume leaves slave->status unchanged.
->>
->> Fixes: aa79293517b3 ("soundwire: bus: fix io error when processing alert event")
->> Signed-off-by: Vijendar Mukunda <Vijendar.Mukunda@amd.com>
-> 
-> With the commit message updated:
-> 
-> Reviewed-by: Bard Liao <yung-chuan.liao@linux.intel.com>
+diff --git a/tools/testing/selftests/kmod/kmod.sh b/tools/testing/selftests/kmod/kmod.sh
+index 7189715d7960..77b6b1ce14a2 100755
+--- a/tools/testing/selftests/kmod/kmod.sh
++++ b/tools/testing/selftests/kmod/kmod.sh
+@@ -104,25 +104,6 @@ test_reqs()
+ 		exit $ksft_skip
+ 	fi
+ 
+-	if ! which kmod 2> /dev/null > /dev/null; then
+-		echo "$0: You need kmod installed" >&2
+-		exit $ksft_skip
+-	fi
+-
+-	# kmod 19 has a bad bug where it returns 0 when modprobe
+-	# gets called *even* if the module was not loaded due to
+-	# some bad heuristics. For details see:
+-	#
+-	# A work around is possible in-kernel but its rather
+-	# complex.
+-	KMOD_VERSION=$(kmod --version | awk '{print $3}')
+-	if [[ $KMOD_VERSION  -le 19 ]]; then
+-		echo "$0: You need at least kmod 20" >&2
+-		echo "kmod <= 19 is buggy, for details see:" >&2
+-		echo "https://git.kernel.org/cgit/utils/kernel/kmod/kmod.git/commit/libkmod/libkmod-module.c?id=fd44a98ae2eb5eb32161088954ab21e58e19dfc4" >&2
+-		exit $ksft_skip
+-	fi
+-
+ 	uid=$(id -u)
+ 	if [ $uid -ne 0 ]; then
+ 		echo $msg must be run as root >&2
 
-feel free to add my tag as well with the commit message updated.
-
-Reviewed-by: Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>
-
-For AMD and QCOM, additional work might be needed but I have zero
-knowledge of the hardware.
-
-
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.56.1
 
