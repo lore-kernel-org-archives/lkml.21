@@ -1,83 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797366520;
-	b=pbl74Vdiywc01olH3tjywDyU1wPAEYXgSgBucz14/xqsrzvuXIi6BA5WaosFtre83317
-	 NNZpJ1pinoT7Om3VYOMrlx9ZDnT9KUZJ+rlyForX3GgB5D2Pv1E2GrmpbwoVwnAJgBGx5
-	 HWepXnJ8/5YW0g2ZDuQCjeSV2Y3nilkSITJTm68EGvrPtd1a0Sqb5Pp5st7JVkfvfrycM
-	 5QiYGAM+b6uxedyXte9/YE/JxYhTaLlcTk2f/TsmX0mWjWXQPvhZGOjLT2jvg4iev+4LV
-	 vWFzmjhNpC+Iywj+1gRyyBB7MSpO0288ZwwYdttS5cuKBVJcwQjzdwRQjJljkCvuVzA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797366520;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=IVqHswGuW3Nv33NF+lCZJ/GiRRhR14+LG4kMfEcdXy0=;
-	b=EiMFE4q75ExmSg7B7o93ecM97QBMq5WVjhNekkHxL7dE32vWKVYje8hlC+cRMg0m2ztl
-	 KtEYmAgkaiZsbQHmVPuh6OMhdD08ifn/ptrzGLPs6I2s7SrTCF4mQVVQjhLXZUMD5l6x2
-	 6ikCVvXj9liVoJnrOZd2SaYOftxAM2FaUiM+3+HCljVO1e0CxypJS/2pr+vLne3Hon0PM
-	 tR9s1Svo/Oq3kPmu2qltHEVySoD1Fru8yP1AYFvNOAhT16DBETPIVCSBwT9BtG5kiSvnr
-	 4BtFniYjMHXcSDvZkvIaOenZInk9atBwOH0WLbm7FnO4Bez68qAFftij9tisqOJXi6A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=zpeJuq4k;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=NMe440Qq;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797366582;
+	b=zoHKAZFt0Ytb08P/9qebSejqEWX1Z7l9NnMzY0Yq3YvUc3Xhz//FDHjS4xHkAM7zkfvI
+	 JPvHU3luvlMja4L+IQK6pptaokMpt+yhHZ7qQ5p/5Fpa7+cSVKTraQQMj1u/v19JfqQ/4
+	 3NBjMJurVlcZf+AsKG8vOelfE8HS1Qg5dNTjft+nwQXnG2gAYXcb6xhRI41yWKsZOdIXs
+	 hCanYSSBygxCkvhEcyjXk6yZDGg2UpkAOxRoQT78owdq+eY6Pk2v+5D5yi1kmFGj8dmPt
+	 cOEoRNe2GGNohtcp6KXT/IWEhaYrwuia4H/Ji0E0FguzNZ7c1h8yQ8/CPoDMT2ixiyw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797366582;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cl8ywFWVqRvjVFhMkmcVZRfnCXQypPPUHkSjQTQ4xpk=;
+	b=NU2nQMmxN6FyA6FjTbE8Mqo+hpOkuj9KtuIdIxo7jsZ9WwzL1oKDs/U7cfvJTQfDgj2E
+	 snM3dZ64/0NgX5zhVPiewlFAAOFT2tXlysTN/esW6Dj96+NtWOCOMMG9yrA26IlaDG4+y
+	 Zv+M+lx3DTqYXYOl+6a/kBvyE01A5eP66nnZVrG4VFRmv9S50jSzMDdVUWUOlJonUqEUG
+	 pPzH+od7eNCw1zVfJrpFtibr0tP8Jqhpi0UTFSRVmWmE7kJB61t3Em/pBRJaSv5yIXBv8
+	 ZUiox/tN+pzWQIkhurW72/2e22aEsg/fyLM/l+FGBzC2vPErPJjZERqD5A/c3mTEslA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fSWkDXaZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E018B606A31D;
+	Tue, 15 Dec 2026 20:29:41 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fSWkDXaZ
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797366581;
+	b=EB0RirlCeaFASv+FfQu0EaavxYRVVytQiWcltqR+iZpzxBS1V4X+pBS2GDz0y8s0ITrf
+	 L+5+b7RXDWkQ6RWX1rTe9gYUrTdtzuDSI/u0D4Fpch/y5pRBSkfOExRIpeOxpAef5woN/
+	 EBo98CZ2r42j5bvH00gq9qXH1IaEj9eCOuPFa1mtR4cklwfnrGkEacl/LUznsaIdI8aVW
+	 HHowDN6bpvJ0XpApy4wjGH9ZUco3AS/1r0qlUKswiRFYgGRBPU9yIgoaT8DTwdziGBdtI
+	 TqhMPezdk/Z4EJ+uT5rJlaWtp3KluEfKgZE40N/LTktNSLVrzZsf3MPYYLB9Hfqw5WQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797366581;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=cl8ywFWVqRvjVFhMkmcVZRfnCXQypPPUHkSjQTQ4xpk=;
+	b=ERyloCnWtUzscEQUHIN83N4OtTFbb0gEqCNvnQybORCPKES+USDyEVPhg+BZeMCCilbr
+	 DQzJi3S3lCxipHY/yIrl8vvP4+GHEfYW8/iPmht0EbIUl+hEbv8y+SW9UEFepn5+iV19k
+	 0cZjiOBg0o+QUOQtxOfnjJ1cIbfCiprfv42QBHbij2maEcYuZPaQsRHNL47BkZFH1tYfQ
+	 oGMQPLVh1FTX4FwmcPpCQd93UoA7dJWMbnS1eh+Nd4oYXZJfE0CHR1qlmM6aFuRIF/VbB
+	 Y8KnDppUYCPXHnX/v7tn/HmeKpkPJqpC3mdcJ2eWZYpyoOg9R+Vh9SE9SQIlg1zG8og==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BBC5606A31F;
-	Tue, 15 Dec 2026 20:28:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BBC5606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=zpeJuq4k;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=NMe440Qq
-Date: Tue, 15 Dec 2026 21:28:35 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797366517;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=IVqHswGuW3Nv33NF+lCZJ/GiRRhR14+LG4kMfEcdXy0=;
-	b=zpeJuq4kEvkn8a9xwm2FR+6FcAnX/9wFdnzI0+nyman5JiHSmiNLkvriA1hlWcDtCeYYtO
-	XtEuNz9ROIgB0KrC60FkJaUze1Uxhw23flMFePS1YFN7AulrQG0q3nHtOQORPUF52NlOJ2
-	Ql/wxHoUYTaMsbtXGbIPK2jPxzGAsZCKwbU73HyaGX1El+PPCPwOvfeRqfTIngpaIy4gr8
-	AJbKuvCCQhczJC651SIAj1TNPJy5GS1SQQm9sFhWzEg2fvxziDm/uTlFdTBkVnxFTkII/0
-	epWbbS1agyRMiKntuXL2gtx69N49/393rXYaqr5A/z4NcUxDRto9VFZDQMFTzg==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797366517;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=IVqHswGuW3Nv33NF+lCZJ/GiRRhR14+LG4kMfEcdXy0=;
-	b=NMe440QqacLALZk4+isrtXhy4ygdfQYFt6PGhShEcHsNvryrzCYzGiTSY+OgRYTh4waaEw
-	YCcmmetQEFBdKtDg==
-From: "Ahmed S. Darwish" <darwi@linutronix.de>
-To: sashiko-reviews@lists.linux.dev
-Cc: Nathan Chancellor <nathan@kernel.org>, Nicolas Schier <nsc@kernel.org>,
-	Julian Braha <julianbraha@gmail.com>,
-	Emanuele Rocca <ema@debian.org>,
-	Clark Williams <clrkwllms@kernel.org>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	John Ogness <john.ogness@linutronix.de>,
-	Derek Barbosa <debarbos@redhat.com>,
-	Zbigniew =?utf-8?Q?J=C4=99drzejewski-Szmek?= <zbyszek@amutable.com>,
-	Daan De Meyer <daan.j.demeyer@gmail.com>,
-	Luca Boccassi <luca.boccassi@gmail.com>,
-	linux-rt-devel@lists.linux.dev, debian-kernel@lists.debian.org,
-	linux-kbuild@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 05/11] kconfig-audit: Split policy schema for
- component reuse
-Message-ID: <ayGi80k39ghtnqxV@lx-t490>
-References: <20261203224916.118064-1-darwi@linutronix.de>
- <20261203224916.118064-6-darwi@linutronix.de>
- <sashiko-outbox-250777@kernel.org>
+	by smtp.kernel.org (Postfix) with ESMTPS id 224771F01565;
+	Tue, 15 Dec 2026 20:29:41 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797366581;
+	bh=cl8ywFWVqRvjVFhMkmcVZRfnCXQypPPUHkSjQTQ4xpk=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=fSWkDXaZamoxv7JYQ24UEY3kUrV6f9xDyj/gFB6I/i38Ahj5oV3IEZVh7M0R74d/4
+	 eFSo2IzYO2k78shdGlPslH7ZPtT3AmbdmD4iv6fsmhky3uw0ARg8n6dnmCmoGUb+Qc
+	 85Ls/O5Nc7azik8PbPboGdzUlp2U+lOX7UA4y7f218LdypyGS1vKIgQg/n1CXDoicF
+	 iBgGqsM5Slg5eN2xQJHjFWS+IGSS5WYq/QtqcD+hRCp5pRDu+F+08+pv5Oyyplp/oq
+	 SbIgjqFNwIjdZ+qYs1P2NN16WuU0UFJBD+VjxL54oR+dvAE+K1nA3lfNpTWq8hZAli
+	 dwCQX2JVvZsXg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9012554335;
+	Tue, 15 Dec 2026 20:29:40 +0000 (UTC)
+From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 14:29:41 -0600
+Subject: [PATCH] drm/radeon: Bound the IB size of non-VM command
+ submissions
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,51 +83,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <sashiko-outbox-250777@kernel.org>
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-kbug-l2846-2-v1-1-c5fb026c7e34@gmail.com>
+X-B4-Tracking: v=1; b=H4sIADSjIWsC/yXMQQqDMBBA0avIrB1oBo1Dr1JcNHHUqWJLokUQ7
+ 27U5Vv8v0GUoBLhmW0Q5K9Rv1OCyTPw/XvqBLVJBnqQNWRKHNzS4UhcWCQUJ9xaZuLKQ0p+QVp
+ dr92rvh0X9xE/nw/Y9wNzmIszcAAAAA==
+X-Change-ID: 20261215-kbug-l2846-2-ebe8f688287c
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
+Cc: David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
+ Zijie Zhao <zzjas98@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797366580; l=1756;
+ i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
+ bh=2GATG+EQfcVNh9uUwYVn6a+Q1XLL5Yz/5rbnBlvNJOU=;
+ b=w6rqnSMI25uZpSM4+SDZnhcEhZf8oRP1Y+GcqWnF1iV2ca8Ghewiz3dcsxqXy5/4fNt8YbBAO
+ 8C0yFOsST8dA5M7LrjV4sVth+FTYxTuRN+uD01j/TkN1qgRXwku2Cdd
+X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
+ pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
+X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
+ auth_id=1816
+X-Original-From: Zijie Zhao <zzjas98@gmail.com>
+Reply-To: zzjas98@gmail.com
+Content-Transfer-Encoding: 7bit
 
-On Fri, 04 Dec 2026, sashiko-bot@kernel.org wrote:
+From: Zijie Zhao <zzjas98@gmail.com>
 
->
-> [Severity: Low]
-> Should validate_yaml() also catch jsonschema.exceptions.RefResolutionError?
->
-> Draft7Validator.check_schema() only validates metaschema grammar, so $ref
-> targets are resolved lazily during schema.validator.validate().  Because
-> RefResolutionError does not inherit from ValidationError, a broken $ref
-> escapes with a traceback and exit status 1 instead of os.EX_DATAERR.
->
+radeon_cs_ib_fill() only limits the IB length for VM submissions since
+the non-VM check was dropped. Without it, length_dw * 4 can wrap and
+radeon_ib_get() returns an IB smaller than length_dw, so the command
+stream checker reads and patches memory past its end.
 
-Now fixed in v3.
+Reject IBs larger than the IB pool. They could never be allocated, so
+no valid submission is affected.
 
->
-> [Severity: Low]
-> Can resolving rule_schema_f and self.schema_f independently break $ref
-> lookup when schema files are symlinked?
->
-> If policy-v1.yml or rule.yml is individually symlinked to a different
-> directory or basename (as in Nix or symlink-farm packaging), resolving
-> rule.yml relative to base_uri in _create_validator() will miss the
-> preloaded store key and fall back to remote loading, failing validation.
->
-> Resolving self.schema_f.parent once and deriving both URIs from that
-> directory would keep base_uri and the store keys aligned.
->
+Found by a static analysis tool.
 
-No, this will just lead to useless code complexity.  That is, it's not a
-supported use-case.
+Fixes: 28a326c592e3 ("drm/radeon: fixup locking inversion between, mmap_sem and reservations")
+Cc: stable@vger.kernel.org
+Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+---
+The fix and the changelog were drafted with AI assistance (Claude Code,
+with a second review by OpenAI Codex), then reviewed by the submitter.
 
->
-> [Severity: Low]
-> Will jsonschema.RefResolver and the resolver= argument emit deprecation
-> warnings on jsonschema >= 4.18.0?
->
+Testing:
+- Compile-tested on x86_64 (allmodconfig, W=1):
+  drivers/gpu/drm/radeon/radeon_cs.o; no new warnings.
+- checkpatch.pl --strict: no errors or warnings.
+---
+ drivers/gpu/drm/radeon/radeon_cs.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Duh, jsonschema 3 has different APIs from jsonscheme 4 here :(
+diff --git a/drivers/gpu/drm/radeon/radeon_cs.c b/drivers/gpu/drm/radeon/radeon_cs.c
+index 2b3a2e3377ff..04f88bc7e291 100644
+--- a/drivers/gpu/drm/radeon/radeon_cs.c
++++ b/drivers/gpu/drm/radeon/radeon_cs.c
+@@ -655,6 +655,10 @@ static int radeon_cs_ib_fill(struct radeon_device *rdev, struct radeon_cs_parser
+ 		}
+ 	}
+ 	ib_chunk = parser->chunk_ib;
++	if (ib_chunk->length_dw > RADEON_IB_POOL_SIZE * 64 * 1024 / 4) {
++		DRM_ERROR("cs IB too big: %u\n", ib_chunk->length_dw);
++		return -EINVAL;
++	}
+ 
+ 	r =  radeon_ib_get(rdev, parser->ring, &parser->ib,
+ 			   vm, ib_chunk->length_dw * 4);
 
-Debian Bullseye and the like ships jsonschema 3, while newer distros ship
-jsonschema 4.  I'm researching a clean solution.
+---
+base-commit: 9d51c9ed1cd033a1aa7318dee554635ca4a6661e
+change-id: 20261215-kbug-l2846-2-ebe8f688287c
 
-Thanks,
-Ahmed
+Best regards,
+--  
+Zijie Zhao <zzjas98@gmail.com>
+
+
