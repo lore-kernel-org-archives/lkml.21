@@ -1,103 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374723;
-	b=rXrp8Fw1rXhzPFkvwzIh71seBZzHjlaA1zeTq1nANfIdwCza2i6wHEQM7JuHjw04uJiN
-	 QUDmWKu35niSMYSYVhtPqYSl71DFail7ly0zXQA+ecbqAvmwJc4/W0g8dWmF/O3zfqrZs
-	 hnlejzGMkSFaW2im214qh3O14IBWDRQEJNulF+XmZP8sasiMoONFTcpyZvsPwityjBhHJ
-	 Jn/i/MwQnaVLHx/tt8IhAwcuv7nsBOJMkfu2kaaopAfKAa0Rl7OogXTDVIj5MRAHiDU3Y
-	 oyTenK1X4fi7RT6+l7CMugsFVErXkNuZ/f18O4OIvQJ37ytkDQzPsYib5CBixPGQU1w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374723;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797374789;
+	b=gB2FDv6l2oId4zs61ZV7EI8UdhOYqggjct1IX3Q3gEJy8G5az/f3sGFAgS/y0Myqo0k0
+	 EAWUqjNvub6xwba1PFOkLSiHDZt+9DRlgZLJapwCO9967qFThme1NenGIkIdhu063w7g9
+	 oYvAsTDc0WZSej+0wzDfjEGg2rMTvMmQpbEnfOxZrRnSTE0NGmgFnFxLjHmrwJiA7AAIf
+	 +Cez6k33HiJdWs5LkSQhHiBIclFXCQsNIAOVDXVnMlOCTe0c2bvwsqymcMjVn4riq4rUi
+	 y2//GLYJX0RLKrY0FZdAq69KXxy5NnmvRruOxfmPEFHS0uhx/PGKBv3Jl9rPPbGpq9w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374789;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding;
-	bh=ukdhBBXgtoRlfwkC5Gu0Y1kXXe+r/nK6U+mB2Yf3e0w=;
-	b=sOGd3KBM7JOWwkgyy7+ZrWoC5RIqYtbilDd5tgWM4vz0UjfAeGcWdufOGP1vzFdbraYN
-	 x6BqaXqWpkmhBtd14EX71EhaMES+AHr/NRXQ7gFz7un0Q5xyLGrJLj0bp832AyND55StI
-	 j5TxNjtfvYIeG369G2glRZ95MMTAa53P2QTyD6NzdvpE7rPcgNCdilb+xgBjdFKz04/HE
-	 QRnznfFkZtdFlUdXy7Dph2CPzXY+ozsSQV41vmaEKE29tX9lbiLpE+8QYPnEys3e/W0Mv
-	 spnYDrw7Y+lkG36nfLIQSMLByJXcz9jF9HRNeNWW+qSOMmF5cYw21IBeWWk3fFAP/TA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=7YVhkCvxLZFl0Q7yt62issvZVGdgvOx8v6fv1Z8UcXw=;
+	b=VZ0zoJo/DFePDewwJyx8l68M77+j4jki3Cw2i3W1aEMTHouqep3plX6QnebKPseuZt/P
+	 skujIhUhytDgUeTFwkdpvebXIpkQPmzFlSghUlDOZ6yJP4S6ND7EkPYhxjG439P+nSf9p
+	 549faV6IhU1Y16J4H9Pt7skFopOtMFBmqqwDrAhgsj3VAy4JqyC/YuAy9Fcg2MdyPjEsR
+	 8ddTHWigDRmAum6HejCKnk4d2Efm2yoi5OJ4fNj8FhCSgZmc7SXUZ04jxx8BbrGSbpYmk
+	 pGS4jQHRp6AvOfhjychnPX098Ms0rN7IHd6DI1XXcwxBT8C/kybRqd1IQ1wcwhMYjhA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVFzdLCI;
-	arc=none smtp.remote-ip=209.85.128.54
-Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nnce2NG3;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.42
+Received: from mail-yx1-f42.google.com (mail-yx1-f42.google.com [74.125.224.42])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8A9D1606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:45:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8A9D1606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFD2D606A322
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:46:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DFD2D606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GVFzdLCI
-Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bc2f602ac1so9712125e9.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:45:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Nnce2NG3
+Received: by mail-yx1-f42.google.com with SMTP id 956f58d0204a3-67990a45e02so1449397d50.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:46:28 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797374788; cv=none;
+        d=google.com; s=arc-20260327;
+        b=cEVKQinbqpF9sesfiDfs79lb34EKW3owF5g1GmjxzwTmY+wPvC/avU3qtCF4aMoKNF
+         HU38zjjjYZKVqxaPsAVEb0LRqgwpTxVjiqflOijPx94ExAAXsWICmStCC/E51sYLqVy1
+         2HFsw7j5t+ZjU6kNd1XUD0S/kg7g5WqhR1TvfD4TkVae4H7sfYSVQnSojl18n24/+PiW
+         h5ylcfH48QwuFz1d0V76VF+p0TjlCPzg8ujmGktlI1UUaiWHlwMn2VqIHCTKboE/sGPN
+         nwp6TjvMqmw3UEcptjWwVm49OOYkEaqhR5WjmrIPnH4/9AUU2wr69iFoQesQRPKurAjr
+         NKzw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=7YVhkCvxLZFl0Q7yt62issvZVGdgvOx8v6fv1Z8UcXw=;
+        fh=6UGcZgvxz3TEwhStmxGRBl6enyRs/9Hf3pe1nHmYPog=;
+        b=hGFzWnEXjDSDcp0c2i8MCP4t3NDlb4ieOCyZCVNC8hXC6VtORrbkY7QSvobJZ4yXj2
+         Ep1Ji+k0ULygNDCFMEHUVFSMFEKSq3XCeUOPmA31lfziQgeSDtAXlWTXCSmqoju6X/do
+         rLm/kCJesf8Qj6DYWcIlIzuRX/0TYQ+zcQ5wXDFAehMgfYfZ8atDYIPVnZqOwF9s70z9
+         zOpKxOYSUFa2/dj5D+aA3LySJnPcjHb4RfKBXkv5NjRg1LI5yCp2nWrc3Alt6HRGOw9X
+         J1kT99T2c2fIW3dH029gB6XD6BfuXq7Qm2rIRvt896BupizYjUX126oufCJtn8LRUv4G
+         XB1Q==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797374722; x=1797979522; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ukdhBBXgtoRlfwkC5Gu0Y1kXXe+r/nK6U+mB2Yf3e0w=;
-        b=GVFzdLCIiXtiiAVXSM8LoaGCZnpsrD0r8EFD865hmhHix1JslRsZiDGgiBBgtqsBF5
-         DyfrOMx7Z8ZxJCoGhqFOBYDtHRvK42FO2CFlP4lhB9LAodcXKeYLOX/Y2xDG/YuY/22Y
-         Mak5eDMs62WTKsg5ZBNW5+6fXadLgFodLDItsV9scqb6XsWHfy7JSGDv89CpknCqOb70
-         Lgy20BM1wjJ91vQmYP8PtOfo/uFNbH4fbt8deCg4msygUDvDI74R7bbHkBbEXBpWF3RL
-         tvc0rkzqFktdRWVViODaHeKlvE12QGL3VcGmfDxOypU302OX1MaDZAYOhLuAzzNreirA
-         zGvA==
+        d=gmail.com; s=20260707; t=1797374788; x=1797979588; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7YVhkCvxLZFl0Q7yt62issvZVGdgvOx8v6fv1Z8UcXw=;
+        b=Nnce2NG33LtMraOG7wi2LLv7RGVujbD8wLAET0vDhbT9UvJ/ydZwS5EI8U4sKEqsNI
+         128GSQ6zuFfVm7QD9qf7DoJbSyLEBog7Qw1oTiITms0LJnofK9Vt5tO612WBYFUZK0zM
+         vq72AZkhttbybYD+rNOcTqqdAnNoeshMYakvVL+0NTHta8XjqOWHyfp+hzsZWb5dagQf
+         iRUi7iEqIgCxhKvw0Lyzare+FbFEmjh3cSA49mN60F8iVI7sQuby99aC9E2C5FZtTzwV
+         H91STKTwmkbjy4pKJggC/CTbFPjQs9vzfCEnzO+3CpLEHJHzDalqdgDaE/gBMawoLmqj
+         92hA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797374722; x=1797979522;
-        h=content-transfer-encoding:content-disposition:content-type
-         :mime-version:references:in-reply-to:message-id:date:subject:cc:to
-         :from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ukdhBBXgtoRlfwkC5Gu0Y1kXXe+r/nK6U+mB2Yf3e0w=;
-        b=TaKzedeOpG8OBcUpZMF+8onWlBObv68DNwhPdE//IIL6WwWdbv7UPC4OJOCARpzQu3
-         qXkXlj4FYPbUc0BXT5F0muLJ3uhODUoQJre5HOE4hOpJwHFlxUWqBA3Uk67BqLEGVqvS
-         ylONCS8IaEK5p1BtywPc0lvo1qE9xz6RyADOGjCKlIJn9xaYF6rndVM2e0iZiWqIkFc9
-         jkssyVCBx+uLOOnkKxbcKVNnlILm/V4bhdWNXD/F5MgCoAnUrQ803wTFWq/yeaNi52bC
-         bh5+yIue21nWQyCb4J+1eXC8FiRC1Weted0CtdY0TfFR7zzUFfE2/1YfA4VSBX1xO8eg
-         XuYQ==
-X-Forwarded-Encrypted: i=1; AL+hErEBcDlvfDwJ0CbtqAOonmKw3OrGXodD6J0tqo3qvpnwEnHXGBTgCQHmi+WqRReAkaMQuZxkzrwiG5VA40U=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHYJJCrLwwSt7vaw3KCL8taHOm1WCbsx8423utchrDHNmxjh+2R
-	Lgh6KJrYe23Koge2LP+yFBP0AbmDNZUJ6zJSs1xuDriHIETtq+oBftkF
-X-Gm-Gg: AZFdTZdUWp930S7bLT3je4BexMZZKK8mFXLRIBQnrdz4CcHrCswZLrQd0iEgXLiIHkI
-	BYJdZYbjoQ42DshO7ls3TZ86Fb/dSZJ0nSVb1PLvyj1q77wpAY5p1oHwQNVe6/1n+uhnlJXAkVb
-	wnL+JSnNbSAspw1jH0NbDNtar4VW0DyuigHoSoM7G5h3yCpGKk1/ZCjtcH7DzZmcY9kqEp32j8/
-	+8PALBDnTICEwxkDPDxzfoyVeCm7JbWpxSLYUBNoEqPyqIt/8LbNKSb0703n/T/JBUh7hL4VQ8j
-	50iLlKaqxShMsNZOUusME+wA8YnuCrc53Cpsjt5/8rtWRI718B2Vr7ihVg/WkE9Xt1RF+YLtpF9
-	uFP+OylKY6APShN8ZsMkSz6ruUSC9Z6jV4J9BL1kndz/nsz8GI1oi9WQs7tqiyEFtrRI+rrjWtB
-	cIcj6vpGzFb5IokLs4mcUwsyiUkqOLyWYsKu1MN98xLYn7fXGjXC5tPcmfbIXrYGjE/nIKQ6mbo
-	bCEfWWbUtmMomX9E1giP49uUNGCjQGOvC74t98I7bLni7CrT2pXBtOQAsnmN6CQeWSJLcGfjyS5
-	ETHu71JvBCxcnRlylnoiE7FoN0cfyu2VF0fmNG51NtysWB6HtQ==
-X-Received: by 2002:a05:600c:1989:b0:4bc:3a74:5cd4 with SMTP id 5b1f17b1804b1-4bd936aa0d0mr8880085e9.13.1797374721625;
-        Tue, 15 Dec 2026 14:45:21 -0800 (PST)
-Received: from Oarchx1c ([95.179.249.152])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd928131b2sm18401735e9.0.2026.12.15.14.45.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 14:45:20 -0800 (PST)
-From: Oarora Etimis <oaroraetimis@gmail.com>
-To: Sidharth Saha <ssaha2000@gmail.com>
-Cc: Louis Chauvet <louis.chauvet@bootlin.com>,
-	Haneen Mohammed <hamohammed.sa@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Melissa Wen <melissa.srw@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] drm/vkms: stop the composer before the vblank state is released
-Date: Tue, 15 Dec 2026 23:45:13 +0100
-Message-ID: <ayHAwJlPR6_obiKC@Oarora>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <51ca0c6e-a060-4073-ae65-df49ef58b3a7@gmail.com>
-References: <20261209161551.560226-1-oaroraetimis@gmail.com> <51ca0c6e-a060-4073-ae65-df49ef58b3a7@gmail.com>
+        d=1e100.net; s=20260707; t=1797374788; x=1797979588;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=7YVhkCvxLZFl0Q7yt62issvZVGdgvOx8v6fv1Z8UcXw=;
+        b=QZB9cQ35uALs5w9pJeei1FCmXmLzYpFJkbMyP7diM553977wKrJydbl7YO6y0mitfk
+         npDXQpi+FFi6+91QDiArTKChM5rB7T73kWiXzjOBPAeGc84u+xbRDUMu6yFck6aeeBPJ
+         bSAMtrjejbytnuzFF2f3EvMmmofIfIdFOl5ClQKo7xLgQrMZk5PDG8875g/RBIgXY5es
+         SxWvRXLThJ6Bq/zw7V4m0lufQ5E9LV2s0Mu8T/SV3V4CakWcW6GZv+g0YmxAJOiygVGI
+         8BYEIipgMNquPs/3QoqWR8QAQYBnsNSzvIWuQfTivP3+2lwzuId9gcCANgvHEgGxZg4q
+         ItnA==
+X-Forwarded-Encrypted: i=1; AL+hErHHWBGiUWJxW4c+iNaNVYseLte0K9MTutecVUqqJimqGThXHqb37QfqatEyHK6n72Hz18+NbZJc6kSvca4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGFe4VpxeJJcQes6v7WQztff6Fvzhq76Qhav1Hg4at+GumXKygI
+	q9ZqOygqWpd3HGPjHllVmXaiQhUVk8kvrM/RHWqeS6Jw/qAV8MU+IP07bm6cVstQwUW+mgfun10
+	FYLHp2uTGAyqx0zQs8FXyX/CN4avJoko=
+X-Gm-Gg: AZFdTZfrhId4fgvUfY6Zq4s4Bbl6tcWNMSvI4bjYJKbk1xY15EYBBOGjeKP2npHOHlH
+	ybENHF+c+R2bzfK6xhIqhMnnsmCOKRcsFNaviv2Z32s0MxEy1ZuiXnR/OqvTvjXiGR/bb2zYSw7
+	TGkRgiUI5wDp1+2ez8DsEKU37kmcrce6zpD1LbLhU6D4AP8AY86FipjPC94ntYWPe98ns1s8E5i
+	dGsA0tefYGFNM7pl8Fn3Wn6B91sBK7XewxeDeGprgT5yt0j5EM2xRWunN3DfIPOh/17SC3plmg7
+	mItzHMyAAopApQ6h/MfumifO7EN0z2n6xCdHp/QkbOyhi8bQgn67QBNGUzlJIITB+Z+DeEMIuHh
+	7mB3zaJNxkDkcPereRW4Kob/seXReW7NpOyU9ltEW6L/vvwAknAXF6ZN3IqrwI6wHte7Slnbrbv
+	iUejMgKw==
+X-Received: by 2002:a05:690e:47dd:10b0:67d:eb6d:7421 with SMTP id
+ 956f58d0204a3-680a45206a4mr191869d50.88.1797374787849; Tue, 15 Dec 2026
+ 14:46:27 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,75 +104,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
+References: <20261206182304.105150-1-prasanth.padarthi10@gmail.com>
+ <20261206182304.105150-4-prasanth.padarthi10@gmail.com> <20261207-tweed-excretion-df315bcd8634@spud>
+ <CAMFFDGi3TQcu_hVQ14oGzUjPEU4JUwvaz25jfQLXvvHeT=_2zw@mail.gmail.com> <20261215-handclap-choking-96fa99fa0ca7@spud>
+In-Reply-To: <20261215-handclap-choking-96fa99fa0ca7@spud>
+From: Prasanth <prasanth.padarthi10@gmail.com>
+Date: Wed, 16 Dec 2026 04:16:16 +0530
+X-Gm-Features: Aa3M54rF5_6tZr_XJSdDAuvhS26vbrp3uuY4ktxxk0p8tO3mKxTyHqaDUVmkJOs
+Message-ID: <CAMFFDGh-o53xgBtgikKpHm4B3NE-cB2aWcxgpqixmBpcrofcHw@mail.gmail.com>
+Subject: Re: [RFC PATCH v1 3/6] dt-bindings: remoteproc: Add ASPEED AST2600 SSP
+To: Conor Dooley <conor@kernel.org>
+Cc: linux-remoteproc@vger.kernel.org, Bjorn Andersson <andersson@kernel.org>, 
+	Mathieu Poirier <mathieu.poirier@linaro.org>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Joel Stanley <joel@jms.id.au>, 
+	Andrew Jeffery <andrew@codeconstruct.com.au>, Ryan Chen <ryan_chen@aspeedtech.com>, 
+	Billy Tsai <billy_tsai@aspeedtech.com>, Shuah Khan <shuah@kernel.org>, devicetree@vger.kernel.org, 
+	linux-arm-kernel@lists.infradead.org, linux-aspeed@lists.ozlabs.org, 
+	linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 15, 2026 at 01:47:23PM -0700, Sidharth Saha wrote:
-Hi,
-> Hi Oarora,
-> 
-> On Wed, Dec 09, 2026 at 05:15:51PM +0100, Oarora Etimis wrote:
-> > The writeback cleanup runs after dev->vblank is freed and calls
-> > vkms_set_composer(out, false), which can put the vblank reference on
-> > freed memory. Drop the composer reference in vkms_destroy() while the
-> > array is still allocated, so that cleanup observes composer_enabled ==
-> > false and skips the put.
-> 
-> I've been chasing a different bug in the same place, and I think the
-> fix for it changes the premise of this patch, so I wanted to raise it
-> before either of us goes further.
-> 
-> kms_writeback@writeback-check-output times out on vkms (out-fence wait,
-> 1 s) whenever writeback-fb-id ran before it in the same IGT process,
-> and every writeback test then keeps failing until vkms is reloaded.
-> That's the sixth kms_writeback entry in vkms-none-fails.txt; the other
-> five come from CI's pinned IGT, which I'll report separately.
-> 
-> The cause, as far as I can tell, is that writeback and CRC capture share
-> the composer_enabled bool (the "Writeback support" item in the vkms.rst
-> TODO). The writeback core cleans up a job from system_long_wq after
-> signalling its fence, so job N's vkms_wb_cleanup_job() can run after job
-> N+1's vkms_wb_atomic_commit() has already enabled the composer. Its
-> vkms_set_composer(out, false) then disables composition while job N+1
-> is pending, so job N+1 is never composed and its fence never signals.
-> With temporary prints on drm-misc-next (b95aec41b479) I see exactly
-> that order: queue A, queue B, A composed and completed, cleanup A, and
-> no composition of B.
-> 
-> It then stays broken because drm_writeback_signal_completion() completes
-> the oldest queued job: B stays at the head of job_queue, so each later
-> job completes its predecessor's fence instead of its own.
-> 
-> Reproducer, on a freshly loaded vkms:
-> 
->   kms_writeback --run-subtest writeback-fb-id,writeback-check-output
-> 
-> It fails every time for me, passes with a 200 ms pause between the
-> two subtests (--hook 'post-subtest:sleep 0.2'), and passes when they
-> run as separate processes.
-> 
-> I'd like to fix this by replacing the bool with a reference count: one
-> reference held by CRC capture while it is enabled, and one per
-> committed writeback job until its cleanup. A quick prototype of that
-> makes the reproducer and repeated full kms_writeback runs pass, with
-> kms_pipe_crc_basic unchanged.
-> 
-> The overlap with your patch is that a refcount takes away the
-> "composer_enabled is already false, so skip the put" behaviour this fix
-> relies on: a job still holding a reference at teardown would drop it in
-> its own cleanup, after dev->vblank is freed. So the teardown case would
-> need handling in the refcount patch itself, probably along the lines of
-> the drmm release action the Sashiko review suggested.
-> 
-> How would you and Louis prefer to order this? I'm happy to base the
-> refcount patch on top of yours if it's going in, or to handle teardown
-> in the refcount patch instead, whichever you think is cleaner.
-> 
-We already have a similar series in the review queue --thank for your contribution!
-> I used an AI assistant (Claude Code) to help investigate this and to draft
-> the prototype; the reproducer and test results above are from my own runs.
-> I'll write the actual patch myself.
-> 
-> Thanks,
-> Sidharth
+> Secondly, this is fine to keep if there is a user and as required if it
+> is always present. It's actually preferred to be as complete as
+> possible.
+
+Thanks, Conor. I'll keep aspeed,scu required in the next revision.
+The current lab driver uses the SCU phandle to control the CM3 enable
+and reset bits and to program the SSP DDR window. I'll explain that
+in the binding commit message.
+
+> That said, if this scu controls the SSP, does that mean linux also
+> should control the clocks etc of this device?
+
+The lab driver starts and stops the CM3 through SCUA00 on the
+B650D4U. Those tests used the board's existing boot-time clock
+configuration. I haven't established whether the SSP has a separate
+clock gate that Linux needs to manage. I'll check that before
+finalizing the binding. If Linux needs to manage a separate clock
+input, I'll describe it in the binding and use the clock framework.
+
+Thanks,
+Prasanth
