@@ -1,78 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.7
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338300;
-	b=Pcvn9OqiHVFw4qsPCNyd45x7EKJQGbd+f4R1s/PLjCTjZwfguamwCCSqqQERtLjhESp4
-	 pKTk1W9uV7MilqZ1mQscrZkdNQpFVCE1xy5V3y1XjvFOFywuonM6fAqSpDA+5uKIRCiJ9
-	 2hr+Aqv3caGKdkI/FAGUIFc0pK/J/c/ScyJ8suUI35VkyfMar+pv8+XEBcEeBXUflDlKB
-	 9WbXuersrgTXkwwRYUXw8n36oNlgbZiQfZwrqj3g6HanG5+Xzb4Yp0VbwCjT45hTLYryA
-	 CYR1y7gFOoYokEeI9oKXfAXhxufj9YmYFW+BqF213yMmDQ+KhlvjCZR4XWllo1Uz4Cw==
+	t=1797338310;
+	b=AeXSE1E8jOgL57uacERu0nRfXgKZRZ2UqcwNdY7e2dRDlEtTrfOhiAQYPJ2XYwfBEb3F
+	 Hfm0kK/T1rd/AF1YqFhl/E4+RwBaOe7WiJsY7etzHG5zVjJCIIuq1rq5APd8Mocm8aujA
+	 omepYy6TGREXqH8hSm9NmTo6Ruh/AfDmiKRDtmDrYII7o6rkP2AeJKhPZzm/i9yEYmoNm
+	 yyPuXTNsxmLFIIZ68KzAYMjpb83hYThwccju4TExVFAZkt7GM4OoJMrBfW4otimx92IU7
+	 dtThsCpKCvBfSixZnMPxUeKkGtSM501QyrU0GxkYKED34DQV1awGDdZ1hBsG2EMTBjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338300;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=6fc7e+QFvj9xtP1CmK6T44XSVRj/c+FQ0qVVLvA8t2w=;
-	b=AieFVIXyY72VVMCQC4ie4nmRxtLuMuEJ3vKluzRsPmbPQhhtrFTFR+hj8g4Vqr5+ZpPa
-	 tN5Kk/gWEPKA4/JaQQ9QNe2z3gt6OpYjkd6VwpnEaVyuaOR+1q7dB8RYWMMdFFlTFevP6
-	 STI8Ef0zTSj6eyPWfk1iQgvq27oMSpE89Ozi7tpsrR1eFaQwnpL4Shy1d+qlUVqZ/8dcz
-	 0tTHni7OukD0DTtVsyHka71xadV6RZ5QtCxqiVGBmi6dOV8a+JckurtN6rj5qEY9Uq5FU
-	 JZ456hcx9DhhEQOu8xtJcVGyZ9jMnpLJQqa/9BmyzT1F0xSPF/083U3DH30QbE1TKKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338310;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=VZJlLrHZNaUKq+F8t3qHat/e58m3Y9jPaqrFQOl5nrc=;
+	b=EYTNIj3kFwpCHBxDOVaT/DfbtaIgnxeBrgPccrh2+yQEQIVWJpH3V7y9JcfPaATAd0Wi
+	 NfTKjLKCWpiBoxXPWh2C82cWgacnZ78atFmChLRlP6ux8tuaTXhWLzgF6F7JinTl/9Uuh
+	 gZzVJBSCUr7LXFBbbADTk1p9FVBovsuti6Dh6w1zUK3p+tQQ5fF2h/obT4GrTYo9vzLbs
+	 Nzyryt2yZR9X/MH1kW1cWNXCy7zG1C/dH/+IAbj8Cdqh70cCE0kCYaHTO5smqNVHAXl+1
+	 dcSJFAaiwf9TqyVegwH1TynOINdQU92oqlGO15LPSpzrtIHUHZ1SvPHohk0u1ks7fRw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YNb1USR8;
-	arc=none smtp.remote-ip=192.198.163.7
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.7])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANNdwIqS;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53A4F606A337;
-	Tue, 15 Dec 2026 12:38:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53A4F606A337
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4796F606A327;
+	Tue, 15 Dec 2026 12:38:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=YNb1USR8
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797338301; x=1828874301;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=6fc7e+QFvj9xtP1CmK6T44XSVRj/c+FQ0qVVLvA8t2w=;
-  b=YNb1USR85GxbD/RTEAsjL2WkUCB3ZTE9w+eA2tyqphuzlXTydW4GkyGO
-   Addnso/fyvZKusKFixled3ttUmPm678t72WRTJL+yjPpMBPYULVDXGT68
-   pl+jqO6j6k7yrvpzjzniTh4UN2TpMr49q3GBePhv3k+A3LRB0+jPJ26ar
-   OyJWTYFHoAvao1PD2ug58UQfPQl/zOJS8PvAxBLv04FYWoNkG+LmXlPaz
-   EEXiE+wiN6HNwLDCZHPkCDSYE9MLbOEec2ygtBdcuSFt30WCNdpLQtC/b
-   K9AMo1GBHNpfb+Z8VWYREaWJQmWRwU717DEaFSYtBlpJrL8XTJnCELk5r
-   g==;
-X-CSE-ConnectionGUID: Qjn4f4dLTuuomV/+dpdfNA==
-X-CSE-MsgGUID: Oq3fqO/+TFChmnpDA/Eibg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6246535"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6246535"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa101.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 04:38:20 -0800
-X-CSE-ConnectionGUID: T3mUt55cQb6E/5aI5e+DjA==
-X-CSE-MsgGUID: 7vaRacJiT3i49pDAtIVi0Q==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="18994268"
-Received: from black.igk.intel.com ([10.91.253.5])
-  by fmviesa013.fm.intel.com with ESMTP; 15 Dec 2026 04:38:19 -0800
-Received: by black.igk.intel.com (Postfix, from userid 1008)
-	id BE4C29B; Tue, 15 Dec 2026 13:38:17 +0100 (CET)
-Date: Tue, 15 Dec 2026 13:38:17 +0100
-From: Heikki Krogerus <heikki.krogerus@linux.intel.com>
-To: Domen =?utf-8?B?S2/FvmFy?= <domen@dev.si>
-Cc: linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	mpearson-lenovo@squebb.ca
-Subject: Re: [BUG] usb: typec: ucsi: Lenovo Yoga Slim 7 14APU8 rejects
- SET_PDR with bit 25 set
-Message-ID: <ayE0uVzYxSI1eJpG@black.igk.intel.com>
-References: <CAMvcdZRwPpfwX7YY7cs1eraZMghirkn0Yw8+f4PW8r_UNSi3dA@mail.gmail.com>
- <CAMvcdZRNqT8LfxVFAybqy9P0X=j5XmscD2rA+OQcDWvSpf0EQA@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ANNdwIqS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5EDB1F00936;
+	Tue, 15 Dec 2026 12:38:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797338310;
+	bh=VZJlLrHZNaUKq+F8t3qHat/e58m3Y9jPaqrFQOl5nrc=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=ANNdwIqSuP6ULlONK4gwMdzzP6FBbDfQJZwC2fRnqJZRd+6TjjslN84lbSyd/Ai7Y
+	 iuuRd1QIuiJBJAcNTwWo6Yp91qfpOTjQc/GsR55Bl9VJ3GVgF3+dAOIA4gVM0fBvAB
+	 6WTWBwa5ZBja2bgpeEoo9lvLop8K960XTXejNBWA3U6P2e3dfttMMTEewtGjlpAl8m
+	 9zEjbrtxqQZqjlPZnzyUzTrpCcMD8NKZpPiLWadeW+QcvZ4fnXM2jzUzfkeYb+XiK9
+	 VURGzyNXPpvxxMFtyQWKPuU1V8rWlGya2S5YzJT+2FrHzSS5Q0rku4nXvISW6VDohV
+	 ixlQTcVkxBATQ==
+From: Vinod Koul <vkoul@kernel.org>
+To: dmaengine@vger.kernel.org, "Jeff C. Jensen" <kernel@nullptr.com>
+Cc: Frank Li <Frank.Li@kernel.org>, Michal Simek <michal.simek@amd.com>, 
+ Suraj Gupta <suraj.gupta2@amd.com>, 
+ Radhey Shyam Pandey <radhey.shyam.pandey@amd.com>, 
+ Alex Bereza <alex@bereza.email>, 
+ Folker Schwesinger <dev@folker-schwesinger.de>, 
+ Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+In-Reply-To: <20261115-xilinx-dma-work-v2-0-681ed00c15a1@nullptr.com>
+References: <20261115-xilinx-dma-work-v2-0-681ed00c15a1@nullptr.com>
+Subject: Re: [PATCH v2 0/3] dmaengine: xilinx_dma: Fix AXI DMA descriptor
+ ring ordering
+Message-Id: <179733830630.276377.1428119797461492879.b4-ty@kernel.org>
+Date: Tue, 15 Dec 2026 18:08:26 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,44 +64,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <CAMvcdZRNqT8LfxVFAybqy9P0X=j5XmscD2rA+OQcDWvSpf0EQA@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.14.3
 
-Hi,
 
-Please avoid top-posting on the mailing list.
-
-On Sat, Dec 12, 2026 at 05:55:30AM -0800, Domen Kožar wrote:
-> Hi,
+On Sun, 15 Nov 2026 19:43:03 -0800, Jeff C. Jensen wrote:
+> This series fixes descriptor handling problems in the AXI DMA driver
+> that I ran into while streaming from programmable logic into a single
+> S2MM channel on a Zynq-7020.
 > 
-> One additional finding. I repeated SET_PDR 0x0301000b while the laptop
-> was already a PD sink, receiving external power, with the battery full
-> and display active.
+> Patches 1 and 2 are small fixes to the preparation paths. A transfer
+> whose entries are all zero length built a descriptor with no segments,
+> and the cyclic period count could be truncated on 64-bit builds.
 > 
-> The command still returned EINVAL with the same UCSI error 4.
-> 
-> UCSI 1.2 section 4.5.10 specifies that the command should succeed when
-> the requested power direction is already in effect.
-> 
-> This makes the rejection reproducible without waiting for an
-> intermittent charging failure or requiring an actual power-role
-> reversal.
+> [...]
 
-It would be good to report this to Lenovo. The PPM (i.e. the firmware)
-can fail the command when the bit 25 is set, but the error code 4 is
-wrong. It means "Invalid command specific parameter", which is not the
-case here. The bit 25, or more accurately, bit 2 of the Power
-Direction Role field, has always been there.
+Applied, thanks!
 
-You proposed that we add a fallback mechanism. I'm assuming that you
-mean that if the command fails with the bit 25 set, the function
-attempts the command without bit 25, right?
+[1/3] dmaengine: xilinx_dma: Reject transfers that map no data
+      commit: 0dce3ce985e86f62a2b73cb7ed193f3d7a951277
+[2/3] dmaengine: xilinx_dma: Fix cyclic period count truncation
+      commit: e93c9b0d5f7d731bf15ea7835ede1c633cd1f282
+[3/3] dmaengine: xilinx_dma: Allocate AXI DMA segments in ring order
+      commit: 2b6e4a69e43061bccff1e697578cf2b7c2f03058
 
-That sounds good to me. Will you prepare the patch?
-
-Thanks,
-
+Best regards,
 -- 
-heikki
+~Vinod
+
+
