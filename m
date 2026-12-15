@@ -1,89 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797320927;
-	b=fzaC3E4VBbbeuufbx1AjC1RB9ZWEDw7YzdO4gnYL+zUs2i1FEjp3gH7TSC9lFvpcX9UC
-	 ppuWKjFdavRQT4NxHk0qbsFK0MtxwefG8OzGxiZiXhR1bVMwCPedoUOG4pxapK+em4dFW
-	 HrmCEAtvNOyBIKIO5CPb5t/gCXglt3da7ViR1t8XZg0ZfJiefIgTVZyTC5Rujmcu0Yeak
-	 lMV3EpZvVd3rzvbGy5ZNBCTzkaewbLPSlcaOyRbyLkQKBlalEd1V9i4TuG3PzHkVvV0a2
-	 G0mUKIRZHkZrhQLIEdSRDPI2zkr0CPZwXuFkwJ96Veye2Y+iUWkkMdNhA/lPjptjnrQ==
+	t=1797320928;
+	b=RlshTUq5ijq3pPAe8AEX8Bfh0FR1C2px9p2p3D/xuM+6Q4OtAizE3B8ouTkVHk6iDUwd
+	 R2U8iWpROglgHmnAGOR4OXOjXL2DcDprA4yrmXp6qQZEdooVWS/txUg/+Lv8rVubVKTTZ
+	 juPZ2QM7qgGOgHn7h6KcnIdfAwk37QTgilxjCkTXeRaXNjhcTg1ShTI9d/9gm7MIeOGOl
+	 aHmFhSAME/qvCXJ+8SD/GYeNtLpWTmQRvmrjj0HMCZpe1qirTOv2jbky4Ec6GvoEGPqOE
+	 Dk1jnJYsmkwyvh5sLQ513nAJCpNKr2DBTDAEWzGpqRp9APa+RCGsPblyG4hMOXnOm0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797320927;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:From:Reply-To:Subject:To:Cc:
-	 References:Content-Language:Autocrypt:Organization:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=UeWB0Nlvq52FJL7E1jj9HJ+e0wHsWPbW5Sp+p6yBy4w=;
-	b=NGQLG6BYBnPIzIcNELHmLrWx2ht0GqH7N+3RLd10cN6Nr/j9JfDPmB0E7Hu2roPSgHPR
-	 281mQMvoe09i/kbxIhKkg7UPQUtxeTKZ2OsVw/TmydU+OOP5mIwEYp8MCckWw4CtLKc64
-	 RR/q3/9LKrzdvCH+XNlI/dWlMMI/ky9Beei7+1bQ14LBqFctqecwSdUSMcKKQhoDNh5Ql
-	 sjcYBN08J2M0jCPZGp7CVYxkfuQuekPhP8vyXkAD0e59j8EtZ/uKzz6Te/eTCovY20g8L
-	 lWJdbVG4zJL7+PqfBxJI7gYg9lQThw7mVUIyoKpk0u6uFl3H98vb1hWzpwwkJNnPxCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797320928;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=YOAoIS4htotHodzOgg/v60pTBPdPJAjUmKR8M+KsPhA=;
+	b=ux8agB8LVUEiLwsITTPFbiqryIznDvA+l9BmfyouvXCFTTstHX/78yE6vQcPF8EfIFGc
+	 3JscpMcxS6SGSFp8U4J3zcu7lre2wMKJuGzwPUtFoc5DJr3eNIk4p0C7N2Mpduh/sAQkA
+	 zHY74k4fb7oqswzQOwbSTpxV0fgPEH8MEaglyjkiGfLIaipGC2wCRnD7NawWHuTVBLTKP
+	 Nhp6In6wxhvGxd+HPWWvp/wB24zxpuDjeAd2maDIBF4MRtSgBhCK5aX11i1J049vd+PwK
+	 nD2rViJwqFUAwRC2NSEloVilYJXPE72xThudh/qgl6w+8Ix/WQR+xdudr5l5rV+VTCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b="A/70PS3I";
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 398C5606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:48:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 398C5606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=FY9k7bT5;
+	arc=none smtp.remote-ip=111.22.67.151
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E5AF1606A327;
+	Tue, 15 Dec 2026 07:48:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5AF1606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=A/70PS3I
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-490d59c3edaso277289f8f.1
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 23:48:41 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=FY9k7bT5
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797320920; x=1797925720; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=UeWB0Nlvq52FJL7E1jj9HJ+e0wHsWPbW5Sp+p6yBy4w=;
-        b=A/70PS3IrSQ5kwX6IUfrJmWPUBIYu7UdBL5svKzNV1qVRunZF8IQhdY5Xx5CQjZlnc
-         Dy09TMuz5iFiFQdzjfkKLKNaiKkSUvRaj27S3/kaKaYLR5xwDySMLKcBKFmHGptM/xc2
-         XRyVqri0e16sq70/f3efd3roL+BAd8b9nxEn9MmjEBv50md764lNSCW/9GkcaJuoJs6u
-         +b5peTFFhoTVf7gtdZlijtVpXh51rNP6oXND3ZrS/2coa1Iv0KRnS2uuMhS/bLZRTZ5B
-         tnTOEyfXJpmmoXNk8voCZ9iXgxLeAO5xLbXthvTj1yMDPM7TaEk5hpeykV3ENgWmawBs
-         JB6Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797320920; x=1797925720;
-        h=content-transfer-encoding:content-type:in-reply-to:organization
-         :autocrypt:content-language:references:cc:to:subject:reply-to:from
-         :user-agent:mime-version:date:message-id:x-gm-gg:x-gm-message-state
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UeWB0Nlvq52FJL7E1jj9HJ+e0wHsWPbW5Sp+p6yBy4w=;
-        b=UA+JQwZu7Ydb/HINiHosNS6SufEvfWHkkmAfGsfJgqo1KhoHdmzsIpotKs20pe/W0y
-         FQq2EEl/En+DA+Ql1t2W2CYYctd0EyusvUkEekx7YLhTBUr9iS7CJ+nu5BJTA6sxNNJo
-         Rey7bFftRzjEoDyI7kMIDjz4PV4iJ+J5YT/kbipMvSWqN2sfSgBqfUtg324HhuJk8pON
-         aeWzAktn42zhD8wxFwp37Q08I9HBNW+y/c7uxcgXzPKtgxVWrBNEF86Gnfywc2UG8rG9
-         OdBs6Win4R0cIZnB61hoWuJVmZzO54X/ZMs/rQVryYMU//QeDEGbZwLesXtSB5ukx8vH
-         VixA==
-X-Forwarded-Encrypted: i=1; AL+hErGo9Ffqx+ifenhX/yuDSNCuDsi0/eMlST7qhdU4YUi+wYjjFSrgUSB1GWxOPTBH+ZyZf/cF0woaRUCRe4s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHQXc9aqKlU/Yh7Rx24uqCB+h0eUsSV8XMt3bYz9OsiaT5Eux6D
-	6fXHMHCJFN43o1P6YRUOZRm1zicf4WTb7bOxPntsRpR4JztbUoFC8MJvt3D8bpY46Wk=
-X-Gm-Gg: AZFdTZfqFcwZ8dOR0mOdAGepZH1RdF+Bb8Q+vgnnQPwYXLNFYw0LAgEmBlqgmysxmYk
-	wH55SifRTjP+AMYuha2/h7AIsCwNjdCihjlv5mhu2FcgHbx3ssdvtiOpiSJoc62sRJLW7dVfk/N
-	7BGvcq4oHCcysfldzxdtmgGVHh50diXcuvjslVEC9n9ggm5qbf1RdI1ZIB+WGGksjJ7GIo9XQSV
-	t/XNYq82uIeRH2OiYHszYX/RcMFvLrjmnxicyL1HNZ2ko3z1i8fXewoJnXiUUQ0pq+a7pHo6kLY
-	oFF45Z6uUY/0WG0KqWzyY6PTOD973CctM0Osqqcp3Mai7aTVydWA5ztIwSb1yTfmi51FJ+xt/+E
-	Pg3LLs73sHHd9TfLE+d2MuDsv0/Lm0bCi6eHCrbG5GOjInxy+W3bpoU/SYNuofvoOUM49/tFOKG
-	FH5YsA0/K5Olqys4aexbot2Avt/RYM1/iOffVbtwrjistekOrQFg22AW78iHwT6SS/PZ/oe7oz/
-	I3nf8fcHc4TDyrHOc/E6Pnc2zp1BK8Y6Z418i94eHKq2/6yYyzoctB2d4CEYr8UXZFJ0V++9Pjc
-	GfI70VeSr8SsqlCwmj4iXXE0MBCqW+HHdVzV2QmVHP/mUXAeupigraT3XTArWoqkB79681UgkqS
-	Wpzi4S9VIYGA3V0I92OpYJ7mygqpbGo3oQp781dVTA7h5zEP584o=
-X-Received: by 2002:a05:6000:4618:b0:491:eb12:e151 with SMTP id ffacd0b85a97d-4e9023f6f1amr2940549f8f.4.1797320919559;
-        Mon, 14 Dec 2026 23:48:39 -0800 (PST)
-Received: from ?IPV6:2a01:e0a:106d:1080:5524:ea29:a745:e19e? ([2a01:e0a:106d:1080:5524:ea29:a745:e19e])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e8f582bsm1781835f8f.28.2026.12.14.23.48.38
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 23:48:39 -0800 (PST)
-Message-ID: <9ad9e666-c4e2-4909-b6df-c65f48895ee9@linaro.org>
-Date: Tue, 15 Dec 2026 08:48:38 +0100
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=FY9k7bT5kqF5Sh+Yd0/w7AcbTkWmjBNT4MuyKPRZjC5PggsgpWjCJSyx01lBCUjRDGrRirdOY3hI/
+	 wK+gvAx7hKHPgcfrMuH8dFTD21aF7dkVt8k+jhyql3U6bANcG2veP6HjI/LDRBhJDxBKQTklyQhkHN
+	 HYWPWomVXsoOzJG0=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app02-12002 (RichMail) with SMTP id 2ee26b20f0daabd-41187;
+	Tue, 15 Dec 2026 15:48:43 +0800 (CST)
+X-RM-TRANSID:2ee26b20f0daabd-41187
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from localhost.localdomain (unknown[10.55.1.72])
+	by rmsmtp-syy-appsvr10-12010 (RichMail) with SMTP id 2eea6b20f0d9fbe-4b80a;
+	Tue, 15 Dec 2026 15:48:43 +0800 (CST)
+X-RM-TRANSID:2eea6b20f0d9fbe-4b80a
+From: tongzhiwei <tongzhiwei@cmss.chinamobile.com>
+To: Jens Axboe <axboe@kernel.dk>,
+	Alasdair Kergon <agk@redhat.com>,
+	Mike Snitzer <snitzer@kernel.org>
+Cc: tongzhiwei@cmss.chinamobile.com,
+	Mikulas Patocka <mpatocka@redhat.com>,
+	Benjamin Marzinski <bmarzins@redhat.com>,
+	Christoph Hellwig <hch@infradead.org>,
+	dm-devel@lists.linux.dev,
+	linux-block@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] block: warn about and reject a sub-sector discard granularity
+Date: Tue, 15 Dec 2026 15:47:36 +0800
+Message-ID: <20261215074738.1133-2-tongzhiwei@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.45.0.windows.1
+In-Reply-To: <20261215025224.1021-1-tongzhiwei@cmss.chinamobile.com>
+References: <20261215025224.1021-1-tongzhiwei@cmss.chinamobile.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,105 +76,121 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-From: Neil Armstrong <neil.armstrong@linaro.org>
-Reply-To: Neil Armstrong <neil.armstrong@linaro.org>
-Subject: Re: [PATCH v5 1/2] dt-bindings: clock: qcom: add SM8650 LPASS core &
- audio clock controllers
-To: Krzysztof Kozlowski <krzk@kernel.org>
-Cc: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
- Jerome Brunet <jbrunet+clk@baylibre.com>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, linux-arm-msm@vger.kernel.org,
- linux-clk@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org
-References: <20261214-topic-sm8650-el2-clks-v5-0-02f2fde714b7@linaro.org>
- <20261214-topic-sm8650-el2-clks-v5-1-02f2fde714b7@linaro.org>
- <20261215-accelerated-beautiful-nightingale-d1c59d@quoll>
-Content-Language: en-US, fr
-Autocrypt: addr=neil.armstrong@linaro.org; keydata=
- xsBNBE1ZBs8BCAD78xVLsXPwV/2qQx2FaO/7mhWL0Qodw8UcQJnkrWmgTFRobtTWxuRx8WWP
- GTjuhvbleoQ5Cxjr+v+1ARGCH46MxFP5DwauzPekwJUD5QKZlaw/bURTLmS2id5wWi3lqVH4
- BVF2WzvGyyeV1o4RTCYDnZ9VLLylJ9bneEaIs/7cjCEbipGGFlfIML3sfqnIvMAxIMZrvcl9
- qPV2k+KQ7q+aXavU5W+yLNn7QtXUB530Zlk/d2ETgzQ5FLYYnUDAaRl+8JUTjc0CNOTpCeik
- 80TZcE6f8M76Xa6yU8VcNko94Ck7iB4vj70q76P/J7kt98hklrr85/3NU3oti3nrIHmHABEB
- AAHNKk5laWwgQXJtc3Ryb25nIDxuZWlsLmFybXN0cm9uZ0BsaW5hcm8ub3JnPsLAkQQTAQoA
- OwIbIwULCQgHAwUVCgkICwUWAgMBAAIeAQIXgBYhBInsPQWERiF0UPIoSBaat7Gkz/iuBQJk
- Q5wSAhkBAAoJEBaat7Gkz/iuyhMIANiD94qDtUTJRfEW6GwXmtKWwl/mvqQtaTtZID2dos04
- YqBbshiJbejgVJjy+HODcNUIKBB3PSLaln4ltdsV73SBcwUNdzebfKspAQunCM22Mn6FBIxQ
- GizsMLcP/0FX4en9NaKGfK6ZdKK6kN1GR9YffMJd2P08EO8mHowmSRe/ExAODhAs9W7XXExw
- UNCY4pVJyRPpEhv373vvff60bHxc1k/FF9WaPscMt7hlkbFLUs85kHtQAmr8pV5Hy9ezsSRa
- GzJmiVclkPc2BY592IGBXRDQ38urXeM4nfhhvqA50b/nAEXc6FzqgXqDkEIwR66/Gbp0t3+r
- yQzpKRyQif3OwE0ETVkGzwEIALyKDN/OGURaHBVzwjgYq+ZtifvekdrSNl8TIDH8g1xicBYp
- QTbPn6bbSZbdvfeQPNCcD4/EhXZuhQXMcoJsQQQnO4vwVULmPGgtGf8PVc7dxKOeta+qUh6+
- SRh3vIcAUFHDT3f/Zdspz+e2E0hPV2hiSvICLk11qO6cyJE13zeNFoeY3ggrKY+IzbFomIZY
- 4yG6xI99NIPEVE9lNBXBKIlewIyVlkOaYvJWSV+p5gdJXOvScNN1epm5YHmf9aE2ZjnqZGoM
- Mtsyw18YoX9BqMFInxqYQQ3j/HpVgTSvmo5ea5qQDDUaCsaTf8UeDcwYOtgI8iL4oHcsGtUX
- oUk33HEAEQEAAcLAXwQYAQIACQUCTVkGzwIbDAAKCRAWmrexpM/4rrXiB/sGbkQ6itMrAIfn
- M7IbRuiSZS1unlySUVYu3SD6YBYnNi3G5EpbwfBNuT3H8//rVvtOFK4OD8cRYkxXRQmTvqa3
- 3eDIHu/zr1HMKErm+2SD6PO9umRef8V82o2oaCLvf4WeIssFjwB0b6a12opuRP7yo3E3gTCS
- KmbUuLv1CtxKQF+fUV1cVaTPMyT25Od+RC1K+iOR0F54oUJvJeq7fUzbn/KdlhA8XPGzwGRy
- 4zcsPWvwnXgfe5tk680fEKZVwOZKIEuJC3v+/yZpQzDvGYJvbyix0lHnrCzq43WefRHI5XTT
- QbM0WUIBIcGmq38+OgUsMYu4NzLu7uZFAcmp6h8g
-Organization: Linaro
-In-Reply-To: <20261215-accelerated-beautiful-nightingale-d1c59d@quoll>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/15/26 05:54, Krzysztof Kozlowski wrote:
-> On Mon, Dec 14, 2026 at 06:44:57PM +0100, Neil Armstrong wrote:
->> +  compatible:
->> +    enum:
->> +      - qcom,sm8650-lpassaoncc
->> +      - qcom,sm8650-lpassaudiocc
->> +      - qcom,sm8650-lpasscorecc
->> +      - qcom,sm8650-lpasshm
->> +
->> +  reg:
->> +    maxItems: 1
->> +
->> +  clocks:
->> +    minItems: 1
->> +    maxItems: 3
->> +
->> +  clock-names:
->> +    minItems: 1
->> +    items:
->> +      - const: bi_tcxo
->> +      - const: iface
->> +      - const: tx_mclk
->> +
->> +  power-domains:
->> +    maxItems: 1
->> +
->> +  required-opps:
->> +    maxItems: 1
->> +
->> +  '#clock-cells':
->> +    const: 1
->> +
->> +  '#power-domain-cells':
->> +    const: 1
->> +
->> +required:
->> +  - compatible
->> +  - reg
->> +  - clocks
->> +  - clock-names
->> +  - power-domains
->> +  - '#clock-cells'
-> 
-> Are you sure each device is a clock controller and needs clock-cells?
-> Your commit msg suggests that but lack of headers for all devices
-> suggests otherwise.
+A discard granularity smaller than a sector makes no sense: the
+discard alignment calculation divides by the granularity in
+512-byte sectors, so such a value shifts down to zero.
+blk_validate_limits() silently replaces the value, which hides
+the producer bug, so warn about it before the value is replaced.
 
+blk_stack_limits() has no equivalent check, but it also receives
+unvalidated input: dm_calculate_queue_limits() applies the
+target's io_hints() callback to a temporary queue_limits and
+stacks it directly, and that is how the since-fixed sector-unit
+chunk size of snapshot_io_hints() (commit d7216d7be2bb) crashed
+with a divide by zero in queue_limit_discard_alignment().
+Because stacking takes the maximum of the two granularities,
+the bad value has to be caught at the entry of blk_stack_limits(),
+before it disappears into the combined limits.
 
-Exact lpasshw only exposes a GDSC, will fix that,
+When blk_stack_limits() returns -EINVAL, dm_calculate_queue_limits()
+must fail the table load instead of printing a warning and
+loading a table whose limits do not reflect the target.  It
+already returns -EINVAL for invalid device areas, and its
+callers, dm_setup_md_queue() and dm_swap_table(), propagate
+errors unchanged, so this reaches the DM_TABLE_LOAD ioctl or
+the table swap.
 
-Neil
+Link: https://lore.kernel.org/r/20261120103040.610-1-tongzhiwei@cmss.chinamobile.com
+Tested-by: tongzhiwei <tongzhiwei@cmss.chinamobile.com>
 
-> 
-> Best regards,
-> Krzysztof
+Signed-off-by: tongzhiwei <tongzhiwei@cmss.chinamobile.com>
+---
+Changes since v1:
+- move the notes below the --- separator and shorten the
+  commit message, per review
+- use pr_warn_once() instead of WARN_ON_ONCE() in
+  blk_validate_limits(), because unprivileged input such as
+  an UBLK_F_UNPRIVILEGED_DEV ublk daemon can carry the value
+  and must not be able to trip panic_on_warn
+- return -EINVAL from blk_stack_limits() without WARN, to avoid
+  triggering panic_on_warn
+- add runtime testing
+
+NOTE: this commit is reviewed and worked by LLM and human.
+
+Thanks to Christoph Hellwig for the review and the encouragement
+to work on this issue.
+
+ block/blk-settings.c  | 13 ++++++++++++-
+ drivers/md/dm-table.c |  9 ++++++++-
+ 2 files changed, 20 insertions(+), 2 deletions(-)
+
+diff --git a/block/blk-settings.c b/block/blk-settings.c
+--- a/block/blk-settings.c
++++ b/block/blk-settings.c
+@@ -439,6 +439,11 @@
+ 
+ 	lim->max_discard_sectors =
+ 		min(lim->max_hw_discard_sectors, lim->max_user_discard_sectors);
++	if (lim->discard_granularity &&
++	    lim->discard_granularity < SECTOR_SIZE)
++		pr_warn_once("discard_granularity %u is smaller than a sector\n",
++			      lim->discard_granularity);
++
+ 
+ 	/*
+ 	 * When discard is not supported, discard_granularity should be reported
+@@ -783,13 +788,19 @@
+  *    ensure alignment with the bottom device. If no compatible sizes
+  *    and alignments exist, -1 is returned and the resulting top
+  *    queue_limits will have the misaligned flag set to indicate that
+- *    the alignment_offset is undefined.
++ *    the alignment_offset is undefined.  If the bottom limits contain
++ *    a value that is invalid outright, -EINVAL is returned without
++ *    touching the top limits.
+  */
+ int blk_stack_limits(struct queue_limits *t, struct queue_limits *b,
+ 		     sector_t start)
+ {
+ 	unsigned int top, bottom, alignment;
+ 	int ret = 0;
++
++	if (b->discard_granularity &&
++	    b->discard_granularity < SECTOR_SIZE)
++		return -EINVAL;
+ 
+ 	t->features |= (b->features & BLK_FEAT_INHERIT_MASK);
+ 
+diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
+--- a/drivers/md/dm-table.c
++++ b/drivers/md/dm-table.c
+@@ -1781,6 +1781,7 @@
+ 	struct queue_limits ti_limits;
+ 	unsigned int zone_sectors = 0;
+ 	bool zoned = false;
++	int r;
+ 
+ 	dm_set_stacking_limits(limits);
+ 
+@@ -1836,7 +1837,13 @@
+ 		 * Merge this target's queue limits into the overall limits
+ 		 * for the table.
+ 		 */
+-		if (blk_stack_limits(limits, &ti_limits, 0) < 0)
++		r = blk_stack_limits(limits, &ti_limits, 0);
++		if (r == -EINVAL) {
++			DMWARN("%s: target '%s' returned invalid queue limits",
++			       dm_device_name(t->md), ti->type->name);
++			return -EINVAL;
++		}
++		if (r < 0)
+ 			DMWARN("%s: adding target device (start sect %llu len %llu) "
+ 			       "caused an alignment inconsistency",
+ 			       dm_device_name(t->md),
+
+-- 
+2.43.0
+
 
