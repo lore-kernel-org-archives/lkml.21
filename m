@@ -1,49 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339541;
-	b=XS2teGlpiFLpAtoxq0YLCMKP0eKp83frrWWESJezMRzlPP/cfP0IN99gWjInQieIo6dw
-	 rhAY2g5v1ZJ9N6wNzBgSxr1clwWFdQsNyO+/TPKq2mJBtN8RrAY1mRf0V/+R88bQI1JQD
-	 hd4cVrF6Ug6OK9KmgP/vZdLBtExgxjwmMxhyMYi7gh+IWE5zWA7asYOTB0kRVebMjhv6t
-	 RBeC39kZ//5TOgqMh8FbqXkeRdlUyF7v1OvxLMecjfRl5Of4qPQVTwF1Yme0W6Y1hR0Ju
-	 MnzjfZCdRxYA/ZipfCJNema6di13+g9GPGqfdWGciA0/i5E5Ic/dvRYMSEP5SKw9bjg==
+	t=1797339532;
+	b=fWSV52uC4k5KaivApvu8YqRCKcusNhEKQjOIvm7++881iczk8dPXQpSQKOJ8gs8/pyQ5
+	 ffcikuzJXh+b/AbWDPAdLtVg2P+uw6iUofrcjKhrA3+J7OlTrk5VKAtCMWSYlF8PjXETD
+	 FOd6RcXXfZTGOnzU5J/ZqvngM9/Q1DZkBIJlJ6IaInSBnV6Yu+l5L0ytkIl0Umxi5dXv/
+	 QcskcmVhvUwocKt9GKGs7fG/TmYZEn/vxmyZbTyMSawB8UlTkflcV9GBK2F53rpkjxeA3
+	 vXjxWPXrE88/vK2l6HAk/A3km+oephKGbw3ghwePcodD4fWFfHWnM1es6KWwNsmWxjA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339541;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339532;
 	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
 	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=KkHJtuafCFjr3PxXOBzn6vFLjGFAQW8R8rgjPn6pjok=;
-	b=BkWOEOCT5W4N5PGnR8MTPTgED6mPrQ/qDk0O0xGm4algfrsCSIhwyWZhQOKV2GJirVzq
-	 W6bnCIC3J3qhAiltNLeZNbghFyQmQQbwtmplAQJiTWfVYLTXfpqv04eTnVN/a2z+oDISJ
-	 nJv50a0BJQBrjHK+MMAKeIpI/o2aoKTiL5pg2sDq3Pnb3T7RI8NA6bIlBhSN1wXAJ1LRp
-	 Sk4OoUChkHj3esP3Uhqp+xaoCAGCTz8NQdUdqjKUCmdhVr0ekRe6L0ey8nNIQ/c6670vw
-	 AnDwyQfLRd76CKY+ZL0oulG8XQ+s78tHQ6kDOLTQhrS9yOzfTPwzvoeqGC37wxZhnlQ==
+	bh=eS5aaadA4nVg88bV78NSbyXZzKMSQ2Rc0NQ1diu5/Y0=;
+	b=IDkWY2flptcq6wtV3cMGBbsLRiToVkgUITqEqFar7qvPcFMKfoidn13inQaJ6MqqIPN1
+	 rLTPr8wKOg16rsFoMR9ToSmtrBUDks8MilQBxM/Tq3/P4ONk8xMMeFgyYmxZtHRYGRFU4
+	 icip8+opHs0GqapEICuc1dFpmp5FNMcRzvzjZoaaR3vPF3OkUdVVi4L9wEd60ESmJC+OR
+	 JTNcI61frUT3tS6vXvUzq+GmECx/nkRkxNuaj3CXQjNIe0+qq7yO/kqSnF6sbTSyJbfkX
+	 QNdIUE04KXJk3/iBd69qukQqaX0LqVtS1WyIn4jnRq56rMfViboq9f5Tk/0KlmKWXhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BgzuDxkC;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVac4ZVQ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DADDA606A33D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:59:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B302606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:58:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=BgzuDxkC
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 00EFE1F0156A;
-	Tue, 15 Dec 2026 12:59:00 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RVac4ZVQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 69FC01F01567;
+	Tue, 15 Dec 2026 12:58:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797339541;
-	bh=KkHJtuafCFjr3PxXOBzn6vFLjGFAQW8R8rgjPn6pjok=;
+	s=k20260515; t=1797339532;
+	bh=eS5aaadA4nVg88bV78NSbyXZzKMSQ2Rc0NQ1diu5/Y0=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=BgzuDxkC0wh6x3QQw5oMPUZTaAcU5JkMyV1ZlKrZBpAqOXLcM6sNSxFOPkY5EP0Xt
-	 C9TBsktopCv9/5d2wo9duSaKfMESntWxwAGUlg1AqDq1GPE5G9W0jLAAjJ5xeVHfSt
-	 6bhtSavfv6QBM6g1XJ8vYvhKm1cFYBt8OZhSk/lh/ugXCQ7vZ0hNuXBK4KO7EFHIq6
-	 3yAc6f8vUJ6oQD+MWI61GCkHPqZElXZAOHRmI76RqcJf12GD3RpWR1vfdtSjJNhDLn
-	 34uqECXJmNy2fKoDVBL91xA6NcsX7i7RUMfXDc61b3JtAIMhMlvv63xw0fdiM9IxiF
-	 3TUWyp0BeTjqg==
+	b=RVac4ZVQf/SLCU1hpgowRG7g7EgsyyjEjMyvs79SQkSc1oW+flx8p3xhco6HdjFUK
+	 7CQ9rqAFtE5qnlCJcgMyPCNqfyabNe6VCYtQzbzzy8BG+eXVu1T8LjIHWuu6uoPW8W
+	 4UUPFwdidj46hVH31QrmPf6d/zVpgcfpJwI8mUu/mdu36gqeImJspvwWswLolfJxGO
+	 NY3sjE3k3xduwxkpAw/dIepNeOHRmdODDT7t+cMcCrvmlZizk0w8H1fCSYv+6x+gqI
+	 XVpzVvExWk638+iNosFBrAaOUc3bofLnKjeWcDrboYUPQLnixs68GtvKKJiPDTXIeT
+	 KpmPYhx3IN6aw==
 From: Maxime Ripard <mripard@kernel.org>
-Date: Tue, 15 Dec 2026 13:58:39 +0100
-Subject: [PATCH v14 04/10] drm/tests: kunit: Add a modeset acquire context
- helper
+Date: Tue, 15 Dec 2026 13:58:36 +0100
+Subject: [PATCH v14 01/10] drm/lease: Add a helper to tell whether a lease
+ was revoked
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,7 +55,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-drm-reset-state-flag-v14-4-40835a6ec943@kernel.org>
+Message-Id: <20261215-drm-reset-state-flag-v14-1-40835a6ec943@kernel.org>
 References: <20261215-drm-reset-state-flag-v14-0-40835a6ec943@kernel.org>
 In-Reply-To: <20261215-drm-reset-state-flag-v14-0-40835a6ec943@kernel.org>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
@@ -74,116 +74,129 @@ Cc: Daniel Stone <daniels@collabora.com>,
  Xaver Hugl <xaver.hugl@kde.org>, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, Maxime Ripard <mripard@kernel.org>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3763; i=mripard@kernel.org;
- h=from:subject:message-id; bh=neDZzSKnjoI6jGYTkorsef25brzoguDOiJLM3Sp81hY=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNmKlo1ri7omMXRnRxknivtyPDk1Y1v+xg93PuhXTfviN
- P1Ryg25jqksDMKcDLJiiixPZMJOL29fXOVgv/IHzBxWJpAhDFycAjARWyPG+syj51O+ZX75toBh
- n+N6fbGvLAV/3pROOm3+pHrHyRN1ld8EtnufWv6Y8dXqlgt+Z+1eVDE2nJQRb0gptOx45f7JRcZ
- x/wOhr3te6HzXsn+gcbica832yE617K0LZs/cN9tb7torpbx8AA==
+X-Developer-Signature: v=1; a=openpgp-sha256; l=3971; i=mripard@kernel.org;
+ h=from:subject:message-id; bh=WeYab8EzP5zS4BUPAWgl7rPTtjtsaGhH4cTWZkhMUiE=;
+ b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNmKlg2P/hzaESKylSX8Y5nxtpLFMhKu9wzql72XW3byZ
+ 7xjZ5RNx1QWBmFOBlkxRZYnMmGnl7cvrnKwX/kDZg4rE8gQBi5OAZjIhnjGhj9MFp+q3VZdElG0
+ KVJNsfrf8GD9t31OzDsWLMvVK7AVkPH4cOx2XP3F6ElOyRxmsm4NjA3v4/NYA0Kn1Rrxbj4a2TR
+ dupf5Mw9r8AcNHtXftm9nn3jSNts++cUcHQ0u6Xc+jR/kmAE=
 X-Developer-Key: i=mripard@kernel.org; a=openpgp;
  fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
 
-Tests taking modeset locks usually keep their acquire context on the
-stack, and drop the locks and finalize the context at the end of the
-test.
+drm_lease_held() only answers whether a given object is part of a lease,
+and the answer can change from one call to the next. Code that needs to
+look at several objects in a row has no way to tell whether the lease it
+has been checking against is still around by the time it is done.
 
-However, a failed KUNIT_ASSERT_*() leaves the test thread without
-unwinding its stack, so the cleanup at the end of the test never runs.
-The thread then exits with the locks held, which trips lockdep, and
-drm_modeset_lock_fini() complains about the locks still being linked
-to the context when the device gets torn down.
+Add a helper reporting whether a lease has been revoked, so that such
+code can bail out instead of acting on a lease that went away.
 
-Add drm_kunit_helper_acquire_ctx_alloc() that allocates and
-initializes an acquire context with the flags requested by the caller,
-and ties its cleanup to the test so that the locks are always dropped,
-whether the test runs to completion or aborts.
-
+Reviewed-by: Thomas Zimmermann <tzimmermann@suse.de>
 Signed-off-by: Maxime Ripard <mripard@kernel.org>
 ---
- drivers/gpu/drm/tests/drm_kunit_helpers.c | 47 +++++++++++++++++++++++++++++++
- include/drm/drm_kunit_helpers.h           |  3 ++
- 2 files changed, 50 insertions(+)
+ drivers/gpu/drm/drm_lease.c | 29 +++++++++++++++++++++++++++++
+ include/drm/drm_auth.h      | 11 +++++++++++
+ include/drm/drm_lease.h     |  2 ++
+ 3 files changed, 42 insertions(+)
 
-diff --git a/drivers/gpu/drm/tests/drm_kunit_helpers.c b/drivers/gpu/drm/tests/drm_kunit_helpers.c
-index 5fdffbf78245..d38d3155617d 100644
---- a/drivers/gpu/drm/tests/drm_kunit_helpers.c
-+++ b/drivers/gpu/drm/tests/drm_kunit_helpers.c
-@@ -203,10 +203,57 @@ drm_kunit_helper_atomic_state_alloc(struct kunit *test,
- 
- 	return state;
+diff --git a/drivers/gpu/drm/drm_lease.c b/drivers/gpu/drm/drm_lease.c
+index 5d2cf724cbd7..c3047934b81e 100644
+--- a/drivers/gpu/drm/drm_lease.c
++++ b/drivers/gpu/drm/drm_lease.c
+@@ -145,10 +145,37 @@ bool drm_lease_held(struct drm_file *file_priv, int id)
+ out:
+ 	drm_master_put(&master);
+ 	return ret;
  }
- EXPORT_SYMBOL_GPL(drm_kunit_helper_atomic_state_alloc);
  
-+static void kunit_action_drm_modeset_acquire_fini(void *ptr)
-+{
-+	struct drm_modeset_acquire_ctx *ctx = ptr;
-+
-+	drm_modeset_drop_locks(ctx);
-+	drm_modeset_acquire_fini(ctx);
-+}
-+
-+/**
-+ * drm_kunit_helper_acquire_ctx_alloc - Allocates a modeset acquire context
-+ * @test: The test context object
-+ * @flags: Flags to pass to drm_modeset_acquire_init()
-+ *
-+ * Allocates and initializes a modeset acquire context.
-+ *
-+ * The context is tied to the kunit test context: the locks it holds
-+ * are dropped and the context is finalized at the end of the test, so
-+ * we must not call drm_modeset_drop_locks() or drm_modeset_acquire_fini()
-+ * on it. Since a failed KUNIT_ASSERT_*() leaves the test without
-+ * unwinding its stack, this also makes sure that the locks are dropped
-+ * when the test aborts.
-+ *
-+ * Returns:
-+ * An ERR_PTR on error, a pointer to the newly allocated context otherwise
++/*
++ * Checks whether the file is a lessee whose lease has been revoked. A
++ * lease is always revoked as a whole, but empty leases can also be
++ * created on purpose, so the revocation is tracked explicitly in
++ * drm_master rather than inferred from an empty lease.
 + */
-+struct drm_modeset_acquire_ctx *
-+drm_kunit_helper_acquire_ctx_alloc(struct kunit *test, uint32_t flags)
++bool drm_lease_revoked(struct drm_file *file_priv)
 +{
-+	struct drm_modeset_acquire_ctx *ctx;
-+	int ret;
++	struct drm_master *master;
++	bool ret = false;
 +
-+	ctx = kunit_kzalloc(test, sizeof(*ctx), GFP_KERNEL);
-+	if (!ctx)
-+		return ERR_PTR(-ENOMEM);
++	if (!file_priv)
++		return false;
 +
-+	drm_modeset_acquire_init(ctx, flags);
++	master = drm_file_get_master(file_priv);
++	if (!master)
++		return false;
 +
-+	ret = kunit_add_action_or_reset(test,
-+					kunit_action_drm_modeset_acquire_fini,
-+					ctx);
-+	if (ret)
-+		return ERR_PTR(ret);
++	if (master->lessor) {
++		scoped_guard(mutex, &master->dev->mode_config.idr_mutex)
++			ret = master->lease_revoked;
++	}
 +
-+	return ctx;
++	drm_master_put(&master);
++	return ret;
 +}
-+EXPORT_SYMBOL_GPL(drm_kunit_helper_acquire_ctx_alloc);
 +
- static const uint32_t default_plane_formats[] = {
- 	DRM_FORMAT_XRGB8888,
- };
+ /*
+  * Given a bitmask of crtcs to check, reconstructs a crtc mask based on the
+  * crtcs which are visible through the specified file.
+  */
+ uint32_t drm_lease_filter_crtcs(struct drm_file *file_priv, uint32_t crtcs_in)
+@@ -315,10 +342,12 @@ static void _drm_lease_revoke(struct drm_master *top)
  
- static const uint64_t default_plane_modifiers[] = {
-diff --git a/include/drm/drm_kunit_helpers.h b/include/drm/drm_kunit_helpers.h
-index 6aafaeeacf32..91e7cb4e0727 100644
---- a/include/drm/drm_kunit_helpers.h
-+++ b/include/drm/drm_kunit_helpers.h
-@@ -104,10 +104,13 @@ __drm_kunit_helper_alloc_drm_device(struct kunit *test,
- struct drm_atomic_commit *
- drm_kunit_helper_atomic_state_alloc(struct kunit *test,
- 				    struct drm_device *drm,
- 				    struct drm_modeset_acquire_ctx *ctx);
+ 		/* Evacuate the lease */
+ 		idr_for_each_entry(&master->leases, entry, object)
+ 			idr_remove(&master->leases, object);
  
-+struct drm_modeset_acquire_ctx *
-+drm_kunit_helper_acquire_ctx_alloc(struct kunit *test, uint32_t flags);
++		master->lease_revoked = true;
 +
- struct drm_plane *
- drm_kunit_helper_create_primary_plane(struct kunit *test,
- 				      struct drm_device *drm,
- 				      const struct drm_plane_funcs *funcs,
- 				      const struct drm_plane_helper_funcs *helper_funcs,
+ 		/* Depth-first list walk */
+ 
+ 		/* Down */
+ 		if (!list_empty(&master->lessees)) {
+ 			master = list_first_entry(&master->lessees, struct drm_master, lessee_list);
+diff --git a/include/drm/drm_auth.h b/include/drm/drm_auth.h
+index 50131383ed81..36c55e1de422 100644
+--- a/include/drm/drm_auth.h
++++ b/include/drm/drm_auth.h
+@@ -118,10 +118,21 @@ struct drm_master {
+ 	 * Objects are leased all together in drm_lease_create(), and are
+ 	 * removed all together when the lease is revoked.
+ 	 */
+ 	struct idr leases;
+ 
++	/**
++	 * @lease_revoked:
++	 *
++	 * Whether the lease of this drm_master has been revoked. Since empty
++	 * leases can be created on purpose, an empty @leases doesn't imply a
++	 * revocation, so it has to be tracked explicitly. Never cleared once
++	 * set: a revoked master cannot be leased anything again. Protected by
++	 * &drm_device.mode_config's &drm_mode_config.idr_mutex.
++	 */
++	bool lease_revoked;
++
+ 	/**
+ 	 * @lessee_idr:
+ 	 *
+ 	 * All lessees under this owner (only used where @lessor is NULL).
+ 	 * Protected by &drm_device.mode_config's &drm_mode_config.idr_mutex.
+diff --git a/include/drm/drm_lease.h b/include/drm/drm_lease.h
+index 53545b4ca9ef..03f7ea36c37c 100644
+--- a/include/drm/drm_lease.h
++++ b/include/drm/drm_lease.h
+@@ -18,10 +18,12 @@ void drm_lease_destroy(struct drm_master *lessee);
+ 
+ bool drm_lease_held(struct drm_file *file_priv, int id);
+ 
+ bool _drm_lease_held(struct drm_file *file_priv, int id);
+ 
++bool drm_lease_revoked(struct drm_file *file_priv);
++
+ void drm_lease_revoke(struct drm_master *master);
+ 
+ uint32_t drm_lease_filter_crtcs(struct drm_file *file_priv, uint32_t crtcs);
+ 
+ int drm_mode_create_lease_ioctl(struct drm_device *dev,
 
 -- 
 2.56.1
