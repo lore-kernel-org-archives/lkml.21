@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332482;
-	b=1bpszlHOIxz0xMSO2CNytNL4aBiQQlZUHFVLgxRXMgMKsryUJ2Oo1MS8XwvsGc9iypCK
-	 t1e95sELTIRQsBZngIUsD4l2zvsFQ4B+46fcQYjf6d6iEQ4lrgWJVIi/Ouko5z5gk0dSl
-	 jPQNYDmgyrKCTOYe58/OxYYpty6TSAqqpQVbXfBIGuhpQKABNeQwD9FjIKMFugUeGYX+V
-	 TENIY+26G75LndoqcBJBhDRZ1vrF85qWFr+u7YZtK3nKzzcOKAfTSNlqvVEY5B6pj8hbA
-	 /JM8YF/Ep8ptL/g92n7IJ/g91HKHzbfoWlucVi36Xn77ixYI44d2J2HvvKE8HvgYwfA==
+	t=1797332484;
+	b=tSJyr39IZvZpAhowb9LJGDbwhvPnznia7nspoyzmlh+AmusjGiX0HSl8WAfX2OicJalR
+	 O7VSqaw6QRFk/L4zEt7po8I5feI1MQd8j0GsyTN5Kk7Fziq8dFoTwOc+USKHoRNrsWSjh
+	 jLqbWmVQpd1B6cmw5G9pGE94gIsdSNWUAnMGAiLFOAIG/IjUR4YnFhaKzaiSU0nwdAQ4T
+	 3lYbEvzdWz/1Dl3Jgc2pX6qGQ/+W+QiHrKkKnSNXe3+kUJPjKenIxt/F46Shh9W25HVi2
+	 CJVLF4fSjYniphEGXkXY7JhAvB1/ZsD1HtVMBwh9EC1dRGz7Qa0qvTakg7YVDwtH2Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332482;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=LRQIY0bUhV0FbklcheVJFW4NptvVcGsfyCc7bkMS1As=;
-	b=5Thd+gomWQbTOEFt9NYv6SFGAG/MT6QweOPXJ/3gU6WgeAjkY6XWb30SK1uBqxAoIL2V
-	 40rqEddl2ocBSQdaIrr5B2Vx0JdsRiJEDOocCpl9kWDLljv58gF+RTMcG5cb/ZeK8TAN7
-	 lK0Ip3XHUUndkFV3/6be6SHFRiwXB+MRLhtN8xZpYPF+iWxNkt1zRV8xx9s3iPGcre3in
-	 BhOwLsepUT2tD4nlqDr3PXcW8faLDuZN0rDU2NIYeanbLRuh9ry5uaixJkNhSGo6BRdzk
-	 q07uHHDLV9890oJe6WVE1I8Vz27eC4QBqcgT6nRabfNbp1NqSd4kYbamdo9vF+2WzKQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797332484;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=OhbSSCR9xBwk4X5fVrPBA0p7aLbkUMYiviLWJ1Oyzqw=;
+	b=mAAx96fa6zK1SvRqPKBIBcqRbMfYMGuMTXRlylORQxVqtE29XIBd6bwuaHnsbLQNLWro
+	 LoKD1QQqpAYjUwJbdZff8FySE789h91pv9jF/dNEWVYe3O1z5Y7sQ6wEw7HDwdC/+48Bx
+	 in7YNmilTGYR6GMk77TJqNsPg+uchD7b/BBmumnsIXZvJ1QlKUSNdT54vFinFfZ7LCQCl
+	 gELKSagkgwAatfNSYt5xc9XuDLOpTp3ijwrxnm3DX6rYWfjooHp/Xz3O9Mn74aG6VVB0X
+	 Ovt9T3/YbMDFQfrolVBh9NJcGR8jkGhd96uGSC9hYVXOcjP91vQ3neBMx5R30Y62oQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="YaPAM/aQ";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ToJzdUD3;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45D76606A321;
-	Tue, 15 Dec 2026 11:01:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28681606A33E
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:01:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=YaPAM/aQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 35B1A1F00936;
-	Tue, 15 Dec 2026 11:01:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ToJzdUD3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id BF6691F0156A
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:01:23 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797332482;
-	bh=LRQIY0bUhV0FbklcheVJFW4NptvVcGsfyCc7bkMS1As=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=YaPAM/aQxlOKPOvoaq+IO2hZvwIy9YQfkZc184Jqrny1l2nJnyms7cTh9bybTjPJp
-	 Vp8YzYuYZGSV9H9QSp+8n3v/kAudopXAwIvtpJbx/8iaqLn6P56UCUb0uI6T1dfvgE
-	 MzqtTBnoM3fqWPjhcFgBWTfaVl02+rAtZcS93FXtMqXNFupUU/rZ2YbXyopjuWByyK
-	 Q3SzMMNiKbHmpqm4oYEwWmY4BJELnKqZlbXX7l6PhWYKFYrV1lFxftryrLEL06qfBg
-	 K5FUfz34OoO0H5BwkwVRbr2XvXEmDz5OM+VEfu31eTNj5FSVLXZA2R3wTs11KDftm3
-	 kOuMVfZHmh2xw==
-From: Mark Brown <broonie@kernel.org>
-To: lgirdwood@gmail.com, robh@kernel.org, krzk+dt@kernel.org, 
- conor+dt@kernel.org, Lorena Tanase <tanaselorena3@gmail.com>
-Cc: patches@opensource.cirrus.com, linux-sound@vger.kernel.org, 
- devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
- daniel.baluta@nxp.com
-In-Reply-To: <20261210152620.11885-1-tanaselorena3@gmail.com>
-References: <20261210152620.11885-1-tanaselorena3@gmail.com>
-Subject: Re: [PATCH v3] ASoC: dt-bindings: wm8741: Convert to DT schema
-Message-Id: <179727038851.34690.2256502699459278049.b4-ty@b4>
-Date: Mon, 14 Dec 2026 17:46:28 +0000
+	s=k20260515; t=1797332483;
+	bh=OhbSSCR9xBwk4X5fVrPBA0p7aLbkUMYiviLWJ1Oyzqw=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=ToJzdUD3ZF0a9Y6YzlJYY0ZPpnDWzDUMGz9SIutv5aqhAyflGt7s88226NUsKEoEK
+	 oeCIrgmJTdMVga7EcIE/CMyqk4KAcSqJp91SppBFEihSAZwr/q45c6J/JhLoBA/Au4
+	 ImFvUIgpHlb593/QEEhavmIu9FFTNEwrWLvT5ABxbtwP1p9FGfeZP9gimkorrrx+UJ
+	 AxQEU1cFRNyb1xoJe8e4OdTMZTo9p9sHRT2xVrzuhRBvwYGVAPw+oDN3cdsHwsDfG+
+	 W9+BU7sYDc0UiwelI69zNEq65HjBfEC9dVgxrl8kllz71sPU0zJX5WvNKbKIOoK2LH
+	 rytTR4YS1jCqg==
+Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6baa6f27904so645858a12.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 03:01:23 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErG7QAkSnVezEAkhi93zFLBHZ1se1z68K0i14hCLua0Mp0uTKhjPoBC2T/BPDqhutqLqv4ZC1CUiy6QhHJM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEcdO4czGcHTINRdxrBZTjlUAme/whbLyXlclNW++ms5IWrydCe
+	9Jl6CxnfGJcuWCZm07/+yGFqvojOxfJvIHd1rpMuxU0s23jiqysAqhu9RsRHenzisOFEkZAStTy
+	9Lx/i9oNI6hofxa/E1LLJ1HLDhLEN8Cc=
+X-Received: by 2002:a05:6402:4596:b0:6c8:2588:5e72 with SMTP id
+ 4fb4d7f45d1cf-6c825885f67mr820261a12.29.1797332482376; Tue, 15 Dec 2026
+ 03:01:22 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,46 +59,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1113; i=broonie@kernel.org;
- h=from:subject:message-id; bh=znuvpyAk0OwQW/6WbTCPML6Ghkts4v26c99yNhYiPIA=;
- b=kA0DAAoWL+9zsLPQOIkByyZiAGshHf6i+gXjeQ1mmS/C9JufTwjak7HN4Yy+a2HcC6rklHiOn
- 4h1BAAWCgAdFiEEXmoL6X9066wOwaGGL+9zsLPQOIkFAmshHf4ACgkQL+9zsLPQOIlfggEA9OMB
- JsVZ4V4oehG7ypRCGm8ZazrwFPf4vKmFojk7iqoA/Anq4G9hE1/X1Jt/A6FQzJpX/WDBmA7xOvl
- ageW5VYUO
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+References: <20261215050512.547015-1-hyc.lee@gmail.com>
+In-Reply-To: <20261215050512.547015-1-hyc.lee@gmail.com>
+From: Namjae Jeon <linkinjeon@kernel.org>
+Date: Tue, 15 Dec 2026 20:01:09 +0900
+X-Gmail-Original-Message-ID: <CAKYAXd8NSAoqku+mzDBskt_gfzFDsTO9zza7=6+vEy+epRsXpw@mail.gmail.com>
+X-Gm-Features: Aa3M54qmZ0nCqP89IM4V-qpRxM8oE8dKKN9CQhlE8KpH17ZRXdPF9DRfCuExgl0
+Message-ID: <CAKYAXd8NSAoqku+mzDBskt_gfzFDsTO9zza7=6+vEy+epRsXpw@mail.gmail.com>
+Subject: Re: [PATCH] ntfs: require the root inode to be a directory
+To: Hyunchul Lee <hyc.lee@gmail.com>
+Cc: Hyunchul Lee <hyc.lee.gemini@gmail.com>, linux-fsdevel@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, cheol.lee@lge.com, 
+	DaeMyung Kang <charsyam@gmail.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Thu, 10 Dec 2026 17:26:20 +0200, Lorena Tanase wrote:
-> ASoC: dt-bindings: wm8741: Convert to DT schema
-
-Applied to
-
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
-
+On Tue, Dec 15, 2026 at 2:05=E2=80=AFPM Hyunchul Lee <hyc.lee@gmail.com> wr=
+ote:
+>
+> During mount, load_system_files() uses the root inode to look up
+> hiberfil.sys. A successful ntfs_iget() does not guarantee that
+> FILE_root is a directory.
+>
+> Check the root inode mode before the first lookup, as we already do
+> for $Extend. The existing error path drops the inode reference and
+> fails the mount if the type is wrong.
+>
+> Fixes: 1e9ea7e04472 ("Revert "fs: Remove NTFS classic"")
+> Closes: https://sashiko.dev/#/bug/linux-c99fd534-dc40-4d03-8dfe-0d19b8854=
+2e7
+> Signed-off-by: Hyunchul Lee <hyc.lee@gmail.com>
+Applied it with Daemyung's tag to #ntfs-next.
 Thanks!
-
-[1/1] ASoC: dt-bindings: wm8741: Convert to DT schema
-      https://git.kernel.org/broonie/sound/c/fe527c9093fe
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
