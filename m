@@ -1,55 +1,106 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797333806;
-	b=EGqfcpd2A0FCzTey6conyy7/gS0nj8AopypBgCZO0qalo1C8w9IB7YZd3tBm54F7daUq
-	 UGvpg9eSV4kFDpZVyzJFG4Prml0YTdZIlIC6g4ry9+NcSPAL7YpoHzwCesyew7glrBW53
-	 Fz1ZUPH32+KL01Sv5sxjtRtBvK8vuwvI1aJ+7EMSC96jC2UQGdWklkZwSG8OZHBJY9am4
-	 k1aPBepQFo32nd1nXRM1ev4oi3gx2nWdXqAd0DezcIVBx3XIlLfiQrMScx5NyyH21F7Vk
-	 6TxIMZFA/i5cyhcO3aZ3VknErf93RmhykDaka4cNKFXVN7b2aE6g52shcCQBbQr6l9g==
+	t=1797333834;
+	b=BceM8H9GJY/QxehdkSxcXlRtxtdGSbplDC2HyyfPhIcNmdoVhboLvH7YZe1eEefg4guF
+	 F1OwDdw1i54D34Gd7RHNduC6dohBMil4SzYc4y5+E/YYdPytBFaksrYN3OWxUzbg12uoH
+	 bfIWlXHHYwPTeR5gwniKLe9j6t0tfUGOx1qNxz6OdS3EWgeaSAjoNXSJXxX3/BRYw91bl
+	 kw/t2PVtf0FwIL2TRiZb8m6L0S6xwRVyABYRt8nXjwPjgME784hu35ghWVDAfHeg5xliJ
+	 rCBp4SpIeesvdDa2PutWqTH1hXrnl3JcY3LQtRaOdcUfwutZTw+I/V43QySEgdZoQOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797333806;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 Reply-To:From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=yy4tkluEA7h+pf60h4rmUTuKbexdNykwWQ1Cw82W4QE=;
-	b=g6q1aBjl27bigA/sgAmClTm74nXLtiNtY1XLX9o6xNeN17AqBoCL7DaGUxYwjatIH6+N
-	 24qH+wR9OySN8GhkhDl4UUg/YTAQISsSBQJ2FodUSSjI88+YjVKaisurXr4SSphKQ8xp6
-	 UcwEzjFudJcSUXNy3VO6ph+3HshvvPWMB++/0Fg3ecp4KbtJUNQpgS6QQ/ZlspinOyyKj
-	 2OMGJZ25ax9k4sHdPBqF+NDmpxnhKu2obUL9al1biHXniYogOhGljdt/oAMmk/fKDqysb
-	 h8JUWLhLoGQjDwCRTgVQvw3HSyaUZjXMbvQVrVIjv3ipu5VwjvCXbb1u7aQ7YcnYTOA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797333834;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=t/UJTx6W8775mOjSB1UUw9eNsM4RR4gkjMoXlrWt++c=;
+	b=TgIGu7x1E5izJskfiKg6HXmE1qwrf1gjbIh2bZTtsqSDi5ft3/cxYb12qPuvFEdUynJ8
+	 c8EezxIIi2e8O6DiTHOJWJloKc07HrUqTpBF1G2yeW7SkOC3uawrm60GZm0qOlIrhQxYI
+	 z62pE/3NLwvNV8EBVc14iI+7vJa7k0YtGpx3Gqgil4aIhR1GLFtXy2LWxL3L2MwSPQZfQ
+	 u/qiqIRgzd5+4CvnDKrtPT9TPIzg3l/bt6CdPDXc5KiiDVyD5Praq8vgfUHGVysDlgTHS
+	 kvnrj6ibQZLVeA0BDNO6Oe4vPAh3xXoY19lEoLtScMjDgkZKQI7YD3XcCskY6Sdgthg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="B/LBimF2";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JmIdMkTn;
+	arc=none smtp.remote-ip=209.85.216.48
+Received: from mail-pj1-f48.google.com (mail-pj1-f48.google.com [209.85.216.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CE8C1606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:23:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DED9606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:23:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DED9606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=B/LBimF2
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AB3291F01568
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:23:26 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797333806;
-	bh=yy4tkluEA7h+pf60h4rmUTuKbexdNykwWQ1Cw82W4QE=;
-	h=References:In-Reply-To:Reply-To:From:Date:Subject:To:Cc;
-	b=B/LBimF2Tm6KSq67u1Hv9o+mfzrAKf4LzSItaBqouzsyzsUnrYi2EhR1Fbsy+N+0e
-	 zWdH5CchhTJ3TFCL3ngYrdz8C7CAFvO1rcjP6HLqKVpXz/0CU+ZjdvyrmjnAuMKi/y
-	 JAh2r3PdOAsj+dvoxyBPCu17G6qmT3W5HHsJAghoA+f8Iq5sT+zcIB6sgSg3t7muV7
-	 KNYSz4O8OmpAwFCZiN4dMjuFVfsWLQFOnziVIO+SDdG7QAe6jQfXo9xxp2zyNy5bHz
-	 bfnTAmzFToiu37pV0WAKMQvgCidUn/nX2oLfn51ce+SVbsdY6l0gB48ghNACMkzJZ3
-	 irTffUHBYUxUQ==
-Received: by mail-lj1-f178.google.com with SMTP id 38308e7fff4ca-3b023d545d6so5528631fa.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 03:23:26 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErEYhwOfw/8FjzKSbBTkW4jsU8j9QPp5Ai2uRmiDlnrU93iNkABreQ7F6FnUSwKODdy6p8wqD5m83ySd4G8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH3cyQRZOFkZxUcttKqc5Tzumh+0W6ErRxmydn3tnYK6XkgG1OO
-	cHaIc2JKzJZhr1uSS9lBHRPJe8AxamXwWXddMW44p1mY+RTYdifccadGbIap8EGsHiIRAIqYOE4
-	LsDU79DHHxxksZAbHz9U/wTDEo9Us0fU=
-X-Received: by 2002:a05:651c:1468:b0:3ae:6450:ba8a with SMTP id
- 38308e7fff4ca-3b4c208b6aamr23992291fa.10.1797333805081; Tue, 15 Dec 2026
- 03:23:25 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=JmIdMkTn
+Received: by mail-pj1-f48.google.com with SMTP id 98e67ed59e1d1-3b44bdcea8aso748688a91.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 03:23:54 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797333834; x=1797938634; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=t/UJTx6W8775mOjSB1UUw9eNsM4RR4gkjMoXlrWt++c=;
+        b=JmIdMkTn3CUtCdjDtYDzWdCugxyfiLWunvlhC6BQ55V80AfTNbAJHGXnME4jg4bPHP
+         +8wwrcDmz5ENNPrJLgNnOTJMSQz2SWKlxf4KS20f0tMo8o7TivRSsZkuvzbEoHU7eQhx
+         8NCngR8CvFY5bRLr2Ty225bVQM08Kfq9eQxaB/IaPTRwze19fw/Mva+lpI7ItcDKAMkY
+         BbkMXkMWodEB8mE7/MV0T1EyTE85oY0d/BBIeD6IQrjHoAYshIOz9LioxQvy8iKhRdhL
+         2sUwaXynYbUKiY5MABngxEdVLZF8FBgsZDiqqk2m0BuHkz/rnmfOqS7yoACsea0YYlHX
+         omAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797333834; x=1797938634;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=t/UJTx6W8775mOjSB1UUw9eNsM4RR4gkjMoXlrWt++c=;
+        b=gnMoWI2V5ZaZB0GdyMoKFhFy+N4jM+gElnHzopbesoG/++qa5hXOD7ySvMz+e+7+pM
+         lXemVHaYDDpzXp1QL8qN+zYrwqzADc5G9ArlvmZm5kvmyKNtQwmWlJY1HzEa0mPy2ghz
+         5TikruLdOHCGaxdcOMg147NBecHr4rxyf1CTeu3GuJeAhdK9EzNHbS3VALZI0cWZ8qtL
+         aFquB7yoXtFdZpCHOfPgNrY2iyr+AZXRVTjNnVAQFn2Fqq3BCy2JUA/Z09UFgUGo83gp
+         tD0pdoXYnOaIamMVRgfvR4LJsuxmZO+wwXeq4X9rq9DXi3BthedYdodpjeDwbwnncqnp
+         GHsQ==
+X-Forwarded-Encrypted: i=1; AL+hErF4GrnDnpWYa8tCDWmzYXBfuK20lkCs15I8q77ywUQn2clBefg9guRoCMDAMKNfLUuewpDRuwXB3PTXqDo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG4UiTPiCoyYgY2b0uSoDJNTjakbsu22HVYX+15hT9jTJBZeeml
+	pGkMjcWKXVPUVX03sWhSfeTvMNY6TU2cckQ58wRxrsH+8ak1iGpFfzlj
+X-Gm-Gg: AZFdTZct9fdESCSQGUD/IHGtCs8DvCqwz1z9VBc+ZJMQr7owukmiCyeyvVXcMLcJt9Y
+	KDB2gsnEBkJ4RPb5ASIHySGV13MlaHuhvvRCtaIUCIK10Qd/wxzYE6JCx+5V/ds86cx4WqKlq1J
+	pmfHHMvdtm9YNpr7QuqrRQ9kVdgYuxPAZ227geRIu1F4yAex03PJd2UhTPE2jxtTqrvo6ULIwvk
+	eF3gbo7wabx75mjdwDOtSNg7ASgyG5mbVNd1pAe2/c2kCSnRarzH+TO5Mh1KsGPq9XSoBrWnDJn
+	KgkOKyk6Mv0FV5N7+ZQzbwqwmsAASy6nAHt2pUKLatKFmMpO1RNWF2XWNQZDpMLmJBCzpB7Bfxt
+	aD0h1jVeFdRxnN1Ox//MEZ6mnCXRfE/CmxsagyLGc8pK7wV4ysJ8HYuf0Jct5u+pZMUqnTqAv66
+	G4nR3+C5vOpozQKoxtzxOJNV40UdhQSXynYr1PQnQA/QQyj3BLvJwzXcNrC/K9oT9q9npJI+NAB
+	n3zvFh8JdNmPM+l8ahnTMO+D8qjhwmpOJtdB5t4r5sBGctsnyxoudrmLh8Go7VN0ACYnbAgrFyy
+	qdHXmC+YH8C/EhNu24hVTX2aUxx4UqqMAWkMHTDkxcLwPQKauYmRU76dUEgiTfwkIPb95g28Sts
+	8uVdJI+tUDuZxtMJ7iWscKD7HXCUrBKNvyDhecOXMhpVjsOIEJgHkOg38yoEsgJGrRfVv7a9yZ9
+	uVkhi4/EKTRtatEjE+Qw6xghHTug==
+X-Received: by 2002:a17:90b:2e0e:b0:3b8:ade5:7aa8 with SMTP id 98e67ed59e1d1-3b931cd9babmr1196890a91.18.1797333833711;
+        Tue, 15 Dec 2026 03:23:53 -0800 (PST)
+Received: from localhost ([106.222.205.151])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8b926ca34sm14090623a91.1.2026.12.15.03.23.49
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 15 Dec 2026 03:23:53 -0800 (PST)
+From: Aditya Merchant <adityamerchant08@gmail.com>
+To: Xiubo Li <xiubo.li@clyso.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>,
+	Alex Markuze <amarkuze@redhat.com>,
+	"Matthew Wilcox (Oracle)" <willy@infradead.org>,
+	Jan Kara <jack@suse.cz>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Suren Baghdasaryan <surenb@google.com>,
+	Tal Zussman <tz2294@columbia.edu>,
+	David Howells <dhowells@redhat.com>,
+	ceph-devel@vger.kernel.org,
+	linux-fsdevel@vger.kernel.org,
+	linux-mm@kvack.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH 0/2] libceph, mm: remove the last users of __page_cache_alloc()
+Date: Tue, 15 Dec 2026 16:53:46 +0530
+Message-ID: <20261215112346.12098-1-adityamerchant08@gmail.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <1659c2d1-d80c-46ff-a13c-361ed547d01d@clyso.com>
+References: <20261214041917.2370-1-adityamerchant08@gmail.com> <1659c2d1-d80c-46ff-a13c-361ed547d01d@clyso.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,94 +110,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de>
-In-Reply-To: <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de>
-Reply-To: wens@kernel.org
-From: Chen-Yu Tsai <wens@kernel.org>
-Date: Tue, 15 Dec 2026 19:23:12 +0800
-X-Gmail-Original-Message-ID: <CAGb2v6773pQeU1kYPxrU5kybhTTrM3CerBxsfJHz4uaUDo=-=w@mail.gmail.com>
-X-Gm-Features: Aa3M54rc_seKgWI3yTBM6FOHdrFp7D5gjOxcaI9c7sTJk5tWsxmYHZcTFjFtP0U
-Message-ID: <CAGb2v6773pQeU1kYPxrU5kybhTTrM3CerBxsfJHz4uaUDo=-=w@mail.gmail.com>
-Subject: Re: [PATCH RFC] arm64: dts: rockchip: Disable UART2 DMA on ROCK 5B/5B+/5T
-To: Freimut Diener <f.diener@pengutronix.de>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>, 
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
-	Pengutronix Kernel Team <kernel@pengutronix.de>, devicetree@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 7:17=E2=80=AFPM Freimut Diener <f.diener@pengutroni=
-x.de> wrote:
->
-> Remove the DMA properties inherited from the SoC device tree
-> to avoid unnecessary DMA setup for the designated serial console.
->
-> UART2 is routed to the debug UART pins on the GPIO header of
-> these boards and selected as the serial console via the
-> stdout-path property in the chosen node.
->
-> The 8250 driver deliberately disables DMA for kernel console
-> ports, resulting in the following warning during boot on the
-> ROCK 5T:
->
->   dw-apb-uart feb50000.serial: forbid DMA for kernel console
+Hi Xiubo,
 
-You are pushing the operating system's decision into the device tree.
-Doesn't seem right.
+Thanks for testing this on CephFS and RBD. Holding the requests open
+so you could see the pages in /proc/allocinfo was especially helpful.
 
+> You could drop it in the same patch, but I am fine either way.
 
-ChenYu
+Agreed, <linux/pagemap.h> can go. If a v2 is needed, I'll drop it
+from patch 1 and carry your Reviewed-by and Tested-by on both patches.
 
-> Signed-off-by: Freimut Diener <f.diener@pengutronix.de>
-> ---
-> While UART2 is designated as the serial console in the board
-> device tree, it can also be repurposed as a regular UART, in
-> which case the DMA properties would need to be restored to
-> make use of DMA.
->
-> Is the designated use of UART2 sufficient justification for
-> removing its DMA properties at board level, or should these
-> resources remain described regardless of its intended use?
->
-> Avoiding the warning requires the separately submitted 8250_dw
-> patch [1], which is currently under review.
->
-> Tested on the ROCK 5T with both patches applied.
->
-> [1] https://lore.kernel.org/r/20261214-8250_dw-skip-undescribed-dma-v1-1-=
-6557b6dd6617@pengutronix.de/
-> ---
->  arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi | 6 ++++++
->  1 file changed, 6 insertions(+)
->
-> diff --git a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi b/ar=
-ch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi
-> index b8d90936fc20..44770b2b6b37 100644
-> --- a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi
-> +++ b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi
-> @@ -1013,6 +1013,12 @@ &u2phy3_host {
->         status =3D "okay";
->  };
->
-> +&uart2 {
-> +       /* Disable DMA for the default serial console */
-> +       /delete-property/ dmas;
-> +       /delete-property/ dma-names;
-> +};
-> +
->  &usbdp_phy0 {
->         mode-switch;
->         orientation-switch;
->
-> ---
-> base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-> change-id: 20261210-rock5x-remove-uart-from-console-87affcf4b125
->
-> Best regards,
-> --
-> Freimut Diener <f.diener@pengutronix.de>
->
->
+Thanks,
+Aditya
