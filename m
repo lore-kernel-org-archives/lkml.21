@@ -1,72 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349078;
-	b=H5A8ZJpHPBDLapyMQ9FBVshPBm3PN7AewkL6dTB3Y9CJXwiwDs0ZJdmXWQqnBhG3DRa5
-	 Hxi3U/m+KxgXAv5gBIC9i2k+4b7CGpyV71xwTsDXJ2SOQkfekTwCK0HpHaPACul7gQJMB
-	 iMozP/HAfDYZ1tXVQJO3wFreieSIekl1G6pCe+PmwbQh/B0A52afAt7rQI5+F1nxXukDD
-	 H97XTwF42xQlMW/QjeVF1MOkq3xkFv77LgQQ5ubsMLMFbclkpXgizPyTuAE4AnX941jeq
-	 0+z+Q6X9U08srpKU+CwA5XLHok9VgeotnFUT2ydBj5qkcmv+QvF0SPesBnOY8Wuw+lA==
+	t=1797349085;
+	b=16XqV/JgXqtBhG+UR1778LIFL8Vwfv9g1ylgj8VaZrJg72DcpypgJKj4J/6zvW58RwZJ
+	 oQchQTuMXqV0JYNUfoE7kzO1yQlNLNzJDCAlC8oupkAGb+gXlY1y8vk51xSAmd8VuUtQx
+	 tOaXPkKv0NM+0avtyewYeFWOu+FcKmdnIvkf+PgF3sPT/4uN6X6VUpYFDvNvrUn7l3mmb
+	 6eFU4V8yEzLyqXk4WeD9BJvdYM+5Afj5FuDZRBFo3lXdFDLh0imc8t+oaLxqBkYmSWvEO
+	 rHt72gIPvGbR24wQb1ny2f4vnAURTISoLyXwQj6M14bVQzW8clAvOGpaST0KfsF/Upg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349078;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349085;
 	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
 	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
-	bh=rr452V8aI0P7uRpgno85ptmiQpj/k6IadJ5SqaunxYA=;
-	b=FXGLTsnsF+qZSsUS6HV98dRADBa8uJwr3JKBa3IRV4AkAMCdN2yWnRq9fo8IcMdofbRQ
-	 fMp5nUXvkbos4ZfNXfURV4uSjDfLkM/u3fAQYVZhgUkiKnBvkr6h4WV1f1aYikOT8fSG3
-	 sJUW20/Dx/uPOSEbq92OCrOWLYcqgkURoLiwskLICknQKW+tw1CX0EAfvodKkeztRS02b
-	 NkFQRy5GWZaJUQrXudS8BTW7NHrJIJEtpiwF4f9mc4KcaMDCMa2b4pNL+IQ+TZvNwyweG
-	 DvkaDwaH2LDeiGR1ZbynCilhej32nQvLXN18aGCY9j0+l9OhDlJper3sdI5tUwaasZg==
+	 Message-ID:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Scanned-By;
+	bh=eDxPAf3IkCUUthWZilSgBo27yKfA+CiEfHQIWE0LELo=;
+	b=0KbsDcvhPN6Y+a443G0Sm79ig8/HVsRlDZQdrT5891+ZaYNWGoVXHoeGk7bMayar3BP8
+	 LCC3kEuA4ppdWOUzOf/bSabmVD2A0Tir2DpeOdFplmiAJI1TQ94ma0uBRVrGctKjqcBt2
+	 HKtD4X/C+5SgNAjBekBmwtwxJUUlcDWCLAZyniyrKRdzEM60vxbG2/OXzH2eZIYYU0/Vm
+	 7Fnb4hLBFtfyFL4UYJF5GdOACKoLNwB+9AQIoZWR0F/RV0UEMoyGaNNzcGmktJ25EIdz7
+	 DoWDde9OD3sm3dJb4WnRkz0Oo/OcJ/7mFDSM0Asf6S+PRSUGU01wmjAOlLul4dvYkww==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=redhat.com;
 	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dx74mjMb;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TmfF3FH4;
 	arc=none smtp.remote-ip=170.10.129.124
 Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 59154606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:37:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 59154606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28154606A326
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:38:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 28154606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=dx74mjMb
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=TmfF3FH4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797349077;
+	s=mimecast20190719; t=1797349083;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding;
-	bh=rr452V8aI0P7uRpgno85ptmiQpj/k6IadJ5SqaunxYA=;
-	b=dx74mjMbLbu5mLkaSXaKNM5vulgIkOx3+TjzRdLRz2lRCBog8+kPt+GAG5XrvuC7BA3PJW
-	BO6WSh2MjF8CMzCoHGOIKdq8MyMsZMxkAlqRF/Wb4Dq6lzWGIH+IGySXIjidFWIBghHyKZ
-	dDL7YZIX73UcTqTgo3t/QhV61g6UQLE=
-Received: from mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=eDxPAf3IkCUUthWZilSgBo27yKfA+CiEfHQIWE0LELo=;
+	b=TmfF3FH4JZRMetqZe7mIoe//OumGurihDzKoXFoynDSrgXWIPrsyYLA8doA016JhjsLFd9
+	jf3ImG2XlwdxbL2cbH4us+NO9tRF6jBjNp0dtwd4jLHWySTb/OF5GVGlIGix1gkTD93D1a
+	+blg32t/FrHYGhPvoCHOIV6ZII8pY+E=
+Received: from mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com
  (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
  relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-383-2sITFzpkN-OvxY1diklF0g-1; Tue,
- 15 Dec 2026 15:37:53 +0000
-X-MC-Unique: 2sITFzpkN-OvxY1diklF0g-1
-X-Mimecast-MFC-AGG-ID: 2sITFzpkN-OvxY1diklF0g_1797349072
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-281-yxHTAxm3Of-kWDPreMbTTQ-1; Tue,
+ 15 Dec 2026 15:37:58 +0000
+X-MC-Unique: yxHTAxm3Of-kWDPreMbTTQ-1
+X-Mimecast-MFC-AGG-ID: yxHTAxm3Of-kWDPreMbTTQ_1797349078
 Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
 	(No client certificate requested)
-	by mx-prod-mc-01.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 7630019560B6;
-	Tue, 15 Dec 2026 15:37:52 +0000 (UTC)
+	by mx-prod-mc-03.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id E91B21956041;
+	Tue, 15 Dec 2026 15:37:57 +0000 (UTC)
 Received: from gmonaco-thinkpadt14gen3.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id A9B1018004F5;
-	Tue, 15 Dec 2026 15:37:50 +0000 (UTC)
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 28BA7180034F;
+	Tue, 15 Dec 2026 15:37:55 +0000 (UTC)
 From: Gabriele Monaco <gmonaco@redhat.com>
 To: linux-kernel@vger.kernel.org,
 	Tomas Glozar <tglozar@redhat.com>,
-	Steven Rostedt <rostedt@goodmis.org>
-Cc: Gabriele Monaco <gmonaco@redhat.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
 	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH 0/2] tests/rtla: Fix unit tests build on Debian derivatives
-Date: Tue, 15 Dec 2026 16:37:46 +0100
-Message-ID: <20261215153748.520313-1-gmonaco@redhat.com>
+Cc: Gabriele Monaco <gmonaco@redhat.com>
+Subject: [PATCH 2/2] rtla/tests: Fix ldflags for unit tests
+Date: Tue, 15 Dec 2026 16:37:48 +0100
+Message-ID: <20261215153748.520313-3-gmonaco@redhat.com>
+In-Reply-To: <20261215153748.520313-1-gmonaco@redhat.com>
+References: <20261215153748.520313-1-gmonaco@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,26 +83,64 @@ MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-Steve reported that rtla unit tests don't build on Debian although check
-is installed, this is because the build system assumes -lcheck is enough
-to build, which oddly isn't on Debian.
+The unit tests use libcheck and hardcode the -lcheck flag, this however
+doesn't work on Debian derivatives.
 
-To: Tomas Glozar <tglozar@redhat.com>
-To: Steven Rostedt <rostedt@goodmis.org>
-Cc: linux-trace-kernel@vger.kernel.org
+Set the appropriate ldflags with PKG_CONFIG like it's done for
+libtraceevent and libtracefs. Adapt lib_setup to allow libraries not
+starting with lib.
 
-Gabriele Monaco (2):
-  tools/build: Fix ldflags check for libcheck
-  rtla/tests: Fix ldflags for unit tests
-
- tools/build/Makefile.feature                |  2 --
- tools/build/feature/Makefile                |  2 +-
+Reported-by: Steven Rostedt <rostedt@goodmis.org>
+Closes: https://lore.kernel.org/lkml/20261211102346.6101d5ae@gandalf.local.home
+Signed-off-by: Gabriele Monaco <gmonaco@redhat.com>
+---
  tools/tracing/rtla/Makefile.config          | 11 ++++++++---
  tools/tracing/rtla/tests/unit/Makefile.unit |  2 +-
- 4 files changed, 10 insertions(+), 7 deletions(-)
+ 2 files changed, 9 insertions(+), 4 deletions(-)
 
-
-base-commit: 07aa4b02beee4a457f4d96b3a26d1a51faa2538f
+diff --git a/tools/tracing/rtla/Makefile.config b/tools/tracing/rtla/Makefile.config
+index 0bdd258b76de..9bb8ccebeea7 100644
+--- a/tools/tracing/rtla/Makefile.config
++++ b/tools/tracing/rtla/Makefile.config
+@@ -13,10 +13,14 @@ ifndef ($(NO_LIBTRACEEVENT),1)
+   endif
+ endif
+ 
++define _lib_setup
++  $(eval LIB_INCLUDES += $(shell sh -c "$(PKG_CONFIG) --cflags $(1)"))
++  $(eval LDFLAGS += $(shell sh -c "$(PKG_CONFIG) --libs-only-L $(1)"))
++  $(eval EXTLIBS += $(shell sh -c "$(PKG_CONFIG) --libs-only-l $(1)"))
++endef
++
+ define lib_setup
+-  $(eval LIB_INCLUDES += $(shell sh -c "$(PKG_CONFIG) --cflags lib$(1)"))
+-  $(eval LDFLAGS += $(shell sh -c "$(PKG_CONFIG) --libs-only-L lib$(1)"))
+-  $(eval EXTLIBS += $(shell sh -c "$(PKG_CONFIG) --libs-only-l lib$(1)"))
++  $(call _lib_setup,lib$(1))
+ endef
+ 
+ $(call feature_check,libtraceevent)
+@@ -64,6 +68,7 @@ endif
+ $(call feature_check,libcheck)
+ ifeq ($(feature-libcheck), 1)
+   $(call detected,CONFIG_LIBCHECK)
++  $(call _lib_setup,check)
+ else
+   $(info libcheck is missing, building without unit tests support.)
+   $(info Please install check-devel/check)
+diff --git a/tools/tracing/rtla/tests/unit/Makefile.unit b/tools/tracing/rtla/tests/unit/Makefile.unit
+index 839abda64b76..b5fb6f9e6984 100644
+--- a/tools/tracing/rtla/tests/unit/Makefile.unit
++++ b/tools/tracing/rtla/tests/unit/Makefile.unit
+@@ -4,7 +4,7 @@ UNIT_TESTS := $(OUTPUT)unit_tests
+ UNIT_TESTS_IN := $(UNIT_TESTS)-in.o
+ 
+ $(UNIT_TESTS): $(UNIT_TESTS_IN) $(RTLA_IN) $(LIBSUBCMD) $(LIB_STRING) $(LIB_STR_ERROR_R)
+-	$(QUIET_LINK)$(CC) $(LDFLAGS) -o $@ $^ $(EXTLIBS) -lcheck
++	$(QUIET_LINK)$(CC) $(LDFLAGS) -o $@ $^ $(EXTLIBS)
+ 
+ $(UNIT_TESTS_IN): fixdep $(LIBSUBCMD_INCLUDES)
+ 	make $(build)=unit_tests
 -- 
 2.56.1
 
