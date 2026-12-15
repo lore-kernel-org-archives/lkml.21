@@ -1,103 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.195.81
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797329905;
-	b=4pjcPqciFpzk7awvRcBc9vEMM5oM+kCQZkvslW10YUbm9z3YMHCWO+3tfGyZU9k73pUH
-	 0hnUCH/oasWc/fzFb+05HubOrtD0TLFUPuhCKVvPO6+g2KR9mV2wcLOd6nMSruLM+7fQk
-	 VfOQrqcYXZ5hw9JdyBL+d9YFCV8phsvwtMhhgP5Rykk0UW399iKVKm6VdDr1fLmbQGiFB
-	 BFV9LMFHfHWaI9VuCTp9/ktmk4BzfQmAm1qXycV4lWEvZuMMeI3YdA2zh2w1C64u4XbW8
-	 bDDszy4q3/dLDkttxU25o1QYYk/BYa8io6YK4eooPcInxmxBnYyTzAK9azlRlue09mw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797329905;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=n869z1YecrQCjhKxT1N0E8WR4cNLM3A+LUMkaaWI1WU=;
-	b=HMl/o6nO2sqZnDEvqT9tCMaWUvarbVmPLLJRbhtK1eeDE61+/JcuP4FNVh6wWHXVXAIO
-	 eX/AbU3LWOlowpmxLGJOqXjQcQA9BRwVu7mY0XQ7iW/Idy1xqsRYOjpSSTqLtvHS0U+lF
-	 iMjiLLls4CoF2alWOMxng3PwVWHi30ndD3ReRDxejcwdyaRgQudN+B3NcOkf/xujTpGxE
-	 pBmZMmF6R8JFBFU6tjPb4q/qWGP+ztTpMr/ROdtgQLFnSjsZt0Koxjyc+O7J23mDDIgA6
-	 iNzL/+Q1kXExtVp+ZOUlhMrdESzurmsB8/CiHEZ99Qhz5GVbrs9NmNR4AOmoqGx1lxA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=garyguo.net;
-	spf=pass smtp.mailfrom=garyguo.net;
-	dkim=pass header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b="0JcAca/B";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.195.81
-Received: from CWXP265CU008.outbound.protection.outlook.com (mail-ukwestazon11020081.outbound.protection.outlook.com [52.101.195.81])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797329924;
+	b=fJKbIszDrlde7a0O15EbwZmBUxhBQ7F7s/Fep4pF4X1UcrLlGHmB13rs4noJisJDd29W
+	 aO/l4dv/PkJe13+BGm1xUJBTU0hEBcAXCnqgTfH3O8xh6V76UZwokKeeOjpZC/dde0059
+	 kd+JlvPxow6NlS3dWgdij4DwNmQiLS4dRDia5JuxNXXFMjqxf3P9MEtIjLT+0270Gd79W
+	 UNX78d0Er+FZFuRaJ72q5tQuTQbNgx32OUiBoAOq7e2+Zcaw6EizuY8bQdEfmCFNuG+yQ
+	 FhcOOipsTs8xJysbov3GCKqQpmaQe1G9zyyYAxWOIjJtGaksbWspBkeu7t3r0loUi9g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797329924;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=twsQbTUjYxk3ZKWoht+4GEKBLR2v7YnkyWccUWiI2+A=;
+	b=gAjllqz2dHrBqds+VarMGa4S6IdTkDrRzF4APK1Y8oNiKS/cuvlYW+XK/tMKHS6cSL/L
+	 Ew8V84wtgwZn4N9GhiMHmijHlzXANGAzkR9WcZz+bp+9ma7bpEdlmnHyFWugFuk5G3r9d
+	 CevtCq/Vq31p7vZKQsKdEIX/oU7khryjKpIF/jMvfQMkt7A8N20IFBHumshHGRwBzYLwK
+	 eJb2l9RNcM9efm3H7iAbl8Sw9lZUnhzqGKClQC+9Ry2I5Km54st90hThtRZgw/g+8Jbaw
+	 zZzeQ8t3AN4PiQAXq3UlNDB+/LL+6tffUS279J68Iy1JNmABlRX5dOp9TygkREsSqjA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qPhCG4OM;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D2FD606A31D;
-	Tue, 15 Dec 2026 10:18:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D2FD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=garyguo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=garyguo.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 476F7606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:18:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 476F7606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=garyguo.net header.i=@garyguo.net header.a=rsa-sha256 header.s=selector1 header.b=0JcAca/B
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=XlrLb0bT46Y/0j+cK4JNfW86Oal6NzrLqMpU9tgSwy69r8VUn0aUC6qUN42bqFEStZEyFw/awc5/Z+073tc1+62j53IzWNPYsydJ84BgAmsnJW/w5lrrnHngy3l4A4gQeY8nkj30KcshLH5zI4CH9bqyYhcLVTtFi4LwtaeQpAi65CMr6Qj8Ubr76gfciYB7WeB3ySyUEl5K4GaAqIZreJMFyXEsiFVFGQUjkGnIQlnixXiu5toN91Z9rG02G1LrOJyYP3x/0ObN0XJuVzrYUj8CUDFCX7jEIpf0rww9HY69tWf6RDjnTTAxmFx+iXk4OlyRN6rVDKVnuKXApwaewQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=n869z1YecrQCjhKxT1N0E8WR4cNLM3A+LUMkaaWI1WU=;
- b=Vb3xPhjXkZYT/B1ZercP63gOcGigenO2JyRmZVaVCVxzM8hMyylrHwUqlHaOrqgTkI3zpAb03nE50BS26B1B6rR4MrzXG0jVpPDwcGKdZheBFhLvLs/Yo1tOHyV0dvEx+1FoqPeZPco67XyAFng7K17vZgmFhUtZajS/BhcI92cR7z4C54zfiqHtwfcYaA7L3LHfTNukC3ViD66wyQ3P5m7RiDfY5LYs/mQYG/0pSTen9G8rwCA2S4NsxPiD5tqKM9+uE6oHBq5zj3c7CuvWdxpXoNmbQ3sYo4K7/OPsrC0H44Tafp/c8/ARQ/ju1rqLN8uPtJ1ka+Wd0SLWzvPTtA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=garyguo.net; dmarc=pass action=none header.from=garyguo.net;
- dkim=pass header.d=garyguo.net; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=garyguo.net;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=n869z1YecrQCjhKxT1N0E8WR4cNLM3A+LUMkaaWI1WU=;
- b=0JcAca/BW1lcv3RqFM/X4jgjyRQ1dr70x2aI+qlXBdj/rHcbVKmRX7nAmpvLlGmwUUrIhRw1zMOgal8N8YxHqE4//Z+2CoRTJx65lp8/tPtSkQ/YLKtySNUC/d9e9CNxwXrBQIcAMk4w0NpbAA4qWuKgYEzCrr4luuuiGE2Oej0=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=garyguo.net;
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM (2603:10a6:400:1cb::9)
- by LO0P265MB5715.GBRP265.PROD.OUTLOOK.COM (2603:10a6:600:261::8) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Tue, 15 Dec
- 2026 10:18:21 +0000
-Received: from CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3]) by CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- ([fe80::55f6:f98b:7fad:c6e3%2]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 10:18:21 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 10:18:20 +0000
-Message-Id: <DNL89XJ5BEXE.30CL2MUW3OYYX@garyguo.net>
-Cc: "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>,
- "Gary Guo" <gary@garyguo.net>, =?utf-8?q?Bj=C3=B6rn_Roy_Baron?=
- <bjorn3_gh@protonmail.com>, "Benno Lossin" <lossin@kernel.org>, "Alice
- Ryhl" <aliceryhl@google.com>, "Trevor Gross" <tmgross@umich.edu>, "Danilo
- Krummrich" <dakr@kernel.org>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "David Airlie" <airlied@gmail.com>, "Simona
- Vetter" <simona@ffwll.ch>, "Tamir Duberstein" <tamird@kernel.org>,
- "Alexandre Courbot" <acourbot@nvidia.com>, =?utf-8?q?Onur_=C3=96zkan?=
- <work@onurozkan.dev>, <rust-for-linux@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, <dri-devel@lists.freedesktop.org>
-Subject: Re: [PATCH v5 0/2] rust: impl_flags: add convenience functions
-From: "Gary Guo" <gary@garyguo.net>
-To: "Andreas Hindborg" <a.hindborg@kernel.org>, "Miguel Ojeda"
- <miguel.ojeda.sandonis@gmail.com>
-X-Mailer: aerc 0.22.0
-References: <20261211-impl-flags-additions-v5-0-a03683a98cd1@kernel.org>
- <CANiq72nY67-QtPn-L9d=BLaVYvg+dS6fyV0btCjiad3LznukzQ@mail.gmail.com>
- <87v74vor5u.fsf@kernel.org>
-In-Reply-To: <87v74vor5u.fsf@kernel.org>
-X-ClientProxiedBy: LO4P123CA0402.GBRP123.PROD.OUTLOOK.COM
- (2603:10a6:600:189::11) To CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:400:1cb::9)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=qPhCG4OM
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-49412eb1474so321148f8f.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:18:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797329923; x=1797934723; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=twsQbTUjYxk3ZKWoht+4GEKBLR2v7YnkyWccUWiI2+A=;
+        b=qPhCG4OMJWYWwakOCYv4K8nS+nv9Wa3aPcu0x+0pdcETdVLxt+6RGZnL7zS29lJIdq
+         svVMeU6SJHnsa9VbceFXfbciFu6Ru75aDbnUAXy4aqY6tjYhW0MpSKdUNfYaXGmcpi0f
+         lzOHquG7lUZ72jTZWw5AOdd7pd/bno9iVBKu2ckPe72Qc9HkQu/UsII/KaP3kr/EyCd+
+         JU5pGkpmej0I+tvaYOIf/YP4T4DZkoF+JWHgAAi0SKhUsnVpjRBU1yt3pg59iHsWf/bj
+         M4+a/eHKnqJoAA2X79csRhe4rQTgQkbjKt1Sv356d/DP48fFBtQo7z/5ClUV1rJUzKkJ
+         ITDA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797329923; x=1797934723;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=twsQbTUjYxk3ZKWoht+4GEKBLR2v7YnkyWccUWiI2+A=;
+        b=XuI9qyN45dmt4P+PVWs4PFouIX4M2/y994DBhw46ifimnVKxWeZvRcoXNmVgDe8sW4
+         S58e0PLyFwn3gr/8tL+mdpy4557yklAcatgTT2oZA70/ly6e0E0w9bcdSbj4CeuJ31/y
+         7RKBkVxQbt17jxWkzTNWb2s7LKveV5b3+8+Gib1NIw7QuRA7cxIbO/f1z6a0KdmoUemy
+         8UOGiFzYdyuBvmxCoZRrpZSNBWzY/p/9LWQ9nNTqFqBk6DveMtS4cvgdaA2/4+rwRGEe
+         2DT5aeLDgsIqDt3KdQ3zXXG6WC9P4LcwBLWSq5aB2kKqlt5mI1623vY8cVBkpWMc7BxH
+         8LuA==
+X-Forwarded-Encrypted: i=1; AL+hErEmZhoTFVLFqEmWTBx8WCyMQil0Z85ucDQ9is7qZy1VRt0+6B+Uw2FKbCcaKiPz/QRBRviSBMFLDJg2RJA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGOYPpyw6DAUHbos8FJkCUEHhbqWqk4XwgxmrkiVudJ8j1m1+w5
+	eRLEUM88zO8+CmO/phEI+bQSORpnUy46C1rguj9ENx3edFOpxzt1C15M
+X-Gm-Gg: AZFdTZfpgj+OJ9Q6BEfGjeN4X0v9ro1CnMgZek5pVSN0fqMDtWELDcVqsTy+bdXvpXV
+	Vl6qWIztiX4QgJDC1Zlz10qitRB31tpT0WhwOh02bT9wmMXxOkuLcJKkUp0/uqJ3ea0gR76GA+3
+	zNeIR2MxCcmZMUY4RAD2d2JhbJ/WsWl9tcC0aZyt+tAvnJORzRS5uNL4aZBcIkKoqwyb32+TJMa
+	FAM9WPDo6vI+L8QvRTZT8w9vasJHOBTJBgd4as18hpuDoDcX3i7GTZIO1h/M+0HTKT74bhfW6LB
+	l51gK8BU0zgHr+bl89XFxpyeSoOsrlxa+CqY1BGGBq8dbI+SIiiLzI6KSVdKQLYwQK8YFXGfoCd
+	IElYpr0qle1k/ZuxsiVmGcIJhoT5gYRJsXjWm1XNYLw0vS8Xe7/8VjffvPfW5ltnS2Xctf1156j
+	ICyhTx2gx2FKetAQEkMKV5Hl2NnLdrJ3EirIZ6tTBP94gNcZO94HlSCw6GzJRXRiO7qGfAviiKu
+	zackKlg9RB+ZDaCXpqNbBNJCdQTDLbfxaOaTuAhRexQmZ9KDdmAG09LuPcXufVUz52deUoEFTQp
+	W8aw+HvzlsayVDfCl7sonJJvn6GX5icLYtebwE6QF5m7le4sIiRDnjCED3jSTcxYkw==
+X-Received: by 2002:a05:6000:40ce:b0:491:3fdd:af42 with SMTP id ffacd0b85a97d-4e9241bd7bdmr2971570f8f.37.1797329922640;
+        Tue, 15 Dec 2026 02:18:42 -0800 (PST)
+Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95f29592asm3609035f8f.52.2026.12.15.02.18.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 02:18:42 -0800 (PST)
+Date: Tue, 15 Dec 2026 10:18:41 +0000
+From: David Laight <david.laight.linux@gmail.com>
+To: Odin Bjerke <od.bjerke@gmail.com>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon
+ <will@kernel.org>, Masami Hiramatsu <mhiramat@kernel.org>, Oleg Nesterov
+ <oleg@redhat.com>, Peter Zijlstra <peterz@infradead.org>, Mark Rutland
+ <mark.rutland@arm.com>, linux-arm-kernel@lists.infradead.org,
+ linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [BUG] arm64: uprobes: a probe between LDXR and STXR makes the
+ STXR fail
+Message-ID: <20261215101841.4d600bf3@pumpkin>
+In-Reply-To: <20261214203940.36943-1-od.bjerke@gmail.com>
+References: <20261214203940.36943-1-od.bjerke@gmail.com>
+X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,122 +102,186 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: CWLP265MB6051:EE_|LO0P265MB5715:EE_
-X-MS-Office365-Filtering-Correlation-Id: 9624568c-c298-4ebc-a827-08df5a94be97
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|10070799003|23010399003|366016|7416014|376014|18002099003|22082099003|10067099003|261022113327099003|261022075727099003|261022105027099003|261021135927099003|261021123027099003|261021121427099003|261021130227099003|261022115727099003|261026140227099003|261026130827099003|261026121527099003|261028144727099003|261102123227099003|6133799003|56012099006|4143699003;
-X-Microsoft-Antispam-Message-Info:
-	vFOD9mhf/WmBCD0Qmk8nhUO5rVgvOtchOoKP6QTr14KG0010cJqCtmUAgHxag16Uh5ExBNLd8voxwzocnWpuFZHt44IrKUPCr4nPQ3p5TwvM1U4TJKnvlxmCE1ELFOylc0PzxT8p5eOSv9UtWdzBKPIc8eu29ZlF2AErM0nlGrGB3E/L1616VQS5vJSARH8ALMuc6GIv6IUpow5JZl74S3UN4CWLMNZM0D4XnFgvKLl9j8tZuKelwrFmWfcA+OC6lgO9jR9efZWo8ax0DIdxYjFFgtX9y9ndwwZst8W/qUW2UwHxUUVCi0TVnI0/lLUNEDtPp+Cke3IED2P/k3becpzbP4VnZfc1EQfOdyithl4jNGBMIcxdFWod0b82fr/3vsCiQqDl0b8ZBxM/xsf4Xf0jXECGT2LBXJ9W5nYZKYJVgkJ19woalTcJxl4XUYrxFjzjfxOrGopl0gWJqmnk7f17h6sJZIMeoPQVMAS/ql1VETVl7VuoS47MDw5A5KvqCtxcC3JS5RW5+Pq0VJHhMO5L55FXwa2et9gF/ebE+tCCl3mBlgTozII7olyHI7qnEL+ASHgjx3oRAt89qNjVokkkJv6Qj/RIBrXBWiEGoh81aeuXA0koOyA9MLdUm2pQMDkohUuSeABun9Nr6SaAov7McXqCc21ODSzz5we+qPw=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(10070799003)(23010399003)(366016)(7416014)(376014)(18002099003)(22082099003)(10067099003)(261022113327099003)(261022075727099003)(261022105027099003)(261021135927099003)(261021123027099003)(261021121427099003)(261021130227099003)(261022115727099003)(261026140227099003)(261026130827099003)(261026121527099003)(261028144727099003)(261102123227099003)(6133799003)(56012099006)(4143699003);DIR:OUT;SFP:1102;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?ZTM4TDBwUjlSU1R3RDkvWTJ6KzNxY2V3TWZQbFg1KzFLZS8rM0ZRMUhxbGZE?=
- =?utf-8?B?c2JQWHpPek5tYkU0K29aOTRWV0FuZlJOT2pzbHBRZnVYMEd5TlhEMWk3ME0z?=
- =?utf-8?B?eXRBb1RaQnhSTDkrWHdpQmovVnBGdkpFSlVQRkN6cEMxNG92V3ErZ1lLTFBE?=
- =?utf-8?B?TTI4QkU2UmJPYUNzdTBIQW1ZdithR1lVcFJHZUV4SDJPQlQ3aGRIWDNsREVM?=
- =?utf-8?B?ZVlkMm1zcThnUitHYXRKVUg0MkRzWDlGQjhveFQ3amNLdDlUc1ZFbS84cUFZ?=
- =?utf-8?B?U2NFVFlIT2V3d2lENDl1RWdaam92cHlucnU0cUs2KzJaWE1qczhiWGNQWE90?=
- =?utf-8?B?bmU4Tnl5Q2JxY2JEMG9xRHZ0ZFB0bE5yRlNVZDgraTlxRXluZ3hseitWMHNW?=
- =?utf-8?B?S3l5UUVhUWZTTHdOei9pYmNCT0RFME1QUkQwVEdYeGF1S2t5VnZENHZVL0hB?=
- =?utf-8?B?bnNXOVZGelZILzhUNGRMQWozRHRSWlRwUzd6bU1WVlY3VlZ0UHY3QmRTMXBM?=
- =?utf-8?B?ajNvYWpxcVNtQ2kvNngwcEI1MnFtTUtyZDZ2WXBNL1IrSXcyNnJod09pRTZi?=
- =?utf-8?B?eDNhOFNKcFJCU2V5dmwwakt3Z1FTeWpLWmNmWS9kVTFuK3owS1ExeEYvM3hN?=
- =?utf-8?B?VFkzOFpCeDVyNUJ5QndwbFpXNmlKV1pHTytJc0N4anZGMUdDNmRDV1c5aEFM?=
- =?utf-8?B?WGthdldXUjAxVEtjWFpWbThRU1M1RmkxVnl1MVZoZDBuVU9nWlFuQXU1VzNW?=
- =?utf-8?B?c3FrOHdXaUtRZlhEL3ExVnFNU0U1WjIvTDQ4NEplTXlFVDRST05yNDNwZVVa?=
- =?utf-8?B?VDZVSllKWTFZTmxNelpXS0t2LzJUTHFQc1NBUlNtYkt0NEVCRlFVZ1RDeHBp?=
- =?utf-8?B?bDEwOENyaWRPMzJTY3pPOEhFcUY2WTJhbUc3ejZCWkNVNFF1c1d6eE1Ta2xu?=
- =?utf-8?B?bmY5TjR5dDA5K1B0YU5jMk5acyt0cHRiV1BFSjVyUTB5OUVXbDBvSUJCRHpQ?=
- =?utf-8?B?Tmo3N0UweFd4MnQyV0JFa1lsNVdKWk9XZnNBTDZSS0loMjlLa2tlczZQUE45?=
- =?utf-8?B?czA0WVk5MkorRXZFd2d5MWlkMzhxTGV3Y3RpRFlMTlZ6dlZUWGgrb0VIYWh0?=
- =?utf-8?B?ZXlZaHkvZDFhbVp3c0tkb2VYRjdrUE13c25iRTNXQlVDdjdSU253VDZ3NGlw?=
- =?utf-8?B?blRVc3NYTXY1eFlIS1BRMXZ4TVdRdW5CdUYrNm1abGZ2dFRFMEI4K3lUZTly?=
- =?utf-8?B?M1hSdDVFZTR4OGpIVFZrSktGN3JsUjVzaWdMaGJUZ3VkNlBHMjBnT2k4ZGZz?=
- =?utf-8?B?K0p5SWlNNlBneXF5N2xsdWtPUjBUeVk0cXVjSHZEZ1ZsVVEvS0xNWWs2Ukxl?=
- =?utf-8?B?U2gyWE5QeHRZSitabkR5U0gxUE0zZWkxRHFrRmhTTFJuYm1EUUx6TS8xd2JK?=
- =?utf-8?B?UERLWDR4VDMzdUgxTEFlaUZrYnlObjNEcXY2cDVVVS9DMVh6UVI1ejZ4ZkVT?=
- =?utf-8?B?Y2JiNTU1VEdrT2JYMzhyUy9uTVBJa1gzSURhcGdaaitYTFQwUEZkbFNMam4w?=
- =?utf-8?B?UTdkUVlKZ2RNeVNLVDNyS0tjamdkZm4xM3RXdWd1ZmdiWkVFZEphdGtubm5O?=
- =?utf-8?B?c2l4anRqY3JCc2dzOXlMd2JDQWFhN1BuZkJLeGQwcGJIUGdxUXAwRTJUd0lo?=
- =?utf-8?B?L2RHWDdqSjhiSkFoOE0wa3FQSVVMRUxITVRrbUY4WVlGUEFCV01ic3BtY1RJ?=
- =?utf-8?B?L050WDBXdGdFUXlHSEx0bS9JMTBxZkhFd0RQY2F2b1M3N1BGc1ZEenJPZDlz?=
- =?utf-8?B?SkVJT1hRWFRwU0tNVWp2N0xna1dYZ1VFTHBpcWhBckFjeTlidU1MZEZuRXZ3?=
- =?utf-8?B?VWhWZkk2emFlNzNDRlBwdUFIQ2NPeU13VCszMGphVkIzdDduUVdkRDZ6bGxF?=
- =?utf-8?B?SXBqa01hZlVsYUgrZVlsZE9IQ3U0YkszWjN2bTV0VEVzUFBlUjNWTDNKSU95?=
- =?utf-8?B?L2FyNHNKNTZsRTA1RTlTc2NKZ0QxekRtdjB2c1loU2lIclc4eGJJMDlVSWE5?=
- =?utf-8?B?YkpTUVgxTEtnWVJVV1p5SG5xdWh0T240bTRFWFcySmlpMFpFZkxmUHBiNkR4?=
- =?utf-8?B?Qk1lU09vaFlhQ0JmL1FGN3NCV1FWT3dIQTA5b0NCUzZRUDF5bk1NSUllUXYv?=
- =?utf-8?B?L1VXTjFYT2ZhWExoZ09xWjRjOWdXN3lFUWpTMXkwM2lHclBiQkJrdjJ3b0dZ?=
- =?utf-8?B?QTVwT2JxYTM4eVBZMEFUYU5hYzBlU09HTURZOUIxL2hRYkNGaDNyU3RVbzhC?=
- =?utf-8?B?b0VGaGpDc2J3MHRtNWVzSFpzcmJHVXB5czBpSG1WYTVkbi9ybmw3dz09?=
-X-OriginatorOrg: garyguo.net
-X-MS-Exchange-CrossTenant-Network-Message-Id: 9624568c-c298-4ebc-a827-08df5a94be97
-X-MS-Exchange-CrossTenant-AuthSource: CWLP265MB6051.GBRP265.PROD.OUTLOOK.COM
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 10:18:21.0547
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: bbc898ad-b10f-4e10-8552-d9377b823d45
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: m/v7DHonXKrmGft1/NYmtNoA5KNrWHDQ/i7vU0c22FUbk+5ITmKKsBxOThOWFUGh807rLD3TJ2pZpThRJ75sNA==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LO0P265MB5715
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
-On Mon Dec 14, 2026 at 2:47 PM GMT, Andreas Hindborg wrote:
-> Miguel Ojeda <miguel.ojeda.sandonis@gmail.com> writes:
->
->> On Fri, Dec 11, 2026 at 1:09=E2=80=AFPM Andreas Hindborg <a.hindborg@ker=
-nel.org> wrote:
->>>
->>> Add a few convenience functions that make it easier to work with the
->>> `impl_flags` module and C APIs.
->>>
->>> These conversion functions are useful when assigning flags to C structs=
- in
->>> Rust abstractions:
->>>
->>>   let mut lim: bindings::queue_limits =3D pin_init::zeroed();
->>>
->>>   if self.rotational {
->>>       lim.features =3D Feature::Rotational.into();
->>>   }
->>>
->>>   if self.write_cache {
->>>       lim.features |=3D Feature::WriteCache;
->>>   }
->>>
->>> Or when providing flags from C to Rust:
->>>
->>>   impl<T: Operations> RequestInner<T> {
->>>       pub fn flags(&self) -> Flags {
->>>           // SAFETY: By C API contract and type invariant, `cmd_flags` =
-is valid for read.
->>>           let flags =3D unsafe { (*self.0.get()).cmd_flags & !((1 << bi=
-ndings::REQ_OP_BITS) - 1) };
->>>           Flags::try_from(flags).expect("Request should have valid flag=
-s")
->>>       }
->>>   }
->>>
->>> Signed-off-by: Andreas Hindborg <a.hindborg@kernel.org>
->>
->> Applied to `rust-next` -- thanks everyone!
->>
->>     [ Used `?` instead of `unwrap()` in the example. - Miguel ]
->>
->> By the way, while reviewing this, an LLM pointed out that `all_bits()`
->> (and thus other methods too) didn't behave as one may expect with
->> `cfg`s in variants. My first impression would be to expect the macro
->> to behave as if the line was manually removed from the `enum`.
->
-> That is unfortunate. Did the robot give you a solution suggestion? I'm
-> not sure parsing the `cfg` attributes is viable.
+On Mon, 14 Dec 2026 21:39:37 +0100
+Odin Bjerke <od.bjerke@gmail.com> wrote:
 
-// Viable if we use proc macro :)
+> Hi,
+> 
+> On arm64, a uprobe on an instruction between a load-exclusive and its
+> store-exclusive makes the store-exclusive fail every time the probe is
+> hit. A retry loop around the sequence, as compilers emit for atomics
+> when targeting Armv8.0, never completes while the probe is set, and a
+> single attempt, as in a weak compare-and-swap or a trylock, always
+> fails. This has been the case since uprobe support for arm64, in v4.10,
+> and reproduces on v7.4-rc7.
+> 
+> aarch64_insn_is_steppable() rejects the exclusives themselves, for
+> kprobes and uprobes alike:
+> 
+>     Instructions doing an exclusive load/store are not going to
+>     complete successfully when single-step exception handling happens
+>     in the middle of the sequence.
+> 
+> kprobes also rejects the instructions in between, with
+> is_probed_address_atomic(), since commit 2dd0e8d2d2a1 ("arm64: Kprobes
+> with single stepping support"). arch_uprobe_analyze_insn(), since
+> commit 9842ceae9fa8 ("arm64: Add uprobe support"), has no such check.
+> It has only the probed instruction's bytes, so it would need to read
+> the ones before it as well. Without kallsyms to bound the scan, it
+> could only err towards refusing too much. I can test a patch.
 
-Best,
-Gary
+I'd suggest reading the following instructions looking for the stx.
+But it can only check a few instructions (in either direction) so
+the error case will be to miss code between ldx and stx.
+
+Note that ldx/stx doesn't scale well, another cpu executing the ldx
+breaks the stx, so the more cpu in the system, the more instructions
+between the ldx and stx the less likely it is for a contended ldx/stx
+to make progress on any cpu.
+
+David
+
+
+> 
+> The reproducer probes the ADD in
+> 
+>     ldxr    x1, [x0]
+>     add     x1, x1, #1      // probed
+>     stxr    w2, x1, [x0]
+> 
+> in a single attempt, try_inc(), and in a retry loop, inc(), and for
+> comparison, the instruction after each STXR. It needs root,
+> CONFIG_UPROBE_EVENTS, a C compiler and objdump.
+> 
+> $ cat llsc.c
+> /*
+>  *   ./llsc try N   N attempts with try_inc(): prints how many failed
+>  *   ./llsc loop N  N increments with inc(): prints the counter
+>  */
+> #include <stdint.h>
+> #include <stdio.h>
+> #include <stdlib.h>
+> #include <string.h>
+> 
+> uint32_t try_inc(uint64_t *p);
+> void inc(uint64_t *p);
+> 
+> __asm__(
+> 	"	.text\n"
+> 	"	.globl	try_inc\n"
+> 	"	.type	try_inc, %function\n"
+> 	"try_inc:\n"
+> 	"	ldxr	x1, [x0]\n"
+> 	"try_inc_in:\n"
+> 	"	add	x1, x1, #1\n"
+> 	"	stxr	w2, x1, [x0]\n"
+> 	"try_inc_out:\n"
+> 	"	mov	w0, w2\n"
+> 	"	ret\n"
+> 	"	.size	try_inc, . - try_inc\n"
+> 	"	.globl	inc\n"
+> 	"	.type	inc, %function\n"
+> 	"inc:\n"
+> 	"	ldxr	x1, [x0]\n"
+> 	"inc_in:\n"
+> 	"	add	x1, x1, #1\n"
+> 	"	stxr	w2, x1, [x0]\n"
+> 	"inc_out:\n"
+> 	"	cbnz	w2, inc\n"
+> 	"	ret\n"
+> 	"	.size	inc, . - inc\n");
+> 
+> static uint64_t counter;
+> 
+> int main(int argc, char **argv)
+> {
+> 	int n = argc > 2 ? atoi(argv[2]) : 3;
+> 	int failed = 0;
+> 
+> 	if (argc > 1 && !strcmp(argv[1], "try")) {
+> 		for (int i = 0; i < n; i++)
+> 			failed += try_inc(&counter) != 0;
+> 		printf("%d of %d store-exclusives failed\n", failed, n);
+> 	} else {
+> 		for (int i = 0; i < n; i++)
+> 			inc(&counter);
+> 		printf("counter: %lu\n", (unsigned long)counter);
+> 	}
+> 	return 0;
+> }
+> $ cat repro.sh
+> #!/bin/sh
+> # Runs ./llsc without a uprobe, with one after each store-exclusive, then with
+> # one between each load- and store-exclusive. Run as root.
+> set -eu
+> cd "$(dirname "$0")"
+> cc -O2 -o llsc llsc.c
+> offset() {
+> 	objdump -dF llsc |
+> 		sed -n "s/^[0-9a-f]* <$1> (File Offset: \(0x[0-9a-f]*\)):\$/\1/p"
+> }
+> 
+> t=/sys/kernel/tracing
+> [ -e $t/uprobe_events ] || mount -t tracefs nodev $t
+> 
+> # Runs the command with a uprobe on the label $1, for at most 5 seconds.
+> probed() {
+> 	label=$1
+> 	shift
+> 	echo "with a probe on $label, at file offset $(offset "$label"):"
+> 	echo "p:llsc_$label $PWD/llsc:$(offset "$label")" >> $t/uprobe_events
+> 	echo 1 > $t/events/uprobes/llsc_$label/enable
+> 	status=0
+> 	timeout 5 "$@" || status=$?
+> 	echo 0 > $t/events/uprobes/llsc_$label/enable
+> 	hits=$(awk -v e="llsc_$label" '$2 == e { print $3 }' $t/uprobe_profile)
+> 	echo "exit status $status, $hits hits"
+> 	echo "-:llsc_$label" >> $t/uprobe_events
+> }
+> 
+> echo "without a probe:"
+> ./llsc try 1000
+> ./llsc loop 3
+> probed try_inc_out ./llsc try 1000
+> probed inc_out ./llsc loop 3
+> probed try_inc_in ./llsc try 1000
+> probed inc_in ./llsc loop 3
+> $ sudo ./repro.sh
+> without a probe:
+> 0 of 1000 store-exclusives failed
+> counter: 3
+> with a probe on try_inc_out, at file offset 0x86c:
+> 0 of 1000 store-exclusives failed
+> exit status 0, 1000 hits
+> with a probe on inc_out, at file offset 0x880:
+> counter: 3
+> exit status 0, 3 hits
+> with a probe on try_inc_in, at file offset 0x864:
+> 1000 of 1000 store-exclusives failed
+> exit status 0, 1000 hits
+> with a probe on inc_in, at file offset 0x878:
+> Terminated
+> exit status 143, 7447176 hits
+> 
+> With the probe on its ADD, inc() hit it about 1.5 million times a
+> second without completing, until timeout killed it. The kernel logs
+> nothing.
+> 
+> The output above is from mainline v7.4-rc7, arm64 defconfig plus FTRACE
+> and UPROBE_EVENTS, not tainted, in QEMU 11.1.3 (-accel hvf -cpu host)
+> on an Apple M3 Pro, which has LSE:
+> 
+>     $ cat /proc/version
+>     Linux version 7.4.0-rc7 (root@619d2a380482) (gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44) #1 SMP PREEMPT_DYNAMIC Mon Dec 14 17:57:21 UTC 2026
+>     $ uname -mi
+>     aarch64 unknown
+> 
+> It also reproduces on the same machine, in Docker Desktop's VM
+> (7.0.14-linuxkit).
+> 
+> Thanks
+> 
 
