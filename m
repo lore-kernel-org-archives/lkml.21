@@ -1,62 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797308055;
-	b=e96tgkYlom2dnnjbin8lUrc6PNrnfPsayEOIzN9SeYLDArYPkclvcSAhfOGra9rUs49N
-	 Oq002W289Tfcz3TIJGu7+lzvop8AZwF5MBmDzjJ1sJVGW+SmHjVezaVo7c2MiU8IcgazX
-	 ym+V0Oa3rukqiMinQeqn+QvSnEAYTMvGQ38oycm1r8f/PST5R1oD1ORdSdsPgOs4StHeW
-	 grMx7trxKAMzPXHgyPjPHe1UDHoyAEheVRch3afTHvQc7COAe4T0Uch7weVtWjVZMUI1r
-	 nOg0Qz7+gIFaF+eabtnTvhpEAiRhLky/nzwkiGvZUP6jgo2/MCfa+uXS6mD6CM1yFZw==
+	t=1797308058;
+	b=tGJS7VGKJ86ZsznNcOy7J5FfrmewdjwD7dw7NhWT9cQKdcj6jG9hvtTG7dRDu/AarQh2
+	 ZLYXmELyZPP7jxIMdQhlql5nvtwXFHOO4Hl855+vhyX3vDxO5vs5O9wXzy2ZCn9nhvvrT
+	 pOQGfRFBN7pFHYBFwLSWaf/79CpOWIzEkq21H+vVDyAKZmd3cNz6ZRY7JrhJryH8hGGcF
+	 tAgOvhRCt+W/H6FRVIXNgJ2pYqSp5ahfbGwc+Z2XikQ6qNhXyuNnRtjb9urnF6Y6JhUBF
+	 NjdC8L+UJ6wUxukbULrqyZeuh8TaSXRIAhZXDch9WPi9F5ieg5l4vhYBNdIWCU/dX7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797308055;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797308058;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=CsMb5djk8pAoyJTxlZMUBQL4pEB78lCskW+AEXlDZKo=;
-	b=UR/kf/rUglsMvSO1jksQZcpOALkaVpyePhCWmK/2fX54//Z1QsO2DvCNfOk4gcTyzGz2
-	 4pfZ7AVvC1YkqN6Pvglt+ikn8004F8cnOWwwtB+mYc2iZUMQp8QyUn4bHDd1ZudUSShnH
-	 /wJIfIXnrkwhjIbqFxkt5vDUep7zW/EpPFLfL6f9jyaptvV4C8ECP4NAO3yflmvBGccNh
-	 8MNFPYw14UAO2Ak8iZSnkM2b+kOI0O9AjxeTx2hCMl/XgQDsiTHmjXKCXNxa2U8B6OPFb
-	 fHhJpjLAvsEW4WRas3gus4/YlFC6jvTZEKp6VClDHnRSo2DJgESZA2+/rqB9+UCYx/Q==
+	bh=mAQjI8MmSXAxVK4pSUiXZ8K/cEHbKEAiBxlL1rx1w24=;
+	b=OH2rcL47th9A4g1BzD+wRKx+kBsfzRPUXyZ8pQT1l4YQcCbH7vBxapYJymUhmkCPuhsN
+	 AOl9UWSmseil9b/DSLQVikJcyZElWmPdN961vph5IV+3mKkCn1sbYZz3bZq8IZrgOrsNS
+	 z1j2UIpsJzgziqrJGHXEkH0OJnRVkk9n4HqbVksRQLT2qMAml8oCh8rTDYF8E2ESiIevf
+	 DNYmtSv51hRnaKhnPTNHQggn/p99ew8qA3OSJI8rzHJYy29CkS+2XiaYxmPDAYW1GKioQ
+	 TaJhv4Ki8OPW4dcUAjwM6mb497HveKQ9/dvaQaH0I7AOVEAX7h+BrNm89IoR19rx3AA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEnHPhHe;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j47Svojt;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13921606A33A;
-	Tue, 15 Dec 2026 04:14:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A46B1606A31F;
+	Tue, 15 Dec 2026 04:14:18 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AEnHPhHe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 892741F00936;
-	Tue, 15 Dec 2026 04:14:13 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j47Svojt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 935871F01564;
+	Tue, 15 Dec 2026 04:14:17 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797308054;
-	bh=CsMb5djk8pAoyJTxlZMUBQL4pEB78lCskW+AEXlDZKo=;
+	s=k20260515; t=1797308058;
+	bh=mAQjI8MmSXAxVK4pSUiXZ8K/cEHbKEAiBxlL1rx1w24=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AEnHPhHe+XFCErgYxU7q9YeQM7uImYxzkzJC8Nxr01MFGGqVX5BjFMKj7lAjVEB3q
-	 YM1DBmI64pbWoIcdhC6+4a4sczVOQsCGVMqB7dcbS6o1pAjasRsKHxZHZ014sf8gvO
-	 bomAmeU5RMR9dElrKvKlKbNixBLu3zeYv0zdl/N5nW4Jy33ID7u2kH6UHkrPGREHyC
-	 SY0BmKDgmU0i6IlyDU68XE9o8VsYyrkg8yR0audm3JqdMJ+TBIpGQnA6qqnkTPrdjc
-	 uXWw9btZ9mg1eyU8CfAPlrEsHVLMurYnv+HP3OdZa1sW0/zka6M8BFIz7j4zNYVsFz
-	 B/5KSiQ3wzAFA==
+	b=j47SvojtFX3/qQ1c6OwlgZCE5DI5sXO4UBSoJdOAUo5oHBMerr2uP9ixSuvP6jfdp
+	 XBtLeblbcQVfl4FW429MQ4eCNXese5nmAvE3SEWzhztEM8q4HVISfnshS7l2aa33Of
+	 IDFVTsvsdiOfa9ICdq8VuLmG9qCD1iyZpJuDrfD9CUhJGcNRLLLIwHyCM/PvTkPwL9
+	 JnMlXcZIYEHNtyIWvoNNAqiJJf3Wf0xyQ6Ic+o13GtDzkvMHUaCRUg96yGXVJNOZya
+	 ZggwWxKkOfzl0CWzaxN5pZF24GfVI+Ndarcqa3Hri0eb14ZWYPdAxBO2NyJvfxiSLt
+	 0t43mH0NYOwPQ==
 From: "Martin K. Petersen (Oracle)" <mkp@kernel.org>
-To: linux-scsi@vger.kernel.org,
-	Nayeon Kim <nayeoni.kim@samsung.com>
+To: Qiliang Yuan <qiliang.yuan@linux.dev>
 Cc: "Martin K . Petersen" <mkp@kernel.org>,
-	Alim Akhtar <alim.akhtar@samsung.com>,
-	Jorge Ramirez-Ortiz <jorge.ramirez@oss.qualcomm.com>,
-	"James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
-	Bean Huo <beanhuo@micron.com>,
-	Bart Van Assche <bvanassche@acm.org>,
-	linux-kernel@vger.kernel.org,
-	Stanley Jhu <stanleyjhu@google.com>
-Subject: Re: [PATCH] scsi: ufs: rpmb: Return -EIO instead of SCSI result on failure
-Date: Mon, 14 Dec 2026 23:13:53 -0500
-Message-ID: <179730176499.1442515.11195778113813627907.b4-ty@b4>
+	Mike Christie <michael.christie@oracle.com>,
+	linux-scsi@vger.kernel.org,
+	target-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] scsi: target: alua: Free target port groups with kfree_rcu()
+Date: Mon, 14 Dec 2026 23:13:56 -0500
+Message-ID: <179730176503.1442515.3121474301110991691.b4-ty@b4>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261124-b4-ufs-3-rpmb-errno-v1-1-65b54643ca21@samsung.com>
-References: <20261124-b4-ufs-3-rpmb-errno-v1-1-65b54643ca21@samsung.com>
+In-Reply-To: <20261111-bug-target-alua-free-gp-v1-1-d1e692ae8694@linux.dev>
+References: <20261111-bug-target-alua-free-gp-v1-1-d1e692ae8694@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,22 +65,22 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
 
-On Tue, 24 Nov 2026 13:52:01 +0900, Nayeon Kim wrote:
+On Wed, 11 Nov 2026 08:47:18 -0500, Qiliang Yuan wrote:
 
-> rpmb_route_frames() is documented to return a negative errno on
-> failure, but ufs_sec_submit() returns the value of scsi_execute_cmd()
-> as is. When a SECURITY PROTOCOL IN/OUT command fails, that value is a
-> positive SCSI result such as SAM_STAT_CHECK_CONDITION or
-> DID_ERROR << 16. ufs_rpmb_route_frames() passes it up and logs it as
-> "ret=%d". Since scsi_execute_cmd() sets RQF_QUIET, the sense data is
-> not logged anywhere.
+> core_alua_free_tg_pt_gp() frees a target port group when its configfs
+> group goes away, including the default group of every device when its
+> backstore is deleted. Readers of lun->lun_tg_pt_gp may still hold the
+> group, so it waits for an RCU grace period before freeing it.
+> 
+> The wait is synchronous, so deleting a backstore spends most of its time
+> in synchronize_rcu(), which adds up when tearing down many of them.
 > 
 > [...]
 
 Applied to 7.5/scsi-queue, thanks!
 
-[1/1] scsi: ufs: rpmb: Return -EIO instead of SCSI result on failure
-      https://git.kernel.org/mkp/scsi/c/8bcfd8f64734
+[1/1] scsi: target: alua: Free target port groups with kfree_rcu()
+      https://git.kernel.org/mkp/scsi/c/d85004770c16
 
 -- 
 Martin K. Petersen
