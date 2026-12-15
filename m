@@ -1,56 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.51
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.3
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797316823;
-	b=NkgFmUQoNiEfEXklgm/pt/thuO8a/hGh3l81MfNKcLEFZpWRQrkiUWh9tgy9RdE9rR0t
-	 dWsFyxdu2Ml1VIinp3FSK82IYkgrLkcWzlVMUcRtK9E3TBnEHQpNBxIIsu98dcHYLLJp9
-	 wS2Wo05j1KLs/aPc83znPpkOVpc4VQgOQztm/THFTXNu7YuJYsqhkpwkRFm2dAdAxoU2K
-	 7f75/GiMUVs4R4NB0frhmlNHVgiN3WPTtyME6/KmxSeHPEnfYZJRAJgN3vY2Pn+ZkvN2Q
-	 a2/oh3a9Oh4caPUmUnqwoaRTHejcgXYCS05bQBcUALMuZnkWOY8MY/HfuoCKjxN2wRA==
+	t=1797316819;
+	b=RpJw8MyP5d1NUezdYYwSlW3/022b8jo+wF2sSFgdKQp8WEW1w3c0v2NBwT7zQ2AfSlfm
+	 pg5dxao3zrRLkkpUFpgsSMgYVWKPWBu8OocY1+hyxRkK9s1kuCopfX4QBd1D6tQk09cES
+	 2a2A9Ui7eyEIJzXscjbrtI8KYmz4/oy0Iwcmq2DMKSGTybbn5ri2U4yoQgZ081Y9kGDiI
+	 6lBfPqLYHv34B/Cgu6t21o5y329yKDGpAV3l3YoM7KdwbGg3y4w+3zXtYwwi0y95+nQET
+	 ewe549LVLM86DG2tKc+vgxPvreyyYvVNIze2ogJbga8xwD+3U5KbUmbcdH9AXkzGlvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797316823;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=P1tNBqR+rBbIeRKemmkDu01gSU7fTnkA0dMlS7CZqE8=;
-	b=I/EfyChX6ksHT7qpGAy3xIP8i0rLLpk0Z1vaP9PCVyg1acdnPjvB0WjaTGM32EuGRqYh
-	 zbNtOtiWCWz4Uiv5eKcmklbMU56FXyKFKzoRRqUrYZcrw4IhpUWUr9iqM0daDMhJbTGeD
-	 1Si4rMrV7BY59LT5Z1Z7nA+QP/ooZ+NB3oIQZRqOVxRYsbS7xYu0aYQzOyz/0/myUEV9I
-	 FE1SBt2O615/qt0A0Xo9IO+Ha2RWNo5/9DSkIIchpI7spBmleZQJdK1nXseotXMk0Q9VY
-	 O5SObhlLxkq0x4/GPxQ90Oy9QE7WkFJO1Op6J07m7+5Whkud43J+AEh7+QpNjX2XwIQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797316819;
+	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
+	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=HinddrXyQUcGgDEcMPFZYZwYLbqRAubJMavLNHoAT8A=;
+	b=tmOfwYqiMj6F4TBWcN3Na+95VSVdpasH1d+C08JR0NvAEIkcHgT2iDMIJLEOp+4ZEZlf
+	 WHoG45WGvW8FfGeeGxhMpLoiOPERvbnfvc0PnMLP+X8hIzI2Ct+EvOMMR6SXRTFFi00KU
+	 av4ydsIFVl+a0syp5wWKmAY9TNeUeAQ7slw1UFYx5l28PCYNxDYsshCmW/RAYe3xhnyB1
+	 BdGXQqgDnfRMh9QZVlXn1gjI+9gbzMq5M1nkUozpOAiqI0vgYfOJuYOd2Cx3p7eBgGzlH
+	 eVYC1DVs6SumkeDkXGSTCerEkh/7zJrZ26W+wjreooCnFmGdU7sFO4PgEHURFb3jaqg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vM3uFIjb;
-	arc=none smtp.remote-ip=91.218.175.51
-Received: from mta0.migadu.com (out-51.mta0.migadu.com [91.218.175.51])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=motor-comm.com;
+	spf=pass smtp.mailfrom=motor-comm.com;
+	arc=none smtp.remote-ip=115.124.28.3
+Received: from out28-3.mail.aliyun.com (out28-3.mail.aliyun.com [115.124.28.3])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BA0B9606A68A
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:40:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BA0B9606A68A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=vM3uFIjb
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=cVswkCK4a7SneuK7kTDKAcHnLNtnlYNx4zNfCxLvv5s=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797316820; v=1; x=1797921620;
- b=vM3uFIjbXUwpGPHJOejLYcSg2oWIpKJle+uatvZaghtKP6g0floaw1VomSfyqTfBVqpQZR2g
- 01wCdowXicx3d0RPt1nlEO8BOn/n365hcbAW9UvHG552DMfxp5O04PBnCOi2aFzoM9IfafIbTI7
- oyGGRaBLHwQXW/vGJX5J3rps=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 681e4b40d54eabf9;
-	Tue, 15 Dec 2026 06:40:19 +0000
-X-Mizu-Trace-ID: 681e4b40d54eabf9
-X-Migadu-Flow: FLOW_OUT
-From: Qiliang Yuan <qiliang.yuan@linux.dev>
-Date: Tue, 15 Dec 2026 01:40:03 -0500
-Subject: [PATCH v2 1/2] scsi: scsi_debug: free error injection entries with
- kfree_rcu()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C4880606A31D;
+	Tue, 15 Dec 2026 06:40:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C4880606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07587291|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_system_inform|0.00510849-0.000227271-0.994664;FP=11707007026674192022|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033037034017;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kOIIkLV_1797316812;
+Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kOIIkLV_1797316812 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 15 Dec 2026 14:40:13 +0800
+From: Kyle Switch <kyle.switch@motor-comm.com>
+To: andrew@lunn.ch,
+	olteanv@gmail.com,
+	davem@davemloft.net,
+	edumazet@google.com,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	mmyangfl@gmail.com,
+	horms@kernel.org,
+	linux@armlinux.org.uk,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: devicetree@vger.kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	david.laight.linux@gmail.com,
+	ming.xu@motor-comm.com,
+	xiaolin.xu@motor-comm.com,
+	jianmin.wang@motor-comm.com,
+	wei.zhang@gl-inet.com,
+	sijia.huang@gl-inet.com,
+	robh@kernel.org,
+	willemb@google.com,
+	mail@tioan.org
+Subject: [PATCH net-next v19 2/6] net: dsa: motorcomm: use max_ports in series for port bounds checking
+Date: Tue, 15 Dec 2026 14:40:00 +0800
+Message-Id: <20261215064004.2133749-3-kyle.switch@motor-comm.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <20261215064004.2133749-1-kyle.switch@motor-comm.com>
+References: <20261215064004.2133749-1-kyle.switch@motor-comm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,80 +73,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-feat-scsi-host-release-barrier-v2-1-4e18ee0470aa@linux.dev>
-References: <20261215-feat-scsi-host-release-barrier-v2-0-4e18ee0470aa@linux.dev>
-In-Reply-To: <20261215-feat-scsi-host-release-barrier-v2-0-4e18ee0470aa@linux.dev>
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>
-Cc: Bart Van Assche <bvanassche@acm.org>, linux-scsi@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
-X-Mailer: b4 0.13.0
+Content-Transfer-Encoding: 8bit
 
-Removing a device frees its error injection entries with call_rcu(),
-and the callback, sdebug_err_free(), lives in the scsi_debug module
-although all it does is kfree().
+Replace the hardcoded YT921X_PORT_NUM macro with the per-series
+max_ports field in port validation and in the internal mii_bus
+phy_mask setup. This removes family-specific constants from the
+common code path and simplifies adding new switch families with
+different port counts.
 
-scsi_debug_exit() has no rcu_barrier() of its own. The callbacks are
-only known to have run before the module text goes away because
-releasing each SCSI host currently calls rcu_barrier(), which the SCSI
-core does for its own callbacks.
+Validate max_ports against the size of priv->ports (and the u32
+width of phy_mask) before using it in GENMASK().
 
-Free the entries with kfree_rcu(), which does not call into the module.
+No functional change for existing YT921X devices, as their
+max_ports equals YT921X_PORT_NUM.
 
-Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+Reviewed-by: Andrew Lunn <andrew@lunn.ch>
+Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
 ---
- drivers/scsi/scsi_debug.c | 14 +++-----------
- 1 file changed, 3 insertions(+), 11 deletions(-)
+ drivers/net/dsa/motorcomm/mdio_bus.c | 13 ++++++++++---
+ 1 file changed, 10 insertions(+), 3 deletions(-)
 
-diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
-index c5c4312e23aac..d4d24414b97b0 100644
---- a/drivers/scsi/scsi_debug.c
-+++ b/drivers/scsi/scsi_debug.c
-@@ -998,14 +998,6 @@ static u32 sdebug_get_devsel(struct scsi_device *sdp)
- 	return devsel;
- }
+diff --git a/drivers/net/dsa/motorcomm/mdio_bus.c b/drivers/net/dsa/motorcomm/mdio_bus.c
+index a4062e6b0f00..e4f1f0cb3853 100644
+--- a/drivers/net/dsa/motorcomm/mdio_bus.c
++++ b/drivers/net/dsa/motorcomm/mdio_bus.c
+@@ -113,7 +113,7 @@ static int yt921x_mbus_int_read(struct mii_bus *mbus, int port, int reg)
+ 	u16 val;
+ 	int res;
  
--static void sdebug_err_free(struct rcu_head *head)
--{
--	struct sdebug_err_inject *inject =
--		container_of(head, typeof(*inject), rcu);
--
--	kfree(inject);
--}
--
- static void sdebug_err_add(struct scsi_device *sdev, struct sdebug_err_inject *new)
+-	if (port >= YT921X_PORT_NUM)
++	if (port >= priv->series->max_ports)
+ 		return U16_MAX;
+ 
+ 	mutex_lock(&priv->reg_lock);
+@@ -131,7 +131,7 @@ yt921x_mbus_int_write(struct mii_bus *mbus, int port, int reg, u16 data)
+ 	struct yt921x_priv *priv = mbus->priv;
+ 	int res;
+ 
+-	if (port >= YT921X_PORT_NUM)
++	if (port >= priv->series->max_ports)
+ 		return -ENODEV;
+ 
+ 	mutex_lock(&priv->reg_lock);
+@@ -155,6 +155,7 @@ int yt921x_mbus_int_init(struct yt921x_priv *priv, struct device_node *mnp)
  {
- 	struct sdebug_dev_info *devip = (struct sdebug_dev_info *)sdev->hostdata;
-@@ -1015,7 +1007,7 @@ static void sdebug_err_add(struct scsi_device *sdev, struct sdebug_err_inject *n
- 	list_for_each_entry_rcu(err, &devip->inject_err_list, list) {
- 		if (err->type == new->type && err->cmd == new->cmd) {
- 			list_del_rcu(&err->list);
--			call_rcu(&err->rcu, sdebug_err_free);
-+			kfree_rcu(err, rcu);
- 		}
- 	}
+ 	struct device *dev = yt921x_priv_to_device(priv);
+ 	struct mii_bus *mbus;
++	u32 max_ports;
+ 	int res;
  
-@@ -1039,7 +1031,7 @@ static int sdebug_err_remove(struct scsi_device *sdev, const char *buf, size_t c
- 	list_for_each_entry_rcu(err, &devip->inject_err_list, list) {
- 		if (err->type == type && err->cmd == cmd) {
- 			list_del_rcu(&err->list);
--			call_rcu(&err->rcu, sdebug_err_free);
-+			kfree_rcu(err, rcu);
- 			spin_unlock(&devip->list_lock);
- 			kfree(buf);
- 			return count;
-@@ -7016,7 +7008,7 @@ static void scsi_debug_sdev_destroy(struct scsi_device *sdp)
- 	spin_lock(&devip->list_lock);
- 	list_for_each_entry_rcu(err, &devip->inject_err_list, list) {
- 		list_del_rcu(&err->list);
--		call_rcu(&err->rcu, sdebug_err_free);
-+		kfree_rcu(err, rcu);
- 	}
- 	spin_unlock(&devip->list_lock);
+ 	mbus = mdiobus_alloc();
+@@ -167,7 +168,13 @@ int yt921x_mbus_int_init(struct yt921x_priv *priv, struct device_node *mnp)
+ 	mbus->read = yt921x_mbus_int_read;
+ 	mbus->write = yt921x_mbus_int_write;
+ 	mbus->parent = dev;
+-	mbus->phy_mask = (u32)~GENMASK(YT921X_PORT_NUM - 1, 0);
++	max_ports = priv->series->max_ports;
++	if (max_ports == 0 || max_ports > BITS_PER_TYPE(mbus->phy_mask)) {
++		dev_err(dev, "Invalid max_ports: %u\n", max_ports);
++		mdiobus_free(mbus);
++		return -EINVAL;
++	}
++	mbus->phy_mask = (u32)~GENMASK(max_ports - 1, 0);
  
-
+ 	res = of_mdiobus_register(mbus, mnp);
+ 	if (res) {
 -- 
-2.43.0
+2.25.1
 
