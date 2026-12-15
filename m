@@ -1,57 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.70.43.19
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797321226;
-	b=0e415E+wqUW3h9NQ1oX/buadSUSnlIFvut4m+5dFPiqzNtNY/aJPBtoktnhQPeh+bcrC
-	 DuCPk/abAzR26a1RSmMa5NIbW4ccU20jr0YnMuhpdxXPcJu32yc5CJ4hzsndkTdgqxMPV
-	 pC6DoEhbCV7i/EJSTt1FmgF50Sggsxai7aG84wM2UW0QjGRt7PGKyrVLSmpd8AEgApi53
-	 rdfYbCi4uQjGDFfZg1N70KR0zMfBSi+sX3DkHJGR8GmzVcDfMx83s9R2Ax+u3/qS8tvTQ
-	 6xrQO2dG/n/1jwZh4R1LOAiUxvvOV3JbwlykICaz/0CEChm0dvyHi6I7HxdeuQ0BUpg==
+	t=1797321274;
+	b=EZtHaewuiyjXeCSkyy6U2z8bG4b4wcb04GHh9bFed7dJgCpGUd31cSIhyS6Kvq1PJyft
+	 BcdVjtNuJnjmrOMtpGSRpfZjXGJyAxenHK1b85zbJz6wSs0nHYcH/uUnyBFhaopPpKxW4
+	 Sv+jEc4kZnNjUtW4Q+jidYw83Chm1AAIriJ/11AB0IvPOy9m94KsjL7q3tNnShGUgInEW
+	 h8vr3cYGQCVS1NFm1p7ZIUG8UD0s9nT0O04u08IgQxV5HK6tDVFUgqHAtGFHGRW6Gu8iK
+	 tyC+TlM3QmDfnOBo7+FT65u0KWSjEfoS2xBavWBbluZvN17y2VbgyjweW7JbDU8jnIw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797321226;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=yMiy5vk1CuKmlIhblA0niD9LngQdu2te65N3qAdRCYc=;
-	b=x9DbK4dw5DBftxtUp/bOXNbzYcb0uqhzoe5gVk9+wNxAIIB0B1pO/TyPAQA4Llzu4M+V
-	 nh+Ld44Pz4sGKmNgS/OsfoC7gYM8T4g+d1vji+zLpn5791aL3vNcJqUdQRH6a/0s5wBtE
-	 1eIghNk0XUU3yHp6oOW3+08l1ePSXbdj0oTewwJqdPTYvzccLFMGJ3+dZN7VyJ8M11Smg
-	 FhZdHG3XH5uDeKsd86F0tjsV/Ld1Zd0LIvObP3kcZ0AmszhD5gtMVDGod5IQ8K5Ge0cNb
-	 gvbiOsqg7z0IQv3Cz1GehuqNMyGSk+RX5cIjkynzYv5hb/B6CBSPW6Jv0JBallWUc5A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797321274;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-Spam-Flag:X-Spam-Score:
+	 X-Spamd-Result:X-Spam-Level;
+	bh=oiMUmCrwIROvuIORBVmCfoUBKPRGolL5aJ4eiORmQEU=;
+	b=XUCR4zp7BzAd9nP001q+kjTVaHTYem8kddvjuKZXcHCxLLHpgr2MPQfGarm1TNvVxcGS
+	 f+5cVYZ+dDJ/JIKlcbWy75xNee65znQDPCP3Grpk1sImAZLouYjNZx7pZIpxMHSWME/Cz
+	 iklnlmIpHdzWmYy+Y1i1E435WyxriyLLYlmPDxD90zc2H4awrM6QRTxPa4QNhO/DCCLH/
+	 kThEuAoJiuFO4B2lUUHGCPCN0LVF4QfR6yjAGhUTAou+ZFCItLT0vkfLZZ8GvR19aKc8J
+	 3/B7YgQC0KSowh5T1DwEKw6Fo9leQl1HknmTO6+tq2p007ReQRj9jYkrLTe7fcj+jNg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b="zO0d/bhu";
-	arc=none smtp.remote-ip=185.70.43.19
-Received: from mail-4319.protonmail.ch (mail-4319.protonmail.ch [185.70.43.19])
+	dmarc=pass header.from=suse.de;
+	spf=pass smtp.mailfrom=suse.de;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=G0IxWqYz;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=JmMKrS3s;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=G0IxWqYz;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=JmMKrS3s;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 630F6606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:53:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 630F6606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B5F4606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:54:34 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B5F4606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=suse.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=protonmail2 header.b=zO0d/bhu
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=protonmail2; t=1797321222; x=1797580422;
-	bh=yMiy5vk1CuKmlIhblA0niD9LngQdu2te65N3qAdRCYc=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=zO0d/bhu6dvnsS6ZFEpErPJbWk6IOhLwcbt91ugcb3D3wn2B5covhJ9xlrNmHbMKJ
-	 ZJ+vH/TaOgTTeijoyoWqlenjGq1kJknkTaN1TxdDWJAOPROn0nbnxU6wupDF5gEIzT
-	 WY0yzYLQY6TcUIKFzcNBo92ke9gu9h+PLz+KOU180KC1PvJ8m3fndOiBdFpsOdw3KQ
-	 Ekh5SJ5BLnPPwb4ERv+OARcxi0BugoBsczZv66b3u4mOFKcqq5zA5ZVMnNfew+KvQa
-	 ItlQ7Y46fspDsn2SWXwb/DJxkYcmEL5qs9sIURTGxlTO0dlc2OdCenAOWKgvH3DIFu
-	 nu7UQDu1tTYJQ==
-Date: Tue, 15 Dec 2026 07:53:39 +0000
-To: Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>
-From: Vaibhav Agarwal <nekosite@proton.me>
-Cc: Jiri Kosina <jikos@kernel.org>, linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, contectforbusiness@proton.me
-Subject: [PATCH] HID: intel-ish-hid: ipc: reject non-memory BAR 0 in probe
-Message-ID: <20261215075325.1404-1-nekosite@proton.me>
-Feedback-ID: 226871521:user:proton
-X-Pm-Message-ID: c6f2df9823237880e8039521cd008546938890af
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=G0IxWqYz;
+	dkim=pass header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=JmMKrS3s;
+	dkim=pass (1024-bit key) header.d=suse.de header.i=@suse.de header.a=rsa-sha256 header.s=susede2_rsa header.b=G0IxWqYz;
+	dkim=neutral header.d=suse.de header.i=@suse.de header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=JmMKrS3s
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id 80B801F385;
+	Tue, 15 Dec 2026 07:54:32 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797321272; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=oiMUmCrwIROvuIORBVmCfoUBKPRGolL5aJ4eiORmQEU=;
+	b=G0IxWqYzPKEKS32ZfpfujuydtwlCv053nH5texQrYIzja1JiidpyezpXy2GZHfKHZ+H7cv
+	H4FUffoe+82tRrI70iArKQCC3W7FJlJYBb+tC5aJetGzq7JAgqTyBzJCb65/1mNy+/OtOl
+	+CO4mheMHNkWK4UVxVQ231ERhilf6TU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797321272;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=oiMUmCrwIROvuIORBVmCfoUBKPRGolL5aJ4eiORmQEU=;
+	b=JmMKrS3seyZJUJj+ZSLZxCviOfcVY5rP2fTaBessUbo6Ap9QWZ6NeY2GNC2gCni0Ex9+F7
+	VqUNKXNbTk8IoYAQ==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.de; s=susede2_rsa;
+	t=1797321272; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=oiMUmCrwIROvuIORBVmCfoUBKPRGolL5aJ4eiORmQEU=;
+	b=G0IxWqYzPKEKS32ZfpfujuydtwlCv053nH5texQrYIzja1JiidpyezpXy2GZHfKHZ+H7cv
+	H4FUffoe+82tRrI70iArKQCC3W7FJlJYBb+tC5aJetGzq7JAgqTyBzJCb65/1mNy+/OtOl
+	+CO4mheMHNkWK4UVxVQ231ERhilf6TU=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.de;
+	s=susede2_ed25519; t=1797321272;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=oiMUmCrwIROvuIORBVmCfoUBKPRGolL5aJ4eiORmQEU=;
+	b=JmMKrS3seyZJUJj+ZSLZxCviOfcVY5rP2fTaBessUbo6Ap9QWZ6NeY2GNC2gCni0Ex9+F7
+	VqUNKXNbTk8IoYAQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 1B80413408;
+	Tue, 15 Dec 2026 07:54:32 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id EA61ATjyIGshRAAAD6G6ig
+	(envelope-from <hare@suse.de>); Tue, 15 Dec 2026 07:54:32 +0000
+Message-ID: <c3f1d371-65fa-47c2-9347-d0a03eb40523@suse.de>
+Date: Tue, 15 Dec 2026 08:54:31 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,71 +106,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 1/3] nvme-tcp: copy data if splicing it fails
+To: Chris Mason <mason@kernel.org>, Christoph Hellwig <hch@lst.de>
+Cc: Keith Busch <kbusch@kernel.org>, Sagi Grimberg <sagi@grimberg.me>,
+ Jens Axboe <axboe@kernel.dk>, linux-nvme@lists.infradead.org,
+ "David Hildenbrand (Arm)" <david@kernel.org>, Josef Bacik <josef@bacik.io>,
+ Hannes Reinecke <hare@kernel.org>, linux-kernel@vger.kernel.org
+References: <20261214113736.31744-1-mason@kernel.org>
+ <20261214113736.31744-2-mason@kernel.org> <20261214150717.GA3494@lst.de>
+ <7968d151-1981-4b2a-8fce-66b0f2260252@app.fastmail.com>
+Content-Language: en-US
+From: Hannes Reinecke <hare@suse.de>
+In-Reply-To: <7968d151-1981-4b2a-8fce-66b0f2260252@app.fastmail.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-Spam-Flag: NO
+X-Spam-Score: -13.29
+X-Spamd-Result: default: False [-13.29 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-0.998];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	XM_UA_NO_VERSION(0.01)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.de:s=susede2_rsa,suse.de:s=susede2_ed25519];
+	MIME_TRACE(0.00)[0:+];
+	ARC_NA(0.00)[];
+	RCVD_TLS_ALL(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	FROM_EQ_ENVFROM(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_COUNT_TWO(0.00)[2];
+	RCPT_COUNT_SEVEN(0.00)[10];
+	MID_RHS_MATCH_FROM(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.de:email]
+X-Spam-Level: 
 
-From: Vaibhav Agarwal <contectforbusiness@proton.me>
+On 12/14/26 4:37 PM, Chris Mason wrote:
+> On Mon, Dec 14, 2026, at 10:07 AM, Christoph Hellwig wrote:
+>> So we're not getting the proper networking fix for this?
+> 
+> Maybe I misunderstood, I thought you wanted this form first
+ > and the networking one as a fixup.  I'm happy to send only the
+ > networking bits.>
+Yes, please. This 'sendpage_ok()' magic should go away, and should
+be handled in the network layer.
 
-ish_probe() maps BAR 0 with pcim_iomap_regions() into
-hw->mem_addr and later accesses it with raw readl()/
-writel() via ish_reg_read()/ish_reg_write(); the first
-access during probe init is readl() of IPC_REG_HOST_COMM.
-If BAR 0 is an I/O port BAR, pci_iomap() returns a port
-cookie rather than an MMIO mapping, and readl()
-dereferences that tiny cookie instead of issuing port I/O,
-faulting in probe.
+Cheers,
 
-Normal PCI ID matching never binds this driver to such a
-device, but driver_override can force it: the dummy
-override id gives ent->driver_data =3D=3D 0, which merely
-selects the zeroed ISHTP_DRIVER_DATA_NONE entry, and the
-BAR type is never validated, so probe still proceeds.
-
-Reject the device with -ENODEV unless BAR 0 is
-IORESOURCE_MEM, checked after pcim_enable_device() and
-before pci_set_master() and before the BAR is mapped,
-well before pci_alloc_irq_vectors() and any raw register
-access. This mirrors the existing validation in
-xillybus_pcie and the analogous ioat fix (ioat/xillybus
-pattern), which place the same check between enabling the
-device and mapping its BAR.
-
-No Fixes tag: this driver never validated the BAR type, and
-no introducing commit is claimed. No syzbot report exists for
-this driver; this is a proactive fix for the same pattern.
-
-Testing: reproduced in QEMU (GitHub Actions run
-https://github.com/thisisforlearn/kproof/actions/runs/48752598298):
-force-binding intel_ish_ipc via driver_override to the
-ne2k_pci device 0000:00:03.0 (I/O-port BAR 0 at port 0xc000)
-page-faults in ish_hw_start (readl of IPC_REG_HOST_COMM on
-the port cookie; CR2=3D0x1c038 =3D 0xc000 + PIO_OFFSET 0x10000 +
-0x38); with this patch the probe rejects the device with
--ENODEV and no fault. checkpatch --strict: 0 errors;
-git apply --check clean. Harness:
-https://github.com/thisisforlearn/kproof
-
-Signed-off-by: Vaibhav Agarwal <contectforbusiness@proton.me>
----
- drivers/hid/intel-ish-hid/ipc/pci-ish.c | 5 +++++
- 1 file changed, 5 insertions(+)
-
-diff --git a/drivers/hid/intel-ish-hid/ipc/pci-ish.c b/drivers/hid/intel-is=
-h-hid/ipc/pci-ish.c
-index e7196e4..031bc5d 100644
---- a/drivers/hid/intel-ish-hid/ipc/pci-ish.c
-+++ b/drivers/hid/intel-ish-hid/ipc/pci-ish.c
-@@ -196,6 +196,11 @@ static int ish_probe(struct pci_dev *pdev, const struc=
-t pci_device_id *ent)
- =09=09return ret;
- =09}
-=20
-+=09if (!(pci_resource_flags(pdev, 0) & IORESOURCE_MEM)) {
-+=09=09dev_err(dev, "ISH: BAR 0 is not IORESOURCE_MEM\n");
-+=09=09return -ENODEV;
-+=09}
-+
- =09/* set PCI host mastering */
- =09pci_set_master(pdev);
-=20
-
+Hannes
+-- 
+Dr. Hannes Reinecke                  Kernel Storage Architect
+hare@suse.de                                +49 911 74053 688
+SUSE Software Solutions GmbH, Frankenstr. 146, 90461 Nürnberg
+HRB 36809 (AG Nürnberg), GF: I. Totev, A. McDonald, W. Knoblich
