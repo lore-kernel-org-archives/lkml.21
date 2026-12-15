@@ -1,62 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797364287;
-	b=HmTiZ8LNCM9zHPPPfe6dgrUgHzNkwW9Z0HenT/sZa53Dcn5NfnkFoBULZi7kri6wkdfG
-	 sZGLyN/Ivmv3Vo/OptHxBQZZl3cW+nV34PXZBsjQb6p0JlR/jYnCvLQLpNenMoovVRKyi
-	 sRuImRZz/QTCbNqJ/djoO2fOto0L1MnoRN05U+5M1b1ih1GwkjzLjuDzNvrMN/v382Xhj
-	 2581C+e+4wqj659vGwkkTQYhVwS4eU6frULc8Bwj+zOMmde0kouKZdLcB4DCNSmd+Gf8q
-	 6KRLu1Kng+xLnanI5boLFqMSoOyrIoc/+GGMOy5t+reiD1v038nzvBscih0mlbWKGrQ==
+	t=1797364359;
+	b=rudl4MsmTzwYd9p1KLIzZGxHSLrpTy8TMDSrGfVNXjKd0RTRQjx/ILt/m5IQPnkTM2Lr
+	 f4Rum3FOAF2FDImuvBBCQc51z/d8j4s699yyzlxkup82F/hT+6LIyUxfbkkyI1WRLA2xo
+	 KEE/FKEFmrune4KGZTD+8MGNDx1gTjgCSkVFSss4rqpTGK/bSmtlKJ4xJHgnrnKn+ZyAa
+	 dd/Jb9zhMTxavQrQiOAy36Fv1x8JeOhYYZ4nGkj+l2h8Z0bAfF+0X8AI5vDowyOfqJixz
+	 TiTasSPYFXVO6l2muIVv1H337bjzEgHgAawA9jddUh1mDyLASypqLv+x/z1x4SQ+abQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797364287;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=WyjpAcZzcmHxgZcwm6ahTVo5FbtGfSoApc7wGZXTtUM=;
-	b=ly1cWTiFOkBDQ6tt/qh0boHvBZudZh8/4Hjq/jpYVNcrlCrLH5tQ/6hiigdA61kkgBlf
-	 ffp+T0IepTrC52UEHq8ywoITGh69jXZ1QcTyXQqkxNH6qtQGNOVsYJo0YgChN+QhK5H7b
-	 dGnh3VhPnm2N140SRgq40llTD8Sb8L8ozD50ArvZH/Nf7Lcoa7tB8pxufoPu26NlzQ4Ar
-	 GCf636Ar65v0TgPyB1550w8hmQj+BGIXnmTRBN/LsUh+RXO6w0Zu/c4gzW9NXxiWRis/3
-	 jXVteqn1vF5fMrWca+FYugN3N/OI7V1fmOpta2lDkMwCQqcU1ybvgxBbB+BXESZ0XNw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364359;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
+	bh=Xfq1tIeLeWvugwFSLy5iX4N7uQarG854nAzUnbD0ZCw=;
+	b=mqqTgxLUKgdX72vaOiO30wtjIjhLuHIo8I6F/WnJ2IcllsLJDiX4PqFOTS24PlBY42g/
+	 GkDbPw+64Zf7gYLwFq715oQRw6jwIsByGnaopolIvCAmfYjKdvJGDZSjydLa3iFUOK5jN
+	 DiKpYfoJlNBi6x6X09Y4SH3cri7rp0ug2GoohfRVAx0vsmI6fp7wzIzYyHIEMG0wZhNDC
+	 ruaoIFIUpfLJyjKnJN2nl3HWK6Lq/PDp34449VMPrmAe8dA/uDIL6jWwF7iVo9cTFXaN7
+	 keF0to5qZWvGUTRASgHhQNfRzge3WIpKYnCGWClMU7VoPHIWUPWCm4HdBOEYBrVoYGQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBmIks6B;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33FF3606A31D;
-	Tue, 15 Dec 2026 19:51:27 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=l+I3ZxKz;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id B4F1B606A31D;
+	Tue, 15 Dec 2026 19:52:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B4F1B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HBmIks6B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0DB991F00936;
-	Tue, 15 Dec 2026 19:51:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797364287;
-	bh=WyjpAcZzcmHxgZcwm6ahTVo5FbtGfSoApc7wGZXTtUM=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=HBmIks6BRtk5zDxvPZX8Lv04ondz/FW1gKjHb9darkTku1/T7AMqu6GLuSxDA2HxV
-	 hGWYjgVxt/+JJB8/0PAcka3pIqCSpwwedkTmCI+Sj8EatW6d4sELJKWRNYDFAh2UX7
-	 SS4D2rDkT2BFYLCEKib10JaHRt1Sg7q951wIYwS0Jj96/u2Prw7gj7n9mP+KNL7yox
-	 NpbYlyX0gn2NcxrPkhsREkWkSnGFteo3X3lLia9Y9ppILjvQRUDz7ZpRHdvZcV4hPI
-	 J6s1XPjBRn0X0r8ApJ3cOab2eyck2StnD5MeGQmZsLyydwy0vE5GegeIZfLqCWqVLZ
-	 N/HeDvQkvOVGA==
-From: Simon Horman <horms@kernel.org>
-To: luob87709@gmail.com
-Cc: Simon Horman <horms@kernel.org>,
-	david@ixit.cz,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	oe-linux-nfc@lists.linux.dev,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH net v4 1/2] nfc: rawsock: serialize SEND_SHUTDOWN and write queue teardown
-Date: Tue, 15 Dec 2026 19:51:11 +0000
-Message-ID: <20261215195111.946932-1-horms@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261207065256.457-2-luob87709@gmail.com>
-References: <20261207065256.457-2-luob87709@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=l+I3ZxKz
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AF6A7143D;
+	Tue, 15 Dec 2026 11:52:33 -0800 (PST)
+Received: from arm.com (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id D178C3F628;
+	Tue, 15 Dec 2026 11:52:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797364356; bh=3Jl0jCwswAUEBhg0oldabqbrPA9acdYLihtQ+s7YYhc=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=l+I3ZxKzL1e/xBV5RaAV86ToWaYkk92OSKc8TAa+ne8z3PmPJhvPYdGBxqC02Eqoo
+	 zRcP1C18+7pL2qTwtmaTECY0NyCas5QgBsaMvMQ+QrcHgdVFsfRYPIYHL2HX6Gik4i
+	 +zDbw60oxTANwmJQvkczuXlTL4ZiJVQR1wZYZAT8=
+Date: Tue, 15 Dec 2026 20:52:22 +0100
+From: Beata Michalska <beata.michalska@arm.com>
+To: Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>
+Cc: rust-for-linux@vger.kernel.org, lossin@kernel.org, lyude@redhat.com,
+	ojeda@kernel.org, alex.gaynor@gmail.com, boqun.feng@gmail.com,
+	gary@garyguo.net, a.hindborg@kernel.org, aliceryhl@google.com,
+	tmgross@umich.edu, dakr@kernel.org, peterz@infradead.org,
+	mingo@redhat.com, will@kernel.org, longman@redhat.com,
+	felipe_life@live.com, daniel@sedlak.dev,
+	daniel.almeida@collabora.com, thomas.hellstrom@linux.intel.com,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v13 6/7] rust: ww_mutex: implement DynLockSet
+Message-ID: <ayGadm0kFde9rDvL@arm.com>
+References: <20261020153112.299745-1-work@onurozkan.dev>
+ <20261020153112.299745-7-work@onurozkan.dev>
+ <avTIMTuuFnxHhS74@arm.com>
+ <20261112144158.278467-1-work@onurozkan.dev>
+ <av7ur4dNCArFPTSY@arm.com>
+ <20261211082319.61536-1-work@onurozkan.dev>
+ <ayD8XE3adUO5G_4M@arm.com>
+ <20261215084734.96629-1-work@onurozkan.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,142 +72,266 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261215084734.96629-1-work@onurozkan.dev>
 
-This is an AI-generated review of your patch. The human sending this
-email says "This does appear to be a legitimate concern."
-Full review at: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261207065256.457-2-luob87709@gmail.com?part=1
----
-nfc: rawsock: serialize SEND_SHUTDOWN and write queue teardown
+On Tue, Dec 15, 2026 at 11:47:33AM +0300, Onur Özkan wrote:
+> On Tue, 15 Dec 2026 09:37:48 +0100
+> Beata Michalska <beata.michalska@arm.com> wrote:
+> 
+> > On Fri, Dec 11, 2026 at 11:23:17AM +0300, Onur Özkan wrote:
+> > > On Thu, 19 Nov 2026 13:42:23 +0100
+> > > Beata Michalska <beata.michalska@arm.com> wrote:
+> > > 
+> > > > Hi Onur,
+> > > > 
+> > > > Apologies for late reply, got wrapped up in other things.
+> > > > 
+> > > > On Thu, Nov 12, 2026 at 05:41:46PM +0300, Onur Özkan wrote:
+> > > > > On Wed, 11 Nov 2026 20:55:29 +0100
+> > > > > Beata Michalska <beata.michalska@arm.com> wrote:
+> > > > > 
+> > > > > > Hi Onur,
+> > > > > > 
+> > > > > > On Tue, Oct 20, 2026 at 06:29:42PM +0300, Onur Özkan wrote:
+> > > > > > > DynLockSet is a high-level and safe API built on top of ww_mutex
+> > > > > > > for dynamically discovered locks. It keeps acquired locks held,
+> > > > > > > handles repeated objects and provides access to their data.
+> > > > > > > 
+> > > > > > > When EDEADLK is hit it drops all held locks and waits for the
+> > > > > > > contended mutex. It then retries the given (by the user)
+> > > > > > > locking algorithm with that mutex held and the same acquire
+> > > > > > > context until it succeeds.
+> > > > > > > 
+> > > > > > > Signed-off-by: Onur Özkan <work@onurozkan.dev>
+> > > > > > > ---
+> > > > > > >  rust/kernel/sync/lock/ww_mutex.rs             |   4 +
+> > > > > > >  .../sync/lock/ww_mutex/acquire_ctx_backoff.rs | 138 ++++++-
+> > > > > > >  .../kernel/sync/lock/ww_mutex/dyn_lock_set.rs | 351 ++++++++++++++++++
+> > > > > > >  3 files changed, 489 insertions(+), 4 deletions(-)
+> > > > > > >  create mode 100644 rust/kernel/sync/lock/ww_mutex/dyn_lock_set.rs
+> > > > > > > 
+> > > > > > > diff --git a/rust/kernel/sync/lock/ww_mutex.rs b/rust/kernel/sync/lock/ww_mutex.rs
+> > > > > > > index 2249214959b1c..fea2603d1bd1f 100644
+> > > > > > > --- a/rust/kernel/sync/lock/ww_mutex.rs
+> > > > > > > +++ b/rust/kernel/sync/lock/ww_mutex.rs
+> > > > > > > @@ -7,6 +7,8 @@
+> > > > > > >  //! [`AcquireCtx`] to track ordering and ensure forward progress.
+> > > > > > >  //!
+> > > > > > >  //! [`ww_transaction`] provides automatic deadlock recovery for ordinary guards.
+> > > > > > > +//! Use [`DynLockSet::ww_transaction`] for dynamically discovered locks and
+> > > > > > > +//! separate acquisition and work callbacks.
+> > > > > > >  //!
+> > > > > > >  //! See srctree/Documentation/locking/ww-mutex-design.rst for more details.
+> > > > > > >  
+> > > > > > > @@ -28,10 +30,12 @@
+> > > > > > >      AcquireCtxBackoff, //
+> > > > > > >  };
+> > > > > > >  pub use class::Class;
+> > > > > > > +pub use dyn_lock_set::DynLockSet;
+> > > > > > >  
+> > > > > > >  mod acquire_ctx;
+> > > > > > >  mod acquire_ctx_backoff;
+> > > > > > >  mod class;
+> > > > > > > +mod dyn_lock_set;
+> > > > > > >  
+> > > > > > >  /// A wound-wait (ww) mutex that is powered with deadlock avoidance
+> > > > > 
+> > > > > [...]
+> > > > > 
+> > > > > > > +
+> > > > > > > +    /// Acquires a dynamic set, retrying on deadlock then runs `work` once.
+> > > > > > > +    ///
+> > > > > > > +    /// Each call releases existing locks and starts a new transaction. Retries keep
+> > > > > > > +    /// the same ticket. The set retains its allocation across retries and calls.
+> > > > > > > +    ///
+> > > > > > > +    /// `work` runs once after acquisition and must not acquire more locks. Its errors
+> > > > > > > +    /// are returned without retrying. All locks and pending backoff state are released
+> > > > > > > +    /// on return. The callbacks must not change the set's context or nest transactions
+> > > > > > > +    /// on that context.
+> > > > > > > +    ///
+> > > > > > > +    /// # Panics
+> > > > > > > +    ///
+> > > > > > > +    /// Panics if the context holds caller-owned locks outside this set at a transaction
+> > > > > > > +    /// boundary, including forgotten guards.
+> > > > > > > +    ///
+> > > > > > > +    /// # Examples
+> > > > > > > +    ///
+> > > > > > > +    /// ```
+> > > > > > > +    /// use kernel::{
+> > > > > > > +    ///     define_ww_class,
+> > > > > > > +    ///     prelude::*,
+> > > > > > > +    ///     sync::lock::ww_mutex::{
+> > > > > > > +    ///         AcquireCtx,
+> > > > > > > +    ///         AcquireCtxBackoff,
+> > > > > > > +    ///         DynLockSet,
+> > > > > > > +    ///         Mutex, //
+> > > > > > > +    ///     }, //
+> > > > > > > +    /// };
+> > > > > > > +    /// use pin_init::stack_pin_init;
+> > > > > > > +    ///
+> > > > > > > +    /// define_ww_class!(CLASS);
+> > > > > > > +    ///
+> > > > > > > +    /// stack_pin_init!(let first = Mutex::new(1, &CLASS));
+> > > > > > > +    /// stack_pin_init!(let second = Mutex::new(2, &CLASS));
+> > > > > > > +    ///
+> > > > > > > +    /// stack_pin_init!(let acquire_ctx = AcquireCtx::new(&CLASS));
+> > > > > > > +    /// let ctx = AcquireCtxBackoff::new(acquire_ctx.as_mut());
+> > > > > > > +    /// let mut set = DynLockSet::new(&ctx);
+> > > > > > > +    ///
+> > > > > > > +    /// set.ww_transaction(
+> > > > > > > +    ///     |set| {
+> > > > > > > +    ///         set.lock(&first)?;
+> > > > > > > +    ///
+> > > > > > > +    ///         if set.with_locked(&first, |value| *value > 0)? {
+> > > > > > > +    ///             set.lock(&second)?;
+> > > > > > > +    ///         }
+> > > > > > > +    ///
+> > > > > > > +    ///         Ok(())
+> > > > > > > +    ///     },
+> > > > > > > +    ///     |set| set.with_locked(&first, |value| *value += 1),
+> > > > > > > +    /// )?;
+> > > > > > > +    /// # Ok::<(), Error>(())
+> > > > > > > +    /// ```
+> > > > > > > +    pub fn ww_transaction<R>(
+> > > > > > > +        &mut self,
+> > > > > > > +        mut acquire: impl FnMut(&mut Self) -> Result,
+> > > > > > > +        work: impl FnOnce(&mut Self) -> Result<R>,
+> > > > > > > +    ) -> Result<R> {
+> > > > > > So I have been pondering a bit on that one, in a context of drm_exec and
+> > > > > > potentially having a Rust version of drm_gpuvm_exec_lock & co, and I'm having
+> > > > > > some doubts really. The `drm_exec` implementation, apart from locking and
+> > > > > > reserving fences, also plays with the `drm_gem_object` reference counting.
+> > > > > > The `drm_exec` pairs each tracked lock with a GEM reference and releases both
+> > > > > > during backoff or cleanup. Proposed implementation makes it rather cumbersome
+> > > > > > to drop the reference when unlocking the mutex on a rollback (or backoff in
+> > > > > > this series terminology). I assume that would require some sort of extension
+> > > > > > to the `DynLockSet` ? Or am I missing smth ?
+> > > > > > 
+> > > > > > ---
+> > > > > > BR
+> > > > > > Beata
+> > > > > 
+> > > > > Current API tracks the locks but leaves ownership of the objects to the caller
+> > > > > and, yes, we need some sort of extension on DynLockSet probably together with
+> > > > > AcqureCtx and its wrapper type.
+> > > > > 
+> > > > > Does current API limit your GPUVM use case? Could you share an example of the
+> > > > > flow you need? I would be happy to extend the API if that's needed.
+> > > > > 
+> > > > 
+> > > > So what I have been looking into, is locking selected BO's - which is where the
+> > > > `DynLockSet` comes into play. The tricky bit is when we need/should pair each
+> > > > lock taken with bumped reference count on the object itself, and drop that
+> > > > reference on releasing the lock. And as the first step is pretty
+> > > > straightforward, the second is the one that needs a bit of attention.
+> > > > That said, It has been suggested (credits for Gary) that we could simply
+> > > > bump the reference count before entering the retry loop, so we do not have to go
+> > > > back and forth on each retry.
+> > > > I still need to explore the viability of this approach but it looks like it is
+> > > > worth the shot.
+> > > > 
+> > > > ---
+> > > > BR
+> > > > Beata
+> > > 
+> > > Hi Beata,
+> > > 
+> > 
+> > Hi
+> > 
+> > Still in the prototyping phase, with progress largely governed by the
+> > availability of the rather finite resource that is time.
+> > 
+> > I'll share an update once there is something of technical substance to discuss.
+> > At this point, I don't anticipate needing any further changes to the ww_mutex
+> > implementation itself.
+> > 
+> > That said, one question has come up in the course of prototyping: is there
+> > a particular reason why DynLockSet does not support interruptible locking?
+> 
+> Earlier versions supported it, we decided to drop it because we didn't have a
+> usecase for it.
+> 
+> I would be happy to re-introduce it if you need that feature.
+>
+I think that might be needed, after all.
+Bit surprised though that there was no usecase for that as, with dma_resv
+being the major user of ww_mutex, bunch of the drivers already rely on
+DRM_EXEC_INTERRUPTIBLE_WAIT.
+That said, I might have missed smth, in which case, I would gladly stand
+corrected.
 
-This patch serializes three things in net/nfc/rawsock.c under
-sk->sk_write_queue.lock: SEND_SHUTDOWN updates and checks, write queue
-purging, and tx_work scheduling. rawsock_tx_work() now returns cleanly
-when the queue is empty, and rawsock_sendmsg() refuses to queue new data
-once SEND_SHUTDOWN is set.
 
-> 2. rawsock_tx_work() checks SEND_SHUTDOWN without sk_write_queue.lock
->    and then passes skb = skb_dequeue(&sk->sk_write_queue) directly to
->    skb_get_kcov_handle(skb) and nfc_data_exchange() without checking
->    for NULL.  If rawsock_report_error() purges sk_write_queue in
->    between, skb is NULL and dereferencing it crashes.
+--
+BR
+Beata
 
-[Severity: Low]
-Is there a concrete interleaving where this can happen?
-
-rawsock_report_error() has two callers:
-
-  rawsock_tx_work(), after its own dequeue
-  the error path of rawsock_data_exchange_complete()
-
-The second caller can only run while an exchange is in flight. During that
-time tx_work_scheduled stays true, so rawsock_sendmsg() does not schedule
-tx_work:
-
-    if (!nfc_rawsock(sk)->tx_work_scheduled) {
-        schedule_work(&nfc_rawsock(sk)->tx_work);
-        nfc_rawsock(sk)->tx_work_scheduled = true;
-    }
-
-The only other place that schedules tx_work is the success path of
-rawsock_data_exchange_complete(), and that path doesn't call
-rawsock_report_error().
-
-Work items don't run reentrantly. nci_data_exchange_complete() in
-net/nfc/nci/data.c also claims the completion only once:
-
-    if (!test_and_clear_bit(NCI_DATA_EXCHANGE, &ndev->flags)) {
-        kfree_skb(skb);
-        return;
-    }
-
-So the callback can't fire twice for one exchange.
-
-The only possible route is outside rawsock. nci_data_exchange_complete()
-reads cb_context before it claims the bit. An unsolicited target frame
-that races with a new transceive from another socket might then deliver a
-stale completion to an earlier socket. That would be a separate NCI issue,
-and the commit message doesn't describe it.
-
-The locked __skb_dequeue() and the NULL check look like reasonable
-hardening. Could the commit message either describe a concrete
-interleaving (driver and context), or present this part as defensive?
-
-> diff --git a/net/nfc/rawsock.c b/net/nfc/rawsock.c
-> index f7d7a599fade7..2fa0f05aff2dc 100644
-> --- a/net/nfc/rawsock.c
-> +++ b/net/nfc/rawsock.c
-
-[ ... ]
-
-> @@ -239,14 +250,19 @@ static int rawsock_sendmsg(struct socket *sock, struct msghdr *msg, size_t len)
->  	}
->  
->  	spin_lock_bh(&sk->sk_write_queue.lock);
-> -	__skb_queue_tail(&sk->sk_write_queue, skb);
-> -	if (!nfc_rawsock(sk)->tx_work_scheduled) {
-> -		schedule_work(&nfc_rawsock(sk)->tx_work);
-> -		nfc_rawsock(sk)->tx_work_scheduled = true;
-> +	if (sk->sk_shutdown & SEND_SHUTDOWN) {
-> +		rc = -EPIPE;
-> +		kfree_skb(skb);
-
-[Severity: Low]
-Should this branch check for a pending socket error before it returns
--EPIPE?
-
-sock_alloc_send_pskb() in net/core/sock.c reports sk_err first:
-
-    err = sock_error(sk);
-    if (err != 0)
-        goto failure;
-
-    err = -EPIPE;
-    if (READ_ONCE(sk->sk_shutdown) & SEND_SHUTDOWN)
-        goto failure;
-
-rawsock_ops uses sock_no_shutdown, so SEND_SHUTDOWN here can only come from
-rawsock_report_error(). rawsock_release() can't run at the same time
-because sendmsg holds a file reference.
-
-rawsock_report_error() always sets sk_err right before SHUTDOWN_MASK:
-
-    WRITE_ONCE(sk->sk_err, -err);
-    spin_lock_bh(&sk->sk_write_queue.lock);
-    sk->sk_shutdown = SHUTDOWN_MASK;
-
-Consider this sequence:
-
-  thread A passes nfc_alloc_send_skb()->sock_alloc_send_pskb() while
-  sk_err == 0, then runs memcpy_from_msg()
-
-  meanwhile a failing rawsock_data_exchange_complete() calls
-  rawsock_report_error()
-
-  thread A takes sk_write_queue.lock and sees SEND_SHUTDOWN
-
-Thread A then returns -EPIPE. The driver error (for example -EIO or
--ETIMEDOUT) stays in sk_err until a later syscall reports it.
-
-That seems to go against the commit message's stated goal that waiters
-"observe the NFC error rather than -EPIPE". Would something like this be
-more consistent?
-
-    rc = sock_error(sk) ? : -EPIPE;
-
-> +	} else {
-> +		__skb_queue_tail(&sk->sk_write_queue, skb);
-> +		if (!nfc_rawsock(sk)->tx_work_scheduled) {
-> +			schedule_work(&nfc_rawsock(sk)->tx_work);
-> +			nfc_rawsock(sk)->tx_work_scheduled = true;
-> +		}
->  	}
->  	spin_unlock_bh(&sk->sk_write_queue.lock);
->  
-> -	return len;
-> +	return rc ? : len;
->  }
-
-[ ... ]
--- 
-pw-bot: changes-requested
+> - Onur
+> 
+> > 
+> > ---
+> > Best Regards
+> > Beata
+> > > Is there any update regarding to the ww_mutex usage on GPUVM work?
+> > > 
+> > > - Onur
+> > > 
+> > > > > Thanks,
+> > > > > Onur
+> > > > > 
+> > > > > > 
+> > > > > > > +        let ctx = self.ctx;
+> > > > > > > +        self.clear();
+> > > > > > > +        ctx.restart();
+> > > > > > > +
+> > > > > > > +        let result = retry(ctx, || {
+> > > > > > > +            if let Some(guard) = self.ctx.take_contended_guard() {
+> > > > > > > +                self.add_guard(guard)?;
+> > > > > > > +            }
+> > > > > > > +
+> > > > > > > +            let result = acquire(self);
+> > > > > > > +            if result.is_err() {
+> > > > > > > +                self.clear();
+> > > > > > > +            }
+> > > > > > > +
+> > > > > > > +            result
+> > > > > > > +        });
+> > > > > > > +
+> > > > > > > +        let result = result.and_then(|()| work(self));
+> > > > > > > +
+> > > > > > > +        self.clear();
+> > > > > > > +        ctx.clear_backoff();
+> > > > > > > +        ctx.assert_no_locks_held();
+> > > > > > > +
+> > > > > > > +        result
+> > > > > > > +    }
+> > > > > > > +
+> > > > > 
+> > > > > [...]
+> > > > > 
+> > > > > > > +
+> > > > > > > +        assert_eq!(set.with_locked(&mutex, |v| *v), Err(EINVAL));
+> > > > > > > +
+> > > > > > > +        Ok(())
+> > > > > > > +    }
+> > > > > > > +
+> > > > > > > +    #[test]
+> > > > > > > +    fn test_class_mismatch() -> Result {
+> > > > > > > +        stack_pin_init!(let mutex = Mutex::new(5, &TEST_WOUND_WAIT_CLASS));
+> > > > > > > +        stack_pin_init!(let acquire_ctx = AcquireCtx::new(&TEST_WAIT_DIE_CLASS));
+> > > > > > > +        let ctx = AcquireCtxBackoff::new(acquire_ctx.as_mut());
+> > > > > > > +        let mut set = DynLockSet::new(&ctx);
+> > > > > > > +
+> > > > > > > +        assert_eq!(set.lock(&mutex), Err(EINVAL));
+> > > > > > > +        assert!(!mutex.is_locked());
+> > > > > > > +
+> > > > > > > +        Ok(())
+> > > > > > > +    }
+> > > > > > > +}
+> > > > > > > -- 
+> > > > > > > 2.51.2
+> > > > > > > 
+> > > > > > > 
