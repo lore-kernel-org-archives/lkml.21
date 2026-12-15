@@ -1,79 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797348110;
-	b=dwkqRD3UElHgQ/EHDBI+CB5G9jvKr7rv5QOhcUkEAR/E/WmCLUEO64ZUJdPsKEaSXKFV
-	 ON1tt6d5lCcoDBbdlz3fZV0fJ24bS9lXIu/47ChUdBq3JQ1AINCtVYGRrq2agF0DObitl
-	 qitUmKsJYRaswWj/+ma5YTqjxaRiQyDnSOFN+OLcxxt/Y98PrKvINNu2BfKr5rofPuonV
-	 82+mWbLxMOkAbc+Qgf9oXdU9oaNZDHAzT2a/o1MS98IAQD8OFUbr2d7ht4FpZbXsUVquv
-	 v87N0ccpUVL0uRxRTw2Giyir5K89FHA3LB1uRJa/u28nrOc1vu9S57nDQkUHSINfAUQ==
+Authentication-Results: smtp.subspace.kernel.org; arc=fail smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=fail;
+	t=1797348123;
+	b=AWAiEjIlxv6mgRb9yWT1SZ+ewRISYKqj2xoTLEvj4IdY6mzmWbGJ4c4F/j0No4i8C8mC
+	 JTI9nuERRhxyleDyWLfjfTZYga1mDRqzlQkyVuLNrW6ad+BkXeoLWOWSdyhcjE46vfhNi
+	 oxa5MVIpJ6wUhVKrtMyjR+voZ+cUSCXpyZsFMihKIeo9BxvQw1kURqqX5Hy9e2VexaaI9
+	 O0JDMnSRScHUc36vIYmHvKpQ7Nf+FuAPzbmPN90PyPSLv3XLucFd52e9nRrV668/hk9JS
+	 Pdq+GR7utNOHrS2RkeWuFmh1uC1DnzPWZQQ1SulvvTEkcZcIQg2bk+6HADTBT+VP0jw==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348110;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348123;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aewVzdJAs1UAXPpH8LwF3CRHxKBYBD3tCfrjv5aT6b0=;
-	b=kfUEArBuSa6TLBmvS28/HruOagoBJubnhK7EsUtCC90qq+iouQAVLhM9Tw0Hvd8vfzpx
-	 6kR4Uxtk4cR9FrYXZA7UiRV6NAL3iX2jeP80KT3cPKlshZ7DdGyrBoNr2xnr4KGvJEgmt
-	 8a1iiJTwlUCye4iakkGK7r1/DQew2SZ5yN4NKFMf2N1M2JwkvcOipnetSXM4xZI8uDyRQ
-	 JOHBqkOzV/WgCQoWlHidzJKocizzeWO8lv0SVV7lGg0YcxxFqCSaLyUOfrIwV0Ie5qqY8
-	 vrsbteMCE+0UA3HNHiHAaFGKlM9R+VKJH01cFgC/f+Ig8NO6WcOU27FrudSNW6BfucA==
+	bh=POXkZCPYxxZlhXXehyIKAqIJ9CyfE/QAfXBXgbUCR8E=;
+	b=ND94T+ifHSwWbgw6BKF8xDvB2Yr8eBZAioUKBjKGqgfaQbV8kf/dfWMTRuCjcZqEDD7/
+	 peXFf1szCqSWUiw1VmasNwrtgfi7I7Y1GGJlIhTx8uukdl4/eW+++b/rIoJXgkcdV+FgB
+	 h2vumL+vONfjgRFN6htUK+41yUPYIDtmXYqIx+FtQtDTjNv8sCIQO6XVAsI/h3p9zAwT0
+	 nC84LnJ9zqbtCn3RXisQh3rCcykmSyvtKLI0YFI8/y4vqCx9FDxx2oU3JZCCbWCatzOix
+	 /LXTm7eOeujQ0I5SS05D66tWYL/9BMC1eAYQgyqGz2uOkUEH36c9kUy+8vFSmh/K5Mw==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ze3Y6Wxl;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0KoBPC9;
+	arc=fail smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BE57606A31D;
-	Tue, 15 Dec 2026 15:21:50 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 140C5606A324;
+	Tue, 15 Dec 2026 15:22:03 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ze3Y6Wxl
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=M0KoBPC9
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797348110;
-	b=2ZaV8nXEOA/RU+wjS+t9VEtyzGddxmTuj7osYi7X5xlCLZSrkEIlgxQXOFD+8fptrIfZ
-	 QYUO05/Bz/v4QuS14//XJVGqsG+66Qyjlb6aPdwKdJyphMp9yHlztZF2gp2BoG7MFHLu8
-	 ETw4cVEXrv23iGKWjIs8pi8o/dHhOeHzO5KC+nvrQVpVXUhFD4BbMLTP7pKmIuenveavY
-	 iCLregQjCrr1URvo6HA9U9jJyIcvQuMf1D1BqlXKtFPPZGa2lo+Y9c9Et3QtEAgAlxspa
-	 VMnWJEe2ZfJoqgGYtslxZIfwsHLb7AxbK02HxkVbCNfAY2Y3MVUKJrIDoM0w0Kfe95A==
+	t=1797348122;
+	b=DngdmmDbaEbVnjKNGSS3Izq8E2+gBK0rgmUUmmFsoeZiKJkjEid8drVii2f6rfxaR+W8
+	 vJ7/zfuejd5sTTkOJRpOpvUTZIv/L0XAemtqFbGs4O29dCEP9MeZyVW625+6L3wEXKfDR
+	 tcpfwAFBXd0a0dMzYgwyI2aNgXBT4FAtfcziBxfOm32ZtphjTQXlKWwoYNXD3Sb4l+yWm
+	 nBZHFjOoY/H40orFdBGhZn/tVUsFn4AtL6QsC/6JwqcjEPmqn23bxikxl2UXdjdLrlGcl
+	 m+45/9xgrzMAN/XudrZ2/yfOEQbVEXewwAtMr9p1D0JxTYuC5m2yVx4UQhuYelSAmvQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797348110;
+	c=relaxed/relaxed; t=1797348122;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=aewVzdJAs1UAXPpH8LwF3CRHxKBYBD3tCfrjv5aT6b0=;
-	b=PrM7bfeK1PRu8BQKfKzEyxsUBFHPGr5isht2awm9PrgmOza+jdp0N0mFuC4ZjFByV1Df
-	 cTxaMBa0qCuB3e8+r4gWQEJh4MtRMLmWCKol1xjhy17y10r12PVT/oMeOSzfZuv88FyfT
-	 a3lH8a0zolLG81PKT15SHVVk9NvTzx8XDMcV3oiNSvGWgMQsALlgXoBRkXSF0r3ljhE9E
-	 o4WGEyhnc4g/HEc3K9QCpMWAh8DWjS3YomJWS7rm8rSrwj7SqrXW68LSOLkunmqjgpDH3
-	 T33ibhiJCHSFkbYLkjU0Tv9XcMNb3I3zpsKNo3WHOWZFY1BnweXN6Qs4/+jTIo/LRnA==
+	bh=POXkZCPYxxZlhXXehyIKAqIJ9CyfE/QAfXBXgbUCR8E=;
+	b=bsibMt6oD/VqL1tYToWI6To7NS51rTB29uJuu+nx/D6q8pUKicr1+m4jLF8S8Ql83Vwt
+	 AdKgXQ8YIuEWpYGOLjRhHPVSa7Q3jNZSHfqAwAdIqQkuRDSEiOtSe3Ig05Tt1B5F1PC1k
+	 F0f9xX9TaWV5hVR5hzmzoosgiQDkwo5Z2JunJouMQwRF0n3St4EciWN86qGvWw0s0XsLL
+	 q8QHNoPPrV9jn/GigFXqBUeSIxkV130Q61AAOFd6YE8KWGmyq4+8dLuLq3n6nRQ2jt1o9
+	 fQka737aBC1yWu1LUAMkZgfysaFSUsm/8XeZehNhx88WlkjxuyXrLUUeRSs+U77Wzag==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id C0B221F00936;
-	Tue, 15 Dec 2026 15:21:49 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3876C1F01564;
+	Tue, 15 Dec 2026 15:22:02 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797348110;
-	bh=aewVzdJAs1UAXPpH8LwF3CRHxKBYBD3tCfrjv5aT6b0=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Ze3Y6Wxl6JNRJWAx21t7sUWN+7uTeSPcDiDa+Da83EHSDoqQpa7wpAHZ9U6YuLsTn
-	 4RmOX6eD5OO2tW68Xk0/SyRTLJGDZBK88XsbJseay91fZeYgnfNtY3WegsgBXCmrTg
-	 srw6ZngT4kmkZmQZpo35ng9P9gHTTcLkB8IAcI9y1tZ70UJu6O01Z99pjTaE4Z0txL
-	 fCrkD2Qhu1L/mVqTvtt+YM0skrNX5L1SqryQmQty6VX1Fxn+1pIn2C7LNIQs1NEQ3S
-	 BSiU+oEeW78O/lSVDcBMQ/lCXIeK4wV8G5dc3+dRd0R5bzqxT3jrRebezU+YIT5rdJ
-	 cUJL7YEgV/KnQ==
+	s=k20260515; t=1797348122;
+	bh=POXkZCPYxxZlhXXehyIKAqIJ9CyfE/QAfXBXgbUCR8E=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=M0KoBPC9H1vzP4hOHzREmmM+H7q9F6OYj62Kl3+jNF2QB4Ynyt5j7jPaY/85XkUE3
+	 SVJuxfwug8Ot1/KZjuDAMIoDv7fjlbpwe33Xlb+oJMU8tUGqTvEPSyDpRCO0FVGl3E
+	 cMEfUcE9E929GfsFrMVfcvL2y92Mo82ln18oE4PxFnihf/g64o5g8TvcCG4GZiHM7j
+	 O6AkzHHuRq2hB+zIbPVM+5OFpv1Lx4VBfFHdQso755h2Q1Erwq47RNeCeQxPACYgB5
+	 y4pJF6WbneJhmeMBTswuKReVyWoob57Npe9TsWyfd15JRMvTznYTXmvJ53g6JQgMAu
+	 7RiIJX+COQYvw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 24620541F9;
-	Tue, 15 Dec 2026 15:21:49 +0000 (UTC)
-From: Paul Evans via B4 Relay <devnull+pevans.redhat.com@kernel.org>
-Date: Tue, 15 Dec 2026 15:21:37 +0000
-Subject: [PATCH] scsi: scsi_debug: Check the device type for
- single-definition opcodes
+	by lkml.kernel.org (Postfix) with ESMTP id B98855422B;
+	Tue, 15 Dec 2026 15:22:01 +0000 (UTC)
+From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
+Date: Tue, 15 Dec 2026 08:21:58 -0700
+Subject: [PATCH RFC 1/5] x86/static_call: Add
+ arch_static_call_transform_queue() and apply()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,121 +84,196 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-scsi-debug-devsel-v1-1-fa6c49022506@redhat.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/x2MQQqAIBAAvxJ7TmjNgvpKdDBbbSEsXIpA+nvSZ
- WAOMxmEEpPAWGVIdLPwEYtgXYHbbAykeC0OutE9auyUOGG10nKFwltoV9Q6gx5ba9wApTsTeX7
- +5zS/7wc8CIECYwAAAA==
-X-Change-ID: 20261215-scsi-debug-devsel-e3c41f13a4c9
-To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
- "Martin K. Petersen" <mkp@kernel.org>, 
- =?utf-8?q?Kai_M=C3=A4kisara?= <Kai.Makisara@kolumbus.fi>
-Cc: linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Paul Evans <pevans@redhat.com>
+Message-Id: <20261215-tracepoint-batch-v1-1-ba652060c3f6@gmail.com>
+References: <20261215-tracepoint-batch-v1-0-ba652060c3f6@gmail.com>
+In-Reply-To: <20261215-tracepoint-batch-v1-0-ba652060c3f6@gmail.com>
+To: Peter Zijlstra <peterz@infradead.org>, 
+ Josh Poimboeuf <jpoimboe@kernel.org>, Jason Baron <jbaron@akamai.com>, 
+ Alice Ryhl <aliceryhl@google.com>, Steven Rostedt <rostedt@goodmis.org>, 
+ Ard Biesheuvel <ardb@kernel.org>, Thomas Gleixner <tglx@kernel.org>, 
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, 
+ Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+ "H. Peter Anvin" <hpa@zytor.com>, Masami Hiramatsu <mhiramat@kernel.org>, 
+ Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
+Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
+ Jim Cromie <jim.cromie@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797348108; l=3769;
- i=pevans@redhat.com; s=20261215; h=from:subject:message-id;
- bh=wikaaLo2zimgEuPudvDEklGBx1sEPBtaXZlCgV9cIqw=;
- b=AsaVdj3LAjWV2ui8Hxh+K9/2/yv21bhyHV50kfQaQcnjQJtmKjdvAVI979whXYZgxwRi9+elt
- SXzgNtkFqeIDxD9RgI+HDgrsjZ8NCHN09uUHoADlSo2XeIo949/MCag
-X-Developer-Key: i=pevans@redhat.com; a=ed25519;
- pk=FiEGOtG+ZP84uBk/jMiZw5VIXkFNf2kYXBz4Uh5pYTo=
-X-Endpoint-Received: by B4 Relay for pevans@redhat.com/20261215 with
- auth_id=1889
-X-Original-From: Paul Evans <pevans@redhat.com>
-Reply-To: pevans@redhat.com
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797348121; l=5595;
+ i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
+ bh=SLB6vS3LBhIpRgw7/n50tgiWUCGYp+eEAlj7UrbReNs=;
+ b=cSSIkSI6cIf0LsVicgbN6LRXvjQpPT4a6Ih30Zr42Q/wJvQdoDFFxhdnDDu6LCnLcYNle3z6C
+ C1SIouOqzEJByaI+fwRty9L2m6luoMVKlveSxl24nfiiKjXggTfjBZs
+X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
+ pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
+X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
+ auth_id=958
+X-Original-From: Jim Cromie <jim.cromie@gmail.com>
+Reply-To: jim.cromie@gmail.com
 Content-Transfer-Encoding: 7bit
 
-From: Paul Evans <pevans@redhat.com>
+From: Jim Cromie <jim.cromie@gmail.com>
 
-Commit eaa326f5a8e8 ("scsi: scsi_debug: Enable different command
-definitions for different device types") added a device type mask to
-each command definition, but scsi_debug_queuecommand() only checks it
-while searching the attached definitions of an opcode. An opcode with a
-single definition is assumed to match whatever the device type is.
+arch_static_call_transform() on x86 patches each trampoline and inline
+callsite through smp_text_poke_single(), sending a full set of
+cross-CPU text-poke IPIs for every individual site even within a
+single static_call_update().
 
-The tape-only commands ERASE(6), WRITE FILEMARKS(6) and SPACE(6) have a
-single DS_SSC definition, so their handlers also run on a disk
-(ptype=0). There devip->tape_blocks[] is NULL, and resp_erase(),
-resp_write_filemarks() and resp_space() dereference it:
+Now that smp_text_poke_batch_try_add() keeps text_poke_array.vec[]
+sorted on insert and reports batch-limit or duplicate-address
+boundaries, expose queued static_call patching hooks mirroring
+jump_label:
 
-  # modprobe scsi_debug dev_size_mb=8
-  # sg_raw /dev/sgN 19 00 00 00 00 00
+1. Define HAVE_STATIC_CALL_BATCH in arch/x86/include/asm/static_call.h
+   and declare arch_static_call_transform_queue() and
+   arch_static_call_transform_apply() in include/linux/static_call.h.
 
-  BUG: kernel NULL pointer dereference, address: 0000000000000000
-  #PF: supervisor write access in kernel mode
-  #PF: error_code(0x0002) - not-present page
-  Oops: Oops: 0002 [#1] SMP NOPTI
-  CPU: 4 UID: 0 PID: 2817 Comm: sg_raw Not tainted 7.4.0-0.rc7.53.fc46.x86_64 #1 PREEMPT(lazy)
-  RIP: 0010:resp_erase+0x33/0xa0 [scsi_debug]
-  Call Trace:
-   <TASK>
-   schedule_resp.isra.0+0x1d5/0x530 [scsi_debug]
-   scsi_debug_queuecommand+0x3da/0xc96 [scsi_debug]
-   scsi_dispatch_cmd+0x8a/0x220
-   scsi_queue_rq+0x4d5/0x750
-   blk_mq_dispatch_rq_list+0x241/0x530
-   __blk_mq_sched_dispatch_requests+0xa4/0x180
-   blk_mq_sched_dispatch_requests+0x2d/0x70
-   blk_mq_run_hw_queue+0x2ab/0x330
-   sg_common_write.isra.0+0xe1/0x200
-   sg_new_write.isra.0+0x1f0/0x310
-   sg_ioctl_common+0x194/0xd00
-   sg_ioctl+0x4b/0xc0
-   __x64_sys_ioctl+0xb9/0x100
-   do_syscall_64+0xc2/0x4a0
-   entry_SYSCALL_64_after_hwframe+0x76/0x7e
-   </TASK>
+2. Add a batch flag to __static_call_transform() that queues live
+   pokes via smp_text_poke_batch_try_add() and returns whether the
+   entry fit in text_poke_array.
 
-WRITE FILEMARKS(6) and SPACE(6) with a count of 1 crash the same way.
+3. Implement arch_static_call_transform_queue() (falling back to
+   arch_static_call_transform() while SYSTEM_BOOTING) and
+   arch_static_call_transform_apply() under text_mutex.
 
-Check the mask for single-definition opcodes too, and report INVALID
-COMMAND OPERATION CODE, as is already done when no attached definition
-matches. Command dispatch then agrees with REPORT SUPPORTED OPERATION
-CODES, which already leaves these definitions out. The other
-single-definition opcodes limited to some device types are now rejected
-on the other types as well: LOG SENSE, READ CAPACITY(10), UNMAP, WRITE
-BUFFER and COMPARE AND WRITE on tapes, and REWIND, READ BLOCK LIMITS,
-LOCATE(10) and FORMAT MEDIUM on other devices.
-
-Tested on 7.4.0-rc7 with the patched module built out of tree: on a
-disk, all three commands now fail with ILLEGAL REQUEST, INVALID COMMAND
-OPERATION CODE, and on a ptype=1 tape, mt erase, weof, fsf, eod and
-rewind still succeed.
-
-The crash was found while running the mtx and scsitape tools against a
-scsi_debug disk. The cause was located and this fix written with the
-help of an AI coding assistant (Claude).
-
-Fixes: eaa326f5a8e8 ("scsi: scsi_debug: Enable different command definitions for different device types")
-Signed-off-by: Paul Evans <pevans@redhat.com>
+Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
 ---
- drivers/scsi/scsi_debug.c | 6 +++++-
- 1 file changed, 5 insertions(+), 1 deletion(-)
+ arch/x86/include/asm/static_call.h |  2 ++
+ arch/x86/kernel/static_call.c      | 56 ++++++++++++++++++++++++++++++++------
+ include/linux/static_call.h        |  5 ++++
+ 3 files changed, 55 insertions(+), 8 deletions(-)
 
-diff --git a/drivers/scsi/scsi_debug.c b/drivers/scsi/scsi_debug.c
-index 8fe37cc0be4e..0039988a4a0e 100644
---- a/drivers/scsi/scsi_debug.c
-+++ b/drivers/scsi/scsi_debug.c
-@@ -9816,7 +9816,11 @@ static enum scsi_qc_status scsi_debug_queuecommand(struct Scsi_Host *shost,
- 				mk_sense_invalid_opcode(scp);
- 			goto check_cond;
- 		}
--	}	/* else (when na==0) we assume the oip is a match */
-+	} else if (unlikely((devsel & oip->devsel) == 0)) {
-+		/* the only definition of this opcode is for other device types */
-+		mk_sense_invalid_opcode(scp);
-+		goto check_cond;
+diff --git a/arch/x86/include/asm/static_call.h b/arch/x86/include/asm/static_call.h
+index 4cd725a8fe91..905ae5eeca04 100644
+--- a/arch/x86/include/asm/static_call.h
++++ b/arch/x86/include/asm/static_call.h
+@@ -4,6 +4,8 @@
+ 
+ #include <asm/text-patching.h>
+ 
++#define HAVE_STATIC_CALL_BATCH
++
+ /*
+  * For CONFIG_HAVE_STATIC_CALL_INLINE, this is a temporary trampoline which
+  * uses the current value of the key->func pointer to do an indirect jump to
+diff --git a/arch/x86/kernel/static_call.c b/arch/x86/kernel/static_call.c
+index bab9406e6d6a..fbff28f14daa 100644
+--- a/arch/x86/kernel/static_call.c
++++ b/arch/x86/kernel/static_call.c
+@@ -72,8 +72,8 @@ asm (".global __static_call_return\n\t"
+      "ret; int3\n\t"
+      ".size __static_call_return, . - __static_call_return \n\t");
+ 
+-static void __ref __static_call_transform(void *insn, enum insn_type type,
+-					  void *func, bool modinit)
++static bool __ref __static_call_transform(void *insn, enum insn_type type,
++					  void *func, bool modinit, bool batch)
+ {
+ 	const void *emulate = NULL;
+ 	int size = CALL_INSN_SIZE;
+@@ -134,12 +134,18 @@ static void __ref __static_call_transform(void *insn, enum insn_type type,
+ 	}
+ 
+ 	if (memcmp(insn, code, size) == 0)
+-		return;
++		return true;
+ 
+-	if (system_state == SYSTEM_BOOTING || modinit)
+-		return text_poke_early(insn, code, size);
++	if (system_state == SYSTEM_BOOTING || modinit) {
++		text_poke_early(insn, code, size);
++		return true;
 +	}
- 	flags = oip->flags;
- 	if (unlikely(F_INV_OP & flags)) {
- 		mk_sense_invalid_opcode(scp);
++
++	if (batch)
++		return smp_text_poke_batch_try_add(insn, code, size, emulate);
+ 
+ 	smp_text_poke_single(insn, code, size, emulate);
++	return true;
+ }
+ 
+ static void __static_call_validate(u8 *insn, bool tail, bool tramp)
+@@ -196,18 +202,52 @@ void arch_static_call_transform(void *site, void *tramp, void *func, bool tail)
+ 
+ 	if (tramp && !site) {
+ 		__static_call_validate(tramp, true, true);
+-		__static_call_transform(tramp, __sc_insn(!func, true), func, false);
++		__static_call_transform(tramp, __sc_insn(!func, true), func, false, false);
+ 	}
+ 
+ 	if (IS_ENABLED(CONFIG_HAVE_STATIC_CALL_INLINE) && site) {
+ 		__static_call_validate(site, tail, false);
+-		__static_call_transform(site, __sc_insn(!func, tail), func, false);
++		__static_call_transform(site, __sc_insn(!func, tail), func, false, false);
+ 	}
+ 
+ 	mutex_unlock(&text_mutex);
+ }
+ EXPORT_SYMBOL_GPL(arch_static_call_transform);
+ 
++bool arch_static_call_transform_queue(void *site, void *tramp, void *func, bool tail)
++{
++	bool queued = true;
++
++	if (system_state == SYSTEM_BOOTING) {
++		arch_static_call_transform(site, tramp, func, tail);
++		return true;
++	}
++
++	mutex_lock(&text_mutex);
++
++	if (tramp && !site) {
++		__static_call_validate(tramp, true, true);
++		queued = __static_call_transform(tramp, __sc_insn(!func, true),
++						 func, false, true);
++	}
++
++	if (queued && IS_ENABLED(CONFIG_HAVE_STATIC_CALL_INLINE) && site) {
++		__static_call_validate(site, tail, false);
++		queued = __static_call_transform(site, __sc_insn(!func, tail),
++						 func, false, true);
++	}
++
++	mutex_unlock(&text_mutex);
++	return queued;
++}
++
++void arch_static_call_transform_apply(void)
++{
++	mutex_lock(&text_mutex);
++	smp_text_poke_batch_finish();
++	mutex_unlock(&text_mutex);
++}
++
+ noinstr void __static_call_update_early(void *tramp, void *func)
+ {
+ 	BUG_ON(system_state != SYSTEM_BOOTING);
+@@ -250,7 +290,7 @@ bool __static_call_fixup(void *tramp, u8 op, void *dest)
+ 
+ 	mutex_lock(&text_mutex);
+ 	if (op == RET_INSN_OPCODE || dest == &__x86_return_thunk)
+-		__static_call_transform(tramp, RET, NULL, true);
++		__static_call_transform(tramp, RET, NULL, true, false);
+ 	mutex_unlock(&text_mutex);
+ 
+ 	return true;
+diff --git a/include/linux/static_call.h b/include/linux/static_call.h
+index 78a77a4ae0ea..fc140a71c7af 100644
+--- a/include/linux/static_call.h
++++ b/include/linux/static_call.h
+@@ -143,6 +143,11 @@
+  */
+ extern void arch_static_call_transform(void *site, void *tramp, void *func, bool tail);
+ 
++#ifdef HAVE_STATIC_CALL_BATCH
++bool arch_static_call_transform_queue(void *site, void *tramp, void *func, bool tail);
++void arch_static_call_transform_apply(void);
++#endif
++
+ #define STATIC_CALL_TRAMP_ADDR(name) &STATIC_CALL_TRAMP(name)
+ 
+ #else
 
----
-base-commit: e9eeb9739955a406775a13bea042ef1c34a7815c
-change-id: 20261215-scsi-debug-devsel-e3c41f13a4c9
-
-Best regards,
 -- 
-Paul Evans <pevans@redhat.com>
+2.56.1
 
 
