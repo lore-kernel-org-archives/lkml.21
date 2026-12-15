@@ -1,49 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339538;
-	b=OhIGRuR/hmIVdcoV4bkBFVPT7YKo4uijJKO/nX0XPVu1QnL6aoXvfPFNaCI+gc568Gub
-	 aj92PpqFpjlsV+WQoYV+ncr2tSIEffWLUS+UmCabsRi4lC+aRlApUKyjZK+Lz+LlVE9dt
-	 KUTvLv3Sj3BeJkuY8J0Rp+pi7YjMNJ9sILEV31g0ToIJjB+X1ohUZfQxaPEhWo6MS0rbA
-	 nrcNjyL5U6YmvdEU3HaWKiv4Wzg69LvXvu9jAEF/gI1TJnX/HsLT2/y7lfVMwu0Uc9ZI1
-	 rUPT/AThn6oUJ86PuSbUUKyjtVVjhmS4duFS1LzcKgKoHryrwXn0hL9krdvbfiNHKbQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339538;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=lUEoynG5K7/J8KqKwoltOcCbsO6tYQ19JgU87M58CHA=;
-	b=vIbCq8bSdaLGjnz49nDm/jJewGhKFdWVkVXekJd1JAMCf6bBFryr5rJ8CqgkX5+Uoqrr
-	 7OKXzCDAGBFi1frWJLcmMUpYC7JD+fxGtFVdyTxr1Tslf59BzURC1sbwrlndIMIPIN1j+
-	 fkgSBp9Rojop95yQDodHcxPuqOAqExXfG3eV5uUGMs5lUqinnDNsC+lGf4tqlfMA7guLi
-	 JwYHpOkxQgmkO/qk6TP8B3f3J7rAKFmfa2FzdOh/sAuX9cX65k1pu4hV3If7uRfzbT/rI
-	 YlImNcIKs2LH8Zxvty/4zv73r7QOYvoar8HqpLSf/+a1KKoqkdnBIPFrml7hD4Z4qJA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yn1h6VWf;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797339539;
+	b=rE7FiWVBeWf6s1GsllNaVLLAeBgok8sW4OLU1tEly+5sCbKHFdw9XsxoVge4Mdu3a3p2
+	 wzuI5ZiG06QzU/455POyQbxQvArPpT/9yd14+RjBoNXJxiigWO4PcGjd3xX2IQ1llHkF/
+	 8TOx0n9jaTRLsuXa06+qBKlgULGxDQYKRb2KKO7lb6g6RALtrZo1qoAW/R6eqTqTM7CYQ
+	 0UMHlnDDwx3OjbplPe7sx6QiZjd+c4elfE/0J/GWwvy3FUIy5ntM1QhLbAwS9oG0C8b5Z
+	 mREsDgNVfoqZcIGyymhSaK/5ljUSwBbHmiIQHq+VpH/KrrRMVlq/RU/Y+j6HsOXJPxA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339539;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=0fx8PJ7bZkPVo0kC6SdOrtchXGK2ADqvoH5yNDQHs7w=;
+	b=wgFwerciM4JbzOcEGb8dQb1+7/4UYx9JmxfN5jihhtGv7vJlM2tap7HodKuxhaeYSrNM
+	 u/a3PEI/6064ikBAmskiHAswBemMjVfVgoAIsvjMfKdR0Th4ZQh9m891YVHsy4XpmTNRA
+	 TIMGQKDqIY0tW895gv3Inffv7usf1x9K1HldNqEti/XO58b5DCO4X1uwBn2NWnS/V3Fjc
+	 +HnQWXHjVc/T90+raOpinxw5PS2LQPY8sDuYRjTYeriJMx4BkUgpqBUXgq+zn0Vb2YoSF
+	 03W+SNYQDi7Oxwe6mNB6d58IljLAoL1X7TDxAAfeGYtaGpBTuO1Zo9Aay8xABsmdcNg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o6STMWL8;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.210.52
+Received: from mail-ot1-f52.google.com (mail-ot1-f52.google.com [209.85.210.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1B56606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C59B606A331
 	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:58:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C59B606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Yn1h6VWf
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C4E5B1F0156C;
-	Tue, 15 Dec 2026 12:58:57 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797339538;
-	bh=lUEoynG5K7/J8KqKwoltOcCbsO6tYQ19JgU87M58CHA=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=Yn1h6VWfcHpJEauKSZa/omMoc2FtCOgQspE8YEO5YWgQNPmb7xjD9jYkTm/5LG4vE
-	 h+lqJJtLJ9vAu3sJJIMgKTs7R9ns7gsUT0pzj9gB6gQRnAjUVdCsIYmN5rax4c3NL/
-	 RsY/72tZ2iFfUV/Ehgf8zYD3z6CLUTttCdYmB5X0CEoy6iXjT3fs9Fxdh7NNUtkiSR
-	 /gT5DbjuV/unXyf9yfn9/k3jW/bRTjZaJ1TaMrASedV8e5l6TwH6Q/DKrYZnbkWCXE
-	 I2DbH3PuM2Zmo5eubCTWzEpaBiCzAsaanpppBwPBwGFJMV3fepL5kehzXmtkucuPzg
-	 KdkJ+yFg7cuwQ==
-From: Maxime Ripard <mripard@kernel.org>
-Date: Tue, 15 Dec 2026 13:58:38 +0100
-Subject: [PATCH v14 03/10] drm/atomic: Allow filling a commit with pristine
- object states
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=o6STMWL8
+Received: by mail-ot1-f52.google.com with SMTP id 46e09a7af769-8651abf0325so352261a34.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:58:58 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797339537; cv=none;
+        d=google.com; s=arc-20260327;
+        b=Xr0mSLz592EUWdetDcRqOcTQHZIxpsoKueGrNpCa6Wti204kcuyFWTF8LNpBDT1xRj
+         krHVc0yIUSzY3gHtM9of8wfzAIxsJwZDH1B+FRxYCbkDNyg5udGIGhI6DxKEHjGrEA1f
+         DMEExRc5ahDMTAvCpgQQ8KfIAIi2hGwfOJmE41twbpOzFmqOWUfI42QKFTwQ9WMDcYQh
+         GWO2mpwNasFT+/u4uLM6Lvd6TU7JaKqUUQS2mcLIFMrOgyN2ffqA28zjQ7VHEhqiZuug
+         aoMnrLqTFuGcruXOJKwwvj3vQHUPpNLIA3WVLGZVu+gQCTBQFfdcP2TcshfedNNkeixi
+         d8YA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=0fx8PJ7bZkPVo0kC6SdOrtchXGK2ADqvoH5yNDQHs7w=;
+        fh=dE7nZ3BJsq37CI2w2z/IoBfMkevmey4xWTpjnR0iUEo=;
+        b=lBQfNNYi1c7kuUwRN3X86xRT9u/6Nke1dWOpCucPljPc3ZoKyzUq+akEyhkJCw+zDQ
+         +huU0pkdjuGzAHQji51VZ/2DfNkYhIbOpSTTlfDETbRJS2ho4PMsDqL2eMCivlombWWJ
+         Q7Alcl/iZCqq1nyaPYk70D3kP5XYaumPuynYeHm/+lu/yrsgv/rmpWFoFtzA0KZ/bMI3
+         dU089qMzsdoOC46ZxMUe+pz4j9bQgTx2a//TXuhM4hGqrRwDkWnvUrYA0cYitSE5o6K4
+         O2OdFjONnE1MGqaSb5eigCjxNeh35q0LiKerUcWhJhpa74msKiy39VJKMEBVaXvkRkdy
+         Vm3g==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797339537; x=1797944337; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=0fx8PJ7bZkPVo0kC6SdOrtchXGK2ADqvoH5yNDQHs7w=;
+        b=o6STMWL8S/XubajZ9DGuNJ8HzgBARIRoIkHb2WTL0QphsQtueF2DpIR+lcWXfo65Cw
+         2DEpdE4OnWPzZ0Hmrt2Ekb/ThUodXN69U2PUvPsxIegNun7MoEsgf7VZ/8bVEWmabhgL
+         tJEEWL2KZbBztrSymDdqg/cmV+3HVpifnjeVC9tbwHo3JF5B9FXpapi45u/tJB+ecpF3
+         j7YmCfbnRqBQR08mVKvKS86ukS8dTvdbCGtSlPdeTM2M/5rw/Ip3fXwvckR26OqjFR26
+         UYM+pBnae3sjBDsUr+q1r334e3Xj2H6AuIoATnicuo88xxqZdggDOrPoJ8NENGwNDuNd
+         dUow==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797339537; x=1797944337;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=0fx8PJ7bZkPVo0kC6SdOrtchXGK2ADqvoH5yNDQHs7w=;
+        b=p4yT0I/81ssEDgkz5x0+WlZwpR11GnYLnmQ6E9VLwZ4hsuXJxIlI81nnrxKtk3MzO5
+         hajeAB2hs4/uLjF0ZLlJCNxnKxiY/Uok9Z7O77IQpZ3lEdxLfS8S9HlhK/opwTz/xrLx
+         tmrWyLruhQLcL4tZxb5VZdxPJACaxgFcq2P+CvEFZn3ciFAQvX5nOgABCQAz/HHkFmkV
+         GrybwvkA68g57K5Ef8J5OCFonfAwpIqearxg9l2qvYMXb9wGM3Keos8FlMqemtTATsaT
+         JJv71t6ECLsx7MOeVW2+7JRFT/T9lsctdzM+bG4u25OfilpRIeY+nVD6Brs76j5Ewez7
+         25Ig==
+X-Forwarded-Encrypted: i=1; AL+hErHHVS9n3GdCovm8iv2E61fhIlX/XXhKGSURaCvsKDj96/uPQ0eoa/0SULWI5iUx/v3WftvZNqTX4RELbsA=@vger.kernel.org
+X-Gm-Message-State: APuU4Z+v8uGpB8GY9Htc2BeX3jpt4sAz/qy8TcZbBeKrXNCDJyK97yeL
+	iqfgwdQpWAbYX4YUB6XBPBphp5VS0KCZPOo7cucrChmbCZT7pzcYvr7xoslYCeVHNldO8mGS8MR
+	1k/5gXt0ikVx6xqWeFVItPRRj0s+9v70=
+X-Gm-Gg: AZFdTZeve6f8DV4kNwHMgNl0DaAHAbcHmKpc3IEdvHZy1jp2N/OZJbJ5vy32s754jC3
+	3SBYH/DBNRYZtQDYl6H3lcvLYVTTwB1DnO9v/4NW+M9gstXQzYkV/2pPqmhX3e2kc2VxNdSIomq
+	H+X0ZTmildMQsPpTfmpErtC89EfGjGWiuDEFBSkoAR4thb0kV7cN/z0/7kaA/HcuDFPoyL/YAUU
+	fTz0SwIoHzwHHHFqeUE/c7uKdLPqSUcsvDfVsdG/u+dye4sDgLtd9OAUaGtAvOTWXAVIiVgo1cV
+	4ZWLVgSZYQVY2hl+T2ng5UBsNccficCPdmCvysDxLCvNlwiQ+nNcIp5YD9JXSjnSgXGjkgbeIvS
+	YkeQGY9GlwP5oYGsHUBe1xbCJd7WJGl8Z9uFWUb6XH77DCRLbNTM4hyuU1DuIGWcp5w5SOU3ipH
+	c9aycwAH5bEfoAC4Vn9hynVtzXjL5pIes2VOmNPCSqsfRKn5uNz2Q6R8UuGnDaLJnCj0zpL1yVZ
+	xs828BmgIw=
+X-Received: by 2002:a05:6820:1897:b0:71a:f730:330b with SMTP id
+ 006d021491bc7-71c6239071cmr8700239eaf.17.1797339537079; Tue, 15 Dec 2026
+ 04:58:57 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,431 +106,213 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-drm-reset-state-flag-v14-3-40835a6ec943@kernel.org>
-References: <20261215-drm-reset-state-flag-v14-0-40835a6ec943@kernel.org>
-In-Reply-To: <20261215-drm-reset-state-flag-v14-0-40835a6ec943@kernel.org>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Louis Chauvet <louis.chauvet@bootlin.com>, 
- Haneen Mohammed <hamohammed.sa@gmail.com>, 
- Melissa Wen <melissa.srw@gmail.com>
-Cc: Daniel Stone <daniels@collabora.com>, 
- Harry Wentland <harry.wentland@amd.com>, 
- Jocelyn Falempe <jfalempe@redhat.com>, 
- =?utf-8?q?Jonas_=C3=85dahl?= <jadahl@redhat.com>, 
- =?utf-8?q?Michel_D=C3=A4nzer?= <mdaenzer@redhat.com>, 
- Pekka Paalanen <pekka.paalanen@collabora.com>, 
- Sebastian Wick <sebastian.wick@redhat.com>, Simon Ser <contact@emersion.fr>, 
- Victoria Brekenfeld <victoria@system76.com>, 
- Xaver Hugl <xaver.hugl@kde.org>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Maxime Ripard <mripard@kernel.org>, 
- Javier Martinez Canillas <javierm@redhat.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=15804; i=mripard@kernel.org;
- h=from:subject:message-id; bh=+B3hqecIS1iAVWnVULMR/AlhIgNU4LsCl0LFAVFrs6Y=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNmKlo167Te+3viSK7hMXHcS54lc43e2i/3kdGPfxcuf7
- mjdrbq8YyoLgzAng6yYIssTmbDTy9sXVznYr/wBM4eVCWQIAxenAExE4TNjw65bipmLHKL1p5We
- cG9MzLs/c9/mSJObSUv9xRkfGPVJf96T7Pxg7pPXm8OMGgwmJGzVZWz4en82T9epFiv7u3L5Cw7
- Oc67Sn5rS3vDn4bX/a7q3SFdcCmPKmjn92PrPiy6E7Lq2prQWAA==
-X-Developer-Key: i=mripard@kernel.org; a=openpgp;
- fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
+References: <20261215034551.2570984-1-gality369@gmail.com> <6319ed98-afdc-4830-b598-4c669585e4e7@intel.com>
+In-Reply-To: <6319ed98-afdc-4830-b598-4c669585e4e7@intel.com>
+From: ZhengYuan Huang <gality369@gmail.com>
+Date: Tue, 15 Dec 2026 23:58:46 +1100
+X-Gm-Features: Aa3M54pAFq9q9Zz-5dzsZ92oAXdnYVsteXCTllJextUNw-9IS72ZH3cV_jrmBHQ
+Message-ID: <CAOmEq9Xqq-X5tHeCR0RoFndXbTYaS-Kcu_a=4LPYj2zDLkT_LQ@mail.gmail.com>
+Subject: Re: [PATCH] perf/x86/intel/pt: Fix ToPA output offset for unaligned regions
+To: Adrian Hunter <adrian.hunter@intel.com>
+Cc: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
+	Mark Rutland <mark.rutland@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Jiri Olsa <jolsa@kernel.org>, 
+	Ian Rogers <irogers@google.com>, James Clark <james.clark@linaro.org>, 
+	Thomas Gleixner <tglx@kernel.org>, Borislav Petkov <bp@alien8.de>, 
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, 
+	"H. Peter Anvin" <hpa@zytor.com>, baijiaju1990@gmail.com, linux-perf-users@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-The upcoming DRM_MODE_ATOMIC_RESET flag will need to create an atomic
-commit that brings the entire device back to a pristine state, as if
-no configuration had ever been applied.
+On Tue, Dec 15, 2026 at 6:25=E2=80=AFPM Adrian Hunter <adrian.hunter@intel.=
+com> wrote:
+>
+> Thanks for the patch!
+>
+> A few nitpicks about the commit message:
+>
+> Please do not refer to regions as "unaligned".  That would mean they
+> do not meet the Intel PT hardware alignment requirement: physical
+> base is a multiple of its size.  But that is not the case.
+>
+> The bug is that code assumes a region's position in the AUX buffer
+> is a multiple of its size.  That is not the case when a smaller chunk
+> comes before a larger one.
+>
+> Please improve the commit subject and commit message to reflect that.
+>
+> On 15/12/2026 05:45, ZhengYuan Huang wrote:
+> > [BUG]
+> > On a host with fragmented memory, a non-snapshot intel_pt event with a
+> > 256MB AUX buffer, enabled and disabled a few hundred times a second,
+> > now and then reports a 16ms window of 270806656 bytes of "new" trace,
+> > more than the whole buffer. The reported range is zero pages that the
+> > hardware never wrote; the buffer is then "full" and later starts fail
+> > with PERF_AUX_FLAG_TRUNCATED until the consumer has moved aux_tail past
+> > the phantom data. Kprobes on topa_insert_pages() and on the return of
+> > pt_buffer_reset_offsets() over 36 buffers and 730k starts: all 14
+> > buffers with a misaligned region had wrong starts, the 22 aligned ones
+> > had none, and 1607 of 1639 TRUNCATED flags came within 2s of one.
+> >
+> > [CAUSE]
+> > pt_buffer_reset_offsets() programs the hardware to write at
+> >
+> >       head & (pt_buffer_region_size(buf) - 1)
+> >
+> > within the ToPA region that contains the AUX head, which assumes every
+> > region starts at a multiple of its own size. The regions are the chunks
+> > rb_alloc_aux() got from the page allocator: each chunk is first tried
+> > at max_order and rb_alloc_aux_page() falls back to a smaller order only
+> > for that chunk, so a buffer can be 2MB + 4MB + 4MB + ..., with the 4MB
+> > regions starting at 2MB mod 4MB. In such a region the hardware starts
+> > d =3D (region start % size) bytes away from head. pt_update_head(), whi=
+ch
+> > computes the region start correctly, then reports the gap as data, or
+> > takes a write pointer behind the old head for a wrap and advances
+> > aux_head by almost the whole buffer.
+> > Since commit 5768402fd9c6 ("perf/ring_buffer: Use high order allocation=
+s
+> > for AUX buffers optimistically") this can happen on any CPU; before, it
+> > could on CPUs without multiple-entry ToPA (PERF_PMU_CAP_AUX_NO_SG).
+> >
+> > [FIX]
+> > Compute the offset from the region's start in the buffer, the way
+> > pt_update_head() already does, with a helper shared by both. Affected
+> > kernels can work around the bug with a small aux_watermark (e.g. 64KB):
+> > all chunks then have the same order and every region is aligned.
+>
+> Doesn't that only decrease the chance of the issue
+>
+> >
+> > [REPRODUCE]
+> > Fail the first order-10 allocation of the AUX buffer, e.g. with
+> > CONFIG_FAIL_PAGE_ALLOC=3Dy:
+> >
+> >   cd /sys/kernel/debug/fail_page_alloc
+> >   echo 10 > min-order; echo N > ignore-gfp-wait; echo Y > task-filter
+> >   echo 100 > probability; echo 1 > interval; echo 1 > times
+> >   sh -c 'echo 1 > /proc/self/make-it-fail; exec perf record \
+> >       --per-thread -e intel_pt//u -m,16M -- ./sleeper 100'
+> >
+> > where ./sleeper does 100 rounds of ~200k loop iterations and
+> > usleep(100), so every sched-in restarts the trace. The 16MB buffer is
+> > then 2MB + 3 x 4MB + 2MB and perf record writes 63 PERF_RECORD_AUX of
+> > 260MB in total (272.6MB perf.data), mostly zeroes that decode as PAD
+> > packets; fixed, 104 records of 6.5MB (6.8MB perf.data).
+> >
+> > Fixes: 52ca9ced3f70 ("perf/x86/intel/pt: Add Intel PT PMU driver")
+> > Cc: stable@vger.kernel.org
+> > Assisted-by: Claude:claude-opus-5-5
+>
+> "Assisted-by" tags are no longer used.
+>
+> > Signed-off-by: ZhengYuan Huang <gality369@gmail.com>
+> > ---
+> >
+> > Notes:
+> >     Testing: builds without warnings with W=3D1 (x86_64_defconfig and
+> >     i386_defconfig, gcc 13.3), checkpatch --strict clean, applies to ti=
+p
+> >     perf/core and perf/urgent as well. The reproducer and the kprobe
+> >     scripts are available on request.
+> >
+> >  arch/x86/events/intel/pt.c | 38 ++++++++++++++++++++++++++++++--------
+> >  1 file changed, 30 insertions(+), 8 deletions(-)
+> >
+> > diff --git a/arch/x86/events/intel/pt.c b/arch/x86/events/intel/pt.c
+> > index 3782af40f0..bf148a585d 100644
+> > --- a/arch/x86/events/intel/pt.c
+> > +++ b/arch/x86/events/intel/pt.c
+> > @@ -868,6 +868,28 @@ static void pt_buffer_advance(struct pt_buffer *bu=
+f)
+> >       }
+> >  }
+> >
+> > +/**
+> > + * pt_buffer_region_start() - obtain current output region's offset in=
+ buffer
+> > + * @buf:     PT buffer.
+> > + *
+> > + * Output regions are the chunks the AUX buffer was allocated in, and =
+those
+> > + * can be of different sizes, so a region does not necessarily start a=
+t a
+> > + * multiple of its own size.
+> > + */
+> > +static u64 pt_buffer_region_start(struct pt_buffer *buf)
+> > +{
+> > +     u64 topa_idx, start;
+> > +
+> > +     /* offset of the first region in this table from the beginning of=
+ buf */
+> > +     start =3D buf->cur->offset;
+> > +
+> > +     /* offset of the current output region within this table */
+> > +     for (topa_idx =3D 0; topa_idx < buf->cur_idx; topa_idx++)
+> > +             start +=3D TOPA_ENTRY_SIZE(buf->cur, topa_idx);
+> > +
+> > +     return start;
+> > +}
+> > +
+> >  /**
+> >   * pt_update_head() - calculate current offsets and sizes
+> >   * @pt:              Per-cpu pt context.
+> > @@ -878,7 +900,7 @@ static void pt_update_head(struct pt *pt)
+> >  {
+> >       struct pt_buffer *buf =3D perf_get_aux(&pt->handle);
+> >       bool wrapped =3D buf->wrapped;
+> > -     u64 topa_idx, base, old;
+> > +     u64 base, old;
+> >
+> >       buf->wrapped =3D false;
+> >
+> > @@ -887,12 +909,7 @@ static void pt_update_head(struct pt *pt)
+> >               return;
+> >       }
+> >
+> > -     /* offset of the first region in this table from the beginning of=
+ buf */
+> > -     base =3D buf->cur->offset + buf->output_off;
+> > -
+> > -     /* offset of the current output region within this table */
+> > -     for (topa_idx =3D 0; topa_idx < buf->cur_idx; topa_idx++)
+> > -             base +=3D TOPA_ENTRY_SIZE(buf->cur, topa_idx);
+> > +     base =3D pt_buffer_region_start(buf) + buf->output_off;
+> >
+> >       if (buf->snapshot) {
+> >               local_set(&buf->data_size, base);
+> > @@ -1210,7 +1227,12 @@ static void pt_buffer_reset_offsets(struct pt_bu=
+ffer *buf, unsigned long head)
+> >               cur_tp =3D topa_entry_to_page(te);
+> >               buf->cur =3D &cur_tp->topa;
+> >               buf->cur_idx =3D te - TOPA_ENTRY(buf->cur, 0);
+> > -             buf->output_off =3D head & (pt_buffer_region_size(buf) - =
+1);
+> > +             /*
+> > +              * Not head & (region size - 1): the region need not star=
+t at a
+> > +              * multiple of its size, see pt_buffer_region_start().
+> > +              */
+> > +             buf->output_off =3D (head & ((buf->nr_pages << PAGE_SHIFT=
+) - 1)) -
+> > +                               pt_buffer_region_start(buf);
+>
+> How about just:
+>
+>                 buf->output_off =3D buf->data_pages[pg] - pt_buffer_regio=
+n(buf) +
+>                                   offset_in_page(head);
+>
+> >       } else {
+> >               buf->output_off =3D head;
+> >       }
+>
 
-Create drm_atomic_commit_fill_with_defaults() which iterates over all
-CRTCs, planes, connectors, and color operations in the device and
-inserts a fresh default state for each one into the commit. This uses
-the atomic_create_state() hooks rather than atomic_duplicate_state(),
-since atomic_create_state() provides exactly this pristine state on a
-per-object basis.
+Thanks for the review, I agree on all four points. v2 is sent as a new
+thread: https://lore.kernel.org/all/20261215125252.3730949-1-gality369@gmai=
+l.com/
 
-A lessee only gets the objects of its lease reset, the other ones
-keeping their current state. Partial pipelines aren't supported
-though: detaching a plane or a connector from its CRTC, and disabling
-a CRTC driving them, both need the two sides in the commit, so a lease
-that splits a pipeline is rejected with -EACCES. validate_lease() is
-expected to keep that from happening, since it requires a lease to
-hold at least a CRTC, a connector and a plane, but it only looks at
-the object types, not at what they are bound to.
-
-Part of the state the atomic helpers maintain is only recomputed when
-something changed, which a reset re-applying the same configuration
-doesn't trigger. The CRTC adjusted_mode and the connector best_encoder
-are therefore carried over like a duplicated state would, and the
-CRTCs ask for a zpos normalization.
-
-The color management changes are reported through color_mgmt_changed
-for the same reason: the userspace property handlers only set it when
-a property write changes the value stored in the new state, so neither
-restoring a default nor leaving a property untouched would, even
-though the reset clears whatever is currently programmed.
-
-Acked-by: Javier Martinez Canillas <javierm@redhat.com>
-Signed-off-by: Maxime Ripard <mripard@kernel.org>
----
- drivers/gpu/drm/drm_atomic.c | 322 +++++++++++++++++++++++++++++++++++++++++++
- include/drm/drm_atomic.h     |   2 +
- 2 files changed, 324 insertions(+)
-
-diff --git a/drivers/gpu/drm/drm_atomic.c b/drivers/gpu/drm/drm_atomic.c
-index b6f9f2536d63..d2a3c4104960 100644
---- a/drivers/gpu/drm/drm_atomic.c
-+++ b/drivers/gpu/drm/drm_atomic.c
-@@ -1719,10 +1719,332 @@ bool drm_atomic_implements_create_state(struct drm_device *dev)
- 
- 	return true;
- }
- EXPORT_SYMBOL(drm_atomic_implements_create_state);
- 
-+/**
-+ * drm_atomic_commit_fill_with_defaults - populate a commit with pristine states
-+ * @file_priv: DRM file the reset was requested from, or NULL
-+ * @commit: atomic commit to fill
-+ *
-+ * Iterate over all CRTCs, planes, connectors, and color operations in
-+ * the device and insert a freshly created default state for each one
-+ * into @commit. The states are created through the atomic_create_state()
-+ * hooks, producing the same initial state the driver starts with rather
-+ * than a copy of the current hardware state.
-+ *
-+ * In the default state, all objects are disabled: CRTCs are inactive,
-+ * planes are disabled, and connectors are unbound. Driver-specific
-+ * properties such as color pipeline settings or max_bpc may carry
-+ * non-zero defaults appropriate for basic display output.
-+ *
-+ * If @file_priv is a lessee, only the CRTCs, planes and connectors part
-+ * of its lease are reset, and the other objects keep their current
-+ * state. @file_priv is optional: if NULL, it is considered to not hold
-+ * any lease, and all objects are reset.
-+ *
-+ * Partial pipelines aren't supported. Resetting a plane or a connector
-+ * detaches it from the CRTC it is bound to, and resetting a CRTC
-+ * disables the planes and connectors bound to it, neither of which the
-+ * atomic helpers can sort out with only one side of the pair in the
-+ * commit. A lease covering a plane or a connector without the CRTC it
-+ * is bound to, or a CRTC without all the planes and connectors bound
-+ * to it, would thus require reaching outside of it, so the reset is
-+ * rejected instead.
-+ *
-+ * Such a lease shouldn't exist in the first place: validate_lease()
-+ * requires a lease to hold at least a CRTC, a connector and a plane,
-+ * so leases are meant to describe whole pipelines. It only looks at
-+ * the object types though, not at what they are bound to, so the
-+ * reset still has to guard against it.
-+ *
-+ * This is meant to be used with the %DRM_MODE_ATOMIC_RESET flag, which
-+ * needs to bring the device back to a known baseline before applying
-+ * userspace property changes on top.
-+ *
-+ * Returns:
-+ * 0 on success, -EDEADLK if a modeset lock couldn't be acquired,
-+ * -EACCES if the reset would need to access an object @file_priv
-+ *  doesn't hold a lease on, or if its lease was revoked, or another
-+ *  negative error code if a driver hook failed.
-+ */
-+int drm_atomic_commit_fill_with_defaults(struct drm_file *file_priv,
-+					 struct drm_atomic_commit *commit)
-+{
-+	struct drm_device *dev = commit->dev;
-+	struct drm_mode_config *config = &dev->mode_config;
-+	struct drm_crtc *crtc;
-+	struct drm_plane *plane, *crtc_plane;
-+	struct drm_connector *connector;
-+	struct drm_connector_list_iter conn_iter;
-+	struct drm_colorop *colorop;
-+	int ret;
-+
-+	drm_WARN_ON(dev, !commit->acquire_ctx);
-+
-+	/*
-+	 * Private objects are ignored because none have userspace
-+	 * properties we might want to reset. atomic_check
-+	 * implementations will derive or infer their private obj state
-+	 * from the state that will end up being committed anyway.
-+	 *
-+	 * The CRTCs are handled first because resetting a plane or a
-+	 * connector bound to one detaches it, and the atomic helpers
-+	 * need that CRTC in the commit to do so.
-+	 *
-+	 * A lease is always revoked as a whole, so a plane or a
-+	 * connector still leased when its loop runs had its CRTC
-+	 * leased when the CRTC loop ran. A revocation halfway through
-+	 * can thus not leave an object detached from a CRTC that never
-+	 * made it into the commit.
-+	 *
-+	 * The other way around doesn't hold though: a revocation after
-+	 * the CRTC loop skips the planes and connectors bound to the
-+	 * CRTCs it reset. Since the pristine CRTC states come with
-+	 * empty plane and connector masks, neither the atomic helpers
-+	 * nor the core checks would notice, and the commit would leave
-+	 * those connectors bound to a disabled CRTC. The lease is thus
-+	 * checked once more after all the loops ran.
-+	 */
-+	drm_for_each_colorop(colorop, dev) {
-+		struct drm_colorop_state *colorop_state;
-+
-+		if (!drm_lease_held(file_priv, colorop->plane->base.id))
-+			continue;
-+
-+		ret = drm_modeset_lock(&colorop->plane->mutex, commit->acquire_ctx);
-+		if (ret)
-+			return ret;
-+
-+		colorop_state = drm_atomic_helper_colorop_create_state(colorop);
-+		if (IS_ERR(colorop_state))
-+			return PTR_ERR(colorop_state);
-+
-+		drm_atomic_commit_set_colorop_state(commit, colorop, colorop_state);
-+	}
-+
-+	drm_for_each_crtc(crtc, dev) {
-+		struct drm_crtc_state *crtc_state;
-+
-+		if (!drm_lease_held(file_priv, crtc->base.id))
-+			continue;
-+
-+		ret = drm_modeset_lock(&crtc->mutex, commit->acquire_ctx);
-+		if (ret)
-+			return ret;
-+
-+		/*
-+		 * The reset disables the CRTC, which the planes enabled on
-+		 * it can't stay bound to. Disabling them is only an option
-+		 * for the ones the lease covers, so a CRTC driving a plane
-+		 * it doesn't is rejected like the other way around.
-+		 */
-+		drm_for_each_plane_mask(crtc_plane, dev, crtc->state->plane_mask) {
-+			if (drm_lease_held(file_priv, crtc_plane->base.id))
-+				continue;
-+
-+			drm_dbg_atomic(dev,
-+				       "[CRTC:%d:%s] drives [PLANE:%d:%s], which isn't leased\n",
-+				       crtc->base.id, crtc->name,
-+				       crtc_plane->base.id, crtc_plane->name);
-+			return -EACCES;
-+		}
-+
-+		crtc_state = crtc->funcs->atomic_create_state(crtc);
-+		if (IS_ERR(crtc_state))
-+			return PTR_ERR(crtc_state);
-+
-+		/*
-+		 * The userspace property handlers only set
-+		 * color_mgmt_changed when a property write changes the
-+		 * value stored in the new state. Since the pristine states
-+		 * we create here are already set to their default values,
-+		 * restoring those defaults wouldn't set the flag, and
-+		 * neither would leaving the properties untouched, even
-+		 * though the commit clears whatever LUT or CTM is
-+		 * currently programmed. Compare with the current state
-+		 * so that the drivers reprogram the color management
-+		 * hardware.
-+		 */
-+		crtc_state->color_mgmt_changed =
-+			crtc->state->degamma_lut != crtc_state->degamma_lut ||
-+			crtc->state->ctm != crtc_state->ctm ||
-+			crtc->state->gamma_lut != crtc_state->gamma_lut;
-+
-+		/*
-+		 * adjusted_mode is derived from the mode by the atomic
-+		 * helpers rather than set by userspace, and mode_fixup()
-+		 * only recomputes it when the mode or the connectors
-+		 * changed. A duplicated state carries it over, so nothing
-+		 * needs to be recomputed when nothing changes, but the
-+		 * pristine states we create here would be left with a
-+		 * zeroed adjusted_mode on a CRTC that stays enabled across
-+		 * the commit. Carry it over too, so that the drivers and
-+		 * the vblank timestamping constants keep seeing the
-+		 * timings currently programmed.
-+		 */
-+		drm_mode_copy(&crtc_state->adjusted_mode,
-+			      &crtc->state->adjusted_mode);
-+
-+		/*
-+		 * The planes come back with the default zpos, which the
-+		 * atomic helpers only normalize when the planes bound to a
-+		 * CRTC or one of their zpos changed. Re-applying the same
-+		 * configuration on top of the reset wouldn't trigger
-+		 * either, so ask for a normalization explicitly.
-+		 */
-+		crtc_state->zpos_changed = true;
-+
-+		drm_atomic_commit_set_crtc_state(commit, crtc, crtc_state);
-+	}
-+
-+	drm_for_each_plane(plane, dev) {
-+		struct drm_plane_state *plane_state;
-+
-+		if (!drm_lease_held(file_priv, plane->base.id))
-+			continue;
-+
-+		ret = drm_modeset_lock(&plane->mutex, commit->acquire_ctx);
-+		if (ret)
-+			return ret;
-+
-+		/*
-+		 * The pristine state detaches the plane from the CRTC it
-+		 * is enabled on, which the atomic helpers can only sort
-+		 * out with that CRTC in the commit. Resetting a plane
-+		 * enabled on a CRTC that isn't leased would thus require
-+		 * touching an object the lease doesn't cover, so report it
-+		 * like any other access outside of the lease.
-+		 */
-+		if (plane->state->crtc &&
-+		    !drm_lease_held(file_priv, plane->state->crtc->base.id)) {
-+			drm_dbg_atomic(dev,
-+				       "[PLANE:%d:%s] is enabled on [CRTC:%d:%s], which isn't leased\n",
-+				       plane->base.id, plane->name,
-+				       plane->state->crtc->base.id,
-+				       plane->state->crtc->name);
-+			return -EACCES;
-+		}
-+
-+		plane_state = plane->funcs->atomic_create_state(plane);
-+		if (IS_ERR(plane_state))
-+			return PTR_ERR(plane_state);
-+
-+		/*
-+		 * Like the CRTC LUTs and CTM above, the pristine state
-+		 * comes with no color pipeline, and neither restoring
-+		 * that default nor leaving the property untouched sets
-+		 * color_mgmt_changed, even though the commit clears the
-+		 * pipeline currently programmed. Compare with the current
-+		 * state so that the drivers reprogram the color
-+		 * management hardware.
-+		 */
-+		plane_state->color_mgmt_changed =
-+			plane->state->color_pipeline != plane_state->color_pipeline;
-+
-+		drm_atomic_commit_set_plane_state(commit, plane, plane_state);
-+	}
-+
-+	ret = drm_modeset_lock(&config->connection_mutex, commit->acquire_ctx);
-+	if (ret)
-+		return ret;
-+
-+	drm_connector_list_iter_begin(dev, &conn_iter);
-+	drm_for_each_connector_iter(connector, &conn_iter) {
-+		struct drm_connector_state *connector_state;
-+
-+		if (!drm_lease_held(file_priv, connector->base.id)) {
-+			/*
-+			 * Same as the planes of a leased CRTC: the reset
-+			 * disables that CRTC, and a connector the lease
-+			 * doesn't cover can't be unbound from it.
-+			 */
-+			if (connector->state->crtc &&
-+			    drm_lease_held(file_priv,
-+					   connector->state->crtc->base.id)) {
-+				drm_dbg_atomic(dev,
-+					       "[CONNECTOR:%d:%s] isn't leased, but [CRTC:%d:%s] it is bound to is\n",
-+					       connector->base.id, connector->name,
-+					       connector->state->crtc->base.id,
-+					       connector->state->crtc->name);
-+				drm_connector_list_iter_end(&conn_iter);
-+				return -EACCES;
-+			}
-+
-+			continue;
-+		}
-+
-+		/*
-+		 * Same as the planes above: unbinding the connector from
-+		 * an unleased CRTC would need that CRTC in the commit.
-+		 */
-+		if (connector->state->crtc &&
-+		    !drm_lease_held(file_priv, connector->state->crtc->base.id)) {
-+			drm_dbg_atomic(dev,
-+				       "[CONNECTOR:%d:%s] is bound to [CRTC:%d:%s], which isn't leased\n",
-+				       connector->base.id, connector->name,
-+				       connector->state->crtc->base.id,
-+				       connector->state->crtc->name);
-+			drm_connector_list_iter_end(&conn_iter);
-+			return -EACCES;
-+		}
-+
-+		/*
-+		 * drm_atomic_implements_create_state() already checked
-+		 * this, but connectors can be hotplugged between that
-+		 * lockless check and the iteration here.
-+		 */
-+		if (!connector->funcs->atomic_create_state) {
-+			drm_connector_list_iter_end(&conn_iter);
-+			return -EOPNOTSUPP;
-+		}
-+
-+		connector_state = connector->funcs->atomic_create_state(connector);
-+		if (IS_ERR(connector_state)) {
-+			drm_connector_list_iter_end(&conn_iter);
-+			ret = PTR_ERR(connector_state);
-+			return ret;
-+		}
-+
-+		/*
-+		 * best_encoder is a routing information maintained by the
-+		 * atomic helpers rather than a userspace property, and it
-+		 * is only carried over to a new state when that state is a
-+		 * duplicate of the current one. Since
-+		 * update_connector_routing() uses it to detect the commits
-+		 * that keep the connector routing unchanged, carry the
-+		 * encoder currently in use over so that a reset on which
-+		 * userspace re-applies the exact same configuration doesn't
-+		 * require a modeset.
-+		 */
-+		connector_state->best_encoder = connector->state->best_encoder;
-+
-+		ret = drm_atomic_commit_set_connector_state(commit, connector, connector_state);
-+		if (ret) {
-+			connector->funcs->atomic_destroy_state(connector, connector_state);
-+			drm_connector_list_iter_end(&conn_iter);
-+			return ret;
-+		}
-+	}
-+	drm_connector_list_iter_end(&conn_iter);
-+
-+	/*
-+	 * Revoking a lease doesn't take any modeset lock, so it can
-+	 * still happen right after this check. The loops above all saw
-+	 * the whole lease then, and the commit is consistent. This is
-+	 * the same window any other commit from a lessee has between
-+	 * the lease checks and the commit.
-+	 */
-+	if (drm_lease_revoked(file_priv)) {
-+		drm_dbg_atomic(dev, "Lease revoked while resetting the state\n");
-+		return -EACCES;
-+	}
-+
-+	return 0;
-+}
-+EXPORT_SYMBOL(drm_atomic_commit_fill_with_defaults);
-+
- /**
-  * drm_atomic_add_encoder_bridges - add bridges attached to an encoder
-  * @state: atomic state
-  * @encoder: DRM encoder
-  *
-diff --git a/include/drm/drm_atomic.h b/include/drm/drm_atomic.h
-index 4d5063141e10..bd4d899bdd02 100644
---- a/include/drm/drm_atomic.h
-+++ b/include/drm/drm_atomic.h
-@@ -706,10 +706,12 @@ int drm_crtc_commit_wait(struct drm_crtc_commit *commit);
- struct drm_atomic_commit * __must_check
- drm_atomic_commit_alloc(struct drm_device *dev);
- void drm_atomic_commit_clear(struct drm_atomic_commit *state);
- 
- bool drm_atomic_implements_create_state(struct drm_device *dev);
-+int drm_atomic_commit_fill_with_defaults(struct drm_file *file_priv,
-+					 struct drm_atomic_commit *commit);
- 
- /**
-  * drm_atomic_commit_get - acquire a reference to the atomic state
-  * @state: The atomic state
-  *
-
--- 
-2.56.1
-
+Thanks,
+ZhengYuan
