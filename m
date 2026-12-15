@@ -1,53 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.161.72
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797373872;
-	b=ghC2G+GNB0K8B7zgFecHa6DPk3+kzVYWrtCVzCme4LMTJp6NCmp/taIujijB4RDCnvcw
-	 2CYiItoug5oJxApKYGeToHzeQhRZjizitasjWryiMFHJtwoMIegaxzlC44Hp03m9p8qwv
-	 XRca56CrgkwflULpNq/ToSIb52YT7Gg2DbymmcKrmpDYs3aWIL6JNaDLxnHogmuJzoDtC
-	 v/2oRhAMZkABYb9E6AEgbHkzX/bPSoyv3nBPjG7kwXAru3/1soDD0DbAVlyClK6KEk5Op
-	 4vuOrJqY0s5hx8u/0cKBtBZPpcXhrvPuuBXiCLaF/V4uVWx2NwELWbXrAYjSNl36F2Q==
+	t=1797374011;
+	b=0ix+/AdzUse3dy4yxoHmHEXj3ZFdz2DxNJZDik+U4FDKZPSkBoDxb50uO3+JUUJVSeBW
+	 //xifoNTX7nOKt730xswoaCBLWPHlFkmrV76wQclQL5V4JOT8dALHb2z5k7lfuKYjZS3c
+	 fxf55QiKPRC9FsJcc731lpWKT6uGc12O5vcS+IB4QOSTEqH32S8Mc/h0IKMg35WFYSTtl
+	 A7F4rc9PxPN+wx1p0WITcmm6zFbocd1ww8kuxYcZ8x73i1acz+E2CO2zMkGHD/lojGJic
+	 ycAYUZ9mmtT6FRNk5+hKtcUbtrAlOOqsElHQ3wb9eXRPaJH7+l66YiVKOQChAS6yDnA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797373872;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=y/i+K/9K978GCZROOkcZBVTFl1BbzbCcD9bmxRAWiIU=;
-	b=jg/vzIYHdUUtZNE4jNahrCq4S7Wy8IRD2rbYimM0HUikTcYzbnO6nZnbdfVWs80r8NSQ
-	 ND5Iin4vxBnNP+3zoJZMz02xj/kSohI/ZPVTXlEUS3rxLxncBwnh1s4DSHPhIYd70+Cjg
-	 oegQ7WgEhGUx0thExpDc7Lmw8xG+c42STrFIfde3pr2xMAfdbueqOXLtiFYuRH5XJZYuh
-	 3GC6iCsV7x6499XXxhsDhmeAJhb16K2LCmAyk59qnN+q0mGUqpWZHMdjs8jOFzmZFscpI
-	 8gRg/gg6N8nhWfqfIpKvXW9afxe/4gx+h9PaHupMFZbqUlULCdQvi6GhhGhZQSozkFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374011;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=+GNrZmYEMO9Qn7Qfoq57UrQonitLkBxqCEg5QJWotGM=;
+	b=BcxOwKnHTyjk/sBO1f4k5pse3i6a9q3I3wwEvsqy2n3IEE4ub40lQfLljvXhUXRtRPw7
+	 h16o8jwgHRvHWmPZtwNj21LnpH2tsgvmLedpCPzHmlQPv4gp3W2Ndx0lAfVuv6XfHlF8R
+	 XsiAnFAKi0asr3xKy1DbOZP21Uog98JJiRutRPW52MF8GDl3uqSG4CM/UFiG0rN9if14y
+	 WIBEcr3hJEh7p1wffazhc0xqkqnuWKMdYwR5OvbnLg0yeVHnptRoS3D1rPtSdxyRpVCTD
+	 jgtV9tH5vcTn8njDQJTbQ9bIRlKRICyH8yONUsmWCxrH+ZNfU7Ed7c5n2OOUFK/svNA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lV+RsM5K;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M7cpEKP8;
+	arc=none smtp.remote-ip=209.85.161.72
+Received: from mail-oo1-f72.google.com (mail-oo1-f72.google.com [209.85.161.72])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 14880606A31D;
-	Tue, 15 Dec 2026 22:31:12 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 100A4606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:33:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 100A4606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--coltonlewis.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lV+RsM5K
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B1E731F00936;
-	Tue, 15 Dec 2026 22:31:11 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797373871;
-	bh=y/i+K/9K978GCZROOkcZBVTFl1BbzbCcD9bmxRAWiIU=;
-	h=Date:From:To:Cc:Subject:In-Reply-To;
-	b=lV+RsM5Ks7KEcruY5qEU6Fhsww61FW2k6lOWsIwz/6L1BIBy5PhPpfMlhnFp4wMNP
-	 pEPAhx/F9y219sSBRC5ZxS8X96Cs+wjOdac9G4Gh7iWyUnPoFQYpu2RLT6RIJ7WK9U
-	 h70iI+q/xVLbObfcc0XCrG3N3iMpdNUvkVFT0MFAdZglac1nwvUJI0u9lf6u5xh+fw
-	 mb3p5OV4z2ySaEbjdgfZzxp4mmZ3ngV8bukiK9DR6ghXbzPdGIvFP3Ir8CrYt06/LS
-	 TRKCD0gCXh5Sa5ocbh4CZ9msU7SZIqT5oYPM6oVdxqg6n3eagHclFml0NWVOpJ+LIo
-	 pmlvhShLZuUsQ==
-Date: Tue, 15 Dec 2026 16:31:10 -0600
-From: Bjorn Helgaas <helgaas@kernel.org>
-To: Kartik Panesar <kartikpanesar@gmail.com>
-Cc: Bjorn Helgaas <bhelgaas@google.com>,
-	Logan Odell <loganodell@google.com>, linux-pci@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] PCI: Fix unused variable warning in pci_class() with
- CONFIG_PCI_IOV=n
-Message-ID: <20261215223110.GA2617130@bhelgaas>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M7cpEKP8
+Received: by mail-oo1-f72.google.com with SMTP id 006d021491bc7-719112c89f1so1637789eaf.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:33:30 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797374010; x=1797978810; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=+GNrZmYEMO9Qn7Qfoq57UrQonitLkBxqCEg5QJWotGM=;
+        b=M7cpEKP85Ip+oHvA8OlsIT/yFFKrhyOwOCQULMq9OzrT0cSuCEe3iFhajpntXd1V19
+         ObmSgw4jv66DQn1gLjt+0KiWWCu+oIAqR5mxmFXVynmUrAJbPbGxeSB+Eq0I9LBegmEI
+         RxRyd2ynWfB18HSw6nmDc8L4LG8C3fkBBlhu5IB7nH+s9RuzlHbEYekmDq5FSyQVnl7j
+         jKLGiZcC/N548lWR+BzrA7kScl4C4wtrp7T1YzbxONDtNn7+8zjO2b2fXy8PBiHHLH5o
+         efGgcy9sedKFK9J6s9sQS4IeU0Pp1x/PgDktsyDDRWSyhAHJ3iBToy436CEW+GofMzUK
+         PvMA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797374010; x=1797978810;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=+GNrZmYEMO9Qn7Qfoq57UrQonitLkBxqCEg5QJWotGM=;
+        b=CCHEIAQDDcY4fWbA4WvkinMDUqAsZkNYIzNfBiBq7IuHStRR8gJalXFo+Txh2uE3hG
+         7x6sLKyas5r5zNESFZEyK5N0uW5fk8aUFolP3gkgborlujaYBk1nJR9PTTcxpGNoJFpi
+         AJUkdwGWzi6TwR+q2FVE00FhVvOkROgF9UyMrk6+Mw2lR/ZV1qKyDxz2i2DIULxm+52N
+         A86wozb0yQWLj7+CxpnH92mQFoxHQKgq2eOMlvBP9mnBwykciBC01r/ZEzpW1Ky+8BvG
+         UCOXyeUZAHaVhB0N5xALyFEUaw+nl4EiIo+HctbMcb5uKERs1Eq57sYpwk6E/hqqHM+f
+         5nBA==
+X-Forwarded-Encrypted: i=1; AL+hErFc8I/TNDrLN9pCHKZrtkSSGvdiIE8M14kAGS1ADB6wPp0i/TgQh9BY/N61UvV7xgZtM7Fz0DHFSeVzlx8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGc7RhOm/FujBB60sG2Zrr9xrkTppyLEkyHlVatfFodQny4KLG7
+	P6fXi2RuF58VZKp5UlsrxbyjEqduSt5bMx3OQem5i0CTjX/64yfKbpcHvOotNzdMpxEOPyglDvG
+	yTZKikntV5yhCJeemIHyeHkd6sA==
+X-Received: from iloo16-n2.prod.google.com ([2002:a05:6e02:6110:20b0:550:139c:f3a2])
+ (user=coltonlewis job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:55d8:10b0:709:f34e:e466 with SMTP id 006d021491bc7-71f6e9ce4admr449846eaf.88.1797374009723;
+ Tue, 15 Dec 2026 14:33:29 -0800 (PST)
+Date: Tue, 15 Dec 2026 22:33:29 +0000
+In-Reply-To: <20261211182238.2460233-1-coltonlewis@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -56,49 +78,35 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215135626.83592-1-kartikpanesar@gmail.com>
+Mime-Version: 1.0
+References: <20261211182238.2460233-1-coltonlewis@google.com>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
+Message-ID: <20261215223329.2819879-1-coltonlewis@google.com>
+Subject: Re: [PATCH v11 00/31] ARM64 PMU Partitioning
+From: Colton Lewis <coltonlewis@google.com>
+To: Marc Zyngier <maz@kernel.org>, Oliver Upton <oupton@kernel.org>
+Cc: Colton Lewis <coltonlewis@google.com>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Paolo Bonzini <pbonzini@redhat.com>, Russell King <linux@armlinux.org.uk>, 
+	Jonathan Corbet <corbet@lwn.net>, Fuad Tabba <fuad.tabba@linux.dev>, Joey Gouly <joey.gouly@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, Zenghui Yu <yuzenghui@huawei.com>, 
+	Shuah Khan <skhan@linuxfoundation.org>, James Clark <james.clark@linaro.org>, 
+	Alexandru Elisei <alexandru.elisei@arm.com>, Mingwei Zhang <mizhang@google.com>, 
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>, kvmarm@lists.linux.dev, 
+	linux-arm-kernel@lists.infradead.org, kvm@vger.kernel.org, 
+	linux-perf-users@vger.kernel.org, linux-kselftest@vger.kernel.org, 
+	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 15, 2026 at 07:26:26PM +0530, Kartik Panesar wrote:
-> Commit <ae43799529c4> ("PCI/IOV: Read VF config values that need not
-> match PF") added a 'rev' variable in function scope in pci_class(), but
-> it is only used inside the CONFIG_PCI_IOV block. Witch CONFIG_PCI_IOV
-> disabled, this triggers -Wunused-variable, which fails the build when
-> CONFIG_WERROR=y.
-> 
-> Move the decleration into the block that uses it.
-> 
-> Fixes: ae43799529c4 ("PCI/IOV: Read VF config values that need not match PF")
-> Signed-off-by: Kartik Panesar <kartikpanesar@gmail.com>
+I see Sashiko got a pickiness upgrade. I went through its v11 findings
+and found several real fixes for v12, including FEAT_PMUv3_ICNTR
+isolation, downgraded guest PMUVer trapping, ACPI hotplug cpumask
+handling, perf ctx_time_freeze, dynamic HDFGWTR trapping for untrapped
+PMINTEN/PMCR_EL0 with pending overflows, and hot-path overhead
+reductions. The FGT indirect-access and HPMD warnings are false
+positives, and the emulated PMU HCCD reload item is pre-existing.
 
-I'm confused.  Doesn't ae43799529c4 already include the change you
-propose?
+I will queue these fixes for v12.
 
-https://git.kernel.org/linus/ae43799529c4
-
-> ---
->  drivers/pci/probe.c | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
-> index 833ce364f880..ee35d83bba6f 100644
-> --- a/drivers/pci/probe.c
-> +++ b/drivers/pci/probe.c
-> @@ -1899,10 +1899,11 @@ int pci_cfg_space_size(struct pci_dev *dev)
->  static u32 pci_class(struct pci_dev *dev)
->  {
->  	u32 class;
-> -	u8 rev;
->  
->  #ifdef CONFIG_PCI_IOV
->  	if (dev->is_virtfn) {
-> +		u8 rev;
-> +
->  		if (pci_read_config_byte(dev, PCI_REVISION_ID, &rev))
->  			rev = 0;
->  		return (dev->physfn->class << 8) | rev;
-> -- 
-> 2.56.1
-> 
+-- Colton
