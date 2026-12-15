@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797333435;
-	b=5jd9gsKi0lA5pNPugfxnaMwydSF294ZxT0lOFHsjEqOSLYztVWbIoEiVkNejqCcUDzQz
-	 o/BVMuU8aq25Y6Iwqmys1AOZCS95cefyMyOFDjd0NFwjSQj0ajdUOdIRg35rIjxcuDMWI
-	 pPUaGqHSnzJD/9m/1/6ng79FD2WgulYq9YfcwKddOKcFVjMEYMe6fR126vDu3B3HAYkKf
-	 uUKC973x0VA3iPY+NGQh0y19qN6MUg+LcZqfckV2sEJsOD6uoXmvqKMcHBmbVGWmL8KTH
-	 qHEGPi58iXOy7iP71hfqRxI+z2byNnABeisNC2BwFtY83H3Z4zrUszloGiYkVEudjSQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797333435;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:
-	 References:Date:Message-Id:X-Mailer;
-	bh=N1/riwXDIuw6l8IPQt1C4MSO4wlQ5+5CqOBWMvjGHkA=;
-	b=wVWwL77e3lMO7dH/NBVpIo2hdOjsuB1Xd+pPwCWxvKxFBtD5SSZGWW8ixzPTiJyQVZt+
-	 r9oQ7KS0IjwEFh1SaIrexEt7GKkGs5XH0mRUWFTU3zRpyWmTKmjuZX0fy6dpTPyhdiquD
-	 aSkhF25lPoVJoauXzfnFEcMz83hJF1y6g26lYrndUucvj+7hkn5y+fVQQ0rgb73dOLi36
-	 4mMbETO2q1emjPOH/twhLD8uhJGWnenKO/rWJ/oh7LnUgKW+x8Ghiqn49h1+83eUkZpBn
-	 IhizSfr8APxMo7t0U/1ku2crtH/BpEbLyizTQoAV0AK3Fwgy4ioMX8B0yTG71+ACFFg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=gourry.net;
-	spf=pass smtp.mailfrom=gourry.net;
-	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=fLrMbNLq;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797333437;
+	b=Ly+NeJpMxWwvXWCvtsNr1cqW+77lLBhwmS4c1btdK5O6FHcCu2d3EGqdvJ+YrYJXbOTc
+	 raLmv+ek2LltjUJ6tZ5KKW1KJbU9r8gA0PfU8w9Mtd2h3ux298ZxkuiRiCRlW5Fflby9s
+	 hIrNeFLTyPJtv1/fnnK01gap5B419NrjuO9fMjQznZp7NcEYGt9QEjgWpa3gBMhpNCloO
+	 EqTIjvjS3gHYrXBQ3DLlNL8mSiuThpHqDpALBbdzo+gzpuGTlA9f7iqMgOdn5pVziUvqW
+	 +V8m48ZaDTj/gDojSfjhQlUVPOg2y8wGuECk8ZCtpXAa8oweBlb05EGVmrHKjaRkkKw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797333437;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
+	bh=OXnKdij54pS+0JUsh/HFYN2dweI2ayy1TJJ/KDzv1G0=;
+	b=qpMIHel4sUF5QfHTkRw36H/RRNiPWDQDx9ir1y40rpb8V32VW+H4nJdPo6z/mz4jqubk
+	 mQE5y5AF2ZhAKg2V/q66gY2wMGLtAWsp2o6cbE0UWlWm0Qo4b0E/UNFg2dS+iIG4Iflw5
+	 x6+trq/nR7Nj27/skG3MIrhIIbhaXhINysn0LG2pzaeon4TU7XMOHW7yNHkmSgFqbII5Q
+	 JL5KwPxNfeZ6wpqIZEawska5BQ5ur5fq8VMI+tHokoPmXvpM4ZsNrnu0L+ojwvvZyFNIv
+	 889PmA3n6K/v7yMsviXSHXsfOY0HT2GXZOq6KcNoJ1HJIYLCE0oxT01ajJYezBO7sjg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=pengutronix.de;
+	spf=pass smtp.mailfrom=pengutronix.de;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dz1qDwdN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
+Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77A10606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:17:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77A10606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C84FB606A31F;
+	Tue, 15 Dec 2026 11:17:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C84FB606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=fLrMbNLq
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-93a40a9a01aso126427285a.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 03:17:15 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gourry.net; s=google; t=1797333434; x=1797938234; darn=vger.kernel.org;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=N1/riwXDIuw6l8IPQt1C4MSO4wlQ5+5CqOBWMvjGHkA=;
-        b=fLrMbNLqmABZFdfrZaTE/J8/XmGzEcTJ31lwZWtBQBZcKFkWeBWPkP0nS/CWNgzKuw
-         aX+CYbqIhBfDNheqQN/F2VecbAc46mr2ooJdeqq5cLDartBIj0ZUhd8eINiWK/ZYPJWn
-         fYbHJ8DcUXMHK8h9pC4MyFUG1DV08YbvSmTDlSNV1XX844K+Wnq42WL3iUCNKv3zFxia
-         PcZwWxQhzeAwyukgdFGk/ArJyraO+8fNvj1ALt/w7tdg+dqC8g891I0XpxK7iE5yVHwz
-         imJ7hh247X/8VYdJFQKpx62vHNvzd2u7Lt9EZpYBGCEe8YxjhGAHxDfyKmJS3atyh1ix
-         G/aw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797333434; x=1797938234;
-        h=message-id:date:references:in-reply-to:cc:to:from:subject
-         :content-transfer-encoding:content-type:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=N1/riwXDIuw6l8IPQt1C4MSO4wlQ5+5CqOBWMvjGHkA=;
-        b=L9RyLW+D5xh4PFkXwc6VplqJu+1uDy4750icQLDeO7pS+ToaiNg6DvDZfab/zaycS3
-         1zE9zqngQEmU8Ut05pWVSBQ8KXd0ACetj7920L+UCzCOSTXcuFb9DFfuMwaCMNGRFx1O
-         kpQnmvBzFSMFtS9uE2ofAp/TX+DmhcR3ejuqxiEqd/xA21dggs4rOpRUM/0zDsja4ID8
-         VoNQIRKdWHiubKOnUxpEuwbIf+ScY89l4tIQ8ZWL/y2wkSa0gIkvxwJaeGNMACD/N6TH
-         is39zTBvDw1/3d8DqYuNY9T6Ogt95fuAU7Zv/tgJAY4jDIoFbJuf87ibe7Ax1eV/idzf
-         X4bQ==
-X-Gm-Message-State: AB4q+uGVnX2HFoHPq9/tJqXnxbO9ecppocwczz+2aPxq8ozwIqxJD/Lj
-	MKe5SoMts2cJm/RID4S6NGNrDWsWLxQ+8bnTq8SmuWoN3JMskdwc+m51ZrD04Oz2V6Q=
-X-Gm-Gg: AZFdTZcs2LjH3+u0U4SXA0QgiDpVbq49d3Y35Bsz0f8XGUhVEoSElMdxKu7AKPGRTCM
-	xpDe0llPWkw4d9Eq1i8hjkQm3VBwsv1nAsPgz5CArmkxR+mj7yZOleRtJyq6YWag7k6Rw0PEwX/
-	Ia135BK8zWpeVxSzWYoP7a+H8A5XRctSB0SiLW3Wn6lBduIeCQAfB7ZE/UbND7Rr3VTq8AE9y4n
-	WGYLBNCLcH1stynxmahOW3Go+FXohruyir0fffGFP52UMPz4CavJPbgXhTVHDPcyGI7AGO7dnH+
-	GCwTNo/bOTbLrmsG2dlKf59OgjFG3UUI5h0JLDcfiV04dxhwXi72yqm4kmRsdYCFZJRJa1Ko8Li
-	fHk5dk4EF54VeLg6G9fWImTEBZEAOJR5inNcy6lS1Z4ptzyy7EPk2qdDxbqRlYwcITtDecnP2VF
-	/xG89zd8e90eZGUGrGFUq3VDczduSCs1X+ry5FaEoYCw3q/5FYvmsW73sICnLBPje5aaCX/Aksm
-	IFwDKG1cMhSs4FutBd2Bqb1DqUGjqBRMefukiCtMlrZ6kTyvFcwrB3hYFtQjgaNB+Fy7I9o5rbG
-	FiDqMhJCDrTyyBoMYoFrklmVHWze7966VM2SwcbbEz72d06aTatnBBH6a9o2gYzsjcjrSuX34tU
-	EHERZDw==
-X-Received: by 2002:a05:620a:6cc1:b0:94c:4b62:e70 with SMTP id af79cd13be357-94cacbb0f56mr327603985a.0.1797333434206;
-        Tue, 15 Dec 2026 03:17:14 -0800 (PST)
-Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94cb3024a35sm90823185a.34.2026.12.15.03.17.13
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 03:17:13 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dz1qDwdN
+Received: from drehscheibe.grey.stw.pengutronix.de (drehscheibe.grey.stw.pengutronix.de [IPv6:2a0a:edc0:0:c01:1d::a2])
+	(Authenticated sender: relay-from-drehscheibe.grey.stw.pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 35C722006B6;
+	Tue, 15 Dec 2026 12:17:08 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797333428;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=OXnKdij54pS+0JUsh/HFYN2dweI2ayy1TJJ/KDzv1G0=;
+	b=dz1qDwdNSwz++2tFTnHyG7lNjPvnC961nORCipgQv9hTFQfJiDyW3VVO5dvDxAxAXNmHS1
+	eJJBjHvKv6YjJLUf9hmVFLQuboEKxf5m0MNRN1h77FzfyWJkNT2VPnHzGHeGaD/eo5Xwjs
+	BbWsk+1PGV72CngD1yuszOmQZTWQzJB3weaJjJLV725n8SQdocOS0HZJIbObLL6vxUmeMp
+	3GZwsYBdAnyj8buMbh0x+c/aL5bZ8lhFrjZpD5jpados3nYZJWW7WDCg04vxHaT25eAEre
+	PfgCV4npiIYe5KNzOgY+vhteWQF/H/CxGZkBKlq1cLMZ2b4qs//y/PZCq/Pv0g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
+	s=20260414; t=1797333428;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=OXnKdij54pS+0JUsh/HFYN2dweI2ayy1TJJ/KDzv1G0=;
+	b=A0qYZt4z63DLmnOE1iQZvyUwkUhDx6TpebRZ1Q3J/liId9aU8XfmqRkfPqSU8/84I/3n49
+	mbgkbjVwv+a+qqNFzkFFzylwuZL/Tht4UBoQX0gSF4HUMiLx1fauQ5rTS08ulVCW1Cu5XP
+	3FRK12nazxcuXc55C+l7l63A75SAVnY3duiQjy94K9BBJBqOL3Kg5/IEY/+P6mdFu0cYEo
+	vxYea1aIw3BsW9HRuT/jLkSkCiUNafS1xbhEKlmTfU4T+ljmD00Qzxblu2jxKHhzsksloo
+	S1TrBJIxCpN4vxi3rEemp4kQGXklXx0SCVVY1mHx+t2KyYGy0BgyAGX2cQl8Ag==
+ARC-Authentication-Results: i=1;
+	ORIGINATING;
+	auth=pass smtp.auth=relay-from-drehscheibe.grey.stw.pengutronix.de smtp.mailfrom=f.diener@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797333428; a=rsa-sha256;
+	cv=none;
+	b=gDYAO4ZHLg4NdY4wX9h6RwOdQO0JokmshdME2C+hPHVTxP2eqj5u368K0pIYkOPJj2DPGW
+	Lcptm8PR+Q9cy4k58DFtkSF8JFxY+wyUCC0XDAbJ/F7MalErd7qO7Goen44hcuYkey0dZc
+	cpPxwhjhCarfnIigDyViJ80ZSm1S9sPS+OEkVMNSw5+gbbAVN8BdwFX88Lq6b+wa6v0LHc
+	QuM14WgH3O4y+L5L5MbCmo/ojxeQOlaCpx2DcAuaphTyS7ocZoBCdcP+0Ba3S7bymC9lDh
+	XRQFMqvP/od6HsP0PFCJuFDA5fsTAbhVqlfASNpkwS680dDeGgtdGvMdEe0Fww==
+Received: from ptz.office.stw.pengutronix.de ([2a0a:edc0:0:900:1d::77] helo=[127.0.0.2])
+	by drehscheibe.grey.stw.pengutronix.de with esmtp (Exim 4.96)
+	(envelope-from <f.diener@pengutronix.de>)
+	id 1xdQWq-000xXO-0J;
+	Tue, 15 Dec 2026 12:17:08 +0100
+From: Freimut Diener <f.diener@pengutronix.de>
+Date: Tue, 15 Dec 2026 12:17:07 +0100
+Subject: [PATCH RFC] arm64: dts: rockchip: Disable UART2 DMA on ROCK
+ 5B/5B+/5T
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,69 +89,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Subject: Re: [RFC PATCH v0 0/4] pghot: Async batched hot page promotion
-From: "Gregory Price (Meta)" <gourry@gourry.net>
-To: Bharata B Rao <bharata@amd.com>
-Cc: linux-kernel@vger.kernel.org, linux-mm@kvack.org, jic23@kernel.org, 
- gourry@gourry.net, rientjes@google.com, weixugc@google.com, 
- ying.huang@linux.alibaba.com, dave@stgolabs.net, yiannis@zptcorp.com, 
- kinseyho@google.com, joshua.hahnjy@gmail.com, yuanchu@google.com, 
- linyongting@bytedance.com
-In-Reply-To: <20261207054318.416224-1-bharata@amd.com>
-References: <20261207054318.416224-1-bharata@amd.com>
-Date: Tue, 15 Dec 2026 06:17:13 -0500
-Message-Id: <179733343303.3044166.13805642985126622564.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Message-Id: <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNMQ7CMAwAv1J5xlITUUCsSDyAFTGkwYYAjZHdV
+ pWq/p0A491wN4ORJjLYVzMojcmS5AJuVUG8h3wjTNfC4Gu/cd7VqBKfzYRKnYyEQ9AeWaXDKNn
+ kRbjbBubI69b5BkrlrcRp+h3OcDoe4PKXNrQPiv23DcvyAfkW+m6IAAAA
+X-Change-ID: 20261210-rock5x-remove-uart-from-console-87affcf4b125
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
+Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, devicetree@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Freimut Diener <f.diener@pengutronix.de>
+X-Mailer: b4 0.15.2
 
-On 2026-12-07 11:13 +0530, Bharata B Rao wrote:
-> Test results summary
-> ====================
-> All runs are on an AMD EPYC system with two DRAM nodes and one CXL
-> node, comparing NUMAB2 on the base kernel (sync, migration in the
-> hint fault) against async-mig (kmigrated, default batch of 64).
-> Detailed results for each benchmark follow as separate replies.
-> 
-> - memcached (8 worker threads, 100K GET/s fixed, 69 GiB promoted):
->   While promotion is in progress, client p99.9 stays at 79-85us with
->   async compared to up to 198us with sync (4K). With THP, it stays at
->   90-104us compared to ~170us. This is at par or below the no-tiering
->   baseline. Async also reduces the total promotion work, from 59.3s spent
->   in faults to 17.3s in faults plus 22.6s in kmigrated.
-> 
-> - Redis (single-threaded, 100K GET/s fixed, 77 GiB promoted):
->   With async, during promotion, the client p99.9 drops from 170-359us
->   to 58-64us for 4K and from ~285us to ~61us for THP. This is close
->   to the no-tiering baseline.
-> 
-> - Pointer-chase microbenchmark (32 threads, 2M promotions):
->   Time spent in page faults drops from 21.8s to 1.9s (mean fault latency
->   10.4us -> 0.9us) and kernel CPU spent on promotion from 23.3s to
->   6.8s, with no change in completion time. Batch size 64 costs about
->   40% less kmigrated CPU than batch size 1.
-> 
+Remove the DMA properties inherited from the SoC device tree
+to avoid unnecessary DMA setup for the designated serial console.
 
-The results here seem compelling.  Overall less system time, with
-on-par results to Sync with lower P99+ fault times all seem like
-objective improvements.
+UART2 is routed to the debug UART pins on the GPIO header of
+these boards and selected as the serial console via the
+stdout-path property in the chosen node.
 
-Just from a cursory scan, i didn't see anything addressing charging,
-so I will assume this all gets charged to root.
+The 8250 driver deliberately disables DMA for kernel console
+ports, resulting in the following warning during boot on the
+ROCK 5T:
 
-I'm wondering whether that's acceptable or if we should find a way
-to charge the work.  It does seem like it's analagous to kswapd
-generating demotions, but it seems like one task could steal all
-the promotion time.
+  dw-apb-uart feb50000.serial: forbid DMA for kernel console
 
-Then again if there's sufficient hot data on the system to cause
-constant churn to the extent that this can happen - it means that
-warm/hot data likely exceeds the size of the hot tier, and tiering
-as a whole won't work well (e.g. turn it off is the right config
+Signed-off-by: Freimut Diener <f.diener@pengutronix.de>
+---
+While UART2 is designated as the serial console in the board
+device tree, it can also be repurposed as a regular UART, in
+which case the DMA properties would need to be restored to
+make use of DMA.
 
-I did see that the first two tests did not have memory pressure, so
-the promotion rate limit wasn't exercised.  I'm curious to see how that
-pans out.
+Is the designated use of UART2 sufficient justification for
+removing its DMA properties at board level, or should these
+resources remain described regardless of its intended use?
 
-That said - these results are promising.
+Avoiding the warning requires the separately submitted 8250_dw
+patch [1], which is currently under review.
 
--- 
-Gregory Price (Meta) <gourry@gourry.net>
+Tested on the ROCK 5T with both patches applied.
+
+[1] https://lore.kernel.org/r/20261214-8250_dw-skip-undescribed-dma-v1-1-6557b6dd6617@pengutronix.de/
+---
+ arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi | 6 ++++++
+ 1 file changed, 6 insertions(+)
+
+diff --git a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi
+index b8d90936fc20..44770b2b6b37 100644
+--- a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi
++++ b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi
+@@ -1013,6 +1013,12 @@ &u2phy3_host {
+ 	status = "okay";
+ };
+ 
++&uart2 {
++	/* Disable DMA for the default serial console */
++	/delete-property/ dmas;
++	/delete-property/ dma-names;
++};
++
+ &usbdp_phy0 {
+ 	mode-switch;
+ 	orientation-switch;
+
+---
+base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
+change-id: 20261210-rock5x-remove-uart-from-console-87affcf4b125
+
+Best regards,
+--  
+Freimut Diener <f.diener@pengutronix.de>
+
