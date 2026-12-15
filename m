@@ -1,93 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324204;
-	b=KwsNwYnboAKSUv8P6nfpbJqT9EeplAqZmwA+tJ2L3W+rmY9Tz9BO8VJas0A3mJFJSsHv
-	 9e1qnt8RjBKKt9Hr733cWTaA6X7+3RJw7SdjhkVysO6RIIA8NbWuEl806ODS4eCuhUkMV
-	 gXc/CaRa1IqVMmWWoIc2rnUVsn8m2c+k96/hph+aJIs9vZ+oT7NJD5AfMtuIXMNHXQ6iB
-	 l7J7EyVTEuTjQZSXB5Up/DEoX39LC3DuMlKgU3bEXzzrh7OPEU0rhhOMqAky3ESd78nHi
-	 7OQz1OmwxWAhYpWSbeppl/3VAfQ4NSBOzGG4o5TQBYlJA8Tbsmx+vKHK4KN5BrhDyoA==
+	t=1797324212;
+	b=eg4CMcujazl+iZf7VqHW6hkfhuA7IhFAD66IZYxegemlqz9/frVaoGakz/QPAgTOfHGV
+	 yojfWNGfyIJoaDAGzsYp/8d6iK7scS58r/kBerPUE27nQWJ2tAx9eYmbFmdLUqeGaL724
+	 gusuUjkj5LqitJFGlOTjzDfZhGa9pVmkfiOI4nxfvcarvi5OSbjiWTjHLfsuGjBegDBjc
+	 +fkc2ueKsQOmzpcDTeerSxw+IZpYyCq8V3nytjypmXvZ9pIVtFNMQOerqhyJ4qe03OWP+
+	 lSNic5ShesIcEzf3g96vpX9NawQ/bUeWEghssgNj3M6IFXwj+IjWtXCqQOx8uF4ZOvw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324204;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324212;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:MIME-Version:Content-Type:
-	 Content-Disposition;
-	bh=dpdJt3eoqRscgE7XzsSnHraUvaVbOGESFyn5xiW7Tz8=;
-	b=cyOtR3tYoCSfW0PbVyPIXzDfGep/2VCA9BhAT4Hs/9kItzRgPtMrFqAG38eihsgm/J4R
-	 jgiZHigVbY0xca9HCZYHPWnP9+PtqE/ofULSNu1t3oWqIkVMDA+Fj8Bk33pUA59VjLE/G
-	 0d4aFdIPHz7/MN+iyHiMnGAQJUmYsSWFNlPxe97r1xIziuty0HVrTY073XT6mruUDnegn
-	 CrpFwiNSh4uiI98YFSKPtvOWLYVL/iSahMO2mUlFJxao9H9leyxCbvpZoBy6CQAyYhajT
-	 3JIbByp2+lAwUA8e1ePF1L6bxGn+3l4qvYJDATnl85MW0iioftffyVpwQN5rYsSCSXg==
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=WA2SFcDDWF9PKpqHyHDGOXCUhFfdVx8omt+C3n5U/I8=;
+	b=5i2wSdKlmdNCOJ3zUYIuGmBT9G//GNB3AVx3Uy95zLIhL31QLptUuvymANQLl9T880bT
+	 epNFtiMJT4GS5a/1AYOcNMEM0xybuF/FHO/1WqOxcAxZqZSzako+v10xx5TJZdIPg2uvg
+	 qZDiTOyQYaAdEUR+4I5rKyhe1VwW1VBVZIGBOlHPd9dW3QC4hIo+x7dECd7Z7UOKwscdj
+	 sj1dSRzdlVvkTiRn9W3Qrv2XtFvv+RLXdIYHPrzcLoui/SL6zyUle1bUza2bcbEIWqX/C
+	 ilTzUp772BoTUrh9XPm9FUAnWLY2R3lUnAxpPMe833AOWTsn0mmoP8UQrIPYEgmLZJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m8geHxG8;
-	arc=none smtp.remote-ip=209.85.215.182
-Received: from mail-pg1-f182.google.com (mail-pg1-f182.google.com [209.85.215.182])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GV1tCyFa;
+	arc=none smtp.remote-ip=209.85.215.175
+Received: from mail-pg1-f175.google.com (mail-pg1-f175.google.com [209.85.215.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EA5B606A336
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:43:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EA5B606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5E0ED606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:43:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5E0ED606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=m8geHxG8
-Received: by mail-pg1-f182.google.com with SMTP id 41be03b00d2f7-ce14e1622d4so194888a12.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 00:43:23 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=GV1tCyFa
+Received: by mail-pg1-f175.google.com with SMTP id 41be03b00d2f7-ce1b586179dso223878a12.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 00:43:32 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797324203; x=1797929003; darn=vger.kernel.org;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dpdJt3eoqRscgE7XzsSnHraUvaVbOGESFyn5xiW7Tz8=;
-        b=m8geHxG8SGTSyZxBq7ChXhoLWr5CYtp9DydqQTI50of5UC0YQx+uJ6yfiXHscJFn4n
-         NYg+Fm4Fcu8kjFcEWCjB7Wl2df0NWDL9HaLQlyKRKGjZhJ2ko1Qu7d5Q2hX69Bk+elDv
-         7niExvkFh+523bybJFAMQ3Ax+cWBc37bw76I6tJp3TTOsPMFwkxOjY+/JjeDF6mPjMO/
-         2vPC4aX5SeM11xP3MPhcUYc3IDDW6a0mxKn/9AAbYFFaovi8Lxgx6zDmw3AK3MVjKWNP
-         2x7QEihFNhZELN4wPSBxWCpJGUvVlrX0ntu5vXGhPzG/hyBkBX5BnnL67LWkB1fLHrLU
-         3+gw==
+        d=gmail.com; s=20260707; t=1797324212; x=1797929012; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=WA2SFcDDWF9PKpqHyHDGOXCUhFfdVx8omt+C3n5U/I8=;
+        b=GV1tCyFavaE92qkU132KL0dRvm3q3+z53fOuciNBnugmcIQuk7cBDjU/UMOT84dI2Q
+         51354/gP2AHKmY0YAhY4cj7Jlq8SxcSrWzZq+pxRtblU0CGJcKgLjqwwHw7D5ufKMufe
+         ElP7STEy47Cp14zn2RgIuW5d8dkiyBeItazYlHbO/cZK28MU+SyAur84Qc52q2K3a90q
+         vpH2ZlSDiK2Uyywpgc9D8tbw/y62MZh30KCUF6TcoYH3RspJgENVSMZlO3qrfdCp7IV5
+         vYCWZl1s22yJfYaEymiqh6K56Ny8P9ayvQ5srQBYeF+z3Sgfj01TqG31cvGcvsxelPcb
+         Rlag==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797324203; x=1797929003;
-        h=content-disposition:content-type:mime-version:message-id:subject:cc
-         :to:from:date:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dpdJt3eoqRscgE7XzsSnHraUvaVbOGESFyn5xiW7Tz8=;
-        b=yX/xmZ7ItiHsljQEvajmbm0caC16hW7/tT3+ylQyLhvAFTAsKqbj7WZmNMOnI3aJBN
-         gpeDH1W5WXkMcHwbwa2wo2gZLz/jd5dULXuSxAD8AyvJAmozApagZoGR+c0/FVzcg38Q
-         uVSRcs801M4I2DlxPk3tpKD6sSFo0RxZ/c/ks6CHPz1tbhjhLNLjf/kUjWx12/I1KswT
-         98wZMr+gyloHSK/MtvAG2I/ab6KGn/IwJfGc25WwJi1mqYAmv7lDuxiZc3qNenb1eSFS
-         iSwGI2mt2rMgxI46BUL6bBkX5qIWNEsGIriH6xKIX1dTbYEzA5bRwYTRCVmjkPuLdgig
-         bYMg==
-X-Forwarded-Encrypted: i=1; AL+hErE6KkatCuqficWLFc0xmQPsZbCfDeS+QgIXPiYEbDPqgjMisM/TutA5VOHlRZ1vZB4HRa7PluipbcDP6QA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG2aqZ4ygJIco44dMtkQceL/oXjxaFGlJABijsyxhfPzuIenlen
-	YiYk7Xne7CZNH6kdVHfKahiiev/ae0O3P4jyyFXBBV2G5VW+LNg0sbLy
-X-Gm-Gg: AZFdTZdZlVe2/puN8N8EKYzZMpm4+e6tSL3KoQQUhLpqXcMst3HlkQ1DwnhAKg8Mn7m
-	M2PzqF5JxxitshzOBUfm27H/dlmQZH+FyivOPrrncB+TTRzP5xaLeWpfeUi6G4TxhvZjlv2tlWN
-	528KJdV7wy5VMasKQ3a5/aGbgipp+iwpbjTd5ulRyU4t23X9Jo8Z9nBnEeJ9i8iXkbqbNmbBf1v
-	d6miLwDjIxz1zk3e4wMclbwILiU6Tp9YehlVyy47lmSHLo2gZh3jpcV2m5I9b0J/pPSLAB50SCE
-	7SVG5OVNvX7jgWCHPRTHpOMyRSpOo2pWEBIQx/Ywao5DSGOLBkB7rayUTc8eJ/ep0V+shvAcFsh
-	NisLdg7NAwPhedQd23fjMMGX6NSYKm2FJdBLjbxSd4pbrNH8IfamvCdj0oULqDIJUFSod9V8b8Q
-	h82BLx/29jQ8dlag1MDjxAhjTyQoeN3nQ9yj0jfwrh9R53xd+9rXZhDiY6+uuyNPiq8NLnt4wyZ
-	5MU47bWAMqe8lEEliBxKJcUKYJQf/Luh5pGmjqnscWDdO/7e9JqcyQ7tCMGIIlohMK/d5vKVwVl
-	9U1BUzHR10+2I0PYa1c09W0LN5o6d1LEUA==
-X-Received: by 2002:a17:90b:17d2:b0:3b4:fa3:36de with SMTP id 98e67ed59e1d1-3b8ea034b3emr7488891a91.51.1797324202842;
-        Tue, 15 Dec 2026 00:43:22 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797324212; x=1797929012;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WA2SFcDDWF9PKpqHyHDGOXCUhFfdVx8omt+C3n5U/I8=;
+        b=HMiLGSx6F4k6JNsyAolkFGtYXVrbyttUlUJS6uJjPVxF3sgJzlEsfTy6EOB7ni/svp
+         WKLW2HtXqqEYu0aydQsOg5SuZ0Mh4+fxgxizA6/vyWvJqvG7TjTRjxbqz4SrYwLGpKnw
+         qzpS1OBq3vUr/BGHMV/H27Q8VZrgJSLXINasMRZpDZ1+SEXDuvtwoShdIH1ba6VAGjSD
+         MliVgpzej1yqfytnLas9AlNgdVij5gdDPBdk/r0qcPEA8gVYzgNwhSwaBErCIVU9Z9zq
+         772SL/WiahPfwoWzSelH29WN9QS35jwkM/y6fSuADFzkRMaeNbB1M/dqnB62/LIvh9+y
+         rXgQ==
+X-Forwarded-Encrypted: i=1; AL+hErEMM8v3VPSeGrgDaUg9r8L0DfSuYJ7BqoiUSJOEGcT+X9aZok6ExerKsry7jMovGodfbBhfoeGDyapgti0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFIk1DeImRszSFsEEId9Sz82IsmGuYM9XPHW2JCEVhLwJZ4+NBn
+	7yyptE1kBlQtRpziGdz7r6b6RIuaWztVfVIRAtPxtMLDI5bPPuG/hrMi
+X-Gm-Gg: AZFdTZd1phGNbKox0MyuNWFTFjrKa5InTbyws6+qfvnpKtlhPVUaj8p9nfh/pYgVm0c
+	X/4DIOoMOVNAuzKy7H8eB547j0BgBm+4exE+JHQW5YqQSjmP+Jw7Y7HFUSXllBP1QYFIqy8m8b+
+	IQ9Gt8ioviiOHvX+Plrj8eqEmSltnpLOwUI44pUDNaWoc277BVGQZtOgjyvc+8od7IHsFKiWPON
+	NQwvVv+0LUy57DCw2UwjZuxS1+34shNgX/Mh4g8EvntAiJD4NpDPlYnV98yL6owR1ktNFBXjM0F
+	ARdlhkGL092gLpPRgKFqDrUQhJgPXeCzg7j75vMArVpiV73tbCJ9HH/UDkkqsJmWj8sg3KxSV4I
+	MOD2pVJqXw9KOE7HdUCycTZoOT/pvEAyOxdQ335fruZAGXJslSvZe7uANZLCo9jBSUfgC364BF9
+	Wi1ln59wsHlx8ZVRIDR8e1FKkT6jZfY1BIqFQvmGj29FDZEUFjA6bfpDQdKYv734XqHdiQCoKnI
+	t38IKMHPpzx+GuhQq5/zIL20reswbL6NfHFyOAMTuyfvqyZtP6SgiHcVOLv0aI2SF3QaEUdUJEz
+	eQ5Cy+85HfeFImtsqJOHDrOp8pTGN4juOA==
+X-Received: by 2002:a17:90b:33c4:b0:3b3:fe38:d8d4 with SMTP id 98e67ed59e1d1-3b9319c79b3mr1291557a91.34.1797324211548;
+        Tue, 15 Dec 2026 00:43:31 -0800 (PST)
 Received: from gigadevice ([218.17.198.186])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b93531975csm2552122a91.15.2026.12.15.00.43.19
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a5970afsm1282313b3a.44.2026.12.15.00.43.28
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 00:43:22 -0800 (PST)
-Date: Tue, 15 Dec 2026 16:43:17 +0800
+        Tue, 15 Dec 2026 00:43:31 -0800 (PST)
+Date: Tue, 15 Dec 2026 16:43:26 +0800
 From: Teng Wu <gigadevice2025@gmail.com>
 To: Miquel Raynal <miquel.raynal@bootlin.com>,
 	Richard Weinberger <richard@nod.at>,
 	Vignesh Raghavendra <vigneshr@ti.com>
 Cc: linux-mtd@lists.infradead.org, linux-kernel@vger.kernel.org,
 	Tudor Ambarus <tudor.ambarus@linaro.org>, teng.wu@gigadevice.com
-Subject: [PATCH 0/3] mtd: spinand: gigadevice: fix GD5F1GM9 continuous read
- support
-Message-ID: <919d62a832ad49a38ebc6bff4fb469e0@gmail.com>
+Subject: [PATCH 1/3] mtd: spinand: gigadevice: fix GD5F1GM9 ECC status
+ handling
+Message-ID: <ayD9riw5oC2iPZoY@gigadevice>
+References: <919d62a832ad49a38ebc6bff4fb469e0@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,75 +101,113 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
+In-Reply-To: <919d62a832ad49a38ebc6bff4fb469e0@gmail.com>
 
-This series follows up on commit 49b925421704 ("mtd: spinand:
-gigadevice: Add continuous read support"). My earlier testing did not
-adequately cover continuous read paths and bitflip injection; while
-re-testing GD5F1GM9UE more thoroughly with the mtd-utils cont-read tools
-(nanddump -C, flash_speed -C, and nandbiterrs -i -c), I found and fixed
-three issues:
+On GD5F1GM9, status register C0h only reflects the ECC status of the
+last page read, while the upper nibble of command 7Ch reports the
+accumulated maximum ECC status across all pages in a continuous read.
+Filtering on C0h first silently misses errors on earlier pages when the
+last page has no bitflips.
 
-- Patch 1 fixes continuous read ECC status reporting by querying 7Ch
-  directly (C0h only reflects the last page) and decoding its 4-bit
-  status code according to datasheet Table 18.
-- Patch 2 adds dedicated Continuous Read Mode 1 (NR=0, CRDC=0) cache
-  read op variants via SPINAND_INFO_OP_VARIANTS_WITH_CONT() so the
-  dummy cycles match the datasheet and eliminate the 2-byte quad read
-  shift.
-- Patch 3 moves the 2-byte devid GD5F1GM9 entries ahead of the 1-byte
-  devid GD5F1GM7 entries so GD5F1GM9 devices are matched properly.
+In addition, the 4-bit value returned by 7Ch is an encoded status
+(ECCS1, ECCS0, ECCSE1, ECCSE0) rather than a raw bitflip count
+(00xx=0, 0100=1..4, 0101..0111=5..7, 11xx=8, 10xx=uncorrectable).
+Treating it as a raw count misreported uncorrectable errors as 8
+corrected bitflips.
 
-The patches are ordered so each intermediate commit remains bisect-safe.
-Sorry for missing these in the initial submission.
+Always query 7Ch in continuous read mode and decode the 4-bit ECC
+status code according to the datasheet.
 
-Hardware test results
-=====================
-Tested on Allwinner T113-S3 (spi-sun6i @ 100 MHz Quad + DMA) with
-GD5F1GM9UE (3.3V, ID C8 91 01) using mtd-utils (cont-read branch).
-(Note: 1.8V GD5F1GM9RE shares the same logic and was not tested on
-hardware.)
+Fixes: 49b925421704 ("mtd: spinand: gigadevice: Add continuous read support")
+Signed-off-by: Teng Wu <gigadevice2025@gmail.com>
+---
+ drivers/mtd/nand/spi/gigadevice.c | 54 ++++++++++++++++++++++++++-----
+ 1 file changed, 46 insertions(+), 8 deletions(-)
 
-1) 256 KiB random data consistency (nanddump vs nanddump -C):
-  ebcd54c00c8062f37a945c93d5a40113f3fa7f61a66384790b20e139314ae44b  in.bin
-  ebcd54c00c8062f37a945c93d5a40113f3fa7f61a66384790b20e139314ae44b  n.bin
-  ebcd54c00c8062f37a945c93d5a40113f3fa7f61a66384790b20e139314ae44b  c.bin
-  (byte-for-byte match)
-
-2) 8 MiB read throughput & IRQ delta (/dev/mtd0, nanddump vs nanddump -C):
-  Normal Read     (8 MiB): 1.42s ->  5.63 MiB/s (DMA IRQs: +4096)
-  Continuous Read (8 MiB): 0.41s -> 19.51 MiB/s (DMA IRQs: +64, +246.3%)
-
-3) flash_speed -C -c 4 /dev/mtd3:
-  eraseblock read speed is 21333 KiB/s
-  page read speed is 5885 KiB/s
-   2 page read speed is  5688 KiB/s
-   4 page read speed is  9142 KiB/s
-   8 page read speed is 13128 KiB/s
-  16 page read speed is 17066 KiB/s
-  32 page read speed is 19692 KiB/s
-  64 page read speed is 21333 KiB/s
-
-4) nandbiterrs -i -c /dev/mtd3 (2-page continuous read bitflip injection):
-  Successfully corrected 0 bit errors per subpage
-  1..4 bit errors/subpage -> Read reported 8 corrected bit errors (2 pages)
-  5..8 bit errors/subpage -> Read reported 10 / 12 / 14 / 16 corrected errors
-  9 bit errors/subpage    -> Failed to recover 1 bitflips (-EBADMSG)
-
-Tool-assisted disclosure
-========================
-GitHub Copilot assisted with datasheet-to-driver analysis, drafting the
-changes in drivers/mtd/nand/spi/gigadevice.c, and test scripting. All
-patches were verified with W=1, scripts/checkpatch.pl --strict, and
-before/after hardware tests on GD5F1GM9UE.
-
-Teng Wu (3):
-  mtd: spinand: gigadevice: fix GD5F1GM9 ECC status handling
-  mtd: spinand: gigadevice: add continuous read op variants for GD5F1GM9
-  mtd: spinand: gigadevice: place GD5F1GM9 entries before GD5F1GM7
-
- drivers/mtd/nand/spi/gigadevice.c | 157 ++++++++++++++++++++++++++----
- 1 file changed, 126 insertions(+), 31 deletions(-)
-
+diff --git a/drivers/mtd/nand/spi/gigadevice.c b/drivers/mtd/nand/spi/gigadevice.c
+index 990f2d271d78..ed0243abac98 100644
+--- a/drivers/mtd/nand/spi/gigadevice.c
++++ b/drivers/mtd/nand/spi/gigadevice.c
+@@ -32,6 +32,12 @@
+ #define GD_ECCSR_LAST_PAGE(eccsr)	FIELD_GET(GENMASK(3, 0), eccsr)
+ #define GD_ECCSR_ACCUMULATED(eccsr)	FIELD_GET(GENMASK(7, 4), eccsr)
+ 
++#define GD_ECCSR_STATUS_MASK		GENMASK(3, 2)
++#define GD_ECCSR_NO_BITFLIPS		0
++#define GD_ECCSR_1_7_BITFLIPS		1
++#define GD_ECCSR_UNCOR_ERROR		2
++#define GD_ECCSR_8_BITFLIPS		3
++
+ struct gigadevice_priv {
+ 	bool continuous_read;
+ };
+@@ -97,12 +103,48 @@ static int gd5fxgm9_get_eccsr(struct spinand_device *spinand, u8 *eccsr)
+ 	return 0;
+ }
+ 
++static int gd5fxgm9_decode_eccsr(u8 eccsr)
++{
++	switch (FIELD_GET(GD_ECCSR_STATUS_MASK, eccsr)) {
++	case GD_ECCSR_NO_BITFLIPS:
++		return 0;
++
++	case GD_ECCSR_1_7_BITFLIPS:
++		/*
++		 * 4..7 bits are flipped (1..4 cannot be distinguished, so
++		 * 0100b reports the maximum of 4).
++		 */
++		return eccsr;
++
++	case GD_ECCSR_8_BITFLIPS:
++		return 8;
++
++	case GD_ECCSR_UNCOR_ERROR:
++		return -EBADMSG;
++
++	default:
++		return -EINVAL;
++	}
++}
++
+ static int gd5fxgm9_ecc_get_status(struct spinand_device *spinand, u8 status)
+ {
+-	struct nand_device *nand = spinand_to_nand(spinand);
+-	u8 eccsr;
++	struct gigadevice_priv *priv = spinand->priv;
+ 	int ret;
+ 
++	/*
++	 * In continuous read mode, status register C0h only reflects the last
++	 * page read. Always query 7Ch to get the accumulated max ECC status
++	 * across all pages read in the continuous transfer.
++	 */
++	if (priv->continuous_read) {
++		ret = gd5fxgm9_get_eccsr(spinand, spinand->scratchbuf);
++		if (ret)
++			return ret;
++
++		return gd5fxgm9_decode_eccsr(*spinand->scratchbuf);
++	}
++
+ 	switch (status & STATUS_ECC_MASK) {
+ 	case STATUS_ECC_NO_BITFLIPS:
+ 		return 0;
+@@ -110,13 +152,9 @@ static int gd5fxgm9_ecc_get_status(struct spinand_device *spinand, u8 status)
+ 	case GD5FXGQ4XA_STATUS_ECC_1_7_BITFLIPS:
+ 		ret = gd5fxgm9_get_eccsr(spinand, spinand->scratchbuf);
+ 		if (ret)
+-			return nanddev_get_ecc_conf(nand)->strength;
+-
+-		eccsr = *spinand->scratchbuf;
+-		if (WARN_ON(!eccsr || eccsr > nanddev_get_ecc_conf(nand)->strength))
+-			return nanddev_get_ecc_conf(nand)->strength;
++			return ret;
+ 
+-		return eccsr;
++		return gd5fxgm9_decode_eccsr(*spinand->scratchbuf);
+ 
+ 	case GD5FXGQ4XA_STATUS_ECC_8_BITFLIPS:
+ 		return 8;
 -- 
 2.34.1
 
