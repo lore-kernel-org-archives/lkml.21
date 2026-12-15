@@ -1,117 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797333653;
-	b=G7Vz8yED752n/jJe7Th7TdrM0ftuhYXAapw3AgTgpfUs2N+WKNtNAlzPVFjP/TTf23vt
-	 yIhwGSJVbYY7pS39jiX295lwvDvGAm4b8OMQpc8teryJ7Msc2PU6vewHdG9WGKPN2KTFR
-	 DQI9M+6r6pZjLayDeArSKWo2wGhIJI0GN/S2m8xst7o02eZV4jtlA81qDy1GDxfbWa/0G
-	 23Pk1G4wbXdXlJjh9BX3AT6USYhoLlgUq2mfawtN4kR0coP8O2bo23e25Z1rdRp7hIvkv
-	 uGjrbELPorxDwjVQH0XYn3u9fHw7V8Ufrem2Lsis58SGYG9dx+nvcfxhMnrsJOrYqvw==
+	t=1797333669;
+	b=pt8tRYjloIoB0WL22wgk8hgSt2zl1cU7rZpzNg1fT5cYXccWT+dI8hXdNMR4SVM8DW1R
+	 o+JqGrTNROjo7qacXzMFzCJs6T/55zBY9j9iWbx5bswRoQQ906nUT8Xm7yW+Lzd/rcUjS
+	 G+PybEL19a7BUkpFZygpfALgA6+mR45gaira+77l0uEMmJQfy4C95Fy4gaCMAYPNPujo8
+	 wiE3PF2BD3MUHpHlNJmjA/z9ZgPip6TggupyqeA2Lbai/BMoCPUBLnbFSviDaDNHg8QkL
+	 veiYzf0c9MENMipzb32LT8OzdYNX6w6a2hMr9aJehdKbigxG6k1tfke3pIDAYTP1W2w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797333653;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=4+RGVEGYwSZXQMEJr5gdorN86uX5mSPK9VzQeP0Gf4c=;
-	b=xyyhxJDYqn8WzXGF3ua8MXLSvOQTOm1rjz+ScBP2z+EcSGgd+jjaWgeqVVdB2k0wj2Tb
-	 M76XA3BkCLGomCcXm09n/09x5IHltGZ/BWZ8oo8h8kPu3dVoB+hwMSXrcI69tI/Tzr6YG
-	 8UQfJivTLqq4H56PUQlL9DV2/0zj005ePunMgijHbBsxXyBxR5MPOt3TY8vXP/bO51NTz
-	 J5L9GRTMSgkXbh24duwOq78YsR4zFxfxhH1inflXOXLT55tbjbzGDQsQ3GeSzJoMSJFG+
-	 4c1aNWo4t0bp/Vno7kvcoUFwk7UFGXODkdHLftl8o2uDXfgvLjHkMi3DIHhxugX+43g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797333669;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:To:Cc:X-Mailer;
+	bh=LdTUcNcmycl2h0wV1F7OLK2QsfL6CQHpOlvBGdmT2yA=;
+	b=dismk/MbhTAd9OMqEJzH2gXOwHl5LRbFnkSwt381xzhZihc0hDELbuxOsUOKoNuQJiZT
+	 SLpIiJVwQbGh3bYYdhif6ghytnVLCT0lh+TtoyTGH5QYY0uL4qUeSADP9+uWu/1HCZ3XL
+	 dCQqpr+qqVJFw7xJI9NNi/qvc/++i46V3by6lljzw48SLiycCBc4IlhYnzh5tqEDBHecK
+	 b9PRpm0aoodWXAjfg3uGiUlkJ5cr5IOShVoIcOlLHp1GY4r/8KMpXk8AxkqD/LCxtOWJk
+	 0iPQ11/uh9laYi73J2c/RyLzvsAcU9CSFGtpY94uHSBH1SA6rhk2cpqHl30PunmpjlA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZw8b1Y6;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ispbBFKs;
+	arc=none smtp.remote-ip=209.85.222.175
+Received: from mail-qk1-f175.google.com (mail-qk1-f175.google.com [209.85.222.175])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AB6E606A31D;
-	Tue, 15 Dec 2026 11:20:53 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DCA3606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:21:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DCA3606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IZw8b1Y6
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE2D71F00936;
-	Tue, 15 Dec 2026 11:20:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797333652;
-	bh=4+RGVEGYwSZXQMEJr5gdorN86uX5mSPK9VzQeP0Gf4c=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=IZw8b1Y6ZpXnQHog1FhxqBGGbjpDWT/iNyjqJLvry1cLIuz5IuJeCwoABad1LeMd1
-	 XskC2SJVPS8rWmddfa7ufJZevtFk9/pLQXDu0wqlNnG/oMhvfbw5OjgHaujcsHeaBd
-	 +ruIm1vr9VCiNSIkL83BTt6+R6CVkgkIM+KpjFAqLxL3OFwqBtIdWZu+JW9UCl2Pf+
-	 9rYcu6hfhmA7CVWeb05gV7RnbaRUrZGYPP4MsTrJLOsoel0mZpnrSvEyq7oiXigqVC
-	 n3Sqy7jC2nI41YiDHPIJa2i9HW9aun5xasBC7y/zzyNLAXL9Xu9Agkk06so5R3AhoV
-	 yj0yZTwQIECFg==
-Date: Tue, 15 Dec 2026 11:20:37 +0000
-From: Lee Jones <lee@kernel.org>
-To: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
-Cc: Jassi Brar <jassisinghbrar@gmail.com>,
-	Michal Simek <michal.simek@amd.com>,
-	Saeed Nowshadi <saeed.nowshadi@amd.com>,
-	Tanmay Shah <tanmay.shah@amd.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
-	Anup Patel <apatel@ventanamicro.com>,
-	Conor Dooley <conor.dooley@microchip.com>,
-	Caleb James DeLisle <cjd@cjdns.fr>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Maxime Coquelin <mcoquelin.stm32@gmail.com>,
-	Alexandre Torgue <alexandre.torgue@foss.st.com>,
-	Herve Codina <herve.codina@bootlin.com>,
-	Chris Packham <chris.packham@alliedtelesis.co.nz>,
-	Markus Stockhausen <markus.stockhausen@gmx.de>,
-	Sander Vanheule <sander@svanheule.net>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Sudeep Holla <sudeep.holla@kernel.org>,
-	Ulf Hansson <ulfh@kernel.org>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Christian Loehle <christian.loehle@arm.com>,
-	Anup Patel <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
-	Suzuki K Poulose <suzuki.poulose@arm.com>,
-	Mike Leach <mike.leach@arm.com>,
-	James Clark <james.clark@linaro.org>, Leo Yan <leo.yan@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Yeoreum Yun <yeoreum.yun@arm.com>, Radu Rendec <radu@rendec.net>,
-	=?iso-8859-1?Q?Bj=F6rn_T=F6pel?= <bjorn@rivosinc.com>,
-	Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Lukasz Luba <lukasz.luba@arm.com>,
-	Jens Wiklander <jenswi@kernel.org>,
-	Sumit Garg <sumit.garg@kernel.org>,
-	Andrew Morton <akpm@linux-foundation.org>,
-	Zqiang <qiang.zhang@windriver.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>, Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	Guo Ren <guoren@kernel.org>, Mao Han <han_mao@c-sky.com>,
-	Mete Durlu <meted@linux.ibm.com>,
-	Heiko Carstens <hca@linux.ibm.com>,
-	Vasily Gorbik <gor@linux.ibm.com>,
-	Alexander Gordeev <agordeev@linux.ibm.com>,
-	Christian Borntraeger <borntraeger@linux.ibm.com>,
-	Sven Schnelle <svens@linux.ibm.com>, linux-kernel@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	Palmer Dabbelt <palmer@rivosinc.com>,
-	linux-riscv@lists.infradead.org, linux-mips@vger.kernel.org,
-	linux-stm32@st-md-mailman.stormreply.com,
-	linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
-	coresight@lists.linaro.org, linux-leds@vger.kernel.org,
-	op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
-	linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
-	Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
-	Saurabh Sengar <ssengar@linux.microsoft.com>,
-	Thara Gopinath <tgopinath@linux.microsoft.com>
-Subject: Re: [PATCH v2 10/15] leds/trigger/cpu, hotplug: Update name &
- callbacks to match their hotplug states
-Message-ID: <20261215112037.GX4353@kernel.org>
-References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
- <20261208-fix-cpuhp-state-names-v2-10-c358f263e6de@csail.mit.edu>
- <20261208100152.GS12361@kernel.org>
- <ayEcw7JiXovulerM@csail.mit.edu>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ispbBFKs
+Received: by mail-qk1-f175.google.com with SMTP id af79cd13be357-94b0803169eso73354085a.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 03:21:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797333667; x=1797938467; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=LdTUcNcmycl2h0wV1F7OLK2QsfL6CQHpOlvBGdmT2yA=;
+        b=ispbBFKsjrDw91XA7NM9Nlj8zwl/NERwWSwoRfDRN3oAtD9YuDpg4gcLZL3unbVSFX
+         pOwYIJY89H8jguCS1IDCMofHdopsNZIVGnWxnvXvGzMWqLhyc9BU5wZFg+xML3IimDBA
+         EAzZn3HUvw8lDX1qMwecRxFDoI8vrv1VODXueSsdGXe+F3wtgqpuWyNEnct28QplAoep
+         e78TGk3yFG1ZB2iENVE+edQOaEb/BoEBwF0e/o0oFENDXtoVbFfVH/O6danZ8p8PKqNE
+         8YbUaN0AMYFyzgNMXZexDO96Gf/2Z8hIzS+c879VGHjX1l1RxknGZeuRbJjrzAw3CDqQ
+         WLxQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797333667; x=1797938467;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=LdTUcNcmycl2h0wV1F7OLK2QsfL6CQHpOlvBGdmT2yA=;
+        b=uhHBo6onwlxo/8Xk8iSEN36lLXdHQGHzcXx0ZIFOjQMi/empNdCkX5pj62HyQDkb2V
+         vBIVcCCkFVIP6K75KCUP3+iWcsBYpc1dJrrCn/BwQH4mx1RaWG++n5LX2bX5bRiBoQiz
+         fJS0U+5Ad0/ncWJQ5CHLgoob49P7/e2Qn3txP95tZYwlhhd6x9yUbsPLrhYl+yoU3l80
+         +efTzcpSZMdCWSJatmKOP38odXkqiozpSulCmICHuqjZIw9OEzSPL+whGp3L3IUgNMUN
+         hpaOzU9EndmjmF3LwmKytt2YshfqHfy4N0bBGpBqozz4KC6cdY3Pzep1xa7lfBcoYtvR
+         BoeQ==
+X-Gm-Message-State: AB4q+uG43r9LVTQiaB6+jikj5CmhYguY7VDQafIri04Et59aXSMmo7q1
+	lvfYcwILAOonisPMF65yN2KE8dWTCwFURaTZR3bRzVKcZMAsZxXcVUxB
+X-Gm-Gg: AZFdTZdfKuugbBwCCh+ufyO9qQQkYo3S48vwt1xKNdG9KEE1jNCK8kua4589RwQx4Qn
+	QY2aaNUHYMqIT9tp/V7gmZspMkM1Vww9bg26+1Rbh6cS4EQlLAw9MFBVaOSPIPik7srSnDEQmDT
+	3svLq+EQXTrU+89H+yDToz8t55Er38DOwilVWSdkeBnSwprQZ7MPSte9DbWBxbM1YSUURgKlVlQ
+	TNlq/mR+dpPSl7EvLhZdZshRd7Ii+stpvSshZGcoIoYOR9J9bvxtUvtq/5KT1E3BXyAWn6l+Dxh
+	eyb6px7Si1n6BW5JV8LYyxlGD6a3q7pqVvygaOIIAzLQPnaj8UvbLLyAZRST9jyV05uimkjDjNr
+	X9Yi57h/aqCAJVc0lYQXKnyBZm2keOKoAVNkJu7PuNpJfUwEVtD+xB0uO3QeO6uZ0xh90qjxcwB
+	+XvfpknrReSE0KXV3DHKJP41VJHkZ0LIf4UX+ZPBp5/CpN6scmtJfpPlrlp84hQd4TYhiqt/zz2
+	t1yZNgmwIoqBCwuGNwR65r8WYIcz8einLGNZOZH8nu77uEEiJMzDR9RznTRxBMA1S1RkTEJwcOW
+	T9iNuGhRV7yqW8VuNG+x2JrH76uU5L6OMVkk3JibHpuydoGt
+X-Received: by 2002:a05:620a:7004:b0:949:bed0:b895 with SMTP id af79cd13be357-94b003a7b97mr1730387085a.72.1797333667164;
+        Tue, 15 Dec 2026 03:21:07 -0800 (PST)
+Received: from localhost ([2a03:2880:30ff:42::])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94cb2ef9a9bsm93823185a.18.2026.12.15.03.21.06
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 03:21:06 -0800 (PST)
+From: Daniel Zahka <daniel.zahka@gmail.com>
+Subject: [PATCH net-next v2 0/4] eth: mpnic: default RSS context
+Date: Tue, 15 Dec 2026 03:20:59 -0800
+Message-Id: <20261215-mpnic-rss-v2-0-3cf8fa0481f4@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -121,34 +90,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayEcw7JiXovulerM@csail.mit.edu>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAJsiIWsC/02NQQqDMBBFryKz7pQkorFdeY/iIo2jDjRREgkW8
+ e4NWXX5eJ/3T4gUmCI8qxMCJY68+gzqVoFdjJ8JecwMSqhWSiXQbZ4thhiRhO20rhsjuhHyfgs
+ 08VFaL/C0o6djhyGbheO+hm85SbL40lPi8ddLEgXqdmrexmhZK93PzvDnblcHw3VdP+poLqGsA
+ AAA
+To: Alexander Duyck <alexanderduyck@fb.com>, 
+ Jakub Kicinski <kuba@kernel.org>, kernel-team@meta.com, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
+ "David S. Miller" <davem@davemloft.net>, Paolo Abeni <pabeni@redhat.com>, 
+ Alexei Starovoitov <ast@kernel.org>, Daniel Borkmann <daniel@iogearbox.net>, 
+ Jesper Dangaard Brouer <hawk@kernel.org>, 
+ John Fastabend <john.fastabend@gmail.com>, 
+ Stanislav Fomichev <sdf@fomichev.me>, 
+ Dimitri Daskalakis <dimitri.daskalakis1@gmail.com>, 
+ Mohsin Bashir <mohsin.bashr@gmail.com>, Eric Dumazet <edumazet@kernel.org>
+Cc: linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+ bpf@vger.kernel.org, Dimitri Daskalakis <daskald@meta.com>, 
+ Mohsin Bashir <hmohsin@meta.com>
+X-Mailer: b4 0.13.0
 
-On Tue, 15 Dec 2026, Srivatsa S. Bhat wrote:
+This series hashes received frames over the active Rx queues with a
+default RSS context. Until now the device delivered everything to Rx
+queue 0.
 
-> Hi Lee,
-> 
-> On Tue, Dec 08, 2026 at 10:01:52AM +0000, Lee Jones wrote:
-> > I'm not against the patch necessarily, but all of your subject lines are
-> > whack!  Please use Git and align with the subsystems that you're
-> > submitting to:
-> > 
-> > `git log --oneline -- <subsystem>`
-> > 
-> 
-> Thank you for the review! Even Sashiko suggested using a subject prefix like
-> this for this particular patch: "leds: trigger: ledtrig-cpu:". I'll make that
-> change in the next version.
-> 
-> (However, git log for this particular file does show at least 3 other upstream
-> commits which used the same prefix that I used originally (leds/trigger/cpu),
-> but I guess they were probably the odd ones out rather than representations of
-> the accepted convention for this subsystem).
+The RSS parameters for a received frame are computed by the device's Rx
+action metadata pipeline. A baseline set of actions is applied to all
+frames, and then select actions can be overwritten as a result of TCAM
+or table lookups with configurable priority. The device can store 64
+426b RSS keys, and a flat 2^14 entry indirection table. The action setup
+used to implement default RSS is to have key id 0, and indir offset 0
+and current size be applied to the default action set. Then the mask of
+hash fields is selected by a higher priority table lookup keyed by the
+packet type.
 
-Those are probably old.
+The raw 32b hash and 4b packet type are included in Rx completion
+fields, which are used to set skb hash fields if NETIF_F_RXHASH is
+active.
 
-Use <subsystem> instead of <file>.
+Lastly, ethtool support for configuring the default RSS key, indirection
+table, and per flow hash fields is provided.
 
+Signed-off-by: Daniel Zahka <daniel.zahka@gmail.com>
+---
+Changes in v2:
+- eth: mpnic: report per-skb Rx hashes
+  - report PKT_HASH_TYPE_L4 when the hash fields are a superset of the
+    4-tuple, e.g. with the flow label added
+- Link to v1: https://lore.kernel.org/r/20261209-mpnic-rss-v1-0-76f5baa71327@gmail.com
+
+---
+Daniel Zahka (1):
+      eth: mpnic: support configuring the RSS key and indirection table
+
+Dimitri Daskalakis (3):
+      eth: mpnic: hash received frames over the Rx queues
+      eth: mpnic: report per-skb Rx hashes
+      eth: mpnic: support configuring the RSS hash fields
+
+ drivers/net/ethernet/meta/mpnic/Makefile        |   1 +
+ drivers/net/ethernet/meta/mpnic/mpnic_csr.h     | 102 +++++++++++++++
+ drivers/net/ethernet/meta/mpnic/mpnic_ethtool.c | 167 ++++++++++++++++++++++++
+ drivers/net/ethernet/meta/mpnic/mpnic_init.c    |   7 +
+ drivers/net/ethernet/meta/mpnic/mpnic_netdev.c  |   6 +
+ drivers/net/ethernet/meta/mpnic/mpnic_netdev.h  |  10 ++
+ drivers/net/ethernet/meta/mpnic/mpnic_rpc.c     | 147 +++++++++++++++++++++
+ drivers/net/ethernet/meta/mpnic/mpnic_rpc.h     |  16 +++
+ drivers/net/ethernet/meta/mpnic/mpnic_txrx.c    |  16 +++
+ 9 files changed, 472 insertions(+)
+---
+base-commit: 8bfefbc8a65696fc8ce2beb5b981bc3bfb298a7b
+change-id: 20261120-mpnic-rss-e0c87735a08d
+
+Best regards,
 -- 
-Lee Jones
+Daniel Zahka <daniel.zahka@gmail.com>
+
