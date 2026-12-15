@@ -1,65 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.132.180.163
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.1
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797352279;
-	b=k/aeZYxL1VwcEFgbQalySbyEnKv4M1zbu6qiepqZ+YNLRWmtYanmYmspiKB1cVjztjGm
-	 3HNUP7ujAPzArZGLAO+hFfIlDieuBEE/5zHd97Jnj3zayfN++O1lhvC6alSbeRAGqMGP6
-	 fNG9+9ygNTzbKm+a6NJa7QtbfkEO+PLDPy6Q0/gNL/G7ZmO0XIO3gwZXOsIeCztRp9QsS
-	 MdvFpkobny0ZtOOxzdbW7OIdD33AEXhQOE/pMxZmGoRDt2pRmcry9kiCubSoOtJmg8XR9
-	 ecFm3RdssR8/5xBx4mZXrgA+iruMbKGzwsYLwCfpN9GgZwlt37WXNb+HH+Os7NXhbQQ==
+	t=1797352282;
+	b=kImunEl0u8GbDLDXmPoI9a84GFHg4DKycs8D+gi7NQQBTGdBvg+S3Lzw9/Rnyh2c/ftR
+	 GVjbY0c0j/JCbD6ubQnQ14qXPHXXmA1hfYFPBGSgGNn9PkZnQAUYAHX8f6fD95cR2WKpR
+	 4xrv1B5I+37HitSCAWKFNVZH1ZQawt2J5wXstyqtIRYyqqf+cSsJuWOqqJG/+q5qA9fZn
+	 uDMykXAjULgl2w2SuBlGeLEfPeI4VjuQ0q6U34T2RmLMBOXaKavUv1Sf9jDFayfcV1AUU
+	 KWyr0s/xM32XyifphNrOiXjdpQUPptcK7eSzXMOuitIqVs1Ri/wjonHROz/T4f/AKiQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797352279;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info;
-	bh=qmeoKyCgAuHZuuREyxaYf/ZIn7xPJ60SuKhCgmWD6Vo=;
-	b=V0FMu/7bmabTE9VCAYB35K+jjkWCGzQo3dw8sbsUBBzR+jchiP4/i3jIziE4A/crpjdi
-	 TMTCkmnxylB+nanG+JzZKf2s78zIXM8UrAyrKr/WFi6458Ro7NBWiySQzsURFU+QmgMkt
-	 /KM60pmGXoPPunumlxTCCdgY4uAlnBPYnPSrPC/wXNpZPHpPyHhnNSndxacfb465Dvqcl
-	 vcV8qyktGbiBvbZx/BEgHagRNiJ54TMRcZODqnxDJ2vDfwdyaI5nKpqKcjjbqQnka0OWH
-	 J4J7hjvl0BzomGtK0wccX+X0oFucpoVB6l1ZAUk1FNqrxsMEP+EqqjNkqjPhGquhjeQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797352282;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 References:Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=3ndGX8KcOvVC/th5IpZ+y8OPFhcmTLz8cJ2YjaKrHB0=;
+	b=qRNqmgWRy2tzkx3eP4suJ89o2iU3IukiCJMKYm6jXeG0B/UN4TXfB98rOHE79zGK3TRB
+	 5FA6DZHNDciH7CgRqwaCgbXxx57MtQr6KDAyqwZaiwVABd9fM+/4MuXXtdTVvZZySPpuI
+	 o1RnMY4abDmTM59E9QbJyhnC4cp6cVVhyPno0PdH0CNICZmSS8NJ7WxZQZt5YionX2uJv
+	 MMxlJKmnofZs+Xpc59kvkZltTuK94A4r1z+dbGja8PQFnAPpZrjDXL9lbmVHa/LnmgvPy
+	 eD9KNpYU+StmFtaPd/XU5wcCvmB43i+UdQ5H2bkvZUlHKzm2DpGuSfFuOEPY0WVOjcA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=imgtec.com;
-	spf=pass smtp.mailfrom=imgtec.com;
-	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=wjxbXoiO;
-	arc=none smtp.remote-ip=185.132.180.163
-Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com [185.132.180.163])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ljh8S2b2;
+	arc=none smtp.remote-ip=95.215.58.1
+Received: from mta1.migadu.com (out-1.mta1.migadu.com [95.215.58.1])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1C199606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:31:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1C199606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B660606A322
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:31:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B660606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=wjxbXoiO
-Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
-	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BF7j9mF266977;
-	Tue, 15 Dec 2026 16:30:59 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
-	:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=dk201812; bh=qmeoKyCgAuHZuuREyxaYf/Z
-	In7xPJ60SuKhCgmWD6Vo=; b=wjxbXoiOXHm01t2sPmRNXhk1HBE0/JRz3hz5ciy
-	3jnFn7Mz65J7Rk23TvTqqpN88gtxwXJF5pBAOWZeHniKYqDRjYpJRhPIgTotU3N6
-	iCvUBA+xWL0AJVOqasaxDLOYg8SJgspwwoPlh/opXLUF3CTcET6tvNdGT438Ef+7
-	G89+LOYpotOg619gHatv7SlyAQHRCXxXDJd0u3g+h77Y427nAyqkvg4J4m2Mqwii
-	FFX5MyjHVFQjxAFnJPeIcSJi09d5EP3k/SkdNkEU8GcVFxB4wrNhsE4g8UeQIydc
-	NNCm11ehF0xjSvN0toGUydZlBEP1H1z+F7oWa4t39xfd/Ew==
-Received: from hhmail02.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
-	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jgy80aueb-1
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
-	Tue, 15 Dec 2026 16:30:59 +0000 (GMT)
-Received: from NP-A-BELLE.kl.imgtec.org (172.25.5.34) by
- HHMAIL02.hh.imgtec.org (10.100.10.20) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Tue, 15 Dec 2026 16:30:57 +0000
-From: Alessio Belle <alessio.belle@imgtec.com>
-Date: Tue, 15 Dec 2026 16:30:33 +0000
-Subject: [PATCH] drm/imagination: Clarify expectations of experimental
- support
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ljh8S2b2
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=jLR1pwF1iSMr4UivKh6nYbWAYoyV8HrsFG7yZ0AXVbo=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797352279; v=1; x=1797957079;
+ b=ljh8S2b25RZOApNDBZ0nQhG4Gm7B0GqhnfyVmUnGTYiNF4affIDweugYbl7vByCSVUkBkdYk
+ LJpQUR0HRkuqf+xu/1TKnJeA9sqbDugNglidT+ZET2RZ/yCScLA/pkv5UbK5IalSEAphnxYxlgt
+ 1i1+fOlYTy/rBbr9ikeaWNME=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id e17b357ba772c721;
+	Tue, 15 Dec 2026 16:31:19 +0000
+X-Mizu-Trace-ID: e17b357ba772c721
+X-Migadu-Flow: FLOW_OUT
+Date: Tue, 15 Dec 2026 16:31:18 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
+ Ulf Hansson <ulf.hansson@oss.qualcomm.com>,
+ Oleksij Rempel <o.rempel@pengutronix.de>, Sebastian Reichel <sre@kernel.org>
+CC: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, akpm@linux-foundation.org,
+ Faruque Ansari <faruque.ansari@oss.qualcomm.com>,
+ Benson Leung <bleung@chromium.org>, Tzung-Bi Shih <tzungbi@kernel.org>,
+ Guenter Roeck <groeck@chromium.org>, Liam Girdwood <lgirdwood@gmail.com>,
+ Mark Brown <broonie@kernel.org>, Matti Vaittinen <mazziesaccount@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>,
+ Pengutronix Kernel Team <kernel@pengutronix.de>,
+ Sebastian Reichel <sebastian.reichel@collabora.com>,
+ linux-arm-msm@vger.kernel.org, linux-pm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, chrome-platform@lists.linux.dev,
+ avaneesh.dwivedi@oss.qualcomm.com,
+ Umang Chheda <umang.chheda@oss.qualcomm.com>, Ulf Hansson <ulfh@kernel.org>,
+ kernel test robot <lkp@intel.com>, Francesco Valla <francesco@valla.it>
+Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_v17_0/6=5D_power?=
+ =?US-ASCII?Q?=3A_reset=3A_Introduce_the_Pow?=
+ =?US-ASCII?Q?er_State_Change_Reasons_Recording_=28PSCRR=29_framework?=
+In-Reply-To: <518537f4-7b54-46b3-8368-dd01dd67e2ce@oss.qualcomm.com>
+References: <20261019-pscrr-framework-v17-0-69ea6cdf4731@oss.qualcomm.com> <85e8effa-dc1d-441e-a721-e4078388c9ef@oss.qualcomm.com> <A12AE726-6439-438B-B9E8-721179C47710@mainlining.org> <ax-ygsVKYVAGFGU-@pengutronix.de> <CAPx+jO_D+RwSHBFpKGYqzctLQa7nDktZ5ecWG8c1qv_ucFZSpw@mail.gmail.com> <518537f4-7b54-46b3-8368-dd01dd67e2ce@oss.qualcomm.com>
+Message-ID: <A776F6A6-30CA-48C3-A156-75C7D89EE810@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,92 +82,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261215-exp-hw-support-doc-update-v1-1-3a0543cad5f7@imgtec.com>
-X-B4-Tracking: v=1; b=H4sIAChrIWsC/yXMPQ7CMAxA4atUnrFEojb8XAUxhMRQMzRWnEClq
- ndvCuM3vLeAUmZSuHYLZPqwcpoazKGDMPrpRcixGezROmPNgDQLjl/UKpJywZgCVom+EJ6j870
- bwunSW2i9ZHry/Hvf7n9rfbwplH0I67oBByUJCX0AAAA=
-X-Change-ID: 20261215-exp-hw-support-doc-update-8d6a465c7942
-To: Luigi Santivetti <luigi.santivetti@imgtec.com>,
-        Maarten Lankhorst
-	<maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-CC: <imagination@lists.freedesktop.org>, <dri-devel@lists.freedesktop.org>,
-        <linux-kernel@vger.kernel.org>,
-        Alessio Belle <alessio.belle@imgtec.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1840;
- i=alessio.belle@imgtec.com; s=20260628; h=from:subject:message-id;
- bh=wBv8R1dRtQcSACWnw8+E1HFvOE2L+YePlJvWlqGU7hc=;
- b=owGbwMvMwCUm4nVW5aiD4lnG02pJDNmK2Y7sL57NkZy8N3R2RfHH5fsfv0jMf+4/v+LqucDsl
- RNDfq5Y21HKwiDGxSArpsjyYd/G/7Z6H2qlGLZfhJnDygQyhIGLUwAmIr2U4X+ekwjDfz/2Q25n
- epztmPnYpnpHFN62+yXJNr+gXPUj4zZGhm2e2cwsS37r/DPb7l+y9ze71vKdnVsWLz3OqiS7NOW
- uAAMA
-X-Developer-Key: i=alessio.belle@imgtec.com; a=openpgp;
- fpr=F0BEB1FF3D2EF07D1A00B7D1144ACD24C54021CD
-X-Authority-Analysis: v=2.4 cv=UfLE26SN c=1 sm=1 tr=0 ts=6b216b43 cx=c_pps
- a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
- a=N6VODb3arUUA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
- a=r_1tXGB3AAAA:8 a=xt8kF_hdWRnP0w8MlboA:9 a=QEXdDO2ut3YA:10
- a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-GUID: reGtgG7khpa9Bn2dvGWHFoqQk_IM84uJ
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2NSBTYWx0ZWRfX0zT/HowRCrKv
- g+u5yF0tC0GgoOLUvu0cijofiAUNLFQbaZEL/6R+dhJr8e0BL3UOCjHhJgSOEh17rwRaJ0nQu5i
- BQlWaMpqEVAJc10gysbBg/nsJEwnbEXtBrALDf5fINMdlLlp6FN5LMx+2II6Se7Wrjf+sEvVqDO
- kS+hHAism+r7vkcBYdrPm0jXFQnMmGXUlYCvASXpWQR5H+V7BExQtCgHiJlK6L2NvVLmQFxLQ4+
- IGlFtN6xaJ6zBNnJIV95l0A8WBkqACAgEmqG71n0aCLBGtXkIxhIn8XA1VH8Vw3aesT5TNFX635
- Oh4kcxTvkS1HnRWMCjrOL3Zqi+fbhnpafGWHMA3zz1EIqKxRfe+aAOBW7eg9qxnaX6vs2YhC7V+
- pBifqA/Z/u4CxczW1kHopxHRqGYg2reMZeYHFHLcnHj8nXzL9pISfqkBKRXe2hGz9BkmwmFabXm
- r5C2hLomv4V4a3HYwLg==
-X-Proofpoint-ORIG-GUID: reGtgG7khpa9Bn2dvGWHFoqQk_IM84uJ
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2NSBTYWx0ZWRfXxYtB63AgJNGK
- fAZt1bw1xzSfCwK8KdQ9P9iO3E/H/iDr3K/PczYC3/i3oK1QmtHP+/XVZP7kh+UbDAMI5sQqwd2
- Rt71LkoqYrhozfb2sC9/4a8m+Q8rXJI=
+Content-Type: text/plain;
+ charset=utf-8
+Content-Transfer-Encoding: 8bit
 
-Cores marked as experimental are those known to be somewhat working
-beyond booting the firmware, but are missing the level of testing
-required to confirm that UAPI, driver and firmware won't need any
-further updates to fully support them.
+On 15 December 2026 15:55:31 GMT, Daniel Lezcano
+<daniel.lezcano@oss.qualcomm.com> wrote:
+>
+>
+>Le 15/12/2026 à 16:24, Ulf Hansson a écrit :
+>> On Mon, Dec 14, 2026 at 10:10 AM Oleksij Rempel
+><o.rempel@pengutronix.de> wrote:
+>>> 
+>>> Hi Greg, Andrew,
+>>> 
+>>> On Thu, Nov 05, 2026 at 06:25:29PM +0000, Bradley Morgan wrote:
+>>>> On 5 November 2026 18:22:07 GMT, Faruque Ansari
+>>>> <faruque.ansari@oss.qualcomm.com> wrote:
+>>>>> Hi everyone,
+>>>>> 
+>>>>> I believe I took into account all the comments and got the different
+>>>>> reviewed-by tags from the different maintainers for the changes
+>touching
+>>>>> the files out of the scope of the 'reset' area. Is it possible to
+>consider
+>>>>> this series for merging ?
+>>>> 
+>>>> This series looks sane enough to me. I recommend this for merging too.
+>>>> 
+>>>> Let's give akpm a try because he does loads of merging.
+>>> 
+>>> could you please merge the PSCRR series through your tree? I wrote it
+>>> originally and asked Faruque to take it over, so neither of us has a
+>>> tree for it.
+>>> 
+>>> The series spans several trees, which is why it has not landed in one.
+>> 
+>> I was expecting this to be routed via Sebastian's tree, any reasons
+>> for not doing that?
+>
+>The series is posted since Oct 19th, Sebastian is unresponsive to the
+>different pings from Nov 2nd and Nov 5th. He must be very busy.
+>
+>Bradley suggested to ask Andrew to pick the series as the changes touch
+>different subsystems.
 
-Signed-off-by: Alessio Belle <alessio.belle@imgtec.com>
----
- drivers/gpu/drm/imagination/pvr_device.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
+yeah, but he's seemingly busy too.. hmm..
 
-diff --git a/drivers/gpu/drm/imagination/pvr_device.c b/drivers/gpu/drm/imagination/pvr_device.c
-index 992509d95d28..7a6cdad4ea6b 100644
---- a/drivers/gpu/drm/imagination/pvr_device.c
-+++ b/drivers/gpu/drm/imagination/pvr_device.c
-@@ -518,7 +518,9 @@ MODULE_PARM_DESC(exp_hw_support, "Bypass runtime checks for fully supported GPU
-  * version of the driver.
-  *
-  * @PVR_GPU_UNKNOWN: Cores that are unknown to the driver. These may not even exist.
-- * @PVR_GPU_EXPERIMENTAL: Cores that have experimental support.
-+ * @PVR_GPU_EXPERIMENTAL: Cores that have experimental support. This type of support
-+ *                        comes with no guarantees: it may be broken, require UAPI,
-+ *                        driver and/or firmware updates, and may be removed.
-  * @PVR_GPU_SUPPORTED: Cores that are supported and maintained.
-  */
- enum pvr_gpu_support_level {
-@@ -560,7 +562,7 @@ pvr_check_gpu_supported(struct pvr_device *pvr_dev,
- 			return -ENODEV;
- 		}
- 
--		drm_warn(drm_dev, "Running on unsupported hardware; you may encounter bugs!");
-+		drm_warn(drm_dev, "Running on hardware with experimental support; you may encounter bugs!");
- 		break;
- 
- 	/* NOTE: This code path may indicate misbehaving hardware. */
+>
+>
 
----
-base-commit: a7ab3246e5632c92a100e7582d08b1b86ba4205d
-change-id: 20261215-exp-hw-support-doc-update-8d6a465c7942
-
-Best regards,
---  
-Alessio Belle <alessio.belle@imgtec.com>
-
+--- Thanks!
