@@ -1,60 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342117;
-	b=Owba+pujuB0Ni8URiamKvvVJIVXC50F+k8eCnoKHOu/GcU0iRJxLfp1EaEICamu8Zho8
-	 XTzTqFvGnHjK6RszmNTHXiJFvKYlcH0Bq0+vpJaTnnER3wVsP35FUxAU81s4MlI5PlrN2
-	 pERiXK8kzu25qYcEcFVVCbxXxucDiYkrMP3u8u6gIFz/6MWgkM3674FB5zbhRMzug4aBr
-	 ghfREngF/M52VviG5ITQp+bcmbm6N7I3NC5GLMcFxEljdnpkHlwxvPpSkTSHTFGn3mzMe
-	 hypVEDF36X9p/I5Dyl1+eGVcXrJmFS8SQ8IUzfGXib+CwPw8VsyB813RcwP0Q4lX9pQ==
+	t=1797342123;
+	b=I+erZjfb1aQzuXSLZKEtf/QYKcM3hkXqUvucW4oXU8nODVXh+JKXjohw9386/V00v7P7
+	 j4rgxVcQ/dv0uZTnzEh5Kf+PZu0iFIjtA8ReQAYGzJERLTDebI8iqTx71mBTapvO8lUB+
+	 vMObWOXCzSf8YrwUWvtyLIjtaQIhEbTUls/FelzKk4d9/h+2OJuDnqwdie0osXCbKOWTo
+	 2jasttMkuTAQuT3O+Nl1Eyzbotq0/1wgAhn5e7fSpmcAhmDe6BQj0CIDczRXPEc65VGic
+	 NogjebA8eSh2ef+7SK6ne5iWEcJJbrVu+djlHFNHUORsKRxlIp0WpyF93v50Xve+IJg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342117;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=OAzzWF/1usjQ84J42uMbnmEmycp1cZ87SRQrs4jt2xE=;
-	b=oakIFXt3Wv+N4Z4/cnVfV0WcOUjBiKQvK2Y0PeADMzyHOXyaO/Ue4z6b26RetoYkb2xa
-	 DEY+09AwdZO9mIYU6RdxOq9Q79EJUMcMYNNYvlApQ6bczSOgOCfgMaN/02VDdvmjzyTRt
-	 5EoK+pCG1IEswcCuwTWjZY2mKzDPSUyddaufj1E/6ix+lxGHnzhGb/sXRUIuOmsT4gavt
-	 ytnSwn8wtmMEl8IZtR5MyVHMUgVjWoHOIF14uHQd00J2ulEJowSW6ZRSCA2IdJ1/RyqO5
-	 pUfpbSmqFwI/EhgDdEpy+x4q9S/O7yjPLDtQePJQyHV72QLzLzYiFURjUSFb8CDRfMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342123;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=PKJG5j8fAxDJD6zpPO6jaGDNK7HKBgmi3KWhTS6+3Vo=;
+	b=G0sLbjsGJSlfAdXHtfheJsJMPAZ7O1wNkRs4imQm+KROoY6ANGT+zL1yfPfIrEs+M3DS
+	 kT1ldYDyhJSYyoyBEIzzEV/UYp12kmJ9oqqWzDmzmtR2oRy2PEC4mxHAwZCisg7fr0YKq
+	 4k+ru6ppzkq1FCUyEeYQRqSh8YbnjIY0R9dmMZ6268r0GEDOBkFiZwPfEiGTbeHQ9640Q
+	 8MBjyrTA16ZCBq5/LL8U6TaF1KL+3mcrwgUS/CYi/ZVeqek+i71EFfKb2C7bjl1Oeb9ad
+	 RY8mcla3WXPjYQoKbQdtgomsmpMNthVOi7RJ94trf6Kgis2rfmJRRIUyYjtshsEMr+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItXnWMho;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=E9NfSiOQ;
+	arc=none smtp.remote-ip=209.85.128.54
+Received: from mail-wm1-f54.google.com (mail-wm1-f54.google.com [209.85.128.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF6D8606A31D;
-	Tue, 15 Dec 2026 13:41:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47759606A322
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:42:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 47759606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ItXnWMho
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9BBB91F01564;
-	Tue, 15 Dec 2026 13:41:52 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797342117;
-	bh=OAzzWF/1usjQ84J42uMbnmEmycp1cZ87SRQrs4jt2xE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ItXnWMhoTEFcmXQKml4jsE5TDZUPmtrLSaCBhTczFVeaxNpaeKUF33REyA2w7PW94
-	 Rwi0yLMH/8RNBM6vYh7N90n3G5J4JE/aDroLC26aGB2p+M+POQaajL1cnPvIc+cpWz
-	 WFT4dx+le2o98pHe992VSQWQVD951MEF+oDamybr7ajiNob3FK0JdqDeFh0AalfJ7+
-	 eCZM1cZpPBFhZxkRS8Ul/VCtwCJHEHcwHovRcGRiLbiFSWCKCHCEtzARJmtO5gfuLR
-	 3dadDMht2CITM6YSnPRTnGZzv6UrDrjaFTbapPolNK747ww3I8PSL2n4vmth+qPTRZ
-	 OETK/mq2eVaoA==
-Date: Tue, 15 Dec 2026 13:41:49 +0000
-From: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Peter Zijlstra <peterz@infradead.org>, Jan Kara <jack@suse.cz>, 
-	linux-fsdevel@vger.kernel.org, Josef Bacik <josef@toxicpanda.com>, 
-	Chris Mason <mason@kernel.org>, linux-kernel@vger.kernel.org, Thomas Gleixner <tglx@kernel.org>, 
-	x86@kernel.org, linux-arm-kernel@lists.infradead.org, 
-	linux-riscv@lists.infradead.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
-	David Hildenbrand <david@kernel.org>, Michal Hocko <mhocko@suse.com>, 
-	Alexander Viro <viro@zeniv.linux.org.uk>, bpf@vger.kernel.org, 
-	Linus Torvalds <torvalds@linux-foundation.org>
-Subject: Re: [PATCH RFC 08/10] mm: give mmap_lock the page fault wait type
-Message-ID: <ayE53ie-R8kvX1Sq@gremlin>
-References: <20261214-work-lockdep-nofault-v1-0-0c9180dc78a5@kernel.org>
- <20261214-work-lockdep-nofault-v1-8-0c9180dc78a5@kernel.org>
- <ayE141yVBHzTEt52@gremlin>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=E9NfSiOQ
+Received: by mail-wm1-f54.google.com with SMTP id 5b1f17b1804b1-4bcb9d0f8c0so10478015e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:42:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797342121; x=1797946921; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PKJG5j8fAxDJD6zpPO6jaGDNK7HKBgmi3KWhTS6+3Vo=;
+        b=E9NfSiOQzcFnVma1p9/b+7MDaOinqt737xyVaiuOt8MkI3LcPWFT13aZ9MrAOK3bUT
+         uNu4dx0STqI6P8vhoKyQWJBNzgBuxl6UpD8/7++5N8PbS5gOJY6XbA6VLrq1+oj6LBWQ
+         dbCNarByFicnY302QBZyKONSDI1lArMcs+8sxEZQ+I3dLYZRjJcF3LYLLVg1PK02moNv
+         l5MfjxlfbCS2JHeH+UdBqcmyJy1XlDRoTw7viaqZZ0xciXJ/NIAqsU1XmMAodC9Yw/pN
+         D9dcf3KoNpEeOChp3qe6WCgXosQQiZOI5vt671nL8ZS59sG50rORIcQaLVy9QarGA3R0
+         5lWQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797342121; x=1797946921;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PKJG5j8fAxDJD6zpPO6jaGDNK7HKBgmi3KWhTS6+3Vo=;
+        b=VY+6fD7aezwBg84SMuADi+7KkhTOWwtwc7+wGDTgc27DPxW0N6aFuINUzofHmNGLMx
+         idcTnoCmPrnPgqKilLIHBpxtOq8wBmOSzkhGzPRzLlEUf+GmQjY/x1N4iBo/RLLQtZzH
+         fjV+PLG89VmrYIC2IPDN8fvViHdiVWDGMoUYUnj6JDbVomhoUYpW2nMog1t6l+Pa4R3U
+         l17DxOPqcLIFQACSGzBX1UGasGqEtc3HkCUuls7e+mGICSosAm2j9l897OL+CqaFRG+X
+         ry7HvtwDIuhbYpf4RpvU8ZHo2o2/RWUyUNroYLf6Ucs47d5oDbUzfMAp9EFngu6YvYZC
+         zpSQ==
+X-Forwarded-Encrypted: i=1; AL+hErE2zm1bd25xp7h+EpW+d7zZp5Ju5VPQvofLGGcPYFHCXg5kTdTB5YY+uK5QCA3CR+AO8hk9VkKmktLFznk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE0ww3m3PH0SmFKj8OXx9vbSidihf928mpoXped1YywcjJbr5xN
+	/eneu+Y7tOLrwbaT7InkcVy2KmTpgS9yPNXuZNvhXj1ItsFZKuFBkcIkm0vhpn5mllo=
+X-Gm-Gg: AZFdTZeJoXd45U84UvpEAVjy7lqEsjlTBWOLamV6lF2Ac6rOnFeJFfESrg5aKmOogFP
+	NurL8DP0hkoAUcPts4eZRFSdbrzOX/NwQW6Iih2kPSaDhDJUxZB5fST/plH9VVdiEALXCpjQyZT
+	43DUnyzdHo6bp91DE3b+i4lq1qh8hzlR5BIG/tTPfaM2xuCnG5lRPBI6WfcR5Uh7rlohdZIdx0b
+	+dvNE3yn0wJU/KJi1HRtjAdTq143YgD5n1mkSBU7dybPTMHTTwxuRroJZBAGCDPAcJ7Gvtn/xlz
+	oXDBvQF24i4gJjBdmQIdRrYEmyj8B1M6YGGjmKLDWvt56Oi/45CEE+YvIb9Dgf4HDZJ5jQc/zca
+	uSUzfdV3I0xqw2jg53DnMYDbawVSDcIPzv/QY8MHjbYV3Kcd0iliYKqY9IrkPYe0EPUfyNva91E
+	1/CF1Wj1bgMvLQf4qN9dsi9q3mkgSBThiDHQHGWML5P9/LNOk0TCqcZfI7XYl+9qxUupmmmcV1N
+	8IdwqDLEVA81ocaza5STeqzr9huTyN0FRUZku7Ztq7X8CAXdLOySYNFmH+Y2hLLsstncWKc8Tvm
+	DR7PJhY92/V4dnimkXRqnsnQWbCy/DTu0KXROxhvWEyUwMCfkX6trT7FCcY=
+X-Received: by 2002:a05:600c:81c5:b0:4bd:9136:4190 with SMTP id 5b1f17b1804b1-4bd9136433emr9092345e9.11.1797342120676;
+        Tue, 15 Dec 2026 05:42:00 -0800 (PST)
+Received: from [10.11.12.111] ([79.115.63.240])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897b559fsm71511585e9.13.2026.12.15.05.41.59
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 05:42:00 -0800 (PST)
+Message-ID: <ec68bad8-6c04-41bb-a7e7-b7e3d620248b@linaro.org>
+Date: Tue, 15 Dec 2026 15:41:58 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,73 +92,41 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayE141yVBHzTEt52@gremlin>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v4 2/7] firmware: samsung: acpm: add TMU set_hysteresis op
+To: =?UTF-8?Q?Andr=C3=A9_Draszik?= <andre.draszik@linaro.org>,
+ Krzysztof Kozlowski <krzk@kernel.org>,
+ Peter Griffin <peter.griffin@linaro.org>,
+ Alim Akhtar <alim.akhtar@samsung.com>,
+ Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Alexey Klimov <alexey.klimov@linaro.org>,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>
+Cc: Christian Loehle <christian.loehle@arm.com>,
+ Juan Yescas <jyescas@google.com>, kernel-team@android.com,
+ linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-pm@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
+ <20261215-b4-acpm-tmu-irq-storm-v4-2-46402d9fa4d8@linaro.org>
+Content-Language: en-US
+From: Tudor Ambarus <tudor.ambarus@linaro.org>
+In-Reply-To: <20261215-b4-acpm-tmu-irq-storm-v4-2-46402d9fa4d8@linaro.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 12:54:50PM +0000, Lorenzo Stoakes (ARM) wrote:
-> On Mon, Dec 14, 2026 at 07:38:21PM +0100, Christian Brauner wrote:
-> > might_fault() takes mmap_lock for lockdep and so does everything else
-> > that may fault in user memory, e.g., gup. And whoever waits for
->
-> I think 'takes mmap_lock for lockdep' isn't really quite accurate, and you
-> _really_ have to mention VMA locks here, as it's what most modern systems are
-> using for userland page faults now.
->
-> might_fault() -> __might_fault() does:
->
-> 	if (current->mm)
-> 		might_lock_read(&current->mm->mmap_lock);
->
-> Which all the userland faulting should call ahead of taking _either_ the VMA
-> lock or mmap lock.
 
-Oops, no, wrong :) my fault for not checking, only for the kernel.
 
->
-> And slow GUP fallback for GUP-fast in gup_fast_fallback() does:
->
-> 	if (!(gup_flags & FOLL_FAST_ONLY))
-> 		might_lock_read(&current->mm->mmap_lock);
->
-> So really just needs clarifying that the mmap_lock covers both cases :)
->
-> Actually VMA locks do some lockdep stuff themselves, but the read locks are
-> all trylocks (and the canonical way of ENSURING a VMA read lock is to take
-> an mmap read lock first then drop it after acquiring the VMA lock, and VMA
-> write locks require mmap write lock, so I think the VMA lock-specific
-> lockdep stuff can be left alone here.
+On 12/15/26 2:57 PM, André Draszik wrote:
+> +static int acpm_tmu_set_data(struct acpm_handle *handle,
+> +			     unsigned int acpm_chan_id, u8 type, u8 tz,
+> +			     const u8 *data, size_t len)
 
-OK so the series is about kernel locks, but I think VMA locks remain
-pertinent in that it's both about 'will the lock holder fault' and 'will I
-have to wait for somebody else's fault' and the latter is where they come
-into play.
+nit: const u8 data[8] would match the ops prototypes.
 
-You'll wait if you're a reader waiting for a writer, or a writer waiting
-for a reader.
+Fine by me to go via the thermal tree, but I guess it's
+Krzysztof to decide:
 
-And in this case we're considering only kernel-side so it's:
-
-	| Our lock   | Their lock | Have to wait? |
-	|============|============|===============|
-	| mmap read  | mmap read  | No, mostly*   |
-	| mmap read  | VMA read   | No            |
-	| mmap read  | mmap write | Yes           |
-	| mmap read  | VMA write  | Yes           |
-	| mmap write | VMA read   | No, but yes** |
-	| mmap write | mmap write | Yes           |
-	| mmap write | mmap read  | Yes           |
-	| mmap write | VMA write  | Yes           |
-	|============|============|===============|
-
-* If there's a queued writer the reader will typically have to wait for
-  that.
-
-** But the kernel will then have to acquire a VMA write lock to operate on
-   the VMA which _will_ need to wait.
-
-So I think TL;DR this approach is valid for both from a kernel perspective,
-actually.
-
---
-Cheers, Lorenzo
+Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
