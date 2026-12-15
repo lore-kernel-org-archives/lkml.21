@@ -1,72 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797369981;
-	b=gruay4g1EDdyY/T1ZlzZMubgHiAtQudBnPfxJcc6U3J4d+kXRjyOTWYcqXaEl0qVE0hP
-	 IvrRy2r6t+NnI/7PCDeQtCMBUD+C7OkMB1Uw/UNj6dEUAVisBc6zFPAU+L783zjLlHt0E
-	 NOSAs/I4qljd36mr04wRgvaF6B9JEAwstiVAjL3pEw3rI9ZrHbfpZf+ujedr8Ultw8wHa
-	 cteXEm0AdDIHBWpzaklzAoMm6qkuBCKJ/G+IPG3BZYL4Z/xJvc5o0N4Rt1JHgc+VDTZzT
-	 j2c18zqSH0x4SnvA5YFcs/OmMwp/GXMxNjdF9Q6s6Au7s0n+YIgiUnBVtTtGV4QfFtw==
+	t=1797369987;
+	b=QRimALBwIsGMxqOb9qje/qGsMmtm/8WMiM5j1dCvpZ/JsfST0TQiBnz71Ns4LP8BLTdm
+	 HCKeLbnBkbGWqEDKgGEfOl0y36E8/np1fe1+EpltKkLUNWsblRNyiRSHI87ErGZHJeY5j
+	 bxgR8flniT2XDN2Z5IFQixs8GXkecvzZBezhgZ5KRCcenHgE85zJBVQN91iyfntXWNpYp
+	 dA5Q0ZPx1eGBmLkiaJAiFvd36AKxqfC8ZKeCjhMVW50oKdDlRAkXfKqbU7ylgS5mDJojQ
+	 1spaSBYduhGKAjCimIeuD/YPz6Nvfy8tHk9VSDm0EidrPMvQP8CmCUN1orLAaMOeOvA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797369981;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797369987;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=sm6z9EJBRCgsykuHniBTjaWcd23KtExxrZnyxK4hTlw=;
-	b=0WalIRAFl77vhQOHbtatA5SqbuJofQN8yf+2pttvCy1OE5ITj1+yKBjBAvdFcYftaOCw
-	 KEgpEzyabAuMlzXPM7duAS2whF8DJ1knN/8fBFdv1EY9pcQe8W2Gjfc0VQGv5SmFwFmkl
-	 1ERKqt5TqC7YAefGQKO1GrOdicfBgJezhaEIQRIFRJsSXdyabDHoOJK08aPrIyhCGWV8y
-	 vla3aLYhLf3/e9ATOsc2bcdz8LPjuHXUEe3zGbyEdaUlTX6g6QUE3TkKIp0uoVTcV4bOa
-	 e0DgGe3v/8nYgkfQB/BFZSpfT6m8WXAN4Nobg1lLpsLBavo3Ba9jMrrh6/ezw7SbcGw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=3Mo5djaOkxa1bnW99B1xKFqbOXPW3O8oC31PSKSfnvc=;
+	b=rYzYhDI1SKth3PGa3qgMCTOQW31KTdkmFm0JJaXq7lgooeHMVobJoouzkFJauP5U3xpz
+	 m+oK4JmYBd+ToxinyvekPGwH1MO/lotMMMOBANMUUQyRfyq/r0Pbjr4RTvk5bqe7C9n+b
+	 IjtsuYtr/UvIWktYcTtMpx1jqxg+z9tTYs18mZZgPleIB9GXGgdVSNIzkXtqFUMCL8E2e
+	 WHOkyiGVVTqeDqlXSnhxYqYYuiVmZFeqacD4LlCXXbtYB/3nWVLhUS7zzFd3JfZUFy9tf
+	 LzRp01WARe8f4fMpswQ4vyfECwdrzy37TjvW0VFOdK8rhEyBlRxSeSUWBxLF6ehqPGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--elbadrym.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="lR/+V0Do";
-	arc=none smtp.remote-ip=74.125.82.71
-Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UiCZdJUe;
+	arc=none smtp.remote-ip=74.125.82.198
+Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3224606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:26:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3224606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4BABA606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:26:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4BABA606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--elbadrym.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lR/+V0Do
-Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b6202bd4a2so3035525c88.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:26:20 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UiCZdJUe
+Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38a4824d836so2113467eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:26:27 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797369980; x=1797974780; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=sm6z9EJBRCgsykuHniBTjaWcd23KtExxrZnyxK4hTlw=;
-        b=lR/+V0Do/nevhHBx4eeUJLCgCR1arB9HbyXS+tO/W1JXtz5w554DZt0OLLw6v80FC4
-         Rhz+qHQPHNH5NLel6HCvD96c4+H97fiIJ50jKJ86ekJtAz3yVD04MEVZBg3PRS/R6BjL
-         CVkIfDCVtsRd+iAiQ2/N0S6wucNiEOz1kibMlDcse9H7den42nFFlpnbHdQUKZ0u9KAu
-         BL6kDFaApJzBGWdP4b7vvRdddFQnH4+1A7T/mNynnc0jN0o54usjO8w5ervfoULgYweA
-         8IU2MrV6yVpCsvuMpeMLuccoO0fCZQ+iqxLx5LUsawLiOi7jAnRwQ4pg+9/WwIG/64G8
-         03xQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797369980; x=1797974780;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+        d=google.com; s=20260707; t=1797369986; x=1797974786; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=sm6z9EJBRCgsykuHniBTjaWcd23KtExxrZnyxK4hTlw=;
-        b=BgF9xbmJ4AmCEFkTuBlPmBK15z8JkMCPe8HQQ88oJOLqE6WJNvUG+b1JxDnskm7LnW
-         kJ3733SA0cpC85MQdIkUhR/Hvm+LlPforyeQXueM78HSgYK+Kd/ktggPxYapm/yc8pc7
-         oUG1x65wDeEtQUGNkPy9JYfoGkjGLK/vqnP+eI/Q/e31Yyjv+jdH5gczPz8OuFGSBw0C
-         WbQ4+xrcr3LqjgMuqwI6jNMEaXg+4Cdn+5yrZBufwX88rLgsN4pqvcl/sSBeIXb40oP7
-         rKGDUl2vgtkwAYoh04UU+nnbOqnY+Gmi3XIX1Oq0rKhKCvCc+u1H4cfXPToZsfm4YFAe
-         0j0g==
-X-Forwarded-Encrypted: i=1; AL+hErHgE+igeSp9wNL+clM9ecmYQgLZvyz84hOX8hk0oORaAD0xPWxYJOWfCZQcFsir792vaAZuBw+KFw7tzTQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFGyRSK7M0NGHNEN9VaCFwKbjvwlHD6ZbQ15tsdbAuQQ0fnIwlz
-	J6YzLEaJnpGetHfjBJNg45K7GUQJq1hHhAOM/s2z/bsuyMAWKK8pKSo66N8MYFUWLXBcNq7eYwS
-	XWfhdKUjzzta5zw==
-X-Received: from dyp21.prod.google.com ([2002:a05:693c:65d5:b0:378:1191:3e95])
+        bh=3Mo5djaOkxa1bnW99B1xKFqbOXPW3O8oC31PSKSfnvc=;
+        b=UiCZdJUeUdXnCvRoTUMhpYtbGg3EIxbJ4my/BcOmen90z6XSWFsIBqL2spm4iT/ZYC
+         UMWyMupaR1/I/CutVGiBiOqCJ9Us2LrDldFvFsCxh8FdCgx2oqXsAVnpUWZt2OjngwKx
+         znn60RRCpw/Fp1VO4Qd+4Y6WdqV+RM6hhVLuEwRKdglyfWdXRPOWoZT31FvvSRwFg2ty
+         4rk4rPh5q6kPf3ovy01V+wJacGNSG5ifYupgSTDyXOy0SruZMFjRPgARrcGbY6FMl8KD
+         5gNezaGkjGj62yqHyXKXWxE8oOYiXukKj/GbFKPH/VctM/I4FU8tsE9KAaH+jcx/CMOo
+         cxpw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797369986; x=1797974786;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=3Mo5djaOkxa1bnW99B1xKFqbOXPW3O8oC31PSKSfnvc=;
+        b=jf+vThTSqx7930egNC8jCxyXIKodfst+Vlxf20/vX+QgYkKeCzmVEGB102ClSx00GQ
+         rTmxOZeRF+E39bOoXCJK6B6dy8LR4UwM+elxp1wC8njkSf7Bsx4RmFXjCS3UUj6GddCT
+         DXEGhcv4sHcRBEBeFT6ZebtkSqBmrpRCH1ff1rG1cVhQvlalQhxzvNV9KdJN3c2s6DHk
+         tAE6BpoQtpMTxv7g7xLbSl2qz9sGV3d+jPWli49SDqY2YJ9NQN3R3x1Hel7x78VS4H6u
+         mgI+BW0zehaq4OV99AUttRLNp+mCZx41G5qbwjBfgzWo+VBb/r+idNEr6FfiyvZLuKI4
+         axNw==
+X-Forwarded-Encrypted: i=1; AL+hErF/ODqGQ8mwNGEjIsovKrCWgM8f6kamuCHSC3AueKGMH2OyYh6/WxBciD9h5aDUEM8U3SXgFRPqI+cS28g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHdj7HaTtFIKz3RfbQGtr3hHVbBJh6cDSVSioUTjEe0QZiGiJoF
+	/sQk28ZO3C9k/XilnfQkUFksLQpb0V+kjmak5N4gnEsbXPLVxl5SF9LhOWGzg+YFwxPpuOuiLYj
+	Fi+i8kCTlxlTvIw==
+X-Received: from dybhj29.prod.google.com ([2002:a05:7301:281d:b0:386:b61f:b88e])
  (user=elbadrym job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:7300:3249:b0:385:774:fb23 with SMTP id 5a478bee46e88-38a545dce11mr771624eec.6.1797369979366;
- Tue, 15 Dec 2026 13:26:19 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:16:37 +0000
+ 2002:a05:693c:2201:20b0:376:6530:248f with SMTP id 5a478bee46e88-38a546462d5mr566065eec.24.1797369986086;
+ Tue, 15 Dec 2026 13:26:26 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:16:38 +0000
+In-Reply-To: <1797369397.series_1_spi_aspeed.cover.elbadrym@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,8 +78,10 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 Mime-Version: 1.0
-Message-ID: <1797369397.series_1_spi_aspeed.cover.elbadrym@google.com>
-Subject: [PATCH 0/2] spi: aspeed: Speed up SPI read timing calibration
+References: <1797369397.series_1_spi_aspeed.cover.elbadrym@google.com>
+Message-ID: <1797369397.series_1_spi_aspeed.01.elbadrym@google.com>
+Subject: [PATCH 1/2] spi: aspeed: Iterate HCLK dividers from fastest to
+ slowest during calibration
 From: Mo Elbadry <elbadrym@google.com>
 To: Chin-Ting Kuo <chin-ting_kuo@aspeedtech.com>, =?UTF-8?Q?C=C3=A9dric_Le_Goater?= <clg@kaod.org>, 
 	Mark Brown <broonie@kernel.org>
@@ -88,64 +92,69 @@ Cc: Joel Stanley <joel@jms.id.au>, Andrew Jeffery <andrew@codeconstruct.com.au>,
 	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-This two-patch series reduces the synchronous SPI NOR read-timing
-calibration overhead in spi-aspeed-smc.c during Aspeed BMC boot:
+aspeed_spi_do_calibration() currently sweeps HCLK dividers from slowest
+(HCLK/5) to fastest (HCLK/hdiv_max) and runs data->calibrate() on every
+divider below max_freq without stopping once a valid timing point is
+found. Because each divider overwrites best_freq on success, the
+calibration work performed on slower dividers is discarded whenever a
+faster divider succeeds.
 
-1. Patch 1 reverses the HCLK divider sweep in aspeed_spi_do_calibration()
-   from slowest-to-fastest (HCLK/5..HCLK/hdiv_max) to fastest-to-slowest
-   (HCLK/hdiv_max..HCLK/5) with an immediate break upon the first
-   calibrated divider. This eliminates 1-3 redundant divider sweeps on
-   boards running >= 50 MHz SPI and also prevents a failing faster divider
-   on AST2400/AST2500 from clobbering the timing register of an earlier
-   passing slower divider.
+In addition, on AST2400/AST2500 (aspeed_spi_calibrate()), a subsequent
+failing faster divider leaves its last failed sweep value in the timing
+register after a slower divider already succeeded. On AST2600/AST2700
+platforms where aspeed_spi_ast2600_calibrate() performs a full 2D
+HCLK/DI delay sweep, calibrating every slower divider performs 2x-4x as
+many calibration sweeps (1-3 redundant divider sweeps) during controller
+probe and delays kernel boot unnecessarily.
 
-2. Patch 2 cuts the AST2600/AST2700 2D (hcycle, delay_ns) calibration
-   sweep from up to 10 x 16 KiB AHB MMIO reads at all 102 grid points
-   (up to 15.94 MiB per divider) to a 1 x 16 KiB scan per grid point
-   followed by the full 10 x 16 KiB verification on the chosen midpoint
-   (~1.75 MiB per divider, ~89% reduction per divider and 94.5%-97.3%
-   combined with Patch 1). If the chosen midpoint fails the 10-pass check,
-   its entry (calib_res[hcycle][delay_ns + 1]) is cleared and the next
-   best window is tried; if no 10-pass midpoint succeeds,
-   TIMING_REG_AST2600(chip) is restored to its pre-calibration value.
+Iterate from data->hdiv_max up to 5 (highest to lowest frequency) and
+stop as soon as the highest valid SPI clock passes calibration. If a
+faster divider fails calibration, the loop continues cleanly to the next
+slower divider, preserving fallback behavior.
 
-Testing & disclosure (per Documentation/process/generated-content.rst
-and Documentation/process/coding-assistants.rst):
-- Base commit: 9e74372f2d5d (torvalds/linux post-v7.4-rc7).
-- Cross-compiled cleanly (W=1 KCFLAGS="-Werror") for both ARM64
-  (aarch64-openbmc-linux-gcc 13.2.0) and ARM32
-  (arm-openbmc-linux-gnueabi-gcc 13.2.0) under both CONFIG_PM=y and
-  CONFIG_PM=n, verified with Patch 1/2 alone and Patches 1/2 + 2/2
-  stacked; scripts/checkpatch.pl --strict reports 0 errors, 0 warnings,
-  and 0 checks.
-- Verified calibration invariants (112 x 16 KiB = 1.75 MiB pass count,
-  unstable midpoint retry/fallback preserving valid 5-point windows and
-  rejecting sub-margin 4-point windows, register restore on total failure,
-  and 25 MHz 0-sweep bypass) via standalone host ASan/UBSan tests, and
-  boot-tested backports in QEMU on emulated AST2600 (25 MHz flash) and
-  AST2700 (50 MHz flash, exercising HCLK/4 2D sweep + 10-pass midpoint
-  verification) targets with clean SPI NOR probe and rootfs mount.
-- Not tested on physical 50-100 MHz AST2600/AST2700 silicon (no physical
-  BMC test bench is attached to the build host); physical hardware dmesg
-  calibration timing logs and timing-register comparisons are not
-  attached, and Tested-by reports on 50-100 MHz hardware would be
-  appreciated.
-- Problem analysis, initial patch drafting, and changelog drafting were
-  assisted by an AI coding tool; all code, calibration invariants, build
-  checks, and commit messages were reviewed and verified by the
-  submitter.
+Signed-off-by: Mo Elbadry <elbadrym@google.com>
+---
+Notes (not for commit message):
+- Cross-compiled (W=1 KCFLAGS="-Werror") for ARM64 & ARM32 (PM=y/n) and
+  boot-tested backports on emulated AST2600/AST2700 QEMU targets; not yet
+  tested on physical 50-100 MHz AST2600/AST2700 silicon (Step 8).
+- Analysis and initial drafting assisted by an AI coding tool; reviewed
+  and verified by the submitter (Documentation/process/generated-content.rst).
 
-Mo Elbadry (2):
-  spi: aspeed: Iterate HCLK dividers from fastest to slowest during
-    calibration
-  spi: aspeed: Avoid 10x repeated reads per grid point during AST2600 2D
-    sweep
+ drivers/spi/spi-aspeed-smc.c | 11 ++++++-----
+ 1 file changed, 6 insertions(+), 5 deletions(-)
 
- drivers/spi/spi-aspeed-smc.c | 65 +++++++++++++++++++++++-------------
- 1 file changed, 41 insertions(+), 24 deletions(-)
-
-
-base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+diff --git a/drivers/spi/spi-aspeed-smc.c b/drivers/spi/spi-aspeed-smc.c
+index e9fd9f3b55..8c7bdf24e3 100644
+--- a/drivers/spi/spi-aspeed-smc.c
++++ b/drivers/spi/spi-aspeed-smc.c
+@@ -1408,8 +1408,8 @@ static int aspeed_spi_do_calibration(struct aspeed_spi_chip *chip)
+ 			     golden_buf, 0x100);
+ #endif
+ 
+-	/* Now we iterate the HCLK dividers until we find our breaking point */
+-	for (i = 5; i > data->hdiv_max - 1; i--) {
++	/* Iterate from fastest to slowest HCLK divider and stop at first pass */
++	for (i = data->hdiv_max; i <= 5; i++) {
+ 		u32 tv, freq;
+ 
+ 		freq = ahb_freq / i;
+@@ -1420,11 +1420,12 @@ static int aspeed_spi_do_calibration(struct aspeed_spi_chip *chip)
+ 		tv = chip->ctl_val[ASPEED_SPI_READ] | ASPEED_SPI_HCLK_DIV(i);
+ 		writel(tv, chip->ctl);
+ 		dev_dbg(aspi->dev, "Trying HCLK/%d [%08x] ...", i, tv);
++		exec_calib = true;
+ 		rc = data->calibrate(chip, i, golden_buf, test_buf);
+-		if (rc == 0)
++		if (rc == 0) {
+ 			best_freq = freq;
+-
+-		exec_calib = true;
++			break;
++		}
+ 	}
+ 
+ end_calib:
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
