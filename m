@@ -1,83 +1,78 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797333437;
-	b=Ly+NeJpMxWwvXWCvtsNr1cqW+77lLBhwmS4c1btdK5O6FHcCu2d3EGqdvJ+YrYJXbOTc
-	 raLmv+ek2LltjUJ6tZ5KKW1KJbU9r8gA0PfU8w9Mtd2h3ux298ZxkuiRiCRlW5Fflby9s
-	 hIrNeFLTyPJtv1/fnnK01gap5B419NrjuO9fMjQznZp7NcEYGt9QEjgWpa3gBMhpNCloO
-	 EqTIjvjS3gHYrXBQ3DLlNL8mSiuThpHqDpALBbdzo+gzpuGTlA9f7iqMgOdn5pVziUvqW
-	 +V8m48ZaDTj/gDojSfjhQlUVPOg2y8wGuECk8ZCtpXAa8oweBlb05EGVmrHKjaRkkKw==
+	t=1797333478;
+	b=W0UqVALzw5bcUmzpPF0K1hWZ8NLvCnLyw3AJnDI/yuu6YXitlAu4q0D0ruKAt1rVd7W7
+	 0BzCeHEV5dPqwLAv57uUu6JfjAf5wr4PHqbGSxs1RpYINZ44otNhsSu8zHGzzPpyRTr+w
+	 Q1PFFfuNwW75v32SWCbgVrIcArbduyYmY9mZbK8IWZfGES1cKpbGy7J7IrUaWHT3nkoV/
+	 T03Iq8zX1c2UzL5OglrlK2WovtVvYc8vtR6c+h44EkDUhQAQKr7mnDCh5YR+EObXEfVwj
+	 52jTD/7Hn+otqhnKkUt7/hbXjHfLUcDM1Q/YujrSoTUHrkuWQZjVakpPxRP366DByvQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797333437;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=OXnKdij54pS+0JUsh/HFYN2dweI2ayy1TJJ/KDzv1G0=;
-	b=qpMIHel4sUF5QfHTkRw36H/RRNiPWDQDx9ir1y40rpb8V32VW+H4nJdPo6z/mz4jqubk
-	 mQE5y5AF2ZhAKg2V/q66gY2wMGLtAWsp2o6cbE0UWlWm0Qo4b0E/UNFg2dS+iIG4Iflw5
-	 x6+trq/nR7Nj27/skG3MIrhIIbhaXhINysn0LG2pzaeon4TU7XMOHW7yNHkmSgFqbII5Q
-	 JL5KwPxNfeZ6wpqIZEawska5BQ5ur5fq8VMI+tHokoPmXvpM4ZsNrnu0L+ojwvvZyFNIv
-	 889PmA3n6K/v7yMsviXSHXsfOY0HT2GXZOq6KcNoJ1HJIYLCE0oxT01ajJYezBO7sjg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797333478;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=0y7Bpc/KwJjmLQflAXb9TuVi7pvnQcQ2nnCJ6vISkAg=;
+	b=v5TaAf7xN6Hu3+pjZ3hlR00u9TWKvGA4UJRhTi7lPM8uwpPWAOpMjMLFK1WeY+ZejkVY
+	 u8+sB/fWyfnw0GJIkd14jCEs5SG/KW69nCRT28GgLRKVjATge5pH9rP/A/UPmKSHaUmPV
+	 Y3wWiYO+NnvoRyqNhuBWVP4BWXaqfFabsGh1s8EWpZTU3VcpdB/2rJY4vCeXFeV7jhXtY
+	 jUa060Xkm7qAutSPMKYuJguh3cuog5rLnpserrBdbvNAJfpeqrtbmUlMtR5TbBHJK1HWB
+	 zgIzX6DnVCppA1v7kqsMevVlWA9nG7+zzqkckv0b0p2VFw+o7aXfbwNq7okAyusErMQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
 	dmarc=none header.from=pengutronix.de;
 	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dz1qDwdN;
+	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=bmnNzYKI;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
 Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C84FB606A31F;
-	Tue, 15 Dec 2026 11:17:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C84FB606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4A299606A31D;
+	Tue, 15 Dec 2026 11:17:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4A299606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=dz1qDwdN
-Received: from drehscheibe.grey.stw.pengutronix.de (drehscheibe.grey.stw.pengutronix.de [IPv6:2a0a:edc0:0:c01:1d::a2])
-	(Authenticated sender: relay-from-drehscheibe.grey.stw.pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 35C722006B6;
-	Tue, 15 Dec 2026 12:17:08 +0100 (CET)
+	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=bmnNzYKI
+Received: from pengutronix.de (p20030102af17cb000aa232f5763dc5d2.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:aa2:32f5:763d:c5d2])
+	(Authenticated sender: mkl@pengutronix.de)
+	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 8EA70201E6E;
+	Tue, 15 Dec 2026 12:17:55 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797333428;
+	s=20260414; t=1797333475;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding;
-	bh=OXnKdij54pS+0JUsh/HFYN2dweI2ayy1TJJ/KDzv1G0=;
-	b=dz1qDwdNSwz++2tFTnHyG7lNjPvnC961nORCipgQv9hTFQfJiDyW3VVO5dvDxAxAXNmHS1
-	eJJBjHvKv6YjJLUf9hmVFLQuboEKxf5m0MNRN1h77FzfyWJkNT2VPnHzGHeGaD/eo5Xwjs
-	BbWsk+1PGV72CngD1yuszOmQZTWQzJB3weaJjJLV725n8SQdocOS0HZJIbObLL6vxUmeMp
-	3GZwsYBdAnyj8buMbh0x+c/aL5bZ8lhFrjZpD5jpados3nYZJWW7WDCg04vxHaT25eAEre
-	PfgCV4npiIYe5KNzOgY+vhteWQF/H/CxGZkBKlq1cLMZ2b4qs//y/PZCq/Pv0g==
+	bh=0y7Bpc/KwJjmLQflAXb9TuVi7pvnQcQ2nnCJ6vISkAg=;
+	b=bmnNzYKI7CnZQy9ebeH1xrbzlU70AgFJ6P6e1KEk+LRhHOHusEHZ7Pqo1ppxLOIPp4iSma
+	A9gqhGrtrdiuFp02CMjAmVYpfjIQI3aYYc5hOTvJUF+GFUjBWw8lUPOPn7mTXoezCrltmo
+	IhpPtFWQ4gUanV+0LjhS1GJrrSUHvKAO0icE7xqyrHZVrJCnVhTFbKKcaQnhpx2HWMqZu0
+	e4ZVBOVRmN0SvmsrJnwta+nGnWJCehRQ3rkEn2YSNeSL2YmAzWwfoQuPWl45ILkel4ATws
+	LnjDu15ENSg7gVia8z3PnoGNj2+dX0WB7B53AqvCuMTWZb0PPT+CRORY8Wq7OA==
 ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797333428;
+	s=20260414; t=1797333475;
 	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
 	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding;
-	bh=OXnKdij54pS+0JUsh/HFYN2dweI2ayy1TJJ/KDzv1G0=;
-	b=A0qYZt4z63DLmnOE1iQZvyUwkUhDx6TpebRZ1Q3J/liId9aU8XfmqRkfPqSU8/84I/3n49
-	mbgkbjVwv+a+qqNFzkFFzylwuZL/Tht4UBoQX0gSF4HUMiLx1fauQ5rTS08ulVCW1Cu5XP
-	3FRK12nazxcuXc55C+l7l63A75SAVnY3duiQjy94K9BBJBqOL3Kg5/IEY/+P6mdFu0cYEo
-	vxYea1aIw3BsW9HRuT/jLkSkCiUNafS1xbhEKlmTfU4T+ljmD00Qzxblu2jxKHhzsksloo
-	S1TrBJIxCpN4vxi3rEemp4kQGXklXx0SCVVY1mHx+t2KyYGy0BgyAGX2cQl8Ag==
+	bh=0y7Bpc/KwJjmLQflAXb9TuVi7pvnQcQ2nnCJ6vISkAg=;
+	b=V8kS3LYapTyu2r+2cWkfkj66ouI3vKRNjtlNWj+0s92TId8ohJBpV/MguIpEDu61VuLOWs
+	5ZeELJVT1SyXClyoYWRwiddgr7NG8SgA0uHMOTDsb4Vj8Aq6D74Xv/Tr+fpY10K6MKk6qX
+	U1be+4DRubIOXI/xsq08f45rHpdSeyyEv46Pp6BmFNn7SvhA28Nrpl2dMs8DGUffz5chUF
+	/C9UqpcTtaF7ENMoFBDAwDxQHJjW8lw53EpxBWeM+W5QKFf8Uq8lOX0MVKx/Os6DZqioPz
+	LYedi+SFc0pUJjrTv/AxOmpdm7rRuDZC/PDnD1zxKV5kGjMGSaZZ0U0yFXykJA==
 ARC-Authentication-Results: i=1;
 	ORIGINATING;
-	auth=pass smtp.auth=relay-from-drehscheibe.grey.stw.pengutronix.de smtp.mailfrom=f.diener@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797333428; a=rsa-sha256;
+	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
+ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797333475; a=rsa-sha256;
 	cv=none;
-	b=gDYAO4ZHLg4NdY4wX9h6RwOdQO0JokmshdME2C+hPHVTxP2eqj5u368K0pIYkOPJj2DPGW
-	Lcptm8PR+Q9cy4k58DFtkSF8JFxY+wyUCC0XDAbJ/F7MalErd7qO7Goen44hcuYkey0dZc
-	cpPxwhjhCarfnIigDyViJ80ZSm1S9sPS+OEkVMNSw5+gbbAVN8BdwFX88Lq6b+wa6v0LHc
-	QuM14WgH3O4y+L5L5MbCmo/ojxeQOlaCpx2DcAuaphTyS7ocZoBCdcP+0Ba3S7bymC9lDh
-	XRQFMqvP/od6HsP0PFCJuFDA5fsTAbhVqlfASNpkwS680dDeGgtdGvMdEe0Fww==
-Received: from ptz.office.stw.pengutronix.de ([2a0a:edc0:0:900:1d::77] helo=[127.0.0.2])
-	by drehscheibe.grey.stw.pengutronix.de with esmtp (Exim 4.96)
-	(envelope-from <f.diener@pengutronix.de>)
-	id 1xdQWq-000xXO-0J;
-	Tue, 15 Dec 2026 12:17:08 +0100
-From: Freimut Diener <f.diener@pengutronix.de>
-Date: Tue, 15 Dec 2026 12:17:07 +0100
-Subject: [PATCH RFC] arm64: dts: rockchip: Disable UART2 DMA on ROCK
- 5B/5B+/5T
+	b=VrWFt3oPJ6jmc00wyMeAkEk4PNQe4oizxFmhhctzL9bvRRWJLtmiUwCh4FLkrXBttTLJGe
+	UXZ7PozD/8wug9HSgfgM+QNjzKn4cO1+o929ZzwmCv7n+dpLPj/7izYB2919MvdI0X3rWM
+	jDsvcf79y0n0zInwgMBDxD1qrYNMPf/lvXFH7ZoqZElJUFmt7ONBtl8s9A/UTjhKZ2jO4v
+	04fhxMxJfp438ngPUnS7VmABcbwFvUhJa7mPEE19mAEQgZPtu/xTeaJG/78HT1ubV160We
+	998DvMNJJ+nSw+N3taFCbdj3kTCetuW3abryG6XPn0ZkQiEZNb+Wrv+Argi39w==
+From: Marc Kleine-Budde <mkl@pengutronix.de>
+Subject: [PATCH can-next v3 0/7] can: gs_usb: cleanups
+Date: Tue, 15 Dec 2026 12:17:38 +0100
+Message-Id: <20261215-gs_usb-cleanups-and-fixes-v3-0-a090c9774d84@pengutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,76 +84,72 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yWNMQ7CMAwAv1J5xlITUUCsSDyAFTGkwYYAjZHdV
- pWq/p0A491wN4ORJjLYVzMojcmS5AJuVUG8h3wjTNfC4Gu/cd7VqBKfzYRKnYyEQ9AeWaXDKNn
- kRbjbBubI69b5BkrlrcRp+h3OcDoe4PKXNrQPiv23DcvyAfkW+m6IAAAA
-X-Change-ID: 20261210-rock5x-remove-uart-from-console-87affcf4b125
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, Heiko Stuebner <heiko@sntech.de>
-Cc: Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, devicetree@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Freimut Diener <f.diener@pengutronix.de>
-X-Mailer: b4 0.15.2
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32QwW6DMBBEfwX53G1tY0zg1P+oosg2C3FVDLUNo
+ ory73VM1FaqlONqd+bN7IUE9BYDaYsL8bjaYCeXhvKpIOas3IBguzQTTrlklJYwhNMSNJgPVG6
+ ZAyjXQW83DKBNzVTfMCOlJEk/e8yLJH8jRjlwuEVy3Ddh0e9o4s36dnu2IU7+K8dYWVbcieIBc
+ WVAodZCU8mFUHX9OqMblugnZ7fnDjNs5b92nB4e2fFkJwWvepQHyRr9z+66h/f4uaRPxXs3rQK
+ CmcbRxrZwGHPRl1FZR/6+sS1yBlZS0D+tdvKsfORQ0a4XVVM21LB2rRLu+g2TD2WHoAEAAA==
+X-Change-ID: 20261003-gs_usb-cleanups-and-fixes-bc71af91c666
+To: Vincent Mailhol <mailhol@kernel.org>
+Cc: kernel@pengutronix.de, linux-can@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Marc Kleine-Budde <mkl@pengutronix.de>
+X-Mailer: b4 0.17-dev-f0275
+X-Developer-Signature: v=1; a=openpgp-sha256; l=2544; i=mkl@pengutronix.de;
+ h=from:subject:message-id; bh=y5TaFm3l5fxoEkw2obtv74FzQTAL1lIThpm/mhfE+yQ=;
+ b=owGbwMvMwCV2xirl17qZay8xnlZLYshWVLy11uz7twvTq/1tm6sfOjat2jxNkMs61LdAdLfP+
+ dczv4Tt7ChlYRDjYpAVU2RZ+uOEokCgQ2nvy4RJMHNYmUCGMHBxCsBEDt1g+J98YYPJhiXqfy07
+ O9l3xazhtNv+4OKzkH8OkoJNSsLGdzYz/M+ZEx/Hc6SVddm2zy+0WTcveZEZdtpj0l6BLZeP/j4
+ Xd5kBAA==
+X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
+ fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
 
-Remove the DMA properties inherited from the SoC device tree
-to avoid unnecessary DMA setup for the designated serial console.
+This series contains all the cleanups of the "can: gs_usb: implement new
+features recently added to candleLight firmware" series [1], as well as
+some additional patches.
 
-UART2 is routed to the debug UART pins on the GPIO header of
-these boards and selected as the serial console via the
-stdout-path property in the chosen node.
+[1] https://lore.kernel.org/all/20260720-gs_usb-new-features-v1-0-427a8013c380@pengutronix.de/
 
-The 8250 driver deliberately disables DMA for kernel console
-ports, resulting in the following warning during boot on the
-ROCK 5T:
-
-  dw-apb-uart feb50000.serial: forbid DMA for kernel console
-
-Signed-off-by: Freimut Diener <f.diener@pengutronix.de>
+Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
 ---
-While UART2 is designated as the serial console in the board
-device tree, it can also be repurposed as a regular UART, in
-which case the DMA properties would need to be restored to
-make use of DMA.
+Changes in v3:
+- rebase to 20261130-b4-gs_usb-fixes-part2-50df459390c1:v5
+  https://patch.msgid.link/20261214-b4-gs_usb-fixes-part2-v4-0-df155ed6db9b@pengutronix.de
+- Link to v2: https://patch.msgid.link/20261208-gs_usb-cleanups-and-fixes-v2-0-6425fe68619b@pengutronix.de
 
-Is the designated use of UART2 sufficient justification for
-removing its DMA properties at board level, or should these
-resources remain described regardless of its intended use?
-
-Avoiding the warning requires the separately submitted 8250_dw
-patch [1], which is currently under review.
-
-Tested on the ROCK 5T with both patches applied.
-
-[1] https://lore.kernel.org/r/20261214-8250_dw-skip-undescribed-dma-v1-1-6557b6dd6617@pengutronix.de/
----
- arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi
-index b8d90936fc20..44770b2b6b37 100644
---- a/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi
-+++ b/arch/arm64/boot/dts/rockchip/rk3588-rock-5b-5bp-5t.dtsi
-@@ -1013,6 +1013,12 @@ &u2phy3_host {
- 	status = "okay";
- };
- 
-+&uart2 {
-+	/* Disable DMA for the default serial console */
-+	/delete-property/ dmas;
-+	/delete-property/ dma-names;
-+};
-+
- &usbdp_phy0 {
- 	mode-switch;
- 	orientation-switch;
+Changes in v2:
+- patch #3: new
+- v1 patch #5...#7, #10: upstreamed with can-next 2026-12-01
+- v1 patch #10: moved to change-id: 20261130-b4-gs_usb-fixes-part2-50df459390c1
+- rebase ontop of https://patch.msgid.link/20261208-b4-gs_usb-fixes-part2-v2-0-8ea2abd349a5@pengutronix.de
+- Link to v1: https://patch.msgid.link/20261004-gs_usb-cleanups-and-fixes-v1-0-7b4b06244a77@pengutronix.de
 
 ---
-base-commit: 6628e7d4c6b25c8d18f1345e3a20d21829aae7e4
-change-id: 20261210-rock5x-remove-uart-from-console-87affcf4b125
+Marc Kleine-Budde (7):
+      can: gs_usb: remove unused define GS_CAN_MODE_NORMAL
+      can: gs_usb: replace all GS_CAN_MODE_* by GS_CAN_FEATURE_*
+      can: gs_usb: gs_usb_probe(): cleanup new CAN channel handling
+      can: gs_usb: gs_make_candev(): reduce scope of variable bt_const_extended
+      can: gs_usb: gs_make_candev(): sort evaluation of device features
+      can: gs_usb: gs_usb_receive_bulk_callback(): reduce scope of several variables
+      can: gs_usb: gs_usb_receive_bulk_callback(): no need to assign CAN_ERR_DLC
+
+ drivers/net/can/usb/gs_usb.c | 114 ++++++++++++++++++++-----------------------
+ 1 file changed, 54 insertions(+), 60 deletions(-)
+---
+base-commit: 8bfefbc8a65696fc8ce2beb5b981bc3bfb298a7b
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/netdev/net-next.git main
+change-id: 20261003-gs_usb-cleanups-and-fixes-bc71af91c666
+prerequisite-change-id: 20261130-b4-gs_usb-fixes-part2-50df459390c1:v5
+prerequisite-patch-id: 3572d58d64be2e580332c265df33305ba5435e52
+prerequisite-patch-id: 7daf6bf6a08fdd529cc48da5d882dc401ee915c6
+prerequisite-patch-id: 208706372bb797d663be095174e4eaa62946c264
+prerequisite-patch-id: ed8854216691918efacc2e3e9573e15e4b69243a
+prerequisite-patch-id: 5fa6db82ecff6300c87b07e7dfa40f16ebb582f6
+prerequisite-patch-id: 141596bcae3ad08426b876232aba41ffce9e4022
+prerequisite-patch-id: c5637c9399048378c79547dbf6e2ef915ec02002
+prerequisite-patch-id: 569442f5bba91d5496780a05210370520c892bc0
 
 Best regards,
 --  
-Freimut Diener <f.diener@pengutronix.de>
+Marc Kleine-Budde <mkl@pengutronix.de>
 
