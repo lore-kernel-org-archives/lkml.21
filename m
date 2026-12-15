@@ -1,104 +1,107 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797360699;
-	b=d5t1pI0XW/5Ewhv0YB7uOwmmO+ZGf/Kz97n/4GB6d5ldYhQwZxRYeOHcPOa60srKx+sX
-	 U8cnokdGI2ldCFHevJdgHzOVHjM8gcPWDzFu00lzaae8u3jfrWuMyncump0EtqCieTGGx
-	 7THR3IIrcv5dTWNdm7DiqRS830cTkWKF3i4NH+ofq86XPVerw4zm3nMXGo0A0UkoghGjP
-	 8304xf3v8EiE15qXGg+mT4TcSHFRnfoodpx2AaiJPFJVd3bJFXcU1wO8EbWsrxdp3p0MN
-	 Nt/wI+RqL6Zze+IIbxZT+2YgUSySFTZelY1ClBF5VRRz/ebEQf3+lJ7IXGEMX0CVAvA==
+	t=1797360892;
+	b=rBcLJPLiQyXqACN24Pxt4R1Jh2ywQifr9t+VnFAWoPWtIamXksfCbevD7dlOVooq3bt6
+	 Q0beQRV7mk6JW/TYS5qo/eI4xv36rSlnaMR79IKl3gI0Yz9o/LoqgSoFidtI5Yr8AqGzZ
+	 Pyx3y7u41a0n4JRmoCjUQ9a8BEejl/86O4Mexrj1fAs0nYSg7OTAth6i/k/Oj+zM+vPDI
+	 eWHyHaHnbQkSfaISIBxfgH4UJWMTr8HpJgNQ/FqEhy7t4XoHNTeNgunFqo+R/WGn/2MnM
+	 zAsoI6IssrmJEael/gxYfuR34NGGGbt1YYG17xNe3QwABgtnXtm2XMRtJZy2n5/SoUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797360699;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797360892;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition:User-Agent;
-	bh=K/jBHIWynRbVNiiN4zF/B5gqjp4Ps6ZYh7rt9GRQZnY=;
-	b=xPb/rz/xN5BJlb68QiUrEkDcSLUijAdw6YKSwJvEpm6TQ6GLjS0PuxSu6jArYw/Ogg5t
-	 yPYsHo0C0SNo5gVek0OIMIDWU+cQpPgkchbKTBrPd2wa8SUXHe3DsvnfmfuQz/oCTSOW2
-	 jJkTeuQgKQ+NkW6EPAtb8h0hDWFKUc3MaCCgRSCiKhFe8WuYMq2aCry2IH8G16HYkOD+u
-	 eIdPh0Fk5LDBAr0RwyDHWVsc8Ulu4q0gpTt0y6+2T1flhLg+8ON6ukK/eHDOnJM3iRNxj
-	 n83Cb8xF0vdF02BCk/sU1yd5rzkM5FNwhHSprGXHJyOnyiL16rVa8Y4AnGyXzQBroGQ==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=vqu6VaszAz2Qw8vPQozzCEjAkGOhEYpY3iZnLVO8ckE=;
+	b=asy+o/gykMruF+B/8S4PStn2kJluyasiMrIcGWmO9iF5VF9pxenWBjPyDrSiUVqzB+M3
+	 LxNJlMH3QIesXBO3jMyfb+sgtgk+1oJDg8bVer8E1t9rMRVvGLLff5GzfjJQJt23Zp7gZ
+	 gtPudMjihnCx2kWyzoUB0XyZMerytVoXaDY7t+7eaEdD5Bn/m7TQ7JFLeLTaLrskGF8jj
+	 lQWecNkaMGmRhEqY65359WC+BGUySy0nOguppPot9MdOwZ9YgjjP8sLPoK4RKR9IZoUPt
+	 5Xc3bbLDIvqtjY2xSBM7aumg31aI+Q6xA1rnPRo/gXrjg57FSP9mB1/BJtDO4/ifAOQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=iRseE8R5;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EFSHT6mG;
+	arc=none smtp.remote-ip=209.85.210.171
+Received: from mail-pf1-f171.google.com (mail-pf1-f171.google.com [209.85.210.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05C65606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:51:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05C65606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E902A606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:54:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E902A606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=iRseE8R5
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-498f5fa4f70so890021f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:51:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EFSHT6mG
+Received: by mail-pf1-f171.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so489300b3a.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:54:51 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797360697; x=1797965497; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=K/jBHIWynRbVNiiN4zF/B5gqjp4Ps6ZYh7rt9GRQZnY=;
-        b=iRseE8R5NxDTQt8PEmo+ydB9lt7I7tMz9/ZgEgWMCe+o7YUi1eXS18B5bFeXLU7s8c
-         heqH6PG11BgeXReqNCG7U/jZzHgyU5CbUywCzRdLsUq54oOlf7BwRq99ODEQHIP2S4ee
-         1cybt0Cw6f6L/AcQhk9nmt14M/iIgoz4xdRYY=
+        d=gmail.com; s=20260707; t=1797360891; x=1797965691; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=vqu6VaszAz2Qw8vPQozzCEjAkGOhEYpY3iZnLVO8ckE=;
+        b=EFSHT6mGx8wRDT4LdrJLW3o9V2jmlBstjOsyupw/K+4pxEcD0TIMRdNBXMgrv+WM+y
+         OqXEp4MVF53PDBkKXMmewn2tnv6HdizqboSnMa7avLd9heIH06AzG/7802UAHjritduy
+         F0fhz3IXnVgO6UkDP3Lp2KtlFPYxj2acT2rI4z90/Tq7A8bt/JqhaIC805lSW6FgEn1G
+         k/Y8mivX8JfH6Lr+lsemieT8Spqt0S6VK5eRAXuwIEVby/+lj1eVb3pO+vgN/MOVycBF
+         9aaoPr/st0V4eucldlE6qAXsc0fYtAIBQHdRlEgKAWVVGQRnEATRYjf/y3xfRwatvL7k
+         jynw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797360697; x=1797965497;
-        h=user-agent:content-disposition:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=K/jBHIWynRbVNiiN4zF/B5gqjp4Ps6ZYh7rt9GRQZnY=;
-        b=DHMMn6RU9B+2VNRRqnR4mPTHObT0PDkkLgxZYkE0tt2r1l7KT8EGaMUdKqwK9ywmX5
-         fl33Ltzu24IaJfj6Qp+V/1Jx+jCojcxQ0eSAfjAviRaWqhT6uuExkuP0sqvg5JAzhjcD
-         mTZowROQWwe/4q/wcK1X2xBGmDMh5nsZbuA2Gxvpo2ZeR6AKH88C8wbM3ZU7XIGYcDVw
-         /h5NeETBMIRg0gH6gGAcWihCiiF/LzE6r/SQkN59hi5h4kk85SWUimHFTWZbnj3hudWb
-         CQ9XYu/2NtB51EII9AvNR/WzLd0X6EuAUsiQSHTtyjRGbP7+Dq+/w4CCMiN2KieQNPkX
-         DunA==
-X-Forwarded-Encrypted: i=1; AL+hErGOdgRey59I/CmoGZxxiKXf1/xZgEj1FyycUbRSDg9/NBLM6XcX73JmSSvMOJpINfj2t9mIIHVFycY7o0A=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGjOqZ2kJcQeEExhsSNFh022SO0DFrQ3Ug+fxJN6/EZdz7xz7TQ
-	sokFaE3nTp9F8sbM+NHg4JnYPsGQG1isqHWg6yInHCgMZ2d0jPT4Y5qHt4mF1WYgAMxlm3AEG/1
-	LqSBMx0GxdPOkxXA=
-X-Gm-Gg: AZFdTZetLH/timj7h6YLYj4ujApPE4j6okS5Zam2FVLtHRbjtf6QJ8/APHJxHLo4wwb
-	xMSMOu7AH0TG9iuzMKV9Bzc50wDna+hpmL7A8JqV+o6LtjqQUS3gnDnG5PE0btiSksEcfiu5AWw
-	2xwIYjPaCpIZs9lI/fSyMZS+ERMzIheSZ0GKU0EX5Kv9z+u2cfXrNV9W3ppW7HZalmWyBubBZkl
-	J6JWkY8AtfWwocDmqaY6f0BhISP2xkEpC4eRUZWM5kQAeNbidSIB93R63LPzSizKh6BTBGZ/3ck
-	+kBrBIo13kspn7QeGznepvZ0+8gujqYc/iXDQcpe0CMFtDPvx8HX9CrUn57WVPfeBtJ56LOMmca
-	2wfkwwA/+ERnPiiUc8dAFrWAbklzCy++Y/2m5IEcTxqStYLF8xxJf7OtA2sPkqlBvgB9JbFVnAY
-	GDwDYRM74XcuTvJuznfWBGEbWHh7cjqHOVsxYEQP/NNZHJmhhdFI9sp3IcdpUOIU4pt4zStf2ro
-	BmY9gnqUR0crtn66b14w37nEDgTmvvEk8SW7JMfasGKDiCx056Et1M6yPfCdpg4rygCrO/BCKZo
-	oOzFldoN7uf/DTv1WmfeYdvqI3UXyRq5qPpo3NMqoFMEwLgIUIGXgNLlYZ+lnGGpAMAJ5zcVhgk
-	ekXy0ZUC49rHE2rTyQqVIE8mLtQH8KHV9FHpwvyLVBEwQJmXIk9IjWO2HyTFmdcLmyqc/8IxHML
-	Svh2plSqcpqJQLDOA3cumHdgOB/7X9Avxb6+BytpOofpJ/+YrFabbRyZNcEmoyQDuiyT440b3mp
-	f0nWVvXpemPAZhyTjSDTbtuEcQZ0E7JGwh7cbFvMQr7WT49rCAFJJ4vzeWBC0tIjA==
-X-Received: by 2002:a5d:588a:0:b0:48b:1296:52ec with SMTP id ffacd0b85a97d-4ea5d0962e8mr252191f8f.18.1797360697405;
-        Tue, 15 Dec 2026 10:51:37 -0800 (PST)
-Received: from localhost (host-87-1-29-97.retail.telecomitalia.it. [87.1.29.97])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e60bsm220036f8f.11.2026.12.15.10.51.36
+        d=1e100.net; s=20260707; t=1797360891; x=1797965691;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=vqu6VaszAz2Qw8vPQozzCEjAkGOhEYpY3iZnLVO8ckE=;
+        b=wkSweZYOGsBZqTMqEY/Bwpx7uvlJHwRaYsIF+wyk3LTmhJD3ccyaW61EgYA1KcH2/6
+         08i2+8mZSQoksMPPn1mg1pw+QPjDt8dZC6ha//Sq4cY2h0lOvY6eVi5oa6v2Yu8hDTlZ
+         ur3NlCPF7MIsRpRTPMEuHUCEUfTGTBDveHnpEpQtw0hg/1MRAdiPpNLKRiSQgea5EXDE
+         IMmbH+JMhKtbNjZPYeqaZFdfPl72BUfTmxk9D4fDa05y0tAUAvXAyajDUw9TodFdsTu6
+         chlHnx3lh5Y8hrZGLP7sEtUw0axROq3i2x/Og5nhU6XGgu2d60RN6Dq1eytgsN0m1/OL
+         EBbA==
+X-Forwarded-Encrypted: i=1; AL+hErFbdWjaDxPCVdg7uLYjvx5KDbq7sETXsvkp/9GJo5JavOFSumBOx6ESvZRgu/bLo/VMkoeDyaKNapytyAo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEMaOlrYX5ksPL8RbN8AfxN5P2P/MoVR28EfcaV0x+GZfDkO3N4
+	XfMSbtpjoUNQnT1WmcysNWfxjsRXHb8jk+nxq3iWDjYwM5AFddGoHN8Y
+X-Gm-Gg: AZFdTZe0m22AOG50rpjq8ZHM4R7ND/4Vx3wF5ZtC/e8eA29MK2QBP4D9LPp7gq3TCUl
+	mchpoGUbkZTFlyM5UylvBD/QW5TAZlC7CzgpOQCeG8upl3KP1a0I4QusQM/ch5cTGm/jZuPSRhT
+	0btQ6EXODvjWdqy6nisPJRgo0V8j4JdTqoxE90qTluFKkmSMxRgkfeQ6bGfAjfz76fZW4Xkr0Z4
+	gXXVQPDucAQAMSz3oyBtoZSz842jiqvneObSzQcFrwLSeuaw4izz/uGwFmDuazFsUDXc24i6qiN
+	4l6fLcCkTA7Kjm+PLEkrQL3JC+gFHqaNQXiWlepRdCsTkpssSYfCHHcPktygBuym/E9XEIN5U6z
+	tstgcmSkncFNwjYc89pV6ax9rJEeCqU6AqBeHfu3M4oq07wZgVOcleTofYg4hEh9aaNJhWL81aL
+	Pkh3YfO/+O3qcZHIWE9EEF08I1zhMxD9cKUmRFQJnIV+QF3yNfnG16KuBkaJAeUCvFdbxrrWcRu
+	ZTgSS8AIgJueD0DAQHeqo8X7ksX7f3doNfk/KrjMMmFklBl4Daa+bRe+KPL6PG3p9JAEP8TWK7B
+	Li6ORq3X2hmnAa2C0ooFP+pC++plzuagnlAnSY+7DkwGt0V259Ek2gMiiDhfhT1J+nGUabxnpXS
+	F8CT0Vnm/qRqNM7GBeiadm0aceV8=
+X-Received: by 2002:a05:6a00:4514:b0:8e1:128:425d with SMTP id d2e1a72fcca58-8e9eb2a2be8mr8803111b3a.59.1797360891118;
+        Tue, 15 Dec 2026 10:54:51 -0800 (PST)
+Received: from Inspiron-14-5420.. ([2402:e280:21c6:671:d2:60ce:e9d8:8ac8])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7608c3a3sm2874556b3a.5.2026.12.15.10.54.45
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 10:51:36 -0800 (PST)
-Date: Tue, 15 Dec 2026 18:51:34 +0000
-From: Chris Down <chris@chrisdown.name>
-To: Johannes Weiner <hannes@cmpxchg.org>
-Cc: Suren Baghdasaryan <surenb@google.com>, Ingo Molnar <mingo@redhat.com>,
- Juri Lelli <juri.lelli@redhat.com>,
- Vincent Guittot <vincent.guittot@linaro.org>,
- Peter Zijlstra <peterz@infradead.org>,
- Dietmar Eggemann <dietmar.eggemann@arm.com>,
- Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
- Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
- K Prateek Nayak <kprateek.nayak@amd.com>, linux-kernel@vger.kernel.org,
- Usama Arif <usama.arif@linux.dev>, Chengming Zhou <chengming.zhou@linux.dev>,
- kernel-team@meta.com
-Subject: Re: [PATCH 3/3] sched/psi: Inline psi_group_change()
-In-Reply-To: <ayAZ4uNpKZVXLpJE@cmpxchg.org>
-References: <cover.1797236338.git.chris@chrisdown.name>
- <f5ba3a23fceb81df08a3fad2db5ab987cfd96e48.1797236338.git.chris@chrisdown.name>
- <ayAZ4uNpKZVXLpJE@cmpxchg.org>
-Message-ID: <ayGMNpuVb3sA8jfP@chrisdown.name>
+        Tue, 15 Dec 2026 10:54:50 -0800 (PST)
+From: "Hemendra M. Naik" <hemendranaik@gmail.com>
+To: netdev@vger.kernel.org
+Cc: davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	horms@kernel.org,
+	jiri@resnulli.us,
+	jhs@mojatatu.com,
+	shuah@kernel.org,
+	donald.hunter@gmail.com,
+	ast@fiberby.net,
+	toke@redhat.com,
+	liuhangbin@kylinos.cn,
+	j.koeppeler@tu-berlin.de,
+	linux-kernel@vger.kernel.org,
+	linux-kselftest@vger.kernel.org,
+	vishy0777@gmail.com,
+	tahiliani@nitk.edu.in,
+	"Hemendra M. Naik" <hemendranaik@gmail.com>
+Subject: [PATCH net-next v12 0/4] net/sched: sch_fq_pie: add per-flow class statistics
+Date: Wed, 16 Dec 2026 00:24:30 +0530
+Message-Id: <20261215185434.389210-1-hemendranaik@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,27 +111,105 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Transfer-Encoding: 8bit
 
-Johannes Weiner writes:
->Hrmm. I'd be worried about i$ pressure on workloads with a more
->realistic text segment.
->
->Would you be able to test this on, say, a web service?
+FQ-PIE runs an independent PIE controller per flow but exposes no
+per-flow statistics. This series wires up fq_pie_class_ops to expose
+per-flow AQM state (prob, delay, deficit, avg_dq_rate) via
+'tc -s class show', following a similar pattern as FQ-CoDel.
 
-That's certainly fair enough, certainly the test I did doesn't really test
-any L1i eviction.
+This patch series is accompanied by a companion iproute2 patch series that
+will be posted on net-next as well.
 
-As a quick first check I had each task run through 256K of other code
-before it hands over, which evicts the L1i, and timed only the wakeup and
-switch. The gain was still there (1621 ns to 1550 ns per handoff, against
-1418 ns to 1372 ns without the extra code), but that's still synthetic,
-so I'll get numbers from a web workload.
+Both the kernel and iproute2 patches can also be found in GitHub:
+- https://github.com/H-N41K/linux-net-next/tree/fq_pie_class_stats/
+- https://github.com/H-N41K/iproute2-next/tree/fq_pie_class_stats
 
-So for now we can take patches 1-2 and drop 3, if that sounds good?
+---
+Changelog:
 
-Thanks for the reviews!
+v12: 
+- Addressed Sashiko review comments:
+  - Addded doc strings for type variable in tc_fq_pie_xstats.
+  - Revised commit message to clarify iproute2 companion patch's behavior with older kernels.
+  - Removed WRITE_ONCE() macro on variable vars.accu_prob.
+  - Added WRITE_ONCE() macro on flow->backlog.
+  - Clamped flow->avg_dq_rate to U32_MAX.
+  - Updated tc-pie-xstats doc strings in tc.yaml to reflect the clamping of avg_dq_rate to U32_MAX.
 
-Chris
+v11: https://lore.kernel.org/netdev/20261204190143.633361-1-hemendranaik@gmail.com/
+- Addressed Sashiko review comments:
+  - Made use of WRITE_ONCE() macro on per-flow variables: deficit, qlen, backlog, vars.accu_prob
+  - Updated tc-pie-xstats doc strings in tc.yaml
+  - Updated the commit messages in patches 1/4 and 4/4
+
+v10: https://lore.kernel.org/netdev/20261109071017.438478-1-hemendranaik@gmail.com/
+- Update Documentation/netlink/specs/tc.yaml for fq_pie
+
+v9: https://lore.kernel.org/netdev/20260928043358.6866-1-hemendranaik@gmail.com/
+- Add a blank line between structs in commit 1/3.
+
+v8: https://lore.kernel.org/netdev/20260922205924.32173-1-hemendranaik@gmail.com/
+- No code changes since v7.
+- Reword commit message to reflect usage of div_u64().
+
+v7: https://lore.kernel.org/netdev/20260919060125.38063-1-hemendranaik@gmail.com/
+- No code changes since v6.
+- Rebased over the latest net-next tree and re-submitted patch.
+
+v6: https://lore.kernel.org/netdev/20260917204225.275251-1-hemendranaik@gmail.com/
+- Address Sashiko review comments:
+  - Revert the fq_pie flows range to [1..65536]. 
+  - Also drop the accompanying selftest 83be change.
+  - Compute the per-flow delay with div_u64() on the full 64-bit
+    nanosecond value.
+  - Widen avg_dq_rate to u64 before scaling it by PSCHED_TICKS_PER_SEC.
+  - Document the 36 to 64 byte xstats growth in the patch 1 commit message.
+  - Fix selftest 83c0. The ping payload exceeded the TBF burst so no
+    packet ever reached fq_pie, and the missing -W left the run waiting
+    out ping's default timeout.
+
+v5: https://lore.kernel.org/netdev/20260902035231.81866-1-hemendranaik@gmail.com/
+- Addressed Sashiko review comments:
+ - Omitted .tcf_block / .bind_tcf / .unbind_tcf from cl_ops (statistics
+   only being exported; filter attach to fq_pie is now disabled).
+ - Dropped empty tc_fq_pie_xqd_stats placeholder; class_stats is a direct
+   struct member.
+ - Limited flows to [1..65535] so per-flow class handles fit in a 16-bit
+   TC minor.
+ - Rewrote selftest 83c0 with TBF + fq_pie, ping traffic, and
+   matchCount 1 on per-flow stats output.
+ - Updated selftest 83be for the new flows limit.
+ - Dropped the tools/include UAPI mirror changes from patch 3/3.
+
+v4: https://lore.kernel.org/netdev/20260727164056.106203-1-hemendranaik@gmail.com/
+- Fixed unaligned commit message; moved typo fixes to another patch.
+
+v3: https://lore.kernel.org/netdev/20260630183702.170798-1-hemendranaik@gmail.com/
+- No changes since v2.
+- Resent after the previous submission was deferred due to the
+  net-next tree closing during review.
+- Updated corresponding iproute2 patch in response to review comments;
+  kernel patches unchanged.
+
+v2: https://lore.kernel.org/netdev/20260614125000.6058-1-hemendranaik@gmail.com/
+- Addressed ABI backward compatibility issue for tc_fq_pie_xstats.
+
+v1: https://lore.kernel.org/netdev/20260531125314.22492-1-hemendranaik@gmail.com/
+- Initial submission
+
+Hemendra M. Naik (4):
+  net/sched: sch_fq_pie: add per-flow statistics via class ops
+  selftests: tc-testing: add fq_pie per-flow class stats test
+  net/sched: pie: correct tc_pie_xstats field documentation
+  Documentation/netlink/specs: tc: describe fq_pie per-flow class stats
+
+ Documentation/netlink/specs/tc.yaml           |  57 +++++++--
+ include/uapi/linux/pkt_sched.h                |  23 +++-
+ net/sched/sch_fq_pie.c                        | 110 ++++++++++++++++--
+ .../tc-testing/tc-tests/qdiscs/fq_pie.json    |  27 +++++
+ 4 files changed, 193 insertions(+), 24 deletions(-)
+
+-- 
+2.34.1
+
