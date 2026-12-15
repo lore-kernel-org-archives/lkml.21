@@ -1,111 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347920;
-	b=DVsB2Kly8+lFbdKkeNu3fqmFbF8uBylSZj3+bS2bSjobaB/kly0MSWiSY2pnUXmfQLcn
-	 7K+1KIDcVjX+RZ2Ps3ucoaEhPsXYW1qSZcM0j05Avi4pg+TDhZWPvG2EDpuxmHdbKpVTf
-	 Ktk1ZNWsMyrcBnlUI9kiz1zrusmae0PTgzklz2wQEVPvQSey1iKHWSX+0+HN2UJg4J5oT
-	 VPT95LfJF/JDm0LFUCYfQtnVq7wphSkNt+hw5Qxb1fF5Gtif31vdnje8tuZ3nf1ah5isw
-	 o78U7BJCpGBaQYwmk20VSYASiPcQhl2fwJ9sf+7kBZ93J3ssBSRxHpFUOH4d8HeShxw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347920;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=PqbckTJEYvPZhdpeWYJjcYVo5yGfCBylO8zkK5xuqXU=;
-	b=BUh0V9gIqaJuZIpkArtd9CxcNC2YemS4AUKmSgv8YhFIpbrV1sEyQsUE5JPX8MFIZF4e
-	 xipKyRR7c2jUvVloUZ5RNdbBMW09UwpfYRRZgdwi632SWWN/kF025fE43bH4w7/cxK9xF
-	 PrExB0pT0GB81IoBmmi/2BW3gdz+vdBzpcfk0ENnXHJLeKLkG2gZ4Vfk5/6MybqM1UGv4
-	 9OTwh1ZUD94c948aq5n9sZWP578PYDlVtPsVblF0qql3c1acc4gO2WwrZ624u7Xk9xsyk
-	 vaTNvMFCvK24f4dVWMwo5Mak0a+XPt33ftCx8+HiYiXJ7FNRnTKlP3Hn3w1JgYDg33g==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="mr39ML/X";
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OShhJNF0;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797347907;
+	b=Dz1RQFuitNm/f+wQ3er/SZpwYxS3YP5yuIvX23db8ntTbfRgo6ufVsAZMcUlqGso2bS8
+	 KUkX9lseI69GX4HMuq4G4Cicb2BO+MrOe7ImxopH4CRZ0Ota0rjgy32LAOQ06sVzMwp73
+	 SKB2WYyLiyz2+v9ny10K9n3QToGsjRDRzHRb6gM7b4/Ay7KVZvd8Fc7frNuChWtDM39nc
+	 eaRMe6vvrkRHXxmr8hBINplnLX54cqbTOWul+6nxJy0qoy9BMGyZUhDoY+QQKMHLXBqgy
+	 A7c8ouXsrkOMPRQgKKDUQVfN3QD3bcxO9Y6tCK0Vk8AhDS7/+t+KDXdsqN0uFBhRfNQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347907;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xpUgTuWwa2JQRXKOQrCbhZfubUyG/JhAMmbBcMNlyh8=;
+	b=zXHXRDp8RrRxLPedYkFTH7KD7iTe3fzd90HcPMyQSQuBq/cOS6fenJPI0GLTCTSEKvug
+	 g5BMKKU/Fo46X9V3MTbmFby9JPAa7Q7LarE9KNBinTE1Ovwp8AU1UvRa8AiRLX2cxctMd
+	 Fv8XP3eZSqNjkRB2XzpeVvw96QSRhZqAgIMaf0evi71ZQz7jq/CMdrXs9p1yEyDKH1jax
+	 2utxbhn66731NWwL8XXUBIwpzcD4pvlIKR2HCz3F/DimPoOEv216c0Bdm/VO0wFmhtrsa
+	 3vVQRKbWQ8wpkXnandMbWtn3RI3mjlCKZgYpAHa9C9Q67GeuWbUgW6+OsoSjrnOhpSQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anmiIviX;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CD93606A6B0;
+	Tue, 15 Dec 2026 15:18:27 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=anmiIviX
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797347907;
+	b=PRsxW+nyO0Z4Z44aAN022dlsSnq6AZoVsXfFiHg9uMMI0DaHfdHP8D1dJ3t/gK0N6COO
+	 2b4/oaTiUEfObZW3zENomGFtcU7SZL3FXd4cJicjVVhzuKq9+ySmtMizDIQ1rMe7+9ZxY
+	 ry8RUIiYVW1cFgrZPiAJqNcF465/d42wj6jmPz7AKT2S32GgTltPdyVamcP7ZYhyK4uTN
+	 MszNMcJ/y9rgNE25l2a8bnmSWE4QTCcJnThwDr6If46Ixtf1ej2Bbca2JIfIntToNxWmV
+	 NGxfcWfA7IqHijn70C8QiUj5M2gez/WOPCCLc2BpphypaND1yi2b67xNBZf4Zh0S5+Q==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797347907;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=xpUgTuWwa2JQRXKOQrCbhZfubUyG/JhAMmbBcMNlyh8=;
+	b=P7uxUP4lUbXghokl1qT2bxM8H395r3WwGOe2Jhdet1Cewmgg3nrAqIqlQCMtoypjijiW
+	 zBzgr4TDC2gxMwG4WqMtjFrUEVfngxJrWT3W2ax9pXbW8TuSlPOXJC4U25OEKWI1sUH9b
+	 5cBCJrM9j7yscTfgQIHAbS3u/l+I5/mh2HGxxK8kvmnwi0gL2EDizj+lyhBUs7H5JV0im
+	 21jo4k6k11vItzaYlPPz/TcHail9OjqtYgUMiOiTn1O/A8K0noiyRWx7FlbSXQZNteicz
+	 dAoOXEYAuVJzlc+o5YUctG5Dq4jdw7Dd3bRwa/+A/x3JP/wTiDS1QMNO4Zgob8JGzRA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1807760A3806
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:18:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1807760A3806
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=mr39ML/X;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=OShhJNF0
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFF6D0x175516
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:18:39 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	PqbckTJEYvPZhdpeWYJjcYVo5yGfCBylO8zkK5xuqXU=; b=mr39ML/XSHDQMhSf
-	eADw0O44OH1/su86ZY2BNhXrNBNIkj2xUaAZZif/9K/vdDl5Z3SHzdT68J2yKqpP
-	96RM2dvJmojB2WbVTHr13H90FxdmP+DR8uphCym7nrl1oOUGnI/6XpfbUJVmpqp1
-	Um+VuNlD+Q+9+hHF470lYnKVGRX+7E3z7GNaqvOJc9VUvU2djhpMezcLsBHHuGCV
-	b5X/4n/sMQ0Or7Ep9zLEdpSEIXpl1YVzi/5JxToUlj2O8iDpsQJwmenz5omR+a9D
-	RDZ2gRWT+lGJ9VbkQG1IPwgkypXNU1qrPw2cgpRpc74uhm7QiLpD53ibgSRSF3oH
-	nJpOSg==
-Received: from mail-oo1-f70.google.com (mail-oo1-f70.google.com [209.85.161.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk7w8r22s-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:18:38 +0000 (GMT)
-Received: by mail-oo1-f70.google.com with SMTP id 006d021491bc7-71dfcd9fa83so71438eaf.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:18:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797347918; x=1797952718; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PqbckTJEYvPZhdpeWYJjcYVo5yGfCBylO8zkK5xuqXU=;
-        b=OShhJNF02m73R9UXx8Si15GdGXlKRxeq32trSnsuMdQv9AclBDIzoMq+DczcM2z7Ko
-         K0RGgCEURVFAVfRmti8KNSg3gmQgrUMa3K2bb8+BousWoY+H/l0KrBb4jzPN/3iarG1Y
-         MTMHe9qvYHMy4MtkaQG5rFRl7yN4ZyGnkjgphx9FW/GXTPvx6N8W6vB/RaAxlgeT4uhf
-         UaJwKxuU2Cq/xbI2qX+GY/5UwIQes9ZA8UYJ5xMXu9Ug+mGaoEhb/AwXN5ezwAMoTMJm
-         sg2Ei8399RUOOcqs+h3DgicdUfhUrlifUuI8GRVDewG+xgt2ANAmUp3VxRJZwnaRdqry
-         41LQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797347918; x=1797952718;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PqbckTJEYvPZhdpeWYJjcYVo5yGfCBylO8zkK5xuqXU=;
-        b=IsR60uIRl/FntJyur5YxvRPRVim6HlZ3mm4YHDSW823aEIoKTfWqPcIgUrmWF8iYLu
-         E/dA5Q5NB3JOCGz2fSO6T6jIxzBgTAoa3jv/nUV78VTe3An9ECwpTV51vYIZOnram1eL
-         IzhLWEA59J1jtAEgN0HQqj42FpyPJOjbekKe6SonoerlcOQIQuPXvdTjlSHN9TNYHgDM
-         U59RRlnoSlr2E6JtoarltDeFyfYn4nS9aILEufIkg+peyQ8InlXbBlASJjvQy5Uuuwkq
-         TrBYososzAeBic4ljNXwqxB6eEjZu/8q2KNpLo/eF+ZqaxPEV8ZRzZkXyumPCoP5bTmr
-         N8aA==
-X-Forwarded-Encrypted: i=1; AL+hErE/O04wWzru8m6f0SvoHyznBAr+GyIGnPMj5ex48iV7Rx9tH75y9BZ/hTtLea/DOj7gH/tlSra0QeRJerM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHIzox8cH8YxiF84KWkcXJXr2/UzW6CoMXvYeAWwB00fah90P7R
-	CYMtGyt0GBPt/j1i42yjwlc/3a0ZwqV+igKm1AsjYGDc4QgC/vnHwwCTfOKemZOTSbgZ+CSigL8
-	ovcx1uOINTIV4ER/c4SY/J9TOCpmRUduTkjQJhu1YCBpdUSccPg1io8gEa0pEhyXDuwc=
-X-Gm-Gg: AZFdTZfE4sfVU6ILyTAQgeBs2uiGN3m3evXwC635FUR6qzATuXxJ6yfeoU5/hKgraep
-	gpxYZZqw5Mtn59MjXLdBChyGFfrsNZB5ukjVdFSMxMClbs5cWOUuYYK4RqgwUCHs69X/MHx+Yp+
-	m9MSyDDXsToqHXq86pI2ydDPWZAXUc9phxpSJMJbGfSj38aE2EmjfzXabL7D9h+Blh8oouYpHWI
-	sdsfBgmdY0zRod9HOzo4TiiLUUp+Vs9g68PgoSjWOwBc7kFAui4AGMxGvJECozRddeQsKRBDGKj
-	wBD6gYBqLhOAymzkfKy3sCxKiiDy35Cs3ZcbWhs0ODbyV0wLp6dNvPY9iy4nQcps26kKLOiZ//o
-	4HMA4lBOMoh5iPZGPslKQSooigquwyxT/tMxb2DH9eyAQ25VTQNuqgT6tYpKweG/81OO9IEY=
-X-Received: by 2002:a05:6820:a1c8:b0:71a:ee8a:5d26 with SMTP id 006d021491bc7-71c52873cfdmr16434162eaf.0.1797347918268;
-        Tue, 15 Dec 2026 07:18:38 -0800 (PST)
-X-Received: by 2002:a05:6820:a1c8:b0:71a:ee8a:5d26 with SMTP id 006d021491bc7-71c52873cfdmr16434095eaf.0.1797347917621;
-        Tue, 15 Dec 2026 07:18:37 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56578919fasm72347066b.51.2026.12.15.07.18.32
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 07:18:36 -0800 (PST)
-Message-ID: <3be6b24d-2711-416b-a378-d87bc023fedb@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 16:18:31 +0100
+	by smtp.kernel.org (Postfix) with ESMTPS id CFA891F01564;
+	Tue, 15 Dec 2026 15:18:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797347907;
+	bh=xpUgTuWwa2JQRXKOQrCbhZfubUyG/JhAMmbBcMNlyh8=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=anmiIviXRxaWtQEw02l2Hl0d41UgFzCqAVit4mbPYuBa7ul8suh45CExT13cU0c4m
+	 m3HEjPz3hhz3uHG7u5CyIymGRm43dcqQWLMimCYRvctMgCvhNiZVuqIKqmqkRDpXKr
+	 xm2CcjPE1DVDfwM8lrA997cJeGmrEOFCSKQBeVc4qGBL9y0okC4NnQJh5btlsNLiwk
+	 bFyFPQNOiR2XgizwuVINGCG9c/4NyZoPCqpk5lp3/VMbiLsiFpml+A77o6n/o3CqQR
+	 2i5iI18asjF2f6JMkAYi8KIAc19RKLNZvDkovmSwVLUOCcR+n2ms+wHqWrba2MPoIL
+	 uTvoD+3FBb5sg==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 23A3D54209;
+	Tue, 15 Dec 2026 15:18:24 +0000 (UTC)
+From: =?utf-8?q?St=C3=A9phane_Grosjean_via_B4_Relay?= <devnull+s.grosjean.peak-system.fr@kernel.org>
+Date: Tue, 15 Dec 2026 16:18:06 +0100
+Subject: [PATCH v11 05/15] can: peak_usb: harden channel handling in
+ PCAN-USB FD
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,98 +83,292 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 02/17] clk: qcom: Add Hawi GXCLKCTL support
-To: Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-        Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Jordan Crouse <jordan@cosmicpenguin.net>,
-        Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-        Maxime Ripard <mripard@kernel.org>,
-        Thomas Zimmermann <tzimmermann@suse.de>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-        Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Taniya Das <taniya.das@oss.qualcomm.com>,
-        Dongfang Zhao <dongfang.zhao@oss.qualcomm.com>,
-        Mukesh Ojha <mukesh.ojha@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-clk@vger.kernel.org,
-        Bjorn Andersson <bjorn.andersson@oss.qualcomm.com>
-References: <20261215-hawi-gpu-v2-0-25da554ab8bb@oss.qualcomm.com>
- <20261215-hawi-gpu-v2-2-25da554ab8bb@oss.qualcomm.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261215-hawi-gpu-v2-2-25da554ab8bb@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=DvfDa2/+ c=1 sm=1 tr=0 ts=6b215a4e cx=c_pps
- a=lkkFf9KBb43tY3aOjL++dA==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=Ga9M1qVIIShf2dQ37SIA:9 a=QEXdDO2ut3YA:10
- a=k4UEASGLJojhI9HsvVT1:22
-X-Proofpoint-GUID: TTrKSzQZ8N5_Ief4X7JoZ7QsJkPDEq8l
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MCBTYWx0ZWRfX2QAKkL4XneFi
- bvGoayDWdFVISjOCS8XZIztCBK0215TATqwUeHP3uTr33jBt3GSVpD7BYDfKFm+ukqz5ILk9gQ4
- Zf0Mmxc3JhliAsEz/I45hyBTXI75yxQ=
-X-Proofpoint-ORIG-GUID: TTrKSzQZ8N5_Ief4X7JoZ7QsJkPDEq8l
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MCBTYWx0ZWRfX7HSvvYFTgm0l
- rabYEMcMDTBepT3owthzySTf/Ko5VpoLwL2bCh6Elu91FAyyLRM/mPJXf906bGLNZYNAzvtmtDr
- dazo9EytPu/YXa4nr6DFiWwD6kfkq9T//XG/Hp4xttui0ZDtJxkZW50GqmgcjxxXX4awVJb1zjs
- 5RzghyY7guxxXhgRhIJSzXu88M5khcYn79U1uCAwcbG64CyRAOg3M0E22iwoJb3tD25Vw2sLBMz
- VLMdcb214H7EXyP8i4zPjXpzpwWLxVq7/nm0PL9biTVAnThF/PSWK+VxbSDGiW2MkUVWqSkH+D8
- NCLWpbkNkkAxgK3/d6DHcp7daGNKh4lKE0N9MGfLfoiLpfVrfSaDWHgRshCvTv09LaqhqdOLPMo
- fy+8nvSzqDsT5pn2TSNFHcJ4mA1MigbPXXRAyywlQw4UDV26MYoZlXC6eBANQebhxy8FDDPS1IN
- eOChupXGp6Ds8TQ1NhQ==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 impostorscore=0 bulkscore=0 suspectscore=0 spamscore=0
- malwarescore=0 priorityscore=1501 adultscore=0 lowpriorityscore=0
- phishscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150060
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-canfd_check_channel_idx-v11-5-f90986b7ff65@peak-system.fr>
+References: <20261215-canfd_check_channel_idx-v11-0-f90986b7ff65@peak-system.fr>
+In-Reply-To: <20261215-canfd_check_channel_idx-v11-0-f90986b7ff65@peak-system.fr>
+To: Marc Kleine-Budde <mkl@pengutronix.de>, 
+ Vincent Mailhol <mailhol@kernel.org>, 
+ Wolfgang Grandegger <wg@grandegger.com>, 
+ =?utf-8?q?St=C3=A9phane_Grosjean?= <s.grosjean@peak-system.fr>, 
+ Dan Carpenter <error27@gmail.com>, Lukas Magel <lukas.magel@posteo.net>
+Cc: linux-can@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Tristan Madani <tristmd@gmail.com>, 
+ Tristan Madani <tristan@talencesecurity.com>, 
+ =?utf-8?q?Stefan_G=C3=BCnther?= <stefangun@pm.me>, 
+ Joas Antonio dos Santos <joasantonio108@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797347901; l=9883;
+ i=s.grosjean@peak-system.fr; s=20261020; h=from:subject:message-id;
+ bh=YiMGcwSXuKBW3xE6AlLXVQtLwZBC176IqC1uIO4QO5c=;
+ b=O899aUihqI3LCl5y8NdKoYh1bm8GdUfVnMIdnSBsH2vYQ90GvshJIHFqzs0pKcQwqRn1xOmAa
+ pHTF8FHJBMkAXsg3tgpQYSpgxK8O7KBMS2Kt5Sk3mLKIPuRQhiow00U
+X-Developer-Key: i=s.grosjean@peak-system.fr; a=ed25519;
+ pk=bP7QV2zvvAKAfConZlUOGKGEcXL64SNUpVUm++Ai+/c=
+X-Endpoint-Received: by B4 Relay for s.grosjean@peak-system.fr/20261020
+ with auth_id=1250
+X-Original-From: =?utf-8?q?St=C3=A9phane_Grosjean?= <s.grosjean@peak-system.fr>
+Reply-To: s.grosjean@peak-system.fr
+Content-Transfer-Encoding: 8bit
 
-On 12/15/26 2:30 PM, Akhil P Oommen wrote:
-> From: Taniya Das <taniya.das@oss.qualcomm.com>
-> 
-> Hawi GXCLKCTL has an additional GX Malu power domain at a different
-> register offset from the Kaanapali controller. Select the Hawi-specific
-> descriptor for its compatible and register both of its power domains so
-> consumers can control GX and GX Malu independently.
-> 
-> Fixes: 96352d319e81 ("clk: qcom: Add support for Hawi GPUCC")
-> Signed-off-by: Taniya Das <taniya.das@oss.qualcomm.com>
-> Signed-off-by: Akhil P Oommen <akhilpo@oss.qualcomm.com>
-> ---
+From: Stéphane Grosjean <s.grosjean@peak-system.fr>
 
-[...]
+Records received from PCAN-USB FD family devices carry a CAN channel
+number used to index the adapter CAN device table usb_if->dev[].
+
+The decoders only checked this number against the size of the table
+(2 entries). On single-channel adapters (PCAN-USB FD, PCAN-Chip USB),
+dev[1] is never set, so a record for channel 1 led to a NULL pointer
+dereference in URB completion context. On two-channel adapters, a
+channel slot is also NULL until that channel has been initialized,
+while the RX URBs of channel 0 may already be running.
+
+Check the channel number against the number of controllers of the
+adapter and reject records for a channel whose slot is empty. Such a
+record makes the decoder stop processing the rest of the URB.
+
+When probing a channel fails after its slot has been filled, the channel
+is freed but its slot kept pointing to it. Clear the slot in
+pcan_usb_fd_free() and, before freeing the channel, stop RX on this
+channel and on the sibling channels already created, since the whole
+interface is then released anyway. Slots are published with
+smp_store_release() and read with READ_ONCE().
+
+Finally, peak_usb_disconnect() now stops RX on all channels before
+unregistering any of them: it clears CONNECTED, which makes
+peak_usb_ndo_open() fail, then poisons the RX anchors. This matters
+when it is called from the probe error path, where the USB core has
+not disabled the interface.
+
+CONNECTED is cleared under RTNL, to serialize with peak_usb_ndo_open():
+otherwise, an ndo_open() that has already passed the CONNECTED test
+may have anchored an RX URB without having submitted it yet, which
+makes usb_poison_anchored_urbs() busy-wait until it is submitted.
+
+Fixes: 0a25e1f4f185 ("can: peak_usb: add support for PEAK new CANFD USB adapters")
+Signed-off-by: Stéphane Grosjean <s.grosjean@peak-system.fr>
+---
+ drivers/net/can/usb/peak_usb/pcan_usb_core.c | 39 ++++++++++++++++-
+ drivers/net/can/usb/peak_usb/pcan_usb_fd.c   | 62 +++++++++++++++++++++-------
+ 2 files changed, 84 insertions(+), 17 deletions(-)
+
+diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_core.c b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
+index a1b17e1e6fea..f5c39b43b0fa 100644
+--- a/drivers/net/can/usb/peak_usb/pcan_usb_core.c
++++ b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
+@@ -13,6 +13,7 @@
+ #include <linux/init.h>
+ #include <linux/module.h>
+ #include <linux/netdevice.h>
++#include <linux/rtnetlink.h>
+ #include <linux/signal.h>
+ #include <linux/slab.h>
+ #include <linux/sysfs.h>
+@@ -574,6 +575,9 @@ static int peak_usb_ndo_open(struct net_device *netdev)
+ 	struct peak_usb_device *dev = netdev_priv(netdev);
+ 	int err;
+ 
++	if (!test_bit(PCAN_USB_STATE_CONNECTED, &dev->state))
++		return -ENODEV;
++
+ 	/* common open */
+ 	err = open_candev(netdev);
+ 	if (err)
+@@ -904,6 +908,29 @@ int pcan_get_ts_info(struct net_device *dev, struct kernel_ethtool_ts_info *info
+ 	return 0;
+ }
+ 
++/*
++ * stop RX on dev and on all its previous siblings: clearing CONNECTED makes
++ * peak_usb_ndo_open() fail, then poisoning the RX anchors waits for running
++ * completion handlers and makes any later submission on them fail.
++ *
++ * peak_usb_ndo_open() runs under RTNL: clearing CONNECTED under RTNL ensures
++ * that no ndo_open() is in progress (so no RX URB is anchored but not yet
++ * submitted, which usb_poison_anchored_urbs() would busy-wait on) and that
++ * any later one fails.
++ */
++static void peak_usb_stop_rx(struct peak_usb_device *dev)
++{
++	struct peak_usb_device *d;
++
++	rtnl_lock();
++	for (d = dev; d; d = d->prev_siblings)
++		clear_bit(PCAN_USB_STATE_CONNECTED, &d->state);
++	rtnl_unlock();
++
++	for (d = dev; d; d = d->prev_siblings)
++		usb_poison_anchored_urbs(&d->rx_submitted);
++}
++
+ /*
+  * create one device which is attached to CAN controller #ctrl_idx of the
+  * usb adapter.
+@@ -1014,6 +1041,13 @@ static int peak_usb_create_dev(const struct peak_usb_adapter *peak_usb_adapter,
+ 	return 0;
+ 
+ adap_dev_free:
++	/* the whole interface is released when probing a channel fails:
++	 * stop RX on this channel, which may already be open, and on the
++	 * channels already created, since their RX URBs may carry records
++	 * for this one.
++	 */
++	peak_usb_stop_rx(dev);
++
+ 	if (dev->adapter->dev_free)
+ 		dev->adapter->dev_free(dev);
+ 
+@@ -1038,13 +1072,14 @@ static void peak_usb_disconnect(struct usb_interface *intf)
+ 	struct peak_usb_device *dev;
+ 	struct peak_usb_device *dev_prev_siblings;
+ 
+-	/* unregister as many netdev devices as siblings */
++	/* stop RX on all channels before unregistering and freeing them */
++	peak_usb_stop_rx(usb_get_intfdata(intf));
++
+ 	for (dev = usb_get_intfdata(intf); dev; dev = dev_prev_siblings) {
+ 		struct net_device *netdev = dev->netdev;
+ 		char name[IFNAMSIZ];
+ 
+ 		dev_prev_siblings = dev->prev_siblings;
+-		clear_bit(PCAN_USB_STATE_CONNECTED, &dev->state);
+ 		strscpy(name, netdev->name, IFNAMSIZ);
+ 
+ 		unregister_candev(netdev);
+diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_fd.c b/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
+index 729d294f71e5..43c16e743c15 100644
+--- a/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
++++ b/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
+@@ -60,6 +60,7 @@ struct __packed pcan_ufd_fw_info {
+ 
+ /* handle device specific info used by the netdevices */
+ struct pcan_usb_fd_if {
++	const struct peak_usb_adapter *adapter;
+ 	struct peak_usb_device	*dev[PCAN_USB_MAX_CHANNEL];
+ 	struct pcan_ufd_fw_info	fw_info;
+ 	struct peak_time_ref	time_ref;
+@@ -536,10 +537,16 @@ static int pcan_usb_fd_decode_canmsg(struct pcan_usb_fd_if *usb_if,
+ 	struct sk_buff *skb;
+ 	const u16 rx_msg_flags = le16_to_cpu(rm->flags);
+ 
+-	if (pucan_msg_get_channel(rm) >= ARRAY_SIZE(usb_if->dev))
+-		return -ENOMEM;
++	/* Reject invalid channel numbers reported by the firmware */
++	if (pucan_msg_get_channel(rm) >= usb_if->adapter->ctrl_count)
++		return -EINVAL;
++
++	dev = READ_ONCE(usb_if->dev[pucan_msg_get_channel(rm)]);
++
++	/* reject records for a channel that is not (or no longer) set up */
++	if (!dev)
++		return -EINVAL;
+ 
+-	dev = usb_if->dev[pucan_msg_get_channel(rm)];
+ 	netdev = dev->netdev;
+ 
+ 	if (rx_msg_flags & PUCAN_MSG_EXT_DATA_LEN) {
+@@ -605,10 +612,16 @@ static int pcan_usb_fd_decode_status(struct pcan_usb_fd_if *usb_if,
+ 	struct can_frame *cf;
+ 	struct sk_buff *skb;
+ 
+-	if (pucan_stmsg_get_channel(sm) >= ARRAY_SIZE(usb_if->dev))
+-		return -ENOMEM;
++	/* Reject invalid channel numbers reported by the firmware */
++	if (pucan_stmsg_get_channel(sm) >= usb_if->adapter->ctrl_count)
++		return -EINVAL;
++
++	dev = READ_ONCE(usb_if->dev[pucan_stmsg_get_channel(sm)]);
++
++	/* reject records for a channel that is not (or no longer) set up */
++	if (!dev)
++		return -EINVAL;
+ 
+-	dev = usb_if->dev[pucan_stmsg_get_channel(sm)];
+ 	pdev = container_of(dev, struct pcan_usb_fd_device, dev);
+ 	netdev = dev->netdev;
+ 
+@@ -662,10 +675,16 @@ static int pcan_usb_fd_decode_error(struct pcan_usb_fd_if *usb_if,
+ 	struct pcan_usb_fd_device *pdev;
+ 	struct peak_usb_device *dev;
+ 
+-	if (pucan_ermsg_get_channel(er) >= ARRAY_SIZE(usb_if->dev))
++	/* Reject invalid channel numbers reported by the firmware */
++	if (pucan_ermsg_get_channel(er) >= usb_if->adapter->ctrl_count)
++		return -EINVAL;
++
++	dev = READ_ONCE(usb_if->dev[pucan_ermsg_get_channel(er)]);
++
++	/* reject records for a channel that is not (or no longer) set up */
++	if (!dev)
+ 		return -EINVAL;
+ 
+-	dev = usb_if->dev[pucan_ermsg_get_channel(er)];
+ 	pdev = container_of(dev, struct pcan_usb_fd_device, dev);
+ 
+ 	/* keep a trace of tx and rx error counters for later use */
+@@ -685,10 +704,16 @@ static int pcan_usb_fd_decode_overrun(struct pcan_usb_fd_if *usb_if,
+ 	struct can_frame *cf;
+ 	struct sk_buff *skb;
+ 
+-	if (pufd_omsg_get_channel(ov) >= ARRAY_SIZE(usb_if->dev))
++	/* Reject invalid channel numbers reported by the firmware */
++	if (pufd_omsg_get_channel(ov) >= usb_if->adapter->ctrl_count)
++		return -EINVAL;
++
++	dev = READ_ONCE(usb_if->dev[pufd_omsg_get_channel(ov)]);
++
++	/* reject records for a channel that is not (or no longer) set up */
++	if (!dev)
+ 		return -EINVAL;
+ 
+-	dev = usb_if->dev[pufd_omsg_get_channel(ov)];
+ 	netdev = dev->netdev;
+ 
+ 	/* allocate an skb to store the error frame */
+@@ -986,6 +1011,9 @@ static int pcan_usb_fd_init(struct peak_usb_device *dev)
+ 		if (!pdev->usb_if)
+ 			goto err_out;
+ 
++		/* needed by the decoders to check channel numbers */
++		pdev->usb_if->adapter = dev->adapter;
++
+ 		/* allocate command buffer once for all for the interface */
+ 		pdev->cmd_buffer_addr = kzalloc(PCAN_UFD_CMD_BUFFER_SIZE,
+ 						GFP_KERNEL);
+@@ -1059,7 +1087,8 @@ static int pcan_usb_fd_init(struct peak_usb_device *dev)
+ 		fw_info = &pdev->usb_if->fw_info;
+ 	}
+ 
+-	pdev->usb_if->dev[dev->ctrl_idx] = dev;
++	/* publish dev to the decoders, after the ctrlmode copies above */
++	smp_store_release(&pdev->usb_if->dev[dev->ctrl_idx], dev);
+ 	dev->can_channel_id =
+ 		le32_to_cpu(pdev->usb_if->fw_info.dev_id[dev->ctrl_idx]);
+ 
+@@ -1129,14 +1158,17 @@ static void pcan_usb_fd_exit(struct peak_usb_device *dev)
+ 	}
+ }
+ 
+-/* called when the USB adapter is unplugged */
++/* called when the USB adapter is unplugged, or when probing a sibling fails */
+ static void pcan_usb_fd_free(struct peak_usb_device *dev)
+ {
++	struct pcan_usb_fd_device *pdev =
++		container_of(dev, struct pcan_usb_fd_device, dev);
++
++	/* clear this channel's slot: dev is going to be freed */
++	WRITE_ONCE(pdev->usb_if->dev[dev->ctrl_idx], NULL);
++
+ 	/* last device: can free shared objects now */
+ 	if (!dev->prev_siblings && !dev->next_siblings) {
+-		struct pcan_usb_fd_device *pdev =
+-			container_of(dev, struct pcan_usb_fd_device, dev);
+-
+ 		/* free commands buffer */
+ 		kfree(pdev->cmd_buffer_addr);
+ 
+
+-- 
+2.53.0
 
 
->  static int gx_clkctl_kaanapali_probe(struct platform_device *pdev)
->  {
-> +	const struct qcom_cc_desc *desc;
->  	int ret;
->  
-> -	ret = qcom_cc_probe(pdev, &gx_clkctl_kaanapali_desc);
-> +	desc = of_device_get_match_data(&pdev->dev);
-
-Since it looks like a v3 is coming, please add a 
-
-if (!desc)
-	return dev_err_probe(&pdev->dev, -EINVAL, "Missing match data\n");
-
-below
-
-Konrad
