@@ -1,62 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=128.30.2.78
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797322200;
-	b=H9je5xjHUtGESx1jWaNmODwAG5ke/RJuaYB+KMKdkWRXtiO2+GE3kaczhNJ0w/BHRJgb
-	 NXncwe+kkXR1KXfGBdG+FQxEk1pyOP9TJvDLFOR8qc7kDP35xWky8v5/ojb7fEUQ0hPXZ
-	 rUAEQTyRNK/KU6M4VS6mtqIfBw0P5C0XkgMal0JU6jq7+hOPAwdCJiKfPpjD41os8oZad
-	 E095GbhnzsNQg4z/gd3Lj/Lqivvge2Nb9COrFhMUNhA9WE5dlhW7HmiPT5CNADoDDs5+7
-	 5lI+h04nEvw4pgqbdgmdkF8bkSeohohlU78fyQsNaKZ7BsEWby9+y6M702tqnJ76wGQ==
+	t=1797322271;
+	b=4RZJY2suLxs1NvdM1RydNMv7we41Lg/H87dnsjS8oOl78iwHMMNMtbWbHb0qjdFvYj+d
+	 mXfnEw+Bz75ryuapYy/VFiQy8EAQhIRGUNwxbSo1BFEMQIEsA/PuGEIpA5JRK6F5Ocdv+
+	 mGioXHT0QCPAAn4ZEt6IWRPhvjAVRmqtmwNWLYZrn7szcDAr58Fct7WiDZQZt80hjoRwA
+	 HHKaNAjZQ/z+N3N0arshBs0lCAXb3rXyjknAWjtLOaXzL+r7eIOCxgtsJrtQeTvU/qM1N
+	 JfmUY2jHmoB2nONzkZLBWwCGV0mr/D5TEt1Z0/pInkPzFTAM7J5i5N9kwYOLNvHFICQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322200;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=/qFs2oJbiPn+wt9/QxworkGMMevAfKJKYokRMrXCdi4=;
-	b=sj2LJUQ8+D+OLnE2JRRiekSZ5DBdbzcyUAvSq5/eUXVBeq4GipGvhTnjSPFpPmiNKlPC
-	 Nv2BO3cTCoXW0NA1so+IB5OjaXOieIntkKkiDiklzpbPF+kRnruXpomf8hb3D2Cpj8EAL
-	 OP2OSy9GVklwrFRKL/GNGZ+voleu17v9KkTO0k7KqpYITtfrubdwkCfdNTI2euhnHNedr
-	 ONMvsuk3wbr703xkRBrB8JIVXI1k0OLTOGSnIMOq885UpLQpew/akwlKX3DTOVMrv7zuh
-	 JA8chaeMHaySGHC/PkhwgLD+7+3Eo3OWZgASABZGJfOaQvZaZ8XSa/gpity1A3kFp9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322271;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=gseHB/hOekg5B/OX1GFF+DWaxRG7RAeIKBBN+4fmOM0=;
+	b=KrWL72QZ+R3B36zpPC/4L8lvTNRIWbAY4adF3vJ74mlEeiJnIGavNi2RpiVHRiL7G/iq
+	 d7Ll9B+qw5VT68tuMjej46CjmtwSg4B4IrizTmKmrc67ITQ6yvv+c0rgOpeWfdDfQeMQ6
+	 pZhO2IBLI8vR0j4ZE4Czl1mygEQ7F4qai2h0aIr6RhMcZbda6nkdsl98RKFyOSf/hMFFz
+	 VeEBvfcMMalBvYOH5YcFq88dpkTubic3SSy9BbSi09Rg/VfSdJ8/mNSJ4cbpeH63qonl5
+	 ycWweYOSUbSSOPt1wLU0dUgkdctDp0UJcHixImlHJX+RTDFygoHOLBao4ktgRz6k1bg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=omkLsqE7;
-	arc=none smtp.remote-ip=220.197.31.4
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.4])
+	dmarc=pass header.from=csail.mit.edu;
+	spf=pass smtp.mailfrom=csail.mit.edu;
+	dkim=pass header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=SYoibkLd;
+	arc=none smtp.remote-ip=128.30.2.78
+Received: from outgoing2021.csail.mit.edu (outgoing2021.csail.mit.edu [128.30.2.78])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EC35606A691;
-	Tue, 15 Dec 2026 08:09:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EC35606A691
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 092CC606A326
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:11:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 092CC606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=csail.mit.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=csail.mit.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=omkLsqE7
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=/qFs2oJbiPn+wt9/QxworkGMMevAfKJKYokRMrXCdi4=;
-	b=omkLsqE74VEOFGz/pSDKMz5iN/QC2gsLG4IYpL76FiW7aZIcr7QldjsaPPXxya
-	rBqZg8XkvFAQvg/etWpshf+x8n22OYCky2tulnT5oEbagMa3Kk+vO+cxoqUyEEb6
-	ryzqbfvh2r+o/DeZqUzpAyhd/2fUN9cf74ISvO8e94RJg=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wDnzxHE9SBrbMbuNw--.41355S2;
-	Tue, 15 Dec 2026 16:09:41 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Mika Westerberg <mika.westerberg@linux.intel.com>
-Cc: Andreas Noever <andreas.noever@gmail.com>,
-	Mika Westerberg <westeri@kernel.org>,
-	Yehezkel Bernat <YehezkelShB@gmail.com>,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] thunderbolt: hold sg->lock across attach/detach in tbstream_dev_make_group()
-Date: Tue, 15 Dec 2026 16:09:39 +0800
-Message-ID: <20261215080939.364044-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214153727.GV210128@black.igk.intel.com>
-References: 
+	dkim=pass (2048-bit key, unprotected) header.d=outgoing.csail.mit.edu header.i=@outgoing.csail.mit.edu header.a=rsa-sha256 header.s=test20231205 header.b=SYoibkLd
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=outgoing.csail.mit.edu; s=test20231205; h=In-Reply-To:Content-Type:
+	MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
+	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=gseHB/hOekg5B/OX1GFF+DWaxRG7RAeIKBBN+4fmOM0=; t=1797322270; x=1798186270; 
+	b=SYoibkLdXRLpshEILCWmTlvJhBO4/j/rDmStoRqu9MVs9UUse8uRRZp2Z7YqKLqeT6aJ5abt+P2
+	F+jR6pbIoc1TOgABSI2RN/hfmaKpiG7ef4xSNiMZJvn9wFO2PL/T0RAmtyW2+hNsUkbclWJc+vPXy
+	RIxgaNHcHi5yeuFNN2qTkhCsdYNfw8tqyvGeDAlYOdaneRkYP2D+gZ6xVRH5gisza7e2exCk/VOWp
+	JeTQkDbCB24zBftfu7fkoS3k8GbkRAlA6DAwayOaVF+zDifTI5StR2Y+1B6Yj6UBTq9o1v/EUJ9F3
+	Y2JT2bBqHy8/+cQH79Ot2lthYfaI/UWAK3tQ==;
+Received: from [167.220.238.95] (helo=csail.mit.edu)
+	by outgoing2021.csail.mit.edu with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.95)
+	(envelope-from <srivatsa@csail.mit.edu>)
+	id 1xdNcp-008gUf-Dr;
+	Tue, 15 Dec 2026 03:11:07 -0500
+Date: Tue, 15 Dec 2026 13:41:00 +0530
+From: "Srivatsa S. Bhat" <srivatsa@csail.mit.edu>
+To: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
+Cc: jassisinghbrar@gmail.com, michal.simek@amd.com, tanmay.shah@amd.com,
+	saeed.nowshadi@amd.com, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, ssengar@linux.microsoft.com,
+	tgopinath@linux.microsoft.com, jay.buddhabhatti@amd.com,
+	gregkh@linuxfoundation.org, radheys@amd.com, tglx@kernel.org
+Subject: Re: [PATCH v3 0/5] Fix CPU hotplug and SGI cleanup in Xilinx drivers
+Message-ID: <ayD2FN-zmmppOFHh@csail.mit.edu>
+References: <20261204050453.18005-1-ptsm@linux.microsoft.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,73 +71,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wDnzxHE9SBrbMbuNw--.41355S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxCr17Jry7tw4kGr4kXw4DCFg_yoW5CFWfpr
-	W093Wrtr1DXFyvvF48Jw1agr1F9r1Fq3s5Kr15G3WayrZYgryrAF1UK3y0kryrCrn7X3yj
-	yw4UXan5Zr1DAF7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0zRW7KfUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7gWR4Wsg9cUNRwAA3q
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261204050453.18005-1-ptsm@linux.microsoft.com>
 
-Hi Mika,
+Hi Prasanna,
 
-On Mon, Dec 14, 2026 at 16:37:27 +0100, Mika Westerberg wrote:
-> On Sat, Dec 12, 2026 at 12:02:29PM +0800, Ziheng Wei wrote:
-> > Without sg->lock, tbstream_group_detach_stream() can concurrently detach
-> > and release sg->stream and sdev->stream while tbstream_dev_attach_stream()
-> > is reading sg->stream or dereferencing stream->svc in
-> > service_update_properties() / tb_service_properties_changed(), causing a
-> > use-after-free. Similarly, the misc_register() error path calls
-> > tbstream_dev_detach_stream() before acquiring sg->lock.
+On Thu, Dec 03, 2026 at 09:04:48PM -0800, Prasanna Kumar T S M wrote:
+> Both the ZynqMP IPI mailbox driver and the Xilinx event management
+> driver register dynamic CPU hotplug callbacks using CPUHP_AP_ONLINE_DYN,
+> but discard the allocated state ID and later attempt to remove
+> CPUHP_AP_ONLINE_DYN directly. This leaves the actual callbacks dangling
+> after driver removal and ignores hotplug registration failures.
 > 
-> tbstream_dev_attach_stream() first takes reference to stream and
-> specifically uses that reference to access it. Even if
-> tbstream_dev_detach_stream() somehow was run in paraller, we still have the
-> reference so I don't see how that would cause use-after-free?
+> This series fixes CPU hotplug state tracking and SGI teardown in both
+> drivers.
 > 
-> > Found by LLM-assisted static analysis. Compile-tested on x86_64.
+> Changes since v2:
+> - Return cpuhp_setup_state() error directly from xlnx_mbox_init_sgi()
+>   and leave SGI teardown to the caller, as discussed on v1.
+> - Split the request_percpu_irq() / unmapped virq_sgi cleanup fix into
+>   a separate patch.
+> - Add cleanup patches for both drivers to remove the now-redundant
+>   on_each_cpu(xlnx_disable_percpu_irq, ...) calls.
 > 
-> Okay but things like this, it would be good if you could actually trigger
-> it, and then verify that your fix actually fixes it, and does not cause
-> unintented side-effects.
+> Link to v2: https://lore.kernel.org/lkml/20261130094513.2454356-1-ptsm@linux.microsoft.com/.
+> 
 
-Thank you for the review. You are right that once tbstream_get() takes the
-reference, service_update_properties() is safe.
+Thank you for addressing all the prior review feedback in v3.
 
-Looking closer at the locking and testing this in QEMU (KASAN + LOCKDEP,
-mock tb_xdomain/tb_service against configfs), there is a real but narrow
-race window *before* tbstream_get() takes the reference:
+For the entire v3 series (all 5 patches):
 
-- configfs_mkdir() holds subsys->su_mutex across tbstream_dev_make_group(),
-  which adds sdev to sg->dev_list under sg->lock, drops sg->lock, and then
-  calls tbstream_dev_attach_stream(sdev, sg).
-- tbstream_group_detach_stream() acquires and immediately releases
-  su_mutex inside tbstream_group_find() before taking sg->lock.
+Reviewed-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
 
-If tbstream_group_detach_stream() is preempted right after dropping
-su_mutex and resumes to take sg->lock while tbstream_dev_make_group() is
-in tbstream_dev_attach_stream() (with sg->lock dropped), it can see
-sdev->stream == NULL, drop sg->stream, and free stream before
-tbstream_get() increments stream->kref (or leave sdev attached to the
-removed stream if tbstream_get() ran first).
+> Prasanna Kumar T S M (5):
+>   mailbox: zynqmp-ipi: Fix CPU hotplug state cleanup
+>   mailbox: zynqmp-ipi: Fix SGI cleanup on request_percpu_irq() failure
+>   mailbox: zynqmp-ipi: Remove redundant percpu IRQ disable
+>   soc: xilinx: Fix event manager CPU hotplug state cleanup
+>   soc: xilinx: Remove redundant percpu IRQ disable
+> 
+>  drivers/mailbox/zynqmp-ipi-mailbox.c    | 35 ++++++++++++-------------
+>  drivers/soc/xilinx/xlnx_event_manager.c | 22 ++++++++--------
+>  2 files changed, 28 insertions(+), 29 deletions(-)
+> 
+> -- 
+> 2.49.0
+> 
 
-In QEMU:
-- A 10s un-delayed stress run (19,090 mkdir/rmdir cycles and 42,288
-  service register/unregister toggles on 4 vCPUs) did not trigger the race.
-- Artificially widening both sides of that window with msleep() triggered
-  `BUG: KASAN: slab-use-after-free in tbstream_get.part.0+0x1f/0x80`
-  (freed via device_unregister() -> tbstream_put.part.0+0x6f/0xa0), and
-  holding sg->lock across tbstream_dev_attach_stream()/detach eliminated it
-  with 0 LOCKDEP circular-locking warnings.
-
-That said, because triggering it in practice requires root configfs mkdir
-to coincide with hot-unplug preemption in the tiny window between
-releasing su_mutex and acquiring sg->lock, the real-world impact appears
-negligible. I'd like to withdraw this patch so I don't add unnecessary
-churn — just wanted to leave the exact trace on the record in case you
-ever want to tighten it later.
-
-Thanks,
-Ziheng
-
+Regards,
+Srivatsa
