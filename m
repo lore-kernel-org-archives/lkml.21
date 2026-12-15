@@ -1,111 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797325368;
-	b=haVCopBU697SbdCAZtKkX2KcO/iXKTit3RRTUa8XhAQNaY9tzN+48osJtARPViMGL9R8
-	 LKz20riXNgGyQrmaesqEemKWfn9+sRvCV295hF1WqCOrChyPN7YR76peUmxtDAK+3GHj5
-	 e5FGUysc4HanWs/g8qDcMP2xkMX9e034Qroqir/dMt/LF//yb9wY+Pp3ke4VMMT8isvpt
-	 PD+t3423b1E4NC62xFvFOIwvXwm4WRIfeVtSVxmHZdn3MuJ1JXzi3P6s6LhDI8KY/Bpr7
-	 8Lk1m9VrGUfj5YEVoRfmoZLhaB/r7Dengz9hkbwOU+jbW3O03Ht0i35XAodi6meb5ew==
+	t=1797325486;
+	b=lRtn0n0V9J+1pEZkdP8UMXxXl5wdZ21uHe1xLlT0pT5TN5+N5nSiA3RkxNdElzg75kdL
+	 7YKSGvqmxju4eR0ei7oN9F03LJelLo2cjZZvS4XPxts9cWfJ7N8EAE15vTVNJrFUJ7YuZ
+	 0Q+xSRxk9S1kgTJDAJPRC1KyF2YES+q329ZRADUMBzCZ2c3Cr2pXJF1WLkPE3J3QPRjiF
+	 CuR560W0xXdS3M+WfhtivFjzKMftU7sq5w+WOb4zAvOd0ooL/LmdmtrFm2/iJoEvZmxj7
+	 B56/0RGiw79vfj5YtfBU8JW/zofynpx0X0pDQmPkxRC47ty7g1gBVjwexe3Zg6cvp2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797325368;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=EofTE4fwQzq2Jgycta4+BJCe3kPLXNL9PDjed3CZ1Aw=;
-	b=J/BMjx5hpTf1I4T7UUW03+KXHGXKzR3y0AS1hq/VIYDWUNUm+h82632JxoBM4HEj1U8v
-	 E4Y/UfIwhe3V/bgzLMd4Um7PBwrnvrd1TktKBAdSU/Rrz2GBIKQevgnzOEM8k8aRmzzH7
-	 DA/VzMxF1bcsSr8vkODFhRtEPWspIqcrZS8qenE0mJbL8wUuQNDUSWtco2t7ETvcp0Kb2
-	 HjhvukDMdWyaM6C65lG589uuyBVs0gG4FCm75LePd+pUlYCmB63bJsCzOG3X1eGpTY7Kg
-	 +yUuQyUifg5e5Hoh5TGzVUoFCLCqA5AR+n8tcbyno777bdU3L9vwTTfb6RSP+81JJOw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797325486;
+	h=DMARC-Filter:DKIM-Signature:Subject:X-Mailer:References:Content-Type:
+	 Content-Transfer-Encoding:To:Message-Id:Mime-Version:From:
+	 X-Original-From:X-Lms-Return-Path:Cc:Date:In-Reply-To;
+	bh=99zlQjbNNfkFwKl9UYuGDlK1RZya4k/ouPrHpVDUayI=;
+	b=XJxVIrjTm9EEQuFyeH4hkWaFCSJweNVNbeic9ygzW5g1jBWGtrNgOtACR7cncALb0HY3
+	 ihyc716wp0Lly4zaEJzHUBuNPKKgarbHZp6MBNRBbCPurtvrHIJDKsMk9DlGXiojxwT3U
+	 sbEFSkXDExFEv8dwx3iLCYLF47aKR8SdtiqV28hT7lT7+0en3y4BolC9OGThOfM+S/BPX
+	 pA10LmCGttSKd7P5jdq1rwg7SJ3DRb8xlDBb2LDJEDCA20rI+13pn7kPIlfkiAcEyrh6d
+	 Kq+Ic7gm7nTc56K4wEzdOplUq144gyQ9m1jrv1w0F8MOYNMfFO7XExZRVS//9ZHY59g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SIYcA6N2;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ak1UuFyF;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=XOj8NmuX;
+	arc=none smtp.remote-ip=209.127.230.111
+Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 247D1606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:02:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 247D1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65BAE606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:04:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65BAE606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=SIYcA6N2;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=ak1UuFyF
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF7U2Z12433872
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:02:47 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	EofTE4fwQzq2Jgycta4+BJCe3kPLXNL9PDjed3CZ1Aw=; b=SIYcA6N2oi1kdiIW
-	CaSIsW5w+GooEGrNZ9mDbz9Ey5A1FJbeVt/t+TEVXZsp5q5sIS23QA/evb2/AhX2
-	g/c7sKGq+vwF5l5vyIN+D+XOOC7USRqC9uQ9MqbRg+3KstOtJC34cqdOrt8Ib84I
-	+vl7F4iaPjnDro+gcwqcUyEY0gC36xcm/Ld1vteuaOZPjgrtcT6eXjMe4z3Fa/Vq
-	nGI2CAJor1ne7y2mwbRUm3QjXQ9V39igFrntslp3Lz/jdhHf/mkkrUVE8RjnOefr
-	H3Y1iglYmFoA5K5WYcs5zjf/o5qZzH5h8Lj/BFIbUlrfBwzRUNHP8XGeKcghlcez
-	Ez065g==
-Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com [209.85.217.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk17e0cdf-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:02:47 +0000 (GMT)
-Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7cc2c798d76so10165137.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 01:02:47 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797325366; x=1797930166; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=EofTE4fwQzq2Jgycta4+BJCe3kPLXNL9PDjed3CZ1Aw=;
-        b=ak1UuFyFfMGZUUPL9mJ/sCOYJziDesDSmgX87+kemQ+HL6MavmIywy/MTMfqN39kCp
-         qVJTm+E7lndemsMjrx8vx6o0lAk+uUJBFRiDP+I+g/zbjaTr/8wWd2yuyuVbwuC25J7y
-         Na0b4Amrx7hxwNTf1M4c5dxsUrS6asA9j8+T8FkNzjyvjXkrYZSzU55DFpQ5ycrDowEc
-         MXYUdedhOmm0C0H2Ond/MOnfwOXwITCG7xkoahnFyNNyO4GmMbEsHhZogeQ4Jv92zGIx
-         P1Y6Xr9fTd5elKPxl2U8ZnsIYZopuYf/pSeHAkBEzamm6HrT7zdqUVuGMx2FG8JVCzh3
-         z8DQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797325366; x=1797930166;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=EofTE4fwQzq2Jgycta4+BJCe3kPLXNL9PDjed3CZ1Aw=;
-        b=SQbf9NVdTBitIXTIQv/hHA+63NHzyox4O43O9/NDAiqXGfnWn5tg7jUZfjjBDw0DdA
-         fSEoaP1EQEfVACMLKzAUv2/pY3gYrotY/sy1DSnDph2TbicGb63HJfIdj66ejEIAOkuH
-         21dFVYcURef9eXS6JcfpSZKIwpQW7EOWsWl5WeW3MzwLzHv+j6WTD/eYI6CTi5a4TJgL
-         U3XR+dvm9SeXXDjkVWWgq9/z2FWiBKcGxFQ1wcx+uLyWkwlSt4zSewNFvFs1K07FQ8ys
-         Af2M+UnSLmSAvmKXrPnRVMiltSWww9j4mAGtFCfLB8B4aMGkoQFG/qInrg8fL87ZupcC
-         P17w==
-X-Forwarded-Encrypted: i=1; AL+hErGYd1yV1UheHLUguFap0ucB2URWFc8rwCWXlMUwnulDxgk9WMpThCa06gitMNN8W6L1YsIZMDQ/TMOHDjQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEqBrO1gQQ69CD67U9oVdPCfTtRlMHDVTzzMRBJHNhpVQbCCbDi
-	EIf5Vua958hKwhHdGTGVwKqSF9a/Cx8x/NOtr04A+lmm9huXV/cZ4ZFCSk7b49RYdqlva5Ba7XP
-	lmpx1bw2eWoIbYsriFUcr3Lw2PZTij+yD2v6zjDK+gXw8BDXlWKiEzUFDUCoLteCdwY8=
-X-Gm-Gg: AZFdTZeNLpVK1Ke5Mw1AqfmSpWmXjVaJJdnnG5SV0Tf6tPCJ+g1gFcZSc7O/3hoko8d
-	xiXZwNHIcetm51w8rV56Iz4hYZNh3dnUnYvqJ60pq0BE+Sp4moS32hWXwC/DVpb7NJpqrqm4Rme
-	ssoT2lDlktoy1F+2W/B3OOYljX2qEy82K8wUI+7pbh84z5dqNGgy74QjEFU9wtrNC2A7Ox1d7Ry
-	zT0oymj8E7SvCI9UAssPgi3/ry8OmO3ajZWMslbrTWJrtNeviXHPptui6pn+nEywhy0j3qn8Y5s
-	gJxKJUD5Yl8G6dvmrLoa3FAsnsjO/trcxmhEuTz5nuEFmsHvrtrM1OM19p84msn6pQec/W6FTdn
-	rXoldDYwBj81durlGEd3zxeS1IDSg4ipSP9TYIhl8RzUok8tUA+jYeMjq8Z9nqzfx17FJwDA=
-X-Received: by 2002:a05:6123:545:20b0:5f0:2fda:7eaa with SMTP id 71dfb90a1353d-5f1a17904e1mr456621e0c.4.1797325366089;
-        Tue, 15 Dec 2026 01:02:46 -0800 (PST)
-X-Received: by 2002:a05:6123:545:20b0:5f0:2fda:7eaa with SMTP id 71dfb90a1353d-5f1a17904e1mr456588e0c.4.1797325365479;
-        Tue, 15 Dec 2026 01:02:45 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c56577f89aasm34644966b.18.2026.12.15.01.02.42
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 01:02:44 -0800 (PST)
-Message-ID: <6d804e62-fa3e-4fef-89e6-4e8082ef3a5a@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 10:02:42 +0100
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=XOj8NmuX
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797325473; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=99zlQjbNNfkFwKl9UYuGDlK1RZya4k/ouPrHpVDUayI=;
+ b=XOj8NmuXfbAyIoM+8xVtuCGKyAxClNGq5qipXYiVTf8A/uzjOBmpCuu41iptCbMiCR5PjC
+ eHjTKnvmcJqxys9bvm8AS21pMxFoOyOGby1V+Eqn23ry1Mj3yrKJJY6CuZRrLr6MURwB/2
+ 8RhFcZhi7CuwW2LjKjm4hv94yZmINct8JhEi3aDB3BW2id9/c5MDa8kjD0gGxntedNbb8w
+ 1kOBkaQ3Z/cm68VK3N7s5Fg/rSKi+1ln4k1/h5hFykeCinVIARztnWf0nTSiOzxs9Ri4Dw
+ 6t+L81TCvAfZ/3CKiuQAYO9zRJmO2gHIpnn6DdeeOcpsJighCOZbJkdnwxa8vg==
+Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an RCU-only fast path to bio_associate_blkg()
+X-Mailer: git-send-email 2.39.5
+References: <cover.1796614246.git.changfengnan@bytedance.com> <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com> <20261208092216.GC1809@lst.de> <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop> <20261211032049.455048-1-changfengnan@bytedance.com> <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+To: "Paul E. McKenney" <paulmck@kernel.org>
+Message-Id: <20261215090414.1567292-1-changfengnan@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -114,75 +58,107 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2] drm/msm/a6xx: Create preemption counter record
-To: Connor Abbott <cwabbott0@gmail.com>,
-        Rob Clark <robin.clark@oss.qualcomm.com>, Sean Paul <sean@poorly.run>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Akhil P Oommen <akhilpo@oss.qualcomm.com>,
-        Dmitry Baryshkov <lumag@kernel.org>,
-        Abhinav Kumar
- <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
-        Sharat Masetty <smasetty@codeaurora.org>,
-        Antonino Maniscalco <antomani103@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20261210-drm-msm-preempt-counter-v2-1-c4db29e89d2d@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261210-drm-msm-preempt-counter-v2-1-c4db29e89d2d@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzNSBTYWx0ZWRfX52SciTg8brfw
- GqAQhGoMsf9NDWIPiWe58KaiwHztsdBqi3mg2zg+grKgRXb/NHHJ+1kWHH/Pp01+n6SZmy7kxpj
- QhMKKGRFFr1+2hhpo57aj59a/szomXQ=
-X-Authority-Analysis: v=2.4 cv=W8atxhWk c=1 sm=1 tr=0 ts=6b210237 cx=c_pps
- a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=_K5XuSEh1TEqbUxoQ0s3:22
- a=pGLkceISAAAA:8 a=nxc2Yfz6bPE9dFclU54A:9 a=QEXdDO2ut3YA:10
- a=-aSRE8QhW-JAV6biHavz:22
-X-Proofpoint-ORIG-GUID: H6eyUH0IRgdfQAlffw_07lOryB4n4zuk
-X-Proofpoint-GUID: H6eyUH0IRgdfQAlffw_07lOryB4n4zuk
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzNSBTYWx0ZWRfXwMLkN2bDT2ee
- FysUBGBWq9nF2jEWlBWxvqSWqe9ZTSoLSqp5kjT0sDnYYgryjwfhLomDVarMzGLJsQeiOVYoDNF
- JVf+C4AeFaxokRuBfypuz8r2qeifh7K/IQuzJodCZ1tJFFBGewLR9GQnHK3Aohcgs9qaVcCyQJT
- xLpNQ7Tw6KYvaC+u9TnsLINgduLkki91pVOZ+Zigpk5Aa7HoVqU3Su1EeJjESEYPgJrRhiE/QHP
- EA9nxyqBxnI9wEKbDfPnkMq6sgCQmIaaYDm7PBQ+HV1lAnG7V2u8OH+JOzXC2ItqPiUSr2cXPeQ
- BoDcIvJj0hpKhZY3e4n+YUzXCb3VXd936PjDAd6/9Y009BJU5VU8cnWLZOCn9fnvVEXHJsklXLn
- s2iCKqk6KGlHxWO8jHaxBK0Vcu7KiTo7UXmcyxyoNBRrYKjUNCNIJv+1KISCcDqElkPNuu3lwUV
- kf68nx3aGX7L6cMHghw==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 bulkscore=0 clxscore=1015 spamscore=0 lowpriorityscore=0
- adultscore=0 malwarescore=0 impostorscore=0 phishscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150035
+Mime-Version: 1.0
+From: "Fengnan Chang" <changfengnan@bytedance.com>
+X-Original-From: Fengnan Chang <changfengnan@bytedance.com>
+X-Lms-Return-Path: <lba+26b21029f+9f3ec9+vger.kernel.org+changfengnan@bytedance.com>
+Cc: "Christoph Hellwig" <hch@lst.de>, "Jens Axboe" <axboe@kernel.dk>, 
+	"Tejun Heo" <tj@kernel.org>, "Josef Bacik" <josef@toxicpanda.com>, 
+	"Christian Brauner" <brauner@kernel.org>, <willy@infradead.org>, 
+	<linux-block@vger.kernel.org>, <cgroups@vger.kernel.org>, 
+	<rcu@vger.kernel.org>, <linux-kernel@vger.kernel.org>
+Date: Tue, 15 Dec 2026 09:04:14 +0000
+In-Reply-To: <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop>
 
-On 12/10/26 3:58 PM, Connor Abbott wrote:
-> When we initially brought up preemption, we thought we could skip this
-> because we disabled save/restore of performance counters. However it
-> turns out that the counter record is also used to save/restore
-> RBBM_PIPESTAT_* counters, and these do need to be saved/restored. Create
-> the extra preemption record and set its address in CP_SET_PSEUDO_REG.
-> This fixes save/restore of RBBM_PIPESTAT_* on preemption.
-> 
-> Fixes: e7ae83da4a28 ("drm/msm/a6xx: Implement preemption for a7xx targets")
-> Signed-off-by: Connor Abbott <cwabbott0@gmail.com>
-> ---
+Hi Paul,
 
-[...]
+On Mon, Dec 14, 2026 at 11:07:41AM -0800, Paul E. McKenney wrote:
+> Fair point!  And I have been wondering whether CONFIG_PREEMPT_RCU should
+> be a choice in kernels built with CONFIG_PREEMPT_DYNAMIC=y, instead of
+> unconditionally forcing CONFIG_PREEMPT_RCU=y in that case.
 
->  	ptr = msm_gem_kernel_new(gpu->dev,
-> -		PREEMPT_RECORD_SIZE(adreno_gpu),
-> +		PREEMPT_RECORD_SIZE(adreno_gpu) + A6XX_PREEMPT_COUNTER_SIZE,
+That makes sense to me.  Since PREEMPT_LAZY=y with PREEMPT_DYNAMIC=n
+already works with CONFIG_PREEMPT_RCU=n, allowing CONFIG_PREEMPT_RCU to
+be optional under CONFIG_PREEMPT_DYNAMIC=y (while keeping it required
+for PREEMPT_RT) looks like a low-risk, small change with a direct win
+for server deployments that are fine with non-preemptible RCU.
 
-can/should this be a separate buffer?
+> I am surprised that inlining __rcu_read_unlock() would reduce icache
+> misses.
 
-Konrad
+I haven't compared the disassembly yet, so I'm not sure about the exact
+cause.  One guess is that inlining only lock still leaves out-of-line
+calls to __rcu_read_unlock(), whereas inlining both avoids calling out
+to either function on the fast path and may also reduce some
+caller-saved register spills/reloads around those calls.
+
+> These numbers are again for single-CPU kernels, correct?  Do you also get
+> system-level benefits when running your tests in SMP kernels?  Or, for
+> that matter, are you running single-CPU kernels in performance-sensitive
+> production environments?  If so, it might be worth working on inlining
+> preemptible-RCU __rcu_read_lock() and __rcu_read_unlock().  But please
+> see below.
+
+Sorry for the ambiguity -- all of the tests above were run on SMP
+kernels (CONFIG_SMP=y on a dual-socket Xeon 8457C), and our production
+environments are all SMP as well.  I focused on single-core runs mainly
+because the single NVMe SSD saturates around ~2.62M IOPS, making it hard
+to isolate CPU-side differences with multiple cores on one drive.
+
+On storage servers with multiple NVMe drives using blk-mq per-CPU queues
+and per-core io_uring workers, cross-CPU sharing on the I/O hot path is
+relatively low, so a few percent of per-core CPU overhead may still
+matter under multi-core load.  If helpful, I can also try to get
+multi-core CPU-bound SMP numbers using multiple drives or null_blk.
+
+> Inlining rcu_read_lock() and rcu_read_unlock() for real has proven
+> unattractive in the past due to circular #include dependencies.
+> Failed approaches taken in the past include:
+>
+> 1.	Compute the needed task_struct field offsets at build
+> 	time, and supplying those offsets to __rcu_read_lock() and
+> 	__rcu_read_unlock(), thus avoiding the problematic #include
+> 	of include/linux/sched.h.
+>
+> 2.	Split sched.h into data-structure definitions and other
+> 	definitions, allowing include/linux/rcupdate.h to pull in
+> 	the needed task_struct field definitions without the other
+> 	problematic definitions.
+>
+> 3.	Copy the needed task_struct fields to per-CPU variables, and add
+> 	copying these fields in and out of the task_struct structure to
+> 	the context-switch path.  In some architectures, access to
+> 	per-CPU variables is faster than access to task_struct fields.
+> 	https://lore.kernel.org/all/20191102124559.1135-1-laijs@linux.alibaba.com/
+>
+> 4.	Your ideas here!
+>
+> Thoughts?
+
+I'm not very familiar with RCU internals or low-level arch details, so
+just a few rough thoughts from looking at the current code:
+
+- Making CONFIG_PREEMPT_RCU optional under CONFIG_PREEMPT_DYNAMIC=y (as
+  mentioned above) seems like the simplest and safest option for server
+  workloads.
+
+- For direct inlining, I noticed that include/linux/rcupdate.h already
+  includes <linux/sched.h> since commit 88a90315a99a9 ("rcu: Replace
+  preempt.h with sched.h in include/linux/rcupdate.h"), and
+  migrate_disable()/migrate_enable() also inline their fast paths while
+  keeping the slow path out of line.  I'm not sure if there are still
+  header dependency issues on some architectures, but if direct
+  inlining is viable again (falling back to out-of-line under
+  PROVE_LOCKING, etc.), perhaps wrapping the slow path
+  rcu_read_unlock_special() in a callee-saved thunk similar to
+  preempt_schedule_thunk could also help limit register pressure and
+  code growth on the fast path.
+
+- As for approach #3, putting the counter in per-CPU (e.g. alongside
+  x86's PER_CPU_CACHE_HOT) looks promising from a fast-path perspective,
+  though I don't know enough about the arch-specific and context-switch
+  trade-offs to judge whether it's worth the complexity -- I'll leave
+  that to the RCU and x86 maintainers.
+
+Thanks,
+Fengnan
