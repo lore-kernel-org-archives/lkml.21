@@ -1,96 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.163.59.115
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797368463;
-	b=OpQT6oMm6dR4ohrINeNf4+XPM2sMbb/vDMFfZVmdcQymNKVoX4PZ6HSE7BRruE29vMAm
-	 WVEbcvMWV9aor4jNNNdNHD0ZjbRxdtCtgB6F1Y+MGSiQW2B+vLPMovQWtB1Qm3hs9M0Vy
-	 85mW3JQWghvJ61EUzXF0gzt2etiToZ7mRZQhpF25EKbaB9D2j8pwr0TlqnTr7s+bZeW1/
-	 c94zlhk3htpDKP0nYFgF2PpvjFNNsV5aJt3AdPOnxEcKeU87Zqk4bA1CsMJlM1ACWlUga
-	 Ep5jh1wlUtayGzJ2v/wfG2J6V0vd6k+kVxQX+2b5hmiNNioSkQP/stnpQ6uEcIfit2A==
+	t=1797368508;
+	b=sU3z5aGWKBAXAJ7PbgAZz3E2cW0d6wVdHUlwo7Lf1OOCebMb/DQoFYtwUWlwiSixLEFt
+	 0A7msAU8SbG120ACxDrGHd1Rh3maguMe9sgCs5DNVcc3EVVoYi552H9FJGojkfYDJtWEU
+	 tAlSpKl5M49Bn3lHh4zR0qsKk4dXcd52jDQBiWF7DzlADebQt/4fwc50Jv+XWZKu+MVXS
+	 cGOKYxKZywzbcdyAted+VB8tyWAxfrmFI4GXRB4GAWmPhKu0IRmMmQN3zKJwRE4xmk5jH
+	 KodS5D9PNZYjzvtPR4y2dLyfKy9b+sHMAZw85GnQKID/oDdKKmEd60dTcX2/LcvCdkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797368463;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=SyjjKlQUakWjRcqbfkBssujwOKX1++iwdRv0QjvJaE4=;
-	b=z+hdUKvvuhvBwuDfkaiuy+BNsUCXLozi828L9mMHHzuxXgHeGzrK9rqEOHDUtK0D77V2
-	 VLfvxv7HKZVoEhcf+iqhrXgG9jjkwOLouCn4F2JpaIZ3BdZaGTY3eXhXrRBXydQ41KhjD
-	 uQCkkXoX1+sOq09UT4HeXSThPNqaQcTX9ntlUhnizFah1S7lGCWr2J8atp3yPIHj8UXN4
-	 cZz9KR6Ken7QA0ejeF7TDfDWb6pn1vmUJA8zdN1UgFRQFIBiQt5XPoCsKA2c5lSK260r9
-	 E1KDcvrqtCex4CiTx4BKkd+3Djk51RCiKNLshJK4dNsQD54YRh/1KxDF3TUyYB7ixwg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797368508;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Mailru-Src:X-7564579A:X-77F55803:
+	 X-7FA49CB5:X-87b9d050:X-C1DE0DAB:X-C8649E89:X-D57D3AED:
+	 X-Mailru-Sender:X-Mras;
+	bh=Gn7stGyX6SOAnw/C6NyXHcIidUv8ZNAqefCH/otQ1NE=;
+	b=P3B/xEVKYAMsl25vWPP2ojMdefHVvNaTk7SjioIzl+RjR204hraHn3W8AS17J0WsaxXM
+	 B3O/mPrE5xDhYJ6zwxLGoa9wkwRD+2LUgCdNveC2W6q7Qb6NoXgfaNdC2QQ42eb9gW6yk
+	 eV4URbrLQf1I3OJcuxw2SL75XdOtCRNzEtS5OpIkzHMoPDqPy9dLUC+7KRo5h12P4lTqC
+	 Q/K+6OIV84j5LCcOcQXETrK6wCha+KWaf2ClcdaHPFRiek9S+SogJURhNbNaTU549nH/O
+	 uNY4ATROV99/LRNADOtAuQDQQjB/kuYGDabcIu2dGNm1g/F+I4jsJgpMRbkmBNqMWxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KfZkb9CU;
-	arc=none smtp.remote-ip=74.125.82.47
-Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=mail.ru;
+	spf=pass smtp.mailfrom=mail.ru;
+	dkim=pass header.d=mail.ru header.i=@mail.ru header.a=rsa-sha256 header.s=mail4 header.b="sInqZ/X4";
+	arc=none smtp.remote-ip=95.163.59.115
+Received: from send276.i.mail.ru (send276.i.mail.ru [95.163.59.115])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 53046606A33F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:01:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 53046606A33F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09EDF606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:01:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 09EDF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mail.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KfZkb9CU
-Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5d5fdefe2so1627649c88.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:01:01 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797368461; x=1797973261; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=SyjjKlQUakWjRcqbfkBssujwOKX1++iwdRv0QjvJaE4=;
-        b=KfZkb9CUj5B/qbxUf3t9d8ASKgZHd+cDQotKryd2DVe66GirT9m+f2BuQZC8Poly68
-         XrVjs7wt7Npv9puAegJeEOOhm+NaKRtCMdZzYUS3KrAVf4fb0zV3JNz6AbCAYyNVR+j7
-         gexldSGSgk/lbD8/80CMGmUfELUvMUjAWj29QBqWVh12NvruMlXYDNpryFBqikVn3yPv
-         TJ7/OM/qvmazj+XE2+5NL/gi6LKy9bd5LjGRuySyjMEBY9oP4MvT8lHG35y7g6PtBd6u
-         1Zq6VQEKQo0/oxDzGruXzt0/noEupUlxw6DkSL00KR8Z/GRE34F5bp8/o9u41nAhSzz3
-         XPIg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797368461; x=1797973261;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=SyjjKlQUakWjRcqbfkBssujwOKX1++iwdRv0QjvJaE4=;
-        b=ow9ufP119lvxKGkPzqacL4VGiUAPY0x+5A8g3zS7fiTJsp3SsOdAi1Sie1d9ghJ/Cf
-         YFjOGmpxC+kyw1JOcRA29e5HIpyt+rQA0U33wm8bw3tHutteX+heKehSIK0CuX4megvt
-         OLN8HokCHWu4tsRP8tjNbSBGPVyCqsFURp8omDLBtkNo9Or8wRYGad46Fp9a/JAQi/Sm
-         gEpGWx3HV3QlBb7AvuJpV/RiKjcwluGOyqlZyjyHpn2NuqG5SXDbe21va0+OyreLQTRv
-         CBbULjedK2A15bpX8OZWIL3+j4EdDDqRCMq+2o4PMZaNYkpw0hOcuO4yIL0S9BFvZ+9q
-         YG9Q==
-X-Forwarded-Encrypted: i=1; AL+hErEtVcc5btqAzQjaTMDvEu5Fxbr+56w6Rh2afhMYxEpYm6CNJX370G4lzbu5dYqY1Zxye4NsRRq3irP8/B4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEMSM6kFn6Uqr0IeBzunkzUjXJnUpyvyIlF2Afe1xgW7/gGRR1U
-	vFUkt+A3lTM7OeLfXhUTmK5CwbXu5p9NqNFApz9/KPC6kkWbVDtYnQLe
-X-Gm-Gg: AZFdTZdmBUlKpD4o0uQTA74lg9Pm7doFxXGm96hANrxaI9TULz2KK1vTUmXOyKRTTCW
-	PUHqttKRCaw7Pv1aaI9IxbECdSJdOyNZIGYf2bAFfyKhQsJCaFOu6BBwfAS/DQxclzuB1eVx/dq
-	Bz7KLl19vrrH33OCPfDTIlPmIwf15+D767iJUewW6UoQLOgaxCIzS30lgdXs+3RBEijkPrD5O44
-	w/UuoR93picFrtqQiaf9JOjDRcVUNqhsHoJOcSu/OfiNXKr7tcoZbckWznKiDPdY5Qqqd9GNiCZ
-	0VylQi24Cq9sFJbQICp3b0kPTjo/tTNuQcRPBj9Xlwgu1UwYDpB9EveDlxVTV8/HY5NP0gzazhd
-	VYAMuVrhxIBurnfaiQL17MX+rqYRolIyGwslH+vW5b2TZOzBNKxMXOZjcNZN0sQKmlqHPRvd+OG
-	Qlk1Lm/HpjS0RSqrk5qKNzuHtWd6qsaoymxhxNEDQCJVTnJDhaldqVlqVpNMoqD1GKWncmtOCvM
-	8uq8WrBuWZYwXh+naAkbCe2bIMDFZ+GzDxydhl+JhHkBIClk7ZlborT6PUv6VxEnyyU778azIbg
-	O7Ic9EoqtHabTfY9mD1lvOdUUNi5PDluIN9nhgVVkkVbKLpOwZMXrHPxd4WdMk8QdgK9ddI2QV7
-	m78OkVyevreVx0pj6LkQtgq+2xdUZrsf6VHVE6w==
-X-Received: by 2002:a05:7300:f691:b0:386:9f89:aa80 with SMTP id 5a478bee46e88-38a53be53a2mr903769eec.0.1797368460672;
-        Tue, 15 Dec 2026 13:01:00 -0800 (PST)
-Received: from FKXX2DL94F.bytedance.net ([72.29.204.230])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a51211590sm1892573eec.19.2026.12.15.13.00.59
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 13:01:00 -0800 (PST)
-From: Yifan Feng <evanfengff@gmail.com>
-To: Namjae Jeon <linkinjeon@kernel.org>,
-	Hyunchul Lee <hyc.lee@gmail.com>
-Cc: DaeMyung Kang <charsyam@gmail.com>,
-	Baolin Liu <liubaolin12138@163.com>,
-	ntfs@lists.linux.dev,
-	linux-fsdevel@vger.kernel.org,
+	dkim=pass (2048-bit key, unprotected) header.d=mail.ru header.i=@mail.ru header.a=rsa-sha256 header.s=mail4 header.b=sInqZ/X4
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=mail.ru;
+	s=mail4; h=Content-Transfer-Encoding:MIME-Version:References:In-Reply-To:
+	Message-ID:Date:Subject:Cc:To:From:From:Sender:Reply-To:To:Cc:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Resent-Date:
+	Resent-From:Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:
+	List-Help:List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive:
+	X-Cloud-Ids:Disposition-Notification-To;
+	bh=Gn7stGyX6SOAnw/C6NyXHcIidUv8ZNAqefCH/otQ1NE=; t=1797368506; x=1797458506; 
+	b=sInqZ/X4whmity3CzzU+AnuFZQMPVBS82yHI761lM9xCqwBYwnY4IbMIYOGGElL6C8FX9T/uLr2
+	DHHFbaG1l0SbX4z7UiENAjkElqB5qaCgYZsV51Yl1r/vggOk1DsHE5oM5FmbUde9e/ry+ZOCt4pD9
+	umUrgrwmDS+i6LzHPUZfpyOyQqhkIYyVxVlA20XaG0RmjX78QhpDToWCzh1SAgkQgtqeyTSFyJCSw
+	cp8GJbAKsThmaL0t3A7AzmUaB3wk3jLOF0NC0HuKv/XAohFmBBPcZPDzylWRw59B9u/ZLFQLBtV7I
+	hHDbU6hRxcuxboh/Zuhso60hKjt4cdz6l72A==;
+Received: by exim-smtp-canary-30-77778bf56f-4wqk2 with esmtpa (envelope-from <s.mavlenkov@mail.ru>)
+	id 1xdZeU-00000000Tbg-0Iki; Wed, 16 Dec 2026 00:01:38 +0300
+From: bitey <s.mavlenkov@mail.ru>
+To: intel-gfx@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org,
+	intel-xe@lists.freedesktop.org,
 	linux-kernel@vger.kernel.org,
-	Yifan Feng <evanfengff@gmail.com>
-Subject: [PATCH v2] ntfs: apply the mount options of a remount
-Date: Tue, 15 Dec 2026 13:00:57 -0800
-Message-Id: <20261215210057.38494-1-evanfengff@gmail.com>
-X-Mailer: git-send-email 2.39.3 (Apple Git-146)
+	Jani Nikula <jani.nikula@linux.intel.com>,
+	Rodrigo Vivi <rodrigo.vivi@intel.com>,
+	Joonas Lahtinen <joonas.lahtinen@linux.intel.com>,
+	Tvrtko Ursulin <tursulin@ursulin.net>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Patrik Jakobsson <pjakobsson@suse.de>,
+	bitey <s.mavlenkov@mail.ru>
+Subject: [PATCH v6 0/2] drm/i915/display: Add quirk for unreliable link status on CH7511
+Date: Wed, 16 Dec 2026 00:01:20 +0300
+Message-ID: <20261215210122.12329-1-s.mavlenkov@mail.ru>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261031182948.5605-1-s.mavlenkov@mail.ru>
+References: <20261031182948.5605-1-s.mavlenkov@mail.ru>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,178 +79,64 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Authentication-Results: exim-smtp-canary-30-77778bf56f-4wqk2; auth=pass smtp.auth=s.mavlenkov@mail.ru smtp.mailfrom=s.mavlenkov@mail.ru
+X-Mailru-Src: smtp
+X-7564579A: 646B95376F6C166E
+X-77F55803: 4F1203BC0FB41BD9235A4BBBA87F04091104E9A344CCC001565A56CCCD4EB8EA182A05F538085040891564A355D305D53DE06ABAFEAF6705E2542B75C6FA1F9691E553287458EDC63E3E97FC8DFF7329
+X-7FA49CB5: FF5795518A3D127A4AD6D5ED66289B5278DA827A17800CE7A3DED2DACB82E709C2099A533E45F2D0395957E7521B51C2CFCAF695D4D8E9FCEA1F7E6F0F101C6759CC434672EE6371C2A783ECEC0211ADC4224003CC836476D5A39DEEDB180909611E41BBFE2FEB2BBBEF8871CF9111E02301AE6EDCDD7D272B291E2770B74F9106CDDB61BE4CA1ED0C819B32DFABC24A725E5C173C3A84C3A367EA73E0D98AAD117882F446042972877693876707352026055571C92BF10FF6B57BC7E6449061A352F6E88A58FB86F5D81C698A659EA7E827F84554CEF5019E625A9149C048EE9ECD01F8117BC8BEE2021AF6380DFAD18AA50765F790063735872C767BF85DA227C277FBC8AE2E8B5D9D64F11F3A190A75ECD9A6C639B01B4E70A05D1297E1BBCB5012B2E24CD356
+X-87b9d050: 1
+X-C1DE0DAB: 0D63561A33F958A5352AF1DCA067EE205002B1117B3ED69697421844395D3FC8B2920F75BA9A967FC21EFC0AA0C58C2ABFBD89AD4F5B216C1E618B5D5F965AFD67B9C6E70FBE8DD8B2D1C9E48B6DC60AE2A7E19323554B122E763F503762DF50DEB0B62E64BF45EE4EAF44D9B582CE87C8A4C02DF684249C2E763F503762DF50F2237FE565727C05
+X-C8649E89: 1C3962B70DF3F0AD73CAD6646DEDE1918E10F71CB4DF9F9677DD89D51EBB774225B6776AC983F447FC0B9F89525902EE6F57B2FD27647F25E66C117BDB76D659916E04C5A9B04C02B785435D8869C2951EFBCD4384684DE5BBDB917D427658B175095D639FC182D0B8341EE9D5BE9A0A82223D4F921CD515E1095A6E63650F9DA640AE0B50DD375652EE4E5D9E54FDA4F44A2BDFCEC9DBD838705C4085B645248947CB5EE6AA4F0FCFECA0A3B40025F483DB18EBE73F7D69
+X-D57D3AED: 3ZO7eAau8CL7WIMRKs4sN3D3tLDjz0dLbV79QFUyzQ2Ujvy7cMT6pYYqY16iZVKkSc3dCLJ7zSJH7+u4VD18S7Vl4ZUrpaVfd2+vE6kuoey4m4VkSEu53w8ahmwBjZKM/YPHZyZHvz5uv+WouB9+ObcCpyrx6l7KImUglyhkEat/+ysWwi0gdhEs0JGjl6ggRWTy1haxBpVdbIX1nthFXOcIETfglQORZ0zpDET4ZrlAo0bq3TDyw5v+G6YiroYwWvWt06DodQE=
+X-Mailru-Sender: 689FA8AB762F73937C9FA53A4753B3136948A5CF262DCDC181CAAEE7AB0CE16057AEF8635E0B48F4F3CDC8BC78C4DE7BDA68109F586B92E9CCFD498835386E8A2DDEA15287B001569AA14EBBF425EE34BC7555A253F5B2000D4ABDE8C577C2ED
+X-Mras: Ok
 
-A remount parses its options into a new struct ntfs_volume, which
-ntfs_reconfigure() never reads.  So a remount accepts every option and
-applies none of them:
+Split the DPCD quirks mask reset that was part of v5 to a standalone
+patch, as requested. Patch 2/2 relies on 1/2: the CH7511 quirk
+matches hotpluggable sinks, and without the reset it would stick to
+whatever is plugged into the connector afterwards.
 
-  # mount -t ntfs /dev/vda /mnt
-  # mount -o remount,uid=1000,windows_names /dev/vda /mnt
-  # grep -c 'uid=1000.*windows_names' /proc/mounts
-  0
-  # touch /mnt/PRN
-  # ls /mnt
-  PRN
+Changes since v5:
+- Split the intel_dp->quirks.mask reset to a separate patch and
+  removed the comment above it (Jani)
+- Rebased on top of v7.4-rc7
 
-Record which options a remount names and copy those to the volume at
-the end of ntfs_reconfigure().  The other options keep their value.
-uid, gid and the masks then apply to the inodes that are read after
-the remount.
+History:
 
-The character set and the case sensitivity cannot change while the
-volume is mounted.  Accept them with the value in use, which mount(8)
-passes on every remount, and refuse another value, as
-streams_interface and mft_zone_multiplier do.
+v5:
+- Rename the quirk to QUIRK_DP_LINK_STATUS_UNRELIABLE and drop the
+  commit subject mention of the interlane align bit, since the quirk
+  now covers the whole link status (Sashiko)
+- Skip the link status check entirely for quirked sinks instead of
+  synthesizing link status bits (Sashiko)
+- Clear intel_dp->quirks.mask before scanning the quirk table to
+  prevent stale quirks from a previously connected sink and repeated
+  quirk messages on connector re-detection (Sashiko)
+- Use drm_info_once() for the quirk message (Sashiko)
 
-Fixes: 6251f0b0de7d ("ntfs: update super block operations")
-Signed-off-by: Yifan Feng <evanfengff@gmail.com>
----
-v2: apply only the options that the remount names, as ext4 does. v1
-copied the options of the volume into the context when it was created
-and installed all of them, so a context made with fspick() before
-another remount undid that remount (found by DaeMyung Kang).
-v1: https://lore.kernel.org/r/20261214223409.44282-1-evanfengff@gmail.com
+v4:
+- Also force the per-lane status bits (CR_DONE / CHANNEL_EQ_DONE /
+  SYMBOL_LOCKED). On Ivy Bridge the CH7511 zeroes the entire lane
+  status registers after training (ln0_1 = ln2_3 = 0x00), so forcing
+  only the INTERLANE_ALIGN_DONE bit is not enough to stop the retrain
+  loop.
+- Rebased on top of v7.3
 
-On ntfs-next (edf49e2d1190). Tested in QEMU (arm64) as v1 was, with the
-same results, and with the case of the review for 15 options: the
-option of the other remount stays (with v1 it was lost). Also on a
-kernel with KASAN and lockdep: no report.
-Found and written with the help of an AI coding assistant.
+v3:
+- Match on all devices with a CH7511, instead of only VLV
+- Rebased on top of drm-tip
+- Additional "Closes" tag
 
- fs/ntfs/super.c  | 70 ++++++++++++++++++++++++++++++++++++++++++++++++
- fs/ntfs/volume.h |  2 ++
- 2 files changed, 72 insertions(+)
 
-diff --git a/fs/ntfs/super.c b/fs/ntfs/super.c
-index 1e60d68e376d..f482a492c655 100644
---- a/fs/ntfs/super.c
-+++ b/fs/ntfs/super.c
-@@ -168,6 +168,14 @@ static int ntfs_parse_param(struct fs_context *fc, struct fs_parameter *param)
- 		break;
- 	case Opt_nls:
- 	case Opt_charset:
-+		if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE) {
-+			if (!strcmp(param->string,
-+				    NTFS_SB(fc->root->d_sb)->nls_map->charset))
-+				break;
-+			ntfs_warning(fc->root->d_sb,
-+				     "Cannot change iocharset on remount.");
-+			return -EINVAL;
-+		}
- 		if (vol->nls_map)
- 			unload_nls(vol->nls_map);
- 		vol->nls_map = load_nls(param->string);
-@@ -292,19 +300,70 @@ static int ntfs_parse_param(struct fs_context *fc, struct fs_parameter *param)
- 		return -EINVAL;
- 	}
- 
-+	if (fc->purpose == FS_CONTEXT_FOR_RECONFIGURE)
-+		__set_bit(opt, &vol->remount_opts);
- 	return 0;
- }
- 
-+static const struct {
-+	u8 opt;
-+	u8 flag;
-+} ntfs_flag_options[] = {
-+	{ Opt_show_sys_files, NV_ShowSystemFiles },
-+	{ Opt_show_meta, NV_ShowSystemFiles },
-+	{ Opt_sys_immutable, NV_SysImmutable },
-+	{ Opt_nohidden, NV_ShowHiddenFiles },
-+	{ Opt_hide_dot_files, NV_HideDotFiles },
-+	{ Opt_check_windows_names, NV_CheckWindowsNames },
-+	{ Opt_discard, NV_Discard },
-+	{ Opt_disable_sparse, NV_DisableSparse },
-+	{ Opt_native_symlink, NV_NativeSymlinkRel },
-+	{ Opt_symlink, NV_SymlinkNative },
-+};
-+
-+static void ntfs_apply_options(struct ntfs_volume *vol,
-+			       const struct ntfs_volume *new)
-+{
-+	unsigned long opts = new->remount_opts;
-+	int i;
-+
-+	if (opts & BIT(Opt_uid))
-+		vol->uid = new->uid;
-+	if (opts & BIT(Opt_gid))
-+		vol->gid = new->gid;
-+	if (opts & (BIT(Opt_umask) | BIT(Opt_fmask)))
-+		vol->fmask = new->fmask;
-+	if (opts & (BIT(Opt_umask) | BIT(Opt_dmask)))
-+		vol->dmask = new->dmask;
-+	if (opts & BIT(Opt_errors))
-+		vol->on_errors = new->on_errors;
-+	if (opts & BIT(Opt_preallocated_size))
-+		vol->preallocated_size = new->preallocated_size;
-+	for (i = 0; i < ARRAY_SIZE(ntfs_flag_options); i++) {
-+		if (opts & BIT(ntfs_flag_options[i].opt))
-+			assign_bit(ntfs_flag_options[i].flag, &vol->flags,
-+				   test_bit(ntfs_flag_options[i].flag,
-+					    &new->flags));
-+	}
-+}
-+
- static int ntfs_sync_volume_dirty_state(struct ntfs_volume *vol);
- 
- static int ntfs_reconfigure(struct fs_context *fc)
- {
- 	struct super_block *sb = fc->root->d_sb;
- 	struct ntfs_volume *vol = NTFS_SB(sb);
-+	struct ntfs_volume *new = fc->s_fs_info;
- 	int err;
- 
- 	ntfs_debug("Entering with remount");
- 
-+	if (new->remount_opts & (BIT(Opt_case_sensitive) | BIT(Opt_nocase)) &&
-+	    NVolCaseSensitive(new) != NVolCaseSensitive(vol)) {
-+		ntfs_warning(sb, "Cannot change case sensitivity on remount.");
-+		return -EINVAL;
-+	}
-+
- 	err = sync_filesystem(sb);
- 	if (err) {
- 		ntfs_warning(sb, "Failed to sync the filesystem.");
-@@ -415,6 +474,17 @@ static int ntfs_reconfigure(struct fs_context *fc)
- 		}
- 	}
- 
-+	ntfs_apply_options(vol, new);
-+	if (fc->sb_flags & SB_POSIXACL)
-+		sb->s_flags |= SB_POSIXACL;
-+	if (NVolDisableSparse(vol))
-+		vol->preallocated_size = 0;
-+	if (NVolDiscard(vol) && !bdev_max_discard_sectors(sb->s_bdev)) {
-+		ntfs_warning(sb,
-+			"Discard requested but device does not support discard.  Discard disabled.");
-+		NVolClearDiscard(vol);
-+	}
-+
- 	ntfs_debug("Done.");
- 	return 0;
- }
-diff --git a/fs/ntfs/volume.h b/fs/ntfs/volume.h
-index ed5c0ccb9cd9..6374c0b37820 100644
---- a/fs/ntfs/volume.h
-+++ b/fs/ntfs/volume.h
-@@ -93,6 +93,7 @@
-  * @lcn_empty_bits_per_page: Number of empty bits per page in the LCN bitmap.
-  * @precalc_work: Work structure for background pre-calculation tasks.
-  * @preallocated_size: reallocation size (in bytes).
-+ * @remount_opts: Options named by a remount, one bit for each Opt_* value.
-  */
- struct ntfs_volume {
- 	struct super_block *sb;
-@@ -167,6 +168,7 @@ struct ntfs_volume {
- 	unsigned int *lcn_empty_bits_per_page;
- 	struct work_struct precalc_work;
- 	loff_t preallocated_size;
-+	unsigned long remount_opts;
- };
- 
- /*
+bitey (2):
+  drm/i915/display: Reset DPCD quirks on re-detection
+  drm/i915/display: Add quirk for unreliable link status on CH7511
 
-base-commit: edf49e2d1190c50c0a1315cc1fc8171fee415648
+ .../drm/i915/display/intel_dp_link_training.c | 12 ++++++++++++
+ drivers/gpu/drm/i915/display/intel_quirks.c   | 19 +++++++++++++++++++
+ drivers/gpu/drm/i915/display/intel_quirks.h   |  1 +
+ 3 files changed, 32 insertions(+)
+
 -- 
-2.39.3 (Apple Git-146)
+2.56.1
 
