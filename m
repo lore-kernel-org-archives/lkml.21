@@ -1,51 +1,51 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331574;
-	b=gErDcV1ArZGm5u8wNYTbv2kVZ5AKyUsmj+ExLwUpvZ6FfoPa5eNGebGl7FM2ZIgbK034
-	 EH6rENVt58PvASOoJAoAXRAncf76MnvAe/p95H5MNoC23aaGKUtuiJE/dkcy2TALEdiZ2
-	 mTci7N/JHiETcJje5ueZjkZDZwcdFIEz/s7kuiXnQP0LQ3xC0FepGIItv80EBdH49qMGM
-	 HVK99bcGysP1NWP5SUGmzi7azPagmfPiUOgCfM+TFMdz4u6wW44Q4w7agEEUdVuidngSj
-	 PUzPzQH4wb2nuh+JklWb/9uG+HS5bgz1GYojKdL6HSyfqnY9qFbfCg0e9vg/V2r3iqg==
+	t=1797331577;
+	b=R69lxrjJejMhoMxZ5ZhG+AGh/p1mFqvlC/Z7hd0Rt0Fn4j19Z7t9mf0Y48biJ2yvHhXr
+	 BZRoxxYC9IENHtQ2pC8p6uUTUxdjdiaEHWJevdK9IHCvlZ/PFEE6KsgjFGlCZderCzato
+	 RiWXYuwXryj8wutOoHs89Xk0R35S0uIC7OnPdJK68p22O6UsY9hX80O96NHV3fbhrk8u7
+	 oi9+GmloAsyAIMZGxt+G0KCgR/m8hS7k24BZISH3NvAA9+JWOvQjRWGO3/IS4mtRS9oSj
+	 hWD1Pzi2bmiiyF2bL1gdQmPhFKDPzR/e6uRAELY2BM5T+v4viiNZqNDmOQokKZi3ZBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331574;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331577;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cf/ARo1fpufuVmNSUlIfQaQ1DyLgDg56UaM1n8Zo8S0=;
-	b=h3uEhtU9TzHoqILI8KwzO+46wesUz80NPplg0pANmACONaXBGsyaHyL8GBMrGqQ28HiJ
-	 avQ43gTxvBbrwSROc4z2r4q1y7LFexbtuY8KJ0SfVivI/fNrDHBKSKviHgEXGF5bIiECp
-	 /ryLjD+j64HlS2kpdY0EXW5ottK5++Av8pb+B5WRv6FpPlbMLHRXllRHB4o3lr7+SAAsP
-	 11XkY2UgramHOKFqhS3epVQoB9Lvtf98tUZ0KyfvK5DiO2WvreQM0RqRK0TTE5+26mWnZ
-	 LwmF9bBEO/9uRylLprby5uNdbYu6F8tsvrSGQPfw3o6fgWBZUzdq/tjk7G6B/r6yzDA==
+	bh=iFEOx9E4jJgPCQFiO1nWV+n8vwONLZFVUMMuWRkkBNM=;
+	b=vssmwehmIN2n+WTkmI+BXWNZ6f7lncWyS88SbIY5z0466dTqwa673gbvYrz7yxdm6MT8
+	 IA6+PAzuhxyOj22Lpei9TpNRWpf6Gz6QL1GjsvyHItDQQa3Fz1t0DAWS1fZ3RLbwJfENh
+	 l6uzUlUTgG8QDb0wdfU2+XczAf4TMwb49HqwO2Nz5xTqSRZzyQJMBaL1G+SgvOaoKmkeV
+	 Nth0G96+eukkIFgNtFxupaQaPX7Ujb+LsH2uFkCeO+q1/P0cRnqPM05RrJGHfXK/uEIhU
+	 10fFXv1Lpdjn4lVG2YJtiSU3w25FkvbAuC4BbwTFhtlRdkA6052FIHTRStfFTqf7RAg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hucNPD6+;
+	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pP60tfWO;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F5FF606A31D;
-	Tue, 15 Dec 2026 10:46:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E86A7606A331;
+	Tue, 15 Dec 2026 10:46:16 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=hucNPD6+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2770A1F01564;
-	Tue, 15 Dec 2026 10:46:12 +0000 (UTC)
+	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=pP60tfWO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E83E21F0156A;
+	Tue, 15 Dec 2026 10:46:15 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797331573;
-	bh=cf/ARo1fpufuVmNSUlIfQaQ1DyLgDg56UaM1n8Zo8S0=;
+	s=korg; t=1797331576;
+	bh=iFEOx9E4jJgPCQFiO1nWV+n8vwONLZFVUMMuWRkkBNM=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=hucNPD6+V49//MwBYN+lD6dtPmnrizatTWOWRY93evDkWKdiOrfNatb9itKGGGdlN
-	 l10P/aHnxdxAfYWDOk5KmiCrqmjD5dcWNEFk5ub0136uU47G91kMfso4cIE5dYDy+X
-	 iJulcw2rhv+TNEXX4c2h//Uxwu0OtD1xZ2op0J5U=
-Date: Tue, 15 Dec 2026 11:43:10 +0100
+	b=pP60tfWOL5oIArFjGquREL2nMtZJyd0QanZvWLwUcHKxonhrsxaMLU3vOcul56W8M
+	 5SuwE5e9x8pu+mGS0AiMMfjVF0av86CVm+lQjXYehbw1TNlHU+xdW3yclYwd7E+eSh
+	 o59T/+TdygmMuDU9dpm3xWMkhQuGtLpIZVn9ozsc=
+Date: Tue, 15 Dec 2026 11:43:45 +0100
 From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
 To: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
-Cc: Neill Kapron <nkapron@google.com>, firefly0158@163.com,
-	linux-usb@vger.kernel.org, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	syzbot+7b70c4a6021fd49c4151@syzkaller.appspotmail.com
-Subject: Re: [PATCH] usb: gadget: f_hid: reject a report_length of zero
-Message-ID: <2026121528-unlimited-unmoral-0292@gregkh>
-References: <20261215103925.1323-1-zhaimingbing@cmss.chinamobile.com>
+Cc: "Michael S. Tsirkin" <mst@redhat.com>, Amit Shah <amit@kernel.org>,
+	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] virtio_console: treat the ports as unplugged after a
+ failed restore
+Message-ID: <2026121522-aware-sizable-c1e2@gregkh>
+References: <2026121512-guiding-reversing-07cc@gregkh>
+ <20261215102303.1039-1-zhaimingbing@cmss.chinamobile.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -57,26 +57,14 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261215103925.1323-1-zhaimingbing@cmss.chinamobile.com>
+In-Reply-To: <20261215102303.1039-1-zhaimingbing@cmss.chinamobile.com>
 
-On Tue, Dec 15, 2026 at 06:39:25PM +0800, Mingbing Zhai wrote:
-> F_HID_OPT(report_length, 16, 65535) only range-checks the upper bound,
-> so a report_length of 0 can be written through configfs.  hidg_bind()
-> then programs that zero into wMaxPacketSize of every endpoint
-> descriptor, and usb_ep_enable() warns about the bad maxpacket when the
-> function is bound to a UDC:
+On Tue, Dec 15, 2026 at 06:23:03PM +0800, Mingbing Zhai wrote:
+> The splice check was a fast-path bail for the persistent unplugged
+> state; the authoritative gate is under port->outvq_lock in
+> __send_to_port().  The truncated subject was my send-side bug, sorry.
 > 
->   usb_ep_enable: ep1in: bad maxpacket!
 > 
-> Reject it at the configfs store, like the interval attribute already
-> does for its own range.
 
-This feels like a lot of extra code for something that doesn't matter
-(i.e. root only can do this, and it's not a failure either.)
-
-So why should we take this?  Have you hit this in real systems with real
-userspace configurations?
-
-thanks,
-
-greg k-h
+There is no context here at all, please do not let LLMs send email to
+people, otherwise those people will just delete the message.
