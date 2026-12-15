@@ -1,60 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351962;
-	b=ZFeIhRwXQ4QCL25szSrbua/bE5AvTx8CfPlxW1CwE/kPrw5viRnP9gxua/HLDXI5IJ7C
-	 tifW1hbv0o7IVDqgCp6k4eAahf50vEaBWGo513nBhu0VZ7p48AaXFFTLF3gsbo1s+XX1o
-	 PPuWyN1YBfQvci3NoeozZYIT9gsD6+HkfsosGHv6xAnkJv3S+f20aeE3DPs76cwrMtHWm
-	 CA/B6VONW6Lvnb9gKpaskrGTZDnMQmsJ8YVKH7OQ1zowPtr48cSAIIH8yCm1HEkO/a0es
-	 YBMJ7AVprTrYhcNhajBK4sPXOjBqJfzznmQtmSkLLt8rHKVspvor8YFPjvPTvGKWWMA==
+	t=1797351965;
+	b=oavjazPvnKDhQY4av4+tpmDhz5EvZFD2bVQwPS6j6PwN+/7fLXirUk5EuhGk/Q3p9wxc
+	 Yz172OzcMkAXTpR3WclJJQsaMXbmD1MGKuH6jjhL1IGxgkwqulz+yJObrcgJ+k+5I5M8E
+	 1Gpa9G6UiiCINpu5cly4RBJWJIWCR9Y+H6FUkLJp8QD5dh9LTUxfQN/6BN1LrE0NVOR1e
+	 3ZcILoYVO+bJDAtkWy+TQLjnnZGDZ94NeSwkdR6X88sogYj+ks/M72aWG9cE/wqBZDaal
+	 l1wWMf0HMeXHGPtjXm4o24vz2eUc6w7m72siXE+A7CJ/dt0YHXDyKWEMTMeIpS63ipw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351962;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Subject:
-	 Date:Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:
-	 X-Developer-Key:X-Last-TLS-Session-Version;
-	bh=R2+SdN3PCVLFXXZ0R/kVyPVaPdq5zzYxpkEFzMO+ae8=;
-	b=DQoQHLEuWj66ZpwRT1XGajZWpWuG/yEVEd870g8GIKWrIRG/wraytTONvvUgAjuh7EkX
-	 N9CKIjiSWyTkPM03cM9Qf6yyV7XMzbkrQq40a3BIXlgb/3R+uOWuqHMvyU2qhfHULBtcG
-	 QfqCvpNK5c6Sf3sLrww0iPCrLWceuh1KScf61M/+AHg+mTVmAn6cEPGfyDwlhoqJ7E8g0
-	 +GAl9WbcQZKHJ+rGgOA0h6NvpNSAjU7Set5/N48bMPEi7vmWKTMA7ge54K2neoYfI4B0r
-	 J4DyFhqzoB2CsQOMMH750YrfqGRDDBHZT4XG81fmIVamtC4ezdVDy0S9zZlJQaBHlag==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351965;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Last-TLS-Session-Version;
+	bh=wS2MdUsUv3vivtqVW5F/VMf0GNRuUIcnQJ359/gyYnU=;
+	b=2eJV9qMmEIdfWgfvqqUyJzc+BcJD581QijbnmduyY5T96xF8kAjc9B3b/9BD8Lzz8Xag
+	 /90gqtVYXfb3TGM2iKbS7I3WCVI1O+EIZrrE0Lnj4sNIwNmsxtOQShfk9ZOWxsyresV0P
+	 Vx9/FKW7VYhHwUQa41meAvnRnxVfDIKWomyNW7+/arudU4pxDpvBppRZIR0MaOunFNAlP
+	 cqBZwXfUeW0EXR4TWBaR261IhV0k21pPFEyFvefo4ZbbNXxJn7YVjQmg8d0pWdG8+CnYp
+	 jRBKQD4Ef6bvOpfco/DL+u4hP9Ns8jnA6aMsjEQuxv9jJmRAyr1nzIOUrSWQbPXguIg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b="oZP/dhxJ";
-	arc=none smtp.remote-ip=185.246.84.56
-Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NtdmX9p0;
+	arc=none smtp.remote-ip=185.246.85.4
+Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C0D01606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:26:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C0D01606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48567606A32F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:26:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48567606A32F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=oZP/dhxJ
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=NtdmX9p0
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-02.galae.net (Postfix) with ESMTPS id 0B08A1A1ACE;
-	Tue, 15 Dec 2026 16:25:54 +0000 (UTC)
+	by smtpout-03.galae.net (Postfix) with ESMTPS id DD7544E419D0;
+	Tue, 15 Dec 2026 16:26:03 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id D3B7260080;
-	Tue, 15 Dec 2026 16:25:53 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id D7052103C10B3;
-	Tue, 15 Dec 2026 17:25:47 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id B325560080;
+	Tue, 15 Dec 2026 16:26:03 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 6FA53103C1470;
+	Tue, 15 Dec 2026 17:25:58 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797351949; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding; bh=R2+SdN3PCVLFXXZ0R/kVyPVaPdq5zzYxpkEFzMO+ae8=;
-	b=oZP/dhxJ20/LxJEdM8KAERMA5VwF3X3JMZfb5LiKYwnNTeo8s6P/7ceBmn2x2DNcMDa+8z
-	CFskLxQmLcaBxgKOeegjzbCOqXDZYWBbAtCtMATjjBkjB3diU/u+VlS6th+ocPMKbo7KZC
-	itlYy07mns5YAdTqQUgiuob12n3sK3wGxXHxtaGqL3Nc1ZHEK7/qugrcDEQSeF8cMJrJSA
-	rpN4mDT50WQkgjxRXPFEug1V65TPwNTOaoTpjWhSFg2PUqILtKqq3aOKj/ccvmmwvzmRoz
-	23IUO+vFMjKzCGDNi5wBjzxml9Iwt2IGR5JzyjCHBYL3zD4CCzUHvvdAlCnDxg==
+	t=1797351959; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=wS2MdUsUv3vivtqVW5F/VMf0GNRuUIcnQJ359/gyYnU=;
+	b=NtdmX9p0bclMK84BJV8l3u27Z36N1xr5A8N3MNqdabn1yHQHXestNBg79vSZBHv9BOe2mg
+	UOTD8RrxJH0SqVMv9uoiMvLZ7dp8oR8vGFD3EaYxNlupKzNSo1RFdSXhuODcxP60aQuJde
+	3DlfU+x8tYHbE2hi5WKy4GLjbk+vFQ2oHyKC62Y6n6k9zLNcIRMo3Os7QZXmmutXmw99K8
+	gY+xxtdNeLP+SEWbTe2B5wFEFx+Hu6pMaBUi2YeH3qxam0xf45p648wCj4ZdYFK+gxEH+K
+	4dOoPCrHuxTRNbK1YWOQ259MRBkgyDYySSi7F01tpXd2kH936lvDknohl+S/FQ==
 From: Paul Louvel <paul.louvel@bootlin.com>
-Subject: [PATCH v6 0/6] watchdog: w83627hf_wdt: Convert driver to the
- driver model and add minute support
-Date: Tue, 15 Dec 2026 17:25:39 +0100
-Message-Id: <20261215-w83627hf_wdt-improvements-v6-0-5c8f4498d1aa@bootlin.com>
+Date: Tue, 15 Dec 2026 17:25:41 +0100
+Subject: [PATCH v6 2/6] watchdog: w83627hf_wdt: Convert to platform driver
+ model
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,14 +66,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/4XS0U7DIBSA4VdpuBYDp3CAXfkexhhgB4ex7Wy7T
- rPs3WXrYjaX1MuT0K//oT2wgfpMA1tVB9bTlIfctWXAh4rFjW/fiOd1mRkIQGFkzfe2RjCb9Lp
- fjzw3276bqKF2HHjwUKOS2qyRWHl+21PKX2f7+WWeh114pziewMuJnj535aXjfIwFPxCPXdPkc
- VUJsJRcdEgOpTOlwFoTRRIOFCg0Dpz1niy7jl1Vc6rQt6ltHFECrrnzQmJIJroaV5Nip7RNHsa
- u/z7fwiTPJbMCamHhSXLBjQykknaU6vQUum78yO1j2eAUdTH0f4Yi52VQZMGZG+PUNsF1Dy5ZU
- KzyCbQHj1EA3Fv1ryWFWNytLpYlMEFLq52me0tdWYs/xqSKFTBhQOGdRry39JUFYsnSxXIiACB
- aleKf+zoejz9QyCUX0wIAAA==
-X-Change-ID: 20260713-w83627hf_wdt-improvements-ba2364157d6e
+Message-Id: <20261215-w83627hf_wdt-improvements-v6-2-5c8f4498d1aa@bootlin.com>
+References: <20261215-w83627hf_wdt-improvements-v6-0-5c8f4498d1aa@bootlin.com>
+In-Reply-To: <20261215-w83627hf_wdt-improvements-v6-0-5c8f4498d1aa@bootlin.com>
 To: Wim Van Sebroeck <wim@linux-watchdog.org>, 
  Guenter Roeck <linux@roeck-us.net>
 Cc: Tzung-Bi Shih <tzungbi@kernel.org>, linux-watchdog@vger.kernel.org, 
@@ -81,109 +76,255 @@ Cc: Tzung-Bi Shih <tzungbi@kernel.org>, linux-watchdog@vger.kernel.org,
  Thomas Petazzoni <thomas.petazzoni@bootlin.com>, 
  Paul Louvel <paul.louvel@bootlin.com>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797351947; l=3999;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797351947; l=6934;
  i=paul.louvel@bootlin.com; s=20260313; h=from:subject:message-id;
- bh=LwKqgZsE1nr2epHpi5dlf188fHd6AK9OsKjzyHAzYvA=;
- b=4+0/qwaELe6hGUkP5h4FI2WFq9P8j0xYP5F4GOZw7dww2CZGjZfT6bSYQLydwj0sbfHQDayBP
- qG/O0CV7kCPCH43i+hiX3VJicmaE8GmmzS/KvfYqnCow0VvxX+WtrQD
+ bh=1aSGaBdLKUOcQP0ZvAyf4A+7Na9HunYA6Wm7tDQdK/I=;
+ b=YB+GYR757oqtxd6fJ9axz+Tyc1lSppKjrnJCIH7Kd00Z+HRyTlbmZqKXhKCpKJoD/QenTllPF
+ 7WBreI60mgaBFt4PjADee2oYW3HgAzulWF/Fun3MXpRYyEA2J6CXujB
 X-Developer-Key: i=paul.louvel@bootlin.com; a=ed25519;
  pk=eLW50NT18UAvUT5cAcYf88zNbBCZDLFXuptpyLVhVIU=
 X-Last-TLS-Session-Version: TLSv1.3
 
-Hi,
+This driver is not yet converted to the driver model.
+Convert it and add missing error messages in probe.
 
-This series aims to improve driver readability and convert it to the
-Linux driver model by means of a platform driver.
-Furthermore, support for minute-based counting has been added to allow
-timeout values longer than 255 seconds. When setting a timeout value
-that is not a multiple of 60 seconds, the value is rounded up to the
-nearest multiple.
-
-Notes:
-
-  - PATCH #1: I could not introduce a macro for each hard-coded value in
-    this driver, since some datasheets are not available (to my
-    knowledge) on the internet.
-
-This series was tested on a x86-64 board featuring a Nuvoton NCT6126
-Super I/O chip.
-
-Best regards,
-
-To: Wim Van Sebroeck <wim@linux-watchdog.org>
-To: Guenter Roeck <linux@roeck-us.net>
-Cc: Tzung-Bi Shih <tzungbi@kernel.org>
-Cc: linux-watchdog@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-Cc: Thomas Petazzoni <thomas.petazzoni@bootlin.com>
-
+Reviewed-by: Tzung-Bi Shih <tzungbi@kernel.org>
 Signed-off-by: Paul Louvel <paul.louvel@bootlin.com>
 ---
-Changes in v6:
-- Added a patch to remove the 'early_disable' module parameter which is
-  no longer needed.
-- Added Tzung-Bi Shih's Reviewed-by tags, fixed a nit in patch #3.
-- Re-parent on watchdog-next.
-- Link to v5: https://patch.msgid.link/20261020-w83627hf_wdt-improvements-v5-0-90b226684fc7@bootlin.com
+ drivers/watchdog/w83627hf_wdt.c | 165 ++++++++++++++++++++++++++--------------
+ 1 file changed, 106 insertions(+), 59 deletions(-)
 
-Changes in v5:
-- Dropped patch #1 as it does not fix anything.
-- Fixed nits and style problems reported by Tzung-Bi.
-- Link to v4: https://patch.msgid.link/20261013-w83627hf_wdt-improvements-v4-0-b6f6b60a9566@bootlin.com
+diff --git a/drivers/watchdog/w83627hf_wdt.c b/drivers/watchdog/w83627hf_wdt.c
+index 1099a2e5f7e3..db35b5a92fc4 100644
+--- a/drivers/watchdog/w83627hf_wdt.c
++++ b/drivers/watchdog/w83627hf_wdt.c
+@@ -30,6 +30,7 @@
+ #include <linux/bits.h>
+ #include <linux/module.h>
+ #include <linux/moduleparam.h>
++#include <linux/platform_device.h>
+ #include <linux/types.h>
+ #include <linux/watchdog.h>
+ #include <linux/ioport.h>
+@@ -130,6 +131,11 @@ MODULE_PARM_DESC(early_disable, "Disable watchdog at boot time (default=0)");
+ #define WDT_CTRL_RISING_EDGE_KBD_RESET	BIT(2)
+ #define WDT_CTRL_MINUTE_MODE		BIT(3)
+ 
++struct w83627hf_data {
++	struct watchdog_device wdd;
++	struct watchdog_info info;
++};
++
+ static void superio_outb(int reg, int val)
+ {
+ 	outb(reg, WDT_EFER);
+@@ -327,10 +333,6 @@ static unsigned int wdt_get_time(struct watchdog_device *wdog)
+  *	Kernel Interfaces
+  */
+ 
+-static struct watchdog_info wdt_info = {
+-	.options = WDIOF_SETTIMEOUT | WDIOF_KEEPALIVEPING | WDIOF_MAGICCLOSE,
+-};
+-
+ static const struct watchdog_ops wdt_ops = {
+ 	.owner = THIS_MODULE,
+ 	.start = wdt_start,
+@@ -339,14 +341,6 @@ static const struct watchdog_ops wdt_ops = {
+ 	.get_timeleft = wdt_get_time,
+ };
+ 
+-static struct watchdog_device wdt_dev = {
+-	.info = &wdt_info,
+-	.ops = &wdt_ops,
+-	.timeout = WATCHDOG_TIMEOUT,
+-	.min_timeout = 1,
+-	.max_timeout = 255,
+-};
+-
+ /*
+  *	The WDT needs to learn about soft shutdowns in order to
+  *	turn the timebomb registers off.
+@@ -463,6 +457,58 @@ static int wdt_find(int addr)
+ 	return ret;
+ }
+ 
++static int wdt_probe(struct platform_device *pdev)
++{
++	const struct platform_device_id *id = platform_get_device_id(pdev);
++	struct device *dev = &pdev->dev;
++	struct watchdog_device *wdd;
++	struct w83627hf_data *data;
++	enum chips chip;
++	int ret;
++
++	dev_info(dev, "WDT driver initialising\n");
++
++	if (!id)
++		return dev_err_probe(dev, -EINVAL, "failed to get chip id\n");
++
++	chip = id->driver_data;
++
++	data = devm_kzalloc(dev, sizeof(*data), GFP_KERNEL);
++	if (!data)
++		return -ENOMEM;
++
++	data->info.options = WDIOF_SETTIMEOUT | WDIOF_KEEPALIVEPING | WDIOF_MAGICCLOSE;
++	snprintf(data->info.identity, sizeof(data->info.identity), "%s Watchdog",
++		 id->name);
++
++	wdd = &data->wdd;
++
++	wdd->parent = dev;
++	wdd->info = &data->info;
++	wdd->ops = &wdt_ops;
++	wdd->timeout = WATCHDOG_TIMEOUT;
++	wdd->min_timeout = 1;
++	wdd->max_timeout = 255;
++
++	watchdog_set_drvdata(wdd, data);
++	watchdog_init_timeout(wdd, timeout, NULL);
++	watchdog_set_nowayout(wdd, nowayout);
++	watchdog_stop_on_reboot(wdd);
++
++	ret = w83627hf_init(wdd, chip);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to initialize watchdog\n");
++
++	ret = devm_watchdog_register_device(dev, wdd);
++	if (ret)
++		return dev_err_probe(dev, ret, "failed to register watchdog\n");
++
++	dev_info(dev, "initialized. timeout=%d sec (nowayout=%d)\n",
++		 wdd->timeout, nowayout);
++
++	return 0;
++}
++
+ /*
+  * On some systems, the NCT6791D comes with a companion chip and the
+  * watchdog function is in this companion chip. We must use a different
+@@ -489,36 +535,48 @@ static const struct dmi_system_id wdt_dmi_table[] __initconst = {
+ 	{}
+ };
+ 
++static const struct platform_device_id wdt_ids[] = {
++	{ .name = "W83627HF", .driver_data = w83627hf },
++	{ .name = "W83627S", .driver_data = w83627s },
++	{ .name = "W83697HF", .driver_data = w83697hf },
++	{ .name = "W83697UG", .driver_data = w83697ug },
++	{ .name = "W83637HF", .driver_data = w83637hf },
++	{ .name = "W83627THF", .driver_data = w83627thf },
++	{ .name = "W83687THF", .driver_data = w83687thf },
++	{ .name = "W83627EHF", .driver_data = w83627ehf },
++	{ .name = "W83627DHG", .driver_data = w83627dhg },
++	{ .name = "W83627UHG", .driver_data = w83627uhg },
++	{ .name = "W83667HG", .driver_data = w83667hg },
++	{ .name = "W83667DHG-P", .driver_data = w83627dhg_p },
++	{ .name = "W83667HG-B", .driver_data = w83667hg_b },
++	{ .name = "NCT6775", .driver_data = nct6775 },
++	{ .name = "NCT6776", .driver_data = nct6776 },
++	{ .name = "NCT6779", .driver_data = nct6779 },
++	{ .name = "NCT6791", .driver_data = nct6791 },
++	{ .name = "NCT6792", .driver_data = nct6792 },
++	{ .name = "NCT6793", .driver_data = nct6793 },
++	{ .name = "NCT6795", .driver_data = nct6795 },
++	{ .name = "NCT6796", .driver_data = nct6796 },
++	{ .name = "NCT6102", .driver_data = nct6102 },
++	{ .name = "NCT6116", .driver_data = nct6116 },
++	{ .name = "NCT6126", .driver_data = nct6126 },
++	{}
++};
++
++static struct platform_driver wdt_driver = {
++	.probe          = wdt_probe,
++	.id_table       = wdt_ids,
++	.driver         = {
++		.name   = KBUILD_MODNAME,
++	},
++};
++
++static struct platform_device *wdt_pdev;
++
+ static int __init wdt_init(void)
+ {
+ 	int ret;
+ 	int chip;
+-	static const char * const chip_name[] = {
+-		"W83627HF",
+-		"W83627S",
+-		"W83697HF",
+-		"W83697UG",
+-		"W83637HF",
+-		"W83627THF",
+-		"W83687THF",
+-		"W83627EHF",
+-		"W83627DHG",
+-		"W83627UHG",
+-		"W83667HG",
+-		"W83667DHG-P",
+-		"W83667HG-B",
+-		"NCT6775",
+-		"NCT6776",
+-		"NCT6779",
+-		"NCT6791",
+-		"NCT6792",
+-		"NCT6793",
+-		"NCT6795",
+-		"NCT6796",
+-		"NCT6102",
+-		"NCT6116",
+-		"NCT6126"
+-	};
+ 
+ 	/* Apply system-specific quirks */
+ 	dmi_check_system(wdt_dmi_table);
+@@ -532,35 +590,24 @@ static int __init wdt_init(void)
+ 			return chip;
+ 	}
+ 
+-	pr_info("WDT driver for %s Super I/O chip initialising\n",
+-		chip_name[chip]);
+-
+-	snprintf(wdt_info.identity, sizeof(wdt_info.identity), "%s Watchdog",
+-		 chip_name[chip]);
+-
+-	watchdog_init_timeout(&wdt_dev, timeout, NULL);
+-	watchdog_set_nowayout(&wdt_dev, nowayout);
+-	watchdog_stop_on_reboot(&wdt_dev);
+-
+-	ret = w83627hf_init(&wdt_dev, chip);
+-	if (ret) {
+-		pr_err("failed to initialize watchdog (err=%d)\n", ret);
+-		return ret;
+-	}
+-
+-	ret = watchdog_register_device(&wdt_dev);
++	ret = platform_driver_register(&wdt_driver);
+ 	if (ret)
+ 		return ret;
+ 
+-	pr_info("initialized. timeout=%d sec (nowayout=%d)\n",
+-		wdt_dev.timeout, nowayout);
++	wdt_pdev = platform_device_register_data(NULL, wdt_ids[chip].name,
++						 PLATFORM_DEVID_NONE, NULL, 0);
++	if (IS_ERR(wdt_pdev)) {
++		platform_driver_unregister(&wdt_driver);
++		return PTR_ERR(wdt_pdev);
++	}
+ 
+-	return ret;
++	return 0;
+ }
+ 
+ static void __exit wdt_exit(void)
+ {
+-	watchdog_unregister_device(&wdt_dev);
++	platform_device_unregister(wdt_pdev);
++	platform_driver_unregister(&wdt_driver);
+ }
+ 
+ module_init(wdt_init);
 
-Changes in v4:
-- Squashed last commit into patch #2.
-- Applied suggestions of Tzung-Bi.
-- Added one commit in the beginning of the series, fixing an issue
-  reported by the kernel test robot that is present in an older commit.
-- Link to v3: https://patch.msgid.link/20261004-w83627hf_wdt-improvements-v3-0-8e27b518595e@bootlin.com
-
-Changes in v3:
-
-- Drop the platform device resource for the Super I/O configuration port:
-  claiming the shared 0x2e/0x4e port could break concurrent
-  request_muxed_region() users on module unload (Sashiko). The port
-  address is now passed via platform data together with the
-  configuration keys.
-- Patches 5 and 6 are merged into "Store Super I/O configurations in platform data".
-- Validate platform_get_device_id() and platform_data in probe before
-  use.
-- struct watchdog_device parent member is now assigned to pdev device
-  instance.
-- Re-parent this series on 7.3-rc5.
-- Remove the dependency in the cover letter since it was merged.
-
-- Link to v2: https://patch.msgid.link/20260726-w83627hf_wdt-improvements-v2-0-3645a2a6c022@bootlin.com
-
-Changes in v2:
-- Initialize res stack variable in PATCH #5.
-- Reworded PATCH #1. Describe the introduction of BIT().
-- Remove the usage in PATCH #8 of goto in error path.
-- Dropped PATCH #9. Squashed with PATCH #2.
-- Link to v1: https://patch.msgid.link/20260725-w83627hf_wdt-improvements-v1-0-4e9a1b4e8297@bootlin.com
-
----
-Paul Louvel (6):
-      watchdog: w83627hf_wdt: Replace magic numbers with descriptive macros
-      watchdog: w83627hf_wdt: Convert to platform driver model
-      watchdog: w83627hf_wdt: Move register offsets into driver data
-      watchdog: w83627hf_wdt: Store Super I/O configurations in platform data
-      watchdog: w83627hf_wdt: Remove manual watchdog refresh
-      watchdog: w83627hf_wdt: Add minute mode counting
-
- drivers/watchdog/w83627hf_wdt.c | 457 +++++++++++++++++++++++++---------------
- 1 file changed, 284 insertions(+), 173 deletions(-)
----
-base-commit: 028ef9c96e96197026887c0f092424679298aae8
-change-id: 20260713-w83627hf_wdt-improvements-ba2364157d6e
-prerequisite-change-id: 20260705-w83627hf_wdt-nct6126d-9a016bf7c936:v4
-prerequisite-patch-id: 1162062ebf31e7c2c70ff52b79118b67b00c396b
-prerequisite-patch-id: 9638243b3ade2a4e9c3e94664343b235e5cb806d
-prerequisite-patch-id: 73803f726f2fab91516b429f79a59c2d3a574cfe
-
-Best regards,
---  
-Paul Louvel, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+-- 
+2.56.1
 
