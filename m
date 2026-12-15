@@ -1,84 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374351;
-	b=4FT8U7AR+ffmmdEYqZjXP4HQhxG24aS74cFZGEjYELtrqXP0lh15WbMccD+eOIPGRF0o
-	 2V1JhvpCkZ7l+dpJDoz+u52yyUlfA7NGciR1Ht58z6tHPemDZxO9lhWANs723gipNFTUl
-	 SUfHqYejMUXHvIgEY/Mfsjo47XWfTxX4KYBjQd4py8OGLxXk/fCM0NHE6cm7SRPdN83oZ
-	 vsGnLDZnSxZxknMG8mXOZyijJjgGCcfnI3En/nH32vn3KYSnCl1CYh0NA2x5ZRBjcBSjF
-	 /XV19WJPavtGWXflE1OUsHLX3ym5oikQYeFETTWzEmuO9tr62CUgbWnPn8tMTa08Caw==
+	t=1797374357;
+	b=AhbnQKlpiBNrnuz8QdLSiYDWQpwF9LtHCsz/qkW25c8aBql2SidlHja+nNyNbNgZzDoc
+	 Oy9QFn0CgVSSumyQu5q3pgWLbsT/E63oWpbrbX7BaAS1aildLV7wsvB1QFy22k8owNPKd
+	 4fncXvaTwVGTGomNTeMrCo/GWclGMp8sNBOK7GXTGEzwI5/pPanDgXomf2YdhOBbQaDUK
+	 sywmmixCuqk8jtV88LBokELYhV8FruPoxp8qejIu0bU6fwMY4sPrrBIqs99tz8Phs/E2l
+	 fp0dpZ78temapaRZtZ9XT4suTOEMquqym+j73QGzEchCx3PgtBjcVa8Yq6wefHQwmCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374351;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374357;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=HZiT9Bo28ItjfM7xeFzsJeQSuRg/7nVY/wA9Y0B068Y=;
-	b=DEAJi1Pwx/w6sfgiBkzyAy99R4jn6RuJeDUThNlVYP6sg6f+HYLYa7tyADx2832fUd0o
-	 IR5ZTqETMdGm5C+ztg4P88RQfEyjOxDENOALOI975G49E6/AKLvivqOJ9Hn72Xtmdjo2q
-	 1ftm+keOiOezfwgKFLveuc0NYZ06/lBpsVjSMexGs0GuhJgJHBCUM46RDgxprGbl7CT6N
-	 VEcRXqFWyRz+JO9519B+1m0wTskZqqwYyMavTkqVy6Jb3Nh1hFxtEek+choRcSZBsMWgM
-	 0BVTRbH9LEuVnXNzhdq/Ixgu6d5twBjmyDIIHwJ0GB60C6jMaIi4Bh2DPRJG/fFrEBg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=0RJKKBr3tIiROVeqiXrfv0TNHxLdktYvjz0uKhbutIM=;
+	b=b25t0k1QPN0GYbam1/7mPODwraN0IqVY/+wGTJ8qCe5Q7vxrqCuh0af1+fG6Imqk9orV
+	 6/tZrX/Fmo2+Y7mkusqzCQ61UK/o3GQITiIi3+x3+o5J4GJ0Dao1XjPaBc8XolibLQ/bq
+	 2IMrZ++3zeTkiVWXePLdZ2+yRkDWUf/AqD6fTCn0UHxSw+bAISvRbxdTIDmJEQmQZrjKH
+	 Y59VbVOMp2wbCLtZ8a8epXNpmFrSF1ggJIO5D8Q1NbDL89kD3wqGzPQjW4H2xEUZZ2SyA
+	 iJnzFSBeADHyN6tRZ3dqeaCaHcocmsJjmpKgw1n1lR4FCnETL/g5RJn2lw6LnFfkqAw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V2gP5CLa;
-	arc=none smtp.remote-ip=209.85.128.48
-Received: from mail-wm1-f48.google.com (mail-wm1-f48.google.com [209.85.128.48])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HZfseLlt;
+	arc=none smtp.remote-ip=209.85.221.47
+Received: from mail-wr1-f47.google.com (mail-wr1-f47.google.com [209.85.221.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48619606A32D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:39:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48619606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 18962606A680
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:39:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 18962606A680
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V2gP5CLa
-Received: by mail-wm1-f48.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so11854385e9.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:39:11 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=HZfseLlt
+Received: by mail-wr1-f47.google.com with SMTP id ffacd0b85a97d-48dee593f18so1010791f8f.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:39:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797374350; x=1797979150; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=HZiT9Bo28ItjfM7xeFzsJeQSuRg/7nVY/wA9Y0B068Y=;
-        b=V2gP5CLafWqLVrhV+h8MVrY2ZMZdAAKp4FXwZ7EfLofY0RUCBFf5vUiKQ6q8DygW0a
-         uQuMdZJiAK3ucxD/ZnCwlTCRJPOLI9bmBzewSx/x7Z5JE8PijdLdJsMNQX54pusZqHU+
-         OjLsdhUeck0KAQObgfBU996czRGdS+HG6CmE67maVEh/mibejwEDhJOSBzYYRiQfbtIV
-         sLFFd4/1ktuNo5UWWWoMG9UsVIwsAswczwiELDoz33wLm0BwC3u1puiV8+P8bWt8tak3
-         2XpZQ44fpPFMCWP/9GQuEi56Q70w8SayRqIPiMDv4S4itCbgqNKL2S7APrDs+EEXRpLb
-         LzCA==
+        d=gmail.com; s=20260707; t=1797374355; x=1797979155; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=0RJKKBr3tIiROVeqiXrfv0TNHxLdktYvjz0uKhbutIM=;
+        b=HZfseLltHbk3aPoZWx9lLyWR9iW10U+wNNfUZU6LQJI1emaMGOmzZMquRwN40yf1I5
+         4XcIAMgLt6GTsxFCVF+6u9M+ZvWqZTBewJeQD/dukV2rVKGoAfSNLKzMebqkn2ENYtqY
+         +8IL3Va8DbPqYyKBBVdhOlTFh6OBegDgMf95H5IOn8evZBaoMQjXLwpKgW7yDnKmrye7
+         Tq2eqt3cnGZaC3rHdz6i2ew+ojWJJXtK3/ydTDJ8fn0q6VTxkASFhvWYEsn1SQfSu3UY
+         4Tq6Bj7bue/Jh4b3Dc17MxMNMgIjTIeIdDk+83YC7f6keFeQqbUYLyqBG2OwgZhC7eL5
+         rAzw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797374350; x=1797979150;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=HZiT9Bo28ItjfM7xeFzsJeQSuRg/7nVY/wA9Y0B068Y=;
-        b=gmo8o1T7jEl2ka/Cu79J/+35MSuae+A34ngJjKHBSfmp4oaJSI3KtnmrLNx7vUUYcY
-         mYNdJV+z9suN9ZVItmKV5M4mjxxos/RzKbvbRRts8PBFQEeTMnia91nrYpbtPTEur95n
-         Xu/xateydYAgyG7NFZ874xtvL5nLsj3dEEjXZ2gudKZXLUm8BM6x4sC/nDLCu77WVheU
-         OzcfT9CUYjU4d8Dxkzgh1kN/S6iArXC9uSR1OHKPa+Bbnax9uE3L4R1lnNvQhGp12Mkq
-         DF4EgpJuWGpxs/XDPu1h0j4zAL1DQHTMPVaSVwGus3fb8MHN/7gUQAX2Ob4Hbbzbskl3
-         m4Uw==
-X-Forwarded-Encrypted: i=1; AL+hErEz4ZsdHc1a+0xfSoa9or59rELGjBkbPlnGPrxyhhpxNZsv208d3f19bVWE0dXjVxNBIP0lv5o+KlT0yUw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEb/o87J6RjBzvGBTc7MlWjqd5IebFihGWemWNBQougNZNYTRfK
-	BY2R2g2MHcCsKRB2NF0U6BP76qbCJKWFdCMdmhLO1r4hT/jYrhb1Gc9d
-X-Gm-Gg: AZFdTZeUQgWKES+IPMMllntET1EkMyvYeG5O+5o+QL4ZclG6a/pCxIvqgIvUvmwg2UE
-	Id68lnnf0aCAFddIYptLoUh73/0NXjwN8zp2fjwzU9y6SJpd0KNgCdGI76kdNj2l0c+ADUONJ/i
-	fsGpwu6TCAN8sA8PBaCbNROYL1LMtoc8sbvc1UE1JaUkiIlZYFKY23ICsP3SgQuqJ65grPP6eg1
-	Y5DAHHduTAAPYbgFmDOUyf1BtJWzybwAdcIAv+XNhbrQkwIh0SWSBfWClLL3nWavnDQgbARxnnb
-	F2pZRudtdPouS4KHY1iVO6R3jQl/VQsba5nh20p/geoAaTzWIMpJk7jC5CZML8BigGes+w4qG3O
-	UFI1UMPQc+5vq4C9xTVnzAk7SmHNudQf5KRPH62rn+CiEfODpJDj4j6Tv2Os9cdu2hnTMO12jdp
-	sN2tCcCfiVb24S+eKcdQSvBie+jQvpApjBziaNbR7ImkyZw1YLxCOMwttc/927ltlQSwwalo9aC
-	fI5VlDQI7UFmrFydx8Ur0h73UFLBrXmxwBPDd/91X+GsOKibTm2A7YqMxLq6zXsaif7MWTGmMuv
-	NXb2GlKmCAunp6bvAg1BhXMbIg==
-X-Received: by 2002:a05:600c:64c7:b0:4bc:e426:9550 with SMTP id 5b1f17b1804b1-4bd936c6c07mr7450875e9.26.1797374349707;
-        Tue, 15 Dec 2026 14:39:09 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797374355; x=1797979155;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=0RJKKBr3tIiROVeqiXrfv0TNHxLdktYvjz0uKhbutIM=;
+        b=LzGkoE4nXVaGSC/79r7gjPDlUl0KHRwQhN/Uyy0IfawsTJp7OwgWbEo5XD847bfdHc
+         5LwhkxiaDhoESUNi5PWBJ4FdZ1sCBctQrnfOwZ03ZnKqQ3MVVmRKV7jeF5uXC8jfJhrX
+         jwI0lQUIfDA5bwpx9nsUZWYwY8aSTXS9Co3ciGctx1k5W+Gu/s9nMtOnY2I+w2nQiWBB
+         iHvbIGmW4L4u7JbjGRbeoEDSIOI6IK8wJ0Inl+PbNTAg0VImTpUuL3uGlC9o982cMe7l
+         8hPTauyvVSiQZni/l8+dfvR8otHrXjmXy9L+V7+iPRU+9zDmignw+82bo00hqMk409jQ
+         XXow==
+X-Forwarded-Encrypted: i=1; AL+hErEgUklmjrl1btbKW8cfMk/Cp0NnTC7nwwmakMda+TMChgBKrlwsekjXa4fX34XtywtOUG584kGsNVmnL+0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFDbLnN/uHFdYBp+Drgo+mJxH6Sxt5XLodh3MtDkkKraXfAS9YK
+	GZqgkVG5knum6JHFW5D9JLNeA7eJoPkpR/3ExO7Wxk0FLFSxGHdtrGdI
+X-Gm-Gg: AZFdTZcDhKiOF4TeQ5h4lDPUqZz+Ykt9kdNayLXN/WJH4VhDiw9WDiEnRnjEgTcknAd
+	6vnJCoy7VatStO8dkGlYvDrbFttgMl1O5wXEJyY4NlITDIcBKSqy9gsqgoU/Kuuob47CYSJlnoC
+	DVGBgGoNctUOzfbjUDPEWi5rEXVby6FOUb1+Yd7w2emwf0awEoV5TEMAFb6D1ldVThTWPuGUZUQ
+	aVGVxU+EEeKSEKlCU/G+isOebwbUwkP0/pRw6CU9MlnMHbHNpm408aypq8OHzJoao5PG7GZqTFN
+	6OyalVm2cK4p6OHQjyWXNBTHMCmtlbaOU+kAyz17Lfye62Oou+vO3TOBWT1yEIc+W7PSz9Mviiq
+	FJe6Wi1TJColVUdqXcyaWNLl1Kgh5eBsXarkERvhSIIljFbn9qtUmCafdB/ZjygIAxt+mv+8038
+	ScJijcjDH+lq3MH9U67mSYKi8vUoy6Zl+vM+Vgx8qoXUnAieS0Gv/GeM0tW4ERuMS5Dxvc8W3b9
+	60JQ8QHOorq23Wsgrz9T8QOmfbFDQzw3+Xy6+44wPOA05Jcp/WE1lteLaIS9BIppb49GxuFcemY
+	P9m74lYHXLzpe3deSmPxbtdR+iIU
+X-Received: by 2002:a05:6000:2888:b0:4e0:806d:6cc4 with SMTP id ffacd0b85a97d-4ea7e41e5efmr508206f8f.12.1797374355429;
+        Tue, 15 Dec 2026 14:39:15 -0800 (PST)
 Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm1443356f8f.4.2026.12.15.14.39.09
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848aaf3sm1390809f8f.2.2026.12.15.14.39.15
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 14:39:09 -0800 (PST)
+        Tue, 15 Dec 2026 14:39:15 -0800 (PST)
 From: Wadim Mueller <wafgo01@gmail.com>
 To: linux-wireless@vger.kernel.org,
 	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <zajec5@gmail.com>,
@@ -93,9 +92,9 @@ Cc: Arend van Spriel <arend.vanspriel@broadcom.com>,
 	devicetree@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Wadim Mueller <wafgo01@gmail.com>
-Subject: [PATCH wireless-next v2 01/10] dt-bindings: bus: Convert brcm,bus-axi to DT schema
-Date: Tue, 15 Dec 2026 23:38:58 +0100
-Message-ID: <20261215223908.177979-2-wafgo01@gmail.com>
+Subject: [PATCH wireless-next v2 03/10] bcma: host_soc: Add support for an embedded WLAN bus
+Date: Tue, 15 Dec 2026 23:39:00 +0100
+Message-ID: <20261215223908.177979-4-wafgo01@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215223908.177979-1-wafgo01@gmail.com>
 References: <20261215223908.177979-1-wafgo01@gmail.com>
@@ -108,200 +107,191 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-Convert the Broadcom AXI (bcma) bus binding to DT schema. I also
-fixed the example, which had a stray semicolon in interrupt-map, and
-added the missing node for the GIC.
+The BCM47622 has two WLAN slices, each one a bcma bus with its own
+ChipCommon. These ChipCommon cores have no flash, GPIO, watchdog or
+SPROM that we can use. Add an embedded_wlan flag to the bus and skip
+these parts when it is set. The flag comes from the match data of the
+platform driver. The compatible itself is added later, when the bus
+can be scanned.
+
+Also update the help text of BCMA_HOST_SOC, it is not only for BCM47XX.
 
 Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
 ---
- .../devicetree/bindings/bus/brcm,bus-axi.txt  |  53 ---------
- .../devicetree/bindings/bus/brcm,bus-axi.yaml | 101 ++++++++++++++++++
- MAINTAINERS                                   |   1 +
- 3 files changed, 102 insertions(+), 53 deletions(-)
- delete mode 100644 Documentation/devicetree/bindings/bus/brcm,bus-axi.txt
- create mode 100644 Documentation/devicetree/bindings/bus/brcm,bus-axi.yaml
+ drivers/bcma/Kconfig             |  4 ++--
+ drivers/bcma/driver_chipcommon.c |  7 ++++---
+ drivers/bcma/host_soc.c          | 10 ++++++++++
+ drivers/bcma/main.c              | 28 ++++++++++++++++++----------
+ include/linux/bcma/bcma.h        |  5 +++++
+ 5 files changed, 39 insertions(+), 15 deletions(-)
 
-diff --git a/Documentation/devicetree/bindings/bus/brcm,bus-axi.txt b/Documentation/devicetree/bindings/bus/brcm,bus-axi.txt
-deleted file mode 100644
-index edd44d802139..000000000000
---- a/Documentation/devicetree/bindings/bus/brcm,bus-axi.txt
-+++ /dev/null
-@@ -1,53 +0,0 @@
--Driver for ARM AXI Bus with Broadcom Plugins (bcma)
--
--Required properties:
--
--- compatible : brcm,bus-axi
--
--- reg : iomem address range of chipcommon core
--
--The cores on the AXI bus are automatically detected by bcma with the
--memory ranges they are using and they get registered afterwards.
--Automatic detection of the IRQ number is not working on
--BCM47xx/BCM53xx ARM SoCs. To assign IRQ numbers to the cores, provide
--them manually through device tree. Use an interrupt-map to specify the
--IRQ used by the devices on the bus. The first address is just an index,
--because we do not have any special register.
--
--The top-level axi bus may contain children representing attached cores
--(devices). This is needed since some hardware details can't be auto
--detected (e.g. IRQ numbers). Also some of the cores may be responsible
--for extra things, e.g. ChipCommon providing access to the GPIO chip.
--
--Example:
--
--	axi@18000000 {
--		compatible = "brcm,bus-axi";
--		reg = <0x18000000 0x1000>;
--		ranges = <0x00000000 0x18000000 0x00100000>;
--		#address-cells = <1>;
--		#size-cells = <1>;
--		#interrupt-cells = <1>;
--		interrupt-map-mask = <0x000fffff 0xffff>;
--		interrupt-map =
--			/* Ethernet Controller 0 */
--			<0x00024000 0 &gic GIC_SPI 147 IRQ_TYPE_LEVEL_HIGH>,
--
--			/* Ethernet Controller 1 */
--			<0x00025000 0 &gic GIC_SPI 148 IRQ_TYPE_LEVEL_HIGH>;
--
--			/* PCIe Controller 0 */
--			<0x00012000 0 &gic GIC_SPI 126 IRQ_TYPE_LEVEL_HIGH>,
--			<0x00012000 1 &gic GIC_SPI 127 IRQ_TYPE_LEVEL_HIGH>,
--			<0x00012000 2 &gic GIC_SPI 128 IRQ_TYPE_LEVEL_HIGH>,
--			<0x00012000 3 &gic GIC_SPI 129 IRQ_TYPE_LEVEL_HIGH>,
--			<0x00012000 4 &gic GIC_SPI 130 IRQ_TYPE_LEVEL_HIGH>,
--			<0x00012000 5 &gic GIC_SPI 131 IRQ_TYPE_LEVEL_HIGH>;
--
--		chipcommon {
--			reg = <0x00000000 0x1000>;
--
--			gpio-controller;
--			#gpio-cells = <2>;
--		};
--	};
-diff --git a/Documentation/devicetree/bindings/bus/brcm,bus-axi.yaml b/Documentation/devicetree/bindings/bus/brcm,bus-axi.yaml
-new file mode 100644
-index 000000000000..fa2c59f1f432
---- /dev/null
-+++ b/Documentation/devicetree/bindings/bus/brcm,bus-axi.yaml
-@@ -0,0 +1,101 @@
-+# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-+%YAML 1.2
-+---
-+$id: http://devicetree.org/schemas/bus/brcm,bus-axi.yaml#
-+$schema: http://devicetree.org/meta-schemas/core.yaml#
-+
-+title: Broadcom AMBA AXI bus with Broadcom plugins (BCMA)
-+
-+maintainers:
-+  - Rafał Miłecki <rafal@milecki.pl>
-+
-+description: |
-+  The cores on the AXI bus are automatically detected by bcma with the
-+  memory ranges they are using and they get registered afterwards.
-+
-+  Automatic detection of the IRQ number is not working on BCM47xx/BCM53xx
-+  ARM SoCs. To assign IRQ numbers to the cores, provide them manually
-+  through device tree. Use an interrupt-map to specify the IRQ used by the
-+  devices on the bus. The first address is just an index, because we do not
-+  have any special register.
-+
-+  The top-level axi bus may contain children representing attached cores
-+  (devices). This is needed since some hardware details can't be auto
-+  detected (e.g. IRQ numbers). Also some of the cores may be responsible
-+  for extra things, e.g. ChipCommon providing access to the GPIO chip.
-+
-+properties:
-+  compatible:
-+    const: brcm,bus-axi
-+
-+  reg:
-+    description: ChipCommon core registers
-+    maxItems: 1
-+
-+  ranges: true
-+
-+  "#address-cells":
-+    const: 1
-+
-+  "#size-cells":
-+    const: 1
-+
-+  "#interrupt-cells":
-+    const: 1
-+
-+  interrupt-map: true
-+
-+  interrupt-map-mask: true
-+
-+patternProperties:
-+  "@[0-9a-f]+$":
-+    type: object
-+
-+required:
-+  - compatible
-+  - reg
-+  - "#address-cells"
-+  - "#size-cells"
-+
-+additionalProperties: false
-+
-+examples:
-+  - |
-+    #include <dt-bindings/interrupt-controller/arm-gic.h>
-+    #include <dt-bindings/interrupt-controller/irq.h>
-+
-+    gic: interrupt-controller {
-+        #interrupt-cells = <3>;
-+        #address-cells = <0>;
-+        interrupt-controller;
-+    };
-+
-+    axi@18000000 {
-+        compatible = "brcm,bus-axi";
-+        reg = <0x18000000 0x1000>;
-+        ranges = <0x00000000 0x18000000 0x00100000>;
-+        #address-cells = <1>;
-+        #size-cells = <1>;
-+        #interrupt-cells = <1>;
-+        interrupt-map-mask = <0x000fffff 0xffff>;
-+        interrupt-map =
-+            /* Ethernet Controller 0 */
-+            <0x00024000 0 &gic GIC_SPI 147 IRQ_TYPE_LEVEL_HIGH>,
-+
-+            /* Ethernet Controller 1 */
-+            <0x00025000 0 &gic GIC_SPI 148 IRQ_TYPE_LEVEL_HIGH>,
-+
-+            /* PCIe Controller 0 */
-+            <0x00012000 0 &gic GIC_SPI 126 IRQ_TYPE_LEVEL_HIGH>,
-+            <0x00012000 1 &gic GIC_SPI 127 IRQ_TYPE_LEVEL_HIGH>,
-+            <0x00012000 2 &gic GIC_SPI 128 IRQ_TYPE_LEVEL_HIGH>,
-+            <0x00012000 3 &gic GIC_SPI 129 IRQ_TYPE_LEVEL_HIGH>,
-+            <0x00012000 4 &gic GIC_SPI 130 IRQ_TYPE_LEVEL_HIGH>,
-+            <0x00012000 5 &gic GIC_SPI 131 IRQ_TYPE_LEVEL_HIGH>;
-+
-+        chipcommon@0 {
-+            reg = <0x00000000 0x1000>;
-+            gpio-controller;
-+            #gpio-cells = <2>;
-+        };
-+    };
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 8f6a5f822f4d..9c4707538dad 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -5732,6 +5732,7 @@ BROADCOM SPECIFIC AMBA DRIVER (BCMA)
- M:	Rafał Miłecki <zajec5@gmail.com>
- L:	linux-wireless@vger.kernel.org
- S:	Maintained
-+F:	Documentation/devicetree/bindings/bus/brcm,bus-axi.yaml
- F:	drivers/bcma/
- F:	include/linux/bcma/
+diff --git a/drivers/bcma/Kconfig b/drivers/bcma/Kconfig
+index b9558ff20830..3c0334b463f5 100644
+--- a/drivers/bcma/Kconfig
++++ b/drivers/bcma/Kconfig
+@@ -33,8 +33,8 @@ config BCMA_HOST_SOC
+ 	depends on HAS_IOMEM
+ 	help
+ 	  Host interface for a Broadcom AIX bus directly mapped into
+-	  the memory. This only works with the Broadcom SoCs from the
+-	  BCM47XX line.
++	  the memory. This works with the Broadcom BCM47XX and BCM5301X
++	  SoCs and with the WLAN subsystem of the BCM47622.
  
+ 	  If unsure, say N
+ 
+diff --git a/drivers/bcma/driver_chipcommon.c b/drivers/bcma/driver_chipcommon.c
+index ca268dfcb1e4..781334982c78 100644
+--- a/drivers/bcma/driver_chipcommon.c
++++ b/drivers/bcma/driver_chipcommon.c
+@@ -184,7 +184,7 @@ void bcma_core_chipcommon_early_init(struct bcma_drv_cc *cc)
+ 	if (cc->capabilities & BCMA_CC_CAP_PMU)
+ 		bcma_pmu_early_init(cc);
+ 
+-	if (bus->hosttype == BCMA_HOSTTYPE_SOC)
++	if (bus->hosttype == BCMA_HOSTTYPE_SOC && !bus->embedded_wlan)
+ 		bcma_core_chipcommon_flash_detect(cc);
+ 
+ 	cc->early_setup_done = true;
+@@ -192,6 +192,7 @@ void bcma_core_chipcommon_early_init(struct bcma_drv_cc *cc)
+ 
+ void bcma_core_chipcommon_init(struct bcma_drv_cc *cc)
+ {
++	struct bcma_bus *bus = cc->core->bus;
+ 	u32 leddc_on = 10;
+ 	u32 leddc_off = 90;
+ 
+@@ -200,7 +201,7 @@ void bcma_core_chipcommon_init(struct bcma_drv_cc *cc)
+ 
+ 	bcma_core_chipcommon_early_init(cc);
+ 
+-	if (cc->core->id.rev >= 20) {
++	if (cc->core->id.rev >= 20 && !bus->embedded_wlan) {
+ 		u32 pullup = 0, pulldown = 0;
+ 
+ 		if (cc->core->bus->chipinfo.id == BCMA_CHIP_ID_BCM43142) {
+@@ -217,7 +218,7 @@ void bcma_core_chipcommon_init(struct bcma_drv_cc *cc)
+ 	if (cc->capabilities & BCMA_CC_CAP_PCTL)
+ 		bcma_err(cc->core->bus, "Power control not implemented!\n");
+ 
+-	if (cc->core->id.rev >= 16) {
++	if (cc->core->id.rev >= 16 && !bus->embedded_wlan) {
+ 		if (cc->core->bus->sprom.leddc_on_time &&
+ 		    cc->core->bus->sprom.leddc_off_time) {
+ 			leddc_on = cc->core->bus->sprom.leddc_on_time;
+diff --git a/drivers/bcma/host_soc.c b/drivers/bcma/host_soc.c
+index 50816d7bda2a..c2562f177331 100644
+--- a/drivers/bcma/host_soc.c
++++ b/drivers/bcma/host_soc.c
+@@ -9,6 +9,7 @@
+ #include "scan.h"
+ #include <linux/slab.h>
+ #include <linux/module.h>
++#include <linux/of.h>
+ #include <linux/of_address.h>
+ #include <linux/bcma/bcma.h>
+ #include <linux/bcma/bcma_soc.h>
+@@ -165,6 +166,10 @@ static const struct bcma_host_ops bcma_host_soc_ops = {
+ 	.awrite32	= bcma_host_soc_awrite32,
+ };
+ 
++struct bcma_host_soc_data {
++	bool embedded_wlan;
++};
++
+ int __init bcma_host_soc_register(struct bcma_soc *soc)
+ {
+ 	struct bcma_bus *bus = &soc->bus;
+@@ -205,6 +210,7 @@ static int bcma_host_soc_probe(struct platform_device *pdev)
+ 	struct device *dev = &pdev->dev;
+ 	struct device_node *np = dev->of_node;
+ 	struct bcma_bus *bus;
++	const struct bcma_host_soc_data *data;
+ 	int err;
+ 
+ 	/* Alloc */
+@@ -223,6 +229,10 @@ static int bcma_host_soc_probe(struct platform_device *pdev)
+ 	bus->hosttype = BCMA_HOSTTYPE_SOC;
+ 	bus->ops = &bcma_host_soc_ops;
+ 
++	data = of_device_get_match_data(dev);
++	if (data)
++		bus->embedded_wlan = data->embedded_wlan;
++
+ 	/* Initialize struct, detect chip */
+ 	bcma_init_bus(bus);
+ 
+diff --git a/drivers/bcma/main.c b/drivers/bcma/main.c
+index 72f045e6ed51..4b35604260b7 100644
+--- a/drivers/bcma/main.c
++++ b/drivers/bcma/main.c
+@@ -348,6 +348,10 @@ static int bcma_register_devices(struct bcma_bus *bus)
+ 			bcma_err(bus, "Error registering NAND flash\n");
+ 	}
+ #endif
++
++	if (bus->embedded_wlan)
++		return 0;
++
+ 	err = bcma_gpio_init(&bus->drv_cc);
+ 	if (err == -ENOTSUPP)
+ 		bcma_debug(bus, "GPIO driver not activated\n");
+@@ -421,11 +425,13 @@ int bcma_bus_register(struct bcma_bus *bus)
+ 	}
+ 
+ 	/* Try to get SPROM */
+-	err = bcma_sprom_get(bus);
+-	if (err == -ENOENT) {
+-		bcma_err(bus, "No SPROM available\n");
+-	} else if (err)
+-		bcma_err(bus, "Failed to get SPROM: %d\n", err);
++	if (!bus->embedded_wlan) {
++		err = bcma_sprom_get(bus);
++		if (err == -ENOENT)
++			bcma_err(bus, "No SPROM available\n");
++		else if (err)
++			bcma_err(bus, "Failed to get SPROM: %d\n", err);
++	}
+ 
+ 	/* Init CC core */
+ 	core = bcma_find_core(bus, bcma_cc_core_id(bus));
+@@ -488,11 +494,13 @@ void bcma_bus_unregister(struct bcma_bus *bus)
+ {
+ 	int err;
+ 
+-	err = bcma_gpio_unregister(&bus->drv_cc);
+-	if (err == -EBUSY)
+-		bcma_err(bus, "Some GPIOs are still in use.\n");
+-	else if (err)
+-		bcma_err(bus, "Can not unregister GPIO driver: %i\n", err);
++	if (!bus->embedded_wlan) {
++		err = bcma_gpio_unregister(&bus->drv_cc);
++		if (err == -EBUSY)
++			bcma_err(bus, "Some GPIOs are still in use.\n");
++		else if (err)
++			bcma_err(bus, "Can not unregister GPIO driver: %i\n", err);
++	}
+ 
+ 	bcma_core_chipcommon_b_free(&bus->drv_cc_b);
+ 
+diff --git a/include/linux/bcma/bcma.h b/include/linux/bcma/bcma.h
+index 17fc50190014..f71e96b53121 100644
+--- a/include/linux/bcma/bcma.h
++++ b/include/linux/bcma/bcma.h
+@@ -343,6 +343,11 @@ struct bcma_bus {
+ 	bool host_is_pcie2; /* Used for BCMA_HOSTTYPE_PCI only */
+ 	struct pci_dev *host_pci; /* PCI bus pointer (BCMA_HOSTTYPE_PCI only) */
+ 
++	/* BCMA_HOSTTYPE_SOC only: WLAN subsystem inside a bigger SoC. Its
++	 * ChipCommon has no flash, GPIO, watchdog or SPROM for us.
++	 */
++	bool embedded_wlan;
++
+ 	struct bcma_chipinfo chipinfo;
+ 
+ 	struct bcma_boardinfo boardinfo;
 -- 
 2.56.1
 
