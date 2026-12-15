@@ -1,61 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797340979;
-	b=gF+FIxzFK2x8fKay7lZMS6fHkp2eQck8NymZDvmjFKbmGe+gPCa+8SnJDro5EeJLE0QR
-	 VkMH/YhYF/aZCROwOb6b2JmdOlRfSrbPZY3dugML9Pwfc0qRJjsb2ODPabL8a7q5kStsE
-	 8ky7rW4xMdbaiMOArjLVchLsUEPRSWPH+XI7XVW2L1CfUDExAOpp2soF2AMYwp5aFznqL
-	 17xipALcaIWXj7TNeTIB1Xsw2wQsDxAM2xwMlANe8wa0V8nSqmozJmHKIR8SR6ycd0qOM
-	 g3BGL8QWd0lgS6k4h4EMKXu9huIUzMSbobdL30dp3iGLzqa1RxhQka5fRN9I4vXTA8w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340979;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=k0lH/LbhwbWW0rOFellPSEzUBsYxrieIN3KhSEzlMjE=;
-	b=rAkH+jMNfR786uUTHZqBAAGdxTwtVAP/XfiLA3jeoNYJE+7XiwfAZe0/6EE1dZuDaxRA
-	 5y80FE8Lf9nGiR6CVQDLb4LUbshbUKrjQ/PpFW2YfPbFTNvE+8MVO8Gcyn/50Wpo6iNLJ
-	 u3lKi0HkxXf7gvZmTr7M9HFOsev+90RRL2jJ4+1qFIGub3I8FlrnlAOFqYsfRSE5hhO83
-	 zkKKzjGXbY4l8Dnun8VTWlqS1Ia90vRv1mmiR0n2CCe0w+jhjdkImlfwmdUTa8+V6zrLi
-	 KGOYktvmJDFeD9NkfoawAkfnWfFzO4TB3k9C2Ic+d0NWc8el19BGSAZ/1xyzYOJdipw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fEZdA/Sd";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797340986;
+	b=5k7ThI9lpQzv1Tg5jSxw0KuOXeV6elWIpFGHY14+DF8Zh77ipEnkybDOFWvz51WkWsDg
+	 1wiLHuYqPdyKRtr8EeDk/27j0juERf4WqWuwgW9FdGEcNWRHOnviqbTEc+mB/eIS6yVBv
+	 9TyD9P2d4Jh5LSG5sXXXEXtJSwiIuOJ55MwbIIe+8Tp/9OSxW6z/AFH51/klHGUuJqOh6
+	 7aRJz6IVrEMbNYJVn6lEAZO64MBgBaeRRjQzha9i1YNJusF9Xmn3rrZmAO+JqoVPSLG3y
+	 LXmSHPwpVEZQ6I1wB7Ee+IuhHyaYbqvKSlK5s8B03cHj6XOw5X8eqW2LfNly1u1XcOw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340986;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=L7mp1l30365YywVwH6FS0nbaIszAuud1fuBSM8tv34k=;
+	b=tmk1XjPbghmfGNVoDIO28RLfWfGlg+J9UVnjbUHfDUZ+SORVEExyYfBWP9UdiPTKKii9
+	 nJh7/XSJDq7YJ2e2+BVPwgXRcusNr9bALRQRInwMdRe2U22jb6hnGhUD3E5G2exobRDrw
+	 72U8bQ3alrdj5P69K9sRFBz24ChGkM3IBmUjDO4WqU2oFPPW//IoB5T72vJsl07eyaXTJ
+	 WRpkWlqyhd4GmqXOmux3gieZcdTcGm7N94SU4tTqkNozHhMFqUwTY0MOd9ou9OsMihJMP
+	 uvgtdcOBiruml1mp4soWNsv7cOPzcM+7VjNiJdtAnfsisKUqOmpQpu5NGMcLH/L6NGw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=g3n5cqjT;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.51
+Received: from mail-ed1-f51.google.com (mail-ed1-f51.google.com [209.85.208.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id B3196606A31D;
-	Tue, 15 Dec 2026 13:22:59 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E8984606A324
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:23:05 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E8984606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fEZdA/Sd
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 942321F00936;
-	Tue, 15 Dec 2026 13:22:58 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797340979;
-	bh=k0lH/LbhwbWW0rOFellPSEzUBsYxrieIN3KhSEzlMjE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=fEZdA/SdWwcZO/LTQ95L5fz3t6ANGcrJxT3MfeMjCuo8WQ1pyzS2CxiCylsHUhMO2
-	 eJmSeyxE+/0noz6mhVhuzZICVrWv8ITT7l/AbpCQZHqpwinkEzXUKw5jHdFjwdhVHd
-	 SDs7sVbgZMb3tzOmPWnCsezrZsJiHwtwMasOacUUJ9GfosGJlt7GWvggJTQX8XOpgC
-	 K9pcwC+SZgiUWQFpBNtLF0CNggjBZ1q8M9AImL0CWNSufnrmV68NLuXG50HGH3W9Ir
-	 JgbI72fY3B9PqlnYElO54YqAtsCe2OWZp94HeT3m6lTLHar5GHfUdsVyBdG2Yd2sqG
-	 V7tI4+VGsOKWg==
-Date: Tue, 15 Dec 2026 14:22:55 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-Cc: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>, 
-	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, Sridhar Kovuri <skovuri@qti.qualcomm.com>, 
-	Bjorn Andersson <andersson@kernel.org>, Konrad Dybcio <konradybcio@kernel.org>, 
-	Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
-	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Abel Vesa <abel.vesa@oss.qualcomm.com>, Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-Subject: Re: [PATCH v3 3/4] arm64: dts: qcom: nord-rrd: Enable USB ports
-Message-ID: <nlmvpgdzup4tny6c4rjyrewpp4kxt2fpqww4mnq7v3t4fqaw5o@4viomfzrlol7>
-References: <20261013-nord-usb-dwc-dts-v3-0-bcaaf3faae24@oss.qualcomm.com>
- <20261013-nord-usb-dwc-dts-v3-3-bcaaf3faae24@oss.qualcomm.com>
- <ayEwQDyMEHBOSlkZ@QCOM-aGQu4IUr3Y>
- <4aa62555-cc45-4d64-a494-f8dd8053fc2f@oss.qualcomm.com>
- <ayEzBAA7oAjBbyXG@QCOM-aGQu4IUr3Y>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=g3n5cqjT
+Received: by mail-ed1-f51.google.com with SMTP id 4fb4d7f45d1cf-6b86fcbd647so1081503a12.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:23:05 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797340984; cv=none;
+        d=google.com; s=arc-20260327;
+        b=CxTapJeM+teAjcMyyxtO8BUBcgIMQYJlM9IiYsSz9OIYSo25GhKQapnPAVfvmccUQo
+         lknnbxE37gB/npz3pgjHYDpbIjyBYKsXLuzx4EzjmcshF2VScQFGWlEGgIi+Vi7K1fSA
+         4ImX9cYJfisyWgw84FExGrvAMO5Llbut/0kEuEtvpO7lEfU2A8K/HJF4mMuMpzXx2FRl
+         S520vyQXBIloTjLpeUoJCRO+eL9SoCpNGA8oD0DZTLx3Qwx00t+fGe50o1MdsbALd4Bl
+         M0R9230nbCqybO40N4bDyghYed/a/lKYKJqOCJZdR0vDjUE2r82uVYGUW3Ht4hvQwCRq
+         /CsQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=L7mp1l30365YywVwH6FS0nbaIszAuud1fuBSM8tv34k=;
+        fh=T2NuObeQwJsm5kwiQ188iBtsP9oQq37OC14ZqFcRIbE=;
+        b=ndoOFHOVlgTfDdJJ/kHkd1OiM1q85Rofc+xt9A1Swbkqgfv5pYc16yquW7icIIeCN1
+         sK3REGjQc/n/bW4yP49JTM35JrY7Y73BosbRuO58t9OQsnw1b9NNaKdmiLo6P99jTBu4
+         5juYI0zQfbAlaTWLAvPUROR5KZKjI0SnmAZdWj2IBsbLDC9mMBHbxgPrionIFBI3Rnau
+         0CPflMFiUj56o2bng1kvd34IIlyBqGS9dDGucKQQd1yBozDDwwI5/C2xPTc74eMxgOnA
+         ER/25keCsbZypp5Pbb8Z61ypvhTDobeHQVMbgm/oQ4QjBjG4p0/8Vkkp0AF9rhvdq0p4
+         F/bg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797340984; x=1797945784; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=L7mp1l30365YywVwH6FS0nbaIszAuud1fuBSM8tv34k=;
+        b=g3n5cqjTSl+g2VT7kChrpCbX8+kFuINO+rui7mDPYVox5pyehZTbBZHUPTkCN3vwPr
+         20/OrWDNyNvAz7A/Ar9z8BeBdnsUYeRJJHzwe8BhsK8+f9HUECpx+RjtqaLDITe8SORk
+         D+UxdUPjwaGEmyd7IgIGGy0O7v1eDuOPvCf4q2lNcanKe9gP13/Npt3LY19AnWLOG3He
+         aKBBA1BAiObacV/hp87w8kc7Z3DDa5/TVYHlDaX7M+sB/xv23M69a+JW3ZJK8tAHgH+t
+         T8P34zWpdpECow/l68MxckhuNI4kVQOmlCHhiyRubGOx4NmTQy2R0jk1T+TeZ/NOjuFZ
+         ZjHg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797340984; x=1797945784;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=L7mp1l30365YywVwH6FS0nbaIszAuud1fuBSM8tv34k=;
+        b=aU/q3FHua3BnF3FXB791QblJjffnO9SbNgJZLdw69slrk0aDiSqn6VtRgE3FUi4s5p
+         LUKjC1fV2jjkzNJHdX5FrN/5YIOkCj0YipDyKRYaF0c74sIA94UcPRwV0GjAN85+YXxB
+         18BN/wLPyZrH68+QzYdxQd/EsQlMcdZecFzA69rvlcKlF5oqCd5HArUx079Xy4sTG1UN
+         pVMDDxWoTm4IJ8m5mI9sQzpYrtTXd1nICNzvW+2owsMPAkNM1hgAsVfxklob3SMVOvX6
+         JdDzF18XZuRdisdzMbh4dg9fPaTpNgZyRviRVQMAYmQdXJ7HBAgUI8XIIp2Pc377h3AH
+         wXgg==
+X-Forwarded-Encrypted: i=1; AL+hErEgjVACq63fPv+f0NtvYbEyIWIkBETr5tWMT3fbr6bvrn2Qt5mTsEhNQapMXJwJ4cN1wO57okQ95XDG8L0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGmraQzAbcmaEMWueX68RsAImY6n1B0eNOgB4c7b7XlGgTJa/H/
+	iZXJPO5A/cHbuUHnadJLM3aTPUybAegD2au+L+OZsPkvTCT6lH66lt6wm3ELdYtV3VStsdFSwzc
+	0xluzl+nFpzKGZckHFoInuEFSJ7S9jvufkQEfBLwQKA==
+X-Gm-Gg: AZFdTZeZH9nkFGkg0ZODm78I9B8F+2pI9kSYM7vjYPEO1cnikYLUlvgoGXnEOWP9fkZ
+	YbNaUrsDfFdWDHUdMwUMe4+7FXFa5Jz0BQEJkqrN62h744SHNsE0Fl20huHikffKYIFy3wWnR5U
+	7jMUEz6PeXkuNNwLP9qWOP7R1vbbttJeh9S21VSdo9Ex3ezNTLrVm1WQpYEpbQB8g+IIKb7IM/i
+	EMifDzDt/vx+/t7QX7vaw9WaZe+yu6eMYMWZZEw4PVIkzUG55hXFNanwuOqDKT1Qvpr8Q7qGF8l
+	wVDgP/Hit+VHH6sCn9mPNEDzzZLUVWuj2Q+2OaAh08ELNuVr5HUhygqj4osvrPGZZakpYMl2nTE
+	xW9KG4Ai/vEEmV2yd3/mr2O52CDE2/rjeM9ir9Vnz8ZWcf6OKXIm3bFqG4+z+QY2/YqH+KIz7bU
+	H+EzKkr3osm+c9PA==
+X-Received: by 2002:a05:6402:1f15:b0:6b7:f00e:5e56 with SMTP id
+ 4fb4d7f45d1cf-6c7c5a0807emr1652119a12.1.1797340984217; Tue, 15 Dec 2026
+ 05:23:04 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,65 +104,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayEzBAA7oAjBbyXG@QCOM-aGQu4IUr3Y>
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <20261211141119.1442608-16-vincent.guittot@linaro.org> <20261215112909.GI1925483@noisy.programming.kicks-ass.net>
+In-Reply-To: <20261215112909.GI1925483@noisy.programming.kicks-ass.net>
+From: Vincent Guittot <vincent.guittot@linaro.org>
+Date: Tue, 15 Dec 2026 14:22:51 +0100
+X-Gm-Features: Aa3M54ruKGkwGrw-kyKgx9cMhnpwZ02MO90Xk_lXNa5VY9xp9cAnAeA6sJe9cJw
+Message-ID: <CAKfTPtCZUDTY2-yE=hA_s=ouecNApfgSVP9NfkDx3qvWTmM99A@mail.gmail.com>
+Subject: Re: [PATCH 15/20 v4] sched/fair: Add force push task mechanism for fair
+To: Peter Zijlstra <peterz@infradead.org>
+Cc: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com, 
+	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
+	kprateek.nayak@amd.com, linux-kernel@vger.kernel.org, lukasz.luba@arm.com, 
+	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org, 
+	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, 
+	sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, 
+	pierre.gondois@arm.com, sshegde@linux.ibm.com, kayracizmeci@gmail.com, 
+	tim.c.chen@linux.intel.com, elif.topuz@arm.com, qiliang.yuan@linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-On Tue, Dec 15, 2026 at 08:31:00PM +0800, Shawn Guo wrote:
-> On Tue, Dec 15, 2026 at 01:22:52PM +0100, Konrad Dybcio wrote:
-> > On 12/15/26 1:19 PM, Shawn Guo wrote:
-> > > + Sridhar
-> > > 
-> > > On Tue, Oct 13, 2026 at 01:34:48PM +0200, Bartosz Golaszewski wrote:
-> > >> From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-> > >>
-> > >> Describe the RRD USB topology. Enable i2c9 and add the two NXP PTN3222
-> > >> eUSB2 repeaters for USB_0 and USB_1, supplied from vreg_l3l_1p8 and a new
-> > >> fixed 3.3 V pre-regulator, and reset through pmau0102_i GPIOs 9 and 10.
-> > >>
-> > >> Add the onsemi FUSB15201 Type-C controller at 0x50 with its interrupt and
-> > >> pinctrl state on pmau0102_i gpio8. Unlike RIDE, only port A of
-> > >> the controller is wired on this board, to USB_0, so a single
-> > >> usb-c-connector is described and port B is left out. USB_0 is configured
-> > >> for OTG with usb-role-switch and its HS and SS endpoints are linked to
-> > >> the dwc3 HS endpoint and the QMP combo PHY SS output.
-> > >>
-> > >> USB_1 is a fixed host port feeding an on-board Genesys Logic GL3590 USB
-> > >> 3.1 hub. Add the HS and SS hub pair as children of USB_1, linked with
-> > >> peer-hub, with the HS half reset via TLMM GPIO 170 and the SS half
-> > >> additionally supplied by a fixed 1.2 V rail.
-> > >>
-> > >> Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
-> > >> Signed-off-by: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-> > >> Reviewed-by: Dmitry Baryshkov <dmitry.baryshkov@oss.qualcomm.com>
-> > >> Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-> > >> Co-developed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> > >> Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-> > > 
-> > > Hi Bartosz,
-> > > 
-> > > We found that only USB-C port 0 works on the new RRD board (v1.1), and
-> > > all other 3 ports behind GL3590 Hub are broken. Sridhar identified a fix
-> > > that is to drive GL3590 VBUS detect pin (GPIO 169) high explicitly.
-> > > 
-> > > 	usb1-hub-vbus-det-hog {
-> > > 		gpio-hog;
-> > > 		gpios = <169 GPIO_ACTIVE_HIGH>;
-> > > 		output-high;
-> > > 		line-name = "usb1-hub-vbus-det";
-> > > 	};
-> > > 
-> > > Could you fold the fix into v4?
-> > 
-> > Make the driver request the GPIO instead, please
-> 
-> The level never changes. usb_1 is dr_mode = "host" and the hub is
-> soldered to the board, so the line only stands in for a host that
-> is always connected. No driver has a reason to toggle it. So hog should
-> be a good fit?
+On Tue, 15 Dec 2026 at 12:29, Peter Zijlstra <peterz@infradead.org> wrote:
 >
+> On Fri, Dec 11, 2026 at 03:11:13PM +0100, Vincent Guittot wrote:
+> > When a task is alone on the CPU, it stays on CPU and can't be pushed to
+> > a better CPU. In this special case, we use the tick to check and push
+> > the running task on a better CPU.
+>
+> If it is alone; what is a 'better' CPU?
 
-Yes, I think a hog should be enough here unless there are objections.
-Thanks for the report.
-
-Bart
+A bigger CPU in case of EAS as an example. But we can image extending
+it to cache awarness
