@@ -1,56 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.29
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797330667;
-	b=l6iCgd7/jLgWyygON7rzB+wq4w904kg+kLjao1ggnRoYWtHAq8+UkIGIHW8v7PXg1waY
-	 0wtK3fYKfF4cmNVaEORCwtAgc4ho9HwxkZFqinuV3ea+0aO1T1IJU7Jny0FUmVUHQyd1i
-	 +SCIdXFzkauxiS6Sut9JtVW3fblJ9nm0d+tJjQo02E1bVlWZzvYjMl/mDYKseaCNk4FzT
-	 6QFFSHex5wfRl5jen0cEg5k6h0K5RZski5xzX63yA04sMUHbF7+3HxcVqdOZrztMJkX3/
-	 4eZGSRTjG4Ayu46gYGgKxfIllDo9DXeNSd0OSlviV26geVs5dUIRhIkBW8K1MzpwzTA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797330667;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=bbBUWyzBME80CqICLHE+NSUtqOb//rkseijNf0ho5VI=;
-	b=YKhIzAoxwMZ+Y0PjAU7R0xRDU9xq9BYBu3Ye8Iboz8a7hzKTNyuXWr9EFqdfOKLvgGg2
-	 95vu+XF7byj2rEBW4vujGwliyyR0RoIkfCuwM1hbVdJttm+qPA2JnmHyXEQNrzyFRMWuU
-	 F/a65pS4utlaCpxELafcehgDYBmQdPykYbaN8lJdoos8Z+yM5twEn4PuG+PKJ2foPxjYJ
-	 71UKxrO1pDex3h6VUGqxkHypN3vls6KQFG7vReZ8FO3V1z0G3uB8IH/hlZiwK/dBX/Eer
-	 VeTD+iiBtyYLQLVsDRnO01F8dxmwSCI1TGPgBOFs1QWwXLdF/UJRIe2nEGHU9q7AhyQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=a1b7NTTH;
-	arc=none smtp.remote-ip=91.218.175.29
-Received: from mta0.migadu.com (out-29.mta0.migadu.com [91.218.175.29])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797330692;
+	b=ClOQ//g495HtMB7OIr5Ph9y2w6oFCg3qETPDyBupDiWizsfxhwWrhqWn6fScdyh8d9j0
+	 jVq5P9YVFeRyKlxMi6cYvfF3x3cbzAk9KI4+d2xF3mxECrJ/Tn0AnHrP+YBw9wqnHv1dO
+	 OhcT1o5smEVlZ5nWl2cpUqQ1eCVO7TNrGeJ0WmPE2TMNiKNL9t8kG6LF9et1pmgAefLht
+	 2x5/uW8OxTY0HUYcktezJHk1nlL7w1qvKJcg71wlMu6rUeq9qZCFq0gJn9Um00pwcwN2q
+	 LUQrxGVuTBfuGr89hcWbAr5rKwLAnRaYKXRdrLsiLXtcRviSSitNwRquVi9pGfqAjvQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797330692;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=7986YcKctuRP2tBzIGFS2NXZsq9muVWB1fulMBvTZ5U=;
+	b=adDlTUK456VG8N42z6GLfqofUHcZH+Ien/Uijkf/73MMKavmI6OSWq+tUymlsSFyi/8L
+	 yKCyY/FcydE2l8K7SPC6uoM5UwjW08sDma9lB7NsN17eULJJD5FmyDe0rgcDCx1XcTMRr
+	 r7rXqfpZ61LwjuVPZk1vIyoZ8enmKgCaEl8pCMQ6/fAwrwzrbsYSrNyjAW1NbMI1TIhUM
+	 br/zEXSpMmS11QREliYmOGa7/KY14BIMzsutui9yR65jFdpNVy6qy3k4lHvfOC+boKiyp
+	 LKdhCDjK/ckAFDzIofu3nNllAq6Tl7W3S6NCSObTSJRGqvUUgkK8BMIkUE+kxK05vRA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IjsAH57S;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.44
+Received: from mail-ed1-f44.google.com (mail-ed1-f44.google.com [209.85.208.44])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45BAD606A33A
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:31:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45BAD606A33A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 802D5606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:31:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 802D5606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=a1b7NTTH
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=/IDlpU36lyJT95bX+RgLqcebJW+dRX0oMu+R6gpXmhQ=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797330665; v=1; x=1797935465;
- b=a1b7NTTHkXvMdgUB8eqtTZAVgKO7Ly6D0zExsZ+p9yzV24XZFOL4DBRnxBsWEKH7oZQT5cKl
- DDSlBjmTUxNNIyleHQgv7nJZHvzZt/0jn6+z++QXId2zmPdI6OaozbDwBuZqmNRX234k8f42pwZ
- LVs/mhAAOO22xMDPyAmp2oB4=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 45e68bae0576a9c0;
-	Tue, 15 Dec 2026 10:30:38 +0000
-X-Mizu-Trace-ID: 45e68bae0576a9c0
-X-Migadu-Flow: FLOW_OUT
-From: Hongfu Li <hongfu.li@linux.dev>
-Date: Tue, 15 Dec 2026 18:29:39 +0800
-Subject: [PATCH 3/3] mm/hugetlb_cgroup: fall back to root when the mm has
- no owner
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IjsAH57S
+Received: by mail-ed1-f44.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1f1so569561a12.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:31:32 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797330691; cv=none;
+        d=google.com; s=arc-20260327;
+        b=p+HZgmhhQfxVrRCKZwzRift9L7PSoIzFvqmbTyeD6J02gmWE6q/kZUqa4JuLPDWByM
+         HQ7byCKXbPWd2obp8+nvmIFmG1LHanappkeyixizKqTQ9iSvgIkmTDIxBxuF+a+R5deo
+         crnjwMDfay0xnJwQdNEYW41XxPd04iuHtvo1RJ8H9lGRHdSSVe0G9jJ4drCDf/xTJzHD
+         WeJbFBva9xEg7xNvUjjB1M9lLgXbqJrJJWE610UtoIIjfDYiWDfP2WGJt93qm1Rmp6FC
+         7E8G3ZOukmkW8IUMdwJng5b5efsi3uDAV2PqxN2YIYWHCwITB2UrIsJ62ATnlaXmt94J
+         kndw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=7986YcKctuRP2tBzIGFS2NXZsq9muVWB1fulMBvTZ5U=;
+        fh=/Yz1OZ9aKOdBZByg6GsT+ziK5s0uDhVZIv92/PtVNV8=;
+        b=HM7MDLhy1320XQHeLQMfB3obEu/dW3kIIaAzlLi5w0DIWQ4/cclN1IsoaerPTKU1I5
+         StJgWzV7sLLIFkeC8QjxM5KtBT4PnT+a2768ig/Pbke1Jt2OMI+1QFF1HOPbhCaPtXUU
+         u/U6orUVLQNpSI91R+gxJXOeJY9sZURCu9OAgEXo3cLOvEPc3TTUb9Zq3BMKdIAfyImG
+         3XmDmHgKWMhmEDKcJMMRWOTleTd+hMPsmh2H1g3xMEeRt+9t13rWOAXCwGL2E7OatJe7
+         irNZwdnly8Lhc7Kqcxn2gBrWIeHeABZW1RNG50l6Sr3x11u/+bHc9TPnBEvdUTOwy6nL
+         0wQw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797330691; x=1797935491; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=7986YcKctuRP2tBzIGFS2NXZsq9muVWB1fulMBvTZ5U=;
+        b=IjsAH57S7h7Couy/LTuMV74gOdIuOf7c67EhakxY9E1hGJV/iXPyigdif6ZSabXYpY
+         BOg1z3oNQ9hvzUnUC1yL2MalI5f1S1ztgjkYmnKg7F08TS1yW/nzljXXzN+4u69LcJqp
+         MJfGZQ+vvxaQ/nYvHtVmzEggquSa+EOr2qNMfMfWmK6BHGz39H3kXqmmZQFLxpEaDVWR
+         mD/a+x2JQkq1t8pmzx+Ec7mQM8hNZHWkUkC57IA6t+Z/okcOA/hU4IJQAl7KTZ5y93Zi
+         jQSLvAv/o88h84aPkKPWPTl3qSrlBNX/zF2FT1+8D2v4OXNQluuZEzDhROQxS2pmPk4H
+         7uvQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797330691; x=1797935491;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=7986YcKctuRP2tBzIGFS2NXZsq9muVWB1fulMBvTZ5U=;
+        b=0G2NW3jz7vkVMK5P5yywr2T2cb3qFk0H1T2z6ou3CCi8LVWevzMQ5g4dut7yYmyBCB
+         UwChyLWuoQmPU3YTfHKoF8nfe20bfJKwOa7jFCWb8NoT4ZL1gfoosLz1+VeHiPY5RiDF
+         tSkfdKOD8/LHmU1UC3axWBl9Z1xf19ijD1Cl10sD8oR87BirW/QtVSPFuAiggupVL2n6
+         qO9Cmyrlx5z8b0esaCpNZQF9XUtIVAOXmh0Kns1Jln+D+Y5gYHycZhzFwRbjccLtKJnp
+         zRSUb9+UwTg5oycMNby177eMHJjiIARz7Iv03TpUem8ICrCp7JdzIOHwqlbxiWEGU8iX
+         3ivw==
+X-Forwarded-Encrypted: i=1; AL+hErF/WMR1ZL8smmTYKDhqW8l32jSJ6Qa8TvITqL8UWgOlurWFbdeHAJecbVIVfedHN6d47XDjXOPGh7IVklY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHM6QXXmRv+u8SMID7g6+2PgcW8HVVU4WGTzpiudlm/L2VpxfPV
+	PcljgYBk0KlzWrvmGhxtOKDvfIMLg6PRCqUkcWNxA2UcGAf2pntfJ3F2if2NiSW93PcIHQxIm6x
+	P5pFdYeBODY/NqWvsfbSjohVKXz5/0RA=
+X-Gm-Gg: AZFdTZcH5MYF9aaT/KVsFxZrddqlpQgOK4+HoHPzKtfOuBLQ/YKr6hpO6t3DCvz9/Sd
+	FbLYEqN5vLroMNgNfw4jYzmtoXkxKNloUasHfrY1OKE21oE9BMvTSJFXkFiWYtnrATz973P+VaP
+	8VKypdJ5ewPp3yw5J+eszyXO6oKYfub60SA98t6redveAZyeZ8zBomz5PutksJLTOir9mVn/xHS
+	TM2X6mEKraz8BflhZwODuRVhWUdk0OccXvJh+iaMk8/G0U3z54uy/gleTyYr/lMszPNdhkKMsdb
+	vcCE7nsFY4KTnhDQe9cNSRMQsKlZ//c56gzedHtegxikgm7bfbex36+ZQ+i4tpSAXGjtgO3FaVf
+	vB2PntrSDS+3QpRf27oX5Bj0Nn1ibboTocs7JAI9PXYg6n9YgqUS8TRDX8thPSVbdEsWjfYvgnW
+	A2eRyGrI9FYr73QRdYj3XhWC8g+RVU5alFi1x2LD3VaXML8gBLJUW+6ypdzfrW60sEyKYLU2ka6
+	t10
+X-Received: by 2002:a05:6402:c46:b0:6ba:583e:8ca6 with SMTP id
+ 4fb4d7f45d1cf-6c3c5ed522dmr4531540a12.30.1797330690662; Tue, 15 Dec 2026
+ 02:31:30 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,92 +105,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-b4-for-memfd-cgroup-v1-3-124d43ed4e63@kylinos.cn>
-References: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
-In-Reply-To: <20261215-b4-for-memfd-cgroup-v1-0-124d43ed4e63@kylinos.cn>
-To: Gerd Hoffmann <kraxel@redhat.com>, 
- Vivek Kasireddy <vivek.kasireddy@intel.com>, 
- Sumit Semwal <sumit.semwal@linaro.org>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- Philipp Stanner <phasta@kernel.org>, Jason Gunthorpe <jgg@ziepe.ca>, 
- Kevin Tian <kevin.tian@intel.com>, "Joerg Roedel (AMD)" <joro@8bytes.org>, 
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
- Muchun Song <muchun.song@linux.dev>, Oscar Salvador <osalvador@suse.de>, 
- David Hildenbrand <david@kernel.org>, Hugh Dickins <hughd@google.com>, 
- Baolin Wang <baolin.wang@linux.alibaba.com>, 
- "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
- Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
- John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>, 
- Andrew Morton <akpm@linux-foundation.org>, 
- Pasha Tatashin <pasha.tatashin@soleen.com>, 
- Pratyush Yadav <pratyush@kernel.org>, 
- "Gregory Price (Meta)" <gourry@gourry.net>, 
- Dave Airlie <airlied@redhat.com>
-Cc: hongfu.li@linux.dev, dri-devel@lists.freedesktop.org, 
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org, 
- iommu@lists.linux.dev, linux-mm@kvack.org, kexec@lists.infradead.org, 
- linux-kernel@vger.kernel.org, Hongfu Li <lihongfu@kylinos.cn>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797330584; l=1977;
- i=lihongfu@kylinos.cn; s=20260915; h=from:subject:message-id;
- bh=gPRe4z7KAudLuvh51LycXjlNsi7gOuuJ/gWFo2tEZ54=;
- b=IBYo14jhzIH+LjuWmRoqRDEKoPZTDIEMvUygNKn/f/zNtYs6hJFtFOg0xaSdABEt4M747/Cmg
- qbROWmtC0lxDdEkFDKS+Kz4Md21/PlxPKpnqYdeTUjuAorve7YiFTdh
-X-Developer-Key: i=lihongfu@kylinos.cn; a=ed25519;
- pk=rUpDSpB3neoNZRlGG6dHlFb3RepiJakcev+ucyqaZzw=
+References: <CAMsnJWwwAyF-tprKnnwY8sCVVSBvSQEs=3JKevstZXCWAvRhiA@mail.gmail.com>
+ <62A62817-85AF-4A7D-ADC2-7908628EF3E6@linux.dev>
+In-Reply-To: <62A62817-85AF-4A7D-ADC2-7908628EF3E6@linux.dev>
+From: Wes <w.pannebakker@gmail.com>
+Date: Tue, 15 Dec 2026 10:31:19 +0000
+X-Gm-Features: Aa3M54ru76p_5XHr6vIbHAaKglWzUxk8cQZsXVIDDZUyYSuyIsE12HBFNYxaSTw
+Message-ID: <CAMsnJWwE9ThX=9YW6ZOQ1xrnnFD86qq-z61DuKgLtg85D8hdRg@mail.gmail.com>
+Subject: [PATCH] seccomp: do not roll back a replied notification on RECV fault
+To: Kees Cook <kees@kernel.org>
+Cc: Bradley Morgan <bradley.morgan@linux.dev>, Andy Lutomirski <luto@amacapital.net>, 
+	Will Drewry <wad@chromium.org>, Andrea Parri <parri.andrea@gmail.com>, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Hongfu Li <lihongfu@kylinos.cn>
+If SECCOMP_IOCTL_NOTIF_RECV faults while copying the notification to
+userspace, it resets the notification to SECCOMP_NOTIFY_INIT, even if
+another thread has already replied to it in the meantime. That
+thread's SECCOMP_IOCTL_NOTIF_SEND returned 0, so userspace already
+thinks the reply was delivered, yet the same id is then handed out
+again by the next RECV and answered a second time.
 
-When the mm has no owner, hugetlb_cgroup_from_mm() returns NULL and
-__hugetlb_cgroup_charge_cgroup() fails with -ENOMEM.
-mm_update_next_owner() clears mm->owner when the owner exits or execs
-and no other task can take over the mm. The mm_struct can still outlive
-its owner because other references keep it alive: iommufd records the mm
-that set up an IOMMU_IOAS_MAP_FILE mapping in iopt_pages->source_mm,
-held with mmgrab(), and passes it to the allocation when a kernel thread
-populates the mapping. The mapping can outlive the process that created
-it, for example when that process exits after the iommufd and mdev fds
-were inherited or passed to another process, or when it execs with those
-fds still open, leaving source_mm without an owner.
+Only roll back a notification that is still in the SENT state.
 
-For such a mapping, the charge would fail with -ENOMEM even though the
-mapping can still be used. Fall back to root_h_cgroup for the hugetlb
-cgroup charge, and drop the now unreachable NULL check in
-__hugetlb_cgroup_charge_cgroup().
-
-Signed-off-by: Hongfu Li <lihongfu@kylinos.cn>
+Fixes: 6a21cc50f0c7 ("seccomp: add a return code to trap to userspace")
+Cc: stable@vger.kernel.org
+Signed-off-by: Wessel Pannebakker <w.pannebakker@gmail.com>
 ---
- mm/hugetlb_cgroup.c | 7 +------
- 1 file changed, 1 insertion(+), 6 deletions(-)
+Tested on 741be8d29b7e (v7.4-rc7+), x86_64 defconfig + kvm_guest.config,
+QEMU/KVM with -smp 8, using the reproducer from the original report
+(run as an unprivileged user):
 
-diff --git a/mm/hugetlb_cgroup.c b/mm/hugetlb_cgroup.c
-index 67446ad41757..51a62f4c4f09 100644
---- a/mm/hugetlb_cgroup.c
-+++ b/mm/hugetlb_cgroup.c
-@@ -292,7 +292,7 @@ static struct hugetlb_cgroup *hugetlb_cgroup_from_mm(struct mm_struct *mm)
- 	if (mm)
- 		task = rcu_dereference(mm->owner);
- #endif
--	return task ? hugetlb_cgroup_from_task(task) : NULL;
-+	return task ? hugetlb_cgroup_from_task(task) : root_h_cgroup;
- }
- 
- static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
-@@ -307,11 +307,6 @@ static int __hugetlb_cgroup_charge_cgroup(int idx, unsigned long nr_pages,
- again:
- 	rcu_read_lock();
- 	h_cg = hugetlb_cgroup_from_mm(mm);
--	if (!h_cg) {
--		rcu_read_unlock();
--		ret = -ENOMEM;
--		goto done;
--	}
- 	if (!css_tryget(&h_cg->css)) {
- 		rcu_read_unlock();
- 		goto again;
+  unpatched: ./r faulting 2000 -> 3 re-deliveries after a successful
+             SEND in the first 3 tries; the target's getppid() returned
+             the second reply (2222) instead of the first (1111)
+  patched:   ./r faulting 2000 -> 0 re-deliveries in 2000 tries; a
+             counting variant shows RECV returned -EFAULT in all 2000,
+             SEND returned 0 in all 2000, and the target got 1111 in
+             all 2000
+  both:      ./r control 6 (writable RECV buffer) -> 6/6 clean
 
--- 
-2.54.0
+tools/testing/selftests/seccomp/seccomp_bpf gives the same result before
+and after: 139 pass, 0 fail, 3 skip (no CONFIG_CHECKPOINT_RESTORE).
 
+Applies cleanly to v7.3.9, v6.18.68, v6.12.122, v6.6.165 and v6.1.195.
+
+Original report:
+https://lore.kernel.org/all/CAMsnJWwwAyF-tprKnnwY8sCVVSBvSQEs=3JKevstZXCWAvRhiA@mail.gmail.com/
+
+ kernel/seccomp.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+
+diff --git a/kernel/seccomp.c b/kernel/seccomp.c
+index 3eecba5ccdef..e89796d13f26 100644
+
+--- a/kernel/seccomp.c
++++ b/kernel/seccomp.c
+@@ -1614,7 +1614,7 @@ static long seccomp_notify_recv(struct
+seccomp_filter *filter,
+                 */
+                mutex_lock(&filter->notify_lock);
+                knotif = find_notification(filter, unotif.id);
+-               if (knotif) {
++               if (knotif && knotif->state == SECCOMP_NOTIFY_SENT) {
+                        /* Reset the process to make sure it's not stuck */
+                        if (should_sleep_killable(filter, knotif))
+                                complete(&knotif->ready);
+--
+2.47.3
