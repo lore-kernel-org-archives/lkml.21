@@ -1,59 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343606;
-	b=hNLcRFjZNl55P5V4AMvN9xN67rYDdOFs/5LXdu1tKzqzCvSQxljlVrVpOnAJQT1SUH4V
-	 qAQKt+FEbc1GsHgezuZrkrfZ+lRlv2fOcNQzCTxEwECzhDOQZ1/oajeNhHYVBu/5Wcpr+
-	 QlhyN/p8qmP8ZCedRXI04yA4lZIP8c0yCis15HSVC7SKiv8aMuCRra2si/Lvx1YOt1+4E
-	 sZiP4hzkONZhj2CIHY+viwcTCw2ddbBgEJWF0eElj0L/idHcvg3pkPgZuJpx/Rb3wN69N
-	 Ebqlun25VTHJfoC4vz3lTX8mPPwBO3c0I5Y6F0JytOXY78NYWqQ3S1h6F+Zq9wUjV/g==
+	t=1797343608;
+	b=bZ5KCrZRmrjTx70UIRL+KZoNJA5QZ9FMaSnAqgwqvJa4vU9igrfHHyEuqh6FpI3/5uw9
+	 IGq6EbxDIU+AqFS5QDbPShYhTNOW+OqAUxPRgCa61O838FxqhGB/OjSFg4hEjmE1okfWw
+	 UUxI+DlXY0v5D4I/WWrwOqAOLfeYUTE0cfhb7QPw03x+Rd11gJ1NVfeE1zv6fZi4m+99r
+	 X0q/m0tTjRcA3p06y/TIOoq+olVAzCL0sLbTu8cPAGYqw+EOb8FLWZ1Sh0Nj7nqtpigT0
+	 pWPBBZN3p5hN+zuVWqtc6pj6cQVGO1h5h65Of/14t3Xare+rqu0zsHKAEgy1d46vE/g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343606;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=aMp2rqZZLHckQ1qNSeoH7BwzE5dq4PuYTgEidKfLL/Q=;
-	b=12jY+UdCnbNfYMfaRsY41kGgXCC6OLq5bGuOUdsPi37dgaYbcPJssBXEBNDpp33yW3Bx
-	 A0hQRu3e3upikc4EHpHe6NsdB6nLEs6Me+A1/4q9ry4z48tyr3kTtJJgbCmUhtg6t7glU
-	 doSsilro1TvHhdgYwZJbV8FcgR56zxyn84gL4LXILCJCwfrm5ut1MxykqNzYzk1re3tr4
-	 dsLBKD3zBVk9sm3p2ilQ4AEcwnX0BBR16rw+hNq3iGptLejnYqtSGPvhlD3LucWK/EhiV
-	 +ULHf5Wa9O/pl1JgRepWrr1B+ylrxMMRR+1IeF/LbiI0V5wk+FJG49uXUO+B407cKnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343608;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=W/1OgrGUOxJbZFaLQ4M6a20ACOA/jBgYjthzVh0NtcU=;
+	b=jm+b3ijZr3XjfOGp0TZ9uF96K3aEvmgOqFkV26CTS2Gh7i1hsndvpAuT/aGpvruL8xlH
+	 b64oLIPid9zGTnbJ5AN6GSNtVcdN9A9KGyz7XtIHyqgByzVptQZN2kTrDWrkBSu77zFy4
+	 KG9hiGllBlo43TIycU9p7yAAAGOEP1xu7hH/+qij6EEKQZkYR7D47X/xMO+em+DfXl/52
+	 npKSy5+DrFF9z4qor0V7dAUbOY39Re3wFWjMWkTUVDZm+zs3KNRirBpwuskzD/ov4RDkM
+	 ihl66s3xm4BwOTjfmLJ0YlOO81Rst6xJxI4GJIhUuvAWjLi8AeyBVjTfWMLgqmouPtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjiGuqtp;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=IYvRA34x;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09992606A31D;
-	Tue, 15 Dec 2026 14:06:45 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 489A2606A329
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:06:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 489A2606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JjiGuqtp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 68AC21F00936;
-	Tue, 15 Dec 2026 14:06:45 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797343605;
-	bh=aMp2rqZZLHckQ1qNSeoH7BwzE5dq4PuYTgEidKfLL/Q=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=JjiGuqtpwYUfL4L0G1CR+HW02rbRWqJ3ZDM6AUl8oYO1JXM27YnCAxbsf94fUDtwq
-	 Cci8MS2QcY6QxAB2OeH1rkGYCBiy85JbNXdnPIghQnpRsmTC3Dfad+/ArBTL9N6WI5
-	 FMe94VbwB4ydS3flPjOJ1wpkZyHPFI1vsnsPoNoi1tfjF1SOjNYK2Jl46B/ataoYpW
-	 BVYtYx9npRmiBvliCqIum9jX6lRIuMRMV8kiWigCCZvCoRvWlLOyB45aY5g6O1QibA
-	 K9fcuItTj527uskR5p8KiQEexhPQtIg0GtwS9fyJmWKw3YjJtVQdussky0TZOzythB
-	 B15WZ9oHjL/xg==
-Subject:
- Re: [PATCH can] can: slcan: use spin_lock_bh() in slcan_transmit_cmd()
-From: netdev-bot+sashiko@kernel.org
-To: xyangxi5@gmail.com
-Cc: dario.binacchi@amarulasolutions.com, mkl@pengutronix.de,
- mailhol.vincent@wanadoo.fr, linux-can@vger.kernel.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, kuba@kernel.org
-Date: Tue, 15 Dec 2026 14:06:44 +0000
-Message-ID: <179734360494.3133.6938330863832771018@kernel.org>
-In-Reply-To: <20261214011807.1295292-1-xyangxi5@gmail.com>
-References: <20261214011807.1295292-1-xyangxi5@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=IYvRA34x
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id F2481C08CBD;
+	Tue, 15 Dec 2026 14:07:02 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 0E2F960080;
+	Tue, 15 Dec 2026 14:06:46 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 606D3103C1C77;
+	Tue, 15 Dec 2026 15:06:33 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797343600; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:content-language:in-reply-to:references;
+	bh=W/1OgrGUOxJbZFaLQ4M6a20ACOA/jBgYjthzVh0NtcU=;
+	b=IYvRA34xeYCYA3JcwqgHIauoGEslZ5h3+F2K2iONbtY+sUbouSxI7YSHai9D5KSVOaf+MO
+	sYrvSA1yYmOvesK9wsd5j4kueHwiildHzINDQz3QzFBK2wZvrdCsh7eDBtOk5eZisZ3Nd2
+	lwTon/YNzOmzPOJlzHllIRhnC7ywi8L6Wcbd5cEmzF4pikz5fWryLe36+UWS25eL28YAf2
+	e1CZRplRf53BEUqv5mKAyHs0UC6n5n/mSjsO3+tfe0wQfOHIH4uOS3Za6rEa4LQYkK7s2U
+	7+kPjZ8vYj+Be1Rnh9HlRAWr4t6dV+rZBfOquDQumvtzY1Y7LCiElpknnG0dHA==
+Message-ID: <87f739bc-cb19-43cb-94aa-4e1077eaa491@bootlin.com>
+Date: Tue, 15 Dec 2026 15:06:32 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,108 +62,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net-next 0/2] selftests: drv-net: Add a EEE kselftest
+To: Andrew Lunn <andrew@lunn.ch>, Nicolai Buchwitz <nb@tipi-net.de>
+Cc: Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
+ Willem de Bruijn <willemb@google.com>, Eric Dumazet <edumazet@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
+ Russell King <linux@armlinux.org.uk>, Heiner Kallweit
+ <hkallweit1@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
+ Shuah Khan <skhan@linuxfoundation.org>,
+ Oleksij Rempel <o.rempel@pengutronix.de>,
+ Vladimir Oltean <vladimir.oltean@nxp.com>,
+ Florian Fainelli <f.fainelli@gmail.com>, thomas.petazzoni@bootlin.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-doc@vger.kernel.org
+References: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
+ <42f689bd014de61d349801679a9509b8@tipi-net.de>
+ <9a634fe9-5233-48b2-b57a-ee12ef176602@lunn.ch>
+From: Maxime Chevallier <maxime.chevallier@bootlin.com>
+Content-Language: en-US
+In-Reply-To: <9a634fe9-5233-48b2-b57a-ee12ef176602@lunn.ch>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+On 12/15/26 14:55, Andrew Lunn wrote:
+>>> This may be a misunderstanding of 802.3 C78 from my side, but to me with
+>>> aneg off, we shouldn't be able to do EEE.
+>>
+>> Which speed? AFAIU forced 1000 still negotiates inside the PHY.
+>> Maybe only test 10/100?
+> 
+> Yes, Russell King took a hard look at 802.3 and came to the same
+> conclusion, 1G always requires negotiation. In order to not introduce
+> regressions, as you say, user space can request force configuration,
+> but the PHY continues to do autoneg. So EEE could work at 1G in forced
+> mode.
 
-- [Medium] The commit message claims a deadlock that the code cannot
-  reach.
+OK so the test needs to account for that then. Reading 802.3 it wasn't
+clear. For 10/100, there's no ambiguity and we have to use autoneg.
 
---
+For 2.5/5/10GBaseT, this isn't a problem as these mode require
+autoneg.
 
-can: slcan: use spin_lock_bh() in slcan_transmit_cmd()
+> 
+>     Andrew
 
-This commit changes slcan_transmit_cmd() to take sl->lock with
-spin_lock_bh() instead of spin_lock(). That matches slcan_transmit() and
-slcan_close(), and silences a lockdep irq lock inversion report between
-sl->lock and the qdisc xmit lock.
-
-> slcan_transmit_cmd() is called in process context from slcan_netdev_open()
-> and slcan_netdev_close(), before netif_stop_queue(), but uses plain
-> spin_lock(&sl->lock). If NET_TX_SOFTIRQ interrupts slcan_transmit_cmd() on
-> the same CPU and runs slcan_netdev_xmit(), it deadlocks on sl->lock:
-
-[Severity: Medium]
-The code change looks fine to me. I'm less sure about the deadlock
-described here. Can NET_TX_SOFTIRQ actually reach slcan_netdev_xmit() for
-the same device while slcan_transmit_cmd() holds sl->lock?
-
-slcan_transmit_cmd() has only two callers: slcan_netdev_open() (ndo_open)
-and slcan_netdev_close() (ndo_stop).
-
-On the open side, __dev_open() calls ndo_open before it attaches the real
-qdisc:
-
-net/core/dev.c:__dev_open() {
-    ...
-	if (!ret && ops->ndo_open)
-		ret = ops->ndo_open(dev);
-    ...
-		dev_activate(dev);
-    ...
-}
-
-At that point the TX queue is still on noop_qdisc, so sch_direct_xmit()
-can't call slcan_netdev_xmit() for this device.
-
-On the close side, __dev_close_many() clears __LINK_STATE_START and
-deactivates the qdiscs before it calls ndo_stop:
-
-net/core/dev.c:__dev_close_many() {
-    ...
-		clear_bit(__LINK_STATE_START, &dev->state);
-    ...
-	dev_deactivate_many(head, true);
-    ...
-		if (ops->ndo_stop)
-			ops->ndo_stop(dev);
-    ...
-}
-
-dev_deactivate_many() waits in some_qdisc_is_busy() until the qdisc is
-neither running nor __QDISC_STATE_SCHED. So by the time
-slcan_netdev_close() sends "C\r", no qdisc xmit for this device should be
-running or scheduled.
-
-Every slcan instance gets its lock from the single spin_lock_init() in
-slcan_open(), so they all share one lockdep class:
-
-drivers/net/can/slcan/slcan-core.c:slcan_open() {
-    ...
-	spin_lock_init(&sl->lock);
-    ...
-}
-
-Lockdep can therefore pair "sl->lock taken with BH enabled during open"
-with "sl->lock taken under _xmit_NONE in softirq" even when the two
-involve different instances or happen at different times.
-
-Since this carries Fixes: and Cc: stable, could the commit message say
-that this fixes a lockdep inversion report rather than a reachable
-same-CPU deadlock? Alternatively, could it show a concrete path on a
-single instance that deadlocks?
-
-The phrase "before netif_stop_queue()" also seems to apply only to the
-close path. In slcan_netdev_open(), the slcan_transmit_cmd() calls come
-before netif_start_queue():
-
-drivers/net/can/slcan/slcan-core.c:slcan_netdev_open() {
-    ...
-			err = slcan_transmit_cmd(sl, "O\r");
-    ...
-	netif_start_queue(dev);
-    ...
-}
-
-Could the wording be updated to cover the open case?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214011807.1295292-1-xyangxi5%40gmail.com
