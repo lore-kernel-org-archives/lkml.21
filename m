@@ -1,63 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341921;
-	b=pDrV+9XT493Bzze8UsZdmN+TLZcAxJDvPe/M//SzIMfqWpLRUc3P2voUJ/bQpuNIC4Mu
-	 AzlJim6wT6nkkcXJn7uOPU22jNJdCNlsm24WtiTcAgM8PuFpCZjER697Xxw44RHDQY3fH
-	 /tJXgD+cvGfWiTOEQSfF3HcnkIRKIpRerhTAO4Catp/iYgeMPQ3aqz90dVbC1wZgbrbsR
-	 AKVHQOe7XAAZ4jud4gue3JwyYA8IxsUu3lD0HirgIWMDrMm3UjS7PuDIrv+31qHHqxGWK
-	 gjtRqvsznB/a2y0YJIh5GPjvB75jkhNvxw4yPhNvRSHI9UjgYu6zD8aNsQ7sE8swjzQ==
+	t=1797341929;
+	b=Xkjgu/cFhdskfochHou1iVDMUntcCvT/zI2EMn25FUEZFfKgCEsvL04UVyJnJPHGv3z/
+	 UG5xZWPAtK7NqvGJGYf1eJwEKVMWa3/1rd8Ut6u9OL2+lO3ZSs97uwwE/FZGMijS9C1Mn
+	 0j5d8onI5uX9sMEyWhQjD8ZQeB28/L3sRRKMFfXJEb3mIlQBJ1zh9FQBNnPydcy/3TIC/
+	 oIXRQr/KE5Yky758Srt8SICf7vwvOvDTgHahDj9/c7bVRA+ROSPBqEPXgNk6IOBQlO9zo
+	 F1AF0P7sDoRCCgBvXQSKmvfb2NC26dwFhdFg9DE5r/CIhHaUGsgQerMF/O1N7wfGa2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341921;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341929;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
 	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To;
-	bh=P64k04pS8drvdhT4Ytrdj4pz8vyOZQXxlkroFtHlWRc=;
-	b=bCyViJj/Rcy7GKr7pozgq7o+WcL0z5jSe6fbUazOues6LQTW7QCsA0q4o7Urx2HMMOoF
-	 nYNI4cZqcBgQZjEk8USJBSlv+nCSfOuP8Bp0VA0yuNNZzP6sH9IGBrAIOW3B1R7zgqlYO
-	 EpMjUPSGBAtVWEXFgwczLBmzmQqoLWUT7iDhayoAprS7ZFPyHup7TsLimF8atnU1oy2QG
-	 pdugoOJs8FJ3omsiNkOhQJ52SRF5fSkDHXEuGwBX1qqpDcSBF30NTdjgyE7y6ZdfjYlN0
-	 +yeyybPPyWF1ALNMwGro6NwrBmnGdMoSuJaTrpTsoUJAsI/4sVIci50kYKYBsQfy3OQ==
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=QVr1UEfi0LsKM1nhwlDgemXhJfRbGEAQhgqWZ8BjYuM=;
+	b=uaOMgjn75GNz/57Dt8JAQrC0ATfE75/W5ilNcyWZVpuahN4SUJtfaTGEvSksvmLIlh4M
+	 uMhb48HD+xQafrc7ihHW4u5oXMgDgRYD9r+bPQ2ZtZjL4aLyUJRiQPTGg/zGUjoT3SBbD
+	 94WbmppiyPmvKEjq+/AjnlORz7hBALslrj0GmqsnYb01GeRmvkJY4yMS0cm0Ffiw69Mey
+	 sWqaXveahNEWMHWhOTRGNBF3ICqipDmaczh+ACdTagJFBHKr5Ua9K1YulqFjnFmtMiKWt
+	 VL9TWsvoIJ1V47qx7LLR3jhScqyNRI4MKc21Sh6f1sKkElxwUV6L+fUhSyw/7vfn4ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=arm.com;
-	spf=pass smtp.mailfrom=arm.com;
-	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=pFUT0kgr;
-	arc=none smtp.remote-ip=217.140.110.172
-Received: from foss.arm.com (foss.arm.com [217.140.110.172])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 6DA56606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:38:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DA56606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PDsK4PnP;
+	arc=none smtp.remote-ip=198.175.65.14
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F18ED606A31F;
+	Tue, 15 Dec 2026 13:38:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F18ED606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=pFUT0kgr
-Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
-	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AAB381476
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:38:37 -0800 (PST)
-Received: from [10.2.11.19] (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
-	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 299CD3F632
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:38:40 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
-	t=1797341920; bh=kzqA2Jm+Xk8bCbAHTeMhzfIpnwVCdCJHhAiHnSNNND0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=pFUT0kgrDmlqFWqcb9GbJu6HhNPidLuckz24Mjr5EE3PomIQgD6v57V/1r2A2tmi8
-	 iK6Z2vIx4xNjYkpiOA8AOPFJVz1PGSPBX0F9bxc0Bju41cOcN3BggMlVBXS7vPVgrK
-	 9cShgJkjz/3/OpSGapFClZ7TicDoWtUHtDPfGyyA=
-Date: Tue, 15 Dec 2026 13:38:30 +0000
-From: Liviu Dudau <liviu.dudau@arm.com>
-To: Boris Brezillon <boris.brezillon@collabora.com>
-Cc: Steven Price <steven.price@arm.com>, Akash Goel <akash.goel@arm.com>,
-	Karunika Choo <karunika.choo@arm.com>,
-	Lukas Zapolskas <lukas.zapolskas@arm.com>,
-	Chris Diamand <chris.diamand@arm.com>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Laura Nao <laura.nao@collabora.com>,
-	dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] drm/panthor: Ignore FAULT_ADDRESS on SHAREABILITY and
- CACHEABILITY faults.
-Message-ID: <ayFC1hTIvK95FsR4@e142607>
-References: <20261211174144.259762-1-liviu.dudau@arm.com>
- <20261214100118.5c33295d@fedora-25.home>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PDsK4PnP
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797341929; x=1828877929;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=QVr1UEfi0LsKM1nhwlDgemXhJfRbGEAQhgqWZ8BjYuM=;
+  b=PDsK4PnPSwNcoT+r0y3B3pMGt/AtWxXmlLIaPKVR7UEBYAISPNE7Y3wK
+   k0ehszeCmJG6WEmAfytqdz7cRS6Kg9h6025Idm6xLkH8mj8HEngAaIVYG
+   Wwf4rvjUMMNrFmiXWpczA0qMoub+9Y0CAeKXyhUnL2ST1Wdmk0wjDVkRb
+   oEKPTWRu7TiC7SQb5C4CY3xtx+IGW4H5GLKru7UZgB8Zw+glznUDzVvqF
+   bWgdSg4AZYbslcKfeRC5NTCvNEsS+iqlw4qle3tJHQIGU4k6ZgNGq6z3D
+   ivZtH5605KG+3aMu+sihLazswrsoAZ/Z9ns2d8dKKEvua53h+j45LAoNc
+   Q==;
+X-CSE-ConnectionGUID: JXdiL/VbTdGFqs+HRS+Phw==
+X-CSE-MsgGUID: CR4qkNH5QqqIq4rCHo0kUQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6326212"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6326212"
+Received: from orviesa008.jf.intel.com ([10.64.159.148])
+  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 05:38:49 -0800
+X-CSE-ConnectionGUID: EXp67ICNT8C2wmPj8Ip1gQ==
+X-CSE-MsgGUID: iINPhjxvRfyH+p8ewzLjUw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="16848874"
+Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.129])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 05:38:46 -0800
+Date: Tue, 15 Dec 2026 15:38:44 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Ashutosh Yadav <yadavxashutosh@gmail.com>
+Cc: Andy Shevchenko <andy@kernel.org>, Hans de Goede <hansg@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Matt Wardle <matt@mattwardle.net>, linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org, linux-staging@lists.linux.dev
+Subject: Re: [PATCH] staging: media: atomisp: put trailing statements on next
+ line
+Message-ID: <ayFC5I2SSex-Tl9p@ashevche-desk.local>
+References: <20261215124644.41395-1-yadavxashutosh@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,115 +83,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
+Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261214100118.5c33295d@fedora-25.home>
+In-Reply-To: <20261215124644.41395-1-yadavxashutosh@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Dec 14, 2026 at 10:01:18AM +0100, Boris Brezillon wrote:
-> Hi Liviu,
-> 
-> On Fri, 11 Dec 2026 17:41:44 +0000
-> Liviu Dudau <liviu.dudau@arm.com> wrote:
-> 
-> > On GPUs before v15 the FAULT_ADDRESS information reported when
-> > a SHAREABILITY or CACHEABILITY fault occurs is corrupted and
-> > should not be trusted. Zero the value before printing it.
-> > 
-> > Related to CVE-2025-14818.
-> 
-> Here it says the physical address is disclosed, and the spec seems to
-> confirm that, so it's not really a corruption, more something we don't
-> want to expose through kernel logs.
-> 
-> > 
-> > Signed-off-by: Liviu Dudau <liviu.dudau@arm.com>
-> 
-> We should probably have a Fixes tag here.
-> 
-> > ---
-> >  drivers/gpu/drm/panthor/panthor_gpu.c | 10 +++++++++-
-> >  1 file changed, 9 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/drivers/gpu/drm/panthor/panthor_gpu.c b/drivers/gpu/drm/panthor/panthor_gpu.c
-> > index d5666264c1fe6..7bc272c1b211e 100644
-> > --- a/drivers/gpu/drm/panthor/panthor_gpu.c
-> > +++ b/drivers/gpu/drm/panthor/panthor_gpu.c
-> > @@ -104,9 +104,17 @@ static void panthor_gpu_irq_handler(struct panthor_irq *pirq, u32 status)
-> >  	if (status & GPU_IRQ_FAULT) {
-> >  		u32 fault_status = gpu_read(gpu->iomem, GPU_FAULT_STATUS);
-> >  		u64 address = gpu_read64(gpu->iomem, GPU_FAULT_ADDR);
-> > +		u32 exception_type = fault_status & 0xFF;
-> >  
-> > +		/*
-> > +		 * For GPU_SHAREABILITY_FAULT and GPU_CACHEABILITY_FAULT
-> > +		 * address data is corrupted and cannot be trusted
-> 
-> It's not so much that they are corrupted, the problem is that this register
-> reflects a physical address instead of a virtual address.
-> 
-> > +		 */
-> > +		if (exception_type == DRM_PANTHOR_EXCEPTION_GPU_SHAREABILITY_FAULT ||
-> > +		    exception_type == DRM_PANTHOR_EXCEPTION_GPU_CACHEABILITY_FAULT)
-> 
-> Hm, it seems that GPU_BUS_FAULT and SYSTEM_SHAREABILITY_FAULT are also
-> exposing a physical addresses. I'd rather make this an opt-in so we don't
-> have more of these "physical address exposed by mistake" situations:
-> 
-> 		u64 va = 0;
-> 
-> 		...
-> 
-> 		switch (exception_type) {
-> 		case TRANSLATION_FAULT_0..TRANSLATION_FAULT_4:
-> 		case PERMISSION_FAULT_0..PERMISSION_FAULT_3:
-> 		case ACCESS_FLAG_0..ACCESS_FLAG_3:
-> 		case ADDRESS_SIZE_FAULT_IN:
-> 		case ADDRESS_SIZE_FAULT_OUT0..ADDRESS_SIZE_FAULT_OUT3:
-> 		case MEMORY_ATTRIBUTE_FAULT_0..MEMORY_ATTRIBUTE_FAULT_3:
+On Tue, Dec 15, 2026 at 06:16:37PM +0530, Ashutosh Yadav wrote:
+> Move trailing return statements after if conditions onto their own
+> indented lines to comply with kernel coding style.
 
-BTW, the values that you've listed here are actually only valid for MMU_AS_CONTROL
-and not for GPU_CONTROL and the spec says that the FAULT_ADDRESS is a VA for them.
+Is it the only issue of a kind?
 
-I am tempted to change the patch into checking that only the relevant exception
-types (BUS_FAULT, GPU_SHAREABILITY, GPU_CACHEABILITY and SYSTEM_SHAREABILITY)
-are handled here and set the address to zero regardless as we don't want to
-expose the physical address to user space.
-
-Best regards,
-Liviu
-
-
-> 			va = gpu_read64(gpu->iomem, GPU_FAULT_ADDR);
-> 			break;
-> 		default:
-> 			break;
-> 		}
-> 
-> 
-> > +			address = 0;
-> 
-> nit: can we add a blank line here.
-> 
-> Regards,
-> 
-> Boris
-> 
-> >  		drm_warn(&ptdev->base, "GPU Fault 0x%08x (%s) at 0x%016llx\n",
-> > -			 fault_status, panthor_exception_name(ptdev, fault_status & 0xFF),
-> > +			 fault_status, panthor_exception_name(ptdev, exception_type),
-> >  			 address);
-> >  	}
-> >  	if (status & GPU_IRQ_PROTM_FAULT)
-> 
-> 
+Also, read linux-media@ mailing list archives to see what's more important for
+this driver.
 
 -- 
-====================
-| I would like to |
-| fix the world,  |
-| but they're not |
-| giving me the   |
- \ source code!  /
-  ---------------
-    ¯\_(ツ)_/¯
+With Best Regards,
+Andy Shevchenko
+
+
