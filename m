@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.6
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797364044;
-	b=xs9MCJYhbFOfCzfZ3N7Rq76y7r1jQi8PzmdlhmQheE5NtrYg1CNA1QZ9OTehoezDUDsB
-	 4GVDRHVLmdt7idQVKSyARdmYHDt+sPCheggKNXqMeqzLGjBwaBdtQPBOcPlWh+QGBSKhI
-	 /zbP7+s5ARkY0Ce5VM6OogI+c0dLd496tHLA+xyKu6xseWe3L8US+tGyzTQENcKTF+JmK
-	 wlqQ9F+61qX/8mdLu4CwR83ol+GU7UyiSGDbt6Ws8scnRuYc/KTW35V0iKUZwCinfyD9G
-	 AaC7ioVlXYfmJuyq82zSRpbKMjb/0pJdn6cSqksLndKwz15hKXaCSJhpgA7WsLJ0N8A==
+	t=1797364045;
+	b=fk6Tsl9tkhKNWrnkm6BAhpHN8qezMmGRPihOHnPzftt92wl0mDUCaWzM/xWexUXoK9OR
+	 W5x8tGvQx4eTdbKqMgZFhbsALAXIW0wA0usBCfmr/JnYB3PtEDVhYmcrtdKvPM0peaubr
+	 Fl/4Pp+tlvG4FEWSpnI8EEsIZoZKi5LudsJayi4rxLM53LIwJ0c4vck7YS1t3jERMkr+L
+	 /Ra4F0KgtgDzbV34UjFvKo5JdXJlJXYuGMuhucUm6caI5rABvubKvKEnPpgwcTNDbB2bN
+	 l2rhVNwmYydn5M7fX54iHpDNH651gOag0hxKClK3N26TTv5hplEOC+M94rCTGj/dXUg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797364044;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797364045;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=BuPsmQycTSwsbBvZZ7vplAC0UtTJlG2DHNoGUsrCbC4=;
-	b=A53S+I2IstuiKwuEM1YCI8Z/prEibJSYxRJgpNb7fLYPF4BzocDNCelis7R/78Xr7HRc
-	 Tc7CpLqGr6GN4F0xXWKZec2WyffhBgG07ot6lgmenca6hWykqlyvPNNJahHJsowTcPQVN
-	 xlXAzptCBlTsNfX9GTTVsY7urPCH50NFx+Sb5JtWeGrZwnw80cNHIyxPPGy6eUSxKvZgH
-	 4UrufTudKMydlUccX+7f+l3uMTyt/ISVBeT7bNyoISkxGFb+s8QeRrcObwZ/MH2DJOdAo
-	 M5OowmGZGQbQCZvttLxzoazMAb/UmuN4YNNLfNI5+jNCaWwlqGaenFyi+pZC/Y3LSOA==
+	bh=iyf65aPQdSqYNxVmhKQyoKWiS0fZZS0pgv1J2BoslT0=;
+	b=JR3xiTi2ku+ckjHjHmJQ1cZJYdEVGitl37AFgfpEKSfACdSyUY3yYHh3tR20BgYgxdWO
+	 E3Qn6hqqFQl3dD4i0SXtDdM5WUt1++LCQI4zMQkA1W2BTlxOmt5Zns/BOleI4qvsBG4uu
+	 c30caH0ny/QX9Yv30+cU/7Ju1ZJOA8p8eIc0BLs9oO6ZCeekZUpatotJOoBqWwdL5UC1j
+	 S8pIy3aX+MqhuAN/RnMnHPooUbd7othmAR8TGdWT41LGaMenWyArFAYMWY7m13eE2v8tY
+	 BTNDkgHqs6GvqgE0LIIcXM5T3H14UvI5NGNYBp4D+BC2gCIX6B+oDhy8s3au8joTIUQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mJ9+tdYc;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JDyuyRxh;
 	arc=none smtp.remote-ip=192.198.163.6
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.6])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B6A8B606A31F;
-	Tue, 15 Dec 2026 19:47:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B6A8B606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EEB7606A334;
+	Tue, 15 Dec 2026 19:47:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9EEB7606A334
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=mJ9+tdYc
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=JDyuyRxh
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797364043; x=1828900043;
+  t=1797364045; x=1828900045;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=N6eTjqhvDigq1vyRFN1oYuSLaPSM7MHHMawfzXwf0gM=;
-  b=mJ9+tdYcHusUrDdlUsnOwFMojOKEVI9FSZoQHeuQh4IJubClfGJ6W4Ss
-   NjC9Zh/i5YTOE5A/jU2pJ2hZyCd+2GFT9ONqOJjPCW6+zYPV4v4CYX4vB
-   +8Vbf5qLd0dB2I/Y4caFADnGXMm5VKcLp1Z4zNyAv0zH9OjTuwRRcCl+1
-   xsIJu0WRBQ8SvGqn+jGTI5D929g2MHShoBGkqSObduY7E0CiwwrayO3Lv
-   HHB2CuYvSKMXwjRvfNbSkcyI3wibQVXApX9WcAFG1PGEm3i8g7+Fs4i6C
-   KgEYH0XqCiUC7UJ+QbVCa6dHGcpWNLwa3NNmpDYktSCd/ge1B6Hadll9P
+  bh=Y9AdJ/IwTXmckMSLh3/LVChsyjQyUtZX05Acjn51kjc=;
+  b=JDyuyRxh30CMo2mG9nxys/5H1xSKbaqVd4wr24Qn+bF4TOzt9MHPsESp
+   j4607iFSlJgLpm58y3JJZQ/r8Y7Ku3qC3TBxlp42L9veO20A7Qjj9sP4p
+   xoe0BwP5/beQKvWDmKWReQjiriOkA9WKyuvT/3XurI47lqQR+bBQFwEzg
+   WenuZ+ozy3rbH1LHEnWBs8HsJDPuLiIK1zGPbXNoNd2NDXCuk9jFIFvVt
+   OLFDlPJy7YQLYXZrniR49niM1kpI058xA3n1gtu+iyF68KNcki4NBpcdj
+   Ze6zRxILk/+b/Us2inz4vuCoe2ShO7+dYl0scemElz2J7NxQfzUe+RdHZ
    w==;
-X-CSE-ConnectionGUID: KgcTmPCFTnWead3KMPiIpg==
-X-CSE-MsgGUID: 1BRKCldhRDqiDOhLIDm2tA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="144187"
+X-CSE-ConnectionGUID: uZHxbstJQ0+Ii82o9EpDsw==
+X-CSE-MsgGUID: VhcNBlZmTkuFqmD2g6ZA7Q==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="144204"
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="144187"
+   d="scan'208";a="144204"
 Received: from orviesa006.jf.intel.com ([10.64.159.146])
-  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 11:47:21 -0800
-X-CSE-ConnectionGUID: ydw9lf1GSSiO7TpXsNrG2A==
-X-CSE-MsgGUID: fhp1wxJ4RQ6jNoV98UeRUw==
+  by fmvoesa116.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 11:47:22 -0800
+X-CSE-ConnectionGUID: +bcRtaD8REipEFRfI22FDQ==
+X-CSE-MsgGUID: GYvXszbaTjyt9UrT86HU6g==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="17056748"
+   d="scan'208";a="17056758"
 Received: from 9cc2c43eec6b.jf.intel.com ([10.54.77.29])
   by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 11:47:21 -0800
 From: Zide Chen <zide.chen@intel.com>
@@ -75,11 +75,10 @@ Cc: Chun-Tse Shao <ctshao@google.com>,
 	linux-kernel@vger.kernel.org,
 	linux-perf-users@vger.kernel.org,
 	Dapeng Mi <dapeng1.mi@linux.intel.com>,
-	Zide Chen <zide.chen@intel.com>,
-	stable@vger.kernel.org
-Subject: [PATCH v2 01/14] perf/x86/intel/uncore: Add Granite Rapids CMS PMU support
-Date: Tue, 15 Dec 2026 12:35:10 -0700
-Message-ID: <20261215193523.985078-2-zide.chen@intel.com>
+	Zide Chen <zide.chen@intel.com>
+Subject: [PATCH v2 04/14] perf/x86/intel/uncore: Replace CTL_OFFS8 box flag with type flag
+Date: Tue, 15 Dec 2026 12:35:13 -0700
+Message-ID: <20261215193523.985078-5-zide.chen@intel.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261215193523.985078-1-zide.chen@intel.com>
 References: <20261215193523.985078-1-zide.chen@intel.com>
@@ -94,177 +93,217 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add support for the CMS (Common Mesh Stop) uncore PMON unit, shared by
-GNR, SRF, GRR, and CWF. One CMS box exists per CHA box, at a fixed MSR
-address: 0x3400 + 0x10 * unit_no + <reg offset>.
+Setting UNCORE_BOX_FLAG_CTL_OFFS8 during runtime box initialization
+requires custom init_box callbacks, leading to unnecessary custom ops.
 
-CMS is not enumerated in the discovery table, so it is added as an
-extra MSR uncore type instead of going through the normal gnr_uncores[]
-array. Since the CMS unit numbering matches the CHA unit numbering,
-build the CMS box rb-tree by mirroring the discovered CHA (die, id)
-pairs, ensuring CMS boxes only appear where a corresponding CHA exists.
+Counter control register stride is a static architectural property of
+the PMU type, not dynamic runtime state of a box instance. Replacing
+UNCORE_BOX_FLAG_CTL_OFFS8 with a 1-bit ctl_offs8 field in struct
+intel_uncore_type is not only more accurate, but also allows the stride
+to be handled in a more generic way.
 
-Make generic_uncore_msr_ops global so the CMS type can reuse it.
-Opportunistically add the intel_ prefix to match the naming convention.
+Since all discovered PCI types have an 8-byte stride, set ctl_offs8 = 1
+in uncore_update_uncore_type(), and set it in all other types whose
+boxes currently carry the UNCORE_BOX_FLAG_CTL_OFFS8 flag.
 
-Cc: stable@vger.kernel.org
+This allows spr_uncore_mmio_offs8_init_box() and the associated ops
+to be dropped, paving the way for more generic handling of 8-byte
+stride MMIO boxes in DMR and other future platforms.
+
+No functional change intended.
+
 Signed-off-by: Zide Chen <zide.chen@intel.com>
 Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
-Reviewed-by: Ian Rogers <irogers@google.com>
 ---
-Notes:
-    Originally submitted as a standalone patch:
-    https://lore.kernel.org/linux-perf-users/20261013194005.96615-1-zide.chen@intel.com/
-
-    Included in this series as Patch 01 to avoid merge conflicts with
-    concurrent uncore MSR and discovery changes. Retained Reviewed-by
-    tags from Dapeng Mi and Ian Rogers.
+v2:
+- Collected Reviewed-by tag from Dapeng Mi.
 ---
- arch/x86/events/intel/uncore_discovery.c |  4 +-
- arch/x86/events/intel/uncore_discovery.h |  1 +
- arch/x86/events/intel/uncore_snbep.c     | 81 +++++++++++++++++++++++-
- 3 files changed, 82 insertions(+), 4 deletions(-)
+ arch/x86/events/intel/uncore.h           |  7 +++---
+ arch/x86/events/intel/uncore_discovery.c |  2 +-
+ arch/x86/events/intel/uncore_snbep.c     | 31 +++++++++---------------
+ 3 files changed, 15 insertions(+), 25 deletions(-)
 
+diff --git a/arch/x86/events/intel/uncore.h b/arch/x86/events/intel/uncore.h
+index c8dfa2d21bfd..c88949387b7c 100644
+--- a/arch/x86/events/intel/uncore.h
++++ b/arch/x86/events/intel/uncore.h
+@@ -91,6 +91,7 @@ struct intel_uncore_type {
+ 	unsigned num_shared_regs:8;
+ 	unsigned single_fixed:1;
+ 	unsigned pair_ctr_ctl:1;
++	unsigned ctl_offs8:1;	/* counter control registers are 8 bytes apart */
+ 	union {
+ 		u64 *msr_offsets;
+ 		u64 *pci_offsets;
+@@ -197,10 +198,8 @@ struct intel_uncore_box {
+ #define CFL_UNC_CBO_7_PER_CTR0			0xf76
+ 
+ #define UNCORE_BOX_FLAG_INITIALIZED		0
+-/* event config registers are 8-byte apart */
+-#define UNCORE_BOX_FLAG_CTL_OFFS8		1
+ /* CFL 8th CBOX has different MSR space */
+-#define UNCORE_BOX_FLAG_CFL8_CBOX_MSR_OFFS	2
++#define UNCORE_BOX_FLAG_CFL8_CBOX_MSR_OFFS	1
+ 
+ struct uncore_event_desc {
+ 	struct device_attribute attr;
+@@ -327,7 +326,7 @@ static inline unsigned uncore_pci_fixed_ctr(struct intel_uncore_box *box)
+ static inline
+ unsigned uncore_pci_event_ctl(struct intel_uncore_box *box, int idx)
+ {
+-	if (test_bit(UNCORE_BOX_FLAG_CTL_OFFS8, &box->flags))
++	if (box->pmu->type->ctl_offs8)
+ 		return idx * 8 + box->pmu->type->event_ctl;
+ 
+ 	return idx * 4 + box->pmu->type->event_ctl;
 diff --git a/arch/x86/events/intel/uncore_discovery.c b/arch/x86/events/intel/uncore_discovery.c
-index 99a1b974b14f..94012d85b7eb 100644
+index 94012d85b7eb..93f5519dc676 100644
 --- a/arch/x86/events/intel/uncore_discovery.c
 +++ b/arch/x86/events/intel/uncore_discovery.c
-@@ -531,7 +531,7 @@ static void intel_generic_uncore_msr_disable_event(struct intel_uncore_box *box,
- 	wrmsrq(hwc->config_base, 0);
+@@ -585,7 +585,6 @@ int intel_generic_uncore_pci_init_box(struct intel_uncore_box *box)
+ 	if (!box_ctl)
+ 		return -ENODEV;
+ 
+-	__set_bit(UNCORE_BOX_FLAG_CTL_OFFS8, &box->flags);
+ 	return pci_write_config_dword(box->pci_dev, box_ctl,
+ 				      GENERIC_PMON_BOX_CTL_INT);
  }
- 
--static struct intel_uncore_ops generic_uncore_msr_ops = {
-+struct intel_uncore_ops intel_generic_uncore_msr_ops = {
- 	.init_box		= intel_generic_uncore_msr_init_box,
- 	.disable_box		= intel_generic_uncore_msr_disable_box,
- 	.enable_box		= intel_generic_uncore_msr_enable_box,
-@@ -742,7 +742,7 @@ static bool uncore_update_uncore_type(enum uncore_access_type type_id,
- 
- 	switch (type_id) {
- 	case UNCORE_ACCESS_MSR:
--		uncore->ops = &generic_uncore_msr_ops;
-+		uncore->ops = &intel_generic_uncore_msr_ops;
+@@ -746,6 +745,7 @@ static bool uncore_update_uncore_type(enum uncore_access_type type_id,
  		break;
  	case UNCORE_ACCESS_PCI:
  		uncore->ops = &generic_uncore_pci_ops;
-diff --git a/arch/x86/events/intel/uncore_discovery.h b/arch/x86/events/intel/uncore_discovery.h
-index 142e1b56cfc2..cececf6ecdc5 100644
---- a/arch/x86/events/intel/uncore_discovery.h
-+++ b/arch/x86/events/intel/uncore_discovery.h
-@@ -151,6 +151,7 @@ void intel_uncore_generic_uncore_mmio_init(void);
- int intel_generic_uncore_msr_init_box(struct intel_uncore_box *box);
- void intel_generic_uncore_msr_disable_box(struct intel_uncore_box *box);
- void intel_generic_uncore_msr_enable_box(struct intel_uncore_box *box);
-+extern struct intel_uncore_ops intel_generic_uncore_msr_ops;
- 
- int intel_generic_uncore_mmio_init_box(struct intel_uncore_box *box);
- void intel_generic_uncore_mmio_disable_box(struct intel_uncore_box *box);
++		uncore->ctl_offs8 = 1;
+ 		break;
+ 	case UNCORE_ACCESS_MMIO:
+ 		uncore->ops = &generic_uncore_mmio_ops;
 diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
-index 1b460cf27a10..a921b543f9ee 100644
+index 583082e808f2..755876b0dbbd 100644
 --- a/arch/x86/events/intel/uncore_snbep.c
 +++ b/arch/x86/events/intel/uncore_snbep.c
-@@ -6495,6 +6495,32 @@ int gnr_uncore_units_ignore[] = {
- 	UNCORE_IGNORE_END
- };
- 
-+/*
-+ * One CMS box exists per CHA box, at a fixed MSR address:
-+ * 0x3400 + 0x10 * unit_no + <reg offset>.
-+ */
-+#define GNR_CMS_MSR_PMON_BOX_CTL	0x3400
-+#define GNR_CMS_MSR_PMON_CTL0		0x02
-+#define GNR_CMS_MSR_PMON_CTR0		0x08
-+#define GNR_CMS_MSR_OFFSET		0x10
-+/* Type ID for CMS */
-+#define UNCORE_GNR_CMS			50
-+
-+static struct intel_uncore_type gnr_uncore_cms = {
-+	/* Keep the PMU name aligned with the published CHACMS event list. */
-+	.name			= "chacms",
-+	.type_id		= UNCORE_GNR_CMS,
-+	.event_mask		= SNBEP_PMON_RAW_EVENT_MASK,
-+	.num_counters		= 4,
-+	.perf_ctr_bits		= 48,
-+	.event_ctl		= GNR_CMS_MSR_PMON_CTL0,
-+	.perf_ctr		= GNR_CMS_MSR_PMON_CTR0,
-+	.ops			= &intel_generic_uncore_msr_ops,
-+	.format_group		= &snbep_uncore_format_group,
-+	.attr_update		= uncore_alias_groups,
-+	.cleanup_extra_boxes	= spr_extra_boxes_cleanup,
-+};
-+
- static struct intel_uncore_type gnr_uncore_ubox = {
- 	.name			= "ubox",
- 	.attr_update		= uncore_alias_groups,
-@@ -6598,15 +6624,66 @@ static struct freerunning_counters gnr_iio_freerunning[] = {
- 	[SPR_IIO_MSR_BW_OUT]	= { 0x2e0e, 0x10, 0x80, 8, 48 },
- };
- 
-+/*
-+ * Neither the free-running IIO counters nor CMS are covered by the
-+ * discovery table, so both are added as "extra" MSR uncore types, in
-+ * addition to the ones enumerated in gnr_uncores[].
-+ */
-+#define UNCORE_GNR_MSR_EXTRA_UNCORES	2
-+
-+static struct intel_uncore_type *gnr_msr_uncores[UNCORE_GNR_MSR_EXTRA_UNCORES] = {
-+	&spr_uncore_iio_free_running,
-+	&gnr_uncore_cms,
-+};
-+
-+/* Build the CMS boxes rb-tree by mirroring CHA's discovered boxes. */
-+static void gnr_uncore_cms_init_boxes(struct intel_uncore_type **uncores)
-+{
-+	struct intel_uncore_discovery_unit *cha_unit, *cms_unit;
-+	struct intel_uncore_type *cha;
-+	struct rb_root *root;
-+	struct rb_node *node;
-+	u16 num_units = 0;
-+
-+	cha = uncore_find_type_by_id(uncores, UNCORE_SPR_CHA);
-+	if (!cha || !cha->boxes)
-+		return;
-+
-+	root = kzalloc_obj(*root);
-+	if (!root)
-+		return;
-+	*root = RB_ROOT;
-+
-+	for (node = rb_first(cha->boxes); node; node = rb_next(node)) {
-+		cha_unit = rb_entry(node, struct intel_uncore_discovery_unit, node);
-+
-+		cms_unit = kzalloc_obj(*cms_unit);
-+		if (!cms_unit)
-+			break;
-+
-+		cms_unit->id   = cha_unit->id;
-+		cms_unit->die  = cha_unit->die;
-+		cms_unit->addr = GNR_CMS_MSR_PMON_BOX_CTL +
-+				 cha_unit->id * GNR_CMS_MSR_OFFSET;
-+
-+		uncore_find_add_unit(cms_unit, root, &num_units);
-+	}
-+
-+	gnr_uncore_cms.boxes = root;
-+	gnr_uncore_cms.num_boxes = num_units;
-+}
-+
- void gnr_uncore_cpu_init(void)
+@@ -4178,7 +4178,6 @@ static int skx_upi_uncore_pci_init_box(struct intel_uncore_box *box)
  {
- 	uncore_msr_uncores = uncore_get_uncores(UNCORE_ACCESS_MSR,
--						UNCORE_SPR_MSR_EXTRA_UNCORES,
--						spr_msr_uncores,
-+						UNCORE_GNR_MSR_EXTRA_UNCORES,
-+						gnr_msr_uncores,
- 						UNCORE_GNR_NUM_UNCORE_TYPES,
- 						gnr_uncores);
- 	spr_uncore_iio_free_running.num_boxes = uncore_type_max_boxes(uncore_msr_uncores, UNCORE_SPR_IIO);
- 	spr_uncore_iio_free_running.freerunning = gnr_iio_freerunning;
-+
-+	gnr_uncore_cms_init_boxes(uncore_msr_uncores);
+ 	struct pci_dev *pdev = box->pci_dev;
+ 
+-	__set_bit(UNCORE_BOX_FLAG_CTL_OFFS8, &box->flags);
+ 	return pci_write_config_dword(pdev, uncore_pci_box_ctl(box),
+ 				      IVBEP_PMON_BOX_CTL_INT);
+ }
+@@ -4328,6 +4327,7 @@ static struct intel_uncore_type skx_uncore_upi = {
+ 	.event_mask	= SNBEP_PMON_RAW_EVENT_MASK,
+ 	.event_mask_ext = SKX_UPI_CTL_UMASK_EXT,
+ 	.box_ctl	= SKX_UPI_PCI_PMON_BOX_CTL,
++	.ctl_offs8	= 1,
+ 	.ops		= &skx_upi_uncore_pci_ops,
+ 	.format_group	= &skx_upi_uncore_format_group,
+ 	.attr_update	= skx_upi_attr_update,
+@@ -4340,7 +4340,6 @@ static int skx_m2m_uncore_pci_init_box(struct intel_uncore_box *box)
+ {
+ 	struct pci_dev *pdev = box->pci_dev;
+ 
+-	__set_bit(UNCORE_BOX_FLAG_CTL_OFFS8, &box->flags);
+ 	return pci_write_config_dword(pdev, SKX_M2M_PCI_PMON_BOX_CTL,
+ 				      IVBEP_PMON_BOX_CTL_INT);
+ }
+@@ -4363,6 +4362,7 @@ static struct intel_uncore_type skx_uncore_m2m = {
+ 	.event_ctl	= SKX_M2M_PCI_PMON_CTL0,
+ 	.event_mask	= SNBEP_PMON_RAW_EVENT_MASK,
+ 	.box_ctl	= SKX_M2M_PCI_PMON_BOX_CTL,
++	.ctl_offs8	= 1,
+ 	.ops		= &skx_m2m_uncore_pci_ops,
+ 	.format_group	= &skx_uncore_format_group,
+ };
+@@ -4851,7 +4851,6 @@ static int snr_m2m_uncore_pci_init_box(struct intel_uncore_box *box)
+ 	struct pci_dev *pdev = box->pci_dev;
+ 	int box_ctl = uncore_pci_box_ctl(box);
+ 
+-	__set_bit(UNCORE_BOX_FLAG_CTL_OFFS8, &box->flags);
+ 	return pci_write_config_dword(pdev, box_ctl, IVBEP_PMON_BOX_CTL_INT);
  }
  
- int gnr_uncore_pci_init(void)
+@@ -4888,6 +4887,7 @@ static struct intel_uncore_type snr_uncore_m2m = {
+ 	.event_mask	= SNBEP_PMON_RAW_EVENT_MASK,
+ 	.event_mask_ext	= SNR_M2M_PCI_PMON_UMASK_EXT,
+ 	.box_ctl	= SNR_M2M_PCI_PMON_BOX_CTL,
++	.ctl_offs8	= 1,
+ 	.ops		= &snr_m2m_uncore_pci_ops,
+ 	.format_group	= &snr_m2m_uncore_format_group,
+ };
+@@ -4920,6 +4920,7 @@ static struct intel_uncore_type snr_uncore_pcie3 = {
+ 	.event_mask	= SKX_IIO_PMON_RAW_EVENT_MASK,
+ 	.event_mask_ext	= SKX_IIO_PMON_RAW_EVENT_MASK_EXT,
+ 	.box_ctl	= SNR_PCIE3_PCI_PMON_BOX_CTL,
++	.ctl_offs8	= 1,
+ 	.ops		= &snr_pcie3_uncore_pci_ops,
+ 	.format_group	= &skx_uncore_iio_format_group,
+ };
+@@ -5453,6 +5454,7 @@ static struct intel_uncore_type icx_uncore_m2m = {
+ 	.event_mask	= SNBEP_PMON_RAW_EVENT_MASK,
+ 	.event_mask_ext	= SNR_M2M_PCI_PMON_UMASK_EXT,
+ 	.box_ctl	= SNR_M2M_PCI_PMON_BOX_CTL,
++	.ctl_offs8	= 1,
+ 	.ops		= &snr_m2m_uncore_pci_ops,
+ 	.format_group	= &snr_m2m_uncore_format_group,
+ };
+@@ -5552,6 +5554,7 @@ static struct intel_uncore_type icx_uncore_upi = {
+ 	.event_mask	= SNBEP_PMON_RAW_EVENT_MASK,
+ 	.event_mask_ext = ICX_UPI_CTL_UMASK_EXT,
+ 	.box_ctl	= ICX_UPI_PCI_PMON_BOX_CTL,
++	.ctl_offs8	= 1,
+ 	.ops		= &skx_upi_uncore_pci_ops,
+ 	.format_group	= &icx_upi_uncore_format_group,
+ 	.attr_update	= icx_upi_attr_update,
+@@ -5984,6 +5987,7 @@ static struct intel_uncore_ops spr_uncore_pci_ops = {
+ 
+ #define SPR_UNCORE_PCI_COMMON_FORMAT()			\
+ 	SPR_UNCORE_COMMON_FORMAT(),			\
++	.ctl_offs8		= 1,			\
+ 	.ops			= &spr_uncore_pci_ops
+ 
+ static struct intel_uncore_type spr_uncore_m2m = {
+@@ -6023,25 +6027,9 @@ static struct intel_uncore_type spr_uncore_mdf = {
+ 	.name			= "mdf",
+ };
+ 
+-static int spr_uncore_mmio_offs8_init_box(struct intel_uncore_box *box)
+-{
+-	__set_bit(UNCORE_BOX_FLAG_CTL_OFFS8, &box->flags);
+-	return intel_generic_uncore_mmio_init_box(box);
+-}
+-
+-static struct intel_uncore_ops spr_uncore_mmio_offs8_ops = {
+-	.init_box		= spr_uncore_mmio_offs8_init_box,
+-	.exit_box		= uncore_mmio_exit_box,
+-	.disable_box		= intel_generic_uncore_mmio_disable_box,
+-	.enable_box		= intel_generic_uncore_mmio_enable_box,
+-	.disable_event		= intel_generic_uncore_mmio_disable_event,
+-	.enable_event		= spr_uncore_mmio_enable_event,
+-	.read_counter		= uncore_mmio_read_counter,
+-};
+-
+ #define SPR_UNCORE_MMIO_OFFS8_COMMON_FORMAT()			\
+ 	SPR_UNCORE_COMMON_FORMAT(),				\
+-	.ops			= &spr_uncore_mmio_offs8_ops
++	.ctl_offs8		= 1
+ 
+ static struct event_constraint spr_uncore_cxlcm_constraints[] = {
+ 	UNCORE_EVENT_CONSTRAINT(0x02, 0x0f),
+@@ -6129,6 +6117,7 @@ static struct intel_uncore_type spr_uncore_upi = {
+ 	.event_mask		= SNBEP_PMON_RAW_EVENT_MASK,
+ 	.event_mask_ext		= SPR_RAW_EVENT_MASK_EXT,
+ 	.format_group		= &spr_uncore_raw_format_group,
++	.ctl_offs8		= 1,
+ 	.ops			= &spr_uncore_pci_ops,
+ 	.name			= "upi",
+ 	.attr_update		= spr_upi_attr_update,
+@@ -6279,6 +6268,8 @@ static void uncore_type_customized_copy(struct intel_uncore_type *to_type,
+ 		to_type->num_shared_regs = from_type->num_shared_regs;
+ 	if (from_type->constraints)
+ 		to_type->constraints = from_type->constraints;
++	if (from_type->ctl_offs8)
++		to_type->ctl_offs8 = from_type->ctl_offs8;
+ 	if (from_type->ops)
+ 		to_type->ops = from_type->ops;
+ 	if (from_type->event_descs)
 -- 
 2.56.1
 
