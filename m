@@ -1,84 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344395;
-	b=RSqFvBHX6l8cdDUfhK9nozBKPYx4gSaRE5svECCa/Qp5NssFtsntNOIZGQAkmVBPL+4p
-	 r4h6Z7/YL4BO66NBVXwRgQFtqIypeu00aRG/dl25S1U7Bgi9qARVRo9NT5EKlGzi5DeSH
-	 3mpMzhhEeCk9vWw/4cYjR5CV/hNXKk8oZxlVnIZnQeTem3P3mB/aP3qAdCr1OC7IwJgzo
-	 qJJBH/DzyYnb1vc2n+7wzSDviJT3TRg6aeUtrFCdmqSdgW9p5hkK1EnmQVvbB7iaHnzqR
-	 AWTkFm0xVOD96KjG8KckpZ+K/dwwpt1f062w/shAM9G6U55dh7poaBiiztvimMWBPGQ==
+	t=1797344387;
+	b=Yn8wELtoDS6V/MVEJBufDouvlb/VnNkxC7n0BIhBFwYD2SXMA5Q7JOSO1ZitIZFex7pf
+	 7UgPL5RQ2D0iHo0g8mFzTQOkvhstox/7dWF8mFOGnPBtoIutaq7p5PnravdQ1S30ZcOSz
+	 BY0Q4QzeDcUALNZD4QI/hNoIG+xbflw5VgiyrqZCnFtGvJ8eSIjMPC7uMldCK1dWb6uKF
+	 1bDCq61tuSEQaIE5LLA4S89z5NgbW0crld1tRschg1RY8nSyV8ltnPNUFUVFrmlmzI7q5
+	 tLKSGbKZjxyXPgLOpPwNv2eSWFNBsGrUt02lqYygNrxwnvKk8oDHWvO7TK8bvOOiKJA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344395;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=OeDifnI8DHf9PO25ktLVD3/sIdyRQIFkljdmNumalYw=;
-	b=toYO+FOIiKRkrzBt6ZnQ7czFZeZ1+XKSot35EYwMCDd3bX0Skfk/w3YnGmcE/Rnh7/vS
-	 H8gklE33bpvrpdZSF4jlyi3E+pA6MaX/3tB5vYCPPflCDOPPzQ3TVZw5w1efYD00vu+0D
-	 wKxvHxXWN4FHtH2u1oHJR18+IuGIMq+hKAMbWkQNF+mD5b1Hsg0bNo3BcLRb8C2wwp7eq
-	 gL0QrHqQ4/HXTaEkeizH41PVMaqtkaoRG4k2fzqEwS2cfkHhaGbn/M+qezyRbcMB5VpOk
-	 oEgPdJZZH1WbUvuxAPSkAT85bN/Xt2Q+jP4Ndt5r+ud113M8Xv4z4YOnHibbisNuhGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344387;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=FT3xo+l8/o1gEsMiRkST8mDyurXGqdIFaG+1Mqt+T8k=;
+	b=qfUZPvL5oNESdOsRY9No4/aGozpq8KCayiEwB8f2NvnqcfoP9nAkxWxSa9hrmuTEVdTg
+	 ybeRG0TTR/rnELcUYZ4ySHSFPzk+mC/rjsVlJufx8afWb52HmZ74SSfoe5VZr93RHAQbA
+	 F1KIUKaX6LS1DqaA46VVH2wAe1GwN3KCzQgT9vsx4redlfq8gheo6TP8WcMH5qtv/6AqX
+	 yV8e3f85PrZ+iFCzvkriu+iH/TIlYzb2gCpgnCKQ2XccaE1LX1IleXW+V0oXas1aakOBV
+	 nIqpXas34MOCKZyRnAyM0cEnHPrykPqrZvCu+szR0IrQ9x4K1WN1p9H8tyW5e4TdbbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hNQBHtW1;
-	arc=none smtp.remote-ip=95.215.58.4
-Received: from mta1.migadu.com (out-4.mta1.migadu.com [95.215.58.4])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zyhdU1LS;
+	arc=none smtp.remote-ip=209.85.210.175
+Received: from mail-pf1-f175.google.com (mail-pf1-f175.google.com [209.85.210.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 544C6606A682
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:19:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 544C6606A682
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCA0B606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:19:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCA0B606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=hNQBHtW1
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=6VQ2E8IAa8bngC6WLTXxIVZ3zfhZTVRbgaFZgavFz0I=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797344392; v=1; x=1797949192;
- b=hNQBHtW1k2Q1X70kHbHDx0Sldag255o1iXOx9uh2O2csukWCiuOUPS0d0pYAsp8hDTSXd5RW
- CLz5DqQzCFXVdqZhMOw2pAox/ZrMRZrraxRqltJjb6D0tDKMw83aQ31JgYqF1t2i0liV4AC2exh
- XhY5ANw1EM3eyLaEpsS5wqxU=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 5c345f5407403312;
-	Tue, 15 Dec 2026 14:19:52 +0000
-X-Mizu-Trace-ID: 5c345f5407403312
-X-Migadu-Flow: FLOW_OUT
-From: George Guo <dongtai.guo@linux.dev>
-To: chenhuacai@kernel.org,
-	jpoimboe@kernel.org,
-	peterz@infradead.org,
-	jikos@kernel.org,
-	mbenes@suse.cz,
-	pmladek@suse.com,
-	joe.lawrence@redhat.com,
-	song@kernel.org
-Cc: kernel@xen0n.name,
-	puranjay@kernel.org,
-	rostedt@goodmis.org,
-	ardb@kernel.org,
-	nathan@kernel.org,
-	nick.desaulniers+lkml@gmail.com,
-	yangtiezhu@loongson.cn,
-	jiaxun.yang@flygoat.com,
-	wangrui@loongson.cn,
-	liukexin@kylinos.cn,
-	guodongtai@kylinos.cn,
-	xry111@xry111.site,
-	wangyuli@aosc.io,
-	loongarch@lists.linux.dev,
-	live-patching@vger.kernel.org,
-	llvm@lists.linux.dev,
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zyhdU1LS
+Received: by mail-pf1-f175.google.com with SMTP id d2e1a72fcca58-8e0efd1bd5aso388628b3a.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:19:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797344386; x=1797949186; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=FT3xo+l8/o1gEsMiRkST8mDyurXGqdIFaG+1Mqt+T8k=;
+        b=zyhdU1LSXD8d+6kf48e42sXTB9OIWlKSU4G296l1s4+zovn/KLrV6g0UfhNhdpObhf
+         KNPDIB/yZ079YaGb1lkMKMRYqX4/h7WV4M6MjPWx1EFBoGKkKWyncynnkYlyBKrWs+fu
+         JwLHgKwt4IBiu7+/uwi27OrVs6uaU8DDE0l+6kW6chkI2qfbjP2CQ5H+sPPra0oC3YyE
+         mXst3tOcq/xBh6RYKnMsxSaDCr3EHXYpZmca5GlJQca9Hbc+Ex7tNkqu5eCtCH5rNP9k
+         68ZR44Nm9KNXekmnHQjix0fa9WXr3pGPKnKCyFDyXWu59XON51whYi/TFbYNLO8Adh8u
+         v7Ew==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797344386; x=1797949186;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=FT3xo+l8/o1gEsMiRkST8mDyurXGqdIFaG+1Mqt+T8k=;
+        b=bvZRHZxUcju1MzVI4G8+glAd3ijpQ13vzyCypmaCsi8m8iuQThUhPjre03XuA1raoe
+         562VGBIAoHOv3buDJNB+4V0wKHS+XNuSMr4h1J8a7TurT5CHjrfvd634fJ48FDuHEAcO
+         5GErwSwa9kJqREIu7VJbY8l3RGxBLQ+ZTRqTgYwLI5hwIY6wCzfor9HQzSqK1ol3NvDL
+         Ovb2rdApDEJobXH7GGU2v86jwPG7oY6xd7SBhL7S8G8I75Yty6qTjjOBXz9PHcvIYptP
+         KhdluR5CryI8watHHQrrNMwHIZdPT9qrB5xTM7DuPZJVTQbD6aKfBCUWJUY6IT8zlkbf
+         vCkA==
+X-Forwarded-Encrypted: i=1; AL+hErEtqVlxfjj4HFRA+78Rbl75KBFBiw3wSPabMpqxqtNW9gBz5RgIcsNIANnojBKyVPZbk+7TexTUVPJQyMs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFXVvrPkniQZKcKAGF0q8BSvPmLbA/+25F8muL3Iw4Pf5ZCugS4
+	3UDZIT6M8Jk5uj9bqFe/GZ8mZ76RXTfscNXvfw3CIFEFydOutSxwOw/R
+X-Gm-Gg: AZFdTZdYeQwU0bV7XejKSMcXs4QihakoZX3OrmeoCW/I/0Cl0ZlFoQhvbxDFO/L28bL
+	aMjfDJsovOdFMPqBsMt3HPOvxZxCRNzAc50QIguJwTwv0PQmkDTYTVO6LTTaSf9Nrb/cVBIk+As
+	LceqNUAsOgac6CVIJaIqaQPDRWCBPUHUAkE9nre/MZEoARinvhfF5HMPIJ5OCBsM88KKB7KLwRU
+	WAdc7J2ifjnKFtMA4sIBtb9A74NS7UZRdCw5r1/A7UzzN5wiJNBQkQfCppr3a+CitXpw1Ak0r21
+	8YEFgElKKjT3+G0rtELrAJ/gtOMUKI9+AwVS+ytcAoPdAe/6fYnG2vKJHe4J/Td1hjEpYMISnv7
+	AR0bWqk93QTek9bueOZyPHGDIUckQrmRPDxUJXDSL8k6Oz8dV8T396JrKA3RTvS5dxLImUd0FQE
+	THDzmQd9Kail91e4/5GdZxMUm4XAllDNHnD+ExIYYpQC+5OtSdk6MjYFASsVNMTUXxqXPvUc1QQ
+	ngR6qVQD/S3MvqUodvo3HfDwGDxnCpgAswrSyUte8nd+AU3VI26raB0oXu972TYrN9NjqG6bmxk
+	j+sdM43kq1gNxqYoEUDWDn6TEMvRKkkl7hb/4IOwQwm7Y6uAXg==
+X-Received: by 2002:a17:90b:3c11:b0:3b5:a01a:2bde with SMTP id 98e67ed59e1d1-3b93147a250mr1972311a91.20.1797344386119;
+        Tue, 15 Dec 2026 06:19:46 -0800 (PST)
+Received: from localhost.localdomain ([2a09:bac5:55f0:137d::1f1:1d1])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b8bc43a4b3sm14301244a91.4.2026.12.15.06.19.34
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 15 Dec 2026 06:19:45 -0800 (PST)
+From: Ding Feng <dingf3ng@gmail.com>
+To: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Jason Gunthorpe <jgg@nvidia.com>
+Cc: Yiming Qian <yimingqian591@gmail.com>,
+	Keenan Dong <keenanat2000@gmail.com>,
+	John Hubbard <jhubbard@nvidia.com>,
+	Peter Xu <peterx@redhat.com>,
+	"Liam R . Howlett" <liam@infradead.org>,
+	Vlastimil Babka <vbabka@kernel.org>,
+	Mike Rapoport <rppt@kernel.org>,
+	Michal Hocko <mhocko@suse.com>,
+	Gerd Hoffmann <kraxel@redhat.com>,
+	Vivek Kasireddy <vivek.kasireddy@intel.com>,
+	Sumit Semwal <sumit.semwal@linaro.org>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	Philipp Stanner <phasta@kernel.org>,
+	Kevin Tian <kevin.tian@intel.com>,
+	Joerg Roedel <joro@8bytes.org>,
+	Will Deacon <will@kernel.org>,
+	Robin Murphy <robin.murphy@arm.com>,
+	linux-mm@kvack.org,
+	iommu@lists.linux.dev,
+	dri-devel@lists.freedesktop.org,
+	linux-media@vger.kernel.org,
+	linaro-mm-sig@lists.linaro.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v5 02/19] objtool/klp: Fix ANNOTATE_DATA_SPECIAL parsing for local label references
-Date: Tue, 15 Dec 2026 06:18:59 -0800
-Message-ID: <20261215141916.16384-3-dongtai.guo@linux.dev>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215141916.16384-1-dongtai.guo@linux.dev>
-References: <20261215141916.16384-1-dongtai.guo@linux.dev>
+Subject: Re: [PATCH] mm/gup: check write access in memfd_pin_folios()
+Date: Tue, 15 Dec 2026 22:19:24 +0800
+Message-ID: <20261215141926.23005-1-dingf3ng@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <5992ea98-c733-4b0f-86dc-9e5adaf60866@kernel.org>
+References: <20261213005548.9685-1-dingf3ng@gmail.com> <5992ea98-c733-4b0f-86dc-9e5adaf60866@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -90,66 +122,58 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: George Guo <guodongtai@kylinos.cn>
+On 12/14/26 21:54, David Hildenbrand (Arm) wrote:
+> Do both of these interfaces allow for passing in a read-only file?
 
-create_fake_symbols() takes each annotated entry's offset, and the
-offset of the next annotation, from the annotation relocation's addend
-alone.  That works only when the relocation points at the special
-section's section symbol.  GCC/GAS on LoongArch points it at the
-entry's local label instead, with a zero addend, so every entry gets
-offset 0:
+Yes. udmabuf checks the seals of the memfd but not its access mode, and
+exports the dma-buf O_RDWR. With an fd opened O_RDONLY, for example
+through /proc/self/fd, UDMABUF_CREATE succeeds, and a shared writable
+mmap() of the dma-buf stores into the file. iommufd accepts an O_RDONLY
+fd for IOMMU_IOAS_MAP_FILE with IOMMU_IOAS_MAP_WRITEABLE, and the device
+can then write to the file.
 
-  - an entry followed by another annotation gets size 0 - 0 = 0, an
-    empty fake symbol that is never kept;
-  - the last entry in the section has no next annotation, so the
-    fallback sizes it to the rest of the section, i.e. the whole
-    section.
+> I don't quite like the WRITE indication, because it gives users the
+> opportunity to mess up :)
 
-If any entry in the section belongs to a patched function,
-should_keep_special_sym() keeps that whole-section symbol, and the
-output module gets the entire section (e.g. the entire __bug_table,
-thousands of entries and klp relocations) instead of just the patched
-function's entries.
+> Ideally we'd just not support read-only pinning ...
 
-Compute both offsets as sym->offset + addend.  With a section symbol,
-sym->offset is 0 and the addend carries the position; with a local
-label, the addend is 0 and sym->offset carries it.
+The one user is iommufd: IOMMU_IOAS_MAP_FILE with only
+IOMMU_IOAS_MAP_READABLE accepts a file that is open read-only today. If
+Jason is fine with requiring a writable file for every
+IOMMU_IOAS_MAP_FILE, the flag can go away.
 
-Reported-by: Joe Lawrence <joe.lawrence@redhat.com>
-Signed-off-by: George Guo <guodongtai@kylinos.cn>
----
- tools/objtool/klp-diff.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+> I assume memfd_luo_preserve_folios() doesn't need care (read-only)? Worth
+> spelling that out.
 
-diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
-index 8334d45f0d63..c8efe4128fd5 100644
---- a/tools/objtool/klp-diff.c
-+++ b/tools/objtool/klp-diff.c
-@@ -1997,7 +1997,14 @@ static int create_fake_symbols(struct elf *elf)
- 		if (annotype(elf, sec, reloc) != ANNOTYPE_DATA_SPECIAL)
- 			continue;
- 
--		offset = reloc_addend(reloc);
-+		/*
-+		 * The annotated location may be referenced via the section
-+		 * symbol plus addend, or via a local label (GCC/GAS on
-+		 * LoongArch).  For a section symbol the addend carries the
-+		 * position; for a local label sym->offset does.
-+		 * sym->offset + addend covers both forms.
-+		 */
-+		offset = reloc->sym->offset + reloc_addend(reloc);
- 
- 		/*
- 		 * Find the start of the next entry so the fake symbol size can
-@@ -2012,7 +2019,7 @@ static int create_fake_symbols(struct elf *elf)
- 			    next_reloc->sym->sec != reloc->sym->sec)
- 				continue;
- 
--			size = reloc_addend(next_reloc) - offset;
-+			size = (next_reloc->sym->offset + reloc_addend(next_reloc)) - offset;
- 			last = false;
- 			break;
- 		}
--- 
-2.53.0
+It does not call memfd_pin_folios(). It takes its own references to hand
+the contents to the next kernel, and nothing writes to the file through
+them. v2 says so in the commit message.
 
+> s/will/may/ ?
+
+Done.
+
+> But also, why do we have to specify that only this flag is for
+> memfd_pin_folios?
+
+The comment meant that the flag goes to memfd_pin_folios() and not into
+gup_flags. The type says that now, so in v2 the comment only says what
+the flag means.
+
+> We should probably have a dedicated __bitwise type for that. See
+> fop_flags_t as an example.
+
+Done: memfd_pin_flags_t.
+
+> This function is getting ever longer and uglier :(
+>
+> Any chance we can move that into a helper?
+
+v2 leaves the pinning code as it was, renamed to __memfd_pin_folios().
+memfd_pin_folios() is now a short wrapper: memfd_pin_writable() does the
+two checks and raises i_mmap_writable, and the wrapper lowers it after
+the pins are taken. The kernel-doc moves down to the wrapper.
+
+Thanks for the review. v2 follows.
+
+Ding Feng
