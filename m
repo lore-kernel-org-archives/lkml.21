@@ -1,79 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.151
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303088;
-	b=q8OLu39UUc/OFlwWfC/qC8ZM6M4q0ibgard87Qpl+T4fT0//ipgTysFwetCNdBHjnVIg
-	 CjxEEq8qFezqAEYIRgvkadZLARh7yqk+caBPyOtVzYHdTkaKbcwQesPJPC3GyqsOVQBcO
-	 TzFcbEKoJj0qU550w/4U6qFIP0+iQQT6jhwmANJ6eY5eG9T+pOh0icbnKnKLJ74uI4sCN
-	 VnpEWa1V6ksUo4vV55MH++yTWCSEJsFBtN//pOSEc+RNuNgmPz3K0zDyTHWYqfauRiTaf
-	 z20oEriCvIhIR97c0Xs8nzgCm+MVh9wV4Sk3qApnoQtqWbgDmmukUKJpvq1xbCj3miA==
+	t=1797303109;
+	b=lLsqudI5khLTFjLrHYN/gfhKTA8kg4AkP+RoxBOQjc+tfvr4XfvWvsAv1TIcAxjdnYLI
+	 90Lk5PPLUn6wgWJNATExfNa9jlgUwb93sArmXoV2kaJdStZalJZvmTV9gWn7fKyfXfmaL
+	 JH1qgstu9rKzKYs8TxquDdRW8AuFdshEM+i+p/LVe+9jr0lK+oXJEThNZaWRVEPCM75cq
+	 r4ScDesbs+jdNLGZ/AqmHWAzZElEOUbVDjNQZlolEDw+qeM5o542RvcAOMn5CbtsHxw+o
+	 fKmWfcWcaHX4FF/3Lg0EpEvNR3ONxKp5qIqDm8/31fO2xNm7QjyLxPOPdmnq7rAxplg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303088;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=/X+Sf7sRcDUMbgyTFAKTr7r3Nj2n5++gegzShY4H4UM=;
-	b=q6pJjNkHVivI4Wf7vgUqA7FG8MwHN00z3Q947n3/6YWleqpdZ+CB5wLJhm721hN8oDZR
-	 Sl6I6fRCJnwf9SvjxBGjMVR6WrUU6OAv1MARHCsiKlQmyyP7mV3MpwaQgrR04OL+Lnptu
-	 OIyLlQ1L9pMXuPo3ov1KcwNdFG8djSEJLUGISNH3fUiUBkIge9w2LTv0Seuw3ZDBx00Vb
-	 8IcdkfYC9fl7r3WMpruHHwuKwLUI5wpogTuYWsIB2YCwSGZH7jJziQrrKOOjjH4AMi2O2
-	 Ox7YrsqSYey/Jmg3/h9l6D8ss50F3jmamOmiXhq6ck8mmml+3hMvnE83mbq3GD73Jdg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303109;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=NKUTA07OXFtNgIceIP1R+5hLi4i3sJvpTSHUwGQ3yBs=;
+	b=Y0o3lFvLx5DHF7N0Iw62GG8SPnUPfbYrclJ+dNS1LNCFGo/vRgpYSFYM5C88L3cLwpHa
+	 +qIGanWfJC5EzyOQMytXjh9VViwcuAapKb8LY8yoPVbE294s/nnWHEtre8TEBlmvjY7/c
+	 uR9NMDKPgZ6hlfakRpyZkmaPNA6Z98/QNAgPiy/AXY/N3qt0nukRiBIK5ZVpxaDNW72OD
+	 PjqFoJY45NMtSYnBZfCsQApVBYLc+8iHnAtrN2JuBwAUPZmKaD4Ey5TM4PnY9iI+rlYfh
+	 SI3ZAZW9zHMg3bipOjIabiOAwSldSMQbDhcyAAFhJwKJ1O4bH3jWJk2Thz/bKu6utSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iwchgU6+;
-	arc=none smtp.remote-ip=91.218.175.151
-Received: from mta0.migadu.com (out-151.mta0.migadu.com [91.218.175.151])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="SY36/4Hj";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD05606A69C
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:51:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCD05606A69C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2CB27606A31F;
+	Tue, 15 Dec 2026 02:51:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iwchgU6+
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=qi12q9E/gSscmKh+jRIYEu2vr5INqzZssRSGVbsGgs0=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797303086; v=1; x=1797907886;
- b=iwchgU6+4wGcWLeCL31GKOfW2qY9W78YirAzDkV3HnUL1SHhrwVDQXsT4nv+4XwXkLUML799
- g0dwimVbUz8ezG354JxefjP+IGRR06FhZaa5sMAMr3XWIU9SYWXOPEwV8AtOnBexahrXheEv+b+
- TfXeJmPFZni/FOd4Sc5kQU7A=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 03601271bae47ff9;
-	Tue, 15 Dec 2026 02:51:18 +0000
-X-Mizu-Trace-ID: 03601271bae47ff9
-X-Migadu-Flow: FLOW_OUT
-From: Denis Benato <denis.benato@linux.dev>
-To: linux-kernel@vger.kernel.org
-Cc: platform-driver-x86@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	kernel@lists.opengamingcollective.org,
-	"Benjamin Tissoires" <bentiss@kernel.org>,
-	"Jiri Kosina" <jikos@kernel.org>,
-	"Luke D . Jones" <luke@ljones.dev>,
-	"Mateusz Schwartz" <matthew.schwartz@linux.dev>,
-	"Denis Benato" <benato.denis96@gmail.com>,
-	"Jonathan LoBue" <jlobue10@gmail.com>,
-	"Khamunetri Clark" <khamunetriclark@gmail.com>,
-	"Derek J. Clark" <derekjohn.clark@gmail.com>,
-	"Joshua Leivenzon" <hacker1024@users.sourceforge.net>,
-	"Nathan Chancellor" <nathan@kernel.org>,
-	=?UTF-8?q?Rebecca=20Mara=20M=C3=BCller?= <rebecca.mara@posteo.de>,
-	"Ivan Levchenko" <me@livan.pro>,
-	"Corentin Chary" <corentin.chary@gmail.com>,
-	"Hans de Goede" <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH v19 20/20] MAINTAINERS: add maintainer for the ASUS HID driver
-Date: Tue, 15 Dec 2026 02:50:46 +0000
-Message-ID: <20261215025046.275202-21-denis.benato@linux.dev>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261215025046.275202-1-denis.benato@linux.dev>
-References: <20261215025046.275202-1-denis.benato@linux.dev>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SY36/4Hj
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A45AB1F00936;
+	Tue, 15 Dec 2026 02:51:47 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797303108;
+	bh=NKUTA07OXFtNgIceIP1R+5hLi4i3sJvpTSHUwGQ3yBs=;
+	h=From:To:Cc:Subject:Date;
+	b=SY36/4HjmTt7ypd0XXGkqNMud9JhknkTr+eZJRb7EI8FnmDb0Bfx7etJYax83Lake
+	 f8YAAXkbGqXFZ4sNeHTsfdzG9HtVglVU4UQvNBUoXvCMmalbbkE3OG7LZHxv3ks/du
+	 o7nxItslFaTy9Ny9PZjxuo0OuE5zSuPfN87WE4wFMhrJMCFl+MCGjPkISYFFbd+B+s
+	 mB0ybbEn6BgihYi9m/5QzErYr4yD1k7dqz0m05FasSuHMBg7db3ZxdudIINaipVZR0
+	 Nzw6a4XpPlYokNy4G16oQHEWrJXWnq73Z906fOOCX2YSBTGwp9Rfhz8PyYCwl+yF3+
+	 mDUq1R5x6O/Ew==
+From: Song Liu <song@kernel.org>
+To: live-patching@vger.kernel.org
+Cc: jpoimboe@kernel.org,
+	mbenes@suse.cz,
+	pmladek@suse.com,
+	joe.lawrence@redhat.com,
+	peterz@infradead.org,
+	dylanbhatch@google.com,
+	linux-kernel@vger.kernel.org,
+	kernel-team@meta.com,
+	Song Liu <song@kernel.org>
+Subject: [PATCH v3 0/4] livepatch: Handle .cold parts of functions
+Date: Mon, 14 Dec 2026 18:51:21 -0800
+Message-ID: <20261215025125.3778187-1-song@kernel.org>
+X-Mailer: git-send-email 2.53.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,35 +65,88 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-I already maintain the ASUS drivers in platform/x86, know these
-devices well, have contributed in reviewing and bugfixing and have a
-lot more work pending so I volunteer on helping making this driver
-better: give hid-asus.c and its sysfs ABI file a dedicated entry
-and list me as its maintainer.
+GCC on x86, and Clang with CONFIG_AUTOFDO_CLANG, move the cold blocks of
+a function into a separate "<func>.cold" symbol, which the function
+enters with a jump.  The livepatch stack check only covers the
+function's own symbol, so it misses a task sleeping in a call made from
+the .cold part.  When unpatching, the livepatch module can then be
+removed while such a task still has a return address into it.
 
-Signed-off-by: Denis Benato <denis.benato@linux.dev>
----
- MAINTAINERS | 7 +++++++
- 1 file changed, 7 insertions(+)
+As Miroslav suggested, v3 takes over his stack_only series from 2021 [1]
+and lets klp-build generate the stack_only functions:
 
-diff --git a/MAINTAINERS b/MAINTAINERS
-index 20f89db25d5d..00b8913a79d6 100644
---- a/MAINTAINERS
-+++ b/MAINTAINERS
-@@ -4318,6 +4318,13 @@ L:	linux-hwmon@vger.kernel.org
- S:	Maintained
- F:	drivers/hwmon/asus-ec-sensors.c
- 
-+ASUS HID DRIVER
-+M:	Denis Benato <denis.benato@linux.dev>
-+L:	linux-input@vger.kernel.org
-+S:	Maintained
-+F:	Documentation/ABI/testing/sysfs-driver-hid-asus
-+F:	drivers/hid/hid-asus.c
-+
- ASUS NOTEBOOKS AND EEEPC ACPI/WMI EXTRAS DRIVERS
- M:	Corentin Chary <corentin.chary@gmail.com>
- M:	Luke D. Jones <luke@ljones.dev>
+ - Patch 1 is Miroslav's patch.  A stack_only function can now also
+   point to code in the new function, which is checked when unpatching,
+   and an atomic replace checks the stack_only functions of the
+   replaced live patches.
+
+ - Patch 2 is Miroslav's selftest.
+
+ - Patch 3 makes objtool klp diff add stack_only functions for the
+   .cold parts of the changed functions.
+
+ - Patch 4 adds selftests for the .cold parts of the old and the new
+   function.
+
+Propeller's "<func>.__part.<N>" parts aren't covered yet, as objtool
+knows a single .cold part per function.
+
+Tested on x86_64: the livepatch selftests with GCC 15, the new
+selftests also with GCC 11 and 13, and a livepatch built by klp-build
+with changed functions that keep, gain and lose a .cold part.
+
+Changes in v3:
+
+ - Use the stack_only API, with its input generated by objtool, instead
+   of finding the parts of functions by name in the kernel (Miroslav).
+   Drop kallsyms_on_each_prefix_symbol().
+
+ - The .cold selftests need GCC 9 or newer instead of GCC 14.
+
+[1] https://lore.kernel.org/r/20211210124449.21537-1-mbenes@suse.cz
+
+v2: https://lore.kernel.org/r/20261209203906.800579-1-song@kernel.org
+v1: https://lore.kernel.org/r/20261208012153.999193-1-song@kernel.org
+
+Miroslav Benes (2):
+  livepatch: Allow user to specify functions to search for on a stack
+  selftests/livepatch: Test of the API for specifying functions to
+    search for on a stack
+
+Song Liu (2):
+  objtool/klp: Add stack_only functions for .cold parts
+  selftests/livepatch: Test functions with .cold parts
+
+ include/linux/livepatch.h                     |   7 +
+ include/linux/livepatch_external.h            |   1 +
+ kernel/livepatch/core.c                       |  92 ++++++--
+ kernel/livepatch/patch.c                      |   6 +
+ kernel/livepatch/transition.c                 | 134 ++++++++++--
+ kernel/livepatch/transition.h                 |   2 +-
+ scripts/livepatch/init.c                      |   1 +
+ tools/include/linux/livepatch_external.h      |   1 +
+ tools/objtool/klp-diff.c                      | 117 +++++++---
+ tools/testing/selftests/livepatch/Makefile    |   2 +
+ tools/testing/selftests/livepatch/README      |   3 +
+ .../testing/selftests/livepatch/test-cold.sh  | 206 ++++++++++++++++++
+ .../livepatch/test-func-stack-only.sh         | 159 ++++++++++++++
+ .../selftests/livepatch/test_modules/Makefile |   5 +
+ .../test_modules/test_klp_cold_mod.c          |  99 +++++++++
+ .../test_modules/test_klp_cold_patch.c        | 116 ++++++++++
+ .../test_klp_func_stack_only_demo.c           |  66 ++++++
+ .../test_klp_func_stack_only_demo2.c          |  61 ++++++
+ .../test_klp_func_stack_only_mod.c            |  70 ++++++
+ 19 files changed, 1086 insertions(+), 62 deletions(-)
+ create mode 100755 tools/testing/selftests/livepatch/test-cold.sh
+ create mode 100755 tools/testing/selftests/livepatch/test-func-stack-only.sh
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cold_mod.c
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_cold_patch.c
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_func_stack_only_demo.c
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_func_stack_only_demo2.c
+ create mode 100644 tools/testing/selftests/livepatch/test_modules/test_klp_func_stack_only_mod.c
+
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
-2.47.3
+2.53.1-Meta
 
