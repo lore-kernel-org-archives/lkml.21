@@ -1,58 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797351895;
-	b=dLAX8wj7FEU4SpYMSRiEyEGkMjKG3fRSiKM4tS3xli3OvDjONyDKuUnnzsYgukifpo1B
-	 xdbA5huZeYzS5WP3NxqXEvcGb/5x4K63CPZ2cdjsjyiiLChzJuxBay3kPUpZxSPVZTlRX
-	 nt9ByAXV5tYoAN8uoeOGeMSXSeOJlbGZsbT5nK220dPyrYj4Yk/Xc5hD8Rlk9pR8vc/04
-	 Gi8vUderHEcqN4TBGD7D0g6E8bS+pb2/Bk8WXbtOwV6GwB3MvUIa20nkFogdwGXzU1Yqr
-	 5V9y/orygDODUA3LeBMQDNXaO232HbPsBWTGZ6PL454r6ocqoQJTiGxYvuiAXZw29MA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797351895;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=cxlGoule0LeDy+Lns/2rve8sMfB6YkrGjwApLM3M7Sg=;
-	b=hcu532u2/t3xQ97ZeiaLtbISCkxyOfTVlOagD2kQEc8LDAP3Y2rxG1+fVBPGKChzGeDA
-	 2y2L4QfxKYIOrI4uO6zvlkpQj5pzaSJpyhLvZ3XcZ/eT4DRCeqo1e+UJVuRrJ5Qa6yjk6
-	 dYJU81AFuunitk4hdqeWHdRtdwHVRi5TEB15lmfO4qFippA1Gf0fQnfl+M6hynwJiL9US
-	 2ApJq0wLFf32K3Q99HXD6uYs2SfBgKAtJP/B3lAWiBfFqhzbfA+k3wyH7QL08GWd3docs
-	 ZZqbcJfc6jECh05HfMG+j07clxN/QQIwQfkbu4QU3yhGZUl48jWkAY9wmW+EITIwuTw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NutkyiCc;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797351926;
+	b=D7oMzUeds6EZ3TCOuBzKQT1t5DwZFf4APovCaA3CdWimIQMv2VkegHX1NihyHP5ADER6
+	 GZRi6mD3tneGybrombyUz+ovfkv/ZWBXPHjPUYiEFwbRNn00k/v2XRgRwNyRBVv1W5fud
+	 /o51GaMeo7FJHfGuvySOvEuszA2YLhAiKdHmPy0wWspvep/vhez5aepV6UyC6Ta6MEvlt
+	 VEV2SBz3+S0gJDmht9vrC9HZcbPlk1WWJICmVi68+cu8BAEaOVahP10b0HaKiWX4JkUmz
+	 SBuR9LjVkM5oiIPzZOadO+AE/nrTxtQ6fTJR2VCc8N87r2tt/KI+JGKqDUkrKyLaFXQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797351926;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=fbPkLo8EkUBNpn+j9XAYahl96Yf7PUnPZ81PJ5kM8mM=;
+	b=UvpaXQilXhWJCyX1YlQR6wY5kXtakXiV0doXDPJlHZnC0wqc3rr+9IAJLvsfM63mjjrK
+	 r0mgx+YrkIAn0CNTJTR5msMyl8YDsvfUYKUGsqgu5Wu9hX9AkTNaKvxdha2Y6Ii2wWrnm
+	 Dgy4WZmnDVdqoeNYrdUvdBq9zwSp6MoDmoFoDmmvS1v27RYJwGLzHP2ASqQ58cd64m4cb
+	 ly9gBSQpr9AJY/zost98YMNN6l1+Q+vHkgOsO8w5mcLhroyUm8W3Q6GIjH/yiDt24cBJc
+	 TCN7GenmrQRecrnqsJe02hczz99YHdlilPQMO7tW17pOhdIjraubOSVfuexXD/lvNKA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EX95Pxyd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.173
+Received: from mail-qt1-f173.google.com (mail-qt1-f173.google.com [209.85.160.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6DF0606A31D;
-	Tue, 15 Dec 2026 16:24:55 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6F5E606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:25:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6F5E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NutkyiCc
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0D7841F00936;
-	Tue, 15 Dec 2026 16:24:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797351895;
-	bh=cxlGoule0LeDy+Lns/2rve8sMfB6YkrGjwApLM3M7Sg=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=NutkyiCcAJ/3Elhk8YWAZk4MfogrqqXQ/NEfI70kyYQflPd7F1E1k360O/kEcfigb
-	 LT9u2FVy3kmQWssBl0L8ER01bt2a4jq9Kd5xgW9mOTLeCP+8N65Yr+5dqYyTuqU3Zt
-	 U1EjYzLyc/V7UJQFUMXMhq9NM9+mjVRrGxQkEm8krMJstFIXk9inHcs9G1yLNNkKg8
-	 xbZdPKmGAU5LhNIKQEzRjVouhLRjCJ8U1p6aPki1iPdUGPyydG2VgCGgw5OKzhAXGT
-	 vYRZDvj1k/nW4cJKum93GapqXfbTWsQRHiareCIm3MDIap1kwFUXMoF5joF+Q1Xq/a
-	 XJK9DdMhqfp3Q==
-Date: Tue, 15 Dec 2026 16:24:51 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Linus Walleij <linusw@kernel.org>
-Cc: Conor Dooley <conor.dooley@microchip.com>, Jamie.Gibbons@microchip.com,
-	Valentina Fernandez <valentina.fernandezalanis@microchip.com>,
-	Daire McNamara <daire.mcnamara@microchip.com>,
-	linux-riscv@lists.infradead.org, linux-gpio@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v1 0/3] more mpfs-mssio pinctrl fixes
-Message-ID: <20261215-drank-villain-3425d548a9e7@spud>
-References: <20261209165355.3775544-6-conor@kernel.org>
- <CAD++jLn0p+6w-x3jXxqP0MRYqsBcYRyKr5taywFS2OC1DMhzkg@mail.gmail.com>
- <20261211-showoff-whiny-eb1339f566f5@wendy>
- <CAD++jLmeFKcM8DcZEyoK8xzcAv7nm80-Vc0h3A1RW5AGTj=5yg@mail.gmail.com>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=EX95Pxyd
+Received: by mail-qt1-f173.google.com with SMTP id d75a77b69052e-560369c1dbbso175261cf.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:25:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797351925; cv=none;
+        d=google.com; s=arc-20260327;
+        b=KR3RubzzbHjbODcwcBnpkmnXTMbRg7g+Qm1YS4laiGIcZVVKerTeIhnnJL+vEoSNMT
+         PmCbrXVUTy8Oi8ewQF556ISP7wmgutWj+s6QvM3HizvLKGbY7fBKjZCs62RnsCAzOa6f
+         rcGKxRjL2coexbPv2MuoZNreKlzmtB7Nh9budy4KQ2+909KUlHVsi0C3hR+mHe6x4jIk
+         P26ijMd9mACMfxVpc830PTRxYlIpDzLJNb7NFOoWbN3CZIveEW+6tWDyCuDXRzXVEKEn
+         7YLqzmJdNkjCwYHHZkLTvKyPAQwaJwnQVC8g5ndEVWryD6WTHn8YIrAryhnIPfOnaPFN
+         ZQDg==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=fbPkLo8EkUBNpn+j9XAYahl96Yf7PUnPZ81PJ5kM8mM=;
+        fh=T0CrHPcSWsUEf5ZNt6boqwXK0M8ZYYi6gOA1zgjf990=;
+        b=QAi/kXGyRro0e1zq1QEvxEQFPOrG+RFhNjsVRP2anomTXTK5a97oa58s/K22lk2efj
+         I8qSyFg+dDoCxGFQivXzMcgzKBN9/h27UYuOhoYHeNW40SgR3jF3Q4xxRQHo98T5PnJp
+         T6XmJ/qES3pAHNJnesA/oA0KgiceSfAVIf7Tz4KgHCoPhkdNOVqNN9mxgtK3owF0G0/W
+         QAFPzOPhz5qPScWuOlD1dDK5tIlKyd7pUzMHW2dJSJTQZGG1siyUHE8ATTXc+6I/yu2/
+         xmi1AfOqQYhZdTipKmSGPEQR6pB/SitfhxF2kmSGozq1arwYqkGRXN4oHb3D3QMF2tqV
+         ZnSw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797351925; x=1797956725; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=fbPkLo8EkUBNpn+j9XAYahl96Yf7PUnPZ81PJ5kM8mM=;
+        b=EX95PxydSoG7PyBfjNg7wo6JgflUMzsjp/2B57gF58Z+SvfFTTtzgKyc15vOxo2P0F
+         ngHCxXgMcdNuPeXhCV9bVriCgesERi19NfxjJJ6L1uJObTFjGuFdYQm70ejLdAyWHvxA
+         neQ4FCNT96vX8tb8YmlFM9brqk7Kbrsfy7hW5pDT/Wn18IoAcTCqQzAw0iRNoEpR/l0K
+         7kSmch7qzsO9Yh6HtI1SWHoT4xfPjAzpBEElSiRTVk6KxGTk/iMH1P4XeeEI/Ct2+JM4
+         vq/uQgEiq6T3Q+IQf7MlJVqTkR5JDGkjWdPE3CWgy8uELgi2kVzsfn8WU1WunQTPgUgZ
+         DZmA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797351925; x=1797956725;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=fbPkLo8EkUBNpn+j9XAYahl96Yf7PUnPZ81PJ5kM8mM=;
+        b=oPVuujBxh2SOOqxOz4Fln4iqzI09LSeV/9oIThM0y+UNt93PGqDz/cH6KTvNOC8U2y
+         OTtkUfQo34HIirPlBFRPLUcM1fHnBaoGnliuwJlI0ewTukmegPcmFax67zxHLuOWc8zF
+         FEfO9hzKzSbb0PU4PlJUeEiWmap4s/LzG00sedUIIBzeD28Egq3B47ChyLw2FtWDGNez
+         /Fw5cq3iYSihKuwKjczcyEaeYJHABOyCRDz5srIJFByFP+cq3V+mAWREgpOa6I1aQp/h
+         SxNIY2jvMa5sq6hAZl9m1cGdrstqRjY4wLIOCpNq8n7GZwPD8IieO9/e6JnBVozTuxbe
+         5BKQ==
+X-Forwarded-Encrypted: i=1; AL+hErH59hjzuPFFtBXjw14DHPPwp+mGpZA5eu5P1oqY0MRdkPKax7qP550HsD/jhzjYETSqtFuoasWU/93BhHo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFBMe5gRWlB59Ta6x4YkP+ATF40wuNYJa3SKi8hlUdUj7psGfEg
+	v3ZMVZW1sxPcDjJdsIfvqRgcAf78hmt+CmXtFNu71xE3acDZDdHaaG43ofAA498m9dG4qznIgDJ
+	MjN7+MtD0eeoxXJZV7JowaqJpyL41D19FtuzjNA4s
+X-Gm-Gg: AZFdTZeMX/a6iBkKv6K5DOhYLEMtY6Fyi+PdcpeF9PiQLiv8TKjDU7IafkJ+rvTbeiQ
+	lMxMHEM1UJCrDUoIX4zCZWVpr+FJqMZuhBBmSkPR08WjHmOD39XvDW5ur4uYblrwcsCI+up35SV
+	V4FUQdpQiofmuFNe3RKfdfAeWSa49sBDrDkoRn2h5wZloN+vQ3ZmR6dzwz38vT9R8Lt7wsSLYfn
+	JoSM4GM0GVNpROxWE8+k9uuvQ9kMy+3OfB91kdoMUmJaHgKCYiC5S9+Q67pG/Jw7lO5FdjodV18
+	U/JfMTpZ8BOTKF+jmHRR5ykCpurAFn6FAdvH/cyx8INzXXIxgnsDGze4QfE7B7L+5ejqW24/1eU
+	p/wN4Fc0vaK0k0i78YecBfVPirV/dI4yzs4QPx3QP9NxhhPB6+A6XsjvQrC05didi2LEbLKJz5s
+	sza6wzGHrcEKbqbA==
+X-Received: by 2002:a05:622a:5c10:b0:534:313:9b4e with SMTP id
+ d75a77b69052e-5603d719a2emr92551cf.5.1797351924069; Tue, 15 Dec 2026 08:25:24
+ -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,46 +105,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="1VS5grb8Ed/SkSTi"
-Content-Disposition: inline
-In-Reply-To: <CAD++jLmeFKcM8DcZEyoK8xzcAv7nm80-Vc0h3A1RW5AGTj=5yg@mail.gmail.com>
-
---1VS5grb8Ed/SkSTi
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
+References: <20261214234747.2858617-1-irogers@google.com> <20261214234747.2858617-4-irogers@google.com>
+ <aa4b2dd3-0ec4-4f25-9192-b37494c2a942@linaro.org>
+In-Reply-To: <aa4b2dd3-0ec4-4f25-9192-b37494c2a942@linaro.org>
+From: Ian Rogers <irogers@google.com>
+Date: Tue, 15 Dec 2026 08:25:08 -0800
+X-Gm-Features: Aa3M54q4QzIFyqvpTxhHCFvxG6iaTTkqVInb9F3prQYdXIwWog6jgyUaeTUXZXg
+Message-ID: <CAP-5=fXGYhyeezydUkduwDghM1XuZqva4vu18tg1eazRJWqqCg@mail.gmail.com>
+Subject: Re: [PATCH v4 03/16] perf env: Add host_env() singleton
+To: James Clark <james.clark@linaro.org>
+Cc: John Garry <john.garry@linux.dev>, Leo Yan <leo.yan@arm.com>, 
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, Jiri Olsa <jolsa@kernel.org>, 
+	Adrian Hunter <adrian.hunter@intel.com>
+Content-Type: text/plain; charset="UTF-8"
 Content-Transfer-Encoding: quoted-printable
 
-On Tue, Dec 15, 2026 at 11:21:01AM +0100, Linus Walleij wrote:
-> On Fri, Dec 11, 2026 at 5:24=E2=80=AFPM Conor Dooley <conor.dooley@microc=
-hip.com> wrote:
->=20
-> > Hmm, there's some plausible stuff from Sashiko, want to drop and I'll
-> > clean them up or is it a follow-on job?
->=20
-> Just do follow-ups if you think it's worth it.
->=20
-> My stance on Sashiko moanings is that when developers see them
-> perfect becomes the enemy of good, patch series are iterated forever
-> and just swell out to dozens of patches. It's better to merge first
-> and fix up later.
+Thanks for spotting this! I'll fix the missing field initializers for v5.
 
-Right. I sent some follow ups, and seemingly one of those doesn't pass
-muster either. It probably don't matter at all because I doubt people
-are going to care about software misreporting a pinctrl config change
-as a success when it wasn't when their device no longer functions because
-it went into lockdown, but I can't abide knowing there's a problem and not
-fixing it.. I'm going to send a rapid v2.
+Thanks,
+Ian
 
---1VS5grb8Ed/SkSTi
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayFp0wAKCRB4tDGHoIJi
-0oFTAQDaBb8uk9MfSOwUlGoZpLJy7jOcSZPIrP2r1+Vu+lossQD8DVfbOx6WYg8l
-5fOsHRWHGgECCxWArFXonuO+zf9zJAQ=
-=q+y8
------END PGP SIGNATURE-----
-
---1VS5grb8Ed/SkSTi--
+On Tue, Dec 15, 2026 at 8:17=E2=80=AFAM James Clark <james.clark@linaro.org=
+> wrote:
+>
+>
+>
+> On 14/12/2026 23:47, Ian Rogers wrote:
+> > Add host_env() to provide a statically initialized singleton
+> > struct perf_env representing the live host environment, replacing
+> > ad-hoc stack and static host_env instances across subcommands,
+> > utilities, benchmarks, and tests.
+> >
+> > Populate and clean up host_env()'s command line in run_builtin() (and
+> > route the direct 'trace' alias in main() through
+> > handle_internal_command() so it uses run_builtin() too), and always
+> > write HEADER_CMDLINE from host_env() so commands such as 'perf inject'
+> > record their own invocation rather than duplicating perf_exe() onto an
+> > input file's command line.
+> >
+> > Drop the redundant struct perf_env * parameter from
+> > machine__new_host(), machine__new_kallsyms(), machine__new_live(),
+> > and __perf_session__new().
+> >
+> > Signed-off-by: Ian Rogers <irogers@google.com>
+> > ---
+> >   tools/perf/bench/maps.c               |  11 +--
+> >   tools/perf/bench/synthesize.c         |  29 +++----
+> >   tools/perf/builtin-buildid-list.c     |   5 +-
+> >   tools/perf/builtin-inject.c           |   3 +-
+> >   tools/perf/builtin-kallsyms.c         |  12 +--
+> >   tools/perf/builtin-kvm.c              |   8 +-
+> >   tools/perf/builtin-lock.c             |   6 +-
+> >   tools/perf/builtin-top.c              |  17 +---
+> >   tools/perf/builtin-trace.c            |  18 +----
+> >   tools/perf/perf.c                     |   9 ++-
+> >   tools/perf/tests/code-reading.c       |   5 +-
+> >   tools/perf/tests/dlfilter-test.c      |   5 +-
+> >   tools/perf/tests/dwarf-unwind.c       |   5 +-
+> >   tools/perf/tests/maps.c               |  21 +----
+> >   tools/perf/tests/mmap-thread-lookup.c |   5 +-
+> >   tools/perf/tests/namespaces.c         |   6 +-
+> >   tools/perf/tests/symbol-lazy.c        |   6 +-
+> >   tools/perf/tests/symbols.c            |   7 +-
+> >   tools/perf/util/debug.c               |   6 +-
+> >   tools/perf/util/env.c                 | 110 ++++++++++++++++++-------=
+-
+> >   tools/perf/util/env.h                 |  10 +++
+> >   tools/perf/util/header.c              |   2 +-
+> >   tools/perf/util/machine.c             |  16 ++--
+> >   tools/perf/util/machine.h             |  28 ++++++-
+> >   tools/perf/util/parse-events.c        |   9 +--
+> >   tools/perf/util/probe-event.c         |   5 +-
+> >   tools/perf/util/rwsem.h               |   6 ++
+> >   tools/perf/util/session.c             |   6 +-
+> >   tools/perf/util/session.h             |  22 +++++-
+> >   29 files changed, 199 insertions(+), 199 deletions(-)
+> >
+>
+> [...]
+>
+> >
+> > +static struct perf_env __host_env =3D {
+> > +#ifdef HAVE_LIBBPF_SUPPORT
+> > +     .bpf_progs =3D {
+> > +             .lock =3D __PERF_RWSEM_INITIALIZER,
+> > +             .infos =3D RB_ROOT,
+> > +             .btfs =3D RB_ROOT,
+> > +     },
+> > +#endif
+> > +     .cgroups =3D {
+> > +             .lock =3D __PERF_RWSEM_INITIALIZER,
+> > +             .tree =3D RB_ROOT,
+> > +     },
+> > +     .kernel_is_64_bit =3D -1,
+> > +     .lock =3D { .lock =3D __PERF_MUTEX_INITIALIZER },
+> > +};
+> > +
+>
+> I think some missing fields here give this error on arm64 gcc 9.5:
+>
+>    util/env.c:257:2: error: missing initializer for field 'btfs_cnt' of
+> 'struct <anonymous>' [-Werror=3Dmissing-field-initializers]
+>
