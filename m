@@ -1,55 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=79.135.106.105
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797357836;
-	b=as7ZK9RtGy1fv0sO8tKi/QD2No7AvJbeREfowpwNzV67+0iAtajMt4vDooPxAvy5vwF9
-	 xH2u8tYpY9opYK3k+5+9rYHaqPZJ7TNtXMTfsgQgVqzVjOrFzarUImXFPnh4Rhc47w3LO
-	 KHi1Uo3VYKPGkcalfFOcdqOZAQaTFNq9lgU2X9tu1vm77E1v2CZmLfid9tdKj2a7XwaKV
-	 I+bjbTzzg9GfdTvimST2+2q0s1ymDHlVoAXF2C0I/zBO2qcYvO+2+9mifej7hl4Wl+G9l
-	 0xL3SsGyFTsCyiwpntVmzboPM7Z4KXYIHWUdexiNJXJHyJuDtnHtGg+Tb08nboBEf8w==
+	t=1797357887;
+	b=jJZeni6fuNRXyrHN8WYqonLGyZqjnv2MZU+BAMahstGTJmHtN72U115urLgoSaPIEA/N
+	 mTKll3UxuF4d+vNg2yrY2IKYv4AnYrwbKDe9ABbsC2M35WmHCAnsT7Db0uGe2HJxu1Yh6
+	 dVwqgoxavrK2+J+7QjV5u6ZNrl37ESdNh2OX0k5nPX1KsGozRa0IB11631/6l/7kJsANf
+	 hxdytlSKNKfMEbuDHHYoZRYNZW5q0CLjbBs82v/QkYxQiybnsLA4UU8GleqjV4Avu/P21
+	 /DY1XDN6bByxOi5gMOzW4CMtjRfC9cyBdFOb6QOwZdVdKyFNsib8Rp8ziaAJMSJy5+w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797357836;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:Cc:To:
-	 From:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=bien3ze7dkCqIupimOpTximwyxkJ3aLPwMd83e7RSiA=;
-	b=kAPnRu10on8QoNoy6uhc8zVIKgMNPPRVv44g1sCOQnVAKJSsP/2FwpfDNZpDjSFSjXt+
-	 AKKOJvaX/qTtaz33AWa5aaoHDiCRXubZxOagIM/k9DxpURqdMquwwF88D/rnCg659XdWh
-	 a51yQzeiNsxCCVRcMFt/QiAqneVyxYOwG0psgFmL+Mn99Vs505inS6YiOv3C1sc4O2qjM
-	 ZFifcZevcFHnr93+hiDfrPwYu88uF765qtdnU0+DOJcHRqIT1v8z2908cFraYiDJMi8s1
-	 3E9IrMX+zVH7Oznk27x44/9ptkHNE3OEPATSa1q/VK2i0QfK1iS6SRS7BBrGlF8rYwA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797357887;
+	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
+	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=b7cx8iDcSG3bICWjQ/18JufyzjA2iRNZb9LYsk6BKyo=;
+	b=ZT9NZuTVMllozPvG4/rAuUeQtwSUoSoFDR0vq8lX/KUifD6ltJtB83O6sskTpVcQqw6k
+	 hv3SLl7yL02RixGQvT04iA+9JmFFuG9+s933IgWPR8O4i2xm4idZAULSknFK7FA35sugY
+	 IqcfSmYtFDffZMMVY4RO5StYXgTEwU7Z10fikFBshm8UFpZaZOdIZoG8PuqzqdYTA9YL3
+	 OI5i1ckrV7ZaedbbOLCjRFb6NlwoXIRBGGUgcnvb7Gkupw4C0rmWAA1fALqX9CUTIrvuI
+	 ctLYW9o2QenDgkvgQ4alN0BBhDqfbys1svrp+0UtU25c/X40uuNLWd9IJJTjgJZKK/w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=g6WkI0Ws;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dmarc=pass header.from=a7snv.com;
+	spf=pass smtp.mailfrom=a7snv.com;
+	dkim=pass header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=hxu0zeUU;
+	arc=none smtp.remote-ip=79.135.106.105
+Received: from mail-106105.protonmail.ch (mail-106105.protonmail.ch [79.135.106.105])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12D33606A321
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:03:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 12D33606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4DD51606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:04:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4DD51606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=a7snv.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=a7snv.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=g6WkI0Ws
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id E8FEFC08CBF;
-	Tue, 15 Dec 2026 18:04:09 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 1C19D60498;
-	Tue, 15 Dec 2026 18:03:53 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id C3771103C1589;
-	Tue, 15 Dec 2026 19:03:39 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797357831; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=bien3ze7dkCqIupimOpTximwyxkJ3aLPwMd83e7RSiA=;
-	b=g6WkI0WslRyC2c3ws5xCqyTk63OBtNKqePi+zK3RNDL6HOCo1mC6Rsi4c/9A+K4nbWgKly
-	XRxFOaBe8097/LHpe9UpM3qAMIQuuzlBXCkgepj1w4Z0FjtVfdtVPc05T6VDv4EK7uCcxz
-	LeV12UnrMqy1vl0/+NWLpPU6sG3En1GwPPiS1Rn+cuTLBDkfzJU/ovfHJn8nXV3aODySK4
-	1hyxUhlYtRlWvzIaiRSfiU3azNZ9eZkhBPLkv490Foaz95hNGS1VAW+AdhYO0a1UFtEZrD
-	nj5z9wKZMgtBkHeYXQQgdfhS2g028DwvGbDWQfItL5lz4O9zsU56hssfViyJUA==
+	dkim=pass (2048-bit key, unprotected) header.d=a7snv.com header.i=@a7snv.com header.a=rsa-sha256 header.s=protonmail header.b=hxu0zeUU
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=a7snv.com;
+	s=protonmail; t=1797357874; x=1797617074;
+	bh=b7cx8iDcSG3bICWjQ/18JufyzjA2iRNZb9LYsk6BKyo=;
+	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
+	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
+	b=hxu0zeUUqzKb33c7Zp263LmRdYcevt7fHF2Yr9wp5cAUHyVxppe2LxoWXu6tYQxZu
+	 FMiK7sTFFqQbS6Lx3FkWNbqnwq9ldVf2USqs2raPuFAZXdo717gcqeIkjJSKDxmqfQ
+	 nE9lGQeGqZt2zH+3womiOxp8umHq9apDAy/Esej2oMaJQyWZ8soTHDgNZZsL9W2hKq
+	 Pu95qPqkkwKKeQ3GLV29Au0OKyibEroUbOqIzKoSvVS+t7AzOpPq+eYON1Q0XzXmru
+	 VzDCMsywtr+A1RD/bifDthSWuob/hORHyW0UsV7ui+YPH9MCRT8zySXXsR+kJlM206
+	 CQaQ92o2+xfVQ==
+Date: Tue, 15 Dec 2026 18:04:27 +0000
+To: Jens Axboe <axboe@kernel.dk>
+From: Yun Wang <arsenova@a7snv.com>
+Cc: Pavel Begunkov <asml.silence@gmail.com>, Hao Xu <haoxu@linux.alibaba.com>, Anuj Gupta <anuj20.g@samsung.com>, Mengmeng Zhao <mengmeng.zhao@linux.dev>, io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: [PATCH v3 0/2] io_uring/rw: bound the -EAGAIN/-EOPNOTSUPP reissue
+Message-ID: <20261215180229.100214-1-arsenova@a7snv.com>
+Feedback-ID: 235448903:user:proton
+X-Pm-Message-ID: 8e9fcc0699669946ce746142b7b8bd0571e2d0c6
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,52 +60,101 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 19:03:38 +0100
-Message-Id: <DNLI674LV440.1H70PVO8UOBAO@bootlin.com>
-Subject: Re: [PATCH v4 20/32] drm/bridge: add drm_bridge_get_next() and
- supporting func
-Cc: "Maarten Lankhorst" <maarten.lankhorst@linux.intel.com>, "Thomas
- Zimmermann" <tzimmermann@suse.de>, "David Airlie" <airlied@gmail.com>,
- "Simona Vetter" <simona@ffwll.ch>, "Andrzej Hajda"
- <andrzej.hajda@intel.com>, "Neil Armstrong" <neil.armstrong@linaro.org>,
- "Robert Foss" <rfoss@kernel.org>, "Laurent Pinchart"
- <Laurent.pinchart@ideasonboard.com>, "Jonas Karlman" <jonas@kwiboo.se>,
- "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Inki Dae"
- <inki.dae@samsung.com>, "Jagan Teki" <jagan@amarulasolutions.com>, "Marek
- Szyprowski" <m.szyprowski@samsung.com>, "Jessica Zhang"
- <jesszhan0024@gmail.com>, "Douglas Anderson" <dianders@chromium.org>,
- "Marek Vasut" <marex@denx.de>, "Stefan Agner" <stefan@agner.ch>, "Frank Li"
- <Frank.Li@nxp.com>, "Sascha Hauer" <s.hauer@pengutronix.de>, "Pengutronix
- Kernel Team" <kernel@pengutronix.de>, "Fabio Estevam" <festevam@gmail.com>,
- "Javier Martinez Canillas" <javierm@redhat.com>, "Dmitry Baryshkov"
- <dmitry.baryshkov@oss.qualcomm.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>,
- "Ian Ray" <ian.ray@gehealthcare.com>, "Thomas Petazzoni"
- <thomas.petazzoni@bootlin.com>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <imx@lists.linux.dev>,
- <linux-arm-kernel@lists.infradead.org>
-To: "Maxime Ripard" <mripard@kernel.org>, "Luca Ceresoli"
- <luca.ceresoli@bootlin.com>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-X-Mailer: aerc 0.22.0
-References: <20261125-drm-bridge-hotplug-v4-0-822722850492@bootlin.com>
- <20261125-drm-bridge-hotplug-v4-20-822722850492@bootlin.com>
- <aw6jSCngU3hWVUsD@houat>
-In-Reply-To: <aw6jSCngU3hWVUsD@houat>
-X-Last-TLS-Session-Version: TLSv1.3
 
-On Tue Dec 1, 2026 at 11:40 AM CET, Maxime Ripard wrote:
+A read or write that completes with -EAGAIN or -EOPNOTSUPP from a
+nonblocking attempt is reissued from io-wq. This series fixes two cases
+where that reissue has no bound.
 
->> +	DRM_BRIDGE_OP_GET_NEXT_BRIDGE =3D BIT(11),
->
-> Acked-by: Maxime Ripard <mripard@kernel.org>
->
-> Note that it's going to conflict with https://lore.kernel.org/all/2026112=
-7-drm-state-readout-v10-23-0259582d45a8@kernel.org/
+I found this while testing the ext4 dma-buf series [1] for bugs. A
+direct read into a dma-buf registered buffer that covers [mapped | hole]
+of a sparse file fails with -EOPNOTSUPP at the hole every time. The
+completion runs outside io-wq, so io_rw_should_reissue() lets the
+request be reissued again and again, and the CQE is never posted. An
+8 KiB read of 4 KiB of data followed by a hole took 348 device reads
+instead of 2 before it returned. A read of 2 MiB of data followed by a
+hole had not returned after 5 seconds and had read 15.6 GiB (15932 MiB)
+from the device by then. Only exiting the ring stops it.
 
-Ah, I see, your patch is adding a different new op using BIT(11). I'll use
-BIT(12) in v2, OK?
+The loop is not specific to dma-buf or ext4. It happens whenever the
+completion of a blocking attempt keeps returning -EAGAIN or -EOPNOTSUPP
+and does not run in the io-wq worker that issued it. It can be
+reproduced on a raw NVMe namespace with fault injection (see patch 1),
+or with a FUSE server that uses FUSE_ASYNC_DIO and FOPEN_DIRECT_IO. The
+loop exists since v6.14. Before that, these completions were not
+reissued at all.
 
-Luca
+Patch 1 makes io_rw_should_reissue() look at IOCB_NOWAIT in the kiocb
+instead of at the current thread. A request is still reissued once after
+a nonblocking attempt, so the nvme multipath case from commit
+b08e02045002 and the LVM snapshot case from commit 927069c4ac2c keep
+working.
+
+Patch 2 clears REQ_F_FORCE_ASYNC on reissue. Without it, an IOSQE_ASYNC
+request on a pollable file (FUSE) is issued nonblocking again from
+io-wq, and patch 1 alone does not stop the loop. Both patches are
+needed to fix the loop for every case.
+
+Testing, on for-7.5/io_uring (2340fc21310a):
+- NVMe fault injection in QEMU, raw device and ext4: without the series
+  a single 4 KiB read uses up every injected failure and then succeeds.
+  With it, the read fails with -EOPNOTSUPP after two attempts, or one
+  with IOSQE_ASYNC.
+- FUSE reproducer, default and IOSQE_ASYNC, with -EAGAIN and
+  -EOPNOTSUPP: without the series the request is reissued until the
+  reproducer's server gives up after 20 failures (21 READs). With it,
+  the server sees 2 READs. Also run with KASAN and lockdep: no reports.
+v1 was also tested on a KIOXIA BG5 with NVMe fault injection, and with
+the ext4 dma-buf series, where the sparse-file read above returns after
+two device reads. The changes since v1 do not affect either case: those
+completions do not run in an io-wq worker.
+
+The series is based on for-7.5/io_uring. For stable, patch 2 will need
+the v2 version, as older trees do not have io_req_clear_flags().
+
+Changes in v3:
+- Rebase onto for-7.5/io_uring, as requested by Jens. Patch 2 now uses
+  io_req_clear_flags() in io_free_batch_req(). No functional change.
+- Patch 1: add Anuj's Reviewed-by.
+v2: https://lore.kernel.org/all/20261207112821.1026630-1-arsenova@a7snv.com=
+/
+
+Changes in v2:
+- Patch 1: drop the io_wq_current_is_worker() check. IOCB_NOWAIT alone
+  tells whether the previous attempt was blocking (Anuj Gupta).
+- Patch 2: add Anuj's Reviewed-by.
+- Drop v1 patch 3 (no -EOPNOTSUPP retry for dma-buf requests). It is
+  not worth a dma-buf special case in the core read/write paths while
+  dma-buf I/O is still evolving (Anuj Gupta). I'll revisit it with the
+  ext4 dma-buf series.
+- Rebase onto io_uring-7.4.
+v1: https://lore.kernel.org/all/20261129183214.3303492-1-arsenova@a7snv.com=
+/
+
+On tool use: Gemini (gemini-4-neon-high) found the IOSQE_ASYNC path that
+my first version of patch 1 missed, which patch 2 fixes. The patches,
+the changelogs and this cover letter were written with AI assistance
+(Claude, claude-opus-5-5). Claude was also used to build the tests that
+do not depend on the ext4 series (NVMe fault injection, FUSE), to check
+that the problem is not caused by that series. I reviewed the patches
+and the test results.
+
+[1] https://lore.kernel.org/all/20261113070621.273953-1-mengmeng.zhao@linux=
+.dev/
+
+Yun Wang (2):
+  io_uring/rw: don't reissue requests that were issued blocking
+  io_uring: clear REQ_F_FORCE_ASYNC when reissuing a request
+
+ io_uring/io_uring.c | 2 +-
+ io_uring/rw.c       | 5 +++--
+ 2 files changed, 4 insertions(+), 3 deletions(-)
+
+
+base-commit: 2340fc21310ab1507fb660a2b5b7eedb64527573
+--=20
+2.56.1
+
+
