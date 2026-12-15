@@ -1,60 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797322056;
-	b=E9EbeGQpUfIH4rSryMx+UzB20DdKU3CX8+/uTheGtSK1/uZH6/y2lcEs1FcQWa832RWU
-	 BpP7Wc/nDd59XBFZw2DW763jKUvuWvFwTtE6WxV1AJou1H8YTRUL7qhpXyi6KWq3by+5t
-	 kWHvH661+yauOWtGZbVnZ4kOzNxFH4c5SnAoep61ysxMhd/ZoBE9TVegI0ErdLne1QQsJ
-	 RO+udtn2CBjUWQETt/qJuDc9CqVlGp8w3jpppbKmzlb+FQNRQBKs5KVK5KOu6sFjmui6t
-	 1+FZBRy+BVvOvxvuAhsZGwg3a9M+yDjUBYFLme6f0MtAnUsnTu8glmoeeXfhSfGhWMA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322056;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=N3BGP2/8tdOOcjR1WB0vxi7xASx1OHd0DYkCDa7lCSY=;
-	b=sNtXDu6/ndnPpypfnMdeorfORq9sQI1+hMYWpR0BVOHTdlwcPGmFd2PN7GZqFmPFS1m3
-	 TIKWcGJPCCRZ8fP784yk123HM9MrCl3giU3Da1kmKka8pw+oi5ZSPixW13HyAcm4g/c87
-	 BiXqjl0N5GY4pHYAHt0I7Mp23Th8mOr3FTobIyzh+sbDQvDkTUo4nztU6p4labGXXENm4
-	 X0OJfhCV5WOug56EGvlyneTL83PEiYuXJy5q+3E+HxQ6BX28V2J/XHZoa42Qlk5HGXSCv
-	 SbeuqkbfrmYozlHYhfGb76faZGlYxZm4Ug2J+YPRvfyKR/VlAty4TlnZS23IuPWqQUg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Mdyh4ubO;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797322065;
+	b=0U0fUS5+FpIp+gzDlknsUWkOWJezDLUUl2iVGmfK0AUBYOZ0OygS5kJoFw+bn5+yDsh6
+	 uecWDG/f95niCEdN4/eLh4D2GvN0ELYOdrQ0QOl7K/mYgEkk3fSdAGbKcrdfkMkQPEKnC
+	 2ZzU4NwgqIFesQ95NK98Bh9J6K29crziANJV+oAZlQEAs4m0KfrsRF8Q24qBxQr7TjLVG
+	 aFrsnuwtKs/Xn831M8J32Na8JNB04XSQu71XFro1wcXMmbq8wUJ52J6v5o4zCO4/mAUox
+	 m51Mb+crU0yckfJ0B6wq+EiFBnBtzr4FwOFgl6efMvMGbsyUimoaZUnf+GJvsxwmS4w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322065;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=8HAd0THGs8emrWwJHi5ilsY0YiKJzTgE4aEBsa4G2uA=;
+	b=10gHGM99PJwv9wAWlBZFeWZVJUSO3+Dil86A9R9fGqvDEioJ951gBzoYRQPOJa9UvHgK
+	 54WGaEE93EjOVN7iL6eOjla1tjvmo+lMHviUbN02VN40LpmLcY/w+uwj8OwO81GdOqCyc
+	 VNIo+OFJXVtzBRsOjH/zhS3aPUNOdWQsGox1pmvMcFpEP2ggSn+Ywt2DZMAORsmmTps2w
+	 Id04LTxbpv8pWRmiTtX1FmHATXFairEd9qdjpLvgzKfsg47tS5dzrgUftaWaQOVldwn60
+	 0Czu3xfeDCuw3d9xf9tOjHLXP8UavdK7Qz/0wa0gkJgB9x1R6tHUj1qQh5Q1ADuZFjg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jO0hisFQ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.43
+Received: from mail-ed1-f43.google.com (mail-ed1-f43.google.com [209.85.208.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0F2CE606A31D;
-	Tue, 15 Dec 2026 08:07:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0F2CE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94097606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:07:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94097606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=Mdyh4ubO
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=N3BGP2/8tdOOcjR1WB0vxi7xASx1OHd0DYkCDa7lCSY=;
-	b=Mdyh4ubOagBr4xARGiCXHSSaIm+AYV7lAvBrbFArf9Beh9rjKLY73kE3BSjhCF
-	jETdjnU2WAQiKuLi6AnIOOqaBT5intwJRC5uvCyY1urR0d/G6mAILe1Xky0BvAgD
-	j7Q/9l4WXgGer30JNKokY/JwBaKvpDNgeLPL2KuDSYv+M=
-Received: from user-VMware-Virtual-Platform.localdomain (unknown [])
-	by gzsmtp1 (Coremail) with SMTP id PCgvCgCHDuYz9SBrTyXGKg--.61529S2;
-	Tue, 15 Dec 2026 16:07:16 +0800 (CST)
-From: Ziheng Wei <zihengw03@163.com>
-To: Zhihao Cheng <chengzhihao1@huawei.com>,
-	Richard Weinberger <richard@nod.at>
-Cc: linux-mtd@lists.infradead.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH] ubifs: stop background thread and timers before freeing mount resources
-Date: Tue, 15 Dec 2026 16:07:13 +0800
-Message-ID: <20261215080713.363876-1-zihengw03@163.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <710c7f02-46fe-43d3-8725-e3e5d4ac68ec@huawei.com>
-References: 
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=jO0hisFQ
+Received: by mail-ed1-f43.google.com with SMTP id 4fb4d7f45d1cf-6c36a47e20fso778933a12.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 00:07:44 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797322063; cv=none;
+        d=google.com; s=arc-20260327;
+        b=noFjU0aMlP2K6qUz+EjJjJwWrjMH2VLAvNdWMaZGkozoAjpMcbsj/A02pCBPbg3Lrf
+         Vd4+RHXVXV/lUSKbGIDswl2y7aJiykIGnxQYb9Iu8w+qnIkrhQfKQSkIUGUTTMXi2CSN
+         3nx6nK6g8M9GyC+EFK8U0c8qBKZM7YMLhhQAjbcA2IDVn/g5oUVYPVDwdhiTFEdQXbWf
+         ePdJ4JPXe7xPXpbwTg3L3OHFYBE1dEUsIXqEUNn7h0DzlYBTasLAslDD/z8Sog/89cFx
+         Z1VfRwNuxOl5pkdb0c3PnRvWgZC69RnCFJozOc6rnBsmyWWw7RBsijVcG9tLhaslPFIi
+         gKuQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=8HAd0THGs8emrWwJHi5ilsY0YiKJzTgE4aEBsa4G2uA=;
+        fh=cVSkMfipYZWHS7LwrLyiEdW+fAjMJnkR1LYe5/kG/Ic=;
+        b=E0sbwebMoKYd+RVG0lYLV27uUgK9vIMLaAoBDs5KstRThzvgzPCiuOiozi0N0xMxqT
+         uVOLwBel1N14sPT8vFRu9sHrQpFFX2Jad+5VX4Nv11VLnPquy7Eu8WCakUPfZDwgyFNS
+         UI5t2r4TGWMbSqoq18LVO/Qzy5vQrORsFyB6kjQdPZWNs+LqHMZpIBXLlhxuKP0UTK/X
+         oO9UmLkRVDfjakFCaJBQC+KO33rB06JszLci6CweYS0sC7Wyn8ph7qTatBGBb0SDRA1U
+         187JouOHI/+Or8J6AzMD87WdvFqi2x/jG3J4G9P5qjpugagLBqT0BPVeLmEIQD5QNTBO
+         NPZQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797322063; x=1797926863; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=8HAd0THGs8emrWwJHi5ilsY0YiKJzTgE4aEBsa4G2uA=;
+        b=jO0hisFQTkC0Of+qVmbrBJEEfy70js1MteR9LgpwWDCLAHn2VCBeqqw0iPopvlTimq
+         o5/GcpQePadr/wAdEQtiVsTDkI6q/MCcfbtuFT6VRZFyMR3BJWieXMDIi5ly2UT5ZwoT
+         39YRGj0SALdTtazItR5lmTK10grTxgyF9+arh57Eqfsvn2bNkh0SsGXcni+ULuP7li6B
+         FKnoaPTq9HUxChIah/REryo9Z4Flv3OMSel3qEG5FvUQCNATWpi3/E3JtOXbFMsBFafZ
+         YB/zhybOAt2JvDSpq1irIRzTxim6XnW2yiZp26UzxRtWgfxv7QWZP+mUUaN0s2IF7Tuc
+         avIg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797322063; x=1797926863;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=8HAd0THGs8emrWwJHi5ilsY0YiKJzTgE4aEBsa4G2uA=;
+        b=Q1rIdAzVvN0HL2ZohOOLpnTwiHOKwWmAIt+lweUVZk5+LeTAqYBLDZSh4q7rnFmvc2
+         bIdtOG/Mms7cJw4j5WYV8qOE88f+xvDLAnVdArh5XGTu+f6qQf6hVdQ7llSSBMxE4SGq
+         qdlt9D1UaD3euhZRpdEcknMM6xRflI0rs4TgAKwMc33AXvi9agVNCx0pFnVXJNOBXQ/J
+         yBxwS1/Sbs5zuXuwxUNhtE32mFCkgx01QxkTzoPRz4rdvCKHxmXmO0cZEn5fDua1J5tS
+         Z1b/SvOmo1oCav2Z4JbkauuqFzzQFSNj3bfg+1g64eOIM9G4aUX4ibyv7gGDhq6jVm+j
+         98gg==
+X-Forwarded-Encrypted: i=1; AL+hErFc3vasLyaW25uplFH7KhgNG7TtIIXGZgrlRLw94eflFgyHaljA/YhNZB4CGCq9xDnkZI6k1FENWsOZBHA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGfROqXiqTUbpklk+ixxIbQW2LKqy8DxkRyxhFqIChOm3Rr2mel
+	uODGiz8ANgfxRGQbRrHntGnope5VgqM7Y+sqKCi/7XVFBWmFurgAFoEVhQfZrnMWibSdgTTJRRm
+	l803/rJzemwStgMrtLKXv8qHTb89dUGtOQel8/DXVTg==
+X-Gm-Gg: AZFdTZcQVu2r+/qc+K5tvmnqvBBlEob6Z/kX9TTfZHFrvaXL/lF+XoMFT13QueTP+4b
+	7Djvu5nExpxmB6MnPnr9ozEPlr5O8UlbLc/bw7Ivx02X9enRCx2qXuMN4IT8S2ymlmY9gUct4m1
+	/AjnUV5UdHVFaWsrFq4y1qt11GLEGMcI1Gueu7PwtQzjjtVxwY9F3kh24TwDjYAZCcX6hy8MS2U
+	duFmgK7sRFMNk2BB1UCEtbmdivqzdyn2QLl/gr1YYIHHfMM4+m2A4G23BXG34jqMPcc17DuscGH
+	KcCis2esaXbW0o0Vu87/EnZiv2gQ5hz+JPU4SpXDhJpv3d1hp5ATHdW+Fy6xdxdEpE7+P7CNCQb
+	YzLUkwwOQVVpTIw4vmzkdNCP/RnyVA9JNATbglTR1geRxeNoAb+Uxfc8mQhKbmlBLj1JWSq7UMs
+	93TwSrHx1SqWmMLw==
+X-Received: by 2002:a05:6402:c6cd:20b0:6c7:cf16:faab with SMTP id
+ 4fb4d7f45d1cf-6c7cf16fdcdmr600498a12.11.1797322062933; Tue, 15 Dec 2026
+ 00:07:42 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,343 +104,125 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PCgvCgCHDuYz9SBrTyXGKg--.61529S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW3ArWDKr15WFyrur1xZrWrXwb_yoWDJF15pa
-	y0kFy7XF95tr4UKFZxZ3Z5Ca4SyrsrZa13GrW8Ww1fZF4Syr42qFW09FyF9F4UKrZ3W3WY
-	9an3Wryavw4qqw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UIFAXUUUUU=
-X-CM-SenderInfo: p2lkv0ljzqjqqrwthudrp/xtbC7RRtvWsg9TT0VwAA3A
+References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
+ <20261211141119.1442608-4-vincent.guittot@linaro.org> <ayAUZrRcVaOU1I3L@scheduler.schedules>
+In-Reply-To: <ayAUZrRcVaOU1I3L@scheduler.schedules>
+From: Vincent Guittot <vincent.guittot@linaro.org>
+Date: Tue, 15 Dec 2026 09:07:31 +0100
+X-Gm-Features: Aa3M54rtgYTDk06bR1eDuSLSgm-jIsnCzEgmBwShN_STgTO2tQyJcZQR9pfsfIA
+Message-ID: <CAKfTPtAosLFJCLF0PvhULyYiuk5SKM-zbn2uOXW+t7kaOeXjOw@mail.gmail.com>
+Subject: Re: [PATCH 03/20 v4] sched/eevdf: Reset lag at wakeup when prev CPU
+ has been idle
+To: Kayra Cizmeci <kayracizmeci@gmail.com>
+Cc: mingo@redhat.com, peterz@infradead.org, juri.lelli@redhat.com, 
+	dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, 
+	mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, 
+	linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org, 
+	linux-pm@vger.kernel.org, tj@kernel.org, void@manifault.com, 
+	arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev, 
+	qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com, 
+	sshegde@linux.ibm.com, tim.c.chen@linux.intel.com, elif.topuz@arm.com, 
+	qiliang.yuan@linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Zhihao,
+On Mon, 14 Dec 2026 at 22:00, Kayra Cizmeci <kayracizmeci@gmail.com> wrote:
+>
+> Hi Vincent,
+>
+> On Fri, Dec 11, 2026 at 03:11:01PM +0100, Vincent Guittot wrote:
+>
+> [snip..]
+>
+> > @@ -8258,7 +8280,7 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+> >       }
+> >
+> >       /* Wakeup of delayed tasks must be handled above. */
+> > -     WARN_ON_ONCE(!task_new && se->sched_delayed);
+> > +     WARN_ON_ONCE(task_wake && se->sched_delayed);
+> >
+> >       /*
+> >        * If in_iowait is set, the code below may not trigger any cpufreq
+> > @@ -8268,6 +8290,9 @@ enqueue_task_fair(struct rq *rq, struct task_struct *p, int flags)
+> >       if (p->in_iowait)
+> >               cpufreq_update_util(rq, SCHED_CPUFREQ_IOWAIT);
+> >
+> > +     if (task_wake)
+> > +             clear_entity_local_lag(cfs_rq, p, flags);
+>
+>
+> nit: Wouldn't this be better as clear_task_local_lag()?
 
-On Tue, Dec 15, 2026 at 11:37:31 +0800, Zhihao Cheng wrote:
-> Hi Ziheng,
-> I think the problem can theoretically happen in ubifs authentication 
-> mode, and there is only one place ('ubifs_recover_size(c, false)') could 
-> trigger aysnc journal write. And I hope you can provide a reproducer to 
-> verify it.
+Yes, it was in my list of change but been lost while rebasing
+> I would be ashamed of myself if I didn't tell you this nit.
+>
+> [snip..]
+>
+> Now. I already covered a similar case on 1/20. Here, it is the same
+> case:
+>
+> We have 2 tasks in our cgroup TA and TB. TA is on CPU0 while TB is on
+> CPU1. Then they get throttled and TA gets pinned to CPU1 so it early
+> returns in enqueue_task_fair() when it migrates. So
+> this clear_entity_local_lag() thingie does not work.
+>
+> Then both TA and TB get unthrottled in CPU1, we
+> call enqueue_task_fair() but this time there is no migration flag. So
+> clear_entity_local_lag() just look at the vlag_seq value of TA from CPU0,
+> and compares it to the idle_seq value of CPU1. And that is a bug.
+>
+> If I'm not missing anything tho.
+>
+> I thought I found this first until I looked at Sashiko's review and
+> well got pretty annoyed. Ugh.
+>
+> Prateek had a similar issue with this throttling stuff too.
+> About when every task on a cfs_rq gets throttled, we count that as the
+> cfs_rq going idle.
+>
+> So I had some solutions in mind for both of them.
+>
+> The one that I chose is to reset the tasks vlag_seq in tg_unthrottle_up()
+> so that we don't reset the lag of the unthrottled task for the time that
+> it was throttled. This fixes both issues in the same time.
+>
+> So maybe we could do something like so:
+>
+> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+> index b9394d6e270c..4a74b8de6fe6 100644
+> --- a/kernel/sched/fair.c
+> +++ b/kernel/sched/fair.c
+> @@ -7236,6 +7236,12 @@ static int tg_unthrottle_up(struct task_group *tg, void *data)
+>
+>                 list_del_init(&p->throttle_node);
+>                 p->throttled = false;
+> +               /*
+> +                * Do not clear lag in clear_entity_local_lag() for
+> +                * an unthrottled task. It was throttled so it was
+> +                * waiting for CPU even when the CPU was idle.
+> +                */
+> +               p->se.vlag_seq = rq->cfs.idle_seq;
 
-Thanks for confirming the exact authenticated-mode path and reviewing!
+Let me run more test but that's look reasonnable
 
-I verified this in QEMU (KASAN + LOCKDEP + DEBUG_OBJECTS) using a 64 MiB
-nandsim device (writesize=2048 so wbuf->no_timer is 0), mounted with
-auth_key=ubifs:testkey,auth_hash_name=sha512,compr=none:
-
-1. Create 3 files, fsync + sync(), append 8192 bytes of incompressible data
-   to each, and flush only their data pages with sync_file_range() without
-   calling fsync(), leaving the DATA_NODEs on flash while the on-flash
-   INO_NODEs remain at size 0 until unclean unmount/detach.
-2. Snapshot the MTD flash image, restore it on each iteration, and mount
-   the authenticated UBIFS volume under failslab
-   (task-filter=Y, ignore-gfp-wait=N, times=1, fail-nth=310..430).
-
-During recovery mount, ubifs_recover_size(c, false) fixes inode 65 via
-ubifs_jnl_write_inode() (arming the BASEHD wbuf.timer) and then
-ubifs_iget() fails with -ENOMEM on inode 66. On an unpatched kernel,
-free_wbufs() triggers:
-
-  UBIFS error (ubi0:0 pid 82): ubifs_iget: failed to read inode 66, error -12
-  UBIFS (ubi0:0): background thread "ubifs_bgt0_0" stops
-  ------------[ cut here ]------------
-  ODEBUG: free active (active state 0) object: ... object type: hrtimer hint: wbuf_timer_callback_nolock+0x0/0x150
-  WARNING: lib/debugobjects.c:629 at debug_print_object+0x189/0x2a0, CPU#0: test_ubifs/82
-  ...
-  free_wbufs.part.0+0x16c/0x250
-
-While testing, failslab also hit ubifs_iget(UBIFS_ROOT_INO) (-12) in
-ubifs_fill_super() right after mount_ubifs() succeeded, which tears down
-through ubifs_umount() -> free_wbufs() and hit the same active hrtimer
-warning until ubifs_umount() was covered as well.
-
-Below is the standalone reproducer (test_ubifs.c).
-
-Required kernel options:
-  CONFIG_UBIFS_FS_AUTHENTICATION=y
-  CONFIG_CRYPTO_SHA512=y
-  CONFIG_MTD_NAND_NANDSIM=y
-  CONFIG_FAILSLAB=y
-  CONFIG_FAULT_INJECTION_DEBUG_FS=y
-  CONFIG_DEBUG_OBJECTS_TIMERS=y
-  CONFIG_DEBUG_OBJECTS_FREE=y
-
-Build and run in QEMU with a 64 MiB nandsim kernel cmdline:
-  gcc -O2 -static test_ubifs.c -o test_ubifs
-  nandsim.first_id_byte=0x20 nandsim.second_id_byte=0xa2 \
-    nandsim.third_id_byte=0x00 nandsim.fourth_id_byte=0x15
-
---- test_ubifs.c ---
-#define _GNU_SOURCE
-#include <errno.h>
-#include <fcntl.h>
-#include <linux/keyctl.h>
-#include <mtd/mtd-user.h>
-#include <mtd/ubi-user.h>
-#include <stdint.h>
-#include <stdio.h>
-#include <stdlib.h>
-#include <string.h>
-#include <sys/ioctl.h>
-#include <sys/mount.h>
-#include <sys/stat.h>
-#include <sys/syscall.h>
-#include <unistd.h>
-
-static char g_mtd_path[32];
-static int g_mtd_num = -1;
-
-static int write_str(const char *path, const char *s)
-{
-	int fd = open(path, O_WRONLY);
-	if (fd < 0)
-		return -1;
-	int n = write(fd, s, strlen(s));
-	close(fd);
-	return n < 0 ? -1 : 0;
-}
-
-static int ubi_attach(int mtd_num)
-{
-	int fd = open("/dev/ubi_ctrl", O_RDWR);
-	if (fd < 0)
-		return -1;
-	struct ubi_attach_req req = { .ubi_num = 0, .mtd_num = mtd_num };
-	int rc = ioctl(fd, UBI_IOCATT, &req);
-	close(fd);
-	return rc;
-}
-
-static int ubi_detach(void)
-{
-	int fd = open("/dev/ubi_ctrl", O_RDWR);
-	int32_t num = 0;
-	if (fd < 0)
-		return -1;
-	int rc = ioctl(fd, UBI_IOCDET, &num);
-	close(fd);
-	return rc;
-}
-
-static int ubi_mkvol(void)
-{
-	int fd = open("/dev/ubi0", O_RDWR);
-	if (fd < 0)
-		return -1;
-	struct ubi_mkvol_req req;
-	memset(&req, 0, sizeof(req));
-	req.vol_id = 0;
-	req.alignment = 1;
-	req.bytes = 16LL * 1024 * 1024;
-	req.vol_type = UBI_DYNAMIC_VOLUME;
-	strcpy(req.name, "vol0");
-	req.name_len = strlen(req.name);
-	int rc = ioctl(fd, UBI_IOCMKVOL, &req);
-	close(fd);
-	return rc;
-}
-
-static int restore_mtd(const uint8_t *img, size_t total_sz, uint32_t erasesize, uint32_t writesize)
-{
-	int fd = open(g_mtd_path, O_RDWR);
-	if (fd < 0)
-		return -1;
-	for (uint32_t off = 0; off < total_sz; off += erasesize) {
-		struct erase_info_user ei = { .start = off, .length = erasesize };
-		if (ioctl(fd, MEMERASE, &ei) < 0) {
-			close(fd);
-			return -1;
-		}
-	}
-	for (size_t off = 0; off < total_sz; off += writesize) {
-		int nonzero = 0;
-		for (uint32_t i = 0; i < writesize; i++) {
-			if (img[off + i] != 0xff) {
-				nonzero = 1;
-				break;
-			}
-		}
-		if (nonzero) {
-			if (pwrite(fd, img + off, writesize, off) != (ssize_t)writesize) {
-				close(fd);
-				return -1;
-			}
-		}
-	}
-	close(fd);
-	return 0;
-}
-
-int main(void)
-{
-	mkdir("/mnt", 0755);
-	mkdir("/sys/kernel/debug", 0755);
-	mount("none", "/sys/kernel/debug", "debugfs", 0, NULL);
-
-	write_str("/proc/sys/vm/dirty_writeback_centisecs", "6000");
-
-	struct mtd_info_user mi;
-	int mfd = -1;
-	for (int i = 0; i < 4; i++) {
-		char path[32];
-		snprintf(path, sizeof(path), "/dev/mtd%d", i);
-		int fd = open(path, O_RDONLY);
-		if (fd < 0)
-			continue;
-		if (ioctl(fd, MEMGETINFO, &mi) == 0 && mi.writesize >= 512 && mi.size >= 32U * 1024 * 1024) {
-			mfd = fd;
-			g_mtd_num = i;
-			strcpy(g_mtd_path, path);
-			break;
-		}
-		close(fd);
-	}
-	if (mfd < 0)
-		return 1;
-	printf("Using %s size=%u erasesize=%u writesize=%u\n", g_mtd_path, mi.size, mi.erasesize, mi.writesize);
-
-	uint8_t key[64];
-	memset(key, 0x42, sizeof(key));
-	if (syscall(__NR_add_key, "logon", "ubifs:testkey", key, sizeof(key),
-		    KEY_SPEC_SESSION_KEYRING) < 0) {
-		perror("add_key");
-		return 1;
-	}
-
-	if (ubi_attach(g_mtd_num) < 0 || ubi_mkvol() < 0)
-		return 1;
-
-	const char *opts = "auth_key=ubifs:testkey,auth_hash_name=sha512,compr=none";
-	if (mount("ubi0:vol0", "/mnt", "ubifs", 0, opts) < 0) {
-		perror("initial auth mount");
-		return 1;
-	}
-
-	const int NFILES = 3;
-	int fds[3];
-	for (int i = 0; i < NFILES; i++) {
-		char fn[32];
-		snprintf(fn, sizeof(fn), "/mnt/f%d", i);
-		fds[i] = open(fn, O_CREAT | O_RDWR, 0644);
-		if (fds[i] < 0)
-			return 1;
-		fsync(fds[i]);
-	}
-	sync();
-
-	static uint8_t buf[8192];
-	uint32_t x = 0x12345678;
-	for (size_t j = 0; j < sizeof(buf); j++) { x ^= x << 13; x ^= x >> 17; x ^= x << 5; buf[j] = (uint8_t)x; }
-	for (int i = 0; i < NFILES; i++) {
-		if (write(fds[i], buf, sizeof(buf)) != sizeof(buf))
-			return 1;
-		sync_file_range(fds[i], 0, sizeof(buf),
-				SYNC_FILE_RANGE_WAIT_BEFORE | SYNC_FILE_RANGE_WRITE | SYNC_FILE_RANGE_WAIT_AFTER);
-	}
-
-	uint8_t *snap = malloc(mi.size);
-	size_t got = 0;
-	lseek(mfd, 0, SEEK_SET);
-	while (got < mi.size) {
-		ssize_t r = read(mfd, snap + got, mi.size - got);
-		if (r <= 0)
-			break;
-		got += r;
-	}
-	close(mfd);
-	for (int i = 0; i < NFILES; i++)
-		close(fds[i]);
-	printf("Snapshot captured %zu bytes\n", got);
-
-	umount("/mnt");
-	ubi_detach();
-
-	write_str("/proc/sys/vm/dirty_writeback_centisecs", "10");
-	write_str("/sys/kernel/debug/failslab/task-filter", "Y");
-	write_str("/sys/kernel/debug/failslab/ignore-gfp-wait", "N");
-	write_str("/sys/kernel/debug/failslab/probability", "100");
-	write_str("/sys/kernel/debug/failslab/verbose", "0");
-
-	int consec_ok = 0;
-	for (int nth = 310; nth <= 430; nth++) {
-		if (restore_mtd(snap, mi.size, mi.erasesize, mi.writesize) < 0)
-			return 1;
-		if (ubi_attach(g_mtd_num) < 0)
-			return 1;
-		write_str("/sys/kernel/debug/failslab/times", "1");
-		char nbuf[32];
-		snprintf(nbuf, sizeof(nbuf), "%d", nth);
-		write_str("/proc/self/fail-nth", nbuf);
-		int rc = mount("ubi0:vol0", "/mnt", "ubifs", 0, opts);
-		int saved = errno;
-		write_str("/proc/self/fail-nth", "0");
-		if (rc == 0) {
-			consec_ok++;
-			printf("nth=%d mount SUCCEEDED (consec=%d)\n", nth, consec_ok);
-			umount("/mnt");
-			ubi_detach();
-			if (nth > 400 && consec_ok >= 15)
-				break;
-		} else {
-			consec_ok = 0;
-			printf("nth=%d mount failed errno=%d\n", nth, saved);
-			ubi_detach();
-			usleep(180000);
-		}
-	}
-	free(snap);
-	return 0;
-}
---- end test_ubifs.c ---
-
-> I think a better solution looks like the error handling path in 
-> ubifs_bg_wbufs_sync, how do you think?
-> diff --git a/fs/ubifs/super.c b/fs/ubifs/super.c
-> index 38972786817e..7f4a64ae800b 100644
-> --- a/fs/ubifs/super.c
-> +++ b/fs/ubifs/super.c
-> @@ -1198,7 +1198,7 @@ static int check_free_space(struct ubifs_info *c)
->    */
->   static int mount_ubifs(struct ubifs_info *c)
->   {
-> -       int err;
-> +       int err, i;
->          long long x, y;
->          size_t sz;
-> 
-> @@ -1578,6 +1578,13 @@ static int mount_ubifs(struct ubifs_info *c)
->   out_master:
->          kfree(c->mst_node);
->          kfree(c->rcvrd_mst_node);
-> +       for (i = 0; i < c->jhead_cnt; i++) {
-> +               struct ubifs_wbuf *wbuf = &c->jheads[i].wbuf;
-> +
-> +               mutex_lock_nested(&wbuf->io_mutex, wbuf->jhead);
-> +               cancel_wbuf_timer_nolock(wbuf);
-> +               mutex_unlock(&wbuf->io_mutex);
-> +       }
->          if (c->bgt)
->                  kthread_stop(c->bgt);
->   out_wbufs:
-
-Agreed — locking wbuf->io_mutex and calling cancel_wbuf_timer_nolock()
-is much cleaner. Note that if mount_ubifs() fails at out_orphans: or
-ubifs_remount_rw() fails at out: (the authenticated ubifs_recover_size()
-error paths), c->bgt should stop before freeing mount/LPT state, because
-an already-woken c->bgt or wbuf timer sync can run bud_wbuf_callback() ->
-ubifs_update_one_lp() on freed LPT state. In addition, ubifs_umount()
-(for post-mount_ubifs() failures in ubifs_fill_super()) already stops
-c->bgt first, but still needs wbuf timers canceled before free_wbufs().
-
-I extracted ubifs_cancel_wbuf_timers() from ubifs_bg_wbufs_sync()'s
-out_timers path and called it before kthread_stop(c->bgt) at
-out_orphans:, in ubifs_umount(), and at ubifs_remount_rw() out:.
-Re-running the same QEMU failslab test (including -12 on inodes 65, 66,
-67, and root inode 1) passed with zero ODEBUG, KASAN, or LOCKDEP
-warnings.
-
-I will send v2 shortly with the updated fix and corrected Fixes tag.
-
-Thanks,
-Ziheng
-
+>                 enqueue_task_fair(rq, p, ENQUEUE_WAKEUP);
+>         }
+>
+>
+> So I decided to run some tests. This review is getting too long. Hope ya
+> didn't get bored reading :-).
+>
+> I'll again use the same thing that I used on 1/20 for migrating TA. But
+> this time I'll watch idle_seq and vlag_seq.
+>
+> Well yeah the bug happens. The fix seems to work. Although I didn't
+> prove it. I could run more tests tho.
+>
+> What y'all think about this? (Prateek, Vincent)
+>
+> Now I'm gonna sleep. I'm probably going to worry about 90% of the things that I
+> wrote when I wake up.
+>
+>
+> Cheers,
+>
+> Kayra
