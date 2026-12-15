@@ -1,109 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.48
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797324070;
-	b=M3zFFy16tpo5IrqZPXC3djgtaE+Mz7RVJY9a9Jz0v4nB+RgC+nF1tpxBpEfa/CT6BoCr
-	 Fn7cOhNjzbLREuG6Zm/8VRTapB/VLobFJw1XF8l9x51zoKIe3t2h/d+e1Xc4NEwXxgUn3
-	 YST/DqGwXVmMDGSd7x75O/f35hjcv98MdK5FbAKS4ilmSDLIYLHWXTSwvKyZ8OiOwkgwh
-	 L0o7fLuwliQ8B3lExxCrbIl76RTvlCMw69HUGnp3x/8HmuqXujnFzHvrX9HsngTXRdkM5
-	 aWYyHKLXMd2tpB85Ep5ZRRW5QAmEJghDA7+3nbogcxp2pzGSpRvDkDJfi1B0nB6SeXw==
+	t=1797324085;
+	b=YOOJXQGVXV/3VWqN7c4bbCMsiunnNqGw8AWKiinTSX468sfjobnVY2J2XiI7FVYMDTHa
+	 +Ao6GIki8hyNtQjZdCcrR1E/SOuTKsPWtrc0hmMkcKJ87PKM2JTVHD8NLNBL8gwFcPsQQ
+	 EaLEYiDsFUV6NxbN4STOoe8SXbaZ3e363awFLTLZI+NvLsOAKLjvz9Z5Ov7zqiucDOlr6
+	 sHwxyVPya4Oyp3RK336Z0RjdRUtgGvT07276BPjjE/FPjd7D/LWp7yia5VcUHGE7lBVGY
+	 XPU5u3AAqHxqXRFpGChl1FE5Wvky6XRuBSrYjx1/AnO1E7MJJWGEUGSCFTI4PsHebQw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797324070;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:X-Google-Original-Message-ID:Date:From:To:Cc:Subject:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=dVibm1WDBUHFBewpUfG1Dq91TATLOHARkyfHuVU/XPQ=;
-	b=tnW+uenEgAjeyu5bs/3Wdiw1o3MxPx3qxlN4o1Vh6XaZiRRLsoqqSDCcJHXx1pWLEm8/
-	 WkE3C++19o5rCrXzxTVNMe9gCYyRXpLh0L0q5H0y78tB0FLMJVLuZjqGzEmEd87cU8NXI
-	 PVgfnbVTZcR/Vf78vXKlYGJ//dX/gIlxdU0Eu89rZzEGEZxk7yyO/wzKMBsvfu+D1Fgil
-	 4aTQ3D+7AYNrm9uEQEN9QKHbYkb1INbyh/YraYmrMS3vo7bjR+AWGLJqyLjy3XEmviNX1
-	 PMal1u8ymE65Ya8oBpMTnZUKIHrjsdh34zWiSVztrqSbrKsfYE+g6pDxuxan2EluDTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797324085;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
+	 Subject:Date:Message-Id:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-B4-Tracking:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-Spam-Info:
+	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=hpkBUBVruby7s6DJESuenSHcaaA949UvYQ/mCspsj7U=;
+	b=V3leDjg6AUlXlx97EvvksNV3bBQgiyFmltO+OSrE0JgPLUM1cZVauj+n0sZb1lv2ilAs
+	 t81xEZ+r968qn9C+RdKxFGNE1dC9YvTbJXb4Ty027lu5cPac6ZOjQK490VUI/ur1N7Cht
+	 I9BoQN2XsjwiB7QGsSpN0KxQAasiuxXpOoLVX6KR3u6IrjC7OQsleBx7dQ6At/sbHjqlV
+	 5FHdPZbYhAqo4PTpz68TY43IWNDvGGsfXBygNa/MDwDbQoz/DnADzutc8ohK6jaxSgEEs
+	 4XK3zpF3zPo9OByFksWbnpvjhlliqU8+SJ4XjYzw1e4AUIUdG42eWKlEWtWpAETsThA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sk7yFxmZ;
-	arc=none smtp.remote-ip=209.85.221.48
-Received: from mail-wr1-f48.google.com (mail-wr1-f48.google.com [209.85.221.48])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pXFMw18F;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RXVuXoUF;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DCCC606A324
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:41:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DCCC606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA6E606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:41:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AA6E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Sk7yFxmZ
-Received: by mail-wr1-f48.google.com with SMTP id ffacd0b85a97d-4ad6219f7d8so340294f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 00:41:10 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pXFMw18F;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=RXVuXoUF
+Received: from pps.filterd (m0279866.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3G0YK2170086
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:41:24 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=qcppdkim1; bh=hpkBUBVruby7s6DJESuenS
+	HcaaA949UvYQ/mCspsj7U=; b=pXFMw18Fed3QirA9T2elx0kl4EO+8AJjMt5H7n
+	Djdtp44pgHGpppXbbVsWAtyIHBaTkfa+WM8DVZt++qBrbhtetXLgGkr+ScMXPDxn
+	z0884iWvKfRE8x+mv9CYt0Q9NZucFgXGPosbqV1a4xDR180Nhs/5JhuR+5ZhnbIX
+	yp5LV24XyALg4ne7kvekoXtsI4Di+CDO8oynd6K8SXkg2xkglh1mU8AJ/KAp9ZkU
+	Rh3RnG48vKxhSYWOQrI6MgGQW7P/vz61tlnTwo7Q3AbOBIFdsQkjnoBGkPey6ctI
+	JClB30INQ5q7rVjkIQPpT1x1W14mAmcbIZz9UyM+ZKAo8FQw==
+Received: from mail-pl1-f199.google.com (mail-pl1-f199.google.com [209.85.214.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjvja9a92-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:41:24 +0000 (GMT)
+Received: by mail-pl1-f199.google.com with SMTP id d9443c01a7336-2f398eed127so8101905ad.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 00:41:24 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797324069; x=1797928869; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:subject:cc:to:from:date:message-id:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=dVibm1WDBUHFBewpUfG1Dq91TATLOHARkyfHuVU/XPQ=;
-        b=Sk7yFxmZMZRa0+h3f4A9SamRGAqQr7XZC0LpRIybmzE8VJEw6cvzyCzZouqz6R0QPh
-         5id4vCloi/oGQHNKXTks/QItgyblnFFrFESW/6MpQQkl/H+HYMjheFujc9f5iSpAHToC
-         tH/TeHO/Zxiw5sBSMQDjtzAKq5afitO0izUdZbe02nB+HeVZhWypUscvd1BhcI3sa1Ss
-         3GrRn8r5Y/PEqErNQC39PTM6RR0/Nmoz/nxhTVunTBAK0nCfenekd+Y8aAP7Ykg+LSml
-         H3LKOT7U95jTmUxsHQIhauekENvxFUWUoEIB//8U4XhJh+mzZ9crDsIt7UrS51r7WxJe
-         iESQ==
+        d=oss.qualcomm.com; s=google; t=1797324084; x=1797928884; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=hpkBUBVruby7s6DJESuenSHcaaA949UvYQ/mCspsj7U=;
+        b=RXVuXoUFdNvOh7Hp1KUYHQ5n9Nqei62fxq+MjI/2idmQlIc+nqSCLTh2zRlGatQveI
+         CZBUpurHlKNVfINzFtGGpcb5bb+AM8vIesA3jaVyGaKaBdALoWfU3wcAPUEAlTSe6d9v
+         wJUE6dz4unWRAG3bWOxLiq3oqFvEqEASnJ2R8S3eZ2ZQHmm+RJr3hHVn59eAMtmJkA2Y
+         gNmTScSy+XgNm55gNjGWMm3wiC7oBetLsCOHUqlUi8W6lzBm8Zxq8gb9/VvDCDWzAPpD
+         tq3KHK4iqVdYw9ZoC7SWcYyhfo4ii42Ki8jbjUo5IF/OWhGeJo5V37KFeuaX6AaXth3H
+         1cxw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797324069; x=1797928869;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:subject:cc:to:from:date:message-id:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dVibm1WDBUHFBewpUfG1Dq91TATLOHARkyfHuVU/XPQ=;
-        b=vG9N/a3cMSCKOltzew9PL4FQ78rL7+vsir2C0zof8NsVomi9lnFf52TJXAh6z8jLqi
-         8jO6auhK5yJCFXt5f15pdA0s3+DbjassQ9oE3BX68M/JhP+l+dEXoHkE50iz/twvibIo
-         DbWuoyLQ8XE9opmhSOAf/g0V7L54rws4tJg/JGYNXrZWPpieCBkz3BQnXpRi0kGHtdQ5
-         Ah02QdmoNF9OXiklEsf2x8zuI2AKy/n1voMghcMdF6hZDWWViP8sN2mOI9CLUnIS0Y1Z
-         g/ySxK9zj5WGdA5YnuUgMaguYYnlAhbFWRdDOy93EimjH5AaUNNulu+Y/52ZC4+gLy9b
-         sVng==
-X-Forwarded-Encrypted: i=1; AL+hErG3S/piDtshm4MLyCpju0j/OdxC+r9bBZrcudQ9bFN9qx0euQgDrI0BWyecvc3AwCg7V/Fr5t9m2ghq7Ak=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEDhst0AX6QIQz5sZ1/vcSDYmuIcnML2tW1dvXA6r2DQ18dgLAx
-	2msJZ42CrJQ6Ff52x/c1sJfeivFsxebSMotUWxT0BFtQrxR8MmW8/b4z
-X-Gm-Gg: AZFdTZf8G1acm32j2eFG9ylWHceareSKVcnNmbTduuMgbQtDVqHh6t43W4DADYzSfTO
-	NvJ2fniQQB2vJJMW06P43OPJc1vhPV873XW7peC2Tqbug1wzYxTM12Ve6g7O1v32UmY4F47EA6s
-	SE5qw+Sq5Y8aFDCYmSXVItg/99FKdfQNbUCH/9rZ426HyyPaWRviHJN3+Lqi/bx/KE2yji0UM9O
-	y3a/jzPpKmq+HlgR1VrQJbW41orwBJzm85PuDyF/P8EG1+kXytC8CJXRxY9Nn8aQkCeLgYkBALc
-	7y9c8KBS+bs+neB6GRoUCMrbCCzB2RGkaZ+Ros/Zj4FjxxTju0lFAOYoG4oj5hrsiyKcexVBEgX
-	qo0ZHg34EFegMaIb7hSunBAEr7EY31nGGqY1rZjKthn2A/+xwTrjYMe8wofB+4FeXbx6mun3Ypn
-	HyfLfeKHop4Yeh0rkNOWq0DiVrmm8SW+Vinzu5z1e4dQa8KDYjzTl+ZPRY6Pn1mhAQNwi4NTciC
-	HFUB0Iurranbil1dJn5ghUXDNMB1XA4F+9Bpx3Kf207YvzHhKn0Rc2S4oM/NQS8n4zN619OAgHv
-	4b9yel/IKipY+UOQ3Fpl0kFvaMOsCfMTwRlWUz735Tplwn432FEXc4GveNqn/YF2oNDltzEHl6u
-	3EFk/5n57QbW/1Y/fV8D+jm99/lK8KKR6j6GzFA==
-X-Received: by 2002:a05:6000:4285:b0:4a8:1b63:215d with SMTP id ffacd0b85a97d-4e5599705f4mr13804080f8f.27.1797324067838;
-        Tue, 15 Dec 2026 00:41:07 -0800 (PST)
-Received: from Ansuel-XPS. (93-34-92-103.ip49.fastwebnet.it. [93.34.92.103])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95ae5fde7sm2156824f8f.7.2026.12.15.00.41.06
+        d=1e100.net; s=20260707; t=1797324084; x=1797928884;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=hpkBUBVruby7s6DJESuenSHcaaA949UvYQ/mCspsj7U=;
+        b=t1eYg3OIOvLODkqo8QfeCUz94PNgpx9WcMaqucTqM/4KGH415Wo85ds1++ENBwetxB
+         CLmipZibzpyZZ4IrqVHENRkgBS33ViKqJuX34rs0aXeEf9Pexr+nW5gR4hp1Khi7S59B
+         Ez+LvCeZoJhR73rbu2Ek5KY4uYw5qOtoYGnBP6RZK/YmiylJFfjaa7OL91bODaKhqFla
+         0FoUcQhPPDB05R8IrveVNtxLpNwfe9/iSJWpZlPrLllyMvi9OpT2+xN/spip9Jts60gS
+         n1OMGo507ZzXxBIa2Ost3Nfuk98bStd0iTvhe8tXtw7F0UsYuT5LsN8iBAP4K4LJaVfa
+         J/ow==
+X-Forwarded-Encrypted: i=1; AL+hErFpxOZbewkjdMNrTR9DEuY0FIg6dUbFBO74Hr4LzJQYq3NMeVtLP01dKLg5YCgizTm7HUDLN3y3613EPIg=@vger.kernel.org
+X-Gm-Message-State: APuU4Z/zwSAmEJeDqc19EZGiJa32kcg3YdlDdUmxt9xcW1RDCm28Tn8c
+	5kfsu3BnIM/XF2hiXVjDKX1sANNRS9omuDdqvMZOr+qQ+mrmBjTFxQ8rHwC2W3KLR6cFfATVqkS
+	bQtuKqey+z4X4D10wejK4cPseQnQEeNAHcMGwpuWbx/Bj5l5s5+8fOL/pgbEaMyRje0c=
+X-Gm-Gg: AZFdTZdar69ybkHwNKqBFt+fUhFbVHM3PxbQzRGos+YRN1hUhUoMK67VdpbZu4wcP5x
+	RUCWLy1Dv9Gt1D/ggF2XY2dXLfJrnntDzWzr7aHsf9hSjxfSMgR4+fcLkGwtdoILHB9alniGZOb
+	EpZB0mg/YyA0bL5trS1EVOTCJRXJ+AIasTqREqHjTTbnC1ihzDHS0z5ocVeOeTFO8DQ20v0ps/0
+	Z89jPB81f10b5OXcWBUZUSIks7oFiLO2k9+FpW2EmfvNv4BzBM0B7o9yd4bXvj11i9LKnfvTh0W
+	L7JNQy7NZyX3dpYOsEkAz0GJ59KuRKstf3rgqa9GUPaH2jqvHZePwIyEuhqGkr7OugnBRgUfSTo
+	riw5qbeXiD4spV13aQ9QpgQIgZg2XInBYppOMGxkv4jwTRO6UkEVoGrKln6m7aOfaj+z1suSPtX
+	h6/LBp+xfYQpVfN/Df1R7kdTzxVb7x8PmazZyp4+N2Ne/SAqwDqRcmxDU7i2V3wu8L
+X-Received: by 2002:a17:903:245:b0:2e6:1c21:158d with SMTP id d9443c01a7336-2f4a93e261cmr80119735ad.50.1797324083814;
+        Tue, 15 Dec 2026 00:41:23 -0800 (PST)
+X-Received: by 2002:a17:903:245:b0:2e6:1c21:158d with SMTP id d9443c01a7336-2f4a93e261cmr80119425ad.50.1797324083232;
+        Tue, 15 Dec 2026 00:41:23 -0800 (PST)
+Received: from hu-anancv-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
+        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9b3c8sm13356525ad.42.2026.12.15.00.41.18
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 00:41:07 -0800 (PST)
-Message-ID: <6b20fd23.5864288d.3ac8ac.4edf@mx.google.com>
-X-Google-Original-Message-ID: <ayD9ILxU8_16T5GM@Ansuel-XPS.>
-Date: Tue, 15 Dec 2026 09:41:04 +0100
-From: Christian Marangi <ansuelsmth@gmail.com>
-To: Willem de Bruijn <willemb@google.com>
-Cc: Andrew Lunn <andrew@lunn.ch>, Vladimir Oltean <olteanv@gmail.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Heiner Kallweit <hkallweit1@gmail.com>,
-	Russell King <linux@armlinux.org.uk>,
-	Daniel Golle <daniel@makrotopia.org>,
-	Qingfang Deng <dqfext@gmail.com>,
-	SkyLake Huang <SkyLake.Huang@mediatek.com>,
-	Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	Joris Vaisvila <joey@tinyisr.com>,
-	Ahmed Naseef <naseefkm@gmail.com>, linux-kernel@vger.kernel.org,
-	netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-mediatek@lists.infradead.org
-Subject: Re: [PATCH net-next v7 0/7] net: phy: mediatek: calibration for
- AN7581/3
-References: <20261207013537.329845-1-ansuelsmth@gmail.com>
- <willemb.16d57a3650fc6@google.com>
+        Tue, 15 Dec 2026 00:41:22 -0800 (PST)
+From: Ananthu C V <ananthu.cv@oss.qualcomm.com>
+Subject: [PATCH v4 0/3] sched/cpufreq: fix schedutil's boost frequency
+ handling
+Date: Tue, 15 Dec 2026 14:11:03 +0530
+Message-Id: <20261215-schedutil-boost-frequency-handling-v4-0-815d46bee40f@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,138 +116,199 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <willemb.16d57a3650fc6@google.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAB/9IGsC/42OQQ6CMBBFr0K6tqS0WFpX3sO4KGWQGqDaAaIh3
+ N0CGxcu3Ezykp/3ZiYIwQGSUzKTAJND5/sI+SEhtjH9DairIhPOuGSK5RRtA9U4uJaW3uNA6wD
+ PEXr7pnFeta6/UQWyrLlQhckNiaJHgNq9tsjlujOO5R3ssJrXReNw8OG9fTHxdbcHNVP/BCdOG
+ eVHkXFTZEJqffaI6XM0rfVdl8ZD1u4kvsxc/2UW0SxVBZnUuVa2+GFeluUD7VLhOkcBAAA=
+To: "Rafael J. Wysocki" <rafael@kernel.org>,
+        Viresh Kumar <viresh.kumar@linaro.org>,
+        Vincent Guittot <vincent.guittot@linaro.org>,
+        Zhongqiu Han <zhongqiu.han@oss.qualcomm.com>,
+        Pierre Gondois <pierre.gondois@arm.com>,
+        Jie Zhan <zhanjie9@hisilicon.com>,
+        Sudeep Holla <sudeep.holla@kernel.org>,
+        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+        Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>
+Cc: "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, linux-pm@vger.kernel.org,
+        linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+        Oleg Keri <okerixx@gmail.com>,
+        Felipe Infante de Castro <felipe.infante.de.castro@gmail.com>,
+        Ananthu C V <ananthu.cv@oss.qualcomm.com>
+X-Mailer: b4 0.13.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797324078; l=5448;
+ i=ananthu.cv@oss.qualcomm.com; s=20260903; h=from:subject:message-id;
+ bh=bBrfpA2toKlJtU0XowBJBMwPiiFPx1c5Y9oHZW3NpXc=;
+ b=H4SPSHFxAFvFmu3Kow43/QL8K9CnQL8vpKu7z98xUQ6hDgB9YtnRjyupACgi4Fzh/PLu0E/1G
+ timCKau3NitBUB6SbaXjVbU/lNMvlVcAn9CDe8ji6P9sJF62JJkVwuu
+X-Developer-Key: i=ananthu.cv@oss.qualcomm.com; a=ed25519;
+ pk=gutNfLSMVTRkB+MxVviMFq9I07C5qPe9xHY2J5XCMpo=
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAzNCBTYWx0ZWRfX8+LnkL3rtUgY
+ J+9PD0sBYyAGa0znwQdoMwPcuAXSRJS1dHMmfA2KGBtKlDGKLda56FlAN3oSSeRAbHRJ/m069VZ
+ 2clxJyHiRVbDMaa3XkgWEDbIbF3xXQo=
+X-Authority-Analysis: v=2.4 cv=ba/+w+PB c=1 sm=1 tr=0 ts=6b20fd34 cx=c_pps
+ a=JL+w9abYAAE89/QcEU+0QA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=YMgV9FUhrdKAYTUUvYB2:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=QhoCeQnZDXGtS9NigNMA:9 a=QEXdDO2ut3YA:10
+ a=324X-CrmTo6CU4MGRt3R:22
+X-Proofpoint-ORIG-GUID: LCA4MyQC4Eh5C7_xQY5XbkT7_xYvGKoJ
+X-Proofpoint-GUID: LCA4MyQC4Eh5C7_xQY5XbkT7_xYvGKoJ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAzNCBTYWx0ZWRfX3NX+JB1yJZ0E
+ ErWhFKndZcIUqy2iALcthyi+DfUDM6QCG4yPH6M1L0w4hG7sE6/+GTOQDSbDcH0H5Y2+dWs7Qdp
+ GsnkMQcu5R+s6spI6Dbjv+KlpgvA4lFSoLKuiEnyDp2rUOwpiKYZvRYa9QNLDH+JEbJv+KV7Aha
+ uz+VuwGMvcHRpiy33hvyA6oxj8qIxCAVFvBbnpko5UGKIFXY+/s/0qNLDNctRZOm4i+eOQgtHN5
+ tSrEk17Tb/xXrrWI732p7mJKCXhuYP0pp1PKJ8uq9PaWg1Jvrzxs7F5UxrqtuVTF8W6zExXdTtU
+ oMdDRFj/8pxNAMO1bc5XVkt0GdfblphHbACEt5MFbGsGINbqDRBwfB64h3aixCNhqdnbGWA3M3A
+ aRrqRpYYTbbMKMHvqCuPd4NnYKGO0br6KmbIfT3OnFUunHBDh82MHEvw/UihGJni6APG9iTUPHb
+ hPlix60BOStjN2J2Z+w==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 adultscore=0 lowpriorityscore=0 phishscore=0 malwarescore=0
+ priorityscore=1501 suspectscore=0 bulkscore=0 spamscore=0 impostorscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150034
 
-On Mon, Dec 14, 2026 at 10:20:59PM -0500, Willem de Bruijn wrote:
-> Christian Marangi wrote:
-> > This small series adds calibration support for Airoha AN7581 and
-> > AN7583 integrated PHYs.
-> > 
-> > The calibration logic is quite big so I decided to split
-> > the driver from the mediatek one to keep things organized.
-> > 
-> > Minor change were needed and just additional symbol to use what
-> > is common between mediatek and airoha PHYs.
-> > 
-> > I followed the naming pattern of mtk by calling the new source
-> > airoha-ge-soc and related config.
-> > 
-> > The calibration use lots of static table and software calibration
-> > at runtime instead of using efuse to calibrate.
-> > 
-> > There is one pecularity where some register and calibration needs
-> > to be done on port0 first and then with the related port.
-> > 
-> > This is O.K. as port0 presence is mandatory for the functionality
-> > of the integrated switch and it's assumed to be always present
-> > on the MDIO bus.
-> > 
-> > MAINTAINERS is updated to reflect the changed code.
-> > 
-> > (this was tested from a long time and also verified by Airoha for
-> > correct order of calibration)
-> > 
-> > Changes v7:
-> > - Readd missing patch for __mtk_tr_write
-> > - Better handle EEE
-> > - Better handle master-slave config
-> > - Better handle locking on trasformer selection
-> > 
-> > Changes v6:
-> > - Fix deadlock with phy_package
-> > - Lock the bus when using the MMD package OPs
-> > - Better clear and handle cross PHY register
-> > - Fix non negative offset in calib table
-> > - Add imply for Airoha SoC DSA driver
-> > - Fix wrong documentation description for function
-> > 
-> > Changes v5:
-> > - Add review tag
-> > - Add additional helper for phy package
-> > - Use __phy_package helper instead of phydev_p0
-> > - Better use lock and unlock for phy package
-> > - Configure base address for the phy package
-> > 
-> > Changes v4:
-> > - Fix typo in Kconfig
-> > - Prevent out-of-bounds for zcal_ctrl
-> > - Protect concurrent rext_sw_calib_done
-> > - Validate port 0 presence for calibration
-> > - Correctly set shared local variable
-> > - Use phy_package_init_once for shared tables
-> > - Better handle early exit restore
-> > - Better handle phy_select_page
-> > 
-> > Changes v3:
-> > - Address comments from sashiko bot
-> > - Apply review and suggested changes from Airoha
-> > - Rebase on top of net-next
-> > 
-> > Changes v2:
-> > - Split header register patch from cal_cycle part
-> > - Fix missing EXPORT_SYMBOL_GPL
-> > 
-> > Christian Marangi (7):
-> >   net: phy: mediatek: export __mtk_tr_write
-> >   net: phy: mediatek: move MTK GE SoC registers define to dedicated
-> >     header
-> >   net: phy: add additional helper for PHY package
-> >   net: phy: mediatek: split Airoha code to dedicated source
-> >   net: dsa: mt7530: mmio: Impl AIROHA_GE_SOC_PHY for Airoha SoC
-> >   net: phy: mediatek: add calibration logic for AN7581
-> >   net: phy: mediatek: add calibration logic for AN7583
-> > 
-> >  MAINTAINERS                              |    9 +
-> >  drivers/net/dsa/Kconfig                  |    1 +
-> >  drivers/net/phy/mediatek/Kconfig         |   23 +-
-> >  drivers/net/phy/mediatek/Makefile        |    1 +
-> >  drivers/net/phy/mediatek/airoha-ge-soc.c | 2056 ++++++++++++++++++++++
-> >  drivers/net/phy/mediatek/mtk-ge-soc.c    |  523 +-----
-> >  drivers/net/phy/mediatek/mtk-ge-soc.h    |  374 ++++
-> >  drivers/net/phy/mediatek/mtk-phy-lib.c   |   77 +-
-> >  drivers/net/phy/mediatek/mtk.h           |   16 +
-> >  drivers/net/phy/phy_package.c            |   59 +
-> >  drivers/net/phy/phylib.h                 |   78 +
-> >  11 files changed, 2686 insertions(+), 531 deletions(-)
-> >  create mode 100644 drivers/net/phy/mediatek/airoha-ge-soc.c
-> >  create mode 100644 drivers/net/phy/mediatek/mtk-ge-soc.h
-> > 
-> > -- 
-> > 2.55.0
-> > 
-> 
-> Please fix the 8 new kernel-doc warnings introduced by patch 3/7 in
-> drivers/net/phy/phy_package.c (missing return value descriptions), which
-> failed the kdoc and contest gate checks, and repost as v8.
->
+Schedutil's ability to reach boost frequencies depends on the policy
+maximum, which caps the target frequency, and the per-CPU capacity
+frequency reference, which anchors the utilization-to-frequency mapping.
+CPU capacity normalization must also be reflected in cpufreq pressure.
 
-Ok but it's getting quite annoying to post revision... sashiko signal a
-single medium problem... fix it and they magically become 14... and on
-other series you post patch, they are ok... then after 5 days magically
-"cross-review" and you have even more problems and you also have those
-review embargoed (for not a specific reason since the embargo is to prevent
-user from spamming net mailing list and wait for the 24h wait time, so you
-have to wait even more days to check what the bot imagined as an issue...)
+This series addresses three related issues:
 
-This is personally not working out at all.
- 
-> Also, you have 22 outstanding patches on net-next, above the limit of 15.
-> 
+1. Disabling boost can leave the policy maximum at the boost ceiling
+   because cpuinfo.max_freq is only allowed to increase. Cache the
+   highest non-boost and boost frequencies after each successful table
+   validation, including policy reinitialization, and use these limits
+   for the boost QoS request. Enabling boost uses the higher of the two
+   limits; disabling it restores the non-boost limit. Preserve the
+   cpuinfo.max_freq fallback when no boost entries are present and the
+   boost ceiling for tables containing only boost entries. This is not
+   a schedutil only issue.
 
-I'm greatly confused on this now. Considering the patch gets flagged as
-changes requested when sashiko found the minimal error, I'm not sure where
-the 22 outstanding patch are. To my count it's really 3 pending (actually 0
-due to cross-review) on net and they are some fix to phylink.
+2. When boost is disabled at policy creation, the capacity frequency
+   reference can be seeded with only the non-boost maximum. Seed it with
+   the higher of cpuinfo.max_freq and the cached max_boost_freq so that
+   enabling boost later lets schedutil target boost frequencies.
 
-Also "above the limit of 15. Did something change and now the 15 patch
-limit transitioned to "from each series" to "globally for each email?"
+3. On DT systems, policies initialized before final CPU capacity
+   normalization can retain pressure calculated with the old capacities.
+   Refresh cpufreq pressure for all active policies after normalization.
 
-Last time I checked the rule it was 15 patch max for series...
-Would really appreciate if you can clarify this to me...
+The current implementation (v4) falls back to the ideas in v2, with better
+implementation details after discussions in v3.
 
-> pw-bot: cr
+Oleg Keri tested v2 and v3 on Lenovo Yoga Slim 7x Gen 11.
+Felipe Infante de Castro tested v3 on Surface Laptop 7 15" (X1E-80-100).
+Thanks to both for the Tested-by, these have not been picked up because
+of the implementation changes.
 
+Logs for the frequency fixes:
+
+Before fix
+----------
+\# cd /sys/devices/system/cpu/cpufreq/
+\# ls
+boost  policy0  policy12  policy6
+\# cat boost
+0
+\# cat policy6/scaling_max_freq
+4454400
+\# echo 1 > boost
+\# cat policy6/scaling_max_freq
+4723200
+\# echo 0 > boost
+\# cat policy6/scaling_max_freq
+4723200
+
+\# echo 1 > boost
+\# cat policy6/stats/time_in_state
+355200 36958
+4454400 650
+4588800 0
+4723200 0
+\#
+
+After fix
+---------
+\# cd /sys/devices/system/cpu/cpufreq/
+\# ls
+boost  policy0  policy12  policy6
+\# cat boost
+0
+\# cat policy6/scaling_max_freq
+4454400
+\# echo 1 > boost
+\# cat policy6/scaling_max_freq
+4723200
+\# echo 0 > policy6/boost
+\# cat policy6/scaling_max_freq
+4454400
+
+\# cat policy6/boost
+0
+\# cat policy6/stats/time_in_state
+355200 40147
+4454400 79
+4588800 0
+4723200 0
+\# echo 1 > policy6/boost
+\# cat policy6/stats/time_in_state
+355200 44834
+4454400 93
+4588800 25
+4723200 569
+
+Signed-off-by: Ananthu C V <ananthu.cv@oss.qualcomm.com>
+
+Changes in v4:
+  - patch ordering is now changed - fix for freq not returning to non-boost is now
+    patch 1 and self sustaining, and fix for boost freq not actually being used is
+	patch 2, dependent on patch 1. There is a new patch 3 fixing pressure reflecting
+	stale values. The broader idea is back to using v2 logic.
+  - Track max_base_freq and max_boost_freq in cpufreq_frequency_table_init_limits()
+    after each successful table validation, including reinitialization of an existing
+	policy, and before QoS initialization for new policies.
+  - Use new limits in policy_set_boost() and seed capacity_freq_ref
+  - Add cpufreq_refresh_pressure_all() to refresh pressure for all active policies
+    after final CPU capacity normalization on DT systems.
+  - Link to v3: https://lore.kernel.org/r/20260929-schedutil-boost-frequency-handling-v3-0-68de169498c7@oss.qualcomm.com
+
+Changes in v3:
+  - dropped max_table_freq field and added cpuinfo_frequency_table_max function to retrieve max
+    available freq instead
+  - changed the condition in policy_set_boost for not relying in cpuinfo max_freq to be whether
+    boost frequencies are available, instead of whether a freq table is present.
+  - changed fixes tag for second patch to Fixes: db80ad776cd2 ("cpufreq: Remove driver default
+    policy->min/max init") - thanks to Zhongqiu Han for the checks and suggestions
+  - Link to v2: https://lore.kernel.org/r/20260908-schedutil-boost-frequency-handling-v2-0-25312a713699@oss.qualcomm.com
+
+Changes in v2:
+  - introduced max_table_freq/max_base_freq fields in cpufreq policy struct to use for seeding
+    capacity freq ref and handle frequency switching during boost cycling.
+  - does not try to update get_next_freq or drop the one way guard in cpufreq_frequency_table_cpuinfo
+    anymore
+  - Link to v1: https://lore.kernel.org/all/20260806044230.909961-1-sibi.sankar@oss.qualcomm.com/
+
+---
+Ananthu C V (3):
+      cpufreq: fix policy max not returning to non-boost freq on boost disable
+      arch_topology: seed capacity_freq_ref with highest available frequency
+      cpufreq: Refresh pressure after CPU capacity normalization
+
+ drivers/base/arch_topology.c | 10 +++++++++-
+ drivers/cpufreq/cpufreq.c    | 38 +++++++++++++++++++++++++++++++++++++-
+ drivers/cpufreq/freq_table.c | 20 ++++++++++++++++++++
+ include/linux/cpufreq.h      |  5 +++++
+ 4 files changed, 71 insertions(+), 2 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20260804-schedutil-boost-frequency-handling-8e6bf2387a4a
+
+Best regards,
 -- 
-	Ansuel
+Ananthu C V <ananthu.cv@oss.qualcomm.com>
+
