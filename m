@@ -1,92 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.24
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797347136;
-	b=BQXXzT0SSCxZA6OMzoIMe9zMaWAPhONzGIf7BPhZo0wRiwaFX4+1EQfZaSnI0+TxQ/Ml
-	 macugHDK2TcUYgJrRdRBUNvpWwi5j/wzWRsMdIpHsgUIU4Fded/6h4TBuE8OexvrOPMJv
-	 GPoUI1bqYl2dDWb7gPWNqox0GBug5+3YJICpm4Ic0xYaUDqbAzOE086pYMkHgaeoHSTSy
-	 EmhXDVfgaAu5btkPruX6sLyGk2XtaMV+4mkUPIw+al6Ah5lgMRUPf+jWEE56QCjlL83wv
-	 tVfpy72AB6IAMCw0gSK1+dMdIJlyhw7KJDN4cNmSNxO50QhauV7VUsxm2wILM5+badw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347136;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=oGmptyc86sVDah322VyAwNrOZyf3TSJz+DY5t/J0lAY=;
-	b=bW9l/Om5FRnWQtfGPWbaFxQ4LwiNdGK94w7hPBNsgd0cE/ipmIpYCTgJnFQwosNmRhpt
-	 C0F+UmXtRinkrl/lQP1p4xlcTzv0S+QWou0oVunn4Y4t/eS1UzOl0BaCeLsJJywFogulx
-	 KHOXfEG3E5bm9E+Igg+uLckn7w8QSnV7iXVwWQn+guET2C1O/6KXT7OqdhYplb6i80imH
-	 VFTtD+eZeeUdaFJ1P+Rsw6XiT2yySR/8ZQg32DVC6ZYvcF9F2c+6vutrbygJkQDxHJhKo
-	 dUMhbONZ4AfkW5fnwDb9XT/3eAyVs/inQybMHaYwfzOhooUA+bMftTILPDE/jKU1MkQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qIMuHeXH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.24
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011024.outbound.protection.outlook.com [40.107.130.24])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56D8D606A31F;
-	Tue, 15 Dec 2026 15:05:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 56D8D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797347142;
+	b=GvQgh6NC1urmXfpQTVd0QL3JrULoFA+za3hUjXx0rvsGsl+YrxOqkYWH1/F1oFOxSyKt
+	 hZbBH+rAZ0H31wuCoGfu2PL6XOrXsF2viP2dYxtPBLuP656vyfdON8g9+UW7boeNpgTlm
+	 AmrY9Mkq32bsPVO98yWZ9mFL7Ujc3FQ1Xe971R4VqxxqUfaS8pXt1N7xaNuqSYIrusAK3
+	 OvNCFCIZOh2+FP7TneLJeEZUcukPMVmnt7lf/tcN6y1U/wuQyf0XOZ6SuDYG74LVYy6DH
+	 SIMLaXNXuAJOMYASTIaFTExxB/oqcJE6NiO8yoIm6ddClMGyUEy/ckql/bS4WcdYifg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347142;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=+ih+7Bsnyu4slMEbB/wy3mW5jRFQbEAeRRU3LrfrjBE=;
+	b=XnNuyDn/hG89XxwT74ht/KekCasGb7haVBQL0lUbECKwR+Neu8jix88gQwEIFWCk6FSh
+	 2KEhnZyM5eZMfryDtIUCfOmMOSlu+6OTPsHgnFyVN9j25Nxf0sN3OBAkNcKvI1R3+MrDs
+	 jiE56wD72Fe51VSwMEdYqopRbARf8wYZVCz2yeEGgiYeMTDK8Dnqv4a3jjD6zK7lyrIZN
+	 MFBc2XBwgzh6jVyT1TzCMaJgiS7fMs6tgyo54Yvh00pP1mi+j3jtEo1Vf4SD0zK6Cf2fJ
+	 4XivPmhev1+qB+iMzYIqO3v6B/W88MRv0NxgfysrV8TqS+GOF16v5D7jJYBXmORQDbg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HohlRzXJ;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 2EFEB606A339;
+	Tue, 15 Dec 2026 15:05:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2EFEB606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=qIMuHeXH
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=TgUsRzhva6iWs4RPHehiC8ToWNWIOM29rwRp4DNi246DmACLS2ofNJYM20CGIcEg65c+x8mlCUFYK9zI/QBJfv1uZWhoVIikWkduTL0OdLzk195nszmkAT9eFdL5Fs5qfWTI82rEyLfh1DDBSzJPnGJcUuwnvYWiELYKc3pVKBXvph18oV3/W2+Cl8jyQpWlCifd3Lhm9fjfhZ304qHmX4QfW5K0VR+ocHRkDWeAc+5c07g7Z1GJa4q6JoZys6NINRC2m9ZL6uGHktpjGvwkdNSoqS7Gswd2jaCjUbRihn47EcRtEIpTOgk1of3M7sd3EWOR0TO7GdLw6AlRcd70Xw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=oGmptyc86sVDah322VyAwNrOZyf3TSJz+DY5t/J0lAY=;
- b=bYDmuoIat4o7H+EE7dO8tx0BNybwC9uWMQquLh5B4iTdnjTwnbI/2yCUxz37yvR7nX8S/Qcvnjtrfa5QucJtenNesWZBIjBvCC6pWVrYRUCrbeIY1+O1vfTii9/PWFrcJf7d6YZleDJULhWq2BgKQJFUUJznxwzf/82HhVyo4wpBzKc7HeAS9ta4TRt3a6kpio+pIVxTuBDRM9zPLKMk6ixndTuAIowJnTdJJBkVhU6EgsMkmodoixdBQekx2kcCkJ2ggaxp0u6oOVIREmEY+Xibjq40kbxH2PhfANJch5LMf6rVlWVuv0CU9ulwEARTmVROpm1sqeBZjs/qagROLQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=oGmptyc86sVDah322VyAwNrOZyf3TSJz+DY5t/J0lAY=;
- b=qIMuHeXHEzbfhx40dOOEs3si2Z9gP7Et7EIA5WW0RtwLAjWUysCeSCeXhazF3jGwrDPeh/O2rdMdHFRB0Xd9d0rseDu8JZGR1X3nhbkphH16jDLyc45TeypksoBhX9LvDSx5NHiNFoS0k0SqMe0o9PkA6njLTmMt0W2mrPo6cuBQLj7vOwbwvzDI8ilzjD1T2zTd864sZujmTfw2+GDaUeq7pIablKhR2fsOZeUetpkQXemn8rmx4+n8Vj7jH7EIyAHTuyInwjPV7qAgKcWjoF9eIb6V+j7M5N4WLGOjxwcW7kr4ecbZJah9wPL2OUv0jzhAxSXfawe/325SVx2FLg==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by DU2PR04MB8647.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 15:05:29 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
- 15:05:29 +0000
-Date: Tue, 15 Dec 2026 09:05:22 -0600
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Xu Yang <xu.yang_2@oss.nxp.com>
-Cc: Thinh.Nguyen@synopsys.com, gregkh@linuxfoundation.org, Frank.Li@nxp.com,
-	s.hauer@pengutronix.de, kernel@pengutronix.de, festevam@gmail.com,
-	linux-usb@vger.kernel.org, imx@lists.linux.dev,
-	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
-	jun.li@nxp.com
-Subject: Re: [PATCH v2 2/2] usb: dwc3: imx8mp: set needs_full_reinit as true
-Message-ID: <ayFXMmo7IB9R97iw@SMW015318>
-References: <20261215111009.3748103-1-xu.yang_2@oss.nxp.com>
- <20261215111009.3748103-3-xu.yang_2@oss.nxp.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215111009.3748103-3-xu.yang_2@oss.nxp.com>
-X-ClientProxiedBy: CPCP307CA0001.DNKP307.PROD.OUTLOOK.COM (2603:10a6:380::11)
- To MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=HohlRzXJ
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id E18691476;
+	Tue, 15 Dec 2026 07:05:37 -0800 (PST)
+Received: from e123648.arm.com (unknown [10.57.22.48])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 284693F632;
+	Tue, 15 Dec 2026 07:05:38 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797347140; bh=xHmt3my7RCkqUpX4bQQZr8fT+6oqKLKrQTLyEaOzBX8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=HohlRzXJ7KIzzHSK2tTfiLBdh1DvBkidDjnh9n7KpQrBvnzc+96Fc0oiLoTCfOu9D
+	 E+ITsqJI62OFqfXS7UTPxoHmRDu9BwNj4fg+HJdLRuMcECjM+zyLtuLr3OevhiJb+1
+	 5IHL6gCS7HQQqsk+yJSRUy28m/SStqxX3XO+6lkM=
+From: Lukasz Luba <lukasz.luba@arm.com>
+To: rafael@kernel.org,
+	mingo@redhat.com,
+	peterz@infradead.org,
+	juri.lelli@redhat.com,
+	vincent.guittot@linaro.org
+Cc: dietmar.eggemann@arm.com,
+	rostedt@goodmis.org,
+	bsegall@google.com,
+	mgorman@suse.de,
+	vschneid@redhat.com,
+	kprateek.nayak@amd.com,
+	linux-pm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH 1/2] sched/fair: Use one EM table per performance domain in EAS
+Date: Tue, 15 Dec 2026 15:05:28 +0000
+Message-Id: <20261215150529.304774-2-lukasz.luba@arm.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261215150529.304774-1-lukasz.luba@arm.com>
+References: <20261215150529.304774-1-lukasz.luba@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,95 +72,184 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|DU2PR04MB8647:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 5d7e26b8-3231-4e51-8547-6439a10b7853
-request-id: e40745e9-1628-420e-b374-08df5abcdb6d
-X-MS-Office365-Filtering-Correlation-Id: e40745e9-1628-420e-b374-08df5abcdb6d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|23010399003|366016|19092799006|376014|18002099003|22082099003|10067099003|261028144727099003|261026121527099003|261026140227099003|261102123227099003|261021121427099003|261022105027099003|261009223027099003|11063799006|4143699003|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	s/kng6ulKzS3m4V0LvUNQOxE//gf0Vp+79WYJZYAaLSVFMt4E3+CrMOA1J3zQNcPfGByCwFzx9nh4XwJGcbV+86+7sF5+ypkFuZTg8z5cPSN0PlqfqKehb8sHIJNf5Fi4ZvlZuf6P80a57pNvtMRQNX69zp3mJIFonAeqWYHE68nTyIlpoftzrkk/ba76JBqC3yJuUL/1XN/VKmcOnIss3ja0usFC4riKRF08k59PBAPibp8rsOQ32Nfk8gRE/JMNacm2kUYtO8NWE9/V/QuO3vurlICZl6uJtNP1gj4zCUm9DT4noeskaLLArsYMxWCAn3Ea/BiBFmqE1LcWrKTxqzy0T9PhZGhsR19wNo0TWBAUkuNVheqJRQ81iH8h/aa8tU0eC3dUMkRR6J+pHZJgbZ3iLhgjsGM/RXdWKIu4XRsQ+REoZ/VqUgBueAYKuKVzXepaPVJQeeIng2Z3mTCR+/whAUhqgiHCn8SFPSe32FcUJWqsalUwW+aKfbc6E7Io5PRpkCLS5X9/ATgh5wCV68x1wrxTISkwX+3JWZweV2BmEm5hkf+ReYeMgporqW9+eCXSLADqfoohnLREqr+uUdHci19Tget5XNAwU0A4Jtw82yPGm9EH5GDyVzIbAvnekLcSrizuko9sNFl9hYDSJidb38oDvSDHZ9sCJvOIHQ=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(366016)(19092799006)(376014)(18002099003)(22082099003)(10067099003)(261028144727099003)(261026121527099003)(261026140227099003)(261102123227099003)(261021121427099003)(261022105027099003)(261009223027099003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?NyGNpR9DrBBNIEjyjQH1S845cjlmmtU69XJ3yCFlUrvLSCVL6Y+VLFg5SosG?=
- =?us-ascii?Q?RLM7xm+g3uQXZBOCryNzjEblO/HdQckKJTGmxUHM1KzqE0BxwV8D1BGG+djP?=
- =?us-ascii?Q?oV4nSW4DsqWkaFwNmDLwfY7rAgTb5Xhnr5a9C29xbtEYMEAy+gh0XA0tPz9I?=
- =?us-ascii?Q?7VA7EajwAJ+xfDbfydpuqyp6iCGi7SOerwDDpw5l2orzr/Crp32OZPqrFg5R?=
- =?us-ascii?Q?HKuuSk/CIOjnwWT9CvFkUWSnS0JeZ22sdSKeWnKQZ8Hs4U0NgvPdXHYb/Ubm?=
- =?us-ascii?Q?SWmytSDg0F7ntJtbhv6K6a7UJMft7t7yfSh26q3sKrg/UuyOWZg0gohqbsJ8?=
- =?us-ascii?Q?f/axhxXFePffm3b6bpiXOcqW4Zno7UqATzRy3yafSi53gwKYTgrL+Vf+AEv+?=
- =?us-ascii?Q?2DMu7aCUNoJy0xHtHL8NX0r4DJgMTcRJxFxqvKQYTdj3e8SnTA1tar7zY+n8?=
- =?us-ascii?Q?BckIfM2yHCZ7uxOFo+/G34YWa7jF4fhIdnMY2Bl1N/ASVOBUmWOaKLl0xcNh?=
- =?us-ascii?Q?k84t6Q9iMtovumpIAKniln4vXW0cHRHSNgcvZF4eMF05E+MfnagJY/WDv7QS?=
- =?us-ascii?Q?Ezj8BtXx7nUao+7gqSoH8vdKhXUkzZ4jO2szgfqAmwJnfPYpxC4dXw0Yw8hN?=
- =?us-ascii?Q?PSjpYhWGQqAJV72ShUeUM803QUNRE2UVWD4ob+2XeXoMkHCXh71ZSOgDzuc8?=
- =?us-ascii?Q?YaGLLSEzKfxkIsRR69zEE5mJAyP1NXCve3r7OgPkFseEkEBWgvGwCfbOuTHW?=
- =?us-ascii?Q?Kv2x0njsWBO5ZTEeG2aoT4cqvEKm27QLikLeH6wr+DQs4kSP8VSO+oJ8KvNv?=
- =?us-ascii?Q?waTrvEPAcjQZ7usWyNuPw0/YEcA6aU66HZ8BrjCQWZfjEmss229Hxvny6kq5?=
- =?us-ascii?Q?425ScPhsajt2UjIjESLnmNdfRWL17sVWx203/JlfTmojdwFyacLw5jUH6jto?=
- =?us-ascii?Q?hrXJJ6h+IaeUVQ+u2RW3LoGZysEggOJ9rg/nK/3nwl4SciFIXymgPOTVmQNB?=
- =?us-ascii?Q?i3OfzKXhKomtO7aQ7ipfJ56BUU0TOp4bUiiONOLCnZQoaJ98xh8p3i4QCFCX?=
- =?us-ascii?Q?ZBMt62THx1q2U/xvb9//W26esU/kVGDzJEAZogSI1rT0xXdUrRCw4IqZGziN?=
- =?us-ascii?Q?wR05+gWWLYTFDQWZDg1pB1Wjk7bzymdRTLHByCVI6UnO0MTHs6HlojQn8XYL?=
- =?us-ascii?Q?lpeCMumyhbSXOEaDRMQKJH87jJD4O6IVpwZweX5+VjeiRU5+KLrpY9y1bHh/?=
- =?us-ascii?Q?C6nQMJxq9h7CZk1LUAIBPIfC7prq2W8tJvBKAXzKShBU6qZUurRUjfKgpprn?=
- =?us-ascii?Q?9UJVx1IRaM55PkR2L7wmtIHxGb5t5n1DiYPl8wSRoxNET3rvncGit73Ivab1?=
- =?us-ascii?Q?DPqqFD+PGdpfduOyLLXH5PNSjz+y5mCoyogjttdA2dLjp7Qc28tjUGp8mN04?=
- =?us-ascii?Q?4Ea5pWXg87LcHzgtLegHecQgf6VBIE5h1vI9Tp+Ehfer/mhooNqWWkzxGc1g?=
- =?us-ascii?Q?gjvmxqroL8FHjXcQvjJjiUDaJfXYmrbZphtn5Qsuv7glgEdrjjhQ7TsP8kOc?=
- =?us-ascii?Q?3Q49pqQH6ZwmRi/rQj6Y4PDio7BGzba7Pi3SbrdSbuXQ7TE5kwRTr+m+rCU6?=
- =?us-ascii?Q?JSSttwZ9VR+c9AcnNrBlDcslB8tWI0Vbj0DRMavJyRBUctOaI/88cBqy/Jmt?=
- =?us-ascii?Q?eQKPkwKJ5d1toa7WvrbSnaw955J4MX/tAVCb3N2McjIb2LkDoQ9WeMVdU/in?=
- =?us-ascii?Q?mn88FCQqKEwmamfaRFKiIubtlvrTK8kSx/dBdpHmEP91fg4BuFvt?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: e40745e9-1628-420e-b374-08df5abcdb6d
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 15:05:29.3914
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Q/2b6al1AydvDXNCTdmCes5PILnN1Nh6VqVk5abAbyvJRfBUaEDnrcb64/lRFRU8nB6oxlL3MihKXm9umFJe7KjqEuG0QgUcl6qIK8W1wXlQBWUYgU7re5uj1qr792ob
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DU2PR04MB8647
+Content-Transfer-Encoding: 8bit
 
-On Tue, Dec 15, 2026 at 07:10:09PM +0800, Xu Yang wrote:
-> From: Xu Yang <xu.yang_2@nxp.com>
->
-> On i.MX8MP Soc, the USB3 Controller power will not be maintained in system
-> suspened state. Setting dwc3->needs_full_reinit as true to indicate the
-> controller should be re-initialized after system PM operations.
->
-> Signed-off-by: Xu Yang <xu.yang_2@nxp.com>
->
-> ---
+Energy Aware Scheduling (EAS) estimates the energy cost of placing a
+waking task on a CPU by comparing the energy of the performance domain
+(PD) with and without the task.
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+Each call to em_cpu_energy() looks up the Energy Model (EM) table
+independently. RCU keeps the table alive, but a concurrent EM update
+can replace it between the baseline and candidate estimates.
 
-> Changes in v2:
->  - rebase to latest usb-testing branch
-> ---
->  drivers/usb/dwc3/dwc3-imx8mp.c | 1 +
->  1 file changed, 1 insertion(+)
->
-> diff --git a/drivers/usb/dwc3/dwc3-imx8mp.c b/drivers/usb/dwc3/dwc3-imx8mp.c
-> index ad1d6442bbf9..2eb919935759 100644
-> --- a/drivers/usb/dwc3/dwc3-imx8mp.c
-> +++ b/drivers/usb/dwc3/dwc3-imx8mp.c
-> @@ -267,6 +267,7 @@ static int dwc3_imx8mp_probe(struct platform_device *pdev)
->  	}
->
->  	dwc3->glue_ops = &dwc3_imx_glue_ops;
-> +	dwc3->needs_full_reinit = true;
->
->  	if (dwc3->dr_mode == USB_DR_MODE_HOST)
->  		pm_runtime_dont_use_autosuspend(dwc3->dev);
-> --
-> 2.34.1
->
->
+If the update lowers the cost of a performance state, the estimated
+energy with the task can fall below the baseline without the task.
+find_energy_efficient_cpu() interprets this as a change in CPU
+utilization and stops evaluating candidates.
+
+Use em_perf_state_from_pd_all() in find_energy_efficient_cpu() to
+look up the EM table once per PD. Pass the same table through
+compute_energy() to em_cpu_energy() for the baseline and all candidate
+placements in that PD. The existing RCU read-side critical section in
+the wakeup path keeps the table valid throughout the comparison.
+
+Fixes: 977230d5d503 ("PM: EM: Introduce em_dev_update_perf_domain() for EM updates")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Lukasz Luba <lukasz.luba@arm.com>
+---
+ include/linux/energy_model.h | 43 +++++++++++++++++++++++++++++++-----
+ kernel/sched/fair.c          | 20 +++++++++++------
+ 2 files changed, 50 insertions(+), 13 deletions(-)
+
+diff --git a/include/linux/energy_model.h b/include/linux/energy_model.h
+index c909a8ba22e8..e7117b617dac 100644
+--- a/include/linux/energy_model.h
++++ b/include/linux/energy_model.h
+@@ -224,10 +224,38 @@ em_pd_get_efficient_state(struct em_perf_state *table,
+ 	return max_ps;
+ }
+ 
++/**
++ * em_perf_state_from_pd_all() - Get the performance states of a PD
++ * @pd: Performance domain for which the states are requested
++ *
++ * Similar to em_perf_state_from_pd(), but accepts any RCU read-side
++ * critical section. An explicit rcu_read_lock() is not required when
++ * preemption or interrupts are already disabled, as in the scheduler
++ * wakeup path.
++ * This function must be used only for CPU devices. There is no validation.
++ * It is called from the scheduler code quite frequently.
++ *
++ * The caller must remain in the RCU read-side critical section for
++ * the entire duration of the performance states table access.
++ *
++ * Return: A pointer to the array of performance states of @pd.
++ */
++static inline struct em_perf_state *
++em_perf_state_from_pd_all(struct em_perf_domain *pd)
++{
++	struct em_perf_table *table;
++
++	lockdep_assert(rcu_read_lock_any_held());
++
++	table = rcu_dereference_all(pd->em_table);
++	return table->state;
++}
++
+ /**
+  * em_cpu_energy() - Estimates the energy consumed by the CPUs of a
+  *		performance domain
+  * @pd		: performance domain for which energy has to be estimated
++ * @table	: pointer to the performance states table
+  * @max_util	: highest utilization among CPUs of the domain
+  * @sum_util	: sum of the utilization of all CPUs in the domain
+  * @allowed_cpu_cap	: maximum allowed CPU capacity for the @pd, which
+@@ -241,15 +269,13 @@ em_pd_get_efficient_state(struct em_perf_state *table,
+  * a capacity state satisfying the max utilization of the domain.
+  */
+ static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
++				struct em_perf_state *table,
+ 				unsigned long max_util, unsigned long sum_util,
+ 				unsigned long allowed_cpu_cap)
+ {
+-	struct em_perf_table *em_table;
+ 	struct em_perf_state *ps;
+ 	int i;
+ 
+-	lockdep_assert(rcu_read_lock_any_held());
+-
+ 	if (!sum_util)
+ 		return 0;
+ 
+@@ -267,9 +293,8 @@ static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
+ 	 * Find the lowest performance state of the Energy Model above the
+ 	 * requested performance.
+ 	 */
+-	em_table = rcu_dereference_all(pd->em_table);
+-	i = em_pd_get_efficient_state(em_table->state, pd, max_util);
+-	ps = &em_table->state[i];
++	i = em_pd_get_efficient_state(table, pd, max_util);
++	ps = &table[i];
+ 
+ 	/*
+ 	 * The performance (capacity) of a CPU in the domain at the performance
+@@ -375,7 +400,13 @@ static inline struct em_perf_domain *em_pd_get(struct device *dev)
+ {
+ 	return NULL;
+ }
++static inline struct em_perf_state *
++em_perf_state_from_pd_all(struct em_perf_domain *pd)
++{
++	return NULL;
++}
+ static inline unsigned long em_cpu_energy(struct em_perf_domain *pd,
++			struct em_perf_state *table,
+ 			unsigned long max_util, unsigned long sum_util,
+ 			unsigned long allowed_cpu_cap)
+ {
+diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
+index ea90e0c3d0ce..40e0629e9075 100644
+--- a/kernel/sched/fair.c
++++ b/kernel/sched/fair.c
+@@ -9755,7 +9755,8 @@ eenv_pd_max_util(struct energy_env *eenv, struct cpumask *pd_cpus,
+  */
+ static inline unsigned long
+ compute_energy(struct energy_env *eenv, struct perf_domain *pd,
+-	       struct cpumask *pd_cpus, struct task_struct *p, int dst_cpu)
++	       struct em_perf_state *table, struct cpumask *pd_cpus,
++	       struct task_struct *p, int dst_cpu)
+ {
+ 	unsigned long max_util = eenv_pd_max_util(eenv, pd_cpus, p, dst_cpu);
+ 	unsigned long busy_time = eenv->pd_busy_time;
+@@ -9764,7 +9765,8 @@ compute_energy(struct energy_env *eenv, struct perf_domain *pd,
+ 	if (dst_cpu >= 0)
+ 		busy_time = min(eenv->pd_cap, busy_time + eenv->task_busy_time);
+ 
+-	energy = em_cpu_energy(pd->em_pd, max_util, busy_time, eenv->cpu_cap);
++	energy = em_cpu_energy(pd->em_pd, table, max_util, busy_time,
++			       eenv->cpu_cap);
+ 
+ 	trace_sched_compute_energy_tp(p, dst_cpu, energy, max_util, busy_time);
+ 
+@@ -9853,6 +9855,7 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
+ 		long prev_spare_cap = -1, max_spare_cap = -1;
+ 		unsigned long rq_util_min, rq_util_max;
+ 		unsigned long cur_delta, base_energy;
++		struct em_perf_state *em_table;
+ 		int max_spare_cap_cpu = -1;
+ 		int fits, max_fits = -1;
+ 
+@@ -9929,13 +9932,16 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
+ 			continue;
+ 
+ 		eenv_pd_busy_time(&eenv, cpus, p);
++
++		/* Get snapshot of EM table data for computing energy */
++		em_table = em_perf_state_from_pd_all(pd->em_pd);
+ 		/* Compute the 'base' energy of the pd, without @p */
+-		base_energy = compute_energy(&eenv, pd, cpus, p, -1);
++		base_energy = compute_energy(&eenv, pd, em_table, cpus, p, -1);
+ 
+ 		/* Evaluate the energy impact of using prev_cpu. */
+ 		if (prev_spare_cap > -1) {
+-			prev_delta = compute_energy(&eenv, pd, cpus, p,
+-						    prev_cpu);
++			prev_delta = compute_energy(&eenv, pd, em_table, cpus,
++						    p, prev_cpu);
+ 			/* CPU utilization has changed */
+ 			if (prev_delta < base_energy)
+ 				return target;
+@@ -9958,8 +9964,8 @@ static int find_energy_efficient_cpu(struct task_struct *p, int prev_cpu)
+ 			    (cpu_actual_cap <= best_actual_cap))
+ 				continue;
+ 
+-			cur_delta = compute_energy(&eenv, pd, cpus, p,
+-						   max_spare_cap_cpu);
++			cur_delta = compute_energy(&eenv, pd, em_table, cpus,
++						   p, max_spare_cap_cpu);
+ 			/* CPU utilization has changed */
+ 			if (cur_delta < base_energy)
+ 				return target;
+-- 
+2.34.1
+
