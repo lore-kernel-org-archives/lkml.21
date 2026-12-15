@@ -1,66 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=67.231.153.30
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797305031;
-	b=PALjxf89GnaRNrUXxYC9qVPoTCwRFy56KijOSIJj/GVnv+B7R23I+ok8NKVfj+HA3iBQ
-	 4gPwx4EbIgDOqr7keJfJukIR5I4XC/d+ftC2/MEQwbQhD+iYnxzbpwDhvroBhOxXg6Fxt
-	 aJoSk8fYCcHBLjXuub+KZYyqvwz0mh0UxnCW3iNiRUZTpmIqFgywTK620Y47dJzg4ep3d
-	 zI8rCG9AQwm8nH6fLHq6+K99o69QLx4vwLbdUcDOmDlsazxE6pBmGl6Egg7db2smc3VMg
-	 EwPvL+muTyK4jmgDE8hNwhKQos0CxQlI7q2HQk9HJ0xFl6zAWHdvpO1Tp9AhaENAK7w==
+	t=1797305042;
+	b=D8H/W2NNF7bo81FEJxi+9D+Cz/0Fw8NAn4T23J/mxqN8jhhZJ9wKMVli6YnIedpnyK3p
+	 Zlrl221xxwfc5zk1lNbcBwApB9Lgbkbu1EG1hYtF4WV3sxX4pnr+fUK0Lgfrg9ZpyMMU2
+	 jcoyhvjPm0OH3HZZt5RObJ9r6TTdwtOs9eNiNWIqOcnL+4jtn/VKW8ZhDg52XNRfxmhTx
+	 TTl9LarmB9fLvDpKOvqOoOVyZvvjiwbm0lIbFowfEWemMQsjpvsrIRZ8swIJj/xD997gn
+	 MavSvB3vdpf0A1TyYYEWZM/iZWYoo5oxHY50PoK/C4/C8Yj20EtTsICIez9hoBjArnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797305031;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:X-Originating-IP:
-	 X-Proofpoint-Spam-Details-Enc:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version;
-	bh=2iibVijseR+7uQ3smoKtp2N3vZ1YsAGPpZ3Rsm3KKXs=;
-	b=OpTb9XGSS1JQLdFAyjAQg9Z6LRNKVwPGgXK8aNOdHHqLY1DUbMImXz+OBVYDktmYHahX
-	 x3KgoJj9l4O3bybpCvRQPFbv2LGknjWFOMuhtGpkgPOzJKdLHEq6ThhT5TYMpdZ2jVhXA
-	 RREOuqB5qIFGASPHwjHnalYwcjKhHB2AyzeSwMKvHMjJ4UosXx8GIcFuLsr5efESkcB3G
-	 jHC5RykHmIY/0jfUSFpVu2xxI0F/g/gkxFEnT8NHw+BRKtdbnm6lYPTJbHBnLvBcsqVo6
-	 hs+e4+9GAs3kcui3/WJhJ3RoljBO9dAUJUaZD1SeqgcWMcM4eJISpn3oJgH+USGG3SA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797305042;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=yux4m3eWJBtPHdfRC8XLy9obyokKY5Ylm2cdBrWLZNk=;
+	b=on0TUEKl5g5Lk5TuCCXU0S/eO/0D2XZfBb2xH1GjMJEyATrpdKMWNscDvBl/guFJgnQ8
+	 1MCGzgIywjiYek/lH6lR0is8UmqyOJnaWUwZDn19iYY7TC9vGEHG2XQF0dxo7rtonV/ce
+	 m4EmadagFU4c/9kTZqJZ1B9JkU+JGXgEhzzJiHN3+AWNHGEaUSvVc8gcJrO6qvlO/+Dbd
+	 ML84v0vI/jU+x/GOwSkwGmR7nemA5MmS9eALLQh+YVmR1FMggcuisolxxDFSmHzpdtq0X
+	 3yA0PHn9b36T00kgeJzG2MI9uvLJWNpfNI27JufHecbx2EURA54y1o2vo9W2P2+QFDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=meta.com;
-	spf=pass smtp.mailfrom=meta.com;
-	dkim=pass header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=nZEtd0f2;
-	arc=none smtp.remote-ip=67.231.153.30
-Received: from mx0b-00082601.pphosted.com (mx0b-00082601.pphosted.com [67.231.153.30])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KfcvU53z;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02A1B606A31F;
-	Tue, 15 Dec 2026 03:23:50 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02A1B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=meta.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=meta.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B38FE606A31D;
+	Tue, 15 Dec 2026 03:24:02 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=meta.com header.i=@meta.com header.a=rsa-sha256 header.s=pps82601-s2048-2026-q3 header.b=nZEtd0f2
-Received: from pps.filterd (m0528004.ppops.net [127.0.0.1])
-	by mx0a-00082601.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF3Ihkf1461333;
-	Mon, 14 Dec 2026 19:21:27 -0800
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=meta.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=
-	pps82601-s2048-2026-q3; bh=2iibVijseR+7uQ3smoKtp2N3vZ1YsAGPpZ3Rs
-	m3KKXs=; b=nZEtd0f2z7aMNNz/MYDoAL4CLu1/RHwEu91jvqMIt73mBaLXgTL+n
-	CqbNQ0wrDUQ9h/UiKE0sFxpWskKuZhBZDAFBJKmzlJK4HikrGcIzKrBuXECtIGfa
-	ubZZDiaQFnGEFXgkmiXa4MBOdaD7lMN5pvnNyVbdB5PsPFn8gC+APltq+OoiGktv
-	QAV9YSL6M2Yb5PyMGrpQhKqXe4ql3i9oI+w9HbN2h77zfN1PJwU+XAbkMBx/gtkj
-	t3bAFp4WJ1WYpNPWNz0PEHT3WTwQM7P4+XhAfdofEtpLPFPcPx0Rlq/N8TIhRDR3
-	+6c+5tXV/5Q7EKGMTiReiBKglxGBqtS2Q==
-Received: from maileast.thefacebook.com ([163.114.135.16])
-	by mx0a-00082601.pphosted.com (PPS) with ESMTPS id 4jhrshttfd-2
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES128-GCM-SHA256 bits=128 verify=NOT);
-	Mon, 14 Dec 2026 19:21:27 -0800 (PST)
-Received: from localhost (2620:10d:c0a8:1b::30) by mail.thefacebook.com
- (2620:10d:c0a9:6f::237c) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256) id 15.2.2562.57; Tue, 15 Dec
- 2026 03:21:26 +0000
-From: Bobby Eshleman <bobbyeshleman@meta.com>
-Date: Mon, 14 Dec 2026 19:21:01 -0800
-Subject: [PATCH net-next v9 7/7] selftests/vsock: test the netns assign
- privilege checks
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KfcvU53z
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C5BB11F01564;
+	Tue, 15 Dec 2026 03:24:01 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797305042;
+	bh=yux4m3eWJBtPHdfRC8XLy9obyokKY5Ylm2cdBrWLZNk=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=KfcvU53zKaTFeRXKYkDt2/Cb6jWQ5ZUseeJI/tPdB7YsLYp5jYbEGQV7OyjcT7GOS
+	 vG01s0pGqE4zWhVms+9rY1ucCabIdLwQ6sN4biBoTn3gXOk8yhJSZaD0NEn29gVAK/
+	 pa/3cd+mAzD089GHBvl4z6Gb6K42sqhXOrTUkRn27+Jv+vtOkg01FXDb93kk0NndV5
+	 pUpQKAJqP7wrkzKe3uPFLEPhgCDBXZSJEolC9Xz7xq1ON/pX/3hWjdL98tp9OEiKKc
+	 Cw4OJeiuEg98gGC8hoicEAyGkOF6Yy9uoyHtU3Id7C1snAZEY03ogLHeaUJTO+Y8Ez
+	 60LtYsljEpMqA==
+Subject: Re: [PATCH net] net: usb: lan78xx: Avoid error message when device is
+ forcefully disconnected
+From: netdev-bot+sashiko@kernel.org
+To: Tristram.Ha@microchip.com
+Cc: Thangaraj.S@microchip.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ o.rempel@pengutronix.de, duoming@zju.edu.cn, UNGLinuxDriver@microchip.com,
+ netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Date: Tue, 15 Dec 2026 03:24:01 +0000
+Message-ID: <179730504125.3136.7536265201597156516@kernel.org>
+In-Reply-To: <20261211025108.12798-1-Tristram.Ha@microchip.com>
+References: <20261211025108.12798-1-Tristram.Ha@microchip.com>
+X-sashiko-severity: High
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,220 +64,186 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-ID: <20261214-vsock-guest-ns-v9-7-6b4dce2b822a@meta.com>
-References: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
-In-Reply-To: <20261214-vsock-guest-ns-v9-0-6b4dce2b822a@meta.com>
-To: Stefano Garzarella <sgarzare@redhat.com>,
-        "David S. Miller"
-	<davem@davemloft.net>,
-        Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
-	<pabeni@redhat.com>,
-        Simon Horman <horms@kernel.org>, Jonathan Corbet
-	<corbet@lwn.net>,
-        Shuah Khan <skhan@linuxfoundation.org>,
-        Stefan Hajnoczi
-	<stefanha@redhat.com>,
-        "Michael S. Tsirkin" <mst@redhat.com>,
-        Jason Wang
-	<jasowangio@gmail.com>,
-        Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
-        =?utf-8?q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
-        Shuah Khan
-	<shuah@kernel.org>, Randy Dunlap <rdunlap@infradead.org>,
-        Donald Hunter
-	<donald.hunter@gmail.com>,
-        Eric Dumazet <edumazet@kernel.org>,
-        George Zhang
-	<georgezhang@vmware.com>, Andy King <acking@vmware.com>,
-        Dmitry Torokhov
-	<dtor@vmware.com>,
-        Willem de Bruijn <willemb@google.com>,
-        Eric Dumazet
-	<edumazet@kernel.org>
-CC: <virtualization@lists.linux.dev>, <netdev@vger.kernel.org>,
-        <linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-        <kvm@vger.kernel.org>, <linux-kselftest@vger.kernel.org>,
-        <sargun@sargun.me>, <jlinbox@meta.com>,
-        Bobby Eshleman <bobbyeshleman@gmail.com>,
-        Bobby Eshleman
-	<bobbyeshleman@meta.com>
-X-Mailer: b4 0.14.3
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX52yGF+ytM1cU
- K2rNHmWBfZipVYP3WRRIOYtAQugeeQL+TwPT5LaNOFGyOgLhhn0ZorZXURL44vlfISdpUTKfcHQ
- PeRl0x8FPNukc2kwKcOc18fGUhVhJR+TmyclNtC2xL8w/I5jD+ouaPAV4Ab42TN3V8NUgWkxlrS
- YMhVNjXsLxt6GLUejor3ncLl3gELDc/z4CVyX1yYGNfC+g6TlvJ+wO4Hi2N1KYirF/HuSS0U5lw
- vHhKax5T/6VahS52R/l7ZgJtuV+K7rCZ44Jj9P3KjLZlwr4XmPi+bp2pzgc4Hi37EURA8e5GhTt
- IUmcNE1FqhGz6D29PlwCZOENtSmvKdolXOd751VryuJIPH6TDlr155dWEhP4ob8VKPu5gH7D/7P
- 4GSz96aLEqI0M+nDYr9CxMunY4NNzTjBfDTJpDfLBveshx+j+WtqSAVZwNbu4JdaSsMyca3Dkby
- hNGGPpD49fPl267eVBA==
-X-Authority-Analysis: v=2.4 cv=OesNnRTY c=1 sm=1 tr=0 ts=6b20b237 cx=c_pps
- a=MfjaFnPeirRr97d5FC5oHw==:117 a=MfjaFnPeirRr97d5FC5oHw==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=7x6HtfJdh03M6CCDgxCd:22 a=GbPsI2Ihf5RTnMjR_gZv:22 a=VabnemYjAAAA:8
- a=xFiaXek5eyy1MN0Ju3QA:9 a=QEXdDO2ut3YA:10 a=gKebqoRLp9LExxC7YDUY:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDAxMiBTYWx0ZWRfX8r3/doIPWNfy
- jS4YP3Od3fGpPoZVSuJeGUzPRSM4qtGmuR5LWiXdCHBw2tvToJCa+3pnpK0GMPNZC3By/CyOvos
- XPhJESDBxswojZAQ30tRpTsJlL9+s4Q=
-X-Proofpoint-GUID: WBLWAAuOkj02MP80UvHiJwT_psMbr0MQ
-X-Proofpoint-ORIG-GUID: WBLWAAuOkj02MP80UvHiJwT_psMbr0MQ
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
 
-VSOCK_CMD_DEV_NETNS_SET refuses callers without CAP_NET_ADMIN in the
-init user namespace.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issue(s) to consider.
 
-Add two tests: one confirms that CAP_NET_ADMIN is required even by a
-privileged user and the other confirms that CAP_NET_ADMIN in an
-unprivileged user ns alone is insufficient.
+Critical: 0 · High: 1 (1) · Medium: 1 · Low: 0
 
-CONFIG_USER_NS is needed to test the CAP_NET_ADMIN + unprivileged user
-ns case.
+If you believe none of the issues are legitimate, please reply to each
+issue of Medium severity or higher and explain why the AI is wrong.
+If any of them are legitimate and you plan to respin, please let patchwork
+know by including "pw-bot: cr" as a separate line at the end of your reply
+(one such reply per series is enough).
 
-Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
----
-Changes in v9:
-- Match the netlink error in the privilege tests so an unshare or setpriv
-  failure cannot pass, and reset the device if an assign succeeds
-  (Sashiko)
+- [High] The fix does not do what its title says ("Avoid error message
+  when device is forcefully disconnected").
+- [Medium] lan78xx_disconnect() now sets EVENT_DEV_DISCONNECT before
+  unregister_netdev() every time it runs, whether or not the USB device…
 
-Changes in v6:
-- Require setpriv only for the two privilege tests, not every ns_guest_
-  test (Sashiko)
+Pre-existing issues:
+- [High] This problem wasn't introduced by this patch, but it can leak
+  uninitialized kernel stack or heap memory to unprivileged userspace…
 
-Changes in v4:
-- Require EPERM in the privilege tests, cli.py does print the errno, and
-  probe unshare -Urn so a setup failure skips (Sashiko)
+--
 
-Changes in v3:
-- Require setpriv only for the ns_guest_ tests, not the whole script
+net: usb: lan78xx: Avoid error message when device is forcefully disconnected
 
-Changes in v2:
-- Assert only that the command fails, not EPERM: ynl's cli.py does not
-  report the errno (Sashiko)
-- Use ynl cli.py for the assign
----
- tools/testing/selftests/vsock/config    |  1 +
- tools/testing/selftests/vsock/vmtest.sh | 60 ++++++++++++++++++++++++++++++++-
- 2 files changed, 60 insertions(+), 1 deletion(-)
+This patch moves timer_shutdown_sync() and set_bit(EVENT_DEV_DISCONNECT)
+in lan78xx_disconnect() so they run before unregister_netdev(). As a
+result, lan78xx_stop() runs during unregister with the disconnect flag
+already set, and lan78xx_read_reg() no longer prints warnings. The patch
+fixes the ordering change from commit 1e7417c188d0.
 
-diff --git a/tools/testing/selftests/vsock/config b/tools/testing/selftests/vsock/config
-index 5f0a4f17dfc9..4b31085558fa 100644
---- a/tools/testing/selftests/vsock/config
-+++ b/tools/testing/selftests/vsock/config
-@@ -109,3 +109,4 @@ CONFIG_FS_DAX=y
- CONFIG_MEMORY_HOTPLUG=y
- CONFIG_MEMORY_HOTREMOVE=y
- CONFIG_ZONE_DEVICE=y
-+CONFIG_USER_NS=y
-diff --git a/tools/testing/selftests/vsock/vmtest.sh b/tools/testing/selftests/vsock/vmtest.sh
-index bc5c84187648..29884932b26d 100755
---- a/tools/testing/selftests/vsock/vmtest.sh
-+++ b/tools/testing/selftests/vsock/vmtest.sh
-@@ -94,6 +94,8 @@ readonly TEST_NAMES=(
- 	ns_guest_assign_g2h_netns_host_connect_ok
- 	ns_guest_assign_g2h_netns_pins_ns_ok
- 	ns_guest_assign_g2h_netns_old_conn_send_fails
-+	ns_guest_assign_g2h_netns_no_cap_net_admin_fails
-+	ns_guest_assign_g2h_netns_unpriv_user_ns_fails
- )
- readonly TEST_DESCS=(
- 	# vm_server_host_client
-@@ -191,6 +193,12 @@ readonly TEST_DESCS=(
- 
- 	# ns_guest_assign_g2h_netns_old_conn_send_fails
- 	"Check connections made before the assign stop sending once they lose the device."
-+
-+	# ns_guest_assign_g2h_netns_no_cap_net_admin_fails
-+	"Check assigning the guest's vsock device to a namespace needs CAP_NET_ADMIN."
-+
-+	# ns_guest_assign_g2h_netns_unpriv_user_ns_fails
-+	"Check an unprivileged user cannot claim the guest's vsock device via a user ns."
- )
- 
- readonly USE_SHARED_VM=(
-@@ -204,6 +212,8 @@ readonly USE_SHARED_VM=(
- 	ns_guest_assign_g2h_netns_host_connect_ok
- 	ns_guest_assign_g2h_netns_pins_ns_ok
- 	ns_guest_assign_g2h_netns_old_conn_send_fails
-+	ns_guest_assign_g2h_netns_no_cap_net_admin_fails
-+	ns_guest_assign_g2h_netns_unpriv_user_ns_fails
- )
- readonly NS_MODES=("local" "global")
- 
-@@ -367,13 +377,22 @@ check_deps() {
- 
- check_ns_guest_deps() {
- 	local tname=$1
-+	local deps="unshare python3"
- 	local dep
- 
- 	if [[ ! "${tname}" =~ ^ns_guest_ ]]; then
- 		return 0
- 	fi
- 
--	for dep in unshare python3; do
-+	# test-specific guest dep checks
-+	case "${tname}" in
-+	ns_guest_assign_g2h_netns_no_cap_net_admin_fails | \
-+	ns_guest_assign_g2h_netns_unpriv_user_ns_fails)
-+		deps="${deps} setpriv"
-+		;;
-+	esac
-+
-+	for dep in ${deps}; do
- 		if [[ ! -x $(command -v "${dep}") ]]; then
- 			log_host "no ${dep} for test ${tname}"
- 			return 1
-@@ -1951,6 +1970,45 @@ test_ns_guest_assign_g2h_netns_pins_ns_ok() {
- 	return "${KSFT_PASS}"
- }
- 
-+check_assign_g2h_eperm() {
-+	local wrapper=$1
-+	local out
-+
-+	if out=$(vm_ssh "init_ns" -- "${wrapper}" python3 /root/ynl/cli.py \
-+		--no-schema --spec /root/ynl/vsock.yaml \
-+		--do dev-netns-set 2>&1); then
-+		log_host "assign unexpectedly succeeded under '${wrapper}'"
-+		vm_reset_g2h
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	if [[ "${out}" != *"Netlink error: Operation not permitted"* ]]; then
-+		log_host "no EPERM under '${wrapper}': [${out}]"
-+		return "${KSFT_FAIL}"
-+	fi
-+
-+	return "${KSFT_PASS}"
-+}
-+
-+test_ns_guest_assign_g2h_netns_no_cap_net_admin_fails() {
-+	check_assign_g2h_eperm "unshare -n setpriv --bounding-set=-net_admin"
-+}
-+
-+test_ns_guest_assign_g2h_netns_unpriv_user_ns_fails() {
-+	local unpriv_uid=65534
-+	local unpriv
-+
-+	unpriv="setpriv --reuid=${unpriv_uid} --regid=${unpriv_uid}"
-+	unpriv="${unpriv} --clear-groups"
-+
-+	if ! vm_ssh "init_ns" -- "${unpriv} unshare -Urn true"; then
-+		log_host "unprivileged user namespaces unavailable, skipping"
-+		return "${KSFT_SKIP}"
-+	fi
-+
-+	check_assign_g2h_eperm "${unpriv} unshare -Urn"
-+}
-+
- shared_vm_test() {
- 	local tname
- 
+> diff --git a/drivers/net/usb/lan78xx.c b/drivers/net/usb/lan78xx.c
+> index f7126d802b4bc..bcf417ff14013 100644
+> --- a/drivers/net/usb/lan78xx.c
+> +++ b/drivers/net/usb/lan78xx.c
+> @@ -4593,14 +4593,14 @@ static void lan78xx_disconnect(struct usb_interface *intf)
+>  
+>  	net = dev->net;
+>  
+> +	timer_shutdown_sync(&dev->stat_monitor);
+> +	set_bit(EVENT_DEV_DISCONNECT, &dev->flags);
+>  	unregister_netdev(net);
+
+[Severity: High]
+Does this actually remove the error message on a forced disconnect?
+
+With EVENT_DEV_DISCONNECT set, lan78xx_read_reg() and lan78xx_write_reg()
+return -ENODEV without printing. Their callers still log that error,
+though.
+
+On a physical unplug with the link up, the interrupt URB that would
+report link down is already dead. Phylink still thinks the link is up,
+so phylink_stop() calls mac_link_down() synchronously:
+
+lan78xx_disconnect()
+  unregister_netdev()
+    lan78xx_stop()
+      phylink_stop()
+        lan78xx_mac_link_down()
+          lan78xx_stop_tx_path()
+            lan78xx_stop_hw()
+              lan78xx_read_reg()   <- returns -ENODEV
+
+lan78xx_mac_link_down() then does this:
+
+	ret = lan78xx_stop_tx_path(dev);
+	if (ret < 0)
+		goto link_down_fail;
+	...
+link_down_fail:
+	netdev_err(dev->net, "Failed to set MAC down with error %pe\n",
+		   ERR_PTR(ret));
+
+That netdev_err() is not rate limited. Doesn't this swap the
+rate-limited warnings for a netdev_err() on every unplug?
+
+Could callers like lan78xx_mac_link_down() treat -ENODEV as expected
+after a disconnect? Another option is for the accessors to quiet only
+the disconnect-type errors (-ENODEV, -EPROTO, -ESHUTDOWN) instead of
+gating all I/O on the flag.
+
+[Severity: Medium]
+lan78xx_disconnect() also runs for soft unbinds, where the adapter stays
+attached and powered: rmmod, a sysfs unbind or a configuration change.
+Is the flag meant to be set in those cases too?
+
+lan78xx_driver doesn't set soft_unbind, so usb_unbind_interface() only
+disables the interface endpoints. Control transfers on ep0 still work:
+
+drivers/usb/core/driver.c:usb_unbind_interface() {
+    ...
+	if (!driver->soft_unbind || udev->state == USB_STATE_NOTATTACHED)
+		usb_disable_interface(udev, intf, false);
+
+	driver->disconnect(intf);
+    ...
+}
+
+Before this patch, lan78xx_stop()->phylink_stop() could still shut the
+hardware down on a soft unbind:
+
+- lan78xx_mac_link_down() stopped MAC TX/RX and the FCT FIFOs.
+- phy_stop()->phy_suspend() powered down the PHY using MDIO writes.
+
+Now the flag is set first, so every one of those register and MDIO
+accesses returns -ENODEV before touching the bus.
+
+After a normal rmmod, would the MAC and FIFOs stay enabled and the PHY
+stay powered, with the link still up toward the partner? An rmmod with
+the link up would also now print "Failed to set MAC down with error
+-ENODEV" from lan78xx_mac_link_down().
+
+Could the flag be set only when the device is really gone?
+rtl_set_unplug() in r8152 does this:
+
+	if (tp->udev->state == USB_STATE_NOTATTACHED)
+		rtl_set_inaccessible(tp);
+
+>  
+>  	rtnl_lock();
+>  	phylink_disconnect_phy(dev->phylink);
+>  	rtnl_unlock();
+>  
+> -	timer_shutdown_sync(&dev->stat_monitor);
+> -	set_bit(EVENT_DEV_DISCONNECT, &dev->flags);
+>  	cancel_delayed_work_sync(&dev->wq);
+>  
+>  	phylink_destroy(dev->phylink);
+
+[Severity: High]
+This issue was not introduced by this patch, but there is a related
+problem in the stats path. Can ethtool -S leak uninitialized kernel
+memory to userspace?
+
+lan78xx_read_stats() has no EVENT_DEV_DISCONNECT check, so its transfer
+can fail around the disconnect window this patch touches. It can also
+fail on any USB error, or because a misbehaving device sends a bad
+reply.
+
+In lan78xx_update_stats(), lan78xx_stats is an uninitialized stack
+variable. It is folded into curr_stat even when the read fails:
+
+drivers/net/usb/lan78xx.c:lan78xx_update_stats() {
+    ...
+	struct lan78xx_statstage lan78xx_stats;
+    ...
+	if (lan78xx_read_stats(dev, &lan78xx_stats) > 0)
+		lan78xx_check_stat_rollover(dev, &lan78xx_stats);
+
+	for (i = 0; i < (sizeof(lan78xx_stats) / (sizeof(u32))); i++)
+		data[i] = (u64)p[i] + ((u64)count[i] * ((u64)max[i] + 1));
+    ...
+}
+
+In lan78xx_read_stats(), the buffer comes from kmalloc_obj() and is not
+zeroed. It is copied in full for any non-negative return, including a
+short or zero-length transfer:
+
+drivers/net/usb/lan78xx.c:lan78xx_read_stats() {
+    ...
+	if (likely(ret >= 0)) {
+		src = (u32 *)stats;
+		dst = (u32 *)data;
+		for (i = 0; i < sizeof(*stats) / sizeof(u32); i++) {
+    ...
+}
+
+lan78xx_get_stats() then copies curr_stat into the ETHTOOL_GSTATS
+buffer, which does not need CAP_NET_ADMIN:
+
+	memcpy(data, &dev->stats.curr_stat, sizeof(dev->stats.curr_stat));
+
+For counters whose rollover_max is 0xFFFFFFFF, the low 32 bits of the
+reported value are the raw stack or heap word.
+
+Would it make sense to do the following?
+
+- Zero-initialize lan78xx_stats.
+- Skip the fold when the read fails.
+- Treat ret != sizeof(*stats) as an error in lan78xx_read_stats().
 
 -- 
-2.53.1-Meta
-
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211025108.12798-1-Tristram.Ha%40microchip.com
