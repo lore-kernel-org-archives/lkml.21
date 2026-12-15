@@ -1,49 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.235
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303606;
-	b=PLuaUy9uf8dzagLt7fDqVmvACt3btiv+DdiCR28YJgqtIyS8B1rcIparcEFnVpxJe8rw
-	 xyFfzgNFmA+d5MVN4UnMmYkp0sqiBbVv0jpQg9gybenVMdcp4DvH42w2+dMtu+jwuFARq
-	 S9jmeimxBaaVwt43s0nBuqTiB4xbmB2yENbbUw3OCv57fY7E5h8FAOlchntR5pvSc5Rv1
-	 bg5hzTKLNarqB8PPQ8N9T83I+1z069+hJfoXIBVOxj0e0SAGWDoPlOoXleBB12gFYwIfw
-	 diFDh3VxF81i7wboc674ObTB5KNRzGr5F0Jb8yDC6Xhhs8TGLzltgkvX+vZjXVG5DBA==
+	t=1797303668;
+	b=ZTaT8OelTkiOF7Meur1B4evoQrfCRQr1tBFK/kmurlFHMXR/Esh9N6czQzoAt14U3y9E
+	 uW++OfWap4RKwigQp3DigVZEvrw/m8xoYYGP0j1ftWNAZqEBIAKOLIJSOEkBDvphT2Zqz
+	 831QtDEqatDINQ4IWSrSCCksInPXrXWRws8VdOZZoiqx03XO4vxiiOAmEst/IxOoNdPYK
+	 G+V4Nt1II9EwF8RfsVy6dNgG4MRZi/d9VXEU3MKmgt0KF/+/YwLGi9J6lEbeP12UB0isx
+	 g/aZczmTFuxFnIKfsaM7CRxJc/3HMtlXCK8GHdtMmDCJ72DVRncGe0iAblqDMu0r+ow==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303606;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=8+r8SdFixeXUU00NEx5N+CFeAEUVlr4VViqZpJZloSM=;
-	b=w4DiyyazJSo12sy+R0uOBzNIxb10Oi0ujqmd3xLL6dZ54xNiOTIN7DeRpvaSRIs/6JA0
-	 DMH7XlEsrdqEG+0RBWXQRKPR0C/sLbc4M+RNCrbxOlhYfzKbrf4feqbmaekkaTurHFeQ4
-	 CcqTmLQi6j5PARAKttyOpt3IPoojfB7jyfwD0i1djdxBwz0STP2R6qFVWi4DH5sTgCmHY
-	 2x6V14T4rjx44NvcD0pL56Hwu4qGP+RXhtkdAVAfjRO4MWHqFOIMA4NvW5n8k00Wge+9Q
-	 yT4sgCqn/3krck6Ya2GOHllWJD4QwsNLOI1HP67N0JULsXu9D4ZRNgcfKrhBzxwd6ng==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303668;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=HePh8Ib5/T6f9m4S6heW9vGI6NMDBx+s56YS0Yw10FI=;
+	b=5gP0n/6DMD+pAGGcwsE5EB5F/kI2fN0aRBJHMCHAbTqugzakPYh9W1pP98IqtoChTBmj
+	 QjMZ/jX4kKTY5pGwWuOleLDhCMDdCahsRcpGApYultemUPWsje1MEXm+p7IeFNgGkfOFH
+	 ujY2+JUzlBGtlDFcv0S/FOShtCFBVKYePTZrFTUe6TDmv23RQG9x7d1h7uWXeHQjbxE58
+	 NVpKcONnqA57QWQCwaewAMnP6m6tOt4MXf5sXe0LOgM61DlI/P3G7uEG1xzL1c+vH7fGv
+	 2ckK3VYjRAs8m9LHGyNSvPFA3GMfyXDbEIN2PsO0EPSBAte3qk69uwx/TgAtdvs0Kbg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j8hEYJXw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MNLHrg0k;
+	arc=none smtp.remote-ip=91.218.175.235
+Received: from mta0.migadu.com (out-235.mta0.migadu.com [91.218.175.235])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D171F606A31F;
-	Tue, 15 Dec 2026 03:00:06 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5066D606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 03:01:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5066D606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j8hEYJXw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6358D1F00936;
-	Tue, 15 Dec 2026 03:00:06 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797303606;
-	bh=8+r8SdFixeXUU00NEx5N+CFeAEUVlr4VViqZpJZloSM=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=j8hEYJXwCuVac8yUKL0u2pZwBnFR4POo/3PqzbmkHQVn1r4gNtnC1KGXWRbwM7SVD
-	 Cypvz5OgcgtY/ZHt7Ry2jGQFHDGTMNT56koExmwPw0F0l89eevDCHIVHwopB3MmkJN
-	 1MKZa+CoDhht/juimywInIuzYqsBnWhZSEx8InygE3RkdgXspUrPKNvz50VBDUXCCy
-	 w6eBzl2HmKQ6MEba17uF80BFchNeaUZ+AsM0rxkLR3EePAZAGwd67BkVjJJ6lVXhu0
-	 FwOKpTiHVUXIKUfs12NtZrAoFSutPvLUq/9Swr8csock5cjyVUb+W48zIs98C9bWf4
-	 hrKPP4/J2KzYA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59BB13805CDB;
-	Tue, 15 Dec 2026 03:00:06 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=MNLHrg0k
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=WR5/mfYv2Mjh9kQ8MfxGennqSn8vHZ8zbZwCKLb4foI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797303664; v=1; x=1797908464;
+ b=MNLHrg0koA8KmZEi3synatydHEIg8n5OGNtqd/f7lrYdue3ccuc6BSrALGbP/x5GJANxC4tK
+ +6qagNjkg1Rqa4oyj+HYz9Q3otjKe3FOTkW8VofZe3TLJIlDFEx4SK8dgkzQWBUZsYR37XMJgHJ
+ MCtBnm0cIW16ZU7sB0OI/D/8=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 98adb9f5047d0c37;
+	Tue, 15 Dec 2026 03:01:04 +0000
+X-Mizu-Trace-ID: 98adb9f5047d0c37
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <fb457f62-c8c9-40a5-83bf-ad315d67eafe@linux.dev>
+Date: Tue, 15 Dec 2026 11:00:51 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,47 +58,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [PATCH net-next] net: dsa: lan9645x: add port statistics
-From: patchwork-bot+netdevbpf@kernel.org
-Message-Id: 
- <179730360490.3819725.4145613117681542899.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 03:00:04 +0000
-References: <20261208-lan9645x-add-port-stats-v1-1-5986379a9777@microchip.com>
-In-Reply-To: 
- <20261208-lan9645x-add-port-stats-v1-1-5986379a9777@microchip.com>
-To: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard_=3Cjensemil=2Eschulzostergaard=40?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org,
-	=?utf-8?q?microchip=2Ecom=3E?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
-Cc: UNGLinuxDriver@microchip.com, andrew@lunn.ch, olteanv@gmail.com,
- davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
- linux-kernel@vger.kernel.org, netdev@vger.kernel.org
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH net v2 1/2] tcp: do not queue post-FIN segments in
+ tcp_rcv_state_process()
+To: Xuanqiang Luo <xuanqiang.luo@linux.dev>, netdev@vger.kernel.org
+Cc: Eric Dumazet <edumazet@kernel.org>, Neal Cardwell <ncardwell@google.com>,
+ Kuniyuki Iwashima <kuniyu@google.com>, "David S . Miller"
+ <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>,
+ Paolo Abeni <pabeni@redhat.com>, Willem de Bruijn <willemb@google.com>,
+ Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>,
+ linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org,
+ Xuanqiang Luo <luoxuanqiang@kylinos.cn>, Sashiko <sashiko-bot@kernel.org>,
+ stable@vger.kernel.org
+References: <20261214062028.1840087-1-xuanqiang.luo@linux.dev>
+From: Jiayuan Chen <jiayuan.chen@linux.dev>
+In-Reply-To: <20261214062028.1840087-1-xuanqiang.luo@linux.dev>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hello:
 
-This patch was applied to netdev/net-next.git (main)
-by Willem de Bruijn <willemb@google.com>:
 
-On Tue, 8 Dec 2026 15:21:17 +0100 you wrote:
-> Add support for the port counters. The chip counters are 32 bit wide,
-> so the driver keeps a 64 bit software copy of each counter, and a
-> delayed work reads the counters of all used ports every 3 seconds to
-> catch the wraps. The fastest wrapping counters are the octet counters,
-> which wrap in 13.7 seconds at 2.5 Gbps.
+On 12/14/26 2:20 PM, Xuanqiang Luo wrote:
+> From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 > 
-> The counters are reported through the standard ethtool MAC, PHY, MAC
-> control, pause and RMON statistics and through get_stats64. Counters
-> that have no standard place, such as the drop and per priority
-> counters, are reported through ethtool -S.
+> In TCP_CLOSE_WAIT, TCP_CLOSING, and TCP_LAST_ACK, a FIN has already been
+> received in order, so RCV_SHUTDOWN is set and tp->rcv_nxt has advanced
+> past it.
 > 
-> [...]
+> tcp_rcv_state_process() currently only ignores segments with
+> !before(seq, tp->rcv_nxt) in these states and falls through to the
+> TCP_FIN_WAIT1/TCP_FIN_WAIT2 check:
+> 
+>   after(end_seq - th->fin, tp->rcv_nxt)
+> 
+> An overlapping segment with seq < tp->rcv_nxt whose payload ends at
+> tp->rcv_nxt and carries FIN (e.g. seq == tp->rcv_nxt - 1, 1 byte of
+> payload and FIN, so end_seq == tp->rcv_nxt + 1) bypasses both checks.
+> tcp_data_queue() then treats it as a partial overlap, queues it after
+> the FIN on sk->sk_receive_queue, and advances tp->rcv_nxt.
+> 
+> Repeated segments keep queueing post-FIN skbs, leaving SIOCINQ/tcp_inq()
+> non-zero after EOF and causing __tcp_close() to see unread data and send
+> an RST (LINUX_MIB_TCPABORTONCLOSE).
+> 
+> Per RFC 9293 section 3.10.7.4, also ignore segments with
+> after(end_seq, tp->rcv_nxt) in these states. Pure retransmissions
+> (seq < tp->rcv_nxt and end_seq <= tp->rcv_nxt, such as retransmitted
+> FINs) continue to fall through to TCP_FIN_WAIT1/TCP_FIN_WAIT2, where
+> after(end_seq - th->fin, tp->rcv_nxt) is always false (given the
+> tcp_sequence() bounds), and reach tcp_data_queue() to trigger D-SACK and
+> an immediate ACK.
+> 
+> Note that overlapping segments carrying new payload past tp->rcv_nxt in
+> these three states previously fell through to the TCP_FIN_WAIT1/2 reset
+> path (LINUX_MIB_TCPABORTONDATA + RST), and are now ignored just like
+> seq >= tp->rcv_nxt segments.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Closes: https://lore.kernel.org/all/sashiko-outbox-233462@kernel.org/
+> Closes: https://sashiko.dev/#/bug/linux-ddef83cf-eb5a-48d6-b4ef-687a557a5260
+> Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
 
-Here is the summary with links:
-  - [net-next] net: dsa: lan9645x: add port statistics
-    https://git.kernel.org/netdev/net-next/c/7a02f53f22e1
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
+Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+> ---
+> Changes:
+> v2:
+>   - Keep the fallthrough to TCP_FIN_WAIT1/TCP_FIN_WAIT2 instead of
+>     duplicating tcp_data_queue(), and update the commit message
+>     accordingly. (Suggested by Jiayuan Chen.)
+> 
+> v1: https://lore.kernel.org/all/20261208085242.826100-1-xuanqiang.luo@linux.dev/
+> 
+> This issue was flagged by Sashiko as a pre-existing bug when reviewing
+> an earlier posting ("tcp: avoid a stack canary in tcp_rcv_established()"):
+> https://lore.kernel.org/netdev/20261124130631.1886963-6-xuanqiang.luo@linux.dev/
+> 
+> Reproduced on an unmodified kernel and verified fixed with the packetdrill
+> selftest in patch 2.
+> 
+>  net/ipv4/tcp_input.c | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/net/ipv4/tcp_input.c b/net/ipv4/tcp_input.c
+> index 61f42203dd29..deaab2efb6be 100644
+> --- a/net/ipv4/tcp_input.c
+> +++ b/net/ipv4/tcp_input.c
+> @@ -7485,7 +7485,11 @@ tcp_rcv_state_process(struct sock *sk, struct sk_buff *skb)
+>  	case TCP_CLOSE_WAIT:
+>  	case TCP_CLOSING:
+>  	case TCP_LAST_ACK:
+> -		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt)) {
+> +		/* A FIN has already been received; ignore segments at or
+> +		 * extending past tp->rcv_nxt.
+> +		 */
+> +		if (!before(TCP_SKB_CB(skb)->seq, tp->rcv_nxt) ||
+> +		    after(TCP_SKB_CB(skb)->end_seq, tp->rcv_nxt)) {
+>  			/* If a subflow has been reset, the packet should not
+>  			 * continue to be processed, drop the packet.
+>  			 */
+> 
+> base-commit: 3caa9b7e43fc622e8edefb207a69941472b46570
 
