@@ -1,56 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.75
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797314839;
-	b=LEEJ103fsR62i85IQlt5yikzJJVrt8W8/GPPQtDZIHZO3cftObF3M4Yx6iK3h4zrMWdH
-	 XFswfgHJxMqbGzZ+YrhycZzPjzwLgU1fB6rCXxQUMbvOSSlJaaX1xPS9WjbRd5HzOb/yt
-	 8+U7WtKmovLiGTrquYIRwT4WSgqFmUaXrzqZa9NG0M493l7Vd/GkPMnBdTDz1DawqT5Yv
-	 l2PgqJ0zM8bBT7inmLZv6j1nqRb2tPLhuSoUJDRmCesG9wsuxrgrMKvZVUkj3EH6HU63L
-	 YzfQWlmMDGwzZ/2Ws155ixFP5grC37MwPKUbpENHpEuaP04Q6beLGlNfN+Etss1U1EA==
+	t=1797314853;
+	b=CQ6MpzDG5ulaU8ngiUO0Uz08gtfuqRu1YDzHcTAbLDBCC1kaVR8zfON2IvBp5VzEE77i
+	 PWfxVbeDK7gjLp7Cpwgod5j3gSyE2/zUS91/Vq7CLyM25NSTJeKA03XdIfpeCuLD/TgN4
+	 mZF8wH8Dih+FeXrGKL1qcELlpUCQmeKD+YOV21NO6QOPQqssrnyxFPFzP3QvZ3ok0fZ0f
+	 I0Em4aSJ6NJ+wumMpr+anwt6f57Wm1SAJvZV6xg2ThJ4eIdS4ay3wPshjumxrnIVghneq
+	 q6eeZ8RPyk2arxDnKfJmplKQc9XR8Bwtc79G+S46DvwmcP68rBU0WWLpjU7eToG5qOg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797314839;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797314853;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer;
-	bh=fADrjd/Fpwi1c2kje6arXgvk0l4wMJY35c1C25xT0rE=;
-	b=u+7geVzS641NNpGk8HfMh/ZiszRYklnWCDi7RNMJZIrXYYftzJfWhO6pclD4hdAwY8IZ
-	 Cc5vAUv24PvAgXcu5uExSBU5G4VNcyTL56wf4wSLryObYLQjHxNppS3qEKjt14BMmsq3z
-	 q66PfjVjsTf8hIGsKHDC6wbag1kK6KNrcpxJqiemmE4/DVIat0uMri0gzrD1wX2MejmnH
-	 dQfTUUInajIPX6TEnvwZLMUPEyTfc2vKCPeJCnd0nLUcc0mgoE0Sbir7JpxZYzCOEuU6K
-	 0cVKEl5GVK2bX0PjRSLhFf1XP/HhO0SyqlQBCCjqBCCrgN8ZUP2HMiMO8Wza4YpojXQ==
+	bh=CZWCXlqELV51td2fTh1MSzV9M9wkUe2O5Js/MKHdHFE=;
+	b=b+4xIE9v7QXYXbQbaxdsZVueSRuUY3wLROoIYvMS+euqA29JWlHcBTJDebESyCjDemuo
+	 Rh6cLy7qquinrYWb2Tht0ZctBK7WnH+d48OJx4uHI+wD/oZ8tr8Vc16wYS1fW5Yo+mGwa
+	 KQljTmdUz2j67vP6OtmckaB+OFHXDSsHeyUOTeepFDE6wYII/oOff+PcUtBDrDnsbCaDz
+	 bagqYf62649xNWYoQ7KlA1Se7RY0MrZKcW2VooDejbzy6AffUSBIJ9N8e8z3E6Ovb3bXU
+	 pk//GPSj7hVROblRSHQ1gCfavJnBRBk1fe8EoPiwpb4dTxsSJ6QqONksfUJCsVbHS+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iJNPsNpC;
-	arc=none smtp.remote-ip=95.215.58.199
-Received: from mta1.migadu.com (out-199.mta1.migadu.com [95.215.58.199])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Vy6ip+lR;
+	arc=none smtp.remote-ip=91.218.175.75
+Received: from mta0.migadu.com (out-75.mta0.migadu.com [91.218.175.75])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49F5F606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:07:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 49F5F606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A517D606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:07:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A517D606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iJNPsNpC
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Vy6ip+lR
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=kGZij08Lvxztq7Z051Jf9Oo7UrFy6NyJwP7cQZBKPsc=;
+DKIM-Signature: a=rsa-sha256; bh=faud6qd1F99TW53m+Ad4eQFIrplhsTgp3XdA98lL9EM=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797314837; v=1; x=1797919637;
- b=iJNPsNpCskfYdhiccx/ov9Z9uAZgkOVLqNxEEmozFOwP5jrIT2CWk9qXV2LChEhU4VbmLhz1
- ityadEQeDLi9PUpLCECNVUSgXsgpVc47nVyKp+X/18B/T5NQJqiXrmrT7mKJNMUyYmN6S/jWFNj
- /Y5YnpWGSv975Totyucf/yLc=
+ t=1797314850; v=1; x=1797919650;
+ b=Vy6ip+lRdWn5957FfeNhzjJ3t+HUjXah6nmfMLqq3Unz9PUi7dDaVLArsRPkffPgbtQmS+0E
+ eMjf1dSFhVyk2B8AUY1b9gfxPJLbWZlc2vsJ0W314pd0feV46iKX059L/OvV0xO+MuXz0wv9YDO
+ +gH1bD9sKJbdBzYwNLJVix/8=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by mta10.migadu.com with ESMTPS id 3cb5adc56636e939;
-	Tue, 15 Dec 2026 06:07:17 +0000
-X-Mizu-Trace-ID: 3cb5adc56636e939
+Received: by mta10.migadu.com with ESMTPS id 77dccc3e1341abb6;
+	Tue, 15 Dec 2026 06:07:30 +0000
+X-Mizu-Trace-ID: 77dccc3e1341abb6
 X-Migadu-Flow: FLOW_OUT
 From: Hangbin Liu <hangbin.liu@linux.dev>
-Date: Tue, 15 Dec 2026 14:06:39 +0800
-Subject: [PATCH net-next 1/3] bonding: use curr_active_slave for ignore
- updelay if available
+Date: Tue, 15 Dec 2026 14:06:40 +0800
+Subject: [PATCH net-next 2/3] selftests: bonding: test recovery updelay for
+ all bonding modes
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,7 +62,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-bond_balance_rr-v1-1-9a19f8aedac3@kylinos.cn>
+Message-Id: <20261215-bond_balance_rr-v1-2-9a19f8aedac3@kylinos.cn>
 References: <20261215-bond_balance_rr-v1-0-9a19f8aedac3@kylinos.cn>
 In-Reply-To: <20261215-bond_balance_rr-v1-0-9a19f8aedac3@kylinos.cn>
 To: Jay Vosburgh <jv@jvosburgh.net>, Andrew Lunn <andrew+netdev@lunn.ch>, 
@@ -79,39 +79,114 @@ X-Mailer: b4 0.16.0
 
 From: Hangbin Liu <liuhangbin@kylinos.cn>
 
-Based on bonding.rst, 13.1, when a bonding interface has no active links,
-the driver will immediately reuse the first link that goes up, even if the
-updelay parameter has been specified (the updelay is ignored in this case).
+The updelay recovery tests only covered active-backup and balance-xor.
+bonding.rst 13.1 applies to every mode: when the bond has no active
+links, the first link that comes up must be reused immediately even
+if updelay is configured.
 
-For modes like balance-rr, broadcast that doesn't build or relay on
-usable_slaves, the checking in bond_miimon_inspect will be ignored and
-ignore_updelay will always be false.
+Merge mode-1-recovery-updelay.sh and mode-2-recovery-updelay.sh into
+a single recovery-updelay.sh that loops over all bonding modes (0-6)
+and the same set of updelay values.
 
-Fix this by using curr_active_slave for balance-rr and broadcast. The
-modes that relay on usable_slaves keep the same.
-
-Fixes: f8a65ab2f3ff ("bonding: fix link recovery in mode 2 when updelay is nonzero")
-Fixes: 45fc134bcfad ("bonding: do not set usable_slaves for broadcast mode")
 Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
 ---
- drivers/net/bonding/bond_main.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+ .../testing/selftests/drivers/net/bonding/Makefile |  3 +-
+ .../drivers/net/bonding/mode-2-recovery-updelay.sh | 45 ----------------------
+ ...e-1-recovery-updelay.sh => recovery-updelay.sh} | 13 +++----
+ 3 files changed, 7 insertions(+), 54 deletions(-)
 
-diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_main.c
-index e6e7a58179d7..d313126c96af 100644
---- a/drivers/net/bonding/bond_main.c
-+++ b/drivers/net/bonding/bond_main.c
-@@ -2707,7 +2707,9 @@ static int bond_miimon_inspect(struct bonding *bond)
- 	struct list_head *iter;
- 	struct slave *slave;
+diff --git a/tools/testing/selftests/drivers/net/bonding/Makefile b/tools/testing/selftests/drivers/net/bonding/Makefile
+index 46d9fede5918..c7be353ead23 100644
+--- a/tools/testing/selftests/drivers/net/bonding/Makefile
++++ b/tools/testing/selftests/drivers/net/bonding/Makefile
+@@ -16,9 +16,8 @@ TEST_PROGS := \
+ 	bond_stacked_header_parse.sh \
+ 	bond_vlan_real_dev.sh \
+ 	dev_addr_lists.sh \
+-	mode-1-recovery-updelay.sh \
+-	mode-2-recovery-updelay.sh \
+ 	netcons_over_bonding.sh \
++	recovery-updelay.sh \
+ # end of TEST_PROGS
  
--	if (BOND_MODE(bond) == BOND_MODE_ACTIVEBACKUP) {
-+	if (BOND_MODE(bond) == BOND_MODE_ACTIVEBACKUP ||
-+	    BOND_MODE(bond) == BOND_MODE_ROUNDROBIN ||
-+	    BOND_MODE(bond) == BOND_MODE_BROADCAST) {
- 		ignore_updelay = !rcu_dereference(bond->curr_active_slave);
- 	} else {
- 		struct bond_up_slave *usable_slaves;
+ TEST_FILES := \
+diff --git a/tools/testing/selftests/drivers/net/bonding/mode-2-recovery-updelay.sh b/tools/testing/selftests/drivers/net/bonding/mode-2-recovery-updelay.sh
+deleted file mode 100755
+index 2d275b3e47dd..000000000000
+--- a/tools/testing/selftests/drivers/net/bonding/mode-2-recovery-updelay.sh
++++ /dev/null
+@@ -1,45 +0,0 @@
+-#!/bin/bash
+-# SPDX-License-Identifier: GPL-2.0
+-
+-# Regression Test:
+-#  When the bond is configured with down/updelay and the link state of
+-#  slave members flaps if there are no remaining members up the bond
+-#  should immediately select a member to bring up. (from bonding.txt
+-#  section 13.1 paragraph 4)
+-#
+-#  +-------------+       +-----------+
+-#  | client      |       | switch    |
+-#  |             |       |           |
+-#  |    +--------| link1 |-----+     |
+-#  |    |        +-------+     |     |
+-#  |    |        |       |     |     |
+-#  |    |        +-------+     |     |
+-#  |    | bond   | link2 | Br0 |     |
+-#  +-------------+       +-----------+
+-#     172.20.2.1           172.20.2.2
+-
+-
+-REQUIRE_MZ=no
+-REQUIRE_JQ=no
+-NUM_NETIFS=0
+-lib_dir=$(dirname "$0")
+-source "$lib_dir"/../../../net/forwarding/lib.sh
+-source "$lib_dir"/lag_lib.sh
+-
+-cleanup()
+-{
+-	lag_cleanup
+-}
+-
+-trap cleanup 0 1 2
+-
+-lag_setup_network
+-test_bond_recovery mode 2 miimon 100 updelay 0
+-test_bond_recovery mode 2 miimon 100 updelay 200
+-test_bond_recovery mode 2 miimon 100 updelay 500
+-test_bond_recovery mode 2 miimon 100 updelay 1000
+-test_bond_recovery mode 2 miimon 100 updelay 2000
+-test_bond_recovery mode 2 miimon 100 updelay 5000
+-test_bond_recovery mode 2 miimon 100 updelay 10000
+-
+-exit "$EXIT_STATUS"
+diff --git a/tools/testing/selftests/drivers/net/bonding/mode-1-recovery-updelay.sh b/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
+similarity index 72%
+rename from tools/testing/selftests/drivers/net/bonding/mode-1-recovery-updelay.sh
+rename to tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
+index 9d26ab4cad0b..6b2e2f2ed889 100755
+--- a/tools/testing/selftests/drivers/net/bonding/mode-1-recovery-updelay.sh
++++ b/tools/testing/selftests/drivers/net/bonding/recovery-updelay.sh
+@@ -34,12 +34,11 @@ cleanup()
+ trap cleanup 0 1 2
+ 
+ lag_setup_network
+-test_bond_recovery mode 1 miimon 100 updelay 0
+-test_bond_recovery mode 1 miimon 100 updelay 200
+-test_bond_recovery mode 1 miimon 100 updelay 500
+-test_bond_recovery mode 1 miimon 100 updelay 1000
+-test_bond_recovery mode 1 miimon 100 updelay 2000
+-test_bond_recovery mode 1 miimon 100 updelay 5000
+-test_bond_recovery mode 1 miimon 100 updelay 10000
++
++for mode in 0 1 2 3 4 5 6; do
++	for delay in 0 200 500 1000 2000 5000 10000; do
++		test_bond_recovery mode "${mode}" miimon 100 updelay "${delay}"
++	done
++done
+ 
+ exit "$EXIT_STATUS"
 
 -- 
 2.56.0
