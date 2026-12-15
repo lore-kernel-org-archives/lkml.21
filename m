@@ -1,58 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343608;
-	b=bZ5KCrZRmrjTx70UIRL+KZoNJA5QZ9FMaSnAqgwqvJa4vU9igrfHHyEuqh6FpI3/5uw9
-	 IGq6EbxDIU+AqFS5QDbPShYhTNOW+OqAUxPRgCa61O838FxqhGB/OjSFg4hEjmE1okfWw
-	 UUxI+DlXY0v5D4I/WWrwOqAOLfeYUTE0cfhb7QPw03x+Rd11gJ1NVfeE1zv6fZi4m+99r
-	 X0q/m0tTjRcA3p06y/TIOoq+olVAzCL0sLbTu8cPAGYqw+EOb8FLWZ1Sh0Nj7nqtpigT0
-	 pWPBBZN3p5hN+zuVWqtc6pj6cQVGO1h5h65Of/14t3Xare+rqu0zsHKAEgy1d46vE/g==
+	t=1797343739;
+	b=hKd69NOGLq2WJ/bZ2vavMV7YHuj1pyQJHNqbdTvqUl35wHCIotIbF+so1FCiodGRYjwB
+	 KSzbUyGdH6Dql1ce/FgoSPm+xY6Fhy8PEzRFhihZCTroWGQXb5sb58BSsNeSibhVoiYaK
+	 wLUR3rRO77CSlUknal6UHPPOvzXHq5xeCl6Ci0gLoRH+/xmh7zHw9gqLF0cqqNt43xv5Z
+	 qr3AlM6kkZbMYd8am7qxKntmT0PBCJlkUu/vFhOXm2F+e+opiSGCQCq0yt25qm/mhz2kN
+	 NsU/qLhiXlDRA40Q2RkS/8woz3EIf88CubgH3DOcDWtu2U4m7pjGoLy883i6PRdyNpQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343608;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding:
-	 X-Last-TLS-Session-Version;
-	bh=W/1OgrGUOxJbZFaLQ4M6a20ACOA/jBgYjthzVh0NtcU=;
-	b=jm+b3ijZr3XjfOGp0TZ9uF96K3aEvmgOqFkV26CTS2Gh7i1hsndvpAuT/aGpvruL8xlH
-	 b64oLIPid9zGTnbJ5AN6GSNtVcdN9A9KGyz7XtIHyqgByzVptQZN2kTrDWrkBSu77zFy4
-	 KG9hiGllBlo43TIycU9p7yAAAGOEP1xu7hH/+qij6EEKQZkYR7D47X/xMO+em+DfXl/52
-	 npKSy5+DrFF9z4qor0V7dAUbOY39Re3wFWjMWkTUVDZm+zs3KNRirBpwuskzD/ov4RDkM
-	 ihl66s3xm4BwOTjfmLJ0YlOO81Rst6xJxI4GJIhUuvAWjLi8AeyBVjTfWMLgqmouPtg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343739;
+	h=DMARC-Filter:DKIM-Signature:Received:X-Originating-IP:Date:
+	 X-CM-HeaderCharset:From:To:Cc:Subject:X-Priority:X-Mailer:In-Reply-To:
+	 References:Content-Transfer-Encoding:Content-Type:MIME-Version:
+	 Message-ID:X-Coremail-Locale:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=MJkjIVwnx0ZP93KnNko4A765xVjTKx0ArL7N5sAMNgY=;
+	b=bsThvHXzsHxubU4dOReHzhS6N5mBuIvgxHhoPOD+kde6oE75yRb1LuKk1QD5dOoO8XfX
+	 ihz7oUSzHVUVAUycsk8G3mr+vUh0RpHE5xVYOg5lHYY0AJd0ifdm3pyst7IBS9QRp6tue
+	 uTZtPKrM6mRty34m5SPe+m+YYz8sVmN5bI6icHmmy/xPcmHGLYAM+fyhrRfpJk19rZSXI
+	 Akh8PITOetoOvvKXpPi2XvPmn2O7lT4BgdqeAbLA+V8CGm1MvnMDTD/SKRfcQakBzZduP
+	 843TTnvTyXKoE/9zo1VCzOdJZR6S3zlkIliurfoYHEQ6IY6B57ZyQZZUUGVqU+H6CIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=IYvRA34x;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 489A2606A329
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:06:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 489A2606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=fail reason="signature verification failed" header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LkXC5U17;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 305A8606A31D;
+	Tue, 15 Dec 2026 14:08:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 305A8606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=IYvRA34x
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id F2481C08CBD;
-	Tue, 15 Dec 2026 14:07:02 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 0E2F960080;
-	Tue, 15 Dec 2026 14:06:46 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 606D3103C1C77;
-	Tue, 15 Dec 2026 15:06:33 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797343600; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:content-language:in-reply-to:references;
-	bh=W/1OgrGUOxJbZFaLQ4M6a20ACOA/jBgYjthzVh0NtcU=;
-	b=IYvRA34xeYCYA3JcwqgHIauoGEslZ5h3+F2K2iONbtY+sUbouSxI7YSHai9D5KSVOaf+MO
-	sYrvSA1yYmOvesK9wsd5j4kueHwiildHzINDQz3QzFBK2wZvrdCsh7eDBtOk5eZisZ3Nd2
-	lwTon/YNzOmzPOJlzHllIRhnC7ywi8L6Wcbd5cEmzF4pikz5fWryLe36+UWS25eL28YAf2
-	e1CZRplRf53BEUqv5mKAyHs0UC6n5n/mSjsO3+tfe0wQfOHIH4uOS3Za6rEa4LQYkK7s2U
-	7+kPjZ8vYj+Be1Rnh9HlRAWr4t6dV+rZBfOquDQumvtzY1Y7LCiElpknnG0dHA==
-Message-ID: <87f739bc-cb19-43cb-94aa-4e1077eaa491@bootlin.com>
-Date: Tue, 15 Dec 2026 15:06:32 +0100
+	dkim=fail reason="signature verification failed" (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=LkXC5U17
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:Date:From:To:Cc:Subject:
+	In-Reply-To:References:Content-Transfer-Encoding:Content-Type:
+	MIME-Version:Message-ID; bh=rPjZqobVgEXF2H5E4KRlCTJelEGPyxN433sv
+	+3ZjYVY=; b=LkXC5U17iTOwdV0Dxva06Vesy70ZmA3le4H682kSpxLnGFT4P0da
+	0tzTUzdyc/comaxi9BqnlGa+d0hsSwOTQMDYev8eetKDNN+Z1SWYg4W9qdFnKXiq
+	+lftm1d8T9mgiQV1z8p4jhNwHgeM5P+yjry1yBs+2To4hhxmlCmkuTk=
+Received: from xiaqinghuan$mail.ustc.edu.cn ( [114.214.190.185] ) by
+ ajax-webmail-mailweb2024 (Coremail) ; Tue, 15 Dec 2026 22:08:50 +0800
+ (GMT+08:00)
+Date: Tue, 15 Dec 2026 22:08:50 +0800 (GMT+08:00)
+X-CM-HeaderCharset: UTF-8
+From: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>
+To: 
+	"Gjorgji Rosikopulos (Consultant)" <gjorgji.rosikopulos@oss.qualcomm.com>
+Cc: "Vijay Kumar Tumati" <vijay.tumati@oss.qualcomm.com>,
+	"Bryan O'Donoghue" <bryan.odonoghue@linaro.org>,
+	linux-media@vger.kernel.org,
+	"Loic Poulain" <loic.poulain@oss.qualcomm.com>,
+	"Vladimir Zapolskiy" <vladimir.zapolskiy@linaro.org>,
+	linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2 2/2] media: camss: video: factor pipeline stream
+ on/off into a helper
+X-Priority: 3
+X-Mailer: Coremail Webmail Server Version 2024.3-cmXT6 build
+ 20250609(354f7833) Copyright (c) 2002-2026 www.mailtech.cn ustccn
+In-Reply-To: <6162175d-97c9-4655-b404-0467daae7fdf@oss.qualcomm.com>
+References: <20261029123107.28705-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261031041154.308030-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261031041154.308030-3-xiaqinghuan@mail.ustc.edu.cn>
+ <2390bf61-4e0a-4316-b147-18beac2b87b3@oss.qualcomm.com>
+ <179730876205.3750818.10757791282486815026@mail.ustc.edu.cn>
+ <16b8daf4-577d-48bc-97fc-80d46a31422a@oss.qualcomm.com>
+ <179732818987.2283109.9290228283533765433@mail.ustc.edu.cn>
+ <6162175d-97c9-4655-b404-0467daae7fdf@oss.qualcomm.com>
+Content-Transfer-Encoding: base64
+Content-Type: text/plain; charset=UTF-8
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,51 +78,98 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net-next 0/2] selftests: drv-net: Add a EEE kselftest
-To: Andrew Lunn <andrew@lunn.ch>, Nicolai Buchwitz <nb@tipi-net.de>
-Cc: Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net,
- Willem de Bruijn <willemb@google.com>, Eric Dumazet <edumazet@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>,
- Russell King <linux@armlinux.org.uk>, Heiner Kallweit
- <hkallweit1@gmail.com>, Jonathan Corbet <corbet@lwn.net>,
- Shuah Khan <skhan@linuxfoundation.org>,
- Oleksij Rempel <o.rempel@pengutronix.de>,
- Vladimir Oltean <vladimir.oltean@nxp.com>,
- Florian Fainelli <f.fainelli@gmail.com>, thomas.petazzoni@bootlin.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-doc@vger.kernel.org
-References: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
- <42f689bd014de61d349801679a9509b8@tipi-net.de>
- <9a634fe9-5233-48b2-b57a-ee12ef176602@lunn.ch>
-From: Maxime Chevallier <maxime.chevallier@bootlin.com>
-Content-Language: en-US
-In-Reply-To: <9a634fe9-5233-48b2-b57a-ee12ef176602@lunn.ch>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-Last-TLS-Session-Version: TLSv1.3
+Message-ID: <2a2dec11.a038a.1a27a08dc00.Coremail.xiaqinghuan@mail.ustc.edu.cn>
+X-Coremail-Locale: zh_TW
+X-CM-TRANSID:3ZYKCgCXVJnySSFr6uwYAA--.2647W
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiARECB2sgfCVYPQ
+	A2sU
+X-Coremail-Antispam: 1Ur529EdanIXcx71UUUUU7IcSsGvfJ3iIAIbVAYjsxI4VWxJw
+	CS07vEb4IE77IF4wCS07vE1I0E4x80FVAKz4kxMIAIbVAFxVCaYxvI4VCIwcAKzIAtYxBI
+	daVFxhVjvjDU=
 
-
-
-On 12/15/26 14:55, Andrew Lunn wrote:
->>> This may be a misunderstanding of 802.3 C78 from my side, but to me with
->>> aneg off, we shouldn't be able to do EEE.
->>
->> Which speed? AFAIU forced 1000 still negotiates inside the PHY.
->> Maybe only test 10/100?
-> 
-> Yes, Russell King took a hard look at 802.3 and came to the same
-> conclusion, 1G always requires negotiation. In order to not introduce
-> regressions, as you say, user space can request force configuration,
-> but the PHY continues to do autoneg. So EEE could work at 1G in forced
-> mode.
-
-OK so the test needs to account for that then. Reading 802.3 it wasn't
-clear. For 10/100, there's no ambiguity and we have to use autoneg.
-
-For 2.5/5/10GBaseT, this isn't a problem as these mode require
-autoneg.
-
-> 
->     Andrew
-
+Cj4gVGhlIHY0bDJfc3ViZGV2X2VuYWJsZV9zdHJlYW1zX2FwaSBpcyB1c2VkIG9ubHkgdG8gZW5h
+YmxlIHVzZXJzcGFjZSB0byBiZSBhYmxlCj4gdG8gc2V0IHRoZSBzdHJlYW0gcm91dGluZy4KPiBU
+aGUgZHJpdmVyIGl0c2VsZiBjYW4gb3BlcmF0ZSB3aXRoIG5ldyBzdHJlYW0gYXBpIHdpdGhvdXQg
+dGhpcyBmbGFnIHNldC4KCk15IHF1ZXN0aW9uIHdhcyB3cm9uZzogdGhlIGZsYWcgb25seSBnYXRl
+cyB0aGUgdXNlcnNwYWNlIHJvdXRpbmcgaW9jdGxzCihTX1JPVVRJTkcvR19ST1VUSU5HIGFuZCB0
+aGUgU1RSRUFNUyBjYXAgaW4gUVVFUllDQVApOyB2NGwyX3N1YmRldl9lbmFibGVfc3RyZWFtcygp
+Cml0c2VsZiBkb2VzIG5vdCBjaGVjayBpdC4gSSBoYXZlIGNvcnJlY3RlZCBteSBub3Rlcy4KCkkg
+Y2hlY2tlZCB0aGUgY3VycmVudCBzZXJpZXMgb24gYSBwcmlzdGluZSB2Ny40LXJjNiB0cmVlOgot
+IHY0bDJfc3ViZGV2X2VuYWJsZV9zdHJlYW1zX2FwaSBpcyBzdGlsbCBhIHN0YXRpYyBib29sIGlu
+aXRpYWxpemVkIHRvIGZhbHNlLAogIHdpdGggbm8gbW9kdWxlX3BhcmFtICh2NGwyLXN1YmRldi5j
+OjU5LzcxNy8xMDczLzEwOTcvMTE5MCkuIFNvIHR1cm5pbmcgdGhlCiAgc3RyZWFtcyBwYXRoIG9u
+IGluIGNhbXNzIHN0aWxsIGxlYXZlcyB1c2Vyc3BhY2Ugcm91dGluZyBnYXRlZC4gRG9lcyB2MyBj
+YXJyeQogIGEgdjRsMiBjb3JlIGNoYW5nZSB0byBlbmFibGUgb3IgcmVtb3ZlIHRoYXQgZmxhZz8K
+LSBBcHBseWluZyBSRVNFTkQgdjIgb24gdjcuNC1yYzY6IDAxLzEyIGFwcGxpZXM7IDAyLzEyIGZh
+aWxzIGJlY2F1c2UKICBjc2lkX2dldF9zb2Zfc2VxKCksIGNzaWRfZnJhbWVfc3luY19vcHMgYW5k
+IGZyYW1lX3N5bmNfZW4gYXJlIG5vdCBpbgogIHY3LjQtcmM2OyAwNS8xMiBjb25mbGljdHMgaW4g
+Y2Ftc3MtY3NpZC1nZW4yLmMsIGNhbXNzLWNzaWQtZ2VuMy5jLAogIGNhbXNzLWNzaWQtNjgwLmMs
+IGNhbXNzLWNzaWQuYyBhbmQgY2Ftc3MtY3NpZC5oICh0aGUKICBfX2NzaWRfY29uZmlndXJlX3Jk
+aV9pcnEgY29udGV4dCBpbiB5b3VyIGJhc2UgaXMgbm90IGluIHY3LjQtcmM2KS4gV2hhdCBpcwog
+IHYzJ3MgYmFzZSBhbmQgZGVwZW5kZW5jeSBzdGF0dXM7IGlzIGl0IHJlYmFzZWQgb24gY3VycmVu
+dCBtYWlubGluZT8KClR3byBjb2RlIHF1ZXN0aW9ucyAoSSBhbSBsZWF2aW5nIGxlZ2FjeSBvdXQg
+c2luY2UgeW91IHBsYW4gdG8gcmVtb3ZlIGl0KToKLSBUUEc6IHRwZ19pbml0X3N0YXRlKCkgc2V0
+cyBib3RoIHNpbmtfcGFkIGFuZCBzb3VyY2VfcGFkIHRvIE1TTV9UUEdfUEFEX1NSQwogIChwYWQg
+MCksIHdoaWNoIGlzIHJlZ2lzdGVyZWQgd2l0aCBNRURJQV9QQURfRkxfU09VUkNFIG9ubHkgKGNh
+bXNzLXRwZy5jOjQ5MCwKICA0OTMpLiB2NGwyX3N1YmRldl9yb3V0aW5nX3ZhbGlkYXRlKCkgcmVx
+dWlyZXMgdGhlIHNpbmsgcGFkIHRvIGhhdmUKICBNRURJQV9QQURfRkxfU0lOSyAodjRsMi1zdWJk
+ZXYuYzoyMTg5LTIxOTApLCBhbmQgdGhlIFNfUk9VVElORyBpb2N0bCBkb2VzIHRoZQogIHNhbWUg
+Y2hlY2sgKDExMjItMTEzNCkuIFRoZSBkZWZhdWx0IGluaXRfc3RhdGUgcGF0aCBieXBhc3NlcyB2
+YWxpZGF0aW9uLCBzbwogIGl0IGN1cnJlbnRseSB3b3JrcywgYnV0IGlmIHRoZSByb3V0aW5nIHRh
+YmxlIGlzIGV2ZXIgdmFsaWRhdGVkIG9yIHNldCBmcm9tCiAgdXNlcnNwYWNlIHRoZSByb3V0ZSB3
+b3VsZCBiZSByZWplY3RlZCB3aXRoIC1FSU5WQUwuIERvZXMgdjMga2VlcCB0aGlzIHJvdXRlCiAg
+c2hhcGUsIG9yIG1vZGVsIFRQRyB3aXRoIGEgc2luayBwYWQgLyBkaWZmZXJlbnQgc3RyZWFtIHN0
+YXRlPwotIFZGRTogVkZFIGxpbmVzIGltcGxlbWVudCBlbmFibGUvZGlzYWJsZV9zdHJlYW1zIGJ1
+dCBkbyBub3Qgc2V0CiAgVjRMMl9TVUJERVZfRkxfU1RSRUFNUyBhbmQga2VlcCB2ZmVfdjRsMl9p
+bnRlcm5hbF9vcHMgd2l0aCAub3BlbiBvbmx5LCBubwogIGluaXRfc3RhdGUgKGNhbXNzLXZmZS5j
+OjE5ODktMTk5MTsgMDcvMTIgYWRkcyBpbml0X3N0YXRlIGZvciBUUEcsIDA0LzEyIGFuZAogIDA2
+LzEyIGFkZCBpdCBmb3IgQ1NJUEhZL0NTSUQpLiBJbiB2Ny40LXJjNiB0aGUgY29yZSB0cmVhdHMg
+YSBub24tRkxfU1RSRUFNUwogIHN1YmRldiBhcyBpbXBsaWNpdCBzdHJlYW0gMCAodjRsMi1zdWJk
+ZXYuYzoyMzExLTIzMTksIDIzNDYtMjM1MSksIHNvCiAgZW5hYmxlX3N0cmVhbXMgd29ya3MuIElz
+IHJlbHlpbmcgb24gdGhhdCBpbXBsaWNpdCBzdHJlYW0gMCBwYXRoIGludGVuZGVkLAogIGFuZCBk
+b2VzIHYzIGtlZXAgVkZFIGFzIGEgbm9uLUZMX1NUUkVBTVMgc3ViZGV2PwoKT24gbXkgc2lkZSB2
+MyBpcyBqdXN0IHRoZSBjc2lkX3NldF9wb3dlcigpIGxlYWsgZml4OyAwMDAyIHN0aWxsIGhlbGQu
+Ci0tLQpQcmVwYXJlZCB3aXRoIEFJIGFzc2lzdGFuY2UgKHBpIGNvZGluZyBhZ2VudCk7IHJldmll
+d2VkIGFuZCBlZGl0ZWQgYnkgbWUuCgoKPiAtLS0tLeWOn+Wni+mDteS7ti0tLS0tCj4g55m85Lu2
+5Lq6OiAiR2pvcmdqaSBSb3Npa29wdWxvcyAoQ29uc3VsdGFudCkiIDxnam9yZ2ppLnJvc2lrb3B1
+bG9zQG9zcy5xdWFsY29tbS5jb20+Cj4g55m86YCB5pmC6ZaTOjIwMjYtMTItMTUgMTk6MzA6MTkg
+KOaYn+acn+S6jCkKPiDmlLbku7bkuro6ICJRaWFuaHVpIFh1IiA8eGlhcWluZ2h1YW5AbWFpbC51
+c3RjLmVkdS5jbj4sICJWaWpheSBLdW1hciBUdW1hdGkiIDx2aWpheS50dW1hdGlAb3NzLnF1YWxj
+b21tLmNvbT4sICJCcnlhbiBPJ0Rvbm9naHVlIiA8YnJ5YW4ub2Rvbm9naHVlQGxpbmFyby5vcmc+
+LCBsaW51eC1tZWRpYUB2Z2VyLmtlcm5lbC5vcmcKPiDmioTpgIE6ICJMb2ljIFBvdWxhaW4iIDxs
+b2ljLnBvdWxhaW5Ab3NzLnF1YWxjb21tLmNvbT4sICJWbGFkaW1pciBaYXBvbHNraXkiIDx2bGFk
+aW1pci56YXBvbHNraXlAbGluYXJvLm9yZz4sIGxpbnV4LWFybS1tc21Admdlci5rZXJuZWwub3Jn
+LCBsaW51eC1rZXJuZWxAdmdlci5rZXJuZWwub3JnCj4g5Li76aGMOiBSZTogW1BBVENIIHYyIDIv
+Ml0gbWVkaWE6IGNhbXNzOiB2aWRlbzogZmFjdG9yIHBpcGVsaW5lIHN0cmVhbSBvbi9vZmYgaW50
+byBhIGhlbHBlcgo+IAo+IAo+IAo+IE9uIDEyLzE1LzIwMjYgMTE6NDkgQU0sIFFpYW5odWkgWHUg
+d3JvdGU6Cj4gPj4gU3RyZWFtIHN0cmVhbSBhcGkgc3VwcG9ydCBhZGRyZXNzIHRoaXMgaXNzdWUu
+IEFuZCBpIHRoaW5rIGlzIHByb3BlciB3YXkgdG8KPiA+PiBtb3ZlIGZvcndhcmQuIEkgcGxhbiB0
+byByZW1vdmUgbGVnYWN5IHN1cHBvcnQgYW5kIGVuYWJsZSBzdHJlYW0gYXBpIGluCj4gPj4gYWxs
+IHRoZSB0YXJnZXRzLgo+ID4gCj4gPiBUaGUgMDYvMTIgQ1NJRCBhY2NvdW50aW5nIGNvdmVycyBi
+b3RoIGhhbHZlczogd2l0aCBSREkwIHJ1bm5pbmcsIFJESTEKPiA+IHByb3BhZ2F0ZXMgbm90aGlu
+ZyB1cHN0cmVhbTsgYSBzdG9wIHJlYWNoZXMgQ1NJUEhZIG9ubHkgd2hlbiBubyBzb3VyY2UKPiA+
+IHBhZCBzdGlsbCB1c2VzIHRoZSBzaW5rIHN0cmVhbS4gIDA4LzEyIGFuZCAwNC8xMiB1bmRvIG9u
+IG5leHQtaG9wIGZhaWx1cmUuCj4gPiAKPiA+PiBQbGVhc2UgY2hlY2sgbXkgcGF0Y2hzZXJpZXMs
+IHRoZSB2MyB3aWxsIGJlIHBvc3RlZCBzb29uOgo+ID4+IGh0dHBzOi8vbG9yZS5rZXJuZWwub3Jn
+L2FsbC8yMDI2MTEyNTE4MjMyNi4yNzY3NzcxLTEtZ2pvcmdqaS5yb3Npa29wdWxvc0Bvc3MucXVh
+bGNvbW0uY29tLwo+ID4gCj4gPiBUaGF0IGxpbmsgaXMgW1BBVENIIFJFU0VORCB2MiAwMC8xMl0g
+ZnJvbSAyMDI2LTExLTI1OyBubyB2MyBvbiBsb3JlIGFzIG9mCj4gPiB0b2RheSwgYW5kIHYyIG9u
+bHkgdHVybnMgdGhlIHN0cmVhbXMgcGF0aCBvbiBmb3IgU004MjUwLCBTQTg3NzVQLCBTQzcyODAu
+Cj4gPiAKPiA+PiBDb25jdXJyZW50IHN0cmVhbWluZyBhbmQgcm91dGluZyBvbiBvbmUgQ1NJRCB3
+aXRoIG11bHRpcGxlIFZDIHdhcyB0ZXN0ZWQgYW5kIHZlcmlmaWVkLgo+ID4gCj4gPiBIb3cgZGlk
+IHlvdXIgdGVzdCBwYXNzIHY0bDJfc3ViZGV2X2VuYWJsZV9zdHJlYW1zX2FwaT8gIEl0IGlzIHN0
+aWxsIGEKPiA+IHN0YXRpYyBib29sLCBmYWxzZSwgaW4gdjcuNC1yYzYgKHY0bDItc3ViZGV2LmM6
+NTkpOiBTX1JPVVRJTkcgcmV0dXJucwo+ID4gLUVOT0lPQ1RMQ01EICgxMDczLCAxMDk3KSwgUVVF
+UllDQVAgZHJvcHMgU1RSRUFNUyAoNzE3KS4gIERvZXMgdjMgc2V0IGl0Pwo+IAo+IEkgYW0gcmVh
+bGx5IG5vdCBjb21mb3J0YWJsZSBkaXNjdXNzaW5nIHdpdGggTExNUy4gU28gcGxlYXNlIGNoZWNr
+IHlvdXIgc3RhdGVtZW50cy4KPiBUaGUgdjRsMl9zdWJkZXZfZW5hYmxlX3N0cmVhbXNfYXBpIGlz
+IHVzZWQgb25seSB0byBlbmFibGUgdXNlcnNwYWNlIHRvIGJlIGFibGUgCj4gdG8gc2V0IHRoZSBz
+dHJlYW0gcm91dGluZy4gCj4gVGhlIGRyaXZlciBpdHNlbGYgY2FuIG9wZXJhdGUgd2l0aCBuZXcg
+c3RyZWFtIGFwaSB3aXRob3V0IHRoaXMgZmxhZyBzZXQuCj4gCj4gfkdqb3JnamkKPiAKPiA+IAo+
+ID4gWW91ciAwOS8xMiByZXdyaXRlcyB0aGUgc2FtZSB0d28gY2Ftc3MtdmlkZW8uYyBmdW5jdGlv
+bnMsIG9uIHRoZSBzYW1lCj4gPiBwcmUtaW1hZ2UgKDA4NTJlYjZmMTMxNSksIGFzIG15IHBlbmRp
+bmcgdjMgMi8yLiAgSSB3aWxsIGhvbGQgdGhhdCBwYXRjaDsKPiA+IG15IHYzIGJlY29tZXMgdGhl
+IGNzaWRfc2V0X3Bvd2VyKCkgbGVhayBhbG9uZSAocGFyZW50X2Rldl9vcHMtPmdldCgpIG5vdAo+
+ID4gZHJvcHBlZCB3aGVuIHBtX3J1bnRpbWVfcmVzdW1lX2FuZF9nZXQoKSBmYWlscywgdjcuNC1y
+YzYgY2Ftc3MtY3NpZC5jOjY5NykuCj4gPiAtLS0KPiA+IFByZXBhcmVkIHdpdGggQUkgYXNzaXN0
+YW5jZSAocGkgY29kaW5nIGFnZW50KTsgcmV2aWV3ZWQgYW5kIGVkaXRlZCBieSBtZS4K
