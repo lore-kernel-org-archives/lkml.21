@@ -1,99 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.179
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797376592;
-	b=Yiy091A5DksnxWeQdAOYxxFmqkMnOLn/vy6n2lY8MoLnVRBA0JIAFGilRiaVgMG0ysEk
-	 SE0uOkGgiCXa9c87dxd66WixFGgnMu3+fBUga+EKANVZ1QdU8T9fLOBM4u+0DW8ymjztA
-	 rc2SS26EXcmnpwzCEZVPt9Z7hgDNBUKuwPCtTLBr9UvbUJj+LDlIbrUxdhciecc3vdr2K
-	 I8/IfaW8aemg4mCtkv78LENYnjMKLU1Joft0uLilOZWJkolVHnDc6plHTx7hc3+ltUO7Y
-	 wHnf1J8icKnB0FlMhK97WXYgJpDUSo1dPh/CFHM79dcVITFzPJZTFW1NQnCcQPp1SzQ==
+	t=1797376593;
+	b=pEcUZUgx1u0ie64rMrjYtElLvHic56trAkeUb4r6VtPG2Al3v9La3KWpymY2yWdUkJK/
+	 /rsUsloOAx/t6ZAQqxfcUBsKOVrsCaYLFh9a3blM+/NKVyJ0DuOTbbtX8YX9dqjTuzdHA
+	 p+A+bGBW98fNY4adaDx8wjSVWmfsZZNLwFpTzGPJzL3Arn8wDtxk0a0SRLTuKobVF7+jF
+	 2t1WBxp8kXBv538/WndUXucZxCDbZ3Vgi6x3ORAU92YkVF35Ow3U0W+jLO1ldfjgANQpN
+	 hn6jzu6EGIiEaWEF4fiUp4lOzrmNKUMaE/sj4Koa5YzskMA7XVnCr21yfOwbTI0wBdw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797376592;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797376593;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=9LnVLy1ty7qkwz451uZBik/uMPg+GD2TwcDndStk9no=;
-	b=TF9hFjDftqJ2fBvoNf6eEliz5F0ULDPqhrRLEdKOQBt0AYIIwQ0/ZCahi7ULSKswF74O
-	 7mF289w+zVwfWm0FZ4FFi2G+dJfAi7p42Tsh9E0kQ2wrOJ8skorn/l2SpA0UlGubVUbMS
-	 dopohiP1VvjsZD+lWYaquzNjNAu0PcfQuhz2EHgW5ft+pqdF7+uhE2tnuVoVG8PU4XcFj
-	 1xvbiXB398C+bLLMkcJpvDmTW3N4RSHoHsly46YZarXokCMimWQLb8NiQ/7af4tOqne4K
-	 m6HHusF83umxpNtXVHMPd5e+YPYlUl7FvKh9naGdw5sxU9MPFoyU53rP2GBnKgF5k7g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
+	 Content-Type;
+	bh=b9mZvxQE3IUvNDpNqsj0szLehSiuZkobv/P7AbCJE8w=;
+	b=Slr+TxHSFniZ0/alqghfXkOFPK1Fit2IJ4ZiDOPpj9gPGdz5oDCaFhzNNRhZUsAbiGma
+	 E4MmtH+5817BJAtLAUIGKclIt4B/ljCRA5Y3bbxXXhxyQ9vvJSvKNG6laS/+DsBmAaauc
+	 rIBM8kkER68DJRzGc5yz96e0fOPnZ+T+eSL5NaOghlMBBKcQw5UbdNFsIlQqCSZnDuSE9
+	 ldsQ0vJURDbDutqjUid4f5IZbcPuIk8vipk5trX72SaT5UpiTRNw7ztsRea6+KfoKQlKJ
+	 El5YcMXhMe0qNYfYmU/qP1SxHv+6nPXXEDMAwUamcY7lLlJr4hb8ZKXD1jhsH1yQCxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jb2q3v+C;
-	arc=none smtp.remote-ip=209.85.214.179
-Received: from mail-pl1-f179.google.com (mail-pl1-f179.google.com [209.85.214.179])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KZ5I1E92;
+	arc=none smtp.remote-ip=209.85.210.70
+Received: from mail-ot1-f70.google.com (mail-ot1-f70.google.com [209.85.210.70])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3866606A680
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:16:31 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3866606A680
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AB06606A32C
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:16:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AB06606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=jb2q3v+C
-Received: by mail-pl1-f179.google.com with SMTP id d9443c01a7336-2f402a5e13bso7792755ad.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:16:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=KZ5I1E92
+Received: by mail-ot1-f70.google.com with SMTP id 46e09a7af769-851f720d7afso932897a34.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:16:33 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797376591; x=1797981391; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=9LnVLy1ty7qkwz451uZBik/uMPg+GD2TwcDndStk9no=;
-        b=jb2q3v+C6ZZF5mnfIhf4Tu6rUWc61akJW/xPuIeR3teFDNBxOTs9+cDkLJD3M6XGU5
-         gqcyrPn5HG0EdILy2MiXbPdBN3wToj54an4gY5p/vkwPfDxt0yJ5Ta/noHFGv5hZpX57
-         JTWVSOpyljZnu8NSZ3yjdbuVHABLYlwl6neexFZR/2FT5E5CWy6p5XAGRf32PloObOpS
-         DIRUPAcBt9aQXQGC1FTGBOrt8XfUs47dESz2R95uX/3LKDdwyTjmZ3ey9uLuGdqzBMyE
-         ZajBaKf2xv2jjYb/O+SR18QJwTPPPnoJvvMLNjHrGikpG6SO7t6XNLnoKrtNRyzQzvYw
-         BSDQ==
+        d=google.com; s=20260707; t=1797376592; x=1797981392; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=b9mZvxQE3IUvNDpNqsj0szLehSiuZkobv/P7AbCJE8w=;
+        b=KZ5I1E92Vrvsqt1aPjKHCVUKIyV0bBYy5ErwAuelro19AWe7nvAH/oenBdYseg5UKt
+         ERLg1kkO4+i5cAjFmgJVVDFc28b5A4g2y0EbKInF9gromMlOBv2evsJSsDFINrmh9Wdf
+         eHvSDvzLTXOvBsASrqSJK1woA+bcwoMPL0uNYX0+FuQl3BdwbftLkE0vE2iUnuWRDc+4
+         9loxEREAEnth427VK8CJAIrZvEP5tyWj7PZtwHMNIlXRUG+8GwPgsIiEXv1z8xO/mT/A
+         zr/xPGose6RuyhgwZekD3CCLhzEpIX462JZsMTgTVdewa5zmfXNbGy+rxfFJR8Iw3f4h
+         MceA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797376591; x=1797981391;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=9LnVLy1ty7qkwz451uZBik/uMPg+GD2TwcDndStk9no=;
-        b=oRpYhLaXjJB6OFF1x1HXg4IH/cKWOAAA5Si0p6PZ1knl/FSjl7il2VRFHwoSNu9rwW
-         HAZhJLkTcIi7ev54eYInAoqptCNcdvUs2ki06MPyoYGpMlfI4jvZ6FVVg17WAPX3vmAU
-         QIpphskfzcOphAjlclI01RxZGCeSfT+gLnAWhiet6rRERkBIegIr7nJFwM2TVpQL6WIe
-         HAXjYVZAA+TvpzzYV15mPWKki0sDQ2wY0YyxJQ8SYSV2U+KSz4zinU9MgI8hv+Hl/6M5
-         C/NJ+FWN8CyImcgC4412EDnN0pBRThKw13p7TW40XqcQxIaT0ZewPqfFK7HQbOuOQP9T
-         irmw==
-X-Forwarded-Encrypted: i=1; AL+hErFR8lQ8yX7YZ9puzdb9usV7NOZ4HXjXB/PQPLSA9nhH7cMUoD+pQoZTSf1bH9gwZrROiC0a6PaFrd/VLmg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE6iuPg+bM2ZNqxn3Cfp6ERSluRfhEAsunT/xp9GXqXjxAmICdm
-	wodjOsQK5iK7uSZ+jLCt6dHa3/P/2HaFOi8Nnf55IuDdXzaoGWEykah8
-X-Gm-Gg: AZFdTZfb7/OqxLDJX4lXhqrK9YZ3q0pWvOVlQ/h+DaILxr+yjg4J5L42ZeoIsJ5yb2S
-	yfAu75atgNRFxUOZ50AaFivCUTawzYwUiHwscsgF9dL0COX2V1+MZUuNnBBr1Qh257yW8ZsBTyP
-	e+fwBhrY2KWWXmaOzia1Ap98Qi/dCLpduhdq/wYQDCd7ot1upNn0Qn6D8be2FYTHwRewXEZ05Vc
-	YMnSjW73Xcty1CiLKHPIktlWhUTJsF44e9fTlXJJSPpDLTcMp21xVCbhIlwPHLJ8He5bs+F2CSx
-	ZGo9+TTHVN1IEYhiq3QBKwmlxAQHlCR8GeiVwvVOKc612iRYcHifwSvsLZE7T0KTbbGJDRfcnuY
-	qz9JlKkaijYmp6Qw39R4+DG8j4+IpxpdeAmQAHdPWVU4tTdRTTkg61NnwoKi6SaMbJS1FyIxBrp
-	HKPD8b5+LObcMw+WnUYJOT48OkA8jxnuN16jbqp36UWP06AtwwkN9GuOYGIyuv/AuxETZudwxic
-	JN0dq7SNXucqMkqeMW98J6xIxYGaY3nt2okhWQ7t18nIj7dEsqLRrjcTQ0ArQH7uCjueS4DJFeD
-	q3vXq4AgiodqVxej4smvjuXuCAuki+RfatXg50FmE3OaiI4XnISbGz3YvkJ60u5sGp1SnV6EL82
-	ao6EgM7FH9oBUESGETMEB7XVkecpLK75O8WFi3TwjoOMtf5DkAkIAVOoH/+gsf5Hxwrl71vIy9X
-	ud
-X-Received: by 2002:a17:903:41c5:b0:2ed:118e:7fa3 with SMTP id d9443c01a7336-2f521264f9dmr5062915ad.39.1797376590956;
-        Tue, 15 Dec 2026 15:16:30 -0800 (PST)
-Received: from lenoq.localdomain ([49.43.113.204])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a293cbsm28889065ad.16.2026.12.15.15.16.28
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:16:30 -0800 (PST)
-From: Priyanshu Singh <singhpriyanshu9838@gmail.com>
-To: Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>
-Cc: Julian Braha <julianbraha@gmail.com>,
-	"Yann E . MORIN" <yann.morin.1998@free.fr>,
-	linux-kbuild@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Priyanshu Singh <singhpriyanshu9838@gmail.com>
-Subject: [PATCH v4 1/2] kconfig: randconfig: parse KCONFIG_SEED with strtoull()
-Date: Tue, 15 Dec 2026 23:16:14 +0000
-Message-ID: <20261215231615.11165-2-singhpriyanshu9838@gmail.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261215231615.11165-1-singhpriyanshu9838@gmail.com>
-References: <20261215231615.11165-1-singhpriyanshu9838@gmail.com>
+        d=1e100.net; s=20260707; t=1797376592; x=1797981392;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=b9mZvxQE3IUvNDpNqsj0szLehSiuZkobv/P7AbCJE8w=;
+        b=0vRzc2fnPszirCSzRRHvB3ZXaEC1BtfZauaUJ4RnSnXdG5I8rrVXRIUyRgwl5JNytV
+         KdLwYnWuz1fxYZe/LiZ0TP2Aow0acwryirdE6TCoegJi/hspkL93jCSirxuCECf2+eVE
+         W7fBFK8mdK7QoUXpXFYhHdPoXY3IP8ej3ay4FB7xiX/8K2VzlgpPHr55xqmtgD/qpcwD
+         c500ACx3LaF/yN0wLk60dTo0DlCyF7CKVfM0dY/cPKH6jkLyA3uSdDFAj5dhuJV8jMNr
+         XsqLWmg0FLfxGsGr6NldbZRADPsdJmKsADZBVvsb5tHSFquG6a/UOt9AOysXoG9VavgD
+         Yd4Q==
+X-Forwarded-Encrypted: i=1; AL+hErG2u9MrwgGESO6MJKaCl4GdClNJZJRznb0oHvzrgIyL54eQa1TqnbJwZI8R/v2WrJhyVxMZM5eFh7tKkJY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEDp2WGi7gC1gqOLyFfzwbKAflULT+4OetFiFPPzY5SWW3lnSEy
+	K9+26SprDjpxIqdCXlkX0H2B7dvk1Jxuk6j0AFsCxbak7b+rYRHnEgP/NAdgOF6eUcwRAucHbl7
+	rKMm09tBLPC3WTT0RfyVEFJNqYyhgbxGhiw==
+X-Received: from jabfs7.prod.google.com ([2002:a05:6638:65c7:b0:622:e2ef:b207])
+ (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:4104:b0:716:d5d7:6104 with SMTP id 006d021491bc7-71ff1f2598emr234846eaf.15.1797376591877;
+ Tue, 15 Dec 2026 15:16:31 -0800 (PST)
+Date: Tue, 15 Dec 2026 23:16:30 +0000
+In-Reply-To: <20261204181556.1418843-7-yazen.ghannam@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,40 +78,40 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261204181556.1418843-1-yazen.ghannam@amd.com> <20261204181556.1418843-7-yazen.ghannam@amd.com>
+X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
+Message-ID: <20261215231630.143220-1-rathodpriyank@google.com>
+Subject: Re: [PATCH v3 6/6] PCI/FLIT: Manage Flit Logging on Endpoint Upstream Ports
+From: Priyank Rathod <rathodpriyank@google.com>
+To: Yazen Ghannam <yazen.ghannam@amd.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, linux-pci@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-acpi@vger.kernel.org, 
+	linux-edac@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-set_randconfig_seed() parses KCONFIG_SEED with signed strtol(). On 32-bit
-hosts where long is 32 bits, valid unsigned 32-bit seeds in
-[0x80000000, 0xFFFFFFFF] exceed LONG_MAX (0x7FFFFFFF), so strtol() clamps
-them to 0x7FFFFFFF. Since randconfig itself prints seeds via
-"KCONFIG_SEED=0x%X\n", roughly half of all generated seeds fail to replay
-accurately on 32-bit hosts.
+Hi Yazen,
 
-Switch to strtoull() so the full 32-bit unsigned seed range parses
-identically across 32-bit and 64-bit hosts.
+A few things I noticed on Endpoint support:
 
-Fixes: 0d8024c6ebad ("kconfig: allow specifying the seed for randconfig")
-Signed-off-by: Priyanshu Singh <singhpriyanshu9838@gmail.com>
-Tested-by: Julian Braha <julianbraha@gmail.com>
-Reviewed-by: Julian Braha <julianbraha@gmail.com>
----
- scripts/kconfig/conf.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+- Strongly seconding Sashiko's vfio-pci catch: PCI_EXT_CAP_ID_FLIT isn't in
+  pci_ext_cap_length[], so unassigned_perms leaves the capability raw RW
+  for guests. An untrusted guest could set trigger=1 to spam host AER or
+  flip SIG_SFW_EN.
 
-diff --git a/scripts/kconfig/conf.c b/scripts/kconfig/conf.c
-index 31c6fd25e6ec..11cf158c8b4e 100644
---- a/scripts/kconfig/conf.c
-+++ b/scripts/kconfig/conf.c
-@@ -94,7 +94,7 @@ static void set_randconfig_seed(void)
- 	if (env && *env) {
- 		char *endp;
- 
--		seed = strtol(env, &endp, 0);
-+		seed = strtoull(env, &endp, 0);
- 		if (*endp == '\0')
- 			seed_set = true;
- 	}
--- 
-2.53.0
+- Non-FLR resets: the commit message notes FLR doesn't disturb Flit
+  Logging, which is true, but pci_reset_function() also falls back to PM
+  reset, SBR, and ACPI reset (and DPC / bus resets do SBR), all of which
+  reset Flit Error Counter Control to 0. Because flit_service() doesn't take
+  pci_cfg_access_lock(), AER servicing can also race with endpoint resets
+  (including guest-triggered VFIO resets).
 
+- Defensive check in flit_is_endpoint(): per PCIe r7.0 sec 7.7.9 / 9.3.7,
+  the capability is only valid on Function 0 and never on VFs, so guarding
+  !pdev->is_virtfn && PCI_FUNC(pdev->devfn) == 0 is cheap insurance.
+
+- Same pci_flit_exit() / kexec teardown gap from patch 5 applies when an
+  Endpoint is removed or unbound.
+
+Thanks,
+Priyank
