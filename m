@@ -1,79 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797372691;
-	b=4NLN4MqpzBgHAEzHEnZRLy/a617l3bZRDOswQzBctFTqkW3Mek+zdib0CO3cKK7kvdV4
-	 +tYjVqmo1VGoPm16lK4+Esx93OV71l007h33aC0h/pjCCxcHWltxWOxJyfp+9IGrIuwTH
-	 YSqTWZITKwwG19gareuz5QNPa7VN0SOSDOHb3YaAl/0FeRZfwwsXmTn2yu3bXWH8mjuOS
-	 UWS3B+xM7Rwra2dqAHFQXPpC3nye8IupSAdJcG1wHyHk31H1Deu+EVQhngijYNxTz8/ZU
-	 PiDwAmyGcn/tUco2H6YyGfEwc0HMez89nvcuDQOWJvqcfXNlBMk/K1idtpBkcB0DMqg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797372691;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=M++qBRP5JQsouYt+7VmeE10tNjUFsXhjbOzbEwxxebc=;
-	b=sPvhjYqpFxI5pa1BMlvSkoxTxfd0KKqCd2XUiSIDWnxrQ5vyorMown2Zw66INduaDdQb
-	 3FEV+CzhpSXV6gcCcfd+APyH2trIxm3o2M0s+juHAOtbcxCz2kd3vdBuov5Pj99Zr8lqH
-	 LF1rGTREEwn3QRln4D99POSQwNWePhRn+iAfkejUcR8okGS4a9EjMwpT+gaj/OXZuA9H3
-	 7due5sX3CL7OLtT5hP+tZoeaoOaIqvrJXk5fUSgP16e19XeEgdntx1+O75Hdf/Sx26kRN
-	 55HnjXAm+wRTe1bQBo2ysQa4MGfjnyTdkuwjNXBGvRZ+YK6ACyn0VHZrZaeXRlkwNIg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UwFmsfRX;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9108606A31D;
-	Tue, 15 Dec 2026 22:11:30 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UwFmsfRX
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797372690;
-	b=Dqky1vc8KT++0yQvQdwGUF4jjzR2HxeZUacWgFhSdPr8R4FOKVcSZyG+uCHZqWkux7ja
-	 mhlnGcoZEJ2czMVu86tf2DnOiffWXo+a5VEUB3STpCMfSdM/qXH4WDMdL3mVxvGR1uXhU
-	 K3EtR6CwavmuAtCy1PBt1o6py0CC5xF+JESWY4SjDBmuQEgV8L7W1bltbxx8Ht6XdIJrS
-	 Rcc5lxB/X5Qh/DjOolHFc8wnu4B3bdX8qvfgYZlOppSifWa44mSneT0CiTCFmMW+eBtf6
-	 AY9XTg4O3kCBXfoMiGYfkc/Ut3p5GwNXNVyM2zndxp4HbILR3lLr/N6sEI/L8spr3LQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797372690;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=M++qBRP5JQsouYt+7VmeE10tNjUFsXhjbOzbEwxxebc=;
-	b=Sn3Q7a86+DWm5heDUl82GKa8SrEID5jevrn1tt6tPVeMyE9jTuEeh9KXuKlHSvLxam+i
-	 mybABeqoXq42x/YmFUebs+8PsIf5/rjLhquSMnOonmynPQYa4LQbJsEoPnp21814dlbhE
-	 yGoQBy8PiI/57IYh0xnwYCrVG6lbPDC5NFMslmWH3yegzN1bYn4ufd5K6KFXKRKYhUsPv
-	 UE+KrT6wjl8R0yyvrtNtZtI5uSLzG1lU2BYAVjtoHTkFkr4ANoc47gTLnsIgLP010OoiA
-	 uYUdbJZBcNs3fTT3FmVsHVKfhd3anY4rZGIn//ixnWD4EerzCnr14ikOXKOKixEErZg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.46
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797372791;
+	b=MWMq/B1MaILMaQt3hrHuuZCvdPG7/93QFHgHxCSQ9RQJmNkRXal1Ju7rsJMY/8DKM8YH
+	 gbEA7rqshtpyuPR6eBBag3QmMHbo6t6uQrLj32hbLN0FPPvtpfWS6n1JxSGcfXnxnTQHj
+	 iwyd1/us4WqyyNsistmMN99q7dvHrPPCfztFK8ZJ9EkUNq6uITQ80pl/qbn6z4SEYMEEb
+	 YXdTo2lpcST4jMwcwjvlqSR/B01Fg4zcUdSDpedS3kEvEnoAwB1/Ug1uqe3xRPLt2DhYK
+	 SPYvIhghbJ3297SKAufCtJGUtIIZlFigOfGp+K2t7+duOjH2UIVvKbO9Gg7NR/9rLSw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797372791;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=5KBESQZbE5lOxbPxJVzYK5OKGEaS4+Srnnl6BUMeRHI=;
+	b=oZhcdVU4zbFjLSNgfJHS3NNmv4rXpn9lgi9C5KSst9mmgIqSS3C82A1w4BAXVeLRQyrJ
+	 HAs24u8OjBHzb7dz2Ws4XuqhaQkwxiaeSfxjrlndvgN1NfJ4Pcg8TVZW76FvBMOfpJVSd
+	 h88iA2Hxw7cNY9kwuhx80vVlK2fqVWkd5Q1g8KubLlAc/+mVNNzP2eNEQ5gqm1TQyQZSd
+	 EQKNPWM5YYf7EU6toYkK+nj2m+ULVef9nslyzrssK4r5lSY6doqHxR6amZgMXTuVhq8jv
+	 9REShotxgcn2Dn98Ubx+oYnDfMpXX5nIsEKZ7gn8mM2mc4OAXKlK3w4jnpse7IQ1uHg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=tle.id.au;
+	spf=none smtp.mailfrom=tle.id.au;
+	dkim=pass header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=Y5PyRiM0;
+	arc=none smtp.remote-ip=209.85.216.46
+Received: from mail-pj1-f46.google.com (mail-pj1-f46.google.com [209.85.216.46])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E472B1F00936;
-	Tue, 15 Dec 2026 22:11:29 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797372690;
-	bh=M++qBRP5JQsouYt+7VmeE10tNjUFsXhjbOzbEwxxebc=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=UwFmsfRXvbVdBNGVvyz3aRc02x5RnYbwZi+CsnDmXg0zszghfGm/4QsUpFYjb4Gs7
-	 8UtjBc1672WG6OSEkkcfkJVhUA2Ut6gmEhQKHCmBnimia0JlsZH69O4HxDF/M9FJze
-	 tpdNHx3gJPNg6bBvyuPeqJ4naCcYMwB+mE4psQ97NZ28brSYv90EMJjdEw7mDYAnA/
-	 Jw/7fJZJF5tZgzbb7LXdJTQkQbyJEXa2kLn4M8DA39NdmjkjgEgYQ12OqlgjC4Qulr
-	 5os/TnLI1pz22f6qnyAiHU5cixB6SvqNXIH3libCdIMgn37lQUTSl0C3BbrRu91OlA
-	 RLhg4KhTv69Qw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 61B1C5438F;
-	Tue, 15 Dec 2026 22:11:29 +0000 (UTC)
-From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 16:11:30 -0600
-Subject: [PATCH] media: i2c: ov2659: Fix runtime PM leak when setting test
- pattern
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF0C606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:13:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7FF0C606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tle.id.au
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=tle.id.au
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=tle.id.au header.i=@tle.id.au header.a=rsa-sha256 header.s=google header.b=Y5PyRiM0
+Received: by mail-pj1-f46.google.com with SMTP id 98e67ed59e1d1-3b09a83d12aso825868a91.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:13:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=tle.id.au; s=google; t=1797372790; x=1797977590; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5KBESQZbE5lOxbPxJVzYK5OKGEaS4+Srnnl6BUMeRHI=;
+        b=Y5PyRiM0FBfuGMJ5MNrfKSN1PwtweJRl784TgYIw3xJA44GEWUWqgHAAtp1K33sNcZ
+         ITrhl3eUfnri9gO4k12xmAq7EAx8R1pdPfe8fAUX2t/bqWZyznBOCr01HZYhyzxScqgd
+         UdHaPprBUR+LjrThz7cNMRHJ1tIN4L2EqbOWZylC0Y9CZ9XeyoUZrhmuFlLl0n5NOp2K
+         32C5osfnQFL0mHbD7HNZIAPodxAmHNIcKgDum+5ULliWp85PAf9deLVt3VCKK/nGkZ2g
+         nTvH7CKCdchkBvko7Azy/hh1lx5JAp10vcGUGRfGviqSras6QdhNpw57lrH7yS3Jc0wl
+         MkwA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797372790; x=1797977590;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=5KBESQZbE5lOxbPxJVzYK5OKGEaS4+Srnnl6BUMeRHI=;
+        b=e7tNcvl2m7iqJDgyzWt7k39H5wnsgD/JHBoUrBcLsV2iaBk+ZSp7DQZmOIxjfom4Ql
+         vH63BfrUfsJSmzlXvmOIfGBvpIA0uTaU4UGmq9kiho45A12TF2Uci1ZmcecWr9v4RLU/
+         5htp9G4yyfdPvZWEaVanNrcqCbpwizi1Lv58rOokJEMngLV5hys8JQCKyhFBUbZoTJQO
+         aKeaBHNrv6iMjfXhoKg9r/qzrY2gVClFhsWXUr7neOoBb6PypWrLsMZqlaSKroEx91WP
+         3ssuW1CRPQYCIOpryKu8K6lIqyvgLaNAw3BzpEEJiFTOM/LoHd1KhkdqLKgIxVNu4sxq
+         DrIA==
+X-Forwarded-Encrypted: i=1; AL+hErEz4ZnWM3KOR2vdXCIR3IGd//jnrM0aNnENX4zLpj6spwNrO4dzNsRXe//z5bbfKaCKNl/tkYgk/DYj9+g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFRnYgqq4XJcCJEe4CjmP3hU/HAddI9TR9HX/reFclKN/uE8SHO
+	pmiYu18I8u0wv2GTm7U47N/smx/EdtZs0ZfdgbaopESwMo6yWHPbzbS9wJ/qNwt1fdA=
+X-Gm-Gg: AZFdTZfJRdlkdXIVMvsbX8Pz8dFhGjCjrbWoO7bBIfrpXOTFjVQR2w60zXgC+Cm9E2t
+	rPauJ/OqUYcpuA+H+TdmvrGCJZQPc8XDUOXl1jO6Z559jOnOWfxDIGRcIWq0xML9KMVASB+Udfp
+	r98bua5gBV+SQ5vrAm/2IEz8kXBDQQh7YrjEA2z+KRZz92YENzu+tYkVsF0SXil8ztNIXQSEZxE
+	6ZJ1hVzIxQ3cUxYfTzAgIyJacWNJ+n4IaEB5etL9mHapKYgSAHuJR3EViQYfOS5o6WBdDqeQuvM
+	KLE/lFMVw/PP1HZhniMWvfSz6hPu3Irc6dIpN4qAC76A9LkQAT9njffIF8tEJ7j6+4HslpvherX
+	SALbsdXgO/W82/B4cxE+bbgEpNU7ldBhXkyL6jv4ISN/CpZ7tQA4F7vsj5O17jJJLWDadEiI1tI
+	66pzPKCTG12dqI3EJKOWCfkzbu59jxYsEDdTm1TG1obuCw6ZKnei/y2HwJHem6jILXNbUyMgJCs
+	qXELMU6S6fyq9rY6DhGcqhsuNfwLNB3vtgtifQfUsHhgVkyzKT+AfvcgQaBNA1wByx3rd2uqxim
+	FHzKPP5mdtrLrVFI+zFHa9kF2zr1Nm3xptArb4LQ6bT6pP/bVI2eja5Onh4ViqmpEXt9cs5/ahC
+	cfhV5p2i1NXCmIhDgg4HsBv0FilcWUFI9UG1cxaN1Z3Wv3NTz3VzMzeNm9cpKXsE3yHgNrOLC1s
+	xLtQL5XmD9YbgefKxD
+X-Received: by 2002:a17:90b:1d51:b0:3b4:d22:8600 with SMTP id 98e67ed59e1d1-3b94c902f00mr37680a91.18.1797372789568;
+        Tue, 15 Dec 2026 14:13:09 -0800 (PST)
+Received: from MacBookPro.lan (2403-4800-34cf-9200-90fa-ce94-a96a-7eec.sta.dodo.net.au. [2403:4800:34cf:9200:90fa:ce94:a96a:7eec])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b94aefd74asm276465a91.4.2026.12.15.14.13.06
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 15 Dec 2026 14:13:09 -0800 (PST)
+From: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>
+To: amd-gfx@lists.freedesktop.org
+Cc: =?UTF-8?q?Trung=20L=C3=AA?= <8@tle.id.au>,
+	Alex Deucher <alexander.deucher@amd.com>,
+	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
+	dri-devel@lists.freedesktop.org,
+	linuxppc-dev@lists.ozlabs.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] drm/amdgpu: don't unload MP1 at shutdown on PowerNV (OPAL)
+Date: Wed, 16 Dec 2026 09:13:00 +1100
+Message-ID: <20261215221300.49296-1-8@tle.id.au>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,94 +101,132 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-kbug-l3379-v1-1-70fabd3f0a53@gmail.com>
-X-B4-Tracking: v=1; b=H4sIABG7IWsC/yXMQQ5AMBBA0avIrDUxlRKuIhZag0GQVkUi7q5Yv
- sX/FziyTA7K6AJLBztelwCMIzBDs/QkuA0GmcgMJSoxad+LOU3zQmRGSZVjgYnWEILNUsfnN6v
- q387rkcz+HuC+H7Lpx+VuAAAA
-X-Change-ID: 20261215-kbug-l3379-6c52571910bb
-To: "Lad, Prabhakar" <prabhakar.csengg@gmail.com>, 
- Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Benoit Parrot <bparrot@ti.com>, linux-media@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Zijie Zhao <zzjas98@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797372689; l=2078;
- i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
- bh=zGSOkyJUKDvDf8+DF/upE52KhW0cNGYEpIY8C75sh7Q=;
- b=60dqpOVdKy5LsldJw++7nbo5QtwP7LtUM7PNQOk4NGSiFFq0bVanLqXQgr46DPbtyetNC+DRS
- bkZtmD7Of5yBp+6KVWyNzXnjM0PhrrDT1zoR39RZ+AJSTnXJtb6lBit
-X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
- pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
-X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
- auth_id=1816
-X-Original-From: Zijie Zhao <zzjas98@gmail.com>
-Reply-To: zzjas98@gmail.com
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-From: Zijie Zhao <zzjas98@gmail.com>
+Background, for those who have not met these machines: OpenPOWER systems
+(IBM POWER8 and POWER9 servers, and the Raptor Talos II and Blackbird
+desktop boards) run Linux on bare metal as the "powernv" platform. Their
+firmware is OPAL, not a BIOS or UEFI. Two things about it matter here:
 
-ov2659_s_ctrl() takes a runtime PM reference with
-pm_runtime_get_if_in_use(), but the V4L2_CID_TEST_PATTERN case returns
-directly and skips the pm_runtime_put(). Each test pattern change while
-streaming leaks a usage count, so the sensor is never runtime suspended
-after streaming stops. Release the reference on all paths, and only
-when it was acquired.
+ - It does not run a video option ROM. The GPU is posted by amdgpu.
+ - When the machine is restarted, a card in a PCIe slot is neither power
+   cycled nor reset. It reaches the next kernel in the state the previous
+   one left it in.
 
-Found by a static analysis tool.
+The result is that on these machines a Radeon card works after a cold
+boot, but gives no picture after any restart ("reboot"), until power has
+been removed. The machine itself boots normally. amdgpu fails to probe:
+on a Navi 23 (RX 6600 XT), the MODE1 reset it does on init is refused by
+the SMU.
 
-Fixes: 2b4a07a0dd33 ("media: i2c: ov2659: Add powerdown/reset gpio handling")
-Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
+  amdgpu 0000:03:00.0: enabling device (0544 -> 0546)
+  amdgpu 0000:03:00.0: MODE1 reset
+  amdgpu 0000:03:00.0: GPU mode1 reset
+  amdgpu 0000:03:00.0: SMU: valid command, bad prerequisites msg_reg: 2 resp_reg: fd
+  amdgpu 0000:03:00.0: GPU psp mode1 reset
+  amdgpu 0000:03:00.0: psp reg (0x16080) wait timed out, mask: 8000ffff, read: 70000 exp: 80000000
+  amdgpu 0000:03:00.0: PSP firmware loading failed
+  amdgpu 0000:03:00.0: hw_init of IP block <psp> failed -22
+  amdgpu 0000:03:00.0: Fatal error during GPU init
+
+The first line shows that the card was not reset: its PCI command
+register still has bus mastering enabled (0544). After a cold boot it
+reads 0140.
+
+The cause is in the shutdown path. amdgpu_pci_shutdown() sets mp1_state
+to PP_MP1_STATE_UNLOAD, so the SMU is sent PrepareMp1ForUnload on every
+shutdown and restart. That leaves the SMU waiting for the platform to
+reset the GPU. PC firmware does that on a restart, so the next kernel
+finds a fresh card. OPAL does not, so the next kernel finds the SMU still
+unloaded, and the SMU refuses the reset.
+
+If the driver is unbound before the restart instead, which does not send
+PrepareMp1ForUnload, the same reset on the next boot succeeds:
+
+  amdgpu 0000:03:00.0: enabling device (0140 -> 0142)
+  amdgpu 0000:03:00.0: MODE1 reset
+  amdgpu 0000:03:00.0: GPU mode1 reset
+  amdgpu 0000:03:00.0: GPU smu mode1 reset
+  amdgpu 0000:03:00.0: GPU posting now...
+  amdgpu 0000:03:00.0: SMU is initialized successfully!
+
+The unload is already skipped for a GPU that is passed through to a
+virtual machine, where restarting the guest does not reset the GPU
+either. A restart under OPAL is the same situation on bare metal, so skip
+the unload there as well.
+
+Resetting the slot afterwards is not an alternative. With the GPU in the
+failed state, an EEH recovery of its slot completes, but the reset on
+init then fails with the SMU not responding at all.
+
+Tested on a Raptor Blackbird (POWER9, OPAL) with a PowerColor RX 6600 XT,
+on 7.3.8: with this change, the GPU probes after a plain reboot, with the
+command register still reading 0544.
+
+Closes: https://gitlab.freedesktop.org/drm/amd/-/issues/5056
+Signed-off-by: Trung Lê <8@tle.id.au>
 ---
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
+Notes for reviewers (not for the commit message):
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/media/i2c/ov2659.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/media/i2c/ov2659.c | 12 ++++++++----
- 1 file changed, 8 insertions(+), 4 deletions(-)
+ - kexec looks like the same situation on any platform: the next kernel
+   takes over without a platform reset. I have not tested it, so this patch
+   leaves it alone. If it is wanted, the helper could also return
+   kexec_in_progress.
 
-diff --git a/drivers/media/i2c/ov2659.c b/drivers/media/i2c/ov2659.c
-index 5bc30e7b8325..275dd5d76683 100644
---- a/drivers/media/i2c/ov2659.c
-+++ b/drivers/media/i2c/ov2659.c
-@@ -1231,18 +1231,22 @@ static int ov2659_s_ctrl(struct v4l2_ctrl *ctrl)
- 	struct ov2659 *ov2659 =
- 			container_of(ctrl->handler, struct ov2659, ctrls);
- 	struct i2c_client *client = ov2659->client;
-+	int pm_ret, ret = 0;
+ - I have only tested a card with SMU v11. I would appreciate advice on
+   whether skipping the unload is right for other generations, and whether
+   a firmware property would be a better test than FW_FEATURE_OPAL.
+
+ - On warm boots there is also a delay of about 40 seconds between "register
+   mmio size" and "detected ip block". It is not affected by this patch.
+
+ drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c | 21 ++++++++++++++++++++-
+ 1 file changed, 20 insertions(+), 1 deletion(-)
+
+diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+index d671471..c20b094 100644
+--- a/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
++++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_drv.c
+@@ -40,6 +40,10 @@
+ #include <linux/suspend.h>
+ #include <linux/vga_switcheroo.h>
  
- 	/* V4L2 controls values will be applied only when power is already up */
--	if (!pm_runtime_get_if_in_use(&client->dev))
-+	pm_ret = pm_runtime_get_if_in_use(&client->dev);
-+	if (!pm_ret)
- 		return 0;
- 
- 	switch (ctrl->id) {
- 	case V4L2_CID_TEST_PATTERN:
--		return ov2659_set_test_pattern(ov2659, ctrl->val);
-+		ret = ov2659_set_test_pattern(ov2659, ctrl->val);
-+		break;
- 	}
- 
--	pm_runtime_put(&client->dev);
--	return 0;
-+	if (pm_ret > 0)
-+		pm_runtime_put(&client->dev);
-+	return ret;
++#ifdef CONFIG_PPC_POWERNV
++#include <asm/firmware.h>
++#endif
++
+ #include "amdgpu.h"
+ #include "amdgpu_amdkfd.h"
+ #include "amdgpu_dma_buf.h"
+@@ -2603,6 +2607,21 @@ amdgpu_pci_remove(struct pci_dev *pdev)
+ 	pci_wait_for_pending_transaction(pdev);
  }
  
- static const struct v4l2_ctrl_ops ov2659_ctrl_ops = {
-
----
-base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
-change-id: 20261215-kbug-l3379-6c52571910bb
-
-Best regards,
---  
-Zijie Zhao <zzjas98@gmail.com>
-
-
++/*
++ * PrepareMp1ForUnload leaves the SMU waiting for the platform to reset the
++ * GPU. Where the firmware does not reset PCI devices when the machine is
++ * restarted, the SMU is still in that state when the next kernel probes the
++ * GPU, and it refuses the reset that the driver then needs.
++ */
++static bool amdgpu_no_platform_reset_on_restart(void)
++{
++#ifdef CONFIG_PPC_POWERNV
++	return firmware_has_feature(FW_FEATURE_OPAL);
++#else
++	return false;
++#endif
++}
++
+ static void
+ amdgpu_pci_shutdown(struct pci_dev *pdev)
+ {
+@@ -2621,7 +2640,7 @@ amdgpu_pci_shutdown(struct pci_dev *pdev)
+ 	 * unfortunately we can't detect certain
+ 	 * hypervisors so just do this all the time.
+ 	 */
+-	if (!amdgpu_passthrough(adev))
++	if (!amdgpu_passthrough(adev) && !amdgpu_no_platform_reset_on_restart())
+ 		adev->mp1_state = PP_MP1_STATE_UNLOAD;
+ 	amdgpu_device_prepare(dev);
+ 	amdgpu_device_suspend(dev, true);
