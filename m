@@ -1,60 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.48
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797316746;
-	b=y/iHfowdeNLGqssOzsyML338ZinychUmmuhTyPlOJ0h19/Yoi3pT+5qsZiUvQ2pisIYq
-	 TW92FMiA42Gyy5U2b9FzJinqxTKRrwe76WJXwGsytQr4yyRFrp56cX0hbv2sDCJyumgC8
-	 bxxao/xZy3RuUWh+I9EosfTZnsz/moy4IsLzUazHmfkX5qTfakBz0yqNn+tEFOyGHIQks
-	 /CGdCiWqlVsdgPyLOx28G6HquLjvEpySnfQzeYxtPiVyOrNSnrEqbuQKESoRpQUs2c2rN
-	 VVoFlq46NRqKEZ0LeqH3QsMAmoFBvYSovPjskyVwnzad0woiqPzRQuyqQdJC5LEUvBA==
+	t=1797316818;
+	b=z0K10lOM+HmYn/UH8BRb+zTokHbMs4qMTT6zA+0XgkjmcPbdddQfk875mTEXu0S8o8ER
+	 1DUqnPgEwnHbGIzLvhQbS7LYQA+6mrvaq3orx8wWd4/ZyCeKJ5cVySBfOBNcPbIyXXx2a
+	 oT4o0BnuXnbaEA8pah7eIFg1aFvY20D3kzwJAx9kNLwOD5NXb13SQ56U8JDgfguSpj7cR
+	 9ODFLmOhfdXQQOL2AC8XAOpDO69BDVJWSWfsmbsznMAi6NOCr980QFHXRcQ3IOiCvFYf/
+	 n+f+gJJqaHmFMCVTlO67r03qdLPBnFd/uctORrMUmN9S02wnXP09SqXU9PS8FNBEPzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797316746;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=Z2Umh9P24lDN9GxUK3a0ZypVAwiJ9elPuayaauKGfx8=;
-	b=VPeuuFfz1CdJhnD1HJ5aJ3hlF25vvSn+HaTS+d8+uocUmP/xGmoZJVar7asvls21rmzt
-	 1aNHHfIRnRK1Z573fziwUIbw66iU3CPbBunbEoJ9aTJ2ntu90b8pBcII0BN9HID30I6OK
-	 lHXdHFPbpsuJ62lxuzy+eJum6DkM0aKi0kJKi/+VkoLAbta1F9k1h+5GiDByeSEcdu5nf
-	 tE1MX3aOMAK7bi7W9nd3NBgxfbu/y9oiuEuqHjbjCD/87aMLNB/ZvWV+gZbxTMK2PSciB
-	 3wz1rsgsTwSNdZsw8xKOYN+eyzvfFaGobbKEKB3jAA03xhf3tmNbbN91T8qUZCRBsAg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797316818;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:To:
+	 Cc:X-Mailer;
+	bh=RuLM34orFIsKEnLnGz9SHDDFZRSFVj2qdXcbGDvxYhI=;
+	b=yUiTFvBiWpws2Xs5U/hWx9IcXzFj18fs8q85kKW7xXCpvdY8vstcrwnzH9r5/mvyw+Yo
+	 5W5hm/a44p7l2NDzPK5NTrYoA8zmmapBJKa/CwsNsylHQ9S8Xz6p54VtzYyuK7+TiVlLi
+	 MWCKmVGpaBMjEHyrl9Lpx9JUfV5I3fB9toPWVceQVVULwYnQDyYSofprXDrwpOteExfXH
+	 kgpycCaJwHIvArJVT567yuICgEyqmh1LmM/H4pGKsfQI0ZhTTmxpY+wKQe+P1o3eD0NYw
+	 PVDn/1NzJilGd8fnFAAYIgvikH1SZVbzfgrR1g+v/LHxBvNXkV5hiOEnFI6ghDhiKvA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPjqeT7H;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=E8kPyGMe;
+	arc=none smtp.remote-ip=91.218.175.48
+Received: from mta0.migadu.com (out-48.mta0.migadu.com [91.218.175.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E39D8606A681;
-	Tue, 15 Dec 2026 06:39:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 814D1606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:40:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 814D1606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gPjqeT7H
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1BCC91F01565;
-	Tue, 15 Dec 2026 06:39:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797316745;
-	bh=Z2Umh9P24lDN9GxUK3a0ZypVAwiJ9elPuayaauKGfx8=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=gPjqeT7Hl+W3dtmOR8WV7XQB9q57OpI6ui82q34piUBLQ97xfACzJNbGEIFnl0d8j
-	 kq7vazWJX99XdR0R2CIv9G8Z5GKsLeWXr8/Xu9ajrTsbU/92Xkfw9jwfzADEQjvs2X
-	 DnFA9p4moen1Mn+0u+r1os4ZAG2bDYvOCqSf314jhq2H0NiNKi5JJNRAFLIKTKJuqW
-	 /tj4UKZIyrsvJu0aTNzSGCk8Q3CG7hWA/iyZJnGfTMzTc2eYOxCpvPJvIOvmfG1tJu
-	 cNsUlGphhkVas2nCSO5vF+BRfW3rnh/9JbJ3/qVTCHJY2DFUuQk3KYAdzwZFWARxAo
-	 kSYgY2S5JW+2g==
-Subject: Re: [PATCH v2 08/10] can: ucan: Validate error and RTR frame lengths
- in ucan_rx_can_msg()
-From: netdev-bot+sashiko@kernel.org
-To: lee@kernel.org
-Cc: mkl@pengutronix.de, mailhol@kernel.org, pengpeng@iscas.ac.cn,
- haas@ems-wuensche.com, davem@davemloft.net, wg@grandegger.com,
- linux-can@vger.kernel.org, linux-kernel@vger.kernel.org,
- stable@vger.kernel.org, kuba@kernel.org
-Date: Tue, 15 Dec 2026 06:39:04 +0000
-Message-ID: <179731674469.3133.8201625167847430394@kernel.org>
-In-Reply-To: <20261213172231.3533738-9-lee@kernel.org>
-References: <20261213172231.3533738-9-lee@kernel.org>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=E8kPyGMe
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=dB3PR529Yjahd17dIsw+4H8VrDrLVpzVDw8hyc3GMnM=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797316815; v=1; x=1797921615;
+ b=E8kPyGMeKg0kFgK4q69UM15kj6fm7Xk5vaZ4hBcY0PuPhbB0t06AXOMRCIf6dPuDCbuYq1zV
+ 5huahUUkrZRJo297idb/BXpiHzaPwlPAp+9r5rFtud8Q7Ew0L1PR4s8wkqKjnWJE4Sc4ModiASk
+ UQWk4EVaU4Ok7c4ju/9Yj2Z0=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 855bfc225324727a;
+	Tue, 15 Dec 2026 06:40:14 +0000
+X-Mizu-Trace-ID: 855bfc225324727a
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Subject: [PATCH v2 0/2] scsi: avoid an RCU barrier on every SCSI host
+ release
+Date: Tue, 15 Dec 2026 01:40:02 -0500
+Message-Id: <20261215-feat-scsi-host-release-barrier-v2-0-4e18ee0470aa@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,98 +61,54 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAMLgIGsC/42NQQ6CMBAAv0L27BraIrGe/IfhUOgimxAwu9hgC
+ H+38gKPM4eZDZSESeFWbCCUWHmeMthTAd0Qpichx8xgS1sbayrsKSyonTIOsy4oNFJQwjZI7gh
+ GU9fek2mjKyFHXkI9r8fg0WQeWJdZPscvmZ/9O50Mllg5H9ylc1fv+/vI03s9R0rQ7Pv+Bexa6
+ ovMAAAA
+To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: Bart Van Assche <bvanassche@acm.org>, linux-scsi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+Releasing a SCSI host waits for an RCU barrier, even though only hosts
+that ran error handling have a callback to wait for. This makes every
+host removal slower, for example an iSCSI logout or a virtio-scsi
+unplug.
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 0
+Patch 1 makes scsi_debug free its error injection entries with
+kfree_rcu(), so that its module exit no longer relies on the host
+release barrier. Patch 2 calls rcu_barrier() only for hosts that queued
+an error handling callback.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Removing one scsi_debug host gets 31% faster and removing sixteen
+hosts in one write 33% faster.
 
-- [Medium] The new error-frame length check in ucan_rx_can_msg()
-  (drivers/net/can/usb/ucan.c:588-593) drops more frames than the out-…
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+---
+V1 -> V2:
+- Free the scsi_debug error injection entries with kfree_rcu() instead
+  of adding rcu_barrier() to scsi_debug_exit() (Sashiko review)
 
---
+v1: https://lore.kernel.org/r/20261214-feat-scsi-host-release-barrier-v1-0-439a35c3899f@linux.dev
 
-can: ucan: Validate error and RTR frame lengths in ucan_rx_can_msg()
+---
+Qiliang Yuan (2):
+      scsi: scsi_debug: free error injection entries with kfree_rcu()
+      scsi: core: skip rcu_barrier() for hosts that never ran error handling
 
-This patch adds length checks to ucan_rx_can_msg(). Error frames must now
-carry at least CAN_ERR_DLC payload bytes, and RTR frames must carry the dlc
-byte before it is read. Error frames also always get cf->len set to
-CAN_ERR_DLC.
+ drivers/scsi/hosts.c      |  3 ++-
+ drivers/scsi/scsi_debug.c | 14 +++-----------
+ drivers/scsi/scsi_error.c |  1 +
+ include/scsi/scsi_host.h  |  3 +++
+ 4 files changed, 9 insertions(+), 12 deletions(-)
+---
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+change-id: 20261214-feat-scsi-host-release-barrier-d16699e1bd30
 
-Closes: https://sashiko.dev/#/bug/linux-70d98dfa-6f2f-4ace-9d79-e06e3a14c8b1
-
-> diff --git a/drivers/net/can/usb/ucan.c b/drivers/net/can/usb/ucan.c
-> index a50e2e7e48a91..79d283e953f83 100644
-> --- a/drivers/net/can/usb/ucan.c
-> +++ b/drivers/net/can/usb/ucan.c
-> @@ -583,7 +583,16 @@ static void ucan_rx_can_msg(struct ucan_priv *up, struct ucan_message_in *m)
->  	/* handle error frames */
->  	canid = le32_to_cpu(m->msg.can_msg.id);
->  	if (canid & CAN_ERR_FLAG) {
-> -		bool busstate_changed = ucan_handle_error_frame(up, m, canid);
-> +		bool busstate_changed;
-> +
-> +		if (len < UCAN_IN_HDR_SIZE + sizeof(m->msg.can_msg.id) +
-> +		    CAN_ERR_DLC) {
-> +			netdev_warn(up->netdev,
-> +				    "invalid error frame len: %d\n", len);
-> +			return;
-> +		}
-> +
-> +		busstate_changed = ucan_handle_error_frame(up, m, canid);
-
-[Severity: Medium]
-Is this check stricter than the out-of-bounds fix needs? It returns
-before ucan_handle_error_frame() runs. An error frame with m->len between
-8 and 15 now loses its state handling, not just its payload copy.
-
-Only two branches in ucan_handle_error_frame() read the payload:
-
-	if (canid & CAN_ERR_CRTL) {
-		u8 d1 = m->msg.can_msg.data[1];
-	...
-	if (canid & CAN_ERR_PROT) {
-		u8 d2 = m->msg.can_msg.data[2];
-
-The CAN_ERR_LOSTARB, CAN_ERR_BUSERROR, CAN_ERR_ACK and CAN_ERR_BUSOFF
-handling uses only canid. The existing len check already covers canid:
-
-	if (canid & CAN_ERR_BUSOFF)
-		new_state = CAN_STATE_BUS_OFF;
-
-Before this patch, a short error frame without CRTL, PROT or RTR set was
-handled safely. The state change happened, and cf->len came from
-can_cc_dlc2len(len - 8), so the memcpy() into cf->data stayed in bounds.
-
-With this patch, a short bus-off error frame only produces a
-netdev_warn(). can_bus_off() is never called, so restart handling does
-not run. The bus_off, arbitration_lost, bus_error and tx_errors counters
-are not updated either.
-
-The UCAN protocol documentation says errors are encoded as CAN error
-frames, but it does not give a required m->len for them. The previous
-code treated the error frame length as variable. It is not clear whether
-real firmware ever sends shorter error frames.
-
-Would a narrower check close the same out-of-bounds read? For example,
-require len >= 10 only when CAN_ERR_CRTL is set, len >= 11 only when
-CAN_ERR_PROT is set, and a minimum length when CAN_RTR_FLAG is set on an
-error frame. Then copy min(len - 8, CAN_ERR_DLC) bytes into the already
-zeroed cf->data.
-
-If the stricter check is intended, could the commit message say that
-state handling for shorter error frames is dropped too? Right now it
-only says:
-
-  "Check that error frames carry at least CAN_ERR_DLC payload bytes"
-
-[ ... ]
-
+Best regards,
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261213172231.3533738-1-lee%40kernel.org
+Qiliang Yuan <qiliang.yuan@linux.dev>
+
