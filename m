@@ -1,60 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.85.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797328245;
-	b=t3JUVwGr0LvJND4UvvlkPo7Bddml39cdWfKhBvkQjBpQFow7VPyYCTsndTJn05YzTwfQ
-	 iCoLzqzUlQEY1rQUU5olXthrw4XoP3A53Ld2wgeMGPZ3nc7NcI6FlpoZl501nYA5+cwZ0
-	 FOxkXwOsDwAjqtNJCFL4ysuZQYGsUtpGXGAq0E9zV6lAHwOX6eSLXbshT1LdsbIF+ma0/
-	 5ZoUdslQl+iSQYWEjYMdIc+7VpRt42Kp/Ltz2RdxwIECDXOHTJPLhkj2Y3+WaXHBn/eU7
-	 mU7ht5FNmUZ5Ok82bcjTMH3rjlJRW8AL8jSJ6LH9OOt0fYzSPUtNFpo+Tpk+FNWDKpQ==
+	t=1797328300;
+	b=M6TrspnxxlmXbxWObdTEZxmaTc4x49KgpK9NNx+FytK8PmDcHiyalPiJpQNfRx+fNivx
+	 EGvWBGMVt2pPNUVu6t5um7ZicKUyXpHZhxeyhmbOfVlLNQ4qpVpugVIK7XQgzf4l5sSci
+	 4AJIjBAylgVX7LxvA4mGXjc913iCAIygQPH7Y8Ks1c44XFDhkSDlKk46l9iqA9ewIrq7P
+	 8BReYdBOB/ciBuno6P0t5Zq65RId2NNZfApz/OvvFheghrRZ/sffhD0XvVcv2eDFRXJZh
+	 He5os1DN9jn+yTg/zAB8bKchO9n9Wh1rFLOcwdMk2NmMI367EikQPVgPwPFuTfwL3Zg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797328245;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Last-TLS-Session-Version;
-	bh=bPL8sj8L+Rvc6Fzmqg7860qLphuk+vm3mFsMVt6/P0Y=;
-	b=T/hAqEYYaBiQUzvl/e8W7oivfza0Uewob+m4KZ6TkUY3u9Vm3Zo9tScSGf2bT/wSqXd4
-	 WOFw/a4PYxf0ho/qrvSJfsvl3z/SHT39CjtwRa/FmTX58iin1swkrkAXlqM1NwvRl/xaf
-	 qWuLRz8konZSAc4H5Tvw5j3nuuFIfDpT5h5evL3QSn7Uv36y1h0wkbnD6rimQty3XhFur
-	 AUve1EFDOAAsUUrIpdh602eiTYxvsALZn9pqWjJ87f9fAg2RekatdifxqKo3SnBCz+NqA
-	 4dncygY3P2fXt2c5WDZMByx7npwW4N/Zt6UsBvV3u0M7uxdGweG0rkvKV/sQWN13IXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797328300;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=cV87XjG3221VNvxsQ8fxboJ1q33KzmOj3B5aVcg9LVQ=;
+	b=0wCBRGHdUd7mc0pyxlxh4vQYr3eW7VnMYdd0pP3LjIyoakeAuhn+u/QusgtsIY6sziAu
+	 XZN3OYHRhyEGMvUiwitNGbWPpVvjkdsFmXmKNAbHgY5POsutrh8l532fMzFYnxOHxAxW5
+	 RMMWz941+U1YSbajB9fdN4x4GQLlmexlAXJZnO8NPC6RNcmVTiToUZVp75z3wNabuNb1M
+	 6LPPn2ikAgubaxPPWmXn+53Ey2wXs1vs619sfb3z5SlbYCt9PSUZLE5Roq7cTsoIIMJq5
+	 zTGjDS61BCtzIxRHLnZ0tRQ/WXyq7uJLL3KOHdYfrqXJhq8dUatWMgWHw41RsbxqP/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bJsicK13;
-	arc=none smtp.remote-ip=185.246.85.4
-Received: from smtpout-03.galae.net (smtpout-03.galae.net [185.246.85.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZBdcbJXO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C5DC606A6AF
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:50:44 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C5DC606A6AF
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 206FE606A31D;
+	Tue, 15 Dec 2026 09:51:39 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=bJsicK13
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-03.galae.net (Postfix) with ESMTPS id C36D74E419C8;
-	Tue, 15 Dec 2026 09:50:43 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 90D9960080;
-	Tue, 15 Dec 2026 09:50:43 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 065E6103C1C3A;
-	Tue, 15 Dec 2026 10:50:40 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797328242; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=bPL8sj8L+Rvc6Fzmqg7860qLphuk+vm3mFsMVt6/P0Y=;
-	b=bJsicK13GKxR6bpUOVZDWrD0BZ/7iO+5NzuIXpPBvH0BemFi5Jl8TS9O9kTJuwfNwsPW3N
-	AuJzV534iMqW0TD5YJsRheUnGAkwKk596KXs193tPXFlp/oaorlpLaT0GGZ3IkgC7EaU0A
-	Knl113aSw3tHO6EqWJXgRUN8+Rcs1Ie9Ru09mGl7LHMT0XFfwN0KRVgjpRXA2JFBf9hXOz
-	WMEUtz+5xyP9ylh3EMf3YmRv3LJylLGMRuiff8riIrc9bG0HHrcZA9OSWSAkapSih9qgAb
-	wn82tbnedWBqdeY8XgecuVrKrNbvOvH3UCOa+glg77woglB8v0ybWv/11R9Dxg==
-From: "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
-Date: Tue, 15 Dec 2026 10:50:05 +0100
-Subject: [PATCH net-next v3 10/10] net: pse-pd: tps23881: Add support for
- Vdd and Vpwr power supply
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZBdcbJXO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1353E1F01564;
+	Tue, 15 Dec 2026 09:51:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797328299;
+	bh=cV87XjG3221VNvxsQ8fxboJ1q33KzmOj3B5aVcg9LVQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZBdcbJXOfjps3T83FKCr0cfhple/SX7sWZZwBaQJC9OvInxQjWMCxfGGINVRZHL3v
+	 t8SUAQ11d+hnVmD/m2k/ZI059gxq61h/LlJKQ7FBt7Ln9KmHQS2VALr3f8H4ZqriP+
+	 rMb2HAe59nEBEk3PxcksI+Zl4TXLpq4tOTxmsJBZiYnUqZRJGJ5/A96yi/aK4GeOmq
+	 T3irwsmPOFImFr6oI/GgB6Rd6qgS67k6M1g5WO66K15e4XspsuHatAFX2VCA/y4K12
+	 PMKP2tbQdB7C8XJ67MWuxciMwswNYHVdN9VSsAnXn3bE6QrtYGoezudsuAkt0U7rIS
+	 XJVpZd5UO+/4g==
+Date: Tue, 15 Dec 2026 09:51:34 +0000
+From: Lee Jones <lee@kernel.org>
+To: Mark Brown <broonie@kernel.org>
+Cc: Aaro Koskinen <aaro.koskinen@iki.fi>,
+	Andreas Kemnade <andreas@kemnade.info>,
+	Kevin Hilman <khilman@baylibre.com>,
+	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Graeme Gregory <gg@slimlogic.co.uk>,
+	Eduardo Candelaria <jedu@slimlogic.co.uk>,
+	Markus Schneider-Pargmann <msp@baylibre.com>,
+	Laxman Dewangan <ldewangan@nvidia.com>, linux-omap@vger.kernel.org,
+	linux-kernel@vger.kernel.org, stable@vger.kernel.org
+Subject: Re: [PATCH v3] regulator: tps65910: Fix OOB read and bit shift in
+ external sleep config
+Message-ID: <20261215095134.GV4353@kernel.org>
+References: <20261213174258.3583965-1-lee@kernel.org>
+ <179727840379.34690.324617898007295864.b4-review@b4>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,104 +66,30 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-feat_tps23861-v3-10-a6c9edeaf9e8@bootlin.com>
-References: <20261215-feat_tps23861-v3-0-a6c9edeaf9e8@bootlin.com>
-In-Reply-To: <20261215-feat_tps23861-v3-0-a6c9edeaf9e8@bootlin.com>
-To: Oleksij Rempel <o.rempel@pengutronix.de>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>
-Cc: roman@damex.org, maxime.chevallier@bootlin.com, 
- Thomas Petazzoni <thomas.petazzoni@bootlin.com>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Phil.Edworthy@addsecure.com, 
- devicetree@vger.kernel.org, 
- "Kory Maincent (AddSecure)" <kory.maincent@bootlin.com>
-X-Mailer: b4 0.16.1-dev-17221
-X-Last-TLS-Session-Version: TLSv1.3
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179727840379.34690.324617898007295864.b4-review@b4>
 
-Add support for the Vdd and the Vpwr power supply, and enable them at
-probe time.
+On Mon, 14 Dec 2026, Mark Brown wrote:
 
-Move the required initialization sleep time out of reset, now that probe
-can power up the chip itself.
+> > tps65910_regs contains 14 regulators including VBB at index 13, whereas
+> > tps65910_ext_sleep_control has only 13 elements.  Both tps65910_probe()
+> > and tps65910_shutdown() iterate up to pmic->num_regulators and index
+> > pmic->ext_sleep_control[id] out of bounds for VBB.
+> 
+> > +	if (pmic->ext_sleep_control[id] == EXT_CONTROL_REG_NONE) {
+> > +		if (!ext_sleep_config)
+> > +			return 0;
+> > +
+> > +		dev_err(mfd->dev,
+> > +			"External sleep control not supported for regulator %s\n",
+> > +			pmic->info[id]->name);
+> > +		return -EINVAL;
+> 
+> This will reject vrtc and vbb with ti,regulator-ext-sleep-control
+> configured, the schema accepts that as valid.
 
-Signed-off-by: Kory Maincent (AddSecure) <kory.maincent@bootlin.com>
----
-
-Change in v3:
-- Include regulator consumer header
-
-Change in v2:
-- Move the msleep out of reset.
----
- drivers/net/pse-pd/tps23881.c | 26 +++++++++++++++++---------
- 1 file changed, 17 insertions(+), 9 deletions(-)
-
-diff --git a/drivers/net/pse-pd/tps23881.c b/drivers/net/pse-pd/tps23881.c
-index 1b868e9aa3be3..de78cca508772 100644
---- a/drivers/net/pse-pd/tps23881.c
-+++ b/drivers/net/pse-pd/tps23881.c
-@@ -14,6 +14,7 @@
- #include <linux/of.h>
- #include <linux/platform_device.h>
- #include <linux/pse-pd/pse.h>
-+#include <linux/regulator/consumer.h>
- 
- #define TPS23881_MAX_CHANS 8
- #define TPS23881_MAX_IRQ_RETRIES 10
-@@ -1449,6 +1450,7 @@ static void tps23881_reset_assert(void *data)
- 
- static int tps23881_i2c_probe(struct i2c_client *client)
- {
-+	static const char * const regulators[] = { "vdd", "vpwr" };
- 	struct device *dev = &client->dev;
- 	const struct tps23881_info *info;
- 	struct tps23881_priv *priv;
-@@ -1469,6 +1471,12 @@ static int tps23881_i2c_probe(struct i2c_client *client)
- 	if (!priv)
- 		return -ENOMEM;
- 
-+	ret = devm_regulator_bulk_get_enable(dev, ARRAY_SIZE(regulators),
-+					     regulators);
-+	if (ret)
-+		return dev_err_probe(dev, ret,
-+				     "Failed to enable regulators\n");
-+
- 	reset = devm_gpiod_get_optional(dev, "reset", GPIOD_OUT_HIGH);
- 	if (IS_ERR(reset))
- 		return dev_err_probe(&client->dev, PTR_ERR(reset), "Failed to get reset GPIO\n");
-@@ -1481,17 +1489,17 @@ static int tps23881_i2c_probe(struct i2c_client *client)
- 					       reset);
- 		if (ret)
- 			return ret;
--
--		/* TPS23880 datasheet indicates the minimum time after power on reset
--		 * should be 20ms, but the document describing how to load SRAM ("How
--		 * to Load TPS2388x SRAM and Parity Code over I2C" (Rev E))
--		 * indicates we should delay that programming by at least 50ms. So
--		 * we'll wait the entire 50ms here to ensure we're safe to go to the
--		 * SRAM loading procedure.
--		 */
--		msleep(50);
- 	}
- 
-+	/* TPS23880 datasheet indicates the minimum time after power on reset
-+	 * should be 20ms, but the document describing how to load SRAM ("How
-+	 * to Load TPS2388x SRAM and Parity Code over I2C" (Rev E))
-+	 * indicates we should delay that programming by at least 50ms. So
-+	 * we'll wait the entire 50ms here to ensure we're safe to go to the
-+	 * SRAM loading procedure.
-+	 */
-+	msleep(50);
-+
- 	ret = i2c_smbus_read_byte_data(client, TPS23881_REG_DEVID);
- 	if (ret < 0)
- 		return ret;
+Thanks Mark.  I'll look into this.
 
 -- 
-2.43.0
-
+Lee Jones
