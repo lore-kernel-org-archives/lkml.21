@@ -1,120 +1,76 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.144
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.218.70
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348061;
-	b=GcxBLdfZvGfyH2+O20lYj4bDCELELav5FdGeM1v9GfZOUbvzpUy3r+DxBo7KDq268YNd
-	 R8zkPRSZmVUmwZRU0Tg1bZunb2uTlTSkSNv3K8ZVzkyK79y/DvymRAkvtKUv2GKs69NsX
-	 Itotr75fm0wSfeBcf81W5cfJAv+8Pmc9cqRHuYrZDind6naxmujqYMyBeIUU8v+sSA5qF
-	 +2u7Tic/bYJyZ0gVYGslVkGCHseFFDYDi+VIWMcK3nK265I1/NdEqWH2DvKkutp0Rhjui
-	 9DlPDB6W+9gjQINFanXlMioW9zVf2qIA52XRZHfjgw99rhRO7VEBs8GOhWgLF65uo3Q==
+	t=1797348100;
+	b=VlhgFOQdKs0iki9ASCebMkdBh7QKQkguzYK55lq+3Opy9tTD+Kt5/YIqtZnHk2FEMbgh
+	 Ho4efkMeHnbDFbEMv+K6+hIdTw0t6teDY5YkS7aHo2YnZjgbyj11YQBzR706+CGmeTdsY
+	 NsBPgVG21DALbpCcccsA/JMHuuH3lPxNmm4SfWZlFeZd34N0+SiMlG0M+btLXi6HTye32
+	 r8i2xwol/e+E9Q65DBepXmVMTHfxNYssspUoCF11DiNh9/LEYuzonZX4+t0TPNJCd4+6p
+	 fr2FjNqQiz+lfI3HGdKpRM+FjA06U6ny6FFusuneunk63I6eheZcRbyTjk06HPSKyFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348061;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:Mail-Followup-To:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=DKvdYcA4SkN+QTbpOmBLCJhdln5w4d++CA1W4/eWRI4=;
-	b=a+bHWC5Q5ndMtFrRWcEmh/KTdS+DUcRMZmYyUp7XJL/R9dwLrDxCIVdy/55P1kKfT4pD
-	 Pup4qdqe/9QHqUiP9+KvNs88QIrrySdMcSh7nJSK9IjsYM5Q46nBcxbKIHrzjQrDsnP5f
-	 qlxEZuVJ2lqiikP/xBPloL/Y0ApUWprz1ZJvRc05F5ShDiwKMsV+tvvxqMQkkBS3SZJXi
-	 422BOtSrk3+rknSXNOkXsnfcuks5euxrmrmM6N6JKrhmiZ4G1vzYkAuDFbGeI6JC2tl5S
-	 UJn1DgsAEOwZp4eZfWeUF3UsiSjA7gEBY6jAj7wlK47sPbGt0tLNpdt/9w6onEy5qzA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348100;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=bmgbgpPQ5cVA1KqRgQkbChd44AKCzrnga+dJ2qSS4is=;
+	b=FSRZExPrSvwI5YgIeV3UDEkrDDPB9roXlEvwY0wJa1RYEa9FkWusyseBnZjM0TGathH0
+	 H6cfIRXlWGBaKSGoq18+Fi0b0IFuwVi/fUBwzvl2UoDOb6gWkiGOtDfxCOE9sQJuTw+wV
+	 jlpYUvB19JlAarj87R1V8JNvgHPnz8tssYmOuU10BmlKXSiHD7/vLNNLp2hIHhgtSbPia
+	 QerTMxeEHnrZnf5qAbLw8uEV7UFlO7VqihR1pbKv0C3gdC9BJx4dmSzXu7OmRX3RsPdUg
+	 NIEOIqEna4wr1PN3gCopcnmHDmaUvC9qZq7ywzW4Mq4qXBWdn5jMZdkDEBhbmZfXjfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=sakamocchi.jp;
-	spf=pass smtp.mailfrom=sakamocchi.jp;
-	dkim=pass header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=A3lbJZx+;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=GAnDfI8m;
-	arc=none smtp.remote-ip=202.12.124.144
-Received: from fout-b1-smtp.messagingengine.com (fout-b1-smtp.messagingengine.com [202.12.124.144])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--gnoack.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aitVIF4q;
+	arc=none smtp.remote-ip=209.85.218.70
+Received: from mail-ej1-f70.google.com (mail-ej1-f70.google.com [209.85.218.70])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABEAE606A336
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:21:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABEAE606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=sakamocchi.jp
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sakamocchi.jp
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5EEF4606A326
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:21:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5EEF4606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--gnoack.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=sakamocchi.jp header.i=@sakamocchi.jp header.a=rsa-sha256 header.s=fm1 header.b=A3lbJZx+;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=GAnDfI8m
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailfout.stl.internal (Postfix) with ESMTP id 165CC1D0006B
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:21:00 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-02.internal (MEProxy); Tue, 15 Dec 2026 10:21:00 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=sakamocchi.jp;
-	 h=cc:cc:content-type:content-type:date:date:from:from
-	:in-reply-to:in-reply-to:message-id:mime-version:references
-	:reply-to:subject:subject:to:to; s=fm1; t=1797348059; x=
-	1797434459; bh=DKvdYcA4SkN+QTbpOmBLCJhdln5w4d++CA1W4/eWRI4=; b=A
-	3lbJZx+NlpUA5h+YGPgC/ddZ1HDpEQBaxz6Qw5E9o1i5y1L1zVqfqLtHpwXp+xnH
-	z+LmyOMJC/Ra5gSa/1qiKP3d+1OuoZvj5xWZtR25b2m+fpy+dQlpeKS833olQGyy
-	nrLM9hHgvsvNe05F/WUk47CS92Y4yZoyLnZZU1ilagb9WM1nlEpKXW3jq9HydC3y
-	TCJEg+Fy6lpCSbr+HhxJvvsS/tWhvwpWgQCeZvH7BorJViea0BrbohRvwzQ5724L
-	3UoNQpzWjGIAb0fe1g3xG5dynPEMwz0HKoB9c5xEESfEhcl2ZshM2C5gy+HX4sWB
-	EP7hrVX/7oUtrxx/D8I4A==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-type:content-type:date:date
-	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
-	:message-id:mime-version:references:reply-to:subject:subject:to
-	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
-	1797348059; x=1797434459; bh=DKvdYcA4SkN+QTbpOmBLCJhdln5w4d++CA1
-	W4/eWRI4=; b=GAnDfI8m+pa1IXj3wg4yvWvNZT166+7Y/DCN73G0cYSpewDytBA
-	iF1xs0hwyh8XICbN84fyNe1vN2tTCDknz1gNSoQQjKc2f42HtU9GQdEkjdetnq5P
-	9SnEyVW+4W3TvqQWInk1qk+tlxfMoWOkfaWtTgk+ptfh9rMoEagYkHdv5iUETS80
-	bwwi4tHTDdv6wRRQ5aQXxBHXZ3apDioJdHFMaLFILgyK1JIrOCXXsp4EoLIRE1c3
-	cGo7GSg6722XkpMOBU+eMDpO75NHRGpUmebo5lW8uXqZHDARhJ4xNHHH6sAnzueD
-	r0K1YSt2LF6uFx9ooR5016xsMSBhmRlzI2w==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=sakamocchi.jp a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797348059; d=sakamocchi.jp;
-	mf=PG8tdGFrYXNoaUBzYWthbW9jY2hpLmpwPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:PSkDJEJ0yRUirRerdZanBAVXWIRRgLKrNAeu4ZH3UJ8LMe2
-	UjYuHWbIc7HUklRnwrH+HqGmdQ6QuSom5oQNDCgYj6+UebQj1nDEhQRn50OjU4BM
-	0TT9ixVxo40dy00OuhA8mscKnT2WY4QxPuJmaHRCYfQLOkq1GPz7F66M/uT6fLg8
-	PrhzbplIaGrsPjfTb7NOrzSpkS8ejfqKqn+2I/LgRcbkLGA0ubRUJTANEibPvS+f
-	prnJmbDJ8Gs9OxJJsWVJYBg8oFbCV1VDwSsJOpZ4NGczhWihrMiU4uidkgSckc1j
-	14A0HvFgybhVveD/ZOLBI0s1Aeg61WGOGpB6p9g==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-type,date,feedback-id,from,
-	in-reply-to,mail-followup-to,message-id,mime-version,references,
-	subject,to;
-Message-Instance: m=1; h=sha256:PC6XSFSoFCBneeyMyIYWSgV3cNWLo/xbIgxwXjL+e1g=:HNUp07QfphuT77G058XiYJr0zYl6BeBGgVmOOHkxZvU=;
-X-ME-Sender: <xms:21ohaxXIx1CHQUYhSCjDurf-uS1hJGSN9egfBXBMcYvKh0YpGsTfJQ>
-    <xme:21ohaxuQwJYgasQTvINj3v_Ghp_drAd5qj0xhttYL9iVsejl1HnuFrMvXTUywKX-i
-    o9QWBKdMIMETMO1neoYvslnQkEHXl5BnNUIVJCAhlAVP6UzmCR9dEIB>
-X-ME-Received: <xmr:21oha1WnLOIwbZgmy69ePR3owaoZeh9s2dI6JvVsC4KvMQcq2tzGfs4V8zHdgjeWzF6Pgv70hWpw0QwBhjaCLEi1CcX8H4Y>
-X-ME-Proxy-Cause: dmFkZTGm5n11AQkAbP79yza702RGLv2dTvn6qm+0hrRKsMfSvBQB4s/khzSPfnqN4LHPu9
-    P6ERndoO8QjwFeo9ILs4pJzbEYpyTmb911PM5CROl28msH4IYdFt42/EFXElVg38rlhx+B
-    5adCOCONgFVsUhUuL53CSGnWzj1Z/niT62RYGX0nROuyFtoOf3Kvv6WqG1VeXkzo7Z93Zh
-    qPHGSQj9Ba704xPIRJCB0cvWPqNz0wp9vMn9W1X8HqbQbIJv+HPgX+Onl7IVbhCiUfAiEG
-    umqFuNUHdfNmLzjjopQIycxCiTxMBMbBCS1FPVO4MCF+vGk3RUhpxwgN/so6KEGbFD4iW2
-    s5mAYOsuyqZgr9XDmhmFKm+wvu7aQsti4T6fHQOCiz4NpvkxJEy/BoqgXNiaXcY3khFNlM
-    u6w4g0rAvQn61/8fZmEaUS5T6EMqnmHzPFyDof6fkKJw0kUQalteRMeT1+b8W/h1LcdrPN
-    zlwR2GUux0l+IgVf3rgB+lG9+sC5c6wmbXb+cQCQK3Ml5jg+qve0hjPVBZ5JIPsJXxrVjI
-    S4uzOAaCMhe3y1xpYIjAasA6dbSNiMqBDTVjwMJBNxH35tpYDhkfmIBUq0b3Nc8h4JbEvT
-    8T4asUI1BnZdh2+wMpRHvr+jVyNS/WdAkkXmp+QidJkKWeiLF37NC163aVYQ
-X-ME-Proxy: <xmx:21oha8ld5MaHRMJwYYj64WJ01o0zFCxyD9H0K242WQNnn9De0jdM_w>
-    <xmx:21oha2aStAyVhbddP-aWVS_9erm8x64jlxYfEKOWhUAFPHcbT1ZtnA>
-    <xmx:21oha3MHkueFXJDlUawrVgfpZo4Q2gxwK9c60EUfaWUNZEvUf8yp2g>
-    <xmx:21oha7azIxEf4wWzmnlC3yLkeVXj-8FGFxpInH5QZZuHV3ZmDTP_rw>
-    <xmx:21oha9JGRLxG_ESwggglZjrmm6TYk3xzNbCp1WQGOOtdiXtTgcuG8hfW>
-Feedback-ID: ie8e14432:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
- 15 Dec 2026 10:20:58 -0500 (EST)
-Date: Wed, 16 Dec 2026 00:20:55 +0900
-From: Takashi Sakamoto <o-takashi@sakamocchi.jp>
-To: linux1394@lists.linux.dev
-Cc: linux-kernel@vger.kernel.org, linux1394-devel@lists.sourceforge.net
-Subject: Re: [PATCH 0/3] update linux1394 mailing list address
-Message-ID: <20261215152055.GA90295@sakamocchi.jp>
-Mail-Followup-To: linux1394@lists.linux.dev, linux-kernel@vger.kernel.org,
-	linux1394-devel@lists.sourceforge.net
-References: <20261214093100.13389-1-o-takashi@sakamocchi.jp>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=aitVIF4q
+Received: by mail-ej1-f70.google.com with SMTP id a640c23a62f3a-c56131d881eso89830266b.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:21:39 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797348098; x=1797952898; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=bmgbgpPQ5cVA1KqRgQkbChd44AKCzrnga+dJ2qSS4is=;
+        b=aitVIF4qOuKPiI1nIsSWqHOJvw4DMEgj7IGoTczrvznxf1yD2CayW+tr+lW4xtNSc9
+         Ksn6YokfliD3stGDJSo/knmomMiOZot5RuyDSEQHQPbhDa1FkqXY9QxrcgPFA8P3aePg
+         YXGneqrUgmwi/9FO6NG3q+0izEbi8OWUkgfAGASKx75cPQyygYJ7nzmhBM/D25ZvP2ln
+         qKerpPxG56eyTgQfucoRTXgvrK71VikyRdEeo4hRiS++KYW1p3azi5JX61WSAmSkP3jq
+         zr0X9OqK/f57oR/t6axrdOMVJTVcr/SoZnyBfBGw48O2VnlGbGkdGVWvf9+JoWxOmEy9
+         1KZg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797348098; x=1797952898;
+        h=content-transfer-encoding:content-type:cc:to:from:subject
+         :message-id:references:mime-version:in-reply-to:date
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=bmgbgpPQ5cVA1KqRgQkbChd44AKCzrnga+dJ2qSS4is=;
+        b=jjmcdfl2+/lnT+UtmvRiOAPlikXCD2N0rCZp5Da/o9wjFYMjI+DSMciykpFMtK/pvZ
+         UIC+wCqUIuGgEsEku815Grg58p/andOXnz3WkYUBRiZKYosaKpePx4ELS/gRUGcGsNm8
+         X+Q/Kc6mA9KRSyXCbDDabqkCMJUOHOYRL7y3gz8nzhZi5/9gFNj8ta73GMCHFSY+yuke
+         BU9RgSW9b4ZXmC8KkJBgOhgG/IDDk5xY3i9MP6jzVPmCf2N+LuHZr5bfCCRit5SJefof
+         vj7sz6cHJgHXFXPE+9x/wkdS2e9izcfeThWzWC4FziP7a/CDIE5EBUxzfHz0R9864E9m
+         W7Dg==
+X-Forwarded-Encrypted: i=1; AL+hErER6USAstvsCj1aUrWQg6n1nU6DI2m5/lHrxiU/s5yD0Ubywmi1Bn1wZd3yTuxVcvPsJagXJ+qu+hR2dc4=@vger.kernel.org
+X-Gm-Message-State: APuU4Z9r1BiVNd5vvhFg2x/QkgUG+i3erueZilWELsYdJfBr0XjXo3I1
+	2ewBhHKY/BjxPu95/Hx4FuLowUSPxI+qfJlxWWMnXyNZNsVRGLifsCPuPr78yeFM7h0/UIVeVHW
+	oFlcFNw==
+X-Received: from wrri6.prod.google.com ([2002:adf:fc06:0:b0:4a3:6d62:8107])
+ (user=gnoack job=prod-delivery.src-stubby-dispatcher) by 2002:a17:907:5190:b0:c55:a097:ae23
+ with SMTP id a640c23a62f3a-c564b7c6002mr240438566b.15.1797348097160; Tue, 15
+ Dec 2026 07:21:37 -0800 (PST)
+Date: Tue, 15 Dec 2026 16:21:34 +0100
+In-Reply-To: <20261214-b4-ofd-seals-v1-5-568b92b95aa7@bacik.io>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -123,48 +79,141 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214093100.13389-1-o-takashi@sakamocchi.jp>
+Mime-Version: 1.0
+References: <20261214-b4-ofd-seals-v1-0-568b92b95aa7@bacik.io> <20261214-b4-ofd-seals-v1-5-568b92b95aa7@bacik.io>
+Message-ID: <ayFa_gNSr8VDK6lt@google.com>
+Subject: Re: [PATCH RFC 05/13] fs: add F_OFD_SEAL_IOCTL
+From: "=?utf-8?Q?G=C3=BCnther?= Noack" <gnoack@google.com>
+To: Josef Bacik <josef@bacik.io>
+Cc: Christian Brauner <brauner@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
+	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>, Amir Goldstein <amir73il@gmail.com>, 
+	Miklos Szeredi <miklos@szeredi.hu>, Aleksa Sarai <aleksa@amutable.com>, 
+	Alexander Mikhalitsyn <alexander@mihalicyn.com>, Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>, 
+	Andy Lutomirski <luto@kernel.org>, "=?utf-8?Q?Micka=C3=ABl_Sala=C3=BCn?=" <mic@digikod.net>, Jens Axboe <axboe@kernel.dk>, 
+	Eric Dumazet <edumazet@kernel.org>, Kuniyuki Iwashima <kuniyu@google.com>, Paolo Abeni <pabeni@redhat.com>, 
+	Willem de Bruijn <willemb@google.com>, "David S. Miller" <davem@davemloft.net>, 
+	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>, 
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Jiri Slaby <jirislaby@kernel.org>, 
+	linux-fsdevel@vger.kernel.org, linux-api@vger.kernel.org, 
+	linux-security-module@vger.kernel.org, netdev@vger.kernel.org, 
+	io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon, Dec 14, 2026 at 06:30:57PM +0900, Takashi Sakamoto wrote:
-> Hi,
-> 
-> A new mailing list for the Linux IEEE 1394 (FireWire) subsystem has been
-> set up on lists.linux.dev[1], with support from the Linux Foundation
-> infrastructure team.
-> 
-> This series updates the mailing list address throughout the kernel tree.
-> If there are no objections, I'll send this as part of the v7.4-final
-> fixes.
-> 
-> [1] https://lore.kernel.org/linux1394/0c2ace2d-6827-48bc-88c0-7682fe08ceca@app.fastmail.com/
-> 
-> 
-> Regards
-> 
-> 
-> Takashi Sakamoto (3):
->   Documentation: ABI: update linux1394 mailing list address
->   MAINTAINERS: update linux1394 mailing list address
->   firewire: sbp2: update linux1394 mailing list address
-> 
->  Documentation/ABI/removed/dv1394            |  2 +-
->  Documentation/ABI/removed/raw1394           |  2 +-
->  Documentation/ABI/removed/video1394         |  2 +-
->  Documentation/ABI/stable/firewire-cdev      |  2 +-
->  Documentation/ABI/stable/sysfs-bus-firewire | 12 ++++++------
->  MAINTAINERS                                 |  6 +++---
->  drivers/firewire/sbp2.c                     |  2 +-
->  7 files changed, 14 insertions(+), 14 deletions(-)
- 
-Applied to for-linus branch.
- 
-> base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-> -- 
-> 2.55.0
- 
-Regards
+On Mon, Dec 14, 2026 at 02:37:50PM -0500, Josef Bacik wrote:
+> A task that's only supposed to read and write a file can also use it for
+> all the ioctls that the driver has, for example to reconfigure a tap
+> device.
+>=20
+> Add F_OFD_SEAL_IOCTL, which makes ioctl() fail with EPERM before the file
+> system or the driver sees it.  IORING_OP_URING_CMD fails as well, except
+> for sockets, where it's for socket calls.
+>=20
+> Only a few ioctls that don't do any harm still work, such as FIONBIO,
+> FIONREAD and those that isatty() needs.  Some drivers just look at the
+> number of an ioctl, so FIONREAD and the tty ones could mean something els=
+e
+> to them.  So only let these through to files that are known to have them,
+> and add file_is_tty() for that.
+>=20
+> Signed-off-by: Josef Bacik <josef@bacik.io>
+> ---
+>  drivers/tty/tty_io.c           | 12 ++++++++
+>  fs/ioctl.c                     | 52 ++++++++++++++++++++++++++++++++++
+>  fs/ofd_seals.c                 |  3 +-
+>  include/linux/tty.h            |  3 ++
+>  include/uapi/linux/ofd_seals.h |  2 ++
+>  io_uring/uring_cmd.c           |  6 ++++
+>  6 files changed, 77 insertions(+), 1 deletion(-)
+>=20
+> diff --git a/drivers/tty/tty_io.c b/drivers/tty/tty_io.c
+> index 150052f6d9dbf..fc16d9f8fa10e 100644
+> --- a/drivers/tty/tty_io.c
+> +++ b/drivers/tty/tty_io.c
+> @@ -739,6 +739,18 @@ int tty_hung_up_p(struct file *filp)
+>  }
+>  EXPORT_SYMBOL(tty_hung_up_p);
+> =20
+> +/**
+> + * file_is_tty - is an open file a tty?
+> + * @filp: the open file
+> + *
+> + * Return: true if @filp is a tty, even if it was hung up
+> + */
+> +bool file_is_tty(const struct file *filp)
+> +{
+> +	return filp->f_op->unlocked_ioctl =3D=3D tty_ioctl ||
+> +	       filp->f_op =3D=3D &hung_up_tty_fops;
+> +}
+> +
+>  void __stop_tty(struct tty_struct *tty)
+>  {
+>  	if (tty->flow.stopped)
+> diff --git a/fs/ioctl.c b/fs/ioctl.c
+> index b3a9eee7f1d73..95b29f8e41a0f 100644
+> --- a/fs/ioctl.c
+> +++ b/fs/ioctl.c
+> @@ -24,6 +24,8 @@
+>  #include <linux/fscrypt.h>
+>  #include <linux/fileattr.h>
+>  #include <linux/ofd_seals.h>
+> +#include <linux/termios.h>
+> +#include <linux/tty.h>
+> =20
+>  #include "internal.h"
+> =20
+> @@ -590,6 +592,48 @@ static int do_vfs_ioctl(struct file *filp, unsigned =
+int fd,
+>  	return -ENOIOCTLCMD;
+>  }
+> =20
+> +/*
+> + * F_OFD_SEAL_IOCTL only allows what is known to be harmless, so that it=
+ also
+> + * covers the commands that somebody adds later.
+> + */
+> +static int ioctl_sealed(const struct file *filp, unsigned int cmd)
+> +{
+> +	const struct inode *inode;
+> +
+> +	if (!file_sealed(filp, F_OFD_SEAL_IOCTL))
+> +		return 0;
+> +
+> +	switch (cmd) {
+> +	case FIOCLEX:
+> +	case FIONCLEX:
+> +	case FIONBIO:
+> +	case FIOQSIZE:
+> +	case FIGETBSZ:
+> +	case FS_IOC_FIEMAP:
+> +		return 0;
+> +	/*
+> +	 * Some drivers only look at the number of a command, so the rest is
+> +	 * only for files that are known to mean the same thing by it.
+> +	 */
+> +	case FIONREAD:
+> +		inode =3D file_inode(filp);
+> +		if ((S_ISREG(inode->i_mode) && !IS_ANON_FILE(inode)) ||
+> +		    S_ISFIFO(inode->i_mode) || S_ISSOCK(inode->i_mode) ||
+> +		    file_is_tty(filp))
+> +			return 0;
+> +		return -EPERM;
+> +	/* isatty() and the window size */
+> +	case TCGETS:
+> +#ifdef TCGETS2
+> +	case TCGETS2:
+> +#endif
+> +	case TIOCGWINSZ:
+> +		return file_is_tty(filp) ? 0 : -ENOTTY;
+> +	default:
+> +		return -EPERM;
+> +	}
+> +}
 
-Takashi Sakamoto 
+FYI we are solving a similar allow-listing issue for IOCTLs in Landlock as =
+well,
+where we allow "harmless" IOCTLs: See documentation for
+LANDLOCK_ACCESS_FS_IOCTL_DEV at
+https://docs.kernel.org/userspace-api/landlock.html#filesystem-flags.
+
+=E2=80=94G=C3=BCnther
