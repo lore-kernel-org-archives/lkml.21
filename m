@@ -1,54 +1,45 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348913;
-	b=Qq+PJqsl231D4aTOEqBr8WXZHNT7Kj61fDNXTMB6hTQdi8wQx2np4uvOtPRA3rdfTIZf
-	 /PPpcSxnEETqcr4dK6px6UhcZ2+HDu5t2O/RWW14bzgGu73nX3l/8mm/M/0QfNfEy8feX
-	 3+NS776E3aECS49QXDyj/7pS/QwI+UVcEHXaBMrdNCQTnsC4XmHmDYB7Li53mJKiNBiej
-	 CUswgwdTo0oCzqx39TDJUygZgasvcmHfBB5a7BigJMLIdOdtbS730+c7NDjMz4Cr7vHzh
-	 fpBrpvAXa67fgQhK0qLQE0bzBsT65Yl8QsJtW2Ti8K0jfHjhoj+Pi6zDBMKZc/koLbA==
+	t=1797348951;
+	b=IpjrTAIfe0dZOdxLXHgPQzisi25hjJCeMQs5ujRRTzHFeiVYaUajh3MRw703xuSeHQVR
+	 ZX39t4DV8TmnqfXEjhCNpiX4IraVJmUoZT5Z42paSPIp8PkzjaOSs0b6cuq2I0Trgxb3G
+	 0+hCcnpb07tvd5T8lEDVKIRiSRHfqmpJ9RANTaceLQY+D/LdfOBmuAzatstxx7Vu/MVTo
+	 czbCp2AyQwKVi2/BexUsaf7+OjrTOPdApL1x6lOQ9gnT4oIQ9uwd7LH5tdetA3+xeiWEm
+	 /1POP10lk9AaXGVVNfNyX4IRci6kNB1Eryf+71GqcQgYzRG2vtycNTD+EGZVMbs5T8Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348913;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=g1AxiPogsvDhQ3y6U4lR25bGBR/S6xMSwqhUpmYaF8I=;
-	b=g6lRb+/nF3a+DPNSIl6bzg1fKWxTFyUhUrz8vGTW/sIi6aRw6INwwDtN5N1x3SemX+j8
-	 vZ9up1qBr0ih4kG/UuS4XwaN/NcDDiGnMflzyFqg0v14YRwmFTT2eRYd9EjzZ6u2RGLIg
-	 IkaOpQjRnSO6i6Tx5uskaplSCglL+48q68BzKsHQPfIYEzOFkeS6WHzerkvSNk3OWkv73
-	 Mzu1e9QCPGVz/3iy2z8IQjG+SYxcFOF/sq8yjlUbOYDYWE3yss2g9RaYCFH3iqdeIlXAD
-	 2BIuL3LN5gyPY7XMOZ11BESrCiW9ez3elv6djkiYGgcJQNLuZh6ttZFuziwt0ZtY6fA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348951;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=RNorH/YcDducY2P46UWqW9do6+a6Wrzcug6DmAczVHs=;
+	b=zPS0Gok/QtYIa5uvPsm1zi/+9qVsjMHCCZaeqetVrbwGIMq4c6x50+AmILoreu0DX6Yu
+	 gqRCwdLgFY4AV7xQHFkmZ6FVCiBt8gmAbY5HaUKGAJWB+gmiqPDSfyye7ijzQkvpSG4TO
+	 y8bVMMbyEV8CkamyQXAFZx99FKCtxp1RpPH+pU+OfTmMuMtndfxz8AZXyMHsfTnkFszqa
+	 SHBi46UVVXbR2PMSSI3AJTB+8Kgz2q7RBdrH4ZKZKwHZd6tEn+jw6dLbPaKIObjlE+MH1
+	 V2qvtz3+GfooB9HeN1tv67ccca0zmItpqFi6TDHjuxcO+FZtIko/D+fRxFe14I/X7ow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AYOkDsrN;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsCYw4Z1;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 735AB606A31D;
-	Tue, 15 Dec 2026 15:35:13 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91E00606A31D;
+	Tue, 15 Dec 2026 15:35:51 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AYOkDsrN
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 335DB1F00936;
-	Tue, 15 Dec 2026 15:35:10 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GsCYw4Z1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D4CF31F00936;
+	Tue, 15 Dec 2026 15:35:50 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797348913;
-	bh=g1AxiPogsvDhQ3y6U4lR25bGBR/S6xMSwqhUpmYaF8I=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=AYOkDsrN+izUb2ZslFdl5ZYeASWafPyKQKLboIXR8X0qTk/tnKqO2qGpiFFN78J4p
-	 9AsVA0TjwdbTxg/dmWu9DVJjJRtLCY34CPnd17IAA0wdWoJ/BnvzwPVGjTXWJVRtD+
-	 HfRw3BwXaGdREpEiAczueL4jcu0d6aRo2GhfUA7ZN7hNH3kqQhqjGNZ0WuZa4Pv9sv
-	 7mH9Mk22KcDk6zqDdh5xTxPE+Sbp4jYP+Jv8+mQyjGV0NKhtbY1IMSOqU4z0AMTLC6
-	 yGKKUP7spCgb4T185O4Vzu9ahTohK1cRgvFjGPyg2nHauXChXJxGUWsNa8pgV0jVny
-	 b4Tw6cE53Ft4A==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org
-Cc: "H. Peter Anvin" <hpa@zytor.com>, Vincent Donnefort <vdonnefort@google.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Catalin Marinas <catalin.marinas@arm.com>, Geert Uytterhoeven <geert@linux-m68k.org>, David Laight <david.laight.linux@gmail.com>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH v3 2/2] x86/tracing: Flush persistent ring buffer cache on panic
-Date: Wed, 16 Dec 2026 00:35:08 +0900
-Message-ID: <20261215153310.55349-3-mhiramat@kernel.org>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261215153310.55349-1-mhiramat@kernel.org>
-References: <20261215153310.55349-1-mhiramat@kernel.org>
+	s=k20260515; t=1797348951;
+	bh=RNorH/YcDducY2P46UWqW9do6+a6Wrzcug6DmAczVHs=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=GsCYw4Z1SusJgGhP5FKb/in7znGa3vBkWXjl4vr4RcsDdooZksLSz0Ty3G02h+u3k
+	 nTLyBTZx+rCEABCQW8YGJ0pqRVUeJ++W2xate3IA9HIyDBI0qtnlTMHg3a/XPgDSot
+	 cTC26bQEk4fVyI4KXVzXJLG7VJw7e7uUzXGCHk/x3cqjO8I5McaG5nX57u8Nlyno07
+	 sgbO0f3ylrX2Jd9KmeuTtxIV774rIRcde//YDltAKIzt2aUfrCAy222WNYEKzu73Zp
+	 Pgjq9CSoqRfU54D3v1or/5Nwz+0WxjrfRByPMNJ73FBP/E27GCKR1YQkku3ZQZmuxs
+	 D0BpLmyXU+LMg==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,102 +49,144 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH] objtool/klp: Find ftrace call sites in
+ __patchable_function_entries
+From: Miroslav Benes <mbenes@kernel.org>
+To: George Guo <dongtai.guo@linux.dev>
+Cc: jpoimboe@kernel.org, puranjay@kernel.org, peterz@infradead.org, 
+ joe.lawrence@redhat.com, song@kernel.org, guodongtai@kylinos.cn, 
+ live-patching@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Miroslav Benes <mbenes@kernel.org>
+In-Reply-To: <20261215025438.40243-1-dongtai.guo@linux.dev>
+References: <20261215025438.40243-1-dongtai.guo@linux.dev>
+Date: Tue, 15 Dec 2026 16:35:46 +0100
+Message-Id: <179734894629.110076.168356020395959905.b4-review@b4>
+X-Mailer: b4 0.17-dev
+X-Developer-Signature: v=1; a=openpgp-sha256; l=4445; i=mbenes@kernel.org;
+ h=from:subject:message-id; bh=t0hmYPBKQVvH7Cvo+Mgqw9Cv9rjr8YmHofulkT8pFZU=;
+ b=owGbwMvMwMHYWJt9x2W1tA7jabUkhmzFuJAND8zfS0sLb+W9+sq7nitjwp49/zbNmqz2cH6b1
+ ksW/TqLTkZ/FgZGDgZLMUWW13ud5Qyn5BpoVr+7CzOIlQlkirRIAwMQsDDw5SbmlRrpGOmZahvq
+ GQIZOkYMXJwCMNVvp3AwbJ9rrWOqw5YgFDEr6PmMRJ+r3wSO/bebUFdhM1H533KBNyseTfv5VzX
+ d8avRKeGXXXV2OZ3qxzyZ7mi8ZiqqTS0SEc6U2TH93abXyqt+v3q0uFuB2cbv9lT9goijabkG4S
+ xdd/u7uItnZEUrHl5lqJPzIE6sZdWi4ykf/rqKbcsMfeO8rkRqr1dyXqpedYfHi7aC+gfLH21uS
+ GLKVouWvRd9/fgjhesP9yR8T2x/UXTwe6biI/esn3er5HQjEvw4A8/t4H7L+918xjPzExd6l/27
+ 572Oc9/mi5sNa7cLzBXjeTPr60qVjctS4leuEXy//f3Bf7f9S61jp01x2vzmorPKGwfZIDats+z
+ +FTK3AQ==
+X-Developer-Key: i=mbenes@kernel.org; a=openpgp;
+ fpr=91BB0699882EF39D46654BB3FF98A38DA80834DA
 
-Persistent ring buffers (configured via memmap= or reserve_mem= with
-trace_instance=) are per-CPU buffers mapped as write-back cached memory.
-On panic, after other CPUs are halted, dirty cache lines for all CPUs'
-buffers must be written back to DRAM before reboot so the next boot can
-validate and read the trace data.
+> klp diff rejects a changed function which has no __mcount_loc entry in
+> the original object, since such a function has no ftrace call site for
+> livepatch to redirect.
+> 
+> An architecture which selects FTRACE_MCOUNT_USE_PATCHABLE_FUNCTION_ENTRY,
+> such as arm64 or LoongArch, has no __mcount_loc in its objects.  The
+> compiler records the call sites in __patchable_function_entries instead,
+> and MCOUNT_REC() in the linker script collects that section into the
+> same table.  So klp diff rejects every changed function there:
+> 
+>   error: objtool: target: no ftrace call site, can't patch
+> 
+> Mark the functions recorded in __patchable_function_entries as
+> traceable as well.  The entry need not be at the start of the function:
+> it is before it with arm64 CALL_OPS and after it with arm64 BTI.  So
+> subtract the offset read_pfe_offset() found in the patched object, as
+> the original one was built the same way.
+> 
+> Fixes: dee7e5a566e7 ("objtool/klp: Reject changed functions without an ftrace call site")
+> Signed-off-by: George Guo <guodongtai@kylinos.cn>
+> ---
+> This is against Josh's klp-build-arm64 branch: it needs read_pfe_offset()
+> from "objtool/klp: Add arm64 support for prefix/PFE detection".  In
+> objtool/core only x86 selects HAVE_KLP_BUILD, so it doesn't show there.
+> 
+> Tested with the objtool klp self-tests, built for arm64 with Clang 22
+> and the arm64 kernel's CC_FLAGS_FTRACE added to CC:
+> 
+>   flags                            before              after
+>   -fpatchable-function-entry=2     10 pass, 34 fail    44 pass, 0 fail
+>   -fpatchable-function-entry=4,2    9 pass, 34 fail    43 pass, 0 fail
+> 
+> All 34 failures were "no ftrace call site, can't patch".  The second
+> row is the CALL_OPS layout, with the entry before the function.  The
+> x86 results are the same before and after.
+> 
+> The self-tests don't catch this as they are, because lib.sh sets
+> FTRACE_CFLAGS only for x86, so the arm64 fixtures have no ftrace call
+> sites at all.  I can send a patch to add the arm64 flags if you want.
+> 
+> LoongArch selects FTRACE_MCOUNT_USE_PATCHABLE_FUNCTION_ENTRY too, and
+> its klp-build support needs this as well.
+> 
+>  tools/objtool/klp-diff.c | 40 ++++++++++++++++++++++++++++++----------
+>  1 file changed, 30 insertions(+), 10 deletions(-)
+>
+> diff --git a/tools/objtool/klp-diff.c b/tools/objtool/klp-diff.c
+> index ba7b8da8c1d4..e92ad3e45561 100644
+> --- a/tools/objtool/klp-diff.c
+> +++ b/tools/objtool/klp-diff.c
+> @@ -1238,22 +1238,42 @@ static int mark_changed_functions(struct elfs *e)
+>  	return !changed ? 1 : 0;
+>  }
+>  
+> -static void mark_traceable_functions(struct elf *elf)
+> +static void mark_traceable_functions(struct elf *elf, int pfe_offset)
+>  {
+>  	struct section *sec;
+>  	struct reloc *reloc;
+>  
+>  	sec = find_section_by_name(elf, "__mcount_loc");
+> -	if (!sec || !sec->rsec)
+> -		return;
+> +	if (sec && sec->rsec) {
+> +		for_each_reloc(sec->rsec, reloc) {
+> +			struct symbol *func;
+>  
+> -	for_each_reloc(sec->rsec, reloc) {
+> -		struct symbol *func;
+> +			func = find_func_containing(reloc->sym->sec,
+> +						    reloc->sym->offset + reloc_addend(reloc));
+> +			if (func)
+> +				func->traceable = 1;
+> +		}
+> +	}
+>  
+> -		func = find_func_containing(reloc->sym->sec,
+> -					    reloc->sym->offset + reloc_addend(reloc));
+> -		if (func)
+> -			func->traceable = 1;
+> +	/*
+> +	 * With FTRACE_MCOUNT_USE_PATCHABLE_FUNCTION_ENTRY the call sites are
+> +	 * recorded in __patchable_function_entries, one section per function
+> +	 * with -ffunction-sections.  The entry is pfe_offset bytes from the
+> +	 * function's start, and may be before it (arm64 CALL_OPS).
+> +	 */
+> +	for_each_sec(elf, sec) {
+> +		if (strcmp(sec->name, "__patchable_function_entries") || !sec->rsec)
+> +			continue;
+> +
+> +		for_each_reloc(sec->rsec, reloc) {
+> +			unsigned long target = reloc->sym->offset + reloc_addend(reloc);
+> +			struct symbol *func;
+> +
+> +			func = find_func_containing(reloc->sym->sec,
+> +						    target - pfe_offset);
+> +			if (func)
+> +				func->traceable = 1;
+> +		}
 
-Currently x86 does not flush the cache on panic, so the most important
-last trace entries written right before a panic can be lost on reboot.
+Is there a reason not to use the same approach in code structure as is
+already there for "__mcount_loc" section? That is something like
 
-Implement arch_ring_buffer_flush_range() on x86 using
-clflush_cache_range(), which broadcasts across CPUs without needing IPIs
-in panic context. Note that if X86_FEATURE_CLFLUSH is unavailable, it
-cannot flush the cache and simply warns once.
+sec = find_section_by_name(elf, "__patchable_function_entries");
+if (sec && sec->rsec) {
+	  ...
+}
 
-Fixes: a494d3c8d539 ("ring-buffer: Flush and stop persistent ring buffer on panic")
-Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
----
-Tested on an x86_64 Intel system with repeated sysrq-c panic reboots:
-without this change, 0/5 runs preserved a pre-panic trace_marker and 1-4
-CPUs reported invalid buffer pages; with this change, 5/5 runs preserved
-the final trace_marker with 0 invalid buffer pages across all 8 CPUs.
+Sashiko has interesting comments...
 
-Changes in v3:
- - Drop the SZ_2G chunking loop now that clflush_cache_range() takes size_t.
- - Drop the wbinvd() fallback; warn once and skip if X86_FEATURE_CLFLUSH is
-   unavailable, and document this in Documentation/trace/debugging.rst.
- - Trim the commit log to be concise and clarify the per-CPU buffer goal.
-Changes in v2:
- - Use min() instead of min_t() and change 'size' to unsigned long.
- - Add Reviewed-by from Steven Rostedt.
----
- Documentation/trace/debugging.rst  |  5 +++++
- arch/x86/include/asm/Kbuild        |  1 -
- arch/x86/include/asm/ring_buffer.h | 24 ++++++++++++++++++++++++
- 3 files changed, 29 insertions(+), 1 deletion(-)
- create mode 100644 arch/x86/include/asm/ring_buffer.h
-
-diff --git a/Documentation/trace/debugging.rst b/Documentation/trace/debugging.rst
-index bca1710d92bf..4b4d002c511d 100644
---- a/Documentation/trace/debugging.rst
-+++ b/Documentation/trace/debugging.rst
-@@ -138,6 +138,11 @@ layout and mark the buffer as invalid.
- 
- NB: Both the mapped address and size must be page aligned for the architecture.
- 
-+NB: On x86, flushing the persistent ring buffer cache on panic requires CPU
-+support for ``CLFLUSH`` (present on all x86_64 and SSE2-capable 32-bit CPUs).
-+On older x86 CPUs without ``CLFLUSH``, cache flushing on panic is skipped with
-+a warning and recent trace data may be lost across a reboot.
-+
- Using trace_printk() in the boot instance
- -----------------------------------------
- By default, the content of trace_printk() goes into the top level tracing
-diff --git a/arch/x86/include/asm/Kbuild b/arch/x86/include/asm/Kbuild
-index 8414d0124381..13a7cceadbf6 100644
---- a/arch/x86/include/asm/Kbuild
-+++ b/arch/x86/include/asm/Kbuild
-@@ -13,5 +13,4 @@ generated-y += cpufeaturemasks.h
- generic-y += early_ioremap.h
- generic-y += mcs_spinlock.h
- generic-y += mmzone.h
--generic-y += ring_buffer.h
- generic-y += kexec_handover.h
-diff --git a/arch/x86/include/asm/ring_buffer.h b/arch/x86/include/asm/ring_buffer.h
-new file mode 100644
-index 000000000000..ea7e896a67f0
---- /dev/null
-+++ b/arch/x86/include/asm/ring_buffer.h
-@@ -0,0 +1,24 @@
-+/* SPDX-License-Identifier: GPL-2.0-only */
-+#ifndef _ASM_X86_RING_BUFFER_H
-+#define _ASM_X86_RING_BUFFER_H
-+
-+#include <linux/cacheflush.h>
-+#include <linux/printk.h>
-+#include <asm/cpufeature.h>
-+
-+/* Flush cache on persistent ring buffer */
-+static inline void arch_ring_buffer_flush_range(unsigned long start,
-+						unsigned long end)
-+{
-+	if (start >= end)
-+		return;
-+
-+	if (!cpu_feature_enabled(X86_FEATURE_CLFLUSH)) {
-+		pr_warn_once("x86/tracing: CLFLUSH is not supported; cannot flush persistent ring buffer cache\n");
-+		return;
-+	}
-+
-+	clflush_cache_range((void *)start, end - start);
-+}
-+
-+#endif /* _ASM_X86_RING_BUFFER_H */
 -- 
-2.43.0
+Miroslav
+
