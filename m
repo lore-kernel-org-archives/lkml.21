@@ -1,99 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.227.139
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797343961;
-	b=MtevZdRpWopEOe5zw82h5ITCLHm0pEpxAE5vXh7kIO74oRHwc7N/eEqDo46ttKXvxnwI
-	 nTZJ1cgAR3QpfAp9SlDCbm0xiWQ3Kp+HtVI/gMblaCxk4KQpEhDaIwuwP6z/94dHBuovA
-	 27zvp9T/C3k5fo3Zgv1PNAdXzmUFZx6+ZiyArHQAOxSV25frIlpNLUgtkDuPCvdgYTQRT
-	 acs/V5DdOvqgC7yfYVp8cjtisymEnSvPMf9JSOCQxMxhXGnHsKJLhcaVRWAH7R+pbgi6c
-	 /bjwn0Mm9Lm5EEk+gqtQISwxyRbexF5pdzRLH49RCaQOZFIlzMOptU9ATTh3dk9e/qw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343961;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.47
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797343968;
+	b=dEoLAu0yK+rt0JrNxnE9vvDowpu6U3uRdq/8Uamw8EhzO8rAdkPLp4nnzRUY+Z8LGw+f
+	 fTg86J6vm7eHMdOvyUDS2VpthxHpNms8JWMgnu8NUxQ8NQVaA0H1ybu9i7o2vV//T4Jfj
+	 t6BC7XNZBdGHBn9eziJ8M18T4anQhX7uP6liKrEeXNvp+hRYAcxZbIKTNT9U0tzrY7AjS
+	 SdWaoAH46LF/dbx2njXr4fYzM9UN8/AZ6qL4UlpB1WBYS9e6WnWHwjHJpmJRd/59jQ6uY
+	 yX62iT8Z1E2G61LbhHEYkT1mHXlzlq2MaRWhQ8LjYVz6ftC4hJD1qodHQqzrU2ZuzAQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343968;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=DUbhRUtLWXUuPEfVF+fqFxK4JV1+puu5wUjuKeJcS1Q=;
-	b=pUsI0briDhbwue2m61GQKuzfuLSRlpaBdFsVEa8Gk5Dc9xZGxukqqfrTF9lqfXIuT41Z
-	 XNAjxA/C5KriKhaUAZMU4Y+n1lUqJIqr8fo3ZvuF7MEOjnQqOX9FMcNMRUAPLz21mlMqP
-	 xSC+FFKpxcYtXfWFOyPb7hOCg9FjVOmELPR58wBH4bAyL6oGtnUjXZrUVMPzOLIfi+Un3
-	 1ygu34yMswcSFi72rcXMrYaopErcAPyxj1SDd05h/BgynroJcgAAlvAlbW5/zuG3pLrL/
-	 HNF9Wdg0nWba4N0/5qbAwnVL1ix21lBNW+tGhyF8LOVlwM4ASXRU0dhnmdGkOQ579aQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=LdRGna1zq3iTM0dfVbmEvpd7yfGzWk03lNS8g3/qHsc=;
+	b=jKYJiHKxpIKLoP/czEFvLFq0Hz3fIXgmb1ZWic10ZC/n775lyh56IF1838e6Np2rFhht
+	 Dfx1kREUmwBmBNWs+ttvBuaSHMOGRaNy3W7uQiA6dhW3xHcsbGgUQLRIgEVtoPPVmDfqd
+	 YKq66jOninAdSoNSYQ5ZFIJJFTAH3Hc/yAYr1UWCeX+Ng0VEWWu7dHOlfq0kP+IDnnsVO
+	 vlg1spUJfF7/8M3vv6ZSbhco0XvVNHGDq0b9qKd2SDT/QXI2oCEpaH8YIQONqi/xWyXj1
+	 o36gLqrDkaCOOpGUiCVhCdR0A2hcm1p8zD6pm6EwWbMkKH+LZqRJ6Q9WR9m10Ys4Vdw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r32bzrUO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.227.139
-Received: from mail-pj2-f11.google.com (mail-pj2-f11.google.com [74.125.227.139])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NPfyP1Hq;
+	arc=none smtp.remote-ip=209.85.216.47
+Received: from mail-pj1-f47.google.com (mail-pj1-f47.google.com [209.85.216.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8CD67606A329
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:12:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8CD67606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F041D606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:12:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F041D606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=r32bzrUO
-Received: by mail-pj2-f11.google.com with SMTP id 98e67ed59e1d1-3b468d0dbf2so227562a91.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:12:41 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797343961; cv=none;
-        d=google.com; s=arc-20260327;
-        b=EcVmONfs08z/zlMDIqRJuZFkGNmzol0NdqqJLO/JwzY3LNlFAC2NNMZrSLHN/7EuQr
-         jdQRK40C8DoAERlEXT7+eUYlKFwElFNobgHxkm8x2tc+bqyULCbsTtZREHSLYw64lyhW
-         5yo9lOyptThYUEV9ujT9WZM9vMrNL78xonUbHrsT3RaOrFjEurKGu9cdPFF8oRPAscrS
-         L6VixE2aiWb9dfPDGkmZRxAn7gOhoK1BW8Ck+ckuCP0APU0DwE4cCkuwhtjW4wHjrJke
-         qCB8weVFEcmWuTilcUzO4LI1CUF9Fb9RZoCsvw+pfAqh54TluAgAFwOesUjQclIF/Bzf
-         IDjw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=DUbhRUtLWXUuPEfVF+fqFxK4JV1+puu5wUjuKeJcS1Q=;
-        fh=tZjttNT/4rvZwe8xwO3YHBixvZbl4ZGOkzaaEV3JYHE=;
-        b=O8UylvU6nEO4OjVBx2SSv54ahPjvaUTVImH/RQvjfQkkQX/3IgMkraflb9nch2NDK/
-         Hk+J0HUdeScBEDXUJl0XfyQTOZZiJlStRsgOehjkbBnz1mac73RqtmOOfdrmnZWf5uuu
-         e4O7hV6x4aLapiR7GCtybSCcqwHITPUJXb/juCHMN8RIFclhsSwQQPtWRqE7OWCc01lH
-         IDZJdl0Qn6w+qjPJSzfhucSHXbNfg10lRUU7wf6SQv2lowtr7xSxvei/Bezta71GgVTg
-         tkx4bXyIueEjmXd6nZ/dL9QhBvK1ut+btQpSN1f74pDSAB1kkgj6tu9UVHoXIY5xb4+W
-         SXiQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=NPfyP1Hq
+Received: by mail-pj1-f47.google.com with SMTP id 98e67ed59e1d1-3b53db3d0a5so422278a91.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:12:47 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797343961; x=1797948761; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=DUbhRUtLWXUuPEfVF+fqFxK4JV1+puu5wUjuKeJcS1Q=;
-        b=r32bzrUOlArMzXNM97bOZ7lJb9S//BfLURKqmcuupMc0sIb4Tvu2A7xr1pKA4zZxO0
-         4zcrzTSjHGf2k0pGAPKi4NvYhxf4rnIeZpV6aoBnTMMiTrxukOnBKG14qffzqpJ8YwZa
-         rHlPZOkAYGKJXlUqVnY9yh4uz5GGcUvtsEgR3Vzjpw5J7iKc/2QjLKtKD+yJyJ7U6CYQ
-         ZFNo0GR6JlSuK5N5tO5c++VU2wDCXVa8/170N2k5wsmOWOM+g2t1L6KDp84P4yuRaJIm
-         qKzMwlBw+p9bRpgwOst0eRh7w6lZWBOtVVZbU6jP7AnBhl6GhruPLehPd4oGsdu1+yJ3
-         r3uQ==
+        d=gmail.com; s=20260707; t=1797343967; x=1797948767; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=LdRGna1zq3iTM0dfVbmEvpd7yfGzWk03lNS8g3/qHsc=;
+        b=NPfyP1Hqfje8p8wZwyPgudR+vyVbGNLrryq9uoaH7IxbNOXodj3fI1Y1LBaUcICcDv
+         rtMmaJGyZ2Uk9E9GEYzlhD5Gj+QWo80s8xjBTMRs9KH3jSt7c4JZ2vS7qIlX2/lk3z6A
+         Sb3FR+k0olNPCgzpryhswJQYFxLcqV26zA+LSIkJPl1NAvyZL3J1mSjY5GSGFCIwuSP7
+         9VwM9qMI/xyGywVeiLTm0gw6/QkLpHRmraV/mCbsxjKxgbyIPxvGmJc3LDcjfdcPoS0h
+         vnz7c2M6v/By4DtnUyk9IV2w7cfsR20eilDuIdsxfwCkXrl2E84fI1+7YE8Sg6No0u//
+         dbIg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797343961; x=1797948761;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=DUbhRUtLWXUuPEfVF+fqFxK4JV1+puu5wUjuKeJcS1Q=;
-        b=Rj+2sUNIAZ4GtEUVZ3CmxoQ7USB45Rrto4a4fJeoHO7EVxPLup6t8XCTaU8C8ocGKw
-         sPTwv9zKyeMU4s9uDKgYZuzJX7YpABU72QxtCXn8/hjFVU46Iz0Ajv7rJn5aoUqaklWw
-         MkTT0eD+mYtnW4Siju76Z3e89cx8XqL1LrIdMK2+b3QDtSK3TEzVwbwjKTCSsIHCVb/f
-         cPPWssAduuFaQRh4BxkvVe8hN3Y/Pi132EZ8+SEpjYCtV6zZku3prJa3ljl6+05de9j3
-         8rpTCYVeHb+y1Z7yuP7zWFNp86ZyFusABRbhCleR7vLWP3cYuVPwvU6IDFfhW06b+8r+
-         oAGQ==
-X-Forwarded-Encrypted: i=1; AL+hErHIuuKgciCJSVvrGNe+52t3N/5VD2LgGary7OF7h4wUwqQ6/UcU5S7ZdIxSHDXCZPyPMgMSH1u+iVKwIOI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlIi2i8BsDQ7pi5eC8dTjIe7snf8ntaBDdaHTLM9VMplZEcdmD
-	wmvk0i11USiSSbhgX6j8VzVWGjhHOba6K1+JgESONydbeOsudd9y2e4Ipdgf+NPI5Kc9wIHfm1q
-	wC1DTjj6NSWY0oSR61Z6bDJGuOGFM2H+IEGfcukfxXNVgTpk=
-X-Gm-Gg: AZFdTZeTQ7e8KQtQKUvQe5IgJ1q/l7+VACobaNA4OfFk0NJot0W4lJrA1qCSKCe6CkL
-	gKH2xXuCS3AzDz35apv2qJZuYcVpFQrMgWQzfFcMODXiB8B53APkEJpbdPyP68+u7tUZ1kcW7ty
-	klaXcj24n5f0j8UbWip7rvXM0RHzdx8nRxmiTTsuWVTPpNh14zM36qngnk9u+nZCF+fkeLgA8vc
-	Z/giKcGV+EXnmE2/5DS316+QaRHim3haKzeFON25+VdVE61/2v18kJtkr8jBvxF+V0zNkNmJU5/
-	td0Yx7L6MlP65IpsP0IcQUgIHfaoz2wzWnUoMQ+vKN3t/RLq9J0SJUa5vugGE3VMGX1pgvgXnbD
-	tLcX5kaFFBiFL8pjdkqnWqJ+nw6Z7lcm0Ti68ztYzncniVmlf+ylWblP1XQcFIqvX9d8=
-X-Received: by 2002:a17:90b:2750:b0:3b3:ba43:54c3 with SMTP id
- 98e67ed59e1d1-3b931b15680mr1958725a91.33.1797343960709; Tue, 15 Dec 2026
- 06:12:40 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797343967; x=1797948767;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=LdRGna1zq3iTM0dfVbmEvpd7yfGzWk03lNS8g3/qHsc=;
+        b=SIy5xztZYOMJ0UNC3VBSM2hn/Cceyd7ZIJOF8vb1Sr2F4MBmjcfxk+NPzQIeyaO+VV
+         cY/4bbSGsMfmRkcYcSvwlzSPRnhrPd7ItgRe53bhloZtcXO11zGD9jCXFrb24jEr4Bb6
+         OXcaxLSWRsFIhm8/+mWVpzTs7J8txI04hnwdN7yOGBnwN/t16MBjL9c03OamYKSiS7j/
+         FO8F4oqJOfGpjB5F3OP1CHHdvErRcn6H/FkCeefWzUxCBJzmtb9Vo1te70kF8DrL0MDA
+         Nbl5pydoMevhW113Gy0Ig5kYQvVuEfezu2oaSTFo22mJK8VLyhQIfCzlNnyewTr+FelE
+         0+XA==
+X-Forwarded-Encrypted: i=1; AL+hErHE8Pc1nYQUI24DU0TUdxbM7+7+7eMB2BnG5SxDRd5BfspHCn5vZUyP29Z7bsOYdPimtm9yojplCmPYBtU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE6Ge9zy8x/DCWwHpD/cdK+4UJF/pv+wkD2McC6qNSYn6icuEEI
+	mroXCza3SfdNCtHneNOsHq4mshGQ1VVxIJRm/DbivdfIlxR9WyqxjmbM
+X-Gm-Gg: AZFdTZcf0bTkyUXTxtCLqISX5On3IGLDQw1mcfcExeVypx6Pv6SvaOACgiRwVFkjHhI
+	2HgdGOKFH092vHOrCDDhB5jwBEMLPCmfLXV27+7d9Tf+M2hWXWqtV9xzsfZoaVsyL5w0X74pQgS
+	1Xm+m0yBGnIgtCl9AnyU1kg+DgCMFzHFv5dH2wrnCeu9Ho2PO8V1g/6SOtha43y2WRTQ4qnpD6A
+	FJ6uwSDLMRa3XBFpHt5InR76ZnrkgsDIi78+2gfiyWXkYEoqjVGcIxnRcD4yk872p5Z8ggGSBEI
+	BnxMCRJCmGN3jjZH9KLJEq0CkyB7QyuxSN/OtyJjuIITd4b85xqX3xvwY9I+mNJa/5o2ecmKI6f
+	LsP7fDcZAKDfLbTd1iQ5J18zXILJYzdq40QMeI97d5aQg1qvtNHCPDnCyGqKOV27Wh4gvmzqUDe
+	xzFot1/YtearNkj8murbratMaM9iub3rBkX7/AsLV4LuGmG9HOnhtxCTcm/jXtvZJ8XXNopKswR
+	Lgei6UmsBkD1vSZnzOpyW4LK0WN+8XtJLHSXPKajlICDsnIYLh3bbTtVzNz7JF0gCK0D875RM6/
+	0N8owlc2Ig+dXa/V/vKvPHf1ONNLCXMe9w88ESr1vElzzYf3QZvqWHLZayDOiKGD2JtbgpOf13T
+	zfQ==
+X-Received: by 2002:a17:90b:2550:b0:3b8:b7c8:a867 with SMTP id 98e67ed59e1d1-3b8ea025870mr8138910a91.35.1797343967301;
+        Tue, 15 Dec 2026 06:12:47 -0800 (PST)
+Received: from arch.localdomain ([107.175.82.149])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934e35153sm4522258a91.1.2026.12.15.06.12.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 06:12:46 -0800 (PST)
+From: Jun Yan <jerrysteve1101@gmail.com>
+To: Lee Jones <lee@kernel.org>,
+	Sebastian Reichel <sre@kernel.org>,
+	Liam Girdwood <lgirdwood@gmail.com>,
+	Mark Brown <broonie@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>
+Cc: Weihong Guan <weihong.guan@gmail.com>,
+	mfd@lists.linux.dev,
+	linux-pm@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jun Yan <jerrysteve1101@gmail.com>
+Subject: [PATCH v3 4/8] power: supply: bq257xx: Add SC8886/SC8886S support
+Date: Tue, 15 Dec 2026 22:12:05 +0800
+Message-ID: <20261215141210.617139-5-jerrysteve1101@gmail.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261215141210.617139-1-jerrysteve1101@gmail.com>
+References: <20261215141210.617139-1-jerrysteve1101@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,48 +108,146 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261212-patch-fix-vfs2-iouring-bpf-ops-unreg-v1-1-d73c186f46b0@gmail.com>
- <8b826c08-a30b-40aa-983c-4acbd9ff61b0@kernel.dk>
-In-Reply-To: <8b826c08-a30b-40aa-983c-4acbd9ff61b0@kernel.dk>
-From: Pavee <pavee.zheng@gmail.com>
-Date: Tue, 15 Dec 2026 22:12:27 +0800
-X-Gm-Features: Aa3M54pr4ip5sLvoaCWTb2Y69YQjU9gXxtUJX45cHCchlyVkR5q9HUN1D8j-tCw
-Message-ID: <CA+razEPsPw5YJ2M1WcVqbOW4eewuynZoCehrk1tNec8h+_RMnQ@mail.gmail.com>
-Subject: Re: [PATCH] io_uring/bpf-ops: serialize bpf_io_unreg() with ring teardown
-To: Jens Axboe <axboe@kernel.dk>, Pavel Begunkov <asml.silence@gmail.com>
-Cc: io-uring@vger.kernel.org, bpf@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: 8bit
 
-On Sat, Dec 12, 2026 at 02:16:25PM -0700, Jens Axboe wrote:
-> I don't like this patch very much, how about something like the below
-> instead?
+The SC8886 and SC8886S report a Southchip manufacturer string instead of
+the TI name, and their charge voltage DAC is 12 bits at 8 mV per LSB in
+bits [14:3], while the BQ25703A uses 11 bits at 16 mV per LSB.
 
-Yeah, your version is much cleaner -- no extra field in io_ring_ctx,
-and rings that already detached BPF ops skip io_bpf_ctrl_mutex too.
+Select the manufacturer from the device type at probe, and add the
+SC8886 chip info with get/set selectors that program the charge voltage
+using the finer 8 mV step. Both parts share the same charger
+configuration and differ only in their manufacturer ID and OTG voltage
+range.
 
-Just one small ordering thing on ->bpf_ops:
+Signed-off-by: Jun Yan <jerrysteve1101@gmail.com>
+---
+ drivers/power/supply/bq257xx_charger.c | 68 +++++++++++++++++++++++++-
+ 1 file changed, 67 insertions(+), 1 deletion(-)
 
-> +     scoped_guard(mutex, &ctx->uring_lock)
-> +             ctx->loop_step = NULL;
-> +
->       ops->priv = NULL;
->       ops->link = NULL;
-> -     ctx->bpf_ops = NULL;
-> -     ctx->loop_step = NULL;
-> +     WRITE_ONCE(ctx->bpf_ops, NULL);
-...
-> +     if (!READ_ONCE(ctx->bpf_ops))
-> +             return;
-
-Since mutex_unlock() is only a release, on arm64/weakly ordered archs
-WRITE_ONCE(ctx->bpf_ops, NULL) can still reorder ahead of the unlock,
-and READ_ONCE() won't order the rest of io_ring_ctx_free() after it.
-Swapping those two to smp_store_release() / smp_load_acquire() should
-make it airtight.
-
-Happy to spin a v2 with that and re-test, or feel free to just take it
-directly!
-
-Thanks,
-Pavee
+diff --git a/drivers/power/supply/bq257xx_charger.c b/drivers/power/supply/bq257xx_charger.c
+index 569608bc0d6a..0876886a0b10 100644
+--- a/drivers/power/supply/bq257xx_charger.c
++++ b/drivers/power/supply/bq257xx_charger.c
+@@ -69,6 +69,7 @@ struct bq257xx_chip_info {
+  * @vbat_max: maximum charge voltage (uV)
+  * @ichg_max: maximum charge current (uA)
+  * @vsys_min: minimum system voltage (uV)
++ * @manufacturer: charger IC manufacturer name
+  */
+ struct bq257xx_chg {
+ 	const struct bq257xx_chip_info *chip;
+@@ -89,6 +90,7 @@ struct bq257xx_chg {
+ 	u32 vbat_max;
+ 	u32 ichg_max;
+ 	u32 vsys_min;
++	const char *manufacturer;
+ };
+ 
+ /**
+@@ -494,6 +496,28 @@ static int bq25792_get_chrg_volt(struct bq257xx_chg *pdata, int *intval)
+ 	return ret;
+ }
+ 
++/**
++ * sc8886_get_chrg_volt() - Get the maximum charge voltage
++ * @pdata: driver platform data
++ * @intval: maximum charge voltage value
++ *
++ * Return: Returns 0 on success or error if unable to read value.
++ */
++static int sc8886_get_chrg_volt(struct bq257xx_chg *pdata, int *intval)
++{
++	unsigned int reg;
++	int ret;
++
++	ret = regmap_read(pdata->bq->regmap, BQ25703_MAX_CHARGE_VOLT, &reg);
++	if (ret)
++		return ret;
++
++	*intval = FIELD_GET(SC8886_MAX_CHARGE_VOLT_MASK, reg) *
++		  SC8886_VBATREG_STEP_UV;
++
++	return 0;
++}
++
+ /**
+  * bq25703_set_chrg_volt() - Set the maximum charge voltage
+  * @pdata: driver platform data
+@@ -543,6 +567,25 @@ static int bq25792_set_chrg_volt(struct bq257xx_chg *pdata, int vbat)
+ 	return bq25792_write16(pdata, BQ25792_REG01_CHARGE_VOLTAGE_LIMIT, reg);
+ }
+ 
++/**
++ * sc8886_set_chrg_volt() - Set the maximum charge voltage
++ * @pdata: driver platform data
++ * @vbat: voltage value to set in uV.
++ *
++ * Return: Returns 0 on success or error if an error occurs.
++ */
++static int sc8886_set_chrg_volt(struct bq257xx_chg *pdata, int vbat)
++{
++	unsigned int reg;
++	int vbat_max = pdata->vbat_max;
++
++	vbat = clamp(vbat, BQ25703_VBATREG_MIN_UV, vbat_max);
++	reg = FIELD_PREP(SC8886_MAX_CHARGE_VOLT_MASK,
++			 vbat / SC8886_VBATREG_STEP_UV);
++
++	return regmap_write(pdata->bq->regmap, BQ25703_MAX_CHARGE_VOLT, reg);
++}
++
+ /**
+  * bq25703_get_iindpm() - Get the maximum set input current
+  * @pdata: driver platform data
+@@ -962,7 +1005,7 @@ static int bq257xx_get_charger_property(struct power_supply *psy,
+ 		break;
+ 
+ 	case POWER_SUPPLY_PROP_MANUFACTURER:
+-		val->strval = "Texas Instruments";
++		val->strval = pdata->manufacturer;
+ 		break;
+ 
+ 	case POWER_SUPPLY_PROP_ONLINE:
+@@ -1211,6 +1254,22 @@ static const struct bq257xx_chip_info bq25792_chip_info = {
+ 		.bq257xx_get_min_vsys = &bq25792_get_min_vsys,
+ };
+ 
++static const struct bq257xx_chip_info sc8886_chip_info = {
++		.default_iindpm_uA = BQ25703_IINDPM_DEFAULT_UA,
++		.bq257xx_hw_init = &bq25703_hw_init,
++		.bq257xx_hw_shutdown = &bq25703_hw_shutdown,
++		.bq257xx_get_state = &bq25703_get_state,
++		.bq257xx_get_ichg = &bq25703_get_ichg_cur,
++		.bq257xx_set_ichg = &bq25703_set_ichg_cur,
++		.bq257xx_get_vbatreg = &sc8886_get_chrg_volt,
++		.bq257xx_set_vbatreg = &sc8886_set_chrg_volt,
++		.bq257xx_get_iindpm = &bq25703_get_iindpm,
++		.bq257xx_set_iindpm = &bq25703_set_iindpm,
++		.bq257xx_get_cur = &bq25703_get_cur,
++		.bq257xx_get_vbat = &bq25703_get_vbat,
++		.bq257xx_get_min_vsys = &bq25703_get_min_vsys,
++};
++
+ /**
+  * bq257xx_charger_probe() - Probe routine for charger platform device
+  * @pdev: platform device
+@@ -1239,11 +1298,18 @@ static int bq257xx_charger_probe(struct platform_device *pdev)
+ 
+ 	switch (bq->type) {
+ 	case BQ25703A:
++		pdata->manufacturer = "Texas Instruments";
+ 		pdata->chip = &bq25703_chip_info;
+ 		break;
+ 	case BQ25792:
++		pdata->manufacturer = "Texas Instruments";
+ 		pdata->chip = &bq25792_chip_info;
+ 		break;
++	case SC8886:
++	case SC8886S:
++		pdata->manufacturer = "Southchip Semiconductor";
++		pdata->chip = &sc8886_chip_info;
++		break;
+ 	default:
+ 		return dev_err_probe(dev, -EINVAL, "Unknown chip type\n");
+ 	}
