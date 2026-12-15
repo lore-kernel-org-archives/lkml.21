@@ -1,111 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.2
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797317543;
-	b=mhg69v0PoeCX9AIkHiDdJ//naUKBywUjyozxShCt7SsUqweTd8U+lZW91upHB+gkfvRp
-	 2kbg6a5qDFe6qAazPgLwxTsAYWk5IA3CfRVd5FZSRQ5m00u1kCK3jrI8LrgYoDLtk74Ai
-	 EpneS17omUYlMh153wtdaROKisaLIiMgKo+uYvSk9qPi40KR9wlLHQQ+FFv5pXXjNYCDE
-	 C9FQeu+2HR4/XXQIgW8vxLwEVDUynrsVlvnOw1Eh/11RBgmSzNgdI9SLVLvaW9UEoMOZm
-	 tld36JuPggQRgv4C+qLhPKyxJ+W3toFzd0fboyzpLglGmuE5Z6LohOM18WEMruuLVZw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797317543;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Cc:Subject:
-	 From:To:X-Mailer:References:In-Reply-To:X-ClientProxiedBy:
-	 MIME-Version:X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=1nZMepSfjH+e0T0uZclNjzkpJIW+OgRojqvkEMUs9y4=;
-	b=dtIVK/Ew6lNQNCNi0bdre9ATaeRnGu6PD8srXtK2usMjpfT16rGM+3ZKyx2+BZRpWZMB
-	 mI7hlwstEmJDl0bSeSYCB8rZsIcdpYsakmGtPQv1qdWT/fB1yp/21bCXIzSPL+B5KAllG
-	 kmump1cZ4fPGmb4dNcO5Lf2H7pL/GFftAVSLQRYtSyVKcGzQoGLKnGhfjKSOtXn1kdxCp
-	 y/2WiBjGdNEPRWauSPdruTVvBq1iq8AChuv5bjB4Yiez/lphvHb6thLbhGa0l35BVH2fM
-	 EyElZ0bHh8bu//LiZpGTvBm+A5c1VkhI+C2yUi2usLJfERCq851tT+24Y578JlHqPyQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=IfgK8qTs;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.201.2
-Received: from CY3PR05CU001.outbound.protection.outlook.com (mail-westcentralusazon11013002.outbound.protection.outlook.com [40.93.201.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.170
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797317700;
+	b=WJbog6U3CqCbjKW22DtmB1xH/PJ3Km/7Bf0SqiTpAEKMszM5h3a7uVEa+pVJXhfhcftA
+	 dHhbVq0nf6nWDASY8H0ZSPS6AjaZpRq/6Uffe7VUP+4HfSZUc3HlVyAoCAHN88BFdUckA
+	 LxoUXtclhzOft4VxJcFuH9Lq6w1Y/uXaBvYBgSD1fNjR7jrqwkOLd6WjSY7Lx0EEoIRLt
+	 AUiJxygB/nJvFhcPbC+SGKkWjoGrCS3D1sBm9gI2XUc2iT7FBLUgc8tbZfRgvPbfGG9l5
+	 N2R4NtISy34znJq2Vz6JH2bubBlaw09WlvOlxtMKvGu50ySyKkegkaqW5a7csmncjwg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797317700;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=whnIgo68/OAgaKmemcFB44369hkV1Vn7Pirzam4xPUE=;
+	b=20kU7PZCrcWEKI82Jpb40qJxkYeXZmurDZf4lCA1naGfDssu8B+99SPHSwbLGEHOE2wS
+	 KF5TmHwWRujMPN6oCICYk8eoT8xZufu7i+SN1Ulnxk9sIWHvE+bSa7b0a2ekuioH7GW0l
+	 k99KImz8w2b5OOKo8ifiUMUtveseOKw8SMll1NNOkwicdGw8uZbwQuXqyoNfEWjqnAROV
+	 D5/XsMDt7WGC3Og+9Iv4SZBkqoCTm8d4Xjr6y6dT2TQLyoOryk5T2iprEXqJsrN3ws1Gm
+	 L42MexcExfqisfuJ/je2V7tlhMUu6vztb2PP9AyToC/WRXNRfJfnkGFjQxL0gjbyjdw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wgoela9h;
+	arc=none smtp.remote-ip=74.125.82.170
+Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E526B606A321;
-	Tue, 15 Dec 2026 06:52:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E526B606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3C350606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:55:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3C350606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=IfgK8qTs
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=vSDjygl9OnPjFaFVDUDIyj1PV5/3ZJh/FrIEf1IxTGOyColylDyUENXNE8vN38ovV/AmpAC7k42NurEfkKvP3bXrfy95l98AR5kvBYEomg0u9Zu8GAXbPUIDArAhVnaYzvas7KLW+0lSX2jXPRD4PFrfiyTSukRU0paSNfyWJj/U3tCdBCn1bTK1BlQcj09AoNsRWUxEiea5UIe/JOpYqMAL9v5cjAmjPBrjNITGZJK/sSYf5k/99NjdHQWZrXVmG7xcPAmwggolhpOWfs+HN966KRlaDTQHT6v8dP940ffyTPCcMgzHqEiXy5ryTTuZEQBIYr8X9mL+1Eqlqh7lYg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=1nZMepSfjH+e0T0uZclNjzkpJIW+OgRojqvkEMUs9y4=;
- b=rAUC73jlKC0s0zlURIvLlpokCS6RnifwlCENWK9X8OIRq+NSiLT88uP4PKLHp12wMqy4yszZhNjakgyKq5vvH3oFQKHJiSYrpRpnn/+2GUpYQVEU9BAydINrtH+BCXvvap78wtSzsz4ZiXDgtmMUxKiGZIC43mlQi5hMSX/Ww6jshLoropvU4BD8Dr05hIJn5P4mkI1GDHgC/pUl0W4JjAD0QCzWXaz7VYjKsCmAW8nTq4KtOFDlC/PceJxNsctWJqoWigiGsw8dNskCSBqiq1heLf9THN0ToMQGaK+R0C1bT4cv52cyXFNhv53Qocsa3ZCDhLYQ5bAK0xD/lWj5XQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=1nZMepSfjH+e0T0uZclNjzkpJIW+OgRojqvkEMUs9y4=;
- b=IfgK8qTsxApOLX7m+1qMCRegettRLseHlKdLICmIfHpY0j/daZ6PKw6K5oVby9JfoP8yVFCQDQBMFNZPp9zbQiu/Xvs4zN0bB2R9ovE+nO5x9gCcUozdZsg046IcQPcfl3Z1x4LHHJz2SGuukzoUaUKBUGpT47t1v6bgSMWvYTW3AdHCozX+6D9BZiVGXXCtwcHsXir0k9xrU41/Nqo+i36qRxOuqtOoexZpifiy9mSakMme5SgNY6GtIg+f0hvj1dUwH0LZK6QOlABI4VGbMeLSqyXqkjM7cuHyQYqjBwBKThZ/UlPC0t/4zaljeaDZZJ/k2pW4sm0FV8qpw+WtVQ==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from DS0PR12MB9322.namprd12.prod.outlook.com (2603:10b6:8:1bd::14)
- by SJ2PR12MB8740.namprd12.prod.outlook.com (2603:10b6:a03:53f::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Tue, 15 Dec
- 2026 06:52:19 +0000
-Received: from DS0PR12MB9322.namprd12.prod.outlook.com
- ([fe80::92a8:28c9:d1f3:babd]) by DS0PR12MB9322.namprd12.prod.outlook.com
- ([fe80::92a8:28c9:d1f3:babd%2]) with mapi id 15.21.0688.013; Tue, 15 Dec 2026
- 06:52:18 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 15:52:13 +0900
-Message-Id: <DNL3W4FY7PJ3.17HY3ASVH5AW6@nvidia.com>
-Cc: "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl"
- <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
- <simona@ffwll.ch>, "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng"
- <boqun@kernel.org>, "Gary Guo" <gary@garyguo.net>,
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
- <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Trevor
- Gross" <tmgross@umich.edu>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, "John Hubbard"
- <jhubbard@nvidia.com>, "Alistair Popple" <apopple@nvidia.com>, "Timur Tabi"
- <ttabi@nvidia.com>, "Zhi Wang" <zhiw@nvidia.com>, "Alok Kumar"
- <alkumar@nvidia.com>, <nova-gpu@lists.linux.dev>,
- <dri-devel@lists.freedesktop.org>, <rust-for-linux@vger.kernel.org>,
- <linux-kernel@vger.kernel.org>, "dri-devel"
- <dri-devel-bounces@lists.freedesktop.org>
-Subject: Re: [PATCH v2 13/17] gpu: nova-core: firmware: add r000 GSP
- bindings
-From: "Eliot Courtney" <ecourtney@nvidia.com>
-To: "Alexandre Courbot" <acourbot@nvidia.com>, "Eliot Courtney"
- <ecourtney@nvidia.com>
-X-Mailer: aerc 0.22.0-0-gc2f86b7abde3
-References: <20261211-b4-r000-switch-v2-0-0b869dcbefec@nvidia.com>
- <20261211-b4-r000-switch-v2-13-0b869dcbefec@nvidia.com>
- <DNK2WD515VY3.33V7DGXMQPNLD@nvidia.com>
- <DNKBAZPUHGQC.2QIF3XYGJHBO3@nvidia.com>
-In-Reply-To: <DNKBAZPUHGQC.2QIF3XYGJHBO3@nvidia.com>
-X-ClientProxiedBy: TYZPR06CA0056.apcprd06.prod.outlook.com
- (2603:1096:405:1a5::30) To DS0PR12MB9322.namprd12.prod.outlook.com
- (2603:10b6:8:1bd::14)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Wgoela9h
+Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-3874cf7625cso520754eec.0
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 22:55:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797317699; x=1797922499; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=whnIgo68/OAgaKmemcFB44369hkV1Vn7Pirzam4xPUE=;
+        b=Wgoela9hYgzGUfS8hBF9ej7VKWb7vuv7kJBfVtVa7jtNXV0UdH4O3qqu3JlaAPuDhk
+         BOQN4dDv2zQ7tJorpFD4yPrmSwXdUc/bRqJd4ehVq4ZlzbDYQ5e/IXSLI4bk586ZcsFr
+         V6EC/0i2NrbhS9aGcsioUXPItLJHTL+T4TYDIQLPls5IK5i8IjQ0nbWM1LupebrRCb/J
+         mekbmcZ5irIclpMtSzBFAxzDQ4F1NLgiNfKWtytNbclFtCEnDKOnkgtxWOoumFgGxn4k
+         KIJI8X7f0jBJ54G6k+7JYtPtP5qRDec1ZAH1Qg9o51mtp01kW9zJqoAAzAJc+3jssxxj
+         aybw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797317699; x=1797922499;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=whnIgo68/OAgaKmemcFB44369hkV1Vn7Pirzam4xPUE=;
+        b=jAA8wvftRgfGej4ZOCXrQHh6pif2DfRLS8+KFtU4qO/UmdfpJ2BjbljkaBcPI6mt6o
+         kJhuDSWWucZ0xQ3pvrTzfoVafCMGKdwFzIPb32+6Jq2C6OHOlzunJO2uicbdhGnPs4XK
+         an32PMnLm9Oacl42uzbKtF6QsfpbUnt5BWQtqW9vh7CXib+5yT71nWJCDivKUlDGxtK0
+         Xiijqp7DNd+sGZbYkVqA/+/Pksgb1T/vPVoDmet1SxbVpJzi15g3s8HLBGyFClRZPcAk
+         XrsEimeNWUUsqXj7MKc47mRrecfpHwa7bi83SVEABNZ5YRdXc731FIhmD1AAGJQNmMdA
+         UGvA==
+X-Forwarded-Encrypted: i=1; AL+hErHgC6nB626BOrlbqa28093hRVhQ7lW67Cl4rDJsUUN5mdGNYJPyv+hTog1bL0YZNBseGuM5RYimkF6t/hM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG66/fg0lBBuSm+7AM62tgVj+ZHbThMBYN8zF39Dc1/29fBghKM
+	tzMu6fM1evqwBjhQrUSNkc9jV/FGJzZnaRqSTl0Bj86yre4FJdWXmG1m4KsZ3C8s
+X-Gm-Gg: AZFdTZcSVqL/7obfsAgYjALFhFGTVbisQvMXsxXrOpkCjDYBSl43NwmcCo79QY37plL
+	ffv2C3VsveC3yuv+tWwdm85XdMAHVkP5hUZxhWS7KobG0Ofyl7B8Bdze2OQ4DoDW3+NKhzcPXuh
+	rEjtcRmEQ7D9w4e3SYb9lFC2Kk+9a344gCS+XMW/ir1gy9O+SFAzfPGfgnJb1xHskRBuY+A1CjU
+	8VyjdJhr4nVX+P9uF/8BIPwCRWWNIItnLG43QFzjruo4wQ4cktLqMEYKfEYcPjo2i4tOvAY2rvy
+	DBGL0x3Ddbr4HWcYD1UMTnbHEgzF4/nN8+oynOQt6sGuY1Du1rYz6n2r2mlUyH2hUmgDVUuv2kA
+	LomRFdtrneTIOiIIO0Udj7ze9+gyTrEjm7DPsHbxN7waTYf292gd0oWgF2BGj7X8ikX8+OtTigI
+	frz0DnSR1Ff9G4Ria848mZx/K37Nnvjqz1NivovDFrK2WJNO/uiPw39CO2PwXTri1RyH5W7nAMZ
+	6J1TNqSLwpFLxqA7Gb6n3eH9hHQpwHkRocPlS/G9/UQlD/Fg4r8So50hvSctP/1k1tPGu/QgxU6
+	pNONMn1+kjtvzvO6pIT2eL8Yr4aKOi+jxAPs5E/T9zmXECOHlw==
+X-Received: by 2002:a05:7300:1149:10b0:38a:44df:5d23 with SMTP id 5a478bee46e88-38a44df629amr558157eec.9.1797317699133;
+        Mon, 14 Dec 2026 22:54:59 -0800 (PST)
+Received: from annie-ProLiant-DL380-Gen11.. ([119.204.109.68])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a99329sm2434691eec.29.2026.12.14.22.54.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Mon, 14 Dec 2026 22:54:58 -0800 (PST)
+From: Annie Kim <pulpannie@gmail.com>
+To: "Michael S . Tsirkin" <mst@redhat.com>,
+	Jason Wang <jasowangio@gmail.com>
+Cc: Hyokyung Kim <pulpannie@gmail.com>,
+	Xuan Zhuo <xuanzhuo@linux.alibaba.com>,
+	=?UTF-8?q?Eugenio=20P=C3=A9rez?= <eperezma@redhat.com>,
+	Jiri Pirko <jiri@resnulli.us>,
+	virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] virtio-pci: validate admin virtqueue range
+Date: Tue, 15 Dec 2026 15:52:03 +0900
+Message-ID: <20261215065235.2180912-1-pulpannie@gmail.com>
+X-Mailer: git-send-email 2.43.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,99 +99,162 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: DS0PR12MB9322:EE_|SJ2PR12MB8740:EE_
-X-MS-Office365-Filtering-Correlation-Id: 8d870871-e221-4d31-35de-08df5a77f57c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|10070799003|1800799024|366016|23010399003|7416014|376014|56012099006|5023799004|11063799006|4143699003|3023799007|18002099003|22082099003|261021121427099003|261026121527099003|261021123027099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	cs7/sPW/FH/c90YUw0Ii6hoWRiSZPgMiE052Bv7bAFnImGXvezaO8XARcHPMphMETqilhOEpLtEJuw/I6CLfs3CedGEn2V13Z/3gmMfNVY8uqT+qVw69EEuJWZ9OpWoaek/imZTOsZnOiPsnC+K53q/0QK38+i9NfJJ+SZwjUqJdDfSzg7xE+fheSOxQiK9mrOnfXLc069mXdpjcCCeXqxEYl1gk/vG2nPZIoXdMHtZv9fwIqoxRHkKsFzvbMZBnpO/ZKYZPZra38W2tXeC2ar5dFM8mZgsyOonTsoGFH9HChw6/Wyel6XxYasiAIrMdGfY/lyYEvzddM6j4x+ilCE8GHV28TroQP4+hcd5UpqHAoY5lOkBQsy1DzTjYJPmoKFBGnLGcfZK8kHQ6k+3+EXFnc/fh85M0gl14fGiBkTMIiMJ8+WiF8EiWwdEwD7HF+SZ2lVnkRoXP90j8IAxahh+pWqzmSwqdeHAW+4eBCiFARN+YZ7fg2FqoCoNTxUoyrVF6LqDFu+O3X7LdhQX+kBiBaUaiEi4kHoTInLQjkIn/f5upq9kDinI4bFbJ4cfkhEKm3Hpnf1h+MvmI+E735icxTTWNFupWM4jnzrNzHUk5CVgP3OMAfi+1b9Vx4YPUa8TRuMe+T3LHzQ5bqT53EFTwiRfG6XCMCpiNZ+U7oew=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS0PR12MB9322.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(10070799003)(1800799024)(366016)(23010399003)(7416014)(376014)(56012099006)(5023799004)(11063799006)(4143699003)(3023799007)(18002099003)(22082099003)(261021121427099003)(261026121527099003)(261021123027099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?cDhyaHdybjB1R1B4Smh5RkszRHhPdm42REd6Z2dkMTZUUmdTTFpNcXZOTWRD?=
- =?utf-8?B?SkJNTVVLZTlyRlZnNDRUY2JSNzd4T2VpQ25rUGJRZ2I0TisreUM0VGVTZ0N2?=
- =?utf-8?B?QXhXZGtFNGIyc0hTV3plV2VIaHAxa3B1ZEFzZzlZK3Y1cllrVEx4NjMrRkE2?=
- =?utf-8?B?Q09YUnhHVGlab1huQTc1bDR2SDljeGEzSm9JR1pZKzFBOTdCR3BVOGxINzlD?=
- =?utf-8?B?K3pPQ3d5SzNCcDUxRWN6aitpNS93dzRQRDR1YzFaSlNQVmhXQldTbk1vcVRF?=
- =?utf-8?B?VGNpNzJCa09EMlVudTd5V3JSRmlxRVBuVHJuUUJSTUdNWWZXTFlwRko4UnlU?=
- =?utf-8?B?Q3l6dnQrZFFsQVo5aktIc0tiNUxGT3NpenFpSjM3VnFzTnViOEd1dHZOUFdx?=
- =?utf-8?B?eTJhTU1xTEpsZmlNMTZkdDRNaGhxQkNGRU1DejBlbHhTeWFwZDErS0FGWEVl?=
- =?utf-8?B?UG1CMUxwWlVIaXNjbkV6YkhiOFY5RlAzSndzNUQyRStaa1Vra0NRazdiUTFX?=
- =?utf-8?B?REptV245NTlJTjlRcCsyWE9hSzhraFFnWGJrdiswbHZNUWRWMzBoNVhCcmc3?=
- =?utf-8?B?MnR0MWpLbGdiUE82eDlyWTllQVl2MVhtcTQzUXk0WHZSVkh2MkZxUmxuWi9q?=
- =?utf-8?B?Uzk4VGdoVUJISER5QktyUHlXdXNNdmxrYnQ2QXBpYjhjRHJzWnRlTytqV0h3?=
- =?utf-8?B?d24yRXBhNWM2dFpYV3ZPYTA5b2RXUFI3YnVrU0F5YUpqTDZ0Z3RPZktEcUp1?=
- =?utf-8?B?MW0zYWpPM2tYU0RPbzNlRXFEL0I0ZUk1NE95aTltK2FoQndnclhkcVpVSEhD?=
- =?utf-8?B?Q2tzd2lESUpSWUpxMzJ4T21CSEUwMXEvcmQ1WXdJRzdnTUV5a0I4TlYzN3pO?=
- =?utf-8?B?ZnJLLyt1V0xhWGNULzFBSWxqK3p3NmowOTBWUlV3NnhySjk4bCtYaVcyTERI?=
- =?utf-8?B?cit6Nm9DcHJWZzEyREk4YUZab1RkSytZNjhHWWFvQk9CczMrK2VVUEVVeThU?=
- =?utf-8?B?NUwxQTNxY3BKUGRzOXI2VkNTMk9tdlVnNG1PY3pVVzNhc3UwU3EweC9jWS94?=
- =?utf-8?B?WUQ4Z0gwbldqNFVWaXVUbGFMRitWbElsNTY0VUx0c3dFbWJXUlBWUThiNWZO?=
- =?utf-8?B?WndjQzdzOXdEaEFaSFhBY1NLbjZTK05KYXRDTmo5S0s4bjhKVXBVYXlGY1Zr?=
- =?utf-8?B?MHlDQmhkbmVjVUtqbkdIK0dnem1qenZKd2xBbTJUejZLNWhnUUxiYW9KRURw?=
- =?utf-8?B?c3d4L0Y3SHpRVnZNbWNwcUJtWFV0OWhsWERQSE9iTE9VRmozU1N5RTF1Yklu?=
- =?utf-8?B?VFcwUGVUOVZiTmZySWQ3bkpSV2FZbjI0b2E1bldCQS80c2U2cGFVVW55aFlk?=
- =?utf-8?B?M2I2VE1xdldQcy9TbmdLeFhpSmNYM0hkMTNHa3pyb3RYU1FOV3dMaElRM3Yy?=
- =?utf-8?B?OTVremhXU2N2VFQxWjcySk1lNjhBeU1RQTBxKzk4TGUwNmdZemtRRW1GZ1hR?=
- =?utf-8?B?Y2VodlJLSE5EeTRyUFluSmlxb0RkSkQyOXpkQ08zcjdaU29qTDh1c0psdGVz?=
- =?utf-8?B?Vng3OWlBcjJQMmhZRFFUNHU0SGM5Y2VueTZrQzdiUFp2U3Fabm85ZG5nWXJx?=
- =?utf-8?B?Z3dvb1orcC80LzRaL2RBaDZwMGFtZnFrNmZiZzFWU2JUeldaRTMrbjJRMG9L?=
- =?utf-8?B?WTdBNEY0N0c2ZWRJSm5MMEU0YS9rakVySlZNYjhYc0ZSM0YzeC96bkJJYkRi?=
- =?utf-8?B?TGk5aW11NXQ2MHR5ZVlYKzArTnBISDJQVkdGaFNkbW5PWFNqZS9oWnRxbWxO?=
- =?utf-8?B?OGd4aEhKLzZpdm5OODVwUE5ueVJJVHIzTjFPMHRQcllYbXR2QnlOSGIydDdE?=
- =?utf-8?B?cS93VkQ4d3Y5M2xEbk0xTHBPb2FXVFdoRTZNR0VkUFdjZUNVZVhxdW9pNEpK?=
- =?utf-8?B?ZDg4cCs2dzZ5N0RQOHc0dG1wL0wrUVFEeGN3bFUxNXRIbXlySUVuSnQyQytK?=
- =?utf-8?B?OTF0UFhaRktLc1ZBb2lqc0NHdWRaTUZSLzhkQ1BXeURSTlFqeEVjYWpGY2F2?=
- =?utf-8?B?bFYvK01wc2hlb1g2c0xLMThsQWxDdnpnZGhrT1I5eXZCNHdkaC9BVGFFVW4z?=
- =?utf-8?B?OHd6dXU5WEtrek5PeHIxTGZUTDljbGFONnAzalVZSWhwMlNzb0t4dThrSVcv?=
- =?utf-8?B?THZTKytXRlZMdTNwRDRpVTM1dEl3UTBwd2d2c3BCQWc4LzhLdisyWDVhM1hK?=
- =?utf-8?B?amZzdEU1VldHMGJOZVhwN0s1SmFWRG9iMHNaT1JDcGZWdFgvREdKY0ZISVdv?=
- =?utf-8?B?ZmRSbGEzRldYTmVwcjNycXRHTGMxQzE5eEZpbVU0dm9xT1hRcHNIdHZzWGNy?=
- =?utf-8?Q?JNZQUOZ9n53Y3hVC9g/MUdcSiaix4E0lXpmKyt/6LObNC?=
-X-MS-Exchange-AntiSpam-MessageData-1: k10UnL6ewZ1EfQ==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 8d870871-e221-4d31-35de-08df5a77f57c
-X-MS-Exchange-CrossTenant-AuthSource: DS0PR12MB9322.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 06:52:17.8803
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: MfRPumlhOcchtFHBxQxKwP4faHSeFlH8Ol+Qzy+TxVL1GBFAvsgi6ef4vCLy6NjKyd7mbChF3/EPfa+hlBP3pw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: SJ2PR12MB8740
+Content-Transfer-Encoding: 8bit
 
-On Mon Dec 14, 2026 at 5:28 PM JST, Alexandre Courbot wrote:
-> On Mon Dec 14, 2026 at 10:52 AM JST, Eliot Courtney wrote:
->> On Fri Dec 11, 2026 at 3:09 PM JST, Alexandre Courbot wrote:
->>> From: John Hubbard <jhubbard@nvidia.com>
->>>
->>> Add the generated r000 GSP firmware bindings required to switch the
->>> driver from r570 to r000: heap parameters, RPC header and function/even=
-t
->>> codes, WPR metadata, LibOS memory region arguments, msgq TX header, GSP
->>> startup arguments and FMC boot parameters.
->>>
->>> Nothing uses these definitions until the switch to r000.
->>>
->>> Signed-off-by: John Hubbard <jhubbard@nvidia.com>
->>> Signed-off-by: Alexandre Courbot <acourbot@nvidia.com>
->>> Reviewed-by: Eliot Courtney <ecourtney@nvidia.com>
->>> ---
->>
->> Still r-b but it might be good to clarify in the commit message that
->> Timur's upcoming series will delete some of these (or we should remember
->> to delete). Because currently these are r615 specific and change in
->> r620, which doesn't make sense for a stable binding.
->
-> The bindings (and r000 ABI) aren't stable until we have committed a
-> firmware binary in linux-firmware, so having them change at the current
-> stage is expected imho.
+From: Hyokyung Kim <pulpannie@gmail.com>
 
-Yeah absolutely, I mean to say let's remember to delete the heap
-parameters which moved to TLV once Timur's series is in, or Timur can
-delete them in his series.
+When VIRTIO_F_ADMIN_VQ is negotiated, admin_queue_index and
+admin_queue_num come from device config. The virtio specification
+requires the admin queue range to start at or beyond num_queues and to
+fit in the 16-bit virtqueue index space.
+
+Without validation, a malicious device can alias the admin virtqueue
+onto a regular virtqueue. vp_is_avq() then misidentifies both queue
+nodes during teardown and vp_del_vqs() can free admin_vq.info twice.
+
+Validate the device-provided range in vp_avq_index() before any
+virtqueues are created. setup_vq() skips the num_queues bound check for
+the admin virtqueue index, so a driver that asks for more virtqueues
+than num_queues, or a device that changes num_queues, could still
+create a regular virtqueue at that index. Also compare the admin
+virtqueue index with the number of regular virtqueues that will be
+created, before creating any of them.
+
+Clear admin_vq.info when it is freed, so that it does not dangle after
+teardown.
+
+Fixes: af22bbe1f4a5 ("virtio: create admin queues alongside other virtqueues")
+Signed-off-by: Hyokyung Kim <pulpannie@gmail.com>
+---
+Changes in v2:
+- Check the admin virtqueue index against the number of regular
+  virtqueues before any virtqueue is created. In v1 the check ran after
+  the regular virtqueues were created, and its error path crashed in
+  vp_del_vqs() (Sashiko).
+- Clear admin_vq.info when it is freed (Sashiko).
+- Link to v1: https://lore.kernel.org/virtualization/20261208165511.16525-1-pulpannie@gmail.com/
+
+Tested on v7.4-rc3+ with KASAN, using a modified QEMU backend that
+offers VIRTIO_F_ADMIN_VQ on virtio-net-pci and reports
+admin_queue_index = num_queues - 1.
+
+Without the patch, unbinding the device gives:
+
+  BUG: KASAN: slab-use-after-free in vp_del_vqs+0x752/0x980
+
+With the patch, the device is rejected and there is no KASAN report:
+
+  virtio_net virtio0: invalid admin virtqueue range [2, 3)
+  virtio_net virtio0: probe with driver virtio_net failed with error -22
+
+With the vp_avq_index() check disabled for testing, the device is
+rejected by the second check, also with no KASAN report:
+
+  virtio_net virtio0: admin virtqueue 2 aliases regular virtqueue
+  virtio_net virtio0: probe with driver virtio_net failed with error -22
+
+An unmodified virtio-net-pci device still probes and unbinds normally.
+Not tested with a device that implements a valid admin virtqueue.
+
+ drivers/virtio/virtio_pci_common.c | 36 ++++++++++++++++++++++++++++++++++++
+ drivers/virtio/virtio_pci_modern.c |  9 +++++++++
+ 2 files changed, 45 insertions(+)
+
+diff --git a/drivers/virtio/virtio_pci_common.c b/drivers/virtio/virtio_pci_common.c
+index 79d3395f3705..0d04e807b47a 100644
+--- a/drivers/virtio/virtio_pci_common.c
++++ b/drivers/virtio/virtio_pci_common.c
+@@ -264,6 +264,9 @@ static void vp_del_vq(struct virtqueue *vq, struct virtio_pci_vq_info *info)
+ 		spin_unlock_irqrestore(&vp_dev->lock, flags);
+ 	}
+ 
++	if (info == vp_dev->admin_vq.info)
++		vp_dev->admin_vq.info = NULL;
++
+ 	vp_dev->del_vq(info);
+ 	kfree(info);
+ }
+@@ -378,6 +381,27 @@ vp_find_one_vq_msix(struct virtio_device *vdev, int queue_idx,
+ 	return vq;
+ }
+ 
++/* The admin virtqueue must not share an index with a regular virtqueue. */
++static int vp_check_avq_index(struct virtio_device *vdev, unsigned int nvqs,
++			      struct virtqueue_info vqs_info[], u16 avq_index)
++{
++	unsigned int i, nr_vqs = 0;
++
++	for (i = 0; i < nvqs; i++) {
++		if (vqs_info[i].name)
++			nr_vqs++;
++	}
++
++	if (avq_index < nr_vqs) {
++		dev_err(&vdev->dev,
++			"admin virtqueue %u aliases regular virtqueue\n",
++			avq_index);
++		return -EINVAL;
++	}
++
++	return 0;
++}
++
+ static int vp_find_vqs_msix(struct virtio_device *vdev, unsigned int nvqs,
+ 			    struct virtqueue *vqs[],
+ 			    struct virtqueue_info vqs_info[],
+@@ -400,6 +424,12 @@ static int vp_find_vqs_msix(struct virtio_device *vdev, unsigned int nvqs,
+ 		err = vp_dev->avq_index(vdev, &avq->vq_index, &avq_num);
+ 		if (err)
+ 			goto error_find;
++		if (avq_num) {
++			err = vp_check_avq_index(vdev, nvqs, vqs_info,
++						 avq->vq_index);
++			if (err)
++				goto error_find;
++		}
+ 	}
+ 
+ 	per_vq_vectors = vector_policy != VP_VQ_VECTOR_POLICY_SHARED;
+@@ -478,6 +508,12 @@ static int vp_find_vqs_intx(struct virtio_device *vdev, unsigned int nvqs,
+ 		err = vp_dev->avq_index(vdev, &avq->vq_index, &avq_num);
+ 		if (err)
+ 			goto out_del_vqs;
++		if (avq_num) {
++			err = vp_check_avq_index(vdev, nvqs, vqs_info,
++						 avq->vq_index);
++			if (err)
++				goto out_del_vqs;
++		}
+ 	}
+ 
+ 	err = request_irq(vp_dev->pci_dev->irq, vp_interrupt, IRQF_SHARED,
+diff --git a/drivers/virtio/virtio_pci_modern.c b/drivers/virtio/virtio_pci_modern.c
+index 922e2df027de..0cfe8c281b5c 100644
+--- a/drivers/virtio/virtio_pci_modern.c
++++ b/drivers/virtio/virtio_pci_modern.c
+@@ -32,6 +32,7 @@ static void vp_get_features(struct virtio_device *vdev, u64 *features)
+ static int vp_avq_index(struct virtio_device *vdev, u16 *index, u16 *num)
+ {
+ 	struct virtio_pci_device *vp_dev = to_vp_device(vdev);
++	u16 num_queues;
+ 
+ 	*num = 0;
+ 	if (!virtio_has_feature(vdev, VIRTIO_F_ADMIN_VQ))
+@@ -41,6 +42,14 @@ static int vp_avq_index(struct virtio_device *vdev, u16 *index, u16 *num)
+ 	if (!(*num))
+ 		return -EINVAL;
+ 	*index = vp_modern_avq_index(&vp_dev->mdev);
++	num_queues = vp_modern_get_num_queues(&vp_dev->mdev);
++	if (*index < num_queues || (u32)*index + *num > 0x10000) {
++		dev_err(&vdev->dev,
++			"invalid admin virtqueue range [%u, %u)\n",
++			*index, (u32)*index + *num);
++		return -EINVAL;
++	}
++
+ 	return 0;
+ }
+ 
+-- 
+2.43.0
+
