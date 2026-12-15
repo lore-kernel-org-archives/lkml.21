@@ -1,99 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797344161;
-	b=tRm0gitz+FOy5+zAUcxmrClXXI8iTCTyDCjeGkzfD8oB/Vq7G5iaCPiH/jY6PJiAKE5N
-	 0UAtEPNYCr/vqpDCiPdsamCBTJmky/qi4k35o50Wz+sDV+dSfl7kYaCx6bBf7Q9SmEkTN
-	 7Y9MqDednnmYeFd4R7p1OqaTa0y0NHH6yxceH3cc5MnE6UCFdUtV6eRjP94vM5FTyLJjl
-	 2pYZ/lc08YPvbfCWNKgqWbElyCLFeQzHFj/BTcOWmy1kPpAU4/G/M9Qhno3mQTx1JXAWW
-	 6QrxY4AAZ1MO2KYlZnEuHM8LYthwBLdLBYi/DCHIU3UNXxyuMBwf3B7wuWo9NNJDXcw==
+	t=1797344173;
+	b=zuGRAX9S0L+wKC3xLiAltMwKWKRBSiqPcm8srxkXoZiiclVmZfwwDfoo8BV0q3/xNKuf
+	 XTBF6LoKXfNLBywjM1F7ULKDvorxSB+PZnfxWXAb8YarhFEC17LBhjkmWLFiTNxNa6Rsc
+	 JQcBTk3/FCWmsX7YkQ/CMxKRggnaeFZ19wKizS4bkog8M/dq0pYLZtPd60v0KYlPZopzG
+	 LkvetQ7xTV4Nd4w/D4RQEZQjAK0dQOkgzqZXXoGOCwxBsqOnAuW7i5Q+Cp9u3LhV1wNZG
+	 ko5+oNPa7hQXUhFdqM4FE/c0kQjEDYShFNGvogE5VS8GIFh6lDKVA/D6FHeWdnh+sKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344161;
-	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=ql+3vSa6aEqdti+6bo2hgO8QIKYkod3aBhrJD67+bTU=;
-	b=1pUZBpc1jsMXhifspso/bW1a8ubBXJotwJ+oYEPoPQWzD5qM4E0aiu5eJUPRwlzdtKr1
-	 wiCAiIYrmhr/Cirjall9DU0gQ3jl5LA1B2FNSAEFfD3iaCgOSacT5z3hmdGKb+NajB38V
-	 y0X41PFk94qOdB22IxF8thl7zR9YESv4EGNCd9+zfTzFY4Na1PRvZZAr+/+KhD/zhe+UU
-	 HxfX2l4/zdoZJlC3+TeIUBObV5KdIIP8/fyfZkIUDZwLZBwHROAmcDp1IPEfPXE429BtL
-	 aPNRs9NXtQYQuY3CZt/71q0wmqS6CcnawHOSfdGsiYx2V/SbIDxB4kEf0/4C4NWca0Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344173;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
+	bh=XxZAvuwR4wP9eRLjvlooGUxqnkaqnn2+3HZSL8mPRm8=;
+	b=hR8UEKSSwyTZORMG5kDQGk90R/vYugpe7G0C03CYNa9pwrssoD45egp/y9OT/peHHVD9
+	 Zvz0wF0z6ga0lOhQX+0ATJXf3jemq20hezXUdkrqiyICd6wX9tHwSbJpISRKECdBN2kai
+	 RIk2dJsoUScqEc+vTH+anB8FIll/7fgVnBBO61IKRaBDy09Ms0x4eVsKAWIrGeElFGn62
+	 8ROQcMY5mtZGXyEaezi1Dpw+kTWLTACBzdXoOkPbHH6GqIcka4S1unplXGZU7SL9Hjffd
+	 Z7/VROV6A9liwdwh3EjY9VluQ4e+oUNPpXZYadCXZ/e4yUOgE1D2B5rKjmx0dWbEoqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linutronix.de;
-	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dBmrtTwl;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=b5j3yIu3;
-	arc=none smtp.remote-ip=193.142.43.55
-Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B830606A31D;
-	Tue, 15 Dec 2026 14:16:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9B830606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qfsU3iln;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9FDBE606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:16:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9FDBE606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=dBmrtTwl;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=b5j3yIu3
-Date: Tue, 15 Dec 2026 15:15:56 +0100
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797344158;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ql+3vSa6aEqdti+6bo2hgO8QIKYkod3aBhrJD67+bTU=;
-	b=dBmrtTwlkelEe3rkPRzgm5nCLzmMcZAAzHSQDXlMDvtnoXQ8CAHd5GUiM/5pfkqAPuChWQ
-	Xadj+4kbex0keT+42dzQXyyTskSjgQ6vCAcXc3nQSLX8cPf4SO4Vai+Gw/wbo/E4sPehxa
-	kXPdVA10Q1upX1V8Xg3QDUnVLoXXBXxnCXsydsTjiAuwp+Y8wCOFCIq8Vjo64muOnbqgDw
-	S8zM86U9VqYdIGspIrfGYdF/2coQJIBviEXLrXRDTXT6qn0YUh7JSJuHxs5CY3tLsNc8Ph
-	YfUIKrQYVgFk9ftBpUhObbiK+yOJ33rVx5Qqn6YA5BYqKDo3UaSEUpjz+vZacw==
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797344158;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=ql+3vSa6aEqdti+6bo2hgO8QIKYkod3aBhrJD67+bTU=;
-	b=b5j3yIu340CPW32byLaFuHj/E4ClIGTrtWBJqMgYf1975aGfmLc4tEmZyVPghCfvTfkmu+
-	jpHjjgZo6W+sLwDQ==
-From: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Juri Lelli <juri.lelli@redhat.com>, linux-kernel@vger.kernel.org,
-	cgroups@vger.kernel.org, rcu@vger.kernel.org,
-	linux-doc@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?utf-8?Q?Koutn=C3=BD?= <mkoutny@suse.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	John Ogness <john.ogness@linutronix.de>,
-	Andrea Righi <arighi@nvidia.com>
-Subject: Re: [PATCH v6 0/7] sched: RT throttling cleanup and a bit of
- documentation
-Message-ID: <20261215141556.TA42_0KW@linutronix.de>
-References: <20261211-sched_dl-v6-0-0ccc98cd8c98@linutronix.de>
- <ayAi8h2b7k2cZ1m_@jlelli-thinkpadt14gen4.remote.csb>
- <20261215135710.no0iC4m5@linutronix.de>
- <ayFIGU9coY0p4EoV@jlelli-thinkpadt14gen4.remote.csb>
- <20261215140421.GD2160990@noisy.programming.kicks-ass.net>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=qfsU3iln
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 499EA497;
+	Tue, 15 Dec 2026 06:16:09 -0800 (PST)
+Received: from e142607 (usa-sjc-imap-foss1.foss.arm.com [10.121.207.14])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPA id 43F353F628;
+	Tue, 15 Dec 2026 06:16:10 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797344172; bh=vv2mur7DCHG2OEkT0WZ9AN0uVCJpP12atFzYVmXWG2Q=;
+	h=From:To:Cc:Subject:Date:From;
+	b=qfsU3ilnJ8jMjSO/ciQviIM+3WmCXivCsjNfA9uJr5DcWcDKDnxNpOZtv533Aj6w+
+	 r7EIwoWuuHa/nSDuOjWOZpUEetfi4QRF49e0Gwe5KN1EStd7Mz5sWSR5lUY4N3Q3ig
+	 8tc/P+lh7vQ3pNUnAijv+3+uhrgx/DZnBHcLK4pQ=
+From: Liviu Dudau <liviu.dudau@arm.com>
+To: Boris Brezillon <boris.brezillon@collabora.com>
+Cc: Steven Price <steven.price@arm.com>,
+	Akash Goel <akash.goel@arm.com>,
+	Karunika Choo <karunika.choo@arm.com>,
+	Lukas Zapolskas <lukas.zapolskas@arm.com>,
+	Chris Diamand <chris.diamand@arm.com>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Laura Nao <laura.nao@collabora.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2] drm/panthor: Don't disclose the fault physical address.
+Date: Tue, 15 Dec 2026 14:16:02 +0000
+Message-ID: <20261215141602.489845-1-liviu.dudau@arm.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,30 +66,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261215140421.GD2160990@noisy.programming.kicks-ass.net>
+Content-Transfer-Encoding: 8bit
 
-On 2026-12-15 15:04:21 [+0100], Peter Zijlstra wrote:
-> On Tue, Dec 15, 2026 at 03:00:57PM +0100, Juri Lelli wrote:
-> 
-> > > 
-> > > I am all for it if the interface suits everyone. Not sure if we want to
-> > > move both interfaces at once or one after the other. But they look
-> > > reasonable enough to pick them for the v8.
-> > 
-> > Not sure either. Would be nice to hear what Peter and others think about
-> > it.
-> 
-> I wanted to sit on the debugfs interface until we get that whole
-> rt-on-deadline-server thing sorted. By then we'll hopefully have a
-> better idea of what our interface requirements actually are.
+GPU_FAULTADDRESS register contains the physical address of
+the instruction that caused a global fault. Printing that
+in the kernel log is a security issue.
 
-What do you mean by that? Don't we have this already as the fair-server
-or do I miss something?
+In addition, on GPUs before v15 the information reported when
+a SHAREABILITY or CACHEABILITY fault occurs is corrupted and
+should not be trusted.
 
-> Moving the existing things into sysfs now, makes it impossible to change
-> this.
-Mostly yes. Unless we argue for grave error or security problem :)
+Fix for CVE-2025-14818.
 
-Sebastian
+Changes in v2:
+- Don't read the address at all, printing it is a security issue anyway
+- Add a mask with the expected types of faults, print a warning if
+  we see other types.
+- Link to v1: https://lore.kernel.org/dri-devel/20261211174144.259762-1-liviu.dudau@arm.com
+
+Fixes: 5cd894e258c4 ("drm/panthor: Add the GPU logical block")
+Signed-off-by: Liviu Dudau <liviu.dudau@arm.com>
+---
+ drivers/gpu/drm/panthor/panthor_gpu.c | 17 ++++++++++++-----
+ 1 file changed, 12 insertions(+), 5 deletions(-)
+
+diff --git a/drivers/gpu/drm/panthor/panthor_gpu.c b/drivers/gpu/drm/panthor/panthor_gpu.c
+index 2e1b00e86cdea..8165b18bbe9a0 100644
+--- a/drivers/gpu/drm/panthor/panthor_gpu.c
++++ b/drivers/gpu/drm/panthor/panthor_gpu.c
+@@ -102,11 +102,18 @@ static void panthor_gpu_irq_handler(struct panthor_irq *pirq, u32 status)
+ 
+ 	if (status & GPU_IRQ_FAULT) {
+ 		u32 fault_status = gpu_read(gpu->iomem, GPU_FAULT_STATUS);
+-		u64 address = gpu_read64(gpu->iomem, GPU_FAULT_ADDR);
+-
+-		drm_warn(&ptdev->base, "GPU Fault 0x%08x (%s) at 0x%016llx\n",
+-			 fault_status, panthor_exception_name(ptdev, fault_status & 0xFF),
+-			 address);
++		u32 exception_mask = DRM_PANTHOR_EXCEPTION_GPU_BUS_FAULT |
++			DRM_PANTHOR_EXCEPTION_GPU_CACHEABILITY_FAULT |
++			DRM_PANTHOR_EXCEPTION_GPU_SHAREABILITY_FAULT |
++			DRM_PANTHOR_EXCEPTION_SYS_SHAREABILITY_FAULT;
++		u32 exception_type = fault_status & 0xFF;
++
++		if (exception_type & exception_mask)
++			drm_warn(&ptdev->base, "GPU Fault 0x%08x (%s)\n",
++				 fault_status, panthor_exception_name(ptdev, exception_type));
++		else
++			drm_warn(&ptdev->base, "Unexpected GPU Fault 0x%08x (%s)\n",
++				 fault_status, panthor_exception_name(ptdev, exception_type));
+ 	}
+ 	if (status & GPU_IRQ_PROTM_FAULT)
+ 		drm_warn(&ptdev->base, "GPU Fault in protected mode\n");
+-- 
+2.56.1
+
