@@ -1,56 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797309581;
-	b=tkYKmpiUSB4XMtWNcEOaScZKch/qh3bacHNFgrbtHrAI6S0fHdk6FaI2A9cJ8z0KCbC5
-	 9TOfHLb98VVJ+0PF1ymnBmDZpMEzmXwp7eYRurQ9kGzgxD1Q1QZ5sdYkBfb1rNBGGQogi
-	 +0fMyMsuxQ2KfLS+xsx9/Vy1Dhf5/e7R2D/nTli5nIuTRrF5uD6SbS0XRKgsE6oPXywjv
-	 5lqksS7npJVnVRtEBLOlVe+G8q83ZFIE7ntFGv4zpZXOx+KoggWM/tdyVH7W26XIstxGT
-	 6YN+M2zTdX5sTgvlnrqOIBEZTPwHEpwjI758DD7iUX0fXo9YjFnWhWYetAOFj2oCaag==
+	t=1797309664;
+	b=Hjbkqgca3a3OTbz4WFF2R7B7/pcpUDyparU7jUlGYRpiFaO6qL1JfoDC7eNA2pQ5T9PM
+	 VluVoziViiaO/9jVqCfKyBukxrQDORwV0vaOrtS292mSzrYlSLTy32Yd/bnie51bUKt1O
+	 dBH4/bBu19eesfjm/ljCzYK39JLlb3/d82f8uoxlNkPxXkci+K+qhhRl2mxChn2BWJ1wh
+	 Ftu6XHillAhZhD/+b9Xr+V+QrGz8XLC4L6G2YJlg+taPHQdhDs+c67a/lMq0gafJy5e24
+	 aoD7y4GKwQBZCdD7hI+xXEraNunvrG0O+D5ZerF16q3W00frahvhFmquVxAhFhrwzqA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797309581;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=fQibUNP1lUrTzODMavZGojOraPC+JvT/PtYIL6BqfRs=;
-	b=oQtp9GRm25rT1TOU9sJGxdoXk2WY/bLIyhI9PZsR5h7oI1kf+n2ltri86JH2VITnI7QW
-	 oqI548pwiR6sb1BTzbGG7npouRVGPcMDj+PpxOtDf8OFcyRlySzjrKECkgt3sIP0H0SrJ
-	 11lXwqiK+4N+Q4+8Mynv29kYysqzM3JT2qabaK9BNksBQnlSynk9eQEIyx4akEK8vCdWl
-	 rSu8ShIJ8Qo1KjF+kFyUEo3BG+9dPPIOrJlMkHJAtoIU7+/MHaylLkvHLrtzgbJAaZR7N
-	 lf5VrAXGmpkY7sTLFBPo3rIjYOT0b/hMmESUemwZl/DXLsvTjAVwLUXbj1u4FezdNRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797309664;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=luZP97OjilzG6eAv31owiys4W3R1iFNRXDy8jEI8FSs=;
+	b=zB4xcIsFIlsmqV/9yjrBggytw3Oa2cfDDI2alNIez0whx7fh6kDS4S49iYU5vUUwO8+o
+	 tMZdeNkBmU782QDVwq0VOm9A+ga3DrZJK40JKa4C/rqHi0hpBNF66BJBr65uZj35kewEx
+	 vxKpWMRPbN54DBIkMHWV8nDCeX+/OtCWWP4UXIedazcpf4+gJtasfGJJ+hP402v1KX12I
+	 niEwgp3JQ24Ym/gfUgKwrasscOJ2xVOtO21bnjTEe8hzuiI2KOUWYFpdow4QvIciIX+0R
+	 kgMaoiboAhytIXhv3THVrJiwvFTAlWXLOTRz3oqr0f8f66XKvqrYy8ZRh4U4TW0ugeA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JN4LdgLy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 71BEC606A31D;
-	Tue, 15 Dec 2026 04:39:41 +0000 (UTC)
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=JSdwjrxL;
+	arc=none smtp.remote-ip=111.22.67.151
+Received: from cmccmta8.chinamobile.com (cmccmta8.chinamobile.com [111.22.67.151])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 60F14606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:41:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60F14606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JN4LdgLy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 239C71F00936;
-	Tue, 15 Dec 2026 04:39:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797309581;
-	bh=fQibUNP1lUrTzODMavZGojOraPC+JvT/PtYIL6BqfRs=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JN4LdgLytNxTn8ydbi+VIq2DNrkNGmYywXwxgXcmT/gYobH0jqcxcJ9ImyJNg64Qp
-	 i0cToenjJN7ueRCi1NWDtz2UqFEAbqCA9PMtaBDl2mPKnArhSMFMGWBbZ7xg1VUbZ3
-	 ksvWszswuT0sR2MClTXqtHRQ/IYCsbY/4dxt44LxTbCJOKdDWzIM8m+VpYPj9uC3JX
-	 9UOs9UfWa5nqCAuX4WnfnNOWmgtliWKXroBbf0nbVnGyEYIAmrMYncJGP4Ptm9yYfB
-	 pQn1275S8tbcBQRsNjPGaz6E0K7VwnbM4Of65zWWfJOCoGQSjV1WsISd5BCsybf2ur
-	 ab44cb/YKnJng==
-Date: Tue, 15 Dec 2026 05:39:37 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Jonas Jelonek <jonas@jonasjelonek.de>
-Cc: Chris Packham <chris.packham@alliedtelesis.co.nz>, 
-	Andi Shyti <andi.shyti@kernel.org>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, linux-i2c@vger.kernel.org, 
-	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 4/5] dt-bindings: i2c: realtek,rtl9301-i2c: add support
- for RTL9330 family
-Message-ID: <20261215-hallowed-tactful-basilisk-94d9df@quoll>
-References: <20261214103439.870334-1-jonas@jonasjelonek.de>
- <20261214103439.870334-5-jonas@jonasjelonek.de>
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=JSdwjrxL
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=JSdwjrxLIBmqsEM9mAb520XTI0KYE9fzI6BbbxnYkEwplH9rM1lASJojPNP5N0ocqqXSYLKA56k4T
+	 +ODOOg8RiFF7p3puOa8nbqtm3AtTKBDzsVpS+IQCbcWQvqZzECI2vnHfN3oOvFQ45yRc9MaMXjt64R
+	 5dtAGw0JUeQmmB8k=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app06-12006 (RichMail) with SMTP id 2ee66b20c4c9297-cf5ca;
+	Tue, 15 Dec 2026 12:40:54 +0800 (CST)
+X-RM-TRANSID:2ee66b20c4c9297-cf5ca
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from localhost.localdomain (unknown[10.55.1.72])
+	by rmsmtp-syy-appsvr07-12007 (RichMail) with SMTP id 2ee76b20c4d39f0-49ec9;
+	Tue, 15 Dec 2026 12:40:54 +0800 (CST)
+X-RM-TRANSID:2ee76b20c4d39f0-49ec9
+From: tongzhiwei <tongzhiwei@cmss.chinamobile.com>
+To: Mikulas Patocka <mpatocka@redhat.com>
+Cc: tongzhiwei@cmss.chinamobile.com,
+	Dongsheng Yang <dongsheng.yang@linux.dev>,
+	Zheng Gu <cengku@gmail.com>,
+	dm-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] dm-pcache: fix use-after-free of cache segments on teardown
+Date: Tue, 15 Dec 2026 12:38:28 +0800
+Message-ID: <20261215043831.1065-2-tongzhiwei@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.45.0.windows.1
+In-Reply-To: <267d1742-767a-fa5c-f6db-d27b8547d486@redhat.com>
+References: <20261127032934.484-1-tongzhiwei@cmss.chinamobile.com> <267d1742-767a-fa5c-f6db-d27b8547d486@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,74 +72,20 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261214103439.870334-5-jonas@jonasjelonek.de>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 10:34:38AM +0000, Jonas Jelonek wrote:
-> +            const: realtek,rtl9330-i2c
-> +    then:
-> +      allOf:
-> +        - $ref: /schemas/i2c/i2c-controller.yaml#
-> +      properties:
-> +        reg:
-> +          items:
-> +            - description: Offset of this master's MST_CTRL_0 register.
-> +              items:
-> +                - enum: [0x1004, 0x1008, 0x100c, 0x1010]
-> +        clock-frequency:
-> +          enum: [50000, 100000, 400000]
-> +          default: 100000
-> +        realtek,scl: false
-> +      patternProperties:
-> +        '^i2c@[0-9ab]$': false
-> +    else:
-> +      patternProperties:
-> +        '^i2c@[0-9ab]$':
-> +          $ref: /schemas/i2c/i2c-controller.yaml
-> +          unevaluatedProperties: false
+Hi Mikulas,
 
-It seems you are stuffing together completely different devices.
+Thank you for the review and the cleanup.
+I duplicated the static function to avoid widening
+what cache.c exports, but I agree with your version.
 
->  
-> -    properties:
-> -      reg:
-> -        description: The SDA line number associated with the I2C bus.
-> -        maxItems: 1
-> +          properties:
-> +            reg:
+One minor request (feel free to disregard it if it is too late):
+could you drop the "NOTE: this fix is found by LLM but reviewed by
+human." line from the commit message?  That kind of note belongs
+below the '---' line rather than in the permanent message, and the
+LLM-claim is already on record in the list archive.
 
-> +              description: The SDA line number associated with the I2C bus.
-> +              maxItems: 1
->  
-> -    required:
-> -      - reg
-> +          required:
-> +            - reg
->  
-> -allOf:
->    - if:
->        properties:
->          compatible:
-> @@ -101,7 +132,7 @@ required:
->    - compatible
->    - reg
->  
-> -additionalProperties: false
-> +unevaluatedProperties: false
->  
->  examples:
->    - |
-> @@ -117,3 +148,23 @@ examples:
->          #size-cells = <0>;
->        };
->      };
-> +  - |
-> +    syscon@2000000 {
-> +      compatible = "syscon", "simple-mfd";
+tongzhiwei
 
-This is not allowed and testing your DTS would tell you.
-
-Best regards,
-Krzysztof
 
