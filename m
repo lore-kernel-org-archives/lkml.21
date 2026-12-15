@@ -1,55 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.43.8.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349294;
-	b=0EbZrilpIiwDYBSo6fxfWtTH4Y5zKnXwYtEFdpZJDImxTKXu5bxyHs+JnXeFVdQR14aa
-	 PBpNcb66deSWDgJhM7P+g+Yar0XJjy6UmLGgFb/2SMHhaPb6SiTLArtm5jDUYxT7VG0FM
-	 GqiAUf5FX6Xvh7dpTojeY84FjOif3/VtZbxS5dvnth6ScHUo62AFy70ZJ++o4nNprGKCV
-	 SyD5jFPqa3senAyn1taQSuCtFjxuEu2ZNs/chyJEhB80XlKAZcZrsA6t6pCF/y5E/8FAC
-	 cogRLDh6rBCdpP9Eb/qLM+02S0/XFa/wsJjKTPa+bbObfwpCkA5mNLSkNdJRDUTxmkQ==
+	t=1797349297;
+	b=VAEkeaBdDnBxM4a4bjmNmiszrDg0GQGwMMe/9Eeoys8Q+y/sBQkY6OaHg82iOCTkcxYe
+	 xtWjyvjBB04xNdhbm2W3Fg/S9hjmy361IUaokgCwaU2kxln0QprH1qaOlbOaXZy9zNWVE
+	 eKKW7UStirv1eOP5yLUV1KgOwb2ye3PkzFkSeqTiAiFS5U2dhs8v3LSR2wWmrETCAG1qf
+	 znOHqHs4RvuecCIfmEpFBsSASyd8dm5MfvoNt+7pnWQ7EHxF9+50bKg0KHoTCLwDB/dr1
+	 xhL/SotTYyrS/nEUfVaEQJyHeQM3zVLRBzI2mA9pLZFwlDkI2VuI6w1XizmOv2EgVbg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349294;
-	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-Spam;
-	bh=BPCZoPO9AKM4Hwqgz4/Bs5PjIGRBYHGdA2xN3Ek6v9Y=;
-	b=I1Gh0On5EfnOHx1RYGIv3rDcIH24aU6pdZpHXtmX6pWNJHTrJn2I50xsOK810VpPRYEw
-	 rOrAQr6qR/qji2L/G2aRqcU6EgtIaMCihwt6nmtA57Wy3ALevvcSyWvD5eppt7phMV+7n
-	 hCeKbmbVSqcTEgMog8fFfhxqMNB4JbVqbvT9dqx+Cva0B9ZRgrzvL5elOlWyokaJEIELX
-	 at7FOoPuPC535pXSlGZGdtlMqv/XNc2LFPymyr+XgyMcTNq3zLJZclFpXtJhn6H7YzFdu
-	 Xczx+iyQdFo+CE84q9LS5e91ERPmDvCgEA9l/PJWY5JnFom951W7G3y140+TtWcP6Tw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349297;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=wr1t+pFcYsvwNlgIvSE8RM6hSwBBfwFZ7kQFrOQlMHk=;
+	b=J97/+ah/bpmHV3b19HtMC0eVIztzlTss+v1vQZBRbzNkt46GhtGmp9DA0wO5fFcdAext
+	 R3E8YRnXeB84PP9ERm7aisTRanX20kBkUqymBwmK5zmEFmCpWU2gst9hcz1Jm9C+qx8OK
+	 5eCID7Vm5dKYUeunTpG4vYdSvNBhXDGWDDwupYBGlVsXa8tQjPldhwBaoSIbm6oM4IIwY
+	 G2rQ54b3Ga64mN0IhPy2VScy6O2m4WXw0tyCO1wt0I6eQLRIZWJnSWiPp8N5kwo7IyO3j
+	 JOSdulFqWY6F1AmUYTpNH+fURw6/hRtz/jZIozdOM+/lVHIv0wesujThai10ECQpyhw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=altlinux.org;
-	spf=pass smtp.mailfrom=altlinux.org;
-	arc=none smtp.remote-ip=193.43.8.18
-Received: from air.basealt.ru (air.basealt.ru [193.43.8.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NL9nvOp7;
+	arc=none smtp.remote-ip=209.85.128.51
+Received: from mail-wm1-f51.google.com (mail-wm1-f51.google.com [209.85.128.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0C627606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:41:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0C627606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=altlinux.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=altlinux.org
-Received: from Dragon.ipa.basealt.ru (unknown [193.43.11.2])
-	(Authenticated sender: dovydenkovas)
-	by air.basealt.ru (Postfix) with ESMTPSA id 288E8233AC;
-	Tue, 15 Dec 2026 18:41:20 +0300 (MSK)
-From: Aleksandr Dovydenkov <asd@altlinux.org>
-To: Miquel Raynal <miquel.raynal@bootlin.com>,
-	Richard Weinberger <richard@nod.at>,
-	Vignesh Raghavendra <vigneshr@ti.com>,
-	Heiko Stuebner <heiko@sntech.de>,
-	Kees Cook <kees+treewide@kernel.org>,
-	linux-mtd@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org
-Cc: Yifeng Zhao <yifeng.zhao@rock-chips.com>,
-	linux-kernel@vger.kernel.org,
-	lvc-project@linuxtesting.org,
-	asd@altlinux.org
-Subject: [PATCH] mtd: rawnand: rockchip: write nfc->page_buf in raw page write
-Date: Tue, 15 Dec 2026 18:41:19 +0300
-Message-ID: <20261215154119.1005865-1-asd@altlinux.org>
-X-Mailer: git-send-email 2.50.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE563606A329
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:41:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE563606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=NL9nvOp7
+Received: by mail-wm1-f51.google.com with SMTP id 5b1f17b1804b1-4bd88ecdb6cso8503365e9.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:41:36 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797349295; x=1797954095; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wr1t+pFcYsvwNlgIvSE8RM6hSwBBfwFZ7kQFrOQlMHk=;
+        b=NL9nvOp7s/7pVCmK0o92fy/U586wtTOxL+2Ketw32zg3/eEanU9TLSgcQoszlAds9q
+         WEkss7FH9o4ymqcKsZUH569ZPSNz0pndrvX3QeJ/xlJHWcdSI/QFmii5SCA2Xt8GXK6Q
+         /koRQAnqw8IzwgBffo+eEBhfOofS6Z7N5kdGv+E+wK03OsngOSfPLJIMwxNb2I32pJ2D
+         EC99SH+hG0Ku/t0w9/aq2bUxDkR3SJ8c2qOfO32oMALVplILMSSGHx9U51ynDKTAwWOz
+         /x0EMdc2Op/lLDImDkZ+27zp7YKNxXqb8ekcLQztg7ZKJfuezSGhmYCve943k+HBhOhZ
+         Nxbw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797349295; x=1797954095;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=wr1t+pFcYsvwNlgIvSE8RM6hSwBBfwFZ7kQFrOQlMHk=;
+        b=KdMOM9DwgCBPoUyNPd0OwlIfx5dIwCO8jUgSbhoOIWku5+hJ0uu2dhO3lqurSAST+P
+         LJFgTU56uBxif0KAJREQp4Isxewm9QPMjkknXkeqqEhleBTMq5yoCqja+BhjxaMf8NVx
+         ZzZ8ZO4cjCx+TCwMyUZM22+47KBXzpxw5EQLSMB6tTj0LTXJMen2inGs67BCdtQO7ceZ
+         XuzGFJNQOvewl5Rhsf6C38mx59gA0/Bbqrp0Th4i5sz5Js6juulmhh+Mv2Vuul0heOxY
+         o99fmtqPpGj8c2aH88VAsHJckyhhDrc+KLJO+5y5kHee3oEhVOXi/v9xZ1sBsOg9wxum
+         X0RQ==
+X-Gm-Message-State: AB4q+uFKgWcg4YDkiwnhD8+6/k7yob41I03vErwDUCAoMF2W9aDYRTgv
+	eNyWdM/k/JgbhFHUjId/rdtMuUcYszo9ulUV8QOuxzLQtstgRvH/3s6BIT2Iua/XDFc=
+X-Gm-Gg: AZFdTZezKu3Y3vmxkgdm1qepA4HThvBZuqzNGM5zGqbEzzcLSuveBaHBO2mG8827HEO
+	1fOK0oxUyD/9eUqI7MbHK33d0RGRNAZzq4m2aaIW0OAt8GQ6A00RZ3YBXgdciqztlUFZqDLL2yg
+	EoadpfR7AmT6Dno9oYTOnGwBh2Hb9vV8puoPE94ogSfsGql7VIf7Whoq7i1wW0lLF+a+MvI9oJ8
+	7OJVNQKIyzJE7YAPJdlWbxbnvuKx1ugueQtSva1f/ARgc4KUn21CxR8thyaqtKBhG/zB97jqMo3
+	0fdITpa9HwxlPSS/8JbQaMhY/gpvBFiHu6xCysCk+4DqK3tHMLcpyQZCquzC/w/p0nhluJIVigQ
+	nJ+lZOKGqRAD5W2/OkqlNEwv8XTZrh5twmdyx8E2T+1VpxGn8F5kV9Mlb5R20mKWvVlLuhA14+y
+	50F6MYgEbVOGVxwdM532YUQKi6QoOBZ5q0ATv+AMt8v9qByplrARLE/c4Db/zr9SC/y3WuTA8TP
+	1aY2Wh2VAEaqFkhcvVBYetoZdxDl2X9YR5jfDorPg2qFkczuQuIP2encDlr3CB1GnEFzJPsMYm4
+	pXc8dcFWF6yy5IFxNf71R24i+HmzUm4S6Q==
+X-Received: by 2002:a05:600c:4f83:b0:4bc:1bc5:6d72 with SMTP id 5b1f17b1804b1-4bc3686d25emr173581105e9.11.1797349295266;
+        Tue, 15 Dec 2026 07:41:35 -0800 (PST)
+Received: from [192.168.1.3] ([37.18.141.193])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd897903dasm82313375e9.6.2026.12.15.07.41.32
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 07:41:34 -0800 (PST)
+Message-ID: <be11a1cb-f2c0-40e6-a339-270c25195292@linaro.org>
+Date: Tue, 15 Dec 2026 15:41:32 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,59 +90,117 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-Spam: Yes
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 08/15] coresight, cpu/hotplug: Update name & callbacks
+ to match their hotplug states
+To: "Srivatsa S. Bhat (Microsoft)" <srivatsa@csail.mit.edu>,
+ Leo Yan <leo.yan@arm.com>, Suzuki K Poulose <suzuki.poulose@arm.com>,
+ Yeoreum Yun <yeoreum.yun@arm.com>, Mike Leach <mike.leach@arm.com>
+Cc: linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Palmer Dabbelt <palmer@rivosinc.com>, linux-riscv@lists.infradead.org,
+ linux-mips@vger.kernel.org, linux-stm32@st-md-mailman.stormreply.com,
+ linux-renesas-soc@vger.kernel.org, linux-pm@vger.kernel.org,
+ coresight@lists.linaro.org, linux-leds@vger.kernel.org,
+ op-tee@lists.trustedfirmware.org, linux-perf-users@vger.kernel.org,
+ linux-csky@vger.kernel.org, linux-s390@vger.kernel.org,
+ Prasanna Kumar T S M <ptsm@linux.microsoft.com>,
+ Saurabh Sengar <ssengar@linux.microsoft.com>,
+ Thara Gopinath <tgopinath@linux.microsoft.com>,
+ Jassi Brar <jassisinghbrar@gmail.com>, Michal Simek <michal.simek@amd.com>,
+ Saeed Nowshadi <saeed.nowshadi@amd.com>, Tanmay Shah <tanmay.shah@amd.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Paul Walmsley <pjw@kernel.org>, Palmer Dabbelt <palmer@dabbelt.com>,
+ Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
+ Heinrich Schuchardt <heinrich.schuchardt@canonical.com>,
+ Anup Patel <apatel@ventanamicro.com>,
+ Conor Dooley <conor.dooley@microchip.com>, Caleb James DeLisle
+ <cjd@cjdns.fr>, Daniel Lezcano <daniel.lezcano@kernel.org>,
+ Thomas Gleixner <tglx@kernel.org>,
+ Maxime Coquelin <mcoquelin.stm32@gmail.com>,
+ Alexandre Torgue <alexandre.torgue@foss.st.com>,
+ Herve Codina <herve.codina@bootlin.com>,
+ Chris Packham <chris.packham@alliedtelesis.co.nz>,
+ Markus Stockhausen <markus.stockhausen@gmx.de>,
+ Sander Vanheule <sander@svanheule.net>,
+ Lorenzo Pieralisi <lpieralisi@kernel.org>,
+ Sudeep Holla <sudeep.holla@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>,
+ Christian Loehle <christian.loehle@arm.com>, Anup Patel
+ <anup@brainfault.org>, Atish Patra <atishp@rivosinc.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Radu Rendec <radu@rendec.net>, =?UTF-8?B?QmrDtnJuIFTDtnBlbA==?=
+ <bjorn@rivosinc.com>, Lee Jones <lee@kernel.org>,
+ Pavel Machek <pavel@kernel.org>, Griffin Kroah-Hartman <griffin@kroah.com>,
+ Lukasz Luba <lukasz.luba@arm.com>, Jens Wiklander <jenswi@kernel.org>,
+ Sumit Garg <sumit.garg@kernel.org>, Andrew Morton
+ <akpm@linux-foundation.org>, Zqiang <qiang.zhang@windriver.com>,
+ Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
+ Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Jiri Olsa <jolsa@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>, Guo Ren <guoren@kernel.org>,
+ Mao Han <han_mao@c-sky.com>, Mete Durlu <meted@linux.ibm.com>,
+ Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>,
+ Alexander Gordeev <agordeev@linux.ibm.com>,
+ Christian Borntraeger <borntraeger@linux.ibm.com>,
+ Sven Schnelle <svens@linux.ibm.com>
+References: <20261208-fix-cpuhp-state-names-v2-0-c358f263e6de@csail.mit.edu>
+ <20261208-fix-cpuhp-state-names-v2-8-c358f263e6de@csail.mit.edu>
+Content-Language: en-US
+From: James Clark <james.clark@linaro.org>
+In-Reply-To: <20261208-fix-cpuhp-state-names-v2-8-c358f263e6de@csail.mit.edu>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-In rk_nfc_write_page_raw(), the driver prepares the page in the
-controller layout: data, system data and ECC bytes for each step in
-nfc->page_buf, but then passes the original 'buf' to rk_nfc_write_buf()
-instead of nfc->page_buf.
 
-This leads to:
-1. The page being written to the flash in a wrong layout, so a raw
-   write followed by a raw read does not round-trip.
-2. An out-of-bounds read: 'buf' is only guaranteed to hold
-   mtd->writesize bytes, while rk_nfc_write_buf() sends
-   mtd->writesize + mtd->oobsize bytes. This may happen when the NAND
-   core passes the caller's buffer directly.
 
-Pass nfc->page_buf instead, matching rk_nfc_read_page_raw(). Also clear
-nfc->page_buf unconditionally, so that bytes not covered by the ECC
-steps do not carry stale data to the flash.
+On 08/12/2026 08:17, Srivatsa S. Bhat (Microsoft) wrote:
+> CPUHP_AP_ARM_CORESIGHT_ONLINE belongs to the ONLINE section, but the
+> CoreSight state is named "arm/coresight-core:dying". This is misleading
+> because the 'dying' suffix denotes the teardown-only states in the
+> earlier, interrupts-disabled STARTING section, and not the ONLINE
+> section.
+> 
+> Rename it to "arm/coresight-core:offline" (since it only registers a
+> teardown callback), following the naming convention documented in
+> Documentation/core-api/cpu_hotplug.rst.
+> 
+> Also, rename the registered CPU hotplug teardown callback to match the
+> state that it is associated with.
+> 
+> No functional change intended, except for the update to the name string,
+> which gets reflected in sysfs output and instrumentation.
+> 
+> Signed-off-by: Srivatsa S. Bhat (Microsoft) <srivatsa@csail.mit.edu>
+> ---
+>   drivers/hwtracing/coresight/coresight-core.c | 6 +++---
+>   1 file changed, 3 insertions(+), 3 deletions(-)
+> 
+> diff --git a/drivers/hwtracing/coresight/coresight-core.c b/drivers/hwtracing/coresight/coresight-core.c
+> index d2f9c1fb77d9..cfddf21e29d8 100644
+> --- a/drivers/hwtracing/coresight/coresight-core.c
+> +++ b/drivers/hwtracing/coresight/coresight-core.c
+> @@ -2014,7 +2014,7 @@ static struct notifier_block coresight_cpu_pm_nb = {
+>   	.notifier_call = coresight_cpu_pm_notify,
+>   };
+>   
+> -static int coresight_dying_cpu(unsigned int cpu)
+> +static int coresight_cpu_offline(unsigned int cpu)
+>   {
+>   	struct coresight_path *path;
+>   
+> @@ -2039,8 +2039,8 @@ static int __init coresight_pm_setup(void)
+>   		return ret;
+>   
+>   	ret = cpuhp_setup_state_nocalls(CPUHP_AP_ARM_CORESIGHT_ONLINE,
+> -					"arm/coresight-core:dying",
+> -					NULL, coresight_dying_cpu);
+> +					"arm/coresight-core:offline",
+> +					NULL, coresight_cpu_offline);
+>   	if (ret)
+>   		cpu_pm_unregister_notifier(&coresight_cpu_pm_nb);
+>   
+> 
 
-Found by Linux Verification Center (linuxtesting.org) with SVACE.
-
-Fixes: 058e0e847d54 ("mtd: rawnand: rockchip: NFC driver for RK3308, RK2928 and others")
-Cc: stable@vger.kernel.org
-Signed-off-by: Aleksandr Dovydenkov <asd@altlinux.org>
----
- drivers/mtd/nand/raw/rockchip-nand-controller.c | 6 +++---
- 1 file changed, 3 insertions(+), 3 deletions(-)
-
-diff --git a/drivers/mtd/nand/raw/rockchip-nand-controller.c b/drivers/mtd/nand/raw/rockchip-nand-controller.c
-index dbc195db9ef0..abca227b323e 100644
---- a/drivers/mtd/nand/raw/rockchip-nand-controller.c
-+++ b/drivers/mtd/nand/raw/rockchip-nand-controller.c
-@@ -523,8 +523,8 @@ static int rk_nfc_write_page_raw(struct nand_chip *chip, const u8 *buf,
- 		return -EIO;
- 	}
- 
--	if (!buf)
--		memset(nfc->page_buf, 0xff, mtd->writesize + mtd->oobsize);
-+	/* Bytes not covered by the ECC steps below must not leak stale data. */
-+	memset(nfc->page_buf, 0xff, mtd->writesize + mtd->oobsize);
- 
- 	for (i = 0; i < ecc->steps; i++) {
- 		/* Copy data to the NFC buffer. */
-@@ -581,7 +581,7 @@ static int rk_nfc_write_page_raw(struct nand_chip *chip, const u8 *buf,
- 	}
- 
- 	nand_prog_page_begin_op(chip, page, 0, NULL, 0);
--	rk_nfc_write_buf(nfc, buf, mtd->writesize + mtd->oobsize);
-+	rk_nfc_write_buf(nfc, nfc->page_buf, mtd->writesize + mtd->oobsize);
- 	return nand_prog_page_end_op(chip);
- }
- 
--- 
-2.50.1
+Reviewed-by: James Clark <james.clark@linaro.org>
 
