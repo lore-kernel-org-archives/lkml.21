@@ -1,95 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.227
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797305727;
-	b=oRJp5+naUyiEslQCYVCVRw0VArVX26GTTuxrP5KJexANBVSWq5PqTYVdhR4zoG6CGsl8
-	 kaf4mzBrPQl59VbqIeWz4qDyKD/ueVTcXHZbo/lZjjJjDd5iqtQ+z/ZRMSztBhUQcOblD
-	 t5UYUyqDgu1XxHOHdxwQFoiHcCUAWess7HVe5Ccz79+wuCrHuqcRC+nebEbPCQ0h1dbtz
-	 4U3HzeMkF2PE0E/B+LrZ4Yuh8m+/i36WFRJvS9Rn9JS2AVAIkfMCt3we8m03foi8Ivk+G
-	 GmYyMIBHOIwkofWFlC/rIt5Xn4aX0Klh/wCgATBHtwou+V7AqlkgRGOLUToSRAqH6Fw==
+	t=1797305858;
+	b=TP5+htaNJw0uSGGPJTRo+nXQA2WGnhFZDPk+mp+0/D7xgVrmOYZn8m0ks22GkyooMQSa
+	 kbUTZ6YraFBgxrwLt2cLFhh8pE66JB9GlubCN4Afga/XIWlKQ7Nq33hZDVmRfu89uYOJC
+	 9xmDo9+WilR+HIIZTNPTn9u13Bhh82ZruOiswYxsuz1PtVmZUk/2mbU0Qeb0tV6ux52Rd
+	 Uh2gwUGlT5Wh+k9uK7/FBGk3M1TOS+qNJAiOJ0P8E5O6g2aNOgj4lNihhu0t9c7CYyxxm
+	 jcULhI2M3/ki8cNMCLDamfA7PqpcjWhleNjzh8crgKn//p7ykvVwN7S06yIU1y+OP2Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797305727;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=VMZ0ipFdVfPn8/irddawTV7uTVdNIk6fXAlUVFcmynY=;
-	b=yvpqKpZ3fJAA4blIWLCR4KJS6wR2ln6AL0m/l6KKUoekl+EDxMbjJfZ9eFyWMojpavY+
-	 RWQoefMgRPgkpISK2g/qi6D8xifAPH7zUrnfkDLnzZWALEujkQ1JcqFRcXfBk4cS+JgA7
-	 YhQy8VlkGjKOsDjFISFS6OAyM281N+ymvqyzrDJPvFKrkysltArUerxMT9xqanlX7oQTe
-	 gdKEXLCeSgeyX1Mct0pxuArocT1XZUsT9IfD1VEIf1+8Rv6n0lGv0oefueBaIV50sSVY7
-	 ssU9viIeaVVNEn0f/qVsampIphzbBtL0QX4ZuvSwI3pZT/QQAYebBzAm4CdRJu9xRsQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797305858;
+	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=v4mVqQIiArSqW2CpApobtIP3/zwxaEPubGN1dFQ61b4=;
+	b=YeZBKhQ6sI6cj9OtY6VHFk9SkskUENUeOmmRNZTY7MIZlQIlS11smelOyk4OCpy5p0Fs
+	 NwE6UkeGUccGMvM0SAt6PGQuWQTv5yy82MTVUcrD4qjZGiMCKMo8efF/S2S/qfiTbIaCH
+	 sU2vaY5JTJyRleSfpz0FJkRoG1U/MSeDfep+OssxgTGjTLZpFcULvJnnA2UxJP1XTJn7h
+	 MG4RG8k8niXqtJi/KbmeJyjYD0I4FiK2QSwzv/tWoSyqjftEjvfAZ0PAUdxql242plSjK
+	 Xem9ooLYnx2pM9Y0Vci9fm9O6w+1G9bjN4PTCbMkuGEYPFI9FjSecfPew2MJpI71D6A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="b/h0K3oK";
-	arc=none smtp.remote-ip=74.125.82.171
-Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=huawei.com;
+	spf=pass smtp.mailfrom=huawei.com;
+	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=PmKfoVqL;
+	arc=none smtp.remote-ip=113.46.200.227
+Received: from canpmsgout12.his.huawei.com (canpmsgout12.his.huawei.com [113.46.200.227])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8FF9606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 03:35:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D8FF9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6114A606A324;
+	Tue, 15 Dec 2026 03:37:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6114A606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b/h0K3oK
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a43c0b706so187100eec.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:35:26 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797305726; x=1797910526; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=VMZ0ipFdVfPn8/irddawTV7uTVdNIk6fXAlUVFcmynY=;
-        b=b/h0K3oKUB342J0hNPdc3m0tHiaygoQr/EKBbzNVqzuDaYQf5flcicNRJBRgrU51t2
-         rhEUf8pLakMw9SJK7ufTbwe+5sGaawvbk7fOStSoGFdlzkCoCWYnGY0gy6lAohbYw6xd
-         1/Uo/qAam+gCySSMiQLw5qrIBwdwRprVDtyH0IpIeaQusumhWjiy4xQtB01Iz3SEoF+t
-         kU2bQ9JAMSXnZEYQr9Dc4xSkvG/6HqehNMarjSM6tZz4mVc/JSTZrXGeJ1QApgZD8kh5
-         LIdGZyooNsvsknADzuFx7xkvsl6990iZE06mXwpzo5MCvrWHoIbigsngU/ku4913WVya
-         PEDw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797305726; x=1797910526;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=VMZ0ipFdVfPn8/irddawTV7uTVdNIk6fXAlUVFcmynY=;
-        b=YQ1Muig2yHYQ2vKOsPy6/OTRY1Zic2+b8pNHkf1R6qsPHft+MqhYRFm9yQNNnf6ng+
-         Yn4j1DthUImAJhzgSDK2QoZ2jpyTWV5sECNi24mxpTI/BHxo5wG4ftdeLQKPI8qHEKvP
-         nMxro40D0z9JzAd/Pm4lkmgGsOo+PII6/BBxe0ifpPk5EsR8XRw02h4GXyUBTQn7cPQ3
-         ka1AeAq6x3JUZbCLQTkSO2HlU8DD/9J5Y5j7lQLWRV4l5bbAreHFXgjnj4bMCnKyT2lh
-         oVkV+Xz0W5y8BpfNBZyogptg6O4bXVUsI4+oWtmFoWMyGF4AwC1JiGXeoVgFCU73PcFb
-         yhRQ==
-X-Gm-Message-State: AB4q+uHbUpScJX+I4z9mQWTR0p8kRTJf/3cQFCtqgJnCAT5X1skIxbF6
-	6ecfEW5uKcEHgvURiVwOmaAi1B8t0Ae88nzMlObNRcEhnhIoRl/Aqv7sLarlVQ==
-X-Gm-Gg: AZFdTZdorvHNp88K7eT3PWgNp3pk4LqztBVfgAE8hLlKgGRPMPnOwMaZxy38zfcWVNQ
-	UkK0IcHKRRP5kj4h8PXvTqTNuRPiFr5nJpUf3qEsu979zjAR7+iC8TAWE+8gGsYgQ9w7RUxmv4N
-	ctqh/DFlxtJHEJdMlAVQdnLVpIPaQvdEkvxEQt7CGreNtzzc+23Ho/FcsCmgL1JxYhk9iA5bsQy
-	t4dC1wRvYLCB4RcbIq4Stjnnl/T/5pMPtc7pfz0Hpq3PFT0/xgNizeMJ+ncw5X9BMHCJc8I6GEO
-	3dKHpapbDpwVfQJIcAQU4NyxbiLJLiDTD0pkLCeEEebUpGXhugqWm4KDtQjcNgdKGH1dTriRVnE
-	RtiYVnODyXecTN9B7vjoDZ53qjmP6w/y/eyLCauqZssQnKw87N4gATbvMfzWfeKejRbVz/3kGFk
-	ReIg2U7jMUOC/MR0+9+plZnE3Vvx2wSHJ1oMwWtrp68RohwsXmFvDa4DpE3kL2bCOs5dqTgUcfu
-	mtED01YCHuhtPuEVcN0qz3l057pMD7GRAprncvrBp6oCDxnUoK/NYnugboR1dpARStAn0eMfeQg
-	FrqJ3ptxnr0O4ScKoW6MjW6aca/Ie7BaYK97ZUpQZChJFYcLI33bmStv6nWOgGqWfawUA757p9n
-	UiVwpFWWn1IgI
-X-Received: by 2002:a05:7300:1485:b0:381:6b5:56e6 with SMTP id 5a478bee46e88-389fc93a7admr8721541eec.16.1797305725905;
-        Mon, 14 Dec 2026 19:35:25 -0800 (PST)
-Received: from pop-os.tail4adac7.ts.net ([2601:647:4080:d44b:6a5f:662a:7c7d:1692])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cdbf8sm1471461eec.6.2026.12.14.19.35.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 19:35:25 -0800 (PST)
-From: Cong Wang <xiyou.wangcong@gmail.com>
-To: linux-kernel@vger.kernel.org,
-	David Airlie <airlied@redhat.com>,
-	Gerd Hoffmann <kraxel@redhat.com>,
-	Dmitry Osipenko <dmitry.osipenko@collabora.com>
-Cc: Gurchetan Singh <gurchetansingh@chromium.org>,
-	Chia-I Wu <olvaffe@gmail.com>,
-	dri-devel@lists.freedesktop.org,
-	virtualization@lists.linux.dev,
-	Cong Wang <cwang@multikernel.io>
-Subject: [PATCH] drm/virtio: Report blob_mem 0 for objects that are not blobs
-Date: Mon, 14 Dec 2026 19:35:23 -0800
-Message-ID: <20261215033523.583131-1-xiyou.wangcong@gmail.com>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (1024-bit key, unprotected) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=PmKfoVqL
+dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
+	c=relaxed/relaxed; q=dns/txt;
+	h=From;
+	bh=v4mVqQIiArSqW2CpApobtIP3/zwxaEPubGN1dFQ61b4=;
+	b=PmKfoVqLwlALACQFLeBKmIWqZ0c+QSdtcpjQUOFtJBVFk110JtrGFzvaZnCtWJqUBVbyJitKM
+	2VtAlmHFE4ip34X4VI4RoGGUssa5TW/dvu0EUG9bGEQtfIcsqiwDSbC3DtjNCylpg/NklBB1vST
+	UZqocFtRi7vU5FDmhr7YWJA=
+Received: from mail.maildlp.com (unknown [172.19.163.214])
+	by canpmsgout12.his.huawei.com (SkyGuard) with ESMTPS id 4jpN486r9BznTVr;
+	Tue, 15 Dec 2026 11:35:52 +0800 (CST)
+Received: from dggpemr500003.china.huawei.com (unknown [7.185.36.129])
+	by mail.maildlp.com (Postfix) with ESMTPS id 6C4FB4057C;
+	Tue, 15 Dec 2026 11:37:33 +0800 (CST)
+Received: from whupemq100015.china.huawei.com (7.152.185.230) by
+ dggpemr500003.china.huawei.com (7.185.36.129) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 15 Dec 2026 11:37:33 +0800
+Received: from [10.174.177.171] (10.174.177.171) by
+ whupemq100015.china.huawei.com (7.152.185.230) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.56; Tue, 15 Dec 2026 11:37:32 +0800
+Message-ID: <710c7f02-46fe-43d3-8725-e3e5d4ac68ec@huawei.com>
+Date: Tue, 15 Dec 2026 11:37:31 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,48 +66,139 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] ubifs: stop background thread and timers before freeing
+ mount resources
+To: Ziheng Wei <zihengw03@163.com>, Richard Weinberger <richard@nod.at>
+CC: <linux-mtd@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
+	<stable@vger.kernel.org>
+References: <20261214132501.227820-1-zihengw03@163.com>
+From: Zhihao Cheng <chengzhihao1@huawei.com>
+In-Reply-To: <20261214132501.227820-1-zihengw03@163.com>
+Content-Type: text/plain; charset="UTF-8"; format=flowed
 Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: kwepems500001.china.huawei.com (7.221.188.70) To
+ whupemq100015.china.huawei.com (7.152.185.230)
 
-From: Cong Wang <cwang@multikernel.io>
 
-blob_mem is an output of DRM_IOCTL_VIRTGPU_RESOURCE_INFO, but the ioctl
-only writes it for blob objects. For any other object it is left
-untouched, so the caller gets back whatever it passed in instead of a
-value from the kernel.
 
-This breaks minigbm, which allocates Android's graphics buffers. Its
-variant of the structure overlays an input field and the first plane's
-stride on blob_mem, and it takes a stride of 0 to mean that the kernel
-has none to offer. With its input value 1 handed back, Android's DRM
-composer creates its framebuffers with a pitch of 1 and the kernel
-rejects them:
+在 2026/12/14 21:25, Ziheng Wei 写道:
+> In mount_ubifs(), the background thread c->bgt is started before
+> ubifs_read_master(), LPT setup, journal replay, and recovery. On a failure
+> after kthread_run(), the error path currently frees orphans, destroys the
+> journal, frees LPT structures, and frees c->mst_node and c->rcvrd_mst_node
+> before calling kthread_stop(c->bgt), while free_wbufs() also frees
+> c->jheads without canceling write-buffer hrtimers.
+> 
+> During a read/write recovery mount (such as ubifs_recover_size()),
+> non-synchronous journal writes can arm write-buffer timers whose callback
+> wakes c->bgt. Stopping c->bgt and freeing c->jheads without first
+> canceling those timers leaves both c->bgt and wbuf_timer_callback_nolock()
+> able to access freed mount state.
 
-  [drm:drm_internal_framebuffer_create] bad pitch 1 for plane 0
+Hi Ziheng,
+I think the problem can theoretically happen in ubifs authentication 
+mode, and there is only one place ('ubifs_recover_size(c, false)') could 
+trigger aysnc journal write. And I hope you can provide a reproducer to 
+verify it.
 
-Objects are allocated zeroed and only the creation of a blob sets
-their blob_mem, so report it for every object. An object that is not
-a blob then reports 0, which no VIRTGPU_BLOB_MEM_* value uses.
+I think a better solution looks like the error handling path in 
+ubifs_bg_wbufs_sync, how do you think?
+diff --git a/fs/ubifs/super.c b/fs/ubifs/super.c
+index 38972786817e..7f4a64ae800b 100644
+--- a/fs/ubifs/super.c
++++ b/fs/ubifs/super.c
+@@ -1198,7 +1198,7 @@ static int check_free_space(struct ubifs_info *c)
+   */
+  static int mount_ubifs(struct ubifs_info *c)
+  {
+-       int err;
++       int err, i;
+         long long x, y;
+         size_t sz;
 
-Fixes: 4429b5de01ad ("drm/virtio: implement blob resources: report blob mem to userspace")
-Signed-off-by: Cong Wang <cwang@multikernel.io>
----
- drivers/gpu/drm/virtio/virtgpu_ioctl.c | 3 +--
- 1 file changed, 1 insertion(+), 2 deletions(-)
+@@ -1578,6 +1578,13 @@ static int mount_ubifs(struct ubifs_info *c)
+  out_master:
+         kfree(c->mst_node);
+         kfree(c->rcvrd_mst_node);
++       for (i = 0; i < c->jhead_cnt; i++) {
++               struct ubifs_wbuf *wbuf = &c->jheads[i].wbuf;
++
++               mutex_lock_nested(&wbuf->io_mutex, wbuf->jhead);
++               cancel_wbuf_timer_nolock(wbuf);
++               mutex_unlock(&wbuf->io_mutex);
++       }
+         if (c->bgt)
+                 kthread_stop(c->bgt);
+  out_wbufs:
 
-diff --git a/drivers/gpu/drm/virtio/virtgpu_ioctl.c b/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-index 81e70a12b356..0d8e3e5ffaae 100644
---- a/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-+++ b/drivers/gpu/drm/virtio/virtgpu_ioctl.c
-@@ -218,8 +218,7 @@ static int virtio_gpu_resource_info_ioctl(struct drm_device *dev, void *data,
- 
- 	ri->size = qobj->base.base.size;
- 	ri->res_handle = qobj->hw_res_handle;
--	if (qobj->host3d_blob || qobj->guest_blob)
--		ri->blob_mem = qobj->blob_mem;
-+	ri->blob_mem = qobj->blob_mem;
- 
- 	drm_gem_object_put(gobj);
- 	return 0;
--- 
-2.43.0
+> 
+> Add a ubifs_stop_bgt() helper above mount_ubifs()'s kernel-doc comment
+> to cancel write-buffer timers and stop c->bgt, invoke it at out_orphans,
+> out_journal, out_lpt, and out_master, and cancel wbuf timers inside
+> free_wbufs() before freeing c->jheads.
+> 
+> Compile-tested only on x86_64.
+> 
+> Fixes: 1e51764a3c2a ("UBIFS: add new flash file system")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ziheng Wei <zihengw03@163.com>
+> ---
+>   fs/ubifs/super.c | 21 +++++++++++++++++++--
+>   1 file changed, 19 insertions(+), 2 deletions(-)
+> 
+> diff --git a/fs/ubifs/super.c b/fs/ubifs/super.c
+> index 38972786817e..7e12b3105971 100644
+> --- a/fs/ubifs/super.c
+> +++ b/fs/ubifs/super.c
+> @@ -875,6 +875,7 @@ static void free_wbufs(struct ubifs_info *c)
+>   
+>   	if (c->jheads) {
+>   		for (i = 0; i < c->jhead_cnt; i++) {
+> +			hrtimer_cancel(&c->jheads[i].wbuf.timer);
+>   			kfree(c->jheads[i].wbuf.buf);
+>   			kfree(c->jheads[i].wbuf.inodes);
+>   			kfree(c->jheads[i].log_hash);
+> @@ -1189,6 +1190,20 @@ static int check_free_space(struct ubifs_info *c)
+>   	return 0;
+>   }
+>   
+> +static void ubifs_stop_bgt(struct ubifs_info *c)
+> +{
+> +	int i;
+> +
+> +	if (c->jheads) {
+> +		for (i = 0; i < c->jhead_cnt; i++)
+> +			hrtimer_cancel(&c->jheads[i].wbuf.timer);
+> +	}
+> +	if (c->bgt) {
+> +		kthread_stop(c->bgt);
+> +		c->bgt = NULL;
+> +	}
+> +}
+> +
+>   /**
+>    * mount_ubifs - mount UBIFS file-system.
+>    * @c: UBIFS file-system description object
+> @@ -1570,16 +1585,18 @@ out_infos:
+>   	list_del(&c->infos_list);
+>   	spin_unlock(&ubifs_infos_lock);
+>   out_orphans:
+> +	ubifs_stop_bgt(c);
+>   	free_orphans(c);
+>   out_journal:
+> +	ubifs_stop_bgt(c);
+>   	destroy_journal(c);
+>   out_lpt:
+> +	ubifs_stop_bgt(c);
+>   	ubifs_lpt_free(c, 0);
+>   out_master:
+> +	ubifs_stop_bgt(c);
+>   	kfree(c->mst_node);
+>   	kfree(c->rcvrd_mst_node);
+> -	if (c->bgt)
+> -		kthread_stop(c->bgt);
+>   out_wbufs:
+>   	free_wbufs(c);
+>   out_cbuf:
 
