@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.74
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331683;
-	b=ervKsBUibE9DJwwbILLreSy7dkVPBRoN3hkDAYCLjja9P6IYLceysbcYY8lTAJiGW+7V
-	 T+h1yDxZwP79kR0X+OqQR6Ete/baZXRmw0b9bxmz9ICm0bAyy/QGnijMPzTZl+D6tSYU4
-	 aMzGd5asgK0opuWPp5WmNkzbR23rf3QIYoz2TzBZ3ug0jY1eal2hTRFY6JUj4TNgdAH5X
-	 YhXl+VdSCVeJpyy4zmHYhaK+Ho8Q7YB2YOCom1NHhi97Y5It3ezUZSmMhgM+WNvhYIVyG
-	 zWvmQ3sfprZE6XSgKuGg9ALF+Sc5M+gE2BROd4ngYkLmTNFyjJv3AgOoxQGe6ZJeuKA==
+	t=1797331684;
+	b=e8GIbQ6Y3oNEHfmLk8Hi0jY7NpupajccyHSMEM4Ok9uYXixCxvnGFlv1EIpmsvAyeSnD
+	 T18Ma0ZgLOCwPTPonSqjfS3aOmU/5Ae/GJptU1Qh3NNdHVWhI+tROG7cRUuo50iKOHILx
+	 G83YGK9mha+TMvKSUEIulQ7rcZxtrWXujUCCqri34IOnZ8r2tE37YwS+X20rybY+la0LZ
+	 WRZSheYsXPzSQrYEEp0XJY/1Epl7In2oIU9rRjZuJiXHbo8VaBdjhLheHyA9vBO9NhuOQ
+	 WZOS16Rg+qlQSRqM4nNp9jmFHWkM4NcMZ26Yq59K9hakc3iS446xJkEnRGFwwoFeXWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331683;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331684;
 	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
 	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=A82vB7VduKURjsY3IrZ5+N75QnFYSUJP11ARJz9FWeU=;
-	b=wNi9P5i2dH6ZWpk9lNdJLmci2wxqYvgfInFEVYbcx7UXrCMP3vxNVOAqyQ0h3Uh+cbiM
-	 a4oVVB7diM3Nuap0UjNxZLAtvNe5Vk9qqwbgU2Mglwkh3/MmcE6dLT848LryYvkKxYixY
-	 jil9qkQIjjG3oGdc41DLmmKjVHXKg/O2A2cFrDHAr0Ef+kDUqrIRK6aDd5FmE9DYBqXfz
-	 c65t09+vOPX59ItLF0Tj5dxRRbcd7hQLrnL/aUTL1+rjXExm/KUKv/ibnK06jfgFeOoe+
-	 glcMbTO9ujwUihZjp86aXPzc3oAvRq75jEg4wtkf7WuiUFvDY0yp5G5GtFTTQPYfi3Q==
+	 Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=7cEyJeVG6iAS4rPvdOq/yBGj45m8lFkU1+JLdmhxwB8=;
+	b=AMSma28M7+lyNFS1H68Re0uoKZenRxFv1DKNS7Z0k1oxeqIi9ZTd3y9/D/iH/X417lij
+	 4Xnc07AqCGViTZj8vKik2ZoIrpShYg8/7VmA2TLBlnavrQn3TghZXg7UQ7SNaKEzWfya1
+	 VtbvRxLGuovo7Rs6GshNWvfkNeWFOt3qb4AD+Y6+NWCkhzD6gmgmURR5EX5mxcsNoQ0F7
+	 lfAYVb7zGE6cSN+5wEFuzsei2kITlCSHzoKWOfMpNmjhojn8TGgHYSuVWJQfrU/DsXhgT
+	 YKuJzRFhgKVLQaD3NCQoPnlih+9Mn2nNZYL1KGC+KuQK1+X6/hnPu3Hn1r/LZiymoxA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=skku.edu;
 	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=nWsdz0rZ;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=p30jA+zg;
-	arc=none smtp.remote-ip=125.209.209.74
-Received: from cvsmtppost106.wmail.worksmobile.com (cvsmtppost106.wmail.worksmobile.com [125.209.209.74])
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=fHHUI9dN;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=jmvJenS4;
+	arc=none smtp.remote-ip=125.209.209.19
+Received: from cvsmtppost103.wmail.worksmobile.com (cvsmtppost103.wmail.worksmobile.com [125.209.209.19])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 90CAE606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:48:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 90CAE606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54F19606A331
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:48:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54F19606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=nWsdz0rZ;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=p30jA+zg
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=fHHUI9dN;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=jmvJenS4
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1797331674;
-	bh=U6K5OeG5C/QPNCQ5jInpicemnuiqnlK4JncRmIJTsac=;
+	s=s20171120; t=1797331676;
+	bh=USURy/eHPlijOgDs//eaLgsBUTqsDVqZCMQpJ0Qt0Go=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=nWsdz0rZCohjRNxY4FTZFqTWtQM01kVgwZOZSMb9cf9wjj0iY61AAV1fKpP64M62u
-	 /t9dwU5ntUwNxUtIi+fuuo1KyyvMEGgIdQMjgNkw7yw36WI6YLrdlegufDhHoPs3iF
-	 34VgC3d7zlqhqI4WjUDVWIeXblJOBRCv05Ui4MVxXY76n4Ikw1j9TMjf8EaocP0Kzc
-	 VxELqviI0uR847ZeapDE8R+cTMxuRnWyuRv6ip3VWY/yfXWiB/MTJOlZmtRSEDHM/q
-	 qKM6aF+Idd8Oszy2e/psXU981TK6kBUXFulJlB5t1jODOBOYXBip2zSBObJOvsYEyk
-	 EQa3GBcZh2gYQ==
-Received: from kr1-hmac-real-7 ([10.174.201.129])
-  by cvsmtppost106.wmail.worksmobile.com with ESMTP id 7PMCtNKoTDC-HV9y3P47ww
+	b=fHHUI9dNEaQ4axe9i42KunCm70QCYBJUlK3W42tI0rjeBF8eyYbMx8cdxZqseOcmA
+	 81FQM9pATPE7Z/Ef3TwFNmsZeQi+KAKQI9U5M6969Z1wo6NMDwamm3GIi6WUCtjs68
+	 /0YHT/4FDCIu/L34biPhFN9jsPJwgQeDUcD0v91NKMOzSYZzAJvpA3sZm8b5jPQVfJ
+	 v1H08sXQVRJdYU+z7CPXNjNHs+RX50J2dOJG14RdY4UbtokLYMDkJlnRJVTlV23p46
+	 VOuRlxkJipk3e18Hk9G6r3zIrwbBQyozCZFsIVfbn35s1T/eHdD2zcTme75RkVmCrz
+	 2HfYEAlfI0djg==
+Received: from kr1-hmac-real-8 ([10.174.201.129])
+  by cvsmtppost103.wmail.worksmobile.com with ESMTP id fVySpLI3TgiSaYvmO+GiEg
   for <linux-kernel@vger.kernel.org>;
-  Tue, 15 Dec 2026 10:47:54 -0000
+  Tue, 15 Dec 2026 10:47:56 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1797331674; bh=U6K5OeG5C/QPNCQ5jInpicemnuiqnlK4JncRmIJTsac=;
+	t=1797331676; bh=USURy/eHPlijOgDs//eaLgsBUTqsDVqZCMQpJ0Qt0Go=;
 	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
 	 X-Works-Security;
-	b=p30jA+zgyNAbgzFq44HEm7/wS9o+MANYvKwnRw6l45o4XTn3qTXNkND0U62yeNjoV
-	 CH3rLC4I6fVryoINep8RYmunXjtDY2HuCgv9JG0BMgFADjJkJXxW1RkwUwJnGfz8s2
-	 bPcClNk8LOQXEtd1J6hyTY5QSGvzllq1X+8b+VqvxWXbCYmgv+3rUR2ckNpbX/4fpq
-	 AJ3B5h3v03QnrC6N+UVkN+pnX/Wc1w1opA5gDRB3PCyn8xkbbwoHIPhzEKmyiNxDke
-	 FWqM6BrLq8yKQxH8gwleTDmq0UMEsqtOK1wzU3mLFCxPRwMFwBST8/u33imjbjvny9
-	 t6NS/AEpNAIKg==
-X-Session-ID: 5UrMWixdQUyTs33LzXGRNA
+	b=jmvJenS47kp39sJSjIGBTj2i3z3CsNJFl3HBbdiafqlwwmseEmD8lzDZwP9G0ao7T
+	 VWJgRMY+YLGJZ9kJfwd7Rn3TaIVdlMCFCmGQfWzxEnVAJQ47UHZMeJuVA/Ac1d6vKX
+	 SdZAj4GMUZMTYsgW/NafozVDt1HO3wy0nZ7WxAIeQckTHsY6f5yi9LQAHRnKSAszJE
+	 HgQiZ+iS3+eZMJUqGZBfu9ANk87wjxAN9roSMaxWKnF7+StMwJvqvye+wQgmSGCbCh
+	 tsjQBfUtirYiuFAcXH3V1wptimpBf5w8EADKTfrld3E7ORhWjmJk7i798ZfvOO9n+n
+	 dpTblTWLN4l6A==
+X-Session-ID: 58L92dW5Syersc3h1guuvQ
 X-Works-Send-Opt: wqnXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAumjAuraAvqKAU/FokYjHmm
-X-Works-Smtp-Source: AdblKoblFqJZ+HmqFqUl+6E=
+X-Works-Smtp-Source: AdYlKoblFqJZ+Hm9FqUl+6E=
 Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp101.wmail.worksmobile.com with ESMTP id 5UrMWixdQUyTs33LzXGRNA
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id 58L92dW5Syersc3h1guuvQ
   for <multiple recipients>
   (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Tue, 15 Dec 2026 10:47:53 -0000
+  Tue, 15 Dec 2026 10:47:55 -0000
 From: Kyuwon Cho <kyuwon.cho@skku.edu>
 To: Viacheslav Dubeyko <slava@dubeyko.com>,
 	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
@@ -80,9 +80,11 @@ Cc: Ozgun Kultekin <ozgunkultekin@gmail.com>,
 	Alexey Khoroshilov <khoroshilov@ispras.ru>,
 	linux-fsdevel@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v7 0/3] hfsplus: validate attribute key name length on every read path
-Date: Tue, 15 Dec 2026 19:47:49 +0900
-Message-ID: <cover.1797297023.git.kyuwon.cho@skku.edu>
+Subject: [PATCH v7 3/3] hfsplus: return the error of inserting a new extent record
+Date: Tue, 15 Dec 2026 19:47:52 +0900
+Message-ID: <fa52f081cc04de01f1e0d8062e35ec9da7d4c93d.1797297023.git.kyuwon.cho@skku.edu>
+In-Reply-To: <cover.1797297023.git.kyuwon.cho@skku.edu>
+References: <cover.1797297023.git.kyuwon.cho@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,195 +96,40 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Attribute keys carry an outer key length and an embedded Unicode name
-length. hfsplus_attr_bin_cmp_key() trusts the embedded length, so an
-inconsistent key can make it read beyond the key buffer. Patch 2
-validates attribute keys on the read paths, and checks catalog and
-extents keys against the smallest and largest key of their tree.
-Patch 1 checks the parent lookup after a node split, an older bug on
-the paths that patch 2 changes. Patch 3 returns the error of inserting
-a new extent record, which hfs_brec_insert() reports more often after
-patch 2.
+__hfsplus_ext_write_extent() ignores the result of hfs_brec_insert()
+and clears HFSPLUS_EXT_NEW and HFSPLUS_EXT_DIRTY even when the insert
+failed. The extent record is then taken as written although it is not
+in the extents tree: the error does not reach the caller, and since the
+next lookup of the record fails, later writes to the file fail with
+-ENOENT instead of the error of the insert.
 
-The series is based on the hfs tree's for-next branch, 6ff40fdfc7e4
-("hfs: clamp catalog key name lengths during comparison"), with Ozgun
-Kultekin's v5 series "hfs/hfsplus: pass the key buffer size to
-hfs_bnode_read_key()" applied (base-commit and prerequisite-patch-id
-below).  The for-next commit a3d51b7e9f42 of Viacheslav's test is not
-on git.kernel.org yet.
+Return the error and keep the record marked as new and dirty, as
+__hfs_ext_write_extent() does in HFS.
 
-Changes in v7:
-- Rebase on the hfs tree's for-next branch (see above).  The patches
-  applied without changes.
-- Patch 1: unchanged.  Add Viacheslav Dubeyko's Reviewed-by and
-  Tested-by.  The ignored return value of hfs_btree_inc_height() in
-  hfs_brec_insert() and hfs_brec_update_parent() that he pointed out
-  predates this series and is left for a later patch.
-- Patch 2: check a lower bound for catalog and extents keys in
-  hfs_brec_keylen() too: an extents key must have the size of struct
-  hfsplus_ext_key (HFSPLUS_EXT_KEYLEN), a catalog key must hold at least
-  the parent CNID and the name length (offsetof(struct hfsplus_cat_key,
-  name.unicode)), as suggested by Viacheslav Dubeyko.  A key_len of 0
-  passed as a two-byte key before.  This replaces the old "key_len < 1"
-  check, which could never be true.  The message names the key length,
-  the valid range, the node and the record; the commit message says that
-  lookups now fail on such keys as well.
-- New patch 3: return the error of hfs_brec_insert() from
-  __hfsplus_ext_write_extent() instead of marking the extent record as
-  written, as __hfs_ext_write_extent() does in HFS, as requested by
-  Viacheslav Dubeyko.  It is a separate patch with its own Fixes tag
-  because it does not depend on patch 2: hfs_brec_insert() could fail
-  before this series too, for example when a node split fails.
-- Tests on KASAN/lockdep kernels in a VM, with an extents tree of two
-  levels where a file whose CNID is smaller than that of every other
-  file with extent records grows a new extent record, which goes into
-  record 0 of the leftmost leaf:
-  - record 0 of that leaf with key_len 0, as in Viacheslav's test: v6
-    takes the key without a message, hfs_brec_insert() fails with
-    -ENOENT in the parent update, the error is dropped and the following
-    writes fail with ENOENT.  v7 prints "key length 2 out of range
-    12..12 in node 1 record 1" and the write fails with EIO.
-  - no corruption, hfs_bnode_read_key() forced to fail with -EIO during
-    the insert: v6 drops the error and the following writes fail with
-    ENOENT; v7 returns EIO to the writes.
-  With patch 3 the extent record stays new and dirty after a failed
-  insert, so a later write or sync tries the insert again.  When the
-  first attempt had already put the record into the leaf and failed in
-  the parent update, the second attempt adds another copy of it (fsck:
-  "Keys out of order").  HFS keeps the record new after a failed
-  insert in the same way; undoing a partly done insert would be a
-  separate change.
-  The reproducer gives the KASAN report on the base and no report with
-  the series.  The attributes tree tests of v6 (first insert into an
-  empty tree, forced hfs_bnode_read_key(), hfs_bnode_find() and
-  __hfs_brec_find() failures) give the same results as with v6.
-  xfstests -g quick on HFS+ fails generic/091, 263, 563, 740 and 760
-  both on the base and with the series, the same tests run and are
-  skipped, and there are no KASAN or lockdep reports.
-- Cc Eric Sandeen, Christoph Hellwig and Alexey Khoroshilov for the
-  commits named in the Fixes tags.
+Fixes: d7a475d0c4a2 ("hfsplus: add error propagation to __hfsplus_ext_write_extent()")
+Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+ fs/hfsplus/extents.c | 6 ++++--
+ 1 file changed, 4 insertions(+), 2 deletions(-)
 
-Changes in v6:
-- Patch 1: also check the result of __hfs_brec_find() in the parent
-  after a node split, in hfs_brec_insert() and
-  hfs_brec_update_parent(), as requested by Viacheslav Dubeyko.  On
-  -EINVAL, fd->record was -1 and the new index record went to record 0
-  of the parent, out of key order.  This goes into patch 1 rather than
-  patch 2 because __hfs_brec_find() has returned -EINVAL since
-  commit 9250f925972d ("hfsplus: handle more on-disk corruptions
-  without oopsing"); add a Fixes tag for it.  Viacheslav's Reviewed-by
-  and Tested-by on v5 1/2 are dropped because the patch changed.
-- Patch 2: say in the commit message that hfs_bnode_read_key() becomes
-  stricter for catalog and extents keys too, as pointed out by
-  Viacheslav Dubeyko.
-- Patch 2: name the size of the key_len field (HFSPLUS_KEY_LEN_SIZE)
-  and the largest key of a tree (hfs_btree_key_capacity(), which
-  hfs_find_init() also uses for fd->key_capacity) instead of "+ 2" and
-  "max_key_len + 2", as requested by Viacheslav Dubeyko.  The other
-  sites in HFS and HFS+ are left to a separate cleanup.
-- Patch 2: name the record indexes passed to hfs_bnode_read_key():
-  HFS_BNODE_FIRST_REC for a node's first record, and rec + 1 for the
-  old first key in hfs_brec_insert(), as requested by Viacheslav
-  Dubeyko.
-- Ran the same tests as for v5 with the same results, plus a forced
-  -EINVAL from __hfs_brec_find() when hfs_brec_insert() places a split
-  node in its parent: v5 leaves the attributes tree out of key order,
-  v6 returns the error.
-
-Changes in v5:
-- New patch 1: check hfs_bnode_find() of a split node's parent with
-  IS_ERR() in hfs_brec_insert() and hfs_brec_update_parent(), as
-  requested by Viacheslav Dubeyko.  A separate patch because the
-  unchecked lookups predate the attributes tree.
-- Check keys per tree in hfs_brec_keylen() (switch on tree->cnid):
-  attribute keys get their own function, catalog and extents keys keep
-  the existing checks without testing the tree type.  Build
-  hfs_bnode_read_key() on hfs_brec_keylen() instead of a second copy of
-  the key length logic.  As suggested by Viacheslav Dubeyko.
-- Compute the attribute key size in hfsplus_attr_key_size() instead of
-  min_key_len + 2 * name_len.
-- Check the attribute key length against the record length before
-  reading the name length, with its own message.
-- Do not describe an invalid key as volume corruption; it can also come
-  from a driver bug.  The messages name the inconsistent lengths, node
-  and record.
-- Declare the error code in hfs_brec_insert() on its own line.
-- Ran the same tests as for v4 (first insert into an empty tree, forced
-  hfs_bnode_read_key() failures, the reproducer, the xfstests quick
-  group) with the same results, plus forced hfs_bnode_find() failures
-  from hfs_brec_insert().
-
-Changes in v4:
-- Read the old first key in hfs_brec_insert() only for a node that has a
-  parent.  v3 failed the first insert into an empty tree with -EIO
-  although the record was written, as reported by Viacheslav Dubeyko.
-- Release the nodes held on the error paths of hfs_brec_insert() and
-  hfs_brec_update_parent() and leave fd->bnode on a held node, through a
-  common exit, as requested by Viacheslav Dubeyko.  The older returns in
-  hfs_brec_update_parent() use the same exit.
-- Keep ignoring hfs_brec_update_parent() errors in hfs_brec_remove(), as
-  before v3; the record is already removed at that point.
-- Drop the duplicated "hfsplus: " prefix from the messages.
-- Ran the xfstests quick group on HFS+ with and without the patch: the
-  same tests fail on both, and the xattr tests pass.
-
-Changes in v3:
-- Make hfs_bnode_read_key() return and propagate -EIO instead of
-  continuing with a zeroed key, as requested by Viacheslav Dubeyko.
-- Pass only the record index and derive the record offset internally;
-  remove the duplicate attribute-tree check from the validator.
-- Add a corrupt split-node first-key test.  The v2 code continued with a
-  zeroed key; this version returns -EIO without modifying the key buffer.
-
-Changes in v2:
-- Move attribute-key validation into a helper used by both
-  hfs_brec_keylen() and hfs_bnode_read_key(), covering insert, parent
-  update, and node-split key copies, as requested by Viacheslav Dubeyko.
-- Reject short records before reading the embedded name length, return
-  immediately after an oversized outer key, and report the name length,
-  key length, node ID, and record index.
-- Rebase on Ozgun Kultekin's v5 key-buffer-size series.
-
-v1: https://lore.kernel.org/all/179619831256.1663618.16544869010167759924@skku.edu/
-v2: https://lore.kernel.org/all/179636379461.1106205.12507366887678809732@skku.edu/
-v3: https://lore.kernel.org/all/179653694340.214440.16243261264542319861@skku.edu/
-v4: https://lore.kernel.org/all/179672579464.2041177.14929362768468661331@skku.edu/
-v5: https://lore.kernel.org/all/cover.1796890047.git.kyuwon.cho@skku.edu/
-v6: https://lore.kernel.org/all/cover.1796980840.git.kyuwon.cho@skku.edu/
-Review of v6:
-https://lore.kernel.org/all/9a9becf8354554cea62943dc519afdb5957eb7db.camel@dubeyko.com/
-https://lore.kernel.org/all/b734a5156521d43b6c81ebb84431e5e9240892ad.camel@dubeyko.com/
-Review replies:
-https://lore.kernel.org/all/179643157800.1720719.12188333346797756271@skku.edu/
-https://lore.kernel.org/all/179672376861.1719019.11774890849217871285@skku.edu/
-https://lore.kernel.org/all/179676206879.3973704.14730123037880798430@skku.edu/
-https://lore.kernel.org/all/179682193412.2013814.43212034135548396@skku.edu/
-https://lore.kernel.org/all/179698082990.2511718.13293744946375468097@skku.edu/
-Base series: https://lore.kernel.org/all/20261201094246.80197-1-ozgunkultekin@gmail.com/
-
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.
-
-Reproducer: https://lore.kernel.org/all/179635949724.947420.1149298557052345751@skku.edu/
-
-Kyuwon Cho (3):
-  hfsplus: check the parent lookup after a node split
-  hfsplus: validate attribute key name length on every read path
-  hfsplus: return the error of inserting a new extent record
-
- fs/hfsplus/bfind.c         |   9 +-
- fs/hfsplus/bnode.c         |  30 +++---
- fs/hfsplus/brec.c          | 193 +++++++++++++++++++++++++++++--------
- fs/hfsplus/extents.c       |   6 +-
- fs/hfsplus/hfsplus_fs.h    |  13 ++-
- include/linux/hfs_common.h |   3 +
- 6 files changed, 185 insertions(+), 69 deletions(-)
-
-
-base-commit: 6ff40fdfc7e4ccc6ba7f64d76591ca2c288e49d8
-prerequisite-patch-id: 2f6fff740e6488ae6fbb662c529c0c119fd984e0
-prerequisite-patch-id: 266efefa7da9335cc0b78589adbb050e8a27d94e
-prerequisite-patch-id: 11861018c5596186b276ab6fab8757174ebc7734
+diff --git a/fs/hfsplus/extents.c b/fs/hfsplus/extents.c
+index f910699338e5..73c4107f8204 100644
+--- a/fs/hfsplus/extents.c
++++ b/fs/hfsplus/extents.c
+@@ -105,8 +105,10 @@ static int __hfsplus_ext_write_extent(struct inode *inode,
+ 		res = hfs_bmap_reserve(fd->tree, fd->tree->depth + 1);
+ 		if (res)
+ 			return res;
+-		hfs_brec_insert(fd, hip->cached_extents,
+-				sizeof(hfsplus_extent_rec));
++		res = hfs_brec_insert(fd, hip->cached_extents,
++				      sizeof(hfsplus_extent_rec));
++		if (res)
++			return res;
+ 		hip->extent_state &= ~(HFSPLUS_EXT_DIRTY | HFSPLUS_EXT_NEW);
+ 	} else {
+ 		if (res)
 -- 
 2.43.0
 
