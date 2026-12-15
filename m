@@ -1,55 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.218
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797336708;
-	b=TWL9ksO2oTzKJfogKc0thJ8NwvsXC16vw7Xa8ivadVMeEN003ybKmt21yYeaa1y04M8h
-	 toeKyJ6kXprqiKNk/5YE0TE0szlK2rij2ARZh9QBWiKFVWiDrpBPLC3JK049sLWrrZgkZ
-	 ceQEnEqqdzfBnlVYTChLajcGJc0tg5ZQH/qvQUJfFyoZPnkIoXp5j+E2Jq0pwvZKl8okv
-	 5qqQGHAgZ3JTye/5TtmU+Q85iR2oPU0nBtKAgWpzgRCV3u83igr9HOQahaSygRPA2cDzi
-	 oSaUMJtd2g741mcHi5B3xkhgJ+IBOQ5uOd8VLAhAdfyxrGxm6JD7cnHbPKfywVcegzg==
+	t=1797336710;
+	b=bd6W011kr4xWi/MQVwylVUEA3a61mZiQNtyxB7djEKQa820JZQl3XpuO2FX0v074pG3o
+	 NkcfTKzxnQkzXVHdA1e6OYwsdstsAscudgqnlRvhIYETFw3+m37hLLd6DQKetofncyCem
+	 SYhyspIeZAjfNtT94rF+H5IbP5P2oBbuVZ450fgTd3VJ5bbqKMeyT9sf29orVIs1/5AI/
+	 lXZm/lxzyUaJAB0LLl5Jh3GHROLhEtkZeep2bz5b/YBpXvjzKgsV7OjpnBbPM5mBM1E/M
+	 kuYv+oLhf2w6Dec8Ama1CT+/pX7O+KqOKG5rFIsm8oi7Tod97tZLWP+pgSZ+BcaUZhg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797336708;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=gY2D+rocCrHAvl7H2iPUAiUqHTM6m78Oi5KnKgsM1ss=;
-	b=eJVUV3l6K4hSpOinL8l7r8sGsJo3vPajyBHyxGbIiw5aRwdPAXkcev4DNXuEIZ7gtGCK
-	 NB27YnreKV2VCopha0khPP/WRdo13IZhHxccEhKAgdX0+Impy0Bzs5hCQgX8aIjBPe8AP
-	 zFVp9q6uvZW3QRfISwDJvMnBVmD6ntcLJoP9IG1PYyeqe9EvebnIhR9O4FV8+2X0gb/tR
-	 bB/jpzllcibEvzWTi5y6ZV1CGhc7Ntomf6o08QNLUgXYWgBK4FqHVRrF6NwIol8lx9a4S
-	 A37Mq0kM77klKfrT023FcY8f/d3WujuVMhtT49KqpLRMN1lTlVQdETarTYoFU5rydSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797336710;
+	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=UjjAof4AjQvEH0eOs87RB7fn+CvleExVsiCvta9I84w=;
+	b=vvTmfLJInnxxA5L++23yDLZAmIjY6z66aVxzHgSlj5iyi5PHHMacL+HJZsNamtrN/0k7
+	 lbcNH2pbaPt/Oai/WEUdDqtpBXTBtecqc+9mT8jkq0FeE+08pOLtF0K+CQPg2PnDl5rmD
+	 wok1rJ6yrKvoFtKbTxLmcooVRejBMMRB9DvOMO+badmFLjU/J5GvdMMdPyFx+rCl+AkRL
+	 HIqGEOzsNtD0Tp1UOqEqdT3F+Bx5e1M/sOojpEAr8UxrJZITdNWhe+dd3uNLLEtPZ5WCZ
+	 xtKZIZCN5WLevckjAF7m5ZOv0S2HLlrSE4kwSPDHYCTFqX/ZWrZRla/iL2CFOSBS86w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="mygi/9Pk";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=xiaopeng.com;
+	spf=pass smtp.mailfrom=xiaopeng.com;
+	dkim=pass header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=mVj0iTwv;
+	arc=none smtp.remote-ip=115.124.28.218
+Received: from out28-218.mail.aliyun.com (out28-218.mail.aliyun.com [115.124.28.218])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7A2BA606A321;
-	Tue, 15 Dec 2026 12:11:48 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4495A606A329;
+	Tue, 15 Dec 2026 12:11:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4495A606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=xiaopeng.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=xiaopeng.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mygi/9Pk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B99A91F00936;
-	Tue, 15 Dec 2026 12:11:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797336708;
-	bh=gY2D+rocCrHAvl7H2iPUAiUqHTM6m78Oi5KnKgsM1ss=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=mygi/9PknxkWtewvlgzOP46u8MYJwsLZ92MhNcTXCmtAk9yQV+Y5/hqFKJKdlHE76
-	 6D8HnH160qiYjtzmi+zyXy4k5e15gq5hdhGp2BYuCn8eesEkFJkYKQZCl0uPmSKrKM
-	 4XH2zljKdYnuam3e6tkfUpuNXr+EJpsDtmg0D1+DSFCjUzaaMH+Y8mDdG6bgX8klqa
-	 SmjynY9XJxPeiIJGeGCVMs2UBAq79ZAMsXxJ0CypLfGYjqYgw7JQRamDfRwJJBZcMw
-	 hqbTSIbe9O92llz4aGtvxBTFrSZEmsn4uVVq3YfNGh4/QP5TFIj3VW20BDCyCt41wg
-	 7ymzcf5JQaieA==
-From: Mark Brown <broonie@kernel.org>
-To: Haowen Tu <tuhaowen@uniontech.com>
-Cc: peda@lysator.liu.se, lgirdwood@gmail.com, perex@perex.cz, 
- tiwai@suse.com, linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <57193486FD5A0B10+20261202020650.2641016-1-tuhaowen@uniontech.com>
-References: <57193486FD5A0B10+20261202020650.2641016-1-tuhaowen@uniontech.com>
-Subject: Re: [PATCH] ASoC: max9860: Disable DVDDIO on runtime resume
- failure
-Message-Id: <179727434454.34690.1075895890409479635.b4-ty@b4>
-Date: Mon, 14 Dec 2026 18:52:24 +0000
+	dkim=pass (1024-bit key) header.d=xiaopeng.com header.i=@xiaopeng.com header.a=rsa-sha256 header.s=default header.b=mVj0iTwv
+DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=xiaopeng.com; s=default;
+	t=1797336698; h=From:To:Subject:Date:Message-ID:MIME-Version;
+	bh=UjjAof4AjQvEH0eOs87RB7fn+CvleExVsiCvta9I84w=;
+	b=mVj0iTwvujBTNOKdTzbljvfQldxLVwkNxsZYYU5L1b2ke/IY1ejVpka8q8ZvvwaqXa6DKFIKfGdoDe2EsxODre+a+k/hA70VsAOFRzik7v5Qu3Bu5nB7i93Iz61yeTmVcWAoOpExKmLzFlBohB7axIsI9eoZNvw78SUB1+jFkis=
+X-Alimail-AntiSpam:AC=CONTINUE;BC=0.07858293|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_regular_dialog|0.00637078-0.000985139-0.992644;FP=4573079584829425314|8|2|7|0|-1|-1|-1;HT=maildocker-contentspam033037028158;MF=guozh23@xiaopeng.com;NM=1;PH=DS;RN=6;RT=6;SR=0;TI=SMTPD_---.kOTaBlK_1797336697;
+Received: from localhost(mailfrom:guozh23@xiaopeng.com fp:SMTPD_---.kOTaBlK_1797336697 cluster:ay29)
+          by smtp.aliyun-inc.com;
+          Tue, 15 Dec 2026 20:11:37 +0800
+From: Guo Zihao <guozh23@xiaopeng.com>
+To: Linus Walleij <linusw@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>
+Cc: Andreas Larsson <andreas@gaisler.com>,
+	linux-gpio@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH v2 2/2] gpio: grgpio: reject irqmap values outside the uirqs array
+Date: Tue, 15 Dec 2026 20:11:36 +0800
+Message-ID: <20261215121136.1731486-2-guozh23@xiaopeng.com>
+X-Mailer: git-send-email 2.50.1
+In-Reply-To: <20261215121136.1731486-1-guozh23@xiaopeng.com>
+References: <20261214082312.3537528-1-guozh23@xiaopeng.com>
+ <20261215121136.1731486-1-guozh23@xiaopeng.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,46 +65,88 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1125; i=broonie@kernel.org;
- h=from:subject:message-id; bh=UfCn9azgDQUCFFKJWL1MAQkIRzVZ266i8csFuJhQLlc=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIV9RofVk5Xnnvxv89O0wUzA8/+mMwuuvb49cQ1Rs8UH
- n/3OL72SkcpC4MYF4OsmCJLXBb3y/qS12v4Di5sg5nDygQyhIGLUwAmYqjIyHB+1bQNMXZJU39+
- 1yhSmqLkWSyoscn53easI5V/3De82cbAyPA3WfpM8TX2RKcrX96+ca8JvnBDOTAjtnC2CntXxbN
- iSz4A
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Transfer-Encoding: 8bit
 
-On Wed, 02 Dec 2026 10:06:50 +0800, Haowen Tu wrote:
-> ASoC: max9860: Disable DVDDIO on runtime resume failure
+grgpio_probe() takes the index of the underlying irq that serves a line
+from the irqmap property and stores it in lirq->index, which is used to
+index priv->uirqs[].  The previous patch made sure that the property is
+long enough to be read; this one bounds the values themselves.
 
-Applied to
+	for (i = 0; i < gc->ngpio; i++) {
+		lirq = &priv->lirqs[i];
+		lirq->index = irqmap[i];
 
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
+		if (lirq->index < 0)
+			continue;
 
-Thanks!
+		ret = platform_get_irq(ofdev, lirq->index);
+		if (ret <= 0)
+			continue;
 
-[1/1] ASoC: max9860: Disable DVDDIO on runtime resume failure
-      https://git.kernel.org/broonie/sound/c/bc185ed715e6
+		priv->uirqs[lirq->index].uirq = ret;
+		atomic_set(&priv->uirqs[lirq->index].refcnt, 0);
+	}
 
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
+uirqs[] holds GRGPIO_MAX_NGPIO (32) entries and the property value is
+not bounded.  A value between 32 and 127 passes the "no irq" test and
+both assignments write past the end of the array.  grgpio_irq_map(),
+which a consumer reaches through gpiod_to_irq(), takes the address of
+priv->uirqs[index] as well, so such a value hands it a pointer outside
+the array.
 
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
+A value of 0x100 fails in a different way: lirq->index is an s8, so the
+store truncates it to 0 and the line silently moves to the first
+underlying irq.
 
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
+Ignore the values that do not name one of the underlying irqs, and leave
+those lines without an irq.
 
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
+A userspace copy of the probe, given irqmap = <100> for a chip with 32
+lines and a platform with interrupt entries to match, is reported by
+AddressSanitizer:
 
-Thanks,
-Mark
+  ERROR: AddressSanitizer: heap-buffer-overflow
+  WRITE of size 1
+
+uirqs[100] sits 800 bytes into the 256-byte array, and the same input
+makes no access outside it once the values are checked.
+
+Fixes: 08ffb2229faf ("gpio: grgpio: Add irq support")
+Cc: stable@vger.kernel.org
+Reviewed-by: Lin Qiaojie <linqj@xiaopeng.com>
+Signed-off-by: Guo Zihao <guozh23@xiaopeng.com>
+---
+
+v2: No changes to this patch.
+
+ drivers/gpio/gpio-grgpio.c | 10 +++++++---
+ 1 file changed, 7 insertions(+), 3 deletions(-)
+
+diff --git a/drivers/gpio/gpio-grgpio.c b/drivers/gpio/gpio-grgpio.c
+index c2e8abdcc36f..10543f86d252 100644
+--- a/drivers/gpio/gpio-grgpio.c
++++ b/drivers/gpio/gpio-grgpio.c
+@@ -407,13 +407,17 @@ static int grgpio_probe(struct platform_device *ofdev)
+ 
+ 		for (i = 0; i < gc->ngpio; i++) {
+ 			struct grgpio_lirq *lirq;
++			int index;
+ 			int ret;
+ 
+ 			lirq = &priv->lirqs[i];
+-			lirq->index = irqmap[i];
+-
+-			if (lirq->index < 0)
++			index = irqmap[i];
++			if (index < 0 || index >= GRGPIO_MAX_NGPIO) {
++				lirq->index = -1;
+ 				continue;
++			}
++
++			lirq->index = index;
+ 
+ 			ret = platform_get_irq(ofdev, lirq->index);
+ 			if (ret <= 0) {
+-- 
+2.50.1
 
