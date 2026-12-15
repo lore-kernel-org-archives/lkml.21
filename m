@@ -1,54 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797299969;
-	b=tRrxWC5EW0ABCQSXn6Zhzavfm9I8LN2dkMM2b4dPbd5Q2DhyN4xpWYe4NDd3sMmtiBkm
-	 BMhJ297JFiKveHcXaLCdMpz78muyKX2UxFupENbPdOki8UBmlwbCoyHY5UC/3hUBsYltt
-	 6kfzxCxNye3sJb9g1/XyCmVxSa2RcSclif6UPY0XXcjp9oUetZfBM3J5mHuEtfO88K20D
-	 4xqN7z6Gvwh4lS2go62QQFpDBReQuLwdawabkTdR123dWffwATobOkRl8lfAIIUxvVSFg
-	 vo3vsWCx5BbxY86xbtWokBMSDYIs7HxQqB4g5MTX9KSF1GKdsOqywgzDy7KMvUkqcFw==
+	t=1797300144;
+	b=v5zZTGVjO2nbCGW20/hnOlvnMgKKDPOgYqTrCpvEbMPZRNPOEvXu3R+i6/vmSdMQowig
+	 U2SaPFQfOng6pa8OufTp2p6nDr4kXehny00h33hNz+mR97PPc/8vMJ/OfMxlXfjyG6EuQ
+	 kEWanHoN3FmwhvO8+Y0PSqAWBQ6RnvjwEzNu4dPDNbppaKhEc9OBwVWEA9d1BVaI85pLS
+	 A493N506yTHJQliwIqRVjlzI+S/P6iOj9CR2HsL/oIDC5O76Zr3CshMPNaHkaG4EocTc1
+	 hBst7huVAi3Qq+pPVGv0tmx97MYywE67ojLQR5e1fq2VuADSJpBHanOoTy3QTvymLKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797299969;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=CHX71yssRBz6yg57B0O8CcKECGMpNtZOeZenJ20awiQ=;
-	b=BTRjjgY3DvqzgS5S5gikttNSCqq8sJP0gNMSY7IK7xaeiK6+/P9slrgFZx0YiAkUEOlp
-	 9rVM0mQQJgWwmiJLWBBhisUQ1sUUfXR33gQW1oY1HDYEENbi6TXn+YnQ60KxjycpbKwkH
-	 2S6eFjbol47LJscI4UP76LkWckFixjXK9RV36A/lAJVCJLMiNy8+PwMHkhM7QdnkabAnL
-	 enyXS14Siht5gvMjyhrNQbHat8SBLDcQuKuIQP0K7dyQ9mR4oLEyukf5IEBPBN0Z8myak
-	 jkPMLrc4iCTCIj37N/qBhXkbpHMZWMA/YI2rAEfgQueKvapHU04rC07+hhhOKI1VMYA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797300144;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=fo7y+k6re14kyjkpmOyh/Mgbx2srOMRWCqFrJ2f/4rc=;
+	b=uvURIUIQ9ls3MUs5YIaeyaoqeMlLcMB7LfBUbEyMZCHBzzc3CO+50IBTdYdSUrxSJpw/
+	 e2FhiyJjPwFyLyXDEnjD4h6KFb/otbySnm6+Gv4CvSklGn5RMGXrU4nMCCjAKINJ6dXMv
+	 L7lkiCJ0UddpHFzvzlW8J5NMJARjQARxu+jc6iOr/DIPYWPG0iTy55fSTkw5Z+E7HC8KS
+	 IvAA30eSTld7nyKbI2ryR2AeeNg5elHqnAGOLPm2wIab9Ak4Orjm5zxRyRbTYqwBiu0Fw
+	 K0f8NR1fgZLZgxVxXvpFyxhRYmtU7StGG7hjeTGs1SFUfT2+pqEH+rTs9nXY3NVnYLw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ip0Sa6y3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=a6pmmKIp;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 759A2606A31D;
-	Tue, 15 Dec 2026 01:59:29 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0BA40606A31D;
+	Tue, 15 Dec 2026 02:02:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BA40606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ip0Sa6y3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id CDF5F1F00936;
-	Tue, 15 Dec 2026 01:59:25 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797299969;
-	bh=CHX71yssRBz6yg57B0O8CcKECGMpNtZOeZenJ20awiQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=Ip0Sa6y3HyBO7/mzdq7P1JZsfyyYWVndrdG86MOSNwkboQMui4pN/xbuJ3cGCyUEc
-	 7vSEHA+1WRmtrC+Dq8mkl5kM4xlGJ0uxNIBoBvu2Xcyu7HTnFPTcf5JlhrMdqmwrMK
-	 qwAllEKOfXNP67jDgNNFSs9KDrC8yVC88K0X4TPdvLlR6QNF/Jvnl/rVrp6a8UwnHc
-	 rfIUWvZb2B35ZG58n5hJi2CrssgYSAcqtXwNMFvTY22EDZ7+l20OCk+S/m17jlxjgo
-	 jMb2SvxOJkGwBAYk7c3L2nkQRJEl1qUC1E55mUVlQYeAEjnFB2wvLxsPybRiHFwcBe
-	 CmV6RXHvaKATw==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Dave Hansen <dave.hansen@intel.com>
-Cc: Steven Rostedt <rostedt@goodmis.org>, Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>, Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org, "H. Peter Anvin" <hpa@zytor.com>, Vincent Donnefort <vdonnefort@google.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Catalin Marinas <catalin.marinas@arm.com>, Geert Uytterhoeven <geert@linux-m68k.org>, David Laight <david.laight.linux@gmail.com>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] x86/tracing: Flush persistent ring buffer cache on panic
-Date: Tue, 15 Dec 2026 10:59:24 +0900
-Message-ID: <undine-1797299964249855577-42b163742d6c16fb@undined.local>
-X-Mailer: UndineD 0.1
-In-Reply-To: <056be5fc-30de-485f-8393-7d6ac08afba8@intel.com>
-References: <20261211085052.19721-1-mhiramat@kernel.org> <c9a49398-d00e-4dd9-8b55-03eb6610d65b@intel.com> <undine-1797289769047759810-fbb99a4910802191@undined.local> <056be5fc-30de-485f-8393-7d6ac08afba8@intel.com>
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=a6pmmKIp
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
+	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:From:
+	Sender:Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
+	Content-Transfer-Encoding:Content-ID:Content-Description:Content-Disposition:
+	In-Reply-To:References; bh=fo7y+k6re14kyjkpmOyh/Mgbx2srOMRWCqFrJ2f/4rc=; b=a6
+	pmmKIpI2sakWXhVUQ+yNAN0ddclNEpHEUYvRrejPeic+Htm+m4GOzLV5S2oXWZjUrGg+N/IIxZqjE
+	FNHdwBb+Cd4OJ/Cfn+faEyO3QxQtZH30uGrjjRwdm6/vlyO/ZVEFkgsKZsmxZAhihNTSC4Tnwe0Xr
+	wnb6ZuJzVEZ/X0Q=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xdHrb-005C4M-9Y; Tue, 15 Dec 2026 03:01:59 +0100
+Date: Tue, 15 Dec 2026 03:01:59 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Alice Ryhl <aliceryhl@google.com>
+Cc: Kyle Stanfield <kylesonfon@gmail.com>,
+	FUJITA Tomonori <fujita.tomonori@gmail.com>,
+	"David S . Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Miguel Ojeda <ojeda@kernel.org>, netdev@vger.kernel.org,
+	rust-for-linux@vger.kernel.org, Trevor Gross <tmgross@umich.edu>,
+	Willem de Bruijn <willemb@google.com>,
+	Simon Horman <horms@kernel.org>, Boqun Feng <boqun@kernel.org>,
+	Gary Guo <gary@garyguo.net>,
+	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
+	Benno Lossin <lossin@kernel.org>,
+	Andreas Hindborg <a.hindborg@kernel.org>,
+	Danilo Krummrich <dakr@kernel.org>,
+	Daniel Almeida <daniel.almeida@collabora.com>,
+	Tamir Duberstein <tamird@kernel.org>,
+	Alexandre Courbot <acourbot@nvidia.com>,
+	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next] rust: net: phy: mark trivial C wrappers as
+ inline
+Message-ID: <c9a97ce7-3ac4-4674-9323-258bf17bfbf5@lunn.ch>
+References: <20261213001621.353-1-kylesonfon@gmail.com>
+ <8f21e385-6aef-4177-8020-e69844b992f1@lunn.ch>
+ <CAH5fLgh4KLsRCXBZmgQbfbuJtStThjVDag3fFyi6oLOProrF3w@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,57 +83,67 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
+In-Reply-To: <CAH5fLgh4KLsRCXBZmgQbfbuJtStThjVDag3fFyi6oLOProrF3w@mail.gmail.com>
 
-On Mon, 14 Dec 2026 16:27:21 -0800, Dave Hansen <dave.hansen@intel.com> wrote:
-> On 12/14/26 15:09, Masami Hiramatsu (Google) wrote:
-> ...
-> >> This is missing something. Do you _need_ to flush all the CPUs caches,
-> >> or just the one this handler runs on? Your LLM waxes on about how
-> >> CLFLUSH broadcasts, but then you also do WBINVD which does not broadcast.
-> > 
-> > Yes, as Steve explained, the persistent ring buffer has per-CPU buffers
-> > written by every CPU, so we need dirty lines from all CPUs written back
-> > to DRAM before reboot.
-> > If the wbinvd() is misleading, I can drop that because it is just a
-> > best-effort fallback (and that is not recommend to use this.)
-> Yeah, it's super misleading. It just plain doesn't accomplish your
-> stated goal on an SMP system.
+On Mon, Dec 14, 2026 at 11:54:02PM +0100, Alice Ryhl wrote:
+> On Mon, Dec 14, 2026 at 11:04 PM Andrew Lunn <andrew@lunn.ch> wrote:
+> >
+> > On Sat, Dec 12, 2026 at 04:16:21PM -0800, Kyle Stanfield wrote:
+> > > When building with CONFIG_RUST_PHYLIB_ABSTRACTIONS=y, the following
+> > > trivial C wrapper functions in phy.rs and phy/reg.rs are emitted in
+> > > vmlinux:
+> > >
+> > >   T <kernel::net::phy::Device>::read_paged
+> > >   T <kernel::net::phy::Device>::resolve_aneg_linkmode
+> > >   T <kernel::net::phy::Device>::genphy_soft_reset
+> > >   T <kernel::net::phy::Device>::init_hw
+> > >   T <kernel::net::phy::Device>::start_aneg
+> > >   T <kernel::net::phy::Device>::genphy_resume
+> > >   T <kernel::net::phy::Device>::genphy_suspend
+> > >   T <kernel::net::phy::Device>::genphy_update_link
+> > >   T <kernel::net::phy::Device>::genphy_read_lpa
+> > >   T <kernel::net::phy::Device>::genphy_read_abilities
+> > >   T <kernel::net::phy::Registration as core::ops::drop::Drop>::drop
+> > >   T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::read
+> > >   T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::write
+> > >   T <kernel::net::phy::reg::C22 as kernel::net::phy::reg::Register>::read_status
+> > >   T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::read
+> > >   T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::write
+> > >   T <kernel::net::phy::reg::C45 as kernel::net::phy::reg::Register>::read_status
+> > >
+> > > These methods are simple wrappers around C phylib / mdiobus functions.
+> > > Mark them #[inline] so callers invoke the C function directly.
+> > >
+> > > After this change, none of these symbols are emitted when running
+> > > `nm vmlinux | grep ' _R' | rustfilt | grep 'net::phy'`.
+> > >
+> > > Suggested-by: Alice Ryhl <aliceryhl@google.com>
+> > > Link: https://github.com/Rust-for-Linux/linux/issues/1145
+> > > Signed-off-by: Kyle Stanfield <kylesonfon@gmail.com>
+> >
+> > I don't know much about the Rust compiler, but for a C compiler, it is
+> > considered bad practice to mark functions as inline, since it takes
+> > the choice away from the compiler, and the compiler is generally
+> > better at deciding than a human.
+> >
+> > Could this cause us problems in the future when the Rust compiler gets
+> > better at inlining?
 > 
-> In other words, you _either_ need a WBINVD on ~every CPU or you can
-> CLFLUSH the range. A single WBINVD on a single CPU doesn't make much sense.
-> 
-> Please do fix the changelog to make it clear what the data structure
-> being flushed is and what the goals of this patch are.
+> The reason it matters here is because the symbol's user is in another
+> compilation unit.
 
-OK.
+This is where my missing knowledge of how rust compiles things is
+showing. In C, if it was in a different compilation unit, it cannot be
+inlined. So a global symbol is required and the linker gets involved.
 
-> 
-> BTW, the other way to accomplish this would be to actually _do_ a WBINVD
-> on every CPU while you're shutting it down and completely skip the CLFLUSH.
+From what you are saying, the using compilation unit can see into the
+provider compilation unit, see that the function is inline, and so
+inlines it in the user compilation unit? The linker is not involved.
 
-At this panic handler, IIUC, we can not use IPI. So we just warn it and
-skip if CLFLUSH is not supported. (And need to document it)
+There are a lot more C programmers here than Rust programmers. Is it
+worth adding a better explanation in the commit message, for the C
+programmers like me? It can help avoid questions like i just asked.
 
-> 
-> >> Also, if you *really* end up needing a >2GB clflush, fix the helper.
-> >> Don't hack around its type.
-> >>
-> >> Convince me that a >2GB flush is sane and we'll consider change the helper.
-> > 
-> > Indeed, it depends on user's configuration. I personally don't think making
-> > it bigger than 2GB, but 1) we don't have any limitation of the size, 2) If
-> > a machine has 256GB of memory or more, 2GB amounts to less than 1%. In such
-> > a case, it wouldn't be surprising for a user to want to create a ring
-> > buffer larger than 2GB. Anyway, if we limit this clflush size, we should
-> > limit the persistent ring buffer size <2GB to avoid this contradiction.
-> 
-> Well, I wasn't suggesting limiting the ring buffer size. I was thinking
-> we'd change the types on clflush_cache_range(). What you have now is a hack.
-
-Ah, OK. Then, let's update clflush_cache_range() helper to support >2GB.
-
-Thank you,
-
--- 
-Masami Hiramatsu (Google) <mhiramat@kernel.org>
+	Andrew
