@@ -1,48 +1,48 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354020;
-	b=oM25fnm1VfsG4b3/QPWcuVF0NTv4IsGWdzvuBAW2DUUShclxJnsAGB802CbqiV/dfamd
-	 h9gJEzJDYfXds7s67U55mOK/njwTG4yckA+MYjg6iBSHyLn5C5Zyd1WkMYsYyvUv8+8K9
-	 0cNHnpt8nGkru8oD8nb4crTM/swVH3Ekh78yz+Jrk8X2gQjLtHmaiMy8B2tzyh+BXkh7O
-	 PPOvQmC7FpwocYHLTstekiItZynHfvBEHuOz5buA9CGAqnvUOh2gEvF3W5a0v1NclE5QK
-	 SCSwXdAOprVq/VLs0+5apn+IWT+mE69I1Kf7Ha/GTYN0mibqCSFeLGJFvWjJqatFKMQ==
+	t=1797354023;
+	b=R3tsANAWL0Zw1Xz4nEMumKN+/+MeMMHNem0PDuKkbx91/Ta0/sm1CO8XYD8+84SCNQkZ
+	 zU/2ruVwsQy41/vAIKfYtNh+/hhoD/q4/2Cxu1N4f5hBcvvxvuJRTh5S2dCej3HjvbYIC
+	 MqBfVK1ZlpieQUyEBY+L4WMjGUycPnupjZiqR05SpMrLKiWs9DOZqJyCRB4nicOqcUlcZ
+	 AoQVVeDSC8fsEHY4f7d3H6uXax+jL43lxkfvd2aiOTOAYKGLRPEi2GEi04kubGSrV44lM
+	 u0ckzur3Pomd6MshtFfd3wEVZrJ4SCjvGguLyoSSzKnQGv7YiRjoAWaeBr7EHE79v7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354020;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354023;
 	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
 	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
 	 In-Reply-To:To:Cc;
-	bh=9ja/dbi+AGhwZkLrkAtV4vp6PxkRsih3YtzsNDgR2cM=;
-	b=pdk5RBSNUTI1DVq9YCLF3WZFPIjnv9M0ogYAyuGGMTvrJBiFcbiOGU4oIw5Znw6afT1h
-	 uq6SjeeORmWKUQPlpkBOVNGuEz/3sSK/hTajvIPZ0By8yxBk5E9vQSPeTxXqJRmwpHesQ
-	 nflFQReeY3bvmNltrSlBgzzChC0iJ7+z5qcs6t1trJxDT+kdC1JAFRPXJfa3L6iv3BbCU
-	 lK4mF5oXAnfh503R1RRyHVFd+pMrkFM12F1OzJ7jPRAdumVj9NptEC6QXYl3J3QJWx1sq
-	 7MamWr4anuSCXzb8wN1KD1f5UX8/sa2doXZTf51/edaw9RUY7gfjxsZdGTZlX+hOK3A==
+	bh=Ib7fZ5tVSMpXtuzsT40W1ovzEC+0XQr/MJb9HIPvgGs=;
+	b=dBA8atFfWrjytzAyfbgXHVKu9XlolNzFlXpnIz6a78AV5il3UaUP0OK5HE9jcLZgufpU
+	 0LWDiPe9kVStYNgY9RtunA00gwERlHqUpGR9n++0BE08sQqg0qgnl9N8bv31WT/LYRsUN
+	 waVQQmxFike1KERGPXYf7dczg6CkJisTX2nIktnMHn2MXDcie4jRMPrLSiKUEMJz5pJs4
+	 CUfGaXzWrFaV9gh4CLO6rk2m5ysv9S1liHg4KQzt2hflG2SipUNEckoJcW2Ks9qBpKfu5
+	 VkMiXNx6a2x6kRT4+T8xJglNbSw1/VcElt1PZqmzt4TzJeJOgqD0gcC4mIfNqF1Rs8A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWkoRbr8;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IiGz6vv7;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0EDEA606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:00:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B5A1606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:00:23 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IWkoRbr8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DD2D11F0156B;
-	Tue, 15 Dec 2026 17:00:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IiGz6vv7
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DEC141F00936;
+	Tue, 15 Dec 2026 17:00:22 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797354019;
-	bh=9ja/dbi+AGhwZkLrkAtV4vp6PxkRsih3YtzsNDgR2cM=;
+	s=k20260515; t=1797354022;
+	bh=Ib7fZ5tVSMpXtuzsT40W1ovzEC+0XQr/MJb9HIPvgGs=;
 	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=IWkoRbr8nMFjFBuQ2SYdHdvipVSLLOP2WdgWGhfqzX1lV6IaMT0DiVKSFHgVSU0n5
-	 RU/t8z+AFAx7JQdOnMQq+dtqM58GXT16REmdtJkBv/y5Yb24OvSQ/rndBKQF42AsJW
-	 aQd0Ih4Z42/rsXo/j9r9qGTrpmJcElHpuenMo2+OKASjqdmcRG/fWPQHnGusvQQ+L7
-	 6p0wCcqJ1wwN3x9GWbQ6nmqfAqfmD40dirJlhNEFUqH+6YxfL2sSnziaaLzSvZiyFZ
-	 sVP83gT1eSbHVjWZbPSlAulokdQxPZXMQWLHh7ANzpFQx0dw0+e1NaJLQlTAiH94HR
-	 CTu0uNYMVlyDg==
+	b=IiGz6vv7yqkK8aP9Tsk3friRI3g6ch509Liv6hhNIQx5ly84bpA/hQgSfhELj7QpC
+	 +gk74NSq3CbZ023czQSc58YjEFrwJojDp4tSYSpbsc2p2QeLgRrfuxLOrRRxmYFmBr
+	 n4FhLtMmdwwBAYE3fgIEOVf+0mGtMwwWD8gAYkuJvzCp74PuKRR45QD5Dzmvs3icjJ
+	 iYH+4q71ikfWS4SFz4QcNafn7wFYdAI2lXls5gUY0A626spWkgg74nsta+zlITPUN2
+	 On27d5qfsNxc2qGI9+HK3FeYK6aSNPTu16YNa85tVWWWlVlb/0HBR87GeylxRpxzhH
+	 fGdXyCsg07xWw==
 Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B47392ED01;
-	Tue, 15 Dec 2026 17:00:19 +0000 (UTC)
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3B2C392ED01;
+	Tue, 15 Dec 2026 17:00:22 +0000 (UTC)
 Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -54,43 +54,44 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-Subject: Re: [f2fs-dev] [PATCH 1/2] f2fs: fix swapped arguments in
- __get_secs_required()
+Subject: Re: [f2fs-dev] [PATCH v2] f2fs: fold casefolded names of
+ F2FS_NAME_LEN
+ bytes or more
 From: patchwork-bot+f2fs@kernel.org
 Message-Id: 
- <179735401839.545658.7875161341182944245.git-patchwork-notify@kernel.org>
-Date: Tue, 15 Dec 2026 17:00:18 +0000
-References: <20261215041936.1504826-1-jaegeuk@kernel.org>
-In-Reply-To: <20261215041936.1504826-1-jaegeuk@kernel.org>
-To: Jaegeuk Kim <jaegeuk@kernel.org>
-Cc: linux-kernel@vger.kernel.org, linux-f2fs-devel@lists.sourceforge.net
+ <179735402139.545658.7476726732711275573.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 17:00:21 +0000
+References: <20261117063959.2925223-1-zhanxusheng1024@gmail.com>
+In-Reply-To: <20261117063959.2925223-1-zhanxusheng1024@gmail.com>
+To: Zhan Xusheng <zhanxusheng1024@gmail.com>
+Cc: jaegeuk@kernel.org, chao@kernel.org, zhanxusheng@xiaomi.com,
+ andrealmeid@igalia.com, linux-kernel@vger.kernel.org,
+ linux-f2fs-devel@lists.sourceforge.net, ebiggers@kernel.org,
+ krisman@kernel.org
 
 Hello:
 
-This series was applied to jaegeuk/f2fs.git (dev)
+This patch was applied to jaegeuk/f2fs.git (dev)
 by Jaegeuk Kim <jaegeuk@kernel.org>:
 
-On Tue, 15 Dec 2026 04:19:35 +0000 you wrote:
-> get_additional_blocks_required() takes (sbi, total_node_blocks,
-> total_data_blocks, total_dent_blocks, separate_dent), but
-> __get_secs_required() passed &total_dent_blocks and &total_data_blocks
-> in reverse order.
+On Tue, 17 Nov 2026 14:39:59 +0800 you wrote:
+> From: Zhan Xusheng <zhanxusheng@xiaomi.com>
 > 
-> When active_logs != 4 (including the default active_logs=6),
-> separate_dent is false, so min_free_dent_blocks stays initialized to
-> CAP_BLKS_PER_SEC(sbi) and is subtracted from the caller's
-> total_data_blocks instead of total_dent_blocks, underestimating the
-> required free sections by up to one full section. When active_logs == 4,
-> the remaining space in the dentry and data current segments is applied
-> to the wrong block totals.
+> f2fs_init_casefolded_name() folds into an F2FS_NAME_LEN byte buffer,
+> but utf8_casefold() also writes a terminating NUL, and canonical
+> decomposition can make a name up to three times longer.  A name that
+> folds to F2FS_NAME_LEN bytes or more is therefore not folded, and is
+> hashed and compared as given.  In a casefolded directory, creating
+> 'A' x 255 fails with EINVAL under utf8:strict.  Without strict, after
+> creating 'A' x 255, stat of 'a' x 255 returns ENOENT and creating it
+> adds a second entry, and 'Å' x 127 (254 bytes) cannot be found as
+> 'å' x 127.
 > 
 > [...]
 
 Here is the summary with links:
-  - [f2fs-dev,1/2] f2fs: fix swapped arguments in __get_secs_required()
-    https://git.kernel.org/jaegeuk/f2fs/c/656d5f08484b
-  - [f2fs-dev,2/2] f2fs: flush dirty nodes on FG_GC -ENODATA when free sections are low
-    (no matching commit)
+  - [f2fs-dev,v2] f2fs: fold casefolded names of F2FS_NAME_LEN bytes or more
+    https://git.kernel.org/jaegeuk/f2fs/c/9e089a97ff35
 
 You are awesome, thank you!
 -- 
