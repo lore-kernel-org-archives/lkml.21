@@ -1,101 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797354287;
-	b=uvuK/gPf4tWtWsGY43sA8/fHwNErLzNYFIGgpH09p0HR96D+a8lNEGRkJNGvrtIaUAoe
-	 lbMbUhrgSGgrbJsz/hTXw64cpbGJAL6cPmX4NAYVYwWFsVhe2LNE7rVcfES3/Tg/rSuy9
-	 zNJkclMXmax9mqUHQO0XnhP0Uw98Uj/AO5UseGVDqk48Cpcfjr3I0lA9QQ92u75UqGMDC
-	 BgBSneLHcbD7BggOaL6mwZN1sTwBcIWhGPxwEEbvT7YRgkRNFfmpNjXcB5mVXz+AOZoYa
-	 D7VT87A64+8g5SbZxK9H+RHPV4EelmqZWD4HktIScBeUrC1Y66TCMUOqWywl8z5iLbg==
+	t=1797354456;
+	b=Og9qNfKdoCPMnsRvZtLm0t7U0XVBUnY5RZM4kHYYawjU4KO9FCErr6d5oPhGo7M9pdyn
+	 9BFKjWkKCzcQZ+oJ8zWLMgGPOK4EjqvNzey7rw2fnGxMoIpkLmCAR62900YgUZVSA4wkf
+	 1QaOnw2JyJ3lsXGhY0XP1xx8bZlykxkoh7vpchdKXC6YaN/piTEdAjPzgZ7GbFyxqIkD0
+	 ciVthNZAZijrC6RhFytqtQkEqZL8/YPi+k4uCVnSFEDKchTf4pDMIgE4uUqZN/Ev5KfaR
+	 G8/b21mx1/Uwdff2Ai2pNo4qXC0Mvrn8DSkzfheG+B8hO7DgyGYoTxFLeOJvMdAJX8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797354287;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797354456;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:CC:Subject:In-Reply-To:References:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=xWtgPfaIiobPzUByqDzVWkmqo/JPXMhQV0KB3Kvf8BE=;
-	b=kZx5/WC4JqLnxPCd5YzWX3JsIWlt6fHI1x3deJ0dMgx7/UKpU0fw9uFnoTX17wkBePOY
-	 IVYQ3uXXX8kHwgQwPLOOR7ocVPBx5TX2YPPkk2E5fh2PKOu7effAkZbUcxP4PJ+bY4iEW
-	 ZBskjvsh6BH1I84U/fqEdW5nYOEDYPmvpq0ocmfwV6Sp6xVYHjTSG1tl0r6q9H1R0FhfM
-	 l61fZNPwwbdHVXoOj843z+pbzYUdd44vHYOBEEtoIl4YMy7KANqNPLkDBnp7IRepcgFFs
-	 lPTMLpP/RBUwKpCCdg5i1/ioDxviraFz1k17totzIsZI10cNBnCWjKUZC5w/gCZzjXw==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
+	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=wUn6+g625OpQ1g4jXlmJZqIrn9g1HXHrjfhiMXWW+Q4=;
+	b=qA3cXaimuVYSjEwi4Wb7mFK81OYrSre74Pa8jDNTE5XiNCEDAkUy9/xyM3VSzOC8K9Z0
+	 5tUVZXP96DMBJibUUM9z/E6XQdcx/UxE3IS/Xsx4oKO1GOrO4TLxkaHVsnU3PwfwwCblg
+	 NgxI4UHO0fFW3ADI6JFs9P41SvZbn9mP3ccsVzSO2OKNui0TP23xb7aAMFqUMZsabFUOG
+	 9yITcUZWGL717xJAEnzK2LKPJwDj+DFhbWu07ArZRsYzuMkesL/OULb8RIIFODvLtbIlI
+	 3ZzO1mXCnDj8da8ESNJ1nO1IaCF0FSQnAad3Zz0KhPKmkWJamJnzGt+vzn3s0pSLTfg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=layalina.io;
-	spf=pass smtp.mailfrom=layalina.io;
-	dkim=pass header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b="gZzM/G5S";
-	arc=none smtp.remote-ip=209.85.221.46
-Received: from mail-wr1-f46.google.com (mail-wr1-f46.google.com [209.85.221.46])
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--asemjonovs.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FQ7JeYF1;
+	arc=none smtp.remote-ip=209.85.160.71
+Received: from mail-oa1-f71.google.com (mail-oa1-f71.google.com [209.85.160.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEC9C606A321
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:04:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEC9C606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=layalina.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=layalina.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 83969606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:07:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 83969606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--asemjonovs.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=gZzM/G5S
-Received: by mail-wr1-f46.google.com with SMTP id ffacd0b85a97d-492f0a1b685so870758f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:04:46 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FQ7JeYF1
+Received: by mail-oa1-f71.google.com with SMTP id 586e51a60fabf-47cfa971c9eso1366861fac.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:07:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=layalina-io.20260707.gappssmtp.com; s=20260707; t=1797354285; x=1797959085; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=xWtgPfaIiobPzUByqDzVWkmqo/JPXMhQV0KB3Kvf8BE=;
-        b=gZzM/G5SCIO6/n3VLtF/hSaipS29p652tStwQoXUzXtnHMQwhClDPVVcoTy1iSq9Hz
-         9uKTw6MKa5FEXO7ALcnNsK4wtnOEhuRtwHu/10tS5TXOf3Teq3NYgpCBaDrXDGoEQBHI
-         jV8+OMqJrBoEejKZ/hewTbLx6DvSy1pqGOys97LTRWmzqjowYHF34/7J75ZGdIRU6dqN
-         I4qVY1ULk6lvs/TLRuFs3g62DK5Ck/oPAHAe5j+NDtcMb3CoHz7Xk1iqXIiu1j/U9HUw
-         LHr+9C2LiQk6VkW3NGl/4D68InNr29GR3q05kM+hVEOaT5LHugwpzve3eQjit5RwObzY
-         Uomg==
+        d=google.com; s=20260707; t=1797354455; x=1797959255; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=wUn6+g625OpQ1g4jXlmJZqIrn9g1HXHrjfhiMXWW+Q4=;
+        b=FQ7JeYF1F5R9wFLSBgBACVI6Gmmpe396xWze5BqtMFaiJvgMnm6PhD+p6r5njU+liT
+         D1NyzDRUHHq2G7GQQkyMALo+3KKsi3VQ6NlLc2zQZ3v8CyD4qyj1FEFeuj8ZoDvVM2x3
+         2PEpY6U2aiAJ/v4U6Y2NkhaRlzGRRmegII3xWYO5+ZNW7mIOGLQx8waV+JtxTXoJeA2P
+         b7DwWGW6xlFxqaemlA9dBp6PBMakdYDyjUeosuphpTyFWQS+RGaSXXqsq/Wg+BMna9Ne
+         1A6v/+gxrul5D1c9GL/ssxmnUQYqf3seIPJ9s5WcXsgazVn+Dzn4BYomNeQefVgCmeVf
+         wgcg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797354285; x=1797959085;
-        h=content-transfer-encoding:content-type:mime-version:message-id
-         :references:in-reply-to:subject:cc:to:from:date:x-gm-gg
+        d=1e100.net; s=20260707; t=1797354455; x=1797959255;
+        h=content-type:cc:to:from:subject:message-id:mime-version:date
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=xWtgPfaIiobPzUByqDzVWkmqo/JPXMhQV0KB3Kvf8BE=;
-        b=cSbX3WY7p22V+EdqPI39HABmE2RNTZ02fpfniM2cCRhwz8EStyzBlQ55XHiMXbcAC6
-         GLYFDRbyUVFjkjd6QP+VfGG/0bi/3zt8XGdzuy5diCwqfUb3gBeX3h13G/+llutldng+
-         jDYFobFBI4jiO+SP5OpW+PHg7NzR6jEPdszBhhrx35uFdgsoeidJeC34x6NFD6rR2qgS
-         kNb0A7s+M9GAAruiJ2RcujYiyEyxfuq+xQ6C5D7kaiTa1HRMa6p0nhKSPXOuKIlyU5Ug
-         zfkT9JFSw2mv98wc0W6lFXZYWAcZukePjB2CBDfNu72DPh1nDUVpE76lJ3F1KYv9IcBR
-         i+Ow==
-X-Forwarded-Encrypted: i=1; AL+hErF8NxWxSlRfTT90WMir8oiAezjh6ZEsLyUokTnNYi+lch0ZCEEGzkjTR0lOVMhXMH9lTX+K26PacwXZfws=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFO420e34CC4llhkyZwlg1FGjV48qKcINiLRwDt499fJY/SIqGf
-	QjEgHRoR657zjMg/QM5iYAzvcRYGFdVKATReXfXCfRawksJwPFQ9uv2e1OBOMYY1Y14=
-X-Gm-Gg: AZFdTZf6sVsOEF0BzqY7aTWFrZxHy+gRyuoVggl+TNLbJ/W5fLCmCDDgWhRRFUCvAch
-	qndeYiThptNS/l6EAQ2QjDe0CfawjjCIeOPP+msHWwXUkq8pk+TGd23AgF2ljHb8839EgRM3B5K
-	XmIaqqk/lGO+IyYESSxvsOBUJI+cj+N1lfVIk8XNW6cp3xmO9Gb5hT9I0gMWPy4IHr6dGfIEf0y
-	bWufmfxIYGv3s9yDVZk1RJFGPYdtAWvBoMj0PxEu3pZ43kmhVLDzO1GnTvsIJkZtiInzGgf15Sq
-	GilD3HAC9o9MvQwp8Y6sROAAbP7IVYvKiEw1VwfDSe3FDnKHEB96APsHANnDi5pPlv9PDFYcIyK
-	VGIbMTKPC4dvgB7d8d8Ow20AurcwAiJiB2haeIWA+oCuBliO4yHH5kSntXqCdIQ8RDlGK+fWegz
-	I0FhAA6VwvgrQixf4N6izqAramH/yeZ/hbyc7Wx7NshtUnDuqBsSB6GsFHK9w+HpD/pSSrQkQlp
-	Jl/pIcnWywtU0S66ZZe3i7pqyHKWnkPFg9TLlX4E/NkB6YJcZJW04pYi4CbLIraxc/jAhL1xBB2
-	02oF/QzpyVYi1ZZiqq6JWoze7Oi2AUhW0A17gAhTZT0XifcKQChuR0U7k8P9
-X-Received: by 2002:a05:6000:2789:b0:48f:d7cd:a5af with SMTP id ffacd0b85a97d-4e91d723fe3mr3762199f8f.0.1797354284591;
-        Tue, 15 Dec 2026 09:04:44 -0800 (PST)
-Received: from ehlo.thunderbird.net ([149.40.48.249])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e8f592bsm4516608f8f.25.2026.12.15.09.04.43
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 09:04:44 -0800 (PST)
-Date: Tue, 15 Dec 2026 17:04:39 +0000
-From: Qais Yousef <qyousef@layalina.io>
-To: Vincent Guittot <vincent.guittot@linaro.org>,
- Peter Zijlstra <peterz@infradead.org>
-CC: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com,
- rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
- vschneid@redhat.com, kprateek.nayak@amd.com, linux-kernel@vger.kernel.org,
- lukasz.luba@arm.com, rafael@kernel.org, linux-pm@vger.kernel.org,
- tj@kernel.org, void@manifault.com, arighi@nvidia.com, changwoo@igalia.com,
- sched-ext@lists.linux.dev, christian.loehle@arm.com, pierre.gondois@arm.com,
- sshegde@linux.ibm.com, kayracizmeci@gmail.com, tim.c.chen@linux.intel.com,
- elif.topuz@arm.com, qiliang.yuan@linux.dev
-Subject: =?US-ASCII?Q?Re=3A_=5BPATCH_16/20_v4=5D_sched/eevdf=3A_Tr?=
- =?US-ASCII?Q?y_to_push_misfit_task_on_a_better_CPU?=
-In-Reply-To: <CAKfTPtAMO629GOrWFRoSKoBh41-qW6Bmh3nXaVo=B1Z5Q2Kmpw@mail.gmail.com>
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org> <20261211141119.1442608-17-vincent.guittot@linaro.org> <20261215124419.GA2160990@noisy.programming.kicks-ass.net> <CAKfTPtB9xinMP+0EZEcKVDbt9m7u6Ge+q79Fvpi1pzcjs5OK7w@mail.gmail.com> <20261215135657.GC2160990@noisy.programming.kicks-ass.net> <CAKfTPtAMO629GOrWFRoSKoBh41-qW6Bmh3nXaVo=B1Z5Q2Kmpw@mail.gmail.com>
-Message-ID: <834A744C-981D-4625-8E8F-4F1F2B7B5569@layalina.io>
+        bh=wUn6+g625OpQ1g4jXlmJZqIrn9g1HXHrjfhiMXWW+Q4=;
+        b=snWYxluR0H4FyKj1Y/W8GBvdDFzriWwW/azbgK8TCkb0fdJgG7v0UcQ5OmrMdEiGSw
+         lFBvfjpHSATJZ9tc6uAbO+2k2sf9DEF+pUcZDimPzCUA3bgmjvK1+b2eaWGLDUf5KU5q
+         BprVV2adhQtwXzQxpbkm3gviMzefdIhoOUhgcqOXHdI4O3S6wkYUKMNbu+oJGQNoTSwI
+         qrMUpfk6RhLxGJp1zZMUX5wbpp8Y13Q6/sChq2shLMW7HgwyZpDSEy9D72/mgHr3JmIl
+         v8luBvbYkr9zO/gcZevsbV7f16c1CZaqR5lvehjitZDh2iSLQOBPNWxD1UF+rQUaIlda
+         L04g==
+X-Forwarded-Encrypted: i=1; AL+hErFw76aaqizdf63rKDOcGW3T4h0pc5TcE6/Iqj7U+/iZ3YEVqF9qHFX9g4N/T4oWOaOGI//KGpE2V8feEOk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFzqYFK9TcExq9bKUXHjMk0dRWz1IFR3eYergJA7UfR+nFpqWnd
+	Zv8gKvvE/7Pkrg+ePBhAq4+vw9dP3vCfZKbp7d78MD0WtdmUAzGBU1JkyYHPiHrWPKeT00g59My
+	CBSyCbxbGsGf7cVRAv/JNPg==
+X-Received: from ioid3.prod.google.com ([2002:a05:6602:1843:b0:9c7:5697:9ad7])
+ (user=asemjonovs job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a05:6820:1f13:b0:6dd:c600:ec2e with SMTP id 006d021491bc7-71dbada022emr2194507eaf.19.1797354455216;
+ Tue, 15 Dec 2026 09:07:35 -0800 (PST)
+Date: Tue, 15 Dec 2026 10:07:28 -0700
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,86 +75,53 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: text/plain;
- charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Mime-Version: 1.0
+X-Mailer: git-send-email 2.56.1.987.g2ec0ab4260-goog
+Message-ID: <20261215170731.1515649-1-asemjonovs@google.com>
+Subject: [PATCH 0/3] ACPI: EC / cros_ec_lpc: Drain EC work on S0ix resume
+From: Al Semjonovs <asemjonovs@google.com>
+To: rafael@kernel.org, lenb@kernel.org, bleung@chromium.org, 
+	tzungbi@kernel.org
+Cc: groeck@chromium.org, linux-acpi@vger.kernel.org, 
+	chrome-platform@lists.linux.dev, linux-kernel@vger.kernel.org, 
+	Al Semjonovs <asemjonovs@google.com>
+Content-Type: text/plain; charset="UTF-8"
 
-On December 15, 2026 2:05:27 PM UTC, Vincent Guittot <vincent=2Eguittot@lin=
-aro=2Eorg> wrote:
->On Tue, 15 Dec 2026 at 14:57, Peter Zijlstra <peterz@infradead=2Eorg> wro=
-te:
->>
->> On Tue, Dec 15, 2026 at 02:30:49PM +0100, Vincent Guittot wrote:
->> > On Tue, 15 Dec 2026 at 13:44, Peter Zijlstra <peterz@infradead=2Eorg>=
- wrote:
->> > >
->> > > On Fri, Dec 11, 2026 at 03:11:14PM +0100, Vincent Guittot wrote:
->> > > > When a task is put back in the runnable list, we check if we shou=
-ld try to
->> > > > push it on a better CPU, i=2Ee=2E when fair is preempted by a hig=
-her class or
->> > > > the task is preempted by another fair task=2E
->> > > >
->> > > > Signed-off-by: Vincent Guittot <vincent=2Eguittot@linaro=2Eorg>
->> > > > ---
->> > > >  kernel/sched/fair=2Ec | 17 +++++++++++++++++
->> > > >  1 file changed, 17 insertions(+)
->> > > >
->> > > > diff --git a/kernel/sched/fair=2Ec b/kernel/sched/fair=2Ec
->> > > > index 9599645b8cb5=2E=2E1272226c7c3e 100644
->> > > > --- a/kernel/sched/fair=2Ec
->> > > > +++ b/kernel/sched/fair=2Ec
->> > > > @@ -10180,11 +10180,28 @@ static inline bool check_pushable_short=
-_task(struct rq *rq, struct task_struct *
->> > > >       return false;
->> > > >  }
->> > > >
->> > > > +static inline bool check_pushable_misfit_task(struct rq *rq, str=
-uct task_struct *p)
->> > > > +{
->> > > > +     int cpu =3D cpu_of(rq);
->> > > > +
->> > > > +     if (!sched_asym_cpucap_active())
->> > > > +             return false;
->> > > > +
->> > > > +     if (arch_scale_cpu_capacity(cpu) !=3D p->max_allowed_capaci=
-ty &&
->> > > > +         !task_fits_cpu(p, cpu))
->> > > > +             return true;
->> > > > +
->> > > > +     return false;
->> > > > +}
->> > >
->> > > Ah, this is misfit stuff=2E But doesn't this wholly duplicate the t=
-he
->> > > existing misfit thing?
->> >
->> > It's faster than the current misfit because it doesn't need to wait
->> > for a periodic load balance and it prevents cpu from being set to
->> > overutilized=2E We might even consider that the one in periodic load
->> > balance would be not needed anymore but we are not yet there
->>
->> The only 'problem' is that we're building a new CONFIG_HZ dependency
->> again=2E Because now people who run HZ=3D1000 will get more frequent
->> balancing over those that run HZ=3D100 and we're back at that game=2E
->>
->> That is, I thought we wanted to remove things from the tick=2E We spoke
->> about moving load-balance softirq trigger into a (hr)timer as well=2E
->
->Qais raised this while we were discussing moving arm64 to HZ=3D1000 by de=
-fault=2E
+On x86 ChromeOS platforms, the ChromeOS EC masks LPC_HOST_EVENT_SCI
+during S0ix and only restores it when cros_ec_lpc_complete() sends
+HOST_SLEEP_EVENT_S0IX_RESUME at the end of dpm_complete(). Because
+acpi_s2idle_restore() has already run earlier in the resume path, any
+EC-backed ACPI wake events (such as _Q1D for tablet mode or _Q02 for
+lid open) are dispatched asynchronously to ec_wq, ec_query_wq, and
+kacpi_notify_wq with no subsequent flush before userspace is thawed.
 
-I still have to review Vincent patches, but yes the check is important and=
- I managed to drop the need for overutilized with push lb=2E
+As a result, userspace can read sysfs wakeup_source event counts before
+the corresponding ACPI Notify() handler calls acpi_pm_wakeup_event(),
+causing user-triggered wakes to be misclassified as dark resumes.
 
-I have these patches by the way to decouple from CONFIG_HZ=2E I think I fo=
-und some bugs against hotplug, but if I get feedback it is sensible I can p=
-ost v2 with fixes so that we are forever consistent ;-)
+This series:
+1. Adds and exports acpi_ec_drain_work() in drivers/acpi/ec.c to kick
+   pending EC SCI detection and drain ec_wq/ec_query_wq until
+   events_in_progress + queries_in_progress reaches zero.
+2. Mirrors acpi_s2idle_restore() in cros_ec_lpc_complete() on
+   non-firmware-assisted (!pm_suspend_via_firmware()) resume right after
+   cros_ec_resume_complete() unmasks EC SCIs.
+3. Adds KUnit tests (CONFIG_ACPI_EC_KUNIT_TEST) covering
+   acpi_ec_drain_work() (3/3 passed under x86_64 QEMU).
 
-<https://lore=2Ekernel=2Eorg/all/20260517040740=2E444729-1-qyousef@layalin=
-a=2Eio/>
+Al Semjonovs (3):
+  ACPI: EC: Add acpi_ec_drain_work() helper
+  platform/chrome: cros_ec_lpc: Drain ACPI EC work on S0ix resume
+  ACPI: EC: Add KUnit tests for acpi_ec_drain_work()
 
+ drivers/acpi/Kconfig                  |  10 +++
+ drivers/acpi/ec.c                     |  30 +++++++
+ drivers/acpi/ec_test.c                | 116 ++++++++++++++++++++++++++
+ drivers/platform/chrome/cros_ec_lpc.c |   6 ++
+ include/linux/acpi.h                  |   2 +
+ 5 files changed, 164 insertions(+)
+ create mode 100644 drivers/acpi/ec_test.c
 
---
-Qais Yousef
+-- 
+2.56.1.987.g2ec0ab4260-goog
+
