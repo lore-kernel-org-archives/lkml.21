@@ -1,50 +1,88 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343996;
-	b=IQ8peUQ5A2sTb71y8S8l7//bvx47B9zLg8QLDa81kYhY6b6ZfbqPlLbIRzElkDoVJstD
-	 y6sJf8Qj9ypuMej/4V76/uqfhF048FAfeS2NO89ljJ6fwn3qyUlFr68sTVmDmv0wfqwmf
-	 7xokEpY7Vjgbo7cbiPb719V7LM4Sr4FyFnO9GBPA8IU2M8GHvSVZPpdX60OG3xMO5uNE8
-	 ZAkhPn8b4aNhSXF6b5L/6RgJci4o/VsleF/1kB2S+P4XsW7tMhSYHM55M+z4dvJj6O2CQ
-	 JKiVupEPMtt9EWeYCwJKM7jMrf2WaZMwmIig5TnUE9aMDzj55HA/s9gObk4cyjqzqTQ==
+	t=1797344062;
+	b=1U0ES7JAq9N93D/1QzfG72Y5HcLfrpUhaBUpOdTfkD4hw0G4hbjlTAr5ReP6zxXg0cC0
+	 cc17mTSIwzUlUGhKaENMzXE44p0a8qIHVDgPLwjmwX3RmfBYIfXTIPqqRmn8cdPXcmICO
+	 0832H4fEY352gtiv3T7ML88sKsKisPzs7WaKJAcLPt1L6Ip/F5wBeW1qk86SvA4tlty+1
+	 /FTg1IrU3W5NBm1noHCc7GDBCS/N00KSxOTfC8Olap1MdtuFS+ukuAAtUSRlyw6X06lOp
+	 GtNT4FICCaxEnHkmo/xxLYQurtDg46l6K8EVzwDvkweUva4jWq0sRVBMGGcSRFwgIRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343996;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=HsOcP+ZMskrpRO7YvOknJ7VAHMgDVV6ifXWiorREXLA=;
-	b=rt2VR+Jho4R4YP2RhVGtjzD6mpsmp9f1oh0iNjAHpDu+Mwr3vH1FNMnc2bpxWOCa6lgp
-	 o2tyBpXWv8aGjOkT8QPhVOI46F/zHyLowvsFz+lqRUDbNPpR3Pi0rom0FYceq+mxB5Yop
-	 EIq7BsmP+e42A5lK1lr8vWs4FT38Uxc4WFIXYPRvdVFWLouZsWiiIV6Xx9EPNDTn3a66t
-	 3ZltsoVFiFnF16MiEtqvyih8Y1IdCJp5kme59+kMTPCGXnkIn1VdoWFG07HZHCKxTaZVB
-	 VXMZUwXdTN9T/d7RCYQoVi2oRlVbKGdKgz71HG66P+Brly/lBrQsXrGfXo3kxkxquXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797344062;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=lVfQC3rZYJ9ospTGb8jHo8URjUIutZAiNFk6y6212rQ=;
+	b=zwOX5r+m/TknpyY/mx0JdFd4RTCDgKEFhmKzrrEdcAtbcmrkXYQl18qbDzpjU6RGQ+fg
+	 1ir6iqVWF7yW/2VqfAU8pn6DI9WPcp6ZtaOhdnuTMTr90be9p/dU+cbw6+XF5STf9GU1X
+	 aJM1/c5cS/bMFhVrvkEwXivmeAjtDtisFa33yZli5UDuZVP7h1GjeiNF480Skyjafsdkr
+	 Fx4jlM2yDxYuULgS9wakGjj4qBbQKaejw6B88LpPPgN4CCtL+vzcQadZgYAzHp/g7yl8v
+	 735uVZvMW0tTvEr8MTohjPTyEiw/4Hz97Hrbzu1AxOGrpB3DAnJX1bnzFyDgDCI+Ltw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VacsB31l;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Sio6BKQ2;
+	arc=none smtp.remote-ip=209.85.221.54
+Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 495BE606A327;
-	Tue, 15 Dec 2026 14:13:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 495BE606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1627606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:14:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1627606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=VacsB31l
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version:
-	Content-Type; bh=HsOcP+ZMskrpRO7YvOknJ7VAHMgDVV6ifXWiorREXLA=;
-	b=VacsB31lE9ABooykNfr6eysy4UhIDrMAc6nQmtQ9MBvWJuNl26ZQXBXpowycR0
-	4NbTgp8XagQGIE4uNoGO3N77lVCciG+O5+Z3WBM9PkePG0aXFq+xzVWQ7kypBh21
-	KWpuZZUDadSMr5lNuSLIqjpdv8GuVfxzYbmu27XQF0B10=
-From: Chaosheng Qu <quchaosheng000406@163.com>
-To: Steven Rostedt <rostedt@goodmis.org>, Masami Hiramatsu <mhiramat@kernel.org>
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: [PATCH] tracing: show tracepoint_string() strings from modules in printk_formats
-Date: Tue, 15 Dec 2026 22:12:17 +0800
-Message-ID: <1797343937.113119.213280381830014@163.com>
+	dkim=pass (2048-bit key) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=Sio6BKQ2
+Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4a7b8abe209so691002f8f.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:14:21 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797344060; x=1797948860; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=lVfQC3rZYJ9ospTGb8jHo8URjUIutZAiNFk6y6212rQ=;
+        b=Sio6BKQ2hP1W3kgnmOevaihbwdVtHN6x3NuLgcvkrL13Y842C/yGhZITIKxkO0wuWR
+         qKc8xoudB2Ig587Ap3iqXK+cr5BmVRm/+D/nGK18IsmRnR06dVzM4Seuw4o3Y7Yre5rh
+         k2vLkZb5xWnYJxkgnxgJVb7nqHHCQt3/RV8B6w8n48paR7ZIgif4Pmmk6lj/e28xzsjE
+         jZg8oIW1Tf1sGxqqQMxNYnBdpp5JkcAAVpKeaL3SskG7/64F8wePJ+pl/fbpoBoeVl8X
+         ffgMRpGAqYl7h+b/rqHZ1dK+uGB/nSWzp13CzlkZgJ0wMBBm6bjeghPhHwP5evZoAwhD
+         k0Bw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797344060; x=1797948860;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lVfQC3rZYJ9ospTGb8jHo8URjUIutZAiNFk6y6212rQ=;
+        b=fTBLtRU9UaFJpD7OZaV8MK5e4O/LlpZxbNgjkpCp14xeDnPuWtBgGg+baRSSFRdxZQ
+         9gqSQXrGjFQXDUI2goP9pW05HW9kIz5xZBH7BqVUv58wPFGuhI2M3w6AIe9nWjSDZap7
+         AnJRaKORXih0RTx/ytSy166IxKtmZDh8XbTqBEVSyzZ5nT71btBnI8Alirf7Dxre3aEY
+         AKIj9NWxb4ilSRejxEk1LJInxusEETLvBFEqErkDV02gAOhQFhMQQu7hcX4Sx1+yLxEk
+         ZJwE9bT5AyeFvwNGdbFfYtyLB/feDM0rtxQd208rFSMwkmDoPaKSB7W/+JjcCJd4NpZe
+         CM7A==
+X-Forwarded-Encrypted: i=1; AL+hErE3fAXzAMu48grqn4SqanerICpt75Kh3QnDpXSge+kjVQu5bpELnOizVsfPg6Qc8QRfYTErenn46q8eCiQ=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHhXfkvD0zBmgdNyYCkDDln9BjMjUu+KSDyQhahY0ww6vegBVmY
+	Svx9hUz5QFeVjvsPZi1h7Jmj9jOC8MHNX5SCD21lx4NPHaBuCVD3lcIPBj1i/7pltnI=
+X-Gm-Gg: AZFdTZe+JFGzz8OUK1lm3dffj+7jEPYGT2vY0z4SB6jqt/mUa05coEnqlRO5XDpVDoP
+	rAaMhcYfJ68Fp7mtnPk+C7mlG6hpvz15Qf6+JTDIRAcR9ALHvhIeM7ZiAUcgCoprVYp4Cq2a12F
+	r/WTVze3Cv7drg5d6k0X/SnBjwPbxLS/YRk7wezTrqc4UAiqbSgJWOf+CPfaV4s8UiJbAyxm89c
+	JRN/OS9+pzi4kecz8ARmypYJ2m8s064mrt5mvV1Hp/4HzqCbjnMvJJk9q8pWqyNg4peVZxG1Cst
+	2LQeRPoFr1oxt2rr6NpwMGEMDA1vC3sbOqDbWSVQcE2AybknBRwW/scjeh9Ft/S9nrdUh776w7M
+	MSf+5oIM/RSHFY3989kChmX3MhGRHY+7sn9mvyMKl00K6rs7riPgX084Vf3jABdWgjF7H6kZ07Y
+	by3jhN8ptGomZ4HdorOH45jBDlIVP/QugAoun2Cd7e6Yg63P4EO6t5aFc1QvlvUUp0rMCz6qbDw
+	9etWMTjTIsobg8mX3RvOTqhHGN1oVB+Zm3rqXnCkNm0drwNGWRNgyPofGNWTP8N8dkZy6aeOl5E
+	c7v0PZqkk/d/HUsoXFQB2va3Usiqe7JyeA==
+X-Received: by 2002:a05:6000:2c02:b0:48e:3767:d885 with SMTP id ffacd0b85a97d-4e925403574mr3817195f8f.53.1797344059929;
+        Tue, 15 Dec 2026 06:14:19 -0800 (PST)
+Received: from [192.168.1.3] ([37.18.141.193])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95e429b07sm3906702f8f.19.2026.12.15.06.14.19
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 06:14:19 -0800 (PST)
+Message-ID: <de990a59-1e0d-4540-926a-4b96b87fcb05@linaro.org>
+Date: Tue, 15 Dec 2026 14:14:18 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,165 +92,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PygvCgC3EGPZSiFrioIQMA--.61110S3
-X-Coremail-Antispam: 1Uf129KBjvJXoWxXF4ruryDXrW5Zr1xZrW7CFg_yoWrKFWkpF
-	13Ar9xtrs8JF4IgFWFg34qkrW3GrZ5CryUtFZ09r1fZwn0qryqg3W7t398ZryrC34UWrya
-	kF1F9rnrGr48Z3DanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07joApnUUUUU=
-X-CM-SenderInfo: xtxfxtprvkv0bjqqikiqw6il2tof0z/xtbC4xvrYWshStvNGwAA3-
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/3] coresight: tmc: Add Embedded Trace Streamer (ETS)
+ support
+To: Eric Chan <ericchancf@google.com>,
+ Suzuki K Poulose <suzuki.poulose@arm.com>
+Cc: Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Mathieu Poirier <mathieu.poirier@linaro.org>, coresight@lists.linaro.org,
+ linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Mike Leach <mike.leach@arm.com>,
+ Leo Yan <leo.yan@arm.com>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>
+References: <20261215132233.3017967-1-ericchancf@google.com>
+Content-Language: en-US
+From: James Clark <james.clark@linaro.org>
+In-Reply-To: <20261215132233.3017967-1-ericchancf@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-tracepoint_string() stores the string pointer in the __tracepoint_str
-section so that userspace can map the pointer in a trace event back to
-the text.  For built-in code the section is walked when printk_formats
-is generated, but a module's __tracepoint_str section is never recorded:
-its tracepoint strings are missing from printk_formats, and
-trace_is_tracepoint_string() does not recognise them either.
 
-Record the module section in struct module and handle it the same way as
-__trace_printk_fmt: copy the strings when the module is loaded so they
-stay valid, add them to the format list and mark them as tracepoint
-strings.
 
-Link: https://bugzilla.kernel.org/show_bug.cgi?id=217196
-Signed-off-by: Chaosheng Qu <quchaosheng000406@163.com>
----
- include/linux/module.h      |  2 ++
- kernel/module/main.c        |  3 ++
- kernel/trace/trace_printk.c | 61 ++++++++++++++++++++++++++++++++++++-
- 3 files changed, 65 insertions(+), 1 deletion(-)
+On 15/12/2026 13:22, Eric Chan wrote:
+> This series adds support for the Embedded Trace Streamer (ETS)
+> configuration of the Arm CoreSight Trace Memory Controller (TMC,
+> DEVID[7:6] = 0b11).
+> 
+> Unlike ETB, ETF, and ETR, ETS has no internal SRAM or system memory
+> buffer; it formats incoming ATB trace data and streams it directly to an
+> external output port (such as a USB trace bridge).
+> 
+> - Patch 1 documents the ETS configuration in the existing
+>    arm,coresight-tmc DT binding (no schema change).
+> - Patch 2 extracts the common TMC sink enable sequence (TMC_FFCR,
+>    TMC_TRG, tmc_enable_hw()) into tmc_enable_hw_sink() in
+>    coresight-tmc-core.c.
+> - Patch 3 adds ETS sink support in coresight-tmc (sysfs mode, no
+>    miscdev, omitting buffer_size) using tmc_enable_hw_sink().
+> 
+> Changes in v2 (thanks to James Clark for the review):
+> - Extract the common TMC_FFCR / TMC_TRG / tmc_enable_hw() sequence from
+>    ETB, ETR, and ETS into tmc_enable_hw_sink() in coresight-tmc-core.c
+>    (new Patch 2/3).
+> - Use guard()/scoped_guard(raw_spinlock_irqsave) in
+>    tmc_enable_ets_sink_sysfs() and tmc_disable_ets_sink() to avoid goto
+>    and manual unlocks.
+> - Fold buffer size and max_burst_size initialization into the existing
+>    switch (drvdata->config_type) in __tmc_probe(), and generalize the
+>    buffer_size ABI doc description from TMC-ETR to TMC.
+> - Keep tmc_shutdown() matching the existing ETR pattern as discussed on v1.
+> 
+> v1: https://lore.kernel.org/all/20261211191316.1122535-1-ericchancf@google.com/
+> 
+> Eric Chan (3):
+>    dt-bindings: arm: coresight-tmc: Document ETS configuration
+>    coresight: tmc: Extract common sink enable helper
+>    coresight: tmc: Add support for Embedded Trace Streamer (ETS)
+> 
+>   .../testing/sysfs-bus-coresight-devices-tmc   |   3 +-
+>   .../bindings/arm/arm,coresight-tmc.yaml       |   5 +-
+>   drivers/hwtracing/coresight/Makefile          |   2 +-
+>   .../hwtracing/coresight/coresight-tmc-core.c  |  55 ++++++-
+>   .../hwtracing/coresight/coresight-tmc-etf.c   |  10 +-
+>   .../hwtracing/coresight/coresight-tmc-etr.c   |  11 +-
+>   .../hwtracing/coresight/coresight-tmc-ets.c   | 141 ++++++++++++++++++
+>   drivers/hwtracing/coresight/coresight-tmc.h   |   6 +
+>   8 files changed, 205 insertions(+), 28 deletions(-)
+>   create mode 100644 drivers/hwtracing/coresight/coresight-tmc-ets.c
+> 
 
-diff --git a/include/linux/module.h b/include/linux/module.h
-index 96cc98568eea..18a1c186e7a5 100644
---- a/include/linux/module.h
-+++ b/include/linux/module.h
-@@ -510,6 +510,8 @@ struct module {
- #ifdef CONFIG_TRACING
- 	unsigned int num_trace_bprintk_fmt;
- 	const char **trace_bprintk_fmt_start;
-+	unsigned int num_tracepoint_str;
-+	const char **tracepoint_str_start;
- #endif
- #ifdef CONFIG_EVENT_TRACING
- 	struct trace_event_call **trace_events;
-diff --git a/kernel/module/main.c b/kernel/module/main.c
-index c1b34dc1e89a..481b719c2c82 100644
---- a/kernel/module/main.c
-+++ b/kernel/module/main.c
-@@ -2740,6 +2740,9 @@ static int find_module_sections(struct module *mod, struct load_info *info)
- 	mod->trace_bprintk_fmt_start = section_objs(info, "__trace_printk_fmt",
- 					 sizeof(*mod->trace_bprintk_fmt_start),
- 					 &mod->num_trace_bprintk_fmt);
-+	mod->tracepoint_str_start = section_objs(info, "__tracepoint_str",
-+					 sizeof(*mod->tracepoint_str_start),
-+					 &mod->num_tracepoint_str);
- #endif
- #ifdef CONFIG_DYNAMIC_FTRACE
- 	/* sechdrs[0].sh_size is always zero */
-diff --git a/kernel/trace/trace_printk.c b/kernel/trace/trace_printk.c
-index 98171a2398e4..76fb7d0bdf00 100644
---- a/kernel/trace/trace_printk.c
-+++ b/kernel/trace/trace_printk.c
-@@ -33,6 +33,7 @@ static DEFINE_MUTEX(btrace_mutex);
- struct trace_bprintk_fmt {
- 	struct list_head list;
- 	const char *fmt;
-+	bool tracepoint_str;
- };
- 
- static inline struct trace_bprintk_fmt *lookup_format(const char *fmt)
-@@ -73,8 +74,9 @@ void hold_module_trace_bprintk_format(const char **start, const char **end)
- 		if (tb_fmt) {
- 			fmt = kstrdup(*iter, GFP_KERNEL);
- 			if (fmt) {
--				list_add_tail(&tb_fmt->list, &trace_bprintk_fmt_list);
- 				tb_fmt->fmt = fmt;
-+				tb_fmt->tracepoint_str = false;
-+				list_add_tail(&tb_fmt->list, &trace_bprintk_fmt_list);
- 			} else
- 				kfree(tb_fmt);
- 		}
-@@ -84,6 +86,39 @@ void hold_module_trace_bprintk_format(const char **start, const char **end)
- 	mutex_unlock(&btrace_mutex);
- }
- 
-+static void hold_module_tracepoint_str(const char **start, const char **end)
-+{
-+	const char **iter;
-+	char *str;
-+
-+	mutex_lock(&btrace_mutex);
-+	for (iter = start; iter < end; iter++) {
-+		struct trace_bprintk_fmt *tb_fmt = lookup_format(*iter);
-+
-+		if (tb_fmt) {
-+			if (!IS_ERR(tb_fmt)) {
-+				tb_fmt->tracepoint_str = true;
-+				*iter = tb_fmt->fmt;
-+			}
-+			continue;
-+		}
-+
-+		str = NULL;
-+		tb_fmt = kmalloc_obj(*tb_fmt);
-+		if (tb_fmt) {
-+			str = kstrdup(*iter, GFP_KERNEL);
-+			if (str) {
-+				tb_fmt->fmt = str;
-+				tb_fmt->tracepoint_str = true;
-+				list_add_tail(&tb_fmt->list, &trace_bprintk_fmt_list);
-+			} else
-+				kfree(tb_fmt);
-+		}
-+		*iter = str;
-+	}
-+	mutex_unlock(&btrace_mutex);
-+}
-+
- static int module_trace_bprintk_format_notify(struct notifier_block *self,
- 		unsigned long val, void *data)
- {
-@@ -95,6 +130,13 @@ static int module_trace_bprintk_format_notify(struct notifier_block *self,
- 		if (val == MODULE_STATE_COMING)
- 			hold_module_trace_bprintk_format(start, end);
- 	}
-+	if (mod->num_tracepoint_str) {
-+		const char **start = mod->tracepoint_str_start;
-+		const char **end = start + mod->num_tracepoint_str;
-+
-+		if (val == MODULE_STATE_COMING)
-+			hold_module_tracepoint_str(start, end);
-+	}
- 	return NOTIFY_OK;
- }
- 
-@@ -259,7 +301,24 @@ bool trace_is_tracepoint_string(const char *str)
- 		if (str == *ptr)
- 			return true;
- 	}
-+#ifdef CONFIG_MODULES
-+	{
-+		struct trace_bprintk_fmt *p;
-+		bool found = false;
-+
-+		mutex_lock(&btrace_mutex);
-+		list_for_each_entry(p, &trace_bprintk_fmt_list, list) {
-+			if (p->tracepoint_str && str == p->fmt) {
-+				found = true;
-+				break;
-+			}
-+		}
-+		mutex_unlock(&btrace_mutex);
-+		return found;
-+	}
-+#else
- 	return false;
-+#endif
- }
- 
- static const char **find_next(void *v, loff_t *pos)
--- 
-2.43.0
-
+Reviewed-by: James Clark <james.clark@linaro.org>
 
