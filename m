@@ -1,59 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=45.254.49.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350406;
-	b=H4jE/UgrSJKjhgjXJyD5Ed1noaXdFglahhN2kNHunXIoV0pSSYJbZdrAc0QtDgk3OWKc
-	 rVKqtLlOvPXO8pcAulWo5z5PpruntzpkZnIfAfgHooQh9Mxp9hzW4YJSR8tez6naQaX2I
-	 yOfzEJOP+996dnA6dna+Pg4VOlgPoHwHaeOkW8tImGQFwD1VJsdOtxGW0i5oY6dn/YaIg
-	 erBTCpHrm7WJm26Vy49Glpnn3Zl9y3YOn0Hqej5XT/69/W/fC54B4/aN3Y1isHU6vcKk3
-	 eyXIlRz0cjPXksF2YnwWX6umaYthbBIc9OIAPInT8LYgiM5H5nJkT58Eko3hkyLiWZA==
+	t=1797350404;
+	b=l45QMp4SFWt7n3SujbgqKmq82N9qlD//3pEPd/BQYTitgEMAqTq4d3kUoiX+2NA4fkxh
+	 uff3iAGTLw4+JdAoi62xla8+Y5xayuL7kI38SDTGS4xJZp3tiv2E0bMPDtu0aFEF806eH
+	 +aZtVeTAf3uo7tu4LRJiwC6/z5W/xbr2dY7dNDFmxWPfmqiYPw/dpd4L5WHZpT27YyOHE
+	 dfRujrV0kWkH1XFgiTlT+tUCm+RsDrEj23DH/+88C87PrYJOcObPA0o7KF1+83e2A7opf
+	 RsP31WiiyWbLNMEHxeFxjkWoMy8vUqDO+atk+z6vr2R/rG+HZz8azqAaDFPUE+nvnCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350406;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350404;
 	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=pyJb0AkZvS+7+PGagfsGocwBfONiU6rGC4dKpAtQiuo=;
-	b=kB8W4YcBEZtUiSZvGh9ivEPeV7SGPUTzYVWXH2RBA3cmGoYD6AzQCOBN5WOXM84P92XY
-	 t9JI+ImQ6GT6ySEpPyaPgc9EIUjfSnnQzi5qaEQgT+XnrkDcPicI5Fpl/jUIh8gcmBSj6
-	 8O4gppj+KPDsxxBS97cMlOpf1Ub5VA49mdkXak1i/pBLBdUnCs7KP/6GHW8cDcm+BQlcm
-	 TZ5Plt4XAlnbGLsmX45iftAc2trG4FHSQC4/qyPcno4dosYTX0lDGLCujVocJo0SGJvkf
-	 bI0uAXZbcc9w+ULGvQflTgf7WcpyfP/AnOapjRUpZZLAMyX+MByaifIP+6MA5TQp+Zg==
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=YbeKqSvfmqiVvscZGKmMerJNetd+z8ptBPwUnWP2yNA=;
+	b=LsTNPU8Rq5OL0YP/qql9Uwbl/57xx2BjEkVFpu7Rfw0H51iZzojaP7EuAPnEkCymUBsz
+	 +XpVA+GpJ0K1urT2urUgSMDG2mGIdCXOeU/A+ha8rsbWf8fLLzAIghF+gWDvD29nwO+w9
+	 ELk2wLV1gP08z4GfITdDHh9vfUdnA+KPVTtwaai4AcTiFWTpYFIIjqs4eg0uCxMgLY7zp
+	 HO1EG71vaxkAYzPly5hHOm7/S6ko17H7xpV5Wt8vFsYDjZWINSikGpcxQxAxplxduWxo/
+	 Hus5ObPZ47EcI9bsS0VYEHUkR5zM+K/7XRVos81SJ0jivYWgNnMLlN1qj9RiMgv7yfQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=mail2.sysu.edu.cn;
 	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
-	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=eex1Ta2e;
+	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=nAMB9FZ3;
 	arc=none smtp.remote-ip=45.254.49.198
 Received: from mail-m49198.qiye.163.com (mail-m49198.qiye.163.com [45.254.49.198])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5C28A606A327;
-	Tue, 15 Dec 2026 16:00:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5C28A606A327
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C08DA606A33D;
+	Tue, 15 Dec 2026 16:00:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C08DA606A33D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=eex1Ta2e
+	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=nAMB9FZ3
 Received: from localhost.localdomain (unknown [58.250.109.66])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71076ef6d;
-	Tue, 15 Dec 2026 23:59:55 +0800 (GMT+08:00)
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71076e87c;
+	Tue, 15 Dec 2026 23:59:52 +0800 (GMT+08:00)
 From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
-To: Minghsiu Tsai <minghsiu.tsai@mediatek.com>,
-	Houlong Wei <houlong.wei@mediatek.com>,
-	Andrew-CT Chen <andrew-ct.chen@mediatek.com>,
-	Tiffany Lin <tiffany.lin@mediatek.com>,
-	Yunfei Dong <yunfei.dong@mediatek.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: Matthias Brugger <matthias.bgg@gmail.com>,
-	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
-	linux-media@vger.kernel.org,
-	linux-mediatek@lists.infradead.org,
-	linux-arm-kernel@lists.infradead.org,
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: ath12k@lists.infradead.org,
+	linux-wireless@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	Juntao Hu <hujt25@mail2.sysu.edu.cn>
-Subject: [PATCH] media: mediatek: vpu: validate IPI id and length in vpu_ipi_handler()
-Date: Tue, 15 Dec 2026 23:59:55 +0800
-Message-ID: <20261215155955.95845-1-hujt25@mail2.sysu.edu.cn>
+Subject: [PATCH 3/4] wifi: ath12k: validate skb length before parsing extended reg rules
+Date: Tue, 15 Dec 2026 23:59:49 +0800
+Message-ID: <20261215155950.95803-4-hujt25@mail2.sysu.edu.cn>
 X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261215155950.95803-1-hujt25@mail2.sysu.edu.cn>
+References: <20261215155950.95803-1-hujt25@mail2.sysu.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,69 +58,59 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa27a6e8d8603a1kunmb34798781f28f3
+X-HM-Tid: 0aa27a6e846503a1kunm27c7045d1f28ec
 X-HM-MType: 10
 X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlDT0xJVkNJT0IYGEodHUJCT1YeHw
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVlCThpCVkhCQhhCGklCSB9PHlYeHw
 	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJTktVSktCVU1NWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
 	NMVUpLS1VLWQY+
 DKIM-Signature: a=rsa-sha256;
-	b=eex1Ta2eJYbg/FlKXhk6jzIjd22QkI+eQYHHgmAU98ZLWpqoX0lhHL7BJ/diixOajzYC3mo72Gt/2bpvRM17pa0ri+6rTLGGGQrMoP5povtjn4vYJb5of+23sN1dOeSPbR+AxMeCGZUAA+rtpu7HLqj7fdBlCjVDdD3ApI14GIo=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
-	bh=pyJb0AkZvS+7+PGagfsGocwBfONiU6rGC4dKpAtQiuo=;
+	b=nAMB9FZ31tmsRW+A+ztPtCiBg7pq/ig//E+Xp63TrxSrZBY1G8O1P1cTVDkJEI6zeOr4+/lORBP7V7ILFTUqEsG+43PFF+M9X2miFXJEIR3rGcFrTah5Fse5DeuhYdJhAvXCyDlJyuOh7aNvyKd2H0IKf5lsWDHjxemVHXb+Nrg=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
+	bh=YbeKqSvfmqiVvscZGKmMerJNetd+z8ptBPwUnWP2yNA=;
 	h=date:mime-version:subject:message-id:from;
 
-In vpu_ipi_handler(), rcv_obj->id is read from VPU DTCM into a signed
-s32 variable and checked only against the upper bound (id < IPI_VPU_MAX).
-If the VPU firmware writes a value with bit 31 set (negative as s32),
-the check passes and ipi_desc[id].handler is indexed out of bounds
-before the start of the array, causing an out-of-bounds read and
-potentially an indirect function call through out-of-bounds memory.
+In ath12k_pull_reg_chan_list_ext_update_ev(), the driver validates each
+per-band regulatory rule count against MAX_REG_RULES or
+MAX_6GHZ_REG_RULES and sums them into total_reg_rules, but never checks
+that the received skb actually contains total_reg_rules entries of
+struct ath12k_wmi_reg_rule_ext_params after ev.
 
-Additionally, readl(&rcv_obj->len) is passed directly to the registered
-IPI handler without verifying that it fits within the local
-SHARE_BUF_SIZE buffer.
+A truncated or malformed firmware event reporting more rules than the
+skb payload holds causes create_ext_reg_rules_from_wmi() and
+ath12k_wmi_ignore_num_extra_rules() to perform slab out-of-bounds reads
+past the end of the skb buffer.
 
-Use u32 for id and reject messages whose length exceeds sizeof(data).
+Validate that ext_wmi_reg_rule lies within the skb and that the
+remaining skb bytes cover total_reg_rules * sizeof(*ext_wmi_reg_rule)
+before parsing the rules.
 
-Fixes: 3003a180ef6b ("[media] VPU: mediatek: support Mediatek VPU")
+Fixes: d889913205cf ("wifi: ath12k: driver for Qualcomm Wi-Fi 7 devices")
 Cc: stable@vger.kernel.org
 Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
 ---
- drivers/media/platform/mediatek/vpu/mtk_vpu.c | 13 +++++++++----
- 1 file changed, 9 insertions(+), 4 deletions(-)
+ drivers/net/wireless/ath/ath12k/wmi.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
 
-diff --git a/drivers/media/platform/mediatek/vpu/mtk_vpu.c b/drivers/media/platform/mediatek/vpu/mtk_vpu.c
-index 5db903c28..447236b30 100644
---- a/drivers/media/platform/mediatek/vpu/mtk_vpu.c
-+++ b/drivers/media/platform/mediatek/vpu/mtk_vpu.c
-@@ -745,18 +745,23 @@ static void vpu_ipi_handler(struct mtk_vpu *vpu)
- 	struct share_obj __iomem *rcv_obj = vpu->recv_buf;
- 	struct vpu_ipi_desc *ipi_desc = vpu->ipi_desc;
- 	unsigned char data[SHARE_BUF_SIZE];
--	s32 id = readl(&rcv_obj->id);
-+	u32 id = readl(&rcv_obj->id);
-+	u32 len = readl(&rcv_obj->len);
-+
-+	if (len > sizeof(data)) {
-+		dev_err(vpu->dev, "ipi message too long: %u\n", len);
-+		return;
+diff --git a/drivers/net/wireless/ath/ath12k/wmi.c b/drivers/net/wireless/ath/ath12k/wmi.c
+index 80f8c8d71..1f09e6762 100644
+--- a/drivers/net/wireless/ath/ath12k/wmi.c
++++ b/drivers/net/wireless/ath/ath12k/wmi.c
+@@ -6168,6 +6168,15 @@ static int ath12k_pull_reg_chan_list_ext_update_ev(struct ath12k_base *ab,
+ 			+ sizeof(*ev)
+ 			+ sizeof(struct wmi_tlv));
+ 
++	if ((u8 *)ext_wmi_reg_rule < skb->data ||
++	    (u8 *)ext_wmi_reg_rule > skb_tail_pointer(skb) ||
++	    size_mul(total_reg_rules, sizeof(*ext_wmi_reg_rule)) >
++	    (size_t)(skb_tail_pointer(skb) - (u8 *)ext_wmi_reg_rule)) {
++		ath12k_warn(ab, "Insufficient skb length for %u reg rules\n",
++			    total_reg_rules);
++		return -EINVAL;
 +	}
- 
- 	memcpy_fromio(data, rcv_obj->share_buf, sizeof(data));
- 	if (id < IPI_VPU_MAX && ipi_desc[id].handler) {
--		ipi_desc[id].handler(data, readl(&rcv_obj->len),
--				     ipi_desc[id].priv);
-+		ipi_desc[id].handler(data, len, ipi_desc[id].priv);
- 		if (id > IPI_VPU_INIT) {
- 			vpu->ipi_id_ack[id] = true;
- 			wake_up(&vpu->ack_wq);
- 		}
- 	} else {
--		dev_err(vpu->dev, "No such ipi id = %d\n", id);
-+		dev_err(vpu->dev, "No such ipi id = %u\n", id);
- 	}
- }
- 
++
+ 	if (num_2g_reg_rules) {
+ 		reg_info->reg_rules_2g_ptr =
+ 			create_ext_reg_rules_from_wmi(num_2g_reg_rules,
 -- 
 2.34.1
 
