@@ -1,108 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.45
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347169;
-	b=y8Pu5gEwM7O3XN/BovB9NuT0O/Kg12icbsOGFjbd/vRP1whra7dCMSvjfgoaFhTuHSc6
-	 9DsekxCU+TAjwZk7fDRi3WoCE0RSiUEAtdNfWEJvBfypAFrKQCtdSD5URRK7Hc8YECKtk
-	 8nhchpsVzJgxf7JEUemb6SyenwIml12uKLPdZ6mxWLF8QZdcjWys+Yw1ABZkqHtOlrt/E
-	 ezdziaMxO1eKWFHvD4Xg3q2UWvx90k5G7pzsuCsDvXStrKD9RXnCMuzG5eLz+OPKRjpTW
-	 mEppYecI1CnC/26GkmRaDA9bpVGPjOpHY2GtPJd+Lu8LQ0d3JT+nht8UGflUlrNzPMg==
+	t=1797347187;
+	b=tLxMdxZVDw0SicmZpUj979ADBdAvzPhm5QlHs9x9pKzyhNpssd60L2lun5cwpSuWzZbl
+	 LsxdtbMVkOjWxtejegPzdVr6LGMMoZoJYYpw21It6ne21fp+N78xb4Y83vXKlDHpd4k3b
+	 5niJiNTuvKc+zFW7S48hjRD20qAoKCNjm4Um12ckut4+GeXQi2c3nJqQQ0kEpjZTIQavg
+	 Y3+fYHxl0lA91iZKV58FESlPx/rUnOpRMGhNjV/JWiYAWmsvfgtmHJlF2dwFNicSzs21K
+	 jntm5wkNA/UoRGhbMtHau7SfrIIhnuQz+S5xUVX2fL6knu1hCVQotxxQSZ3ZIj8FBSg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347169;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=HilVXUBURp6YSVusyjBYwVESfwJRE+AO+2kG2LTHzG8=;
-	b=xs9RE7WMZRmCSWQniCrjJ/MuZ8pkI/sMUmzwLe6ZUlS5AlpoaFfVPm4Ipb/Uc6K4qOaX
-	 N3MztNj+B8P8FFjTX0FzUj8jAocPvEbBmd82tG5GvQqTkWtWaq4wA0OvLZsa1bpOwwvbk
-	 A5/goqEPlDNouZTpd2CZl91kDNHx9pyR2+MBYsub/DAfxjY4edJCAHCTq8+eRjDZl+/Jm
-	 sdFfk2tZpFq3Ldb9EQ29svzc7+pAhFBtOZ18NYG7UDkKuWXFLntSBUB9oGq3E8JY38QtV
-	 6OegMy/wkkiyewFufPnhUpv5AZ/Nt7wvw7B2FhIiViBMx3crQnNki0+7tkNoaYtiNVQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347187;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
+	bh=5rkump45D9n+/AxP1tL44UumdXwDbTPKs3uONXP8Nuc=;
+	b=SWgxnlUS/OsYqxNj6lAAf/UD/9tKNo9e7s64R5o0iBStm9VfesAY3PYvItlAqxOZa/Fy
+	 Ogt25GS6cUrqpTec+N1ExZE5mgXBUVrDPQjrBcD3/9OJ2HolHk9baVHCEpcCRZ2z3VM5K
+	 NhQBPF6HN/gS+b1UU1XbyFlELzIRFZMgEtFT5G7HS1p/5sHGGZ5n1ImDXSn0LGXAiTghD
+	 Bf8lsFmh8SdeLxnDKRtBY+KCjMa1kNKJOjAs8dfCCmn1Tfu7JLkoKQAJdA9UdApOauhMl
+	 4XO0INN0PmyX2+gLBjl7l3N+hsUXXI48FJ8pipi6C3uAMX/bA2jSIUSQ5+S0FK4Yw1A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CJbYv6Zo;
-	arc=none smtp.remote-ip=209.85.128.45
-Received: from mail-wm1-f45.google.com (mail-wm1-f45.google.com [209.85.128.45])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=XtpoieQO;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qN72qAzn;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=fn7aZofs;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=scVIbfTt;
+	arc=none smtp.remote-ip=195.135.223.131
+Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C399606A33D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:06:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C399606A33D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBC5F606A339;
+	Tue, 15 Dec 2026 15:06:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBC5F606A339
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CJbYv6Zo
-Received: by mail-wm1-f45.google.com with SMTP id 5b1f17b1804b1-4a1fbd52ab6so7381335e9.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:06:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797347164; x=1797951964; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=HilVXUBURp6YSVusyjBYwVESfwJRE+AO+2kG2LTHzG8=;
-        b=CJbYv6ZoO4Huu12pN6lWJK0xbZOhK+SOGVk4OWCR4j3sdIf1RszpIdMHTC/oJr8wCl
-         My6DgoZF2UMWXuCfzIgWEMCv79pM3TkV6GTIFqbPjo6LFvviFG/ufhviNlQR0Pbj7eUZ
-         eg+PuoKvf+VqSggAnnIT+tG6tVA373i1/ZRDutFnhbO6GLTPMf0HeLOGyBe8HQNah8Km
-         7aPw7AELhLCDlykf/AVSpCKOmJWQDJ8afNLZ4kZbGN/g2mYFtnpOw+Fm2U/GrTZGfZId
-         2g6P2Y/Y+mfv3n0q34k/o9jcvuA255Q9jHMPnupP6S5kO0631LdZyoQKYlXXkDtnk1vK
-         soKg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797347164; x=1797951964;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=HilVXUBURp6YSVusyjBYwVESfwJRE+AO+2kG2LTHzG8=;
-        b=Tk/a/Z2U8rndDZDKbeL/zWCtnRgwPAV0IP10Eh6XX7ygBLFzOY0Qy40WsV3KbMLQ6+
-         DINPH7iSOYiJ1sVO9Yf76BALjBnSznZPe8hNa2i6ZY/NhVLUPYTCIBsO/cb5XAl3uusO
-         23N/IZWnTppWSVyjJEYQAcNIig4vtn6pTLLb1G8l6WPRxs6kMCgXkH+5K1sJHm/oEWNd
-         i7/6lAmy0gBQiwZC1O8p3DR136BA5Y90XMf8cWZTV8cYGrKe9DwzlMT94PQM21rjpZ2C
-         1kEPQAfqZFFyTFX19iOrz1NElc6it9LyGa/3Z6Y/1Y1ZtM7BcfzxCIjzHm9wT3UEzJ7Y
-         0/Qg==
-X-Forwarded-Encrypted: i=1; AL+hErFINrXOCY1DX9XajYqNYui4DkhCpp6zeeaNbzvhf02ZjBMDMf0hChD3LORHN+CzbUlDXpbp24gCLHgzWq0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHUqdRG+7p/yTueiNjISYk52b8Js98uBVzP7nLWAFImGqC822EZ
-	+sWGxeVKSKs4yJx2gFBo1g/5nTukOysNP+eNvkEEHaUdv182iKbjZDZg
-X-Gm-Gg: AZFdTZeU137dR77jQHb3NJFwpbF0tED6DC0Q56sVps3bJKOJeViO5pzIBpjY9XFbQSs
-	H/3o9zst1GHiXyB146NkFh/H6tKAaC55EMK3DBSLqAbG7tGL4xpGgW42Apbch8aQUCSdT4fQ0SQ
-	Qte9gkIGqQxfZ4JYlk4JOR/KmkJTe+BSStdkq5XP4FtTrKUeZ08Q6qkA7QSqTSpOugn2tD4msr+
-	+Myh1BfO/Qljs58u99X/cma3UjgfBR9LyJBla0fKYk8k5uWqjT2AeqJfslxsQw9+OAQPpqBxX59
-	iK03VkVwLIq8owkmcuAmKJ/gbDdyEtQbqlvc91XYjLrWVVImKWnphAswy09q99IhoKB4vhQwV+Q
-	kFKfbz0dFFZiKHYeJKjHOjdmFp48T5kVMyuUH9FN1aV9g6G/kk1VLCH+1TGiIMOuYSuDru8Sss6
-	iAo9dR2l0xN1IqpnRpnGl67rS42jc0qNjznOBKsunYIrkZZzwWvbGtX52xLPRjq3soUdHoQBIMN
-	1qus/0L+hEKl7B+qfFq6992hFrSzjdJ3u6h1BVWJq35vokpzkEs+YKk99NfjpNLc6I2r2kE16yS
-	ot5PMIX6KD31TGx4oVbO1xH6/zH4ZkvDSSRHVnt68gCik+Q=
-X-Received: by 2002:a05:600c:b8d:b0:4a1:6992:f861 with SMTP id 5b1f17b1804b1-4bc368171bdmr200855975e9.1.1797347163728;
-        Tue, 15 Dec 2026 07:06:03 -0800 (PST)
-Received: from DESKTOP-7KDDCQ4 ([46.2.218.167])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bc28aebf83sm324668475e9.4.2026.12.15.07.06.00
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 07:06:01 -0800 (PST)
-From: Kerem KIRMACI <kerem300yt@gmail.com>
-To: Sumit Semwal <sumits@kernel.org>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	Philipp Stanner <phasta@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>,
-	Miguel Ojeda <ojeda@kernel.org>
-Cc: Boqun Feng <boqun@kernel.org>,
-	Gary Guo <gary@garyguo.net>,
-	=?UTF-8?q?Bj=C3=B6rn=20Roy=20Baron?= <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Trevor Gross <tmgross@umich.edu>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	=?UTF-8?q?Onur=20=C3=96zkan?= <work@onurozkan.dev>,
-	linux-media@vger.kernel.org,
-	dri-devel@lists.freedesktop.org,
-	linaro-mm-sig@lists.linaro.org,
-	rust-for-linux@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] rust: dma_buf: dma_fence: mark trivial Fence wrappers as inline
-Date: Tue, 15 Dec 2026 18:05:58 +0300
-Message-ID: <20261215150558.1359-1-kerem300yt@gmail.com>
-X-Mailer: git-send-email 2.53.0.windows.1
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=XtpoieQO;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qN72qAzn;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=fn7aZofs;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=scVIbfTt
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out2.suse.de (Postfix) with ESMTPS id C584A1FBED;
+	Tue, 15 Dec 2026 15:06:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797347185; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5rkump45D9n+/AxP1tL44UumdXwDbTPKs3uONXP8Nuc=;
+	b=XtpoieQOUQibS4alhqdfqSh3KXb4BdepjbeMhmOm4OzN9YP0zFn7WTF9Lnb1HhPinonXt3
+	eWGSSSj6fiCnQmJaqhck4oy7IXN/lEK9flR0myNihvMVBaTxuAT4+yBxcKvBNoRWvSFwH1
+	ilpA4yyJrHCOh+SxNI9m9Oo2MZmkiTk=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797347185;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5rkump45D9n+/AxP1tL44UumdXwDbTPKs3uONXP8Nuc=;
+	b=qN72qAznqgNLIQUuLdI/pau7R6mKPHcqN2Q4NgL5TLg27zGcOLpb6TOyWVdGS3KbJfd/RN
+	JLo8nG+8BJzlAIBA==
+Authentication-Results: smtp-out2.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797347183; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5rkump45D9n+/AxP1tL44UumdXwDbTPKs3uONXP8Nuc=;
+	b=fn7aZofs57g8JfvqAkZTAWY/ZRmBm9hLxSOemVkGKkMvnVO961HFGYIiGBmbXXqybe0uwe
+	xukP3PKzaq74EP7CyXaV9TzHMFEporIjPm2ntItwJJoExr8SzCO7Nknya+mQeZZrzuxPyk
+	NSDUt58F5rVZFkDrHKf8juY5zZailXk=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797347183;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=5rkump45D9n+/AxP1tL44UumdXwDbTPKs3uONXP8Nuc=;
+	b=scVIbfTtFGqX83BRE6lHeySOUpvEQzpM1tLExpz2B4Y5JyFivXz9sfO7/ukoT58uwaOVMO
+	f4oNN7P23VWBUWBA==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id AE3001344F;
+	Tue, 15 Dec 2026 15:06:23 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id J4NqKW9XIWt0BQAAD6G6ig
+	(envelope-from <jack@suse.cz>); Tue, 15 Dec 2026 15:06:23 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 5038111EA39; Tue, 15 Dec 2026 16:06:19 +0100 (CET)
+Date: Tue, 15 Dec 2026 16:06:19 +0100
+From: Jan Kara <jack@suse.cz>
+To: Piyus Kedia <piyus@iiitd.ac.in>
+Cc: Theodore Ts'o <tytso@mit.edu>, linux-ext4@vger.kernel.org, 
+	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
+	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
+	Zhang Yi <yi.zhang@huawei.com>, linux-kernel@vger.kernel.org, 
+	Kapil Vaswani <kapil@presceralabs.ai>
+Subject: Re: [PATCH v2] ext4: check a cached xattr block before comparing it
+ for sharing
+Message-ID: <5fxrpffvnz7rvl5xgtklhlyp35nmcg5ay4ociovwaeodqzl3eh@7sfquwmubdug>
+References: <20261207112652.2350490-1-piyus@iiitd.ac.in>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,94 +113,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261207112652.2350490-1-piyus@iiitd.ac.in>
+X-Spamd-Result: default: False [-11.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	BAYES_HAM(-3.00)[100.00%];
+	SUSPICIOUS_RECIPS(1.50)[];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	ARC_NA(0.00)[];
+	MISSING_XM_UA(0.00)[];
+	TAGGED_RCPT(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	RCPT_COUNT_SEVEN(0.00)[11];
+	FREEMAIL_ENVRCPT(0.00)[gmail.com];
+	TO_DN_SOME(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	FREEMAIL_CC(0.00)[mit.edu,vger.kernel.org,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,huawei.com,presceralabs.ai];
+	RCVD_COUNT_THREE(0.00)[3];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,iiitd.ac.in:email,imap1.dmz-prg2.suse.org:helo,presceralabs.ai:email,suse.com:email]
+X-Spam-Score: -11.30
+X-Spam-Flag: NO
+X-Spam-Level: 
 
-When building the kernel with CONFIG_RUST=y using the kernel.org
-llvm-23.1.7-rust-1.100.1-x86_64 toolchain on x86_64, the following
-trivial dma_fence wrapper symbols are emitted in rust/kernel.o:
+On Mon 07-12-26 16:56:52, Piyus Kedia wrote:
+> ext4_xattr_block_cache_find() reads each block the mbcache offers with
+> ext4_sb_bread() and hands it to ext4_xattr_cmp(), which memcmp()s the
+> values at the candidate's own e_value_offs.  The mbcache entry outlives
+> the buffer: once the clean buffer has been reclaimed, the block is read
+> from disk again and nothing checks that copy.  If the block has changed
+> on disk meanwhile - on a crafted image where a file's extent points at
+> it, by a write to that file - e_value_offs can be anything up to 65535:
+> 
+>   BUG: KASAN: use-after-free in memcmp (lib/string.c:665)
+>   Read of size 8 at addr ffff888027cfa3c0 by task poc/9468
+>    memcmp (lib/string.c:665)
+>    ext4_xattr_cmp (fs/ext4/xattr.c:3153) [inline]
+>    ext4_xattr_block_cache_find (fs/ext4/xattr.c:3199) [inline]
+>    ext4_xattr_block_set (fs/ext4/xattr.c:2074)
+>    ext4_xattr_set_handle (fs/ext4/xattr.c:2518)
+> 
+> Check the candidate with ext4_xattr_check_block() first.  If that
+> fails, fail the setxattr() as the read error above does, and clear
+> MBE_REUSABLE_B so that later lookups skip the block.  Mark the blocks
+> that ext4_xattr_block_set() writes itself as verified, as
+> ext4_ext_grow_indepth() does, so that a block still in memory only gets
+> the header test.
+> 
+> This was found with syzkaller driven by an AI agent; the fix and this
+> changelog were drafted with Claude Code and reviewed and tested by us.
+> 
+> Fixes: ac27a0ec112a ("[PATCH] ext4: initial copy of files from ext3")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
+> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
 
-  - Fence::lock
-  - Fence::as_raw
-  - <FenceGuard as Drop>::drop
-  - <Fence as AlwaysRefCounted>::inc_ref
-  - <Fence as AlwaysRefCounted>::dec_ref
+Looks good! Feel free to add:
 
-These methods are thin wrappers around C dma_fence functions
-(dma_fence_get, dma_fence_put, dma_fence_lock_irqsave,
-dma_fence_unlock_irqrestore) or trivial field accessors, while callers
-such as Fence::is_signaled() and Fence::seqno() are already marked
-as `#[inline]`.
+Reviewed-by: Jan Kara <jack@suse.cz>
 
-Mark them and FenceGuard::deref() as `#[inline]` so callers invoke the
-underlying C functions directly without going through Rust wrapper
-trampolines.
+								Honza
 
-After applying this patch, running
-`nm --defined-only --demangle=rust rust/kernel.o | grep dma_fence`
-produces no output.
-
-Suggested-by: Alice Ryhl <aliceryhl@google.com>
-Link: https://github.com/Rust-for-Linux/linux/issues/1145
-Signed-off-by: Kerem KIRMACI <kerem300yt@gmail.com>
----
-Tested on rust-next (2938a4ce7) with LLVM 23.1.7, rustc 1.100.1,
-bindgen 0.73.2, and CONFIG_RUST_DEBUG_ASSERTIONS=y: rustfmt --check,
-LLVM=1 CLIPPY=1 build of rust/kernel.o and rust/doctests_kernel_generated.o
-all pass with zero warnings, and all 5 dma_fence symbols are no longer
-emitted in rust/kernel.o.
-
- rust/kernel/dma_buf/dma_fence.rs | 6 ++++++
- 1 file changed, 6 insertions(+)
-
-diff --git a/rust/kernel/dma_buf/dma_fence.rs b/rust/kernel/dma_buf/dma_fence.rs
-index 18a43e1bb..7c9fadf65 100644
---- a/rust/kernel/dma_buf/dma_fence.rs
-+++ b/rust/kernel/dma_buf/dma_fence.rs
-@@ -470,12 +470,14 @@ struct FenceGuard<'a> {
- impl<'a> Deref for FenceGuard<'a> {
-     type Target = &'a Fence;
- 
-+    #[inline]
-     fn deref(&self) -> &Self::Target {
-         &self.inner
-     }
- }
- 
- impl Drop for FenceGuard<'_> {
-+    #[inline]
-     fn drop(&mut self) {
-         // SAFETY: `fence` is valid because `self` is valid. `flag_ptr` is
-         // merely a pointer to an integer, which lives as long as this function.
-@@ -526,6 +528,7 @@ pub fn is_signaled(&self) -> bool {
-     }
- 
-     /// Lock the fence. A helper only to be used internally in this module.
-+    #[inline]
-     fn lock(&self) -> FenceGuard<'_> {
-         let mut guard = FenceGuard {
-             inner: self,
-@@ -547,6 +550,7 @@ pub fn seqno(&self) -> u64 {
-         unsafe { (*self.as_raw()).seqno }
-     }
- 
-+    #[inline]
-     fn as_raw(&self) -> *mut bindings::dma_fence {
-         self.inner.get()
-     }
-@@ -566,11 +570,13 @@ pub unsafe fn from_raw<'a>(ptr: *mut bindings::dma_fence) -> &'a Self {
- // SAFETY: These implement the C backends refcounting methods which are proven
- // to work correctly.
- unsafe impl AlwaysRefCounted for Fence {
-+    #[inline]
-     fn inc_ref(&self) {
-         // SAFETY: `self.as_raw()` is a pointer to a valid `struct dma_fence`.
-         unsafe { bindings::dma_fence_get(self.as_raw()) }
-     }
- 
-+    #[inline]
-     unsafe fn dec_ref(ptr: NonNull<Self>) {
-         // SAFETY: `ptr` is never a NULL pointer; and when `dec_ref()` is called
-         // the fence is by definition still valid.
+> ---
+> v2: on a failed check, clear MBE_REUSABLE_B; mark the blocks ext4 writes
+> itself verified, so sharing one costs no extra checksum (Sashiko review).
+> v1: https://lore.kernel.org/r/20261206183029.1771074-1-piyus@iiitd.ac.in/
+> 
+> Tested on d70570cf8003 (xattr.c as in master and ext4/dev): KASAN in
+> memcmp() in 6 of 7 boots before; none in 2 boots with v2, where the first
+> setxattr() fails with EUCLEAN and the next 29 get blocks of their own (with
+> v1 all 30 failed).  Reproducer available on request.
+> 
+>  fs/ext4/xattr.c | 19 ++++++++++++++++++-
+>  1 file changed, 18 insertions(+), 1 deletion(-)
+> 
+> diff --git a/fs/ext4/xattr.c b/fs/ext4/xattr.c
+> index 277731c424a0..5de5fd687c4f 100644
+> --- a/fs/ext4/xattr.c
+> +++ b/fs/ext4/xattr.c
+> @@ -2218,6 +2218,7 @@ ext4_xattr_block_set(handle_t *handle, struct inode *inode,
+>  			memcpy(new_bh->b_data, s->base, new_bh->b_size);
+>  			ext4_xattr_block_csum_set(inode, new_bh);
+>  			set_buffer_uptodate(new_bh);
+> +			set_buffer_verified(new_bh);
+>  			unlock_buffer(new_bh);
+>  			ext4_xattr_block_cache_insert(ea_block_cache, new_bh);
+>  			error = ext4_handle_dirty_metadata(handle, inode,
+> @@ -3188,6 +3189,7 @@ ext4_xattr_block_cache_find(struct inode *inode,
+>  	ce = mb_cache_entry_find_first(ea_block_cache, hash);
+>  	while (ce) {
+>  		struct buffer_head *bh;
+> +		int error;
+>  
+>  		bh = ext4_sb_bread(inode->i_sb, ce->e_value, REQ_PRIO);
+>  		if (IS_ERR(bh)) {
+> @@ -3196,7 +3198,22 @@ ext4_xattr_block_cache_find(struct inode *inode,
+>  						 (unsigned long)ce->e_value);
+>  			mb_cache_entry_put(ea_block_cache, ce);
+>  			return bh;
+> -		} else if (ext4_xattr_cmp(header, BHDR(bh)) == 0) {
+> +		}
+> +		/*
+> +		 * The mbcache entry outlives the buffer: if the buffer was
+> +		 * dropped since the block was checked, this is a fresh read
+> +		 * that nothing has checked, and ext4_xattr_cmp() trusts the
+> +		 * value offsets.
+> +		 */
+> +		error = ext4_xattr_check_block(inode, bh);
+> +		if (error) {
+> +			/* Do not offer this block for sharing again. */
+> +			clear_bit(MBE_REUSABLE_B, &ce->e_flags);
+> +			brelse(bh);
+> +			mb_cache_entry_put(ea_block_cache, ce);
+> +			return ERR_PTR(error);
+> +		}
+> +		if (ext4_xattr_cmp(header, BHDR(bh)) == 0) {
+>  			*pce = ce;
+>  			return bh;
+>  		}
+> -- 
+> 2.34.1
+> 
 -- 
-2.53.0.windows.1
-
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
