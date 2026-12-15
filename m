@@ -1,78 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797305356;
-	b=dQ1LqX/DGyINZQs2wKPvW6fpsAeMzq0GbSLcpo/4MlY8PktAuQX6C195PMIzOPv5/RXF
-	 pYgYIj7DdssWZ9mXWK+kys2DozPpvfX26Y1nOzlSnrVGJLuRv0L8RY8j98rJlTTzqSi9j
-	 vNLxgAB2G/QXmZrEQTAudgqUmtEh8qlOTT/4uHxFofj/qS3K2+A1alrKBclH3uWaVYImn
-	 Qe9IlBoTVa4IdaoA3MDksP4sV1EOzo8dRIr0ljmRT1jYQHRjoO/mlIhTtEXESYViFdnzf
-	 mZdz6F3GE2zO+zEEPzEGTwFkRGe4toM+r1Vc25wCZiOSMwX7UXLlgjlbVLseuGu75Ug==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797305356;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8HKPMTtvi0RWldsKnsrkw+BXJBL26bbsjFkqNlN7jDI=;
-	b=DMf36ecquyyc1HUVpz4M16kGTkedWw8QhdRqiSdz+xH0T6pJLPOQj6K7y4uE8N/f77Px
-	 VQwODe2lnT8Ri18SE4STl/Fz03hKOm7NFgbzDG1eK3tmf29cOfZi23BorhNHEh7YxwvUt
-	 ZQgpNxRH/dc4w9hs0LNOroV2PWqDHEs1sqNPSTUYAiU3cVxscWgD6mAJuvdNuiYTNnBZ7
-	 YcyTNLssTiJQ82JyJzuYFfMMqf5bKiG/GKtdkOB4+iH3fI5gjOJ+J55sLFUCdAlRd34YD
-	 Ef1opUdI/pDmVUcs/cVF2+/MC3lOak64l39lJyRumSm1mhSdfOcLKegFR1XYm96POuA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ocbu960I;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=35.89.44.37
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797305432;
+	b=iiqeI/xZhrBnD7tH3TXQW4HKuv3Mlc3JpnkOdcLYb52kZ7OFPCmEBfhbJqxZCwLmv6Wq
+	 mEFMsuQ+JEkToHAz/FQ+axaf+aaD0MZaHZFTvWyZNVW5iUyuazLabRaCDQTxhjJsDDKcq
+	 IfgDwD8vPoTYwuFQfcyzCQF0AmT+xeWkEZu9QT7eARS+iJvDIiN/5OrM/wJMk4t+/cpwT
+	 EK/nrbW9aWDeuzd3v9mb4ro3EWf607ueKVvo+u85RG2jw6ksM+S2WzNcMBFV2xxxsmCCk
+	 WM4qOUGEFraw+a/ag7fS+tQzRAujDs5XUiNtq7xCJY6RZN0HLeJc36RvPAWPsn0UHsQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797305432;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=+j2adhQmbB/7C2H9KtnMToKAkGyLs3rEiu6nbgCroG8=;
+	b=KI6g8oBL6ktcF7YKhnG09A6E3qd10h8/QQn+aBVW0GFHFjxvCVM5MgEP0AMvO6vwfghV
+	 ALNJRowMr2mNb2AfCsAG8fa8DiNHnUtI3gwf8u5Uw4+mlTDfdWqzXfRQGZTJhvOWkAPAw
+	 LljyrJUTj/snJs9Mr5gYojBQYBInMXNXrVONbTsEayuw6uBkERXEEz1071udLaiT+0PUQ
+	 JVRqJcf+Ez+jU80Hg+NIXdEkAkTrWR9nVzu/3kNfGY44+IIQ5es8zFpi4c7f/AkcoF6hM
+	 bK34xGrdU2ttBcJZdXY2URORqq0PP3TXFxTD0z/3R3YzLg+1T93/I7s6yPE9t7cXbKg==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=embeddedor.com;
+	spf=pass smtp.mailfrom=embeddedor.com;
+	dkim=pass header.d=embeddedor.com header.i=@embeddedor.com header.a=rsa-sha256 header.s=default header.b=PMec8NMq;
+	arc=none smtp.remote-ip=35.89.44.37
+Received: from omta38.uswest2.a.cloudfilter.net (omta38.uswest2.a.cloudfilter.net [35.89.44.37])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CB9E606A31D;
-	Tue, 15 Dec 2026 03:29:15 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45270606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 03:30:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45270606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=embeddedor.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=embeddedor.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ocbu960I
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797305355;
-	b=N7cZNLcvsshHGOL6dY6e8qAiI+phVWlva1CVZ8x9WqGhs++oDArT3DMhwn+cF0d0tId1
-	 TXIIMihH9lYIFs6XuNQP9N7015BVvv0qHeE/RbU6ElPukGltfXQyY1WyA0CWQTSQT/JQT
-	 9Nuz9C4exoPr65hRANFDwZwm7eP5vaB59oUmHXn2bZWmwGPTBS7OHtFWYpZ0vKbJ5afIK
-	 B4kM+8uswn93U0MvncLFrqy/Xog8U/FSB0kbDHVf9CHk1fdZ4YhACvv1LMU1doMRglHTz
-	 fPq3l4DUZ7D5VfjtXoEfNa4W7T56QbivK1sd3BWkP8t776ZV7EHArpvQW9KBrVgO99w==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797305355;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=8HKPMTtvi0RWldsKnsrkw+BXJBL26bbsjFkqNlN7jDI=;
-	b=eC++5X0rZEnelFTjhMDVVkz7RoCL7PqQ7tdpV+DPNnBYNnNDYT4CQjveXct5mOr7IaGx
-	 lkmRuUImX8KtQD6OO0oo3fOrEVQNWfZUQyqGNHNE3z51Id0GLkzklao7Wjv16qUsguT04
-	 veGYtKgc51pXsZoxiu3jUG0j6TMNeHjebomIuwaJmL3hWznm5cgChoc1jo5SIIIx6Ra1n
-	 Y6ZCNJX5ElbaU13cc+Lq0AcmeEASYvXbRVModWTSqgW62jkQ4wR6rYR4ol4Nkzau/w7kE
-	 6EHgJ1m8MdQo/5X1icO6Y/VKaP/kQdYg69LEo+UM36x92bC2b+LKlV7I+jyRI3/IVCQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 35F9F1F00936;
-	Tue, 15 Dec 2026 03:29:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797305355;
-	bh=8HKPMTtvi0RWldsKnsrkw+BXJBL26bbsjFkqNlN7jDI=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=Ocbu960Ih4xSkAvnc0Pnvw5tx0rc+WiBIaM3q6gAFMXxkl1yWj4hoiAEFZgLJVxhi
-	 fVYX5Wa+hSkqdwkzGMMAUihpu3wQwFE70CEwAeIiu+a6fWwqMGtKSUciqyjownrsE8
-	 h1VwfQZfoiYct0WXeaqPkGEJqIicQa/btwIy3VyJUx6HHQPASdpL5DIRx7Pqsx3u/1
-	 d+/ag4P5n6HUaZRg/Ag+SLyC4WCz+5zZawSu3Hqk/jLPj3q4dKaUHaiSDGCfxQ86Bf
-	 kvQaAAU6L+sfpLlN5BXNT7YzYmaLFz+sxjzHCyTsW+iq2iqQ/uX4aX3ZtTHFDt1z+1
-	 BwCMsMZ5yJE2w==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 8D0AE53F4F;
-	Tue, 15 Dec 2026 03:29:14 +0000 (UTC)
-From: Weidong Wang via B4 Relay <devnull+weidongw.illinois.edu@kernel.org>
-Date: Mon, 14 Dec 2026 21:29:13 -0600
-Subject: [PATCH] Input: spaceball - zero the driver state on allocation
+	dkim=pass (2048-bit key) header.d=embeddedor.com header.i=@embeddedor.com header.a=rsa-sha256 header.s=default header.b=PMec8NMq
+Received: from eig-obgw-5002b.ext.cloudfilter.net ([10.0.29.226])
+	by cmsmtp with ESMTPS
+	id dALGxmLPkVK9UdJFCxrDc0; Tue, 15 Dec 2026 03:30:26 +0000
+Received: from gator4166.hostgator.com ([108.167.190.91])
+	by cmsmtp with ESMTPS
+	id dJF9xdRF32M28dJF9x4t1z; Tue, 15 Dec 2026 03:30:23 +0000
+X-Authority-Analysis: v=2.4 cv=ff+ty1QF c=1 sm=1 tr=0 ts=6b20b44f
+ a=vY9Mjuda9oMEc2E4Cx1x2A==:117 a=vY9Mjuda9oMEc2E4Cx1x2A==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=7T7KSl7uo7wA:10 a=VwQbUJbxAAAA:8
+ a=1XWaLZrsAAAA:8 a=ChuDVSt-zeX0dhWaCXgA:9 a=QEXdDO2ut3YA:10
+ a=2aFnImwKRvkU0tJ3nQRT:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=embeddedor.com; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=+j2adhQmbB/7C2H9KtnMToKAkGyLs3rEiu6nbgCroG8=; b=PMec8NMqY+eL
+	WFjjeV61NjOCpBU/kR3HplXKTV/42fjl9LNXLMsZZ5+MVsqQjd0fhauzuvK2RAQJxEgJ3iuzQMl2i
+	Ylso9IiEkqWFlw7+hy2/GqIs2TF+wZ9X+kCU7QajqxkvdxeaUbfmAf2Cd86w3Fiq9Xb4zrOrMK20W
+	EhqmF8LPhidT91aLswloZUlg/DzQBX11QBy9aSNa9sfuSxVc2ICrYHPXoVZyOg39HCIAYyGo09Se/
+	mQRKDlL6jF5tnKB+37vI013WvhoSxGnsW7Vs6UejBEwJaIGjlaHu2/AZRbHcQ9HbBI8SBASnMj+30
+	rJao13D0PDeAldwF5zRziw==;
+Received: from [123.109.148.6] (port=35002 helo=[192.168.0.135])
+	by gator4166.hostgator.com with esmtpsa  (TLS1.3) tls TLS_AES_128_GCM_SHA256
+	(Exim 4.100.3)
+	(envelope-from <gustavo@embeddedor.com>)
+	id 1xdJF8-00000003PZl-2910;
+	Mon, 14 Dec 2026 21:30:22 -0600
+Message-ID: <b37673d1-f5ad-4654-b48a-61b665fe5fb8@embeddedor.com>
+Date: Tue, 15 Dec 2026 12:30:11 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,74 +76,126 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-kbug-l2855-v1-1-4c683af63ae7@illinois.edu>
-X-B4-Tracking: v=1; b=H4sIAAm0IGsC/yXMTQ5AMBBA4avIrDXR+itXEQutKYMgLSIRd1csv
- 8V7Fzi0hA7K4AKLBzlaZg8eBqD7Zu6QUesNIhIZFzxho9o7NgmZpkxJaUwRFybTOfhgtWjo/GZ
- V/dvtakC9vQe47weQZO8/bgAAAA==
-X-Change-ID: 20261214-kbug-l2855-b88ff939f6c7
-To: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Weidong Wang <weidongw@illinois.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797305354; l=1667;
- i=weidongw@illinois.edu; s=20261108; h=from:subject:message-id;
- bh=VjPLQR9eUv7LDY5pg6qjGemYiaf+Z59jMVQjJ2vXOHA=;
- b=nkFrXLvQ36WeI0q8JnhwQOLsOQM2x+4DK3GLnhgheaopzh3cE/1DOVGF55vSglIG95qi3GeUV
- PzuQ04eZ0/BBXz58tK7nZAUUbOMBfeaiTfBFkONVYDZf/AJY7+D/m6C
-X-Developer-Key: i=weidongw@illinois.edu; a=ed25519;
- pk=DR2S1xPEa5sELrWPfOpvUphJQ2VHC+MDc/wJavE/ifg=
-X-Endpoint-Received: by B4 Relay for weidongw@illinois.edu/20261108 with
- auth_id=1449
-X-Original-From: Weidong Wang <weidongw@illinois.edu>
-Reply-To: weidongw@illinois.edu
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] scsi: libfc: Stop subtracting sizeof(struct
+ fc_fdmi_attr_entry) from FDMI length
+To: Ian Rogers <irogers@google.com>, Hannes Reinecke <hare@suse.de>,
+ "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>,
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: "Gustavo A. R. Silva" <gustavoars@kernel.org>,
+ linux-scsi@vger.kernel.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org, linux-hardening@vger.kernel.org
+References: <20261214181323.531178-1-irogers@google.com>
+ <20261214181323.531178-2-irogers@google.com>
+Content-Language: en-US
+From: "Gustavo A. R. Silva" <gustavo@embeddedor.com>
+In-Reply-To: <20261214181323.531178-2-irogers@google.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - gator4166.hostgator.com
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - embeddedor.com
+X-BWhitelist: no
+X-Source-IP: 123.109.148.6
+X-Source-L: No
+X-Exim-ID: 1xdJF8-00000003PZl-2910
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: ([192.168.0.135]) [123.109.148.6]:35002
+X-Source-Auth: gustavo@embeddedor.com
+X-Email-Count: 3
+X-Org: HG=hgshared;ORG=hostgator;
+X-Source-Cap: Z3V6aWRpbmU7Z3V6aWRpbmU7Z2F0b3I0MTY2Lmhvc3RnYXRvci5jb20=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfH+Lr4QMv3hvg8jyTyqbu/4WxtltbgeAKtNWK7sZ08wBrY9veQObWxbvWuMFbxdpxpwJALckS1Z/5xcjbgHckuWXVV08lju7iThFFn+WSYtvL9b198JK
+ oznwIY93wdw7He2C9zLQs0B5v8qiv/KQtLk/pxSZOExdMGZQa25jx9bSFEzddjVt/A/ILqTWfc63YdJsbI7DsY+wen23c/EdLYW6WWGO416Td1N3AXAsCA3v
 
-From: Weidong Wang <weidongw@illinois.edu>
 
-spaceball_connect() allocates struct spaceball with kmalloc_obj() and
-never sets idx or escape before serio_open() enables the receive
-handler. The first bytes received are then stored at data[idx++] with
-an uninitialized signed idx, which can write before the buffer.
 
-Allocate the structure with kzalloc_obj() so both fields start at zero.
+On 12/15/26 03:13, Ian Rogers wrote:
+> Commit c5b483d5c1a2 ("scsi: libfc: Replace one-element arrays with
+> flexible-array members") converted both `struct fc_fdmi_attr_entry::value`
+> (`value[1]` -> `value[]`, shrinking `sizeof(struct fc_fdmi_attr_entry)`
+> from 5 to 4 bytes) and `struct fs_fdmi_attrs::attr` (`attr[1]` ->
+> `attr[]`, removing the pre-commit 5-byte `fc_fdmi_attr_entry` from
+> `sizeof(struct fc_fdmi_rhba)` and `sizeof(struct fc_fdmi_rpa)`).
+> 
+> However, four `len -= sizeof(struct fc_fdmi_attr_entry);` subtractions
+> in fc_lport_enter_ms() (fc_lport.c) and fc_ct_ms_fill() (fc_encode.h)
+> were left behind, subtracting the post-commit 4-byte entry size from the
+> already-exact struct sizes. As a result, every FDMI RHBA and RPA frame
+> is under-allocated by 4 bytes, and fc_ct_ms_fill() writes 4 bytes past
+> the end of the allocated frame payload.
+> 
+> Remove the four obsolete subtractions.
 
-Found by a static analysis tool.
+Nice catch! :)
 
-Fixes: 17dd3f0f7aa7 ("[PATCH] drivers/input/joystick: convert to dynamic input_dev allocation")
-Signed-off-by: Weidong Wang <weidongw@illinois.edu>
----
-The fix and the changelog were drafted with AI assistance (Claude Code,
-with a second review by OpenAI Codex), then reviewed by the submitter.
+> 
+> Fixes: c5b483d5c1a2 ("scsi: libfc: Replace one-element arrays with flexible-array members")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Ian Rogers <irogers@google.com>
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/input/joystick/spaceball.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/input/joystick/spaceball.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+Reviewed-by: Gustavo A. R. Silva <gustavoars@kernel.org>
 
-diff --git a/drivers/input/joystick/spaceball.c b/drivers/input/joystick/spaceball.c
-index 1af299a41d13..8f0ab32fc082 100644
---- a/drivers/input/joystick/spaceball.c
-+++ b/drivers/input/joystick/spaceball.c
-@@ -199,7 +199,7 @@ static int spaceball_connect(struct serio *serio, struct serio_driver *drv)
- 	if ((id = serio->id.id) > SPACEBALL_MAX_ID)
- 		return -ENODEV;
- 
--	spaceball = kmalloc_obj(*spaceball);
-+	spaceball = kzalloc_obj(*spaceball);
- 	input_dev = input_allocate_device();
- 	if (!spaceball || !input_dev)
- 		goto fail1;
+Thanks
+-Gustavo
 
----
-base-commit: 4d9765c05ced135d791044b37822c17e99acfc69
-change-id: 20261214-kbug-l2855-b88ff939f6c7
-
-Best regards,
---  
-Weidong Wang <weidongw@illinois.edu>
-
+> ---
+> Found by GCC 15.2 (-Wstringop-overflow) on an x86_64 allyesconfig build;
+> Gemini helped audit the warning and draft the patch.
+> 
+> Verified in QEMU (x86_64 + KASAN/UBSAN) via a temporary KUnit harness
+> driving fc_lport_enter_ms() + fc_ct_ms_fill() across RHBA/RPA in FDMI v1
+> and v2 with 0xAA-poisoned skb tailroom: before the patch, all four cases
+> overwrote 4 bytes past skb->tail; after this series, zero bytes past
+> skb->tail are touched with zero KASAN/UBSAN errors.
+> 
+>   drivers/scsi/libfc/fc_encode.h | 2 --
+>   drivers/scsi/libfc/fc_lport.c  | 2 --
+>   2 files changed, 4 deletions(-)
+> 
+> diff --git a/drivers/scsi/libfc/fc_encode.h b/drivers/scsi/libfc/fc_encode.h
+> index e046091a549a..b87e15622b1e 100644
+> --- a/drivers/scsi/libfc/fc_encode.h
+> +++ b/drivers/scsi/libfc/fc_encode.h
+> @@ -200,7 +200,6 @@ static inline int fc_ct_ms_fill(struct fc_lport *lport,
+>   	case FC_FDMI_RHBA:
+>   		numattrs = 11;
+>   		len = sizeof(struct fc_fdmi_rhba);
+> -		len -= sizeof(struct fc_fdmi_attr_entry);
+>   		len += (numattrs * FC_FDMI_ATTR_ENTRY_HEADER_LEN);
+>   		len += FC_FDMI_HBA_ATTR_NODENAME_LEN;
+>   		len += FC_FDMI_HBA_ATTR_MANUFACTURER_LEN;
+> @@ -457,7 +456,6 @@ static inline int fc_ct_ms_fill(struct fc_lport *lport,
+>   	case FC_FDMI_RPA:
+>   		numattrs = 6;
+>   		len = sizeof(struct fc_fdmi_rpa);
+> -		len -= sizeof(struct fc_fdmi_attr_entry);
+>   		len += (numattrs * FC_FDMI_ATTR_ENTRY_HEADER_LEN);
+>   		len += FC_FDMI_PORT_ATTR_FC4TYPES_LEN;
+>   		len += FC_FDMI_PORT_ATTR_SUPPORTEDSPEED_LEN;
+> diff --git a/drivers/scsi/libfc/fc_lport.c b/drivers/scsi/libfc/fc_lport.c
+> index 32683ea6953c..9213105a050c 100644
+> --- a/drivers/scsi/libfc/fc_lport.c
+> +++ b/drivers/scsi/libfc/fc_lport.c
+> @@ -1463,7 +1463,6 @@ static void fc_lport_enter_ms(struct fc_lport *lport, enum fc_lport_state state)
+>   		/* Number of HBA Attributes */
+>   		numattrs = 11;
+>   		len = sizeof(struct fc_fdmi_rhba);
+> -		len -= sizeof(struct fc_fdmi_attr_entry);
+>   
+>   		len += FC_FDMI_HBA_ATTR_NODENAME_LEN;
+>   		len += FC_FDMI_HBA_ATTR_MANUFACTURER_LEN;
+> @@ -1498,7 +1497,6 @@ static void fc_lport_enter_ms(struct fc_lport *lport, enum fc_lport_state state)
+>   		/* Number of Port Attributes */
+>   		numattrs = 6;
+>   		len = sizeof(struct fc_fdmi_rpa);
+> -		len -= sizeof(struct fc_fdmi_attr_entry);
+>   		len += FC_FDMI_PORT_ATTR_FC4TYPES_LEN;
+>   		len += FC_FDMI_PORT_ATTR_SUPPORTEDSPEED_LEN;
+>   		len += FC_FDMI_PORT_ATTR_CURRENTPORTSPEED_LEN;
 
