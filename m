@@ -1,66 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=199.89.1.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358179;
-	b=gOyIY1VWED/azIqu4eOYw1fgMFM+tiL9YtT06ns4lzfA95zLCCKmReKJJUwqjjAA5iBo
-	 SwtzOZ1UTrMOixhqHIJvLxmh4W1l0EGhgYlubkJaq+0MJimkrk/GYyNR9cK8MKDq9/1xF
-	 YU0uaFZhfK9hwYlA+mxLrgHsd0jPDOIEHEoylI2TImSMWMvIrD4in6sbLceYDpy4/bfqV
-	 a2xUEZM/1HXHzs/0r1nh26SIhwsWmXgQrmEhBkgY4H4Z1i8LrXVAuGuSoJL54zgMzyu5B
-	 V/FCsUVRC8vZaHVZ2O0hIMv36iPabsMk1dZSFtlqZZjiMhpMLRt5o6QyxEIkO0pMVzA==
+	t=1797358211;
+	b=o5LzKzw2XeUmTHZ8OzTtGndkSch/pcjbDaBVHHd9hBvNg+SvBiKQ3RozSmskYn3ZKvDk
+	 QdDrE8Hqay217Gzf9Q169wEtLaHTqoInbd9YNuFK9M0OWoJOQ/caLqt4Zwc+0YypoKHG8
+	 EQR3id6B/CkJA2qu4U2+a3ujMsIoeQ12u2xUs5fd5ZryzFmN8W3OM9miDAnqw3FCjOgaH
+	 0jSEkO3YnOxJfpVXsMSLRfMIXaKZcFR3e6bALHKnpwTL59OdsOiiYZMx+dyH2OdXO4UzX
+	 VWylV5OBgV7QGi0xIMuphw3JIdD9WoCnwSrYZ3qgcXYc8CjwsM9sT+Evd57kQZmk3Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358179;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Virus-Scanned:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=iijPgKzU+ysXSYp+1VcaD4TkZoUymk78ll5VyPHuEvU=;
-	b=4Xcnfd/8d0KFNRNR98Sj+KkHWQDzKY+a6OF1+vaUa9zW9SnGjhe7Y7lU/OsFzjRAYVLR
-	 POwMbnqXvIGvLsN3wk5grSXBBgIK5NK6GHi7JkPF5ERkSqNPFsBwffNAPdH54itryNBDf
-	 /nu4TNsPKIMo0TdBEANZ7P9Mu5BQWU2jxismolVx3Bz3H+53acLog3DdEOWJ6UJItUv/u
-	 Q8sZme20I7H/0i57J7+7+wEK3X6y6ovTHcH7ICN160hBCC5/cVlgDnhkD7UCf7IsO5XWF
-	 r40DKgD6cV+zuKNmHJTNapL9pwzPAOX5GpTtwm5zhbTlnQU8eoEdrmg6Wcn5BJ8r+/w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358211;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=J5nWtHwVzWyOcJ2pE8mWCJp62gqBuirtQRIrVPaYKuo=;
+	b=ovr9pXE5sXERPRmuhtx5AH68lYCqxRus2SYgWTF+2RfGhwQHO/vJ9qPuY6h6MfZyC9fN
+	 XC8qqx9eyjTVqEEQDBbQlnkg7kTjP6J7eMShWJiInTQaECBBVIP8dciyFZMOpiBR0K/RW
+	 VpDySBY7BV+zp6TuyuQng+rqVmEPQXA6dsmHaYZQOnsBwDsP1mgayQZ0JX4ukOumqhbzo
+	 6sj+eMcqmaRJgqqLLRkQZBO+xqYuecGGhxOA48kZDr5R1NV0AHYCYVk5ld8XGRN/MZ4vO
+	 Xj5nfvcTePNQSfZLsqn9M85c6pztheyX/gBAOefmeG0M6xl+42WN5SSzNTKkGt+3H2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=acm.org;
-	spf=pass smtp.mailfrom=acm.org;
-	dkim=pass header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=wTtKd4Sn;
-	arc=none smtp.remote-ip=199.89.1.14
-Received: from 011.lax.mailroute.net (011.lax.mailroute.net [199.89.1.14])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=naGGTcTt;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 73E5D606A31F;
-	Tue, 15 Dec 2026 18:09:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73E5D606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=acm.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=acm.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11CD5606A31D;
+	Tue, 15 Dec 2026 18:10:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=acm.org header.i=@acm.org header.a=rsa-sha256 header.s=mr01 header.b=wTtKd4Sn
-Received: from localhost (localhost [127.0.0.1])
-	by 011.lax.mailroute.net (Postfix) with ESMTP id 4jplSK6Y21z1XMYJp;
-	Tue, 15 Dec 2026 18:09:37 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=acm.org; h=
-	content-transfer-encoding:content-type:content-type:in-reply-to
-	:from:from:content-language:references:subject:subject
-	:user-agent:mime-version:date:date:message-id:received:received;
-	 s=mr01; t=1797358176; x=1799950177; bh=iijPgKzU+ysXSYp+1VcaD4Tk
-	ZoUymk78ll5VyPHuEvU=; b=wTtKd4SnJYsFTZk68/9wh0A1BS1QU9Hd81RHA0Ae
-	CgZvSQbbjjzb+8fBAf4dMDhKjZl1azYZh+LiPbWdA5JO/CiNQVJncGvPkZxiZnum
-	59KMQX3Q6LFs6EVHhqtZgUH3gsmcMKGv2dRcScj71CQD0BMh0tPUeKYkYrXOYreR
-	KTikQOPyjSR685yBWgG7JvVI8zaqTf/40WVhN30ErougFIs5XMkVawlHu+OqLRO4
-	vjOKSAHBys/37Ew3/t74/nPyE3Fn5zt2SDT7HfpPB8ByOoCSjGWAdZLm9fJa6FRE
-	2hgIEX981l7QZhfW1RoYzU03tWkotgz8x4dOt/pEidfQTg==
-X-Virus-Scanned: by MailRoute
-Received: from 011.lax.mailroute.net ([127.0.0.1])
- by localhost (011.lax [127.0.0.1]) (mroute_mailscanner, port 10029) with LMTP
- id XQB8JMUa3Dfc; Tue, 15 Dec 2026 18:09:36 +0000 (UTC)
-Received: from [IPV6:2a00:79e0:2ed2:d:e96a:9afb:b8db:9c4a] (unknown [104.135.182.42])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	(Authenticated sender: bvanassche@acm.org)
-	by 011.lax.mailroute.net (Postfix) with ESMTPSA id 4jplSJ2V3rz1XM6JF;
-	Tue, 15 Dec 2026 18:09:36 +0000 (UTC)
-Message-ID: <42d03a12-1d75-44df-8a02-1e8554d819c6@acm.org>
-Date: Tue, 15 Dec 2026 10:09:35 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=naGGTcTt
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E1C051F00936;
+	Tue, 15 Dec 2026 18:10:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797358210;
+	bh=J5nWtHwVzWyOcJ2pE8mWCJp62gqBuirtQRIrVPaYKuo=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=naGGTcTtw7YZMBD2ifBClX2yAEjflwvtciY7/S//Qink3bMsY7T//M7vAFUkMGMwL
+	 rvgU81MFRfvR/BPn1UTjlyBveh96fVc5e7pzlDgJVUr2iYo8lH3XGAJMGkoGQxdhFu
+	 Mmx9hIgk6rLN3+SvPHkdaYYxFgbG0Ewu0/gSJAu6+uOCLbugravsfNMVWwLWwW5GNw
+	 wPaAfHiUz5VNLQNQJrXh7Wb+p3lnFAgclIG/2Y3b6p9bneduY4IToUGY0Z0By+Oqat
+	 VAj+IWoVqHjjispXNvCuMq69Kh8e+eihnSr8oZIrtSKFNEK1LaEJ77verOBPmNKSaN
+	 8AFGrH/Qa66gQ==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3BA6392ED10;
+	Tue, 15 Dec 2026 18:10:10 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,38 +53,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] block: partitions: avoid overflow in the end-of-disk
- check
-To: shao.mingyin@zte.com.cn, axboe@kernel.dk, linux-block@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org
-References: <20261215184644721-Buy_p__uAu63yawS9PKP@zte.com.cn>
-Content-Language: en-US
-From: Bart Van Assche <bvanassche@acm.org>
-In-Reply-To: <20261215184644721-Buy_p__uAu63yawS9PKP@zte.com.cn>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH v3] Bluetooth: hci_qca: WCN3950: Drop baudrate change
+ vendor
+ event
+From: patchwork-bot+bluetooth@kernel.org
+Message-Id: 
+ <179735820939.581697.4753948642242027414.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 18:10:09 +0000
+References: <20261215123444.2595003-1-mo@mowerk.net>
+In-Reply-To: <20261215123444.2595003-1-mo@mowerk.net>
+To: =?utf-8?b?VGltbyBLw7ZubmVja2UgPG1vQG1vd2Vyay5uZXQ+?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
+Cc: brgl@kernel.org, marcel@holtmann.org, luiz.dentz@gmail.com,
+ lumag@kernel.org, shuai.zhang@oss.qualcomm.com, majidhhdri@gmail.com,
+ linux-bluetooth@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, bartosz.golaszewski@oss.qualcomm.com
 
-On 12/15/26 2:46 AM, shao.mingyin@zte.com.cn wrote:
-> diff --git a/block/partitions/core.c b/block/partitions/core.c
-> index b5c59b79ca7c..ab9aa8da3b03 100644
-> --- a/block/partitions/core.c
-> +++ b/block/partitions/core.c
-> @@ -547,7 +547,7 @@ static bool blk_add_partition(struct gendisk *disk,
->   		return true;
->   	}
->   
-> -	if (from + size > get_capacity(disk)) {
-> +	if (size > get_capacity(disk) - from) {
->   		printk(KERN_WARNING
->   		       "%s: p%d size %llu extends beyond EOD, ",
->   		       disk->disk_name, p, (unsigned long long) size);
+Hello:
 
-Since this code is modified, how about caching the get_capacity(disk)
-result instead of calling get_capacity(disk) twice? Caching the
-get_capacity(disk) result will add protection for concurrent disk
-capacity changes.
+This patch was applied to bluetooth/bluetooth-next.git (master)
+by Luiz Augusto von Dentz <luiz.von.dentz@intel.com>:
 
-Thanks,
+On Tue, 15 Dec 2026 13:34:44 +0100 you wrote:
+> The WCN3950 sends the vendor event for the baudrate change late, and it
+> is taken as the answer to the last firmware segment:
+> 
+>   Bluetooth: hci0: QCA TLV response size mismatch
+> 
+> Drop it in qca_recv_event() and wait for it in qca_set_speed() on the
+> WCN3950, as already done for WCN3990, WCN6750, WCN6855 and WCN7850.
+> 
+> [...]
 
-Bart.
+Here is the summary with links:
+  - [v3] Bluetooth: hci_qca: WCN3950: Drop baudrate change vendor event
+    https://git.kernel.org/bluetooth/bluetooth-next/c/d01a7af308a4
+
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
+
