@@ -1,78 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797302080;
-	b=0Pl9duoZUKzmOKjr8Lo/jdV3217VgnJYBuHwrpOG92WRYHJwbe7Rn9D8gcjpTyAeTWtR
-	 FpVAt44t5aOiVk4GRKXH8cWGLWaVGYitDIeN6u549wZa+jN9wgGayySSIolzn46GmIHD4
-	 XDF4nKkKVBvU+BOyuCulFh3fYZuucD4qOpSLXq4Tp4uJsrv5zVI7710iOeVgSQMPT5A5W
-	 4D/UTCjXrA15cLF7+1b7x7vbxXJFuBcsSttqnmYzel0VcCySEUoP9QTSpkk5gGbi6+XPk
-	 +v7+MXZLz7UzIkExJhZFGXd5mIjYQeNuDFxvVDH1KCEd0Au0wyJXrT5E8qkX0ILKoDg==
+	t=1797302084;
+	b=1x4yR93J21kwgVebgmA8i9H1ofYFE7e+R0DwivEHUNyvrHN8OAeFBvB86h4GdrIrS3yr
+	 aH4khH1nBjet+7rWcTktlYe6GC153TTnxq855boq8fg/zmpi7aNYJhgnlbYEAGzQZrV6K
+	 kWjvTFxqTROTlQoEB8kxhpmDMo/NEr88Zox2/hC57kaMK6XMOw2tnoOK9HbsPwykjvN+X
+	 Kpvk1Bg4Nwf3bWqnp9M0vypIJKzNUwDmpgOtXSugQTlBjqU4Hl9f6qRJlYyKljqPkBDSa
+	 Kb9t1hLS2XIm63BpgvX7+yYfZoyjntjjXBA4++eG9pY9VDA6N1FdUnN7knkSytE+SEg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797302080;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kEC6El6y/DZ/7EfwySk8wZxbGUJI4r05e0CcgcgMg/g=;
-	b=aUz8fxc0LOa4NifFZeJBlzHcsgLC9C+XCtpvIqK5F503HM67ptJj8vuhMye4h7skAu3s
-	 pGMsxeMopxxjf9CMll3IJBRCYPQHRrMVsl6R6xfffhjI+Vj6fDIM1J7SFmyIOXMJ80hoc
-	 9qWPAjxxdrMK9cPe0ec0idHSSKZiIn6JUVJe+i4DJzrQ8uzjxJhNgEVSJl/hbVRupbmzW
-	 d3TCoc7e9Jjn1r36vKTnCdWzjoCzFYStBaiElz6jmfvfuQE6xe6JqpqRNP/ls/ptifFvi
-	 xtrxtL88+2CLum5Q/HOJ5a6N1wKnwO9rN5hrKU5euj/hrOMS32TuqBnG3A9zGSv53bA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797302084;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=B3VwLIN6ybLI7vKizZFK/h8x5GuYslZpLTcJINau6hw=;
+	b=uE2Y2tJ99Gn8GQAzBEKyaL6XxehnYcLHtTUHZX28jjaModu99UXeH0EvmX615KYd7ln3
+	 jJS6Y60pDNOKt5t0N0pcq1KjI8UAg0qfBQ+PevdXs0Od9a1rKw8uek+Siz9K0R61C2d5T
+	 326mj/FjTDT8nfXbNL1vLe2nuXcBtWZGJzuL8Tdtr2R/hUZHT3Lr+B49JzhIPzpA5ylT1
+	 cU1fly+P01faUtN6FpnKhQnP8B8nP6S8tKJWkegi6uBWIb9WlucQGQa/dv9GMquFL32p+
+	 NccCd0/2V5MsnySnYjm9IeqEyDz06aZMC7mvkTXpnY0Md6vG/6U+/se1tRJo5uyqL/Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4nbFjmj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C5E34606A31D;
-	Tue, 15 Dec 2026 02:34:40 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=D4nbFjmj
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797302080;
-	b=S26GC59y06rx1ybYwU/mqBn37rlTUYj1WsdzoteQb6PypypQ3ayCzoJvwKL9sIjvGGwI
-	 N6KkP9xZKYXnKOKGO2ETqSIWWIsikw3Ll68lvEPQBvcucdktu1ZpB6QIofOq1BPwwJWxM
-	 3vCeDyn7fWJs0Mfve3HRVJmFnVXJzRlp9Z7shITvmiex/4+zWSZDXwcUK2mq+3JeLiNi8
-	 Kqz/eH+Nn+xGczxd5xwKitt43k4U5FfeUuAz5boF1pZql6gWMQK/O3aHhUjWIvy9Y2aRH
-	 M3DeOgbRidRuMU/5ZUMJDWQ9Lgu0DkfzvlyXLrVIdxhXyus4BZZu6RG256dXC8WU7Yg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797302080;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=kEC6El6y/DZ/7EfwySk8wZxbGUJI4r05e0CcgcgMg/g=;
-	b=t4APuwSpGlGdWOBvB1mYNgCG0Z20HvSuKWIF7sMVwDDR0Hw12zfOLm6sA6SuTXzg9U+l
-	 5PS5HG+3rD5+ma6r8VpubnOx/eI9Wf6kLiafpqTlIEtwTsLmKq28KOeSSInSREsEMdfP5
-	 Ol57fQDvOl3Y70jQ0zUA06l4gFrURx/A0DZCPxhbRu5j96qfz5MfUMZJJlU/5LbVKIM8M
-	 gb/s0kvkz6nH8ihBDJdGyLvyar4daCKt70A5Q5hqebaA1/joLYTlZmVS9r9bFFGvKpNoB
-	 rin0RWLzRxKkUZMg2EWKYsz9NJ07xPIud/WfSeSCmdddXDfEKTAqdcyUGPU8HuAXvBg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b6fIwb7s;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.49
+Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id CB9E81F01564;
-	Tue, 15 Dec 2026 02:34:39 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797302080;
-	bh=kEC6El6y/DZ/7EfwySk8wZxbGUJI4r05e0CcgcgMg/g=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=D4nbFjmjdulbSz/cVFTyupRnbc8u0NFYa60wehCELgXOUfpY6brg3QbivGU+V5YgF
-	 Y69GKNL7en8kXdSO6KjHfpgdsQ9ifcXOrbdSkmP3PmmAa9S8P6JdMeJBgACza/P56B
-	 RzP672QbCzvrfwH/jyT9kfQmgKGn+qkWOBpSui+1cnlPWneGMYzrYrmAA/2sTXb5jo
-	 DMlT2sWZcu98X1349WP6WDgm7qeLBo3ll1pALLdlh7goRrU/jx7a7UR+tquVN7XmzG
-	 2rqKB6ZxVr52e08SrED23mkh+lNz/FFCKTUaW6/60pZubwlu9wPr2AMyfv6iBDTlAu
-	 aQVwjzxi1KEQw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 586CE53F13;
-	Tue, 15 Dec 2026 02:34:39 +0000 (UTC)
-From: Zijie Zhao via B4 Relay <devnull+zzjas98.gmail.com@kernel.org>
-Date: Mon, 14 Dec 2026 20:34:39 -0600
-Subject: [PATCH] leds: lp55xx: NUL-terminate the firmware before parsing it
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D34CF606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:34:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D34CF606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=b6fIwb7s
+Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67dae7d3f7dso312896d50.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:34:43 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797302082; cv=none;
+        d=google.com; s=arc-20260327;
+        b=K/uyckdWy3tltTzazb8feRR2T4qECq5wkO5f0rq97+FBhrKSU/Fmv/msm8wMNKlx1O
+         nGzlqk+8rUx9486Eubc5tCxg8Ndjs0eskmt02x6/Iw/mm5w+xtQUPi8paY3Iz4cMN7Lh
+         zcQSknagFSwFBtFHgoMHPkwPJQ3t1m/5zl1FUcAptRs3R+LoeLbfZeP/75WO7Hemq4yE
+         ZC0EDZKkFPTpE5nqmP8GTPd1XYU/FJEZ5voX2X7AO6xprmwDQPxosyJiOjcG7nCfLFyH
+         qWEHTwO8IyRwHFRyzIbnBQ8KlTd9MOoahonHqUyURm+rWnSsCAwuQ0h5srBAv/y3eZr4
+         ZWOw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=B3VwLIN6ybLI7vKizZFK/h8x5GuYslZpLTcJINau6hw=;
+        fh=8KPHdAqrV8HLjb/E3dQjJE9eXsKd/5Q6zK0J5T/d+3g=;
+        b=caMcRALufsBXk334oZkWq7KMZE0LH3E133Qr9yh+XgJvVVO/r2rfhbdY7l/x5fleEY
+         /esz+y6xUgP4SsCTM/qJEYmHmndxAno7rOiJlcVcn9yLr8Y5rsuKrMpW/NYBzyGVYfLJ
+         OD4+aYv85uEnxb1b5YMJhq0BltJfOf0w5bKx2wy11vXa0Fv2U1Y/AvbNPooKipycI2f2
+         dX8s9FJb4UwIAJliIh1Oi+Gdt5LABbtHh0av7OdqWeWJi1pvONtsAvpa9hLm32rQl9s/
+         RF1h5nUPbmtrElrvvcgAvivvRuV0Hu3jXSSu2AYqtyflxGaXL6PtkN70yWnfRFlmTgHw
+         KYlg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797302082; x=1797906882; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=B3VwLIN6ybLI7vKizZFK/h8x5GuYslZpLTcJINau6hw=;
+        b=b6fIwb7sJr4MvK+rYdV9A3i0H53T3IguDsHB+SDW8rwYcchPfamIMJLy3l0Ys3Kain
+         IgUvt9ApVEl1IE9GS0YvK4elJO3KElaDJw/R9qZCMKwa5PLHn9NWXDLwo+2SHKlcLIWz
+         wTbyId6UVpW20lnZ+lFna3waYt8sSK4hwoQ2Zd0vdfBQgAtqhtdIrTcMAQSLBrEFsGvg
+         OHsTjU4maa92lqeOoPAsRJOqlSehk9VVekGYeCtliHEhs3S6GEjDrtew0H7biQgKtcR0
+         fs+oCB7SvGpjnNmWS0Bnc614mBKlNZJbUw66/sdOb2xcym9xF071r4tMHWRXyHa7jkoO
+         6vRA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797302082; x=1797906882;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=B3VwLIN6ybLI7vKizZFK/h8x5GuYslZpLTcJINau6hw=;
+        b=m0i6tXYAyMoBuThR455ru3qN7XoQPdBiOxKasKIqCmesnl42+uQ09LjrEhY02h+EMp
+         ULlKi/YvRJ+3YW1FcqqI8suEss5fZb63R+tMfuT/ktAtk6jdz509SG3zLJvdgBOGlTsO
+         EcroPDT95NKUL0J90jj37N2cpYDITfatBs/7gTDFEToeeJfIjJCmGdIsfIZi8ribWmJu
+         HM1LsOmQzC4518MGpWgO74ZWp2F1UC+92409UHvZpYSVHWlJRUs1ORncUr0t+GJOG6/p
+         vxz/c2wnMnu6FiCVc1MUIPYQK2SB9y+RdYToJD1gE1eYqnQ+HnTRG4LekAAFBEbGxMX6
+         QaTw==
+X-Forwarded-Encrypted: i=1; AL+hErFmWFXKp2TEtdccAn5n7Bs7T3qXd7UO3bfte3tGlgMuWU8w1MTh1sYusJOeAIoaePLRp4zFJ4BuznEIFww=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8ToHHrddm+AbhRyAmZU5IzZ3g0i2UlBy9Pm5qUcCdueABHZw2
+	Rtps2Cn1TXFUBZ8FE7a5kvfV8tkl3Sq8i41NMEWzWhgA5xkY2Wf6U/r9Mv9Nsl7O46uuiTXdrPI
+	SY517NxIMn5anFyqqpSveO3Txw8+zF9k=
+X-Gm-Gg: AZFdTZcIvXenGjbH7BUcvwktNvv6LHR/EYkq7hRc9agzHMkowlScfTAkTTveTnoL3xB
+	WzjrOMS9W2K9CDAdX61yAyEFZb3EsYQp4Pnbpcskh1ySNe4D7fXNJznuIIslObys4i+omkZwTEZ
+	ggp+9KLXrpoVyxpiibie0fsyPjF6TWEdhmTP9dQ4PHve6Jag3ByJ3jgw9VyIQI9n4LxmXhuqdJQ
+	bHdxtTRjcEdYdL3qOmapw3oM+lQjJSiGdhoSzhciWUnwMoeMwFARiuXy2uf93LL3EfB4oapgsmC
+	+hvibknTdLSEYvw1N/dwfZjy0DSaxz0rasOCMB2v3MH39kwcKqV3aPtCHa9TjIS9BaczqlWSRks
+	zpAHC4GFD99N2KtPxRfFKxRRn9L8Qx4Z9xa1AeeFoK1gZVeKZs29rmVrppv8NGUw67BrTL6yvGy
+	D02Bv9ihiFYNT/caC4E1UAU7Qo7Yxsuj77wcFtICJz7igpBEFISmpNFlHNdnPwkg55klrw
+X-Received: by 2002:a05:690e:4791:10b0:67b:e78c:43da with SMTP id
+ 956f58d0204a3-68067e1f8a1mr1705653d50.122.1797302082331; Mon, 14 Dec 2026
+ 18:34:42 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,100 +105,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261214-kbug-l2421-v1-1-5f129dda9bdc@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAD6nIGsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0MT3eyk0nTdHCMTI0PdtCRTY7NUMwtTMzNTJaCGgqLUtMwKsGHRsRB
- +cWlSVmpyCcgEpdpaACvMMhBuAAAA
-X-Change-ID: 20261214-kbug-l2421-fb536e685665
-To: Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>
-Cc: Griffin Kroah-Hartman <griffin@kroah.com>, 
- Bryan Wu <cooloney@gmail.com>, "Milo(Woogyom) Kim" <milo.kim@ti.com>, 
- linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Zijie Zhao <zzjas98@gmail.com>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797302079; l=2342;
- i=zzjas98@gmail.com; s=20261209; h=from:subject:message-id;
- bh=vZ1LzSDc1PXVYqcJ03EmIYMPSqyscCvP5+nXlC61F+E=;
- b=PUAQIPC2e94lOAkvRVZn1DsRS2G/lX5dMvLGHn9ZOnbHzVnfl/PgHRDQKlEiFoVaAygLHUUZT
- a9wW/2FqNBUD/8Kk6Q5sVJaxlNx3zMH6dwKoMsaCMYvVlKI+ps4wQvS
-X-Developer-Key: i=zzjas98@gmail.com; a=ed25519;
- pk=HjBxYGLAafapgD/ZkFAPuZPQft4Em3KsG+24pbfhdm4=
-X-Endpoint-Received: by B4 Relay for zzjas98@gmail.com/20261209 with
- auth_id=1816
-X-Original-From: Zijie Zhao <zzjas98@gmail.com>
-Reply-To: zzjas98@gmail.com
-Content-Transfer-Encoding: 7bit
+References: <20261214174009.95841-1-ekffu200098@gmail.com> <20261214174009.95841-3-ekffu200098@gmail.com>
+ <s7gizxnhnemalm6oam7ymm6nmwavjmykceq6v76mjg32dvtqbx@gl4ychxpujrv>
+In-Reply-To: <s7gizxnhnemalm6oam7ymm6nmwavjmykceq6v76mjg32dvtqbx@gl4ychxpujrv>
+From: Sang-Heon Jeon <ekffu200098@gmail.com>
+Date: Tue, 15 Dec 2026 11:34:31 +0900
+X-Gm-Features: Aa3M54rhNzsvn47M3X09URhP5H7j9CSse7iIl4Y_HYsQUw0Xihiak3DuOjkayTo
+Message-ID: <CABFDxMHJm3EzA8oZGZUXfuqM2f8Pha366MdLA2-d+P46X+z0UQ@mail.gmail.com>
+Subject: Re: [PATCH 2/2] crash: fix wrong reserved CMA size in log message
+To: "Liam R. Howlett" <liam@infradead.org>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Baoquan He <baoquan.he@linux.dev>, 
+	David Hildenbrand <david@kernel.org>, Mike Rapoport <rppt@kernel.org>, 
+	Pasha Tatashin <pasha.tatashin@soleen.com>, Pratyush Yadav <pratyush@kernel.org>, 
+	Frank van der Linden <fvdl@google.com>, Jiri Bohac <jbohac@suse.cz>, kexec@lists.infradead.org, 
+	linux-kernel@vger.kernel.org, linux-mm@kvack.org, 
+	Michal Hocko <mhocko@suse.com>, Vlastimil Babka <vbabka@kernel.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Zijie Zhao <zzjas98@gmail.com>
+Hi, Liam
 
-lp55xx_firmware_loaded_cb() passes fw->data to
-lp55xx_update_program_memory(), which parses it with sscanf(). The
-firmware buffer is fw->size bytes with no terminating NUL, so parsing
-the last byte of the program reads past the end of the buffer.
+2026=EB=85=84 12=EC=9B=94 15=EC=9D=BC (=ED=99=94) =EC=98=A4=EC=A0=84 7:35, =
+Liam R. Howlett <liam@infradead.org>=EB=8B=98=EC=9D=B4 =EC=9E=91=EC=84=B1:
+>
+> On 26/12/15 02:39AM, Sang-Heon Jeon wrote:
+> > reserve_crashkernel_cma() prints the requested size, but the reserved
+> > area is rounded up to CMA_MIN_ALIGNMENT_BYTES.
+> >
+> > For example, crashkernel=3D128M,cma on arm64 with 64K pages prints
+> > "crashkernel CMA reserved: 128 MB in 1 ranges" but reserves 512 MB.
+> >
+> > So print the size of the reserved area instead of the requested size.
+> >
+> > Fixes: ab475510e042 ("kdump: implement reserve_crashkernel_cma")
+> > Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
+>
+> This just for a backport?
+>
+> I think this conflicts on mm-new?
 
-Parse a NUL-terminated copy of the firmware instead.
+Oh, I just missed the conflict with Usama's work [1], which is already
+in kexec-next. I don't think a backport is needed for this. Please
+drop this patch.
 
-Found by a static analysis tool.
+Sorry for the noise and Thanks for the review :)
 
-Fixes: 9ce7cb170f97 ("leds-lp5521: use generic firmware interface")
-Fixes: db6eaf8388a4 ("leds-lp5523: use generic firmware interface")
-Fixes: ff45262a85db ("leds: add new LP5562 LED driver")
-Fixes: 33b3a561f417 ("leds: support new LP8501 device - another LP55xx common")
-Signed-off-by: Zijie Zhao <zzjas98@gmail.com>
----
-The fix and the changelog were drafted with AI assistance (Claude Code),
-then reviewed by the submitter.
+[1] https://lore.kernel.org/all/20261106165142.2847916-1-usama.arif@linux.d=
+ev/
 
-Testing:
-- Compile-tested on x86_64 (allmodconfig, W=1):
-  drivers/leds/leds-lp55xx-common.o; no new warnings.
-- checkpatch.pl --strict: no errors or warnings.
----
- drivers/leds/leds-lp55xx-common.c | 9 ++++++++-
- 1 file changed, 8 insertions(+), 1 deletion(-)
-
-diff --git a/drivers/leds/leds-lp55xx-common.c b/drivers/leds/leds-lp55xx-common.c
-index e2c55ce5d92b..a3be76318681 100644
---- a/drivers/leds/leds-lp55xx-common.c
-+++ b/drivers/leds/leds-lp55xx-common.c
-@@ -244,6 +244,7 @@ void lp55xx_firmware_loaded_cb(struct lp55xx_chip *chip)
- 	const struct lp55xx_device_config *cfg = chip->cfg;
- 	const struct firmware *fw = chip->fw;
- 	int program_length;
-+	char *prog;
- 
- 	program_length = LP55xx_BYTES_PER_PAGE;
- 	if (cfg->pages_per_engine)
-@@ -259,6 +260,11 @@ void lp55xx_firmware_loaded_cb(struct lp55xx_chip *chip)
- 		return;
- 	}
- 
-+	/* The firmware data is not NUL-terminated, the parser needs a string */
-+	prog = kmemdup_nul(fw->data, fw->size, GFP_KERNEL);
-+	if (!prog)
-+		return;
-+
- 	/*
- 	 * Program memory sequence
- 	 *  1) set engine mode to "LOAD"
-@@ -266,7 +272,8 @@ void lp55xx_firmware_loaded_cb(struct lp55xx_chip *chip)
- 	 */
- 
- 	lp55xx_load_engine(chip);
--	lp55xx_update_program_memory(chip, fw->data, fw->size);
-+	lp55xx_update_program_memory(chip, prog, fw->size);
-+	kfree(prog);
- }
- EXPORT_SYMBOL_GPL(lp55xx_firmware_loaded_cb);
- 
-
----
-base-commit: b59f5b4ad729d93bdee9fb7fdad39427241c7e92
-change-id: 20261214-kbug-l2421-fb536e685665
+> > ---
+> >  kernel/crash_reserve.c | 2 +-
+> >  1 file changed, 1 insertion(+), 1 deletion(-)
+> >
+> > diff --git a/kernel/crash_reserve.c b/kernel/crash_reserve.c
+> > index eee37a11380c..84b8d31cfc55 100644
+> > --- a/kernel/crash_reserve.c
+> > +++ b/kernel/crash_reserve.c
+> > @@ -500,7 +500,7 @@ void __init reserve_crashkernel_cma(unsigned long l=
+ong cma_size)
+> >                       crashk_cma_ranges[crashk_cma_cnt].start +
+> >                       cma_get_size(res) - 1;
+> >               ++crashk_cma_cnt;
+> > -             reserved_size +=3D request_size;
+> > +             reserved_size +=3D cma_get_size(res);
+> >       }
+> >
+> >       if (cma_size > reserved_size)
+> > --
+> > 2.53.0
+> >
 
 Best regards,
---  
-Zijie Zhao <zzjas98@gmail.com>
-
-
+Sang-Heon Jeon
