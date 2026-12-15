@@ -1,57 +1,49 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797295187;
-	b=u+y8/ZjWfLQ71MZPWZZK2u6ZYjQRZH7ofBBDRhI+UgUvmNpSDNqZgZ9+o8R7WSOAvhm9
-	 bd3KKAKIpS97U7PUKyPuAXfWDVOiUnwUJuiFu9G88hMyMqlxT2x2xN2P5D0X16Lcnvmqg
-	 6ipuTcWxfZg7A3PIjbmqFDV8LF1LPxbiKIy/x7d4UwYDEUB5o2EaIsWGIAkYTOahdQQK+
-	 4b4PweoQcwd46NBV60Kuic6le4REUKkjuhunW99F+nQz7WQT++PuKpa31ix3fFFHJTtiw
-	 3t6nPtk57vezoaOpZw0dcjbJGluqVzxzFAVpabHOee9PTQecrtNNOzT9JnJzbcJvH3w==
+	t=1797295206;
+	b=w3/GqNn/TYJXL7VWX9E+PniwH5Tq6ZHVJrbs3HWTFK2jy5KMUAT1IXj6LY/fm2fGIUzn
+	 QQ6xrLYQkTFxyMtZsCOMLZRR4NWhxFTQkXvl6E4a29r/8i8rh8iVj6vGWANOlRH97nN5y
+	 X51pAaf8lnYzlF5TtKNkISlwpth8/qy6T1hoLEM0uBAoT5PE9SXhEpZy2b81rkdjieB/v
+	 Y2Fhc6xYKbt48PsgWZKlxXCYT+q9tv4J+a+SVvEu4O3KEYbtge5PAoT58B9zegTyWYq5q
+	 QyFdE7bobNh9oyk1mf+bc9CIOfSVb+c4RwQu68Q68GLR++Q+vzx2oGsApowS8vEuy4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797295187;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=X9HOM7Bd2fIwevMxWpU61czXTjjIhbP+1mgKBTRhIPc=;
-	b=I+5P3jA9380uCGoJmFZ/f6i4rDa0dsBTst/wlSQuVi8cnIqKYRNiryp5pQYAPg2paVm0
-	 qvFzdmpQ8Tvekew7cCMG6le0hoZH/TdAAJ6hi7K2l9s61FBhRnarUjoNueefuT1pgxdNC
-	 uoDUo4H/aoCaijJI8kQJKKyAbm3w6T0hFbBN473W/kK2Bzjeu0ce4g1+IJ3m+QztUe0Ji
-	 qTw1adXf+fCIdtTSzDEoaQycW9jJzhPuAV99w9RWnN8PKYU8srBuo2QemWGYANhoBnpYf
-	 3keJMESTNEa0iA53Xhc8nblmarBUu0IUMycmueNuRCN2h2PBpD3cOqVDEw+X6xi0KLw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797295206;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=Aq0DvezvYJNhpG3vkIY7/XmmjVRcAusDnjHZ4wahsIM=;
+	b=Y0ZFzaqgrE8Qmu9aitTG3dsGUILwWVyqtBoaaEBhp2mDKSzmvzYRJXL+ofPwBfsqIUJq
+	 vwR4s1QD2NEVWQ/7nBMYNjNbdhfqWI8wvVV7+AWLhFs1KmSSSj6NK0vyGWJsnFLmqMTFU
+	 JrjSz8P9pQKX3YewBXK8wOZ65jBRDk2IlbgVKLX1qOXflyOR8pGPIUwcjbv0WIafIjyu5
+	 OpnU6XSCJVgH601Oj8p/phHHqLmo0OaJ29BdqQmnZebaYPFt16MLnH+/Dq2+FQtJ4pM2M
+	 nlkafYI6hz2hrgAAwplBpDwHeqwO5axH02qf4ulffb5CYo9GwHOcL+IbLF4BQtjRA4Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gML76qau;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjScWF5r;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 12750606A31D;
-	Tue, 15 Dec 2026 00:39:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5557C606A321;
+	Tue, 15 Dec 2026 00:40:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gML76qau
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BEE651F00936;
-	Tue, 15 Dec 2026 00:39:45 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IjScWF5r
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DF30C1F00936;
+	Tue, 15 Dec 2026 00:40:05 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797295186;
-	bh=X9HOM7Bd2fIwevMxWpU61czXTjjIhbP+1mgKBTRhIPc=;
-	h=From:To:Cc:Subject:Date;
-	b=gML76qauU8NN0Wm7HLnxYrWSaLkGz2sUkmsKttbKNt+KzDiU5lTd3CulozDVZ8EK+
-	 wTCaeXoqKSq5f0lp1CpahyA8Ps8sQV0gU0AFmsrtx1aPC7N/Dt/xToeaztvX+fokfu
-	 4hZZMdV4KnFcR2eFeX7qqQtPpPRcmw6CvYQRZD96KN9EdV/PPd+5f870cn2NJs03Hy
-	 UKWxIaakQjYhxPdZXMOUr2XoPcIx8pdXpuy/uphDtQlCVlAXjvJ2DYNOEu0lFE3zJB
-	 cvZnwtYT0LV2OHW/sQRNtas1IYaShxPdH63PmT8J6MH171iOqeOThlduJquaTBsBWH
-	 HrM3p3F2Tc2Aw==
-From: Sasha Levin <sashal@kernel.org>
-To: Rob Herring <robh@kernel.org>
-Cc: Sasha Levin <sashal@kernel.org>,
-	Nathan Chancellor <nathan@kernel.org>,
-	Nicolas Schier <nsc@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	linux-kbuild@vger.kernel.org,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] kbuild: Build the dtbs target directly in the DTS tree
-Date: Mon, 14 Dec 2026 19:39:44 -0500
-Message-ID: <20261215003944.737513-1-sashal@kernel.org>
-X-Mailer: git-send-email 2.53.0
+	s=k20260515; t=1797295205;
+	bh=Aq0DvezvYJNhpG3vkIY7/XmmjVRcAusDnjHZ4wahsIM=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=IjScWF5rIgqKs53uZ/gh0rtvKYd9nCM9+sbXddgjV+hnQQQA424PXHUGjg7dL338a
+	 LDMjPZOmd7/756V3pVAPHS4035pcscgKBo7LNr36pwCuRwK5zs2V5pm6X/GELhWWqv
+	 7jn2f/DuER0pcgsRQvNqjCU3JSQH6SdOU2IJllO80WZiPPmaXfQRviJB3rWQt3qKiU
+	 2kROYo/a05mauLSySd0smCFVeEufEkXqb2RnIKi+KqvmXKWsHcINg2W/2QyOdK/Avj
+	 ulll9N6cBb4jGK3a7nW1V9/gSgJG6Jb2hs3RC1epckWyhDX1kvSCcRX1wEvQK2NDpV
+	 +UTwyNUIIMVzg==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id D3C5D3805DAD;
+	Tue, 15 Dec 2026 00:40:05 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,54 +54,47 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net v2] net: macb: subtract TX ring DMA base when
+ computing
+ TBQP index
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179729520465.3760603.9002213358085496668.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 00:40:04 +0000
+References: <20261208160357.61923-1-idleassetsd@gmail.com>
+In-Reply-To: <20261208160357.61923-1-idleassetsd@gmail.com>
+To: Harry Bit <idleassetsd@gmail.com>
+Cc: theo.lebrun@bootlin.com, andrew+netdev@lunn.ch, davem@davemloft.net,
+ edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ conor.dooley@microchip.com, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org
 
-Since commit bb95b7759d50 ("kbuild: Support directory targets for
-building DTBs"), "make dtbs" goes through the single target path for
-$(dtstree)/. That runs Makefile.build with obj=., which parses the
-top-level Kbuild and the .cmd files of its existing targets, such as
-kernel/.bounds.s.cmd.
+Hello:
 
-dtbs only depends on dtbs_prepare, so in a parallel build of the default
-target it can run at the same time as prepare. When prepare rebuilds
-kernel/bounds.s, fixdep writes kernel/.bounds.s.cmd in place, and if the
-dtbs side reads it half written, the build fails:
+This patch was applied to netdev/net.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-  kernel/.bounds.s.cmd:5: *** unterminated call to function 'wildcard': missing ')'.  Stop.
-  make[3]: *** [Makefile:2253: .] Error 2
-  make[2]: *** [Makefile:1671: dtbs] Error 2
+On Wed,  9 Dec 2026 00:03:57 +0800 you wrote:
+> In macb_tx_restart(), TBQP holds the lower 32 bits of the current TX
+> descriptor DMA address, not a ring offset. Dividing it directly by the
+> descriptor size gives the wrong index unless the ring base is aligned
+> to the ring byte size.
+> 
+> For example, with ring_dma = 0x4000, slot = 8, desc_size = 24, and
+> tx_ring_size = 512:
+>   queue_readl(queue, TBQP) = 0x4000 + 8 * 24 = 0x40c0
+>   tbqp = 0x40c0 / 24 = 690
+>   macb_tx_ring_wrap(ctx, 690) = 178 (expected 8)
+> 
+> [...]
 
-Build $(dtstree) directly again, as dtbs did before that commit. Pass
-need-dtbslist=y rather than the old need-dtbslist=1, since Makefile.dtbs
-now uses the value as an always-/dtb- suffix. The DTS directory targets
-added by that commit still go through the single target path.
+Here is the summary with links:
+  - [net,v2] net: macb: subtract TX ring DMA base when computing TBQP index
+    https://git.kernel.org/netdev/net/c/09240c68b47a
 
-Fixes: bb95b7759d50 ("kbuild: Support directory targets for building DTBs")
-Link: https://files.kernelci.org/kbuild-clang-21-arm64-android-allmodconfig-6b2033cd1849c4b872180392/build.log.gz
-Signed-off-by: Sasha Levin <sashal@kernel.org>
----
-KernelCI hit this once so far. To check the mechanism, I truncated
-kernel/.bounds.s.cmd in the middle of its first $(wildcard) line after
-"make prepare" on arm64 defconfig: "make dtbs" then fails with the same
-error, and with this patch it builds and leaves the file alone. The
-arm64 defconfig DTBs, overlays and dtbs-list files are byte-identical
-with and without the patch, also for a clean "make -j24 prepare dtbs".
-
- Makefile | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/Makefile b/Makefile
-index 64f6eb726a865..0e5ce53a8f57b 100644
---- a/Makefile
-+++ b/Makefile
-@@ -1677,7 +1677,7 @@ ifneq ($(dtstree),)
- 
- PHONY += dtbs dtbs_prepare dtbs_install dtbs_check
- dtbs: dtbs_prepare
--	$(Q)$(MAKE) $(dtstree)/
-+	$(Q)$(MAKE) $(build)=$(dtstree) need-dtbslist=y
- 
- # include/config/kernel.release is actually needed when installing DTBs because
- # INSTALL_DTBS_PATH contains $(KERNELRELEASE). However, we do not want to make
+You are awesome, thank you!
 -- 
-2.53.0
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
+
 
