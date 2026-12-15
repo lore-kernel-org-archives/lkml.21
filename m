@@ -1,99 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.58
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797332928;
-	b=3NZ2mNsMquT47WQ6gT6iGOLVjNRjKDUMNhwu3oIcfh6X+YDDxgC6YjEyVozIWIyza7dY
-	 DV4Qx31MhY/R6VbWW+fYDvCpzWHPuZ3PqtuUIKVEnKiF3s7ew8i/kPhJfvOpma0fD9b+8
-	 q8WFkHdjq2FdzpJSYPOGITRGTwP/HxdUwbRzFNcoO5hp2nesX9QtT4CqtgD8xNs4Fg3tK
-	 B+rIvh89CTJTCLhlctKrQl4v53XMETQ+OKBh2EriJ7QO3x2S6kYXDSI68wW9NksDN/8I0
-	 3kLjPmlHSYPL2FEfs4SG6tu3XtaJ3dB8ugmKa9RGJAnLRSXyaCWMFV5YqGbrzmkHAHQ==
+	t=1797332995;
+	b=baGpZBcHzr0S1o3cb0+pfBhO2DfHI6v7P1CPZKyJuf3+FdIKZXaZDZD/jVpaPiThBaYX
+	 OdVHmN+ZEqP0gDnGbZwMye0wSL1XmT7EDcMry2/If4UGPeryTYd+Nf2K62mV7ZDTT/mLe
+	 yZWym9ky+wq/A1GPvz1Iq9PqZthq/kzmve2a2vy86yFsJNGa7VgNz6tm2N3kidCP7nyQI
+	 YZWf7KJcj1NAKHty6SiPEMkYvFegA3aghc+qeeWHIsm12WLh8HS5m4JoMuXrqULdJRUIz
+	 wogXYLJqcK4cLNRbKr/bM6qzleACZC5BfYpbSdWqagbc5snrcsuULKaeOCBTJidZEsg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332928;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:Content-Type:
-	 Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
-	 request-id:X-MS-Office365-Filtering-Correlation-Id:
-	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
-	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
-	 X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=MKlNQZODlE+UNP4MD8vRlpATkUSHtS9fWKMqyQhgiaY=;
-	b=5fCuqOR87u87UjFY80qEu7NcQvTQV04ImPO9NBVk/ZMgbMKxiOjS0uKE8AeVFPs8WPpe
-	 eeGphIvIi31gkv0hsWQ/eFJZIWROXO2L60JjIvJDL8F0CJ7Z2YFAs9G8+5TWJBAhP5SJs
-	 f/nhWoGMxedWAEZKnMoKd99eTM1iqpgAw92P0YEjZzCK9J6E/mN+doIFfqf/N1973mdPJ
-	 oRtO3mS2nJBQf/xYERJd2Oeoax3qwMmriioip35okZM793w/TesmBqmo03wcZP8twgq0f
-	 nI8OjpNDNyccg3jWt8qtCmZsn0JAw34VYbru0DOTngCz7isxAIYa9d4OCYYwvCKovRw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797332995;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+lTXSPTxktZJbuRRd0lq+7rdosZb3QRj/+Z2eRBssq8=;
+	b=3RHrJyTTbzjUJ/6IKrSkhnhyc5vncLNM+bhju6bJNx0LMcz6PkCN2aY/3C9Sb7FG7fk6
+	 tK7q/RoGL4qqWN6HClFockxTC0ZOVEWIFNU9uma0/y1uOGCT8kzQiJ6BHTk47m65mtB/g
+	 T+skTXTAz6lqpniudekG5nmiNYVKPTCdG+z1fULOKFn1OjwEEiwmHthsSBUvziv9qL9S7
+	 rx2BXHhOyYPcZYgwsgRaTMQF/jiHygn5eWT6D5NBe46v9nj3YY1hWWI8I8VKVbg7VHG1r
+	 fqueazeM6c3K9FBidhp/K7rM94tgGpx9hKbfIWCN85VpKwgBu9OJ1xYPVDAIdBAEOWg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=BTysztzm;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.70.58
-Received: from AS8PR04CU009.outbound.protection.outlook.com (mail-westeuropeazon11011058.outbound.protection.outlook.com [52.101.70.58])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SDOdThtj;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CCAD6606A31D;
-	Tue, 15 Dec 2026 11:08:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CCAD6606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 205DC606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:09:54 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=BTysztzm
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=gF+TJynnN1GguOgxi9K16XUryGtreABr6/0E8P6/AsCcJcW5JqYGRQqsAR0NmcKulDQYL7vSZhiVlISQp30rDBzVeet2m5EjPsaelCh9OjEUAmxHKkVSp3RbjR1BASy91SO3NuLp7EB0NBXQSz4HNjJrH+BSotUGHsX/uOA4bvi4COR/nW36v0cC+8E4OeV3GB1RhTGa/9KWkguO6YQUPUHIYuOh4NDXiZqNkQ+2Ou26VcxLwRMeTyhDerOKTpIrgYKcyA66au1nEKZZAXV/EGnXmGJch0zxaQDLktcPlRdInCLabOq8Rr+ttHQpHkjvMxrO0ESxMySFHvi9e1hTOg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=MKlNQZODlE+UNP4MD8vRlpATkUSHtS9fWKMqyQhgiaY=;
- b=fDaJoXrX7dffpkXWECWdikYhD4eZ5i5pp99efMt9ql/PMDupCHsxNAgMbe9w03UAMTRaHzXCpG+5wob8bYczu5pEAejPEoQfD45eawcdT4KZZy7pgEiALz7UnbDjRM5oYLM2xVCX89y7F73AQJGwwqBdvu1MrZAzo+PH8JnLpW38Bb0V1WV8VonrXTyToogyYFtgnNIMWfbOIdQKP/M2TJ5WMRg56hmKf0h826LOMm1W3J9JpPf8nYq8NJDohu5A7//dEvXx0GpKMPUWE2Ev6IzaY1e0qwmZRSOA/jZdMqMQ4xSEzsIWfcoAzcItVBJdr0C8PHgDYXRz/0wbSsEnUA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=MKlNQZODlE+UNP4MD8vRlpATkUSHtS9fWKMqyQhgiaY=;
- b=BTysztzmuADlCF8QoZCcF4QmSx416Do7PLbLXPWD/JRzVZmSQT4V/DzPFHPkgrB4Ex83+M7oHyj/T7FkCRsR9I+2JVNzc8gBM4mEMuU1fA4E56+BVbmOuuEV4brWbNli0ZMqJwOpdJ7jzkKlRz3T7yjUJO+oJGrKwbUAiakIPl1LAMWLE37C67/gQpKnonrPv3oIWCYziWhGxitNwkvGIkJoMqxZ6bi3nusxHboqxykcIh8JIkiGWshKngaNyTtXZ2p6a32JB29D1kdYVAFV9DAFW2+g2hAF5g1gfNlIXWzq+eWmDsQqcfF72Lf5gXdzdGFVPnrQuurMay5JvkiHag==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from AS1PR04MB9358.eurprd04.prod.outlook.com (2603:10a6:20b:4dc::19)
- by DB9PR04MB8380.eurprd04.prod.outlook.com with HTTP via P2P; Tue, 15 Dec
- 2026 11:08:44 +0000
-Received: from AS1PR04MB9358.eurprd04.prod.outlook.com
- ([fe80::677:d5bf:c3ce:3ad4]) by AS1PR04MB9358.eurprd04.prod.outlook.com
- ([fe80::677:d5bf:c3ce:3ad4%5]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 11:08:44 +0000
-From: Sahil Malhotra <sahil.malhotra@oss.nxp.com>
-To: Jeff Barnes <jeffbarnes@linux.microsoft.com>
-Cc: linux-crypto@vger.kernel.org,
-	herbert@gondor.apana.org.au,
-	davem@davemloft.net,
-	horia.geanta@nxp.com,
-	pankaj.gupta@nxp.com,
-	changwei.zou@canonical.com,
-	meenakshi.aggarwal@nxp.com,
-	tudor-dan.ambarus@nxp.com,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/2] crypto: caam - fix in-place RSA DMA mapping
-Date: Tue, 15 Dec 2026 12:08:43 +0100
-Message-ID: <20261215110843.3397709-1-sahil.malhotra@oss.nxp.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261209172201.78203-1-jeffbarnes@linux.microsoft.com>
-References: <20261119195948.816661-1-jeffbarnes@linux.microsoft.com> <20261209172201.78203-1-jeffbarnes@linux.microsoft.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-ClientProxiedBy: AM6PR04CA0005.eurprd04.prod.outlook.com
- (2603:10a6:20b:92::30) To AS1PR04MB9358.eurprd04.prod.outlook.com
- (2603:10a6:20b:4dc::19)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SDOdThtj
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797332994;
+	b=J6TUg6TRbMMki38YR/or2xxuOkOSbLW64sgPxyV2AQeiGooJy0e4Bzoq3oZNwf4ZLyO9
+	 S+GVojuVGX9gG1UZqQWfSziKmTs49eEjJ7VBr79gFtB4OfYHVxShNc1gJTZCKcjEbOjZ2
+	 osB92IykLx69N4DaftUNHuLRk2tOmIsNgMEUJDb+UAelFNgetMwrah4ZlDfnVJX7c1JC/
+	 fyC6G7EXOn8bouaM2oFPkYKr94jnIEWnIdkz4bT47DQ8GnWbSOLyLx5OSzqmCnvZkEKZX
+	 +GTS+GGncjJ6kTDn4Gte9ILvYngi7GF130PgxmicvnkPVzcyhqzMARhS9Oj92f8c/sw==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797332994;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=+lTXSPTxktZJbuRRd0lq+7rdosZb3QRj/+Z2eRBssq8=;
+	b=JGiEqI1KEd452gIaMC6drtx0S/6KX/pzjsT1A4vFV+7qF3YTB3Sc+Ik0wAiBB3KYd7+3
+	 NTtQAv6uHYuDQSJWk6mUm263XsJ03E7bYCimbaMXLJGDc+mkG7Q+z1BEkCZgCqrcW5S+3
+	 6+zThOLqNkxhmbI8/jP2WaJKJGviVuPunvudq7dFeGPHWwOmZPWUm+PoVjDDGUKmgKzcS
+	 hn3NneYT3Ybf+O1bwYPqP9yPSaWnjiHnOo0+Amfcn5D5UQSFq/tpxyhZruiiGCFCfaoyN
+	 bTjV1TzwjdDEYzkWpfKBDbQ3CQsnB8twpTN6Q4iQC/XOyE+wnEPwdQgkON8awqJT+XQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 1C2F71F00936;
+	Tue, 15 Dec 2026 11:09:54 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797332994;
+	bh=+lTXSPTxktZJbuRRd0lq+7rdosZb3QRj/+Z2eRBssq8=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=SDOdThtjV7gx+aDeRQwofnWDpMqaBNirXB5uHT61bdbSJNzr59sdiyRYzIoUKLiAx
+	 F+lwmeS/9FmlozzTszOwLQORZazDhSvenjbwMJqIIOxkCcmNcZeevimyvE15G8Om00
+	 tg7au6GAk79GdNpgqNga8hmvReVOSVyFIs8XZPMBjPVpd6bpmKoh5aMkQClRoEPMP/
+	 2WsjBQULvKIQJ4U8+0E9FxGoeX/lPkGXcjhpDn+LnyBpA2EsDFmHeC+TVis/C+4fCP
+	 yZWq4kwdr8IjJyx5oyvhDgLCj+SLUGhJCVcXdkpto6/p/VL12mmI1BEIElcJO1pbX1
+	 B+5+UkMazgIcQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 68AA9540B3;
+	Tue, 15 Dec 2026 11:09:53 +0000 (UTC)
+From: =?utf-8?q?Andr=C3=A9_Jerleke_via_B4_Relay?= <devnull+andre.nadox.se@kernel.org>
+Date: Tue, 15 Dec 2026 12:09:50 +0100
+Subject: [PATCH] drm/atomic-helper: Don't force a modeset if "max bpc"
+ changes
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,81 +83,119 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: AS1PR04MB9358:EE_|DB9PR04MB8380:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: d5ee49c0-8133-4601-bd7d-ca509f76e393
-request-id: a5f32a04-b9ce-4f4a-dba7-08df5a9bc8ae
-X-MS-Office365-Filtering-Correlation-Id: a5f32a04-b9ce-4f4a-dba7-08df5a9bc8ae
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|366016|19092799006|376014|1800799024|56012099006|4143699003|11063799006|18002099003|22082099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	Uj2CivSF2VgaX22mQwrvNuXRLbG4v9KtLAXxm/FKuCGUMbVdcCnmnbkoqc+ggL0ImfOWOaMbBTwpcqlqK13OsbKRgPLGnZJocs0B3VVI4gstWjgArvzbK6plkqJ1gdHS14tTUsgsKMioimAZGIhH6vrM9TpDuSbv/uYPF8ejc0jlbRgreH/RCRXVbdLDOx9C6IkdyK3VFVx6D5zjxhoJBTdn1cUHr4ymlGz+kZ4hcRHv/cJdAxS8b+IcsWf4XOpvqP/wU9xWonh+gveFMxeK95wBnZR+zdhKe4tSucpP+mjSIa/co71cG5tOmtgblw3JWlk+JV5mJc9qDr9VY9pYpTfFy5PINL7AYLAbs4ZjW7q/BQHVQ7NTjPvD7554yMHyvAUfhR2frx6iZPqHeq/ei/9R8e5MfueqEBB+01Nd3lp10vG/m6jCtHq/KEcpO1bl8MRiuSw+yGJi4y2G00yiy8aYXNB8idfG7yRG95JdIw5o7bt3Vu7fyEqf+tJfAxh3cyT9NnaJi2GJzmRIwbyTK2vVmYsHH7byGdNMcYam13frOHfThqL4L5k+xZbOIVRgM7Rqal6cCjCZ/fJ9NNDhISp5pYsl5CDhteYuckXx4C1L7lnn+ct4oINElR0vLP1drRund5Gfu0q/LuMkbQKRp8hVuxmGux25kmZgIaszr+8=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(19092799006)(376014)(1800799024)(56012099006)(4143699003)(11063799006)(18002099003)(22082099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?NzJwY09ZRXUrVHNCZi83V0ZqZUdvZE92S1pGMWE2azZyQTFiZ3NxOXN0ZTdX?=
- =?utf-8?B?a2dZeU1rVFhhQXVtdURRMjJPSkNvUS9uNGoyQ2dpdVc2UGttSHBFMVIwZW9E?=
- =?utf-8?B?K2NMMW9DTFhLYVFOalRCVjhEZGhCV1FFK0xzUlRmVmVSRjM1MXVjWEtrMkl6?=
- =?utf-8?B?UldLMmhpZ3piaitXTk94Z0dMY2JCOCtTOGphV1paa0pWZ29Sbjg2RzEyT0NI?=
- =?utf-8?B?clpvU2ZiOGpFR0ZyQXMwUFByRHVpWEthcVgzR0VIK1oxRFVwdTk3REJaTDN4?=
- =?utf-8?B?SzJkV1ZVRHdtSjdUd3dPclBHV3RqaFRIdEtHb1loN0Z2RUo0MzA0bTdCZmI1?=
- =?utf-8?B?eExLcHVTeCsrSGoxMzhTK2xPRjNCeGM2dnZRaEtuYkIvOS9XTnAwejh0RmlY?=
- =?utf-8?B?ZmovNFphZktwU3h3eHgzdjVaSHpBVXFpTmNqSStDTi9UeGtrQ0hmTjZRZGJy?=
- =?utf-8?B?Q2MwbkFicUxXTXVMeUhpN3lMazM0VFRiM3hjT05NekplV05qS1A1UVJIclVw?=
- =?utf-8?B?VUhwUFlsdEhnclRJWGpMOHpzRUhVa1FCQno0V1ZBbXZ1TXdjL1g5a1drS0JG?=
- =?utf-8?B?WGd0c2hDTjlBVFI0cFpIQkZDU25Vb29ncXlRTDNWVWtuYmdSQU5DUjJLM2Zs?=
- =?utf-8?B?NFFWVktORE5MYmlwd1cwSkJpa1huMTdmNjMrOW1vYzYrTy9hanltM1daQ0sw?=
- =?utf-8?B?dHZRQmZ5ckxmRUFRb3EyaFJQZE56VVdXTjRyQlE2Zlp1aE5KN0pVLzA0d1RO?=
- =?utf-8?B?YVhCYlF3SElRd01BQWxWdTR1T1Y1UGVyZFc3WDdyRnNyUDFMUU1aVjhNdGNi?=
- =?utf-8?B?aXk5d3B3MVRtUW5SVTZvRTlXTjVsR25ySm05c3UxaUpWZkRhREZvaXZVS3NR?=
- =?utf-8?B?YnZXNUJZRmU0ZUIydjNKY2RWb1U5bWVCMGlNODZOeWZpUDNHc3pnQUx4aWZi?=
- =?utf-8?B?eUUwWkJTVzVpb0hBNFRFSnVrZjhpYjhVQW82NitmMElkS0JCR3AzZmYyOWpR?=
- =?utf-8?B?R0xubEtiTjZWVC9FM1FpamRjNGkvZkNucXNCdWNIVCttMHJQTDBheVBnNUhP?=
- =?utf-8?B?NlBoLytqZk1UNFRWTUNDTC9rTGtXck9wMGhJanZtR3dXZkNiQXJLQVBjVHIr?=
- =?utf-8?B?QSsraDFJY1dMSk5RSHVPYlBCaWs0TFY3VXRPYmNCU1VraG8xRUEvY2xDYVNF?=
- =?utf-8?B?eFVST1hXSGRvVG9BWkw1VnFvTzF0M0xTSTJsd2cwZEp3RkR4bnpqeWVjMTd5?=
- =?utf-8?B?Z3R4RGh6Z2hYNEFFME5NRk5lUXRaaHU2RkFDV1NKSHNZOHYxeWg2NXRERG9K?=
- =?utf-8?B?T2l4T0paMHdFblFqd29aUXI1MkN4OWdwWXdIU1V0WmQ5cDNGci9wN3U2UHZ3?=
- =?utf-8?B?SkUxRXhRbDFreFNpRXRNeTJyalQzWnI0QXlNVFBYNFBqeUZKTDg0eDc5V2lS?=
- =?utf-8?B?eHRkTGJiRHY3NU44bVpVQXJra0JDTVBiTTY4YnFpeGg3VHc3Sm44MU5zSkR4?=
- =?utf-8?B?RmRnUnBPNDM3VHZrQXJaMm9qNTJCUjh0MVFsU3NCQlJrTDdnUm1NamNobm5H?=
- =?utf-8?B?Q09Pb1BUS3RERnhzdEJMMTFjVFowVllQRkMweWN6MHhvQnpSc0ZEd0dLRkJo?=
- =?utf-8?B?MWF2ZWZLZVk3QmxsYzI4UmswUXpPNWxqcWRRTWdUN2lZYU92V2t6OGhCODBl?=
- =?utf-8?B?R3ZJYjIzbXJaMkxIbEprV0hmSDNTYWtTbVFOQ1hWY293bWRVUmpzdC9vYUly?=
- =?utf-8?B?ZGZRVmRIdis5dXdrc25pam9lYWE0NXhLcjBKcTl1QURwMlpUcllBUWx4RW9y?=
- =?utf-8?B?QlNIQWJYelRKdXcvZTM5UjBRS25janZ1RmRKOHpLS0VTUm1SUHVGYTM4OWc5?=
- =?utf-8?B?c0dtbW1JbnJDYVB4azBjY29NYmJZMnVpdVcyM0FPanRUc0hDS0FYREtwQUc3?=
- =?utf-8?B?aGlHbVpmbThMZXhhdnR6emFvY1MzcWhhWVRGNUNNV2Jzb1pjdTV5NjdKZVp5?=
- =?utf-8?B?RmxrS1ZodnVkNHpEclVRazV2VzBnK3h6N3FoRnU0VVhpcXlkdDE4Z1V3UVNO?=
- =?utf-8?B?cXQ3Z0ZvU0l4MUtBb01sa3FRSFJycG40NDBMT3ZqNG5qeUJWaWlwNCtMYmtF?=
- =?utf-8?B?NTJCRklEbTNoUW9Ba0ljekUxdlhCR2MwN1FUTjdDTUlETFJnRFFRMHA1WjEx?=
- =?utf-8?B?OU1acFZyb280TFVGbE1OZk5JWDltbHVORmRJd0F3R295VEF2aklNY2I2TWFq?=
- =?utf-8?B?TjJkRXJtTW9lODY2Y3VBVXpiYklFampiZmtzTXBGb29YSnJRZXlOVmVYaXJG?=
- =?utf-8?B?QUNsTHlTUU51RFIrZkVFV2JRM1RWazQ1V3NteDdSekNaRzA3WVZFaFRKWW1z?=
- =?utf-8?Q?n1e4gDxpHlQs4eS4B10kSX4Mg0VNBfDMjbryVLgD2aopU?=
-X-MS-Exchange-AntiSpam-MessageData-1: dQD/JlOJeBrMhA==
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: a5f32a04-b9ce-4f4a-dba7-08df5a9bc8ae
-X-MS-Exchange-CrossTenant-AuthSource: AS1PR04MB9358.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 11:08:44.6881
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: Sq5QbakQsIcscD0IoHUcgl/ad2AXZINon9jTCBhw3eOt1cW9IuwIjJfNdb4K+Lar7ZY1gCw0MC57bztDJvPOfDcPuFszmXCCqaChdXjZJ8aeuxQlOm33PiS8iuK+kcSe
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DB9PR04MB8380
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261215-drm-max-bpc-v1-1-e2c4d070045e@nadox.se>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0MT3ZSiXN3cxArdpIJkXTPjJAuzFAMD0+TkJCWgjoKi1LTMCrBp0bE
+ QfnFpUlZqcgnICKXaWgBZWLxTbwAAAA==
+X-Change-ID: 20261214-drm-max-bpc-63b86d005ccb
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org, intel-gfx@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, 
+ =?utf-8?q?Andr=C3=A9_Jerleke?= <andre@nadox.se>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797332992; l=4070;
+ i=andre@nadox.se; s=20261214; h=from:subject:message-id;
+ bh=nK5dlp6wBaUAI4/uJW6ZmxzXiNWG+m70xeYjMShfcLM=;
+ b=tCQoSZxlCTRoxyRw/5tybPq6+W+XZIrI6WtRIjnRHb/OBLrkHapg3mohWvMRJYuqD4D1ifhyJ
+ 44/0gVJna1SAZmb+74ovEVeStry+vfq+Dv0zUY30kyjYfOly86dwaQG
+X-Developer-Key: i=andre@nadox.se; a=ed25519;
+ pk=zdBmHvbvz6IHNfuYxvu6VS/9FTpJ+Am188Habh4YLsQ=
+X-Endpoint-Received: by B4 Relay for andre@nadox.se/20261214 with
+ auth_id=1879
+X-Original-From: =?utf-8?q?Andr=C3=A9_Jerleke?= <andre@nadox.se>
+Reply-To: andre@nadox.se
+Content-Transfer-Encoding: 8bit
 
-Hi Jeff,
+From: André Jerleke <andre@nadox.se>
 
-On Wed, Dec 09, 2026 at 12:22:01PM -0500, Jeff Barnes wrote:
-> Gentle ping on this two-patch series submitted on November 19.
+If "max bpc" changes, connectors_changed gets set, and that always
+causes a full modeset. i915 and amdgpu compare the old and the new state
+and skip modesets that aren't needed, but they only clear mode_changed,
+so it doesn't help in this case.
 
-Sorry for the delayed response. We are reviewing the series and
-will get back to you in the coming days.
+KWin changes "max bpc" from 12 to 10 when it starts. The internal panel
+of my ThinkPad X1 Carbon Gen 6 (i915) only supports 8 bits per color, so
+the output stays the same. Still, the panel turns off for about a
+second, right before the login screen shows up.
 
-Regards,
-Sahil
+Set mode_changed instead, like drm_atomic_helper_connector_hdmi_check()
+already does if the output bpc changes. Drivers that don't check if the
+modeset is needed still do one, and i915 still does one if the bpc
+really changes.
+
+Tested on that laptop with 7.3.8, together with my i915 patch for
+another modeset that happens when the driver loads. The panel doesn't
+turn off anymore when KWin starts, and the time from the start of KWin
+until the login screen is ready went down from 2.1-2.3 seconds to about
+1 second. Changing "max bpc" from 10 to 8 doesn't turn off the panel
+anymore, but changing it to 6 and back still does. The drm KUnit tests
+pass, and the new check in them fails without this change.
+
+I don't have any amdgpu hardware. I only checked in the code that it
+compares the color depth before it skips a modeset.
+
+I worked this out together with an AI assistant, Claude Code. It was
+used for debugging, for reading the logs, and for writing the patch and
+this text. I made the decisions, reviewed the code myself, and tested it
+on my laptop.
+
+Signed-off-by: André Jerleke <andre@nadox.se>
+---
+ drivers/gpu/drm/drm_atomic_helper.c                | 9 +++++++--
+ drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c | 1 +
+ 2 files changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/gpu/drm/drm_atomic_helper.c b/drivers/gpu/drm/drm_atomic_helper.c
+index ccfe3840d..c88cc5788 100644
+--- a/drivers/gpu/drm/drm_atomic_helper.c
++++ b/drivers/gpu/drm/drm_atomic_helper.c
+@@ -627,7 +627,8 @@ static int drm_atomic_check_valid_clones(struct drm_atomic_commit *state,
+  *    instead.
+  * 7. &drm_crtc_helper_funcs.mode_fixup is called last, to fix up the mode with CRTC constraints.
+  *
+- * &drm_crtc_state.mode_changed is set when the input mode is changed.
++ * &drm_crtc_state.mode_changed is set when the input mode or the "max bpc"
++ * property of a connector is changed.
+  * &drm_crtc_state.connectors_changed is set when a connector is added or
+  * removed from the CRTC.  &drm_crtc_state.active_changed is set when
+  * &drm_crtc_state.active changes, which is used for DPMS.
+@@ -735,9 +736,13 @@ drm_atomic_helper_check_modeset(struct drm_device *dev,
+ 			    new_connector_state->link_status)
+ 				new_crtc_state->connectors_changed = true;
+ 
++			/*
++			 * Not connectors_changed, so that drivers can avoid the
++			 * modeset if the output bpc stays the same.
++			 */
+ 			if (old_connector_state->max_requested_bpc !=
+ 			    new_connector_state->max_requested_bpc)
+-				new_crtc_state->connectors_changed = true;
++				new_crtc_state->mode_changed = true;
+ 
+ 			if (old_connector_state->color_format !=
+ 			    new_connector_state->color_format)
+diff --git a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
+index acfa0932a..c35c469d2 100644
+--- a/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
++++ b/drivers/gpu/drm/tests/drm_hdmi_state_helper_test.c
+@@ -1064,6 +1064,7 @@ static void drm_test_check_output_bpc_crtc_mode_changed(struct kunit *test)
+ 	crtc_state = drm_atomic_get_new_crtc_state(state, crtc);
+ 	KUNIT_ASSERT_NOT_ERR_OR_NULL(test, crtc_state);
+ 	KUNIT_EXPECT_TRUE(test, crtc_state->mode_changed);
++	KUNIT_EXPECT_FALSE(test, crtc_state->connectors_changed);
+ 
+ 	drm_modeset_drop_locks(&ctx);
+ 	drm_modeset_acquire_fini(&ctx);
+
+---
+base-commit: 76b6d7efd758d08a06cd942306c89077dbd46928
+change-id: 20261214-drm-max-bpc-63b86d005ccb
+
+Best regards,
+--  
+André Jerleke <andre@nadox.se>
+
+
