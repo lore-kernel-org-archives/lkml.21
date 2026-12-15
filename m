@@ -1,97 +1,80 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.44
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797327057;
-	b=F49HsKmgoMxB2v4WxX9BKCDMUOm3ShRX6bb/8sj7hcsyUxQCZ8T3Q187R+MTlwRvGZKN
-	 wWGpMGcUJenoTx7JQPteqZUJnvCveN9eWfF+lcB1nuwk/6MAxoXv4qWQ8JOrhNQrikxu2
-	 nC6m3vaK/idwtdE0AbpsxdrfMYIWiq1SrrCOVYCZ3RZI3vKLQ+0q23FDYCqstD5IrmOUo
-	 PEwmJMGcYeBygDKAxfEDNRlRG3qhrxHAkXnRb7IT9h5DoL4vwDQaxrdFY4+I2/HJ22U8R
-	 uV9H8AdlICp3P9d13EFOgU1XlCfUAATwfaCYiZfOpTuAjmKoC33xydJGtiNL+6USU/Q==
+	t=1797327126;
+	b=eU7Vxdcaa0NwxiN0A7Iwqt/Xqhn6FI3qQ+wF5AQlHOy2QGWBaJmnCd//0LslEADpGIvC
+	 gcCa1P2OJD6ntgyugLHY2iUrcBWfAD5aQlxVXTtsoxwBVaEMzGesROpE+93UfXqfgERuT
+	 +fwUB+Vi5dqrf6zxJ9f6F071ejKG4kEQN8UEve9STqRj99Z5BQ5mlQ8MWgQxIJPqYGqPP
+	 aOFEaxS46v6hSz6ikxsBGxTZBJDUnMbSZA4ejgD2d80TfyBKICYgJyzjN5dkrfJVhyYPl
+	 1l8CXPjqUsfRPCslV+tsRgf1wX9JtVYdbJ2xsT7H1fE+ziH4w6jcbIj5xQfg1/MSE/A==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797327057;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=BBoe/6blpONDwhoLVTv0PCUGj3i/Zfo1SPA6i+sNMBg=;
-	b=whrx6AYdYKs0qfy+RYA5MpqmfsUV9bGtcWQTyNdsE1EuianRw84We3xOr8ElbUuIKRCA
-	 CDLHa14Tw6Gp0PP8C0HRhTFei+bzVJlyVFggNtPzKzVFtfU0jJLUS2lnWPWThj5KyKiAA
-	 lO44ThiY0hCrJ9IrsFqX03sEUOgL6F4IYOx0PUSho2H1mUL3K1r9hZSuZvucTeQLH0qVc
-	 RMMbmy/gygib0qPRbVpfUCJ86++QqVZ8vmQpkOvf/kWT6yM1pqiyVAx8ym0oKa4xGPQgU
-	 QDfL1Hr0Sl4tir2zHsCFvxDrPtT75C8L2bSOPvzd0gjNVRjBOfxqgeIuqwfLnZy01hw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797327126;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=snrQRxnnmIXpCkfnbbF0gwz3ftmLGXRMViP3JUpHhV4=;
+	b=YLGPnlcs+DaC0VNVWSh9AyTtjdG2foqG7o8Sfzna4Itdc0sMBYwtuErkMM3kIkOZW/2H
+	 8srb8GCVRR4ksTRB55PXdHR4H9xB8JXRThBCKfDJPpiWeZFTDGxKNQbE3GRKhDOq1Sz1Y
+	 fauV1hlpNExWkABe1k5IrXTIJEElsEqjrtWq3f+qK+rXZC3KY3vFt8DouDwjNInzXASDY
+	 MtLX7C0GXyb6XKOjruqM5uz7GyQEj0TG+eFIcu+5qJ6hmcuYnH+yVzmw7wcxCNms7eSU1
+	 bp+Yfs16PujrMdICB1VF+qBYS5kasOw0Y2E0j0zw+CRA+bKiolxnelRi8xSyJZkL61Q==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ONBaKshe;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.209.44
-Received: from PH8PR06CU001.outbound.protection.outlook.com (mail-westus3azon11012044.outbound.protection.outlook.com [40.107.209.44])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="Nsbnw/dd";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D654A606A32E;
-	Tue, 15 Dec 2026 09:30:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D654A606A32E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1679E606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:32:05 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=ONBaKshe
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=dfQBjodUk8IZaXOJ5e0A6oMOseQYD/LGdJg7n/8xV2wBDYN5N9tSr9erznjGJjWmKSmoGDOCDAbwbd/foBckxfy/VQOD+Pf4dyL9/CXxxNhRueimXyNU0Cihv1DVIv2gEYD3o/MUryGaxl1xr7Dhe6EVLGXX82l3yV2NmIM4sy7DqhOkeIYXSJhLRU/mB+Ib4RMptrRjFmB/J9Yhg2bp+BQ/nMRaNchwqxR/aHVjvyg75k5xaysgdJ1eDhLW8Pi01AiKmKXY2q5jYEixC79fdUof9ZU4fSq4Udf5UKwOmGarC/vikdEYCX6t0SP0fmzBHreEfLx7/ZM1RgHdrBVjiA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=BBoe/6blpONDwhoLVTv0PCUGj3i/Zfo1SPA6i+sNMBg=;
- b=KPKwPhq77l1ZNBYgrEiXWkeHTcPPbGkxqZ1SXvB9ESUFjjj+C1RnsVd+HZwe/7jSZZCXTyLUyL6OMbh8jAac9hjOUtSSIz5lexeHE/5MWdypgdfNbIepL1kLmtj8VoT3GjXwtXkXrq69gJuuWnN8D0u3fk2jO+TsD9ZEQHaCHKcj1e09KPULPpERTctHUxvnfvRlvptZ5ciTxibsgHH0dFhiit3feQQsglmszfvL32QJU9PJH0BexKRpxjsTOS04FHypHl7FLidGKrZaTIJ6jQn37DCgQ0S57ofNYcOdaQH9RLbNF0WS1ElbEtCPwxJQj0PGdvsf8PTCRhBGCQlMVQ==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=BBoe/6blpONDwhoLVTv0PCUGj3i/Zfo1SPA6i+sNMBg=;
- b=ONBaKshegT7SinfQoLMkANhOAFhZ1IciI/nz/4A8+YpWPJFEJy3N4pV+a5BlPEciA5Px7XS/UaNSMLTsT7Emll44cnrkPJpIj0IV173lIMs9UQ3Nx1ScCuw8VWhZJexOk1zcSizrAW9qVj9UfR2uXXdFw+SMN7LHh9BtzMOf0ZQ=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from SN7PR12MB8817.namprd12.prod.outlook.com (2603:10b6:806:347::8)
- by PH7PR12MB7794.namprd12.prod.outlook.com (2603:10b6:510:276::15) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Tue, 15 Dec
- 2026 09:30:53 +0000
-Received: from SN7PR12MB8817.namprd12.prod.outlook.com
- ([fe80::2315:726d:7ec3:416e]) by SN7PR12MB8817.namprd12.prod.outlook.com
- ([fe80::2315:726d:7ec3:416e%6]) with mapi id 15.21.0688.013; Tue, 15 Dec 2026
- 09:30:53 +0000
-Message-ID: <5acf91cb-b581-4f37-8669-6c4190cc530d@amd.com>
-Date: Tue, 15 Dec 2026 09:30:48 +0000
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] sfc: falcon: Fix potential stale NAPI thread
- references on channel copy
-To: Willem de Bruijn <willemb@google.com>,
- Guangshuo Li <liguangshuo@mail.sdu.edu.cn>, alex.austin@amd.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, alexanderduyck@fb.com,
- weiwan@google.com, hannes@stressinduktion.org, netdev@vger.kernel.org,
- linux-net-drivers@amd.com, linux-kernel@vger.kernel.org
-References: <20261204130610.2419077-1-liguangshuo@mail.sdu.edu.cn>
- <willemb.230e033ee01c6@google.com>
-Content-Language: en-US
-From: Andy Moreton <andy.moreton@amd.com>
-In-Reply-To: <willemb.230e033ee01c6@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: LO0P265CA0009.GBRP265.PROD.OUTLOOK.COM
- (2603:10a6:600:355::20) To SN7PR12MB8817.namprd12.prod.outlook.com
- (2603:10b6:806:347::8)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Nsbnw/dd
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797327125;
+	b=vNHRyhIavidJs7Cv/sgrg4So+W3JqRXixGw3A9lufU9KJYPq2oBkdhPiFfiESgAXckND
+	 EY9o2HiTsBhs1GPT8YVSgg+Q4YbcJG6cd0INoAKZ31bbqbBdTd3R8bvWbniEiDaZjgxVd
+	 nFhGeSyD7XX3eOU4WPnw93krdDbSiKIT0ddRx7uIVcQ/stXUlaKpTbzbSZr6VuQheexnn
+	 R7I3XIfvmUCEr7717DxTG7NGZgJAphdeWswGBZjmUJQNrZXp4GvEk1Gi2AgIs+sLXPYAG
+	 v69WEmqMn4EtekeWwH8glaj+lCgfCyo3jNVafcQ/duInY1lnsr1+cOhOaoFcKuQ2s2w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797327125;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=snrQRxnnmIXpCkfnbbF0gwz3ftmLGXRMViP3JUpHhV4=;
+	b=CgA5gCK45/+aZgez0/IFOm/DafDb7SHGXHU1QbXv60ONViRkMoP/nLdIBnWOyhXOK+CZ
+	 Tsk7DHPgkeXSPQMyjrCVjHBefQnN8mgfkXT5sEwWsPBZ85RZfN5sN+LkN5Dcfik1YsBiA
+	 49IVOUeT7XIXGvntgDs8ar8ZgNk1LD+a3JLnP47UaAUSoBkOFaQZSgcOvnXcVBHM8pvEd
+	 ZQCm/4MAYdwvKtHgm05P5aSpPbxt1846gEH9f0B8bWr7mND3sfrF2v3+oFUvAVDobMHVp
+	 sW4WYdqQhLh4FIcbQ1+gtpAE9DOTQg9EBY3oFJaHpuXO1dU2X/m0/qdHw4wnjNzx5gA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 2A5081F00936;
+	Tue, 15 Dec 2026 09:32:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797327125;
+	bh=snrQRxnnmIXpCkfnbbF0gwz3ftmLGXRMViP3JUpHhV4=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=Nsbnw/dd+EamxV5WoB+Y9j7AjVqUtjUdNdoWrJRYfR4PIiEwT5qxPGIgWeiimRqOr
+	 vM7wyeVo71zdj85EGwUe0YacWyUzgtjKxVDFgOkHgR0AFoKagtK0vN/fclecHWFyuY
+	 sinobumq5Bs1tC0hpXcPqjnshq82Yr8p7UoucI+LbOU6ZpclAHuAiG0cI/TrqpELcx
+	 GY8u7sZAyKKwWyBfwADsbbUwjrHqB00u+F52zw+s7aQ8WduPoKWt0mL/THLA5Go904
+	 a11YcboUnx8uhaQjF4eZdcP/FMtH2uwvZuktQ7Zxld3EPLQFaxhWfZJQvuDNHjDs+A
+	 DA8+DKUrGP0Ww==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 7D2B654080;
+	Tue, 15 Dec 2026 09:32:04 +0000 (UTC)
+From: Joshua Horne via B4 Relay <devnull+hornejd.etsu.edu@kernel.org>
+Subject: [PATCH v5 0/5] drm/amd/pm: overdrive support for smu8
+ (Carrizo/Stoney)
+Date: Tue, 15 Dec 2026 04:30:42 -0500
+Message-Id: <20261215-smu8-overdrive-v5-0-e67f37990220@etsu.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,114 +84,152 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: SN7PR12MB8817:EE_|PH7PR12MB7794:EE_
-X-MS-Office365-Filtering-Correlation-Id: ce7a7e9a-b8cc-4326-1f5e-08df5a8e1d0d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|23010399003|1800799024|376014|7416014|56012099006|4143699003|11063799006|261009223027099003|6133799003|22082099003|18002099003|261026140227099003|261102123227099003|261028144727099003|261021123027099003|261021121427099003|261022105027099003|261022075727099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	Yq5W4SrH6uDTKfVSNmr1YiPeU66Fi66E5s2W4d75hKqXpdatSe/OfvWPWgnSCONs5/fnQImDhTOoDkEEGCO9n29xhJEW9EklXJkrlHrjSHFVJRrz/PGJDYETzMhXg2rHqrkcK84rPovPZuGTp2E5QPkvrBcw/5UHyqr64oSD/QWpe530NSyJNddNFhy5dn8A2Y8onE8d6wbVOnJ8REnjB/nlaN73p/xuEyXSt8urNNjk2Lxd9uXK4qExY8/hp9JIMrgVc5j+40sVhaqOEZi9nzsg0V816Na0xqLazGVRw17+VudUbkgTFdwV3Vdk+t7B1ypZ1pKIZ62nVLNuCFNsnbXtiTwiedNkrJiAWYAcwkNWiIQ33aa8lvgDAmDjK2UqcBV1CHjvNahDynILrxhvVHRG6fv/H/CiT9aSVSU8v5MSRsPibyI3uLc9okvOHflAqozO9V64/He+AvJvWlwidqw00kFzFUjqb6ChZ1qdMICWISRMLr4i3496LntR08Usmo5qQPCBKqy/ipiv/DjmJEjw+Am7Bsqd5FvkVBY59fgn+8uyWIWmzYk1sp840WvuuqHrkUDWMlw0m5dx5fJN9moV6za/S6jhygA6tLtcLa2JPGR6KKSZDhTGfMezXg2H
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SN7PR12MB8817.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(376014)(7416014)(56012099006)(4143699003)(11063799006)(261009223027099003)(6133799003)(22082099003)(18002099003)(261026140227099003)(261102123227099003)(261028144727099003)(261021123027099003)(261021121427099003)(261022105027099003)(261022075727099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?aVZrWTBVTGhVR2pDRmRMem5YQ3lxTkJUYkdaYUlmZnhSTCttZnh0OGJHQ1Nv?=
- =?utf-8?B?Y2FDaG5kSDdHZDVULzZIakJsMEFBbk5WQ1B6OVVKUDVXaDRRdHE5Yk56dnJD?=
- =?utf-8?B?K0N4RWFxdFlwSmNVN2tSTElNeHI0ZmE5b0gyVUc1emVHZE1pNTlhT09KZlRv?=
- =?utf-8?B?S0hCbGErU3dNKzd1aGtzUVJqLzdRK1FkTTBQTnFZeHo2RG80QXJucjJmRWRY?=
- =?utf-8?B?d2VjZWU2ZkFkNTFCQVh5VGhQUlZUTk93TmlrTmY1K1IwTTNPbyt1TDl5dzZn?=
- =?utf-8?B?YnRBaEhqaGZHREJpOUlscm5OWCsyMnF3dHVHZnFxNjR0TWo3bnlXbkRKNmNU?=
- =?utf-8?B?bWtJeEdnR0JzcWo5QzVocGcyQVRFY09EcWZmb2hINW5xa1NDOTV0c0FYMWFl?=
- =?utf-8?B?Ni9ydkw1MzdxT1dNSURFbys0OGhxRFJFRXVEdzlKV09oeTVTNVNmREFkaGhY?=
- =?utf-8?B?STBkTXlCTkJSOGtRMmFyRTNOZVM3T2lvQ1RNeXBRTW9lVStFZWVGc2RNcDQr?=
- =?utf-8?B?eExHTUxZRUwyQUlvVUF5NXg3L3dQS1lQSkRlQ1ZkMkhXR3FQdndIQ05Qakh1?=
- =?utf-8?B?TTVZcnN3QU8vRHpHWnRsU2t1UTROTkpaeTlZT3NhZG9UTUsveVlpNnBjT2ho?=
- =?utf-8?B?UHpPR3Y2VFdGWDlKWmVBakcrOTB4R295bWlyM3RYVU8xaXRsK2tBTkl2cHp2?=
- =?utf-8?B?cUhDeC92SnRGVjI1NFU5dDBXbTdkYXNiWnBhQjhJY2M2RWtXUjFpUEI4WUZm?=
- =?utf-8?B?N2l2d0RZMzQvNlgzY2h5bU5jT3k3ajdGOW5MYnlmcGMvbWNheXN3NmRHdnlY?=
- =?utf-8?B?azlmeVMyUkRoQ0xWdGpJYXYvcVJHVnVzeDdiTkl4NnNYYlFjQWdKWWNqZDN6?=
- =?utf-8?B?d0Jndk5tNkZxUHdGc2FNTnlMMWFxcDZiU29RdUZ6aDFVaW1KNmhwNjh0emZl?=
- =?utf-8?B?SHRBSG1Qclc4UWVBWnhrQWhLY2wyWVRYRU5hMmtsMjNZQzFZc0VWVUgwa2pk?=
- =?utf-8?B?QW01ckNoZmN4ZVQyUmdlc1ByRWtyMk9xV0hndWt4WlE4RmJyelpkR291Y0tw?=
- =?utf-8?B?ZjdXS0tDVkpKeVJLa3AyN0VGeWh4U2NVUHFoTkZRS3M1VFU4YmhGaWtFVnFT?=
- =?utf-8?B?SGt3T0xvcWhwY1ArM1RBMThYcXFFQktwb2thV1dtRCszRElSM29DN2dISHEx?=
- =?utf-8?B?cURvakxlWjRPNngyek9MbVpIUUlQd3pDSEx0N2h2YlpSTllNMW1obS95cUJY?=
- =?utf-8?B?Ni8vQ2o2eG5SMGl6cWZrOW1BdE1KODY1clVuenM0eS9XdnZoQVJDQ2xVSGQz?=
- =?utf-8?B?T3V5RThVbE1iK0UxV2RIZldDRXZidVlJcC9QaWY5VDQ2MHFVc3lNL2RhNlVH?=
- =?utf-8?B?Yk02Z0ZJMy9udytCczA5TkVFZUVzZlc3aFRqQ3pwcE9Wald5YXRIaVRHQ291?=
- =?utf-8?B?c0U4dUk2R2owTDVOT0VzTzMxaUxxc1hQeHNXaUE1dmg0eU43WlJWYkNwZzFD?=
- =?utf-8?B?QU5IcEJVTysvT0pBbHJPeXA2MFlkM3Nvb3dXNzFxUU1uUnpYMlNCUU16ZHVU?=
- =?utf-8?B?b0FBbFUrS3ZObklsaTA5WThid0ExVGhDRVp5dFdWZStDL0toY2VSdXNlajNq?=
- =?utf-8?B?dy9uVmt2SitraEpBMmR6M1g1VWRJUjFWYXVNeWtUazU0UHdOY2N5YUl5cFFm?=
- =?utf-8?B?ejB2c1Qyam1ZSzdLS0QzcVQxZDJ2ZWlmZlJwUTFvRkVJeW5hUGMwQk1CcElH?=
- =?utf-8?B?Q252ZFR4SHp5Y0ZSN1YzUkIxajVlbkVMODBBYlpla1FPcW9zSHJrdUlmVVEy?=
- =?utf-8?B?L0l2STNsVHRlRVcrMTlFWFFuUDRKbUFCMm9Cb0E4LzRVQ1YzYTR6RzJtdDR2?=
- =?utf-8?B?bTlTYWwrYW8zSXBMbi9sNGpmbmFqZTBlR2tRK3hKWmgvQy8xZ1ZHdmVXekFH?=
- =?utf-8?B?S2JRVjdKUEdXWmhLaEJ4YXZidnk2MEhiNGdOMkRxRVdhcU1iTUlLVWhhaTNX?=
- =?utf-8?B?TTM2Q1NZOVRvSVpkRVlHY01ObUtJTGc1UEROYWxyWDVrelZCSjhvYnUydlhn?=
- =?utf-8?B?S1hpaTg4K25GRm9UajBGcjdFQTBuU2JHMkdtZmtIdVFMWGxLMlprNjVZZ3h4?=
- =?utf-8?B?eXNFNW55ZHdrdlJHaVF2cTR6VWxCZ1ZkQ09WVzVUcGdJbERSbm5QWWQzcDFO?=
- =?utf-8?B?NDdlT0x3aENHMmZyZE5NRlp1V083UzMrUUdZa2dFMCt1cUVGdVl3bmwyYjFj?=
- =?utf-8?B?ZUJCRWc0RU9OczlpNmxyajUrYlVyTi9GTXZxS3lSWFFNdXdoS3hkSldQeDgr?=
- =?utf-8?B?RTFXUVVUZTdnVzZqU1h3UjhFZkE1RFNrdmVQRTcraXUzdXB5ZUhnQT09?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ce7a7e9a-b8cc-4326-1f5e-08df5a8e1d0d
-X-MS-Exchange-CrossTenant-AuthSource: SN7PR12MB8817.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 09:30:53.1984
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: 37DtnVEYNJQRx6TbwUEPOurq0p+r2yRESbdSENNB4DfAvIwpvXb/Un+tJto/L/H8I2wFhmfv6M8PJFowSm/0Tg==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH7PR12MB7794
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/3WQW07DMBREtxL5GyPf+JkIIfaB+HDia2raNMVOL
+ FDVveMkEhQqPke659gzZ5IwBkykrc4kYg4pjMcS5F1F+p09viINrmRSs1oBAKdpmA0dM0YXQ0Y
+ qamYs11I5qUmBThF9+FiFzy9bTnP3hv20WJaLXUjTGD/XFzMsd//KM1BGteKe6c753jZPOKX5H
+ t1MFnfmP3TN5A3NCy2UaZi1AAr1H1pc0cBuaFHoWngNHqwDbq/oy1Ys4vtcBpu2tmTAlOw6WFs
+ 9/Nam/rCnh3Hczyda5qG5pkAFGuYk60tz9S1/XCbqbELaj8MQprZSAgw46Y3oJFjuDeu0Utpiq
+ WYacAjGSuya8q3LF+u/NjnPAQAA
+X-Change-ID: 20261113-smu8-overdrive-4208a3756d57
+To: Alex Deucher <alexander.deucher@amd.com>, 
+ Kenneth Feng <kenneth.feng@amd.com>
+Cc: =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ =?utf-8?q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>, 
+ Lijo Lazar <lijo.lazar@amd.com>, Melissa Wen <mwen@igalia.com>, 
+ amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Joshua Horne <hornejd@etsu.edu>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797327123; l=6136;
+ i=hornejd@etsu.edu; s=20261109; h=from:subject:message-id;
+ bh=dV6kxBLhquBEbYhPiJVIRqdwcMwWxODJIOYiaqcSCcw=;
+ b=1S1c5WwAkxSI35MY2uACg+pnJwwEeJi9ccDogo3P1kQf1B1XlTfar4cQzqaYXOtoxwyFn0PWb
+ uQ3dePB+KahBmKVaikZckUHYw9U7h0Ee9aHMvnBmp5iQ/U/qkfxjiRN
+X-Developer-Key: i=hornejd@etsu.edu; a=ed25519;
+ pk=HNOtiwerBbrJhfhzLHLxj3GDsUH9udRXflqnaI8sQmQ=
+X-Endpoint-Received: by B4 Relay for hornejd@etsu.edu/20261109 with
+ auth_id=1469
+X-Original-From: Joshua Horne <hornejd@etsu.edu>
+Reply-To: hornejd@etsu.edu
 
-On 12/11/26 21:33, Willem de Bruijn wrote:
-> Guangshuo Li wrote:
->> Channel cloning copies the NAPI thread pointer without acquiring a
->> reference. If threaded NAPI is disabled by an earlier thread creation
->> failure, a later cloned channel can retain that old pointer. Removing
->> the old channels then leaves it pointing to a stopped thread.
->>
->> Clear the thread pointer before initializing the copied NAPI context.
->>
->> This issue was found by our static analysis tool under development.
->>
->> Fixes: 29863d41bb6e ("net: implement threaded-able napi poll loop support")
->> Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
->> ---
->>  drivers/net/ethernet/sfc/falcon/efx.c | 1 +
->>  1 file changed, 1 insertion(+)
->>
->> diff --git a/drivers/net/ethernet/sfc/falcon/efx.c b/drivers/net/ethernet/sfc/falcon/efx.c
->> index 0c197b448645..d4431b706475 100644
->> --- a/drivers/net/ethernet/sfc/falcon/efx.c
->> +++ b/drivers/net/ethernet/sfc/falcon/efx.c
->> @@ -466,6 +466,7 @@ ef4_copy_channel(const struct ef4_channel *old_channel)
->>  	INIT_HLIST_NODE(&channel->napi_str.napi_hash_node);
->>  	channel->napi_str.napi_id = 0;
->>  	channel->napi_str.state = 0;
->> +	channel->napi_str.thread = NULL;
->>  	memset(&channel->eventq, 0, sizeof(channel->eventq));
->>  
->>  	for (j = 0; j < EF4_TXQ_TYPES; j++) {
->>
->> base-commit: 24a19b953e2a3d0ea5a8c4951a0ab8f32720c907
-> 
-> Please address Sashiko's High finding: the same stale napi_str.thread
-> copy bug exists in efx_copy_channel() in sfc/efx_channels.c and
-> sfc/siena/efx_channels.c (sharing the same Fixes commit), and the commit
-> message understates the netlink napi-set + ethtool -G UAF trigger. In v2,
-> please cover all three helpers, note the lack of hardware testing in the
-> commit message, and target [PATCH net-next] (currently open).
+This series implements pp_od_clk_voltage for the smu8 backend, so the
+graphics DPM levels of Carrizo and Stoney can be underclocked and
+undervolted, or overclocked where the VBIOS declares an overdrive
+limit. It uses the existing smu7 format, so no new interface is added,
+and stays behind PP_OVERDRIVE_MASK.
 
-Please also note that this pending patch set deletes the Falcon driver:
+smu8 uploads two voltages per graphics DPM level: GfxVid from
+vdd_gfx_dependency_on_sclk and GnbVid from vddc_dependency_on_sclk.
+The series only edits GfxVid. On the A10-8700P, editing it moves the
+VDDGFX voltage the SMU reports (SMUSVI_GFX_CURRENTVID); the BKDGs
+(50742, 55072, table 9) put VDDGFX on its own SVI2 port, separate from
+VDD and VDDNB. GnbVid keeps its VBIOS value. The allowed range is the
+GfxVid range of the enabled VBIOS levels, so nothing goes above the
+highest stock graphics voltage.
 
-https://lore.kernel.org/netdev/20261209-drop-falcon-siena-v1-0-a3b0aeaa04e0@amd.com/
+Of the other APU backends with overdrive, cyan_skillfish also edits the
+voltage (OD_VDDC); smu10 (Raven/Picasso), renoir, vangogh, yellow_carp,
+smu_v13_0_4, smu_v13_0_5, smu_v14_0_0 and smu_v15_0_0 allow clock edits
+only. I can send a clock-only version if that is preferred.
 
-    AndyM
+The series applies on top of "drm/amd/pm: keep smu8 sclk level lookups
+within the table" [1], which is a fix on its own. Patch 1 fixes the
+existing clock table upload and does not depend on the rest. Patch 2
+keeps the level lookups within the levels the SMU enables, which
+matters once overdrive can lower those levels.
 
+Known limitation: DCE 11.0 reads the sclk levels only once, so after a
+large underclock its bandwidth calculations still assume the VBIOS
+clocks. smu7 and vega10 overdrive have the same issue on DCE 11.2/11.22
+(Polaris, VegaM) and DCE 12.0 (Vega10); the fix belongs in DC.
+
+Tested on an A10-8700P (ASUS X555DA) with v2 of [1], on a kernel with
+KASAN, UBSAN and lockdep: underclocking, undervolting, invalid input, a
+commit racing another writer's edits, and S3, with the SMU enabling six
+and all eight of the VBIOS sclk levels; traced SMU messages never named
+a level the SMU had not enabled. This VBIOS has no overdrive limit;
+with firmware patched to set one, the top level ran at 847 MHz instead
+of 800 under a short GPU load. Stoney is untested;
+Tested-by from Stoney owners would be welcome, or the series can be
+limited to CHIP_CARRIZO.
+
+Changes in v5 (after the Sashiko review of v4):
+- New 1/5: check the PLL divider lookups of the clock table upload
+  (Sashiko)
+- New 2/5: search only the sclk levels the SMU enables, so a lookup
+  never selects a level the SMU does not enable (Sashiko)
+- 3/5: keep overdrive disabled if the SMU's sclk level count is invalid
+  (Sashiko)
+- 4/5: refuse an edit whose PLL lookup fails instead of keeping the
+  unrounded clock (Sashiko)
+- 4/5: check only the enabled levels on commit, so that the VBIOS clocks
+  of the other levels no longer block a commit, and refuse a changed
+  clock equal to one of them (Sashiko)
+- 4/5: never send a SoftMin level above the SoftMax level for the
+  bootup clock (Sashiko)
+- 4/5: keep a commit pending if the clock table upload fails
+- 5/5: say in the kernel-doc that there is no mclk range or "m" command
+- Based on [1]; the cover lists it as a prerequisite so that tools
+  apply it first
+
+Changes in v4 (after the reviews of v3 by Timur Kristóf and Sashiko):
+- Dropped v3 1/4, which moved smu8_populate_umdpstate_clocks(); 2/3
+  declares it instead (Timur)
+- 1/3: read the levels once, after the first clock table upload, so a
+  resume keeps the user's settings (Sashiko)
+- 2/3: upload the levels as checked by the commit, not later edits
+  (Sashiko)
+- 2/3: name the dependency on [1]; explain why two levels cannot share
+  a clock (Sashiko)
+- 2/3: drop the claims that a level switches to its new clock the next
+  time the GPU enters it and that no other backend forces a level
+  change (Timur)
+- 3/3: drop the same claim from the kernel-doc (Timur)
+- 3/3: say in the kernel-doc that a clock is rounded down
+- Cover: what GfxVid and GnbVid drive, which other APUs have overdrive
+  (Timur), and which DCE versions share the known limitation
+- 1/3, 2/3, 3/3: corrected and trimmed comments and commit messages
+
+Changes in v3:
+- Sent the lookup fix (v2 1/5) on its own [1]
+- 3/4: removed two redundant comments
+- Rebased onto amd-staging-drm-next
+
+Changes in v2 (only 4/5 was resent [2], after the Sashiko review):
+- 4/5: resend SclkHardMin after a commit
+- 4/5: keep the exact clock for a level's VBIOS clock and the OD_RANGE
+  limits
+
+I used an AI coding assistant (Claude Code) for this series. It wrote
+the code, the changelogs and a draft of this letter, and wrote and ran
+the test scripts on my hardware. I reviewed the series and the test
+results, and I am responsible for it.
+
+[1] https://lore.kernel.org/amd-gfx/20261210-smu8-sclk-lookup-fix-v2-1-4e80d50c1116@etsu.edu/
+[2] https://lore.kernel.org/amd-gfx/179481705669.12281.9149615824591242380@etsu.edu/
+v4: https://lore.kernel.org/amd-gfx/20261210-smu8-overdrive-v4-0-24f71f1ad13a@etsu.edu/
+v3: https://lore.kernel.org/amd-gfx/20261205-smu8-overdrive-v3-0-46890aa116e7@etsu.edu/
+v1: https://lore.kernel.org/amd-gfx/20261113-smu8-overdrive-v1-0-763f07bdfca9@etsu.edu/
+
+---
+Joshua Horne (5):
+      drm/amd/pm: check the smu8 clock divider lookups
+      drm/amd/pm: keep smu8 sclk level lookups within the enabled levels
+      drm/amd/pm: show the smu8 overdrive sclk table
+      drm/amd/pm: allow editing the smu8 overdrive sclk table
+      drm/amd/pm: stop disabling overdrive on Carrizo and Stoney
+
+ drivers/gpu/drm/amd/pm/amdgpu_pm.c                 |   7 +
+ drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c     |   1 -
+ .../gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.c    | 411 +++++++++++++++++++--
+ .../gpu/drm/amd/pm/powerplay/hwmgr/smu8_hwmgr.h    |   9 +
+ 4 files changed, 398 insertions(+), 30 deletions(-)
+---
+base-commit: 64181d5f84b51a3f80b7667ae468891de18a5eb9
+change-id: 20261113-smu8-overdrive-4208a3756d57
+prerequisite-message-id: <20261210-smu8-sclk-lookup-fix-v2-1-4e80d50c1116@etsu.edu>
+prerequisite-patch-id: 6f06b1cdf712885fd75b99d6ffaf17a42d9d7455
 
 
