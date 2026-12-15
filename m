@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.47
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797344960;
-	b=aCH1z71FoBU7UnjaprxKZALTqvdoiT6NZ8xzts7OXHCbHlTBt5DTv+dVMB9Olo7XVVSn
-	 Pk9iCYuBx1isVyHHCqy11B7ZeDyZS86t0Ac9R4VmJWACEizb53Okp5cyi6WligKd1htGm
-	 AQm38nwgYm5iKulq5FRqfZtN7HYxOJPSBiRRsrBs+svZWEcWJxCJ7X2BTn4rJ5oDKMFsm
-	 AjIMEtZ/aKY5PdR1Wia+v3w500A4PifWpPEMTtCKXX1vy5bnL/9b+9YHYoj93bTQNOk45
-	 s9zyAjp1Ht5+1K0d91Dmq+OD6IPcJMv5Sss4/JdntliZMZTNDFTNWqAfub3/Je8SO2g==
+	t=1797345115;
+	b=bHKJyyv/zWaYFH+CLk6xMTgcTWfVIK2YHSPTeIHgPNsZTs0zTkXdu3EquyTSj9k3dDh2
+	 0dSKTIuh90GEfQGOFASOoETow4CThvFNRrEKjGKQxSCRQ56wcLeHss12W6yo3Ii4xWw5m
+	 X/A1BDk1TZiymbqiWgE/SMK1e5rtYRt3j5UuEkGggXSr974IPCYNi+BYPkOxbvixABrei
+	 86eVPaKzLDE9ZRFUU8B5OrRTVYKmZkJ+NLyuaIUi9L9rjyF2iNQjBYYHqgYIHmfB5O/fX
+	 RtMgt0YtFShCv24syCmFwXazQjizqw/iYeqTb3aJVSsOugRASoADJSkm2d6Gu+xdGDQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797344960;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=ENDYX6LlDBKzPpzdiZLC3439R5D4IcsWot4Dk8Ty0Ww=;
-	b=FNa5X2iXWJ4DTF3k2yIvIfkAOwDLek86TO0nvq7eGZwL0uXKNZ/Wp4EvCKSeAOUVRKNo
-	 /fzUitzgQxrFeR0TMHAo2dW1XBDZa04ZnEjn3GZcwPh4WLruxahpvSBj0IRtHzdRhXoEZ
-	 ePDRTUaVKY2tnMS+RkYMtR3JnEsjb5hetE1WJxeiyRoE4bypVLkqXVArWlaRPcXDllEz7
-	 WFrVE/H68Ruqcenv8nZdeY2atqoCSyaLXaZhlqWdF0PmnwlllDeDohSvZqkwQc3jBAjUy
-	 LSZgJuiT8UTHgskzjh+/96RpRqFa8bJC/Ysb6I2JYJKZ2iPvxAW6mFStIYz9Id3Xu0A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797345115;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=F32ykBLQjxYmTmJHjzEqGO0jXFCHoEpn6zJd52efFtA=;
+	b=e0ROHeiwdvBwgJAVmqgx3R+mNtKRdAFRBIqfowCgIomQUZER98eV430QVTgJM3lXW6Lb
+	 dtgcUxFVlza79wfOlyYwgyTIOB4zIsKqNfR9r1YrXdQ8y4GSiPkNP+ccrmdJPERToTOlA
+	 a2s/vcBp7ImpxI+U2mjIXeOH2ePjXYA4rlSa5zr4GVk5gbA4/7AIgf0aKE8/t9B+sRWe3
+	 TM2y/JrjeObG8lu0LueNEwEwN6vjy3dy72Jp/boez2reCh9N6SoALitckbGexLxSJti0x
+	 GeJzMDLQTiqZwGD0pUTjsLKWV5POyIdHpu+UGdTnNmWwgw2QnyicCnbFNlVfFBjokNQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SzlWvznO;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 51F8C606A31D;
-	Tue, 15 Dec 2026 14:29:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SzlWvznO
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797344960;
-	b=NIjYe782Cad2P4lVkUYOoE0FoBv6o/wU7DOkuxDEqj70Ek2JOMFX6PxVQ55cKS3itUhv
-	 +WtJHOQ+enCBXsH8WCN2woUFNu1062880+/A/mHgNT+aXRplME/1KVFvcdWK0NbDLW3rK
-	 +EffTnx06DnDkzO8JrWAZgQRq7O/ikEx9QqMrYbS7NjBWKFgJNIWqm7fD+3CufWWX2Wd8
-	 wO4WiTrDNC29AVBE2/LwPS+xlVz8KW6imrDIwJjaWHv29m53Jw+zpZRhzjPz8HwFwaOYL
-	 Da/qDi6agcDxSoPWwxb3elI+Eh7CFazGX2Wp0jHq4b3qV0+2LXA40KZ8UC+MhM7BLWw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797344960;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=ENDYX6LlDBKzPpzdiZLC3439R5D4IcsWot4Dk8Ty0Ww=;
-	b=1jNVnZlIxlJ+TQa2Z5tDoFnZjQWb9OKgaj9Dor+GV+pAOF4LxrmWlqOEnsyDUaSQ5zUR
-	 9vNOtz8twg0BEHwRklAvjFZRSqzEZlslgNX3ynRJOJG20kDAiIehPhgQPlNC8CaIOrgWK
-	 wJlYp1snDsMSwb02XwgZHbXzL3V8+drQyONmqPK8BMl8rDgFREYzNlLI0oD/Nb+Ly/peN
-	 JvP+LaBRVOVs6M4UFPmwlH9cyY2guZ++6XWn0KjEGPIGU87o53K6TPASykAA2AO2xz2Y3
-	 lQsls1fs2bAd9MpVOiX6BVQ8WJwLomC5U0koVrxI3YHRjTCy/PTCVL0LGCNhgUipxiw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FOkPYdrr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.47
+Received: from mail-dl1-f47.google.com (mail-dl1-f47.google.com [74.125.82.47])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 63CD31F01564;
-	Tue, 15 Dec 2026 14:29:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797344959;
-	bh=ENDYX6LlDBKzPpzdiZLC3439R5D4IcsWot4Dk8Ty0Ww=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=SzlWvznOTIIjR7AHGDxPID7a7GIFQxWsH6TonVjx9+FIA6q+5uxXf2wRs6rSgBiJ/
-	 QKTjwsPM5YiRi5ip7tUiVuYAZjp+OgqutxN1zFJny3346z/19kTtGcCBzvhq8s/SP+
-	 CNaG1UDjNT0j4VHa3V1OI95iCDaNAqzuS8+HXInqpkOVJHE1xiwzkMGTVxsY54jtBO
-	 PfYyRaDcm6AxXPH8aucftH5RMc5HfxpvCO/e6YALwnYKzJrQe0wCdXpincrXk5PVYY
-	 Z7bcE7L+jQ1MbCtGMfHNtx8wv0tRN3EORIKSnUJKEmvk3cA7XoHD6i0hte1THsIbt8
-	 NPLPQT9599Ysw==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B873C54157;
-	Tue, 15 Dec 2026 14:29:18 +0000 (UTC)
-From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 14:29:17 +0000
-Subject: [PATCH v4] clk: mvebu: ap-cpu: fix missing clk_put() in
- ap_cpu_clock_probe()
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BD76D606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:31:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BD76D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=FOkPYdrr
+Received: by mail-dl1-f47.google.com with SMTP id a92af1059eb24-1b5ffcf1681so934383c88.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:31:54 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797345114; cv=none;
+        d=google.com; s=arc-20260327;
+        b=CPyaGM3u48IqfjdQ66Z71w4UZzlmiBEW7hsjzCCqLyYTfe4KOKgTDKk7gBQ2iC8VeV
+         ovazcoG+JeRJB7zwnAuxp70L+8cMqxlVXC8T921/mmswhpNn18n6FvfCAmvhtxAvJisN
+         pVILnM05191roOr+FTWqBCMXk67yeQ5kQRLlztHO3p4R7HvAUxBV6tLqdgKKge0yADq7
+         Y+Yk8OQrBrO8Wcj3Y768oHsowJBGZCrj0tlvgc+72DrbQxaf5Ak4dOxNIH0KPgGxEUJz
+         UGcBF1WtLl06LrXvhhWnqr+psVB7qN7iSbh3aS2RQ1vSQyGuMR2+scSzQsqZ/LwdPc0f
+         kqCQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=F32ykBLQjxYmTmJHjzEqGO0jXFCHoEpn6zJd52efFtA=;
+        fh=YVXIX1ou/MB96JSU4QCljQ+7Jd6CGWsqDn8H2sNO7LY=;
+        b=G3wgk4eNAwnMsLTdIGS4nGNYE9D9rN0E2Iw+Nav+MwguZ1o59rr0pP+BLYfRBzpHgc
+         rNKvo4jWQEKMkW2KhVHs7QMe+GJboVQpxxZBSk1jwpIb26dRMeNJcKRlFJ1S9Ii6V71+
+         NSL61d9SbEQnU6S1B5ZoGOmKGBcXBXpM2hWlHTqIFSxZy9PSiVLI2hQcSZXGafLMddKk
+         R4qxiKYv6LGVIfrgsIB4nOPM/l2D2B6gLc+c8+z7INE1daobFSo+a7m3PX5NWdg8xr8E
+         dCbMecZecaGufKttEJ/IOM8GrGq2lYc+ZZP7uvw5qQuSxFCgDdzXFP0YBfVIrDwRsdCH
+         EAYw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797345114; x=1797949914; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=F32ykBLQjxYmTmJHjzEqGO0jXFCHoEpn6zJd52efFtA=;
+        b=FOkPYdrr6voIFGsRvGZ4dRoniouwgfSeiFQXcNQQc/3s4w2Zz8EBPQj7tn5L83zK6N
+         MY7bveMvzDXMtR8SLFGbyJrCn/fQkIXT4y/BnfJJvM1rSV92q7u8m82vR9Mz2t7hlhEz
+         lD683Qmjs7mpBogzltYlqw4401fpuurT0nDs918m8OvynEYNBciHXJ0lKzOIerN5c4iT
+         /bDWrA0hD3rCn5KKmVilM0uWeodRGrQlWlmSpMoZWBRb7zPKz4aYo9G69KsXDjBUfBjn
+         +5mhX2jYBx+3tl/7xiMJdg+6Y1JpijjnF77MwYY6fY8kvO1x2LcUPzOm09looKd+deII
+         jvDw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797345114; x=1797949914;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=F32ykBLQjxYmTmJHjzEqGO0jXFCHoEpn6zJd52efFtA=;
+        b=m4URHhBQm+egWBAJDw0w5rKZbrHLzUdRHWeW1Piu/e9k6G65aCH3gNL//vMPtnwAtN
+         vVOGsMctLiGVGu0T6lKLUaFviIicpdlLJmS0gwYNGTEYcgY+jB+ggR6u7zZxYocMfs90
+         bhe0PEHyzmRUQeU0+ZaAjIxJ7eztnSvi+drk3LWVYDpSqSrHlyGjazIFphUWPIRALzLs
+         aHSp6Owz2Z0cKTm0XK9Idulc3sxGSVK6wuVqP/OGhsX0SMBlyJr231wCpcQEUFlZ4t/I
+         9ZnAJzojV/fx9LBMXeHnnAAQqsv6WCZY+RAEOymTm0a0JsYd2kFqluBTavUIv3mh3qn/
+         7Ucw==
+X-Forwarded-Encrypted: i=1; AL+hErHfZHD4z2/vt142V1HWedYditC22XbCI3J2iSVBsFujnxhGKY3GCgg2MrBslyiLhEqRsf+/xk3D+aOixqo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEHeacZ4fdX9rNy9slKM2XTuEpYYOjS06DOqekaxdslig6tfeSw
+	iHZ1SBhvcJYrv/+ImwW0jylx6kJ4ushduOOi3MizpioBuA/8YaR7w8ibrA0exaVTQ6IzqbP/dl+
+	cN7V9H2NDeTfMEw7MPPsYhNSQLGdDekt/KOiIv/xT
+X-Gm-Gg: AZFdTZfFx2Mv3PjB9HxA5mRT11x1W+Q3x4xyjPW7kcl7tYVrgJoNbp+Rsrn5IDL0Aqg
+	w9C2gfZgOVCBjmbnn4k6v6KsJ1CJAJF9wATeso115QIy2eQBFjS7IamT3DQtEQY11K/ml1LWCW4
+	B5yw7aPpIPsb21BFdClsGDUoLkaINkqaUMhWj9jjU104Yzve7JM/z5aYahjWjETEFxxCyop4e4e
+	Dw6VJCjxI80WtSKZNcAzyvMPKuu51iA7lPRj+DWMYDEjAfpYC/76Zqvy54yjT+SrKJgQZtVo4t3
+	ZkUWiQZv4xUmohMn6ODuQFGXAJbYra8KnUgnB42iAEAyJP4I7xjHZB1iNdsh5gb/yk1FuQnC38f
+	/xx5hdkrKeHwXwldsuPkaUYoKdEcmAAdNjGk4AaAoI/7IJoWWyEk9v3TlZ+c9qUhUHpZfah5tUZ
+	ry/KHqfBKMCsVtfA==
+X-Received: by 2002:a05:7023:c9d7:20b0:1b5:8265:33a7 with SMTP id
+ a92af1059eb24-1b783bf4b70mr2128636c88.17.1797345113047; Tue, 15 Dec 2026
+ 06:31:53 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,101 +105,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-apcpu-clk-v4-1-ad083315be06@gmail.com>
-X-B4-Tracking: v=1; b=H4sIAL1OIWsC/yXM0QpAMBSA4VfRubayhZZXkYs5Dg5ibUhp7264/
- Orvv8GTY/JQJTc4OtnztkbkaQI4mnUgwV00qEyVUslCGIv2ELjMAnWudCezlnoDsbeOer6+V93
- 89kc7Ee7vAEJ4AF6BawNtAAAA
-X-Change-ID: 20261215-apcpu-clk-c8428d10befa
-To: sboyd@kernel.org, bmasney@redhat.com
-Cc: grandmaster@al2klimov.de, jbrunet@baylibre.com, andrew@lunn.ch, 
- sebastian.hesselbarth@gmail.com, linux-clk@vger.kernel.org, 
- gregory.clement@bootlin.com, linux-arm-kernel@lists.infradead.org, 
- vulab@iscas.ac.cn, linux-kernel@vger.kernel.org
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797344957; l=2880;
- i=shyckless@gmail.com; s=default; h=from:subject:message-id;
- bh=FSZAJdl54QXdKP0X/sKXlldG3RLyW9U2hgA+TceRl/Y=;
- b=lx7X/tzr3efCkNGu4ffq4Y64Zfgbp7C3Hnc6D+vy0au565o7Ebu4tcVNAzElaerICNxDAoIlK
- 3MEAmq0ELehCxrnmvhMUamNgnL1DKv9cpfwlFBw/T78p4b1kbiw5rug
-X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
- pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
-X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
- auth_id=1498
-X-Original-From: Suyuan Wang <shyckless@gmail.com>
-Reply-To: shyckless@gmail.com
+References: <20261207133807.3175503-1-matt@readmodwrite.com> <20261207133807.3175503-2-matt@readmodwrite.com>
+In-Reply-To: <20261207133807.3175503-2-matt@readmodwrite.com>
+From: Alexander Potapenko <glider@google.com>
+Date: Tue, 15 Dec 2026 15:31:15 +0100
+X-Gm-Features: Aa3M54oJC3S40WaqJsMUGGnxOORoUSXxZ4k5gSEXpJ5VMgnXnfxE3Qs7wat5z74
+Message-ID: <CAG_fn=VT5wko6u=RDK=e8e5DKPXzhEk6ZMcgwriYuVu0DN3hQw@mail.gmail.com>
+Subject: Re: [PATCH v5 01/10] drm/locking: Zero the contended lock backtrace buffer
+To: Matt Fleming <matt@readmodwrite.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>, Marco Elver <elver@google.com>, 
+	Andrey Konovalov <andreyknvl@gmail.com>, Dmitry Vyukov <dvyukov@google.com>, 
+	Oscar Salvador <osalvador@suse.de>, Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, 
+	Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
+	Roman Gushchin <roman.gushchin@linux.dev>, Catalin Marinas <catalin.marinas@arm.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	Jani Nikula <jani.nikula@intel.com>, Jan Kiszka <jan.kiszka@siemens.com>, 
+	Kieran Bingham <kbingham@kernel.org>, Omar Sandoval <osandov@osandov.com>, 
+	Caleb Kan <calebkan1106@gmail.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
+	kasan-dev@googlegroups.com, dri-devel@lists.freedesktop.org, 
+	kernel-team@cloudflare.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Wentao Liang <vulab@iscas.ac.cn>
-
-The function ap_cpu_clock_probe() calls of_clk_get() to obtain a
-reference to the parent clock for each CPU cluster, but it never
-releases it with clk_put().  The returned clk is used only to read
-the parent's name via __clk_get_name(), and the reference is leaked
-on every successful cluster initialization as well as on the error
-path when devm_clk_hw_register() fails.
-
-Rather than adding clk_put() calls, replace the of_clk_get() +
-__clk_get_name() pattern with of_clk_get_parent_name(), which is
-the intended API for this use case and handles the reference
-counting internally.  This matches the pattern already used by the
-sibling drivers clk-cpu.c and clk-corediv.c.
-
-Fixes: f756e362d938 ("clk: mvebu: add CPU clock driver for Armada 7K/8K")
-Signed-off-by: Wentao Liang <vulab@iscas.ac.cn>
-Reviewed-by: Brian Masney <bmasney@redhat.com>
-[Suyuan Wang: rebased on next-20261211, no functional change]
-Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
----
-Brian asked for a version that applies upstream on 29 June, and I have
-not seen one since, so I am sending it. Wentao is still the author.
-
-v4: Rebase on next-20261211. The code change is the same as in v3, so I
-    kept Brian's Reviewed-by.
-v3: Replace incorrect Fixes tag.
-v2: Replace of_clk_get() + __clk_get_name() with of_clk_get_parent_name()
-    as suggested by Brian Masney, instead of adding clk_put() calls.
-
-v3: https://lore.kernel.org/all/20260617014126.1716291-1-vulab@iscas.ac.cn/
-
-Alexander Klimov sent a clk_put() version of the same fix in May:
-https://lore.kernel.org/all/20260526184105.18962-1-grandmaster@al2klimov.de/
-
-Compile tested on arm64 (W=1). I don't have the hardware.
----
- drivers/clk/mvebu/ap-cpu-clk.c | 8 +++-----
- 1 file changed, 3 insertions(+), 5 deletions(-)
-
-diff --git a/drivers/clk/mvebu/ap-cpu-clk.c b/drivers/clk/mvebu/ap-cpu-clk.c
-index 467ecbb1a84f..ab7dd2e5ae54 100644
---- a/drivers/clk/mvebu/ap-cpu-clk.c
-+++ b/drivers/clk/mvebu/ap-cpu-clk.c
-@@ -287,7 +287,6 @@ static int ap_cpu_clock_probe(struct platform_device *pdev)
- 		char *clk_name = "cpu-cluster-0";
- 		struct clk_init_data init = {};
- 		const char *parent_name;
--		struct clk *parent;
- 		u64 cpu;
- 
- 		cpu = of_get_cpu_hwid(dn, 0);
-@@ -303,13 +302,12 @@ static int ap_cpu_clock_probe(struct platform_device *pdev)
- 		if (ap_cpu_data->hws[cluster_index])
- 			continue;
- 
--		parent = of_clk_get(np, cluster_index);
--		if (IS_ERR(parent)) {
--			dev_err(dev, "Could not get the clock parent\n");
-+		parent_name = of_clk_get_parent_name(np, cluster_index);
-+		if (!parent_name) {
-+			dev_err(dev, "Could not get the clock parent name\n");
- 			of_node_put(dn);
- 			return -EINVAL;
- 		}
--		parent_name =  __clk_get_name(parent);
- 		clk_name[12] += cluster_index;
- 		ap_cpu_clk[cluster_index].clk_name =
- 			ap_cp_unique_name(dev, np->parent, clk_name);
-
-
-
-
+On Mon, Dec 7, 2026 at 2:38=E2=80=AFPM Matt Fleming <matt@readmodwrite.com>=
+ wrote:
+>
+> From: Matt Fleming <mfleming@cloudflare.com>
+>
+> __drm_stack_depot_print() prints its buffer with %s. If the GFP_NOWAIT
+> stack depot save failed, the handle is 0, nothing is written to the
+> buffer and drm_printf() prints uninitialized memory.
+>
+> Allocate the buffer with kzalloc() so a missing trace prints as an
+> empty string.
+>
+> Fixes: cd06ab2fd48f ("drm/locking: add backtrace for locking contended lo=
+cks without backoff")
+> Reported-by: Andrew Morton <akpm@linux-foundation.org>
+> Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
+Reviewed-by: Alexander Potapenko <glider@google.com>
