@@ -1,50 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347423;
-	b=rDBimLkNJ6poE8XHYs3ff73HB9iOeH92Daaa1hx4FeyaP0/wv0CJrRJQWv5z7ztmrcza
-	 VSUhXYB2te3ObnEgT3/Hwx8WBK7OroNB72olte4zNipkMS3dGHyiOKI1J6qkAuuZBWoiZ
-	 Oy/1UIgMUmgMRZKiZCjgIdvApQg0foM4WGqATxYWO2Heuek5LKuJCUN0rt6HGKyJ+VoPF
-	 QKakPW1iuwOX/qOG0r49ytxWZ+XuJwLgmLXbCHc8n79HQRTIbfFQC6lNCJxjv/7RRPP/b
-	 ekxXb4/8+9vnSVCtJoNrMWijMgY7Iybdx+m+SttCYShOijnZLkm6wt3U+Jc883CCGlQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347423;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=Pij0JHiS/Jh1yOjLnXc1wAAwkRGKV+YV8IEJCuaJx+k=;
-	b=Eu1aw7fXFl8DkfB4uXMSM7LKVP1nigby8i8wicft5yj+AHb6NSWjL87MqdHEL3PJXluL
-	 RJhNyV43YWHqi/TjzWbwnR2kVV40QGJormAEPY23FmJ75834p2aX1r9aT9tbpay58Ac+X
-	 xQ8woWRfPdYeLE5h5lVNsMOSe2Xw2dLxCrpU4Vqj7Kf4vewchREmQyvFdAFJRqUa4pcHn
-	 EU1ATm4SmOCNhrudKb13Vp5O2ZHujSStwHvYSgIewcOb51jhCeavnDoxeshOANmeDeSBa
-	 lnvwvyxpWf4fixfE4+MEz0YyxtvTIrJR5jYS8+6hrCFzQoJbLo5+EF2p+FbDEKdpUpA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GkvBHgpt;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797347486;
+	b=TZH7GuBlU2mLMTKm6t/WyjVQDGdtKef9A7v6l+YempjxAEswRBCV46uTuqorukjEpSIl
+	 MLkGJH0IlDS+isQW4euTu2bS9t//TnOpOtml6ZZCUsXFdtWSVlDMHgWbrsvqucg+38PXt
+	 ILhmK3lTTKFdBfiFrWqNsGHoSlhAyTnV3vfxrf1u/g4++ckToQ2v+E9y8Kh3l1K5HHGk7
+	 v6osLIGmXDMZN9eUifbLuTCy3kLvaejNaLn5R05Be5NTslCb3GwMnGuxZHlt5TCb5gohP
+	 u/vPtgN5bcGHCIRm9MFTY9V0J0QM1XCygNObCU1CZhIdXl++uISd4MCP+qz4msNM8Rg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347486;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=x+sOwGigx3vJK8Wvht7PePX6DpIpkI+kKH3tDWKXWwU=;
+	b=ZzGihRo0jaGrJA8o5tik497yPRXWRV6HMJPY5FAFru81Tz0lOnhWOGBUuLR/n+GjZIT0
+	 5cHGgK7BQqlSG7svSvSh2Q7NgdasjZuLYQB5WigL3wK+WbJ7r1J7PXqGYASWYirAYpoZN
+	 AUGIbRRJ8vYEDwFDqXm8H+oiMGFXSwO6KXBn3CxJa/BaCrdr+35Ypu25gYXkYMhk852X4
+	 M2REBb0saF8f+Dc5i5AuDvg2G2EAZkBTzhn1ngfkxY2I93TyuHn+hrF60X0400ctVCDA9
+	 GxPaq6Kw+AfQr3emHr+Mbcn/oi8qPCdn7nlbmVsYSsUsh8rXqbx+rFiwKNybEZs0hRA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ko3p2HFr;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.224.41
+Received: from mail-yx1-f41.google.com (mail-yx1-f41.google.com [74.125.224.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE5EA606A31F;
-	Tue, 15 Dec 2026 15:10:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D237D606A322
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:11:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D237D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GkvBHgpt
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ADC651F01565;
-	Tue, 15 Dec 2026 15:10:22 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797347423;
-	bh=Pij0JHiS/Jh1yOjLnXc1wAAwkRGKV+YV8IEJCuaJx+k=;
-	h=Date:From:To:Cc:Subject;
-	b=GkvBHgpty8pPC7fSfUFuoU08+mZ+rNyXgN1aBH9F9mpLn23tBwd1L9WZlXRVcekbp
-	 9KBgK1tNJvis3D3Q0cZBBNX5EFNsqLRzMPQ9lZJ4Yy+/v23FegV1KaO2C5Ycq5Wqng
-	 KxC0P9bZxnNAamZWjNRF3lySISESozW9NsEnf4+zj7Ifign1Tb0dGkspVYaHBDnVk+
-	 vuWLTNLCr0tYDhJZB6JdRmIzwXIkVMqntTaTS2BZ2H3Eu7RZwnPb6oHyyhYVCHiAyy
-	 qPKSnsAgJ0qJZyVikUSVm1kQ/NQrTNxq25bQkUwm0+CE+gjYRj/gPpXeja9F+ed031
-	 S3i0zivzPSWjw==
-Date: Tue, 15 Dec 2026 15:10:20 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Linux Next Mailing List <linux-next@vger.kernel.org>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>
-Subject: linux-next: Tree for Dec 15
-Message-ID: <ayFYXMvsjRRE4ujb@sirena.org.uk>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Ko3p2HFr
+Received: by mail-yx1-f41.google.com with SMTP id 956f58d0204a3-67db23d8892so886287d50.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:11:25 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797347485; cv=none;
+        d=google.com; s=arc-20260327;
+        b=QXVwFwj1WssD/48AdyRrM7g2uJLrLsvrNQMOj9rUtybX7rUnDYtle8FbBC9W0x3vaj
+         QWtJYs/ZJ3bamxQEocd7yGq4ekqASI6N6G4R5OnfuWM63j72VeVJ840k8e+K5PlTlql1
+         2Hg9ah6Tc17cOPUeHefoTV7u5JqjxLyxsNgfea87tpu+7YtBM627v4iBPDrq1s9Grwc5
+         CyhueYU+i6cIsScFOkTvOkkDDk3w+xUpwCojQRPJt/5w6XkvN9sY16PG4kKwMggBt63E
+         evsonEO1fyRT8fwC/LonnOKlsc3XYCZGcXJTkWJA8sHfzzeEmGRUiMmdldtYeS6QQ+Jh
+         nnqw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=x+sOwGigx3vJK8Wvht7PePX6DpIpkI+kKH3tDWKXWwU=;
+        fh=7SLQI54sxzE95HNjjyTC49bggIIQrGb6V5EcfkVb4RA=;
+        b=Ji84npMOYAZ5NkHJTGgJr04r+bTVHKc3EIE96/iYsQ1PXYBFHsORU5BCY0P+//BMBJ
+         8kPBQ9MP0XLDeM7EgVCeEZgquGD/4yD4k4iUnWOdWnDMB2eWVk6wVGH7P8Hm4yvv5Jaw
+         5rwQ1PXwF157K+dRxaJ7lgdgH+UV0T2mvy/IzveGApp14Z/KAAHQK2T8zPSFOaxGjrT9
+         gNH0Rhvb/Klg2JSdyCLd40s+b64a9wAoeBNDYhm6vjWHvmCZfaeYar2HDC30KeqXu6uw
+         8mrZuHvg/eP5/IjFYiD0E8jwrtyZFnPm0KdV8ELVb62vtWpePty6o4leCUw6S8fn0e17
+         Yirw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797347485; x=1797952285; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=x+sOwGigx3vJK8Wvht7PePX6DpIpkI+kKH3tDWKXWwU=;
+        b=Ko3p2HFrc5nvKhWOTBgbmnCDbLtOxiN+tFD7AHeAakfrO2/t8ySedI+jOGCvoAzYZH
+         0cSHZXUl4RGwxWz41UdeAqPgGjC8Rg0uT/VWC6Rwb5ReJZdz3i2LV31zfFf4vjpRuAbD
+         KDiqVauW8FF40JfXxlvVoG0Sc2Myuz7NCIFDSolPUAvRuzNgc31gdKbmJ44VbJzebF+n
+         A2vCcBRB9gMG32P431uY4XMYGuNVkDvlJR5oPPdrbyj0kz91q7c6NByXANdIVFN702sS
+         Cy6JnwhL1H2fwxNFSjc40Bh3r6BzHvBOKy2omG1OCUXu94xlV+IvmQXkOL3Qh//EcXde
+         KrZQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797347485; x=1797952285;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=x+sOwGigx3vJK8Wvht7PePX6DpIpkI+kKH3tDWKXWwU=;
+        b=n/6NwQkR2l5MZQja5VxIqON+mq7kIUssNRqa9Zgf5RtZiw36llDR/oDvmlxxU2t7J1
+         +XAxdtK8cWq/Ia9Q9S9VzsniEnl6pMca1LCq5jF8YiANrK23m2edWW7kMq0wN3AKpiYQ
+         0AxRa6lelZzMT3LmTCdi3mxX3V3xVflNTwsp4opKmLJ0K5x4W9Jh8d8pzEQhjW2rePXS
+         GgzGHJfWAMvKU7qdB1cPGibZRtFb7S5HtQ2r7OOviTW0PyZECXG/oh2fNZmW+GVWmf66
+         tVkqsEYuVrIZboxWb5mlr+8bpJAUC3nfphPCL1Y1xld4jXleDJPIich2B03f88dYeg8P
+         JqVg==
+X-Forwarded-Encrypted: i=1; AL+hErFP+I0TWkdFwIKu+QcbEQ/LRXBO+ROKSXZn+sYRYpArk0B2wF/Sgfb0zmd99X+i27tTrv7j/bMd9vWAwJk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGilJ8UCq5/+03etgFuSfNLj90Pdrl7nsoDwbcD7/s1mJ6n345S
+	hob0D3HtoeOOor8hkJmZ6LFZoue8gVnpCg36YLgri4maYXv6eCr7CNQsZo6pjZtrhkiXtpqf3v9
+	hYg7c35HGtUnibP3MekZjdYjfjH9g1LY=
+X-Gm-Gg: AZFdTZfF/M8OkKByB7YnpHdvwqKlm7+XP5QNwNaeTS1xtBv34aTb5esThBnQVZdNpve
+	J7zm0/nKLAVFRypnffNPbDeFikaa8EnGjqE0EQ0fgqYcfPPZu8d5zT+Ylp5x2XzbIUNEFSqNFD+
+	uWER7OjnogyFPHiER6k5upykAklGI3Kh4x7QAfR0BA5oGkAlmqF6w7LWb63A5hn8ogBJek9WyH1
+	GjNipTeyQdwxpNO8F/HsZ4H4dO4NX/XnPRp7JPDwzzC2AV0ClnURGWgYv9pTTdHY48jQQDmYy30
+	0DEcRbPZr7ddZzmwijqMLViFZBYjVR8vWQScdgT7i4FCJRcRNwDdiDRFdY1x1/F1a4+EKb6Ysyq
+	OAWEaUhCa7iwHu8Ju4VbJTGIAoGY1sjIwlQ==
+X-Received: by 2002:a05:690e:1202:b0:679:9e0b:dc48 with SMTP id
+ 956f58d0204a3-68093de3518mr1316741d50.102.1797347484511; Tue, 15 Dec 2026
+ 07:11:24 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,86 +103,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="/d+satLn9f/vp08T"
-Content-Disposition: inline
+References: <20261215113757.1239042-1-georgi.djakov@oss.qualcomm.com>
+In-Reply-To: <20261215113757.1239042-1-georgi.djakov@oss.qualcomm.com>
+From: Jin Jo <jinjooo0321@gmail.com>
+Date: Wed, 16 Dec 2026 00:11:13 +0900
+X-Gm-Features: Aa3M54qldcl-ta08nJnA46qCqWd9fqbAsMl9thY2oKiLtubBjLWN7sXN85PoXo0
+Message-ID: <CAJBmuSge1pyBKs1xBDC6Fz-u6tacw=sPJG2fck6y69uGXhsgAQ@mail.gmail.com>
+Subject: Re: [RFC PATCH 0/2] mm/damon: migrate pages to a specific zone within
+ a node
+To: georgi.djakov@oss.qualcomm.com
+Cc: sj@kernel.org, akpm@linux-foundation.org, damon@lists.linux.dev, 
+	linux-mm@kvack.org, david@kernel.org, jgg@ziepe.ca, jhubbard@nvidia.com, 
+	peterx@redhat.com, liam@infradead.org, vbabka@kernel.org, rppt@kernel.org, 
+	mhocko@suse.com, tatashin@kernel.org, pratyush@kernel.org, 
+	linmiaohe@huawei.com, nao.horiguchi@gmail.com, osalvador@suse.de, 
+	gourry@gourry.net, ziy@nvidia.com, joshua.hahnjy@gmail.com, rakie.kim@sk.com, 
+	ying.huang@linux.alibaba.com, matthew.brost@intel.com, byungchul@sk.com, 
+	apopple@nvidia.com, hannes@cmpxchg.org, surenb@google.com, 
+	brendan.jackman@linux.dev, harry@kernel.org, kasong@tencent.com, 
+	baohua@kernel.org, qi.zheng@linux.dev, shakeel.butt@linux.dev, 
+	axelrasmussen@google.com, yuanchu@google.com, weixugc@google.com, 
+	baoquan.he@linux.dev, baolin.wang@linux.alibaba.com, 
+	kexec@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	linux-cxl@vger.kernel.org, sudaraja@quicinc.com, sukadev@quicinc.com, 
+	pdaly@quicinc.com, obabatun@quicinc.com, djakov@kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
+Hi Georgi,
 
---/d+satLn9f/vp08T
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+> Figure out if "ceiling" the right exposed semantic, or should it be an
+> exact target that fails rather than falls back
 
-Hi all,
+I think an exact target would be more appropriate for the
+ZONE_NORMAL -> ZONE_MOVABLE use case. If allocation falls back to
+ZONE_NORMAL and the migration succeeds, we incur the cost of copying
+the folio within the same zone. With an exact target, if allocation
+in ZONE_MOVABLE fails, the folio stays in place and no copy is needed.
 
-I will be on holiday for the last two weeks of the year, I might do some
--next runs if I'm near a suitable computer (I expect things to be quiet)
-but there will doubtless be some missing ones.
+Is there a DAMOS use case where falling back to a zone below
+target_zone would be useful?
 
-Changes since 20261214:
-
-The drm-tip-fixes tree replaces drm-misc-fixes, drm-rust-fixes and
-drm-intel-fixes.
-
-The hwmon-staging tree acquired a conflict with the broadcom tree.
-
-The net-next tree acquired a conflict with the arm-soc tree.
-
-The libata tree acquired a build failure, I used the version from
-next-20261214 instead.
-
-The tty tree acquired a conflict with the sunxi tree.
-
-The char-misc tree acquired a conflict with the scmi tree.
-
-The soundwire tree acquired a conflict with the origin tree.
-
-Non-merge commits (relative to Linus' tree): 19619
-
-
-----------------------------------------------------------------------------
-
-I have created today's linux-next tree at
-https://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git
-(patches at https://www.kernel.org/pub/linux/kernel/next/ ).  If you
-are tracking the linux-next tree using git, you should not use "git pull"
-to do so as that will try to merge the new linux-next release with the
-old one.  You should use "git fetch" and checkout or reset to the new
-master.
-
-You can see which trees have been included by looking in the Next/Trees
-file in the source.  There is also the merge.log file in the Next
-directory.  Between each merge, the tree was built with a defconfig
-for arm64, an allmodconfig for x86_64, a multi_v7_defconfig for arm,
-an arm64 build of various kselftests, a KUnit build and run on arm64,
-and a native build of tools/perf.  After the final fixups (if any), I do
-an x86_64 modules_install followed by builds for x86_64 allnoconfig,
-arm64 allyesconfig, powerpc allnoconfig (32 and 64 bit),
-ppc44x_defconfig and pseries_le_defconfig and i386, s390, sparc and
-sparc64 defconfig and htmldocs.
-
-Below is a summary of the state of the merge.
-
-I am currently merging 435 trees (counting Linus' and 132 trees of bug
-fix patches pending for the current release).
-
-Stats about the size of the tree over time can be seen at
-http://neuling.org/linux-next-size.html .
-
-Thanks to Paul Gortmaker for triage and bug fixes.
-
---/d+satLn9f/vp08T
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmshWFsACgkQJNaLcl1U
-h9BZ1Qf/evjxpyh19dXoGhVEir8PsV6UES7VWNYHlUtxeiKcBzlJaWN4B8+qOXOg
-dR5kFZmwN8BrEMpNEAGvqYW9/w5DYQz6ZzNaMaEDYeoVqObsv/0c2e8TOmL974rr
-Mklp4F7Xo8vvm3dL/Rjmp0UTL4MT6p0DVXyTpDkMuIRab0Yp2+OHpq9iD+lSsAup
-xSm1tmQLSlOEu2qp1znxC4mODUckDO+jpJPYIOXD6qHQBK6N4qbdYMuubctOyMBP
-Nxr8h3F53+pqZEJx/jVr6lNT8yFKXDQ2Za/6letny/uqoMGxdeYHyQj8b38AUmmV
-0vIDdfjv8VlzJAnZRDBBvi2rNZkNzQ==
-=A5KU
------END PGP SIGNATURE-----
-
---/d+satLn9f/vp08T--
+Thanks,
+Jin Jo
