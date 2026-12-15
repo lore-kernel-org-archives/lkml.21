@@ -1,64 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.130
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797301646;
-	b=t6M6bDLhtiyhaJerujsowhP0I0CatqJ14AN+1YkA5OW8gk0L85b/jEs4yq2+0kiXyqT5
-	 DHgUGZjTGlvIbuQ4adOb2z6yMxO9xbxdmAaxS8bnA2bay7NfKXls/fz4KKQftFw7jnHKT
-	 MiCgIFy2Lpl78fzF+0SKOHhGg6N4YQEoLSsjOW4EXoJqw84365RJ4kXj1gdt+90EBgK2k
-	 t5u1W7cAuNqXaFE7Kk6iqXXw05ZHV4I/08od4QXlf8fF82hc/HwPhLcNkilMBQomqoHEk
-	 7FkHRw6taGZ78gdNyZBW9OShXzzIvzUr+xMerQHfhRx752N9LsnMeacKCFOnzy552uA==
+	t=1797301833;
+	b=cOS6cZCYzfKcJgf3yLNRwAqqtwDV8etjtRfdXQizHmFxbJXoCfmBZNBYMOIjIG7HSmu3
+	 st7DGoBIHvCOKf0bYBVQNjL12RYihW2U9PSaDwORLYeEntRD8YHNwyV4vcOD5hdXrzY2K
+	 rAQ5bn0PVhEO2oQJAvidTahjJIC+zi25zWMV/aaI+KCZRhXxVUnY7F5HA5U/C4s5uvyyw
+	 ywh2Affuo8HQrXGCVhRsU4qhwTWYck2CpTjTW5rRXiDWpdzzLJDHUQBVtW203N+wG7vAf
+	 o0l3w0C4yZS7IFlN3SQ05TXfnP/+VuovXpBUxKXAxlTEV2Od+mmoKi5aw5P9PC3K/WA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797301646;
-	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0pgteFLJ48P0Xtys4NXVPDZXvM97GMOs3OEm+YxpOnM=;
-	b=VKf5EidW4Olw3KpPZNiq3mGojlSiIm7dktWKN+XSxYmnEaHEKzabKQ8EA9neuQE19dzP
-	 yZNnSQd5xMKCweBWst27MXoVyDxths4au4OSqJzeoIituzdXnNJdgPQ1Iy040Nfm9FeGa
-	 W1CjW1BE8t+HD4TefugmaXl6HwOXh69CD6PQlgTpak7f8oODSzkAk16rkQrGeoIby+frD
-	 me4shbmmEy5nfSMqzWt7P2D0g1PX90PcqTqc2/TcsZPMQsMV8sMBNqEqS62LXXx45eydt
-	 PMrlZvyAu70gYZBBelWWuvRVeui6zP/60zLxDZMCCiyNTEvo7DfKkqSIfd/JXti3B/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797301833;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
+	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
+	bh=DPld/gLVbhV+RdHYGj7YPxC+olkeZJAYe/paRr8F758=;
+	b=KDgvdvPKETL1+Q3XMuwnlWjIK9pg4qWc1pj+/zXnbVZa00YH7E2ET8mZXhT0n4L5nThy
+	 XuLuKNf9scXtMoCkloVPc3O1Erfp3qH+Bgvmux8Pu4rgZttK+WquNWx9TLz/zDZlqKHnS
+	 I6LhMQH5me09js6O7UTvC1CheUK9KUMgwLB9oQHU2VJjoId3rzeelhbCaV8l+MUxO8pOA
+	 xyyE0RgWaTKFlw811yaFTaVWP7hroWoslGncrlhkGPmFmKfbbWfeRMThWH4544BpDnITQ
+	 2Eh3l3mWnwJA3hNVBm3xAwYEK7/GceL9hhw0g2jwkr5gMHQWijDqs20ew6IodR056Cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.alibaba.com;
-	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=uBUavwtx;
-	arc=none smtp.remote-ip=115.124.30.130
-Received: from out30-130.freemail.mail.aliyun.com (out30-130.freemail.mail.aliyun.com [115.124.30.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M64kowAl;
+	arc=none smtp.remote-ip=209.85.160.197
+Received: from mail-qt1-f197.google.com (mail-qt1-f197.google.com [209.85.160.197])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C5BF606A681;
-	Tue, 15 Dec 2026 02:27:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C5BF606A681
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64D98606A322
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:30:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64D98606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=uBUavwtx
-DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=linux.alibaba.com; s=default;
-	t=1797301631; h=From:To:Subject:Date:Message-ID:MIME-Version;
-	bh=0pgteFLJ48P0Xtys4NXVPDZXvM97GMOs3OEm+YxpOnM=;
-	b=uBUavwtxFO0jmE0CX2vJdfvbgDPaI0HqNfmVBmtylVob+9x6wT72K7XZSczy6grHPr2HDG7R7ptSh9nn7lmVRC+lWnvKH7Xtk9eLxgAX4JvGwCIAbx+ydVEo/p8SFvL6mYf1AoX7/LSc6EaxtBQJ3quTOZTE2bA8T2aLbidsL70=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R331e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=jiangtianfeng@linux.alibaba.com;NM=1;PH=DS;RN=10;SR=0;TI=SMTPD_---0XHMJIT7_1797301621;
-Received: from h68d07384.sqa.eu95.tbsite.net(mailfrom:jiangtianfeng@linux.alibaba.com fp:SMTPD_---0XHMJIT7_1797301621 cluster:ay36)
-          by smtp.aliyun-inc.com;
-          Tue, 15 Dec 2026 10:27:10 +0800
-From: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-To: bwicaksono@nvidia.com,
-	will@kernel.org,
-	mark.rutland@arm.com
-Cc: ilkka@os.amperecomputing.com,
-	jonathan.cameron@huawei.com,
-	linux-arm-kernel@lists.infradead.org,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-tegra@vger.kernel.org,
-	Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
-Subject: [PATCH] perf: nvidia: Fix C2C OUT_STATUS register offset
-Date: Tue, 15 Dec 2026 10:26:58 +0800
-Message-ID: <20261215022658.3011165-1-jiangtianfeng@linux.alibaba.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <MW4PR12MB67772B1F1F463C4FD5EA83EAA0502@MW4PR12MB6777.namprd12.prod.outlook.com>
-References: <MW4PR12MB67772B1F1F463C4FD5EA83EAA0502@MW4PR12MB6777.namprd12.prod.outlook.com>
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=M64kowAl
+Received: by mail-qt1-f197.google.com with SMTP id d75a77b69052e-536778a8137so3746821cf.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:30:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797301831; x=1797906631; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=DPld/gLVbhV+RdHYGj7YPxC+olkeZJAYe/paRr8F758=;
+        b=M64kowAlb/ctVLbT11abno99b5Zm55qMZ4KhAp/YP6ZDV6HQlZHyyh2D4Psz+VO/Cx
+         LZ8LCVoqTbMsau5ACEhsOPY0yKlJHPlxde+Qx7kZ68G8HxNDXMaRUSaIA3yKv2528FJL
+         X4kN141/LZJEow8c+dsKtv08yvMcuHBtVtsjVTZWi1YxxMKPzd5C5T96fF232I6THfNQ
+         B9PwKzs1b4i94+M00QmcI+SU57fvJz8ZghJivQdzdgbTdGqlFgbRv0aNfWJKaylv5eiJ
+         FUzF448nvm4UUGEQuJrf+pyyb1ehYC725AkMfLhmUDJbVwsUqzRhTYQyOR+huaiveY7P
+         1YCg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797301831; x=1797906631;
+        h=content-type:cc:to:from:subject:message-id:references:mime-version
+         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DPld/gLVbhV+RdHYGj7YPxC+olkeZJAYe/paRr8F758=;
+        b=Aac9iLCXcOie7FN0dw3J3IvQgsWKvjz6UmPSDU+Vrmn5Ix4k3DlAo3rPNqt2GVgKKg
+         rmInxcluKA1Nb6X3UU6TyvkAmqGjkupp0eO0G047pUwj4Sxzm8XRvzptTaj/+S1fDCT/
+         aCeWRfzcDAuRc/dLv2qKX4JfSG5whxd0UwrN5GrSkxPmQwBDtW4+hmozGaqzwvZHNXZP
+         SJbjWFEkmDc7ShOJaFOZ0WrjlfkPBePkCGIKmemaNnbmyuqg87nhkWqGY4O5AB1wmX0M
+         T7p952dKAM0rN8JRqIv4vlxy5IjoTABFPyokb4t7ZCRXx/tD9EOvorQI0W7JM6J2S5cF
+         HBWg==
+X-Forwarded-Encrypted: i=1; AL+hErF5BFmdZyw2Qte8x7GF/8kJNdwTcxI0rMuqH1EPsi1TIAfOt6QmhLwxsw5+mASuoAisGFSwgA3B1dvacNQ=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8vUF8EtyIQKZYGpiphiuBBo+nlezkU+tkxJVnmH4OBQ5zw0cXR
+	LuQ4Izj8t3ljfrRhUvAY+yAbpML++Jxx+IFG9W24ifs+IIvAedWpPqAlbGOSgoZr/qagImJKgvn
+	tzNNIUYexGQ==
+X-Received: from qtcpk16-n1.prod.google.com ([2002:a05:622a:a8d0:10b0:55a:414c:b9f6])
+ (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:ac8:75ca:0:b0:55e:b02b:5aaf
+ with SMTP id d75a77b69052e-55eb02b5d4cmr103654871cf.52.1797301831011; Mon, 14
+ Dec 2026 18:30:31 -0800 (PST)
+Date: Mon, 14 Dec 2026 21:30:30 -0500
+In-Reply-To: <20261208-net-atlantic-aq113-apple-l2-filter-slots-v5-2-0eba42c741ed@jannau.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,43 +77,187 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Mime-Version: 1.0
+References: <20261208-net-atlantic-aq113-apple-l2-filter-slots-v5-0-0eba42c741ed@jannau.net>
+ <20261208-net-atlantic-aq113-apple-l2-filter-slots-v5-2-0eba42c741ed@jannau.net>
+Message-ID: <willemb.1ba18a3e937e2@google.com>
+Subject: Re: [PATCH v5 2/3] net: atlantic: AQC113: Limit multicast filters to
+ available slots
+From: Willem de Bruijn <willemb@google.com>
+To: Janne Grunau <j@jannau.net>, Sukhdeep Singh <sukhdeeps@marvell.com>, 
+	Andrew Lunn <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, 
+	Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
+Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	Janne Grunau <j@jannau.net>, stable@vger.kernel.org
+Content-Type: text/plain; charset="utf-8"
 
-C2C_IN_WR_REQ_CNTR is a 64-bit counter whose low and high halves are at
-0x88c and 0x890. The current OUT_STATUS offset aliases the counter high
-half, so status reads return counter data instead of the output status.
+Janne Grunau wrote:
+> Since commit 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART,
+> L2 filter slot, MAC address") hw_atl2_hw_multicast_list_set() uses L2
+> filter slots based on the firmware-assigned L2 filter base index.
+> On Apple silicon systems with AQC113 the firmware returns
+> `l2_filters_base_index = 9` and `l2_filter_count = 29` which is
+> less than AQ_HW_MULTICAST_ADDRESS_MAX (32).
+> Add a new `struct aq_hw_ops` function pointer
+> hw_get_multicast_address_max to query the number of available L2 filter
+> slots. hw_atl_a0 and hw_atl_b0 will return AQ_HW_MULTICAST_ADDRESS_MAX
+> and hw_atl2 may return a smaller value based on l2_filter_count..
+> aq_nic_set_multicast_list() uses the number of available L2 filter slots
+> to configure the packet filter to IFF_PROMISC and/or IFF_ALLMULTI based
+> on the number of unicast and multicast addresses.
+> 
+> Fixes: 6c1ca112a6e4 ("net: atlantic: fix AQC113 HW init: ART, L2 filter slot, MAC address")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Janne Grunau <j@jannau.net>
+> ---
+>  drivers/net/ethernet/aquantia/atlantic/aq_hw.h            |  2 ++
+>  drivers/net/ethernet/aquantia/atlantic/aq_nic.c           |  9 ++++++---
+>  drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c |  7 +++++++
+>  drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c |  7 +++++++
+>  drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c  | 11 ++++++++++-
+>  5 files changed, 32 insertions(+), 4 deletions(-)
+> 
+> diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_hw.h b/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
+> index 338c956ad1f7..98b37d025e67 100644
+> --- a/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
+> +++ b/drivers/net/ethernet/aquantia/atlantic/aq_hw.h
+> @@ -374,6 +374,8 @@ struct aq_hw_ops {
+>  
+>  	int (*hw_read_module_eeprom)(struct aq_hw_s *self, u8 dev_addr,
+>  				     u8 reg_start_addr, int len, u8 *data);
+> +
+> +	unsigned int (*hw_get_multicast_address_max)(struct aq_hw_s *self);
+>  };
+>  
+>  struct aq_fw_ops {
+> diff --git a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
+> index 42e0fe9248f2..8ef54be36037 100644
+> --- a/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
+> +++ b/drivers/net/ethernet/aquantia/atlantic/aq_nic.c
+> @@ -976,11 +976,14 @@ int aq_nic_set_multicast_list(struct aq_nic_s *self, struct net_device *ndev)
+>  	struct aq_nic_cfg_s *cfg = &self->aq_nic_cfg;
+>  	unsigned int packet_filter = ndev->flags;
+>  	struct netdev_hw_addr *ha = NULL;
+> +	unsigned int mc_address_max;
+>  	unsigned int i = 0U;
+>  	int err = 0;
+>  
+> +	mc_address_max = hw_ops->hw_get_multicast_address_max(self->aq_hw);
+> +
 
-Set C2C_OUT_STATUS to its actual 0x894 offset. Leave the IN_WR_REQ
-counter layout and 64-bit hi-lo-hi reads unchanged.
+Does this have to be a callback, or can this just be a branch here for the
+atl2 case?
 
-Qoder, an AI coding assistant, identified the register overlap and helped
-prepare and validate the fix. Besar Wicaksono confirmed the register layout
-and the original offset mistake.
+If a callback, how about accepting a NULL pointer and in that case use
+AQ_HW_MULTICAST_ADDRESS_MAX?
 
-Fixes: 2f89b7f78c50 ("perf: add NVIDIA Tegra410 C2C PMU")
+>  	self->mc_list.count = 0;
+> -	if (netdev_uc_count(ndev) > AQ_HW_MULTICAST_ADDRESS_MAX) {
+> +	if (netdev_uc_count(ndev) > mc_address_max) {
+>  		packet_filter |= IFF_PROMISC;
+>  	} else {
+>  		netdev_for_each_uc_addr(ha, ndev) {
+> @@ -990,7 +993,7 @@ int aq_nic_set_multicast_list(struct aq_nic_s *self, struct net_device *ndev)
+>  
+>  	cfg->is_mc_list_enabled = !!(packet_filter & IFF_MULTICAST);
+>  	if (cfg->is_mc_list_enabled) {
+> -		if (i + netdev_mc_count(ndev) > AQ_HW_MULTICAST_ADDRESS_MAX) {
+> +		if (i + netdev_mc_count(ndev) > mc_address_max) {
+>  			packet_filter |= IFF_ALLMULTI;
+>  		} else {
+>  			netdev_for_each_mc_addr(ha, ndev) {
+> @@ -1000,7 +1003,7 @@ int aq_nic_set_multicast_list(struct aq_nic_s *self, struct net_device *ndev)
+>  		}
+>  	}
+>  
+> -	if (i > 0 && i <= AQ_HW_MULTICAST_ADDRESS_MAX) {
+> +	if (i > 0 && i <= mc_address_max) {
+>  		self->mc_list.count = i;
+>  		err = hw_ops->hw_multicast_list_set(self->aq_hw,
+>  						    self->mc_list.ar,
+> diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c
+> index 8de2cdd09213..6bc187153a9c 100644
+> --- a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c
+> +++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_a0.c
+> @@ -944,6 +944,11 @@ static int hw_atl_a0_hw_fl3l4_set(struct aq_hw_s *self,
+>  	return aq_hw_err_from_flags(self);
+>  }
+>  
+> +static unsigned int hw_atl_a0_get_multicast_address_max(struct aq_hw_s *self)
+> +{
+> +	return AQ_HW_MULTICAST_ADDRESS_MAX;
+> +}
+> +
+>  const struct aq_hw_ops hw_atl_ops_a0 = {
+>  	.hw_soft_reset        = hw_atl_utils_soft_reset,
+>  	.hw_prepare           = hw_atl_utils_initfw,
+> @@ -978,4 +983,6 @@ const struct aq_hw_ops hw_atl_ops_a0 = {
+>  	.hw_get_regs                 = hw_atl_utils_hw_get_regs,
+>  	.hw_get_hw_stats             = hw_atl_utils_get_hw_stats,
+>  	.hw_get_fw_version           = hw_atl_utils_get_fw_version,
+> +
+> +	.hw_get_multicast_address_max = hw_atl_a0_get_multicast_address_max,
+>  };
+> diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
+> index 6c25ad264b19..639ec472aa0d 100644
+> --- a/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
+> +++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl/hw_atl_b0.c
+> @@ -1777,6 +1777,11 @@ static int hw_atl_b0_read_module_eeprom(struct aq_hw_s *self, u8 dev_addr,
+>  	return err;
+>  }
+>  
+> +static unsigned int hw_atl_b0_get_multicast_address_max(struct aq_hw_s *self)
+> +{
+> +	return AQ_HW_MULTICAST_ADDRESS_MAX;
+> +}
+> +
+>  const struct aq_hw_ops hw_atl_ops_b0 = {
+>  	.hw_soft_reset        = hw_atl_utils_soft_reset,
+>  	.hw_prepare           = hw_atl_utils_initfw,
+> @@ -1836,4 +1841,6 @@ const struct aq_hw_ops hw_atl_ops_b0 = {
+>  
+>  	.hw_get_mac_temp         = hw_atl_b0_get_mac_temp,
+>  	.hw_read_module_eeprom   = hw_atl_b0_read_module_eeprom,
+> +
+> +	.hw_get_multicast_address_max = hw_atl_b0_get_multicast_address_max,
+>  };
+> diff --git a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
+> index 25dd7150aaaf..b6d16ea1e670 100644
+> --- a/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
+> +++ b/drivers/net/ethernet/aquantia/atlantic/hw_atl2/hw_atl2.c
+> @@ -777,7 +777,7 @@ static int hw_atl2_hw_multicast_list_set(struct aq_hw_s *self,
+>  	struct aq_nic_cfg_s *cfg = self->aq_nic_cfg;
+>  	int err = 0;
+>  
+> -	if (count > (HW_ATL2_MAC_MAX - HW_ATL2_MAC_MIN)) {
+> +	if (count > (priv->l2_filter_count - 1)) {
+>  		err = -EBADRQC;
+>  		goto err_exit;
+>  	}
+> @@ -1602,6 +1602,13 @@ static int hw_atl2_hw_vlan_ctrl(struct aq_hw_s *self, bool enable)
+>  	return aq_hw_err_from_flags(self);
+>  }
+>  
+> +static unsigned int hw_atl2_get_multicast_address_max(struct aq_hw_s *self)
+> +{
+> +	struct hw_atl2_priv *priv = self->priv;
+> +
+> +	return min(priv->l2_filter_count - 1, AQ_HW_MULTICAST_ADDRESS_MAX);
+> +}
+> +
+>  const struct aq_hw_ops hw_atl2_ops = {
+>  	.hw_soft_reset        = hw_atl2_utils_soft_reset,
+>  	.hw_prepare           = hw_atl2_utils_initfw,
+> @@ -1661,4 +1668,6 @@ const struct aq_hw_ops hw_atl2_ops = {
+>  	.hw_get_clk_sel          = hw_atl2_hw_get_clk_sel,
+>  	.extract_hwts            = NULL,
+>  	.hw_extts_gpio_enable    = NULL,
+> +
+> +	.hw_get_multicast_address_max  = hw_atl2_get_multicast_address_max,
+>  };
+> 
+> -- 
+> 2.56.1
+> 
 
-Link: https://lore.kernel.org/MW4PR12MB67772B1F1F463C4FD5EA83EAA0502@MW4PR12MB6777.namprd12.prod.outlook.com/
-Signed-off-by: Jiangtian Feng <jiangtianfeng@linux.alibaba.com>
----
- drivers/perf/nvidia_t410_c2c_pmu.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/drivers/perf/nvidia_t410_c2c_pmu.c b/drivers/perf/nvidia_t410_c2c_pmu.c
-index 1fc2adeb7195..8130dac67154 100644
---- a/drivers/perf/nvidia_t410_c2c_pmu.c
-+++ b/drivers/perf/nvidia_t410_c2c_pmu.c
-@@ -48,7 +48,7 @@
- #define C2C_IN_RD_REQ_CNTR          0x87c
- #define C2C_IN_WR_CUM_OUTS_CNTR     0x884
- #define C2C_IN_WR_REQ_CNTR          0x88c
--#define C2C_OUT_STATUS              0x890
-+#define C2C_OUT_STATUS              0x894
- #define C2C_OUT_RD_CUM_OUTS_CNTR    0x898
- #define C2C_OUT_RD_REQ_CNTR         0x8a0
- #define C2C_OUT_WR_CUM_OUTS_CNTR    0x8a8
-
-base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
--- 
-2.47.3
 
