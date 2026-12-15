@@ -1,54 +1,72 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797319921;
-	b=OF3ujpzY+UXYl0QAEi8TJOS5fuxW9+GBZB3E/95+4CCtQ0MxOngcbjz/h+MXX1lQzQKK
-	 YTMPYZIt66tpx8v77vJWAUmGdaj9Yn5xkgMZ1fr3jbMQcjnbYAhpsxAtS5j+8Hk+cC0EY
-	 4futlYVRKlW26MZ/Ik1dCliYrzFywHJtrBJcLLg2HxW1dhvOcoT+Dc6LLsEb7imqpcWF9
-	 2zfT7nnmzpvRuB4fNtQDXCHugQHPNJne27id2oYZnXt2eynh63VgbnXqyuep25cdAFF8n
-	 P7UHsyVRDZbll3GwyNKpdbtSFNQVAtGljGEFjdOoz48UMca+tMzc6xxIo7RqSL1M0Rw==
+	t=1797319980;
+	b=0CgAvh8sr+uJkI0hURipI6r0Ergywix3Kr3OaUSVnQ9kHmt2jXHvoDOH4pU92K+s28FV
+	 0q8y6azMeNlmoHBX99zxElspxVwrv2FBYMY4XowAP0ovGzY30jhKNAcW1rZ8+BA37jEfQ
+	 ZwGrwFjgbGq5/F7zrV34hPHIFr6SJcnSnfmKwKYHchxCzyojsNaLU206o2FFg1ZWiGPj4
+	 7rrQ+NqfHvNF78doYm3OvI0gIcoNcmRclTAZIERoF9whje0H3T/8jWAK0q9+rQJxvcQjT
+	 9W6gv1iBVrpE9wdG1vq0o4uOzsn1Luf15IGpUiQXJmFrWHNf892hhGGp2UrHeXOW1wQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797319921;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=Tb0o6wXNqqYhWhwX1INJMmaeSNbeOhc2Va5bT7iY/zU=;
-	b=pX6s8MPebNXq+77pinPKBfN9k4Jrn6NCGWkRQrhSE1LSUnHlRTa2IsmAYIl1IZVdWZKs
-	 2wzoITY1RPxuSfsYsPN6fPJNZfLl8W3CkDdQJr9mcz2yqHSMOPQdfyynoYL0hGRyD3OHo
-	 050RNc0XqIVHNFvOv4Zu/YG3ktiVPo5De8ILe44ZJU7EqZ1d6EoJDga9jM3WnbpTAotf+
-	 WOOVPfqFKlYhZEd4IkdamA1MYhZP0J9BNBHO74yqOYa4TlUL/bsTD2hZTEqXesD7gBQCC
-	 o/ta9SzB4ayKjODOM7Bwb6dqmGJ1VEqnZsq+y8Oz+hyath1TAG5tQMXroF7CIiBFK3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797319980;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=d+HbYZ/rvxQXJFhtp8Zqnv6MZx+jbSezhsNCQ6Pv8Sk=;
+	b=nsMGQDjZdw5GgZStXT+fRK0OXGqfUwi7s/dvwFxixCIv5BznN8HMAHibgXXMCC3N+Cow
+	 Ej9QE9PaWvH5c81xiLhFMvjKYhChuI0sFkIbcFuZNuz/cE99EOUELYwMc26OWebcV0BcI
+	 SSqDCnamVAqpmUFNIU70v9PKPaTliHjae/XBDGx5gFzPqCVOnFWIj0qgi+3EXVB0pKUBM
+	 w+7UW/14tA9azJN/hs9nLbSyDKQPZSlhU/UxNNAEtENG5sgKb4h9F/IljoXSquYgN1fhs
+	 YwkASGmcGyFgK08WhkIyAEbyOr3CJPMaFD1R3iudZR1d9fSXWa8IzpTpQnmnK93yq4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WY4HEsEe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BLHaMhcg;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9617B606A681;
-	Tue, 15 Dec 2026 07:32:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42A05606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:33:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42A05606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=WY4HEsEe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A3A9B1F01568;
-	Tue, 15 Dec 2026 07:32:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797319921;
-	bh=Tb0o6wXNqqYhWhwX1INJMmaeSNbeOhc2Va5bT7iY/zU=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=WY4HEsEeO7fDMG/5ShacWCWIvy7Ftd8nTBVRtZ/JhQp7kt7pQWgkLewX22GxFb6ma
-	 UKL1bbTY2IpggByi6N3ALBS7bbHrLc/gSoDZ6sHWHhD4+TlYQyyaXsLkamVw/se7PY
-	 WEkZlJr8Dv25fQPkMzKNpYLpF/jd+Dp2zjGg7DxU=
-Date: Tue, 15 Dec 2026 08:31:33 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
-Cc: Amit Shah <amit@kernel.org>, "Michael S. Tsirkin" <mst@redhat.com>,
-	Arnd Bergmann <arnd@arndb.de>,
-	Rusty Russell <rusty@rustcorp.com.au>,
-	Jiaming Fan <fan.jiaming@hotmail.com>,
-	virtualization@lists.linux.dev, linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v3] virtio_console: treat the ports as unplugged after a
-Message-ID: <2026121512-guiding-reversing-07cc@gregkh>
-References: <20261214023313.477-1-zhaimingbing@cmss.chinamobile.com>
- <20261215030407.370-1-zhaimingbing@cmss.chinamobile.com>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=BLHaMhcg
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797319979;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=d+HbYZ/rvxQXJFhtp8Zqnv6MZx+jbSezhsNCQ6Pv8Sk=;
+	b=BLHaMhcgPh6aYgo08HE7mZbL4WbfZZCnv/cIretDKqJklG5jQKGAwK8PYv7e30+jAe4/cE
+	WcNshIJsHJNS5Vajn9huwXg2rG35DWtLr2V+IymcLuBdA9f4m4mZjs9wa/rWVz5UaI5oRf
+	+iWtQul8p+Kmi8P/tIR5LYRMJ0ADI9E=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-627-sOq5wo4PMfKD5lMZXPgNcQ-1; Tue,
+ 15 Dec 2026 07:32:55 +0000
+X-MC-Unique: sOq5wo4PMfKD5lMZXPgNcQ-1
+X-Mimecast-MFC-AGG-ID: sOq5wo4PMfKD5lMZXPgNcQ_1797319974
+Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 7D135195608C;
+	Tue, 15 Dec 2026 07:32:53 +0000 (UTC)
+Received: from thuth-p1g4.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 68DC718004F5;
+	Tue, 15 Dec 2026 07:32:51 +0000 (UTC)
+From: Thomas Huth <thuth@redhat.com>
+To: Geert Uytterhoeven <geert@linux-m68k.org>
+Cc: linux-m68k@lists.linux-m68k.org,
+	Daniel Palmer <daniel@0x0f.com>,
+	linux-kernel@vger.kernel.org,
+	Arnd Bergmann <arnd@arndb.de>
+Subject: [PATCH] m68k: Replace __ASSEMBLY__ with __ASSEMBLER__ in the m68060.h header file
+Date: Tue, 15 Dec 2026 08:32:49 +0100
+Message-ID: <20261215073249.53046-1-thuth@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,47 +76,49 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261215030407.370-1-zhaimingbing@cmss.chinamobile.com>
+Content-Transfer-Encoding: 8bit
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
 
-On Tue, Dec 15, 2026 at 11:04:06AM +0800, Mingbing Zhai wrote:
-> virtcons_freeze() frees the virtqueues, but the ports keep their
-> in_vq/out_vq pointers.  If virtcons_restore() then fails in
-> init_vqs(), the driver stays bound and those pointers dangle.
-> 
-> Mark the ports unplugged in the restore error path, like unplug_port()
-> does: the buffer paths already bail out on !port->portdev.  Plug them
-> back in on a later successful restore, make remove_vqs() idempotent,
-> skip the freeze() teardown when it has already run, and guard the paths
-> that dereference port->portdev unconditionally (unplug_port(),
-> resize_console(), splice_write -- the latter even on a plain unplug).
-> 
-> Fixes: 2b8f41d84699 ("virtio: console: Add freeze and restore handlers to support S4")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
-> ---
-> The bot review of v2 found the holes this closes: unplug_port() and
-> resize_console() dereference port->portdev unconditionally, and a
-> later successful restore never plugged the ports back in (in_intr()
-> NULL deref).  The unplugged store is now WRITE_ONCE, to match the
-> READ_ONCE in __send_to_port().
-> 
->  drivers/char/virtio_console.c | 29 +++++++++++++++++++++++++----
->  1 file changed, 25 insertions(+), 4 deletions(-)
-> 
-> diff --git a/drivers/char/virtio_console.c b/drivers/char/virtio_console.c
-> index 69046ae583ba..9cc7dd98165b 100644
-> --- a/drivers/char/virtio_console.c
-> +++ b/drivers/char/virtio_console.c
-> @@ -935,6 +935,9 @@ static ssize_t port_fops_splice_write(struct pipe_inode_info *pipe,
->  	};
->  	unsigned int occupancy;
->  
-> +	if (!port->portdev)
-> +		return -ENODEV;
+While the GCC and Clang compilers already define __ASSEMBLER__
+automatically when compiling assembly code, __ASSEMBLY__ is a
+macro that only gets defined by the Makefiles in the kernel.
+This can be very confusing when switching between userspace
+and kernelspace coding, or when dealing with uapi headers that
+rather should use __ASSEMBLER__ instead. So there are currently
+some efforts going on to standardize on the __ASSEMBLER__ macro
+that is provided by the compilers, thus let's use this macro
+in the m68060.h header, too.
 
-What prevents this from changing right after you test for it?
+Signed-off-by: Thomas Huth <thuth@redhat.com>
+---
+ This fixes the "m68k: Add helpers to read and write the 68060's PCR"
+ patch that is currently in linux-next. Feel free to squash it there
+ instead of picking up this patch separately if that's more convenient.
 
-And your subject line is "broken".
+ arch/m68k/include/asm/m68060.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/arch/m68k/include/asm/m68060.h b/arch/m68k/include/asm/m68060.h
+index 2e87c33c54712..b96a4cd06445a 100644
+--- a/arch/m68k/include/asm/m68060.h
++++ b/arch/m68k/include/asm/m68060.h
+@@ -14,7 +14,7 @@
+ #define M68060_PCR_DFP		BIT(1)		/* disable the FPU */
+ #define M68060_PCR_ESS		BIT(0)		/* enable superscalar dispatch */
+ 
+-#ifndef __ASSEMBLY__
++#ifndef __ASSEMBLER__
+ 
+ #include <linux/types.h>
+ 
+@@ -31,6 +31,6 @@ static inline void m68060_set_pcr(u32 pcr)
+ 	asm volatile (".chip 68060; movec %0,%%pcr; .chip 68k" : : "d" (pcr));
+ }
+ 
+-#endif /* __ASSEMBLY__ */
++#endif /* __ASSEMBLER__ */
+ 
+ #endif /* _ASM_M68K_M68060_H */
+-- 
+2.56.1
 
