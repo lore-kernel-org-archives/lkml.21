@@ -1,103 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.14
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341002;
-	b=ZwNnGbyL2bgQcyb3P5mcXWs4GiA6F10gH/K8uBq0p0ms8MUQCyNqBjG+/5eUzCgrgvd+
-	 7dCCBf/Wdz7nD+zkvQMJ2dJLIvcDI8CkI/JfCVdFFZjkCNtN6v33+qFfHg4QG/jmSLdKh
-	 t08MBvgeV3EoDgegYurHEkLGAfxSIMySV96Sk/Pu8neDNOUux4t23fIcwF92g8+6Ma7eF
-	 +RtOBIytQJtotrjBF1j2TR+4UiE5uiTTdqyXsT2pq++R4aDghNSUni4IX/V3nCAIE+Bt8
-	 tBKVZO0KvHm26lWs8EtE1lksie3Olk/2C8ShBhNxqWtwq8VD5F1zScr1XVoK5mwog2Q==
+	t=1797341103;
+	b=fF6v6fRWqhhCY2U50WAszxPQ5F1KIW7evTlZj/ENzUbXYqXrL/Tt/cgGfk42MJlqLkvh
+	 qJU5u4BARpXhB/4BNzRza1Q7q/KKwx1tdrsUU/8RagyYdTig3rUqnilAa3IKXH/aoY21C
+	 GWGr1dmcZrrLX2BgZ/MJBscZPV1ezILDFYVBKLEKGPG/K2u2xun5uHWb+aewCTteLmgsc
+	 lNxuhfLhYbDk7qR48X/jAgVz8LSyKfvwYT5kFuCKYXDMeR8MZAhB8uJV8aq6msBc1gylL
+	 hQ8PiQjEDhylXyeLzqYz5zvNQV/diJ1n20glPa6oczDMSIH+pRL8H2jTZGJ26pJ66Bw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341002;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
-	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=xBDp1CbpqIKFIz7AgyW4BR5YW1aEJelE2xCgb42GGYw=;
-	b=J2LvyCv6jhz0tAXHy2rgVQoJtkmPOTY/CcwggXrs5kiDXChEDb5VXISEofv6UATyhyFE
-	 bqyhS0sxpiCOVg/r1uztgAJ/H49E4JZxZPLvotwurCeMlVHNvBKNciA/n3bvkSV3FWMfN
-	 L7h5oSgmEa9NJxUgxQZvTey1hYcXM07nwwOQQoIY+fDqIS4tDJb7gS/myCAM4GKIM1Wiw
-	 a31Xo1ZNof2e8zxQ+zOgzbVG/vtiFZ5jrausVoGN8SLKstM4Jtj8vDAssUTPUd88B2Pub
-	 q5YH9QJws61Is6yM781wFlZoSfausEEg8TBwmxfRgjkJ4MhmiBTHpOwgzUFrABK9xmw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341103;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:To:Cc:Subject:Date:Message-Id:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
+	bh=Q6+p/fBrVlBWrA475QQQzKoY0ynTa9qUL1S5jLA/QRA=;
+	b=agGvaFtzjHyuxfSG2XXnduViWF09us8N0qbNxGdQsj2yJzo27XI3PlBt/ePjtteJK3aF
+	 SGSNlEIl7sqyNhdIQpZBPk5AaaBYfRTvbgDV71zjGkLeA/+b4HN39mhyZDKGDoIywDBJq
+	 1KV2WV4TocRj8uaihB5VwcW2GwVJLDvKHlcB9yutRKn4u6s6nJmBGkXp6oYYg8iC9UUxg
+	 49/8Mn1LC+hJnkqidEOmMhn9VvWqner/7A8F9BMcZHXDa3TqMlbe04WcZ10CgcISVQC8h
+	 n/v4PG0iX3OniktuAqO1QsfAXTprM9S1YoSYJDAtNZ+j5uWoLd25PhkCtgv8LZvExDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZYgi+iTC;
-	arc=none smtp.remote-ip=198.175.65.14
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.14])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JjFqrYPh;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EaEaJ3L2;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9A994606A31F;
-	Tue, 15 Dec 2026 13:23:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9A994606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F4DB606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:25:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F4DB606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=ZYgi+iTC
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=JjFqrYPh;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=EaEaJ3L2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797341101;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=Q6+p/fBrVlBWrA475QQQzKoY0ynTa9qUL1S5jLA/QRA=;
+	b=JjFqrYPhZ6gLFObLxUc0MGIPR+zGyMt+vF9+u6q6CjC5q1MPL3BpRfIFvuEt2mr4B542kO
+	kAS6bAS3W1Rg+9hTgBA6z6g85zxKTciRSFxTBzF1iS+5nhk9EiUhpi+TSiLMxmZuHrPkzW
+	0byIh4VmALX5jd1pLCmoOa6QYvp2yE0=
+Received: from mail-ej1-f72.google.com (mail-ej1-f72.google.com
+ [209.85.218.72]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-477-AFdFbVSdOj2pE-ILNBFZ7Q-1; Tue, 15 Dec 2026 13:24:59 +0000
+X-MC-Unique: AFdFbVSdOj2pE-ILNBFZ7Q-1
+X-Mimecast-MFC-AGG-ID: AFdFbVSdOj2pE-ILNBFZ7Q_1797341098
+Received: by mail-ej1-f72.google.com with SMTP id a640c23a62f3a-c556c467cd2so81310166b.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:24:59 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797341001; x=1828877001;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=xBDp1CbpqIKFIz7AgyW4BR5YW1aEJelE2xCgb42GGYw=;
-  b=ZYgi+iTCjIfm66zfqKWtJHdvgUTkRUi550ZpHV8MgK3xobfOJOurLj9R
-   pmsuECadE81V/E/YO6UqRQay0ZGsWsCBsaiJqoI0Z8RgTf04TMQnsionb
-   srJgZiLoaGSdoomPlM/x2yu2lUxFnNS8LYiCXrN8heKzcSz0ACm13u7f5
-   SdlxuAvIXDbO+LpuNrH61DNSkwW9Csl5uhE5UCUVPQa1CqIxX7c9H3CtZ
-   jZzkLPX69w8gS5sjqUj/yEJ2ukHhfIWBaEPAOH1zG3VAcOOB8aqhWBMjG
-   hmFg8W42kxp0SdSNNErThTY8ZIfFGkE3rTppC4ToUER9Flo5jvGjHlzmc
-   w==;
-X-CSE-ConnectionGUID: CkJdYD9OS5mpECvO6GCcEw==
-X-CSE-MsgGUID: lElpXEq+QPy5eqHmv1tjOg==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6324564"
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="6324564"
-Received: from fmviesa007.fm.intel.com ([10.60.135.147])
-  by orvoesa106.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 05:23:20 -0800
-X-CSE-ConnectionGUID: jDVb0QUmTsSR7vjtv6Nw2A==
-X-CSE-MsgGUID: +e4nHvf3TTmOhUnSE4SMyw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
-   d="scan'208";a="17217364"
-Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
-  by fmviesa007.fm.intel.com with ESMTP; 15 Dec 2026 05:23:14 -0800
-Received: from kbuild by 3622045badba with local (Exim 4.98.2)
-	(envelope-from <lkp@intel.com>)
-	id 1xdSUo-00000000J4F-1XNR;
-	Tue, 15 Dec 2026 13:23:10 +0000
-Date: Tue, 15 Dec 2026 21:22:41 +0800
-From: kernel test robot <lkp@intel.com>
-To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-doc@vger.kernel.org
-Cc: llvm@lists.linux.dev, oe-kbuild-all@lists.linux.dev,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Peter Zijlstra <peterz@infradead.org>,
-	Juri Lelli <juri.lelli@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>
-Subject: Re: [PATCH v7 2/7] sched: Move DL's admission control to sysfs
-Message-ID: <20261215211023.dGpgLg9P-lkp@intel.com>
-References: <20261214-sched_dl-v7-2-7f8335bb9521@linutronix.de>
+        d=redhat.com; s=google; t=1797341098; x=1797945898; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=Q6+p/fBrVlBWrA475QQQzKoY0ynTa9qUL1S5jLA/QRA=;
+        b=EaEaJ3L24Z9WDImahvIjZVW8N9jVqvjQVSiaSS/v8nwbV6WmI3Kxe8xu7RlWVn6265
+         wrkhI8LHVMGPZcZ74qTdn6pqwuqYi6cBU1j/k+Wt+j42NasE44yp7OxwPwZapEwoVFMK
+         DLH2QH2q9e+TbzwpqzNVxutqXYzAkpODtl7PJkZfTH/gfEv/cQ7wRPi8QgP/DPJvgU02
+         zUzSfFr9oybXVvwg38jsFgOAU8YFUdWSfJl9ni+bHXBnohmDbmtyYk8QONZ08jtdaabZ
+         Qn4a6NDWADX3gjvIyq5Sk+0WvUIhpFTYeM0Qtprw5dGPx2Ivo2w+RwEJ0nBB/R//VPg3
+         aKKw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797341098; x=1797945898;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=Q6+p/fBrVlBWrA475QQQzKoY0ynTa9qUL1S5jLA/QRA=;
+        b=eWkVWYwhL5Ws/NEIfHmJtfjiYL7xiMYzqsCThsL82pL9bhjF5c5ge7mzyy00TqwjOt
+         urJ3AS/613ZgjDp1QwPdVhCSgyshowOjxMVMu0yM1Mo+kJZCsuz2y7QcOoYGTCftQPBK
+         xcVY39Q3cBJS+xnj1GfksyB5Vta6fIWcXDpq9MkGsS4UEpeRa4a4qi6j+YpVM20ZpcMe
+         bx7KYuVqBc0n/nWZz+gNLGNZnPGqjjFCtksbRNnYDbMGir/SdhXc136m8jovgdysFsaK
+         Jrr6TEPL9M0Y7aURXEQBNZ+HIcJ5doBLYaguhurs1X98DMFzHqSlmqcJLSwPSD0Ro+go
+         AdOg==
+X-Forwarded-Encrypted: i=1; AL+hErEHGWwRjvi62newNNyEBBGWG1zDrADn0y7SOfBtBA9gBb26LuafGAVCqp+G7HE7i0RLBTXi4MCqHQhtsR8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFe75vhCEMfjkzOZoee+hxtCIQsrxO8rWIX12OfXm37yS6oYo9n
+	aLOarxjPsa/Tq4F8Lv4T3D5YCNpoTsq7t6WwKRVCcjXiZ1DgEB7Bl4eQqPp4YPq8X6dLuG67i6j
+	SzPiiLIFpNIhvP1aGJJs1dig2jEXahYbcJTGvqg2IwfjM2yJgkISubK5vY/38ysP6+g==
+X-Gm-Gg: AZFdTZeGcOep3jpFQlqMOaRqAHRv0I/hWUEvSqUPwQN8uvkxsRrz1Qeg+jWMRgGheZ8
+	WO79w0m/hI3FwbG7YT5WbDF2+M4ztHuBJ8L5dZkw6hzoCyuLI1gBea/BM9W7DLtp9KjyQ8sL7Xu
+	fQNI1UsAtmcK1TLDfjqE2OEbPRQZmQPp739vRXnk2/RNgtVDAa49GnmfRuCW3sSc7KtluNeThaw
+	b8nBYC1aQ1nP6Pu+RhIX0fmI3SL1DfTPdNINiyT2th0ZvqCGgAbtYZ63FLvvuJkZ2E/74r6j7Cy
+	ns6pYSzSPTcfHkW680GzZYES9gGTq7FW/U9j18uXSjCVfi8o+UIexZPObsojjTqBc7EnyCqMab7
+	UiF0HxlXkcAyZf+d7oDcGJ7JhVX9UopFoq8ayNPUeNdX/7rNh2luBnUE/b2dagOHkHciET3yBrP
+	V5+fcd9Oak1xFbzQHiJjh5VaFyr88Dxljx50SWM4XPGYFxmhJ/KU5go8Pl5gYuoUP1tULjJClmP
+	5P2kmL2llOUvJarLwxcH1AW7GsklKM4Ffm+PmU5IGi3Jpus+Xxb
+X-Received: by 2002:a17:907:3d92:b0:c55:9f2c:c345 with SMTP id a640c23a62f3a-c55f384aaa2mr575941966b.19.1797341097942;
+        Tue, 15 Dec 2026 05:24:57 -0800 (PST)
+X-Received: by 2002:a17:907:3d92:b0:c55:9f2c:c345 with SMTP id a640c23a62f3a-c55f384aaa2mr575938466b.19.1797341097281;
+        Tue, 15 Dec 2026 05:24:57 -0800 (PST)
+Received: from cluster.. (4f.55.790d.ip4.static.sl-reverse.com. [13.121.85.79])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783edd3sm58347866b.45.2026.12.15.05.24.56
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 05:24:56 -0800 (PST)
+From: Alex Markuze <amarkuze@redhat.com>
+To: Xiubo Li <xiubo.li@clyso.com>
+Cc: Ilya Dryomov <idryomov@gmail.com>,
+	Viacheslav Dubeyko <slava@dubeyko.com>,
+	ceph-devel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/3] ceph: don't let a mapped write overwrite other clients' writes
+Date: Tue, 15 Dec 2026 13:24:55 +0000
+Message-Id: <20261215132455.3651188-1-amarkuze@redhat.com>
+X-Mailer: git-send-email 2.34.1
+In-Reply-To: <20261210-ceph-mmap-no-overwrite-v3-0-260336a2ba7d@clyso.com>
+References: <20261210-ceph-mmap-no-overwrite-v3-0-260336a2ba7d@clyso.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,105 +120,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-sched_dl-v7-2-7f8335bb9521@linutronix.de>
+Content-Transfer-Encoding: 8bit
 
-Hi Sebastian,
+Hi Xiubo,
 
-kernel test robot noticed the following build errors:
+Please respin all three patches. The kept-folio path can lose the tail
+of a completed buffered write. Head writeback samples i_size before
+locking the folio. If a write extends the file within that last folio
+before we lock it, ceph_merge_batch_add() clips the extent to the old
+EOF, but completion cleans the whole folio. Please determine the length
+under the folio lock as get_writepages_data_length() does, using the
+live size for head and the frozen size for a completed snapshot.
 
-[auto build test ERROR on af472be82873f9e0f184a44ec22aabb3a88c9577]
+There are three separate problems with pinned folios:
 
-url:    https://github.com/intel-lab-lkp/linux/commits/Sebastian-Andrzej-Siewior/sched-Mark-RT_GROUP_SCHED-broken/20261214-172915
-base:   af472be82873f9e0f184a44ec22aabb3a88c9577
-patch link:    https://lore.kernel.org/r/20261214-sched_dl-v7-2-7f8335bb9521%40linutronix.de
-patch subject: [PATCH v7 2/7] sched: Move DL's admission control to sysfs
-config: arm-allnoconfig (https://download.01.org/0day-ci/archive/20261215/20261215211023.dGpgLg9P-lkp@intel.com/config)
-compiler: clang version 21.1.8 (https://github.com/llvm/llvm-project 2078da43e25a4623cab2d0d60decddf709aaea28)
-reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215211023.dGpgLg9P-lkp@intel.com/reproduce)
+* ceph_kept_snap() saves a copy, but both the changed-range and
+  CMPEXT+WRITE paths send live pages. A pin can change the data and
+  restore it before the next writeback. The OSD can then hold the
+  intervening value while the folio matches the saved copy. Use the
+  same stable image to find changes, supply the WRITE data and advance
+  the base for successful ranges. Keep later changes dirty.
 
-If you fix the issue in a separate patch/commit (i.e. not just a new version of
-the same patch/commit), kindly add following tags
-| Reported-by: kernel test robot <lkp@intel.com>
-| Closes: https://lore.kernel.org/oe-kbuild-all/20261215211023.dGpgLg9P-lkp@intel.com/
+* ceph_folio_write_done() redirties the folio before ending writeback.
+  WB_SYNC_ALL can tag it in that window. ceph_process_folio_batch()
+  waits for writeback and then skips it, so fdatasync() can succeed
+  without sending an update made after the earlier request read the
+  data. Flush the gathered kept folios before waiting, then lock and
+  recheck the selected folio instead of advancing past it.
 
-All errors (new ones prefixed by >>):
+* Across a snapshot, successful writeback leaves a pinned folio dirty
+  in the old snap context. A later write can loop in
+  ceph_find_incompatible() with the folio locked, even when there is
+  nothing left to send. A dirtying unpin may need that lock. Please
+  let the old context retire once its data is out, preserving snapshot
+  ordering and tracking subsequent pinned writes separately. Don't
+  wait for an unpin with the folio locked.
 
-   In file included from kernel/sched/build_policy.c:58:
->> kernel/sched/deadline.c:4303:8: error: call to undeclared function 'sched_rt_global_validate'; ISO C99 and later do not support implicit function declarations [-Wimplicit-function-declaration]
-    4303 |         ret = sched_rt_global_validate(period_ns, runtime_ns);
-         |               ^
-   kernel/sched/deadline.c:4303:8: note: did you mean 'sched_dl_global_validate'?
-   kernel/sched/deadline.c:3855:12: note: 'sched_dl_global_validate' declared here
-    3855 | static int sched_dl_global_validate(u64 period, u64 runtime)
-         |            ^
-   1 error generated.
+Please rebase on testing or declare the request initialization fix
+there as a prerequisite. On 3f90412e989c, ceph_osdc_new_request()
+initializes op 1 first for CMPEXT+WRITE. If message allocation fails,
+cleanup walks all ops, including uninitialized op 0. Testing already
+zeros the entire op array. When rebasing, please also reserve room for
+the configured allocation hint and pass it on both kept write paths,
+as ordinary writeback does.
 
+Please note in the cover and patch 3 that if ceph_folio_keep_base()
+cannot allocate the initial copy or dirty range, whole-folio writeback
+can still overwrite another client's disjoint changes.
 
-vim +/sched_rt_global_validate +4303 kernel/sched/deadline.c
-
-  4270	
-  4271	#define SCHED_ATTR(_name)					\
-  4272		static struct kobj_attribute sched_attr_## _name =	\
-  4273		__ATTR(_name, 0644, sched_attr_##_name##_show, sched_attr_##_name##_store)
-  4274	
-  4275	DEFINE_MUTEX(sched_dl_update_lock);
-  4276	int sched_dl_try_boundary(int *period, int *runtime)
-  4277	{
-  4278		u64 period_ns, runtime_ns;
-  4279		int ret;
-  4280	
-  4281		lockdep_assert_held(&sched_dl_update_lock);
-  4282		if (runtime) {
-  4283			if (*runtime < 0)
-  4284				runtime_ns = RUNTIME_INF;
-  4285			else
-  4286				runtime_ns = (u64)*runtime * NSEC_PER_USEC;
-  4287		} else {
-  4288			runtime_ns = global_dl_runtime();
-  4289		}
-  4290	
-  4291		if (period)
-  4292			period_ns = (u64)*period * NSEC_PER_USEC;
-  4293		else
-  4294			period_ns = global_dl_period();
-  4295	
-  4296		if (runtime_ns != RUNTIME_INF) {
-  4297			if (runtime_ns > period_ns || runtime_ns > MAX_BW)
-  4298				return -EINVAL;
-  4299		}
-  4300	
-  4301		sched_domains_mutex_lock();
-  4302	
-> 4303		ret = sched_rt_global_validate(period_ns, runtime_ns);
-  4304		if (ret) {
-  4305			sched_domains_mutex_unlock();
-  4306			return ret;
-  4307		}
-  4308	
-  4309		ret = sched_dl_global_validate(period_ns, runtime_ns);
-  4310		if (ret) {
-  4311			sched_domains_mutex_unlock();
-  4312			return ret;
-  4313		}
-  4314	
-  4315		if (period)
-  4316			sysfs_dl_period = *period;
-  4317		if (runtime)
-  4318			sysfs_dl_runtime = *runtime;
-  4319	
-  4320		sched_dl_do_global();
-  4321		sched_domains_mutex_unlock();
-  4322		/*
-  4323		 * After changing maximum available bandwidth for DEADLINE, we need to
-  4324		 * recompute per root domain and per cpus variables accordingly.
-  4325		 */
-  4326		rebuild_sched_domains();
-  4327		return 0;
-  4328	}
-  4329	
-
--- 
-0-DAY CI Kernel Test Service
-https://github.com/intel/lkp-tests/wiki
+Thanks,
+Alex
