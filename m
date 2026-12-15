@@ -1,59 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.179
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797371221;
-	b=AFmQ5ORNfNkHPGyjjD4m1JVdbJgEfiqCNxPlw9Rh9hqq43lVKDSRYxfzfkTymAS/NN5i
-	 kNRc2Ksj6qUbsQxcmveKuQT+SaWm2q6iD+63vUGPDbuzgmQmlPnsBmEr+0DPIOffxJWv+
-	 wO3KrkszaRbn8+zqH1nWnDq8UESjj+YWB4E3PFFiA2oilQnyO5mMYaw9uskhI0rljetF+
-	 I8k4kB2QD6Kmlo2QuogbkKl2i16TzNYjonAKZqUTXmLbywPYgj5qh+/ZUYdtYwj/eQ8W/
-	 TQczgkP4dBoTdzocmwlBr7HFwbk0jda5eegsIMn4VZmjcXMIBgqlY5/CkpsUnQrnZMA==
+	t=1797371287;
+	b=nwHSZx1HBsefEuJzf7SnaKePjZIVHq7Pq/AngBEUT9zl6Y9fyj6IRVVkLc3aBiRfn+HU
+	 wfDnwXbYQ55paZCXah7CM5UVS9ObcLMivcuVlL4XWpbNbqzZ3GOZs1wnqtGzmx/cYoQRi
+	 iNQe43M4t7/zhEmiYGAveQEJ72EeNETET/rPIugJB3Vip/Vxyh59nVuJ60eL5LMoI3bSP
+	 0KANtjQB4wH7uR6kEPLVStgFQMQgEv6xShIUYx11HMOSFGsykP13mRZeOR4NfvApjuO6g
+	 Ie1dTiIFYL3RgAszGep7xeMET+pwKt9XIAHMsbiTCgFBsCjz+TGo9ELNIiFGxvD07Qg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797371221;
-	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
-	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
-	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
-	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
-	bh=OUacfMVk8+1rCa8VLmvB8N8BfnfnIy+8c0qG5w7hz/8=;
-	b=gBL36gelDdMT3FE6Dc4BFJGfU3o4pFX21mp2P5Wc/ZvAlTz0i2rDbUUP/Lu2jcVMhBvs
-	 sM5aOmvjxS5jUt1farKQGxr6NjUU3ryIZJmHRPxVzhMIKSudiIa5VPJ3Z7TzwuG2nRnyF
-	 98UFJQqjBakQfDxUnuaH8qmfew5uRf9KpJIoc6q2BCFaa6Llfci91uGr8YxkBF6GUKd/i
-	 bnyqJri8X662+O9vEuPFLbHHAVFz/WqixIjkhcSNebjIG0zKOv6emxx1qKI7/C2aSfVg+
-	 RFLlc8qX9DRWlMXtJ2WURl7ioaYK/VxKPUtP068Yeg7kN/+/gQse6uMgvNtaRO0Bg1w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797371287;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Subject:From:To:
+	 Cc:In-Reply-To:References:Date:Message-Id:X-Mailer;
+	bh=iFUz6FqQzMB75xZ0WrHfr45iZNn5U2UrIOh0K27cGw4=;
+	b=Mgyi2CL3rzLBGAffbOwRZwfkw/rn/RPMBvebioX9d1cB8NsFWs3Jwl0lU8onGLcwEngM
+	 IQKHK0PB7UXAxm822moN/eyrg9vsO+B1yl9b25R2nTfBPzFDtToCZm8sumive0GJA0Crf
+	 247iZav0iDZ9qMRv8NtStWNitsTgtiDQIjstuxOg8Yhz1Lvg4YIdAdQcs0QWTPbiavEaq
+	 U32Hpj1DsNPd2r349k2wEh3VjOemfNo0i9GkpW3KsjzT98e22V2BKI04ydUP83fwAWIC0
+	 ZWOxf5sRUNOXTXq0zrsW4/4FrV/nBitooAy/hfLRwQ0nRtB0pcVCxcfm2oXVR3nr9WA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=goodmis.org;
-	spf=pass smtp.mailfrom=goodmis.org;
-	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=LHQ69Lxc;
-	arc=none smtp.remote-ip=216.40.44.15
-Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=none header.from=gourry.net;
+	spf=pass smtp.mailfrom=gourry.net;
+	dkim=pass header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=k8+ugP6Q;
+	arc=none smtp.remote-ip=209.85.222.179
+Received: from mail-qk1-f179.google.com (mail-qk1-f179.google.com [209.85.222.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3B57606A31D;
-	Tue, 15 Dec 2026 21:46:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3B57606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60A59606A6AB
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:48:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 60A59606A6AB
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=gourry.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gourry.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=LHQ69Lxc
-Received: from omf13.hostedemail.com (lb01a-stub [10.200.18.249])
-	by unirelay04.hostedemail.com (Postfix) with ESMTP id 7F0CD1A04AB;
-	Tue, 15 Dec 2026 21:46:58 +0000 (UTC)
-Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf13.hostedemail.com (Postfix) with ESMTPA id 7D1D020010;
-	Tue, 15 Dec 2026 21:46:56 +0000 (UTC)
-Date: Tue, 15 Dec 2026 16:46:55 -0500
-From: Steven Rostedt <rostedt@goodmis.org>
-To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-Cc: linux-trace-kernel@vger.kernel.org, Mathieu Desnoyers
- <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>,
- "Tzvetomir Stoyanov (VMware)" <tz.stoyanov@gmail.com>, Donggeun Yoo
- <donggeunyoo.kernel@gmail.com>, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v3 4/4] tracing: Roll back soft-mode and trigger-mode
- refs on register failure
-Message-ID: <20261215164655.35f3568f@gandalf.local.home>
-In-Reply-To: <20261206215935.55714-5-mhiramat@kernel.org>
-References: <20261206215935.55714-1-mhiramat@kernel.org>
-	<20261206215935.55714-5-mhiramat@kernel.org>
-X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
+	dkim=pass (2048-bit key) header.d=gourry.net header.i=@gourry.net header.a=rsa-sha256 header.s=google header.b=k8+ugP6Q
+Received: by mail-qk1-f179.google.com with SMTP id af79cd13be357-930c0f9c1b1so140784285a.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:48:01 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gourry.net; s=google; t=1797371280; x=1797976080; darn=vger.kernel.org;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=iFUz6FqQzMB75xZ0WrHfr45iZNn5U2UrIOh0K27cGw4=;
+        b=k8+ugP6Q+kroOokcPxjv76ERdJXZ7kSWE2QFW2LIUL5KmbuXogIlxhF4B41uYUHpQm
+         AmbvWdjb5+QhVgvQNP7NUMLHwj3Zz+641bqEfmEHaINLn95SBLF8Jx2EQ6egV6WZzTXH
+         vnkaIoX83Z2yteF927+iQpTl3/z2yvpiH0ybQEU1mPleXQwxF1lRpGl5/VMOtz6GwiDJ
+         7x0FbPZ9FQWMduEe5fKqj7BB9u0nJtjG+x+iYh94cVqgjLrBoPjV17foOQZeandUGJKO
+         ONsz/gwHD4AId6TgwujZ8+Xyt6AFPHwLMtsns0pY2Zu6ZpA4DJUh5lkaCyjNF/5hwRV4
+         RE2Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797371280; x=1797976080;
+        h=message-id:date:references:in-reply-to:cc:to:from:subject
+         :content-transfer-encoding:content-type:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iFUz6FqQzMB75xZ0WrHfr45iZNn5U2UrIOh0K27cGw4=;
+        b=U30g1n4YYL1FkUpdwFtCVbgeDQz2a/neZ7APunnbihzsU6JucVy6xdl1X2xhdy+0Y2
+         oM4xd7emGkurkizOyZfdUneavdI/E2DgyfbwWsWBlyWQyBwg5BZkFt+sDVgmClT2k7Kb
+         whsFKskdxQ/ObXc/WX5bKJ4Tk+WbNGMwEqPXMXnmg4axg1Jgshf4gzJgNdej94mrPeoF
+         wL2yPRHBHFCchziLzx5HxzykU2DtbD3ImPbOhedYc3pT+gq5pxofx5u1/zmRs8fmHWUq
+         Dycvr6Vb3DE+1cLXwvcLRSIPE2jfsqSK27TPjTzLKGpCzFmAdTyeWUjslBib1ODhfcij
+         E0UQ==
+X-Forwarded-Encrypted: i=1; AL+hErEhW3eO2E07NHcWyhyYTt1fHDJQrElnsnojVRyuNTV6vmDO6UlmiE2wwPq8+fCTbCZARCgZ7ldgiBxs4n8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFMPwN4ilsG8N6N4m3I4VHKEpmLtYt4iDntHAQKysnjhXD9Nhng
+	myazspJzES9w0lBESLK02SxNGjsFpEvv3PmB6P1QEPH9NsLR4KDqlN4zn8SbAAjXuI9DzHxD3Pc
+	VJhuG
+X-Gm-Gg: AZFdTZfVOcuDQm6o2uPNMgCFfyLMm6MlY3B8Sh9BInP6V5yeXRO5ftuiRZ3diT0mhXs
+	vWLwfrx47onC+TTSdIkk8A1/tFApBBnDz0AFVujFMajUymKT50Tft+33FA73MfbZDp0oIbd3gkA
+	MIksck9i7fyC1uTabK12rGtQ8N6Nir5FgAZ6kxOf2yCXJVCnIz0dzsLi/hVfIN6Aej3zey/oLWA
+	UUcnrPEx2nj0qgD7fMJnc7fwy3RIsWxI3vaW/YY1AwC7q3C2+nYLDNgbldtQe9AskHSUhj+EMLh
+	lDuq50uTl9V872LqGdUKI8tQ8Bc2xgdzkhVszGhPoVnsLKnCDZlpIY/xXiJjUKmYLasGfzG0NFj
+	kbmaVlN/wqSUQXQqRMnedyX4OheG94Gksx/kvit7GvJKjXH/ejYn9bsK0qEBpvkzO3La/1IiPQY
+	cJaPiBrctIJMdCliFr9tRjC0VsvpFwIMdc0KD6LDE75wQqlprO43CHb7aHvEH+TbUZZF4SqiuLE
+	QI5vbdYhNuxZXLgmLQA2jZ4C3r9xIKDFBVfO0eY4fRElMbqicTTw+ER0UEvRzjnmHxIudAU/Avh
+	X/ZnZ8/sCCO0mAJsKzJbTrYhKMEOZfoCCQRGX/G6lLGvvShgU/yy714V8M4BFAyIx31/yqWWf0n
+	vVbI11APxK54Tp8IvjG3lws9EWe8=
+X-Received: by 2002:a05:620a:a808:b0:94c:9152:66c2 with SMTP id af79cd13be357-94d49342b79mr84008885a.57.1797371280081;
+        Tue, 15 Dec 2026 13:48:00 -0800 (PST)
+Received: from [192.168.50.27] (pool-71-191-145-202.washdc.fios.verizon.net. [71.191.145.202])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3e554883sm41593685a.18.2026.12.15.13.47.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 13:47:59 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,104 +90,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Rspamd-Server: rspamout01
-X-Rspamd-Queue-Id: 7D1D020010
-X-Stat-Signature: g3nq7cqknugk5h8qkkk9xtt3hs3869pu
-X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
-X-Session-ID: U2FsdGVkX1/ue5YHTgdJd3S4Z+4S5Ihnh7F4v2ZBRvA=
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=OUacfMVk8+1rCa8VLmvB8N8BfnfnIy+8c0qG5w7hz/8=; b=LHQ69LxcrQTdzpdrEvP3KV/rXRYz/Wo50YVehuyKI8aritq9JodY/XRYCRSUVcFpaWUg6A4VbrPBfJaVtoy3sbIjCcVRxLVq4WmzdsSkO+Y1nHebfqvQA5nkY4FzgvOnfQ6jmfXhOafvSZuHhYfTEFDrQWWSqu99VbTePt3b+xk=
-X-HE-Tag: 1797371216-963446
-X-HE-Meta: U2FsdGVkX19FYRBvmLVQ0gqEX1hoo8i0gFxmHC+GcpSIDfnr9AqZovQrwBaZDuWTMrUudh1qQxb8SgqPrAtA7Bu0FrXNgxFvvX+S+xpb+GS+VTbKmUwhT/lSADQdz4ChW7wXWftrp6ECdoewpD3+YoBQ85GAdQFO2B23E4RoMkZk00MKTDVdbdcXiHNlHLX9ce7tjeebWY670RFu4eFdZUuULdl8GyKftxzfJxlch/CwNN0EK2T4ANccJCFgN6VLNtV+slSfvIOH9CJbrAHSx4xyoRm1yiVeb8TntzvaUaZ29YP9y3MdQx5d4VvH7zUe/A9/44dEfoSWd32fmNR1ENOoRaclY+ua
+Subject: Re: [PATCH 4/4] fs/proc/task_mmu: do not read young/dirty bits of
+ non-present PMDs
+From: "Gregory Price (Meta)" <gourry@gourry.net>
+To: "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: David Hildenbrand <david@kernel.org>, 
+ "Liam R. Howlett" <liam@infradead.org>, Vlastimil Babka <vbabka@kernel.org>, 
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>, 
+ Andrew Morton <akpm@linux-foundation.org>, Jason Gunthorpe <jgg@ziepe.ca>, 
+ Suren Baghdasaryan <surenb@google.com>, 
+ Shakeel Butt <shakeel.butt@linux.dev>, Pedro Falcato <pfalcato@suse.de>, 
+ Jann Horn <jannh@google.com>, James Houghton <jthoughton@google.com>, 
+ Peter Xu <peterx@redhat.com>, 
+ =?utf-8?q?Micha=C5=82_Miros=C5=82aw?= <mirq-linux@rere.qmqm.pl>, 
+ Muhammad Usama Anjum <usama.anjum@arm.com>, Arnd Bergmann <arnd@arndb.de>, 
+ Andrei Vagin <avagin@gmail.com>, Stephen Rothwell <sfr@canb.auug.org.au>, 
+ Kiryl Shutsemau <kas@kernel.org>, Zi Yan <ziy@nvidia.com>, 
+ Ying Huang <huang.ying.caritas@gmail.com>, linux-mm@kvack.org, 
+ linux-kernel@vger.kernel.org, linux-fsdevel@vger.kernel.org, 
+ Sashiko <sashiko-bot@kernel.org>
+In-Reply-To: <20261215-sashiko-bug-fixups-v1-4-8973fe8293d6@kernel.org>
+References: <20261215-sashiko-bug-fixups-v1-0-8973fe8293d6@kernel.org>
+ <20261215-sashiko-bug-fixups-v1-4-8973fe8293d6@kernel.org>
+Date: Tue, 15 Dec 2026 16:47:58 -0500
+Message-Id: <179737127894.1830275.15131915959803548290.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Mon, 07 Dec 2026 07:30:00 +0900
-"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
+On 2026-12-15 14:22 +0000, Lorenzo Stoakes (ARM) wrote:
+> smaps_pmd_entry() handles both present huge PMD entries and non-present
+> ones such as migration entries, but invokes pmd_young() and pmd_dirty()
+> unconditionally.
+> 
+> For a non-present entry these bits are not meaningful, so the referenced,
+> dirty and lazyfree statistics reported in /proc/$pid/smaps[_rollup] may be
+> incorrect.
+> 
+> Fix this by only reading these bits if the entry is present, as
+> smaps_pte_entry() already does.
+> 
+> Reported-by: Sashiko <sashiko-bot@kernel.org>
+> Fixes: c94b6923fa0a ("/proc/PID/smaps: Add PMD migration entry parsing")
+> Signed-off-by: Lorenzo Stoakes (ARM) <ljs@kernel.org>
 
-> diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
-> index 7f5ec9ff19e5..6fdcfd804a65 100644
-> --- a/kernel/trace/trace_events_hist.c
-> +++ b/kernel/trace/trace_events_hist.c
+Tested-by: Gregory Price (Meta) <gourry@gourry.net>
+Reviewed-by: Gregory Price (Meta) <gourry@gourry.net>
 
-Looks like this should be a separate patch.
-
-> @@ -6704,18 +6704,17 @@ static int hist_register_trigger(char *glob,
->  static int hist_trigger_enable(struct event_trigger_data *data,
->  			       struct trace_event_file *file)
->  {
-> -	int ret = 0;
-> +	int ret;
->  
->  	list_add_tail_rcu(&data->list, &file->triggers);
->  
->  	update_cond_flag(file);
->  
-> -	/*
-> -	 * On failure the caller undoes the registration, and
-> -	 * hist_unregister_trigger() can only find the trigger here.
-> -	 */
-> -	if (trace_event_trigger_enable_disable(file, 1) < 0)
-> -		ret--;
-> +	ret = trace_event_trigger_enable_disable(file, 1);
-> +	if (ret < 0) {
-> +		list_del_rcu(&data->list);
-> +		update_cond_flag(file);
-> +	}
->  
->  	return ret;
->  }
-> @@ -6992,8 +6991,15 @@ static int event_hist_trigger_parse(struct event_command *cmd_ops,
->  		goto out_free;
->  
->  	ret = hist_trigger_enable(trigger_data, file);
-> -	if (ret)
-> -		goto out_unreg;
-> +	if (ret) {
-> +		struct hist_trigger_data *td = trigger_data->private_data;
-> +
-> +		if (td->enable_timestamps)
-> +			tracing_set_filter_buffering(file->tr, false);
-> +		if (trigger_data->cmd_ops->free)
-> +			trigger_data->cmd_ops->free(trigger_data);
-> +		goto out;
-
-Please keep the goto out_unreg and put that code there. I'm guessing AI
-likes to add ugly code in the middle of the logic?
-
-
-> +	}
->  
->  	se = find_synth_event_call(file->event_call);
->  	if (se)
-> @@ -7003,10 +7009,6 @@ static int event_hist_trigger_parse(struct event_command *cmd_ops,
->  		hist_err_clear();
->  
->  	return ret;
-> - out_unreg:
-> -	event_trigger_unregister(cmd_ops, file, glob+1, trigger_data);
-> -	/* The unregister frees trigger_data, skip out_free */
-> -	goto out;
->   out_free:
->  	remove_hist_vars(hist_data);
->  
-> diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
-> index 96203ba72ab9..34943c648fa8 100644
-
-Same here (separate patch).
-
--- Steve
-
-
-> --- a/kernel/trace/trace_events_trigger.c
-> +++ b/kernel/trace/trace_events_trigger.c
-> @@ -610,6 +610,10 @@ int trace_event_trigger_enable_disable(struct trace_event_file *file,
->  			return ret;
->  		set_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
->  		ret = trace_event_enable_disable(file, 1, 1);
-> +		if (ret < 0) {
-> +			clear_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
-> +			atomic_dec(&file->tm_ref);
-> +		}
->  	} else {
->  		if (atomic_dec_return(&file->tm_ref) > 0)
->  			return ret;
+-- 
+Gregory Price (Meta) <gourry@gourry.net>
