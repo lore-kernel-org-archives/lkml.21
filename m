@@ -1,123 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797342055;
-	b=OD4UQgAVYcRI9AsB6NE7VOdZ5Gte8EPCyII6fCVk7HpVJKdf4bOzi2LBBkpK1EPEVuVy
-	 MarUew6jqwEaBkXAegCKO5hH7jJZ9qi2DYHkDyRfyg4jf+0UGXjezlvaloWTJt9NnwqhK
-	 m0xtpPP64k2Z3Jx/WcpYd04xzINI7wT7UxdwFPqy64hZBVwSp5dULT1EPY/47W7YK2XlV
-	 8v5y8ngXjJNZ/EbKiArHjLL417YU4GZ/PDgPFvD6PRNJDoc3ggm04L1mDMivADDUKXRMx
-	 Y0vCnjjZj8Uef3BMO6g2k4vKVUqa9kTuRFt7QC0Ji3tLmNUZ5lgjPeXwYLeYis1HOWQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342055;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:MIME-Version:
-	 References:In-Reply-To:From:Date:X-Gm-Features:Message-ID:Subject:To:
-	 Cc:Content-Type:Content-Transfer-Encoding:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=KNUrOeadlN0TiHMQQCEorLqnoh04DnTG18CH8gG2844=;
-	b=AaXv5V6zI/TEBkyrGySfgyN7ruOh/SvovDis6EyLjVbbhjOfBgBNrmaAda/by5U8PPDV
-	 +0RnlD09/NM6azk859/4zHyS9gidmeCaprNc7WvBGTKX1GG71f5MucdIt1TWfYKyJgLx4
-	 FCCr3hv3CsBBJ2nxrXcserJSWvi7Ofd8sPOtBdYb6YtmSBOvOgmsv7kR6lRqz5Xltcf0G
-	 VWNjV61wuyf+6pKynVyXsBetoMvb4lCOF5KClrzLjo8Dgoic6lfLR5zrIuRzk17rZt07M
-	 qEHq8lF0Cw9T96Knob+GnYxXGdON9w2tx+zrxBYvoRHE4MbS4XQu7x09LRNeEhAl95g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JV2OMeoa;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AoYhVP22;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797342090;
+	b=sxpid6IowFjIFtjbmHplOIcXT8ga0bJzPs++ByA5Q0yseV3gKXYNUL8m/D4XfQeMfxub
+	 6swwMpKOE3GVzThjvXWVWZWivXNa8zYtMSZCeSn0JQWi6cYaIUrl/BDjXJDPgt+7Kkujb
+	 SekC0PvT93+Tv3T/T67bzKe/L4Imbz5hJhVbyYBOe4bIftPd5jZjunq89UZSq/XQaa6Em
+	 vXbPf+maCsWxty3/SwAFZBkG6lB5fnrzBc/VCo+eOyzofD2lB6GSNXfy/MMh198PN/Fpq
+	 tZiPKtsKHV9pvbwIAvkkrVVV2hR/4IAuRxLL75itOyTTijtEzjSlK4wB9DTVaW7i/ng==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342090;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-MBO-RS-ID:X-MBO-RS-META;
+	bh=M1XGfxVcRxcyBEC86Y8t7dBFhbxeKJP4H4sFJFBzL4Q=;
+	b=LiOlOxzrJpikqR78z9JL0QLKat766//5GTuVZsGTAXyGb+Bl6iAqhQL+VDXVX25HM3IY
+	 OymmpUINGDVDL8Cx49YitNxxQvKnEIPhCuAl/rWcv9hW8sZGImYMppt+5fI3WV/CRavt1
+	 PbelcW+i0RDm20sxjscb2ZinCWz6Xt+TuOt/hvW8/Wo9So5a+FhgHg4czM0R9QGNVjZMs
+	 5WQixl6quV8ygHh0KgpTX12JJKByqGUVclMYYP2C3zhL0IM/4f6j/3B33A9rUeVN1JrTa
+	 lyJyJj4ZcJteQufonk08j6pIj9ZYf6tzn6UR/rnCpHCP3gRDI28pmlNpB/7YA3I4Z1A==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=dBUCcC0Z;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8E97F606A321
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:40:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8E97F606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80D4B606A327;
+	Tue, 15 Dec 2026 13:41:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80D4B606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=JV2OMeoa;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AoYhVP22
-Received: from pps.filterd (m0279862.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD14B73191560
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:40:53 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	KNUrOeadlN0TiHMQQCEorLqnoh04DnTG18CH8gG2844=; b=JV2OMeoaz1ic3q3z
-	+G5vD06nAAhIbC25vmyAgqspnZhJxmJL1nRGggATh3GPArzXFaKIYQEuvk1oOp+L
-	/p2ziluEmkswuW1I34u74FFB4IBALidA5q2M2IGt7Arn1aLnkILyZjuDxckZsZ+S
-	fTJzlZTvljOn0euJslyNB2H4G5txQn0Hq1rUdC5JHjz5janMZT0F+U35yQZTO9+y
-	ZbOoU1+svMwaLeQhU2wk9NUZtjZPQyrIO3LDlehhn1uW67G5qrmBrPZuDPMGV0xH
-	9aPeR52a2niiOdg8+nnnDkUrmCs/wftaROr3bnuYI7Nlk+O4LUYJ9eBVyaNHBBOc
-	KkDa2A==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk17e1mmm-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:40:53 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b42c3dba96so1053061a91.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:40:53 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797342053; cv=none;
-        d=google.com; s=arc-20260327;
-        b=NoSQqCv2NK8UdDG7gy935nZvvTYHYwFR31dwG51h6qhUfwN7q4YBek5MSVcUZxDmTD
-         LDFZsI7N8YgjrBYdkAZWLIuReWHvBbNbgkgZZGiJQOI6o/OR0Z1gwXxq+KOH20VIRj/3
-         gBMoXjipZSiXzVGj+DQZeR8hmL1E2mWwj7aai6ObS27ciW5XVvxeywq2LRLcYej7KD8W
-         aKstCkPfgGV7J/AhnCAJZOI5kYBt/DDHTLHDu2JnXTf/C4In92Lffl4rSdSquuhJc2Dq
-         18Gc0kvYdN6qtM6O0PfmCObybkCaDqmJzTU6Hop8n0HW5PjtN/yxCufKS89Ce/IHyNYw
-         Cgkg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=KNUrOeadlN0TiHMQQCEorLqnoh04DnTG18CH8gG2844=;
-        fh=yWfZOo6rMQGEXQy+6UwYnjazdCFNeAUX6z5mwYRNyWg=;
-        b=g6L+AGbLnM5SlMmjs4wT4B8GijnqvBKPpoeDGEzqOvvJDBTpWx1i7FWJDkQWxgc90/
-         XvzMgbJv4DmNRzqieDnD7CY1oMgyBLgYOKZ8aUGgOWTYWu23+rhCO35M+xy2AZfc2Owi
-         dE8iiQlyU7yUdifadj/TihQ/2mey3honwwfzoRNKE96fuSx9OtcVnZUhjhAM5e4h/7TN
-         TOLwx1X1fieVCVmKmj36GFUZzhOpExhcpcBpwiqbrqFswrBXtPTdJ4QJ5JfSUE58ggEo
-         yf92nTcZVtwQCEi6EyM+zD/5/6ZQCOveuKil/pcd0tiPXKLQ6TjDDUn1MkHo9AWfJg8Y
-         cqWA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797342053; x=1797946853; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KNUrOeadlN0TiHMQQCEorLqnoh04DnTG18CH8gG2844=;
-        b=AoYhVP22PzVtL3EhY8VO+3kpfIBrrOhoKMWJ2oe1pzZ4zNmXUIoxRG8c5Oior28Ob5
-         SIp+JNXXJGrmHqo8iAGl4RUirWwosKPmbhUTkn6CPKm70y+0+EvZXEDrK2bv2NnMKEyM
-         Swr5bnElFFJj+MpIy8hIwdGD7A/BaGO8MKM0TIrWD2tQlrm0c4yQtGluJiQ/r8TauZ4A
-         gTs7mi/q001LCaBPJgZF4kYAl+tRlbXi6G20AbqsfYcUb04Z62kUwWv/KwWg1kIoey/Z
-         xzTqpSGXVy86SCxGNlXs7/rFUnAJoxz6wQ28vzbgD7z1D7F7OcHzFFgPZxkgf3Zh7Ecz
-         mzdw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797342053; x=1797946853;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KNUrOeadlN0TiHMQQCEorLqnoh04DnTG18CH8gG2844=;
-        b=KCg9S9ILlGiIzZt0nJs7kY960rKaoMUN6TdUFeQQ8w1pjyl+1MX98FCn9bkTSF+VJ9
-         LW/Np29EWm/Cg7lvY1RbX3IAGyWgX79aTT8zNPMp0wJjA7gIvWP0pjjVTFWBJlyGvLqE
-         pr0KLvkdiELj2zL3ZvPx0rFkFU3Lp338z+tm8pkk9b0PssL+8d5tR6XMRQ4JcMJvNd9k
-         XZpWUG4egKx3MkCyH33nup+T9pZxQSsvyAN2ArAnB1nRGi+L1h3E8vSar60hfqDZxD+m
-         XQVbPZjg95VnbFjPjsSTlcaVc72RA9j90K6U7ZbJNcA8dirJ06Gz0CJwGii1e3fRyM+I
-         b7uQ==
-X-Forwarded-Encrypted: i=1; AL+hErHoC6+H27mxEjU889nqtualVaUtOJgSrpB5VpO1WXws1Pzc1gTqNssPrgi+L38He380oNAm/9g+LRv0thM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEH5t21CnVMT4nuXLkqkl4uTaQKqnY8sQEDVbQYbTtul8Xi/PBD
-	xOM3Bp+FNW6TIX2uEQSu1qiboGSdIvaJcGaAhYEIR45LDqsUs1rl644EpLyeS1WLbAw+YsVKdxx
-	eRvaYcQ39K3m5qXOKQw4pIO2iXJ4MuYhUBs+6VzTYMZDkOstP9s7gs2JMJFP399fvKFZtwCEfUh
-	O1BU0qGL4ZC2EcclE77kNqYvFWkmOo+3hveaXPaAj7oQ==
-X-Gm-Gg: AZFdTZeiFkYbxgYQwZT60n4FbXDRDu/x0nOzVqL35iPd4j75szkTnsdT+phduAP6hd/
-	HQ+uQbG9jliA03Ym1jIBtNkwD9Wbxp8OeItqcXlKCicLpl7nNaTumlS2zUpe7xSEGdgzHZPlJ82
-	gp+zfl7f/jB9AG5fRJAFjxEUrXtmW/0d8jyT6VJAvQitWliRAGCg70cb6wfrEPMfdwkmCK
-X-Received: by 2002:a17:90b:5630:b0:3b0:cc6f:1046 with SMTP id 98e67ed59e1d1-3b8ea03101dmr7576450a91.67.1797342053010;
-        Tue, 15 Dec 2026 05:40:53 -0800 (PST)
-X-Received: by 2002:a17:90b:5630:b0:3b0:cc6f:1046 with SMTP id
- 98e67ed59e1d1-3b8ea03101dmr7576415a91.67.1797342052503; Tue, 15 Dec 2026
- 05:40:52 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=dBUCcC0Z
+Received: from smtp2.mailbox.org (smtp2.mailbox.org [IPv6:2001:67c:2050:b231:465::2])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jpdVm69JHzMlxv;
+	Tue, 15 Dec 2026 14:41:20 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797342080;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=M1XGfxVcRxcyBEC86Y8t7dBFhbxeKJP4H4sFJFBzL4Q=;
+	b=dBUCcC0ZC21ZChp/l5OPZCWS5bavi0tIlPvEOzb3vKUZOBVLyBS6TPiyERDkjwD8acAi+w
+	A+voTyd3lOGgMWqqkaXvb56XlVm5gDhGfZfg5XF4yHuSbsHmkaYGptdtQfGD39e6TEjRe1
+	KVxa9mi/DxDY6FmGPAeg+HAAJXjt5tRi21gkZXWd5GLknf5vAEKyRTzuPgQfHVMU1us8Hf
+	JawCRXrjSPV83TPjSVA1J/dmKa77HAx+TnOMDwdWLXDRyBem/jNqK8qVPbNYwkhKkWppi+
+	rGsWlNdl4DXkBmYHiGhUlmYVQaT3kBugrcqeg8SN0Tabm7htd/+rudUp/kSgkw==
+From: Marek Vasut <marek.vasut+renesas@mailbox.org>
+To: linux-usb@vger.kernel.org
+Cc: Marek Vasut <marek.vasut+renesas@mailbox.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Thinh Nguyen <Thinh.Nguyen@synopsys.com>,
+	linux-kernel@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Subject: [PATCH] usb: dwc3: dwc3-generic-plat: Assure PD enabled during probe
+Date: Tue, 15 Dec 2026 14:40:10 +0100
+Message-ID: <20261215134109.167955-1-marek.vasut+renesas@mailbox.org>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,87 +71,148 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261202103431.3727508-1-arthur@aheymans.xyz> <20261202103431.3727508-13-arthur@aheymans.xyz>
-In-Reply-To: <20261202103431.3727508-13-arthur@aheymans.xyz>
-From: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 14:40:41 +0100
-X-Gm-Features: Aa3M54qC0AatMh7Ya-OSRVbtw_lFed-rlst0Qmu11sdF_6cuZ7Kvw_fbum8dFR0
-Message-ID: <CAPx+jO89M3-2B4pAgMk=_bw-AxMng_wCY0nh+Psh9qd=6T++3w@mail.gmail.com>
-Subject: Re: [PATCH wireless-next v3 12/12] MAINTAINERS: add myself for the
- cw1200 driver
-To: Arthur Heymans <arthur@aheymans.xyz>
-Cc: linux-wireless@vger.kernel.org, Johannes Berg <johannes@sipsolutions.net>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
-        Ulf Hansson <ulfh@kernel.org>, linux-mmc@vger.kernel.org,
-        Solomon Peachy <pizza@shaftnet.org>,
-        Pablo Mazzini <pmazzini@gmail.com>, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA1NCBTYWx0ZWRfX7LyIRiiXb34i
- VzIo2znoWgSL7MIkktbX1DD4j42rhi+7IYZTgVWttpxpN9hOM+9qMvhls3D9GAOgS/2w1tvg1Kx
- /uZshyT6F1Lv8xzLTwYuZPRwkWggBYg=
-X-Authority-Analysis: v=2.4 cv=W8atxhWk c=1 sm=1 tr=0 ts=6b214365 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
- a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22
- a=_K5XuSEh1TEqbUxoQ0s3:22 a=uilk29dTAAAA:8 a=VwQbUJbxAAAA:8
- a=GV6kHvvFCn8kwrshgGQA:9 a=QEXdDO2ut3YA:10 a=iS9zxrgQBfv6-_F4QbHw:22
- a=tNe2SI_PI4W87SiTwJ7E:22
-X-Proofpoint-ORIG-GUID: eriRB8d--aKWKkiNeDPhWaGa-Yo3gcOn
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA1NCBTYWx0ZWRfX8VnzhUvGS2x3
- fXHk5pgpAHOOfj9sgrz3nbSYm++UCZrLYPleNSzed70Ty7pXxQrI93skwIs5GAtp3RVgT6zQcrK
- c8q7dSnITjH7u/dIKX8dQj2V3+oKBqz4l35cwM4za7n5sMHjznxv+baN9N2WxrZtQ40PZmkUwd2
- PZ1MbBW5aYaWpr1EEVTDoDlve6WyFxIV08mLhIceacIvcALTr2xfYlz3kx6fD827cSitwjEzv1c
- 3nhwLWtOI4163rp0i5pfjOzumjL3tAkPGUD8ej/R+Mh8t/vSwEcVwHoiEIdaTvG4VDr2/lPKCLJ
- hzLOCXuX3Y46mubpwngL7+oPCx8qNFaPiVhZJ4rTffNzGI0+NwZQ5tCBHnKtUjK2JjBRwzMu4hQ
- QF3l0qmvErFzqGu1PutXTtmk0S5rGQ==
-X-Proofpoint-GUID: eriRB8d--aKWKkiNeDPhWaGa-Yo3gcOn
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 bulkscore=0 lowpriorityscore=0 spamscore=0 adultscore=0
- malwarescore=0 phishscore=0 classifier=typeunknown authscore=0 authtc=
- authcc= route=outbound adjust=0 reason=mlx scancount=1
- engine=8.22.0-2612040000 definitions=main-2612150054
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: 693bb8ace9981f59c5d
+X-MBO-RS-META: mqk5nxptcn9zhx3x94jcb4u49wt1ikih
 
-On Wed, Dec 2, 2026 at 11:35=E2=80=AFAM Arthur Heymans <arthur@aheymans.xyz=
-> wrote:
->
-> The driver has been orphaned. I am adding XR819 support to it and can
-> look after fixes, so take it over as Odd Fixes.
+The dwc3_generic_probe() currently toggles reset with controller power
+domain and clock disabled, which means the reset has no effect on some
+SoCs. Change the dwc3_generic_probe() function in such a way, that the
+power domain in which the controller is located is powered on first, the
+clock are enabled second, and finally the reset is toggled third. Since
+the dwc3_core_probe() does its own power domain handling, disable the
+power domain again before calling dwc3_core_probe(). Since the driver
+is not fully initialized when the first pm_runtime_resume_and_get() is
+called, make sure the runtime pm .suspend/.resume/.idle callbacks handle
+this partly initialized state simply by doing nothing. A proper runtime
+pm behavior is invoked only when the dwc3_core_probe() ran.
 
-That's nice to see!
+Signed-off-by: Marek Vasut <marek.vasut+renesas@mailbox.org>
+---
+Cc: Geert Uytterhoeven <geert+renesas@glider.be>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: linux-kernel@vger.kernel.org
+Cc: linux-renesas-soc@vger.kernel.org
+Cc: linux-usb@vger.kernel.org
+---
+ drivers/usb/dwc3/dwc3-generic-plat.c | 57 ++++++++++++++++++++--------
+ 1 file changed, 42 insertions(+), 15 deletions(-)
 
->
-> Signed-off-by: Arthur Heymans <arthur@aheymans.xyz>
+diff --git a/drivers/usb/dwc3/dwc3-generic-plat.c b/drivers/usb/dwc3/dwc3-generic-plat.c
+index ad09065825057..0bef57c19590c 100644
+--- a/drivers/usb/dwc3/dwc3-generic-plat.c
++++ b/drivers/usb/dwc3/dwc3-generic-plat.c
+@@ -10,6 +10,7 @@
+ #include <linux/clk.h>
+ #include <linux/of.h>
+ #include <linux/platform_device.h>
++#include <linux/pm_domain.h>
+ #include <linux/reset.h>
+ #include <linux/regmap.h>
+ #include <linux/mfd/syscon.h>
+@@ -111,24 +112,35 @@ static int dwc3_generic_probe(struct platform_device *pdev)
+ 	if (IS_ERR(dwc3g->resets))
+ 		return dev_err_probe(dev, PTR_ERR(dwc3g->resets), "failed to get resets\n");
+ 
++	pm_runtime_enable(dev);
++	ret = pm_runtime_resume_and_get(dev);
++	if (ret < 0)
++		return dev_err_probe(dev, ret, "failed to enable power domain\n");
++
++	ret = devm_clk_bulk_get_all_enabled(dwc3g->dev, &dwc3g->clks);
++	if (ret < 0) {
++		dev_err_probe(dev, ret, "failed to get clocks\n");
++		goto err_pm;
++	}
++
+ 	ret = reset_control_assert(dwc3g->resets);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "failed to assert resets\n");
++	if (ret) {
++		dev_err_probe(dev, ret, "failed to assert resets\n");
++		goto err_pm;
++	}
+ 
+ 	/* Not strict timing, just for safety */
+ 	udelay(2);
+ 
+ 	ret = reset_control_deassert(dwc3g->resets);
+-	if (ret)
+-		return dev_err_probe(dev, ret, "failed to deassert resets\n");
++	if (ret) {
++		dev_err_probe(dev, ret, "failed to deassert resets\n");
++		goto err_pm;
++	}
+ 
+ 	ret = devm_add_action_or_reset(dev, dwc3_generic_reset_control_assert, dwc3g->resets);
+ 	if (ret)
+-		return ret;
+-
+-	ret = devm_clk_bulk_get_all_enabled(dwc3g->dev, &dwc3g->clks);
+-	if (ret < 0)
+-		return dev_err_probe(dev, ret, "failed to get clocks\n");
++		goto err_pm;
+ 
+ 	dwc3g->num_clocks = ret;
+ 	dwc3g->dwc.dev = dev;
+@@ -145,17 +157,26 @@ static int dwc3_generic_probe(struct platform_device *pdev)
+ 	probe_data.properties = plat_config->properties;
+ 	if (plat_config->init) {
+ 		ret = plat_config->init(dwc3g);
+-		if (ret)
+-			return dev_err_probe(dev, ret,
+-					     "failed to init platform\n");
++		if (ret) {
++			dev_err_probe(dev, ret, "failed to init platform\n");
++			goto err_pm;
++		}
+ 	}
+ 
+ core_probe:
++	pm_runtime_put(dev);
++	pm_runtime_disable(dev);
++
+ 	ret = dwc3_core_probe(&probe_data);
+ 	if (ret)
+ 		return dev_err_probe(dev, ret, "failed to register DWC3 Core\n");
+ 
+ 	return 0;
++
++err_pm:
++	pm_runtime_put(dev);
++	pm_runtime_disable(dev);
++	return ret;
+ }
+ 
+ static void dwc3_generic_remove(struct platform_device *pdev)
+@@ -199,17 +220,23 @@ static int dwc3_generic_resume(struct device *dev)
+ 
+ static int dwc3_generic_runtime_suspend(struct device *dev)
+ {
+-	return dwc3_runtime_suspend(dev_get_drvdata(dev));
++	struct dwc3 *dwc = dev_get_drvdata(dev);
++
++	return dwc ? dwc3_runtime_suspend(dwc) : 0;
+ }
+ 
+ static int dwc3_generic_runtime_resume(struct device *dev)
+ {
+-	return dwc3_runtime_resume(dev_get_drvdata(dev));
++	struct dwc3 *dwc = dev_get_drvdata(dev);
++
++	return dwc ? dwc3_runtime_resume(dwc) : 0;
+ }
+ 
+ static int dwc3_generic_runtime_idle(struct device *dev)
+ {
+-	return dwc3_runtime_idle(dev_get_drvdata(dev));
++	struct dwc3 *dwc = dev_get_drvdata(dev);
++
++	return dwc ? dwc3_runtime_idle(dwc) : 0;
+ }
+ 
+ static const struct dev_pm_ops dwc3_generic_dev_pm_ops = {
+-- 
+2.53.0
 
-FWIW:
-Acked-by: Ulf Hansson <ulfh@kernel.org>
-
-Kind regards
-Uffe
-
-> ---
->  MAINTAINERS | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
->
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 6e7b5f6beba4..3ee6e717bfc2 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -7209,8 +7209,9 @@ S:        Maintained
->  F:     Documentation/process/cve.rst
->
->  CW1200 WLAN driver
-> -S:     Orphan
-> +M:     Arthur Heymans <arthur@aheymans.xyz>
->  L:     linux-wireless@vger.kernel.org
-> +S:     Odd Fixes
->  F:     Documentation/devicetree/bindings/net/wireless/xradio,xr819.yaml
->  F:     drivers/net/wireless/st/
->  F:     include/linux/platform_data/net-cw1200.h
-> --
-> 2.56.1
->
