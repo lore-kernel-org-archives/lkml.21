@@ -1,56 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797373321;
-	b=QzvjEHK7R4SIwDvREPdbKf/W10jpM8qfGOfLH7RG+YDVwZ1duimLgxF8PG1Ii94c4gGU
-	 Gy+vRwWhOD/a2lzZf3zWDdEMghSR6YfFCpwWRW+dwuJnY5ZhXStXGzOX1txGTUlv9q/et
-	 LhUYXYKUMCPFA//ivuTGGgb/75+sQsmxra85vLCpa+Yq4l8FltuJdYXyMZAUyNe+p470C
-	 AqKAkBVtkktlOf53dJxyyqzzvnmUPpGZcnaRE5UcFNUgvgo5fhuuCRVRin7b9ipWQgguh
-	 uTc16qSzObeC1Cl9XqOVDma3GhwOeZgdeikIDaYSOox+vxnPd8LTyO+f6isWmzMMnFA==
+	t=1797373335;
+	b=d4LR5RRk6UpFAjJ026tAqe7WK9p2trYKmDdp0RPvOnRXj5qWHOqvI1tPptxUePJoICbu
+	 2iMIhSDiLz86ZBEI64PzXe5CmleY8YAh5h8cDw3PZ7dgb2RFNnSHFNa4eip35llGhLgAB
+	 uzOQnjWCSHN3T0J7putbxqdZAx85czN6YraKf7SFFf3xASE+yBkg1zsBARPXpDd66ed1y
+	 qNvruGhqU8Y5GVip4XVwV4dONABkhaX5wlNDlj/zuW6Z3SD5hAn6xxF9H5hmuPiRqnFyn
+	 afnVhcttgCCbzU76V9Qvtaw9kig0Dh6wKKAp28GgD7+MYxwBEbnKoMHx3eNxsH2uecQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797373321;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797373335;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=IM9zdYZuGcZ+6U+yxl2N8VSQLdjyd4x+yuso18218ZY=;
-	b=QPDqGRnP8U6D5X4qH+1gAdK3DEKSvkUw113NXuC0NLkFPCFolM4ulYVUx5yriWd/kEHr
-	 WR3MAZrglzme3xDorUGqSALAeX+CjrQ65ctIYOfASf3hv6r3mYTtbrCxkp7SjQuNMPZMR
-	 daPTR2KRmxB3b9PmkyI0RYcIehxFz4K/QYlmAf9C/CQvTCGG+q/7sJXyazKBtBBzGEHev
-	 7uS/azKv7clJs8B8BWCHsV1wY4X4oCqRbdd6R4HE98I4SdFvszuOBVOk+FTvoTU1mlS6l
-	 qpxyO0Iig9GEeE6LZsqkJLmd6F3KbjT8ed9aCafKc69JfHYnE9Jbk/edrjW/FgiPKYg==
+	bh=IqPPyxc82C6Yemycp5lwolnyiJHOpHGZGObjgTINzy0=;
+	b=CfatGwM4gv5acf15p6vgisFn7aayATmBHsFB/ZA6FUDUo5sTrVfRRTXhwD77Z4RPJ0Qc
+	 irSh7GiDNfhmaL7GcPBcduobr/1WHI6dzGVb6whXjXfiEIuAi8jD38WGwPXhaZb9DJnzD
+	 O5PXxSve26PUHX0XroypapSrAu2JYG5+by87SycC2Rd/iD/YKEYyT6+++5SYoleiXIMsx
+	 Tgdmx4SPMAfhopBBG+QvcDwsprcwOF11TUee23bNwU5k4pcMI3NxLWqmcLmFDrk65MR04
+	 WF6ljNbOVuyvuaZ/3HXDUY7j2w+GVWsSzKcDfPIqVINw/jS7tj7aAJPax2tI+DOq5yA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JCqczSpx;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AjPMndqZ;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8D60606A31D;
-	Tue, 15 Dec 2026 22:22:01 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B110606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 22:22:14 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JCqczSpx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0FC211F00936;
-	Tue, 15 Dec 2026 22:21:59 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AjPMndqZ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0CD5A1F00936;
+	Tue, 15 Dec 2026 22:22:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797373321;
-	bh=IM9zdYZuGcZ+6U+yxl2N8VSQLdjyd4x+yuso18218ZY=;
+	s=k20260515; t=1797373334;
+	bh=IqPPyxc82C6Yemycp5lwolnyiJHOpHGZGObjgTINzy0=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=JCqczSpxSh4a0FKV8hcYBsHsYPI1KcurAekoIFgMeXA43LmAYZBB5awJ3ISxPNbqu
-	 VTzF3PEshmD1HKh0bq5eqd75InZzZW8r39td1gjOStOnEA2ldUsSdNVqdzEZB3iN4j
-	 mOigQscTtnRji05qdzAklv3UmQ8hn+vHCt7RvFN5MmP+xZ0lNfsRuCIjdobAN9XTNI
-	 MnOiMTzaMQFG9UcWfPZrAAd5/xtStRDLwco4EYU4ys2w1K5L7mGGqLfT8CUUteWmtz
-	 9yihIUbKqTdgYxOSwATr91T7EKep77SFZh7zz2dC1ZbFHkfRewVCf7Z0CifI4iwkkw
-	 54LX4EyfmrDOQ==
+	b=AjPMndqZyceVJ/Vj5bxwTqt7+4zSLiWHwozajF53FI3Dw9cUmrnJeaRbEfuyHd+40
+	 dr1vJs+6xa3QPnX+UfnRa1NYo//Nkb47DDNH8QHc3bUc/w5l8xwzWLtGp16i1fQjc0
+	 5P9idJasH7v35C1QUO2ApEoMlQh9o3A35k1Uob3DcCV7IzhHxUMwGmBFs5imrlT61n
+	 2zGcvOxn8xur2WIdxg2PLZUDhTMKqrtlt6QUSqrkMEB5009d/eaNNWA6ctEliqvlel
+	 1wpvz9MQx2cYsqKoRvfxl261CY6zFpJZvO1WyBu/SKzrLjrcY3HvixqZxHY1zKKpkN
+	 U0E4JP1/fJM7Q==
 From: Christian Brauner <brauner@kernel.org>
-To: Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>, 
- =?utf-8?q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
-Cc: linux-fsdevel@vger.kernel.org, linux-kernel@vger.kernel.org, 
- Emanuele Rocca <emanuele.rocca@arm.com>
-In-Reply-To: <20261210-pidfd_info-assert-v1-0-ec2389ca24a2@weissschuh.net>
-References: <20261210-pidfd_info-assert-v1-0-ec2389ca24a2@weissschuh.net>
-Subject: Re: [PATCH 0/2] pidfs: Add assertions about historical versions of
- struct pidfd_info
-Message-Id: <20261215-wohngebiet-eisdiele-beieinander-47eb82c4c731@brauner>
-Date: Tue, 15 Dec 2026 23:21:58 +0100
+To: Pablo Fraile Alonso <pablo@pablofraile.net>
+Cc: Jori Koolstra <jkoolstra@xs4all.nl>, linux-kernel@vger.kernel.org
+In-Reply-To: <20261211-rm-init-user-ns-comment-v1-1-ca9d004d0e1a@pablofraile.net>
+References: <20261211-rm-init-user-ns-comment-v1-1-ca9d004d0e1a@pablofraile.net>
+Subject: Re: [PATCH] userns: Remove obsolete init_user_ns refcount comment
+Message-Id: <20261215-rockermilieu-flugverbindung-brummen-01cab45f666e@brauner>
+Date: Tue, 15 Dec 2026 23:22:12 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,22 +58,21 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.17-dev-61706
 
-On Thu, 10 Dec 2026 23:28:13 +0100, Thomas Weißschuh wrote:
-> The compatibility machinery around struct pidfd_info only allow the
-> addition of new fields at the end of the struct. Any changes in the
-> middle of the struct will result in garbage data in the fields after
-> the change.  Currently this is not enforced in code.
+On Fri, 11 Dec 2026 13:54:12 +0100, Pablo Fraile Alonso wrote:
+> Since commit c2bbd2db521b ("ns: drop custom reference count
+> initialization for initial namespaces"), the reference count of
+> init_user_ns is initialized to one and remains constant.
 > 
-> The invariant was broken before in commit 701f7f4fbabb ("pidfds: add
-> coredump_code field to pidfd_info"), breaking the supported_mask field.
+> Remove the obsolete comment describing its former initial reference
+> count of three.
 > 
 > [...]
 
-Applied to the vfs-7.5.pidfd branch of the vfs/vfs.git tree.
-Patches in the vfs-7.5.pidfd branch should appear in linux-next soon.
+Applied to the namespace-7.5.misc branch of the vfs/vfs.git tree.
+Patches in the namespace-7.5.misc branch should appear in linux-next soon.
 
 Please report any outstanding bugs that were missed during review in a
 new review to the original patch series allowing us to drop it.
@@ -88,10 +84,8 @@ Note that commit hashes shown below are subject to change due to rebase,
 trailer updates or similar. If in doubt, please check the listed branch.
 
 tree:   https://git.kernel.org/pub/scm/linux/kernel/git/vfs/vfs.git
-branch: vfs-7.5.pidfd
+branch: namespace-7.5.misc
 
-[1/2] pidfs: Move the struct pidfd_info assertion to the toplevel
-      https://git.kernel.org/vfs/vfs/c/3acfb42797ab
-[2/2] pidfs: Add assertions about historical versions of struct pidfd_info
-      https://git.kernel.org/vfs/vfs/c/93179d1efbbe
+[1/1] userns: Remove obsolete init_user_ns refcount comment
+      https://git.kernel.org/vfs/vfs/c/71acf119bbd7
 
