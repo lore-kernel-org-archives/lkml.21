@@ -1,62 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.187.6.220
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797358392;
-	b=NLI+fSr9ZkIlxwa9CyVK6cNRXrsJlpdSdBLxY3PcRYn0IiXVNtzZS0t73FnyLglO4PVj
-	 p24F7GDYGBqOke4zaJrP/fxAFbM4Z/yHOjxsgjl4VkwXhVsAfNA33NNX0wvJvbulFIz1m
-	 RfEEoPKqT8w7iatMGiu0tjPvzkYgQu0h1O2N+V738DBYSvmc/6o1sSmIbBFlQlYriKc8Z
-	 GYeu1EdDAmQWi4AFo+ESCtH2r+RPtCIRyGdLz+Ocq+ABBn3drtQTPf+JpwD5bAzbsWSLC
-	 j3S3MsNqUe8rZOl9gJ8F1lBTu7mp2gQloYPePPaahmHvNmNOhJ4EalXIJdnHKQ6TTCg==
+	t=1797358619;
+	b=at5gE0LFFRl5n3LsbGvUKAnr84hhDPlukujLvCK+2Onsn4wOH0sd2MkI9PBScmgL0hGl
+	 qjyE6d4S+iEILIcHzySV8YBS/VgcGaVdk338R14CqTSsXKzpiXcrZ5F3Nbh32xxZ7couG
+	 sTzPMnSEy7t7yYpue8HuZIpvGFJF/FO4Dg1GhpRUi9z4wDT/fBa/18OkG6fUyQmlnuXsa
+	 GIst7dst3M0kW2a3PC7gGW0AcyREN7oHAQSuWins9LZ9EDyaAzT2cUbjqzwbykYi1258X
+	 mCKySsHA1DCoC55p1yoqdClWLuu3gjI6GoyW+U+AoJx6R7d0bmtIeU33QOYuJ7K8Jzw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797358392;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=ZmVenn0psJZwQfmc/acFscFATWql/oJnzHm7vIxAMs4=;
-	b=zic34sUW1fgTCr48w6I7xCOA2hm5sNB+XsABDWFDBYkyJ7VON8AqggYE7U4naXOruBxY
-	 Wtp4R6ZyxSumv1Eez3oTP1woaDhOOoKXysf0kO2jqEOJeX4gjbRRHkteLzN6vzbKnXWtD
-	 teaxKRMyEz/VREkNYqZI6pKjlViH1gd2dGoTc0E1kXfVhYsaJ7v8jyUygFEcF/LLRWD1o
-	 2JWjvgNWVRaZ1BCoRBznX2xn4YmDB3PXhmvqPrjvIH2QMUnQy/qWD5vq/cMRTSR+SuR2T
-	 bw9Pd/yIVeDHhnWMqu6PdlIzCJjdNWUNfOd3nlKnrrRN2KRQiToXFy1arU24qVrl9iA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797358619;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
+	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-Scanned-By;
+	bh=43MTO39MaMduPPcsTLqq8jlQswSwL4tXl0AMZ+p9H/4=;
+	b=MZyW/Lk1GeM9bBjg2xJkl+UxCBqflOLozU4m8j5+YoSMU7hzUko6wLxF/uawwdh7jPzn
+	 /Y7qH6FwS+Pno+SlxiXg13AQ/cEfGyz3KTYaqFoRStrjI/Ss8D1y4fkXGNzEwZ/+Ykqiq
+	 J3WlIXGwuolbx0tgxa4lo/jWZt/JM/wk45GTc9e6fzkAhd1UPe5cjWPIxxItIE6LNlOaJ
+	 y54HYb/yAawkSy53/R6lh+x4UmMKwTrDin6ja1SaOYd/uKqre6ai53Huv1LZvJ8WEGxCS
+	 yxOq35LooiCUXbfHUOWBwL9ikbtJDCdhoY785bjeKRSiPbIB7FXtlVdL0W/CYIhrTkg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=mails.tsinghua.edu.cn;
-	spf=pass smtp.mailfrom=mails.tsinghua.edu.cn;
-	dkim=pass header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Z0NO6fpe;
-	arc=none smtp.remote-ip=52.187.6.220
-Received: from azure-sdnproxy.icoremail.net (azure-sdnproxy.icoremail.net [52.187.6.220])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D240F606A31D;
-	Tue, 15 Dec 2026 18:13:08 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D240F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mails.tsinghua.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mails.tsinghua.edu.cn
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AIEK2jiX;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11C0E606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:16:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11C0E606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=mails.tsinghua.edu.cn header.i=@mails.tsinghua.edu.cn header.a=rsa-sha256 header.s=dkim header.b=Z0NO6fpe
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=mails.tsinghua.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:
-	Date:Message-ID:In-Reply-To:References:MIME-Version:
-	Content-Transfer-Encoding; bh=ZmVenn0psJZwQfmc/acFscFATWql/oJnzH
-	m7vIxAMs4=; b=Z0NO6fpeRZHYLKbJqWRgnR5nq5Y2x5BH5rv4fRImZTXxU2f4nN
-	qJBLDoxnsgxb+cCipArcNzclztL5/I8re58OP7UKMBZC3a1MFPTPMccaIJVKStX9
-	jBDnXZqfXkJM5NEUYxHvkph8dUSvRV0bsVzWj9USB8jjzdaMRuN//TIGU=
-Received: from jbt.. (unknown [59.66.223.33])
-	by web2 (Coremail) with SMTP id yQQGZQDXAGUYgyFrjnu0AQ--.44898S2;
-	Wed, 16 Dec 2026 02:12:50 +0800 (CST)
-From: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>
-To: Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>,
-	Paolo Abeni <pabeni@redhat.com>
-Cc: Baiting Jiang <jbt24@mails.tsinghua.edu.cn>,
-	netdev@vger.kernel.org,
-	Moritz Fischer <mdf@kernel.org>,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net 0/2] net: nixge: fix ring release UAF and TX buffer leak
-Date: Wed, 16 Dec 2026 02:12:38 +0800
-Message-ID: <20261215181238.3502693-1-jbt24@mails.tsinghua.edu.cn>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261214174123.3822696-1-jbt24@mails.tsinghua.edu.cn>
-References: <20261214174123.3822696-1-jbt24@mails.tsinghua.edu.cn>
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=AIEK2jiX
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797358618;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=43MTO39MaMduPPcsTLqq8jlQswSwL4tXl0AMZ+p9H/4=;
+	b=AIEK2jiX3eBsC48HTpioPHKMyg7usQubtNozugSXF2/j1Ngb/nP6EM7lcflgM8hlGpcIv4
+	S7E6vpa6R2Mr4zkyeOw9+jTx6k3e0CGEwGPWz1/WHW6lppgIBaATSYnpjcvDBGW+8aFVZQ
+	9cx5IDF8uGomFIDhqSuvvmxrjGOo+QU=
+Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
+ (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
+ relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
+ cipher=TLS_AES_256_GCM_SHA384) id us-mta-601--TPfGz_kMBOy5XIejMSpSQ-1; Tue,
+ 15 Dec 2026 18:16:55 +0000
+X-MC-Unique: -TPfGz_kMBOy5XIejMSpSQ-1
+X-Mimecast-MFC-AGG-ID: -TPfGz_kMBOy5XIejMSpSQ_1797358614
+Received: from mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.111])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 1903B1956080;
+	Tue, 15 Dec 2026 18:16:54 +0000 (UTC)
+Received: from thuth-p1g4.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
+	by mx-prod-int-08.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id DBE931800286;
+	Tue, 15 Dec 2026 18:16:51 +0000 (UTC)
+From: Thomas Huth <thuth@redhat.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Arnd Bergmann <arnd@arndb.de>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-kernel@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org
+Subject: [PATCH v2] tracing: Remove __ASSEMBLY__ check from the trace_printk.h header
+Date: Tue, 15 Dec 2026 19:16:49 +0100
+Message-ID: <20261215181650.753615-1-thuth@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,34 +78,43 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:yQQGZQDXAGUYgyFrjnu0AQ--.44898S2
-X-Coremail-Antispam: 1UD129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UjIYCTnIWjp_UUUYX7AC8VAFwI0_Gr0_Xr1l1xkIjI8I6I8E
-	6xAIw20EY4v20xvaj40_Wr0E3s1l1IIY67AEw4v_Jr0_Jr4l8cAvFVAK0II2c7xJM28Cjx
-	kF64kEwVA0rcxSw2x7M28EF7xvwVC0I7IYx2IY67AKxVW8JVW5JwA2z4x0Y4vE2Ix0cI8I
-	cVCY1x0267AKxVW8JVWxJwA2z4x0Y4vEx4A2jsIE14v26r4UJVWxJr1l84ACjcxK6I8E87
-	Iv6xkF7I0E14v26r4UJVWxJr1lnxkEFVAIw20F6cxK64vIFxWle2I262IYc4CY6c8Ij28I
-	cVAaY2xG8wAqx4xG64xvF2IEw4CE5I8CrVC2j2WlYx0E2Ix0cI8IcVAFwI0_Jr0_Jr4lYx
-	0Ex4A2jsIE14v26r1j6r4UMcvjeVCFs4IE7xkEbVWUJVW8JwACjcxG0xvY0x0EwIxGrwAC
-	jI8F5VA0II8E6IAqYI8I648v4I1lc2xSY4AK67AK6ryl42xK82IYc2Ij64vIr41l4c8EcI
-	0Ec7CjxVAaw2AFwI0_Jw0_GFyl4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1lx2IqxVAqx4xG67AK
-	xVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1VAY17CE14v26r1q6r43MIIYrx
-	kI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_Jr0_JF4lIxAIcVC0I7IYx2IY6xkF7I0E14v2
-	6r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42IY6I8E87Iv67AKxVWUJVW8Jw
-	CI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVjvjDU0xZFpf9x0JUrpnPUUUUU
-	=
-X-CM-SenderInfo: hmewjko6pdxz3vow2x5qjk3toohg3hdfq/1tbiAgECDGshAaW7CwAAsT
+X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.111
 
-Sorry for the noise, please ignore and drop this series.
+There are currently some efforts going on to standardize on the
+__ASSEMBLER__ macro instead of __ASSEMBLY__, thus the __ASSEMBLY__
+in trace_printk.h needs to change. Considering that there no
+compelling reason for assembler code to include this header anymore
+now that it has been separated from kernel.h, let's simply drop
+the check for this macro here.
 
-As the Sashiko review [1] pointed out, nixge_stop() does not wait for
-the AXI DMA engine to halt or reset before releasing buffers, so freeing
-in-flight TX skbs there is unsafe without fixing nixge_stop() first.
-Fixing the teardown and error paths properly involves several coupled
-issues in this driver and is not straightforward to do safely without
-NI XGE hardware for testing, so I am withdrawing this series.
+Signed-off-by: Thomas Huth <thuth@redhat.com>
+---
+ Link to previous discussion:
+ https://lore.kernel.org/lkml/20261215093725.529da460@gandalf.local.home/
 
-[1] https://sashiko.dev/#/patchset/20261214174123.3822696-1-jbt24%40mails.tsinghua.edu.cn
+ include/linux/trace_printk.h | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
-pw-bot: rejected
+diff --git a/include/linux/trace_printk.h b/include/linux/trace_printk.h
+index 74ce4f8995c49..5eaee9c77803a 100644
+--- a/include/linux/trace_printk.h
++++ b/include/linux/trace_printk.h
+@@ -1,7 +1,7 @@
+ /* SPDX-License-Identifier: GPL-2.0 */
+ #ifndef _LINUX_TRACE_PRINTK_H
+ #define _LINUX_TRACE_PRINTK_H
+-#if !defined(__ASSEMBLY__) && !defined(__GENKSYMS__) && !defined(BUILD_VDSO)
++#if !defined(__GENKSYMS__) && !defined(BUILD_VDSO)
+ 
+ #include <linux/instruction_pointer.h>
+ #include <linux/stddef.h>
+@@ -148,5 +148,5 @@ ftrace_vprintk(const char *fmt, va_list ap)
+ 	return 0;
+ }
+ #endif /* CONFIG_TRACING */
+-#endif /* !defined(__ASSEMBLY__) && !defined(__GENKSYMS__) && !defined(BUILD_VDSO) */
++#endif /* !defined(__GENKSYMS__) && !defined(BUILD_VDSO) */
+ #endif
+-- 
+2.56.1
 
