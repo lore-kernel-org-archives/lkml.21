@@ -1,58 +1,47 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797312861;
-	b=ZyBpCVSDSKUJcfNc5i/9DgIQo4GqieFOgu09wytsS7CbphECvEsB+AQvUbt45N4WYj32
-	 RBVwGBFQay8vJqVd3prFlql1K/RjBI58u8rRK/rPpgPDfrEtA/RUTQHeu7pOrSVjoOxPX
-	 ufW+u3O4KWoIKAkLRXelQONfkbZ6ZvuS0zbBOKfr1g2geh2ou6Iu2mBULV+26xKqZNHQY
-	 dLiEYKx9mNRm5ThBbMCLWCFHNi8NGW9GZdl12Zg8FY+G6sAwxEjS0F2WuKPS8ApYiqv7O
-	 jTFI9OjDll/kAbx+9YUTvNKuGL95wY3CA0mOM6fEvAT+qvAlZTVRYojKlh6gcFARIng==
+	t=1797312870;
+	b=oExWU3sS+l3ks+hPyo/r1vzKuCun++YLRj1UbK0Hj86f4WljjJaTu9HFsrIYsb3AHBoV
+	 1CR7HVIrt2ImasKPcpd/96A1Uye2TVIhr1edy9jsXl4P15A8d/2u1SLmUY4oJGkjI/qTb
+	 7lQF55q12pghu+G+P60zLLTVJzkZOpRClPyN6z3pc7rQsgsOVkDCDadiDoIak9N+IsJXZ
+	 Tu80h5I6+eBT03Qscc2XOsEscOx2Jd1/Mnz0zaVBsC30KZrAJch2jBCt9etVXvcu6hQZN
+	 qLYPzZdjD4Ddfo5Ao5pkqkX/EKU0qYhgl50foHg7xAVwFks7EH5+UNdrTlf/ZWNANIQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797312861;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=MELeGSXpfLylp9KrVaOSnTovf0O21zgKsZKDAB7tUEw=;
-	b=h67BrT7gX8SmE+mAPd48R2PCl7yV1qZbabrrdqREhsu7wcW9i4hZsZFwJxvn3yLyC/Ff
-	 j/DsYXg0Fkcr2rdE7RdtYmT504ai4Ygh5+9NRybchRNoyywN9RPI07hyolR6xoT2lEqIb
-	 jr1gedMoy4t01G0bQ7JXusG0+LTYzeUh8g5FWlru635ZEwji9i77dpnH6DGzhy2e3T0O+
-	 BOe6tLc4vsHhkIUNQ4qXqyT5PzEinK8z3uQLxTKBnYyI8KNZ3qc45f6NSfEex6zwpoR9l
-	 5TXPfRyG7roCfVLEVcUzAXUxfb59gW8axWzn0q+OIm/YbjglrwJzoU49rmd0n+31d6A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797312870;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:Organization:
+	 In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=AR10iomPaTv+D0Ssj5Q2CVRCKiki6X9ODC9ESM0EDBo=;
+	b=N4A7BaOVe0Qmne8HN2tYFP+L1bzD5ZXIDsXsjzN3PFhUfj9FZtPvJwA7cXd61potUrEZ
+	 98P0aY2otntCEDNhUeyP2AcUCWAoL8EXY58VeW9gheWKDvO0QdvbgfSyZnGBceAf0txN/
+	 6pXL75j6mdxyH4goW0HPTGpCfw7L0Pxz+aA+yKjHAypBUgqlfoAqzMc7JoM9hQMeEgm00
+	 Jo6DpA3FgN8BAYoDhKvrP8FxiMhI5KGAt78SIVSPAwpWGl8pbkcQ3GlhI7ENXwPSBlK7C
+	 mLE1wzFa5kKiu5GxrEIE5bnOaKdCe05Y4+qgC6V7fms87SDHFPmf7+kAs5LuDsVNFEA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxqV0hmV;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtKQSkqq;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5D6D606A31D;
-	Tue, 15 Dec 2026 05:34:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D8701606A31D;
+	Tue, 15 Dec 2026 05:34:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxqV0hmV
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 433C11F00936;
-	Tue, 15 Dec 2026 05:34:20 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gtKQSkqq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DDB681F01564;
+	Tue, 15 Dec 2026 05:34:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797312861;
-	bh=MELeGSXpfLylp9KrVaOSnTovf0O21zgKsZKDAB7tUEw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TxqV0hmVsYwx8+jolcjSOX028aD5s626r9+SUpCq/TUxWyky+RIc45wADmCeGCAym
-	 SBjlwUbsB5rtZPA/aMKfq46u/OnYJZgrfBM5B0HxeQBZR6eiyVmBluwnLu1HAiY7SD
-	 ZHG0uMyJLu40ENOfeA/AFtG4BIkP3Zx+zTwt5lktmJFjH9GUFE9YczjHVoEZ4Zh8qc
-	 LU/AmSyJzRVUWZRQfpvgOF+ElTy0yRDX0n4etgJUuvskNRnwk/Mg46cV8AV6Ly0vyU
-	 9oYFKaCohzdqeV6UEoHiF2AcGJA0UE57iT8M4/mRMuIJIwionLvOMgAHPhG8/lRM4V
-	 E6GQfX1RIXwRA==
-Date: Tue, 15 Dec 2026 06:34:17 +0100
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Bhargav Joshi <j.bhargav.u@gmail.com>
-Cc: Kevin Hilman <khilman@baylibre.com>, Rob Herring <robh@kernel.org>, 
-	Krzysztof Kozlowski <krzk+dt@kernel.org>, Mark Jackson <mpfj@newflow.co.uk>, 
-	Andreas Kemnade <andreas@kemnade.info>, Tony Lindgren <tony@atomide.com>, devicetree@vger.kernel.org, 
-	linux-omap@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Aaro Koskinen <aaro.koskinen@iki.fi>, Roger Quadros <rogerq@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>
-Subject: Re: [PATCH v3 5/9] dt-bindings: arm: omap: document missing OMAP3,
- AM35, and OMAP5 boards
-Message-ID: <20261215-foamy-tuscan-ferret-f8f1be@quoll>
-References: <20261214-ti-omap-dts-fix-v3-0-9d26a909f619@gmail.com>
- <20261214-ti-omap-dts-fix-v3-5-9d26a909f619@gmail.com>
+	s=k20260515; t=1797312870;
+	bh=AR10iomPaTv+D0Ssj5Q2CVRCKiki6X9ODC9ESM0EDBo=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=gtKQSkqqe0wzu9sofirYj4a702E2pdDQiDdlS6+th/ulh4188//7+seS5QEInT1C6
+	 2tmh4QsuNepuZ1p9GaWRhDCI4MP674thpTAOB9HUPzoph7MD6f0fTTWQPJ+NRagxkH
+	 y9cSMrn2qkB/x+TeOBsluUonHXV/GFFtL+MVX72xE1EolpHqAy2kcQkS1KdVSdUg8U
+	 xz8Tb3XfbR2tJBehMLftB/D59eY+4Np10vXbVGkaopmRPDDorNNLfJpRhmzMS/yn+h
+	 CmM7n4LIwvzemVaMuE8fkktpazqz4FyIAXeHKo9Tksvd+DxIkwPjmR9rN3bgkjxXWh
+	 jehwjmkPKTKBQ==
+Message-ID: <dc29e41f-48c1-4f07-ad96-0fbe57555644@kernel.org>
+Date: Tue, 15 Dec 2026 14:34:26 +0900
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,31 +51,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261214-ti-omap-dts-fix-v3-5-9d26a909f619@gmail.com>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 0/9] ata: Fix probe unwind, DMA, and lifecycle issues
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, "Grant R. Guenther" <grant@torque.net>,
+ "Martin K. Petersen" <mkp@kernel.org>,
+ Alexandre Torgue <alexandre.torgue@st.com>, ATI Inc <hyu@ati.com>,
+ Francesco Virlinzi <francesco.virlinzi@st.com>,
+ Hannes Reinecke <hare@kernel.org>, Jeff Garzik <jgarzik@pobox.com>,
+ Jens Axboe <axboe@kernel.dk>, linux-arm-kernel@lists.infradead.org,
+ linux-ide@vger.kernel.org, Mans Rullgard <mans@mansr.com>,
+ Mark Miesfeld <mmiesfeld@amcc.com>, Niklas Cassel <cassel@kernel.org>,
+ Ondrej Zary <linux@zary.sk>, Patrice Chotard <patrice.chotard@foss.st.com>,
+ Stefan Roese <sr@denx.de>, Tejun Heo <tj@kernel.org>,
+ Viresh Kumar <vireshk@kernel.org>
+References: <20261211114020.3542807-1-lee@kernel.org>
+Content-Language: en-US
+From: Damien Le Moal <dlemoal@kernel.org>
+Organization: Western Digital Research
+In-Reply-To: <20261211114020.3542807-1-lee@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-
-On Mon, 14 Dec 2026 00:45:46 +0530, Bhargav Joshi wrote:
-> Several in-tree OMAP3, AM3517, and OMAP5 devicetrees fail dtbs_check
-> root node validation because their compatible tuples are missing or
-> incomplete in omap.yaml.
-> - Add missing "ti,omap3" const to the Gumstix Overo block.
-> - Document the IGEP OMAP3630 boards.
-> - Document CompuLab (SBC-T3530, SBC-T3730, CM-T3517, SBC-T54),
->   TechNexion TAO3530 and Incostartec LILLY-A83X based platforms.
+On 12/11/26 20:40, Lee Jones wrote:
+> These issues were reported by Sashiko.
 > 
-> Signed-off-by: Bhargav Joshi <j.bhargav.u@gmail.com>
-> ---
->  Documentation/devicetree/bindings/arm/ti/omap.yaml | 47 ++++++++++++++++++++++
->  1 file changed, 47 insertions(+)
-> 
+> This series fixes nine probe-unwind, DMA-mapping, error-handling, and
+> lifecycle bugs across libata and ATA controller drivers.
 
-Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+I applied 1 to 4, 6, 7 and 9 to for-7.5.
+Patches 5 and 8 had comments from Sashiko that I think are valid and need to be
+addressed. Thanks!
 
-Best regards,
-Krzysztof
-
-
-
-
+-- 
+Damien Le Moal
+Western Digital Research
