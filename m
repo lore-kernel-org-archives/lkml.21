@@ -1,59 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797362889;
-	b=5iHhunpNtXLtsBwAT+DqcfXzm09w/gfJ1XEBB6j+y48Z+QCKQW1G0Y71ace2O0VoZN/s
-	 CoLPFSUAtFhWXkRqPHhuiJulBK4nefgWPN23VKNyYRI/buPY5Dvw1yF3a9JwilBo5N4sE
-	 TYDeRz/XsBNpDEuDboAnxIx0UY2ZXb5zJEa0zKUNKEH0MU42ayYeriXxdobV7yi/nFDFJ
-	 J/JRBNPZ6DUMBOJuk5E9EOPE9PvuiuyROcZNBXhRn9qJCjyZIZUPkOWUxvdg0f7we6VKH
-	 uLL7FLodqqu1JOFPLhPyXFmoPA3qFIlwk493BpgP+E1GZzspuGrXxlqyo0j+4pObOQA==
+	t=1797362916;
+	b=qlmvqqaeGmPAVmDbwDPTUY1dfjaYN4SsJMKHyBHIFV9xDOcwSNV2fmx0tGXrgZEUYhHE
+	 hwrO48zbCIdEVtaR0IRzOC3i180hRi885c8DEhlHAmfgvGWXFDxH/J7cw/9bZI2Ly87jm
+	 ctmJnvkVTCKbGHJtVFmKSCJWzgTTWI4zkjLjSglfeoTt/+thfrciIS/dIrB4kR8furaN/
+	 jNMddb4wIV8hhLiOe5b6/1LtbSmXvXeBD7gzyS75aFj1EQydBwfUvMlXHaw8SOoLxrkga
+	 ng5NWTueWYzX4YxleFDRoKhnrjK5wYEYTz87liMMhdyO8kejrFI/bjm51E8wFm5VMfQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797362889;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer;
-	bh=amev3iKc8pc616Utrb7uJzAdCRkqQGYvqphVg7KQ6qI=;
-	b=fvWSFM3URZUbOpkXfox5sO1li5BfJFmTfIKRQ7kFQrdxZ+U5l4oPModk8QDbQAhKBZ4k
-	 uiohivPJG1CqMI10s71O9zv2ZJqVDYk9lrv+XJsUtcgUd1Vqp1AVzihOszhOjXueXJVg+
-	 FMIdr68KvPwcHLeyVxtDmFLDyQgt7VV9FOuFcIO6EEWiWJ4Cr0AV5MnbdK71br03PHihM
-	 4Az9Yc25ipPpvUV5Dudzn6ulvi4cXlS2h7Ng91dXy1NChratIqb9x41EbAGpqjnV1Sz9X
-	 S5fRVh4dJbcOULPICbz1N93tv76FkvOSOG5Vlq3ujCPOZr6o3k/A3tPpXMm5bCauAyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797362916;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To;
+	bh=DAUEPfbxJeyU+agIe6Nvhr6Ai5T8BM2Vnm2e/DEiA+E=;
+	b=XljdLISYcZn4w2XJyAVAht2mlIM6gZ8243t5kxYZNijPtiRbA+MwfKQXW4wPxv7pFaWC
+	 pXnpLc4WQ3NcTe5c5Zpl2/+92WTOfktt+RanfY1RvslySxJ7utEnHVobubc22i3wSdQkI
+	 JAhY29qIjOVmx/R0NxptCxg0e7hWjruuEHpv7fhH4nqvLDL3Hsdu3hAgN0TRvZIye3Ffh
+	 wrAVl3q7DxUwHiP5foK91tqlOQPNMC+2PpZR+ebX6YiYDMmbg4yr6itxAyqopOhmg4vOn
+	 542JYu2jgf7cRGeDv/u3A2EHpKxO9hTowoQv3baJ/OtK2votRScKViWRZsskXVnNYCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ah6Hcss8;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=lunn.ch;
+	spf=pass smtp.mailfrom=lunn.ch;
+	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=BH0rhod9;
+	arc=none smtp.remote-ip=156.67.10.101
+Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 47062606A31F;
-	Tue, 15 Dec 2026 19:28:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4EA1B606A31D;
+	Tue, 15 Dec 2026 19:28:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4EA1B606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Ah6Hcss8
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E75871F01566;
-	Tue, 15 Dec 2026 19:28:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797362888;
-	bh=amev3iKc8pc616Utrb7uJzAdCRkqQGYvqphVg7KQ6qI=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=Ah6Hcss8rT55UlU0Fi9aEYTFQwbiZ3Rpv/J3Qk/dAX1sSYLzBfbwfGHSLkGHalu+W
-	 CxydffYcRaR7zrajqhAj4ufoGXZ1uVzMkCY+zVa7Vlv6LiRkctQKqlflQglbh/soUo
-	 /tiVK5+kOjH+keiF2s0qzaTzTBLKod06vLK8EO9FJi8ro7FB/9j/CF74gjHR8vkPg+
-	 hL+9xgBYb7azyLj0MekAIUoW6SnrwdQAd0I+N0ctCEN2FvbNhu7lH2Yf3J05vaRByQ
-	 MO2cS5OLDR9WMIIKzLO7OrNtlx0M3RKDH8sBdN5W9UoVmDLYHpb2QayLMHjVpiDxTV
-	 vUhcUOk5H+yaQ==
-From: Leon Romanovsky <leon@kernel.org>
-To: Zhu Yanjun <zyjzyj2000@gmail.com>, Jason Gunthorpe <jgg@ziepe.ca>, 
- =?utf-8?q?=C3=96mer_Mete_Kaya?= <omermetekaya0@gmail.com>
-Cc: Moni Shoua <monis@mellanox.com>, Kamal Heib <kamalh@mellanox.com>, 
- Amir Vadai <amirv@mellanox.com>, Doug Ledford <dledford@redhat.com>, 
- Haggai Eran <haggaie@mellanox.com>, linux-rdma@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Jiayuan Chen <mrpre@163.com>, 
- syzbot+96410bbea3c2f06f292f@syzkaller.appspotmail.com
-In-Reply-To: <20261209131052.1265957-1-omermetekaya0@gmail.com>
-References: <20261209131052.1265957-1-omermetekaya0@gmail.com>
-Subject: Re: [PATCH v2] RDMA/rxe: hold req_pkts lock in get_req() to fix
- data race
-Message-Id: <179736288473.129969.11667173308997345100.b4-ty@b4>
-Date: Tue, 15 Dec 2026 21:28:04 +0200
+	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=BH0rhod9
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
+	s=20171124; h=In-Reply-To:Content-Disposition:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:From:Sender:Reply-To:Subject:
+	Date:Message-ID:To:Cc:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	Content-ID:Content-Description:Content-Disposition:In-Reply-To:References;
+	bh=DAUEPfbxJeyU+agIe6Nvhr6Ai5T8BM2Vnm2e/DEiA+E=; b=BH0rhod9fHhFGcJSCISihRllDw
+	7+43mG57ofJHPUr96FxM+HOzsHbMGWQmLQvN/LtBcoV+ixmjdR2fJA5UJ6Mzd3SGQ7ukSpaFDRA77
+	jKyOMFGTNIfYWoWMrVKUTdQA6KgNS9YLxeAz1ey74yGpCV17UK/TxguRJQOrPwvEgsVQ=;
+Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
+	(envelope-from <andrew@lunn.ch>)
+	id 1xdYCG-005LVS-F8; Tue, 15 Dec 2026 20:28:24 +0100
+Date: Tue, 15 Dec 2026 20:28:24 +0100
+From: Andrew Lunn <andrew@lunn.ch>
+To: Conor Dooley <conor@kernel.org>
+Cc: Michal Gorlas <michal.gorlas@9elements.com>,
+	Jean-Marie Verdun <verdun@hpe.com>,
+	Nick Hawkins <nick.hawkins@hpe.com>,
+	Philipp Zabel <p.zabel@pengutronix.de>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Andrew Lunn <andrew+netdev@lunn.ch>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Heiner Kallweit <hkallweit1@gmail.com>,
+	Marcello Sylvester Bauer <marcello.bauer@9elements.com>,
+	Russell King <linux@armlinux.org.uk>,
+	Tan Siewert <tan.siewert@9elements.com>, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org, netdev@vger.kernel.org
+Subject: Re: [PATCH net-next v3 3/5] dt-bindings: net: add HPE GXP UMAC
+ Ethernet controller
+Message-ID: <f8685bf0-0e88-443e-968d-7097119e8139@lunn.ch>
+References: <20261215-umac-v3-0-8197af91cffb@9elements.com>
+ <20261215-umac-v3-3-8197af91cffb@9elements.com>
+ <20261215-hardened-wilt-936ef44e4a49@spud>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,28 +78,18 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-X-Mailer: b4 0.17-dev-d2b70
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215-hardened-wilt-936ef44e4a49@spud>
 
-
-On Wed, 09 Dec 2026 16:10:07 +0300, Ömer Mete Kaya wrote:
-> get_req() calls skb_peek() on qp->req_pkts without holding the queue
-> lock while rxe_resp_queue_pkt() concurrently calls skb_queue_tail() on
-> the same queue. As skb_peek()'s documentation requires, callers must
-> hold the appropriate lock. Fix by holding req_pkts.lock around the
-> skb_peek() call.
+> > +  use-ncsi:
 > 
->   BUG: KCSAN: data-race in rxe_receiver / skb_queue_tail
-> 
-> [...]
+> Missing a vendor prefix.
 
-Applied, thanks!
+The concept is generic. faraday,ftgmac100 also has it, due to aspeed's
+BMC chipsets using the faraday MAC.
 
-[1/1] RDMA/rxe: hold req_pkts lock in get_req() to fix data race
-      https://git.kernel.org/rdma/rdma/c/3d620a7ced014b
+It should probably be made generic within the DT bindings, added to
+ethernet-controller.yaml.
 
-Best regards,
--- 
-Leon Romanovsky <leon@kernel.org>
-
+	Andrew
