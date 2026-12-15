@@ -1,95 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.49
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797307550;
-	b=zH78jSVt/CYHKDr8Qi5NR7tfcvbz3uRttw0pBjgZwMnjXeM3xEN6cWa1EhLWNH9oNw4w
-	 +Gq529aR8jKs28l2dIjE/DRcHF3hoGTWRzc3sgCmftJpKv++tJce9gw2y70+NX5usZ9WB
-	 R3o4q1Eu0pBLnD8BEZtChuzCYqFHp+EJE0Ivlh2BjUL8+WLNG72tCLJkSl2RD/XrlEi6q
-	 VP5q2yV3Lo1ON2E3Uaxtp5eluMYfzprwuIuqn4A0uNf6+8h6nPc3x01qWp9+Px6oDsXm1
-	 5sUQDJC60/+yjYl6bnQMz4nvhp0fkZPsKvzUpTxGGwDDg7L33EJKun0SPYTfeVMnnMA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797307550;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=eJGPFbHw7mThfdBM+PmEFtzPUzFOYNJlmhvEh6qkEzU=;
-	b=EPjnNtL0HWlpwegcusth+KI80TjBLTm7tJoVoMMrH0puuySym4fT6z0X4BLSR82Z/mys
-	 aESkWfp+hz3ZPXwuOlBltoM8b5SP9VGyt2/2pqCgeTDb6XLM0TAcirUR0h/mTHbhJr9Ex
-	 IElLeHwLuOqSwSb802RTVoUJSQTz+NHduZPrtORfflEi2c221AvPlrwUgFNEpB+Qv1Wx5
-	 y/fxWtgUBxYIxdSySE/Gbck1JSV/jUaRkz9YODznMC/pnWMSIQCI3+OIaHxb1pua9fghu
-	 NDn7vILi+ZZUNMR6vS1MMqRZd06wo3iMHdeD2Mqiao5dSQ1z8miEgnxtd8p218RdaUQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SUMZBzWB;
-	arc=none smtp.remote-ip=74.125.224.49
-Received: from mail-yx1-f49.google.com (mail-yx1-f49.google.com [74.125.224.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797307716;
+	b=CIq1F0E3zD93a7R6AkKfi5NoYD3ddPMS3zkdKwsMi/y04p22arJ+zZMGlOl4EStoVMgj
+	 1kWsax/ywm6p6M6nopB4bttXcd1j7AQ5XN3MjSrIy9B0QHsBqOWT8O26TBkrtkmVlI3cp
+	 IVcGGWPdAFtUmJO53GCCnWqwDavZVftnKFH+PuvvLM6YriyDZL+DpW2md/PJL1Do5kZcr
+	 mV7dCC/Cqw1hJ9crX1bDDvkJKjkeulbaPhooh9sqJ/yzN0B3hVluts6ZOHgKGFFZr4Kb7
+	 zNI7A6Rl8D8R9xcVjThpPVfsjLZsRSUgGSdXMowyTRRHyScmIgaDdhmhXMmikelq22w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797307716;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=S6WLUKNuJkBz35B7QL9OHN+t5HX4eXWjZ7BLa5QMG9g=;
+	b=MMASWcBrH9mrQf6cxlaT7lDRNVrKJbUxXUnSEuW4IV4ZhXDntmEOTppnxvgwE1L+yBfP
+	 cR6eHx5zQEtPH7gR5Y+wsLVmlM8T9VGc7iLwQ4O+5nylJTDCLqcGilaCbWQ53UOSC3w+W
+	 8HL8Au6jbkuUbk9lmhAcS/QBJkzo+mS+oXZybQ9U0mw9zdMD45L+2tht3cJlHpTekX4e6
+	 CQOkwhysOws/5ZH0SFGd71uy8TFklxPlllTDtfPnCQAw/QMKUPnBjnjnyUOLC/eDmM3TK
+	 frj3X7B12Cy+oc/vH9CEV3FBBzgCR3ROgN3CiYtFS4yyAyMHl5dmeo+sJSyWcH/NUBQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OkLmz9KN;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E7D9C606A31D;
+	Tue, 15 Dec 2026 04:08:35 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OkLmz9KN
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797307715;
+	b=MQuRIpu2uYpCGEvNo2mWCOzr4mss8Pz2n6e7+BKEYaa+COHfoOto9s0KkWozS+5yyNqF
+	 P7FfHTLgVQIQH1dHmvEWEVvDVwtzePTEwfTyovUNHRsw6Ar+JGc/nJ2sw8LKu66OzIkYi
+	 XHYKc2byoLnQGGoelaJ+uSzG9R50f8m9OvlK3jcXSQjNUyJSTbiVbJzo68LyAO5C6ze5F
+	 6mwcLPyBBhSb+Ctq+zGMCtdW9z4FCS+S/Di9r7u3TCBRWKHij9uCNjAzZmF1f8lMdw+nw
+	 Y6FEjBaT627bTNoJ8G58SohXF4tr7ATas9EahWIFBERFwA9wSnIdeyTxFBFtgt0D38A==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797307715;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=S6WLUKNuJkBz35B7QL9OHN+t5HX4eXWjZ7BLa5QMG9g=;
+	b=yQamv5K9eCU4LChRGlKKInYlJrW/+pkBDL6QrxEn7mezFBJBcspCGzoxImFYl2u8NwyF
+	 xFVcxX/dlDrOh0tkiEPFUV/yfqtXSvQYYQCmXyqAPNqTSNmDI5kjat41Yc0OjRcw+X4lR
+	 IAE8D5FUOfjpDPju40WqV+VpOJS+vfGH0DM1C+6MDLW5ym38gtRX5XhamvguoMie4UtEO
+	 gMgejpfJ2DUTwX1EVaSaGIO49vSaVleRWq5beISfUpdP8iM6hWdzKmQrzX7diSnaFMNOH
+	 /BiQlx9FA1t7EyRPvo2bWmqGiPcwzzvuQWT34OVO3QS1urcgDc/SXsyo686GWXrjjdw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D0BA5606A324
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:05:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D0BA5606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SUMZBzWB
-Received: by mail-yx1-f49.google.com with SMTP id 956f58d0204a3-67be4f2f4d4so400674d50.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:05:49 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797307549; x=1797912349; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=eJGPFbHw7mThfdBM+PmEFtzPUzFOYNJlmhvEh6qkEzU=;
-        b=SUMZBzWB8VpGrLj819TDKKmm7O8rn3HACBMhsZ9jJACf353cST2aXJYqmSMuhGYuHZ
-         0gWoAD+9Tq7dGjxOzwx16eQsJq5bx0fHUE6Qg2d31+EdG3/0/+akm107t8rV7x9yu5Jh
-         2IEEMSp9LvtwBHH1358fkZXam4k3y8vDxRG+EPlSJQ4WsAZD+cUI/ZMYCggOAZz0h3Bg
-         o5Le7FinjMUavRMDYq1K0vcz/LEhSq8xSA1rwre+Lz7P1MXeUdHy/g5MTK1AvP0Je3MD
-         HfbuRmfrqj0xoolrk/K6+mJ+nsKyAvo7YkYf9Klozr1m207oaZ/0q4nHXnJEh6IRD+mU
-         omUQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797307549; x=1797912349;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=eJGPFbHw7mThfdBM+PmEFtzPUzFOYNJlmhvEh6qkEzU=;
-        b=GBJMR9XqMwsBjKsQJHcMA5/IRWwbtySUDJj5EzRYSlC7P3W+322KXhMmJDJQMqvj/w
-         muXecr56ZdzthgRyGH2gZc7F8TwE3mbK8pUUeA7xVEiNfFq6IH/HnhXLUQpjJ/fPtkwo
-         LtMij1ExN/0rNNi/0SVOSWZNnfgH4SXvHs1wot+n4P1Z9PzEdMekmRlWvfq2ZRJpL8mR
-         84N/vQmpddqW/fAbPcQUSPIuCubGFttdmBpTSJP0kk6rjKrWIWJPhvsIYTwj8ZwS9thX
-         cr4nrd7iT/DY9iAlsERGHJU7SwaYjugZ6yfIwMrv6/tJbAPdcRdxWVoXbIuQEyZNL2MS
-         itFw==
-X-Forwarded-Encrypted: i=1; AL+hErF09pJK1fJjeTxOg6LlcgoI8b8HhF3SiROwK0OsQ/IE/rj596V0IuP2ye+i199l0JnMwFcyq+B+hcnKOQ0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHy9HI4gBsPZtEocPOPBS3xwjegUFDRek09zARBhzfyPs1A5lUi
-	5WLHSdjrYe7jrkTWltDxQVR0GVvVC3mNOZa85mvnKQjcmw8FGoLaMTfy
-X-Gm-Gg: AZFdTZepiWwV2l2H0KKu6nWu8YKa/sgKyV3nFbaMgTmAmr2LfzRIoObiilMawDTLwih
-	0E5KzpsiaHRPvasZQW6zu7DLEBXkQe2g4+m08o8dP/YSJ+gJFNYJNpsp2fPYxwry3Mdq5ocmfjF
-	w3iSQDSSgRtDAf11th8sh7C0T8oUlBYRyXI+WiQ740cski3fgPTPUha5Za8/sl0fXhPHLsHadfW
-	tcGcbYLZr5itH3cG8ZuSOADYaGlakZXdzMucpFn0svPvOZ+co2vQ6oA4IzFl1I1doYor69lc1tc
-	vcJ+6ig/nmkUdN+Gi/ghiVTVP25NaU+lFEVGspcMs1ZpHl9zDEK8K+jxLAPqkdmRiRaUKvgcKpH
-	P+63+ca+/TJXf6DIiph8r1LcVNCp21qUgY/5ZmiAk02AclZmWN9X04TT2bGCQPijL3hUqsSnaZS
-	BTWkC1AWQFHifFvsThrIJs5ThPRcaVWx2oZCNRC89uI73mtkkJQa4AEs6QZau4t2XQb3gjenumL
-	9fm/UMLxPx7rXjSvcF5kWfnzpZmYxw5Y7uL5LIoGyOpM6s2SlX4duHl90yXHSIPr9lyofHZRIWO
-	tgDhiB7nm3O5hVXnFDHanq62CSw+nZPZfhzUvHZHMwJxMKQFeuq/4U4AH2X1/Gwe6lH1HrPKAA8
-	lcd4HnVvAgcHF3jHQ9GqAOqeb6fAk+0Vyd8aaiais7d/s8ziqOFlX42dG5QNXtHk2MB3wIeaDQk
-	aTYdfQGPKpOWhw6KRCM+O/1Sm5yg+HebNu4wKa1zjIrjyssxIbDzOiR9q4oATiiR1C78e2ubWBB
-	MA8yr88C8+UkstDM1yFmfk6/m1nXUYcqXMAvA==
-X-Received: by 2002:a05:690e:a46:b0:67d:c50e:5683 with SMTP id 956f58d0204a3-68067e136dbmr3621070d50.33.1797307548766;
-        Mon, 14 Dec 2026 20:05:48 -0800 (PST)
-Received: from tokyo ([2601:c2:b00:663::c746])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-680953c5823sm292957d50.19.2026.12.14.20.05.47
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 20:05:48 -0800 (PST)
-From: 0xAtharv <atharva.a.vartak@gmail.com>
-To: davem@davemloft.net,
-	andreas@gaisler.com
-Cc: sparclinux@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Atharva Vartak <atharva.a.vartak@gmail.com>
-Subject: [PATCH] sbus: flash: fix inverted size clamp in flash_mmap()
-Date: Mon, 14 Dec 2026 23:05:37 -0500
-Message-ID: <20261215040537.166397-1-atharva.a.vartak@gmail.com>
-X-Mailer: git-send-email 2.56.1
+	by smtp.kernel.org (Postfix) with ESMTPS id E400B1F00936;
+	Tue, 15 Dec 2026 04:08:34 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797307715;
+	bh=S6WLUKNuJkBz35B7QL9OHN+t5HX4eXWjZ7BLa5QMG9g=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=OkLmz9KNHvOwlJFC4pLClNlErJPUN503rPIZjs5oD/BHpYsBASwMhwNWXmuT+oj/A
+	 MCKDKPJb/4zNeD3gYVDNIBTTeWjXMt4dCn5LVdMyYjnXmy6xphBrgymas4tCxXYcZu
+	 /0vx6QJbh4zOrEeZNd5u09e71pF30ny7O+HnRmHUb+DFrJsPgmwl9FXFSRaG+I5vch
+	 iCrsufh/biS1BgK7DujWa3vlbVqM+6E5/SMG0mPziTIWS5AT7+wrC/ACZOR8Nltc/5
+	 5XMhAsKRLzsqqm/CwLBftzrFJum0QlN7EQ2zWrB4VqO/6pSzHRVg5pnmOU0ADLdnuy
+	 /MqpbLVYiuY5w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 4624953F6E;
+	Tue, 15 Dec 2026 04:08:34 +0000 (UTC)
+From: Charlie Jenkins via B4 Relay <devnull+charjenkins.tesla.com@kernel.org>
+Date: Mon, 14 Dec 2026 20:08:33 -0800
+Subject: [PATCH] tty: serial: samsung: Use clk_is_match() in set_termios()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,51 +82,71 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261214-samsung_tty_enable-v1-1-f361f7a27ad7@tesla.com>
+X-B4-Tracking: v=1; b=H4sIAEC9IGsC/yXMQQqDMBBA0avIrBtIQjHoVUQkxlFH2lgysSji3
+ Y26fIv/d2AMhAxltkPAPzHNPkG9MnCj9QMK6pJBS50rrd6C7ZcXPzQxbg16235QuMJJazqZGyM
+ hhb+APa33tKof89JO6OJ1guM4AQPgBGZ2AAAA
+X-Change-ID: 20261214-samsung_tty_enable-c9c0a7d06770
+To: Krzysztof Kozlowski <krzk@kernel.org>, 
+ Peter Griffin <peter.griffin@linaro.org>, 
+ Alim Akhtar <alim.akhtar@samsung.com>, 
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+ Jiri Slaby <jirislaby@kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, linux-samsung-soc@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
+ Charlie Jenkins <charjenkins@tesla.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797307714; l=1369;
+ i=charjenkins@tesla.com; s=20261111; h=from:subject:message-id;
+ bh=nS0MKt1nk4K37sUdWp30YtUCf2yR4dANDbwKyD3kZgQ=;
+ b=tzy9dqwH8N2dt55NzJzM8EIu+r/PLjlPitF++jGjB3xEaKF5n6gguLbxabRg4at5IyNk9idqh
+ lQSkwvYLLNaCO8KB+FVFcrNr/M9qoabTYrCa8nMQQ6Au3VOKtrRe8eZ
+X-Developer-Key: i=charjenkins@tesla.com; a=ed25519;
+ pk=UcHY2MxMlGrG4OWEpbHAPZ2iB7xhVAktL8U7+7y1MhU=
+X-Endpoint-Received: by B4 Relay for charjenkins@tesla.com/20261111 with
+ auth_id=1484
+X-Original-From: Charlie Jenkins <charjenkins@tesla.com>
+Reply-To: charjenkins@tesla.com
+Content-Transfer-Encoding: 7bit
 
-From: Atharva Vartak <atharva.a.vartak@gmail.com>
+From: Charlie Jenkins <charjenkins@tesla.com>
 
-flash_mmap() replaces 'size' with the requested length only when the
-request is larger than the flash region, so the clamp grows the mapping
-instead of limiting it and the remap can run past the flash into
-adjacent I/O space.
+Each call of set_termios() on this samsung serial driver ends up calling
+clk_get() to populate the value of clk. clk_get() always returns a new
+struct clk. ourport->baudclk will never match clk since the clk reference
+is newly allocated. As a result, every set_termios() call needlessly
+prepares and enables the clock again, reprograms the clock source, and then
+disables and unprepares the old handle.
 
-Use vm_iomap_memory(), which validates the offset and length against
-the region.
+Use clk_is_match() to compare the underlying clocks so this is skipped when
+the clock source has not changed.
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Atharva Vartak <atharva.a.vartak@gmail.com>
+Signed-off-by: Charlie Jenkins <charjenkins@tesla.com>
 ---
- drivers/sbus/char/flash.c | 12 +-----------
- 1 file changed, 1 insertion(+), 11 deletions(-)
+ drivers/tty/serial/samsung_tty.c | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
 
-diff --git a/drivers/sbus/char/flash.c b/drivers/sbus/char/flash.c
-index 6524a4a19109..c4d5a7527741 100644
---- a/drivers/sbus/char/flash.c
-+++ b/drivers/sbus/char/flash.c
-@@ -59,19 +59,9 @@ flash_mmap(struct file *file, struct vm_area_struct *vma)
- 	}
- 	spin_unlock(&flash_lock);
+diff --git a/drivers/tty/serial/samsung_tty.c b/drivers/tty/serial/samsung_tty.c
+index 782d0175cfe5e..8ab30074b0e66 100644
+--- a/drivers/tty/serial/samsung_tty.c
++++ b/drivers/tty/serial/samsung_tty.c
+@@ -1494,7 +1494,7 @@ static void s3c24xx_serial_set_termios(struct uart_port *port,
  
--	if ((vma->vm_pgoff << PAGE_SHIFT) > size)
--		return -ENXIO;
--	addr = vma->vm_pgoff + (addr >> PAGE_SHIFT);
--
--	if (vma->vm_end - (vma->vm_start + (vma->vm_pgoff << PAGE_SHIFT)) > size)
--		size = vma->vm_end - (vma->vm_start + (vma->vm_pgoff << PAGE_SHIFT));
--
- 	vma->vm_page_prot = pgprot_noncached(vma->vm_page_prot);
+ 	/* check to see if we need  to change clock source */
  
--	if (io_remap_pfn_range(vma, vma->vm_start, addr, size, vma->vm_page_prot))
--		return -EAGAIN;
--		
--	return 0;
-+	return vm_iomap_memory(vma, addr, size);
- }
+-	if (ourport->baudclk != clk) {
++	if (!clk_is_match(ourport->baudclk, clk)) {
+ 		clk_prepare_enable(clk);
  
- static long long
+ 		s3c24xx_serial_setsource(port, clk_sel);
 
-base-commit: c283b6cbdd9cc1c8e658d629297abf7a8a309273
--- 
-2.56.1
+---
+base-commit: c1bfad76b83cd66f588688f3bed274c497bd9677
+change-id: 20261214-samsung_tty_enable-c9c0a7d06770
+
+Best regards,
+--  
+Charlie Jenkins <charjenkins@tesla.com>
+
 
