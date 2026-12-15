@@ -1,94 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.202.169.39
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348973;
-	b=oFKNdEQDdBpfbWuqoeKEorO6Tjv1xTuMVDlVU9N+sclqRI/JctM5pnDh3XHEeMyNtKnB
-	 dXKymTTK0DgESoEJLnBjiaKfmbDRNDB+P+HxkAiIMxGACsBLrJrPXVOA7+mUhy2AUBi+y
-	 68jJbhKdQsHfeNnEl6uXjB8lZETASnEk8MMKRfW/Tfsa/mvju/1/Fw9tfmVvKD3QA9r4X
-	 L4jTgsVVSaJICZLSLCMezzrNIqDVu/sKPOfve+0Go4UtFknSsay5FnkXvO3MbWGv2cWh4
-	 sydFrKx+3SsWDdbP/V/2S+wlP3177Gy7FRDy8bgD3A/rtcge/DssKFduLF1zK/AJVpg==
+	t=1797349029;
+	b=C83gjcggyy3hnILWUC4RCDe4EshvDtX48BPq1a+RVrkd6suyOSC+UiLf4M1V1+OWMEBq
+	 5enZ7Ow6pmuAhHGLscgX3mP+j4s+kuUxD5tH6EvqzPHLEzWRYdbYSf0+OHw6h2Dqb/pDz
+	 VgLKWwF2PIQXlEs+ZjXp8L1tAJUZSDeAHIqnBxz3AbeD8vqcUIa3UEQ1BmBuE/YCovsgW
+	 CeZ9qKpEmzIxToo2yswPBPxiCbwD3cyJeJPmYaxNSGJL3x6K7La8xOu8vkpHMTslshbfz
+	 U3tHxXSML1DkUrzEuqPTDbRCn6uPlHxy05PgBtZiKH10z1OQufZkz//Gpswyuw5noCA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348973;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0WPzVTjRswroAvgIlBfRPaF/tt1zrvi1mPkWfcb+1WI=;
-	b=GIew0uqeEe55Ii+aYLzcWMQlrGiQzDR/I/a4q4Y/BEjjzi4JLNGnzP8IzbhC41pJQI6k
-	 k0WdMgTKAuGU2dakfZqyvilHgHIl28TPtiv++etf9jw+1ENslcVE3WybwGUn3HrE9u6BE
-	 xEt+fY+beSztSr7GIhdjfb7HikRuAbn06k1pax7A++4phLMzxpH0z6/rwfyuUToCmNRFF
-	 dNniEvkJ91IFD38G8rC7I85ZChxnMPsWtnAt2IFV5nnROwfNkWp7wtxVcYdzpmH2Ne57h
-	 N/Kphkm8Ncj/XJ+cDt+jgdyRYBLMf2qEovQUBRGIvLbvcRg/gV4l0gHenO6PcTjjrlw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349029;
+	h=DMARC-Filter:Received:Received:X-Authority-Analysis:DKIM-Signature:
+	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:
+	 References:Content-Language:From:Autocrypt:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-AntiAbuse:X-AntiAbuse:X-AntiAbuse:
+	 X-AntiAbuse:X-AntiAbuse:X-BWhitelist:X-Source-IP:X-Source-L:X-Exim-ID:
+	 X-Source:X-Source-Args:X-Source-Dir:X-Source-Sender:X-Source-Auth:
+	 X-Email-Count:X-Org:X-Source-Cap:X-Local-Domain:X-CMAE-Envelope;
+	bh=qWCXkEpMkfFhZ3c3pd3yaH8eHG9up96WJtIGzJBaTGE=;
+	b=NffDxKeEkP3BlWQeoeNFc7Z5I6sDX40l6c+NrSTzAURk1/6npRexICxwxYnsIG+l3t1d
+	 3q/lkxuo6hSVhJpl42zg9Xp4lexdV4FoP7Vp0jgfdLQvpPMdmi62FOW6q18ECQWc1T6CA
+	 4GuHZ63xbXKMIu2/q1Z7C2Ng5fqL63TEtEyW+7tW8E/saf/At2neSawbLN58kaHraN8kG
+	 t5YFIbEcRVqjAoKOJDgqHrt1Xq5NNZT0tfpwtZhxxm6/oGVoXlDlnMtN7abZJhQpNM7m9
+	 XOMSoK44iNkyRZUx9nvDYIWs8Pj21pDJeUkpY5wSGI1x1zMOHzek/6yE0D4DJjVG7mQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V+51s87b;
-	arc=none smtp.remote-ip=74.125.82.182
-Received: from mail-dy1-f182.google.com (mail-dy1-f182.google.com [74.125.82.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=roeck-us.net;
+	spf=fail smtp.mailfrom=roeck-us.net;
+	dkim=pass header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=RkAZhdFM;
+	arc=none smtp.remote-ip=44.202.169.39
+Received: from omta040.useast.a.cloudfilter.net (omta040.useast.a.cloudfilter.net [44.202.169.39])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3A27606A321
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:36:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3A27606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 82C77606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:37:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 82C77606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=roeck-us.net
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=roeck-us.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=V+51s87b
-Received: by mail-dy1-f182.google.com with SMTP id 5a478bee46e88-33bf40b0c8bso2005088eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:36:12 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797348972; x=1797953772; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=0WPzVTjRswroAvgIlBfRPaF/tt1zrvi1mPkWfcb+1WI=;
-        b=V+51s87bsf2OwO/mDLoAOOYW2HG3YVVFa78xFb4tajhoufIrR0kRFLd1BoYw+DTQRQ
-         Ud9ZuZTjLOe4MJ52GX9ddDK8EQJxawBeeFrCJoyyfDGugabypCiGec3gqva2TLaiSUHe
-         3gPeFuUTcm9oJts2DZpEwIHU36JuM3dsakApMODNeRAv4g5CcAIWmGPSeSJ3GMnDwOmo
-         JH5Bhke4qpntWSoTVGrUA1g4KXmcLuiuzTFrqciLs+hAv0+AB9VXaPTH73qS1xfAfL02
-         rm5qHjtGTP5o1sFNSWfdQ75KwGMb8xAjj+ys8T+pMjOe66EltdyOlD1Qzkovmr8MOmuK
-         1GXQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797348972; x=1797953772;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=0WPzVTjRswroAvgIlBfRPaF/tt1zrvi1mPkWfcb+1WI=;
-        b=ZGG5YE7MnF8xtGZPOoNeQ8B/kfEFh+mhy5VhNanS6g+mMbRY6EhBHDVRqK+Lg+CYyf
-         fY5GMbKjaeMRLsNvJ4b9G2ZFvxQWN5QdhtO0fKAEdwmBZ/YhtoPiYGxd+keB0mnZ7BEy
-         d0aWyW7PTDwMlJoNy8rFotl4FPTEv099VmCJvu5aQAPBh5TSKKLCU5RtdSsiBy5JVM2D
-         /71hd+AmE2rRLX9Bvsp5bfhXy4QPYfHHGWFOprGUan9ndsXzf0yqSRc/2u3JJlCCni5z
-         aRnb/B2M0Ah/bmQiAjFZ9khbopMLYjF+Szn3GQjssHhYf7Feg4Zt7hR6LKMAOQajK33z
-         urxA==
-X-Forwarded-Encrypted: i=1; AL+hErFSxE9KAYcjpcvi14K4VoPYWpjZnezRSXdTvTrwbMRrEIPrciKSx5CHS7SSpmEpZ7jMqphb07fB4Z+1Nrg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG82CCqi+B9JvPf253evLi8LKbmhek/ep5hoFKnKGNH/uNE4so/
-	2pjxAAI2SwtCG40q4nG/Z8sA/ER+m2oCLG06CHq/w8hGF97MpKk6jDYObncsBDx9mWFmDA==
-X-Gm-Gg: AZFdTZc0Jot7JBvSu3b6rmeLBs3WoeE8ZD/9Db9qWCM54mZcAuwqpuxtjxzMpD0SE/Z
-	Xf91FQ4FEshq7pG3tup5Y/z+ChvSp9exYa/boIY4i6Wbif3I6xvBxbjcMV1DIrCE5zIIigXW/9n
-	IAtMuuhQXhoAwJPnQxsDJPwZry5jMrMqRoANhjO4q4zCtm8Qacf3dTsSmvd1nznHip7MbdL/S/c
-	0kSe/Y8Byswh8g9w0P18tzTVXUrFPjYLpp5mxckGvadPe8ZBu2qCojSOkoH5bgW/irGPAlqLMAH
-	0cKkCtjJ1VMa1bk38fGfbYNtcYfSjY156EDNCPh9V053JI9yJCBYRGbUAPRePKkmZBRryws5ysM
-	WgYIMHXhMTAY/0DsLRL77xkH9nIYVz4bAbaGfF+HN2LsKxqB1OHJv2i7HQ97v7CXkxMosS14pXl
-	sTgbGwKz+JOzNPmaK85Q1ESCDgW7dmNgsGiGRiVxKUjAzQyhHL7fz2FuXePQUx4rcJkj4JBa0xJ
-	sK/awUSgFOgm+heX2/1PR49Z7h2EpRK0ExZUDj0D1H4M9lFt4kRe8MiBcHEOwM1tE9P3fT0L91h
-	QIzA9RVFPr0BijPFIyLa4dg3NMasnnoB/fiqVtI+3YIa/aJ+TEs=
-X-Received: by 2002:a05:7300:8cac:b0:389:ef53:aa29 with SMTP id 5a478bee46e88-389fc953028mr12425779eec.22.1797348971541;
-        Tue, 15 Dec 2026 07:36:11 -0800 (PST)
-Received: from localhost.localdomain ([47.251.242.152])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cb30dsm5048823eec.5.2026.12.15.07.36.08
-        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
-        Tue, 15 Dec 2026 07:36:11 -0800 (PST)
-From: Shuai Liu <shuailiu.dev@gmail.com>
-To: Sakari Ailus <sakari.ailus@linux.intel.com>,
-	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	syzbot+df088ca5706662932a26@syzkaller.appspotmail.com,
-	Shuai Liu <shuailiu.dev@gmail.com>
-Subject: [PATCH] media: mc/v4l2-ctrls: serialize request unbind with handler teardown
-Date: Tue, 15 Dec 2026 23:34:40 +0800
-Message-ID: <20261215153440.82301-1-shuailiu.dev@gmail.com>
-X-Mailer: git-send-email 2.54.0
+	dkim=pass (2048-bit key) header.d=roeck-us.net header.i=@roeck-us.net header.a=rsa-sha256 header.s=default header.b=RkAZhdFM
+Received: from eig-obgw-6001b.ext.cloudfilter.net ([10.0.30.143])
+	by cmsmtp with ESMTPS
+	id dMW5xMr3LOOJndUaRx4hdF; Tue, 15 Dec 2026 15:37:07 +0000
+Received: from 162-215-252-36.unifiedlayer.com ([208.91.199.152])
+	by cmsmtp with ESMTPS
+	id dUaQx1EgSqJ31dUaQxTvoe; Tue, 15 Dec 2026 15:37:07 +0000
+X-Authority-Analysis: v=2.4 cv=X5VSKHTe c=1 sm=1 tr=0 ts=6b215ea3
+ a=QNED+QcLUkoL9qulTODnwA==:117 a=2cfIYNtKkjgZNaOwnGXpGw==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M0FbrtG7MMAA:10
+ a=v2_CzakI-DRcYXprdukA:9 a=QEXdDO2ut3YA:10 a=KPbNTLLc3YvdawN95zVk:22
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=roeck-us.net; s=default; h=Content-Transfer-Encoding:Content-Type:
+	In-Reply-To:From:References:Cc:To:Subject:MIME-Version:Date:Message-ID:Sender
+	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Unsubscribe-Post:List-Subscribe:List-Post:List-Owner:
+	List-Archive; bh=qWCXkEpMkfFhZ3c3pd3yaH8eHG9up96WJtIGzJBaTGE=; b=RkAZhdFMjJMC
+	Vg/j6P7HZpDASEUh0q1xf5t2ibhPZkFebvqtZlWdWPKPn9gmM+Nj2QU4u0dMMyYDbUVcFD6FALhAT
+	SACW5N3DHKEOjTmHl/hHPj2YcuOlNRF5fEUyaQGGbw7y0+W4BFbHD+aVXJUPPbtErWfimKW4YCMkN
+	Hc86LMoDwBgojUctPCElQibFgT22WqIo/Rvw40TqrCfGQfKtzxX/hXANAaD2y2zmR3jkgOIyIs1gI
+	zJGLRPxPMvG7ewN/05zhBxDL6O6K2+pkYq2ffLmJY39piYLJr+wIyu0CCkoPPi1uqHbsvD83ANTqY
+	x5dQp5AURMtCKl+gTLoJ/g==;
+Received: from 108-223-40-66.lightspeed.sntcca.sbcglobal.net ([108.223.40.66]:40324)
+	by bh-25.webhostbox.net with esmtpsa  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.100.3)
+	(envelope-from <linux@roeck-us.net>)
+	id 1xdUaP-00000000KYj-0Yu1;
+	Tue, 15 Dec 2026 21:07:05 +0530
+Message-ID: <ae43e4fc-ee40-42fb-b58a-a253fe2c040e@roeck-us.net>
+Date: Tue, 15 Dec 2026 07:37:02 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,331 +75,155 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v5 5/5] watchdog: w83627hf_wdt: Add minute mode counting
+To: Paul Louvel <paul.louvel@bootlin.com>,
+ Wim Van Sebroeck <wim@linux-watchdog.org>
+Cc: Tzung-Bi Shih <tzungbi@kernel.org>, linux-watchdog@vger.kernel.org,
+ linux-kernel@vger.kernel.org, Thomas Petazzoni <thomas.petazzoni@bootlin.com>
+References: <20261020-w83627hf_wdt-improvements-v5-0-90b226684fc7@bootlin.com>
+ <20261020-w83627hf_wdt-improvements-v5-5-90b226684fc7@bootlin.com>
+ <865349b3-77a5-406e-96e6-f8187ae112ad@roeck-us.net>
+ <DNKIOMKAAJIK.1TPD4UJV37E4K@bootlin.com>
+ <67048da5-16e1-4133-a7e2-c07a79f1769f@roeck-us.net>
+ <DNL74TCCRTI1.3FMIACOS51KBT@bootlin.com>
+Content-Language: en-US
+From: Guenter Roeck <linux@roeck-us.net>
+Autocrypt: addr=linux@roeck-us.net; keydata=
+ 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
+ np3900V20aS7eD9K8GTU0TGC1pyz6IVJwIE=
+In-Reply-To: <DNL74TCCRTI1.3FMIACOS51KBT@bootlin.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-AntiAbuse: This header was added to track abuse, please include it with any abuse report
+X-AntiAbuse: Primary Hostname - bh-25.webhostbox.net
+X-AntiAbuse: Original Domain - vger.kernel.org
+X-AntiAbuse: Originator/Caller UID/GID - [47 12] / [47 12]
+X-AntiAbuse: Sender Address Domain - roeck-us.net
+X-BWhitelist: no
+X-Source-IP: 108.223.40.66
+X-Source-L: No
+X-Exim-ID: 1xdUaP-00000000KYj-0Yu1
+X-Source: 
+X-Source-Args: 
+X-Source-Dir: 
+X-Source-Sender: 108-223-40-66.lightspeed.sntcca.sbcglobal.net [108.223.40.66]:40324
+X-Source-Auth: guenter@roeck-us.net
+X-Email-Count: 8
+X-Org: HG=direseller_whb_net_legacy;ORG=directi;
+X-Source-Cap: cm9lY2s7YWN0aXZzdG07YmgtMjUud2ViaG9zdGJveC5uZXQ=
+X-Local-Domain: yes
+X-CMAE-Envelope: MS4xfM1piW2lscGYPLRZIcMe+eK6dmAq3Hh9H21iHF7R0DZJJXl+NjYHL7wWz0XFdguncawiRW4YpaQlAwWjh5y5or8H8h5lZK8tQsGdQ8GsIOpnM91JyG8k
+ SZTecDj3JNyhISHkzQgOZ+7KMqflq9Lt9QenQUFhOCC0m4N4VdyRO5TD2ZnHtb7Cs54flrrG6eWAokeZJG8zaBm8h3DAuyAGZo/7/Yl++gGy2V4rY76p7iq9
 
-When v4l2_ctrl_handler_free_request() runs concurrently with
-media_request_clean() (for example, when a video device file descriptor
-and a media request file descriptor are closed concurrently, triggering
-media_request_release(), or when a handler is freed outside
-req_queue_mutex concurrently with MEDIA_REQUEST_IOC_REINIT):
+On 12/15/26 01:24, Paul Louvel wrote:
+> Hi Guenter,
+> 
+> On Mon Dec 14, 2026 at 7:33 PM CET, Guenter Roeck wrote:
+>> On 12/14/26 06:15, Paul Louvel wrote:
+>>> Hi Guenter,
+>>>
+>>> I am coming back on this series after a while.
+>>>
+>>> On Tue Oct 27, 2026 at 8:35 PM CET, Guenter Roeck wrote:
+>>>> On 10/20/26 01:11, Paul Louvel wrote:
+>>>>> @@ -526,10 +545,27 @@ static int wdt_probe(struct platform_device *pdev)
+>>>>>     	watchdog_set_nowayout(wdd, nowayout);
+>>>>>     	watchdog_stop_on_reboot(wdd);
+>>>>>     
+>>>>> +	wdt_set_timeout(wdd, wdd->timeout);
+>>>>> +
+>>>>>     	ret = w83627hf_init(wdd, chip);
+>>>>>     	if (ret)
+>>>>>     		return dev_err_probe(dev, ret, "failed to initialize watchdog\n");
+>>>>>     
+>>>>> +	if (data->early_timer_val) {
+>>>>> +		if (early_disable) {
+>>>>
+>>>> The purpose of this flag is specifically to disable the watchdog
+>>>> "at module load time or kernel boot time". Moving it into the probe
+>>>> function would delay that and is therefore undesirable.
+>>>
+>>> Does it really matters here ? Because the probe function would be called
+>>> synchronously and immediately after calling platform_device_register_data(), so
+>>> the delay would be minimal.
+>>>
+>>> Still, I agree that the meaning of the flag is still violated because now it is
+>>> taken into account during probe.
+>>>
+>>> So to fix this issue, w83627hf_init() would need to be called in the module init
+>>> function? What bothers me is the wdog->timeout value that is used:
+>>>
+>>>    superio_outb(cr_wdt_timeout, wdog->timeout);
+>>>
+>>> It is validated and optionally modified by the core with
+>>> watchdog_init_timeout(). If it is called from the module init function, there is
+>>> no watchdog device yet.
+>>>
+>> A more radical possible solution: How about retiring the parameter instead ?
+>> Ignore it and issue a warning in the probe function if set, and still set
+>> WDOG_HW_RUNNING if the watchdog is running.
+>>
+>> Ultimately the parameter was needed when WDOG_HW_RUNNING was not supported,
+>> so keeping it just for the sake of it doesn't really make much sense.
+>>
+>> Thanks,
+>> Guenter
+> 
+> Yes, I have thinked about that too, but what refrained me from doing it is that
+> users with CONFIG_WATCHDOG_HANDLE_BOOT_ENABLED disabled and the early_disable
+> flag would loose that early refresh.
+> 
+> Maybe I am overdoing it.
+> 
+I fail to see why it would make sense to have the watchdog enabled by the BIOS
+just to disable it in probe, while at the same time preventing the kernel to
+handle the situation. CONFIG_WATCHDOG_HANDLE_BOOT_ENABLED is set by default,
+so one would have to explicitly disable it and then set early_disable to deal
+with the consequences. Let's just try and see if anyone complains. I am looking
+forward to the explanation why CONFIG_WATCHDOG_HANDLE_BOOT_ENABLED=n together
+with early_disable would be needed.
 
-1. media_request_clean() iterates req->objects with
-   list_for_each_entry_safe() without holding req->lock. If
-   v4l2_ctrl_handler_free_request() concurrently unbinds and frees the
-   next object, media_request_clean() dereferences a poisoned list
-   entry (LIST_POISON1) or freed memory.
-
-2. v4l2_ctrl_handler_free_request() iterates hdl->requests without
-   holding hdl->lock and without pinning the bound media_request. If
-   media_request_clean() clears obj->req under req->lock before
-   v4l2_ctrl_request_unbind() removes the handler from hdl->requests,
-   v4l2_ctrl_handler_free_request() calls media_request_object_unbind()
-   on an object whose req is already NULL, triggering WARN_ON(!req) in
-   media_request_object_unbind() as well as double unbind/put and
-   potential use-after-free of req, obj, or main_hdl.
-
-Fix this by:
-- Taking req->lock once in media_request_clean() to clear obj->req,
-  account incomplete objects, and splice req->objects onto a local list
-  before invoking each object's unbind callback and dropping its
-  binding reference outside the lock.
-- Adding media_request_get_unless_zero() and
-  media_request_object_try_unbind(), which verifies obj->req == req
-  under req->lock and returns whether the caller actually unbound the
-  object and owns dropping the binding reference.
-- Serializing v4l2_ctrl_handler_free_request() with hdl->lock: hold
-  temporary references on obj and req (via
-  media_request_get_unless_zero()) before calling
-  media_request_object_try_unbind(), and if media_request_clean() is
-  already unbinding the object, wait for v4l2_ctrl_request_unbind()
-  (using list_del_init_careful(), smp_mb(), and wake_up_var()) to
-  remove req_hdl from hdl->requests before freeing the main handler.
-
-Reported-by: syzbot+df088ca5706662932a26@syzkaller.appspotmail.com
-Closes: https://syzkaller.appspot.com/bug?extid=df088ca5706662932a26
-Fixes: 10905d70d788 ("media: media-request: implement media requests")
-Fixes: 6fa6f831f095 ("media: v4l2-ctrls: add core request support")
-Signed-off-by: Shuai Liu <shuailiu.dev@gmail.com>
----
- drivers/media/mc/mc-request.c                | 50 ++++++++++++++----
- drivers/media/v4l2-core/v4l2-ctrls-request.c | 54 ++++++++++++++++----
- include/media/media-request.h                | 46 +++++++++++++++++
- 3 files changed, 130 insertions(+), 20 deletions(-)
-
-diff --git a/drivers/media/mc/mc-request.c b/drivers/media/mc/mc-request.c
-index e1387f039..c6f545e7e 100644
---- a/drivers/media/mc/mc-request.c
-+++ b/drivers/media/mc/mc-request.c
-@@ -39,22 +39,36 @@ media_request_state_str(enum media_request_state state)
- static void media_request_clean(struct media_request *req)
- {
- 	struct media_request_object *obj, *obj_safe;
-+	LIST_HEAD(objects);
-+	unsigned long flags;
- 
-+	spin_lock_irqsave(&req->lock, flags);
- 	/* Just a sanity check. No other code path is allowed to change this. */
- 	WARN_ON(req->state != MEDIA_REQUEST_STATE_CLEANING);
- 	WARN_ON(req->updating_count);
- 	WARN_ON(req->access_count);
- 
--	list_for_each_entry_safe(obj, obj_safe, &req->objects, list) {
--		media_request_object_unbind(obj);
--		media_request_object_put(obj);
-+	list_for_each_entry(obj, &req->objects, list) {
-+		WRITE_ONCE(obj->req, NULL);
-+		if (!obj->completed)
-+			req->num_incomplete_objects--;
- 	}
-+	list_splice_init(&req->objects, &objects);
- 
- 	req->updating_count = 0;
- 	req->access_count = 0;
- 	WARN_ON(req->num_incomplete_objects);
- 	req->num_incomplete_objects = 0;
- 	req->manual_completion = false;
-+	spin_unlock_irqrestore(&req->lock, flags);
-+
-+	list_for_each_entry_safe(obj, obj_safe, &objects, list) {
-+		list_del_init(&obj->list);
-+		if (obj->ops->unbind)
-+			obj->ops->unbind(obj);
-+		media_request_object_put(obj);
-+	}
-+
- 	wake_up_interruptible_all(&req->poll_wait);
- }
- 
-@@ -413,7 +427,7 @@ int media_request_object_bind(struct media_request *req,
- 		    req->state != MEDIA_REQUEST_STATE_QUEUED))
- 		goto unlock;
- 
--	obj->req = req;
-+	WRITE_ONCE(obj->req, req);
- 	obj->ops = ops;
- 	obj->priv = priv;
- 	obj->mdev = req->mdev;
-@@ -432,18 +446,20 @@ int media_request_object_bind(struct media_request *req,
- }
- EXPORT_SYMBOL_GPL(media_request_object_bind);
- 
--void media_request_object_unbind(struct media_request_object *obj)
-+bool media_request_object_try_unbind(struct media_request *req,
-+				     struct media_request_object *obj)
- {
--	struct media_request *req = obj->req;
- 	unsigned long flags;
- 	bool completed = false;
- 
--	if (WARN_ON(!req))
--		return;
--
- 	spin_lock_irqsave(&req->lock, flags);
--	list_del(&obj->list);
--	obj->req = NULL;
-+	if (obj->req != req) {
-+		spin_unlock_irqrestore(&req->lock, flags);
-+		return false;
-+	}
-+
-+	list_del_init(&obj->list);
-+	WRITE_ONCE(obj->req, NULL);
- 
- 	if (req->state == MEDIA_REQUEST_STATE_COMPLETE)
- 		goto unlock;
-@@ -474,6 +490,18 @@ void media_request_object_unbind(struct media_request_object *obj)
- 		obj->ops->unbind(obj);
- 	if (completed)
- 		media_request_put(req);
-+	return true;
-+}
-+EXPORT_SYMBOL_GPL(media_request_object_try_unbind);
-+
-+void media_request_object_unbind(struct media_request_object *obj)
-+{
-+	struct media_request *req = READ_ONCE(obj->req);
-+
-+	if (WARN_ON(!req))
-+		return;
-+
-+	WARN_ON(!media_request_object_try_unbind(req, obj));
- }
- EXPORT_SYMBOL_GPL(media_request_object_unbind);
- 
-diff --git a/drivers/media/v4l2-core/v4l2-ctrls-request.c b/drivers/media/v4l2-core/v4l2-ctrls-request.c
-index 5c2fc767c..ec4b1513f 100644
---- a/drivers/media/v4l2-core/v4l2-ctrls-request.c
-+++ b/drivers/media/v4l2-core/v4l2-ctrls-request.c
-@@ -9,6 +9,7 @@
- 
- #include <linux/export.h>
- #include <linux/slab.h>
-+#include <linux/wait_bit.h>
- #include <media/v4l2-ctrls.h>
- #include <media/v4l2-dev.h>
- #include <media/v4l2-ioctl.h>
-@@ -27,27 +28,59 @@ void v4l2_ctrl_handler_init_request(struct v4l2_ctrl_handler *hdl)
- /* Free the request-related fields in a control handler */
- void v4l2_ctrl_handler_free_request(struct v4l2_ctrl_handler *hdl)
- {
--	struct v4l2_ctrl_handler *req, *next_req;
--
- 	/*
--	 * Do nothing if this isn't the main handler or the main
--	 * handler is not used in any request.
-+	 * Do nothing if this isn't the main handler.
- 	 *
- 	 * The main handler can be identified by having a NULL ops pointer in
- 	 * the request object.
- 	 */
--	if (hdl->req_obj.ops || list_empty(&hdl->requests))
-+	if (hdl->req_obj.ops)
- 		return;
- 
- 	/*
- 	 * If the main handler is freed and it is used by handler objects in
- 	 * outstanding requests, then unbind and put those objects before
- 	 * freeing the main handler.
-+	 *
-+	 * Serialize with concurrent media_request_clean() (from request
-+	 * release or MEDIA_REQUEST_IOC_REINIT): while hdl->lock is held and a
-+	 * request handler is still on hdl->requests, its
-+	 * v4l2_ctrl_request_unbind() cannot have completed yet, so neither
-+	 * req_hdl nor its bound media_request can have been freed.
- 	 */
--	list_for_each_entry_safe(req, next_req, &hdl->requests, requests) {
--		media_request_object_unbind(&req->req_obj);
--		media_request_object_put(&req->req_obj);
-+	mutex_lock(hdl->lock);
-+	while (!list_empty(&hdl->requests)) {
-+		struct v4l2_ctrl_handler *req_hdl =
-+			list_first_entry(&hdl->requests,
-+					 struct v4l2_ctrl_handler, requests);
-+		struct media_request_object *obj = &req_hdl->req_obj;
-+		struct media_request *req = READ_ONCE(obj->req);
-+
-+		media_request_object_get(obj);
-+		if (!req || !media_request_get_unless_zero(req)) {
-+			/*
-+			 * The object is already being unbound by
-+			 * media_request_clean(). Wait for its
-+			 * v4l2_ctrl_request_unbind() to remove req_hdl from
-+			 * hdl->requests before freeing hdl.
-+			 */
-+			mutex_unlock(hdl->lock);
-+			wait_var_event(&hdl->requests,
-+				       list_empty_careful(&req_hdl->requests));
-+			media_request_object_put(obj);
-+			mutex_lock(hdl->lock);
-+			continue;
-+		}
-+		mutex_unlock(hdl->lock);
-+
-+		if (media_request_object_try_unbind(req, obj))
-+			media_request_object_put(obj);
-+		media_request_object_put(obj);
-+		media_request_put(req);
-+
-+		mutex_lock(hdl->lock);
- 	}
-+	mutex_unlock(hdl->lock);
- }
- 
- static int v4l2_ctrl_request_clone(struct v4l2_ctrl_handler *hdl,
-@@ -99,11 +132,14 @@ static void v4l2_ctrl_request_unbind(struct media_request_object *obj)
- 	struct v4l2_ctrl_handler *main_hdl = obj->priv;
- 
- 	mutex_lock(main_hdl->lock);
--	list_del_init(&hdl->requests);
- 	if (hdl->request_is_queued) {
- 		list_del_init(&hdl->requests_queued);
- 		hdl->request_is_queued = false;
- 	}
-+	list_del_init_careful(&hdl->requests);
-+	/* Pairs with wait_var_event() in v4l2_ctrl_handler_free_request() */
-+	smp_mb();
-+	wake_up_var(&main_hdl->requests);
- 	mutex_unlock(main_hdl->lock);
- }
- 
-diff --git a/include/media/media-request.h b/include/media/media-request.h
-index 43ed18c11..67ecb8b93 100644
---- a/include/media/media-request.h
-+++ b/include/media/media-request.h
-@@ -183,6 +183,22 @@ static inline void media_request_get(struct media_request *req)
- 	kref_get(&req->kref);
- }
- 
-+/**
-+ * media_request_get_unless_zero - Get a media request unless its refcount is 0
-+ *
-+ * @req: The media request
-+ *
-+ * Get a reference to @req if its refcount is non-zero.
-+ *
-+ * Return: true if a reference was acquired, false if @req is already being
-+ * released.
-+ */
-+static inline bool __must_check
-+media_request_get_unless_zero(struct media_request *req)
-+{
-+	return kref_get_unless_zero(&req->kref);
-+}
-+
- /**
-  * media_request_put - Put the media request
-  *
-@@ -260,6 +276,12 @@ static inline void media_request_get(struct media_request *req)
- {
- }
- 
-+static inline bool __must_check
-+media_request_get_unless_zero(struct media_request *req)
-+{
-+	return false;
-+}
-+
- static inline void media_request_put(struct media_request *req)
- {
- }
-@@ -405,6 +427,23 @@ int media_request_object_bind(struct media_request *req,
-  */
- void media_request_object_unbind(struct media_request_object *obj);
- 
-+/**
-+ * media_request_object_try_unbind - Try to unbind a media request object
-+ *
-+ * @req: The media request the object is expected to be bound to
-+ * @obj: The object
-+ *
-+ * Unbind @obj from @req if it is still bound to @req. The caller must hold a
-+ * reference to both @req and @obj.
-+ *
-+ * Return: true if this call unbound @obj from @req (and the caller is
-+ * therefore responsible for dropping the binding reference on @obj), false if
-+ * @obj was already unbound concurrently.
-+ */
-+bool __must_check
-+media_request_object_try_unbind(struct media_request *req,
-+				struct media_request_object *obj);
-+
- /**
-  * media_request_object_complete - Mark the media request object as complete
-  *
-@@ -471,6 +510,13 @@ static inline void media_request_object_unbind(struct media_request_object *obj)
- {
- }
- 
-+static inline bool __must_check
-+media_request_object_try_unbind(struct media_request *req,
-+				struct media_request_object *obj)
-+{
-+	return false;
-+}
-+
- static inline void media_request_object_complete(struct media_request_object *obj)
- {
- }
--- 
-2.54.0 (Apple Git-157)
+Thanks,
+Guenter
 
