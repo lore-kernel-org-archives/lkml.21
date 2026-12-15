@@ -1,100 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797340874;
-	b=BmdumZGS1xl01nLcYuuxm9dadpvJgIpI2HHwd61WhAumDt7NV50ncdg3jVTPokChcS8i
-	 0DyZaDYvI1lfDBaS7sGuLea3eGb42ST/btDeN70drM/ONI8kkP1mkHRKzePm1zz8KvxeM
-	 Fq5w69nxO1xbGNTNwJbnnIEvMy6qslYAygbOFRCBJKhpB7CWKb9yi1p4D6Fu0Bqs+W9Dz
-	 O5jcMWm6GKA8pSCssXTe4PRR0BABW7EBbN3RXFw21XWsp5mSnjMVjjmY9Y3iX8erIHjmP
-	 b/KMQXG0x0t4lGMdgVZf5yB3SyphJREzU3xSbkx4MuB1LShY0qlOxo1qN1ZOUtomNZw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797340874;
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797340944;
+	b=OAFBwvtbxa/k7Ks8l7+8/ehZpeoYJQ0tk5ERJGugeMJbXtnidqGbL2xA3Flm48pIev7/
+	 fDP2ifzCDbrapYXJ3pOCbXhBZ/rdYnEOlf51aHd3t04KUwPFxpw8WpzSnpDRB46ISEfpy
+	 dY7ff60zxEYS91bOpUMCkIOdrY3kCPD4u36wbdvzahw89zZnd9ancUL9++CrMajJsLzQC
+	 XAS7m59cUWIvDQeI8ndZkfus/We59jyK8UcY5LZmLsTveXrIAkfj7Yg4uBhDEAnKK4KUi
+	 A29/SRMeK4yJnPi5iPMbHDnrT9TxnteBIfsH49sboKQABj2APoqBAVzt3m1r/eAdJZw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797340944;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type;
-	bh=UcelHYti4vEtVDIxbqmlMFFQTAuNd+Jut/BlocYEQb4=;
-	b=Z2l2nDlJlI+ilc4xa/wDxWTh3G+DsTSqCbY50vQHPQCr90HwL0o0WQzr+nWa90Zn1mRF
-	 ZdawX59+4KUm45b+dUQdv1Up2uqAMvfpYA74mw2CwZQfYsLE7Mj4jmdvZKwc/B7KEwH5V
-	 fqX9l4Ub56ganYtmgpysEZ8ciXiC+bzoAKJzgL0cQgdr+69jKsRjCpVdlb37lTNS1Riuf
-	 id59M5auWlJpk5ONGrcHk/1gCxynVYpFhDzMY7ZgdGED4U255erzU0TdITghupC+T6Vmh
-	 EZzHNPGjCcr/aCY9dJgRfb0mDgdeBOQ3iDyr5DcdSGtomClyq6Mx2JPAgukNAi1LhJA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linaro.org;
-	spf=pass smtp.mailfrom=linaro.org;
-	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=d8aMAC6+;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:In-Reply-To:
+	 Mime-Version:References:Message-ID:Date:Subject:From:To:Cc:
+	 Content-Type;
+	bh=DzXWrjSHL+jnN6pL1O+3AgSXg8f3Af1rP0fM2TuPUgI=;
+	b=t7+dihT3ckSISvyII4EaMtpvduq0K9KvGHO8DgaVgTtybtLkjiwjwJbfiDVwbGE+4gCV
+	 b4AoAofGl1Zgz3z0NdXEIUUtfdRYQNRrTe3KPg0pS5tS1G/KzWmDvz1MxTDnGxGVqN7yO
+	 MH/MXwcxvSaqYJk+g+ECIDDHJMvduobJXpUD7YYkqleWK1qmfjxoMjtd+7EPuIbEUigq5
+	 VVkibzp/yw9wUCQY76yKl46hPkL75oz+cQd+9xJBtNbEhimFJXXbdCCmWPBlbljB0OWlE
+	 DpcwhUgvLQIu9gJ8w8MYYfpwzlrhe1FZwNuBF3Gr4ybhO2odxLDGY7rhAOQCXRJx8Ow==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PxRRgZ2s;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF526606A327
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:21:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF526606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 00F07606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:22:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 00F07606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--ericchancf.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=d8aMAC6+
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6c413d329b5so929205a12.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:21:13 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797340872; cv=none;
-        d=google.com; s=arc-20260327;
-        b=ru1JEmtA2/Aq8YqETUtNk4pZPbVcEpcRuFb+Sn17wqwXhcnBie41+8zFSkfNx/ynN/
-         qf63S6ee6XNrcDGHrYCXeWVwYDuimCyx4IUl82udqnezwRqWMB0V3WUSA17G27xkH+Y/
-         ceCaUuYV3sbW16+1WzjIRW5rhDH8QylS/v5rjCAEHG4XtvFhsWyJpRGS6EfOuYlJ+zpX
-         ebvU0F6Anbc7s694y/52Tl7/hiGg2S5BvciJqh6PlzL+9OTlcAnQrMjobZsXtkngn5oG
-         AcKEjO+lMbNkhSrhcsYDgNjEo8yAF7wJ6XJ6fVDSGEAXuN2dy5P3tmD7yjEVNZXnHffe
-         RFvQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=cc:to:subject:message-id:date:from:in-reply-to:references
-         :mime-version:dkim-signature;
-        bh=UcelHYti4vEtVDIxbqmlMFFQTAuNd+Jut/BlocYEQb4=;
-        fh=NZLEH0fHnP2nxr7ilHXpCCEYwBwdedtLR5dQ5WssvPA=;
-        b=ODmhi49eW3fHnOyLoH8GnMYlMKyFykdWVaycyYbxlqqDpvnB7jQqv1QIzf/SLMTI8Y
-         nYtSBkgyQm7SDwkz1lLuuLQNyybxP0lEdMnYWvDY29dtkzD3uTK6QmADaOGEXqWhCkf6
-         V+cYNnbRjxpp/to8J7AOZjzgPpCHofq2Q2CtOBchsiq59B0HOB90nVMTJ+U5LE9uAtsa
-         z3aMnafsXkNIQD3bGYhUClra1Nj/pT5WSZdiDH1x5V+dnitDyxSMWgiP5uwdaTFeorp3
-         wZmjQiabU1+ZY+FRkGrzzPWeu2nLgRIpU5ATX6atcCyx8FQdf38ri57U2H5K3/H0gGOF
-         j8OQ==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=PxRRgZ2s
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f0e3ffabe0so10872165ad.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 05:22:23 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linaro.org; s=google; t=1797340872; x=1797945672; darn=vger.kernel.org;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=UcelHYti4vEtVDIxbqmlMFFQTAuNd+Jut/BlocYEQb4=;
-        b=d8aMAC6+L6CZ2ndtzVo8LrC5EMv2DstJYHUO2JuA0ekluGYyCVhWu+dGS6eZFlinwp
-         R7ayGsR5z3QZ3wwsYhMb6mSOnoa6f3hnjnFckLUULW5OrYcXrjwAYlmIBGb16UH/3BVh
-         tQiXjRdwlPlA8lTm+RHNlYhXY01mdL1/L2xIoFMKQ2GCAMjnSKqZC5hPvcBo5Z+5bmBl
-         n0tvBHVETZZKCz4CodVtXcTDEmAenrqwt/sX6+VH/ARHMhWABR73A+w+50G8xIv2QMKj
-         Ip0ZWs2LIDs6edo4QtaZrL02FgFhoZIGsUp5UMR/b8j9gWtjI09TBcTt3a/s7lsm7zwP
-         oQOA==
+        d=google.com; s=20260707; t=1797340943; x=1797945743; darn=vger.kernel.org;
+        h=content-type:cc:to:from:subject:date:message-id:references
+         :mime-version:in-reply-to:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=DzXWrjSHL+jnN6pL1O+3AgSXg8f3Af1rP0fM2TuPUgI=;
+        b=PxRRgZ2snjdDyD2Bp3oLksLvq5zQHX3ocnbNUdx4ALVwR//9ZRFZI3tfSlZvXB88PB
+         jZA19fEcbmfn2aAKja45NQZ8znjnipLd8M9FG2kI77axFckNwhv/iJBWGvjsLR3LpkwB
+         ylQhGqB+zV1al0RQsWlWORcHOns2MO2w9ZsCgfAMK/0hrzp8WUEf0PlIH/HA7vWaHFlr
+         +PYbVOY+W5HQcbsFv4Gdot19ZFDdN1gfMk0II3hmHf0/Y9czF+m7tayFl1MHMGOUjB89
+         lqGLkE5p1Byn0i4W11hqzW4AiOPhWuQhgnteY8SdWbEixiiC7jjGRYHzO4vuayitzVX7
+         l9UA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797340872; x=1797945672;
-        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
-         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=UcelHYti4vEtVDIxbqmlMFFQTAuNd+Jut/BlocYEQb4=;
-        b=h/maVuQfsjjaZ9qVsKDlqmSNSa0LrBoXSw/4zGDadZo/qUVweGLtoyWfrlViKUNPTr
-         gpKsR1niZ7hsR0mrDxKTCiK56q5AUE+uAgUovWyEswG2AzP3uXYGX5FI3vWOR7gZ/9tF
-         BDepoRjGpBED7y72U6hiBzj0iAoX64gjxmll4dyiLO0pkCDnkv6GltGG41YgBAz7SyV0
-         SJHpoboJLgisY25sfWTocVXZ6UG7cI90uMMZeQmAoZU8C5sGN4YIhdvNbtgDcEoDsiln
-         0pP5jCqhUca7cLYRObtnlCAGnX2StR8sSdbGuyCInTgMygkC7oQV9mFkRTUTGMBOexCf
-         HuOw==
-X-Forwarded-Encrypted: i=1; AL+hErGXAUy0fJCxmu13pAmHZdSdzYX453JNk2WLM1F2L5pwYUPbSxuuQ+GFZyZhl6+olf4nQeGqxwiobMwrNnw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuVZOQKBY1Eac8GkmZCsGTQJwLlIPWXopFzquWFBqJnFkEebSj
-	+OCO3Esg9QdpKTv26PJTRiHwNZsWVLE1Pyq3eb8ZpG8MJcg4sq/yFO2tRoyNzE0py+0Jj/AAcPM
-	7QyXI3yQ3sXCqyC0a/KdRIQ+HS1lmrw07rVWSn4BK0A==
-X-Gm-Gg: AZFdTZfmCW1kxBJttzZuYu/IVJrp7b928tDTV7f9//V92XODzmrxiqpqwXVOqD9qUdy
-	T7GX35Z1K/1tYfOhbbsH1jkuNSKSK6GfPcPbk9ndy7E3nQiaQup7Dk8qbf9IC7RUTpt1uMIJ0oN
-	0o5W8DZkiBhY2JgWuIWSnfaxYEJ+NkA1/5ZMN1dBgYyr3xI9JBUbIOrDJEkYp2y5y9SRVd9GYr7
-	7Z9GZ4o3qR+9Ls4Qe3G5IDzm74T5sIAiqL6oYz/st91mZv+vbUxaN57qK8dGQ15+Pxfj/cUArQI
-	9RRPZpEfNqh5cQDIUc/cMcNogOB8wJ3XlwoVYfrkF0YXCYVPcwQRcHivxAy04ERE+n3xeXkTKdY
-	hukx10fjEzDKGvCrnUbSr/e9rke6LJHbTnoTgu6f8zm2zH04ZrDxH7qviSUqfgiBADw4RZG9cfI
-	zi8InDwkdNhPktCw==
-X-Received: by 2002:a05:6402:c4d1:20b0:6bd:2ed4:d0fd with SMTP id
- 4fb4d7f45d1cf-6c7fa4b8d76mr1051832a12.26.1797340872190; Tue, 15 Dec 2026
- 05:21:12 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797340943; x=1797945743;
+        h=content-type:cc:to:from:subject:date:message-id:references
+         :mime-version:in-reply-to:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=DzXWrjSHL+jnN6pL1O+3AgSXg8f3Af1rP0fM2TuPUgI=;
+        b=EH6a32g7VPqWRwzpYxRtKQx0aQpQu/RsLgxIIS1EXHCJ6SXNwPOvTg41tXehaiFHUJ
+         VQmqQ7RLjY0qdqCrDkC3D5CeJW/yjtv0/CdTOBXGuDlUnXQNJKFpXVLHQGzXxSwUP63h
+         dQio4YYDUE0yWLyS4c6HZBYkUQT3BwiY+s7hV+F9r2Wbv5LH81euhbfatmjF1QIhlZ78
+         IRi/JIa576M25IgOt9OH7r7l57FtEEqWnmBCDpWjUwoze11cf/06FtnR937BdRQICjbF
+         90+DNY4PGpb+V2MySQ/amFrx9lKE8RtfVQlPY2kZnxpDI/295qky5qlEMiMU6SXFjZBI
+         S8Ng==
+X-Forwarded-Encrypted: i=1; AL+hErHJL5Awj9XKx0eZBIGuidoVauFBAQxVBdZGdi10viPGlWqG8CJVTwI6UjgvkrK6tmtnmXvn5esfKe1g8Qg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEmoZXSZJoH3IGh9pAsEl+2GLrrpqfDAsma6YQZn0UxPLNRAQP0
+	gS6oka4EMHZFxTEi/9MP6RzQwZ4LurN7HLQbkcNmEbHhIblbx7vMjnbjQ/gB3hr5fsBPymEHFgw
+	Rdt5uGZvJKV0MfNJHTwR2pQ==
+X-Received: from plnx12.prod.google.com ([2002:a17:902:820c:b0:2e9:5b68:4b7d])
+ (user=ericchancf job=prod-delivery.src-stubby-dispatcher) by
+ 2002:a17:903:3c6e:b0:2e9:5772:9ab2 with SMTP id d9443c01a7336-2f5049ff0d7mr21749785ad.41.1797340943149;
+ Tue, 15 Dec 2026 05:22:23 -0800 (PST)
+In-Reply-To: <9b870969-d68f-4be5-8cf0-0e2ca12a5413@linaro.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,36 +77,43 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-15-vincent.guittot@linaro.org> <20261215112830.GH1925483@noisy.programming.kicks-ass.net>
-In-Reply-To: <20261215112830.GH1925483@noisy.programming.kicks-ass.net>
-From: Vincent Guittot <vincent.guittot@linaro.org>
-Date: Tue, 15 Dec 2026 14:20:59 +0100
-X-Gm-Features: Aa3M54p2VHsKMtyu_Q9jgZwXfnq0GqFn2wVtxUJ3eYq7OkwyL-EU9MRZZ0e6JNU
-Message-ID: <CAKfTPtDC36_di-dOsiK20KcRJG4cp=oCXkZVx+fWq9+Z1byFJg@mail.gmail.com>
-Subject: Re: [PATCH 14/20 v4] sched/core: Add rq flag to tick parameters
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com, 
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, 
-	kprateek.nayak@amd.com, linux-kernel@vger.kernel.org, lukasz.luba@arm.com, 
-	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org, 
-	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, 
-	sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, 
-	pierre.gondois@arm.com, sshegde@linux.ibm.com, kayracizmeci@gmail.com, 
-	tim.c.chen@linux.intel.com, elif.topuz@arm.com, qiliang.yuan@linux.dev
+Mime-Version: 1.0
+References: <20261211191316.1122535-1-ericchancf@google.com>
+ <20261211191316.1122535-3-ericchancf@google.com> <9b870969-d68f-4be5-8cf0-0e2ca12a5413@linaro.org>
+Message-ID: <18f17010a3ed2b9a.3137322e31362e3134372e313234.2e0add.0000sendgmr@google.com>
+Date: Tue, 15 Dec 2026 13:22:23 +0000
+Subject: Re: [PATCH 2/2] coresight: tmc: Add support for Embedded Trace
+ Streamer (ETS)
+From: Eric Chan <ericchancf@google.com>
+To: James Clark <james.clark@linaro.org>
+Cc: Mike Leach <mike.leach@arm.com>, Leo Yan <leo.yan@arm.com>, 
+	Suzuki K Poulose <suzuki.poulose@arm.com>, 
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>, Rob Herring <robh@kernel.org>, 
+	Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, coresight@lists.linaro.org, 
+	linux-arm-kernel@lists.infradead.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-On Tue, 15 Dec 2026 at 12:28, Peter Zijlstra <peterz@infradead.org> wrote:
->
-> On Fri, Dec 11, 2026 at 03:11:12PM +0100, Vincent Guittot wrote:
-> > In order to force migration in tick, we need to unlock the rq
-> >
->
-> This is a bit sparse :-) Why do we want to go do this?
+On Tue, Dec 15, 2026 at 11:06:36AM +0000, James Clark wrote:
+> Can we extract out a function for this into tmc-core? There are 3 copies 
+> now of the same thing at the end of every device's enable function.
+...
+> Minor nit, but you can use the new guard() thing and avoid the goto and 
+> unlock.
+...
+> Ditto. The rest LGTM though.
 
-When a task is alone on a CPU and misplaced, like a misfit task, it
-will never get a chance to be pushed during the scheduler callback.
-Instead of waiting for a periodic load balance, we push the task
-immediately. The other advantage for EAS case is that you don't set
-overutlized that disable the EAS mode
+Hi James,
+
+Thanks for the review! I've addressed your feedback in v2:
+- Extracted the common sink enable sequence (TMC_FFCR, TMC_TRG,
+  tmc_enable_hw()) for ETB/ETR/ETS into tmc_enable_hw_sink() in
+  coresight-tmc-core.c (left ETF link mode as-is since it uses a
+  different FFCR and TMC_BUFWM).
+- Converted tmc_enable_ets_sink_sysfs() and tmc_disable_ets_sink() to
+  use guard()/scoped_guard(raw_spinlock_irqsave). Happy to follow up
+  with a separate patch to convert the other TMC files as well if
+  you'd like.
+
+Thanks,
+Eric
