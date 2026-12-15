@@ -1,96 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797300581;
-	b=LUGa/I+G/R4gTUnaBCSpSMmQhsEWi6WSR1qU8XgetddzJhai5rEwXFy2FCt+iKfwxo6C
-	 ZhgumFC8okhZSnPFzZpwjeN79/gQRcxOhend9BSpyfinvCTGz43rrqbrEOcY3He7btP7w
-	 vshoYSQVgdwv6CapYu6MBY9cGxotZ+5MApMvTDFjzNXspzrxzZBglFxMwrUYD/PyUYZ5K
-	 CZ+azPJ++0KhyXZs2zvaipPPzPV0hN0m02jp1eG8RywbOJuAVMOFaSSMeE5lJDCzdgjUf
-	 0QUtVfT75YYmfNDOlSt+mfk8h2+A2GWWt834B8wawovd4LASitk2cK0LuWbBvBZEf+w==
+	t=1797300622;
+	b=0UVWnmnsbr19FlAV6foorhsPVizouqm4ZJ1Z/FTWQyrwEM5EqRaIafPuNTtK6Tf3Fq7v
+	 qs9P9I0sZA6vfvpy2dXJ0px62+BeK49bjkqKG933Ssjn7JDvVh6m5fWgVT0yg5EV2zCMu
+	 ArHwqZ173n6kDI1jlmXTekwFUMYc1uRS81UFrepgYNfleL8vYz2m60We6lSBYHm5x+9IH
+	 9VBENQ8RbVbLPWZYlNGmsLIoyDM7+j3Ox1fXWRM2Xo5E+IzDRmh0BADrJw8MUxl+IbLsh
+	 ddzhQ3nMQOkWKnISgBrt29m17aXS7Jy5sQtPXNQVGiTei7+BOozUBSGk3Ffo2DFZgkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797300581;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=aiTRr6rVv3oOyhJqMSj+EAVDYJliSAn0rTB+k3ghdQI=;
-	b=NhLz0pzZz7loZGkPYaRwgZyK19XrPSCU8P+UcK+7jLsaJCX+iGUIWgoTgkLe95BvNT2C
-	 yUaZLs0UGeUr9KbFE9Z+g00+ccmbpnsU7lK/hSDufmQn0TrwGo3R/dw0ECG/sQMivaTt0
-	 ywBfX/f4L68FJOyI8SfMFyXUOZnyiXYly47lEFcH0dCjdb/tDeoYIrV0YgP9c63PA8Rd1
-	 a4WnqFQMuUfxIgdVs6hWykO0Z9/AxDk7QvflaNajYBsEQqvkZG2AElMChGoxlb+jb7pR8
-	 GNU8U5xbon4FtX3wip+kW+QUKq1UNRmXiUaWka52W+Poutaj2IlLwmv9ZjuAz3dX2WQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797300622;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=hE7tTbFSlQ98r2jI5050TEI/OXMC8WLLz3cMBM6Y3o4=;
+	b=ZVulDKaiIxjq7Is1LVQ/fS+pzVnP5hqjM66lDisfAdl3gAOFPorTsNbIEdjVVAEV7jVk
+	 SiTN7Bifaz/IPy2oiGc+RE6HatuJpneBk484APeit18+y2Y/kyCwpnIN/32IDk5HZnVMM
+	 efUW4NblhZeWI7+2vyB57t9aJAF3WU9gKo83r76GvZaYcSeFZ/EnGIzJm4j8RYfhGsjsb
+	 jVWGMtHTwdRiDIqfWMH3Ah/+xVczR54Cy6kqX4So1ONNSKl1m72y/z2VP76yzVCTguAcQ
+	 Kq3tqD2hfXIMRKFSo1M8TiII4hW7k87DxuXNNE57yiiWqefvmDZuz0PWEHRg2mXhLDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sZ3EWF3P;
-	arc=none smtp.remote-ip=209.85.215.180
-Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KRrT03/v";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 29460606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:09:41 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 29460606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 08D5C606A31D;
+	Tue, 15 Dec 2026 02:10:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=sZ3EWF3P
-Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce3c73bb1c3so5094a12.2
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 18:09:41 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797300580; x=1797905380; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=aiTRr6rVv3oOyhJqMSj+EAVDYJliSAn0rTB+k3ghdQI=;
-        b=sZ3EWF3P1sw6NGhO1sGH1xCCt88IdojeNcF4qzH4ivg6Ftt+H/b/jcpQspsj57cECu
-         J4Y2xsyvvDfJqHX6bTEWL15iWUdjAz0ZM0Z4FnzPYlfdv+/Q+mwg+GSkyvpDftaGTKyl
-         Ac7VOqlHzNNmzqIOchfuWYUoqH+KwgPr61+sDvVu8HbUWRUgvndEEXwOw+KHjc2z6K7/
-         /OWs8uKdgTnToYcj/lPjmDuk0Fe3VvkYqDV+lQgwCYJg+wU3/J+I54K0CKOaPFN4H/Fh
-         IfAokm0cAa8Ro6zJO6wuHEkAjhDLf0XbO8jF70KgSXhMfuKQW91eItpyUoLY3pgrZzFJ
-         aDJg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797300580; x=1797905380;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=aiTRr6rVv3oOyhJqMSj+EAVDYJliSAn0rTB+k3ghdQI=;
-        b=K1/7gqOH7lNrGAKM7EuevezyTzNjSuZK5oAIa9QBrodHUbglXzLSPjBiBCByV9zAaW
-         NyB/5qn1oV44sfMtRSBRFxIE4jfOIzeF+TFCn6B2RfveUAT4G+sTfvvoRU9ag2qfGP8G
-         IbkrQ302sQQ46q7AObunukFHPKb6OnBf/6FM1ntlY0CsLjlZbRZz23lF6WN1YboRro+r
-         79lcH4y4NoKa6bwgLNsW84kX0Le7GxoWwx/chYc4ivgfYFcX54anugpunIVBsF1IcBTL
-         AD/JOcOCIjqyB8Zcp7nyMD0XZOYFZ9iqrJLpRP68K59WRR1Bj5e9GjcjCKSE4wuQell2
-         TxZw==
-X-Forwarded-Encrypted: i=1; AL+hErG6jdy6Xdx4u/YO46M3EVqcGRS05Dp9VdogEyWJlKjngxk4KNN7z2c+rk7rY3dPLMAJ34rOIpgZPXyJnA0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGUJIxcXvVzet+y80UDv/Mm/mV1ge5plYJUkeyeEd9Tsf18EvD6
-	efXqVO9CMba73Upjytau7XFc02KhZ6NvLQXrhopYMuUp1PmT8MUBu2qn
-X-Gm-Gg: AZFdTZdSz+48wMCxDOjZJV1uGuqOvjU8rWV2+DCmRBPggsl0mUPk2ORtvoiXIFy3EdF
-	W+uSllajjcqLmLP+vtgDrY6NBewRPUhr3X3IlGqVV779LyO/C7+BUZklgLDuMY3JFODpjtEVBDA
-	Kd/wHh90JJdA4y/W3q/AqwFMTcSqoEypWQ9nmd2DxPEsGMpPelflxAW/pohbZLUJY7zZnt/Ngyh
-	Zxweq1AfGEIixfTBgj/dyhN+um9HLW8QxSA1uOWgAEsbZ4l5+IWRztwyrYjtILFZ+9Io4/c5+sq
-	guFWe0VJAQy/K+Ff2Mywl/vxI2Ouma4L3Ztgi/rLt39CURHq1Ekmz6LRjUMd18F0vtYBlxafov0
-	98yFBYVIrjNvrd+8Utd0rassj27qIk14QhIBfkAykOoyqt+r3ie/n58ioqRnZgd/45kHFRH0+Ay
-	Bjhz/R3WYWIyOYUaUA/EQVPX2MUSP2WiV2/hw72pyb7U3VPBmhcKd9tAhrWZ/UCZ4kT06B4Roc8
-	GRwskz1I3Iath372aqsfkR4nI3uPwwxcHW3LY+rs+DLILhWytTD/nQp+YAnEuJyOvdSAkyIxc0s
-	DC4elqhmi14uSKWaMzod1E9YvE4x
-X-Received: by 2002:a05:6a00:7692:b0:8e6:5947:6df5 with SMTP id d2e1a72fcca58-8ef4dbb461emr770121b3a.2.1797300580377;
-        Mon, 14 Dec 2026 18:09:40 -0800 (PST)
-Received: from elitemini ([2400:4050:d860:9700:75bf:9e2e:8ac9:3001])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7970363csm206882b3a.10.2026.12.14.18.09.38
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Mon, 14 Dec 2026 18:09:39 -0800 (PST)
-Date: Tue, 15 Dec 2026 11:09:35 +0900
-From: Masaharu Noguchi <nogunix@gmail.com>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Johannes Weiner <hannes@cmpxchg.org>, Nhat Pham <nphamcs@gmail.com>, 
-	Chengming Zhou <chengming.zhou@linux.dev>, Andrew Morton <akpm@linux-foundation.org>, 
-	Jianyue Wu <wujianyue000@gmail.com>, linux-mm@kvack.org, linux-kernel@vger.kernel.org, 
-	syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com, Kairui Song <ryncsn@gmail.com>, 
-	Shakeel Butt <shakeel.butt@linux.dev>
-Subject: Re: [PATCH v3] mm/zswap: make zswap_pools xarray lock IRQ-safe
-Message-ID: <ayCfpdLcUZ6T8eId@elitemini>
-References: <20261213-zswap-pools-xa-irq-v3-1-ae34b0074e4f@gmail.com>
- <CAO9r8zPop5S72P5oz1dtBB91bHadxcnY8Un2Dfq02pqkEg1GHQ@mail.gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KRrT03/v
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8D7E31F00936;
+	Tue, 15 Dec 2026 02:10:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797300621;
+	bh=hE7tTbFSlQ98r2jI5050TEI/OXMC8WLLz3cMBM6Y3o4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=KRrT03/v7JL7ZAjvuOAdYXMUWUwiGrxGJFt7d/OP4cehtXQrr/ccai33Hhubc1CF7
+	 2OyqhYY25QZHeGbLOGJxwMERc2TE7ElRerAKUUfN2f/+CpZaNvn2r3QZTPeTuIH50e
+	 U97ZOQrcNdwcXLqfQCDVXJFk0OMiH3S6L42ohLJ9DYadTA49UIUoguFC3GnSOXBq9X
+	 Y8zevpXwAna07nc07HnMcIVi+pfcFCX3K99wr6iNsR0W/qGZaoB/tn8BbCl3gc8Fti
+	 DyiIQ4X2nQklJz4qJKZumon/Yq14wx8Yai507WhTatCwXZLpRehbK7/fAjrX7E0oy1
+	 TBxfu+xXRLQSQ==
+Date: Mon, 14 Dec 2026 18:10:20 -0800
+From: Drew Fustini <fustini@kernel.org>
+To: sashiko-reviews@lists.linux.dev
+Cc: linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v14 5/5] riscv_cbqri: Add CBQRI capacity allocation
+ platform driver
+Message-ID: <ayChjN8glrlwHnOi@thelio>
+References: <20261211-dfustini-atl-sc-cbqri-dt-v14-0-bd3fd85c9eff@kernel.org>
+ <20261211-dfustini-atl-sc-cbqri-dt-v14-5-bd3fd85c9eff@kernel.org>
+ <sashiko-outbox-264936@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,29 +60,80 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <CAO9r8zPop5S72P5oz1dtBB91bHadxcnY8Un2Dfq02pqkEg1GHQ@mail.gmail.com>
+In-Reply-To: <sashiko-outbox-264936@kernel.org>
 
-On Mon, Dec 14, 2026 at 07:51:45AM -0800, Yosry Ahmed wrote:
-> Please do not send too many versions in close succession, especially
-> to just enable the changelog. It's fine to note that the changelog
-> needs to be updated in the next version but not send it right away.
-
-Got it, sorry for the rapid resends. I'll avoid resending for minor
-changelog/trailer fixes and just note them on the thread instead.
-
-> Yeah I think it's possible for this scenario to happen, although it's
-> not very common to have multiple pools at runtime which is the only
-> way this can happen AFAICT. We can fix it as suggested in this patch
-> by disabling IRQs when accessing the zswap pools xarray, but I worry
-> about having IRQs disabled when zswap_invalidate() is called. That's a
-> lot of work to do with IRQs off and I am not sure if it's actually
-> required.
+On Sat, Dec 12, 2026 at 03:28:17AM +0000, sashiko-bot@kernel.org wrote:
+> Thank you for your contribution! Sashiko AI review found 2 potential
+> issues to consider:
+> - [Medium] riscv_cbqri: cbqri_capacity_of_cache() skips offline clusters
+>   at boot
+> - [Medium] riscv_cbqri: devm_ioremap_resource() violates permanent
+>   mapping lifetime
+[..]
+> > +	if (!found)
+> > +		return dev_err_probe(dev, -ENODEV,
+> > +				     "no online hart reports an L%u cache with a cache id for this node\n",
+> > +				     *cache_level);
+> > +
+> > +	return 0;
+> > +}
 > 
-> (Adding Kairui and Shakeel)
+> [Severity: Medium]
+> Can cbqri_capacity_of_cache() miss capacity controllers for clusters whose
+> harts are offline at boot?
 > 
-> Does __remove_mapping() actually need to use
-> swap_cluster_get_and_lock_irq() to begin with? Or is it just
-> __memcg1_swapout() for the swapcache folios?
+> When booting with maxcpus=1 on a multi-cluster or per-hart L2 system,
+> offline harts have no populated cacheinfo during device_initcall, so
+> cbqri_capacity_probe() fails permanently with -ENODEV for their caches.
+> 
+> cbqri_resctrl_pick_caches() snapshots cbqri_controllers once at
+> late_initcall.  When those harts are later brought online via CPU
+> hotplug, cbqri_attach_cpu_to_all_ctrls() finds no controller for their
+> cache ID and leaves them permanently outside resctrl control.
+> 
+> Since cache_of_set_id() in drivers/base/cacheinfo.c derives DT cache IDs
+> purely from static DT CPU and cache nodes, sharing an OF cache-ID lookup
+> helper would allow cbqri_capacity_of_cache() to resolve cache_id
+> regardless of which harts are online at probe time.
 
-I'll wait for Kairui and Shakeel's input on __remove_mapping().
-Thanks for the review.
+This is a known limit of the initial support.
+
+> > +static struct platform_driver cbqri_capacity_driver = {
+> > +	.probe	= cbqri_capacity_probe,
+> > +	.driver = {
+> > +		.name		= "cbqri-capacity",
+> > +		.of_match_table	= cbqri_capacity_of_match,
+> > +		.probe_type	= PROBE_FORCE_SYNCHRONOUS,
+> > +		/*
+> > +		 * The controller is registered permanently into the
+> > +		 * CBQRI core for the life of the system. Block unbind
+> > +		 * so userspace cannot leave a dangling controller.
+> > +		 */
+> > +		.suppress_bind_attrs = true,
+> > +	},
+> > +};
+> 
+> [Severity: Medium]
+> Does devm_ioremap_resource() leave a dangling ctrl->base pointer if this
+> platform device is ever unbound or removed?
+> 
+> riscv_cbqri_register_cc() keeps info.base permanently with no
+> unregistration path, and include/linux/riscv_cbqri.h requires the caller
+> to keep base mapped for the life of the system.
+> 
+> Setting suppress_bind_attrs only hides sysfs bind/unbind on this driver.
+> Unbinding a managed fw_devlink supplier (such as an interrupt controller
+> or clock on a vendor cache node) still triggers
+> device_links_unbind_consumers() -> devres_release_all(), unmapping base.
+> 
+> Because ctrl->base remains live in cbqri_controllers, any subsequent
+> resctrl MMIO access, such as reading /sys/fs/resctrl/schemata, will fault
+> on the unmapped pointer.
+> 
+> Using non-devm request_mem_region() and ioremap() and releasing them only
+> on probe error paths before riscv_cbqri_register_cc() succeeds would
+> satisfy the permanent lifetime contract.
+
+Not a problem. The driver is built-in and sets suppress_bind_attrs.
+
+Drew
