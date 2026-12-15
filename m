@@ -1,80 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797353724;
-	b=2IfgbNSphLRM4qNe2ns3Tw++xq5e2paifYzgWUd2P09VqUaQc7dR5tVJqGdzRBBeqAVd
-	 3MK7Cn/Q5RVHYh8pLtI5ZSW83pDNvglcqQCL6SJs0rWkNyAsXyvJ62R1t3rN+E5ssXZ8V
-	 Jf+VGaN9x8SssFdDaJb+MvkNtZs2srqleHVr/m/dfJvaoB+3+lC8JJrrGz60LdwMA/bTk
-	 UnYQzCyN1F2rzRcX640nefmREvsLyhdKE2MqvVGGjpbOHnEANCiemgKrSOWzRfXp3j8fy
-	 6CygwCrJ/GAdpnBkqSSNwOP7HF4tch57NLytaN9GPVvGMIH+Q0rCATsYFnT+dlJ/ynA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353724;
-	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=pxHUsQZ7EculBz1iUJFXDASi/1tpdCUWQehI0mqpCCM=;
-	b=wQpgkJf6F4SI0vF5We9x6vGzcJa9zoVLRPrk417PG19eGfJxUTQPmbytiaNIaduoMwAr
-	 GYCVtWLo9soJ0R4uIYjEwI6R5ddlXTgaeFaLsrhiZJRIXaQKsJsjfIVdKJZNccp7kmzOB
-	 QR7MWuzYaAcwAs3h5gc3SK9vH4jYFDatfo0xg+NLBgPNlPhcduzAEcqICCiAxQ82BYp4F
-	 rLwo7jxSd2bPns7uulBVvePvnzqVdOWKxQjnDRqwPwVWSl8cbTWN9hgGBJyfxulqntkTa
-	 EWBtSyASeJEHfo4k9dJMqAXnUB1NKg+SmiKAO9yX6/fzhFJ3ihHnvsTRzkDc+Cwe3pw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=pengutronix.de;
-	spf=pass smtp.mailfrom=pengutronix.de;
-	dkim=pass header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=M4fZDu9O;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=185.203.200.13
-Received: from mx1.white.stw.pengutronix.de (mx1.white.stw.pengutronix.de [185.203.200.13])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.179
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797353752;
+	b=imkzLQCav1F93DLdZre+1deRdNaZ6qvnRdljQhaV8JtJSJTqSyFZdVNKR996gMIDScxf
+	 YsNltQaEXF6EVzkRemnw+eYDtPoghI5P6XCVrni6iWDfptWhLFosfT3HhVfXFbgv3HRHf
+	 KEL9MiF489qHBTeaetPMByuQ83fJaj7rz/KWx/WbJtz+XbM6cg4gxmFkvO6uZtR0FCOvS
+	 2PwbuaUmyBeohQkj2jbvD+GLssWH7gsCyrYtNs3RdY0PBOCF05bYQiJOppjOc3t9/+0ax
+	 f8/3bv0uYcfMAJboaz1bG8HcoDY/2EnZTse9v/aen1+7/c0OYhZ/+ub/PEhzlrgk3QQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353752;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=5dmZJMOgXJq8hb7b5qnRD3l37GPGqiuwQJp2FnvQcP0=;
+	b=vsaFoGOyUV4odcIJebYzf9gI7+5zERd/kttZkLbk5WGwHNCOAIq5etdGXa7pS/Eq06hj
+	 fRUuCkk6BrMkeFR94/J+uFIbHbfUdzVrlz8zfdYolllnVG7L2a+10aEk0yEJSeG7oXdbX
+	 fD6/aLYQKV0sYWdp30m8Tif7FXuoxCZpPzgNGNCVL1x903amYmpAq6yND9IuTjg4ZdDgJ
+	 kEQ0mpbRiJmFBI3jnrCaZMMqLsEAJ9GjBSmhpfziZVG8sAh1CbhWYuBf7WIxadRAmzCPe
+	 aVnLkW3gw+RqCiZkLS6mZaTYZTIyH1koh5HddkQFhM0sHLxb6qdHFQ1Dc+xMnHaQQag==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SIsdf6LG;
+	arc=none smtp.remote-ip=209.85.167.179
+Received: from mail-oi1-f179.google.com (mail-oi1-f179.google.com [209.85.167.179])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1BC7F606A31D;
-	Tue, 15 Dec 2026 16:55:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1BC7F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=pengutronix.de
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=pengutronix.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4AAB606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:55:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4AAB606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=pengutronix.de header.i=@pengutronix.de header.a=rsa-sha256 header.s=20260414 header.b=M4fZDu9O
-Received: from pengutronix.de (p20030102af17cb0001c2620096965fa7.dip0.t-ipconnect.de [IPv6:2003:102:af17:cb00:1c2:6200:9696:5fa7])
-	(Authenticated sender: mkl@pengutronix.de)
-	by mx1.white.stw.pengutronix.de (Postfix) with ESMTPSA id 5CD92205A9F;
-	Tue, 15 Dec 2026 17:55:18 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797353718;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=pxHUsQZ7EculBz1iUJFXDASi/1tpdCUWQehI0mqpCCM=;
-	b=M4fZDu9OEjM1zDmrcRQxmAwMCyBMqO2TzOSOWBQ7hLNtvibip77QpRKTO5NGavkb0IBZr5
-	2IxWdrcyBsU9EfMkbLXrOjCeo5xbYzK/ybrplq3oZG+Acq7fOeFLpgUS9qc52DP7i3cCxk
-	utd3MAOY74TSIIUF0S7DOxKcComQ/i9RlTBUvl83PETjrukMltYfYNEMkERg+06UEUQQqD
-	aVTaaz5mpy5qN29CiDfBXg0onqtZ0KNmUI7BxMtn4u1axt/hqNP8sbclhApYVaWOTwhIyd
-	/g53TrxJdwLx5ewLbyXs61L/c6UnPqZfFkvqNCS2R6pWNk6DniI0kjFFhmxKSQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=pengutronix.de;
-	s=20260414; t=1797353718;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=pxHUsQZ7EculBz1iUJFXDASi/1tpdCUWQehI0mqpCCM=;
-	b=Ls6c7FFIvojp3Ow9BGCLxOuBIbubXQ+gOJfbND4W+kQLYen8wpT82femqZ9V8uZezDqkMz
-	m8jXTY764GNEMMw+3wqOI7EOgktNK3YRYXRjJOg9geOYahLN5xVaTlSNJ3Jj8DL2ABU4KM
-	jek9uSEkl0t2aWHwYi3O0BWq3SFfp6xk+C9CcsrRFOrDplfOuXfg8XgurN/pzwxRKSMqlh
-	buwArEjDruLm14MqAyriA5mgqBvRi5uDoYy4oc4g86E5sWReXUCfP+6/ZblKSXUtPfDgVE
-	3tfPYt1NJXWpfg22tlbwe0tsYJsDw8bGhF/3AnZRcF4S3HHXF64xUMrzB23+rA==
-ARC-Authentication-Results: i=1;
-	ORIGINATING;
-	auth=pass smtp.auth=mkl@pengutronix.de smtp.mailfrom=mkl@pengutronix.de
-ARC-Seal: i=1; s=20260414; d=pengutronix.de; t=1797353718; a=rsa-sha256;
-	cv=none;
-	b=ZpD4I5PAAM4iJcusSdOn0NjRLqp0UdZfFsTMXRwF+uUTiNp5sRb5TwOWCa1foa7ZquVqFH
-	PtNqRYAnzStRx8bIJemghNYcKOZRXPBOkwvAGvJNu9KF8gP6CA6b9v2q5ZU6jGBEM7BKB3
-	h28LnLg7AcTATXJKS5h8zGCK+g0zCkpJMuOrie6wdB4eVW8SkGSpFDezou1i3JjIebMq/v
-	ASt/fXKbimQ6jnu5gXqurCTcO1l9ym9YyGzGjIdfGJKQgaaDD687GERB9E21OWFEDvPUf8
-	P9h5vA1BAFArDTx7y7/IlwpVu1nj0I9BCWjakRAz1KfMGClxoL8MuO3Dvln5pg==
-From: Marc Kleine-Budde <mkl@pengutronix.de>
-Date: Tue, 15 Dec 2026 17:54:55 +0100
-Subject: [PATCH next 3/3] siox: siox_master_unregister(): fix potential
- polling thread leak on master unregister
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SIsdf6LG
+Received: by mail-oi1-f179.google.com with SMTP id 5614622812f47-57f16997391so521907b6e.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:55:51 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797353751; x=1797958551; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=5dmZJMOgXJq8hb7b5qnRD3l37GPGqiuwQJp2FnvQcP0=;
+        b=SIsdf6LGV8i7fMKhG8jo/Fzvwcr/lFdxnmNKQB3NnoHHOZ+WaWS6sWc4rO6Rcahqmo
+         OSU7D/sYyqAE8pr3xxo8QPgZZD6N2aaUO3Kh8GcoETSTdAM+3fRpotDRbDGu7mDcROcw
+         F3OCh4kLo+HlHLFerF+LqmQaWwNVd9qI+XBLRpv/4c7aw5DnQ0zDFz3vW6oWNchQLi5G
+         0SbqXkUhvo/LmoORCqMd3+SaRYAKkTTYb1s6/276WdxdZ+/fGMRw7qwFt9jVzAcmpMOP
+         Uoz6gqs9d6+9vLGQzxG2juS1QXOxUZ6ArK9ywxZniJRSaN9NrlimBqyxhOcrMxS1BlwV
+         kXdw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797353751; x=1797958551;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=5dmZJMOgXJq8hb7b5qnRD3l37GPGqiuwQJp2FnvQcP0=;
+        b=pjqL5VFLWJ925L596yfRdCvyxdXv9GY5T6xqQtA5xLp+DjMweoS54hBquzdOzWhZLb
+         2BszUxi9QA0BnIpvC+dUQzm8bfdxdvQ8g64Mzdy8O3ndqysfHp8DmKnRawrHd04pMBuP
+         BQ2NK8sEAMa5tQv/hxi/JSYb5AjWCkZwbd7/KnnofEPPJBpKf6MKnp5A7tqam28kAnAu
+         S7t+A6pOnBuuY0C2oOTfTR5XlQZhrsWV8i8/dlDkeneWytORURLfa1TWKl5TNjlvyepD
+         IsiIfnxxAvMJcTfnAbP3WCK3mjhyRoBNHwVBs3yhLBa+LF3augtdznIodkTc3OhWdudT
+         5eaQ==
+X-Forwarded-Encrypted: i=1; AL+hErFnwZH6CXGLZWMI0YYYOklqYdK67mCd5z+qCyx0ZhdZa/BVqBTURSmnhOEHxI8rB7Uc73w4rCJAxVW0u5A=@vger.kernel.org
+X-Gm-Message-State: APuU4Z8GqlmArNMyNaLSqEh7DEB0kcJUvkNKGQWeeI5b5dntP1KES6wR
+	Ayqnej5DQzZgRWbmXN4yRG7xuvsScR7t+UX8AVOB30x7E8lDguq4q3Vg
+X-Gm-Gg: AZFdTZeLAOpeDBqpEUrAmlEd2dO8VUFYbfVEfi1ULDqt9E1d3N2Rc7Io1j6Km+jRIHs
+	aEkWGLp+PASzVik8uKIljJ5vWW2xnu7vhSTrDunEfzE5TA0w/S2/nRQgmNL5cCCZNo4CmjTSz1p
+	R4V9LN/9pd2naps+BYOZ23OUUW0Q/CPG1LAzYtJIKX9jEH/ACqE4aw2+8vLZFTEa5VuoEDaOtR0
+	/q2DMZ06FIMSnYr+g2M4h+s9XTKShJGuAvhRYYz0i0tQz8IVteR0gPVEqPkxKEeo5YrFSQJH8yI
+	Hsz45sV9CTfIatOhLerp03DUQCEQ2qoqFJzlyWZV4KaTn39e5HxeKSUwlpKgh+Vq0/eG3lDoWy5
+	lIWgwTr7ZHRr0mXQq6IFuq5iVniZBljs4pvDUH7x91uj23gXKoS9xynaN6la3LG1cmKdPYtMdES
+	H3uKLaxg664lqhbdOWYGx4dJOxBUgmoVZvPebTltR5sWk34qSwA/JbsaIaBn2S9olfkbwUJRObx
+	bHLSWICmnMOV0xqxujS+5VkXnrdp0swy2P1NCBUuIJkurOFQGOXRh6Nk3oiYBAXgQAo5i/Bq5+X
+	6fr4zyqOKMcZ7WAnFUFGF+uS7bIEg2sqtAslwrUEmCl0xAx/VhlIF/MCU93Vwi5ZQpWpCd7dGYj
+	l4mjVx/pvL1b6FhxZbzQbFeJ95KYY6uqT2h9G4HZ0foLBBGhwJ+Pjv96OAO/7RqGjHF1J//Uf3W
+	Xfp6tbOs6G9qEg21TuFnA1URHBz066qrGhjA==
+X-Received: by 2002:a05:6808:c1b4:b0:57f:86d1:6b35 with SMTP id 5614622812f47-581e574e882mr131579b6e.15.1797353750810;
+        Tue, 15 Dec 2026 08:55:50 -0800 (PST)
+Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
+        by smtp.gmail.com with ESMTPSA id 5614622812f47-58043cf5f1bsm1656786b6e.3.2026.12.15.08.55.48
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 08:55:49 -0800 (PST)
+From: Yuho Choi <oss.patchbox@gmail.com>
+To: Tero Kristo <kristo@kernel.org>,
+	Stephen Boyd <sboyd@kernel.org>
+Cc: Brian Masney <bmasney+clk@redhat.com>,
+	Jerome Brunet <jbrunet+clk@baylibre.com>,
+	linux-omap@vger.kernel.org,
+	linux-clk@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yuho Choi <oss.patchbox@gmail.com>
+Subject: [PATCH] clk: ti: omap5: Put the clocks used for the DPLL setup
+Date: Tue, 15 Dec 2026 16:55:35 +0000
+Message-ID: <20261215165546.3025356-1-oss.patchbox@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,61 +101,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-b4-siox-fixes-v1-3-dd1090dfb875@pengutronix.de>
-References: <20261215-b4-siox-fixes-v1-0-dd1090dfb875@pengutronix.de>
-In-Reply-To: <20261215-b4-siox-fixes-v1-0-dd1090dfb875@pengutronix.de>
-To: Thorsten Scherer <t.scherer@eckelmann.de>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@pengutronix.de>, 
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Gavin Schenk <g.schenk@eckelmann.de>
-Cc: kernel@pengutronix.de, linux-kernel@vger.kernel.org, 
- Marc Kleine-Budde <mkl@pengutronix.de>, 
- Guangshuo Li <liguangshuo@mail.sdu.edu.cn>, stable@vger.kernel.org
-X-Mailer: b4 0.17-dev-f0275
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1136; i=mkl@pengutronix.de;
- h=from:subject:message-id; bh=7ljOKNwJRmKrU2gIzF58xMSasR/eQef5aKDE5fvAZVU=;
- b=owGbwMvMwCV2xirl17qZay8xnlZLYshWLHgesjXmXRkvB8vx30rfN895YP6NbZODvlXa62VuC
- 4+rq6871lHKwiDGxSArpsiy9McJRYFAh9LelwmTYOawMoEMYeDiFICJvDvC8L9aw3/Bnb6pPhaJ
- ZpNEP557vfNYYeI+kVenrzn2v1ZjEdZn+B+1oJDTufzsjCxd72dzwtnElFd+0eV+OXH6dDFhs+9
- AOwE=
-X-Developer-Key: i=mkl@pengutronix.de; a=openpgp;
- fpr=C1400BA0B3989E6FBC7D5B5C2B5EE211C58AEA54
+Content-Transfer-Encoding: 8bit
 
-From: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
+omap5xxx_dt_clk_init() looks up seven clocks with clk_get_sys() to set
+up the ABE and USB DPLLs, and never puts them. Each lookup allocates a
+consumer handle, so every OMAP5 boot leaves seven of them behind, still
+listed as consumers of these clocks in debugfs clk_summary.
 
-siox_master_unregister() stops transfers but leaves the polling thread
-running. The thread retains its reference to the master and prevents
-the master from being released.
+Put each clock once it has been used.
 
-Stop the thread after dropping the master lock, which the thread also
-takes, and before dropping the registration reference.
-
-This issue was found by our static analysis tool under development.
-
-Fixes: bbecb07fa0af ("siox: new driver framework for eckelmann SIOX")
-Cc: stable@vger.kernel.org
-Signed-off-by: Guangshuo Li <liguangshuo@mail.sdu.edu.cn>
-Reviewed-by: Marc Kleine-Budde <mkl@pengutronix.de>
-Signed-off-by: Marc Kleine-Budde <mkl@pengutronix.de>
+Fixes: 52b14728dd89 ("CLK: TI: add omap5 clock init file")
+Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
 ---
- drivers/siox/siox-core.c | 1 +
- 1 file changed, 1 insertion(+)
+An LLM helped write and run this reproduction test.
 
-diff --git a/drivers/siox/siox-core.c b/drivers/siox/siox-core.c
-index bd50ee9bfce9..f9f677711761 100644
---- a/drivers/siox/siox-core.c
-+++ b/drivers/siox/siox-core.c
-@@ -799,6 +799,7 @@ void siox_master_unregister(struct siox_master *smaster)
- 
- 	siox_master_unlock(smaster);
- 
-+	kthread_stop(smaster->poll_thread);
- 	put_device(&smaster->dev);
- }
- EXPORT_SYMBOL_GPL(siox_master_unregister);
+Tested on clk-fixes 65cf6d500df2 (multi_v7_defconfig with KASAN, QEMU
+"virt" with a Cortex-A15). QEMU has no OMAP5, so a test-only initcall
+called omap5xxx_dt_clk_init() on "virt", with fixed-clock stand-ins in
+the DT for the seven clocks it looks up, set up so that every
+clk_set_parent() and clk_set_rate() in it succeeds. Before the patch,
+debugfs clk_summary listed one extra "deviceless" consumer on each of
+the seven clocks, with the clock's own name as connection id. With the
+patch those seven entries are gone, the rates are unchanged, and there
+is no WARN or KASAN report. A W=1 build of the file shows no warnings.
+Not tested on OMAP5 hardware.
 
+ drivers/clk/ti/clk-54xx.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/drivers/clk/ti/clk-54xx.c b/drivers/clk/ti/clk-54xx.c
+index 74dfd5823f83..06e884d31b5b 100644
+--- a/drivers/clk/ti/clk-54xx.c
++++ b/drivers/clk/ti/clk-54xx.c
+@@ -622,6 +622,7 @@ int __init omap5xxx_dt_clk_init(void)
+ 	abe_dpll_ref = clk_get_sys(NULL, "abe_dpll_clk_mux");
+ 	sys_32k_ck = clk_get_sys(NULL, "sys_32k_ck");
+ 	rc = clk_set_parent(abe_dpll_ref, sys_32k_ck);
++	clk_put(abe_dpll_ref);
+ 
+ 	/*
+ 	 * This must also be set to sys_32k_ck to match or
+@@ -631,26 +632,32 @@ int __init omap5xxx_dt_clk_init(void)
+ 	abe_dpll_byp = clk_get_sys(NULL, "abe_dpll_bypass_clk_mux");
+ 	if (!rc)
+ 		rc = clk_set_parent(abe_dpll_byp, sys_32k_ck);
++	clk_put(abe_dpll_byp);
++	clk_put(sys_32k_ck);
+ 
+ 	abe_dpll = clk_get_sys(NULL, "dpll_abe_ck");
+ 	if (!rc)
+ 		rc = clk_set_rate(abe_dpll, OMAP5_DPLL_ABE_DEFFREQ);
++	clk_put(abe_dpll);
+ 	if (rc)
+ 		pr_err("%s: failed to configure ABE DPLL!\n", __func__);
+ 
+ 	abe_dpll = clk_get_sys(NULL, "dpll_abe_m2x2_ck");
+ 	if (!rc)
+ 		rc = clk_set_rate(abe_dpll, OMAP5_DPLL_ABE_DEFFREQ * 2);
++	clk_put(abe_dpll);
+ 	if (rc)
+ 		pr_err("%s: failed to configure ABE m2x2 DPLL!\n", __func__);
+ 
+ 	usb_dpll = clk_get_sys(NULL, "dpll_usb_ck");
+ 	rc = clk_set_rate(usb_dpll, OMAP5_DPLL_USB_DEFFREQ);
++	clk_put(usb_dpll);
+ 	if (rc)
+ 		pr_err("%s: failed to configure USB DPLL!\n", __func__);
+ 
+ 	usb_dpll = clk_get_sys(NULL, "dpll_usb_m2_ck");
+ 	rc = clk_set_rate(usb_dpll, OMAP5_DPLL_USB_DEFFREQ/2);
++	clk_put(usb_dpll);
+ 	if (rc)
+ 		pr_err("%s: failed to set USB_DPLL M2 OUT\n", __func__);
+ 
+
+base-commit: 65cf6d500df204cd5bb487773b26c9221d73a247
 -- 
-2.53.0
+2.56.1
 
