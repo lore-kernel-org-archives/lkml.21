@@ -1,94 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797371884;
-	b=f/hJtvq97o+hyz133MdzhihEU+iKfNl2LvfFzKOR7y2UrGTbZuXQ85gDag1fET7wjwVl
-	 wqTzCVGGn8BU8hsPWGaUMn3cBjdlVfJESb2inBF1anYAbvXfxPZkMTTHAfZRr9kAKh1mx
-	 wU5CQ33mE8L83XoJAHKSAwSF3WRal2cXk8+E331q9Q5691SR2TS6ud4nRB63UaRVjaxNc
-	 GI9j8OVcpZfF/0U5qZ0AX3F7GGsnRqhd/96tQXfXpkhA15srZeQfAls2qe/n6CRtEGISD
-	 uKtf+OXzQ2hDn1kOlFnd63unadstMkSBn6ImNWcZp3NxSQCfHLyK+D35daGRt0Cmq/Q==
+	t=1797371924;
+	b=Sf/Uprpn+n2r2nUijNlL50AZiVlrs1KUC9PiBJzds6WbSTecrZlG5OeCnSJ3h1mEWtxc
+	 JeIORsXJbL4D7WT0kiFPF7Adae5XKoyu5C1bBafr0+Z+A3m5jwixZmSdlZU3h38HptHEB
+	 34AJkuV4y1RVzVZgfmO66mR20mpnWHBoSqcyZ2xJdEoXr2Ejb6DOawhw36lr6pbdRKQbf
+	 7eiOROiYR5+EfBpX3FST94O6c1npc4TIUFqJ5TcRl1Kzzajopvnh6yNhShOzQytKDQ8VB
+	 wtNgbpCTXGQEf/NfNbLQlJzSjlyIZcdjrllQlg17JhWzlFv+qRcRxVUjQhUX3VjOBlg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797371884;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797371924;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:Message-ID:From:Subject:To:Cc:MIME-Version:Content-Type:
-	 Content-Disposition:User-Agent;
-	bh=1PMAuMqu+lD6i/taafhT9p9lx40l1HNdn7GQBjK2x8A=;
-	b=hIvUP8EBY4NAxtyg965uy+kwZmGrWi299qK2if31CYrvwQzScROttxa1xMjJe4QEr+zt
-	 dY6Y50I7tBTu3c+2G07I/kWrBSMbS4CpROJGze3ppF88JyFkBpPFo1nSnUNhK8EJB9qXw
-	 d67YDJFLoIlJYswqdCGQDKiLCDetUL8Ss31wvWeFqFowKO4jY8p4a9EvQkTxdoANCUtsA
-	 th7GmjByS41DMZbYuYVig1bof+otrk8+IG2ntji7+pRfq+h4xzYlJG81HdMcUGH58lkBR
-	 wkgF9lXLDN1vcNUnuB+Dapa+CgYWlvykpqMk5nq0BkiRmggovMMcNtsprMmHNQnlpvw==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=D+faNRwxXbtBrLqiOJJUandcYXKmQvetBd0QcIa06Dk=;
+	b=bahe7qn7Kiodk3ducAg3daFCvs8gqO7lVTMOIbjW51kqCNfCBgHtLA20q+JMSlhaX7qF
+	 YOJO4OADH5x+z6yPiuHaHtPlGspye0orxHYroihYe40+2rMOisxomgc1wWYloHuXeDjBV
+	 ua6P8YTbrPf2BOLizTFh6mk1RAQ/cbbrvzH0OyskA3lxgh+9sPVQfZkAKP8jnomHbRyCN
+	 O/00ic7laXPXf80JtjnJrOWFEzf9bADZgBV/cL6BrwD529xlB7EqAv4LNra++7mV1Il7M
+	 4A+BLUWKL2Aoec5KXQdgT4GudcMKOKjD7cndWmwV6TjJqNCI+yCTClraAx2R0y98IlQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=chrisdown.name;
-	spf=pass smtp.mailfrom=chrisdown.name;
-	dkim=pass header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=NUiVcUGz;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gtIqNcoD;
+	arc=none smtp.remote-ip=209.85.208.175
+Received: from mail-lj1-f175.google.com (mail-lj1-f175.google.com [209.85.208.175])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 16C05606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:58:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 16C05606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=chrisdown.name
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=chrisdown.name
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E5C81606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:58:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E5C81606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=chrisdown.name header.i=@chrisdown.name header.a=rsa-sha256 header.s=google header.b=NUiVcUGz
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a358881793so800366f8f.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:58:03 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=gtIqNcoD
+Received: by mail-lj1-f175.google.com with SMTP id 38308e7fff4ca-3b03b687d6fso11627061fa.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:58:43 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=chrisdown.name; s=google; t=1797371882; x=1797976682; darn=vger.kernel.org;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=1PMAuMqu+lD6i/taafhT9p9lx40l1HNdn7GQBjK2x8A=;
-        b=NUiVcUGzBVkJ0uCe8Y/Faxl5JqHBQw8FdpNONCyg/XT5ZPkZunhIo7YUtjCnbFGnkZ
-         SWCm32qT8MOdI/nzUHmDc540QOXtlIlzDWgc8ZbQvP6nfqyBR/MCXHIov3tKlnN1ib8d
-         RkVPu1IjU4EbdoyH4v4AEZRny816gY3S/z2aM=
+        d=gmail.com; s=20260707; t=1797371922; x=1797976722; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=D+faNRwxXbtBrLqiOJJUandcYXKmQvetBd0QcIa06Dk=;
+        b=gtIqNcoD2pXfpYtCL/6zoqTAC2iGyYIM3nmZ9FyBubKmepJjFa55Ioe9PUv1FKi9o2
+         aEza0H2qsmx/+XIF1/BrUn63nVz/7o90EANFJwmuoB/9nTPS6UlWi1EEzdOni8V6uV1w
+         k74t8tneGlTSEm2cMSdlf4nuGBeLJEJ1VAdiaU3NYn4DM/HU8vnWF6b57L54q3B/NgWQ
+         Qq4ORKwsdc5j7OwWT8TWmFsNyH5KjnMrmZ7AdmBEoRa7Uz5PMjlIyo60Wn/Nt4TxigcR
+         m/bn0+LlHvvIfm/CZ5L88hLEKBX9e7ebBu4sOYOkV6Ffi552PXxHEIWb4LlWMwVsK/yw
+         9dWA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797371882; x=1797976682;
-        h=user-agent:content-disposition:content-type:mime-version:cc:to
-         :subject:from:message-id:date:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=1PMAuMqu+lD6i/taafhT9p9lx40l1HNdn7GQBjK2x8A=;
-        b=ZOwUU7aiwkLP6OPsiUyKO9jGm/Kp99crxV7occHXnIocF+wP7r7qMSv7Roo88ivD81
-         vyrsZfs0JhJivoP/TeZAaoM/da21BJGI2T6PnGEIPJfTDHDfzGdOeUOk8I8inTBAW4Th
-         50F/j2PHanDyMfqfKJLdBk1EXC6QISiwMHTSNhkMWXcFWt4BaEOFw+acO72NK5aDhz4+
-         +jXyRhNrnYN48elpKunkK83DEUN/PKb84CkMLCDSexf+DAw4eHwrRG0NqL0B126CiAav
-         2Q9yaRBMqR7ktSNKKGl+BKnS1MckpS898fIl4e70oNWyK9Y2/Ni+O5KPb/bTcliVUU6m
-         I99g==
-X-Forwarded-Encrypted: i=1; AL+hErEu6KDwSrI4GKY/IZYFyuN7H8CLQSEQcC6c0i4PPxZR2Fo8sK6NfvCZCrIxCjBStEaJtGKIgMW97RAajck=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHPtUqFMo5u+9x5bTMVIIJbD8FO/st1hWcE1dXJF80AywRqCY07
-	FOrSkNVBjBCSL3u7ZV3V//TcbKcdjGEGNOneXkxYFLBfQkHxM6VMnjV9imNQ5JLY61I=
-X-Gm-Gg: AZFdTZf7VXMKpdK0NpAkcvATc9Xlw7csl3URLV+eC6rWtODBXVB1y70B3wepr6fPvl/
-	QEBX1sc1Nw3YtWdi10jtvvHP943saSP7H8M1lWdIyzJp7P3RaLh+f92C1aeNUthehctVC5gepVm
-	bWQnbG8gJykCC6EnFikPuJnhvFJcuNBt1OFBo+9PBfTLorOkjfgSC17kK4I8gXRgZpaX+9v7jqY
-	OILKN/QDIf85yvnhXIyw0I0NlufCp2k79xxWINMCMImkWYLCRhBlhvBbVsIuCVH8+b/vHK+pOJn
-	2y6UCCz4vR97uolItjudoBWMVzFX62/zDRHM/dZqH5lSoZ8lMk8chi/thlr7I08ftL5iSud0pmI
-	wC0h7SkltI61S6R9Byo9ENATZtLWdcDBXzoxkf742FcOxrkF1Bsls1sBnTmOKwTkDlWRm/LPPDn
-	RMTWKeNqRxsbFypPhzyoH9xqbwPEYOn66erDo7MMDYqssFIHJdW62xu7iGjy5qaiz2ZgfISehKE
-	MGYJJwAJAcobb4GsUw+WzdDnYkb86ID4Nc/+wOsuYc4Mrg3udcXsjl1nfmTHrNAy4a/lzMtkp/e
-	KZwgZ8Fd95k2nfllfN2J+WjgGY20t/Z+LuRk2sjdlHfRy589BuaGSTKYv+vBZDB0/K1OvV6r0+s
-	iQjEjItkHp+idpLE4rAJ/5Fj1Y6M2FU5xu3aIhB1BYCgxFLTS2oiUENOvCaMvDZIzPfbhQJ9ktZ
-	rt6FbARMtzC+WLj9eWPe4YnszoG+6n9TfciawECNWilAAHwdsErGpjwKgCgG9YCrK0IfvEuAR4n
-	oIN4RptZN8iiCQmWM1ax72uBa+wCItoKDpcln0l+tlZ7g==
-X-Received: by 2002:a05:6000:2c05:b0:4ab:f0ca:853e with SMTP id ffacd0b85a97d-4ea5bb7e1c1mr1213768f8f.10.1797371882294;
-        Tue, 15 Dec 2026 13:58:02 -0800 (PST)
-Received: from localhost (host-87-1-29-97.retail.telecomitalia.it. [87.1.29.97])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e8c5sm1127198f8f.18.2026.12.15.13.58.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 13:58:01 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:58:00 +0000
-Message-ID: <244851da347beddfa2ec6523df9e3ceacf5e5146.1797371809.git.chris@chrisdown.name>
-From: Chris Down <chris@chrisdown.name>
-Subject: [PATCH] kdb: Stop kdb_setenv() allocating memory inside the debugger
-To: Jason Wessel <jason.wessel@windriver.com>,
-    Daniel Thompson <danielt@kernel.org>
-Cc: Doug Anderson <dianders@chromium.org>,
-    kgdb-bugreport@lists.sourceforge.net,
-    linux-kernel@vger.kernel.org,
-    Nir Lichtman <nir@lichtman.org>,
-    kernel-team@meta.com
+        d=1e100.net; s=20260707; t=1797371922; x=1797976722;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=D+faNRwxXbtBrLqiOJJUandcYXKmQvetBd0QcIa06Dk=;
+        b=XtYtT/RTy9rU7ScoOiUsY4N9symfwN9Z8my4esIV8HWqFuJ+U0tBG89bA7+pgZfCEH
+         NIH5u4cHp/E5+qqC0EIsTQv1/Tv9apyJRzgl72PVh0uI4iMpOKfzL+j5Ls77JFOHUoJx
+         7eb0ZwhnIaSS8bMi2RVvJkMhS5FcAUTpLmTughTIq3QU01DNomLp+SxacFSVyXANLLFr
+         xaGQIZ00VIbLIUmV8N4xamv4Ii0Lv05CTCH8Re1XoB5DNMaQMzY4GJQKZt3PTyjeSBO1
+         KIJGTlDUBqa32nkvL7L/3FUbLQQaQLLdWWqlh9BpLdj33HKehRRbkz6vbdG8PdUZvZGD
+         /V+w==
+X-Forwarded-Encrypted: i=1; AL+hErEkxSyld8+uJrd1e9JlA1TKWmjpj8MvFJtxIYb0oa+piuB7UBHcYloJaHYgXAkN0B9MWx/1ZEKMwnqneIA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH6fDbRwjOYw9K2vc32AauAsNbhyjQvs8HHjrzK/l5phsQI4wWS
+	zW8Oas2WgIN/1w0OynXTcy2kcgdmQ4UgTdEh+/EXP9E/0gkb6uCJfjQzNMOuPkm0
+X-Gm-Gg: AZFdTZf7QccEBhLDttLoYmdFG00MlLn02uy3jVTC6nqptbue3yJKrPUGPG5xi+44LPK
+	VWTXpvF+kZXxWYnbiZIieX7fFRy1BjBvF1jzoGJrmEmCZBVR0LBQFX7EvlkpNccJpg30i2VZxt/
+	GgNqPu6zSyC9tBub3ktbfB3dL/pDc0pKdeNgXlJUttmuZ/c0jLiNeaKEisaq6+RA0UnrSone4b0
+	Ejair7xsqlGYHzTBuhroO1FSabojDqdMNzOToit6Lxb1siIba7SblqEGM2bLg3Vj+Y8L44djLKy
+	4xm7qTj5Vp7abYqePES9VeKZthyE9Jzjeqpq56QR8jdDRsrMqQbf8WTudfRtzIIqJrNQzTLLJSk
+	Mzs7w5V5U8DzNXklDm9mpfBJr91ARHLDF44FA9ZI2QkfIgMcrurJJa3oWJVtgSGKWH8/xsevAy/
+	QCUYfU5An7syFdDcvdSz3JX+Z4FiFPH1CCUQGDWjFJ0xa4TFlOYrPo8ymUxm1zOiOs6Y+4Trsu7
+	B2ubEnvZOOScQ6hkZb7YzB1FvSN3A3t75h/iuAjc/gjpk3a65QvE9GmbpnuIlvgNhzQ9HvUDkiC
+	zXWTzcRh3YoojjBkXl7a2NtuZIYcaFLUf14OndJBHSIRvRHRcQ5Icwt6YTjFRdrLtd/fTIgQsgN
+	/TTKk7TofPAHUdySVxVVmGg==
+X-Received: by 2002:a05:651c:2103:b0:3b0:3d29:b7d0 with SMTP id 38308e7fff4ca-3ba07bdb7f2mr220851fa.9.1797371921880;
+        Tue, 15 Dec 2026 13:58:41 -0800 (PST)
+Received: from localhost.localdomain (nat-239-161.ksat.no. [192.146.239.161])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b9def7e4c7sm1245611fa.36.2026.12.15.13.58.39
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 15 Dec 2026 13:58:41 -0800 (PST)
+From: Odin Bjerke <od.bjerke@gmail.com>
+To: Alexei Starovoitov <ast@kernel.org>,
+	Daniel Borkmann <daniel@iogearbox.net>,
+	Andrii Nakryiko <andrii@kernel.org>
+Cc: Odin Bjerke <od.bjerke@gmail.com>,
+	bpf@vger.kernel.org,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jiri Olsa <jolsa@kernel.org>,
+	Oleg Nesterov <oleg@redhat.com>,
+	Masami Hiramatsu <mhiramat@kernel.org>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Eduard Zingerman <eddyz87@gmail.com>,
+	Kumar Kartikeya Dwivedi <memxor@gmail.com>,
+	Martin KaFai Lau <martin.lau@linux.dev>,
+	Song Liu <song@kernel.org>,
+	Yonghong Song <yonghong.song@linux.dev>,
+	Emil Tsalapatis <emil@etsalapatis.com>,
+	Ihor Solodrai <ihor.solodrai@linux.dev>
+Subject: [PATCH bpf-next 0/3] bpf: Remove uprobe_multi breakpoints from forked children
+Date: Tue, 15 Dec 2026 22:58:32 +0100
+Message-ID: <20261215215837.43356-1-od.bjerke@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,147 +112,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-User-Agent: Mutt/2.4.3 (cc9e3943) (2026-10-09)
+Content-Transfer-Encoding: 8bit
 
-While working on my printk per-console loglevel series [0] I was
-debugging with kdb with lockdep and ran:
+A uprobe_multi link with a pid installs its breakpoints in the target,
+and children the target forks inherit them. The program never runs in
+those children, but every hit still traps. Patch 2 has the child remove
+them at its first hit, as perf does. Jiri suggested this in [1].
 
-    # echo ttyS1 > /sys/module/kgdboc/parameters/kgdboc
-    # echo g > /proc/sysrq-trigger
-    kdb> set LINES 10000
-    kdb> go
+That only works if the pid filter accepts the target's own mm, and it
+doesn't once the thread group leader has exited. The target then gets no
+new breakpoints, and with patch 2 alone it would also remove the ones it
+has. Patch 1 fixes the filter, as Oleg suggested in [2]. It's a fix on
+its own, and patch 2 depends on it.
 
-This resulted in:
+Patch 3 adds a test for each. Both fail on bpf-next.
 
-    WARNING: inconsistent lock state
-    inconsistent {INITIAL USE} -> {IN-NMI} usage.
-    sh/96 [HC1[1]:SC0[0]:HE0:SE1] takes:
-    (&n->list_lock){..-.}-{3:3}, at: get_from_partial_node+0x7e/0x4c0
-      __kmalloc_noprof+0x575/0x7e0
-      kdb_set+0x162/0x610
-      kdb_parse+0xd7c/0x1120
+Links with only return probes still trap in forked children. They have
+no entry handler to return UPROBE_HANDLER_REMOVE from, and giving them
+one would make them sessions in handler_chain().
 
-...followed by a hang.
+A forked child calling the probed function 100000 times, on an arm64 VM:
 
-The reason is that on x86 the other CPUs are stopped by an NMI, but one
-of them can hold the list_lock of the kmalloc cache, and then "set"
-spins on that lock forever.
+  bpf-next      75481 us
+  this series     188 us
 
-Before commit a30d4ff8193e ("kdb: remove usage of static environment
-buffer") the strings came from a 512 byte static buffer.
+[1] https://lore.kernel.org/all/ahNzlAfUnymDDGOR@krava/
+[2] https://lore.kernel.org/all/20240827104052.GD30765@redhat.com/
 
-Let's go back to static storage, but with a buffer for each entry of
-__env[], so that setting a variable again reuses the space.
+Odin Bjerke (3):
+  bpf: Fix uprobe_multi pid filter once the thread group leader exits
+  bpf: Remove inherited uprobe_multi breakpoints outside the target
+  selftests/bpf: Add uprobe_multi pid filter tests for fork and leader
+    exit
 
-KDB_KMALLOCFAILED also has no users left, so I have changed it to become
-KDB_ENVTOOLONG.
+ kernel/trace/bpf_trace.c                      |  27 +++-
+ .../bpf/prog_tests/uprobe_multi_test.c        | 145 ++++++++++++++++++
+ 2 files changed, 171 insertions(+), 1 deletion(-)
 
-Link: https://lore.kernel.org/r/cover.1796617059.git.chris@chrisdown.name [0]
-Fixes: a30d4ff8193e ("kdb: remove usage of static environment buffer")
-Signed-off-by: Chris Down <chris@chrisdown.name>
----
- include/linux/kdb.h         |  2 +-
- kernel/debug/kdb/kdb_main.c | 28 +++++++++++++++++-----------
- 2 files changed, 18 insertions(+), 12 deletions(-)
 
-diff --git a/include/linux/kdb.h b/include/linux/kdb.h
-index 26fe4ab81b42..baa918c9147d 100644
---- a/include/linux/kdb.h
-+++ b/include/linux/kdb.h
-@@ -102,7 +102,7 @@ extern int kdb_initial_cpu;
- #define KDB_NOENVVALUE	(-6)
- #define KDB_NOTIMP	(-7)
- #define KDB_ENVFULL	(-8)
--#define KDB_KMALLOCFAILED	(-9)
-+#define KDB_ENVTOOLONG	(-9)
- #define KDB_TOOMANYBPT	(-10)
- #define KDB_TOOMANYDBREGS (-11)
- #define KDB_DUPBPT	(-12)
-diff --git a/kernel/debug/kdb/kdb_main.c b/kernel/debug/kdb/kdb_main.c
-index 40c332d2179d..75c30cf56268 100644
---- a/kernel/debug/kdb/kdb_main.c
-+++ b/kernel/debug/kdb/kdb_main.c
-@@ -101,7 +101,7 @@ static kdbmsg_t kdbmsgs[] = {
- 	KDBMSG(NOENVVALUE, "Environment variable should have value"),
- 	KDBMSG(NOTIMP, "Command not implemented"),
- 	KDBMSG(ENVFULL, "Environment full"),
--	KDBMSG(KMALLOCFAILED, "Failed to allocate memory"),
-+	KDBMSG(ENVTOOLONG, "Environment variable too long"),
- 	KDBMSG(TOOMANYBPT, "Too many breakpoints defined"),
- #ifdef CONFIG_CPU_XSCALE
- 	KDBMSG(TOOMANYDBREGS, "More breakpoints than ibcr registers defined"),
-@@ -147,6 +147,12 @@ static char *__env[31] = {
- 
- static const int __nenv = ARRAY_SIZE(__env);
- 
-+/*
-+ * kdb_setenv() must not allocate since it may run with the system stopped or
-+ * otherwise borked
-+ */
-+static char kdb_envbuf[ARRAY_SIZE(__env)][CMD_BUFLEN];
-+
- /*
-  * Update the permissions flags (kdb_cmd_enabled) to match the
-  * current lockdown state.
-@@ -296,6 +302,12 @@ int kdbgetintenv(const char *match, int *value)
- 	return diag;
- }
- 
-+static void kdb_setenv_slot(int i, const char *var, const char *val)
-+{
-+	scnprintf(kdb_envbuf[i], sizeof(kdb_envbuf[i]), "%s=%s", var, val);
-+	__env[i] = kdb_envbuf[i];
-+}
-+
- /*
-  * kdb_setenv() - Alter an existing environment variable or create a new one.
-  * @var: Name of the variable
-@@ -306,24 +318,19 @@ int kdbgetintenv(const char *match, int *value)
- static int kdb_setenv(const char *var, const char *val)
- {
- 	int i;
--	char *ep;
- 	size_t varlen, vallen;
- 
- 	varlen = strlen(var);
- 	vallen = strlen(val);
--	ep = kmalloc(varlen + vallen + 2, GFP_KDB);
--	if (!ep)
--		return KDB_KMALLOCFAILED;
--
--	sprintf(ep, "%s=%s", var, val);
-+	if (varlen + vallen + 2 > sizeof(kdb_envbuf[0]))
-+		return KDB_ENVTOOLONG;
- 
- 	for (i = 0; i < __nenv; i++) {
- 		if (__env[i]
- 		 && ((strncmp(__env[i], var, varlen) == 0)
- 		   && ((__env[i][varlen] == '\0')
- 		    || (__env[i][varlen] == '=')))) {
--			kfree_const(__env[i]);
--			__env[i] = ep;
-+			kdb_setenv_slot(i, var, val);
- 			return 0;
- 		}
- 	}
-@@ -333,12 +340,11 @@ static int kdb_setenv(const char *var, const char *val)
- 	 */
- 	for (i = 0; i < __nenv-1; i++) {
- 		if (__env[i] == (char *)0) {
--			__env[i] = ep;
-+			kdb_setenv_slot(i, var, val);
- 			return 0;
- 		}
- 	}
- 
--	kfree(ep);
- 	return KDB_ENVFULL;
- }
- 
-
-base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+base-commit: cadbaaefcdbca2eaa437ea4b3b94bc821d146690
 -- 
-2.56.1
+2.50.1 (Apple Git-155)
 
