@@ -1,58 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797371202;
-	b=3POVmsk4uluxqs0rv4PiC5tLu2DNa47lQAhPmrz0Q4zL76//JHuYoqbf2nWIp0SHHMVm
-	 YAcrYjoWcJrpsjdEIqVsbsn8SUEqCan7ZzOMxPZfQDtibQU1sAn6LDY4z61O8VJtetXP0
-	 JfGWD2xQ+XePm2hjEdUZzR8sTAGb8poe/C9alXl6EUka52VN5TfYoXf0AdkNM3pZKQaWq
-	 Je01T6F1MjR/91NO2duwWPHdT5sa7qUwnuQNsfjMT6aFCjdrbrDv4Qmd8BGtYc5LbqGlV
-	 q03M41eIH+euo1vDaDEhkxlkXGrhf6tkb1UpStmpA3i944KVuapy2aVyftS28g9aLbQ==
+	t=1797371221;
+	b=AFmQ5ORNfNkHPGyjjD4m1JVdbJgEfiqCNxPlw9Rh9hqq43lVKDSRYxfzfkTymAS/NN5i
+	 kNRc2Ksj6qUbsQxcmveKuQT+SaWm2q6iD+63vUGPDbuzgmQmlPnsBmEr+0DPIOffxJWv+
+	 wO3KrkszaRbn8+zqH1nWnDq8UESjj+YWB4E3PFFiA2oilQnyO5mMYaw9uskhI0rljetF+
+	 I8k4kB2QD6Kmlo2QuogbkKl2i16TzNYjonAKZqUTXmLbywPYgj5qh+/ZUYdtYwj/eQ8W/
+	 TQczgkP4dBoTdzocmwlBr7HFwbk0jda5eegsIMn4VZmjcXMIBgqlY5/CkpsUnQrnZMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797371202;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=lAVS+9Ycj92u3RcxnX/X0nJ+L0odGAxu0/rXTSyvBpo=;
-	b=Ckvzz80nZy0Xs+/8sAL/MtwbWfpoqYW2I6jXcb1Oy4ccbULQz005Ixw5fiI6GPkDuVWx
-	 DL7WLnTn5GJLNdAz9Lh0mD+UyBaZuAgiNPHsV3ne06em9V73N/ey5slU8Sa5rnkOYTHjB
-	 DTU5RN2thSqyCMZmoH7KUDPfMTjOT7Rv8fV9QeExeTl4hyZFoD4PvhN+Iv5QbaGTCwNgA
-	 iYlGkfLURiqKstAEmIk94tD9RjDoyanzRDh9JG5CirvjuB4wT4Tx+KOg3vyUDq1DOBicE
-	 /BOraG7CUHTrgu/bzORTt/y8+voBMYgHC2ANWDHKbBFZIszmP3M3Aq/fbJZ9VcHyBXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797371221;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=OUacfMVk8+1rCa8VLmvB8N8BfnfnIy+8c0qG5w7hz/8=;
+	b=gBL36gelDdMT3FE6Dc4BFJGfU3o4pFX21mp2P5Wc/ZvAlTz0i2rDbUUP/Lu2jcVMhBvs
+	 sM5aOmvjxS5jUt1farKQGxr6NjUU3ryIZJmHRPxVzhMIKSudiIa5VPJ3Z7TzwuG2nRnyF
+	 98UFJQqjBakQfDxUnuaH8qmfew5uRf9KpJIoc6q2BCFaa6Llfci91uGr8YxkBF6GUKd/i
+	 bnyqJri8X662+O9vEuPFLbHHAVFz/WqixIjkhcSNebjIG0zKOv6emxx1qKI7/C2aSfVg+
+	 RFLlc8qX9DRWlMXtJ2WURl7ioaYK/VxKPUtP068Yeg7kN/+/gQse6uMgvNtaRO0Bg1w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cdq37Anx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=LHQ69Lxc;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97508606A31D;
-	Tue, 15 Dec 2026 21:46:42 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3B57606A31D;
+	Tue, 15 Dec 2026 21:46:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3B57606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Cdq37Anx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 061301F00936;
-	Tue, 15 Dec 2026 21:46:41 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797371202;
-	bh=lAVS+9Ycj92u3RcxnX/X0nJ+L0odGAxu0/rXTSyvBpo=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=Cdq37Anx5ZCbduuRBr56BqNxZclgBQpvhobrcIftomJUw9m/bz8kdttPLW1YHnggc
-	 LCajiRBk9fOPPtXaSgyhxahSTvPgj+ItAkMkDBqwp4gDdp5oFoq8HDXoJCHtddogzF
-	 sTEnb+x22kNSa7r6EyM4NzgNyjd4gLMRlDNuryyRhBonHi6leneubBtKHc6rD6zOsh
-	 Mv9rPGAzN+ezdWJ8nOY2E3RV9uegMfZSAaZF2I9+1BJAhd3a+smzUM7BH+c1/L82De
-	 oNCQLcX+KqfV8FRxs4XdX3fLGpnbow947fdLfGd1xTSsZY1Uiw4GAfVxMM05XyCzJ3
-	 3NDwbyfr5cvEg==
-Subject:
- Re: [PATCH v2] can: kvaser_usb: reject TX acknowledges for idle contexts
-From: netdev-bot+sashiko@kernel.org
-To: zhugl3@xiaopeng.com
-Cc: mkl@pengutronix.de, mailhol@kernel.org, linux-can@vger.kernel.org,
- linux-kernel@vger.kernel.org, kuba@kernel.org
-Date: Tue, 15 Dec 2026 21:46:41 +0000
-Message-ID: <179737120153.3133.8648909115612879187@kernel.org>
-In-Reply-To: <20261214082231.52693-1-zhugl3@xiaopeng.com>
-References: <20261214082231.52693-1-zhugl3@xiaopeng.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (1024-bit key) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=LHQ69Lxc
+Received: from omf13.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay04.hostedemail.com (Postfix) with ESMTP id 7F0CD1A04AB;
+	Tue, 15 Dec 2026 21:46:58 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf13.hostedemail.com (Postfix) with ESMTPA id 7D1D020010;
+	Tue, 15 Dec 2026 21:46:56 +0000 (UTC)
+Date: Tue, 15 Dec 2026 16:46:55 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+Cc: linux-trace-kernel@vger.kernel.org, Mathieu Desnoyers
+ <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>,
+ "Tzvetomir Stoyanov (VMware)" <tz.stoyanov@gmail.com>, Donggeun Yoo
+ <donggeunyoo.kernel@gmail.com>, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 4/4] tracing: Roll back soft-mode and trigger-mode
+ refs on register failure
+Message-ID: <20261215164655.35f3568f@gandalf.local.home>
+In-Reply-To: <20261206215935.55714-5-mhiramat@kernel.org>
+References: <20261206215935.55714-1-mhiramat@kernel.org>
+	<20261206215935.55714-5-mhiramat@kernel.org>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,209 +63,104 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout01
+X-Rspamd-Queue-Id: 7D1D020010
+X-Stat-Signature: g3nq7cqknugk5h8qkkk9xtt3hs3869pu
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1/ue5YHTgdJd3S4Z+4S5Ihnh7F4v2ZBRvA=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=OUacfMVk8+1rCa8VLmvB8N8BfnfnIy+8c0qG5w7hz/8=; b=LHQ69LxcrQTdzpdrEvP3KV/rXRYz/Wo50YVehuyKI8aritq9JodY/XRYCRSUVcFpaWUg6A4VbrPBfJaVtoy3sbIjCcVRxLVq4WmzdsSkO+Y1nHebfqvQA5nkY4FzgvOnfQ6jmfXhOafvSZuHhYfTEFDrQWWSqu99VbTePt3b+xk=
+X-HE-Tag: 1797371216-963446
+X-HE-Meta: U2FsdGVkX19FYRBvmLVQ0gqEX1hoo8i0gFxmHC+GcpSIDfnr9AqZovQrwBaZDuWTMrUudh1qQxb8SgqPrAtA7Bu0FrXNgxFvvX+S+xpb+GS+VTbKmUwhT/lSADQdz4ChW7wXWftrp6ECdoewpD3+YoBQ85GAdQFO2B23E4RoMkZk00MKTDVdbdcXiHNlHLX9ce7tjeebWY670RFu4eFdZUuULdl8GyKftxzfJxlch/CwNN0EK2T4ANccJCFgN6VLNtV+slSfvIOH9CJbrAHSx4xyoRm1yiVeb8TntzvaUaZ29YP9y3MdQx5d4VvH7zUe/A9/44dEfoSWd32fmNR1ENOoRaclY+ua
 
-Thank you for your contribution! Sashiko AI review found 2 potential
-issue(s) to consider.
+On Mon, 07 Dec 2026 07:30:00 +0900
+"Masami Hiramatsu (Google)" <mhiramat@kernel.org> wrote:
 
-Critical: 0 · High: 0 (2) · Medium: 1 · Low: 1
+> diff --git a/kernel/trace/trace_events_hist.c b/kernel/trace/trace_events_hist.c
+> index 7f5ec9ff19e5..6fdcfd804a65 100644
+> --- a/kernel/trace/trace_events_hist.c
+> +++ b/kernel/trace/trace_events_hist.c
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
+Looks like this should be a separate patch.
 
-- [Medium] The patch does more than add an idle-context check.
-- [Low] Removing the CMD_EXTENDED block from the top of
-  kvaser_usb_hydra_tx_acknowledge() leaves the blank lines from before…
-
-Pre-existing issues:
-- [High] This problem wasn't introduced by this patch, but the new idle-
-  context check relies on echo_index and echo_skb[] being serialized by…
-- [High] This problem wasn't introduced by this patch, but the line the
-  patch hardens against device-supplied ids, 'context =…
-
---
-
-can: kvaser_usb: reject TX acknowledges for idle contexts
-
-This patch makes the hydra and leaf TX acknowledge handlers drop
-acknowledges whose context is idle (echo_index == max_tx_urbs). This
-prevents an out of bounds read of echo_skb[]. It also moves the hydra one
-shot failure handling and the leaf bus-off restart handling after the echo
-handling, so spurious acknowledges skip them.
-
-> diff --git a/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c b/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
-> index 687911d764ded..a62a9aae5c801 100644
-> --- a/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
-> +++ b/drivers/net/can/usb/kvaser_usb/kvaser_usb_hydra.c
-> @@ -1195,24 +1195,20 @@ static void kvaser_usb_hydra_tx_acknowledge(const struct kvaser_usb *dev,
->  	if (!netif_device_present(priv->netdev))
->  		return;
+> @@ -6704,18 +6704,17 @@ static int hist_register_trigger(char *glob,
+>  static int hist_trigger_enable(struct event_trigger_data *data,
+>  			       struct trace_event_file *file)
+>  {
+> -	int ret = 0;
+> +	int ret;
 >  
-> -	if (cmd->header.cmd_no == CMD_EXTENDED) {
-
-[ ... ]
-
-> -	}
+>  	list_add_tail_rcu(&data->list, &file->triggers);
 >  
-
-[Severity: Low]
-This isn't a bug, but removing the CMD_EXTENDED block leaves two blank
-lines in a row before the context assignment. checkpatch flags this as
-"Please don't use multiple blank lines".
-
->  	context = &priv->tx_contexts[transid % dev->max_tx_urbs];
-
-[Severity: High]
-This isn't a bug introduced by this patch, but can this modulo divide by
-zero?
-
-dev->max_tx_urbs comes straight from the device. In
-kvaser_usb_leaf_get_software_info_leaf() it is:
-
-	dev->max_tx_urbs = le16_to_cpu(softinfo->max_outstanding_tx);
-
-The USBcan path does the same. In kvaser_usb_hydra_get_software_info() it
-is only clamped from above:
-
-	dev->max_tx_urbs = min_t(unsigned int, KVASER_USB_MAX_TX_URBS,
-				 le16_to_cpu(cmd.sw_info.max_outstanding_tx));
-
-Nothing in kvaser_usb_probe() or kvaser_usb_init_one() rejects 0.
-alloc_candev(struct_size(priv, tx_contexts, 0), 0) succeeds, so the netdev
-gets registered. Once a bitrate is configured, kvaser_usb_setup_rx_urbs()
-starts RX processing.
-
-Suppose a device reports max_outstanding_tx = 0 and then sends a TX
-acknowledge for a valid channel. The handler would evaluate transid % 0
-here, or tid % 0 in kvaser_usb_leaf_tx_acknowledge(), in URB completion
-context. The new echo_index check runs after the modulo, so it can't catch
-this.
-
-Would rejecting max_tx_urbs == 0 at probe time close this?
-
+>  	update_cond_flag(file);
 >  
->  	spin_lock_irqsave(&priv->tx_contexts_lock, irq_flags);
->  
-> +	/* An idle context acknowledges nothing that was sent */
-> +	if (context->echo_index == dev->max_tx_urbs) {
-> +		spin_unlock_irqrestore(&priv->tx_contexts_lock, irq_flags);
-> +		dev_err_ratelimited(&dev->intf->dev,
-> +				    "Spurious TX acknowledge (transid %u)\n",
-> +				    transid);
-> +		return;
+> -	/*
+> -	 * On failure the caller undoes the registration, and
+> -	 * hist_unregister_trigger() can only find the trigger here.
+> -	 */
+> -	if (trace_event_trigger_enable_disable(file, 1) < 0)
+> -		ret--;
+> +	ret = trace_event_trigger_enable_disable(file, 1);
+> +	if (ret < 0) {
+> +		list_del_rcu(&data->list);
+> +		update_cond_flag(file);
 > +	}
-> +
->  	skb = priv->can.echo_skb[context->echo_index];
->  	if (skb)
->  		skb_hwtstamps(skb)->hwtstamp = kvaser_usb_hydra_ktime_from_cmd(dev->cfg, cmd);
-
-[Severity: High]
-This is a pre-existing issue, but this check relies on tx_contexts_lock
-serializing echo_index and echo_skb[]. Are there writers that bypass that
-lock while this handler can still run?
-
-kvaser_usb_close() does:
-
-	/* reset tx contexts */
-	kvaser_usb_unlink_tx_urbs(priv);
-
-	priv->can.state = CAN_STATE_STOPPED;
-	close_candev(priv->netdev);
-
-kvaser_usb_reset_tx_urb_contexts() then writes, without tx_contexts_lock:
-
-	priv->active_tx_contexts = 0;
-	for (i = 0; i < max_tx_urbs; i++)
-		priv->tx_contexts[i].echo_index = max_tx_urbs;
-
-After that, close_candev()->can_flush_echo_skb() frees every echo_skb[i],
-also without the lock. kvaser_usb_leaf_set_mode(CAN_MODE_START) and
-can_restart() follow the same unlocked reset and flush pattern.
-
-The RX URBs belong to the device and are only killed in
-kvaser_usb_unlink_all_urbs() on disconnect. The ack handlers only check
-netif_device_present(). So an ack can still be processed during close or
-restart, for example a late ack after dev_stop_chip() times out, or an ack
-from a misbehaving device:
-
-CPU1 (URB completion)
-kvaser_usb_hydra_tx_acknowledge()
-  spin_lock_irqsave(&priv->tx_contexts_lock, irq_flags);
-  context->echo_index == i, so the new check passes
-  skb = priv->can.echo_skb[i];
-
-CPU0
-kvaser_usb_close()
-  close_candev()
-    can_flush_echo_skb()
-      kfree_skb(echo_skb[i])
-
-CPU1
-  skb_hwtstamps(skb)->hwtstamp = ...
-
-Can this write to a freed skb? Can it double free the skb if both
-__can_get_echo_skb() and the flush pick up the same pointer?
-
-There is a second problem. If the reset sets active_tx_contexts to 0
-between the check and --priv->active_tx_contexts, the counter ends up at
--1. Nothing resets it on open, so the max_tx_urbs check in
-kvaser_usb_start_xmit() would be off by one from then on. xmit could then
-fall through to NETDEV_TX_BUSY.
-
-> @@ -1223,6 +1219,20 @@ static void kvaser_usb_hydra_tx_acknowledge(const struct kvaser_usb *dev,
 >  
->  	spin_unlock_irqrestore(&priv->tx_contexts_lock, irq_flags);
+>  	return ret;
+>  }
+> @@ -6992,8 +6991,15 @@ static int event_hist_trigger_parse(struct event_command *cmd_ops,
+>  		goto out_free;
 >  
-> +	if (cmd->header.cmd_no == CMD_EXTENDED) {
-> +		struct kvaser_cmd_ext *cmd_ext = (struct kvaser_cmd_ext *)cmd;
-> +		u32 flags = le32_to_cpu(cmd_ext->tx_ack.flags);
+>  	ret = hist_trigger_enable(trigger_data, file);
+> -	if (ret)
+> -		goto out_unreg;
+> +	if (ret) {
+> +		struct hist_trigger_data *td = trigger_data->private_data;
 > +
-> +		if (flags & (KVASER_USB_HYDRA_CF_FLAG_OSM_NACK |
-> +			     KVASER_USB_HYDRA_CF_FLAG_ABL)) {
-> +			kvaser_usb_hydra_one_shot_fail(priv, cmd_ext);
-> +			one_shot_fail = true;
+> +		if (td->enable_timestamps)
+> +			tracing_set_filter_buffering(file->tr, false);
+> +		if (trigger_data->cmd_ops->free)
+> +			trigger_data->cmd_ops->free(trigger_data);
+> +		goto out;
+
+Please keep the goto out_unreg and put that code there. I'm guessing AI
+likes to add ugly code in the middle of the logic?
+
+
+> +	}
+>  
+>  	se = find_synth_event_call(file->event_call);
+>  	if (se)
+> @@ -7003,10 +7009,6 @@ static int event_hist_trigger_parse(struct event_command *cmd_ops,
+>  		hist_err_clear();
+>  
+>  	return ret;
+> - out_unreg:
+> -	event_trigger_unregister(cmd_ops, file, glob+1, trigger_data);
+> -	/* The unregister frees trigger_data, skip out_free */
+> -	goto out;
+>   out_free:
+>  	remove_hist_vars(hist_data);
+>  
+> diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
+> index 96203ba72ab9..34943c648fa8 100644
+
+Same here (separate patch).
+
+-- Steve
+
+
+> --- a/kernel/trace/trace_events_trigger.c
+> +++ b/kernel/trace/trace_events_trigger.c
+> @@ -610,6 +610,10 @@ int trace_event_trigger_enable_disable(struct trace_event_file *file,
+>  			return ret;
+>  		set_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
+>  		ret = trace_event_enable_disable(file, 1, 1);
+> +		if (ret < 0) {
+> +			clear_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
+> +			atomic_dec(&file->tm_ref);
 > +		}
-
-[Severity: Medium]
-Does moving this block change the order of frames for legitimate
-acknowledges, not only spurious ones?
-
-Take an extended TX ack with KVASER_USB_HYDRA_CF_FLAG_OSM_NACK or
-KVASER_USB_HYDRA_CF_FLAG_ABL set. Before this patch,
-kvaser_usb_hydra_one_shot_fail() queued the CAN_ERR_BUSERROR error frame
-with netif_rx() and bumped tx_errors before can_get_echo_skb() delivered
-the echo. Now the echo is delivered, the context released and the queue
-woken first. The error frame describing the failure arrives afterwards.
-
-kvaser_usb_leaf_tx_acknowledge() reorders its bus-off restart block the
-same way:
-
-	if (priv->can.restart_ms && priv->can.state == CAN_STATE_BUS_OFF) {
-		...
-		cf->can_id |= CAN_ERR_RESTARTED;
-		...
-		netif_carrier_on(priv->netdev);
-
-		priv->can.state = CAN_STATE_ERROR_ACTIVE;
-	}
-
-That block now runs after the echo has been delivered and
-netif_wake_queue() has been called. At that point the state is still
-CAN_STATE_BUS_OFF and the carrier is still off. The CAN_ERR_RESTARTED frame
-now arrives after the echoed frame instead of before it.
-
-Could the idle-context check be done first under tx_contexts_lock, with the
-one shot and restart handling kept ahead of the echo handling as before?
-
-The commit message says:
-
-    The check comes before anything else the handlers do for an acknowledge
-
-It doesn't mention that valid acknowledges now report error and restart
-events in a different order. Since this is tagged for stable, should that
-change be called out in the commit message, or avoided?
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261214082231.52693-1-zhugl3%40xiaopeng.com
+>  	} else {
+>  		if (atomic_dec_return(&file->tm_ref) > 0)
+>  			return ret;
