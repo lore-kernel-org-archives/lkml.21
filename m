@@ -1,58 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797332389;
-	b=G/IAqSxUkZhg+IEI2ksYkQtlBG/dRYXOJW64gnLl0kjRnjR7TkVqnwMgVNeLiN/KDjUA
-	 RiPEmwgIiRkOICBHGtlVauuWpnxKG2rD4+VFE+agDiGte+kigetD3U9GanEB1yh+fr7cx
-	 fev/670YqLgaZfY7siiYyIOVPO+6ba92Lfsp1zwdvwsxZOAtHkWj51EEf4yZobhBmBhFs
-	 IElCK33BaBl0koZDZfoHhKEvS88zwxde0sLU4zzgLE0w6TIa8Gur5mTpeOYw0SVtbGdgn
-	 VbhMnFQg0sa5ASMt508cr0K/564KcmiyXFc8uCbUPge6/aTqTu5gwnhcBEEzbB1zSyA==
+	t=1797332399;
+	b=ZHnOyL9fHncvmsLyySILaF33A28y4gjpXA/dlCGOn6D0csAAZ+iFcGCfIdc6tS/HIiZN
+	 BIm8rPRAaZLzA+84egIfG5hyjixLhK5AF1SeDyIC1PppMFuBNb0KY/ybUisppOE2yTdDW
+	 AZun+J2XxjhtSXCLgPdk+YAHlGhyNAsAoRVu07eCoF4tRUJF4PkKlQeP+I3WPC7ksp0xP
+	 RC9L0pQXTZvUyyr1LHjFUOWhhY9rOX8Q/+oVQsQU+fDmfhzM9Md7T9ftqT/Vb0tIbUmKr
+	 vPsuw5lWAj6ofKBtCh30nzkttn0erh4b4K8hLX71VMWKDUjroAbeePVjINUXbQoOv0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797332389;
-	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
-	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=iN3S5Jbzv5AZt3R7Zf6aABIq6SpHGpCp9qK7T3uiZyw=;
-	b=iyWSbATHJSkQiw70hIuMebiTgWh63Yimn1jzWXkkjWc3+TLS/HIfnXsgpSOe5QKrANft
-	 KoxhZyYfy9AB9dUKYzyYRudZLD+sTaSrUSlcZBapk3CDt0qrslYESJzMWlNbIMlIUUXGT
-	 LIgGw4VEzo+Lo7Aeun2OONIvWlIi76T5+dkOcx07IqNMmtgp6h1ofcavSQbvvL8pzRCBB
-	 ygb+Awl8Hw9DY5pxmDmxEqPA89yHipl6oJI9zMx5b106W61NWG4RRoLqsY56pYlHkKhqk
-	 KDA3Hqomchr0QmxMa79eGGvWFHSr9njJsG3+9OZzYgNz4X1h3Bl7y/W4PrneI25s+7w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797332399;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ryHxAporrOjvcfNmsbZkQeVGCu5ZUSx0j692ONZMPnU=;
+	b=mRp2E09V7egvhL1nKBEs9MDv2snS5UmIPmqgTyutCnbcKoe8AuVVmA4PoguUwRtCWoUG
+	 B3TcEdSNtnBYcQlv0loh4H9L6duRklXELkyllKfG1yoDYpdHFwXWjUheVuLRPOQnZxA2A
+	 tr2lDDUJjhvk0GEBdkJi0ge332Skv+76Wpli/K+fRd2m6MhoSxo0DMnyfx8pl+jARr5/k
+	 /3ZzGJRRKKNps8b5L8P+caJI23+44QOzpYqGjM4GErIp5HV3iLXUJs4N31IbqCcxiOOoK
+	 ShK0b6fxKoFqw0PszT54dBYmcO4z2Mtzr1y8cPJE7IX33Hka/Z2kA5ksbBAndcB5kpQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IegBp0q+;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hye+Mp3B;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SxdoNQMY;
+	arc=none smtp.remote-ip=170.10.129.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0A47606A31D;
-	Tue, 15 Dec 2026 10:59:49 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02277606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:59:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02277606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IegBp0q+
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 05A411F00936;
-	Tue, 15 Dec 2026 10:59:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797332389;
-	bh=iN3S5Jbzv5AZt3R7Zf6aABIq6SpHGpCp9qK7T3uiZyw=;
-	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=IegBp0q+upXqvr90BQkVCv88TKMi/W4LL7JQ1+HEFdG+AVy9iJNCLrF8kt5Fibn0h
-	 ldt0S2LIQNcCP8lCgOHJOUhpSOm/U97IF/ecCCDtf3Cmx37PitxVltCygJj6p7iInJ
-	 HcNh7ytCOOv7XPY5RxpFH5/Nnv4SJ+ACy55mYBm3OpuXBdHCuj1DSzqxIXRdkz9t2/
-	 LoRCOLZsVejyWoXLDr0ugR43Qz37pSWe2sZc6AE/wWUt7wGWO4NMkZsyiBz1syMYNe
-	 3XzgqpuFk80Xq5u7gQV+jtguW4syBcDWjNQsgkWZ/9ixiA2O+z1MMNJvqKURlh+9iT
-	 kskr8uEsArw2g==
-From: Mark Brown <broonie@kernel.org>
-To: ansuelsmth@gmail.com, lgirdwood@gmail.com, perex@perex.cz, 
- tiwai@suse.com, liruijian <li.richking@gmail.com>
-Cc: matthias.bgg@gmail.com, angelogioacchino.delregno@collabora.com, 
- phucduc.bui@gmail.com, linux-sound@vger.kernel.org, 
- linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
- linux-mediatek@lists.infradead.org
-In-Reply-To: <20261209083801.73985-1-li.richking@gmail.com>
-References: <20261209083801.73985-1-li.richking@gmail.com>
-Subject: Re: [PATCH] ASoC: airoha: fix DAI node reference leak on
- an7581-wm8960 probe
-Message-Id: <179727047926.34690.1870191551455328978.b4-ty@b4>
-Date: Mon, 14 Dec 2026 17:47:59 +0000
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=hye+Mp3B;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=SxdoNQMY
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797332397;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=ryHxAporrOjvcfNmsbZkQeVGCu5ZUSx0j692ONZMPnU=;
+	b=hye+Mp3BUdzfx9s3a3NQrNxYJwi2DylhBBhL8QfUcnEsIeySh+D5EDorrD5Xj79BH/I1bA
+	7khV14Kao3Kkf5Dd4D38YF8fMelxD7pmscD3ibjuux5vtnQfekh01bTiHfnan/Oj1kFAYc
+	YBVv0uTXy+HBYDcaRJxBDKGdwzQqB2A=
+Received: from mail-wr1-f70.google.com (mail-wr1-f70.google.com
+ [209.85.221.70]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-313-kptckStmNfaBUGON5vtgkQ-1; Tue, 15 Dec 2026 10:59:56 +0000
+X-MC-Unique: kptckStmNfaBUGON5vtgkQ-1
+X-Mimecast-MFC-AGG-ID: kptckStmNfaBUGON5vtgkQ_1797332395
+Received: by mail-wr1-f70.google.com with SMTP id ffacd0b85a97d-4e4e1376c6fso437909f8f.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:59:55 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797332395; x=1797937195; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=ryHxAporrOjvcfNmsbZkQeVGCu5ZUSx0j692ONZMPnU=;
+        b=SxdoNQMY8/sNzbZ+OHHE36uT0Cm9uEp1hMnr4C6L9iyCxC3I9byM6EQWhOy8NhgRuX
+         I/GMirsKuBw+/RJR+z7gZttojf+n3VPrnR+wE2ovxIcUBAo540Gq6QyC7uqGyD0Ue2/y
+         HVVoaiC1NDBgLHFiJoP8L/NURQ+n7oUht0YmcVVhPr6gyQwKtNYRbDM95pAa5U9od20r
+         4WI/j4IgX93PfaYB+Ztm1WrXZMQs8jC/h7Y48JYLmLXr9Dh0N5tf7N23VjUyUgKvflzc
+         aVGPf3sxOkTaPNjtB5mz6p1C136CpZxKvrJa3ETZqrJC7lydlqykrQkzaap6bYXM3KqQ
+         s7NQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797332395; x=1797937195;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ryHxAporrOjvcfNmsbZkQeVGCu5ZUSx0j692ONZMPnU=;
+        b=Qvkih1cim+S2AeHgpsR4nljp8KRLdgsZxmps4X7RnR9SFAo9ueUB+3TzS8qTqb8DoS
+         U7yrnqS7C7AqPOXep7e7iruq4d3/ZyR0Is7EQ0terJ5okW7eeJs/GlprWulDwoXwXnkW
+         hVZSBsdjK9FbpRM5xInIJEQyyW/dBL5ANUKW2kJ39snCWO77clJm9ZELPcXimw0C0zly
+         /hD/8mkVf46DVCSfWiJzxBcU0L0vEd8mz7UZWBPOv8OUvZ51u5uI8oEEKxUeAjCDbyom
+         eFU20tWVqvyGlEiCpwbe3Teii5qO2Ob9KNyVOo3wuEZQtajW2LMuHSxZoIKTwbQKhpiR
+         EeGQ==
+X-Forwarded-Encrypted: i=1; AL+hErGUdQOlFpvQ7QnG6LgsR+EkIU5futG6SA12r1zcxNRIdEGj74merUrl7y/JCstY0SUA9WkHoyuvbXFcBlE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEzg5Oj91T0lkRjPGKpIUPjULiebuu3VwLUHIGML8WeqI34K4ai
+	EXH/rIR9/6J+5VJ0LblbSp3jlY+RoDXYo6vIvic6cRDNR3/kEdADOW/IyZZBMaNjX5hgwNmpM7Q
+	SDrPYQdtKnHCk16iy4Vv5Jdg0i2IY3UXWYWYPhRmU5I8Z3g1DhDF38TWhjxQ5Ah9htNLUbCr7EQ
+	==
+X-Gm-Gg: AZFdTZf/s6Kss6gCTfParL1MwlR/+gjL9uVA6fQ1HqjElBOrFKxt1ozy65jRgDvIRM+
+	5iGmz4bqwnG+ChKb6vNdgFgvALNz3pgz1A6NB0eSl+Lo3ZOVMqWvkhki7/QxyPLjewrUTpvKF+l
+	VvAC1JrXpFhdu9wxyeEoZjFPYYgyxKtlYAN8NqHBek8TXyvFlYaGR2NvMDdj5JzEMw81Tdlga9L
+	zn8rbunGAcDS5qWw1EyVQXYXYay2b1AUk7Z9v+18wlu0uPr4fVEYWlxC89+vS5caJYcnLlRHepH
+	4EZH/y1/2h2KLU+vU9sIMzK0WR/aG8gsW0TmDNNZ3eYzkPlNGd924tR7GgMlbXjV11Fh5Q2cfIK
+	JRe2Sm+f+ZvDopUPI88jn0kKKz7SR/k6pVQmLe79OoA==
+X-Received: by 2002:a05:6000:4509:b0:4a6:7781:b064 with SMTP id ffacd0b85a97d-4e923cee11amr2165805f8f.31.1797332394621;
+        Tue, 15 Dec 2026 02:59:54 -0800 (PST)
+X-Received: by 2002:a05:6000:4509:b0:4a6:7781:b064 with SMTP id ffacd0b85a97d-4e923cee11amr2165757f8f.31.1797332394057;
+        Tue, 15 Dec 2026 02:59:54 -0800 (PST)
+Received: from redhat.com ([2a0d:6fc0:150f:6100:c23f:506:dd23:b586])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e967168002sm2681833f8f.14.2026.12.15.02.59.52
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 02:59:53 -0800 (PST)
+Date: Tue, 15 Dec 2026 05:59:50 -0500
+From: "Michael S. Tsirkin" <mst@redhat.com>
+To: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Amit Shah <amit@kernel.org>, virtualization@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] virtio_console: treat the ports as unplugged after a
+ failed restore
+Message-ID: <20261215055940-mutt-send-email-mst@kernel.org>
+References: <2026121512-guiding-reversing-07cc@gregkh>
+ <20261215102303.1039-1-zhaimingbing@cmss.chinamobile.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,46 +118,13 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1143; i=broonie@kernel.org;
- h=from:subject:message-id; bh=Pj/uX27WUPFnThShp0Px+TYhzk2dXSkvMRHtd2MRiA0=;
- b=owGbwMvMwCWm/754w+YLFp2Mp9WSGLIVZRfItLZ3Vq+zm/th4QtLzUvuhnWF13nq0sLmnFYrZ
- NTXXf6po5SFQYyLQVZMkSUui/tlfcnrNXwHF7bBzGFlAhnCwMUpABM5fIzhn7LodZ0oH3OB4ycU
- mk8U1J5l5ueRv/uqtuj5WdXONzv8zzEyvJp021+ok/nN6R+9ZdsdPh2JVL7VIb6+baE3m0bTWjs
- WdgA=
-X-Developer-Key: i=broonie@kernel.org; a=openpgp;
- fpr=3F2568AAC26998F9E813A1C5C3F436CA30F5D8EB
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215102303.1039-1-zhaimingbing@cmss.chinamobile.com>
 
-On Wed, 09 Dec 2026 16:38:01 +0800, liruijian wrote:
-> ASoC: airoha: fix DAI node reference leak on an7581-wm8960 probe
+On Tue, Dec 15, 2026 at 06:23:03PM +0800, Mingbing Zhai wrote:
+> The splice check was a fast-path bail for the persistent unplugged
+> state; the authoritative gate is under port->outvq_lock in
+> __send_to_port().  The truncated subject was my send-side bug, sorry.
 
-Applied to
-
-   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
-
-Thanks!
-
-[1/1] ASoC: airoha: fix DAI node reference leak on an7581-wm8960 probe
-      https://git.kernel.org/broonie/sound/c/f54fe38fbfe9
-
-All being well this means that it will be integrated into the linux-next
-tree (usually sometime in the next 24 hours) and sent to Linus during
-the next merge window (or sooner if it is a bug fix), however if
-problems are discovered then the patch may be dropped or reverted.
-
-You may get further e-mails resulting from automated or manual testing
-and review of the tree, please engage with people reporting problems and
-send followup patches addressing any issues that are reported if needed.
-
-If any updates are required or you are submitting further changes they
-should be sent as incremental updates against current git, existing
-patches will not be replaced.
-
-Please add any relevant lists and maintainers to the CCs when replying
-to this mail.
-
-Thanks,
-Mark
-
+I don't understand what this means.
