@@ -1,70 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303528;
-	b=F/16J6xbNo3Vv0iYPVWL5Xl987I996rNuQoC/CXe3FRFhDFUZ6xYCoJD7Jpvf4guRsPj
-	 lv/82vG8ZfMYW2+23Qvrjl3Xt23tm4smizdbQBuaarEkRZ54+OYO/5FTCqAq2zJvG/4pi
-	 oOeVmRkwqiMETO4AVwXK4zVr08Rj+3W4G/LBIaDuBDSyH2pvpgIUejmFw9NVcBDyC3Ku2
-	 8IWCf7qtvzKaeQ5t8otXhfGiQklHsNhhfEw9xyy+06j6DOriQRlGLeqY/TmPxndqXFlTq
-	 x54a96/A4DY+3Zf87aCgFKhb5ql3jKT/ooWnlv6sa8MeNioJdQyy1S2/ePR0QSyF6Cg==
+	t=1797303606;
+	b=PLuaUy9uf8dzagLt7fDqVmvACt3btiv+DdiCR28YJgqtIyS8B1rcIparcEFnVpxJe8rw
+	 xyFfzgNFmA+d5MVN4UnMmYkp0sqiBbVv0jpQg9gybenVMdcp4DvH42w2+dMtu+jwuFARq
+	 S9jmeimxBaaVwt43s0nBuqTiB4xbmB2yENbbUw3OCv57fY7E5h8FAOlchntR5pvSc5Rv1
+	 bg5hzTKLNarqB8PPQ8N9T83I+1z069+hJfoXIBVOxj0e0SAGWDoPlOoXleBB12gFYwIfw
+	 diFDh3VxF81i7wboc674ObTB5KNRzGr5F0Jb8yDC6Xhhs8TGLzltgkvX+vZjXVG5DBA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303528;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=ocaldKA1zy+jUhOKO7wvc0Q9Wx+dUoWZH85EepS4kAQ=;
-	b=aFY8B8gU8GJCooJmoq9X75EESpFAiJYKfZfm82bgbdeACY5oV/7ti+R625fleW7JZtY8
-	 szIWXjXR9P53N+0E871JwwSWkxbZJ0PzTlrYRp/WEincdv/cLSMDD4CCce5WFoA6V7YfE
-	 gQ3iCfAIgEUG+aGZF7D9yI9CeB8fnK6Pgt8/QTKgJuwh1kIKVNmoZg3XepPCpUWdfIcMc
-	 KvrHispUarFD7uRpr5zPlS4ZQV79BlICz3dnuKqYSQifxNYyePkUBkLfW66adcZjoJOVW
-	 89abgxqikLz7nvOkOmKyvzQjUj+C7sOZkMw/NOqcUuQCEUIL1P6arJFL+r/nWzQCsNQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303606;
+	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
+	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
+	 In-Reply-To:To:Cc;
+	bh=8+r8SdFixeXUU00NEx5N+CFeAEUVlr4VViqZpJZloSM=;
+	b=w4DiyyazJSo12sy+R0uOBzNIxb10Oi0ujqmd3xLL6dZ54xNiOTIN7DeRpvaSRIs/6JA0
+	 DMH7XlEsrdqEG+0RBWXQRKPR0C/sLbc4M+RNCrbxOlhYfzKbrf4feqbmaekkaTurHFeQ4
+	 CcqTmLQi6j5PARAKttyOpt3IPoojfB7jyfwD0i1djdxBwz0STP2R6qFVWi4DH5sTgCmHY
+	 2x6V14T4rjx44NvcD0pL56Hwu4qGP+RXhtkdAVAfjRO4MWHqFOIMA4NvW5n8k00Wge+9Q
+	 yT4sgCqn/3krck6Ya2GOHllWJD4QwsNLOI1HP67N0JULsXu9D4ZRNgcfKrhBzxwd6ng==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b="MT/1kIPh";
-	arc=none smtp.remote-ip=111.22.67.137
-Received: from cmccmta4.chinamobile.com (cmccmta4.chinamobile.com [111.22.67.137])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id DA495606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:58:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DA495606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j8hEYJXw;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D171F606A31F;
+	Tue, 15 Dec 2026 03:00:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=MT/1kIPh
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=MT/1kIPhLSyvuF9HjTRLzEa4ozyVbYdVDHi3K6mN+vVPiRi5Gd3koIE4HerJVoMp+PgItcW1/Z1Mw
-	 4ALIPZntlBpylmpXS1iD/bw6i7ll9dMJfw8NmAcpJP8pmFOsDmlksmrHpRuIRzToZdyjwB/LIq2GyQ
-	 xfbx329ZvGDYGB9A=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app04-12004 (RichMail) with SMTP id 2ee46b20acdd536-a2acb;
-	Tue, 15 Dec 2026 10:58:38 +0800 (CST)
-X-RM-TRANSID:2ee46b20acdd536-a2acb
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from DESKTOP-3K8GUTQ (unknown[223.108.79.102])
-	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b20acdd499-f85d0;
-	Tue, 15 Dec 2026 10:58:38 +0800 (CST)
-X-RM-TRANSID:2ee46b20acdd499-f85d0
-From: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>
-To: joro@8bytes.org
-Cc: Xiangwu Lai <laixiangwu@cmss.chinamobile.com>,
-	will@kernel.org,
-	robin.murphy@arm.com,
-	heiko@sntech.de,
-	iommu@lists.linux.dev,
-	linux-rockchip@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] iommu/rockchip: Fix device reference leak in rk_iommu_of_xlate()
-Date: Tue, 15 Dec 2026 10:58:36 +0800
-Message-ID: <20261215072000.1037-2-laixiangwu@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.50.1.windows.1
-In-Reply-To: <aw_c9oc_lkawuQQb@8bytes.org>
-References: <aw_c9oc_lkawuQQb@8bytes.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=j8hEYJXw
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6358D1F00936;
+	Tue, 15 Dec 2026 03:00:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797303606;
+	bh=8+r8SdFixeXUU00NEx5N+CFeAEUVlr4VViqZpJZloSM=;
+	h=Subject:From:Date:References:In-Reply-To:To:Cc;
+	b=j8hEYJXwCuVac8yUKL0u2pZwBnFR4POo/3PqzbmkHQVn1r4gNtnC1KGXWRbwM7SVD
+	 Cypvz5OgcgtY/ZHt7Ry2jGQFHDGTMNT56koExmwPw0F0l89eevDCHIVHwopB3MmkJN
+	 1MKZa+CoDhht/juimywInIuzYqsBnWhZSEx8InygE3RkdgXspUrPKNvz50VBDUXCCy
+	 w6eBzl2HmKQ6MEba17uF80BFchNeaUZ+AsM0rxkLR3EePAZAGwd67BkVjJJ6lVXhu0
+	 FwOKpTiHVUXIKUfs12NtZrAoFSutPvLUq/9Swr8csock5cjyVUb+W48zIs98C9bWf4
+	 hrKPP4/J2KzYA==
+Received: from [10.30.226.235] (localhost [IPv6:::1])
+	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 59BB13805CDB;
+	Tue, 15 Dec 2026 03:00:06 +0000 (UTC)
+Content-Type: text/plain; charset="utf-8"
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,34 +53,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+Subject: Re: [PATCH net-next] net: dsa: lan9645x: add port statistics
+From: patchwork-bot+netdevbpf@kernel.org
+Message-Id: 
+ <179730360490.3819725.4145613117681542899.git-patchwork-notify@kernel.org>
+Date: Tue, 15 Dec 2026 03:00:04 +0000
+References: <20261208-lan9645x-add-port-stats-v1-1-5986379a9777@microchip.com>
+In-Reply-To: 
+ <20261208-lan9645x-add-port-stats-v1-1-5986379a9777@microchip.com>
+To: =?utf-8?q?Jens_Emil_Schulz_=C3=98stergaard_=3Cjensemil=2Eschulzostergaard=40?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org,
+	=?utf-8?q?microchip=2Ecom=3E?=@aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org
+Cc: UNGLinuxDriver@microchip.com, andrew@lunn.ch, olteanv@gmail.com,
+ davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org, pabeni@redhat.com,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org
 
-Hello Joerg,
+Hello:
 
-On Wed, 2 Dec 2026 09:56:40 +0100, Joerg Roedel wrote:
-> Skipping this in favour of
->
-> 	https://lore.kernel.org/all/ff3f2a5137ae91b5519ffef242837cc7a8abf87c.1796130963.git.robin.murphy@arm.com/
->
-> Also, this patch is not correctly formatted and does not apply using standard
-> git tooling.
+This patch was applied to netdev/net-next.git (main)
+by Willem de Bruijn <willemb@google.com>:
 
-Understood, I'm withdrawing my v2.
+On Tue, 8 Dec 2026 15:21:17 +0100 you wrote:
+> Add support for the port counters. The chip counters are 32 bit wide,
+> so the driver keeps a 64 bit software copy of each counter, and a
+> delayed work reads the counters of all used ports every 3 seconds to
+> catch the wraps. The fastest wrapping counters are the octet counters,
+> which wrap in 13.7 seconds at 2.5 Gbps.
+> 
+> The counters are reported through the standard ethtool MAC, PHY, MAC
+> control, pause and RMON statistics and through get_stats64. Counters
+> that have no standard place, such as the drop and per priority
+> counters, are reported through ethtool -S.
+> 
+> [...]
 
-I've checked Robin's patch: it fixes the same reference in the same
-function, and his v2 rebases it for the devm_kzalloc_obj() conversion,
-which is what my v1 rebase was about as well.  Dropping the reference
-right after the of_find_device_by_node() lookup is also the cleaner
-shape, so nothing of mine is left to carry.
+Here is the summary with links:
+  - [net-next] net: dsa: lan9645x: add port statistics
+    https://git.kernel.org/netdev/net-next/c/7a02f53f22e1
 
-  [PATCH v2] iommu/rockchip: Fix device reference leak in rk_iommu_of_xlate()
-  https://lore.kernel.org/all/20261202062923.1037-1-laixiangwu@cmss.chinamobile.com/
-
-Sorry for the formatting trouble with the v2, and thanks for the
-guidance.
-
-Best regards,
-Xiangwu Lai
+You are awesome, thank you!
+-- 
+Deet-doot-dot, I am a bot.
+https://korg.docs.kernel.org/patchwork/pwbot.html
 
 
