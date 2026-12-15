@@ -1,70 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797345985;
-	b=kD6JvXuaV5lhiYiZHT0b3CKQ7o3XhKYLB3I3DPe7kriyR18oLenhaNpfRXTlgOKuYOOT
-	 CTcF4UxAZLpBVwgLoqeDJ92f4xD0D17cwdzdA7cwTbb3ozP/n5iHq+66t5w6VWUEBJkGC
-	 nUdRF3d1gAMkrN2QwXeVrCJHaCn2ViGFMKkfyczRu3yg+iktGcyXPEq/qQvZAVh1cDC03
-	 5b3BT1N/LPYTmVjGZ2dJ4eJEXqzYzYvoOs72J8m9Y0r3mS4ah17DMhVOgbUMddh2aC/+P
-	 4EUCYz36ad4KxjZM7S53L7FHoY/PBRivZFJNjm1SPDxktx+f/7Y8zKa9dvIjPtGUTTQ==
+	t=1797346033;
+	b=1QjAcM2JejoP48pYu/VslODVL+NOYvKgtFMHqqOYgZuC25FPYYXXl8LRdG+6/jY1t7ur
+	 ZOBdmAzdJX81DVV3YG1cIgo3a25wnYSx+XUFkSexi63r44T0bgfS3lNy02XvZyoBfs3Ol
+	 Af1dCsv5C4h2UNQbHxDRF7058R5HWoETMQqtK9LYM1Z9oHMFKlXakMIyhXxElTbD+k0NJ
+	 701b7MT4EkDywn3HtRIMmmXTYflfHt8BrZ4BtwQzSS50pVCP1I/O9YDADRH/3VEtNEii5
+	 EvYAvJECeiOC9hDPVbVwD8W42GkYcHavrM5FnFP05T3/B9GX+ZY4rfrsqya7xtXGQ1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797345985;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
-	 X-AI-Review-Draft;
-	bh=aDYj03f8gZ/Dpkc94FtT83GE6OXXDBCJn21ukseHhC4=;
-	b=Xy15tM1R9P6+Z9X9Rp3XCXTRBAGWzQ69CC6Fwm3UQPpukCoOhUXy9rfclBSpc+ZHqGOz
-	 Ebsnt5J2WBFcF6FpK4RJ3WjH6h8eu6V0tslUQsgd9SWLseJp93VXUvSVTqUMCq13+Gz4W
-	 aTT4PmE8BmDIcE/v+1phtVsn2y47xgXow91xdyh/oqNwH24KixxKQv/qpWjW6us54m5kl
-	 veW7rM2SJcXkLaEZQvB7dMaxFS3god5DaKdi1UHGEVvz/+dq1iVNq+2+KDIUYBvvK2hQi
-	 jd5sn3AUwzUZEZ7CqSHKrhThlGejYfjkreVz9E0spml8EveskHCAlbgsFBZU8/ZTs/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346033;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=IQ8L+Worpat08qV8TryiK4WzjGiDxg3b+jtb0Zsg/+0=;
+	b=r3hEuGNTjOpGLl5nWEP7Ll4EkYz75xYWxHaql13vOP1ka+V0Z8aZG7E1G/5dgPNBJEW+
+	 L5LRVcqVQkcG8xwAuVrEm6EkfHemGYzZZ7Whz/AwBl2tiDeeSyMaZcPI+8+tVPvAcGyLA
+	 oVvXjPtlgmNKYuQg1w/G3yBS9ZLPRCTd80AdEo2ldGG7UmdmpOLsr2qL3AsTeCaiVeAjN
+	 TMsNXc2mYOv3n0M5UxCJ8CJifVoe8a/1vZxsYcmGc2VQh2KaR4QD4Bh6jozRXaO1sTHQU
+	 78EpZTrnqv2K9YjIS9v11yYI4YudrpQ6D5a17Xzde2WqX5RhB9YEccKedjXbcukvNSQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxiyTUoF;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 87370606A31D;
-	Tue, 15 Dec 2026 14:46:25 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=L6+kavHR;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 675A3606A31D;
+	Tue, 15 Dec 2026 14:47:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 675A3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TxiyTUoF
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8A6721F01564;
-	Tue, 15 Dec 2026 14:46:20 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797345985;
-	bh=aDYj03f8gZ/Dpkc94FtT83GE6OXXDBCJn21ukseHhC4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=TxiyTUoFkd+0GAkqyglaPeINWmtufbDVZvYrcb8hPPGnI+NSRvzzIYcIidl0CrqYN
-	 qhUjaH1btp0kyVG8CIvUH2gKfsCSMrAzGLVxxB3/C/L0MJcGkJoO5WPIFxT9Q5t+84
-	 ORSp9LPjeVQHFnOE3kFxsMui6npwscnze89zRZzkcijmFgiaWo/fsOtLvBT4Lxmu77
-	 ATgJ7dmMRVDAgJH30u8tqzZMh17jgycnUFhVmqdGdCdUX0iCeCAuBCsVkxPr1tEJOX
-	 tunqRrns3QxG+/SpHj16PtR+SW9XkoPTTZpRk500p+xTjTa/qEDUUKxmHdisgbCdve
-	 oKEqelUhwmNnw==
-Date: Tue, 15 Dec 2026 14:46:17 +0000
-From: Lee Jones <lee@kernel.org>
-To: Markus Probst <markus.probst@posteo.de>
-Cc: Pavel Machek <pavel@kernel.org>,
-	Griffin Kroah-Hartman <griffin@kroah.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Miguel Ojeda <ojeda@kernel.org>,
-	Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
-	=?iso-8859-1?Q?Bj=F6rn?= Roy Baron <bjorn3_gh@protonmail.com>,
-	Benno Lossin <lossin@kernel.org>,
-	Andreas Hindborg <a.hindborg@kernel.org>,
-	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Daniel Almeida <daniel.almeida@collabora.com>,
-	Tamir Duberstein <tamird@kernel.org>,
-	Alexandre Courbot <acourbot@nvidia.com>,
-	Onur =?iso-8859-1?Q?=D6zkan?= <work@onurozkan.dev>,
-	linux-leds@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, rust-for-linux@vger.kernel.org,
-	driver-core@lists.linux.dev
-Subject: Re: [PATCH v2 4/4] leds: Add driver for disk leds in synology devices
-Message-ID: <179689859434.50849.13114356620266677521@kernel.org>
-References: <20261204-synology_disk_leds-v2-0-12815785ff8b@posteo.de>
- <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=L6+kavHR
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 22E84143D;
+	Tue, 15 Dec 2026 06:47:09 -0800 (PST)
+Received: from [10.33.48.33] (GM14V85S.arm.com [10.33.48.33])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 644583F628;
+	Tue, 15 Dec 2026 06:47:08 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797346031; bh=7ndnnSdHcAsE9jBK5jqUhBwfeqVIoyW9/BAYde/sYJQ=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=L6+kavHR8V388zsswTIxHEPH2ALYJksvnFw9XAm2LnlBTfkK97zClqX1g+BH+uV/C
+	 xZ9Hkf8dakUyzbv+oF0vSWqdyD+jajSIW+vYqdU5Sun46nPbk+BzYmftLmDeCJss1g
+	 9d/53paiWO1dlMsTjgNACBiFMt/MDdUQW4TTMMh4=
+Message-ID: <2a4410e2-6530-427f-a7d3-1957e1a19a94@arm.com>
+Date: Tue, 15 Dec 2026 14:47:06 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,93 +53,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
-X-AI-Review-Draft: <20261204-synology_disk_leds-v2-4-12815785ff8b@posteo.de>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 01/23] media: uapi: Add 24-bit Bayer media bus formats
+To: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+Cc: linux-media@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ Vincenzo Frascino <vincenzo.frascino@arm.com>,
+ Nayden Kanchev <nayden.kanchev@arm.com>,
+ Konstantin Babin <konstantin.babin@arm.com>,
+ Linus Walleij <linusw@kernel.org>, kieran.bingham@ideasonboard.com,
+ laurent.pinchart@ideasonboard.com, dan.scally@ideasonboard.com,
+ Sakari Ailus <sakari.ailus@linux.intel.com>, Rob Herring <robh@kernel.org>,
+ Mauro Carvalho Chehab <mchehab@kernel.org>,
+ Hans Verkuil <hverkuil@kernel.org>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>,
+ niklas soderlund <niklas.soderlund@ragnatech.se>
+References: <20261215-b4-initial-upstream-candidate-v2-0-b8bde344bd84@arm.com>
+ <20261215-b4-initial-upstream-candidate-v2-1-b8bde344bd84@arm.com>
+ <ayFJvaXll5Kt2D2r@zed>
+Content-Language: en-GB
+From: Anthony McGivern <anthony.mcgivern@arm.com>
+In-Reply-To: <ayFJvaXll5Kt2D2r@zed>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
---- checkpatch.pl (1 issue) ---
-Line 43: WARNING: please write a help paragraph that fully describes the config symbol with at least 4 lines
-----------------------------------
+Hi Jacopo
 
-On Fri, 04 Dec 2026, Markus Probst wrote:
+On 15/12/2026 14:09, Jacopo Mondi wrote:
+> Hi Anthony
+> 
+> On Tue, Dec 15, 2026 at 01:26:09PM +0000, Anthony McGivern wrote:
+>> From: Anthony McGivern <Anthony.McGivern@arm.com>
+>>
+>> The Mali-C720 ISP processes Bayer data on a 24-bit internal bus. Add
+>> media bus format codes for all four Bayer orders and document their
+>> data layout.
+>>
+>> Signed-off-by: Anthony McGivern <Anthony.McGivern@arm.com>
+> 
+> Could you check if these patches already posted from Niklas might help
+> you ?
 
-> Synology uses an atmega1608 microcontroller as led controller for disk
-> leds via the I2C bus on its NAS devices. This adds the driver to control
-> those leds.
->
-> Successfully tested on a Synology DS923+.
->
-> Signed-off-by: Markus Probst <markus.probst@posteo.de>
-> ---
->  MAINTAINERS                        |   7 +
->  drivers/leds/Kconfig               |   9 +
->  drivers/leds/Makefile              |   1 +
->  drivers/leds/leds_synology_disk.rs | 453 +++++++++++++++++++++++++++++++++++++
->  4 files changed, 470 insertions(+)
->
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index d4fc9f48db34..ef1db5f95a37 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -27144,6 +27144,13 @@ F:	drivers/dma-buf/sync_*
->  F:	include/linux/sync_file.h
->  F:	include/uapi/linux/sync_file.h
->
-> +SYNOLOGY DISK LED CONTROLLER DRIVER
-> +M:	Markus Probst <markus.probst@posteo.de>
-> +L:	linux-leds@vger.kernel.org
-> +S:	Maintained
-> +F:	Documentation/devicetree/bindings/leds/synology,disk-leds.yaml
-> +F:	drivers/leds/leds_synology_disk.rs
-> +
->  SYNOPSYS ARC ARCHITECTURE
->  M:	Vineet Gupta <vgupta@kernel.org>
->  L:	linux-snps-arc@lists.infradead.org
-> diff --git a/drivers/leds/Kconfig b/drivers/leds/Kconfig
-> index 7ec2c8d78542..f8d543971847 100644
-> --- a/drivers/leds/Kconfig
-> +++ b/drivers/leds/Kconfig
-> @@ -332,6 +332,15 @@ config LEDS_WRAP
->  	help
->  	  This option enables support for the PCEngines WRAP programmable LEDs.
->
-> +config LEDS_SYNOLOGY_DISK
-> +	tristate "LED Support for disk leds used in Synology devices"
-> +	depends on LEDS_CLASS=y && LEDS_CLASS_MULTICOLOR=y
-> +	depends on I2C=y
-> +	depends on RUST
-> +	help
-> +	  This option enables support for the led controller for disk leds in
-> +	  synology devices.
+I took a look at these. It looks like our 24-bit Bayer media bus format
+definitions are identical, so I'd be happy to drop this patch from our
+series and add a dependency on Nicklas' series instead.
 
-Please capitalise 'LED' and 'Synology' here, and consider expanding the
-help text a little to describe the hardware (e.g.  the ATmega1608 I2C
-controller) and the module name.
+One interesting difference is that we also have some 20/24-bit Bayer
+pixel formats internally for RAW capture and memory input.
+However, our hardware packs these into 24-bit containers, whereas
+Nicklas' series defines them using 32-bit containers.
 
-> +
->  config LEDS_COBALT_QUBE
->  	tristate "LED Support for the Cobalt Qube series front LED"
->  	depends on LEDS_CLASS
-> diff --git a/drivers/leds/Makefile b/drivers/leds/Makefile
-> index 4d4b089156e2..0c53186e819a 100644
-> --- a/drivers/leds/Makefile
-> +++ b/drivers/leds/Makefile
-> @@ -91,6 +91,7 @@ obj-$(CONFIG_LEDS_SC27XX_BLTC)		+= leds-sc27xx-bltc.o
->  obj-$(CONFIG_LEDS_ST1202)		+= leds-st1202.o
->  obj-$(CONFIG_LEDS_SUN50I_A100)		+= leds-sun50i-a100.o
->  obj-$(CONFIG_LEDS_SUNFIRE)		+= leds-sunfire.o
-> +obj-$(CONFIG_LEDS_SYNOLOGY_DISK)	+= leds_synology_disk.o
->  obj-$(CONFIG_LEDS_SYSCON)		+= leds-syscon.o
->  obj-$(CONFIG_LEDS_TCA6507)		+= leds-tca6507.o
->  obj-$(CONFIG_LEDS_TI_LMU_COMMON)	+= leds-ti-lmu-common.o
-> diff --git a/drivers/leds/leds_synology_disk.rs b/drivers/leds/leds_synology_disk.rs
-> new file mode 100644
-> index 000000000000..6ae60bc89cac
-> --- /dev/null
-> +++ b/drivers/leds/leds_synology_disk.rs
+This isn't particularly relevant to the current series, but we will
+eventually need to define equivalent formats using 24-bit containers.
 
-This needs a Rust review.
+Thanks,
+Anthony
 
--- 
-Lee Jones
