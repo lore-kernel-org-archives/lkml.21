@@ -1,55 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418415;
-	b=HRDx4cw/p8v1w6MJvY6qS+ZF7qGO/id/lJgSoK43V3v235vcjHdYknTknSgTIVSg45tW
-	 2caZpKsvIgst7njRNaHMZEQow5TDGrYxRPh4y7HEFQl6aVXlTtxnb54qkAyOs4GXs3zTp
-	 jD/1hsc/hdfCiM2ZubpJgdeVW3Hkljl1IFc1XsNHW3jSKm7c9uHQAsHQYCiUkX0hfeMxI
-	 ULSoBoM9xX37fzTEhivA8SjAUFCaZRzElBGRAlrB3awvvMyl/an5iXrZ4rozQ4gvb27rR
-	 Mu//vif8zbHpC0K8syhzj4IocQ6Qg8Ys3y7L6o+diTzkyQJHCZoduYTnBl12OB0zxYQ==
+	t=1797418480;
+	b=0kYyr5s0rourNR128bq1WNUjkibIkYCMWjUxO5l3sYnEEOQHSYxh/wEhBwogWkS1Ctmd
+	 KLHTx+ThtUuKvvBt12RVk6Xa4KuRDLmxPh+Tg+yMSzHeJKbLaUgf7sKoImx4gzbn/K1lg
+	 froggfyCnxWHczsNiuUkfuKZtFjg3oywmUil54r3nj2TTyYxJrKJoKuIgXa4l9CeuodjX
+	 SwfJ04OwxXbxYWEwepzwaPmpsBW91f/X68icxSoKmaL4ANiM6/4cZnI9uEMEBEdsimZqW
+	 tu+jyKg9O3vzNanDAYEK/EcUSORqmQqwnY3VUXaCWz2Rr3C4+KIl1JWxcya00paGpHQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418415;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=GlIpZB89Gb/ITjXwJLcfjnxxjOkLtgEOTVhxxaY1UAQ=;
-	b=FaQ8lm7MNRdGRlUgMQv+WU0ps/52sE3/UFRTOguFbLlibpzKWsE4XwOyqbQuPPbS1q47
-	 1D18gqRfORM1R/tfNLsKZsOAJqQphV08JLoKPJD7ArStmhy0pkh4dXYYLaHPPcdx4A1V3
-	 HG+A5XDFX8I8dnCI71xA2lmKbXsHW5xA8E8Qwg8eLR7q7zUNbPmVbuz62XbJpox7aJe5M
-	 k85F4xVKF8U34Tsuwuehe1p9uaVZl1AwBiE6LypAAGa7EKd1uD/+tN9nS9UhIGuOYRjWI
-	 cj6pF21Dch4j+mWXeUAYPrGOOoWcNeSnB+45X4HwC5hsqQZHuuK75GYflzs1TiAFE6Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418480;
+	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
+	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Mailer;
+	bh=qcIZRdz0TQS1lnjkdxl/1rwW3B2FBZIZvcf+RmIgwjY=;
+	b=18gNg2l6lGHrhwdkcsbHZE/Oo275tQ/oULIUVJIhGHotnzRbru6739ODtoI4EpSKJLyH
+	 e7kqmqpmk6Fy8+4xAPQqFRhEskexE1L5DipGkZOSZByJCYRkzIk3Jz79zczmEj2tPyoKt
+	 yldjQMzxTzRLloB8U0a9FcxpoXHt7jnt8E6q2hHSR6X13MxNU6DqWzv51zlYNXcb48C3z
+	 rGnnS2eU5BfDEmXpekWjR7fknhE3rR3/9xsFplmiXJiFCmQSKYwDFVmaeX+Pvu6/dpEsA
+	 fLM1veaWEI9rOGvLIGrohlo70K9L2OU/GFInd0jvobk0vphcoEYcfWo0Rk7cccaINTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hqfln1v4;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXJ8lNId;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 97715606A33A;
-	Wed, 16 Dec 2026 10:53:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 016A8606A68F;
+	Wed, 16 Dec 2026 10:54:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hqfln1v4
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 664CB1F00936;
-	Wed, 16 Dec 2026 10:53:34 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cXJ8lNId
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C52381F01562;
+	Wed, 16 Dec 2026 10:54:37 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797418415;
-	bh=GlIpZB89Gb/ITjXwJLcfjnxxjOkLtgEOTVhxxaY1UAQ=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Hqfln1v4LTn3FAOO6XryTG30si7A6lsM7GONQNpwO8JisdVNMCaSlPVnMW27NuX24
-	 cXHh0EO/DtoidGiuY2HgsX+Dx7U7Aq3xVGvy926hbtS2vadVyTUKvoH5NfffqB5ZrV
-	 c97D34JZfQ4ERgnd1n7Pdm4GT0mJn7lfpex31E0XYENJtvOtqcwYa8NUDmpbgruIzO
-	 iNAJLT1OwHHQMlhuD/wof9VI4gwkcyxKR2Lnc3tAh1doHne8Pf4tB5IGTWngQ1ny61
-	 twy6HTGWwurlkQBcgeuN5zs7bX7XdLnfF8nzFcMpirTjFZSbBGLm4Am+Ob5/z0YTrN
-	 oPf1BRlcQiMVw==
-Date: Wed, 16 Dec 2026 12:53:30 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Abhijit Gangurde <abhijit.gangurde@amd.com>
-Cc: jgg@ziepe.ca, allen.hubbe@amd.com, nikhil.agarwal@amd.com,
-	linux-rdma@vger.kernel.org, linux-kernel@vger.kernel.org,
-	Jiri Pirko <jiri@nvidia.com>
-Subject: Re: [for-next v6 4/5] RDMA/ionic: Accept CQ ring buffers as ioctl
- umem attributes
-Message-ID: <20261216105330.GI32164@unreal>
-References: <20261211092234.1169845-1-abhijit.gangurde@amd.com>
- <20261211092234.1169845-5-abhijit.gangurde@amd.com>
+	s=k20260515; t=1797418479;
+	bh=qcIZRdz0TQS1lnjkdxl/1rwW3B2FBZIZvcf+RmIgwjY=;
+	h=From:To:Cc:In-Reply-To:References:Subject:Date;
+	b=cXJ8lNIdg8ZEVv+5KIN8EPFi2zXPFp3sbnWThVp5pEGNBU5v2B19kc9sQGNQ2Yk0G
+	 N4BnKxsbgkbsEqEOO8lK+gUD7hSoHtgjtOkyh58o8qJexS56XijJkf4rzFacp2h+Xa
+	 7KbfOY39iI2QnQenSUfKVmuV1p2q5+BooNaMk9aNooNnpWv8/RZStuEme4cJEY1MfT
+	 dOeRPCx7dHHLaYUUKrp4DVPxB6cPGMTg05vCJK0jPV9mAwQzDTc66f1nKC/veN7tn3
+	 ZlaIbpE4AlDgp1kQI3hlYphEIn8uRxhGSDHVSjBFwkrETwMR+Q6w387EtIvpNeIvpc
+	 PXsRHvM1GeJ2Q==
+From: Mark Brown <broonie@kernel.org>
+To: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>, 
+ Takashi Iwai <tiwai@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
+ Trevor Wu <trevor.wu@mediatek.com>
+Cc: linux-kernel@vger.kernel.org, linux-sound@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
+ Weiyi Hsieh <weiyi.hsieh@mediatek.com>, David Cemin <dcemin@nvidia.com>
+In-Reply-To: <20261211100320.55882-1-trevor.wu@mediatek.com>
+References: <20261211100320.55882-1-trevor.wu@mediatek.com>
+Subject: Re: [PATCH 00/15] ASoC: mediatek: add MT8901 audio support
+Message-Id: <179735671902.5619.17136034217708297842.b4-ty@b4>
+Date: Tue, 15 Dec 2026 17:45:19 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,78 +62,74 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261211092234.1169845-5-abhijit.gangurde@amd.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-Mailer: b4 0.17-dev
 
-On Fri, Dec 11, 2026 at 02:52:33PM +0530, Abhijit Gangurde wrote:
-> Userspace can now pass each enabled CQ ring to create_cq as a
-> struct ib_uverbs_buffer_desc in a per-UDMA driver attribute, instead
-> of only as a raw address in ionic_cq_req.
+On Fri, 11 Dec 2026 18:03:05 +0800, Trevor Wu wrote:
+> ASoC: mediatek: add MT8901 audio support
 > 
-> Register two optional UVERBS_ATTR_UMEM attributes,
-> IONIC_IB_ATTR_CREATE_CQ_BUF_UMEM_0 and _1, on UVERBS_METHOD_CQ_CREATE
-> through ibdev->driver_def. Support is advertised to userspace in the
-> next patch, once the QP rings are handled as well.
+> This series adds audio support for the MediaTek MT8901 SoC. The audio
+> front end (AFE) is described by ACPI and its memory interfaces are
+> connected to SoundWire links, so the series adds the AFE platform
+> driver, a SoundWire DAI, and a machine driver for boards whose codecs
+> are attached through SoundWire without a DSP.
 > 
-> For each UDMA index in udma_mask, ionic_cq_get_user_umem() pins the
-> ring with ib_umem_get_attr() on the attribute for that index. The core
-> resolves the descriptor, so the ring can be a virtual address or a
-> dma-buf and the driver does not look inside it. req_cq->addr is not
-> used when the attribute is present. Without the attribute the ring is
-> pinned from req_cq->addr with DMA_FROM_DEVICE, as before.
-> 
-> A ring passed in the attribute must be exactly req_cq->size bytes, so
-> the page table given to the device covers the ring and nothing else.
-> Any other length is rejected with -EINVAL.
-> 
-> The ring page size is still chosen by ib_umem_find_best_pgoff() when
-> the page table is built, so a dma-buf whose DMA segments are not page
-> aligned is rejected with -EINVAL.
-> 
-> A ring passed as a virtual address descriptor is mapped
-> DMA_BIDIRECTIONAL, because ib_umem_get_attr() derives the direction
-> from the access flags. The core CQ helpers that map DMA_FROM_DEVICE
-> only take UVERBS_ATTR_CREATE_CQ_BUF_UMEM, not a driver attribute.
-> 
-> An attribute for a UDMA index that is not in udma_mask is rejected
-> with -EINVAL. The kernel admin CQ path passes no attribute bundle and
-> is unchanged.
-> 
-> ionic_cq_req and ionic_cq_resp are not changed, so older providers
-> continue to use the write command path.
-> 
-> Reviewed-by: Jiri Pirko <jiri@nvidia.com>
-> Signed-off-by: Abhijit Gangurde <abhijit.gangurde@amd.com>
-> ---
->  MAINTAINERS                                   |  1 +
->  drivers/infiniband/hw/ionic/ionic_admin.c     |  2 +-
->  .../infiniband/hw/ionic/ionic_controlpath.c   | 57 ++++++++++++++++---
->  drivers/infiniband/hw/ionic/ionic_ibdev.c     | 17 ++++++
->  drivers/infiniband/hw/ionic/ionic_ibdev.h     |  2 +
->  include/uapi/rdma/ionic_user_ioctl_cmds.h     | 15 +++++
->  6 files changed, 85 insertions(+), 9 deletions(-)
->  create mode 100644 include/uapi/rdma/ionic_user_ioctl_cmds.h
+> [...]
 
-<...>
+Applied to
 
-> -	umem = ib_umem_get_cq_buf_or_va(&dev->ibdev, NULL, req_cq->addr,
-> -					req_cq->size, IB_ACCESS_LOCAL_WRITE);
-> +	umem = ib_umem_get_attr(&dev->ibdev, attrs,
-> +				ionic_cq_buf_attrs[udma_idx], req_cq->size,
-> +				IB_ACCESS_LOCAL_WRITE);
->  	if (IS_ERR(umem))
->  		return PTR_ERR(umem);
->  
-> +	if (!umem) {
-> +		umem = ib_umem_get_cq_buf_or_va(&dev->ibdev, NULL,
-> +						req_cq->addr, req_cq->size,
-> +						IB_ACCESS_LOCAL_WRITE);
+   https://git.kernel.org/pub/scm/linux/kernel/git/broonie/sound.git for-7.5
 
-I see that you are passing slightly different parameters, and this, together
-with the IS_ERR(), !umem dance, looks strange. Since
-ib_umem_get_cq_buf_or_va() calls ib_umem_get_attr() internally, it would be
-better to reorganize your data structures and control flow so that you only
-need to call ib_umem_get_cq_buf_or_va().
+Thanks!
 
-Thanks
+[01/15] ASoC: mediatek: common: add memif and IRQ parameters
+        https://git.kernel.org/broonie/sound/c/e227ebf87160
+[02/15] ASoC: mediatek: mt8188: drop channel number register write
+        https://git.kernel.org/broonie/sound/c/aa6e997c1986
+[03/15] ASoC: mediatek: mt8195: drop channel number register write
+        https://git.kernel.org/broonie/sound/c/469f340fd66e
+[04/15] ASoC: mediatek: mt8196: drop channel number register write
+        https://git.kernel.org/broonie/sound/c/58d9c8520979
+[05/15] ASoC: mediatek: mt8901: add register definitions
+        https://git.kernel.org/broonie/sound/c/fb9a44996cd4
+[06/15] ASoC: mediatek: mt8901: add channel merge support
+        https://git.kernel.org/broonie/sound/c/eb7a4de7dda1
+[07/15] ASoC: mediatek: mt8901: add memif and IRQ helpers
+        https://git.kernel.org/broonie/sound/c/9df07cc3c75b
+[08/15] ASoC: mediatek: mt8901: add front-end DAIs
+        https://git.kernel.org/broonie/sound/c/d6c80bea1c05
+[09/15] ASoC: mediatek: mt8901: add mixer controls, DAPM widgets and routes
+        https://git.kernel.org/broonie/sound/c/ad954763bf54
+[10/15] ASoC: mediatek: mt8901: add memif data, regmap and IRQ handling
+        https://git.kernel.org/broonie/sound/c/3b92a5949359
+[11/15] ASoC: mediatek: mt8901: add SoundWire DAI
+        https://git.kernel.org/broonie/sound/c/615182d19bd7
+[12/15] ASoC: mediatek: mt8901: add probe
+        https://git.kernel.org/broonie/sound/c/7db4db145686
+[13/15] ASoC: mediatek: mt8901: add SoundWire legacy machine driver
+        https://git.kernel.org/broonie/sound/c/1113b44d452f
+[14/15] ASoC: mediatek: mt8901: set the card SSID from the machine parameters
+        https://git.kernel.org/broonie/sound/c/9547a1133460
+[15/15] ASoC: mediatek: mt8901: add Kconfig and Makefile
+        https://git.kernel.org/broonie/sound/c/14f6f99a6ece
+
+All being well this means that it will be integrated into the linux-next
+tree (usually sometime in the next 24 hours) and sent to Linus during
+the next merge window (or sooner if it is a bug fix), however if
+problems are discovered then the patch may be dropped or reverted.
+
+You may get further e-mails resulting from automated or manual testing
+and review of the tree, please engage with people reporting problems and
+send followup patches addressing any issues that are reported if needed.
+
+If any updates are required or you are submitting further changes they
+should be sent as incremental updates against current git, existing
+patches will not be replaced.
+
+Please add any relevant lists and maintainers to the CCs when replying
+to this mail.
+
+Thanks,
+Mark
+
