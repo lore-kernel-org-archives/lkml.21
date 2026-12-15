@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797346697;
-	b=vOlk6oQeqxYn6qaLB2gEr6rxlUY2m+UAXSlibdSolABqGiECSbBPac8n3VmbVAZRnsWb
-	 xIFBhT3DXYEzezEAnO8xsAbLreGp5A/b08XAz6UYPhrZnDPZPh5OsLI0F2Ix4wx5zQk7q
-	 m55mePCS40D7M+v5EgQ8U00rEcRhUs8XKoz7OJwpCfhRCynv3WgMd6glwZyL1LjEyx3au
-	 XO2Q4R3e0FGDShnLOOjFSObEVEZ4UYai3MXYb+Kiko+b2uGxgfpJ6sKY1+CUqdgCcDdhr
-	 IIk2xfMKnw8j0MDWnQSjL2TAUVkN72SplOy+OXRphbQ5Qgs2CzVSTwEwZFskL63jKxQ==
+	t=1797346705;
+	b=uOfLODnQVSKdbT2Jq16W6pTUZUDED6v3DEhHMTWG/TfZZt/WuDOqxgZUB1ezODXuKrxR
+	 N3PBGscfIapofTnEO648A61CyRhzR5OUC/3CE793M7CGCzMTPg6hqMI7rfDOVQVFLspvG
+	 ahINvAPbxQr1/DY4bo8KPLBGSk6YuOAjFuAVNwc6Z6ichTCaCpBtCEKTHop/wY+PkPOZZ
+	 IET4mjP644aDxh4vWMSwgJkQISg10B5V/5n0WZxXt4Izaq/L3EfM0Rqvbu2Ei0NdpnoWu
+	 y4X1b9f1lvDDUIewGRvn4+OdhmfZWfv6Mg5CKa4uYsPxyA/uJBaDhNHkYX0E8aiNjWQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346697;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Content-Type:MIME-Version:Content-Transfer-Encoding:From:To:Cc:
-	 Subject:Date:Message-Id:In-Reply-To:References;
-	bh=kkX0l254CFC54HXv4GcMbll85+MpxOH0iyB4oIJV9hE=;
-	b=iHpJXgu9DjMaVmyI5zQleWEONU2tVjhm1oFNwec7w+sKgR9ReU42CqSFl6zIaTv6fFRY
-	 RMTP9WnvZ+yNu8Ncb8lXA98MlAlGy2emoFSIUF7ZRthZDuA1GFkHMomZX+k59ehfYLVlp
-	 5WHSzd6sqUYIdiOdEaW2JvQJo7dsd3Zcsr1VITdNLtx+OwvsBX9MqfJB3HBux9Q0iIiqL
-	 DombkpN40JT6f7cKKLPfDQII6+vsedcqDnfERBlxeNEOpXhTRAxAe3Z0hQkcF8GgxfqdM
-	 qaxjH7ZX5R9wjjsJDHV34HlShqS9nhb4rBBMGMfEzNhQBEboHEr+kIjDxZIMzp0QjOQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346705;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=lJuCkKr0HnpmsTukD/P4cckFdoqTaEVnouSVbI+NGiE=;
+	b=foeviWRFca/HMqx18Henrlw+/09pQwjmFXnBwvvIw4FjY3ELBh88SOGqBEsWeiWssHWw
+	 RlG5j769kNXcm4kNOMOa6nZSMghZPUrr+8T9AvM248+GFliumBLngIs/nUsUCLnq06uD0
+	 qVbt1rtRtmtw+Nr72Pbq5MImbtfdmPJWsyYFsBFhlByXPQISuLUJGaqqk8/5tgl5RD3Mv
+	 vZvKGTP145lAftYeysVAH0EFp4CPqOojPKOvHQ12DInnPUBUJf/LP9z3Gqb6/opY+ySmp
+	 Q7QWPe5nr/+bVqkhZYahDk2oIcsxL1AvvSj/eInx36tFQ7wNKJnYDKHmCOs2RCyaqyA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EC0Z3pby;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L3lpkD3b;
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 94ED1606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:58:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 94ED1606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 330E4606A31F;
+	Tue, 15 Dec 2026 14:58:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 330E4606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=EC0Z3pby
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f0481b35c9so5538175ad.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:58:16 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=L3lpkD3b
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797346696; x=1797951496; darn=vger.kernel.org;
-        h=references:in-reply-to:message-id:date:subject:cc:to:from
-         :content-transfer-encoding:mime-version:content-type:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=kkX0l254CFC54HXv4GcMbll85+MpxOH0iyB4oIJV9hE=;
-        b=EC0Z3pbyp0Ca5toiSoXSTHd7MTafg5HIMb6LodbgM7+KxZN0FE8shECFi2/B5CvyHf
-         65Cxa8xodOOl/P2ELuL3K+MWK6iKkPf44bTTOr2njOVVtZxUtCxY7C4qPZ7ly+Ztlxi4
-         h+kBupsHqVFHg7Jq9AIUvnV9PkSszPY+VVVEVLCaUhwvFB3muPFcnJF4xT8UTXShYPPy
-         MNM8fZhi7ZJEkyNxhF7+QpwqN9RhQ91V8QmLCvbB3yuQubtesv8ZN570B3NagCMpoiCR
-         2rZ6HWKcVOkjPosTULu+IOVCVT6etet9XxUxeDNGLnN4Kv8hiNzoJN/QV4xkG6vL2DKA
-         d6Og==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797346696; x=1797951496;
-        h=references:in-reply-to:message-id:date:subject:cc:to:from
-         :content-transfer-encoding:mime-version:content-type:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=kkX0l254CFC54HXv4GcMbll85+MpxOH0iyB4oIJV9hE=;
-        b=C8PAElMB/xSgW0Hm1qZoHgd1fR2bOZwryPFvFecscU5RefoZBl9etiOTINCwzjQjXn
-         OougAGlRNlmkmX2BuRwYiytcXhhOpybrp5Ya3EVvD5YUUEOwQ/KpSITNbIVvhqQpGJB0
-         sdUw+RuufwUKuR7Bk2hbt7O3i58bLLqiqlaHNcL5+ikooMKeoBCpTD+eRlL2XCBtwzuj
-         ZWCQ41Zhy7V6lzmXnvmBG8zxs1YmguVepmC+RgHvocw5U9vzipXDWIVLXVvPGAfIZFeX
-         xv/w2Qh7NZRVCbFiXztY7z3CsOyTgPK0c9vXU1+hMoQTZZDHNjkyiKkQnQknnXdue3yR
-         pXaA==
-X-Forwarded-Encrypted: i=1; AL+hErFrWvoaEwjGCquNNeE9jZnf2tlFLCv1k5x4ACo8COyXAmTdcJA+m2oFU3Eu2YXcTTtSELdZZkUJJsrNDvc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGNlTLm0AwXuRe8d/LWZGAjnf8Te6iTgvYhdP4LFBOV1py75DN4
-	8/HcEEgPbSczVaVi+ghpjdRB0YOU9n0wheFhwG5R63bSNUOUcr2Tzd8g
-X-Gm-Gg: AZFdTZfukJP44a2S/ldzX785uxEMruSZAo8KE5XTXFNuaD9rLLEQCxY1ZfU6IgfXAgd
-	oNQQP/NKL5+xL69ITKygebCUkXQPLjVyG5OTwg98ltsC3/lHVV5+JXDPF6sPkchvevZoJDJGWQy
-	JoLuGjQ5gshx4uyQ2wfBaVwj+Ryxm3ojdfJQlZKWR4/0WMVPIx/COmP9n3RqS+RoHaACyHiOS0x
-	f8dcaH/Che06SZyraG4+L2dpvqzM8P6H8Q68DlAX2TgyNXpOfSyThXsdWBQvQBA7sAaXJ0O5euB
-	H1U02+Q/p0sf/6AMDT+Z3TUvo5Sn3MK6f+Rq6y1e1DIutzaiVz435TYI79GkiOVAvcRjSmTjHR8
-	OovwEYzc0ghDz66yD/FSFeW5Gzmytkp1RVfDgXf4sbtWHRkwb305GtWENXGjRianToOIROiSRIQ
-	pDtzgmDNojvpwfWLj6vIOpG8c6At/kNeXkZ594/Uxlp/EEefj+dbAaL9E0n8Rs5hwqvS83K/S85
-	EvTqTCtIKUCBG/z6l5ow27AayQsUxK6x6PjdJLKdO4I1aigxVYpJCGJi6RHfLrz4TQ6BCx1mWYs
-	PylSSpqlmscd3lB0qn62yUe58hf+gnwdI56kZmnreziFsxvJ5RN+
-X-Received: by 2002:a17:903:1a10:b0:2f3:eaae:72bd with SMTP id d9443c01a7336-2f5047b96damr19672725ad.60.1797346695842;
-        Tue, 15 Dec 2026 06:58:15 -0800 (PST)
-Received: from [127.0.1.1] ([43.224.245.226])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f5095e38bfsm22885835ad.7.2026.12.15.06.58.08
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 06:58:15 -0800 (PST)
-Content-Type: text/plain; charset="us-ascii"
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797346705; x=1828882705;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=lJuCkKr0HnpmsTukD/P4cckFdoqTaEVnouSVbI+NGiE=;
+  b=L3lpkD3bppF6chWYsfak04/v94iKJqO3VZFH/a0GCnNg0NHDDYgqpA+c
+   cqwzc51nB0SlhXTxK8JzSO1jD3gTR9yl3xfpoIidmOWqMdETfJbD9aZVW
+   fEs7c93jRZJU+hMWoEV1v8pHfvJbaSlpjchpQq02fSSs7V8bHX+2Y8XQF
+   t7LrOktu4NybwGIt7GlBIenb5C2TJgxUS7f3wWIbk34fw8gxIzBIQxs9i
+   5iHHj+rPLKTo1WBVzWD7EJhq1yXtPqTua00CzHCgvvD5p79Tw2yz2RIJX
+   Kye83atV946CwDeOUE3fnqqOY3xdZe/IJ7lHaPl966nIawBrtnEFmWcV0
+   A==;
+X-CSE-ConnectionGUID: 8s2J7vPCSJOSKCoIFOYZHw==
+X-CSE-MsgGUID: 09n7L4MtShSyvRNcSTh7Aw==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6356231"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6356231"
+Received: from fmviesa011.fm.intel.com ([10.60.135.151])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 06:58:24 -0800
+X-CSE-ConnectionGUID: uCMSY5x/TzSgP2VbIH7ryQ==
+X-CSE-MsgGUID: 1MacUerMQrONMqZM3EmQGw==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="18762527"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa011.fm.intel.com with ESMTP; 15 Dec 2026 06:58:19 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdTyq-00000000JFD-1fi0;
+	Tue, 15 Dec 2026 14:58:16 +0000
+Date: Tue, 15 Dec 2026 22:57:17 +0800
+From: kernel test robot <lkp@intel.com>
+To: Kyle Switch <kyle.switch@motor-comm.com>, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@google.com, kuba@kernel.org,
+	pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
+	conor+dt@kernel.org, andrew@lunn.ch, hkallweit1@gmail.com,
+	linux@armlinux.org.uk, Frank.Sae@motor-comm.com,
+	netdev@vger.kernel.org, devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev, ming.xu@motor-comm.com,
+	xiaolin.xu@motor-comm.com, jianmin.wang@motor-comm.com
+Subject: Re: [PATCH net-next v30 3/3] net: phy: Add driver for Motorcomm Quad
+ 2.5GbE phy
+Message-ID: <20261215224433.cPSNiw6U-lkp@intel.com>
+References: <20261214104254.2019202-4-kyle.switch@motor-comm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,43 +89,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 7bit
-From: zhidao su (Xiaomi) <soolaugust@gmail.com>
-To: Kayra Cizmeci <kayracizmeci@gmail.com>
-Cc: Peter Zijlstra <peterz@infradead.org>, Tim Chen <tim.c.chen@linux.intel.com>, Vincent Guittot <vincent.guittot@linaro.org>, mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com, linux-kernel@vger.kernel.org, lukasz.luba@arm.com, rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org, void@manifault.com, arighi@nvidia.com, changwoo@igalia.com, sched-ext@lists.linux.dev, qyousef@layalina.io, christian.loehle@arm.com, pierre.gondois@arm.com, sshegde@linux.ibm.com, elif.topuz@arm.com, qiliang.yuan@linux.dev
-Subject: Re: [PATCH 03/20 v4] sched/eevdf: Reset lag at wakeup when prev CPU has been idle
-Date: Tue, 15 Dec 2026 22:58:06 +0800
-Message-Id: <179734668668.2168950.11576230504418038432@mi-HP-ProDesk-680-G6-PCI-Microtower-PC>
-In-Reply-To: <ayFGYs8LuRNTorAg@scheduler.schedules>
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org> <20261211141119.1442608-4-vincent.guittot@linaro.org> <d576a9e3f2885540895860b644f88e9272921e3b.camel@linux.intel.com> <20261215103723.GA1925483@noisy.programming.kicks-ass.net> <179733908188.2077884.4981915008191500893@mi-HP-ProDesk-680-G6-PCI-Microtower-PC> <ayFGYs8LuRNTorAg@scheduler.schedules>
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214104254.2019202-4-kyle.switch@motor-comm.com>
 
-> FWIW, looking at DEQUEUE_SAVE alone is not enough as Prateek said
-> earlier in one of the versions. Class changes use it too. And in that
-> case we need to really increase it.
+Hi Kyle,
 
-Agreed, DEQUEUE_SAVE alone is too broad. I re-tested with the condition
+kernel test robot noticed the following build warnings:
 
-  if (!rq->nr_running && (!(flags & DEQUEUE_SAVE) ||
-                          (flags & DEQUEUE_CLASS)))
+[auto build test WARNING on net-next/main]
 
-on the v4 series:
+url:    https://github.com/intel-lab-lkp/linux/commits/Kyle-Switch/dt-bindings-net-Document-Motorcomm-YT8824-PHY-package/20261214-184252
+base:   net-next/main
+patch link:    https://lore.kernel.org/r/20261214104254.2019202-4-kyle.switch%40motor-comm.com
+patch subject: [PATCH net-next v30 3/3] net: phy: Add driver for Motorcomm Quad 2.5GbE phy
+config: sh-allyesconfig (https://download.01.org/0day-ci/archive/20261215/20261215224433.cPSNiw6U-lkp@intel.com/config)
+compiler: sh4-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215224433.cPSNiw6U-lkp@intel.com/reproduce)
 
-- setpriority() on the only runnable task (flags=0xa, DEQUEUE_SAVE|
-  DEQUEUE_NOCLOCK): no idle_seq bump; the sleeping pr/ttyS0 task kept
-  vlag=19612 (seq=0, idle_seq=0) across its wakeups.
-- a fair->RT class change via sched_setscheduler() (flags=0x4e,
-  includes DEQUEUE_CLASS): idle_seq bumped, then sleeping tasks lost
-  their lag via reason=seq, as expected for a real class leave.
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261215224433.cPSNiw6U-lkp@intel.com/
 
-I also checked the other DEQUEUE_SAVE users: a cgroup group move
-(flags=0xe, DEQUEUE_SAVE|DEQUEUE_MOVE|DEQUEUE_NOCLOCK) did not bump
-idle_seq; affinity migration and CPU hotplug use the same initial
-DEQUEUE_SAVE, and the actual move uses DEQUEUE_NOCLOCK, where the
-migration stopper keeps rq->nr_running > 0, so no bump happened either
-way (a pre-existing limitation, not caused by this condition).
+All warnings (new ones prefixed by >>):
 
-I might be missing another flag or path that should count as the fair
-queue going idle (DEQUEUE_MOVE, hotplug?), but "skip DEQUEUE_SAVE
-unless DEQUEUE_CLASS" seems to separate the two cases. Is that the
-right direction, or is there a better way to tell a transient same-task
-dequeue from a class-leave dequeue?
+>> Warning: drivers/net/phy/motorcomm.c:4175 expecting prototype for yt8521_write_page(). Prototype was for yt8824_soft_reset() instead
+
+-- 
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
