@@ -1,58 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797294308;
-	b=NbxYEpWtgwuae2qt3z0ux0I0cuA/YZTLLwL5rmj0NgmMJ0GC+Sslyo33XK43xmbsuKf9
-	 FF9mvXfhxXVZDooE+U1THTHfQ5OE5EzQKg0cGqrtsnhVVj1ac4PtOQQwQIlp6ezYOzkzH
-	 R2S2Sj/m3PdArCXCp3GKwFhipLjOPlNZOtddnlmsshityWCcX/UtJPVlrxwCcJIeIvVRO
-	 Ij641WpuIiBfy4CDPoLB4B5DCWKZjjrOukefkLbr3hF4DNOZYkH/r+sPGbZJJoAt1vSn2
-	 pTatJxi6G+M1qA2zV+aZ6KRtVg79yxNw8d3qLlwMnmG+EN0h7xwSBk+SI7X4HuqD5jQ==
+	t=1797294333;
+	b=ihtV5FSiT87SxT4uVAGn4U1Z6V+eXzIiSHQDND4ocNVcHr/BKIXCRg6sDGAAY8h6jFtM
+	 hhJaqhpqnWotjiAF6RQdyu3cca2EeRT6IRr9V/3HZ8Dti9ecsDsLKKLbMly7jFILyWJLj
+	 Dg6eVQKQqlry/BjoxPrH0cKo8UARJSxOL4udDsrXEwkIZTGOnZHqHgUAFQlrW9EyHc/oG
+	 GGJgGZPXNBFUPb3XcW+trsHELNn02Rlr+/+nGuHCXo5MiSvfIo8nw7QAbl89G2gGDGyek
+	 Dc9HPXGK1QcdYeB6jUzwQjWyz1fYFFbINkgXW8dtoYKCmdmfh+N9Ms5l/+6CrFBy6Tg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797294308;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797294333;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7m7K2YLAdxKhhj3Zg7JYEgjzVuo8QXw8peM2yPfDZEo=;
-	b=ZL87ftwLceLTMZl7a0WMcbgQcWdJgrQMkZ7HfZny1B10u/a5G4H4vGSCSEZWjw/+oEpd
-	 DwkmfEdCjlrzLda5cxklKx0dhwIx0djNOS8r2HTiS02DzEDVgdzB4MllmftXPzg4cy1cw
-	 o+c1vq/8upDOQW3OWjLguzvJ+Qyk2SGEcIh2BMs1yqQlX+v+s5eNKjM64uuD0Ut/4fdDR
-	 dBs5aes/Z2rIJgxVaGCPVqEHRrL43PsRZStYpLf0eif40J9KLUA3Cy8FzXwW6SdOb5vX9
-	 L1eEX+n5LLu6YVmmOKQK1zNuyGXxcPXo1N/dATq0QnSh2A+qlhJYeAGgr5aZ2IRtETA==
+	 References:MIME-Version:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To;
+	bh=VcR1NT3ykEy3opmxxQL84/LKGZDeZEESVgx2pzxnO68=;
+	b=pkYwjsw+XXxUjljnbqo1U/sAI/2IUYOkRakdVGdl2S7xbTDJ+Zvig15RRII7jnv7WlqS
+	 nnwT5WkgEKWVTANi5qQcm9kv+tfCE6kv0Gwr2Y04sglqncGab5laHQjSwCMR8xUhJkFYi
+	 /WdtuVRsjFGtfNxulM2/omn0MJMHrVUxff2c2dG8Znh5wESvEpFHMgAX6vUOOC2j1lBm3
+	 yeiin9aWcoLAVQyJh3MlYBba88ZjCkyGRwhjFItz2RdE6wKQbkXuDgySIsk0XsMaZtvsr
+	 gFbo7fAUyqY24ueLgc64nkdRxIKbv++Gqf8OnNHO+qVfo4PAnHfDv4I4Ew5w+XvyTWA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHL71c4F;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0DRZGZv;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F099606A31D;
-	Tue, 15 Dec 2026 00:25:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D94C606A31D;
+	Tue, 15 Dec 2026 00:25:32 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nHL71c4F
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DBED01F00936;
-	Tue, 15 Dec 2026 00:25:04 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=e0DRZGZv
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 726BE1F00936;
+	Tue, 15 Dec 2026 00:25:32 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797294308;
-	bh=7m7K2YLAdxKhhj3Zg7JYEgjzVuo8QXw8peM2yPfDZEo=;
+	s=k20260515; t=1797294332;
+	bh=VcR1NT3ykEy3opmxxQL84/LKGZDeZEESVgx2pzxnO68=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=nHL71c4FurPKaql2rWA23BITXeEqjCniH9jGDYcBlBr2clu8HTiXvLOgX34b2L+HG
-	 UFRMtNZCt4BIjkI9fWheMJjH/kUvQzdyE5V2TqimQm9o0Nwh6ZXHp8PHVkGkSsV25e
-	 J68h36uvoyIw2+u2MdwHTxXAupfMqIg6lD5D20dB0QuJcyWWc5PN2iG5Gbfa0etssO
-	 kVXhNs0sRt65WveOhL5iNwK8e+Pve6FZeyjV0QLOCj0R2gXdnjPRyYcdWRldKSOPsp
-	 f1R48kenbaaP9ZYr8PcVxOO1noX4qTLgrRo43c+KqSrm7hj9kVoBz0t9uhvMt1qRmg
-	 AIEyRWN/wwYxQ==
-Date: Tue, 15 Dec 2026 00:25:02 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Akhilesh Patil <akhilesh.patil@linux.dev>
-Cc: jic23@kernel.org, andy@kernel.org, krzk+dt@kernel.org, robh@kernel.org,
-	dlechner@baylibre.com, nuno.sa@analog.com, conor+dt@kernel.org,
-	joshua.crofts1@gmail.com, siratul.islam@linux.dev,
-	maxwell@maxwelld.cc, u.kleine-koenig@baylibre.com,
-	linux-iio@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, akhileshpatilvnit@gmail.com,
-	akhilesh@ee.iitb.ac.in
-Subject: Re: [PATCH v3 1/2] dt-bindings: iio: chemical: Add aosong acd10
-Message-ID: <20261215-deviation-yam-4234f4e903b4@spud>
-References: <cover.1796958811.git.akhilesh.patil@linux.dev>
- <aacf4b0bcbf9aa91dc6b7348dead329503052c6b.1796958812.git.akhilesh.patil@linux.dev>
+	b=e0DRZGZvNrWPQAUwf1yhLR6rl5Zazh2GVi8jaD7fnNwC6j7tw6V+7xO3GNeDUU/4D
+	 3Unk5V6IU6NLL1N3Fn9QC4Hi5rilU9WQBgkYuFSCYv/AIHjBFKlcy3QpxgYHUfOxaH
+	 +RQbMd0uFr79iothpm5w/03nBtPALnjQIcXDRcFXlKZxdZ7gVyxbrF118GF+TVk9fD
+	 SryIvTOyOwYddQIgw4Pf6URs0SR0HCzRRlGRHcKr6y8Bty3D8/ZZUGTVvENK4obWeT
+	 H5K4eD2iRXlQsSuesGtegSHg5KuqwHVc5APKPK6OB5zHwY52ufmqzWtC2Qy7GNwS+C
+	 scat1BGbJiEVA==
+Date: Mon, 14 Dec 2026 16:25:31 -0800
+From: Wei Liu <wei.liu@kernel.org>
+To: Thomas =?iso-8859-1?Q?Wei=DFschuh?= <thomas.weissschuh@linutronix.de>
+Cc: Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
+	Borislav Petkov <bp@alien8.de>,
+	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
+	"H. Peter Anvin" <hpa@zytor.com>,
+	Haiyang Zhang <haiyangz@microsoft.com>,
+	Wei Liu <wei.liu@kernel.org>, Dexuan Cui <decui@microsoft.com>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	linux-kernel@vger.kernel.org, linux-hyperv@vger.kernel.org
+Subject: Re: [PATCH] clocksource: hyper-v: Drop the non-x86 compatibility code
+Message-ID: <20261215002531.GB2903366@liuwe-devbox-debian-v2.local>
+References: <20261204-hyperv-clocksource-cleanup-v1-1-a4f1fd3c6bdc@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,28 +63,19 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="+jCWJeZY3saj2Nlf"
+Content-Type: text/plain; charset=iso-8859-1
 Content-Disposition: inline
-In-Reply-To: <aacf4b0bcbf9aa91dc6b7348dead329503052c6b.1796958812.git.akhilesh.patil@linux.dev>
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261204-hyperv-clocksource-cleanup-v1-1-a4f1fd3c6bdc@linutronix.de>
 
---+jCWJeZY3saj2Nlf
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+On Fri, Dec 04, 2026 at 08:20:50AM +0100, Thomas Weiﬂschuh wrote:
+> The clocksource can only be built on x86.
+> 
+> Drop the unnecessary compatibility infrastructure.
+> 
+> Also drop the now unused driver-specific define from
+> the architecture headers.
+> 
+> Signed-off-by: Thomas Weiﬂschuh <thomas.weissschuh@linutronix.de>
 
-Other than Jonathan's comments,
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: changes-requested
-
---+jCWJeZY3saj2Nlf
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayCI3gAKCRB4tDGHoIJi
-0hdUAQDGJ0n/DHrkHRY3bNyuIJZdn6ToKvGl6nw5Ng8f6PjqQQD/XcTKx/RoPd/O
-nDlytUH8tM/Xq5s5vK4eefe5UNL7GQE=
-=Pthe
------END PGP SIGNATURE-----
-
---+jCWJeZY3saj2Nlf--
+Applied to hyperv-next. Thanks.
