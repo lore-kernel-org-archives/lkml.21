@@ -1,71 +1,83 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797341262;
-	b=kO2gs2NzOb0KIb7F7NDlBvl7M0NoC5dqNqRGcUj03sqWp+CX94ACjX5X5goHyYqxYPD3
-	 QoaFYIPxtd9eXQ9nJAX23A/+gkfIukOki1XKiLll71c3itVCfi0UApgcG8TEAzo2VksPu
-	 OOYY7jfh1Vdqqu7hNSkOr/olUHbfe9cuJnuaHG67QyRyV6cwgGnqx0RWHXWtTsSEhrQLW
-	 X7i0kXKke3UT5yZHZ/WQMA+uPvy+8yp8i/3Aqj/p711wgY2difisyDh/aLCgv+/Jh5NHa
-	 o7dqmZ9fUdu9WmiAfEKHoIuo1GJQzCmbOvVnTTD9FCVg6aBlSRxSx8huqDB4JfxEeJw==
+	t=1797341258;
+	b=R0xez/x7FlH21w9jvt7GxenktebP1u+Ash+Zq+sEfXuj1T2HXin8KTLNaD/o8Ese0rR6
+	 s9EZs7yTFvDjfBBXl824wRMnJmp+eUClQrLr1Z2XhWfKKOUBNOlMvKIRfieEDThsv/GVM
+	 blrCBy/BCP68LXSQHWK6eemqBY1moJo1bFuNpejaF7DUOQ89Rv2SoiHI2YJBl59r4BbEb
+	 HB9VgPbBj4k5UDzlCJKhIqK/ffOTNQabHqG3xRwxRku9AVHB/gVksAzMCgQd9WI5HixW6
+	 Vop+Noal5Y62pYj4TsnGtq74IFfpHWKDxmwW/cMxnFxJG+X3b1Fd8a2x1hR62y0nZ9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797341262;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=IiUI/Lh9z8Gye/0SSFx7OBec3KN17sglqbxRnKDk+t0=;
-	b=ynraytOjCXk65n4RnNHJ4nrMJsZHLnCUlrEiLlZcIFoMxcTzHQeZXfdUDqnb/h7KOrK2
-	 uFn1Gz5+i5to7BELHeczXhtxo//qxxO6FYWLMuB5q617zpcqDwoOML8GcUGnl7vHhBohN
-	 JVvSK4li3CGJDCXWH8k/mvUOdkpTtFle0XtR2KesQuCfUln5BX47m0YBkdgKZ0SdAYucr
-	 xikvn6YrzkIrVnos1LXijxbUrC4Tq1UySTRdU2Jj1qLy3nuKK1yLCnQglb3sUeg8VRs8n
-	 ZFXq71Dcpn1kTFadisiJ6vy5utMA5uwLZlSFm3LdPFTaMqmlq6EZCNp58dbLDp2VT7Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797341258;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=AG7jPD4L1RW08Zv3UeHtzFxd7hEVgkDaC5IsXsCscRs=;
+	b=JKJAmj+AjRseIlj6BC73cvjwtmtSEKxZ9X0bsjD8hrC5k8tN0O26I70zQ37ob36Pibzl
+	 jVX+zPeKI4j8Cdb8geEYh+4Im+O9nam5bVBtu78uIDKxHLGBnMmZ0CWt6DFL+sYCfetsM
+	 0Fw7BravbCmmXMOouY/O4dJqoxCmXApJnvmZBnLjpMl6JqugXfQkk3d0PXDGEJOBT0TNl
+	 wz8VSQUIediQxBF5iNNJ1g37hGVC1U7f2oxEJOIlaDdYnXXSEQFGxm1NKFPvFDqe4QUUC
+	 lghpnd1H134NdY0YeDS8s8VeNig0iTqIxE3NTNBnDQnM0yxBt8BhL60h5EwbqQ4QPSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eoyxGsXW;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cXyaECtE;
+	arc=none smtp.remote-ip=192.198.163.5
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.5])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id E032A606A332;
-	Tue, 15 Dec 2026 13:27:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D86D606A31D;
+	Tue, 15 Dec 2026 13:27:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D86D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eoyxGsXW
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 4C7DD1F01567;
-	Tue, 15 Dec 2026 13:27:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797341261;
-	bh=IiUI/Lh9z8Gye/0SSFx7OBec3KN17sglqbxRnKDk+t0=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eoyxGsXWqpvd/ClE4JjHP6oJ1mNxdnHbu0/B+4yT8K0SELOaUSmVKxdStY4wHv+Xn
-	 HLrPSRXIKKgYyxMm3bM++vDGDqlp7KPljWvA6YtzzkTbbEg9GRbBtSVVsjnyNF2i6r
-	 aKiR8kjSWAOvbIZqEtCk7wMREIsgrMHO+5vcMwX5zTxtXzZ/QNqR9vgagNWl+fGcJq
-	 VUWxEx18/Eaj5iUqH0184wyrOFMoKDNe2PtQgZ/moQ/X/RU9gfICnQQ5n4UWRSxOxh
-	 X3iWoyrTvfTdkbDJBoJZ81SaWhAEMR7bZm93J/tJ8ep1aBhSR6SIS/ZXCBY2km8EwS
-	 81qbr3EHSd6Jg==
-Date: Tue, 15 Dec 2026 14:27:37 +0100
-From: Bartosz Golaszewski <brgl@kernel.org>
-To: Aditya Choudhury <mail@inferno0230.in>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
-	Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>, 
-	Neil Armstrong <neil.armstrong@linaro.org>, Manivannan Sadhasivam <mani@kernel.org>, 
-	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>, 
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, 
-	"Joerg Roedel (AMD)" <joro@8bytes.org>, Jassi Brar <jassisinghbrar@gmail.com>, 
-	Srinivas Kandagatla <srini@kernel.org>, Amit Kucheria <amitk@kernel.org>, 
-	Thara Gopinath <thara.gopinath@gmail.com>, "Rafael J. Wysocki" <rafael@kernel.org>, 
-	Daniel Lezcano <daniel.lezcano@kernel.org>, Zhang Rui <rui.zhang@intel.com>, 
-	Lukasz Luba <lukasz.luba@arm.com>, Herbert Xu <herbert@gondor.apana.org.au>, 
-	"David S. Miller" <davem@davemloft.net>, Robert Marko <robimarko@gmail.com>, 
-	Guru Das Srinagesh <linux@gurudas.dev>, Viresh Kumar <viresh.kumar@linaro.org>, 
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Wesley Cheng <quic_wcheng@quicinc.com>, 
-	Frank Li <Frank.Li@kernel.org>, Krzysztof Kozlowski <krzk@kernel.org>, 
-	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>, linux-arm-msm@vger.kernel.org, 
-	linux-phy@lists.infradead.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev, linux-pm@vger.kernel.org, 
-	linux-crypto@vger.kernel.org, linux-usb@vger.kernel.org, dmaengine@vger.kernel.org, 
-	linux-mmc@vger.kernel.org
-Subject: Re: [PATCH v2 09/22] dt-bindings: crypto: qcom,prng: document Camano
-Message-ID: <l3wgxodckppaul6n3bijinsvto5xezdqhpacxhfs2s3bz4g2qz@xrw47vrfwsqu>
-References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
- <20261214-sm7550-soc-id-v1-v2-9-05cf157bf454@inferno0230.in>
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=cXyaECtE
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797341259; x=1828877259;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=LpKeVP+y6exMd4xBCcnoG9+zAiTjKFA3LECRlXhnPsI=;
+  b=cXyaECtEEvNs+mUMvzPr+/Q7bRQ44/rsXPT7AcTcg1r7B0CJYMG10EHn
+   1Hk5i3io43VGNki/sgVfm268Gx9F+ExPPU0IpxWHBvEHobguiKTP8OW4J
+   srIbGaLxK633dES8sDh43KebBAdQoUxEGmhOgJ8ukG1fo/W6wt0KZrw7X
+   cTiLFL9nRk5kVlAU0AhX0YNz0tqFZNqc8I2xOr6DBBEBAL8H/ak0X86Hm
+   J7bistwhlVK296PDtwazRQWAaQf3m6ucozJXBM0p+h4ry0GmUXkP988ok
+   CfxsuqMFJUGp+Hib14UxB6dg/cQVOp1/R/H6THsmagvAHoBDwSNI8BWxX
+   A==;
+X-CSE-ConnectionGUID: b4Xyk0g8RkWlwHTm6ROB/g==
+X-CSE-MsgGUID: a3bsk3UPTrO/zyVa/59wmg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="654695"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="654695"
+Received: from fmviesa008.fm.intel.com ([10.60.135.148])
+  by fmvoesa115.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 05:27:38 -0800
+X-CSE-ConnectionGUID: UTMq76DpTSi9CmiZ4UmMKQ==
+X-CSE-MsgGUID: BglaUalpTQ+ehxyHOdoi+A==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="16915136"
+Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.129])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 05:27:35 -0800
+Date: Tue, 15 Dec 2026 15:27:32 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Ashmit Kumar <work.ashmitkumar@gmail.com>
+Cc: Jonathan Cameron <jic23@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Dan Carpenter <error27@gmail.com>, Mark Brown <broonie@kernel.org>,
+	linux@analog.com, linux-iio@vger.kernel.org,
+	linux-staging@lists.linux.dev, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/2] staging: iio: addac: adt7316-spi: Fix DMA-unsafe
+ SPI transfers
+Message-ID: <ayFARL0flO3H7UMH@ashevche-desk.local>
+References: <20261212120144.6836-1-work.ashmitkumar@gmail.com>
+ <20261215130347.3369-1-work.ashmitkumar@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,12 +89,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261214-sm7550-soc-id-v1-v2-9-05cf157bf454@inferno0230.in>
+In-Reply-To: <20261215130347.3369-1-work.ashmitkumar@gmail.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On Mon, Dec 14, 2026 at 11:06:27AM +0000, Aditya Choudhury wrote:
-> Document Camano SoC compatible for the True Random Number Generator.
+On Tue, Dec 15, 2026 at 01:03:44PM +0000, Ashmit Kumar wrote:
+> This 2-patch v3 series fixes DMA-unsafe stack-allocated SPI buffers in
+> adt7316-spi.c and removes the remaining spi_write_then_read() call in
+> favor of a per-device DMA-safe buffer.
 > 
-> Signed-off-by: Aditya Choudhury <mail@inferno0230.in>
-> ---
+> Changes in v3:
+> - Split the change into two logically isolated patches:
+>   1. Fix DMA-unsafe stack buffers in spi_write() using a per-device
+>      struct adt7316_spi_state with devm_kzalloc(), IIO_DMA_MINALIGN,
+>      and a per-device mutex (keeping Suggested-by: Andy Shevchenko on
+>      this patch).
+>   2. Replace the remaining spi_write_then_read() call with
+>      spi_sync_transfer() and explain why rx_buf is cacheline-aligned.
+> - Drop the unrelated #include <linux/interrupt.h> reordering.
+> - Add the missing blank line after st->spi = spi_dev in probe.
 
-Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+You ignored at least one of my comments. There is nothing in the above
+changelog about that. What's going on?
+
+P.S. I suggest you to limit use of AI.
+
+-- 
+With Best Regards,
+Andy Shevchenko
+
+
