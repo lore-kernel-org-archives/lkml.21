@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.226
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.151
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303082;
-	b=5d5UJcSgSrufaqdLFPp7Fk7JA26CKUEqSoT+PrFEpH8zi1Jb9BjEE+Caop2GTBu/LDSA
-	 33l/KZE++fbvMCBuqeqzqHYDFHdH1fZodfSoS44tcj4DG8PA0C4+eifxKkF5VsLEzB9ms
-	 vWweyn01XhfUdW61aOF0Qs676quCXBllrUmYF4qbBtkUq1rjzLvV2Ig8ZKhntbQ04rzFz
-	 oUT4lMDQbWnpLZTADqoEHsv3Em88UG1adsv7trxI/WhhZl6UKokUM1mNMlJFgrLifUto3
-	 UyXNfHWy5+TuLkVUedD1CxV4KqhKqrzT89PCnSWXFnDvcgemJlzs9pERd5LIuDC3JuQ==
+	t=1797303088;
+	b=q8OLu39UUc/OFlwWfC/qC8ZM6M4q0ibgard87Qpl+T4fT0//ipgTysFwetCNdBHjnVIg
+	 CjxEEq8qFezqAEYIRgvkadZLARh7yqk+caBPyOtVzYHdTkaKbcwQesPJPC3GyqsOVQBcO
+	 TzFcbEKoJj0qU550w/4U6qFIP0+iQQT6jhwmANJ6eY5eG9T+pOh0icbnKnKLJ74uI4sCN
+	 VnpEWa1V6ksUo4vV55MH++yTWCSEJsFBtN//pOSEc+RNuNgmPz3K0zDyTHWYqfauRiTaf
+	 z20oEriCvIhIR97c0Xs8nzgCm+MVh9wV4Sk3qApnoQtqWbgDmmukUKJpvq1xbCj3miA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303082;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303088;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=T8Jdk3+whO9dkaIk9xogF4Ph1hYy4NrAGirERJgytNw=;
-	b=nriYK+cX1d4V653OZg/w2hLkIdjdDWl+xNOwP2QlT+lVx/qnj89+WoSDsa5D9gUbTxqk
-	 vPwvpPXYGbo7qGW3Lex/hm4D1OyGa9r25Oi5AT/nw5708YeDyfnLGa6zWHzXxWoAv/r+a
-	 JG2Nc23Hbk7jhZon6PJo9kphFzMFnqH/KuzwuRiZ0qyPWPaWtW3+t9PEHHImPQpTP74xD
-	 Rn/JvP3ImaoU2Uw1Pu5zoFWSzXy47iVw4aE82/7SUUsAbdG9rR9PD5wXLfiUR7UALokWV
-	 rXkEKI582h6BJWemWr5kp2CDY+q8QC4dbuek5vPA0V1s/ByrAQBBlMcyHpsl8n8ZbGQ==
+	bh=/X+Sf7sRcDUMbgyTFAKTr7r3Nj2n5++gegzShY4H4UM=;
+	b=q6pJjNkHVivI4Wf7vgUqA7FG8MwHN00z3Q947n3/6YWleqpdZ+CB5wLJhm721hN8oDZR
+	 Sl6I6fRCJnwf9SvjxBGjMVR6WrUU6OAv1MARHCsiKlQmyyP7mV3MpwaQgrR04OL+Lnptu
+	 OIyLlQ1L9pMXuPo3ov1KcwNdFG8djSEJLUGISNH3fUiUBkIge9w2LTv0Seuw3ZDBx00Vb
+	 8IcdkfYC9fl7r3WMpruHHwuKwLUI5wpogTuYWsIB2YCwSGZH7jJziQrrKOOjjH4AMi2O2
+	 Ox7YrsqSYey/Jmg3/h9l6D8ss50F3jmamOmiXhq6ck8mmml+3hMvnE83mbq3GD73Jdg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ldfs5niG;
-	arc=none smtp.remote-ip=95.215.58.226
-Received: from mta1.migadu.com (out-226.mta1.migadu.com [95.215.58.226])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iwchgU6+;
+	arc=none smtp.remote-ip=91.218.175.151
+Received: from mta0.migadu.com (out-151.mta0.migadu.com [91.218.175.151])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD4D6606A683
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:51:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AD4D6606A683
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCD05606A69C
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:51:27 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCD05606A69C
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=Ldfs5niG
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=iwchgU6+
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=kRv11TyRHFRaHN6HIFs7GlubKEEEvXznvOgh26qH53g=;
+DKIM-Signature: a=rsa-sha256; bh=qi12q9E/gSscmKh+jRIYEu2vr5INqzZssRSGVbsGgs0=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797303079; v=1; x=1797907879;
- b=Ldfs5niG0VaWE5/5xuEZPZQkIJJgM+1Y47IWudZ+EYog3E4mmS+NQ5VqGoQBgIS4DfpkfFZO
- JhC7O1H5gpE9bc/h56pHq1qkKP4lQlxXDgxcN6nYqPXvZy0dPZ0Y5Wcy4y53JnnHRdB3WoNta8z
- JYTMaN33RnK6zLsGF28Jxdsw=
+ t=1797303086; v=1; x=1797907886;
+ b=iwchgU6+4wGcWLeCL31GKOfW2qY9W78YirAzDkV3HnUL1SHhrwVDQXsT4nv+4XwXkLUML799
+ g0dwimVbUz8ezG354JxefjP+IGRR06FhZaa5sMAMr3XWIU9SYWXOPEwV8AtOnBexahrXheEv+b+
+ TfXeJmPFZni/FOd4Sc5kQU7A=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id a5072dfbe39ccbd8;
-	Tue, 15 Dec 2026 02:51:13 +0000
-X-Mizu-Trace-ID: a5072dfbe39ccbd8
+Received: by smtp.migadu.com with ESMTPS id 03601271bae47ff9;
+	Tue, 15 Dec 2026 02:51:18 +0000
+X-Mizu-Trace-ID: 03601271bae47ff9
 X-Migadu-Flow: FLOW_OUT
 From: Denis Benato <denis.benato@linux.dev>
 To: linux-kernel@vger.kernel.org
@@ -68,9 +68,9 @@ Cc: platform-driver-x86@vger.kernel.org,
 	"Hans de Goede" <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH v19 16/20] HID: asus: expose XG Mobile identity and firmware information
-Date: Tue, 15 Dec 2026 02:50:42 +0000
-Message-ID: <20261215025046.275202-17-denis.benato@linux.dev>
+Subject: [PATCH v19 20/20] MAINTAINERS: add maintainer for the ASUS HID driver
+Date: Tue, 15 Dec 2026 02:50:46 +0000
+Message-ID: <20261215025046.275202-21-denis.benato@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261215025046.275202-1-denis.benato@linux.dev>
 References: <20261215025046.275202-1-denis.benato@linux.dev>
@@ -85,281 +85,35 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The identity query also reports the mainboard part number, the serial
-number and the part number of the station, and the 0xCE 0x03 query
-answers with an 8-byte binary blob followed by "tag, length, data"
-fields where GEN holds the station generation and VER the firmware
-version.
-
-Collect this information at probe time and expose it read-only on the
-HID device:
-
-  /sys/bus/hid/devices/<bus>:<addr>.<intf>/xgm_model             (PRO)
-  .../xgm_serial                                              (SN)
-  .../xgm_mainboard                                           (MB)
-  .../xgm_part_number                                         (PNUM)
-  .../xgm_firmware_version                                    (VER)
-  .../xgm_generation                                          (GEN)
+I already maintain the ASUS drivers in platform/x86, know these
+devices well, have contributed in reviewing and bugfixing and have a
+lot more work pending so I volunteer on helping making this driver
+better: give hid-asus.c and its sysfs ABI file a dedicated entry
+and list me as its maintainer.
 
 Signed-off-by: Denis Benato <denis.benato@linux.dev>
 ---
- drivers/hid/hid-asus.c | 193 ++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 191 insertions(+), 2 deletions(-)
+ MAINTAINERS | 7 +++++++
+ 1 file changed, 7 insertions(+)
 
-diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index 2e0ba2de5099..ac2bb99822c8 100644
---- a/drivers/hid/hid-asus.c
-+++ b/drivers/hid/hid-asus.c
-@@ -76,6 +76,7 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
- /* XG Mobile station protocol on FEATURE_KBD_LED_REPORT_ID2. */
- #define ASUS_XGM_CMD_QUERY 0xce
- #define ASUS_XGM_QUERY_IDENTITY 0x01
-+#define ASUS_XGM_QUERY_VERSION 0x03
- #define ASUS_XGM_INFO_LEN 32
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 20f89db25d5d..00b8913a79d6 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -4318,6 +4318,13 @@ L:	linux-hwmon@vger.kernel.org
+ S:	Maintained
+ F:	drivers/hwmon/asus-ec-sensors.c
  
- /* Identity string fields, each "TAG:value;" inside the query answer. */
-@@ -83,6 +84,12 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
- #define ASUS_XGM_TAG_SERIAL	"SN:"
- #define ASUS_XGM_TAG_MODEL	"PRO:"
- #define ASUS_XGM_TAG_PART	"PNUM:"
-+#define ASUS_XGM_TAG_GENERATION	"GEN"
-+#define ASUS_XGM_TAG_FIRMWARE	"VER"
++ASUS HID DRIVER
++M:	Denis Benato <denis.benato@linux.dev>
++L:	linux-input@vger.kernel.org
++S:	Maintained
++F:	Documentation/ABI/testing/sysfs-driver-hid-asus
++F:	drivers/hid/hid-asus.c
 +
-+/* A version field is a 3-character tag, one length byte, then the data. */
-+#define ASUS_XGM_TLV_TAG_LEN	3
-+#define ASUS_XGM_TLV_HDR_LEN	(ASUS_XGM_TLV_TAG_LEN + 1)
- 
- /*
-  * Every station answer echoes the report id, the opcode and the
-@@ -250,6 +257,8 @@ struct asus_xgm_info {
- 	char serial[ASUS_XGM_INFO_LEN];
- 	char model[ASUS_XGM_INFO_LEN];
- 	char part_number[ASUS_XGM_INFO_LEN];
-+	char firmware_version[ASUS_XGM_INFO_LEN];
-+	char generation[ASUS_XGM_INFO_LEN];
- };
- 
- struct asus_touchpad_info {
-@@ -5460,6 +5469,157 @@ static bool asus_xgm_is_supported_model(const struct asus_xgm_info *info)
- 	return false;
- }
- 
-+/**
-+ * asus_xgm_tlv_str() - Extract a "tag, length, data" field
-+ * @dst: destination buffer
-+ * @dst_len: size of @dst, including the trailing NUL
-+ * @buf: answer of a version query
-+ * @len: size of @buf
-+ * @tag: three-character tag to look for
-+ *
-+ * Return: 0 on success, -ENOENT if @tag is missing or its data does not
-+ * fit in @dst.
-+ */
-+static int asus_xgm_tlv_str(char *dst, size_t dst_len, const u8 *buf,
-+			    size_t len, const char *tag)
-+{
-+	const u8 *p = buf + ASUS_XGM_RESP_PAYLOAD;
-+	const u8 *end = buf + len;
-+	u8 n;
-+
-+	/*
-+	 * The payload starts with a binary prefix and then the fields.
-+	 * The station pads between fields with 0xff, so the tag is sought
-+	 * at every byte rather than walked as a packed list. A match whose
-+	 * length is invalid (e.g. inside the binary prefix) is skipped, not
-+	 * treated as the field being absent.
-+	 */
-+	while (end - p >= ASUS_XGM_TLV_HDR_LEN) {
-+		if (!memcmp(p, tag, ASUS_XGM_TLV_TAG_LEN)) {
-+			n = p[ASUS_XGM_TLV_TAG_LEN];
-+
-+			if (n < dst_len && end - (p + ASUS_XGM_TLV_HDR_LEN) >= n) {
-+				memcpy(dst, p + ASUS_XGM_TLV_HDR_LEN, n);
-+				dst[n] = '\0';
-+				return 0;
-+			}
-+		}
-+
-+		p++;
-+	}
-+
-+	return -ENOENT;
-+}
-+
-+/**
-+ * asus_xgm_get_version() - Query the firmware version of a station
-+ * @hdev: HID device
-+ * @info: identity structure whose generation and firmware_version fields
-+ * get filled in
-+ *
-+ * Return: 0 on success, negative errno on failure.
-+ */
-+static int asus_xgm_get_version(struct hid_device *hdev,
-+				struct asus_xgm_info *info)
-+{
-+	size_t len = asus_report_len(hdev, FEATURE_KBD_LED_REPORT_ID2);
-+	int ret;
-+
-+	if (!len)
-+		return -EINVAL;
-+
-+	u8 *buf __free(kfree) = kzalloc(len, GFP_KERNEL);
-+	if (!buf)
-+		return -ENOMEM;
-+
-+	ret = asus_xgm_query(hdev, ASUS_XGM_QUERY_VERSION, buf, len);
-+	if (ret < 0)
-+		return ret;
-+
-+	/* Bound all parsing by the bytes actually received, not by len. */
-+	len = min_t(size_t, ret, len);
-+
-+	if (len <= ASUS_XGM_RESP_HDR_LEN ||
-+	    buf[ASUS_XGM_RESP_REPORT_ID] != FEATURE_KBD_LED_REPORT_ID2 ||
-+	    buf[ASUS_XGM_RESP_OPCODE] != ASUS_XGM_CMD_QUERY ||
-+	    buf[ASUS_XGM_RESP_SUBCMD] != ASUS_XGM_QUERY_VERSION)
-+		return -ENODEV;
-+
-+	asus_xgm_tlv_str(info->generation, sizeof(info->generation),
-+			 buf, len, ASUS_XGM_TAG_GENERATION);
-+	asus_xgm_tlv_str(info->firmware_version, sizeof(info->firmware_version),
-+			 buf, len, ASUS_XGM_TAG_FIRMWARE);
-+
-+	return 0;
-+}
-+
-+/**
-+ * asus_xgm_drvdata() - Get the drvdata behind an XG Mobile attribute
-+ * @dev: HID device the attribute is attached to
-+ *
-+ * Return: the asus_drvdata of @dev.
-+ */
-+static struct asus_drvdata *asus_xgm_drvdata(struct device *dev)
-+{
-+	return hid_get_drvdata(to_hid_device(dev));
-+}
-+
-+static ssize_t xgm_model_show(struct device *dev,
-+			      struct device_attribute *attr, char *buf)
-+{
-+	return sysfs_emit(buf, "%s\n", asus_xgm_drvdata(dev)->xgm_info->model);
-+}
-+static DEVICE_ATTR_RO(xgm_model);
-+
-+static ssize_t xgm_serial_show(struct device *dev,
-+			       struct device_attribute *attr, char *buf)
-+{
-+	return sysfs_emit(buf, "%s\n", asus_xgm_drvdata(dev)->xgm_info->serial);
-+}
-+static DEVICE_ATTR_RO(xgm_serial);
-+
-+static ssize_t xgm_mainboard_show(struct device *dev,
-+				  struct device_attribute *attr, char *buf)
-+{
-+	return sysfs_emit(buf, "%s\n", asus_xgm_drvdata(dev)->xgm_info->mainboard);
-+}
-+static DEVICE_ATTR_RO(xgm_mainboard);
-+
-+static ssize_t xgm_part_number_show(struct device *dev,
-+				    struct device_attribute *attr, char *buf)
-+{
-+	return sysfs_emit(buf, "%s\n", asus_xgm_drvdata(dev)->xgm_info->part_number);
-+}
-+static DEVICE_ATTR_RO(xgm_part_number);
-+
-+static ssize_t xgm_firmware_version_show(struct device *dev,
-+					 struct device_attribute *attr, char *buf)
-+{
-+	return sysfs_emit(buf, "%s\n", asus_xgm_drvdata(dev)->xgm_info->firmware_version);
-+}
-+static DEVICE_ATTR_RO(xgm_firmware_version);
-+
-+static ssize_t xgm_generation_show(struct device *dev,
-+				   struct device_attribute *attr, char *buf)
-+{
-+	return sysfs_emit(buf, "%s\n", asus_xgm_drvdata(dev)->xgm_info->generation);
-+}
-+static DEVICE_ATTR_RO(xgm_generation);
-+
-+static struct attribute *asus_xgm_attrs[] = {
-+	&dev_attr_xgm_model.attr,
-+	&dev_attr_xgm_serial.attr,
-+	&dev_attr_xgm_mainboard.attr,
-+	&dev_attr_xgm_part_number.attr,
-+	&dev_attr_xgm_firmware_version.attr,
-+	&dev_attr_xgm_generation.attr,
-+	NULL
-+};
-+
-+static const struct attribute_group asus_xgm_attr_group = {
-+	.attrs = asus_xgm_attrs,
-+};
-+
- static int asus_xgm_led_set(struct led_classdev *led_cdev, enum led_brightness value)
- {
- 	const u8 buf[] = { FEATURE_KBD_LED_REPORT_ID2, 0xC5, (value) ? 0x50 : 0x00 };
-@@ -5785,9 +5945,29 @@ static int asus_xgm_init(struct hid_device *hdev, struct asus_drvdata *drvdata)
- 
- 	drvdata->xgm_info = info;
- 
-+	ret = asus_xgm_get_version(hdev, info);
-+	if (ret < 0)
-+		hid_warn(hdev, "Failed to query XG Mobile version: %d\n", ret);
-+	else
-+		hid_info(hdev, "XG Mobile: firmware %s, generation %s\n",
-+			 info->firmware_version, info->generation);
-+
-+	/*
-+	 * The attribute group is not devm-managed: a creation failure is
-+	 * fatal and unwound through asus_xgm_init_err, while on the unbind
-+	 * path the removal is gated on xgm_info exactly like the creation.
-+	 */
-+	ret = sysfs_create_group(&hdev->dev.kobj, &asus_xgm_attr_group);
-+	if (ret) {
-+		hid_err(hdev, "Failed to create XG Mobile attributes: %d\n", ret);
-+		goto asus_xgm_init_err;
-+	}
-+
- 	drvdata->xgm_led = devm_kzalloc_obj(&hdev->dev, *drvdata->xgm_led);
--	if (drvdata->xgm_led == NULL)
--		return -ENOMEM;
-+	if (!drvdata->xgm_led) {
-+		ret = -ENOMEM;
-+		goto asus_xgm_init_err;
-+	}
- 
- 	/* Keep the pre-existing asus:xgm-<uniq>:led name: it is ABI. */
- 	name = devm_kasprintf(&hdev->dev, GFP_KERNEL, "asus:xgm-%s:led",
-@@ -5820,6 +6000,9 @@ static int asus_xgm_init(struct hid_device *hdev, struct asus_drvdata *drvdata)
- 
- 	return 0;
- asus_xgm_init_err:
-+	/* Safe no-op when sysfs_create_group() itself failed. */
-+	sysfs_remove_group(&hdev->dev.kobj, &asus_xgm_attr_group);
-+	drvdata->xgm_info = NULL;
- 	drvdata->xgm_led = NULL;
- 	return ret;
- }
-@@ -6062,6 +6245,9 @@ static int asus_probe(struct hid_device *hdev, const struct hid_device_id *id)
- 	if (drvdata->listener.brightness_set)
- 		asus_hid_unregister_listener(&drvdata->listener);
- 
-+	if (drvdata->xgm_info)
-+		sysfs_remove_group(&hdev->dev.kobj, &asus_xgm_attr_group);
-+
- 	if (drvdata->xgm_led)
- 		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
- 
-@@ -6086,6 +6272,9 @@ static void asus_remove(struct hid_device *hdev)
- 	if (drvdata->listener.brightness_set)
- 		asus_hid_unregister_listener(&drvdata->listener);
- 
-+	if (drvdata->xgm_info)
-+		sysfs_remove_group(&hdev->dev.kobj, &asus_xgm_attr_group);
-+
- 	if (drvdata->xgm_led)
- 		devm_led_classdev_unregister(&hdev->dev, &drvdata->xgm_led->cdev);
- 
+ ASUS NOTEBOOKS AND EEEPC ACPI/WMI EXTRAS DRIVERS
+ M:	Corentin Chary <corentin.chary@gmail.com>
+ M:	Luke D. Jones <luke@ljones.dev>
 -- 
 2.47.3
 
