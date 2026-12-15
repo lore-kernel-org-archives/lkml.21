@@ -1,94 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797377112;
-	b=VlG7X+jbz2qGt1enTjI4WGeHf9LMIW4i/4DcFUxjyO9Q3PM1HAOxcOKopNMgI4Uvbcnq
-	 Hil8qmVyXOcndO7UySWiN45U7WSk4nn7LpvPLOGR54AjjLQRGeRuJojkG9XzxyWW3aUB5
-	 4B2CSZUG2D592Q7iU1jrZOPzassKb42cN9H18mP7DgVtFaySelWRD1H640zNfLosIe8N6
-	 r2W/bcSeuqPGnCjC9XPs+mS+dvY/c4XH4x3Gx+iHHP6pCzuICGvjun/LKtjVTpnkTh7YW
-	 6bLLkQ+ymBeQhnmHoXj/BxvyvSg4HmjTTcBShCiT9PkRgfhRyA1J7Xv7jsGh0+n7yeQ==
+	t=1797377191;
+	b=oU99jT68CaJAdmud88J55/y1QKLfkyfCAyueY5144L4w6oZTFYM2a0r3LvFYNprJeS0I
+	 HPRtqAW/vToZUrVrd1/2VUgU6lKSpm/XD0yCRZtqO0W7k9uK4LiDMX0FdrWX782GU2HDU
+	 uDhHfBYvnLMUhB9IfTB8QOf3OUmDMjthXxDHVn55ZR4oB+d9lDlQUYDLqebua1ne6JKuN
+	 O4Ri7PVCO+jSw/hTI0uafzSlSbFx2dm1mElIe4Onz5yT7rraWY/oXBhWsa55x6wcCdTs7
+	 NZHqjavV1Q6Fjwgv/FCXEj5R38mHB0WC+wmN6O/MayS+gDYL3njr+ONoN1UI93CFACg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797377112;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=PIh+W6qqsX9lUvKumJU1isJmnsL5hptEyCYLZ5cdX+Q=;
-	b=bmI+CK8igbuLrmFbGYg8CXUU1Ob4I2UeLAFquxuJn0x9ejmPg0zwwH+ht9zCKVU1VV11
-	 cWoj/E6kDsw7dPd4FCOtrZGl1yVUnuyw5HYLil8ahNKYGSA3T1MhSlBNteAuy55EKuNgK
-	 u08RbYpoBJZ03DT+3AaWqKuF6Kd5bkNPzSWEZD3vU9QkDHitF4c3t/TJsZT2FnW3d2SPz
-	 5XGEV9wV2tCxdG5x5BkFShWHFnqEn0z5Goa8REQlDfmYQRsQuwplcbDse8GFPcHUbWh1Y
-	 igpd9t0BNU2IkOER/z50x+2NU/ydZ7tTlcN0MFQJ8cehDR77yfAtIsDiEyVWsCSsVTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797377191;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=pJYBEfCrn1K6QLYYlaqAXwRC3BwpunE2JJaSDz6qPy4=;
+	b=E5SnzGSNCKVMDISDQcMgWMMcgAA2xUbYyXrrA0SD1VSb4GufH7grk7Wv0VLa8IOLEuDf
+	 Lg8Mi3rfgAMyrc5bMRApO6Y3vvDdyXI6eTmYSq7wx/3w/5j9AEblkkKQGNfKOoLP28hx0
+	 n3pVXMdqYe7KePMTPxkJSjGxaTD4RTaMl+Q9neoS90SINwgR6kJSriqxnJam+sJcbOZYK
+	 u12g6sShDLIhMRrJ7Cav+on+YkgvGwQtrLhc6v248Jvbzipc69gFjmjenaeyU/lVvbdOK
+	 9UAhpn3ZeFJzqGIL3QtN9KwpEPlpZtUtwgjC5b/Fq8DpDGQD49fPtPE/5C45zTOuEgQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b="rpaUS4I/";
-	arc=none smtp.remote-ip=209.85.210.176
-Received: from mail-pf1-f176.google.com (mail-pf1-f176.google.com [209.85.210.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRLJv3kW;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C445C606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:25:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C445C606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA981606A31D;
+	Tue, 15 Dec 2026 23:26:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=rpaUS4I/
-Received: by mail-pf1-f176.google.com with SMTP id d2e1a72fcca58-8b612fd74e1so609514b3a.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:25:11 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797377111; x=1797981911; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PIh+W6qqsX9lUvKumJU1isJmnsL5hptEyCYLZ5cdX+Q=;
-        b=rpaUS4I/KKjw36okAyHMB6krHG6rkhReho/pDAgoki0dec0yqAvr5gWLDpArNCu3k2
-         VV38pyE++ckGxd5iD5f1s4J5kr6lVUm28Y8/E+x7GtUpU5N/9TTQG6DlwKO/SToL/Ky8
-         T7Hn3saKARki0jqyfomkaTY9Yw8ZXhAmqoc5/sp5kucm2jUxu26rx2ZuPqhI/rZAZx3D
-         A7S0tHx4sikmDXADnbt2wOUp/JlcDMJi/EBFnF8/3byYJa2T7b06YtukEm9LecviyLd9
-         8Y1VesLHCgVX/BHWwNb+HFJW23aW5X4DwJbk5Xaao1ggXPXd+dAO2e/CLG0V469K+05S
-         94dg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797377111; x=1797981911;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PIh+W6qqsX9lUvKumJU1isJmnsL5hptEyCYLZ5cdX+Q=;
-        b=ItuxpaW0VgiLvzb5tVD45Xpq80BtXJ8jwrkDGzu2NgO9fV6m7O9in4wFdVjoxjCkKT
-         PLZwdy3q00cFVhh9uVnaCR1vwFu7jOt60GgxW5FSZ97k93ma707ZXG2+jkD0qmb1aRHT
-         YNP25UYbkVKEmam972IiMyyVoH6fbXK1pyLzL9jegJWhqhqTMxceKy50LFiC0MOMO5Ez
-         AdilO3wE9+6z44APEmb2ehym9HrjctafNjeNNY27JFRKQYsbzul6PskmvmqfRCy4dQh5
-         Mwbt/hav0R1GlrKxXnsnquvbRunh/nhPkeQ9TIWXXBYf6bbAlqLd+Iyt4tkgDNHq1a56
-         Rp6A==
-X-Forwarded-Encrypted: i=1; AL+hErEMP0HU1JzOgVxjFjYg/oCwGBxJze7qh73amyowYnnRvm7vmOAiCV1mV43kelKLM24Z5+UX6Ity5MxAJcM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHMNgthh9NFpTcBW9BJFD2CHDRmJKnTdSf2LVI0PvVJ3zQgMGso
-	Yi5r6RfekmpKeieGjmS1cDGUHnKL3VNyuSjFAZVeo8Kz4Mur4B2i3Ko5L3bu765xmDI=
-X-Gm-Gg: AZFdTZeNQnKcCUw6Vwu5Q9bCG5JWWqkG5BHGHNWt2fKiXLPhcyCqDbNsCH91NjOqDBq
-	Ju7scGp+JY5fFxeDEVSwQEHZ9459zuHbBqhF0u2smIFwXPpo8LVOzByTVvjAX2HqM7SYgIwFLFw
-	SNIlji80Z7zRwyE/U0kynfzmD9Q4XwCKgf79uP8NXxit4db5CkK903moNPf5+s2f0698nYzNQOh
-	u4/YnrhmDTzi5qVxe73ErekIjTmAlCf4XaC5g6DKKcob5WprGIaO/HlcYaZmAzTXv6SNhP2RntA
-	PJ6Z5l6JMDZL+kteGwm1JdBI6Ml1HsSRlRf7WqeRm50YSmkFRSVQnkAvJKdoqidsc1p1C9hDXq5
-	BtixeJ6qgaQnVoCgkCju7ZZC/e3Wm1m2oet/TV3KSr9AUmVc1io/39iCYVLGsX/fjjU+FvQCmmU
-	esHZgplEF0NxKD/rJp26NiCw7VyxeAGXwe8oWulEw4lgJCqQvD8JB7hrfIMriONiSxzUPMXWV+M
-	pBsJskCX/wMmz3d+1/qTKhr0UlLFqMmdhC2bY7xv9Cgxb5hj3EN+R8orO7OBED7z6vDHILV26H8
-	pAMr6opneGsdbXsHpbJPdqq6/6j9hIwMw5CC1vbUYpWGmdSEyvFZ2Fh5gmBD474hZe3KSyr1AAp
-	6J3lTrfuvZJ2/Foly9i8PnfHy0+/b/liuQwsQrA40/tDAfC4L
-X-Received: by 2002:a17:90b:1d0d:b0:3ac:a521:953 with SMTP id 98e67ed59e1d1-3b9461a727dmr800011a91.46.1797377111014;
-        Tue, 15 Dec 2026 15:25:11 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934ba4acesm6220043a91.7.2026.12.15.15.25.10
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 15:25:10 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: Caleb Sander Mateos <csander@purestorage.com>
-Cc: io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261129224706.822216-1-csander@purestorage.com>
-References: <20261129224706.822216-1-csander@purestorage.com>
-Subject: Re: [PATCH] io_uring: only run task work once for
- SETUP_DEFER_TASKRUN
-Message-Id: <179737711014.161376.1936653675102156167.b4-ty@b4>
-Date: Tue, 15 Dec 2026 16:25:10 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HRLJv3kW
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98E6C1F00936;
+	Tue, 15 Dec 2026 23:26:19 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797377190;
+	bh=pJYBEfCrn1K6QLYYlaqAXwRC3BwpunE2JJaSDz6qPy4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=HRLJv3kWGMZ7D395v3GqgR32+XfSYWMuhqaf9thpijDvbez9G8u+fj0GjuLASlpkb
+	 mzYahvpDAZZlI/34ij28TiREpTPfJpAVmNphRAKRVn4mX+P1fZDR3EShp8vdMC75Ha
+	 jGnyiZbd+cg1A/GC65wOeKChBVuSZPGU4A1dHMhU3Crk0ztz3ba++o65SPy1uHbLpZ
+	 5PNtbOS5J5R3OLI/KidsdJX1IWM0rVFP24/Esc3UF838CYNOWz0rLnTuMqH98nW2nr
+	 gDSROVe5RRqKFLKdoPo781rK73qvKqhTOoj6Kg1h5F+F7qrwhmSheAKQXXbIRtFTcV
+	 48Sqo2roYXM0g==
+Date: Tue, 15 Dec 2026 23:26:16 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Fuad Tabba <fuad.tabba@linux.dev>
+Cc: Will Deacon <will@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Shuah Khan <shuah@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+	kernel-team@android.com, Marc Zyngier <maz@kernel.org>,
+	Oliver Upton <oupton@kernel.org>, Lorenzo Stoakes <ljs@kernel.org>,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+	linux-kselftest@vger.kernel.org, Fuad Tabba <tabba@google.com>
+Subject: Re: [PATCH v2 00/11] kselftest/arm64: Add coverage of interactions
+ with KVM to fp-stress
+Message-ID: <5ac51c6f-9bde-453a-9858-60e85dfb1150@sirena.org.uk>
+References: <20261105-arm64-fp-stress-kvm-v2-0-81a5172468f0@kernel.org>
+ <179710104258.2795047.9674963313956268958.b4-ty@kernel.org>
+ <6b0178c3-f455-4417-bf55-2a225c7c8788@sirena.org.uk>
+ <20261215202100.1264462-1-fuad.tabba@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,34 +66,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="vgljfRiV/EPgk8xq"
+Content-Disposition: inline
+In-Reply-To: <20261215202100.1264462-1-fuad.tabba@linux.dev>
+X-Cookie: Slow day.  Practice crawling.
 
 
-On Sun, 29 Nov 2026 15:47:04 -0700, Caleb Sander Mateos wrote:
-> An io_uring_enter() syscall on an IORING_SETUP_DEFER_TASKRUN ring with
-> to_submit and IORING_ENTER_GETEVENTS set will execute up to
-> max(IO_LOCAL_TW_DEFAULT_MAX, min_events) task work items while the
-> uring_lock is held for io_submit_sqes(). This optimization was
-> implemented in commit 44f87745d5f2 ("io_uring: optimise locking for
-> local tw with submit_wait") to avoid acquiring the uring_lock mutex a
-> second time for the task work. However, io_cqring_wait() is still called
-> afterwards. It calls io_local_work_pending(), which loads the contended
-> mpscq tail again. And if any task work has been queued concurrently (or
-> is in the middle of the two-step mpscq push), io_run_local_work() is
-> called, which takes the uring_lock again to execute the task work.
-> 
-> [...]
+--vgljfRiV/EPgk8xq
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
 
-Applied, thanks!
+On Tue, Dec 15, 2026 at 08:21:00PM +0000, Fuad Tabba wrote:
+> On Mon, 14 Dec 2026 01:50:20 +0000, Mark Brown <broonie@kernel.org> wrote:
+> > On Sun, Dec 13, 2026 at 01:22:37PM +0000, Will Deacon wrote:
+> >
+> > > I think kvm already has selftests with a harness for running guest code,
 
-[1/1] io_uring: only run task work once for SETUP_DEFER_TASKRUN
-      commit: 36efebd418204f390bca76cc88147fb212014452
+> > I did consider this, and did actually try that way a while back.  In
+> > general my experience with selftests referencing code from other
+> > selftest suites has been that it's a relatively frequent source of
+> > breakage, the typical pattern is that the tree being referenced will
 
-Best regards,
--- 
-Jens Axboe
+> I tried porting fp-stress-vmm to the KVM selftest library, with the
+> magic of AI, to see what it would involve. I think the library is the
+> better place for it, but it's not straightforward, as Mark noted. Other
+> suites can't build against the library, since it doesn't have an
+> equivalent of libcgroup.mk, so fp-stress would have to run a binary
+> built under kvm/.
 
+Yeah, that sounds about what I was seeing - it's not impossible but it's
+a bunch of work, most of which is in the build system, and the result
+has clunkiness that it's hard to get excited about unless you do even
+more work.
 
+There's a project here with kselftests providing libraries in general I
+think, this should be easier than it is.  I do have a backlog of half
+done kselftest build cleanup stuff I need to get round to, but that's
+all for more basic issues.
 
+> In this series, the duplication already isn't free. The IPA size is one
+> place where the two differ (see my reply to patch 8). If other suites
+> could build against the library, moving the VMM to it should be easy
+> (famous last words).
+
+Having done it it's definitely not free, my thinking was that the cost
+was pretty much all up front, once it's there anything that breaks it
+would most likely be an ABI break or extremely shiny new architecture
+that's a lot more invasibe.  As a VMM it's pretty dumb so if there is a
+generic enough library it should be able to fit, it was the getting to a
+library in an ergonomic fashion bit.
+
+> FWIW, I tested this series on QEMU (VHE, NV and pKVM hosts) and on an
+> Apple M4 (pKVM).
+
+Thanks!
+
+--vgljfRiV/EPgk8xq
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmshzJgACgkQJNaLcl1U
+h9BaCAf+MMwT7CMroTymYy6TTQvju/VTKn87q8UcLW0SeahP2hU1DQfugEgooEPU
+Lk1DAjlA2wBPBBsL1v3Khb/UxNmzNZ44wk0m9yLwLXZqtKTfaMGZWDZp69NxyM6D
+pTcheGInbSKi+MjSb0O5AxFWiTBtYSkQlZCos6rqqzXiaBk9l5h92+zc+cAn3dPa
+c1s6veujd+RMwJMQD5BnoOycSqgu23DWbzc5cj7SQGSeHxeYcVa0pX4sBc0H4Wy+
+6ewfmDdEHfslNO0grxegIDm39L0KZABnJgdSvBpCOA6Blaui6v7SzKqn0umlkjKg
+eF9suVWL+/BI5ws8igHDhgKF2ustcQ==
+=d9gt
+-----END PGP SIGNATURE-----
+
+--vgljfRiV/EPgk8xq--
