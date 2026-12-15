@@ -1,113 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347907;
-	b=VmO+RUF8E3kqAnTzIHaatRXhWFL0M8Cdn0RGkv2xFiHs/BTALs7IXLO92eFYZRsht7dc
-	 w+RWou6WggUbPtqBLP6rkjBBVu5hZwQJcngjT2J1JSF8JaWVRI8X0zA1eqPN3d8d7QBqG
-	 dkmGxf76bzU4oSR66zCqbr3GycDxE72NEixJYuh3ahuI4PJPYZp7JMCe9eoeyvM0KVziz
-	 bRJIKcO68+jRTz7vOEbB5/cHrVgPN6TEcX8w0tU0gOBWDb+tTKTpT0H0wcSuwmQhZTGS3
-	 b+c39HKv+jPHY6MODKAuVLjmFoDMdTLzPu3kjPBCkrG4rPeTP3CKw2+C5Pm5OqmRcYQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347907;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=bRH0L+3oLOaqHTlv/kKkpiQ7tJ828FQmaEShp/5IwxA=;
-	b=dJtuLHW5KLwbHQjE66cPQOrpwQ8/FhtOSsgpsXKEDvUxmSzfouq8I+KFoMk/o+O/EjsW
-	 M2OEzKjtPAQ06dSbbrIsg1/EK2YZK9Fa6XIjiJVwTCphyZQSyNgqA9NELc50hKoyBnvJO
-	 9h7ViS9Hldlzic4FhZP2Uppj81EokxykKVoRe5a374dzR4E7X7f2MG8DD9PB9/73TuPe4
-	 KudJhtGjMrVCeQxIId+9j58bxwFeavOS3iNbgCgXjXu7GUeGRZ6MN+S3OSdr3iKfToPpJ
-	 NCX/7W3lpEQqoQcWbJ4sMM7psJrccKQALi5nDq4GGold9oIHFh16x66OMb5X4q+Rh4A==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pC2L6zo6;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KnssbpcR;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797347909;
+	b=BfrYzNu//N10gL+PiG1vLzCqptI8jhJUT0N3LPkgs0JP9bnb77LtOsxG2+xhQFVgs8jN
+	 7CskfatnR5XfCkTGTl2O0uEXNWCCV0Ps+AOaJOzzYJUlmq7YHPojd/hIKSndGEZLZwNYm
+	 2O8prD/+4Gp4TYgMNQPWdc0YYpxURRcWF8zKEm5Ba+B3AFioI1x8It1YqLkLKPg0TWUkc
+	 7+ySf2FvvNMHdg7eajdQZMhCK+uylRDRzXVaVsYL4D9Le052ATHe1M4Re/m/4KXogKupJ
+	 oSQyueGfuLzOFCkrPUgF2lO7lbHYHrwfkZZZNxzJzujXWUxecmECvJ11L6tYKkkwQ+w==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347909;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SDQxdhPZUVw2ZIyDQryf0dm6omzS8WEpDYgyj+MMUxc=;
+	b=eItas0xHBbkkywFhgzKKSp8LP6JnZEqaYAHFCV/ISb0/SwlTT2b/qFwA8Ee+rzRSYfN/
+	 8WC3fcyOwp3cB9Y1ybtLGtgy01jjaFYu7pqW4Q0mJR/ehRl1b0mngzH39yb9Mf7s81UY+
+	 9zeSTfbMxGViKty/dfBgGhpSddF5hlgqV4HSMN5dgwGvlRF/XlTzGs9xtTQKYTcmnruWw
+	 PZiWyz6rgP+8cbxsHK/SJiSapK66LHTJ2EGsVukiuTGrsA8nkWmGfxKusEpPvBlecqtGd
+	 VQTYvRSL/R8VfC6RWJW9IZYvaBw0KjKjTzEGeBPW7tMNVybNwW5kZC2WRSGeWkvETfw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CchuU6om;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DE8A60A261D;
+	Tue, 15 Dec 2026 15:18:29 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=CchuU6om
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797347908;
+	b=hlN+CRULPMrmsCOfbEgJ4mMxoGjdFyP8spA2mn6DWZxhaaXF7sB45m1MepajqPo9bswZ
+	 R2zy4Ao+quyR/MTfGHi1vGKYJdIBHBNe7T2+WgcaSgApJFBUjek1wLAoxIqUZSLCYu62u
+	 nG2Krl3c3bDgPPzHOh/1wxVmLvr4nR80rM0Ia82Y7Y6ywarBDP5mFK0T9K5+Q2BP+t7QE
+	 Ld7gtWPdL7Oht+2hd0KbY037BHXh8uuK9KSeUSZhZFMQaR+HUdgOsTS8d2PIlLf18FDzN
+	 /m55bHkz1Zyn2tIJu9gv2LHbTFYpR+lyIGXVgR+H5OLnpYKxXITmwLoou84gTxJZl6w==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797347908;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=SDQxdhPZUVw2ZIyDQryf0dm6omzS8WEpDYgyj+MMUxc=;
+	b=FfpBc7miRQfesOpSe8MX/Nsw64PrgpFsUq+Xq7Iu/iQZtHd14puckPXinaVse/4t+WBN
+	 b9zhzC0rYiZ9LwfiMvW4H/RFcY+H5DTpfAhfZ9uUnmh6/R93TRb7klrEGKKbFWoSRLpLF
+	 8n76gu5gVp2ZlORBxpJeIcnbaK46CIaPJwPbrsrghId4PdOhR+PSoMt1K13ZPRuQxTceY
+	 9MlP0G8psSGdQdBnBn1tKjbYhssTadl8DIx1WEXTWgQZ45WaIL5+dzlsNsAAok4ktwWyA
+	 HcnLm9KPYDs2MNOsu/1LTMh/Tzve+FwyWQhXhaNqTgdGjX6G/IfILYlc5HrMEDazBvw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE430606A69A
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:18:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BE430606A69A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=pC2L6zo6;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KnssbpcR
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD1pkW469230
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:18:25 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=bRH0L+3oLOaqHTlv/kKkpi
-	Q7tJ828FQmaEShp/5IwxA=; b=pC2L6zo6mBllckQAUmYpVxsQ0xBM/kL4ci9ZI1
-	A4GCQHNuG9uYdar5tjNC1+KN9S+rAI0Qp7U/kKfnHKWcpO1r3egNDwfBoxnUMwWw
-	bk6tkhfrXlih53vyFIiNG9sVOGt6GdPfMeIeBcZ7dt/PJoqE4Fbn36/AskVKe8hJ
-	2pjLjJGlpLQOl81fK7zv7MO734qOY+3Ckp3IrZvvabR4+1x8si8LvnbY/UtxGBhD
-	sl2EZtb6YpJCIoZSJl5cryJFKiQFn2FTVhI3dIT7QZ16Ub8EAStmqPenggC5dcKX
-	GtOczR1pt8ZJXw7/pBN+eEpmrs8165ncZdA0/wKFMyJuC6ow==
-Received: from mail-vk1-f198.google.com (mail-vk1-f198.google.com [209.85.221.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jk1bgt2f2-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:18:25 +0000 (GMT)
-Received: by mail-vk1-f198.google.com with SMTP id 71dfb90a1353d-5f01759ea54so846126e0c.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:18:25 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797347905; x=1797952705; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=bRH0L+3oLOaqHTlv/kKkpiQ7tJ828FQmaEShp/5IwxA=;
-        b=KnssbpcRtjia2vjwzVxSS9jKWzi8liy2e6tz8LJBvt+sXImevdediINVImv17+m4Qk
-         M5+JuJkD/dejMWSvTVvaLUnM4tQTNQktPCxv1TvdEFwo+e+CpnGntmp09Aawp3ffvB0e
-         fCOmGeqncmEUa8iZkyGPHV0OM0F7wjJeRUAex8suBQFdLDB8fooQIX9ujncfaPK63FFA
-         y5BVFpPTXqpjuJy9PV3UxvSpCCtV8VlcmtM2wAOD7b3/IR7VOoy7fAD7EroSTqkcPIF4
-         g0Zcx6fov1nU3mA01nUYW671RHihN96dpceUROuyw8dEOjUN7mK0VxQVVeQO12qUGI75
-         MHEA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797347905; x=1797952705;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=bRH0L+3oLOaqHTlv/kKkpiQ7tJ828FQmaEShp/5IwxA=;
-        b=ALyK3KRyv04QG3N75X6AUdY698gK4TjPM8ZlMQY4EFOeIhWoN2NVOXbbS1ifUn1LNm
-         webunVJZCi8vXRR/VdgpfTctQy1vzEVQp9LUeAMM8XBsjc6UuQzPSisfgcAl+K5mKpJV
-         R7kwOUs0OmObM7g61/O+Fst2OlrFTt7pwC+e3C0Qla/POJVeNNPAuI/u45Q8+3pYL8I/
-         OkFSADH9uHKt7EP+ueuN0NukYvxg25c3fC4OrZec/c43oOCtTqTjXQswiRe/kTPZoNh0
-         dweo+iWGkQgkIYLQ++i2dbmrnlBDJ5P8h7lTMjHYTTe8DLDuY9WUMFMCxaZ1UHwQTAVs
-         BFhg==
-X-Forwarded-Encrypted: i=1; AL+hErHZr2/HEQaztecFJCeCqHioLZYkRArUys2gOCNZEA79hcXZ9Z+WUUlTICkf3gDVcGmylRyv2Jzq+TCYRgY=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEPhAE2aR4bsasByokVYFf4PafKSCUNBmgFq+W2E7gygSIO0MCZ
-	nOVtomW8uTN0gERcbpszOWAGDWVMAURcwEwPPv3aO53kA9+oEfedf7x94ReCZV3lcs4ewYU0cEW
-	PS50FAUp1k6fmqf0D2hU2lGdzizrmOUZVh/+6avdSmFQyuGtRe8ZvOuHAY8fCPCxAcTA=
-X-Gm-Gg: AZFdTZcO4+r339i0h/TFeLS1V2ITRd6QZ6wkh4zQTzHwuOB2UcoB5DgQIVuMtyIxF+E
-	+iLa7z+nqAK2xijiKSX9PLXUsnO0LJUDtAUFVa9GNjPY/gkwt7OW7kPoLt7iAI5zga2VymaNq0W
-	ynMM6QPj19vBMD5HHwU86KFM6IRD7M5bhsRHcfbH6wYCPAslGwdIiuWX3+MootPljv8jssRmuAW
-	RfWggbmFLOl2vF775aiyMWWyxJ+8RR4uf5dediU3rW8W42VOGiCamW0vkLI3avoWd+1uzyVFU1M
-	JXTO9kBQ5+3NFhup44LfHff/fITXBmBTy0fmLm/C5znPouHzPJApsM5tKbXf774N8TP1iAfwgrm
-	5B3l93hu/xZg670KAYqOQgQsAqQk2UijqJ4Fd5hDNMBf4aKmocobp37lUGqnJiqFXmZUId4F4kQ
-	+Rhl1Ra8MRSqNHEZifyGLAU992EMUfTTpN1OtB9z9ms6wmJDG2oXsCh8dtLy0MSN8l8QOPVrXLt
-	g==
-X-Received: by 2002:a05:6122:680d:20b0:5cf:dd67:cb32 with SMTP id 71dfb90a1353d-5f1a140c3fbmr524524e0c.6.1797347905148;
-        Tue, 15 Dec 2026 07:18:25 -0800 (PST)
-X-Received: by 2002:a05:6122:680d:20b0:5cf:dd67:cb32 with SMTP id 71dfb90a1353d-5f1a140c3fbmr524501e0c.6.1797347904664;
-        Tue, 15 Dec 2026 07:18:24 -0800 (PST)
-Received: from brgl-qcom.local (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95ae5fe0esm4232707f8f.2.2026.12.15.07.18.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 07:18:23 -0800 (PST)
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH 0/4] clk: qcom: add the Main and South-East Global Clock
- controllers for Seca
-Date: Tue, 15 Dec 2026 16:18:18 +0100
-Message-Id: <20261215-seca-gcc-segcc-v1-0-005852d6ae90@oss.qualcomm.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 5BD4D1F0156B;
+	Tue, 15 Dec 2026 15:18:25 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797347908;
+	bh=SDQxdhPZUVw2ZIyDQryf0dm6omzS8WEpDYgyj+MMUxc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=CchuU6omnfkaWj+z9zlEnX/A888/u681N8g9XfVWEsHtrRYk6BWsj6ItVApvk1B4u
+	 Kdpxc3mCdJhauLATal1LiUYyQhFJCUhu3RoyCpd3Jygn7T0s1F2PkUKQmWhUO29eNr
+	 MbfUMZQ9JJWWttXaBgvpRsKYJIFelhqxLUuk/YuR9yms1zqZwGZ1M2YMkffprqSWy2
+	 CmzVNXzM+6BX1t6ancKtXduwllxqg011Y2RaRgZY7AP8N6QV8nRB7NtCvmgx/ggxIk
+	 XShBitjvmTChPm0NWZ2Cdy9aEF2QZROmY+arEfFeHLSVw97LEFy5X2LnDM5436Nubd
+	 sFCLJf6G1PewA==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id BB6C554214;
+	Tue, 15 Dec 2026 15:18:24 +0000 (UTC)
+From: =?utf-8?q?St=C3=A9phane_Grosjean_via_B4_Relay?= <devnull+s.grosjean.peak-system.fr@kernel.org>
+Date: Tue, 15 Dec 2026 16:18:09 +0100
+Subject: [PATCH v11 08/15] can: peak_usb: register the netdevs only once
+ all channels are set up
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -118,98 +84,481 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIADpaIWsC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
- vPSU3UzU4B8JSMDIzNDI0NT3eLU5ETd9ORkIANEpqSmpRpYmBkaW5ilKQE1FRSlpmVWgA2Mjq2
- tBQCwx2flYAAAAA==
-X-Change-ID: 20261215-seca-gcc-segcc-defe0861386f
-To: Bjorn Andersson <andersson@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
-        Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>,
-        Jerome Brunet <jbrunet+clk@baylibre.com>,
-        Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        Bartosz Golaszewski <brgl@kernel.org>,
-        Richard Cochran <richardcochran@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-clk@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        netdev@vger.kernel.org,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=1494;
- i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
- bh=up9XBwQ4Ukkb0efqtM17Qqr+9mMpVrBfNQBmvIExXWQ=;
- b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrIVo+ucVtL9qq5vJ1WNHxs6xd6O4UkabBrYu7M
- 8q2awScCTWJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCayFaPgAKCRAFnS7L/zaE
- w5NlD/wJ4Jzn9CT6VVXCYUxrDQmeH5yjH/v+nBf/sgF1J9DSj/8QGHouwz7QJU9pcH2Ak8Y0N9r
- /M6sJ5UB6GXgYTjWmdKR1VfGa005wvTgYd63ePXAB4KjHS7xJACIyy7U6jhG987xTETb9AxekKz
- xkv6VlQzIGaVLwGnw0FJ8QYm4DPR3oSi9wAgXpIUbRhDYy8ygC1wj7J5xK9VxDf9sXlFz3icX+f
- lvqgRr6zBxa/3G7cTR2COd+kV7JYbHbFN3nguuveXfaQrXisCIx8mV7EuiIMjo7qLd4odkKqCaI
- C24uNH71fnLMIVBR+Xc8sIq/9lD9WzIyrPYDQPuPO8eytmbo/az7vd4Z+vK3zNHv5OOGRAr2iQN
- GU1gkW58RTxB9HUFGYuSI3zoKDisBELQC7Mib2kM+3S7/tIIYRMiLVi5TjEEXV3TbnaPzINjQgU
- sQqOZT7chwmnTmRdYdWXvGRBYdr4jLG/n8QKqTEqKLS9PQGzC7on+lIOdFG0qKPd/pY3Jl1Ys8C
- LiMsqygAUI2s9JFfQcPU85P1F4O4B9jSWbRk7bVJU9cPIAbZjbJV3J4HW+BUgBF+CNc1oL3e0F4
- w62YRqe2K15j8rZA/8Dppl8grbbZzgroisSukABDTkr1cLdn4w3uycXht5AQ++JkWG4l+G/4Yd3
- GOfr6ui7SaVhHwg==
-X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
- fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
-X-Proofpoint-GUID: kOf0SGOIFvIJPNzgasbTvTOgHkMrduy5
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MCBTYWx0ZWRfX3DG6Be0vhMNz
- xWHAmGOIJNY+JGRbRFK4QBPU/3AlWOV9u1p4JrCFd0IOPs2vIA4PP8B3SgWDhdWmzzEgMHEYSJz
- B0r81R0SoNMxG1p5kGYi8i2z1kf3GIo=
-X-Authority-Analysis: v=2.4 cv=X7XHu2Te c=1 sm=1 tr=0 ts=6b215a41 cx=c_pps
- a=1Os3MKEOqt8YzSjcPV0cFA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
- a=rCkIDCbRJlG8v-UPw7UA:9 a=QEXdDO2ut3YA:10 a=hhpmQAJR8DioWGSBphRh:22
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MCBTYWx0ZWRfX/JcmzTRoUkVH
- LfGlS3cDfdgkNA4HLPXY7Dc9p/qgdvzqzwEy3FY8vP5jGMmW9vWUytWfE8rZ26Mu6Ng4bbd57Lf
- M5cfSI+CXtMTp3M0X6vO4x0R5JRnpcK4ykgd4mqWYEayly2+LpL8YNkbqI1cLggTFn/SaFNG08d
- dzVz735JvqaZrQHwXX/xG3NJMQ35x+olcy19KsizwNRQ3Po5QoG5xK6z9eG5tgwbGJvZRLsyuwo
- JwkWb55BfOGiBnFrxbHD+Z+KaS8YOrW/dOpuM6Q5S2uASUMrDyoGlvDf0jMe7Cv+1f72+0pCVs7
- 7Zpcqk2kWMV1Qh5ccPv6ms9wyf2aW4GRz+9ii8WsILYVrTOyiRi9Tig5nRL74Cw80+zxZuI+XCX
- CeHgUH62vPlm6xj2jxLLLX+2kfLLKr5VIjONFT+GVdUGoeKpv4U6TKd+GT81uHYoY/q3PZQsmrp
- p+WOf9tzgnxOC8sJTTQ==
-X-Proofpoint-ORIG-GUID: kOf0SGOIFvIJPNzgasbTvTOgHkMrduy5
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 adultscore=0 bulkscore=0 impostorscore=0
- clxscore=1015 priorityscore=1501 lowpriorityscore=0 spamscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612150060
+Message-Id: <20261215-canfd_check_channel_idx-v11-8-f90986b7ff65@peak-system.fr>
+References: <20261215-canfd_check_channel_idx-v11-0-f90986b7ff65@peak-system.fr>
+In-Reply-To: <20261215-canfd_check_channel_idx-v11-0-f90986b7ff65@peak-system.fr>
+To: Marc Kleine-Budde <mkl@pengutronix.de>, 
+ Vincent Mailhol <mailhol@kernel.org>, 
+ Wolfgang Grandegger <wg@grandegger.com>, 
+ =?utf-8?q?St=C3=A9phane_Grosjean?= <s.grosjean@peak-system.fr>, 
+ Dan Carpenter <error27@gmail.com>, Lukas Magel <lukas.magel@posteo.net>
+Cc: linux-can@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Tristan Madani <tristmd@gmail.com>, 
+ Tristan Madani <tristan@talencesecurity.com>, 
+ =?utf-8?q?Stefan_G=C3=BCnther?= <stefangun@pm.me>, 
+ Joas Antonio dos Santos <joasantonio108@gmail.com>
+X-Mailer: b4 0.14.3
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797347901; l=18394;
+ i=s.grosjean@peak-system.fr; s=20261020; h=from:subject:message-id;
+ bh=2KjkP6+1yK4ZaZSUwEWzwNE9xQCXTR6hD040ttsJ1tg=;
+ b=f07ovDvO+RVpYWxHFgUWTRKbUi2t9oWrTxYp+IJASa1Sh4QgFT2v5m7OEw0pk49o9VsFwB+Xk
+ MVAjX6EUaFjBopOQsqdgVzDNt4C7pdzES53t94aFTxg9In8vr553Pab
+X-Developer-Key: i=s.grosjean@peak-system.fr; a=ed25519;
+ pk=bP7QV2zvvAKAfConZlUOGKGEcXL64SNUpVUm++Ai+/c=
+X-Endpoint-Received: by B4 Relay for s.grosjean@peak-system.fr/20261020
+ with auth_id=1250
+X-Original-From: =?utf-8?q?St=C3=A9phane_Grosjean?= <s.grosjean@peak-system.fr>
+Reply-To: s.grosjean@peak-system.fr
+Content-Transfer-Encoding: 8bit
 
-Qualcomm Seca is an automotive SoC with 12 Oryon CPU cores that's a
-slightly less powerful cousin of the Nord SoC.
+From: Stéphane Grosjean <s.grosjean@peak-system.fr>
 
-Add DT bindings and drivers for two more modules of the GCC on Qualcomm
-Seca. These were not needed for basic boot-to-shell functionality but
-will be used by later features.
+peak_usb_create_dev() registers the netdev of a channel before calling
+dev_init(), dev_set_bus() and dev_get_can_channel_id(). Userspace can
+therefore open or configure the netdev while the channel is still being
+initialized, outside of rtnl_lock():
 
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+- peak_usb_ndo_open() may run before dev_init() has set up the adapter
+  private data, e.g. pdev->usb_if, which is then dereferenced while
+  still NULL by pcan_usb_pro_start() or pcan_usb_fd_start();
+- the commands sent by the open or bittiming callbacks may race with
+  the ones sent by dev_init() on the same command buffer;
+- dev_set_bus(dev, 0) may switch the controller off right after
+  peak_usb_ndo_open() has started it.
+
+On multi-channel adapters, the same applies to the channels already
+created while a sibling is being initialized, since they share the
+interface resources: on PCAN-USB Pro FD and PCAN-USB X6, the command
+buffer and the firmware info used by the sibling init, and the
+ctrlmode copied from the first channel.
+
+Moreover, if dev_init() or dev_set_bus() fails, the adapter private
+data is released before unregister_candev(), which closes the netdev
+if it has been opened in the meantime, and then accesses the released
+data (interface object and, on the CAN FD adapters, command buffer).
+
+Register the netdevs in peak_usb_probe(), only once all the channels of
+the interface have been initialized, and only unregister (and report as
+removed) the registered ones in peak_usb_disconnect(). Since no netdev
+is registered while the channels are being created, there is no RX to
+stop anymore when creating a channel fails. If registering a netdev
+fails, peak_usb_disconnect() still stops RX on the channels already
+registered, which may have been opened in the meantime. Since the
+channel id is now read before the netdev is registered, PCAN-USB reports
+a failure to read it with dev_err() instead of netdev_err(). The command
+helpers of the three adapters, used by dev_init(), dev_set_bus() and this
+read, still log with netdev_err() and so print "(unnamed net_device)" if
+they fail during probe: converting them is a cosmetic change left for a
+separate linux-can-next patch.
+
+Registering the netdevs only at the end exposes another window: all
+the channels of an interface are now set up before the first netdev is
+registered, so once that netdev is opened, its RX URBs may carry a
+record for a sibling whose register_candev() is still running. The
+PCAN-USB Pro and PCAN-USB FD decoders only check that the channel a
+record is for has a device, so they would change the state and the
+statistics of that netdev, or call can_bus_off() on it, while it is
+being registered. The same check also misses a channel that has been
+closed: a bus-off record decoded on the RX URBs of an open sibling calls
+can_bus_off() on it, which re-arms restart_work after close_candev() has
+cancelled it, and if the device is then unplugged, free_candev() frees
+the netdev with the work still pending.
+
+Ignore the records of a channel whose PCAN_USB_STATE_STARTED bit is
+clear, as the RX callback already does for the channel that owns the
+URB. peak_usb_ndo_stop() clears that bit first, and peak_usb_start() now
+sets it only at the very end of a successful open, so after its
+register_candev() has returned. It used to set it before switching the
+bus on, and left it set if that failed: since ndo_stop is never called
+for a netdev whose open failed, the decoders would then have handled the
+records of a closed channel, the very case described above. The records
+received between bus on and the end of peak_usb_start() are now dropped,
+like the ones received before the open. To close the race with a
+decoder that saw the bit still set, decode the RX URBs in an RCU
+read-side critical section and make peak_usb_ndo_stop() wait for it with
+synchronize_net() before close_candev(). peak_usb_start() sets the bit
+after a full barrier and the readers use test_bit_acquire(), so that a
+decoder that sees the channel started also sees what dev_start() did
+(e.g. the cached error counters reset by pcan_usb_fd_start()) and the
+CAN_STATE_ERROR_ACTIVE state.
+
+peak_usb_ndo_stop() also kills the RX URBs of the channel right after
+clearing the bit. The RX callback drops the URBs of a channel that is
+not started, though on a multi-channel adapter they also carry the
+records of its siblings: killing them at once keeps that window as short
+as before, instead of letting it last the whole grace period.
+
+Found by Sashiko AI review.
+
+Tested with this series built against a 7.0 kernel, on a PCAN-USB X6 (3
+devices), a PCAN-USB FD and a PCAN-USB Pro FD, with a PCAN-USB Pro as
+sender, 0 BUG/WARN:
+- each channel 0 receives 3000 frames while its sibling channel 1 is
+  opened and closed 30 times: 27 frames lost over 480 closes in 4 runs,
+  18 without the STARTED checks (2 to 10 per run either way), slowest
+  close 3-5 ms;
+- each channel 0 opened and closed 30 times with its sibling down, i.e.
+  150 first opens of a device (time reference reset) under traffic;
+- CAN and CAN FD data on all channels, rmmod with the interfaces up.
+The races themselves were not reproduced: their windows are too small.
+The failed open was tested with a test-only hook that fails the open of
+every channel 1 (Pro FD and X6) with -EIO right after a successful bus
+on, their channel 0 being up, and a PCAN-PCIe FD as sender: without the
+fix, each closed channel 1 still got the 1000 frames sent on the bus and
+its CAN state went to ERROR-ACTIVE; with it, it got none and stayed
+STOPPED, then reopened normally.
+
+Link: https://lore.kernel.org/r/179633953785.3146.2072007949033451924@kernel.org
+Link: https://lore.kernel.org/r/sashiko-outbox-252922@kernel.org
+Link: https://lore.kernel.org/r/179713761617.3133.10991727130789855106@kernel.org
+Link: https://lore.kernel.org/r/179713761896.3133.14123232738441270694@kernel.org
+Fixes: bb4785551f64 ("can: usb: PEAK-System Technik USB adapters driver core")
+Fixes: 0a25e1f4f185 ("can: peak_usb: add support for PEAK new CANFD USB adapters")
+Fixes: d8a199355f8f ("can: usb: PEAK-System Technik PCAN-USB Pro specific part")
+Signed-off-by: Stéphane Grosjean <s.grosjean@peak-system.fr>
 ---
-Bartosz Golaszewski (4):
-      dt-bindings: clock: qcom: document the Seca main Global Clock Controller
-      clk: qcom: add the main Global Clock Controller driver for Seca
-      dt-bindings: clock: qcom: document the Seca South-East Global Clock Controller
-      clk: qcom: add the South-East Global Clock Controller driver for Seca
+ drivers/net/can/usb/peak_usb/pcan_usb.c      |   8 +-
+ drivers/net/can/usb/peak_usb/pcan_usb_core.c | 106 +++++++++++++++++++--------
+ drivers/net/can/usb/peak_usb/pcan_usb_core.h |   1 +
+ drivers/net/can/usb/peak_usb/pcan_usb_fd.c   |  24 ++++++
+ drivers/net/can/usb/peak_usb/pcan_usb_pro.c  |  12 +++
+ 5 files changed, 118 insertions(+), 33 deletions(-)
 
- .../devicetree/bindings/clock/qcom,seca-gcc.yaml   |   58 +
- .../devicetree/bindings/clock/qcom,seca-segcc.yaml |   57 +
- drivers/clk/qcom/Kconfig                           |    2 +-
- drivers/clk/qcom/Makefile                          |    2 +-
- drivers/clk/qcom/gcc-seca.c                        | 1716 ++++++++++++++++++++
- drivers/clk/qcom/segcc-seca.c                      | 1005 ++++++++++++
- include/dt-bindings/clock/qcom,seca-gcc.h          |  138 ++
- include/dt-bindings/clock/qcom,seca-segcc.h        |   68 +
- 8 files changed, 3044 insertions(+), 2 deletions(-)
----
-base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
-change-id: 20261215-seca-gcc-segcc-defe0861386f
+diff --git a/drivers/net/can/usb/peak_usb/pcan_usb.c b/drivers/net/can/usb/peak_usb/pcan_usb.c
+index 5dfc2292362d..479f75e1d2a2 100644
+--- a/drivers/net/can/usb/peak_usb/pcan_usb.c
++++ b/drivers/net/can/usb/peak_usb/pcan_usb.c
+@@ -390,9 +390,13 @@ static int pcan_usb_get_can_channel_id(struct peak_usb_device *dev, u32 *can_ch_
+ 	int err;
+ 
+ 	err = pcan_usb_wait_rsp(dev, PCAN_USB_CMD_DEVID, PCAN_USB_GET, args);
++	/* dev_err() rather than netdev_err() for this message: this is also
++	 * called during probe, before the netdev is registered (the command
++	 * helpers, e.g. pcan_usb_wait_rsp(), are not converted yet)
++	 */
+ 	if (err)
+-		netdev_err(dev->netdev, "getting can channel id failure: %d\n", err);
+-
++		dev_err(dev->netdev->dev.parent,
++			"getting can channel id failure: %d\n", err);
+ 	else
+ 		*can_ch_id = args[0];
+ 
+diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_core.c b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
+index f5c39b43b0fa..4d77cfd6b2f1 100644
+--- a/drivers/net/can/usb/peak_usb/pcan_usb_core.c
++++ b/drivers/net/can/usb/peak_usb/pcan_usb_core.c
+@@ -13,6 +13,7 @@
+ #include <linux/init.h>
+ #include <linux/module.h>
+ #include <linux/netdevice.h>
++#include <linux/rcupdate.h>
+ #include <linux/rtnetlink.h>
+ #include <linux/signal.h>
+ #include <linux/slab.h>
+@@ -263,14 +264,21 @@ static void peak_usb_read_bulk_callback(struct urb *urb)
+ 
+ 	/* protect from any incoming empty msgs */
+ 	if ((urb->actual_length > 0) && (dev->adapter->dev_decode_buf)) {
+-		/* handle these kinds of msgs only if _start callback called */
+-		if (test_bit(PCAN_USB_STATE_STARTED, &dev->state)) {
++		/* handle these kinds of msgs only if _start callback called.
++		 * The decoders of the multi-channel adapters also check that
++		 * the channel each record is for is started, and
++		 * peak_usb_ndo_stop() waits for the end of this RCU read-side
++		 * section once its channel is no longer started.
++		 */
++		rcu_read_lock();
++		if (test_bit_acquire(PCAN_USB_STATE_STARTED, &dev->state)) {
+ 			err = dev->adapter->dev_decode_buf(dev, urb);
+ 			if (err)
+ 				pcan_dump_mem("received usb message",
+ 					      urb->transfer_buffer,
+ 					      urb->transfer_buffer_length);
+ 		}
++		rcu_read_unlock();
+ 	}
+ 
+ resubmit_urb:
+@@ -538,8 +546,6 @@ static int peak_usb_start(struct peak_usb_device *dev)
+ 			goto err_adapter;
+ 	}
+ 
+-	set_bit(PCAN_USB_STATE_STARTED, &dev->state);
+-
+ 	/* can set bus on now */
+ 	if (dev->adapter->dev_set_bus) {
+ 		err = dev->adapter->dev_set_bus(dev, 1);
+@@ -549,6 +555,16 @@ static int peak_usb_start(struct peak_usb_device *dev)
+ 
+ 	dev->can.state = CAN_STATE_ERROR_ACTIVE;
+ 
++	/* mark the channel started only once its open can no longer fail,
++	 * so that the decoders never handle the records of a channel whose
++	 * open has failed (the records received until then are dropped, as
++	 * before the open). Make what dev_start() did and the state above
++	 * visible to the RX decoders before they see this channel started
++	 * (paired with test_bit_acquire()).
++	 */
++	smp_mb__before_atomic();
++	set_bit(PCAN_USB_STATE_STARTED, &dev->state);
++
+ 	return 0;
+ 
+ err_adapter:
+@@ -636,6 +652,20 @@ static int peak_usb_ndo_stop(struct net_device *netdev)
+ 	struct peak_usb_device *dev = netdev_priv(netdev);
+ 
+ 	clear_bit(PCAN_USB_STATE_STARTED, &dev->state);
++
++	/* the RX callback drops the URBs of a channel that is not started,
++	 * though on a multi-channel adapter they also carry the records of
++	 * the other channels: kill them right away
++	 */
++	usb_kill_anchored_urbs(&dev->rx_submitted);
++
++	/* the RX URBs of a sibling channel may be decoding a record for
++	 * this one: wait for them to see that it is no longer started, so
++	 * that no bus-off record re-arms the restart work after
++	 * close_candev() has cancelled it
++	 */
++	synchronize_net();
++
+ 	netif_stop_queue(netdev);
+ 
+ 	close_candev(netdev);
+@@ -1006,15 +1036,6 @@ static int peak_usb_create_dev(const struct peak_usb_adapter *peak_usb_adapter,
+ 	SET_NETDEV_DEV(netdev, &intf->dev);
+ 	netdev->dev_id = ctrl_idx;
+ 
+-	err = register_candev(netdev);
+-	if (err) {
+-		dev_err(&intf->dev, "couldn't register CAN device: %d\n", err);
+-		goto lbl_restore_intf_data;
+-	}
+-
+-	if (dev->prev_siblings)
+-		(dev->prev_siblings)->next_siblings = dev;
+-
+ 	/* keep hw revision into the netdevice */
+ 	tmp16 = le16_to_cpu(usb_dev->descriptor.bcdDevice);
+ 	dev->device_rev = tmp16 >> 8;
+@@ -1022,7 +1043,7 @@ static int peak_usb_create_dev(const struct peak_usb_adapter *peak_usb_adapter,
+ 	if (dev->adapter->dev_init) {
+ 		err = dev->adapter->dev_init(dev);
+ 		if (err)
+-			goto lbl_unregister_candev;
++			goto lbl_restore_intf_data;
+ 	}
+ 
+ 	/* set bus off */
+@@ -1035,25 +1056,15 @@ static int peak_usb_create_dev(const struct peak_usb_adapter *peak_usb_adapter,
+ 	/* get CAN channel id early */
+ 	dev->adapter->dev_get_can_channel_id(dev, &dev->can_channel_id);
+ 
+-	netdev_info(netdev, "attached to %s channel %u (device 0x%08X)\n",
+-		    peak_usb_adapter->name, ctrl_idx, dev->can_channel_id);
++	if (dev->prev_siblings)
++		(dev->prev_siblings)->next_siblings = dev;
+ 
+ 	return 0;
+ 
+ adap_dev_free:
+-	/* the whole interface is released when probing a channel fails:
+-	 * stop RX on this channel, which may already be open, and on the
+-	 * channels already created, since their RX URBs may carry records
+-	 * for this one.
+-	 */
+-	peak_usb_stop_rx(dev);
+-
+ 	if (dev->adapter->dev_free)
+ 		dev->adapter->dev_free(dev);
+ 
+-lbl_unregister_candev:
+-	unregister_candev(netdev);
+-
+ lbl_restore_intf_data:
+ 	usb_set_intfdata(intf, dev->prev_siblings);
+ 	kfree(dev->cmd_buf);
+@@ -1078,11 +1089,15 @@ static void peak_usb_disconnect(struct usb_interface *intf)
+ 	for (dev = usb_get_intfdata(intf); dev; dev = dev_prev_siblings) {
+ 		struct net_device *netdev = dev->netdev;
+ 		char name[IFNAMSIZ];
++		bool registered;
+ 
+ 		dev_prev_siblings = dev->prev_siblings;
+ 		strscpy(name, netdev->name, IFNAMSIZ);
+ 
+-		unregister_candev(netdev);
++		/* on probe error, some netdevs may not be registered yet */
++		registered = test_bit(PCAN_USB_STATE_REGISTERED, &dev->state);
++		if (registered)
++			unregister_candev(netdev);
+ 
+ 		kfree(dev->cmd_buf);
+ 		dev->next_siblings = NULL;
+@@ -1090,7 +1105,8 @@ static void peak_usb_disconnect(struct usb_interface *intf)
+ 			dev->adapter->dev_free(dev);
+ 
+ 		free_candev(netdev);
+-		dev_info(&intf->dev, "%s removed\n", name);
++		if (registered)
++			dev_info(&intf->dev, "%s removed\n", name);
+ 	}
+ 
+ 	usb_set_intfdata(intf, NULL);
+@@ -1103,6 +1119,7 @@ static int peak_usb_probe(struct usb_interface *intf,
+ 			  const struct usb_device_id *id)
+ {
+ 	const struct peak_usb_adapter *peak_usb_adapter;
++	struct peak_usb_device *dev;
+ 	int i, err = -ENOMEM;
+ 
+ 	/* get corresponding PCAN-USB adapter */
+@@ -1117,13 +1134,40 @@ static int peak_usb_probe(struct usb_interface *intf,
+ 
+ 	for (i = 0; i < peak_usb_adapter->ctrl_count; i++) {
+ 		err = peak_usb_create_dev(peak_usb_adapter, intf, i);
++		if (err)
++			goto lbl_disconnect;
++	}
++
++	/* register the netdevs only once all the channels are set up: the
++	 * channels of an interface share resources (command buffer, firmware
++	 * info, ctrlmode copied from the 1st channel...) that must not be
++	 * used through a netdev while a sibling is being initialized.
++	 */
++	for (dev = usb_get_intfdata(intf); dev->prev_siblings;
++	     dev = dev->prev_siblings)
++		;
++
++	for (; dev; dev = dev->next_siblings) {
++		err = register_candev(dev->netdev);
+ 		if (err) {
+-			/* deregister already created devices */
+-			peak_usb_disconnect(intf);
+-			break;
++			dev_err(&intf->dev, "couldn't register CAN device: %d\n",
++				err);
++			goto lbl_disconnect;
+ 		}
++		set_bit(PCAN_USB_STATE_REGISTERED, &dev->state);
++
++		netdev_info(dev->netdev,
++			    "attached to %s channel %u (device 0x%08X)\n",
++			    peak_usb_adapter->name, dev->ctrl_idx,
++			    dev->can_channel_id);
+ 	}
+ 
++	return 0;
++
++lbl_disconnect:
++	/* unregister (if needed) and free already created devices */
++	peak_usb_disconnect(intf);
++
+ 	return err;
+ }
+ 
+diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_core.h b/drivers/net/can/usb/peak_usb/pcan_usb_core.h
+index 234d20f81154..bed2b3c70f82 100644
+--- a/drivers/net/can/usb/peak_usb/pcan_usb_core.h
++++ b/drivers/net/can/usb/peak_usb/pcan_usb_core.h
+@@ -108,6 +108,7 @@ struct peak_tx_urb_context {
+  */
+ #define PCAN_USB_STATE_CONNECTED	0
+ #define PCAN_USB_STATE_STARTED		1
++#define PCAN_USB_STATE_REGISTERED	2
+ 
+ /* PEAK-System USB device */
+ struct peak_usb_device {
+diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_fd.c b/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
+index 43c16e743c15..1acc82b055a8 100644
+--- a/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
++++ b/drivers/net/can/usb/peak_usb/pcan_usb_fd.c
+@@ -547,6 +547,12 @@ static int pcan_usb_fd_decode_canmsg(struct pcan_usb_fd_if *usb_if,
+ 	if (!dev)
+ 		return -EINVAL;
+ 
++	/* ignore the records of a channel that is not started: not opened
++	 * yet (maybe not even registered) or already closed
++	 */
++	if (!test_bit_acquire(PCAN_USB_STATE_STARTED, &dev->state))
++		return 0;
++
+ 	netdev = dev->netdev;
+ 
+ 	if (rx_msg_flags & PUCAN_MSG_EXT_DATA_LEN) {
+@@ -622,6 +628,12 @@ static int pcan_usb_fd_decode_status(struct pcan_usb_fd_if *usb_if,
+ 	if (!dev)
+ 		return -EINVAL;
+ 
++	/* ignore the records of a channel that is not started: not opened
++	 * yet (maybe not even registered) or already closed
++	 */
++	if (!test_bit_acquire(PCAN_USB_STATE_STARTED, &dev->state))
++		return 0;
++
+ 	pdev = container_of(dev, struct pcan_usb_fd_device, dev);
+ 	netdev = dev->netdev;
+ 
+@@ -685,6 +697,12 @@ static int pcan_usb_fd_decode_error(struct pcan_usb_fd_if *usb_if,
+ 	if (!dev)
+ 		return -EINVAL;
+ 
++	/* ignore the records of a channel that is not started: not opened
++	 * yet (maybe not even registered) or already closed
++	 */
++	if (!test_bit_acquire(PCAN_USB_STATE_STARTED, &dev->state))
++		return 0;
++
+ 	pdev = container_of(dev, struct pcan_usb_fd_device, dev);
+ 
+ 	/* keep a trace of tx and rx error counters for later use */
+@@ -714,6 +732,12 @@ static int pcan_usb_fd_decode_overrun(struct pcan_usb_fd_if *usb_if,
+ 	if (!dev)
+ 		return -EINVAL;
+ 
++	/* ignore the records of a channel that is not started: not opened
++	 * yet (maybe not even registered) or already closed
++	 */
++	if (!test_bit_acquire(PCAN_USB_STATE_STARTED, &dev->state))
++		return 0;
++
+ 	netdev = dev->netdev;
+ 
+ 	/* allocate an skb to store the error frame */
+diff --git a/drivers/net/can/usb/peak_usb/pcan_usb_pro.c b/drivers/net/can/usb/peak_usb/pcan_usb_pro.c
+index 9e2f48683a9d..a06d4b2aaa96 100644
+--- a/drivers/net/can/usb/peak_usb/pcan_usb_pro.c
++++ b/drivers/net/can/usb/peak_usb/pcan_usb_pro.c
+@@ -549,6 +549,12 @@ static int pcan_usb_pro_handle_canmsg(struct pcan_usb_pro_interface *usb_if,
+ 	if (!dev)
+ 		return -EINVAL;
+ 
++	/* ignore the records of a channel that is not started: not opened
++	 * yet (maybe not even registered) or already closed
++	 */
++	if (!test_bit_acquire(PCAN_USB_STATE_STARTED, &dev->state))
++		return 0;
++
+ 	netdev = dev->netdev;
+ 
+ 	skb = alloc_can_skb(netdev, &can_frame);
+@@ -601,6 +607,12 @@ static int pcan_usb_pro_handle_error(struct pcan_usb_pro_interface *usb_if,
+ 	if (!dev)
+ 		return -EINVAL;
+ 
++	/* ignore the records of a channel that is not started: not opened
++	 * yet (maybe not even registered) or already closed
++	 */
++	if (!test_bit_acquire(PCAN_USB_STATE_STARTED, &dev->state))
++		return 0;
++
+ 	netdev = dev->netdev;
+ 
+ 	/* nothing should be sent while in BUS_OFF state */
 
-Best regards,
 -- 
-Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+2.53.0
+
 
