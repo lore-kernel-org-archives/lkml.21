@@ -1,72 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797333767;
-	b=rXroXKI3UYKe5CJfQQ/fd7vYJrZRM4itabbvVVmfnCrBmYuGEVSx029lLV/qIf+YpDIe
-	 EOKRJMfvc4VQyeHpr1l5y8hnVc+yFuIZeyMiLcaJmuzYYA4NxmnISc8bLEWl1Ur1LDDPq
-	 eta4Rs9fNA96xbnba4nQHIoo/7Ew9nfRtS1pS5g5Fi7jSpH5/qhpxzT4n8vmfnZLaLWjf
-	 zOaornL0QRiivUsNAtIrrOCVy1H73xWyU1L9nQV1CtwX+eSrhEhSBXfZ94CcPUDFbMCNa
-	 tB4ZO0TGEPAgJQ+Y6WzXwKKpwVdAkDtdD8kA9Vztg/Agl3exRlWQfQhRhn5FJb9nlAA==
+	t=1797333781;
+	b=nPIF6PXzHVApe3zI7J/GYw8oMjryo3pEyv2MxHWELjuQ5pUHb9bwg/71IDi5bDTlxr+V
+	 hMwirQrZyG/za9dfWZdPWOPG7chXGoxGkSr4MBgF+Ysj3AEvxHtWpsuhViBz9muh/FitL
+	 Q2Gpz0geLExiYJgM3t/AW6tQvMsbjALAzCQ21aGMqppONye+6ydjRmJzJpNefsZyZWi4Y
+	 nLkxnCqM3Ff/pMMUqw4V9EssTNcsTuqD5m2gWUXgVqocl5neozZTSgr4lhy/BL4CrHG1f
+	 Ml3VWs5L110EU3ZNcE5NRMcF6q1e/31wnHULIiChZbVZhXX4WWaRnU2lO+wZhGK+DTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797333767;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=rjs4F7AMTXMUE3TezGrd49wTvgsy9+l9zCTBlnkSVWM=;
-	b=L6akufkFRyXyEUnhbBNBn0VQKyVJAgu0NsD0f4w27CW6BiW5hj0lwLzyMdMFhA8bhNbm
-	 ewVQNCywTzxZGQx0L6STLYXpjFpWERE3FDDh2mHNX4+WUlaUXt3Akehl/LgeR7HMUgFox
-	 hAPHeVBD46jA5FNv3wh3FET3H/PwVetNlQw7PFxCsa3LQNX5I1JsO3sfOIueis3xW0NkG
-	 tBYitE44JxZE1n3UYnQJVEtMayVHC/bJttG75WqzbmFHk91AzUZlQYhtBUFY/xFxhhpqo
-	 R2Ga0BH0EI5L7gMPj49BzsW3imvpdcpDsT1n70tmbKYJQYnl3XD+DwP2Tm7w8Znn5GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797333781;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-Cookie;
+	bh=D8cKmqphdadvGG9hQgXtyCy0OZLoy1Y5MAtFr4LNx4Q=;
+	b=wBWCeO1yUFNmm/ipwwRuPBRUE88ld+arAUFhk4917r8IV36n+R+fOpm1c2s4tQHddhRi
+	 3rYnZFbk+/B0SJNRoCOKniiDX2g2VX+8L49Lpm+55+a+oBeuTdEyvTMBm8ZtLesmqIX6m
+	 4LaHyHtyV/399CWsllcFx7nkpFzKjtGCbdKjT6L26Lxo8vQ3zVX4Faym2kQNYecmszkVe
+	 hxpWdkDuX2n2Xn7v1//rFt6CCDW3j7TL6vSwBokcuM0mvqAsPy4HwXTYtA41ogxRXe9Hu
+	 Y5FbkIkmSu6VUvKONjVjppTDkvLfqKHn3NSIjLXbhm3NS94tKykB9hd5b7TbdX/yKtg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b="aBg/hFJP";
-	arc=none smtp.remote-ip=90.155.92.199
-Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xxy3BBrf;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B54A606A327;
-	Tue, 15 Dec 2026 11:22:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B54A606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB0DA606A31F;
+	Tue, 15 Dec 2026 11:23:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=aBg/hFJP
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=rjs4F7AMTXMUE3TezGrd49wTvgsy9+l9zCTBlnkSVWM=; b=aBg/hFJP5Ct5GA52ONAE/M3KcB
-	9aP9iKetPPlVChxskpuyEANGzclrNQ2CX3MFuyj+TebjTnPZ0KnpK4AkwtpxE3ufHGHSuGbB65g4Z
-	gqpxiLNoZlFCpU2KktIdWTSpKDJUSd2bfQOkqLtCGCKgcNXDiZDI37uVONcPlygXkJkkJrGhtLDzX
-	hNDICsYV8ezmsgoFrsvMyg0jYgZ+52WAxqpEzzPr5jsTZNjtkzHdBTVrLhMr2ek/H6fz2sUGMn9aj
-	Erm1Yv9B1iuimIp/OgrhH4OKnmI1HZLPMnp8KJT3Bhy1tDtjkRrPnyaV4wlDmW6woYYadAmXrl/rL
-	KQpTiIMA==;
-Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
-	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdQc5-00000005XdI-0b6M;
-	Tue, 15 Dec 2026 11:22:33 +0000
-Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
-	id 5F2A73007B5; Tue, 15 Dec 2026 12:22:31 +0100 (CET)
-Date: Tue, 15 Dec 2026 12:22:31 +0100
-From: Peter Zijlstra <peterz@infradead.org>
-To: Vincent Guittot <vincent.guittot@linaro.org>
-Cc: mingo@redhat.com, juri.lelli@redhat.com, dietmar.eggemann@arm.com,
-	rostedt@goodmis.org, bsegall@google.com, mgorman@suse.de,
-	vschneid@redhat.com, kprateek.nayak@amd.com,
-	linux-kernel@vger.kernel.org, lukasz.luba@arm.com,
-	rafael@kernel.org, linux-pm@vger.kernel.org, tj@kernel.org,
-	void@manifault.com, arighi@nvidia.com, changwoo@igalia.com,
-	sched-ext@lists.linux.dev, qyousef@layalina.io,
-	christian.loehle@arm.com, pierre.gondois@arm.com,
-	sshegde@linux.ibm.com, kayracizmeci@gmail.com,
-	tim.c.chen@linux.intel.com, elif.topuz@arm.com,
-	qiliang.yuan@linux.dev
-Subject: Re: [PATCH 11/20 v4] sched/fair: Add push task mechanism for fair
-Message-ID: <20261215112231.GD1925483@noisy.programming.kicks-ass.net>
-References: <20261211141119.1442608-1-vincent.guittot@linaro.org>
- <20261211141119.1442608-12-vincent.guittot@linaro.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Xxy3BBrf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 776AB1F01564;
+	Tue, 15 Dec 2026 11:22:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797333780;
+	bh=D8cKmqphdadvGG9hQgXtyCy0OZLoy1Y5MAtFr4LNx4Q=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=Xxy3BBrfb6FOru5xiiTBzNfLWMgY0HhQ7DcOex6XTIO6YYx0N0yMUMhanUFruy0Z6
+	 o/bM0u/kt+ZDaoXqk2swHEk6sC2UAUnJORU5w5YmHOVoz4W2Qnobdcipy5Ads/ePI9
+	 d8d9ixc9W69g0+YP4LlHs1siZdgH7Ui2PAtA9aAdlQPu9po4zYlwjLtSbFReXu+hQi
+	 2+0hAuDWvhiLng30i+RplMP0aQbIpPbKF0ZkWFl1DTXy45w7y8myaQxnEUh++5Xn4X
+	 gUWIC8iYwSYgGP+vzRXEno0mXeanHS9+py0VpiYMFj92ReXKvn5keN5bzpmYqJa4ho
+	 U8gMJoqsmo+Cg==
+Date: Tue, 15 Dec 2026 11:22:56 +0000
+From: Mark Brown <broonie@kernel.org>
+To: AngeloGioacchino Del Regno <angelogioacchino.delregno@kernel.org>
+Cc: Matthias Brugger <matthias.bgg@gmail.com>, linux-kernel@vger.kernel.org,
+	linux-next@vger.kernel.org
+Subject: Re: Missing signoff in the mediatek tree
+Message-ID: <c6d364f5-c9da-4a48-a45b-9bb98e512b74@sirena.org.uk>
+References: <avw2yoxCfKfHK9Hv@sirena.org.uk>
+ <a7337b3d-2621-4c68-b165-904f7b88e4dd@kernel.org>
+ <4388067b-a139-4893-b5b6-e4604404d66e@sirena.org.uk>
+ <5cb58689-7317-4e8b-8b0f-66f10ef4ce7a@sirena.org.uk>
+ <a8c2b438-e07b-43e4-a215-8ba55e887f4f@sirena.org.uk>
+ <cf7b3009-34dc-479a-b959-d80488810746@sirena.org.uk>
+ <042ed13e-195e-4452-87a2-04f93ad5b10b@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,68 +63,46 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="7pzFeL8YBfVCqdjP"
+Content-Disposition: inline
+In-Reply-To: <042ed13e-195e-4452-87a2-04f93ad5b10b@kernel.org>
+X-Cookie: Slow day.  Practice crawling.
+
+
+--7pzFeL8YBfVCqdjP
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261211141119.1442608-12-vincent.guittot@linaro.org>
 
-On Fri, Dec 11, 2026 at 03:11:09PM +0100, Vincent Guittot wrote:
+On Tue, Dec 15, 2026 at 10:16:16AM +0100, AngeloGioacchino Del Regno wrote:
+> On 12/14/26 20:25, Mark Brown wrote:
 
-> +/*
-> + * See if the non running fair tasks on this rq can be sent on other CPUs
-> + * that fits better with their profile.
-> + */
-> +static void fair_push_task(struct rq *rq, struct task_struct *next_task)
-> +	__must_hold(__rq_lockp(rq))
-> +{
-> +	int prev_cpu, new_cpu;
-> +	struct rq_flags rf;
-> +	struct rq *cur_rq;
-> +
-> +	/* We might release rq lock */
-> +	get_task_struct(next_task);
-> +
-> +	prev_cpu = rq->cpu;
-> +
-> +	/*
-> +	 * We need to release rq lock and take both task and rq w/o
-> +	 * triggering a deadlock.
-> +	 */
-> +	raw_spin_rq_unlock(rq);
+> > Still there.
 
-Why exactly is this? Is this because of select_task_rq() doing
-lockdep_assert_held(&p->pi_lock) ?
+> I remember sending a new pull request as soon as I saw your message about this.
 
-That is more an encoding of sufficient (for the usage sites of the time)
-rather than the full requirement. As the comment alludes to, what we
-want is ->cpus_ptr to be stable. And that is when 'p->pi_lock ||
-rq->lock'. Lockdep just sucks at expressing that.
+> https://git.kernel.org/pub/scm/linux/kernel/git/mediatek/linux.git/log/?h=mtk-clk-for-v7.5-v2
 
-	lockdep_assert(lockdep_is_held(&p->pi_lock) ||
-		       lockdep_is_held(__rq_lockp(rq)));
+> ...and Brian did pick it up: https://lore.kernel.org/all/axGV3Ed_D_VnzDbs@x1g10/
 
-As we have in set_task_cpu(). We could make a nice helper of that I
-suppose.
+> Not sure what's going on here?
 
-> +
-> +	cur_rq = task_rq_lock(next_task, &rf);
-> +
-> +	/* Task already migrated */
-> +	if (cur_rq->cpu != prev_cpu)
-> +		goto skip_push;
-> +
-> +	new_cpu = select_task_rq_fair(next_task, prev_cpu, 0);
-> +
-> +	/* Task doesn't need to migrate */
-> +	if (new_cpu == prev_cpu)
-> +		goto skip_push;
-> +
-> +	update_rq_clock(cur_rq);
-> +	cur_rq = move_queued_task(cur_rq, &rf, next_task, new_cpu);
-> +
-> +skip_push:
-> +	task_rq_unlock(cur_rq, next_task, &rf);
-> +
-> +	/* Restore rq state */
-> +	raw_spin_rq_lock(rq);
-> +	put_task_struct(next_task);
-> +}
+These commits are in the mediatek tree not the clock tree, have you
+updated the mediatek tree?
+
+--7pzFeL8YBfVCqdjP
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmshIxAACgkQJNaLcl1U
+h9A2Gwf/QmcIxzbKzvR3pumfziFzZuEKWQbW4MFZYuGMuj/nbw0ekrVo6OetFRtE
+WdEjDg6bDxZrs+hk57xLWFsA03JAWq6hRvzkrwBzWLwNx3d5rQAr9n8C9q0R4Atv
+OHbHjGozXBRIfV5uD93ov1yoku3hR/rxeY6sXIXMYsMFJTO7UWB92Dsrwe2MKnMw
+yjjrqnNNfLaSzj44B7R0oMquOxZ3DcSGaPcKxCAgnSfaoCY+t72qnSeWEWzVEWHE
+opzHDqjsfuzX+P4ClnqvzMpp/0XKoSmsLVSF4v46UXS1bKIfuouh1sYS+Pql5wjy
+0nWcHOZW+EmNzLF07EnnEKLZCcmAKw==
+=plJK
+-----END PGP SIGNATURE-----
+
+--7pzFeL8YBfVCqdjP--
