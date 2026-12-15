@@ -1,78 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797359656;
-	b=Ny25NwNidAB3Xd2ghbt7mbAqpuP61+o5z9kWZbuoF6xZwctsEMPuzSF2Jy5XZjsDdvyW
-	 Mcgh35rJxDd8ngMejQTZrXpOXDdYXbQEdm9oWKWKSlegzwKqGY+AdRaILEdgRGu6wmAwV
-	 BrDY6dgBq2qIHOyqYyeD5GpYrL9pCVw66VI/PWkYbeks3ZSlGgZ8HLWOOs81YRoT7UebX
-	 n869W3/J/QAqGXzrTplhHY5MDxHlXcWgnrjzfrzmooG6/Yt5Echm+FFZH7Vf66hbnzXgb
-	 P+FPYzhmLOLVWt6CZu4w3KXUH+anJSYYPj5lX4oDPAyHyPa1xQ6q79Jq6LJHj6pDmQA==
+	t=1797359655;
+	b=CoAdbAStLWX9Oty6SzGg1zNRGgX37q4suJzSXp0wzzH+lo/IXDlYFSe9lNRjoxF9tHUr
+	 UZLJiHZZojz5zuDzRizm2xq0Qn24yjAge5qBQWjCD9uIoOTpm3OFVFo5KNTcXFVn0xXRS
+	 MaDuUco17GmTVesJJE6ZsXgs3UF5ZJijQCoTBa/wvX6bgNBK2d7kbz5NOM2e3MuUbwe6a
+	 YuK+2hjUncmIaV2GcEI2rizRqFCQRuOtb3EWPgFwCjPBN7uBl1PX016w+6EzLFKd1/BXL
+	 wSb0kAnEQhAl7rD0I7aA26xm/PFdtokiYLstCGeKeNgyykgDjpsZa1776vh+N7tcIcQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797359656;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797359655;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4zhehY4ioXSVxnl1pX1MTHsfeXhKer2pBtzcq7lSz78=;
-	b=JRXujvh2o8bQqLQSS2T4RCKqqRBjGsnrtV/WjDUDSuXJzsw3NBJcpUEAe/AwoPqsNQCW
-	 D0XLpfGgSkgCRLt3FY1+PgI1BD4Tp1JD/GWe8xoYcmLTRccckXeyBe5no6mrnd3YBNyjE
-	 Ab7lRBUWqfijS6RhA8p+k6WyZMBv/szLGBG9RsT3zISP75fm9K75KEQH4ej9G7GXEtvCt
-	 vmOtxDTzm5LpUFfoKVVKwjo71v45r+N9LPMwaoprbg0ftgVlTNlkICPLAIS4/tHmf8+mu
-	 3e/Q6b4Z3/vdctnqRI5GU+A5Bc+FOr5WdHNJlLnXS/cGYIL4chetPlOlLMyHsgk5PZQ==
+	bh=U5Gu4rfBkbgbAhHL8kvicnYqbxq/dx0qrc81hRKibnc=;
+	b=rcj8vCQ0lmWiiz3Vq8ZnBh97KfmXrsrb/Hakr/I916YsWBRONh1d2rYJNT59wGcbp9aV
+	 Nu9C1WvWIPWdjgeccimUwz/yoaZYnUOyVqiYGTT6Fp9dHyvvITtGkIMkJrEPfU1BQtGdf
+	 8BCRsqkvOGRC7RpbgUeuxKftZUjmKpjkN2p4ZK+hfOuW1lSQ7St8ONJrhZpndazJO32vB
+	 OOItl5AeeYk1+3pJYRy+/7qtCRHMfobQ4zlilGKFcQipLV32IA+vv+ynjOWK80XAKxEif
+	 jFiLQYkoZVPI/tWTgIT/9AX9j9we4StQXgy7jX8AiA8VTALJBrYFPPJRzhbLfDvs56A==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AxQTOKHm;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gj1C9zYl;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B4A0606A33C;
-	Tue, 15 Dec 2026 18:34:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A06E5606A32C;
+	Tue, 15 Dec 2026 18:34:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AxQTOKHm
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gj1C9zYl
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797359656;
-	b=PADk2+51rzHqOx3TzExcAr6CaSlCEWVZ319Ka7CyGw7ctuEBUAnJivsK83UtwTX/wQU8
-	 cuH3pbGyed0ayxNGaVjAgDV1P8rBHa50S/OZKrn3LmyRtiO3ZT4/zx7xYHUgKgfWrMsjH
-	 end1rPrflepbJPGNBA+3uir2T9qCKfKb6xcYjmsnOTiu85t06A/q/l6CsO1V/jh8VKijE
-	 62LuZU67/LToxzeBxMlqVWIZYNCehNQBVULlZFN3BO5ytkjF77uwEQZPsJKz7zR4gzep4
-	 Z5OGLOTMVy24nKZ28sUhztW2kSMWDlG8ui1w8W7I4EiVmgr5hEN+cub7mJgi2SwGCmw==
+	t=1797359655;
+	b=MBljYY6T3Fycv/NLq31yj2CTNdVuPrEWwCSygjLCuh6WjBXjGUjte8jByxv2kxbLkZi6
+	 bg4PowEST2jiml7NSTaahdLGfa74oM/mml1Q193DNx6wJzejpEBqRCXZ/3QvOPCa7M2jJ
+	 zaPkycEUqQi231v+xN9jTQq6hnAXDBz0ehKky/ATZ155Lr+26Da31cGRSqj7iCZbJT9PV
+	 8AdIVcI4BUiU/T9xDqgR9p5HvmNati7EemiIJ80iImZxWgC8oS5xduu2FuCWhvK+S7TY0
+	 8FUhun1GPXGN4kHG2AAnzKVdsn3ki7v7TLaHaMoOMlIFkSNOE+v1VSHrxuxaqy5sfDg==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797359656;
+	c=relaxed/relaxed; t=1797359655;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=4zhehY4ioXSVxnl1pX1MTHsfeXhKer2pBtzcq7lSz78=;
-	b=BVcpm0DM1BpVRUkWGbxWSmILCprrCLQ8yMkTpUobuHEyY0z6wuyyBCP7/CUoyMnWscWz
-	 hSEViv8hLUFCvhayiRu5sI6zWd7ysLQSq1PHmRNh2T6DbTSpBDSy3sMn4aguhf1cqEIWt
-	 Xq9BGseQae6MTMs+XgaaXTd7BMEEYw+f7V1gN4cVZm2/sJAqyXXbCpJPRz/wN6hHIrxpe
-	 4v18IfGZ9EV0j0WJcy9Q7PnVmq6gOCHVbiQ5UF9oUWE8DzZ+2zSqiYYneNDyv+laczjAx
-	 Qwft4tPHHtNjsqhJJ/sbMxKkpavhjEfCmIiGZkIsIP3RSt/HNo7guSoREhNfp/55X8w==
+	bh=U5Gu4rfBkbgbAhHL8kvicnYqbxq/dx0qrc81hRKibnc=;
+	b=PaiWG4qYxYxuK8GcNtItZ20B1T91hC4rOobF4bZ19tFt8oRgSC40SD7GubXn3/13iWBg
+	 7tykq78iALIIYZ8NbgWU6rRBvixYR++92eavQvoJQTAFVRHYKv5tu6I3gL3yyA9ZuSczc
+	 DSeWWmWXTE9HD2xf55Rf49UpfYJg0BJRjaNCuDqiBHOiBwV1QQAv/zGHxU9UP0HxnTprb
+	 sLrOP/d6rU4oDZCVZsDiGKsnMD2d/lvrRNS7+aR5dV28UhcjGXGBn1JHt+eM9hMvtMFcD
+	 npTDc0xoIrg86sL28R5nbiEg3HdldHW1DYUqKygqJxCdxohoabUddy9Gkgyoy5u94sg==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 14DC71F01567;
-	Tue, 15 Dec 2026 18:34:14 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id 9D3F11F01565;
+	Tue, 15 Dec 2026 18:34:13 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797359656;
-	bh=4zhehY4ioXSVxnl1pX1MTHsfeXhKer2pBtzcq7lSz78=;
+	s=k20260515; t=1797359655;
+	bh=U5Gu4rfBkbgbAhHL8kvicnYqbxq/dx0qrc81hRKibnc=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=AxQTOKHmR9pHeTJqTr+DfKv+yW3YsIMIRGgNDTTbBG6MZnAax2CNWZM3fkh9a8COV
-	 DkFnXkbpeELOuPizqX1QlY5qSWjiIfp3Kzcc2kz4vQKr77Yv5jvN0RsY0L/eYh6EbJ
-	 2cwTbBNYwc1PqisTFj+Gpsq17ku1YWyeRg6krKCJGnxWWksIXgxmElevSGP7MCuqic
-	 NV0nJcZnIi2rW0VLs8N1yt6tFIjThO73Tp6XrY+5qOrTw+uBa2din+PZVr7NbLD9uN
-	 Cmn7QB7Sr8qJbxmU9JGpQ2mmartMq8a52FbTKG8PcwhqHKTCBHskWjC4jh9MU2ozSC
-	 lAEWhff8HVc/w==
+	b=gj1C9zYlmn6bWuYt1CFeDohk+WZsz3Ail7Sbqv+U5XamPrpF6CqH7qu263mHf6j5O
+	 YqdrNDJnrz1m9cjvc1E4bJYvDbE+DA88QtQFjg8qc2eg6VIpE8spuc9Z+vacdm2CIE
+	 lvxiCjibfZsZi0NcTBn7pnd+1gdqo0+gIk6DgLmPSWGeFnpTUYv6yC/wmBOoUL2GDS
+	 KrawFi44a/uregB1HHEXR6CmoETUZh5eZ/SkIgqO/OXSSSbjzy3TvVvlv6ZkddAc1S
+	 93a2H4vWqnWdDiCgirPqHvgHSTQKhZ0oRxVn5OThxhGA+m+E96lvhDazqx9eo+mEyn
+	 9doWfKpCgIEuA==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 98D92542D8;
+	by lkml.kernel.org (Postfix) with ESMTP id 2EA28542AF;
 	Tue, 15 Dec 2026 18:34:13 +0000 (UTC)
 From: Jim Cromie via B4 Relay <devnull+jim.cromie.gmail.com@kernel.org>
-Date: Tue, 15 Dec 2026 11:34:02 -0700
-Subject: [PATCH RFC v2 3/6] tracepoint: Add tracepoint_batch API
+Date: Tue, 15 Dec 2026 11:34:00 -0700
+Subject: [PATCH RFC v2 1/6] x86/static_call: Add
+ arch_static_call_transform_queue() and apply()
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-tracepoint-batch-v2-3-16398b5669ca@gmail.com>
+Message-Id: <20261215-tracepoint-batch-v2-1-16398b5669ca@gmail.com>
 References: <20261215-tracepoint-batch-v2-0-16398b5669ca@gmail.com>
 In-Reply-To: <20261215-tracepoint-batch-v2-0-16398b5669ca@gmail.com>
 To: Peter Zijlstra <peterz@infradead.org>, 
@@ -98,11 +99,11 @@ To: Peter Zijlstra <peterz@infradead.org>,
 Cc: linux-kernel@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
  linux-kselftest@vger.kernel.org, Jim Cromie <jim.cromie@gmail.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797359651; l=13549;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797359651; l=12420;
  i=jim.cromie@gmail.com; s=20260203; h=from:subject:message-id;
- bh=3RCzI/o8HYP3HY/TPWcpqGXoz8bMDzv1vPfWIH5009E=;
- b=dmwUH0dagc2QhsEhfXIvdRzLyH/fZggEZUjGDGuai+1SDcp8Uppc/1IaMjIUgIyk13hMGed1X
- n4GmhD85dDHCxUpdI8ziPjAq3zyAZtro+oT4md5EI1odjE3qw5pGBGY
+ bh=hSWDu9/W9u6+NQU8vBDy8jXz33xGaSPl6Ci28CTg8Vs=;
+ b=/yNwRIH7tVq4LNjnxwy3n8uBqw1ihknSYxlnRFhXgG+eHH2ANred5CXqUnpJJdYpD+M9VNW18
+ cYu7h7Z/r3DCMsaIQ31lncYQjTqUWbx1N0a8B2GiNvrZNWFOlncBlTa
 X-Developer-Key: i=jim.cromie@gmail.com; a=ed25519;
  pk=C6E5ODlPQo7ZBynATXH9wg7K6HxP0pIXyf4s38Qw0XE=
 X-Endpoint-Received: by B4 Relay for jim.cromie@gmail.com/20260203 with
@@ -113,433 +114,369 @@ Content-Transfer-Encoding: 7bit
 
 From: Jim Cromie <jim.cromie@gmail.com>
 
-Enabling or disabling many tracepoints at once -- such as writing to
-/sys/kernel/tracing/events/enable -- currently performs a separate
-static_call update and static_branch update for every tracepoint,
-sending multiple sets of cross-CPU text-poke IPIs per tracepoint.
+arch_static_call_transform() on x86 patches each trampoline and inline
+callsite through smp_text_poke_single(), sending a full set of
+cross-CPU text-poke IPIs for every individual site even within a
+single static_call_update().
 
-Because static_call and jump_label require opposite ordering between
-enable (patch static_call before enabling static_key) and disable
-(disable static_key before resetting static_call and clearing tp->funcs),
-batching must stage transitions at the tracepoint layer and flush each
-text-patching layer in turn.
+Expose queued static_call patching hooks mirroring jump_label, while
+isolating static_call from jump_label's global text_poke_array:
 
-Add tracepoint_batch_begin/end() and DEFINE_LOCK_GUARD_0(
-tracepoint_batch, ...):
+1. Define HAVE_STATIC_CALL_BATCH in arch/x86/include/asm/static_call.h
+   and declare arch_static_call_transform_queue() and
+   arch_static_call_transform_apply() in include/linux/static_call.h.
 
-1. Track tp_batch_owner under tracepoints_mutex (batches do not nest)
-   with tracepoints_batch_lock/unlock() so tracepoint_probe_{register,
-   unregister}() calls inside the guard stage TP_FUNC_{0,1,2}
-   transitions in tp_batch_queue[256] while returning regfunc and
-   allocation errors immediately.
+2. Factor smp_text_poke_array_try_add() and smp_text_poke_array_finish()
+   out of text_poke_array in arch/x86/kernel/alternative.c so callers
+   can stage entries in a private struct smp_text_poke_array without
+   holding text_mutex between queue and apply, then flush atomically
+   under text_mutex.
 
-2. Flush early on direction change (add vs remove), duplicate
-   tracepoint revisit, or queue full so each flush has one clean
-   enable or disable phase ordering without nesting static_call_mutex
-   and jump_label_mutex.
+3. Add a batch flag to __static_call_transform() that skips live-text
+   memcmp() short-circuiting and queues pokes into sc_poke_array via
+   smp_text_poke_array_try_add().
 
-3. On enable flush, run tp_rcu_cond_sync() once, batch all
-   tracepoint_update_call() updates inside static_call_batch, publish
-   tp->funcs, batch all static_branch_enable() updates inside
-   static_key_batch, and release old probes. On disable flush, batch
-   static_branch_disable() first, sync if needed for 2 -> 1
-   transitions, batch tracepoint_update_call(), clear tp->funcs and
-   record the RCU snapshot, and release old probes.
+4. Implement arch_static_call_transform_queue() (falling back to
+   arch_static_call_transform() while SYSTEM_BOOTING) and
+   arch_static_call_transform_apply() via smp_text_poke_array_finish()
+   under text_mutex.
 
 Signed-off-by: Jim Cromie <jim.cromie@gmail.com>
 ---
- include/linux/tracepoint.h |   8 ++
- kernel/tracepoint.c        | 267 ++++++++++++++++++++++++++++++++++++++++++---
- 2 files changed, 258 insertions(+), 17 deletions(-)
+ arch/x86/include/asm/static_call.h   |  2 +
+ arch/x86/include/asm/text-patching.h | 21 +++++++++
+ arch/x86/kernel/alternative.c        | 87 +++++++++++++++++++++---------------
+ arch/x86/kernel/static_call.c        | 58 ++++++++++++++++++++----
+ include/linux/static_call.h          |  5 +++
+ 5 files changed, 128 insertions(+), 45 deletions(-)
 
-diff --git a/include/linux/tracepoint.h b/include/linux/tracepoint.h
-index e0d838c9ce93..4afdeab333d2 100644
---- a/include/linux/tracepoint.h
-+++ b/include/linux/tracepoint.h
-@@ -20,6 +20,7 @@
- #include <linux/rcupdate_trace.h>
- #include <linux/tracepoint-defs.h>
- #include <linux/static_call.h>
-+#include <linux/cleanup.h>
- #include <linux/cfi.h>
+diff --git a/arch/x86/include/asm/static_call.h b/arch/x86/include/asm/static_call.h
+index 4cd725a8fe91..905ae5eeca04 100644
+--- a/arch/x86/include/asm/static_call.h
++++ b/arch/x86/include/asm/static_call.h
+@@ -4,6 +4,8 @@
  
- struct module;
-@@ -139,6 +140,9 @@ static inline void call_tracepoint_unregister_syscall(struct rcu_head *rcu, rcu_
- {
- 	call_rcu_tasks_trace(rcu, func);
- }
-+
-+void tracepoint_batch_begin(void);
-+void tracepoint_batch_end(void);
- #else
- static inline void tracepoint_synchronize_unregister(void)
- { }
-@@ -150,8 +154,12 @@ static inline void call_tracepoint_unregister_atomic(struct rcu_head *rcu, rcu_c
- {  }
- static inline void call_tracepoint_unregister_syscall(struct rcu_head *rcu, rcu_callback_t func)
- {  }
-+static inline void tracepoint_batch_begin(void) { }
-+static inline void tracepoint_batch_end(void) { }
- #endif
+ #include <asm/text-patching.h>
  
-+DEFINE_LOCK_GUARD_0(tracepoint_batch, tracepoint_batch_begin(), tracepoint_batch_end())
-+
- #ifdef CONFIG_HAVE_SYSCALL_TRACEPOINTS
- extern int syscall_regfunc(void);
- extern void syscall_unregfunc(void);
-diff --git a/kernel/tracepoint.c b/kernel/tracepoint.c
-index dffef52a807b..910f969cf25d 100644
---- a/kernel/tracepoint.c
-+++ b/kernel/tracepoint.c
-@@ -13,6 +13,7 @@
- #include <linux/slab.h>
- #include <linux/sched/signal.h>
- #include <linux/sched/task.h>
-+#include <linux/cleanup.h>
- #include <linux/static_key.h>
- 
- enum tp_func_state {
-@@ -280,6 +281,210 @@ static void tracepoint_update_call(struct tracepoint *tp, struct tracepoint_func
- 	__static_call_update(tp->static_call_key, tp->static_call_tramp, func);
- }
- 
-+#define TP_BATCH_SIZE 256
-+
-+enum tp_batch_dir {
-+	TP_BATCH_NONE,
-+	TP_BATCH_ADD,
-+	TP_BATCH_REMOVE,
-+};
-+
-+struct tp_batch_entry {
-+	struct tracepoint *tp;
-+	struct tracepoint_func *old;
-+	struct tracepoint_func *new_funcs;
-+	enum tp_func_state state;
-+};
-+
-+static struct task_struct *tp_batch_owner;
-+static enum tp_batch_dir tp_batch_dir;
-+static struct tp_batch_entry tp_batch_queue[TP_BATCH_SIZE];
-+static unsigned int tp_batch_nr;
-+
-+static void __tracepoint_batch_finish(void)
-+{
-+	bool has_func_0 = false, has_func_1 = false;
-+	unsigned int i;
-+
-+	lockdep_assert_held(&tracepoints_mutex);
-+
-+	if (!tp_batch_nr) {
-+		tp_batch_dir = TP_BATCH_NONE;
-+		return;
-+	}
-+
-+	if (tp_batch_dir == TP_BATCH_ADD) {
-+		for (i = 0; i < tp_batch_nr; i++) {
-+			if (tp_batch_queue[i].state == TP_FUNC_1) {
-+				has_func_1 = true;
-+				break;
-+			}
-+		}
-+		if (has_func_1)
-+			tp_rcu_cond_sync(TP_TRANSITION_SYNC_1_0_1);
-+
-+		scoped_guard(static_call_batch) {
-+			for (i = 0; i < tp_batch_nr; i++)
-+				tracepoint_update_call(tp_batch_queue[i].tp,
-+						       tp_batch_queue[i].new_funcs);
-+		}
-+
-+		for (i = 0; i < tp_batch_nr; i++) {
-+			struct tp_batch_entry *e = &tp_batch_queue[i];
-+
-+			rcu_assign_pointer(e->tp->funcs, e->new_funcs);
-+			if (e->state == TP_FUNC_2 && e->new_funcs[0].data != e->old[0].data)
-+				tp_rcu_get_state(TP_TRANSITION_SYNC_N_2_1);
-+		}
-+
-+		if (has_func_1) {
-+			scoped_guard(static_key_batch) {
-+				for (i = 0; i < tp_batch_nr; i++) {
-+					if (tp_batch_queue[i].state == TP_FUNC_1)
-+						static_branch_enable(&tp_batch_queue[i].tp->key);
-+				}
-+			}
-+		}
-+
-+		for (i = 0; i < tp_batch_nr; i++)
-+			release_probes(tp_batch_queue[i].tp, tp_batch_queue[i].old);
-+	} else if (tp_batch_dir == TP_BATCH_REMOVE) {
-+		for (i = 0; i < tp_batch_nr; i++) {
-+			if (tp_batch_queue[i].state == TP_FUNC_0)
-+				has_func_0 = true;
-+			else if (tp_batch_queue[i].state == TP_FUNC_1)
-+				has_func_1 = true;
-+		}
-+
-+		if (has_func_0) {
-+			scoped_guard(static_key_batch) {
-+				for (i = 0; i < tp_batch_nr; i++) {
-+					if (tp_batch_queue[i].state == TP_FUNC_0)
-+						static_branch_disable(&tp_batch_queue[i].tp->key);
-+				}
-+			}
-+		}
-+
-+		if (has_func_1)
-+			tp_rcu_cond_sync(TP_TRANSITION_SYNC_N_2_1);
-+
-+		scoped_guard(static_call_batch) {
-+			for (i = 0; i < tp_batch_nr; i++)
-+				tracepoint_update_call(tp_batch_queue[i].tp,
-+						       tp_batch_queue[i].new_funcs);
-+		}
-+
-+		for (i = 0; i < tp_batch_nr; i++) {
-+			if (tp_batch_queue[i].state == TP_FUNC_0)
-+				rcu_assign_pointer(tp_batch_queue[i].tp->funcs, NULL);
-+		}
-+
-+		if (has_func_0)
-+			tp_rcu_get_state(TP_TRANSITION_SYNC_1_0_1);
-+
-+		for (i = 0; i < tp_batch_nr; i++)
-+			release_probes(tp_batch_queue[i].tp, tp_batch_queue[i].old);
-+	}
-+
-+	tp_batch_nr = 0;
-+	tp_batch_dir = TP_BATCH_NONE;
-+}
-+
-+static void tracepoint_batch_prepare(struct tracepoint *tp, enum tp_batch_dir dir)
-+{
-+	if (!tp_batch_nr)
-+		return;
-+
-+	if (tp_batch_dir != dir || tp_batch_nr >= TP_BATCH_SIZE) {
-+		__tracepoint_batch_finish();
-+		return;
-+	}
-+
-+	for (unsigned int i = 0; i < tp_batch_nr; i++) {
-+		if (tp_batch_queue[i].tp == tp) {
-+			__tracepoint_batch_finish();
-+			return;
-+		}
-+	}
-+}
-+
-+static void tracepoint_batch_queue_entry(struct tracepoint *tp,
-+					 struct tracepoint_func *old,
-+					 struct tracepoint_func *new_funcs,
-+					 enum tp_func_state state,
-+					 enum tp_batch_dir dir)
-+{
-+	tp_batch_dir = dir;
-+	tp_batch_queue[tp_batch_nr++] = (struct tp_batch_entry){
-+		.tp = tp,
-+		.old = old,
-+		.new_funcs = new_funcs,
-+		.state = state,
-+	};
-+}
-+
-+/**
-+ * tracepoint_batch_begin - Begin a tracepoint registration/unregistration batch
-+ *
-+ * Acquires @tracepoints_mutex and stages tracepoint_probe_register()/
-+ * unregister() transitions until tracepoint_batch_end(). Batches do not nest.
-+ *
-+ * Locking: holds @tracepoints_mutex until tracepoint_batch_end(). Callers
-+ * must not acquire locks ordered outside @tracepoints_mutex (such as
-+ * syscall_trace_lock or mmap_lock) or nest inside static_key_batch.
-+ *
-+ * Visibility & lifetime: staged registrations/removals return 0 before
-+ * updating tp->key or tp->funcs, and final probe removal keeps the probe live
-+ * until flush or tracepoint_batch_end(); do not rely on static_key_enabled()
-+ * or call tracepoint_synchronize_unregister() / free probe data mid-batch.
-+ */
-+void tracepoint_batch_begin(void)
-+{
-+	mutex_lock(&tracepoints_mutex);
-+	WRITE_ONCE(tp_batch_owner, current);
-+}
-+
-+/**
-+ * tracepoint_batch_end - End a tracepoint batch and flush pending updates
-+ *
-+ * Flushes staged static_key and static_call updates before releasing
-+ * @tracepoints_mutex.
-+ */
-+void tracepoint_batch_end(void)
-+{
-+	lockdep_assert_held(&tracepoints_mutex);
-+	if (WARN_ON_ONCE(READ_ONCE(tp_batch_owner) != current))
-+		return;
-+
-+	__tracepoint_batch_finish();
-+	WRITE_ONCE(tp_batch_owner, NULL);
-+	mutex_unlock(&tracepoints_mutex);
-+}
-+
-+static void tracepoints_batch_lock(void)
-+{
-+	if (READ_ONCE(tp_batch_owner) == current) {
-+		lockdep_assert_held(&tracepoints_mutex);
-+		return;
-+	}
-+
-+	mutex_lock(&tracepoints_mutex);
-+}
-+
-+static void tracepoints_batch_unlock(void)
-+{
-+	if (READ_ONCE(tp_batch_owner) == current) {
-+		lockdep_assert_held(&tracepoints_mutex);
-+		return;
-+	}
-+
-+	__tracepoint_batch_finish();
-+	mutex_unlock(&tracepoints_mutex);
-+}
-+
-+DEFINE_LOCK_GUARD_0(tracepoints_batch_lock, tracepoints_batch_lock(),
-+		    tracepoints_batch_unlock())
++#define HAVE_STATIC_CALL_BATCH
 +
  /*
-  * Add the probe function to a tracepoint.
+  * For CONFIG_HAVE_STATIC_CALL_INLINE, this is a temporary trampoline which
+  * uses the current value of the key->func pointer to do an indirect jump to
+diff --git a/arch/x86/include/asm/text-patching.h b/arch/x86/include/asm/text-patching.h
+index de43b5266867..23dcc16d6051 100644
+--- a/arch/x86/include/asm/text-patching.h
++++ b/arch/x86/include/asm/text-patching.h
+@@ -13,6 +13,24 @@
   */
-@@ -288,8 +493,12 @@ static int tracepoint_add_func(struct tracepoint *tp,
- 			       bool warn)
- {
- 	struct tracepoint_func *old, *tp_funcs;
-+	enum tp_func_state state;
- 	int ret;
+ #define TEXT_POKE_MAX_OPCODE_SIZE	5
  
-+	if (READ_ONCE(tp_batch_owner) == current)
-+		tracepoint_batch_prepare(tp, TP_BATCH_ADD);
++struct smp_text_poke_loc {
++	/* addr := _stext + rel_addr */
++	s32 rel_addr;
++	s32 disp;
++	u8 len;
++	u8 opcode;
++	const u8 text[TEXT_POKE_MAX_OPCODE_SIZE];
++	/* see smp_text_poke_batch_finish() */
++	u8 old;
++};
 +
- 	if (tp->ext && tp->ext->regfunc && !static_key_enabled(&tp->key)) {
- 		ret = tp->ext->regfunc();
- 		if (ret < 0)
-@@ -306,13 +515,21 @@ static int tracepoint_add_func(struct tracepoint *tp,
- 		return PTR_ERR(old);
++#define TEXT_POKE_ARRAY_MAX (PAGE_SIZE / sizeof(struct smp_text_poke_loc))
++
++struct smp_text_poke_array {
++	struct smp_text_poke_loc vec[TEXT_POKE_ARRAY_MAX];
++	int nr_entries;
++};
++
+ extern void text_poke_early(void *addr, const void *opcode, size_t len);
+ 
+ extern void text_poke_apply_relocation(u8 *buf, const u8 * const instr, size_t instrlen, u8 *repl, size_t repl_len);
+@@ -42,6 +60,9 @@ extern int smp_text_poke_int3_handler(struct pt_regs *regs);
+ extern void smp_text_poke_single(void *addr, const void *opcode, size_t len, const void *emulate);
+ 
+ bool smp_text_poke_batch_try_add(void *addr, const void *opcode, size_t len, const void *emulate);
++bool smp_text_poke_array_try_add(struct smp_text_poke_array *arr, void *addr,
++				 const void *opcode, size_t len, const void *emulate);
++void smp_text_poke_array_finish(struct smp_text_poke_array *arr);
+ extern void smp_text_poke_batch_add(void *addr, const void *opcode, size_t len, const void *emulate);
+ extern void smp_text_poke_batch_finish(void);
+ 
+diff --git a/arch/x86/kernel/alternative.c b/arch/x86/kernel/alternative.c
+index 37bda9cadb69..62e7c5f0ab69 100644
+--- a/arch/x86/kernel/alternative.c
++++ b/arch/x86/kernel/alternative.c
+@@ -2647,23 +2647,7 @@ void smp_text_poke_sync_each_cpu(void)
+  * this thing. When len == 6 everything is prefixed with 0x0f and we map
+  * opcode to Jcc.d8, using len to distinguish.
+  */
+-struct smp_text_poke_loc {
+-	/* addr := _stext + rel_addr */
+-	s32 rel_addr;
+-	s32 disp;
+-	u8 len;
+-	u8 opcode;
+-	const u8 text[TEXT_POKE_MAX_OPCODE_SIZE];
+-	/* see smp_text_poke_batch_finish() */
+-	u8 old;
+-};
+-
+-#define TEXT_POKE_ARRAY_MAX (PAGE_SIZE / sizeof(struct smp_text_poke_loc))
+-
+-static struct smp_text_poke_array {
+-	struct smp_text_poke_loc vec[TEXT_POKE_ARRAY_MAX];
+-	int nr_entries;
+-} text_poke_array;
++static struct smp_text_poke_array text_poke_array;
+ 
+ static DEFINE_PER_CPU(atomic_t, text_poke_array_refs);
+ 
+@@ -2955,17 +2939,19 @@ void smp_text_poke_batch_finish(void)
+ 	text_poke_array.nr_entries = 0;
+ }
+ 
+-static void __smp_text_poke_batch_add(void *addr, const void *opcode, size_t len, const void *emulate, int pos)
++static void __smp_text_poke_batch_add(struct smp_text_poke_array *arr,
++				      void *addr, const void *opcode,
++				      size_t len, const void *emulate, int pos)
+ {
+ 	struct smp_text_poke_loc *tpl;
+ 	struct insn insn;
+ 	int ret, i = 0;
+ 
+-	tpl = &text_poke_array.vec[pos];
+-	if (pos < text_poke_array.nr_entries)
++	tpl = &arr->vec[pos];
++	if (pos < arr->nr_entries)
+ 		memmove(tpl + 1, tpl,
+-			(text_poke_array.nr_entries - pos) * sizeof(*tpl));
+-	text_poke_array.nr_entries++;
++			(arr->nr_entries - pos) * sizeof(*tpl));
++	arr->nr_entries++;
+ 
+ 	if (len == 6)
+ 		i = 1;
+@@ -3048,33 +3034,67 @@ static void __smp_text_poke_batch_add(void *addr, const void *opcode, size_t len
+  * Return: true with *@pos set if @addr is not yet queued, or false if @addr
+  * is already in vec[] (caller must finish() the current batch first).
+  */
+-static bool text_poke_find_slot(void *addr, int *pos)
++static bool text_poke_find_slot(struct smp_text_poke_array *arr,
++				void *addr, int *pos)
+ {
+-	int nr = text_poke_array.nr_entries;
++	int nr = arr->nr_entries;
+ 	int lo = 0, hi = nr;
+ 
+ 	WARN_ON_ONCE(!addr);
+ 
+ 	*pos = nr;
+-	if (!nr || addr > text_poke_addr(&text_poke_array.vec[nr - 1]))
++	if (!nr || addr > text_poke_addr(&arr->vec[nr - 1]))
+ 		return true;
+ 
+ 	while (lo < hi) {
+ 		int mid = (lo + hi) >> 1;
+ 
+-		if (addr > text_poke_addr(&text_poke_array.vec[mid]))
++		if (addr > text_poke_addr(&arr->vec[mid]))
+ 			lo = mid + 1;
+ 		else
+ 			hi = mid;
  	}
  
-+	state = nr_func_state(tp_funcs);
-+	if (READ_ONCE(tp_batch_owner) == current &&
-+	    (state == TP_FUNC_1 || state == TP_FUNC_2)) {
-+		tracepoint_batch_queue_entry(tp, old, tp_funcs, state,
-+					     TP_BATCH_ADD);
-+		return 0;
+-	if (addr == text_poke_addr(&text_poke_array.vec[lo]))
++	if (addr == text_poke_addr(&arr->vec[lo]))
+ 		return false;
+ 
+ 	*pos = lo;
+ 	return true;
+ }
+ 
++bool __ref smp_text_poke_array_try_add(struct smp_text_poke_array *arr,
++				       void *addr, const void *opcode,
++				       size_t len, const void *emulate)
++{
++	int pos;
++
++	if (arr->nr_entries == TEXT_POKE_ARRAY_MAX ||
++	    !text_poke_find_slot(arr, addr, &pos))
++		return false;
++
++	__smp_text_poke_batch_add(arr, addr, opcode, len, emulate, pos);
++	return true;
++}
++
++void smp_text_poke_array_finish(struct smp_text_poke_array *arr)
++{
++	lockdep_assert_held(&text_mutex);
++
++	if (!arr->nr_entries)
++		return;
++
++	/* Flush any pending global queue entries before reusing text_poke_array. */
++	if (text_poke_array.nr_entries)
++		smp_text_poke_batch_finish();
++
++	memcpy(text_poke_array.vec, arr->vec,
++	       arr->nr_entries * sizeof(arr->vec[0]));
++	text_poke_array.nr_entries = arr->nr_entries;
++	arr->nr_entries = 0;
++
++	smp_text_poke_batch_finish();
++}
++
+ /**
+  * smp_text_poke_batch_try_add() -- queue a batched live-kernel text poke
+  * @addr:	address to patch
+@@ -3092,16 +3112,10 @@ static bool text_poke_find_slot(void *addr, int *pos)
+ bool __ref smp_text_poke_batch_try_add(void *addr, const void *opcode,
+ 				       size_t len, const void *emulate)
+ {
+-	int pos;
+-
+ 	lockdep_assert_held(&text_mutex);
+ 
+-	if (text_poke_array.nr_entries == TEXT_POKE_ARRAY_MAX ||
+-	    !text_poke_find_slot(addr, &pos))
+-		return false;
+-
+-	__smp_text_poke_batch_add(addr, opcode, len, emulate, pos);
+-	return true;
++	return smp_text_poke_array_try_add(&text_poke_array, addr, opcode,
++					   len, emulate);
+ }
+ 
+ /**
+@@ -3121,7 +3135,8 @@ void __ref smp_text_poke_batch_add(void *addr, const void *opcode, size_t len, c
+ {
+ 	if (!smp_text_poke_batch_try_add(addr, opcode, len, emulate)) {
+ 		smp_text_poke_batch_finish();
+-		__smp_text_poke_batch_add(addr, opcode, len, emulate, 0);
++		__smp_text_poke_batch_add(&text_poke_array, addr, opcode,
++					  len, emulate, 0);
+ 	}
+ }
+ 
+diff --git a/arch/x86/kernel/static_call.c b/arch/x86/kernel/static_call.c
+index bab9406e6d6a..b3419ea2f3c6 100644
+--- a/arch/x86/kernel/static_call.c
++++ b/arch/x86/kernel/static_call.c
+@@ -72,8 +72,10 @@ asm (".global __static_call_return\n\t"
+      "ret; int3\n\t"
+      ".size __static_call_return, . - __static_call_return \n\t");
+ 
+-static void __ref __static_call_transform(void *insn, enum insn_type type,
+-					  void *func, bool modinit)
++static struct smp_text_poke_array sc_poke_array;
++
++static bool __ref __static_call_transform(void *insn, enum insn_type type,
++					  void *func, bool modinit, bool batch)
+ {
+ 	const void *emulate = NULL;
+ 	int size = CALL_INSN_SIZE;
+@@ -133,13 +135,20 @@ static void __ref __static_call_transform(void *insn, enum insn_type type,
+ 		break;
+ 	}
+ 
+-	if (memcmp(insn, code, size) == 0)
+-		return;
++	if (!batch && memcmp(insn, code, size) == 0)
++		return true;
++
++	if (system_state == SYSTEM_BOOTING || modinit) {
++		text_poke_early(insn, code, size);
++		return true;
++	}
+ 
+-	if (system_state == SYSTEM_BOOTING || modinit)
+-		return text_poke_early(insn, code, size);
++	if (batch)
++		return smp_text_poke_array_try_add(&sc_poke_array, insn, code,
++						   size, emulate);
+ 
+ 	smp_text_poke_single(insn, code, size, emulate);
++	return true;
+ }
+ 
+ static void __static_call_validate(u8 *insn, bool tail, bool tramp)
+@@ -196,18 +205,49 @@ void arch_static_call_transform(void *site, void *tramp, void *func, bool tail)
+ 
+ 	if (tramp && !site) {
+ 		__static_call_validate(tramp, true, true);
+-		__static_call_transform(tramp, __sc_insn(!func, true), func, false);
++		__static_call_transform(tramp, __sc_insn(!func, true), func, false, false);
+ 	}
+ 
+ 	if (IS_ENABLED(CONFIG_HAVE_STATIC_CALL_INLINE) && site) {
+ 		__static_call_validate(site, tail, false);
+-		__static_call_transform(site, __sc_insn(!func, tail), func, false);
++		__static_call_transform(site, __sc_insn(!func, tail), func, false, false);
+ 	}
+ 
+ 	mutex_unlock(&text_mutex);
+ }
+ EXPORT_SYMBOL_GPL(arch_static_call_transform);
+ 
++bool arch_static_call_transform_queue(void *site, void *tramp, void *func, bool tail)
++{
++	bool queued = true;
++
++	if (system_state == SYSTEM_BOOTING) {
++		arch_static_call_transform(site, tramp, func, tail);
++		return true;
 +	}
 +
- 	/*
- 	 * rcu_assign_pointer has as smp_store_release() which makes sure
- 	 * that the new probe callbacks array is consistent before setting
- 	 * a pointer to it.  This array is referenced by __DO_TRACE from
- 	 * include/linux/tracepoint.h using rcu_dereference_sched().
- 	 */
--	switch (nr_func_state(tp_funcs)) {
-+	switch (state) {
- 	case TP_FUNC_1:		/* 0->1 */
- 		/*
- 		 * Make sure new static func never uses old data after a
-@@ -362,6 +579,10 @@ static int tracepoint_remove_func(struct tracepoint *tp,
- 		struct tracepoint_func *func)
- {
- 	struct tracepoint_func *old, *tp_funcs;
-+	enum tp_func_state state;
-+
-+	if (READ_ONCE(tp_batch_owner) == current)
-+		tracepoint_batch_prepare(tp, TP_BATCH_REMOVE);
- 
- 	tp_funcs = rcu_dereference_protected(tp->funcs,
- 			lockdep_is_held(&tracepoints_mutex));
-@@ -373,7 +594,28 @@ static int tracepoint_remove_func(struct tracepoint *tp,
- 		/* Failed allocating new tp_funcs, replaced func with stub */
- 		return 0;
- 
--	switch (nr_func_state(tp_funcs)) {
-+	state = nr_func_state(tp_funcs);
-+	if (READ_ONCE(tp_batch_owner) == current) {
-+		switch (state) {
-+		case TP_FUNC_0:
-+			if (tp->ext && tp->ext->unregfunc && static_key_enabled(&tp->key))
-+				tp->ext->unregfunc();
-+			tracepoint_batch_queue_entry(tp, old, tp_funcs,
-+						     TP_FUNC_0, TP_BATCH_REMOVE);
-+			return 0;
-+		case TP_FUNC_1:
-+			rcu_assign_pointer(tp->funcs, tp_funcs);
-+			if (tp_funcs[0].data != old[0].data)
-+				tp_rcu_get_state(TP_TRANSITION_SYNC_N_2_1);
-+			tracepoint_batch_queue_entry(tp, old, tp_funcs,
-+						     TP_FUNC_1, TP_BATCH_REMOVE);
-+			return 0;
-+		default:
-+			break;
-+		}
++	if (tramp && !site) {
++		__static_call_validate(tramp, true, true);
++		queued = __static_call_transform(tramp, __sc_insn(!func, true),
++						 func, false, true);
 +	}
 +
-+	switch (state) {
- 	case TP_FUNC_0:		/* 1->0 */
- 		/* Removed last function */
- 		if (tp->ext && tp->ext->unregfunc && static_key_enabled(&tp->key))
-@@ -437,15 +679,12 @@ int tracepoint_probe_register_prio_may_exist(struct tracepoint *tp, void *probe,
- 					     void *data, int prio)
++	if (queued && IS_ENABLED(CONFIG_HAVE_STATIC_CALL_INLINE) && site) {
++		__static_call_validate(site, tail, false);
++		queued = __static_call_transform(site, __sc_insn(!func, tail),
++						 func, false, true);
++	}
++
++	return queued;
++}
++
++void arch_static_call_transform_apply(void)
++{
++	mutex_lock(&text_mutex);
++	smp_text_poke_array_finish(&sc_poke_array);
++	mutex_unlock(&text_mutex);
++}
++
+ noinstr void __static_call_update_early(void *tramp, void *func)
  {
- 	struct tracepoint_func tp_func;
--	int ret;
+ 	BUG_ON(system_state != SYSTEM_BOOTING);
+@@ -250,7 +290,7 @@ bool __static_call_fixup(void *tramp, u8 op, void *dest)
  
--	mutex_lock(&tracepoints_mutex);
-+	guard(tracepoints_batch_lock)();
- 	tp_func.func = probe;
- 	tp_func.data = data;
- 	tp_func.prio = prio;
--	ret = tracepoint_add_func(tp, &tp_func, prio, false);
--	mutex_unlock(&tracepoints_mutex);
--	return ret;
-+	return tracepoint_add_func(tp, &tp_func, prio, false);
- }
- EXPORT_SYMBOL_GPL(tracepoint_probe_register_prio_may_exist);
+ 	mutex_lock(&text_mutex);
+ 	if (op == RET_INSN_OPCODE || dest == &__x86_return_thunk)
+-		__static_call_transform(tramp, RET, NULL, true);
++		__static_call_transform(tramp, RET, NULL, true, false);
+ 	mutex_unlock(&text_mutex);
  
-@@ -466,15 +705,12 @@ int tracepoint_probe_register_prio(struct tracepoint *tp, void *probe,
- 				   void *data, int prio)
- {
- 	struct tracepoint_func tp_func;
--	int ret;
+ 	return true;
+diff --git a/include/linux/static_call.h b/include/linux/static_call.h
+index 78a77a4ae0ea..fc140a71c7af 100644
+--- a/include/linux/static_call.h
++++ b/include/linux/static_call.h
+@@ -143,6 +143,11 @@
+  */
+ extern void arch_static_call_transform(void *site, void *tramp, void *func, bool tail);
  
--	mutex_lock(&tracepoints_mutex);
-+	guard(tracepoints_batch_lock)();
- 	tp_func.func = probe;
- 	tp_func.data = data;
- 	tp_func.prio = prio;
--	ret = tracepoint_add_func(tp, &tp_func, prio, true);
--	mutex_unlock(&tracepoints_mutex);
--	return ret;
-+	return tracepoint_add_func(tp, &tp_func, prio, true);
- }
- EXPORT_SYMBOL_GPL(tracepoint_probe_register_prio);
++#ifdef HAVE_STATIC_CALL_BATCH
++bool arch_static_call_transform_queue(void *site, void *tramp, void *func, bool tail);
++void arch_static_call_transform_apply(void);
++#endif
++
+ #define STATIC_CALL_TRAMP_ADDR(name) &STATIC_CALL_TRAMP(name)
  
-@@ -507,14 +743,11 @@ EXPORT_SYMBOL_GPL(tracepoint_probe_register);
- int tracepoint_probe_unregister(struct tracepoint *tp, void *probe, void *data)
- {
- 	struct tracepoint_func tp_func;
--	int ret;
- 
--	mutex_lock(&tracepoints_mutex);
-+	guard(tracepoints_batch_lock)();
- 	tp_func.func = probe;
- 	tp_func.data = data;
--	ret = tracepoint_remove_func(tp, &tp_func);
--	mutex_unlock(&tracepoints_mutex);
--	return ret;
-+	return tracepoint_remove_func(tp, &tp_func);
- }
- EXPORT_SYMBOL_GPL(tracepoint_probe_unregister);
- 
+ #else
 
 -- 
 2.56.1
