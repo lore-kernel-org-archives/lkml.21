@@ -1,74 +1,105 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.70
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797309176;
-	b=zvN31QWap23WVYmfForqyZC4OgOG4jtB44X4qvvobJDNQn+t8rUl1FnXre7PHalUuGV5
-	 GEHzL10i+QmZeG8x7hTXNuKUnVhSSxX/PwSNbkZaXEOTBR3cz9SzgYdSa7N302i7A0RaR
-	 klOrlU7U1gbw4mIFI/t9xnYkfR7bbpdOPYj5HrbIrY8V0y4W07/2jJJIPEWp3jkI8GOae
-	 8tmoKlfmM40ihCyxgamWL1UL1IZy6WhQol6yGWbHQBMg7Chw7QwmzYL0JkvIhXf6c+16T
-	 iW9sxFHbZmkGLl5rb5HAbSYn1BQtyN3207s6rU0RH9HBckwAbbxBfdcFOpvFlupnnwg==
+	t=1797309318;
+	b=dMeQ+/ieqZOafW+C7iSVhsBfMtGnyZdjdl3EZn+SZJKlEBjkKPkB8EliaX9jfWZrbjhp
+	 JZFVxTV5o7k0VDjAo/LcIyCR5OnyroYgq2FKHAVbo2SSxeX/VGKd7U7He9F5WvfEcmiUp
+	 gc1HE1W4+bZTjRaK9ocoWAI6u9U84dkFSs4uMlk7Ac8yf3a2Ug51zeu5lB/yXzUNUTOZf
+	 CVEkFxqzRGTkcDpzAneXpn8+YxlCvjR8je+KORcTdryhAFbVv6NAQc8afVoaoQrb9bVU6
+	 TDANuQizWeO+n8hb9WxpZgIuWJ0K9YA8F7nL5w3Y32dlMnXnUh8nXPB4Mlwb08jdCRw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797309176;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797309318;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=ephL36HrvszIm2+6ccikH+1mX6IoGIuGllMPQWXJD54=;
-	b=ZiMKXhfiHbL8o9/wGkmdOFLWC+xHt/r/c751MESj5/wQU6ppXM3mewzDL3J+SSB6AM2N
-	 XQOAW8YntRS8hmmRVgQ164CwrPITU/R03j4ogmxUOnx/dDp8GLW9yBo18HQDWVXV12YGE
-	 nUryRyvYBHlkvvN1FmXTZpQUUzht7GFe2O1nUWR6GMzbG7cHRd6gPRNfH2NTCBLMMmBgV
-	 38DRcICEm1zbCdFagn7ZOf5a3LPvr902qjWOx4h+M0QTMqqYC/XRm+TsU2EZrKMPWiUs8
-	 5Ft7VRaLsc+85HFOxtrKABUlROLfiqymOYnqOugpUA60mq9CYUTt9+oaTPBdv/UbL9g==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Cc:Subject:From:To:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=yzdiesT3Gxkorp5lfDYoxXfZnzcZ3AiMfPc2PCEMhQY=;
+	b=CWvXsOhGR7LAXB7TTbjo/oXTcmAs4wob3oTnMRk37jyxT3FxKI6+eJ+rhwscO/7WlYgn
+	 4wsg5uWizwimqSjcGm2S3UVGr9hzpixJJq7EhbHhIYV7xxMiE5VnIOUAwubvxozMUMT9p
+	 +myZZKeL7HW7esDPk5eZmIUA/t406MA2OV+FDUVZiqKNgN7NHdoUJmf/FJwNGSmqaAqAg
+	 Iff71xX8y8JM+lOk2kXDAtDONbrBUaAS12oFNNrVpO0kCPusES6trNB5NvqWPkpamaq+4
+	 JLePvXTQJs3ejSo/F/X8BuSNy/7SFZOIi6AYkvlZkm3owHewKD+nJH3/46sNmXAhm8w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--willemb.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lHQ8ZPUV;
-	arc=none smtp.remote-ip=209.85.219.70
-Received: from mail-qv1-f70.google.com (mail-qv1-f70.google.com [209.85.219.70])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u1YK1iZD;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 99D87606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:32:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 99D87606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--willemb.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C12C606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:35:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C12C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lHQ8ZPUV
-Received: by mail-qv1-f70.google.com with SMTP id 6a1803df08f44-921dd762487so8140066d6.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:32:55 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=u1YK1iZD
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b5e1644e2fso152039a91.2
+        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 20:35:17 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797309174; x=1797913974; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ephL36HrvszIm2+6ccikH+1mX6IoGIuGllMPQWXJD54=;
-        b=lHQ8ZPUVcfsDLq4o0sP6KZM1nNhvp+BFLFxQfKskIYc/gnnarkUhOdiRI50clrySnF
-         6BihAMoW4MItbQ544jO3QIPuGPkhvcBanwxQDG3Eug+GS+Yq/2IrfflG1twDGz0+Q7Ug
-         Ha24zE88PrUWBUaJ6qivgbeKnU8cw6w/ACX/K+bXpQ96M81ISdrkeWc2tKxa2HrP2tgg
-         r75piKvgb5MNQisXoMpux4WRgQTYMX2OI6Tljuh3dk7OM+uuP5k7b01jf0zILlbJgdpV
-         a99N83CR/zgYRfycUrzilieIEAO9EFofMttoC1b9r0v4MUuhKzuFJZyJufO/BWOAhyDZ
-         hJeQ==
+        d=gmail.com; s=20260707; t=1797309317; x=1797914117; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=yzdiesT3Gxkorp5lfDYoxXfZnzcZ3AiMfPc2PCEMhQY=;
+        b=u1YK1iZDKX/O8KhOCN2lL3suup3970xPa4EImaFnsOf+od/bLidbTysE0gfTpw2PLR
+         QNZf60wGcplEx/6OaWAd2pFaplM6GzC/piXXdDlMJE5FSbvWTZ8JlkNJ8rT64U6TAVXz
+         vcu/ks1nC9KIDiJ2B6w1BSFvvk2ZBucSOBvZQulfW0DgHm0xyrhWNnlmTTJ63PgvS5H9
+         AArD2M7zz4pNZUx1Z0IIJVWTDCuNaLiIwGgL6mvLD/ENROgTF95mXbFkC6fLdAsS1MWs
+         h2RswTuJS8OjYB2YqgwTFhk+SEfBu/lN87cknBGiodfCp6yNPOmmB3qxINv9LcCUvM4P
+         51VA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797309174; x=1797913974;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ephL36HrvszIm2+6ccikH+1mX6IoGIuGllMPQWXJD54=;
-        b=wxBQ/aouFY1xQ3oO7k+Lbc0Q22WZ5s2ryQl+S7jMbFs1DqmT0MF5HmCvHQg3JD75JS
-         GrWdWho2DZVMiMBLvtu3fqUxbXN5yKVjFYOD+/IWNkTNC5PnIdThBU7hFwpQv0v6RjJX
-         j3SjTBEdHMQ1kAjohFuvpkAbf0RkJ1V5wvd4+QdV4A2kRGL2alOFHxB5Mh3Z1Zy1icAz
-         ZADGUd1+3im47eO7ksgZcvzM/5lKGsvtOhGUU0GiQNFiRJUew7/Sti0j0W7RbRXekZjQ
-         5hVwTwWhah7AUkeJWxwqv+WAeGg9F78xjTcqnnBmUWLC7a6ZPDM0zR98CcuyHcd7Rz+C
-         o1aw==
-X-Forwarded-Encrypted: i=1; AL+hErGmvfJlAatAvlQGa2J8NC8HkGeLaurz8nEWvg5P1p/LlFX30i7CL43JXU9GwbvJxrSw/UvtApbLZ6+78d4=@vger.kernel.org
-X-Gm-Message-State: APuU4Z8CC311ZIq1ka6eImn5uFaxxaqpMuh1HJ12z+YizztqCJKiA2sW
-	FqKfHE4nU1mFpzJEAWZG++zD+lajZ4BzLVvM7SgV0noyQpJIJZflJAWsrVq25oQwgP49Y1mhUXQ
-	sv5Gh8FgyWA==
-X-Received: from qtbne27.prod.google.com ([2002:a05:622a:831b:b0:55c:e527:e0c4])
- (user=willemb job=prod-delivery.src-stubby-dispatcher) by 2002:a05:622b:290:b0:536:691f:b7a7
- with SMTP id d75a77b69052e-5602fde2f26mr17003771cf.29.1797309174049; Mon, 14
- Dec 2026 20:32:54 -0800 (PST)
-Date: Mon, 14 Dec 2026 23:32:53 -0500
-In-Reply-To: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
+        d=1e100.net; s=20260707; t=1797309317; x=1797914117;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:to
+         :from:subject:cc:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=yzdiesT3Gxkorp5lfDYoxXfZnzcZ3AiMfPc2PCEMhQY=;
+        b=NeclBl4wsslXcFS2ixFvgVELuWVCTt2bn4OCbbjghzF5u3RLBZtBkm61vEkDH4RFX6
+         Xzm7L8nQjKkrjF1+RVjfxCew2Dq+/757Pb2d9fT1ZWh7zpNNiTmk5NTQ9fyNEnb8PUph
+         eZQ9EEG9mM21z4CNGfD90HUO2ObCsIQs2sCKBtd1vV8OubZ16ERHCwmIGp9ULAnLvRya
+         m5xcsbCA5eaybiEKleWiDyYV4K7arBpyJTJZCVS+I5QFXjAA6fvABb6YmyTQrByyekPk
+         yPguEL0+Lz43yV2WTKSuB0CHA52+GTQXSIjUuwJd+SMGPn7mDO8rJ32QV9OJRA4QF1zM
+         atmg==
+X-Forwarded-Encrypted: i=1; AL+hErGaeUCiyrkHp8iSyOMnWjKMdplRTe4b8Q88JlJA6kVFQ8lWf3kcewlnJ1HG4lqRhTEpm/Ta1zN9jVOw2AU=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEcoWrV8qgbbYh1WupEunL91oqjhFktgtHbWnoDUpEUzK0m213J
+	G8rrUxSE8V4v1d98As0wQ1oEjVNepMwH3dEhMHPMAYhq2Mvt0e40f5Mc
+X-Gm-Gg: AZFdTZfBwZ9z3UJM3W/COrWgh9DpMr9If7MiRnDuiUZ2jSoY9kLk/T3hXKrpeQMJ1On
+	Ux4XMwblSc36l4VQ5me3w9Zyek4o0D9FwqYMzfmwlQHXcIKq4f2P/NKtHru0Y1RdJ2XbovQu2mQ
+	00InZICLC0aq20ge01c5l7PomfC1dBlRAi/fXMfV7qdfUfAWrdPccjFgDpp1QgM1e83QO8gbW9x
+	WkvaA2L4rULT6mCY9+wPG91llstwXpSXRIeX6ynFvZVEZ21RwiXgIPILDcUTuED1Ee7QONZJXZQ
+	M/ECtFHv0vXs/evwj/HATa8+6GfJJquZMMbSzk78hVxwaYm9lTwcjV1nVBL010RGxsK5GgiCoc5
+	xSBILnpEMbyASorKuazWuE3WPnpMo7ct2EGFfXLOs7Ebkw3g7NpMaXbZm94a05XegWL84+Tic9T
+	0W1TL+SbSeSWVxlS+W/Ocqd80rZZyV3a0Ahmh1+FaiZcs7bMKhilQhXaXIHVJnt4T2xOMTlKOky
+	1AYvIwiAe+MYQF6zSowEwBgoWULEoas6ZLZhLWk7nRhJDvsCSWA5JTSlB176lvIa7yowfXvUe2Y
+	y26c262/k08FcRsmNLXMnZPGMaAQXMN01U9msEh3GvZRHrCjT5oEYBKrNDXE5GfPlg1iZrNs4mM
+	pkWe+RM1h5lhdGMhynj9ThWlv1m39LQ1Zpy9Fgqjt8TnKT6HL7vv/Gj0=
+X-Received: by 2002:a17:90b:398b:b0:3b0:92b2:2e74 with SMTP id 98e67ed59e1d1-3b8ea05ca76mr7239678a91.62.1797309316763;
+        Mon, 14 Dec 2026 20:35:16 -0800 (PST)
+Received: from localhost ([153.61.198.243])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b93531975csm1027687a91.15.2026.12.14.20.35.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Mon, 14 Dec 2026 20:35:16 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 04:35:15 +0000
+Message-Id: <DNL0Z94SW24G.2CZZL8FKJ0ZEC@gmail.com>
+Cc: "Eduard Zingerman" <eddyz87@gmail.com>, "Kumar Kartikeya Dwivedi"
+ <memxor@gmail.com>, "Martin KaFai Lau" <martin.lau@linux.dev>, "Song Liu"
+ <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>, "Jiri Olsa"
+ <jolsa@kernel.org>, "Emil Tsalapatis" <emil@etsalapatis.com>, "Ihor
+ Solodrai" <ihor.solodrai@linux.dev>, "John Fastabend"
+ <john.fastabend@gmail.com>, "Suren Baghdasaryan" <surenb@google.com>,
+ <martin.lau@kernel.org>, <mason@kernel.org>, <bpf@vger.kernel.org>,
+ <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH bpf-next] bpf: Account the map owner allocation to its
+ caller
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Aditya Merchant" <adityamerchant08@gmail.com>, <bot+bpf-ci@kernel.org>,
+ "Daniel Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko"
+ <andrii@kernel.org>
+In-Reply-To: <20261214090257.30514-1-adityamerchant08@gmail.com>
+References: <4e7cb8ec070224c89d1f14913a8f564894f1d510182bd20ff82b5e6af2dafff5@mail.kernel.org> <20261214090257.30514-1-adityamerchant08@gmail.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,212 +108,14 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261210155631.149671-1-maxime.chevallier@bootlin.com>
-Message-ID: <willemb.b28a4a925e08@google.com>
-Subject: Re: [PATCH net-next 0/2] selftests: drv-net: Add a EEE kselftest
-From: Willem de Bruijn <willemb@google.com>
-To: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>, Andrew Lunn <andrew@lunn.ch>, 
-	Jakub Kicinski <kuba@kernel.org>, davem@davemloft.net, 
-	Willem de Bruijn <willemb@google.com>, Eric Dumazet <edumazet@kernel.org>, 
-	Paolo Abeni <pabeni@redhat.com>, Simon Horman <horms@kernel.org>, 
-	Russell King <linux@armlinux.org.uk>, Heiner Kallweit <hkallweit1@gmail.com>, 
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>
-Cc: "Maxime Chevallier (Netdev Foundation)" <maxime.chevallier@bootlin.com>, Oleksij Rempel <o.rempel@pengutronix.de>, 
-	Vladimir Oltean <vladimir.oltean@nxp.com>, Florian Fainelli <f.fainelli@gmail.com>, 
-	thomas.petazzoni@bootlin.com, netdev@vger.kernel.org, 
-	linux-kernel@vger.kernel.org, linux-doc@vger.kernel.org
-Content-Type: text/plain; charset="utf-8"
+MIME-Version: 1.0
 
-Maxime Chevallier (Netdev Foundation) wrote:
-> Hi everyone,
-> 
-> As part of the Netdev Foundation effort to increase the ethtool test
-> coverage, here's a first version for an EEE kselftest.
-> 
-> The code's already ready in patches 1 and 2, but the test logic is
-> described below, more readable that python code or a mix of unfinished
-> code and comments, let me know how this works compared to the Pause test
-> methodology.
-> 
-> As a reminder, EEE, or Energy Efficient Ethernet, is described in the
-> 802.3 clause 78 standard, a.k.a. 802.3az . It describes the mechanism in
-> which 2 connected peers over BaseT can enter a low-power mode while
-> keeping the link established through the use of the LPI (Low Power Idle)
-> mode.
-> 
-> MAC can assert LPI after a configurable amount of time (lpi timer),
-> telling the PHY to send a signal to the LP, telling it that it enters
-> LPI. The PHY then shutsdown some of its transceiver circuitry.
-> 
-> When a frame needs to be sent, LPI is deasserted, the PHY sends a wake
-> signal to the LP, and traffic resumes.
-> 
-> This is a mecanism that has proven to be pretty tricky to get right in
-> drivers, as it involves both the MAC and the PHY. It's negotiated with
-> the link partner, and actually only really works if negotiated.
-> 
-> The ethtool API is:
-> 
->  - "ethtool --show-eee" and "--set-eee" is the main API, it allows
->    getting and setting
-> 
->   - The supported (RO) and advertised EEE modes
->   - The "eee" mode : Do we enable or disable EEE
->   - The "active" status (RO) : Did we negociate and are we using EEE
->   - The "tx-lpi" status: Do we assert LPI on TX or not
->   - The "tx-timer": The idle time after which we assert LPI
-> 
-> The ML has been browsed over the past 3 years (I used an LLM to assist
-> in looking through that enourmous amount of data), and the common issues
-> found in drivers are :
-> 
->  - The MAC manages its own "eee", "active" and "tx-lpi" state, instead
->    of relying on phylib/phylink. This can cause weird discrepancies such
->    as EEE modes being advertised while EEE is disabled.
-> 
->  - LPI being enabled by default, instead of relying on the aneg result
-> 
->  - Reporting the actual EEE status instead of the user intent. As with
->    Pause, EEE is negotiated and the negotiation result isn't always what
->    the user asks for. non-phylink drivers tend to fall into that
->    category a lot.
-> 
->  - Sometimes the PHY driver is buggy, but that's mostly because the
->    values reported by HW don't match what the PHY actually advertises.
-> 
-> I've therefore written the following tests. Sorry for using a
-> click-baity sentence, but the last one is the one that worries me the
-> most, it'll surprise you xD
-> 
-> None of the tests actually send traffic through the link, we don't
-> validate that LPI is actually entered.
-> 
-> Test specification
-> ==================
-> 
-> Both ends are read and configured with the "ethtool" command, we don't
-> use the netlink or ioctl interfaces directly from the selftest.
-> 
-> "Local device" is the interface under test, "peer" is the remote interface.
-> 
-> Common setup for all tests, restored when the test ends :
-> 
->  - Local : skip if EEE can't be read, or if no EEE mode is supported.
->    Interface admin up, link autoneg on if supported, carrier on.
-> 
->  - Peer, for the tests that need it : interface admin up, link autoneg on
->    if supported. Skip if the peer isn't directly connected, if either end
->    doesn't support link autoneg, or if the peer doesn't support EEE.
->    EEE is enabled on the peer.
-> 
-> 1: eee_test_supported
->   Needs : local EEE support
->   Checks : every supported EEE mode is a supported linkmode.
-> 
-> 2: eee_test_advertised
->   Needs : local EEE support
->   Checks : every advertised EEE mode is a supported EEE mode.
-> 
-> 3: eee_test_active
->   Needs : local EEE, local device reports the LP's advertising (else skip)
->   Checks : EEE is active if and only if 'eee' is on, link autoneg is on,
->   and both ends advertise an EEE mode for the current speed, full duplex.
-> 
-> 4: eee_test_set_param, for each of eee on/off x tx-lpi on/off
->   Needs : local EEE. Skip if the device refuses the setting.
->   Steps : set 'eee', then set 'tx-lpi'.
->   Checks :
->    - 'eee' and 'tx-lpi' read back as configured
->    - tx-timer is unchanged (when tx-lpi is on before and after)
->    - the advertised EEE modes are unchanged
->    - EEE isn't active when 'eee' is off
-> 
-> 5: eee_test_advertise
->   Needs : local EEE support, peer that repots what's advertised
->   Steps : for each supported EEE mode, set 'eee on' and advertise that
->   mode only.
->   Checks, for each mode :
->    - the local device reads back that mode only as advertised
->    - the peer sees no EEE mode other than that one, and sees it if it
->      supports it
->    - the local device sees the EEE modes the peer advertises, limited to
->      the modes the local device supports (not run if the peer reports no
->      advertised EEE mode)
-> 
-> 6: eee_test_advertise_disabled
->   Needs : peer reports the LP's advertising (else skip)
->   Steps : set 'eee off' if the local device supports EEE, otherwise leave
->   it as it is.
->   Checks : the peer sees no EEE mode from the local device.
-> 
-> 7: eee_test_autoneg_resolution
->   Needs : local EEE, peer, an EEE mode supported by both ends at the
->   current speed (else skip)
->   Steps and checks :
->    1. Set 'eee on', 'tx-lpi on', advertise all the supported EEE modes
->       -> EEE is active
->    2. Set 'eee off' on the peer
->       -> EEE isn't active
->       -> the local device sees no EEE mode from the peer
->       -> 'eee', 'tx-lpi', tx-timer and the advertised EEE modes are
->          unchanged
->    3. Set 'eee on' on the peer
->       -> EEE is active
-> 
-> 8: eee_test_forced_link
->   Needs : local EEE, peer, an EEE mode supported by both ends at the
->   current speed (else skip). Skip if the link can't be forced, or doesn't
->   come up when forced.
->   Steps and checks :
->    1. Set 'eee on', 'tx-lpi on', advertise all the supported EEE modes
->       -> EEE is active
->    2. Set link autoneg off on both ends, at the current speed and duplex
->       -> EEE isn't active
->       -> 'eee', 'tx-lpi', tx-timer and the advertised EEE modes are
->          unchanged
->    3. Set link autoneg on on both ends
->       -> EEE is active
-> 
-> This test (test 8) currently fails on all devices that use phylink, as
-> when we use forced link settings (so, disable aneg), EEE stays active.
-> This may be a misunderstanding of 802.3 C78 from my side, but to me with
-> aneg off, we shouldn't be able to do EEE.
-> 
-> About the code, I tried to resist the urge from doing library stuff, but
-> we reuse quite a lot of stuff from the Pause tests, and we even rely on
-> the V2 of partner detection [1].
-> 
-> Patch 2 is the implem, I'm still bad at writing readable python
-> apparently, or it's just the language ?
-> 
-> This has been tested on the stmmac CI + a bunch of other, and the main
-> point is teh test 8 that fails pretty much everywhere...
-> 
-> Thanks,
-> 
-> Maxime
-> 
-> [1]: https://lore.kernel.org/r/20261128101725.17398-1-maxime.chevallier@bootlin.com
-> 
-> Maxime Chevallier (Netdev Foundation) (2):
->   selftests: drv-net: Move the link helpers to the hw library
->   selftests: drv-net: Introduce a selftest for ethtool EEE
-> 
->  .../testing/selftests/drivers/net/hw/Makefile |   1 +
->  tools/testing/selftests/drivers/net/hw/eee.py | 553 ++++++++++++++++++
->  .../drivers/net/hw/lib/py/__init__.py         |  10 +-
->  .../selftests/drivers/net/hw/lib/py/link.py   | 143 +++++
->  .../testing/selftests/drivers/net/hw/pause.py | 127 +---
->  5 files changed, 710 insertions(+), 124 deletions(-)
->  create mode 100755 tools/testing/selftests/drivers/net/hw/eee.py
->  create mode 100644 tools/testing/selftests/drivers/net/hw/lib/py/link.py
-> 
-> -- 
-> 2.56.1
-> 
+On Mon, Dec 14, 2026 at 02:32 PM Aditya Merchant <adityamerchant08@gmail.com> wrote:
+> It is there because Documentation/process/maintainer-netdev.rst asks bug
+> fixes to say how the issue was found and how it was confirmed. If a v2 is
+> needed I can shorten it to one sentence or drop it, whichever the
+> maintainers prefer.
 
-This series failed to apply on current net-next; please rebase and repost
-as v2.
-
+No need for v2. That's not a fix. Nothing is broken.
+ 
 pw-bot: cr
