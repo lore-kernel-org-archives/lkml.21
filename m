@@ -1,115 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.173
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.19
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331670;
-	b=hctRhCM16sPjjswlAi4wxat0q0+8yQpbT+8aeWLn20NsxjoQb7QoQzmpIiIrrwPdTgKb
-	 bXb0Mg9vyLJmg/9xlX3RDfeRejC8Pv8UIGev4xvkCQHCYljp4S88jwXazCEpc8NwUovY9
-	 tfe+xPItGJ7f0R+YvikUVIpGO4ET8Sev4EvWsUmzu/7+pBTjKJc9qooIN6ZlHLCqMjqyj
-	 hKi6vaq608qQCnjoppOZ663B+V+oPdaL/OdboVBezeCMcI9D4SLEDi7UjnR+G3LPEYgZo
-	 duHfxHzhsvsnipDsovaXsnBKki+3n42DybxBd1m73pTm/h9hLqalffAUgPIjbOix2yw==
+	t=1797331683;
+	b=O27x2ZodZjlpFcT+2sxh/OHes81B7SjXcbWVFEssgVBL47o3tRljGA94xxaRqwkebyzN
+	 9PNNgDiHQow5e8R3OuwSRkE7ZVOinuxTANqFZ9ztodsxpssiRtyR/vQO0VfMcblSvCvMF
+	 WZ3o26vT+j1PmI99geLgGNlQ6XgjYwjBkFUKMNBeAOXZogNL27a53oEjAongd9U84KNfU
+	 hyq0dbHCQwy9IvWLsRzMCUUGFpqR1DPe5pXhhK7jM1BDFWunCsjpXNDzLbcZqSYBKFlGM
+	 BLfmfG/mNDkFLTxpomHDSoqBkc02jV+QB7RJmECKJf2LPCFFhOOWAAZg6ax9+fzuCcg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331670;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=qMA6klQyICpl2xCVUh+N7gGARjLC7rIRuJGXaAT0iUw=;
-	b=FmAGo3QIaWRFHWKqB2NFrbXqRyR2p44mlSMGv3pnZg25PeWal/+ZS91RpEg6oksLijzZ
-	 z4n0kh/SJalqyEVkDnOPkxMGg951Aoh0AgT3pK1FS79erT2Noyc/iOkc4nKeIfjG82vwd
-	 kf8rLMjNtPVgDWR46wGYMqFBt6/qFNvQmn0mryv+w1ZMGoAG6Zxkb+bQBnFwwOBcpAfEs
-	 tmWtzyOOCIl5uQ3H2F1rKpEKdufr7rhvlmohfQjG99yThtm0C2bEnqNtZlbovWwe3gHQl
-	 ToW9CdOy7NBtvxE2DzbF9AZONcheH/t5kFJ9OMCbBCdwk9ayK6rWQbbPlVpKVm+wjAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331683;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=SC5jG7cE5ROoEdL509vv8zQMyiA1B1wnVsJHhyJrB4g=;
+	b=rer0o9nMw8ZCHJlLVEQbad2YBHR9Dd7Xh0cfusFI/JrdywIqpgoEOzMBxW+PuzWrSTLG
+	 Wnir03OC+ptijt/05PvyImEa9Ax/AomhZzC0Hzhc2Ioeo7gKauHE9uaCSNen71QY+nkgD
+	 rXg5SbCgVCPXOAGSg9YOaet7rVw3+e8rCHnE/A/eHHWJoOdkUOdE4Mk8+Nd5SFvypIbzy
+	 fXW8hMMq1iIJtjg2GRBZorWcw+sPcQebWvUUZOuSfH61UTczxDvkENGvk0niu7/oOGpne
+	 ECjillB2AaeP2ILKx9ChF26hOdT+3v/XK7hj0W19h7RlFlDjDbxmvqZRAFtcF3i3r+w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=resnulli.us;
-	spf=pass smtp.mailfrom=resnulli.us;
-	dkim=pass header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=Oy7RQuhB;
-	arc=none smtp.remote-ip=209.85.208.173
-Received: from mail-lj1-f173.google.com (mail-lj1-f173.google.com [209.85.208.173])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=MJr0uwB2;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b="Ux4rTk/q";
+	arc=none smtp.remote-ip=125.209.209.19
+Received: from cvsmtppost103.wmail.worksmobile.com (cvsmtppost103.wmail.worksmobile.com [125.209.209.19])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A7AD606A321
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:47:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3A7AD606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=resnulli.us
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=resnulli.us
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FBC3606A326
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:48:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FBC3606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=resnulli.us header.i=@resnulli.us header.a=rsa-sha256 header.s=google header.b=Oy7RQuhB
-Received: by mail-lj1-f173.google.com with SMTP id 38308e7fff4ca-3b02426c82cso6257421fa.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:47:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=resnulli.us; s=google; t=1797331667; x=1797936467; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=qMA6klQyICpl2xCVUh+N7gGARjLC7rIRuJGXaAT0iUw=;
-        b=Oy7RQuhBlc9bAzGcw4PJ8LRTzkmbC5yeIP+m5JXjubxw+ySpVxiyf/nscKevnOxBLv
-         E2eMWov6BGE2aO9FTgpgkSUEYbOLXtxhKkNRdPp0JFE6luFw2jJmK4pdL4R42AhAAQ38
-         ReWy8nCR40yIGyYNo5zInhVDhPfjPob0cyVUDO8rJoQDBQCJd2P3s5/BrJxyYt8n1y7w
-         Un8+TCixFtnap/aB/S4zK4pXUNwcgDN0RuKLVrOqM1rqgGY2eVyoIYs/OpLCQagEm/LN
-         fZ2HN/xqi8L2Vq00D196dq8bf0dLOzLfEcO/BEdR6oJgBcM1vASQix0u2F3Qi7HHTZ3u
-         DsWA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797331667; x=1797936467;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=qMA6klQyICpl2xCVUh+N7gGARjLC7rIRuJGXaAT0iUw=;
-        b=uHOVdzDnEhPLLjvhgNPUD0dIuC4Q8fYasNzFjRQqTrNrV2qhSCnhF5RDgTDwQkuH0E
-         GbAT5Jo/rhbZ3e3IB32N30mDcekwdsrpt9sLVaYue8817L7HKSlL7KSZrD44x2BBq0dJ
-         2SQrqXFMe7EMw0sWDVQ0XQn/Jk1JJ6Sh5Qs6vuU0Vm8C6MvAuLqBL0DAZiGhwR/TjC4Y
-         ocvfKqEQ17rOitDbQnsUF6Z4Xi3U2xLIPsegJUVIrHjSOZXoyPjEtB4ekjKncXMuZACc
-         0PVuQINGXLAlJVxVVqiLQydK5/Lf1PaYVZCAv5nvX7Nj0AVM3KsTcGbsyXcDwC6RArat
-         Ny8g==
-X-Forwarded-Encrypted: i=1; AL+hErE035REN0fmNim0DJ+viafv3QZOski0UBcVxjMCOF7vY2FL98XFoUrnKAWYoC064UsPFtfxNGhcplN+Kj4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG3qYEPHF3tvdmIOE4NL1BgX8VY4Iu+ovYxAfzsZoHOhh8DC01g
-	1rqqUkDb6SAWpbprszltHizdnF0Ug3eS7mRVpZtHq9qd4mfKF2sXJp11DZkjyumcHq0=
-X-Gm-Gg: AZFdTZd6+QCkVUOn8q6G6o4kaPiOxqhlLgUc0OTWFjTz3jsFHOLW0v2rujfb9mzchD9
-	leGCYUEY5SKoIWEDbFKK3DCI4bILrs3AVXd9kdKT0bQXE3Mj/J3ED7gJyJ3vQPAa0L+zoeHTRxL
-	zO/q43uRzoixlSgR+xUS7qLIv3bJ8KOipIEJClThxBWB+FHT4sm6A9TFv8JTbywFSOpWn+Ino1J
-	rj2c7+Z+f43ZBACZUji1MlcgiO2KGJinTuIyafnfRXA0dB1uwbr+qkXmYn/WgPA+8WFKhm7ySW/
-	3/RZowWFlZuUGZ2E+RSkHS2yBRz2sVWsNhed3oEAff0a3nQ97WZ1QA85AEwADgNxr1H74aJvIEI
-	Ng1vzT4dpxmrpY3kjTv8YIERHcbPi3Lmne4mnq5fR6RUmNcgVGO2bXenZNFB0WyQkUpi4Yqz6MU
-	LFQrJBENsdNxS7zm618HunRVWu7JAlYx/Wku7xJf1Yl0PcV+VIZ9gzWY2e0bcTRn8jwcGCIlGA9
-	iioFHMWelbM1ymS8sHZDUTibTensNI34GBfOrweLedOO1VVv8DvOEWxIqgAvu/lEXvLajz7gkIt
-	cc1DJFN8iCeTUexZYKA0q3gWFK7wpVxmDdjTMk8=
-X-Received: by 2002:a05:651c:a147:b0:3b0:1749:a49b with SMTP id 38308e7fff4ca-3b87523e587mr6483211fa.8.1797331667196;
-        Tue, 15 Dec 2026 02:47:47 -0800 (PST)
-Received: from localhost ([140.209.217.212])
-        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b8da356b9dsm3069641fa.14.2026.12.15.02.47.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 02:47:46 -0800 (PST)
-Date: Tue, 15 Dec 2026 11:47:42 +0100
-From: Jiri Pirko <jiri@resnulli.us>
-To: Peter Fang <peter.fang@intel.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, 
-	"Edgecombe, Rick P" <rick.p.edgecombe@intel.com>, "kvm@vger.kernel.org" <kvm@vger.kernel.org>, 
-	"linux-coco@lists.linux.dev" <linux-coco@lists.linux.dev>, "drdeeglaze@gmail.com" <drdeeglaze@gmail.com>, 
-	"James.Bottomley@hansenpartnership.com" <James.Bottomley@hansenpartnership.com>, "aik@amd.com" <aik@amd.com>, 
-	"dave.hansen@linux.intel.com" <dave.hansen@linux.intel.com>, "Xing, Cedric" <cedric.xing@intel.com>, 
-	"alistair.francis@wdc.com" <alistair.francis@wdc.com>, "linux-api@vger.kernel.org" <linux-api@vger.kernel.org>, 
-	"Reshetova, Elena" <elena.reshetova@intel.com>, "kas@kernel.org" <kas@kernel.org>, 
-	"ankita@nvidia.com" <ankita@nvidia.com>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, 
-	"Jiang, Dave" <dave.jiang@intel.com>, "Quigley, David" <david.quigley@intel.com>, 
-	"linux-doc@vger.kernel.org" <linux-doc@vger.kernel.org>, "x86@kernel.org" <x86@kernel.org>, 
-	"jpiotrowski@nvidia.com" <jpiotrowski@nvidia.com>, "suzuki.poulose@arm.com" <suzuki.poulose@arm.com>, 
-	"lukas@wunner.de" <lukas@wunner.de>, "Vivi, Rodrigo" <rodrigo.vivi@intel.com>, 
-	"jic23@kernel.org" <jic23@kernel.org>, "ksinyuk@kernel.org" <ksinyuk@kernel.org>, 
-	"sameo@meta.com" <sameo@meta.com>, 
-	"sathyanarayanan.kuppuswamy@linux.intel.com" <sathyanarayanan.kuppuswamy@linux.intel.com>, "qinkun@google.com" <qinkun@google.com>, 
-	"pgonda@google.com" <pgonda@google.com>
-Subject: Re: [PATCH RFC 20/20] attestation: Add the TDX family implementation
-Message-ID: <ayEawgCqrhJFX_Sr@FV6GYCPJ69>
-References: <20261103005851.GH3889730@ziepe.ca>
- <au5LCE1jau0yDo5S@intel.com>
- <20261109171236.GP663069@ziepe.ca>
- <cbef9bda9241ffe98652172edb67fab3eb1c35ee.camel@intel.com>
- <20261109234252.GR663069@ziepe.ca>
- <4c75b369b68c98c5c35e296895b6935342dc7dc1.camel@intel.com>
- <20261110131114.GV663069@ziepe.ca>
- <avNfZ0lLl-OrkCHs@intel.com>
- <ax5DREt0LSqhMPp6@FV6GYCPJ69>
- <ayCDIjHKfWztvA9x@intel.com>
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=MJr0uwB2;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=Ux4rTk/q
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1797331674;
+	bh=I0Mxi7/9yFII93zMiMqf7kk+h0u1YiSE+N/3jJjPzvw=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=MJr0uwB2vhayUmiTw2dEK+5JvQbTo5JXcSBJIIVqTmg906MawhsAhiVMn+B2ezUYR
+	 0UtCgUkhEz2g4a/HyJVwBWCOjPuV3Mg1XzIULnNeZ2z9W9Yr4QaeENDGNnRarT5/0V
+	 rTWdPsCOHn9WFJwrWJlv2VI/kxCgbPXsO/DjUBqUxpzck+/lw7x77Lez9LbKxBNnsD
+	 pH86iUeqEqdwhHsvjanwSt1lEyApV/9dacNVPEI8LqdRwVasKBTi03wyTr9luruRw8
+	 BQw0icLrwZT6DlETOsHYy4n2yTHDfGWoBy2v63lwmWxUrtbYGiR2wygspyJgbauBZU
+	 Qo9+YNhFM94/g==
+Received: from kr1-hmac-real-5 ([10.174.201.129])
+  by cvsmtppost103.wmail.worksmobile.com with ESMTP id 3aCE8EaHQUuafrYs-xgcKg
+  for <linux-kernel@vger.kernel.org>;
+  Tue, 15 Dec 2026 10:47:54 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1797331674; bh=I0Mxi7/9yFII93zMiMqf7kk+h0u1YiSE+N/3jJjPzvw=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=Ux4rTk/qe0IdO34yv10brIn7TY3bBRqn57/A1JjPjCoSXALiQlDfCAD50jaA9MKbK
+	 HBy867LTbujDjoqcRJi2BC/aJVq9bp7/PVtaI1KWqwGZWRGKiMFWFlhv6n8hRSug+B
+	 Ecoc+RfU3is9YynBvKyozF9MzInqBnuWeOagVYBO5d8PbwQX0+HN9H7Gkpj3GKn0hT
+	 9uiZ0DkQXzPh3jwV8EUf2dLZsQm4ao0JpNa32py25u7/x2gXjq2NOIMbeYoYbehlVR
+	 KBPspuj/3GOy4guGzFNKHjEiJdCSS2tj5LC96y+3RCC+xuxdjcDjT/L2L85i6t4oRQ
+	 HKVI864IJEz2A==
+X-Session-ID: 4uS2iWiFTA2Y5PETtHxG8A
+X-Works-Send-Opt: wqnXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAumjAuraAvqKAU/FokYjHmm
+X-Works-Smtp-Source: AdnlKoblFqJZ+HmdFqUl+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id 4uS2iWiFTA2Y5PETtHxG8A
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Tue, 15 Dec 2026 10:47:54 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Viacheslav Dubeyko <slava@dubeyko.com>,
+	John Paul Adrian Glaubitz <glaubitz@physik.fu-berlin.de>,
+	Yangtao Li <frank.li@vivo.com>
+Cc: Ozgun Kultekin <ozgunkultekin@gmail.com>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	Eric Sandeen <sandeen@redhat.com>,
+	Christoph Hellwig <hch@tuxera.com>,
+	Alexey Khoroshilov <khoroshilov@ispras.ru>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v7 1/3] hfsplus: check the parent lookup after a node split
+Date: Tue, 15 Dec 2026 19:47:50 +0900
+Message-ID: <fccb39064dfb6cd0d364e18f88116d0e51d79841.1797297023.git.kyuwon.cho@skku.edu>
+In-Reply-To: <cover.1797297023.git.kyuwon.cho@skku.edu>
+References: <cover.1797297023.git.kyuwon.cho@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -119,59 +94,106 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayCDIjHKfWztvA9x@intel.com>
+Content-Transfer-Encoding: 8bit
 
-Tue, Dec 15, 2026 at 01:00:34AM +0100, peter.fang@intel.com wrote:
->On Sun, Dec 13, 2026 at 08:16:15AM +0100, Jiri Pirko wrote:
->> Tue, Nov 10, 2026 at 07:16:07PM +0100, peter.fang@intel.com wrote:
->> >On Tue, Nov 10, 2026 at 09:11:14AM -0400, Jason Gunthorpe wrote:
->> >> On Tue, Nov 10, 2026 at 01:30:16AM +0000, Edgecombe, Rick P wrote:
->> >> > On Mon, 2026-11-09 at 19:42 -0400, Jason Gunthorpe wrote:
->> >> > > > So we have this SGX based quote format that is fixed because it already
->> >> > > > exists
->> >> > > > in the wild. Going forward we are moving to DICE, but that is a standard
->> >> > > > format.
->> >> > > > So also somewhat fixed. I guess the question is: is there some combo of bits
->> >> > > > in
->> >> > > > each blob we could check that could deterministically distinguish between
->> >> > > > the
->> >> > > > two? To do this we would need to analyze the quote formats.
->> >
->> >Yes the first few bytes of the quote are a tell. The SGX quotes start
->> >with a fixed header (04 00 02 00 or 05 00 02 00). The DICE quotes are
->> >CBOR Web Token based and start with the CBOR magic bytes (d9 d9 f7).
->> 
->> Getting back to this one. The TDX provider tells a DICE quote by these
->> three bytes, and I can't match them with the only public sample I
->> found [1]. That one is a single CBOR item and starts with:
->> 
->>     d8 3d    CBOR tag 61, CWT
->>     d2       CBOR tag 18, COSE_Sign1
->>     84       array of 4: two headers, claims, signature
->> 
->> d9 d9 f7 is CBOR tag 55799, the optional "self-described CBOR" magic
->> (RFC 8949, section 3.4.6). The sample does not have it, at the start
->> or anywhere else. The parser that comes with the sample [2] detects a
->> DICE quote by "d8 3d" or "d2 84" and refuses any other outer tag, so
->> it would not even take a quote with tag 55799 in front. The quoting
->> extension document [3] only says "EAT encoded as a CWT" in Table 3.8.
->> 
->> So what does a DICE quote returned by GetQuote start with?
->> 
->> 1) tag 55799 and then the CWT, as you wrote
->> 2) tag 61, as in the sample
->> 3) tag 18 directly, without the optional CWT tag
->> 
->> Is the sample perhaps older than what you describe? And is the answer
->> going to stay the same, or does it depend on who produces the quote?
->
->Thanks for letting me know. I wasn't aware of that repo actually.
->Please treat it as a POC thing and not a documentation of the quote
->format. The "d9 d9 f7" (CBOR tag 55799) byte sequence is the current
->plan for Intel's DICE-based quotes. The plan is to publish the official
->format soon. The attestation folks just did a redesign to better align
->with industry standards.
+hfs_brec_insert() and hfs_brec_update_parent() look up the parent of a
+newly split node with hfs_bnode_find() and pass the result to
+__hfs_brec_find() without checking it for an error pointer. They also
+ignore the result of __hfs_brec_find(), which fails with -EINVAL on an
+invalid record or key in the parent. fd->record is then -1, and the
+new index record is inserted at record 0 of the parent, out of key
+order.
 
-Cool. Thanks!
+Return both errors instead, and leave fd->bnode on a node the caller
+holds: hfs_brec_insert() puts the old node only after the lookup
+succeeded, and hfs_brec_update_parent() resets fd->bnode to the node it
+holds, as on its other exits. -ENOENT from __hfs_brec_find() only means
+that the key has no exact match, so it is not an error here, as at the
+start of hfs_brec_update_parent().
+
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Fixes: 9250f925972d ("hfsplus: handle more on-disk corruptions without oopsing")
+Suggested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Reviewed-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Tested-by: Viacheslav Dubeyko <slava@dubeyko.com>
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+ fs/hfsplus/brec.c | 32 ++++++++++++++++++++++++++++----
+ 1 file changed, 28 insertions(+), 4 deletions(-)
+
+diff --git a/fs/hfsplus/brec.c b/fs/hfsplus/brec.c
+index c56ca7a852b1..6663a6a79954 100644
+--- a/fs/hfsplus/brec.c
++++ b/fs/hfsplus/brec.c
+@@ -78,6 +78,7 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
+ 	int data_off, end_off;
+ 	int idx_rec_off, data_rec_off, end_rec_off;
+ 	__be32 cnid;
++	int res;
+ 
+ 	tree = fd->tree;
+ 	if (!fd->bnode) {
+@@ -154,12 +155,19 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
+ 	}
+ 
+ 	if (new_node) {
+-		hfs_bnode_put(fd->bnode);
++		struct hfs_bnode *parent;
++
+ 		if (!new_node->parent) {
+ 			hfs_btree_inc_height(tree);
+ 			new_node->parent = tree->root;
+ 		}
+-		fd->bnode = hfs_bnode_find(tree, new_node->parent);
++		parent = hfs_bnode_find(tree, new_node->parent);
++		if (IS_ERR(parent)) {
++			hfs_bnode_put(new_node);
++			return PTR_ERR(parent);
++		}
++		hfs_bnode_put(fd->bnode);
++		fd->bnode = parent;
+ 
+ 		/* create index data entry */
+ 		cnid = cpu_to_be32(new_node->this);
+@@ -169,7 +177,11 @@ int hfs_brec_insert(struct hfs_find_data *fd, void *entry, u32 entry_len)
+ 		/* get index key */
+ 		hfs_bnode_read_key(new_node, fd->search_key,
+ 				   HFS_BNODE_FIRST_REC_OFF, fd->key_capacity);
+-		__hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
++		res = __hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
++		if (res && res != -ENOENT) {
++			hfs_bnode_put(new_node);
++			return res;
++		}
+ 
+ 		hfs_bnode_put(new_node);
+ 		new_node = NULL;
+@@ -466,12 +478,24 @@ static int hfs_brec_update_parent(struct hfs_find_data *fd)
+ 			new_node->parent = tree->root;
+ 		}
+ 		fd->bnode = hfs_bnode_find(tree, new_node->parent);
++		if (IS_ERR(fd->bnode)) {
++			res = PTR_ERR(fd->bnode);
++			hfs_bnode_put(new_node);
++			fd->bnode = node;
++			return res;
++		}
+ 		/* create index key and entry */
+ 		hfs_bnode_read_key(new_node, fd->search_key,
+ 				   HFS_BNODE_FIRST_REC_OFF, fd->key_capacity);
+ 		cnid = cpu_to_be32(new_node->this);
+ 
+-		__hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
++		res = __hfs_brec_find(fd->bnode, fd, hfs_find_rec_by_key);
++		if (res && res != -ENOENT) {
++			hfs_bnode_put(fd->bnode);
++			hfs_bnode_put(new_node);
++			fd->bnode = node;
++			return res;
++		}
+ 		hfs_brec_insert(fd, &cnid, sizeof(cnid));
+ 		hfs_bnode_put(fd->bnode);
+ 		hfs_bnode_put(new_node);
+-- 
+2.43.0
+
