@@ -1,62 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.66
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797342919;
-	b=mdL/TavnYEW85V2dX6LX6EsmVE2MzeizWFlP4abWUapjS5AiCn8At3CVmxyJiRygDz5E
-	 66ecYK3BFst18Jzuew/AtQLcuvOPCV//W4uNZDuKok+G8s07EQvXfaPmATGJZi8hP5p3C
-	 OE8ZUexZUmJSagzXhVHt3DxFXRD7TRYkshkW7miZwbr/Sdp4q6UMJFXeM5232JlrLKDQ8
-	 XD8OzgQ3NJPk+BQoplHScB9+QVCnjS+hCiBrviC0MHhhxmeaeQNZaJ7dq0oG54F/Zi7NE
-	 4SouYAhdXMDg9jlBjH7jFFCQnDIFbXemYiStlv8T4ZzDcHNkDPb12fkbQ056eScBvew==
+	t=1797342931;
+	b=mB2G5PpHcwU75++2L7eMuyAzoyg/L3mwBEsvaVyWlPB4BIZOVuCX4eu99ge4TEtGl1/z
+	 sOJXga14wm9JWgTFyhTcCJTFv0YXldnqmIvOD7BuYil8+oWoxIqfdtTcC8ctgUu5gFXPv
+	 YidDn7pOTZFZACZC5JL9edZaIK9h+xmUrYrAM2s1sH3wnyorOwHTnJKtKc0mCZJ4dWzJN
+	 nUzBGpyl8el+MbuCLYVvvVjiyjfak1zszRhqYl+FK44U2Kqy3ceez4HNwc7cYrPTUhj56
+	 i9FxWTmx3XsMXQZ3cuvZ2XzBOWWirSM2El6tfd6yR7/e4yVZz91RmE5LKniIaDXnAEA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797342919;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=CZ9KjKGW880P/+8s29fmlk0bn+4uhIQOGp5LvYapt+4=;
-	b=gAy/XbwMzrCLr+tQkITtMtbakU5oNQUWj4pK6AKgFlUhCC2iOIb2OknyOsz2AI66weYQ
-	 S6EU9m2OJBinHfvNxcR0UdPQ0s74DoR1XyPIydaqrdQ+ulnDWx9swdhpD4ZbyIy7HzTEB
-	 5R52AH2tYXWDbCP/32a9mGqXnBPWypdX0bfmNx3biV9MVQHbuoFCBQw+Y3h74AQ+jEvZP
-	 xEFQVqq+E8/wsxJ0faHrkYW/ZfOdWAt+rdLJ8Z5XF8hHLiV833Kkpo893mxZx+3xsjnMa
-	 jrdc8LylxXKoAj4diLt/LCuoUOH/oMoFOowofxgii8U3QQlilJaO6St+oL5DE1ZuVHQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797342931;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Mime-Version:Content-Transfer-Encoding:
+	 Content-Type:Date:Message-Id:From:To:Cc:Subject:X-Mailer:References:
+	 In-Reply-To;
+	bh=OAX2WIS9ZxAWuXaIFMruRXuFEBATQIY+/JPLsD1WYkg=;
+	b=qdLY0iX8spXhwAmWlKr6JNG2axByIAaiDrsWYcm9klmGl856Tr4e6ObuNCBTzb5VE/Ab
+	 XJgZrK6FQEP55vJRCXXF7pLXDOESbfi0ml6vmcSdsxLB14EshSOBdd2hf2Vz4hinzxU8A
+	 kXTF9O7pGsryRAReohZHB7s5+bZg7akhPwGD6cgPXMRIT5JQBIpfOOfJlazlYZnF9flk4
+	 m+5aAEUwQJerNunhy75btnykwIISR1duZo3ZyvozBm4W0SPD+A3OAhLrsIEVxf8CqsfGd
+	 H6CLwwVY5PT4b14f0fe/jG7ktXNfGjWDGcXLGEisYQeqTO6lpZ/ps67Sna3298lZKKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="dj/5CWi0";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=cknow-tech.com;
+	spf=pass smtp.mailfrom=cknow-tech.com;
+	dkim=pass header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=HJdTlmXv;
+	arc=none smtp.remote-ip=95.215.58.66
+Received: from mta1.migadu.com (out-66.mta1.migadu.com [95.215.58.66])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E3C69606A321;
-	Tue, 15 Dec 2026 13:55:18 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9D6B4606A32E
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 13:55:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9D6B4606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=cknow-tech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cknow-tech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dj/5CWi0
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 851441F01564;
-	Tue, 15 Dec 2026 13:55:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797342918;
-	bh=CZ9KjKGW880P/+8s29fmlk0bn+4uhIQOGp5LvYapt+4=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=dj/5CWi0O8jTGL3TD6zqE5CKK1l1kcCFZVq6pBTlcmS6HweXR/kbxVRHq+uplPppc
-	 DLToAA/uXPMQo5jb6OL6I9fgkpwH1ekDiEk5wItFXbKMk1m4i8/vLfQY3mCJ8tcgFe
-	 nRPk/wnOE1z9Nr63hy1CnaSLDaOKkADPFEJ0uts0MKVoF5jY78dW9Rn7XXlF2hsfyM
-	 xgLEPn7JZWW91mjEhIZ3uSrv3C0nBNcILFUbyjLGk8VHPgoDmQJ2hYXeQuroKZ9Aav
-	 dl87z4jQtAwmIS3vUcjBKyiQNFqffp+C03GcFw1OuoHslxZCDcyDRkO4C594/rmF5P
-	 0GfH0yo2VNjWQ==
-Subject: Re: [PATCH net-next v14 1/3] dt-bindings: net: Add Cortina CS7542
- network engine
-From: netdev-bot+sashiko@kernel.org
-To: filipp.dunsky@gmail.com
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, robh@kernel.org, krzk+dt@kernel.org,
- conor+dt@kernel.org, linusw@kernel.org, p.zabel@pengutronix.de,
- ulli.kroll@googlemail.com, linux@armlinux.org.uk, devicetree@vger.kernel.org,
- linux-arm-kernel@lists.infradead.org, willemb@google.com,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Tue, 15 Dec 2026 13:55:17 +0000
-Message-ID: <179734291706.3136.14285035369014399005@kernel.org>
-In-Reply-To: <20261211-b4-cs7542-ethernet-v14-1-2952383cd640@gmail.com>
-References: <20261211-b4-cs7542-ethernet-v14-1-2952383cd640@gmail.com>
-X-sashiko-severity: Medium
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key, unprotected) header.d=cknow-tech.com header.i=@cknow-tech.com header.a=rsa-sha256 header.s=key1 header.b=HJdTlmXv
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=HHdAINh0LDYoNbb6qV4wehdfFi9MTrQ31EFet5qDWLs=;
+ c=simple/simple; d=cknow-tech.com;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797342928; v=1; x=1797947728;
+ b=HJdTlmXvaUVa6h1qYE50hyuhUW6Za1nxNAx8DnqoluBnu53TjmWPO5XHpCTSr+VRJTrvp7Nu
+ Ye4IJNvRxdxjSW3qUOYCpF3TndaQ4B9D2Gmu6Gy97O6m4w2Fj59tk+4ZIPvN0EEo5AKFX08BZVE
+ yO7b7AvzkZowXzp74q9ZoAclfGlMR3QjlL4DhbzYUll0+QbhGzF6MKIeQcKNTZA/UC8J8QwA9it
+ EkO1K8nHYISqovn2Al0I6cWsq8Fx9Ew8by+2OqrpBAOrRfLiMPgbNLnZmOEOwmGXoUnKYkSwKl+
+ J3m8Bc+khXIJ9GWClIJ8Ron2ARYn7Af1YZtbSr5EbGITA==
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 4599aed80137ba25;
+	Tue, 15 Dec 2026 13:55:26 +0000
+X-Mizu-Trace-ID: 4599aed80137ba25
+X-Migadu-Flow: FLOW_OUT
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,139 +57,55 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 14:55:24 +0100
+Message-Id: <DNLCW4U78UQZ.1WZDPJMPHZIDH@cknow-tech.com>
+From: "Diederik de Haas" <diederik@cknow-tech.com>
+To: =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, "Freimut Diener"
+ <f.diener@pengutronix.de>, <wens@kernel.org>
+Cc: "Rob Herring" <robh@kernel.org>, "Krzysztof Kozlowski"
+ <krzk+dt@kernel.org>, "Conor Dooley" <conor+dt@kernel.org>, "Andy
+ Shevchenko" <andriy.shevchenko@linux.intel.com>, "Pengutronix Kernel Team"
+ <kernel@pengutronix.de>, <devicetree@vger.kernel.org>,
+ <linux-arm-kernel@lists.infradead.org>,
+ <linux-rockchip@lists.infradead.org>, <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH RFC] arm64: dts: rockchip: Disable UART2 DMA on ROCK
+ 5B/5B+/5T
+X-Mailer: aerc 0.22.1-1-g4d019fac5ade
+References: <20261215-rock5x-remove-uart-from-console-v1-1-944c7d6df7e9@pengutronix.de> <CAGb2v6773pQeU1kYPxrU5kybhTTrM3CerBxsfJHz4uaUDo=-=w@mail.gmail.com> <oYWO2mrqSriK2pQE3wW81Q@sntech.de>
+In-Reply-To: <oYWO2mrqSriK2pQE3wW81Q@sntech.de>
 
-Thank you for your contribution! Sashiko AI review found 4 potential
-issue(s) to consider.
+On Tue Dec 15, 2026 at 12:47 PM CET, Heiko St=C3=BCbner wrote:
+> Am Dienstag, 15. Dezember 2026, 12:23:12 Mitteleurop=C3=A4ische Normalzei=
+t schrieb Chen-Yu Tsai:
+>> On Tue, Dec 15, 2026 at 7:17=E2=80=AFPM Freimut Diener <f.diener@pengutr=
+onix.de> wrote:
+>> >
+>> > Remove the DMA properties inherited from the SoC device tree
+>> > to avoid unnecessary DMA setup for the designated serial console.
+>> >
+>> > UART2 is routed to the debug UART pins on the GPIO header of
+>> > these boards and selected as the serial console via the
+>> > stdout-path property in the chosen node.
+>> >
+>> > The 8250 driver deliberately disables DMA for kernel console
+>> > ports, resulting in the following warning during boot on the
+>> > ROCK 5T:
+>> >
+>> >   dw-apb-uart feb50000.serial: forbid DMA for kernel console
+>>=20
+>> You are pushing the operating system's decision into the device tree.
+>> Doesn't seem right.
+>
+> Yeah, the description is about a kernel-issue that is not hardware
+> related.
+>
+> Also it seems nobody has reported that UART/DMA/flow-control issue  [0]
+> for the RK3588, so it seems they also fixed that nowadays?
 
-Critical: 0 · High: 0 · Medium: 1 · Low: 3
-
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [Medium] The binding example in
-  Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml…
-- [Low] The binding makes the vendor phandle 'cortina,global-syscon'
-  mandatory (properties line 87-89, required line 119), but the commit…
-- [Low] Rejected (baseline false).
-- [Low] In the '^ethernet-port@[0-2]$' subnode schema, 'reg' is
-  constrained only by 'maxItems: 1' (lines 98-99).
-
---
-
-dt-bindings: net: Add Cortina CS7542 network engine
-
-This adds a YAML binding for the Cortina CS7542 network engine. It covers
-the seven register windows, three per-GMAC receive interrupts, seven
-resets, the reserved queue manager memory region, up to three
-ethernet-port subnodes and a required cortina,global-syscon phandle.
-
-Link: https://patch.msgid.link/20261208-cs7542-syscon-v7-0-94bc3b586968@gmail.com
-
-> diff --git a/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
-> new file mode 100644
-> index 0000000000000..6389f8bd5ca5c
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/net/cortina,cs7542-ethernet.yaml
-> @@ -0,0 +1,162 @@
-
-[ ... ]
-
-> +  cortina,global-syscon:
-> +    $ref: /schemas/types.yaml#/definitions/phandle
-> +    description: Global control syscon for network drive strength and status.
-
-[Severity: Low]
-The commit message says the binding describes "the register windows,
-interrupts, resets, GMACs and reserved queue-manager memory". It doesn't
-mention this vendor property, but the property is also in the top-level
-required list. Could the commit message mention it and explain why it is
-needed?
-
-In the driver added later in this series, cs_ne_ni_init() in
-drivers/net/ethernet/cortina/cs752x_ne.c uses the syscon like this:
-
-    ret = regmap_update_bits(ne->global, GLOBAL_IO_DRIVE_STRENGTH,
-                             GMAC_DS_MASK, GMAC_DS_MASK);
-
-The driver also writes 0 to GLOBAL_NETWORK_ENGINE_INTENABLE_0 through the
-same regmap. That is an interrupt-enable write, not a status read, so
-"drive strength and status" doesn't seem to match how the property is used.
-
-Pad drive strength is pin configuration, and bindings usually describe it
-through pinctrl. Is there a reason pinctrl can't be used here? Once the
-property is required, it and its tie to the global control register
-layout become ABI.
-
-> +
-> +patternProperties:
-> +  "^ethernet-port@[0-2]$":
-> +    type: object
-> +    $ref: ethernet-controller.yaml#
-> +    unevaluatedProperties: false
-> +
-> +    properties:
-> +      reg:
-> +        maxItems: 1
-
-[Severity: Low]
-Should reg also be limited to the three GMAC indices, for example with
-"maximum: 2"? As written, a node such as:
-
-    ethernet-port@1 {
-        reg = <7>;
-        ...
-    };
-
-passes schema validation. The bad index only shows up as -EINVAL at probe
-time, from the id >= CS_NE_PORTS checks in cs_ne_cache_addresses() and
-cs_ne_probe_port() in the driver later in this series.
-
-[ ... ]
-
-> +examples:
-> +  - |
-> +    #include <dt-bindings/interrupt-controller/arm-gic.h>
-> +    #include <dt-bindings/reset/cortina,cs7542-reset.h>
-
-[ ... ]
-
-> +        resets = <&global CS7542_RESET_NI>,
-> +                 <&global CS7542_RESET_FE>,
-> +                 <&global CS7542_RESET_TM>,
-> +                 <&global CS7542_RESET_SCH>,
-> +                 <&global CS7542_RESET_QM>,
-> +                 <&global CS7542_RESET_DMA>,
-> +                 <&global CS7542_RESET_NI_XRAM>;
-
-[Severity: Medium]
-Can this example build under make dt_binding_check?
-include/dt-bindings/reset/cortina,cs7542-reset.h is not in the tree at
-this commit or at the end of this series. The only Cortina reset header
-there is cortina,gemini-reset.h, so cpp would fail on the missing include.
-
-Even with the include removed, none of the CS7542_RESET_* macros used in
-resets is defined anywhere, so dtc would reject the property.
-
-The &global provider used by resets and cortina,global-syscon also has no
-binding in the tree. Nothing documents its #reset-cells, the reset ID
-values or its register layout.
-
-The dependency on the "Cortina CS7542 global-controls series v7" is only
-noted below the --- line, so git am drops it. Could this patch be applied
-only after that series lands in the same tree, or could the dependency be
-recorded in the commit message?
-
-> +        reset-names = "ni", "fe", "tm", "sch", "qm", "dma", "xram";
-> +        memory-region = <&qm_reserved>;
-> +        #address-cells = <1>;
-> +        #size-cells = <0>;
-> +        cortina,global-syscon = <&global>;
-
-[ ... ]
-
--- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-b4-cs7542-ethernet-v14-0-2952383cd640%40gmail.com
+I may misunderstand it, but AFAIK the above kernel warning is always there
+on all of my devices. At least when using ``console=3DttyS2,1500000n8`` in
+my cmdline ... which is essentially always.
+Never reported it as I thought it was expected.
