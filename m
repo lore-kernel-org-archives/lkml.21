@@ -1,54 +1,58 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797365067;
-	b=llhe+2JekwLY0h2xWon2xNWDBYZc4yp4X5OxBcAJOuX6g8Qxj1GZAJx7CVHxR4A1/AzL
-	 Ip5KliXCfNQYRUOSz3RFFwjUQSCdQ4EcBB6Z4lSvFemgBso7UUUzF+3GK5LbITxVCdGuE
-	 uejuiPk1CF9GQBwfBt7orm8AoXmIQgNpy9zntbFJdqzV6DyerkLtbDedL/ANWF3SrZ2q8
-	 zq+07vE27Cv+gLXF2NtiPNNbbBcwkFW6J0fSqsmc9Ag2uOKPc7nj0R1qEUrbiuuwCF0zT
-	 CHDv0AM7Qgs/q8R5zM++1m6Dtc58xecu+l0lCpeyTXnDNsfVSlLJeoN8bS7nnH/zwRA==
+	t=1797365229;
+	b=JepahZTwfszpZF8mMryeyH8Tr7BsagqM71+5vOMbz7gDA0vdsVTbDtqmz+posjFPVuuw
+	 EkrED4jz5ZCbzndAm23Ne8/xNsuGRdIfzwRCnWR/mu+FFMIDSVAJvmhGLbXlJjvNGXP4M
+	 vei1HpcxSp29RoQrK+mX2kMDzJ+FL8EqQVc9K25jXLJIHWyn/4858yIwZaIDyfS8TGOvq
+	 4mkeUwzshl7VERGXOEg1OuSmE+ysLjqZX9U/r5UMZ1/5ooJtEzbDHydgCRGjQTA4rtYRb
+	 NbIA/qK0Ezw4n3cxHVFLmbcADeQgvaFsB5ILvJrqCenn1FV8KBRvsGiBLtlc38fc1rQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797365067;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797365229;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
 	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=loKtwdiiPpU7oQBag3UwZaooKH8wUeY/ZhYntQFjTv8=;
-	b=k5PRWlX/+w4gJZSUmF+Zfh2CN4P9DexK4pUFi9CcxQhkCGYaTVaAg//rup0LADOO4AJU
-	 SLrz/QUCc/W3OEDpJhTTIs5/6qbZ9L8WCxjpt8K82I2lrQQwFdYNvJrqeyeqGmkQOghsD
-	 zrKGGp2UN1y8zNxFE/c8MDS72t9YYhyUVa3XY9PV9ziJbAaKbJP7xptpE/s/iE5fjPcZW
-	 VAFj8VTG+oGaengWMgK76SPsh4wlwa8bYaTyJj8F/SjF7CqPjdY9NVmFFduPagMq50egW
-	 UioYqnqwDJILJscE6C9IJ6SgBd9tHqGcZrq+IpklzwpK63MTd4cVqskpXNkpgoxojXA==
+	bh=wxxWDiA0wyc+XiBo4UAnsSRKD5wxkdLrQ4EHGPfuxoU=;
+	b=GyxKxh2bLwkY3OSfHAKHmqMZ6AfvDIQxwBCeqU81ATc1+0eq2ljiiwyAKWvDhQlb/Bfv
+	 x5CVuzoIRBiUPmQP/tzxaBF5c0VGpCredF55g4S/eR6DqLKG59EZEEHMnRGCksjs/bI5r
+	 3Wvd5Fv7SvsA6kSyUa0VTvPz35erhCRRm9QGrdleyIoz72XBf9y4AecivrIn6hTnCNRw8
+	 ExQ77VobIr+/+ekptTQGal5xzrBg7dFBrqksq5ZC4Wf7iNNrCDPN1apn4gTlittJTIkUE
+	 7mqriQhEKNEi4IPoa3LSVNQaL1hLNz1Q9j2Rxb5ujuCvc8jWUdUT4nr7ZgcLhoRH8Hw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eo6XMSZn;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njQDBJJf;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 303A4606A31D;
-	Tue, 15 Dec 2026 20:04:27 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33760606A31D;
+	Tue, 15 Dec 2026 20:07:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eo6XMSZn
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 50A2F1F00936;
-	Tue, 15 Dec 2026 20:04:26 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=njQDBJJf
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 089C71F00936;
+	Tue, 15 Dec 2026 20:07:06 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797365067;
-	bh=loKtwdiiPpU7oQBag3UwZaooKH8wUeY/ZhYntQFjTv8=;
+	s=k20260515; t=1797365229;
+	bh=wxxWDiA0wyc+XiBo4UAnsSRKD5wxkdLrQ4EHGPfuxoU=;
 	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=eo6XMSZnyg7ksGqpsYcfcXXZ70whF0IL0Gj4oCYUVKS2MFpSKIUCVzTZ92h3g7L8+
-	 ccL/GBpOMd0CGuYT1SiEgQFMGOt64GGBkFhL3O+0Fb1/PHMK/ZV7Sot/TX+is7hqJi
-	 bPzrt4irq861/Lsp60AL/a1aRpsll30waV5+zn4mYbTgjmQKWlmADAuNtLBD8KNZZa
-	 7LOqqT7Fewy6P+gw5Iwgyx42/sews/A+PNfYAWviGPObfAoEJzGnXRamNjuvp+Bqcc
-	 SZfMkEgK/yitRssKv0BYo5+fBYQuSXLIJqAUxL5ie9SiGRprA5ZkucauUxrBcsKzuE
-	 uzmWpTakf2HPw==
-Date: Tue, 15 Dec 2026 22:04:22 +0200
-From: Leon Romanovsky <leon@kernel.org>
-To: Edward Srouji <edwards@nvidia.com>
-Cc: Jason Gunthorpe <jgg@ziepe.ca>, linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org, Maher Sanalla <msanalla@nvidia.com>,
-	Yishai Hadas <yishaih@nvidia.com>
-Subject: Re: [PATCH rdma-next] RDMA/mlx5: Expose the default Q counter set ID
- in query port
-Message-ID: <20261215200422.GH32164@unreal>
-References: <20261208-mlx5-default-q-counter-v1-1-88c73ad81690@nvidia.com>
+	b=njQDBJJfY9iAyccVoJCF4tG2n9sK9J+OZSdYgjTpaM0Snp2fBVUtIRAxIgryPZRzg
+	 WGbfN4FJ4iRpW1Px2oxkis/22M1TNc6BnLtgFTj2uzlrKmg2eyPWTsvv10snw99Uo+
+	 bdxVJt3CFMpDK5YVxXGSeoHiGWtPmgHuSUVx0bX4EA0/yeW4K3Y0qr3TBnplk7uojm
+	 6xr9EG/0daUeRViAGM71vTSPkJtVzVrdS7gwhP5++EAHEWVHlJSuUSCYVU7QTTfftn
+	 ewgEgLZFoOQKOQt1vICQZkf8wRib5oJd0jtdKGD8ejVh7yNXWfOCVKVF3uZABrxFf8
+	 9FQMzvYwwzUYw==
+Date: Tue, 15 Dec 2026 20:07:04 +0000
+From: Simon Horman <horms@kernel.org>
+To: Bin Luo <luob87709@gmail.com>
+Cc: David Heidelberg <david@ixit.cz>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	Krzysztof Kozlowski <krzk@kernel.org>, oe-linux-nfc@lists.linux.dev,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH net v4 0/3] nfc: fix LLCP, nfcsim, and digital teardown
+ ordering races
+Message-ID: <20261215200704.GY192805@horms.kernel.org>
+References: <20261207065302.474-1-luob87709@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,112 +64,49 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261208-mlx5-default-q-counter-v1-1-88c73ad81690@nvidia.com>
+In-Reply-To: <20261207065302.474-1-luob87709@gmail.com>
 
-On Tue, Dec 08, 2026 at 07:32:58PM +0200, Edward Srouji wrote:
-> From: Maher Sanalla <msanalla@nvidia.com>
+On Mon, Dec 07, 2026 at 02:53:02PM +0800, Bin Luo wrote:
+> This 3-patch series fixes teardown ordering use-after-free and
+> work/timer re-arming bugs across NFC LLCP, nfcsim, and the NFC Digital
+> core:
 > 
-> mlx5_ib attaches verbs QPs to a per-port default Q counter set at
-> RST2INIT, unless they are bound to an 'rdma statistic' counter. The
-> port hw_counters in sysfs and 'rdma statistic' read that set.
+> 1. Patch 1 reorders local_cleanup() in net/nfc/llcp_core.c using
+>    disable_work_sync() and timer_shutdown_sync() in producer-to-consumer
+>    order and purges tx_queue after tx_work is disabled.
+> 2. Patch 2 stops link_in and permanently disables send_work/recv_work in
+>    nfcsim_device_free() before nfc_digital_unregister_device() drains
+>    ddev->cmd_queue, keeps dev->up = false after unregister so in-flight
+>    commands are not silently dropped without cmd_cb(), and wakes
+>    nfcsim_link_recv_skb() on link->shutdown to prevent teardown stalls.
+> 3. Patch 3 reorders nfc_digital_unregister_device() to stop works and
+>    drain cmd_queue (freeing orphaned cmd->req/cmd->resp skbs) before
+>    nfc_remove_device() tears down LLCP.
 > 
-> DEVX QPs bypass this. The application builds the QP context, so
-> counter_set_id is 0 or a private set, and events such as RNR NAK
-> retries and retransmissions never reach the port counters.
+> Changes in v4:
+> - Resend with 8bit transfer encoding; v3 was mangled by quoted-printable
+>   encoding ('==' turned into '=') causing NIPA apply failure. No code
+>   changes from v3.
+> - Discovery & testing note: found by static audit of teardown ordering;
+>   Patch 2 reproduced KASAN slab-use-after-free in
+>   digital_send_cmd_complete() live on unmodified v7.4-rc4 in QEMU KVM
+>   (nfcsim), and all 3 patches passed 200 active LLCP unload cycles plus
+>   nci_dev 8/8 with KASAN, LOCKDEP, and DEBUG_OBJECTS enabled.
 > 
-> The default set is allocated with the shared UID, so firmware already
-> lets DEVX QPs use it. Userspace only lacks a way to learn its ID.
+> Changes in v3:
+> - Address all Sashiko AI review comments: keep dev->up = false after
+>   nfc_digital_unregister_device() and wake nfcsim_link_recv_skb() on
+>   link->shutdown (Patch 2 Medium x2), free orphaned cmd->req and
+>   cmd->resp skbs in the digital drain loop (Patch 3 Medium), fix Fixes
+>   tags and commit descriptions (Low), and normalize From:/Signed-off-by:
+>   author metadata (Low).
 > 
-> Report it through MLX5_IB_METHOD_QUERY_PORT with a new
-> MLX5_IB_UAPI_QUERY_PORT_DEFAULT_Q_COUNTER_SET_ID flag, in place of the
-> reserved rsvd0. The struct size is unchanged, so older userspace keeps
-> working and newer userspace sees the flag clear on older kernels.
-> 
-> Signed-off-by: Maher Sanalla <msanalla@nvidia.com>
-> Reviewed-by: Yishai Hadas <yishaih@nvidia.com>
-> Signed-off-by: Edward Srouji <edwards@nvidia.com>
-> ---
->  drivers/infiniband/hw/mlx5/std_types.c    | 16 ++++++++++++++++
->  include/uapi/rdma/mlx5_user_ioctl_verbs.h |  3 ++-
->  2 files changed, 18 insertions(+), 1 deletion(-)
-> 
-> diff --git a/drivers/infiniband/hw/mlx5/std_types.c b/drivers/infiniband/hw/mlx5/std_types.c
-> index 40048a64f2a08dea48622562d473b1cbe9631b05..0986027531ce8a4eb4b27221794c85fd360c349c 100644
-> --- a/drivers/infiniband/hw/mlx5/std_types.c
-> +++ b/drivers/infiniband/hw/mlx5/std_types.c
-> @@ -10,6 +10,7 @@
->  #include <linux/mlx5/eswitch.h>
->  #include <linux/mlx5/vport.h>
->  #include "mlx5_ib.h"
-> +#include "counters.h"
->  
->  #define UVERBS_MODULE_NAME mlx5_ib
->  #include <rdma/uverbs_named_ioctl.h>
-> @@ -109,6 +110,19 @@ static int fill_multiport_info(struct mlx5_ib_dev *dev, u32 port_num,
->  	return 0;
->  }
->  
-> +static void fill_q_counter_info(struct mlx5_ib_dev *dev, u32 port_num,
-> +				struct mlx5_ib_uapi_query_port *info)
-> +{
-> +	u16 set_id;
-> +
-> +	set_id = mlx5_ib_get_counters_id(dev, port_num - 1);
-> +	if (!set_id)
-> +		return;
-> +
-> +	info->default_q_counter_set_id = set_id;
-> +	info->flags |= MLX5_IB_UAPI_QUERY_PORT_DEFAULT_Q_COUNTER_SET_ID;
-> +}
-> +
->  static int fill_switchdev_info(struct mlx5_ib_dev *dev, u32 port_num,
->  			       struct mlx5_ib_uapi_query_port *info)
->  {
-> @@ -183,6 +197,8 @@ static int UVERBS_HANDLER(MLX5_IB_METHOD_QUERY_PORT)(
->  			return ret;
->  	}
->  
-> +	fill_q_counter_info(dev, port_num, &info);
-> +
->  	return uverbs_copy_to_struct_or_zero(attrs, MLX5_IB_ATTR_QUERY_PORT, &info,
->  					     sizeof(info));
->  }
-> diff --git a/include/uapi/rdma/mlx5_user_ioctl_verbs.h b/include/uapi/rdma/mlx5_user_ioctl_verbs.h
-> index ddf05cdae8ebdda544672f370981f582a6d90340..bb62ad2e4b9893aa0e23c2ab198f46172c43196b 100644
-> --- a/include/uapi/rdma/mlx5_user_ioctl_verbs.h
-> +++ b/include/uapi/rdma/mlx5_user_ioctl_verbs.h
-> @@ -99,6 +99,7 @@ enum mlx5_ib_uapi_query_port_flags {
->  	MLX5_IB_UAPI_QUERY_PORT_VPORT_STEERING_ICM_TX	= 1 << 3,
->  	MLX5_IB_UAPI_QUERY_PORT_VPORT_REG_C0		= 1 << 4,
->  	MLX5_IB_UAPI_QUERY_PORT_ESW_OWNER_VHCA_ID	= 1 << 5,
-> +	MLX5_IB_UAPI_QUERY_PORT_DEFAULT_Q_COUNTER_SET_ID = 1 << 6,
->  };
->  
->  enum mlx5_ib_uapi_var_alloc_flags {
-> @@ -115,7 +116,7 @@ struct mlx5_ib_uapi_query_port {
->  	__u16 vport;
->  	__u16 vport_vhca_id;
->  	__u16 esw_owner_vhca_id;
-> -	__u16 rsvd0;
-> +	__u16 default_q_counter_set_id;
+> Bin Luo (3):
+>   nfc: llcp: fix work and timer teardown order in local_cleanup()
+>   nfc: nfcsim: stop link and works before unregistering digital device
+>   nfc: digital: stop works and drain commands before nfc_remove_device()
 
-Could you remind me why you need the
-MLX5_IB_UAPI_QUERY_PORT_DEFAULT_Q_COUNTER_SET_ID flag?
+For the series:
 
-rsvd0 is expected to be 0 when the q-counter is not set. Once it is set,
-rsvd0 will have a value other than 0.
+Reviewed-by: Simon Horman <horms@kernel.org>
 
-Thanks
-
->  	__aligned_u64 vport_steering_icm_rx;
->  	__aligned_u64 vport_steering_icm_tx;
->  	struct mlx5_ib_uapi_reg reg_c0;
-> 
-> ---
-> base-commit: 1d51d64fd95d2ae784474bb524241395dfa9935f
-> change-id: 20261208-mlx5-default-q-counter-e9a206b71454
-> 
-> Best regards,
-> -- 
-> Edward Srouji <edwards@nvidia.com>
-> 
