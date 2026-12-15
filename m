@@ -1,134 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.71.197
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338150;
-	b=eSEreV3ErBr1L8aZYq+5sTi62vnFiionud3eAuUDv9JG9JokXHv222xEG6BhDHp36IN1
-	 AHwC6u0LT6T2FqTFC/eXG9k14SsgvhoRkN7XfiM2DPwoPzp12xdON//7Us97KHj8CN03/
-	 q0THpnEteYfDwSiffoE5YTHMdT4Hpp9A4GVOrJ4sJGQQaMPcvGwSOQGfpCkvwsOcUii6E
-	 KpvtZt2x05g+7QyiwfGSiAwV++wMRLPjSvAkBPlgfb2zzkvENeEMy+hhfyImjIdnpNDdY
-	 nBVBVQOqfBnwiHM0zjYxA10j+AcfVciws5U749Jmy8K6CMssiTMbf62CKzzbbtIPuzw==
+	t=1797338176;
+	b=sJEzzS8fnKjAdXRq0WF7RcN7ZTgENUqn+/hquUauoQm1Lz92g5DmXCgD3QHHJouIsk1i
+	 5raA9CqHhWdF687BeZ6Cpg/n3E2gMMBnx+8uHR7v/GQKZ8MqD4RN5XzorPUhTDc+ieFW7
+	 DvcOA2+wBqjFh9cGRx+D+wSPcLTPP0yLgzHOwipsV47pDi8FLZYy9MOIP1ImkQhe51UH7
+	 YuohIGiqO4viOQ0TpYRjZmAYvq4uj/jgr7X+liYobvbhrF4s5MN5Nn4Iko3ti3c31tqH3
+	 OYQQvsPabSuZv98kgbnuXb9JR9Og/N5d419PWGd+/pG+NyABk2sjxQoCKnnSblsTSCQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338150;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=69l6DqigmS05FxVgit+kjl4kZe9qfeDJMhQ1Uj1GAKM=;
-	b=UOprD3S4SV+rWFVqjRnbHYb645vbaGvqp3RB/J8aqRM91008ioZLyj0q4wROMBn80UsR
-	 XBvr+AkmE0x15xTryCYYRcb/u2/SRAm5L31UtUyBQPNOb5HJT+tqNfiyyRQ+lMrlBfvz9
-	 SqtGfCTCVy/SiJLzcc7dmxhWbb9YV+JgnBHGKVt5RqsGEMRedYGXPcp6XvlRI43zWTvSl
-	 bPg64y26Ch7/mfMzRi9ajjdse8iVmjxQbpWTmFin+F9aBAI6kysU+ED2pasEhAr8EBXfW
-	 XuwCcj/2Yz+iqPhueghCQ/9RF2y8v01t/RcHMj5ULR8pFOZv0HFYq5nJc3uXm1FzuGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338176;
+	h=DMARC-Filter:Received:X-SECURESERVER-ACCT:x-originating-ip:
+	 X-CMAE-Analysis:Received:DKIM-Signature:Received-SPF:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-CMAE-Envelope;
+	bh=O0oNFRyWQhuiIeWJJMl0DN5coa5AzTyZc0RCYZn14hg=;
+	b=4oxnUwqvwp5boDoZjwaRa2kGQ49vN3nhbF4p/wDukzbQGWxjuVgaSvwdCjljhQZkbnIr
+	 RgnG0X9isxEEKi4SPUxq2tSsF8+K44I7MWABRinmg5W15giNm/zH1hbzpF6W5ckdSVzuX
+	 0oJNwlkPR6FNXO2YTR9U06U7XgCrQQCRCzZfHu+lEcfj3huIOfMTEorvhRjWDYWm3dZzz
+	 8AcfqkQuOGCes7P/ptl7/FFKkRNY8tjaqHG60CUm3XWpaBkdSaUZ0zrgPAoxwAbUu7HdQ
+	 YLZTq7FokmUOItSytp6YYCXlJHvAR+mmUAmchFYyUGgDea9SeFUTKJ6iOMbixCBeeBw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Be5rt1Ct;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AEzDVorB;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=none header.from=mowerk.net;
+	spf=none smtp.mailfrom=mowerk.net;
+	arc=none smtp.remote-ip=92.204.71.197
+Received: from sxb1nlsmtp02-03.prod.sxb1.secureserver.net (sxb1nlsmtp02-03.prod.sxb1.secureserver.net [92.204.71.197])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEEA7606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:35:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEEA7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Be5rt1Ct;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AEzDVorB
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BF9KfoD2763084
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:35:49 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=69l6DqigmS05FxVgit+kjl4k
-	Ze9qfeDJMhQ1Uj1GAKM=; b=Be5rt1CtA0GllWlsko9JePV8HkTrEJFutFRxb4Iv
-	UUwxKC8K4eAtYL/9TkL7UzZUcngBdVQiodAg91AtnULqbVm6xRgJvX3+PTQGtNh8
-	yg5xL5IoSF/9Mf5ZP5YbovRh00OZFhk4t1ql3Km2ISoxITLEl7Kka7jsfimtuI03
-	teG+qcDMCeRrgiaTWrgSTLpcNthdIl260YLiAjjMVrOOFanzke8jfyVblwREo0S2
-	kS6W5JkRTO7zZs7xrL63ZRHGdxD4xZ0Y93S+DmEVTMh8Qe1YKBdLUNlTdyQMRnof
-	rSALzUr7118wUjsdLOHt/C7M33LVBDqK85EMk7l0AW/vlQ==
-Received: from mail-vs1-f70.google.com (mail-vs1-f70.google.com [209.85.217.70])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjr5sbd1y-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:35:48 +0000 (GMT)
-Received: by mail-vs1-f70.google.com with SMTP id ada2fe7eead31-7db153cacb6so296734137.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:35:48 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797338148; x=1797942948; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=69l6DqigmS05FxVgit+kjl4kZe9qfeDJMhQ1Uj1GAKM=;
-        b=AEzDVorBMF61E/DJGXo2fDu6rBg/4NwGR72O43wYyI2/0fheRqOWW6h/w0oq6lfQyB
-         hAb5A23habomfLGjspeq7Bvay6r36qnw6XNE1cLvpNPpNdZzqsPzyGEtsrl4ZOFTwmzy
-         mWJ8nEo2fTL/vD19istU3W1wqGnR5A+0c4IdUdDmD41jdexu0kmejjohPCe4UGY4fgyj
-         kqqfOdg6I8qsmELl72kAR4KS4+xhS2ll9Yqfw6zS7o9vulVQ+wm+YyMcJociY34nFm+P
-         IifTy4TxApHdjA7J27jeM8MVIVwOGT+kTR+xKn6En+r0G4kx+otQhWHWVT2xEld8CgVW
-         7JCA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797338148; x=1797942948;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=69l6DqigmS05FxVgit+kjl4kZe9qfeDJMhQ1Uj1GAKM=;
-        b=Pf0Y2fZ8u5XbHV0eRwpNxPrdSydEzeYAvfdoFSMA1FUTsHBtHMT3az3oCRP9qvZMIC
-         x5X1W01Ak32nA4f012h7KH61C+/evaLXkYRSDHCabmGRcPMvvzrsJmaKu6H5X47pkn3d
-         qoYfLlAjgsJBntoKd2GDCVcaD+2//JN6EHP8gpFmRarK+VzDj7s3KoiqdS82C9WMB41Z
-         ln4zheUW2MZ6SjWTW9bkSdTsaX5RVn9R9i+pXc/ovDlMTmZI5EPm4+QAfOOqb4XgTeX3
-         tQA3HuGx6qRXGxBrS6RjkdsBFl5Vu6s2r0Br6JUEC6Qg/kkJFFL8F+GV38364OcRVmFC
-         Owtg==
-X-Forwarded-Encrypted: i=1; AL+hErFkP/1OqvHi1KuUlarqT+OFwO80zUSGKB8UQMOGsGvZubobQuiRwTdaNeDazfYDOYQsm5yN2sjlR1N2pM0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEawIGFHKk0En66G0E5XIjPxhHw1WLTFSVYxKvLw1ucAyg6ZVI/
-	3DJMXydTpj3Q26aw5k/XQ+7G6Iv88am5PzeZYwGNklxBl8ye7j4w/zvEkHujAWF9XHHy8DNCKtP
-	b6lTNrit1HMdibTvYtzj6UAH4M+6l6SWl+cHTTZ+LhJb9wLE/CQ+EYovWMA+7vcIdLcA=
-X-Gm-Gg: AZFdTZfBW4IJfhNMzjM/rQOt7ZDe38kb088jV3LsM7+Ef7aRhIvcCSdkAa4wox4ya2A
-	BrSFu8WfCNilbB39w+BUZ108wNSRFhdc19HLP5rbscm/CfvJ4TAemy3oqKc1TXDSVIFb0gu3eRR
-	azMidqq1KYCxPIJjQdtaHC2K+hKNGyXI86M8nF1/9y7pPviI5s/+ZZyT9xqBRUBFMnMB2Yv8hv0
-	QEMWFZbRruVEhTPX6SEwvxlFFCh4diNsUmyi/tQ01dM+CO2dr+lVZ3lcszngjPLvEOuKbJGfhkT
-	LyonRxRQrSDIQhbecKqlpLVgFEBSTk4F8Xalihraa9X1Cah5lSsED3uF08ImySIBZ/4Y1wRpGEi
-	9ddSdrsOuXSrvwZPN/vz8WjkZaf6HZoeWGh/tkzM5FzvQKSXtyQUth4lVpRXZIJhSv5E3TTZAZQ
-	==
-X-Received: by 2002:a05:6102:580e:b0:7cb:bc5e:7d9f with SMTP id ada2fe7eead31-7db8e184f43mr5104039137.11.1797338148162;
-        Tue, 15 Dec 2026 04:35:48 -0800 (PST)
-X-Received: by 2002:a05:6102:580e:b0:7cb:bc5e:7d9f with SMTP id ada2fe7eead31-7db8e184f43mr5104019137.11.1797338147577;
-        Tue, 15 Dec 2026 04:35:47 -0800 (PST)
-Received: from oss.qualcomm.com ([82.77.161.26])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4e95f66ccb7sm4189165f8f.58.2026.12.15.04.35.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 04:35:46 -0800 (PST)
-Date: Tue, 15 Dec 2026 14:35:44 +0200
-From: Abel Vesa <abel.vesa@oss.qualcomm.com>
-To: Stanislav Aleksandrov <lightofmysoul@gmail.com>
-Cc: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Thomas Gleixner <tglx@kernel.org>,
-        Radu Rendec <radu@rendec.net>, Will Deacon <will@kernel.org>,
-        Robin Murphy <robin.murphy@arm.com>,
-        "Joerg Roedel (AMD)" <joro@8bytes.org>,
-        Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        Wesley Cheng <wesley.cheng@oss.qualcomm.com>,
-        Vinod Koul <vkoul@kernel.org>,
-        Neil Armstrong <neil.armstrong@linaro.org>,
-        Manivannan Sadhasivam <mani@kernel.org>,
-        Herbert Xu <herbert@gondor.apana.org.au>,
-        "David S. Miller" <davem@davemloft.net>, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
-        linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
-        linux-usb@vger.kernel.org, linux-phy@lists.infradead.org,
-        linux-crypto@vger.kernel.org,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v5 08/10] soc: qcom: socinfo: Add SXR2250P SoC ID
-Message-ID: <msearr3ly5nobukljigwyhpfkl4umx5fwkusj3gcfd47l3skx4@kr24gczyivrc>
-References: <20261210-halliday-dts-v5-0-43cdd5b695dd@gmail.com>
- <20261210-halliday-dts-v5-8-43cdd5b695dd@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF9B9606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:36:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DF9B9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mowerk.net
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mowerk.net
+Received: from 64.189.205.92.host.secureserver.net ([92.205.189.64])
+	by : HOSTING RELAY : with ESMTPS
+	id dRkIxc3ihdQjGdRkJxYlmW; Tue, 15 Dec 2026 12:35:07 +0000
+X-SECURESERVER-ACCT: 92.205.189.64
+X-CMAE-Analysis: v=2.4 cv=UY3E26SN c=1 sm=1 tr=0 ts=6b2133fb
+ a=CBZFPsu8XN3xZqRUUnmjPA==:117 a=CBZFPsu8XN3xZqRUUnmjPA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=hmkcLg2-ik4A:10
+ a=VwQbUJbxAAAA:8 a=-38Avk4fAAAA:8 a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8
+ a=-U3b7nvNy9ar18kMRFwA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=qEJGOrSQMkVTVZfT2C9t:22
+Received: from mo-e15-eos.fritz.box (p54b43e1f.dip0.t-ipconnect.de [84.180.62.31])
+	by 64.189.205.92.host.secureserver.net (Postfix) with ESMTPSA id 24031941;
+	Tue, 15 Dec 2026 12:35:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mowerk.net;
+	s=default; t=1797338106;
+	bh=O0oNFRyWQhuiIeWJJMl0DN5coa5AzTyZc0RCYZn14hg=; h=From:To:Subject;
+	b=ccQ4ZG5Kgl0S3nTC8Khb1TtciT22RDejqfJIaOxnFmHAWLp/H4XLtIXLHGdEOlFUL
+	 56xeSotEErvffPyaMsB2fPGL8+jT8RVelnJyeOr90tTt1RoS5FAIEqhWI0crSrh/eH
+	 aa2lzClV9CR7PHc443YceOq4FJkC1WRlzYX4zmayFIesiIxNeXWRYi9YDqMfiwmPCH
+	 YlPTOUXa0Tea27oAYSBfWcmvRG2giWh42yd49rjR++9skGf6kPz+EyhAiYItQa/sMz
+	 AZEHB9GD5s6E7eHcfwi/fVnalUZJ/tbmvsSR/Je2N48RlSQYxsynh+YfEk4ZTEzNBg
+	 MEn1d+hw/n5eg==
+Authentication-Results: 64.189.205.92.host.secureserver.net;
+	spf=pass (sender IP is 84.180.62.31) smtp.mailfrom=mo@mowerk.net smtp.helo=mo-e15-eos.fritz.box
+Received-SPF: pass (64.189.205.92.host.secureserver.net: connection is authenticated)
+From: =?UTF-8?q?Timo=20K=C3=B6nnecke?= <mo@mowerk.net>
+To: Bartosz Golaszewski <brgl@kernel.org>
+Cc: Marcel Holtmann <marcel@holtmann.org>,
+	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Shuai Zhang <shuai.zhang@oss.qualcomm.com>,
+	Majid Hajiheidari <majidhhdri@gmail.com>,
+	linux-bluetooth@vger.kernel.org,
+	linux-arm-msm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	=?UTF-8?q?Timo=20K=C3=B6nnecke?= <mo@mowerk.net>,
+	Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Subject: [PATCH v3] Bluetooth: hci_qca: WCN3950: Drop baudrate change vendor event
+Date: Tue, 15 Dec 2026 13:34:44 +0100
+Message-ID: <20261215123444.2595003-1-mo@mowerk.net>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -138,41 +81,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261210-halliday-dts-v5-8-43cdd5b695dd@gmail.com>
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0OSBTYWx0ZWRfX06ifxI8EQCQ/
- Qpljz8HPY030Y9mGS6bOXGZfSSSoys+kjepag3Zk7KJfjgoQ9fAgS+ixuIXHIOQL4i58TYHGlzo
- kFcYz6LaCKZ6yHTYeJwq6z9GO4jCfko=
-X-Proofpoint-GUID: jPb84brlaMbcOJ6X3m-VIKvELysNenPa
-X-Authority-Analysis: v=2.4 cv=N8S8hG9B c=1 sm=1 tr=0 ts=6b213424 cx=c_pps
- a=N1BjEkVkxJi3uNfLdpvX3g==:117 a=SpMlU7X97J/MInrigadoqw==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
- a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8 a=LhRocqwud-vUSYytIowA:9 a=CjuIK1q_8ugA:10
- a=crWF4MFLhNY0qMRaF8an:22
-X-Proofpoint-ORIG-GUID: jPb84brlaMbcOJ6X3m-VIKvELysNenPa
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0OSBTYWx0ZWRfX07IO8WnqnPtM
- 9hVRPAX77SggdxAGhMySa3v0Cm5BgDtJH/Z5nxcmfzZyIS8d8ooxF6YaM0YW2/NtmAAAwn98S3E
- Q+vvolFmoXaPbBR+jKiXJOkGXTY3V3uRsUyk6a71ev8+7b/aplCBsIlYvQ0GrFr/7ziCvHbh+oy
- NxIZl4YEj2DKpyOMYL8C6uVh2wer1Jmn2x8Dk54Qv7ifSsHQNiziv9M1wfhiLIvxvKWf4eU8urC
- ENfdOjq5RwSEevPFHkTY9T1AOqO/EBVeeW/CByqgmvLawU01Yedmt/A9LnT8RrWotc8gFzY28Dr
- 2077xG0+d/bmkSkI/YnUTVG3jK3P7l9N8Eh3hqSXeG4rCQQ1wgJ+9dQs2Uoz/xpC81w4qhh1iHI
- vjv2G+uEAlXKMYf6XANCQusWd10ot7Wqw/JFDve1S9eZFjzRjI2CrxIn7CgIKxTnxvisDmcA/ha
- 6zc3KwrU+tetHjxv+wg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- suspectscore=0 phishscore=0 adultscore=0 clxscore=1015 impostorscore=0
- lowpriorityscore=0 bulkscore=0 malwarescore=0 spamscore=0 priorityscore=1501
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150049
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-CMAE-Envelope: MS4xfOG4cO/JqyQy0X4WX2Dx4GBHAlfGDy5TliKsL1HFFcXd4uRaYScCu1lXJsfGTWI0My5mJFMyW7H2HwbyL88ENX7ZEOPrNKPuggPwWa5GPLAESUWuSJUb
+ cVZRcB6Z2EQ/KuWaKdJxtHMaSCkCZ1azFpN+yyfsHQ6IsCAMgeApCStP3KAMrb/v2QC2NZSInyUB1peH/BVpMnURMRSajkDFC8x6SL1JrbzASxau0DuGfpe9
+ RcU8fR/QOMh73Z/ZI8kRKXhwpWTZH3GVAQAACe9/rVcCa8sST3P7ZLecr/8V9c9Sy69Fm0pIysGmp/acRlj8nx3tVxgoQd5olvRzz5QFOSOJNeBpz8Wd59Vd
+ aj0aRltWkH1Bpu+7kC2IxHZBwUyX4FiHzky/dFMOqQx4rE3Cedxn0ZLW8qp0IArV0d5+7vRrdJXbl/YvzNldC1hTxNLxO/slhgnqo7sineS2dYDsN7kEvnWw
+ /BFKzQTIrvqbSMRhiCsZONVbelfCuoX4tfSNXYSsnK+kygAIgRQuLz+LDvrLXrwdafOA4TI9U71cas7h
 
-On 26-12-10 14:20:48, Stanislav Aleksandrov wrote:
-> Add the SoC ID for the Qualcomm SXR2250P (Snapdragon XR2+ Gen 2).
-> 
-> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-> Signed-off-by: Stanislav Aleksandrov <lightofmysoul@gmail.com>
+The WCN3950 sends the vendor event for the baudrate change late, and it
+is taken as the answer to the last firmware segment:
 
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+  Bluetooth: hci0: QCA TLV response size mismatch
+
+Drop it in qca_recv_event() and wait for it in qca_set_speed() on the
+WCN3950, as already done for WCN3990, WCN6750, WCN6855 and WCN7850.
+
+Fixes: d5712c511cb3 ("Bluetooth: qca: add WCN3950 support")
+Tested-by: Majid Hajiheidari <majidhhdri@gmail.com> # sm6125-xiaomi-laurel-sprout
+Reviewed-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+Signed-off-by: Timo Könnecke <mo@mowerk.net>
+---
+
+Notes:
+    Changes in v3:
+    - Drop the sentence about the AI coding assistant from the commit
+      message (Bart), it is kept here.
+    - Add Bart's Reviewed-by.
+    - Link to v2: https://lore.kernel.org/all/20261214170334.2009473-1-mo@mowerk.net/
+    
+    Changes in v2:
+    - Add the missing "---" separator; in v1 the notes below it ended up in
+      the commit message.
+    - Shorter commit message, the tool use as one sentence instead of the
+      disclosure lines.
+    - Add Majid's Tested-by.
+    - Link to v1: https://lore.kernel.org/all/20261212220803.571116-1-mo@mowerk.net/
+    
+    The problem was found and the fix written with an AI coding assistant
+    (Claude).
+    
+    Tested on a F(x)tec Pro1-X (SM6115, WCN3950), 7.4-rc5 based: 20 of 20
+    Bluetooth power-ons, each with a firmware download at 3.2 Mbaud, no
+    baudrate timeout and no failed download. The tests were run by the
+    assistant on my device; I read the change and the results back.
+    Compile-tested on bluetooth-next.
+    
+    Shuai Zhang posted the same change for the WCN3988, the two patches
+    touch neighbouring lines:
+    https://lore.kernel.org/all/20261104095026.3414666-1-shuai.zhang@oss.qualcomm.com/
+
+ drivers/bluetooth/hci_qca.c | 2 ++
+ 1 file changed, 2 insertions(+)
+
+diff --git a/drivers/bluetooth/hci_qca.c b/drivers/bluetooth/hci_qca.c
+index f695fe3c70e7..7b4a5ac4f473 100644
+--- a/drivers/bluetooth/hci_qca.c
++++ b/drivers/bluetooth/hci_qca.c
+@@ -1531,6 +1531,7 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
+ 		}
+ 
+ 		switch (soc_type) {
++		case QCA_WCN3950:
+ 		case QCA_WCN3990:
+ 		case QCA_WCN6750:
+ 		case QCA_WCN6855:
+@@ -1570,6 +1571,7 @@ static int qca_set_speed(struct hci_uart *hu, enum qca_speed_type speed_type)
+ 		}
+ 
+ 		switch (soc_type) {
++		case QCA_WCN3950:
+ 		case QCA_WCN3990:
+ 		case QCA_WCN6750:
+ 		case QCA_WCN6855:
+
+base-commit: 9e5794dc5cbaf0469998cc094aa6c567e73c7484
+-- 
+2.56.1
+
