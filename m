@@ -1,51 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797343421;
-	b=01CLR0GViqApYdtHww4JQC0IMPP+xeumbSeocT5M5qCkN1zWbyPQjS6tARo7Tqxm9SMd
-	 dme5iGfWNfmQkWGmvDvP2bUqhWIYL1qR5BfyX0dZ2VBFPcgiDj7vCqTKZouSoOof6/Jh1
-	 zxpWApKoxf2PWBVQDd0Y3RA7CBEpiY7qZabu4FaUIdaOCDZRujd10jf8FbRE3sUpBGGYJ
-	 rxniGAVNuta17LZQhK/02yI3s0BUaKXGUDKuV5qynBPNuuBOG6r630t9KCSqTPHdsWQvG
-	 iy+EiGMzPekD2j6tXWMQiy3/9OKaMTLVvgMvPD1YEIsoB8mAlbOPJkCEBGeVoYPRWNw==
+	t=1797343492;
+	b=O9/x0jPfanfS6i+p7K8CczLQLFgKkZtm5f4Jz6csWHDHxPkus/y4n8oyn1a3LXn2aukP
+	 hNq6GkmbHB86l8T0MnLCN7hi5/EfiMxn0hRljYhTimJDS/zdK5rE/xo6I15fBpwQS3HIN
+	 6mOvOyKOJBzUae6+C5HM8CjiTDVMRgsTbJt6Gx354ms1E/z3OnFIlFr/LAlo3SSoPz2Lr
+	 /U002G7vPqvA6YQXarm5k06AbPTY20OGdbq/FiwihWbeoMSkidUXsyCllgjtIBoeaiok9
+	 bIVE+XJBsSDqllpcgG4EJZoEnGWm0LJ2rjJvDrAwSjTZs2QCqUGFjvm97xQrLYh//5Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797343421;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 MIME-Version:Content-Type:Content-Disposition;
-	bh=eHGvdrXc4h2wDRz/xOGlSrbAQVfe/tewuASTrKa4ljA=;
-	b=gv394tSLmmzWDbCtNUM+eONkD8mR/JmYEjpFNpZ/8G3J/hfcexI/c9X2v9hSZpexTmqu
-	 G54wvcVp4Las4IxR7cKnlL3qVUuA0I9bNyAtLa0Ky3T5TQajN/erJ91C1TphcpP3VDI94
-	 oRq910SQsDzpVHpxjvHR32iAiAOeIy77ZuKhWLddp9wEhiabTyEY2Y1oNJY2bPRanrUOG
-	 Egg2Qa3hbB00Avsh4ICWtyJcEW42JJ2t/ghgdA7Y9gGryb8wT1UWkamW0RYRJTQ2t5Az6
-	 0E6V160n0aaKtHjG4RSocyvywBfnkOCgQDibLBEql1iDmWdXiVT43lO9ZjJofWBILEg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797343492;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=zaIbue4eyN6Rlozkg8pCF8E8Ej3wyB9ECq+E3Ryg3Eo=;
+	b=Q10D/+TsyL4SDHzCGQaN9/ojpmiCfd/ynz6KjtkLfn+/f25LsG7xzKsZTkGcSg3dg797
+	 s7624bRD9UuqBVBLSSKy77AZcIHwV03B7N9aHjU2llFX8yhxX6U2xRVfdtVOUWCyKwOIL
+	 TPQO3KKgbh7OIG0UMaxcq77XBAhT6aFfpodTYqoNo0Nm7q7dJnRoiA5MxIqgksW8QQuw6
+	 ItGzZY/Lb/v3TPaqbcjbuUBhGeUu6TvKIWC8EX2kyRSBgxQjwGA7clFF0xzz9zdq2Owrk
+	 ud4sA0wKXGr9SlIKY89UPyL4rELFlDj+fVTyGXkhacfYv/0NFvFs9mYoJTEm7d1fk6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKjTEk3W;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=bzb0lc1e;
+	arc=none smtp.remote-ip=90.155.50.34
+Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B8105606A31D;
-	Tue, 15 Dec 2026 14:03:41 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A29FE606A31D;
+	Tue, 15 Dec 2026 14:04:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A29FE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OKjTEk3W
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id AF6961F00936;
-	Tue, 15 Dec 2026 14:03:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797343421;
-	bh=eHGvdrXc4h2wDRz/xOGlSrbAQVfe/tewuASTrKa4ljA=;
-	h=Date:From:To:Cc:Subject;
-	b=OKjTEk3WxQrTF4DzCbDt/gOpvmlt7+XT1doFAXGf7VgoULxMBb4QLP9VApTEaJn8W
-	 Vr88J/7qNHpejctuvIX2Egx/EKSleooQZGY0HaFpWpFvnLZ7iKy4K4vU9+l/71jYJv
-	 zHFnOe1p8bhxScJW1Uil6/2dFlysqFGUVihMGWvsySBuvgH93rLKMB8tjVnrlTo96L
-	 KCeAqK7cXLXUQBI4a83k+Myw1wjgl6D24WcdsBtJZF2JZigWZD5ZK/UhkGpk6RFAjf
-	 NATTzXYa2SKZgfwivM2M2TdRHuAK+BZVXNo4/AV+jOjR5Tc0SwAYNqhSwkiDakhRoB
-	 tu5MKh4vunveg==
-Date: Tue, 15 Dec 2026 14:03:38 +0000
-From: Mark Brown <broonie@kernel.org>
-To: Damien Le Moal <damien.lemoal@opensource.wdc.com>
-Cc: Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
-	Linux Next Mailing List <linux-next@vger.kernel.org>
-Subject: linux-next: build failure after merge of the libata tree
-Message-ID: <ayFIuq8jpylSL4qg@sirena.org.uk>
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=bzb0lc1e
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=zaIbue4eyN6Rlozkg8pCF8E8Ej3wyB9ECq+E3Ryg3Eo=; b=bzb0lc1eVS2KMZwJEKyrm/mQD5
+	XpHmQq0tPWJ+J10fnGZzgKzu8lDUd9IrQOIzQuJl6D5xzWYuIQ5S/gYV8dbe7oWtn84UIXhc6L0ev
+	3wyFpIxCFHvHI87pPyukNM8WEVRs6klUD4fQQY/7sqCvW78dat91lzXJxnrb8j6R5FYEJ9yo5V0Dl
+	HMM2bLNUYiJGXwI0gr5dAhdWtXsY8LCEsjudUODRuwX6uexp3zGzbbCd8OD7RkycqCgruwK11ZIRr
+	ItDHRWwWZXSa8yPMPYoig6jicCd/VYIsrNoXfBYyDRa+UIYYOc9hixs4DAEg7z5Ppj7Dmop1M/vRk
+	7+iFZRjA==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by casper.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdT8h-00000003CaC-0UM0;
+	Tue, 15 Dec 2026 14:04:23 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id F0812300324; Tue, 15 Dec 2026 15:04:21 +0100 (CET)
+Date: Tue, 15 Dec 2026 15:04:21 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Juri Lelli <juri.lelli@redhat.com>
+Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>,
+	Andrea Righi <arighi@nvidia.com>
+Subject: Re: [PATCH v6 0/7] sched: RT throttling cleanup and a bit of
+ documentation
+Message-ID: <20261215140421.GD2160990@noisy.programming.kicks-ass.net>
+References: <20261211-sched_dl-v6-0-0ccc98cd8c98@linutronix.de>
+ <ayAi8h2b7k2cZ1m_@jlelli-thinkpadt14gen4.remote.csb>
+ <20261215135710.no0iC4m5@linutronix.de>
+ <ayFIGU9coY0p4EoV@jlelli-thinkpadt14gen4.remote.csb>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,43 +98,23 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="Jma9LAF5vM5MLqI5"
-Content-Disposition: inline
-
-
---Jma9LAF5vM5MLqI5
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
+In-Reply-To: <ayFIGU9coY0p4EoV@jlelli-thinkpadt14gen4.remote.csb>
 
-Hi all,
+On Tue, Dec 15, 2026 at 03:00:57PM +0100, Juri Lelli wrote:
 
-After merging the libata tree, today's linux-next build
-(arm multi_v7_defconfig) failed like this:
+> > 
+> > I am all for it if the interface suits everyone. Not sure if we want to
+> > move both interfaces at once or one after the other. But they look
+> > reasonable enough to pick them for the v8.
+> 
+> Not sure either. Would be nice to hear what Peter and others think about
+> it.
 
-/tmp/next/build/arch/arm/mach-spear/spear1310.c:14:10: fatal error: linux/pata_arasan_cf_data.h: No such file or directory
-   14 | #include <linux/pata_arasan_cf_data.h>
-      |          ^~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+I wanted to sit on the debugfs interface until we get that whole
+rt-on-deadline-server thing sorted. By then we'll hopefully have a
+better idea of what our interface requirements actually are.
 
-Caused by commit
-
-   783ea2eff5331 (ata: pata_arasan_cf: delete include/linux/pata_arasan_cf_data.h)
-
-I have used the tree from next-20261214 instead.
-
---Jma9LAF5vM5MLqI5
-Content-Type: application/pgp-signature; name="signature.asc"
-
------BEGIN PGP SIGNATURE-----
-
-iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmshSLkACgkQJNaLcl1U
-h9DXjAf/ZY6o7cs3bEyP9Ea/tcb2HzZxgvB6Kj8sKyq1utBddkdC8Sveeb7CrD2j
-EX6QgB1TexWP3A3RL9X0JX9nUfk4kr41NEC1iFan0BoLf+uYXalEnfp8CDdUVvhP
-/D98SbdX05SGRlQpBdBuA3YMzUE29AZZnJt0wKxtyFBUdvdfvcNRsaJ5UeC613OW
-NJA95EvzvakPbIMmJemhpAGlbS/F/mtL8EFPPG4dLgQy3Rm4AC3gbuqAbdOOJFR4
-tUwRZUh8GYZj1E6G2+40w3QYEz5yfe8y1ilbACCVLx2qaWvyWt8EU1grz4vgrjhh
-r4UCktFHMmWFWUMwQ+uvqVcKA+X3Rw==
-=8Avp
------END PGP SIGNATURE-----
-
---Jma9LAF5vM5MLqI5--
+Moving the existing things into sysfs now, makes it impossible to change
+this.
