@@ -1,63 +1,53 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.226.149.38
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=101.71.155.101
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797350400;
-	b=YK4fbkbMsBJOIRV1FcL/d/Kjj3Fwy5rUJBnV2wBPRbWRXkQWRmff+kDqa5xrX/NN4WHw
-	 9jVDHGy0FSROPlXcGrLDPV5npBzJlu8Cnu/KbmCTJd5RXN7nq+2x4KMRW3i1KLhKOxAAA
-	 EQTQwgci9bxp4zZNd+fmql+CuWgTkXiTiU/O3qivUpImFDUD3Q51jXLLFX6faOud3/VMJ
-	 0jBVVnSOVMkkJW+kVxLXMJrhywxW0P8f5TgoeUxg0Lc0bIXbaGxIqbJwnHDKKby57RafQ
-	 0v6+xoxPOmlkrOGFiz6Qv6XiwofmLX8taptP7bQU3otFe2pTXFRe70QmCt1lwrG9kHA==
+	t=1797350404;
+	b=pS0tip+E5Q/20W2G9ArPLdaMzRH26EKgw7YAeUAcco1RKEPHYsI+JNdQR2Jvh5wWSjb8
+	 5Y4mBjXEHJFoyOqg60nX1b1vcsyEyrCAD+TdtgWkJ3QGOQUwQj+QA0M9tTauh0ttagetC
+	 uX8eGrwA4xtHsqNRhBthboa8oZP5LNhUiA24R+tzn7aMHp4ZiRPMAeZT4scatcw06iPJ5
+	 Eo8JrJVvfWjeCVmOsLVPhA1SdUtIDNtPN4yZWDyRNj0B64/cupYeZNmxLutTgPClfH16M
+	 ju9nYk5LWXgSj3DbPJR5gAiEG8Ew3suJcgnEwUkvtO0ZXbadNPjwMuAjc5qGCMXA3wA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797350400;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=+y5BZ8s6HOA9WG3rbQi5NKToxK7p92wWdUBVrA7ja2A=;
-	b=sqDBYme9IO+ojX9oZmLTtyikogAD8nrtzETz2+BNNRsWvJb+kxAPVoZThFCZLAhQShNG
-	 mv+MXyiTQHZmAOAfT3ay/9KoU/OMpt5r7hDrriv0kOWetiPC5VifYD9XN4clDnaOwNsZ/
-	 5DC/8mg5vWPpo/T8L9kgJp+1lg3dwf5EcIwNOKvvuGSUONTvC5EW+WtSxbfDVhakGRDo3
-	 Ghe97UWfJaRrfsIfaRii/8dD8R8g50ncFC5yb7xxF+YNAgP1u7NyRqGHL+W02Vi9WyntD
-	 Yj+aLzca3roALnpgEt4EnOFjHcLJ7caKBsKimf71VWzYrJMjgTshtMheu4kJt46DKZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797350404;
+	h=DMARC-Filter:Received:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding:
+	 X-HM-Tid:X-HM-MType:X-HM-Spam-Status:DKIM-Signature;
+	bh=8gAvAXikEwFFyeICvcdLD3FMgRw/mcngjHPa2o/XsMI=;
+	b=kPrekiYLym7/5PB00wMoeS6t29mkVdZZI4fFOvq3NID/zH69sjGyV/B3+4pIWzBUxZsN
+	 ZpINGgQxZtTZUEIi9DNByohclrX0TNOoIdNUtTVXcHDWhQU/CSevrIjyz6Zwy924NVzfH
+	 /UWeOjCWbCNe/XHLOdixfT5lVCe6ft2H2GIdl1etpPB5fW2VZ8ibatuA0uRojR2leqNfO
+	 t/k+HovZF7A+fxXphHXf9v7HjMMDiOtgkGdNa6MRdCIAytnqK9l8AdftBDWBPW4kebpxL
+	 3I6IuMp7IIsQ77kPR6RqbdaOV73CUEnMMBeEdzSZYhcNDce0oLKipKMkWXookxiz5wQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rbox.co;
-	spf=pass smtp.mailfrom=rbox.co;
-	dkim=pass header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=lnVzIvab;
-	arc=none smtp.remote-ip=185.226.149.38
-Received: from mailtransmit05.runbox.com (mailtransmit05.runbox.com [185.226.149.38])
+	dmarc=pass header.from=mail2.sysu.edu.cn;
+	spf=pass smtp.mailfrom=mail2.sysu.edu.cn;
+	dkim=pass header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=RIZW5CoB;
+	arc=none smtp.remote-ip=101.71.155.101
+Received: from mail-m155101.qiye.163.com (mail-m155101.qiye.163.com [101.71.155.101])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3622B606A31F;
-	Tue, 15 Dec 2026 16:00:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3622B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rbox.co
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rbox.co
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 92174606A31D;
+	Tue, 15 Dec 2026 16:00:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 92174606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail2.sysu.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail2.sysu.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rbox.co header.i=@rbox.co header.a=rsa-sha256 header.s=selector1 header.b=lnVzIvab
-Received: from mailtransmit03.runbox ([10.9.9.163] helo=aibo.runbox.com)
-	by mailtransmit05.runbox.com with esmtps  (TLS1.2) tls TLS_ECDHE_RSA_WITH_AES_128_GCM_SHA256
-	(Exim 4.93)
-	(envelope-from <mhal@rbox.co>)
-	id 1xdUwY-003JLu-DQ; Tue, 15 Dec 2026 16:59:58 +0100
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=rbox.co;
-	s=selector1; h=Content-Transfer-Encoding:Content-Type:In-Reply-To:From:
-	References:Cc:To:Subject:MIME-Version:Date:Message-ID;
-	bh=+y5BZ8s6HOA9WG3rbQi5NKToxK7p92wWdUBVrA7ja2A=; b=lnVzIvabOk6NVdvnT7BFglr4ea
-	VQobK2Af2WkMqWG1V5IvfTN/SYySX4aA+0vPhoYGC+G5sE6W265YaiiWIoC+6kmGm8Gq5R7i6QMfE
-	nQ+rukLfpDvwIi140jWnfC1Fr2EQZkh67/Ta0v7g2126pnr+EzkSGUA07c2L+Ic2NZuZm2HCPL3d2
-	T3wS01yfe+V/4eq2ID5gzxFRxt2ldjQW00RyTAkdnqIqYKyNQNX2FUtuHndF9PkKZuu2wM57NMmwh
-	BUfbUgIPiBgsW7kvYfn6+3Isr5qktHR5UwYVBdi8AU/WWvIBFcbECz3kOp7Lgr9aN1uG2PwI5H/b7
-	kUMunG/Q==;
-Received: from [10.9.9.73] (helo=submission02.runbox)
-	by mailtransmit03.runbox with esmtp (Exim 4.86_2)
-	(envelope-from <mhal@rbox.co>)
-	id 1xdUwN-0007ua-Uz; Tue, 15 Dec 2026 16:59:48 +0100
-Received: by submission02.runbox with esmtpsa  [Authenticated ID (604044)]  (TLS1.2:ECDHE_SECP256R1__RSA_PSS_RSAE_SHA256__AES_256_GCM:256)
-	(Exim 4.95)
-	id 1xdUwH-005fnm-My;
-	Tue, 15 Dec 2026 16:59:41 +0100
-Message-ID: <93654266-4d33-4189-a96d-2445c7a061b2@rbox.co>
-Date: Tue, 15 Dec 2026 16:59:40 +0100
+	dkim=pass (1024-bit key) header.d=mail2.sysu.edu.cn header.i=@mail2.sysu.edu.cn header.a=rsa-sha256 header.s=default header.b=RIZW5CoB
+Received: from localhost.localdomain (unknown [58.250.109.66])
+	by smtp.qiye.163.com (Hmail) with ESMTP id 71076e879;
+	Tue, 15 Dec 2026 23:59:52 +0800 (GMT+08:00)
+From: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+To: Jeff Johnson <jjohnson@kernel.org>
+Cc: ath12k@lists.infradead.org,
+	linux-wireless@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Juntao Hu <hujt25@mail2.sysu.edu.cn>
+Subject: [PATCH 2/4] wifi: ath12k: check parse->ev before dereferencing in fw stats parser
+Date: Tue, 15 Dec 2026 23:59:48 +0800
+Message-ID: <20261215155950.95803-3-hujt25@mail2.sysu.edu.cn>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261215155950.95803-1-hujt25@mail2.sysu.edu.cn>
+References: <20261215155950.95803-1-hujt25@mail2.sysu.edu.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,48 +57,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH net] vhost/vsock: do not use SS_UNCONNECTED for sk_state
- in reset_orphans
-To: Bobby Eshleman <bobbyeshleman@meta.com>,
- Stefan Hajnoczi <stefanha@redhat.com>,
- Stefano Garzarella <sgarzare@redhat.com>, "Michael S. Tsirkin"
- <mst@redhat.com>, Jason Wang <jasowangio@gmail.com>,
- =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
- "David S. Miller" <davem@davemloft.net>
-Cc: kvm@vger.kernel.org, virtualization@lists.linux.dev,
- netdev@vger.kernel.org, linux-kernel@vger.kernel.org,
- Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
- Paolo Abeni <pabeni@redhat.com>
-References: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
-Content-Language: pl-PL, en-GB
-From: Michal Luczaj <mhal@rbox.co>
-In-Reply-To: <20261214-vhost-reset-orphans-state-v1-1-97ceb06b193b@meta.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-HM-Tid: 0aa27a6e82a203a1kunm27c7045d1f28ea
+X-HM-MType: 10
+X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
+	tZV1koWUFITzdXWRgWCB1ZQUpXWS1ZQUlXWQ8JGhUIEh9ZQVkZHkoaVh4fGElNTx0fSkNKS1YeHw
+	5VEwETFhoSFyQUDg9ZV1kYEgtZQVlOQ1VJTktVSktCVU1NWVdZFhoPEhUdFFlBWU9LSFVKS0lCQ0
+	NMVUpLS1VLWQY+
+DKIM-Signature: a=rsa-sha256;
+	b=RIZW5CoBYG0G0WRRD0YuC3gpZGJ+8GKQgb/+mgUg2z8b/2FEBTA00q3nJnEQ/8M/Fw5W+s/DRiwak8uMeUDdGDCPZ/k8rJF8ub/T2rfulwC05nDHV8yiLuk9LdKHHz7RIC3BxyUk84RirTFpy1V/Ro4UbbSv8LO3DTmm+mS/vQA=; s=default; c=relaxed/relaxed; d=mail2.sysu.edu.cn; v=1;
+	bh=8gAvAXikEwFFyeICvcdLD3FMgRw/mcngjHPa2o/XsMI=;
+	h=date:mime-version:subject:message-id:from;
 
-On 12/15/26 03:47, Bobby Eshleman wrote:
-> Commit 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
-> intended to change SS_UNCONNECTED to TCP_CLOSE, but missed
-> vhost_vsock_reset_orphans(), which still sets sk_state to
-> SS_UNCONNECTED. That value is 1, i.e. TCP_ESTABLISHED.
-> 
-> Set sk_state to TCP_CLOSE. Like other cases of the peer going away
-> (e.g., RST), recv() now returns EOF instead of -ECONNRESET.
+In ath12k_wmi_tlv_fw_stats_parse(), the WMI_TAG_PER_CHAIN_RSSI_STATS
+case dereferences parse->ev->stats_id without checking whether
+WMI_TAG_STATS_EVENT has previously populated parse->ev.
 
-Right :)
-https://lore.kernel.org/netdev/20261112-transport-reset-state-fix-v1-1-5698375f52a9@rbox.co/
+If a malformed or out-of-order firmware WMI TLV stream delivers
+WMI_TAG_PER_CHAIN_RSSI_STATS before WMI_TAG_STATS_EVENT, parse->ev is
+NULL and triggers a kernel NULL pointer dereference.
 
-Note Stefano's R-b. I don't know, but maybe you can carry it here.
+Return -EPROTO when parse->ev is NULL.
 
-> Fixes: 3b4477d2dcf2 ("VSOCK: use TCP state constants for sk_state")
-> ---
-> Signed-off-by: Bobby Eshleman <bobbyeshleman@meta.com>
-> ---
-Something went wrong with ---?
+Fixes: 6af5bc381b36 ("wifi: ath12k: report station mode per-chain signal strength")
+Cc: stable@vger.kernel.org
+Signed-off-by: Juntao Hu <hujt25@mail2.sysu.edu.cn>
+---
+ drivers/net/wireless/ath/ath12k/wmi.c | 2 ++
+ 1 file changed, 2 insertions(+)
 
-But anyway
-Reviewed-by: Michal Luczaj <mhal@rbox.co>
-
-Thanks
+diff --git a/drivers/net/wireless/ath/ath12k/wmi.c b/drivers/net/wireless/ath/ath12k/wmi.c
+index 7d41c09ee..80f8c8d71 100644
+--- a/drivers/net/wireless/ath/ath12k/wmi.c
++++ b/drivers/net/wireless/ath/ath12k/wmi.c
+@@ -8603,6 +8603,8 @@ static int ath12k_wmi_tlv_fw_stats_parse(struct ath12k_base *ab,
+ 		ret = ath12k_wmi_tlv_fw_stats_data_parse(ab, parse, ptr, len);
+ 		break;
+ 	case WMI_TAG_PER_CHAIN_RSSI_STATS:
++		if (!parse->ev)
++			return -EPROTO;
+ 		parse->rssi = ptr;
+ 		if (le32_to_cpu(parse->ev->stats_id) & WMI_REQUEST_RSSI_PER_CHAIN_STAT)
+ 			parse->rssi_num = le32_to_cpu(parse->rssi->num_per_chain_rssi);
+-- 
+2.34.1
 
