@@ -1,109 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797347187;
-	b=tLxMdxZVDw0SicmZpUj979ADBdAvzPhm5QlHs9x9pKzyhNpssd60L2lun5cwpSuWzZbl
-	 LsxdtbMVkOjWxtejegPzdVr6LGMMoZoJYYpw21It6ne21fp+N78xb4Y83vXKlDHpd4k3b
-	 5niJiNTuvKc+zFW7S48hjRD20qAoKCNjm4Um12ckut4+GeXQi2c3nJqQQ0kEpjZTIQavg
-	 Y3+fYHxl0lA91iZKV58FESlPx/rUnOpRMGhNjV/JWiYAWmsvfgtmHJlF2dwFNicSzs21K
-	 jntm5wkNA/UoRGhbMtHau7SfrIIhnuQz+S5xUVX2fL6knu1hCVQotxxQSZ3ZIj8FBSg==
+	t=1797347192;
+	b=AuiobyJttcn5dMkBBvXTAfhE0Xu3oCiKsuRl1j9EOWvtjNtmPRGQWi0uTKfv2KJLDlCb
+	 y1swj/faiHRivi01xYjDO0HbA+fN71wwydTVmpKb45gTOGLtzVb2489uFKiHjtuMrrX7b
+	 OeM6RH5775F6/uyzIrchTzN9vQBaDIxgcDTO9N96AuxMbSMKKv5404J8BW9Rav/kWD9G1
+	 GFEGOfmTQokUp+C2h/4n3Ye6rdBIzSHg6FWjDJX0TWgIc/KFn/T/6kpuJ1r8SP6ExKfTu
+	 q5ugTD2j0bqIkHYWH/G50PFxeRBPTXCX4asoYhi+UDdEnVzk+3+pWSMM1uqRqupFu0A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797347187;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spamd-Result:X-Spam-Score:X-Spam-Flag:X-Spam-Level;
-	bh=5rkump45D9n+/AxP1tL44UumdXwDbTPKs3uONXP8Nuc=;
-	b=SWgxnlUS/OsYqxNj6lAAf/UD/9tKNo9e7s64R5o0iBStm9VfesAY3PYvItlAqxOZa/Fy
-	 Ogt25GS6cUrqpTec+N1ExZE5mgXBUVrDPQjrBcD3/9OJ2HolHk9baVHCEpcCRZ2z3VM5K
-	 NhQBPF6HN/gS+b1UU1XbyFlELzIRFZMgEtFT5G7HS1p/5sHGGZ5n1ImDXSn0LGXAiTghD
-	 Bf8lsFmh8SdeLxnDKRtBY+KCjMa1kNKJOjAs8dfCCmn1Tfu7JLkoKQAJdA9UdApOauhMl
-	 4XO0INN0PmyX2+gLBjl7l3N+hsUXXI48FJ8pipi6C3uAMX/bA2jSIUSQ5+S0FK4Yw1A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797347192;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=WNf9YCrGyOJQyJDohHtc2cFkidBqTlqD3oMLnd8pdqs=;
+	b=5UQkvdMkGcdSV8im2qDQXxJiGQrmHdZyCMIJd9S4yBatIqFrD5v4gPtnKSqCFLFPhKqP
+	 os30bY6vCQJvZTP8eBPLKoQjWpUEs9PbImzsCkPtgQbxQMUIsvBICXsAd9ZQpvmUvUPBO
+	 /YjDUVqpyrp7+Agytn3VZE1PhZC7jkd68BijSPhln8+trtHX3/RgvoCtxpUcbvuhOGzoJ
+	 JG1nxtXBMMeGaMHbGcsQL57rBA0EfnpU2a9Amm5EQ7JfV6smb1DfLv/LGMPFzVPrRriMU
+	 pyqFQcx8ANrTlfVqig2xbM9NO9OgUb4SzOiPUxLLKKAJTrAEEV1IhP+zSVmhr/SvGJQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=XtpoieQO;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qN72qAzn;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=fn7aZofs;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=scVIbfTt;
-	arc=none smtp.remote-ip=195.135.223.131
-Received: from smtp-out2.suse.de (smtp-out2.suse.de [195.135.223.131])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="oGE/ZVk+";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Q3w6ulki;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBC5F606A339;
-	Tue, 15 Dec 2026 15:06:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBC5F606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 55ECA606A681
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:06:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 55ECA606A681
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=XtpoieQO;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=qN72qAzn;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=fn7aZofs;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=scVIbfTt
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out2.suse.de (Postfix) with ESMTPS id C584A1FBED;
-	Tue, 15 Dec 2026 15:06:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797347185; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5rkump45D9n+/AxP1tL44UumdXwDbTPKs3uONXP8Nuc=;
-	b=XtpoieQOUQibS4alhqdfqSh3KXb4BdepjbeMhmOm4OzN9YP0zFn7WTF9Lnb1HhPinonXt3
-	eWGSSSj6fiCnQmJaqhck4oy7IXN/lEK9flR0myNihvMVBaTxuAT4+yBxcKvBNoRWvSFwH1
-	ilpA4yyJrHCOh+SxNI9m9Oo2MZmkiTk=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797347185;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5rkump45D9n+/AxP1tL44UumdXwDbTPKs3uONXP8Nuc=;
-	b=qN72qAznqgNLIQUuLdI/pau7R6mKPHcqN2Q4NgL5TLg27zGcOLpb6TOyWVdGS3KbJfd/RN
-	JLo8nG+8BJzlAIBA==
-Authentication-Results: smtp-out2.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797347183; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5rkump45D9n+/AxP1tL44UumdXwDbTPKs3uONXP8Nuc=;
-	b=fn7aZofs57g8JfvqAkZTAWY/ZRmBm9hLxSOemVkGKkMvnVO961HFGYIiGBmbXXqybe0uwe
-	xukP3PKzaq74EP7CyXaV9TzHMFEporIjPm2ntItwJJoExr8SzCO7Nknya+mQeZZrzuxPyk
-	NSDUt58F5rVZFkDrHKf8juY5zZailXk=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797347183;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=5rkump45D9n+/AxP1tL44UumdXwDbTPKs3uONXP8Nuc=;
-	b=scVIbfTtFGqX83BRE6lHeySOUpvEQzpM1tLExpz2B4Y5JyFivXz9sfO7/ukoT58uwaOVMO
-	f4oNN7P23VWBUWBA==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id AE3001344F;
-	Tue, 15 Dec 2026 15:06:23 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id J4NqKW9XIWt0BQAAD6G6ig
-	(envelope-from <jack@suse.cz>); Tue, 15 Dec 2026 15:06:23 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id 5038111EA39; Tue, 15 Dec 2026 16:06:19 +0100 (CET)
-Date: Tue, 15 Dec 2026 16:06:19 +0100
-From: Jan Kara <jack@suse.cz>
-To: Piyus Kedia <piyus@iiitd.ac.in>
-Cc: Theodore Ts'o <tytso@mit.edu>, linux-ext4@vger.kernel.org, 
-	Andreas Dilger <adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, Jan Kara <jack@suse.cz>, 
-	Ojaswin Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)" <ritesh.list@gmail.com>, 
-	Zhang Yi <yi.zhang@huawei.com>, linux-kernel@vger.kernel.org, 
-	Kapil Vaswani <kapil@presceralabs.ai>
-Subject: Re: [PATCH v2] ext4: check a cached xattr block before comparing it
- for sharing
-Message-ID: <5fxrpffvnz7rvl5xgtklhlyp35nmcg5ay4ociovwaeodqzl3eh@7sfquwmubdug>
-References: <20261207112652.2350490-1-piyus@iiitd.ac.in>
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oGE/ZVk+;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Q3w6ulki
+Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFD24MI2573061
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:06:30 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	WNf9YCrGyOJQyJDohHtc2cFkidBqTlqD3oMLnd8pdqs=; b=oGE/ZVk+l3I1+vxF
+	rkcGPKN/w5x4QMIaBNereUr5NxXpJoIJSKwzvRiuLGJO0zQq9ScfXnox/s6QC0Ym
+	bgBA/kP0RKICldV7ZV4zj0wpSpLrTEqWx+T/E/91EORBEYMg050XGTnYfzaNuxPZ
+	BmTKBDyOQC9hqwZv411KubBvMJgmWShSK9YD/XbCKYYtxPJn4a8U+ZuGW2GUytyi
+	2UAglQyGCVoXlhOHaYexSlfzHgIFUeUNw5YcSXUwBuU6CMJo/ON1gT3cap1uo+wj
+	4VD7SOR0IpqJ1eSbHpXgL489VJpeO9mZj5M+xxMBAXGqFwXdP/j4eX+YqGkEI5Pu
+	myozrg==
+Received: from mail-vk1-f199.google.com (mail-vk1-f199.google.com [209.85.221.199])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjxy42j25-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:06:18 +0000 (GMT)
+Received: by mail-vk1-f199.google.com with SMTP id 71dfb90a1353d-5f033ea9894so289451e0c.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:06:18 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797347177; x=1797951977; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=WNf9YCrGyOJQyJDohHtc2cFkidBqTlqD3oMLnd8pdqs=;
+        b=Q3w6ulki0UobbW680s2GwtjuRJUdqGkN+OGJl15GyFEbGgXq1W68eZh3PVNPeQsW1t
+         pFiFjwDRlanar/83Hnu4E3JMUr3jwS4yg746UX2PcQAsFtJnfXjcMQk0sx3g9+lgkd4M
+         CiEwQk7QyoARtGAT5XvAntiRs5H4vj13lwy8ftXBYzsHpeYEJ/3CDTT25kkc0hWdCDS1
+         mDhEdl1VjRXGAMXysAHgcG4WMxLxU+8U34zJDQioCULEQzhkBBDYmNv8W5cHjsJCTnaQ
+         VKA3//lZ2ZGzDvH9RzLRbzuXDP0+Xje8MTQwhdaA++BmBkFvA7iBHOv/W2hS8CcNVF21
+         hiSQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797347177; x=1797951977;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=WNf9YCrGyOJQyJDohHtc2cFkidBqTlqD3oMLnd8pdqs=;
+        b=IGiloNzU9pRq5Nnt/UPJ8eUV7tPK2NlMV5WtFV8aee2smSvL+io8GXsQJgRRjDYOhM
+         t5mga/P23KEbWrcdSNyTJkYhsyDar/TBghbH0yf10AZr93DPAgwwfuenFS3ORFqtFhtH
+         EbWOhOYfk7p7GUvdVegWfvWaPmiE/nVlV8IVsjvJqXflWll2Gooj2SfQ0sXNmcbQjojl
+         13OTYfG/TmVvyARcOWILOHd1ofYoUdKIXJlZuOyq8Bm5GHerTvQeevFFOEXRFUJMWqYA
+         M07ilanDlmwQVWYZ8CpImYySPGWK/ottPpaau41pe57wZg/JYJMncVxlqs01vAU0o4Pm
+         epFA==
+X-Forwarded-Encrypted: i=1; AL+hErEmjQcbhEk12qpUPzfl1pEGMlv1wqBVre4d5DdW46YDqfftL++Ehyl+Mn7u7pQZyIII7P8nXQOftnhGFsk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGx7EQAkgpj4QGxvzOMhmNk+EwN2wM8xp/86uazgCGcyrrW2kDS
+	M5hRykywf9Bl2FmH4kdvVk5KMs06gmeCv4dVwjDuLQ7DZce3P9BEyZSYq3JQiEjooenW+AOvCe5
+	yFeIXEyIiWSc6FVMBIcYwabSTvBTwdPav0gLBuMWfZ0nR4chgtVeifo86/04At7qu8RI=
+X-Gm-Gg: AZFdTZcSVm9gCQt+Cmxe3f8WVM2vjVg9+AsAmX/idN5FFckRPFiO/hHvArKTzexPlh2
+	qVHz5v8Jd6iKbGa6UOd80ylq80eKd53MALPgz3SFTINGvM3vlN94B3n/ap8iVNfTXFunCxvzZ3M
+	qArCyWkrin/DHgsc8xPkqLLtX1E36xu2Zsho+SGsej+O5ulwz35HLcq6ehKFpoIhve1eZsSe8wp
+	2cwbr1Js9xHZ9q/W6uw4cgxoRwk1enoownjGVFdmqUgGDeKmFyfosUktO8V/qYTIVWyYV9KqC9/
+	M4T4K5J1Lx3jpttCO6QGgYOgGFMM03LDdCyoAqwGFKQcz1l/qP3MI2GK6kiCfFp8VUdczAyZVqZ
+	lNOS28hKkn5g6D1J3bLZYFQubF4ES2Z2X+GJ2wGMdpLqjiNd+HiEj81Lo0BJyFif7+h2a2TAWK1
+	hfMfHS5BS0uhXs/Q==
+X-Received: by 2002:a05:6122:e265:b0:5f0:52d8:1b69 with SMTP id 71dfb90a1353d-5f18023cb83mr4387867e0c.23.1797347177123;
+        Tue, 15 Dec 2026 07:06:17 -0800 (PST)
+X-Received: by 2002:a05:6122:e265:b0:5f0:52d8:1b69 with SMTP id 71dfb90a1353d-5f18023cb83mr4387811e0c.23.1797347176584;
+        Tue, 15 Dec 2026 07:06:16 -0800 (PST)
+Received: from [192.168.25.64] ([94.155.124.210])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c565783ed40sm69751766b.38.2026.12.15.07.06.15
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Tue, 15 Dec 2026 07:06:15 -0800 (PST)
+Message-ID: <65f8272f-2333-498e-99cb-515bf6e19f36@oss.qualcomm.com>
+Date: Tue, 15 Dec 2026 17:06:11 +0200
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -113,135 +116,160 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261207112652.2350490-1-piyus@iiitd.ac.in>
-X-Spamd-Result: default: False [-11.30 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	SUSPICIOUS_RECIPS(1.50)[];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	ARC_NA(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	TAGGED_RCPT(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCPT_COUNT_SEVEN(0.00)[11];
-	FREEMAIL_ENVRCPT(0.00)[gmail.com];
-	TO_DN_SOME(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	FREEMAIL_CC(0.00)[mit.edu,vger.kernel.org,dilger.ca,linux.alibaba.com,suse.cz,linux.ibm.com,gmail.com,huawei.com,presceralabs.ai];
-	RCVD_COUNT_THREE(0.00)[3];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[suse.cz:email,iiitd.ac.in:email,imap1.dmz-prg2.suse.org:helo,presceralabs.ai:email,suse.com:email]
-X-Spam-Score: -11.30
-X-Spam-Flag: NO
-X-Spam-Level: 
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 2/2] media: camss: video: factor pipeline stream on/off
+ into a helper
+To: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+Cc: Vijay Kumar Tumati <vijay.tumati@oss.qualcomm.com>,
+        Bryan O'Donoghue <bryan.odonoghue@linaro.org>,
+        linux-media@vger.kernel.org,
+        Loic Poulain <loic.poulain@oss.qualcomm.com>,
+        Vladimir Zapolskiy <vladimir.zapolskiy@linaro.org>,
+        linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+References: <20261029123107.28705-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261031041154.308030-1-xiaqinghuan@mail.ustc.edu.cn>
+ <20261031041154.308030-3-xiaqinghuan@mail.ustc.edu.cn>
+ <2390bf61-4e0a-4316-b147-18beac2b87b3@oss.qualcomm.com>
+ <179730876205.3750818.10757791282486815026@mail.ustc.edu.cn>
+ <16b8daf4-577d-48bc-97fc-80d46a31422a@oss.qualcomm.com>
+ <179732818987.2283109.9290228283533765433@mail.ustc.edu.cn>
+ <6162175d-97c9-4655-b404-0467daae7fdf@oss.qualcomm.com>
+ <2a2dec11.a038a.1a27a08dc00.Coremail.xiaqinghuan@mail.ustc.edu.cn>
+Content-Language: en-US
+From: "Gjorgji Rosikopulos (Consultant)"
+ <gjorgji.rosikopulos@oss.qualcomm.com>
+In-Reply-To: <2a2dec11.a038a.1a27a08dc00.Coremail.xiaqinghuan@mail.ustc.edu.cn>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Authority-Analysis: v=2.4 cv=c4Y+0h9l c=1 sm=1 tr=0 ts=6b21576a cx=c_pps
+ a=+D9SDfe9YZWTjADjLiQY5g==:117 a=eGCDHFSXubCXFTSSGhjuOA==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=KKAkSRfTAAAA:8 a=g6Q1Gx0VXJbf2Vx-ptEA:9
+ a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10 a=vmgOmaN-Xu0dpDh8OwbV:22
+ a=cvBusfyB2V15izCimMoJ:22
+X-Proofpoint-ORIG-GUID: 8FjIR0lPwhBt0q9x3JfB1Fq50JjmPl2B
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA2MCBTYWx0ZWRfX9oMq/Q878SjX
+ cIcpI1/T44cKBfjlFd0wbqrKyPN6S68AkXdRlGhZBHlQdKxjOJiI2YxeVkEShicfgqvrtsKTqaG
+ 9c/swnmGWjsqCQn7fafZLsKBHI9SbPy14SUTj6+7JnXCFmH4dC4ITKMfXoF83ZD/ZawETk8BBGC
+ TXn/iIoA9CLOCxXrKtS1dLbHtbHvrhDThnentzY6JrNoCF2KcgfK6UpTYPmk+qK+i3AyPFPRtsV
+ dKS1amJDq1GrjRKCekC5VGe19ISmkco4OByG39lD14mtAL8/oATr9+e1B3ahdl5qgr7G07jg/ZA
+ ydzdULpz9RKWF2jyV2Y6QLIpVGrB6eO+oea4MTvNjRWzcC4PGEM6njahX3bbdhgQoEDINg0TO6W
+ oIw2mk4LPwNlqK+BlKgGvX5+GdXG+5+xQUI9Q/Gxwk3wqrWxM7HcAftw1MQh+C77R8mBR8PqNsN
+ Y4XH6nFeoCsBqtbdFaQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA2MCBTYWx0ZWRfX75u7mfjefdhO
+ Cmgmcc84Fzuj9MG4mD9HKX8QZHIn9R7+4yJwu01n1IsKUjEiMCx5dOod4AOc2SnezN6LbQ7UFwR
+ b4yNXNOheR2Vy9JaedAytqqnf4yABBY=
+X-Proofpoint-GUID: 8FjIR0lPwhBt0q9x3JfB1Fq50JjmPl2B
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-15_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 spamscore=0 bulkscore=0 phishscore=0 priorityscore=1501
+ adultscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0 malwarescore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150060
 
-On Mon 07-12-26 16:56:52, Piyus Kedia wrote:
-> ext4_xattr_block_cache_find() reads each block the mbcache offers with
-> ext4_sb_bread() and hands it to ext4_xattr_cmp(), which memcmp()s the
-> values at the candidate's own e_value_offs.  The mbcache entry outlives
-> the buffer: once the clean buffer has been reclaimed, the block is read
-> from disk again and nothing checks that copy.  If the block has changed
-> on disk meanwhile - on a crafted image where a file's extent points at
-> it, by a write to that file - e_value_offs can be anything up to 65535:
+
+
+On 12/15/2026 4:08 PM, Qianhui Xu wrote:
 > 
->   BUG: KASAN: use-after-free in memcmp (lib/string.c:665)
->   Read of size 8 at addr ffff888027cfa3c0 by task poc/9468
->    memcmp (lib/string.c:665)
->    ext4_xattr_cmp (fs/ext4/xattr.c:3153) [inline]
->    ext4_xattr_block_cache_find (fs/ext4/xattr.c:3199) [inline]
->    ext4_xattr_block_set (fs/ext4/xattr.c:2074)
->    ext4_xattr_set_handle (fs/ext4/xattr.c:2518)
+>> The v4l2_subdev_enable_streams_api is used only to enable userspace to be able
+>> to set the stream routing.
+>> The driver itself can operate with new stream api without this flag set.
 > 
-> Check the candidate with ext4_xattr_check_block() first.  If that
-> fails, fail the setxattr() as the read error above does, and clear
-> MBE_REUSABLE_B so that later lookups skip the block.  Mark the blocks
-> that ext4_xattr_block_set() writes itself as verified, as
-> ext4_ext_grow_indepth() does, so that a block still in memory only gets
-> the header test.
+> My question was wrong: the flag only gates the userspace routing ioctls
+> (S_ROUTING/G_ROUTING and the STREAMS cap in QUERYCAP); v4l2_subdev_enable_streams()
+> itself does not check it. I have corrected my notes.
 > 
-> This was found with syzkaller driven by an AI agent; the fix and this
-> changelog were drafted with Claude Code and reviewed and tested by us.
+> I checked the current series on a pristine v7.4-rc6 tree:
+> - v4l2_subdev_enable_streams_api is still a static bool initialized to false,
+>   with no module_param (v4l2-subdev.c:59/717/1073/1097/1190). So turning the
+>   streams path on in camss still leaves userspace routing gated. Does v3 carry
+>   a v4l2 core change to enable or remove that flag?
+> - Applying RESEND v2 on v7.4-rc6: 01/12 applies; 02/12 fails because
+>   csid_get_sof_seq(), csid_frame_sync_ops and frame_sync_en are not in
+>   v7.4-rc6; 05/12 conflicts in camss-csid-gen2.c, camss-csid-gen3.c,
+>   camss-csid-680.c, camss-csid.c and camss-csid.h (the
+>   __csid_configure_rdi_irq context in your base is not in v7.4-rc6). What is
+>   v3's base and dependency status; is it rebased on current mainline?
 > 
-> Fixes: ac27a0ec112a ("[PATCH] ext4: initial copy of files from ext3")
-> Cc: stable@vger.kernel.org
-> Signed-off-by: Kapil Vaswani <kapil@presceralabs.ai>
-> Signed-off-by: Piyus Kedia <piyus@iiitd.ac.in>
+> Two code questions (I am leaving legacy out since you plan to remove it):
+> - TPG: tpg_init_state() sets both sink_pad and source_pad to MSM_TPG_PAD_SRC
+>   (pad 0), which is registered with MEDIA_PAD_FL_SOURCE only (camss-tpg.c:490,
+>   493). v4l2_subdev_routing_validate() requires the sink pad to have
+>   MEDIA_PAD_FL_SINK (v4l2-subdev.c:2189-2190), and the S_ROUTING ioctl does the
+>   same check (1122-1134). The default init_state path bypasses validation, so
+>   it currently works, but if the routing table is ever validated or set from
+>   userspace the route would be rejected with -EINVAL. Does v3 keep this route
+>   shape, or model TPG with a sink pad / different stream state?
+> - VFE: VFE lines implement enable/disable_streams but do not set
+>   V4L2_SUBDEV_FL_STREAMS and keep vfe_v4l2_internal_ops with .open only, no
+>   init_state (camss-vfe.c:1989-1991; 07/12 adds init_state for TPG, 04/12 and
+>   06/12 add it for CSIPHY/CSID). In v7.4-rc6 the core treats a non-FL_STREAMS
+>   subdev as implicit stream 0 (v4l2-subdev.c:2311-2319, 2346-2351), so
+>   enable_streams works. Is relying on that implicit stream 0 path intended,
+>   and does v3 keep VFE as a non-FL_STREAMS subdev?
 
-Looks good! Feel free to add:
+Thanks for the AI assistance and analysis lets move the discussion in stream api v3.
+I will update commit message for sub-devices which are not supporting stream routing so
+the things will be more explanatory. 
 
-Reviewed-by: Jan Kara <jack@suse.cz>
+BTW please take some time to understand the code. For the time i get replies
+i understand that you just copy what AI is answering, we also have agents and we can
+get those analysis by our self, anyway more info is always better...
 
-								Honza
+~Gjorgji
+ 
 
+> 
+> On my side v3 is just the csid_set_power() leak fix; 0002 still held.
 > ---
-> v2: on a failed check, clear MBE_REUSABLE_B; mark the blocks ext4 writes
-> itself verified, so sharing one costs no extra checksum (Sashiko review).
-> v1: https://lore.kernel.org/r/20261206183029.1771074-1-piyus@iiitd.ac.in/
+> Prepared with AI assistance (pi coding agent); reviewed and edited by me.
 > 
-> Tested on d70570cf8003 (xattr.c as in master and ext4/dev): KASAN in
-> memcmp() in 6 of 7 boots before; none in 2 boots with v2, where the first
-> setxattr() fails with EUCLEAN and the next 29 get blocks of their own (with
-> v1 all 30 failed).  Reproducer available on request.
 > 
->  fs/ext4/xattr.c | 19 ++++++++++++++++++-
->  1 file changed, 18 insertions(+), 1 deletion(-)
-> 
-> diff --git a/fs/ext4/xattr.c b/fs/ext4/xattr.c
-> index 277731c424a0..5de5fd687c4f 100644
-> --- a/fs/ext4/xattr.c
-> +++ b/fs/ext4/xattr.c
-> @@ -2218,6 +2218,7 @@ ext4_xattr_block_set(handle_t *handle, struct inode *inode,
->  			memcpy(new_bh->b_data, s->base, new_bh->b_size);
->  			ext4_xattr_block_csum_set(inode, new_bh);
->  			set_buffer_uptodate(new_bh);
-> +			set_buffer_verified(new_bh);
->  			unlock_buffer(new_bh);
->  			ext4_xattr_block_cache_insert(ea_block_cache, new_bh);
->  			error = ext4_handle_dirty_metadata(handle, inode,
-> @@ -3188,6 +3189,7 @@ ext4_xattr_block_cache_find(struct inode *inode,
->  	ce = mb_cache_entry_find_first(ea_block_cache, hash);
->  	while (ce) {
->  		struct buffer_head *bh;
-> +		int error;
->  
->  		bh = ext4_sb_bread(inode->i_sb, ce->e_value, REQ_PRIO);
->  		if (IS_ERR(bh)) {
-> @@ -3196,7 +3198,22 @@ ext4_xattr_block_cache_find(struct inode *inode,
->  						 (unsigned long)ce->e_value);
->  			mb_cache_entry_put(ea_block_cache, ce);
->  			return bh;
-> -		} else if (ext4_xattr_cmp(header, BHDR(bh)) == 0) {
-> +		}
-> +		/*
-> +		 * The mbcache entry outlives the buffer: if the buffer was
-> +		 * dropped since the block was checked, this is a fresh read
-> +		 * that nothing has checked, and ext4_xattr_cmp() trusts the
-> +		 * value offsets.
-> +		 */
-> +		error = ext4_xattr_check_block(inode, bh);
-> +		if (error) {
-> +			/* Do not offer this block for sharing again. */
-> +			clear_bit(MBE_REUSABLE_B, &ce->e_flags);
-> +			brelse(bh);
-> +			mb_cache_entry_put(ea_block_cache, ce);
-> +			return ERR_PTR(error);
-> +		}
-> +		if (ext4_xattr_cmp(header, BHDR(bh)) == 0) {
->  			*pce = ce;
->  			return bh;
->  		}
-> -- 
-> 2.34.1
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+>> -----原始郵件-----
+>> 發件人: "Gjorgji Rosikopulos (Consultant)" <gjorgji.rosikopulos@oss.qualcomm.com>
+>> 發送時間:2026-12-15 19:30:19 (星期二)
+>> 收件人: "Qianhui Xu" <xiaqinghuan@mail.ustc.edu.cn>, "Vijay Kumar Tumati" <vijay.tumati@oss.qualcomm.com>, "Bryan O'Donoghue" <bryan.odonoghue@linaro.org>, linux-media@vger.kernel.org
+>> 抄送: "Loic Poulain" <loic.poulain@oss.qualcomm.com>, "Vladimir Zapolskiy" <vladimir.zapolskiy@linaro.org>, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+>> 主題: Re: [PATCH v2 2/2] media: camss: video: factor pipeline stream on/off into a helper
+>>
+>>
+>>
+>> On 12/15/2026 11:49 AM, Qianhui Xu wrote:
+>>>> Stream stream api support address this issue. And i think is proper way to
+>>>> move forward. I plan to remove legacy support and enable stream api in
+>>>> all the targets.
+>>>
+>>> The 06/12 CSID accounting covers both halves: with RDI0 running, RDI1
+>>> propagates nothing upstream; a stop reaches CSIPHY only when no source
+>>> pad still uses the sink stream.  08/12 and 04/12 undo on next-hop failure.
+>>>
+>>>> Please check my patchseries, the v3 will be posted soon:
+>>>> https://lore.kernel.org/all/20261125182326.2767771-1-gjorgji.rosikopulos@oss.qualcomm.com/
+>>>
+>>> That link is [PATCH RESEND v2 00/12] from 2026-11-25; no v3 on lore as of
+>>> today, and v2 only turns the streams path on for SM8250, SA8775P, SC7280.
+>>>
+>>>> Concurrent streaming and routing on one CSID with multiple VC was tested and verified.
+>>>
+>>> How did your test pass v4l2_subdev_enable_streams_api?  It is still a
+>>> static bool, false, in v7.4-rc6 (v4l2-subdev.c:59): S_ROUTING returns
+>>> -ENOIOCTLCMD (1073, 1097), QUERYCAP drops STREAMS (717).  Does v3 set it?
+>>
+>> I am really not comfortable discussing with LLMS. So please check your statements.
+>> The v4l2_subdev_enable_streams_api is used only to enable userspace to be able 
+>> to set the stream routing. 
+>> The driver itself can operate with new stream api without this flag set.
+>>
+>> ~Gjorgji
+>>
+>>>
+>>> Your 09/12 rewrites the same two camss-video.c functions, on the same
+>>> pre-image (0852eb6f1315), as my pending v3 2/2.  I will hold that patch;
+>>> my v3 becomes the csid_set_power() leak alone (parent_dev_ops->get() not
+>>> dropped when pm_runtime_resume_and_get() fails, v7.4-rc6 camss-csid.c:697).
+>>> ---
+>>> Prepared with AI assistance (pi coding agent); reviewed and edited by me.
+
