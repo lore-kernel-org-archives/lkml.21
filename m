@@ -1,70 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.139
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303184;
-	b=KOISO3pYb2sND9Laflt4lMcv6z/E2+Tp8Vq/AJbeLN1Ubec+SOZk8mY+rIFYm5cHi9GI
-	 KxT2sBVT1HWi/jllLWPh/lP6S9AbjedL94cKiv1zWNMHC8ILKE4/+/ggRLOXpoLbfssKl
-	 kwKHdPGwBpqQuTqb+ID5lan9JRqYjoHVj04tymU3sfiX5aKaKHn3Iaihnv7T6TZr/BaF1
-	 C5eRAn+PJ7NaGVT7x7VstgeQTz8E1li1qeNEpNhiZLM5ugke/r0mLohUjdDSr1G7V8LCw
-	 R6Yu2Kdo6SM0+m+4/NavdBvfTVPz0J+OJcqQpdKjNnbLL5Udr+pHx3BS6Bo1DjKo6jQ==
+	t=1797303208;
+	b=EVz4C8UJGSgthMWqPMqzvew3L7pR38aoYdYguN7ePhe5Ru+rCpkWoIWjJjCwFDGvPsF/
+	 yIzGSnbUqFhi7hUIUlzHYf/EhOrh0OzqxAkqbz7AxhToXn1topGj5nSwdIV2exzYoSLtV
+	 12Fb7cMI8pR/+OryYZqGUG4gmxzcnS74ShclxXrWWxxMNebFev0lb348laLJTON9DKACq
+	 DbwcZXmfG6X/mxw3GOGMh7XAAxs7iBbx4iZdokWxuCk9y/aE/dLvoS1l8XDxFxLwfX8ci
+	 UMTgKkmP/J3tndBwA2ckhMISaVy4nw75adQ3L+STGqrYJ92TZMNFPAW4dp5mCUeWhKw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303184;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cankup6tGnZuenM55AAXDdRK4oTOWw1dbCizjRpkEXc=;
-	b=vnPek/PoOfDNyepejbR2BtPnrtsrmItYufuJngK+LeBpkCjnmjk4qJPPsaaeoEgf/f3s
-	 bj25/qys+0Gf4GOoyQ3rfLYtxBMcr8rfJiCsZIXB2ZpKCNF6OU2itEc2rzcIQt4S9I24D
-	 yyVYwTFahaPkcgRM+q2kea3/FDQpLvB4F/fq8EurG9h2dqhpobjsJmwTNmtLLt7kk+xRj
-	 di+zsjSFcbBE/yEblpj0aBym8Ac5wmB/Po4Ft70sQBKTMU6g1jKqmM8XZzkAWdjqiXpgJ
-	 R0GteNRpIyhy+iiJwx2klgRr1GMNRdVl1+2wsNqQbL22Y6S0cn2lC3qRC2fNoRmOWbg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303208;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=lt5PDIfm2ahS09a1ayf/ZbBM3mtzKnS/pX0GuCWU+CM=;
+	b=hb/35mCI96kAnN2RT5ycEdhH94MPeyi83wc4+GgVXt86JOtBqM/H/jIuUktdpU+bQ42r
+	 /xFtIvuRpkhOriD3TH31niEF1gTwPlj3JbGZOfUemG3/twMgzpOgNtdLWpvp/84WSKPd7
+	 uo4+BbiRz8k2j34vyPhVrGYKitCPNIzCC2zXkZ3/vCnvKKjWWep1YYrNonN9L9Y1+CEs8
+	 WPYNM03DieZUmw/utr/+gZ0psBhEHTiGpE+WqnFIs8Kg1Md2O7pS2BVVedD0QuINVyPKy
+	 1accK5Bs+DZ61arfmnLwmAgpaNgXCu3TC1toPjwY3aKW39qhPjY0dlvDTt5V8yMmSZg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=J2wqgq93;
-	arc=none smtp.remote-ip=111.22.67.139
-Received: from cmccmta6.chinamobile.com (cmccmta6.chinamobile.com [111.22.67.139])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id D6083606A32D;
-	Tue, 15 Dec 2026 02:53:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6083606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+OpaCRY;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AB6F606A31D;
+	Tue, 15 Dec 2026 02:53:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=J2wqgq93
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=J2wqgq938mlVSc0TEfcHITG8H/W9deyKb0a7W9LC+bW77WcNjILnU5zl1O88p1hU2MaEeoBeTv7ui
-	 z+/KX8tbTiosw7Pt8RKXjuEdPScofsq30hy0Uk1zjjyrk78aV2xTQTeVh2R5li9Fk8ZtmsKaoRQ3wG
-	 Ef7MfaxCQ2TUUAQY=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app05-12005 (RichMail) with SMTP id 2ee56b20ab89d50-fe7fe;
-	Tue, 15 Dec 2026 10:52:59 +0800 (CST)
-X-RM-TRANSID:2ee56b20ab89d50-fe7fe
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from localhost.localdomain (unknown[10.55.1.72])
-	by rmsmtp-syy-appsvr02-12002 (RichMail) with SMTP id 2ee26b20ab88125-95c07;
-	Tue, 15 Dec 2026 10:52:59 +0800 (CST)
-X-RM-TRANSID:2ee26b20ab88125-95c07
-From: tongzhiwei <tongzhiwei@cmss.chinamobile.com>
-To: Jens Axboe <axboe@kernel.dk>,
-	Alasdair Kergon <agk@redhat.com>,
-	Mike Snitzer <snitzer@kernel.org>
-Cc: tongzhiwei@cmss.chinamobile.com,
-	Mikulas Patocka <mpatocka@redhat.com>,
-	Benjamin Marzinski <bmarzins@redhat.com>,
-	Christoph Hellwig <hch@infradead.org>,
-	dm-devel@lists.linux.dev,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH] block: warn about and reject a sub-sector discard granularity
-Date: Tue, 15 Dec 2026 10:52:19 +0800
-Message-ID: <20261215025224.1021-1-tongzhiwei@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.45.0.windows.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k+OpaCRY
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3D95E1F00936;
+	Tue, 15 Dec 2026 02:53:27 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797303208;
+	bh=lt5PDIfm2ahS09a1ayf/ZbBM3mtzKnS/pX0GuCWU+CM=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=k+OpaCRYhbVymYcvAvrD2VhbXBP7dHXJwNwVhboamXaiv2UGqaKQ1sxN6fOcmRjUS
+	 EH1KxmR9pkWXtBJUqXjHOJeGooapV6hTULC8BGRNFMnTbE5i7ZRvzsxZQ3fLZzFY6D
+	 5mW0sgRPSXPl1cHgs+kPEgnuuv4kXUOoaEsnhHuBTgcShz0iJFf0t04kVd9xiwquhO
+	 68Z1V+j/WUyRnsWRqJXbN0z/Z4okW5ryorzBp7ioH+U1BIhSAA3ghVc9SuHfs4p8zl
+	 16UxNQM0V+wnOL2WYuarSkDyBj+v/VGFLLGQjF1iCURnhkSb9OmI/+jbTSLYiXeBnt
+	 I0mJ9kpb7axog==
+Date: Mon, 14 Dec 2026 18:53:25 -0800
+From: Namhyung Kim <namhyung@kernel.org>
+To: Sasha Levin <sashal@kernel.org>,
+	Arnaldo Carvalho de Melo <acme@kernel.org>
+Cc: Ian Rogers <irogers@google.com>, Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>, Mark Rutland <mark.rutland@arm.com>,
+	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+	Jiri Olsa <jolsa@kernel.org>,
+	Adrian Hunter <adrian.hunter@intel.com>,
+	James Clark <james.clark@linaro.org>,
+	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
+	regressions@lists.linux.dev
+Subject: Re: [PATCH] perf build: Do not use the mypy cache
+Message-ID: <ayCrpX097Kxubzhy@google.com>
+References: <20261204164752.853673-1-sashal@kernel.org>
+ <179654151587.3099664.17751006330912880418.b4-ty@b4>
+ <20261214203934.2469454-1-sashal@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,115 +65,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261214203934.2469454-1-sashal@kernel.org>
 
-NOTE: this commit is reviewed and worked by LLM and human.
+On Mon, Dec 14, 2026 at 03:39:34PM -0500, Sasha Levin wrote:
+> On Sat, Dec 05, 2026 at 11:18:35PM -0800, Namhyung Kim wrote:
+> > Applied to perf-tools-next, thanks!
+> 
+> Thanks! Could it go in through perf-tools for 7.4 instead?
+> 
+> b3e9c396d0ac ("perf build: Make mypy build test opt-out (NO_MYPY=1)")
+> is new in 7.4-rc1, so without this 7.4 ships with a perf build that
+> fails at random where a recent mypy is installed (2.4.1 in KernelCI).
+> Their arm64 perf build of mainline has failed this way in 21 of 29
+> builds since December 5, the last one on Sunday:
+> 
+> https://files.kernelci.org/kbuild-gcc-14-arm64-perf-6b1ed5201849c4b8720d6d9e/build.log.gz
 
-NOTE: verified statically only (git apply, checkpatch.pl on top of
-v7.4-rc6); not built or runtime tested.
+Arnaldo, can you pick it up to perf-tools and send a PR this week?
+I think we can keep the duplicated patch in perf-tools-next rather
+than updating the branch at this point.
 
-A discard granularity smaller than a sector makes no sense: the
-discard alignment calculation divides by the granularity in
-512-byte sectors, so such a value shifts down to zero.
-blk_validate_limits() silently replaces the value, which hides
-the producer bug, so warn about it before the value is replaced.
-
-blk_stack_limits() has no equivalent check:
-dm_calculate_queue_limits() applies the target's io_hints()
-callback to a temporary queue_limits that has never been
-validated and stacks it directly, and that is how the
-sector-unit chunk size of the since-fixed snapshot_io_hints(),
-commit d7216d7be2bb ("dm snapshot: fix discard_granularity unit
-in snapshot_io_hints"), reached the sector division in
-queue_limit_discard_alignment() and crashed with a divide by
-zero.  The bad value is visible only in the intermediate
-limits: blk_stack_limits() takes the maximum of the two
-granularities, so the error would have to be caught there,
-before the intermediate limits are folded into the table limits
-and the value disappears.
-
-When blk_stack_limits() returns -EINVAL, dm_calculate_queue_limits()
-must fail the table load instead of printing a warning and
-loading a table whose limits do not reflect the target.  This
-is not a new error path: it already returns -EINVAL when a
-target's device areas are invalid, and both callers,
-dm_setup_md_queue() and dm_swap_table(), propagate any error
-unchanged, so the error reaches the caller of the DM_TABLE_LOAD
-ioctl or of the resume that swaps the table.
-
-Link: https://lore.kernel.org/r/20261120103040.610-1-tongzhiwei@cmss.chinamobile.com
-
-Signed-off-by: tongzhiwei <tongzhiwei@cmss.chinamobile.com>
----
-Thanks to Christoph Hellwig for the review and the encouragement
-to work on this issue.
-
- block/blk-settings.c  | 11 ++++++++++-
- drivers/md/dm-table.c |  9 ++++++++-
- 2 files changed, 18 insertions(+), 2 deletions(-)
-
-diff --git a/block/blk-settings.c b/block/blk-settings.c
---- a/block/blk-settings.c
-+++ b/block/blk-settings.c
-@@ -439,6 +439,9 @@
- 
- 	lim->max_discard_sectors =
- 		min(lim->max_hw_discard_sectors, lim->max_user_discard_sectors);
-+	WARN_ON_ONCE(lim->discard_granularity &&
-+		     lim->discard_granularity < SECTOR_SIZE);
-+
- 
- 	/*
- 	 * When discard is not supported, discard_granularity should be reported
-@@ -783,13 +786,19 @@
-  *    ensure alignment with the bottom device. If no compatible sizes
-  *    and alignments exist, -1 is returned and the resulting top
-  *    queue_limits will have the misaligned flag set to indicate that
-- *    the alignment_offset is undefined.
-+ *    the alignment_offset is undefined.  If the bottom limits contain
-+ *    a value that is invalid outright, -EINVAL is returned without
-+ *    touching the top limits.
-  */
- int blk_stack_limits(struct queue_limits *t, struct queue_limits *b,
- 		     sector_t start)
- {
- 	unsigned int top, bottom, alignment;
- 	int ret = 0;
-+
-+	if (WARN_ON_ONCE(b->discard_granularity &&
-+			 b->discard_granularity < SECTOR_SIZE))
-+		return -EINVAL;
- 
- 	t->features |= (b->features & BLK_FEAT_INHERIT_MASK);
- 
-diff --git a/drivers/md/dm-table.c b/drivers/md/dm-table.c
---- a/drivers/md/dm-table.c
-+++ b/drivers/md/dm-table.c
-@@ -1781,6 +1781,7 @@
- 	struct queue_limits ti_limits;
- 	unsigned int zone_sectors = 0;
- 	bool zoned = false;
-+	int r;
- 
- 	dm_set_stacking_limits(limits);
- 
-@@ -1836,7 +1837,13 @@
- 		 * Merge this target's queue limits into the overall limits
- 		 * for the table.
- 		 */
--		if (blk_stack_limits(limits, &ti_limits, 0) < 0)
-+		r = blk_stack_limits(limits, &ti_limits, 0);
-+		if (r == -EINVAL) {
-+			DMWARN("%s: target '%s' returned invalid queue limits",
-+			       dm_device_name(t->md), ti->type->name);
-+			return -EINVAL;
-+		}
-+		if (r < 0)
- 			DMWARN("%s: adding target device (start sect %llu len %llu) "
- 			       "caused an alignment inconsistency",
- 			       dm_device_name(t->md),
-
--- 
-2.43.0
-
+Thanks,
+Namhyung
 
