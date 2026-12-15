@@ -1,58 +1,50 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=114.242.206.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797318369;
-	b=d1uCb5mvNcI14VVY2dI6pzEN6prcSpOA4gIl0f6G5aM+wnf9OYSkQbKSqDth8kdHJI1b
-	 xC6uY2LgI3mInzm0GDBHxWBulfa0Lf5Lzo1IgdWkDMaVtvc4tpJ8HrGMD+MDURA+FBLZ+
-	 qATQ2eMqgmyrH3B6wH+hoioWU1T7BUilw61DWS0Rqxgr+ixm6x5bEQzdgXZvOVDbznTNM
-	 LS9zg87ywlmmcfNcI9EnH9Sko8gdlGWdhGFOqmfImmJxGnl8eWKlgiKdoibkCT5U/H7c1
-	 SzSvATf6vFBan92Hw86wuKLoG+FeGabMJ2pBemUkIj1AX5Tdhrzxm3QiGQCxYAn1zeg==
+	t=1797318384;
+	b=3F1YtVI36T9Du4NBiO2QakhaUMSevfKprOczZCTcuU831pwFwXEAndE5Yy4+QRfDHpsL
+	 Glvv3tybFYPPzO4UxUdBBVT609YOxD0wklgRuvJvOwFqmXIj8nypWBxCCzRmg4tSgWleg
+	 Sc2VpbQ4ki2MnITy24Sim2M+NbJDMTrnBmPaZ7vo/Jyt/C5SXPyYdrL/pD7dRgh8Wglvc
+	 btQbj+kvDZTggnYpwa4XPSV3JZ9q8J8QjhaSzFjlYF0pwzqhUr0J+gCeunP7rS0Hfp+Yj
+	 0j2tLl0y00n7Hnn7Do59perXvJxpkPHvvjzFDtVw6UOD/XcCnsHOVRBxQWD/U5RGstg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797318369;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=bW9CsK+O6+Adf1APThm+jOteIOJRnHpIYsup3THnSQM=;
-	b=Xa3ce5jjsRGqnTCkmRg/RQ26lGontBhwJyWpBaH7tSMzl74aeLFx/MxrVSBRbSlQZDt1
-	 SAJ5LKRXp+hOzO3RSRLtCN7Q6CiN93UJ5BdDNBt+VE4B2X/SmEp1AzN+mqbEWBUWJuwV5
-	 jlKqhrR1RMqlHbXFoVq1WXWMAhAkM3p2mbwXpkL6Y4coCPiC6YPAS9C2KYlzndd4cfAub
-	 uiih+sR6i2CPpDm15MLxCbtjyN0Zk4XRkLolI+HgRR8yh5/NS5XftAqcfdE5kK1jANiy0
-	 cU+7V6D6CkTV1LNuE7KBfOSYBJnQ1z8+CFNyemlFlRFUTEtrn3etxF6QQRkvAQJJgdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797318384;
+	h=DMARC-Filter:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-CM-TRANSID:X-CM-SenderInfo:
+	 X-Coremail-Antispam;
+	bh=gVNbjzgfDMwjqULavpvoCSzXUgz90BuEfIfAr/5i1G0=;
+	b=FBMp19TNN5iHEabu7tGt7oa8I0AGIWvodXJmAg0UOuRtMiLAlhjDuWBKFVvAOGr7alOY
+	 m3HPsFsRfApYoKfYIxWoJ4ZRQYoS5fG7jwqgQOIfJQ7FkDE2b+Ice87Qa18CGLll4vf1B
+	 EJv177gI2ASI0aIMSQ5EmnZQSR+TQff2KZZ2+ycGxuouFZ0/rAUhcO5BrClThVVDxlDO1
+	 6SHQRyD6L11I/DJT6zF5sA5ZWgnQC9Hlg12N0aWq08P7voU96CtmK6Q+yj1ZC7lGb7Szz
+	 Ib6cotnM8YCFPH+KYmSOYy/4pN0fjMTLMZVRSAKkVhTIBzOgIQx3C4NxJccfkLfwrAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FwUlzGVe;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 519BF606A31D;
-	Tue, 15 Dec 2026 07:06:09 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=FwUlzGVe
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B83A91F00936;
-	Tue, 15 Dec 2026 07:06:08 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797318369;
-	bh=bW9CsK+O6+Adf1APThm+jOteIOJRnHpIYsup3THnSQM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=FwUlzGVe9Z6+Ga0vTn6JCLBG/9EQB/byKPvh3htRwAxFKc98ZC69zjltroLGHm6SA
-	 DKdGtuYnl019EXJH8/BYsaGwrgLJ5daRslH130T8ds2YXdUkkU41eGFONVqw+pcCdl
-	 +BqXL+BImBZXMNrho8wx/YqG/BX+nkgw/tZ+labh2gUrNwyphiujC/01UVdJCv88v5
-	 dHDM3yfbiFmRhUbyIY0AVHHF0Asn5WSsyJzNh85PoAUqMuBDQbFobqoq+Oa7ovPdhx
-	 AG/rqN/ppULEQaHrMKADi5FiV9zsOqZ1jYv4lI1kGGXV2Qb/j+1cd5VFzRQH44Z6U0
-	 eBWNv46C5sS6A==
-Date: Mon, 14 Dec 2026 23:06:07 -0800
-From: Drew Fustini <fustini@kernel.org>
-To: "lianfeng.ouyang" <lianfeng.ouyang@starfivetech.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Borislav Petkov <bp@alien8.de>,
-	Tony Luck <tony.luck@intel.com>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	linux-edac@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-riscv@lists.infradead.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: edac: Add RISC-V RERI error bank
-Message-ID: <ayDm34BWgoYMiDqv@thelio>
-References: <20261214073629.3042-1-lianfeng.ouyang@starfivetech.com>
- <20261214073629.3042-2-lianfeng.ouyang@starfivetech.com>
+	dmarc=none header.from=loongson.cn;
+	spf=pass smtp.mailfrom=loongson.cn;
+	arc=none smtp.remote-ip=114.242.206.163
+Received: from mail.loongson.cn (mail.loongson.cn [114.242.206.163])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id E578F606A321
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 07:06:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E578F606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=loongson.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=loongson.cn
+Received: from loongson.cn (unknown [123.138.236.242])
+	by gateway (Coremail) with SMTP id _____8DxytHo5iBr5KQoAA--.46150S3;
+	Tue, 15 Dec 2026 15:06:16 +0800 (CST)
+Received: from linux.localdomain (unknown [123.138.236.242])
+	by front1 (Coremail) with SMTP id qMiowJDxg8zg5iBr0yA9AA--.26215S3;
+	Tue, 15 Dec 2026 15:06:11 +0800 (CST)
+From: Tiezhu Yang <yangtiezhu@loongson.cn>
+To: Huacai Chen <chenhuacai@kernel.org>
+Cc: George Guo <guodongtai@kylinos.cn>,
+	loongarch@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v4 1/2] LoongArch: ptrace: Fix breakpoint slot reusing between step and hbp
+Date: Tue, 15 Dec 2026 15:06:06 +0800
+Message-ID: <20261215070607.28522-2-yangtiezhu@loongson.cn>
+X-Mailer: git-send-email 2.42.0
+In-Reply-To: <20261215070607.28522-1-yangtiezhu@loongson.cn>
+References: <20261215070607.28522-1-yangtiezhu@loongson.cn>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,84 +54,83 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214073629.3042-2-lianfeng.ouyang@starfivetech.com>
+Content-Transfer-Encoding: 8bit
+X-CM-TRANSID:qMiowJDxg8zg5iBr0yA9AA--.26215S3
+X-CM-SenderInfo: p1dqw3xlh2x3gn0dqz5rrqw2lrqou0/
+X-Coremail-Antispam: 1Uk129KBj93XoW7ury7Aw45Ar4xXr15ury7twc_yoW8tF48pr
+	W2kw1DKr4kJr4xKanxZa1UAa47A392grW3GanIy3yFk390qFn5uFy7G3s0qF4fG34kWa4I
+	9rn5Z3yYvFyUXagCm3ZEXasCq-sJn29KB7ZKAUJUUUUr529EdanIXcx71UUUUU7KY7ZEXa
+	sCq-sGcSsGvfJ3Ic02F40EFcxC0VAKzVAqx4xG6I80ebIjqfuFe4nvWSU5nxnvy29KBjDU
+	0xBIdaVrnRJUUU90b4IE77IF4wAFF20E14v26r1j6r4UM7CY07I20VC2zVCF04k26cxKx2
+	IYs7xG6rWj6s0DM7CIcVAFz4kK6r1Y6r17M28lY4IEw2IIxxk0rwA2F7IY1VAKz4vEj48v
+	e4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_JFI_Gr1l84ACjcxK6xIIjxv20xvEc7CjxVAFwI
+	0_Gr0_Cr1l84ACjcxK6I8E87Iv67AKxVWxJVW8Jr1l84ACjcxK6I8E87Iv6xkF7I0E14v2
+	6r4UJVWxJr1ln4kS14v26r1Y6r17M2AIxVAIcxkEcVAq07x20xvEncxIr21l57IF6xkI12
+	xvs2x26I8E6xACxx1l5I8CrVACY4xI64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r12
+	6r1DMcIj6I8E87Iv67AKxVWUJVW8JwAm72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IYc2Ij64
+	vIr41l42xK82IYc2Ij64vIr41l4I8I3I0E4IkC6x0Yz7v_Jr0_Gr1l4IxYO2xFxVAFwI0_
+	Jrv_JF1lx2IqxVAqx4xG67AKxVWUJVWUGwC20s026x8GjcxK67AKxVWUGVWUWwC2zVAF1V
+	AY17CE14v26r126r1DMIIYrxkI7VAKI48JMIIF0xvE2Ix0cI8IcVAFwI0_JFI_Gr1lIxAI
+	cVC0I7IYx2IY6xkF7I0E14v26r1j6r4UMIIF0xvE42xK8VAvwI8IcIk0rVWUJVWUCwCI42
+	IY6I8E87Iv67AKxVWUJVW8JwCI42IY6I8E87Iv6xkF7I0E14v26r1j6r4UYxBIdaVFxhVj
+	vjDU0xZFpf9x07j5xhLUUUUU=
 
-On Mon, Dec 14, 2026 at 03:36:28PM +0800, lianfeng.ouyang wrote:
-> From: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
-> 
-> Add a binding for the error banks that implement the RISC-V RAS
-> Error-record Register Interface (RERI). An error bank logs the errors
-> detected by a hardware component in its error records, and signals them
-> with a high-priority and a low-priority RAS signal. Each error source of
-> the component is wired to one error record of the bank.
-> 
-> The RERI registers do not tell which error source a record belongs to.
-> Describe the component with the standard "label" property and the error
-> sources with "riscv,record-names", one name per record, so that an error
-> can be attributed to the hardware that reported it.
-> 
-> The first user is the StarFive JHB100 SoC, which collects the SRAM ECC
-> and datapath parity errors of its partitions in RERI error banks. Its
-> error banks are clocked and reset by the Peripheral-1 clock and reset
-> generator. They do not record errors while the clock is gated or the
-> reset is asserted, and asserting the reset clears the error records.
-> 
-> Signed-off-by: Lianfeng Ouyang <lianfeng.ouyang@starfivetech.com>
-> 
-> ---
-> Changes in v2:
-> - Make it a common binding for RERI error banks: rename it to
->   riscv,reri.yaml, add the "riscv,reri" fallback compatible and rename
->   "starfive,record-names" to "riscv,record-names" (Drew)
+On LoongArch, ptrace single-step and user hardware breakpoint slot 0
+share the same perf_event slot (thread->hbp_break[0]).
 
-Thanks for making this a common binding.
+If a debugger single-steps first, set_single_step() creates the event
+with ptrace_triggered() as its overflow handler and sets the address
+mask to TASK_SIZE - 1.
 
-> - Add the clocks and resets properties, required for the JHB100
->   (Sashiko)
-> ---
->  .../devicetree/bindings/edac/riscv,reri.yaml  | 96 +++++++++++++++++++
->  1 file changed, 96 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/edac/riscv,reri.yaml
-[..]
-> +required:
-> +  - compatible
-> +  - reg
-> +  - interrupts
-> +  - interrupt-names
+When the debugger subsequently sets a hardware breakpoint in slot 0
+via PTRACE_SETREGSET (NT_LOONGARCH_HW_BREAK), the existing event is
+reused without updating overflow_handler to ptrace_hbptriggered() or
+resetting the mask. As a result, hitting the breakpoint later will
+not deliver SIGTRAP with TRAP_HWBKPT, and the address match range is
+broken. Reset overflow_handler to ptrace_hbptriggered() and clear the
+address mask to 0 when reusing the slot for a hardware breakpoint.
 
-This requires both interrupts for every error bank, but RERI does not
-say how the RAS signals are wired. I think interrupts and
-interrupt-names should only be required for the JHB100.
+When switching back from a hardware breakpoint to single-step, only
+restore overflow_handler to ptrace_triggered() in set_single_step()
+(the address mask is already set to TASK_SIZE - 1 after calling
+modify_user_hw_breakpoint()).
 
-> +  - label
-> +  - riscv,record-names
-> +
-> +allOf:
-> +  - if:
-> +      properties:
-> +        compatible:
-> +          contains:
-> +            const: starfive,jhb100-reri
-> +    then:
-> +      required:
-> +        - clocks
-> +        - resets
+Cc: stable@vger.kernel.org
+Fixes: 424421a7f34c ("LoongArch: ptrace: Add hardware single step support")
+Suggested-by: George Guo <guodongtai@kylinos.cn>
+Signed-off-by: Tiezhu Yang <yangtiezhu@loongson.cn>
+---
+ arch/loongarch/kernel/ptrace.c | 9 ++++++++-
+ 1 file changed, 8 insertions(+), 1 deletion(-)
 
-Add the interrupt properties here.
+diff --git a/arch/loongarch/kernel/ptrace.c b/arch/loongarch/kernel/ptrace.c
+index be38430f7e28..4970fa04395e 100644
+--- a/arch/loongarch/kernel/ptrace.c
++++ b/arch/loongarch/kernel/ptrace.c
+@@ -533,8 +533,14 @@ static struct perf_event *ptrace_hbp_get_initialised_bp(unsigned int note_type,
+ {
+ 	struct perf_event *bp = ptrace_hbp_get_event(note_type, tsk, idx);
+ 
+-	if (!bp)
++	if (!bp) {
+ 		bp = ptrace_hbp_create(note_type, tsk, idx);
++	} else {
++		if (!IS_ERR(bp) && bp->overflow_handler != ptrace_hbptriggered) {
++			bp->overflow_handler = ptrace_hbptriggered;
++			counter_arch_bp(bp)->mask = 0;
++		}
++	}
+ 
+ 	return bp;
+ }
+@@ -1061,6 +1067,7 @@ static int set_single_step(struct task_struct *tsk, unsigned long addr)
+ 	} else {
+ 		int err;
+ 
++		bp->overflow_handler = ptrace_triggered;
+ 		attr = bp->attr;
+ 		attr.bp_addr = addr;
+ 
+-- 
+2.42.0
 
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    #include <dt-bindings/clock/starfive,jhb100-crg.h>
-> +    #include <dt-bindings/reset/starfive,jhb100-crg.h>
-> +
-> +    reri@130e0000 {
-
-The node name should be generic so I think edac@ would be better.
-
-Thanks,
-Drew
