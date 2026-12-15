@@ -1,56 +1,55 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797338278;
-	b=TusuS0jcJbuBCaSeYFBjNhSXOqU7UEHRtxf/B4uzruQ3/MR1PSSkcq/4K6PtVXTEblh9
-	 6eeHuvm20gYZ3F7qK2dop4VK8eVKSl1y5STvCGeW//zGdx5oEodDftYfv/fwEqORRn7PC
-	 ltp90adTvzHgjabGY33x2RHV9aF4oFxmp0800uvxtQ5dmz1ZlT1lDUM+X9jFo7rL17jst
-	 VswjdEKC5hdBJyuS9hOi28fr2rbE/fhADiDRjKaBkCqwPMLTxlfypEdn/spWL4jkXI1VX
-	 Id3ygYYuyLL1K88Xw7MKMnZHxL20D0jOyI5AqspJehjClSCPoeGCzLKZ2AjgF4A83xg==
+	t=1797338281;
+	b=YaJSMjqXHRFTQKSZGkQza0XkzJenmhyB/OgVdYt2Gst+f7NYguisDg5K2dGGXDEecw1c
+	 BxzynOqaveMuloguyFmGScr9lleXf2Ua6DwdyCXsrYK5nqgJFWnN0EILPhyGdlaw17ZeO
+	 QaoINju7oK5cHxZsiGU0NjLKWaYvgXK9iJuP/YPPmMA3Q6lqjHh5xILxGfBBzf4DS9YMH
+	 F9U5rG81U0UtdKAhryYjOpxS6uOEg3tQjURe8OVd77oM5GLNqYc5eDIEWihQKFGzcmexM
+	 RVG2+3VoKpE3SpwKiss04eTuWidBlv9Z/wzooBNZBzUPmWwTs4LD/DFIcgdEmyr2ETQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797338278;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797338281;
 	h=Received:DKIM-Signature:From:To:Cc:In-Reply-To:References:Subject:
 	 Message-Id:Date:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-Mailer;
-	bh=XuHe6xQ6LrKvaoHz3hJnjUv7DI9mqnnz7+H0I2zTDfQ=;
-	b=2gfYuUsjr7XFIOgYX0rWHl+z/WljWYvoDi0TS+xzhv3+udjJQHr+KdpSRJLde91UdzIc
-	 Sew5BvMSKUb+BAWhfxwBgUHC9k1DDd59qdGZRZmHwe3ZhpzR8wKEk/Oq+2tlWRaApVyYk
-	 zkobYioi/nwVR5OVwRAxx7b4uXV8BNv1s4GEozMNzZH+GPIDyNfgIcw3vTNSntwEuPvxv
-	 NYfIuyM36WvAvZ/+q5aD3ffPnmNBGigIO/Ny56oHfcHBte5NnVrxDnGjGFU2SMIO02tlS
-	 MyL0//NF6MTpvVgji54hZC/1gbdpep1J7F+aMPiqyu2TadWqs0yuS/4sfvkFdoCqE3A==
+	bh=87F0eROnudJhVaA6jwSXEpTfXanfKIDIA1WgBiId3wY=;
+	b=KpBVYYcC5aoNTFxekRn7DUtSr17hDpNOkXtmB+LRkRVQeYESXQRuNn5qRS+LVeFGm7Gs
+	 uYt2TZsqv0yclXdf4Dm3aK5tCJwVqbvrt3Sceit67mQG9y4DCSSNpxi4SvKfPUJa9lZhD
+	 S3uovhcKd68KTrjIHMX6wDMp1rWKqWrALYsZlWvmA/XfGS+XFrvm79Ppz9W/j/8UkZ1+k
+	 KAmhncwEP+doQLXzU2UntnQi0JuYiSoRPIkiP2OA9JJsd9dGR+R8FM1mNoBCn6O4dcL5M
+	 mcz6NikmFdB9HDRit+SzyoVBRu0g2DHMSt+2BUByw1Bdzj2pY/e1HJ/RnagmFkaD8wg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNJuLhrp;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+aW7Xz5;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7BC31606A31D;
-	Tue, 15 Dec 2026 12:37:58 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B5C57606A32E;
+	Tue, 15 Dec 2026 12:38:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dNJuLhrp
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 3CCA21F00936;
-	Tue, 15 Dec 2026 12:37:54 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=J+aW7Xz5
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E1B61F0156A;
+	Tue, 15 Dec 2026 12:37:58 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797338278;
-	bh=XuHe6xQ6LrKvaoHz3hJnjUv7DI9mqnnz7+H0I2zTDfQ=;
+	s=k20260515; t=1797338281;
+	bh=87F0eROnudJhVaA6jwSXEpTfXanfKIDIA1WgBiId3wY=;
 	h=From:To:Cc:In-Reply-To:References:Subject:Date;
-	b=dNJuLhrpLxGGK7MQGXZjS0GE5ftK2U0Zy0lXFQBwJy5wLlSFfq4+ZfThGDPulIf49
-	 7inw9DaLYWxHSLOqD7qlVq6ktPvGGfakC6eUeMExGBomihYDWVPRBaIH4Im49z8I15
-	 LZAhLTMKIoDibhi4X76uxbK1FABjQHGFZKaDfrSD6sJd3RsLYvTDoHB0aVMudDuZBw
-	 OmsEtj5Tok6jCsMjzljD2QoCQ6fb59peYqIU8txKOAFXmty7rNWM9UtUaJhDixQsl1
-	 A0h37rqjtZhePPHMrsdWvYa7UtwBQF8t/uoYxAbp7ItvtjnYrmx6WkoAfxX9pxwiSa
-	 WaMuiNqymL1iQ==
+	b=J+aW7Xz5YyYi7CEWJK1XapkhuRPGEC7N057kmc65nmkbiiPf3cYtcGc1/SFyzoXdn
+	 aY+t12vmbBWOdrRncaSUywxdhbp9uXu75LAUDW8xxUpPpSzeVwrFkryi8k169b4+ag
+	 WWVjSYsAc4LcZz0aZ/9DxW5Vjaojv7eDnHPVsG0frsxeyDUfF+UlqbnDvBMHXGpDwo
+	 Yj79DG64A9vVsSO4iFJ43KcJSxRNgBncuwytE0zgFIa4oDHl4QpNIuIfodMrss+nr/
+	 3AP1ODvsXhDzY2tf+1c3B2aEyWl1gq3TgpnDQneVSn2lpPJfzJxjrsnwmD3+w9XQ0O
+	 5HhW6A1TzYnsg==
 From: Vinod Koul <vkoul@kernel.org>
-To: Herbert Xu <herbert@gondor.apana.org.au>, 
- "David S. Miller" <davem@davemloft.net>, Frank.Li@oss.nxp.com
-Cc: linux-crypto@vger.kernel.org, linux-kernel@vger.kernel.org, 
- dmaengine@vger.kernel.org, imx@lists.linux.dev, Frank Li <Frank.Li@nxp.com>, 
- Peng Fan <peng.fan@nxp.com>, Dave Jiang <dave.jiang@intel.com>
-In-Reply-To: <20261103-async_tx_dma-v2-0-3afc7c59362c@nxp.com>
-References: <20261103-async_tx_dma-v2-0-3afc7c59362c@nxp.com>
-Subject: Re: [PATCH v2 0/7] async_tx: use DMA Engine APIs
-Message-Id: <179733827481.276377.14500785328482680993.b4-ty@kernel.org>
-Date: Tue, 15 Dec 2026 18:07:54 +0530
+To: mani@kernel.org, frank.li@kernel.org, den@valinux.co.jp, 
+ Devendra K Verma <devverma@amd.com>
+Cc: dmaengine@vger.kernel.org, linux-pci@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, michal.simek@amd.com
+In-Reply-To: <20261104082302.3819409-1-devverma@amd.com>
+References: <20261104082302.3819409-1-devverma@amd.com>
+Subject: Re: [PATCH RESEND v3 0/2] Macro Ordering and Typo Correction
+Message-Id: <179733827861.276377.13573508984850962734.b4-ty@kernel.org>
+Date: Tue, 15 Dec 2026 18:07:58 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,34 +64,23 @@ Content-Transfer-Encoding: 7bit
 X-Mailer: b4 0.14.3
 
 
-On Tue, 03 Nov 2026 14:52:31 -0500, Frank.Li@oss.nxp.com wrote:
-> Use DMA Engine APIs to prepare make dma_device private.
-> Last patch mark async_tx as deprecated.
+On Wed, 04 Nov 2026 13:53:00 +0530, Devendra K Verma wrote:
+> These are minor and cosmetic changes with no functional changes.
 > 
-> Depend on below two patches
-> https://lore.kernel.org/imx/20261014190337.1718622-1-Frank.Li@oss.nxp.com/T/#u
-> 
-> base on https://git.kernel.org/pub/scm/linux/kernel/git/vkoul/dmaengine.git/
-> branch: next
+> o If the macros declaring the bit positions of a register
+>   are in order then it provides a good view. Corrected
+>   the ordering for one such bit-fields.
+> o Corrected the typo under the IP related data struct to
+>   have the correct name under respective IP structs.
 > 
 > [...]
 
 Applied, thanks!
 
-[1/7] async_tx: use dmaengine_desc_set_callback()
-      commit: 65fc1bc54f642e02f517623bb3ebec15681f607f
-[2/7] async_tx: replace direct ->device_prep*() calls with standard DMA engine API
-      commit: 99156f76bbf4e16c0ef816789478bbe7595ba70f
-[3/7] async_tx: use dmaengine_get_dma_device() instead of chan->device->dev
-      commit: 969dab1e9435772dd900fd51c130e3d75c4a7a71
-[4/7] async_tx: use dmaengine_prep_dma_(pq|pq_val|interrupt|xor) instead of direct callback
-      commit: 8e6d0564250ffa185d24b064a778e5fa5e698a60
-[5/7] async_tx: convert to dmaengine_is_*_aligned() helpers
-      commit: bf763c4392b3088259d930bd70a1d9982024c380
-[6/7] async_tx: replace open-coded cap_mask accesses with dmaengine_has_cap()
-      commit: 647b09e6b3b6a42fbcb66e8f74d43456e59e2d70
-[7/7] async_tx: Mark as Deprecated in Kconfig
-      commit: 922fcae07a737885b36672a06d1371b20613d125
+[1/2] dmaengine: dw-edma: Sort Register Field Macros by Bit Position
+      commit: 1c5ec9f9f3fd6d920886f5de1e211f2b713ee5c0
+[2/2] dmaengine: dw-edma: correct IP name in xilinx_cpm6_dma_data comment
+      commit: 88c348f13fb9f7cb57336f2dd5cd4d6670f47baf
 
 Best regards,
 -- 
