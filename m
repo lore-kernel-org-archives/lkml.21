@@ -1,76 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797349082;
-	b=kqfvfYis9BCuIPg1XhJQ7haeBLlEnzBtCVsYbpQauhQW1l2YEvoTD6w0XyXN8VFS26Vh
-	 GWqTiq/fGSb7xdAXsSNZcv9n2eKFvxTR45RreTUpnzUqkWe1kliMWmkZZnOg22hcNsQot
-	 CZ5T43+UsaE5tLq5kQTSCgedvCrDBQdpX92QL7y/rzDa799IPmAgGV5YKDkB7aD2DI2Cd
-	 HpiKS7ln6YnEShMc01vMaZcY7qX5qF/i+u0DJCEaMw9PH0D8aYlb0AlXQJmkGdcXJ1hiW
-	 k+11i41XwXjnLkydnJbgaFYqEShzcDQ36qnMPB0E1HpWeIOceQJ8I6O+W5ZEMRSzazw==
+	t=1797349100;
+	b=JWpH4jaFXoK4WSF6zHTqfJNHaubtLWKhCI/mVX3fhdIgBm2TpuMmuL5ReJCoJzCauJdK
+	 LfAIJsQsgrVnKI6eqhnXiRRf8mdKWLNJFDLLok62jxFkzIObcoOkjqnKPJH8G60Cq1Q96
+	 rAfp24qNBD0WnuADl0jOAgxHlyM89JeNrXnw04J5kBo0Ebv/8mL0YJBvQrVyverbEQ+lH
+	 ELDPXMf89GUmohbATJpITorGMvG/0eAGs2+W6EcTeqyXuqOjHnyzg9OZGJWSPkwS7oS/Q
+	 WJGYnHkO9X1U0OtOIG+OXHUnnEOMHHA8p4s5kwh4Z6igUh02CezwKEhgeFpk3p2hVEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797349082;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:Received:From:To:Cc:Subject:Date:
-	 Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Scanned-By;
-	bh=y+jxUvNN9i480WmHKuSdk68UelQBYXkpumyqRw8s71s=;
-	b=ExJZUnSjgwDpkg6t+qA+7tgyYCP4yXAJwPmcYfwRKTflnoZgWWina+8zhEQVr39Ac+Pp
-	 GvA/SQUdIF0g9i6AlQ2suyXOoriOziKk10wj97U6sJoj+ClTLuCT3Rt8DwQ9/OCfj0CT9
-	 y2yHLVF6sMOpL8Ct2vAUgHtXEM9nXJIfwN6DU6/1mAYWSwZ2D3sPqscsE4jG1CN1vj5b0
-	 drv+rhUprO4AM4r+b66lcuHv5YUQngKhehp25oBS7ArsgT3dtc3Q0/k9dI+IFfILJVPng
-	 mI1x0F4+f0HjXSHrfKGSvSJnJaLwLkX/aGGMElhMiSL3e9XTAq6+IyL6sQzVBhQg7fg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797349100;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
+	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=byIs53HPdPDAymz10j4DLQaNTxYp2JRMAIN6rcFlHgc=;
+	b=efLvwDUKaANaTgW75vHSHp5y65xltkZXkiymtygX26E6Uy9oGeSXy+Sy4hjEnM6FhDL7
+	 V2cPUf+XezDNDoLC0D8/c5iriWBaq+fCwik0Ycx9FC75GwaRBxLtBpeKqJFIIdQEvepdM
+	 60dzEFVgmcsPikJVx0NFda77JLMlNRaRgk9+N+0SNygrcvmTpcFId8w4ptnxKwX+5ZD/8
+	 F55KrvpjZGS5xA5LQOrSMFs4K1gktUR8xkTboq4hypYICmtq/vHGvsqgNUnbBpq2clVv+
+	 2SlzA6JD31CzPvX2OMSMyEIKPadC1cid9kDKFK5gHn8sZqkEqK28ZyN6lTrLf7r3pCw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=edQZqVtQ;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
+	dmarc=pass header.from=163.com;
+	spf=pass smtp.mailfrom=163.com;
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gow1ytIp;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFD4D606A32C
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:38:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFD4D606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65BCE606A31D;
+	Tue, 15 Dec 2026 15:38:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65BCE606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=edQZqVtQ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797349080;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:
-	 content-transfer-encoding:content-transfer-encoding:
-	 in-reply-to:in-reply-to:references:references;
-	bh=y+jxUvNN9i480WmHKuSdk68UelQBYXkpumyqRw8s71s=;
-	b=edQZqVtQ6O3xb0KEzAhLAOymYLU1oHo0AiZ0o/e+i3HHH7bnDq+L3/+agsUv2CgWsEkYAF
-	DeSB7WGbH0P2NA4cbvHc+Ksklfg6bDFz1BFb44BZA71DDD7hn8WL9IvyVBqFU10verndug
-	kzhYEyMuimH1dvchnomeHFZ6ieB0ot8=
-Received: from mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com
- (ec2-54-186-198-63.us-west-2.compute.amazonaws.com [54.186.198.63]) by
- relay.mimecast.com with ESMTP with STARTTLS (version=TLSv1.3,
- cipher=TLS_AES_256_GCM_SHA384) id us-mta-55-bfGjTMWVOsuxBQ4EaC5eTA-1; Tue,
- 15 Dec 2026 15:37:56 +0000
-X-MC-Unique: bfGjTMWVOsuxBQ4EaC5eTA-1
-X-Mimecast-MFC-AGG-ID: bfGjTMWVOsuxBQ4EaC5eTA_1797349075
-Received: from mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com [10.30.177.93])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by mx-prod-mc-05.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTPS id 252BF1956088;
-	Tue, 15 Dec 2026 15:37:55 +0000 (UTC)
-Received: from gmonaco-thinkpadt14gen3.redhat.corp (headnet03.pony-001.prod.rdu2.dc.redhat.com [10.4.224.30])
-	by mx-prod-int-06.mail-002.prod.us-west-2.aws.redhat.com (Postfix) with ESMTP id 79397180034F;
-	Tue, 15 Dec 2026 15:37:53 +0000 (UTC)
-From: Gabriele Monaco <gmonaco@redhat.com>
-To: linux-kernel@vger.kernel.org,
-	Tomas Glozar <tglozar@redhat.com>,
-	Steven Rostedt <rostedt@goodmis.org>
-Cc: Gabriele Monaco <gmonaco@redhat.com>,
-	linux-trace-kernel@vger.kernel.org
-Subject: [PATCH 1/2] tools/build: Fix ldflags check for libcheck
-Date: Tue, 15 Dec 2026 16:37:47 +0100
-Message-ID: <20261215153748.520313-2-gmonaco@redhat.com>
-In-Reply-To: <20261215153748.520313-1-gmonaco@redhat.com>
-References: <20261215153748.520313-1-gmonaco@redhat.com>
+	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=gow1ytIp
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=by
+	Is53HPdPDAymz10j4DLQaNTxYp2JRMAIN6rcFlHgc=; b=gow1ytIpgFsTwe0rjx
+	sQ6SpD4OJJWpkiTi6yqYP8tELC7hPccJEzsuvfP0dy6vv+F6qNGoIL0vJUZMKcZy
+	BGDWBRb9QhDCb/T8AQSOUMCETqyqFtZ0PCSLE33nV2qSWX3hPq1jAIZHH8WTzXss
+	FGadcaJ3LG59f8ZV3LGCsG6q4=
+Received: from user-ThinkStation-P920.. (unknown [])
+	by gzga-smtp-mtada-g1-0 (Coremail) with SMTP id _____wD3_6DLXiFrcx81OA--.46479S2;
+	Tue, 15 Dec 2026 23:37:47 +0800 (CST)
+From: Forest Huang <foresthhys@163.com>
+To: Christian Brauner <brauner@kernel.org>
+Cc: Alexander Viro <viro@zeniv.linux.org.uk>,
+	Jan Kara <jack@suse.cz>,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] pidfs: preserve PIDFD_THREAD across normal reopen
+Date: Tue, 15 Dec 2026 23:37:46 +0800
+Message-ID: <20261215153746.4083898-1-foresthhys@163.com>
+X-Mailer: git-send-email 2.45.2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,48 +62,99 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Scanned-By: MIMEDefang 3.4.1 on 10.30.177.93
+X-CM-TRANSID:_____wD3_6DLXiFrcx81OA--.46479S2
+X-Coremail-Antispam: 1Uf129KBjvJXoWxJF48Xr15Cr43Ar1UKF47twb_yoWrJFWDpF
+	Z5JayrKa1UGF4UJws2yay0ga1093srAa15GrZ5W34Fqr43CrZaqF92qF1YvFy3ZrZ5K3y2
+	qFnFkry5XFWkXr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jyWlgUUUUU=
+X-CM-SenderInfo: 5iruv25wkk52i6rwjhhfrp/xtbC8Q3t9GshXs3Q9QAA3Z
 
-The libcheck in the feature check uses the hardcoded -lcheck, which
-works fine on distros like Fedora but not on Ubuntu.
+pidfs: preserve PIDFD_THREAD across normal reopen
 
-Dynamically get the correct ldflags using PKG_CONFIG to have the check
-succeed also on Ubuntu and other Debian derivatives.
+Normal opens clear O_EXCL after calling the filesystem open
+operation.  pidfs uses that flag to record PIDFD_THREAD, so reopening
+a pidfd through /proc/self/fd loses its thread scope.  A later
+pidfd_send_signal() without an explicit scope then targets the whole
+thread group.
 
-Reported-by: Steven Rostedt <rostedt@goodmis.org>
-Closes: https://lore.kernel.org/lkml/20261211102346.6101d5ae@gandalf.local.home
-Signed-off-by: Gabriele Monaco <gmonaco@redhat.com>
+Allow a filesystem to request preservation of O_EXCL as file state
+after open, and enable that behavior for pidfs.  A pidfd reopened
+from procfs with PIDFD_THREAD retains the requested thread scope.
+
+Fixes: cb12fd8e0dabb9a1c8aef55a6a41e2c255fcdf4b ("pidfd: add pidfs")
+Signed-off-by: Forest Huang <foresthhys@163.com>
+
 ---
- tools/build/Makefile.feature | 2 --
- tools/build/feature/Makefile | 2 +-
- 2 files changed, 1 insertion(+), 3 deletions(-)
+The patch was prepared with assistance from DeepSeek.
 
-diff --git a/tools/build/Makefile.feature b/tools/build/Makefile.feature
-index c010049d9720..0aa394f8683d 100644
---- a/tools/build/Makefile.feature
-+++ b/tools/build/Makefile.feature
-@@ -182,8 +182,6 @@ ifneq ($(PKG_CONFIG),)
-   $(foreach package,$(FEATURE_PKG_CONFIG),$(call feature_pkg_config,$(package)))
- endif
+Environment:
+- Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+- Kernel: Linux 7.4.0-rc7, x86-64.
+- Compiler: GCC 14.2.0.
+
+Testing:
+- Unpatched: reopening through procfs lost O_EXCL and signaled the
+  group.
+- Patched: the reopened pidfd retained thread scope.
+
+Reproduction materials:
+https://gist.githubusercontent.com/ForestHYS/214bc4155e7aafd5b00b2518141eb305/raw/3ad8bf5a60ca5b41f9316cd7c2fb0769c8293c59/console-output.txt
+https://gist.githubusercontent.com/ForestHYS/214bc4155e7aafd5b00b2518141eb305/raw/3ad8bf5a60ca5b41f9316cd7c2fb0769c8293c59/kernel-config.txt
+https://gist.githubusercontent.com/ForestHYS/214bc4155e7aafd5b00b2518141eb305/raw/3ad8bf5a60ca5b41f9316cd7c2fb0769c8293c59/poc.c
+
+diff --git a/fs/open.c b/fs/open.c
+index bb484b073..ea1d1b3a9 100644
+--- a/fs/open.c
++++ b/fs/open.c
+@@ -1013,7 +1013,9 @@ static int do_dentry_open(struct file *f,
+ 	if (f->f_mapping->a_ops && f->f_mapping->a_ops->direct_IO)
+ 		f->f_mode |= FMODE_CAN_ODIRECT;
  
--FEATURE_CHECK_LDFLAGS-libcheck = -lcheck
--
- # Set FEATURE_CHECK_(C|LD)FLAGS-all for all FEATURE_TESTS features.
- # If in the future we need per-feature checks/flags for features not
- # mentioned in this list we need to refactor this ;-).
-diff --git a/tools/build/feature/Makefile b/tools/build/feature/Makefile
-index 359da8b98bc5..83b704a9fb5c 100644
---- a/tools/build/feature/Makefile
-+++ b/tools/build/feature/Makefile
-@@ -297,7 +297,7 @@ $(OUTPUT)test-libcapstone.bin:
- 	$(BUILD) # -lcapstone provided by $(FEATURE_CHECK_LDFLAGS-libcapstone)
+-	f->f_flags &= ~(O_CREAT | O_EXCL | O_NOCTTY | O_TRUNC | __O_REGULAR);
++	f->f_flags &= ~(O_CREAT | O_NOCTTY | O_TRUNC | __O_REGULAR);
++	if (!(f->f_op->fop_flags & FOP_PRESERVE_EXCL))
++		f->f_flags &= ~O_EXCL;
+ 	f->f_iocb_flags = iocb_flags(f);
  
- $(OUTPUT)test-libcheck.bin:
--	$(BUILD) # -lcheck is provided by $(FEATURE_CHECK_LDFLAGS-libcheck)
-+	$(BUILD) $(shell $(PKG_CONFIG) --libs --cflags check 2>/dev/null)
+ 	file_ra_state_init(&f->f_ra, f->f_mapping->host->i_mapping);
+diff --git a/fs/pidfs.c b/fs/pidfs.c
+index 872945229..569c24ea8 100644
+--- a/fs/pidfs.c
++++ b/fs/pidfs.c
+@@ -753,6 +753,7 @@ static int pidfs_file_release(struct inode *inode, struct file *file)
+ }
  
- $(OUTPUT)test-compile-32.bin:
- 	$(CC) -m32 -Wall -Werror -o $@ test-compile.c
--- 
-2.56.1
+ static const struct file_operations pidfs_file_operations = {
++	.fop_flags	= FOP_PRESERVE_EXCL,
+ 	.release	= pidfs_file_release,
+ 	.poll		= pidfd_poll,
+ #ifdef CONFIG_PROC_FS
+@@ -1009,9 +1010,12 @@ static struct file *pidfs_dentry_open(const struct path *path,
+ {
+ 	struct file *file;
+ 
+-	/* pidfds are always O_RDWR. */
++	/*
++	 * pidfds are always O_RDWR. do_dentry_open() retains O_EXCL for
++	 * pidfs via FOP_PRESERVE_EXCL but strips O_TRUNC, so restore both
++	 * requested pidfd flags explicitly here.
++	 */
+ 	file = dentry_open(path, flags | O_RDWR, cred);
+-	/* do_dentry_open() strips O_EXCL and O_TRUNC. */
+ 	if (!IS_ERR(file))
+ 		file->f_flags |= flags & (PIDFD_THREAD | PIDFD_AUTOKILL);
+ 	return file;
+diff --git a/include/linux/fs.h b/include/linux/fs.h
+index 016eeea5d..d6a5e8b3d 100644
+--- a/include/linux/fs.h
++++ b/include/linux/fs.h
+@@ -1987,6 +1987,8 @@ struct file_operations {
+ #define FOP_DONTCACHE		((__force fop_flags_t)(1 << 7))
+ /* Never changes and is never removed, readdir of a directory takes no lock */
+ #define FOP_IMMUTABLE		((__force fop_flags_t)(1 << 8))
++/* Filesystem uses O_EXCL as per-file state; keep it in f_flags after open */
++#define FOP_PRESERVE_EXCL	((__force fop_flags_t)(1 << 9))
+ 
+ /* Wrap a directory iterator that needs exclusive inode access */
+ int wrap_directory_iterator(struct file *, struct dir_context *,
 
