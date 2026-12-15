@@ -1,49 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.17
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797339560;
-	b=5r0vWd2E8MJJX1/4LnKsbR3cUOcZJEjRKHRhnLb3wVEEa+ByYckLga7Ah4wsCBMXNSrg
-	 7u9SsgXHKNZAvGjB36WcfcV5QpOE+95O5Fcmx7w87aVdlkochr6ozbbgwo4lPpAh8Kg7u
-	 /q/5A0+naVw1KXYMGpJUtBcQ2r8cFhQNI4XLg4Q7wIqmTUmVVR9Hh7tO6axJ0KxQQ+b5M
-	 CF36exKLQ9NV/+OYseHFSEMGDNerg9NCRUCO9ukkRK77TZOwS52JBTINJDKaOYCNs2uLG
-	 YDtREfji43fxrJYKVaQX7pX+rhOa+w/podXceqV8mwsqeaslOq1VfavCtbCH0aLNENQ==
+	t=1797339565;
+	b=0g9gZeyk6RrayvmGHHr70Yj/CpvVWQ5FarnPSzeLrys97yJAl8u4QL13SKGwuUP5Vtwo
+	 XsiNDiv1toftrcij6IRzXxcl8Krh7nV5ZLUpO1q2MN5VNhWAFdgarHb1QtKm3NothBGLe
+	 zxy9jX97nNZVjSP9+Cvu3swZKPfnOSW9g7sKtmW9po60f58uOM9huod8MSqgCpA5X1YaX
+	 bDvOFO5BK0Z69UAHJyNja10xePvNp6nbExQTiIWyvmkofM8zNn+rGCMvifse/7cwa7791
+	 6Cl0+ujloRAXAzeMroj9iNPJM4Xc2veKpLdC08B8eOoSXwYWf6Ln6gqaCQDStNV94NQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797339560;
-	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=I8Oo6IA0SUHQqHhM5EGcqSNWakct0n8wRPXLMR2ownw=;
-	b=eSm8djFgm+HitpI4IMwaXV9dZZVP70oiea3l0LQL0wTneSYGHe9of5OXOM0ragRVM8PG
-	 uydxDn8S/+FwhNI6gb8X7cmS/DM3g7807PTRwYK0ff9XNZn24l04YCL590mWmJf75e7YU
-	 1kEqPgcnIYmjDnG9Z0x4nb6emn7qbOJ0uQ6vmwY67CStPnt8zK83mtwbDozFmaWJJK3H3
-	 HJZcrakmL7AVoXzkNuR3lXaHLcML8FHo+VwCbH6GRme3qvWp1UITAnNKwYnefCNtEr5DG
-	 9Bg5Qjzs+xgpiQf/rDjN/c0x2A66WNbrtFUfmsMkZlMIq75rdT4nsbwLsCRUEa+04jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797339565;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Received:Date:From:To:
+	 Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=YPhqBMZL/yvxH5C8ZFfeSRvZ+dM3e6dRjJfWvuF5B0A=;
+	b=xtjwgXTWm9kKVlGDEqH7CF+LUBja3YCQeGJopwyQ4r216+lcUjZeYcwzp/vjskj1k7//
+	 dKwyXZ9Jb11fL/fJAyhIzclaV8U8OUEiqjeVhbHWjxlYZEdY53YsicwoDR1e+0fr+rQrt
+	 2uyr2+m7oO3puiGQbTQksQDmHw4EuA6etHJRDWEmm2J0vnXuLr/4B5T6iG88X685DQIJ/
+	 LOx3bZ2hlwSTagzlUPfKUiybWD6TA9cadmZphtTAFOOJozhUHVZ2XOT8NQjAuz93DZp2G
+	 188KPKjtVmOZglYu1OBW8lGMblSxoODJpUjU0odbWsMtGisBI2pdA0/l9lEY6uoFneg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHoJfECv;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aP5LC725;
+	arc=none smtp.remote-ip=192.198.163.17
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.17])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D45CC606A31F
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:59:20 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F009606A326;
+	Tue, 15 Dec 2026 12:59:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F009606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LHoJfECv
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 1F4341F0156B;
-	Tue, 15 Dec 2026 12:59:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797339560;
-	bh=I8Oo6IA0SUHQqHhM5EGcqSNWakct0n8wRPXLMR2ownw=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc;
-	b=LHoJfECvbXXZR4AR7+4h2QlNk0zYyJaLxdxsL4H4g/pHq7ZdJN1VjCuAvnUmj15F4
-	 BpXkJ9SKJIJL+GlbidA0BogzT26Q8OMIZ/4QV2T3/sdEDWe3pWwCPGLgrkvsir1Qil
-	 goWgpqgp+/UsfIoAyz2brElO28nvhdY3AvAYFSh9iEC+TW74U/zO/0fk4P4+VFTjyQ
-	 GBTkKRmStVPW4nxk1YYU47eXw/lyqV71te7e7xV2nr69Bs39EQ60SBdV8G0o0r3Jxn
-	 l1o3xykCX3TAW/1uS0px5rqon/Ck3Pzd7LsyHkb6dmZVOIjnGxiZoyvBI2hjmDpq9i
-	 JR5tjzMDi4qLg==
-From: Maxime Ripard <mripard@kernel.org>
-Date: Tue, 15 Dec 2026 13:58:45 +0100
-Subject: [PATCH v14 10/10] drm/vkms: Add driver-specific plane property for
- testing
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=aP5LC725
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797339564; x=1828875564;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=YPhqBMZL/yvxH5C8ZFfeSRvZ+dM3e6dRjJfWvuF5B0A=;
+  b=aP5LC725gwAfVGCfLcCFdiElu1+g2gdXiy8u1mDKQxRcQajZwjIxZveO
+   KV+7s7/Hlz0TorlhNBAFm+bI1N968pNo5hQs75ALBjErWRZbMS1tDYgt3
+   AMP5W8l+9h/21oqGYP7Q+h2eo2s4kKOPAnR8d7NpHPm8cs5Vu9vcgex5A
+   jKg9iobx0BVAdEeg9VwPggQLmPRqIPcCGF5UJJjgDr1GhSWxFt1nYfbzq
+   n2Etc7BzTgfMDlDKaxYVIBOdAbPoRvgtNcnfqRXPqhZ5+hNNm/P+PGyr7
+   /36utYxpba11JISzbR1BCp7l1wvKW9nUsq2ZPDj62CGCa7l0vEvea6cKp
+   g==;
+X-CSE-ConnectionGUID: ebikO5QfTVC0E9n7bmfv9Q==
+X-CSE-MsgGUID: jfaNN4/zTvCVC2iKpF1OGg==
+X-IronPort-AV: E=McAfee;i="6800,10657,11996"; a="6411215"
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="6411215"
+Received: from fmviesa012.fm.intel.com ([10.60.135.152])
+  by fmvoesa111.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 04:59:19 -0800
+X-CSE-ConnectionGUID: IwNM5MGgTl+cjasxCcfTJA==
+X-CSE-MsgGUID: 3gXBlsNpRhuNV39aAUuFyA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,103,1794902400"; 
+   d="scan'208";a="18649990"
+Received: from lkp-server01.sh.intel.com (HELO 3622045badba) ([10.239.97.150])
+  by fmviesa012.fm.intel.com with ESMTP; 15 Dec 2026 04:59:12 -0800
+Received: from kbuild by 3622045badba with local (Exim 4.98.2)
+	(envelope-from <lkp@intel.com>)
+	id 1xdS7Y-00000000J2p-3Mlc;
+	Tue, 15 Dec 2026 12:59:08 +0000
+Date: Tue, 15 Dec 2026 20:58:20 +0800
+From: kernel test robot <lkp@intel.com>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
+	rcu@vger.kernel.org, linux-doc@vger.kernel.org
+Cc: oe-kbuild-all@lists.linux.dev,
+	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Juri Lelli <juri.lelli@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>
+Subject: Re: [PATCH v7 2/7] sched: Move DL's admission control to sysfs
+Message-ID: <20261215205056.2i3ObrtC-lkp@intel.com>
+References: <20261214-sched_dl-v7-2-7f8335bb9521@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,227 +107,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-drm-reset-state-flag-v14-10-40835a6ec943@kernel.org>
-References: <20261215-drm-reset-state-flag-v14-0-40835a6ec943@kernel.org>
-In-Reply-To: <20261215-drm-reset-state-flag-v14-0-40835a6ec943@kernel.org>
-To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
- Simona Vetter <simona@ffwll.ch>, Louis Chauvet <louis.chauvet@bootlin.com>, 
- Haneen Mohammed <hamohammed.sa@gmail.com>, 
- Melissa Wen <melissa.srw@gmail.com>
-Cc: Daniel Stone <daniels@collabora.com>, 
- Harry Wentland <harry.wentland@amd.com>, 
- Jocelyn Falempe <jfalempe@redhat.com>, 
- =?utf-8?q?Jonas_=C3=85dahl?= <jadahl@redhat.com>, 
- =?utf-8?q?Michel_D=C3=A4nzer?= <mdaenzer@redhat.com>, 
- Pekka Paalanen <pekka.paalanen@collabora.com>, 
- Sebastian Wick <sebastian.wick@redhat.com>, Simon Ser <contact@emersion.fr>, 
- Victoria Brekenfeld <victoria@system76.com>, 
- Xaver Hugl <xaver.hugl@kde.org>, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Maxime Ripard <mripard@kernel.org>, 
- Oarora Etimis <oaroraetimis@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=6691; i=mripard@kernel.org;
- h=from:subject:message-id; bh=7IrYpX0emiz8TfjAVaU8Rh/JzDFdGNdXYFINrcRZKU8=;
- b=owGbwMvMwCmsHn9OcpHtvjLG02pJDNmKli3uS9jSru0wecOzJFF7+fyoLZcfnPF5/FTAVPC01
- 16b/NuzO6ayMAhzMsiKKbI8kQk7vbx9cZWD/cofMHNYmUCGMHBxCsBEfnoz1lnPymKz4VdYLfWK
- +3rA/uqNzVW3jx7LaJ9+cefMH5OP29hqdf6eu8zjyjndus7wKU8mbGGs4ZWax14aySMrEv1qoc/
- xJV4Cb6fy+OmWxmq2Mq2931b3vrq6XtifazFb/pHPr/e1M1oAAA==
-X-Developer-Key: i=mripard@kernel.org; a=openpgp;
- fpr=BE5675C37E818C8B5764241C254BCFC56BF6CE8D
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-sched_dl-v7-2-7f8335bb9521@linutronix.de>
 
-The DRM_MODE_ATOMIC_RESET flag allows userspace to reset all object
-states to their defaults before applying new property values. Testing
-that this mechanism works correctly requires a property that the test
-can set to a non-default value and then verify is properly reset.
+Hi Sebastian,
 
-Using a standard property for this is problematic: compositors like
-Mutter enumerate and track all known properties, making it difficult
-to isolate the reset behavior from the compositor's own property
-management.
+kernel test robot noticed the following build errors:
 
-Add a "vkms-test-do-not-use-in-prod" range property to vkms planes.
-The property is stored in vkms_plane_state, duplicated across state
-copies, and initialized from its registered default in
-atomic_create_state via drm_object_property_get_default_value().
+[auto build test ERROR on af472be82873f9e0f184a44ec22aabb3a88c9577]
 
-Reviewed-by: Daniel Stone <daniels@collabora.com>
-Reviewed-by: Oarora Etimis <oaroraetimis@gmail.com>
-Reviewed-by: Louis Chauvet <louis.chauvet@bootlin.com>
-Signed-off-by: Maxime Ripard <mripard@kernel.org>
----
- drivers/gpu/drm/vkms/vkms_drv.h   |  3 ++
- drivers/gpu/drm/vkms/vkms_plane.c | 63 +++++++++++++++++++++++++++++++++++++--
- 2 files changed, 64 insertions(+), 2 deletions(-)
+url:    https://github.com/intel-lab-lkp/linux/commits/Sebastian-Andrzej-Siewior/sched-Mark-RT_GROUP_SCHED-broken/20261214-172915
+base:   af472be82873f9e0f184a44ec22aabb3a88c9577
+patch link:    https://lore.kernel.org/r/20261214-sched_dl-v7-2-7f8335bb9521%40linutronix.de
+patch subject: [PATCH v7 2/7] sched: Move DL's admission control to sysfs
+config: csky-allnoconfig (https://download.01.org/0day-ci/archive/20261215/20261215205056.2i3ObrtC-lkp@intel.com/config)
+compiler: csky-linux-gcc (GCC) 16.2.0
+reproduce (this is a W=1 build): (https://download.01.org/0day-ci/archive/20261215/20261215205056.2i3ObrtC-lkp@intel.com/reproduce)
 
-diff --git a/drivers/gpu/drm/vkms/vkms_drv.h b/drivers/gpu/drm/vkms/vkms_drv.h
-index 2df905159abd..60581ffda477 100644
---- a/drivers/gpu/drm/vkms/vkms_drv.h
-+++ b/drivers/gpu/drm/vkms/vkms_drv.h
-@@ -144,20 +144,23 @@ struct conversion_matrix {
-  * @base: base plane state
-  * @frame_info: data required for composing computation
-  * @pixel_read_line: function to read a pixel line in this plane. The creator of a
-  *		     struct vkms_plane_state must ensure that this pointer is valid
-  * @conversion_matrix: matrix used for yuv formats to convert to rgb
-+ * @vkms_test_do_not_use_value: driver-specific property for testing only
-  */
- struct vkms_plane_state {
- 	struct drm_shadow_plane_state base;
- 	struct vkms_frame_info frame_info;
- 	pixel_read_line_t pixel_read_line;
- 	struct conversion_matrix conversion_matrix;
-+	unsigned int vkms_test_do_not_use_value;
- };
- 
- struct vkms_plane {
- 	struct drm_plane base;
-+	struct drm_property *vkms_test_do_not_use_property;
- };
- 
- /**
-  * struct vkms_color_lut - Driver specific color LUT representation
-  * @x: LUT x-values, must be non-decreasing and may be non-uniformly spaced.
-diff --git a/drivers/gpu/drm/vkms/vkms_plane.c b/drivers/gpu/drm/vkms/vkms_plane.c
-index fd3d34dcf0fe..42513cb462ac 100644
---- a/drivers/gpu/drm/vkms/vkms_plane.c
-+++ b/drivers/gpu/drm/vkms/vkms_plane.c
-@@ -9,14 +9,18 @@
- #include <drm/drm_colorop.h>
- #include <drm/drm_fourcc.h>
- #include <drm/drm_gem_atomic_helper.h>
- #include <drm/drm_gem_framebuffer_helper.h>
- #include <drm/drm_print.h>
-+#include <drm/drm_property.h>
- 
- #include "vkms_drv.h"
- #include "vkms_formats.h"
- 
-+#define to_vkms_plane(target) \
-+	container_of_const(target, struct vkms_plane, base)
-+
- static const u32 vkms_formats[] = {
- 	DRM_FORMAT_ARGB8888,
- 	DRM_FORMAT_ABGR8888,
- 	DRM_FORMAT_BGRA8888,
- 	DRM_FORMAT_RGBA8888,
-@@ -52,16 +56,19 @@ static const u32 vkms_formats[] = {
- };
- 
- static struct drm_plane_state *
- vkms_plane_duplicate_state(struct drm_plane *plane)
- {
-+	struct vkms_plane_state *old_state = to_vkms_plane_state(plane->state);
- 	struct vkms_plane_state *vkms_state;
- 
- 	vkms_state = kzalloc_obj(*vkms_state);
- 	if (!vkms_state)
- 		return NULL;
- 
-+	vkms_state->vkms_test_do_not_use_value = old_state->vkms_test_do_not_use_value;
-+
- 	__drm_gem_duplicate_shadow_plane_state(plane, &vkms_state->base);
- 
- 	return &vkms_state->base.base;
- }
- 
-@@ -83,28 +90,69 @@ static void vkms_plane_destroy_state(struct drm_plane *plane,
- 	kfree(vkms_state);
- }
- 
- static struct drm_plane_state *vkms_plane_create_state(struct drm_plane *plane)
- {
-+	struct vkms_plane *vkms_plane = to_vkms_plane(plane);
- 	struct vkms_plane_state *vkms_state;
-+	u64 val;
- 
- 	vkms_state = kzalloc_obj(*vkms_state);
- 	if (!vkms_state) {
- 		DRM_ERROR("Cannot allocate vkms_plane_state\n");
- 		return ERR_PTR(-ENOMEM);
- 	}
- 
- 	__drm_gem_shadow_plane_state_init(plane, &vkms_state->base);
- 
-+	if (!drm_object_property_get_default_value(&plane->base,
-+						   vkms_plane->vkms_test_do_not_use_property,
-+						   &val))
-+		vkms_state->vkms_test_do_not_use_value = val;
-+
- 	return &(&vkms_state->base)->base;
- }
- 
-+static int vkms_plane_atomic_set_property(struct drm_plane *plane,
-+					  struct drm_plane_state *state,
-+					  struct drm_property *property,
-+					  uint64_t val)
-+{
-+	struct vkms_plane *vkms_plane = to_vkms_plane(plane);
-+	struct vkms_plane_state *vkms_state = to_vkms_plane_state(state);
-+
-+	if (property == vkms_plane->vkms_test_do_not_use_property) {
-+		vkms_state->vkms_test_do_not_use_value = val;
-+		return 0;
-+	}
-+
-+	return -EINVAL;
-+}
-+
-+static int vkms_plane_atomic_get_property(struct drm_plane *plane,
-+					  const struct drm_plane_state *state,
-+					  struct drm_property *property,
-+					  uint64_t *val)
-+{
-+	const struct vkms_plane_state *vkms_state = to_vkms_plane_state(state);
-+	const struct vkms_plane *vkms_plane = to_vkms_plane(plane);
-+
-+	if (property == vkms_plane->vkms_test_do_not_use_property) {
-+		*val = vkms_state->vkms_test_do_not_use_value;
-+		return 0;
-+	}
-+
-+	return -EINVAL;
-+}
-+
- static const struct drm_plane_funcs vkms_plane_funcs = {
- 	.update_plane		= drm_atomic_helper_update_plane,
- 	.disable_plane		= drm_atomic_helper_disable_plane,
--	.atomic_create_state = vkms_plane_create_state,
--	.atomic_duplicate_state = vkms_plane_duplicate_state,
-+	.atomic_set_property	= vkms_plane_atomic_set_property,
-+	.atomic_get_property	= vkms_plane_atomic_get_property,
-+	.atomic_create_state	= vkms_plane_create_state,
-+	.atomic_duplicate_state	= vkms_plane_duplicate_state,
- 	.atomic_destroy_state	= vkms_plane_destroy_state,
- };
- 
- static void vkms_plane_atomic_update(struct drm_plane *plane,
- 				     struct drm_atomic_commit *state)
-@@ -281,10 +329,21 @@ struct vkms_plane *vkms_plane_init(struct vkms_device *vkmsdev,
- 					  BIT(DRM_COLOR_YCBCR_LIMITED_RANGE) |
- 					  BIT(DRM_COLOR_YCBCR_FULL_RANGE),
- 					  DRM_COLOR_YCBCR_BT601,
- 					  DRM_COLOR_YCBCR_FULL_RANGE);
- 
-+	plane->vkms_test_do_not_use_property =
-+		drm_property_create_range(dev, 0,
-+					  "vkms-test-do-not-use-in-prod",
-+					  0, U32_MAX);
-+	if (!plane->vkms_test_do_not_use_property)
-+		return ERR_PTR(-ENOMEM);
-+
-+	drm_object_attach_property(&plane->base.base,
-+				   plane->vkms_test_do_not_use_property,
-+				   0);
-+
- 	if (vkms_config_plane_get_default_pipeline(plane_cfg))
- 		vkms_initialize_colorops(&plane->base);
- 
- 	return plane;
- }
+If you fix the issue in a separate patch/commit (i.e. not just a new version of
+the same patch/commit), kindly add following tags
+| Reported-by: kernel test robot <lkp@intel.com>
+| Closes: https://lore.kernel.org/oe-kbuild-all/20261215205056.2i3ObrtC-lkp@intel.com/
+
+All errors (new ones prefixed by >>):
+
+   In file included from kernel/sched/build_policy.c:58:
+   kernel/sched/deadline.c: In function 'sched_dl_try_boundary':
+>> kernel/sched/deadline.c:4303:15: error: implicit declaration of function 'sched_rt_global_validate'; did you mean 'sched_dl_global_validate'? [-Wimplicit-function-declaration]
+    4303 |         ret = sched_rt_global_validate(period_ns, runtime_ns);
+         |               ^~~~~~~~~~~~~~~~~~~~~~~~
+         |               sched_dl_global_validate
+
+
+vim +4303 kernel/sched/deadline.c
+
+  4270	
+  4271	#define SCHED_ATTR(_name)					\
+  4272		static struct kobj_attribute sched_attr_## _name =	\
+  4273		__ATTR(_name, 0644, sched_attr_##_name##_show, sched_attr_##_name##_store)
+  4274	
+  4275	DEFINE_MUTEX(sched_dl_update_lock);
+  4276	int sched_dl_try_boundary(int *period, int *runtime)
+  4277	{
+  4278		u64 period_ns, runtime_ns;
+  4279		int ret;
+  4280	
+  4281		lockdep_assert_held(&sched_dl_update_lock);
+  4282		if (runtime) {
+  4283			if (*runtime < 0)
+  4284				runtime_ns = RUNTIME_INF;
+  4285			else
+  4286				runtime_ns = (u64)*runtime * NSEC_PER_USEC;
+  4287		} else {
+  4288			runtime_ns = global_dl_runtime();
+  4289		}
+  4290	
+  4291		if (period)
+  4292			period_ns = (u64)*period * NSEC_PER_USEC;
+  4293		else
+  4294			period_ns = global_dl_period();
+  4295	
+  4296		if (runtime_ns != RUNTIME_INF) {
+  4297			if (runtime_ns > period_ns || runtime_ns > MAX_BW)
+  4298				return -EINVAL;
+  4299		}
+  4300	
+  4301		sched_domains_mutex_lock();
+  4302	
+> 4303		ret = sched_rt_global_validate(period_ns, runtime_ns);
+  4304		if (ret) {
+  4305			sched_domains_mutex_unlock();
+  4306			return ret;
+  4307		}
+  4308	
+  4309		ret = sched_dl_global_validate(period_ns, runtime_ns);
+  4310		if (ret) {
+  4311			sched_domains_mutex_unlock();
+  4312			return ret;
+  4313		}
+  4314	
+  4315		if (period)
+  4316			sysfs_dl_period = *period;
+  4317		if (runtime)
+  4318			sysfs_dl_runtime = *runtime;
+  4319	
+  4320		sched_dl_do_global();
+  4321		sched_domains_mutex_unlock();
+  4322		/*
+  4323		 * After changing maximum available bandwidth for DEADLINE, we need to
+  4324		 * recompute per root domain and per cpus variables accordingly.
+  4325		 */
+  4326		rebuild_sched_domains();
+  4327		return 0;
+  4328	}
+  4329	
 
 -- 
-2.56.1
-
+0-DAY CI Kernel Test Service
+https://github.com/intel/lkp-tests/wiki
