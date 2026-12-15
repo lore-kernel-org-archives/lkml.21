@@ -1,52 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.154.215.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797299111;
-	b=0ReGsjZTXC8zKL8h5I+ilLBGjzoTqMaosYcQRX6P47cMmO0VOfBysM/pKM7m0NGx3y3h
-	 BSqCFVdl6+YPqzcQW8UYwR8gL1WtLxg02YU95ye5r4RSOKboP6jvPw8MzK1nVBrOr4md1
-	 4avAkz8oHINOhPugNF1VMWw+lNyi0S7fCOutSQOjCUq3vb2VUCQcHEZfy4aUt4ATiKyq6
-	 xSBdwX9hIc1RZdChAu6iZgTn8+Esd8B5aqsK3lxWe3wCLi61jlbMox0LTV9ZuHWjYZRSL
-	 3vUsdyyC6UTSQdcAr62Pe7kkd6/3rOnAUv8JfkWzw6u4tHbmM4YAw033azQOFomFKCQ==
+	t=1797299341;
+	b=mbclJnVx/Uaoeag3QjPAzVfgZoR3ZUCZQUBN0g6QZF87qK3cEwLoHHw3Iu5CmhhPOWAS
+	 CeEV/i2dys/YWVOsqS4QXc3k+jV3L6pFUSI8w+pX8ImFk2Mdfafeg4lFDuTsIFroOGT1X
+	 42I+Mj23tkJeKN4uodKfDhWxXGChAMcigXay061LkOER1+Oybq+2HQqD0I84eoNJNYTn6
+	 HYl/5/EKjSfQGSfhXgCkX7w4AhI+IcoOlGP2othmYDuIy6eGdDegAVN73nONClxTtmGzy
+	 8ZK6fsb1/ncAe9rhB2f/UsDSnJKhg/1YrrH4XBSubs+nDHneJchRP7BujvLOeowB8fA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797299111;
-	h=DMARC-Filter:Received:DKIM-Signature:Content-Type:Mime-Version:
-	 Subject:From:In-Reply-To:Date:Cc:Content-Transfer-Encoding:Message-Id:
-	 References:To:X-Mailer;
-	bh=5glu0KfHzhY517hBbTj9NP6xCrWSdhJzEdqdqY+PcDA=;
-	b=ch4lDZw2W9UlID9gWTnZkL0ubWhZfWbcYbWkUsv62cyEvXkJ53ZNcB3H9vbkKwkIiseJ
-	 mgtSnGCJmafCupCkpbJc/6Jd0rtVGTyOq7grtJ5k5k38e1mSa7u/K6DBvXc++yNpq4tX3
-	 ypULpd46DQbPtIEkm6ykYS6VOtrP7TLQ82gBbNGeSzpwal2GWqLfhq2Q7oeyMS88uQ1Hm
-	 IzFIu5ZCmQuYTBQKGmY9D8b3OoiSB6S75wV3wgVVBlUeAPZYAsSSrfwARJuVfZoJ9yaJc
-	 XS6BgRshYL5nYEj0aSqxZ7ddvBMy+ACnAWgueI44rJvoNLISSl2HiT94VI+ITXH0W4A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797299341;
+	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
+	 In-Reply-To:References:X-sashiko-severity:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version;
+	bh=yauXEJsfr1CyRLyRa+1CSaZjETeGtEA2RwaPL8+mo6A=;
+	b=LHAXjSji5SoUmgP+QFCeJtjRmmFGwlkX2AWRcPF4dL6hCtaTB0EX1bjvbuDKsfysA0oC
+	 1pKpmM5yc+SDdyiovtUAoO++omvU6zNU51KP7+IEdNEx3YEl9IcIcnwQSUzDH+tMpqSXu
+	 Ag+e3oVmdc+lHCOqomgDrT48qR9pv0f7NII3uOg85XF3p41T/fwPqDACnfzlPHdvJeNjW
+	 Ww9LrzRumx3VLLK2SdTgGla1uX9n2VCdx1xiWlXZr5lzfaYMWMrGoUNMsm/Tf+lB9UPXu
+	 QGnwu1oEB2ZOsOaP5OMbf6SKS3ynbZL8/ZKYznZiSK6+twiUjnfX5hL/bG4O5cAzhJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=padl.com;
-	spf=pass smtp.mailfrom=padl.com;
-	dkim=pass header.d=padl.com header.i=@padl.com header.a=rsa-sha256 header.s=default header.b=eRLmy8b+;
-	arc=none smtp.remote-ip=216.154.215.154
-Received: from us.padl.com (us.padl.com [216.154.215.154])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZcXv9m0D;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B88FD606A31D;
-	Tue, 15 Dec 2026 01:45:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B88FD606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=padl.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=padl.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7590606A337;
+	Tue, 15 Dec 2026 01:49:01 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=padl.com header.i=@padl.com header.a=rsa-sha256 header.s=default header.b=eRLmy8b+
-Received: from smtpclient.apple (border.lukktone.com [139.130.100.52])
-	by us.padl.com (Postfix) with ESMTPSA id 9A1C76072B;
-	Mon, 14 Dec 2026 20:45:01 -0500 (EST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=padl.com; s=default;
-	t=1797299103; bh=5glu0KfHzhY517hBbTj9NP6xCrWSdhJzEdqdqY+PcDA=;
-	h=Subject:From:In-Reply-To:Date:Cc:References:To:From;
-	b=eRLmy8b+VoJFoeCj3cnRhq5aXiZqswSGOKT7bIjEXYO76zFY8QxOWrggp4EsAL1Si
-	 R9vBElEWVYPUINQdixXzS6Lvfylh45a10Tw+jry+f5jr/AM+yWxTnQ16WSKGILUewE
-	 gZUIZdWVDjMyBICvhWAltD9TNeAUkF3mQT4/t72MWQUIPCIgY3pJgpauzEOuJc6vk8
-	 5HK+iyvzf9ROHxc1rw0loflnpXJuetSE93LBrOO2gzceQbt7lWECJSbGANzGHlEOP2
-	 QjQcygytS8M1Hnrb/zNFm3rVH3h3llieVXK7JMNpNu4vEJft83Cj81v63374iw5KGX
-	 xHOHLEmHa2PCA==
-Content-Type: text/plain;
-	charset=utf-8
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZcXv9m0D
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 6D77C1F00936;
+	Tue, 15 Dec 2026 01:49:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797299341;
+	bh=yauXEJsfr1CyRLyRa+1CSaZjETeGtEA2RwaPL8+mo6A=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=ZcXv9m0DA3vVFNIRnmmV6hQejURxJT9bjmP0SsLjH8j2vjEqYUyPOZC3InV4gP2T+
+	 gGb5bXO4sDWte5OdhPYnRU/jtgq0oJTz85WaWBA5a/rhf5icRH0ZyN16/TdyhlV0Od
+	 uyrN5Y+EdTN4jd0I5nPWPscWh9Jp9WPzAh5XDyZfLzTUbtBbKGH/u+GalLR8bXQm0c
+	 34lnc+j17t/9iQV8oxLjzwWljy2/sRkI5kTHB4M04XL9Yq/3DhcQJUR2aNgbCl1Tgb
+	 OjoJf0anSE0sECHqUp39ir0Cm2YT/f8jAjsHQQhthlAc8QsM18YtVQYV2IeRLNQl4L
+	 r977AITas/25g==
+Subject: Re: [PATCH net-next v4 3/5] docs: net: document the LISP devices
+From: netdev-bot+sashiko@kernel.org
+To: vjardin@free.fr
+Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
+ kuba@kernel.org, pabeni@redhat.com, donald.hunter@gmail.com,
+ nicolas.dichtel@6wind.com, horms@kernel.org, corbet@lwn.net,
+ skhan@linuxfoundation.org, rdunlap@infradead.org, shuah@kernel.org,
+ linux-kernel@vger.kernel.org, netdev@vger.kernel.org,
+ linux-doc@vger.kernel.org, linux-kselftest@vger.kernel.org, ast@fiberby.net,
+ danieller@nvidia.com, willemb@google.com
+Date: Tue, 15 Dec 2026 01:49:00 +0000
+Message-ID: <179729934002.3136.10621474831288667234@kernel.org>
+In-Reply-To: <20261211-for-upstream-lisp-v1-v4-3-41c75021efae@free.fr>
+References: <20261211-for-upstream-lisp-v1-v4-3-41c75021efae@free.fr>
+X-sashiko-severity: Low
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -55,97 +65,146 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0 (Mac OS X Mail 16.0 \(3901.200.71.1.16\))
-Subject: Re: mv88e6xxx: ATU devlink region snapshot can write past its table
- (code-level, no hardware test)
-From: Luke Howard <lukeh@padl.com>
-In-Reply-To: <CA+TLk-5MrC+X3tWFv==HGMkd61uYSSTA4CXBCYBoJrXbpCUm_A@mail.gmail.com>
-Date: Tue, 15 Dec 2026 12:44:48 +1100
-Cc: netdev@vger.kernel.org,
- linux-kernel@vger.kernel.org,
- Andrew Lunn <andrew@lunn.ch>,
- Florian Fainelli <f.fainelli@gmail.com>,
- Vladimir Oltean <olteanv@gmail.com>
-Content-Transfer-Encoding: quoted-printable
-Message-Id: <E1DDD85E-4029-4633-8837-8E87D177827C@padl.com>
-References: <CA+TLk-5MrC+X3tWFv==HGMkd61uYSSTA4CXBCYBoJrXbpCUm_A@mail.gmail.com>
-To: Uphold Justice <justiceupholdyqm@gmail.com>
-X-Mailer: Apple Mail (2.3901.200.71.1.16)
+MIME-Version: 1.0
 
-See also previously submitted patch:
+Thank you for your contribution! Sashiko AI review found more severe
+issue(s) in other patches of this series. This mail is only an FYI, in case
+you want to address the nit picks below when you respin.
 
-https://lists.openwall.net/netdev/2026/07/03/134
+Low priority / nit picks for your consideration:
 
-> On 14 Dec 2026, at 4:41=E2=80=AFpm, Uphold Justice =
-<justiceupholdyqm@gmail.com> wrote:
->=20
-> Hi,
->=20
-> mv88e6xxx_region_atu_snapshot() allocates the ATU devlink region table
-> by the number of FID databases, but the FID walk writes one entry per
-> ATU entry:
->=20
->    table =3D kzalloc_objs(struct mv88e6xxx_devlink_atu_entry,
->                         mv88e6xxx_num_databases(chip));
->    ...
->    table[*count].fid =3D fid;
->    ...
->    (*count)++;
->=20
-> The region is declared with the same size. A FID database can contain
-> multiple ATU entries; num_macs is the total ATU capacity and is larger
-> than num_databases on most supported chips. Examples from the
-> mv88e6xxx table:
->=20
->    88E6095/6131/6185:  256 databases, 8192 MACs
->    88E6141/6341:       256 databases, 2048 MACs
->    88E6085/6097/...:  4096 databases, 8192 MACs
->    88E6190/6390:      4096 databases, 16384 MACs
->=20
-> The driver already registers num_macs as the "ATU" devlink resource,
-> and the same driver enumerates every entry in one FID with getnext in
-> mv88e6xxx_port_db_dump_fid(), so this is not a one-entry-per-FID
-> operation.
->=20
-> Trigger: a supported DSA switch; populate the FIDs in chip->fid_bitmap
-> with more than num_databases ATU entries (learned or static FDB
-> entries); issue DEVLINK_CMD_REGION_NEW for the "atu" region. The
-> snapshot runs synchronously in the netlink handler and writes one
-> 12-byte entry per ATU entry. For 88E6095, 342 entries cross a 4 KiB
-> kmalloc object; for the 48 KiB case, 5462 entries cross a 64 KiB
-> object.
->=20
-> Required privilege: CAP_NET_ADMIN in the netns that owns the DSA
-> devlink instance. This is a privileged local trigger, not an
-> unprivileged one.
->=20
-> Impact: kernel heap out-of-bounds write, 12 bytes per entry. The
-> written fields come from ATU registers (FID, ATU op/data, MAC bytes);
-> FDB MAC contents can be influenced by traffic or static entries. The
-> observable consequence is slab corruption, a KASAN report, or a panic.
-> I did not attempt exploitation.
->=20
-> Verification level: code inspection and the driver's own ATU semantics
-> only. I do not have the affected hardware and QEMU does not model =
-these
-> DSA switches, so I cannot provide a KASAN trace. I am reporting this
-> so someone with a board can test it; I would rather be told the
-> analysis is wrong than have it sit unused.
->=20
-> Fix direction: size the table and the region by
-> max(num_databases, num_macs), and fail the snapshot with -ENOSPC if =
-the
-> walk exceeds the allocation. This keeps the previous size for chips
-> where num_macs < num_databases and converts a would-be overflow into a
-> clean error for chips without num_macs. I have not compile-tested a
-> patch, so I am not sending one as a [PATCH]; I can prepare and test =
-one
-> if you have hardware.
->=20
-> I used AI assistance to identify this issue. I am not subscribed to
-> the list, so please Cc me on replies.
->=20
-> Thanks,
-> Hanyang Zhou
->=20
+- [Low] In Documentation/networking/lisp.rst, the `link DEVICE` entry
+  tells the reader what to do when DEVICE moves to another VRF: "set the…
+- [Low] Documentation/networking/lisp.rst (Devices section, PMTU
+  paragraph) says that the sender of a packet too big for the path to…
 
+--
+
+docs: net: document the LISP devices
+
+This commit adds Documentation/networking/lisp.rst. The new file describes
+the two kinds of LISP devices, how routes and nexthops give the RLOCs, and
+which checks apply to the sources of decapsulated packets. It also adds the
+file to the networking index, MAINTAINERS and the LISP Kconfig help text.
+
+> diff --git a/Documentation/networking/lisp.rst b/Documentation/networking/lisp.rst
+> new file mode 100644
+> index 0000000000000..300b00f62407f
+> --- /dev/null
+> +++ b/Documentation/networking/lisp.rst
+> @@ -0,0 +1,189 @@
+
+[ ... ]
+
+> +Both kinds take the RLOC from the tunnel metadata of the packet. A packet
+> +without metadata, sent by a route that has no encapsulation, is dropped and
+> +counted as a transmit error.
+> +
+> +The sender of a packet that does not fit the path to the RLOC is told the
+> +size that fits (:rfc:`9300`, section 7.2), unless the metadata come from a
+> +traffic control action or from a BPF program: such a packet has no route that
+> +an error can take, it is dropped and counted as a transmit error.
+
+[Severity: Low]
+Is the drop-and-count wording accurate here? As written, it suggests that
+only packets with tc or BPF metadata are dropped and counted in tx_errors.
+
+In lisp_check_pmtu() in drivers/net/lisp.c, the ICMP path returns
+-EMSGSIZE too:
+
+drivers/net/lisp.c:lisp_check_pmtu() {
+    ...
+	if (!skb_valid_dst(skb))
+		return -EMSGSIZE;
+
+	skb_dst_update_pmtu_no_confirm(skb, mtu);
+
+	if (skb->protocol == htons(ETH_P_IP))
+		icmp_ndo_send(skb, ICMP_DEST_UNREACH, ICMP_FRAG_NEEDED,
+			      htonl(mtu));
+	else
+		icmpv6_ndo_send(skb, ICMPV6_PKT_TOOBIG, 0, mtu);
+
+	return -EMSGSIZE;
+}
+
+lisp_xmit_skb() and lisp6_xmit_skb() pass that error up. lisp_xmit() then
+takes the same path in both cases:
+
+drivers/net/lisp.c:lisp_xmit() {
+    ...
+tx_error:
+	dev_kfree_skb(skb);
+    ...
+	DEV_STATS_INC(dev, tx_errors);
+	return NETDEV_TX_OK;
+}
+
+So every oversized packet is dropped and counted in tx_errors, including
+the ones whose sender got an ICMP reply.
+
+Could the paragraph say that both cases are counted as transmit errors, and
+that the only difference is whether the sender is told the size?
+
+> +
+> +``id IID``
+
+[ ... ]
+
+> +``link DEVICE``
+> +  A generic option of ``ip link add``, before ``type lisp``. The packets are
+> +  sent to the RLOCs through ``DEVICE``: by the routes of a VRF when it is a
+> +  VRF device, by its own routes otherwise. The LISP device receives what
+> +  comes from the VRF that ``DEVICE`` is, or is in. Without link, or with a
+> +  link that is in no VRF, the RLOCs are in the main table. That VRF is read
+> +  when the LISP device is set up: after ``DEVICE`` moves to another VRF, set
+> +  the LISP device down and up. The LISP device is removed with ``DEVICE``::
+
+[Severity: Low]
+Should this paragraph warn that setting the device down and up removes its
+mappings?
+
+Setting the LISP device down sends NETDEV_DOWN, which nh_netdev_event() in
+net/ipv4/nexthop.c handles with:
+
+	case NETDEV_DOWN:
+	case NETDEV_UNREGISTER:
+		nexthop_flush_dev(dev, event);
+
+This removes every nexthop on the LISP device and the routes that use those
+nexthops. The FIB down handling also flushes routes that carry their own
+encap through the device.
+
+As a result, following this advice drops all EID mappings of the instance
+until user space installs them again. The Mappings section does say "A
+nexthop is removed with its routes when the device goes down", but this
+paragraph doesn't refer to it.
+
+The workaround is only needed because lisp_netdevice_event() in
+drivers/net/lisp.c handles nothing but unregistration of the link:
+
+	if (event != NETDEV_UNREGISTER)
+		return NOTIFY_DONE;
+
+Also, lisp_l3mdev() is read only in lisp_open() and lisp_newlink(), where it
+picks the bind ifindex of the UDP sockets.
+
+Transmit, however, follows the link's current VRF. lisp_xmit_skb() and
+lisp6_xmit_skb() pass lisp->link as the oif to udp_tunnel_dst_lookup() and
+udp_tunnel6_dst_lookup(), and l3mdev resolves the link's current master.
+
+Until the device is bounced, it sends in the new VRF of RLOCs and receives
+in the old one. The sentence "That VRF is read when the LISP device is set
+up" doesn't describe this split.
+
+Could the text warn about the flush where it gives the down/up advice? Or
+could the driver handle NETDEV_CHANGEUPPER on the link, so that the advice
+is not needed?
+
+> +
+> +    ip link add link wan name lisp101 type lisp id 101 local 192.0.2.1
+
+[ ... ]
+
+-- 
+Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261211-for-upstream-lisp-v1-v4-0-41c75021efae%40free.fr
