@@ -1,68 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797331172;
-	b=thsymt+HcxQiAkGoso171DLeyfxuqakeJZCFkMSLmb/QIVS91ZdXYU1kjCdK3xxuQ6t7
-	 2fcMJVL4WyHY/naUZXI9ruqvLAhN0ZT0mtX8HczDzIiuZqewkXIcrT2C80BzFovNUpLzS
-	 8lssYJi1JKrMAab0ztod4HU/UPL4w9P3GszLeOOKaCQuKlNi5+MxkqhRr4iYNJTmCL+b0
-	 611XWU9LuZUhubra1ptJqhVqB8F7J8b6o5OuiOnbxOZno9b/WIOAo2UzooRXVb+Ff13Ce
-	 grNeP8BX9fCmFmMDpPGimiwOSR+QbCYM7ny6Ny9PvHxOESFX4ihkOHUgbWHcncTNI9w==
+	t=1797331173;
+	b=fI8R8jpqBLQ1U0gxsGEY7F91InqF95kCQ06GpWqBWDxVHXkNFywKe5zoOaH0+RKtpm00
+	 DBByBLyojjf397orieoTK1UfkWLEn29B0HyjmVP9UE5ZR9hdMcIvFvD7d5jbHcCq2lHex
+	 FSV8k8rLWlx0IXi+FgJ+AGxtC5ihoA3LgD9OXrdR6t9CchDeL+F06bOqIIImgZn/6EJJc
+	 A+s6os/SHzRjr6ifjNTPLfZ9gjcprpAjXyKtw+eZ7f6k7Vxj7BF2HSSw7DD3NB0zHFm01
+	 No3qCnc8nErfZp2l3RPQllb5yvNHAfhnXEGJWdW2EuYUJgHG5onDd3+dVPdkvdldE9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797331172;
-	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
-	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
-	 To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=WXgBzWKgn2rFrbe/0sEDThBJZVIXkZl+eN/FnRAoXZc=;
-	b=zuY6eDOx5HBxpPlteDXiT+ku9V/omGKUwEOGiQaQo+NdUlwVb+qoVPwS5hoAMpjmmif6
-	 Mw9QyvaQI1+t7908Com1fiYJA01RXkQrFZ0yA63vjjh2zWDntmm6qyudj7Q2o/8nvB8JH
-	 gcPJkcZNTgkBXFProppU+a5zrh8niFaO5uOMYdcJ2MnfZRL+jiAvaPOs/F0uzjMCeR+y1
-	 Drv/Mg9d1h82mskfaWyPJwWYajfX0RxLZcLkvUBCVWJicYiOd34xQYXMiyn+ORcS2lLig
-	 eu/lnhKABlOZlBBfIkBR/Mg0wKQS2pY/LbewNCvwj3QjRRPSoBvUmjkxPSPrdLOZzKA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797331173;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=KnSomW4e3DtMvYB3th3/3atrH5jqif3u6DufjnLFytg=;
+	b=inaPrXayHRWrRfDS/FOKMdWKy/t+89ZBwdn6emrujBozZvMWKTxHlTnszaWJcSq0Peq6
+	 f5zP/SY866E+dLvcSHPwtx1lWGbAU3DbhRM/kQdJopfip2Ix+L6VjdvH0cuis3/wJh1Ve
+	 wDNwXdlYzcHn5yly5Hbo8w2+rPcDYcFrmP+fchdwHAQq2sQlcGNrKIhzo1RqZJLVjBEgQ
+	 bzV1v19DW9588UBpzNMCvNWzTqCM3LbtYtqMiI+BkMDaKEQj8UQDueLuTT4r5xurNg2FE
+	 UZ1MM4p56VZtZk/8uWdW1F1Z3Tik1Bw2p4VAOPbBzOTPZIw/oHbK/DChjHkJ38SKDgg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cmss.chinamobile.com;
-	spf=pass smtp.mailfrom=cmss.chinamobile.com;
-	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=pxCamvNv;
-	arc=none smtp.remote-ip=111.22.67.135
-Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id 46943606A31D;
-	Tue, 15 Dec 2026 10:39:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46943606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="H/K4Hzs1";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 60AE6606A32F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 10:39:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=pxCamvNv
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-	d=cmss.chinamobile.com; s=default; l=0;
-	h=from:subject:message-id:to:cc:mime-version;
-	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
-	b=pxCamvNvSdeIfS9BMraRuSv9tGDZp13HuAczXybl1v9Tr0YDX/KIWE4YFSVJzqYzqUzTHHuj+ViCV
-	 vZuWBqytfJ2Jx7xsQsqB8FkZ4WaaKXMgS1bCnxdmTvgJkjLqJZYN0Wu8rjn3/VGSG5JAA4xafkntjC
-	 gxCXNkVeFcg9zsw4=
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
-	by rmmx-syy-dmz-app03-12003 (RichMail) with SMTP id 2ee36b2118de3fc-d3493;
-	Tue, 15 Dec 2026 18:39:28 +0800 (CST)
-X-RM-TRANSID:2ee36b2118de3fc-d3493
-X-RM-TagInfo: emlType=0                                       
-X-RM-SPAM-FLAG:00000000
-Received:from desktop-c950f82eaac8410e-20260515094303939 (unknown[10.55.1.71])
-	by rmsmtp-syy-appsvr01-12001 (RichMail) with SMTP id 2ee16b2118de715-57e33;
-	Tue, 15 Dec 2026 18:39:28 +0800 (CST)
-X-RM-TRANSID:2ee16b2118de715-57e33
-From: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
-To: Neill Kapron <nkapron@google.com>
-Cc: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	firefly0158@163.com,
-	linux-usb@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	syzbot+7b70c4a6021fd49c4151@syzkaller.appspotmail.com
-Subject: [PATCH] usb: gadget: f_hid: reject a report_length of zero
-Date: Tue, 15 Dec 2026 18:39:25 +0800
-Message-ID: <20261215103925.1323-1-zhaimingbing@cmss.chinamobile.com>
-X-Mailer: git-send-email 2.53.0.windows.1
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=H/K4Hzs1
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id B71731F01564;
+	Tue, 15 Dec 2026 10:39:17 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797331172;
+	bh=KnSomW4e3DtMvYB3th3/3atrH5jqif3u6DufjnLFytg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=H/K4Hzs1a6GRJBqsyiWXnAMrMd9fgFUfub35Lf5obQqMfP9axz3UBIcBQpKGmAmlk
+	 /OOm5bmkXshq4xVVBmwauY9Trf4xTCor8POFEC/fijRSDuAAE94sRyEcuWmtysXgTp
+	 50Qg3VnWpqybHXfD/+YXbprkY9Ah0WJXzwa7THjYNOUMjzqDLRaUwGCxy6gYpmQkoq
+	 oMFi8PDkFc6/YBHrbjQTY/LmDoXg6sBJu6ueOBcg7zm4+Q5ZRSQecNyVCAAm4J2X9R
+	 bWlAH0VYKk6E6DKQSOABsyVvqEEuwMEnuIqHmhGxD8cTc43GQz4TiFjEyBjToVOd2E
+	 miRERkTUgixgA==
+Message-ID: <8d4dfda9-3dd1-468e-aa82-b9b5bbef2f5f@kernel.org>
+Date: Tue, 15 Dec 2026 11:39:13 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,86 +51,137 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 09/13] MAINTAINERS: remove inactive zswap reviewer
+To: Chengming Zhou <chengming.zhou@linux.dev>,
+ "Lorenzo Stoakes (ARM)" <ljs@kernel.org>
+Cc: Johannes Weiner <hannes@cmpxchg.org>,
+ Andrew Morton <akpm@linux-foundation.org>, Miaohe Lin
+ <linmiaohe@huawei.com>, Naoya Horiguchi <nao.horiguchi@gmail.com>,
+ Mike Rapoport <rppt@kernel.org>, Pasha Tatashin <pasha.tatashin@soleen.com>,
+ Pratyush Yadav <pratyush@kernel.org>, Alexander Graf <graf@amazon.com>,
+ John Hubbard <jhubbard@nvidia.com>, Peter Xu <peterx@redhat.com>,
+ Xu Xin <xu.xin@linux.dev>, Kairui Song <kasong@tencent.com>,
+ Barry Song <baohua@kernel.org>, Qi Zheng <qi.zheng@linux.dev>,
+ Shakeel Butt <shakeel.butt@linux.dev>,
+ Axel Rasmussen <axelrasmussen@google.com>, Yuanchu Xie <yuanchu@google.com>,
+ Wei Xu <weixugc@google.com>, Baoquan He <baoquan.he@linux.dev>,
+ Baolin Wang <baolin.wang@linux.alibaba.com>, Zi Yan <ziy@nvidia.com>,
+ Matthew Brost <matthew.brost@intel.com>,
+ Joshua Hahn <joshua.hahnjy@gmail.com>, Byungchul Park <byungchul@sk.com>,
+ Gregory Price <gourry@gourry.net>, Ying Huang
+ <ying.huang@linux.alibaba.com>, Alistair Popple <apopple@nvidia.com>,
+ Michal Hocko <mhocko@kernel.org>, David Rientjes <rientjes@google.com>,
+ Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
+ Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
+ Roman Gushchin <roman.gushchin@linux.dev>, Chris Li <chrisl@kernel.org>,
+ Nhat Pham <nphamcs@gmail.com>, Youngjun Park <youngjun.park@lge.com>,
+ "Liam R. Howlett" <liam@infradead.org>, Nico Pache <nico.pache@linux.dev>,
+ Ryan Roberts <ryan.roberts@arm.com>, Dev Jain <dev.jain@arm.com>,
+ Lance Yang <lance.yang@linux.dev>, Usama Arif <usama.arif@linux.dev>,
+ Kiryl Shutsemau <kas@kernel.org>, Dennis Zhou <dennis@kernel.org>,
+ Tejun Heo <tj@kernel.org>, Yosry Ahmed <yosry@kernel.org>,
+ Muchun Song <muchun.song@linux.dev>, Suren Baghdasaryan <surenb@google.com>,
+ Pedro Falcato <pfalcato@suse.de>, Jann Horn <jannh@google.com>,
+ Rik van Riel <riel@surriel.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ linux-mm@kvack.org, linux-kernel@vger.kernel.org
+References: <20261214-cleanup-inactive-mm-maintainers-v2-0-01225afefe67@kernel.org>
+ <20261214-cleanup-inactive-mm-maintainers-v2-9-01225afefe67@kernel.org>
+ <ayAC7-5MFPK4wEyk@cmpxchg.org> <ayAS-KtHz67wcL-3@gremlin>
+ <7C282A0F-7BD3-48E8-B166-8554BFAE7FC7@linux.dev>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <7C282A0F-7BD3-48E8-B166-8554BFAE7FC7@linux.dev>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-F_HID_OPT(report_length, 16, 65535) only range-checks the upper bound,
-so a report_length of 0 can be written through configfs.  hidg_bind()
-then programs that zero into wMaxPacketSize of every endpoint
-descriptor, and usb_ep_enable() warns about the bad maxpacket when the
-function is bound to a UDC:
+On 12/15/26 08:36, Chengming Zhou wrote:
+>> On Dec 15, 2026, at 00:07, Lorenzo Stoakes (ARM) <ljs@kernel.org> wrote:
+>>
+>> On Mon, Dec 14, 2026 at 09:53:35AM -0500, Johannes Weiner wrote:
+>>>
+>>> Chengming is very good. My understanding is that this is to prevent
+>>> the situation where people send patches that go unanswered. Since that
+>>> is no risk here, I would prefer to keep him on for a bit longer.
+>>
+>> To be clear, none of this is a judgement on people's suitability, it's purely
+>> about reflecting available bandwidth.
+>>
+>> And while it is about ensuring MAINTAINERS is up to date, I think it's only fair
+>> to set expectations equally for everybody.
+>>
+>> Obviously though, as mentioned in the v1 thread, this is all open to discussion
+>> in the community :)
+>>
+>> Chengming - do you feel you're likely to have more bandwidth for zswap moving
+>> forwards? Do you feel this patch makes sense?
+> 
+> Hi all,
 
-  usb_ep_enable: ep1in: bad maxpacket!
+Hi!
 
-Reject it at the configfs store, like the interval attribute already
-does for its own range.
+> 
+> Thanks for the cleanup. I agree with removing my zswap reviewer entry from MAINTAINERS.
+> 
+> My work has shifted to other priorities, and I no longer have the time to review zswap patches.
+> I’m so sorry I haven’t kept up with the mailing list for so long and didn’t let you know sooner.
 
-Fixes: 21a9476a7ba8 ("usb: gadget: hid: add configfs support")
-Reported-by: syzbot+7b70c4a6021fd49c4151@syzkaller.appspotmail.com
-Closes: https://lore.kernel.org/linux-usb/6a6cd7bd.1aa927e4.17d4bf.0004.GAE@google.com/
-Cc: stable@vger.kernel.org
-Signed-off-by: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
----
- drivers/usb/gadget/function/f_hid.c | 45 ++++++++++++++++++++++++++++-
- 1 file changed, 44 insertions(+), 1 deletion(-)
+No problem at all :)
 
-diff --git a/drivers/usb/gadget/function/f_hid.c b/drivers/usb/gadget/function/f_hid.c
-index 428635e580bb..2fdee3cfeb08 100644
---- a/drivers/usb/gadget/function/f_hid.c
-+++ b/drivers/usb/gadget/function/f_hid.c
-@@ -1407,7 +1407,50 @@ CONFIGFS_ATTR(f_hid_opts_, name)
- F_HID_OPT(subclass, 8, 255);
- F_HID_OPT(protocol, 8, 255);
- F_HID_OPT(no_out_endpoint, 8, 1);
--F_HID_OPT(report_length, 16, 65535);
-+static ssize_t f_hid_opts_report_length_show(struct config_item *item,
-+		char *page)
-+{
-+	struct f_hid_opts *opts = to_f_hid_opts(item);
-+	int result;
-+
-+	mutex_lock(&opts->lock);
-+	result = sprintf(page, "%d\n", opts->report_length);
-+	mutex_unlock(&opts->lock);
-+
-+	return result;
-+}
-+
-+static ssize_t f_hid_opts_report_length_store(struct config_item *item,
-+		const char *page, size_t len)
-+{
-+	struct f_hid_opts *opts = to_f_hid_opts(item);
-+	u16 num;
-+	int ret;
-+
-+	mutex_lock(&opts->lock);
-+	if (opts->refcnt) {
-+		ret = -EBUSY;
-+		goto end;
-+	}
-+
-+	ret = kstrtou16(page, 0, &num);
-+	if (ret)
-+		goto end;
-+
-+	if (num < 1) {
-+		ret = -EINVAL;
-+		goto end;
-+	}
-+
-+	opts->report_length = num;
-+	ret = len;
-+
-+end:
-+	mutex_unlock(&opts->lock);
-+	return ret;
-+}
-+
-+CONFIGFS_ATTR(f_hid_opts_, report_length);
- 
- static ssize_t f_hid_opts_report_desc_show(struct config_item *item, char *page)
- {
+> 
+> Thanks to everyone in the zswap community for your support. I’ve really enjoyed working with you.
+
+Assuming zswap folks would need your opinion/expertise on selected patches,
+would you have time to provide feedback if they explicitly CC you on these
+selected patches?
+
+Thanks!
+
 -- 
-2.53.0.windows.1
+Cheers,
 
-
-
+David
