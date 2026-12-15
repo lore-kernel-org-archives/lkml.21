@@ -1,145 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.12
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797378098;
-	b=n7W9lnATJbuDSj4KdCPfsl5oJ0fJnQztVU8WuLxdjjjjeQaUlENzErJD2YaLaDNHAY3b
-	 YKPmqUVoMX+hY4xqt9y/tYjOgjPkgAwyxn02hJcsvxDyewHB1f5BUPnWzCGnh2KZ9f4LZ
-	 6mheSetfs5GqWV8hHr6//XZjnRHVuHOGj5em5OyuiuCYu8Jv7MThPBywcU8Z/LmNrzOP9
-	 M+LEEUFtRAxEHDRO5/G4ddg3B0DjFAYcN6+qRfQErOe/J+FINKgbJu1rXx/O08EZZxKZz
-	 JRsG8ealmS2APLPllVeaWAIhe7uEb+c1HvnQaCM2BfR8GxVFvvEYniUXqMCFRox0u3A==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797378098;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ms-exchange-senderadcheck:
-	 x-ms-exchange-antispam-relay:x-microsoft-antispam:
-	 x-microsoft-antispam-message-info:x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=p+QYLymi47Zuva3N5Ovwz96bb7oxAaluMZeh0ocRoAc=;
-	b=IBhe4Kznbj9pmG6yet+Ck1gzdBxgczOQRs1nE/nQU61QKDtZeTwmFTF69I0L67gmlHE6
-	 cSW7TkwzOCLkzpprSdz8C7ufGcTR0SpsE+qSlDfCev5POUk2M7HOQXVxyie5AZ1K37z1i
-	 YGmVC4DRVzDCXjZBvcwdjRgFqxyHadEawwdsxIaBQNfuHfAi3/2FFzrwZnDHJ7lQdd7pY
-	 ezpbcHoLb82tH2e23xPtADEgOFGAgaqE2nXtphs3kaQrAq0SS0jx3h8aaefh5woq0Hv/w
-	 Tk8RVgTJEP75PsobZoDEMaqxV/WZhr0qs2FyUlckP0Xf88kX1e7oCoAxjnh9E3WknJg==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=microchip.com;
-	spf=pass smtp.mailfrom=microchip.com;
-	dkim=pass header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=selector1 header.b=YejHd3QN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.12
-Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010012.outbound.protection.outlook.com [52.101.201.12])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.176
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797378104;
+	b=yqkakMrUl87HC+87aGfZm5yGQFmJRmIRYOmUMsJxAPTGaAlIG+irgLJMOqrNJ3ux+NpY
+	 zQoMwxg86U+hJ4ax7JICMLVP37oUjViF2NXoW4/fvWajAqjBj2Uf5o+kLTUd66DrVvWSM
+	 6h7AA8jtCOQX9eI2QIgd7t8pKKxyyDSf0X6JRCQ21IC//9b9zAp7tpmHJmW+ZCx//32JA
+	 dCd/c+BrsJooUDzw6aP0Odt8jTlUAiZ49XUJSEL+VQ3ga7sdfjPr9RiPdDeLtVN3lu298
+	 ORhSvEEE3Hnf0tMl/c6tWrrSPZGV42BeAw//OfHLChX1rNC97zlX98HoI86LyEbGVwQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797378104;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=dOQLnfl0ugSbh/soYTTOo+c4IhgFQWwFtHlLLiM4ST0=;
+	b=E+gyBaAf1r30OIYa/mYQ5QQRZU1IKHhuSTpFQrgQyhDChXNfB/sFGWR3MCu7A7DwbuKh
+	 Km65aQ2vJhsi1SW8w3GR8To1ziCLpDuCgHMDqPGw0YftTnky30j/0LaL1DW1LHUTtGKK9
+	 BIzawqdTI5KDk6cETgEMZX6k3fmVbkUgjyHNypAg+Xhz3/7CdInFSDjRYSsPVJLum3mgj
+	 gfPnpjwoGX398RBnpngYuAHeYziFI3FBM+boYb5w8k5MPeQzOfP9XHaI1Ke4as+efWEvG
+	 ng543zoPfBaz5Nc9vYMOXVQuum3LyrXbGqELnNujDs/RSwJ5RWLb6lFAifqFFAY/17Q==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SLnVBnlH;
+	arc=none smtp.remote-ip=209.85.160.176
+Received: from mail-qt1-f176.google.com (mail-qt1-f176.google.com [209.85.160.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B42BE606A31D;
-	Tue, 15 Dec 2026 23:41:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B42BE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=microchip.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=microchip.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E33A7606A685
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:41:43 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E33A7606A685
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=microchip.com header.i=@microchip.com header.a=rsa-sha256 header.s=selector1 header.b=YejHd3QN
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=IUmPDmDxIji2/NXwouNRPtmF08JP+UOA/ASEsmi1gq6EAx64IMlwLenq4ZLb4rFk/yVSJ/31gaFxT/kC2Daq4UxNsaE7BLEybpSow8pyIhNw5UUqAySdFfZdlpwzLUp55uxoFKVf9M4UCrvKyoUVyE5Q8NxzsV+9/fuY1C4SZnoLOLVwVViRnfPaDfBmj+Sjm7pmg7FhkW5KP8PHE+gwWaIDXa83ncGFMGvflLjMhLxGKBTJgnL0COXTY+fKOuQeiviOb4boPR4pZcF0xiNHqTuTK1UA+Bdaup7whK0rgmuWYlpTIwQI1x9nvIB2QkEMYPoePlpqKzW5lf0XMUyUaw==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=p+QYLymi47Zuva3N5Ovwz96bb7oxAaluMZeh0ocRoAc=;
- b=tvd9s2QODMRAvcdwz3e1/Y/L4QvgegkzAsLANRJE7541xlA6m7ipuciNPGy1fhjdG/1O5DpFKe7AK7HMSv8U8og17DGFk6n2GDEn7e6Lb7pXqeNhyW2SirNsLLUoPOrj6bLKM9XzbUFROEs7FCbM4NK+mUrkBkJflNRZHrNYGYPp1D2eUoOMeCk6jv32fQS8IHCvpSPcTgoWF773DlLVBC19fuZs5LYAbrLY2Rs9zQjf5REaVWkDx4q0qpsnQ1rts5Yoc2dII5RxQ9fSVn8uOiNbN8dXpezVGOrm/rKsVzfOKCFSVSrGkF1YIXQI2GFJmXRT1qDV7K0NNkHSBDKNLw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=microchip.com; dmarc=pass action=none
- header.from=microchip.com; dkim=pass header.d=microchip.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=microchip.com;
- s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=p+QYLymi47Zuva3N5Ovwz96bb7oxAaluMZeh0ocRoAc=;
- b=YejHd3QNfyJOD5m99yX5A/cVoT2A9HJQ/6TIomWh3O0G5DfY6vMKRYMGO+kdG/XNUJtAepPvZvBaJRpNUawtpc6wwXXiCyvxhC9O+e17oUsVX8nGQ+KFjJRxv/jePr2ZOA1BeKariu0Ze5sLNqM24QFhuCkubTdRvF0+ZkGxzaLDxHJaKmpTSCvNWaEyTw3NlMFHGebOZ3JbfoejnpEdqGOdPk/hWXjC5NnsSuqb7KtzvVnrItQa3YF9ONc9k5Cn0qdfaR/ZeypDd4AcVbeSbG5/CzQ4s7sJCZ2HOX4MevtdvhH8P3oyAfVUinhRBHvkmLAMBCZ1SvftMlzuwmmAJg==
-Received: from DM3PR11MB8736.namprd11.prod.outlook.com (2603:10b6:0:47::9) by
- LV1PR11MB8790.namprd11.prod.outlook.com (2603:10b6:408:2b1::16) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.18; Tue, 15 Dec
- 2026 23:41:34 +0000
-Received: from DM3PR11MB8736.namprd11.prod.outlook.com
- ([fe80::caa6:2f2c:cd5f:90d9]) by DM3PR11MB8736.namprd11.prod.outlook.com
- ([fe80::caa6:2f2c:cd5f:90d9%5]) with mapi id 15.21.0709.015; Tue, 15 Dec 2026
- 23:41:34 +0000
-From: <Tristram.Ha@microchip.com>
-To: <nb@tipi-net.de>
-CC: <theo.lebrun@bootlin.com>, <Conor.Dooley@microchip.com>,
-	<andrew+netdev@lunn.ch>, <davem@davemloft.net>, <edumazet@kernel.org>,
-	<kuba@kernel.org>, <pabeni@redhat.com>, <UNGLinuxDriver@microchip.com>,
-	<netdev@vger.kernel.org>, <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH net] net: macb: Fix MAC phylink capabilities so that it
- can activate rx flow control
-Thread-Topic: [PATCH net] net: macb: Fix MAC phylink capabilities so that it
- can activate rx flow control
-Thread-Index: AQHdiRo+INLA8p3KJUaCR/pn1i5qgrdXfSIAgAdJAsA=
-Date: Tue, 15 Dec 2026 23:41:34 +0000
-Message-ID:
- <DM3PR11MB8736BFA85DFEF3A985317775EC5F2@DM3PR11MB8736.namprd11.prod.outlook.com>
-References: <20261211025047.12777-1-Tristram.Ha@microchip.com>
- <89c5557aa4c073cb7d2c9d641c3bbba1@tipi-net.de>
-In-Reply-To: <89c5557aa4c073cb7d2c9d641c3bbba1@tipi-net.de>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=microchip.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DM3PR11MB8736:EE_|LV1PR11MB8790:EE_
-x-ms-office365-filtering-correlation-id: 23c69072-8a76-40ca-6a32-08df5b04f402
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|23010399003|366016|1800799024|376014|18002099003|22082099003|38070700021|10067099003|261009223027099003|261021123027099003|261102123227099003|261026140227099003|261022105027099003|261026121527099003|261021121427099003|261028144727099003|6133799003|11063799006|4143699003|56012099006;
-x-microsoft-antispam-message-info:
- zqtjsyY15KahyJ/5akdlfbr4f2Vi+sJy4UYGi+Jh2IixvoaULW90dUezyM+/L3O2Ps8A42M3D3LsD98+XNQYE1CC3ch6lNC0ZIBBC9G0fmodtDFGw7SQSyWbJIRmnUGRFREd9ZGlnIGTdC0/F+t3MNdOA7GnrkPLhh4lwJuHJCLYOnkDgGlSQARWOiHJHp+Y59dsI6n6zMFUJzGO2NX1DuxKUwVYDpRgdaT8uJEfmpNMxfeMyShzXDQqXsKG/Wj1FztkxTpgwvB6cdMvXcKEUdXjXDlUwWY5T1adwVHzqMgrrcUuFBas6qoT0z0B7Os/TkmqE+lUcsOhUO0IXKj67ypvhEusRoFqyRjcw5eTy5RUezXjC7KS+/yLwGmNa39wxyVl8Bi0s12VcoiP37mS+bZl7Kvf4aZIh96C80zdXT/886bqB/8vxM17cr0nNmsQylNc73TmyPg2r9kvJgkruT/eDO6oGJX6Hw2kxuD6jwPEwXVZSca79CZPfq8DKfou0YOVniE+OSvqkkQI4I6cFFH5ycLqA/nG3VqZWtQu8glK1o7xPkDb0Uk8sRHkA7Gv2uGmBb14iSWfOJmr8Mr6IVl5+i5+6B0zAmTxlRRIhUwwInifQk9pVfMCT6NhZyW5/uhhwg1Udepc1EEdwGkTfnTTSu4Wxu8Gkq63/Ai1/XptkNnbgHix8tu6i1yfehSc9j5nZKX2qL60rvQ84njKJPeF4e4Wdtm0w8jtlsoFA3M=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DM3PR11MB8736.namprd11.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(1800799024)(376014)(18002099003)(22082099003)(38070700021)(10067099003)(261009223027099003)(261021123027099003)(261102123227099003)(261026140227099003)(261022105027099003)(261026121527099003)(261021121427099003)(261028144727099003)(6133799003)(11063799006)(4143699003)(56012099006);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?iso-8859-1?Q?IDSnwEXrn643eCDX6dHae2gGJ/peUYEyzTLDw3/kqb5MAffQ72H86Q1HiX?=
- =?iso-8859-1?Q?bZJZ/H3WkdlGCwYAHUk0/5c9hwfoWAkBD0usECQULqpfRDJr6DiFVsWpDH?=
- =?iso-8859-1?Q?eV/i7oP6XJ5ltQmtdvzxA93+51Xgmno1IGfuHlltc6kO0mGvWpKFFAk7cM?=
- =?iso-8859-1?Q?NFWBze8L+iNfRDDVJPro6D8RRFiP0FaX2ljuLnEFPNmmb34BUi0ISBVukB?=
- =?iso-8859-1?Q?EO6evSaiTd+jVkn9UpGgvARQq5RJfiHzW9fdBSgJRkMUjjWahPMJhHxyRw?=
- =?iso-8859-1?Q?5tAixpFJPUsRGjB3Za+Lyrz+9kE3lTRhSZhtO8VwHfJcOYDFKgFjH+KKLj?=
- =?iso-8859-1?Q?jeBDJnU/yDfcQwhBGTkf/cqGVQOBEHbLhJcZSqMlXDzDXRexsBunxzYOFa?=
- =?iso-8859-1?Q?DUsHXapX/g/Ww3f0WCAIx6+xbzRDiZpA2+LcG9OCxrHtPlLBB1rqpmIiCs?=
- =?iso-8859-1?Q?pjiaNrPD+z8WuwgIaGv+qRm/4qESMp+zkJhBkog593kDdEWwllXudfmBf5?=
- =?iso-8859-1?Q?l4clwUbOJGE6jUbnKZgWv1AEcjQvzJoV95ajyY71RwWaMjefNHJnr5GLqM?=
- =?iso-8859-1?Q?XxPckH3V0JD1IUIkYdV7YLB+U+AAKQLx9Ug7z8UWN4X55EApMY4DV9RfQA?=
- =?iso-8859-1?Q?H+ig41V9BcquxCWJhWssSX/z5YBJwEBgBnuFyVXsTarawWVZf6ipVfXp50?=
- =?iso-8859-1?Q?AQevAl8hfgLysO2G33FPucFAqPiyKDJwAYraOPGD8kPrWDGxfjXTy9Vc+z?=
- =?iso-8859-1?Q?O4JNlWQ6HpU3uxdd+I2us09KNeoXoJkO2r7F9Rt8ngwUcw4KJ+mrM3Dn1s?=
- =?iso-8859-1?Q?Fh+wMYHxNnKoOETkrD+H8hHGVz6DAu8hlD53+JkmPSUqO2MCtYkxKPjClK?=
- =?iso-8859-1?Q?vmlN4FuxOrFQBPPP1B2JARX0IObksxVR542hMxirF0bvWyk80CDbHvkJvP?=
- =?iso-8859-1?Q?Opgv+CkgcHjfm/nYYaKHsfwkNpF7QZjuQBD3X+o/TT7vjIHeWuReMJMBp4?=
- =?iso-8859-1?Q?5mrJA56Lq1f9+Zv2qZePb4N7Bal5rmBZ8V/Ss+ZKfpAS6TQMzHwzta2HQA?=
- =?iso-8859-1?Q?QAt8xkl4IYS30qbyX2XVmNWvt0M/Dv1Dap+MOXfVrRXVJ/JL+TH/KM6n/2?=
- =?iso-8859-1?Q?RnCG0bCqywuG49jx4LwPl92fuhKSsxhi8jhgsnpOaV+l6V8aE85mRy6I7v?=
- =?iso-8859-1?Q?2aqyh3Zv4hdEqjxUlnBOKvNi02EaVemLJ2GJJ8DesK/l3ZeOLSzE6jmsUW?=
- =?iso-8859-1?Q?GVtDmkuct33SsGBB2a4t/xZOQbN4LZK+pbdJdVLvOEYT6yRtGbcXMP5PT/?=
- =?iso-8859-1?Q?XqN33HD4tDvKGHxIYxjNs95j5jhPDEmqFzyy9Jgz0KEtT4Qiyh5xWBkScX?=
- =?iso-8859-1?Q?UOKz0IRyMGSDtl5QnPEByPsnzKCfbd1xctiEoS4RRU5D+zH8lSVDtR1wcI?=
- =?iso-8859-1?Q?aajSrcSMTwr1MxqeOigDxXQ97Imx5WgMb9RM+DhtDNSj0SbLUTrZ3tzMfn?=
- =?iso-8859-1?Q?OMqNJA4+aUSmNB1fuICojf2l5d/UA8Bs2oTxJOS5LnHUqTXuS+YtXRK1Sr?=
- =?iso-8859-1?Q?8GZjhajqyNZ1jC+lYUoiCyR7othElduvoWU+wf6DIfAg9HZlp1PWpM9Dkx?=
- =?iso-8859-1?Q?LhycRMrzLQs0ug08vATq0N9nm53V/7SEE6e2Eid4XP3FopxCTJfMKEL/V9?=
- =?iso-8859-1?Q?9+vfoskth2uxBORRLVtfgst2ly/n22QF1B8A/U2tfMfVH9LXkwrUaom0Tn?=
- =?iso-8859-1?Q?y5v62XkYifqfNJDhR7vMrHV7t8itggJY/0xMeZeUPPNCsMU57zegZCfsxm?=
- =?iso-8859-1?Q?krpXCOUmTw=3D=3D?=
-Content-Type: text/plain; charset="iso-8859-1"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SLnVBnlH
+Received: by mail-qt1-f176.google.com with SMTP id d75a77b69052e-55ade1de0b4so12681891cf.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 15:41:43 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797378103; x=1797982903; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=dOQLnfl0ugSbh/soYTTOo+c4IhgFQWwFtHlLLiM4ST0=;
+        b=SLnVBnlHKOVFwvaAjNtBM+3azQoCbMCwpAnRF2esxZB+VpoflhJCJyp2Q//ibpSIN4
+         uy4xT5ZDsu2ovAoWaJ4LVOHqrvmE5SLRssqF1vA3n+vKA5HF3k2DtT4xsxXvwR1x2qVK
+         NIwwnzcqPyySVMSmJKxP7Ru6XITWOB9jAz0THen333MmhEMTeibKPxUCOrcJ2BKHGWgO
+         Z5dy0t03OWgjTtEI48hjZYnxMs8304Q/pLpfroTqkrGdbtoPZkc3wH3uAIS8SZmXxLwM
+         Tqz9WYOA5OSOC8CHWzRGkoqaTryrgzosxG0HbOJWadbQ2jcTKl7Ld0eRMm67/eSde6QA
+         vhpA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797378103; x=1797982903;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=dOQLnfl0ugSbh/soYTTOo+c4IhgFQWwFtHlLLiM4ST0=;
+        b=AW2kG/4JzqQGn+1QxcsuP/zqwxrTKdphbbolgsJtG2rbn0iBVZDuzQiSBrpjqbteVH
+         /5JaUjBrw5pr3vUOyCHYKb9rhWWx7ooKtG20CWEYc1SZbOnIQTT9hLhC7pULSHoZkfLR
+         Bd53geBmeUkCI7Xaut9FcqwgwRedNIwW9H5ZglEDEkovb3zf2/FINdcxqijOqioD7zw2
+         m8zcnE/J6C3KuOfy72EBATpQsc+JkOHlRMiVTrTOSQQADgZEtFDLA3vhPnuI1LUThn/H
+         O1tsFCrZ4pTE6qyakZNJKySqC91fLFHs3zbsUhv6qpV0z/3lslHZe5zWD8Asiv6i2gdR
+         /AHg==
+X-Forwarded-Encrypted: i=1; AL+hErEnXGHREG40Lvt832PNXU9bMDoo4MgFnZzMUoDy0EfZkYobRhbOagspvDVWsgkJZZZtIeJ6oqFU0h3aT3U=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFlzb8AKbs+2/LnjIHxztd0eNN/AGLRoV6VIbQxSC981hucVuwl
+	9rYno2IzXSiOe9D6+MWvjasuhRTocJj75AeFNiF3Kvf7eglGYiraGQIw
+X-Gm-Gg: AZFdTZeyQeEzpBkNeLVdVLQwwzP2HY2l63cvlG8goW0KKDGNe7jyy4eANwfbV09ozqW
+	pVaGBrwaMwZ96q7A/Q/AQLKGGvc7rtZ10qwvPUvRUSuJEAzgRQLwGz3lLdP2rpAmoFMcTS/8oKb
+	i40hg+kzVsRAdKCutGbNBMy4As63Eu787q5tpZ7LexmWHdbxKrg4vddMAI+rty5p+f7H+hwwpO2
+	qlUTdG7xawU4Mr7nsPyOC+scxxTnKlaE8UqhJ0x8AmjFj3a7bDeArQogaLICjJXVBUEt0ckfDO0
+	dENVauPObbMUWM/1nPkCC9xnbHJs6UwPW1isedSe354vaJQ2RQjphzWU/Jjr12khWW+qYyKgIoF
+	zjY8RC+9M/vKZpyiH35OO5cu7k4L+4m7EEy6mLu9r7rnPa0w1oW1Hq6ad9kr/oHb7bF3ANoCd/+
+	J07MMyzQaLwbS7JcPtw/M+S12ZxbLtMhApDEZvjeKBOlAgWK3yJUYCLFP9ypYLOhqkeu8Iq0hPf
+	3qTSoWPOazkzF9ynUaCZ8R0V+xjkziM5Xk8SyuDTpXezDhMp3h2PMbTFjyw65ir3TpTW4hTBBU1
+	tEOpLPI2m/D9X7c4bEWO0OOoxcY=
+X-Received: by 2002:a05:622a:a609:b0:560:26b2:8714 with SMTP id d75a77b69052e-5603dd93c1amr17019211cf.24.1797378102800;
+        Tue, 15 Dec 2026 15:41:42 -0800 (PST)
+Received: from localhost ([2a03:2880:31ff:24::])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e086ee4sm6221871cf.6.2026.12.15.15.41.41
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 15:41:42 -0800 (PST)
+From: Mohsin Bashir <mohsin.bashr@gmail.com>
+To: netdev@vger.kernel.org
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	shuah@kernel.org,
+	juanlu@fastmail.com,
+	bobbyeshleman@meta.com,
+	dw@davidwei.uk,
+	linux-kselftest@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH net-next v3 02/11] selftests: drv-net: Add tc-flower police offload test
+Date: Tue, 15 Dec 2026 15:41:27 -0800
+Message-ID: <20261215234136.574254-3-mohsin.bashr@gmail.com>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <20261215234136.574254-1-mohsin.bashr@gmail.com>
+References: <20261215234136.574254-1-mohsin.bashr@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -149,75 +106,186 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: microchip.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DM3PR11MB8736.namprd11.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 23c69072-8a76-40ca-6a32-08df5b04f402
-X-MS-Exchange-CrossTenant-originalarrivaltime: 15 Dec 2026 23:41:34.1485
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 3f4057f3-b418-4d4e-ba84-d55b4e897d88
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: riME6yKkF0Qfji1K79DNfzPR1jew9DLIdx0zKyXzSj9k0Oo9DiO7CN+sEtIZt1iGapPYgGucyl3TDttrdyK0K9kf0afGXGUa+EKx9UOMuuQ=
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: LV1PR11MB8790
+Content-Transfer-Encoding: 8bit
 
-> Subject: Re: [PATCH net] net: macb: Fix MAC phylink capabilities so that =
-it can
-> activate rx flow control
->=20
-> EXTERNAL EMAIL: Do not click links or open attachments unless you know th=
-e
-> content is safe
->=20
-> Hi Tristram
->=20
-> On 11.12.2026 03:50, Tristram.Ha@microchip.com wrote:
->=20
-> > [...]
->=20
-> > Fixes: cc0a75eb0375 ("net: macb: convert to
-> > phylink_generic_validate()")
->=20
-> Shouldn't this be d7739b0b6d15 ("net: macb: fix for pause frame receive
-> enable bit")? That one moved PAE to rx_pause.
+From: Mohsin Bashir <hmohsin@meta.com>
 
-The mentioned commit is the one that mac_capabilities was set when the
-phylink model was used.  The macb_mac_link_up() where rx_pause is used has
-no problem.  The issue here is rx_pause is not set because of the wrong
-mac_capabilities.  I have not verified that commit d7739b0b6d15 worked
-correctly, but previous versions before phylink change did not have this
-issue.
+Add tc_flower_police.py to test tc flower police offload, starting with the
+offload flags. A skip_sw rule must be reported as in_hw and a skip_hw rule
+must not.
 
-> > [...]
->=20
-> > @@ -1122,7 +1122,10 @@ static int macb_mii_probe(struct net_device
-> > *netdev)
-> >               bp->phylink_config.default_an_inband =3D true;
-> >       }
-> >
-> > -     bp->phylink_config.mac_capabilities =3D MAC_ASYM_PAUSE |
-> > +     /* MAC cannot send PAUSE frames so the correct advertisement is
->=20
-> It can, via NCR TPF. The driver just doesn't use it?
->=20
+The rules match on the destination IPv6 address, so the test needs
+LOCAL_PREFIX_V6. Tests report XFAIL if the device does not offload the rule
+or hw-tc-offload cannot be turned on.
 
-I am not sure what you meant about able to send PAUSE frames as rx_pause
-is only used and tx_pause is ignored in macb_mac_link_up() because the
-hardware cannot send PAUSE frames.
+Signed-off-by: Mohsin Bashir <hmohsin@meta.com>
+---
+ .../testing/selftests/drivers/net/hw/Makefile |   1 +
+ tools/testing/selftests/drivers/net/hw/config |   2 +
+ .../drivers/net/hw/lib/py/__init__.py         |   4 +-
+ .../drivers/net/hw/tc_flower_police.py        | 104 ++++++++++++++++++
+ 4 files changed, 109 insertions(+), 2 deletions(-)
+ create mode 100755 tools/testing/selftests/drivers/net/hw/tc_flower_police.py
 
-In my hardware version that never works, and the datasheet does not
-mention that capability.  If you can make it work maybe you can submit the
-new code?  Then maybe this change needs to be conditionally set depending
-on macb_config.
-
-> > +      * MAC_SYM_PAUSE | MAC_ASYM_PAUSE.
-> > +      */
-> > +     bp->phylink_config.mac_capabilities =3D MAC_ASYM_PAUSE |
-> MAC_SYM_PAUSE
-> > |
->=20
-> EMAC never sets PAE. So I'd make this conditional
->=20
-> > [...]
-
+diff --git a/tools/testing/selftests/drivers/net/hw/Makefile b/tools/testing/selftests/drivers/net/hw/Makefile
+index 429cb545a4f0..809d84358d95 100644
+--- a/tools/testing/selftests/drivers/net/hw/Makefile
++++ b/tools/testing/selftests/drivers/net/hw/Makefile
+@@ -47,6 +47,7 @@ TEST_PROGS = \
+ 	rss_drv.py \
+ 	rss_flow_label.py \
+ 	rss_input_xfrm.py \
++	tc_flower_police.py \
+ 	tls_hw_offload.py \
+ 	toeplitz.py \
+ 	tso.py \
+diff --git a/tools/testing/selftests/drivers/net/hw/config b/tools/testing/selftests/drivers/net/hw/config
+index 081155bf7847..f16d22215f09 100644
+--- a/tools/testing/selftests/drivers/net/hw/config
++++ b/tools/testing/selftests/drivers/net/hw/config
+@@ -13,8 +13,10 @@ CONFIG_IPV6=y
+ CONFIG_IPV6_GRE=y
+ CONFIG_IPV6_SIT=y
+ CONFIG_IPV6_TUNNEL=y
++CONFIG_NET_ACT_POLICE=y
+ CONFIG_NET_CLS_ACT=y
+ CONFIG_NET_CLS_BPF=y
++CONFIG_NET_CLS_FLOWER=y
+ CONFIG_NET_DEVMEM=y
+ CONFIG_NET_IPGRE=y
+ CONFIG_NET_IPGRE_DEMUX=y
+diff --git a/tools/testing/selftests/drivers/net/hw/lib/py/__init__.py b/tools/testing/selftests/drivers/net/hw/lib/py/__init__.py
+index 4077f5f1a1be..96f2f5659c23 100644
+--- a/tools/testing/selftests/drivers/net/hw/lib/py/__init__.py
++++ b/tools/testing/selftests/drivers/net/hw/lib/py/__init__.py
+@@ -23,7 +23,7 @@ try:
+         NlError, RtnlFamily, DevlinkFamily, PSPFamily, Netlink
+     from net.lib.py import CmdExitFailure
+     from net.lib.py import bkg, cmd, bpftool, bpftrace, defer, ethtool, \
+-        fd_read_timeout, ip, rand_port, rand_ports, wait_port_listen, \
++        fd_read_timeout, ip, rand_port, rand_ports, tc, wait_port_listen, \
+         wait_file, ctl_file_write, tool
+     from net.lib.py import bpf_map_set, bpf_map_dump, bpf_prog_map_ids
+     from net.lib.py import KsftSkipEx, KsftFailEx, KsftXfailEx
+@@ -40,7 +40,7 @@ try:
+                "NlError", "RtnlFamily", "DevlinkFamily", "PSPFamily", "Netlink",
+                "CmdExitFailure",
+                "bkg", "cmd", "bpftool", "bpftrace", "defer", "ethtool",
+-               "fd_read_timeout", "ip", "rand_port", "rand_ports",
++               "fd_read_timeout", "ip", "rand_port", "rand_ports", "tc",
+                "wait_port_listen", "wait_file", "ctl_file_write", "tool",
+                "bpf_map_set", "bpf_map_dump", "bpf_prog_map_ids",
+                "KsftSkipEx", "KsftFailEx", "KsftXfailEx",
+diff --git a/tools/testing/selftests/drivers/net/hw/tc_flower_police.py b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
+new file mode 100755
+index 000000000000..fb4fe2ec6901
+--- /dev/null
++++ b/tools/testing/selftests/drivers/net/hw/tc_flower_police.py
+@@ -0,0 +1,104 @@
++#!/usr/bin/env python3
++# SPDX-License-Identifier: GPL-2.0
++"""Test HW offload of tc-flower rules with a police action on ingress."""
++
++import ipaddress
++from lib.py import ksft_run, ksft_exit
++from lib.py import ksft_eq
++from lib.py import CmdExitFailure, KsftSkipEx, KsftXfailEx, KsftFailEx
++from lib.py import NetDrvEpEnv
++from lib.py import set_ethtool_feat
++from lib.py import cmd, defer, ethtool, tc
++
++
++def _setup_clsact(cfg):
++    feats = ethtool(f"-k {cfg.ifname}", json=True)[0]
++    try:
++        set_ethtool_feat(cfg.ifname, feats, {"hw-tc-offload": True})
++    except CmdExitFailure as ex:
++        raise KsftXfailEx("Cannot turn hw-tc-offload on") from ex
++    res = cmd(f"tc qdisc add dev {cfg.ifname} clsact", fail=False)
++    if res.ret:
++        raise KsftSkipEx(f"Cannot add clsact qdisc: {res.stderr.strip()}")
++    defer(tc, f"qdisc del dev {cfg.ifname} clsact")
++
++
++def _local_prefix(cfg):
++    cfg.require_ipver("6")
++    prefix = cfg.env.get("LOCAL_PREFIX_V6")
++    if not prefix:
++        raise KsftSkipEx("LOCAL_PREFIX_V6 required")
++    net = ipaddress.IPv6Network(prefix, strict=False)
++    if ipaddress.ip_address(cfg.addr_v["6"]) in net:
++        raise KsftSkipEx("LOCAL_V6 must not fall within LOCAL_PREFIX_V6")
++    return net
++
++
++def _police(rate_mbit):
++    return (f"action police rate {rate_mbit}mbit burst 1m "
++            "conform-exceed drop/ok")
++
++
++def _try_filter(cfg, rule, action, pref):
++    res = cmd(f"tc filter add dev {cfg.ifname} ingress pref {pref} handle 1 "
++              f"{rule} skip_sw {action}", fail=False)
++    if res.ret == 0:
++        defer(cmd, f"tc filter del dev {cfg.ifname} ingress pref {pref}",
++              fail=False)
++    return res.ret == 0, res.stderr.strip()
++
++
++def _add_filter(cfg, rule, action, pref):
++    added, err = _try_filter(cfg, rule, action, pref)
++    if not added:
++        raise KsftXfailEx(f"Rule not offloaded: {err}")
++
++
++def _filter_info(cfg, pref):
++    data = tc(f"filter show dev {cfg.ifname} ingress pref {pref}", json=True)
++    for entry in data:
++        if "options" in entry:
++            return entry["options"]
++    return None
++
++
++def _check_in_hw(cfg, pref, expect=True):
++    info = _filter_info(cfg, pref)
++    if info is None:
++        raise KsftFailEx(f"No filter at pref {pref}")
++    ksft_eq(bool(info.get("in_hw")), expect, f"in_hw for pref {pref}: {info}")
++
++
++def _ctrl_rule(cfg, i=0):
++    # The rule sees no traffic, so its address is not added
++    net = _local_prefix(cfg)
++    if i + 1 >= net.num_addresses:
++        raise KsftSkipEx("LOCAL_PREFIX_V6 too small for the control rules")
++    return f"protocol ipv6 flower dst_ip {net[i + 1]}"
++
++
++def offload_flags(cfg):
++    """
++    Check that a skip_sw police rule is offloaded and reported in_hw, and
++    that a skip_hw rule is not.
++    """
++    hw_rule, sw_rule = _ctrl_rule(cfg, 0), _ctrl_rule(cfg, 1)
++    _setup_clsact(cfg)
++    _add_filter(cfg, hw_rule, _police(100), pref=10)
++    _check_in_hw(cfg, 10)
++    # A software-only rule only needs flower and act_police
++    tc(f"filter add dev {cfg.ifname} ingress pref 11 {sw_rule} skip_hw "
++       f"{_police(100)}")
++    _check_in_hw(cfg, 11, expect=False)
++
++
++def main() -> None:
++    """Ksft boilerplate main."""
++    with NetDrvEpEnv(__file__, sw_test=False) as cfg:
++        ksft_run([offload_flags],
++                 args=(cfg,))
++    ksft_exit()
++
++
++if __name__ == "__main__":
++    main()
+-- 
+2.53.1-Meta
 
