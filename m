@@ -1,106 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.14
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797346280;
-	b=l+KWskf0xUSln53jsrbTJnDIN4ypzNnaYLnKjSJ1RXJMaTXV95t4lLs/M2kV2zWPfaYd
-	 Q3v2eUaRFe/YqJznCi1Minz1VOi00DGkYJuhwJWpnXzAa2bB7sYbRcK/juBzYlD/5+UHf
-	 kZ68cVWEK2OgoZ/lntFda0oGliFpg9idv9uyllAFLZovFps2zjxic9NLuxt6PSG9av1FX
-	 oK5TGuEkoF3XSkVck4nu/THImGM//KpOm8a8injeFVFunYlgkf6G7psOWM1DAGmk6cPJZ
-	 9+334peJoHWThSfXfL//eXoAvRIQZQRRAdRVvG+g9Jla9k51xTY+F9atOjhss1+fp8g==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797346280;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=5r+kSG3OxX53wlIwAol3bzRBwrbUlrGTfxdYXW8p84s=;
-	b=Z7ZrHkpP8eUYiLjG6sLsyiCxLNSkWuKLiqHItGRxSYb2VZEFW0bWslbWLFForQPGWmd5
-	 6gdfqaMMsIFXPNcMgsAG8OzXJ/39Nm+Gj9mXIsdVSKsLL1tOfmbHG6UuwysZ1MQ3lGzbM
-	 dY3gehjN00xgLLWBwaTcd6ra/Alk6TwUsgKDjMRIJnyZl4Gqn+b2+TlmnOhlSdDb5Od0x
-	 NQ+CnDLrF0rFniGylzrSQ/PRv7Ea3+VtiRyXe/RSb0yuGb1qtfGkrlf8mDYWtZuTEQpd7
-	 +VavlmzwVi4EMVVtNxUJFm2Ty4GUT0fjcq6vwqjJrNK8KzrDYwGYKhKNuAmk6QDC/cw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jPILJyTj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.14
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012014.outbound.protection.outlook.com [52.101.43.14])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.48
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797346323;
+	b=0hZAGXTH70FoI42I7Nxb1okv9CzCkw0yFCmz/SlECk74A4wHx4w4HKTJIYkmIz9GBpPt
+	 lXyUT86G2NKb8NJTvqHC0kEjjN51x7bgTzcgtv1Y4R1mo76DWt107++GoVWIFPH9gSEF6
+	 RL0BvzMPcY0SmZhbJgx+GE2HpYKc6sdHaKba6CV2H1bKv6i83laA1ZfjPJHNgS2En6SqD
+	 hlZQJbAMapyeewzAcxZIr+Vx61FxJ6WtyPppcFmvcbd338UN2d+XHRboYEZKqwBtQsNP7
+	 XRIPzWstUWy8fJfPvI7X6xSwde7CelD3kscOrOWJ4BaY9i8CiRhEmfuVYQJtQYsJnag==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797346323;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:Message-ID:To:CC:Subject:In-Reply-To:References:
+	 X-Bat-Referred-Message:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=cuvOo88Mbf+0qs8SkcebNxVspSWWbzC+RzS3nTQO+Po=;
+	b=aAKhfCpKPh56yNXBb3T6WtengSsGzZwK18WlMIUjgVypxLgzkFp75LKjwoawQUJYJT51
+	 /e89a4tL4JQ6UFk1xhoRWT2m4ojY3768w1Dhytx1v1j+c5k3/Y/482h0Gw+viVPm915ii
+	 aIdSoj1v4YXROuasoWoeB7H49Dyqxdn60I2OWgSAqxbVj0hZHJqfEJISxd6As4KII0yJH
+	 8NbkoaNXrQHw0lVj8iIBfF7kzRkmQaYz3NyBQOMtJts3dGXyx2zEHXKjjUeqUu0NRwC+0
+	 7V3Eex6ZhImJu84Nw8Gmh+RA1N5iP+kVG6xckb4Y3rXRlNG8U89YP49SHUZwZyqZ/4w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IQ7g595s;
+	arc=none smtp.remote-ip=209.85.167.48
+Received: from mail-lf1-f48.google.com (mail-lf1-f48.google.com [209.85.167.48])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98C83606A31D;
-	Tue, 15 Dec 2026 14:51:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98C83606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D6C67606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 14:52:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D6C67606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=jPILJyTj
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=tfjB4q3fUtPyJ/VOsaiLFHXsf0TyD31nT3WqPpIUOaRhdeHzIsffdHG4SybEAvchEhlRxt/aZA6nbOicugFjAw2Mw0yfcfOryR/ofGIkzqoCqfLS177FNzJUAWzcyi4Cz/VIuk513e0+vxTmdGj8NwOnwxmpJdqxv1I0E+YMGKxcjO9EmiHWCDiFnZZ2zGfuXoYZ053ah6XERny8xr4pmzilbHspu6dpFEjKW+1JIHhTFMvk9oTcOyPvLZez0mq5Le9+jxHY7Il2yhSAvKT1xLy5pnUPmVOVTKSW94s9pkv4PseepETAoTvc1spUnMK9Tbvh40eG9YPcSayol7Kqmg==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=5r+kSG3OxX53wlIwAol3bzRBwrbUlrGTfxdYXW8p84s=;
- b=y1XGBd7F1eCLTVCJr+LUbQXH8ITmCc8Nm2n8ezKI8QQNJQ/TgL9KOdonhL4GpmqKuKjEofwEO8lyZVIO96qitsFsjcJbMrFpSIVKCBtTuNQ9DhUgygS2eGNMdHzapx14Hwp5k1EBrEacsmTWWJCVHIJx5Opst0Pl54OFnButVi8BJO6zuLqScUcNRiFOu5RSjmfpbrShrTCwF4Hkc9eZREG49IO+nNlY61hwnAhVAm9dvG0iQ+1nWC48wsyPVp7slIemPRMEPGp7y6cy52zpvGp7BeJfgbAZFACQKP9Uf3qEjnyeg+bvVY1Ca6g6HHrGfygqiqz0wttPM4w3W4ZN6g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=5r+kSG3OxX53wlIwAol3bzRBwrbUlrGTfxdYXW8p84s=;
- b=jPILJyTj+jfPuZ+Bc1kg/2edRNuBcn3Ul8gRbZ6vknQPFVLcqoArSst8C7tc2xmYEOngnyF/AViWMoRqTRtXY5b7XZKM89ksbAjznvtEmhDnrV0Px1c4qvu5ktJFboMtKook1WUo6wvVEDiLOIARhbVqqZJdriHBuxrf7vMth3E=
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com (2603:10b6:510:13c::22)
- by PH0PR12MB999087.namprd12.prod.outlook.com (2603:10b6:510:38f::11) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Tue, 15 Dec
- 2026 14:51:16 +0000
-Received: from PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c]) by PH7PR12MB5685.namprd12.prod.outlook.com
- ([fe80::ce69:cfae:774d:a65c%5]) with mapi id 15.21.0688.015; Tue, 15 Dec 2026
- 14:51:16 +0000
-Message-ID: <76ded17f-12b5-40ee-8adf-2e75054a4930@amd.com>
-Date: Tue, 15 Dec 2026 15:51:09 +0100
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/gup: check write access in memfd_pin_folios()
-To: Ding Feng <dingf3ng@gmail.com>, Andrew Morton
- <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>,
- Jason Gunthorpe <jgg@nvidia.com>
-Cc: Yiming Qian <yimingqian591@gmail.com>,
- Keenan Dong <keenanat2000@gmail.com>, John Hubbard <jhubbard@nvidia.com>,
- Peter Xu <peterx@redhat.com>, "Liam R . Howlett" <liam@infradead.org>,
- Vlastimil Babka <vbabka@kernel.org>, Mike Rapoport <rppt@kernel.org>,
- Michal Hocko <mhocko@suse.com>, Gerd Hoffmann <kraxel@redhat.com>,
- Vivek Kasireddy <vivek.kasireddy@intel.com>,
- Sumit Semwal <sumit.semwal@linaro.org>, Philipp Stanner <phasta@kernel.org>,
- Kevin Tian <kevin.tian@intel.com>, Joerg Roedel <joro@8bytes.org>,
- Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
- linux-mm@kvack.org, iommu@lists.linux.dev, dri-devel@lists.freedesktop.org,
- linux-media@vger.kernel.org, linaro-mm-sig@lists.linaro.org,
- linux-kernel@vger.kernel.org
-References: <20261213005548.9685-1-dingf3ng@gmail.com>
- <5992ea98-c733-4b0f-86dc-9e5adaf60866@kernel.org>
- <20261215141926.23005-1-dingf3ng@gmail.com>
-Content-Language: en-US
-From: =?UTF-8?Q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>
-In-Reply-To: <20261215141926.23005-1-dingf3ng@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: FR4P281CA0264.DEUP281.PROD.OUTLOOK.COM
- (2603:10a6:d10:e8::18) To PH7PR12MB5685.namprd12.prod.outlook.com
- (2603:10b6:510:13c::22)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IQ7g595s
+Received: by mail-lf1-f48.google.com with SMTP id 2adb3069b0e04-5be4b61fd3dso803040e87.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:52:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797346321; x=1797951121; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:subject:cc:to:message-id:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=cuvOo88Mbf+0qs8SkcebNxVspSWWbzC+RzS3nTQO+Po=;
+        b=IQ7g595swNeeOgJm0k71FAB7neNGw/N73q3Tx6fege1O1tNJacn5gilzYqXQgAhRlS
+         6n1zwmRmF2jL7PUlBPBVBoXVhTr47VbiBMgUEMYhunLKexwKT/MZpvq3/FkXERDVJfSr
+         PZkHmZme4y6Iwv5ZCGU0ERHcAKN8TObTQbpMR6OgdvB0hGmESTHkWH656AuYA0bsYbJw
+         lIbSUe/5M4hXFj7tr95icZ8zHUAKsoPSi+hFoW14ASmweg4w1mW43XAsgGj2MDRDC3R+
+         A8hMnoIC54CVSwtKfHZcLmk1V2VW30zxwY966hTrJl8RK2KeKbcFX5fckotCr3xJ5Fs7
+         dbAQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797346321; x=1797951121;
+        h=content-transfer-encoding:content-type:mime-version:references
+         :in-reply-to:subject:cc:to:message-id:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=cuvOo88Mbf+0qs8SkcebNxVspSWWbzC+RzS3nTQO+Po=;
+        b=VysGDbqyk6IhSQf3n9zfnz9saJxCKOu1xzuzcKCjvJdyeL6RhlpSyGae0Pkmy3vZ7f
+         m425o8TqNcP5frBP2yEVcNhj+vb5FRmLtTCgYIOMHWfwR4RnPewZmrhWk1Az28JZsiuv
+         LNqcSYCHAVM/NdAtTBgZxZo9XJqPpiWQNRir74bjvciXk8GJAzhdh3l9+zyxTbrqoGIK
+         TmUuTR/rkSqCXB4nuFKvgjdYQXTXBcksW++j9y51ERwZSRjegOglL8UB8mR5SZCjJW3/
+         gU0CGkNeKZ0wWbINzAyd/c5ZZGK0bu0DUouy0UFqb9xKfKc41/eyQhYH7IIfBFcjvJHU
+         EeSg==
+X-Forwarded-Encrypted: i=1; AL+hErGV4n3rSgq8+CJ6BPhK/9p0DEh0sfIQcrh8W441E1RobgyBV9hXSdaxSJChwkUC5Zk1xUwD8Kz9Zb3W3Vo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF+3dAKlPgjOIxdRXb6imQTL7pBZGLDcXKl76DF5RiqCKEtxMZE
+	qAxdxwhlcxEsO/27b723aQTePkC3kLEip5lvU4KnQKF3zJ9u2Qqez0VT
+X-Gm-Gg: AZFdTZc4BkUFy7ZdKvAuGU5TRyq7wcWWwTJSRMAbxJRGp/9KASRbD4hDkoXKhT8hT7X
+	reLZr1cjMNcEUav7HU1gaTOmECrGstEg9SGk3qRmZJZ6aukyFPdpOPAKImH523eoleM+DR75l9j
+	MO15Hw/vcZ3/rDJNBXqj4NfdChP6KcGTEXCNQs1pzKzLNF6ozboRrDUTfUyPuIYe1xQQ38QJUm3
+	wCDy94IpwTexkADd3sXnmuwBtM7cq+AvVmMTHU852CCYCfuMEZ2LvKSBnMs46ZQSjU3kNHRSBrd
+	8TatTjYnPh7qoL3tCydUPzDQbXRAr6UiH5XjhI+raJQlrQPkrYRZxpwa/y17vtS0al7DUo5W38c
+	C4ehdSB5N3SqN6ZQQl8ZyFUl8eNsJdZuEKfmbQA4z8dNDy36r5tsT0ELEOAoLneL4Qj5CxrCoC9
+	Jo5OOCzLmETEpD3/0V2kfQfKLwMSXiJ6Jm93xrey4llHgvjnmW3+s0Ea7JHJjRNzVsda/tq9lxy
+	CmZgHF51jFqvw8v2bni4ZUZG5+c7u0UEudTboa0etaEnl2puZiCYfC2zT80GubbqgZ0Tm76M8vJ
+	TI0sS+o0V+IrQRvLOloe3e6/4JI2dWZQrnBDhw==
+X-Received: by 2002:a05:6512:308c:b0:5c3:98ac:32a9 with SMTP id 2adb3069b0e04-5c518175b7emr2941941e87.0.1797346320591;
+        Tue, 15 Dec 2026 06:52:00 -0800 (PST)
+Received: from ACME.lan ([178.184.250.4])
+        by smtp.gmail.com with ESMTPSA id 38308e7fff4ca-3b8d9d7db66sm4615801fa.7.2026.12.15.06.51.58
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Tue, 15 Dec 2026 06:52:00 -0800 (PST)
+Date: Tue, 15 Dec 2026 22:49:19 +0800
+From: Nikolay Vostrikov <anergo@gmail.com>
+Message-ID: <2810628439.20261215224919@gmail.com>
+To: Heiko Stuebner <heiko@sntech.de>, Ulf Hansson <ulfh@kernel.org>, 
+ Finley Xiao <finley.xiao@rock-chips.com>
+CC: Jonas Karlman <jonas@kwiboo.se>, linux-pm@vger.kernel.org, 
+ linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, 
+ linux-kernel@vger.kernel.org, Shawn Lin <shawn.lin@rock-chips.com>
+Subject: Re: [RFC PATCH] pmdomain: rockchip: Keep the RK3528 VO bus active
+In-Reply-To: <rLlFCASIQq-NxJPUcGQkCg@sntech.de>
+References: <6b204afc.9fa2c45b.2241e9.e8ef@mx.google.com> <rLlFCASIQq-NxJPUcGQkCg@sntech.de>
+X-Bat-Referred-Message: msgid:rLlFCASIQq-NxJPUcGQkCg@sntech.de?to=Ulf%20Hansson%20<ulfh@kernel.org>,%20Nikolay%20Vostrikov%20<anergo@gmail.com>,%20Finley%20Xiao%20<finley.xiao@rock-chips.com>&from=Heiko%20Stuebner%20<heiko@sntech.de>&folder=\\anergo@gmail.com\Inbox&subject=Re:%20[RFC%20PATCH]%20pmdomain:%20rockchip:%20Keep%20the%20RK3528%20VO%20bus%20active&date=20261215061826&size=0&uid=1601&baseindex=1582&action=reply
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,145 +101,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH7PR12MB5685:EE_|PH0PR12MB999087:EE_
-X-MS-Office365-Filtering-Correlation-Id: 10bdd267-f275-47bf-415a-08df5abadeb9
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|23010399003|376014|7416014|366016|1800799024|11063799006|4143699003|5023799004|261009223027099003|18002099003|22082099003|261102130727099003|56012099006|261026140227099003|261028144727099003|261102123227099003|261026121527099003|261021121427099003|261022105027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	MPyUGzGSdiKqLpDbw3UTqYUvjHiPKlF1EeCTKHu/71RNMCn4zFqvvjIAqdA6JGB3UXLS+3fnlJ98a2pbmpuZtP/rpZoQt43qJeVAVKXAEeDXIEX7F9OK/mrE1yly1cLie6AsA7fni7lrpsszzVQfhA1kNt5adayM72lYsVOXnd9muMwkFmccCScJB2OetOvciuXdFNkLndXs974zDpwaXJrUuHTAqK8bxon848ouVp+uFvRoLjYTblndPYIQgAzZTqGB3pqdQvt14acfNGxwEr1fs39Swmf+AU1e6zQ+bhhsWKZTEal+ArL6xgf7mqY5v1RKtuVep34xVK0nbFpnTq285NApjE7CA/nKTVZj4DuTh0X55WNwl6kBwmUSbbfZQBl5zBagpoWw9Fjog8KzA5AR8ScU3Qe9l3sjIE8iuSvf3Dk80BbWFBJFTyPF6oigih+NWY58aILkb+Sk2hsuZHHpLbu5TNEgKQW67PuUWFHcPxZPioEo9pCjmnp/xVCuZD1gj/GpBTi+LSdqcvOcKwyyeJAbPZ0GKUP0pzhGKRUrtAAgYzTdS7NHR5mjcFJ9ix+glKNh1G7AkAL3GNxnroIa1NVr5xgaK+bDY9er6tXqSfG+8GdJSbBTDPANkQ9hK71D6LcNQiRzIlmBX7dn2e2iQffwwpQbV6DOJ526sII=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:PH7PR12MB5685.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(7416014)(366016)(1800799024)(11063799006)(4143699003)(5023799004)(261009223027099003)(18002099003)(22082099003)(261102130727099003)(56012099006)(261026140227099003)(261028144727099003)(261102123227099003)(261026121527099003)(261021121427099003)(261022105027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?aVNRdlVMTWdaUXkwRW9pZHBFZ1dRQzFLd3puTWhReGVpWGlkajF5dGlNeFFs?=
- =?utf-8?B?Vk1OWGVEM3ZVWitaVDNldCtKdEpCWmRIa2JZMEVXdFJNNEVSUXNoM2N6QWFL?=
- =?utf-8?B?NmVsZU04MElRYUUvMld6V0t0NFZ4bWUrL2ZpL2pYbS9HRDZ6QkRDZ3l6WVpS?=
- =?utf-8?B?WW43R28vZ1d2SXp4NVVobS85WVd0NGovME56TURlNjRrUW1Ta1RsM1N2MEgw?=
- =?utf-8?B?MWhkdmJnVStwNnJEa3NTQTh2SkgwQ3U2N01EU20yZTZVTEgzK0s0Q1pCL0RT?=
- =?utf-8?B?Z2RmUDlTbG5jZ2Vkc1V0ZmhSWTgvdmpENGlKdTUvQ3ZyTXV4RGVxSS8xc1A2?=
- =?utf-8?B?V0tIZVEzSEttTGgvYkowRUlVUHpuRVdBbE1VSmhYcVZoc2wvMnhGSE95N0V0?=
- =?utf-8?B?WEdBcjhUNGd4NjRCdVVQK0JKcDVrYk80VFJraFFwTDdNclg0aUxEMU1xMTdW?=
- =?utf-8?B?TElNaDZNMDVsdlc4ZkhZdkRaVXhOcHdobGs0U1hKUkhjdDA4WGc2ZEdRSVZR?=
- =?utf-8?B?Nis5WlhWampqakN6RURJMk5ZbmF2bTlaSTc4YitYdEMvQ2RuL1E0Q2ZQc1Q1?=
- =?utf-8?B?em9hV2x1RzMwNVo0QXAxTVJ4MDRJampPUW5Td24yNlVOaDh3STh6RDlKZlhU?=
- =?utf-8?B?TkFZaEYzUlBOSDhLaWZhdUwwYmVocTBacVNEWGthTGticjNtdThoTWlDTGh5?=
- =?utf-8?B?dTFOemVmNHZTOEJVU0dHN2FDVDUvdDBDQ01TVUJRLzhBYWpoZVdtU1ZYdFBL?=
- =?utf-8?B?MzBHbkNsRkhGOTVKcDlrSFdXUjdsVFE4TUcxWlRjcjZ5a0I5dGJWS2ZRaVFL?=
- =?utf-8?B?MFBTRmNhQXhHZThNYjhERVBpR253VFFONG1yNFBTSW83aThDZXJzYWdZMGQ2?=
- =?utf-8?B?NlVuTkpXQ1FodUV1NWtVVTRPbnNMYnk5WENLYUVkVFQ1Y21mdWdabk1mb01p?=
- =?utf-8?B?a3pncFJKOStTbHpvbGI3SkYwQkpSS2FYYit5WFBOT21yRUZFSFdmenU2VU4z?=
- =?utf-8?B?dVNOSHB1aHJHK0NpMEgxNjZ5YmxJUXJrK3JoRGtkcjgybit3cXdtNjdXK0Jr?=
- =?utf-8?B?ZFVpUUNaWVZsSmVlc09kb2ZLWDBkMkZMWnRYOThGMVpIL1B3S00yc3hqY1Zz?=
- =?utf-8?B?OVRuTmZyVkZmT0srYndWZkVyZjJHVmZFUzFIU2pHMlZnSnk1NzZaekxIK2Jl?=
- =?utf-8?B?VUNUb01zL0Ezc21OVFBYWjhPYmNYRGM5Z3UvaThBQ1Z0UjdXTE9lMWxmZ0FV?=
- =?utf-8?B?RU8yWGlsVEkxRm9tZnc5Y2J4RmJwMll2bkpYVzNFNFF4cVMxakJ6dVhIdU83?=
- =?utf-8?B?c1d1NWhyYWlxRHFCQ3B4Z0NnRnhvLzMweVlCWUtCdURTNk9mRWxIUHFsRVZw?=
- =?utf-8?B?d3d0SnorSi9GcEJXb1QvdWkrY0ZZcnBKemJIbFFYaDFyQ3g0WjlUWDlFTkRk?=
- =?utf-8?B?ZTFjV1N0dDZJak1MS0RKRXBMeUNvMkJRLzdZdGxIYTNsQ0JPb25xa1hkdTJH?=
- =?utf-8?B?RnJLcGNsa29kRVVRZzJUcTNPY2hERGxoVWNXeXJwUjE3VkpMSU4zK1N5aFBp?=
- =?utf-8?B?eC9wUjBCMkpRdHVDWTdXbjhLSlFMd2lqb1daMTRqYncvdUdhNE5zTzk4OSsx?=
- =?utf-8?B?T0tKL0hrR2xSOWhNL1ZlZURIZFd3bHRNODlRa3dFVk4xdmw5eWk3OEJxY21O?=
- =?utf-8?B?c3QzTzJiL1NRVFBZTmV0YTVaM1RrK1RtWmRpVVF6RktWR3NpU3ptcW9BeUht?=
- =?utf-8?B?OHdpb0hHYWN5Rml1L1BQZGZ3OHgrSTQzNVFnRm5nVEJhL1YxaVdWQ3JFeUR6?=
- =?utf-8?B?WUlBWXdKS3VKRnE4VVhmOHJRbVV2c3JWWkpybkh4OTBjUXlQK0d2MDRrdCtX?=
- =?utf-8?B?WlB5UjV5Z0xiS3dJK01Kdm1BenZIc0tjWDdCTzM2RzZtUm1FNm1HR1BYN1g5?=
- =?utf-8?B?TTZtQWF2aDVlczVvU3lxaWxvQ2gyNlhFYVpYa2doLzFxVDFabVFlbE9sV2Zt?=
- =?utf-8?B?WmFVRWJKYXh1UkhmOG9OeFlJMHBxUjVCY1cwUGplUTEwcVBnakJKcXAzRkZH?=
- =?utf-8?B?UlBKaUxCWUJ6RVIvWmFEZElnaUVwNEdVMFcrVXNNWkkwQVgvVW1rRHNyUkpy?=
- =?utf-8?B?RjMxOE9wVk5LZDJjckx4allKM2dsUVV1SVlrYW5KSFdhNXlNbUJoSlFwUW1F?=
- =?utf-8?B?b1l1TW90NWVPaDR6WjJXSUN2NGk2alQzT3VDQ1lPYXhpcmVvM0VGVFY4Y0lC?=
- =?utf-8?B?SzIrLytQQ1JWUDF2OVNpMmNaU3dWTW4vbmRxcURrRUE1UlVHVjFBZ083bHlx?=
- =?utf-8?Q?Z/ZT3JRFPSfgcL6piL?=
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 10bdd267-f275-47bf-415a-08df5abadeb9
-X-MS-Exchange-CrossTenant-AuthSource: PH7PR12MB5685.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 14:51:15.9654
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: aCqi2ZcAbLrcs5NsHqV8cEuZnddaLvJ6O/JjHepHmvHpy9zIRI6BUO5Qy424tmOk
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PH0PR12MB999087
+Content-Type: text/plain; charset=us-ascii
+Content-Transfer-Encoding: 7bit
 
-On 12/15/26 15:19, Ding Feng wrote:
-> On 12/14/26 21:54, David Hildenbrand (Arm) wrote:
->> Do both of these interfaces allow for passing in a read-only file?
-> 
-> Yes. udmabuf checks the seals of the memfd but not its access mode, and
-> exports the dma-buf O_RDWR.
+Hi Heiko, Finley and Shawn,
 
-Again, stuff like that is massively buggy! There is no such thing as a read-only DMA-Buf!
+> Instead of changing the driver, could you first check what happens
+> when you drop the pm_qos from the node entry in rk3528.dtsi and if
+> that brings back the domain into a working state, can you check if
+> anything changes when you add back individual qos blocks one by one?
 
-Even when the dma-buf is create with O_RDWR it doesn't mean that DMA writes to the backing store of the buffer are blocked.
+Thanks for the suggestions. Removing pm_qos from the VO node in
+rk3528.dtsi didn't help. All three cold boots on the NanoPi NEO3
+Plus (RK3528A) still hit a synchronous external abort on v7.4-rc7.
 
-If you want to control DMA directions each importing driver would need to implement this properly and that is simply not something we can guarantee.
+> Also we might just miss enabling clocks for the domain, when accessing
+> the qos blocks, I guess. I.e. right now the idle-only blocks do not
+> declare clocks that would get enabled on power-domain operations.
 
-What could be done by the exporter is to reject bidirectional DMA mapping, but then you are rejecting like 99% of all importers.
+I also added 18 clocks to the VO node, including HCLK_SDMMC0,
+HCLK_USBHOST and PCLK_USBPHY. The abort persisted with and without
+pm_qos (three cold boots each).
 
-> With an fd opened O_RDONLY, for example
-> through /proc/self/fd, UDMABUF_CREATE succeeds, and a shared writable
-> mmap() of the dma-buf stores into the file.
+I then instrumented the driver using the original DT. When the
+USB2 PHY probe deferred, genpd queued VO power-off. I read CRU
+CLKSEL_CON0 (0xff4a0300) before requesting VO idle and again 1 ms
+after writing 0x00800080 to 0xff601110, before polling ACK.
 
-That is a massive bug which needs to be fixed in udmabuf!
+The first read returned 0x4cc. The second faulted at the load
+instruction, about 1.4 ms before the first Combo PHY reset call
+(delayed by 2 ms for this test). With the same delays but no idle
+request, both reads returned 0x4cc and the board booted. I saw the
+same pattern with the PMU power status register (0xff601230) in
+a separate pair of boots.
 
-If I remember correctly I pointed that out numerous times before for other occasions as well.
+Rockchip's clock driver [1] notes that CRU access depends on VO.
+Does CPU access to the PMU also go through VO on RK3528A? Is bit 7
+the correct VO idle request bit, and if so, how should software
+read the ACK at 0xff601120 once the request is asserted?
 
-I somehow need to improve the documentation because that is something people get wrong all the time.
+Thanks,
+Nikolay
 
-Regards,
-Christian.
-
-> iommufd accepts an O_RDONLY
-> fd for IOMMU_IOAS_MAP_FILE with IOMMU_IOAS_MAP_WRITEABLE, and the device
-> can then write to the file.
-> 
->> I don't quite like the WRITE indication, because it gives users the
->> opportunity to mess up :)
-> 
->> Ideally we'd just not support read-only pinning ...
-> 
-> The one user is iommufd: IOMMU_IOAS_MAP_FILE with only
-> IOMMU_IOAS_MAP_READABLE accepts a file that is open read-only today. If
-> Jason is fine with requiring a writable file for every
-> IOMMU_IOAS_MAP_FILE, the flag can go away.
-> 
->> I assume memfd_luo_preserve_folios() doesn't need care (read-only)? Worth
->> spelling that out.
-> 
-> It does not call memfd_pin_folios(). It takes its own references to hand
-> the contents to the next kernel, and nothing writes to the file through
-> them. v2 says so in the commit message.
-> 
->> s/will/may/ ?
-> 
-> Done.
-> 
->> But also, why do we have to specify that only this flag is for
->> memfd_pin_folios?
-> 
-> The comment meant that the flag goes to memfd_pin_folios() and not into
-> gup_flags. The type says that now, so in v2 the comment only says what
-> the flag means.
-> 
->> We should probably have a dedicated __bitwise type for that. See
->> fop_flags_t as an example.
-> 
-> Done: memfd_pin_flags_t.
-> 
->> This function is getting ever longer and uglier :(
->>
->> Any chance we can move that into a helper?
-> 
-> v2 leaves the pinning code as it was, renamed to __memfd_pin_folios().
-> memfd_pin_folios() is now a short wrapper: memfd_pin_writable() does the
-> two checks and raises i_mmap_writable, and the wrapper lowers it after
-> the pins are taken. The kernel-doc moves down to the wrapper.
-> 
-> Thanks for the review. v2 follows.
-> 
-> Ding Feng
+[1] https://github.com/rockchip-linux/kernel/blob/16f512f1e10375dc48aa6c26cedeb7079aba01de/drivers/clk/rockchip/clk-rk3528.c#L38-L43
 
