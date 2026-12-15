@@ -1,73 +1,136 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.155
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353383;
-	b=lI+XylEeX5mHtMm+lNhbVDDzqR5Cgq9WCZpI2tkF91iVHBpqt0A31pMP/icL0+d77X8h
-	 NDsl4F8xOx3rdu4Bfp/A2TNZnnRxjsVu8tNjC5/w0Rcs7WOrmqvezKlw68j1UzJcpzg+e
-	 AG+j6FUgQkCJmX4zEI1DTl96TBj8JaUpLS8y74E1fZaM0P4z/GLnHnn4miWmj+AZVlrX4
-	 nHuoJ9GaDQ4hVs1ttiJI1X8Y89TeeqT/fCaye9s1RJzSiCdEEwai8t3mbMTBymM7mR+a3
-	 cTXyNufar3d4glUkUSabwDHBguh7pQyeUttpm5t3WLlFvITl2eQWLHzi5N6vda9Df9w==
+	t=1797353386;
+	b=B0fwHinuE2B/jJeUn59uzJrlaJ6kMSbDM6JdbXZLUtUeu7Dw2e8ruoa5JCe43IDEqH2j
+	 GVE+MTmyKJ9eWFoLq7Y8x2CSWGTTX1mGkMR+am0izBOcknVUui3pAVLWyioSGmUYTC7bF
+	 q1vPYxnurG7yT4N+B9gbZbKxmKeBVeiAIUAm1YQKJ3A6Iy/gDxPVzr95gwKsddBc3BcM/
+	 EoS4v8qD3947Ls+vvmnqJysOyluLB7IvYmWay260Xx9KqPWmCWZfjIimLCOEPOP/vBxKk
+	 xiivKm55xRFeVmg2p6fUIOVrs38uOK5fBi8Xh/JbaG3mxkdBBsOZGhUJM6/ifiJlIgQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353383;
-	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
-	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=sTqtGFquzUANgjhCm27sucyQ/FdUVnUw1D6wDlC98AA=;
-	b=eM0cfybFgufltYOvbJuiny012b6NGH1m4kVVJbyT7aC50596R41+kDGmCjkqddhfFVqk
-	 oAflSGQx1GRSj78FUH2drZjS8lqg6OCdGRe4/FKjbdP5zAlqMw1sUetMxoZLntYEev1tj
-	 KZdMY3BTS9qgSNuSPUL2kbgwnMH8pPUrYggXEhw8wETsW+PVkTVDnaHBq/49Y+XEmoEAv
-	 D6a7Ntb8MqB4H4WPkj0sP59GmuRX/GRZBUoxSUiiPMOw36LvfGWsvNWoHD7mHLAPEsaO1
-	 5LQKfgw8NZrLP4VAl/mynzgr87nGUGPElRwUq6stBohNh8S/erkXszbpUMvwDLm3I5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353386;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Received:Received:From:To:cc:Subject:In-reply-to:References:
+	 Comments:X-Mailer:MIME-Version:Content-Type:Content-ID:
+	 Content-Transfer-Encoding:Date:Message-ID;
+	bh=ICGSIuCU32Rkv4KY2D2e1psVgNizYhVfkAHBEoOkEg4=;
+	b=2BOc1HACMEgc/gyi1lNzvYcR8KUpqUARV/AgqYVtu/Ri4+yuIhIF+C/DJcziRE/sG/3S
+	 cCfQpN3teWnktej0plTd2Dkq+RO3b3r13I8vUkC/UL0LlJcaoTOiMo/g1zSZvEvOymGP0
+	 yPgB5b1facIVcVZ4wTrr1d7FnGlWaAzvdAcOZTOxH95ogGTJIxiE4SCw0Xty/TShy16vE
+	 137RYe9tFGf3alXQY0zb1RUCPQCYiKv9ILgl39fCNuYRnReP1vTCSjhEOZujC/qpV6DdX
+	 9fi3xAjFV5cEF72Zty0L0woPnCjwp/jGAu8WH1mLaIADqkO2g6lX6ZoBUpuwSJcV1Cw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etLxL7Nw;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=jvosburgh.net;
+	spf=pass smtp.mailfrom=jvosburgh.net;
+	dkim=pass header.d=jvosburgh.net header.i=@jvosburgh.net header.a=rsa-sha256 header.s=fm2 header.b=IvqhXJXj;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=V4nJ6q92;
+	arc=none smtp.remote-ip=202.12.124.155
+Received: from fhigh-b4-smtp.messagingengine.com (fhigh-b4-smtp.messagingengine.com [202.12.124.155])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 127D9606A31D;
-	Tue, 15 Dec 2026 16:49:43 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FFA4606A331
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:49:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FFA4606A331
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=jvosburgh.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=jvosburgh.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=etLxL7Nw
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8FD4A1F01564;
-	Tue, 15 Dec 2026 16:49:42 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797353382;
-	bh=sTqtGFquzUANgjhCm27sucyQ/FdUVnUw1D6wDlC98AA=;
-	h=Date:From:To:Cc:In-Reply-To:References:Subject;
-	b=etLxL7NwIZThD0GpIfQj0w8TbK9GxYbugXCpZ0zVmIHjaNNEhtwL1YeI0uS+xR1es
-	 bUmxkXjxxalAIWchSU1psQ20FkUsU32M9+gLWrXlJdQHd2KKCaNkmfjl+RIWrSSFtA
-	 LHpTnJxv3As/4TLnl+/kkBRu8LNVgJUqDib6EQeSMdqQMLyWWbRCmmLPT9JK5yE+iq
-	 KlBKwFSkDm/KM396caTvkgsITa4kVbKFzJGo0mCjacDO04ppxKO+WgEiA2ftOrddMr
-	 qrSjFLKVIGjxGpsQjnOIB3PCehKQnNA3MhvYK+fRF0B6vrHrcuccu2X0OnEbFVUBnV
-	 n++G5Seh6vU7w==
-Received: from stl-compute-04.internal (stl-compute-04.internal [10.204.2.64])
-	by mailfauth.stl.internal (Postfix) with ESMTP id 0114B780043;
-	Tue, 15 Dec 2026 11:49:41 -0500 (EST)
-Received: from stl-imap-13 ([10.204.2.104])
-  by stl-compute-04.internal (MEProxy); Tue, 15 Dec 2026 11:49:42 -0500
-X-ME-Sender: <xms:pW8ha_noFk5qA0GunsZXryw0u1t2keoZBZ2PXUCVdqa1qsw0kZGXnw>
-    <xme:pW8ha9q7K2TZ1_DHAa1eHfYeVsrAmnTkPg1MzQGjy4b7dqQEucTKFTsbYNcZPgwtJ
-    dXioE31jdG248A7Fj2QjEB2VAwBVIgj3upbRXHVNu5eoSjKvXz5LHI>
-X-ME-Proxy-Cause: dmFkZTEzVsXS5jJwpht0fzoNatCcmwfO4Uv5BxdphDx1A8Bi0LHTtp8jJeq8LX//0oUJpX
-    ef6i7nBzpgYH4//HgB3noZB/GdcjGibzQI7wtW7KfkSMcDT0NRNhaLQveMmj8bmMl+x6MB
-    kxqWP+pFHkbu7Om8LbDEY9/8hAfZS0C8ya8h3tyABykOdqgYw+TOZ/7Afl91pCZ683Pbvb
-    VL7WRVxKNjWRI+6T8FJSvmM8aUGcBBQ6xc7TM2sUoTrhtiWAFlR79h1NzkR2G0U+kYRuho
-    p+hj6evh/IA7MN26KD0TC6FALesTzfa7swL8zcVTH6ckLw2RUfNIm/sBaWeH41hN+TnsDK
-    RQ0zEYOB7ZOV3aqSFZTNL1UMvIGzdmpZJ0iP+LAcqgieKwuY/dYbCUJK63S4LUT/8YXkWv
-    Z+fdTwTFnS9Y6/T9Jy2uq68jOGG0CS8+SK+lIipRN3Dw6eiMSTGDp4171WsK7dYOARmhmM
-    sQDhWOtYMjJbLUCoiyI6mPgSxXi5oQyZUv9q++qH+CIelzN8W0k50YIIuMcHSyi+UdVrja
-    fpV7KFNdeSRB3dYUfMy9Bcf4dxsr9W8QCmq58KjIta3klbiWGs5c1YXBRAhtsr+EN6oplH
-    N2p294Wr6PurQLuQl0S2QKqu9Xb1SkrRsxhXRqnQVo/mhd8bvU8wYBd4DBnQ
-X-ME-Proxy: <xmx:pW8ha03UjSfBvGbdbbmS80mvB5wdb-AF2nKW2AFCWOoA7rIWOHXt8w>
-    <xmx:pW8ha7cS_QEtqAK9v9FqEr2VYPDPlKkmJgeWWiVLVOltIMnJZ6TlOg>
-    <xmx:pW8haxXzAG39pqsJ88TOV-vK9iqyDwZfju6HliNVp5IcWgXUZzwmcg>
-    <xmx:pW8ha79yXRhzNJj0jHJKULoboejSHIROAjlMPLo7fEDYQqRsUldGDw>
-    <xmx:pW8hazgVvGtlm8ClyaRnYaOIgjuozhEf21v4nIqJi2bnUE5Ahq-2CzNh>
-Feedback-ID: iccae4b50:Fastmail
-Received: by mailuser.stl.internal (Postfix, from userid 501)
-	id B3F02F6008E; Tue, 15 Dec 2026 11:49:41 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key, unprotected) header.d=jvosburgh.net header.i=@jvosburgh.net header.a=rsa-sha256 header.s=fm2 header.b=IvqhXJXj;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=V4nJ6q92
+Received: from phl-compute-11.internal (phl-compute-11.internal [10.202.2.51])
+	by mailfhigh.stl.internal (Postfix) with ESMTP id 1D9357A00DA
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 11:49:44 -0500 (EST)
+Received: from phl-frontend-04 ([10.202.2.163])
+  by phl-compute-11.internal (MEProxy); Tue, 15 Dec 2026 11:49:44 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=jvosburgh.net;
+	 h=cc:cc:content-id:content-transfer-encoding:content-type
+	:content-type:date:date:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to; s=fm2; t=1797353382; x=1797439782; bh=ICGSIuCU32Rkv4KY2D2e1
+	psVgNizYhVfkAHBEoOkEg4=; b=IvqhXJXj2xYm/cs9f74tJ+KS7UtX2i+lffQLx
+	1Gp/JRTrjqB48ON+oU905wAOu9JGoM+7GTn0bI6Cbh/ekBj2JTi8ixHHQhr1QJDT
+	RpfexutwTWHRlJNQZgqzpFvvfH69zJ+WPf1qkWXx6r0JDg2Pg0ZkJrK0pgoyG2Cw
+	sd70KGMWI3++79H49E7Bat/KN1VNff3K5Ggm6l8xlqNIeRGBdRo2JPrH4PrFPrSI
+	j6uhBzSN0/xClZNQuopJy627WOhfD+jrcc9kGDxomOWE6nZHTXbtmOBvjf3xW0QA
+	3Z2eFatun6Ak8oa9Cqsq9m/BIe5zZcyTuWUlSgAKmGFd+PogA==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-id
+	:content-transfer-encoding:content-type:content-type:date:date
+	:feedback-id:feedback-id:from:from:in-reply-to:in-reply-to
+	:message-id:mime-version:references:reply-to:subject:subject:to
+	:to:x-me-proxy:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=
+	1797353382; x=1797439782; bh=ICGSIuCU32Rkv4KY2D2e1psVgNizYhVfkAH
+	BEoOkEg4=; b=V4nJ6q92v/mU9fXsk0VnGoXbUhK7ZOc/y5nWnKAO4ym9AgXOGnL
+	uwSDFM5vNtvToYTFqgBx9zfNcTwoE499mhPaETjY9lpDsnLlItB2QSifXBN4kGN2
+	VQEYjP3F8lhsMkHyepsui0SLY+k0Di8rS65mBEbBe5jQotSWV5R6yg9OgBoSlcNh
+	D1OLLqyM1nTCwGCEDT8qYI3rq1MXL5yXrJhklZv+odiPHPVqN+52d/JAmre3XdDh
+	bMzib+P1IkTfXvvgxIgXkKQ7YUnY6iGwJPEaXxKFRkWiV7xrdj0TVD+4vRyVGAZg
+	5tyyiyg9IkTsFQfbrHl7CMCgI16ZklkVlWg==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=jvosburgh.net a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797353382; d=jvosburgh.net;
+	mf=PGp2QGp2b3NidXJnaC5uZXQ+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm2:rsa-sha256:iDPZG0KhsMkGD9UomK79j5XT5Fhje08qS5zOvYWiM5L76CJ
+	d29UEX2BM4C6YVp+eb1z5gLwSVV8HnjOPo5joHcvRRBUvY+MzwPnsaW+BU7bEBFs
+	IP9nK8VLeJiAhXxrdcoqa/c2vyzb4SjHWMJWUpKx3YrPkBs4IPXt/8PD9QK3ZkBy
+	jk8Rc9unnXKuXDNHAAiFlZ99H7Wh590w5TcierBO3PRU3a/K8HamGmWdgK/WN/+O
+	xTNbekbBLX2YoQzExL96FyutVQuXGFSJdvibWaWoj6zHzAXjngjWTrcIUZAXimuV
+	YmdrO5xy/C/J3T54Er3iX3d8x7/bclRqz77VXcA==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=14;
+	hn=cc,comments,content-id,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:csEoh6skUlQQonpYyE6GBUP0TKzGFLRuDbCKuqGfEXw=:hvmrMC1h0kD1OtJbf8H/buaY7WSC5m2gxnzdTOrdbms=;
+X-ME-Sender: <xms:pm8ha1RAde6hJfFwJwVcZ_mzGhJPU83zABAOqwG8kAATaFi6FSKr_g>
+    <xme:pm8ha26tJjC24XvBSjT-4T8BEzLtjwtRZAVqPNU12b1f_IWpENmIdjG8nywO_yFDd
+    kY7U6s4lV12Lsp4b4JC7XWll9-brPn0pmeRJstZvG91Y4Ld3S2cAA>
+X-ME-Received: <xmr:pm8ha6W5SU-_J5eBP3l8KeuZj3nw_R4gh230Nn_eDS9ZvJvcGHui8OKdTB3GRB_Lie7eYg>
+X-ME-Proxy-Cause: dmFkZTFqGSk3y/9cZyoYnlnmWOOcTBbDZH0222qBPyzP/BjhommtcPhCvaVDFCXCbQDpxL
+    Z6HBxo0xlfbYZTE4FXl6DLdmUvrnrzf8b1P+fg4OE6tG1fHJjtw2rj7C8iEw9EQcrqdd5x
+    21yUP2ZZJiIY5ZgPkYaAjl/0+IgqbAgLU63O1JO+7DgjhLxbhhjZ/RWFxi79XtwSmRhb1f
+    9ABKPjRkt4RNBfbe/owVnReAtZmHG8wq8+O/IRr7PE2usXVyZ2xV05fsf99EeA7NH0AzgY
+    smP/oduSUMEsEhCWHf3HTHhP1w5wi0CuQb8rHqlFUPXWUT748mR7L86PZiIH6TWjHbxpJ4
+    FRgbN3gurdNSLbq3u/xxceGIX5po1xxzVadD7Soj/YXoxeyzM90zZsGHHIET2wzNeVRkWc
+    O7hRYgkkwSwtAebY5BmdEt5e0iwHbi+J+Nkhv3pGA3ebxpqwLLi7FmFayTjfbyWk/RM1Ww
+    BuctSTvLkEwBZNYW2BrVUXFs683GTwsdQUztHqI3jNUGFolmE/8hmDlotEDW9oYnrtqIh6
+    Za3t00A65OBjtp3cYTKretA27Oh3u63tYnC5X6BxVPQ/znzf1gPgNo1xyhz2G2Za7bDL/p
+    HHUcmC1P7Cfv8f6egDyb4Prsdu4t+Ntb7rPCSf7G7i22Th/xId5eCCdH5Z3w
+X-ME-Proxy: <xmx:pm8ha8_HtIsKB9iAtdy_vAjodnw6ibVCX_t2Rlup5333p64K_QCN0w>
+    <xmx:pm8ha6ouQRni7-4OJESKN4WFM3eC0aZev4qgIitWB1MG2H_t6xvuGA>
+    <xmx:pm8ha_I50yakMT3EDGruQ095c1PquyxfUy4Tgw7Gzy4NArvmtCTyzw>
+    <xmx:pm8ha9MiAS5VKj7IhLzF1swN_zDmAaYdnI7PH7kBzE1oY_gYVvMtnA>
+    <xmx:pm8ha5WW9JIoQaDeIoo5dU0BXz9I895_lQ2LtjHVkaG7bPUz8MSIHrab>
+Feedback-ID: i53714940:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Tue,
+ 15 Dec 2026 11:49:42 -0500 (EST)
+Received: by famine.localdomain (Postfix, from userid 1000)
+	id D20989FC8C; Tue, 15 Dec 2026 08:49:40 -0800 (PST)
+Received: from famine (localhost [127.0.0.1])
+	by famine.localdomain (Postfix) with ESMTP id D12409FC6F;
+	Tue, 15 Dec 2026 08:49:40 -0800 (PST)
+From: Jay Vosburgh <jv@jvosburgh.net>
+To: Hangbin Liu <hangbin.liu@linux.dev>
+cc: Andrew Lunn <andrew+netdev@lunn.ch>,
+    "David S. Miller" <davem@davemloft.net>,
+    Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>,
+    Willem de Bruijn <willemb@google.com>,
+    Paolo Abeni <pabeni@redhat.com>,
+    Jonathan Toppins <jon.toppins+linux@gmail.com>,
+    Shuah Khan <shuah@kernel.org>, netdev@vger.kernel.org,
+    linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Subject: Re: [PATCH net-next 1/3] bonding: use curr_active_slave for ignore
+ updelay if available
+In-reply-to: <20261215-bond_balance_rr-v1-1-9a19f8aedac3@kylinos.cn>
+References: <20261215-bond_balance_rr-v1-0-9a19f8aedac3@kylinos.cn>
+ <20261215-bond_balance_rr-v1-1-9a19f8aedac3@kylinos.cn>
+Comments: In-reply-to Hangbin Liu <hangbin.liu@linux.dev>
+   message dated "Tue, 15 Dec 2026 14:06:39 +0800."
+X-Mailer: MH-E 8.6+git; nmh 1.8+dev; Emacs 29.3
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,89 +140,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Aw1fE-HlVEPN
-Date: Tue, 15 Dec 2026 11:48:34 -0500
-From: "Chris Mason" <mason@kernel.org>
-To: "Pedro Falcato" <pfalcato@suse.de>
-Cc: "Eric Dumazet" <edumazet@kernel.org>,
- "Neal Cardwell" <ncardwell@google.com>, "Jakub Kicinski" <kuba@kernel.org>,
- "Paolo Abeni" <pabeni@redhat.com>, "Willem de Bruijn" <willemb@google.com>,
- "David S. Miller" <davem@davemloft.net>,
- "David Hildenbrand" <david@kernel.org>, netdev@vger.kernel.org,
- "Kuniyuki Iwashima" <kuniyu@google.com>, "Simon Horman" <horms@kernel.org>,
- "Christoph Hellwig" <hch@lst.de>, linux-nvme@lists.infradead.org,
- linux-kernel@vger.kernel.org
-Message-Id: <1797334866.1.33845.0@kernel.org>
-In-Reply-To: <ayEZoV8E4-V3V_J5@pedro-suse.tail5790ac.ts.net>
-References: <20261211172730.32051-1-mason@kernel.org>
- <ayEZoV8E4-V3V_J5@pedro-suse.tail5790ac.ts.net>
-Subject: Re: [PATCH net] tcp: fall back to a copy at the folio refcount limit
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset="us-ascii"
+Content-ID: <1572182.1797353380.1@famine>
+Content-Transfer-Encoding: quoted-printable
+Date: Tue, 15 Dec 2026 08:49:40 -0800
+Message-ID: <1572183.1797353380@famine>
 
-On Tue, Dec 15, 2026, at 6:00 AM, Pedro Falcato wrote:
-> On Fri, Dec 11, 2026 at 12:42:55PM -0500, Chris Mason wrote:
+Hangbin Liu <hangbin.liu@linux.dev> wrote:
 
-[ ... ]
-
->> skb_splice_from_iter() has no socket to allocate from or wait on, so the
+>From: Hangbin Liu <liuhangbin@kylinos.cn>
 >
-> This read a bit confusing. Yes, skb_splice_from_iter() can't allocate. I'm
-> not sure you need to mention that.
-
-Thanks Pedro.  Happy to reword in a v2.
-
->> fix used here is to switch to TCP's existing copy path. Zerocopy TLS
->> offload still gets the error, which it needs to limit its own page
->> references.
+>Based on bonding.rst, 13.1, when a bonding interface has no active links,
+>the driver will immediately reuse the first link that goes up, even if th=
+e
+>updelay parameter has been specified (the updelay is ignored in this case=
+).
 >
-> Why?
-
-tls_append_frag() does its own get_page() without checking the limit,
-and keeps that reference until the record is acked.  Today, the -EFAULT
-from TCP is what stops it from taking more, and David's series counts on
-that (see the merge, 656683f2e292).  If TCP copied instead, TLS offload
-would keep going past the limit.
-
->> nvme-tcp mishandles other send errors the same way, and that needs a
->> separate fix.
-
-[ ... ]
-
-> What is fixed? nvme-tcp still mishandles send errors, so that wasn't fixed.
-> Is there a separate bug? I assume not, or this would be Cc: stable?
-
-There are two bugs.  Since 7cdb6670b716, an unprivileged user can make
-nvme-tcp's sends fail on a healthy connection, and the same goes for
-iscsi_tcp, drbd and ceph.  So yeah, I should have cc'd stable.
-
-The error handling in nvme-tcp is an older bug, with its own fix:
-
-https://lore.kernel.org/all/20261214113736.31744-1-mason@kernel.org/
-
->> +				if (err == -EFAULT &&
->> +				    !(flags & MSG_SENDPAGE_DECRYPTED)) {
+>For modes like balance-rr, broadcast that doesn't build or relay on
+>usable_slaves, the checking in bond_miimon_inspect will be ignored and
+>ignore_updelay will always be false.
 >
-> This is IMO too flimsy, perhaps MSG_ZEROCOPY_OR_FAIL (or some
-> less-horribly-named variant) would be good. At least internally.
+>Fix this by using curr_active_slave for balance-rr and broadcast. The
+>modes that relay on usable_slaves keep the same.
 
-It looks like TLS offload is the only caller that needs the error, and
-it's also the only one that sets MSG_SENDPAGE_DECRYPTED.  A new flag
-would be easier to read, but it would get set in exactly the same
-places.  I'll defer to the netdev maintainers.
+	I think it's worth calling out here, and/or as a comment in the
+code somewhere, that this is implicitly relying on the fact that
+curr_active_slave is maintained for all modes by bond_enslave /
+__bond_release_one, even those modes that do not explicitly use it in
+their TX logic.
 
-> We're also not falling back on any other zerocopy errors. What makes this
-> special?
+	The broadcast mode itself does not use curr_active_slave, and
+balance-rr only uses it for an IGMP special case, so I think that
+clearly noting this dependency is valuable as a warning to potential
+future optimization that might break this.
 
-Callers can avoid the -EIO from skb_splice_from_iter() by checking
-sendpage_ok() first.  They can't avoid this one, because someone else can
-push the page to the limit at any time.
+	Functionally, I think the patch looks fine.
 
-> Perhaps what we want is MSG_ZEROCOPY_MAYFAIL, which users can then use.
-> (or the inverse semantic, but I don't think it's useful to switch semantics
-> for userspace consumers of zerocopy)
+	-J
 
-MSG_SPLICE_PAGES is already just a hint, so its callers shouldn't need to
-opt in?  The existing comment says "Splice in data if we can; copy if we can't."
+>
+>Fixes: f8a65ab2f3ff ("bonding: fix link recovery in mode 2 when updelay i=
+s nonzero")
+>Fixes: 45fc134bcfad ("bonding: do not set usable_slaves for broadcast mod=
+e")
+>Signed-off-by: Hangbin Liu <liuhangbin@kylinos.cn>
+>---
+> drivers/net/bonding/bond_main.c | 4 +++-
+> 1 file changed, 3 insertions(+), 1 deletion(-)
+>
+>diff --git a/drivers/net/bonding/bond_main.c b/drivers/net/bonding/bond_m=
+ain.c
+>index e6e7a58179d7..d313126c96af 100644
+>--- a/drivers/net/bonding/bond_main.c
+>+++ b/drivers/net/bonding/bond_main.c
+>@@ -2707,7 +2707,9 @@ static int bond_miimon_inspect(struct bonding *bond=
+)
+> 	struct list_head *iter;
+> 	struct slave *slave;
+> =
 
--chris
+>-	if (BOND_MODE(bond) =3D=3D BOND_MODE_ACTIVEBACKUP) {
+>+	if (BOND_MODE(bond) =3D=3D BOND_MODE_ACTIVEBACKUP ||
+>+	    BOND_MODE(bond) =3D=3D BOND_MODE_ROUNDROBIN ||
+>+	    BOND_MODE(bond) =3D=3D BOND_MODE_BROADCAST) {
+> 		ignore_updelay =3D !rcu_dereference(bond->curr_active_slave);
+> 	} else {
+> 		struct bond_up_slave *usable_slaves;
+>
+>-- =
+
+>2.56.0
+>
+
+---
+	-Jay Vosburgh, jv@jvosburgh.net
