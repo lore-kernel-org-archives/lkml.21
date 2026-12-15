@@ -1,62 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.111
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797321989;
-	b=UgOl8gKsP9HQKJPO3Va4wh//gAkYGeEjywEG6RD8byQaKa2THTSHU/CyNQAqwpA8wXxm
-	 3ga/S1ezGqcneyGugnffo0eS+MvyRSTmvv2+ea7nhV1azdkd9EQriH+5jZ5tGCpbA1k3P
-	 Gjn2rNAWgtlnpc8yjRdrxGMenxyrC0DCzZtSGjLXQQZ6FQxFWnS9HWlLnkVJz/ywYsjz5
-	 DvsWoTIQDvLRuSDmxXZmjj6HuiwKSFBtj6NQJKbX9Xjfwsx1klRdJN2Fa9ajvJtYoG4L+
-	 k+4Y/s1ReCf61ch+A4bv8iiz/+0FDoiodrQiAuTyGN1p9eSWiywbB0gJXF1j3krITjg==
+	t=1797322020;
+	b=BnSZLwidEEhOc2IZ3y4aF5jjnSNU8dFrNkZy/aYe+fBUGqCrXLKt5TdNQTGdrIqcDdcK
+	 hx63+dyWpKtazj+RHtIThHhdbIgxzBvEjq/YC0rvhYKJh2HvNBAuhyev2fAMnXiPoTg4b
+	 7552G7SlV+6N88yYEH3H4aiTwKAZHyRZFElgEfqQ43i/5hISlBrh1Kn/lqgXfG7CLzVj0
+	 9cPzAMxbZHh8tb+YUhzeeleDpHRf+cKbcMYNvyAbcTP6nUB+Aw+21oehzJbfniWeuC9WM
+	 V0qjlPgOrlHJ2VMQjPTMDoeZ/VR8Qu5Ezueuq/Q5bNqv0JnVca98ri2SgBUMF4INlLg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797321989;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:Sender:
-	 X-CM-SenderInfo;
-	bh=9ZgTMebE7wnmItMzeRDXUJDO4+UMcaTdelQ4/1a+4ww=;
-	b=B2IffuDk/attRzFV6mHRFiBjCvoAMrwbiq6s3RxWVWtX6fyCxFG/q3yBpo2NVmo8O7sm
-	 JDDi1W/bt/EllDrKF7ZbAoDGn9QA2jHNlEPQ0cpN9Oz1D7oRxlylml1LiGUV3JHyk23Ve
-	 tqZAxO5Aurm9NKATPtdt92CmeFZRGR8TnS77wUNPg6E1X/nUB00w6xu05TuCMe5B6O5rD
-	 d0BnSBg7PbSSOGSe7kp52TgRqj+zMupCX2H9GsoJJc3in71WfnLK4y1GWzycyAxI9b2qT
-	 5T/jrVW7XmBk+XKxW5CC39Cr2GAVOI6mW/mTrrSM/BhKwg54kXQm10mJ6OzBh/MbBUA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322020;
+	h=DMARC-Filter:DKIM-Signature:From:Mime-Version:Content-Type:Cc:
+	 X-Mailer:X-Lms-Return-Path:X-Original-From:To:Subject:Message-Id:
+	 Content-Transfer-Encoding:Date;
+	bh=RhiVcpMoJugDV6Og34qiAfFFHbmi0qgOkeI4a5bvnfA=;
+	b=1KpLLE6qySCw57V374VBnG2upH0v69s7eZnevx98Msd0E+h7W9JVcGNg0CLO+jXDPwQd
+	 NjnuJbPUIamKmEFvDMuH4w9WJVd9Afx6eyFTm3Ha30e1bpfR8pp8AlFUslkJ+eLcTGJZ5
+	 wIwF8v4XgjcWt7ipaktwNDahXocGkwurgGUT/Mz3jp+91x/UUEyrQgqoTfdezsvhHrIRS
+	 y6uQn9wXcnr9sz9R/q6TC0LcvUY9Slhrlt8LfpvetBgI5GxzYi17oqpD+Rq/QTYwFAkVr
+	 fJATqeNJFLXqF2hVfvdvzSmj5EENtVTcn+NA6q46wbjBvT6qXFACK8HIv8N33i8C+HA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iCe5xI7J;
-	arc=none smtp.remote-ip=220.197.31.3
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=BStB55Y0;
+	arc=none smtp.remote-ip=209.127.230.111
+Received: from va-1-111.ptr.blmpb.com (va-1-111.ptr.blmpb.com [209.127.230.111])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DD73606A31D;
-	Tue, 15 Dec 2026 08:06:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3DD73606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 837D9606A31F
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:06:59 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 837D9606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=iCe5xI7J
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-Id:MIME-Version:
-	Content-Type; bh=9ZgTMebE7wnmItMzeRDXUJDO4+UMcaTdelQ4/1a+4ww=;
-	b=iCe5xI7JScX+2UkyQxDVl6zksILVMvPivCTcPJynx41QmyhWJtu5nwS35MFQfe
-	ivoUXlhqCEyyebyCoGiXIgm6xEQNZNO5ZOiYpM9JR6A6toAheYng2CftZOHAaGAh
-	sFwa3JTwFQkZJLfaVPZydkKK2PJnPzRQMP06LDr2ZTtbI=
-Received: from localhost.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-2 (Coremail) with SMTP id _____wBXNCHh9CBrigOjOw--.24629S2;
-	Tue, 15 Dec 2026 16:05:53 +0800 (CST)
-From: Shida Zhang <zhangshida@kylinos.cn>
-To: Carlos Maiolino <cem@kernel.org>
-Cc: Shida Zhang <zhangshida@kylinos.cn>,
-	linux-xfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Christoph Hellwig <hch@infradead.org>,
-	"Darrick J . Wong" <djwong@kernel.org>,
-	zhangshida2026@163.com
-Subject: Re: [PATCH] xfs: optimize getbmap shared-extent lookups with a cached refcount cursor
-Date: Tue, 15 Dec 2026 16:05:53 +0800
-Message-Id: <20261215080553.1009712-1-zhangshida@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261208084307.33860-1-zhangshida@kylinos.cn>
-References: <20261208084307.33860-1-zhangshida@kylinos.cn>
+	dkim=pass (2048-bit key, unprotected) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=BStB55Y0
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797322007; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=RhiVcpMoJugDV6Og34qiAfFFHbmi0qgOkeI4a5bvnfA=;
+ b=BStB55Y0vnvyCiWyUBvhd/WV8/XPo7Xoc1ZJhTWJydlzBhUhPYdQkDKr5jpmMxaT5zcQM3
+ dEZgbdlA0ryFfX9q7nQN47Gy2b55vY2SXRVp3wWtYI9cvH4FUihbTBs2NrGd3HfE3T0hzd
+ 0P0VXmwchXUGphJGtReyeEHOwWoy1vYmk6j8IiZ7eF4bpdJ1A+mFpag1PKbQYJ2BTrku5u
+ rn9A7GRbCDPHI2v5SJlytJ2D9Gw8kXtfpR56qBWA/zPzoyH7dlDhYqqvnQZxb0BymtL7DQ
+ nufxGmet9+2Z1vloGFk72rsuYFv70G34fveDKMIS4zEeHmtQj/Wn4aRtf+zFMg==
+From: "Jiacheng Xu" <jiacheng.98@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,21 +52,62 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
+Mime-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wBXNCHh9CBrigOjOw--.24629S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjxUY38nDUUUU
-Sender: zhangshida2026@163.com
-X-CM-SenderInfo: x2kd0wxvklvtasqslqqrwthudrp/xtbC5wFYZGsg9OFU4gAA3y
+Cc: "Jiacheng Xu" <jiacheng.98@bytedance.com>, "Song Liu" <song@kernel.org>, 
+	"Yu Kuai" <yukuai@fygo.io>, <linux-kernel@vger.kernel.org>, 
+	<stable@vger.kernel.org>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+X-Lms-Return-Path: <lba+26b20f515+f400b4+vger.kernel.org+jiacheng.98@bytedance.com>
+X-Original-From: Jiacheng Xu <jiacheng.98@bytedance.com>
+To: <linux-raid@vger.kernel.org>
+Subject: [PATCH v1] md: fix NULL pointer dereference in action_store()
+Message-Id: <20261215080631.44093-1-jiacheng.98@bytedance.com>
+Content-Transfer-Encoding: 7bit
+Date: Tue, 15 Dec 2026 16:06:31 +0800
 
-Gentle ping on this one. Sashiko flagged a few issues on its dashboard;
-I have a v2 ready that addresses them (bounded AGF/cursor hold, advance
-bound measured from the record end, the consumed_end re-query, and the
-corrupt-btree cursor reuse via an empty transaction), rebased onto
-v7.4-rc6. Happy to send it, or to fold in review feedback first.
+Writing "reshape" to /sys/block/mdX/md/sync_action while the array is
+being stopped can dereference a NULL mddev->pers.
 
-Thanks,
-Shida Zhang
+action_store() checks mddev->pers before taking reconfig_mutex and, for
+reshape, suspends the array before taking the lock. If do_md_stop() gets
+the lock first, __md_stop() clears mddev->pers before the writer acquires
+the lock. With the default legacy_async_del_gendisk mode, MD_DELETED is
+not set, so mddev_lock() succeeds and mddev_start_reshape() dereferences
+the NULL pointer.
 
+Re-check mddev->pers after taking reconfig_mutex and return -ENODEV if
+the array was stopped in the meantime. Use the existing out path so a
+reshape operation resumes the array before returning.
+
+Fixes: 25db5f284fb8 ("md: add legacy_async_del_gendisk mode")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jiacheng Xu <jiacheng.98@bytedance.com>
+---
+ drivers/md/md.c | 11 +++++++++++
+ 1 file changed, 11 insertions(+)
+
+diff --git a/drivers/md/md.c b/drivers/md/md.c
+index 680b34a63cb3d..62e9cd3427fad 100644
+--- a/drivers/md/md.c
++++ b/drivers/md/md.c
+@@ -5292,6 +5292,17 @@ retry:
+ 		return ret;
+ 	}
+ 
++	/*
++	 * The array can be stopped while we are waiting for reconfig_mutex,
++	 * in which case __md_stop() has already cleared mddev->pers.  The
++	 * check before mddev_suspend() is unlocked, so re-check under the
++	 * lock.
++	 */
++	if (!mddev->pers) {
++		ret = -ENODEV;
++		goto out;
++	}
++
+ 	if (work_busy(&mddev->sync_work)) {
+ 		mddev_unlock(mddev);
+ 		goto retry;
+
+base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
