@@ -1,51 +1,51 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.106
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.122
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797303072;
-	b=cGrQaQnykxAADZ6sjciQNlX01yj1dGI1ure6QvknQLyVDlGr42bS9mY5euhhugw9Emis
-	 hnahbDXpyJnI1b3xnnKo8smxtfKT3/72B3f24M4WqDJGRSo3s8KeQkfewv8auEOEo+3yw
-	 sleAL7kpwgLRrFxteAkptLQxLBn3OHNaLYzIVnleVKgYGFH+shGeyi96JdsGPCXB7vCie
-	 CkmHoEHmZOpxMbV62haw/v6twWSoy8X5OmVLVukCFBXvow7vaBDkr0HpQUOZ4uxj949jR
-	 JslLjd37R7hHF4bK9Kv/Iaqq672vYEL5yrloOdDIMIyPXp6R9zghLZ9G8mO33rGgy/A==
+	t=1797303078;
+	b=Tq5i9QnV2NeKd5heFdxvw6wIrU+E69HR878qcGSWKU0qB2CWo6VPek8CdJLxkKJEgs6k
+	 Xs4T/pQ8c8ZwXU4En8hmWKzVHyYAHo5VOucMoesPiy2/TLtNX8BB39AseL2Ez93v2jPd6
+	 ZiyGQuBJlAOUfas9WOEzJ7ApeioOj33RH/ZdPnfzJj1NR+Qs6sfyOACst3mhBicTWTqCM
+	 lx2pa5L6Mo6tfJB3llUC+i928600G0O7Y7fqxHk6dytqRzKDQLGmz7hZdyws773eFyY9z
+	 4g1RaFT2eVm7qlQ/lu2SAKzIyh0W9rtkxhFEQBTEnFXuQrxRcCWBQy5+FGJ1OA8eFew==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797303072;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797303078;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
 	 X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=UUsYj9UAL9iPsZnx5m8pJfxk8NeOB3zvOLauQOqDNeA=;
-	b=I9fNHIpSH0nSCNU1ALeUxOA2i7Yxt1h1/Ur5i4n0ReIXvQ3WB+Sccb4xHKy/E6aoLfGf
-	 mm3Gmlh7PqxZyDbnwxTOvrUS5nqLEaAuh19R0iSZ3PY6S9cHhA5VR+KCfGrg/XOg8zslo
-	 0lZJNFAaJ6UmA37CXI78n4xaOWcBDFVJrnWc24koEp+7JzNtOiIqc2nymfSNcjlfqd/uC
-	 X53uGOj/kdcV5CisKg6VBa2f8vO68sqQx+Yg4SQSa2AUqrG6ljrI0hJPz5M2xRe0tShmQ
-	 4nP24biEG1XVTWQRq3xl4V8Iwz39GLneoPcEdZcAPE/Q6RQvv1PPdFOb0DwUtZ/d6AA==
+	bh=ViqommqVtgT03zl9ab+7dcGuY1qvRdVktOdXYlm0zg8=;
+	b=CrLJdswB9aSAfZWwdQ/KW5ErjyBUUDWDTyitUedWOSir4QPK8+WK36DTWL45lc2KQqMX
+	 igfW6g2KqHsbwI9Oh4I1Xu8rm2AgKlHe/oOX5ThayfW32SY33+BcSCVSlH3wHL9GQnEy5
+	 5673BXUNPJsfo6AfrxnS0Fc5fQPCqD/apldowIrpiETjeulqUSD4/YbfNm7cv+5PpWDEV
+	 s9bOr3OwyzobdNsmtG/flELUDnz1wQI/mWpCWOsEx5QP+wV/oGmTjoTB65IVabzDyNEY6
+	 Emz5vVyiCXTthgemyYUHKzcIWv+OFNk/lujSd135LyUwbsZltzjjcKS3r6/QPgwQ/IQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uDUqM+3h;
-	arc=none smtp.remote-ip=91.218.175.106
-Received: from mta0.migadu.com (out-106.mta0.migadu.com [91.218.175.106])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oXfIImaS;
+	arc=none smtp.remote-ip=91.218.175.122
+Received: from mta0.migadu.com (out-122.mta0.migadu.com [91.218.175.122])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67E76606A6AE
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:51:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67E76606A6AE
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9C93D606A695
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 02:51:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9C93D606A695
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=uDUqM+3h
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=oXfIImaS
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=12jHqaoSWnxq/Pq/ktQZLn9WDBz9w39g7rBaiEVjTxs=;
+DKIM-Signature: a=rsa-sha256; bh=Ajei1nEZzMzxDTY0wcAdhCXUTq3OQDdXtjqC6R+akpA=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797303069; v=1; x=1797907869;
- b=uDUqM+3hmd2ikCXgtq1w3nsIwqP0teiurIe9AAQpxvcXhzVHnrLhY0svjJjxQotWqrMcC635
- 6KUYDB+Alziz1G7MNCTsANzMvm38iWcFpYE6nwyZyDlEULh55UAtSxB28w76DwFUHSWG08FsTyb
- xsWV41lqaisXQPijN++jR+Us=
+ t=1797303075; v=1; x=1797907875;
+ b=oXfIImaSZEbqgt9PCRaBqnrEJZu3tni7SsfIlIpDhjogo1XyCHasj3p8mDJM5u+C2XdR2wSo
+ NDzrwVJjHe8Pq33rKYif+Cel7w8LQFqVwjR6UJJ5McZJrtFJPZXV5eeSJ3xVWxZtMZO52CPWUIv
+ 9dYPiHFwIMJiVgjpuZ/v+rDg=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id fd4fafb22c44b35e;
-	Tue, 15 Dec 2026 02:51:08 +0000
-X-Mizu-Trace-ID: fd4fafb22c44b35e
+Received: by smtp.migadu.com with ESMTPS id b616f24cb17f2b0d;
+	Tue, 15 Dec 2026 02:51:12 +0000
+X-Mizu-Trace-ID: b616f24cb17f2b0d
 X-Migadu-Flow: FLOW_OUT
 From: Denis Benato <denis.benato@linux.dev>
 To: linux-kernel@vger.kernel.org
@@ -68,9 +68,9 @@ Cc: platform-driver-x86@vger.kernel.org,
 	"Hans de Goede" <hansg@kernel.org>,
 	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
 	Denis Benato <denis.benato@linux.dev>
-Subject: [PATCH v19 12/20] HID: asus: add support for gamepad mode
-Date: Tue, 15 Dec 2026 02:50:38 +0000
-Message-ID: <20261215025046.275202-13-denis.benato@linux.dev>
+Subject: [PATCH v19 15/20] HID: asus: identify XG Mobile stations and bind the LED to the reported model
+Date: Tue, 15 Dec 2026 02:50:41 +0000
+Message-ID: <20261215025046.275202-16-denis.benato@linux.dev>
 X-Mailer: git-send-email 2.47.3
 In-Reply-To: <20261215025046.275202-1-denis.benato@linux.dev>
 References: <20261215025046.275202-1-denis.benato@linux.dev>
@@ -85,197 +85,329 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-ROG Ally devices can emulate either a mouse+keyboard (desktop mode)
-or an gamepad device (xbox360 controller in ROG ally and a custom
-DInput device on newer models): add support for switching the current
-controller mode via the gamepad_mode sysfs property.
+The XG Mobile LED interface is currently bound to two USB product IDs
+(0x1970, 0x1a9a). The stations identify themselves through the vendor
+report 0x5E: after the usual "ASUS Tech.Inc." unlock, the 0xCE 0x01
+query answers with a NUL terminated string of the form
 
-Also list available models with gamepad_mode_index to align with
-other handheld drivers.
+  MB:<mainboard>;SN:<serial>;PRO:<model>;PNUM:<part number>;
 
-Co-developed-by: Luke Jones <luke@ljones.dev>
-Signed-off-by: Luke Jones <luke@ljones.dev>
+Run this query at probe time to initialize the LED interface only on
+supported models (GC31, GC32 and GC33). The LED name is the model
+followed by the bus identity (asus:xgm-<model>-<uniq>:led).
+The identity query is tried three times, one second apart, so one
+missed transfer does not leave the LED unregistered.
+
 Signed-off-by: Denis Benato <denis.benato@linux.dev>
 ---
- drivers/hid/hid-asus.c | 137 ++++++++++++++++++++++++++++++++++++++++-
- 1 file changed, 136 insertions(+), 1 deletion(-)
+ drivers/hid/hid-asus.c | 253 ++++++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 252 insertions(+), 1 deletion(-)
 
 diff --git a/drivers/hid/hid-asus.c b/drivers/hid/hid-asus.c
-index a9dc12a6412d..70bd433e2521 100644
+index 757a353677b1..2e0ba2de5099 100644
 --- a/drivers/hid/hid-asus.c
 +++ b/drivers/hid/hid-asus.c
-@@ -548,6 +548,20 @@ enum ally_command_codes {
- 	CMD_SET_ANTI_DEADZONE           = 0x18,
+@@ -26,6 +26,7 @@
+ #include <linux/compiler_attributes.h>
+ #include <linux/container_of.h>
+ #include <linux/ctype.h>
++#include <linux/delay.h>
+ #include <linux/dmi.h>
+ #include <linux/err.h>
+ #include <linux/hid.h>
+@@ -72,6 +73,29 @@ MODULE_DESCRIPTION("Asus HID Keyboard and TouchPad");
+ #define FEATURE_KBD_LED_REPORT_ID1 0x5d
+ #define FEATURE_KBD_LED_REPORT_ID2 0x5e
+ 
++/* XG Mobile station protocol on FEATURE_KBD_LED_REPORT_ID2. */
++#define ASUS_XGM_CMD_QUERY 0xce
++#define ASUS_XGM_QUERY_IDENTITY 0x01
++#define ASUS_XGM_INFO_LEN 32
++
++/* Identity string fields, each "TAG:value;" inside the query answer. */
++#define ASUS_XGM_TAG_MAINBOARD	"MB:"
++#define ASUS_XGM_TAG_SERIAL	"SN:"
++#define ASUS_XGM_TAG_MODEL	"PRO:"
++#define ASUS_XGM_TAG_PART	"PNUM:"
++
++/*
++ * Every station answer echoes the report id, the opcode and the
++ * subcommand, then the payload.
++ */
++enum {
++	ASUS_XGM_RESP_REPORT_ID,
++	ASUS_XGM_RESP_OPCODE,
++	ASUS_XGM_RESP_SUBCMD,
++	ASUS_XGM_RESP_PAYLOAD,
++	ASUS_XGM_RESP_HDR_LEN = ASUS_XGM_RESP_PAYLOAD,
++};
++
+ #define ROG_ALLY_X_MIN_MCU 313
+ #define ROG_ALLY_MIN_MCU 319
+ 
+@@ -221,6 +245,13 @@ struct asus_xgm_led {
+ 	struct hid_device *hdev;
  };
  
-+enum ally_gamepad_mode_index {
-+	ALLY_GAMEPAD_MODE_GAMEPAD = 0x01,
-+	ALLY_GAMEPAD_MODE_KEYBOARD = 0x02,
++struct asus_xgm_info {
++	char mainboard[ASUS_XGM_INFO_LEN];
++	char serial[ASUS_XGM_INFO_LEN];
++	char model[ASUS_XGM_INFO_LEN];
++	char part_number[ASUS_XGM_INFO_LEN];
 +};
 +
-+static const char *const ally_gamepad_mode_text[] = {
-+	"gamepad", "desktop"
-+};
-+
-+static const u8 ally_gamepad_mode_value[] = {
-+	ALLY_GAMEPAD_MODE_GAMEPAD,
-+	ALLY_GAMEPAD_MODE_KEYBOARD
-+};
-+
- /* Rumble magnitudes use the hardware's 0..100 intensity range. */
- #define ALLY_FF_MAX_INTENSITY 100
+ struct asus_touchpad_info {
+ 	int max_x;
+ 	int max_y;
+@@ -310,6 +341,7 @@ struct asus_drvdata {
+ 	struct asus_hid_listener listener;
+ 	bool fn_lock;
+ 	struct asus_xgm_led *xgm_led;
++	struct asus_xgm_info *xgm_info;
+ };
  
-@@ -1610,6 +1624,119 @@ static struct device_attribute dev_attr_right_joystick_outer_threshold =
- static struct device_attribute dev_attr_right_joystick_outer_threshold_range =
- 	__ATTR(outer_threshold_range, 0444, right_joystick_outer_threshold_range_show, NULL);
+ static struct mutex *asus_cmd_lock(struct hid_device *hdev)
+@@ -5243,6 +5275,191 @@ static int asus_battery_probe(struct hid_device *hdev)
+ 	return ret;
+ }
  
 +/**
-+ * ally_set_gamepad_mode() - Set the gamepad operating mode
-+ * @hdev: HID device the command packet is sent on
-+ * @mode: %ALLY_GAMEPAD_MODE_GAMEPAD or %ALLY_GAMEPAD_MODE_KEYBOARD
++ * asus_xgm_query() - Run a query command against an XG Mobile station
++ * @hdev: HID device
++ * @subcmd: query sub-command
++ * @buf: buffer to store the answer in
++ * @buf_size: size of @buf
 + *
-+ * Context: Caller holds ally_prefs.lock.
-+ * Return: 0 on success, negative errno on failure.
++ * Windows re-sends the "ASUS Tech.Inc." unlock before every command
++ * burst, so do the same.
++ *
++ * Return: count of data bytes received on success (a short read is still
++ * a success), negative errno on failure.
 + */
-+static int ally_set_gamepad_mode(struct hid_device *hdev, u8 mode)
++static int asus_xgm_query(struct hid_device *hdev, u8 subcmd,
++			  u8 *buf, size_t buf_size)
 +{
-+	const u8 payload[] = { mode };
-+	size_t buf_len;
++	const u8 unlock[] = {
++		FEATURE_KBD_LED_REPORT_ID2,
++		'A', 'S', 'U', 'S', ' ', 'T', 'e', 'c', 'h', '.', 'I', 'n', 'c', '.'
++	};
++	const u8 cmd[] = { FEATURE_KBD_LED_REPORT_ID2, ASUS_XGM_CMD_QUERY, subcmd };
 +	int ret;
-+
-+	if (mode < ALLY_GAMEPAD_MODE_GAMEPAD || mode > ALLY_GAMEPAD_MODE_KEYBOARD) {
-+		hid_err(hdev, "Invalid gamepad mode: %u\n", mode);
-+		return -EINVAL;
-+	}
-+
-+	u8 *buf __free(kfree) = ally_alloc_cmd(hdev, CMD_SET_GAMEPAD_MODE,
-+					       payload, sizeof(payload),
-+					       &buf_len);
-+	if (!buf)
-+		return -ENOMEM;
-+
-+	ret = ally_gamepad_send_packet(hdev, buf, buf_len);
-+	if (ret < 0) {
-+		hid_err(hdev, "Failed to set gamepad mode: %d\n", ret);
-+		return ret;
-+	}
-+
-+	return 0;
-+}
-+
-+static ssize_t gamepad_mode_show(struct device *dev, struct device_attribute *attr,
-+				 char *buf)
-+{
-+	u8 mode_byte;
-+	int i;
-+
-+	guard(mutex)(&ally_prefs.lock);
-+
-+	mode_byte = ally_prefs.gamepad_mode;
-+	for (i = 0; i < ARRAY_SIZE(ally_gamepad_mode_value); i++) {
-+		if (ally_gamepad_mode_value[i] == mode_byte)
-+			return sysfs_emit(buf, "%s\n", ally_gamepad_mode_text[i]);
-+	}
-+
-+	/*
-+	 * The recorded mode only comes from the table above: an unknown
-+	 * byte means memory corruption, not a userspace-visible value.
-+	 */
-+	return -EIO;
-+}
-+
-+static ssize_t gamepad_mode_store(struct device *dev, struct device_attribute *attr,
-+				  const char *buf, size_t count)
-+{
-+	struct hid_device *hdev = to_hid_device(dev);
-+	u8 mode_byte;
-+	int mode, ret;
-+
-+	mode = sysfs_match_string(ally_gamepad_mode_text, buf);
-+	if (mode < 0)
-+		return mode;
-+
-+	/* The text index maps to the byte the MCU accepts. */
-+	mode_byte = ally_gamepad_mode_value[mode];
 +
 +	ret = hid_hw_power(hdev, PM_HINT_FULLON);
 +	if (ret < 0)
 +		return ret;
 +
-+	scoped_guard(mutex, &ally_prefs.lock) {
-+		ret = ally_set_gamepad_mode(hdev, mode_byte);
++	scoped_guard(mutex, asus_cmd_lock(hdev)) {
++		ret = asus_kbd_set_report_locked(hdev, unlock, sizeof(unlock));
 +		if (ret >= 0)
-+			ally_prefs.gamepad_mode = mode_byte;
++			ret = asus_kbd_set_report_locked(hdev, cmd, sizeof(cmd));
++		if (ret >= 0)
++			ret = asus_kbd_get_report_locked(hdev, FEATURE_KBD_LED_REPORT_ID2,
++							buf, buf_size);
 +	}
 +
 +	hid_hw_power(hdev, PM_HINT_NORMAL);
 +
++	return ret;
++}
++
++/**
++ * asus_xgm_info_assign() - Copy an identity field up to its ';'
++ * terminator
++ * @dst: destination buffer
++ * @dst_len: size of @dst, including the trailing NUL
++ * @src: start of the field inside the identity string
++ * @src_len: number of bytes available at @src
++ *
++ * Copies up to @dst_len - 1 bytes from @src, stopping at the first ';'
++ * field separator, and NUL terminates @dst. Bytes the station sent that
++ * are not printable are replaced with '?': the fields end up in logs,
++ * sysfs and the LED name, so control characters must not pass through.
++ */
++static void asus_xgm_info_assign(char *dst, size_t dst_len,
++				 const char *src, size_t src_len)
++{
++	const char *sep = strnchr(src, src_len, ';');
++	size_t n = sep ? (size_t)(sep - src) : src_len;
++
++	if (n >= dst_len)
++		n = dst_len - 1;
++
++	for (size_t i = 0; i < n; i++)
++		dst[i] = isprint((unsigned char)src[i]) ? src[i] : '?';
++	dst[n] = '\0';
++}
++
++/**
++ * asus_xgm_take_field() - Copy one tagged field out of the identity string
++ * @dst: destination buffer
++ * @dst_len: size of @dst, including the trailing NUL
++ * @identity: identity string returned by the station
++ * @identity_len: number of bytes available at @identity
++ * @tag: field tag, including the colon
++ *
++ * A tag that is absent leaves @dst untouched. Tags are only recognized at
++ * the start of the string or right after a ';', so a tag name occurring
++ * inside an earlier field value does not match.
++ */
++static void asus_xgm_take_field(char *dst, size_t dst_len,
++				const char *identity, size_t identity_len,
++				const char *tag)
++{
++	size_t tag_len = strlen(tag);
++	const char *p = identity;
++	const char *found;
++
++	while ((found = strnstr(p, tag, identity_len - (p - identity))) != NULL) {
++		if (found == identity || found[-1] == ';') {
++			size_t value_off = (found - identity) + tag_len;
++
++			if (value_off <= identity_len)
++				asus_xgm_info_assign(dst, dst_len, identity + value_off,
++						     identity_len - value_off);
++			return;
++		}
++		p = found + 1;
++	}
++}
++
++/**
++ * asus_xgm_get_identity() - Query the identity of an XG Mobile station
++ * @hdev: HID device
++ * @info: identity structure to fill in
++ *
++ * The identity query answers with a NUL terminated string of the form
++ * "MB:<mainboard>;SN:<serial>;PRO:<model>;PNUM:<part number>;", which is
++ * split into the fields of @info. The model field is mandatory: a station
++ * that does not report one is treated as absent.
++ *
++ * Return: 0 on success, negative errno on failure.
++ */
++static int asus_xgm_get_identity(struct hid_device *hdev,
++				 struct asus_xgm_info *info)
++{
++	size_t len = asus_report_len(hdev, FEATURE_KBD_LED_REPORT_ID2);
++	const char *payload;
++	size_t payload_len;
++	int ret;
++
++	/* asus_xgm_init() retries with the same @info: no stale fields. */
++	memset(info, 0, sizeof(*info));
++
++	if (!len)
++		return -EINVAL;
++
++	u8 *buf __free(kfree) = kzalloc(len, GFP_KERNEL);
++	if (!buf)
++		return -ENOMEM;
++
++	ret = asus_xgm_query(hdev, ASUS_XGM_QUERY_IDENTITY, buf, len);
 +	if (ret < 0)
 +		return ret;
 +
-+	hid_dbg(hdev, "Set gamepad mode to %s\n", ally_gamepad_mode_text[mode]);
-+	sysfs_notify(&dev->kobj, NULL, "gamepad_mode");
++	/* Bound all parsing by the bytes actually received, not by len. */
++	len = min_t(size_t, ret, len);
 +
-+	return count;
++	if (len <= ASUS_XGM_RESP_HDR_LEN ||
++	    buf[ASUS_XGM_RESP_REPORT_ID] != FEATURE_KBD_LED_REPORT_ID2 ||
++	    buf[ASUS_XGM_RESP_OPCODE] != ASUS_XGM_CMD_QUERY ||
++	    buf[ASUS_XGM_RESP_SUBCMD] != ASUS_XGM_QUERY_IDENTITY)
++		return -ENODEV;
++
++	payload = (const char *)buf + ASUS_XGM_RESP_PAYLOAD;
++	payload_len = strnlen(payload, len - ASUS_XGM_RESP_HDR_LEN);
++	if (!payload_len)
++		return -ENODEV;
++
++	asus_xgm_take_field(info->mainboard, sizeof(info->mainboard),
++			    payload, payload_len, ASUS_XGM_TAG_MAINBOARD);
++	asus_xgm_take_field(info->serial, sizeof(info->serial),
++			    payload, payload_len, ASUS_XGM_TAG_SERIAL);
++	asus_xgm_take_field(info->model, sizeof(info->model),
++			    payload, payload_len, ASUS_XGM_TAG_MODEL);
++	asus_xgm_take_field(info->part_number, sizeof(info->part_number),
++			    payload, payload_len, ASUS_XGM_TAG_PART);
++
++	if (!info->model[0])
++		return -ENODEV;
++
++	return 0;
 +}
 +
-+static ssize_t gamepad_mode_index_show(struct device *dev,
-+					   struct device_attribute *attr, char *buf)
++static const char * const asus_xgm_models[] = { "GC31", "GC32", "GC33" };
++
++/**
++ * asus_xgm_is_supported_model() - Check that a station is supported
++ * @info: identity of the station
++ *
++ * The supported families are the GC31, GC32 and GC33 stations.
++ *
++ * Return: true if the reported model belongs to one of the supported
++ * families, false otherwise.
++ */
++static bool asus_xgm_is_supported_model(const struct asus_xgm_info *info)
 +{
-+	ssize_t len = 0;
-+	int i;
++	for (size_t i = 0; i < ARRAY_SIZE(asus_xgm_models); i++)
++		if (strncmp(info->model, asus_xgm_models[i],
++			    strlen(asus_xgm_models[i])) == 0)
++			return true;
 +
-+	for (i = 0; i < ARRAY_SIZE(ally_gamepad_mode_text); i++) {
-+		if (!ally_gamepad_mode_text[i] || ally_gamepad_mode_text[i][0] == '\0')
-+			continue;
++	return false;
++}
 +
-+		len += sysfs_emit_at(buf, len, "%s ", ally_gamepad_mode_text[i]);
+ static int asus_xgm_led_set(struct led_classdev *led_cdev, enum led_brightness value)
+ {
+ 	const u8 buf[] = { FEATURE_KBD_LED_REPORT_ID2, 0xC5, (value) ? 0x50 : 0x00 };
+@@ -5532,13 +5749,47 @@ static void asus_initialize_reports(struct hid_device *hdev)
+ 
+ static int asus_xgm_init(struct hid_device *hdev, struct asus_drvdata *drvdata)
+ {
++	struct asus_xgm_info *info;
+ 	const char *name;
+-	int ret;
++	int attempt, ret;
++
++	info = devm_kzalloc(&hdev->dev, sizeof(*info), GFP_KERNEL);
++	if (!info)
++		return -ENOMEM;
++
++	/*
++	 * The station reports its identity through the query protocol: the
++	 * reported model decides whether the LED interface is registered.
++	 * One missed transfer used to leave that LED unregistered, so try
++	 * three times and wait a second between attempts.
++	 */
++	for (attempt = 0; attempt < 3; attempt++) {
++		ret = asus_xgm_get_identity(hdev, info);
++		if (!ret)
++			break;
++		if (attempt < 2)
++			ssleep(1);
++	}
++	if (ret < 0) {
++		hid_warn(hdev, "Failed to query XG Mobile identity: %d\n", ret);
++		return 0;
 +	}
 +
-+	/* Replace the last space with a newline. */
-+	if (len > 0)
-+		buf[len - 1] = '\n';
++	hid_info(hdev, "XG Mobile: model %s, serial %s\n",
++		 info->model, info->serial);
 +
-+	return len;
-+}
++	if (!asus_xgm_is_supported_model(info)) {
++		hid_warn(hdev, "Unsupported XG Mobile model %s\n", info->model);
++		return 0;
++	}
 +
-+static DEVICE_ATTR_RW(gamepad_mode);
-+static DEVICE_ATTR_RO(gamepad_mode_index);
-+
- /**
-  * ally_set_anti_deadzone() - Send the joystick anti-deadzone values to the device
-  * @hdev: HID device the packet is sent on
-@@ -2148,6 +2275,8 @@ static const struct attribute_group *const ally_cal_attr_groups[] = {
++	drvdata->xgm_info = info;
  
- static struct attribute *ally_config_attrs[] = {
- 	&dev_attr_xbox_controller.attr,
-+	&dev_attr_gamepad_mode.attr,
-+	&dev_attr_gamepad_mode_index.attr,
- 	NULL
- };
+ 	drvdata->xgm_led = devm_kzalloc_obj(&hdev->dev, *drvdata->xgm_led);
+ 	if (drvdata->xgm_led == NULL)
+ 		return -ENOMEM;
  
-@@ -2183,7 +2312,7 @@ static int ally_prefs_setup(struct hid_device *hdev, struct ally_intf *intf)
++	/* Keep the pre-existing asus:xgm-<uniq>:led name: it is ABI. */
+ 	name = devm_kasprintf(&hdev->dev, GFP_KERNEL, "asus:xgm-%s:led",
+ 			      strlen(hdev->uniq) ? hdev->uniq : dev_name(&hdev->dev));
  
- 	scoped_guard(mutex, &ally_prefs.lock) {
- 		if (!ally_prefs.initialized) {
--			ally_prefs.gamepad_mode = 0x01;
-+			ally_prefs.gamepad_mode = ALLY_GAMEPAD_MODE_GAMEPAD;
- 			ally_prefs.xbox_controller_enabled = true;
- 			ally_prefs.initialized = true;
- 		}
-@@ -2637,6 +2766,12 @@ static int hid_asus_ally_init(struct hid_device *hdev)
- 			if (ret < 0)
- 				hid_warn(hdev, "Failed to restore right response curve: %d\n", ret);
- 		}
-+
-+		if (ally_prefs.initialized) {
-+			ret = ally_set_gamepad_mode(hdev, ally_prefs.gamepad_mode);
-+			if (ret < 0)
-+				hid_warn(hdev, "Failed to restore gamepad mode: %d\n", ret);
-+		}
- 	}
- 
- 	hid_hw_power(hdev, PM_HINT_NORMAL);
 -- 
 2.47.3
 
