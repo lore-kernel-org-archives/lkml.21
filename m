@@ -1,55 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.41
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797356561;
-	b=xbSF8TAjimlilv2ugfHe4isGp+jsjAtNba0U7ziHLmOHGn+acjVj1GTNWrP++IJIYXuR
-	 w2QBJfKmQwsWvkAD0nEOdRSds2DIjAX4z7lA/RW6M+f03b91rxkmtYSxuI/w+rIwiRpsY
-	 C/nVwWGneHrOUlMP6dLMpGnBkX7ItzfTdc48JecmHcbF+Ly6kqGFfVDbD5ZNUw2cYR6mu
-	 2w7M01MqQW8k2dFgfa1rwmakOfJFE957VGvNCRo1yMxZGgowsftP/UeqrfYrXQzHXiy6r
-	 IEK8XrA47+JKNB3Glezi9btO9HeEAxU9qEW0dlNLiBGrZn6ilzzfQUP9Dg4tkiI8CPQ==
+	t=1797356627;
+	b=ML67MQPlRZukr6ehL8rZdr155S7kVAR2O/hbsyRsWcStN+sc24zwfMIb0abT4hVdxNr5
+	 4mEe+apYcuzOUYi4ossrnxUnR2ASCynKc3bQl2SrhoimCxdr+4yMmI2a0TZAbQmsK7mDG
+	 VCMDtxQELfCZ7tygvi46i8a6ega81jB2PNJDabxcYPOGK1VtVnC2s0G0QitxxivQHm1cW
+	 ej9xnDDvSTZlInZnh1j/se17jbbH6fi1Bhbtjk/GjAOllkLGpbLq+Vt3vAkgbXPCnZGxh
+	 ZYTqOULFsJMaMA3gMYSZYoXWRTDRq+Ix5/v6SixvCx8EIR6On0M3n+ieBn05kwgK/dA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797356561;
-	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:Mime-Version:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:From:Subject:
-	 Cc:To:X-Mailer:References:In-Reply-To:X-Last-TLS-Session-Version;
-	bh=wsxvpPPgxg0F78lTnVNeXfr1XFo/VWeSPIyGftmlEzA=;
-	b=v3/dOcHzKN/caJYTOJN0jfNfBbXQo4MSyV3EZTOd4KpWghfu+1jEUOSViUTcAHdtIPYm
-	 aD2M+JS9lGOUgltjPrUxI1/tSKvFfF2xjmSOpUUj3FbL9uYlFiHuUuC0WrZW8EYf08cPS
-	 10gWd5Rg77A4bFk1bsC6SlVNt0kwWmok8QgNhN16qzhhD93uHWyEriSpn4/QeliFlsCvn
-	 xsAc0eU+eJ0/MLCvQq7/uBbFVQBreAeNisC9vh+JpauZ0DrSmR61fdco9GPbtwieMk7C4
-	 1/7FuuJolBw/Io+blwyJBBVXPBCr/OwVdM5P1VyXNo/CGJ3cdcnxXJ0nFKc5P8FrgCw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797356627;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:
+	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=5Xbh71TpOZzfmquz01eeL0BhjNGgVHS1xqzXIlCI1KU=;
+	b=30qCUMZnBdJNsF7ZciQcVne4mHov+T9HpoB79RZxyCe8lbA3GrvlEyiyxRQ//0snGCjl
+	 fqdnJmwi5ZVfmkK/xgkzo7US/Gg7dXOobEju95UDGbXESqzg3egk27q+EsmFMvHtjAHOo
+	 rUVNq3tpnrOrDlEfY1ohmNclOxtw8Cl8C1gAbo/37jyObaFX5UyCEjpjjqnoc8KzMEZbV
+	 Eri7eYsMJmFZZwRcTiB8giLRhP01geF6ENAXZYsd7x4mc8GCGxgQ2pObczYZVB9RcKj0/
+	 1xfD3WdtnV9uSzlm9mugMBrZ8mTWG0OpDiDcTbGG5UyyLaKIDhXM1H46I+osvrOrCpw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bootlin.com;
-	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MTRmRORi;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linaro.org;
+	spf=pass smtp.mailfrom=linaro.org;
+	dkim=pass header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qkT2awlC;
+	arc=none smtp.remote-ip=209.85.128.41
+Received: from mail-wm1-f41.google.com (mail-wm1-f41.google.com [209.85.128.41])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3D11606A329
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:42:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3D11606A329
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91A62606A33E
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:43:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91A62606A33E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linaro.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linaro.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=MTRmRORi
-Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id CD086C08CBF;
-	Tue, 15 Dec 2026 17:42:53 +0000 (UTC)
-Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id E23BD60498;
-	Tue, 15 Dec 2026 17:42:36 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 4A5E3103C14C7;
-	Tue, 15 Dec 2026 18:42:21 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797356551; h=from:subject:date:message-id:to:cc:mime-version:content-type:
-	 content-transfer-encoding:in-reply-to:references;
-	bh=wsxvpPPgxg0F78lTnVNeXfr1XFo/VWeSPIyGftmlEzA=;
-	b=MTRmRORizcikacphz3yhSzShcHCEOP8Av4S0lMXe9ABrwvfGOpjqQHJ+S3l16ma6ho5E+4
-	PlQo5Vw/C94Ysoe3sMhVN0mhiYbR5p8jJVnvvHOJKL7CJ+pMn5CoMhUXiHn/KvWIMjVJnu
-	drOmiZFV+t9wNHPWqGBINBOU3iw8fOxSSpMo/18lltmPvNyIHZM3TMzlEdZ1xSQCYdAf6/
-	0YwREdE7f2fvs3bgJ0sQAUAGfngj4x2iFKJt9q3YA/WFXtelU3JnRvmdXNdFx2/zV9bEeV
-	aUWPqvxy5CuRzKs78l+LPpMYffgz2HrfoMF6xx5gtF09+nmwW65bHefyrs57iw==
+	dkim=pass (2048-bit key, unprotected) header.d=linaro.org header.i=@linaro.org header.a=rsa-sha256 header.s=google header.b=qkT2awlC
+Received: by mail-wm1-f41.google.com with SMTP id 5b1f17b1804b1-49d05d51553so8149475e9.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 09:43:46 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=linaro.org; s=google; t=1797356625; x=1797961425; darn=vger.kernel.org;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:from:to
+         :cc:subject:date:message-id:reply-to:content-type;
+        bh=5Xbh71TpOZzfmquz01eeL0BhjNGgVHS1xqzXIlCI1KU=;
+        b=qkT2awlCX+gAhEv8wZBhQwYoHNmdxFIClRQWGNSh3wdVhzoYLo9BqQKrw8H6sTcF+T
+         2Azc2Ka08A/lEmPynmh88t0BApkPrpbMU5BJ/m8ou/RwhnUruBhma4hDDcH2W0ahQ/iP
+         aMDOQfLYTN8hCdpAJJP8Mw2KH2jTI0HeweLas9qSvIxD/2mh0kJfZTQJt/f9jNFrKyCy
+         IowR30DOXPm/6g1L31uoKlU2ndJ5qhBBm2FdZ+jcDXpGaNAIY0ipI72mjmg16BVY2b8g
+         qCRE5aM1PrHU/Daj/kivPA6mSZ6QXyJnVMLj4K4pr+jgo+bOZxNKQ9xWRMZyT9vWLxkf
+         uqUw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797356625; x=1797961425;
+        h=mime-version:user-agent:content-transfer-encoding:content-type
+         :references:in-reply-to:date:cc:to:from:subject:message-id:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=5Xbh71TpOZzfmquz01eeL0BhjNGgVHS1xqzXIlCI1KU=;
+        b=WeIFGaM+zZ9IUFyxmUtyu/QkhyV8zzNJhnhbD4nWickkMMSgutjDwRXRPNE/MvRrV9
+         PdB8nu3d9qkY4uuIv94QFPLErO7vXKL0YFUP/fZFfc0DLE4ZEeEP8HdadsRDVpAOqx/P
+         eIqCWHrh40d9dYnzEGbnMALC+7a7irGtnfD1uzlQY/Td4NdSwKr41bTloQjTvhk+Vjuc
+         9LUNB/5WKjZqmvB39OaRIxXbkgEgj1/teaF9motrfD0UWKAy0E2Lww9EJn/0SgiZSaJh
+         p/KjNRaS6kDOvpO3SiE041Tdk5jMV4bf2FJMcOLolsySu4D2pw84Uus/XxOLcv00GOKk
+         prOQ==
+X-Forwarded-Encrypted: i=1; AL+hErHJptk4QgKQKc8sLW+3noBodjJOy2WregTILdIVehF+XpLeZ+8botTiLNr1k9U3kq2qbruSlt5tbrlmsdM=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGB9BTfoAtQvW9HNas8LVuBjE33NvBJ0ZoOA6DHazK+WLkNdJZd
+	e889vzVS1vGZWYAh2RT6qr2SZD+mLwrrBR6yMwBwVqW/iO5FMSX9PC93IlLeHc7ZNT8=
+X-Gm-Gg: AZFdTZff1UGjrMH6vVYqf/aqv7uCyAsFWdyOPcVcuhb41Hmijs3Z/yA/Jjq4n5AQ3zH
+	TRjIdcpKk+jFO/Ckt696iS3u75O4IAIL3tjh9Gsx7Djsrmav2c85rwVbR4FIx0gjBd7xDPtOTJL
+	n/XGNOGG7cdcXssjySQ+j9Ky2d3u8cs1RB7cIrx0wGOTz5whrzfDpFwz07uLGX1jc2MQYqTTPkQ
+	/PNBWDdYEbLmyeKE5wbYOA/QJ0R+QKqGczsJEqP1Q9sxAhROyQ79m1lTkzoMQAi6xsfSlXxDeCW
+	yidiKmuxmVLNAofkJXioEkgnkxBq6U++inxarAIv0UtTTrR1wzBtdKAw8Vua313fWss3p56xW76
+	l7XmYBPxMPeHi9qfT81VKhpnqxyEalHU/cRxBznApConZPyo/UJ6oXMOhfcXnxE9bVEyyG6lY54
+	+WTyVpGyHnAbDsy3QIRPa4RG72jVF4Of23ugYUAD+VmW1VB3l9lKjdko1wKlsH2kNRMcw7K/yUv
+	sYqxJyP5XTbGUeSWGCswbFomQJR/3cb+rIkI5VaVx3jLl1B56ghGwH0Dxzu0WivRQWR2S4LcBto
+	zrBHr08JMQKHWdgV7W8H+yCcinQmz5P2dahrjuoN27yMbW519Lu8KF8=
+X-Received: by 2002:a05:600c:540f:b0:4bd:46dd:e650 with SMTP id 5b1f17b1804b1-4bd46dde6f3mr157213125e9.1.1797356625059;
+        Tue, 15 Dec 2026 09:43:45 -0800 (PST)
+Received: from [10.1.1.59] ([109.255.181.4])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bd7dbb6sm65675455e9.1.2026.12.15.09.43.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 09:43:44 -0800 (PST)
+Message-ID: <a619809a450218bd8119e0db2d11b83817764e52.camel@linaro.org>
+Subject: Re: [PATCH v4 2/7] firmware: samsung: acpm: add TMU set_hysteresis
+ op
+From: =?ISO-8859-1?Q?Andr=E9?= Draszik <andre.draszik@linaro.org>
+To: Tudor Ambarus <tudor.ambarus@linaro.org>, Krzysztof Kozlowski	
+ <krzk@kernel.org>, Peter Griffin <peter.griffin@linaro.org>, Alim Akhtar	
+ <alim.akhtar@samsung.com>, Bartlomiej Zolnierkiewicz <bzolnier@gmail.com>, 
+ "Rafael J. Wysocki"	 <rafael@kernel.org>, Daniel Lezcano
+ <daniel.lezcano@kernel.org>, Zhang Rui	 <rui.zhang@intel.com>, Lukasz Luba
+ <lukasz.luba@arm.com>, Alexey Klimov	 <alexey.klimov@linaro.org>, Rob
+ Herring <robh@kernel.org>, Krzysztof Kozlowski	 <krzk+dt@kernel.org>, Conor
+ Dooley <conor+dt@kernel.org>
+Cc: Christian Loehle <christian.loehle@arm.com>, Juan Yescas
+	 <jyescas@google.com>, kernel-team@android.com, 
+	linux-samsung-soc@vger.kernel.org, linux-arm-kernel@lists.infradead.org, 
+	linux-pm@vger.kernel.org, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org
+Date: Tue, 15 Dec 2026 17:44:20 +0000
+In-Reply-To: <ec68bad8-6c04-41bb-a7e7-b7e3d620248b@linaro.org>
+References: <20261215-b4-acpm-tmu-irq-storm-v4-0-46402d9fa4d8@linaro.org>
+	 <20261215-b4-acpm-tmu-irq-storm-v4-2-46402d9fa4d8@linaro.org>
+	 <ec68bad8-6c04-41bb-a7e7-b7e3d620248b@linaro.org>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.56.2-9+build1 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,66 +112,27 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Tue, 15 Dec 2026 18:42:19 +0100
-Message-Id: <DNLHPVJY2A5F.1E5YNZ8Q504KF@bootlin.com>
-From: "Luca Ceresoli" <luca.ceresoli@bootlin.com>
-Subject: Re: [PATCH v4 16/32] drm/probe-helper: add per-connector polling
- enable/disable
-Cc: <dri-devel@lists.freedesktop.org>, <imx@lists.linux.dev>,
- <linux-arm-kernel@lists.infradead.org>, <linux-kernel@vger.kernel.org>,
- "Andrzej Hajda" <andrzej.hajda@intel.com>, "David Airlie"
- <airlied@gmail.com>, "Dmitry Baryshkov"
- <dmitry.baryshkov@oss.qualcomm.com>, "Douglas Anderson"
- <dianders@chromium.org>, "Fabio Estevam" <festevam@gmail.com>, "Frank Li"
- <Frank.Li@nxp.com>, "Hui Pu" <Hui.Pu@gehealthcare.com>, "Ian Ray"
- <ian.ray@gehealthcare.com>, "Inki Dae" <inki.dae@samsung.com>, "Jagan Teki"
- <jagan@amarulasolutions.com>, "Javier Martinez Canillas"
- <javierm@redhat.com>, "Jernej Skrabec" <jernej.skrabec@gmail.com>, "Jessica
- Zhang" <jesszhan0024@gmail.com>, "Jonas Karlman" <jonas@kwiboo.se>,
- "Laurent Pinchart" <Laurent.pinchart@ideasonboard.com>, "Maarten Lankhorst"
- <maarten.lankhorst@linux.intel.com>, "Marek Szyprowski"
- <m.szyprowski@samsung.com>, "Marek Vasut" <marex@denx.de>, "Neil Armstrong"
- <neil.armstrong@linaro.org>, "Pengutronix Kernel Team"
- <kernel@pengutronix.de>, "Robert Foss" <rfoss@kernel.org>, "Sascha Hauer"
- <s.hauer@pengutronix.de>, "Simona Vetter" <simona@ffwll.ch>, "Stefan Agner"
- <stefan@agner.ch>, "Thomas Petazzoni" <thomas.petazzoni@bootlin.com>,
- "Thomas Zimmermann" <tzimmermann@suse.de>
-To: "Maxime Ripard" <mripard@kernel.org>, "Luca Ceresoli"
- <luca.ceresoli@bootlin.com>
-X-Mailer: aerc 0.22.0
-References: <20261125-drm-bridge-hotplug-v4-16-822722850492@bootlin.com>
- <7aba37598d4850a088d008768f78ae46@kernel.org>
-In-Reply-To: <7aba37598d4850a088d008768f78ae46@kernel.org>
-X-Last-TLS-Session-Version: TLSv1.3
+MIME-Version: 1.0
 
-Hi Maxime,
+Hi Tudor,
 
-On Tue Dec 1, 2026 at 11:32 AM CET, Maxime Ripard wrote:
-> On Wed, 25 Nov 2026 18:50:29 +0100, Luca Ceresoli wrote:
->> With the upcoming DRM bridge hotplug support, drm_connectors will be add=
-ed
->> and removed at any time after initial card probing.
->>
->> This means the existing calls to drm_kms_helper_poll_init() at probe tim=
-e
->> will not enable HPD on connectors added later on (and potentially not st=
-art
->>
->> [ ... ]
->
-> Acked-by: Maxime Ripard <mripard@kernel.org>
+On Tue, 2026-12-15 at 15:41 +0200, Tudor Ambarus wrote:
+>=20
+>=20
+> On 12/15/26 2:57 PM, Andr=C3=A9 Draszik wrote:
+> > +static int acpm_tmu_set_data(struct acpm_handle *handle,
+> > +			=C2=A0=C2=A0=C2=A0=C2=A0 unsigned int acpm_chan_id, u8 type, u8 tz,
+> > +			=C2=A0=C2=A0=C2=A0=C2=A0 const u8 *data, size_t len)
+>=20
+> nit: const u8 data[8] would match the ops prototypes.
 
-Thanks! Sadly I'll have to drop your A-by in v5: fixing the nasty issues
-reported by sashiko required a relevant rework of this patch, adding flags
-and reworking existing functions to avoid enable/disable_hpd imbalance and
-potential spurious polls on disabled connectors.
+Updated in v5.
 
-Luca
+>=20
+> Fine by me to go via the thermal tree, but I guess it's
+> Krzysztof to decide:
+>=20
+> Reviewed-by: Tudor Ambarus <tudor.ambarus@linaro.org>
 
---
-Luca Ceresoli, Bootlin
-Embedded Linux and Kernel engineering
-https://bootlin.com
+Thanks,
+Andre'
