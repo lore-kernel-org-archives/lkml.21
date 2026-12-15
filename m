@@ -1,120 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.229.8
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797322378;
-	b=3REWghrytPotcV38Oc7pNSo3UlOeMZ/7y/4y/JGTMPa5TiWVk/b7x15+JwHW0vIgHjl2
-	 mpZWEfU6XYVWJltDtc3vtz5Urs8wlR1BZO8g16KwoXG4CxusRRMzV46D6FUNSlK/xgSDQ
-	 jC4yza4Vf9PD+vFPyJ8P7FjbRdU58W1hQrW0WXVPb9UdskMuoJnLspzOQc+zOE5moVwzv
-	 5KD/duFePW/QsiLJMV56cqjQdCt8GzQjtndpiY+SusFROLJ/tcaTDeWfG1q6XoRB4fQca
-	 AI+7y3BFXZfK7s5rT0YvDXm8+iVyEfPkqOI+mr4SGa0baDOnwmjHlUd56s2XE3rchEA==
+	t=1797322388;
+	b=rljyxSbSeJQfA0EcEy52joguKl7TMrI9h/GVAdLkzXJfwu+AIMU62RAhfnCKuS8CqbRT
+	 SrOSNlXz2nlng13kunZd7cgX7Scrk2jWO7pQjTSC/DNivPmt8bA++8Ya8eAShO3L7r+c3
+	 aNvGX1f4p7zu+PwIU1zhxEYksWEowZMngipqjO+Ays30jsFcpnjM1AwQmK/7AEGnvI/cm
+	 2/qzbKRUVeA7GzKcvQVz7qMm59quHdSKBJgnlJfA94fOkayjeRBFS3MlRBoPZrj1LK4cU
+	 B8Ihjdn/i9+cGH9Tp74eaGHMTqLV4yVIG1xghyn3J21DH5v7H5+gNUtXYaoe8DZgw7w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797322378;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=79BDhdGfAwfe/Bx5daL8URSbQUvMVJ52X2nPAhvWNN0=;
-	b=Ra1BSnRX9OHlVYYrbuLZoh9ffgW0IJM8ZrNM0fJUwG3xiGmKN6sXZ5Q+4v4goxrA+vsZ
-	 GXSvmoXvq2RaQMgAoFitI4kLRH2Uh7bScPlj6i1/LF45ZyXC1HPKZ5UbsBlqwGPrr1uRA
-	 G7K9uhwgZ5/GqW5oPG/ocYqeNsmPRpT29Bm6mGgcOBa1rs+G2Bo1945SDhcxIYMzMe++X
-	 4mCs04uZ03HiufFdbKuvWcq4ocgWGCVN+4/OCtyoUlMdYqbMpEky5iQlnKCz8aPLP/0od
-	 LbgLmnTvUWnFgSOpFjosgTCCfvTOv6nXwK2W7eVhV3Qu8xq8/6iSIitQ3jGM6mjAWFQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797322388;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
+	 Content-Language:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=NBjW/LzRAgoGbDJNNhXdU2qazlJh/hpuvhEErF9rASU=;
+	b=Mj4DC7dZYDP7nKRTsY0oLjpuz8WfB8VpE3uG8ojUTRJDX0/uVQsN5lXG8w9Akkpi8eWJ
+	 wMb7wODsdw/sLFEMrwzHyMKiPT2KtR+4eLSomelDAxpyiBPBYR+qSFEfTscInjk0ya3lR
+	 Sf9A2FYXsZPhkN+/hdnuIu0r6mFiAoAs/AMvSeFvmNDAhA6miALGZE2SDir2gZ8z0lMYs
+	 +AL6rW1P48mP0PvhdARzIq5e+O1XJ778ANm4nBTg3EMHXPzn3Hwr+nhlmg7rQuwajMZn1
+	 8nuOD3ChmoUOeU3OTvKvTxzPLS2NCMA0xs/UZ++VziaPCY49rJ+5LFUvRM3mIAt01bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DQH+GLN+;
-	arc=none smtp.remote-ip=74.125.229.8
-Received: from mail-dy2-f8.google.com (mail-dy2-f8.google.com [74.125.229.8])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDB9860A3837
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:12:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDB9860A3837
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QP5IQfEY;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 7C0E2606A31D;
+	Tue, 15 Dec 2026 08:13:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7C0E2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DQH+GLN+
-Received: by mail-dy2-f8.google.com with SMTP id 5a478bee46e88-386e226acaaso45179eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 00:12:56 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797322376; x=1797927176; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=79BDhdGfAwfe/Bx5daL8URSbQUvMVJ52X2nPAhvWNN0=;
-        b=DQH+GLN+WbThNXhxERBxKyFZwHeycot9MmMRdDcJiIef0eta2EEvjXtErJ61stP4QZ
-         /p5XHbt1KhpIp6t3gVYFXxIzH1rzqIhU+AKMAoz5FtLRbIJiAFelmf2KA3p/RGCUoKrB
-         vSw4MUaTRnISv1o9rKOz98G8oZzFT6QWYb/q/ufalP2sNHJ1KCovEgUcM3lxk4TLd7iI
-         GUtB+7hCDOD31mWSSUJzgo2T/XE/3EI5IpnVXMoM2nH6+C8BMrK3kdVtW35iZFNUgPzd
-         8aR11fTFb1MSzfgsHtXPcoSqk1qY2jBiyHrzrBqYu6nYl3KA1e8NiuNchGRxuKHgVhzS
-         dxFw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797322376; x=1797927176;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=79BDhdGfAwfe/Bx5daL8URSbQUvMVJ52X2nPAhvWNN0=;
-        b=jPMdcERQxWJXnv+3HN6fCEF3bHmxjof4XFTN/CH7RhcMCJ8ws6CdTe1fGlq7pmbXYm
-         ejD+ZiUkku7mnD5XYGNc9XRZSiDwzSjc+7STtJn6ywHWt0BB7+geyHzW/IyzuZh0zWdd
-         kTb4TFK//u/IBXTA/zvx5GxrLBFCJOUAZL8tMxErg40bYU0m7w5CtMBY0fjyz3uUIgcK
-         +yn8zmGhKNO/gcNZ9XrixJbR3Re9Rk1hVjMc6c+0HJKFQo4PQ1lwOR1ZQF3yIc1cluQG
-         a4JajlM5zkz9mEjEq/nCV6y3ClDFmm0Dw3kmCNT7gaMDWFJfq7VcTy36Nq9SZvuajRmU
-         Ss4g==
-X-Forwarded-Encrypted: i=1; AL+hErGeP1HErarD/B85y1Xtjalcxp5grmDmHNTHA29F6w1tNe8NxRe7OvdqrKP2fSoLhooomP4lb0Z7KxVCrbs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHCZ7hXRZ4z7jeyqegROJFn1JfRt+7pAhp7XEDgwyDQo3xQH1Ro
-	ogvQRC1RTMG66lmuq8/KiV8ozlknlLUODgPvhw0xDRwcmkISGwlahmcu
-X-Gm-Gg: AZFdTZeUYHQ7z+hYUYZ37Juisl8PW3V0QpB/LTUZwIehIsjskQ/tT3k4sLfo80moXfI
-	hOO45IULte1LXj/Xmr7iwUR/n4GuNINGXRNqS5Q1Y0jMDRfW4ovOhCjRV69lSn/pJ/P1pqFvrLP
-	0BT1vjGIkRhF67rFLpO1uvElcNkWxjjrX62H3S/M6KAHTKe+f1WUmSSdc6EhaV/IwuMbUkJXJnv
-	w8MlBr5+9AyURBwCl4/Ze2a9IInu/tOmjrVQLRjcPbR9gi52rLP2qj3ABOHrkXixceiuJ8/oa0R
-	XQEiBy07nuOJg+58Ued4mxVKtSzUmQa7p4x8gBhsL+Z+AZ6NZ3DM2oUHuh0VdQbl6WLtI3o6oSf
-	dHVcuXzPNxy5cnGh58VVvYTKNtYOp7YWnrBgiOAXgcrnbL6YTcoFFys2my3Rc1mL2l2mSSc6Hja
-	sDqLMR3JrEhjEvCMFPmwBRtZkuxB7TTUdDFN8mI5/b55jBxr18+EZ2rEdYQGnXDBlMsxIjowebk
-	vvVuuu3efODbfkkc6D7xYegwN0vqjaaSLN3Aayk+wl32HdSHVsxy5b+G5wQToH02pDLS8nUT2NO
-	63tNTcIoeEU1reger1EkBaH2kdWKoLOEFH/swNfTYGoR18zfavzsO/NZJ4PzxWjRkB4upBn2n7S
-	1GYCdKIhsdtkK+/pNtk3W2NFSyROvWj5V7GNiTRYHJOIM/mB/6nfZ36rwZYjBUfWTKdZBadQa+r
-	4VY907
-X-Received: by 2002:a05:7301:9c95:b0:387:702a:f166 with SMTP id 5a478bee46e88-389fc949f5amr9807028eec.18.1797322376056;
-        Tue, 15 Dec 2026 00:12:56 -0800 (PST)
-Received: from localhost.localdomain ([76.91.113.9])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cb72dsm3340554eec.8.2026.12.15.00.12.54
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 00:12:55 -0800 (PST)
-From: Hungyu Lin <dennylin0707@gmail.com>
-To: jlayton@kernel.org
-Cc: cel@kernel.org,
-	alex.aring@gmail.com,
-	viro@zeniv.linux.org.uk,
-	brauner@kernel.org,
-	jack@suse.cz,
-	tytso@mit.edu,
-	adilger.kernel@dilger.ca,
-	libaokun@linux.alibaba.com,
-	ojaswin@linux.ibm.com,
-	ritesh.list@gmail.com,
-	yi.zhang@huawei.com,
-	neil@brown.name,
-	okorniev@redhat.com,
-	dai.ngo@oracle.com,
-	tom@talpey.com,
-	rostedt@goodmis.org,
-	mhiramat@kernel.org,
-	mathieu.desnoyers@efficios.com,
-	mjguzik@gmail.com,
-	zhaogongyi@bytedance.com,
-	hi@tychen.cc,
-	linux-fsdevel@vger.kernel.org,
-	linux-nfs@vger.kernel.org,
-	linux-ext4@vger.kernel.org,
-	linux-trace-kernel@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	dennylin0707@gmail.com
-Subject: [PATCH v5 9/9] filelock: enlarge the shared delegation bloom filters
-Date: Tue, 15 Dec 2026 08:12:31 +0000
-Message-ID: <20261215081231.96219-10-dennylin0707@gmail.com>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261215081231.96219-1-dennylin0707@gmail.com>
-References: <20261215081231.96219-1-dennylin0707@gmail.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=QP5IQfEY
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 537D91692;
+	Tue, 15 Dec 2026 00:13:03 -0800 (PST)
+Received: from [10.57.91.191] (unknown [10.57.91.191])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 297733F86F;
+	Tue, 15 Dec 2026 00:13:02 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797322386; bh=zCDvx4yLhBCAeBDUGi+yoHTPMcA2HAB8sUylfnTQrLU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=QP5IQfEYN5zsDGwuUJ1yUR2mtSW7fi2eQUkt/aDKgmF3NdN2ZHXWAp5DrcONI8m5R
+	 +YdfGHsYHygUGj4LnSVSeluERofIGt2/stYJXhSVnYuz4wExVHCO8p0HcOKa6cPwPk
+	 FyDKsfticUBCtY2Q2TUM5cr5d1FtCaxeM9UgA6r8=
+Message-ID: <44a3bfde-8269-4479-9789-78a4754e180d@arm.com>
+Date: Tue, 15 Dec 2026 08:12:59 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -124,79 +53,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] mm/memory: Use a level-agnostic TLB flush for arm64
+ CoW faults
+To: Linu Cherian <linu.cherian@arm.com>, David Hildenbrand
+ <david@kernel.org>, Andrew Morton <akpm@linux-foundation.org>
+Cc: Catalin Marinas <catalin.marinas@arm.com>, Will Deacon <will@kernel.org>,
+ Mark Rutland <mark.rutland@arm.com>, Kevin Brodsky <kevin.brodsky@arm.com>,
+ Vlastimil Babka <vbabka@kernel.org>, "Liam R. Howlett" <liam@infradead.org>,
+ Mike Rapoport <rppt@kernel.org>, Michal Hocko <mhocko@suse.com>,
+ "Jose A. Perez de Azpillaga" <azpijr@gmail.com>, Zi Yan <ziy@nvidia.com>,
+ =?UTF-8?Q?Cenk_Y=C4=B1lmaz?= <cenk@deepfinresearch.com>, linux-mm@kvack.org,
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org,
+ stable@vger.kernel.org
+References: <20261215065636.3559103-1-linu.cherian@arm.com>
+ <20261215065636.3559103-2-linu.cherian@arm.com>
+From: Ryan Roberts <ryan.roberts@arm.com>
+Content-Language: en-GB
+In-Reply-To: <20261215065636.3559103-2-linu.cherian@arm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-The filters now receive recalls from F_SETDELEG as well as nfsd. With
-256 bits per filter, unrelated inodes can be refused after a modest
-number of recalls.
+On 15/12/2026 06:56, Linu Cherian wrote:
+> Commit a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
+> flushes pending TLB invalidations before installing a CoW folio, but
+> uses flush_tlb_page. On arm64, that issues an invalidation with
+> a level 3 TTL hint. This can go wrong if the old entry was at the L2
+> level (block mapped).
+> 
+> Use flush_tlb_page_any_level for this fault path, which defaults to
+> flush_tlb_page for other architectures and flush_tlb_range for arm64.
 
-Grow each filter to 1024 bits and use three 10-bit slices of the 32-bit
-hash as indices. This raises the two filters' combined size from
-64 to 256 bytes without increasing the number of bit probes per lookup.
+No; either flush_tlb_page() is correctly spec'ed for this job and arm64's
+implementation is wrong, or it is incorrectly spec'ed for this job and we must
+use flush_tlb_range() for all arches.
 
-Signed-off-by: Hungyu Lin <dennylin0707@gmail.com>
----
- fs/locks.c | 24 ++++++++++++------------
- 1 file changed, 12 insertions(+), 12 deletions(-)
+I was the one who added the optimisation to the arm64 implementation. From the
+generic docs at Documentation/core-api/cachetlb.rst:
 
-diff --git a/fs/locks.c b/fs/locks.c
-index 6675aae2c105..e9de9830368a 100644
---- a/fs/locks.c
-+++ b/fs/locks.c
-@@ -1499,8 +1499,8 @@ static int posix_lock_inode_wait(struct inode *inode, struct file_lock *fl)
-  * unless both are empty of course.  This results in delegations for a
-  * given inode being blocked for between 30 and 60 seconds.
-  *
-- * Each filter is 256 bits.  We hash the inode to 32bit and use the
-- * low 3 bytes as hash-table indices.
-+ * Each filter is 1024 bits.  We hash the inode to 32bit and use the
-+ * low 30 bits, 10 at a time, as hash-table indices.
-  *
-  * 'blocked_delegations_lock', which is always taken in block_delegations(),
-  * is used to manage concurrent access.  Testing does not need the lock
-@@ -1511,7 +1511,7 @@ static struct bloom_pair {
- 	int	entries, old_entries;
- 	time64_t swap_time;
- 	int	new; /* index into 'set' */
--	DECLARE_BITMAP(set[2], 256);
-+	DECLARE_BITMAP(set[2], 1024);
- } blocked_delegations;
- 
- static void age_blocked_delegations(struct bloom_pair *bd)
-@@ -1560,14 +1560,14 @@ static bool delegation_hash_blocked(u32 hash)
- 		age_blocked_delegations(bd);
- 		spin_unlock(&blocked_delegations_lock);
- 	}
--	if (test_bit(hash&255, bd->set[0]) &&
--	    test_bit((hash>>8)&255, bd->set[0]) &&
--	    test_bit((hash>>16)&255, bd->set[0]))
-+	if (test_bit(hash & 1023, bd->set[0]) &&
-+	    test_bit((hash >> 10) & 1023, bd->set[0]) &&
-+	    test_bit((hash >> 20) & 1023, bd->set[0]))
- 		return true;
- 
--	if (test_bit(hash&255, bd->set[1]) &&
--	    test_bit((hash>>8)&255, bd->set[1]) &&
--	    test_bit((hash>>16)&255, bd->set[1]))
-+	if (test_bit(hash & 1023, bd->set[1]) &&
-+	    test_bit((hash >> 10) & 1023, bd->set[1]) &&
-+	    test_bit((hash >> 20) & 1023, bd->set[1]))
- 		return true;
- 
- 	return false;
-@@ -1604,9 +1604,9 @@ void block_delegations(u32 hash)
- 
- 	spin_lock(&blocked_delegations_lock);
- 	age_blocked_delegations(bd);
--	__set_bit(hash&255, bd->set[bd->new]);
--	__set_bit((hash>>8)&255, bd->set[bd->new]);
--	__set_bit((hash>>16)&255, bd->set[bd->new]);
-+	__set_bit(hash & 1023, bd->set[bd->new]);
-+	__set_bit((hash >> 10) & 1023, bd->set[bd->new]);
-+	__set_bit((hash >> 20) & 1023, bd->set[bd->new]);
- 	if (bd->entries == 0)
- 		bd->swap_time = ktime_get_seconds();
- 	bd->entries += 1;
--- 
-2.43.0
+  4) ``void flush_tlb_page(struct vm_area_struct *vma, unsigned long addr)``
+
+        This time we need to remove the PAGE_SIZE sized translation from the
+        TLB...
+
+So my interpretation is that we can only use flush_tlb_page() when we know the
+TLB translation is PAGE_SIZE. In this case we have no idea what might have been
+there previously because we dropped the PTL before flushing, so we have to use
+flush_tlb_range().
+
+I vote for changing this to flush_tlb_range(). Alternatively, if others think
+I've misinterpreted the spec, then we should improve the spec and fix
+flush_tlb_page() to conform.
+
+Thanks,
+Ryan
+
+> 
+> Fixes: a643a82e27ee ("mm: flush stale TLB entries before installing a CoW'ed folio")
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Linu Cherian <linu.cherian@arm.com>
+> ---
+>  arch/arm64/include/asm/tlbflush.h | 3 +++
+>  include/linux/pgtable.h           | 4 ++++
+>  mm/memory.c                       | 2 +-
+>  3 files changed, 8 insertions(+), 1 deletion(-)
+> 
+> diff --git a/arch/arm64/include/asm/tlbflush.h b/arch/arm64/include/asm/tlbflush.h
+> index a05520d3a013..d318a1d4cf7b 100644
+> --- a/arch/arm64/include/asm/tlbflush.h
+> +++ b/arch/arm64/include/asm/tlbflush.h
+> @@ -66,6 +66,9 @@
+>  #define TLBI_TTL_TG_16K		2
+>  #define TLBI_TTL_TG_64K		3
+>  
+> +#define flush_tlb_page_any_level(vma, addr)			\
+> +	flush_tlb_range(vma, addr, addr + PAGE_SIZE)
+> +
+>  static inline unsigned long get_trans_granule(void)
+>  {
+>  	switch (PAGE_SIZE) {
+> diff --git a/include/linux/pgtable.h b/include/linux/pgtable.h
+> index b920984c4c4b..727967ce2613 100644
+> --- a/include/linux/pgtable.h
+> +++ b/include/linux/pgtable.h
+> @@ -1503,6 +1503,10 @@ static inline void arch_swap_restore(swp_entry_t entry, struct folio *folio)
+>  #define flush_tlb_fix_spurious_fault_pmd(vma, address, pmdp) do { } while (0)
+>  #endif
+>  
+> +#ifndef flush_tlb_page_any_level
+> +#define flush_tlb_page_any_level(vma, address)		flush_tlb_page(vma, address)
+> +#endif
+> +
+>  /*
+>   * When walking page tables, get the address of the next boundary,
+>   * or the end address of the range if that comes earlier.  Although no
+> diff --git a/mm/memory.c b/mm/memory.c
+> index 7a0ed3a9ed2d..b0d84acd5e22 100644
+> --- a/mm/memory.c
+> +++ b/mm/memory.c
+> @@ -5921,7 +5921,7 @@ void set_pte_range(struct vm_fault *vmf, struct folio *folio,
+>  		 * the TLB yet. Flush before installing a new folio.
+>  		 */
+>  		if (mm_tlb_flush_pending(vma->vm_mm))
+> -			flush_tlb_page(vma, addr);
+> +			flush_tlb_page_any_level(vma, addr);
+>  		folio_add_new_anon_rmap(folio, vma, addr, RMAP_EXCLUSIVE);
+>  		folio_add_lru_vma(folio, vma);
+>  	} else {
 
