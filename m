@@ -1,66 +1,53 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797374105;
-	b=vfY+jFIUHcQ4Y5JwOKxUlnMgw0qc0SUeZTvdqjU6zmq8WGhUWfg5R8AUJdrlsdTq08ZO
-	 8WKYpGpmnB0UDsyd/mJ0C5/R5SYt1Yk4BpXoGtda+eV8IAOEsmN3kBGsAYYY1Qyv+tuE/
-	 wHmXzAuMu09qKVBOrNEXFe6vC62BI0Ckj8h3c4LRhM+rrJbnIsZzgSdHKNZ86iL+MjUwJ
-	 gfne9yqIJ+zBtccdDggGWBdCVL3IV0hSaq/3s+PKLriNzo9Qw2lId35mkW0bQfPqrqIRS
-	 0htf1D8SWdaxXmrzX1moSMyxcf53ySX/gmgByrmhCiEViIE5az+qgKwE1n4qZ1n9Mzw==
+	t=1797374145;
+	b=4iF6cl4QR3RbbzfYXaLwn7b59aqrFgcS8HlIL2K0hKCEc4JrqE+jKoeE9c7deSS3BJJv
+	 Gh88wHg/rlEQQSYjofCegAJ0RDY0vNONwRp5w/A6gXpUNgPU0POU1werwDmJ/hUTp8l75
+	 gPIC1iyjm4iLkw3sHKFWxyXanKDD3uD9yROicJPJPAgAqVqI6Po1jdttc7v2/pRXkpv0G
+	 ggGv5xLX6oZNGp7GQw+rjCFuk2v/t5b6snaWl3nP9xG8fHwOw6OrHMr7KY1BAUUiveFmH
+	 Itx8VtO17jrxXCmK4hcZv44xnFmw2MCRr7Uu1q4KQeqMKTdwgP4wJkPKeZnx3X6LlOw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797374105;
-	h=Received:DKIM-Signature:Received:Date:From:To:Cc:Subject:Message-ID:
-	 Reply-To:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=sw99p3xhZMCpAd8jmyoY+sdcDA9ab+t8DlZYMPA2Jms=;
-	b=LlQ9VOH5Zbfum/8FkO9LK5OCqQDXC857PiBGUiUZwRHkYA58yAyCRPcvjjMGQbYNw2fG
-	 9VV+aCva0laiXrRB7Aha0uE6B1a1oIdt0DQ6tEgKD6qUat/A2Jfu6O032gm47YSZMR9Kz
-	 9dCeZyzeTaDsAfAFOdE1taWcFVI9+zQ0l1vZXXhjYrBJI71WDy2tYSYhao/3+onJtA97a
-	 dR9AbDnm5y8EvShwjwXtsP1Wahxu6JKOgvWqtOYUKRFjeO+Dr4AWzkK0T2gjNJe8RaVUI
-	 0NW2FA8sSm+6YzKyP+Dz6cidXBbmKQXOnAo3rAQ5Du5L6yfQ49amRYyMw0g51hjQMIw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797374145;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=2xK6HAQqY15zHOq8XyS5+T4I7qtfo7fqV5dVjosD8+U=;
+	b=J0m7fw+uQrdLoeClDNEZuk14qEddm3adWAQ8NUYovhERY/YxMRSz+/Gt7wDQlKlrjRa/
+	 5HustNkK0xYR2rhbvKm6wxMjunO6fdKEf6gbIEGXHjQikaV/qQPYKGEJFhLTaoEvu5s0L
+	 eoWqnpBLrdUO65PzN+MEdCLCqeo21lWPqKWOt0o2XNzb9cjg6ZM68+p+rCD9oJCcPRz4L
+	 zTmhI6BIfm45T/EoUFO+nfDysOPCe6zmVzIhJwy62i3hAJ1K4Rnl4ig9Y+rW7pIhLstr2
+	 2UMfgy3Wu3vUM2TUrlD/KrQttkWw+6XDmG19tBbPsmWBuwPUnrIQ7vuTQg40TSE/fpg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMui3Wei;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S53gHDVS;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 557C5606A31D;
-	Tue, 15 Dec 2026 22:35:05 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76EE4606A31D;
+	Tue, 15 Dec 2026 22:35:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IMui3Wei
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 28E851F00936;
-	Tue, 15 Dec 2026 22:35:05 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=S53gHDVS
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DA7431F00936;
+	Tue, 15 Dec 2026 22:35:44 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797374105;
-	bh=sw99p3xhZMCpAd8jmyoY+sdcDA9ab+t8DlZYMPA2Jms=;
-	h=Date:From:To:Cc:Subject:Reply-To:References:In-Reply-To;
-	b=IMui3Weilr1FBWdDHFVoPix6VVZKzIOgDU1H8DTkXy1ovTUuczRDROToiPJrwoElU
-	 nZQNlgOBWcijZvnBLafqJWfMpnvNLuDPojRgXNsXz59F13NlBc0hgZf3vNK5ojJnhi
-	 4BlD6YNklDDNjESxtNMvzzjaxC8wA2FiOBZKmNC/4oyFQbUxG8JSB3iJMioJgvvhdu
-	 nfb73QL7x3U1Y//EEntHw7XIGyGghWAZwT4m7FMXpXHFvtk39eODOH+BfeMGOXJjgr
-	 AeiE5PHKvo1B7dqdBnsRVvUW04M8QLjcDkUGmB8Zvz1SV72N5Dn5ZkZarusHQfL7UQ
-	 /JfjYroVyx6tg==
-Received: by paulmck-ThinkPad-P17-Gen-1.home (Postfix, from userid 1000)
-	id D15ABCE09D8; Tue, 15 Dec 2026 14:35:04 -0800 (PST)
-Date: Tue, 15 Dec 2026 14:35:04 -0800
-From: "Paul E. McKenney" <paulmck@kernel.org>
-To: Fengnan Chang <changfengnan@bytedance.com>
-Cc: Christoph Hellwig <hch@lst.de>, Jens Axboe <axboe@kernel.dk>,
-	Tejun Heo <tj@kernel.org>, Josef Bacik <josef@toxicpanda.com>,
-	Christian Brauner <brauner@kernel.org>, willy@infradead.org,
-	linux-block@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: rcu reader overhead, was: Re: [PATCH 1/3] blk-cgroup: add an
- RCU-only fast path to bio_associate_blkg()
-Message-ID: <10fb6551-a72e-447f-bad2-6e6d14ced200@paulmck-laptop>
-Reply-To: paulmck@kernel.org
-References: <cover.1796614246.git.changfengnan@bytedance.com>
- <7003997a0547faef988939bcb18826c1d1749c26.1796614246.git.changfengnan@bytedance.com>
- <20261208092216.GC1809@lst.de>
- <46d1c22a-3926-419a-b92c-17d800db5793@paulmck-laptop>
- <20261211032049.455048-1-changfengnan@bytedance.com>
- <c9dbbf9f-2529-40a0-944d-b1d603e6cb03@paulmck-laptop>
- <20261215090414.1567292-1-changfengnan@bytedance.com>
+	s=k20260515; t=1797374145;
+	bh=2xK6HAQqY15zHOq8XyS5+T4I7qtfo7fqV5dVjosD8+U=;
+	h=Date:From:To:Cc:Subject:In-Reply-To;
+	b=S53gHDVSBTx3pir+t5/Q1LkFgTwkaYW/c1w4SP8Ff6AwP5VkKy5GdisA+JdfvUzaA
+	 CU/Rql6z8ojHoT7kmmh859oh9Tfpscs0wU6mXDKE5xaGFOEkVk5j7jm76+o7k4lSRR
+	 qpwVqRI/00T4xKJhaEUmqAlpT8NV0A19g7OcRzB8vLPl5uc5XzAhzy5SZ1WqorZ/Q2
+	 Cd/uxBX5kSpnK/ZsBqufYSEOenYYYahYvUSDtiExcATGhZfpz2AHYHk7j7VCuVgl1w
+	 ACuOL0IMK8bGa1QeUWMXlzjPD5JZEwPtar+Ne/LVmgP2kU7ygnIcamBqWtspdT6Nhd
+	 3M+7WHyLpajJw==
+Date: Tue, 15 Dec 2026 16:35:43 -0600
+From: Bjorn Helgaas <helgaas@kernel.org>
+To: Yifan Zhang <yifan1.zhang@amd.com>
+Cc: bhelgaas@google.com, Alexander.Deucher@amd.com,
+	amd-gfx@lists.freedesktop.org, linux-pci@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe
+ switch upstream port
+Message-ID: <20261215223543.GA2618647@bhelgaas>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,168 +59,96 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261215090414.1567292-1-changfengnan@bytedance.com>
+In-Reply-To: <20261207082844.3937459-1-yifan1.zhang@amd.com>
 
-On Tue, Dec 15, 2026 at 09:04:14AM +0000, Fengnan Chang wrote:
-> Hi Paul,
+On Mon, Dec 07, 2026 at 04:28:44PM +0800, Yifan Zhang wrote:
+> The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot lock
+> fast enough when the link above the switch upstream port [1002:1478]
+> exits L1.  The link enters L1 whenever that port is in D3hot and exits
+> it for any traffic, so putting the port into D3hot can hang the system.
 > 
-> On Mon, Dec 14, 2026 at 11:07:41AM -0800, Paul E. McKenney wrote:
-> > Fair point!  And I have been wondering whether CONFIG_PREEMPT_RCU should
-> > be a choice in kernels built with CONFIG_PREEMPT_DYNAMIC=y, instead of
-> > unconditionally forcing CONFIG_PREEMPT_RCU=y in that case.
+> Do not put the port into D3 at runtime.  It can still runtime suspend:
+> the PCI core then saves its config space and sets up wakeup as usual,
+> but leaves it in D0. System suspend is not affected due to different
+> power sequence and still uses D3.
 > 
-> That makes sense to me.  Since PREEMPT_LAZY=y with PREEMPT_DYNAMIC=n
-> already works with CONFIG_PREEMPT_RCU=n, allowing CONFIG_PREEMPT_RCU to
-> be optional under CONFIG_PREEMPT_DYNAMIC=y (while keeping it required
-> for PREEMPT_RT) looks like a low-risk, small change with a direct win
-> for server deployments that are fine with non-preemptible RCU.
+> Signed-off-by: Yifan Zhang <yifan1.zhang@amd.com>
+> Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
 
-Fair enough, and please see below for an alleged (untested) patch.
-As you say, the actual patch is straightforward, but it does increase
-RCU's Kconfig space and is also provides another way for users to mess
-up their kernel builds.
+Applied to pci/pm for v7.5, thanks!
 
-But if this change helps real users running real workloads, and the
-inlining we discuss below (which does not increase RCU's Kconfig space)
-does not suffice, we definitely need to look into this.
-
-> > I am surprised that inlining __rcu_read_unlock() would reduce icache
-> > misses.
+> ---
+>  drivers/pci/quirks.c | 57 ++++++++++++++++++++++++++++++++++++++++++++
+>  1 file changed, 57 insertions(+)
 > 
-> I haven't compared the disassembly yet, so I'm not sure about the exact
-> cause.  One guess is that inlining only lock still leaves out-of-line
-> calls to __rcu_read_unlock(), whereas inlining both avoids calling out
-> to either function on the fast path and may also reduce some
-> caller-saved register spills/reloads around those calls.
-
-Good point on the spills/reloads.
-
-> > These numbers are again for single-CPU kernels, correct?  Do you also get
-> > system-level benefits when running your tests in SMP kernels?  Or, for
-> > that matter, are you running single-CPU kernels in performance-sensitive
-> > production environments?  If so, it might be worth working on inlining
-> > preemptible-RCU __rcu_read_lock() and __rcu_read_unlock().  But please
-> > see below.
+> diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+> index b09f27f7846f..b83f8c077544 100644
+> --- a/drivers/pci/quirks.c
+> +++ b/drivers/pci/quirks.c
+> @@ -2085,6 +2085,63 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e0, quirk_ryzen_xhci_d3hot);
+>  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e1, quirk_ryzen_xhci_d3hot);
+>  DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x1639, quirk_ryzen_xhci_d3hot);
+>  
+> +/*
+> + * The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot lock fast
+> + * enough when the link above the switch upstream port [1002:1478] exits L1.
+> + * The link enters L1 whenever that port is in D3hot and exits it for any
+> + * traffic, so putting the port into D3hot can hang the system.
+> + *
+> + * Do not put the port into D3 at runtime.  It can still runtime suspend: the
+> + * PCI core then saves its config space and sets up wakeup as usual, but
+> + * leaves it in D0.  System suspend is not affected and still uses D3.
+> + *
+> + * The switch has the same device ID on all Navi cards, so the affected ones
+> + * are identified by the major and minor revision of the port, which are the
+> + * upper and lower nibble of the PCI Revision ID.
+> + */
+> +#define AMD_NAVI_SWUS_REV_MAJOR		GENMASK(7, 4)
+> +#define AMD_NAVI_SWUS_REV_MINOR		GENMASK(3, 0)
+> +
+> +static bool quirk_amd_gfx12_swus_match(struct pci_dev *pdev)
+> +{
+> +	u8 major = FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision);
+> +	u8 minor = FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision);
+> +
+> +	/* gfx v12 sw.us revision id 2.4 - 2.5 */
+> +	return major == 2 && minor >= 4 && minor <= 5;
+> +}
+> +
+> +/* Only log that the quirk applies, the suspend fixup below handles the flag */
+> +static void quirk_amd_gfx12_swus_no_d3(struct pci_dev *pdev)
+> +{
+> +	if (!quirk_amd_gfx12_swus_match(pdev))
+> +		return;
+> +
+> +	pci_info(pdev,
+> +		 "Switch upstream port (rev %lu.%lu), disabling runtime D3\n",
+> +		 FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision),
+> +		 FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision));
+> +}
+> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATI, 0x1478, quirk_amd_gfx12_swus_no_d3);
+> +
+> +/*
+> + * pci_fixup_suspend runs before the PCI core selects the power state, for
+> + * runtime suspend as well as for system suspend.  Keep the port out of D3
+> + * only for the former.
+> + */
+> +static void quirk_amd_gfx12_swus_suspend(struct pci_dev *pdev)
+> +{
+> +	if (!quirk_amd_gfx12_swus_match(pdev))
+> +		return;
+> +
+> +	if (pm_suspend_in_progress())
+> +		pdev->dev_flags &= ~PCI_DEV_FLAGS_NO_D3;
+> +	else
+> +		pdev->dev_flags |= PCI_DEV_FLAGS_NO_D3;
+> +}
+> +DECLARE_PCI_FIXUP_SUSPEND(PCI_VENDOR_ID_ATI, 0x1478,
+> +			  quirk_amd_gfx12_swus_suspend);
+> +
+>  #ifdef CONFIG_X86_IO_APIC
+>  static int dmi_disable_ioapicreroute(const struct dmi_system_id *d)
+>  {
+> -- 
+> 2.53.0
 > 
-> Sorry for the ambiguity -- all of the tests above were run on SMP
-> kernels (CONFIG_SMP=y on a dual-socket Xeon 8457C), and our production
-> environments are all SMP as well.  I focused on single-core runs mainly
-> because the single NVMe SSD saturates around ~2.62M IOPS, making it hard
-> to isolate CPU-side differences with multiple cores on one drive.
-> 
-> On storage servers with multiple NVMe drives using blk-mq per-CPU queues
-> and per-core io_uring workers, cross-CPU sharing on the I/O hot path is
-> relatively low, so a few percent of per-core CPU overhead may still
-> matter under multi-core load.  If helpful, I can also try to get
-> multi-core CPU-bound SMP numbers using multiple drives or null_blk.
-
-Here also, the big question is "will this matter to a real workload
-that people actually run?"  Which means that we do need measurements
-from real workloads.
-
-So, do people do single-core runs of these NVMe SSD workloads in real
-life?  If not, then we need measurements from a real-world setup.
-
-> > Inlining rcu_read_lock() and rcu_read_unlock() for real has proven
-> > unattractive in the past due to circular #include dependencies.
-> > Failed approaches taken in the past include:
-> >
-> > 1.	Compute the needed task_struct field offsets at build
-> > 	time, and supplying those offsets to __rcu_read_lock() and
-> > 	__rcu_read_unlock(), thus avoiding the problematic #include
-> > 	of include/linux/sched.h.
-> >
-> > 2.	Split sched.h into data-structure definitions and other
-> > 	definitions, allowing include/linux/rcupdate.h to pull in
-> > 	the needed task_struct field definitions without the other
-> > 	problematic definitions.
-> >
-> > 3.	Copy the needed task_struct fields to per-CPU variables, and add
-> > 	copying these fields in and out of the task_struct structure to
-> > 	the context-switch path.  In some architectures, access to
-> > 	per-CPU variables is faster than access to task_struct fields.
-> > 	https://lore.kernel.org/all/20191102124559.1135-1-laijs@linux.alibaba.com/
-> >
-> > 4.	Your ideas here!
-> >
-> > Thoughts?
-> 
-> I'm not very familiar with RCU internals or low-level arch details, so
-> just a few rough thoughts from looking at the current code:
-> 
-> - Making CONFIG_PREEMPT_RCU optional under CONFIG_PREEMPT_DYNAMIC=y (as
->   mentioned above) seems like the simplest and safest option for server
->   workloads.
-> 
-> - For direct inlining, I noticed that include/linux/rcupdate.h already
->   includes <linux/sched.h> since commit 88a90315a99a9 ("rcu: Replace
->   preempt.h with sched.h in include/linux/rcupdate.h"), and
->   migrate_disable()/migrate_enable() also inline their fast paths while
->   keeping the slow path out of line.  I'm not sure if there are still
->   header dependency issues on some architectures, but if direct
->   inlining is viable again (falling back to out-of-line under
->   PROVE_LOCKING, etc.), perhaps wrapping the slow path
->   rcu_read_unlock_special() in a callee-saved thunk similar to
->   preempt_schedule_thunk could also help limit register pressure and
->   code growth on the fast path.
-
-Ah, thank you!  I had missed that change.  This of course allows
-__rcu_read_lock() and __rcu_read_unlock() to be implemented as static
-inline functions in rcupdate.h, though non-common-case pieces of both
-functions must remain in tree_preempt.h:
-
-o	The rcu_state.gp_kthread check in __rcu_read_lock().
-
-o	The rcu_read_unlock_special() function invoked from
-	__rcu_read_unlock().
-
-A few other functions would also need to be pulled from tree_preempt.h to
-rcupdate.h, including rcu_preempt_read_enter(), rcu_preempt_read_exit(),
-and optionally rcu_preempt_depth().  (We don't care so much about
-function-call overhead in kernels built with CONFIG_PROVE_LOCKING=y.)
-
-Assuming we get (or already have) hard data justifying this change from
-real-world workloads, would you like to implement this?  Or would you
-prefer that I do so?
-
-> - As for approach #3, putting the counter in per-CPU (e.g. alongside
->   x86's PER_CPU_CACHE_HOT) looks promising from a fast-path perspective,
->   though I don't know enough about the arch-specific and context-switch
->   trade-offs to judge whether it's worth the complexity -- I'll leave
->   that to the RCU and x86 maintainers.
-
-It would certainly need serious hard data justifying this change.
-
-							Thanx, Paul
-
-> Thanks,
-> Fengnan
-
-------------------------------------------------------------------------
-
-diff --git a/kernel/rcu/Kconfig b/kernel/rcu/Kconfig
-index b413ac69f3125..870c4bc5ad281 100644
---- a/kernel/rcu/Kconfig
-+++ b/kernel/rcu/Kconfig
-@@ -17,7 +17,7 @@ config TREE_RCU
- 	  smaller systems.
- 
- config PREEMPT_RCU
--	bool
-+	bool "Force preemptible RCU" if RCU_EXPERT
- 	default y if (PREEMPT || PREEMPT_RT || PREEMPT_DYNAMIC)
- 	select TREE_RCU
- 	help
-@@ -27,7 +27,11 @@ config PREEMPT_RCU
- 	  is also required.  It also scales down nicely to
- 	  smaller systems.
- 
--	  Select this option if you are unsure.
-+	  Manual control of this Kconfig option allows users to build
-+	  kernels with PREEMPT_DYNAMIC, but also with the low-cost RCU
-+	  readers from !PREEMPT_RCU.
-+
-+	  Take the default if you are unsure.
- 
- config TINY_RCU
- 	bool
