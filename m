@@ -1,69 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797301247;
-	b=Jk8BIQSQ7YskHBI+PX0VpAYwdJ6gSVQPZDyY89fe74iXswq0QnHkJan575VaYGZDb6hF
-	 5ado8tNE2gbzQ2ED+hs3DOncJUKs9WxshXQCLYQurMd+6apB29A4i3A1rjpHNaqH/zqEP
-	 3yz6k+GezUgVujlmWnYKKjf0wyiXgL1276OPLt3XYyTE2DDZkgXmER1PFN0dLXUYV6dLH
-	 vVGZsT8mbaHR75GoACxtSBRihKcf3KFxLzpDm89UKaqzrIm3bd7sQPxSklJrD4bHoliRV
-	 syhexFhK+4+OX0PntDemKwxjAypOfz0++554q98XeX2kMO5ybeQUyKv0gHpNmTEIecA==
+	t=1797301255;
+	b=nRMYG5VEsOhRnLkWJo49i3lE6Bby81rIgxqKhcBu7XAkNF09j/PF4kpXG0Z8YpOXtvWK
+	 RUz/M1wGXAzGE7sDr76FqMG4K8jQhRH5/XgXAYm8RSIlUUlC4LXosbLGMxeoXpgjrONSA
+	 ZpZLCVIEGK1y+hlSdZwm1OpYeovRoV976UPW4llk75yStbcnOW6/I+lkedzy5/tDqOItz
+	 M5F+7u7N3LDHybudZjIv5mViA4+0ETFNvNjkeEE6b08I/gkimHAulXu0Sd6AqbgaSxYcZ
+	 yMfdN/KJC6xEH3Xs5c5fP5VBmc7+WStSRttaxvmvs44HpjDyP2g5GK7t5GKtaddQvFQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797301247;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-CM-TRANSID:X-Coremail-Antispam:
-	 X-CM-SenderInfo;
-	bh=1N2iBBZQTPsFjCPrOukukO3gk1zhTcR2jiMXNTPvgUI=;
-	b=yaEesv8kNYZ16epjvDhNyzXTMOzycg5mpfj6AQ6ooymLiAAuOfitFQ2jMeA4v+2FDcet
-	 XNnt00rX494UCqKzPB7gYjZ8q7q3yVS8dbehPPDD4Oem5Orb8YZzDCeJC5cRbkc+9qaZz
-	 EIVb7NU5HHyjjmuDfToKSW25H+zG2jLy769JhgJsMxWQXqYlXP8ryxTDJHKETnmBRKoTh
-	 3YV8mTWdr6hFVYq2cCe+8qgH3A8ZMrbS4Qtl6s9O1jEI3kP6VVB3X7LfaL0tEIeAw/tC8
-	 efH43bZ0E6Cnq7LyJQiMa+3pMpi6L+lgPLb4I3PxBrZ9mqpYEpSkGyc4t27pgirl7mg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797301255;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=o/rQuLRZLT1owN9/akNAig959yjgRE7IQluOg5CjXjg=;
+	b=2mp3ww3T7bppnkTMm/AbFrM/AwEsqWwbbGhuhqfEYsCT2XU07j9n3zbjdoZMG4lketHr
+	 FtLHpUnUZ/3Pw+C8oG1hRLBGkkB8VrkNsknGVppBsXZMyb2hbTZ9aabu4/szj7xMxaHnI
+	 Y5DnfijLuLdirTfduy8xPCyEceyf6WfNZXiQi0cV4tPLnZFtIG+Q+M3Si14KSTi7JTKZJ
+	 yYQ4SnT/rl3DM5lqcLOmGYvcwGUKLUhqSUIaj388bn9iIWq7Yuzimokdl8ypHVPWIIjuJ
+	 j5jtjvvdIMd8Uxt1JzKe7gX3Nc8csLgR7GfoS3zUI4/Ue8XuMC4npPuZDk4zD0ggAJA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hI5bUqH9;
-	arc=none smtp.remote-ip=117.135.210.4
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.4])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GzVmafv0;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B04E606A31D;
-	Tue, 15 Dec 2026 02:20:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B04E606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9B7A7606A322;
+	Tue, 15 Dec 2026 02:20:55 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=hI5bUqH9
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=1N
-	2iBBZQTPsFjCPrOukukO3gk1zhTcR2jiMXNTPvgUI=; b=hI5bUqH9QX3Pf9IhzY
-	Vql9g+BxVTAT8wOPzz9rt9O7vpaIcd0RW60FRxVbFjS6+ZqO05rpKpzsT/c66Yds
-	rE0zNcvqUvZRtMsDaD77q8XjsDZ1x9P1EprMz60HxzsBj2vG+cPHiNIlU3oz5odg
-	M3qDrSg01NUOZeu2D9GlcTPck=
-Received: from GHT-5854251031.localdomain (unknown [])
-	by gzga-smtp-mtada-g0-3 (Coremail) with SMTP id _____wD3v6SuoyBrP9kXPA--.9492S2;
-	Tue, 15 Dec 2026 10:19:30 +0800 (CST)
-From: Wanquan Zhong <zwq2226404116@163.com>
-To: netdev@vger.kernel.org
-Cc: chandrashekar.devegowda@intel.com,
-	haijun.liu@mediatek.com,
-	ricardo.martinez@linux.intel.com,
-	loic.poulain@oss.qualcomm.com,
-	ryazanov.s.a@gmail.com,
-	johannes@sipsolutions.net,
-	andrew+netdev@lunn.ch,
-	davem@davemloft.net,
-	edumazet@kernel.org,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	linux-kernel@vger.kernel.org,
-	zwq2226404116@163.com
-Subject: Re: [PATCH net 0/5] t7xx: validate DPMAIF RX, handshake bounds, and CLDMA teardown
-Date: Tue, 15 Dec 2026 10:19:24 +0800
-Message-ID: <20261215021924.24124-1-zwq2226404116@163.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <cover.1796279181.git.zwq2226404116@163.com>
-References: <cover.1796279181.git.zwq2226404116@163.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GzVmafv0
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C91CF1F00936;
+	Tue, 15 Dec 2026 02:20:50 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797301255;
+	bh=o/rQuLRZLT1owN9/akNAig959yjgRE7IQluOg5CjXjg=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=GzVmafv0esMlhMFv/NMDFYGCUoXJ/LAt3W99ZhiD2vd95ejotV8p8Ntcn0it8znNn
+	 8Jy3maqq2IUOV8ngys5c2lVUDLY9Xbuj5iFqFSOygo9rVu4LBkZNpH0M+f8li1uQF6
+	 rtv4jjDZtcoi5bGzfb27106qu437F3VZnnM1IkMh5i2jkyUW7cicITALydEVElX6I4
+	 qvK4QDB7DJFN7sEakcw73jk0pqjyXwLwqy99W7Xhtf+AJ1skNdLLbpUets1+sB+nn2
+	 ho0nvnRTfuC61hKL8MkIdnQTaFsiLT0ct6JziV5XtlnVA+nw1yoXR5819aW+1GEjMN
+	 QwMQ87eLjCtrg==
+Message-ID: <8d4c2dc0-a720-4e9e-a37a-ee005b5ae9f6@kernel.org>
+Date: Tue, 15 Dec 2026 03:20:48 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,22 +51,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3v6SuoyBrP9kXPA--.9492S2
-X-Coremail-Antispam: 1Uf129KBjDUn29KB7ZKAUJUUUUU529EdanIXcx71UUUUU7v73
-	VFW2AGmfu7bjvjm3AaLaJ3UbIYCTnIWIevJa73UjIFyTuYvjfU8hFxUUUUU
-X-CM-SenderInfo: h2ztjjaswuikqrrwqiywtou0bp/xtbC9BL3T2sgo7KcOQAA3h
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH RESEND v5 2/3] dt-bindings: pinctrl: sun55i-a523: one
+ interrupt per implemented bank
+To: Pablo Mazzini <pmazzini@gmail.com>
+Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Chen-Yu Tsai <wens@kernel.org>,
+ Jernej Skrabec <jernej.skrabec@gmail.com>,
+ Samuel Holland <samuel@sholland.org>, Alastair D'Silva
+ <alastair@d-silva.org>, Andre Przywara <andre.przywara@arm.com>,
+ Norman Herms <dockseed@proton.me>, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-gpio@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-sunxi@lists.linux.dev
+References: <20261210182619.377618-1-pmazzini@gmail.com>
+ <20261210182619.377618-3-pmazzini@gmail.com>
+ <f48a2b76-24fe-4240-825e-8e4f0182e199@kernel.org>
+ <CAAxh=jtci-wmVAiQy7dLV_FHGYvwvOW2hfgQU4nxW0c5ngV9Fg@mail.gmail.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <CAAxh=jtci-wmVAiQy7dLV_FHGYvwvOW2hfgQU4nxW0c5ngV9Fg@mail.gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-Hi,
+On 14/12/2026 12:25, Pablo Mazzini wrote:
+> On 14/12/2026 09:41, Krzysztof Kozlowski wrote:
+>> And how does driver going to behave with older DTB?
+> 
+> DTBs from v6.16 to v7.1 have 10 interrupts (PB to PK) and work again.
+> DTBs from v7.2 and v7.3 have 11 (PA to PK) and break.
 
-These issues were found by Google through a Gemini AI review of the
-t7xx host driver. They have not been triggered on a live system: there
-is no runtime reproducer, oops, or kernel log. The patches are
-hardening based on that review, mapped onto in-tree mtk_t7xx.
+That's not good and should have been clearly expressed in the commit msg
+of bindings and driver.
 
-I will include this in a v2 cover letter if I repost for other
-reasons.
-
-Thanks,
-Wanquan Zhong
-
+Best regards,
+Krzysztof
