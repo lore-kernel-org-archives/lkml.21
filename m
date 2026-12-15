@@ -1,69 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.28.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797316819;
-	b=wFXe9H4IceXAR9xf2seckls3jmgDgImF/rElPKjQW7ZToG9oFBa+lwXP09TZt1Z8F8dz
-	 caPM6GxKQ/L/dpC/1lFAe2iMQ6RQckFHfydRIDGKe+5UYeZQrNGQcIshr1ETa2vQA/4j+
-	 mUkHDDdtJuDTV/1hpDAMDtPvYgcVpR3BRsnIbN80uYaJQOaI5HqyHRxMouh0ZKxmTlkYZ
-	 3NWi/Zyvo5tCgjWVmKexjzLri0jf9ONtet5UFGt1nagT3+rn89eMb9gGonSdxZbFF5dVs
-	 H0C9PUhiAomU2UqqpJ1kiaEvGoBn2q6NmKIUkt7GA97Qm66W9TAAP5rC926mqc2+NDw==
+	t=1797316830;
+	b=QSboaquESzMrcjzPk4SSfB88zF0aaYPHyPKJfc2wN5FPNeCWCRGO439IGs3jBOQBBJmM
+	 CYw1nvNMRcxGVl1y0F1lDKvOYg7+OlPAxzMvhLPFXslS53+BtLO6MxGUGw8TR4iXLcdy9
+	 SqIl9XwD1MLZ6JZtSt0v3+qVzP43X22SCFhAS45pzTAzt4YOYRgJLaCubZFfiaymvdsqH
+	 iMXfx79F3zC6EgmoUnYF0pAsumG+RbWAiUyhH1iJ5d1fmTo3q1Fa0oR29NfIA9+dYUd2g
+	 V5xwrCHVtm0Fbk9uQkHtqF6DU4Rdo/BlBnmVmtMuR7011IWCX9J9kvrVeK3PKerFqoA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797316819;
-	h=DMARC-Filter:X-Alimail-AntiSpam:Received:From:To:Cc:Subject:Date:
-	 Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=7eRnzkzwS2aIP6Raros0G/d2fVStfLxjd4lcY1DPyqM=;
-	b=SZIr5L7U5YT2o+k+6INa4QUboXYktsOzBdsyXTPNXsTORg9wPmTWxJBjatrrl3UtqBKt
-	 i0P9rfmylyJf5lqIa4ltyZxkkWzJKFmfJx/Ij8zHZPhZgAF2CajoIuIYo5nxaOZM7Nsf5
-	 mz4LnwDYPNOjnMG7A1BfnGkHIyXkho2F4V6W2q4UOf/1sbIQc2/CRgmlgRFPa4GipA7RI
-	 Zs/rjd5yMWxA2i7yEEmhbKAtSqjv8Pacj7qwR1J0ql2Kx2jItRyKdafq+GidgX33/Ecec
-	 uT7MgQlCYJisU1echhyaKJgRJ7FyfIVdrY56LNHQM/bOSCIsaW30M+beuFkAGTXhGAA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797316830;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=Sv3kAoV81F55wv/Zbz240d3SrfSgsm47YrTR+lymOKo=;
+	b=w8iqHENbUyVHkSCTTHt+tdvixN73spey/0pFTFXl3bg2F2fGiM1NBce01u1cnmUxjTix
+	 kaNTCgvKcTqOq+t1G1OtsrOkZvFZhhZ8hnNTVHlK/AUFE1JisaD9j2NcXS8sHCos1osbU
+	 WQB+u2BhyaKNbIUNBrKejdN2m9k9V4G+SKHq3Vg8jY/7fOJxUTKq5UDX1Q+uQSjPsUFSy
+	 yZvdzEtyDTi8vJ5K4G6WEalkouDcibHYaX40Mp68PbhMJs2Rouf7XJG0P1DcYyxIAtF1T
+	 IkoJvEouC+/4CYTBoxW/Um7OPNDNBpgLCdMNxnuI3M41fNf3HFBLpC5NvKCKBwtbRGg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=motor-comm.com;
-	spf=pass smtp.mailfrom=motor-comm.com;
-	arc=none smtp.remote-ip=115.124.28.148
-Received: from out28-148.mail.aliyun.com (out28-148.mail.aliyun.com [115.124.28.148])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lOKxOvC9;
+	arc=none smtp.remote-ip=91.218.175.55
+Received: from mta0.migadu.com (out-55.mta0.migadu.com [91.218.175.55])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13AC9606A31F;
-	Tue, 15 Dec 2026 06:40:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13AC9606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=motor-comm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=motor-comm.com
-X-Alimail-AntiSpam:AC=CONTINUE;BC=0.116112|-1;CH=green;DM=|CONTINUE|false|;DS=CONTINUE|ham_alarm|0.0828311-0.000417123-0.916752;FP=12206695614505463172|0|0|0|0|-1|-1|-1;HT=maildocker-contentspam033045038069;MF=kyle.switch@motor-comm.com;NM=1;PH=DS;RN=23;RT=23;SR=0;TI=SMTPD_---.kOIIkMv_1797316813;
-Received: from motor-comm.com(mailfrom:kyle.switch@motor-comm.com fp:SMTPD_---.kOIIkMv_1797316813 cluster:ay29)
-          by smtp.aliyun-inc.com;
-          Tue, 15 Dec 2026 14:40:13 +0800
-From: Kyle Switch <kyle.switch@motor-comm.com>
-To: andrew@lunn.ch,
-	olteanv@gmail.com,
-	davem@davemloft.net,
-	edumazet@google.com,
-	kuba@kernel.org,
-	pabeni@redhat.com,
-	mmyangfl@gmail.com,
-	horms@kernel.org,
-	linux@armlinux.org.uk,
-	netdev@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: devicetree@vger.kernel.org,
-	krzk+dt@kernel.org,
-	conor+dt@kernel.org,
-	david.laight.linux@gmail.com,
-	ming.xu@motor-comm.com,
-	xiaolin.xu@motor-comm.com,
-	jianmin.wang@motor-comm.com,
-	wei.zhang@gl-inet.com,
-	sijia.huang@gl-inet.com,
-	robh@kernel.org,
-	willemb@google.com,
-	mail@tioan.org
-Subject: [PATCH net-next v19 3/6] net: dsa: motorcomm: use GENMASK_U32() for mbus phy_mask
-Date: Tue, 15 Dec 2026 14:40:01 +0800
-Message-Id: <20261215064004.2133749-4-kyle.switch@motor-comm.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261215064004.2133749-1-kyle.switch@motor-comm.com>
-References: <20261215064004.2133749-1-kyle.switch@motor-comm.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DEC8E606A696
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 06:40:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DEC8E606A696
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lOKxOvC9
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=dIqgi5s4XQ6WVHJfIx3VI8GeSP5FA0PpSWCkJmucp+I=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797316827; v=1; x=1797921627;
+ b=lOKxOvC9+FW1SQeMkOGU5h1rujp2PotUoZ6Dw3BsrguYMvihpdZR6TD+WcVFbt6kgHI5A/VX
+ qZagZtOmaGhEzdvRNJACH61XBzXGFgoKKxD4a9KC3Uw6D1BMSMZ+z6rRaTCxY7/44jY4JQ1OSeg
+ 5kxTZRrtJ9Hkp3dIXZbUJcSo=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id fbd669035e2b166f;
+	Tue, 15 Dec 2026 06:40:26 +0000
+X-Mizu-Trace-ID: fbd669035e2b166f
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Tue, 15 Dec 2026 01:40:04 -0500
+Subject: [PATCH v2 2/2] scsi: core: skip rcu_barrier() for hosts that never
+ ran error handling
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,37 +60,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-feat-scsi-host-release-barrier-v2-2-4e18ee0470aa@linux.dev>
+References: <20261215-feat-scsi-host-release-barrier-v2-0-4e18ee0470aa@linux.dev>
+In-Reply-To: <20261215-feat-scsi-host-release-barrier-v2-0-4e18ee0470aa@linux.dev>
+To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: Bart Van Assche <bvanassche@acm.org>, linux-scsi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-mbus->phy_mask is a u32, but the mask was built with GENMASK(), which
-has type unsigned long, requiring an explicit (u32) cast to avoid a
-truncation warning.
+scsi_eh_scmd_add() bumps host_failed from an RCU callback, and
+scsi_host_dev_release() calls rcu_barrier() so that no such callback
+still runs when the host is freed.
 
-Use GENMASK_U32() instead, which yields a u32 and makes the intended
-32-bit width explicit. The cast can then be dropped. GENMASK_U32()
-also lets the compiler reject out-of-range masks at build time.
+The barrier runs for every host, although only hosts that had a
+command go through error handling have queued a callback. It costs
+an RCU grace period in the context that drops the last reference,
+such as an iSCSI logout, a virtio-scsi or USB storage unplug, or
+scsi_debug add_host writes.
 
-No functional change.
+Record in scsi_eh_scmd_add() that a callback was queued and call
+rcu_barrier() only for such hosts.
 
-Reviewed-by: Andrew Lunn <andrew@lunn.ch>
-Signed-off-by: Kyle Switch <kyle.switch@motor-comm.com>
+Removing scsi_debug hosts by writing a negative count to add_host (40
+single-host and 5 sixteen-host removals per round) on a 32 vCPU VM,
+three rounds alternating both kernels, wall time per write (median of
+the round means, min-max in parentheses):
+
+  hosts per write  before (ms)          after (ms)           change
+                1   48.4 (46.6-51.7)    33.2 (33.1-33.9)      -31%
+               16  581.7 (467.8-595.1)  389.6 (386.7-423.2)   -33%
+
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
 ---
- drivers/net/dsa/motorcomm/mdio_bus.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ drivers/scsi/hosts.c      | 3 ++-
+ drivers/scsi/scsi_error.c | 1 +
+ include/scsi/scsi_host.h  | 3 +++
+ 3 files changed, 6 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/net/dsa/motorcomm/mdio_bus.c b/drivers/net/dsa/motorcomm/mdio_bus.c
-index e4f1f0cb3853..de851e311f94 100644
---- a/drivers/net/dsa/motorcomm/mdio_bus.c
-+++ b/drivers/net/dsa/motorcomm/mdio_bus.c
-@@ -174,7 +174,7 @@ int yt921x_mbus_int_init(struct yt921x_priv *priv, struct device_node *mnp)
- 		mdiobus_free(mbus);
- 		return -EINVAL;
- 	}
--	mbus->phy_mask = (u32)~GENMASK(max_ports - 1, 0);
-+	mbus->phy_mask = ~GENMASK_U32(max_ports - 1, 0);
+diff --git a/drivers/scsi/hosts.c b/drivers/scsi/hosts.c
+index e8361ba655644..9a8ecdf446079 100644
+--- a/drivers/scsi/hosts.c
++++ b/drivers/scsi/hosts.c
+@@ -356,7 +356,8 @@ static void scsi_host_dev_release(struct device *dev)
+ 	struct device *parent = dev->parent;
  
- 	res = of_mdiobus_register(mbus, mnp);
- 	if (res) {
+ 	/* Wait for functions invoked through call_rcu(&scmd->rcu, ...) */
+-	rcu_barrier();
++	if (shost->eh_rcu_queued)
++		rcu_barrier();
+ 
+ 	cancel_work_sync(&shost->eh_work);
+ 	if (shost->tmf_work_q)
+diff --git a/drivers/scsi/scsi_error.c b/drivers/scsi/scsi_error.c
+index 5fc78210f0fa8..02c11d4e16aaf 100644
+--- a/drivers/scsi/scsi_error.c
++++ b/drivers/scsi/scsi_error.c
+@@ -342,6 +342,7 @@ void scsi_eh_scmd_add(struct scsi_cmnd *scmd)
+ 
+ 	scsi_eh_reset(scmd);
+ 	list_add_tail(&scmd->eh_entry, &shost->eh_cmd_q);
++	shost->eh_rcu_queued = true;
+ 	spin_unlock_irqrestore(&shost->host_lock, flags);
+ 	/*
+ 	 * Ensure that all tasks observe the host state change before the
+diff --git a/include/scsi/scsi_host.h b/include/scsi/scsi_host.h
+index daaf1247673ff..648874f90c6ba 100644
+--- a/include/scsi/scsi_host.h
++++ b/include/scsi/scsi_host.h
+@@ -667,6 +667,9 @@ struct Scsi_Host {
+ 	/* Don't resume host in EH */
+ 	bool eh_noresume;
+ 
++	/* scsi_eh_scmd_add() queued an RCU callback, protected by host_lock */
++	bool eh_rcu_queued;
++
+ 	unsigned active_mode:2;
+ 
+ 	/*
+
 -- 
-2.25.1
+2.43.0
 
