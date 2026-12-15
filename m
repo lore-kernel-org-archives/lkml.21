@@ -1,60 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=194.13.80.246
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797348334;
-	b=Pi10dVxarzbQ9OGtyKcVI+DfEj/kJM5RxkpV0ZmJhwP0JY5m5u0pB7NKwpoMF8uVhVIC
-	 V4XLnfbnx66noo3yoYNiyPLRByXUpe9hm9zNMlc4rIFUXc/+Au5ZfP6K6Npr0FQXNVdVt
-	 aHnSSMROBOAfUVUkg66iJk+vSvzIlm8T+rGuGvaPRoolZtDzzDDt68+g0nCiVQJIzhCDo
-	 XCCNChhGDGmAppmHDjmKlbOmUXbhfZNdZEzuEZ383WcP5uG/xf9+uGm06PhgTERWVKwKB
-	 lWlfSK//MbGiMwqk2UD2GbY4B14aAzVd7slR0K6j0VOhqSx3lEmQGKDa1kfevpyus/w==
+	t=1797348356;
+	b=E1HzejZ4MkATxSYMXR0LIuU2zR6NUb5CCyi8WByXWwbjaFtNZdTz4ccGew9uCgLBC6a3
+	 lg1y+b0hZOzkesI+ATFTTbBrbmWSweI2nli27XTuiWjLmV07BEi5bUJjJaroF10rdMXRI
+	 nfarxTX9+UsIsP7MQDUi45iKqPKcif9i+Efl3UxvOJSqt2wHtt7MrkeGATWRQd7368va8
+	 Dyi2YRQ0ljYigfzy/rgYX4nyArAKFYyuCSg0uQrV40C8QMI0H5RGOu1WcQNWNJA6Rc7WV
+	 3EEM8TIrv2H0xd0VKAl7iJdwXgdpIz/N0IxW4DkaCwIiVgwgPWWXDy3w67mqQo26oHg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797348334;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=c4dnuKLhSgC2+fU0RjJ/6BcSYrP8vQ/+bbPNbR/N+60=;
-	b=YwB4DFKqEsjyR7x4hpn3M1C1eT0dCchqmneMwHrHlRxJ5AAw/SgnHC0gAc40GGdZU5pK
-	 feh63iGPfAhQ6JGdggO/YP0HCCMCbiW9DCXoROTcqqGbfTGTICISP1r/dcJiMBNmf8KM0
-	 RivDlroeSa/czKjzGgVFbwjU+a/8cYi7T03a6Ya++djKxG7YBAX0ptskIp5N4kkHuCNMM
-	 tr/guZc/n4snD/y3zJza8eoOYbgKdSGwx+xEWoIZl9Bx3eBG7ik/4LWZy8IfmMA/cic0S
-	 7bkPkN701g/3ntjpakptvq6MPK6Lfo6qagak7IDOhqhK5lcfDuNPM1wJgZlbA8P8kXw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797348356;
+	h=DMARC-Filter:Received:DKIM-Signature:MIME-Version:Date:From:To:Cc:
+	 Subject:In-Reply-To:References:Message-ID:X-Sender:Content-Type:
+	 Content-Transfer-Encoding:X-Last-TLS-Session-Version;
+	bh=w+0cSrhjuw23n80Aw64efqP1+C41V+A6EpGLKPu30sw=;
+	b=VNtCbOQxXvXlarD9SICD6zNDEYIRwdAGeSjdWF7FbYzwESy+QZ/7sK9vp0WPWWEIjpsx
+	 S9DdVAvrTtf5C2iHSFxwxdZlkGkO5pvmSjYH3Ld7S5izROM0JAdXxHsNtvY4jeAnBfTse
+	 IOrcbq+MgpMq7FE8DIQXbPdNMu7kZUAZJSs6P+YMybFmcns6gRlzjMviMTmtjZcV/wynW
+	 aB4j0is3iDTChJ0QtytCXA+bAG0LxFASTVcAgrQELCfnnF+KPXu13InUeTvwytIE6Gz+4
+	 jreCOLwscU+W/Z60FwVLV8Pl7mpJW0QCn+2dBclva+ENg/spT5LVvNKmQ2PLU3Pha+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="KVqnX/2B";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=tipi-net.de;
+	spf=pass smtp.mailfrom=tipi-net.de;
+	dkim=pass header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=yBVNiB5T;
+	arc=none smtp.remote-ip=194.13.80.246
+Received: from mail.tipi-net.de (mail.tipi-net.de [194.13.80.246])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8D42606A31D;
-	Tue, 15 Dec 2026 15:25:34 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B2005606A324;
+	Tue, 15 Dec 2026 15:25:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B2005606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=tipi-net.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tipi-net.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KVqnX/2B
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BA59D1F01564;
-	Tue, 15 Dec 2026 15:25:33 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797348334;
-	bh=c4dnuKLhSgC2+fU0RjJ/6BcSYrP8vQ/+bbPNbR/N+60=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KVqnX/2BOwi1WTJz9By+tcS74S3+JOdvc6VRkfRgnYzcg5CDXm1lm6QnXw4wcnRRp
-	 yJBb95JCZQFIRQqq0yFWds02wupFl8l8kkWwu5DGHASfaeCfA1UX6HsrwbdQCyWCOO
-	 9fa9+zaZuwnmpFC/LJz/3wZmwP9OnrAWF1JIX6TpOYTmcv2ULOzBrMeKn/e0wnU6Ya
-	 tbwp72WiBCQlp/Rx1V6aqongBQ3sBjQImu9ODdR1gEv46p0SpVlxFXBu8x+wPtLxx6
-	 Stp2iMHVbSFV8OXbXnFXQloA5G6qBVQk3YuJXRtucWZiMCack2JwyaJCK1LPl2NS1x
-	 KxDOFL/SHwg7g==
-From: Chuck Lever <cel@kernel.org>
-To: Jeff Layton <jlayton@kernel.org>,
-	Andrew Stellman <bugs@stellman-greene.com>
-Cc: NeilBrown <neil@brown.name>,
-	Olga Kornievskaia <okorniev@redhat.com>,
-	Dai Ngo <Dai.Ngo@oracle.com>,
-	Tom Talpey <tom@talpey.com>,
-	linux-nfs@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2] NFSD: Remove stale default ACL on NFSv4 ACL replacement
-Date: Tue, 15 Dec 2026 10:25:30 -0500
-Message-ID: <179734832285.85558.4400495715956058243.b4-ty@b4>
-X-Mailer: git-send-email 2.56.0
-In-Reply-To: <20261214221846.50419-1-bugs@stellman-greene.com>
-References: <20261214221846.50419-1-bugs@stellman-greene.com>
+	dkim=pass (2048-bit key, unprotected) header.d=tipi-net.de header.i=@tipi-net.de header.a=rsa-sha256 header.s=dkim header.b=yBVNiB5T
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 482F0A167C;
+	Tue, 15 Dec 2026 16:25:50 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tipi-net.de; s=dkim;
+	t=1797348352; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=w+0cSrhjuw23n80Aw64efqP1+C41V+A6EpGLKPu30sw=;
+	b=yBVNiB5T60rl4zqYxQ7G8CtlwGOtwPJI7K8pwaCelFSwngEPAmT7WFRUet5lSbIdZRMkY7
+	c39odb+OtQjV7P77R+7PBaLdlVrY0VToPseBmkFzRDspNnlN/9eASpyNCvrjUypivdd4GW
+	D2tLQSElV1laPMRWlhq/gv/pTMoj2bAkJWm7TTrh5oUPEEJ+3gYo+OyrEoULHMnTLbiQhL
+	BvsjmHU/R89B+1owxrTLCPBieq7BB24sInT72sSJRD7dSJOLK33/p5qt70nuDtFL0m/QFj
+	1u/zbqpoFukL/Wx6NNF0jPGNI4/1woYZwWalcXGLEcxj/Zmb4n3TikoBVasgcA==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,23 +53,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+Date: Tue, 15 Dec 2026 16:25:50 +0100
+From: Nicolai Buchwitz <nb@tipi-net.de>
+To: Tarun Maddipatla <tarun.maddipatlavenkatasaikrishna@amd.com>
+Cc: =?UTF-8?Q?Th=C3=A9o_Lebrun?= <theo.lebrun@bootlin.com>, Andrew Lunn
+ <andrew+netdev@lunn.ch>, "David S. Miller" <davem@davemloft.net>, Eric
+ Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Conor Dooley <conor.dooley@microchip.com>, Russell King
+ <linux@armlinux.org.uk>, netdev@vger.kernel.org,
+ linux-kernel@vger.kernel.org, git@amd.com, vineeth.karumanchi@amd.com
+Subject: Re: [PATCH net-next 1/3] net: macb: Add ethtool pause parameter
+ support via phylink
+In-Reply-To: <20261215103115.3694808-2-tarun.maddipatlavenkatasaikrishna@amd.com>
+References: <20261215103115.3694808-1-tarun.maddipatlavenkatasaikrishna@amd.com>
+ <20261215103115.3694808-2-tarun.maddipatlavenkatasaikrishna@amd.com>
+Message-ID: <323257de660beb14d70ec9c6b2c4d002@tipi-net.de>
+X-Sender: nb@tipi-net.de
+Content-Type: text/plain; charset=US-ASCII;
+ format=flowed
+Content-Transfer-Encoding: 7bit
+X-Last-TLS-Session-Version: TLSv1.3
 
-On Mon, 14 Dec 2026 17:18:46 -0500, Andrew Stellman wrote:
-> posix_state_to_acl() returns NULL as the default ACL when a
-> directory's NFSv4 ACL has no inheritable ACEs. nfsd_setattr() skips
-> the default ACL in this case, leaving the old default ACL on the
-> directory. Return an empty default ACL for directories, and have
-> nfsd_setattr() remove the default ACL only when get_inode_acl() finds
-> one.
-> 
+Hi Tarun
+
+On 15.12.2026 11:31, Tarun Maddipatla wrote:
+
 > [...]
 
-Applied to nfsd-testing, thanks!
+> @@ -1124,6 +1124,8 @@ static int macb_mii_probe(struct net_device 
+> *netdev)
+> 
+>  	bp->phylink_config.mac_capabilities = MAC_ASYM_PAUSE |
+>  		MAC_10 | MAC_100;
+> +	if (macb_is_gem(&bp->info))
+> +		bp->phylink_config.mac_capabilities |= MAC_SYM_PAUSE;
 
-[1/1] NFSD: Remove stale default ACL on NFSv4 ACL replacement
-      commit: bf93a92d2a4c4ed632e0c6a84d49e00a35ebb0a2
+In addition to Andrew: only Versal sends pause after 3/3. Gate on 
+MACB_CAPS_GEM_HAS_RXWMARK?
 
---
-Chuck Lever <cel@kernel.org>
+This also conflicts with Tristram's patch:
+https://lore.kernel.org/all/20261211025047.12777-1-Tristram.Ha@microchip.com/
+
+> [...]
+
+>  static unsigned int gem_get_tsu_rate(struct macb *bp)
+>  {
+> @@ -4625,6 +4641,8 @@ static const struct ethtool_ops gem_ethtool_ops = 
+> {
+>  	.nway_reset			= phy_ethtool_nway_reset,
+>  	.get_eee		= macb_get_eee,
+>  	.set_eee		= macb_set_eee,
+> +	.get_pauseparam		= macb_get_pauseparam,
+> +	.set_pauseparam		= macb_set_pauseparam,
+
+Any reason why not macb_ethtool_ops too? Probably without at91ether
+
+> [...]
+
+Thanks,
+Nicolai
