@@ -1,113 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.51
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797336795;
-	b=Ipbr/jnk/3LFe0y9OXOilthbSkX9uke/nBga5PEztTLDEM7/T/Xwk70rpy7/UnvEowv4
-	 NERvrfU/qAwGAyoekw0UDHxJApLii9PHYmEWd4S2sRpEwmcXslJfeM/k6wDSpA9bTwj7T
-	 DOilrogzYirM2QEgRUyB2JwuhcBZhsybYRapTOqN21IDshLn0sZ7YOd18JcX4tuX+jKEo
-	 i50OUef0h/+ESwq1IYpTXLYtc8FeXazKUB6F/lsV5Eejqh5+cYVY4niQPh6lkDCcpr2aB
-	 avFK2AJmiyGdwadrL3cqAUBWl3f8Set2/aVaKZOP/agyW/xuSk5SaVZ++QSH78qF5zQ==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	b=qdGS4ZLpBOVYKEaZYUk8yI8W4HKAcIvMXPOlzmPx7cCgs7Cye7lpzLInn1EG9LM5QPjf
+	 F7aFw3oGKluqTb64mhq276G/RFo2DAuZPS5wHW+mrlDLLVY29kNR+9JjhJGSYJWF1ERUL
+	 gzqFcjUyWFgUbYcHpK56OTgYJI45n9YPcaIMb97jAVyACMz7h5Q7nN/to7nahBK/LaEBb
+	 MAHTlug+E54jym54oMGflD0m9u7/aiUu6z6v/52sTQRUfsscZt94me2F8vjsw2Cf+xWP2
+	 t+2Z1Yjlx9rhPBeV0ePaBYemis0qv3PNWxxpoktrnB+oj3k41FeyiIz/3yrzEkwVbrA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797336795;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Kq09cw1VB8pGHNFgDhoK6V51cBUFXqoUzS5EQlHvGMU=;
-	b=tCH35w/NnfsOMXW1d159o+ZTW04cQkQG41Mcm5EQrRF/u7ZjNSVfE//Opy6HmAbqJt+R
-	 eXWm0DxS9kiXegWHt8dhmOVtmNV/aSkXW9JnuFPARdhi4kAPqphJA73lgGbMfP0rOmrXK
-	 JQ4gHuB4ryU6SV3ZJ9SGOZ2y1/0BkrSkMQiPbQDNhBLf8Te8l2z7VF/sox/uDDV1s74t9
-	 dSv+9dmoR546J+Inqu7MfFK8QucapD9GfuKdv8IvOudtdAsPcBv/OB74r1ziN9IcPM7lY
-	 I+1cinkw5/AoevB00AbvzbWfqN4pfJAv6codBrcaySzpCHkt+ockHt0MVdRuY4GcuPQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RKniKLaw;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BzHRZLGY;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Message-ID:Date:
+	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=QZrtv0sS9H05vu1O1+WYUClu3bxu5YBoo5j/9IVanIE=;
+	b=PmqSvSrK3mGq/VQJcXunCS/7HSbBPQ/C73vRtZOWa1yK7yDA7woyRrRAIRsbV90dk2oj
+	 zX9DLoWFdWZGQV2KzDOgH2B4ZJ+uhalDmumsihaQDUr5A7oaRZWXjKnILKugzMnTDYr+Y
+	 xP9R0d25ClaPTWO+uoaDNi2ZqUjhRkQx2uGfIW0pf+yHLuX5hUCNABb1Ctvf/ZrWE2kDF
+	 oJ2kGTrIE9B9kD6w4D7bzwVD55QhmV6A7sog3iBUMKm2AtaZz9SAUZos1EUGnTH1Rb+zB
+	 rkB8/as5yVREmOZ3vwTIILCYOvpVq721wfHXFF0dyV9wW0qQUEOndsnw8O5p55u0B/A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=rjJzfM+p;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.195.51
+Received: from SN4PR2101CU001.outbound.protection.outlook.com (mail-southcentralusazon11012051.outbound.protection.outlook.com [40.93.195.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C2AB0606A327
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:13:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C2AB0606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4C839606A324;
+	Tue, 15 Dec 2026 12:13:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4C839606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=RKniKLaw;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=BzHRZLGY
-Received: from pps.filterd (m0279864.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BFAJepL1465285
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:13:14 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Kq09cw1VB8pGHNFgDhoK6V51cBUFXqoUzS5EQlHvGMU=; b=RKniKLawM09ikGp1
-	pCpVC4EKRMA8Rt2dKqqzOAJ1Cch3z8bNE2z4ccIVaVosJcwcDQwvZGgwtZ+tsKZF
-	a8KQlXXzCKeUxU6O2J2QvDs4zcep4KoORzT6JeR0T42w1azlWlsZE46PqhDL5PD4
-	ms1QvZEMn5BmrhZBc3yVVoOd6V3eglOBegHWdnbVbbObnb4t6DadXrhie04sl2Wo
-	UfEh7dscFeS/XBomViGhPqNmZ777S1KOQi8R4EEURPsV+KGC2EErSeCiyPifbbX6
-	epmOLHN6gdUIwEhqBSe/BiGKJKUFZ4QnFVW22FJBhB+mTLEdL6nV3HBJIhGy/58J
-	MO6WXw==
-Received: from mail-pf1-f200.google.com (mail-pf1-f200.google.com [209.85.210.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jjxy41us0-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 12:13:13 +0000 (GMT)
-Received: by mail-pf1-f200.google.com with SMTP id d2e1a72fcca58-8e2f8d587a0so539829b3a.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 04:13:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797336793; x=1797941593; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Kq09cw1VB8pGHNFgDhoK6V51cBUFXqoUzS5EQlHvGMU=;
-        b=BzHRZLGYPhVjfx8nn34IFMoH0Q6NOkL1K1yHSctAYEuKNroIr63g6Pm7w1LXwPzGyo
-         VUWtgAanxkJ87OB1WnKL33d0npwx0X8Zscqpsitinlloou7ZeW4jNXVmsAqn4WKvdvsd
-         RvyznPXSFYtMkNgJ8w5w/6OQ6NeKsD3cMc9WdTFudhb2b6iCf3rLLCeWnW7M2JTqHhTX
-         gpKn36Kw0L2j4WCADZ2My6m2jND3x+6BjRbgSf+cQKrB/ZyrNiPC5sUZuaLVHnxdNNW+
-         O3yK70yldTat6aoXhvhYJAqf6Wgj6w6jeUsD4Yr8dG2nFG2EIqOgqOzOEBpj5TBSIakH
-         tdYw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797336793; x=1797941593;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Kq09cw1VB8pGHNFgDhoK6V51cBUFXqoUzS5EQlHvGMU=;
-        b=EBD+2Ki9e88DQY4STuu2TSdos4Zak6zHBanl2hwJdDEscjwkFfrxFScSC70Fl9xxLM
-         LeGmUFlKLwGId+yrrBQA72mRWKoUsfzHMrrYUJQrO1IvVFl1FyKCK2wIGOlHHNN6UYJn
-         8iJ+IOjgwqzFtd9SL2V98dVZrGbbqjyScq+FFTtHj/esBO7RCofFn7WRbaGmC4jJhpHr
-         7UJuNssGMlnhPzC8T+aPT+MS4OGfDt5maU0PO6xJeZDtqtKOPDxLEcyhwKK9x5qfyrST
-         4GrUgvYRHTADCl6Z3QIGjAPvIzASoaNDRQqXgTKGuo30prHVVeCD0lXvVRwCHUMIfSqh
-         wnzQ==
-X-Forwarded-Encrypted: i=1; AL+hErH4PmdsHubBvIVpOn7IXkUBg0P0NLrzAe2/MOnLlFY6aRkexfyTw+QCBnVaURBSGGFgdApL4lCS4GXd0ek=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHOKAt7qjZRUPtrR3T4AvodOkErgCpxYjZZx4Ck9SXITBlWCKNr
-	fFboGQXmvkdEzncvP8GjoMcRiDpvbK2/AnpgoKaAG22k0P+0d1H+4f6OtTD5eMA+XwZDOFLjACB
-	YdylRN7Gxxx1SbFt87pYYziQDd+ehzJytOTFTVsUWNuhztjS5dBwNxYcCEuRohP7Lr1k=
-X-Gm-Gg: AZFdTZcQg6k1FJz4LHCcCUH1d8TIo56wluMoREU9RyZXyUW8BLjjZ/+CbwlMmHd75nX
-	2tldZN+hRYZ5MBp9rVTn2xoFObaJU0PaX/T8GrzmxgRVMtCUdUWwyyVlzrM9p1tDOyP44IrBMiG
-	8H4ysM7a4Llew5SrjUUSfE/ojvJiciTCX3CJ5GWVfAbTNyWhYopt7D8vJaW+5imc3Yobq14f0Fs
-	15VYWstlodtWCWbrGxV1a6vrCpftcRWyF/x25F1Unl9apYSBAlghAMc09cBfFYvZ3ZvfdpWcyoU
-	cpM39HpYKd7TNGEeDtdyKOxfDO/YsOQdAED7Pfd7g7UFydToEE9Bhkx3+HXka3mdR+REl0cn/aw
-	DowKJY0x6k52sL5KqRie+ip1cBjpvf8XgOcNB1hxWUYWONVx9Os4GlSWVUbmn439afQnbbGB4zT
-	2HhKrzM0rngRlE9+wCOLAzOz4Jvs7k/gplA9A1a1ITbaM9+l2aJaXv0Dhy7Q5xGVpFmWuyLVtOz
-	w==
-X-Received: by 2002:a05:6a00:3e10:b0:898:9b2:605b with SMTP id d2e1a72fcca58-8e9eb686756mr7889957b3a.56.1797336793044;
-        Tue, 15 Dec 2026 04:13:13 -0800 (PST)
-X-Received: by 2002:a05:6a00:3e10:b0:898:9b2:605b with SMTP id d2e1a72fcca58-8e9eb686756mr7889930b3a.56.1797336792474;
-        Tue, 15 Dec 2026 04:13:12 -0800 (PST)
-Received: from [10.79.116.189] (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a59e2adsm1880180b3a.48.2026.12.15.04.13.07
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Tue, 15 Dec 2026 04:13:12 -0800 (PST)
-Message-ID: <797eaddd-1fc2-4948-95db-0625945ff68f@oss.qualcomm.com>
-Date: Tue, 15 Dec 2026 17:43:05 +0530
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=rjJzfM+p
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=wH4y9IaMaJCiD/aT9mtFUvuA7FniUgPrEkzqmOSf6F1/ZBKerz/S8q3YV2wY/kE4Cz7y9MaA0/pW2WqgHTlY/b2DtBiKmoafurdlcBG69VDsMIkfWAYiKOrJFQvFD8otHOTTmdITvMseETRMyazzT4WmcITwejUQyixTEtGu3V82SxN91tWOQw7DqfEpQ+dw0Ew56tQlXrtEi67J2pKEuHAhgb7/MxlkHRVD6yMqkcVIhYZE3FagyAxRPJIAzMKUsfRwWwaxmC68YH4GqZhuT+SMLaeMBeFaBW7jbGwbUIPPCnaAz4pYTN7/x+vj6B1Ur0WE6ghMlv7dAzNei53r+g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=QZrtv0sS9H05vu1O1+WYUClu3bxu5YBoo5j/9IVanIE=;
+ b=IavH6nkfWz2RBA/uayauNUAiK/6Jqjzv5RgpOESxPrUUwhsBJy1L8xdS+eckDLMtiq2otEFWaU+7SdM4sDRKMV0JQZGT/SNRPqii2dT3z1XnLM30wdpqz/TzukhzYINB2GcQMxJ95oRQXcxhCzra2WjHg3lPrrUZVDw0E2rQgVAR/42SidN/MkQyuHUS2rFJvcNPZ6XamWPDbXD85f9prIhPlp/eG8US1Oes/F0aLRNmA3rPpBDOQcD3bhbtbhfSAFOdiv1qEuuCWtzV5KZAj6bjLpBg88+q/6euRYYdLT7pbVDEaTCDqhGxfOyptGy9fenU5761J6dmQ2xDFofYJQ==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
+ header.d=amd.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=QZrtv0sS9H05vu1O1+WYUClu3bxu5YBoo5j/9IVanIE=;
+ b=rjJzfM+pp6yQBK/7RPHzNT+AUj2r6yJ/Oa9PbWh5bWkpzHhKgX/EfAQs9Qbyug4//HiMrnhxvEQe9IJxcvpCPe0xoPwhbhFb5MeMcH6/oql/qIamW0Vv3kU9oI+lBmLfDlMmjOu5+xeV8nzGzCG7p7PnHdECq5Q2KSsjUEZs1J0=
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=amd.com;
+Received: from SA0PR12MB7091.namprd12.prod.outlook.com (2603:10b6:806:2d5::17)
+ by CY1PR12MB9676.namprd12.prod.outlook.com (2603:10b6:930:104::19) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.17; Tue, 15 Dec
+ 2026 12:13:11 +0000
+Received: from SA0PR12MB7091.namprd12.prod.outlook.com
+ ([fe80::ec33:1213:cfd8:63bc]) by SA0PR12MB7091.namprd12.prod.outlook.com
+ ([fe80::ec33:1213:cfd8:63bc%5]) with mapi id 15.21.0709.014; Tue, 15 Dec 2026
+ 12:13:11 +0000
+Message-ID: <2879a801-f16b-4748-b907-a7fed6919612@amd.com>
+Date: Tue, 15 Dec 2026 17:43:00 +0530
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2] PCI: Avoid D3 in runtime PM for AMD gfx v12 PCIe
+ switch upstream port
+From: "Lazar, Lijo" <lijo.lazar@amd.com>
+To: Yifan Zhang <yifan1.zhang@amd.com>, bhelgaas@google.com,
+ Alexander.Deucher@amd.com
+Cc: amd-gfx@lists.freedesktop.org, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+References: <20261207082844.3937459-1-yifan1.zhang@amd.com>
+ <2376fea1-1037-43c6-96bf-f0c1ad691858@amd.com>
+Content-Language: en-US
+In-Reply-To: <2376fea1-1037-43c6-96bf-f0c1ad691858@amd.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-ClientProxiedBy: MA5P287CA0229.INDP287.PROD.OUTLOOK.COM
+ (2603:1096:a01:1b1::9) To SA0PR12MB7091.namprd12.prod.outlook.com
+ (2603:10b6:806:2d5::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,223 +99,183 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6/6] sched/cache: Use the RSS as the footprint floor until
- the second NUMA sweep
-To: Chen Yu <yu.c.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
-        Ingo Molnar <mingo@redhat.com>
-Cc: Vincent Guittot <vincent.guittot@linaro.org>,
-        K Prateek Nayak <kprateek.nayak@amd.com>,
-        Tim Chen <tim.c.chen@linux.intel.com>,
-        Juri Lelli <juri.lelli@redhat.com>,
-        Dietmar Eggemann <dietmar.eggemann@arm.com>,
-        Steven Rostedt <rostedt@goodmis.org>, Ben Segall <bsegall@google.com>,
-        Mel Gorman <mgorman@suse.de>, Valentin Schneider <vschneid@redhat.com>,
-        linux-kernel@vger.kernel.org,
-        Hang Zhengyang <hang.zhengyang1010@gmail.com>,
-        Jemmy Wong <jemmywong512@gmail.com>, Jirka Hladky <jhladky@redhat.com>,
-        Phil Auld <pauld@redhat.com>, Donet Tom <donet.tom@oss.qualcomm.com>
-References: <cover.1796981894.git.yu.c.chen@intel.com>
- <81ac6cb001540d7041a471c3820cddbf96cfb4c4.1796981894.git.yu.c.chen@intel.com>
-Content-Language: en-US
-From: Donet Tom <donet.tom@oss.qualcomm.com>
-In-Reply-To: <81ac6cb001540d7041a471c3820cddbf96cfb4c4.1796981894.git.yu.c.chen@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=c4Y+0h9l c=1 sm=1 tr=0 ts=6b212ed9 cx=c_pps
- a=mDZGXZTwRPZaeRUbqKGCBw==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=CuWYEhzpDYXpv8lK:21 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=DJpcGTmdVt4CTyJn9g5Z:22
- a=VwQbUJbxAAAA:8 a=pGLkceISAAAA:8 a=QyXUC8HyAAAA:8 a=20KFwNOVAAAA:8
- a=7h87bLwh2Pq56E_U9cwA:9 a=QEXdDO2ut3YA:10 a=zc0IvFSfCIW2DFIPzwfm:22
-X-Proofpoint-ORIG-GUID: BbkZ_5n753pwJwlfHmR5URNpvUn0Zc1c
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE1MDA0OCBTYWx0ZWRfX1GW68NZL44o6
- N44jiQr4xEPddbzdfkt97nx22Pd3ewp9qwQFjYhOWkq6CKI6rRQQcmUzI/TjpJjhZMwENcWnEUd
- /hbiia42yU/qU3YHzM4qLfdIEnfVXNb3LF1eplDlmRGUHtzAGdAOdBds9wJvzsQgipObuB3EfsY
- Bia+dP/MtVjsvDXfbD25ysVA+crbIq4asdzEwYWylrfpZ8F7PfrXGWeoLsE93SfNDS7V391M+ij
- 3P1r9ug1RIy7yxuIvozOj/nFimYdtCY5oe5zzh5PgkJMgfjQaq2pN7lRhF77zCj8bPGv0NYN3Cx
- CoPBU0OeVw4DbvP5BCBzsrd1NMBh6ZUlKPWJbNg3MSWiFfVxQTNAz3TXLn1Fu2zyLYCQEJpkSWb
- d3GB51lPZac7sCCH+PTt9UcdxZzCWVqONzxi9lN7sMKHfj8XbeqGAoGrpM8ki0zcNoOVzgaA/eH
- voPpdyqF3XWxhhiZSYA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE1MDA0OCBTYWx0ZWRfX8TgXDXuyyJgh
- lpR33uQHwIJSe1XqUHcl1k+rdn0sbV0b8px/jYyPJVjjBipk/a+ReVcmV2MU9A2l+NVzk8vEeOZ
- 0lpcTNft59Hm2squ3LlWNieCl63kWCM=
-X-Proofpoint-GUID: BbkZ_5n753pwJwlfHmR5URNpvUn0Zc1c
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-15_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1011 spamscore=0 bulkscore=0 phishscore=0 priorityscore=1501
- adultscore=0 impostorscore=0 lowpriorityscore=0 suspectscore=0 malwarescore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612150048
-
-
-On 11-12-2026 22:37, Chen Yu wrote:
-
-Hi Chen Yu
-
-> From: Tim Chen <tim.c.chen@linux.intel.com>
->
-> Problem Statement:
-> Jirka Hladky reported that NAS MG Class D ran 65% slower with
-> Cache-Aware Scheduling on a two-socket Sierra Forest system.
->
-> After saving the hint faults between adjacent VMA sweeps for
-> each task in commit ("sched/cache: Account hint faults to the
-> footprint as they arrive"), part of the regression has been
-> resolved. The remaining issue is that there is still a gap
-> between the NUMA fault footprint and the actual memory
-> footprint: NUMA hint faults are only triggered after the scanner
-> has invalidated the PTEs. For NAS MG Class D, the NUMA-fault-based
-> footprint only exceeds the LLC size at about 4.4 s. During this
-> 4.4-second period, NAS MG is confined to one socket and saturates
-> it(cause negative consequences).
->
-> Proposal:
-> Use RSS if the NUMA-fault-based footprint is unavailable, because
-> RSS reacts much faster to the workload's memory footprint.
->
-> The condition for checking whether the NUMA-fault-based footprint
-> is available is mm->numa_scan_seq >= 2. The reason for choosing 2
-> rather than 1 is that, there is a race window: a time gap exists
-> between the scanner setting the PTEs to PROT_NONE and the final
-> NUMA hint fault being triggered. When mm->numa_scan_seq is 1, it
-> means that NUMA balancing has finished scanning the VMA list and
-> has set PROT_NONE, but it does not mean that NUMA faults have been
-> triggered. Choosing 2 ensures that at least one cycle of NUMA faults
-> has been accumulated.
->
-> Fixes: 808915f982c2 ("sched/cache: Avoid cache-aware scheduling for memory-heavy processes")
-> Reported-by: Jirka Hladky <jhladky@redhat.com>
-> Closes: https://lore.kernel.org/lkml/CAE4VaGAL5FPGUrG76pzf=9pJTaMWa60pbkLv-ZXCFjr5H2JpDg@mail.gmail.com/
-> Link: https://lore.kernel.org/lkml/CAE4VaGAZavgRWDf=ukaj_EJvOO52hTpAYKPe1JEtUE3E2q0y0w@mail.gmail.com/
-> Signed-off-by: Tim Chen <tim.c.chen@linux.intel.com>
-> Co-developed-by: Chen Yu <yu.c.chen@intel.com>
-> Signed-off-by: Chen Yu <yu.c.chen@intel.com>
-> ---
->   include/linux/sched.h |  1 +
->   kernel/sched/fair.c   | 44 ++++++++++++++++++++++++++++++++++++++++---
->   2 files changed, 42 insertions(+), 3 deletions(-)
->
-> diff --git a/include/linux/sched.h b/include/linux/sched.h
-> index 674dd7fe2424..a592b3b4ca3a 100644
-> --- a/include/linux/sched.h
-> +++ b/include/linux/sched.h
-> @@ -2411,6 +2411,7 @@ struct sched_cache_group {
->   	unsigned long next_scan;
->   	atomic_long_t footprint ____cacheline_aligned_in_smp;
->   	atomic_long_t footprint_pending;
-> +	unsigned long rss;
->   	refcount_t refcnt;
->   	struct rcu_head rcu;
->   	cpumask_var_t visited_cpus;
-> diff --git a/kernel/sched/fair.c b/kernel/sched/fair.c
-> index 4428420ba608..3047288661f8 100644
-> --- a/kernel/sched/fair.c
-> +++ b/kernel/sched/fair.c
-> @@ -1438,6 +1438,33 @@ static inline int get_sched_cache_scale(int mul)
->   	return (1 + (tol - 1) * mul);
->   }
->   
-> +#ifdef CONFIG_NUMA_BALANCING
-> +static unsigned long sched_cache_early_rss(struct task_struct *p)
-> +{
-> +	struct mm_struct *mm = p->mm;
-> +
-> +	/*
-> +	 * The RSS is only used until the NUMA balancing footprint can be
-> +	 * trusted. mm->numa_scan_seq becomes 1 once the first sweep has
-> +	 * marked all VMAs PROT_NONE, but the hint faults on those pages
-> +	 * only arrive afterwards. By the time the second sweep completes
-> +	 * (mm->numa_scan_seq >= 2), the accessed pages have taken a hint
-> +	 * fault and been counted to the footprint, so the footprint is
-> +	 * reliable and the RSS is no longer needed.
-> +	 */
-> +	if (!mm || READ_ONCE(mm->numa_scan_seq) >= 2)
-> +		return 0;
-> +
-> +	return get_mm_counter(mm, MM_ANONPAGES) +
-> +		get_mm_counter(mm, MM_SHMEMPAGES);
-> +}
-> +#else
-> +static unsigned long sched_cache_early_rss(struct task_struct *p)
-> +{
-> +	return 0;
-> +}
-> +#endif
-> +
->   static bool exceed_llc_capacity(struct sched_cache_group *grp, int cpu)
->   {
->   #ifdef CONFIG_NUMA_BALANCING
-> @@ -1474,14 +1501,20 @@ static bool exceed_llc_capacity(struct sched_cache_group *grp, int cpu)
->   		 * What is compared to the LLC size:
->   		 *
->   		 *   grp->footprint (H) ------------------>+
-> -		 *                                         |--> max() --> footprint
-> -		 *   H / 2 + grp->footprint_pending (W) -->+
-> +		 *   H / 2 + grp->footprint_pending (W) -->|--> max() --> footprint
-> +		 *   grp->rss (until the second sweep) --->+
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: SA0PR12MB7091:EE_|CY1PR12MB9676:EE_
+X-MS-Office365-Filtering-Correlation-Id: 0ef623cd-41ba-4034-9d25-08df5aa4c9af
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|376014|1800799024|366016|56012099006|4143699003|11063799006|18002099003|22082099003|261026121527099003|261026140227099003|261022105027099003|261021121427099003|261022075727099003|261028144727099003|261102123227099003|261009223027099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	E3vB6JHI3/ncUcoFQxHD6aCgUwGt9l27MkrK+KIepZeBe5MpD2PGCDpL7exiDE8QTzzZjq2vbYHM8ze7b/xjU4GCX2/9ZkPtH6RPRKfgPrpVDjqDL/Wnyweep0r3RPQZhQjdBys+UraP7AlevbDkbplTYlDaG+zmhTdaNsY5YFuFY/NPVjRJ8CUzDiaw29mTEFSx9zPKZr/W4mmbXNm7i3Jg593pO27gX1nzwS2TKhbNZ3kA8Zzm8u1KNM2GCp/BMlyeHvlzVzDBZCbUNaq1SHtw89n/DFqMqewgsCX7dp1pB3QLlkLcEpFjSTjl4qJKpnhObK3bQKmvHEqrUIkqIcHe/9GhVETcmoFX71vZYVMYglsHBT6qZLQFCWvL/EuW/EGmhoqkRzTPedUdMF9T6yfkxqrHI4vIy+VLDpo6EdawrjmtLQybKNsntA9gSJZKdAbKmTlj5vfNgT0S/fHQLbcv62bnvqhQdrwYWGOkjPWBFQuHqr2EzQwVAtAusEAyRoGlFH8yGRznitF8ZZh0yCJm4L5/aL2W9Kc/wKsDsN8UnzgqeyN9fogEnA5QflsrzH6ICTKMjERjTvX5fQJpC9z7iFMyfOaxV++Yu2qB7VL6FJNP+jRRPg2wyCk7BUL4EPkc9BJN2AexygYTCpjUT08Qt7aHHINbYUXzYE9N4D8=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:SA0PR12MB7091.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(376014)(1800799024)(366016)(56012099006)(4143699003)(11063799006)(18002099003)(22082099003)(261026121527099003)(261026140227099003)(261022105027099003)(261021121427099003)(261022075727099003)(261028144727099003)(261102123227099003)(261009223027099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?NVpOMlR2b3o2MFlKbHQ0aGo3NlRES3BrWDBmbW5RZmErZWR0c2xydC9rWXlw?=
+ =?utf-8?B?T0x6dXlTd0dqYXQxWnQvdkFPbncvZWZUTHIzMWRhRFJoTVpqY3pHejJIcnJ2?=
+ =?utf-8?B?T0h3Tnc0RzROSkpnMnFNb1NhaTdMVWhlTUlKbjlSbmQwRnlzMTFEeEdKZnRT?=
+ =?utf-8?B?THBZQ0FFVnBwbVI4Y09RQjRQeUFqMFJlMHc2SWdlNEFJODY1bWlUMmJZMHlB?=
+ =?utf-8?B?Znh6VDUrTkxrTjllQVdNdXMveXBJT0dqWUxuUFg0WmxQUHdzVWgrWWptK2JU?=
+ =?utf-8?B?WGR5eW41QkgvcC9QMU5sMGpWMzdnSzMyY0wvcWZOdXV5OWd2TllucjczZjE0?=
+ =?utf-8?B?UGozL1JMZy9xaGhqbGVXUFRrT2E0Q0toZzI1bUMvc25SdjY5OVR0U2IzS3pj?=
+ =?utf-8?B?alpYOW9IRWhaRUtQbkJmb2FEV3dVNWZtTDdTN0llRGZHODljZmJuMVFtYTVL?=
+ =?utf-8?B?Vmd6ZEM4c2NMZHd5b3g5azVhTExWd3V4QU1sam9WUnVrTkFVbVIzSks0aDJm?=
+ =?utf-8?B?NFUweDcrcjBRV0pTc1hYMFNaUmFQdzVwU1hiK20rL2RJdlZrNFJSQmdDTGtP?=
+ =?utf-8?B?dndpRDUvWmtvRlZ4Y2ZGSkJOdGlTMDVQUUVpZ1E4UDZncnZlN29QbTZISy91?=
+ =?utf-8?B?TWNrd0pLWlBHNTFJaW1GNHpkK2lNK2lYeU9XbUFST2x6d2JkN29IblRRSVA1?=
+ =?utf-8?B?VFN2emxpOFNhRTVKMDBmOStuMVJWNGhWeHZ2NUVSWFlqOEE1blpIT2x0RGtq?=
+ =?utf-8?B?ZWo0SzloYUo1bEo5cGVFNDRUdXNvN2ZzcHhFVEZ1Ym5jbDJVV1k4akdDWnB1?=
+ =?utf-8?B?a2NLbmJmVHN0WjRMa1ZWalNzNnIwbEZaZ3lDa1ZObWUvZ1ZXTUdhMVpJV0ZG?=
+ =?utf-8?B?V1Y0RkIxQTdkUUkrenBzQjhVb2pOOFBLdkdsRUlPejZqaHd6RTV0YnhQdGxB?=
+ =?utf-8?B?RjFVZ1N5VlRLZjdacDY1bnFWN2VPTkdIdVFJdm5wNXZLN0ZuNVBlQ0tHTTA1?=
+ =?utf-8?B?VitGeUFEOUFJczVQdmZCcjFWOXUxR0xHbzhwbWt2dzAxLy9nN2p4STltVU1n?=
+ =?utf-8?B?b09WYXBYTEZYY2FBWHNGZ3J0dTNjTkdNOW9wQUF0SjRlbzlIbklkcThuaExz?=
+ =?utf-8?B?Q1lySGNTTkR2d295NjZrckpIYWN3OFpqLzY5emFEdE9ieE85NXhhaXR5TzRP?=
+ =?utf-8?B?SXduSzdFTmQ1RXhBRENPK1p0eG1NOHIvZ1pPenJHYUd1V3VDb3JmWURWcHBy?=
+ =?utf-8?B?YjNBUEY0MUxHSnBVSjMzV3hxMmtDQ0xvZ21JaWNweG4vbXBId3NGTGIySUs5?=
+ =?utf-8?B?eElQcVQ1ekdBVGNNRGZ4dURnRWdNR24ydHk0MWM5ejNsV0x0UjJFem5hdUNl?=
+ =?utf-8?B?VTM0U3RoMzlqWXcyK3NIclJWOWxvUnVCOHNXcUR6N2VIVEsxZVdNMXVjVGg3?=
+ =?utf-8?B?SktMMDFDaVlCSjFncnJUMmtOdmdDcllOKzhlVUl0OGhlWjRZaUJCdE1zdXZ1?=
+ =?utf-8?B?N0daL1VaY3JoN2xmWTg4QVZCR3NBQjBOd01DU3l2VVkrOVhpV1JvcnJ0dUtt?=
+ =?utf-8?B?NDFjVjlUVmQxVlozRGVZc0FEVFdDY0htVllpNEUwU280TmNRUFJyUFhPK2Fr?=
+ =?utf-8?B?U1Ird0plRGg4ZzBnZm9CSk02a29xb0pPOTlLdUlsVHNDaTIwRWZOMFhORUNG?=
+ =?utf-8?B?VkV3ZG12Q3IzRmxFbk9CY204Z1k5TU80UkcvZ0FESHl4ZGdsVS9vZi80N2Y0?=
+ =?utf-8?B?UVN4QnZSekJWUU56RUNkb0hEcFdJZUw2elFwajlyRXdWQ1h4OWxGem5seWo3?=
+ =?utf-8?B?T2hWNE5CRENLQVdzR1l0VDFkY0NCOVErUlRhWWlaQ0tDcm52MTNhRytYdWpW?=
+ =?utf-8?B?djM4RzlwM3NRVTlwbG8zYXduWTBBYld6cGFpekpaeWNmYVF4czd5SHZRK0pC?=
+ =?utf-8?B?cVFrNTVybkNlRll0N3ZvRTFFMUh0Y0VMd2FkMDJBYkptQnBIUzF4MVNDdHVv?=
+ =?utf-8?B?SnJDV2phb1Zwam1VaVFCL3NOdXMyQ3MzNUZWc2Y3V1l3aDNNdnlTTURtaU0v?=
+ =?utf-8?B?N1ZYS3hkR1dSVGp2RU12a01LOHdRT3RCU2JlcWFQS294dkxnM2RGWm16emt6?=
+ =?utf-8?B?OGxWM2REY25WNGZZc3Y5N29wZmlaeGhzdzdidkZ6NWxEaWU1NVVOYXp2QWVP?=
+ =?utf-8?B?TTVxOWdDZDliS2dwbzJ0NzNkZUhUMlRQMXFzNTIrWGwvck41UXBIMWxkeGxY?=
+ =?utf-8?B?SnBxSWlDZGpPU042RTJrR0ovbjkxcDV4dVRBaEtsZDF3d0pqem0xMHNKTXhv?=
+ =?utf-8?Q?IiAfqfMSlnD0WuDSqV?=
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 0ef623cd-41ba-4034-9d25-08df5aa4c9af
+X-MS-Exchange-CrossTenant-AuthSource: SA0PR12MB7091.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 15 Dec 2026 12:13:11.6097
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: 72/qKiGtt14JV3xHprfQ9mnpkPHElli1ip2dz4X27pn3MSlOdUQW3qNDl7K/Zdoy
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: CY1PR12MB9676
 
 
 
+On 15-Dec-26 5:27 PM, Lazar, Lijo wrote:
+> 
+> 
+> On 07-Dec-26 1:58 PM, Yifan Zhang wrote:
+>> The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot lock
+>> fast enough when the link above the switch upstream port [1002:1478]
+>> exits L1.  The link enters L1 whenever that port is in D3hot and exits
+>> it for any traffic, so putting the port into D3hot can hang the system.
+>>
+> 
+> Can't this be worked around by disabling ASPM L1?
+> 
 
-I have one doubt. On a system with a single NUMA node and multiple
-LLCs, NUMA balancing is not active, so exceed_llc_capacity() always
-returns false. Would this cause the same problem there, where a process
-with a large working set is aggregated onto one LLC without any capacity
-check?
+Never mind, seeing L1 as a required condition for D3 entry.
 
+Thanks,
+Lijo
 
+> Thanks,
+> Lijo
+> 
+>> Do not put the port into D3 at runtime.  It can still runtime suspend:
+>> the PCI core then saves its config space and sets up wakeup as usual,
+>> but leaves it in D0. System suspend is not affected due to different
+>> power sequence and still uses D3.
+>>
+>> Signed-off-by: Yifan Zhang <yifan1.zhang@amd.com>
+>> Reviewed-by: Alex Deucher <alexander.deucher@amd.com>
+>> ---
+>>   drivers/pci/quirks.c | 57 ++++++++++++++++++++++++++++++++++++++++++++
+>>   1 file changed, 57 insertions(+)
+>>
+>> diff --git a/drivers/pci/quirks.c b/drivers/pci/quirks.c
+>> index b09f27f7846f..b83f8c077544 100644
+>> --- a/drivers/pci/quirks.c
+>> +++ b/drivers/pci/quirks.c
+>> @@ -2085,6 +2085,63 @@ DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 
+>> 0x15e0, quirk_ryzen_xhci_d3hot);
+>>   DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x15e1, 
+>> quirk_ryzen_xhci_d3hot);
+>>   DECLARE_PCI_FIXUP_FINAL(PCI_VENDOR_ID_AMD, 0x1639, 
+>> quirk_ryzen_xhci_d3hot);
+>> +/*
+>> + * The PHY of the PCIe switch on AMD gfx v12 graphics cards cannot 
+>> lock fast
+>> + * enough when the link above the switch upstream port [1002:1478] 
+>> exits L1.
+>> + * The link enters L1 whenever that port is in D3hot and exits it for 
+>> any
+>> + * traffic, so putting the port into D3hot can hang the system.
+>> + *
+>> + * Do not put the port into D3 at runtime.  It can still runtime 
+>> suspend: the
+>> + * PCI core then saves its config space and sets up wakeup as usual, but
+>> + * leaves it in D0.  System suspend is not affected and still uses D3.
+>> + *
+>> + * The switch has the same device ID on all Navi cards, so the 
+>> affected ones
+>> + * are identified by the major and minor revision of the port, which 
+>> are the
+>> + * upper and lower nibble of the PCI Revision ID.
+>> + */
+>> +#define AMD_NAVI_SWUS_REV_MAJOR        GENMASK(7, 4)
+>> +#define AMD_NAVI_SWUS_REV_MINOR        GENMASK(3, 0)
+>> +
+>> +static bool quirk_amd_gfx12_swus_match(struct pci_dev *pdev)
+>> +{
+>> +    u8 major = FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision);
+>> +    u8 minor = FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision);
+>> +
+>> +    /* gfx v12 sw.us revision id 2.4 - 2.5 */
+>> +    return major == 2 && minor >= 4 && minor <= 5;
+>> +}
+>> +
+>> +/* Only log that the quirk applies, the suspend fixup below handles 
+>> the flag */
+>> +static void quirk_amd_gfx12_swus_no_d3(struct pci_dev *pdev)
+>> +{
+>> +    if (!quirk_amd_gfx12_swus_match(pdev))
+>> +        return;
+>> +
+>> +    pci_info(pdev,
+>> +         "Switch upstream port (rev %lu.%lu), disabling runtime D3\n",
+>> +         FIELD_GET(AMD_NAVI_SWUS_REV_MAJOR, pdev->revision),
+>> +         FIELD_GET(AMD_NAVI_SWUS_REV_MINOR, pdev->revision));
+>> +}
+>> +DECLARE_PCI_FIXUP_HEADER(PCI_VENDOR_ID_ATI, 0x1478, 
+>> quirk_amd_gfx12_swus_no_d3);
+>> +
+>> +/*
+>> + * pci_fixup_suspend runs before the PCI core selects the power 
+>> state, for
+>> + * runtime suspend as well as for system suspend.  Keep the port out 
+>> of D3
+>> + * only for the former.
+>> + */
+>> +static void quirk_amd_gfx12_swus_suspend(struct pci_dev *pdev)
+>> +{
+>> +    if (!quirk_amd_gfx12_swus_match(pdev))
+>> +        return;
+>> +
+>> +    if (pm_suspend_in_progress())
+>> +        pdev->dev_flags &= ~PCI_DEV_FLAGS_NO_D3;
+>> +    else
+>> +        pdev->dev_flags |= PCI_DEV_FLAGS_NO_D3;
+>> +}
+>> +DECLARE_PCI_FIXUP_SUSPEND(PCI_VENDOR_ID_ATI, 0x1478,
+>> +              quirk_amd_gfx12_swus_suspend);
+>> +
+>>   #ifdef CONFIG_X86_IO_APIC
+>>   static int dmi_disable_ioapicreroute(const struct dmi_system_id *d)
+>>   {
+> 
 
-would it make sense to fall back to the process RSS on such
-systems also?
-
-
-Thanks
-Donet
-
-
->   		 */
->   		footprint = atomic_long_read(&grp->footprint);
->   		footprint = max((footprint >> 1) +
->   				atomic_long_read(&grp->footprint_pending),
->   				footprint);
->   
-> +		/*
-> +		 * Until the second NUMA sweep completes, the RSS is
-> +		 * the floor.
-> +		 */
-> +		footprint = max(footprint, READ_ONCE(grp->rss));
-> +
->   		/*
->   		 * TBD: RDT exclusive LLC ways reserved should be
->   		 * excluded.
-> @@ -1678,6 +1711,7 @@ int mm_init_sched(struct mm_struct *mm,
->   	grp->cpu = -1;
->   	grp->next_scan = jiffies;
->   	grp->nr_running_avg = 0;
-> +	grp->rss = 0;
->   	atomic_long_set(&grp->footprint, 0);
->   	atomic_long_set(&grp->footprint_pending, 0);
->   	refcount_set(&grp->refcnt, 1);
-> @@ -2094,7 +2128,7 @@ static void task_cache_work(struct callback_head *work)
->   	struct sched_cache_group *grp __free(sched_cache_group_put) = NULL;
->   	cpumask_var_t cpus __free(free_cpumask_var) = CPUMASK_VAR_NULL;
->   	int cpu, m_a_cpu = -1, nr_running = 0, curr_cpu;
-> -	unsigned long next_scan, now = jiffies;
-> +	unsigned long next_scan, rss, now = jiffies;
->   	struct task_struct *p = current, *cur;
->   	unsigned long curr_m_a_occ = 0;
->   	unsigned long m_a_occ = 0;
-> @@ -2125,6 +2159,10 @@ static void task_cache_work(struct callback_head *work)
->   				     READ_ONCE(llc_epoch_period), 1)))
->   		return;
->   
-> +	rss = sched_cache_early_rss(p);
-> +	if (READ_ONCE(grp->rss) != rss)
-> +		WRITE_ONCE(grp->rss, rss);
-> +
->   	/*
->   	 * Skip the scan when aggregation is not done. The thread count
->   	 * limit is tested after the scan, which updates nr_running_avg.
