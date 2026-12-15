@@ -1,62 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.181
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797353971;
-	b=srapk3ksaSn1s3Di4tf0dgID7L7sBVaxMTPD0gCmu4KWDIM54fq6/YqvYcMe/dcfQX2p
-	 YkWnjaX7rq0qcD6yQUuLv861rlli322vhVfQ401XrSDy9dNAVLMyQiTHUA/EKe0XNrCM2
-	 CPbR8BIYrbUZKx5ooXt/CdFh9yZSxnp7MbNe5PT6synd15KYDHeNHZNgSJpZB/FsYqk8P
-	 MBra8ptRSIqZtScEFglqD6TL5JiacY7x2xPw35DZHoB8Kyxt8yE09P1/VDsoBIAGkL2rj
-	 oSsXHBEgewRNuJ9Fjsf9PIG5pFbwjPMO/iSCXA4+B+I5ELMcsUnjv2M8HD/IA/zBaHQ==
+	t=1797353988;
+	b=xe9f6Lgk3i8Pj2ETyWWP1rchy7Iu9cxcMFX8Hm3dhhwL/BEN4LqQFSwNKTwXb/DJ68TK
+	 u13brld1VXjGAceB+qKw917XZoXKtJXWWc8tcMLIN9F4YERGl6As3P98PLiRlLqMczrkl
+	 8LxPGG41ltivOd6L5mCfuUNwJCDiftYNPEe7wQDdcP8S/MDysxQ4fxKQZEmynU1ov4yRy
+	 go7zpH7iWTYvOzBa9bmLfdw4sHS3mdrq7jy49CNJHqswz+vUipnzEOd3CA1YXgCtbPMO7
+	 cbTQIwJHH6br+7qdXLMHAgAJ8BV2RpKunOOJyHn53zf4S/i6cjT7z01+t0sXMgk1wKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797353971;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=e9othB0/oErlG8uQyAaC/49ZcSGn+185vgMMsD9MeBE=;
-	b=N6xOEbnM1PEjyzJYhIGMe/wgvm4YIyid837s+ftZ0W+KAElV4GS9FVlAWRfmrmCHMmbC
-	 0tISbYSn/bMJ2bzTicJkPPlL7GKO8X5JQb10h71+d8BpHUiKwWAE/BtAEwQ18ocG5/jiT
-	 L6sF2g9ybd8MQhuhnP8btOhM1eHX71Jhlb0Bsbyehv9mUtItVG4tdnBUkKR+2cxII5CDp
-	 +biXEDqqurK70hspPWyjvk9LdGXe/BrXQegBMQTYYz0y2G/3+WhR2YFuopGdVy+f8TMUw
-	 +xMDTi8X1UnTcRpD+vtM7dhXQVSm4AaSlayfbvk2PKi+55JRraHbNCbFkoFN9Hwd+SA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797353988;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=JX7DXv5jEXR6MHIowBMImRbrbMCdEQT7T86zHInxoOw=;
+	b=15+HQKXe8kvD8NT7DSY73zrHj3KKWiOK3LOKiFDgJcQLV6hazreiOZ+pS93x04u+SCfm
+	 nMiROt79XE1bu92Uz/wcFZIKXtWudk8vOwxmA3pZDi3KHelg5SmDETb0e/5ybZn5jLa30
+	 lSThG61CUVe8RFEdcWNx0qYQA4ooSPDuIrHvFvx4Dh4I98OmZvLYjmYGoNTIUqJhQnmKy
+	 DY7evfbi2piojo5h7//Oq4LAgSsVoyeUvBBwb/mOY7PoabXjxVCOpK091ZR5TwF/oTuJC
+	 5qjughDXPJa8uTHOvCXtiHnqlSIfYnwpqqgh3scj+jJnWKCcExybGnAdSFCAVxx/K/Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mxx3hZ95;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eJ4YMbt+;
+	arc=none smtp.remote-ip=74.125.82.181
+Received: from mail-dy1-f181.google.com (mail-dy1-f181.google.com [74.125.82.181])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 56369606A32D;
-	Tue, 15 Dec 2026 16:59:31 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 301F1606A31D
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:59:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 301F1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=mxx3hZ95
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id C88DB1F01565;
-	Tue, 15 Dec 2026 16:59:30 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797353971;
-	bh=e9othB0/oErlG8uQyAaC/49ZcSGn+185vgMMsD9MeBE=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=mxx3hZ95nMHnpWLiyR7dCHx1tq3yOQ/lmmUg8KLbQ24Ddy+5DHsguyXRNc9cBaVAj
-	 ZxHVygDb9CC8f+DfbalWDequF0zJ3yYWN+BeQjesIM77tABfpzteelgqdA7WSfv/GJ
-	 HQe3ofPNucGOFS4Aqi1j8eQBN43RUAS0WqJrks8Un+fqeajstP8jYT7W6NA+Z8bMx7
-	 46Uw4MynSrQ97N1GJlHc2ZNScjvO5utkrM4ej1/0qREQD3gS35S4S57KPO1V97LlZA
-	 wrPLkE53cd4j1zHu42w0G5zhxhh7amonahZhOU7RBZpMrYtbLdvttHLYZroUfmkocG
-	 OgX6Uf/skM41Q==
-Date: Tue, 15 Dec 2026 08:59:27 -0800
-From: Namhyung Kim <namhyung@kernel.org>
-To: Sasha Levin <sashal@kernel.org>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>
-Cc: Ian Rogers <irogers@google.com>, Peter Zijlstra <peterz@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>, Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Adrian Hunter <adrian.hunter@intel.com>,
-	James Clark <james.clark@linaro.org>,
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
-	regressions@lists.linux.dev
-Subject: Re: [PATCH] perf build: Do not use the mypy cache
-Message-ID: <ayFx70vmWfAxqcQJ@google.com>
-References: <20261204164752.853673-1-sashal@kernel.org>
- <179654151587.3099664.17751006330912880418.b4-ty@b4>
- <20261214203934.2469454-1-sashal@kernel.org>
- <ayCrpX097Kxubzhy@google.com>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eJ4YMbt+
+Received: by mail-dy1-f181.google.com with SMTP id 5a478bee46e88-38431138772so1275192eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 08:59:47 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797353987; x=1797958787; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=JX7DXv5jEXR6MHIowBMImRbrbMCdEQT7T86zHInxoOw=;
+        b=eJ4YMbt+yZD7aI7HjFXHHK/QZUo+Nfay/cor1iU+Bwr/mZoH2XXfjOQtSpRe78Ovr/
+         gVGp+8UfOtqkJHXRmEFdwWLQmqXllssuam1sqHBzwhRWlJNSvqAh3V0RxEbHBCymdskd
+         7j05r5yC5mezSh5t6wiEXNUZeKHiwtJZay7UreZaIy1aFEORHr90t54/j+iX3QVYZAgI
+         DcM2vXuqVXxOUP2v1a1WV+LOXKF6TovLuKIZhAsc7wMWvc0BbJIm6GHYZvZLs0aBs7c3
+         EoYpChFDPf62OGl6hOQGL0ZhyapCWBc1WroY2htMrdwDW2p5bCB8PHtAd7tUhoMf0ere
+         gNXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797353987; x=1797958787;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=JX7DXv5jEXR6MHIowBMImRbrbMCdEQT7T86zHInxoOw=;
+        b=mqdp0yUUtveCatwpwehgLgip48ljbFhfzHAvEeoXIBMY+jMyqKcM5pRXcy3XEwHM3Q
+         XNYQk+FFphcNOJnQgNLv+rOELQ+pCk4a72xN8v5aL9FVSLckaJS8DrtrAbT7Ew5N9XMp
+         5Uxo93602TxZYha5k6dxzyku4aTMWAFEUcEFwQS2kThm8bSL0je4KGR9tF/zeZmbzKnu
+         52Ydwe9Gx21KPb3x4DdwVL0Oc09SWDZ/QpH0Ufb9kQqQtH4A6H+5JPrGzW8oM11R/Nww
+         RAT/mbs7NjDZ3BxuS0Y014qwQi67GtaBxevHqWGKd8BDLAdzzbSuoU1hTO3aYnOZHO5U
+         8Qeg==
+X-Forwarded-Encrypted: i=1; AL+hErEJXlKB6gYg+RD3MRRFabBk/gE6EnnNlyI2NhA/Q67RrLNkF3TGg59CJQvvy1sSeSNREG2IAHIh+x1kq+A=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEKgQF9tiX+FpRm0IIiAcRWYbv7UWXsaT6LSzsPWuSVyVpib3He
+	38/+wNzvfxqQpK9ikl7Q/XnL5arRvPHPwF5dotHA3LxemF8BLKFpRY0l
+X-Gm-Gg: AZFdTZfnc6cB2DJiu/E6PXA5/PnAvtoCw+80uugnDHTl4jgtAME5A1kIiqwjYNsFZrJ
+	UtPWnQux4r+gU8FIAeNAoEeayC9UZfccH8oBWi1mro6UY5foBH+rUOPDyN8Cve8FecrJHKF1Nz5
+	oG6j2vn8sRHJfRrdG+OKWK3WTOy3frBMb8RlJ0Bt68nVykU4EYCmBdqxw5jyZjSnTWb9JAMtgn6
+	nmRVeC23CEOe1ijrL1aAY4c79gHLOX0l5T3KVtVLRuZ2VHxOjRH1ov/ug2X83upnaxJhZj5oz/P
+	84fL32rHiRHHVYgVaP/+aQ2sZ9FOsr/x2Qpa2Vx0g2Bq8fCqzi5WP6EctQSfDDlU4ZNbLD8jukr
+	HkYxo0N8a+qWzTn+ZdINAbxgKmUJx/VsWeDR9RBOv+LsSRgTTQKFHo0DiMsYyQOHSTA9zNG4CkX
+	MzBtrc1doTEDQ1Ym61pmcFiJG9C5i+iDIDNEjiU4Es6Xn+EN/F6k2yUhVJ+KV0rAfXQoiJYKu7K
+	qYMfhfxSVDqGpFjTSBeAsgX6MF8lXZps+oVcsXpNAi1KD4mCb8Na0kgUZpMIVpGLQ0Xa1VP90yS
+	vymoUMEQGR8lmDz614mnDWCc7kAYpd355+ChgEwkOrrQFAP/DfOfGv7FD+NFhoqrkAOvyD8EZp8
+	6ECXnvYEEt3ddPzLXx2oHwhw=
+X-Received: by 2002:a05:7300:8c14:b0:38a:654:a30d with SMTP id 5a478bee46e88-38a40a8cd38mr3312736eec.6.1797353986181;
+        Tue, 15 Dec 2026 08:59:46 -0800 (PST)
+Received: from Terra.tail0ac356.ts.net ([198.176.50.208])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a417b1d4fsm6028412eec.1.2026.12.15.08.59.42
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 08:59:45 -0800 (PST)
+From: Weiming Shi <bestswngs@gmail.com>
+To: Madhavan Srinivasan <maddy@linux.ibm.com>,
+	Nicholas Piggin <npiggin@gmail.com>,
+	Michael Ellerman <mpe@ellerman.id.au>,
+	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
+	Shrikanth Hegde <sshegde@linux.ibm.com>
+Cc: linuxppc-dev@lists.ozlabs.org,
+	kvm@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Benjamin Herrenschmidt <benh@kernel.crashing.org>,
+	Alexander Graf <agraf@suse.de>,
+	Xiang Mei <xmei5@asu.edu>,
+	Weiming Shi <bestswngs@gmail.com>,
+	co+4b8e7267f77ad4b4@bugs.sh,
+	stable@vger.kernel.org
+Subject: [PATCH] KVM: PPC: Book3S PR: Fix off-by-one SLB index bounds checks
+Date: Tue, 15 Dec 2026 08:57:32 -0800
+Message-ID: <20261215165729.2509040-4-bestswngs@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,33 +107,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <ayCrpX097Kxubzhy@google.com>
+Content-Transfer-Encoding: 8bit
 
-On Mon, Dec 14, 2026 at 06:53:25PM -0800, Namhyung Kim wrote:
-> On Mon, Dec 14, 2026 at 03:39:34PM -0500, Sasha Levin wrote:
-> > On Sat, Dec 05, 2026 at 11:18:35PM -0800, Namhyung Kim wrote:
-> > > Applied to perf-tools-next, thanks!
-> > 
-> > Thanks! Could it go in through perf-tools for 7.4 instead?
-> > 
-> > b3e9c396d0ac ("perf build: Make mypy build test opt-out (NO_MYPY=1)")
-> > is new in 7.4-rc1, so without this 7.4 ships with a perf build that
-> > fails at random where a recent mypy is installed (2.4.1 in KernelCI).
-> > Their arm64 perf build of mainline has failed this way in 21 of 29
-> > builds since December 5, the last one on Sunday:
-> > 
-> > https://files.kernelci.org/kbuild-gcc-14-arm64-perf-6b1ed5201849c4b8720d6d9e/build.log.gz
-> 
-> Arnaldo, can you pick it up to perf-tools and send a PR this week?
-> I think we can keep the duplicated patch in perf-tools-next rather
-> than updating the branch at this point.
+kvmppc_core_vcpu_create_pr() sets vcpu->arch.slb_nr to 64 while
+vcpu->arch.slb[] has 64 entries, but kvmppc_mmu_book3s_64_slbmte(),
+kvmppc_mmu_book3s_64_slbmfee(), and kvmppc_mmu_book3s_64_slbmfev() check
+slb_nr with '>' instead of '>='.
 
-In case you need it,
+With slb_nr == 64, vcpu->arch.slb[64] indexes one element past slb[],
+overlapping slb_max, slb_nr, and the start of vcpu->arch.mmu in struct
+kvm_vcpu_arch. A supervisor-mode guest executing slbmfee or slbmfev with
+RB = 64 reads the host mmu.slbmfee or mmu.slbmfev function pointer into
+a guest GPR, while guest slbmte or KVM_SET_SREGS with index 64
+overwrites those fields.
 
-Acked-by: Namhyung Kim <namhyung@kernel.org>
+Reject slb_nr >= vcpu->arch.slb_nr in all three helpers.
 
-Thanks,
-Namhyung
+This change was developed with assistance from an LLM.
+
+Fixes: e71b2a39afff ("Add book3s_64 guest MMU")
+Reported-by: <co+4b8e7267f77ad4b4@bugs.sh>
+Signed-off-by: Weiming Shi <bestswngs@gmail.com>
+Cc: stable@vger.kernel.org
+---
+ arch/powerpc/kvm/book3s_64_mmu.c | 6 +++---
+ 1 file changed, 3 insertions(+), 3 deletions(-)
+
+diff --git a/arch/powerpc/kvm/book3s_64_mmu.c b/arch/powerpc/kvm/book3s_64_mmu.c
+index 61290282fd9e..b897064a0cb4 100644
+--- a/arch/powerpc/kvm/book3s_64_mmu.c
++++ b/arch/powerpc/kvm/book3s_64_mmu.c
+@@ -372,7 +372,7 @@ static void kvmppc_mmu_book3s_64_slbmte(struct kvm_vcpu *vcpu, u64 rs, u64 rb)
+ 	esid_1t = GET_ESID_1T(rb);
+ 	slb_nr = rb & 0xfff;
+ 
+-	if (slb_nr > vcpu->arch.slb_nr)
++	if (slb_nr >= vcpu->arch.slb_nr)
+ 		return;
+ 
+ 	slbe = &vcpu->arch.slb[slb_nr];
+@@ -426,7 +426,7 @@ static u64 kvmppc_mmu_book3s_64_slbmfee(struct kvm_vcpu *vcpu, u64 slb_nr)
+ {
+ 	struct kvmppc_slb *slbe;
+ 
+-	if (slb_nr > vcpu->arch.slb_nr)
++	if (slb_nr >= vcpu->arch.slb_nr)
+ 		return 0;
+ 
+ 	slbe = &vcpu->arch.slb[slb_nr];
+@@ -438,7 +438,7 @@ static u64 kvmppc_mmu_book3s_64_slbmfev(struct kvm_vcpu *vcpu, u64 slb_nr)
+ {
+ 	struct kvmppc_slb *slbe;
+ 
+-	if (slb_nr > vcpu->arch.slb_nr)
++	if (slb_nr >= vcpu->arch.slb_nr)
+ 		return 0;
+ 
+ 	slbe = &vcpu->arch.slb[slb_nr];
+
+base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
+-- 
+2.56.1
 
