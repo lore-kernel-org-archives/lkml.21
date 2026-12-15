@@ -1,89 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.19.206
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797304506;
-	b=q3gC+eX2zN0HWmRqtdUJB6ePOjOn46JFyFCsyPayO2Ke3Gk9/5GKe/KRXPUYKm6+uoYZ
-	 f5V8evXaiBf3uYOjmZY0tYPOAcf2BhE88KI4k8mIMsg2zz6lT1BuEBwm+TrZmubOEoCtY
-	 dx701t05T4IeNEobNYA2sht+vWvJX2tYo9kClnpzW/QVYaa25M/l4GI9GMnTs2NsmDMj7
-	 ES9nxEwK8AaULF2N6rw/gl9SvE3wz5gaZSDRDD78ZisHPv/6zOqGpPCglJA8Ysu/Ux6FI
-	 URBUR7QQnmey0Rw3aSlhOf0DdkXWIKGn6fdX0xB9IRvUmSDioWIARkb5vK1ZKOmdd9Q==
+	t=1797304524;
+	b=AFT9OOy5POZ94Lz3juKHh9L9e9DVILI7g3xAdl04y3UnupHWxAoRUa2BApQRJWpel0B/
+	 Vozl+WxW3XlNrqh8jefdVThnTzWv4ztvQExve4ThOp7D4MS1eGYeo9teLW4pjUFpHshGw
+	 HsYl6naUd3jxdjuYykQkVg8kJWZEqz1A5yIokUxjFtbU5IryIMypTDqrrYLWeWnTnDVOQ
+	 36/np7HGfjjIJhILn9dTnv7irmjk2jUkL1rB6Q39K05RaXeydynuQqaurhNpP1WiPuxul
+	 OhsvPiTuGDaeHoGIwCX1SF1okT+fYAR5XouksHvcTWV0fYjSDedH1T9RkFM164WPJSw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797304506;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=rr/WpCGgEFtYjaAd+T4WvUmie4NiDKo4RWRcUM/q2eY=;
-	b=5JrWyjR3IpqfKw2I7K607ZSVI+kOp4wpxi7QdKQP/QHLJI6fip/9tO7tL87G+bB8Qzok
-	 QRSOqd2nn1FVLeczZoYPSkrrfbT4ClH/riY/8mOSs0x0Jktvxp0fe0GFrUdp8wJfWdWRg
-	 kSQaw4cKGyvQUm2hJtZ3PZD1fFQSPEpvicNZgG0mcNyjA1KV2fkEq4N6tHb0nrQKfdhMG
-	 SELLukDGEi4qMn4E/S/txjei15CmpEoeO/tlyw7a25kmPu/oORb5e89wUer5/Ciq11tBE
-	 Fktl8Y0dWGshL0r6hU7QUQyyDKMC4HbNXBc6SWY6QneSjAHSQWI48DfMZGdi8bMfKsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797304524;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=PsZ4ytrt/mvT1NQLE1JhVz8/KgMJubAPFvVKzW0rx3g=;
+	b=ZAGZQsPQxmgyIjrFFYJVINK+i/uZH4VyhJPo4oRVavr+VC3+erlLLVYm2ae3QL43JhpE
+	 fCf8YnLunckVvYlHTzrOJaFZ9mO0dD0dmUNn6BYpnEfO2RNKHHfKHwImzFpy33zPpTVuS
+	 vQXzedGvqx+Wp8Z3OiEFqEXZ9AXmwQ11ULo1rni7SXdCxfVk0cL2WngXCkdHJIJfv0RFC
+	 qrQwIL/jSHOnUlZNUcnKzfFIXhYU+Wg0aVrAFBVD/xU4GTA5J9mm4kJbkxbr+6pIHPM6w
+	 19+7NjnyAj9f5Z1D3vQhTN1NuAns8hpQPWAdx5/ypOvuJU85wjKtzecyCZV22R9yc3A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=clyso.com;
-	spf=pass smtp.mailfrom=clyso.com;
-	dkim=pass header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=ftdCUlYS;
-	arc=none smtp.remote-ip=209.85.128.44
-Received: from mail-wm1-f44.google.com (mail-wm1-f44.google.com [209.85.128.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=uniontech.com;
+	spf=pass smtp.mailfrom=uniontech.com;
+	dkim=pass header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b="SRsd4Q/V";
+	arc=none smtp.remote-ip=54.207.19.206
+Received: from smtpbgbr1.qq.com (smtpbgbr1.qq.com [54.207.19.206])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBA8D606A31D
-	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 03:15:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CBA8D606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=clyso.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=clyso.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3FBB5606A32C
+	for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 03:15:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3FBB5606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=uniontech.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=uniontech.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=clyso.com header.i=@clyso.com header.a=rsa-sha256 header.s=google header.b=ftdCUlYS
-Received: by mail-wm1-f44.google.com with SMTP id 5b1f17b1804b1-4bce42696e3so2766445e9.0
-        for <linux-kernel@vger.kernel.org>; Mon, 14 Dec 2026 19:15:05 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=clyso.com; s=google; t=1797304504; x=1797909304; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=rr/WpCGgEFtYjaAd+T4WvUmie4NiDKo4RWRcUM/q2eY=;
-        b=ftdCUlYS/Jlgf2L7BpBX472aVycLjJ4qpVEVC9GaQ2NVN+PfUCJtvUUH6c49HRNhE9
-         irsQffzELJpdTKhVX+qaPXqvqaUh8oUC/t4XuqOWb6qurCkso9vhnO6dp1Q09cKNM5o4
-         vbaoUtBHbDyO8P0A6XiNu+SQmNYktEc/NLmjWpR78HU0/iUFFHhU4jDqwkgFxGLSsKvo
-         QOHKirtwU1va81ir7Gpiy/ckTj5ndThIFqmkIE4mUJIiXcRnp+/tlLefqcvtrjUzdZnP
-         wD6yEjD7nAy3GNUS/i/W88iZdGW6X/tQ3ZVLTjpIoBlQiW2s08xqTSG3iBse2imLYfTU
-         wF9w==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797304504; x=1797909304;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rr/WpCGgEFtYjaAd+T4WvUmie4NiDKo4RWRcUM/q2eY=;
-        b=AnLixdaSnTdSyld+VA4rGH1A1jvfwDAKSZQlBQQN8wctG5va7KUmke4EcfgpfSuo/i
-         rbLhgUtchx/hLE9O4MVgpbihybYnX5NjgpDdGntA4Xh3yr+/SaUAjSfqts/gvZ+hjmif
-         PdOHsr2WOUn9jpPAZAcTThkAAW/e5s2rUBhukRZEEOmzNjn9qj3MlSHwkYMmZMv1gKk9
-         4wtstl9xFsHSlpWSK4O2lsm5MrzLZeSCPDaA57hMtOaeCk/JqssseNg6hsdE0ddMu8cx
-         rWP0PyL0F6OqOz0oRVj+j1aMT2GBK2WEcrep4nm2pRhzKN/6D9xgqzclr0B5SR1ZUwdv
-         yZzg==
-X-Forwarded-Encrypted: i=1; AL+hErG/y2+r/2ZksuVuOxbcbJqc9rOLnV9PzHwG+G8Mi+woZgr1GoRtk/FoermS7zFu2RN6IpciSG+sIQQHNvY=@vger.kernel.org
-X-Gm-Message-State: APuU4Z+YojQVVZdgOOSRZlA69K5xjg/bo0JgCz7SG/I+JFYgxnjzdFcH
-	Glz1A+qAsUFUOpttw18aElJPGIvIGXoN7Lsyx4vfAJUO/RVkh6a4k5zAVPqPrgoVXbY=
-X-Gm-Gg: AZFdTZe1GvvACVJDKWVNc969G12JMkaiGD3dKN0kfBudUfh0d3Q+gvcmuDm/G0qXvOe
-	gMXAz8SqdfYfqcwxT4H5zve+09hmvePQSEfiTuXeeMAjf04jzTvodQUWJbCWafNnYVtANpcZSUP
-	GFa6drBCVuYiADoU7Xv9hzFOCiXhpX4rjACu8Sc1ClK1+NoTLQXOV9RYYzTNV5NNlFw9aT8f0K7
-	rx7wB0dvltN8kDgVYMCd1PQOoFPhC0HpqIh+fOj5E/XKwib1WxKhDNvTtzkVpAxWJtWUpYVpu5c
-	/Ddm8pYxdHvZo50oWiNSDqwzkkFSScJhLGjirr/oa34mbymn5B7+ZE7D5n3fXCHPZZJ1UPeQbpB
-	zJBJU7UfMgt4H2kPhci1NpCaAUmSlGqSFJfs//MKJvI6aM0n50OLhZOIctjTg6g0j6f+N8nI1R4
-	9NfaY9yG3m2Yx4LOzyU5cl+HPSplhRSXalJOJUZAErDJha9ye1kxbwFfKgHT0RxA9qaQTHJE8cl
-	SrLd7t85xf8813gURJw/WqRjoiP1ZHTbD9oubpvnaJPvF0eeY0s+OejR5o6NS2w6Tohp6pI/mQC
-	JWBSmqYw8YBZPQoPbsK1GpuYkg9pY8ybW9wm6liRCXe4ZfRSXpWzuh2fFhg+aKMAftCq0SfmN2R
-	K2AlqPsg+VwPTxwV/t6/Wv3Nq8NURY/edf0bymwjF5C6aTDSLdhJKTrDYwNbObQ==
-X-Received: by 2002:a05:600c:6387:b0:4bd:84ee:f6c7 with SMTP id 5b1f17b1804b1-4bd84eef79fmr65685185e9.29.1797304503919;
-        Mon, 14 Dec 2026 19:15:03 -0800 (PST)
-Received: from ?IPV6:2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce? ([2409:8a20:4a10:5fa0:dc29:db57:722d:e0ce])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934e34e1asm711847a91.2.2026.12.14.19.14.57
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Mon, 14 Dec 2026 19:15:03 -0800 (PST)
-Message-ID: <1659c2d1-d80c-46ff-a13c-361ed547d01d@clyso.com>
-Date: Tue, 15 Dec 2026 04:14:56 +0100
+	dkim=pass (1024-bit key) header.d=uniontech.com header.i=@uniontech.com header.a=rsa-sha256 header.s=onoh2408 header.b=SRsd4Q/V
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=uniontech.com;
+	s=onoh2408; t=1797304426;
+	bh=PsZ4ytrt/mvT1NQLE1JhVz8/KgMJubAPFvVKzW0rx3g=;
+	h=From:To:Subject:Date:Message-ID:MIME-Version;
+	b=SRsd4Q/VsUnusNjJIIYczTNcTaGdHx3iojUZn9P0l86jK2SmHjksAQAkKn10g+c/Z
+	 O6lxEEj8GTiXPQvkekEazA551epUNVYMkIrPuI49oC0U2tY4BSWVq/LljUjAFqsZqa
+	 YfrUremarPgOvs6wVrIUxCHnEbGdA0xS6xNQM7Rc=
+X-QQ-mid: esmtpsz20t1797304419t56176816
+X-QQ-Originating-IP: K+6FdwEhGeO/rQrCtsEdY9m4HmbjdbfovOjqwPi5kQ4=
+Received: from PECI2040 ( [113.57.152.160])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Tue, 15 Dec 2026 11:13:37 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 1
+X-BIZMAIL-ID: 8604444397997549099
+EX-QQ-RecipientCnt: 8
+From: wangyu <wangyu6@uniontech.com>
+To: Mark Fasheh <mark@fasheh.com>,
+	Joel Becker <jlbec@evilplan.org>,
+	Joseph Qi <joseph.qi@linux.alibaba.com>
+Cc: Heming Zhao <heming.zhao@suse.com>,
+	ocfs2-devel@lists.linux.dev,
+	linux-kernel@vger.kernel.org,
+	Wang Yu <wangyu6@uniontech.com>,
+	syzbot+69c3bc471900052ecff5@syzkaller.appspotmail.com
+Subject: [PATCH] ocfs2: fix BUG_ON in ocfs2_clear_cow_buffer()
+Date: Tue, 15 Dec 2026 11:12:24 +0800
+Message-ID: <B14E8AF533F80E50+20261215031337.65659-1-wangyu6@uniontech.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -93,114 +72,146 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 0/2] libceph, mm: remove the last users of
- __page_cache_alloc()
-To: Aditya Merchant <adityamerchant08@gmail.com>,
- Ilya Dryomov <idryomov@gmail.com>, Alex Markuze <amarkuze@redhat.com>,
- "Matthew Wilcox (Oracle)" <willy@infradead.org>, Jan Kara <jack@suse.cz>
-Cc: Viacheslav Dubeyko <slava@dubeyko.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Suren Baghdasaryan <surenb@google.com>, Tal Zussman <tz2294@columbia.edu>,
- David Howells <dhowells@redhat.com>, ceph-devel@vger.kernel.org,
- linux-fsdevel@vger.kernel.org, linux-mm@kvack.org,
- linux-kernel@vger.kernel.org
-References: <20261214041917.2370-1-adityamerchant08@gmail.com>
-Content-Language: en-US
-From: Xiubo Li <xiubo.li@clyso.com>
-In-Reply-To: <20261214041917.2370-1-adityamerchant08@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:uniontech.com:qybglogicsvrgz:qybglogicsvrgz5b-0
+X-QQ-XMAILINFO: OKKvvo6f47/bTKxS/BqBWSm51KuKphB9Mlk+1fT9738GTpJlNtAJdNcr
+	K8F3rXWt8sXeStbwbvd654J5lCi9MprvRDJVE1gxC/N2+eMT7avQAYdkzQ7LrgvVZvP2q4W
+	pSMQG9U3sa/OMeSjtj2gUr4xk6GDcEypNkJYjgtp6gSEa93segLoCbfuSJg7Qmu3hNOhW0D
+	9YWYsw9oEKCQGuAshyrBGT76mw3NaD7mQtpL4FFLwC4e6v1UGWdL9y5xz3yTTIHh2t02VSC
+	Gp15yKPScg/ntZaxVMG1DuGT0AVEb8cayxMajHUJRZJ8eEaxQ11dloPSBQNfw4YXwsKJVuy
+	fMWBV1OYiOQxfXHxeQaDl+nRxZvWxpFVtMKpYmLwsJMr+80iWynwi6tNVuHEKZsvzbll5zX
+	+V+YYZ0KDnoABnJpZ0oWQDTO/vWxWeu7htqb/p3ivA6a8O2o8Jk2PoeBP0v0KA/3Cud0459
+	RsOtrzstw3dOrvvdE1QsP40evfEEiLAElQlIrce6DAzqTU5rdNVUezxh90Q1yQcrJObcLAC
+	chNKSLRbax/E0Kln3ZuA+s09I82FpftS28x8HdJdX3JJjT8C0hedLH5sc31xWlIa6NxXG17
+	DlIIOwd/lHw8iMbZTqNHG9JM2voWsYZFqANsua6+2A7+WakrhWoboiFJ8SnXkBxO5XjRu8t
+	wHyZ6tBLmk2X9N5Q6TmCmjtpS1D0utOELOesYK/BmkopiJfZbV1mgwFMWXvR26geJovA8+N
+	rcp9HxvgDi8FzwVBXP8S/9wJdIDNJtP6owSUoXIfU0QKzMdFHs9XCggrLUSxbMQAkdwcQsZ
+	s9mvc2VM2O8PGuA8i9eXamoW4VYsV0kuGBdIcGrNJqxqAkCnyUy0KWmvD5phiPt7dC0BRTh
+	yuUsySPqhUgAxxCNZrfnffclNtHLuF4ysisU6x6QNX/FsuuIj56bqdlZbPAa0bhUSOS1HUa
+	nD/PobvLdLD3zbdHhIGZqn0cqtn9GP5B/CZMvSCkv+1NM/2zHTtEXiYkiLDhTrA4A866Lr/
+	iC8XB8YHM5arnBvZwbtX6sndFjhozSyi7JUnCUF5rtqLKXi/9wZLeQJY/ZiaBj4HXj8lFMt
+	g==
+X-QQ-XMRINFO: OD9hHCdaPRBwH5bRRRw8tsiH4UAatJqXfg==
+X-QQ-RECHKSPAM: 0
 
-Hi Aditya,
+From: Wang Yu <wangyu6@uniontech.com>
 
-On Mon, Dec 14, 2026 at 09:49:15AM +0530, Aditya Merchant wrote:
- > Not tested: a Ceph cluster, other architectures, a whole allmodconfig
- > build.
+ocfs2_duplicate_clusters_by_page() assumes the folio it is about to CoW has
+no dirty buffers, and only writes back the page when folio_test_dirty() is
+set.  A buffer_head can remain dirty while PG_dirty is clear, because
+mark_buffer_dirty() returns early when BH_Dirty is already set without
+setting PG_dirty, while writeback may already have cleared PG_dirty in
+folio_clear_dirty_for_io().  The existing check therefore misses such dirty
+buffers and walk_page_buffers() passes them to ocfs2_clear_cow_buffer(),
+which triggers BUG_ON(buffer_dirty(bh)).
 
-Thanks for your patches, I tested it against a cluster.
+Check the buffer_heads in the [from, to) range as well, mark the folio
+dirty if needed so writeback picks it up, and bound the number of writeback
+retries per page while the caller's journal transaction handle is held,
+returning -EAGAIN if the page cannot be cleaned.
 
-The series applies cleanly to the ceph-client testing branch
-(27102e1331bc). I built that base and the base plus this series as
-x86_64 kernels with KASAN, MEM_ALLOC_PROFILING (with _DEBUG) and
-KMEMLEAK. I booted each in a VM against a vstart cluster (Ceph 20.2.3,
-1 MDS, 2 OSDs) with two kernel CephFS clients. To catch the pagelist
-pages while they are live, I stopped the MDS with SIGSTOP so the
-request stayed pending, then read /proc/allocinfo:
+This fixes the following syzbot report:
 
-- synchronous setxattr of a 45000-byte value (a setxattr from the
-   other client first took Xx away), which goes through
-   ceph_pagelist_addpage():
+kernel BUG in ocfs2_clear_cow_buffer
 
-   base:     49152  12 include/linux/pagemap.h:664 [libceph] 
-func:__page_cache_alloc
-   patched:  49152  12 net/ceph/pagelist.c:59 [libceph] 
-func:ceph_pagelist_addpage
+Fixes: 6f70fa519976 ("ocfs2: Add CoW support.")
+Reported-by: syzbot+69c3bc471900052ecff5@syzkaller.appspotmail.com
+Closes: https://syzkaller.appspot.com/bug?extid=69c3bc471900052ecff5
+Signed-off-by: Wang Yu <wangyu6@uniontech.com>
+---
 
-- create in a directory with a default POSIX ACL, which goes through
-   ceph_pre_init_acls() -> ceph_pagelist_reserve():
+Note: syzbot's "#syz test" patch testing is currently disabled
+(https://github.com/google/syzkaller/issues/8122), so this change was
+validated locally instead:
 
-   base:      4096   1 include/linux/pagemap.h:664 [libceph] 
-func:__page_cache_alloc
-   patched:   4096   1 net/ceph/pagelist.c:110 [libceph] 
-func:ceph_pagelist_reserve
+  base commit: <83f1454877cc>
+  - before the patch: the syzbot C reproducer triggers
+    <kernel BUG in ocfs2_clear_cow_buffer>
+  - after the patch:  the same reproducer no longer triggers the crash
 
-The counters were back to 0 at the next check point (a request can
-be put a little after its reply) and were 0 after umount. The patched
-kernel has no __page_cache_alloc line in /proc/allocinfo at all. I also 
-restarted the MDS while the client held
-200+ caps, a flock lock and a POSIX lock: the client reconnected, both
-locks were still held afterwards, and the data was intact. 300 xattr
-set/get round trips of up to 30000 bytes all returned the right
-lengths. KASAN, kmemleak and MEM_ALLOC_PROFILING_DEBUG reported nothing
-on either kernel.
+ fs/ocfs2/refcounttree.c | 47 +++++++++++++++++++++++++++++++++++++++--
+ 1 file changed, 45 insertions(+), 2 deletions(-)
 
-For rbd I used a vstart cluster of the Fedora 20.2.5 packages (1 MON,
-2 OSDs) and mapped a 256M image with exclusive-lock, object-map,
-fast-diff and deep-flatten through add_single_major:
-
-- map while both OSDs were stopped with SIGSTOP, so the cls calls of
-   the image probe (osd_req_op_cls_init() pagelists) stayed pending:
-
-   base:      4096   1 include/linux/pagemap.h:664 [libceph] 
-func:__page_cache_alloc
-   patched:   4096   1 net/ceph/pagelist.c:59 [libceph] 
-func:ceph_pagelist_addpage
-
-- a write while a userspace librbd client held the exclusive lock and
-   was stopped with SIGSTOP: the kernel kept sending RequestLock
-   notifies (ceph_osdc_notify() request pagelist), and sampling
-   /proc/allocinfo for 15 seconds showed the same one page, at the same
-   line as above on each kernel. Once the owner's watch expired, the
-   kernel broke the header and object map locks, the write completed and
-   the data read back was intact.
-
-On both kernels the map completed after SIGCONT, a 32M direct write
-read back intact, and the mapped device picked up an "rbd resize" (to
-512M) and an "rbd snap create" done from userspace. rmmod of rbd and
-libceph after the unmap printed no "allocated at module unload" line,
-and KASAN and kmemleak were clean.
-
-An x86_64 allmodconfig build of the series also completes with no
-errors. The series also applies to next-20261214, which has no other
-__page_cache_alloc() user, and an x86_64 defconfig build of it (with
-CEPH_LIB, CEPH_FS and BLK_DEV_RBD as modules) completes; net/ceph/,
-fs/ceph/, rbd.o, mm/filemap.o and mm/readahead.o build without
-warnings with W=1.
-
-One optional nit for patch 1: net/ceph/pagelist.c includes
-<linux/pagemap.h> only for __page_cache_alloc(); the include came
-with the function in 3d14c5d2b6e1 ("ceph: factor out libceph from
-Ceph file system"). With this patch nothing in the file needs it
-any more, and pagelist.o builds without it with W=1 (x86_64, and
-i386 with HIGHMEM). You could drop it in the same patch, but I am fine
-either way.
-
-For the series:
-
-Reviewed-by: Xiubo Li <xiubo.li@clyso.com>
-Tested-by: Xiubo Li <xiubo.li@clyso.com>
-
-Thanks,
-Xiubo
+diff --git a/fs/ocfs2/refcounttree.c b/fs/ocfs2/refcounttree.c
+index 4f13b5a6faa7..62625154f1db 100644
+--- a/fs/ocfs2/refcounttree.c
++++ b/fs/ocfs2/refcounttree.c
+@@ -2956,6 +2956,12 @@ static int ocfs2_clear_cow_buffer(handle_t *handle, struct buffer_head *bh)
+ 	return 0;
+ }
+ 
++/*
++ * Bound the number of dirty-page writeback retries for a single page while
++ * the caller's journal transaction handle is held.
++ */
++#define OCFS2_COW_DIRTY_RETRIES	5
++
+ int ocfs2_duplicate_clusters_by_page(handle_t *handle,
+ 				     struct inode *inode,
+ 				     u32 cpos, u32 old_cluster,
+@@ -2983,6 +2989,7 @@ int ocfs2_duplicate_clusters_by_page(handle_t *handle,
+ 
+ 	while (offset < end) {
+ 		struct folio *folio;
++		int retries = 0;
+ 		page_index = offset >> PAGE_SHIFT;
+ 		map_end = ((loff_t)page_index + 1) << PAGE_SHIFT;
+ 		if (map_end > end)
+@@ -3005,15 +3012,51 @@ int ocfs2_duplicate_clusters_by_page(handle_t *handle,
+ 
+ 		/*
+ 		 * In case PAGE_SIZE <= CLUSTER_SIZE, we do not expect a dirty
+-		 * page, so write it back.
++		 * page, so write it back.  A dirty buffer_head does not
++		 * necessarily imply folio_test_dirty(): mark_buffer_dirty()
++		 * returns early when BH_Dirty is already set without setting
++		 * PG_dirty again, while writeback may already have cleared
++		 * PG_dirty in folio_clear_dirty_for_io().  Check the buffers
++		 * in [from, to) as well, matching the range walk_page_buffers()
++		 * will pass to ocfs2_clear_cow_buffer().
+ 		 */
+ 		if (PAGE_SIZE <= OCFS2_SB(sb)->s_clustersize) {
+-			if (folio_test_dirty(folio)) {
++			struct buffer_head *bh, *head = folio_buffers(folio);
++			bool dirty = folio_test_dirty(folio);
++			unsigned int block_start = 0;
++
++			if (head) {
++				bh = head;
++				do {
++					unsigned int block_end =
++						block_start + bh->b_size;
++
++					if (block_end > from && block_start < to &&
++					    buffer_dirty(bh)) {
++						dirty = true;
++						break;
++					}
++					block_start = block_end;
++					bh = bh->b_this_page;
++				} while (bh != head);
++			}
++
++			if (dirty) {
++				if (++retries > OCFS2_COW_DIRTY_RETRIES) {
++					folio_unlock(folio);
++					folio_put(folio);
++					ret = -EAGAIN;
++					break;
++				}
++				if (!folio_test_dirty(folio))
++					folio_mark_dirty(folio);
+ 				folio_unlock(folio);
+ 				folio_put(folio);
+ 
+ 				ret = filemap_write_and_wait_range(mapping,
+ 						offset, map_end - 1);
++				if (ret)
++					break;
+ 				goto retry;
+ 			}
+ 		}
+-- 
+2.50.1
 
