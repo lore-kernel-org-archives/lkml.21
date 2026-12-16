@@ -1,60 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447543;
-	b=kWEHvL9Mu5qrRIOeNLf1y8mnm12pXcsO+7dO8EFaAS/daUacKIyre9KPaJgCxYFQU95e
-	 QbcA7AHLPrpCjTDVmz9L1vPo7rSXhuOPipbl8YWOhXdQkE75aUXTaGXKLmnU/8+8bRE4c
-	 IKjvzBRhDcvji968Q1BlZ73/Vh3TzKOB5MtK9dEXIFOzufXL7ueXu3+cEK4Ou8CE/rJSV
-	 /Zd5msFA4LPoOHBCRdin/Ub36LVf9pTV+DMW1N2m9pkeYxnWaYKZNBNlZVNM7VjIdcx20
-	 j+2vu6IFZTxbGk5qyko/u163GC1AtAQT1wwrGiA/pU/MP/O2sMTQrQ206fj4xFN019w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447543;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ZKichylIECV7EZUWIkhNnj03etdHcsYJdGniajcQbnA=;
-	b=emJjTXOqPmVwAXzyeltu7fOFDTXrvKt0HLo8+uSCDRmo9htIbiI5Ot+0o/LYoNUMXqH0
-	 h2GpD/gzqrTxSTKPd66sCrSqexcuVta2xZqWiqRbGIOPqYz+s9vEx2q9AdL64rbyasebJ
-	 kS0dHz0wdUpInDF3EUJ623/wR0Z4y3KPEzj1I9FQvwFi7MBeNdLf+3AXSYVTNvyvmToPB
-	 UYo6066aaSeae49YD8t7QpiCIzGb3qD6daqgtkdFIfRW7lAOBxHi0Yjm1Bfjnw/XjdxcQ
-	 h7xveg4D7Z+c5M0V3Cf8Ut2+27lk0LkBMaRgqBnVozrbo4yE6odg8c4EBSxXf4Y09yw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZE7Sy1u;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.5
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797447554;
+	b=AT7+4u6IR1d2OllYNiOqeU+9aeP9p74ZopzgyWXXmA99CbSdL2yhnUlYTCJ/S/CwjVdo
+	 dFpb+xRHdAysReiOyuPYPg2SJkGdbdq+fM6u5m49M1GeTXAG9HPtzTyceZJp33k78U1IQ
+	 MXaneGBHyHLJIv/uxETgI/UOG8JwaIkpUN1QP2wuwnrbcCLrRqS1OmX9YvKrdBu5zkcbD
+	 d0fSrcPDvqR9YLZQmTBG/X6Ztbpnz0VyUCEcp+3Ee1u9qcXhK8BPK2PZIro7ediuJrF3r
+	 UczI1yT6eyGbUnVfMj72FEIsD3f6zeqxU9K2yRYLY85e8ucgVyB1JV9zyfohi4qauow==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447554;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:Content-Type:Content-Disposition:
+	 Content-Transfer-Encoding:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-TrafficTypeDiagnostic:X-MS-PublicTrafficType:client-request-id:
+	 request-id:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=AKKAjbDsh/6yhRHu4X04a1gyw1RIk7XT++LKf0Y8aAQ=;
+	b=WII/DmQQQBbbF5ZEW7WwTZQdfMZvxvZbPnSeqOsKLwcnqMVqNNNKOZUUs8F5+TE2wb5V
+	 gWVX5MSqAjGqbZaWuwX9f8/fkk1V5q8dJ+r8EwJCemTaCyEkgiSM4mk90bJkWxmhXklLc
+	 KAsaw2sEdlVCGbwLFZQYFW6FTNlMz9EZgaT3L4j0WYbqNI2WTvDJ7vfyc+yn4u8HU2eGB
+	 8noOUlXtVu/XEVGyAVM+wqw/0JwBIS57UgxmJYebJNk4iDUjDM91gWNY3dKXmN8qT7ohr
+	 LXz5TTp4ym2NzfQq3i0uyfnDxMXMNoHCRve8F9gq3ANfSXfpcrIvQgAptFp73QGwyNg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=oss.nxp.com;
+	spf=pass smtp.mailfrom=oss.nxp.com;
+	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=fs5f3+R0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.159.5
+Received: from OSPPR02CU001.outbound.protection.outlook.com (mail-norwayeastazon11013005.outbound.protection.outlook.com [40.107.159.5])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D54C8606A31D;
-	Wed, 16 Dec 2026 18:59:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04491606A320;
+	Wed, 16 Dec 2026 18:59:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04491606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JZE7Sy1u
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2B6AE1F00936;
-	Wed, 16 Dec 2026 18:59:01 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797447543;
-	bh=ZKichylIECV7EZUWIkhNnj03etdHcsYJdGniajcQbnA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=JZE7Sy1ur/vASFnIp7j5I4kK+K03SPBk7ojG9RgGb1AsHx24CTH5R9e7+ow3GP/y0
-	 Xp6RNTHXfXFEXVAzBvtfvHT1HxQiL14ErT18zEDkesBKkqvWNBAGrKtp763J0GRuS0
-	 fm8bfpWPrR6mu9KNMlW6jyp/lttq/9Qi41tQef0GPQEEkB4/N1VrNDorZzrjeeX1Ib
-	 64CjvMpCeah0WpUWkVUlZcN849K81KVOYFLgyd5srpPGN4i/NzDV4Iux5QqsXdPmoS
-	 1o/73N8VxQ6+86aMd8YwIoVCu/mb3gliq7eJq/XiW1s8pObBvhxl6RYBtAIt4MOfML
-	 EFjce7uNo5sxg==
-Date: Wed, 16 Dec 2026 18:58:59 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-Cc: Linus Walleij <linusw@kernel.org>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Uwe =?iso-8859-1?Q?Kleine-K=F6nig?= <u.kleine-koenig@baylibre.com>,
-	Daniel Palmer <daniel@thingy.jp>,
-	Romain Perier <romain.perier@gmail.com>, linux-gpio@vger.kernel.org,
-	devicetree@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 1/2] dt-bindings: pinctrl: Add SigmaStar SSD20xD pin
- controller
-Message-ID: <20261216-mortuary-wobble-8d26449cf9d5@spud>
-References: <20261216093224.1123412-1-angelo.compagnucci@gmail.com>
- <20261216093224.1123412-2-angelo.compagnucci@gmail.com>
+	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=fs5f3+R0
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=jmH3GWJ8gIC3/B96m8HbmXjjmPFgbSkzYfOgX58eH3xvhqqvG34zFAXOQBYl/Ph8ZfFWM0M2y4uhQefvoDjXq+eLFZ0R4fpYZ+jq/vf4amaz7WoXswxnKMRzVW+iiHTmCesobPYkYPqgop0IqSZoWsvMyYhEmriqKhcq40dqfOfch3OeoU+nEmu++ZUJ/7MmLt1UuYRigxPuKohxLf6d1NfhyOfAp+8Wk4ZkZ1sRDFBUhMGYaT5OlmcqaZ4GT3xo4F/2IGt4vuWD2+xfwtOMgF48QZ9p0DZLOjAT7cLVZ6ShSowN/l7S6clHmWFdtossHxCKmd64A/Njp2tWv0H9Aw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=AKKAjbDsh/6yhRHu4X04a1gyw1RIk7XT++LKf0Y8aAQ=;
+ b=KB44+Vv8Zfj7I9ukg9oohmMLsIf/9Mw7zkm90MoO0gJT6DsmzMZMlg8SZKQHIAAhIZye+V3wtyaY8MX+HNVEltJfSKvNe5aY+b4YFKA8eutLWhcLstP3FU2XrH5HOUUfrcjKP73h++FnI2xtyHBBBxV6GYPBQUxSrTJBmSwMU4+k/kfmTmlMdItvPb7tZfzYktf+A7LKSY3YNpoXU1AMpO9VvVYRSlRc/gA/MOyccc0kn5cYXRMxMIvlKCCmHnwzwpMXAlOC0VLvttrZUDjVageVcoJZxWUhOBmXs80qB7FnpoRK5N3QYaudc8go2NXdCsX+imCUJNDzDX4wFl8FSA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
+ dkim=pass header.d=oss.nxp.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
+ s=selector1-NXP1-onmicrosoft-com;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=AKKAjbDsh/6yhRHu4X04a1gyw1RIk7XT++LKf0Y8aAQ=;
+ b=fs5f3+R0jmsYQHR57/29cTiOBzHDeSzIsHVrXOJw2sIk8YRfk1gr70T4WIribKeiB9bMcFVqcNIqrQild7asbsTo6rxdY+5xcq7B5AKkc3qBEHHZzuuAmNbn7HMpkB9V8tCz5ehdQCs3I/qXZGJ3+EATtixJ8WTTaN8xR7k+/M1rJT64jRR2AQV1VNIIiZPIfPSD5OTnEI6v21qtA7OCclBseQjkFx22TGlGm4ZyZ1nNzaFI0hESa4ht2aUYLfwnXjqLAN+d7tlMeBt5CpVrmrQ9GaYG/w7CyQWjgmCM/fxXjTCOFCFWNQywp6M6iGFa57GltzzX5mKw8yri04x8Ng==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=oss.nxp.com;
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
+ by AS8PR04MB8198.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
+ 2026 18:59:08 +0000
+Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
+ ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
+ 18:59:08 +0000
+Date: Wed, 16 Dec 2026 12:58:59 -0600
+From: Frank Li <Frank.li@oss.nxp.com>
+To: hongxing.zhu@oss.nxp.com
+Cc: frank.li@nxp.com, l.stach@pengutronix.de, lpieralisi@kernel.org,
+	kwilczynski@kernel.org, mani@kernel.org, robh@kernel.org,
+	bhelgaas@google.com, s.hauer@pengutronix.de, kernel@pengutronix.de,
+	festevam@gmail.com, linux-pci@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev,
+	linux-kernel@vger.kernel.org, Richard Zhu <hongxing.zhu@nxp.com>
+Subject: Re: [PATCH v1] PCI: imx6: Enable clocks before COLD reset on i.MX95
+Message-ID: <ayLfc7rId561lxXE@SMW015318>
+References: <20261216084252.888661-1-hongxing.zhu@oss.nxp.com>
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261216084252.888661-1-hongxing.zhu@oss.nxp.com>
+X-ClientProxiedBy: PH5P220CA0009.NAMP220.PROD.OUTLOOK.COM
+ (2603:10b6:510:34a::14) To MI3PR04MB12438.eurprd04.prod.outlook.com
+ (2603:10a6:290:76::14)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,190 +99,154 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="0x5TjUuI0hEtqhLX"
-Content-Disposition: inline
-In-Reply-To: <20261216093224.1123412-2-angelo.compagnucci@gmail.com>
+X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AS8PR04MB8198:EE_
+X-MS-PublicTrafficType: Email
+client-request-id: 89c55bc9-0ae4-475b-84ee-7ec607f2ffc9
+request-id: baab083f-faac-4c0e-3afb-08df5ba6a9a4
+X-MS-Office365-Filtering-Correlation-Id: baab083f-faac-4c0e-3afb-08df5ba6a9a4
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|23010399003|366016|376014|7416014|19092799006|1800799024|56012099006|11063799006|261009223027099003|6133799003|22082099003|18002099003|261022075727099003|261021123027099003|261102123227099003|261021121427099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	lxCiibNGKOHyvnCBDPaptsCpClS1g6+qUvvu4EZpISsybIBfc5boNos4dDvbszGE/hOauMXchV3oNkMokVC2u/yjc/SD5bio4PH2mezDpKCIeDfAUcDObNs2sf637uzB3ml87Ukt2SFbTEWVbR0fSXbfd5GI8R7L1K5fYfdIqSD0smQd0F1Wo45qjzApRPEwQfmyS9E17qQifNZhc8MYtn4ZYlgeLhDJJO6xDCNHWNg/vC7803Mv/gDaJB/P85mru7lfEPDRr7PZzuuNsVQuEHG1gD4g3u4/IyymWRqp1JYfxck4vJkmcozPnqfp5F5SgbrsYuaGWSzAmv+7B6t2PafMcqINHHEKvw16sbd+ltbvE0oep6d9I8n/iceCeLp0+ESuxJZC0CxdL+5PktiX7EU2jJ0LvEiaziqH0iZZx7lDihQquH7p8UuDqZW+1o6BbaVVmtv8Rw6RkJdHwd3zIC/uYzmgpkMgzzY1oWqKD7dk9G8JJGe1JTDa455vc4Vuy1HDjDj7lRuSUkUQRXl0NgUmY3ajM1q4jIo3tRVQrIP/jBwLwtYUocbAGvwMJ45b6vLQqsH9D/n491mN9HyAOdRu0nh0oGOSnxaNHfPl6mdIb+z5T27GwRMfN/I4/Z4XnoRDu5CK40OK+TjS27/nAA+nQjM1Rdgb97BRzz3kg0k=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(23010399003)(366016)(376014)(7416014)(19092799006)(1800799024)(56012099006)(11063799006)(261009223027099003)(6133799003)(22082099003)(18002099003)(261022075727099003)(261021123027099003)(261102123227099003)(261021121427099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?d2gwZTh1Rjl4RWJJMEo3aHZpZDUzYnJMV1R3cUl4ODQ4MjVCV1U1c1NkS2lk?=
+ =?utf-8?B?cDBRT0tTMUs1MCtjMElLMGZoSllsc0ZJRGk1VStyKzlPbTNkaXZlL0ZZV25R?=
+ =?utf-8?B?ZXBVTU1FNzFpQ0tlaHBxQ1JzTXlJSFRlNWpjd2x2dkhnYjVScFBPenNYdzMr?=
+ =?utf-8?B?QmFjN0R2bFBiaXJGM2prUXBpbUd1NXpCQ2hFQ0cxS3NFVy9DYk5GbVY3TTQr?=
+ =?utf-8?B?YUFoMnBvQWZqeVR3WTBpSmhzdFdGNWdZcmlYaW5LL2ZNY011dTFKN2o1MW0z?=
+ =?utf-8?B?ZS85Y0ZGeFpPbWR4SDV0OTBIbEg0SUdLaEpKd1l1ZktwOW03ZlUrV2dnbG5P?=
+ =?utf-8?B?aDB3QXJvZm52ZW4weGpPZ1lWeEY1aGlNL0FZMm85dzlyUG9INVFYZWw1V0NL?=
+ =?utf-8?B?bzJlV0pibmNDaHVWTVBPNXhHZHNZRVdFeG01N3hmaFR2b1ZJQUpCUTcvc01N?=
+ =?utf-8?B?N2hDcWh6UmlrcnNWR0ppSXFZTmxqcmpRWDJZaDJZRWwwVitRK1dsVW1Wc2Ro?=
+ =?utf-8?B?d1Z3UEN0QXgrYXowQzVMUDQ1K2t3dnZ5QXZTcWh4bWh2OXArU2Y4bnpGd2Fj?=
+ =?utf-8?B?M0FwMVlnd05CTzhkT2x3cWtkWDhhTm45VkNGbmo1TUo1T0g0eGJ3ZThQei9z?=
+ =?utf-8?B?VmNTcHVrdzBkSTRiMXliQkFQZ3Zmd1ZhVEx1NUQzczFsQ25hd2xNdlFkYWJS?=
+ =?utf-8?B?S0dBb3l1OWZHekNXdjJNblFlbEp5QmlxVlBJemlJdFNTR21OMkhDUFV0N1Z6?=
+ =?utf-8?B?TnZvWFVEVi9UakNoejFEQ0tZZ0hMZ2dISWkyMmFTaVB1UU13SlFwZUlZcEJx?=
+ =?utf-8?B?em05T3U4dThyZmJQQ2lUY2lHSUlhZDV0NEY4RVpKK3ZuVlJ1TVhHd2hSS3gr?=
+ =?utf-8?B?ZW9GTk1SaWdFbTF0OU5hUTNmNGFpSnJzOWU0NDY2TW1SVDJqNG1iN1BaQXd4?=
+ =?utf-8?B?MWdodGgzMU85S3dNd3BtNUh5cm5mUjJxS3ExSHlGOTZ3SXBJaFNIUzlFWGgx?=
+ =?utf-8?B?MkxydWJNYnJkV1ROMVhYTlNWOUZzTG1KWWRPaTZ0T2JhSmhDQ3BTaHdQRWlT?=
+ =?utf-8?B?MkJtd3ovYlpHT2UvTmdEQTBrT3hQMDRxUFQ1SDhVLy9LN3pJZFJDcExuRU9r?=
+ =?utf-8?B?OUVxOVZ4NlB1ckRLRFJoekdkRnZoY2VBZjVNMXpCSmtlS2gvTC9ZQ3h1b0Vt?=
+ =?utf-8?B?ZFFhcG81ckZFMUd4eTZwT1lKYThIOHluekN3bnBwRXFMODFBUTZ2a1BhV1cx?=
+ =?utf-8?B?RUxqVmxaMklDTU0weG9JUVZlZDZGa01ZWXROY2t4Vi9VZ0RTTFNYTFNxb1g3?=
+ =?utf-8?B?VWljK0xjajlDUVFoSDNsUnBNWWE0NDZXLzhMaTZUTzl1ZHRtYlhIbHJKeHRB?=
+ =?utf-8?B?bkZzVUdjb1RCalg4TUZ4RmxTNllDVTBESXFHdFdDTUJ4VllaTkVwa1ZjM3d2?=
+ =?utf-8?B?U2wwWFgrbXVFMWhYSFhGSlRaZmxncmpCU1dCRU5EWURhRzBjY1hXMzZsaDl1?=
+ =?utf-8?B?THkyeE1nVFlzb2g3aEdDa1VjQ0hRS3lObklVbWgrdFJoem1NYk1sQUJSaUpk?=
+ =?utf-8?B?N2J3QW5qOFY4TGxSNFQ2SitmZW9GOUlPelgzSXBlT2tycnNpbkZVNEN5OUV5?=
+ =?utf-8?B?djRJajRuK25mMkpqcFhOVW81V1B1SWdHc0lmcDliSTVtczdHMGZHVVpNNnhE?=
+ =?utf-8?B?czBsMFlGN0J4Z0xkMHIxQ0RuNTV1WW5tSExIYVNnOXh6S1hUSHNRY2ZxWFlj?=
+ =?utf-8?B?dXpLbmNMVUtLdjZ0UmRCRnJNaU5MVmxkZ2Z3R0ZGVzFlN3RXWXBvbGlaRzRP?=
+ =?utf-8?B?ZVhaekhsd3A4cE15UnBscWtRUHhEbG1HTXpuRHNXSmxvbDhpcWd2VDRVUDd6?=
+ =?utf-8?B?MzhXbHhJdjRHZWFHbCs4MW9PMGMyZm9oU2pGSGQzU0lMVVJoNXp6Rm94TnRD?=
+ =?utf-8?B?NmE4dlJoY0lKWHova3pIVnFNWW5FUlhhQ1VUYXFXZ0QveU5PejdMSnRwQ1VI?=
+ =?utf-8?B?SW5DaGRoSE54eTk1eFMwang1T00vKzM1KzB3ZjdNcjJlU1JndWY3NFNUMVlY?=
+ =?utf-8?B?VVZxa3hDcEJ6c0R4eWNCNzlZMVdmUnpHYTFpc0xxdSsyOHBSa1hRaUtKRWdj?=
+ =?utf-8?B?UXRSWDhqRWh2MnBVQXdqKzBmSnBhR1VxN3pOUFdZQmZCUytGay9NSy83STVF?=
+ =?utf-8?B?R2xWZC82UU1VdzRjdXBteW1HSnl5a3orOUJDU1ZnWDAxL2piMnRJeUhtUjNO?=
+ =?utf-8?B?QXRtM0s2eGFydVcrR2VBd1N2bUtDbFNzNXlGcVpsbWdQVXpLczYwNTk1K01X?=
+ =?utf-8?B?ZnQ0Q2xLcHdZRmtUZTNoUTZQVThGd0kxODJwNWc1Vk9lZHN3NzBDN0x2RTU0?=
+ =?utf-8?Q?xE8SpHsbIKpfKp4hJMkyFd0b9mvbVbZpNpoeU?=
+X-OriginatorOrg: oss.nxp.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: baab083f-faac-4c0e-3afb-08df5ba6a9a4
+X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 18:59:07.9938
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: E7wyiMhWyQ30Q5LbjrZ7fptl4cSkoT28THXmC1J8i3OptYtt8LleY7GWTlUETYif0IjON//Yjv/5qGfbdgxCtUAaHb6RgB7gwZA/6bxhqEhaUqnBUi92Xb+iFTsFpQbo
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: AS8PR04MB8198
 
---0x5TjUuI0hEtqhLX
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Wed, Dec 16, 2026 at 10:32:23AM +0100, Angelo Compagnucci wrote:
-> Add a binding for the pin controller in the CHIPTOP block of the
-> SigmaStar SSD201 and SSD202D SoCs.
->=20
-> Each peripheral has a mode field that selects one of a few sets of
-> pads. A function is a peripheral. A group is one value of its mode
-> field, named like the datasheet field: UART1_MODE =3D 4 is "uart1_mode4".
->=20
-> Only the modes whose pads are bonded on the SSD20xD package are listed.
-> Mode 0 gives the pads back to the GPIO controller, so it has no group.
->=20
-> The compatible names the SSD20xD family, like sstar,ssd20xd-gpio and
-> sstar,ssd20xd-timer. The SSD201 and SSD202D report the same chip ID
-> and differ in the DRAM in the package (64 MB of DDR2 and 128 MB of
-> DDR3). Their device trees already share one dtsi, so a compatible per
-> SoC would not tell them apart.
->=20
-> Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+On Wed, Dec 16, 2026 at 04:42:52PM +0800, hongxing.zhu@oss.nxp.com wrote:
+> From: Richard Zhu <hongxing.zhu@nxp.com>
+>
+> The i.MX95 PCIe controller must have its reference clocks running
+> before the COLD reset is asserted and before the REF_USE_PAD bit is
+> configured (see the “PCIe initialization sequence” chapter of the
+> i.MX95 Reference Manual).
+>
+> Move clock enablement earlier in the initialization flow for i.MX95
+> to comply with this hardware requirement. Other i.MX variants continue
+> to enable clocks after reset configuration as before.
+>
+> Signed-off-by: Richard Zhu <hongxing.zhu@nxp.com>
 > ---
-> Changes in v2:
-> - Add the file to the ARM/MStar entry of MAINTAINERS.
-> - Explain mode 0 and the family compatible in the commit message.
->=20
->  .../pinctrl/sstar,ssd20xd-pinctrl.yaml        | 88 +++++++++++++++++++
->  MAINTAINERS                                   |  1 +
->  2 files changed, 89 insertions(+)
->  create mode 100644 Documentation/devicetree/bindings/pinctrl/sstar,ssd20=
-xd-pinctrl.yaml
->=20
-> diff --git a/Documentation/devicetree/bindings/pinctrl/sstar,ssd20xd-pinc=
-trl.yaml b/Documentation/devicetree/bindings/pinctrl/sstar,ssd20xd-pinctrl.=
-yaml
-> new file mode 100644
-> index 0000000000000..a59ba5bebb3f1
-> --- /dev/null
-> +++ b/Documentation/devicetree/bindings/pinctrl/sstar,ssd20xd-pinctrl.yaml
-> @@ -0,0 +1,88 @@
-> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
-> +%YAML 1.2
-> +---
-> +$id: http://devicetree.org/schemas/pinctrl/sstar,ssd20xd-pinctrl.yaml#
-> +$schema: http://devicetree.org/meta-schemas/core.yaml#
-> +
-> +title: SigmaStar SSD20xD pin controller
-> +
-> +maintainers:
-> +  - Angelo Compagnucci <angelo.compagnucci@gmail.com>
-> +
-> +description: |
-> +  The CHIPTOP block of the SigmaStar SSD201 and SSD202D SoCs routes each
 
-SoC names do not match the compatible, which is a big red flag.
-Each integration needs a specific compatible with no wild cards.
-pw-bot: changes-requested
+Reviewed-by: Frank Li <Frank.Li@nxp.com>
 
-Thanks,
-Conor.
-
-> +  peripheral to one of a few sets of pads. Every peripheral has a mode
-> +  field: 0 leaves its pads to the GPIO controller, any other value selec=
-ts
-> +  one set of pads.
+>  drivers/pci/controller/dwc/pci-imx6.c | 21 +++++++++++++++++----
+>  1 file changed, 17 insertions(+), 4 deletions(-)
+>
+> diff --git a/drivers/pci/controller/dwc/pci-imx6.c b/drivers/pci/controller/dwc/pci-imx6.c
+> index 3917e11dc632f..f24f2da12b55a 100644
+> --- a/drivers/pci/controller/dwc/pci-imx6.c
+> +++ b/drivers/pci/controller/dwc/pci-imx6.c
+> @@ -134,6 +134,7 @@ enum imx_pcie_variants {
+>  /* Preserve MSI capability for platforms that require it */
+>  #define IMX_PCIE_FLAG_KEEP_MSI_CAP		BIT(13)
+>  #define IMX_PCIE_FLAG_PM_RUNTIME		BIT(14)
+> +#define IMX_PCIE_FLAG_EN_CLK_EARLY		BIT(15)
+>
+>  #define imx_check_flag(pci, val)	(pci->drvdata->flags & val)
+>
+> @@ -1449,6 +1450,14 @@ static int imx_pcie_host_init(struct dw_pcie_rp *pp)
+>  		pp->bridge->disable_device = imx_pcie_disable_device;
+>  	}
+>
+> +	if (imx_check_flag(imx_pcie, IMX_PCIE_FLAG_EN_CLK_EARLY)) {
+> +		ret = imx_pcie_clk_enable(imx_pcie);
+> +		if (ret) {
+> +			dev_err(dev, "unable to enable pcie clocks: %d\n", ret);
+> +			goto err_pwrctrl_power_off;
+> +		}
+> +	}
 > +
-> +  A function is a peripheral. A group is one mode of that peripheral and
-> +  is named <function>_mode<n>, where n is the value of its mode field.
-> +
-> +properties:
-> +  compatible:
-> +    const: sstar,ssd20xd-pinctrl
-> +
-> +  reg:
-> +    maxItems: 1
-> +
-> +patternProperties:
-> +  '-pins$':
-> +    type: object
-> +    $ref: pinmux-node.yaml#
-> +    additionalProperties: false
-> +
-> +    properties:
-> +      function:
-> +        enum: [ fuart, uart0, uart1, uart2, pwm0, pwm1, pwm2, pwm3, sdio=
-, i2c0,
-> +                i2c1, pm_spicz2, spi0, bt1120, ttl, tx_mipi, eth0, eth1,=
- ej,
-> +                dmic, i2s ]
-> +
-> +      groups:
-> +        maxItems: 1
-> +        items:
-> +          enum: [ fuart_mode1, fuart_mode2, fuart_mode3, fuart_mode4,
-> +                  fuart_mode5, fuart_mode6, fuart_mode7, uart0_mode1,
-> +                  uart0_mode2, uart0_mode3, uart0_mode4, uart1_mode1,
-> +                  uart1_mode2, uart1_mode3, uart1_mode4, uart2_mode1,
-> +                  uart2_mode2, uart2_mode4, pwm0_mode1, pwm0_mode2, pwm0=
-_mode3,
-> +                  pwm0_mode4, pwm0_mode5, pwm1_mode1, pwm1_mode2, pwm1_m=
-ode3,
-> +                  pwm1_mode4, pwm2_mode1, pwm2_mode2, pwm2_mode4, pwm2_m=
-ode5,
-> +                  pwm2_mode6, pwm3_mode1, pwm3_mode2, pwm3_mode3, pwm3_m=
-ode4,
-> +                  pwm3_mode5, sdio_mode1, sdio_mode2, i2c0_mode2, i2c0_m=
-ode3,
-> +                  i2c0_mode4, i2c1_mode1, i2c1_mode3, i2c1_mode4, i2c1_m=
-ode5,
-> +                  pm_spicz2_mode1, pm_spicz2_mode2, spi0_mode1, spi0_mod=
-e2,
-> +                  spi0_mode3, spi0_mode4, spi0_mode5, spi0_mode6, bt1120=
-_mode1,
-> +                  bt1120_mode2, ttl_mode1, ttl_mode2, ttl_mode3, ttl_mod=
-e4,
-> +                  ttl_mode5, ttl_mode6, ttl_mode7, ttl_mode8, ttl_mode9,
-> +                  ttl_mode10, ttl_mode11, ttl_mode12, ttl_mode13, tx_mip=
-i_mode1,
-> +                  tx_mipi_mode2, eth0_mode1, eth1_mode1, eth1_mode2, eth=
-1_mode3,
-> +                  eth1_mode4, eth1_mode5, eth1_mode6, eth1_mode7, eth1_m=
-ode8,
-> +                  eth1_mode9, ej_mode1, ej_mode2, ej_mode3, dmic_mode1,
-> +                  dmic_mode3, dmic_mode4, i2s_mode1, i2s_mode2, i2s_mode=
-3 ]
-> +
-> +    required:
-> +      - function
-> +      - groups
-> +
-> +required:
-> +  - compatible
-> +  - reg
-> +
-> +additionalProperties: false
-> +
-> +examples:
-> +  - |
-> +    pinctrl@203c00 {
-> +        compatible =3D "sstar,ssd20xd-pinctrl";
-> +        reg =3D <0x203c00 0x200>;
-> +
-> +        uart1-pins {
-> +            function =3D "uart1";
-> +            groups =3D "uart1_mode4";
-> +        };
-> +
-> +        sdio-pins {
-> +            function =3D "sdio";
-> +            groups =3D "sdio_mode1";
-> +        };
-> +    };
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index d8493a7a2c692..52b064c9bcc18 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -3331,6 +3331,7 @@ T:	git https://github.com/linux-chenxing/linux.git
->  F:	Documentation/devicetree/bindings/arm/mstar/*
->  F:	Documentation/devicetree/bindings/clock/mstar,msc313-mpll.yaml
->  F:	Documentation/devicetree/bindings/gpio/mstar,msc313-gpio.yaml
-> +F:	Documentation/devicetree/bindings/pinctrl/sstar,ssd20xd-pinctrl.yaml
->  F:	arch/arm/boot/dts/sigmastar/
->  F:	arch/arm/mach-mstar/
->  F:	drivers/clk/mstar/
-> --=20
-> 2.53.0
->=20
-
---0x5TjUuI0hEtqhLX
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLfcwAKCRB4tDGHoIJi
-0vmPAP49BXEvsBaeE0zSu/IpS67Wa4KjG7IiGxY/TSQKqQFdBgEAmD/Uc3AtT3UM
-9oV4KfYx9R0TT2gKWnhg/0KlLfVKQwM=
-=0rnA
------END PGP SIGNATURE-----
-
---0x5TjUuI0hEtqhLX--
+>  	if (imx_pcie->drvdata->select_ref_clk_src)
+>  		imx_pcie->drvdata->select_ref_clk_src(imx_pcie);
+>
+> @@ -1459,10 +1468,12 @@ static int imx_pcie_host_init(struct dw_pcie_rp *pp)
+>
+>  	imx_pcie_configure_type(imx_pcie);
+>
+> -	ret = imx_pcie_clk_enable(imx_pcie);
+> -	if (ret) {
+> -		dev_err(dev, "unable to enable pcie clocks: %d\n", ret);
+> -		goto err_pwrctrl_power_off;
+> +	if (!imx_check_flag(imx_pcie, IMX_PCIE_FLAG_EN_CLK_EARLY)) {
+> +		ret = imx_pcie_clk_enable(imx_pcie);
+> +		if (ret) {
+> +			dev_err(dev, "unable to enable pcie clocks: %d\n", ret);
+> +			goto err_pwrctrl_power_off;
+> +		}
+>  	}
+>
+>  	if (imx_pcie->phy) {
+> @@ -2186,6 +2197,7 @@ static const struct imx_pcie_drvdata drvdata[] = {
+>  		.flags = IMX_PCIE_FLAG_HAS_SERDES |
+>  			 IMX_PCIE_FLAG_HAS_LUT |
+>  			 IMX_PCIE_FLAG_8GT_ECN_ERR051586 |
+> +			 IMX_PCIE_FLAG_EN_CLK_EARLY |
+>  			 IMX_PCIE_FLAG_PM_RUNTIME |
+>  			 IMX_PCIE_FLAG_SUPPORTS_SUSPEND,
+>  		.ltssm_off = IMX95_PE0_GEN_CTRL_3,
+> @@ -2245,6 +2257,7 @@ static const struct imx_pcie_drvdata drvdata[] = {
+>  		.variant = IMX95_EP,
+>  		.flags = IMX_PCIE_FLAG_HAS_SERDES |
+>  			 IMX_PCIE_FLAG_8GT_ECN_ERR051586 |
+> +			 IMX_PCIE_FLAG_EN_CLK_EARLY |
+>  			 IMX_PCIE_FLAG_SUPPORT_64BIT,
+>  		.ltssm_off = IMX95_PE0_GEN_CTRL_3,
+>  		.ltssm_mask = IMX95_PCIE_LTSSM_EN,
+> --
+> 2.34.1
+>
+>
