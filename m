@@ -1,104 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797453178;
-	b=UHGJI3VvUe18LxlyUtjj0PUMOqsUDfelF4Gd6gKgKzyqgYyVaybhBKwBzVzNU9eFDksp
-	 3K+rqrjTpDc6m0+j1/Yo6BwLQeYFqbbO42Cx6iw7AP4Voix8iwfCfcYTgrooeRZt5snAM
-	 TQB6/Tr6AijQcxKWgK8WTLVBb7DoAW/ux8SKjYDDhWJ0bg251SHQqykRxCKmE5KhsB5VU
-	 EvzbPzf36BqepHvIk61P5a+H2V2u/saD5rwpC/5wlNLu/IYGGXhwbAiPVZwCpuFqVRhKR
-	 KRzeQT1s46zlUV1OLGbnnW8LX/Ops0L/tGUAzcX+aerXobPghqePCF+VIDuW/q7OZsg==
+	t=1797453225;
+	b=qC2HwNSW+BE2nmUUOoAyHMO1MEWpiy0/FnQDItiAFQZpKUp8epWITHu/++7VpNvkJ2zV
+	 OZRgHGUOfIqwcas+sHUXH6k5bcUZvYE2TNV6zE4Jnnwp9Ola4R7uS+F8F7GJBsvFRj7kD
+	 4/LxRgLSLRS+IH0GPdbGMU643z7y2ZcjFz4YE7ivthPyB8liV8Dy5fkxj3eDz2sqgDaDO
+	 1uRyXm0BUbgSm79jGtG9jtguMMIgyANV67SslVLXrrlA5KgE+vFdxlG61yrIz/cWa1Cwh
+	 wki5rbo+yaUUyE5/H2JLYGVMJrDAUjj/36Py36onPD2hJJA05iwnjBOw6k//x/IPbvQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453178;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=nPq4GwEjGdtTDexM+7tVo8JLVCi3zA3dXewikSvYwi0=;
-	b=uoFnikZhkyibXc18cNVeDOFQ7N+0qbJfM1CG6+OZH6myK3p05ng5DY48ryjMbtrXsSVa
-	 HrsjdG8EOdzqmjk2HgdhukBZlV48Wlc9EoRqy3FIGBU4ezntWp6tBRdSOrI/SR3gVtJT2
-	 yami49KRqXtuj7p1TyFgkZ0Q+HPvMPyavglRda338252+cFvbrS+Pxv5L7kdtJ80KKo7p
-	 VTS/UIhhOGvwWxFbXgKuS2CDjXRFLn4RLn/Bn9ltQTULkPIZkWtMAlMEEqeAvzcdB9fwX
-	 H+4ZqTeSmwsc7enH0746Z2TbVj+yFQ+S62baRewVbui7eQ0Sjn+K+AntpPYJbmUOmTQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797453225;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=3D02b0HdzviR2B1AfI+qBNhi/uV9agaLxk1O604NX28=;
+	b=PA/JRChSeq94pejD4qFPfGdtrIQ2linA+VjfLU93eMX69f+ucNoieibkYyli2YivHWoU
+	 3uCUdBYuTtbK1WRM+LATiBTKcD9My5AZur6DEK5ZNcJzvq89l+7ZKEewmZec4FJxD4boR
+	 LtbRAty21rI1BVYgU80z0t/ACbX+w7ReTiBOI6KA0wZbmC1kouFc5qLs0pamHsuiNDTT7
+	 VHhLLNYKCs4wPssF8IJS1Jc/QrY2afOJiJxVANFTWbctzB+sv1Oe2xIAqTn3B0Y+/MAwG
+	 hSUF8nIRq9M2vpWT5U1H/g+lszaAPPwEC9z6SEXdVYcrHRNubDIan1EWh+8xJaXBQQw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="DUV/1Ayl";
-	arc=none smtp.remote-ip=209.85.208.41
-Received: from mail-ed1-f41.google.com (mail-ed1-f41.google.com [209.85.208.41])
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.210.69
+Received: from mail-ot1-f69.google.com (mail-ot1-f69.google.com [209.85.210.69])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02F3660A382B
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:32:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02F3660A382B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=DUV/1Ayl
-Received: by mail-ed1-f41.google.com with SMTP id 4fb4d7f45d1cf-6c2a323e1f1so2954335a12.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:32:57 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797453176; x=1798057976; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=nPq4GwEjGdtTDexM+7tVo8JLVCi3zA3dXewikSvYwi0=;
-        b=DUV/1AylrEFY5SfkzS6s+QD7ZyO9yA2g9w0cEUvkJERmNmvRWjZpC6jh50UtGNQejM
-         WW7dOBsjPpQIXvF8FGNY86EbPFQz2AXtQWk8Ko8ETWlDUZAZRNHzc/uiwBP03qfdGuCX
-         KQkKxBBn4/FJD2NToLO1PmNThyIrntqjn+2/Rixs99hlkF71LKCT1fZDtbhjoEiGoSev
-         MvgyCVp7vdAAcMUiCKOQxNAYIzbCFr1MkfvURdcXGyYfaIICegCweHAd0vOtxsrHRFzL
-         gux9+03GePGr1LbpZ7P4HCtpU0rAn8vi6J+3pvjT2PljebkaFUWIOKVBor0eUYnr6bsW
-         iV0A==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 869AF606A6AB
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:33:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 869AF606A6AB
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-ot1-f69.google.com with SMTP id 46e09a7af769-862b2e1885cso2757410a34.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:33:45 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797453176; x=1798057976;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
+        d=1e100.net; s=20260707; t=1797453224; x=1798058024;
+        h=content-type:to:from:subject:message-id:date:mime-version
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=nPq4GwEjGdtTDexM+7tVo8JLVCi3zA3dXewikSvYwi0=;
-        b=u3azGwiQI9ZXX+1kWvkQooPTFYg5moxJJao7Hd3hT9vtFZBdTNUfBwXxqsYNKPh2LA
-         dVMjkrxHaGytuUscXolu68kwhzwuDvaFeUTwodYrIuWOEJcEukpbtejXmEIaLT3qjr+1
-         HP4FS673OMc98dzdlb+JzUjy7XxHROBFod+co2MHHn2g6P5Eozady7eWr2PlPUzwX0Bt
-         8F5aQzcb3NtvCatS3ugCGOAMIKT8odePYAqY3MoxGwOVHhpNAFF/ei+4hWcO0qmXecr/
-         zgqDUhJ47htc257tGVi013qFjzknIquMxsa+BGoDWJNij15Lb7xLcc5a/SoUI2qUqyuB
-         icjg==
-X-Forwarded-Encrypted: i=1; AL+hErG9OAoEETx4OVdW38c9L0lpVeR4c6PWVJL8Pt/s8ZHK+BVEDRj+rmPx6whFN2yNJ574+IYMIFk3MgGpo8I=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHedh6AtqC8gpoqP89v3EgXnwQ43Hz/Y6vKatAryympKktemSfi
-	a+mDDlm+vl0ee4QVfPfB7QNbI7q/rdgrlH1+d1CMF+YZNABYiZAJIC+9
-X-Gm-Gg: AZFdTZfr5+HqA5JIuUo9vUxwMN+mjxbbXKspQDV1rPP8R0keaB2zJYuFxfyJ2996ZmT
-	h+ImOrTlu5dCOmGNsEYp+IMF45ao4HfKmfnWjQQsVe1ee4rn+RTEmCUEs9n7MXnShCwsfnNp5Sw
-	fGM6tL1JQmyzziIQudqS0IpVA7fd7D4O0N3Hdhnsdy9ikHhroSvzq0h8Ah2mJuq2WBYHm6tIHoR
-	aJwz92/ga2og5AmQgIj6azP1y1veowFhP4e/+ODt98la/i5HFGl9iYbg4XUuDh5XrqnrnHQ+3Oh
-	Z0NZtSgHVa/Sqr81xH/BYGvATf+RkPTO8aIq0JSS0nxcui9CowJFtGXFkFEgg65b16bZeC6CPRM
-	lNa6dvmMABqIuL1k9E2fLBbqIRo0K5pckS5AQbvXDVwkxQTO1bvr2pY+BKm0gviU0eVGFXq5WTk
-	vyICDRoX+YChoG5qPhpkMuVnALDjFHTrp3xwQuFLHgsQwAWCID/nQ52tOkPf9RpYlReNh/AFC5q
-	KV8Ph+a3iOhC090DNrvmtbl29WjxY7TZLUyTM+yruWEU4M1dp203beFbLEoYUtleCv+6PaSezLM
-	gz3ThKoFVLoenpLg5117Thxkqp6l1gds9Jx0FOL9hE19JNQP
-X-Received: by 2002:a05:6402:2423:b0:6b4:86e1:cc67 with SMTP id 4fb4d7f45d1cf-6c9619c5687mr2543720a12.27.1797453176148;
-        Wed, 16 Dec 2026 12:32:56 -0800 (PST)
-Received: from localhost ([2a02:8071:50c4:c600:c50d:f66:cf58:3d8d])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805f0f4ddsm2107633a12.24.2026.12.16.12.32.55
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 12:32:55 -0800 (PST)
-From: Wadim Mueller <wafgo01@gmail.com>
-To: Ulf Hansson <ulfh@kernel.org>,
-	linux-pm@vger.kernel.org
-Cc: Linus Walleij <linusw@kernel.org>,
-	=?UTF-8?q?Rafa=C5=82=20Mi=C5=82ecki?= <rafal@milecki.pl>,
-	Florian Fainelli <florian.fainelli@broadcom.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Jie Feng <hjf3108@gmail.com>,
-	William Zhang <william.zhang@broadcom.com>,
-	bcm-kernel-feedback-list@broadcom.com,
-	devicetree@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 0/3] pmdomain: bcm: bcm-pmb: Add BCM47622 WLAN domains
-Date: Wed, 16 Dec 2026 21:32:54 +0100
-Message-ID: <20261216203254.124181-1-wafgo01@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261215223856.177803-1-wafgo01@gmail.com>
-References: <20261215223856.177803-1-wafgo01@gmail.com>
+        bh=3D02b0HdzviR2B1AfI+qBNhi/uV9agaLxk1O604NX28=;
+        b=ZsvDkcV5Z/Q1JSV/HKqFBGaWiUlQzUad+Ofy8g/TX0xfGRdmQsOaZKehmzfnfJbWkI
+         AFQpKYpsmqwcOA5pu4/H0kDCBxE8TCdHKCjTA4XZ4LQ2j738G5JWaJV2gEOySLeCgU3w
+         ASwuQGlkuHVnVXwGokXdR5xcs5WdGoy6uhhTYpymh2799tAj5BYBNaNbKEqRO7+GPlqK
+         lNaj2LMWJsi5rB65UPzidYRCQOy4O8ABy8mHluw6TLVwOehmzWIPdXOWEXsUZwOBU5cE
+         DG5kYZ5Qnu8xiP61lmWpPChq6fX+9utYLVl9cd0D1V9lFMstCbP2UA5j4n2OPsslbk/P
+         LUhA==
+X-Forwarded-Encrypted: i=1; AL+hErEgRZbzGmpnorT03mnUW03JWdIzxy5uTWLzl6xMYkEy+l/bwwfuH/Y7YbDCK/NA9x7joHYmC6GnXjOpmHo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGC6U+iDKPojxCz6BURGOZgqsfokBVMgsAn50fg+B0vAk00LcSs
+	O7JSjEbcXuIbI+SXxYU3fK1YYLy2mk/DOj8vBBe8KIYekHilmVGrl0m4jvpIrTC3D1aIZbp1Sc6
+	36J6B6XW+PzTlL16NwKZf/xnyLMvoQKvlZcnIDVp6NfvUxIhv71mIpcGdXW4=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,17 +58,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6820:a003:b0:717:da:ba31 with SMTP id
+ 006d021491bc7-71ff83942b7mr2318106eaf.78.1797453224463; Wed, 16 Dec 2026
+ 12:33:44 -0800 (PST)
+Date: Wed, 16 Dec 2026 12:33:44 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b22f5a8.4d0c2b3a.33b95a.000a.GAE@google.com>
+Subject: [syzbot] Monthly wireguard report (Dec 2026)
+From: syzbot <syzbot+list0603dae75075aefb6e08@syzkaller.appspotmail.com>
+To: Jason@zx2c4.com, linux-kernel@vger.kernel.org, netdev@vger.kernel.org, 
+	syzkaller-bugs@googlegroups.com, wireguard@lists.zx2c4.com
+Content-Type: text/plain; charset="UTF-8"
 
-Hi Ulf,
+Hello wireguard maintainers/developers,
 
-please drop this series. Linus' bcmbca-pmb driver (in Lee's immutable
-branch for v7.5) already has the PMC3 keyhole and the PMB power
-domains. I did not know about it when I sent this. I will add the
-BCM47622 WLAN domains to that driver instead and send it in the next
-cycle.
+This is a 31-day syzbot report for the wireguard subsystem.
+All related reports/information can be found at:
+https://syzkaller.appspot.com/upstream/s/wireguard
 
-Sorry for the noise.
+During the period, 1 new issues were detected and 1 were fixed.
+In total, 5 issues are still open and 23 have already been fixed.
+There is also 1 low-priority issue.
 
-Wadim
+Some of the still happening issues:
+
+Ref Crashes Repro Title
+<1> 170     Yes   BUG: workqueue lockup in wg_packet_encrypt_worker
+                  https://syzkaller.appspot.com/bug?extid=ce2a09d03fdc079a46e9
+<2> 84      No    KCSAN: data-race in wg_index_hashtable_lookup / wg_packet_decrypt_worker
+                  https://syzkaller.appspot.com/bug?extid=434045ea68296f3f0219
+<3> 8       No    BUG: workqueue lockup in wg_ratelimiter_gc_entries
+                  https://syzkaller.appspot.com/bug?extid=4610f17b25e845477657
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+To disable reminders for individual bugs, reply with the following command:
+#syz set <Ref> no-reminders
+
+To change bug's subsystems, reply with:
+#syz set <Ref> subsystems: new-subsystem
+
+You may send multiple commands in a single email message.
