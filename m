@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407125;
-	b=Xli6sSha9jZl+z+vFXEzYuelL155I7OHgZNXVwLpQwibqxMKN8frt3eoluCX7LyfN/m4
-	 9Tu7656klN4y3j6GidkdpNljdlI7u1ljTkPoI02SkIviIy/Y9IrDkWnmSguzaelOa+5AX
-	 4R3uBVnz01bp3xwbPc6BmxVazpHQsKELxTqdPWW3SivH8335ICrRw83eARQMEt3+E+ZvV
-	 +UGS2D4Jifc97PZhXr+YqusPmKXvOn0+I6apUfmf8bBpj5tNa5xHZ0rCHmU6W0fXvmL3T
-	 40ZSHd4xczPHbC1pHh3VVDq8MCIUCz198yaDq155Itfutu6h/Xe2EQeFCtkVdQd40JA==
+	t=1797407128;
+	b=DEXZn9yb4N2uYOhX5K1USufv+U3IB2fnMvhFg/QQzxjwJNlOLC/Zcx5rEEPiOdzrxnQT
+	 NPX1mQ/8Uj/vMoe93w5IVcwViVftqb4pQNXm8+e9FS3y5B1MFMYAJwbg/6wSc23BNsetI
+	 mSlojYg9U3tZt+xX7Wrvyk73E8JybcTljSzLP5tvFMGAzMwv7RjJVOWNxCxffcQ7t7DGB
+	 gQvcltSQaFDx6EXP1jzr2gYFw0dRghEy2sM7pFUtG5czQHIkX2iZQ4Mp9SWkZzvTEBeSM
+	 bLSsWyeBk8tkwPg7WvuuJRqkSg2BFSImzkDRHcH8sNtxTCXEosNpp98ST8NCcrFWpcA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407125;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407128;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=tzeQOVLxZlb2CmbOPOJGBNOzBU2dc6zJnrSXw0fhTwA=;
-	b=FvPblpV85pqITG9IZP9cj81YokK2afiv5+UEP6r0Nd2QB3ToCJPwt5AplMAt1eU2IsTx
-	 mqSe05wuHkxjqROEz6QIMu+4NsqX8jXjvLHJP/RCSdRFcvrt/Imm2It/76Vq282vNL5K+
-	 2xvlW6sPmU3qi2yaLNoq9G8+WuEKwRhE98iKuorQHludWo76KL7uymVfyiLjsMasslbtt
-	 7bt0PKDdsCtgqculm+yQ15KkO6JSjWT3w8fpJfz/7CGbH2Hj6y6qJjC1oufWqF78UiqWr
-	 o0yLsuQfGyZzxIoMa681uhqGAbkR1DQ86Z7dzps+9HSMFpswDNgkvLRnnVsJM5MPF8w==
+	bh=HgVS4OPUoscCv3xUNnuQezAuIOH3wpDf6LcntaKeKSU=;
+	b=nIuUUTchROZzWlRuANMCWOr37Yysx563sqEQ1BUBC8VLMn+YVeB8Tlp7mmcYtsLbqqfU
+	 VpWs+oLeekYuqLUfIPQ48WOU/WuyXrC7A7qn4/MqENXeARsKXWoJaPo1zQhKa7u6Thfbk
+	 tZ67sC7x+0d+bq0v8CkL92rvhJd+Ij2ZcH1u6CT4X3hjGv98keiKJ4Cy+AzuiXQebq6nt
+	 oqBt6dkYUgbwBMX90/fqeZvfNag7qXpB1qJpLK12FxgCJEFKADBOnDv6F2gBSORDTml3F
+	 D+oFo9pRWsN0etaiYXfz/GHn33lU2/NPhnxPaDdzm7c77Q72U7tbZTRA9N+Axpv6M5g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=A+Ee7WEx;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=USNE1Aw7;
+	arc=none smtp.remote-ip=74.125.82.199
+Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8271606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:45:24 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8271606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 32517606A326
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:45:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 32517606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=A+Ee7WEx
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-386a0f79047so2070011eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:45:24 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=USNE1Aw7
+Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-38a486ff73aso3846280eec.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:45:28 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797407124; x=1798011924; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797407127; x=1798011927; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=tzeQOVLxZlb2CmbOPOJGBNOzBU2dc6zJnrSXw0fhTwA=;
-        b=A+Ee7WExBc5oxf3ALE/d64wUlZe468yWntGJpc9vhQx32R/9QE+QmHgYNRElsdDs9q
-         fkGFk66QcfusH1Nz7pGx/DBCqRfyyrBHscoO7b+4DFJJ2rUrOhIKTpLrWRfZzfV9IWhl
-         WZUbQcxeUH87pzaJoFNz9Uf/F0Ih3tB2EO8V77+gESSq1wJmrd801kRRVCTpcCSx9scg
-         Z6T7eHQ/21rzXJZS2P806mayJBa1JZ6MJCHdr6EvSt/WYHPWbpixJj+MuRNzV9d6wa54
-         zlqcX4ALApnYV0zxvkmIkGnP938Jx1rXLda2IMHxU/LTkx5UMK6QvDcKE8nJIB+58Fgw
-         KnhQ==
+        bh=HgVS4OPUoscCv3xUNnuQezAuIOH3wpDf6LcntaKeKSU=;
+        b=USNE1Aw7BIxhCsiqHKROyogRU8gF4DAS5Uwxet9NStSDlSqqQsmxrSmiHyMCoEOg1c
+         Tn/5BWG8q/ZnGtmYH3/Nk6Auvj/zLfKjdL6XR6PWOc/SnQ9sJPA32XarWhUSJlChLs3r
+         Pco7fvW4llSZgpXGBqm1Rio2P3SiqYXNMEAHpPObK4EIghY0CyYb6WEUceqOMz4dx2Zg
+         KP8dQYTwKnNuecS6KcY3hqPZDtSoX4oKtA24ALxWfIRisqGX+ZIkbbtQHtrvq11LrmfC
+         XK+59bhYWdgEuX3hZFsHUTT7PJnDFMG/hxisqIscSxLykxPnzdUOCchDPWA3x67PyTaE
+         a8lg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797407124; x=1798011924;
+        d=1e100.net; s=20260707; t=1797407127; x=1798011927;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=tzeQOVLxZlb2CmbOPOJGBNOzBU2dc6zJnrSXw0fhTwA=;
-        b=BJfiUq5n+L4AFdt0QfkQsVZKT+PRywq4hD9wnmRu4bKdAPFUgaYv/eYhB1u6MBsVm4
-         XFJI3KMR2KHgfCYgjMf6RCRP0Lsr3OMAt6/lqq1OxaPMVMmKbSneAEeWL0XGoT1L1WAs
-         E3q5n8hIxYgH/mEFPMTmUc/MFrLEMKoO+uP+CvPdTEgZgHwMmvakIagJ4cZNWHy6AFv/
-         Bf3sJqYcgbDYHVNkqG+FZjPfkDVpcD6PUJm14F+2yu7Edz7ZQ5MrGq8EFJojknvrzvcr
-         l30NFTQKd0+bzZ0eDtU9IYqVDb67UM01GKlTMLJZMpHria5+0jG7XeXuuiL+b98ON21z
-         airA==
-X-Forwarded-Encrypted: i=1; AL+hErG39JKyKi0QF6qHRBm1uXZu0CEC6lCp5x2w+O5wzJqg9EW1SUpY/6glULYt3YRAL+nula6I9RXUQw3ar/s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGbTR48E3g2iJsB6YlEp4GEpnOeoRwQigQs7JADWNx2CAFdqSot
-	5DAGX36KC16xZePGXwHWso8lmv7IA5GItGUDh1jo/l0fQVGD1GJh6MGwpQR/oU79zxCxIeU4dcw
-	2hnKThtJndw==
-X-Received: from dycnr14-n1.prod.google.com ([2002:a05:7300:e9ce:10b0:385:8165:80dc])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7301:9c87:b0:387:58bf:9f57
- with SMTP id 5a478bee46e88-38a540d579fmr2894327eec.17.1797407123515; Tue, 15
- Dec 2026 23:45:23 -0800 (PST)
-Date: Tue, 15 Dec 2026 23:44:49 -0800
+        bh=HgVS4OPUoscCv3xUNnuQezAuIOH3wpDf6LcntaKeKSU=;
+        b=26bS+UbVvLHFZfFTtazs2z4eDbyOBO/OyH93CG0Qibqp23VMiHysldYQlfhM6h+EX7
+         1iJhZG603+AxZeeuhPDRh6n6ytlQOWV2luTGsLQ8c4rEC+3qb2rIR5xLM2GdnJt/WUtN
+         YAmWBJAOh1mO+d4SuxSDqcazziXWXPcvAt11adgz8jIAOP+ts7dbzWGEGdtuZ2rca2jN
+         hTfZUnV0WiEnMhLyz03AzSoH/StJ4GDldv99PcbKgJ6R5U+6VUHzOQWiIjsiDR5CLmXh
+         +gl3ahm3LaBj4HQFbjpr9tc+V6jVWnPMK6Ruwemjm+hpdfk7hLzTGMCwe9hcTTbkuSEp
+         Z09w==
+X-Forwarded-Encrypted: i=1; AL+hErGYNcVKCXl56yDZ/gxnFvJvGJUGQ6VhosI8bvtQJWgXpgp4rtNOHkRUCW53jq6Yvtnu+qGVr+Vqb++fBzE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHYU1AsqIgfri7gZ4M3cwgXtxPdqsiJBFVmxCx5stO9g6NnjiAw
+	UBbfeeT4MBnHD9Yy7A2LykBBvIwpDpWiS9RCncrCc1ERwXG5Z7uzch1tjHndClaZ1QPek2iFJcl
+	OALR4qW22wQ==
+X-Received: from dyab2.prod.google.com ([2002:a05:693c:8302:b0:383:2afa:b742])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:238e:b0:387:4b50:f0e7
+ with SMTP id 5a478bee46e88-38a578056f1mr1757336eec.32.1797407126888; Tue, 15
+ Dec 2026 23:45:26 -0800 (PST)
+Date: Tue, 15 Dec 2026 23:44:50 -0800
 In-Reply-To: <20261216074458.971558-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216074458.971558-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216074458.971558-9-irogers@google.com>
-Subject: [PATCH 08/16] perf parse-events: Support cpu= on breakpoints and
- check missing values
+Message-ID: <20261216074458.971558-10-irogers@google.com>
+Subject: [PATCH 09/16] perf parse-events: Support PE_TERM values and fallback
+ term names in PMU config
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
@@ -95,89 +95,123 @@ Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>,
 	Ian Rogers <irogers@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Pass user_cpus through add_event() so parse_events_add_breakpoint()
-honors cpu= (and upcoming topology) qualifiers, free config_terms on
-error paths in parse_events_add_breakpoint() and parse_events_add_pmu(),
-and reject valueless "cpu" terms in config_term_common().
+Add a "name_or_raw '=' PE_TERM" grammar rule so user term assignments
+whose right-hand side matches a lexer keyword (such as "event=node" or
+"event=socket") continue to parse as user terms.
+
+Also update pmu_resolve_param_term() and pmu_config_term() to fall back
+to parse_events__term_type_str(term->type_term) when term->config is
+NULL, preparing for built-in topology keywords that must not shadow
+existing PMU format attributes or parameterized event aliases.
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/parse-events.c | 22 ++++++++++++++++++----
- 1 file changed, 18 insertions(+), 4 deletions(-)
+ tools/perf/util/parse-events.y | 19 +++++++++++++++++++
+ tools/perf/util/pmu.c          | 16 +++++++++++-----
+ 2 files changed, 30 insertions(+), 5 deletions(-)
 
-diff --git a/tools/perf/util/parse-events.c b/tools/perf/util/parse-events.c
-index 5550c15885f5..1066c078c1d3 100644
---- a/tools/perf/util/parse-events.c
-+++ b/tools/perf/util/parse-events.c
-@@ -326,11 +326,11 @@ struct evsel *parse_events__add_event(int idx, struct perf_event_attr *attr,
- static int add_event(struct list_head *list, int *idx,
- 		     struct perf_event_attr *attr, const char *name,
- 		     const char *metric_id, struct list_head *config_terms,
--		     u64 alternate_hw_config)
-+		     struct perf_cpu_map *user_cpus, u64 alternate_hw_config)
- {
- 	return __add_event(list, idx, attr, /*init_attr*/true, name, metric_id,
- 			   /*pmu=*/NULL, config_terms,
--			   /*first_wildcard_match=*/NULL, /*cpu_list=*/NULL,
-+			   /*first_wildcard_match=*/NULL, user_cpus,
- 			   alternate_hw_config) ? 0 : -ENOMEM;
+diff --git a/tools/perf/util/parse-events.y b/tools/perf/util/parse-events.y
+index b531b1f0ceb3..60a934069623 100644
+--- a/tools/perf/util/parse-events.y
++++ b/tools/perf/util/parse-events.y
+@@ -537,6 +537,25 @@ name_or_raw '=' name_or_raw
+ 	$$ = term;
  }
- 
-@@ -687,7 +687,9 @@ int parse_events_add_breakpoint(struct parse_events_state *parse_state,
+ |
++name_or_raw '=' PE_TERM
++{
++	struct parse_events_term *term;
++	char *val = strdup(parse_events__term_type_str($3));
++	int err;
++
++	if (!val) {
++		free($1);
++		YYNOMEM;
++	}
++	err = parse_events_term__str(&term, PARSE_EVENTS__TERM_TYPE_USER, $1, val, &@1, &@3);
++	if (err) {
++		free($1);
++		free(val);
++		PE_ABORT(err);
++	}
++	$$ = term;
++}
++|
+ name_or_raw '=' PE_VALUE
  {
- 	struct perf_event_attr attr;
- 	LIST_HEAD(config_terms);
-+	struct perf_cpu_map *cpus = NULL;
- 	const char *name;
-+	int ret;
+ 	struct parse_events_term *term;
+diff --git a/tools/perf/util/pmu.c b/tools/perf/util/pmu.c
+index adf85d0c26c2..e638693a50f8 100644
+--- a/tools/perf/util/pmu.c
++++ b/tools/perf/util/pmu.c
+@@ -1463,10 +1463,13 @@ static int pmu_resolve_param_term(struct parse_events_term *term,
+ 				  __u64 *value)
+ {
+ 	struct parse_events_term *t;
++	const char *config = term->config ?: parse_events__term_type_str(term->type_term);
  
- 	memset(&attr, 0, sizeof(attr));
- 	attr.bp_addr = addr;
-@@ -717,9 +719,13 @@ int parse_events_add_breakpoint(struct parse_events_state *parse_state,
+ 	list_for_each_entry(t, &head_terms->terms, list) {
++		const char *t_config = t->config ?: parse_events__term_type_str(t->type_term);
++
+ 		if (t->type_val == PARSE_EVENTS__TERM_TYPE_NUM &&
+-		    t->config && !strcmp(t->config, term->config)) {
++		    !strcmp(t_config, config)) {
+ 			t->used = true;
+ 			*value = t->val.num;
+ 			return 0;
+@@ -1474,7 +1477,7 @@ static int pmu_resolve_param_term(struct parse_events_term *term,
  	}
  
- 	name = get_config_name(head_config);
-+	cpus = get_config_cpu(head_config, parse_state->fake_pmu);
+ 	if (verbose > 0)
+-		printf("Required parameter '%s' not specified\n", term->config);
++		printf("Required parameter '%s' not specified\n", config);
  
--	return add_event(list, &parse_state->idx, &attr, name, /*mertic_id=*/NULL,
--			&config_terms, /*alternate_hw_config=*/PERF_COUNT_HW_MAX);
-+	ret = add_event(list, &parse_state->idx, &attr, name, /*metric_id=*/NULL,
-+			&config_terms, cpus, /*alternate_hw_config=*/PERF_COUNT_HW_MAX);
-+	perf_cpu_map__put(cpus);
-+	free_config_terms(&config_terms);
-+	return ret;
+ 	return -1;
  }
+@@ -1513,6 +1516,7 @@ static int pmu_config_term(const struct perf_pmu *pmu,
+ 			   struct parse_events_error *err)
+ {
+ 	struct perf_pmu_format *format;
++	const char *config;
+ 	__u64 *vp;
+ 	__u64 val, max_val;
  
- static int check_type_val(struct parse_events_term *term,
-@@ -963,6 +969,12 @@ do {											\
- 	case PARSE_EVENTS__TERM_TYPE_CPU: {
- 		struct perf_cpu_map *map;
+@@ -1523,6 +1527,8 @@ static int pmu_config_term(const struct perf_pmu *pmu,
+ 	if (term->used)
+ 		return 0;
  
-+		if (term->no_value) {
-+			parse_events_error__handle(parse_state->error, term->err_term,
-+						   strdup("no value assigned for term"),
-+						   /*help=*/NULL);
-+			return -EINVAL;
-+		}
- 		if (term->type_val == PARSE_EVENTS__TERM_TYPE_NUM) {
- 			if (term->val.num >= (u64)cpu__max_present_cpu().cpu) {
- 				parse_events_error__handle(parse_state->error, term->err_val,
-@@ -1660,6 +1672,7 @@ static int parse_events_add_pmu(struct parse_events_state *parse_state,
- 
- 	/* Record which bits of attr->config were changed by the user. */
- 	if (get_config_chgs(pmu, &parsed_terms, &config_terms)) {
-+		free_config_terms(&config_terms);
- 		parse_events_terms__exit(&parsed_terms);
- 		return -ENOMEM;
++	config = term->config ?: parse_events__term_type_str(term->type_term);
++
+ 	/*
+ 	 * Hardcoded terms are generally handled in event parsing, which
+ 	 * traditionally have had to handle not having a PMU. An alias may
+@@ -1597,7 +1603,7 @@ static int pmu_config_term(const struct perf_pmu *pmu,
+ 		return 0;
  	}
-@@ -1679,6 +1692,7 @@ static int parse_events_add_pmu(struct parse_events_state *parse_state,
- 			    &config_terms, first_wildcard_match, term_cpu, alternate_hw_config);
- 	perf_cpu_map__put(term_cpu);
- 	if (!evsel) {
-+		free_config_terms(&config_terms);
- 		parse_events_terms__exit(&parsed_terms);
- 		return -ENOMEM;
- 	}
+ 
+-	format = pmu_find_format(&pmu->format, term->config);
++	format = pmu_find_format(&pmu->format, config);
+ 	if (!format) {
+ 		char *pmu_term = pmu_formats_string(&pmu->format);
+ 		char *unknown_term;
+@@ -1605,7 +1611,7 @@ static int pmu_config_term(const struct perf_pmu *pmu,
+ 
+ 		if (asprintf(&unknown_term,
+ 				"unknown term '%s' for pmu '%s'",
+-				term->config, pmu->name) < 0)
++				config, pmu->name) < 0)
+ 			unknown_term = NULL;
+ 		help_msg = parse_events_formats_error_string(pmu_term);
+ 		if (err) {
+@@ -1660,7 +1666,7 @@ static int pmu_config_term(const struct perf_pmu *pmu,
+ 		if (strcmp(term->val.str, "?")) {
+ 			if (verbose > 0) {
+ 				pr_info("Invalid sysfs entry %s=%s\n",
+-						term->config, term->val.str);
++						config, term->val.str);
+ 			}
+ 			if (err) {
+ 				parse_events_error__handle(err, term->err_val,
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
