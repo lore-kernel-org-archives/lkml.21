@@ -1,103 +1,52 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.52
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.223.78.233
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417661;
-	b=d+5E/Ob04w0Rq1I6flyvosr7J7bkMoyMLy0+Lg71UUQBxtDqbwrroqmA9VQe+8qT6nZw
-	 aLdul+BzfQLsMmLXtSFTxdaF+k2S03yQj5d3Iq2J89lpJFk0EZxFDJpjq8rzb6cV2c9+F
-	 5gohxtNQ0r2+aKheu5ZiYhPJba397M7yF+q2xaxn81PyA5W8Va1RXca1lDP7wpYDszxtQ
-	 1vr2qr5WI7gmLgxT912j/1woHZ9Oa9vEqAe8b7Kf2hAmzOS61yga3R4yYnWXWKYfhlBxa
-	 QdOcO1uroLQ4OkwGEqcaCOnPgPVBiQqTa2TiAr1lRHMYOKNVBdRPvtmYHZmtwORoCvQ==
+	t=1797417662;
+	b=qlsc/0Dqu/Cstk65Sijz5nJPi7poL0pNp6H+nZZbjF7w4k4sK1VupPjUvZ8Q8BiaRTcJ
+	 gd8/LJDzwOctLVxFxe5daye64/hv2H9BmSxueLbB9jv+cIaUuPsmWQctTpJgST5sLdNiS
+	 EA5lwhBkLfyuquwUP3NHHCaixbQJZQuRdCR72G3uSfDIwrD/Nzv89l9oLgWKn2nO2E+xG
+	 9cgstfMjB0YVHWKIZ2YMLaQeCsBgTX4pwixeNUNL1oy+CAYix2e2crtpEtaBQPaVxm98a
+	 ZfjvCrsvZr6qud4YcRDLyYE3JVRQFx5gaz1zTpx8x6isDjTjK4RM9oiKYKq97MWi+qw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417661;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=a+UcHU3DKYHLe0gmdSTkg3JeSjay/qdGPVSUGt4qiFE=;
-	b=zkOdwXl2HYHk6ezx0GmPrUp/tlElRNDQBY9PQml2zQudoubkh7Sfck6rpkOLbfXFkgHL
-	 GCIV0fo191N+EPieURN+gitlILI1662KZg00TOuLRoE7xF8zm3CUqDObfyfCW0ZVPigjj
-	 ElFyPnYY2aDDV82xR1ZSz7I0bDGUv5xzv7xVxHASjmEGN4RYnh/U6YAG8E/OGnk7nz1WE
-	 214isgV9hgdQU+6gHU6Gx5CTNz6Hk3aXyipEPEimOdxWfTmmXfM51BvzKhjgrCJiOU5kK
-	 oNWXKFcqGNq9w0e8zAUAq9fGfmF6zHzl2ndW83BnXOdr+NSOk/6xA+o5NzICjylLuTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417662;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Ie9gqjhyhjXouUUzLouu/ujpBJh42u1SBQ5qAlD3/EI=;
+	b=uaWlLpVqBIQlFGqdO29Ioy8kyoJ5Mw7lxYS+veGlMJetGJqFNbLZp6wZQT5s+SoIiKJK
+	 Hq9Q+B0k+C0QuRvv+OOMsBQnpIWqH6ghyMcMIxGUX1Cl/I8LTbvNjNIZto405Up7yZoHc
+	 Ow6Ev4D3DUZjpjpmUktgxM3TF9/FonNCNwd2PT6wl6V5kAKKbCizqWsoTPGEbHZkp/EFJ
+	 88huAD2IW5o8uCPrD5VVnkFUwVnvfUEdnH9OVUXjAB8x9cPLHCUUTpT/xTACM/QtWE9Pi
+	 s0yKuEL48x/HGf+Dqgxp8eb2L0ph9IKAgb8oJozS75W9JjSYP+zPfS/OgbfKQ4OGM2w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ACRieorR;
-	arc=none smtp.remote-ip=209.85.221.52
-Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=none header.from=wunner.de;
+	spf=pass smtp.mailfrom=wunner.de;
+	arc=none smtp.remote-ip=83.223.78.233
+Received: from mailout2.hostsharing.net (mailout2.hostsharing.net [83.223.78.233])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1726A606A690
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:41:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1726A606A690
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ACRieorR
-Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-492690dd5daso1406678f8f.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:41:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797417659; x=1798022459; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=a+UcHU3DKYHLe0gmdSTkg3JeSjay/qdGPVSUGt4qiFE=;
-        b=ACRieorRsrGTflJfSJTUVye83Ne/zIQeN3ajSERDuGc5BsQPh2ao5JaZYJKS7bo4Ah
-         VtNndOrfPX2WTn2Ke+uYh6Z3K8MDsG5ZXBDI9rvU0ASBFzOKfLKYI0IVWTxAXFsbb6NN
-         m/ClmRUosLMO5zSxQWjgrpdMslnqdmw77LCwLkEDIBOz6uwQe7uJF8Q/ScYOXgK0lmfq
-         ARxZs1mgVVMrR3lSPykMUZO7d8Og0+ZBjFMkLmV2nrEE6OsTdjR1kGPVB+XCZqse+brE
-         UjbEai9tfyLX8bP2A+CSrdNij7Faqt0pnfYuJD8msJ5HF/3Tg26fDlf7I984TZbQjynR
-         NTUA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797417659; x=1798022459;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=a+UcHU3DKYHLe0gmdSTkg3JeSjay/qdGPVSUGt4qiFE=;
-        b=YgFM3ZrOrRL9TtIfSHAA89WLiVJrKJR2Eb2+zK1fJjtV/KgM4j5EcztvzgEEQdXMxM
-         JAsUdz2fNMmJm09ag5EnYWVRb4Y2h02+XnFGRWsvk33ceS1YNN+CAzXjiUfLkeAiwEWd
-         Fpvm8atgk8mZRbDVM0I0lOuq1uco8F4ALzj26m22YSwAiTDIRHGT7cogtKYt2pi2JZsU
-         EfHhqOlo5J+5Hdt/82Z7iQ6THE1Cz9Y+VRIitKDUeakAV+V9kjUPg4L//pULiPgYHarn
-         PTV0YZz1SOCyGSC074QD8H/umjiYn/JEG0eGDfWmwfTUWDN2iENb/Ron8wfabUOv4pnF
-         zEOg==
-X-Forwarded-Encrypted: i=1; AL+hErH0NUpA5cR6ZsXmUsavGguI6dhyiSlKJO14V2RnjNXZ6EyFFGBjxy4hAmqjGRycLPsty026HqBMrq+nZIQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGcdt1VcTLcTshju+ynv8VJlAl/J2h/caXBZ8We89XaFYOt1iaV
-	rMZLLv5FgaoqwHZEcDyFVCrLwHmlOFyE3PrWs6oKIxs8ea8PHL+i8Cvd
-X-Gm-Gg: AZFdTZdGOeNSR9PKKMYdTepgt951/G0avQoVFy/zAnnY98oU/IJXnGPCnyrv84mYBbh
-	lBRBF0kr+zJQPLtWoVc8zNxM8Ri0DK3thlau4YKk0eHTFFCJiqrvKIMtI0alOAibre4XubW09Ao
-	2/w8BLURSxnNfLTTQ91FQwr3FqjPrwSY7jProoYhr7DoBICKpPiD6vCliIXR8oMmh6w6WZhrfIn
-	saHzlIyIihrNsKA16mKXX3apjYzUFDu60bP69sXdAdXQPag0NbnzDlaZQFRy8AdLJL+mEQR5vLn
-	vMoTVuQ6KaR/XvA5JuBG7bGdppYI2o5YkcS/K583OTh81buJqOqD+ZkNUYXmyhJ76xCqPhHiu81
-	oIhHE24n8hxPqS0OkORfyv7XiIHJepsBgWtTcljDj1j52N0Oj0k0CBWYs5HSpNlFwLMz5CbqlQp
-	a/hyFUKrDb5Biu5kYbsQkQ2G2t+s1FzIKoqtLnfr7MIEJhrGXEcMzaX86EgH3QJu88UK9+JXB/Z
-	LEcZW7kNJDUKYUZS+j1iBALZc1ug5kvPGdLVLFNYfYlVpfLnimqilBdKkMCshF2yeypHDzzZVZj
-	RwuT4pP36VuZaWdGzJBzGU71am96QMhsfdLa5em9oQSxeqASwtSzD0aU76EYzNbVXdPgyjLaPsX
-	sUMA=
-X-Received: by 2002:a05:6000:1868:b0:4e9:542b:5f56 with SMTP id ffacd0b85a97d-4ea7eebc360mr3353113f8f.37.1797417659369;
-        Wed, 16 Dec 2026 02:40:59 -0800 (PST)
-Received: from ingenieria31.oficinasStQ.local ([79.112.182.70])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5b89e640sm4784380f8f.16.2026.12.16.02.40.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:40:59 -0800 (PST)
-From: =?UTF-8?q?M=C3=A0xim=20Pedraza=20Padilla?= <maximpedraza@gmail.com>
-To: Jyri Sarha <jyri.sarha@iki.fi>,
-	Tomi Valkeinen <tomi.valkeinen@ideasonboard.com>,
-	Maxime Ripard <mripard@kernel.org>
-Cc: Neil Armstrong <neil.armstrong@linaro.org>,
-	Jessica Zhang <jesszhan0024@gmail.com>,
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [RFC PATCH v4 3/3] drm/panel: simple: Keep the enable GPIO as left by the bootloader
-Date: Wed, 16 Dec 2026 11:40:53 +0100
-Message-Id: <20261216104053.3457080-4-maximpedraza@gmail.com>
-X-Mailer: git-send-email 2.39.5
-In-Reply-To: <20261216104053.3457080-1-maximpedraza@gmail.com>
-References: <20261216104053.3457080-1-maximpedraza@gmail.com>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DCA27606A32D;
+	Wed, 16 Dec 2026 10:41:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DCA27606A32D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=wunner.de
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=wunner.de
+Received: from h08.hostsharing.net (h08.hostsharing.net [83.223.95.28])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange x25519 server-signature ECDSA (secp384r1) server-digest SHA384
+	 client-signature ECDSA (secp384r1) client-digest SHA384)
+	(Client CN "*.hostsharing.net", Issuer "Thawte G5 TLS ECC P-384 SHA384 2022 CA2" (verified OK))
+	by mailout2.hostsharing.net (Postfix) with ESMTPS id CBC9210E4F;
+	Wed, 16 Dec 2026 11:40:59 +0100 (CET)
+Received: by h08.hostsharing.net (Postfix, from userid 100393)
+	id B6E46603E03F; Wed, 16 Dec 2026 11:40:59 +0100 (CET)
+Date: Wed, 16 Dec 2026 11:40:59 +0100
+From: Lukas Wunner <lukas@wunner.de>
+To: Priyank Rathod <rathodpriyank@google.com>
+Cc: Bjorn Helgaas <bhelgaas@google.com>,
+	Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>,
+	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] PCI/EDR: Don't take all-ones DPC Status for a DPC trigger
+Message-ID: <ayJqu5Ig2vGwvASz@wunner.de>
+References: <20261216040920.1059964-2-rathodpriyank@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -107,46 +56,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216040920.1059964-2-rathodpriyank@google.com>
 
-The enable GPIO is requested as output low at probe, which turns the
-panel off and blanks a splash screen the bootloader left on it, even
-when the display state is read out and kept.
+On Wed, Dec 16, 2026 at 04:09:21AM +0000, Priyank Rathod wrote:
+> edr_handle_event() checks DPC Trigger Status of the Port that firmware
+> located, but a config read returning all ones, e.g. because a Port
+> above is contained or the Port is gone, has that bit set as well.  EDR
+> then runs error recovery for a Port it cannot access: dpc_reset_link()
+> cannot release it, and the devices below are marked permanently failed
+> even if the containment above is released later.
 
-Request it with GPIOD_ASIS instead, and set it as output when the panel
-is powered up, since it may still be an input if the bootloader didn't
-touch it.
+PCIe r7.1 sec 7.9.14.4 says that the DPC Trigger Status bit is sticky.
+So after containment above is released later, it seems necessary to
+release the port in question as well.  Which means we'd need to wait
+for the port above to be released before proceeding.  A mere check
+for an "all ones" response would be insufficient.
 
-Assisted-by: Claude:claude-opus-5-5
-Signed-off-by: Màxim Pedraza Padilla <maximpedraza@gmail.com>
-Reviewed-by: Maxime Ripard <mripard@kernel.org>
----
- drivers/gpu/drm/panel/panel-simple.c | 4 ++--
- 1 file changed, 2 insertions(+), 2 deletions(-)
+Are you actually observing this situation in practice and did this
+patch help (how?) or did you simply notice that it *could* happen
+and felt that checking for "all ones" might be useful?
 
-diff --git a/drivers/gpu/drm/panel/panel-simple.c b/drivers/gpu/drm/panel/panel-simple.c
-index 4455de340c34..65dc5add4b38 100644
---- a/drivers/gpu/drm/panel/panel-simple.c
-+++ b/drivers/gpu/drm/panel/panel-simple.c
-@@ -336,7 +336,7 @@ static int panel_simple_resume(struct device *dev)
- 		return err;
- 	}
- 
--	gpiod_set_value_cansleep(p->enable_gpio, 1);
-+	gpiod_direction_output(p->enable_gpio, 1);
- 
- 	if (p->desc->delay.prepare)
- 		msleep(p->desc->delay.prepare);
-@@ -664,7 +664,7 @@ static struct panel_simple *panel_simple_probe(struct device *dev)
- 		return ERR_CAST(panel->supply);
- 
- 	panel->enable_gpio = devm_gpiod_get_optional(dev, "enable",
--						     GPIOD_OUT_LOW);
-+						     GPIOD_ASIS);
- 	if (IS_ERR(panel->enable_gpio))
- 		return dev_err_cast_probe(dev, panel->enable_gpio,
- 					  "failed to request GPIO\n");
--- 
-2.39.5
+Thanks,
 
+Lukas
