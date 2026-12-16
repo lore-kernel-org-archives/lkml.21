@@ -1,117 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.169
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797398848;
-	b=TQVRzyZPWQ+bFNhNqrzrfCN3LwnuEeYhNlJ8T47uLA1bsthdfKYVnKWW0wUhbSJFJPma
-	 N3y9Ow6QudBNNzc/ttB7GO4QjH9+stuv6//4B2wQgPpL5jEUIv43hhcxd5fjy6EGTB5k/
-	 q5JFGLLOMpXkboOHIUVWIuwZrDcYkOPHnLBgCq94gbyWMeII/X+hdS+bfTxv9wokl9Nc7
-	 jD+2TO849yRkPegNeELiRaoFehQxBPeZAnp0LejciW3GUSznL5ARod4np120WLnpHEiyg
-	 Ti5nJRDbGzSBUBt47Ui2L+1QpwxS75fBVwUQvcsfxOL4ljcKkxjveKBxENfHV4J81lg==
+	t=1797398859;
+	b=sTnVdp6KNqeN0FZoCjA+cZckVLt0Epxh5hqMIfWWjcBtiBsAnQYyR7ol4otXlpafxRqs
+	 KD3Yo5GAR7YlrhXqgIfC7f4McY66iTGM3BDAvszMkFa+pR2uyaV8UhRdLXN2+uaG37DmD
+	 t87oHDARNrtiqAq75wAyLHY/ZBLdWDuESJyCeX7c3ubquGRuclYNie9FrEBcFSZxBQ0Ls
+	 tMRvN3K3kOVrnA68KFHNT+aTaq/cxmodQ7zNwic7o17qdV5GyOdVylpw5305gR4X88YA2
+	 bXvKgVALGB8bNCm9B8xrsQAFuBVWeJ5fZ4he9ojB+pQifRBXvhFiVwkNEI+9Groo83Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797398848;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=7VVQKWRvkJKHdneNiuqg6ufKEu7TkyL6SvI7FW+1E58=;
-	b=IUmSbFKAC1Gxu5Q4ASlbTetHVWuuGfHbO5uSHJtQXDGpBNPuCfDi72efWpo2xalLNpZO
-	 MCLy3fhD/SWoIyvDR8rt5IpfU/zhYtnmlEVacCcnWMB7lJFRuouX2kqqrUlwp7zCSLIYW
-	 OQLUa4lcE5DQBb1TcPUj/HLhvFSbW48wfpZL0l3bgaTzmHonw1x24Ig69DTYvuyorYcX8
-	 LlRn+cRAnlIXfUI9Wa5ZCT8BMS+AMnlaVbfpTVfbptNZBY9ppCOhddDkL4kyhAaCPH2nX
-	 E/noswcq/j9gB+hChIjfvPfo6KggUH7hBh41mp+ap13jD8QIBfiHdTMBadT+Lx5NUmQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797398859;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=VLnUbzQPI6x4fv0JuwMXQwNN60EKYbXh9SGWQCwkJP0=;
+	b=L+ZCBkEud8zkTpForWQc6xOhXcBQ/1i1JOPjEDIizRi1/Sz4WWnliA9VZUM03ho4ylH4
+	 uCFLt2+uzIano7QY1VpDckBLqS+xeTGCk0F6mvA0KbLSf5ouAAjuPFnOUf+lMdhID7UZd
+	 MEmMbnp/D7HBBleG+LhN5QRF4Jh8Q4OIAN0kSYsPK4XhCemXGXiNDqbY2lfocdILn3jJd
+	 HLkvdWLKUZ0UohT5teZhQhQHWRhOSF/u7Xi9KjZTcwgzfwSUMIYnjvUcl4+w/veETjP0n
+	 +5d6Btb0JqCdQFWN6JTrFt7mT0hxmngXZSxnRGWJQL/fVv+vOfXGeGbGnAfXS8xGg3g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HYBy8bTE;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QujQ728P;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CpEISYpK;
+	arc=none smtp.remote-ip=209.85.215.169
+Received: from mail-pg1-f169.google.com (mail-pg1-f169.google.com [209.85.215.169])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA583606A336
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:27:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EA583606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57037606A33A
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:27:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 57037606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=HYBy8bTE;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=QujQ728P
-Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1bDOa2147776
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:27:27 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=7VVQKWRvkJK
-	HdneNiuqg6ufKEu7TkyL6SvI7FW+1E58=; b=HYBy8bTEPgtPlIs577/J0e8FqPN
-	Qh0sB6KqzVQklh8jkRGLSOoXckVtKU4AcoZcSfqEdePyKmx2a3hdSMtpdgZ20kM0
-	iIiRNRFmXGTpv25MeJxqEQ4Wt9F4qVPncMFM7/kTu/OBw+VYI10RyJ0bFSSAstlV
-	CiuT/LgO1MTbtl/Bs83aPg/Ohelc5GQCM7eqt62+nrdmBYKD4xRafoxbseseqWKU
-	oJ/inUDZXJdvohTBx7sMedfnvo04XFHYTZcWSJy7mPVowZrZCcdIc889Vrx+Y7S2
-	IaY3v0kvawQfB6VG6QHSYqrfnhKSF5P/m5wXc3k7VLxqVo+6v3AWOWBFZMQ==
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkfx7s1yt-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:27:26 +0000 (GMT)
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cdb91e288d7so1286223a12.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:27:26 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CpEISYpK
+Received: by mail-pg1-f169.google.com with SMTP id 41be03b00d2f7-cded3aee68bso789136a12.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:27:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797398846; x=1798003646; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797398859; x=1798003659; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=7VVQKWRvkJKHdneNiuqg6ufKEu7TkyL6SvI7FW+1E58=;
-        b=QujQ728Pl97tkaV/jJcsUQq6h15Lx+BWLsZZatDxfupaHUG/hua6wOAwn+CeQ0AlGV
-         4mLMFt+yo3MR1ErXHrooo4ud+ghCXghARvzcByrnRi+m95Ck2rxqgoyhdC0Jze14/Aef
-         b3zK1S7o5ICtw9RChLT/ByVHh6qgi6LABc8SIUCUKSUaArlwikcUEkSRca8Hpe96vaR/
-         xJuXJp8JZWjH2AeBUSv03jnfZ7xxJxshoPiKFXcKeaUsS1OIdxQNRntP0jg2tPhFYUSL
-         aNeFALdRMCYKy95oWLFP2JjAsn0rB/G/tttPtge372w5lovfYD0C1XSmFoLYx7AK9QMg
-         W24Q==
+        bh=VLnUbzQPI6x4fv0JuwMXQwNN60EKYbXh9SGWQCwkJP0=;
+        b=CpEISYpKocS/nC3pxVSjKu7s2wcy21Nbd4n+KwZpboKNl4yaPUWgwWd58+zFMHlzTK
+         rN5QwrER7lidLV7c/UTM9mAHDqFX5Vgow8s9XRgzvjVCJn7w2qbALDIz529XQf5G9UhR
+         hvfvEAnctUMLQ8BKQqtkcmleZTcZFYNnYqKhnBLGiFhxOvm7EGBxflDEQV65tQ34U8VR
+         u6dKtvMtTnXJ8VPCCQEquXSTHs8SemeYqXunDTkJoC8t9vcN97VYqzBUkM/GFZnAekyR
+         FdiywoxISDXivrMBobbl0fXbN3Cgls5W7FF3ikWzibiNXgXQIQ0yFCZpo70t0zPZoIAu
+         X8dg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797398846; x=1798003646;
+        d=1e100.net; s=20260707; t=1797398859; x=1798003659;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=7VVQKWRvkJKHdneNiuqg6ufKEu7TkyL6SvI7FW+1E58=;
-        b=N+X0y1Aw52ZiJwad4q+/CyGw5uZYg5lW6GVwyzFHcib8ltrONSozfBBwdITkx/1oCw
-         ZxAPtWBcc03mZf05bhRel2Kq9eWYumWJDwMrd3QcPw8tf3TxKgaWFoasYBR/YGJPNgFv
-         5D2oqikfFW/dVwALmZoHyJHz7EuRkYc+wyHT5XlPPvsdcVzlJRpMCFvHWSkDO14OULcI
-         cxUYGblVLWlZfF/Xr9FUHClL4iwKbjuRrxC0Jz5hF3xco0TxWQhRdun1gP5r5sYMir9H
-         nmaTwTkOiElTacrrsOQl5KdqIzoisyCq1+1NgDRqKx3HA9V9eH3930shNogosWT9TTQh
-         ARDA==
-X-Forwarded-Encrypted: i=1; AL+hErHFPV+4VSAVgKgrO5T7htSoQymua/Lcjcflp6jIIBZObgOobpaaWG8ywziAm8b5fuG0fe1nHd4y9yb4ssE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9sqloJiqYcWL/tS9E4EbjzARIE8vz4GE8+1Yu/sGS4Iv7RR9j
-	BHLBfzxffTTf8JYgP1fDRYCt2nVdcRVGvpHJN9V5zlE5Md7Rz3i/r/KNmqmnWXTKk/fX9wFji4C
-	gLcelq2ca+kY5w88/2JDU0l7ZZzgG2G2m53PqqwWb8y2LSf6v12wFDYodczg0r3iCkg/3NqtnNW
-	g=
-X-Gm-Gg: AZFdTZfp6L7OTlijGnCxmPjZxD6AjWzzM6wY4PSdLlY99XUiUqxY38fr6ecNL6O17pl
-	2Lo+oBjAy3ALbcnqiTfFYzjgj6zGa1RjiK+aC45Nr9nrqYef3UqzEchgc5+crnnQ2F+y5NP+Zw9
-	WUy2RiSAEU2QCEkkdmrETZ389Elyf4dTo9djCNEut8pRdZ5JmLY8v/BEAcaPkXjlJpnLqFnvnJk
-	6wMJb9RGXODZn/V2NHS6vtptXLn/blk7P+q1uhZK8+/SP0BKhOZs00KZBtoAqMK7QaGSt83LvnM
-	b7OfSoZzTEqpVkliYqX13BpL/kd9vbznHhdAaIEVMRWowKeHyPw1U4p9pJ3pZw42smyStQiH8rF
-	IDVWxFfCZ8k13r7P9mAZY40PcPExew3m28YKsUkXL5+SezTkJRd3iX7iIvb2qcu2bUb4EsEfT4n
-	89XSpJ9LvOR8v6FUCfcssM6KpEM+tyCIWJp4N1jWm25o18Ulo=
-X-Received: by 2002:a05:6a20:7487:b0:426:33a3:b63c with SMTP id adf61e73a8af0-4285eae2963mr1340131637.17.1797398845746;
-        Tue, 15 Dec 2026 21:27:25 -0800 (PST)
-X-Received: by 2002:a05:6a20:7487:b0:426:33a3:b63c with SMTP id adf61e73a8af0-4285eae2963mr1340112637.17.1797398845199;
-        Tue, 15 Dec 2026 21:27:25 -0800 (PST)
-Received: from hangtian-z2-2004.ap.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae658d6sm1212708a12.9.2026.12.15.21.27.23
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 21:27:24 -0800 (PST)
-From: Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>
-To: johannes@sipsolutions.net, jjohnson@kernel.org
-Cc: linux-wireless@vger.kernel.org, ath11k@lists.infradead.org,
-        linux-kernel@vger.kernel.org
-Subject: [PATCH 1/7] wifi: cfg80211: gate DFS multi-channel combinations by opt-in
-Date: Wed, 16 Dec 2026 13:27:12 +0800
-Message-Id: <20261216052718.796129-2-hangtian.zhu@oss.qualcomm.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261216052718.796129-1-hangtian.zhu@oss.qualcomm.com>
-References: <20261216052718.796129-1-hangtian.zhu@oss.qualcomm.com>
+        bh=VLnUbzQPI6x4fv0JuwMXQwNN60EKYbXh9SGWQCwkJP0=;
+        b=HEXK6MzoVhVvMNBtdUGfMszkK1kOMwqV3N328RI3R69RI30kQblHnQoQaE1GduVOgk
+         lJ2Gb0QnXo+cWG8ZtNSbcFWxk7S343HTlNALd9syzsUK1Zz0t8eqbCke/C8DSb7Z4ab3
+         FumLD4dkpskdlwTKa25D1m3JVyqg/r4JabKbIMhKVTi9AxUZwnyL34sHJS4DaMzxQaAv
+         +UVvKfiEhETUjBDanOxABydS9haxr3awfm3GIVXhh3iN1fh3NtUkbKu5+ykvtr6Wb+oN
+         KDHAK9scwNaP0iXuShF5jvCGzimcmiLFjr3gwjZVYVS0rCGSCOwQw9lslz9IWQKPofG7
+         M5BA==
+X-Forwarded-Encrypted: i=1; AL+hErEiDVN0KHXwfl0XvdC1PHqnfNfVAHpIevJSaAPkeGtN70XrCQfynvB3xdZ74Dqa8Vr8UT6f5Ixc+MXtrRw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGLpJMGatwIZwEQjL/PixhGi+QzVHjYTiDw3Rv8tSlq9/O4RzIC
+	lAcz2JMCIwuJoqqpyyUz5Qs4f9xXzRHq4BUKTTZ4FWTuEKepyfmkPA6w
+X-Gm-Gg: AZFdTZdDnUnXU+99SkfHe3UBB9XdOE681eX4YcglxG4CZkFhtafutCievEvkf8grRHd
+	SkNIE/2VeGyJE7xbh5ZIrGuEnj/NUTpE+luiRUmNB45eJlN/4RxuqFd4p8krttv9hwU8Lf913NM
+	4I66nU5ImLKw2bJ2EYpEV8bbrRtZcJ9xNwgXsD1LwjrK8+oaS1ayaOvS1SLtgiLtelDprLY13Bj
+	5QjyAqmXn0lhmf8dhn2iy3bWakBPV2rp0NDYBCAQGfp+8IjBKynVDPwCRmIlQ3HpXif4xVpdLvi
+	+ZoaI+R+gU1YgJkTsuVm/WqeIjNh91O0QUvaJ/YRjBrdCr3KCKLtV3bT992vBfeZao5BUz43DRD
+	6Itj+2BtPK6cUyuHlDvd6DnFUJRbWHS9TixcId5rdYmH4JGHmyrM1m3C3TWOlY8KI/iTJvP1Y8g
+	sGKsz21FaQWRrl38bPLN7g4FvGyIN/AGlGJzEZms3V6ga8AhMHnvNid3zXs2NSH/IjVD45umOuB
+	HGNeKwFIj3IXXR6u/dIiy+G4lINSnySiU2LWxfOIATAt6nlQvUoG4iNQDQVzBPmyuGaQHvcjS8c
+	fhWZiMZ71fOcB8zvXEGWSwU4XzSqcHFbxg+TXiLYYNf2JgddgzgjGgTSNIiVfkg4M8nMaJ7ilX+
+	IDvn6raoGkZV/dXGT
+X-Received: by 2002:a05:6a21:2c03:b0:41d:4d16:5760 with SMTP id adf61e73a8af0-4286538f9a4mr837896637.42.1797398858611;
+        Tue, 15 Dec 2026 21:27:38 -0800 (PST)
+Received: from localhost.localdomain ([2402:1980:c2e1:5b12:1c5c:aa80:12b8:7870])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf8fdd5sm1159236a12.26.2026.12.15.21.27.35
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 15 Dec 2026 21:27:38 -0800 (PST)
+From: Dracen W <dracen1111@gmail.com>
+To: Boris Brezillon <boris.brezillon@collabora.com>,
+	Steven Price <steven.price@arm.com>,
+	=?UTF-8?q?Adri=C3=A1n=20Larumbe?= <adrian.larumbe@collabora.com>,
+	Rob Herring <robh@kernel.org>
+Cc: dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Dracen W <dracen1111@gmail.com>
+Subject: [RFC PATCH 1/2] drm/panfrost: factor out BO lookup and job creation helpers
+Date: Wed, 16 Dec 2026 13:27:01 +0800
+Message-ID: <20261216052702.79263-2-dracen1111@gmail.com>
+X-Mailer: git-send-email 2.54.0
+In-Reply-To: <20261216052702.79263-1-dracen1111@gmail.com>
+References: <20261216052702.79263-1-dracen1111@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,94 +103,211 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyMSBTYWx0ZWRfX4xGxjp4Ao4Jp
- 64ZVnWz0PV6CXyTvaThuPPvqvFFSIL1HfYJPJ/caGiyGQcgmCSGOQJ+fTGjV+uluN60JwABplDo
- u8SWfnFo5zm9KfpX5lj39rwix+V2ZqbFda66CkJIRn4JwaXEim9NBB0VEIMGB0j60PJDEFQ6UEy
- M8sg8CnjhcJo/Q9H6q29yA3YmaaS8Rt/ZBSTpNlQsENIhw+kZcFnTwFRYwMfXH3OVDRLydUblNg
- ReOQcDxjYEiCgIE9A/bKEK7tZKyEldXx2/CcnPuhVrjg0JYwZn/a2nWiCgK3o47bLi2PDaLS+KN
- ppgvDQSuQqiJzmEOt25SbE9CqSxWuyPYwNOI2oWCVFgeVwfjalcWWMz0jwGblsLxgYhE8j7lNA8
- /H5wSR8XDcR1BIh3uumXHw+hwTfzW2fmRQZPjR25X0OlWkJaLXmeJsEPbEDrqYdmaClcWE0Ecma
- 8HdAjXA+nCG7woqqNGA==
-X-Authority-Analysis: v=2.4 cv=K6m3jCWI c=1 sm=1 tr=0 ts=6b22213e cx=c_pps
- a=rz3CxIlbcmazkYymdCej/Q==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
- a=8o6kGE-dFhJBEltvZYcA:9 a=bFCP_H2QrGi7Okbo017w:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyMSBTYWx0ZWRfX38rd7N4xHVr2
- EeQJf0Kv2AeOB7cYGeZcGwTch3BEM2RL6Y4k9+f+jRmu9rturSQaWerSqnSM4ENug9FqUSNoweK
- 1cuu68uqxr6KxKwjEj6evO40uF7CYB4=
-X-Proofpoint-ORIG-GUID: YvhhuCMA-YxLGYEIRvkEnMv4fZ767xGn
-X-Proofpoint-GUID: YvhhuCMA-YxLGYEIRvkEnMv4fZ767xGn
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- malwarescore=0 phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0
- clxscore=1015 priorityscore=1501 suspectscore=0 impostorscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160021
 
-wiphy_verify_iface_combinations() unconditionally rejects combinations
-that advertise radar_detect_widths with num_different_channels > 1,
-even when a driver intentionally supports multi-channel operation
-involving DFS (for example, DFS + non-DFS AP). This blocks
-registration of such valid combinations.
+Decouple panfrost_lookup_bos() from struct drm_panfrost_submit by
+passing the userspace BO handle array pointer and count explicitly,
+dropping the unused drm_device parameter and switching to
+u64_to_user_ptr().
 
-Add radar_detect_chan_limit_override to struct
-ieee80211_iface_combination. Require it as an explicit opt-in before
-allowing combinations with radar_detect_widths and
-num_different_channels > 1 through registration validation, keeping
-strict-by-default behavior for drivers that do not opt in.
+Also extract JM context lookup, panfrost_job allocation, and
+drm_sched_job_init() from panfrost_ioctl_submit() into a reusable
+panfrost_job_create() helper so a new timeline-capable SUBMIT2 ioctl
+can share the exact same job setup path without duplicating code.
 
-Signed-off-by: Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>
+No functional change to DRM_IOCTL_PANFROST_SUBMIT.
+
+Prepared with AI assistance and reviewed against Linux 7.4 panfrost
+internals.
+
+Signed-off-by: Dracen W <dracen1111@gmail.com>
 ---
- include/net/cfg80211.h |  8 ++++++++
- net/wireless/core.c    | 10 ++++++----
- 2 files changed, 14 insertions(+), 4 deletions(-)
+ drivers/gpu/drm/panfrost/panfrost_drv.c | 112 +++++++++++++++---------
+ 1 file changed, 69 insertions(+), 43 deletions(-)
 
-diff --git a/include/net/cfg80211.h b/include/net/cfg80211.h
-index 46ba0fb27b14..1a699df71381 100644
---- a/include/net/cfg80211.h
-+++ b/include/net/cfg80211.h
-@@ -5940,6 +5940,14 @@ struct ieee80211_iface_combination {
- 	 */
- 	u8 radar_detect_regions;
+diff --git a/drivers/gpu/drm/panfrost/panfrost_drv.c b/drivers/gpu/drm/panfrost/panfrost_drv.c
+index 91acfa1..8ea0e6a 100644
+--- a/drivers/gpu/drm/panfrost/panfrost_drv.c
++++ b/drivers/gpu/drm/panfrost/panfrost_drv.c
+@@ -12,6 +12,7 @@
+ #include <linux/pagemap.h>
+ #include <linux/platform_device.h>
+ #include <linux/pm_runtime.h>
++#include <linux/uaccess.h>
+ #include <drm/panfrost_drm.h>
+ #include <drm/drm_debugfs.h>
+ #include <drm/drm_drv.h>
+@@ -178,9 +179,9 @@ out:
+ /**
+  * panfrost_lookup_bos() - Sets up job->bo[] with the GEM objects
+  * referenced by the job.
+- * @dev: DRM device
+  * @file_priv: DRM file for this fd
+- * @args: IOCTL args
++ * @bo_handles: Userspace pointer to array of GEM BO handles
++ * @bo_handle_count: Number of BO handles in @bo_handles
+  * @job: job being set up
+  *
+  * Resolve handles from userspace to BOs and attach them to job.
+@@ -189,23 +190,22 @@ out:
+  * failure, because that will happen at panfrost_job_cleanup() time.
+  */
+ static int
+-panfrost_lookup_bos(struct drm_device *dev,
+-		  struct drm_file *file_priv,
+-		  struct drm_panfrost_submit *args,
+-		  struct panfrost_job *job)
++panfrost_lookup_bos(struct drm_file *file_priv,
++		    u64 bo_handles, u32 bo_handle_count,
++		    struct panfrost_job *job)
+ {
+ 	struct panfrost_file_priv *priv = file_priv->driver_priv;
+ 	struct panfrost_gem_object *bo;
+ 	unsigned int i;
+ 	int ret;
  
-+	/**
-+	 * @radar_detect_chan_limit_override:
-+	 * skip the default validation that DFS-capable combinations are
-+	 * limited to one channel. This does not imply concurrent radar
-+	 * detection on multiple channels.
-+	 */
-+	bool radar_detect_chan_limit_override;
+-	job->bo_count = args->bo_handle_count;
++	job->bo_count = bo_handle_count;
+ 
+ 	if (!job->bo_count)
+ 		return 0;
+ 
+ 	ret = drm_gem_objects_lookup(file_priv,
+-				     (void __user *)(uintptr_t)args->bo_handles,
++				     u64_to_user_ptr(bo_handles),
+ 				     job->bo_count, &job->bos);
+ 	if (ret)
+ 		return ret;
+@@ -287,16 +287,67 @@ fail:
+ 	return ret;
+ }
+ 
+-static int panfrost_ioctl_submit(struct drm_device *dev, void *data,
+-		struct drm_file *file)
++/**
++ * panfrost_job_create() - Allocate and initialize a panfrost job.
++ * @dev: DRM device
++ * @file: DRM file for this fd
++ * @jc: GPU virtual address of the job chain head
++ * @requirements: Validated PANFROST_JD_REQ_* flags
++ * @jm_ctx_handle: JM context handle (0 for the default context)
++ *
++ * Return: Initialized job on success, or an ERR_PTR() on failure.
++ */
++static struct panfrost_job *
++panfrost_job_create(struct drm_device *dev, struct drm_file *file,
++		    u64 jc, u32 requirements, u32 jm_ctx_handle)
+ {
+ 	struct panfrost_device *pfdev = to_panfrost_device(dev);
+ 	struct panfrost_file_priv *file_priv = file->driver_priv;
++	struct panfrost_jm_ctx *jm_ctx;
++	struct panfrost_job *job;
++	int ret, slot;
 +
- 	/**
- 	 * @beacon_int_min_gcd:
- 	 * This interface combination supports different beacon intervals.
-diff --git a/net/wireless/core.c b/net/wireless/core.c
-index f4153c249599..21213c3d2c6e 100644
---- a/net/wireless/core.c
-+++ b/net/wireless/core.c
-@@ -779,13 +779,15 @@ int wiphy_verify_iface_combinations(struct wiphy *wiphy,
- 		if (WARN_ON(!c->num_different_channels))
- 			return -EINVAL;
++	jm_ctx = panfrost_jm_ctx_from_handle(file, jm_ctx_handle);
++	if (!jm_ctx)
++		return ERR_PTR(-EINVAL);
++
++	job = kzalloc_obj(*job);
++	if (!job) {
++		panfrost_jm_ctx_put(jm_ctx);
++		return ERR_PTR(-ENOMEM);
++	}
++
++	kref_init(&job->refcount);
++
++	job->pfdev = pfdev;
++	job->jc = jc;
++	job->requirements = requirements;
++	job->flush_id = panfrost_gpu_get_latest_flush_id(pfdev);
++	job->mmu = file_priv->mmu;
++	/* Ownership of the JM context reference transfers to job->ctx. */
++	job->ctx = jm_ctx;
++	job->engine_usage = &file_priv->engine_usage;
++
++	slot = panfrost_job_get_slot(job);
++
++	ret = drm_sched_job_init(&job->base,
++				 &jm_ctx->slot_entity[slot],
++				 1, NULL, file->client_id);
++	if (ret) {
++		panfrost_job_put(job);
++		return ERR_PTR(ret);
++	}
++
++	return job;
++}
++
++static int panfrost_ioctl_submit(struct drm_device *dev, void *data,
++				 struct drm_file *file)
++{
+ 	struct drm_panfrost_submit *args = data;
+ 	struct drm_syncobj *sync_out = NULL;
+-	struct panfrost_jm_ctx *jm_ctx;
+ 	struct panfrost_job *job;
+-	int ret = 0, slot;
++	int ret = 0;
  
--		/* DFS only works on one channel. Avoid this check
--		 * for multi-radio global combination, since it hold
--		 * the capabilities of all radio combinations.
-+		/*
-+		 * DFS only works on one channel unless explicitly supported.
-+		 * Avoid this check for multi-radio global combination, since it
-+		 * holds the capabilities of all radio combinations.
- 		 */
- 		if (!combined_radio &&
- 		    WARN_ON(c->radar_detect_widths &&
--			    c->num_different_channels > 1))
-+			    c->num_different_channels > 1 &&
-+			    !c->radar_detect_chan_limit_override))
- 			return -EINVAL;
+ 	if (args->pad)
+ 		return -EINVAL;
+@@ -313,41 +364,19 @@ static int panfrost_ioctl_submit(struct drm_device *dev, void *data,
+ 			return -ENODEV;
+ 	}
  
- 		if (WARN_ON(!c->n_limits))
+-	jm_ctx = panfrost_jm_ctx_from_handle(file, args->jm_ctx_handle);
+-	if (!jm_ctx) {
+-		ret = -EINVAL;
++	job = panfrost_job_create(dev, file, args->jc, args->requirements,
++				  args->jm_ctx_handle);
++	if (IS_ERR(job)) {
++		ret = PTR_ERR(job);
+ 		goto out_put_syncout;
+ 	}
+ 
+-	job = kzalloc_obj(*job);
+-	if (!job) {
+-		ret = -ENOMEM;
+-		goto out_put_jm_ctx;
+-	}
+-
+-	kref_init(&job->refcount);
+-
+-	job->pfdev = pfdev;
+-	job->jc = args->jc;
+-	job->requirements = args->requirements;
+-	job->flush_id = panfrost_gpu_get_latest_flush_id(pfdev);
+-	job->mmu = file_priv->mmu;
+-	job->ctx = panfrost_jm_ctx_get(jm_ctx);
+-	job->engine_usage = &file_priv->engine_usage;
+-
+-	slot = panfrost_job_get_slot(job);
+-
+-	ret = drm_sched_job_init(&job->base,
+-				 &jm_ctx->slot_entity[slot],
+-				 1, NULL, file->client_id);
+-	if (ret)
+-		goto out_put_job;
+-
+ 	ret = panfrost_copy_in_sync(dev, file, args, job);
+ 	if (ret)
+ 		goto out_cleanup_job;
+ 
+-	ret = panfrost_lookup_bos(dev, file, args, job);
++	ret = panfrost_lookup_bos(file, args->bo_handles,
++				  args->bo_handle_count, job);
+ 	if (ret)
+ 		goto out_cleanup_job;
+ 
+@@ -362,10 +391,7 @@ static int panfrost_ioctl_submit(struct drm_device *dev, void *data,
+ out_cleanup_job:
+ 	if (ret)
+ 		drm_sched_job_cleanup(&job->base);
+-out_put_job:
+ 	panfrost_job_put(job);
+-out_put_jm_ctx:
+-	panfrost_jm_ctx_put(jm_ctx);
+ out_put_syncout:
+ 	if (sync_out)
+ 		drm_syncobj_put(sync_out);
 -- 
-2.25.1
+2.54.0 (Apple Git-157)
 
