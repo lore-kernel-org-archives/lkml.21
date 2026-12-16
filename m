@@ -1,146 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.129.124
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.35.192.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415538;
-	b=gWtUT4B4DSapRfjAPbEzYJRU/DivRRzoMa5yAQi2mBxfxZeSspxKf21xxjeYxSQOR44H
-	 rejd4JAlN+56Az5Xyqc5/+e0NylvR8hjGBKYf0nU5RldqB3PUWRgcxB8nxMp44lzdbnk2
-	 xUD4tCdgTU/q9ZcIj8tTeIu0H+IzZbDxuGl9tlUhDdSuFLVJZoJIvKYzDg/hcXWRdYB1F
-	 GUs/dhR5ZE90zhtQy2BpIgZhzBAlXxujTl7leMTfuc0jlEqGVjBAxE2mq1048ySW+0IPQ
-	 szHD/vWdsFpi40Y0AOqCwU/dcINnx3Y2Q5a+tQO0ZF9Gbis6q2ySHm4jnj/8d0bOtNQ==
+	t=1797415539;
+	b=M5qAdTgApnXWXDXgPONbDgsdjDgNyE/fM6O4Ng1/N/xzPXWrcFDXrXmXvt6tSrGsANK8
+	 BOxIKutsQtqCiN6vMtuPu7g4x0dAL3CviBUWY+EJ4NVPfiDBAmn/pNpeQVGwLEDI67WFL
+	 pwyuCF+tGWuPfvXEaipFVoA43TO0omKZGrlSXClirC/+HJOi+EsaSLIVF+3mt8x4x7ORJ
+	 ziJ8BLvcF6q+j7ICgNZsdwb1f9pKmPBVg2v+g7/CK9CuWW2+vMOHnxxtFrr+xKow6kEq0
+	 vY+qu5JGKtQNJla7Op2th0fe1r9+qR/ireRlzyl4foJluydLEVsFVBEszAYKmPV24hw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415538;
-	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
-	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 X-Received:Received:Date:From:To:Cc:Subject:Message-ID:References:
-	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=TfXOU3f55SBRCkxSD8gKhiL0UR6MRR01psZqcab51vo=;
-	b=Pjw0Q4ZWOcX4yO+W/sMhGQuJ2K23g91UeSPgT4sEqfCV5/XTl1Qqg4TAjPrA0pkiwIn8
-	 t2SySDKmOPFhLnR1oxO8FkCDZMMfLccjUcU5nuGuZM03rMNIXq864+UWMITb4ks9Ee4vj
-	 aCkrsEdRFvdUokIg1r0lPbzpsHWNiWU4a5KQxjfCyr1T47IAqkIH/R/EoIsIijAGGyYWG
-	 O+JQUNgBbfsMTI6+DeCt3J+2ltRf3n8znL9Y9RoahosECTaLsHjnrEnHufThQgG8XtaRS
-	 PVJdBFvHszTSi+GMPPfxNW5dk3k0v2IBDupBeTb92iDPy2YwfewNrrBykftoyFqfRbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415539;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=ypa+r2s4A9SAqXr/vpkmJz3SivRrLwANRgHPApPsHaw=;
+	b=1hpbu8cUGy8H0FPka50zLXYYFRpano5xs0kHVRJqyTXtosLy5bNePrfJ4l06y7qi2VYn
+	 Hzy7n7IrZEpROT5gdy9TPFc+YkI+FLj2hTwYLeOH8A2HNq2eAh5AbUaWfL6ajaNWgsTLo
+	 nGJdvPpnZpJpKZhFBwjaFygcPtBprmBro9YEd4oiC4qyVhwyP9C9As9oebW/jakiyKK11
+	 kD1GidpB/aoXDQXk8hXtHFDdeC/3KNUKXnVO8wFTSDiwdpl936LzPZzrdxftTd9jPhUi0
+	 IA7DW+SLSl49t7uOuPzkcQ9Ehu8vw4I7PsyywQDhbgZJc6fa6Yl5wkE1Dicbl0/5/cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=redhat.com;
-	spf=pass smtp.mailfrom=redhat.com;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=N7tCuYhj;
-	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JYUeSjVZ;
-	arc=none smtp.remote-ip=170.10.129.124
-Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.129.124])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=fCQ+qaNl;
+	arc=none smtp.remote-ip=52.35.192.45
+Received: from pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.35.192.45])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8BF71606C090
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:05:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8BF71606C090
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 056D0606B404;
+	Wed, 16 Dec 2026 10:05:38 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 056D0606B404
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=N7tCuYhj;
-	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=JYUeSjVZ
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
-	s=mimecast20190719; t=1797415536;
-	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
-	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TfXOU3f55SBRCkxSD8gKhiL0UR6MRR01psZqcab51vo=;
-	b=N7tCuYhjt+sU/aG/3QQGkVwO81xFP6syVa2Nj3dzWB9JsgvW3dzPjZgtVld/9pJgqeV61h
-	aSnoOevLdp7xRBhVDEcb6w9M/gwaUvFoLv2uSH2SzgR/5uhbXZ22EuWMtx46UPyzaF6x2F
-	j2Y47g8whAKBwQ3L3kwBOfEDSLgYGbM=
-Received: from mail-wm1-f69.google.com (mail-wm1-f69.google.com
- [209.85.128.69]) by relay.mimecast.com with ESMTP with STARTTLS
- (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
- us-mta-379-fmom1GW0OOSIZSNncSj5Mw-1; Wed, 16 Dec 2026 10:05:35 +0000
-X-MC-Unique: fmom1GW0OOSIZSNncSj5Mw-1
-X-Mimecast-MFC-AGG-ID: fmom1GW0OOSIZSNncSj5Mw_1797415534
-Received: by mail-wm1-f69.google.com with SMTP id 5b1f17b1804b1-4bc0743d26bso15197885e9.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:05:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=fCQ+qaNl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=redhat.com; s=google; t=1797415534; x=1798020334; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=TfXOU3f55SBRCkxSD8gKhiL0UR6MRR01psZqcab51vo=;
-        b=JYUeSjVZMKEMpbnbP1Fscp79miLfXzyOuFZoxBPb3CgDq9aj12m1cHkVWr6S+dSeKr
-         UgLOeOo1CB3oj+GIZtC7lJmTAL/dPxGTWNvO/BtSIXNCi1yxFFvaBDnmVtJq+hNaInMM
-         mtx/NrCPQy0MLbOq0zTWYSITz47CyIzzYXE46OMX3Jzvc4O1OUXQGRemlQguN/5pWpCX
-         yTXZQ5jm1yHjdAHoyJD9PzK+cS1j5DyKIiPPq7fykazGaUNG/KF37iCvI6GntuvXj3ps
-         tHI7obDKFz6M+RC50PcXke+ybVUnVq/9WoWP6JzSor8LB5FpArjFy0YwW5+BiWFJQ2k7
-         o6Vg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797415534; x=1798020334;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=TfXOU3f55SBRCkxSD8gKhiL0UR6MRR01psZqcab51vo=;
-        b=ODYX36e0IaXrHofqrjPTtKKtkhnQ2vEXK4CY3Nny+fSp9ZRw1zup2EvcXV6KUI9Yfj
-         T+3YDASnfTNJq5r15S3TMh6bkJJyhtNHYVDE858MLedpgSdHl3jJOHPvBXNK7JwvdiYF
-         DYpEeIasHKrXJysguGaYAvT89x/L9JAx5Z8K6xpVynFsGbhHPxbaAbCtJCJx0Htjawfn
-         rQG8f1ms1QLiym4xoS3QCxoPTuaILhQgz6X/U61m946+x/F23/NJvIXrCN/T3/Lvp6TC
-         wfaEbF4j0qHpzUIYSKTDdzGFbvWViSHY9jkM2BT6P66h/wL7MRmkSw0YF9hSlK/elvwV
-         weYQ==
-X-Forwarded-Encrypted: i=1; AL+hErFmkhUagxTRTxO9Ato1osZ/dx6P9NddFwGDAmwk4cUcwyyUA3fIRRiZoyIXRazjyAwEcQfuPKzMTpgFhzo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGebhTwGFkYgPW+0OQvzwyagadEj7spWMGox5bMKuWsuC2PzNy9
-	P11ygQRCjX4CcXokndiL7q9J/X3F/LI254kH8waJMFE1g6icXfuIOnjVVn2/thu2xnbBxbzpwdF
-	drX4vX3q2HuGoeijmg/8lp/4+TtttijC+GW1VcXUU7gowFK2l4Kk7xsW+lrIAY6MpSw==
-X-Gm-Gg: AZFdTZdNDWArLD839mU6ZyZjH6WPHrlLwuGb2fgThvw+aBh1IhO8bwSRn8AJQrjkku0
-	su6PgOIvM9gyNzdB9n+SdynJ2TKL0GOyClCrUW02JC+hUgQFdodFFMkbL2QioFtgBw0xz9jiVbt
-	P8IdU9R09dgvZ+FDqeDtCEC9TZbH8EaRe3d39xwV5STs+/pB16mkfEGXuexYmLxzKltetVus0HN
-	2gNSNn3fd3TDuZCUpLhoRLGjnw0U5AD3yqamZdSXgIaCSG+lcQObRIuzirLyWDWxnVmvJbESvyd
-	00+kNsfTkKLd4xyqhed8C0h0977evFuO9qWLb5PSZslYWYhwgybknFGkDla0D43N2bnJ/VlUS+n
-	5rq5V3o0McGpeD3uYOdBQXuMU3csmMHif2Z3HTYswvDwi0kmHSnVC2tciC6w4tAMdi52UQ86vYJ
-	2gN4v+/VfPK6RhPg==
-X-Received: by 2002:a05:600c:8715:b0:4bb:5f43:23bb with SMTP id 5b1f17b1804b1-4bd936d0d33mr29804015e9.33.1797415533376;
-        Wed, 16 Dec 2026 02:05:33 -0800 (PST)
-X-Received: by 2002:a05:600c:8715:b0:4bb:5f43:23bb with SMTP id 5b1f17b1804b1-4bd936d0d33mr29803345e9.33.1797415532665;
-        Wed, 16 Dec 2026 02:05:32 -0800 (PST)
-Received: from jlelli-thinkpadt14gen4.remote.csb ([151.29.61.168])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8bfd2b3dsm125362885e9.13.2026.12.16.02.05.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:05:32 -0800 (PST)
-Date: Wed, 16 Dec 2026 11:05:29 +0100
-From: Juri Lelli <juri.lelli@redhat.com>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	linux-kernel@vger.kernel.org, cgroups@vger.kernel.org,
-	rcu@vger.kernel.org, linux-doc@vger.kernel.org,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	Ingo Molnar <mingo@redhat.com>,
-	Vincent Guittot <vincent.guittot@linaro.org>,
-	Dietmar Eggemann <dietmar.eggemann@arm.com>,
-	Steven Rostedt <rostedt@goodmis.org>,
-	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
-	Valentin Schneider <vschneid@redhat.com>,
-	K Prateek Nayak <kprateek.nayak@amd.com>,
-	luca abeni <luca.abeni@santannapisa.it>,
-	Yuri Andriaccio <yurand2000@gmail.com>,
-	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
-	"Paul E. McKenney" <paulmck@kernel.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
-	Joel Fernandes <joelagnelf@nvidia.com>,
-	Josh Triplett <josh@joshtriplett.org>,
-	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Lai Jiangshan <jiangshanlai@gmail.com>,
-	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
-	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
-	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
-	Qais Yousef <qyousef@layalina.io>,
-	John Ogness <john.ogness@linutronix.de>,
-	Andrea Righi <arighi@nvidia.com>
-Subject: Re: [PATCH v6 0/7] sched: RT throttling cleanup and a bit of
- documentation
-Message-ID: <ayJiaah7DHdkGxK4@jlelli-thinkpadt14gen4.remote.csb>
-References: <20261211-sched_dl-v6-0-0ccc98cd8c98@linutronix.de>
- <ayAi8h2b7k2cZ1m_@jlelli-thinkpadt14gen4.remote.csb>
- <20261215135710.no0iC4m5@linutronix.de>
- <ayFIGU9coY0p4EoV@jlelli-thinkpadt14gen4.remote.csb>
- <20261215140421.GD2160990@noisy.programming.kicks-ass.net>
- <20261215141556.TA42_0KW@linutronix.de>
- <20261216075633.GE2160990@noisy.programming.kicks-ass.net>
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797415539; x=1828951539;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=ypa+r2s4A9SAqXr/vpkmJz3SivRrLwANRgHPApPsHaw=;
+  b=fCQ+qaNlahMqNxXrGENizDr7Nwlh6dfNi9Fps+6InMgwQsnvjsDuP6/W
+   g04fgfJ9jbCmhJg/4okG7dsC+iLmCjJ2mjc/NNZmG0IVLpSZQuWcLP0Jk
+   QV6i/ZnOrvqG1uiBb+T/+qDN6Y/vRDTj4KmanrgABI0qVHfS04yZm1yE7
+   SDZU3O3TX1xMW7eqzJ7V9VC1fJ8m9mf1ol4Vfvva68F43yP+S/nddAXs2
+   WsNhFTrqBznayVPpLQQfuPALGAk+H+J/3OpTi1cHatJOhFVFJLlqgyTyF
+   Dldlx1cUKhIKjkoFChThO5KsM68ZsAVUG+p8TDbNgk6BUxlx1B9RcIGdb
+   g==;
+X-CSE-ConnectionGUID: wwHhWXO1QXSykJ1W3rY6lw==
+X-CSE-MsgGUID: YMuk/WgrQwmNXFViM//zEw==
+X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
+   d="scan'208";a="36853739"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-011.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:05:38 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.53:22772]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.40.243:2525] with esmtp (Farcaster)
+ id 75d4edad-b133-4f99-b755-3288621d818e; Wed, 16 Dec 2026 10:05:38 +0000 (UTC)
+X-Farcaster-Flow-ID: 75d4edad-b133-4f99-b755-3288621d818e
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:05:38 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:05:34 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
+	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
+	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
+	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
+	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
+	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
+Subject: [PATCH v2 17/40] nitro_enclaves: Add the slot pool donation commands
+Date: Wed, 16 Dec 2026 09:54:53 +0000
+Message-ID: <65e8bbf6ec4ae8e254198b553a3ee4a2b619191f.1797067767.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
+In-Reply-To: <cover.1797062402.git.graf@amazon.com>
+References: <cover.1797062402.git.graf@amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -150,55 +94,116 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216075633.GE2160990@noisy.programming.kicks-ass.net>
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC003.ant.amazon.com (10.13.139.252) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On 16/12/26 08:56, Peter Zijlstra wrote:
-> On Tue, Dec 15, 2026 at 03:15:56PM +0100, Sebastian Andrzej Siewior wrote:
-> > On 2026-12-15 15:04:21 [+0100], Peter Zijlstra wrote:
-> > > On Tue, Dec 15, 2026 at 03:00:57PM +0100, Juri Lelli wrote:
-> > > 
-> > > > > 
-> > > > > I am all for it if the interface suits everyone. Not sure if we want to
-> > > > > move both interfaces at once or one after the other. But they look
-> > > > > reasonable enough to pick them for the v8.
-> > > > 
-> > > > Not sure either. Would be nice to hear what Peter and others think about
-> > > > it.
-> > > 
-> > > I wanted to sit on the debugfs interface until we get that whole
-> > > rt-on-deadline-server thing sorted. By then we'll hopefully have a
-> > > better idea of what our interface requirements actually are.
-> > 
-> > What do you mean by that? Don't we have this already as the fair-server
-> > or do I miss something?
-> 
-> That all lives in /debugfs and is per cpu. This is one global control
-> and then we get cgroup controls that are looking to be a single file
-> where you can write granular (read per-cpu) or global things into.
-> Something we can probably use for the fair/ext servers too.
-> 
-> It would be nice; if we're going to break things (like moving procfs to
-> sysfs will be) to make sure they're all aligned.
-> 
-> Also, at this point I'm not sure what remains of the global setting
-> beyond perhaps disabling bandwidth control entirely -- ideally we'd get
-> rid of that option and limit it to inside a server.
-> 
-> This then completely removes the need for this global knob.
-> 
-> Anyway, once we have all the pieces in place, we should look at what the
-> full interface actually should look like.
-> 
-> Have all the various server controls take the same format; remove
-> redundant settings, etc.
+Nitro Sandboxes introduce the concept of memory donations. In order to
+launch more sandboxes, the parent instance needs to donate some of its
+memory. A device that supports Nitro Sandboxes keeps its slot pool in
+that memory: the descriptors of its slots and the memory the slots run
+on. In preparation to donate that memory, add the commands that donate
+memory for the slot descriptors and the registers that say how much of
+it the device wants.
 
-Just so everybody following this discussion know, I just replied to the HCBS
-(rt-on-daedline-server) thread trying to summarize the interface
-discussion (including global controls for dl-servers):
+Signed-off-by: Alexander Graf <graf@amazon.com>
+---
+ drivers/virt/nitro_enclaves/ne_pci_dev.h | 60 ++++++++++++++++++++++++
+ 1 file changed, 60 insertions(+)
 
-https://lore.kernel.org/lkml/ayJgEA5IxvxB0KM5@jlelli-thinkpadt14gen4.remote.csb/
+diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
+index 1752b78b3c021..27e9aab9e2e73 100644
+--- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
++++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
+@@ -97,6 +97,42 @@
+  */
+ #define NE_RECV_DATA_SIZE	(240)
+ 
++/**
++ * DOC: Slot pool registers in the NE PCI device MMIO BAR
++ */
++
++/**
++ * NE_SLOT_POOL_MAX - (2 bytes) Register reporting the highest number of
++ *		      slots the device lets the pool grow to, or zero on a
++ *		      device that needs no donation (Read-Only).
++ */
++#define NE_SLOT_POOL_MAX	(0x01f2)
++
++/**
++ * NE_SLOT_POOL_LIMIT - (2 bytes) Register reporting how many slots the
++ *			pool has room for with the pages donated so far
++ *			(Read-Only).
++ */
++#define NE_SLOT_POOL_LIMIT	(0x01f6)
++
++/**
++ * NE_SLOT_POOL_GRAN_SIZE - (4 bytes) Register reporting the size, in bytes,
++ *			    of one donation to the pool (Read-Only).
++ */
++#define NE_SLOT_POOL_GRAN_SIZE	(0x0200)
++
++/**
++ * NE_SLOT_POOL_GRAN_ALIGN - (4 bytes) Register reporting the alignment a
++ *			     donation to the pool has to meet (Read-Only).
++ */
++#define NE_SLOT_POOL_GRAN_ALIGN	(0x0204)
++
++/**
++ * NE_SLOT_POOL_BASE_SIZE - (4 bytes) Register reporting the size, in bytes,
++ *			    of the base donation (Read-Only).
++ */
++#define NE_SLOT_POOL_BASE_SIZE	(0x0208)
++
+ /**
+  * DOC: MSI-X interrupt vectors
+  */
+@@ -127,6 +163,10 @@
+  * @SLOT_ADD_BULK_VCPUS:	Add a number of vCPUs, not providing CPU ids.
+  * @SLOT_ADD_INFO_PAGE:		Give a slot the info page, a memory region the
+  *				device writes.
++ * @SLOT_POOL_DONATE:		Donate one page of parent memory to the slot
++ *				pool.
++ * @SLOT_POOL_SHUTDOWN:		Give the whole slot pool back.
++ * @SLOT_POOL_BASE_DONATE:	Donate the base run of the slot pool.
+  * @MAX_CMD:			A gatekeeper for max possible command type.
+  */
+ enum ne_pci_dev_cmd_type {
+@@ -144,6 +184,9 @@ enum ne_pci_dev_cmd_type {
+ 	SLOT_ADD_BULK_VCPUS	= 11,
+ 	/* 12 is a command this driver does not implement. */
+ 	SLOT_ADD_INFO_PAGE	= 13,
++	SLOT_POOL_DONATE	= 16,
++	SLOT_POOL_SHUTDOWN	= 17,
++	SLOT_POOL_BASE_DONATE	= 25,
+ 	MAX_CMD,
+ };
+ 
+@@ -286,6 +329,23 @@ struct slot_add_info_page_req {
+ 	u64	info_size;
+ };
+ 
++/**
++ * struct slot_pool_donate_req - SLOT_POOL_DONATE and SLOT_POOL_BASE_DONATE
++ *				 request.
++ * @paddr:	Physical address of the donated run of pages.
++ */
++struct slot_pool_donate_req {
++	u64	paddr;
++};
++
++/**
++ * struct slot_pool_shutdown_req - SLOT_POOL_SHUTDOWN request.
++ * @unused:	In order to avoid weird sizeof edge cases.
++ */
++struct slot_pool_shutdown_req {
++	u8	unused;
++};
++
+ /**
+  * struct ne_pci_dev_cmd_reply - NE PCI device command reply.
+  *
+-- 
+2.47.1
 
-Thanks,
-Juri
