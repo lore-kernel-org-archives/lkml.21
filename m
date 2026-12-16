@@ -1,58 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418918;
-	b=vKLTzaeVVSFRDFBIIR0eLsG8wrLL0OgNiv2heXiPY6Ep/7P5edzzHwScVrBOca+nzER1
-	 Oy9/qlc1ovpiGqCCtHGEurt+/2Fm9QsSciiyN4fVF/GnmQGNvx2ogB9NcqC3okxQAPvYB
-	 A9WeutIHR1IdlBIaOcMdxSXnTmBOuIidqkIxQwpcoVEJwunXAj4AbosYXUT9lpKhEF2Vs
-	 h+hs7mqFjI98PowU8WXwC/rrw0sItBB5ctCFS7H4cAQrSVzp0/DT2V/LkMj2kNoW22c79
-	 8duIoVz3+vZxAy7tDtshX47HOTk20BqiNuxtq1Z0T1QI0r31PUJUILyjB0g9CDgao2g==
+	t=1797418945;
+	b=hcWRvQ3+6mMEzHVXghZEdE67q7TcOD5W8dYeIRa6EHWY0zbdNaS2YUr1TA2Cqmz/IKQS
+	 VnSKrw41OhfITqS7Grjd6/rGcb2zy1ZJY+D0EXMNR9bCKf1JOKeYhME2+Xc/C2w4kWPjE
+	 oe2bhf5CGy7tClucVl5g2nfr+E9mDfMzrVRPXuvFSN/kok8xQaBvikEoyR0zw7l/aMaq6
+	 3etd6JoSh/1L3tokKl405WQrMGyA6QGpV4Ke8nufAm4MScZzfbult/jjtFERELv0BSt39
+	 ccbcReAGDy7SmmY4Yhz9GugW5ReNWb32i7p4qDiW+7wUix4DUZX2DBaSoKs/7zmXK4w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418918;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418945;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=cJ5+36J1gdcKD5nLza1VYNxmjVKrcHA5OxWW4s5DFPs=;
-	b=NRQR3yva/bBUyds4O2qV9U9H6H0xpdclpHcEaG02FEJRijqVXmvroKG9U0tdim/Czngg
-	 e1cHp9sZRxTU7mDK3sk2r3QCb9xP3CsVfPfqN7yQNcVIM+4zyhd+HMOQucFV+eSZLsF7U
-	 wncVh9xbMCTPVa3B8Gx6W4POWE6YkbvwYpCryxQltu70vX+j2YR1HaLFOsQDl99+GC3hV
-	 RPvB1vRNyT16cUS0e2jgn8ARr0rlQdmravck9dbOKc6dWM36Ema9frxg7Oi5HqxxBOUps
-	 WY3jdfbjfEffD71+sByp0Cl3RmHriXSr4ETz9jjLRPCOUykad8HupUwF+SiXFGxb9gA==
+	bh=mk1luMOTzHO9IB0s0nHEWFmfEkLDW5Q9VfjjKhZyK2c=;
+	b=kffWjCQTQAcwHZcBCaeOSCMH9niDajb3YglPaMn7nIb9C75I8jLci5ImjzKrT9Ry4trH
+	 bZge/eHGYjQxz+J5yYefD1mwzZZFPo2yiMfcRf+BpU2rny/li+ab1F14bXPIm+HL8CS0T
+	 UDOrUI89Vh4M2+0rCoj9ZinTpPQmc+UdufFSzVnpzjScD3IUm2PPh09Xyq8wHwlWSCeka
+	 LfmCjwTzzZpEcwWrG9IuYDQ1l7g3ti4CYiwEeqj90rlUcvZZX29OgnHAN+xmAP4fN5HbO
+	 jqipFtu0ra74ypZ4wiTFD/YTh3h4AnIfBEutW4p3pjUtMONdyq6DbIXZf4xYJ8x9xCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QIqfLfOw;
+	arc=none smtp.remote-ip=209.85.215.176
+Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC839606A32D;
-	Wed, 16 Dec 2026 11:01:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CC839606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 1729cd2ef94011f19a56ed5b684f684d-20261216
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:e8c45900-39b6-49e5-a2c4-55bcc38dfc57,IP:0,U
-	RL:0,TC:0,Content:0,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTION:
-	release,TS:0
-X-CID-META: VersionHash:7db8b62,CLOUDID:971ba7886a0f454439f089a15e95a74b,BulkI
-	D:nil,BulkQuantity:0,SF:81|82|83|102|136|865|898,TC:nil,Content:0|15|50|99
-	,EDM:-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OS
-	I:0,OSA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 1729cd2ef94011f19a56ed5b684f684d-20261216
-X-User: liwang@kylinos.cn
-Received: from [10.42.16.85] [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <liwang@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_128_GCM_SHA256 128/128)
-	with ESMTP id 2132013104; Wed, 16 Dec 2026 19:01:48 +0800
-Message-ID: <5e28ef30-c8e9-4e86-be0a-910c7a4179a2@kylinos.cn>
-Date: Wed, 16 Dec 2026 19:01:45 +0800
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 67397606A321
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:02:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 67397606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=QIqfLfOw
+Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-ce13249fff8so1127761a12.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:02:25 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797418945; x=1798023745; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=mk1luMOTzHO9IB0s0nHEWFmfEkLDW5Q9VfjjKhZyK2c=;
+        b=QIqfLfOw180our3zdMIWJg/Fb18xtwViyKqh5cmX3YWmRAure/BZVPkJdkvK7eCAbj
+         FDqaxcadWSmeMikmNoUemHhc/MxqWqiRUN+vL46ltLUeqp0apdxkgpCRhlpgf7P1R+pZ
+         aXpkTmEtGlR+oG3owvqWhsRHjEvyfaFIBiWax29rZK1Zyu2QqZjzwHA85ReMKiX29W1z
+         2XwJLQVMD3Dh20wk+tfzeuSD/YoQlbD/sV33bJw+82IgS44B8aAHQ1Qiych8o659ywn1
+         8QOhRd+ZOSyA6q/Ejc0Lreq2SQewY6M6/mw4GoxjGuSqUCIRku8HXc1UffgX7LTRhLIN
+         +vgg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797418945; x=1798023745;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=mk1luMOTzHO9IB0s0nHEWFmfEkLDW5Q9VfjjKhZyK2c=;
+        b=L89p/3dqo4HH7GF65FcRELyd8aPo/QZI/vCtgRIkvXUSzFL21RogitWE84ns1gpjBd
+         ys/myKzDzp8j9Ei23tcZvhAQhjWoj8a6remsSSs7Aiu3o6We96kJCpGQuBo8eDybGVA/
+         R+0Sfwf0QKQIc4ZvGg3eXRG5rHioDlsysGU7igvgFWO498cc5sQ25hU2WUVXE3tLtJqz
+         JL77qId5mgsb5IXcs0znazkoPUMSOwjro/ueNkr9wgNKNqAanaUYVZFoVwuGO/rpYcSC
+         0If/Z378ilqEutydHuzL4Ce50iBF3i6D+yZ8/FX9xwS7adk61dxtN5t/vxb2IhwdcwJi
+         9pmg==
+X-Forwarded-Encrypted: i=1; AL+hErG4vdmVVONVDJXvs8micYFGOVByz/Q9qK3vJlWWafTvE1cv0r4elV4yWzzlouJcEV680IBP0323QREiCy4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFwhwghts4jHow5Dap4z7n2Aa3Frs35M5WuqlGKeBh07gOHxPW0
+	K41Bx/DSHrxxeNMnOWQsZZcvXiAtK9V2psCu87AG/G5WBD94nZAYW4IU
+X-Gm-Gg: AZFdTZfHNJSwxIA7cwB2Uvg5viVk6oyXUHhzsR7+o9mSZrjAeQnKv8imncVNdkkRicz
+	qdfXMRYo+5WAbrbPb60iZtFSm4e1F6u9PLVoZ92ftpKcyU2A7delOKB2TL9tnd++hRGpxSnezya
+	TKxziLiFrGExxZGICJOUruIQZi7BKrNFTDowHihU9IwNvnEyBMIac/bbPbQ9Lvc8PThTyvpcLCc
+	R0Jea0Ib8zpCr7TV5zx0CgwwlpEkfPJmW9l7XBuMsyDCOSoyYqBIznxvvbVBdozsjOTeAtSCdOz
+	pu8tpfMhjk/s9f2DjA4kSq80qKYkrgm9EOy8PwGDlPe+Fc/p4J+F0NxcB1da1araLPTmLakDknz
+	sP4aug8hImWu6yF3RgXpVZ0ZvPyACtk1urBkMkWjjB3PWACQy3jbJkMHpBz5q0lxH1qJVTB0ABs
+	Rem13bkM4RCvIoYirmGs6sLpLDXUAvwnHuwbJ3m5CB34SJUjlI1ur6AwcUXzAvg2C0iSpjmI7EK
+	+ur/yIrQHA14qYzs03X5E1k4A9ZARvrA8MHpZdUQBvMMTMDYlpqGPvJ6L7ZHeqFIS4CXp+Q0H6i
+	pooOOxo0FF8MyvUtY3QbO/LlM8MksxpVv7XlXPCq1mvymg4dQHImKCLwJ6iWyuB1XIzMcT1IEJ8
+	qHBl8x9fQcjXgJVuI9S/9GKjA48k7C2vciVaZxSS49f3XZujoSaU5KbOuxC1K47H7X8XQxiA9wv
+	sIef1IvOqhwNoiEcqchzg=
+X-Received: by 2002:a05:6a20:7f93:b0:41d:3694:c45e with SMTP id adf61e73a8af0-42863fd2870mr1339600637.22.1797418944419;
+        Wed, 16 Dec 2026 03:02:24 -0800 (PST)
+Received: from localhost ([2401:4900:c42f:4226:7024:185d:b2ef:c148])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3da80e873sm2517458a12.2.2026.12.16.03.02.20
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 03:02:23 -0800 (PST)
+From: Aditya Merchant <adityamerchant08@gmail.com>
+To: Nathan Chancellor <nathan@kernel.org>,
+	Nicolas Schier <nsc@kernel.org>
+Cc: Lorenzo Stoakes <ljs@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	linux-kbuild@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] scripts/jobserver-exec: don't write bytecode into the source tree
+Date: Wed, 16 Dec 2026 16:32:16 +0530
+Message-ID: <20261216110216.30177-1-adityamerchant08@gmail.com>
+X-Mailer: git-send-email 2.50.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,43 +100,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] virtiofs: flush the done works again after resetting the
- device
-To: Yuho Choi <oss.patchbox@gmail.com>, German Maglione
- <gmaglione@redhat.com>, Vivek Goyal <vgoyal@redhat.com>,
- Stefan Hajnoczi <stefanha@redhat.com>, Miklos Szeredi <miklos@szeredi.hu>
-Cc: =?UTF-8?Q?Eugenio_P=C3=A9rez?= <eperezma@redhat.com>,
- virtualization@lists.linux.dev, linux-fsdevel@vger.kernel.org,
- fuse-devel@lists.linux.dev, linux-kernel@vger.kernel.org
-References: <20261213062917.1520799-2-oss.patchbox@gmail.com>
-Content-Language: en-GB
-From: Li Wang <liwang@kylinos.cn>
-In-Reply-To: <20261213062917.1520799-2-oss.patchbox@gmail.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-Hi Yuho,
+jobserver-exec imports its JobserverExec class from tools/lib/python,
+so each run makes Python write tools/lib/python/__pycache__/ into the
+source tree, also for out-of-tree (O=) builds.
 
-On 13/12/2026 14:29, Yuho Choi wrote:
-> virtio_fs_remove() flushes each queue's done_work while draining, and
-> only then resets the device.  A broken or malicious device can interrupt
+Since commit 48ebe1cbbeb5 ("kbuild: compress the kernel with pigz if
+available"), that happens in every build that compresses the kernel
+image with gzip on a machine with pigz installed. The Clang LTO
+initcall rule and the devicetree binding style check run the script
+as well.
 
-Before reset, the device is still active and not yet marked 
-broken, so this is just a normal completion interrupt: drain has already 
-flushed done_work, a request finishes before virtio_reset_device(), and 
-the IRQ schedules done_work again.
+Kbuild already runs kernel-doc with PYTHONDONTWRITEBYTECODE=1. Set
+sys.dont_write_bytecode in the script before the import instead, so
+that one line covers all of its callers.
 
-As for the virtiofs security model, the host is trusted. The virtiofs
-device is virtiofsd on the host, and guest memory is already mapped to
-it; the guest cannot stop a device that can modify the virtqueue
-arbitrarily.
+Fixes: fce6df7e7384 ("scripts/jobserver-exec: move its class to the lib directory")
+Signed-off-by: Aditya Merchant <adityamerchant08@gmail.com>
+---
+Found while running a clean-tree check in a kbuild benchmark on GitHub's
+runners, which have pigz installed. The benchmark is an experiment with
+precompiled headers (https://github.com/adios-404/linux-prelude); I plan
+to send it as an RFC after the merge window.
 
-So I suggest rephrasing this to: between the end of drain and reset, 
-the device can still raise interrupts for completed requests and queue
-done_work again.
+Tested on v7.4-rc7 with GCC 15.2: an x86_64 allnoconfig O= build with a
+pigz stand-in (a wrapper around gzip) in PATH leaves
+tools/lib/python/__pycache__/ in the source tree without this patch, and
+a clean tree with it. jobserver-exec still sets PARALLELISM under
+make -j4 and still passes on the child's exit status.
 
-Reviewed-by: Li Wang <liwang@kylinos.cn>
+ scripts/jobserver-exec | 2 ++
+ 1 file changed, 2 insertions(+)
 
-Thanks,
-Li Wang
+diff --git a/scripts/jobserver-exec b/scripts/jobserver-exec
+index 89119acb1..96e02b258 100755
+--- a/scripts/jobserver-exec
++++ b/scripts/jobserver-exec
+@@ -18,6 +18,8 @@ LIB_DIR = "../tools/lib/python"
+ SRC_DIR = os.path.dirname(os.path.realpath(__file__))
+ 
+ sys.path.insert(0, os.path.join(SRC_DIR, LIB_DIR))
++# Keep the import below from writing __pycache__ into the source tree
++sys.dont_write_bytecode = True
+ 
+ from jobserver import JobserverExec                  # pylint: disable=C0415
+ 
+-- 
+2.53.0
+
