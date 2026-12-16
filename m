@@ -1,47 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.112
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=115.124.30.110
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415491;
-	b=vv30l1phHj4HZZ69lOJGtNPoh9VcocuZBE1bZDs9+kUTWkPBjzMCZv/6IUgOqfdW96f8
-	 qSEwvpDmVs43Y/O0C8EhkB2mMj/ju0vT19Em7c3oEhIbY1d1zRXMvK6o1rLxiqJHSDQM+
-	 MTFHCofrDo7gcSEHevxLJ8nPMzsrHMGifuFu7pMYdDXIYDWm3LWcs38w6fX+2K1xqhmcR
-	 Hfq54ImpoaWdP1R842UmHHN3dlIMQs3tK+xsQB0+pBA7cjr90qwpYB0guJYfd/3TQ/4Rz
-	 FHGnr5Mo7qZpmtWxtuy1g/QtjnkILh8ugDUCi8QWtfVbCzDYylJi8fOH7VkuEzggdag==
+	t=1797415486;
+	b=icPgkAgFX1H5fPtCyLW1sYId9YrMa7dv3APEYxT//MNcw4QkECLUpaehFthjZlgpUjZJ
+	 o1MiruwDVH4W+pyFjYyD5uzW6+3LnFwhe5g6fGkFzJhbwp8RLEeW+TQfi8UvVDXOFP07p
+	 s4+HDFBOIdNazWCnAeoSDN7+irqjLJHr9KTauvKGU09hWmzNT9WTB88czDdbH7LKHqUbw
+	 2Svw6YEB66ZYk72I3wAU8aTWeFI/ePjjk/dVHW0qiUBAGFF1XRYtzeTalPZm7u3Ilkkul
+	 UOSbUI1/zoufth4mVwCVhK+ioVnkBEkBG66hT1K6G3XsFsBhKTrNintGiF3xx3Bce0w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415491;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415486;
 	h=DMARC-Filter:DKIM-Signature:X-Alimail-AntiSpam:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=o7Kn2J5Idhz+XndGFiDGz/ZvSQKUdUXLWFMwe048aFA=;
-	b=gpAdBE5PSz1UEJG7kLXJajcQbmIHOmiri1YAFTc+D+NrcHyWmu2+CpdxT3EdwPk2tD/j
-	 6ZH4A6X3i09q0D/xwp7a7y8SG5xZoMIopn2cjyOjwpD3TZt6H+a83696a8c6OSmpwFBf4
-	 QeDXkRXi4Do0RIpjDsP+iLVVZc1LD0zfBfQGu5tqn+PGFyhAjeseVikxXu/XSQVCG9g4X
-	 Qw7rfwc4jfNiVP0ZhO8rB7IyS7eFADT2JVT93TH1X+uO5TdcyEtZqcw1th3+a8bEVFb7x
-	 Gkcuv4qd3mRO/pXf3Ujwt+V/h6FDP1G1TfRL9GizApNYV7CXyZMNwIvnCAH9ns9r6Og==
+	bh=6hCMQOLm709pseU0wKSeB0yHsz3cTVG/WcqOW61ebcY=;
+	b=Sky/IfZsHFQXg0ddsYQ628mq+/uHZIv3uQEUKXmqvsz6d1xyIx+n7y85vkzmCFjt3CBx
+	 X+is/y4cP1XxzHalV1E6D3GW0192VdQr76pv5xE8EJffvS/ra2wAdtEJYsvIKydLeVvRP
+	 Cr5jto3nWglaIhbcpQQoRYNFRXAcTXI3/E8TpNvgFtFdPTK3EWvx7x2MPSeQ5u0bv1NdP
+	 /FSTJqDsd2GQDOPYo9WUTFx8fsFCR/uMWnqes837oyhIApW1NMAbqCQvXhD44q+ER+/5R
+	 O6y78qWVl/rOYismeUSC+Y/+vUtKBjoTFytD8EsGL4iu2Ys5HsnTk4CQe6byb8vibfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.alibaba.com;
 	spf=pass smtp.mailfrom=linux.alibaba.com;
-	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b="sm/iCcII";
-	arc=none smtp.remote-ip=115.124.30.112
-Received: from out30-112.freemail.mail.aliyun.com (out30-112.freemail.mail.aliyun.com [115.124.30.112])
+	dkim=pass header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=j04Lamuj;
+	arc=none smtp.remote-ip=115.124.30.110
+Received: from out30-110.freemail.mail.aliyun.com (out30-110.freemail.mail.aliyun.com [115.124.30.110])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0D34C606A682;
-	Wed, 16 Dec 2026 10:04:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0D34C606A682
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06BB9606A326;
+	Wed, 16 Dec 2026 10:04:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06BB9606A326
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.alibaba.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=sm/iCcII
+	dkim=pass (1024-bit key) header.d=linux.alibaba.com header.i=@linux.alibaba.com header.a=rsa-sha256 header.s=default header.b=j04Lamuj
 DKIM-Signature:v=1; a=rsa-sha256; c=relaxed/relaxed;
 	d=linux.alibaba.com; s=default;
-	t=1797415484; h=From:To:Subject:Date:Message-Id:MIME-Version;
-	bh=o7Kn2J5Idhz+XndGFiDGz/ZvSQKUdUXLWFMwe048aFA=;
-	b=sm/iCcIIXwpD4tXF7WgZCrO/FJBsfhy5QUpd17rn9WGN2iC+nEKvKplVaj+s/JF6HRWGtyd5GRT0qySJuovNYOS966Y72vNXkuAbp7Za+nCS81z13QBokfRRtWOAKnHZV7UEXIO0rNW4Wb018u2pY3zN5U6dgu6VVhAUiI8NSx4=
-X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R121e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033065142238;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=18;SR=0;TI=SMTPD_---0XHXz2Kp_1797415483;
-Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHXz2Kp_1797415483 cluster:ay36)
+	t=1797415475; h=From:To:Subject:Date:Message-Id:MIME-Version;
+	bh=6hCMQOLm709pseU0wKSeB0yHsz3cTVG/WcqOW61ebcY=;
+	b=j04Lamujy6E49gfFJ/DhxXLzbC+k6rEWN4hpnxlnM/CG0r8RzV+Ycwv7SfmDycM8IOQ12asc7pyrDgohkafCtMcBSmcfNubRUGQr8+a5tPHY8B0v5nP4xmfsxi0FiRcCbko52Sh1vp2rLxVHkJBpEV5s578DyudPbgW1epVNDEY=
+X-Alimail-AntiSpam:AC=PASS;BC=-1|-1;BR=01201311R181e4;CH=green;DM=||false|;DS=||;FP=0|-1|-1|-1|0|-1|-1|-1;HT=maildocker-contentspam033037033178;MF=yunye.zhao@linux.alibaba.com;NM=1;PH=DS;RN=17;SR=0;TI=SMTPD_---0XHXz2Hj_1797415474;
+Received: from j66c13357.sqa.eu95.tbsite.net(mailfrom:yunye.zhao@linux.alibaba.com fp:SMTPD_---0XHXz2Hj_1797415474 cluster:ay36)
           by smtp.aliyun-inc.com;
-          Wed, 16 Dec 2026 18:04:43 +0800
+          Wed, 16 Dec 2026 18:04:34 +0800
 From: Yunye Zhao <yunye.zhao@linux.alibaba.com>
 To: stable@vger.kernel.org,
 	linux-raid@vger.kernel.org
@@ -59,14 +59,11 @@ Cc: Song Liu <song@kernel.org>,
 	Greg KH <gregkh@linuxfoundation.org>,
 	yunye.zhao@linux.alibaba.com,
 	dm-devel@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Yu Kuai <yukuai3@huawei.com>
-Subject: [PATCH 6.6.y v2 13/19] dm-raid: add a new helper prepare_suspend() in md_personality
-Date: Wed, 16 Dec 2026 18:04:28 +0800
-Message-Id: <1a31a395d1cda6c58f3783645899cd40db2c3b6d.1797408898.git.yunye.zhao@linux.alibaba.com>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH 6.6.y v2 00/19] md/dm-raid: fix reshape/suspend regressions
+Date: Wed, 16 Dec 2026 18:04:15 +0800
+Message-Id: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
 X-Mailer: git-send-email 2.19.1.6.gb485710b
-In-Reply-To: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
-References: <cover.1797408897.git.yunye.zhao@linux.alibaba.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,75 +75,76 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Yu Kuai <yukuai3@huawei.com>
+6.6.y picked up the md sync-thread and suspend/resume reworks on
+2026-10-21 (a17d1bca5aba, 2284eab166f2, 2ad6c244d65a, 863b9b7be824),
+bringing the dm-raid456 reshape IO hang and suspend/stop deadlocks that
+upstream fixed in a "Cc: stable # v6.7+" series. 6.6.y was skipped then
+for lack of the prerequisites; backport them now.
 
-[ Upstream commit 5625ff8b72b0e5c13b0fc1fc1f198155af45f729 ]
+v2, addressing Sasha's review:
+ - 05/06 backport 897c62a1cae6 + db5e653d7c9f to run check_reshape() from
+   md_start_sync() (kworker) instead of raid5d, so resize_chunks() no
+   longer calls mddev_suspend() from raid5d (the WARN/active_io deadlock).
+   b42cd7b3a20d (quiesce) is unnecessary once check_reshape() is off
+   raid5d, and is omitted to keep mddev_suspend()'s memalloc noio scope.
+ - 18 gates the dm requeue on MD_DM_SUSPENDING: 6.6 md_write_start() is
+   still bool (no 03e792eaf18e), so only the STRIPE_WAIT_RESHAPE wait is
+   requeued to dm, avoiding the spurious BLK_STS_IOERR.
+ - 19 (unchanged from v1) is a stable-only patch taking just the bi_status
+   clearing from the llbitmap feature commit 661102bb87e4 (6.6 has no bio
+   split infra).
 
-There are no functional changes for now, prepare to fix a deadlock for
-dm-raid456.
+v1: https://lore.kernel.org/all/20261215094737.97638-1-yunye.zhao@linux.alibaba.com/
 
-Cc: stable@vger.kernel.org # v6.7+
-Signed-off-by: Yu Kuai <yukuai3@huawei.com>
-Signed-off-by: Xiao Ni <xni@redhat.com>
-Acked-by: Mike Snitzer <snitzer@kernel.org>
-Signed-off-by: Song Liu <song@kernel.org>
-Link: https://lore.kernel.org/r/20240305072306.2562024-8-yukuai1@huaweicloud.com
+The bi_status clearing (19) is also needed on 6.18.y/6.12.y and will be
+sent there first.
 
-[yunye: context only (6.6 raid_io_hints() uses limits->io_opt).]
-Signed-off-by: Yunye Zhao <yunye.zhao@linux.alibaba.com>
----
- drivers/md/dm-raid.c | 18 ++++++++++++++++++
- drivers/md/md.h      |  1 +
- 2 files changed, 19 insertions(+)
+This series backports the upstream fixes with minimal 6.6 adaptations,
+documented in per-patch [yunye: ...] notes; a few patches exceed 100
+lines.
 
-diff --git a/drivers/md/dm-raid.c b/drivers/md/dm-raid.c
-index 6b383308bf4c..9ae33c920338 100644
---- a/drivers/md/dm-raid.c
-+++ b/drivers/md/dm-raid.c
-@@ -3804,6 +3804,23 @@ static void raid_io_hints(struct dm_target *ti, struct queue_limits *limits)
- 	limits->io_opt = chunk_size_bytes * mddev_data_stripes(rs);
- }
- 
-+static void raid_presuspend(struct dm_target *ti)
-+{
-+	struct raid_set *rs = ti->private;
-+	struct mddev *mddev = &rs->md;
-+
-+	if (!reshape_interrupted(mddev))
-+		return;
-+
-+	/*
-+	 * For raid456, if reshape is interrupted, IO across reshape position
-+	 * will never make progress, while caller will wait for IO to be done.
-+	 * Inform raid456 to handle those IO to prevent deadlock.
-+	 */
-+	if (mddev->pers && mddev->pers->prepare_suspend)
-+		mddev->pers->prepare_suspend(mddev);
-+}
-+
- static void raid_postsuspend(struct dm_target *ti)
- {
- 	struct raid_set *rs = ti->private;
-@@ -4093,6 +4110,7 @@ static struct target_type raid_target = {
- 	.message = raid_message,
- 	.iterate_devices = raid_iterate_devices,
- 	.io_hints = raid_io_hints,
-+	.presuspend = raid_presuspend,
- 	.postsuspend = raid_postsuspend,
- 	.preresume = raid_preresume,
- 	.resume = raid_resume,
-diff --git a/drivers/md/md.h b/drivers/md/md.h
-index a5a939505e90..15de8aa07368 100644
---- a/drivers/md/md.h
-+++ b/drivers/md/md.h
-@@ -666,6 +666,7 @@ struct md_personality
- 	int (*start_reshape) (struct mddev *mddev);
- 	void (*finish_reshape) (struct mddev *mddev);
- 	void (*update_reshape_pos) (struct mddev *mddev);
-+	void (*prepare_suspend) (struct mddev *mddev);
- 	/* quiesce suspends or resumes internal processing.
- 	 * 1 - stop new actions and wait for action io to complete
- 	 * 0 - return to normal behaviour
+Tested on 6.6.165 + this series vs vanilla 6.6.165 (QEMU, KASAN,
+LVM2 2.03.31): shell/lvconvert-raid-reshape.sh hangs on baseline and
+passes with the series; a freeze-reshape + cross-position IO probe fails
+with -ENOMEM without patch 19 and completes with it; the
+STRIPE_WAIT_RESHAPE path is exercised with no KASAN reports.
+
+Thanks,
+Yunye
+
+Benjamin Marzinski (3):
+  dm-raid: Fix WARN_ON_ONCE check for sync_thread in raid_resume
+  md/raid5: Fix UAF on IO across the reshape position
+  dm-raid: only requeue bios when dm is suspending
+
+Yu Kuai (15):
+  md: cleanup pers->prepare_suspend()
+  md: Don't ignore suspended array in md_check_recovery()
+  md: Don't ignore read-only array in md_check_recovery()
+  md: Make sure md_do_sync() will set MD_RECOVERY_DONE
+  md: factor out a helper to choose sync action from md_check_recovery()
+  md: delay choosing sync action to md_start_sync()
+  md: Don't register sync_thread for reshape directly
+  md: don't clear MD_RECOVERY_FROZEN for new dm-raid until resume
+  md: export helpers to stop sync_thread
+  md: add a new helper reshape_interrupted()
+  dm-raid: really frozen sync_thread during suspend
+  md/dm-raid: don't call md_reap_sync_thread() directly
+  dm-raid: add a new helper prepare_suspend() in md_personality
+  dm-raid456, md/raid456: fix a deadlock for dm-raid456 while io
+    concurrent with reshape
+  md: wake raid456 reshape waiters before suspend
+
+Yunye Zhao (1):
+  md/raid5: clear bio status after waiting for reshape
+
+ drivers/md/dm-raid.c |  98 ++++++++++++----
+ drivers/md/md.c      | 272 +++++++++++++++++++++++++++++--------------
+ drivers/md/md.h      |  34 +++++-
+ drivers/md/raid10.c  |  16 +--
+ drivers/md/raid5.c   |  92 +++++----------
+ 5 files changed, 328 insertions(+), 184 deletions(-)
+
 -- 
 2.19.1.6.gb485710b
 
