@@ -1,68 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797384423;
-	b=mqcS/j3WxIkeWTtUjnj0oPUo6FI8bwTsQrSH28H4nC3gvmBpznbYLAaVjILH33Vdhldm
-	 ABxWocjZ/YdJriuUB5wUre3ubTug7d9vkbGsWfPO5W7j4/KyCL9WnQSFoThso4n3erhyq
-	 4lHKGGrNzZYl62/6KlUs7K0aNn5HeIyKxnysc4NXf/MryJXdkAliurg/M3RMuoJj+DsOt
-	 PaLfRfx8vNFFMg6sMtsQF/bfALbIaDWkPK94el+610akVdVRMZwPlZOiKaMl4zBqIu0U/
-	 5MpnxWFAcXnRw2Zn2W/mXx/ROVim9Z3HCzvyBcX8NOFhlXbTHf+/sbvBKcOM7mhP6aw==
+	t=1797384481;
+	b=rYoDxIaCty/K25i456cWdgjLShfdjuueMDqFZhV7yJH9VKXsRF9zc4galcuy00eG6Yq3
+	 4uKMXGwSPNlhXV7GD+hBRmZOg3o7gVG3rk1sg6CqFDpanldSme0t9HASd6ZB/EYbZalrG
+	 rYYyP71s8RG60jrwnD/Xofy0h72eGyihyrW93MaForKXQLS3K87Lnadst4E0d9OOGFMgD
+	 7MtjI1Ua/ktimpc/26LCR58mwwdNSiFjd95e/Zx6LWZJD2li1JLAQ/3A9Ih/4dhEeH8kb
+	 0NfeVXuqKM8OBjxUceQm0CLSTzeKTPCvYlVagkkO3HU05Qxkj1RATJSUh0ZG+kpDRQQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797384423;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=VLl/s5yNifzAg6epSwpkFZMs8rYxMbHcW7S1G7H/1kQ=;
-	b=Yoeg8i1eXVzHR4vqabG5f0ZQCbA5GTnid7zd+ZMRonEf5e904ch4n9uUWkUEpZbf3WOv
-	 gBv3Swqwp9GOPOAP2ZYqGnHyb4B9aetlBc4Mpa/U2NuoHa+xZx2oIqNZm1MRvZDDo3pDS
-	 uEEFwzefnITbMansarR2lXkyHJw8LFgg4chWMOeZGev4tBNaBcLTUCz845Z7zehplSJ0N
-	 Y7M3Lgs4NmsVRoTdpNuixGSCYxLAI8O10FPGbOcA02NBpKm6Es18c7Uvx5Xk5p24AcDrQ
-	 A6j5fyUPdSspjlmkqat0VRlwCGEYxgxpickJgZVodBNNaGG4t4DY6xo5aginJ1nOl4w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797384481;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=iRZRbwwfVIUClyE2XcoSBpfEmW6VF6Y4CG6wpYIuysw=;
+	b=jcI7X1Hhsmc9V1TP0aY1oVc3eMOaSOmnfDmb6FsNGQHgCwpSYky8gWvDjZdThk1a6lwH
+	 FX7NcoKBPzE982YboLH/zLjMc4lcbZXeZPeaHgQB0FAm60QC+DX59ZWpEReezLK5xpzfs
+	 cwSEm7TIpxApa+iDa7Q+J92ihufFpUbFONsBtXi3JYycYNk6ejPnK7Ksv1NUXT8I7hbep
+	 a6KTtKhfZRhhvJvhOUIoTIw/b2ZZSKdRwoQZib4pYpfJbrWujIUKMET/zbyn46D2b1xra
+	 eGW2+wcBnLpyf3ta+uvMGk5mukjsOIhTF+fEE1JZ5oKTMfDSsCacWtTYs7KhpA3XoLA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GyInYwqd;
-	arc=none smtp.remote-ip=198.175.65.12
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LaSRg4qC;
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC48C606A31F;
-	Wed, 16 Dec 2026 01:27:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC48C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E2826606A322
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:28:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E2826606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GyInYwqd
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LaSRg4qC
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-170135e43c7so1970958c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:28:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797384423; x=1828920423;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=VLl/s5yNifzAg6epSwpkFZMs8rYxMbHcW7S1G7H/1kQ=;
-  b=GyInYwqdfNdBfGJV8G87RWsGoxQsfVJ1APyfjAD0m68Ot7GrzfB4rjC1
-   Vudo7C3Ngp42qjwflgDPkedLICZU/Q89gO5YLoRN1mU9IoPtL32Gv1ZL4
-   9jQxEJ0cQz2+kXX1u1Ix3ONJOiBG28upomeCsHj1iuFHSpSwvPLba+Dj9
-   /YqJkly6Wk1zqjz2P3rPcGhhp1TjZ7hsn1I/c5Y7QtXi+DVRg7XlI6Ak/
-   ioqp5+IfX4Fwvx3H4vNasfr6PpJk0f/hYMCN5ghknTJ3CwckQ4xkgGiC9
-   eoipifj2QzpGBHNj4N/Iy3Gu38Qce6JAy4jOns9nAENgtogGY6yrGo/yg
-   g==;
-X-CSE-ConnectionGUID: 92RlhixjTaOJnezJHGfUHg==
-X-CSE-MsgGUID: szwU6Mr/QhWa5jXXLXo30g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6381969"
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6381969"
-Received: from orviesa004.jf.intel.com ([10.64.159.144])
-  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 17:27:03 -0800
-X-CSE-ConnectionGUID: HDGQP+RHTqaETirRhwjzSw==
-X-CSE-MsgGUID: TnHp3vvXQ4uu7BfxMY0PiQ==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="16956669"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 17:26:58 -0800
-Message-ID: <732aae60-24d7-4425-8580-3411437ce315@linux.intel.com>
-Date: Wed, 16 Dec 2026 09:26:56 +0800
+        d=gmail.com; s=20260707; t=1797384480; x=1797989280; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=iRZRbwwfVIUClyE2XcoSBpfEmW6VF6Y4CG6wpYIuysw=;
+        b=LaSRg4qCTPeRCI3I5y+AlV3vOhKAi8EdLGlPHBMXwWiyhHBJgCDu+zLx59r06dz3cg
+         sqyETQjr3NovexEV1rIvGdH7yw1V0uR3/3zplFO/RdAz9vUdhMFwq4BINQ8qO5SacZEL
+         MFm4aqqn7UHSMA0sBA8VEGy/tM1PrwHHRFBQWIr9qImNc7BL37EGMh7yvEwImzW7hwg+
+         8l0iy/wcoj21hupq3IbtuJyVyuSmaNeyCSJOLNbqGJD7uKds8mN2G9xIunJNvVE5P1Zq
+         gstQwv2I6at5XMMz30PTFrEQuKzxwFoEqChos4958ba0qb03uknmbvq2HM7tpc6JfC82
+         /mXg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797384480; x=1797989280;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=iRZRbwwfVIUClyE2XcoSBpfEmW6VF6Y4CG6wpYIuysw=;
+        b=qVKP2exAivZsEdEMOCoIrXNeuusw0KxoYNfVE17CSvS7fH8fLdYcxRwAtup4ZMqz+1
+         Zju1zQ13bzpPyLXe+DJfYi58n0AO3e+aUzWi2VyD2G5exgE8508ZgDPujKLerx7X6KqX
+         bHO/TRh0QCzMCINWKMF6YbVx48h+2ts6Tq+olXZ+PMmAS3T+M800++QSWlN1lQ9TfU/J
+         +Mwo9gJFPmVttBJQUxOM9vBbXYQI9iU0uBcYfFOTgYXRUaRFhKzxgmlTNuFeOet8f6bh
+         0Q20lpssgjPWflguiZ9q0f27VumkwA98Lw8ygnE5RxoTyJqdv97egJ41zEjYVrFkzMKx
+         iqFg==
+X-Forwarded-Encrypted: i=1; AL+hErHlNIsu4HgSjUDWYqECkxG4BaGhi1a1W45CzlKEjME6vQRxemAN253SZdaaHuVxPoFqiAwXL82VLdKzlWc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uH4HXx99xYMQi7nPLvXU9anDrrH7fC0XfdP/TSg+UsA5GMFQglW
+	9s33J1PukADM8z1pevBLafRFnk4x/Jw42THGvSKojHmWq54ldXfPcPfN
+X-Gm-Gg: AZFdTZejpBIcqh7C9L2I/tI8t0ABPUuLFfABqrXwMabqPnNJmIOmlzlPyMajpk+UJ8N
+	rzFy5WG8nr+CGl2gHf6uCGHrYbrVGS92k8FNmtEfYRlT0UX0stMdCjO0vwMYQikeSBWxgbg3IPB
+	/rVnYaN9aXkH13GOHlH1HVd30KLomPFYulgth9PRr3MYpNFJOIfRG5xXmqHHsdKI/KyNekExm5i
+	7bcnHGlDyTHCcTFVrfuaclL8GGKCC/QDhAGrlXOXIGlPy0YepR5ggo/WXx3vZ70Jk3h+HYpNLR3
+	kv6jFuITYmrDaRuKALvKq5G/5NzElEBv5eaZ5ih1ZbGmg23p8oOwyqfsv4B+mNgCMek5aTd/rOB
+	YWe6kL+wMNUtphJB3DClYZLYobUucFB6gcC/fPAhHsrErjcVby8VkqjDS3wFnKJlhMj3h++Nj6H
+	xeSV+sZW7ywUktB04hmVHgO8P4ni4jLhzC1ufkNreNnKJH1z+r7iOoSdV/hqDbpyg+P1ta0blPl
+	q83hmIMA5fi4nRQ2ijv7F8iRaCD0cKWNiiNY5Z6YJhmbm94BWOzcKJ4XhBI6MHc+gk2e2FRk8B+
+	EKtd5JgIw/HKrharcMQ0QGYqBXN8iLI62F4KFEwfgUpj6wv6+YzKdTDuqof43JZOHwuwwk6J2zA
+	oUKgFPIumEg8IS0K+
+X-Received: by 2002:a05:701a:cc8c:20b0:1b3:a8a3:c6de with SMTP id a92af1059eb24-1b8ebdf260emr638396c88.5.1797384479843;
+        Tue, 15 Dec 2026 17:27:59 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:4190:c5e8:3057:f27a])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b783dc76c5sm7240326c88.0.2026.12.15.17.27.59
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 17:27:59 -0800 (PST)
+Date: Tue, 15 Dec 2026 17:27:56 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: weidongw@illinois.edu
+Cc: linux-input@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] Input: spaceball - zero the driver state on allocation
+Message-ID: <ayHpFS8-bTO5Gj0D@google.com>
+References: <20261214-kbug-l2855-v1-1-4c683af63ae7@illinois.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,72 +96,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Jason Gunthorpe <jgg@ziepe.ca>,
- Kevin Tian <kevin.tian@intel.com>, Kiryl Shutsemau <kas@kernel.org>,
- Rick Edgecombe <rick.p.edgecombe@intel.com>, yilun.xu@linux.intel.com,
- xiaoyao.li@intel.com, Chao Gao <chao.gao@intel.com>,
- Binbin Wu <binbin.wu@linux.intel.com>, linux-kernel@vger.kernel.org,
- Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
- Robin Murphy <robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>,
- Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
- Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
-Subject: Re: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O
- stack setup
-To: Dave Hansen <dave.hansen@intel.com>, iommu@lists.linux.dev,
- x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org
-References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
- <20261212035940.504658-4-baolu.lu@linux.intel.com>
- <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
-Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261214-kbug-l2855-v1-1-4c683af63ae7@illinois.edu>
 
-Hi Dave,
-
-Thanks for looking at this.
-
-On 12/15/2026 3:14 AM, Dave Hansen wrote:
-> On 12/11/26 19:59, Lu Baolu wrote:
->> +#define TDX_IOMMU_MT_IQ_NR	2
->> +#define TDX_IOMMU_MT_MAX_PAGES	(PAGE_SIZE / sizeof(u64) - TDX_IOMMU_MT_IQ_NR)
->> +
->> +/* IOMMU_MT parameter page for TDH.IOMMU.SETUP (ABI spec Table 3.35). */
->> +struct tdx_iommu_mt_param {
->> +	u64 iq[TDX_IOMMU_MT_IQ_NR];	/* HPA | number of 4K pages */
->> +	u64 mt[TDX_IOMMU_MT_MAX_PAGES];	/* HPA of each metadata page */
->> +};
->> +
->> +static_assert(sizeof(struct tdx_iommu_mt_param) == PAGE_SIZE);
+On Mon, Dec 14, 2026 at 09:29:13PM -0600, Weidong Wang via B4 Relay wrote:
+> From: Weidong Wang <weidongw@illinois.edu>
 > 
-> Wait a sec. Is this just a host "gift" of memory for the TDX module? We
-> have an interface for that, no? Why does this need to be yet another one
-> but IOMMU specific?
+> spaceball_connect() allocates struct spaceball with kmalloc_obj() and
+> never sets idx or escape before serio_open() enables the receive
+> handler. The first bytes received are then stored at data[idx++] with
+> an uninitialized signed idx, which can write before the buffer.
+> 
+> Allocate the structure with kzalloc_obj() so both fields start at zero.
+> 
+> Found by a static analysis tool.
+> 
+> Fixes: 17dd3f0f7aa7 ("[PATCH] drivers/input/joystick: convert to dynamic input_dev allocation")
+> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
 
-Yes, conceptually it is the same thing: the host gives pages to the TDX
-module. The existing interface, HPA_LIST_INFO, describes discrete 4K
-pages, while IOMMU_MT describes memory for one IOMMU using a different
-format.
+Applied, thank you.
 
-- HPA_LIST_INFO is a plain array of HPAs, one 4K page per entry. The
-   kernel packs the list page's PFN and the first and last entry indexes
-   into a register value.
-
-- IOMMU_MT is a page with fixed slots. The first two entries describe
-   the trusted invalidation queue buffers as "HPA | number of 4K pages",
-   so they require physically contiguous memory. The remaining entries
-   are HPAs of the metadata pages.
-
-In an earlier version, we tried a common helper to build an HPA list in
-a page. It was dropped because the different formats and encodings added
-extra complexity.
-
-I agree that the kernel-friendly fix belongs in the ABI rather than in a
-kernel helper that papers over the two formats. It could be valuable for
-the TDX ABI to evolve toward a generic interface for handing pages to
-the TDX module.
-
-Thanks,
-Baolu
+-- 
+Dmitry
