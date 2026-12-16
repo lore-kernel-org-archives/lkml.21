@@ -1,47 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797414774;
-	b=rQ339HXr2Oh30PY7uFGll5NEM5qfFh6NWlBmSrHZJO7nuHstN1NNO16oXJiaZI5LDBpn
-	 xLLtGPzGoGTufHxguR+DxCn4R9yeFHNzfum2zIiD5S5Y4Af/1KOe412675SP2X3BMyTaw
-	 cGeCKqDRgpSBjQT0xy+BMhii1pQHSl55K9cwDcnjPlIox28IIg4UfM/piv1jHWJZHHoAs
-	 DzwRC0QvxJB1ARP7ZSf38ux35YxKCfstNsX88VbNrKFC5SYUCbK2aDMqetu/xmdFQu2XW
-	 CSKuQUJrmlfcDQeFUu57Gz1Q4/fpkKNzWcplHwExWPlRBblJq8lp0a9F2ftoq+ag91A==
+	t=1797414778;
+	b=sLuIhUgSTTyhyLEsuOb/Tg2a91Nnb5rAx3qDaThNy66Gq6T5K2+ZLIxN+X3hSC9X3T35
+	 1v/Cpc3mjB5KT+UUo6+nxYtDHRZAYcZ9tjhvhbWd0PLuDEs+VSbQ+U+OcsjH8PPudfoLp
+	 PfzMnYMidTUQpQhqLxh3lELpowyq6GwRKCr+lkDA0HYeIXNpLMLp5GsvJnxgMBLed9/py
+	 MsYoWTda13k9xroJngnyjxNX7qeTnQNsN3xY/CNRwhP1T1HVmIhrn5z1Q4F4tXgiPivEf
+	 3H1VqRhHwRc2zrDpYC5lnHeQ3XHqO8uan6fJ8SDjW7RM0rIvjwRrFBf1uhZQhYofegA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797414774;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=vne5x4rS/Sy5JZ5bE24tGP0wnSSZUX9ylXf6fCi/lw4=;
-	b=xPJKDeJV54TkCkexFQ1H8DXum8If1+PQZO6/ZAKVBQaaXBwNc3/+Hyr5F4jDLehUIcIK
-	 GAfWT8YIu9h8oRfMhmVzVZn1KcOkBtUpLRaJ2rUKxkSy4xlcr/rD539NcFUI5AeSMI8Qn
-	 XRdtwMy0RfVrNeiSmOxkDwmn3Ghf5EtC+ezq8P6dbVxT/Bn/aJrgeuFY3ryQHV0lUPfXN
-	 GD8i37H38mP91BWLT5e1EV5Pz7Pzq3/n2+zLjdblc9W+nwF+oMXJpdHl9jzlIupU6OPCP
-	 /wl51CuMRcpqrAkdFQ5Y5qbMIYkfn/LV/oabbdsG/2QidzUdDRiDY6r2EKxnpWe29gQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797414778;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=9/iH6JNvDlCli5VJS6rD+NEVS0Bv6mMwB+9/tF5y22s=;
+	b=0jG+pd1ZM7CO+ovP9ZHm9TOnYt7pKRupTnJoPJR/VVeHDDyw0IuRHiQhC3DdQhdxUUJR
+	 6O2wt2H1ClQaMSLcI0CXVg8FSzyE0dAmxp0No6vwd77nRo+z4ARvMOUw7vKXruXVdIkog
+	 emS47ibrkwQ01SLt4e+kJda02l3MKVkWpfmV22WwuhGHN+s30lYz8XET8ns3M+sPigDWT
+	 LpJX/3R83fsDYkjzcpy4BnAlJE+GFFTVDFqHlQsBwSZZd9p5efm1XND1t4kUB5iPdu+AQ
+	 e3FpqELtfYwiZj8Mz6/oMu9cEAZNbTs7q95vnKb4I9KSzFYWszeloGSH6Q2T0Y3+2yw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCnSxxit;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 09C17606A31F;
-	Wed, 16 Dec 2026 09:52:53 +0000 (UTC)
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=g+80zifX;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 73544606A321;
+	Wed, 16 Dec 2026 09:52:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 73544606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TCnSxxit
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 88F721F00936;
-	Wed, 16 Dec 2026 09:52:48 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797414773;
-	bh=vne5x4rS/Sy5JZ5bE24tGP0wnSSZUX9ylXf6fCi/lw4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=TCnSxxit0CsyJ7xR3ewPoe4Yen5gzfr42/bWimoHY/xNo85/WSa872iK8a/n4zgs6
-	 7DeGm4KqRJgzkLop/ga81B8VqLoyefp/79AkEBQPgvhd8KcmgaDmb0DpOc3YpqEBoL
-	 U/C+3YC9vRcaf14OngZG8kpjh+PzyNg1NbxCFn4rOFvi/3MdXDc9OCAAjbJ/QB52aX
-	 MpIgKuhIptd9/qPbTKUHguLqabl6hxhmI8EqOmEriBhTSob5LzSOhvw/vnEFue9t3/
-	 oRQRp5qDumntKY9vwl9v5Mgq7iRkolAHEJcVNS+VUL5xn9VoALGnApd9Xd0jUcAe9r
-	 CY56xqP0PR3gg==
-Message-ID: <e0b4b3e7-32cf-4b73-b2d8-c0da993c83a6@kernel.org>
-Date: Wed, 16 Dec 2026 10:52:44 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=g+80zifX
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id 8F031143D;
+	Wed, 16 Dec 2026 01:52:52 -0800 (PST)
+Received: from [10.211.55.3] (unknown [10.57.93.60])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DDB7B3F86F;
+	Wed, 16 Dec 2026 01:52:48 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797414775; bh=bt0JaQK2+fft3EbgaeBUx38DBE0bakM1fjX+uDB61tI=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=g+80zifX3o2ACCZvY5uh/D1cvbLHJv0zO0mjbX1bBdsHgdvSQkDbjXuSKlfaIKydd
+	 zUaYuP4T9fNZ0u/tdJQlTJ8KGFSQeZ5GQYbizGrsPOUoQMBAtg26aWhQ552VwiIhLL
+	 ebWgip3X1VvgrHRAsqJqcMWMPlz5CL+hmaRGjgp0=
+Message-ID: <4b579e41-56a4-4561-8186-b82f87cd38a2@arm.com>
+Date: Wed, 16 Dec 2026 09:52:46 +0000
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,467 +53,170 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [GIT PULL] mm.git MM updates for 7.5-rc1, second batch
-To: Andrew Morton <akpm@linux-foundation.org>
-Cc: linux-mm@kvack.org, mm-commits@vger.kernel.org,
- linux-kernel@vger.kernel.org, Tejun Heo <tj@kernel.org>,
- Kiryl Shutsemau <kas@kernel.org>, Ridong Chen <chenridong@xiaomi.com>,
- Kairui Song <kasong@tencent.com>, Yeoreum Yun <yeoreum.yun@arm.com>,
- "Abhishek Bapat," <abhishekbapat@google.com>,
- Lorenzo Stoakes <ljs@kernel.org>, Tal Zussman <tz2294@columbia.edu>,
- Harry Yoo <harry@kernel.org>, Michal Hocko <mhocko@kernel.org>,
- Johannes Weiner <hannes@cmpxchg.org>, Mike Rapoport <rppt@kernel.org>,
- Suren Baghdasaryan <surenb@google.com>
-References: <20261215211810.b9a46f1cc30610e419f33b1b@linux-foundation.org>
-From: "David Hildenbrand (Arm)" <david@kernel.org>
+User-Agent: Thunderbird Daily
+Subject: Re: [PATCH v6 4/6] arm_mpam: Add support for memory controller MSC on
+ DT platforms
+To: Yin Li <yin.li@oss.qualcomm.com>, James Morse <james.morse@arm.com>,
+ Rob Herring <robh@kernel.org>, Shanker Donthineni <sdonthineni@nvidia.com>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Catalin Marinas <catalin.marinas@arm.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ "Rafael J. Wysocki" <rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>,
+ Reinette Chatre <reinette.chatre@intel.com>, Fenghua Yu
+ <fenghuay@nvidia.com>, Jonathan Cameron <jic23@kernel.org>,
+ Bjorn Andersson <andersson@kernel.org>,
+ Konrad Dybcio <konradybcio@kernel.org>, Gavin Shan <gshan@redhat.com>,
+ Johan Hovold <johan@kernel.org>, Conor Dooley <conor@kernel.org>,
+ Abel Vesa <abelvesa@kernel.org>
+Cc: Andre Przywara <andre.przywara@arm.com>, Drew Fustini
+ <fustini@kernel.org>, =?UTF-8?Q?Ilpo_J=C3=A4rvinen?=
+ <ilpo.jarvinen@linux.intel.com>, Shaopeng Tan <tan.shaopeng@jp.fujitsu.com>,
+ trilok.soni@oss.qualcomm.com, aiqun.yu@oss.qualcomm.com,
+ ganapatrao.kulkarni@oss.qualcomm.com,
+ Srivathsa L Rao <srivathsa.rao@oss.qualcomm.com>,
+ Huang Yiwei <huang.yiwei@oss.qualcomm.com>,
+ linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org,
+ linux-kernel@vger.kernel.org, driver-core@lists.linux.dev,
+ devicetree@vger.kernel.org, Ping Li <leeonion.muyu@gmail.com>
+References: <20261214-mpam-resctrl-dt-knp-support-v6-0-d66399ede171@oss.qualcomm.com>
+ <20261214-mpam-resctrl-dt-knp-support-v6-4-d66399ede171@oss.qualcomm.com>
+ <9edcc425-0884-49bf-8402-0f435af052d0@arm.com>
+ <f0b78559-bb1a-4b4b-bf81-c7c92b4628f7@oss.qualcomm.com>
 Content-Language: en-US
-Autocrypt: addr=david@kernel.org; keydata=
- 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
- qIws/H2t
-In-Reply-To: <20261215211810.b9a46f1cc30610e419f33b1b@linux-foundation.org>
+From: Ben Horgan <ben.horgan@arm.com>
+In-Reply-To: <f0b78559-bb1a-4b4b-bf81-c7c92b4628f7@oss.qualcomm.com>
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 12/16/26 06:18, Andrew Morton wrote:
+Hi Yin,
+
+On 16/12/2026 01:45, Yin Li wrote:
 > 
-> David, please merge this followup batch of merge window material.
+> 
+> On 12/15/2026 6:57 PM, Ben Horgan wrote:
+>> Hi Yin,
+>>
+>> On 14/12/2026 14:55, Yin Li wrote:
+>>> From: Shanker Donthineni <sdonthineni@nvidia.com>
+>>>
+>>> The MPAM DT path only handles cache MSCs. Memory-controller MSCs
+>>> cannot be probed yet.
+>>>
+>>> Add support to discover memory-controller MSCs from the device tree:
+>>> derive the component id from the NUMA node and create a 'memory' class
+>>> RIS, and treat a memory parent as accessible from all CPUs.
+>>>
+>>> Signed-off-by: Shanker Donthineni <sdonthineni@nvidia.com>
+>>> [ morse: split out of a bigger patch, added affinity piece ]
+>>> Signed-off-by: James Morse <james.morse@arm.com>
+>>> [ Yin Li: fix context offset conflicts; use u32 instead of unsigned long
+>>>    for component_id and compare against ~0U; drop the arm,mpam-memory
+>>>    handling (a phandle to an external memory node), unsupported by
+>>>    arm,mpam-msc.yaml ]
+>>> Signed-off-by: Yin Li <yin.li@oss.qualcomm.com>
+>>> Tested-by: Ping Li <leeonion.muyu@gmail.com>
+>>> ---
+>>>   drivers/resctrl/mpam_devices.c | 44 ++++++++++++++++++++++++++++--------------
+>>>   1 file changed, 29 insertions(+), 15 deletions(-)
+>>>
+>>> diff --git a/drivers/resctrl/mpam_devices.c b/drivers/resctrl/mpam_devices.c
+>>> index bc8d45a3a392..51cb7e691e1a 100644
+>>> --- a/drivers/resctrl/mpam_devices.c
+>>> +++ b/drivers/resctrl/mpam_devices.c
+>>> @@ -366,33 +366,45 @@ static int mpam_dt_parse_resource(struct mpam_msc *msc, struct device_node *np,
+>>>                     u8 ris_idx)
+>>>   {
+>>>       int err = 0;
+>>> -    u32 level = 0;
+>>> -    u32 cache_id;
+>>> +    u32 class_id = 0;
+>>> +    u32 component_id = 0;
+>>>       struct device *dev = &msc->pdev->dev;
+>>> +    enum mpam_class_types type = MPAM_CLASS_UNKNOWN;
+>>>       struct device_node *cache __free(device_node) = NULL;
+>>>       struct device_node *parent __free(device_node) = of_get_parent(np);
+>>>         if (of_device_is_compatible(parent, "cache")) {
+>>>           cache = of_node_get(parent);
+>>> +        type = MPAM_CLASS_CACHE;
+>>> +    } else if (of_device_is_compatible(np, "arm,mpam-memory-controller-msc")) {
+>>> +        type = MPAM_CLASS_MEMORY;
+>>>       } else {
+>>> -        /* For now, only caches are supported */
+>>> -        cache = NULL;
+>>> -        return err;
+>>> -    }
+>>> -
+>>> -    err = of_property_read_u32(cache, "cache-level", &level);
+>>> -    if (err) {
+>>> -        dev_err_once(dev, "Failed to read cache-level\n");
+>>> +        /*
+>>> +         * For now, only caches and memory controllers are
+>>> +         * supported.
+>>> +         */
+>>>           return err;
+>>>       }
+>>>   -    cache_id = cache_of_calculate_id(cache);
+>>> -    if (cache_id == ~0U) {
+>>> -        dev_err_once(dev, "Failed to calculate cache-id\n");
+>>> -        return -ENOENT;
+>>> +    /* Determine the class and component ids, based on type. */
+>>> +    if (type == MPAM_CLASS_CACHE) {
+>>> +        err = of_property_read_u32(cache, "cache-level", &class_id);
+>>> +        if (err) {
+>>> +            dev_err_once(dev, "Failed to read cache-level\n");
+>>> +            return err;
+>>> +        }
+>>> +        component_id = cache_of_calculate_id(cache);
+>>> +        if (component_id == ~0U) {
+>>> +            dev_err_once(dev, "Failed to calculate cache-id\n");
+>>> +            return -ENOENT;
+>>> +        }
+>>> +    } else if (type == MPAM_CLASS_MEMORY) {
+>>> +        err = of_node_to_nid(np);
+>>> +        component_id = (err == NUMA_NO_NODE) ? 0 : err;
+>>> +        class_id = MPAM_CLASS_ID_DEFAULT;
+>>>       }
+>>>   -    return mpam_ris_create(msc, ris_idx, MPAM_CLASS_CACHE, level, cache_id);
+>>> +    return mpam_ris_create(msc, ris_idx, type, class_id, component_id);
+>>>   }
+>>>     static int mpam_dt_parse_resources(struct mpam_msc *msc, void *ignored)
+>>> @@ -2543,6 +2555,8 @@ static void update_msc_accessibility(struct mpam_msc *msc)
+>>>       } else {
+>>>           if (of_device_is_compatible(parent, "cache"))
+>>>               get_cpumask_from_cache(parent, &msc->accessibility);
+>>> +        else if (of_device_is_compatible(parent, "memory"))
+>>> +            cpumask_copy(&msc->accessibility, cpu_possible_mask);
+>>
+>> How does this work? I thought you were allowing the memory MSC to be at root level.
+>>
+> 
+> Hi Ben,
+> 
+> Yes, this series supports memory-controller MSCs only as direct children of the DT root, as shown in the binding
+> example. The existing root-level path in update_msc_accessibility() handles them, so they never reach this branch.
 
-Thanks, pulled. Compiles are still running but looks good so far.
+What's the benefit of having a special case for MSC at memory controller under root rather than having them always under
+memory? Do you have a DT system with an MSC at the memory controller. I think we need a dts to justify this addition to
+the binding.
+
+Thanks,
+
+Ben
 
 > 
-> This is the messy bit.  Numerous rejects against other MM trees which
-> you've already encountered and dealt with.  
-
-Same conflict resolutions as I was carrying in mm-next -> next. I'll CC
-relevant people just so they can chime in if anything in the final conflict
-resolution looks odd.
-
-Thanks to "git rerere" this was mostly automatic :)
-
-
-$ git show --remerge-diff HEAD
-[snip]
-diff --git a/include/linux/alloc_tag.h b/include/linux/alloc_tag.h
-remerge CONFLICT (content): Merge conflict in include/linux/alloc_tag.h
-index 54e2d2d4d8da..f1849a4fc0ff 100644
---- a/include/linux/alloc_tag.h
-+++ b/include/linux/alloc_tag.h
-@@ -134,7 +134,8 @@ static inline bool mem_alloc_profiling_enabled(void)
-
- static inline void alloc_tag_set_inaccurate(struct alloc_tag *tag)
- {
--	atomic_or(CODETAG_FLAG_INACCURATE, &tag->ct.flags);
-+	if (tag)
-+		atomic_or(CODETAG_FLAG_INACCURATE, &tag->ct.flags);
- }
-
- static inline bool alloc_tag_is_inaccurate(struct alloc_tag *tag)
-@@ -279,20 +280,6 @@ static inline void alloc_tag_sub(union codetag_ref *ref, size_t bytes, const voi
- 	ref->ct = NULL;
- }
-
--<<<<<<< a570b512ff00 (Merge tag 'mm-core-7.5-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mm/core into for-linus)
--static inline void alloc_tag_set_inaccurate(struct alloc_tag *tag)
--{
--	if (tag)
--		tag->ct.flags |= CODETAG_FLAG_INACCURATE;
--}
--
--static inline bool alloc_tag_is_inaccurate(struct alloc_tag *tag)
--{
--	return !!(tag->ct.flags & CODETAG_FLAG_INACCURATE);
--}
--
--=======
-->>>>>>> 68d9de88d78d (selftests: cgroup: fix pipe fd leak in test_memcg_sock())
- #define alloc_tag_record(p)	((p) = current->alloc_tag)
-
- #else /* CONFIG_MEM_ALLOC_PROFILING */
-diff --git a/include/linux/oom.h b/include/linux/oom.h
-remerge CONFLICT (content): Merge conflict in include/linux/oom.h
-index 6618bcb4fd35..0963319ab74f 100644
---- a/include/linux/oom.h
-+++ b/include/linux/oom.h
-@@ -76,12 +76,6 @@ static inline bool tsk_is_oom_victim(struct task_struct * tsk)
- 	return tsk->signal->oom_mm;
- }
-
--<<<<<<< a570b512ff00 (Merge tag 'mm-core-7.5-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mm/core into for-linus)
--/**
-- * check_stable_address_space - check whether the address space of an mm is
-- *				still stable
-- * @mm: the mm to check
--=======
- /*
-  * Use this helper if tsk->mm != mm and the victim mm needs a special
-  * handling. This is guaranteed to stay true after once set.
-@@ -91,14 +85,10 @@ static inline bool mm_is_oom_victim(struct mm_struct *mm)
- 	return mm_flags_test(MMF_OOM_VICTIM, mm);
- }
-
--/*
-- * Checks whether a page fault on the given mm is still reliable.
-- * This is no longer true if the oom reaper started to reap the
-- * address space which is reflected by MMF_UNSTABLE flag set in
-- * the mm. At that moment any !shared mapping would lose the content
-- * and could cause a memory corruption (zero pages instead of the
-- * original content).
-->>>>>>> 68d9de88d78d (selftests: cgroup: fix pipe fd leak in test_memcg_sock())
-+/**
-+ * check_stable_address_space - check whether the address space of an mm is
-+ *				still stable
-+ * @mm: the mm to check
-  *
-  * Checks whether a page fault on the given mm is still reliable. This is no
-  * longer true once the OOM reaper or process_mrelease() started reaping the
-diff --git a/include/linux/userfaultfd_k.h b/include/linux/userfaultfd_k.h
-remerge CONFLICT (content): Merge conflict in include/linux/userfaultfd_k.h
-index f8030c368f0d..5909c0f04407 100644
---- a/include/linux/userfaultfd_k.h
-+++ b/include/linux/userfaultfd_k.h
-@@ -249,7 +249,6 @@ static inline bool userfaultfd_huge_pmd_rwp(struct vm_area_struct *vma,
- 	return userfaultfd_rwp(vma) && pmd_uffd(pmd);
- }
-
--<<<<<<< a570b512ff00 (Merge tag 'mm-core-7.5-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mm/core into for-linus)
- static inline bool userfaultfd_pte_protected(struct vm_area_struct *vma,
- 					     pte_t pte)
- {
-@@ -262,10 +261,7 @@ static inline bool userfaultfd_huge_pmd_protected(struct vm_area_struct *vma,
- 	return userfaultfd_protected(vma) && pmd_uffd(pmd);
- }
-
--static inline bool userfaultfd_armed(struct vm_area_struct *vma)
--=======
- static __always_inline bool userfaultfd_armed(struct vm_area_struct *vma)
-->>>>>>> 68d9de88d78d (selftests: cgroup: fix pipe fd leak in test_memcg_sock())
- {
- 	return vma_test_any_mask(vma, __VMA_UFFD_FLAGS);
- }
-@@ -409,7 +405,6 @@ static inline bool userfaultfd_huge_pmd_rwp(struct vm_area_struct *vma,
- 	return false;
- }
-
--<<<<<<< a570b512ff00 (Merge tag 'mm-core-7.5-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mm/core into for-linus)
- static inline bool userfaultfd_pte_protected(struct vm_area_struct *vma,
- 					     pte_t pte)
- {
-@@ -422,10 +417,7 @@ static inline bool userfaultfd_huge_pmd_protected(struct vm_area_struct *vma,
- 	return false;
- }
-
--static inline bool userfaultfd_armed(struct vm_area_struct *vma)
--=======
- static __always_inline bool userfaultfd_armed(struct vm_area_struct *vma)
-->>>>>>> 68d9de88d78d (selftests: cgroup: fix pipe fd leak in test_memcg_sock())
- {
- 	return false;
- }
-diff --git a/mm/gup.c b/mm/gup.c
-remerge CONFLICT (content): Merge conflict in mm/gup.c
-index 6d826ec3096e..a5a4e95f8313 100644
---- a/mm/gup.c
-+++ b/mm/gup.c
-@@ -3035,24 +3035,13 @@ static unsigned long gup_fast_pte_range(pmd_t pmd, pmd_t *pmdp,
- 		 * see Documentation/core-api/pin_user_pages.rst for
- 		 * details.
- 		 */
--<<<<<<< a570b512ff00 (Merge tag 'mm-core-7.5-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mm/core into for-linus)
- 		if ((flags & FOLL_PIN) && arch_make_folio_accessible(folio))
- 			goto out;
--=======
--		if ((flags & FOLL_PIN) && arch_make_folio_accessible(folio)) {
--			gup_put_folio(folio, 1, flags);
--			goto pte_unmap;
--		}
--		folio_inc_lru_refs_fast(folio);
--		pages[nr_pages] = page;
--		nr_pages++;
--	} while (ptep++, addr += PAGE_SIZE, addr != end);
-->>>>>>> 68d9de88d78d (selftests: cgroup: fix pipe fd leak in test_memcg_sock())
-
- 		if (nr_batch > 1 && try_grab_folio(folio, nr_batch - 1, flags))
- 			nr_batch = 1;
-
--		folio_set_referenced(folio);
-+		folio_inc_lru_refs_fast(folio);
- 		for (i = 0; i < nr_batch; i++)
- 			pages[nr_pages + i] = page + i;
- 		nr_pages += nr_batch;
-diff --git a/mm/khugepaged.c b/mm/khugepaged.c
-remerge CONFLICT (content): Merge conflict in mm/khugepaged.c
-index 25ecb8d6b581..d0a07f83b006 100644
---- a/mm/khugepaged.c
-+++ b/mm/khugepaged.c
-@@ -384,16 +384,11 @@ int hugepage_madvise(struct vm_area_struct *vma,
- {
- 	switch (advice) {
- 	case MADV_HUGEPAGE:
--<<<<<<< a570b512ff00 (Merge tag 'mm-core-7.5-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mm/core into for-linus)
- 		/* PTE batching doesn't work reliably. */
- 		if (vma_test_single_mask(vma, VMA_SHADOW_STACK))
- 			break;
--		*vm_flags &= ~VM_NOHUGEPAGE;
--		*vm_flags |= VM_HUGEPAGE;
--=======
- 		vma_flags_clear(vma_flags, VMA_NOHUGEPAGE_BIT);
- 		vma_flags_set(vma_flags, VMA_HUGEPAGE_BIT);
-->>>>>>> 68d9de88d78d (selftests: cgroup: fix pipe fd leak in test_memcg_sock())
- 		break;
- 	case MADV_NOHUGEPAGE:
- 		vma_flags_clear(vma_flags, VMA_HUGEPAGE_BIT);
-diff --git a/mm/vmscan.c b/mm/vmscan.c
-remerge CONFLICT (content): Merge conflict in mm/vmscan.c
-index f8da9c52953c..bd966d911f04 100644
---- a/mm/vmscan.c
-+++ b/mm/vmscan.c
-@@ -72,122 +72,7 @@
- #include "swap.h"
-
- #define CREATE_TRACE_POINTS
--<<<<<<< a570b512ff00 (Merge tag 'mm-core-7.5-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mm/core into for-linus)
--#include <trace/events/vmscan.h>
--
--struct scan_control {
--	/* How many pages shrink_list() should reclaim */
--	unsigned long nr_to_reclaim;
--
--	/*
--	 * Nodemask of nodes allowed by the caller. If NULL, all nodes
--	 * are scanned.
--	 */
--	const nodemask_t *nodemask;
--
--	/*
--	 * The memory cgroup that hit its limit and as a result is the
--	 * primary target of this reclaim invocation.
--	 */
--	struct mem_cgroup *target_mem_cgroup;
--
--	/*
--	 * Scan pressure balancing between anon and file LRUs
--	 */
--	unsigned long	anon_cost;
--	unsigned long	file_cost;
--
--	/* Swappiness value for proactive reclaim. Always use sc_swappiness()! */
--	int *proactive_swappiness;
--
--	/* Can active folios be deactivated as part of reclaim? */
--#define DEACTIVATE_ANON 1
--#define DEACTIVATE_FILE 2
--	unsigned int may_deactivate:2;
--	unsigned int force_deactivate:1;
--	unsigned int skipped_deactivate:1;
--
--	/* zone_reclaim_mode, boost reclaim */
--	unsigned int may_writepage:1;
--
--	/* zone_reclaim_mode */
--	unsigned int may_unmap:1;
--
--	/* zone_reclaim_mode, boost reclaim, cgroup restrictions */
--	unsigned int may_swap:1;
--
--	/* Not allow cache_trim_mode to be turned on as part of reclaim? */
--	unsigned int no_cache_trim_mode:1;
--
--	/* Has cache_trim_mode failed at least once? */
--	unsigned int cache_trim_mode_failed:1;
--
--	/* Proactive reclaim invoked by userspace */
--	unsigned int proactive:1;
--
--	/*
--	 * Cgroup memory below memory.low is protected as long as we
--	 * don't threaten to OOM. If any cgroup is reclaimed at
--	 * reduced force or passed over entirely due to its memory.low
--	 * setting (memcg_low_skipped), and nothing is reclaimed as a
--	 * result, then go back for one more cycle that reclaims the protected
--	 * memory (memcg_low_reclaim) to avert OOM.
--	 */
--	unsigned int memcg_low_reclaim:1;
--	unsigned int memcg_low_skipped:1;
--
--	/* Shared cgroup tree walk failed, rescan the whole tree */
--	unsigned int memcg_full_walk:1;
--
--	unsigned int hibernation_mode:1;
--
--	/* One of the zones is ready for compaction */
--	unsigned int compaction_ready:1;
--
--	/* The allocation may not steal from other migratetypes' blocks */
--	unsigned int nofragment:1;
--
--	/* There is easily reclaimable cold cache in the current node */
--	unsigned int cache_trim_mode:1;
--
--	/* The file folios on the current node are dangerously low */
--	unsigned int file_is_tiny:1;
--
--	/* Always discard instead of demoting to lower tier memory */
--	unsigned int no_demotion:1;
--
--	/* Allocation order */
--	s8 order;
--
--	/* Scan (total_size >> priority) pages at once */
--	s8 priority;
--
--	/* The highest zone to isolate folios for reclaim from */
--	s8 reclaim_idx;
--
--	/* This context's GFP mask */
--	gfp_t gfp_mask;
--
--	/* Incremented by the number of inactive pages that were scanned */
--	unsigned long nr_scanned;
--
--	/* Number of pages freed so far during a call to shrink_zones() */
--	unsigned long nr_reclaimed;
--
--	struct {
--		unsigned int dirty;
--		unsigned int congested;
--		unsigned int writeback;
--		unsigned int immediate;
--		unsigned int taken;
--	} nr;
--
--	/* for recording the reclaimed slab by now */
--	struct reclaim_state reclaim_state;
--};
--=======
- #include "trace_vmscan.h"
-->>>>>>> 68d9de88d78d (selftests: cgroup: fix pipe fd leak in test_memcg_sock())
-
- #ifdef ARCH_HAS_PREFETCHW
- static inline void prefetchw_prev_lru_folio(struct folio *folio,
-@@ -1416,7 +1301,6 @@ static bool may_enter_fs(struct folio *folio, gfp_t gfp_mask)
- }
-
- /*
--<<<<<<< a570b512ff00 (Merge tag 'mm-core-7.5-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mm/core into for-linus)
-  * Maximum number of staged folios that shrink_folio_list() collects before
-  * it flushes the TLB.
-  */
-@@ -1513,7 +1397,9 @@ static int staged_folios_alloc_swap(struct staged_folios *staged,
- 	staged_folios_flush(staged);
- 	may_sync_discard = true;
- 	return folio_alloc_swap(folio, may_sync_discard);
--=======
-+}
-+
-+/*
-  * Legacy memcg reclaim has no dirty throttling and waits for writeback in
-  * shrink_folio_list() instead. That wait can deadlock against a filesystem
-  * freeze:
-@@ -1560,7 +1446,6 @@ static void memcg_wait_writeback(struct folio *folio)
- 			return;
- 		}
- 	}
-->>>>>>> 68d9de88d78d (selftests: cgroup: fix pipe fd leak in test_memcg_sock())
- }
-
- /*
-@@ -1767,16 +1652,12 @@ static unsigned int shrink_folio_list(struct list_head *folio_list,
- 			/* Case 3 above */
- 			} else {
- 				folio_unlock(folio);
--<<<<<<< a570b512ff00 (Merge tag 'mm-core-7.5-rc1' of git://git.kernel.org/pub/scm/linux/kernel/git/mm/core into for-linus)
- 				/*
- 				 * Don't wait for writeback while keeping
- 				 * staged folios locked.
- 				 */
- 				staged_folios_flush(&staged);
--				folio_wait_writeback(folio);
--=======
- 				memcg_wait_writeback(folio);
-->>>>>>> 68d9de88d78d (selftests: cgroup: fix pipe fd leak in test_memcg_sock())
- 				/* then go back and try same folio again */
- 				list_add_tail(&folio->lru, folio_list);
- 				continue;
-diff --git a/mm/vmscan.h b/mm/vmscan.h
-index 6551f0a6691a..a2c7e5446f97 100644
---- a/mm/vmscan.h
-+++ b/mm/vmscan.h
-@@ -77,6 +77,9 @@ struct scan_control {
- 	/* One of the zones is ready for compaction */
- 	unsigned int compaction_ready:1;
-
-+	/* The allocation may not steal from other migratetypes' blocks */
-+	unsigned int nofragment:1;
-+
- 	/* There is easily reclaimable cold cache in the current node */
- 	unsigned int cache_trim_mode:1;
-
-
-> And I'm presently seeing
-> five upcoming conflicts versus non-MM trees.  Those, along with Mark
-> and Sasha's resolutions are:
+> I missed the "memory" parent check. I'll drop it in v7.
 > 
-> fs/super.c, vs fs-next tree:
-> https://lore.kernel.org/axAWVwYB_NkDYXFa@sirena.org.uk/
+> Thanks,
+> Yin
 > 
-> kernel/fork.c, vs fs-next tree:
-> https://lore.kernel.org/ayAFeRxgM0RAyQjm@sirena.org.uk/
-> 
-> mm/alloc_tag.c, vs fs-next tree:
-> https://lore.kernel.org/ayAFbiq0ReugLA_F@sirena.org.uk/
-> 
-> tools/testing/selftests/cgroup/test_memcontrol.c, vs cgroup tree:
-> https://lore.kernel.org/ayAoMsUpNdgoESEg@sirena.org.uk/
-> 
-> mm/alloc_tag, vs fs-next tree:
-> https://lore.kernel.org/20261213184407.1714862-1-sashal@kernel.org
+>> Thanks,
+>>
+>> Ben
+>>
+>>>           else
+>>>               dev_err_once(dev, "Cannot determine accessibility of MSC.\n");
+>>>       }
+>>>
+>>
 > 
 
-Ack, I'll point these out to Linus, thanks!
-
--- 
-Cheers,
-
-David
