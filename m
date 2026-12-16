@@ -1,77 +1,129 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797408216;
-	b=gkLvDAQkb8zBO9oE1l/YD9nxuPPe6hOYNLHYN3rCFZCEzr3G+bQbL57zsvMFL8V1sy4w
-	 RYX+aSWzo0mvGWphfQZkQEzTMdcMZjcIYGgkKIIWm14uSF7vU22igAN1Xm/unoIntTCBz
-	 D92mnfPNghk6m8MwT021rkG+elVxxXJjQvOoIIN+K0ITVeaHNaR12YOpq3M8LRiUE8PHb
-	 TdW9MjK87ISuTnXO9g+wheXCBF2WsoovEeuLQ9pLSrEocJDQZzw7q5KnFWqvvZJzyXI+F
-	 tYIyfELyZDfRY2fqL8puY1sYrT4+HPHOaqMbbDKa4QA/a7PghwfEloLFl26tf0e79Yw==
+	t=1797408227;
+	b=C5DizeTthR/MBiUsad+5TmRefHdYrFz0ABkoDvdASUBx33y/tXbzp3vHFWEVeMuIcRuu
+	 3uaDHn6lpUWx+Q33d0hrIcMQ4N279u9cVCEEJie6JPia31PbUfTe3/cxNfNsJVtyzThHF
+	 mtSIccAEjVmpC8DADE5RsHO5sPdx9nYnKuEMXF/RmEbClfbueM84/TD3Asz7zf5yiHauw
+	 NJmRH43+d3bVJqdhC1vu7kQl1mvChHroZ9jOGApKkwDlrslXLrNDLSIiV7duGTz+/ejvr
+	 toOdXM39aP0BnbnHyZwJoleFdJ7kQ3PH6UnHymVC+HuXrLt8MIWg5C5dsdQtcgEbIuw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408216;
-	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
-	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=0ovSmWECAehjxmNmThs7OYNOwWoRPNq3p0ISpAetpRc=;
-	b=Ud/jCdHYccAzYBKebymkQyk33TgquyIweHklVYZN6n/76oUpZ2e1oxBNipLihFPewLlP
-	 hj/AAJy12pHPpZmBN1psSty1ICQBIDpCulXNO3vqKWYgZq9pDcgDnuddOOsOuNlqtZyAP
-	 Fx1/2lltcIEeknawwc3UIPcdnpdoHOkFNcFzZQBfEQsSUbN+x941L/5FOR8/sXrHDia6Q
-	 4S9ufwBDCxbHd1ECAiIfS52Spb780UbKBNv+u9BcXtrnq5vnCSHSPEMIA6qMd9oar0ocw
-	 A6c/2TNtDdKnhZWI3d8fblsBig2wSNQcMWWzyjB8Kf3SJ4MchujbrJZ0K90RiAmbmjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408227;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
+	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Proofpoint-Spam-Details-Enc:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=cvoyFHCkQvOkxv7Ovg6VDr6iqQHbTOYk0QIrVD7JIh4=;
+	b=HBYKj8eqEjGZGaIFzptM/vGna5SYtuQIlKyYIpBY47OAb2BMe0+EtUy12VgIN24gvSej
+	 HXj2HQOqTWGXKmc2EUzvmty7EX0YD2IvXDH6kxOlZVjrgy0iR4WBTVHXEgczYK6Eu6T4l
+	 rMcISFztGvNs6ApNIk7ibzeAdu0hNWpSgzoY8zHE/FpBBfRLAjTTvbDbK2I5AdHOY0j2A
+	 OaSG6cn6EWmMaDnqAOsf/VIsJByN7oKtGkSaC3p794aAS5FZmNHM/hiez3qAFIa67wem6
+	 ZXq0Mn7CytwAHhdj8GkT7/Yl4/MHBHERg366y3kl/8uLaBR0pCdfT47xMcTfhC48zjQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=kylinos.cn;
-	spf=pass smtp.mailfrom=kylinos.cn;
-	arc=none smtp.remote-ip=124.126.103.232
-Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=O8nmFVQq;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gBVrdXAf;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B257606A31D;
-	Wed, 16 Dec 2026 08:03:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B257606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
-X-UUID: 2b3500a4f92711f19a56ed5b684f684d-20261216
-X-CID-P-RULE: Release_Ham
-X-CID-O-INFO: VERSION:1.3.19,REQID:b32c7aa2-e1cd-47fa-936d-cfb43fe98fac,IP:0,U
-	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
-	N:release,TS:-25
-X-CID-META: VersionHash:7db8b62,CLOUDID:5d37f04cb6433931afda5474fc465af9,BulkI
-	D:nil,BulkQuantity:0,SF:102|136|850|865|898,TC:nil,Content:0|15|50|99,EDM:
-	-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,O
-	SA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
-X-CID-BVR: 2,SSN|SDN
-X-CID-BAS: 2,SSN|SDN,0,_
-X-CID-FACTOR: TF_CID_SPAM_SNR
-X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
-X-UUID: 2b3500a4f92711f19a56ed5b684f684d-20261216
-X-User: yanglinlin@kylinos.cn
-Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
-	(envelope-from <yanglinlin@kylinos.cn>)
-	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
-	with ESMTP id 1714254594; Wed, 16 Dec 2026 16:03:24 +0800
-From: Linlin Yang <yanglinlin@kylinos.cn>
-To: Neil Armstrong <neil.armstrong@linaro.org>,
-	Dmitry Baryshkov <lumag@kernel.org>,
-	Luca Ceresoli <luca.ceresoli@bootlin.com>,
-	Robert Foss <rfoss@kernel.org>,
-	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
-	Jernej Skrabec <jernej.skrabec@gmail.com>
-Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
-	Maxime Ripard <mripard@kernel.org>,
-	Thomas Zimmermann <tzimmermann@suse.de>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	Vishnu Saini <vishnu.saini@oss.qualcomm.com>,
-	Prahlad Valluru <vvalluru@qti.qualcomm.com>,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Linlin Yang <yanglinlin@kylinos.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH v2] drm/bridge: lontium-lt8713sx: fix firmware update error handling
-Date: Wed, 16 Dec 2026 16:03:19 +0800
-Message-Id: <20261216080319.526738-1-yanglinlin@kylinos.cn>
-X-Mailer: git-send-email 2.25.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1FE8606A32E
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:03:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1FE8606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=O8nmFVQq;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=gBVrdXAf
+Received: from pps.filterd (m0279870.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG7c9VC2148620
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:03:46 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:date:from:in-reply-to:message-id
+	:mime-version:references:subject:to; s=qcppdkim1; bh=cvoyFHCkQvO
+	kxv7Ovg6VDr6iqQHbTOYk0QIrVD7JIh4=; b=O8nmFVQqQ9lcV2REZ8q1xmov+Ad
+	MOu7zKs9se2D6Cx56QjuPmDYyGap/rhpIMd0btBXMdimRYLgtxSrJJFTcBqJk6T9
+	yu9guIJfyx61k0Sdezt2e0+lWBj4crCJ5bsBsii5lydPrs9u5p4gRr+ncDXtB0IR
+	eMDnIiXWPByz60EY+QHtSopCkGm2ugCScDnkDeHoE16OxaeOr40VSjWpsqwxWs4t
+	Dfvd4ReP86pTDvadVw4o25WprHqshWRAb/FVj7T159AB3L+MbZ9jRMnALYa1flWn
+	aghVBJ8U/h2paVCW1LXWG0sGVe4LhoRyyo4E5vpFfgmDP35bIVwhAwz4tNw==
+Received: from mail-ua1-f72.google.com (mail-ua1-f72.google.com [209.85.222.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkfx7sp0p-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:03:45 +0000 (GMT)
+Received: by mail-ua1-f72.google.com with SMTP id a1e0cc1a2514c-9a184677cadso109655241.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:03:45 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=oss.qualcomm.com; s=google; t=1797408225; x=1798013025; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=cvoyFHCkQvOkxv7Ovg6VDr6iqQHbTOYk0QIrVD7JIh4=;
+        b=gBVrdXAfypziYGezOafJtVe4FyUPYfnW7pQI8AoxnrTR6CdTlb8WvHIHHLfYgY/W8n
+         CIovrHskaA+XwUzI8nQYBaqT6hdhurHZ2yiPsJp15SYHn3Lc47ijYUlXlnJnH8koy6HD
+         BPlJD6nlMh1EYm64EzUKS7Ye0Xst79tlb60WeN0k3mePQZMfSGSrJG/jrJTnnywQD8Q7
+         gjren/G8PTVKIRToOiUkh8AW7KPb5X6R8pbU+aBgR01sasbjEwfWDthnSTbzsgVrD7z/
+         L3/FvdJqqaWh9mH65Bz66IxW9BKZNCog/sCCuqOxh63t3ZT/dsIYU+9JsEbaUuoOsjHI
+         x+Gw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797408225; x=1798013025;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=cvoyFHCkQvOkxv7Ovg6VDr6iqQHbTOYk0QIrVD7JIh4=;
+        b=WkrPJZHAMyC9QnwJu+m2rVfxnhtFWPxHeP/EJF+eF0WlhX9G3UuXb5f7p4hRtp//kH
+         V7pf2vuwyKuWCyd3QfmD2GZXBS/yv6snQeGprzs7SNXeeBf86Zip0JvNE5FEgIwggk3+
+         nr8ClhZSjxoTI53IOgnjqvrjQ+44s1bOr7hjE9kIwp1lhW+jzIZuJVjaIx0tUUF8fSD5
+         7BXqyZN2BC+b9nPjH7XLzELR3kIA31BDAjKCWiJvhgq234e0nUMFMmfVZklddohWoHCs
+         aFQyBXxuDKHRF8sk/V1O8EcHZYHz3sHvxNP86VkSI2czDW425lBaQn5Dk4kIpXADChee
+         QF9g==
+X-Forwarded-Encrypted: i=1; AL+hErE36PRwcjZzrzo1w7I7iPjOSL8eaT7npK3Kr4IksZXC96L+dLp/HS/9cWSAy0HHje18fETVvEwEeWT9h/8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uESUPCBFd/DSxG3vrWkQRmxfrrtSkKOZi65SZp5uNcn9d++qWTB
+	eDxRx81tdqvNj+7qhhO+SNUVgsMxvjwQ5PnIyN6bf229vPE9RyBdfS+q2TCe0ozjeV6rqrJ+DPf
+	kS9vYMz8hAwcQ/4NUjCGewAtAxw0krIn3jkeDymu2SYWFbWLkvTA1z+LEog/yKsjWp48=
+X-Gm-Gg: AZFdTZe6MkT1yLI3mjA4vil7+jAYtF3UcVr79JVAFAprwA37Xlk21dyKmsSsouxYqgz
+	ufKLhxdcEqkLeYhBALIxUyT1pZxGQj02BsBngPize9UDkXwdpcItRNbtXDTbmsDPJw6h6ky5ElS
+	nNL+GaZxcd7xTO3DjO3VKvi12oWD368lsvVdqruE1RzC3+2Q4TBmXurPh+Uzi1aGxxVrxG9q8Zh
+	OTzTVL6tm5/iqxweaRkcgGwKAvbzwm4FEpnhf2La/espw/epXkB9lrlWp1dGjM7MAiW/etjOltv
+	fowtcszyo2qJgGUWamS3Qbl+GbQ29GNxCuiGF3xh4Zup42YJLgHvEk0AO29YTbtx8wbLh35yhj2
+	nKQG++5wmdxso8hiLFFm7FAxJ4sg2gBITT/yzezhjt3HgX3U4tPB0NkkiGDHMuBVenqzUPSRqQh
+	k=
+X-Received: by 2002:a05:6102:549f:b0:7db:29e5:a6e5 with SMTP id ada2fe7eead31-7dbd03c32f5mr989119137.29.1797408225260;
+        Wed, 16 Dec 2026 00:03:45 -0800 (PST)
+X-Received: by 2002:a05:6102:549f:b0:7db:29e5:a6e5 with SMTP id ada2fe7eead31-7dbd03c32f5mr989092137.29.1797408224806;
+        Wed, 16 Dec 2026 00:03:44 -0800 (PST)
+Received: from debian ([5.133.47.210])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm4012574f8f.40.2026.12.16.00.03.43
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 00:03:44 -0800 (PST)
+From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
+        Takashi Iwai <tiwai@suse.com>,
+        Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
+        Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
+        Randy Dunlap <rdunlap@infradead.org>,
+        Shuah Khan <skhan@linuxfoundation.org>, William <william@mantly.vip>,
+        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
+        devicetree@vger.kernel.org, alsa-devel@alsa-project.org,
+        linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
+        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Subject: [PATCH v6 01/25] ASoC: soc-core: bump MAX_DEFAULT_CH_MAP_SIZE to 18
+Date: Wed, 16 Dec 2026 08:02:59 +0000
+Message-ID: <20261216080323.19893-2-srinivas.kandagatla@oss.qualcomm.com>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
+References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,108 +134,98 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfX14DSmMg2LYG4
+ qh4nG+kIfgqnGQNgo/+QmrDgpAOvQ+UosB3RKRUS7MXbhxw4zmqBOvRAocFAGrFtR6ceXDuG7ei
+ zL0N3xy2bNJckDiwGz/Pf+lebcfhN/Gq92Ei8SBGqwrLAWezUui6jP/iAGk3/+1W/+cmzQXuTr3
+ VX/HmFcf+EBsrOEfeFBnfTepJHcRKXUsTytJxNaUZsnb4q5QiWpw0Epk9/uVI0UKsb+9wXYT12Q
+ /Bc2kv0hfOSYQ3/KI2mh14uACCYkFhbO38IZdF2IHhhab97HhUz/c1/oIZ3MrfLVhB/NKtTUZQp
+ XfNhJVCo2nI/uYqfMr5eersiel7BiC52K81guTCLjSx5Q8AfUJBp5TewFey9X8PpKuLfOXNxGim
+ vyaSbtCYrJeGdaJnQfL0XDHtQebfGxrD92iIUXa0ZMTkW59pb5r01lF7EzQrqW0PE+jIW7RNnSF
+ 7isGoHi3H4eb6tTyV9Q==
+X-Authority-Analysis: v=2.4 cv=K6m3jCWI c=1 sm=1 tr=0 ts=6b2245e1 cx=c_pps
+ a=ULNsgckmlI/WJG3HAyAuOQ==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
+ a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=u7WPNUs3qKkmUXheDGA7:22 a=gowsoOTTUOVcmtlkKump:22 a=EUspDBNiAAAA:8
+ a=yC-0_ovQAAAA:8 a=t7f8eNB_dtoVRbBvnb4A:9 a=1WsBpfsz9X-RYQiigVTh:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfX7+jib28xOShk
+ hxmEAed3wUenYstwDm3SxkCGTMRsKI6gHCmDecWrfMpWJUALEitxEmcR4bwvC4WI6gK7RsmPmr8
+ CzwmmuRhDCcWKQ+4lPFQ2DC/6S1eTHc=
+X-Proofpoint-ORIG-GUID: tjfl8It1zg3A9MMDNme73D__HQRuXe6C
+X-Proofpoint-GUID: tjfl8It1zg3A9MMDNme73D__HQRuXe6C
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ malwarescore=0 phishscore=0 spamscore=0 adultscore=0 lowpriorityscore=0
+ clxscore=1015 priorityscore=1501 suspectscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160031
 
-The size of the firmware file is only checked against the 256K upper
-limit. A file smaller than 64K wraps fw->size - SZ_64K around in the
-second memcpy() of lt8713sx_prepare_firmware_data(), which copies a
-huge amount of data and crashes the kernel. The first memcpy() also
-reads out of bounds.
+The WSA Playback BE on glymur-crd carries 4 WSA speakers plus their V/I
+sense feedback for speaker protection, which works out to 18 codec DAIs
+on one link (4 speakers x 2 DAIs + 8 SoundWire ports + 2 WSA-macro
+DAIs). The current 12-entry default ch_maps reject the link up front.
 
-The error paths of lt8713sx_prepare_firmware_data() release the
-firmware without clearing lt8713sx->fw, so the error path of
-lt8713sx_firmware_update() calls release_firmware() on the dangling
-pointer, a use-after-free.
+Grow the three default tables and the cap from 12 to 18.
 
-Reject firmware files smaller than 64K and clear lt8713sx->fw when
-releasing it on the error path. Also remove the branch for files
-smaller than 64K from lt8713sx_firmware_upgrade(): such files never
-reached it, they crashed in lt8713sx_prepare_firmware_data() before.
-If main-only images smaller than 64K are a valid format, support for
-them has to be added to lt8713sx_prepare_firmware_data() instead.
-
-Fixes: 4037c6adc1f9 ("drm/bridge: add support for lontium lt8713sx bridge driver")
-Cc: <stable@vger.kernel.org>
-Signed-off-by: Linlin Yang <yanglinlin@kylinos.cn>
-
+Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
+Acked-by: Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>
 ---
-Changes in v2:
-- Remove the < SZ_64K branch in lt8713sx_firmware_upgrade(), which was
-  unreachable: files smaller than 64K crashed in
-  lt8713sx_prepare_firmware_data() before reaching it, as suggested by
-  review.
+ sound/soc/soc-core.c | 20 +++++++++++++++++++-
+ 1 file changed, 19 insertions(+), 1 deletion(-)
 
----
- drivers/gpu/drm/bridge/lontium-lt8713sx.c | 37 +++++++++++++----------
- 1 file changed, 21 insertions(+), 16 deletions(-)
-
-diff --git a/drivers/gpu/drm/bridge/lontium-lt8713sx.c b/drivers/gpu/drm/bridge/lontium-lt8713sx.c
-index 18696b75bec1..fecfaccbcb4f 100644
---- a/drivers/gpu/drm/bridge/lontium-lt8713sx.c
-+++ b/drivers/gpu/drm/bridge/lontium-lt8713sx.c
-@@ -110,16 +110,22 @@ static int lt8713sx_prepare_firmware_data(struct lt8713sx *lt8713sx)
- 
- 	dev_dbg(lt8713sx->dev, "Firmware size: %zu bytes\n", lt8713sx->fw->size);
- 
-+	if (lt8713sx->fw->size < SZ_64K) {
-+		dev_err(lt8713sx->dev, "Firmware size too small\n");
-+		ret = -EINVAL;
-+		goto err_release;
-+	}
-+
- 	if (lt8713sx->fw->size > SZ_256K - 1) {
- 		dev_err(lt8713sx->dev, "Firmware size exceeds 256KB limit\n");
--		release_firmware(lt8713sx->fw);
--		return -EINVAL;
-+		ret = -EINVAL;
-+		goto err_release;
- 	}
- 
- 	lt8713sx->fw_buffer = kvmalloc(SZ_256K, GFP_KERNEL);
- 	if (!lt8713sx->fw_buffer) {
--		release_firmware(lt8713sx->fw);
--		return -ENOMEM;
-+		ret = -ENOMEM;
-+		goto err_release;
- 	}
- 
- 	memset(lt8713sx->fw_buffer, 0xff, SZ_256K);
-@@ -149,6 +155,11 @@ static int lt8713sx_prepare_firmware_data(struct lt8713sx *lt8713sx)
- 			i, lt8713sx->bank_crc_value[i]);
- 	}
- 	return 0;
-+
-+err_release:
-+	release_firmware(lt8713sx->fw);
-+	lt8713sx->fw = NULL;
-+	return ret;
+diff --git a/sound/soc/soc-core.c b/sound/soc/soc-core.c
+index f9223f74b001..4456dad17cc0 100644
+--- a/sound/soc/soc-core.c
++++ b/sound/soc/soc-core.c
+@@ -766,7 +766,7 @@ static int soc_dai_link_sanity_check(struct snd_soc_card *card,
+ 	return -EINVAL;
  }
  
- static void lt8713sx_config_parameters(struct lt8713sx *lt8713sx)
-@@ -362,18 +373,12 @@ static int lt8713sx_firmware_upgrade(struct lt8713sx *lt8713sx)
- 
- 	lt8713sx_block_erase(lt8713sx);
- 
--	if (lt8713sx->fw->size < SZ_64K) {
--		ret = lt8713sx_write_data(lt8713sx, lt8713sx->fw_buffer, SZ_64K);
--		if (ret < 0) {
--			dev_err(lt8713sx->dev, "Failed to write firmware data: %d\n", ret);
--			return ret;
--		}
--	} else {
--		ret = lt8713sx_write_data(lt8713sx, lt8713sx->fw_buffer, lt8713sx->fw->size);
--		if (ret < 0) {
--			dev_err(lt8713sx->dev, "Failed to write firmware data: %d\n", ret);
--			return ret;
--		}
-+	ret = lt8713sx_write_data(lt8713sx, lt8713sx->fw_buffer,
-+				  lt8713sx->fw->size);
-+	if (ret < 0) {
-+		dev_err(lt8713sx->dev, "Failed to write firmware data: %d\n",
-+			ret);
-+		return ret;
- 	}
- 	dev_dbg(lt8713sx->dev, "Write Data done.\n");
- 
+-#define MAX_DEFAULT_CH_MAP_SIZE 12
++#define MAX_DEFAULT_CH_MAP_SIZE 18
+ static struct snd_soc_dai_link_ch_map default_ch_map_sync[MAX_DEFAULT_CH_MAP_SIZE] = {
+ 	{ .cpu = 0, .codec = 0 },
+ 	{ .cpu = 1, .codec = 1 },
+@@ -780,6 +780,12 @@ static struct snd_soc_dai_link_ch_map default_ch_map_sync[MAX_DEFAULT_CH_MAP_SIZ
+ 	{ .cpu = 9, .codec = 9 },
+ 	{ .cpu = 10, .codec = 10 },
+ 	{ .cpu = 11, .codec = 11 },
++	{ .cpu = 12, .codec = 12 },
++	{ .cpu = 13, .codec = 13 },
++	{ .cpu = 14, .codec = 14 },
++	{ .cpu = 15, .codec = 15 },
++	{ .cpu = 16, .codec = 16 },
++	{ .cpu = 17, .codec = 17 },
+ };
+ static struct snd_soc_dai_link_ch_map default_ch_map_1cpu[MAX_DEFAULT_CH_MAP_SIZE] = {
+ 	{ .cpu = 0, .codec = 0 },
+@@ -794,6 +800,12 @@ static struct snd_soc_dai_link_ch_map default_ch_map_1cpu[MAX_DEFAULT_CH_MAP_SIZ
+ 	{ .cpu = 0, .codec = 9 },
+ 	{ .cpu = 0, .codec = 10 },
+ 	{ .cpu = 0, .codec = 11 },
++	{ .cpu = 0, .codec = 12 },
++	{ .cpu = 0, .codec = 13 },
++	{ .cpu = 0, .codec = 14 },
++	{ .cpu = 0, .codec = 15 },
++	{ .cpu = 0, .codec = 16 },
++	{ .cpu = 0, .codec = 17 },
+ };
+ static struct snd_soc_dai_link_ch_map default_ch_map_1codec[MAX_DEFAULT_CH_MAP_SIZE] = {
+ 	{ .cpu = 0, .codec = 0 },
+@@ -808,6 +820,12 @@ static struct snd_soc_dai_link_ch_map default_ch_map_1codec[MAX_DEFAULT_CH_MAP_S
+ 	{ .cpu = 9, .codec = 0 },
+ 	{ .cpu = 10, .codec = 0 },
+ 	{ .cpu = 11, .codec = 0 },
++	{ .cpu = 12, .codec = 0 },
++	{ .cpu = 13, .codec = 0 },
++	{ .cpu = 14, .codec = 0 },
++	{ .cpu = 15, .codec = 0 },
++	{ .cpu = 16, .codec = 0 },
++	{ .cpu = 17, .codec = 0 },
+ };
+ static int snd_soc_compensate_channel_connection_map(struct snd_soc_card *card,
+ 						     struct snd_soc_dai_link *dai_link)
 -- 
-2.25.1
+2.53.0
 
