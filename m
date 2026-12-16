@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.171
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.222.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385308;
-	b=jhfWz1mCb5WdOQ0RdJ+K7verVMjvW4MsBAU0o2UnKpgxlF17KM/J6z0EUHf7Wwd1EgsV
-	 j6LtXdoI3dRLMucgwgixegjZ9hH+sIrsofsEBqdv1j8LnTIr0B/FEARBC3pyLL+t/s4u9
-	 hB5eUCTQIab1Yq5ZrKEaJIPtcLfV4/hQzlGzYym+rBOOk8V6Z5+pI/gZFi6DB35fIlM27
-	 xt70dUJsQ7sPSQGN1g8I+Nv94naA62UgVdsv2ht3Ql018NXt+JXr6ETmF+H7t5BIQxRRl
-	 Os8ZAd5Kh5AeLS9xXuWsaUkE1aqXC68wWD0gjTrukexj7giKKAcekfR4dkr9T51Jprw==
+	t=1797385313;
+	b=c1h3fv9ZukwWCUVo8umpKqfzDZXnPS5WPvsA05EiE0FY+LebKCuomlunyt3wC8F8IfR5
+	 uJ2m2hTyevY/H0cW+7pav3qtUpNuw2bYYkhkp8RknAZW2QhkOzALpA5KZpFADh1a0HGzb
+	 e9S2asSudUg8sMPo++QYE2u4iTZ2tsY6WGrSJWfhGOxLuRptZujoiYEEi0qVpfQwjdf8Q
+	 EThQl69sYKBfzcoSifU6uV1b5q1XpFEAPT3KS2plzoIEbwzAa8Zkx5FknRcWvh6/0vVzN
+	 Kf7SBQjSVMaNvtKKAfZR/nn0M/JipN6+B1D0uAutraKoW1wblIak1iuafxpQpJW8qZA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385308;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385313;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:
 	 X-Developer-Key;
-	bh=PTPf12C9D87VdGM8/8MBeuVxfwcUWSAKWL20HF27TMI=;
-	b=MocXG4vOAOha1xs674htwQplXY3rib1w3tL9UYTzA2OCzwfU0QErouoIHZ9a/j0Rb9jd
-	 NF21/Xnm6TlUY3niFA4Uck4J9pC0MmPTn6jrmtbjZ5CNmMlg46eH+iKohyP5B0puZeCJi
-	 sIayRyxdTJeGG5Rvy9ZhRTsqLpLkYoaSqNyQq9gp+wHuNTa9Xt29y+XqoB9+GCfYOUvUb
-	 3kLxHAf+n5Q+v6Alu+a0QQUrmraxhkui2Fstjs07bLaqJp4DNhqFScGa3Hnbi6z4c8kSB
-	 7D1Lmcx1H0AnqVZK6ojJ76HXmWDeVj7XHrwXXCeuU4397qBIX1oEMfV1sYHYr3Gunig==
+	bh=e0NOUT/f2Ddsgu3GQIqpRBT1GiDJQU0SvviBUs7ob10=;
+	b=tAnTT2H02fQd9/AzRQ0yUrNgUrCjXIVXh54l+5N1YyGLzJziVOWUS+0EsDnd78r++Cvz
+	 LfVL7KAx63Bx0U82AUM6IPt13Jyyf62fRFdXthRrRTEEmyWRbrtCheMKyxmAUhYHDdrUg
+	 1xhZY7wrMPpGOtJQxeAnt/6C215cMhss3kxzYVlaK1v6XXF2meQt799wpeWMBGvj06tyQ
+	 Hlzw0TSL2x0uUdVcg9MAVab3WobfrTBMy/s9g+1B5ohtVcon1FLWIqOnI7TyZv41z8Ewz
+	 iZQVreplXuW70EKnJIIbOFBaE18Xri2jinL+BpeLFyAo1aCJh/NyMc9NJccjoQUqWDA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=fail header.from=kernel.org;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.222.171
-Received: from mail-qk1-f171.google.com (mail-qk1-f171.google.com [209.85.222.171])
+	arc=none smtp.remote-ip=209.85.222.180
+Received: from mail-qk1-f180.google.com (mail-qk1-f180.google.com [209.85.222.180])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 40D1F606A324
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:41:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 40D1F606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 359FB606A324
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:41:52 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 359FB606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=quarantine dis=none) header.from=kernel.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-qk1-f171.google.com with SMTP id af79cd13be357-94c96db5e9aso147038685a.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:41:48 -0800 (PST)
+Received: by mail-qk1-f180.google.com with SMTP id af79cd13be357-93a40a9a01aso218399085a.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:41:52 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797385307; x=1797990107;
+        d=1e100.net; s=20260707; t=1797385311; x=1797990111;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=PTPf12C9D87VdGM8/8MBeuVxfwcUWSAKWL20HF27TMI=;
-        b=UB3pFUdi4o0+6tQsOxh5tvUICfcNgeuMFnYTA+sj+1FIqoQaJDCrpGqQye0AGM0+pL
-         66ZifHoUWhXQ+FZC/cIcjtUhONl9gOq5H0C8LGf6L7yTrRH1Q7xKNFKHWfy/FvVOGTQz
-         kWxhLRhJE7/MKfdsPq9VdSSIdv+xwjhtbVViaRCq1HBO1wJVxaJPyZSFA3awyz1AWqvG
-         zK+iPQ/QfeSHHo58/8KFeXnSa1uFIySd2SaNr1bSGBGTi/meTVFpy8Rl0XfDsGtg62Lb
-         rg+Tlx6dgNIxIEqizOJK/1kBSS/ykkkdBXG6yf0MOeoDEtPp01ujUtW7ZNukMT3wzhD4
-         kK1g==
-X-Forwarded-Encrypted: i=1; AL+hErE8t70qjB2NZVU4j9NTquNB5Gk4ZJZFr9zAHN4Pnd1H4JM0LJX9ILki3P1NFTSwNrpQP/28l4c2pKn8fcM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFpOxubKUyeEFcHzdtTxXRcVnpDS+c/qaKC8F6O/3VCaFiGxim9
-	6o7uklSqQUHKtifwu7VUod9MMq+h737g2HghtJdpEzxJVi6CP3T1/vIO
-X-Gm-Gg: AZFdTZemiP0uo88AqBBy0ccupZuuuCUQHfaCGXchWplFOtgmNJISr/PajgvsBUISqDp
-	DjZIOGRE314inju/fkOTjNWPmxPSCOH2RK9CiaXMTbw8lT3cMgijqNjVk2gBeJL0ly43DynrFXn
-	VF8X4ocAQaB9iLK/SW2Go9bNAJDfBMh6BnrJcrr78f1DidVNtBGPTm8GP6d+oruHwk96q1LA+V7
-	MxlpDglNXlpiqafB5vkm9iEEeKxmPqtNnmE4odLnETP2tp1l0uHSWBJotSU/hZfCVD6qpCtJe1a
-	4Yah0/T4PR/n5yKl9IK3r5hdo67wQIoOJ8efP+WaKjvYBB0DZhWKgDLlEUp6koK55ks8P1KGAvG
-	VL6gzxpKPTL1d3O2eLV0Iy43gRX2Qlsq4H4wf5YJ8L3/1Nv1tdMKn8i43QHbYIxCR3HfNs/gegS
-	cYaaBx7MQdpwq9KCB2zE2V6B3dk1TK97dr5joVNWKDr4E3y+fVkhq0cEetl5w6PWmHe+IMVlN6Q
-	yC7DwKHmfWkNY5jX3EqdoaHgRBQKHYOgFIs1nIQoO1CkOUm7OEdQtCFtQhTN6Gz7PuUPZqiKR15
-	LELtndfgQmHQ1MC3BiKOOgQ4d07HAxRZiIaNtmDa0jUHMspKA/WOFDwaz58iHQJnz0MOPQOtRND
-	rOAZC6SUEWiLaNMCVv5IY1fvF83FXfpgIRXxUJLEY3LEEdAHyJ/f5AHp6WE4ftX0lR5LlWI9gEg
+        bh=e0NOUT/f2Ddsgu3GQIqpRBT1GiDJQU0SvviBUs7ob10=;
+        b=J3wRfoixokKJO542ix72LnblHKliOdnDcIE4O2w3hc1VVvQ33QBrluGmMYgoZGIir6
+         R7UpXpfZcsFM4t+MidhWJwgVx+VhVYLgPjT9yqQ5Sc5ZWmB5oJQRSJGFzfju6+9KNtme
+         70a32Rur1LVw0zP7rRRuT6OefxIhAiaudmXYjKb43oMRQGPsgeiQrxoeX4L3zzCBsC5G
+         tOJ0hXlSNL+X4arzELz7TjW87tlo/lki/hkFqgixHt01+9kFb95JUhrZxl4F9x1QSlvg
+         OS//PSQRpXBX2M6phyOc8l8IkuCBOGQ+IdB4pwSOizl6nmNm7OTyAFvayH0w9ivhh4vN
+         RNTA==
+X-Forwarded-Encrypted: i=1; AL+hErGJqnZEop6WZNgQxAve85FsQZhzg6SY3+Gf90mj67Eq22JexwWLcOEoxXCP3oB7eMfvI7PIFXELdFRjMn8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFUlZGodFGCFjER4Y/BNUyCPmslTnvKRdp+kyKrrhh1UlgAmKkP
+	LT13Ovr+y9wmer+YjkItIbVQXlQd+dg3+zv/bkeBxGptBWuoNLK+NCwr
+X-Gm-Gg: AZFdTZdqqamD1sTuRhxFm6i8aGhw2kXwYY3wwzUFeiirV0MUSpaUeX+FM7qOOBV5hLV
+	6WXhWrP7TcDoNJc10ucfFgQ2OhajFHZurPlVcB52uQYxQtwsjzluecDt8nRo/srEfy+2Wenmgy4
+	Ux7bOgUNhHAa/kaYnOTK2FsFKiUYuVfvQnDCnxuWPO4CUHoPnC1QkPJX7BmJ7UUzbyklNTDqTLV
+	wy+i4thCDAaNBqNFETsfISfY5cYdbicvrzQ5uVlwpsZbfAwvpU76Jk6odj6dUPW7AtFRCAi/092
+	c6aYWm/J1eN1kvEquDzF16NTu0fvMHFPQqFkEfbKpbrsoMeEsuRftVkMpu5RsYPpaHFKiVgW8Wp
+	fo1j3oOVtTTLNqbAwY3smAW8F2w+dgLAogaDYQtqFcUi6+Z6jvaRVpXNXWrMT5XFE5WZXd6E481
+	T4Z/or991bAUUCw1C9xSal0cxi2yVV0buW/PxppiZRWA6V8JBO6yEUlZ5e87S/X5w1VgNwwo5zp
+	wAxZpYSapT9kOpQMAQUNrBrTqQoEdW1rha7WaYUXE9CRo7thkOPp8lyq0TiJCxJDz1y+b8MpVVa
+	l57LG1JZ+TOPepOdvmiDLg8bNvBod2f1t2X3999Ua66hx7i6xh+A2+SyfRFQ/gjQHONy833L8TE
+	geZ2SA1g0Jov6x8xI4nY7RF8p/EaLAlo2qcXEdSzf6uJtPg+oG07CkXqRHa0J8OJJAP9NnOmYgQ
 	==
-X-Received: by 2002:a05:620a:1729:b0:94c:8daf:e8c with SMTP id af79cd13be357-94d47cfb5a6mr243166185a.34.1797385307144;
-        Tue, 15 Dec 2026 17:41:47 -0800 (PST)
+X-Received: by 2002:a05:620a:7082:b0:94a:68ac:6232 with SMTP id af79cd13be357-94d7bce0343mr98426985a.1.1797385311184;
+        Tue, 15 Dec 2026 17:41:51 -0800 (PST)
 Received: from localhost ([199.170.132.196])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3ec831efsm75654385a.33.2026.12.15.17.41.46
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d3f26d6c1sm75230185a.38.2026.12.15.17.41.50
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 17:41:46 -0800 (PST)
+        Tue, 15 Dec 2026 17:41:50 -0800 (PST)
 From: Tamir Duberstein <tamird@kernel.org>
-Date: Tue, 15 Dec 2026 20:40:08 -0500
-Subject: [PATCH bpf-next v4 1/5] bpf: user_ringbuf: Handle position wrap
+Date: Tue, 15 Dec 2026 20:40:09 -0500
+Subject: [PATCH bpf-next v4 2/5] libbpf: ringbuf: Prevent missed wakeups
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,7 +81,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-bpf-ringbuf-fixes-v4-1-4cf8b13d31ed@kernel.org>
+Message-Id: <20261215-bpf-ringbuf-fixes-v4-2-4cf8b13d31ed@kernel.org>
 References: <20261215-bpf-ringbuf-fixes-v4-0-4cf8b13d31ed@kernel.org>
 In-Reply-To: <20261215-bpf-ringbuf-fixes-v4-0-4cf8b13d31ed@kernel.org>
 To: Andrea Righi <arighi@nvidia.com>, Andrii Nakryiko <andrii@kernel.org>, 
@@ -97,80 +97,182 @@ Cc: linux-kselftest@vger.kernel.org, Andrii Nakryiko <andriin@fb.com>,
  linux-kernel@vger.kernel.org, bpf@vger.kernel.org, 
  Andrew Werner <awerner32@gmail.com>
 X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2799; i=tamird@kernel.org;
- h=from:subject:message-id; bh=lHLIpEvgO6Rx56Ol0h7bjxFS7T3zyWEm/k08L58h0lQ=;
- b=owGbwMvMwCV2wYdPVfy60HTG02pJDNmKb/yNtSKZDLLe1d8//vPbrw8axTq/Nq1x2X5mvlgGG
- 3/CpRNtHRNZGMS4GCzFFFkSRQ/tTU+9vUc2891xmDmsTCBDpEUaGICAhYEvNzGv1EjHSM9U21DP
- 0EjHQMeYgYtTAKb64E9Ghs+H2Nf2fy8rrp735lXylITr6ZHNjo1hVxzt1i53mvFA6TLD/7K9xwL
- T0jw+FvSp8vRoXf2oPp1RtNbB7sVx8SU8k5658wMA
+X-Developer-Signature: v=1; a=openpgp-sha256; l=6840; i=tamird@kernel.org;
+ h=from:subject:message-id; bh=Sl4gl0oX8UiEzapaj0OIELW6TeWEX3bL9ZsN+8yubb0=;
+ b=owGbwMvMwCV2wYdPVfy60HTG02pJDNmKb/w7Z2nzK3Cs/mJ8+cuxaaYCEVp9jb7/V8+bvPnLy
+ mu7VDZt7pjIwiDGxWAppsiSKHpob3rq7T2yme+Ow8xhZQIZIi3SwAAELAx8uYl5pUY6Rnqm2oZ6
+ hkY6BjrGDFycAjDVP2MZGTbzsKhy/XFi3t1h0H2YaQ57pLTwoydbQlUtGR2cdnPpRTMyfDG6Iml
+ 085iY+YyeXYu6fqyMbzQuFFsuefao7vfdn+zteAA=
 X-Developer-Key: i=tamird@kernel.org; a=openpgp;
  fpr=5A6714204D41EC844C50273C19D6FF6092365380
 
-User ring buffer positions are unsigned long counters, but
-__bpf_user_ringbuf_peek() widens them to u64 before comparing and
-subtracting them. On 32-bit systems, producer_pos wrapping below
-consumer_pos therefore appears to move backwards and permanently stalls
-the ring.
+The ring buffer consumer lacked portable ordering between publishing
+its position and checking the producer's. Both sides could therefore
+miss each other's updates: the consumer could wait despite a queued
+record while the producer skipped its wakeup notification.
 
-Keep the positions word-sized and derive the available data with
-word-sized subtraction so the arithmetic wraps with the counters. Treat
-a zero span as empty and reuse the distance for the advertised-window
-check. Validate sample sizes before rejecting a window larger than the
-ring, preserving the documented -E2BIG result for oversized samples.
+Use compiler atomics and __atomic_thread_fence(__ATOMIC_SEQ_CST) to
+order the shared-memory accesses. The generic tools barrier fallback
+can be a compiler barrier and cannot supply portable StoreLoad ordering.
 
-Fixes: 205715673844 ("bpf: Add bpf_user_ringbuf_drain() helper")
+On arm64, the old tools helpers used STLR/LDAR, which ordered a release
+store before a subsequent acquire load. Compiler acquire loads can use
+LDAPR on RCpc targets without providing that extra ordering. The full
+fence makes the handshake independent of the selected acquire
+instruction.
+
+Fence after publishing progress and before checking for more records.
+Also fence before bounded and callback-error returns, so a later
+invocation completes the handshake. Retry a busy record once after the
+fence; its producer could otherwise commit it and skip notification
+based on the old consumer position.
+
+Document that bounded consumers and callbacks that terminate consumption
+must drain before waiting again.
+
+Fixes: bf99c936f947 ("libbpf: Add BPF ring buffer support")
+Reported-by: Andrew Werner <awerner32@gmail.com>
+Link: https://github.com/aya-rs/aya/commit/e2cf734490bc188bcedb1eac92d23d81123e42cd
 Reported-by: Sashiko <sashiko-bot@kernel.org>
-Closes: https://lore.kernel.org/bpf/20260614020552.022A11F000E9@smtp.kernel.org/
+Closes: https://lore.kernel.org/bpf/20260614015716.945AF1F000E9@smtp.kernel.org/
+Reviewed-by: Eduard Zingerman <eddyz87@gmail.com>
 Signed-off-by: Tamir Duberstein <tamird@kernel.org>
 ---
- kernel/bpf/ringbuf.c | 11 ++++++++---
- 1 file changed, 8 insertions(+), 3 deletions(-)
+ tools/lib/bpf/libbpf.h  | 23 +++++++++++++++++++++++
+ tools/lib/bpf/ringbuf.c | 36 +++++++++++++++++++++++-------------
+ 2 files changed, 46 insertions(+), 13 deletions(-)
 
-diff --git a/kernel/bpf/ringbuf.c b/kernel/bpf/ringbuf.c
-index f3c16a464c71..ebd8516dd082 100644
---- a/kernel/bpf/ringbuf.c
-+++ b/kernel/bpf/ringbuf.c
-@@ -748,9 +748,9 @@ const struct bpf_func_proto bpf_ringbuf_discard_dynptr_proto = {
+diff --git a/tools/lib/bpf/libbpf.h b/tools/lib/bpf/libbpf.h
+index 56300be81016..f629011776d8 100644
+--- a/tools/lib/bpf/libbpf.h
++++ b/tools/lib/bpf/libbpf.h
+@@ -1543,6 +1543,11 @@ struct ring;
+ struct user_ring_buffer;
  
- static int __bpf_user_ringbuf_peek(struct bpf_ringbuf *rb, void **sample, u32 *size)
- {
-+	unsigned long avail, cons_pos, prod_pos;
- 	int err;
- 	u32 hdr_len, sample_len, total_len, flags, *hdr;
--	u64 cons_pos, prod_pos;
+ /* Callback-based consumption is unsupported for BPF_F_RB_OVERWRITE maps. */
++/*
++ * A negative return stops consumption; non-negative values continue. Stopping
++ * can leave records queued without a new readiness notification. Before
++ * waiting for readiness again, consume until no records remain.
++ */
+ typedef int (*ring_buffer_sample_fn)(void *ctx, void *data, size_t size);
  
- 	/* Synchronizes with smp_store_release() in user-space producer. */
- 	prod_pos = smp_load_acquire(&rb->producer_pos);
-@@ -759,7 +759,8 @@ static int __bpf_user_ringbuf_peek(struct bpf_ringbuf *rb, void **sample, u32 *s
- 
- 	/* Synchronizes with smp_store_release() in __bpf_user_ringbuf_sample_release() */
- 	cons_pos = smp_load_acquire(&rb->consumer_pos);
--	if (cons_pos >= prod_pos)
-+	avail = prod_pos - cons_pos;
-+	if (!avail)
- 		return -ENODATA;
- 
- 	hdr = (u32 *)((uintptr_t)rb->data + (uintptr_t)(cons_pos & rb->mask));
-@@ -770,7 +771,7 @@ static int __bpf_user_ringbuf_peek(struct bpf_ringbuf *rb, void **sample, u32 *s
- 	total_len = round_up(sample_len + BPF_RINGBUF_HDR_SZ, 8);
- 
- 	/* The sample must fit within the region advertised by the producer position. */
--	if (total_len > prod_pos - cons_pos)
-+	if (total_len > avail)
- 		return -EINVAL;
- 
- 	/* The sample must fit within the data region of the ring buffer. */
-@@ -782,6 +783,10 @@ static int __bpf_user_ringbuf_peek(struct bpf_ringbuf *rb, void **sample, u32 *s
- 	if (err)
- 		return -E2BIG;
- 
-+	/* The advertised window must also fit within the ring buffer. */
-+	if (avail > ringbuf_total_data_sz(rb))
-+		return -EINVAL;
+ struct ring_buffer_opts {
+@@ -1559,6 +1564,20 @@ LIBBPF_API int ring_buffer__add(struct ring_buffer *rb, int map_fd,
+ 				ring_buffer_sample_fn sample_cb, void *ctx);
+ LIBBPF_API int ring_buffer__poll(struct ring_buffer *rb, int timeout_ms);
+ LIBBPF_API int ring_buffer__consume(struct ring_buffer *rb);
 +
- 	if (flags & BPF_RINGBUF_DISCARD_BIT) {
- 		/* If the discard bit is set, the sample should be skipped.
- 		 *
++/**
++ * @brief **ring_buffer__consume_n()** consumes up to a requested number of
++ * records from a ring buffer manager without event polling.
++ *
++ * @param rb A ring buffer manager object.
++ * @param n Maximum number of records to consume.
++ * @return The number of records consumed, or a negative error code on failure.
++ *
++ * Reaching the requested bound does not establish that every ring is empty.
++ * Records can remain queued without a new readiness notification. Before
++ * calling ring_buffer__poll() or waiting on ring_buffer__epoll_fd(), call
++ * ring_buffer__consume() until it returns 0.
++ */
+ LIBBPF_API int ring_buffer__consume_n(struct ring_buffer *rb, size_t n);
+ LIBBPF_API int ring_buffer__epoll_fd(const struct ring_buffer *rb);
+ 
+@@ -1641,6 +1660,10 @@ LIBBPF_API int ring__consume(struct ring *r);
+  * @param r A ringbuffer object.
+  * @param n Maximum number of records to consume.
+  * @return The number of records consumed, or a negative error code on failure.
++ *
++ * Reaching the requested bound does not establish that the ring is empty.
++ * Records can remain queued without a new readiness notification. Before
++ * waiting on ring__map_fd(), call ring__consume() until it returns 0.
+  */
+ LIBBPF_API int ring__consume_n(struct ring *r, size_t n);
+ 
+diff --git a/tools/lib/bpf/ringbuf.c b/tools/lib/bpf/ringbuf.c
+index 78fcb3df243f..4b4e73b50c30 100644
+--- a/tools/lib/bpf/ringbuf.c
++++ b/tools/lib/bpf/ringbuf.c
+@@ -270,17 +270,17 @@ static int64_t ringbuf_process_ring(struct ring *r, size_t n)
+ 	if (n == 0)
+ 		return 0;
+ 
+-	cons_pos = smp_load_acquire(r->consumer_pos);
+-	do {
++	cons_pos = __atomic_load_n(r->consumer_pos, __ATOMIC_ACQUIRE);
++	for (;;) {
+ 		got_new_data = false;
+-		prod_pos = smp_load_acquire(r->producer_pos);
++		prod_pos = __atomic_load_n(r->producer_pos, __ATOMIC_ACQUIRE);
+ 		while (prod_pos - cons_pos > 0) {
+ 			len_ptr = r->data + (cons_pos & r->mask);
+-			len = smp_load_acquire(len_ptr);
++			len = __atomic_load_n(len_ptr, __ATOMIC_ACQUIRE);
+ 
+-			/* sample not committed yet, bail out for now */
++			/* Retry a busy record once after publishing prior records. */
+ 			if (len & BPF_RINGBUF_BUSY_BIT)
+-				goto done;
++				break;
+ 
+ 			got_new_data = true;
+ 			cons_pos += roundup_len(len);
+@@ -290,20 +290,30 @@ static int64_t ringbuf_process_ring(struct ring *r, size_t n)
+ 				err = r->sample_cb(r->ctx, sample, len);
+ 				if (err < 0) {
+ 					/* update consumer pos and bail out */
+-					smp_store_release(r->consumer_pos,
+-							  cons_pos);
++					__atomic_store_n(r->consumer_pos, cons_pos,
++							 __ATOMIC_RELEASE);
++					__atomic_thread_fence(__ATOMIC_SEQ_CST);
+ 					return err;
+ 				}
+ 				cnt++;
+ 			}
+ 
+-			smp_store_release(r->consumer_pos, cons_pos);
++			__atomic_store_n(r->consumer_pos, cons_pos, __ATOMIC_RELEASE);
+ 
+ 			if (cnt >= n)
+ 				goto done;
+ 		}
+-	} while (got_new_data);
++		if (!got_new_data)
++			return cnt;
++
++		/*
++		 * Order the published consumer position before the next
++		 * producer-position load, whether below or in a later invocation.
++		 */
++		__atomic_thread_fence(__ATOMIC_SEQ_CST);
++	}
+ done:
++	__atomic_thread_fence(__ATOMIC_SEQ_CST);
+ 	return cnt;
+ }
+ 
+@@ -412,8 +422,8 @@ struct ring *ring_buffer__ring(struct ring_buffer *rb, unsigned int idx)
+ 
+ unsigned long ring__consumer_pos(const struct ring *r)
+ {
+-	/* Synchronizes with smp_store_release() in ringbuf_process_ring(). */
+-	return smp_load_acquire(r->consumer_pos);
++	/* Synchronizes with the release store in ringbuf_process_ring(). */
++	return __atomic_load_n(r->consumer_pos, __ATOMIC_ACQUIRE);
+ }
+ 
+ unsigned long ring__producer_pos(const struct ring *r)
+@@ -421,7 +431,7 @@ unsigned long ring__producer_pos(const struct ring *r)
+ 	/* Synchronizes with smp_store_release() in __bpf_ringbuf_reserve() in
+ 	 * the kernel.
+ 	 */
+-	return smp_load_acquire(r->producer_pos);
++	return __atomic_load_n(r->producer_pos, __ATOMIC_ACQUIRE);
+ }
+ 
+ size_t ring__avail_data_size(const struct ring *r)
 
 -- 
 2.56.1
