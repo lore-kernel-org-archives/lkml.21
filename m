@@ -1,55 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.54.127.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797455301;
-	b=A55jn8bJP+EdcqgEiTTQPjTmD5lLqrzxS31wu/QUtO5h6o+o09rwOzPS9GTiAO+RcL2I
-	 h7OxOfQ7o/SRkIze0r4rOxpl3Q9Kpbu/n+UyfAqnsoQ1zRZq7kx9aMvpi7+MxDxkhDu3H
-	 Dk6p3BjgOFBI9v1nHPM7+ghnlm4Yjz18VBvGM5XUgxGtO6R+0U0169J0mDciZEMwpFMCc
-	 QOe8n1t+q4sEIk/7DEm3DYKgMTGZ3FHrTnkvJ9NY6BK4Qxy1xCiRvWOcSWmjEi6AHfhaR
-	 k8kilTmvYI2CRwu5tGk8VRaLtn9WUm3GEMdneF7ys3PiWXVQKUMH7xZ24TPs6RpGNkg==
+	t=1797455505;
+	b=0qh4ie3S/lfPoIeEIwymFj4mapFUcEToJZn/gz4192CrMfZ2VYAzY7Yuq1//iTJC3UZ3
+	 UMT1BW+Rnc7i6+6SHUHc0CHeABxbSlFA3rUPgadLG+LsVKdjE0c/KWJa34Az83qPb/3Yc
+	 zlIQUwJyMVF1694ixMgy6dSYySJfnLvUv8BxQ4u19SzRf0xoOyg8GJ8KfZC1s3SwM25Sx
+	 CtRSTKXarDYknjvi6sjERXlCwWOqJwQD31YQaTZ3ncSQrBrnWF0vr0RVRDSKXPkMlkHoq
+	 nJGkALFDVG833+JOewW2rx77q3H+sv8RHkddYCFPIM8JuVBMvYlE2xZ7QzFLo/OepzQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797455301;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ww75dQeIEXPCtaLKUqQy8MZ7++ZtmDMELk2oByTA0N8=;
-	b=e9u3hx0+gPIKPRHR4LnG+VqC0c/ukvgIlscXtVHnF+CV1aRT1TC17W7hgq4ZRhpEEhJT
-	 wSLZZbYr/rPzlZ5gaWeXBewUluqPRu5kq2cGpgL+eBjhi3ECEP57LGoga4VIbPEvTx/6o
-	 AmxYG7+yzW6WlulYgcwAyugKyTvmv8Kih0d3G1TUqw34mp/GJwxV2HUM8r/mlJTipv9XP
-	 9N25rnFclZtu3G+SQjaiLkg1m90ID4U/61ENDyzDl8R37APH02duEkumkl1n+IIsxY56/
-	 fnRPtoM7Ph4wPoOj7ZqwLKWq2FCa0E+Z4WLTxoPClnMXf7AVZbOFTxowkzIhuir/BCA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455505;
+	h=DMARC-Filter:Received:DKIM-Signature:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding:X-Envelope-From;
+	bh=m2VC+4XV9F/Tpne4Hxf5Q5GFmryJqhaJjpIWNmi7rKs=;
+	b=JYOGhsIRwML4zrEknGgWQUIyPkKi8b+b0gP09ukD8xAtij9uXU5RqDsd9itr+1LEl+Z8
+	 vtCCJIp83xZq0am1DHaoPPnIG/pOXkY/11qeGIGKC1Lt0YQdbBj6jS9++Qh30wULbk0kg
+	 D6DFmVjnE3lMNnNEg8H29kXPHlUPyvmY+N/D0Z4cBgCcM3BzysTvROLrvmm+AV5AgqMgI
+	 KtknfyvE2NwXIHmgbxQvrd41071BfdkbDwAZ81NbLo62jPM3ThomGkxrMKWC2DZC80HTZ
+	 rhuankW5aFofFYoONBLlHE29uWsm8cnRq6e4wRxJDm0Wn1UDlr/a8dlEDiLiTBIY6qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=2Uy4sWIw;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=r-sc.ca;
+	spf=pass smtp.mailfrom=r-sc.ca;
+	dkim=pass header.d=r-sc.ca header.i=@r-sc.ca header.a=rsa-sha256 header.s=spacemail header.b=NqA7TF4u;
+	arc=none smtp.remote-ip=198.54.127.71
+Received: from out-zbxj-a71.jellyfish.systems (out-zbxj-a71.jellyfish.systems [198.54.127.71])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68B74606A6AC;
-	Wed, 16 Dec 2026 21:08:20 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68B74606A6AC
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 13665606A327
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:11:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 13665606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=r-sc.ca
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=r-sc.ca
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=2Uy4sWIw
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=Cc:To:From:Date:Message-ID;
-	bh=ww75dQeIEXPCtaLKUqQy8MZ7++ZtmDMELk2oByTA0N8=; b=2Uy4sWIwgWVHB3upJBAzJQc2z1
-	FDpLjKUbKciTQyme3y/0zHuxCPIxwE8Sbokc7XCf1B4mHW0Rdaf+USt7sWe39q7BQiaZwID2qWiPL
-	gFGSBiE7IKwc0rhVejqRpsbT+STIc+T0WPCfZJNBWd5wqSVKaRDq5I3TdkPPROa2RsXo1BA2Ohf6B
-	YDgI09zQ7cFm48voLcyK7hUM8vnp0E40rFK9xSbV2BR2GUWUuDNwLYdKerWFKM0S/4OEdBisQAg/K
-	Pw1LI+2PZypgvWjshaTbdhpmUPyP2t7bRPM3VChLsL6tup1czBi7fOVbsDAcV0+8D9K2/koYOD3et
-	DpTGWifEnBbJSb5nvEfxRZlQAZs/ryPhyucziHXXFYJazzJ1N87Oe1zbzcLhMJz9ANfDH/vJ58C65
-	fzOzk2ytMKwK4vMuWKCrTbzEzkQn89payDx/mdnNmVIDUY5+JHIYLVHHC1nyrakszSfbQ//YlNpEG
-	Ib5kL8VrqTjGrxVHPTR7oJ+X;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xdwEU-00000003pqS-0aoU;
-	Wed, 16 Dec 2026 21:08:18 +0000
-Message-ID: <443f363d-05a3-43fd-b3dd-fa55425728cb@samba.org>
-Date: Wed, 16 Dec 2026 22:08:17 +0100
+	dkim=pass (2048-bit key) header.d=r-sc.ca header.i=@r-sc.ca header.a=rsa-sha256 header.s=spacemail header.b=NqA7TF4u
+Received: from DESKTOP-290OH2S (d207-6-150-133.bchsia.telus.net [207.6.150.133])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mail.spacemail.com (Postfix) with ESMTPSA id 4jqRRr3LgXz2x99;
+	Wed, 16 Dec 2026 21:11:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=r-sc.ca;
+	s=spacemail; t=1797455497;
+	bh=m2VC+4XV9F/Tpne4Hxf5Q5GFmryJqhaJjpIWNmi7rKs=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=NqA7TF4uSGEUSrG0uZBdKWvK5heoIIX3rbYFT5HmBD5VH55UZKP3dlMnPCcbzfEly
+	 k+5krNOV135x84MIn3rLYacc2m7M8dE0RtNUN2ro2Nq7AlESqvF90oQwK+iiRDomSN
+	 Jhz66gBa2DgL4nn2k/m1fhVMfvC7249cROplDxgOOQNVa37nXL2ACJXe4nDYEBnAWH
+	 Kef19s3L8717vWNq7gVtdBZEf/uGcOuhpELkFO9T2pE8hVNih9tCtyr1eX4GgGXR3K
+	 Btp/yuTMRyHXBbKqo2vJiBmfFo33I2gW2HXD81+zgd3eIcsoiISSh600EJQ2gUbOIO
+	 INJSwgG7s6p0w==
+From: Ross Cawston <ross@r-sc.ca>
+To: daniel@makrotopia.org
+Cc: kory.maincent@bootlin.com,
+	github@szelinsky.de,
+	o.rempel@pengutronix.de,
+	chad@monroe.io,
+	john@phrozen.org,
+	andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	edumazet@kernel.org,
+	kuba@kernel.org,
+	pabeni@redhat.com,
+	netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Ross Cawston <ross@r-sc.ca>
+Subject: Re: [PATCH] net: pse-pd: do not re-enable the PI being disabled
+Date: Wed, 16 Dec 2026 14:11:25 -0700
+Message-ID: <20261216211125.2152-1-ross@r-sc.ca>
+X-Mailer: git-send-email 2.55.0.windows.5
+In-Reply-To: <ffd0ced13f1d9de3e73d8136ec93f890fac80f79.1797334293.git.daniel@makrotopia.org>
+References: <ffd0ced13f1d9de3e73d8136ec93f890fac80f79.1797334293.git.daniel@makrotopia.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,58 +79,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v2 0/2] smb: smbdirect: don't use the iWarp port mapper
-From: Stefan Metzmacher <metze@samba.org>
-To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
-Cc: linux-cifs@vger.kernel.org, Paulo Alcantara <pc@manguebit.org>,
- linux-rdma@vger.kernel.org, samba-technical@lists.samba.org,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org,
- Tom Talpey <tom@talpey.com>, Namjae Jeon <linkinjeon@kernel.org>
-References: <cover.1796244426.git.metze@samba.org>
- <CAKYAXd9DscctwO9nE-GrcNC8NOH40j9aieFY0dhcvG6SguYaAA@mail.gmail.com>
- <cec4cdd6-ded1-49ef-b22d-bd2fbce22683@samba.org>
-Content-Language: en-US
-In-Reply-To: <cec4cdd6-ded1-49ef-b22d-bd2fbce22683@samba.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+X-Envelope-From: ross@r-sc.ca
 
-Hi Jason, hi Leon,
+On Tue, 15 Dec 2026 11:38:01 +0000, Daniel Golle wrote:
+> Under software power control, _pse_pi_disable() retries power delivery
+> in the PI's power domain right after the driver has turned the PI off.
+> Its callers only clear admin_state_enabled or isr_pd_detected once
+> _pse_pi_disable() returns, so the retry still sees the PI as admin
+> enabled with a PD detected but powered off, and enables it again.
 
-> Am 03.12.26 um 03:46 schrieb Namjae Jeon via samba-technical:
->> On Thu, Dec 3, 2026 at 5:49 AM Stefan Metzmacher <metze@samba.org> wrote:
->>>
->>> Hi Paulo, hi Namjae, hi Jason, hi Leon,
->>>
->>>    - "RDMA/cma: introduce rdma_set_iwpm()" lets the upper layer decide
->>>      whether the iWarp port mapper is used for an rdma_cm_id. If iwpmd
->>>      is running, every listening and connecting iWarp cm_id gets its
->>>      port mapped, and a connect asks the remote iwpmd for the mapped
->>>      port of the remote listener. For kernel users with a well known
->>>      port, like smbdirect with port 5445, that's more harmful than
->>>      helpful: if the iwpmd state on both sides doesn't match the actual
->>>      listeners, e.g. a listener created before iwpmd was started, the
->>>      connection goes to a mapped port nobody listens on, while it works
->>>      fine without iwpmd.
->>>
->>>    - smbdirect uses rdma_set_iwpm(false), so iWarp devices always listen
->>>      on and connect to the requested port 5445.
->>>
->>> Jason, Leon: the first patch is needed by the smbdirect change, so I'd
->>> like to take it through the smb tree with your Ack, if that's fine
->>> with you, like "RDMA/core: introduce rdma_restrict_node_type()" for
->>> v7.0.
->> Looks good to me.
->> I’ll take this series through the ksmbd tree once they have acked the
->> first patch.
-> 
-> Any chance to have a look soon in order to get this prepared before the
-> 7.5 merge windows?
+Hi Daniel,
 
-Any chance to ack this:
+I hit the same bug in October, and have a fix for it on the list:
+https://lore.kernel.org/netdev/20261019220835.613-1-ross@r-sc.ca/
 
-https://lore.kernel.org/linux-rdma/ceddd25102b96870e9546646bae8515166b60c14.1796244426.git.metze@samba.org/
+Instead of skipping the PI, v2 moves the retry out of _pse_pi_disable()
+into its callers, as Kory asked on v1, so that it runs after they clear
+admin_state_enabled or isr_pd_detected. That also covers the nested
+retry that Sashiko describes first on your patch.
 
-Thanks!
-metze
+The other two problems it reports, PIs turned off for a PI of higher
+priority being powered again by the retry, and the recursion, are still
+there with v2. I have two more patches for those: they select the PIs to
+turn off first, turn them off without a retry, and then request the
+budget once.
 
+I told Kory I'd send them as v3 after a test on my switch with two
+RTL8239s and a tight budget, and haven't got to it since, sorry. I'll
+rebase them on net-next, where Carlo's series changed the same code,
+test them, and send the three as v3.
+
+Would you be fine with going with that series? A test on your hardware
+would be very welcome then. Which PSE controller do you see this on?
+
+Ross
