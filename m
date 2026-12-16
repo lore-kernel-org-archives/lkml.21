@@ -1,66 +1,66 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381993;
-	b=o8hdKRwEayYnYEa/4lLyEQnVvii4Zql3dnASjAI9stAUpZudGadSlQtyC9BpcIgzg/in
-	 0uMTvjMYyfWEnAropX1UO/cWooQJNbU69kYILWysuK0PSgD5vLy/hqQyR0ei3hPA7bFsG
-	 Z8nfCR323NHj0lh3+tYT8axyp8mCnbKwDMPug65DQ6Jk7CHDZIeZ8zHbuOmPX2Eee/R6A
-	 h7rrJObabedjNTWBJvEF6or41DcJNUy9h5aKthsJlMsNtRa/ncrtzDkcRm3fZd+fwYubl
-	 VmV7Zg8/NsIokwI3rKDZgTLtbK2rwgkKR+cu3CKZPMbexuoiTMt27d5k005VR56Kgfw==
+	t=1797381996;
+	b=ReShxpj61QCS8a9MRTmmfMbRP9jWQn2jlP1NLDKc1iPdxDBJh5o9Feoz0wqFqXrWqkCj
+	 nbGfK35O9RnvRl2BRitUnE3HNpHJshRsRkYrujGT1KNCfJZhbwCRDc3OhSNYveEStPe0g
+	 sa/znp/1UkWNMnydr0wWo8bfJ3zXq3LfnHTL4/B4zHrnnfonRrsUR826NKWO9dK6wo01D
+	 RS5L+rcRkorGABV8lR7cAMONNoftibv/wyz+/P2RRO/JckbHCf16HLVYK0OIo9b4JOh+H
+	 fnab3WxZ9IEtFP6QBZ6Sd2uz08y85t6r6yJjw99w2g/xGUZMjLUYtY6LdQMJSnR7qgA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381993;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381996;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=J9Y1kysi2NOKxMM3wC84RhPDoiJh/LHWsAb+urLyqfQ=;
-	b=KCdNtWD+E9dd7+TFaSSjeQW4r+rChD+aJ/gD6IThhFALvFNNYSkr6/IZVauSvMOjNW+s
-	 /VFH1nR+QmCMs2Gt8T4DuaMKiwtE3jpvNlctxF1qzlqIaRLOYDIJaE68IrXExn+spVsGF
-	 q0wZvQMYvbi84uZFWkU67DLMH0WbgDrAG6odPsMG5L9knNLMEA2gzUGE6HoiYTwweNzZ8
-	 zk0MLGJd/eIhRPMf3aT40VLlB/5n8r6nSzwTeHIAt6MPGSWdETRT346MkdGk1luWgzyOv
-	 wy5aMZNHOelHwWdYwxfyKo3CxEY5qMjHrVna728LPD4LBD8Mvv4EmKbz6WZMVJZY1yQ==
+	bh=LGqykZxnS7rxEC/N1SEYFpjLgBvzDSeINAUinXQ2QwM=;
+	b=zaNrt1CYiHbAsKgpd//eJJ86nJOumQZmts6KQ8M60pVU1B1Oe0tZAQ9uSoGjC16eg6gX
+	 qRFaEG3H6H+3LzF/OvuT2ydg5q4KjiVmy8BygzTntjRH8XTQC15Tp5uUBpGOGpVADUO/O
+	 ax9Wtc7z5kJ+HYaN9nCLc2eGr4qdbMcLV4it/WvYPdu0IB3jC10uJCb2cGz6G9lfD0E+c
+	 MVgTP+cRnEHcipfxv5BYAVYuRL+TfARaq9pB6H8HpvXXW1uzxWWC5g0S13s5qIQJU900P
+	 4Grd0lNtc+FS63m7yrjO5ttYwbU8hkvQSD2jQ2dwDvPjHWu6EvsLM5LnkoRYhil/3cg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oErNd1gm;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nu9v6ZZr;
 	arc=none smtp.remote-ip=192.198.163.4
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 832D0606A338;
-	Wed, 16 Dec 2026 00:46:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 832D0606A338
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F6CF60A2633;
+	Wed, 16 Dec 2026 00:46:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F6CF60A2633
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=oErNd1gm
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=nu9v6ZZr
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797381993; x=1828917993;
+  t=1797381997; x=1828917997;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=rrisfWJXr7g2P/AvqlJhTxMbVMAMPI8R1i3RPfCpnjE=;
-  b=oErNd1gm8mrOc+5JDJCYA3kE+0MV0gEeIpJ6ne0Ixu8Mg4pR2PVtWwkw
-   9BE2EayqWb6zFTLOtCAiWsWLl2EpHucvmnbZi6cHHdbdBuBjrIs9ta9Qc
-   J7SlFd0n4WKkc4TRksw1+qeH/+BqflDRGrJJ9g+QGiaSxQCIPXQ6UxJTi
-   bDJfYg6O+z6vIbawlnBnHxgnH5t7SKaF+4TZO4RLWAyU/6uhYtTofnhsA
-   deEsh+4F3IBsmPN3UBeNLSfyyuRy2vPzxXEEqZdeCYyWE5+j4orXHLD79
-   OjH/XblfgovsC98L1PEmWwQdBzYFTzjoOR7QLE1q69vY6BNbRUFgHZOqg
-   g==;
-X-CSE-ConnectionGUID: Jlw8pZ7YTmGV43j/yjNtVw==
-X-CSE-MsgGUID: 3pHSCt3FSBa9pyb/P3x5lQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="1220296"
+  bh=/Zq7o6g8pnIylTEBRLiBmLK07X1/EzBnMIrx2YaJLHA=;
+  b=nu9v6ZZrECyxPMe7eDeNr6Kqp5rAQiQGlf7a5biSYEAnL1XbUiDQdURP
+   iJW4jwG9tm3vOiH8sOo1alHfvPnVXSzIhCWI2unx6qxl+hrjI0JIETr9v
+   LCh/OxjLBHGy+K1XXOpHSn7e6BGd6apkhTK9KDYUAeQafi41ymcL8Zrav
+   emykXqOpbUCy1nEtGfivSBXGqouh1UWn6L3Ei8vq3cD/jLCA0M/SrLvga
+   PjaWfhKQoDz6CYIfXu7s+l1bCfYdeJ8AItRnts5U3PmFioEPitI60hPwX
+   MF1euis2ncuGP+JuRXlZjecKsJ+iN2wsSx29HcOXL+aKwvcsUIbBtztvC
+   w==;
+X-CSE-ConnectionGUID: en1ZkyDgTrW1mybr7WSGyA==
+X-CSE-MsgGUID: pbDk4sgsRmW1TrJm02WSNA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="1220391"
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="1220296"
+   d="scan'208";a="1220391"
 Received: from fmviesa008.fm.intel.com ([10.60.135.148])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:46:32 -0800
-X-CSE-ConnectionGUID: xrjfuhVsRrq4UzneoN3LAw==
-X-CSE-MsgGUID: sty4RL6BQjqi6bk0YtzO2w==
+  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:46:36 -0800
+X-CSE-ConnectionGUID: ABaMST2ZSra5XekWOG6abw==
+X-CSE-MsgGUID: 9P845f7rSZ6ve92bWTbnRQ==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17084787"
+   d="scan'208";a="17084831"
 Received: from jf.intel.com ([10.165.154.102])
-  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 16:46:31 -0800
+  by fmviesa008.fm.intel.com with ESMTP; 15 Dec 2026 16:46:35 -0800
 From: Ehab Ababneh <ehab.ababneh@intel.com>
 To: ilpo.jarvinen@linux.intel.com,
 	hansg@kernel.org,
@@ -80,9 +80,9 @@ Cc: ashok.raj.linux@gmail.com,
 	linux-trace-kernel@vger.kernel.org,
 	peterz@infradead.org,
 	sathyanarayanan.kuppuswamy@linux.intel.com
-Subject: [PATCH v4 04/18] platform/x86/intel/ifs: Use u64 to define the bits of IFS MSR registers
-Date: Tue, 15 Dec 2026 17:48:39 -0700
-Message-ID: <20261216004853.429364-5-ehab.ababneh@intel.com>
+Subject: [PATCH v4 14/18] platform/x86/intel/ifs: Add additional details sysfs interface
+Date: Tue, 15 Dec 2026 17:48:49 -0700
+Message-ID: <20261216004853.429364-15-ehab.ababneh@intel.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216004853.429364-1-ehab.ababneh@intel.com>
 References: <20261216004853.429364-1-ehab.ababneh@intel.com>
@@ -97,139 +97,111 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-From: Qiuxu Zhuo <qiuxu.zhuo@intel.com>
+From: Jithu Joseph <jithu.joseph@intel.com>
 
-The IFS (In-Field Scan) related MSR registers are all 64-bit wide.
-Use a single u64 within a struct to define the bits of an IFS MSR
-register in a more compact form, instead of using {u16, u32} for
-each bit, to enhance readability. union ifs_scan and union ifs_status
-keep a 32-bit lower half, whose layout differs between SAF
-generations, and define their upper 32 bits with a single u32.
+The MSR_LAST_SAF_WP register provides information about the core when
+the last WRMSR(ACTIVATE_SCAN) was executed. It is available only if
+enumerated in bits [10:9] of MSR_INTEGRITY_CAPABILITIES.
 
-No functional changes.
+Add a new sysfs interface, addnl_details_list, to user space to
+provide additional details about the last In-Field Scan testing. On
+parts that do not enumerate it (SAF_GEN=0), addnl_details_list reports
+0x0 for each CPU.
 
-Signed-off-by: Qiuxu Zhuo <qiuxu.zhuo@intel.com>
+Signed-off-by: Jithu Joseph <jithu.joseph@intel.com>
 Signed-off-by: Ehab Ababneh <ehab.ababneh@intel.com>
 Tested-by: Yi Lai <yi1.lai@intel.com>
 ---
- drivers/platform/x86/intel/ifs/ifs.h | 66 ++++++++++++++--------------
- 1 file changed, 33 insertions(+), 33 deletions(-)
+ drivers/platform/x86/intel/ifs/ifs.h     |  2 ++
+ drivers/platform/x86/intel/ifs/runtest.c |  4 ++++
+ drivers/platform/x86/intel/ifs/sysfs.c   | 24 ++++++++++++++++++++++++
+ 3 files changed, 30 insertions(+)
 
 diff --git a/drivers/platform/x86/intel/ifs/ifs.h b/drivers/platform/x86/intel/ifs/ifs.h
-index 0f5cdc1ad14d..f52287745366 100644
+index 1a5d55546345..db1f50dd8942 100644
 --- a/drivers/platform/x86/intel/ifs/ifs.h
 +++ b/drivers/platform/x86/intel/ifs/ifs.h
-@@ -156,26 +156,26 @@
- union ifs_scan_hashes_status {
- 	u64	data;
- 	struct {
--		u32	chunk_size	:16;
--		u32	num_chunks	:8;
--		u32	rsvd1		:8;
--		u32	error_code	:8;
--		u32	rsvd2		:11;
--		u32	max_core_limit	:12;
--		u32	valid		:1;
-+		u64	chunk_size	: 16,
-+			num_chunks	:  8,
-+			rsvd1		:  8,
-+			error_code	:  8,
-+			rsvd2		: 11,
-+			max_core_limit	: 12,
-+			valid		:  1;
- 	};
+@@ -140,6 +140,7 @@
+ #define MSR_CHUNKS_AUTHENTICATION_STATUS	0x000002c5
+ #define MSR_ACTIVATE_SCAN			0x000002c6
+ #define MSR_SCAN_STATUS				0x000002c7
++#define MSR_LAST_SAF_WP				0x000002c9
+ #define MSR_ARRAY_TRIGGER			0x000002d6
+ #define MSR_ARRAY_STATUS			0x000002d7
+ #define MSR_SAF_CTRL				0x000004f0
+@@ -335,6 +336,7 @@ struct ifs_device {
+ 
+ struct ifs_test_output {
+ 	u64	test_details;
++	u64	addnl_details;
+ 	int	test_result;
  };
  
- union ifs_scan_hashes_status_gen2 {
- 	u64	data;
- 	struct {
--		u16	chunk_size;
--		u16	num_chunks;
--		u32	error_code		:8;
--		u32	chunks_in_stride	:9;
--		u32	rsvd			:2;
--		u32	max_core_limit		:12;
--		u32	valid			:1;
-+		u64	chunk_size		: 16,
-+			num_chunks		: 16,
-+			error_code		:  8,
-+			chunks_in_stride	:  9,
-+			rsvd			:  2,
-+			max_core_limit		: 12,
-+			valid			:  1;
- 	};
- };
+diff --git a/drivers/platform/x86/intel/ifs/runtest.c b/drivers/platform/x86/intel/ifs/runtest.c
+index ae2c27755827..63c2e21a3435 100644
+--- a/drivers/platform/x86/intel/ifs/runtest.c
++++ b/drivers/platform/x86/intel/ifs/runtest.c
+@@ -196,6 +196,7 @@ static int doscan(void *data)
+ 	struct run_params *params = data;
+ 	union ifs_status status;
+ 	struct ifs_data *ifsd;
++	u64 saf_wp = 0;
+ 	int start, stop;
  
-@@ -183,21 +183,21 @@ union ifs_scan_hashes_status_gen2 {
- union ifs_chunks_auth_status {
- 	u64	data;
- 	struct {
--		u32	valid_chunks	:8;
--		u32	total_chunks	:8;
--		u32	rsvd1		:16;
--		u32	error_code	:8;
--		u32	rsvd2		:24;
-+		u64	valid_chunks	:  8,
-+			total_chunks	:  8,
-+			rsvd1		: 16,
-+			error_code	:  8,
-+			rsvd2		: 24;
- 	};
- };
+ 	ifsd = params->ifsd;
+@@ -222,9 +223,12 @@ static int doscan(void *data)
+ 	wrmsrq(MSR_ACTIVATE_SCAN, params->activate->data);
+ 	rdmsrq(MSR_SCAN_STATUS, status.data);
  
- union ifs_chunks_auth_status_gen2 {
- 	u64	data;
- 	struct {
--		u16	valid_chunks;
--		u16	total_chunks;
--		u32	error_code	:8;
--		u32	rsvd2		:24;
-+		u64	valid_chunks	: 16,
-+			total_chunks	: 16,
-+			error_code	:  8,
-+			rsvd2		: 24;
- 	};
- };
++	if (ifsd->generation)
++		rdmsrq(MSR_LAST_SAF_WP, saf_wp);
+ 	trace_ifs_status(ifsd->cur_batch, start, stop, status.data);
  
-@@ -216,8 +216,8 @@ union ifs_scan {
- 				u16	stop;
- 			} gen2;
- 		};
--		u32	delay	:31;
--		u32	sigmce	:1;
-+		u32	delay	: 31,
-+			sigmce	:  1;
- 	};
- };
+ 	pcpu_scan->test_details = status.data;
++	pcpu_scan->addnl_details = saf_wp;
  
-@@ -236,10 +236,10 @@ union ifs_status {
- 				u16	chunk_stop_index;
- 			} gen2;
- 		};
--		u32	error_code		:8;
--		u32	rsvd2			:22;
--		u32	control_error		:1;
--		u32	signature_error		:1;
-+		u32	error_code		:  8,
-+			rsvd2			: 22,
-+			control_error		:  1,
-+			signature_error		:  1;
- 	};
- };
+ 	return 0;
+ }
+diff --git a/drivers/platform/x86/intel/ifs/sysfs.c b/drivers/platform/x86/intel/ifs/sysfs.c
+index e600e325bf0c..c71e28adf3e3 100644
+--- a/drivers/platform/x86/intel/ifs/sysfs.c
++++ b/drivers/platform/x86/intel/ifs/sysfs.c
+@@ -193,6 +193,29 @@ static ssize_t cpus_ran_list_show(struct device *dev, struct device_attribute *a
+ }
  
-@@ -247,10 +247,10 @@ union ifs_status {
- union ifs_array {
- 	u64	data;
- 	struct {
--		u32	array_bitmask;
--		u16	array_bank;
--		u16	rsvd			:15;
--		u16	ctrl_result		:1;
-+		u64	array_bitmask		: 32,
-+			array_bank		: 16,
-+			rsvd			: 15,
-+			ctrl_result		:  1;
- 	};
+ static DEVICE_ATTR_RO(cpus_ran_list);
++
++static ssize_t addnl_details_list_show(struct device *dev, struct device_attribute *attr, char *buf)
++{
++	struct ifs_data *ifsd = ifs_get_data(dev);
++	struct ifs_test_output *pcpu_state;
++	int lcpu, len = 0;
++
++	for_each_cpu(lcpu, &ifsd->grp_cpumask) {
++		pcpu_state = per_cpu_ptr(ifsd->result_ptr, lcpu);
++		len += sysfs_emit_at(buf, len, "%s%#llx", (len > 0) ? " " : "",
++				     pcpu_state->addnl_details);
++	}
++
++	if (!len)
++		return sysfs_emit(buf, "none\n");
++
++	len += sysfs_emit_at(buf, len, "\n");
++
++	return len;
++}
++
++static DEVICE_ATTR_RO(addnl_details_list);
++
+ /* global scan sysfs attributes */
+ struct attribute *plat_ifs_attrs[] = {
+ 	&dev_attr_details.attr,
+@@ -203,6 +226,7 @@ struct attribute *plat_ifs_attrs[] = {
+ 	&dev_attr_status_list.attr,
+ 	&dev_attr_details_list.attr,
+ 	&dev_attr_cpus_ran_list.attr,
++	&dev_attr_addnl_details_list.attr,
+ 	NULL
  };
  
 -- 
