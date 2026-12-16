@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.13
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440398;
-	b=bl4jrrTgwy4iamzxDZAnUK+aKe8UavyzLrdzKNneW78BkaDXJImECI1o5gQScquWvniy
-	 p1a8sJ340gGvJA36jxCFqD8W41+yLAEBXrzZtr6gjAz10sBYTInPbIw3oBIt5o+aOxde4
-	 Qt5IjmW4YQJ2l8ipftr99CdciM7giASQ3cnQpLp3b3Ngdo4PAJB8he9qrEazFlO/okU32
-	 Z1n9MeCdoUeRU3Dah1tcnZLBFVXT7YWhKrQYpOxQ1n7kbLmA1mmwggZjtyYzdIUTYOCnX
-	 zDqGGF9Pjo6+zM9whATsz96iYQeqWSaVgDcgAugbsC2PPSqcQvFP2zu87ldCVijKxHw==
+	t=1797440407;
+	b=x3xIsY8fPTo1VcNYO7R2uFtd8PHUhHcTU2unlWmyqrk3/FyCwJY0mYwKEbjyFmHuArLW
+	 IXbr4mGYtN1uTpkGQi0zj8IrFtEJ3A6SwYSxBGDDm+6lvWj4gXwXXdAIIZ5dhsGoeEDPV
+	 R8DMaPcK8AyKtg2pfqojNW0AKe6U+bUOEBJOyzWXIZesgt5gxXVDthXd/Bv/kyhSF49bQ
+	 qIz4wSTyhgIcUwa/3XCFQinTAE0EGTchb2HKwZdYX9hr7QxCAjNLPtDRTFOuN7q00q+WM
+	 Nt/F7fNa4s5qcBWHCc2NHIldm892R75oxD0lxtXLxqCobRmc/a0M32dZMDqs2hNPN6A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440398;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440407;
 	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
 	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
 	 In-Reply-To:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=pWCbqpEKCe5CD/zVpJrvBhHUoZvnZOqSg+LoFrxtsFk=;
-	b=QmZR77BgYqos1Lzpeu4wp7QtqsnS1hvI5xRd/qzV5S1wedX5bBJvO9L4X9lsJckzaH4N
-	 OqNLqYX8xiKKNcD390PQfy9BvDfJVXvCgoOi+ox3lswrSpMIAVryGu7jG2hRyX2yXvlxU
-	 H873GFdMU6lmkh/Ke5roNoAyOFRMnEiGkZ5U49gitHzktHTJedHJFFN+QMkrJc2xLOpMi
-	 2wR3YuEKFJUF9AjHNM3PIDZdWtY4m30vNGasAI7s3R/RKR5cMcU4zX8N7cT0ORTe4/U5f
-	 97loXd4XkYA+qp3+UbLH/6tBWdqwMNC+4A0S52UGVPLgUjAAKVmTmbvl0bvLWDmtJvQ==
+	bh=6wLqpkltLUUw93+jNKd72jluAVOWif2wu3DUQFoyP00=;
+	b=gbW/52A5T0lPPmsvBnFr9IZaedXZTkYr1c7G/PIcKfxXv48zmVM78PrrOtwXRd0f0plX
+	 GsVNPtGQdGpPfycL6pwON4FsunGg1XonazMYe0KP4mLLgtz45eULBRlEw9NmR5FUYQpQD
+	 2kRLrCJNkOotbjIuKnVwMMZkbDQHw+kFN3WNm1PPU6Sg5k4nvrOL6Y2M2s2lfzx9Oe4du
+	 9BvR7gDeFvD6pxJncbGtk1FB/X4q2fFrB1BZdLKo1gKbp+y4cMuwUBO+rnplaA4JaGD8z
+	 UZFFtxOkY7xmwA/ql0jleYkPhswCUr3Z6du+ip6r6y5OloYQ3ISP5ksMLqGL577UphA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.dev;
 	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ij3d1Mv0;
-	arc=none smtp.remote-ip=91.218.175.13
-Received: from mta0.migadu.com (out-13.mta0.migadu.com [91.218.175.13])
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lfYMjdHs;
+	arc=none smtp.remote-ip=91.218.175.21
+Received: from mta0.migadu.com (out-21.mta0.migadu.com [91.218.175.21])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68140606A324
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:59:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68140606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6AA09606A321
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:00:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6AA09606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=ij3d1Mv0
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=lfYMjdHs
 X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=NQAWa97EbyHfN6k3JKcAGd5wmJOc6Rb05gyA+8G46tU=;
+DKIM-Signature: a=rsa-sha256; bh=qe82oRclf/R2+F8JLrYsUznujOC6Uw9fRL+Ujr9yP1o=;
  c=simple/simple; d=linux.dev;
  h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797440395; v=1; x=1798045195;
- b=ij3d1Mv0k6birWIstTquc78dlbk3IXob0zg4qKvYLSifbswgjWZPgCVAP07ESVFwfuc0qlte
- NPMb+ZqJ171dAguqa5TVDzLO5F/WE+nRfhKkDnGqxDA+w2M6ZJADGowcVxXmFX8s3SNr1wS/wfU
- LaC+OpBSaGhD9y9zRRpzfP1Q=
+ t=1797440404; v=1; x=1798045204;
+ b=lfYMjdHsLWUuWqZf3WZCQQXCBI8Gjsi5bjINuQrL5D4Pge/bbuhGaSgZPVZTC314zMLkAXom
+ sCBicuN/9SYLZdxk3Q1yl5epG+xk67uyNZaRZvTM3/EoKEZj/fk1O9A3HpJ9BEClI0oY98fEJDv
+ 3I2vHDi7KTCI3LR74sTD8ktw=
 X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id afe4552b5e296dc1;
-	Wed, 16 Dec 2026 16:59:55 +0000
-X-Mizu-Trace-ID: afe4552b5e296dc1
+Received: by smtp.migadu.com with ESMTPS id a599440933937736;
+	Wed, 16 Dec 2026 17:00:03 +0000
+X-Mizu-Trace-ID: a599440933937736
 X-Migadu-Flow: FLOW_OUT
 From: Ze Huang <huang.ze@linux.dev>
-Date: Thu, 17 Dec 2026 00:58:44 +0800
-Subject: [PATCH v2 2/4] pinctrl: k230: Select GPIO mode when a line is
- requested
+Date: Thu, 17 Dec 2026 00:58:45 +0800
+Subject: [PATCH v2 3/4] riscv: dts: canaan: Add GPIO controllers for K230
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,7 +61,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261217-zehuang-k230-b4-gpio-v2-2-e12d4ad43fe9@linux.dev>
+Message-Id: <20261217-zehuang-k230-b4-gpio-v2-3-e12d4ad43fe9@linux.dev>
 References: <20261217-zehuang-k230-b4-gpio-v2-0-e12d4ad43fe9@linux.dev>
 In-Reply-To: <20261217-zehuang-k230-b4-gpio-v2-0-e12d4ad43fe9@linux.dev>
 To: Linus Walleij <linusw@kernel.org>, 
@@ -76,100 +75,148 @@ Cc: linux-gpio@vger.kernel.org, linux-kernel@vger.kernel.org,
  linux-riscv@lists.infradead.org, devicetree@vger.kernel.org, 
  Ze Huang <huang.ze@linux.dev>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797440336; l=2645;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797440336; l=4625;
  i=huang.ze@linux.dev; s=20260704; h=from:subject:message-id;
- bh=NQAWa97EbyHfN6k3JKcAGd5wmJOc6Rb05gyA+8G46tU=;
- b=1xFJrQ8AHzAdKKVCIfbhTIGEMR9ns45uYIJSwFlAJQkCTHn+xZwXWlnfw4h8w1DDcRLrXxWhg
- B0kA5EkQe9GBrdhkK2B0wKlC5zmHvouUG+dkQddQ9pAY4aIm1LyA2gU
+ bh=qe82oRclf/R2+F8JLrYsUznujOC6Uw9fRL+Ujr9yP1o=;
+ b=DGkKsAzIjVC+8DgsUNwL7ywcmLKHbVfVE0P3Vk8NIyBtjenrjSqHh5wCPZdPl5n2/T6zNfDjf
+ PijXMFlpvPCBHzewaVEgyI1sg6gDWGzlFjeTyu/HpRPf4Slq4CilZMj
 X-Developer-Key: i=huang.ze@linux.dev; a=ed25519;
  pk=pSsISLZF2ubEjJRmslsa6Ps4W3yAuPY7yaircQTlQQU=
 
-Select mux 0 and enable both pad buffers when gpiolib requests a line.
-The DW APB GPIO controller controls the line direction.
+The K230 SoC contains two Synopsys DesignWare APB GPIO controllers,
+GPIO0 at 0x9140b000 and GPIO1 at 0x9140c000, with 32 lines each.
 
-Treat a nonempty function as GPIO when all its pins use mux 0, so strict
-controllers accept GPIO-only DT states. Return -ENOTSUPP for unsupported
-GPIO persistence.
+Map the lines to the pinctrl pins with gpio-ranges, so that requesting a
+GPIO switches the pad to its GPIO function through the pinctrl driver.
 
 Signed-off-by: Ze Huang <huang.ze@linux.dev>
 ---
- drivers/pinctrl/pinctrl-k230.c | 44 ++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 44 insertions(+)
+ arch/riscv/boot/dts/canaan/k230.dtsi | 112 +++++++++++++++++++++++++++++++++++
+ 1 file changed, 112 insertions(+)
 
-diff --git a/drivers/pinctrl/pinctrl-k230.c b/drivers/pinctrl/pinctrl-k230.c
-index 668bb3c4dfbd..48e9fab6a8d7 100644
---- a/drivers/pinctrl/pinctrl-k230.c
-+++ b/drivers/pinctrl/pinctrl-k230.c
-@@ -20,6 +20,7 @@
- #include "pinconf.h"
+diff --git a/arch/riscv/boot/dts/canaan/k230.dtsi b/arch/riscv/boot/dts/canaan/k230.dtsi
+index 6dcb628a960b..86929ad3c528 100644
+--- a/arch/riscv/boot/dts/canaan/k230.dtsi
++++ b/arch/riscv/boot/dts/canaan/k230.dtsi
+@@ -109,6 +109,118 @@ sysclk: clock-controller@91102000 {
+ 			#clock-cells = <1>;
+ 		};
  
- #define K230_NPINS 64
-+#define K230_MUX_GPIO 0
- 
- #define K230_SHIFT_ST		(0)
- #define K230_SHIFT_DS		(1)
-@@ -356,6 +357,8 @@ static int k230_pinconf_set_param(struct pinctrl_dev *pctldev, unsigned int pin,
- 		else
- 			val &= ~K230_PC_SL;
- 		break;
-+	case PIN_CONFIG_PERSIST_STATE:
-+		return -ENOTSUPP;
- 	default:
- 		return -EINVAL;
- 	}
-@@ -458,11 +461,52 @@ static int k230_set_mux(struct pinctrl_dev *pctldev, unsigned int selector,
- 	return 0;
- }
- 
-+static bool k230_function_is_gpio(struct pinctrl_dev *pctldev,
-+				  unsigned int selector)
-+{
-+	struct k230_pinctrl *info = pinctrl_dev_get_drvdata(pctldev);
-+	const struct k230_pmx_func *func = &info->functions[selector];
-+	bool has_pins = false;
-+	unsigned int i, j;
++		gpio0: gpio@9140b000 {
++			compatible = "canaan,k230-gpio", "snps,dw-apb-gpio";
++			reg = <0x0 0x9140b000 0x0 0x1000>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			clocks = <&sysclk K230_LS_GPIO_APB_GATE>,
++				 <&sysclk K230_LS_GPIO_DEBOUNCE_RATE>;
++			clock-names = "bus", "db";
++			resets = <&rst RST_GPIO_APB>;
 +
-+	for (i = 0; i < func->ngroups; i++) {
-+		const struct k230_pin_group *grp = &info->groups[func->group_idx[i]];
++			status = "disabled";
 +
-+		for (j = 0; j < grp->num_pins; j++) {
-+			if (grp->data[j].func != K230_MUX_GPIO)
-+				return false;
-+			has_pins = true;
-+		}
-+	}
++			gpio0_porta: gpio-port@0 {
++				compatible = "snps,dw-apb-gpio-port";
++				reg = <0>;
++				gpio-controller;
++				#gpio-cells = <2>;
++				ngpios = <32>;
++				interrupt-controller;
++				#interrupt-cells = <2>;
++				interrupts = <32 IRQ_TYPE_LEVEL_HIGH>,
++					     <33 IRQ_TYPE_LEVEL_HIGH>,
++					     <34 IRQ_TYPE_LEVEL_HIGH>,
++					     <35 IRQ_TYPE_LEVEL_HIGH>,
++					     <36 IRQ_TYPE_LEVEL_HIGH>,
++					     <37 IRQ_TYPE_LEVEL_HIGH>,
++					     <38 IRQ_TYPE_LEVEL_HIGH>,
++					     <39 IRQ_TYPE_LEVEL_HIGH>,
++					     <40 IRQ_TYPE_LEVEL_HIGH>,
++					     <41 IRQ_TYPE_LEVEL_HIGH>,
++					     <42 IRQ_TYPE_LEVEL_HIGH>,
++					     <43 IRQ_TYPE_LEVEL_HIGH>,
++					     <44 IRQ_TYPE_LEVEL_HIGH>,
++					     <45 IRQ_TYPE_LEVEL_HIGH>,
++					     <46 IRQ_TYPE_LEVEL_HIGH>,
++					     <47 IRQ_TYPE_LEVEL_HIGH>,
++					     <48 IRQ_TYPE_LEVEL_HIGH>,
++					     <49 IRQ_TYPE_LEVEL_HIGH>,
++					     <50 IRQ_TYPE_LEVEL_HIGH>,
++					     <51 IRQ_TYPE_LEVEL_HIGH>,
++					     <52 IRQ_TYPE_LEVEL_HIGH>,
++					     <53 IRQ_TYPE_LEVEL_HIGH>,
++					     <54 IRQ_TYPE_LEVEL_HIGH>,
++					     <55 IRQ_TYPE_LEVEL_HIGH>,
++					     <56 IRQ_TYPE_LEVEL_HIGH>,
++					     <57 IRQ_TYPE_LEVEL_HIGH>,
++					     <58 IRQ_TYPE_LEVEL_HIGH>,
++					     <59 IRQ_TYPE_LEVEL_HIGH>,
++					     <60 IRQ_TYPE_LEVEL_HIGH>,
++					     <61 IRQ_TYPE_LEVEL_HIGH>,
++					     <62 IRQ_TYPE_LEVEL_HIGH>,
++					     <63 IRQ_TYPE_LEVEL_HIGH>;
++				gpio-ranges = <&pinctrl 0 0 32>;
++			};
++		};
 +
-+	return has_pins;
-+}
++		gpio1: gpio@9140c000 {
++			compatible = "canaan,k230-gpio", "snps,dw-apb-gpio";
++			reg = <0x0 0x9140c000 0x0 0x1000>;
++			#address-cells = <1>;
++			#size-cells = <0>;
++			clocks = <&sysclk K230_LS_GPIO_APB_GATE>,
++				 <&sysclk K230_LS_GPIO_DEBOUNCE_RATE>;
++			clock-names = "bus", "db";
++			resets = <&rst RST_GPIO_APB>;
 +
-+static int k230_gpio_request_enable(struct pinctrl_dev *pctldev,
-+				    struct pinctrl_gpio_range *range,
-+				    unsigned int pin)
-+{
-+	struct k230_pinctrl *info = pinctrl_dev_get_drvdata(pctldev);
-+	int ret;
++			status = "disabled";
 +
-+	/* Select GPIO and let the GPIO controller drive direction. */
-+	ret = regmap_update_bits(info->regmap_base, pin * 4,
-+				 K230_PC_SEL | K230_PC_IE | K230_PC_OE,
-+				 (K230_MUX_GPIO << K230_SHIFT_SEL) |
-+				 K230_PC_IE | K230_PC_OE);
-+	if (!ret)
-+		k230_pins[pin].drv_data = NULL;
++			gpio1_porta: gpio-port@0 {
++				compatible = "snps,dw-apb-gpio-port";
++				reg = <0>;
++				gpio-controller;
++				#gpio-cells = <2>;
++				ngpios = <32>;
++				interrupt-controller;
++				#interrupt-cells = <2>;
++				interrupts = <64 IRQ_TYPE_LEVEL_HIGH>,
++					     <65 IRQ_TYPE_LEVEL_HIGH>,
++					     <66 IRQ_TYPE_LEVEL_HIGH>,
++					     <67 IRQ_TYPE_LEVEL_HIGH>,
++					     <68 IRQ_TYPE_LEVEL_HIGH>,
++					     <69 IRQ_TYPE_LEVEL_HIGH>,
++					     <70 IRQ_TYPE_LEVEL_HIGH>,
++					     <71 IRQ_TYPE_LEVEL_HIGH>,
++					     <72 IRQ_TYPE_LEVEL_HIGH>,
++					     <73 IRQ_TYPE_LEVEL_HIGH>,
++					     <74 IRQ_TYPE_LEVEL_HIGH>,
++					     <75 IRQ_TYPE_LEVEL_HIGH>,
++					     <76 IRQ_TYPE_LEVEL_HIGH>,
++					     <77 IRQ_TYPE_LEVEL_HIGH>,
++					     <78 IRQ_TYPE_LEVEL_HIGH>,
++					     <79 IRQ_TYPE_LEVEL_HIGH>,
++					     <80 IRQ_TYPE_LEVEL_HIGH>,
++					     <81 IRQ_TYPE_LEVEL_HIGH>,
++					     <82 IRQ_TYPE_LEVEL_HIGH>,
++					     <83 IRQ_TYPE_LEVEL_HIGH>,
++					     <84 IRQ_TYPE_LEVEL_HIGH>,
++					     <85 IRQ_TYPE_LEVEL_HIGH>,
++					     <86 IRQ_TYPE_LEVEL_HIGH>,
++					     <87 IRQ_TYPE_LEVEL_HIGH>,
++					     <88 IRQ_TYPE_LEVEL_HIGH>,
++					     <89 IRQ_TYPE_LEVEL_HIGH>,
++					     <90 IRQ_TYPE_LEVEL_HIGH>,
++					     <91 IRQ_TYPE_LEVEL_HIGH>,
++					     <92 IRQ_TYPE_LEVEL_HIGH>,
++					     <93 IRQ_TYPE_LEVEL_HIGH>,
++					     <94 IRQ_TYPE_LEVEL_HIGH>,
++					     <95 IRQ_TYPE_LEVEL_HIGH>;
++				gpio-ranges = <&pinctrl 0 32 32>;
++			};
++		};
 +
-+	return ret;
-+}
-+
- static const struct pinmux_ops k230_pmxops = {
- 	.get_functions_count	= k230_get_functions_count,
- 	.get_function_name	= k230_get_fname,
- 	.get_function_groups	= k230_get_groups,
-+	.function_is_gpio	= k230_function_is_gpio,
- 	.set_mux		= k230_set_mux,
-+	.gpio_request_enable	= k230_gpio_request_enable,
- 	.strict			= true,
- };
- 
+ 		uart0: serial@91400000 {
+ 			compatible = "snps,dw-apb-uart";
+ 			reg = <0x0 0x91400000 0x0 0x1000>;
 
 -- 
 2.56.1
