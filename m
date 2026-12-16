@@ -1,59 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.246.84.56
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415140;
-	b=ewtUmou7M8X7hWi5qkHJn1K61Sv/dcWucRjH97m+uSqrnADESkfq7+ybI89SPrdSEvGQ
-	 wOmw2B4p5Ksj1aznVJ8CN6FeoJ7GfUmKI7Qo/yajseA6jbKJQnFnnARmybRZfs8CG21o0
-	 tKdbL2YdDBdgpAUZ2kwy72kprsWxlm9zgVzll3MyJ21DPVKTImLCiuHo1Pf9CimDGaxjm
-	 t+FP+4S/jbx2EP863iBPBo75JHa4JfftVB37/x9LxUxBLQ+namXC8brknFVgwTh3EurTD
-	 0RXYA6/DRtWh4Z1Kr20wy+6xcnrdJRSYvXLMM9Reu5Q09liguPRfYw9AkRyF2cfXu5Q==
+	t=1797415137;
+	b=u68pkpdkAf7MaeiiqUu/NrBwRGlha1PEmxbzDPIfFdcAncwyRNeTnKX0LYoWh8iBI5si
+	 njc5P3AsJDlVOgaPkB4UuMmGWKWp0kdKc5Np44s/8G/qOzutwKfsvAPtKi0sbT057rfOL
+	 9BRRIcTPGHVkJVDwx828/jzMGa4dC65yyTidnD4PzapXFQE1X5hME+E5QnGR4Aaxmpwj7
+	 QoOOmp6fEBiT3pCr2Dzr0D5g1uya5pJ4hPsPlv3whc6BcTg6ao9XhMja8acAiRJJ937zF
+	 NikazasRIje1LmTb5MEsoODq3bseSx2jgFr5LOPPTjhkzMoeIWLDjLK9clA83rXNhgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415140;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415137;
 	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:Date:
 	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Last-TLS-Session-Version;
-	bh=3dKIWvF6lEnt4W4QGSzfxKWRHjb911pG2No7oqEA/Yw=;
-	b=1KzHeHKdFPvDonGppc1nA6V0E7BTsQmJp/ZBw9aQFU9YVNjWDxJ81hy7d+9TI/fn1eYt
-	 QqTxOUBqzWXkQ6NpMV/r6VbWQCPQqHr4WCMAuvjKSXIZWLMfAJ+GkJRzcplXzDPUptroQ
-	 rYgJ4IbVkUj3IL55clrXuxL818ZKQbOjVkJov8+BtNi9j8JU78vc2ax+ORAygn0OGWKkz
-	 5nouKbLeIr4AHfrLihrFxUC4BernSAexWpP7hR0Gzx4tpzqs9sfHBsv15ahhAtoefpyxf
-	 8kJhsSunHwoLmAGR1a85QkQafxTAsygb1cTRMKuCSqXnQKGQPiDzm3fs1DIhOXvzZJA==
+	bh=yKfuMyjTRivNAjZ7wDOjn64HZLBiCiOwlPT06qLhlMQ=;
+	b=M3UXZFmIOnwHSYf1vv7Cj7aaRdCl+i0xjxG/yGSGZBhpM0wWmH6Jafmay0EkO0yPv+Ut
+	 Bbaf8pKkR9qojWzxILptgcjtYbfJn2+ux+8khzQyCQRMPvcsfxUmnRwQkEOPPRpnBia1v
+	 t0DzPFsEgwRli8zz++LL6Gy1qcZlxFwQWhdnkeaSwLAm9Vlcp5Ewhir095vMI2CghDrP1
+	 oWd1I3XcSuR6lxL+4wHaRSGh+cryj4o0EN1Vi86f29eXxHHNmtKSPndnVHOMOyrzFjWyS
+	 zyZPkZb1Ax1pVJRKOw3w/fIuqsmsciqAVu6ktfOpTkTCFiqdDy8z7TezDtgojHuPBCg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=bootlin.com;
 	spf=pass smtp.mailfrom=bootlin.com;
-	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mcTm75DI;
-	arc=none smtp.remote-ip=185.171.202.116
-Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=m0KQUCPN;
+	arc=none smtp.remote-ip=185.246.84.56
+Received: from smtpout-02.galae.net (smtpout-02.galae.net [185.246.84.56])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 311CC606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:59:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 311CC606A320
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15BCD606A681
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:58:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15BCD606A681
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=mcTm75DI
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=m0KQUCPN
 Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
-	by smtpout-04.galae.net (Postfix) with ESMTPS id 2403DC0728F;
-	Wed, 16 Dec 2026 09:59:15 +0000 (UTC)
+	by smtpout-02.galae.net (Postfix) with ESMTPS id D026F1A1ADF;
+	Wed, 16 Dec 2026 09:58:55 +0000 (UTC)
 Received: from mail.galae.net (mail.galae.net [212.83.136.155])
-	by smtpout-01.galae.net (Postfix) with ESMTPS id 17EF460887;
-	Wed, 16 Dec 2026 09:58:58 +0000 (UTC)
-Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 20AAA103C1EEE;
-	Wed, 16 Dec 2026 10:58:55 +0100 (CET)
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 9F7ED60887;
+	Wed, 16 Dec 2026 09:58:55 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 8256F103C1094;
+	Wed, 16 Dec 2026 10:58:53 +0100 (CET)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
-	t=1797415136; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	t=1797415134; h=from:subject:date:message-id:to:cc:mime-version:content-type:
 	 content-transfer-encoding:in-reply-to:references;
-	bh=3dKIWvF6lEnt4W4QGSzfxKWRHjb911pG2No7oqEA/Yw=;
-	b=mcTm75DIvdoM3h9JAqRzPgtK22n0vD2UB944ey7V43zJ//wEuPKlRjNmMaHfZI/ZZTNaqa
-	9BbmLv2KOOp8JGC9VFHQQhN4O4uHPjRFhZOFz/fBhuYuuwZPkfvTUaZIVU/VkaXLM/bny8
-	0hX2Itbdux5oIPawIKs2XK++NIQHzMY6l9E4CoaYgrVLc8PeiAU1Ax0zimGUAJ3zHsWOMn
-	5M6d9cZUKuFLao+waKM2XA1OBBD4QpNgv8GES54d4l9NQc5H05G03SE247osN2OsubkRuu
-	MqTxw3ZTC0wp7puBU+ouIthFIjfiHLPIOMG9PlOqQn0zUeuI9FCI3uGLIGJZ0w==
+	bh=yKfuMyjTRivNAjZ7wDOjn64HZLBiCiOwlPT06qLhlMQ=;
+	b=m0KQUCPNVg1M/GvbH8cUE1qm6ULcGCVLREng/Cr6UJaSJQZILeKhmrZurgLI19YJAdevLJ
+	R516lTJDKAP73IIj0qb7Ruv0ePxXNFtXIi8vavpXhCCGf3IZkJKD5mmRL7UcglIfHE7BT8
+	mNdYtpQ+lTUsmHUkYJRONA000qCWnSOvjgNXr9ZNLKztJx2yrWLx+COsMUwTf7Ib4ZYp+d
+	C3HV3X8O88jmaIpYpW9OQSd8jRf6vI/uTIbYzEUVZ7Cwm5LhdDHPxYng3JoMe/LEQ4IZEI
+	P0HlkK76X5M7huRZYbwz1xvSpp9Dkf41/7L1YCPTcUbsE1awzeJAIDOT3lZiSQ==
 From: Miquel Raynal <miquel.raynal@bootlin.com>
-Date: Wed, 16 Dec 2026 10:58:30 +0100
-Subject: [PATCH v5 5/5] mtd: rawnand: nuvoton: Scan all chips before
+Date: Wed, 16 Dec 2026 10:58:29 +0100
+Subject: [PATCH v5 4/5] mtd: rawnand: cadence: Scan all chips before
  registering them
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -66,7 +66,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-perso-upstreaming-rawnand-fixes-v5-5-bf3743f7ce32@bootlin.com>
+Message-Id: <20261216-perso-upstreaming-rawnand-fixes-v5-4-bf3743f7ce32@bootlin.com>
 References: <20261216-perso-upstreaming-rawnand-fixes-v5-0-bf3743f7ce32@bootlin.com>
 In-Reply-To: <20261216-perso-upstreaming-rawnand-fixes-v5-0-bf3743f7ce32@bootlin.com>
 To: Richard Weinberger <richard@nod.at>, 
@@ -86,75 +86,78 @@ to be attached is exposed while the next one is still being scanned and
 attached.
 
 The scan and attach paths modify controller-wide resources such as the
-main buffer for page data, which may, in a very tiny window become UAF
+main buffer for page data, which may, in a very tiny window, lead to UAF
 bugs.
 
 Scan all chips first and register them in a second loop.
 
-Fixes: 5abb5d414d55 ("mtd: rawnand: nuvoton: add new driver for the Nuvoton MA35 SoC")
+Fixes: ec4ba01e894d ("mtd: rawnand: Add new Cadence NAND driver to MTD subsystem")
 Signed-off-by: Miquel Raynal <miquel.raynal@bootlin.com>
 ---
- .../mtd/nand/raw/nuvoton-ma35d1-nand-controller.c  | 24 ++++++++++++++--------
- 1 file changed, 16 insertions(+), 8 deletions(-)
+ drivers/mtd/nand/raw/cadence-nand-controller.c | 27 ++++++++++++++++----------
+ 1 file changed, 17 insertions(+), 10 deletions(-)
 
-diff --git a/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c b/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
-index 1a36b227ddeb..0fb83ef66c0c 100644
---- a/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
-+++ b/drivers/mtd/nand/raw/nuvoton-ma35d1-nand-controller.c
-@@ -86,6 +86,7 @@
- struct ma35_nand_chip {
- 	struct list_head node;
+diff --git a/drivers/mtd/nand/raw/cadence-nand-controller.c b/drivers/mtd/nand/raw/cadence-nand-controller.c
+index 49c500118819..40dcb0c4cd49 100644
+--- a/drivers/mtd/nand/raw/cadence-nand-controller.c
++++ b/drivers/mtd/nand/raw/cadence-nand-controller.c
+@@ -563,6 +563,7 @@ struct cdns_nand_chip {
  	struct nand_chip chip;
+ 	u8 nsels;
+ 	struct list_head node;
 +	bool registered;
  
- 	u32 eccstatus;
- 	u8 nsels;
-@@ -906,12 +907,6 @@ static int ma35_nand_chip_init(struct device *dev, struct ma35_nand_info *nand,
- 	if (ret)
+ 	/*
+ 	 * part of oob area of NAND flash memory page.
+@@ -3074,14 +3075,6 @@ static int cadence_nand_chip_init(struct cdns_nand_ctrl *cdns_ctrl,
  		return ret;
+ 	}
  
 -	ret = mtd_device_register(mtd, NULL, 0);
 -	if (ret) {
+-		dev_err(cdns_ctrl->dev,
+-			"failed to register mtd device: %d\n", ret);
 -		nand_cleanup(chip);
 -		return ret;
 -	}
 -
- 	list_add_tail(&nvtnand->node, &nand->chips);
+ 	list_add_tail(&cdns_chip->node, &cdns_ctrl->chips);
  
  	return 0;
-@@ -925,8 +920,10 @@ static void ma35_chips_cleanup(struct ma35_nand_info *nand)
+@@ -3095,8 +3088,10 @@ static void cadence_nand_chips_cleanup(struct cdns_nand_ctrl *cdns_ctrl)
  
- 	list_for_each_entry_safe(nvtnand, tmp, &nand->chips, node) {
- 		chip = &nvtnand->chip;
+ 	list_for_each_entry_safe(entry, temp, &cdns_ctrl->chips, node) {
+ 		chip = &entry->chip;
 -		ret = mtd_device_unregister(nand_to_mtd(chip));
 -		WARN_ON(ret);
-+		if (nvtnand->registered) {
++		if (entry->registered) {
 +			ret = mtd_device_unregister(nand_to_mtd(chip));
 +			WARN_ON(ret);
 +		}
  		nand_cleanup(chip);
- 		list_del(&nvtnand->node);
+ 		list_del(&entry->node);
  	}
-@@ -934,6 +931,7 @@ static void ma35_chips_cleanup(struct ma35_nand_info *nand)
- 
- static int ma35_nand_chips_init(struct device *dev, struct ma35_nand_info *nand)
+@@ -3105,6 +3100,7 @@ static void cadence_nand_chips_cleanup(struct cdns_nand_ctrl *cdns_ctrl)
+ static int cadence_nand_chips_init(struct cdns_nand_ctrl *cdns_ctrl)
  {
-+	struct ma35_nand_chip *nvtnand;
- 	struct device_node *np = dev->of_node;
- 	int ret;
+ 	struct device_node *np = cdns_ctrl->dev->of_node;
++	struct cdns_nand_chip *entry;
+ 	int max_cs = cdns_ctrl->caps2.max_banks;
+ 	int nchips, ret;
  
-@@ -944,6 +942,16 @@ static int ma35_nand_chips_init(struct device *dev, struct ma35_nand_info *nand)
- 			return ret;
+@@ -3125,6 +3121,17 @@ static int cadence_nand_chips_init(struct cdns_nand_ctrl *cdns_ctrl)
  		}
  	}
-+
-+	list_for_each_entry(nvtnand, &nand->chips, node) {
-+		ret = mtd_device_register(nand_to_mtd(&nvtnand->chip), NULL, 0);
+ 
++	list_for_each_entry(entry, &cdns_ctrl->chips, node) {
++		ret = mtd_device_register(nand_to_mtd(&entry->chip), NULL, 0);
 +		if (ret) {
-+			ma35_chips_cleanup(nand);
++			dev_err(cdns_ctrl->dev,
++				"failed to register mtd device: %d\n", ret);
++			cadence_nand_chips_cleanup(cdns_ctrl);
 +			return ret;
 +		}
-+		nvtnand->registered = true;
++		entry->registered = true;
 +	}
 +
  	return 0;
