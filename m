@@ -1,61 +1,61 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797464340;
-	b=OBrhz6ieP29/Z8QkxNxIsPT7JhpslPlFkLa4OJuizSP/bqP8a2IQ5Rb1sYK/M7X+BVLp
-	 Gct+VXPVyUPW6RmHRQ2P1TqRk5HYXKKEJL8MT20vIQJtDI0ZyLBfnf4NVyLqrg6EJ9K3F
-	 awqcF/Fx7KG346dFtRHGll1SzDZ1dnOV0Nmu3qfEZNO3l44jBAXWQGfeteEm579mqncX3
-	 gH7SEPRoACWVYF6yRV7yt6z8mhcL8mbBmTp/vCiE976/dgVjyEstXWiLB69WR0O2F5r8s
-	 /wNGN/e2w6whNek7VHfOvD5fvGUiPqt/NX9lKX+eI2rxKUDvRVOKtu0YIdU9ID6AOcg==
+	t=1797464550;
+	b=AGQhnZTfzCVkUb0TKXIcvuuABLJH5/X+hEh7HDjiu3PY0hwhZwsxlDO1gBhoOWUW4NRZ
+	 3mrfGZSfiSrLafKTXlue0K3pi38f+lEib776js7NXlXLsmv2cDSHvrwze/Ie1yOmXi631
+	 HW81Blq3ZbuB/tC6Op07pvsRlP13lawCck0bFpHof9AWev9NlF18NIHrpQJY9n9u9z+YH
+	 8E+L6URRV4nt10pCSV/JcO/aq8WlJpsUy6mIwkix3c2sMaButjMJE4Cduv+2TvIAEA/YA
+	 yVhafkB5U3JQgBnSWE+a6pzUFvoYEgHYc4JQAr9td9DvSkAavCGka1T/MalbuP9+Hgg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797464340;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797464550;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=WwnPNqMnxMTMgZzHWJ8jbwgdVry3q/L37a1S9deDKs4=;
-	b=TAYPuyhCSSj3ZzdgOdUHkOGXLK28hExvBYVBaUf0dwuBLBuyxdxA/iV7p8HNiS042mVT
-	 wKBztaSla7YvyTl+k2veAGo+10lpDPD0E1Q7LpoYdUCFtC9EQFqBBulbw82MnklhLjBNI
-	 vJ5V2qw7f07AlAFH1/akKCVpLUKYspZMfno+NJqXgBVQyKTlH9Le47F1rnODWksQLXNF4
-	 IQkpCIfHvAGeoTDE/T6k3lSYXANdShl3StMd346UcqO9nE9Cn1tOgXIPRHOtZgjJ8i7LH
-	 g7cqwopZhF95XqY0rdqvrKIkm+3ZKSM7irbRd3AQaIqRm+SrEl5uapPbVcsMe90vLWQ==
+	bh=XI/0YnGhGWqy4rdxcBcwXu0A5O1lzaNjLeEP4ypFc6o=;
+	b=LQBuw7rwYB0E6NVmo5+3uh7YQFzdIuW3JEg73v9cTi2GERLWVWd5TNn7VnUsaD+fyggs
+	 3XJp/UqL0QMdO3IvXWu8h7VcDEKOadiV8TBkszNqNI9QdC3iJ94u52kx/Hc4/kpTAvUWi
+	 sgP+fTXKmMf2nngpzGxxASBhs+aKrM7x/AOiFQtDNUZrsE3IMTBc2fsLOpwBaxcXIrmRz
+	 Yp3LvgTrp1S6BhaFjHh1PqInvvgMiPnIvymCpyDCpschA5iTgZ9wE0xFasPZPguZk314G
+	 DapP70mxL4tTrUugE+Nr5yzh4HM4JhG4TQ9k/X1P8AmoGpdxrQsmPwI7gz8ZV4qGjfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3usArrZ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DrxcUtRh;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C6BC2606A31D;
-	Wed, 16 Dec 2026 23:39:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 49643606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:42:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=E3usArrZ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98A7A1F01562;
-	Wed, 16 Dec 2026 23:38:58 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DrxcUtRh
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id CFEA01F00936;
+	Wed, 16 Dec 2026 23:42:27 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797464340;
-	bh=WwnPNqMnxMTMgZzHWJ8jbwgdVry3q/L37a1S9deDKs4=;
+	s=k20260515; t=1797464549;
+	bh=XI/0YnGhGWqy4rdxcBcwXu0A5O1lzaNjLeEP4ypFc6o=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=E3usArrZb/eCF3YC6SELHe6gXQHyJMzP1Ux/q3KMtC+sD6+EHN8EUwCThjA8v3/XR
-	 YuOaAQl+JIjTbBHQdq0+5qMFWYpZEAPQyhlOmYsnbv8oLAk2LxBzKrmCBbz1MOMOpg
-	 Zq8ZyAClkqsuZVINXETUf7QBbILxSOspPibIRGafGGw6F0Ds0u7Sh592i7RCidyCwk
-	 X1f02Ih8gbhxT3ivFy8H2D6x82H5vNR+ineigBd4/VjRu+QmQrxLNmcQus+9X3jDm8
-	 Sv2jLHg/u55N0t32Cabmz+RrQ7BNSj2mzVJjV3si9LgNZ7eM+EZ87fMc6VfTYDFoZ9
-	 8iv5QoxgEjH3A==
+	b=DrxcUtRhsH/IDF6Lrt7jPD7/5uHdm26Y/oWz/bdNyawJLIABjRbMQtmJOGlprsIH6
+	 420Eyf3/kWdCvTjCJ1qMLyFg/VwgDoUcvVp+36IFUqFQGmlj/DnZ1zVvIdX7CWkCgw
+	 iJcZ1D87aNf2qgiChwHLDXed5KyVdsDKlTOrjBF7hkNsSre2JalULuuZ3iTXd54R8V
+	 z7vsIlgwIizycljkOqB38ahN9GMwCgvmwqImpqKbe+lutbiL1gVCJ6A2kDSQZY1Gf8
+	 HF0w0rHb8i0DIDMd+WzZEfLirUxLqTDINau//sac+3TRlJ2tAaOOupDWnii13acpRO
+	 vF4a96TI/+7cw==
 From: Danilo Krummrich <dakr@kernel.org>
-To: Wenwen Fu <wenwfu@qti.qualcomm.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	driver-core@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	Johan Hovold <johan@kernel.org>,
-	Peter Ujfalusi <peter.ujfalusi@ti.com>,
-	stable@vger.kernel.org
-Subject: Re: [PATCH v2] driver core: Don't advance the trigger count on deferred probe retries
-Date: Thu, 17 Dec 2026 00:38:51 +0100
-Message-ID: <20261216233851.3863908-1-dakr@kernel.org>
+To: Ian Rogers <irogers@google.com>
+Cc: Danilo Krummrich <dakr@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Andy Whitcroft <apw@canonical.com>,
+	Joe Perches <joe@perches.com>,
+	Kees Cook <kees@kernel.org>,
+	Nathan Chancellor <nathan@kernel.org>,
+	Andrew Morton <akpm@linux-foundation.org>,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] checkpatch: Recognize __must_init as a type attribute
+Date: Thu, 17 Dec 2026 00:42:25 +0100
+Message-ID: <20261216234225.3868999-1-dakr@kernel.org>
 X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261211021123.476483-1-wenwfu@qti.qualcomm.com>
-References: <20261211021123.476483-1-wenwfu@qti.qualcomm.com>
+In-Reply-To: <20261206172104.3907535-1-irogers@google.com>
+References: <20261206172104.3907535-1-irogers@google.com>
 X-Patch-Reply: applied
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -69,16 +69,16 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-On Fri, 11 Dec 2026 10:07:39 +0800, Wenwen Fu wrote:
-> [PATCH v2] driver core: Don't advance the trigger count on deferred probe retries
+On Sun,  6 Dec 2026 09:21:04 -0800, Ian Rogers wrote:
+> [PATCH] checkpatch: Recognize __must_init as a type attribute
 
 Applied, thanks!
 
   Branch: driver-core-testing
   Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
 
-[1/1] driver core: Don't advance the trigger count on deferred probe retries
-      commit: e5e68000caf7
+[1/1] checkpatch: Recognize __must_init as a type attribute
+      commit: 4a5312eee1d5
 
 The patch will appear in the next linux-next integration (typically within 24
 hours on weekdays).
