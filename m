@@ -1,75 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.47
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407268;
-	b=nd+YVv3mf2L+JTOgaGoJ33xjyPe0LVig6BObfwm8Ivey+g3uBAe/h9ifuze0jKNiEe1+
-	 Wcfds9vaow24HXS2e5Y7PrN4qhi989JLYJCMpO/Kf5Je0YDN8raU3U5ve+IR4Z0vj4UuW
-	 MSIU06DHsJ/NZRwoyeelw8L7/iaS7FF3qhVnDpgWUutv+BmmwVmK8a3bv5lb1x1fqkuJW
-	 tOezM7dVEfiTuAOY28IHuu0Q6FBvrWNsg3pdIxPfXHi5prJh+nCOZNN6pGkTnHhC/wiW5
-	 ODOa1yqvxlna+LcpL9UM+t9wJWOUE0/lKHWEz4wyl0J/xzgDJXMticV3BHspRnA3q9Q==
+	t=1797407294;
+	b=fTlJKj3XaR8teM7NEkBBwu9KXXjyWhJqpajqaB6MRVi22LBaGn68WAYfz8JzL8gkzIkl
+	 JjgF8c8g2vxXtW/HMTLX5yTtbhgvAC04IFn1TMlHlK5jwZWyFvL+QwKR0maUGD70Zu08c
+	 QV/Oo6Y8YSUR5jMUcq0w76V5yWpCAEHhuKCRWFPGW/asBJWHfZWy6Lq6rPE0UF3MCCOqG
+	 CgFmVmeFGrxfl9yv+x53ij/oNsKiVpx1cAwRSaw33A+trXU2SQWJx3nM/RdX4zpGmBQ28
+	 gWfSVWr+SI1x2O99UHqDGOu00m+eurO1PABe0AmNo/Z6fUI9EUvCsxHrnja68NvJyqg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407268;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407294;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
-	 Content-Type;
-	bh=dzw4v4V6nZz+pnmypOvvIr2Oo6HfS8Jrjqo0DIYFU5U=;
-	b=qzUkXDdqxFG6Iij+/vbWIrfzUhwod9UeuhOVz0euBoAEOySrkHxeFNx205PP9Qo4nryN
-	 Jc0/N/qqj5c5uLBNM70vb4raKI8YV4NEwlGjEjSTB1oMrpZp9uOQq+ZEgm5c26+iWXe86
-	 +/G02sOyWA12SvW/Y5nNO1uycbf+IJ16AwvWLGTVub4RwwYSQBd69iNa1M/2xoDHQaC2k
-	 jZ6Vv5SDVRRuAnJSxYES5kH0/AaMPpW7cqAYKNhD+xTQE4buyAkFFRnph/S5TdNgVeyfM
-	 nMQ6IKkoix8jCxWMNcJNQjAIW/4ncNbfX2pWbqL5tl23/uW5eO6wLxD0CUc1sk8ryEA==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=6zZbp7QejoGS2swqA2Rw1lZjvcUOk/TOLn9xL+5Fj6o=;
+	b=BJDcQXUVqgsNgbwQ1nzQ6hZkQxckfaUX++oWSCSTOCWBeKMnhmAJqPKP3gWIbS9evaMa
+	 VrhlFha6NQtscP9FD7/EIWd3J+iXz87Fu+2WB7Ul3zma6/3DH8ozKO9YnUcE/Um1KaopQ
+	 CGbaglzeuKh5/9AJSi8o5iBPSXiA9Z58J2x4848KHhTcfbCBHLFwCaDKDd/ATMiufTX0t
+	 vAu/GdOwHxGxWarXx4fDMoQe4wzBMXaKnomqfht38/jDQhKDT2Yrt06hDB3GVzEY3ZYaJ
+	 MjRPZ5HyOWnDFVKe1fMmk1dVKzobzOGknI9KMZ2IzOfu09JigLdgHaTnpWe3ZV01JEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mNgpMaXJ;
-	arc=none smtp.remote-ip=74.125.82.197
-Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com [74.125.82.197])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="g/GLqXSZ";
+	arc=none smtp.remote-ip=209.85.167.47
+Received: from mail-lf1-f47.google.com (mail-lf1-f47.google.com [209.85.167.47])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0FB7B606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:47:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0FB7B606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0234606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:48:13 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B0234606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=mNgpMaXJ
-Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-341eff9e381so2823744eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:47:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=g/GLqXSZ
+Received: by mail-lf1-f47.google.com with SMTP id 2adb3069b0e04-5c39c3bb0d3so1188674e87.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:48:13 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797407267; x=1798012067; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=dzw4v4V6nZz+pnmypOvvIr2Oo6HfS8Jrjqo0DIYFU5U=;
-        b=mNgpMaXJXKBNVhvvmnt/qRsK2j6Qo9+nW0XVnxOLQIxp8uwpPASylryQJmw7zZoiI2
-         SsEI7wMUoSxazglX3w9jsj+BQPLgD8pc/1UfouxIYiZAo1Hz4U5HTofTXnQXMXHzzDLR
-         mpoRx0gkVaxUjCbGwOs16VKXKh0HVSZ2fhr4rLSvJNZcGm7V9pU6O4m+CJfXUax91TXd
-         3Za2fEBhIz9U+Gz8MUxsZxqU7DHjQEZnAGXr7YYz4AogZZ0eGMTz2iHiXTBVFDWXmYdp
-         Iz+V50WTibm7HO2pAtxYDZMLLMN2P4YCKgC0hLiAhyDe6Fmlpv4dXhcqcAja9K8zlqhl
-         UJ8w==
+        d=gmail.com; s=20260707; t=1797407292; x=1798012092; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=6zZbp7QejoGS2swqA2Rw1lZjvcUOk/TOLn9xL+5Fj6o=;
+        b=g/GLqXSZr1h70FG8NpmFpr1XrbDRrG8nBkX1H8ycg4BJ94viu4ciONxJz+tj7BTz5G
+         DtnTe8hQyWGKSY7QJeqVQptXhjZhcE/qRCUzgI8KmYO4ASnn+qy1jMQ+xefuTmQ4Q5e8
+         b1fkpeKWQY+6N9JgqYYlcHh0PlmxsVAu3ckoTZNQUqgcWvpk/Cq8QZO4tOO6/jD2oRed
+         SIUNIGc8y8IiBy7ACYV3gegpPtHqHuQm3MjxhR4oMResbS0qu/ODzZ2TXm6ldAQ1tvqD
+         Zz40on7q+/mc3f160pVZi6rr2q+odhNFUtf1LDq8aISunNd7ck3S5gCBxDmPqO4ayJ6R
+         eOtg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797407267; x=1798012067;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=dzw4v4V6nZz+pnmypOvvIr2Oo6HfS8Jrjqo0DIYFU5U=;
-        b=ThlDzg8vGP9M1qX6yOAVIt30oSUmZacpJTJaR+RFotfHDZy71p1dxIsG7gsyR2AeGc
-         VsrC7Pu+QRr36D/2x15yQBggUrJhWQcpwMJCgJ5G8OyOVjlftIZ+JCE3k51hmzrVP8/e
-         tJ5kj0nJahn5Sv6Gc2IT0MAP6di9Z/Y9Fis8D8/gioLIMVmgJMt7xKl6zG1uOpvobBTD
-         EpQ0DVoi1QVDIp13m81fm8jncCBSFLBcY+yYt2wA3VFQ+xJDFfNpqI+0a3ao9b73FkIT
-         u8a4cr1dCu4bDf79vHsewWqzo7DUgkDbq/dqL2LZLUTUBAsKrwZY3G3BKZSY0aN9OAC1
-         irAQ==
-X-Forwarded-Encrypted: i=1; AL+hErEuePSdB7qt5HX7Ef6R+HRXPu26EfF2t8ccAmwTtj1t97UYhjTQ6h1ND7SjcC7W5aC58iVztnjAu4PF4kA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHEc4FlcD6c84UrgPDEnJGJyc2Kp4m6hTSPAJubhkerqBax3i6M
-	xdyiga6n42/Y9SQYIn4V7V++pWWKCmoDNaHA3jPENmV6xp6UjBSk4PuKPF34h4Kke8irUAoMm+T
-	tTqQHyuUELw==
-X-Received: from dycnn11.prod.google.com ([2002:a05:7301:140b:b0:381:e4bb:7fb7])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:8192:b0:36e:aa5c:7851
- with SMTP id 5a478bee46e88-38a577dbe0amr1753786eec.27.1797407266797; Tue, 15
- Dec 2026 23:47:46 -0800 (PST)
-Date: Tue, 15 Dec 2026 23:44:57 -0800
-In-Reply-To: <20261216074458.971558-1-irogers@google.com>
+        d=1e100.net; s=20260707; t=1797407292; x=1798012092;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=6zZbp7QejoGS2swqA2Rw1lZjvcUOk/TOLn9xL+5Fj6o=;
+        b=uut6UHtlJkYF+AFX1fYdkGn/s3ZTW7XQOpajnt+lkXgGObX8MI0gvIax0VxNRCGLW3
+         XBHcVSKUqLcGoYdWjUnpYP47OqzaoKn5+Zuc396Ppyq5gOkLczOHpNhlkO5t4HT5RMoS
+         Igz6pEqE2++IRyCvQC5f1P89uvREFAJ+E6MXOxVTJuPu9+6mLAc/a1KqnBs3zy9qmhXp
+         Z2u3UQJ8RsQZ1zu1vUjGyev2Hupjf5TMTq/2BSlArYdQ0j3qnR5QYDhNNbAyHfziNbw7
+         TtrS9A3ltBFA273iQUxoTvJOV2HK/4cXdcwSyY8CsbLOoZhLUrR1EnkREgHe5649Vp6t
+         hmqw==
+X-Forwarded-Encrypted: i=1; AL+hErHv+nfLqf8Y3AiOvBqBdsvZ/qIGHaUkQAcax3WB6eY5vDdiQhwDHNjDKFpDFksLcI3DzY+g1dl6FM5sVOw=@vger.kernel.org
+X-Gm-Message-State: AB4q+uF8mynBQcidi3PXkxFTVgxXwsXJYjLnZBNdBRWRZypbiggrNgF8
+	gjaPVYTOTk2HaZRqV/ziO1MrDv6SLdr0HdB3yX7W7amBvBpxdQY9ue7t
+X-Gm-Gg: AZFdTZejm9ld8elD5F1jSVacc4UnPLOYSq9bnhwAHJHn1XJmKLPKErCnjvv7DTpbpPw
+	T/1EdOTxbyuw+2OP+y84n6aq8szIkR37mAjlZuVI/WC3uhR2GRyw79q+k/dsxwMKgRzwZR0c6nX
+	frTjNpe1lu2bAjo1yaLaBWqkvilxAlSEkQeT2hFUd+Um9sX4VhAqOkIKbKYpI2UfDS6v1wtg8uh
+	73XY5dTFGvjyaFK6rEvJJCxWrj468paSq4wVR7Iu5hlFDtxMmF49C2s14qSXwYfuDAWCFzqN+31
+	G0uy8qZVtlLBZqgNV/FPiYwAXIMNg7k8kpXJMLhcdISWmHOBX5bRVdhNtrk3vXE5LWcCYsk4Ntj
+	z7ho4YDMBCsEyuzvPzciYAjVBM5G+u1u6YhZWKrXkY8CPG97Ru8Lv8GglLWQDkOVaLVDgW9Szn4
+	aSMsQOcJ3qVAtRH2onbh/XkMVTQ+G/86CXHR8W9ienMZzS6DstzdGIA6N1FmfkPEJR7LS2aZ8kV
+	FlhRtEUXX9JJVlXtE2MY/tr6BUg3q6miswDkiGISTY2hMUQV9m0frf/qa2js0A77W1749nwSn8d
+	w2Ra5ZA54IjUbz4eDH1Rqq5Ad8kjXCBYFWwjKyiNUlCqgMzCqSK+Y8qMKJqEhTC0ueB9DsoT4wK
+	8aEQ4Yyd+2gMZz2vnnCI=
+X-Received: by 2002:a05:6512:ba4:b0:5c3:b245:7ac9 with SMTP id 2adb3069b0e04-5c54dbc6bf8mr318429e87.3.1797407291370;
+        Tue, 15 Dec 2026 23:48:11 -0800 (PST)
+Received: from gmail.com (78-71-189-157-no2450.tbcn.telia.com. [78.71.189.157])
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c54040c9d9sm1048053e87.52.2026.12.15.23.48.09
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 23:48:10 -0800 (PST)
+Date: Wed, 16 Dec 2026 08:48:07 +0100
+From: Marcus Folkesson <marcus.folkesson@gmail.com>
+To: Wolfram Sang <wsa+renesas@sang-engineering.com>
+Cc: Michael Hennerich <michael.hennerich@analog.com>,
+	Bartosz Golaszewski <brgl@bgdev.pl>,
+	Andi Shyti <andi.shyti@kernel.org>,
+	Andy Shevchenko <andriy.shevchenko@intel.com>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Peter Rosin <peda@lysator.liu.se>, linux-i2c@vger.kernel.org,
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v13 1/8] i2c: core: add callback to change bus frequency
+Message-ID: <ayJCNz6ZHousoYrX@gmail.com>
+References: <20261015-i2c-mux-v13-0-778a12cfe93b@gmail.com>
+ <20261015-i2c-mux-v13-1-778a12cfe93b@gmail.com>
+ <ayGwnoIZA94appxy@shikoro>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,284 +103,93 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261216074458.971558-1-irogers@google.com>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216074458.971558-17-irogers@google.com>
-Subject: [PATCH 16/16] perf tests parse-metric: Test metric display with
- split-CPU events
-From: Ian Rogers <irogers@google.com>
-To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
-	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>
-Cc: Jiri Olsa <jolsa@kernel.org>, Adrian Hunter <adrian.hunter@intel.com>, 
-	James Clark <james.clark@linaro.org>, Thomas Falcon <thomas.falcon@intel.com>, 
-	Chun-Tse Shao <ctshao@google.com>, Perry Taylor <perry.taylor@intel.com>, 
-	Dapeng Mi <dapeng1.mi@intel.com>, Sandipan Das <sandipan.das@amd.com>, 
-	linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Ian Rogers <irogers@google.com>
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="FMkG7A0M7nwqaVx7"
+Content-Disposition: inline
+In-Reply-To: <ayGwnoIZA94appxy@shikoro>
 
-Add test_metric_split_cpus_display() to the "Parse and process metrics"
-test using a synthetic per-CPU aggregation callback and online core-PMU
-CPUs to verify that evlist__print_counters() in non---metric-only
-per-CPU aggregation mode does not skip a representative counter whose
-attached metric references a constituent event on another CPU, and does
-not set print_free_counters_hint.
 
-Signed-off-by: Ian Rogers <irogers@google.com>
----
- tools/perf/tests/parse-metric.c | 220 ++++++++++++++++++++++++++++++++
- 1 file changed, 220 insertions(+)
+--FMkG7A0M7nwqaVx7
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-diff --git a/tools/perf/tests/parse-metric.c b/tools/perf/tests/parse-metric.c
-index 872d9a7aa72f..1b36c4fd22aa 100644
---- a/tools/perf/tests/parse-metric.c
-+++ b/tools/perf/tests/parse-metric.c
-@@ -1,10 +1,19 @@
- // SPDX-License-Identifier: GPL-2.0
- #include <linux/compiler.h>
-+#include <linux/zalloc.h>
- #include <errno.h>
-+#include <stdio.h>
-+#include <stdlib.h>
- #include <string.h>
- #include <perf/cpumap.h>
- #include <perf/evlist.h>
-+#include <perf/threadmap.h>
-+#include "cpumap.h"
-+#include "evsel.h"
- #include "metricgroup.h"
-+#include "parse-events.h"
-+#include "pmu.h"
-+#include "target.h"
- #include "tests.h"
- #include "pmu-events/pmu-events.h"
- #include "evlist.h"
-@@ -291,6 +300,216 @@ static int test_metric_group(void)
- 	return 0;
- }
- 
-+/**
-+ * test_aggr_cpu_id() - Build a synthetic per-CPU aggregation ID.
-+ * @cpu: CPU number to populate in the returned aggregation ID.
-+ * @data: Unused callback context.
-+ *
-+ * Avoids reading sysfs topology so the test remains independent of platform
-+ * physical_package_id availability.
-+ *
-+ * Return: An empty &struct aggr_cpu_id with only @cpu populated.
-+ */
-+static struct aggr_cpu_id test_aggr_cpu_id(struct perf_cpu cpu, void *data __maybe_unused)
-+{
-+	struct aggr_cpu_id id = aggr_cpu_id__empty();
-+
-+	id.cpu = cpu;
-+	return id;
-+}
-+
-+/**
-+ * test_aggr_get_cpu() - &struct perf_stat_config.aggr_get_id wrapper for tests.
-+ * @config: Perf stat configuration (unused).
-+ * @cpu: CPU number to convert to an aggregation ID.
-+ *
-+ * Return: Synthetic &struct aggr_cpu_id from test_aggr_cpu_id().
-+ */
-+static struct aggr_cpu_id test_aggr_get_cpu(struct perf_stat_config *config __maybe_unused,
-+					    struct perf_cpu cpu)
-+{
-+	return test_aggr_cpu_id(cpu, /*data=*/NULL);
-+}
-+
-+/**
-+ * test_metric_split_cpus_display() - Verify non-metric-only split-CPU display.
-+ *
-+ * Verifies that when a metric combines events scoped to different CPUs/sockets
-+ * and is attached to one event as its display evsel, non---metric-only output
-+ * still prints the metric for the other event's CPU instead of skipping it as
-+ * a zero counter, without triggering print_free_counters_hint.
-+ *
-+ * Return: %0 on success (or if fewer than two CPUs exist), or %-1 on failure.
-+ */
-+static int test_metric_split_cpus_display(void)
-+{
-+	struct perf_pmu *core_pmu = perf_pmus__find_core_pmu();
-+	struct perf_cpu_map *online = NULL, *pmu_cpus = NULL, *two_cpus = NULL;
-+	struct perf_thread_map *threads = NULL;
-+	struct perf_cpu cpu0, cpu1;
-+	struct evlist *evlist = NULL;
-+	struct evsel *ev0, *ev1;
-+	struct evsel **metric_events = NULL;
-+	struct metric_event *me;
-+	struct metric_expr *mexp = NULL;
-+	struct stats walltime_stats = {};
-+	struct perf_stat_config config = {
-+		.aggr_mode = AGGR_NONE,
-+		.aggr_get_id = test_aggr_get_cpu,
-+		.system_wide = true,
-+		.run_count = 1,
-+		.walltime_nsecs_stats = &walltime_stats,
-+	};
-+	struct target target = {
-+		.system_wide = true,
-+	};
-+	struct parse_events_error err;
-+	char buf[256], expected0[64], expected1[64];
-+	char *out_buf = NULL;
-+	size_t out_size = 0;
-+	FILE *fp = NULL;
-+	int ret = -1;
-+
-+	if (!core_pmu)
-+		return 0;
-+
-+	online = cpu_map__online();
-+	pmu_cpus = perf_cpu_map__is_empty(core_pmu->cpus)
-+		   ? perf_cpu_map__get(online)
-+		   : perf_cpu_map__intersect(core_pmu->cpus, online);
-+	if (perf_cpu_map__nr(pmu_cpus) < 2) {
-+		ret = 0;
-+		goto out;
-+	}
-+
-+	cpu0 = perf_cpu_map__cpu(pmu_cpus, 0);
-+	cpu1 = perf_cpu_map__cpu(pmu_cpus, 1);
-+
-+	evlist = evlist__new();
-+	if (!evlist)
-+		goto out;
-+
-+	snprintf(buf, sizeof(buf), "%s/cycles,cpu=%d/,%s/instructions,cpu=%d/",
-+		 core_pmu->name, cpu0.cpu, core_pmu->name, cpu1.cpu);
-+	parse_events_error__init(&err);
-+	if (parse_events(evlist, buf, &err)) {
-+		parse_events_error__exit(&err);
-+		goto out;
-+	}
-+	parse_events_error__exit(&err);
-+
-+	if (evlist__nr_entries(evlist) != 2)
-+		goto out;
-+	ev0 = evlist__first(evlist);
-+	ev1 = evsel__next(ev0);
-+
-+	snprintf(buf, sizeof(buf), "%d,%d", cpu0.cpu, cpu1.cpu);
-+	two_cpus = perf_cpu_map__new(buf);
-+	threads = perf_thread_map__new_dummy();
-+	if (!two_cpus || !threads)
-+		goto out;
-+	perf_evlist__set_maps(evlist__core(evlist), /*cpus=*/NULL, threads);
-+
-+	config.aggr_map = cpu_aggr_map__new(two_cpus, test_aggr_cpu_id, /*data=*/NULL,
-+					    /*needs_sort=*/false);
-+	if (!config.aggr_map || config.aggr_map->nr != 2)
-+		goto out;
-+
-+	if (evlist__alloc_stats(&config, evlist, /*alloc_raw=*/true))
-+		goto out;
-+
-+	/* ev0 only counted on aggr index 0 (cpu0); ev1 only on index 1 (cpu1). */
-+	ev0->supported = true;
-+	ev0->stats->aggr[0].counts.val = 100;
-+	ev0->stats->aggr[0].counts.ena = 100;
-+	ev0->stats->aggr[0].counts.run = 100;
-+	ev0->stats->aggr[0].nr = 1;
-+	ev0->stats->aggr[1].counts.val = 0;
-+	ev0->stats->aggr[1].counts.ena = 0;
-+	ev0->stats->aggr[1].counts.run = 0;
-+	ev0->stats->aggr[1].nr = 0;
-+
-+	ev1->supported = true;
-+	ev1->stats->aggr[0].counts.val = 0;
-+	ev1->stats->aggr[0].counts.ena = 0;
-+	ev1->stats->aggr[0].counts.run = 0;
-+	ev1->stats->aggr[0].nr = 0;
-+	ev1->stats->aggr[1].counts.val = 200;
-+	ev1->stats->aggr[1].counts.ena = 100;
-+	ev1->stats->aggr[1].counts.run = 100;
-+	ev1->stats->aggr[1].nr = 1;
-+
-+	/* Attach a metric referencing both ev0 and ev1 to ev0. */
-+	me = metricgroup__lookup(evlist__metric_events(evlist), ev0, /*create=*/true);
-+	if (!me)
-+		goto out;
-+	mexp = zalloc(sizeof(*mexp));
-+	metric_events = calloc(3, sizeof(*metric_events));
-+	if (!mexp || !metric_events) {
-+		free(mexp);
-+		free(metric_events);
-+		goto out;
-+	}
-+	metric_events[0] = ev0;
-+	metric_events[1] = ev1;
-+	mexp->metric_name = strdup("test_split_metric");
-+	if (!mexp->metric_name) {
-+		free(mexp);
-+		free(metric_events);
-+		goto out;
-+	}
-+	mexp->metric_expr = "42";
-+	mexp->metric_events = metric_events;
-+	list_add_tail(&mexp->nd, &me->head);
-+
-+	fp = open_memstream(&out_buf, &out_size);
-+	if (!fp)
-+		goto out;
-+	config.output = fp;
-+
-+	evlist__print_counters(evlist, &config, &target, /*ts=*/NULL, /*argc=*/0, /*argv=*/NULL);
-+	fclose(fp);
-+	fp = NULL;
-+
-+	snprintf(expected0, sizeof(expected0), "CPU%d", cpu0.cpu);
-+	snprintf(expected1, sizeof(expected1), "CPU%d", cpu1.cpu);
-+	if (!out_buf || !strstr(out_buf, expected0) || !strstr(out_buf, expected1)) {
-+		pr_debug("Missing expected CPU output in:\n%s\n", out_buf ?: "(null)");
-+		goto out;
-+	}
-+	/* Verify the metric name was printed for both CPUs (at least twice). */
-+	{
-+		const char *first = strstr(out_buf, "test_split_metric");
-+		const char *second = first ? strstr(first + 1, "test_split_metric") : NULL;
-+
-+		if (!first || !second) {
-+			pr_debug("Expected test_split_metric on both CPUs in:\n%s\n", out_buf);
-+			goto out;
-+		}
-+	}
-+
-+	if (config.print_free_counters_hint) {
-+		pr_debug("Unexpected free counters hint for split-CPU metric\n");
-+		goto out;
-+	}
-+
-+	ret = 0;
-+out:
-+	if (fp)
-+		fclose(fp);
-+	free(out_buf);
-+	free(config.aggr_map);
-+	if (evlist) {
-+		evlist__free_stats(evlist);
-+		evlist__put(evlist);
-+	}
-+	perf_thread_map__put(threads);
-+	perf_cpu_map__put(two_cpus);
-+	perf_cpu_map__put(pmu_cpus);
-+	perf_cpu_map__put(online);
-+	return ret;
-+}
-+
- static int test__parse_metric(struct test_suite *test __maybe_unused, int subtest __maybe_unused)
- {
- 	TEST_ASSERT_VAL("IPC failed", test_ipc() == 0);
-@@ -300,6 +519,7 @@ static int test__parse_metric(struct test_suite *test __maybe_unused, int subtes
- 	TEST_ASSERT_VAL("Memory bandwidth", test_memory_bandwidth() == 0);
- 	TEST_ASSERT_VAL("cache_miss_cycles failed", test_cache_miss_cycles() == 0);
- 	TEST_ASSERT_VAL("test metric group", test_metric_group() == 0);
-+	TEST_ASSERT_VAL("split CPUs display failed", test_metric_split_cpus_display() == 0);
- 	return 0;
- }
- 
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
+On Tue, Dec 15, 2026 at 10:26:54PM +0100, Wolfram Sang wrote:
+>=20
+> > +struct i2c_bus_ops {
+> > +	int (*set_clk_freq)(struct i2c_adapter *adap, u32 clock_Hz);
+> > +};
+>=20
+> I was wondering about the seperate struct but thanks to your excellent
+> cover-letter, I understand now. We can keep it. Maybe it can be
+> reafctored away in the future, but for now it is okay.
 
+
+:-)
+
+>=20
+> >  /**
+> >   * struct i2c_bus_recovery_info - I2C bus recovery information
+> >   * @recover_bus: Recover routine. Either pass driver's recover_bus() r=
+outine, or
+> > @@ -744,6 +753,7 @@ struct i2c_adapter_quirks {
+> >  /*
+> >   * i2c_adapter is the structure used to identify a physical i2c bus al=
+ong
+> >   * with the access algorithms necessary to access it.
+> > + *
+>=20
+> Unrelated and unneeded change?
+
+Yep
+
+>=20
+> >   */
+> >  struct i2c_adapter {
+> >  	struct module *owner;
+> > @@ -760,6 +770,7 @@ struct i2c_adapter {
+> >  #ifdef CONFIG_I2C_DYNAMIC_TIMEOUT
+> >  	int user_timeout;		/* I2C_TIMEOUT ioctl value in jiffies */
+> >  #endif
+> > +	u32 clock_Hz;			/* bus clock speed */
+>=20
+> If the comment needs to explain the variable, then the variable name can
+> probably be improved. I think this is the case here. 'clock' can mean a
+> lot of things, what about 'bus_speed_hz'? I know that DT uses
+> 'clock-frequency' but I was never happy with that name. It sadly was
+> already defined back then. I also understand that this rename will be
+> quite intrusive to your patches because some local variables later are
+> also named "clock". But I think it will make maintenance in the future
+> easier.
+
+I have no strong opinion here, but the fact that I did put a comment to make
+it clear speakes for itself.
+
+I will go through the patches and change to bus_speed_Hz where
+appropriate.
+
+Thanks!
+
+
+--FMkG7A0M7nwqaVx7
+Content-Type: application/pgp-signature; name=signature.asc
+
+-----BEGIN PGP SIGNATURE-----
+
+iQIzBAEBCgAdFiEEBVGi6LZstU1kwSxliIBOb1ldUjIFAmsiQjIACgkQiIBOb1ld
+UjINKQ/+OD6bDimyRGHEcq496EJl9hDsoHx5TnGbhxY5VPKo4qFGv9z5Ub9Y1i7a
+WdZlbeKmB1N+IvL6zjb6IDY12isBjrhtVjCkdzX8Z1yi2QVtmUIXjl+vJcsBjPSa
+P1rkG4NY0hNz9w9wPrKgnubdcFGWDI/O4BmuDu/t2KpUE4yc75ydnyKM8aqzH6Mg
+O8DK0dzaS6ZnUUaIolhSnCarfulzeypUmSKUnAg5imDwBQCWIRRzunf7LAsnQK/m
+Ix7X2CbAtsP8MIa+G8bhVzkhkujiGJpvLILpzgTvAkb8J3GtuCLRYnp9+BCHiG1G
+gUOD6ETn8uLKspu8VVGeF1D5y1Ln3GWnkMLujN+D/0RSQhrO3t+BhB/VJQxK4C9+
+NugjfemwOZxryiM9eoraJYmU0DVlLcO0M44CShskH5smX2IREJdebm9c3xC5oLkH
+q496grYVEeshOepnUr7xtjcIRuYmoQD9q2vWYRpKm+X7nDyd1Q+9KVnx/OZqXRIo
+WxLxkJjhEjrKoAexRshNnEAHMCH3WPg/JvwoepPOydIu6snymT9vVyH4ghFgfnlS
+PjOutj0p5KlfOIWujazV1a6YmZsPPDhqt9BUG7WVZzGyx/e7neWCmaCf97hPko1y
+ciBZmy7mPrs1maQkFByycbYUAng66fGNk5QoFRfZcPIdFtHffx4=
+=xvpi
+-----END PGP SIGNATURE-----
+
+--FMkG7A0M7nwqaVx7--
