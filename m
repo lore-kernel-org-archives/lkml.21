@@ -1,55 +1,132 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416101;
-	b=b3v3wt/PGUZgjUJzyaxL5FPbz/OR74PLNqs7DoDLhndUiwN6th9fNgoAJaPQ9K+1tvr0
-	 cb+4/0osz2gtdRmrBy8kk54/Mzbm6cwyV6wR/o+vvBYBmElqguz/AwaZQDD59HkmpJqtJ
-	 KBMBU6vxctCjGchoqUb4TDdh8ZKR2QMcZ1HmIuBen5LwfCgDhwNpFmT9GUUEBM71L1QEg
-	 lB5KKkI5MscJNXkQojxmuXuvbn7mPt6bHSgJY9YSTYWqyKrNxPkaXrczt3dA4nWceKSgt
-	 dAMsUPcCt1eZyDuFvMDV6xj2vqtELv1xe01/WtGSWO8rJfwmlB7cYxKA3dPsBIx2QGA==
+	t=1797416105;
+	b=l+SFr+oWF9qbXF8GHPVQ5CmTxPxgLag3+CDAumJ1V6k8O894H5AQuSehCETif6RZ7nv5
+	 TUtEgvc4xHbhNlxX7PMnATbCMMGUZZxVkgzQGe/Ccf1vJYjENwt5zeqO/owQGSILRqNik
+	 Xw8PFLOB0cwjT7TWxVFP13pSf8+URKCl5atCSC3mH9VwtjmoYnNOj02UkntikCOO0jSvF
+	 SLssDcB2j93TxJ7zm+uDO+JLd4nBKAa3FgWGWHazh9L557HuozATPp8pxI0Sk55lvHKIE
+	 rwXKqbAHBjaSiV/bj8hQcOK2wssV53feuPuDxj2Rd2DldQdWIE2dLNyLhQhDSA03YeA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416101;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=mbdD67nBmO5nq48mCh1ySTxFXhpJoZF9Zl1YSmo1/F4=;
-	b=GRw2HTC2HcZ1RzRHFxhpe66XsELA61nPqFe/qsfUu0HDSzPZATZ2QZEJsJubXFkVZwh4
-	 KV0llG1BFc7vBGhkNoFVwkcxMxzn++81a1H9rYZ/VRYSMVwD5GMwhg+k/xca14PqW3xQY
-	 /brdX9nsmo6K9sHhovYGHXyMG0StvM+xBzXGM7eazoOXV8BrHssnnCaAq1AMtiblagD70
-	 A2rMQ65sl11fbcFBNOc3ait/GNmq4vt37+a88lHZfttwb+ZFImgaxkCpzjJV39WnCkCNt
-	 PzFtxg41qZBX+2ncZfejv2we99otYnlXlCEkL7wZzSTOlYrXcXBT7uyfm5q8gvqwv8A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416105;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
+	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
+	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
+	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
+	 In-Reply-To;
+	bh=19G5dF2V8LDQ/54Gy1I4WHIi8SeIiyRNR9hwDyDWX2Q=;
+	b=OfORI7pwKp17Deqqm6P/QAySRJqbmrU7pGHSltNoEQmWmSk6MfiD2l0fPIkgI0EAbRPv
+	 p/Iwl9iQESGhfIMU/ADQBOA5Ed8lCAozyM8xZNJFFV1KWJde3bUw+AUMP7o8oZe0kBmle
+	 5GQAfPkm90+MCT99Z3pU5ZGW4O9PL2KLsDWfUw91qw1NINu3SQA17utCmUgBH0RyaJ6Mv
+	 FXyMX0z/M8kx5xedbofCPB1Q9uakgqmSkcU0o0dTYL4IB5+1aNRaYomdmCrJe/hv1ZqDj
+	 Pux4Sp7pVvn5NPG9pApzjuCyBRu0h2ZJS7xuQukhwurBsPpNQ44yokykOpDlYGosQAQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZh495Ce;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=ragnatech.se;
+	spf=pass smtp.mailfrom=ragnatech.se;
+	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=xrqzv+wX;
+	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Eovgwj3I;
+	arc=none smtp.remote-ip=202.12.124.146
+Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EA139606A32D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:15:00 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B57A606A334
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:15:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B57A606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NZh495Ce
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 85D551F01566
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:15:00 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416100;
-	bh=mbdD67nBmO5nq48mCh1ySTxFXhpJoZF9Zl1YSmo1/F4=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=NZh495Ce85TWjK/TX+NFiVrnq/NjtQLWGS9giVPzaNvcIWJpoP6xbCTes2/cN1wm0
-	 bh86/M+yDuL8lFP5cYxw5WXlpXdAQeUnPXoCNNxxGRfzDiUECnIMB20tf0NwKpXDLQ
-	 m8r0QXBk46TMTsS9LlWe0wxUS7Gm2LsOJfQ7LV7ykJ71Pxs4Wfnf3jfbeudCDGaESD
-	 OXOar7Pul0nJzHLNuue57yIErbEJSKUm58rkvdaa7qBFs31R7g0XfLamWVabIvk2Ct
-	 KcNdFDJVLq5uaYGX1qamikNx3JU8qkbCmywr+gLOn77m6DnGGqKPjZmumPExSUhUeG
-	 DzJ+/Q29AJjAg==
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3aff917a861so15424411fa.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:15:00 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErE/tYT7uwBd0reXcuF0u/tnG+BlYuMoB8EJjTjggksH6QA8TlntsnBDnINDnzmo2914YSBbjmno8k/U6cc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGHlH7HZsYnwI2+RxoGrM3ONDZ+9IyOmCI7ZVX/WVgPH6b55xrE
-	14n5VQ+q0s3olESFx2io5eBbxZYYW5LDTeps0nRROrsrkFE/I4k6R+r0Dq+ogHr6WXzx64osk+Y
-	hp91AZlya+3y/UibxssdfeqIh7JhUO5g=
-X-Received: by 2002:a2e:a917:0:b0:3b0:2e25:9f58 with SMTP id
- 38308e7fff4ca-3b9c940356cmr6660241fa.17.1797416099085; Wed, 16 Dec 2026
- 02:14:59 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=xrqzv+wX;
+	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Eovgwj3I
+Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
+	by mailfout.stl.internal (Postfix) with ESMTP id B68AC1D000DC
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:15:03 -0500 (EST)
+Received: from phl-frontend-03 ([10.202.2.162])
+  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 05:15:03 -0500
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
+	cc:cc:content-transfer-encoding:content-type:content-type:date
+	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to; s=fm3; t=1797416102;
+	 x=1797502502; bh=19G5dF2V8LDQ/54Gy1I4WHIi8SeIiyRNR9hwDyDWX2Q=; b=
+	xrqzv+wXT59dpu8uiuRw/Qp8vIIuCseCgSVG9MMblagsfP1lk+7/QDNYeKdl7nTy
+	1k0y7PxEktg7fGO+GgUhjxkHkkVXMVtLNrEj7oSE3/+9oCRbTVptMyD0nXyGP/5N
+	gneYlRUdcpp4hj8Ne5Ya3mkX75NflBrsn2/qcWwBrd1nnu0u7IsCHR4RgsvTR5V5
+	dupZ6cJ6HEFG3REEasK2pfJiJIKk2oHXjOyIkarPaVWU9CofZo685ILq4is50ZCG
+	0OYXlmgijm4LsB0iepvhMT9xY2ygoX6MHIf6E2GQHaNagZMV/xQii2dlWE9HqItc
+	MGpjQUAFCLHADVr0Q5vQyw==
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
+	messagingengine.com; h=cc:cc:content-transfer-encoding
+	:content-type:content-type:date:date:feedback-id:feedback-id
+	:from:from:in-reply-to:in-reply-to:message-id:mime-version
+	:references:reply-to:subject:subject:to:to:x-me-proxy
+	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797416102; x=
+	1797502502; bh=19G5dF2V8LDQ/54Gy1I4WHIi8SeIiyRNR9hwDyDWX2Q=; b=E
+	ovgwj3Ia+TDjJ7xyevZ0tOZUPAO+tBwFCRJjaNmJGCg596f3aIgD10k+7RcqDReY
+	5bb4ii8J5UhwrH5VX2etWTgllLxtbEqvk1DCTFn948S4PWjyBqUrFjBkRknS10gc
+	290Kz7cWSbwQnTdxCQcdu41Gxvu5I5H8BprkHq/6/njraBSdoxhw2fCkNmjK6X4F
+	HkD6P3zNeG3mDTUNzLKmcxVGSt6JpKEBL+DP2VtYWl2wdQJ+9GNecMIPzQcVENuL
+	efIDcnSbxfmWnwKaLCTMuMKn70Qcz4vcsTWtvaxCdSzw8LlFoBOeuPOeUDVnenrj
+	MfE1H/Dhw58hlXjG3KyrA==
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=sign d=ragnatech.se a=rsa-sha256;
+DKIM2-Signature: i=1; m=1; t=1797416102; d=ragnatech.se;
+	mf=PG5pa2xhcy5zb2Rlcmx1bmQrcmVuZXNhc0ByYWduYXRlY2guc2U+;
+	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
+	s=fm3:rsa-sha256:LMPI50IlyijzueAGcqRrCrZ4yAOR8rgHZeJtSDVmip1G7hh
+	RgMLoFDhaTQpVtfkhmhNVsu6kKIm+zQw2Enx2O/We6MXxynXV84SUApsu/1KgwMh
+	Y8YOsZtWr78AD/WgEFil0iYAROIXEsYIbbP5OeEmtQAO1NQNmSO/2aD4YE2mCQnI
+	+xixmt6XEaYsbUUDmaZAix9XTL/0l+DG3BPZBOKcHxy6cpuf6Jfr86+MGn/rnNVt
+	xHp6rAHIpQYBaNyWT+QJtklYtgm0hAdvqcBYg2cBms7XlAPJKpGs03+BnQ/F0C+W
+	iRqpnsmaONWBArytwuRX46DhUvJtEub5Rj5shJw==;
+X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
+	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
+	action=mi-m=1; hc=13;
+	hn=cc,content-disposition,content-transfer-encoding,
+	content-type,date,feedback-id,from,in-reply-to,message-id,
+	mime-version,references,subject,to;
+Message-Instance: m=1; h=sha256:lEN23DdD61jZSgcLd4e+TCWcfjBmCeFJjPV+Ljneivw=:V32UPQze8XQdXFBsLz5938CIBREX1ND4lOvg6wQbP0U=;
+X-ME-Sender: <xms:pWQiaw_kleOmq90u608Pi7tfLOhTkEDAS71yeZgV4AC8pgrBMZNFWQ>
+    <xme:pWQiaw1mivzvuNVwu37TT0d5FP3SnbV0F_bHDeADNMgoRHE9AznpDYJq-xpU5z9z5
+    26lOPs9bOwnPjA5acZlHw18RhqYmO7AtL3IQxw3zh4qLTRRCdXNzlAr>
+X-ME-Received: <xmr:pWQia1gvMgJPv9TISW7uV80S6jrNRJnpIgB0IgF-2lqoGel8hpYx09bOXFZok5vUMONxBFPovW3_l9CDEAWpDsVg36RfPi4>
+X-ME-Proxy-Cause: dmFkZTEVBEqp0feOOTCf/oUaHwkDC8zStJLnDd2YJsk3RuuosuS+1L3hXLI6y6Ka7qaI1z
+    ftuq8QVp1FpQupbd8OXxkvmokKQf+3IJtq0FKeCDjubLIvYvc5I3PuAqv2M9Egt/qxGAAH
+    xTaQwNKSuv38456pMz3SwLMn9ExDEr7tkvR0JIuG21xTDJt310uSTvJDV++kTtWvnxJrKx
+    AVi7/vqo/U9jwM81OxmAhyruLOUOG5pMfDmrC3DQ42tAHyvijmzlb13+bLAlFEFHVbyzQB
+    aP88j0k1+OrkD2+PvWsec/SbZ8ldLHOJtF5nDuNvb9C1lTuAJQ6cnZPuQI2JCKBeRTPaaW
+    6WU3b1whdtmPsGZTohyevwtdccps5CtLQlQs/zrZ92ZK8kLJb1RkQuY1nNFbagfmmaATH0
+    gHyzdJn0FB23c2BlEJmlvK7XPUNlAmVwi6Zftt8ncRmFo7McmwFGDrk7mm5WX8+HJSmx5p
+    hHbVFDCTCOPs4QRVlTtQx0MLPZOTFzcFSIC4JJ0oz7PPV6v9Mbz5sUEfmmKMZD38A6glm+
+    dEILYyw8y0/z0EJ9lYNHG6ZD6FrxZdKqtFlj4DorFMATOV+rdKNprCYlwEsGghzvRwSS1r
+    bSu+zNIEOiwjpjfMafAu9Fq+OOVGySQLor45XvoqqYZQNZ0/J18UFOkIibVg
+X-ME-Proxy: <xmx:pWQiawa3cU0hH30Md9zZux1bPqp0Mtg8fnOt2MhRRsPZBhNa3-I2yw>
+    <xmx:pWQiaxVzUo4jqrBRLVT8llskQbQtRIK-rVAAQu8-SeKvfBKF6WqMtw>
+    <xmx:pWQia4F9SV-omR7guia0SqnmUhoUlYVpcmMVW-85yEIw593FrpuPxw>
+    <xmx:pWQia7Zg4sJMH6I19Ct3ijlOcs_QJF22URzD6SHYGqqqAGR6U7g0GQ>
+    <xmx:pmQiax71MHkXkhvQXpi8J8kETvzouRtU9jcj-HynqzrY26J6N3HdkrBh>
+Feedback-ID: i80c9496c:Fastmail
+Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
+ 16 Dec 2026 05:15:00 -0500 (EST)
+Date: Wed, 16 Dec 2026 11:14:59 +0100
+From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
+To: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
+Cc: Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>,
+	Jai Luthra <jai.luthra+renesas@ideasonboard.com>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Geert Uytterhoeven <geert+renesas@glider.be>,
+	Magnus Damm <magnus.damm@gmail.com>,
+	=?utf-8?Q?Barnab=C3=A1s_P=C5=91cze?= <barnabas.pocze+renesas@ideasonboard.com>,
+	Yusuke Goda <yusuke.goda.sx@renesas.com>,
+	Yuya Hamamachi <yuya.hamamachi.sx@renesas.com>,
+	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-renesas-soc@vger.kernel.org
+Subject: Re: [PATCH v2 2/4] media: rcar-isp: ispcore: Update image data flush
+ settings
+Message-ID: <20261216101459.GB970860@ragnatech.se>
+References: <20261114-v4l2-add-nv12-v2-0-a3f5ecfd48d6@ragnatech.se>
+ <20261114-v4l2-add-nv12-v2-2-a3f5ecfd48d6@ragnatech.se>
+ <avrtuJWtbEdnoQqu@zed>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,50 +136,171 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261206023035.36598-1-zhiqizhangg@gmail.com> <20261206023035.36598-3-zhiqizhangg@gmail.com>
-In-Reply-To: <20261206023035.36598-3-zhiqizhangg@gmail.com>
-From: Linus Walleij <linusw@kernel.org>
-Date: Wed, 16 Dec 2026 11:14:46 +0100
-X-Gmail-Original-Message-ID: <CAD++jLkOk6+ft8JsC_onqSg6pcz9r4Azo3LjNvYzsgKAFOM-kg@mail.gmail.com>
-X-Gm-Features: Aa3M54oL5D9Rd3Iu8iggDiK4t8TLa7muBwe_6qA1y06HqJLIvXBmOl-uKJqlqX8
-Message-ID: <CAD++jLkOk6+ft8JsC_onqSg6pcz9r4Azo3LjNvYzsgKAFOM-kg@mail.gmail.com>
-Subject: Re: [PATCH v3 2/2] pinctrl: starfive: jh7100: Reject malformed pin properties
-To: Zhiqi Zhang <zhiqizhangg@gmail.com>
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
-	Conor Dooley <conor+dt@kernel.org>, Emil Renner Berthing <kernel@esmil.dk>, 
-	Hal Feng <hal.feng@starfivetech.com>, Drew Fustini <drew@beagleboard.org>, 
-	linux-gpio@vger.kernel.org, devicetree@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <avrtuJWtbEdnoQqu@zed>
 
-On Sun, Dec 6, 2026 at 3:30=E2=80=AFAM Zhiqi Zhang <zhiqizhangg@gmail.com> =
-wrote:
+Hi Jacopo,
 
-> The JH7100 binding allows each pin group to specify either "pinmux"
-> or "pins", but not both. starfive_dt_node_to_map() used
-> of_property_count_u32_elems() to decide which property is present, so a
-> negative parser error was handled the same way as an absent property.
->
-> A group that contains a malformed "pinmux" property and a valid "pins"
-> property is therefore accepted as a "pins" group. Similarly, a malformed
-> "pins" property can be ignored when a valid "pinmux" property is present.
->
-> Use a helper to check property presence separately from array length.
-> Reject groups that specify both or neither property, and require the
-> selected u32 array to contain at least one element before sizing and
-> filling the maps.
->
-> I found this issue. OpenAI Codex helped draft the fix, and I reviewed
-> the result.
->
-> Fixes: ec648f6b7686 ("pinctrl: starfive: Add pinctrl driver for StarFive =
-SoCs")
-> Signed-off-by: Zhiqi Zhang <zhiqizhangg@gmail.com>
+Thanks for your comments.
 
-This patch does not apply to the pinctrl devel branch.
+On 2026-11-16 13:21:24 +0100, Jacopo Mondi wrote:
+> 
+> On Sat, Nov 14, 2026 at 08:55:17PM +0100, Niklas Söderlund wrote:
+> > Later versions of the datasheet have an updated chapter on how the image
+> 
+> I'm looking at revision R19UH0259EJ0040 Rev.0.40
+> Are we on the same page ?
+> 
+> > out flush settings depends on proper stride settings. Update the bytes
+> > per line calculation and flush out settings to match the datasheet
+> > clarification.
+> >
+> > Signed-off-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+> > ---
+> > * Changes since v1
+> > - Fix spelling of capture.
+> > ---
+> >  drivers/media/platform/renesas/rcar-isp/core-io.c | 32 +++++++++++++++++++----
+> >  drivers/media/platform/renesas/rcar-isp/core.c    |  2 +-
+> >  2 files changed, 28 insertions(+), 6 deletions(-)
+> >
+> > diff --git a/drivers/media/platform/renesas/rcar-isp/core-io.c b/drivers/media/platform/renesas/rcar-isp/core-io.c
+> > index cc538e984aa1..1c63194f6455 100644
+> > --- a/drivers/media/platform/renesas/rcar-isp/core-io.c
+> > +++ b/drivers/media/platform/renesas/rcar-isp/core-io.c
+> > @@ -727,12 +727,34 @@ static const struct v4l2_pix_format_mplane risp_io_capture_default_format = {
+> >  	.num_planes = 1,
+> >  	.plane_fmt = {
+> >  		[0] = {
+> > -			.bytesperline = ALIGN(1920 * 4, 256),
+> > -			.sizeimage = ALIGN(1920 * 4, 256) * 1080,
+> > +			.bytesperline = 15872, /* See risp_io_capture_bytesperline() */
+> 
+> not looking into the calculations yet, I just wonder if this value
+> can't be calculated (by calling risp_io_capture_bytesperline())
+> instead of hard-coded ?
+> 
+> > +			.sizeimage = 15872 * 1080,
+> >  		},
+> >  	},
+> >  };
+> >
+> > +static unsigned int risp_io_capture_bytesperline(unsigned int width, unsigned int bpp)
+> > +{
+> > +	/*
+> > +	 * The datasheet specifies strict alignment and padding rules to be able
+> > +	 * to flush out all the pixels. Each line must be 256 byte aligned and
+> 
+> Interestingly I read:
+> 
+> "When using flush out setting"
+> 
+> do you know if flush out has to be used unconditionally ?
+> 
+> > +	 * at the end of the frame at least one extra line of space must be
+> > +	 * available.
+> > +	 *
+> > +	 * As we can't extend the buffer with one extra line we need to work
+> > +	 * with stride setting to satisfy both constraints. Fortunately the
+> > +	 * datasheet gives us a calculation for this.
+> > +	 *
+> > +	 *   FLUSH[pixels] = ALIGN(WIDTH[pixels], 256)
+> > +	 *
+> > +	 *   PADDING[bytes] = ALIGN(BPP[bytes] * WIDTH[pixels], 256) - BPP[bytes] * WIDTH[pixels] + BPP[bytes] * FLUSH[pixels]
+> > +	 */
+> > +	unsigned int data = bpp * width;
+> > +	unsigned int padding = ALIGN(data, 256) - data + bpp * ALIGN(width, 256);
+> 
+> isn't this the additional space for a whole line where flush data
+> end up being written to ?
+> 
+> Assume 'data' is already 256-aligned, then we can remove
+> `ALIGN(data, 256) - data` from the calculation of padding.
+> 
+> What's left is
+> 
+>         padding = bpp * ALIGN(width, 256)
+> 
+> which is a full line length in bytes aligned to 256 pixels
+> 
+> > +
+> > +	return ALIGN(data + padding, 256);
+> 
+> Then here you add to the line length in bytes (`data`) the padding
+> (which is a full line itself).
+> 
+> As I presume this works when tested, where did I get lost ?
+> 
+> ... a few minutes later ...
+> 
+> And now I've read Barnabas' comment on v1. We're here basically
+> doubling the line length then ?
+> 
+> I think the comment here is a bit mis-leading as I thought the idea
+> was to add to each line stride enough space to accommodate an additional
+> line at the end of the full frame.
+> 
+> And to get back to your reply to Barnabas in v1, I'm not sure I
+> understand why the additional padding lines (if unconditionally
+> needed) can't be added to sizeimage ?
 
-At this point maybe wait for v7.5-rc1 then rebase and resend?
+I had to extend the stride handeling in raw2rgbpnm [1] and create a new 
+tool to cut out each plane so I could verify it in my CI tests. But yes, 
+you are correct, it is enough to add two padding lines unconditionally 
+to sizeimage.
 
-Yours,
-Linus Walleij
+It also works in the next patch for NV12! Thanks for pushing this, it 
+made things so much simpler.
+
+1. 20261215212627.3703393-1-niklas.soderlund+renesas@ragnatech.se
+
+> 
+> > +}
+> > +
+> >  static void risp_io_capture_try_format(struct rcar_isp_core_io *io,
+> >  				       struct v4l2_pix_format_mplane *pix)
+> >  {
+> > @@ -749,16 +771,16 @@ static void risp_io_capture_try_format(struct rcar_isp_core_io *io,
+> >  	case V4L2_PIX_FMT_NV16M:
+> >  		pix->quantization = V4L2_QUANTIZATION_LIM_RANGE;
+> >  		pix->num_planes = 2;
+> > -		pix->plane_fmt[0].bytesperline = ALIGN(pix->width, 256);
+> > +		pix->plane_fmt[0].bytesperline = risp_io_capture_bytesperline(pix->width, 1);
+> >  		pix->plane_fmt[0].sizeimage = pix->plane_fmt[0].bytesperline * pix->height;
+> > -		pix->plane_fmt[1].bytesperline = ALIGN(pix->width, 256);
+> > +		pix->plane_fmt[1].bytesperline = pix->plane_fmt[0].bytesperline;
+> >  		pix->plane_fmt[1].sizeimage = pix->plane_fmt[1].bytesperline * pix->height;
+> >  		break;
+> >  	default:
+> >  		pix->pixelformat = V4L2_PIX_FMT_XBGR32;
+> >  		pix->quantization = V4L2_QUANTIZATION_FULL_RANGE;
+> >  		pix->num_planes = 1;
+> > -		pix->plane_fmt[0].bytesperline = ALIGN(pix->width * 4, 256);
+> > +		pix->plane_fmt[0].bytesperline = risp_io_capture_bytesperline(pix->width, 4);
+> >  		pix->plane_fmt[0].sizeimage = pix->plane_fmt[0].bytesperline * pix->height;
+> >  		break;
+> >  	}
+> > diff --git a/drivers/media/platform/renesas/rcar-isp/core.c b/drivers/media/platform/renesas/rcar-isp/core.c
+> > index 586a5adbedfa..8908496c734e 100644
+> > --- a/drivers/media/platform/renesas/rcar-isp/core.c
+> > +++ b/drivers/media/platform/renesas/rcar-isp/core.c
+> > @@ -398,7 +398,7 @@ static int risp_core_config_output(struct rcar_isp_core *core,
+> >
+> >  	/* Set image out flush EOF. */
+> >  	risp_core_write(core, ISPCORE_DMA_IMAGE_FLUSH_OUT_REG(index),
+> > -			pix->plane_fmt[0].bytesperline <<
+> > +			ALIGN(pix->width, 256) <<
+> >  			ISPCORE_DMA_IMAGE_FLUSH_OUT_PADDING_PIXEL_EOF_SHIFT);
+> >
+> >  	/* Enable DMA and set burst length. */
+> >
+> > --
+> > 2.55.0
+> >
+> >
+
+-- 
+Kind Regards,
+Niklas Söderlund
