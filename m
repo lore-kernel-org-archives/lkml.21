@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400455;
-	b=c0TB9Vy12jSKrIXzan0iBkxbr5cOjAv+U64Lqc5CBgazrJ3AJ0n0i/702cW0e+YlgLF+
-	 I4Qho2FO0BGiiybe2pX4jdM4V4uub6/RMEtWVP7r7PCovbFZZzc319zIlGEfQHcWemfdi
-	 kTVjnxI1YuJP3gMarZ1KoEQeWkq7RLZ6EH9JhVWMkHWgLJz9+crepUbD+qY+Pt38sm8Uc
-	 2e1MgDK8LxoST3bA/zUd5/JB6+sDAttwqboF2p9dixHqa4itOMqMq9OB6SsgpxBJoHWMY
-	 inIW2TRJjvskEzwIsUmeJvt2RWZ1JOQqMERK+u4ERYeETXCcWeI79WX83n2jA/JJUcw==
+	t=1797400457;
+	b=AaC+ZRJmxtn0ZRC4epVt5Hf4DmQkGBko+UD+ADGLBrJZAmYJGDO9fBbj3POKvY0mN0UA
+	 fx8b1oxRnv1ZMxpxf7ozeUclR5xFy3+seFlAI/m3fbiWV4qNSBhyNtOtWDxSjdTHG5n3t
+	 vaxJAL+fUnq1OPPcr0kA1ppKgbfAnUDTxPg6Hpbd2inHeVZt+oBrz76CngiMKCjrdw1m4
+	 aX+VsRhjFwxxWlKGZraTFOQ+D7NzluK/kJzxUR245ha/Z8Um1RYKdsMjmHiu5w+nSg8zO
+	 XS5BkNVo/dxzge/j71MoLETj+Y3Wk7M+oxezo/bEAoUvkwNjW032kL571r9Y3tG3f0g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400455;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400457;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=g+qVQR3PyEcpmLH3pH66avZeZzU0Gwwpc+Y3wWmo5Ac=;
-	b=eXYclm2o0rfOZKdIs7IfcpDD9I0hMCWATLifZ8moF7uYtciA3wZOzA08qrGdiLP+9DWS
-	 ulf99AidEj5oBw2mbjQHPEKdS6a9sgxTl4oEdj9PthvFEjuWiiTh/hVNSmSZEpzo5c+tx
-	 CYXWlV8D0od9qG+RN2QPaurIX/nviO1cUhFhe3Jg2kfu+PqaDMeOYILilknBWhKJk30Tb
-	 Srghz54zc9zMCPsWL3UPvt3En7GXmdIlkEo0un5WP2CPnsXylmlVQYowQXCJw2BrVt8Z1
-	 5lOB2e5fMwuY3mnBvcipV13syBZyYr01i4qMgrMDbrBakyV92gz9DgxBclhD1WFYJCg==
+	bh=J3GxivZpNW64FJ6PPLyYpEyUVVcJIayHIPLX32JKGDA=;
+	b=u4Xb5D2Qgz80jCw+wo0WLf7bGTIuLljXfR/TOUnp9YfcyLoYKoE5m32hNyEinZqSruMT
+	 q89KSXVT4ymvnnRhSzYeuztljKztZp96eN1nDJmOs/Zc6QzDMxczcnpf2NvXv1F4xPV9g
+	 ++1REoKhrEyOwFrz+5WmUP55CQVJD6Bf/HnQIwM+DEDO4IM9YkQMHwQ2//y3PIpc03D14
+	 hNxINlvy3lRZKbRnZI/n0czaasc/JIpVSMGmrz8dkKnSX2r704okXSwrCAnL3WnDVt4+j
+	 YZMHqHPay9CDiQSQyESXA19vU4aWETNu0SCJp2I8guYrrXNz0ajcEFOiGWjUProSCVA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=onaJiReT;
-	arc=none smtp.remote-ip=74.125.82.198
-Received: from mail-dy1-f198.google.com (mail-dy1-f198.google.com [74.125.82.198])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=L6TveSXV;
+	arc=none smtp.remote-ip=209.85.214.200
+Received: from mail-pl1-f200.google.com (mail-pl1-f200.google.com [209.85.214.200])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 601B3606A686
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:54:15 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 601B3606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F2F2B606A336
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:54:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F2F2B606A336
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=onaJiReT
-Received: by mail-dy1-f198.google.com with SMTP id 5a478bee46e88-38355b03cb8so1649471eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:54:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=L6TveSXV
+Received: by mail-pl1-f200.google.com with SMTP id d9443c01a7336-2f04580de55so15243205ad.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:54:16 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797400454; x=1798005254; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797400456; x=1798005256; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=g+qVQR3PyEcpmLH3pH66avZeZzU0Gwwpc+Y3wWmo5Ac=;
-        b=onaJiReTRxaoRejECicKqymcqj256e21zcOoh5czNPHhOJBfWte+HKynCn3zR8txSu
-         R8zwfIjx8YY2NZoh+1mh6l1qWOEfTJ488cif9Lwn6BVn2DkbTeY4PdWddEchPbMnpfOe
-         kXo4JLGVNPMZGyQtPODf/fmW/2RqM9i6u7ePVd0t8P2vivuZnLC7C9gcfBWzRmYcend+
-         MPPeCKaJ4CqZAVGNvPakuo6yij5OaYpP8OM6BxMw3+wVSwvaz3VcFvs9C25ANW22qLI4
-         pFjSQxTnzpX6Lh8q9y9fti7+6qaPm+q5pi5dex5EZj10Av9z9VeU2IDxgflrFnyshzTR
-         iEDg==
+        bh=J3GxivZpNW64FJ6PPLyYpEyUVVcJIayHIPLX32JKGDA=;
+        b=L6TveSXVbts2OtPSTpsWrX0Le/uIoM9hCQACMEikdsxn+WGWkhdgqfhDPW9o8VarOc
+         LBRbuBX2KjEV6kTceE7VvEydcL/uwOVnufdd8560jI1jrOBXaYh9eVyy7FrqTDQ69Xya
+         Vnmd7VZQN551nvzxJ1GE1JbmanqYVHM8SVn+vpIErA6M8Idk89jgbvfjPvkSseW2WYXJ
+         1hBdvx9iv8NT34rlWpeHl/u6kEQvKG3lJ+f+PEduX1ZQvSmkZmjLJwnQVVXWckf45PB0
+         maNCNPw8jY26FND8hjuOe9eYRUepDg6uxDigzhxd1Qyqpm8TywRzpIcWw+A0imSpS6yG
+         9N4g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797400454; x=1798005254;
+        d=1e100.net; s=20260707; t=1797400456; x=1798005256;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=g+qVQR3PyEcpmLH3pH66avZeZzU0Gwwpc+Y3wWmo5Ac=;
-        b=j3XyyC9D2ObUi9kMboBqt/Io7k2fOIZ9PodjXInbiSauIx1eB1HdkdnMJqBIzdPxJl
-         ot239vU2J/zjCHY2hmsCDnOXCeJSCszGPpVxV4dBgaR7znOUnHLtwaUc1OMWN7LwVzYe
-         vPylZqp+CagKm9QzahiXDmfzAJb8OJlvQTq7VK0if3VCBJOZboA5jBwdg6Rrat5Vqu1B
-         TicYLCwLbDvXyBjoaireQHMERwyG9MhtBzrF88fJCMFmKd9iTsIsrpaCKH7+yPq08wLs
-         c4A9xp5WtAb2h2hCyicFMGTwlHK/Ozw0okbYgdc2aMvSBEQu0ygRtk51o/7t+ARwNbtW
-         YOnQ==
-X-Forwarded-Encrypted: i=1; AL+hErGgi02a6FAEgmf8Prh9xT4k4vat7PZMqa/dIA6gw3bAaqkiVvIwclq5aD6vbHA4Gy2vlHZC2hTCUO7YnSk=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEaxuhEulf+wbD2ufsA1tSgzRheZ5anorIkkfn7QQ8N6uaL+Hin
-	5+ZdQ3ylyLoyzL1eNzL71eL4dqKSIdhj2kK/7RDSmI4Khnb9DDtoda9xkTHWjQMLBAJ/BhpHDrf
-	b/W78j7D1KQ==
-X-Received: from dybmi43.prod.google.com ([2002:a05:7301:fab:b0:387:48d8:26c])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:7300:2207:b0:386:9f89:aa80
- with SMTP id 5a478bee46e88-38a5713772emr1553460eec.0.1797400454138; Tue, 15
- Dec 2026 21:54:14 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:53:10 -0800
+        bh=J3GxivZpNW64FJ6PPLyYpEyUVVcJIayHIPLX32JKGDA=;
+        b=Ed3xvIhx/S/gxtPe5ncRisEOYyHroXaWp64TBYFVuIZb/MFwzUKjakCDK+fwGjU51c
+         p7+dpZNIQDNLiH07cF6A+0YMUbwbvYGLeuUBqY3C0Ugfna9tffrlrFEgB9J05/SeSVcm
+         XQqfGAF6SksGJ4sLxEZEFNGofjXgsaF3LFtLGvOQwpKga4PsKJzIXyXz5iMES02Wd4rX
+         P0Yfsn1pHS4FYKRwC8V06IO6CwGC3OifPf/LH6H1q/fFNtzBMHz9j8MbRPMguRXQiNBf
+         AdeBlJFa3GgrxZ6BjAFeheVmidLiW7/QsM8hm/80gzEYs3uIcPFb+L7YkNe9zuEQziIN
+         oTvQ==
+X-Forwarded-Encrypted: i=1; AL+hErGKIbykY7FS64EgiXkZHLf8/JzwChTXDyObgFkWK5jgZjYbKzeJ8Di8SKAVpLLF1vJSHBeNq5sa7m/YCig=@vger.kernel.org
+X-Gm-Message-State: AB4q+uE8Cbhp3dpO6vzQlTEtrYEsgaKOeS5i4kfj4VbANZooXhBPRauz
+	d2kMQI1cKrOYAfZcO6sb8Q7Q5aHwr/ZQxalV15WpKDTSemb4N/xHLPfbD/XUie0o7jAhv7jd3b/
+	MahpdCcmG7g==
+X-Received: from plgx17.prod.google.com ([2002:a17:902:ec91:b0:2f0:4522:d39d])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:1988:b0:2f0:4a4f:635
+ with SMTP id d9443c01a7336-2f52126b850mr12947145ad.49.1797400456211; Tue, 15
+ Dec 2026 21:54:16 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:53:11 -0800
 In-Reply-To: <20261216055313.281856-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,9 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216055313.281856-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216055313.281856-22-irogers@google.com>
-Subject: [PATCH v14 21/24] perf machine: Unwind locks on machine__init() and
- machines__init() failure
+Message-ID: <20261216055313.281856-23-irogers@google.com>
+Subject: [PATCH v14 22/24] perf session: Add dso__session() and session-scoped
+ allocation wrappers
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -94,262 +94,456 @@ To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-machine__init() initialized machine->dsos and machine->threads before
-allocating kmaps/root_dir/mmap_name, but its error path left dsos->lock
-and threads locks undestroyed. Likewise, machines__init() called
-init_rwsem(&machines->lock) unconditionally even when machine__init()
-failed, leaving callers split between skipping machines__exit() (such as
-aslr_tool__init(), test__nsinfo_thread_liveness(), and
-thread-maps-share) and still invoking machines__exit() (such as
-__perf_session__new() and the hists unit tests, which could even jump to
-machines__exit() before machines__init() ran).
+Add explicit session-scoped memory allocation wrappers and a coordinated
+shrink helper:
+- perf_session__shrink_gen(session)
+- perf_session__try_shrink_since(session, gen)
+- perf_session__try_shrink(session)
+- perf_session__malloc(session, size)
+- perf_session__zalloc(session, size)
+- perf_session__calloc(session, nmemb, size)
+- perf_session__realloc(session, ptr, size)
+- perf_session__strdup(session, s)
 
-Unify the initialization error-path contract:
-- Destroy dsos and threads in machine__init()'s error path.
-- Return early from machines__init() on machine__init() failure before
-  initializing machines->lock.
-- Update __perf_session__new() and the hists, kallsyms-split, and
-  vmlinux-kallsyms tests so they never call machines__exit() or
-  machine__exit() when initialization failed or has not run.
+When an allocation fails and returns NULL (excluding nmemb * size
+overflow in perf_session__calloc()), if a non-NULL struct perf_session
+is provided, perf_session__try_shrink_since() coordinates a shrink pass
+across the session's machines, preserves errno across the shrink attempt,
+and lets the caller retry the allocation once if either DSO caches or
+malloc_trim(0) reclaimed heap memory. This avoids the thrashing overhead
+of periodic heuristic shrinking while allowing perf to recover from
+memory exhaustion.
 
-Fixes: 8a4506595857 ("perf machine: Propagate machine__init() error to callers")
-Fixes: 1324aa051bed ("perf machine: Protect machines->guests rbtree with a rw_semaphore")
+Route both perf_session__shrink() and perf_session__try_shrink_since()
+through a shared locked helper serialized by machines->shrink_lock with
+a thread-local recursion guard (perf_session__in_shrink) and a
+word-sized _Atomic(unsigned long) shrink_freed_gen counter incremented
+only when a pass actually reclaims memory (avoiding both 64-bit atomics
+requiring -latomic on 32-bit architectures and empty-shrink wraparound).
+Concurrent OOM callers compare cur_freed_gen != gen to reuse a completed
+reclaim without repeating scans; otherwise they fall through to a 100ms
+empty-shrink cooldown (shrink_empty_until_ns, armed whenever no DSO
+items were reclaimed so trim-only reclaim retries at most once per
+window) so sustained OOM coalesces within 100ms while callers arriving
+after the cooldown expires run a fresh shrink pass.
+
+Also plumb a back-pointer from struct dsos to its owning struct machine
+and make dso->dsos an _Atomic(struct dsos *) accessed with
+acquire/release semantics so machine__session(machine) and
+dso__session(dso) can safely resolve the active perf_session even if
+dsos__add() runs concurrently with lockless lookups.
+
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/tests/hists_cumulate.c   | 7 ++++---
- tools/perf/tests/hists_filter.c     | 9 +++++----
- tools/perf/tests/hists_link.c       | 9 +++++----
- tools/perf/tests/hists_output.c     | 7 ++++---
- tools/perf/tests/kallsyms-split.c   | 5 +++--
- tools/perf/tests/vmlinux-kallsyms.c | 7 ++++---
- tools/perf/util/machine.c           | 7 ++++++-
- tools/perf/util/session.c           | 7 +++++--
- 8 files changed, 36 insertions(+), 22 deletions(-)
+ tools/perf/util/dso.c     |   8 ++
+ tools/perf/util/dso.h     |  10 ++-
+ tools/perf/util/dsos.c    |   1 +
+ tools/perf/util/dsos.h    |   1 +
+ tools/perf/util/machine.c |   5 ++
+ tools/perf/util/machine.h |   9 ++
+ tools/perf/util/session.c | 178 +++++++++++++++++++++++++++++++++++++-
+ tools/perf/util/session.h |  22 +++++
+ 8 files changed, 229 insertions(+), 5 deletions(-)
 
-diff --git a/tools/perf/tests/hists_cumulate.c b/tools/perf/tests/hists_cumulate.c
-index c4a11a3255bc..539ae01c4daa 100644
---- a/tools/perf/tests/hists_cumulate.c
-+++ b/tools/perf/tests/hists_cumulate.c
-@@ -720,11 +720,11 @@ static int test__hists_cumulate(struct test_suite *test __maybe_unused, int subt
- 
- 	err = parse_event(evlist, "cpu-clock");
- 	if (err)
--		goto out;
-+		goto out_evlist;
- 	err = TEST_FAIL;
- 
- 	if (machines__init(&machines, /*session=*/NULL))
--		goto out;
-+		goto out_evlist;
- 
- 	/* setup threads/dso/map/symbols also */
- 	machine = setup_fake_machine(&machines);
-@@ -744,8 +744,9 @@ static int test__hists_cumulate(struct test_suite *test __maybe_unused, int subt
- 
- out:
- 	/* tear down everything */
--	evlist__put(evlist);
- 	machines__exit(&machines);
-+out_evlist:
-+	evlist__put(evlist);
- 	put_fake_samples();
- 
- 	return err;
-diff --git a/tools/perf/tests/hists_filter.c b/tools/perf/tests/hists_filter.c
-index 6c7e4cdc71a7..a3811fc83590 100644
---- a/tools/perf/tests/hists_filter.c
-+++ b/tools/perf/tests/hists_filter.c
-@@ -125,14 +125,14 @@ static int test__hists_filter(struct test_suite *test __maybe_unused, int subtes
- 
- 	err = parse_event(evlist, "cpu-clock");
- 	if (err)
--		goto out;
-+		goto out_evlist;
- 	err = parse_event(evlist, "task-clock");
- 	if (err)
--		goto out;
-+		goto out_evlist;
- 	err = TEST_FAIL;
- 
- 	if (machines__init(&machines, /*session=*/NULL))
--		goto out;
-+		goto out_evlist;
- 
- 	/* setup threads/dso/map/symbols also */
- 	machine = setup_fake_machine(&machines);
-@@ -332,9 +332,10 @@ static int test__hists_filter(struct test_suite *test __maybe_unused, int subtes
- 
- out:
- 	/* tear down everything */
-+	machines__exit(&machines);
-+out_evlist:
- 	evlist__put(evlist);
- 	reset_output_field();
--	machines__exit(&machines);
- 	put_fake_samples();
- 
- 	return err;
-diff --git a/tools/perf/tests/hists_link.c b/tools/perf/tests/hists_link.c
-index cd32c8277627..3f1cbe248f3a 100644
---- a/tools/perf/tests/hists_link.c
-+++ b/tools/perf/tests/hists_link.c
-@@ -297,14 +297,14 @@ static int test__hists_link(struct test_suite *test __maybe_unused, int subtest
- 
- 	err = parse_event(evlist, "cpu-clock");
- 	if (err)
--		goto out;
-+		goto out_evlist;
- 	err = parse_event(evlist, "task-clock");
- 	if (err)
--		goto out;
-+		goto out_evlist;
- 
- 	err = TEST_FAIL;
- 	if (machines__init(&machines, /*session=*/NULL))
--		goto out;
-+		goto out_evlist;
- 
- 	/* setup threads/dso/map/symbols also */
- 	machine = setup_fake_machine(&machines);
-@@ -353,9 +353,10 @@ static int test__hists_link(struct test_suite *test __maybe_unused, int subtest
- 
- out:
- 	/* tear down everything */
-+	machines__exit(&machines);
-+out_evlist:
- 	evlist__put(evlist);
- 	reset_output_field();
--	machines__exit(&machines);
- 	put_fake_samples();
- 
- 	return err;
-diff --git a/tools/perf/tests/hists_output.c b/tools/perf/tests/hists_output.c
-index 35d230a83e43..8b149d7aa8e5 100644
---- a/tools/perf/tests/hists_output.c
-+++ b/tools/perf/tests/hists_output.c
-@@ -607,11 +607,11 @@ static int test__hists_output(struct test_suite *test __maybe_unused, int subtes
- 
- 	err = parse_event(evlist, "cpu-clock");
- 	if (err)
--		goto out;
-+		goto out_evlist;
- 	err = TEST_FAIL;
- 
- 	if (machines__init(&machines, /*session=*/NULL))
--		goto out;
-+		goto out_evlist;
- 
- 	/* setup threads/dso/map/symbols also */
- 	machine = setup_fake_machine(&machines);
-@@ -631,8 +631,9 @@ static int test__hists_output(struct test_suite *test __maybe_unused, int subtes
- 
- out:
- 	/* tear down everything */
--	evlist__put(evlist);
- 	machines__exit(&machines);
-+out_evlist:
-+	evlist__put(evlist);
- 	put_fake_samples();
- 
- 	return err;
-diff --git a/tools/perf/tests/kallsyms-split.c b/tools/perf/tests/kallsyms-split.c
-index 244daa01bd5d..8bf399c0caf0 100644
---- a/tools/perf/tests/kallsyms-split.c
-+++ b/tools/perf/tests/kallsyms-split.c
-@@ -115,7 +115,7 @@ static int test__kallsyms_split(struct test_suite *test __maybe_unused,
- 	pr_debug("create kernel maps from the fake root directory\n");
- 	if (machine__init(&m, root_dir, HOST_KERNEL_ID)) {
- 		pr_debug("FAIL: failed to init machine\n");
--		goto out;
-+		goto out_no_machine;
- 	}
- 	if (machine__create_kernel_maps(&m) < 0) {
- 		pr_debug("FAIL: failed to create kernel maps\n");
-@@ -152,8 +152,9 @@ static int test__kallsyms_split(struct test_suite *test __maybe_unused,
- 
- out:
- 	map__put(map);
--	remove_proc_dir(0);
- 	machine__exit(&m);
-+out_no_machine:
-+	remove_proc_dir(0);
- 	return ret;
+diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
+index 87c8c041059b..43a12d5e8366 100644
+--- a/tools/perf/util/dso.c
++++ b/tools/perf/util/dso.c
+@@ -1967,6 +1967,7 @@ struct dso *dso__new_id(const char *name, const struct dso_id *id)
+ 		strcpy(dso->name, name);
+ 		if (id)
+ 			dso->id = *id;
++		atomic_init(&dso->dsos, NULL);
+ 		dso__set_long_name_id(res, dso->name, false);
+ 		dso__set_short_name(res, dso->name, false);
+ 		symbols__init(&dso->symbols);
+@@ -2048,6 +2049,13 @@ void dso__delete(struct dso *dso)
+ 	__dso__delete(dso, /*close_data=*/true, /*unannotated=*/false);
  }
  
-diff --git a/tools/perf/tests/vmlinux-kallsyms.c b/tools/perf/tests/vmlinux-kallsyms.c
-index 38f5c9584e15..69fc7df0cfca 100644
---- a/tools/perf/tests/vmlinux-kallsyms.c
-+++ b/tools/perf/tests/vmlinux-kallsyms.c
-@@ -290,9 +290,9 @@ static int test__vmlinux_matches_kallsyms(struct test_suite *test __maybe_unused
- 	 * both vmlinux + .ko files and from /proc/kallsyms split by modules.
- 	 */
- 	if (machine__init(&args.kallsyms, "", HOST_KERNEL_ID))
--		goto out;
-+		return err;
- 	if (machine__init(&vmlinux, "", HOST_KERNEL_ID))
--		goto out;
-+		goto out_kallsyms;
++struct perf_session *dso__session(const struct dso *dso)
++{
++	struct dsos *dsos = dso ? dso__dsos(dso) : NULL;
++
++	return dsos ? machine__session(dsos->machine) : NULL;
++}
++
+ bool dso__can_shrink_symbols(const struct dso *dso)
+ {
+ 	const char *name;
+diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
+index 0e968feeaaa9..0464b1fad4e9 100644
+--- a/tools/perf/util/dso.h
++++ b/tools/perf/util/dso.h
+@@ -21,6 +21,7 @@
+ struct machine;
+ struct map;
+ struct perf_env;
++struct perf_session;
  
- 	maps = machine__kernel_maps(&vmlinux);
+ #define DSO__NAME_KALLSYMS	"[kernel.kallsyms]"
+ #define DSO__NAME_KCORE		"[kernel.kcore]"
+@@ -330,7 +331,7 @@ struct auxtrace_cache;
  
-@@ -380,8 +380,9 @@ static int test__vmlinux_matches_kallsyms(struct test_suite *test __maybe_unused
- 	maps__for_each_map(maps, test__vmlinux_matches_kallsyms_cb3, &args);
- 
- out:
--	machine__exit(&args.kallsyms);
- 	machine__exit(&vmlinux);
-+out_kallsyms:
-+	machine__exit(&args.kallsyms);
- 	return err;
+ DECLARE_RC_STRUCT(dso) {
+ 	struct mutex	 lock;
+-	struct dsos	 *dsos;
++	_Atomic(struct dsos *) dsos;
+ 	struct symbols	 symbols;
+ 	struct rb_root_cached inlined_nodes;
+ 	struct rb_root_cached srclines;
+@@ -559,14 +560,14 @@ static inline void dso__set_db_id(struct dso *dso, u64 db_id)
+ 	RC_CHK_ACCESS(dso)->db_id = db_id;
  }
  
+-static inline struct dsos *dso__dsos(struct dso *dso)
++static inline struct dsos *dso__dsos(const struct dso *dso)
+ {
+-	return RC_CHK_ACCESS(dso)->dsos;
++	return atomic_load_explicit(&RC_CHK_ACCESS(dso)->dsos, memory_order_acquire);
+ }
+ 
+ static inline void dso__set_dsos(struct dso *dso, struct dsos *dsos)
+ {
+-	RC_CHK_ACCESS(dso)->dsos = dsos;
++	atomic_store_explicit(&RC_CHK_ACCESS(dso)->dsos, dsos, memory_order_release);
+ }
+ 
+ static inline bool dso__header_build_id(struct dso *dso)
+@@ -926,6 +927,7 @@ bool dso__try_evict_defer(struct dso *dso, struct dso_shrink_batch *batch);
+  * dso__lock(@dso).
+  */
+ size_t dso__shrink(struct dso *dso);
++struct perf_session *dso__session(const struct dso *dso);
+ 
+ char *dso__filename_with_chroot(const struct dso *dso, const char *filename);
+ 
+diff --git a/tools/perf/util/dsos.c b/tools/perf/util/dsos.c
+index 4eb4a1691b97..fcd8a6531745 100644
+--- a/tools/perf/util/dsos.c
++++ b/tools/perf/util/dsos.c
+@@ -18,6 +18,7 @@ void dsos__init(struct dsos *dsos)
+ {
+ 	init_rwsem(&dsos->lock);
+ 
++	dsos->machine = NULL;
+ 	dsos->cnt = 0;
+ 	dsos->allocated = 0;
+ 	dsos->dsos = NULL;
+diff --git a/tools/perf/util/dsos.h b/tools/perf/util/dsos.h
+index 6761d7346869..976281fa5255 100644
+--- a/tools/perf/util/dsos.h
++++ b/tools/perf/util/dsos.h
+@@ -22,6 +22,7 @@ struct machine;
+  */
+ struct dsos {
+ 	struct rw_semaphore lock;
++	struct machine *machine;
+ 	struct dso **dsos __pt_guarded_by(&lock) __guarded_by(&lock);
+ 	unsigned int cnt __guarded_by(&lock);
+ 	unsigned int allocated __guarded_by(&lock);
 diff --git a/tools/perf/util/machine.c b/tools/perf/util/machine.c
-index c695a9a276db..9b66fe21d4bf 100644
+index 9b66fe21d4bf..b63869ad1093 100644
 --- a/tools/perf/util/machine.c
 +++ b/tools/perf/util/machine.c
-@@ -129,6 +129,8 @@ int machine__init(struct machine *machine, const char *root_dir, pid_t pid)
- out:
- 	if (err) {
- 		maps__zput(machine->kmaps);
-+		dsos__exit(&machine->dsos);
-+		threads__exit(&machine->threads);
- 		zfree(&machine->root_dir);
- 		zfree(&machine->mmap_name);
- 	}
-@@ -243,11 +245,14 @@ int machines__init(struct machines *machines, struct perf_session *session)
- {
- 	int err = machine__init(&machines->host, "", HOST_KERNEL_ID);
+@@ -86,6 +86,7 @@ int machine__init(struct machine *machine, const char *root_dir, pid_t pid)
+ 	memset(machine, 0, sizeof(*machine));
+ 	RB_CLEAR_NODE(&machine->rb_node);
+ 	dsos__init(&machine->dsos);
++	machine->dsos.machine = machine;
+ 	threads__init(&machine->threads);
  
-+	if (err)
-+		return err;
-+
+ 	machine->kmaps = maps__new(machine);
+@@ -249,6 +250,9 @@ int machines__init(struct machines *machines, struct perf_session *session)
+ 		return err;
+ 
  	init_rwsem(&machines->lock);
++	mutex_init(&machines->shrink_lock);
++	atomic_init(&machines->shrink_freed_gen, 0);
++	machines->shrink_empty_until_ns = 0;
  	machines->session = session;
  	machines->host.machines = machines;
  	machines->guests = RB_ROOT_CACHED;
--	return err;
-+	return 0;
+@@ -259,6 +263,7 @@ void machines__exit(struct machines *machines)
+ {
+ 	machine__exit(&machines->host);
+ 	/* XXX exit guest */
++	mutex_destroy(&machines->shrink_lock);
+ 	exit_rwsem(&machines->lock);
  }
  
- void machines__exit(struct machines *machines)
+diff --git a/tools/perf/util/machine.h b/tools/perf/util/machine.h
+index d53f00e8ef11..a67de70cc07e 100644
+--- a/tools/perf/util/machine.h
++++ b/tools/perf/util/machine.h
+@@ -2,6 +2,7 @@
+ #ifndef __PERF_MACHINE_H
+ #define __PERF_MACHINE_H
+ 
++#include <stdatomic.h>
+ #include <sys/types.h>
+ #include <linux/compiler-context-analysis.h>
+ #include <linux/rbtree.h>
+@@ -153,6 +154,9 @@ struct machines {
+ 	/** @session: back link to owning session if there is one. */
+ 	struct perf_session *session;
+ 	struct rw_semaphore lock;
++	struct mutex shrink_lock;
++	_Atomic(unsigned long) shrink_freed_gen;
++	u64 shrink_empty_until_ns __guarded_by(&shrink_lock);
+ 	struct machine host;
+ 	struct rb_root_cached guests __guarded_by(&lock);
+ };
+@@ -165,6 +169,11 @@ static inline struct perf_session *machines__session(struct machines *machines)
+ 	return machines->session;
+ }
+ 
++static inline struct perf_session *machine__session(const struct machine *machine)
++{
++	return machine && machine->machines ? machine->machines->session : NULL;
++}
++
+ void machines__process_guests(struct machines *machines,
+ 			      machine__process_t process, void *data);
+ 
 diff --git a/tools/perf/util/session.c b/tools/perf/util/session.c
-index 3af3e1196340..1eae095b50c0 100644
+index 1eae095b50c0..7907cacb23e6 100644
 --- a/tools/perf/util/session.c
 +++ b/tools/perf/util/session.c
-@@ -166,8 +166,11 @@ struct perf_session *__perf_session__new(struct perf_data *data,
- 	session->active_decomp = &session->decomp_data;
- 	INIT_LIST_HEAD(&session->auxtrace_index);
- 	perf_env__init(&session->header.env);
--	if (machines__init(&session->machines, session))
--		goto out_delete;
-+	if (machines__init(&session->machines, session)) {
-+		perf_env__exit(&session->header.env);
-+		free(session);
-+		goto out;
-+	}
+@@ -1,14 +1,18 @@
+ // SPDX-License-Identifier: GPL-2.0
+ #include <stdio.h>
+ #include <stdlib.h>
++#include <stdatomic.h>
+ #include <stdbool.h>
+ #include <string.h>
+ #include <assert.h>
+ #include <errno.h>
+ #include <signal.h>
+ #include <inttypes.h>
++#include <stdint.h>
++#include <time.h>
+ #include <linux/err.h>
+ #include <linux/kernel.h>
++#include <linux/time64.h>
+ #include <linux/zalloc.h>
+ #include <api/fs/fs.h>
  
- 	ordered_events__init(&session->ordered_events,
- 			     ordered_events__deliver_event, NULL);
+@@ -4275,10 +4279,182 @@ uint16_t perf_session__e_machine(struct perf_session *session, uint32_t *e_flags
+ 	return perf_env__e_machine_nocache(env, e_flags);
+ }
+ 
++#define SHRINK_EMPTY_COOLDOWN_NS (100ULL * NSEC_PER_MSEC)
++
++static __thread bool perf_session__in_shrink;
++
++static u64 monotonic_ns(void)
++{
++	struct timespec ts;
++
++	if (clock_gettime(CLOCK_MONOTONIC, &ts) != 0)
++		return 0;
++
++	return (u64)ts.tv_sec * NSEC_PER_SEC + (u64)ts.tv_nsec;
++}
++
++static size_t __perf_session__shrink_locked(struct machines *machines,
++					    bool *reclaimed)
++	__must_hold(&machines->shrink_lock)
++{
++	bool trimmed = false;
++	size_t freed;
++
++	freed = __machines__shrink(machines, &trimmed);
++	if (freed > 0) {
++		machines->shrink_empty_until_ns = 0;
++	} else {
++		u64 now = monotonic_ns();
++
++		machines->shrink_empty_until_ns =
++			now ? now + SHRINK_EMPTY_COOLDOWN_NS : 0;
++	}
++	if (freed > 0 || trimmed) {
++		unsigned long next_gen =
++			atomic_load_explicit(&machines->shrink_freed_gen,
++					     memory_order_relaxed) + 1;
++
++		atomic_store_explicit(&machines->shrink_freed_gen, next_gen,
++				      memory_order_release);
++	}
++	if (reclaimed)
++		*reclaimed = freed > 0 || trimmed;
++	return freed;
++}
++
+ size_t perf_session__shrink(struct perf_session *session)
++{
++	struct machines *machines;
++	size_t freed;
++
++	if (!session || perf_session__in_shrink)
++		return 0;
++
++	machines = &session->machines;
++
++	perf_session__in_shrink = true;
++	mutex_lock(&machines->shrink_lock);
++	freed = __perf_session__shrink_locked(machines, /*reclaimed=*/NULL);
++	mutex_unlock(&machines->shrink_lock);
++	perf_session__in_shrink = false;
++
++	return freed;
++}
++
++unsigned long perf_session__shrink_gen(struct perf_session *session)
+ {
+ 	if (!session)
+ 		return 0;
+ 
+-	return machines__shrink(&session->machines);
++	return atomic_load_explicit(&session->machines.shrink_freed_gen,
++				    memory_order_acquire);
++}
++
++bool perf_session__try_shrink_since(struct perf_session *session, unsigned long gen)
++{
++	int saved_errno = errno;
++	struct machines *machines;
++	unsigned long cur_freed_gen;
++	bool ret;
++
++	if (!session || perf_session__in_shrink)
++		return false;
++
++	machines = &session->machines;
++
++	perf_session__in_shrink = true;
++	mutex_lock(&machines->shrink_lock);
++	cur_freed_gen = atomic_load_explicit(&machines->shrink_freed_gen,
++					     memory_order_relaxed);
++	if (cur_freed_gen != gen) {
++		/*
++		 * Another thread completed a shrink pass since @gen that
++		 * reclaimed heap memory; let this caller retry once.
++		 */
++		ret = true;
++	} else {
++		u64 now = machines->shrink_empty_until_ns ? monotonic_ns() : 0;
++
++		if (now && now < machines->shrink_empty_until_ns) {
++			/*
++			 * A recent shrink pass reclaimed no DSO items; avoid
++			 * repeated O(N_dsos) scans and malloc_trim() stalls
++			 * under sustained OOM.
++			 */
++			ret = false;
++		} else {
++			__perf_session__shrink_locked(machines, &ret);
++		}
++	}
++	mutex_unlock(&machines->shrink_lock);
++	perf_session__in_shrink = false;
++
++	errno = saved_errno;
++	return ret;
++}
++
++bool perf_session__try_shrink(struct perf_session *session)
++{
++	return perf_session__try_shrink_since(session, perf_session__shrink_gen(session));
++}
++
++void *perf_session__malloc(struct perf_session *session, size_t size)
++{
++	unsigned long gen = perf_session__shrink_gen(session);
++	void *ptr = malloc(size);
++
++	if (unlikely(!ptr && size != 0) && perf_session__try_shrink_since(session, gen))
++		ptr = malloc(size);
++
++	return ptr;
++}
++
++void *perf_session__zalloc(struct perf_session *session, size_t size)
++{
++	unsigned long gen = perf_session__shrink_gen(session);
++	void *ptr = zalloc(size);
++
++	if (unlikely(!ptr && size != 0) && perf_session__try_shrink_since(session, gen))
++		ptr = zalloc(size);
++
++	return ptr;
++}
++
++void *perf_session__calloc(struct perf_session *session, size_t nmemb, size_t size)
++{
++	unsigned long gen = perf_session__shrink_gen(session);
++	void *ptr = calloc(nmemb, size);
++
++	if (unlikely(!ptr && nmemb != 0 && size != 0 && nmemb <= SIZE_MAX / size) &&
++	    perf_session__try_shrink_since(session, gen))
++		ptr = calloc(nmemb, size);
++
++	return ptr;
++}
++
++void *perf_session__realloc(struct perf_session *session, void *ptr, size_t size)
++{
++	unsigned long gen = perf_session__shrink_gen(session);
++	void *new_ptr = realloc(ptr, size);
++
++	if (unlikely(!new_ptr && size != 0) && perf_session__try_shrink_since(session, gen))
++		new_ptr = realloc(ptr, size);
++
++	return new_ptr;
++}
++
++char *perf_session__strdup(struct perf_session *session, const char *s)
++{
++	unsigned long gen;
++	char *dup;
++
++	if (!s)
++		return NULL;
++
++	gen = perf_session__shrink_gen(session);
++	dup = strdup(s);
++	if (unlikely(!dup) && perf_session__try_shrink_since(session, gen))
++		dup = strdup(s);
++
++	return dup;
+ }
+diff --git a/tools/perf/util/session.h b/tools/perf/util/session.h
+index 78672a1a2986..f677bdcbb96d 100644
+--- a/tools/perf/util/session.h
++++ b/tools/perf/util/session.h
+@@ -226,4 +226,26 @@ uint16_t perf_session__e_machine(struct perf_session *session, uint32_t *e_flags
+  */
+ size_t perf_session__shrink(struct perf_session *session);
+ 
++/*
++ * Coordinated shrink helper and session-scoped allocation wrappers that invoke
++ * perf_session__shrink(@session) once and retry on allocation failure.
++ * Concurrent OOM callers on the same session are coalesced via
++ * machines->shrink_lock and a generation counter so waiting threads reuse a
++ * concurrent shrink's outcome instead of repeating scans or skipping retries;
++ * an empty-shrink cooldown avoids repeated O(N_dsos) scans and malloc_trim()
++ * stalls under sustained OOM.
++ *
++ * Must follow the same unlocked-caller rules as perf_session__shrink(): do not
++ * call while holding machines->lock for write, dsos->lock, dso__lock(),
++ * dso__cache_lock(), or symbols->lock.
++ */
++unsigned long perf_session__shrink_gen(struct perf_session *session);
++bool perf_session__try_shrink_since(struct perf_session *session, unsigned long gen);
++bool perf_session__try_shrink(struct perf_session *session);
++void *perf_session__malloc(struct perf_session *session, size_t size);
++void *perf_session__zalloc(struct perf_session *session, size_t size);
++void *perf_session__calloc(struct perf_session *session, size_t nmemb, size_t size);
++void *perf_session__realloc(struct perf_session *session, void *ptr, size_t size);
++char *perf_session__strdup(struct perf_session *session, const char *s);
++
+ #endif /* __PERF_SESSION_H */
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
