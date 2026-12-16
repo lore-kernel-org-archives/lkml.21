@@ -1,79 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797393167;
-	b=j8FqHNp7vobA7MW9M/OKDbnXIiyg04M56tcPKdujlp0Q1Tbl41lQD5Zz1SPn99OoM8qR
-	 FgVca0gD1c/VlkG4xL0MJ2NgB8fKSVfGfGpvboW/RRd2MrfoCtS2QzuiWlPL7tujBbG65
-	 bRpUOnPvIikh8OHNpSsrPAUA+XYyqvEltqyRo1bfkRwKhbRQpGWRApxrN3b4RJRwEXdHu
-	 6+P3DNHz9FeRBpqHQUVN4RP3+lPvPlLdqeHNM7MVWZRKiJouSZm5IWqcLC3Dteg4ZsdRU
-	 7xJV+iSb1Q+TDhsGP+oyqXx697iF/vtS89HwE6qhJ+XFuucpZVIzHXUQColb5TbwlKA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797393167;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CYARxRdgjyRx24H+tS4+R+9s4RuTfMVDbwTiML0gNQQ=;
-	b=XZl/LGtxSLbYo08llmlzaQrnERi4/LhV9VzTrAp747cKzMS4oafDB1u7mTarJs5hhKvo
-	 4yO4Elr9Es8EvzczOtRgQa05Bx3H1XyeoArvJlvnC1J2Wwga12494nwvW9nDyGTUhBlNE
-	 zMCS3ByaTwY+IDwV3suiUyg40V9Bq5Q3zMTfrK4lz/HI7lZDXnpgrBGq5DWKwIq80w0IW
-	 8bBkMAwnFlgW6kMWHQRyHL8qvVfemMvoI+bn+MxzBYTPUZeEJGcSywN0Xd7EltIa4nxXs
-	 Si40FS0k29wNaEJyzYJBlms/nCZAZN/r2O0KDNjHhjfdXOS45MeFQ6BuyBlTh1S6NMA==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWrltAau;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB091606A332
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:52:47 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=WWrltAau
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797393167;
-	b=hj2yAuQgQhxb+DihYB0FkGRdYZaOEV18S2lrSHG4uuMFqnymmQWRWC3Yd663P5Ks1Vkv
-	 +Nny3n10cjSsV7vAEhNGdhtyKVvT2lRHolJFZwSrFZK+e1sYebVbhESmkHDH2j9Wz82ku
-	 quW9ET76Rqu40jf84+gA4mFVWSsHerfHTgErq7Y6MqfQ93JpTFvvwghFAEwVMJjRHMDh3
-	 li/woHeHnFKUY5fyl2uE+fD6AwfXReeC2AezZeRod9wCQ6rH1Arp9vxKEpe71xLQMS0t/
-	 PHDtDGPnFGeZq0ziFfqwm/ysTcox4yqereq/FUlQDO4wbQB/nWiHuSEKviJ+cyR6PqQ==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797393167;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=CYARxRdgjyRx24H+tS4+R+9s4RuTfMVDbwTiML0gNQQ=;
-	b=nLe2nAfLWzBLqFqc3CLjswid+cv3iiC3PXHa0P1P3c1SQueZEOOTxGoKqMkW63+R0/Hl
-	 +qvZEdN9naSoutaofouUe8UZyBDa1DqzNNcCekBjLOb8+iVIBGpGGdiDftjuGBtnVfXWI
-	 25849lsN+bkF4kypc0fuBsJTm9A5grBMUtkMUuRjlbN4BGj0vJqQTydkrOrISJGNK2PNQ
-	 1XLpel5nlYduIKJHVDyF7QlHMe0tZDCSNmnwnYuC+fvV4zJQZ00zjf3d897FjxT23WpmN
-	 STtQc5NoDA9C4ol2BfV0+yVGjEsJ3iNw0zE+BDg4V+X+SbvgCzg58/Plf/bFsAAcxxQ==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.50
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797393196;
+	b=HX9TR+9wnGD6FhEX5mvbeFsuMCixHx3txFIiPIPwH41RJn2ZpZb4LDjqd8rZ1qFIq03m
+	 uc+lVm/3D7KmVLdpESUKuaYxLCjqqaQQNPv4sSWRLruLi+Y4vCRLFz7YATBlz2RdBmEbG
+	 gtrm8uROfA1mNSxofH5o6djWHQNzsN71NKxRp9nYQjjK8MYMzJRDMBONIpxuIbADeJpFC
+	 qEwjg8zxzXXxuV2saZpf3zsCu1G4IQvZoEtFlIbOxBPnhZx31FLEZLPQfqEzQHiSUdzsG
+	 +ZRs3odR7RNKom661d0qswJuOfcKbJ4cBEGXNlQnN2uG+LfYW40+sbUlCF0HGHdkcbg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797393196;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=85PMpy+JdklOlxXs9j0Z7JXVf799S+nrTf/5xYX0pBU=;
+	b=JEoDkvWGWs49znuf6u0Vdh5zs6bdsXsZnDoIneav4yPF2+QqT/hh/b92nQufhocAijXi
+	 JWF2Z1SYjhEc8jZ6BOQrUqf2lbAaVZcbCVLDgU7oYvt7DwZ9LqS7ogvGKblhv06ylJcXw
+	 Y11MBtpA6AhMkGC34tRyi4rNarpFaWEfD0C6gpWQXlcet0bDMxuJQSZ/pOws0wOPY8I5/
+	 qS1B7YpWl9uEdpRYRCkWvXZw6Tov30Qqq6MVGMlCD6xDeKugXp9spuOsVoQ9h1tDOMxXv
+	 8cBlMlXMCrOYDC4/i8ax6H7VGZp/V+Z23VCOeWBD0JkCWg/06Xy6Wlaq6avN3VoMx3g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SV0TaYOT;
+	arc=none smtp.remote-ip=209.85.219.50
+Received: from mail-qv1-f50.google.com (mail-qv1-f50.google.com [209.85.219.50])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1269E1F01568;
-	Wed, 16 Dec 2026 03:52:47 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797393167;
-	bh=CYARxRdgjyRx24H+tS4+R+9s4RuTfMVDbwTiML0gNQQ=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=WWrltAauKjlLorEzYmWznjHJWahjQEaCGQ1CXKib8zR8mKsffRyuxgl+5clbJhACe
-	 WbUnRDav0Z5xC2rF6kWoNMZOI69kZEdrGKzyA1rHBGfjQkitMXOvjM4FNu1/T0KQIE
-	 IrZ/mSWZWYbJRmpgZ+j3e8S62Hlw7k3zFyuGrL2JsEIG6l9I4+wBzdXlfMCUtubTFx
-	 PeZXQhZO3z9x8fK/Ybxa7BMCvCmNVX332e+zNYZYQix8usFbl72j4CUYEBRKM8kMpo
-	 z8nJ1jxS3k8pJe1hncw9RW97HoJRH1YrcfFEOJ+H8BGuIUoDXQBhRefzis7KcEn36m
-	 TyQF3QOac3E6g==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 52D0C544DA;
-	Wed, 16 Dec 2026 03:52:46 +0000 (UTC)
-From: Joshua Horne via B4 Relay <devnull+hornejd.etsu.edu@kernel.org>
-Date: Tue, 15 Dec 2026 22:50:13 -0500
-Subject: [PATCH v6 5/5] drm/amd/pm: stop disabling overdrive on Carrizo and
- Stoney
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 477C4606A324
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:53:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 477C4606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=SV0TaYOT
+Received: by mail-qv1-f50.google.com with SMTP id 6a1803df08f44-923b32790c6so13384106d6.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 19:53:15 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797393194; x=1797997994; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=85PMpy+JdklOlxXs9j0Z7JXVf799S+nrTf/5xYX0pBU=;
+        b=SV0TaYOTHCMZEQUfGRWXZzisRf6kBQ7QTvk6PBfektSC4uPMg7Yfk+Xy2XnNkYqcmA
+         P74oZZgG8zGCBOVS0HzCH6Pxn5F8PTlxaEoqPFY/zrPEk1UeXjxsXnXai9xhaXE+p/sX
+         haRHM/7Apl1vOT4RZsa9xrhpoBrjADSQpHOLqRi8gvqYh12IGdYNdJMtMunV7tNHaQiA
+         F0VuJNzU/ZfDOdFt9Icl3nN2+s7sX/ZQXt344UusZzhteUv1kKB3p7d3rCziCuW2gRsA
+         mroph7H3mi5rDiVxBkqeYMapzgM3D4wrNof4SlydbOlK69L11XXo0JC4LT4f3lWaOYiU
+         xt0Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797393194; x=1797997994;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=85PMpy+JdklOlxXs9j0Z7JXVf799S+nrTf/5xYX0pBU=;
+        b=Su7r/ck9AB/gN5SQUS6a7pQD3MYorrGD306WKDd7kEplHuWO7B0Vcyju9xQR4lQLEZ
+         y7azlO/opkmoZqYfO6Ijx90O8XmuAK6mRcvHM1mF8/LhXNFVTYDCY0+MyZRXMjDs+pow
+         FM5jj2H4AwEmYGho/JdhvQIR5HsaKCa3XWKXLlRO219Rci1uORVwhI2B+7uK4h29yFG6
+         BTuhBNWXW//sa5E9XR8SIfxCLbnDG1ncDxQqa4s7wqv3nRc9eT7DjXkRLqlL6PDmdndZ
+         fqsQqjJjhL1O5szrLKSXFAFb9IMprNY6y4zQa8yi+en2/fHq6Sfpxm4ZQk6Z/HTmj1Qh
+         4Nug==
+X-Forwarded-Encrypted: i=1; AL+hErF8Azv436v12sYhq2IaXL7OvjLEfCM+Q2DKoW/kmd61SyT42ZU3qSnzQWa1jAwbRwVDONZca7glpP6nGA0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFLDSoquR8Ykh4yDHRWEuQtpOAJUf0sTIg1zFuKJL9G0vZGG8E+
+	XmF6DWTGOXasCG9F0vVLj7+09lIp6KIblMxa+fKT5MRAUCow42uCUfXg
+X-Gm-Gg: AZFdTZdPQ7cRZriuGMxbGozyzn1PF0pcjApZgBQwviFn7YTnr9ntkHiRFE7Pq5rNhIY
+	SkIhSEgZU8fnZaxBgY3lCW1shyvQ9uU7/WdOLYMCDL0jgN9MlDaAoSQZRzNJeh0HHLPQVq4V2fE
+	qOnUSCzk9wJb1V/sq5eJ9q2h4qqukQ5I/97b90zUB8rT0rQhC+UoRJCiCje6LZCxAfdcmSXdlE/
+	kir2I7nXN1PFy9bfZBDdeYtSkuL5Z3nxAqmICs3j+Awg9W8ykjxp7fcVQiRAHT58aKJUtww+Faw
+	59crDlmrFfovYA4tBpnvvwj6is6HW4WbLjQTz2RarZAPmABVgOzQ6VcFx4WnsjNd4tMYIgODZDv
+	05AB3CfGdPEeXyBq43N5hg2+YkyPjiPPZDqf4gnjAVwzQGYwTtvgsqp/GZvAVhLb8Ib3wbVy1tF
+	7NCipTDy7Gn3AE6vv4qDCLIqyfjy9oYWhd2IhqIyKz/XJHmY2YgrHtR4bLvQYUvLYJGuSmQfksL
+	OiXn4MOi7diTLig9HdGSQQwCXyDY2bk7JD8juMBuVvPR/YkSz6g+X56wngy3EA6HFhNk9FvAcBm
+	6AWECTErCMfsRtBNv1YEonJzOfz+rHv1GOwEm5b4+QtsRa7VVhaqjTgFwi654fQZJD3INjYPxn0
+	f93vpqcKihGTOE7IAGZHmkxFZSzOZPuq32aMHwSy0DJBroZ7xT+ho+42wRFL+d3pbWRE2B3TYj/
+	i8Jjrs9xJESm/3+0hZnw==
+X-Received: by 2002:a05:6214:3bc5:b0:924:32ae:5ea with SMTP id 6a1803df08f44-924358f3000mr25981346d6.56.1797393194210;
+        Tue, 15 Dec 2026 19:53:14 -0800 (PST)
+Received: from localhost.localdomain (c-107-3-155-154.hsd1.ca.comcast.net. [107.3.155.154])
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9243587327esm9769096d6.45.2026.12.15.19.53.12
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 15 Dec 2026 19:53:13 -0800 (PST)
+From: Yifan Feng <evanfengff@gmail.com>
+To: Jason Gunthorpe <jgg@ziepe.ca>,
+	Leon Romanovsky <leon@kernel.org>
+Cc: linux-rdma@vger.kernel.org,
+	stable@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Yifan Feng <evanfengff@gmail.com>
+Subject: [PATCH rdma-next] RDMA/core: Use the local IPv4 address for RoCE GIDs
+Date: Tue, 15 Dec 2026 19:53:09 -0800
+Message-Id: <20261216035309.96056-1-evanfengff@gmail.com>
+X-Mailer: git-send-email 2.39.3 (Apple Git-146)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,79 +99,67 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261215-smu8-overdrive-v6-5-0182380f79f6@etsu.edu>
-References: <20261215-smu8-overdrive-v6-0-0182380f79f6@etsu.edu>
-In-Reply-To: <20261215-smu8-overdrive-v6-0-0182380f79f6@etsu.edu>
-To: Alex Deucher <alexander.deucher@amd.com>, 
- Kenneth Feng <kenneth.feng@amd.com>
-Cc: =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- =?utf-8?q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>, 
- Lijo Lazar <lijo.lazar@amd.com>, Melissa Wen <mwen@igalia.com>, 
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, Joshua Horne <hornejd@etsu.edu>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797393164; l=1929;
- i=hornejd@etsu.edu; s=20261109; h=from:subject:message-id;
- bh=Zf0jn86JKDO6GCBscdwCMG/0Y1fKqx0BwqtPwHnywDo=;
- b=wWEYC96bWCw33kqx8IiGDt/EOFx3LysZGgbLHYYxUwLFHrVX2tNi4Y6M7h6g7SHMGb9S2oG70
- DO2B0RpbuOKBjljxXBqfawceMKW3eI+Dxsz7KScL2T5jAqIKliJ1O25
-X-Developer-Key: i=hornejd@etsu.edu; a=ed25519;
- pk=HNOtiwerBbrJhfhzLHLxj3GDsUH9udRXflqnaI8sQmQ=
-X-Endpoint-Received: by B4 Relay for hornejd@etsu.edu/20261109 with
- auth_id=1469
-X-Original-From: Joshua Horne <hornejd@etsu.edu>
-Reply-To: hornejd@etsu.edu
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-From: Joshua Horne <hornejd@etsu.edu>
+roce_gid_mgmt takes the IPv4 address of a GID from ifa_address.  For
+an address with a peer address, ifa_address is the peer and ifa_local
+is the address of the interface:
 
-Commit b7e919b9403f ("drm/amd/pp: Disable OD feature on APU/Iceland")
-disabled overdrive on these APUs, which the smu8 backend did not
-implement then. Now that it does, let the PP_OVERDRIVE_MASK bit of
-amdgpu.ppfeaturemask decide.
+  # ip addr add 10.9.0.1 peer 10.9.0.2 dev veth0
+  # cat /sys/class/infiniband/rxe0/ports/1/gids/1
+  0000:0000:0000:0000:0000:ffff:0a09:0002
 
-Document the pp_od_clk_voltage format for Carrizo and Stoney.
+The GID table then holds the address of the other host and not the
+local one.  rdma_bind_addr() to the local address fails with -ENODEV
+and rdma_resolve_addr() ends in RDMA_CM_EVENT_ADDR_ERROR.
 
-Signed-off-by: Joshua Horne <hornejd@etsu.edu>
+Use ifa_local, both when the addresses of a net device are listed and
+when an address is added or removed.  Without a peer address the two
+fields are equal.
+
+Fixes: 03db3a2d81e6 ("IB/core: Add RoCE GID table management")
+Cc: stable@vger.kernel.org
+Signed-off-by: Yifan Feng <evanfengff@gmail.com>
 ---
- drivers/gpu/drm/amd/pm/amdgpu_pm.c             | 7 +++++++
- drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c | 1 -
- 2 files changed, 7 insertions(+), 1 deletion(-)
+On rdma for-next (54d968ac9ab7). Tested in QEMU (arm64) with rxe on a
+veth pair: with a peer address rping and ibv_rc_pingpong fail without
+the patch and work with it. The IPv4 GIDs equal the local addresses in
+25 steps (addresses with and without a peer on the device and on a
+VLAN, macvlan, bridge and bond above it; MAC change; link down and up;
+scan at registration). KASAN, lockdep and kmemleak: no report.
+Not changed here: if one local address is on a device twice
+(10.30.0.1/24 and 10.30.0.1/16), removing one of them removes the GID.
+irdma, cxgb4 and usnic read ifa_address in their own code: not touched,
+no hardware here.
+Found and written with the help of an AI coding assistant.
 
-diff --git a/drivers/gpu/drm/amd/pm/amdgpu_pm.c b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-index 48c52ac0fc77..12d178591c4b 100644
---- a/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-+++ b/drivers/gpu/drm/amd/pm/amdgpu_pm.c
-@@ -705,6 +705,13 @@ static ssize_t amdgpu_set_pp_table(struct device *dev,
-  * "c" (commit) to the file to commit your changes.  If you want to reset to the
-  * default power levels, write "r" (reset) to the file to reset them.
-  *
-+ * < For Carrizo and Stoney APUs >
-+ *
-+ * As for Vega10 and previous ASICs, for the engine clock only: there is
-+ * no OD_MCLK, no mclk range in OD_RANGE and no "m" command. The voltages
-+ * are those of the graphics (VDDGFX) rail. A clock is rounded down to one
-+ * the hardware can generate; OD_SCLK shows the result.
-+ *
-  *
-  * < For Vega20 and newer ASICs >
-  *
-diff --git a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c
-index 4d553be56396..1567b8fa2a6b 100644
---- a/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c
-+++ b/drivers/gpu/drm/amd/pm/powerplay/hwmgr/hwmgr.c
-@@ -120,7 +120,6 @@ int hwmgr_early_init(struct pp_hwmgr *hwmgr)
- 		break;
- 	case AMDGPU_FAMILY_CZ:
- 		adev->pm.pp_feature &= ~PP_GFXOFF_MASK;
--		hwmgr->od_enabled = false;
- 		hwmgr->smumgr_funcs = &smu8_smu_funcs;
- 		hwmgr->feature_mask &= ~PP_GFXOFF_MASK;
- 		smu8_init_function_pointers(hwmgr);
+ drivers/infiniband/core/roce_gid_mgmt.c | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
 
+diff --git a/drivers/infiniband/core/roce_gid_mgmt.c b/drivers/infiniband/core/roce_gid_mgmt.c
+index 4a2a4638b476..a652879b7b26 100644
+--- a/drivers/infiniband/core/roce_gid_mgmt.c
++++ b/drivers/infiniband/core/roce_gid_mgmt.c
+@@ -358,7 +358,7 @@ static void enum_netdev_ipv4_ips(struct ib_device *ib_dev,
+ 			continue;
+ 
+ 		entry->ip.sin_family = AF_INET;
+-		entry->ip.sin_addr.s_addr = ifa->ifa_address;
++		entry->ip.sin_addr.s_addr = ifa->ifa_local;
+ 		list_add_tail(&entry->list, &sin_list);
+ 	}
+ 
+@@ -883,7 +883,7 @@ static int inetaddr_event(struct notifier_block *this, unsigned long event,
+ 	struct in_ifaddr	*ifa = ptr;
+ 
+ 	in.sin_family = AF_INET;
+-	in.sin_addr.s_addr = ifa->ifa_address;
++	in.sin_addr.s_addr = ifa->ifa_local;
+ 	ndev = ifa->ifa_dev->dev;
+ 
+ 	return addr_event(this, event, (struct sockaddr *)&in, ndev);
+
+base-commit: 54d968ac9ab784aa537ba93b7732b1010904700e
 -- 
-2.56.1
-
+2.39.3 (Apple Git-146)
 
