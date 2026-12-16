@@ -1,79 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797410477;
-	b=wZZS4DsI1LghX1CLYUWMsHHgNfKHiSLmxS1v34IEMnHWfMJBbtyWbNJmRgFeIudYPIeG
-	 fKPNrVfU5yQfijePh+Jxc/9dwmUKV7UUqjJI8B3iR9CSg5w2/Lcpt9f5yDXQM814nEP4n
-	 FJuw62+XPfZkt0/ndk5+ulfMHW/sbdzQ7aN3jQeF5n5tOOtyHDBhxBg+TXX6dli81NWb1
-	 W+0DFFtP0UBCj0MsiUAHojvnpnm42KM5Wy6guzl1oYHlJQdfp/Wz9cmM2iD9sytFe8pyt
-	 8l45t++ADVPySrTLGHk6VAEc+5XZ4d+id931qwi1qUgC0D7MjMqACkYoIK/3RO9B/RA==
+	t=1797410522;
+	b=UhAbwVy7/4vifr7LgKRHGUe/6EyZmWpxRlSu+c6+89ufJfoZbXvO5ki1wnddB1vBY4XG
+	 Xhuwtg+OEzaG2F1RMg4kob1QFH09H9kCsj249ZKrmKdzyTNd2eSRuQ2C4mAPf31frKQJK
+	 Oe1dsceEE9rB8W+bmTGhKUjwehj2xkEcxTlb4sCD6x9y2/r4GaJhZNVhd11xbh7Oo4WXp
+	 O3rpZ/HxMFfFxQk9OG5SXWKlWOVyQyZPd4ppyrUOKSvo7f5aqror+Nao5FIOqwl8vgcWe
+	 nYUWWmvMSga/FFRgWUZGGTr+w+SKemExAUvjGAu9bekE/SkwXVSgAtHJZyK04D6jhXQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410477;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=IZw+Hi4wSPchr/2HYm+GbuOiiptvZlaXwNxf/vcB50g=;
-	b=hNS//vwxZVD204ljEKInWET0AwKIO8J3Gw17c0B7P/6SnSuwOue0kUG11X3pQcyAO1O2
-	 tGkH9+KRdvoB9jgMtYwxsMphnM0tu2GFIRvCwoBtDY93FBgNtiTNsNdJWaEyKr/gxbviM
-	 UsChC1Vd+27/xLnfSW8BDHbS11vav8L38ar+Eil0je5nAF5RH6LKN0U4iqyekiNeIasEJ
-	 oAGtiEeOf+zRYfjMCwGxhjq/vRG2IOaz/Sq6OCWQaZT70GT9w8i5+9IPClEoi/hhBTmx+
-	 iYzWIzeRvpNlIBNo+RHGlu6nyYm0w4x/2iuBxvt5sW9KRBrJpN49l7Pk56y7VS/QCXg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410522;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=dOhiH5Xoa7VY7Sq4L5+WJ46h5afhA2BW60h8mzx0o5U=;
+	b=qEenJd6DxkSc7aRXAvYUKiBG5nAuTmSODR94l934GgtmmTLBA/AM+d/KnisswVCNnHZZ
+	 AuLIYoObp5ZTQ72bMPxLDgK8/2oBFcQ5t1COKYG1lNFjv1cpFojuHRTbItCakB/uk5ITT
+	 DmWe3yErpMMvwv98Qx2B6nk1Q517LgkvVSMaMlmsFCfwLon2X4tGyTwAj9RABQRo5T+ro
+	 Cdb0WhEJ9IAPduJ/QaxveQNkZldKKGM58/qtFMaWHHBL+DJ/PvVZx92aLUfd/2+Hy8nal
+	 sabJYcw0mbPxwFHX4GdNAjlURWYBBjcZnDVtBhjKBrSh0TBw8QxOEb3DG44LD4JzpuA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RW97ZrVS;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34652606A31F;
-	Wed, 16 Dec 2026 08:41:16 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RW97ZrVS
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797410476;
-	b=zznQ7EmqLwRmCX46DHPZP9SG6YEzOx5cft/0ZfKOrqQ3RoGZ7jlxz7XyqVGCUubtIvHG
-	 Sr5ybfFQjhs8FpVmniToyQKHcLB7ZcjhQS2ujnGKRY+qDCwqlLnFZ7JHkfC8zwf4cAYEG
-	 Pr6RKn+RQEs308f2EdZwj2PV3xYzrhHXuBdQdfOpsml//sXIHMH6LsBunbgEzqq672kM4
-	 bifzgq6sn5u63LfoEqDzwxlpglUkpjXKHGLjeQ5TWP1czsEP7KPdPronsj61W4SGnMhsW
-	 w0Dqb7xtEy/rjFN0nle7Rhh1ZUrQduykefdHGA/2WAkXI6BE7fFJ8GAZL9rn40539Fw==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797410476;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=IZw+Hi4wSPchr/2HYm+GbuOiiptvZlaXwNxf/vcB50g=;
-	b=twFw7uDEw6mdtd+jYNBeFrjvljZFsRKiXZpRV5xglYeoGO6OhniLE4/Fdr0PcvhlN3/c
-	 k1UqItNK4sc7K/3Rh7GgP3+5hClul09HL/jWW/VWibl92ELLbI1v6sl2iFsoNNKOf1M9i
-	 YF6wl1YhmH1iOEJv8V0FlRqF98+oz5nF5yOyWGnXMcjjhlbNm4bwHdsTnaZCudiACdbYG
-	 1fSeFP5w4M+OKVxhk0xCDkCXzd1z+VDyvQR/5JJ49V5rcTqrTbiOb3cte+02Iorc1ro86
-	 T1rk3sCvPdzL0RfT6u97KM09Mz11Gn39fIGHYhtcT32rgmO/sgpFR+hNpyu45F3HLkg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=flipper.net;
+	spf=pass smtp.mailfrom=flipper.net;
+	dkim=pass header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=bhbq8qCV;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.218.43
+Received: from mail-ej1-f43.google.com (mail-ej1-f43.google.com [209.85.218.43])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 42ED51F00936;
-	Wed, 16 Dec 2026 08:41:16 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797410476;
-	bh=IZw+Hi4wSPchr/2HYm+GbuOiiptvZlaXwNxf/vcB50g=;
-	h=From:Date:Subject:To:Cc:Reply-To;
-	b=RW97ZrVSx10fH3nboVr8k4QxiZYnLAO6vr4BsQScsbPHg52KF6s+fTZbBvObFxwef
-	 D6X+ldZW/LGl85UrdsVBdTpOuAPZBLOE17XUEzhn7WAtU67pMq/N6iPY7FpTTLCjvQ
-	 S4rs1R8D4GbDLe+/8Y7q6WA4AZ12A2KRlBCsVOW777BuUEbxeRMd2TWrAPTBGRc2Ir
-	 4fy0sHnQKXKppaVYgP6WR89/0RJcXhSQ7E7H0HqlPss2v/XdkwE/Ut5Xlb6e9QJxPh
-	 9gd35gmF31PpF6kEpE21CzWY825SqTZJ5oWVP0HLT+779BfeVYJBXFTzEqPbt/AReS
-	 PsLmMep3BxZpQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C44165458D;
-	Wed, 16 Dec 2026 08:41:15 +0000 (UTC)
-From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?= <devnull+erenozen.protonmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 11:41:13 +0300
-Subject: [PATCH] drm/amd/display: Initialize DM IRQ lists before allocating
- workqueues
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AEED606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:42:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AEED606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=flipper.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flipper.net
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=flipper.net header.i=@flipper.net header.a=rsa-sha256 header.s=google header.b=bhbq8qCV
+Received: by mail-ej1-f43.google.com with SMTP id a640c23a62f3a-c5588e01920so362452066b.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:42:01 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797410520; cv=none;
+        d=google.com; s=arc-20260327;
+        b=GBDxf0xl3sFIcSUOQ01r/Rf21qiIX7VynXuujFachu6B10gaE3kdSN98gxalytJCVW
+         tHyZlP2VARUsVON9RGnB25YnQLQ7bOdGsq8oGWDede3QdFoOaM7i0fwfDphFGTUFCONd
+         wzUr9/8IhabIyGNK57HLCmscWoCwy+7nGmUfr4/rx7D8EZusnnvk2ThDmUtnyMbVTPGU
+         O7OVWfkPeHH4SJb3pLh+tYuqZeA5quSokdKIslYiBFXuaizE0GCEaO2KN0bteSnN7xJM
+         H25vftVeTrZONM7bGfQ+o0rjcZHDFXP1NEgrqGfYjKb/0pGARumhXiOUV+vmnyvYodTz
+         pqfQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=dOhiH5Xoa7VY7Sq4L5+WJ46h5afhA2BW60h8mzx0o5U=;
+        fh=XZ+9mWpo+gGTh/ZgV5UKxajwnzRn8SwlX2QNuhUmurA=;
+        b=STfABcQgvRjillMNlnHURyxYp12zhkZA19EiVyTqMQOttiFBCt+qwIDqgPk7zs17Zv
+         EZFSFno2gUMmtJlSv80q7JG5qxF4JXtu6CswOwUgJI/nTGGL22AFAfz1OpwVtqtxI2q/
+         W5HV+ReOSO50u2kxVwN+NTns6iUWdQnHbKysZkntEXMID7d6yj0x6bvNNc/k3v104TUk
+         fij3BFyur/ujv++6K580T0lPGTpYI3AR7xevA/RDrZNJSTub3kfbFbMPLxnJx6C+gnSb
+         JOhpqUpvukqryqUIq+bWRb74kfkIBn8Z6/MEG4mdGksHt5SwHNQV3vDNtdOV1TRurV90
+         DQyA==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=flipper.net; s=google; t=1797410520; x=1798015320; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=dOhiH5Xoa7VY7Sq4L5+WJ46h5afhA2BW60h8mzx0o5U=;
+        b=bhbq8qCV1Yw1Gcy8Bl68qPILyI7LzFFzb+XMVHSTcCr+IPqLtbNy5XUX77qADlnm8V
+         ZXl/mFof3enUBkN1kiXRbNmIfDglVlCALHmqvBxZ5DtTDpcHf1VdBTK771vDpv7AhUUT
+         1mmMmndHxLJKrnbhT9I1wA0rLsQfTcm39oQ3lbDdHV0S844mv7QWh6u3xCq+HE2M2k+z
+         qov+Ns7EL3w1IGlk3pGb/NpoEYbFwEmlI5BCUEBY3eDB/dV0vaqE+IP0UOROtesFXMTy
+         shGPkL4UbAXIKlYWU7Mdd16734MLx3+yz99HskrReU5kiHN8z7MJ+25ypZ66r6xtnVHg
+         Vv5A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797410520; x=1798015320;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=dOhiH5Xoa7VY7Sq4L5+WJ46h5afhA2BW60h8mzx0o5U=;
+        b=pSc/mXVxLPvwq0tvYWe6Ttq/QBGo4qM/npENSgnI5Lo/L5h9/IJ+Czq/bUW/6xoypn
+         5wsQckiLiW6VfF5szVybGOyh8FR/G7stIHwUlZFc//qL+xa+TBA6KFgo0evtOXTfMhtS
+         5uj5adiE5d6S0eAiWVD90Pv2Pc0FLijTddwRGu+xJ7vr/18Vr1Pk6VJQwdHDSBYRmsO2
+         ecbS+JGh/+CjPCeRQU1x2/3lI/jkA+AQjkYyc4wlaJMN3qgkHQYqS0jf0UdH0k1HhVTR
+         SQlBJcKVhM6hHwFld/+HBh05dyqpnRyd3zcRvo0exQtjnAHxk3lGUiTBP6auswncccIp
+         2oLQ==
+X-Forwarded-Encrypted: i=1; AL+hErEgqyyq8bj93XDtjUJZ5lAHZscDK50g0JJvZxUqivu84BXjc34J1od+J96ky3FMguifG9YQWvBxn6SQUt4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHLdo0EAtG4ZKs7gwDZ4hXJ4BhUVYtYvaJe1UIFObrFe1nYYhxp
+	cly1BD9ltGt5dhJpGjahEX3ZPmj5/EhEEpi1Gc545HVEvrNnkoEfL02Pj1oZLt3WDvob1/YJOOU
+	D1jodHrOT4QaFNcrRAWB2ciBaAQCyImbQ1q/yzpu8eg==
+X-Gm-Gg: AZFdTZfJ3/cg5Ok3EnViUmxptEx3Y0AYcHqlZkMz/xQmb5nwZdxyKx+whdgz8ic3ASG
+	hxY32xQe4IFGlMs+HiUDw7fCFWSIJaT6KufTCxZ2HiisWr4T1QMJGPNST1OJbEKijUFUcE/sGkj
+	4V21cfSw3INFKqi2BzXxxrI8u+r9Wj3aBK0UH5w+XSi4p3zou80kvo/KLdPB4JEfXtuGQJN35Rg
+	WaI0Oq94QNNlw9sxhGYfIkjQmyPwjjBMO9QZRgFAdaWzbGLvYVpkabWQ1EucKY2Yl34Q1jIp3zf
+	UIsrXZbDX4moygegc2EJfr1NQZw+9/JoLMSxI8aFnXESpGEf4UHSe+EmW0Un/xTnaLS6iQjG4E+
+	si4T3/sOSPHwPd0qdvx/A9tSjz4pO1Zjf6XSO2qgYC3jqTGPBj3x8V5ejGBQU8YKu9tYvqJQBsP
+	c8exEXM6yqw+KV1Q==
+X-Received: by 2002:a17:907:3f96:b0:c50:8612:d441 with SMTP id
+ a640c23a62f3a-c5675416419mr111372066b.21.1797410519913; Wed, 16 Dec 2026
+ 00:41:59 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,124 +105,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-dm-irq-init-lists-v1-1-1e12b2289278@protonmail.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/x3M0QqCQBAF0F8Z7rMD7kKr7q9ED6ZTXbCtdiQE8
- d+DzgecHW6V5siyo9qXzldBltAIpsdY7qackQWxjSnEkHR+KutHWbjqQl9dU3ca7RqHoe8mNIJ
- 3tRu3/3m+HMcPOaXn2WMAAAA=
-X-Change-ID: 20261216-dm-irq-init-lists-675aeb29987c
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
- Rodrigo Siqueira <siqueira@igalia.com>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Geoffrey McRae <geoffrey.mcrae@amd.com>
-Cc: amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org, 
- =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797410475; l=3584;
- i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
- bh=o20ckw2+rQnvxtuD+WuHzz+nAVwINJANfvPGlXmDXbU=;
- b=OLonKpNYiJIgrHvfO+y0uSfOqhxqG2opFuHqSYMNNSBKi/p81YerqexV9TxJnSoTmOHzYUv9d
- YhzPiJgX8htBSjpciWEHR17eYuQbb9Dyvo8CVlBoWYKIlCB4YpnFazx
-X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
- pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
-X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
- auth_id=1479
-X-Original-From: =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-Reply-To: erenozen@protonmail.com
-Content-Transfer-Encoding: 8bit
+References: <20261215-vop2-check-dclk-v1-1-cf6c97d13d92@rock-chips.com>
+ <CAKTNdwFVUN7qdCGsLJwrnAwE4dZV4mwDDE+0iV2WZ=Yn9Fsg_Q@mail.gmail.com> <c79c7b72-0f20-4954-9e22-d00a0d807458@rock-chips.com>
+In-Reply-To: <c79c7b72-0f20-4954-9e22-d00a0d807458@rock-chips.com>
+From: Alexey Charkov <alchark@flipper.net>
+Date: Wed, 16 Dec 2026 12:41:49 +0400
+X-Gm-Features: Aa3M54qKrqUBqQUXD5wwANSRPvnSuyLbcrfc8zQQkhQb74pWHf9qSgk4ftOXxKk
+Message-ID: <CAKTNdwFvrrYvgkdETmgS96Vf42Pmp0+tFbo6hsJ2fPR50U1BgQ@mail.gmail.com>
+Subject: Re: [PATCH] drm/rockchip: vop2: Check dclk rate in vop2_crtc_atomic_check()
+To: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+Cc: Chaoyi Chen <kernel@airkyi.com>, Sandy Huang <hjc@rock-chips.com>, 
+	=?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, Andy Yan <andyshrk@163.com>, 
+	Damon Ding <damon.ding@rock-chips.com>, 
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
+	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+	dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Eren Özen <erenozen@protonmail.com>
+On Wed, Dec 16, 2026 at 12:32=E2=80=AFPM Chaoyi Chen <chaoyi.chen@rock-chip=
+s.com> wrote:
+>
+> Hi Alexey,
+>
+> On 12/16/2026 4:24 PM, Alexey Charkov wrote:
+> > Hi Chaoyi,
+> >
+> > On Tue, Dec 15, 2026 at 3:44=E2=80=AFPM Chaoyi Chen <kernel@airkyi.com>=
+ wrote:
+> >>
+> >> From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+> >>
+> >> HDMI and DP generally require an accurate pixel clock, otherwise it
+> >> may cause display glitches.
+> >>
+> >> Let's check it in vop2_crtc_atomic_check().
+> >>
+> >> Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
+> >> ---
+> >>  drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 29 +++++++++++++++++++=
++++++++++
+> >>  1 file changed, 29 insertions(+)
+> >>
+> >> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gp=
+u/drm/rockchip/rockchip_drm_vop2.c
+> >> index 76d151b8bc52..16c0e4ae24d1 100644
+> >> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+> >> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+> >> @@ -2053,6 +2053,31 @@ static int vop2_crtc_atomic_check_gamma(struct =
+vop2_video_port *vp,
+> >>         return 0;
+> >>  }
+> >>
+> >> +static int vop2_crtc_atomic_check_dclk(struct vop2_video_port *vp,
+> >> +                                       struct drm_crtc *crtc,
+> >> +                                       struct drm_atomic_commit *stat=
+e,
+> >> +                                       struct drm_crtc_state *crtc_st=
+ate)
+> >> +{
+> >> +       struct rockchip_crtc_state *vcstate =3D to_rockchip_crtc_state=
+(crtc_state);
+> >> +       unsigned long request_rate, round_rate;
+> >> +
+> >> +       if (crtc_state->active &&
+> >> +           drm_atomic_crtc_needs_modeset(crtc_state) &&
+> >> +           (vcstate->output_type =3D=3D DRM_MODE_CONNECTOR_HDMIA ||
+> >> +            vcstate->output_type =3D=3D DRM_MODE_CONNECTOR_DisplayPor=
+t)) {
+> >> +               request_rate =3D crtc_state->mode.clock;
+> >> +               round_rate =3D clk_round_rate(vp->dclk, request_rate *=
+ 1000) / 1000;
+> >> +               if (round_rate !=3D request_rate) {
+> >
+> > This looks overly strict. I'm pretty sure the VESA spec allows for a
+> > ~0.5% tolerance around the requested rate, so this check will fail on
+> > perfectly workable pixel clocks for weird display modes (i.e. not 594,
+> > not 1188 but some obscure non-round rate - I've run into a lot of
+> > those when sampling a dozen of different monitors my colleagues had
+> > access to).
+> >
+> > Should the check be on a range around the requested rate instead? In
+> > my testing, up to ~0.2% deviation worked fine, but not necessarily
+> > 0.5%. This is important because we only use a table lookup for PLL
+> > rates in Linux, lacking the automatic parameter calculation that the
+> > vendor kernel and U-Boot use. We cannot realistically anticipate the
+> > parameters for every single obscure dclk rate that every display
+> > vendor decided to include in their EDID.
+> >
+>
+> Yes, the current implementation is still quite rough. The main reason
+> I did this is that the HDMI PLL can basically generate any frequencies
+> we want . I will relax the requirements in the next version.
 
-amdgpu_dm_irq_init() allocates two workqueues and returns -ENOMEM if
-either allocation fails. Both returns happen before the
-irq_handler_list_low_tab[] and irq_handler_list_high_tab[] list heads
-are initialized.
+HDMI yes, but DP less so, as it relies on a system PLL for its dclk
+sourcing. Furthermore, our current defaults leave the dclk parents at
+a shared system PLL rather than a dedicated fractional PLL, which
+further complicates things for DP. In my local Flipper tree I'm
+reparenting RK3576 VP0/VP1 dclks onto VPLL. This has been working fine
+for some months in our testing, so I'll probably send patches for that
+after the merge window (though I can't vouch for other SoCs).
 
-On that failure, amdgpu_dm_init() jumps to its error label, which calls
-amdgpu_dm_fini() and so amdgpu_dm_irq_fini(). That runs
-list_splice_init() on each list head. adev is zero-allocated, so the
-heads are still {NULL, NULL}. list_empty() returns false, and
-__list_splice() writes through the NULL list->next. The probe oopses in
-amdgpu_dm_irq_fini() with the IRQ table spinlock held instead of
-failing cleanly.
-
-This affects every ASIC that uses DC, since amdgpu_dm_irq_init() is the
-first thing in amdgpu_dm_init() that can fail. It needs a workqueue
-allocation failure during probe, e.g. from fault injection.
-
-Initialize the list heads before the first allocation so
-amdgpu_dm_irq_fini() sees empty lists on this path.
-
-Fixes: 4a209ac67491 ("drm/amd/display: Use unbound workqueues for deferred DM work")
-Cc: stable@vger.kernel.org
-Signed-off-by: Eren Özen <erenozen@protonmail.com>
----
-I found this while going through the amdgpu_dm_init() error path with
-an AI coding assistant (Claude). It also helped me test the fix and
-draft the patch.
-
-Tested on amd-staging-drm-next e7b61e848adb. The W=1 build of
-amdgpu_dm_irq.o is clean, and the amdgpu_dm KUnit suite passes
-(1968/1968 on UML, with CONFIG_DEBUG_OBJECTS_WORK=y).
-
-To check the crash itself, I used a local hack (not part of this patch)
-that makes one of the two alloc_workqueue() calls return NULL and then
-calls amdgpu_dm_irq_fini(). Without the fix, both cases crash at
-amdgpu_dm_irq_fini+0xae on UML. With it, both pass. I haven't tried
-fault injection on real hardware.
-
-There's no KUnit test in the patch, since forcing alloc_workqueue() to
-fail needs a test-only hook in the driver. I can send one if you want
-it.
----
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c | 17 +++++++++--------
- 1 file changed, 9 insertions(+), 8 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-index 58470dd5a074..77067fd6ccf5 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_irq.c
-@@ -400,6 +400,15 @@ int amdgpu_dm_irq_init(struct amdgpu_device *adev)
- 	spin_lock_init(&adev->dm.irq_handler_list_table_lock);
- 	spin_lock_init(&adev->dm.irq_reg_lock);
- 
-+	/* amdgpu_dm_init() calls amdgpu_dm_irq_fini() even if this fails */
-+	for (src = 0; src < DAL_IRQ_SOURCES_NUMBER; src++) {
-+		/* low context handler list init */
-+		lh = &adev->dm.irq_handler_list_low_tab[src];
-+		INIT_LIST_HEAD(lh);
-+		/* high context handler init */
-+		INIT_LIST_HEAD(&adev->dm.irq_handler_list_high_tab[src]);
-+	}
-+
- 	adev->dm.irq_wq = alloc_workqueue("amdgpu_dm_irq",
- 		WQ_UNBOUND | WQ_HIGHPRI, 0);
- 
-@@ -415,14 +424,6 @@ int amdgpu_dm_irq_init(struct amdgpu_device *adev)
- 		return -ENOMEM;
- 	}
- 
--	for (src = 0; src < DAL_IRQ_SOURCES_NUMBER; src++) {
--		/* low context handler list init */
--		lh = &adev->dm.irq_handler_list_low_tab[src];
--		INIT_LIST_HEAD(lh);
--		/* high context handler init */
--		INIT_LIST_HEAD(&adev->dm.irq_handler_list_high_tab[src]);
--	}
--
- 	return 0;
- }
- EXPORT_IF_KUNIT(amdgpu_dm_irq_init);
-
----
-base-commit: e7b61e848adbfe70a19a9505852d853cd9c8ffde
-change-id: 20261216-dm-irq-init-lists-675aeb29987c
+For HDMI I would expect that this check always passes anyway - doesn't it?
 
 Best regards,
--- 
-Eren Özen <erenozen@protonmail.com>
-
-
+Alexey
