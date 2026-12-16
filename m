@@ -1,111 +1,113 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797427866;
-	b=m5/ZOhNvjkZ4z2Ri3cEX/fbz4fiFURV3T5WeXg3/0HDUVhAQpctxERwTB1myoIQeJy5M
-	 N7AiVG644L+plBD3td9sTXSmF2SHqnsF2jteVtscByTFtS8mt2XghlZI5ayog3nyExMKP
-	 /uAokaun8UKuQP6q64AZuoydseE4PJFeGi9DMqHu9nrHkjk9KT2uJ416LXd+bUEGA1VQK
-	 eL4JLmhxloC4325DHoTluVO2Hhy3ZuyB2WMaF5gpb7OpLtQoHwQ4SdMdWomNJfPtY/Sqo
-	 F8XKQt+HLl69yxp39AOuwPXbh71qVlBOvNBBWH2wTIWAN3OepOBm7H5ikFItVg+h41A==
+	t=1797427871;
+	b=V9p/paZxFWSSXGBf5RophNhCkzjNjZlbRqdcbWkRjo+0n1jqnpK6IgCVPeYIlXlsJEsL
+	 7+ye5ljzZ3LntBkikIFh+lhjNTveyCf2RlSiUvgsrzX9KcqFSpnen6YY7uNEH7EFKz3U+
+	 Pk+9xYjCLZ8hXc/Hdt3jXMD4eh4rAqsd++bhKVPhyWIBGiEbq4P5bstzy6j0wWSk0mJgv
+	 wNCJ4UZDRcrYHratYJAko8d+WE8Yxtzzh260xZw6qcUpYAKF0Ct2Wd9Zc0kKj8aFYAMYY
+	 L42s+iGPOB13iSDX+mFHPRHDWk4HF4wZYSLnXGXhyuU3aQG0FCTGT+/Tvx0y5CUlSrA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797427866;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427871;
 	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
 	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:Date:
+	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
+	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
 	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
 	 X-Proofpoint-Spam-Details;
-	bh=Q3C0PlagcQk1BlH2IhruBFEGkJBDPyVoAR0gHKxWBCw=;
-	b=xIopDwc1C6AIHFDyy6a3scTi4EFczQIcLgxAKs6bjcH8e+Iiyzlzv5dmGN0+HcKor+wC
-	 DtGvpDgnVh8IkYLlZezV9E+hKsKcGcVHvCkwyhXKwH0L+HmFj8cvN1wBZcxePjEL0OXez
-	 ClOUJx9ZaVoZ4V//8C/YIhjhdnCPyddoiXa/ixnPnadf1IFHkw4clf7XC9xdYILgWkwD4
-	 yWcWohs6vjoVVftQQTaoHRh1YA/raT0DxQYybs57+M+6S2REoc6A0Pzzv6l8rTbSEK9Nx
-	 JGtNoMmVVqngxD4f1UwGWKxqAjem+/RLU5JM3Vyazp7M22eLkevrekCkr5h5eS22pPg==
+	bh=tGYDBtILi3861XTSyJJlCIIM2gn8gm+4fQFhgIz8TMA=;
+	b=cUGDn9Cc9sNs8RluWBF5A83XiIN3UX04TvR0OBvV1rg0xILa/nJ1rEUFUtyBFXlRWFqu
+	 5jvCvAXQXxB7lK4e5BCWz20ZuHFtC8qcqE3aq4JcAPYLZjFAalvOxI8t89k0U0ZNHcOAt
+	 foJ4FhogOzqYNLhO+NHi59YyK2giZOc9V0518d62bFDJgV5MmGT0LOJELBIohoeSrovKM
+	 rtlRzbznafmzm25DtYMWkmrinpSEuQQlNfkRZ1uXeqzxHkTMs4I29AbKsIx3JZRMY7iak
+	 0RomidkElOVi0cJEw9IttIXfgbZ5eLj/IKlvr3u6mOP1WG4tuD9KGuL+K8qQbPngygw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=oss.qualcomm.com;
 	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ejuEhSip;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TTLPVbRN;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=c5H8ZFtq;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GI5VcvD+;
+	arc=none smtp.remote-ip=205.220.168.131
+Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C8F1B606A6A6
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:31:01 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C8F1B606A6A6
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 48776606A69B
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:31:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 48776606A69B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ejuEhSip;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=TTLPVbRN
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbHcf258828
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:31:00 GMT
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=c5H8ZFtq;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=GI5VcvD+
+Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBb5RV3380507
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:31:05 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=Q3C0PlagcQk1BlH2IhruBF
-	EGkJBDPyVoAR0gHKxWBCw=; b=ejuEhSipnjemZmqW0FLThgHi1zuLz182BegP+w
-	3YdAcfq2dcbtAfiBskRVReM1CzSL/ki9tQTM0+1j8Afy+w0WIqXrx96TRvaRgssD
-	HYUHJxYud3+6lUMHiMJ+V3955amGynk9MkkC7IdNigZRSKkJ6IFyQpXDBYmHYRom
-	LHpijauvmDAVzZPePR1DcaATFRbHC46pxgbgiyyflceV94DgH0RdUnqwQMTlQGCR
-	zLkExrGjeRxn/3h/zeHEWYqM6sA0mbFyKYQvbbZnkpK1myy1Jua4rnaixDHGZIJt
-	3iO83Zbz4q5uhMzBKJfCZo6pvfWCzZd/dwhBtzZG4L+Xd3NA==
-Received: from mail-pj1-f72.google.com (mail-pj1-f72.google.com [209.85.216.72])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkrd0gxs6-1
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	tGYDBtILi3861XTSyJJlCIIM2gn8gm+4fQFhgIz8TMA=; b=c5H8ZFtqmzwyiTPi
+	1jTBqT8wRK8TdMurEURsdBQ6P0HV3VImZnswZGOTywB4+4bcXNzP1n+J5Zpgj16k
+	WH7tckl4oNVKyKnJ+vB686GNDkx/16A32M8m3mONaffjuo9a5mNqlNWQB2mjzap1
+	PsZ/3qupQ15pHDZz6ko/xiMmkUVP9+4XJfMgw8j755ywQUvUGaWxH4h6kJ+CzjUE
+	GG8hiIZp4jpp1qgKHx7zQxjLe6T3IXnUKorPalveA5X3Tv8UUTnAZnemcW0fHokM
+	KQWYdU42o5JohB8jwcdPruaC5US1/qWrzIsctDMS7V1EUW9Kale2siMFVfC9fX6m
+	G86Vdg==
+Received: from mail-pf1-f198.google.com (mail-pf1-f198.google.com [209.85.210.198])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkq9a9a3m-1
 	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:31:00 +0000 (GMT)
-Received: by mail-pj1-f72.google.com with SMTP id 98e67ed59e1d1-3b5361fb600so1913283a91.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:31:00 -0800 (PST)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:31:05 +0000 (GMT)
+Received: by mail-pf1-f198.google.com with SMTP id d2e1a72fcca58-8e052d513b9so1527179b3a.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:31:05 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797427859; x=1798032659; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=Q3C0PlagcQk1BlH2IhruBFEGkJBDPyVoAR0gHKxWBCw=;
-        b=TTLPVbRNwEttWoyTiVx5DJ2M/IlTKqChn+l1nj85w69PKroBiSMKGFI+SeubeMAOWh
-         Q72PJHImf1P0MeTGTXuEal+HjttVV98YmmShMPo4qRb6QrtRLAhddxtyVITxB/cCT69L
-         /JbGevubJHxCeNcW9L5Yz/tGtsLBU0v+2eOzj/BJrVNwyZseh5oDZIbW9M7KLRycOwNC
-         dzdQDWgS870E2B8ey6oDGRL5QySF/vRfKLJL8y4riA6NHD0kcAgdRyyfFdC6719Vlu1A
-         4cloHJ83cDB23juWQcldEp6CCsJIDNFZkXMROgMaDev9+Vrq8/OxF4L6Wh8MYdBj8kIC
-         6jiw==
+        d=oss.qualcomm.com; s=google; t=1797427865; x=1798032665; darn=vger.kernel.org;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=tGYDBtILi3861XTSyJJlCIIM2gn8gm+4fQFhgIz8TMA=;
+        b=GI5VcvD+6VyJfq6Lbph2sGxrNHNHE7NOCu23YLSF3zGBVVfYbDIBYdUGnHW0atx7dZ
+         oPPLVBt9LcbIkfkyLwoD9LrTl/JNUykWi68J0IHmQMG2/P8JkEuB832TcJylGczSJGMO
+         i1ArLkFAiOtFMcwT8E1h4bzS1MGmajr8bmAeSgD2OhvhYF0kMpkuKTr7tO/DztXeGpqn
+         FHnG1P9u4Eg/rd8JAwTerP6ivQIL5n3Sww77TEd8/JY37OxT9B830F4VJtmjZ8pJ6JX3
+         lbX1zOCaJVG3bAGftwT0LPefdsnE33gO5H/TfDYQYvDY7RtB+yRuJUp4lKr7eQxJKgsI
+         kIdg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797427859; x=1798032659;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=Q3C0PlagcQk1BlH2IhruBFEGkJBDPyVoAR0gHKxWBCw=;
-        b=bBhHtauof4BMMiqBaSMi8PAKclLTKmzAkvE6W+CgzXu3BVO10AqbSWegbu2NXtj14D
-         lnlI6feWIC46uuY+Bv3rvB5d/rC8AEUBIwwgFinyp5yEkNA+xSHWVg3Ka/4YVNtxmz3h
-         trXY9P5t+lIb+u0jH0F+MmDs7DQ7Jl69OVwj+siIiZA58TIh+CitakO+yv8MHAwcVDII
-         T/atD/mTQl3YeKEi39mczm0NBaD5w60pZ55cs9l0Dg2sDfLjBcBDsEKqVw3FML4b3oO5
-         dDcR9fimRQibYA3uk6zLX00zxjNCTeNAM0zSDJicpWxjtBYF97a2y4Blt1VuL/NodhpZ
-         D2+g==
-X-Forwarded-Encrypted: i=1; AL+hErGtFVNxq98WYdeMWRjFC0ApOrBpUs1bdfJmSh7xU3j/SBcUemfFKazjclCgEyB40VWwGH0w7OLHTm7sOV4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFlAwielJETBq7XMZfjRnwxzEPrCwAIHj/KmDGOh3wX7wCo37Ul
-	z9CMwwyjbjI16wJbe2fIrTdhG+ESVtZ2bJGrBcXlU8EmhDlhxTU/pWVt/newv7DuKsPdFVnNoo9
-	q3dA0w+3qFpN7E3D4FmTUcQp88Fta4cTFQCaaPtFAMbBHg0kqpyaIppwJMKuH3XMmzcU=
-X-Gm-Gg: AZFdTZdtUXg56WxbmzjitqzRbxyfLoP1oUxZ8ad1QHzh/D5VYpHU/JxEUi7dE1yTrdg
-	ppLxK1niWj92XnwEbIbXQBZrN7Wyu3TQ8hblrZkbzpZ3JK6h5s7d8EZziWbxk04DOP4XQJPO57L
-	Xf94uHRdjOVLUU8eNJny9tAhNBuzSBZUzOQ3tKq8R/Nt4BHbaWUUcdBDCEwdDCIrg73fQXxxtDZ
-	ouF2V3p5/SKbCKphnYI04SGKRmbJgOI9jfnWswud9q+bziiH32ynt7B+3kZae0kerIkgXnT+qSK
-	mNEm2+0iswLr0nzcX5J89dyN2v/FokyJybwxf8RHK5OJUzGc9qUTnKKPGYyx7CeSZIyI/bLGb/9
-	3IzF0BJSuVJm5JPwn7Bnh9BQSeiW9YRnnFb3+mWmoMDqY3TP2wZKeMGI41cNO9SGLrZx8fMrCWo
-	0pMsM9g7VSAJfMfMn+ug8=
-X-Received: by 2002:a17:90b:3841:b0:3b4:916d:a141 with SMTP id 98e67ed59e1d1-3b94ca22df1mr1774390a91.67.1797427859093;
-        Wed, 16 Dec 2026 05:30:59 -0800 (PST)
-X-Received: by 2002:a17:90b:3841:b0:3b4:916d:a141 with SMTP id 98e67ed59e1d1-3b94ca22df1mr1774335a91.67.1797427858419;
-        Wed, 16 Dec 2026 05:30:58 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797427865; x=1798032665;
+        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
+         :content-type:mime-version:subject:date:from:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=tGYDBtILi3861XTSyJJlCIIM2gn8gm+4fQFhgIz8TMA=;
+        b=Yd+T+3IVLh0Oi4wLQ6diC76QrSE5UdvAPWYbM5hy2dv4pStcQW0+7JHxts5JWGP5V8
+         qS8nyz81k9pW14/66VXwf7XGDdVoGRhZlbfBZJrUlToar0rPPoREUQtOtHur088wc4cJ
+         9TV7dil5/+G/f8f8PJbg2FTqmPqJ6ndkezUY8xa9xl7KshMJtE6IAtW1drYIQq+iEo68
+         iWKh6UMqMNGVDh7WT6zU9ODkRM1IJ6gqJxESk32yDw0+6pRV18+5bbIY1hmydz1PwlyG
+         R6NLp7NM9K3lvPtceQdfSR4XFzHAMnfGDAmKl5EF0Pby9fyD+I2IUovLncXcqCOD3MXb
+         qm9w==
+X-Forwarded-Encrypted: i=1; AL+hErELaTo2rqRjJM4SSB47ToNHmpX7QXiLR5+hTA+VDjT3Sh2J0tazQrFf85dHBXI/dOW9n5Lyk73sy3xPOn8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHg/fOIxOpgXyG5an6bAWF5qKTC7/Um14vOUOTTVaDhX+7dYxa0
+	MERQwuec1+ybTlLECemNF7b/2iswheFBrT/ddKW6blPJidryMMNdM0mkhLG2h3Gndd2np2abwdk
+	Xdc1jAYbjnyvvarjIS+CRtAwyC05wmRLtuN720iUAng2/t8GT3SPOWEYY4/wS0uyi8VI=
+X-Gm-Gg: AZFdTZceRwkjSmPVdQYyOUaQC8HGQ195kHRFzX2KRikSWQLCwxXsVl1lFCXL4CxMhac
+	egOzJr3FGSBjiv+cKWiFAkoESs32JpazcmzOulSRXnEiZ3ro1U3EssY3uos1JksHvVURMyJmt46
+	qJ7tyKbJVuP79A6VmxnDbFeFXnTxs/jUIqLeTA2flyi3MhWR0sWHE8nc6h9s+vPpyQPR41rRCKu
+	e6PE/ZZmgUzhHe3xiqjWRplLlKaWqBjvzL0vw74b9bmNLOOINySQrlM1g9qWhI33AKR8iGe5C2n
+	nHRiShZTW222VtrENK1Ml7q5uip4tJhDU6D0lUOZoubEnfN1jh6OHp5Qetc3kc68cfLoCBJ7kz+
+	hJTkQhWfKaJMkgbwlrBh2huawFFjQj13htNQzS+kb9iespUsd/ZfQQLk6aedRRiIASS3OaPkOAv
+	Prldj7ZF5XCvmBRYYl/Mg=
+X-Received: by 2002:a17:90b:17c7:b0:3b8:b72f:440 with SMTP id 98e67ed59e1d1-3b94c8e7b71mr2134076a91.13.1797427864557;
+        Wed, 16 Dec 2026 05:31:04 -0800 (PST)
+X-Received: by 2002:a17:90b:17c7:b0:3b8:b72f:440 with SMTP id 98e67ed59e1d1-3b94c8e7b71mr2133979a91.13.1797427863300;
+        Wed, 16 Dec 2026 05:31:03 -0800 (PST)
 Received: from hu-manafm-hyd.qualcomm.com ([202.46.23.25])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7970567fsm5126638b3a.12.2026.12.16.05.30.53
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7970567fsm5126638b3a.12.2026.12.16.05.30.58
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 05:30:58 -0800 (PST)
+        Wed, 16 Dec 2026 05:31:02 -0800 (PST)
 From: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
-Subject: [PATCH v7 0/3] Add Qualcomm SPEL powercap driver
-Date: Wed, 16 Dec 2026 19:00:43 +0530
-Message-Id: <20261216-qcom_spel_driver_upstream-v7-0-f278b31eb4ef@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 19:00:44 +0530
+Subject: [PATCH v7 1/3] dt-bindings: soc: qcom: Describe Qualcomm SPEL
+ hardware
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,13 +119,9 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAISSImsC/4XS32rDIBQG8FcpXi/Ff0eTXe09xghGT1ahaRJNZ
- KPk3WezsfZiyW6ETzg/5fBdScTgMZLnw5UETD76/pKDfjoQezKXdyy8y5lwyhXjVBWj7bs6Dni
- uXfAJQz0PcQpousKAlsw2KIWxJM8PAVv/sdqvbzmffJz68Lk+ldjtdlUpsGpHTayghQYByrFGt
- 5V86WM8jrM555HumA9ywxO/g4rTPZBn0AhEVQptWdlugOIOasr3QJFBKaQD2lILDd0A5S/4zyK
- TzCBTpaq0Fgor2ADhAWRsD4QMUs6ldRI0wNYP1SMIe6DKYGMqp0rJG8ftH+DyXYGA45xbNf30Y
- Fm+AOKYpIdzAgAA
-X-Change-ID: 20261206-qcom_spel_driver_upstream-a5741cbe43ac
+Message-Id: <20261216-qcom_spel_driver_upstream-v7-1-f278b31eb4ef@oss.qualcomm.com>
+References: <20261216-qcom_spel_driver_upstream-v7-0-f278b31eb4ef@oss.qualcomm.com>
+In-Reply-To: <20261216-qcom_spel_driver_upstream-v7-0-f278b31eb4ef@oss.qualcomm.com>
 To: Bjorn Andersson <andersson@kernel.org>,
         Konrad Dybcio <konradybcio@kernel.org>,
         Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
@@ -135,157 +133,157 @@ To: Bjorn Andersson <andersson@kernel.org>,
 Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
         linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
         Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>
+        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797427853; l=6430;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797427853; l=4178;
  i=manaf.pallikunhi@oss.qualcomm.com; s=20260206; h=from:subject:message-id;
- bh=DademmpjRvC8Xm+wshOwySX/syJM29kd9yEGbb/hJps=;
- b=+FsfF9ovvn1bxIV+UVtigKQlaIzWJwZFflaOASD26wxhw73jZXaGB++nR6TekeR+u4TZu0hRV
- yP86iR6XdkdB51dLaLl1YhtYlUbfPe85TbsVUfnbbEnGIASKQPZsMuE
+ bh=IoK+Jlp/yu3orHwGvnv6QwUwQyH+KSned7SIyIrGdzQ=;
+ b=w1yRPI+Y2cbV+3wh2kt9BHwgCJ/mNBwhIMihTRmRjCjD9qY4Eepm5WHeAyiBDxnygOPIET1HZ
+ 11cj/XnBhgIBeZkAydK6IwpWaGAeJ1PXM5N1SyraUK7h0oLJ4LBasKF
 X-Developer-Key: i=manaf.pallikunhi@oss.qualcomm.com; a=ed25519;
  pk=oZ3x9jh+FDyPwxHmCbyzEMQHMzKqrH6hUbbL7dEBe2g=
-X-Proofpoint-ORIG-GUID: GYcvZCPvEXaa4ZEw3ZYlkbx_JqSHV_4F
-X-Proofpoint-GUID: GYcvZCPvEXaa4ZEw3ZYlkbx_JqSHV_4F
-X-Authority-Analysis: v=2.4 cv=DaWCOftW c=1 sm=1 tr=0 ts=6b229294 cx=c_pps
- a=RP+M6JBNLl+fLTcSJhASfg==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
+X-Authority-Analysis: v=2.4 cv=CIi/zhrD c=1 sm=1 tr=0 ts=6b229299 cx=c_pps
+ a=m5Vt/hrsBiPMCU0y4gIsQw==:117 a=ZePRamnt/+rB5gQjfz0u9A==:17
  a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=CNPjIqumcPf3v6C_RMAA:9 a=QEXdDO2ut3YA:10
- a=iS9zxrgQBfv6-_F4QbHw:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MyBTYWx0ZWRfX5n5XlycRWzro
- T7yat/ICZDGaB/oBlG2QudrNrCg01bCYMb8sDTUgTFAg0UbfumpC0s6eA23AE59nSnBvfMcPRSD
- my+Qp3GXW0K2ORsfEzxs+jWgUa+aFxM=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MyBTYWx0ZWRfX7CxV3JYV0cNk
- BtdIm30OXoddczupeBffIt/0I693CJvsA1C63vGXNZVjmx/8b32F2TgsVdVzuL98FuoJvODiDHU
- 92k3utBoeFsSlcGLS0dXQ2wEgIpc2ZwH66ivsLF+I59puHuzagK03csXjLmZp9t6/mcwcrdxBjv
- flQlkXkpJuyEzTJyJUGX24UF2mIUhITiTq5GK+dzTpjSwmoMvNb2Z9Qo77ymhEoKhDKIT/RBKVk
- uasLt8dcPp2vww1VPlIE+MP9OfXfwE56JFHTy5m1ihGwJHamQyIN6vujfAj8I2dtq/3Ew4nqE21
- UCXzwAbutXPU4XJfPu9bPYnppJadUJGgDVvE0JfLvcUzLJgBECElRhvzC6Ss1S3CAA+NgOfa+OD
- iuEm19XM95ZSMsQDUPtLm125wydX+oWla9eccB1zKg8+Yz9diELAPCStmJnM4RFSzXdhuIZuk8j
- 1is9lk7QSa3i1LQqrZQ==
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
+ a=gEfo2CItAAAA:8 a=EUspDBNiAAAA:8 a=VwQbUJbxAAAA:8 a=fCl0h3FBMmny1odEQuoA:9
+ a=QEXdDO2ut3YA:10 a=IoOABgeZipijB_acs4fv:22 a=sptkURWiP4Gy88Gu7hUp:22
+X-Proofpoint-ORIG-GUID: aLz6mLloZIrq4_pt5-qUO1YLyXMZxqEO
+X-Proofpoint-GUID: aLz6mLloZIrq4_pt5-qUO1YLyXMZxqEO
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MyBTYWx0ZWRfXyrlGDt2wuRx6
+ Sbl0RiIw2XumPSyOrIa/HP3nfQLEBSLy1ZCLEONZmTXkLRUKntrysV/4y/IfvL4YE0DBlbqgPKA
+ 5TZdRTZJ8rcWt4DhfnLbuf6Gj6XhW58=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MyBTYWx0ZWRfX5qulVcbUvsTm
+ yqRZxEKgrbBrddAhTanshgQwKuMLMBFJzFqzfM6FKoYeMYQbcpHSqRrSLkrHl2gVOE/l1WlTMc1
+ 3ijzYvQVtSR5xyvN+i7Lg6IqURKD/i9utI1gvaL0o2KKOHkwwW6Ekht4xGfIUZGwiDpvXt9vj8A
+ qAkab4R7Ys03gU54CFnVntzh/p4pibXg6tKd06G65vFYa0py1DSsulGg4tVEdz7IhjryqAUw+nG
+ dUbQLTOunujZwn4NkBo5LBDpWBMZKtMeBg2mte1ov1uMUeYw9Ka7cVqjCKS4yzXGqTsu8Yv2TFM
+ k09uAbhN5Hmd1nxpof90kQdhaOppZkAVKF5a4PBcHWlKI3UIjbpsXq+jRHkl2Y6crZaJ8a7Bv+6
+ pnd6rE+0zVtTSNKIDkCi5/lJcCOHw37vTc1gC6dS4swbYXptIODJA/ingz65DAISSU8tw9FPmDk
+ NYUKpNWO8+5p3HqBoEA==
 X-Proofpoint-Virus-Version: vendor=baseguard
  engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
  definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
 X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 spamscore=0 impostorscore=0 adultscore=0
- malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 lowpriorityscore=0
+ priorityscore=1501 lowpriorityscore=0 clxscore=1015 bulkscore=0 phishscore=0
+ suspectscore=0 malwarescore=0 adultscore=0 spamscore=0 impostorscore=0
  classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
  reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160053
 
-This patch series introduces support for Qualcomm's SPEL (SoC Power
-and Electrical Limits) hardware, which provides power monitoring and
-limiting capabilities for various power domains in Qualcomm SoCs.
+The Qualcomm SPEL (SoC Power and Electrical Limits) is a hardware block
+that provides power monitoring and limiting capabilities for various
+power domains in Qualcomm SoCs.
 
-The SPEL hardware enables:
-- Real-time energy consumption monitoring across multiple power domains
-- Hardware-enforced power limits with configurable time windows
-- Support for up to 4 power limits (PL1-PL4) per domain
-- Hierarchical power domain organization (SYS -> SOC -> subsystems)
+SPEL enforces power consumption limits to prevent thermal overload,
+maintain system stability, and comply with platform power budgets.
+It provides:
+- Hardware-enforced power capping with configurable power limits
+- Time window controls for power averaging
+- Energy counter monitoring for each power domain
+- Automatic throttling when power limits are exceeded
 
-The driver integrates with the Linux powercap framework, exposing SPEL
-capabilities through standard sysfs interfaces. This allows userspace
-applications and thermal management daemons to monitor energy consumption
-and configure power limits for optimal power/performance balance.
+The hardware supports multiple power domains including system (SYS), SoC,
+CPU clusters, GPU, memory, and peripheral subsystems, each with independent
+energy monitoring. Configurable power limits are currently supported on the
+SYS and SoC domains.
 
-This series is based on top of the powercap hierarchy patchset [1], which
-is already part of linux-next.
-
-[1] https://lore.kernel.org/all/cover.1793666444.git.daniel.lezcano@oss.qualcomm.com
+Add a DeviceTree binding to describe the SPEL block on Qualcomm's SoC.
 
 Signed-off-by: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 ---
-Changes in v7:
-- Drop the Tested-by tags from the DT bindings documentation patch.(Krzysztof)
-- Link to v6: https://lore.kernel.org/r/20261215-qcom_spel_driver_upstream-v6-0-ba9d6842bd2c@oss.qualcomm.com
+ .../bindings/soc/qcom/qcom,glymur-spel.yaml        | 64 ++++++++++++++++++++++
+ MAINTAINERS                                        |  6 ++
+ 2 files changed, 70 insertions(+)
 
-Changes in v6:
-- Dropped the platform-specific zones (wlan, mdm, dgpu, dram) from glymur powercap hierarchy,
-  keeping only the accurately-named sys/soc zones for now.(Daniel/Troels)
-- Link to v5: https://lore.kernel.org/r/20261211-qcom_spel_driver_upstream-v5-0-0224cd457550@oss.qualcomm.com
+diff --git a/Documentation/devicetree/bindings/soc/qcom/qcom,glymur-spel.yaml b/Documentation/devicetree/bindings/soc/qcom/qcom,glymur-spel.yaml
+new file mode 100644
+index 000000000000..0a2233908cff
+--- /dev/null
++++ b/Documentation/devicetree/bindings/soc/qcom/qcom,glymur-spel.yaml
+@@ -0,0 +1,64 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/soc/qcom/qcom,glymur-spel.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: Qualcomm Glymur SoC Power and Electrical Limits (SPEL)
++
++maintainers:
++  - Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
++
++description: |
++  The Qualcomm SPEL (SoC Power and Electrical Limits) is a hardware block that
++  provides power monitoring and limiting capabilities for various power domains
++  in Qualcomm SoCs.
++
++  SPEL enforces power consumption limits to prevent thermal overload, maintain
++  system stability, and comply with platform power budgets. It provides
++    - Hardware-enforced power capping with configurable power limits
++    - Time window controls for power averaging
++    - Energy counter monitoring for each power domain
++    - Automatic throttling when power limits are exceeded
++
++  The hardware supports multiple power domains including system (SYS), SoC,
++  CPU clusters, GPU, memory, and peripheral subsystems, each with independent
++  energy monitoring. Configurable power limits are currently supported on the
++  SYS and SoC domains.
++
++properties:
++  compatible:
++    const: qcom,glymur-spel
++
++  reg:
++    maxItems: 3
++
++  reg-names:
++    items:
++      - const: config
++      - const: constraints
++      - const: nodes
++
++required:
++  - compatible
++  - reg
++  - reg-names
++
++additionalProperties: false
++
++examples:
++  - |
++    soc {
++        #address-cells = <2>;
++        #size-cells = <2>;
++
++        power-limits@ef3b000 {
++            compatible = "qcom,glymur-spel";
++            reg = <0x0 0x0ef3b000 0x0 0x1000>,
++                  <0x0 0x0ef3d000 0x0 0x1000>,
++                  <0x0 0x0ef3e000 0x0 0x1000>;
++            reg-names = "config",
++                        "constraints",
++                        "nodes";
++        };
++    };
+diff --git a/MAINTAINERS b/MAINTAINERS
+index bb36b126e531..d256df53948d 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -23534,6 +23534,12 @@ F:	Documentation/networking/device_drivers/cellular/qualcomm/rmnet.rst
+ F:	drivers/net/ethernet/qualcomm/rmnet/
+ F:	include/linux/if_rmnet.h
+ 
++QUALCOMM SPEL POWERCAP DRIVER
++M:	Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
++L:	linux-arm-msm@vger.kernel.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/soc/qcom/qcom,glymur-spel.yaml
++
+ QUALCOMM SPMI CONTROLLER (PMIC ARBITER) DRIVER
+ M:	Abel Vesa <abelvesa@kernel.org>
+ M:	David Collins <david.collins@oss.qualcomm.com>
 
-Changes in v5:
-- dt-bindings: Added Reviewed-by from Krzysztof Kozlowski.
-- Removed unconditionally seeding POWER_LIMIT1 for all domains.(Sashiko)
-- Clamp a non-zero power limit or time window that rounds down to 0 to the
-  minimum representable value. (Sashiko)
-- Check POWER_LIMIT_ENABLE before extracting the limit field, so a disabled PL
-  reads back as 0 instead of a stale previous value. (Sashiko)
-- Simplify energy counter handling: drop the hibernation snapshot/
-  restore and the software wrap accumulator for the energy counter. (Sashiko)
-- Scope the Kconfig "independent power limits" claim to the SYS/SoC
-  domains, matching the dt-bindings fix. (Sashiko)
-- Expanded the commit message to describe the driver's architecture. (Daniel)
-- Replace get_pl_ops_offset() with spel_find_constraint().
-- Thread the power zone hierarchy template through OF match data
-  instead of hardcoding Glymur's template.
-- Removed single-use functions for freeze/restore.(Konrad)
-- Fixed a u32 truncation issue in spel_write_pl_data().(Sashiko)
-- Link to v4: https://lore.kernel.org/r/20261206-qcom_spel_driver_upstream-v4-0-168697736e95@oss.qualcomm.com
-
-Changes in v4:
-- Reworked the driver onto that generic powercap hierarchy API.(Daniel)
-- Single self-contained qcom,glymur-spel.yaml moved to Documentation/devicetree/bindings/soc/qcom/
-  and dropped the separate power-limit-controller.yaml and the power/limits/ path.
-- Moved the driver file under powercap/qcom path and added MAINTAINERS update.(Daniel)
-- Added hibernation support: spel_domain_pm_freeze()/spel_domain_pm_restore() snapshot and
-  replay per-domain power limits, time windows, and cumulative energy across a hibernation cycle.
-- Fixed two use-after-free bugs: dangling released pointer in spel_create_zone()/spel_probe()
-  after successful registration, plus a u64 overflow in spel_unit_xlate()'s unit conversion (Sashiko).
-- Addressed v3 other review feedback from Daniel/Krzysztof/Konrad/Sashiko/Uwe.
-- Preserved fractional unit precision.(Daniel)
-- Updated glymur powercap hierarchy nodes and removed usb* nodes.
-- Link to v3: https://lore.kernel.org/r/20260702-qcom_spel_driver_upstream-v3-0-434d50f0c5b0@oss.qualcomm.com
-
-Changes in v3:
-- Created common power-limit-controller schema under power/limits and described
-  power-limit-controller device common capabilities.(Krzysztof)
-- Created SoC-specific qcom,glymur-spel.yaml file instead of generic one and updated
-  description and commit.(Krzysztof)
-- Used FIELD_MODIFY() macro at different places.(Konrad)
-- Updated glymur specific domain info table.(Konrad)
-- Updated all for-loops iterator declaration to C99 style.(Konrad)
-- Fixed use-after-free bugs.(Sashiko)
-- Corrected time_unit documention to reflect the logic.(Sashiko)
-- Link to v2: https://lore.kernel.org/r/20260620-qcom_spel_driver_upstream-v2-0-a3ee6837c18f@oss.qualcomm.com
-
-Changes in v2:
-- Fixed DT issues: corrected unit-address mismatch and made compatible
-  platform-specific.(Konrad/Krzysztof)
-- Cleaned up bitfield handling: switched to GENMASK, FIELD_* macros.(Konrad)
-- Converted hex values to lowercase and simplified array definitions.(Konrad)
-- used devm_platform_ioremap_resource_byname().(Konrad)
-- Refactored data structures: merged domain data into spel_domain_info
-  and removed hardcoded limits using ARRAY_SIZE().(Daniel)
-- Added bounds checks (TIME_WINDOW_MAX) and fixed time window RMW
-  handling (preserving reserved bits + firmware notify).(Sashiko)
-- Resolved use-after-free, replaced allocation strategy, and
-  added proper cleanup in .release().(Sashiko)
-- Updated time window calculation logic.
-- Removed cyclic dependency, improved validation logic, and aligned
-  naming consistency.(Daniel)
-- Link to v1: https://lore.kernel.org/r/20260519-qcom_spel_driver_upstream-v1-0-75356d1b7f94@oss.qualcomm.com
-
----
-Manaf Meethalavalappu Pallikunhi (3):
-      dt-bindings: soc: qcom: Describe Qualcomm SPEL hardware
-      powercap: qcom: Add SPEL powercap driver
-      arm64: dts: qcom: glymur: Add SPEL node
-
- .../bindings/soc/qcom/qcom,glymur-spel.yaml        |  64 ++
- MAINTAINERS                                        |  13 +
- arch/arm64/boot/dts/qcom/glymur.dtsi               |  10 +
- drivers/powercap/Kconfig                           |   3 +
- drivers/powercap/Makefile                          |   1 +
- drivers/powercap/qcom/Kconfig                      |  14 +
- drivers/powercap/qcom/Makefile                     |   2 +
- drivers/powercap/qcom/spel.c                       | 879 +++++++++++++++++++++
- 8 files changed, 986 insertions(+)
----
-base-commit: 29beb21c21ada7207692b2d69fc58dcd15dab6e9
-change-id: 20261206-qcom_spel_driver_upstream-a5741cbe43ac
-
-Best regards,
 -- 
-Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
+2.43.0
 
