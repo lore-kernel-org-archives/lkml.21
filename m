@@ -1,60 +1,102 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797446819;
-	b=JmnCOd63BK1zrue67wECy9k81MSiAm9cAxI6SzymQ5vZMJHKlT+mkXIe+iWPad7Qj0Ci
-	 I5vvXnJhF0d5WlwK5esDjQv0PfcurhgrYR9jUQT2ZX60CmGcZk+TiGaQPr+8SVTx55MTj
-	 m8EiG06aeBVmbLlOrJZxcj1vxCQEx7t5jLl41X1JjOtwzFop0Rb6zLUldIXZj8wgIz+LG
-	 RuCQZwh7GjzH3YMPCc6OXaVfVyZi7NCdFhrX6efNOm72GlKnEwh2kQ4jvgOP8o5VKuo9j
-	 KQXpW6KUZtkWYjK2rrkAnb0qp5tTH9dYQNkepiJwGAXam20zmx0aY2QIOCz1PbhPw1w==
+	t=1797446872;
+	b=tereZ5FMZzbbBgdI3ook00S6kc3lkYlT5p7WZ+ywAxhhHcn1da1yvTl/6VWFY8XY5CTO
+	 8edNpjf+EjQ74DX+IrV4qjAPQItwc7x+nux7fsmXW/4kp3/A7YSyghsYIrcXkTJZL6Cvv
+	 aH039b0UTnCI17ldDGuUUHuE91mzkLkCnTyhYH6J4lSFx5/xAaqp2RPcDI1JNsyel/t7D
+	 tfHwmSSPRl/HHTYWAwHaoG2DrbZylN3HKTwZe0t7hYigb6ZzPbvMb8FNQQkxvqo+FfvU2
+	 M2NmMXn9p7eCC6lNoG0/CQbesq+VVMygNsfAD+o45Cb8qxMLJw4fr6rPNwk8+P9+R9g==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446819;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=Y0A3cWSRI1oJccA+vJG17dhpzn2EjhwrjVncYONKf38=;
-	b=Z0m6v/t4zYIHyisF3PJiFGrVlxHu/75ApyCiwKDvJnBuewuAaxUqpOYgNtS9YZW+5khm
-	 fh7ehghoDhNZV6KG4JLiTWMXZJdxbjmuK7j+n8YuKyDp8l7qXJdAgkfThXMaxJ/yattDw
-	 4KJiBRJ8qm2cJtDyO+PU5rZykTy2gCJQi0HewoA2Z2+gv1pVO5qMumSLk0f8XzWpWDpGa
-	 /Rw2sofT4eDSCLTHCUlZKz2EV2vg3noNdz32wv17xlOZCHsbAwvZMztFuHhO43/LCz+FW
-	 UFgy/mk9A27Azh+nprdcxKUG8Enec4e7cTcLR+b7EmE96fBwbuj/4f808CXa+C7MOsA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797446872;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=wbtwa59m7Prh3nrPBAF/zGuIO3UqHSnACAYjfcQ04gA=;
+	b=tXJE+8afPK0IU19TKAjN2oJnOML/16NHkHVnM0USfUtpFOMmHpAmyy5QnC7yYd90QwZN
+	 xT4ESgbJR+BDSoozqEgA/afjj3/Q1AHFWSFXfdIuQcfdKVu1aHOjcmRg7hY+L2xQuFavW
+	 rlvVo/k4VJ3OctLY55MBWB8Kul+X2eJ2rdDekagg/rRAy1a+qIH6dYjPfX0Uc/Z7DlSit
+	 nTzG1x9pO7Yxyf4zEM7Q1ijI+vIL9gWC0dXvj/9ronrNnvMGBhKkRAJyjLeOVnpfvJiRt
+	 KniHDpKGBdcSe7vAC0GXT/Z2bo9H278Gw7fk8ixjG+oGjgZL6m9viDwIi/MJuI8PFHg==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=none header.from=iav.lv;
-	spf=pass smtp.mailfrom=iav.lv;
-	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=AkF2YM7Q;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.17
-Received: from sender-op-o17.zoho.eu (sender-op-o17.zoho.eu [136.143.169.17])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AixKJ1UI;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.128.49
+Received: from mail-wm1-f49.google.com (mail-wm1-f49.google.com [209.85.128.49])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 775B4606A320;
-	Wed, 16 Dec 2026 18:46:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 775B4606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E964F606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:47:51 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E964F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=AkF2YM7Q
-ARC-Seal: i=1; a=rsa-sha256; t=1797446792; cv=none; 
-	d=zohomail.eu; s=zohoarc; 
-	b=ebsubwpyPZ2qq2vYEd5ynQ9UYFJ3fzglr2Vzilg+p5herooAdkwLnMdroIQTOxnWgOl/hu1BpS7XWN2WP6Nf0BAcg6tFeax+82Kv2+sIBDwnSDBq/h6w0zsblnYpI1nc/pEtpi/ckP0BW8+YIaO4yRI7oB2p4aKFa4KatzC1mcc=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
-	t=1797446792; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=Y0A3cWSRI1oJccA+vJG17dhpzn2EjhwrjVncYONKf38=; 
-	b=Hork3ZgWsL8afD5XPnDnp2MGwK7N1L1iE/5faxqy6eRO4MBve3L1Gs8ymMP2WvYfIhQKcnbqWbGnWpTQffFUvqtTCslIQHk3PTxYfy7wenjW8d/pW37u5y1cW3MsjEY515bF1+qQfTlALqrOCCMRXVf1LC9zyVIP7/aj9A3VCsw=
-ARC-Authentication-Results: i=1; mx.zohomail.eu;
-	dkim=pass  header.i=iav.lv;
-	spf=pass  smtp.mailfrom=iav@iav.lv;
-	dmarc=pass header.from=<iav@iav.lv>
-DKIM-Signature: a=rsa-sha256; b=AkF2YM7QRYIrYqUW7fcgHCjUsxhkmsjWkBs114Gf0w1sYGcjjTYuDaHXV3ABexiMrE9Xa1scLHU25ygHSidUlDu/7lP3kY6oE7dhmK7OdZHwXZXuWa1nSLKaQXN9ME4Y/rYgIoVjLObdcwLH6dq9k+/xNqTQT5niQJCzB3c1aTA=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=Y0A3cWSRI1oJccA+vJG17dhpzn2EjhwrjVncYONKf38=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zoho.eu with SMTPS id 1797446789551389.1185353415219;
-	Wed, 16 Dec 2026 19:46:29 +0100 (CET)
-Date: Wed, 16 Dec 2026 20:46:28 +0200
-From: Igor Velkov <iav@iav.lv>
-To: =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
-Cc: Igor Velkov <iav@iav.lv>, Neil Armstrong <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, Jerome Brunet <jbrunet@baylibre.com>, Martin Blumenstingl <martin.blumenstingl@googlemail.com>, linux-pwm@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] pwm: meson: Restore the registers after hibernation
-Message-ID: <20261216-203059-re-aa4a52b4@iav.lv>
-In-Reply-To: <ayJj0bqIUUdLMPA7@monoceros>
-References: <20261120-pwm-meson-hib-v1-1-606e947b2c1f@iav.lv> <ayEqawwE_zKpjMEK@monoceros> <20261215-192809-re-730f2d8b@iav.lv> <ayJj0bqIUUdLMPA7@monoceros>
+	dkim=pass (2048-bit key, unprotected) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=AixKJ1UI
+Received: by mail-wm1-f49.google.com with SMTP id 5b1f17b1804b1-4bba60271d7so20419615e9.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:47:51 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797446870; cv=none;
+        d=google.com; s=arc-20260327;
+        b=meqRTvIK/0l6g8CuugI4LnYKe3CgtDssOyg7+JOhkqUWqsqrgRYCy/9P3nF2ZeSMLD
+         WVcQwo5aFV/hCbT6IV9IsL3Z/Bzo5772rtDMiFQ8I1lR+bxXZOlEVPuGTTrmjzTeMQ5V
+         G1OAvsxVE2+p3UDOX2ls56L4LQkXEQchpRMLZav7eiXjO4qQT5gdPf4N+nqpwkN34sPo
+         BSQzCXoIAhmFn30oVtSxw4SdizF5jGY181f00OUYuaWs77sE9dKnWa33WxNP6dBuj4aX
+         DitWTiZBTqpxZzX5gpq8OUxAwrDqf9swWRcyvdyhG+Hcu2XNd6zuTARZWuACSHslkxm1
+         wX5Q==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=wbtwa59m7Prh3nrPBAF/zGuIO3UqHSnACAYjfcQ04gA=;
+        fh=zURuZqBVtDK4aQc3poY9DG2LIio2oCTCc7hVI5VwYFs=;
+        b=OKWe/mUKFlxjrpYjmqeJB5p+FF68/zgceXYWcWdlEI7mTuS9NXpPG/GRUPOJKYyAhT
+         kCq7N0HJhcc8XjHVDC/4u+0l5Ieod9uVK7+O6GH5it6rIfL16EbMi2JPYD2l6rd8PTrt
+         fstlbVnQILBq4+HkIFxjYWdQPA/zEL3CISWH0LbAxA5etTjWlPwxFVMuV+35mbPbdKzR
+         wvUQDWGqIn1RdSnmrJwltHh7tRpd9/+GZmxFPleWazq/qsNMTsGN+gwQ1WsR1KXgaPDk
+         jiU4hcFtNRxXhHRxzlkqVqRUURbPsO3VtptTS6dtQ9oFCQCwiM9lU8E7+oc3+X6eynZU
+         YweQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=google.com; s=20260707; t=1797446870; x=1798051670; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=wbtwa59m7Prh3nrPBAF/zGuIO3UqHSnACAYjfcQ04gA=;
+        b=AixKJ1UIyBEFfWLva7rcRaIRV2FHUQXx8eKZGkueztjaI7QM2BYZjyjxD5Zb67O4Vd
+         +Fqd951dLTfUv6wWr0W8hoVQx6Xyb0i7vr+k43ZrqOVDYX2XVCLD+bbZ13Yq9WTd64pu
+         dZGL8u2VIIwJqninfJ3z671szusiy3bDfmDkhGo8U/MnWL9f/wQf6HqgzjEyqcYgvg/P
+         eUV98sKH8hk/tB+TWLx9L0O0R7bcM5xHGyiNMD/N7LFU84lxvSnTkV1IaUejMo+4AZ80
+         TXEhDZ6xmcJ92Ic/9m6JzCSjklVQT7CTNvyAdXiOlOZxQaqLkW2R9ZeO3o9+rYE1aqDl
+         k5Zw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797446870; x=1798051670;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=wbtwa59m7Prh3nrPBAF/zGuIO3UqHSnACAYjfcQ04gA=;
+        b=pSfh7vzX6VrgD2ACi1pXBTD5Q0TeDJbT3Eqzk2IS/TsmaN3kqS+ylqkeZ/3VLdzarP
+         5wT8NmdDddhetEuBaD3LCIGlkSw7+vpRioWZDejyYc2TD8kxyPA4fF4d42Zn+Z/zIPD6
+         4NwJ2IFXEwjA6Y82dpEg3APBn/rWU0/A356oTcGFfY0MnUTNJkReFI4meR3WeLisCpLf
+         Ie+05bacglYkzTYP/5bhGaQCHWaAaOALOgOWDQ8uoxmosRx0BcmMuLA9P0AriIGnimLD
+         wO4gI10WcQcXPdvzWDXJmKMn7YPwVCXMQ2FzxyHpUC7My89uu8E4CM9UpR2tnsUg7j50
+         ZY9Q==
+X-Forwarded-Encrypted: i=1; AL+hErGxiHHvWCBi28cZ2usvYyvANoVG1uhj1ZVsIHw6DdYUNZ/woB8vB9yxr7c0MYZPKGvW9Brame8TAo3UEsg=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHrXUiAgrduzbVuagr8hv27/iTubbGvGNmkCs4/Y2nIXIxiiH2z
+	HsrpGhbQt4kPWCgpAlH86IZe9eeX4X4zvGP+PrP4jfDsX7C8QO23TJIeiP7SJuanNMubwcmPt64
+	0MLOxOS0V8X7mji7K3cSfbFDfrn1PJ7lllFCmPLU1
+X-Gm-Gg: AZFdTZervbHJPyeGvHL8p1/YCSg1zCbWLMjsOE8FDRkBRxNWPO5TndVR1OVY3mwTzDE
+	RYc8cpzuataF9OS5mzIWncGjZwurGd/qldJzoiUpHCtsoV6aHst1hCHXXM244wml2x2fLU8LQLk
+	EmjbI1JsXNQzIv7GD6wrwCd1qTdrgwrqFeaxVb8zxE/ChYtLnWXZbmZU3BxZ6F8llG63mPorSpk
+	o0zuIhYxGlEG+FlMYtxb7SJL5YG1slNJ8f1pVTusS7NkKXAW1ZVEEWpB3PT55LNDMZB0mLWPduR
+	5wCKpVpheXl6bchIzwOMGaHTKp0rOaCYUiv9NvCWDCHZV80X8I6XgY8m5eZzfmIpMZbVCVkr579
+	TviHR+47POhw7xCJnpbp5cEOF6kTz9NwSpvtap33a/RX+KQBguDlueGxx4Alu6+RzJd8VujGGr9
+	WFr0kYvqC+CObxyTyzS5+7XrG6DjR3yvCKCyLdbYsBu4oLh3ZGT5ekWPtxvVJtZfWAfGbmZEIio
+	wnKn3HkfTUeiH2Scz3/7jzkGOtfVD2ULyGNb9JxBISpBDH9SAxj2AEABW9w
+X-Received: by 2002:a05:600c:a47:b0:4bc:3399:c9bb with SMTP id
+ 5b1f17b1804b1-4bd936bc304mr65763815e9.14.1797446869807; Wed, 16 Dec 2026
+ 10:47:49 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,36 +106,59 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
+References: <20261216152913.51fb22c6@pumpkin> <CAFULd4Y_Abca0Jh+xy1rn3aNux4c=0wGeHvHaTgY0atm9iMXNA@mail.gmail.com>
+ <20261216164631.49f6b255@pumpkin> <CAKwvOdmLAOceGAu0SjxzWDfYYU7ps5XqPNQXCit4xPNO_5eR8w@mail.gmail.com>
+ <20261216183410.4e29c3a4@pumpkin>
+In-Reply-To: <20261216183410.4e29c3a4@pumpkin>
+From: Nick Desaulniers <ndesaulniers@google.com>
+Date: Wed, 16 Dec 2026 10:47:38 -0800
+X-Gm-Features: Aa3M54qlvmTLDBVkk2gHxxv6UK1xgx8x0rNEFMywg3Dbrw_dKiKc3KGdtR0XP-k
+Message-ID: <CAKwvOdkeGrLaamUGcO2pZe+_qdnWX6dhK-YZizgP3Jf5=B=v=w@mail.gmail.com>
+Subject: Re: gcc sometimes spills the value of asm "m" constraint arguments to stack
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Uros Bizjak <ubizjak@gmail.com>, linux-kernel@vger.kernel.org, 
+	Ard Biesheuvel <ardb@kernel.org>, Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
+	Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
+	Nathan Chancellor <nathan@kernel.org>, Bill Wendling <morbo@google.com>, 
+	Justin Stitt <justinstitt@google.com>, llvm@lists.linux.dev, x86@kernel.org, 
+	Alexander Potapenko <glider@google.com>, Marco Elver <elver@google.com>, Dmitry Vyukov <dvyukov@google.com>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 11:13 +0100, Uwe Kleine-König wrote:
-> On Tue, Dec 15, 2026 at 07:31:57PM +0200, Igor Velkov wrote:
-> > After the restore REG_MISC_AB reads 0x00000002
-> > (PWM_B_EN only); writing 0x008000c2 back starts the fan.
+On Wed, Dec 16, 2026 at 10:34=E2=80=AFAM David Laight
+<david.laight.linux@gmail.com> wrote:
 >
-> So the minimal fix would be to just restore REG_MISC_AB and rely on the
-> consumer to reapply the desired configuration on resume, right?
-
-For pwm-fan, yes: once pwm-fan had rewritten the duty cycle and
-PWM_B_EN, writing REG_MISC_AB alone was enough.
-
-A correction to my last mail: 0x00000002 was read after the fan speed
-was set again through hwmon; right after the restore REG_MISC_AB read
-0x00000000, with pwm-fan disabled.
-
+> On Wed, 16 Dec 2026 09:57:07 -0800
+> Nick Desaulniers <ndesaulniers@google.com> wrote:
 >
-> > The other consumer on this board is pwm-regulator for VDDCPU on
-> > pwm_AO_cd; it has no suspend/resume callbacks.
+> > On Wed, Dec 16, 2026 at 8:46=E2=80=AFAM David Laight
+> > <david.laight.linux@gmail.com> wrote:
+> > >
+> > > On Wed, 16 Dec 2026 17:07:15 +0100
+> > > Uros Bizjak <ubizjak@gmail.com> wrote:
+> > >
+> > > >
+> > > > I will submit a GCC PR for the issue.
+> > >
+> > > Thanks.
+> > > I looked at doing that but would need to create an account.
+> > > You'll make a better job of it :-)
+> >
+> > My hope is that one day, kernel developers just start using the issue
+> > trackers for the toolchain bugs they find (rather than cc'ing folks on
+> > threads and expecting them to deduce a sensible bug report).  Christ,
+> > if creating an account is a bridge too far...
+> >
+> > Is it a matter of "I can't be bothered to leave emacs" kind of thing?
+> > One wonders...
 >
-> And is pwm_AO_cd disabled on suspend (because the consumer of the
-> regulator does that in its suspend callback)?
+> Automatic account creation for gcc bugs is currently disabled.
 
-No. VDDCPU has regulator-always-on and no regulator-state-mem,
-pwm-regulator has no PM callbacks, and the SM1 DT has no opp-suspend
-for cpufreq-dt. So the kernel leaves the channel enabled, and without
-the patch nothing rewrites its REG_PWM_B on resume: it keeps whatever
-was programmed before the image was loaded until cpufreq next changes
-the voltage.
+https://gcc.gnu.org/bugzilla/createaccount.cgi
+>> contact gcc-bugzilla-account-request@gcc.gnu.org to request a GCC Bugzil=
+la account.
 
-Igor
+c'mon
+--=20
+Thanks,
+~Nick Desaulniers
