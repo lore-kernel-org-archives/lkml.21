@@ -1,60 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.189
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797459294;
-	b=JlbXokTKUkpc6YOh2+q6adDSdUAIFaNblg/WUvh7BnTPViNU4Wld8/cTSbDqr5bUVWCh
-	 CNh7OKEqTbXcmfvTB9q07mDaHIAESU+mxdWcdENCd9acv8y9goMFXC2kptJMD8chZPnCb
-	 dFxAKcNP1kIvdq/s6Dhug0wgY0eyerDH3+nA6FXYMm4busgjkgg4VBANusAQCpN12pYjJ
-	 dZtSILSObSnJAy0RenHj0OK194kwZl+5E6Do4/7YWW7woT1M2Jz3VoRruKsY97mzDjFeN
-	 CidzIa0QyG7doDSC6/krMwP+V52ej0jAcofcCGt6rcLy0cz4WIcSo8G8aVBiv5cOkuQ==
+	t=1797459370;
+	b=IZhOmSdeHIqrLiI8J7BYqmlB1D2ELbimjyaKZ8Q/OTaAaxZ0+HjpTxEC1VRI/hadCsZR
+	 BVPiyylmxiIKe7MxpM52swQmnAAFZg2cLBHrlNBxhuWCrM/mxeaIFVRltgKrbHtdvzDf7
+	 ubTVSo0BAVqDnx1yqqXBiBjDgUJROogHheikrJbYf+BAJpN5qWCl2sMbn1sIMnXVGMd3x
+	 TVROe2Jhzq50M3Q8m9pQhFOrceAEH6EyCC7Ukkz7A3ob55ZEKmNVOehnUItARPkgYMdl9
+	 mM+uUrSqKV2LW17W7S6IlYI/z0ozRCaDyTR19GBHHSBDBbqU9HtPu35Dqb3PGHL+FXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797459294;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Spam-Status:X-Spam-Checker-Version;
-	bh=MqgIaLaOK8sPtJ6Mr4AuTGdNq+5BkCjxg3XKLYDeW+k=;
-	b=MEfRWL0CTBucIYKZ0TCNUZAGS+PD3DwnNgYmhEvfYFzOg24cnTxRt8PZObPDMKmIRjpx
-	 LU1yeXLDc20fU4RSYJuiDJHzJekGq3UlYso23Flxo2U9OtFllllkt56PVa+laAQa67ujT
-	 FxhVFPDeOuJ5/peqHnFM1aIbyxGUmRAhjWu8X10vo+0qxIfuiRzegMKCsZ0zknO5b+UBl
-	 Be2lqY3Xsq07Cy43mRGODWe3F9oKyndDOhfVVni2xEi1vBmE///y8BQQMqSHoZabXOWkL
-	 ITwU6ZABuQM+QDQB6OwwiJgWCPKJ4wpJMvAwo5xaqmdQ/U3KS1rXxjdNIcBGc+mFhrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797459370;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Date:From:To:CC:Subject:In-Reply-To:
+	 Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=ktc8Wtfnz1Bct298IrIA/ezwjQMbXCKZGluRN45W5ho=;
+	b=BtCF/SFQ+mSKiye7vE25IZmtDVpkcC3ynLCF1lKUB/PkX65FKLNW3WNzvLNBHdrKc9VN
+	 o+Du9c5UDsZfnZjCUuSbXCERC3/hWcCpEKnB+HXfOXvzxniex8Od7e25zYgtfW2mge5+q
+	 Gc/lv9PuU4FAwXLPdaQlZERCIFJhKL3FELCxchmtt5npHJ9eNVJrWWzgGSl9tbfgXOugu
+	 g3aMqEMYKCTS1UyLI96Iwl5PWJh9mnn4wWyCVDEBixtWxgLjYNpX/etsMndAnDwUl2T+v
+	 UL/jcYt4VUMTt4QcyzaLqFD2jUvwwHgxD+mBhZUMMKnY0DnSThxqiDeMhcWZnYv9jnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.microsoft.com;
-	spf=pass smtp.mailfrom=linux.microsoft.com;
-	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=cRncItoE;
-	arc=none smtp.remote-ip=13.77.154.182
-Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
-	by smtp.subspace.kernel.org (Postfix) with ESMTP id F26C9606A322;
-	Wed, 16 Dec 2026 22:14:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F26C9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=woSH5wxq;
+	arc=none smtp.remote-ip=95.215.58.189
+Received: from mta1.migadu.com (out-189.mta1.migadu.com [95.215.58.189])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DF68606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:16:07 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DF68606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=cRncItoE
-Received: from mrdev.corp.microsoft.com (192-184-212-33.fiber.dynamic.sonic.net [192.184.212.33])
-	by linux.microsoft.com (Postfix) with ESMTPSA id A1BB820B7189;
-	Wed, 16 Dec 2026 14:14:52 -0800 (PST)
-DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com A1BB820B7189
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
-	s=default; t=1797459292;
-	bh=MqgIaLaOK8sPtJ6Mr4AuTGdNq+5BkCjxg3XKLYDeW+k=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=cRncItoEeCKz+cNxnN4EUxBSA0OtfIB7xxxFXeJ2VQfXYGs+XcH6S66HEHG91qcts
-	 KcYB/sm2T8ePtnr+1ElpcMSlZR6dbpdRa5Qox/7QFo73OctAi29Y1L6dEkA3mjMXvv
-	 wsCKwqYvuzvxBrQ2J1Fh4Rw7L2E6F6NoNJq2c5c0=
-From: Mukesh R <mrathor@linux.microsoft.com>
-To: linux-hyperv@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Cc: haiyangz@microsoft.com,
-	wei.liu@kernel.org,
-	decui@microsoft.com,
-	mhkelley58@gmail.com,
-	kameroncarr@linux.microsoft.com
-Subject: [PATCH V1 1/3] Drivers: hv: Rename HV_STATUS_TIME_OUT
-Date: Wed, 16 Dec 2026 14:14:41 -0800
-Message-ID: <20261216221443.1983133-2-mrathor@linux.microsoft.com>
-X-Mailer: git-send-email 2.51.2.vfs.0.1
-In-Reply-To: <20261216221443.1983133-1-mrathor@linux.microsoft.com>
-References: <20261216221443.1983133-1-mrathor@linux.microsoft.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=woSH5wxq
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=BQb/ftmNcm7a04Az3Z+Jgr81lwLwo1SMVLpgXKYCLCk=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797459365; v=1; x=1798064165;
+ b=woSH5wxqjoglWq71AGy8MSwOKVb+3k1ZgiOhhTDm6XdvVdikjAE1SKkxFFkXC5FN9LHeUIlu
+ a8pF9aAxJIy/mdPJrLjOk4ZhTxUdhlp62Qm3rvOE74ODFMZ9P/vMEyj1arcVJqE+AJWei13GZI1
+ 9nw1EuFx6zZYQJU6ZCi7iJbY=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 5da09c49897d44f9;
+	Wed, 16 Dec 2026 22:16:05 +0000
+X-Mizu-Trace-ID: 5da09c49897d44f9
+X-Migadu-Flow: FLOW_OUT
+Date: Wed, 16 Dec 2026 22:16:00 +0000
+From: Bradley Morgan <bradley.morgan@linux.dev>
+To: josef@bacik.io
+CC: alex@amutable.com, audit@vger.kernel.org, eparis@redhat.com,
+ linux-kernel@vger.kernel.org, paul@paul-moore.com
+Subject: Re: [PATCH] audit: translate the ids in IPC_SET_PERM records
+In-Reply-To: <20261215-b4-audit-ipc-set-v1-1-c52abc595e3f@bacik.io>
+Message-ID: <4C5A2597-30AD-46A0-8B58-3109D30E9394@linux.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -64,58 +63,75 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain;
+ charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-Rename HV_STATUS_TIME_OUT to HV_STATUS_TIMEOUT to match the hypervisor
-public header files. There is really no reason for it to be different.
+On 16 December 2026 20:17:16 GMT, Josef Bacik <josef@bacik.io> wrote:
+>The ids in audit records are those of the initial user namespace.  But
+>IPC_SET_PERM has the new owner of an IPC object just as the task passed it
+>to msgctl(), semctl() or shmctl().  If the task is in a user namespace,
+>that's the wrong user.  For example, it logs ouid=5 if the owner is 100005
+>on the host.
+>
+>Translate these ids like the others.  An id that isn't mapped is logged as
+>4294967295 now, but then the call fails anyway.
+>
+>Fixes: 1efdb69b0bb4 ("userns: Convert ipc to use kuid and kgid where appropriate")
 
-Signed-off-by: Mukesh R <mrathor@linux.microsoft.com>
-Reviewed-by: Michael Kelley <mhklinux@outlook.com>
----
- arch/x86/hyperv/ivm.c       | 2 +-
- drivers/hv/hv_common.c      | 2 +-
- include/hyperv/hvgdk_mini.h | 2 +-
- 3 files changed, 3 insertions(+), 3 deletions(-)
+please read sashiko
 
-diff --git a/arch/x86/hyperv/ivm.c b/arch/x86/hyperv/ivm.c
-index 2ce4dfe53472..87857b2b2fdb 100644
---- a/arch/x86/hyperv/ivm.c
-+++ b/arch/x86/hyperv/ivm.c
-@@ -365,7 +365,7 @@ int hv_snp_boot_ap(u32 apic_id, unsigned long start_ip, unsigned int cpu)
- 	do {
- 		ret = hv_do_hypercall(HVCALL_START_VP,
- 				      start_vp_input, NULL);
--	} while (hv_result(ret) == HV_STATUS_TIME_OUT && retry--);
-+	} while (hv_result(ret) == HV_STATUS_TIMEOUT && retry--);
- 
- 	local_irq_restore(flags);
- 
-diff --git a/drivers/hv/hv_common.c b/drivers/hv/hv_common.c
-index 80981bd948cb..0e7332f4191c 100644
---- a/drivers/hv/hv_common.c
-+++ b/drivers/hv/hv_common.c
-@@ -839,7 +839,7 @@ static const struct hv_status_info hv_status_infos[] = {
- 	_STATUS_INFO(HV_STATUS_INVALID_REGISTER_VALUE,		-EINVAL),
- 	_STATUS_INFO(HV_STATUS_DEVICE_ALREADY_IN_DOMAIN,	-EEXIST),
- 	_STATUS_INFO(HV_STATUS_OPERATION_FAILED,		-EIO),
--	_STATUS_INFO(HV_STATUS_TIME_OUT,			-EIO),
-+	_STATUS_INFO(HV_STATUS_TIMEOUT,				-EIO),
- 	_STATUS_INFO(HV_STATUS_CALL_PENDING,			-EIO),
- 	_STATUS_INFO(HV_STATUS_VTL_ALREADY_ENABLED,		-EIO),
- #undef _STATUS_INFO
-diff --git a/include/hyperv/hvgdk_mini.h b/include/hyperv/hvgdk_mini.h
-index 9d982accf05d..c7ab9e50ef6b 100644
---- a/include/hyperv/hvgdk_mini.h
-+++ b/include/hyperv/hvgdk_mini.h
-@@ -41,7 +41,7 @@ struct hv_u128 {
- #define HV_STATUS_OPERATION_FAILED			0x71
- #define HV_STATUS_INSUFFICIENT_ROOT_MEMORY		0x73
- #define HV_STATUS_INSUFFICIENT_CONTIGUOUS_MEMORY	0x75
--#define HV_STATUS_TIME_OUT				0x78
-+#define HV_STATUS_TIMEOUT				0x78
- #define HV_STATUS_CALL_PENDING				0x79
- #define HV_STATUS_INSUFFICIENT_CONTIGUOUS_ROOT_MEMORY	0x83
- #define HV_STATUS_VTL_ALREADY_ENABLED			0x86
--- 
-2.51.2.vfs.0.1
+>Signed-off-by: Josef Bacik <josef@bacik.io>
+>---
+> kernel/audit.h   | 4 ++--
+> kernel/auditsc.c | 8 ++++----
+> 2 files changed, 6 insertions(+), 6 deletions(-)
+>
+>diff --git a/kernel/audit.h b/kernel/audit.h
+>index 7640d2c0fba45..01a41e0c35903 100644
+>--- a/kernel/audit.h
+>+++ b/kernel/audit.h
+>@@ -171,8 +171,8 @@ struct audit_context {
+> 			umode_t			mode;
+> 			struct lsm_prop		oprop;
+> 			int			has_perm;
+>-			uid_t			perm_uid;
+>-			gid_t			perm_gid;
+>+			kuid_t			perm_uid;
+>+			kgid_t			perm_gid;
+> 			umode_t			perm_mode;
+> 			unsigned long		qbytes;
+> 		} ipc;
+>diff --git a/kernel/auditsc.c b/kernel/auditsc.c
+>index 552ba9f4fb0a5..ceb886742fbd6 100644
+>--- a/kernel/auditsc.c
+>+++ b/kernel/auditsc.c
+>@@ -1398,8 +1398,8 @@ static void show_special(struct audit_context *context, int *call_panic)
+> 			audit_log_format(ab,
+> 				"qbytes=%lx ouid=%u ogid=%u mode=%#ho",
+> 				context->ipc.qbytes,
+>-				context->ipc.perm_uid,
+>-				context->ipc.perm_gid,
+>+				from_kuid(&init_user_ns, context->ipc.perm_uid),
+>+				from_kgid(&init_user_ns, context->ipc.perm_gid),
+> 				context->ipc.perm_mode);
+> 		}
+> 		break;
+>@@ -2592,8 +2592,8 @@ void __audit_ipc_set_perm(unsigned long qbytes, uid_t uid, gid_t gid, umode_t mo
+> 	struct audit_context *context = audit_context();
+> 
+> 	context->ipc.qbytes = qbytes;
+>-	context->ipc.perm_uid = uid;
+>-	context->ipc.perm_gid = gid;
+>+	context->ipc.perm_uid = make_kuid(current_user_ns(), uid);
+>+	context->ipc.perm_gid = make_kgid(current_user_ns(), gid);
+> 	context->ipc.perm_mode = mode;
+> 	context->ipc.has_perm = 1;
+> }
+>---
+>base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+>change-id: 20261215-b4-audit-ipc-set-7bbeedd84748
+>
+>
 
+--- Thanks!
