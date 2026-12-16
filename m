@@ -1,116 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.153
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437138;
-	b=VWTPm7cd9sDyIEXX7XSBC/q3qWeMLTq5gauGvOGxxDxPs9S/cENyQeF4T+pnc+dEG6Ml
-	 QBr4TNAQMxYkX1zvp1G7xtZB+PEA6LZgx2Ly7oca064rkkfzyd/40glBPq/w1XEmEQFHd
-	 96vz4oImgJthPcB0F+A6cVi2O8/xxQrGxppaPmnRjvrhXAXYUveHCdNsUTTk4HK2Ndbas
-	 ykuCHelrEcnqih5LkUI6gmqHDu9HMMBG5jm4bciMXU+fnS5+I287oWKhV8LFhGECZxOXh
-	 fBh46FAR30ibf+fF3SjoebK323+DwX/YbcFc2Hw6ZUewxcRNRi8SQUj5d7MTyRdea+g==
+	t=1797437145;
+	b=Noo5VSX+YvmNDmX6YxtElXRFAgQIo7Y+52ORLTLOnevbbh/fpIbbYcx7bP/sDp0OUVrP
+	 fksrYONpCS8QXdoLbuNh1Bzqy99YsDHhCywqwDUUi0fVy4s9mEBE0Sw02U2f9iE7gfl3W
+	 5TAH+YME/vvB6IcIzqUc61B9W1pslcSVxSArmMEfn4DQeoOuRb5oxaqxVvM1HN9srr6sU
+	 3s7X+OmpPrfEdQjnw2FiuOiMLRPQVR/abcXcNL9BDxVYpAhepefelqtjHh64L+db75aVE
+	 OSwgqO/bp05j0kUPQPgEgptUEtfwhZYz46aJpkHD/vd0nyvt3I6bfqSoVtfn9LF7+UA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437138;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
-	 X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=QYwCW+mmQux0PKOxoa12Nlt9eRl3sFfznkpBRoqd2Dw=;
-	b=z8LFPnbzfTFJqRwZPTddBUhnvEwNTqO+HscqkA2zGQOxjQrI5qgUWUn4M0Gjh/KQmo8L
-	 72kfdgCZE2heUtNeWccqsukdjXSn3AtNlfK81aQZ8Jkm+kWVOeOmw/2+PBksZWxBIvH68
-	 dpKUXfTt0zzdPjIXxaFXsAIAmpusAyCarqEjzEoVdeYyE8ClzPz0EjT3oZg7LAIpfMfJw
-	 IiJtUFNbFgRiKrh+d2nUBQ6o3A1NbJUNg1+rYiV+AruYo7FrDZTxyUTqxqn29/jdm/gYX
-	 tvF4jSGQP1Np/GpleFDOTjmydMBa7veHk2sqFwbYWvhQYXVnD5hVrRNIssLiREzXqjA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437145;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=l56tmyaP3SEmj+jKaut1LLu51pJntkLMGu9i3/cTLUw=;
+	b=YfrTyrC9l2Z/IxwhXR68txiGwv/AMcj0r/Poh35vAAsyP6O2ly4eLSmhc2j30y7H34By
+	 uJJXuttLp/FRaOTksRxd9Zo7v/dvlmKHN12YhgCTpH97VXl7rIIZEkbo4uydbpfn3yIfI
+	 wckuw3J4gDQEn4BFUIgP1Vcs016irKkfmyT7mTmCwyNBrSn40CJksOje0XNU5+wIetVxh
+	 eKCk5+0OeQOs/OS9yiAalThvjnud1UZcirqeyK+jvIyoE1e8OMD4Il4t+MuxKmQW3DQbU
+	 076mQI+4fBZ5SmGDuVOb47rxo2ZDZ3FhfA7Tme8LVIb8YqhucQGbcF57OJ+4Qgif3Yg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=st0ckSNQ;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0yfxkXUl;
-	arc=none smtp.remote-ip=202.12.124.153
-Received: from fhigh-b2-smtp.messagingengine.com (fhigh-b2-smtp.messagingengine.com [202.12.124.153])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0pbhTuMK;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AE18C606A321
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:05:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AE18C606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC44B606A68F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:05:44 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC44B606A68F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=st0ckSNQ;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=0yfxkXUl
-Received: from phl-compute-06.internal (phl-compute-06.internal [10.202.2.46])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id 0ECCB7A0163
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:05:37 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-06.internal (MEProxy); Wed, 16 Dec 2026 11:05:37 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797437135;
-	 x=1797523535; bh=QYwCW+mmQux0PKOxoa12Nlt9eRl3sFfznkpBRoqd2Dw=; b=
-	st0ckSNQE8CMUFBKDLtoAL9cQwU3McOi9wrEJ4eaY5O4f9iwBNsJ+xI9Uf9Cu2dX
-	n+c4NBlEKe1UTmlGXeBPOu0WwFmL0kqMSUtJKJDmJjgCDKsAoBw1h+Zgel13DfB6
-	wF09S3LO3xkY338aEedUjYsofzbJ02xIP0BGwP2ecesU/z5P/cwZxpkjKGP3jgJ2
-	bkes7vs/OIgLmqZb2evcuY/Nurl+3Yj+nBvOUpehMSTrlTSuydsI5aEhuJr20M13
-	GWLdL8uZA0OdWWkjSu1bKgCGU1J6jdE54jM3ZF1QyCpNq6zo0ae8z2rAtKJkl2c5
-	ezdM9qIufevmvY6+jeEpQg==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797437135; x=
-	1797523535; bh=QYwCW+mmQux0PKOxoa12Nlt9eRl3sFfznkpBRoqd2Dw=; b=0
-	yfxkXUlw5EbrC9AST5qDkPv+k+pfy0aYe0hxfPOOQHRlWc/nexQ/2BvgPBC8zN9m
-	ApvjtMZdMY7/alkH6CIbi2FBfYlLkbG+UhiQjaSMpz95gAvc2Oyw57MQ2B5qv8h9
-	3vD7IjMkp+++9y8Lvu2UTV9b5eV9/Du7TbjJPCc65lS1edMu/kiXSgQjI/iy9w16
-	1EhtXyaJihA4iS3NigfWXOHVuNIWKz3FHA5nNTPuJGYc+grWnd4GWgCRd8RPAFjB
-	8w21fsMdAlHYCNbOn+z8lTE4pRx1zlo/j0tA4eIlvV7tTTp9mdn7svLHpafi7+vP
-	5PR3qKQHC79IpyCARzerg==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797437135; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmRAcmFnbmF0ZWNoLnNlPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:j0qPX5F02waTOAXgMFUT1eq4EGU+NR1QZ7lClrrhGbQK/Ao
-	qPCnFpyaamLlSVXCKi3ZQz8TgCJIBREltAZS6bS9KcHVlvAFjaNFBoPuSMPduCOr
-	YVjMFWnZYsdi4WpeViA87uOPQQVmfxcX1gbp0YIqiXIcGyn0sNVUjEgM8gCjQ/jE
-	9JwcIQIyMI7dIS7nYi50x+iPizgbNv6JqmQP74XllAvRN67llOZUQ8an1N/FYi/u
-	oO3dr80GB/kQdxUH2GbRZJI6Fa3eEZ5ur1XW5iAUwnB5lJFI/ceAu1YNZYemtKOb
-	OfnrQT8MSIH2+iUOJGQmgaA/jcwcrCVUPCEcYvQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:7v20y+83vo3BCXbVe6rAVQyqxZYQQfmGzVnBW09oQ4s=:kdWGAoHTvNvw8alWMtfMXdk+Qzj9oYh6HqCEPFqWuwo=;
-X-ME-Sender: <xms:z7Yia1uvNbsyEydk1UXTcPsuQg4ZRQdNHvcE6Mi8gPZBtghcEGLGrQ>
-    <xme:z7Yia63rK8SV3HzJ2Ow-NyK-8kvt9pToSx0MnxpReeKyPqSKmN8vtk2toI3nkribi
-    Wv2uPBQl8vlfurR_6PkOJIteNcU20UdmJP1lsXuFtf71gOGzyum73A>
-X-ME-Received: <xmr:z7Yia9NXqIhl7DPV9UWlsJjBsu6mhsXv70MlW0L7VgMrF0C10QkbKnJQw30pOwhswwkcVWpRV1XTeJh0LpAwOxL-24uur3I>
-X-ME-Proxy-Cause: dmFkZTEa2AjA5A46m54Nk7k7lerhYe8IAekwkRhDW7KEqXuVX7/qSVBieWJKqV40U0CaWo
-    ZPGU1sdndmhClKbat2kTgqLqvXkWTuPam5YO5Bxncg8pVD+Ifh9SAkJfpOOpaQg9MZ0TtL
-    /qiPGR0j8QunY8HDe9aZfZfzerikiCVzXvUVs0JOiLURcvDj1b6c6tG0Olzx/3L5Z1j5YT
-    vGXQThGUinsav9LGhASP9iAOx0MEe1qsNz5XZ4H/MnVnYT4TT6SqQty3UY2o2M0TuHTZVL
-    5JfWy/0v4EDXVgyPSnF5HPbozAvUcrfyv/lWUjD+zeXxIz8Dv1eU7BPXGnBZOMzFXIRXVZ
-    t9KED+dhBgDAyQ1tPluI/i1qm4Ng9D/EOMiuEJf6i2n5R26XjfH05kyYcFLqpxhmn2vGIY
-    73QwHYMi71xKwbVLE6QfJueFa0VwTUdKS1DZKuxeGVM3QorudPDZjb1STE//HAV54FvgUZ
-    Y5boQtzjFkkpr4dLWghNJwt178tm1XG4ybUMMAQO/1ZgrjXoGgzsODIYRBasOU3kyT7Fmh
-    6KpGVOA1bm1EwEyUfGqtoRHcKF1kFAHO0unHWFsNtrLLOcLJRvO8yu5FuaGOQoIKQ/f4/H
-    Fb712rRtAf6iZ6raXgwkNt9B13CFmGrg4tF2pTiabdHcMasHEK43Wlkr/Kig
-X-ME-Proxy: <xmx:z7Yia6ULTuafDFfcE4xg-G_OTRM0pp91rqGXYlOVS3XvYUPP68sErA>
-    <xmx:z7YiaybTk6yaIH2KXyKcjFC_eA7Vkpi8t-KssZ0EVBpwWvhBC75yrA>
-    <xmx:z7Yia00vFAEy3bKqDn2hsseM49UQ8P_VspX88N_OBZt0AdR2HfjlmA>
-    <xmx:z7Yia-BWPo0mECS_-YS1V3C7eVGFGDyfxs3peAXyBvH3yqbKXhAtag>
-    <xmx:z7YiaxrOWmKx_cqfJfG-4w9TC2cJNUl2YmvOB-9Uarxq-GiidCrhXdHb>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 11:05:34 -0500 (EST)
-From: =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
-Date: Wed, 16 Dec 2026 17:04:55 +0100
-Subject: [PATCH v3 2/4] media: rcar-isp: ispcore: Update image data flush
- settings
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=0pbhTuMK
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b9515fb1b8so455285a91.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:05:44 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797437144; x=1798041944; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=l56tmyaP3SEmj+jKaut1LLu51pJntkLMGu9i3/cTLUw=;
+        b=0pbhTuMKmasKL2Pm+rO9Zd6BRXBQYFn5yRubn+De+GQYpIOuJ07N1sxpQPpm0kBe7s
+         DM3bT93pQcQsJaz0Bw99KjKOERnq1aJLXyMA7/exnZnHN0CV/3cF4A+sLHCBKZ7Ijyk/
+         66rE8VN1TIReYzNC+bWy+toEZMsQ0xiDz5tl70uI/qMWmk7It/eJd5gFs/XiIU8gIycF
+         ARHkjMyyuMo50d4wMdkTlRZyBat2IJ8a3q4xkx++DZoqf8ey6nk6y928baQYEap8R/S5
+         Cbj40YU+8UA3SVmx2/gYPN7uGpgGBWAblsonYoVH56aHG+lUPC+tf9L54XTKc63afEGy
+         MQpw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797437144; x=1798041944;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=l56tmyaP3SEmj+jKaut1LLu51pJntkLMGu9i3/cTLUw=;
+        b=RG8Hu2PeCUzIoFiJoYYfY3whZq2WS7nT+u4UHcibGsaDoHWiwsbeMxXb2t05plHZQG
+         3DgVr4dffDvWSL+FxHAM368N3Ka6EYxCD3ZJlB4ddbcM+b7Evoi7ZuX+vty3lMStrb09
+         uSRe1yZ52KLbOSZAHtOv/QMYPwQDLXHT2O6RxF2pgvz5NYiR9nwzPyOgcQnztWvMiYz0
+         iHlALOkhCVkr86J88b/GDEaHitzOn/Rqly0diVmSzW01SVLvDRFtg9ZHmRxqUNr9DiJ8
+         BS+nVNvL4mDv08VJR9XWNBDYCKnXU/b3ZKlwb+X7vJb4KIOhQV/jTAFT9iRov7DUg+SS
+         hizQ==
+X-Forwarded-Encrypted: i=1; AL+hErHi0QmarE/lYFlYZt0830kWHfdxXpEU4sBmfrrX42ejiFTShHHrV7X3TX9NLUYDivLZoyopY3uKzAfTD3Q=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGVF0oSsp9YvYDUZv2v+LwtWtWG+8Keq9WoBzXgC4wMyHKQznC1
+	aeknVIGW0hwaRLlZOcYOHEqliOnu5orSKGn3rwpOxPG4JFX8XAKkv2zl
+X-Gm-Gg: AZFdTZdpAgt8G6Qmo2Gssx4h/0H5/zCMCLEYbi5OoyaAUZoqYr2KzBRkJJ47FYYl4tK
+	X6rN6bWdfqQfiBuCtTeY+iuUKrA6eYa0npKxCLf/rwYzcpb5dLpYGd5rghtLDyV8BhPrNK71faO
+	PvEylvXNy5zRPIIIw9x77NRIxEoz5wiIAbp37zfLeSTJbfv6xmGuUGHWCn392LxCS69KdsYlv88
+	41eGtBIh4g9xaR39zXin6B3YGtuW8j6O5tNaW4rH87sJOd1tmvvrOlCNLeU8QeUO1dOz7mFFVeO
+	MYpO2PrnqgrvMIJLck36+zNvYvwJjeg2tNfR5K/gYlVPAZpC3ArQC38oJiGSEFsE94l+NjjIK/Q
+	3w72hmkZ+7rCY+aUeV7I24GK8gt7mYEXHv1mTbHaqLwWaVAkWpL1aXwMiC9YF+JEJuTAHRcuMJN
+	rq1LIEkMw5hOuLxmIviCr137jr4rRoUb0Q3AQSp4oKw9Tz9u5ywTnuekV+un8/u9EhgFiz9fIZI
+	OmACV2zYbwqc9GgDAlDe1NPDTbmXhJUBlYxJOkY8j4gGeGM3lVHfbOIlanMbYbKsU7/gmSHYeOR
+	ARX0YQdlPgqvhKvb4cx+bCuYCk/Mj39kjcVOw5Svi7p0rjGjdz3qT5pIdinv0z+QMK5ToXQg
+X-Received: by 2002:a17:90b:4d0d:b0:3ac:9e76:aa97 with SMTP id 98e67ed59e1d1-3b94c773098mr2431581a91.6.1797437144134;
+        Wed, 16 Dec 2026 08:05:44 -0800 (PST)
+Received: from aayush-windows.localdomain ([182.77.78.23])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934dbba1asm11167074a91.15.2026.12.16.08.05.40
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 08:05:43 -0800 (PST)
+From: Aayush Khanna <ayush25khanna@gmail.com>
+To: =?UTF-8?q?Uwe=20Kleine-K=C3=B6nig?= <ukleinek@kernel.org>,
+	linux-pwm@vger.kernel.org
+Cc: Aayush Khanna <ayush25khanna@gmail.com>,
+	Michal Wilczynski <m.wilczynski@samsung.com>,
+	Miguel Ojeda <ojeda@kernel.org>,
+	Drew Fustini <fustini@kernel.org>,
+	Guo Ren <guoren@kernel.org>,
+	Fu Wei <wefu@redhat.com>,
+	linux-riscv@lists.infradead.org,
+	rust-for-linux@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] pwm: th1520: Add missing newlines to waveform debug messages
+Date: Wed, 16 Dec 2026 16:05:37 +0000
+Message-ID: <20261216160537.12916-1-ayush25khanna@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -120,124 +102,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-v4l2-add-nv12-v3-2-cd8f71d9a192@ragnatech.se>
-References: <20261216-v4l2-add-nv12-v3-0-cd8f71d9a192@ragnatech.se>
-In-Reply-To: <20261216-v4l2-add-nv12-v3-0-cd8f71d9a192@ragnatech.se>
-To: Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>, 
- Jai Luthra <jai.luthra+renesas@ideasonboard.com>, 
- =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, 
- Mauro Carvalho Chehab <mchehab@kernel.org>, 
- Geert Uytterhoeven <geert+renesas@glider.be>, 
- Magnus Damm <magnus.damm@gmail.com>, 
- =?utf-8?q?Barnab=C3=A1s_P=C5=91cze?= <barnabas.pocze+renesas@ideasonboard.com>, 
- Yusuke Goda <yusuke.goda.sx@renesas.com>, 
- Yuya Hamamachi <yuya.hamamachi.sx@renesas.com>, 
- Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-renesas-soc@vger.kernel.org, 
- =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3501;
- i=niklas.soderlund+renesas@ragnatech.se; h=from:subject:message-id;
- bh=kdWGAoHTvNvw8alWMtfMXdk+Qzj9oYh6HqCEPFqWuwo=;
- b=owEBbQKS/ZANAwAKAQm0/3kE+U0kAcsmYgBrIrbCif5/WkgCOseHiJFN/4U/4Uqck2cXsU4jn
- 8L+r0en51OJAjMEAAEKAB0WIQRwy9J0OLNPX3a0+3gJtP95BPlNJAUCayK2wgAKCRAJtP95BPlN
- JCydD/0ZmDD39xr8x7aeLpIwAf8IRTL1QU74I5AwRcVtxOdNBzIrB0grd9tJtW5MQcff84THNNY
- K0sxkiDs1lJ6pkGpKo3nZqTzrp1rkqG+11PWtdScFRaOerMl/85Ff17pCU9vtyaODh1+/05hi8K
- ZPSM7Mc+rCC8GrPwnS75z4QYJa08MwhVcasDyZbmj3lDi2du8WGHJ5lby8RTu8H0lsLU9zI3l1n
- TokyPsN4FVRByz2r/7sF2UKAyVQNeUfpKYasK+FtRVUF+dFkZBsbcWaarITOsL7bo57Sz8VuIdQ
- VIEAIuokC+ayJv0X0UVrWFPMTUpkOGbBLEBysobi7q3547tXe12y74dJ3392lR2ZTHUhSJoECIw
- DwAUxDS6pXQIPd9uDh+LEEQEMjFpLFjO7+d4iSVQergUGjpIdRrnUfOJ8DaD9N0cvh8YFwWzB3l
- TFM2CPNT9UUD2ZK0gfEPVTa06+hNwYovB2BhHX1U1+sXoXhyUIbY/MJjZxuNJMv9MdINmRwmGqV
- 3nqo5s+vjjdSUV8nF8LeqE/wKPwIRJSiArdUTRQL+j/RQUXdqpNwXBKlAUpPkpWwncgP2lI7tXX
- MbKp/bGp0r4Sec9cLvYkmg7r2J5aD85DOW/pCpO5wNQIbvoTLggZPvfCzYYWVTrifAjZoVa3qnd
- ecy2a8DQrTMugYg==
-X-Developer-Key: i=niklas.soderlund+renesas@ragnatech.se; a=openpgp;
- fpr=9976695FE98693307BF360A2F1591ABD9588DA5F
 
-Later versions of the datasheet have an updated chapter on how the image
-out flush settings works. The unit is in pixels, not bytes as fist
-understood. And there must be space in the output buffer to write the
-flush bytes too.
+End the read_waveform() and write_waveform() debug messages with a
+newline, as the driver already does for its channel-disable message.
+Each call logs a complete message on its own.
 
-Extend each plane with two extra lines to make room for the flush out
-write and use the correct unit (pixels) for the flush out setting.
-
-The exact flush out padding is not exactly two lines but defined as,
-
-  FLUSH[pixels] = ALIGN(WIDTH[pixels], 256)
-
-  PADDING[bytes] = ALIGN(BPP[bytes] * WIDTH[pixels], 256) - BPP[bytes] * WIDTH[pixels] + BPP[bytes] * FLUSH[pixels]
-
-To keep it simple add two lines.
-
-Signed-off-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
+Fixes: e03724aac758 ("pwm: Add Rust driver for T-HEAD TH1520 SoC")
+Suggested-by: Miguel Ojeda <ojeda@kernel.org>
+Link: https://github.com/Rust-for-Linux/linux/issues/1139
+Signed-off-by: Aayush Khanna <ayush25khanna@gmail.com>
 ---
-* Changes since v2
-- Extend only sizeimage instead of bytesperline to not waste space by
-  extrema padding, which is only really needed on the last line of each
-  plane,
+Hi, this is my first kernel patch. I'd appreciate any feedback.
 
-* Changes since v1
-- Fix spelling of capture.
----
- drivers/media/platform/renesas/rcar-isp/core-io.c | 12 ++++++++----
- drivers/media/platform/renesas/rcar-isp/core.c    |  2 +-
- 2 files changed, 9 insertions(+), 5 deletions(-)
+Checks: checkpatch.pl and rustfmt passed. A standalone Rust check
+confirmed that the two format strings add exactly one trailing newline
+without changing the rest of the message. No kernel build or hardware
+run.
 
-diff --git a/drivers/media/platform/renesas/rcar-isp/core-io.c b/drivers/media/platform/renesas/rcar-isp/core-io.c
-index cc538e984aa1..b476968c873f 100644
---- a/drivers/media/platform/renesas/rcar-isp/core-io.c
-+++ b/drivers/media/platform/renesas/rcar-isp/core-io.c
-@@ -728,7 +728,8 @@ static const struct v4l2_pix_format_mplane risp_io_capture_default_format = {
- 	.plane_fmt = {
- 		[0] = {
- 			.bytesperline = ALIGN(1920 * 4, 256),
--			.sizeimage = ALIGN(1920 * 4, 256) * 1080,
-+			/* Add two lines for flush out */
-+			.sizeimage = ALIGN(1920 * 4, 256) * 1082,
- 		},
- 	},
- };
-@@ -750,16 +751,19 @@ static void risp_io_capture_try_format(struct rcar_isp_core_io *io,
- 		pix->quantization = V4L2_QUANTIZATION_LIM_RANGE;
- 		pix->num_planes = 2;
- 		pix->plane_fmt[0].bytesperline = ALIGN(pix->width, 256);
--		pix->plane_fmt[0].sizeimage = pix->plane_fmt[0].bytesperline * pix->height;
-+		/* Add two lines for flush out */
-+		pix->plane_fmt[0].sizeimage = pix->plane_fmt[0].bytesperline * (pix->height + 2);
- 		pix->plane_fmt[1].bytesperline = ALIGN(pix->width, 256);
--		pix->plane_fmt[1].sizeimage = pix->plane_fmt[1].bytesperline * pix->height;
-+		/* Add two lines for flush out */
-+		pix->plane_fmt[1].sizeimage = pix->plane_fmt[1].bytesperline * (pix->height + 2);
- 		break;
- 	default:
- 		pix->pixelformat = V4L2_PIX_FMT_XBGR32;
- 		pix->quantization = V4L2_QUANTIZATION_FULL_RANGE;
- 		pix->num_planes = 1;
- 		pix->plane_fmt[0].bytesperline = ALIGN(pix->width * 4, 256);
--		pix->plane_fmt[0].sizeimage = pix->plane_fmt[0].bytesperline * pix->height;
-+		/* Add two lines for flush out */
-+		pix->plane_fmt[0].sizeimage = pix->plane_fmt[0].bytesperline * (pix->height + 2);
- 		break;
- 	}
- }
-diff --git a/drivers/media/platform/renesas/rcar-isp/core.c b/drivers/media/platform/renesas/rcar-isp/core.c
-index 586a5adbedfa..8908496c734e 100644
---- a/drivers/media/platform/renesas/rcar-isp/core.c
-+++ b/drivers/media/platform/renesas/rcar-isp/core.c
-@@ -398,7 +398,7 @@ static int risp_core_config_output(struct rcar_isp_core *core,
+ drivers/pwm/pwm_th1520.rs | 4 ++--
+ 1 file changed, 2 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/pwm/pwm_th1520.rs b/drivers/pwm/pwm_th1520.rs
+index bd05fe4..cc5d4d7 100644
+--- a/drivers/pwm/pwm_th1520.rs
++++ b/drivers/pwm/pwm_th1520.rs
+@@ -236,7 +236,7 @@ fn read_waveform(
  
- 	/* Set image out flush EOF. */
- 	risp_core_write(core, ISPCORE_DMA_IMAGE_FLUSH_OUT_REG(index),
--			pix->plane_fmt[0].bytesperline <<
-+			ALIGN(pix->width, 256) <<
- 			ISPCORE_DMA_IMAGE_FLUSH_OUT_PADDING_PIXEL_EOF_SHIFT);
+         dev_dbg!(
+             chip.device(),
+-            "PWM-{}: read_waveform: Read hw state - period: {}, duty: {}, ctrl: 0x{:x}, enabled: {}",
++            "PWM-{}: read_waveform: Read hw state - period: {}, duty: {}, ctrl: 0x{:x}, enabled: {}\n",
+             hwpwm,
+             wfhw.period_cycles,
+             wfhw.duty_cycles,
+@@ -288,7 +288,7 @@ fn write_waveform(
  
- 	/* Enable DMA and set burst length. */
+         dev_dbg!(
+             chip.device(),
+-            "PWM-{}: Wrote {}/{} cycles",
++            "PWM-{}: Wrote {}/{} cycles\n",
+             hwpwm,
+             wfhw.duty_cycles,
+             wfhw.period_cycles,
 
+base-commit: 2938a4ce7d8908f00be484056e9783614de26fc1
 -- 
-2.56.1
+2.53.0
 
