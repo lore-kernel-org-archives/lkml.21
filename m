@@ -1,130 +1,99 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.205.221.221
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797408264;
-	b=X9/ww2uJK93Xzg4mWJDGubgfxeupm/rYHfQApxdGYdbRqn18hr+T1Fvp7ThlR600haOz
-	 B4sgcmr/MWpN5WHacq8XI3bOIpkl9vkzaZEGA1atNtzsfcI3TFG5yh9Qyjt8EB69vCU2o
-	 smaG7H43ZhgxhEfvonFneMPrKzZq3mxDYi8qV91E/Zw0dxhZj5/JL+zM0pW5KG23lQCB3
-	 iGqAYKbSVvyBRnF2a7pRElNdinoYdiGMPQnpfw79pqH4ONqgboMCfeXfuCb7I5sdDADt4
-	 vkkND5Ap3NfmcMrSzakb7econoklYEkJBtVnxFVKCjchTd1V4JNVeBooW0QHEGPNbOg==
+	t=1797408374;
+	b=sNzseqkekD0xIJiOVjqz8U8o8jEN935ebNMYLFLfWzwWq+3NFoERwn2OCV8iPHOQ20fI
+	 KJc+7zqOev3YLUCfijmXEY4Mto3RjRZvPxQCCtmOh3iAMnTXkwMSmN43YojgVN9cE+/ej
+	 AyAXqUZVqjVnKLIgdLal4+fp/KoQSf2xRK5acXljQgRDee9e506Pz0eIC6zYETRLHx4j/
+	 XI4eB0WlSBsHjV1wnrBVVQVT7y9cMkh5IfB3NEs250VCiJ1uYGRnupE806CYI40zKv3BX
+	 MgNO8aImCWpdv/ufRsvdxBEHxV1OUP97ouxeaz6CtRc3IseprQmhmGoY3i9H9x87KUw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408264;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Proofpoint-Spam-Info:X-Authority-Analysis:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=JuorYAq5Cooe7BrDzYyJrmC2EQRE+HnNeQ2wsjZf3UM=;
-	b=RG8jDFu+TC1EAr+atmTuDo5EMuo8xvRT+n5DPcIsvCrJ1ZzsjaGmAkI6RJc92Algcba/
-	 XhOBzHrdWaDgIa7XFsL3X5CwtdzCnJpQrBbcgRcF4teJ0PGOrB9zzw+TP9NhvfWfK0JHx
-	 QE7nJZ+Sn/VaSm9HmPKKgRm0pvQuMqEQNgHTdo1Vcea7i8QSAaPZblu53KfAnmVXZGzpy
-	 NGoQJaqItHj2dmxy7JbrbxHos8ARQMh31BGa27v9tadyutarEOC7jgRmjyGxuwjgHNRms
-	 L8oM0LDqUVyhFBGrejSTttATE4TLEH25C+M8hJCUvCIcD+TW0AmuDEfLKnINWxYJP9Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408374;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:Date:X-OQ-MSGID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=y8JloMvtgXNuV9B6imET/uoggO2BCGwNa2NjgrbGnBo=;
+	b=ldv+DyxTJcCaTQTYLp3uu82CvFMEemkzqJgqonLcJryFBz1ntwNzeaWWWnkp0BtvMIxx
+	 whsS5adhREtCHx/I3ondpyhL+hrYdwQuB9fkxRKaF92/bN3Kly4h2v5AHScouej1b9Wx3
+	 810JD89asn10Bqs2Wur0MPWqc/VnfoVEnzn6Dz9Y4eio6SOQERPYkv5HhcJZUBFwVwCv7
+	 1RZyD7Q0r4Tcc+J4h77Bjb2zfQQP/EdKA8RxpEou1qJEg8eBXA/eu34MVf3idR2wJv56e
+	 P/rZmXifPm+LgagcqCwz/0DLuGUIbtD+fwKhnoBT1SSYsW01CszdimHkVTskH9aw1QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=j2xaxioi;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PkbtuPBe;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Ys6VhVp4;
+	arc=none smtp.remote-ip=203.205.221.221
+Received: from out203-205-221-221.mail.qq.com (out203-205-221-221.mail.qq.com [203.205.221.221])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D5601606C06D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:04:23 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D5601606C06D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E6A27606A31D;
+	Wed, 16 Dec 2026 08:06:11 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E6A27606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=j2xaxioi;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PkbtuPBe
-Received: from pps.filterd (m0279873.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG7cc4w088294
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:04:23 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=JuorYAq5Coo
-	e7BrDzYyJrmC2EQRE+HnNeQ2wsjZf3UM=; b=j2xaxioiWjMWmGEekMMEPmBNOyy
-	ifWGNjUTX4JP3uS1PXshp2mDcYlq2Q665weYy8sGOplz4mSCPVdPp1h92vi0/vVD
-	uTvn0XuGx1kr5UQrn5f/YcOYdX2FLliWjuFLBDUWQQ9paaKVKPQTM/wS4Zb73fgI
-	4D3kcanD1dlCWJe4085tk9BWNmFy1/UY0sl/zG7IGerYMSC2Fba6tLB2tZTDzoSw
-	qQXQGawXTsgFCnsIPH8tqifEpV07kmZ2svFjUujyUCkADgltaStBftGcgJdpGxzT
-	12Bv5oMfJP+gPz/Ybv4JtO50dtQZvnnKXMldBPyTHeOCWKSMwSRnsJVKqmA==
-Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbqvjjjs-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:04:22 +0000 (GMT)
-Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5f17d4b7486so539713e0c.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:04:22 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797408262; x=1798013062; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JuorYAq5Cooe7BrDzYyJrmC2EQRE+HnNeQ2wsjZf3UM=;
-        b=PkbtuPBerCPbLd0Vz5qco+8gUA65gWS26myQTbv+hutcTc/XanNagv0ND5Wc/ugESE
-         nb+74Zkb+Jb/W+1cGt30aYvGN7CA4zWfI2kORkc6U6nsaeO9cmR6dpeKQ9Hdxfi25Fwz
-         FJHU8E48yYcwaGtPovlI21Ig5b5FN/IKDvdxiCEZvLQf+FtMNhbJ92sjiUgfeMry2Vvm
-         65zvkYOs6pLOevYxzzj87dmfnFIPtqyHVxZjCDrsMqhWZ9z4F9pi7MUKtiHUa0qN+tJ5
-         Vwq6PX8u3hkNVMjaJNs7+RTTVC7wzJprehBSf/+89t85B5wXKqBwoNAu3jASOC5zCQHi
-         8TQw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797408262; x=1798013062;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=JuorYAq5Cooe7BrDzYyJrmC2EQRE+HnNeQ2wsjZf3UM=;
-        b=1PkXK+Sv9e+u3AU0PgkmXavalVHQA0Big7NA6wwt1jRKsnsPVddadtJK+ENWZvfZnh
-         Bi3sVZrzJHGhHLI3NwvOKol0IRjqFf0sDpqSwj0bCDdfU/+/n4pMke+uSdzc2kwu3TW4
-         jd4vMBkckahdGyRbQGu0O7yu8QoCdVclOvOs43DI1GwUjHs+X3wRxMgMpNkI/HaYJCyw
-         iM2GMJoxmYhEk02X81hys9qSn1xsaCD2LpeHiUWmnjg0De91bz28emUfQe9W9FEIvnWH
-         RU+BxldPoCNbJqBvMN4jIDR9FrGTu3CYbt67J9TUJ5DMGb05ldHasC9yddjBVKko/lYl
-         QdTQ==
-X-Forwarded-Encrypted: i=1; AL+hErFbGKybziIqIUjHShJ5wJ6Fd4+uMfQhA2LvQoEZkcVKr2ZF2ASsjW870/WQSG+J+TW0FrNb7cw5PY/miAM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uG9dl8xgqtE0campmHlGYU0I7NRq0opWLYHSMSvrsHSnk1VVtUr
-	Dd0kRtTkkUo5CbZTDr3DVs3ZrMl+g1fOm8rwSen9SZlqmzDIHYPWV2GTwqi0XFSOX+5jKGX8hlH
-	7QLmYSl6Lu7+moq7Cyad9n6YykHWNbnZQTLIxQNgWkrVxsQ557h7Qe10ETTxSSUIzVyk=
-X-Gm-Gg: AZFdTZcAZwNvc+Lk3mU8ZQuDT255eUhI1wGjSzYxnBi8Wl0ZGw1GCWp5uy9CuuF8Z/o
-	wGhR5JSHibKRj7eAPhNNo4VpXHykkJlK9S8ZnqG+LNEYt0GchO8yZU18L9QqC+lnvd1AuscBTSt
-	Hh49fGVEyrXdRatPE1Gb3PYC67i09+aO32LlA4qSMgpMGslSNXbyEEsX2U7d3sNAs9tIiMkyVJO
-	iG+ILHvUMgar+upVBi/hbWaEMYhyShQq8HE8GChZZF1ys5UMNrpODKSnywo5KDMzQfjkR1yo2U8
-	5QaTTk5wXMXTTuCVrac5utBfoIT30iPttLVIO3w6XbMc4ExGBKsIJ5DIAbmq69TPkjstvvKYZXL
-	+lqN+q9hE6OzfyveEIsbHNNOo1dV8U8udFR6teD5zALrtd1ZatmYMpSfZDmfKwkDL33+BCDabmA
-	c=
-X-Received: by 2002:a05:6102:418e:b0:7db:2399:bf17 with SMTP id ada2fe7eead31-7dbd2521ca5mr521720137.10.1797408261766;
-        Wed, 16 Dec 2026 00:04:21 -0800 (PST)
-X-Received: by 2002:a05:6102:418e:b0:7db:2399:bf17 with SMTP id ada2fe7eead31-7dbd2521ca5mr521708137.10.1797408261286;
-        Wed, 16 Dec 2026 00:04:21 -0800 (PST)
-Received: from debian ([5.133.47.210])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c3283e2sm4012574f8f.40.2026.12.16.00.04.20
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 00:04:20 -0800 (PST)
-From: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-To: Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>, Jaroslav Kysela <perex@perex.cz>,
-        Takashi Iwai <tiwai@suse.com>,
-        Kuninori Morimoto <kuninori.morimoto.gx@renesas.com>,
-        Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>, Jonathan Corbet <corbet@lwn.net>,
-        Randy Dunlap <rdunlap@infradead.org>,
-        Shuah Khan <skhan@linuxfoundation.org>, William <william@mantly.vip>,
-        linux-sound@vger.kernel.org, linux-arm-msm@vger.kernel.org,
-        devicetree@vger.kernel.org, alsa-devel@alsa-project.org,
-        linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-        Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>
-Subject: [PATCH v6 25/25] arm64: dts: qcom: x1e78100-t14s: add WSA speaker protection VI feedback
-Date: Wed, 16 Dec 2026 08:03:23 +0000
-Message-ID: <20261216080323.19893-26-srinivas.kandagatla@oss.qualcomm.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
-References: <20261216080323.19893-1-srinivas.kandagatla@oss.qualcomm.com>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=Ys6VhVp4
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797408369; bh=y8JloMvtgXNuV9B6imET/uoggO2BCGwNa2NjgrbGnBo=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Ys6VhVp46HHuMNRGsaR3TbhNJrdXrAk1bgiqHIZ+p7s5iXGmuksadjxRevKyFPH0C
+	 u9BKF9+OKJpbwPWe57+QU/j9i3lY4JpuVsVsOIYvhDNhClEv0JZAuOsLl1lRP8cZ3U
+	 CenADti7kZAsZRBmt6hUI1HApjGyF/9wOJl4VbFE=
+Received: from HF ([183.15.201.1])
+	by newxmesmtplogicsvrszb43-0.qq.com (NewEsmtp) with SMTP
+	id 184A8ADC; Wed, 16 Dec 2026 16:06:04 +0800
+X-QQ-mid: xmsmtpt1797408364tzunmegzk
+Message-ID: <tencent_C3370D756C3CEC23D2CAE99B8D30E329F705@qq.com>
+X-QQ-XMAILINFO: OeJ9zRfntlNPDghtAOkmRUtoKQ48FZx62JpzLbJRaQxJlh71bLFc1ygk68JmME
+	 LYczfrt9YhWaneeYRgZayqzBheOauyyd3gkVMCShfQ9mycq+lAq6t3vtu2yzcWK9rNkea9A0Z7gp
+	 EYT1UYj2mSCKNFMP3Mm9wfhz71ArPLSFk1OZZIV18TUvYuP5Ie3arlhEINwT8zw0jyeSubinW2a9
+	 7fIhwBz+dfDeHk9zGaVPyaQXVcXQxPTsMUlyOEVmhOOjvv/INTfXq0tZ1kP+tYACyxbFF0pFRRq6
+	 RsH6gV04y/WLn4vZ87gEYPF9QSCp9/6VcotOqSh7evkc+EpZq1niwJcCTdmQH4IftP2/Nh9VT+cH
+	 mp5npn5U6+rpbfRL1PT0HjqsWSJ2VluUrWeixsQzrT0Dr1j5TtI2QCNbOUIhRxiP5iycjhl4V2pe
+	 pmorUZLsdNp3X6y8feZT2MvAyNM7eBdCbwzblEs71Py5vo8N3kVTkTGb8KD2t14zlnzEl+AEzLKV
+	 RQFGKZ5h3z0+ODZyVq49FxtQP/kWO/XPVZpNdBg7U6I06RzTuxzxC8vS/6LUwb+u165DYlJdYowO
+	 mvjXh6Lx3FuM/CTq7y/0GJpcoXGv9LKuIXS4213ynSg4Nz6LTX+w8uWsX9MhN20it8ZQwKfJkY7s
+	 hNro+0bwYePTY1CKdKJCaiVvVbRUTAcW0hjmSBtp2a7e8ojTpZxKplUnB4u2CHGAIG5WAQUlStKu
+	 zDJJQUcZgtLzkvAxRomUG/fu0YFQzomvKbx253EOzY4v/XlX7eYTlUGR5g5YMqapWe9gEZeEW3dl
+	 /MAQ9Z9pHwI2NVUOdCaIwqsGpI52CSaKmbCk0yoU3/iWCVeY2eeZqBpq94Ng1cO0quAmbVFpYngR
+	 2MxudpPAPaJb3eKkqIb2PsIGNVals0UB9CUx483T8cATAHQINVqqchtp6o5TeK6+QoefDFhgF1B+
+	 WQiOvKaGf6ntBXk8V3Nu/V1fVpy7I1KSc+q0RGpEf83Npt/kf83ntEcTl1JnCHQGe92rIKq3DpMn
+	 Fn2fOOkLMUE8g/USX7KsE8Da/CpuVMKdGZNHkJ+Y/ZB8BIzOcL61bIKY9IGAZ414czUlhC1ju/aY
+	 X4L362ksh8KhH47Mf01+SOE+LbrCE3FIpHQY+i
+X-QQ-XMRINFO: MSVp+SPm3vtSI1QTLgDHQqIV1w2oNKDqfg==
+From: Hefei <3066883572@qq.com>
+To: dri-devel@lists.freedesktop.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-input@vger.kernel.org,
+	linux-leds@vger.kernel.org,
+	linux-fbdev@vger.kernel.org
+Cc: neil.armstrong@linaro.org,
+	jesszhan0024@gmail.com,
+	maarten.lankhorst@linux.intel.com,
+	mripard@kernel.org,
+	tzimmermann@suse.de,
+	airlied@gmail.com,
+	simona@ffwll.ch,
+	robh@kernel.org,
+	krzk+dt@kernel.org,
+	conor+dt@kernel.org,
+	dmitry.torokhov@gmail.com,
+	lee@kernel.org,
+	danielt@kernel.org,
+	jingoohan1@gmail.com,
+	pavel@kernel.org,
+	griffin@kroah.com,
+	rydberg@bitmath.org,
+	deller@gmx.de,
+	3066883572@qq.com,
+	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: [PATCH v8 1/6] dt-bindings: display: add VIEWE 7KF82 JD9365TX panel
+Date: Wed, 16 Dec 2026 16:05:59 +0800
+X-OQ-MSGID: <20261216080604.1798-1-3066883572@qq.com>
+X-Mailer: git-send-email 2.55.0.windows.5
+In-Reply-To: <tencent_9D9FD0E629EBB713B56F5CE163C12AFFDB05@qq.com>
+References: <tencent_9D9FD0E629EBB713B56F5CE163C12AFFDB05@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -135,84 +104,121 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfXzl8pL38XLkaL
- l+zZ4N5bj3arPOLWZ0FnKNIWPOLjyy7S7a8F51Tmrfeoiir5MVM0nnH2AR94XMuac+741QCIiBx
- iO0hrfnfv1sawrwfWlrR0Z33akJLpY8=
-X-Authority-Analysis: v=2.4 cv=bb3+w+PB c=1 sm=1 tr=0 ts=6b224606 cx=c_pps
- a=wuOIiItHwq1biOnFUQQHKA==:117 a=ZsC4DHZuhs/kKio7QBcDoQ==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=rJkE3RaqiGZ5pbrm-msn:22 a=EUspDBNiAAAA:8
- a=1BEd9In6Z6Z53C4sQqAA:9 a=XD7yVLdPMpWraOa8Un9W:22
-X-Proofpoint-ORIG-GUID: dFIjV4xyxDfwmvS0CWQ8RkDh_tYvEFGY
-X-Proofpoint-GUID: dFIjV4xyxDfwmvS0CWQ8RkDh_tYvEFGY
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzMSBTYWx0ZWRfXz3cWfFmxY185
- LmkjMxyE7M6J4NY5KnaY9Ir4ML7YIqbeM3llKoICqDxZbbwYS63BcdmJ1xr2EoXASClem/VMnm+
- TkmBfnoo+e3CPHWYRbCeGLnKnNjjLGOTmHAvBIWhH6FqAJ72RcDTjSbmRkEJVpMJfE0H3JYsukI
- OZ9iifYhZVphTNIxJbRLw/H/Q44Jx/2DK2sT5uTq/oLo31jEVbEr5vuEzahmmyw5uhhjzN/7GWL
- zFeKcmaspw9fsC5+B1tDtQSlq78RT4Xh2l4h55xbTAH9FianaclYhDdwMvPp4JdSzi6uKs5fSMt
- WeoBq5cu5nCeL7CAVzgzMNXd7/2U9BVkBnOxADzek5VmS7LxqswYCD6RJd4Tx2EjkO9eO401QpV
- 5rmLrB98/VcuG3sgjfN/I2uK+u5vYVCdgsIlk3iubbBtWcGKQjjQ2LQdsuEVs6isvT1klFQQHBS
- FSHCca+9C6xtjCMDYOg==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 clxscore=1015 phishscore=0 bulkscore=0
- priorityscore=1501 adultscore=0 malwarescore=0 lowpriorityscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160031
 
-Add the V/I sense DAIs of the two WSA8845 speakers, the SoundWire VI
-ports and the WSA macro VI capture DAI to the WSA Playback link, for
-speaker protection. The speakers now expose two DAIs, so give them a
-'#sound-dai-cells' of 1 and address the playback DAI explicitly.
+Add the device tree binding for the VIEWE 7KF82 720x1280 Jadard
+JD9365TX MIPI-DSI panel, and register the viewe vendor prefix.
 
-The VI sense master ports (10 and 11) are picked up from the VISENSE
-slot of the per-speaker qcom,port-mapping, which differs from the
-mahua-t14s Gen 7 layout (12/13).
-
-Signed-off-by: Srinivas Kandagatla <srinivas.kandagatla@oss.qualcomm.com>
-Reviewed-by: Abel Vesa <abel.vesa@oss.qualcomm.com>
+Signed-off-by: Hefei <3066883572@qq.com>
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 ---
- .../boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi   | 10 +++++++---
- 1 file changed, 7 insertions(+), 3 deletions(-)
+ .../bindings/display/panel/viewe,7kf82.yaml   | 66 +++++++++++++++++++
+ .../devicetree/bindings/vendor-prefixes.yaml  |  2 +
+ MAINTAINERS                                   |  6 ++
+ 3 files changed, 74 insertions(+)
+ create mode 100644 Documentation/devicetree/bindings/display/panel/viewe,7kf82.yaml
 
-diff --git a/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi b/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi
-index 93c7e3a02041..2242bbe59d94 100644
---- a/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi
-+++ b/arch/arm64/boot/dts/qcom/x1e78100-lenovo-thinkpad-t14s.dtsi
-@@ -478,7 +478,11 @@ cpu {
- 			};
+diff --git a/Documentation/devicetree/bindings/display/panel/viewe,7kf82.yaml b/Documentation/devicetree/bindings/display/panel/viewe,7kf82.yaml
+new file mode 100644
+index 0000000..2f5b170
+--- /dev/null
++++ b/Documentation/devicetree/bindings/display/panel/viewe,7kf82.yaml
+@@ -0,0 +1,66 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/display/panel/viewe,7kf82.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: VIEWE 7.0" 720x1280 Jadard JD9365TX MIPI-DSI in-cell panel
++
++maintainers:
++  - Hefei <3066883572@qq.com>
++
++description: |
++  The VIEWE 7KF82 module is a 720x1280 RGB888 video-mode MIPI-DSI panel
++  based on Jadard JD9365TX. It uses two DSI data lanes and exposes in-cell
++  touch over I2C on the same FPC.
++
++allOf:
++  - $ref: panel-common.yaml#
++
++properties:
++  compatible:
++    const: viewe,7kf82
++
++  reg:
++    maxItems: 1
++
++  vdd-supply:
++    description: Panel VDD supply, usually 3.3V
++
++  iovcc-supply:
++    description: Panel IO voltage supply, usually 3.3V
++
++  reset-gpios: true
++  backlight: true
++  rotation: true
++  port: true
++
++required:
++  - compatible
++  - reg
++  - vdd-supply
++  - iovcc-supply
++
++additionalProperties: false
++
++examples:
++  - |
++    dsi {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        panel@0 {
++            compatible = "viewe,7kf82";
++            reg = <0>;
++            vdd-supply = <&reg_vdd>;
++            iovcc-supply = <&reg_iovcc>;
++            backlight = <&viewe_bl>;
++
++            port {
++                endpoint {
++                    remote-endpoint = <&dsi_out>;
++                };
++            };
++        };
++    };
++...
+diff --git a/Documentation/devicetree/bindings/vendor-prefixes.yaml b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+index 5471a06..b3014a6 100644
+--- a/Documentation/devicetree/bindings/vendor-prefixes.yaml
++++ b/Documentation/devicetree/bindings/vendor-prefixes.yaml
+@@ -1859,6 +1859,8 @@ patternProperties:
+     description: Vicor Corporation
+   "^videostrong,.*":
+     description: Videostrong Technology Co., Ltd.
++  "^viewe,.*":
++    description: VIEWE Technology Co., Ltd.
+   "^virtio,.*":
+     description: Virtual I/O Device Specification, developed by the OASIS consortium
+   "^virtual,.*":
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 2f49dfb..b1a5568 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -8821,6 +8821,12 @@ S:	Supported
+ T:	git https://gitlab.freedesktop.org/drm/misc/kernel.git
+ F:	drivers/gpu/drm/udl/
  
- 			codec {
--				sound-dai = <&left_spkr>, <&right_spkr>, <&swr0 0>, <&lpass_wsamacro 0>;
-+				sound-dai = <&left_spkr 0>, <&right_spkr 0>,
-+					    <&swr0 0>, <&lpass_wsamacro 0>,
-+					    <&left_spkr 1>, <&right_spkr 1>,
-+					    <&swr0 10>, <&swr0 11>,
-+					    <&lpass_wsamacro 2>;
- 			};
- 
- 			platform {
-@@ -1340,7 +1344,7 @@ left_spkr: speaker@0,0 {
- 		compatible = "sdw20217020400";
- 		reg = <0 0>;
- 		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
--		#sound-dai-cells = <0>;
-+		#sound-dai-cells = <1>;
- 		sound-name-prefix = "SpkrLeft";
- 		vdd-1p8-supply = <&vreg_l15b_1p8>;
- 		vdd-io-supply = <&vreg_l12b_1p2>;
-@@ -1352,7 +1356,7 @@ right_spkr: speaker@0,1 {
- 		compatible = "sdw20217020400";
- 		reg = <0 1>;
- 		reset-gpios = <&lpass_tlmm 12 GPIO_ACTIVE_LOW>;
--		#sound-dai-cells = <0>;
-+		#sound-dai-cells = <1>;
- 		sound-name-prefix = "SpkrRight";
- 		vdd-1p8-supply = <&vreg_l15b_1p8>;
- 		vdd-io-supply = <&vreg_l12b_1p2>;
++DRM DRIVER FOR VIEWE JD9365TX MIPI-DSI PANEL
++M:	Hefei <3066883572@qq.com>
++L:	dri-devel@lists.freedesktop.org
++S:	Maintained
++F:	Documentation/devicetree/bindings/display/panel/viewe,7kf82.yaml
++
+ DRM DRIVER FOR VIRTUAL KERNEL MODESETTING (VKMS)
+ M:	Louis Chauvet <louis.chauvet@bootlin.com>
+ R:	Haneen Mohammed <hamohammed.sa@gmail.com>
 -- 
-2.53.0
+2.55.0.windows.5
 
