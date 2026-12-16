@@ -1,113 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437937;
-	b=LGJxnV0hmc2hgbNRTVDDejnA0a8g41RvENde2d/X34Eg07v+SNmnnBhxpKNFimmQ1vGq
-	 7WoR/Cm+yebO48QwZIDd+TqosEbNUxsDgL4j6+TcJIkXVYNj7EmAvoYrpephAPHijV/1X
-	 i15OaUcI3k4NgvLjy6RTpU8dAYhwDCD34XaBRtRN8XOhuMI34L3n0QosTcXcCLuLVygSx
-	 Zvi2log9vsjyu4F7EmOOlbuYMRbAtO6TPkuTsoJpeWYMpGJrzhWvwIiKuYLO54K+TRN8l
-	 eO/vcGmDZ6AKlskAgTBMdST7L5Iwcjb5bMHEr0X252v/IeDmBCdt4T8S1auxBaCSf3Q==
+	t=1797437938;
+	b=MNSmg2PmrYsLt44VaKOKINo5ON3p47lhPaPvy6DLceIl7vat7DkPZ/7fTkI/6rtXR2OZ
+	 +blwXpY7TKQpFR+83QUpicNAy4PYtAtP43z0PfQ0ckiA5T1Hf85q3MRBQbtKcvr7+q0nN
+	 RU6wdurTPYCiXTzx6bOZZw2H4rdTisDNvH3TBbRpMqVuNXIaeFecHiTSlroEHdIMTYUuc
+	 NJJGErFa9zj9BgIvFS6USEZohHsUFbqgdpajbv2MYszLC/wQ+g5gGodKln11UKa4pTuMc
+	 YKJLsTv/fkXngRe3btziRg6hBZOg1rcaxX0xmbKV34jsbzzR9FhqkNq3SqgZvR7RMqw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437937;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:
-	 Subject:Date:Message-Id:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=kyw5IBwVpU2ZtFyGzJEcAGiBBzcqZBzERuU3qzfJ+qc=;
-	b=xIPRTWL5xDpkxcgBXbF7/zFbTRsAONKyUvQyoPh86W8Exge07GJ4xxgCAc33zZ5zFpwS
-	 /zmEGyfb7zAuwJh9pNzRKkVQWgTFiybLgv7dheR23BtJ/GL/77lHLmdvo1V8vLaNw09AC
-	 zazltj3DJwN2THxLQMcPi6bV4c17pzBobG1YurVzTQF9MHmB+APMGhPgaclY3g3en/aGe
-	 fStTc9I8aYvHvGPvLEW23FWcliyVs0vBHgZXUEOkXoiWs1oFQAymAlFdhcVK4fkjCuqSS
-	 LZN95PThGkgrRUrno/L5X2wMSciZub7WnCj33EgFh9T5Djzlz1MalWPaPjVSf8w1B6g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437938;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lygEGAb0axmrHkXHhOPQgwnHBB6Ohcr+LEV4Chq8vVA=;
+	b=2TY84kO6XzSy2Qu8Bf09h+35sM8h48JInXQKL4WfM6Jyn6tY5yl5wWj5DldL1C8kEdHw
+	 XBiBBRjtba0ed/qSU0klyKgRW/P3zQJDSMomTGno0mjo+5ByzAyrID7y3g+7is8ENnukH
+	 0wlUezKnDgXNJQ+6TB5LlFU8aLCBOMq0mOgjoFo675QmL7vLJH/FIAkZaXSY1cAvm77y5
+	 6IdErnpRGbrjsCklfuggTeVOYzAXOPMA21zGanJTIQa30u6QxXTDF2BXLZCqM2duaFhw4
+	 drWr6xep5X1vVEUqMrKBhT9y9afg+wlmcraLJkN3r5cKnjJ4w04fYnHw0ZQZbWsUZfw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UYRGzm4W;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=f1Nqw1yp;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B9080606A332
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:18:56 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B9080606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nOCnwg6T;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id D68F5606A322;
+	Wed, 16 Dec 2026 16:18:57 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D68F5606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=UYRGzm4W;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=f1Nqw1yp
-Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFpMs53501478
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:18:55 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:message-id
-	:mime-version:subject:to; s=qcppdkim1; bh=kyw5IBwVpU2ZtFyGzJEcAG
-	iBBzcqZBzERuU3qzfJ+qc=; b=UYRGzm4W1ro+P/JqsLrx+iaN4d5JgdOrN2XyQ3
-	vIRGaPN7VFn48nMr+xN4CxccSoCEu59atjSl8nm61XwS1qM4kHQ7NjSCBWvQqqgx
-	glev9M6wE26usCTV8zooV0BL/xZFZ/aujRhj92z24kzU6TzipxFUbPA7gFyck0l6
-	RRWVML58LWgCTQ3HTUug7+f6UoUZZK2Zv0A56zKk9/meZ3Bbvdir3U47ILz3clEx
-	cHTF058T8XKxV4DmTvBDqKgJpAi+HWSsXRhsIU3jDxfn93iRRE6nSw9kwm1RRaTU
-	IlGFfcaMTkMKa4T4/dNedhVRm8nXxkGcokx5zyK2kA/8n0UQ==
-Received: from mail-vk1-f200.google.com (mail-vk1-f200.google.com [209.85.221.200])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkr46ht5m-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:18:55 +0000 (GMT)
-Received: by mail-vk1-f200.google.com with SMTP id 71dfb90a1353d-5f017abc82eso656513e0c.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:18:55 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797437935; x=1798042735; darn=vger.kernel.org;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=kyw5IBwVpU2ZtFyGzJEcAGiBBzcqZBzERuU3qzfJ+qc=;
-        b=f1Nqw1ypSPQWa+EQQXuFoczpWlUxnbsUGqehGmU11HrwWuUSnyful+wRW4+1hUk/nd
-         /ukMziRY8J7h+LMx/JvSgzWATCpSyobT4NwjQs0IWIdIOcrvMp6rZvMiKbxAnoLfQC1R
-         xblEQmziReAe4zA8r3wwBPBvnKtBH858HaJWYuA40Inss/uuEN9JeM3B1+KjameE1VxN
-         e9P5GoVyFUWgYUSoZAk6XlpFhktax+rZy4xU9gAt7oruKY49q1t0F4rHwTpdfGBBVx2I
-         1ttRSYhysdNuaPeGVnm2NETN0V2mfD0MHLyOco46ZZOBx6kYe2iKPblxI+L7gctEwZ/b
-         hTYA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797437935; x=1798042735;
-        h=cc:to:content-transfer-encoding:content-type:mime-version
-         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=kyw5IBwVpU2ZtFyGzJEcAGiBBzcqZBzERuU3qzfJ+qc=;
-        b=AUrQ7s7UzhIuSX0XI6i7Pz0jndyqJqH87LapDZ4MsNP4loEP2Tg5ULiQeU4CoPMfYM
-         NOamSSkunuW07+JqPNQYgquZ8FZatSSf1Kt3f6nIiAure4FN3Mlhx/Oi6iAOhzn1pjvW
-         HvotYhujzbNqAtFSFJlNfZ4vXX4f4wXCH+cV7NLw+N5OIf5GuCav+wBswFXyKT1PrhYe
-         WQuGmf2fzOwV330nlShG9lKu1n1uFGV5Sm95GF8sy68albrQxpfF0ApR7h3rlS5atDIs
-         HYvui44nahTsHl5DGu27/olnEK8zCSYdL/ojOp6FtJ9b8v3Rg9GAJKpGmU3ayClmXLik
-         PMQg==
-X-Forwarded-Encrypted: i=1; AL+hErEsGRqj8R+sTgJVXNyHsK106r7ODQgKgFzvrawF91mih5HHZIjbYRFrlwRPdhISHOw/tUYeRZzCULVe0yU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFdFkSQX+8ddOXptVQIyhmDwLRHHV/U1+88a3Dv8pPTTe9LUmlL
-	6a28ZtuUwN6pulE+ZDQ2Iqjt+Vmc7FtQI1NMVRuJg7uQqh+TmBci3k7hCCMNeEmSN9RY9Ayyvps
-	/fQLkDGJ2gzXovpH5NNNuoXMm3dg7XEaSUIoXEfpVtweGDid0gBAUdO3kOmduHr0IXFY=
-X-Gm-Gg: AZFdTZd6pQfG3No/cEPoZvSVyjj/Wt1vKU8JfhYeqyKB5E661Rg+N770/LyCHcUfct8
-	wQFlxNiD40HEtZGQrnDuh4crtHa9qiil1Gfsis4FM0oYNK8tHwlKOayCHBBQoetytDIPwOZjm+h
-	rms1BHOSf3Pv9ufRM8C0zsR+x2GdFujRCyaQIeNJhzVLVXigAa24rIeuqK9tJ8pMg4xNih9yKU4
-	ODjQE1FyTd8oiKi+PFL+An9ZqjsnJ4xjhk5gzxd2e9nY/lXCRgdByErYl76u/5otgw3rm4KzeYg
-	pyv5iwE8yB/wrQFFUB/6YTsGiV08FopYvfmLUXuoqt9ey9S4Si+DcK8ZyMssHAO3NZNhf90xzYR
-	EHeby0iBYF22eBDFuRZfaeGhXiChyy9knqZB+gBdJI9vy4pBojLut7oT/FLPfAHCmHUgg+3mzdX
-	rfQynHaYONUXSnYqPSigVFNbkAXsFo89kYaZHDHLyr3PpVmEp1mzP24SULbpsgGElXTarB18iDN
-	g==
-X-Received: by 2002:a05:6122:d27:b0:5f0:2081:696a with SMTP id 71dfb90a1353d-5f1ab6c01d5mr1909913e0c.17.1797437934817;
-        Wed, 16 Dec 2026 08:18:54 -0800 (PST)
-X-Received: by 2002:a05:6122:d27:b0:5f0:2081:696a with SMTP id 71dfb90a1353d-5f1ab6c01d5mr1909890e0c.17.1797437934262;
-        Wed, 16 Dec 2026 08:18:54 -0800 (PST)
-Received: from brgl-qcom.local (2a01cb1d00dc7e0089167b9b97a26c96.ipv6.abo.wanadoo.fr. [2a01:cb1d:dc:7e00:8916:7b9b:97a2:6c96])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm7521542f8f.4.2026.12.16.08.18.52
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 08:18:53 -0800 (PST)
-From: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-Subject: [PATCH RFC v2 0/4] devres: fix devm_krealloc() by reusing the slab
- krealloc() logic
-Date: Wed, 16 Dec 2026 17:18:45 +0100
-Message-Id: <20261216-devm-krealloc-gfp-zero-v2-0-a0d88554d3ef@oss.qualcomm.com>
+	dkim=pass (1024-bit key) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=nOCnwg6T
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id BCCD4169C;
+	Wed, 16 Dec 2026 08:18:54 -0800 (PST)
+Received: from e122027.arm.com (unknown [10.57.33.226])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id 0BAA13F628;
+	Wed, 16 Dec 2026 08:18:52 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797437937; bh=/Dvgz484IphOl2Inu0m7zwOYqJ56XTjTKTZhz5kArS8=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
+	b=nOCnwg6Tg81YWXrDpabLd/1IpyFNEHjhLMbljMnz3UhnWI4dnnhgkPlt5sQ7wZ4Wn
+	 imFDd9d6GulGVCB7sF6lb2A+u08pHtrwYi6mPjg6jYZJw3CChlM4lPaDFwaXSyKM+m
+	 e+uRGo/fHOynrhpxsF70VDzQTLlc84sPV4EscDpQ=
+From: Steven Price <steven.price@arm.com>
+To: kvm@vger.kernel.org,
+	kvmarm@lists.linux.dev
+Cc: Steven Price <steven.price@arm.com>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Marc Zyngier <maz@kernel.org>,
+	Will Deacon <will@kernel.org>,
+	James Morse <james.morse@arm.com>,
+	Oliver Upton <oliver.upton@linux.dev>,
+	Suzuki K Poulose <suzuki.poulose@arm.com>,
+	Zenghui Yu <yuzenghui@huawei.com>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	Joey Gouly <joey.gouly@arm.com>,
+	Alexandru Elisei <alexandru.elisei@arm.com>,
+	Christoffer Dall <christoffer.dall@arm.com>,
+	Fuad Tabba <tabba@google.com>,
+	linux-coco@lists.linux.dev,
+	Ganapatrao Kulkarni <gankulkarni@os.amperecomputing.com>,
+	Gavin Shan <gshan@redhat.com>,
+	Shanker Donthineni <sdonthineni@nvidia.com>,
+	Alper Gun <alpergun@google.com>,
+	"Aneesh Kumar K . V" <aneesh.kumar@kernel.org>,
+	Emi Kisanuki <fj0570is@fujitsu.com>,
+	Vishal Annapurve <vannapurve@google.com>,
+	WeiLin.Chang@arm.com,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Kohei Enju <enju.kohei@fujitsu.com>,
+	Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
+Subject: [PATCH v8 11/12] KVM: arm64: CCA: Support runtime faulting of memory
+Date: Wed, 16 Dec 2026 16:17:45 +0000
+Message-ID: <20261216161749.161009-12-steven.price@arm.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <20261216161749.161009-1-steven.price@arm.com>
+References: <20261216161749.161009-1-steven.price@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,119 +86,674 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAOW5ImsC/4WNQQqDMBREryJ/3S8mJRK7Kgg9QLfFRYg/GqrGJ
- m1oK7l7gxfoZuDNMDMbBPKWApyKDTxFG6xbMvBDAXpUy0Bo+8zAK14zXjXYU5zx7klNk9M4mBW
- /5B2SllIZwYU0HHJ59WTsex++wfXSQpfN0Yan85/9LLI9+rcbGTI0QhtRS6WbY392IZSPl5q0m
- +cyC3QppR+EbIZoyAAAAA==
-X-Change-ID: 20261209-devm-krealloc-gfp-zero-ec88af5258f2
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Danilo Krummrich <dakr@kernel.org>,
-        Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>,
-        Andrew Morton <akpm@linux-foundation.org>,
-        Johan Hovold <johan@kernel.org>, Bartosz Golaszewski <brgl@kernel.org>,
-        Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-Cc: Hao Li <hao.li@linux.dev>, Christoph Lameter <cl@gentwo.org>,
-        David Rientjes <rientjes@google.com>,
-        Roman Gushchin <roman.gushchin@linux.dev>, driver-core@lists.linux.dev,
-        linux-mm@kvack.org, linux-kernel@vger.kernel.org,
-        Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
-X-Mailer: b4 0.14.2
-X-Developer-Signature: v=1; a=openpgp-sha256; l=2255;
- i=bartosz.golaszewski@oss.qualcomm.com; h=from:subject:message-id;
- bh=qMeZE2Jd/PGxQbnIIxaTDxjjdaIlxObUCgg168FdVf4=;
- b=owEBbQKS/ZANAwAKAQWdLsv/NoTDAcsmYgBrIrnrcqkC3rKKyDtrxV8jJOh1S8bTT8mD3qZEG
- XlVC66CViyJAjMEAAEKAB0WIQSR5RMt5bVGHXuiZfwFnS7L/zaEwwUCayK56wAKCRAFnS7L/zaE
- w/2/D/41KY8fSpTpB4vN7NFIg8lN7560Lj4XYxBfsvshikfAs/KI6Wsgg2v2t3PKtA3Q81z9t/x
- Am2WH/HV1oF41YA8KIhD8XgzQReqm07EzpL+PjV5ebmQLorp9MNHWQA31ezvlNBFT2HQDx72rpm
- tfcx2pWbgoeaoeGD4SlKZnEYSx40Q4yTKz/xt5Ky3ww+vsK5HMrVx1idNeFRw6Nx7kmmLZeMRrg
- 6dqRWd9o7bx82wHSdDWJ/1CZKa+zGeRvFIqut4W5MUGLYecJ2pfNYsfO59cQJPULCCVLfh3rOY4
- eV6X++eGIVbH3icro7WDAAPBiUHHIcnQH9e63q/WpTjfEvKMr+MPreqT3LEMleLH1s8JsttIUUW
- trFapdeAfCu1zw/GUESKxFJB+iwD3aSAoJ8TQpycSlgZHrGv2S3EJsSJuZDkIU5rxkXnL75Hcol
- FYWm/MNqosaNl9IX4fA3HvDG0SJsvMXBs286D9+EulkANyQVt4u/gPHe1afoGkDggZ2UosSSyyi
- LYH7cWIw7JecU+lr7TRhwyL2GE/vNn50ttR2N6IpjNGeb6j/u3bJAoYX/J900ijr20Xh9StQOZn
- HCAkiLLZnUZ4A67MLRdy4qOMAKMvRzH57KaPQxMm1go9fskVLYbApe9ZGOg6Gdl/2n9aAaorbj3
- h8ftCuYj1cP/J/Q==
-X-Developer-Key: i=bartosz.golaszewski@oss.qualcomm.com; a=openpgp;
- fpr=169DEB6C0BC3C46013D2C79F11A72EA01471D772
-X-Authority-Analysis: v=2.4 cv=V4roQuni c=1 sm=1 tr=0 ts=6b22b9ef cx=c_pps
- a=wuOIiItHwq1biOnFUQQHKA==:117 a=xqWC_Br6kY4A:10 a=IkcTkHD0fZMA:10
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22 a=bC-a23v3AAAA:8
- a=EUspDBNiAAAA:8 a=i3UO7hq-JeCp77CczxwA:9 a=QEXdDO2ut3YA:10
- a=XD7yVLdPMpWraOa8Un9W:22 a=FO4_E8m0qiDe52t0p3_H:22
-X-Proofpoint-GUID: naSjwGNsPug6VVKNChiN5RT2et8D7ZZz
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2NCBTYWx0ZWRfXwtI5m6SuJO72
- UsOSPjR9u7P8INogSI6J2N2Duh0mX/DgtZN5TRtAVUfKS93RRc6zxNeP4VLhQw1gFS8QeQCyqss
- 7SAzUGHXiUO2k+tGRJkFLeE21WXDhJM=
-X-Proofpoint-ORIG-GUID: naSjwGNsPug6VVKNChiN5RT2et8D7ZZz
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2NCBTYWx0ZWRfX0gqBiJH5jPD7
- Nuu54eLnopz8ENRvzuU+HEd1FqxKj1HuoL31yawPc9FhBhXeqpX0BlGkShgbRgGZIq0HXQk4oO6
- iY9kFPuZGBfMFhtEJ5eES0UAYOxB9dcjD8GnG09bYJP43fdDKZX34K4KglPWfEwFQ1WGwzTU27z
- YAWKTS4sf2gHwcYnnPYTEOWV/cV35REYuP+bOoiAJdK5zhl+ozubMNYdYLNYzg+Efw8hkHp/Dsy
- cUFHDSWA5p8cMyh1eZoXUiKMmvv8Pgphl45aQf6ssrjH+hjtFTn9apUmlm8wb4sGu5nZa/k9scc
- z4lMwJ2nZp2uhk2KCMdP6Hl8AAsn5gkkNtxRx6DqC1K2H5u8QRJK7p08zezgF/dvV+jzB8fFYAH
- 8QRyABUK91lRbe8wnvIDcN6e5Zky4ZwHs91MSKZh6UIU2DuXyB2B2a+xB4javrDgQLJNYxxgyEY
- dQw7J4rBxU5RxkqjnbA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- impostorscore=0 spamscore=0 phishscore=0 lowpriorityscore=0
- priorityscore=1501 adultscore=0 clxscore=1015 malwarescore=0 bulkscore=0
- suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160064
+Content-Transfer-Encoding: 8bit
 
-When shrinking, or growing within the same kmalloc bucket, devm_krealloc()
-returns the old pointer untouched. It doesn't honor __GFP_ZERO and doesn't
-update the KASAN and slub_debug bookkeeping. It also calls ksize(), which
-unpoisons the whole bucket.
+At runtime, if the realm guest accesses an IPA without a stage-2
+mapping, then KVM fixes up the stage-2 mapping for the backing memory.
 
-krealloc() got all of this right after several fixes, but devres can't
-call it: the devres list node lives in the same allocation as the payload,
-and krealloc() frees the old object while it's still on the device's list.
+For memory in the lower (protected) region of IPA, verify that the
+corresponding guest_memfd page is private before delegating to the RMM.
+The RMM then maps the delegated page into the Realm. If the page is
+already delegated, attempt to map it because another vCPU may not have
+completed the mapping.
 
-Patch 1 exposes __do_krealloc() as __krealloc_node_track_caller() that
-never frees the old object. Patch 2 rebuilds devm_krealloc() using it: if
-the chunk moved, swap the devres node and only then free the old chunk.
+For memory in the upper (shared) IPA region, map the backing page as
+non-secure memory. Check that a guest_memfd page is shared when the
+fault uses guest_memfd; ordinary userspace-backed memslots can only be
+mapped at unprotected IPAs and follow the normal user memory fault path.
 
-Remaining two patches add kunit test cases for the above.
+If the fault IPA and guest_memfd attributes disagree then exit to
+userspace with KVM_EXIT_MEMORY_FAULT so the VMM can perform the required
+conversion. If a shared IPA has no memslot, KVM follows the existing
+MMIO or abort-injection path. The latter can result in injecting a SEA
+to the guest.
 
-I'm sending v2 as RFC as I'm not sure if this is the right approach.
-
-Signed-off-by: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
----
-Changes in v2:
-- Implement devm_krealloc() on top of the new krealloc() variant that
-  doesn't free the old object, so that __GFP_ZERO, KASAN and slub_debug
-  are handled the same as in krealloc()
-- Stop using ksize() and pass the exact size to the slab allocator
-- Verify that the chunk is managed by the device before it's resized in
-  place
-- Link to v1: https://patch.msgid.link/20261209-devm-krealloc-gfp-zero-v1-1-f5cf568ac93d@oss.qualcomm.com
+Co-developed-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+Signed-off-by: Suzuki K Poulose <suzuki.poulose@arm.com>
+Signed-off-by: Steven Price <steven.price@arm.com>
+Reviewed-by: Jonathan Cameron <jonathan.cameron@oss.qualcomm.com>
 
 ---
-Bartosz Golaszewski (4):
-      mm/slab: provide a krealloc() variant that doesn't free the old object
-      devres: use __krealloc_node_track_caller() in devm_krealloc()
-      mm/slab: add a kunit test for __krealloc_node_track_caller()
-      devres: add kunit tests for devm_krealloc()
+Changes since v7:
+- Limit error cleanup to granules that delegation actually reached
+  and assert that the stage-2 write lock is held.
 
- drivers/base/devres.c           |  73 +++++++--------
- drivers/base/test/Makefile      |   1 +
- drivers/base/test/devres-test.c | 199 ++++++++++++++++++++++++++++++++++++++++
- include/linux/slab.h            |   8 ++
- lib/tests/slub_kunit.c          |  75 +++++++++++++++
- mm/slub.c                       |  22 ++++-
- 6 files changed, 335 insertions(+), 43 deletions(-)
+Changes since v6:
+- Attempt to map an already delegated page instead of assuming a
+  racing vCPU installed its mapping. Pin the remaining pages when
+  failed undelegation leaves progress unknown.
+
+Changes since v5:
+- Move protected VM fault lock, cache and pre-fault policy changes
+  into a preceding VM flavour patch.
+
+Changes since v4:
+- Preserve completed RMI mappings on partial failure or interruption and
+  report how far mapping progressed. Account for partial writable mappings
+  when releasing the backing folio.
+- Use the VM flavor to select the fault lock and pre-fault policy.
+
+Changes since v3:
+- Split Realm faults into dedicated guest_memfd and userspace
+  mapping paths, leaving the native fault paths unchanged.
+- Clarify that runtime RMI data mapping does not guarantee zeroed
+  contents.
+
+Changes since v2:
+- Route all guest_memfd faults through gmem_abort(). Bound each
+  protected RMI map call to its encoded range, create the required
+  RTT levels, and tighten retry and error handling.
+
+Changes since v1:
+- Use the write side of mmu_lock and top up the MMU cache for Realm
+  faults that may create RTTs. Skip unnecessary cache flushing,
+  disable Realm pre-faulting, and tighten memory-fault and mapping
+  retry handling.
 ---
-base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
-change-id: 20261209-devm-krealloc-gfp-zero-ec88af5258f2
+ arch/arm64/include/asm/kvm_emulate.h |  13 ++
+ arch/arm64/include/asm/kvm_rmi.h     |   8 +
+ arch/arm64/kvm/mmu.c                 | 172 ++++++++++++++--
+ arch/arm64/kvm/rmi.c                 | 285 +++++++++++++++++++++++++++
+ 4 files changed, 464 insertions(+), 14 deletions(-)
 
-Best regards,
+diff --git a/arch/arm64/include/asm/kvm_emulate.h b/arch/arm64/include/asm/kvm_emulate.h
+index 32021bdf2610..8a71fddfdb85 100644
+--- a/arch/arm64/include/asm/kvm_emulate.h
++++ b/arch/arm64/include/asm/kvm_emulate.h
+@@ -847,4 +847,17 @@ static inline bool kvm_realm_is_created(struct kvm *kvm)
+ 	return kvm_vm_is_realm(kvm) && kvm_realm_state(kvm) != REALM_STATE_NONE;
+ }
+ 
++static inline gpa_t kvm_gpa_from_fault(struct kvm *kvm, phys_addr_t ipa)
++{
++	if (!kvm_vm_is_realm(kvm))
++		return ipa;
++
++	return ipa & ~BIT(kvm->arch.realm.ia_bits - 1);
++}
++
++static inline gfn_t kvm_gfn_from_fault(struct kvm *kvm, phys_addr_t ipa)
++{
++	return gpa_to_gfn(kvm_gpa_from_fault(kvm, ipa));
++}
++
+ #endif /* __ARM64_KVM_EMULATE_H__ */
+diff --git a/arch/arm64/include/asm/kvm_rmi.h b/arch/arm64/include/asm/kvm_rmi.h
+index 878c806a5513..9cae2df1c7ca 100644
+--- a/arch/arm64/include/asm/kvm_rmi.h
++++ b/arch/arm64/include/asm/kvm_rmi.h
+@@ -6,6 +6,7 @@
+ #ifndef __ASM_KVM_RMI_H
+ #define __ASM_KVM_RMI_H
+ 
++#include <asm/kvm_pgtable.h>
+ #include <linux/arm-smccc-rmi.h>
+ #include <linux/kvm.h>
+ 
+@@ -90,6 +91,13 @@ void kvm_realm_unmap_range_filter(struct kvm *kvm,
+ 				  bool may_block,
+ 				  enum kvm_gfn_range_filter attr_filter);
+ 
++/* mapped_top is the first IPA beyond the prefix installed by this call. */
++int realm_map_ipa(struct kvm *kvm, phys_addr_t ipa,
++		  kvm_pfn_t pfn, unsigned long map_size,
++		  enum kvm_pgtable_prot prot,
++		  struct kvm_mmu_memory_cache *memcache,
++		  phys_addr_t *mapped_top);
++
+ static inline bool kvm_realm_is_private_address(struct realm *realm,
+ 						unsigned long addr)
+ {
+diff --git a/arch/arm64/kvm/mmu.c b/arch/arm64/kvm/mmu.c
+index 6b716c284d73..6a8d3515704a 100644
+--- a/arch/arm64/kvm/mmu.c
++++ b/arch/arm64/kvm/mmu.c
+@@ -450,6 +450,10 @@ static void stage2_flush_vm(struct kvm *kvm)
+ 	struct kvm_memory_slot *memslot;
+ 	int idx, bkt;
+ 
++	/* The RMM requires FWB, so Realm stage-2 mappings need no cache flush. */
++	if (kvm_vm_is_realm(kvm))
++		return;
++
+ 	idx = srcu_read_lock(&kvm->srcu);
+ 	write_lock(&kvm->mmu_lock);
+ 
+@@ -1224,6 +1228,10 @@ void stage2_unmap_vm(struct kvm *kvm)
+ 	struct kvm_memory_slot *memslot;
+ 	int idx, bkt;
+ 
++	/* For realms this is handled by the RMM so nothing to do here */
++	if (kvm_vm_is_realm(kvm))
++		return;
++
+ 	idx = srcu_read_lock(&kvm->srcu);
+ 	mmap_read_lock(current->mm);
+ 	write_lock(&kvm->mmu_lock);
+@@ -1889,6 +1897,64 @@ static int gmem_abort(const struct kvm_s2_fault_desc *s2fd,
+ 	return ret;
+ }
+ 
++static int realm_gmem_abort(const struct kvm_s2_fault_desc *s2fd)
++{
++	struct kvm *kvm = s2fd->vcpu->kvm;
++	bool write_fault = kvm_s2_fault_is_write(s2fd);
++	bool exec_fault = kvm_s2_fault_is_exec(s2fd);
++	bool is_private;
++	enum kvm_pgtable_prot prot = KVM_PGTABLE_PROT_R | KVM_PGTABLE_PROT_W;
++	phys_addr_t mapped_top;
++	kvm_pfn_t pfn;
++	gfn_t gfn;
++	u64 mmu_seq;
++	void *memcache;
++	int ret;
++
++	memcache = get_mmu_memcache(s2fd->vcpu);
++	ret = topup_mmu_memcache(s2fd->mmu, memcache);
++	if (ret)
++		return ret;
++
++	gfn = kvm_gfn_from_fault(kvm, s2fd->fault_ipa);
++	is_private = kvm_realm_is_private_address(&kvm->arch.realm,
++						  s2fd->fault_ipa);
++	VM_WARN_ON_ONCE(write_fault && exec_fault);
++	VM_WARN_ON_ONCE(is_private && kvm_s2_fault_is_perm(s2fd));
++
++	mmu_seq = kvm->mmu_invalidate_seq;
++	/* Pairs with the smp_wmb() in kvm_mmu_invalidate_end(). */
++	smp_rmb();
++
++	if (is_private != kvm_gmem_is_private_gfn(kvm, gfn)) {
++		kvm_prepare_memory_fault_exit(s2fd->vcpu, gfn_to_gpa(gfn),
++					      PAGE_SIZE, write_fault, exec_fault,
++					      is_private);
++		return -EFAULT;
++	}
++
++	ret = kvm_gmem_get_pfn(kvm, s2fd->memslot, gfn, &pfn, NULL);
++	if (ret) {
++		kvm_prepare_memory_fault_exit(s2fd->vcpu, gfn_to_gpa(gfn),
++					      PAGE_SIZE, write_fault, exec_fault,
++					      is_private);
++		return ret;
++	}
++
++	kvm_fault_lock(kvm);
++	if (mmu_invalidate_retry(kvm, mmu_seq)) {
++		ret = -EAGAIN;
++	} else {
++		ret = realm_map_ipa(kvm, s2fd->fault_ipa, pfn, PAGE_SIZE,
++				    prot, memcache, &mapped_top);
++		if (mapped_top > s2fd->fault_ipa)
++			ret = 0;
++	}
++	kvm_fault_unlock(kvm);
++
++	return ret == -EAGAIN ? 0 : ret;
++}
++
+ static int protected_pkvm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
+ {
+ 	unsigned int flags = FOLL_HWPOISON | FOLL_LONGTERM | FOLL_WRITE;
+@@ -2049,7 +2115,8 @@ static int kvm_s2_fault_get_vma_info(const struct kvm_s2_fault_desc *s2fd,
+ 	 * mapping size to ensure we find the right PFN and lay down the
+ 	 * mapping in the right place.
+ 	 */
+-	s2vi->gfn = ALIGN_DOWN(s2fd->fault_ipa, s2vi->vma_pagesize) >> PAGE_SHIFT;
++	s2vi->gfn = kvm_gfn_from_fault(kvm, ALIGN_DOWN(s2fd->fault_ipa,
++						       s2vi->vma_pagesize));
+ 
+ 	s2vi->mte_allowed = kvm_vma_mte_allowed(vma);
+ 
+@@ -2296,8 +2363,66 @@ static int kvm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
+ 	return ret;
+ }
+ 
++static int realm_s2_fault_map(const struct kvm_s2_fault_desc *s2fd,
++			      const struct kvm_s2_fault_vma_info *s2vi,
++			      enum kvm_pgtable_prot prot,
++			      void *memcache,
++			      struct kvm_s2_fault_result *result)
++{
++	struct kvm *kvm = s2fd->vcpu->kvm;
++	bool writable = prot & KVM_PGTABLE_PROT_W;
++	phys_addr_t mapped_top = 0, map_start = 0;
++	long mapping_size = s2vi->vma_pagesize;
++	kvm_pfn_t pfn = s2vi->pfn;
++	gfn_t gfn = s2vi->gfn;
++	int ret = -EAGAIN;
++
++	kvm_fault_lock(kvm);
++	if (mmu_invalidate_retry(kvm, s2vi->mmu_seq))
++		goto out_unlock;
++
++	if (mapping_size == PAGE_SIZE && s2vi->max_map_size != PAGE_SIZE) {
++		mapping_size = transparent_hugepage_adjust(s2fd, &pfn, &gfn);
++		if (mapping_size < 0) {
++			ret = mapping_size;
++			goto out_unlock;
++		}
++	}
++
++	map_start = ALIGN_DOWN(s2fd->fault_ipa, mapping_size);
++	ret = realm_map_ipa(kvm, s2fd->fault_ipa, pfn, mapping_size,
++			    prot, memcache, &mapped_top);
++	if (mapped_top > s2fd->fault_ipa)
++		ret = 0;
++
++out_unlock:
++	/* A partial writable mapping still requires the backing folio to be dirty. */
++	kvm_release_faultin_page(kvm, s2vi->page, mapped_top <= map_start,
++				 writable);
++	kvm_fault_unlock(kvm);
++
++	if (ret == -EAGAIN)
++		return result ? ret : 0;
++
++	if (result && !ret) {
++		if (mapped_top == map_start + mapping_size)
++			result->mapping_size = mapping_size;
++		else
++			result->mapping_size = PAGE_SIZE;
++	}
++
++	return ret;
++}
++
++typedef int (*kvm_s2_fault_map_fn)(const struct kvm_s2_fault_desc *s2fd,
++				   const struct kvm_s2_fault_vma_info *s2vi,
++				   enum kvm_pgtable_prot prot,
++				   void *memcache,
++				   struct kvm_s2_fault_result *result);
++
+ static int user_mem_abort(const struct kvm_s2_fault_desc *s2fd,
+-			  struct kvm_s2_fault_result *result)
++			  struct kvm_s2_fault_result *result,
++			  kvm_s2_fault_map_fn fault_map)
+ {
+ 	bool perm_fault = kvm_s2_fault_is_perm(s2fd);
+ 	struct kvm_s2_fault_vma_info s2vi = {};
+@@ -2306,13 +2431,14 @@ static int user_mem_abort(const struct kvm_s2_fault_desc *s2fd,
+ 	int ret;
+ 
+ 	/*
+-	 * Permission faults just need to update the existing leaf entry,
+-	 * and so normally don't require allocations from the memcache. The
+-	 * only exception to this is when dirty logging is enabled at runtime
+-	 * and a fault needs to collapse a block entry into a table.
+-	 * Under pKVM a permission fault can also collapse pages into a block,
+-	 * which needs a fresh mapping object, and the hypervisor requires the
+-	 * min-pages memcache even when the install allocates nothing.
++	 * Permission faults normally only update an existing leaf entry, so
++	 * they do not require allocations from the memcache. The exceptions are:
++	 * - Dirty logging can be enabled at runtime, requiring a block entry
++	 *   to be collapsed into a table.
++	 * - Realms can require new RTT levels when replacing a mapping.
++	 * - Under pKVM, a permission fault can collapse pages into a block,
++	 *   requiring a fresh mapping object. The hypervisor also requires the
++	 *   min-pages memcache even when the install allocates nothing.
+ 	 */
+ 	memcache = get_mmu_memcache(s2fd->vcpu);
+ 	if (!perm_fault || memslot_is_logging(s2fd->memslot) ||
+@@ -2339,7 +2465,7 @@ static int user_mem_abort(const struct kvm_s2_fault_desc *s2fd,
+ 		return ret;
+ 	}
+ 
+-	return kvm_s2_fault_map(s2fd, &s2vi, prot, memcache, result);
++	return fault_map(s2fd, &s2vi, prot, memcache, result);
+ }
+ 
+ static int kvm_vm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
+@@ -2351,7 +2477,25 @@ static int kvm_vm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
+ 	if (kvm_slot_has_gmem(s2fd->memslot))
+ 		return gmem_abort(s2fd, NULL);
+ 	else
+-		return user_mem_abort(s2fd, NULL);
++		return user_mem_abort(s2fd, NULL, kvm_s2_fault_map);
++}
++
++static int __maybe_unused realm_mem_abort(const struct kvm_s2_fault_desc *s2fd)
++{
++	struct kvm *kvm = s2fd->vcpu->kvm;
++
++	VM_WARN_ON_ONCE(kvm_s2_fault_is_perm(s2fd) &&
++			!esr_abt_is_write_fault(s2fd->esr) &&
++			!kvm_s2_fault_is_exec(s2fd));
++
++	if (kvm_realm_is_private_address(&kvm->arch.realm, s2fd->fault_ipa) &&
++	    !kvm_slot_has_gmem(s2fd->memslot))
++		return -EINVAL;
++
++	if (kvm_slot_has_gmem(s2fd->memslot))
++		return realm_gmem_abort(s2fd);
++	else
++		return user_mem_abort(s2fd, NULL, realm_s2_fault_map);
+ }
+ 
+ /* Resolve the access fault by making the page young again. */
+@@ -2556,7 +2700,7 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
+ 		nested = &nested_trans;
+ 	}
+ 
+-	gfn = ipa >> PAGE_SHIFT;
++	gfn = kvm_gfn_from_fault(kvm, ipa);
+ 	memslot = gfn_to_memslot(kvm, gfn);
+ 	hva = gfn_to_hva_memslot_prot(memslot, gfn, &writable);
+ 	write_fault = esr_abt_is_write_fault(esr);
+@@ -2600,7 +2744,7 @@ int kvm_handle_guest_abort(struct kvm_vcpu *vcpu)
+ 		 * of the page size.
+ 		 */
+ 		ipa |= FAR_TO_FIPA_OFFSET(kvm_vcpu_get_hfar(vcpu));
+-		ret = io_mem_abort(vcpu, ipa);
++		ret = io_mem_abort(vcpu, kvm_gpa_from_fault(kvm, ipa));
+ 		goto out_unlock;
+ 	}
+ 
+@@ -3104,7 +3248,7 @@ static long __pre_fault_s2(struct kvm_s2_mmu *mmu, struct kvm_vcpu *vcpu,
+ 	if (is_gmem)
+ 		ret = gmem_abort(&s2fd, &result);
+ 	else
+-		ret = user_mem_abort(&s2fd, &result);
++		ret = user_mem_abort(&s2fd, &result, kvm_s2_fault_map);
+ 	if (IS_ERR_VALUE(ret))
+ 		return ret;
+ 	return result.mapping_size;
+diff --git a/arch/arm64/kvm/rmi.c b/arch/arm64/kvm/rmi.c
+index dd518aed5cd0..42fef721d3a9 100644
+--- a/arch/arm64/kvm/rmi.c
++++ b/arch/arm64/kvm/rmi.c
+@@ -480,6 +480,291 @@ void kvm_realm_unmap_range_filter(struct kvm *kvm, unsigned long start,
+ 	}
+ }
+ 
++static unsigned long addr_range_desc(struct realm *realm,
++				     unsigned long ipa, unsigned long phys,
++				     unsigned long size, unsigned long state)
++{
++	unsigned long count = 1;
++	unsigned long out;
++	int rmi_size;
++
++	for (rmi_size = KVM_PGTABLE_LAST_LEVEL - realm->start_level;
++	     rmi_size >= 0; rmi_size--) {
++		unsigned long entry_size = rmi_addr_block_size_to_bytes(rmi_size);
++
++		if (size >= entry_size && IS_ALIGNED(ipa, entry_size) &&
++		    IS_ALIGNED(phys, entry_size))
++			break;
++	}
++
++	if (rmi_size == 0) {
++		/*
++		 * Stop at the next block boundary so that a later iteration can
++		 * use a larger mapping when both addresses are aligned.
++		 */
++		count = MIN(size >> PAGE_SHIFT, PTRS_PER_PTE - 1);
++		count = min(count, (PMD_SIZE - (ipa & (PMD_SIZE - 1))) >> PAGE_SHIFT);
++		count = min(count, (PMD_SIZE - (phys & (PMD_SIZE - 1))) >> PAGE_SHIFT);
++	}
++
++	WARN_ON(phys & ~PAGE_MASK);
++
++	out = FIELD_PREP(RMI_ADDR_RANGE_BLOCK_SIZE_MASK, rmi_size) |
++	      FIELD_PREP(RMI_ADDR_RANGE_COUNT_MASK, count) |
++	      FIELD_PREP(RMI_ADDR_RANGE_STATE_MASK, state);
++	out |= phys & PAGE_MASK;
++
++	return out;
++}
++
++static unsigned long addr_range_desc_size(unsigned long range_desc)
++{
++	return RMI_ADDR_RANGE_COUNT(range_desc) *
++		rmi_addr_block_size_to_bytes(RMI_ADDR_RANGE_BLOCK_SIZE(range_desc));
++}
++
++/* Allow one retry per RTT level, plus two for replacement or a race. */
++#define REALM_MAP_MAX_RETRIES	(KVM_PGTABLE_LAST_LEVEL + 2)
++
++static int realm_map_protected(struct kvm *kvm,
++			       unsigned long ipa,
++			       kvm_pfn_t pfn,
++			       unsigned long map_size,
++			       struct kvm_mmu_memory_cache *memcache,
++			       phys_addr_t *mapped_top)
++{
++	struct realm *realm = &kvm->arch.realm;
++	phys_addr_t phys = __pfn_to_phys(pfn);
++	phys_addr_t rd = realm->rd_phys;
++	phys_addr_t delegated_phys;
++	unsigned long ipa_top;
++	unsigned int retries = 0;
++	long ret = 0;
++
++	lockdep_assert_held_write(&kvm->mmu_lock);
++
++	if (WARN_ON(!IS_ALIGNED(map_size, PAGE_SIZE) ||
++		    !IS_ALIGNED(ipa, map_size)))
++		return -EINVAL;
++
++	if (rmi_delegate_range(phys, map_size, &delegated_phys)) {
++		if (delegated_phys == phys) {
++			/*
++			 * Another vCPU likely raced to delegate and map the page, but
++			 * it may also be delegated without a mapping after an error.
++			 * Try to map the page rather than assume it is already mapped.
++			 */
++			map_size = PAGE_SIZE;
++		} else {
++			/* Partial delegation - map as much as we can */
++			map_size = delegated_phys - phys;
++		}
++	}
++
++	ipa_top = ipa + map_size;
++
++	while (ipa < ipa_top) {
++		unsigned long flags = RMI_ADDR_TYPE_SINGLE;
++		unsigned long range_desc = addr_range_desc(realm, ipa, phys,
++							   ipa_top - ipa,
++							   RMI_OP_MEM_DELEGATED);
++		unsigned long call_top = ipa + addr_range_desc_size(range_desc);
++		unsigned long out_top;
++
++		ret = rmi_rtt_data_map(rd, ipa, call_top, flags, range_desc,
++				       &out_top);
++		if (ret < 0)
++			goto err_undelegate;
++
++		if (RMI_RESULT_STATUS(ret) == RMI_ERROR_RTT) {
++			/* Create missing RTTs and retry */
++			int level = RMI_RESULT_DATA_LEVEL(ret);
++			int req_level = KVM_PGTABLE_LAST_LEVEL -
++				RMI_ADDR_RANGE_BLOCK_SIZE(range_desc);
++
++			if (++retries > REALM_MAP_MAX_RETRIES ||
++			    level < realm->start_level || level >= req_level) {
++				ret = -ENXIO;
++				goto err_undelegate;
++			}
++			ret = realm_create_rtt_levels(realm, ipa, level,
++						      req_level,
++						      memcache);
++			if (ret)
++				goto err_undelegate;
++
++			continue;
++		}
++
++		if (ret) {
++			ret = RMI_RESULT_STATUS(ret) == RMI_BLOCKED ? -EAGAIN : -ENXIO;
++			goto err_undelegate;
++		}
++
++		/* An IRQ can stop the RMM before it maps the first entry. */
++		if (out_top == ipa) {
++			ret = -EAGAIN;
++			goto err_undelegate;
++		}
++		if (WARN_ON_ONCE(out_top < ipa || out_top > call_top)) {
++			ret = -ENXIO;
++			goto err_undelegate;
++		}
++
++		phys += out_top - ipa;
++		ipa = out_top;
++		*mapped_top = ipa;
++		retries = 0;
++	}
++
++	return 0;
++
++err_undelegate:
++	/*
++	 * Only release unmapped granules covered by delegation progress.
++	 * mmu_lock excludes other mappings until cleanup completes. If a
++	 * previous fault already mapped the granule, delegation made no
++	 * progress and there is nothing to undelegate.
++	 */
++	if (phys < delegated_phys &&
++	    WARN_ON(rmi_undelegate_range(phys, delegated_phys - phys))) {
++		/* Progress is unknown, so pin the whole range. */
++		for (; phys < delegated_phys; phys += PAGE_SIZE)
++			get_page(phys_to_page(phys));
++	}
++	return ret < 0 ? ret : -ENXIO;
++}
++
++static int realm_map_unprotected(struct kvm *kvm,
++				 unsigned long ipa,
++				 kvm_pfn_t pfn,
++				 unsigned long size,
++				 enum kvm_pgtable_prot prot,
++				 struct kvm_mmu_memory_cache *memcache,
++				 phys_addr_t *mapped_top)
++{
++	struct realm *realm = &kvm->arch.realm;
++	unsigned long attr, flags = 0;
++	phys_addr_t rd = realm->rd_phys;
++	phys_addr_t phys = __pfn_to_phys(pfn);
++	unsigned long ipa_top = ipa + size;
++	unsigned int retries = 0;
++	long ret;
++
++	if (WARN_ON(!IS_ALIGNED(size, PAGE_SIZE)))
++		return -EINVAL;
++
++	switch (prot & (KVM_PGTABLE_PROT_DEVICE | KVM_PGTABLE_PROT_NORMAL_NC)) {
++	case KVM_PGTABLE_PROT_DEVICE | KVM_PGTABLE_PROT_NORMAL_NC:
++		return -EINVAL;
++	case KVM_PGTABLE_PROT_DEVICE:
++		attr = MT_S2_FWB_DEVICE_nGnRE;
++		break;
++	case KVM_PGTABLE_PROT_NORMAL_NC:
++		attr = MT_S2_FWB_NORMAL_NC;
++		break;
++	default:
++		attr = MT_S2_FWB_NORMAL;
++	}
++
++	flags |= FIELD_PREP(RMI_RTT_UNPROT_MAP_FLAGS_MEMATTR_MASK, attr);
++
++	/*
++	 * An instruction fetch from an unprotected IPA takes a Synchronous
++	 * External Abort in the Realm. KVM never handles an execute permission
++	 * fault for an unprotected mapping.
++	 */
++	if (prot & KVM_PGTABLE_PROT_R)
++		flags |= FIELD_PREP(RMI_RTT_UNPROT_MAP_FLAGS_S2AP_MASK, RMI_S2AP_DIRECT_READ);
++	if (prot & KVM_PGTABLE_PROT_W)
++		flags |= FIELD_PREP(RMI_RTT_UNPROT_MAP_FLAGS_S2AP_MASK, RMI_S2AP_DIRECT_WRITE);
++
++	/* TODO: Batch mappings with RMI_ADDR_TYPE_LIST. */
++	flags |= RMI_ADDR_TYPE_SINGLE;
++
++	while (ipa < ipa_top) {
++		unsigned long range_desc = addr_range_desc(realm, ipa, phys,
++							   ipa_top - ipa,
++							   RMI_OP_MEM_UNDELEGATED);
++		unsigned long call_top = ipa + addr_range_desc_size(range_desc);
++		unsigned long out_top;
++
++		ret = rmi_rtt_unprot_map(rd, ipa, call_top, flags, range_desc,
++					 &out_top);
++		if (ret < 0)
++			return ret;
++
++		if (ret) {
++			/* Create missing RTTs and retry */
++			int level = RMI_RESULT_DATA_LEVEL(ret);
++			int req_level = KVM_PGTABLE_LAST_LEVEL -
++				RMI_ADDR_RANGE_BLOCK_SIZE(range_desc);
++
++			if (RMI_RESULT_STATUS(ret) == RMI_BLOCKED)
++				return -EAGAIN;
++			if (RMI_RESULT_STATUS(ret) != RMI_ERROR_RTT ||
++			    ++retries > REALM_MAP_MAX_RETRIES ||
++			    level < realm->start_level)
++				return -ENXIO;
++
++			/* Replace an existing mapping to update its permissions. */
++			if (level >= req_level) {
++				realm_unmap_shared_range(kvm, ipa, ipa_top, false,
++							 memcache);
++				continue;
++			}
++
++			ret = realm_create_rtt_levels(realm, ipa, level,
++						      req_level,
++						      memcache);
++			if (ret)
++				return ret;
++
++			continue;
++		}
++
++		/* Retry the fault after releasing mmu_lock to service the IRQ. */
++		if (out_top == ipa)
++			return -EAGAIN;
++		if (WARN_ON_ONCE(out_top < ipa || out_top > call_top))
++			return -ENXIO;
++
++		phys += out_top - ipa;
++		ipa = out_top;
++		*mapped_top = ipa;
++		retries = 0;
++	}
++
++	return 0;
++}
++
++int realm_map_ipa(struct kvm *kvm, phys_addr_t ipa,
++		  kvm_pfn_t pfn, unsigned long map_size,
++		  enum kvm_pgtable_prot prot,
++		  struct kvm_mmu_memory_cache *memcache,
++		  phys_addr_t *mapped_top)
++{
++	struct realm *realm = &kvm->arch.realm;
++
++	if (kvm_realm_state(kvm) != REALM_STATE_ACTIVE) {
++		*mapped_top = 0;
++		return -EBUSY;
++	}
++
++	ipa = ALIGN_DOWN(ipa, map_size);
++	*mapped_top = ipa;
++	if (!kvm_realm_is_private_address(realm, ipa)) {
++		return realm_map_unprotected(kvm, ipa, pfn, map_size, prot,
++					    memcache, mapped_top);
++	}
++
++	/* It's impossible to map protected pages read-only. */
++	if (WARN_ON(!(prot & KVM_PGTABLE_PROT_W)))
++		return -EFAULT;
++	return realm_map_protected(kvm, ipa, pfn, map_size, memcache,
++				   mapped_top);
++}
++
+ void kvm_destroy_realm(struct kvm *kvm)
+ {
+ 	struct realm *realm = &kvm->arch.realm;
 -- 
-Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>
+2.43.0
 
