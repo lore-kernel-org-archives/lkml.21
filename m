@@ -1,112 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797427658;
-	b=wySi8uP5l3fjUvXtsyvm/SIVK2hEERm3KflroaZgx3uYjuO7kcyur28yw+w2bB8qhgnK
-	 YqclLQAHkSzM3uJbDFWqDpEmS0SmOq7NgDH/zdbfFbwrzk8qftYPIHBTmKFE1HBVMHGm0
-	 ozubFvJtTGUCsqbf1hIEX2RHRzUdjLTSufnkOM6tClD//Sbf8BwoElchagJG0CKoBRn0T
-	 UgXBZlzVR4H/d4XC24+GgeE2VLkiS0OobiW6YSbK724oPOlvLzoMQVeuU/4Tsp64WLYnz
-	 Ak5pMbK4K9NYQOJRxU08n4kariL7vP5EJBsn/+P3wmGISha3e4a4F0zjSoSmS7w8AVA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797427658;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=C1UU7UiCcMzUsIgLW3ooSzEUPyCPpjr1+z+hkpMeC/0=;
-	b=5adH11g+PZp1p6NGb9pC6VY3ynakV5KRvBb4GCwJPF1mRghkpL0FZGnict/GPefCE6q/
-	 tjlCoyvrjJPX2yhrTirzEk6lf6sixdI8TqiXnG63icKwylsnVNFmJcRmkeRV+fp5ouxkM
-	 teivlN56FEnIwB68ZrWrs0598Ri1k+LFPqMzSvF+YD8fl5YAxd7jf2GooiFD/WjRE8NJ8
-	 C5LoJl1w1L94u4pU9MbketO+4ZM3lo/e5oVNKu2OhDAanGHUUh9c1lt9E36lTQQEZm9I6
-	 GcD9KC2lFh7Bw/LAlfeNdqaXzOu2k+Jx99LRzS57RSK2ZG5yJmAQEBLrEbb7nGDTdAg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AKMVq+KF;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M5as1TY4;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797427678;
+	b=bQZf7P8GqYFbDDvSmNrTSat2CN09TK7c80Ou694Sztet1rM9y+XD40Y1Pw2BPcETnEUk
+	 yqEF1tdGiGbhyh/1EUyQfnotzRAGbDgP6VChEFPZR+Y/SyfaIN9EWx3YO0USJXYZ/S8eO
+	 yCBqsztfYNMFtafZBSdeKV/WMS5zkEZ1BiPVpXYx717oJLrYbr1obuIb5QeVCuu83PaSl
+	 KsrpyrfktTE2838Zgeo3jagCNYRiS0l/QvHpY/aEXXHqltD1uN9RLV6AfpMwDnoPgrRL0
+	 +rLINd9Cwl+zgq7gmMWevtcOB6Kg4hwr//0CjPwSU2yKXN7rXnBkNVCVOTazSLw+T7g==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427678;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fb3jO0Ny8o4TE3EPlW5fRSoR1zysCcAcOZcMviTjB3E=;
+	b=qqiusuFwefuHv8Edxc0TlKra0jJU629pBKvATsxV+SntA8otUATPw4nTPkE9IZHDZPh2
+	 oGQE56mYPkndYql1Odil2EPJat3Hjz6w6S3T+meXyMdLeXCZL07TUf5YPtRIcZatw5N2m
+	 Alf7jU/WDsdkz5HusvFN/1X7gd3SdFQ7PecxjYiy/Sek8oiXSAXlMsg+YrAXxWIein6BB
+	 eWyg+m3MbPjE7HxtXG9vcVY2GOwm+8fQnnqkpckdBAd7cMiGWwzD969hXS8pGerHYVAiP
+	 LcNWYJafdROXrHm/QgJ3jc4vV47J6FBiQHLKG33CnxJhYsg8mULGre4wKxxZ3rwbh6A==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DJVRVBz0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF559606A338;
+	Wed, 16 Dec 2026 13:27:57 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DJVRVBz0
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797427677;
+	b=xughVkGnDssXHLJWEtd5sDaPo9LbElJnw4Fr4Lz3ERJuWgUpol9ZbG5qW28vlOT3CbfD
+	 mbmWBZz4mlKkiH53kSjSD+qbOBvdPF1c5mRJ5euY2KuXXyddnLTVUv1195sCyR8l9BuvN
+	 YQTQTWWNu0iIFNFIiGK2eBydw9ZZHPJLFhTl0mvHyxIb2NzFnpQtyC+lkckq2OBH4dhxo
+	 z/QDsByN4FfdKy9UIEAdmF5d5+iII/Iy5UMk6d1SqZ6wXnXKHYoBSn6OdGs8fLG5As7tz
+	 OgbmxQikYRObDPTmFs2T6BkFyik1HqC7Rgq5hy0oWGc3qzS4vhCsTj36mv+/AK3FQNQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797427677;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=fb3jO0Ny8o4TE3EPlW5fRSoR1zysCcAcOZcMviTjB3E=;
+	b=VqxvV1B2k28L6NjGJPg2KmCKFz/LgF30TiVe4DovNZySIcBiCHRo0AcbUBDiUO/gPF1/
+	 NPLer6cLguB4yDDnIKJHCuL0ie50Ef9iVtidOcaedxGD7l13iEVHTfkPGlZysgyRkg+x5
+	 m0+D2rVgRJSwkXWQD50vYWIzqIF9tqQVchZDa+/i82ij1M2JIyRsRzCRRPNptWaJ9aTvX
+	 DOV/flJZGpoXrCPG/bLr79H89oqC7ko/hqSSN/ZSYUC7+yFrYl2ZzJPjgMHjnrz1fFhco
+	 3luB/gjiIVqeer2n4VH9wNsRwBzpMF0qkszXX8eO9M5hCWkUVgqcr2Hq602K1iMvgZw==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 76F22606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:27:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 76F22606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=AKMVq+KF;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=M5as1TY4
-Received: from pps.filterd (m0279863.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBb5Qq3380507
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:27:38 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	C1UU7UiCcMzUsIgLW3ooSzEUPyCPpjr1+z+hkpMeC/0=; b=AKMVq+KFt6qDnUFr
-	CWYVSlxOb8mxSH+fTu9JtoU0sItAcPGwCLpDbfCnyPhnkgn4XrivwrJCFttMarSf
-	whR6f424CI17kzgzPnrF9Syj0sCzOPkzgjvx1wRMCPzd2Dkw7rLGjq/ZN2mP1+3a
-	gG1CuPdJ01JE9yPwnP6BNxPLqiSWe2FA0UJahjI8AR9d7xCFbB64fYrIUJ8oqWwA
-	D5z5w4djmmRdYBLKfbF8SZYmbwLqVEL+bIMz+TpS24pefgv+6/zEZVv3QlvTP+83
-	/Uyo3cIbG1HLTxcm4ueQsPRjyL2psC/9KX2f5Tf4ae2HED4s1qqMVT54ZQQAJ8px
-	SBAKLg==
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkq9a99p3-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:27:37 +0000 (GMT)
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdd9fa2a558so1687470a12.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:27:37 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797427657; x=1798032457; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=C1UU7UiCcMzUsIgLW3ooSzEUPyCPpjr1+z+hkpMeC/0=;
-        b=M5as1TY4guj9nf8AMrJ1VECTrQc/6xNXbvjOQtpFPyBB1vX6L1Wc4L1XJF+2bw0JBe
-         NWb6Imdjy6KfwL61J6gVSqmqUD9igacdTjEwR7Vmp3zwQIW0ispW9ZfYfZpqdXYzbMf8
-         z5I6NQSMBWWXXEtOCiR4e0V+86JfRjTfEOitGS9M46X2CYf4SS4nXLAy3TDLuMol0hsN
-         Jfw3PHzFJOvRXAQjEy3CjA9CdwMNmZQTNN7+8Mzsnnjbhuvt7RHdNT/va2+Ql3orsprE
-         KHIeqMej1Ecp6eEoK+j2hxJjqAtnlpJU6XWWC9MW6QvQBITIYF/0QlDVhtmV0x3O7oZj
-         4X2A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797427657; x=1798032457;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=C1UU7UiCcMzUsIgLW3ooSzEUPyCPpjr1+z+hkpMeC/0=;
-        b=SrEIC+YnoeROpk7IevPoP+16pwG3oDyqTp23Mk+T+o0wQGSPRDgJo3xkkj5+ZAZpWN
-         +RRODLkORPFPgqh1KvdJYldnBx3AlF76/N4HeJzCTuEdWMw6EUWwSQFJAmLkVky9noQ0
-         JySYfje5Y9zj8Ec73ffciz2ZZcZ/3hbZDK82jqZk99X78EEEibUKd1ZsH4lSSg0fKPVz
-         wzynr64jAfvXM7opK3jx+6vA799C6t/C7Vo9y05GcUIWyHRwzLgIDDkKzZ0AeVyQKvqf
-         yz0Z7ZS60MN6GYBXhekFt1ncLuCxiU8VuOVHKmXo0d2RLKnJQ0udL4FnhTTuLMN5E8h/
-         uXfA==
-X-Forwarded-Encrypted: i=1; AL+hErHA8jObs9u05FagtZhb5pYlyWK88yp0QKVeLNvKr/O4KUTJtQ7zoi65lWRoeYFJoRiicxfScjQLPdQ380Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGXpWowEeEH7y3KLqIUKu2ZDGi6RLEF4w9bkAltw9pVAFsBVn82
-	Ua8x/qRC3z8JZh4B8M5ex0pT6j26PihrEdo0GbVjXV+iAR5Cjv1724cjDrHVTaoz1OBVZ99WqrB
-	hImZVxeHuoAk/1ocoh1G4TcJzgjF2qYdms8USQuGvRO/WfBoQ8fRjymDD4tEP1l2niYo=
-X-Gm-Gg: AZFdTZe8w431lJFLh/psuatQr0ZNbRVD9vI+vSEq66alkH2K6UAtQHIuSgbllIrAMuK
-	eMqVjQo7k8mOdFIFaAn9n6BS7A/vYBTblZuqXO3EWVHb53ypMDdlGT+DGceZEP4RQkW4OJnfiVh
-	jIY1d5hA8579W7jFsWsHk4yzEyR1ODyOHiGhzZdVvJ/7VR+Z1AC56ZyawjEzT/Fb9383wR/siLM
-	Swn9jsigX5Y0ZCy0dFg2LEMWioQWFdgy639k+9DbCmpZNx4XQlJ7XMMMCj6tR12+rVFLbDWDGDT
-	VvmphTuW6qGV1mmvVNY5sFAaBgB9F2/OV0zouF5EN04uM70s7Wmx9i/E5ZXtHSX85T8ThBR3cry
-	5nVqrC1Ds1kO7Nr1Vy+4YolhKJfMt8D8YoBAn3eWxSqocZRhC6HCn1RZA4DTysc5WG1LlMUTlKF
-	bMr1FPnSUkhCOwvSU33g==
-X-Received: by 2002:a05:6300:210b:b0:41c:4cea:f06 with SMTP id adf61e73a8af0-4285fc9ce2cmr2364173637.51.1797427657150;
-        Wed, 16 Dec 2026 05:27:37 -0800 (PST)
-X-Received: by 2002:a05:6300:210b:b0:41c:4cea:f06 with SMTP id adf61e73a8af0-4285fc9ce2cmr2364148637.51.1797427656490;
-        Wed, 16 Dec 2026 05:27:36 -0800 (PST)
-Received: from [192.168.2.4] ([183.83.173.126])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae658d6sm2701752a12.9.2026.12.16.05.27.31
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 05:27:36 -0800 (PST)
-Message-ID: <4361bbfe-3354-47a5-a4e7-f7c3ac2fc1e2@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 18:57:28 +0530
+	by smtp.kernel.org (Postfix) with ESMTPS id A86DD1F01565;
+	Wed, 16 Dec 2026 13:27:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797427677;
+	bh=fb3jO0Ny8o4TE3EPlW5fRSoR1zysCcAcOZcMviTjB3E=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=DJVRVBz08GGcHzFRZvyS/Uw1wzirfqoyB3Qvb3kuLSZ90JFvD5byHcNn3+YZvPKhY
+	 jpP47StYLR/B82pDlMI0mUJE6SwzKaWzlO+Pe2InvfnycPKnRj2ah2amUXWogNZJ3w
+	 jL5uBMCW4iF8TXDas3ljGQG8LOhY8Z5RSA/r9FH4d6IvA56fAHaMUzvUIo47xK6Dvi
+	 7BQbQhFw7Cr093SRE8PIcBY0e0ny6JNTjx5/7HtruH9uTwKFNU1RU3zQeaUBqOUTqh
+	 UveUDQsP/r9CqFMDPWFFse3US2piXJ5ZB4Z1K/X0UhyTNLEdzDJ7J6jo0j37TP83h+
+	 dHjwjZMu/P4hQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 35AE654704;
+	Wed, 16 Dec 2026 13:27:56 +0000 (UTC)
+From: Ziqiang Xia via B4 Relay <devnull+xiazq123666.gmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 05:27:55 -0800
+Subject: [PATCH v5 2/2] platform/x86: Add Emdoor Intel EWMI platform driver
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -116,99 +82,654 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 1/3] dt-bindings: soc: qcom: Describe Qualcomm SPEL
- hardware
-To: Krzysztof Kozlowski <krzk@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>,
-        "Rafael J. Wysocki" <rafael@kernel.org>,
-        Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
-        Troels Vognbjerg <hekatombe@gmail.com>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
-        Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
-        Abel Vesa <abel.vesa@oss.qualcomm.com>
-References: <20261215-qcom_spel_driver_upstream-v6-0-ba9d6842bd2c@oss.qualcomm.com>
- <20261215-qcom_spel_driver_upstream-v6-1-ba9d6842bd2c@oss.qualcomm.com>
- <eeb7dc40-d73b-4291-b635-032461832447@kernel.org>
-Content-Language: en-US
-From: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
-In-Reply-To: <eeb7dc40-d73b-4291-b635-032461832447@kernel.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-emdoor-intel-wmi-rfc-v5-2-a1d558db9ee1@gmail.com>
+References: <20261216-emdoor-intel-wmi-rfc-v5-0-a1d558db9ee1@gmail.com>
+In-Reply-To: <20261216-emdoor-intel-wmi-rfc-v5-0-a1d558db9ee1@gmail.com>
+To: Armin Wolf <W_Armin@gmx.de>, Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Guenter Roeck <linux@roeck-us.net>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-hwmon@vger.kernel.org, Ziqiang Xia <xiazq123666@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797427674; l=18563;
+ i=xiazq123666@gmail.com; s=20261113; h=from:subject:message-id;
+ bh=9VFd502LmYh9GrYOn0r/mBu596hvG+nwaNCcKlS43SE=;
+ b=lYgkNUs+OdEBhvXIDaRHAabNeOQtj52Mt63flEr4bAPX0k1l4iNmjeb5aqb7HN9ZelCvfWZF6
+ f+0NhaTVj8ZDNuQU4xuSEjplE6SiH6fNbLDWnfwkdXX5wihk8fEBgzZ
+X-Developer-Key: i=xiazq123666@gmail.com; a=ed25519;
+ pk=mrJQOUoyemvqamFAwqXZF59Z8eZnI11ZI+BEtDNxq7Q=
+X-Endpoint-Received: by B4 Relay for xiazq123666@gmail.com/20261113 with
+ auth_id=1513
+X-Original-From: Ziqiang Xia <xiazq123666@gmail.com>
+Reply-To: xiazq123666@gmail.com
 Content-Transfer-Encoding: 7bit
-X-Authority-Analysis: v=2.4 cv=CIi/zhrD c=1 sm=1 tr=0 ts=6b2291c9 cx=c_pps
- a=Qgeoaf8Lrialg5Z894R3/Q==:117 a=Vr6TMahvwDGgwkmHNE6+8w==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yOCtJkima9RkubShWh1s:22
- a=EUspDBNiAAAA:8 a=wg2axTnUDG2IPDjIJY4A:9 a=QEXdDO2ut3YA:10
- a=x9snwWr2DeNwDh03kgHS:22
-X-Proofpoint-ORIG-GUID: _pvJmxqqg6pWWlUxjI4X-5QiG3YNQpAG
-X-Proofpoint-GUID: _pvJmxqqg6pWWlUxjI4X-5QiG3YNQpAG
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MyBTYWx0ZWRfXxq87uIKY7XWd
- 38rPy3UQAntxikqC9bmnW0/p3nHIRheyQnBEalNajAh2LJoon9HxjGKUb/94SfgbfI5lrWC4e3d
- 1M9dLsqxcvFi50TSMD+K8Tf5/d22YC8=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MyBTYWx0ZWRfX1AHFt86T3s4P
- 4azJtuOkPA6Yv0bdhXoS5DmOyAV+AX+H01t4PaQ5yXJnEfyBUcZItUqdDrl2gaqpvQItGRYYbns
- uqZPHNkV6QtUrwvtXwt/s8mVHEeYzC/eEYgYg80iwAgXqN+kSP4cnOICJKQQsaboqOu1TaIxgIx
- 5JJXkzHM1z9uFR8KFWaSYO1hXs8Ziod+JSpb0bfoGrsixHaqsLoDGRvm+O1jdyMkQ1ZNs5yVqYD
- kNQ0MTS12khwbVC4f55AauOOjhY/mZqgOIvhhjUvBYsGRe5O1YBnsdSFR/Fg+NY2YxYSzMXXQAR
- 0RzFLsLBld5uS7cbatHildlIpGVTdUDZICd2GOKCurYRDXHgsqFoO3bhOvl2BcU3fVptDIgeoCT
- lCx58ZYrskneydBEKYs7m4x4h/ISRCQZVSO+DV7eZ7WIW+OwzgsD67g5AT9sMuKNX/1XUItQoYC
- 2mp3CIZ/jlXBC1Gb00w==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 lowpriorityscore=0 clxscore=1015 bulkscore=0 phishscore=0
- suspectscore=0 malwarescore=0 adultscore=0 spamscore=0 impostorscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160053
 
-Hi Krzysztof,
+From: Ziqiang Xia <xiazq123666@gmail.com>
 
-On 12/16/2026 1:13 PM, Krzysztof Kozlowski wrote:
-> On 15/12/2026 16:13, Manaf Meethalavalappu Pallikunhi wrote:
->> The Qualcomm SPEL (SoC Power and Electrical Limits) is a hardware block
->> that provides power monitoring and limiting capabilities for various
->> power domains in Qualcomm SoCs.
->>
->> SPEL enforces power consumption limits to prevent thermal overload,
->> maintain system stability, and comply with platform power budgets.
->> It provides:
->> - Hardware-enforced power capping with configurable power limits
->> - Time window controls for power averaging
->> - Energy counter monitoring for each power domain
->> - Automatic throttling when power limits are exceeded
->>
->> The hardware supports multiple power domains including system (SYS), SoC,
->> CPU clusters, GPU, memory, and peripheral subsystems, each with independent
->> energy monitoring. Configurable power limits are currently supported on the
->> SYS and SoC domains.
->>
->> Add a DeviceTree binding to describe the SPEL block on Qualcomm's SoC.
->>
->> Signed-off-by: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
->> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
->> Tested-by: Abel Vesa <abel.vesa@oss.qualcomm.com> # ThinkPad T14s Gen 7
->> Tested-by: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com> # Asus ZenBook A16
-> 
-> Drop both.
+Add a pure-WMI platform driver for the Emdoor Intel EWMI (\_SB.EWMI)
+interface (protocol version 1.0.1.0, verified on MECHREVO Wujie 14
+2026 / WUJIE Series-Lark4-LNL, BIOS EM_LNL326_V1.0.19), exposing
+hwmon dual fan tachometers, platform_profile (balanced/performance),
+touchpad_enabled state, and WMI hotkey sparse keymap events without
+direct EC register access.
 
-ACK
+Signed-off-by: Ziqiang Xia <xiazq123666@gmail.com>
+---
+ MAINTAINERS                             |   1 +
+ drivers/platform/x86/Kconfig            |  16 +
+ drivers/platform/x86/Makefile           |   1 +
+ drivers/platform/x86/emdoor-intel-wmi.c | 549 ++++++++++++++++++++++++++++++++
+ 4 files changed, 567 insertions(+)
 
-Thanks,
-Manaf
-> 
-> Please drop the tag, this did not happen. In the future, please add only
-> applicable tags. Otherwise share how this code was executed and tested
-> on the actual hardware (make process, like building code, is obviously
-> not testing).
-> 
-> 
-> Best regards,
-> Krzysztof
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 70c976ffe..1a377dd56 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -9853,6 +9853,7 @@ M:	Ziqiang Xia <xiazq123666@gmail.com>
+ L:	platform-driver-x86@vger.kernel.org
+ S:	Maintained
+ F:	Documentation/ABI/testing/sysfs-bus-wmi-devices-emdoor-ewmi
++F:	drivers/platform/x86/emdoor-intel-wmi.c
+ 
+ EMMC CMDQ HOST CONTROLLER INTERFACE (CQHCI) DRIVER
+ M:	Adrian Hunter <adrian.hunter@intel.com>
+diff --git a/drivers/platform/x86/Kconfig b/drivers/platform/x86/Kconfig
+index b2c6cc923..27ae34206 100644
+--- a/drivers/platform/x86/Kconfig
++++ b/drivers/platform/x86/Kconfig
+@@ -120,6 +120,22 @@ config BITLAND_MIFS_WMI
+ 	  To compile this driver as a module, choose M here: the module will
+           be called bitland-mifs-wmi.
+ 
++config EMDOOR_INTEL_WMI
++	tristate "Emdoor Intel EWMI laptop support"
++	depends on ACPI_WMI
++	depends on HWMON
++	depends on INPUT
++	select ACPI_PLATFORM_PROFILE
++	select INPUT_SPARSEKMAP
++	help
++	  This is a pure-WMI driver for Emdoor Intel EWMI laptops implementing
++	  protocol version 1.0.1.0 (such as the MECHREVO Wujie 14 2026). It
++	  exposes hwmon fan tachometers, platform_profile, touchpad state, and
++	  WMI hotkey events.
++
++	  To compile this driver as a module, choose M here: the module will be
++	  called emdoor-intel-wmi.
++
+ config ACERHDF
+ 	tristate "Acer Aspire One temperature and fan driver"
+ 	depends on ACPI_EC && THERMAL
+diff --git a/drivers/platform/x86/Makefile b/drivers/platform/x86/Makefile
+index 88f45e03e..45adabafb 100644
+--- a/drivers/platform/x86/Makefile
++++ b/drivers/platform/x86/Makefile
+@@ -12,6 +12,7 @@ obj-$(CONFIG_XIAOMI_WMI)		+= xiaomi-wmi.o
+ obj-$(CONFIG_REDMI_WMI)			+= redmi-wmi.o
+ obj-$(CONFIG_GIGABYTE_WMI)		+= gigabyte-wmi.o
+ obj-$(CONFIG_BITLAND_MIFS_WMI)		+= bitland-mifs-wmi.o
++obj-$(CONFIG_EMDOOR_INTEL_WMI)		+= emdoor-intel-wmi.o
+ 
+ # Acer
+ obj-$(CONFIG_ACERHDF)		+= acerhdf.o
+diff --git a/drivers/platform/x86/emdoor-intel-wmi.c b/drivers/platform/x86/emdoor-intel-wmi.c
+new file mode 100644
+index 000000000..997f0c876
+--- /dev/null
++++ b/drivers/platform/x86/emdoor-intel-wmi.c
+@@ -0,0 +1,549 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * Emdoor Intel EWMI platform driver.
++ *
++ * Verified on MECHREVO Wujie 14 2026 (WUJIE Series-Lark4-LNL,
++ * BIOS EM_LNL326_V1.0.19).
++ */
++
++#include <linux/array_size.h>
++#include <linux/bitops.h>
++#include <linux/build_bug.h>
++#include <linux/cleanup.h>
++#include <linux/container_of.h>
++#include <linux/delay.h>
++#include <linux/dev_printk.h>
++#include <linux/device.h>
++#include <linux/devm-helpers.h>
++#include <linux/err.h>
++#include <linux/errno.h>
++#include <linux/hwmon.h>
++#include <linux/input.h>
++#include <linux/input/sparse-keymap.h>
++#include <linux/module.h>
++#include <linux/mutex.h>
++#include <linux/notifier.h>
++#include <linux/platform_profile.h>
++#include <linux/slab.h>
++#include <linux/stddef.h>
++#include <linux/string.h>
++#include <linux/sysfs.h>
++#include <linux/types.h>
++#include <linux/unaligned.h>
++#include <linux/wmi.h>
++#include <linux/workqueue.h>
++
++#define EWMI_METHOD_GUID	"0B30FD67-1B62-4FCA-B10B-50DC7ADE6A39"
++#define EWMI_EVENT_GUID		"0B30FD67-1B62-4FCA-B10B-50DC7ADE6DDD"
++
++#define EWMI_INPUT_SIZE		64
++#define EWMI_OUTPUT_SIZE	256
++
++#define EWMI_GRP_SYSTEM			0x01
++#define EWMI_CMD_GET_VERSION		0x01
++
++#define EWMI_GRP_SENSOR			0x02
++#define EWMI_CMD_GET_FAN_RPM		0x01
++
++#define EWMI_GRP_CONTROL		0x03
++#define EWMI_CMD_GET_TOUCHPAD		0x07
++#define EWMI_CMD_GET_PROFILE		0x09
++#define EWMI_CMD_SET_PROFILE		0x0a
++
++#define EWMI_PROFILE_BALANCED		1
++#define EWMI_PROFILE_PERFORMANCE	2
++
++#define EWMI_EVENT_PROFILE_NOTIFY	0x00
++#define EWMI_EVENT_KBD_BL_OFF		0x20
++#define EWMI_EVENT_KBD_BL_HALF		0x21
++#define EWMI_EVENT_KBD_BL_ON		0x22
++#define EWMI_EVENT_TOUCHPAD_OFF		0x30
++#define EWMI_EVENT_TOUCHPAD_ON		0x31
++#define EWMI_EVENT_PROFILE_BALANCED	0x41
++#define EWMI_EVENT_PROFILE_PERFORMANCE	0x42
++#define EWMI_EVENT_FN_UNLOCK		0x50
++#define EWMI_EVENT_FN_LOCK		0x51
++#define EWMI_EVENT_PROG1		0xa0
++#define EWMI_EVENT_PROG2		0xa1
++#define EWMI_EVENT_PROG3		0xa2
++
++enum {
++	EWMI_PROFILE_RETRIES = 3,
++	EWMI_PROFILE_READBACKS = 2,
++	EWMI_PROFILE_SETTLE_MS = 100,
++};
++
++struct ewmi_reply {
++	u8 reserved[4];
++	u8 status;
++	u8 data[EWMI_OUTPUT_SIZE - 1];
++};
++
++static_assert(sizeof(struct ewmi_reply) == 260);
++
++struct ewmi_method {
++	struct wmi_device *wdev;
++	struct mutex lock; /* Serializes WMCD firmware calls. */
++	struct input_dev *input;
++	struct mutex input_lock; /* Serializes input press/release sequences. */
++	struct device *profile;
++	struct notifier_block event_nb;
++	struct work_struct profile_work;
++	bool profile_dirty; /* A partial set must not become a successful no-op. */
++};
++
++static BLOCKING_NOTIFIER_HEAD(ewmi_event_chain);
++
++/*
++ * WMCD returns Package(Buffer(4), Buffer(256)). The WMI core marshals
++ * both buffers into 260 bytes; the firmware status is at byte 4.
++ * Always check the full result size before accessing the payload.
++ */
++static int ewmi_call_status(struct ewmi_method *priv, u8 group, u8 command,
++			    u8 argument, void *result, size_t result_len,
++			    bool *firmware_failure)
++{
++	u8 request[EWMI_INPUT_SIZE] = { group, command, argument };
++	struct wmi_buffer in = { .length = sizeof(request), .data = request };
++	struct wmi_buffer out = { };
++	int ret;
++
++	lockdep_assert_held(&priv->lock);
++	if (firmware_failure)
++		*firmware_failure = false;
++	if (result_len > sizeof_field(struct ewmi_reply, data))
++		return -EINVAL;
++
++	ret = wmidev_invoke_method(priv->wdev, 0, 1, &in, &out,
++				   sizeof(struct ewmi_reply));
++	if (ret) {
++		dev_warn_ratelimited(&priv->wdev->dev,
++				     "WMCD %02x/%02x transport error %d\n",
++				     group, command, ret);
++		return ret;
++	}
++
++	const struct ewmi_reply *reply __free(kfree) = out.data;
++
++	if (reply->status) {
++		if (firmware_failure && reply->status == 1)
++			*firmware_failure = true;
++		dev_warn_ratelimited(&priv->wdev->dev,
++				     "WMCD %02x/%02x firmware status %u, data %8ph\n",
++				     group, command, reply->status, reply->data);
++		return -EIO;
++	}
++	if (result_len)
++		memcpy(result, reply->data, result_len);
++
++	return 0;
++}
++
++static int ewmi_call(struct ewmi_method *priv, u8 group, u8 command,
++		     u8 argument, void *result, size_t result_len)
++{
++	return ewmi_call_status(priv, group, command, argument, result,
++				result_len, NULL);
++}
++
++static ssize_t touchpad_enabled_show(struct device *dev,
++				     struct device_attribute *attr, char *buf)
++{
++	struct ewmi_method *priv = dev_get_drvdata(dev);
++	u8 value;
++	int ret;
++
++	guard(mutex)(&priv->lock);
++	ret = ewmi_call(priv, EWMI_GRP_CONTROL, EWMI_CMD_GET_TOUCHPAD, 0,
++			&value, sizeof(value));
++	if (ret)
++		return ret;
++	if (value > 1)
++		return -EIO;
++
++	return sysfs_emit(buf, "%u\n", value);
++}
++static DEVICE_ATTR_RO(touchpad_enabled);
++
++static struct attribute *ewmi_attrs[] = {
++	&dev_attr_touchpad_enabled.attr,
++	NULL
++};
++ATTRIBUTE_GROUPS(ewmi);
++
++static const char * const ewmi_fan_labels[] = {
++	"Fan 1", "Fan 2"
++};
++
++static int ewmi_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
++			   u32 attr, int channel, long *value)
++{
++	struct ewmi_method *priv = dev_get_drvdata(dev);
++	__le16 rpm;
++	int ret;
++
++	if (type != hwmon_fan || attr != hwmon_fan_input)
++		return -EOPNOTSUPP;
++	if (channel < 0 || channel >= ARRAY_SIZE(ewmi_fan_labels))
++		return -EINVAL;
++
++	guard(mutex)(&priv->lock);
++	ret = ewmi_call(priv, EWMI_GRP_SENSOR, EWMI_CMD_GET_FAN_RPM, channel,
++			&rpm, sizeof(rpm));
++	if (!ret)
++		*value = le16_to_cpu(rpm);
++
++	return ret;
++}
++
++static int ewmi_hwmon_read_string(struct device *dev,
++				  enum hwmon_sensor_types type, u32 attr,
++				  int channel, const char **str)
++{
++	if (type != hwmon_fan || attr != hwmon_fan_label)
++		return -EOPNOTSUPP;
++	if (channel < 0 || channel >= ARRAY_SIZE(ewmi_fan_labels))
++		return -EINVAL;
++
++	*str = ewmi_fan_labels[channel];
++	return 0;
++}
++
++static const struct hwmon_ops ewmi_hwmon_ops = {
++	.visible = 0444,
++	.read = ewmi_hwmon_read,
++	.read_string = ewmi_hwmon_read_string,
++};
++
++static const struct hwmon_channel_info * const ewmi_hwmon_info[] = {
++	HWMON_CHANNEL_INFO(fan,
++			   HWMON_F_INPUT | HWMON_F_LABEL,
++			   HWMON_F_INPUT | HWMON_F_LABEL),
++	NULL
++};
++
++static const struct hwmon_chip_info ewmi_hwmon_chip = {
++	.ops = &ewmi_hwmon_ops,
++	.info = ewmi_hwmon_info,
++};
++
++static int ewmi_profile_probe(void *drvdata, unsigned long *choices)
++{
++	set_bit(PLATFORM_PROFILE_BALANCED, choices);
++	set_bit(PLATFORM_PROFILE_PERFORMANCE, choices);
++	return 0;
++}
++
++static int ewmi_profile_get(struct device *dev,
++			    enum platform_profile_option *profile)
++{
++	struct ewmi_method *priv = dev_get_drvdata(dev);
++	u8 mode;
++	int ret;
++
++	guard(mutex)(&priv->lock);
++	ret = ewmi_call(priv, EWMI_GRP_CONTROL, EWMI_CMD_GET_PROFILE, 0,
++			&mode, sizeof(mode));
++	if (ret)
++		return ret;
++
++	switch (mode) {
++	case EWMI_PROFILE_BALANCED:
++		*profile = PLATFORM_PROFILE_BALANCED;
++		return 0;
++	case EWMI_PROFILE_PERFORMANCE:
++		*profile = PLATFORM_PROFILE_PERFORMANCE;
++		return 0;
++	default:
++		return -EIO;
++	}
++}
++
++static int ewmi_profile_set(struct device *dev,
++			    enum platform_profile_option profile)
++{
++	struct ewmi_method *priv = dev_get_drvdata(dev);
++	bool firmware_failure;
++	int attempt, check, ret;
++	u8 mode, actual;
++
++	switch (profile) {
++	case PLATFORM_PROFILE_BALANCED:
++		mode = EWMI_PROFILE_BALANCED;
++		break;
++	case PLATFORM_PROFILE_PERFORMANCE:
++		mode = EWMI_PROFILE_PERFORMANCE;
++		break;
++	default:
++		return -EOPNOTSUPP;
++	}
++
++	guard(mutex)(&priv->lock);
++	ret = ewmi_call(priv, EWMI_GRP_CONTROL, EWMI_CMD_GET_PROFILE, 0,
++			&actual, sizeof(actual));
++	if (ret)
++		return ret;
++
++	/* Avoid a redundant firmware command when userspace reapplies this profile. */
++	if (actual == mode && !priv->profile_dirty)
++		return 0;
++
++	/*
++	 * SPFM arms the EC (ZZTT/TIZZ) before Notify(IETM, 0x88) and before
++	 * writing EC5F, so an EC scan during the notify can consume a stale
++	 * EC5F and return RTNC=0 without updating PPMD; SPFM can also report
++	 * RTNC=1 after changing mode. Reissue this absolute mode command up
++	 * to three times when RTNC=1 or GPFM still reads back the old mode.
++	 */
++	priv->profile_dirty = true;
++	for (attempt = 1; attempt <= EWMI_PROFILE_RETRIES; attempt++) {
++		ret = ewmi_call_status(priv, EWMI_GRP_CONTROL,
++				       EWMI_CMD_SET_PROFILE, mode, NULL, 0,
++				       &firmware_failure);
++		if (ret) {
++			if (!firmware_failure || attempt == EWMI_PROFILE_RETRIES)
++				return ret;
++
++			msleep(EWMI_PROFILE_SETTLE_MS);
++			continue;
++		}
++
++		for (check = 0; check < EWMI_PROFILE_READBACKS; check++) {
++			if (check)
++				msleep(EWMI_PROFILE_SETTLE_MS);
++
++			ret = ewmi_call(priv, EWMI_GRP_CONTROL,
++					EWMI_CMD_GET_PROFILE, 0, &actual,
++					sizeof(actual));
++			if (ret)
++				return ret;
++			if (actual == mode) {
++				priv->profile_dirty = false;
++				return 0;
++			}
++		}
++
++		if (attempt < EWMI_PROFILE_RETRIES) {
++			dev_dbg(dev,
++				"Profile set requested %u, readback %u on attempt %d/%d; retrying\n",
++				mode, actual, attempt, EWMI_PROFILE_RETRIES);
++		}
++	}
++
++	dev_warn_ratelimited(dev,
++			     "Profile set requested %u, settled readback %u\n",
++			     mode, actual);
++	return -EIO;
++}
++
++static const struct platform_profile_ops ewmi_profile_ops = {
++	.probe = ewmi_profile_probe,
++	.profile_get = ewmi_profile_get,
++	.profile_set = ewmi_profile_set,
++};
++
++static void ewmi_profile_work(struct work_struct *work)
++{
++	struct ewmi_method *priv = container_of(work, struct ewmi_method,
++						profile_work);
++
++	platform_profile_notify(priv->profile);
++}
++
++/* Firmware already changes these states; never request a second toggle. */
++static const struct key_entry ewmi_keymap[] = {
++	{ KE_KEY, EWMI_EVENT_TOUCHPAD_OFF, { KEY_TOUCHPAD_OFF } },
++	{ KE_KEY, EWMI_EVENT_TOUCHPAD_ON, { KEY_TOUCHPAD_ON } },
++	{ KE_KEY, EWMI_EVENT_PROG1, { KEY_PROG1 } },
++	{ KE_KEY, EWMI_EVENT_PROG2, { KEY_PROG2 } },
++	{ KE_KEY, EWMI_EVENT_PROG3, { KEY_PROG3 } },
++	{ KE_IGNORE, EWMI_EVENT_PROFILE_NOTIFY, { KEY_RESERVED } },
++	{ KE_IGNORE, EWMI_EVENT_PROFILE_BALANCED, { KEY_RESERVED } },
++	{ KE_IGNORE, EWMI_EVENT_PROFILE_PERFORMANCE, { KEY_RESERVED } },
++	{ KE_IGNORE, EWMI_EVENT_KBD_BL_OFF, { KEY_KBDILLUMTOGGLE } },
++	{ KE_IGNORE, EWMI_EVENT_KBD_BL_HALF, { KEY_KBDILLUMTOGGLE } },
++	{ KE_IGNORE, EWMI_EVENT_KBD_BL_ON, { KEY_KBDILLUMTOGGLE } },
++	{ KE_IGNORE, EWMI_EVENT_FN_UNLOCK, { KEY_FN_ESC } },
++	{ KE_IGNORE, EWMI_EVENT_FN_LOCK, { KEY_FN_ESC } },
++	{ KE_END, 0 }
++};
++
++static int ewmi_method_event(struct notifier_block *nb, unsigned long code,
++			     void *data)
++{
++	struct ewmi_method *priv = container_of(nb, struct ewmi_method,
++						event_nb);
++	struct wmi_device *event_wdev = data;
++
++	if (event_wdev->dev.parent != priv->wdev->dev.parent)
++		return NOTIFY_DONE;
++	if (code == EWMI_EVENT_PROFILE_NOTIFY ||
++	    code == EWMI_EVENT_PROFILE_BALANCED ||
++	    code == EWMI_EVENT_PROFILE_PERFORMANCE)
++		schedule_work(&priv->profile_work);
++
++	guard(mutex)(&priv->input_lock);
++	if (!sparse_keymap_report_event(priv->input, code, 1, true))
++		dev_dbg(&priv->wdev->dev, "Unknown event 0x%lx\n", code);
++
++	return NOTIFY_OK;
++}
++
++static void ewmi_method_stop(void *data)
++{
++	struct ewmi_method *priv = data;
++
++	blocking_notifier_chain_unregister(&ewmi_event_chain, &priv->event_nb);
++}
++
++static int ewmi_method_probe(struct wmi_device *wdev, const void *context)
++{
++	static const u8 expected_version[] = { 1, 0, 1, 0 };
++	struct ewmi_method *priv;
++	struct device *hwmon;
++	u8 version[4];
++	int ret;
++
++	priv = devm_kzalloc(&wdev->dev, sizeof(*priv), GFP_KERNEL);
++	if (!priv)
++		return -ENOMEM;
++	priv->wdev = wdev;
++
++	ret = devm_mutex_init(&wdev->dev, &priv->lock);
++	if (ret)
++		return ret;
++
++	ret = devm_mutex_init(&wdev->dev, &priv->input_lock);
++	if (ret)
++		return ret;
++
++	dev_set_drvdata(&wdev->dev, priv);
++
++	scoped_guard(mutex, &priv->lock) {
++		ret = ewmi_call(priv, EWMI_GRP_SYSTEM, EWMI_CMD_GET_VERSION, 0,
++				version, sizeof(version));
++		if (ret) {
++			return dev_err_probe(&wdev->dev, ret,
++					     "Cannot query protocol version\n");
++		}
++	}
++	if (memcmp(version, expected_version, sizeof(version))) {
++		return dev_err_probe(&wdev->dev, -ENODEV,
++				     "Unsupported protocol version\n");
++	}
++
++	priv->input = devm_input_allocate_device(&wdev->dev);
++	if (!priv->input)
++		return -ENOMEM;
++
++	priv->input->name = "Emdoor EWMI hotkeys";
++	priv->input->phys = "wmi/input0";
++	priv->input->id.bustype = BUS_HOST;
++	ret = sparse_keymap_setup(priv->input, ewmi_keymap, NULL);
++	if (ret)
++		return ret;
++
++	ret = input_register_device(priv->input);
++	if (ret)
++		return ret;
++
++	priv->profile = devm_platform_profile_register(&wdev->dev,
++						       "emdoor-intel-wmi",
++						       priv, &ewmi_profile_ops);
++	if (IS_ERR(priv->profile)) {
++		return dev_err_probe(&wdev->dev, PTR_ERR(priv->profile),
++				     "Cannot register platform profile\n");
++	}
++
++	ret = devm_work_autocancel(&wdev->dev, &priv->profile_work,
++				   ewmi_profile_work);
++	if (ret)
++		return ret;
++
++	priv->event_nb.notifier_call = ewmi_method_event;
++	ret = blocking_notifier_chain_register(&ewmi_event_chain,
++					       &priv->event_nb);
++	if (ret)
++		return ret;
++	ret = devm_add_action_or_reset(&wdev->dev, ewmi_method_stop, priv);
++	if (ret)
++		return ret;
++
++	hwmon = devm_hwmon_device_register_with_info(&wdev->dev, "emdoor_ewmi",
++						     priv, &ewmi_hwmon_chip,
++						     NULL);
++	if (IS_ERR(hwmon)) {
++		return dev_err_probe(&wdev->dev, PTR_ERR(hwmon),
++				     "Cannot register hwmon\n");
++	}
++
++	return 0;
++}
++
++static void ewmi_event_notify(struct wmi_device *wdev,
++			      const struct wmi_buffer *event)
++{
++	u32 code = get_unaligned_le32(event->data);
++
++	blocking_notifier_call_chain(&ewmi_event_chain, code, wdev);
++}
++
++static const struct wmi_device_id ewmi_method_ids[] = {
++	{ EWMI_METHOD_GUID, NULL },
++	{ }
++};
++MODULE_DEVICE_TABLE(wmi, ewmi_method_ids);
++
++static const struct wmi_device_id ewmi_event_ids[] = {
++	{ EWMI_EVENT_GUID, NULL },
++	{ }
++};
++MODULE_DEVICE_TABLE(wmi, ewmi_event_ids);
++
++static struct wmi_driver ewmi_method_driver = {
++	.driver = {
++		.name = "emdoor-ewmi",
++		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
++		.dev_groups = ewmi_groups,
++	},
++	.id_table = ewmi_method_ids,
++	.no_singleton = true,
++	.probe = ewmi_method_probe,
++};
++
++static struct wmi_driver ewmi_event_driver = {
++	.driver = {
++		.name = "emdoor-ewmi-events",
++		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
++	},
++	.id_table = ewmi_event_ids,
++	.no_singleton = true,
++	.min_event_size = sizeof(__le32),
++	.notify_new = ewmi_event_notify,
++};
++
++static int __init ewmi_init(void)
++{
++	int ret;
++
++	ret = wmi_driver_register(&ewmi_method_driver);
++	if (ret)
++		return ret;
++	ret = wmi_driver_register(&ewmi_event_driver);
++	if (ret)
++		wmi_driver_unregister(&ewmi_method_driver);
++	return ret;
++}
++
++static void __exit ewmi_exit(void)
++{
++	wmi_driver_unregister(&ewmi_event_driver);
++	wmi_driver_unregister(&ewmi_method_driver);
++}
++
++module_init(ewmi_init);
++module_exit(ewmi_exit);
++
++MODULE_AUTHOR("Ziqiang Xia <xiazq123666@gmail.com>");
++MODULE_DESCRIPTION("Emdoor Intel EWMI platform driver");
++MODULE_LICENSE("GPL");
+
+-- 
+2.56.1
+
 
