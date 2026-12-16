@@ -1,60 +1,74 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445907;
-	b=0jFBWYYpg1R38EvxozT6bik/QxTsD41PCFO3UGCwPgqsiWC3GeruP8mZFx1B9NGCYs4Y
-	 P5//bHhgEb0tDLIlp5wJmhrVfWhQQ5poeElUq/po42fJ79iQeETNmi0Dw0awfmQrbf0UB
-	 g0SE7TuFAgDaiL5IvQcguEJtoPjwSQkoh7DLlsRw7OW9g1ReO1aZrLbGJ9aimmDNYBnJZ
-	 IkAGY4Lq8Q2cB1br59ngwqVciFOlV116koYSYmF+jWH7Gv3aQ5e4APqRt2I08Xy/FjcyY
-	 u0F3fBygGHjj/DBbO6E+e3orHludL5IKsAIYzHFkcJwDMt074tFtqWnPHnfcRxqdXGw==
+	t=1797445912;
+	b=mrTbqal8S2jViu6E8GvQWrMq5Sz7KCJhCIMt/6q7OZ5V59EfxYCDIiYV7sBF16eSTcti
+	 w8ibJRVWzo3p9+rYUiyB18b8Uirtx4/SeYrn2EjCGW0Fugbqi1essoHnBG8lg3afKMmHl
+	 2ncXUEnCl7OIWiRR6Zuk1q4scbpI+k2sfpNJ0Y7besYp3XWerkbO6x7MA7q1rFGegKhmc
+	 QMBTClRhFzVrWmVLxdba+n/uwS/sR774UXu4PoP5iMwhssVK4FU3cmsCikU5nGCo7XI12
+	 Z5UgJ6MylkWnBr7YXiJuf2v9ABMKkKeSGPUF556xfKFll2whw4bTid7158xzFebFxXw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445907;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=ATOUTePkcs/+CmiqVhUVN3YbadCMpvF3e/3Z8w9yjLA=;
-	b=28jZ+ZHpezWb9XK/FXGgqVj3QO8Vvbm4v+k0KRUcur3nL8dQM9Qlm3tQ87CL7KXwRZdj
-	 5UEaEGDHMlmHL796j5tpM2ohQBO7P3hFRSHSwiBeI3u2PE6SYJIc6OZ/OgjCj+LMyD5w5
-	 fL/N0TJ0TN6x/y84OceDYSiY4UA7Rt32juga/xG1BQgmXlqtW/aheDQU1PDK1lZEkvCvt
-	 JBetU+aYWsuJLX6qpKbSM0/WEyjYNLzIwlKEhZ8QtxdQwu8Vuo4utsHXyUw5guB2jRtrK
-	 h9KNmSjL2y+6zkb4TRKcWtSQ8ExRo6jleqqtrElraPaWvU8DJsfj1wWSd8yLnugz+bQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445912;
+	h=Received:DKIM-Signature:Received:Date:Message-ID:From:To:Cc:Subject:
+	 In-Reply-To:References:User-Agent:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-SA-Exim-Connect-IP:X-SA-Exim-Rcpt-To:
+	 X-SA-Exim-Mail-From:X-SA-Exim-Scanned;
+	bh=dsVuFDqnvzv4Jf4sYnRxYYkhEdEIBJRRXeYKuxfs3iI=;
+	b=N/GmDG4kD9BJlRx+Y3mLdZGHITVOG+dpDEmP2ae3MaSBLfqHXvIRXYFtcmFlMaO4wQPz
+	 /3T+5sPhQ1eNj3mP3gRt1mZE9NYDAttNk0NvWbgKsBGtN0LWlCBSUmKYdha/7aFo8oeFm
+	 0Xe1HcSaTXaaOmfGmhewwP9lvTB56HHublFXdGHe3D5OaIoGhTFD3PsQzadCuYtin6o/E
+	 SDXSWpgmKCh1bvN16d+1lY3K45JuOFoPlMtjRBZg0oINy95HQWWu8AhjsdLhyTfSwIvh3
+	 yjzECWPMzKWaXL1kl81NJao131qm+PDJqT38BIWF74iQXRxBSUNbn6ZRlonbi3+U4vw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kEC0nX9T;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSv1TjKI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0214E606A31D;
-	Wed, 16 Dec 2026 18:31:46 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DBAE606A32C;
+	Wed, 16 Dec 2026 18:31:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=kEC0nX9T
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5B3661F01562;
-	Wed, 16 Dec 2026 18:31:43 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=QSv1TjKI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D44DC1F01568;
+	Wed, 16 Dec 2026 18:31:51 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797445906;
-	bh=ATOUTePkcs/+CmiqVhUVN3YbadCMpvF3e/3Z8w9yjLA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=kEC0nX9T2K7iFRqjfk4IAU3vzRspJWqd0IFcWRQoOgUaJKI9HxnTBeY18sb577ytB
-	 PAIuTLFiuaQilnUQmiQ8axuqtVOYgUmrqWI4eEko9VtSZMTorllX1z/pB/wr1lxvDy
-	 jgvTbi2hUnS0hWZLc3ygLtgkS6/s8G/5r31Ib7WJKVymuFe7UtRoC3elha/Nj1fUYm
-	 p/686eRcDU+cYhxyIZ0rvXm6VmNaRxqzz0ZSNzxw6JEmt7Quykgg+rORPODcRf+BH9
-	 QutclxgRjt0gTMp7fDmZ30p7N9xWYlEOfzeA9229fJ5Qg3AuaZtOfHL0qlaBXxehbP
-	 EfVUGtzqhCY6w==
-Date: Wed, 16 Dec 2026 18:31:41 +0000
-From: Conor Dooley <conor@kernel.org>
-To: Ramesh Shanmugasundaram <ramesh.shanmugasundaram.vt@renesas.com>
-Cc: biju.das.jz@bp.renesas.com, daniel.lezcano@kernel.org, tglx@kernel.org,
-	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org,
-	geert+renesas@glider.be, magnus.damm@gmail.com, sboyd@kernel.org,
-	bmasney+clk@redhat.com, jbrunet+clk@baylibre.com,
-	cosmin-gabriel.tanislav.xa@renesas.com,
-	linux-renesas-soc@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-clk@vger.kernel.org, linux-iio@vger.kernel.org,
+	s=k20260515; t=1797445911;
+	bh=dsVuFDqnvzv4Jf4sYnRxYYkhEdEIBJRRXeYKuxfs3iI=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=QSv1TjKIdmfc2bdaVBLVCdIS9Lmf8HBEZCbxV5UD+ySVuG+2tgGu4xsUlG8Ed6vuL
+	 2mPzRlVIkpytBuOusESCia9rc+TcAq/EfgW0VrdkESEutgQXzOJ4x6jqL/RmPFaAF+
+	 tcSO9FjZkv04aAqsCBePEHUIVyC5rxYoHEJBRJemB0CLXyEsiYZxA6yNnXNW63j4FC
+	 NzN1ogb8xdzvKaI0mGa33rWmgVc0FK4ujY0HRbYWJgpbdAs11aghG6XKrIk/AnLOMG
+	 S4NTUvCOIl38l02qjeo8t5Z6kHGhz1IQ0jGOHxAQHGUKoG6XaMpUt4SdHlexqIxSU7
+	 kPXdBzuBhoXGg==
+Received: from sofa.misterjones.org ([185.219.108.64] helo=goblin-girl.misterjones.org)
+	by disco-boy.misterjones.org with esmtpsa  (TLS1.3) tls TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384
+	(Exim 4.98.2)
+	(envelope-from <maz@kernel.org>)
+	id 1xdtn3-0000000CHBH-2ZL3;
+	Wed, 16 Dec 2026 18:31:49 +0000
+Date: Wed, 16 Dec 2026 18:31:49 +0000
+Message-ID: <864icduley.wl-maz@kernel.org>
+From: Marc Zyngier <maz@kernel.org>
+To: Mark Rutland <mark.rutland@arm.com>
+Cc: Troels Vognbjerg <hekatombe@gmail.com>,
+	Lorenzo Pieralisi <lpieralisi@kernel.org>,
+	Sudeep Holla <sudeep.holla@kernel.org>,
+	Catalin Marinas <catalin.marinas@arm.com>,
+	Will Deacon <will@kernel.org>,
+	Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>,
+	linux-arm-kernel@lists.infradead.org,
+	linux-arm-msm@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/4] dt-bindings: timer: renesas,rz-mtu3: Document RZ/G3L
- SoC
-Message-ID: <20261216-phonebook-gibberish-b4af0c54fbf2@spud>
-References: <20261216143034.135345-1-ramesh.shanmugasundaram.vt@renesas.com>
- <20261216143034.135345-2-ramesh.shanmugasundaram.vt@renesas.com>
+Subject: Re: [BUG] arm64: SMCCC v1.1 register clobbering on Qualcomm Glymur
+In-Reply-To: <ayKphRtVkbZn13tj@J2N7QTR9R3.cambridge.arm.com>
+References: <CAPMyOuAcfkwkmUfBui8V52ySTkmC_xFxGWpum7D_c=6c_TtMpQ@mail.gmail.com>
+	<ayKphRtVkbZn13tj@J2N7QTR9R3.cambridge.arm.com>
+User-Agent: Wanderlust/2.15.9 (Almost Unreal) SEMI-EPG/1.14.7 (Harue)
+ FLIM-LB/1.14.9 (=?UTF-8?B?R29qxY0=?=) APEL-LB/10.8 EasyPG/1.0.0 Emacs/30.1
+ (aarch64-unknown-linux-gnu) MULE/6.0 (HANACHIRUSATO)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,28 +77,65 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="8ZKqtYOz5mNfXWHq"
-Content-Disposition: inline
-In-Reply-To: <20261216143034.135345-2-ramesh.shanmugasundaram.vt@renesas.com>
+MIME-Version: 1.0 (generated by SEMI-EPG 1.14.7 - "Harue")
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-SA-Exim-Connect-IP: 185.219.108.64
+X-SA-Exim-Rcpt-To: mark.rutland@arm.com, hekatombe@gmail.com, lpieralisi@kernel.org, sudeep.holla@kernel.org, catalin.marinas@arm.com, will@kernel.org, andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org, linux-arm-kernel@lists.infradead.org, linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+X-SA-Exim-Mail-From: maz@kernel.org
+X-SA-Exim-Scanned: No (on disco-boy.misterjones.org); SAEximRunCond expanded to false
 
---8ZKqtYOz5mNfXWHq
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
+On Wed, 16 Dec 2026 15:08:53 +0000,
+Mark Rutland <mark.rutland@arm.com> wrote:
+>=20
+> On Sun, Dec 13, 2026 at 12:55:32PM +0100, Troels Vognbjerg wrote:
+> > Hi,
+>=20
+> Hi,
+>=20
+> > While testing a KASAN-enabled kernel on ASUS Zenbook A14 (UX3407NA,
+> > Qualcomm Glymur, BIOS 316), I encountered an early boot panic in
+> > arm_smccc_hypervisor_has_uuid().
+> > As far as I can tell this is caused by Glymur firmware clobbering the
+> > x4 register during the SMC call.
+> > Changing arm_smccc_hypervisor_has_uuid to explicitly declare x4=E2=80=
+=93x17
+> > as potentially clobbered by the SMC call made the kernel bootable again.
+> > However the system still struggles with odd lockups and spontaneous res=
+ets
+> > that I haven't been able to pin down the reason for.
+> >=20
+> > The panic message:
+> > [    0.000000] KernelAddressSanitizer initialized (generic)
+> > [    0.000000] psci: probing for conduit method from DT.
+> > [    0.000000] psci: PSCIv1.1 detected in firmware.
+> > [    0.000000] psci: Using standard PSCI v0.2 function IDs
+> > [    0.000000] psci: MIGRATE_INFO_TYPE not supported.
+> > [    0.000000] psci: SMC Calling Convention v1.1
+>=20
+> Given FW rports it implements SMCCCv1.1, this is a clear FW bug, and
+> presumably it might be clobbering registers across other SMCCC calls.
+>=20
+> From SMCCCv1.1 onwards, registers r4 to r17 must be preserved unless
+> they contain results. The SMCCC spec is pretty clear about that. See
+> section 2.6 ("SMC32/HVC32 argument passing"), and section 2.7
+> ("SMC64/HVC64 argument pass") in DEN0028:
+>=20
+>   https://support.arm.com/documentation/den0028/hb/
+>=20
+> Is there any way to report this bug to Qualcomm?
 
-Acked-by: Conor Dooley <conor.dooley@microchip.com>
-pw-bot: not-applicable
+The Cc list has at 3 QC employees...
 
---8ZKqtYOz5mNfXWHq
-Content-Type: application/pgp-signature; name=signature.asc
+FWIW, the QN10 (same SoC, same manufacturer) seems to suffer from
+something similar, as enabling KASAN results in a non-booting machine
+(I don't have a serial console on this box, unfortunately, so no way
+to capture a ).
 
------BEGIN PGP SIGNATURE-----
+Also, given that this stuff relies on firmware interfaces for power
+management, random clobbering of registers is likely to be fatal.
 
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLZDAAKCRB4tDGHoIJi
-0h9kAQC3kDNB05LFEImo3wroknU0OaX0zGrawur/2wgG+lrlbwEArLWezqAndROi
-XVZAomfcm23XCNSJeUK1DrzNHyXicgY=
-=cyrU
------END PGP SIGNATURE-----
+	M.
 
---8ZKqtYOz5mNfXWHq--
+--=20
+Without deviation from the norm, progress is not possible.
