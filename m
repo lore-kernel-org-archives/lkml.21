@@ -1,94 +1,96 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.51
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797451762;
-	b=IOmqJ4vFGKbsTX0ivmi0c+CXliWI8tonFU074nr3as2zwfQw6yXdQ6DXJ8DncHMKaADu
-	 rUCCO1WKr8pgMGtEdfxPs/4tcj3K1pp25NAprBWXZWnPQO2HG6Lwuf8NuKKuaLqR6klo7
-	 6MI5cAM2O45gVi69PGDjqlrjzdkEkbzff6//F4UPTcsQAsxrLgMjlbXjIhrapDINCDkd6
-	 cIQAw28Tj7/cMy9j1R4jMMrMQSRu0UGfjqrxPRLV7qQg4KgDRavXuijPgi1BvhVztD6zN
-	 oCVfq+YWTFX8izW4GzoAWK0pJJY/VDbAAkyWMqo2//A4/ZPYjnjLkocs1koSbR/aIYw==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797451762;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=X4mbiTKr5ifc4WF6ySauDHVO3bnwC5rUB0x8Dr0ours=;
-	b=U6CUw86Tyfsk8Ku6lAUqoBMXtNrxUx0a3agsiYsXtrlLvts/S9Nh8KN/yNKmx9aluiAA
-	 DZTqddp8MsnL9x6+bvzp/7sTJ4qv0JtL7NhOMcpEPTN71A0adKV7sPqKO7KLLwcvAna/f
-	 VWcLdXq7+sGXUHy22X2z30OPoa9IW55Jr7TFxH/VojRrk3VRg4wCl8RyPImWGZzIRpRYg
-	 rQ8MqpYl4Po29njqk1oHfUbD4oW3LSe08vDa5frriQ+PHD7tj+/zaEO+Z2QzjXwhRD1MC
-	 IZq0q60wThfz5YxMHTOwC1EN7zB3CU3W2p36r6vFvfvCGP3MwwCCGcZ2URkQ1x5ro9g==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=CcFqgOtL;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.51
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011051.outbound.protection.outlook.com [40.107.130.51])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797451773;
+	b=f4IajYt4bxPSS3x8KEb846BZbWCWTaY3QloB6uOG4CcktSaAVb/NL18GX1u1lHNLgKKF
+	 q5eCB/0BIHHGNOAa5DlQNV/SfVmmyZyHSa3UbHNvKf3JmyH7NFjLUBZf/1Wa1n4zCkLyR
+	 Kus/G7CfrrcgP8PDA0wuII3uoSVPdYNIEyvAnzdN+YpMS5b7POhbOQnp7f9H3XoVOE80e
+	 4K0QMkItIdAdYSmC+XRnZ/sL8VJ9UaYF/nbO13kHklfy++Zlkv9JLQFiZTkDEddfhsFg/
+	 qlkZHrOSAVxVVpSgk5wVOq0+1eoz4VtUVeqwpqHDlso9gWClhkjVMpLkEo+FhKy/S0g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797451773;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4fbnlzcqpMtj1YNxW5hZse6ACxwvKedDOvzETyHXVGA=;
+	b=l8fFNZPykxxDimtopYNrqFzWQjTNARvz/pj1Q10Wl8uoOufkTK0SdVSpBifs3+WLjLjl
+	 8Y7YGIDpM7aE8POSXiCc/qxlugvuiuNjsR+DF9fVeDTma0qEPoE00W0NRAcNR1kVSCydy
+	 PSJCgqxaQNr4naztYsxmFBusTgTOhp/q+KGCq18E/18sFJ1LtoxtRLSdHMftFOz8vzfcO
+	 gzpA5xA7CmWcflYbwB7PovN66Ux29Y2RMJti/oVZ9DkvKTqgO4r2aeRyUGYdm2scjvOSf
+	 Y0ERKQ9pbHrPKQUt4x3ToxWoWNr5amJ+6ti2DeS0s32I3KLWW1B3kuSROAL79y//CIw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q7ZCuU0p;
+	arc=none smtp.remote-ip=209.85.128.52
+Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 839C5606A68F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:09:18 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 839C5606A68F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0DE0E606A68C
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:09:31 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0DE0E606A68C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=CcFqgOtL
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=eCxbYJ09Y8P5DAS13DqO2393R45zweh385eGbOoV1gOokFF2HX/DVMWd3tfimwZQmRwznftja7MXOvhC67Vm/kF5G6ZgxUpe7OxBlC1Kqgh4vZHHYM2WerDUYtHXKWwydfz+B4hcSdBqiQ3pQceDglPi2hWU6aCdqiqKMtbEEfLVaI0p7xDtYwNZ+WUQSDEEeyNexS8W/nlOoo+njQ4O8DnXPPMAOvfTyFCjyDG3tcMbRrP5HavfHBaxfmqKyvFQo9wyrGVt5UF/RDFtI8t2Rj+9tnxDiHUIYw/gcFwLGa9PC3JHPiYn5A8KOgOUvF8ECE3EKxrUs0WcB5gV7ie2og==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=X4mbiTKr5ifc4WF6ySauDHVO3bnwC5rUB0x8Dr0ours=;
- b=KOJH8BZA1vVIOfnG6Ch9aL7YWqitgnMIWiQcZ6IzEVm5wwKqQe/SvDhRIGvYeGAgtEiHOo4vsWq59cTD0pTvudv+YsIuJSfudAgPdVRoXfH+E38DOyerUQDHlhhym2Z0tmYloSFDqC32QJnBSMsfTsqmKx8CGo+Wn7nimEBZRvz+ShiyU0rtxxDcI++pUR1rUpUJnuerUv8XqAsu/oftiZc86JXHG+/tgM58fT5QsXQqAJgN0Tdxy8bNI4DwQ4Bl/jUOaN0nTJpTkfXS9D+OkCJ2mwKN3x/9GtPmzwvrgl5t4MMwUiBPBUMz4AcLG1CZfdwvunf0Rp56gqBNsmB0Uw==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=X4mbiTKr5ifc4WF6ySauDHVO3bnwC5rUB0x8Dr0ours=;
- b=CcFqgOtL3hnaPQk/Ws3jIok5f6u+loijhBMIfK75ax+v2CO29OXZd52XgCfJiB7gKM2IGBv+p4LrYNLieZ2/+rJyk6aonME/y+FJQGLtkYVx4D6qrNgPyrrkfr7FR/zLouJBENH1CnW5cAyQHylHFs5jM2AVjXP/7d0sHEIpzdqBCHKzcM8QMFfA+uHezSkqyDHhuRPh7G4tiliPnIOEX2bvGd9yzLFW76iYZbbRd4R3M6AORxoVLhpiWita9gzRA8mD4imIFhF/tU9s/bpdtXctpT6TEEZulb70Fz344xonPXvhtV4qQHDmAXzeL/CMJHrg3cAi01SEi1BmUQT/Hw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by AM8PR04MB7363.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
- 2026 20:09:15 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 20:09:15 +0000
-Date: Wed, 16 Dec 2026 15:09:07 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Manikandan Muralidharan <manikandan.m@microchip.com>
-Cc: alexandre.belloni@bootlin.com, Frank.Li@nxp.com,
-	adrian.hunter@intel.com, Jm_Liao@asmedia.com.tw,
-	Patrick_Yen@asmedia.com.tw, linux-kernel@vger.kernel.org,
-	linux-i3c@lists.infradead.org, Guruvendra.Punugupati@amd.com,
-	krishnamoorthi.m@amd.com, Shyam-sundar.S-k@amd.com
-Subject: Re: [PATCH v2 4/4] i3c: mipi-i3c-hci: set the response buffer
- threshold from match data
-Message-ID: <ayLv4771Nenzn0Fw@lizhi-Precision-Tower-5810>
-References: <20261216092455.954446-1-manikandan.m@microchip.com>
- <20261216092455.954446-5-manikandan.m@microchip.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216092455.954446-5-manikandan.m@microchip.com>
-X-ClientProxiedBy: PH7P220CA0084.NAMP220.PROD.OUTLOOK.COM
- (2603:10b6:510:32c::7) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Q7ZCuU0p
+Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4ba013938d7so411015e9.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:09:31 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797451770; x=1798056570; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=4fbnlzcqpMtj1YNxW5hZse6ACxwvKedDOvzETyHXVGA=;
+        b=Q7ZCuU0pAvMfYF7yy2eAle0H8GNUb0QpfkpeMXQDGzBkt4nemzC8BZ2EVoyTmaV3+i
+         k9blFUuliNc5ROLGoGlsr+eQpW9nxO31D4Wh0gm3U5cDuT+P/d3yOWd3Q70nVShF53QI
+         o8d6hgYuVPYnENDG4na91/gEIq+1QE8FhdWlG1HxE3GedgbItbyl+N9Ce+BrCQdWgrw7
+         Fm3Ee/y8SHzv0a1B/auc42KSmNptPryk3weT1L05E/fqrTHX3tpJus5ZLsXjG7F3tuYD
+         b+yF27S1FVBCKk+uXKCNkpYiiLuW5ajW1pJHx+5nicnKBHD/zyXrxzJ/IrjkFQ8eHWmI
+         7f6w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797451770; x=1798056570;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=4fbnlzcqpMtj1YNxW5hZse6ACxwvKedDOvzETyHXVGA=;
+        b=bqNJR19yIvEmlxY2DlJa6dR4Bihenb5kEgWzpRGQmDyzH5GQWrCdNKF3/INlzTZL3Q
+         2gsNIvJr/DCr9XJLPeKTQOTnGksmWCI9GcMIk70N9BeZw2tjclOEwJaeGTUA1zUcvyKL
+         lO+0LnWOTCD8PVLZhtGnJgsbIPxysnSvz4k9m+dymFdjTnUkRU6UiBzZ/L/AdwVR0syW
+         xKves5aa+UhECRwxAeOjnB4UJ+d+PrQ4W2e/vcv5TT86VZAyoUo0cBvw3tPCkScxX3Yc
+         e6b8lcXYAFFyclz4QnqQc6lTcpixkrBdA1rRkxjwsNjOIIws6QOlxMK6wTCjLVpNVNX5
+         0CMQ==
+X-Forwarded-Encrypted: i=1; AL+hErHW3vL63iWGYbpq2gX8edpmipLlADDtr8mU7ja93KjZK0OCEff4AirDR62d+nWEncBgoDp20DvTX8DHocc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFV1IR0eWVO0xL/iL8TdRkpIIUtACX3Rj+XfPxWcibpvLkmbo0w
+	cJt5NMxGGBYWiALcNZPvH7+b3/Sun1qdT2HgXTLL91abucfvyhszCHtd
+X-Gm-Gg: AZFdTZfuxCwbZi0OYfnUOCiihPnxlTuxydAuUvZLWc+YdqoieO9jKeIK1hOPgRX2E3/
+	F4UBXRfZFkwjHiwBFX3qi9oqOhZ4rRJX9JJWxl2Cg/2Odx0nsKvpnH4Mdgr6yrVQ7Law4QJyJ7X
+	jENA+NGyysPYhRwHASnxtU3yZn9vVJuTikvp2ulActPzzXb5oMLd7tpvGj4+TdKfzrP7EwwFpow
+	VjA7EdQYd7cNh6xjr7cwbGPn52uWo7MmdrEPg8JJ5gLYsdsdEiw4kpfHRCbWrPpHqzq0CHSwtpT
+	mHIFS50Nb8U0Z8yhxo6OZrg6OfcToLVs4DqUE1EaXWw7uPyDGSl2QCwPaveU/MULw6j2FNvkspO
+	RhkcWGb+kDrfo8TPmtn6mtWRGArHFXF3KSdn5fu5BGtNVvPfpaLB7dAPf0ikpIG7wPSOI85kDYh
+	1nQAXBRMep1QSbFusPVGSP8Vd9LGhbZecs4yByrNWMSZduqzc0l8x940zsmpUbQ2Gsk3htkNEWo
+	w9+5paD5Q5Hr8RqV1h9URoKHWmXYvj9ZizTKIFJ/vaI7J9Bso2oyZuz7SY19qHVgmHMMMpmDyBu
+	sYjk497DEs1bUXka3zfuy5S3TOxzwhKeoRNVzhRGvRzyVcxaF0PPHGyYR+6Tw1VVhrm9dmeGwKp
+	WoXb7X1Ed2+OVcP0ucw==
+X-Received: by 2002:a05:600c:a44:b0:4bc:549a:d61 with SMTP id 5b1f17b1804b1-4bd936b2679mr67101245e9.12.1797451770244;
+        Wed, 16 Dec 2026 12:09:30 -0800 (PST)
+Received: from angelo-Precision-7550 ([87.120.97.30])
+        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8a50d642sm151299855e9.5.2026.12.16.12.09.28
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 12:09:29 -0800 (PST)
+From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jiri Slaby <jirislaby@kernel.org>,
+	linux-serial@vger.kernel.org
+Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
+	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
+	linux-kernel@vger.kernel.org,
+	Angelo Compagnucci <angelo.compagnucci@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] serial: 8250: Keep driver capabilities in autoconfig()
+Date: Wed, 16 Dec 2026 21:09:27 +0100
+Message-ID: <20261216200927.3603489-1-angelo.compagnucci@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -98,171 +100,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|AM8PR04MB7363:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 1310ab18-9f6a-4d2e-8662-a94316d1c945
-request-id: 7b9c6c8f-8180-48f3-aceb-08df5bb0758c
-X-MS-Office365-Filtering-Correlation-Id: 7b9c6c8f-8180-48f3-aceb-08df5bb0758c
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|7416014|376014|23010399003|1800799024|19092799006|261009223027099003|261009223327099003|261009221727099003|261021121427099003|11063799006|261009221227099003|261009220027099003|56012099006|261102123227099003|261021123027099003|4143699003|10067099003|18002099003|18092099006|22082099003;
-X-Microsoft-Antispam-Message-Info:
-	MUT6RXjWGxN1XXchXBIkrUX6bnBnGUo2rxodvE4aleZw0YZvcqkIuRqMqDsUi/PhxGJIctZ5yaC3qSePS9/c8GC95thtWdzmNXGk4VqCt8yMqAOJzI35pDVxhQA/to43eTpoNRbZDoK1X9IrewTGruKkA0wlqzks9elyK1d5Ofh8O497DAmErSqNcj7C6QB4efW7UmIfi2e6ukRDVG7N6HJPItgy6lvdkZIhpsVoHsmNloJRwW7RWgl3v9gu68ta1kV6OJMpEojqBlCxQtUVqgOqAxx4c9un6RNSuw4Sy4XUWyGrzdMA1M087eLEy60mpfWL0P3egpimuJpgd6lOe1N/vlEKu1QWR3Jb81nPq8fFRjjiVt0qdU9L5aL+WA4GLCX78bvn2sHzlbFhxUP9++n1rWE7L8Z8LNLOtvu+5Xii7ilpFKWEgFf6BDT/3AP7braDOSrUldragsrg+I1POBlQ2CbmzLBcDzEWpOKsrKwg1ojfCta2GP0Jt54rBbSZq2AVPwrp//X6ANf2FRXcou0atJF2jzq25Q736ugXBfMhtoPT89YeGkP8mcTLbic7cA+gZyGqzDmmWl4I7wxiGnHRXh6ILksRBOtRVYmNV7kfQh1RmTWN68BdzIeU4zsbg/HvjRU4lKPDnRHBY8G/GljBhgLJDL32UhUh10+oWdE=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(366016)(7416014)(376014)(23010399003)(1800799024)(19092799006)(261009223027099003)(261009223327099003)(261009221727099003)(261021121427099003)(11063799006)(261009221227099003)(261009220027099003)(56012099006)(261102123227099003)(261021123027099003)(4143699003)(10067099003)(18002099003)(18092099006)(22082099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?/qFf3ZONWnnnAUN9RoZmPdW8YYBiIDAD3/iPkoXGNLKZfVYd1Fts+Lq/3ikV?=
- =?us-ascii?Q?aL53IbNa/kCy4I5CRdyHLPuaaYqpikIFPsn8hILrzcKDDQtBdwydoO9J8MLV?=
- =?us-ascii?Q?5ob2eTf+ApdDObSm3ZPQTvsJGVFDyKx/fQRd+2hxpqzz99lZC+XHQC5GVMRT?=
- =?us-ascii?Q?Eoqxnc/SzySnb0WKmFuTIQD8YfUitmjrpZh2WBjVVOBvdAV0gcJ/n0QyNgqt?=
- =?us-ascii?Q?y9Ol8pZZweFdZRHhwdiHPiZq6HRgxs9dQfz+atNKKntI8KK18bpBBH2cgt9b?=
- =?us-ascii?Q?jZ4zjZGh/yEanMxDJKGMy4cyhKZcoJKhmgvQ/17ZCd1WLDy32JfNk7UO2U1M?=
- =?us-ascii?Q?enhZLuraB2AK8EhDc8APSHEVASF1rcFNkcvaLQpzK/1/9LdK0hehqcWc83Qi?=
- =?us-ascii?Q?UYWpp9W2EOZ4TcWKcOFX6v9AA2XmUHbCP8XzN9IksWTpUTgu2yfHHeSufWqC?=
- =?us-ascii?Q?wciREu/1+mX2TdHqiENSrcy7vWZH6pct5rz8FeYBA5fzIem3k0GYoiGOkivr?=
- =?us-ascii?Q?OgqKoZYOcIYqOBEQwdxTv5S2erQdjuzXzNVPQMcJbcH+Vev/eBXgCgG6A9TT?=
- =?us-ascii?Q?IcuPqpqAVvFmTSkYe+Xn3Bl5EhU8opkkolZFNsuTlw6WR1eE0TSGdvzGwvPO?=
- =?us-ascii?Q?JjgfnQ2Nu1P4VNwTtmvm5yBgsh/NAdwLWfAb4udaYu7BlxsdtArNnT7K+l6X?=
- =?us-ascii?Q?wpWc1OKtagr6my1ddFTAbB1bnPP9TbeZATXIWAzh/I14/DjVXmWgm3dyKve2?=
- =?us-ascii?Q?IZQNJ0cM9QRn2kfr7jD/+G391pTndO5+DuGuPmelJp6u4gHcZIe0HoTProzl?=
- =?us-ascii?Q?DvRehQRaQNrTc1PFpBUH5wXxHYsFQY6QzReyJsW7ObeMTzV3W+YcS8ODSMt4?=
- =?us-ascii?Q?nXUmwABUd5zdyJU4TNipSJUYXbM+bwTDN9wDXTsy8TvWOmJWaYgt0XMzHKz5?=
- =?us-ascii?Q?yC77yaiw+CxpM+4/q43LtmUlW8pMLi06viXwrBXp4231Mec7YrI4TfFvrOwC?=
- =?us-ascii?Q?r/45ZX039Ka7XFBFYdQgnqklUUTHIiE7zTD16EvEZ5Fw9gmHDlKwAoOWVVfP?=
- =?us-ascii?Q?SdpgTBGBYiABs0LHfErZnNSs+n42HP+yxO3LMqbyeNcL60oqY9RjEYr/QRit?=
- =?us-ascii?Q?FrWsIB6l3mOSAr6DilBrx3NSbNxeuE45ZucdjSmnsgtbPg7l/mFNUaCvVe7U?=
- =?us-ascii?Q?DPPYlp2Z+/LkOdfmVUJSFMqzdnKTNYd/p39XfzXjdawpv8+qOZN4apIv08PH?=
- =?us-ascii?Q?EcZLnQVljkh2xXDQQ8uDxbnOUqKbq7tLww4ZIBtZTRwkUXgKoHavksfKNjKc?=
- =?us-ascii?Q?p3o2BuOz8I/eRzfKhp+q+FJcJN2iv9pSQGvI0XJhrZSoKiC6NVx8bzfgnEdO?=
- =?us-ascii?Q?RInIfVL25Mza+8l8IpnOq7kMtac61X8NA/7Vi5F1zWHzh2ojQkLFEaoADqp6?=
- =?us-ascii?Q?Ig7O2ylO8/XBNEtUpTxZ8SOFOXF7PcdkSViZ4H8al4S7mvacgAEQ365iO9xN?=
- =?us-ascii?Q?q9aDMbj/N5K/Mj5+yHRp1WenePjiffhXQG2uGSf2zg840YeGr0HHxo7jFzTW?=
- =?us-ascii?Q?VDF6a/MAWh0sxd4ry5db7ZFkaO59TFZcn6XNFmp7enI8joCIz5MBoWZTsXdx?=
- =?us-ascii?Q?1oewKkWwuLRJUFNkKoH/OMp9Mf4N+xMlBM7UuiqY6QfGqLu35tLA/zNWqSAd?=
- =?us-ascii?Q?Mgn2TcpkeyaX8PXb+4JpeNGjvZH1n68V8lMjMGrqtcp2P0bhBl5bjaG0qeRJ?=
- =?us-ascii?Q?JvNlCorLE1WeFTYwLM61ciOWBGyl107sE8vrnr+HXLBOUP+LM7Kr?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 7b9c6c8f-8180-48f3-aceb-08df5bb0758c
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 20:09:15.5179
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: xmNbvLvqXOj5Tli0QnI+3QbPW+boJSyD8lNKaPmXf73HfL5mNiJopNpyAsTacaA8K+bk2P8mvg5C0GcOgLBDLgp174YbZiTX+U6kO9Nv32EJWAf9zXvLu/j3m8tvNycV
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AM8PR04MB7363
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 02:54:55PM +0530, Manikandan Muralidharan wrote:
-> Set the QUEUE_THLD_CTRL response buffer threshold to 0 in the match data
-> of the AMD AMDI5017 and Microchip SAMA7D65 controllers and program it
-> from __hci_pio_init(), instead of clearing it after the PIO init with
-> amd_set_resp_buf_thld() under HCI_QUIRK_RESP_BUF_THLD.
->
-> Both controllers count RESP_BUF_THLD as N+1 entries, so a threshold of 1
-> delays the response interrupt until two responses are queued.
->
-> amd_set_resp_buf_thld() clears the field only in the register and not in
-> the cached copy pio->reg_queue_thresh, which hci_pio_set_ibi_thresh()
-> writes back for an IBI segment of 8 or more payload bytes and sets the
-> threshold back to 1. It also uses the absolute offset 0xD0, which is
-> valid only when the PIO section starts at 0xC0.
->
-> Remove HCI_QUIRK_RESP_BUF_THLD and amd_set_resp_buf_thld().
->
-> Signed-off-by: Manikandan Muralidharan <manikandan.m@microchip.com>
-> ---
+autoconfig() clears up->capabilities and sets only the bits of the
+detected port type. This drops the bits that drivers set and that are
+never probed: UART_CAP_RPM, UART_CAP_IRDA, UART_CAP_MINI and
+UART_CAP_NOTEMT.
 
-Reviewed-by: Frank Li <Frank.Li@nxp.com>
+autoconfig() runs at registration when the port type is not fixed, and
+on TIOCSERCONFIG for every port. For example, a DesignWare UART whose
+CPR reads 0 loses UART_CAP_NOTEMT at registration. The em485 code then
+waits for a TEMT interrupt that never comes and RTS stays asserted. On
+the Allwinner T113-S3 the RS485 transceiver keeps driving the bus.
 
->  drivers/i3c/master/mipi-i3c-hci/core.c       | 14 ++++----------
->  drivers/i3c/master/mipi-i3c-hci/hci.h        |  2 --
->  drivers/i3c/master/mipi-i3c-hci/hci_quirks.c | 11 -----------
->  3 files changed, 4 insertions(+), 23 deletions(-)
->
-> diff --git a/drivers/i3c/master/mipi-i3c-hci/core.c b/drivers/i3c/master/mipi-i3c-hci/core.c
-> index 9c8e45d220e2..0c8455a2751d 100644
-> --- a/drivers/i3c/master/mipi-i3c-hci/core.c
-> +++ b/drivers/i3c/master/mipi-i3c-hci/core.c
-> @@ -186,10 +186,6 @@ static int i3c_hci_bus_init(struct i3c_master_controller *m)
->  	if (ret)
->  		return ret;
->
-> -	/* Set RESP_BUF_THLD to 0(n) to get 1(n+1) response */
-> -	if (hci->quirks & HCI_QUIRK_RESP_BUF_THLD)
-> -		amd_set_resp_buf_thld(hci);
-> -
->  	scoped_guard(spinlock_irqsave, &hci->lock)
->  		hci->irq_inactive = false;
->
-> @@ -1199,15 +1195,13 @@ static const struct i3c_hci_drvdata i3c_hci_default_drvdata = {
->  };
->
->  static const struct i3c_hci_drvdata mchp_sama7d65_drvdata = {
-> -	.quirks = HCI_QUIRK_PIO_MODE | HCI_QUIRK_MCHP_OD_PP_TIMING |
-> -		  HCI_QUIRK_RESP_BUF_THLD,
-> -	.resp_buf_thld = 1,
-> +	.quirks = HCI_QUIRK_PIO_MODE | HCI_QUIRK_MCHP_OD_PP_TIMING,
-> +	.resp_buf_thld = 0,
->  };
->
->  static const struct i3c_hci_drvdata amd_i3c_drvdata = {
-> -	.quirks = HCI_QUIRK_PIO_MODE | HCI_QUIRK_OD_PP_TIMING |
-> -		  HCI_QUIRK_RESP_BUF_THLD,
-> -	.resp_buf_thld = 1,
-> +	.quirks = HCI_QUIRK_PIO_MODE | HCI_QUIRK_OD_PP_TIMING,
-> +	.resp_buf_thld = 0,
->  };
->
->  static const struct i3c_hci_drvdata intel_lpss_drvdata = {
-> diff --git a/drivers/i3c/master/mipi-i3c-hci/hci.h b/drivers/i3c/master/mipi-i3c-hci/hci.h
-> index 7583fa0473dd..950a7b30d471 100644
-> --- a/drivers/i3c/master/mipi-i3c-hci/hci.h
-> +++ b/drivers/i3c/master/mipi-i3c-hci/hci.h
-> @@ -181,7 +181,6 @@ struct i3c_hci_drvdata {
->  #define HCI_QUIRK_RAW_CCC	BIT(1)	/* CCC framing must be explicit */
->  #define HCI_QUIRK_PIO_MODE	BIT(2)  /* Set PIO mode for AMD platforms */
->  #define HCI_QUIRK_OD_PP_TIMING		BIT(3)  /* Set OD and PP timings for AMD platforms */
-> -#define HCI_QUIRK_RESP_BUF_THLD		BIT(4)  /* Set resp buf thld to 0 for AMD platforms */
->  #define HCI_QUIRK_RPM_ALLOWED		BIT(5)  /* Runtime PM allowed */
->  #define HCI_QUIRK_RPM_IBI_ALLOWED	BIT(6)  /* IBI and Hot-Join allowed while runtime suspended */
->  #define HCI_QUIRK_RPM_PARENT_MANAGED	BIT(7)  /* Runtime PM managed by parent device */
-> @@ -200,7 +199,6 @@ void mipi_i3c_hci_pio_reset(struct i3c_hci *hci);
->  void mipi_i3c_hci_pio_reset_all_queues(struct i3c_hci *hci);
->  void mipi_i3c_hci_dct_index_reset(struct i3c_hci *hci);
->  void amd_set_od_pp_timing(struct i3c_hci *hci);
-> -void amd_set_resp_buf_thld(struct i3c_hci *hci);
->  int mchp_cfg_od_pp_timing(struct i3c_hci *hci);
->  void i3c_hci_sync_irq_inactive(struct i3c_hci *hci);
->  int i3c_hci_process_xfer(struct i3c_hci *hci, struct hci_xfer *xfer, int n);
-> diff --git a/drivers/i3c/master/mipi-i3c-hci/hci_quirks.c b/drivers/i3c/master/mipi-i3c-hci/hci_quirks.c
-> index 646de0d9f5c5..6f981250ff94 100644
-> --- a/drivers/i3c/master/mipi-i3c-hci/hci_quirks.c
-> +++ b/drivers/i3c/master/mipi-i3c-hci/hci_quirks.c
-> @@ -17,8 +17,6 @@
->  #define AMD_SCL_I3C_OD_TIMING          0x00cf00cf
->  #define AMD_SCL_I3C_PP_TIMING          0x00160016
->
-> -#define QUEUE_THLD_CTRL                0xD0
-> -
->  void amd_set_od_pp_timing(struct i3c_hci *hci)
->  {
->  	u32 data;
-> @@ -30,12 +28,3 @@ void amd_set_od_pp_timing(struct i3c_hci *hci)
->  	data |= W0_MASK(18, 16);
->  	reg_write(HCI_SDA_HOLD_SWITCH_DLY_TIMING, data);
->  }
-> -
-> -void amd_set_resp_buf_thld(struct i3c_hci *hci)
-> -{
-> -	u32 data;
-> -
-> -	data = reg_read(QUEUE_THLD_CTRL);
-> -	data = data & ~W0_MASK(15, 8);
-> -	reg_write(QUEUE_THLD_CTRL, data);
-> -}
-> --
-> 2.43.0
->
+Clear only the probed bits in autoconfig(). In serial8250_do_startup()
+and serial8250_set_defaults(), set the bits of the port type also when
+only driver bits are set, as after an early return of autoconfig().
+
+Fixes: 5ff33917faca7 ("serial: 8250_dwlib: Implement SW half duplex support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
+---
+Changes in v2:
+- Keep the driver bits in up->capabilities instead of saving and
+  restoring them: no write outside the port lock, no time with
+  UART_CAP_RPM cleared, and the bits stay on the early returns and on
+  PORT_UNKNOWN. (Sashiko review)
+- serial8250_do_startup() and serial8250_set_defaults(): set the bits
+  of the port type also when only driver bits are set.
+- Not changed, on purpose:
+  - UART_CAP_AFE, EFR, UUE and RTOIE stay out of the mask. autoconfig()
+    and uart_config[] also set them, so keeping them would carry the
+    bits of one probe over to the next.
+  - TIOCSERCONFIG on UPF_FIXED_TYPE ports still resets the type,
+    fifosize and tx_loadsz. That is an older, separate issue.
+  - UART_CAP_NOTEMT of PORT_16550A_FSL64 can stay after the port is
+    moved with TIOCSSERIAL and probed again. The only effect is an
+    RS485 stop on the timer, which works on every UART.
+- Capitalize the subject and add () to the function name.
+- Link to v1: https://lore.kernel.org/r/20261216153555.3036905-1-angelo.compagnucci@gmail.com
+
+ drivers/tty/serial/8250/8250.h      |  4 ++++
+ drivers/tty/serial/8250/8250_port.c | 13 +++++++------
+ 2 files changed, 11 insertions(+), 6 deletions(-)
+
+diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
+index 6225027ed7b43..899f901de6d36 100644
+--- a/drivers/tty/serial/8250/8250.h
++++ b/drivers/tty/serial/8250/8250.h
+@@ -93,6 +93,10 @@ enum uart_port_type {
+ 					 */
+ #define UART_CAP_NOTEMT	BIT(18)	/* UART without interrupt on TEMT available */
+ 
++/* Set by drivers, never probed: autoconfig() keeps them */
++#define UART_CAP_DRIVER_MASK	(UART_CAP_RPM | UART_CAP_IRDA | \
++				 UART_CAP_MINI | UART_CAP_NOTEMT)
++
+ #define UART_BUG_QUOT	BIT(0)	/* UART has buggy quot LSB */
+ #define UART_BUG_TXEN	BIT(1)	/* UART has buggy TX IIR status */
+ #define UART_BUG_NOMSR	BIT(2)	/* UART has buggy MSR status bits (Au1x00) */
+diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
+index 462441237a90b..6b384778a4496 100644
+--- a/drivers/tty/serial/8250/8250_port.c
++++ b/drivers/tty/serial/8250/8250_port.c
+@@ -1092,7 +1092,7 @@ static void autoconfig(struct uart_8250_port *up)
+ 	 */
+ 	uart_port_lock_irqsave(port, &flags);
+ 
+-	up->capabilities = 0;
++	up->capabilities &= UART_CAP_DRIVER_MASK;
+ 	up->bugs = 0;
+ 
+ 	if (!(port->flags & UPF_BUGGY_UART)) {
+@@ -1190,7 +1190,8 @@ static void autoconfig(struct uart_8250_port *up)
+ 
+ 	port->fifosize = uart_config[up->port.type].fifo_size;
+ 	old_capabilities = up->capabilities;
+-	up->capabilities = uart_config[port->type].flags;
++	up->capabilities = uart_config[port->type].flags |
++			   (up->capabilities & UART_CAP_DRIVER_MASK);
+ 	up->tx_loadsz = uart_config[port->type].tx_loadsz;
+ 
+ 	if (port->type != PORT_UNKNOWN) {
+@@ -2306,8 +2307,8 @@ int serial8250_do_startup(struct uart_port *port)
+ 		port->fifosize = uart_config[port->type].fifo_size;
+ 	if (!up->tx_loadsz)
+ 		up->tx_loadsz = uart_config[port->type].tx_loadsz;
+-	if (!up->capabilities)
+-		up->capabilities = uart_config[port->type].flags;
++	if (!(up->capabilities & ~UART_CAP_DRIVER_MASK))
++		up->capabilities |= uart_config[port->type].flags;
+ 	up->mcr = 0;
+ 
+ 	if (port->iotype != up->cur_iotype)
+@@ -3225,8 +3226,8 @@ void serial8250_set_defaults(struct uart_8250_port *up)
+ 			up->port.fifosize = uart_config[type].fifo_size;
+ 		if (!up->tx_loadsz)
+ 			up->tx_loadsz = uart_config[type].tx_loadsz;
+-		if (!up->capabilities)
+-			up->capabilities = uart_config[type].flags;
++		if (!(up->capabilities & ~UART_CAP_DRIVER_MASK))
++			up->capabilities |= uart_config[type].flags;
+ 	}
+ 
+ 	set_io_from_upio(port);
+-- 
+2.53.0
+
