@@ -1,69 +1,98 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385687;
-	b=MggMfJqsv2xz0KLhWwvzk39kou8Eh0Uva/NgZPOrvnRd+CBjwKo3GBUtSjEX6X13Hum9
-	 q4eFdPzL3BuuZq0T2Lb8RBKHjHKCTcLYqBJao4bwKWpNN8l4IpMiLJEmHXkV4C7anQfII
-	 onw0/LYP/bMCtRkVZx+qsrMZx8j34/eMp+QnBz+7P5T1q5aDYnA26I+aAxv+wNU1emdJ9
-	 PE9meQaKmSOizwLzzA8RnkvwhHZ44FS0go57CMJnbRMR3eShcDYykpcR0iCmpjVzxk9vL
-	 fCHfOb2EistCs7bt+RAf90PXv6JFX6ZtfbWWr1t5pKRlXiCZolSTnicoQe7OqKSY01w==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385687;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Received:From:
-	 To:CC:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=QNtgaXrN/2AbGW8YQT1lFTAnVjETgTPF3HtqkJBIxsE=;
-	b=K04SO/8y2jLvRYKWH9YF17NbC5uK56mQQymNlMOeXgaNtYvkb4CXhqLz22QIA84rjZdN
-	 B762nTspBcL4QqDDW1n/Op/QZDGkENSuj4fGj+pDD8rW3XHaxXT4EVVVqBg5gu/yEooNa
-	 AwgdCViGLn1M0sltE1vpzd4bDzn+Yokxr2Mi75tDVew492Z9gWwbFYoP3Ttdn+dQhv+7T
-	 hAXcMkGxwSVl+XB28/cqIuKAhfKkyR17Q6Je8OLN9x2XKqyiygGf3NrqtzzhIYhVsU+oL
-	 wp8/mZTHZplW1GMAsgd492etqlUSSAMy49DfoQ73d4ePuUNGuEflM4haRSjRwpeYgUA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=b5NmWqYY;
-	arc=none smtp.remote-ip=113.46.200.224
-Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.63
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797385775;
+	b=oKepN3pXMyO56c4G4ZwVJzvGfWexWmZ1e4wZZSiXgeaOL0wZoSRzTpArlt1JmAc5hggL
+	 Hf3POTZGgTKAwPaGMlThlBkVwsw5cgyPtuDCN2A+kkwU5o22bRJEHoxGmgtYTFWxaIjhj
+	 Y114lFAd3/zA022uBOkOOge+NzHvfXaXq3J5GsCSmvp65M81NyAgzPRLadCW/a5MpLpkg
+	 nmyp09Jeu62auIz3Fe3UPxa8Gj4wqLxI3LlOpPhTVjNNPy+5wHN2ApEoS+sWPfg7asSzp
+	 ZN53hGkkigtm69+6rj+FwN/C61Y2d4SwmujSbOJpuTKpQmuXW8hOfFO3TiGOT5Yy3ww==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385775;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
+	 To:Cc:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
+	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
+	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
+	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
+	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:
+	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=+58vEqY3DhTBmOOK/gvsISgIpfDsLP4ohaoi4Suxxqk=;
+	b=3LUebPBAmDa27qoxW0loreGXgQ22CRGly6ITlkOQl+M+mMKAFGIdgcSTbVZbVkIurV2V
+	 cUT45PcCjPeshcKbZED6Vp2dYuR0DQLR5lotA4FU7ZH3Zgbjcw8D5AfhBeX7FrVrDiEPX
+	 S9pf9ZE3Ejoc6UCcU4NG8xopCdYOy8OOJ07+IMuH+070nLRhF13qijB81JBVyLlg0uOwZ
+	 Kwu2YrobXffSDXK9R4Elkc7BwgHcZXyQ+iOSla/P2UjvQUKRa+UxORhVNclcO9K6Ou1cf
+	 1LD/bYXqDV+9Rj0d2wCej8f4hsjatrudNw+T9CaqF0tzPRS50jTuuQFU6O2NzHyBijg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=R0m+Sw45;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=40.93.196.63
+Received: from SA9PR02CU001.outbound.protection.outlook.com (mail-southcentralusazon11013063.outbound.protection.outlook.com [40.93.196.63])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5984F606A31D;
-	Wed, 16 Dec 2026 01:48:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5984F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7B414606A686
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:49:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7B414606A686
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=b5NmWqYY
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=QNtgaXrN/2AbGW8YQT1lFTAnVjETgTPF3HtqkJBIxsE=;
-	b=b5NmWqYYLJ8NuJex0YgxCNWsXnQUCPcUhmmoVK5TNNouIBrq/G985gyBVHz/lkfm/t06ZlsGQ
-	x8QsC98vabb9bg8cgMTKIBkSAIgTJkxDCAu9v35UY2vucZLkS42ki0vlzxDtcuQLA6hLbgR9x4M
-	S9WkFD4pC64otVIYxv2d7gQ=
-Received: from mail.maildlp.com (unknown [172.19.162.92])
-	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jpxbF2Z5Gz1cySV;
-	Wed, 16 Dec 2026 09:46:17 +0800 (CST)
-Received: from dggpemr500015.china.huawei.com (unknown [7.185.36.12])
-	by mail.maildlp.com (Postfix) with ESMTPS id EA9B640565;
-	Wed, 16 Dec 2026 09:47:55 +0800 (CST)
-Received: from kwepemq500012.china.huawei.com (7.202.195.6) by
- dggpemr500015.china.huawei.com (7.185.36.12) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.56; Wed, 16 Dec 2026 09:47:55 +0800
-Received: from huawei.com (100.85.136.162) by kwepemq500012.china.huawei.com
- (7.202.195.6) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 16 Dec
- 2026 09:47:54 +0800
-From: Lei Wang <wanglei249@huawei.com>
-To: <perex@perex.cz>, <tiwai@suse.com>
-CC: <linux-sound@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<sunyiqi2@huawei.com>, <luoxiaoxing@huawei.com>, Lei Wang
-	<wanglei249@huawei.com>
-Subject: [PATCH] sound: oss: dmasound: reject zero sample rate
-Date: Wed, 16 Dec 2026 09:47:43 +0800
-Message-ID: <20261216014743.1878293-1-wanglei249@huawei.com>
-X-Mailer: git-send-email 2.34.1
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=R0m+Sw45
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=LAvsLHA5n7TQMf87y/QdlWCEVU14/XBqKT+9cY4SotzS3K0Ufn4u6imEV4sDb6DSDfDlTMoBFz4mFt6ickVm0j+PoQlHF6Qj80tY6r7n26wevQPBQy7jfFhiYJ6L3qjCKlmg9TJoy70LnwuE/DDhIy3tVV//QbuEwPPYUY7bfgryTeW5j6whKJJCml6G1RrRqY+WgTDtFVUxiZJyQdqrZiNP3vG0h4cUsr/8JK7sda4LvTS8zd/kCbbF4pNKHZs1EAPY1YyIBxxXEr431hq5OTbHVasRn7coP8WE4iYbvWNz2wmwsRvHKGtmS3W8qqt56IxPhn+lwXw9Ci8kxnr+1g==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=+58vEqY3DhTBmOOK/gvsISgIpfDsLP4ohaoi4Suxxqk=;
+ b=JVCathImLMwajxaRYMa5ZBmqR6bWxHLnIgYElb9CS6h9sb2y1VUGKa8PSWXMQL0QH7Iteb0AS6oCOWTmAKWZexmWgA9GzWVXfuT8tUTD2+XA9k1oVkhgXOJVE1pGWOQVxRivfYgQUmrUaTlzz8owAmrvw8TK6ldPrQwvriFYrVbDfxwWqVoVkmVYhksV2g2kTkU1eTb6e1v1KF1xq05xfFOIs267X385sH7Za2H9M0NMUzGo59PTHDdaR6DeihXJLN+2+MkZsyxkoRQ1UqUo9oIRT+xGd+JBBKg18JisnP4glCaFpSWFzrD3tMY+HzUm+VY+7cl1u+BDGmLC0sIdpA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=+58vEqY3DhTBmOOK/gvsISgIpfDsLP4ohaoi4Suxxqk=;
+ b=R0m+Sw45Zi83GVZwzhg/7M8Dl9HqrKLxeohbUTfXwmfXGmMI8l7E/R9WwwUcFGgHi/kTjut8pKNyY7buAVLyF0kFG1yjv+/RWaBzWjIdPaImkgcLeGvoryk4CDFKlzF+qV9uzq3fxkgk05PW2GVYTAJJj6Muxcoy1/HiPPkWma0EJHLmKrHiaSPCfRHAnqtDFGuITaTIAhdJFhOZCOzL9zAUOVJMJIiUjuHOu+ohE/uPkhe3syW5c1rtcYaXTezncDM3W0ttGAkJU0c0fJ+VL3xNsQdeJRM9eeJ9x4ELC6ajSR1bx4J7tNgn69Fbz4IGhMmDTgIWxGs94VoOZaBAwA==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
+ by BY5PR12MB4323.namprd12.prod.outlook.com (2603:10b6:a03:211::10) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.731.9; Wed, 16 Dec
+ 2026 01:49:30 +0000
+Received: from MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
+ ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
+ 01:49:30 +0000
+Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=UTF-8
+Date: Wed, 16 Dec 2026 10:49:27 +0900
+Message-Id: <DNLS2UDSXI5E.F52C8J455KF@nvidia.com>
+Subject: Re: [PATCH] gpu: nova-core: resolve PCI resource index for all GPU
+ BARs
+From: "Alexandre Courbot" <acourbot@nvidia.com>
+To: "Eliot Courtney" <ecourtney@nvidia.com>
+Cc: "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl"
+ <aliceryhl@google.com>, "David Airlie" <airlied@gmail.com>, "Simona Vetter"
+ <simona@ffwll.ch>, "John Hubbard" <jhubbard@nvidia.com>, "Alistair Popple"
+ <apopple@nvidia.com>, "Timur Tabi" <ttabi@nvidia.com>,
+ <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
+ <linux-kernel@vger.kernel.org>
+References: <20261214-b4-r000-preqs-v1-1-0083b9985784@nvidia.com>
+ <DNLAEA4WVGBP.1JS344S1R71BX@nvidia.com>
+In-Reply-To: <DNLAEA4WVGBP.1JS344S1R71BX@nvidia.com>
+X-ClientProxiedBy: TYCP301CA0024.JPNP301.PROD.OUTLOOK.COM
+ (2603:1096:400:381::14) To MW4PR12MB6873.namprd12.prod.outlook.com
+ (2603:10b6:303:20c::17)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,38 +102,108 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: kwepems500002.china.huawei.com (7.221.188.17) To
- kwepemq500012.china.huawei.com (7.202.195.6)
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|BY5PR12MB4323:EE_
+X-MS-Office365-Filtering-Correlation-Id: 93a313af-41fc-41b1-3e0d-08df5b16d316
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|366016|23010399003|1800799024|10070799003|376014|18002099003|22082099003|10067099003|261021121427099003|261026121527099003|261102123227099003|261009223027099003|56012099006|11063799006|4143699003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	8vrUuZcjKJdFDqsRd6zzaqkOCfuFYMimeNkDUqJOgrNReIPN9mkDy9I/HJNA/frzyZwo2zHqGwk5qn6lCmtXG0brSop+wbmSnvVFUmhMxVjO5JhGIb625NwEFxHeO9AyaVx17wWz1yIVLzpisKofUuqsFY332cstknyfhQ2gYpR4DH/dqz2jOIJgehVkmOr4uAqK/llVUx/lid3vla/JXra2ZEUvja4rfoe4NTD81CMOEo5sP27bBaZdphr4i/zqMFgslwy9LkUE9k9+5wtABSuuuLAtkWk78K30MBs7/IjwfnJjWPJg0Yy8f3jpCNaEOC4E2KnGd+7ucVYRAoOLspdhtCp+qVDn+3y9nl3lRd7K2MoSHQi9C0xkkw5AvBVT+Ufq6jHeVLLm31FrzB6B1tGglodnWmuRNvrbWmkhYOURiTGt1r9pi93Adfg5YnVmzee+0CbMr+kAmgDAWpHN1+lkpe+dXolA+QeZw67FXrOHW+tAXBgqImI0KCJkLcwNFcNmlA/C3c/zinWh4Ve2PUv70A7TDMoNbhIX8lTMAkBz4MmkkFD/GbH8WFH+KeI/mOF6B+NwfjEshCejOjNXb/Cr4pS7Qg7pGqpZEfMOhpGGn47xsCuGgNyFYq6CxlvmnNJzW+NwrFlwexV10IPXd57ubXaCYmqMLsVglEVb9sw=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(23010399003)(1800799024)(10070799003)(376014)(18002099003)(22082099003)(10067099003)(261021121427099003)(261026121527099003)(261102123227099003)(261009223027099003)(56012099006)(11063799006)(4143699003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?utf-8?B?UjBmQnpBNUN2Q3NQQjlVVW9rUmYzay9DK2ZuN0xZSnUvTTI1eHNnTTlnTjg0?=
+ =?utf-8?B?MEVJbDQ4V1R5TzRFeXBqSjQ5eWNZV1FrbkFzRm01eG5TY0REeTVaQndZOG91?=
+ =?utf-8?B?Nk5xSHVUOU5VYU5HN1RWTGFjRWZQOGpGUkdYWi9DNVFrdGtnelc0RmVNZWIz?=
+ =?utf-8?B?RGFQbTh3VCtqcWlacU5mUHRjMzh3cVRRLzFhMXJlR3lUbkJVVkh6ZHBpeGtz?=
+ =?utf-8?B?RHpTRFhTV05Dc3JVMHVmTVJPeVd3MVI4bitmYVdnQnprN0s2bnhjbXJGeGZF?=
+ =?utf-8?B?R1g0eEErWWI5Q3JWYzZzWHNHb2pkeU92N2VZeThCbVlsQWhCeDdrMzFMdGtI?=
+ =?utf-8?B?Ry96Y0pvV2M2Y2VSd3V2Mm5jRzErRFVqMmZjQ0JkYjJRRmtHOXJ5c096ZDVv?=
+ =?utf-8?B?T1pMdVhDRnFXMVJtaGl4V1lpb0lJZTNGWG5FR3JDVE9rVExnbjJoQ1V2R3hl?=
+ =?utf-8?B?V09ocmVGQWllUllUbUpHNHhnbDJhY0hWUWRVLzQrOENyVzBEUjNTcFAwUmQy?=
+ =?utf-8?B?SU1OcGltczJGUWo0ZTRrTjRUWkZQS0gvbkY0TmZOWE5Zcm5tTmZobVRWUmhq?=
+ =?utf-8?B?NmFtWElZQWUyVnd4TVpaVDhZTW5Mb1owZGUvSDFCYXdqN1M2cGRRN3Rrc2cy?=
+ =?utf-8?B?WFNBdFV6TXVhT2V6OElMT3AvKzlZSU1Kd2tBb21hZ2w4K2k3WjErcmdVelRB?=
+ =?utf-8?B?ZXdzcGFDejI0TmFLZHp4cEw3ZXlPNUMvbTlSZ2QzeDZBZ0ZuYmpYK2JXZGcz?=
+ =?utf-8?B?MWJTVWFHbFNLcVlyUE1qQS9NODVtYWRVb1k1Lzd0ckJQV1pyN1VOcWpKdHpl?=
+ =?utf-8?B?aU9kRHgwNUlYbjBjdk1XT0w0OFovMGJLaWw0VG5tVGxhSDJpOUQ1TzdheWl1?=
+ =?utf-8?B?U2pORnJIV0FEMUMxeWU1bEthY2RCRzBhTHJtTkFlU0ROcTlCM2FwL3JOWTMr?=
+ =?utf-8?B?UUtBVnpYQzhYT2hHd0lLaFh4dHBibDUwN3pjaGZOR09nNGRvUWFCekF2REZE?=
+ =?utf-8?B?VXh2TzR1M0EyWmxhUFJsWHJQTWlOc1NxR1VFOWNxK0E5TlNuS3pPVlo3b29E?=
+ =?utf-8?B?MG9ZbzRTVnEvUWJXWEQ1eHRNKzNBUWFhZWtXYjZxdWlJdzlPckdEbmF4UlE5?=
+ =?utf-8?B?Qk85MDFxZjNKaW45ZlB5eTlRSzYwSWlzbmREM2Q3VE1mb1lrcFVFdjcxMS9t?=
+ =?utf-8?B?Zm0xMlRUbXJORVlWYnE5SCtna25FTU5MYUpVK3lIcEFuQ2xFUXJBSmJFZExZ?=
+ =?utf-8?B?c0FJb1l1ZVpkYW5HZUQxREppNlYzMTd5MExvekN0bFh4bXVWZGpOZ1FxNXpn?=
+ =?utf-8?B?dlZMR25qK0ZXdlJiaTJpN3ZMaEk2UXpoVHpGOE03UDNnMmZ4NVZqVGJCbmFE?=
+ =?utf-8?B?UlQ4eXpDT0twTWZaYUFHem53eEl3NTFOQll1d0FudE1Xd2JudVplUnE0VmlE?=
+ =?utf-8?B?bGRRdkY1RVAweVJnYStmUnEzaFRqU2dlczFXREc4bmV4Q1k5Tk90dHNuaTV1?=
+ =?utf-8?B?ditGd2lJV2hxQ294VTNTZVFSYlo4Z0dTck5pY21VaCtweUpzNnJja1k5ZFlx?=
+ =?utf-8?B?ZlRmaEsvQm1ON3I4RzVRODN0aGpYRkRocnVZYmVPVmJQSDZQdE5LMUdIR25a?=
+ =?utf-8?B?YmU0cWYrS2pSMTEzZ013YVJzYzBjUnEzUHI3M2VhVU1MNzBLM3VhdGJkdUdM?=
+ =?utf-8?B?b0R4eGpzSmhBR3hkMVlscTY3SlJJRGczbjI3WUpjbzhqVG8zYVhhSjg1c29C?=
+ =?utf-8?B?akpWY2hOV1hNTmQ2UTFieHMwaXBya05taDZ5SkpkdWU4TEtPMk5haXEzRDRZ?=
+ =?utf-8?B?Umk3Nlh4SWZDN3c3ZmFJUUFsWVlQeERFUjkxMEh2U2hLRzhKOU9jYjBpbDE5?=
+ =?utf-8?B?WEtLa1Z6RDI2WkpYOW9GQ2hSUkVVVFdTcUN2dFh3UXY4WEYvWHowOHFaL203?=
+ =?utf-8?B?YWQvcElzK2RUSEt6NUt4dzhadXMrUlFLQVl6R3dETDFqVlE5TFFVUWVZS1Rw?=
+ =?utf-8?B?V1A0TzlCcE9sdlQ0eXFPanIyVHJQWENFUnc2R2h3OU9ydFB5L2p5Q21yQi9B?=
+ =?utf-8?B?bTIrTWtJdXRaS04xMk1zaUFpaklOMGVGbXNuZ3FmTldBaUVEYXZ5b3VzL0hJ?=
+ =?utf-8?B?bk9JOFNaaUJONXIvQmUzdTFiVEdQQzdNRjNEOXk2Mmt0R3o0cEVBbEJYemUv?=
+ =?utf-8?B?Zk5oVm4xWjBIOTljMDI0K2NuQk8zNTdRalUrWVNRS3hOai9hRnpCZ05HQll1?=
+ =?utf-8?B?KzVNVHVXNWFCZnJWYkppelhRVzdod0d5bVkrZHNzU2d0TkI3YjB4RkFpKzJM?=
+ =?utf-8?B?eWxXR0dsNzBQQVR3OHdhT3oyZVl0UkUrMENvWlhYRG5FN2Y5SHBtVzBsb29u?=
+ =?utf-8?Q?Ob4amgw+9ReLdBBtgpmY36Pa/zd9MoWqaEVXF3QN5ihkH?=
+X-MS-Exchange-AntiSpam-MessageData-1: IUpeD/beZnqqxQ==
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: 93a313af-41fc-41b1-3e0d-08df5b16d316
+X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 01:49:30.0649
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: YnYdPwGxQaffHcSAZ1AV7TpRbrnJqzAXNNYFEP1OWJF1fYXxmvKK9yoA916555Gt7ybHr+2Jtlcuk4vKI8+zdQ==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: BY5PR12MB4323
 
-sound_set_speed() accepts zero and stores it as the software sample
-rate.  sq_setup() uses that rate as a divisor when computing the block
-size for user-configured fragments, causing a divide-by-zero fault.
+On Tue Dec 15, 2026 at 8:58 PM JST, Alexandre Courbot wrote:
+> On Mon Dec 14, 2026 at 9:09 PM JST, Eliot Courtney wrote:
+> <...>
+>> diff --git a/drivers/gpu/nova-core/gsp/fw/commands.rs b/drivers/gpu/nova=
+-core/gsp/fw/commands.rs
+>> index 7938ad45e39f..af1a03a893ab 100644
+>> --- a/drivers/gpu/nova-core/gsp/fw/commands.rs
+>> +++ b/drivers/gpu/nova-core/gsp/fw/commands.rs
+>> @@ -17,6 +17,7 @@
+>>  };
+>> =20
+>>  use crate::{
+>> +    driver::GpuBar,
+>>      gpu::Chipset,
+>>      gsp::{
+>>          commands::GspStaticInfo,
+>> @@ -88,9 +89,9 @@ pub(crate) fn init<'a>(
+>>              .pci_config_mirror_range()
+>>              .map_or((0, 0), |range| (range.start, range.end - range.sta=
+rt));
+>>          let init_inner =3D try_init!(InnerGspSystemInfo {
+>> -            gpuPhysAddr: dev.resource_start(0)?,
+>> -            gpuPhysFbAddr: dev.resource_start(1)?,
+>> -            gpuPhysInstAddr: dev.resource_start(3)?,
+>> +            gpuPhysAddr: dev.resource_start(GpuBar::Bar0.resource_index=
+(dev)?)?,
+>> +            gpuPhysFbAddr: dev.resource_start(GpuBar::Bar1.resource_ind=
+ex(dev)?)?,
+>> +            gpuPhysInstAddr: dev.resource_start(GpuBar::Bar2.resource_i=
+ndex(dev)?)?,
+>
+> In the end we are still calling `resource_start` with an index; as
+> discussed on the other thread can this be implemented as an iterator?
 
-Treat zero like a negative rate and return the current sample rate
-without updating it.
-
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Reported-by: Yiqi Sun <sunyiqi2@huawei.com>
-Signed-off-by: Lei Wang <wanglei249@huawei.com>
----
- sound/oss/dmasound/dmasound_core.c | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
-
-diff --git a/sound/oss/dmasound/dmasound_core.c b/sound/oss/dmasound/dmasound_core.c
-index e80f730d0..c4918f00a 100644
---- a/sound/oss/dmasound/dmasound_core.c
-+++ b/sound/oss/dmasound/dmasound_core.c
-@@ -234,7 +234,7 @@ static inline int sound_set_format(int format)
- 
- static int sound_set_speed(int speed)
- {
--	if (speed < 0)
-+	if (speed <= 0)
- 		return dmasound.soft.speed;
- 
- 	/* trap out-of-range speed settings.
--- 
-2.34.1
-
+If we keep this Nova-local as Danilo suggested having it as an iterator
+is less critical. I'll integrate this patch into the next r000 switch
+revision since we do want to have the correct indices. Only thing I'll
+amend is making it use a u32 representation to get rid of the match in
+`resource_index`.
