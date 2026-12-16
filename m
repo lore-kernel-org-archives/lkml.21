@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400228;
-	b=J9t/FAABYPsGJEZ+0YBcOnGoAHLZpT5f/QMBS/OkRHLa0Kac4Md0JCKqVjX6xNmA6VUh
-	 icSd6Ilxv8IndB0gkZ84zyDfFTV/Ne9+TJbhm9YMIzkn3wkEMcklJ4m7Dv072NicA1od1
-	 SM5g0ZFxXHSCDa2QY2QwBOCFa9Bk8t9HtgxzpCXNC4KKTWv2HgGYCtJaqZIgZBYr3RwZw
-	 VZreGMgffqVG20z+K2hUxGWeczlRv8ZVPxPeQii6aBFBNyZMBrDZoGiV71I6F4pVo3YXP
-	 OlcaVM7jRdzYMiCTclFgQNG5q4kKJ4oZES12X/HF5NTUeWBokhc15krAIuBaaOHowCA==
+	t=1797400230;
+	b=YEXaszwBFtjyK7UyCCEwwGFfWfUMWeNGZ6aGWfYyQnmxUjAUEhpvNUl55UEhNTvqeSQH
+	 joUbDzBF3IalSpKQXc/WpP+4kM5hklDQa2TskvPLnT9jj9yPDJBxKhBl0BWfyJOEi8Nw/
+	 w8on54Zv7sGVIdBej1Zwxxo/3x/Bop0qfXSeGhzUpsGtehLVBFDMrMI01EXpKj24Nfbvq
+	 LJ3m4ENta9LKZukzVDgCkc5je91Ein2I+H5t11KfTD0koQlTEkijtfT829pwpCEcsau8I
+	 gwx4jxnX0dzP4VpJsePy9qSLSprB6yi+Ur/J3QscvG2l1NpCstPxJ+JNtV5ALfzp6gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400228;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400230;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
 	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
 	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=+NMh6QciUzUpR+0C27C0F80c7GB97hQ0Yn7U3z5WnjU=;
-	b=gEptO4Z3WJRbfbnRVAUrH/IPOoCNKg4K/VP6bjZJ+iwNtTwKkxvLjjLI2BS0rLghXUlP
-	 6cOR4Y7vgVJ55+7iex+3Oh6RVtyKxqYJpNL33svsghy+Tmg2XvqKczkyCGK6PbcMbTomf
-	 SAQMxVJY7u9rflnDjUPvcBcj/gRQBUdTOpjzBPZXhFcjdp0wblcVcpTZhDuqZalamTCyF
-	 Z8WiBytWeUsTbIzDK2Ee550KU8kylU6B60v3PNORcOHtIjd61kZCt0/UdGTwV/7dmSW6S
-	 GAcgnyXcm/PVYXPZtDOmhX2HVDPGwlQ9NeJ8Xw5nBbLDxYUfL/Bt+7lIYV2jUfIaBOA==
+	bh=jzQmuP/2msCRqNhJfIM2pODLt7xsjJR/9l+ErlqPjzo=;
+	b=etcW3id4B2f5qBix8HraL7dwbXMPvp71/8EVERWRHlEv8wexDDxkhCbd6v/X7m/panxV
+	 VnrD9sIyllVSzpizMt89tPrcduFO6E4XVxHCf12xUViD5Ok7EfANzicbAEyMU/EEgtPAM
+	 96c22sbyv/bsh00PRYNr9o7mf3TLJ08800qWuRzGf3MBvk1BWxjbD7OlNhxN5HfK9fHhf
+	 7QRpOlbTmrxUg7S4z6JIq0itn9L2zS/YU43Dw7H6XJJ313/7BGkha0X7Re5E/bsHOXfvC
+	 CshJntAjOgI7Vks1dVNVZwJGizd+mBGCeiOVbEbfYfNePcpZ6uKBjB+/+JMzAizuHbQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="i/2tnkCp";
-	arc=none smtp.remote-ip=209.85.160.47
-Received: from mail-oa1-f47.google.com (mail-oa1-f47.google.com [209.85.160.47])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CbbX3k+Y;
+	arc=none smtp.remote-ip=209.85.210.51
+Received: from mail-ot1-f51.google.com (mail-ot1-f51.google.com [209.85.210.51])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15A45606A339
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:50:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15A45606A339
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38EFD606A69D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:50:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38EFD606A69D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i/2tnkCp
-Received: by mail-oa1-f47.google.com with SMTP id 586e51a60fabf-483a66818edso906382fac.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:50:27 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=CbbX3k+Y
+Received: by mail-ot1-f51.google.com with SMTP id 46e09a7af769-843cf077f10so1366573a34.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:50:30 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797400227; x=1798005027; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797400229; x=1798005029; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=+NMh6QciUzUpR+0C27C0F80c7GB97hQ0Yn7U3z5WnjU=;
-        b=i/2tnkCpX4mXxovUGI0BythQ8YYlcVhgzzfQE3Owp3VS99dfasP4N7YYxhiRbfCExH
-         QkrQ/fNKl+Uf/JyFd1AdMqkCLEJ3ljZcWV+pq+LaDQntd4u8lkqsJUII0+lNn+uGbmn6
-         vHjhbtjRSm8WtNowfeXbtgr9h85bmOYvWdGMnx5Tgp/8K5PVQx4DQiMl+hdHg5HvcdX5
-         iwTRbCFsawuvvMmF5wcEOKWaiUYhOlAG1jQT+QccYUA99/6esHbe1ElWcnmZWbw8aw4W
-         PeLZ+gtZJ9udFPBCQ2bjWwZZl/23/SmgOo6LkmDoG2D/o0D9iZccUSAVQefxZDy+MHKc
-         V1TA==
+        bh=jzQmuP/2msCRqNhJfIM2pODLt7xsjJR/9l+ErlqPjzo=;
+        b=CbbX3k+YYGnOgPZnSoYVuWgSmBdjrlQb9PNBaThE+YTgdZYlxIe/LsQs4Dc1oa9feU
+         Dah+9ySSDXW56vGbqPtN9yjc7oxOgJ43eOeZ5wgb0Gqm7BLGRsvF4doSMyliZT9VQBfM
+         JQSA+kV86DyyK/MOVLlqrTX+cdv/cEApEMUh4agQ88CuVfBoI6ZRPPulYY25HaD6WL0m
+         YHFh1bue+6y5fOR/63rPH2Ll3IZHRCowEK18d6d5P718iqsdXxfaz9gkhJrYi1a81uli
+         /6oISsbgZ05OTnPquEP+EKtuWuTYONMVNGFneRQvDCOUHk1g2yy0Y3VxTo5iszSkr85u
+         C2Qw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797400227; x=1798005027;
+        d=1e100.net; s=20260707; t=1797400229; x=1798005029;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=+NMh6QciUzUpR+0C27C0F80c7GB97hQ0Yn7U3z5WnjU=;
-        b=WyqU0siCT//HuLWE/fKv+yhZ9NQc6fYLkpLif8AWkrmydQiUBEhvDZtxRI86Er3js3
-         X7fzZheqKPfjy8dGcVN7RGyRcclMoHg/adZZeSce7gjtYpd2oSDE9YXvMgfNWP6nDe23
-         vpNz0MCFThUBQp6ISzfPT/PIAT9nDAiHP5HGfPYbzi1Cs/UyOGl24f+ZkOEzYSuT9I4S
-         FpiaObPvvC7BLWGiMRIA1QKgAW3Whrn7eKlJY2Veuh6v2tkRfs4eBWkbBs7y2tZVbw8n
-         jy9fYxU1FJazHJs3kjSzc1iP3WmN7r8lMoYiZyEf57q0xNU9y8ToKSXMOrLLlHV+5znN
-         mC1Q==
-X-Gm-Message-State: AB4q+uHKnCa1QCe43RMqKCO1ou/yABaIHawZ5TxGcLzaLER1ulWW+Myq
-	1C37hyGU8o41m4CgTb+9boJRujjz9B5vPoNk2jIk6uegGZxkolctnLOM
-X-Gm-Gg: AZFdTZdmiisogvpuna9HYkxX/hOQm60hTFSgkyz8AoS1oBhJHsPBdJZInFqLv8Hg/3p
-	XV609KGTEPbFwOUPyVmm2u/ttecVCBm84NEMHSPbeaS47GAj7B2kjoK/f8ViqKWPbjFhsw1L5Y3
-	v29dW9zF3Y+XG+mjw2viAgn+oxaj0L2b7YXLvhRG6FmDPikHrw7ybXAK08E8xRA7LJPDHc47KFk
-	Ac274MCKqpzNkCfV62efIxdFGzAAqrvItoHYEQ6TlHHeS4ueTSLBva7jwFPgT15APd2K4HilanW
-	tu8+M5Y+VqsSv9qcBKDp8CJaNU6RXI+nSLJCZ/tKLBM7Xg8GolvZwpcSLmUtEksfbJBZ52RCbF1
-	v140jUF46MEWmXsF83LRnYyTwaAptGeg/yh2e8ybFWC4Smau9qc4s2ssvjdkKa+soCULchbjd1F
-	doLq9dUFXvIK+GCW8nluur6lA88+zm6uzq89ZYUSrRbv6PL1pm7rc81Kqdp807wMjl5LM2/G+p0
-	S5ZsvlmUuIV+Ww/9u3mRfXVMQRK1NASk6BmrbCgpAUEb1u1r0yQf/pgHktrFVmnAe31kRIYvHhh
-	bSqSjfs+yo2E0w5I1gvnmZ030WM4W/+C6L6JutVHEMfGwtJrpg4UtgH3gKkkqlImHqLi24wHpob
-	1FgueBQABt0q2HfOTPkN3dPgoc+vDDzA+KKX9DVXxIU23JneGEN05s/yxvkuVO2gqQmoIaa2l/c
-	6VnjfKh0/P37q1ktJnlLyWU3NtTnDCrct2XbOcYiGThewJcOmaT5ZI8HlocPZR49kuT3gEDrEdI
-	9g=
-X-Received: by 2002:a05:6870:d40c:b0:4a7:4a7a:1e27 with SMTP id 586e51a60fabf-509288cd091mr1431151fac.48.1797400227084;
-        Tue, 15 Dec 2026 21:50:27 -0800 (PST)
+        bh=jzQmuP/2msCRqNhJfIM2pODLt7xsjJR/9l+ErlqPjzo=;
+        b=WYVycOgYXo/yTGgoJ6xxzJOc7mFeXFGUz4vQkDtN0hxHU1/pSXLzAEzS4sI2NMyuSs
+         awqvqOlI+LIZliya1hQ4gwqJhO0zIHjICOI2F+tmHw6gXxhnw7ZC00dbHtWM8oqEQD1o
+         kfNz2qSUzT4TpjkhEn92Z+KxFEtxEMCQZpzmekU/pd/FnOe1BK98i1W1kq8TOjt7jsY4
+         oXhUHCCDItc8Xs0VEChwEGTn3onzTBH3+SwBK49NOqsAFk2ppMinJHFPql20ZtMVVUe+
+         T98Od3mvrqOZITeD7muM7qy60HxNoICJlWPadXPVXtvQ6ctinxYFV+ifLsDricDhHlPa
+         ESuQ==
+X-Gm-Message-State: AB4q+uE1pbEDIA8RXtjb8EV3XfS9tQxYEttGtU/IsY6w6n3mr84dzDwk
+	ECVQPewhYZ+iBikFM5bcL9QQ5Il8Qsp0UQeVb79egTVmFm5KItxAtXum
+X-Gm-Gg: AZFdTZffew6nbi08jrghzxHrwYPAUVWThPnM49yNtrSYm6XSOn9xAvxUJAtJ7Da3kQU
+	/mWjjKDlmGogyVzkxGCZFoqvasNw1LEu0ghe1Nft2Bg1aviDEJvibkRIBvR9lvOYjQH6mk5OQpv
+	p785M+OgL8EbclUeGEAsZD9Sk46hJC3rmX4Hi1j/SOOfe1y0k1cqQyUmD0x/b2bgbErLkXp7j88
+	damCEXRl6jWS6Z8xDX1eORzxbca4w3umFc4+xjE3j9PXvYmYNlQt6ObGOGQrGkuAsU0n2dBPmKJ
+	agDGbQHTFUnhlmh4cHPHF0zRiGHcetagwVq6T4AUyKkNIXQ9WHgOIAs5QgmyZNYqgWdIpD516Gn
+	7VuHAOaJI30+O/c/1eoi5/xwt9FO4rWYeeHakkHx8M6u0rOy86sLteKUhQJ6XaL+YEleEt+1C7u
+	vPqrc+csWFR7TZ0Vq7Eip6UKsswbrH/bqqY4Sn7PbwFrEdnO+RgHxI4W9dEGYVUhxsEilwQKD2M
+	Fj2oCvJ3bY1iosKhVfXs7p3rguB7yiIpXJ9VAlzzrpGPkhBBm/Mdj8wtLt1M07lvCI1DRZFtast
+	CztqV2Iqf4cAHGeudA+IT8kwfmDvAtMTIQejHSptc8a+tJFkU8ALplf977gSi954zXaJPeClCSy
+	xXLfG3U1mOKNFMfaY9j1YerDjM5A9leZGRw5aGoE1SeDldlgIUCvXkm0RsLr0Wy6RidQ4KPQH84
+	PG33RtTedOs1cnv0HZsdHWu2I8dVAkFu4sDCZJjbDHRD6D4xuY11IDgUh9+XLhrqxbbRv0h5DEf
+	nM=
+X-Received: by 2002:a05:6820:a298:20b0:71b:bfbf:f910 with SMTP id 006d021491bc7-71ff328302fmr731109eaf.33.1797400229019;
+        Tue, 15 Dec 2026 21:50:29 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506bc012308sm3795322fac.13.2026.12.15.21.50.25
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506bc012308sm3795322fac.13.2026.12.15.21.50.27
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 21:50:26 -0800 (PST)
+        Tue, 15 Dec 2026 21:50:28 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 15 Dec 2026 22:50:13 -0700
-Subject: [PATCH v17 4/9] serial: 8250_omap: quiesce DMA IRQ handling before
- shutdown
+Date: Tue, 15 Dec 2026 22:50:14 -0700
+Subject: [PATCH v17 5/9] serial: core: allow drivers to reserve flushed
+ transmit storage
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-submit-serial-8250-dma-cancel-v1-v17-4-24b663105f8d@gmail.com>
+Message-Id: <20261215-submit-serial-8250-dma-cancel-v1-v17-5-24b663105f8d@gmail.com>
 References: <20261215-submit-serial-8250-dma-cancel-v1-v17-0-24b663105f8d@gmail.com>
 In-Reply-To: <20261215-submit-serial-8250-dma-cancel-v1-v17-0-24b663105f8d@gmail.com>
 To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
@@ -126,64 +126,446 @@ Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org,
  James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 
-A pending UART interrupt can restart RX DMA after the final flush or
-restore TIMEOUT_BEHAVE after shutdown has cleared EFR2. Draining the IRQ
-before releasing DMA resources does not undo those register writes.
+uart_flush_buffer() resets the transmit FIFO before calling the driver's
+flush callback. An asynchronous DMA transfer can still access that storage
+after the callback returns, while a new write can immediately reuse it.
 
-Check the existing DMA shutdown gate under the port lock in the IRQ
-handler so a queued interrupt cannot restart receive processing after
-the final flush.
+Add uart_xmit_block() and uart_xmit_unblock() so a driver can reserve the
+flushed storage until its transfer and completion callbacks have retired.
+Serialize the reservation with FIFO producers using the port lock.
 
-Clear EFR2 after draining the IRQ so an in-flight handler cannot restore
-TIMEOUT_BEHAVE after shutdown has cleared it. This also waits for the PIO
-timeout workaround, which updates EFR2 outside the port lock.
+While the storage is reserved, write_room() reports no space and write()
+and put_char() accept no data. Defer write-ready notifications until the
+reservation is released, preserving one-shot TTY wakeups. Keep the flush's
+write-ready notification under the port lock so it cannot race another
+reservation.
 
-Fixes: fef4f600319e ("serial: 8250: omap: Fix life cycle issues for interrupt handlers")
-Closes: https://lore.kernel.org/r/sashiko-outbox-206203@kernel.org/
-Reviewed-by: Raul E Rangel <rrangel@chromium.org>
+Wake tty->write_wait after flushing even when writes remain blocked.
+tty_wait_until_sent() waits for the logical FIFO to empty, independently
+of whether its storage can be reused. Notify these drain waiters without
+invoking the line discipline's write_wakeup() callback, so a reservation
+does not prevent a completed logical flush from waking a drain waiter or
+consume a one-shot write-ready notification prematurely.
+
+Suppress ordinary TX starts while the FIFO storage is blocked. XON/XOFF
+characters use separate storage. If one is queued before startup, or CTS
+drops before the UART sends it, restart TX when the port becomes ready
+or the CTS stop is lifted. A software stop still applies to ordinary
+output, not to the pending flow-control character.
+
+Releasing the reservation wakes writers through the existing TTY wakeup
+path. This preserves immediate logical flushing while applying write
+backpressure until the storage is reusable.
+
+Track port readiness separately from DMA ownership. Retirement releases the
+reservation even during startup or shutdown, while writes and wakeups stay
+gated until successful startup or resume. Reopening or restarting a port
+wakes deferred writers with either a new or retained FIFO. Restart queued
+output when reusing a FIFO after suspension. Keep its write-ready
+notification pending until the retained output drains below the normal
+wakeup threshold. Share that threshold check with generic 8250 and OMAP
+TX DMA completion through uart_write_wakeup_if_needed().
+
+Publish resume readiness under the same port lock as the TX restart,
+without clearing any reservation. A concurrent flush can then reserve a
+new transfer without resume releasing its storage prematurely.
+
+Assert the port-lock requirement at uart_write_wakeup(), alongside the
+reservation helpers, so callers cannot inspect readiness or release a
+one-shot notification concurrently with a reservation change.
+
+Check the same readiness and reservation at CTS restart and when runtime
+PM actually starts the transmitter. A failed port reference reports no
+write room without touching the FIFO.
+
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/tty/serial/8250/8250_omap.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
+ drivers/tty/serial/8250/8250_dma.c |   4 +-
+ drivers/tty/serial/serial_base.h   |   7 ++
+ drivers/tty/serial/serial_core.c   | 131 ++++++++++++++++++++++++++++++++-----
+ drivers/tty/serial/serial_port.c   |   2 +
+ include/linux/serial_core.h        |  35 +++++++++-
+ 5 files changed, 156 insertions(+), 23 deletions(-)
 
-diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
-index 818524da0d7c..6bc147769682 100644
---- a/drivers/tty/serial/8250/8250_omap.c
-+++ b/drivers/tty/serial/8250/8250_omap.c
-@@ -789,8 +789,6 @@ static void omap_8250_shutdown(struct uart_port *port)
- 	flush_work(&priv->qos_work);
+diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250/8250_dma.c
+index e3e99ea5307b..d031848f23ea 100644
+--- a/drivers/tty/serial/8250/8250_dma.c
++++ b/drivers/tty/serial/8250/8250_dma.c
+@@ -15,7 +15,6 @@ void serial8250_tx_dma_callback(void *param)
+ {
+ 	struct uart_8250_port	*p = param;
+ 	struct uart_8250_dma	*dma = p->dma;
+-	struct tty_port		*tport = &p->port.state->port;
  
- 	serial_out(up, UART_OMAP_WER, 0);
--	if (priv->habit & UART_HAS_EFR2)
--		serial_out(up, UART_OMAP_EFR2, 0x0);
+ 	dma_sync_single_for_cpu(dmaengine_get_dma_device(dma->txchan), dma->tx_addr,
+ 				UART_XMIT_SIZE, DMA_TO_DEVICE);
+@@ -29,8 +28,7 @@ void serial8250_tx_dma_callback(void *param)
  
- 	/* Synchronize UART_IER access against the console. */
- 	scoped_guard(uart_port_lock_irq, port) {
-@@ -804,8 +802,12 @@ static void omap_8250_shutdown(struct uart_port *port)
- 		serial_out(up, UART_IER, 0);
+ 	uart_xmit_advance(&p->port, dma->tx_size);
+ 
+-	if (kfifo_len(&tport->xmit_fifo) < WAKEUP_CHARS)
+-		uart_write_wakeup(&p->port);
++	uart_write_wakeup_if_needed(&p->port);
+ 
+ 	serial8250_tx_dma_restart(p, dma->tx_dma == serial8250_tx_dma);
+ }
+diff --git a/drivers/tty/serial/serial_base.h b/drivers/tty/serial/serial_base.h
+index 0d50db5b660b..724d53243d7a 100644
+--- a/drivers/tty/serial/serial_base.h
++++ b/drivers/tty/serial/serial_base.h
+@@ -25,6 +25,13 @@ struct serial_port_device {
+ 	unsigned int tx_enabled:1;
+ };
+ 
++/* High-priority flow-control characters do not use the transmit FIFO. */
++static inline bool uart_xmit_can_start(const struct uart_port *port)
++{
++	return port->state->xmit_ready &&
++	       (!port->state->xmit_blocked || port->x_char);
++}
++
+ int serial_base_ctrl_init(void);
+ void serial_base_ctrl_exit(void);
+ 
+diff --git a/drivers/tty/serial/serial_core.c b/drivers/tty/serial/serial_core.c
+index 86dcb66e64ad..b626b65a3cee 100644
+--- a/drivers/tty/serial/serial_core.c
++++ b/drivers/tty/serial/serial_core.c
+@@ -100,6 +100,11 @@ static inline struct uart_port *uart_port_check(struct uart_state *state)
+ 	return state->uart_port;
+ }
+ 
++static bool uart_xmit_writable(const struct uart_state *state)
++{
++	return state->xmit_ready && !state->xmit_blocked;
++}
++
+ /**
+  * uart_write_wakeup - schedule write processing
+  * @port: port to be processed
+@@ -114,15 +119,77 @@ static inline struct uart_port *uart_port_check(struct uart_state *state)
+ void uart_write_wakeup(struct uart_port *port)
+ {
+ 	struct uart_state *state = port->state;
++
++	lockdep_assert_held_once(&port->lock);
++
+ 	/*
+ 	 * This means you called this function _after_ the port was
+ 	 * closed.  No cookie for you.
+ 	 */
+ 	BUG_ON(!state);
++	if (!uart_xmit_writable(state))
++		return;
+ 	tty_port_tty_wakeup(&state->port);
+ }
+ EXPORT_SYMBOL(uart_write_wakeup);
+ 
++/* Publish readiness without releasing any transfer's storage reservation. */
++static void uart_xmit_enable(struct uart_port *port)
++{
++	struct uart_state *state = port->state;
++
++	lockdep_assert_held_once(&port->lock);
++	if (state->xmit_ready)
++		return;
++	state->xmit_ready = true;
++	uart_write_wakeup_if_needed(port);
++}
++
++/**
++ * uart_xmit_block - reserve flushed transmit storage
++ * @port: port whose transmit storage is still in use
++ *
++ * A driver may call this from ->flush_buffer() if DMA still owns the old
++ * transmit data. The logical FIFO has already been emptied, but writers
++ * must not overwrite its storage until uart_xmit_unblock() is called.
++ * write_room() reports zero and write()/put_char() accept no data meanwhile.
++ * Line-discipline write wakeups are deferred until the reservation is released.
++ *
++ * The driver must unblock after retiring the transfer, including on shutdown.
++ * Serial core separately gates writes and wakeups until startup or resume
++ * has made the port ready.
++ * Repeated calls are idempotent, not nested reservations.
++ *
++ * Context: @port->lock held.
++ */
++void uart_xmit_block(struct uart_port *port)
++{
++	lockdep_assert_held_once(&port->lock);
++	port->state->xmit_blocked = true;
++}
++EXPORT_SYMBOL_GPL(uart_xmit_block);
++
++/**
++ * uart_xmit_unblock - release reserved transmit storage and wake writers
++ * @port: port whose storage is available again
++ *
++ * The old transfer must no longer access the FIFO storage, and any required
++ * DMA synchronization must have completed before this call.
++ * Retirement is recorded even while the port is inactive. Writes and wakeups
++ * remain deferred until startup or resume has made the port ready.
++ *
++ * Context: @port->lock held.
++ */
++void uart_xmit_unblock(struct uart_port *port)
++{
++	lockdep_assert_held_once(&port->lock);
++	if (!port->state->xmit_blocked)
++		return;
++	port->state->xmit_blocked = false;
++	uart_write_wakeup(port);
++}
++EXPORT_SYMBOL_GPL(uart_xmit_unblock);
++
+ static void uart_stop(struct tty_struct *tty)
+ {
+ 	struct uart_state *state = tty->driver_data;
+@@ -140,6 +207,9 @@ static void uart_port_start_tx(struct uart_port *port)
+ 	struct serial_port_device *port_dev = port->port_dev;
+ 	int err;
+ 
++	if (!uart_xmit_can_start(port))
++		return;
++
+ 	/* Increment the runtime PM usage count for the active check below */
+ 	err = pm_runtime_get(&port_dev->dev);
+ 	if (err < 0 && err != -EINPROGRESS) {
+@@ -168,6 +238,18 @@ static void __uart_start(struct uart_state *state)
+ 	uart_port_start_tx(port);
+ }
+ 
++static void uart_restart_tx(struct uart_state *state)
++{
++	struct uart_port *port = state->uart_port;
++
++	if (!port || port->flags & UPF_DEAD)
++		return;
++
++	/* A pending XON/XOFF may restart TX even if the FIFO is stopped. */
++	if (port->x_char || !uart_tx_stopped(port))
++		uart_port_start_tx(port);
++}
++
+ static void uart_start(struct tty_struct *tty)
+ {
+ 	struct uart_state *state = tty->driver_data;
+@@ -175,7 +257,8 @@ static void uart_start(struct tty_struct *tty)
+ 	unsigned long flags;
+ 
+ 	port = uart_port_ref_lock(state, &flags);
+-	__uart_start(state);
++	if (port)
++		__uart_start(state);
+ 	uart_port_unlock_deref(port, flags);
+ }
+ 
+@@ -242,7 +325,7 @@ static void uart_change_line_settings(struct tty_struct *tty, struct uart_state
+ 		if (!old_hw_stopped)
+ 			uport->ops->stop_tx(uport);
+ 		else
+-			__uart_start(state);
++			uart_restart_tx(state);
+ 	}
+ }
+ 
+@@ -379,6 +462,11 @@ static int uart_startup(struct tty_struct *tty, struct uart_state *state,
+ 		return -EIO;
+ 
+ 	serial_base_port_startup(uport);
++	scoped_guard(uart_port_lock_irq, uport) {
++		uart_xmit_enable(uport);
++		if (uport->x_char || !kfifo_is_empty(&port->xmit_fifo))
++			uart_restart_tx(state);
++	}
+ 
+ 	return 0;
+ }
+@@ -401,8 +489,11 @@ static void uart_shutdown(struct tty_struct *tty, struct uart_state *state)
+ 	if (tty)
+ 		set_bit(TTY_IO_ERROR, &tty->flags);
+ 
+-	if (uport)
++	if (uport) {
++		scoped_guard(uart_port_lock_irq, uport)
++			state->xmit_ready = false;
+ 		serial_base_port_shutdown(uport);
++	}
+ 
+ 	if (tty_port_initialized(port)) {
+ 		tty_port_set_initialized(port, false);
+@@ -609,12 +700,7 @@ static int uart_put_char(struct tty_struct *tty, u8 c)
+ 	int ret = 0;
+ 
+ 	port = uart_port_ref_lock(state, &flags);
+-	if (!state->port.xmit_buf) {
+-		uart_port_unlock_deref(port, flags);
+-		return 0;
+-	}
+-
+-	if (port)
++	if (port && state->port.xmit_buf && uart_xmit_writable(state))
+ 		ret = kfifo_put(&state->port.xmit_fifo, c);
+ 	uart_port_unlock_deref(port, flags);
+ 	return ret;
+@@ -640,12 +726,12 @@ static ssize_t uart_write(struct tty_struct *tty, const u8 *buf, size_t count)
+ 		return -EL3HLT;
+ 
+ 	port = uart_port_ref_lock(state, &flags);
+-	if (!state->port.xmit_buf) {
++	if (!port || !state->port.xmit_buf) {
+ 		uart_port_unlock_deref(port, flags);
+ 		return 0;
  	}
  
-+	/* An in-flight handler may still be using up->dma. */
- 	disable_irq(port->irq);
+-	if (port)
++	if (uart_xmit_writable(state))
+ 		ret = kfifo_in(&state->port.xmit_fifo, buf, count);
  
-+	if (priv->habit & UART_HAS_EFR2)
-+		serial_out(up, UART_OMAP_EFR2, 0x0);
+ 	__uart_start(state);
+@@ -661,7 +747,7 @@ static unsigned int uart_write_room(struct tty_struct *tty)
+ 	unsigned int ret;
+ 
+ 	port = uart_port_ref_lock(state, &flags);
+-	if (!state->port.xmit_buf)
++	if (!port || !state->port.xmit_buf || !uart_xmit_writable(state))
+ 		ret = 0;
+ 	else
+ 		ret = kfifo_avail(&state->port.xmit_fifo);
+@@ -703,8 +789,12 @@ static void uart_flush_buffer(struct tty_struct *tty)
+ 	kfifo_reset(&state->port.xmit_fifo);
+ 	if (port->ops->flush_buffer)
+ 		port->ops->flush_buffer(port);
++	/* Serialize the wakeup with reservation changes, including another flush. */
++	uart_write_wakeup(port);
+ 	uart_port_unlock_deref(port, flags);
+-	tty_port_tty_wakeup(&state->port);
 +
- 	serial8250_release_dma(up);
- 	up->dma = NULL;
++	/* Drain waiters observe FIFO emptiness, not write readiness. */
++	wake_up_interruptible(&tty->write_wait);
+ }
  
-@@ -1302,6 +1304,11 @@ static int omap_8250_dma_handle_irq(struct uart_port *port)
+ /*
+@@ -1823,8 +1913,10 @@ static void uart_tty_port_shutdown(struct tty_port *port)
+ 	if (WARN(!uport, "detached port still initialized!\n"))
+ 		return;
  
- 	uart_port_lock(port);
- 
-+	if (up->dma->shutting_down) {
-+		uart_port_unlock(port);
-+		return IRQ_HANDLED;
+-	scoped_guard(uart_port_lock_irq, uport)
++	scoped_guard(uart_port_lock_irq, uport) {
++		state->xmit_ready = false;
+ 		uport->ops->stop_rx(uport);
 +	}
-+
- 	status = serial_port_in(port, UART_LSR);
  
- 	if ((iir & 0x3f) != UART_IIR_THRI) {
+ 	serial_base_port_shutdown(uport);
+ 	uart_port_shutdown(port);
+@@ -2466,9 +2558,10 @@ int uart_suspend_port(struct uart_driver *drv, struct uart_port *uport)
+ 		unsigned int mctrl;
+ 
+ 		tty_port_set_suspended(port, true);
+-		tty_port_set_initialized(port, false);
+ 
+ 		scoped_guard(uart_port_lock_irq, uport) {
++			state->xmit_ready = false;
++			tty_port_set_initialized(port, false);
+ 			ops->stop_tx(uport);
+ 			if (!(uport->rs485.flags & SER_RS485_ENABLED))
+ 				ops->set_mctrl(uport, 0);
+@@ -2572,9 +2665,11 @@ int uart_resume_port(struct uart_driver *drv, struct uart_port *uport)
+ 				scoped_guard(uart_port_lock_irq, uport) {
+ 					if (!(uport->rs485.flags & SER_RS485_ENABLED))
+ 						ops->set_mctrl(uport, uport->mctrl);
+-					ops->start_tx(uport);
++					if (!state->xmit_blocked || uport->x_char)
++						ops->start_tx(uport);
++					tty_port_set_initialized(port, true);
++					uart_xmit_enable(uport);
+ 				}
+-				tty_port_set_initialized(port, true);
+ 			} else {
+ 				/*
+ 				 * Failed to resume - maybe hardware went away?
+@@ -3623,7 +3718,7 @@ void uart_handle_cts_change(struct uart_port *uport, bool active)
+ 		if (uport->hw_stopped) {
+ 			if (active) {
+ 				uport->hw_stopped = false;
+-				uport->ops->start_tx(uport);
++				uart_restart_tx(uport->state);
+ 				uart_write_wakeup(uport);
+ 			}
+ 		} else {
+diff --git a/drivers/tty/serial/serial_port.c b/drivers/tty/serial/serial_port.c
+index a78862536cc1..fa714a564a42 100644
+--- a/drivers/tty/serial/serial_port.c
++++ b/drivers/tty/serial/serial_port.c
+@@ -23,6 +23,8 @@
+ /* Only considers pending TX for now. Caller must take care of locking */
+ static int __serial_port_busy(struct uart_port *port)
+ {
++	if (!uart_xmit_can_start(port))
++		return 0;
+ 	return port->x_char || (!uart_tx_stopped(port) &&
+ 		!kfifo_is_empty(&port->state->port.xmit_fifo));
+ }
+diff --git a/include/linux/serial_core.h b/include/linux/serial_core.h
+index ddd8782cd333..dcd908dd0ffc 100644
+--- a/include/linux/serial_core.h
++++ b/include/linux/serial_core.h
+@@ -208,8 +208,17 @@ struct gpio_desc;
+  *	Flush any write buffers, reset any DMA state and stop any ongoing DMA
+  *	transfers.
+  *
+- *	This will be called whenever the @port->state->xmit circular buffer is
+- *	cleared.
++ *	This is called after the transmit FIFO has been cleared, with @port->lock
++ *	still held. A driver whose asynchronous transfer can still access the
++ *	flushed storage must call uart_xmit_block() before returning. This keeps
++ *	write_room() at zero and prevents write() and put_char() from reusing the
++ *	storage until the driver calls uart_xmit_unblock().
++ *
++ *	Release the reservation only after the transfer and its callbacks have
++ *	retired and any required DMA synchronization has completed. Shutdown must
++ *	also retire the transfer and release the reservation before returning,
++ *	since serial core then frees the transmit buffer. Serial core separately
++ *	gates writes and wakeups until startup or resume has made the port ready.
+  *
+  *	Locking: @port->lock taken.
+  *	Interrupts: locally disabled.
+@@ -836,6 +845,9 @@ enum uart_pm_state {
+  */
+ struct uart_state {
+ 	struct tty_port		port;
++	/* TX readiness and storage ownership; protected by the UART port lock. */
++	bool			xmit_ready;
++	bool			xmit_blocked;
+ 
+ 	enum uart_pm_state	pm_state;
+ 
+@@ -912,6 +924,25 @@ struct uart_driver {
+ 
+ void uart_write_wakeup(struct uart_port *port);
+ 
++/**
++ * uart_write_wakeup_if_needed - notify writers when queued output is low
++ * @port: port to be processed
++ *
++ * Keep one-shot write-wakeup notifications pending until fewer than
++ * %WAKEUP_CHARS remain in the transmit FIFO. This also applies to output
++ * retained across suspend and resume.
++ *
++ * Context: @port->lock held.
++ */
++static inline void uart_write_wakeup_if_needed(struct uart_port *port)
++{
++	if (kfifo_len(&port->state->port.xmit_fifo) < WAKEUP_CHARS)
++		uart_write_wakeup(port);
++}
++
++void uart_xmit_block(struct uart_port *port);
++void uart_xmit_unblock(struct uart_port *port);
++
+ /**
+  * enum UART_TX_FLAGS -- flags for uart_port_tx_flags()
+  *
 
 -- 
 2.53.0
