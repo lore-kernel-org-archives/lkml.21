@@ -1,62 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.2
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797422981;
-	b=p3fsp/gZBQW6rvpg9A5dVVbbnEdeU/hXhxYE45KbdclGc/BAZ7bg/8Zmz//bO6GFpdN1
-	 7pOcxKsyx2rg9j0aKh6Q5Rsy7BuclDZoJY+RuxGsGCfkhWDqyXviuQlQtKI7aOya2C2Vs
-	 h41QP0AdhW7ahmgQou77rmopysSWIZwPrf4yG3EdFP3KlCvdXGUR2eSomCtyZfo7YrBdz
-	 UrOlHVlZQWFiAgPhBt++Nlx9/uFSTrRKqTGwA8dpfVMay4cYaqDassl8ilbaC/7AmK2+c
-	 sCLOp9ifN1Qr5S5KVEoNGjrTuEQqPX1C9jk4HrqRsrjMw73m0P6vih4ho+khZuey4mg==
+	t=1797423000;
+	b=fv6sZBI9nIxHUzFrzkei5d9SKVMTQ0tKdNpx6dvgQOs8Aj/XaG53Nz2PMxWa5SvHQQYa
+	 LMrDrBgYHF0CE2QdV516QPxbp33Ma5/jwit0JQ2btDsVi9XDi7LxdkT6lIfCHVD4HB9Ep
+	 S5ji3PuY+Y8LISwl/msxt2lFiZxPlbN9Dm53A+1uCfd2fmRIzJEixvKZZiBNH4f38k06j
+	 4do9BqgvS9ttq5a7fGIzppxa0qfpiLzz34Zria/NAj+LSgwk4TkYXw50B1Vj6DUkb/lya
+	 DCHY9ow1I/C/huRYs0XKpWU7EolXyuhkTwxlZH9bNEMhW3LLwHraR8y/HJJ9nTnXm1A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797422981;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:MIME-Version:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=bKiTAdss/J2Qk0uJVbH9Huo4c/Oml29ia7h+wV64O/8=;
-	b=EfIdjCID93/swPYjNp6BKgfRWInNlc9B9Wo2NZQashaoO0wNQ/w2LPgZycOK5GYANr99
-	 0MVO6NQfhzOf0CDB/AapYaaDgHhyIm/hB0lQ4prVUva4EvzQ3tvcd75bSatfOq2Pe294v
-	 /4pN8AtnyrU7lZUMrPjm2XRyzs5/zjQfL/hqIOHrWWiRx/6Cvix9mLo4JQrG2bN3ehiO/
-	 +BfyowO5Y065w8GvTKq5G38A4uboW1K6wfk3JErlDsqUDhHxzIW5se5X8altfdw1kw/3R
-	 y9ZMxKzEjOVOdU4OqteOJ7LGyhGx0FXDNAVG6JuHc7NeuAEEn7zQ3nuDPLHQG5u8aXA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423000;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=ue/skeoZDIrhVBLqi//9kM1gd4FgxB4KUMTGPGyCScI=;
+	b=I72yVfF9P0H+lCoubmb2qR+EMOvoK4HWlx8t8AdUx+fg9mwQpRjz02Nh6Jwwb7MgXtF5
+	 NC+1qDfrEdzSQDx6Pg3B/buRwz3TFq/Z6qCV9niP0oa2K81gFJJAeCSkIqj8kOH/3Z7VH
+	 e4nF/a98bkXR9nNVJ6t/xF73q807ga9FuQkpP5P1PQUi7UOQ6wo/2ugDD86iw13fj/3LK
+	 7i0CBKssSbrOeqmphiva1jogQAZK4b3q8DdHGQBKHD5SLIf71FpaVipZQ4ad4RzdyLnAS
+	 46NyzkNXW3E1M+HUCZFk+LDitaDlVwE+YS++CcIB4hvOjkhuDD4/rNb6/YvhZu0beQg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oo25y3R4;
-	arc=none smtp.remote-ip=220.197.31.2
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.2])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGZmUeM6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5FE13606A321;
-	Wed, 16 Dec 2026 12:09:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5FE13606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AD986606A322;
+	Wed, 16 Dec 2026 12:10:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=oo25y3R4
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=bK
-	iTAdss/J2Qk0uJVbH9Huo4c/Oml29ia7h+wV64O/8=; b=oo25y3R4ofoSCzZIM7
-	kx1tP6ZKvmM/L3rETWBcqk+ckQ7SErsSWTsGXnNE5vFASPu/slrVJzlO9Fn4QCX8
-	zKfU9G69J84BOmLjcwF4itUSR7nsqo3XaZig+Hxr2NKXDWSfyRQF4WXC8Qez9nUl
-	ihe4OB90B89gF/6Qv77Iu2qMw=
-Received: from atx2 (unknown [])
-	by gzsmtp3 (Coremail) with SMTP id PigvCgDnpDs7fyJrSwQ5MQ--.48211S2;
-	Wed, 16 Dec 2026 20:08:37 +0800 (CST)
-From: Xionggui Chen <evers_chen@163.com>
-To: jason.wessel@windriver.com,
-	danielt@kernel.org,
-	gregkh@linuxfoundation.org,
-	jirislaby@kernel.org
-Cc: dianders@chromium.org,
-	kgdb-bugreport@lists.sourceforge.net,
-	linux-serial@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-riscv@lists.infradead.org,
-	chenxionggui@lanxincomputing.com,
-	evers_chen@163.com
-Subject: [BUG] kgdboc: Intermittent GDB connection failures with nokgdbroundup
-Date: Wed, 16 Dec 2026 20:08:25 +0800
-Message-ID: <20261216120825.1396323-1-evers_chen@163.com>
+	dkim=pass (2048-bit key, unprotected) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IGZmUeM6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D40F81F00936;
+	Wed, 16 Dec 2026 12:09:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797423000;
+	bh=ue/skeoZDIrhVBLqi//9kM1gd4FgxB4KUMTGPGyCScI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=IGZmUeM6UIETr5r4aN2GR+e9WOfBNEN3CdcMMhUeTNbe/yN+TR9I9wR6VY8brkjrf
+	 JzA4Xhb60S7sA4unDWf8tFq3nNXyEt8f7k5KSCZ9zZMZ+uROQiqoDb8EAtJqGhsh0Y
+	 4AVOUumtLLzXyPjZydxhHlg2y0M5ZM0FKo4rF4A42DQwD1cCUrfoSQ6L6iQ9/JD9XJ
+	 PeCUZvTmA4pux9ojCZsNNAdjqRgtQjtdI22w6jzzO18TK+ToZtWprxrHbvTQ/lhXRB
+	 BUx8EXNc+3CDSCH3PV9l1xLyVl5ivwJyMw9oArjQcvw5byO0ip+2dMw010+t5+Ap/R
+	 4BQUg0ciQV70g==
+Date: Wed, 16 Dec 2026 13:09:58 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <ukleinek@kernel.org>
+To: Lee Jones <lee@kernel.org>
+Cc: linux-kernel@vger.kernel.org, 
+	"shenwei.wang@nxp.com" <shenwei.wang@nxp.com>, Andrew Bresticker <abrestic@chromium.org>, 
+	Andrew Davis <afd@ti.com>, Ezequiel Garcia <ezequiel.garcia@imgtec.com>, 
+	Fabio Estevam <festevam@gmail.com>, Frank Li <Frank.Li@nxp.com>, 
+	Grant Erickson <marathon96@gmail.com>, imx@lists.linux.dev, Joachim Eastwood <manabian@gmail.com>, 
+	linux-arm-kernel@lists.infradead.org, linux-pwm@vger.kernel.org, Lokesh Vutla <lokeshvutla@ti.com>, 
+	Naidu Tellapati <naidu.tellapati@gmail.com>, Neil Armstrong <neil.armstrong@linaro.org>, 
+	NeilBrown <neil@brown.name>, Pengutronix Kernel Team <kernel@pengutronix.de>, 
+	Rasmus Villemoes <linux@rasmusvillemoes.dk>, Sai Masarapu <Sai.Masarapu@imgtec.com>, 
+	Sascha Hauer <s.hauer@pengutronix.de>, Shawn Guo <shawn.guo@linaro.org>, 
+	Thierry Reding <thierry.reding@gmail.com>, Vladimir Zapolskiy <vladimir_zapolskiy@mentor.com>, 
+	Xiubo Li <Li.Xiubo@freescale.com>
+Subject: Re: [RESEND v2 0/5] pwm: Fix various bugs reported by Sashiko
+Message-ID: <ayJ_Nt2-GykWCyDI@monoceros>
+References: <20261210201114.3564859-1-lee@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,81 +66,48 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:PigvCgDnpDs7fyJrSwQ5MQ--.48211S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7tF47Aw4xXw1UCFW5XFW5ZFb_yoW8tFy5pF
-	Z3Kr4Iyr1DJr4rXFy2kw4qgFZ8JFy8JFW7tF1DWFWFvas8CFW8u3s5tFy0qay7GrWvqa1S
-	qFs0qr1rAF15AFJanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x0pio5l5UUUUU=
-X-CM-SenderInfo: xhyh22pbfkv0i6rwjhhfrp/xtbC7AVUXmsif0VVEQAA3U
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="oczp32gs6itxbfzb"
+Content-Disposition: inline
+In-Reply-To: <20261210201114.3564859-1-lee@kernel.org>
 
-Hi KGDB and serial maintainers,
 
-I see intermittent GDB connection failures on unmodified Linux
-7.4-rc1 (6628e7d4c6b2) when ttyS0 is shared by the console and
-kgdboc. With nokgdbroundup, the outcome appears to depend on which
-CPU handles the UART interrupt relative to the CPU entering KGDB.
+--oczp32gs6itxbfzb
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: Re: [RESEND v2 0/5] pwm: Fix various bugs reported by Sashiko
+MIME-Version: 1.0
 
-Environment
------------
+Hello,
 
-QEMU 10.2.1, virt,aia=aplic-imsic, TCG, four RV64 CPUs, GDB 17.1.
-CONFIG_SMP, CONFIG_KGDB, CONFIG_KGDB_KDB, CONFIG_KGDB_SERIAL_CONSOLE
-and CONFIG_SERIAL_8250_CONSOLE are enabled. The host connects to the
-guest's 8250 UART through a Unix socket.
+On Thu, Dec 10, 2026 at 08:10:42PM +0000, Lee Jones wrote:
+> Lee Jones (5):
+>   pwm: mxs: Return early when disabling and fix error-path clock leak
+>   pwm: fsl-ftm: Enable ipg_clk around regcache_sync() during resume
+>   pwm: omap-dmtimer: Propagate get_pwm_status() errors in apply()
+>   pwm: tiehrpwm: Enable runtime PM before registering PWM chip
+>   pwm: img: Unregister PWM chip before disabling runtime PM and clocks
 
-Reproduction
-------------
+Applied patches #1-#4. #5 has feedback by Sashiko which (I think)
+contains a valid concern. As noted separately I dropped the stable tag
+on two of the patches, please disagree in reply to there if applicable.
 
-1. Boot with console=ttyS0 kgdboc=ttyS0,115200 nokgdbroundup.
-2. Find the ttyS0 IRQ in /proc/interrupts. In the guest, with IRQ
-   set to that number, run:
+Thanks
+Uwe
 
-       echo 0 > /proc/irq/$IRQ/smp_affinity_list
-       cat /proc/irq/$IRQ/effective_affinity_list
-       taskset 2 sh -c 'echo g > /proc/sysrq-trigger'
+--oczp32gs6itxbfzb
+Content-Type: application/pgp-signature; name="signature.asc"
 
-3. Disconnect the serial client and attach GDB to the same UART:
+-----BEGIN PGP SIGNATURE-----
 
-       set architecture riscv:rv64
-       set remotetimeout 3
-       set debug remote on
-       target remote /path/to/guest-serial.sock
-       p/x $pc
-       detach
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsif5MACgkQj4D7WH0S
+/k6LAQf+N+tOi+iV/bVr5d+Q3pdB83jxQNPCD4hfWt/ydzfCFfp4W6CIXGcmHxfR
+J12j1q90gMiWNZwAG+vdoFpbT0Ls05SBj9GWhPkszx72U8x4kPdibVHbSs9StSIw
+ltAILUJeE9Bf5U1ZWnEQSv83QLktdlwkSxLATRxwqzIlarYU0zxrIDuP/JoyL1EB
+2DOxyq3btWcFHu+nuFwW1HAR9AsgEypmOwcG0eEE9xq8HuiCfPP7jdBxNUjcmzNh
+5XkaL4yPbIE77E1TSz/iwxmxC8PR+1CulvCj8PgFIQNklcE6eYQkIJXZzByDGM0O
+5h/wRphiSGl+sXtQW0YGsTEoumCT4Q==
+=RwPJ
+-----END PGP SIGNATURE-----
 
-4. Repeat with the IRQ on CPU1 and taskset mask 1 (CPU0).
-   For controls, use the same CPU for both, or omit nokgdbroundup.
-
-Results
--------
-
-Four fresh boots per configuration, including the initial run.
-A pass required a clean handshake, a successful PC read, detach
-and a responsive guest shell.
-
-    Roundup   IRQ CPU   SysRq CPU   Failures / boots
-    disabled     0         1           3/4
-    disabled     1         0           4/4
-    disabled     0         0           0/4
-    disabled     1         1           0/4
-    enabled      0         1           0/4
-    enabled      1         0           0/4
-
-Some failing sessions showed unexpected characters during RSP
-negotiation. Examples include a bad checksum and a timeout followed
-by a register reply length mismatch (expected 264, got 288 bytes).
-
-The comment above kgdb_do_roundup warns of interference from other
-CPUs. The exact cause of the packet corruption is unconfirmed.
-These tests deliberately disabled roundup or used normal roundup.
-They did not simulate a CPU failing to respond to a roundup request.
-
-Is this an expected limitation of nokgdbroundup? Would it help to
-document the shared-console behavior and CPU affinity workaround,
-or should kgdboc provide exclusive access to the receive path while
-polling?
-
-Thanks,
-Xionggui Chen
-
+--oczp32gs6itxbfzb--
