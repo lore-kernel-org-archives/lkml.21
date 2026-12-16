@@ -1,65 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.228
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797460989;
-	b=ITAKbBLYtTOfhRly6vnhvzzJfcO69jQWCYQvoPutDnt6TYDWOPj4TO68weSPsIkgXfw6
-	 MWq1c7SODxgRjj1CQK9FdbojqJrUd7EWt9XXof7DuPYOOutsBOawZfsQwx+8QC51pQF92
-	 vQiELzb0VnZ/HWw3LcstGV5j/HQEju0QinKXXDoHzOBdTQW44ayjiF8I5XliP1a7ABJsq
-	 2hxg0WFo8WSzQ6MOB5rfwv+U9Zq0zarPYvwt04b3irH20DiUCiUL3SAGQtkaBrrS+LqSl
-	 skR6SQ3zvZ0Ihdw3gt0xY7cgZLNWU0nNdVK7bGF3LZhq61+rwlW18B2xhwCXMp+4jWQ==
+	t=1797461163;
+	b=P/Qz+qCmmY4K602sqzezCjmvEkpYBMPuUHhYb1bcRdmDMZYpyXFLw+ujb/c3DE8fEChJ
+	 na7X3hkFnfw8/eqRSIwlUMZyS43Bp6LE2amIE0ofdBtXiPl/VIiteA/G+8dzU1togAa2n
+	 O233tyavKvXwrMjw9VkWF27BJkcLUW5JXO5QdV+e9xLelc6ZvKJleBxtzawefJGrcwVer
+	 Dn0SyU+v+U7BVIsSPZmTOAssIpyZzKjZiX4a61LZ8pt+eKt8sc9dnKUGJhHx559S/HMX2
+	 j6BXoaiQhzUrdwh3n2qK8S2QEQFHCWC8cQLrfhzBrnuPUo12LS1ie1PBcnETB+gmoug==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797460989;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:X-Patch-Reply:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=/xXgyExm1dedJNSGxKE8JEMO1UVS5n7rVNFcFgnquYQ=;
-	b=OFEl2sCGICuPVGIcwot4BW+yrSbTFuTXqZL0tgVsGRk3CxcAcUs7omUQjgCBApszQJSp
-	 qDKHzSfP/mLa3mNlWqLgeXG/xuFlXIrRghe5rRjTMBsPmZEtEcuDI9+t09Sm8C6m1j4zz
-	 1bSIkzpt90RjQddogSGrW3F/JxbXvxx7/us4nQq+xfnkaRoj8DOkrBd02ClE4M0aenZQO
-	 kNw8MTnRVHUP8Oa5CdfFV9jRTRNDAo91QFHSVKrXVCI/VOPcPy744u/bbIJiw7JMWOwXB
-	 pVCUpNt5vjtyxHIzB+CXvIchshQ0TVHhS7mgJuj6jqrWr+1bNHpi/cn+SrIupAw5ppA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797461163;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:X-Relaying-Domain:
+	 X-CFilter-Loop:Received:DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Received:X-Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-DetectorID-Processed;
+	bh=pv348pw85Lty5Ge63DXvEehduXPs9TKDYZMbzvCJMy0=;
+	b=RG4qOmTx8NnAa58y/6lXxO5XNurGOmZNNOjgSTYGJ7NHX4yMHlZ7ym22Bsl3BPCdYzsK
+	 X92yLaCeX5MqxcF5khx4lCqPGdGKJDsZH1kX22A9+PwJzHCGKA1qfnsZpYOd8vcB5ARnf
+	 J5R2xVfG+ozkLcNWN+WleVeNnFC9WXFinVd0Nybbjl9YhP2pq8fzO1K9hafjYlDal9gwL
+	 dW+2nT1FCByYyaocxc+sgGxntXqwKJ35jlHga2sUxVHbWgsxCdXlt6xwD7Y53yFlzDz1e
+	 2M7+snzPRk/2CDPkED3mE0BI4eCqcB9Awce5JGuLBa5UopcpTmJ93XkCNDVikk1xKOg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KlRfXXkU;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=broadcom.com;
+	spf=fail smtp.mailfrom=broadcom.com;
+	dkim=pass header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=J8aSeHfh;
+	arc=none smtp.remote-ip=209.85.210.228
+Received: from mail-pf1-f228.google.com (mail-pf1-f228.google.com [209.85.210.228])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1F6A1606A320;
-	Wed, 16 Dec 2026 22:43:08 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 80144606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:46:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 80144606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=broadcom.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=broadcom.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=KlRfXXkU
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 18B9F1F00936;
-	Wed, 16 Dec 2026 22:43:05 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797460988;
-	bh=/xXgyExm1dedJNSGxKE8JEMO1UVS5n7rVNFcFgnquYQ=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=KlRfXXkUXhZtMGT94HI6QidhGprpz3yZMU/NdG5ji0akOfJjn0ThpA9C7+WQR0LSR
-	 hAopVRXgqPucr6pB5Q8mGTn61t0EydxNZeMbQco6S/ZeHNSbcKGPBAvvg+o0rgJAxR
-	 au+ZUf1DSk8mQO/z22vo3F2IICqzUsyJpUHyfuP8nEXTENKzVsNdXTEorIwH4yNYCi
-	 uskbRTdmyH5o0XqUBxTORC6gzw/LrPUH4sXeSdaahhl9pCUAWtVOPEKVS7FYvLoRQE
-	 7UZOGH2jWQ85shvkv/tToNXG+EMpm9ydsUJUTIsDuMebIfiz6Zbv8XmOCoMfmAubcx
-	 /oUfMocXpJdMg==
-From: Danilo Krummrich <dakr@kernel.org>
-To: Ulf Hansson <ulf.hansson@oss.qualcomm.com>
-Cc: Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Saravana Kannan <saravanak@kernel.org>,
-	"Rafael J . Wysocki" <rafael@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	driver-core@lists.linux.dev,
-	Geert Uytterhoeven <geert@kernel.org>,
-	Brian Masney <bmasney@redhat.com>,
-	linux-pm@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 0/2] driver core: Fix a couple of bugs for sync_state
-Date: Wed, 16 Dec 2026 23:43:03 +0100
-Message-ID: <20261216224303.3775581-1-dakr@kernel.org>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261209132530.168320-1-ulf.hansson@oss.qualcomm.com>
-References: <20261209132530.168320-1-ulf.hansson@oss.qualcomm.com>
-X-Patch-Reply: applied
+	dkim=pass (1024-bit key) header.d=broadcom.com header.i=@broadcom.com header.a=rsa-sha256 header.s=google header.b=J8aSeHfh
+Received: by mail-pf1-f228.google.com with SMTP id d2e1a72fcca58-8dfd7870927so56225b3a.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:46:03 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797461163; x=1798065963;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:dkim-signature:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=pv348pw85Lty5Ge63DXvEehduXPs9TKDYZMbzvCJMy0=;
+        b=kIhsLTAccFpEYa2xKfgm7dQR2++nMWxl8EBp0wHikNuLZ+36vkUXdmxgLfCe6+I/EM
+         +fRXfAkUmc9/k6cOy729Hharq84zdSbPeozTD6UhaAleiU1bIAeZU0rYcFultL3nsTE3
+         dm7h0utkDjJeSA+SdcRWIO6WH0AE9NWAq3bQqcCEEIb12L4VAidPLhN1B6h2mtUgAy1u
+         ZZieC8c6TNtxzv6/7gCBGN2iiC/qHoNLO+JVTg0Ed9EzLmb5leTUVcOza7P6yGYZu3xs
+         1N2AVn33eICck4j0T/NGrlX5pkBK2Urs4MLcsG9p4+OOOFQG0KmHascDcw+K7ozoSGd+
+         56pQ==
+X-Forwarded-Encrypted: i=1; AL+hErEvHOOmOI+SRTZ+6F+GS0RB0zHh3m+RwR5TC/F74Ecavnhrf4UjSgBbZRKIeHsU+svC7nKiYXj3BIzSNVY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uETMnhip1n8Wo48ycXepUsx1cWSmHcX9oG9SypwRsQ9dtOXFxZB
+	JDdCkUnyWPPyudhlKzfJsSyNQnx4KivCxQ8CcNIIkhyj2cUH8pbJlZ1qsjy23a8lcvyehkF0zBX
+	3VbIS/DrLWh+DNpFyugcKrks7cP8c4cQLAC3LSjgxANeyZLVyCwytexS2kQGZ7QgJNqPdDzuYsG
+	bFR97EWf3fMbpD+bYO8okBAoZTcC7esYNMTIkqGJ32epiYo4lI4JZOhlWUGSuQM+rHaXjsvN2d0
+	8YIOwrcZtJXMkvT1Vy4KGnb
+X-Gm-Gg: AZFdTZd84p+VhEC15PIQWAE0P1vEdoRTohw8ELP0Szll+W4PjK7NoSYjhfykl2ErXRi
+	W2llz4ZsuotnLuFu63+9FqtCGyE1G6aCksKZ9uawKc/bosvzB24bO+wItlYlSURy9eBngD/kteU
+	Rc7mI42vTrcwrEVd3leYOaEhvfTAXWWz8uYBrQWfX4m94fBJb5A3jilBN7+46oI62ZadDIl/rGm
+	cmHC/cr5Vo3R3bI94ifNe/m8h+Xh7f/jsrRYK/6ugOxfM4o6239P2Szvl6cJNXx5wuI8oaHy8/u
+	hZq3C/qiYZ8INiBzA0Qa4VfXGiczvx198bn3wUcrgEgQT4mcMXYK7pw1k3xLpovFBOwhs7Scqmt
+	lMlgWSU8TZ1Vofx2rfxUF1bQOB/2QUlpRYXcvQtclvmRqHiEXtYRs/zE4U7Jf+r6Y40cqilRRvI
+	ic8nFGAJbyQiCVtmcN31usjp9EOCP7A9pYhCTC/q0Kr6AVzYgvkQI=
+X-Received: by 2002:a17:90b:394c:b0:3b5:728d:2d27 with SMTP id 98e67ed59e1d1-3b94606408dmr3630969a91.38.1797461162718;
+        Wed, 16 Dec 2026 14:46:02 -0800 (PST)
+Received: from smtp-us-east1-p01-i01-si01.dlp.protect.broadcom.com (address-144-49-247-94.dlp.protect.broadcom.com. [144.49.247.94])
+        by smtp-relay.gmail.com with ESMTPS id 98e67ed59e1d1-3b934ba3558sm2722849a91.5.2026.12.16.14.46.01
+        for <linux-kernel@vger.kernel.org>
+        (version=TLS1_2 cipher=ECDHE-ECDSA-AES128-GCM-SHA256 bits=128/128);
+        Wed, 16 Dec 2026 14:46:02 -0800 (PST)
+X-Relaying-Domain: broadcom.com
+X-CFilter-Loop: Reflected
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b77be1cc6dso99792c88.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:46:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=broadcom.com; s=google; t=1797461160; x=1798065960; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:mime-version:message-id:date
+         :subject:cc:to:from:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=pv348pw85Lty5Ge63DXvEehduXPs9TKDYZMbzvCJMy0=;
+        b=J8aSeHfh0JDgcCmZ1CyAOX8pJm9r5nM6+eUpFJV1TinAtjh8UuW1ImNvPDxCCXKfLg
+         T6DoN7nLk8z71yxwMiLFE4lftMpwGLVw3JQIBab1NwiQx1hDJkkJOYvXzJfDr1dZz0iS
+         EfUQUqaAnJsHuLPP5XtsQACwYXdU6L3ACihYY=
+X-Forwarded-Encrypted: i=1; AL+hErEP6UAcMW8ecB2RwmLrq1ZCP1UCtErWdlYD5i2PzQ7jhj7uD7MVom1O2vqaP6fi5WmoRRqAlF9BrenKVMg=@vger.kernel.org
+X-Received: by 2002:a05:701a:cc9b:20b0:1b2:3b5b:b80b with SMTP id a92af1059eb24-1b85744c026mr4068961c88.8.1797461160020;
+        Wed, 16 Dec 2026 14:46:00 -0800 (PST)
+X-Received: by 2002:a05:701a:cc9b:20b0:1b2:3b5b:b80b with SMTP id a92af1059eb24-1b85744c026mr4068941c88.8.1797461159339;
+        Wed, 16 Dec 2026 14:45:59 -0800 (PST)
+Received: from fainelli-desktop.igp.broadcom.net ([192.19.223.252])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a92e5sm13464440c88.8.2026.12.16.14.45.58
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 14:45:58 -0800 (PST)
+From: Florian Fainelli <florian.fainelli@broadcom.com>
+To: linux-wireless@vger.kernel.org
+Cc: zajec5@gmail.com,
+	arend.vanspriel@broadcom.com,
+	bcm-kernel-feedback-list@broadcom.com,
+	wafgo01@gmail.com,
+	hjf3108@gmail.com,
+	negrusti@gmail.com,
+	Florian Fainelli <florian.fainelli@broadcom.com>,
+	Alessio Ferri <alessio.ferri@mythread.it>,
+	linux-kernel@vger.kernel.org (open list)
+Subject: [PATCH] MAINTAINERS: Take on the BCMA subsystem maintenance
+Date: Wed, 16 Dec 2026 14:45:53 -0800
+Message-ID: <20261216224554.1984110-1-florian.fainelli@broadcom.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,22 +118,33 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
+X-DetectorID-Processed: b00c1d49-9d2e-4205-b15f-d015386d3d5e
 
-On Wed,  9 Dec 2026 14:25:23 +0100, Ulf Hansson wrote:
-> [PATCH 0/2] driver core: Fix a couple of bugs for sync_state
+There has been a surge of contributions to BCMA in order to support both
+newer and older devices. Make sure these patches land in the Broadcom
+SoC tree where all of the development activity happens.
 
-Applied, thanks!
+Suggested-by: Alessio Ferri <alessio.ferri@mythread.it>
+Signed-off-by: Florian Fainelli <florian.fainelli@broadcom.com>
+---
+ MAINTAINERS | 3 +++
+ 1 file changed, 3 insertions(+)
 
-  Branch: driver-core-testing
-  Tree:   git://git.kernel.org/pub/scm/linux/kernel/git/driver-core/driver-core.git
+diff --git a/MAINTAINERS b/MAINTAINERS
+index adb803905dee..8bab8e46c929 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -5714,7 +5714,10 @@ F:	drivers/pmdomain/bcm/bcm-pmb.c
+ F:	include/dt-bindings/soc/bcm-pmb.h
+ 
+ BROADCOM SPECIFIC AMBA DRIVER (BCMA)
++M:	Florian Fainelli <florian.fainelli@broadcom.com>
+ M:	Rafał Miłecki <zajec5@gmail.com>
++R:	Broadcom internal kernel review list <bcm-kernel-feedback-list@broadcom.com>
++T:	git https://github.com/broadcom/stblinux.git
+ L:	linux-wireless@vger.kernel.org
+ S:	Maintained
+ F:	drivers/bcma/
+-- 
+2.53.0
 
-[2/2] driver core: Fix use-after-free for devs in the deferred_sync list
-      commit: 38069010dab4
-[1/2] driver core: Fix race between sync_list flush and driver cleanup
-      commit: f5cbf7b4fdcb
-
-The patches will appear in the next linux-next integration (typically within 24
-hours on weekdays).
-
-The patches are in the driver-core-testing branch and will be promoted to
-driver-core-next after validation.
