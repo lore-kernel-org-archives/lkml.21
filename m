@@ -1,75 +1,76 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=193.142.43.55
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415987;
-	b=4YaihnvuAO0Mft3ww2VWso78xPyMBe5J6/syOQN1YpakNT7HKe80YWnXxEYLgFHJiu0x
-	 gWlicZ/5i6nlUl1meQnN7B1/Kh7fmUvqjKIZHaaDHOyEGvrhb/mFvCaNXNl1foBsbwKMR
-	 zj6xpcbOV0UXup595ppbdadaEpGrTEFkTbj4LxjXBjo+uv0lfRgkUZVyKlIIgeHoo751O
-	 av9LnSH1TQAooEMuITJgyfEcbBx7FUi1bK5YqkDEQl+z5URDtYn/oxhqzBX+bl05yW0oi
-	 OTeMuWIYV75jJlK+scF5I9jDxVc6vqedp7+rAQ7KD6qCKq9moN4i911eFXcokkRcWSg==
+	t=1797415990;
+	b=brdl7Njtl0CvPGCVWJahx5oC3BcIA+4qiETwJogcXL0TCQzjWzAvozPEsd3EegLyL4fC
+	 Ogc/o/B0NGluZan+88715f3N1YO29wbXfPnvzNhyhAA28k2I8lJvm+qG1v6twdSjublk5
+	 4j/iysauvwKl8wx5ERf/w0fu7XvPvJc3t4XWaP0NqW0bhx1LYvui9V9NR1v7qtcGxJPpL
+	 s5E1AJGZJaCjJGGJPS+DftEM5aMycHr9cYWMfq7Lq1HEzD8p7xJjaYF3Orwjel+mBFoXQ
+	 Raj49oQlS9h87vtj5M1pJNvqe9ufhQqbpJnEsN1FcI06YjoEQcy00BmlW+eSH3Wi9xQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415987;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415990;
 	h=DMARC-Filter:Date:DKIM-Signature:DKIM-Signature:From:Sender:Reply-to:
 	 To:Subject:Cc:In-Reply-To:References:MIME-Version:Message-ID:Robot-ID:
 	 Robot-Unsubscribe:Precedence:Content-Type:Content-Transfer-Encoding;
-	bh=bxWdJzk8o2FWpCtX/jFRhUG0ZIOAmvQzF1EmeqaE0E8=;
-	b=LAKTFJLLTnKzWrW9RkCwi8HfUnh+sf0gLo0kDZkvKJKQ/eWcqbrk8rZtd8rtorXGQ+Vo
-	 Bz0MExYyywzf9u+zGdBy7H3WbEBmpuY2LgltheKJ8Z9zRF5gLQMHi5BNTavj79oqPj1I1
-	 022iPsY4e9XLGtlOBtTMhOhigt5Az3bg/FkR8A1XPlLD7ZrxPhRXJlSOuCVlxm/mohsFa
-	 YbAfPCp4YopZBC2pENIlxP2+iGECjcXqaRcH9a5xtbjWiw7kGMIAPm0ICSnoDBoSWy55L
-	 2ESf4dGjKy6pem0vJI/NCwt1ckEIj5mAIXoHFIOa+RVISLAx7oV1fqUeJNNh+TCTsEA==
+	bh=VDpoYs1e0iNgquGEYYE7kA+8LVWAzXU84ov3FFqoC8k=;
+	b=vgl8caZWPR/3bS0sxCHdUubv4T/OnZupzbXcKcjTF5j/0cxN7RTXaiVM0qERCnlBnkCF
+	 7h0Rjs1Qw1IdFsTJ6WEAzhyXpvcIpu8LIruzUviqzMfHuPBbKFhDiJ2mwStuv1ac7WDep
+	 yNdV6DUVnQwg51MzpufuEiDEqWh/KDt1dyrgfZ+n25MjcQRC9kBEnY1nwJIczhtcdLYNW
+	 QN8eT/cAi/SaWnsd96MOntqeNeMac7l6zvvL5f88E1BKDE7iZ2h/7o273CalG+STHO2A1
+	 VFYXrNnackmo7v6NFlpn0CLyC8Jel9KaWacYugkdjcM4OxejT3OmQ9TTjXzyL20BQBg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linutronix.de;
 	spf=pass smtp.mailfrom=linutronix.de;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=e0HJtkwb;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ldyJlT7m;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=hLorCweq;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=NN7XcMGR;
 	arc=none smtp.remote-ip=193.142.43.55
 Received: from galois.linutronix.de (Galois.linutronix.de [193.142.43.55])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1AD35606A6A0;
-	Wed, 16 Dec 2026 10:13:07 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1AD35606A6A0
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 828C0606A691;
+	Wed, 16 Dec 2026 10:13:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 828C0606A691
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linutronix.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=e0HJtkwb;
-	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=ldyJlT7m
-Date: Wed, 16 Dec 2026 10:13:02 -0000
+	dkim=pass (2048-bit key) header.d=linutronix.de header.i=@linutronix.de header.a=rsa-sha256 header.s=2020 header.b=hLorCweq;
+	dkim=pass header.d=linutronix.de header.i=@linutronix.de header.a=ed25519-sha256 header.s=2020e header.b=NN7XcMGR
+Date: Wed, 16 Dec 2026 10:13:05 -0000
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020; t=1797415982;
+	s=2020; t=1797415986;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=bxWdJzk8o2FWpCtX/jFRhUG0ZIOAmvQzF1EmeqaE0E8=;
-	b=e0HJtkwbzrOjBYoJpv/SCdNrA4DAM/1/GD4JdXHuICB9cWG43VTFvq1nClPjrSRVB6pXpA
-	dpsk3gyiVbKpZdnKyRSBzb1kLxqQ7vWTQQ4pSykOyR/E5smegBakSeaOzt+OLe2BIaBTHM
-	AItPj6emGaXzi2TmRY41J+B3+HIco9eC4PX5xc8OmQlRt42Ov6Vuawn8QnBHYbNAXURBrl
-	66VG/A4gDRR3QdszzZ/2RtNQtO60t96QOluaf13Y1fD6fkvj1N+Afh2vPd2v8LGMBXU7Jv
-	1gzcON381Q5tAF5KheBuB1FFvvWgA9jRHal1MxBBsspVCkEeXWNi85I/wF7dhg==
+	bh=VDpoYs1e0iNgquGEYYE7kA+8LVWAzXU84ov3FFqoC8k=;
+	b=hLorCweq7WgmP3oKGXsxv+zz6t/+55jLHW8NaiAjy3NGU1C3zIyBrkIOUWBGMyS4lsH5JA
+	gBno5rI2fmL1Y5G+XgUUuFYgdMDSMIwcS3kRRYp2nrbeKP58zpZhlEkZTmEkkt8Z4YonV6
+	L5ytIacz9sitk00z62QmXbs3bOLU1sOYW45CQGx+DUC5A9FukL8tlBGaMywv5lL0Kcan0r
+	VKjm/U4bUsrCi5MeRybGzrEHZI8GNNBuUoPq7qgugCDFs+DEP+SB6d32kg3jmKOIzqqbps
+	s09p1qllCjg2cQWoygdo4STIKd6YYX20TQDxdMhPkvGdnf/fGmrAczN4y2IY4A==
 DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=linutronix.de;
-	s=2020e; t=1797415982;
+	s=2020e; t=1797415986;
 	h=from:from:sender:sender:reply-to:reply-to:subject:subject:date:date:
 	 message-id:message-id:to:to:cc:cc:mime-version:mime-version:
 	 content-type:content-type:
 	 content-transfer-encoding:content-transfer-encoding:
 	 in-reply-to:in-reply-to:references:references;
-	bh=bxWdJzk8o2FWpCtX/jFRhUG0ZIOAmvQzF1EmeqaE0E8=;
-	b=ldyJlT7mCc4ZEdcHTWOdOUwRo4F3x9btTtm+v0RY8a0XPDb673Esxfxvs+whPqliydkZbq
-	tPYEASJMMiIOnPAg==
-From: "tip-bot2 for Dapeng Mi" <tip-bot2@linutronix.de>
+	bh=VDpoYs1e0iNgquGEYYE7kA+8LVWAzXU84ov3FFqoC8k=;
+	b=NN7XcMGRFICwQMxzLxHpvRYNnGECcz217VvVLQdddvQBBP2EDCPBqAT3AYTloYtPgVkARx
+	Xa8gFzuS65yzlUCQ==
+From: "tip-bot2 for Zide Chen" <tip-bot2@linutronix.de>
 Sender: tip-bot2@linutronix.de
 Reply-to: linux-kernel@vger.kernel.org
 To: linux-tip-commits@vger.kernel.org
-Subject:
- [tip: perf/core] perf/x86/intel: Account lbr_pebs_users for arch-PEBS events
-Cc: Sashiko <sashiko-bot@kernel.org>, Dapeng Mi <dapeng1.mi@linux.intel.com>,
- "Peter Zijlstra (Intel)" <peterz@infradead.org>, x86@kernel.org,
+Subject: [tip: perf/core] perf/x86/intel/uncore: Drop redundant
+ SPR_UNCORE_PCI_COMMON_FORMAT()
+Cc: Zide Chen <zide.chen@intel.com>,
+ "Peter Zijlstra (Intel)" <peterz@infradead.org>,
+ Dapeng Mi <dapeng1.mi@linux.intel.com>, x86@kernel.org,
  linux-kernel@vger.kernel.org
-In-Reply-To: <20261118031453.1353625-15-dapeng1.mi@linux.intel.com>
-References: <20261118031453.1353625-15-dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261215193523.985078-11-zide.chen@intel.com>
+References: <20261215193523.985078-11-zide.chen@intel.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -79,7 +80,7 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Message-ID: <179741598209.3929465.4455420273422998023.tip-bot2@tip-bot2>
+Message-ID: <179741598586.3929465.2407159288979558203.tip-bot2@tip-bot2>
 Robot-ID: <tip-bot2@linutronix.de>
 Robot-Unsubscribe:
  Contact <mailto:tglx@kernel.org> to get blacklisted from these emails
@@ -89,73 +90,97 @@ Content-Transfer-Encoding: quoted-printable
 
 The following commit has been merged into the perf/core branch of tip:
 
-Commit-ID:     fc4fffa36dc584b6d1870cc85f43aa48841fe75d
-Gitweb:        https://git.kernel.org/tip/fc4fffa36dc584b6d1870cc85f43aa48841=
-fe75d
-Author:        Dapeng Mi <dapeng1.mi@linux.intel.com>
-AuthorDate:    Wed, 18 Nov 2026 11:14:43 +08:00
+Commit-ID:     7314eb3e66b76c78e9cd6c81fffec52bc1684a73
+Gitweb:        https://git.kernel.org/tip/7314eb3e66b76c78e9cd6c81fffec52bc16=
+84a73
+Author:        Zide Chen <zide.chen@intel.com>
+AuthorDate:    Tue, 15 Dec 2026 12:35:19 -07:00
 Committer:     Peter Zijlstra <peterz@infradead.org>
-CommitterDate: Wed, 16 Dec 2026 09:55:43 +01:00
+CommitterDate: Wed, 16 Dec 2026 09:55:37 +01:00
 
-perf/x86/intel: Account lbr_pebs_users for arch-PEBS events
+perf/x86/intel/uncore: Drop redundant SPR_UNCORE_PCI_COMMON_FORMAT()
 
-lbr_pebs_users tracks how many PEBS events are currently using LBR.
-It is updated for legacy PEBS events, but arch-PEBS events were missing
-from that accounting.
+All discovered PCI types automatically inherit ctl_offs8 =3D 1 from
+uncore_update_uncore_type().
 
-Add the missing lbr_pebs_users accounting for arch-PEBS as well.
+Because spr_uncore_m3upi is the only type using
+SPR_UNCORE_PCI_COMMON_FORMAT() that bypasses discovery, assign
+ctl_offs8 explicitly on spr_uncore_m3upi (matching spr_uncore_upi),
+switch discovered types to SPR_UNCORE_COMMON_FORMAT(), and drop
+SPR_UNCORE_PCI_COMMON_FORMAT().
 
-Fixes: d243d0bb64af ("perf/x86/intel: Initialize architectural PEBS")
-Closes: https://lore.kernel.org/all/sashiko-outbox-179823@kernel.org/
-Fixes: 52448a0a7390 ("perf/x86/intel: Setup PEBS data configuration and enabl=
-e legacy groups")
-Reported-by: Sashiko <sashiko-bot@kernel.org>
-Signed-off-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+No functional change intended.
+
+Signed-off-by: Zide Chen <zide.chen@intel.com>
 Signed-off-by: Peter Zijlstra (Intel) <peterz@infradead.org>
-Link: https://patch.msgid.link/20261118031453.1353625-15-dapeng1.mi@linux.int=
-el.com
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
+Link: https://patch.msgid.link/20261215193523.985078-11-zide.chen@intel.com
 ---
- arch/x86/events/intel/lbr.c  | 4 ++--
- arch/x86/events/perf_event.h | 7 +++++++
- 2 files changed, 9 insertions(+), 2 deletions(-)
+ arch/x86/events/intel/uncore_snbep.c | 19 ++++++++-----------
+ 1 file changed, 8 insertions(+), 11 deletions(-)
 
-diff --git a/arch/x86/events/intel/lbr.c b/arch/x86/events/intel/lbr.c
-index 6c7123c..3a28235 100644
---- a/arch/x86/events/intel/lbr.c
-+++ b/arch/x86/events/intel/lbr.c
-@@ -616,7 +616,7 @@ void intel_pmu_lbr_add(struct perf_event *event)
- 	 * be 'new'. Conversely, a new event can get installed through the
- 	 * context switch path for the first time.
- 	 */
--	if (x86_pmu.intel_cap.pebs_baseline && event->attr.precise_ip > 0)
-+	if (intel_pmu_has_pebs_lbr(event->pmu) && event->attr.precise_ip > 0)
- 		cpuc->lbr_pebs_users++;
- 	perf_sched_cb_inc(event->pmu);
- 	if (!cpuc->lbr_users++ && !event->total_time_running)
-@@ -687,7 +687,7 @@ void intel_pmu_lbr_del(struct perf_event *event)
- 	if (event->hw.flags & PERF_X86_EVENT_LBR_SELECT)
- 		cpuc->lbr_select =3D 0;
+diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/unc=
+ore_snbep.c
+index 0c4aa7d..b5f8d62 100644
+--- a/arch/x86/events/intel/uncore_snbep.c
++++ b/arch/x86/events/intel/uncore_snbep.c
+@@ -5938,12 +5938,8 @@ static struct intel_uncore_type spr_uncore_imc =3D {
+ 	.event_descs		=3D spr_uncore_imc_events,
+ };
 =20
--	if (x86_pmu.intel_cap.pebs_baseline && event->attr.precise_ip > 0)
-+	if (intel_pmu_has_pebs_lbr(event->pmu) && event->attr.precise_ip > 0)
- 		cpuc->lbr_pebs_users--;
- 	cpuc->lbr_users--;
- 	WARN_ON_ONCE(cpuc->lbr_users < 0);
-diff --git a/arch/x86/events/perf_event.h b/arch/x86/events/perf_event.h
-index fa0af52..8d64bfc 100644
---- a/arch/x86/events/perf_event.h
-+++ b/arch/x86/events/perf_event.h
-@@ -2096,6 +2096,13 @@ static inline bool intel_pmu_has_pebs(void)
- 	return x86_pmu.ds_pebs || x86_pmu.arch_pebs;
- }
+-#define SPR_UNCORE_PCI_COMMON_FORMAT()			\
+-	SPR_UNCORE_COMMON_FORMAT(),			\
+-	.ctl_offs8		=3D 1
+-
+ static struct intel_uncore_type spr_uncore_m2m =3D {
+-	SPR_UNCORE_PCI_COMMON_FORMAT(),
++	SPR_UNCORE_COMMON_FORMAT(),
+ 	.name			=3D "m2m",
+ };
 =20
-+static inline bool intel_pmu_has_pebs_lbr(struct pmu *pmu)
-+{
-+	if (x86_pmu.arch_pebs)
-+		return hybrid(pmu, arch_pebs_cap).caps & ARCH_PEBS_LBR;
-+	return x86_pmu.intel_cap.pebs_baseline;
-+}
-+
- #else /* CONFIG_CPU_SUP_INTEL */
+@@ -6088,7 +6084,8 @@ static struct intel_uncore_type spr_uncore_upi =3D {
+ };
 =20
- static inline void reserve_ds_buffers(void)
+ static struct intel_uncore_type spr_uncore_m3upi =3D {
+-	SPR_UNCORE_PCI_COMMON_FORMAT(),
++	SPR_UNCORE_COMMON_FORMAT(),
++	.ctl_offs8		=3D 1,
+ 	.ops			=3D &intel_generic_uncore_pci_ops,
+ 	.name			=3D "m3upi",
+ 	.type_id		=3D UNCORE_SPR_M3UPI,
+@@ -6500,22 +6497,22 @@ static struct intel_uncore_type gnr_uncore_imc =3D {
+ };
+=20
+ static struct intel_uncore_type gnr_uncore_pciex8 =3D {
+-	SPR_UNCORE_PCI_COMMON_FORMAT(),
++	SPR_UNCORE_COMMON_FORMAT(),
+ 	.name			=3D "pciex8",
+ };
+=20
+ static struct intel_uncore_type gnr_uncore_pciex16 =3D {
+-	SPR_UNCORE_PCI_COMMON_FORMAT(),
++	SPR_UNCORE_COMMON_FORMAT(),
+ 	.name			=3D "pciex16",
+ };
+=20
+ static struct intel_uncore_type gnr_uncore_upi =3D {
+-	SPR_UNCORE_PCI_COMMON_FORMAT(),
++	SPR_UNCORE_COMMON_FORMAT(),
+ 	.name			=3D "upi",
+ };
+=20
+ static struct intel_uncore_type gnr_uncore_b2upi =3D {
+-	SPR_UNCORE_PCI_COMMON_FORMAT(),
++	SPR_UNCORE_COMMON_FORMAT(),
+ 	.name			=3D "b2upi",
+ };
+=20
+@@ -6525,7 +6522,7 @@ static struct intel_uncore_type gnr_uncore_b2hot =3D {
+ };
+=20
+ static struct intel_uncore_type gnr_uncore_b2cmi =3D {
+-	SPR_UNCORE_PCI_COMMON_FORMAT(),
++	SPR_UNCORE_COMMON_FORMAT(),
+ 	.name			=3D "b2cmi",
+ };
+=20
