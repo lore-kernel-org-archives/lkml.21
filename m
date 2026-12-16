@@ -1,113 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=157.90.84.7
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797427101;
-	b=x7xmhAk4teShK90Dtmd41ql31otQNtRzgyRAF55N50gAKz9+7GJHFIhFCmal7UFyqduR
-	 1KSo5IbAfVmzY7zDxtazBcjWPZ8jAPc64iwXsTpBwyOzRPNrNLJ9ANP+h3ALqDWj2GXOT
-	 0SYdLysllAju15CBM8bgo5OMTTB5biGkCdQ08t1GH33lArv0JC4crZRTu7RQUuKMHwqRp
-	 PN59rS41rxrfFeBBClvEqx5xDl6RbCbCsCf5/Nl5dszyNXUmvfdISYRQScxZsLSS6QvtT
-	 nDTv6Dmdnc4Urj/OEvrRIe/L+Xj444IUsYZrWJ9Q9iA/CDepbAan/0lQX1C5tAfg4wg==
+	t=1797427130;
+	b=WvTrCzRPEb6eDw9PJO9bI773HVsLhIyaZWrDQMgo5hX7tQUIBzVKFOq6TwswDcmUTMYA
+	 G3lk9fN3Puf0UJH0EQYnXM+pS1Po6fGPUyBzHT6+WCTyAIBO9sryWxPHnf5zE/wce8bJB
+	 gdX0j+x7biP5MH9wVbH0eVurj3ok8SV740f7foiVPtvgWJsqYrjY+LMpDyfAxz7nyfT5G
+	 dgEdwf+x/g2J+eNSUorXFJNPCGmVsdPSDgf/tZMyUpuWdk2hil5y87Old/AE9Z/qrWIyo
+	 Ik+NaFRbrFam6VsWsQNgdH291bGjEUdTcBEleBSgVxuoAXM6jH7pMJNynegxzE8CW+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797427101;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
-	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=Br4KY4oka969nb75tyKE0mEEbexPcYRlK7XCQUSplGY=;
-	b=i9bfXbepJGlEHdrKNBAVMmj8utbBKIraMyMdQKLTvBgOoKCuXrf8ugdHU0FO0ii1zUnn
-	 cxgpQ4071B4ZMuzuiBoJVzCxsLwAHrhN+soVtFEMSdQSCcjaVb2l+A+1Q4Hi8Lz46uhQX
-	 j1mrTB83LedRA3zj+6StfcVigRUVxEzwce9CC4sGmd3RktKCoiN/sZQr3Vvy7zNQqzEGA
-	 H5g4g7Ko1gakZoRkmhUB5u5cW6Gc+eu9gp6irhMoPQ157LnV3DDPOk2WP/Z2Bqk1dQDZd
-	 tEyXUO6mvJlulJnGFRZpzDQpZScov7Pv5SqSti40OGSnl2o/Q5nJoPQBQqi2cTPfAnQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427130;
+	h=DMARC-Filter:Received:DKIM-Signature:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer;
+	bh=P+xtJ4DpcIKpUA4GJTLoE6kjyMbXxt4pwSR7grL0NYY=;
+	b=EPUAuuindPRrxzuU8+wo2chm/Ti2j/JYVEX04aC5T6KUahCi2m6NvMR3KgtuIP9xGU+3
+	 aK1CRp286JUMGd7nHA8rJJjEyhq5DRZB2M7b7WM7D1mH1Go0O2y/OtfDRfgfnjFznRsd0
+	 T1fv4yAv7E3CD9/BwiWPUyYE+fJ5PT544Hyw2HacjmFuDPNL92SAiPpSA9NZ+xcx33eEf
+	 F4bYRFS2/CQ+jZ5RogR11IEnYQ1PH2ea4TEYFAu+ewZjnzLBnD8jfpKwBkDEY0xPCZGUG
+	 NcjYdu6+ef9NTvRqckx76XnBodc39CG8nFJaRByuAWHbHhoM/Uy/Z19FbgU5vEEA72Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IL2spYeL;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hRPg8Pqj;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	dmarc=pass header.from=tuxedocomputers.com;
+	spf=pass smtp.mailfrom=tuxedocomputers.com;
+	dkim=pass header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=LLRmhh3q;
+	arc=none smtp.remote-ip=157.90.84.7
+Received: from mail.tuxedocomputers.com (mail.tuxedocomputers.com [157.90.84.7])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5108F606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:18:21 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5108F606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 75919606A322;
+	Wed, 16 Dec 2026 13:18:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75919606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=tuxedocomputers.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=tuxedocomputers.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=IL2spYeL;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=hRPg8Pqj
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBbHaX258828
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:18:20 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	Br4KY4oka969nb75tyKE0mEEbexPcYRlK7XCQUSplGY=; b=IL2spYeLX6ighzEe
-	aBhQK31n/t3V7fq8zNryLUjmFTT1yqqxyiqWGLTeouslsbWylsP4zQXj4OLb2Dnn
-	nVa0ZCEosRhGfT0hniXeNyLXhX4oQ/xpnn3MZSHGyrgyx1o7QvsJo2rGU8YY41/j
-	e8DMfLYX35dA3ydLDD+Argy28vECYUuMkeE+opdgIJOd0ahsVxgimtp8nXyCS2YP
-	P6BFB2DivpCFI6ynIachYWrPuaTPRf3d3wx/wdbGO2AoUe07pm9uf/TsSKTKaC5f
-	ZWjQk+bkqEdb72HeZ/i6gU1D3Gh4LJoFuW+VKvdFGB9AmHmd7vfYggi0RZjm0WuR
-	H9J1Ow==
-Received: from mail-qv1-f71.google.com (mail-qv1-f71.google.com [209.85.219.71])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkrd0gw74-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:18:20 +0000 (GMT)
-Received: by mail-qv1-f71.google.com with SMTP id 6a1803df08f44-923f587d5a2so3190496d6.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:18:20 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797427100; x=1798031900; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=Br4KY4oka969nb75tyKE0mEEbexPcYRlK7XCQUSplGY=;
-        b=hRPg8Pqj1ii5sMv9uTqFmHpI3bHF2I3b7BwPv+1y+iXGueC2ft11NY0UXTs7pPW5u8
-         TT9B2irmeKFqZ2qW0Qsijhr77iJobYPW51ehn/3pkzOmQaREd4/n80fK/73risPwpsG1
-         pi2OTaVqb9GfB9GyuNAUq/XB+BLdx1Yv9ecjddwCL1D+suOC/OFc0aLfOXroLP9kIPrG
-         Y76B1ejfVYkOm7H8wMTrV7avNwWOSzhUMlUw/pcE7NpFVyzuNmVNqSQFW/25eKk8jhrY
-         rB4HKBmemyUERmJG4YKkKjCX2vCPQtZQY7VgFjpBSs20z5JISxHifNE+Zt3wbvF94qJ3
-         RIhA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797427100; x=1798031900;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Br4KY4oka969nb75tyKE0mEEbexPcYRlK7XCQUSplGY=;
-        b=OxlhBW6eWLbLf59tdCYC6VvKDBExFERUsgnfukCiTm2D8CD5W8evoy9flk0xhAJHrJ
-         00LJNM5eonSG22yRnnRZ3etqxxeBpAyb3jshdPk6tzWyCUfGA7IRbSJzp4iIU0auT8Hv
-         betsrYJyJZ2GSHRr3+yiRjvZnSg+H3xnupPFh/JkAfeggv2aF95YqAOPMcMUUrj03hWG
-         hgUwtAWOL2EH7yOuQeWCJrq3UJU+b2vPpIb6CwaQ0qvxNraDaOUk5iiHqF6jn6QmYwig
-         fwFXslzRjB6O+/a3jbO1he4ZJOMXs1UpkIQ1xRxm+/VnfG7CRtpUlbCfn58JsKAE3y2W
-         tA2w==
-X-Forwarded-Encrypted: i=1; AL+hErG+IQn4mKpzVuTsyN9mN1P3efDqmYchGilCzv+8fe3SMOa28TwfJmPHne70ECA/KXm6u8bW6RB++5iAk4c=@vger.kernel.org
-X-Gm-Message-State: AB4q+uER4Qg+ebb+GketyHSVCllhLzegaNKC258v2E4gNuKLpYdCCN26
-	mCRZPlrT7TCETk77yikb0BMVwov8p5G5qFhcBI5wBJn0sT6elQxfrc2/d2rud/K8ESPSr6nTYM2
-	mNGHNQCXLdB+0lVACc6Ji9IMJSMncRmkRNXVFXBFDS8Pk3N269XOU523hs4sL+fzW3NnE33mhgH
-	M=
-X-Gm-Gg: AZFdTZd9u06V/s+W3bpdMqNeapXid5H3jM6oV/CY5wudfX8mYTD6VGeaV4Ec6J66flz
-	LR+fusbfqYtsprwkaqCSod09Lf2wLMVhyGlPTEFMFOpvZP16ApWs+kwxPmKAOSWq00SqdKrZwil
-	o9Jgqr8uxbpom8RSl9U0B8GjV9NCL1l44nLH9FUPaYfqMn80AFeOmnV0Pf05ejS69lIjZ3S86uP
-	5c4AbN1XqCkv8k0MxERdm2tLL4QpjvnvVHtEtRwPeFwCV8MBD820PgjbAgD2HVmasVfFFmVDUKK
-	3cPpx6Wd8m4YejVlFbKz/mfF9gXE1k+b14WSrqXy6/0bs3A+yIgzMWdnASGt7/fxzUEezHIKUn9
-	+240qR/THqE03Rl5hc33uDR80MwlI+H/bX2LVnO+2gJOaLs4UtNniJux9DUl+Z5968Nxngpum9g
-	N+aEGDpw==
-X-Received: by 2002:a05:620a:5414:20b0:94c:8f16:c249 with SMTP id af79cd13be357-94d41c336d7mr404406585a.0.1797427099394;
-        Wed, 16 Dec 2026 05:18:19 -0800 (PST)
-X-Received: by 2002:a05:620a:5414:20b0:94c:8f16:c249 with SMTP id af79cd13be357-94d41c336d7mr404400185a.0.1797427098917;
-        Wed, 16 Dec 2026 05:18:18 -0800 (PST)
-Received: from [192.168.226.72] ([178.235.128.140])
-        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c8064d7cbasm1859963a12.32.2026.12.16.05.18.15
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 05:18:18 -0800 (PST)
-Message-ID: <ab58764b-a3f6-480c-a7cd-747e7b24a723@oss.qualcomm.com>
-Date: Wed, 16 Dec 2026 14:18:14 +0100
+	dkim=pass (1024-bit key, unprotected) header.d=tuxedocomputers.com header.i=@tuxedocomputers.com header.a=rsa-sha256 header.s=default header.b=LLRmhh3q
+Received: from [127.0.1.1] (business-024-134-105-141.24.134.pools.vodafone-ip.de [24.134.105.141])
+	(Authenticated sender: a.erhardt@tuxedocomputers.com)
+	by mail.tuxedocomputers.com (Postfix) with ESMTPSA id 8255B2FC0063;
+	Wed, 16 Dec 2026 14:18:46 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=tuxedocomputers.com;
+	s=default; t=1797427127;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=P+xtJ4DpcIKpUA4GJTLoE6kjyMbXxt4pwSR7grL0NYY=;
+	b=LLRmhh3qjhAM/njiQo0OuBVtBXhJ8YfGz+UzoMdqniNPZLF6VZDXQjpHV7T1vVw6xQpGvv
+	avtQtFsH9MNUuOPU35UeDUyfTNraITUWV1HKZ1Lwik4S8tuKWZqAIjeYObfBJh2EuyUn6a
+	T3JEP042Mk2EPAc0bSFJgg0Lm+dVHsw=
+Authentication-Results: mail.tuxedocomputers.com;
+	auth=pass smtp.auth=a.erhardt@tuxedocomputers.com smtp.mailfrom=aer@tuxedocomputers.com
+From: Aaron Erhardt <aer@tuxedocomputers.com>
+Date: Wed, 16 Dec 2026 14:18:38 +0100
+Subject: [PATCH] platform/x86/tuxedo: Implement hotkeys on TUXEDO NB04
+ devices
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -117,76 +61,226 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v3 02/11] drm/msm/dp: reset cached link_info before
- reading DPCD capabilities
-To: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>,
-        Rob Clark <robin.clark@oss.qualcomm.com>,
-        Dmitry Baryshkov
- <lumag@kernel.org>,
-        Abhinav Kumar <abhinav.kumar@linux.dev>,
-        Jessica Zhang <jesszhan0024@gmail.com>, Sean Paul <sean@poorly.run>,
-        Marijn Suijten <marijn.suijten@somainline.org>,
-        David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: Yongxing Mou <yongxing.mou@oss.qualcomm.com>,
-        Xiangxu Yin <xiangxu.yin@oss.qualcomm.com>,
-        Dale Whinham <daleyo@gmail.com>, Stephen Boyd <swboyd@chromium.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Jens Glathe <jens.glathe@oldschoolsolutions.biz>,
-        linux-arm-msm@vger.kernel.org, dri-devel@lists.freedesktop.org,
-        freedreno@lists.freedesktop.org, linux-kernel@vger.kernel.org
-References: <20261202234640.9379-1-gianfranco.mariotti94@gmail.com>
- <20261202234640.9379-3-gianfranco.mariotti94@gmail.com>
-Content-Language: en-US
-From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-In-Reply-To: <20261202234640.9379-3-gianfranco.mariotti94@gmail.com>
-Content-Type: text/plain; charset=UTF-8
+Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-X-Proofpoint-ORIG-GUID: 0b3UtDFwHPGzZTe-Pds4LhKRb-xAhsDR
-X-Proofpoint-GUID: 0b3UtDFwHPGzZTe-Pds4LhKRb-xAhsDR
-X-Authority-Analysis: v=2.4 cv=DaWCOftW c=1 sm=1 tr=0 ts=6b228f9c cx=c_pps
- a=UgVkIMxJMSkC9lv97toC5g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=pGLkceISAAAA:8 a=EUspDBNiAAAA:8 a=yrlwwkQUulXYprMGPzgA:9 a=QEXdDO2ut3YA:10
- a=1HOtulTD9v-eNWfpl4qZ:22
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MiBTYWx0ZWRfX9AOawVeQLza6
- ZpoLIbqhkE3+wOmZW/FK76LbXytCXXJ/u8lEynGNIxfhjCL+Ro/5ofgQRoyFZ+IKxwU6tj/0H68
- cxeJJL0FySD7o6NtclzObZhlScuvp5s=
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MiBTYWx0ZWRfX/PoRgfntf+fD
- WgJx07SgLy3Kxfb+q2uLM85VE+csNUtIbwUM6HEZ8ys2mC/0e0B+0m4HQUkKUobKKLlxrkR07Fk
- yX7uZ+oqZ3DD+NAfzLZ/mc4cG4sllLygc7g6Zi/TblJO6/M40o2aW6pZGcxEDezsWeGBJZ0gXl/
- jS1Jg0y9xRj5FrT5IlZ/4YZGfzha6D8KUJ2sgq7SLKGYUYKZwg3ojoHpe2jQS5y6YB9NO7ZbdNy
- hVuW+3QXi49xnbPzWKbebxz5UBukv1zo+rZmOB1+1SGzI0eMbDNgBefrGuGI1yfTBRIlpS5l6ub
- P4GKF2R+dmbmMvEgbSyS9fakWlpPBQzaOEluev/r1JvenF9Eh0gA0sOQjOfZCGrVY5uXG7ucSQ8
- ZrvcIFY5fnuHwwu7FdzDip7CVLgfIGjTT16vmtD4B6tgE0fzistW2cBNBmVGRTXXbV5GQpOhV/R
- NB66zujIHsNu0fnyIdA==
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- clxscore=1015 suspectscore=0 spamscore=0 impostorscore=0 adultscore=0
- malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 lowpriorityscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160052
+Message-Id: <20261216-nb04-v1-1-b94975c298d6@tuxedocomputers.com>
+X-B4-Tracking: v=1; b=H4sIAK2PImsC/yXMQQ5AMBSE4avIW2vSNkW4ilgog2dR0iIScXfF8
+ kv+mYsCPCNQlVzkcXDgxUWoNKFuat0IwX00aalzpVUmnJVGWKCUA4wsjKGYrh4Dn99N3fwOu53
+ Rbe+W7vsBg7Blo2gAAAA=
+X-Change-ID: 20261215-nb04-bee90fe40744
+To: Werner Sembach <wse@tuxedocomputers.com>, 
+ Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: linux-kernel@vger.kernel.org, platform-driver-x86@vger.kernel.org, 
+ Christoffer Sandberg <cs@tuxedo.de>, 
+ Aaron Erhardt <aer@tuxedocomputers.com>
+X-Mailer: b4 0.16.0
 
-On 12/3/26 12:46 AM, Gianfranco Mariotti wrote:
-> Commit ed100aa239be ("drm/msm/dp: Enable support for eDP v1.4+ link
-> rates table") guarded the drm_dp_max_link_rate() fallback in
-> msm_dp_panel_read_dpcd() behind if (!link_info->rate) so eDP v1.4+
-> SUPPORTED_LINK_RATES entries take precedence when present.
-> 
-> However, link_info is not cleared across hotplug cycles. Once a monitor
-> has been connected and link_info->rate is non-zero, unplugging it and
-> connecting a different DisplayPort sink skips the fallback and reuses
-> stale rate, use_rate_set, and capability flags from the previous sink.
-> 
-> Zero out link_info before parsing DPCD capabilities.
-> 
-> Fixes: ed100aa239be ("drm/msm/dp: Enable support for eDP v1.4+ link rates table")
-> Signed-off-by: Gianfranco Mariotti <gianfranco.mariotti94@gmail.com>
-> ---
+Add support for hotkeys of TUXEDO NB04 devices that produce only WMI
+events upon being pressed. In particular, add support for the TUXEDO
+Sirius 16 Gen1 and Gen2.
 
-Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+This driver maps these to key events so that userspace can react
+accordingly.
 
-Konrad
+Co-developed-by: Christoffer Sandberg <cs@tuxedo.de>
+Signed-off-by: Christoffer Sandberg <cs@tuxedo.de>
+Co-developed-by: Werner Sembach <wse@tuxedocomputers.com>
+Signed-off-by: Werner Sembach <wse@tuxedocomputers.com>
+Signed-off-by: Aaron Erhardt <aer@tuxedocomputers.com>
+---
+ drivers/platform/x86/tuxedo/nb04/Kconfig      |  12 +++
+ drivers/platform/x86/tuxedo/nb04/Makefile     |   3 +
+ drivers/platform/x86/tuxedo/nb04/wmi_notify.c | 144 ++++++++++++++++++++++++++
+ 3 files changed, 159 insertions(+)
+
+diff --git a/drivers/platform/x86/tuxedo/nb04/Kconfig b/drivers/platform/x86/tuxedo/nb04/Kconfig
+index 9e7a9f9230d1..b6153d1a7cf6 100644
+--- a/drivers/platform/x86/tuxedo/nb04/Kconfig
++++ b/drivers/platform/x86/tuxedo/nb04/Kconfig
+@@ -15,3 +15,15 @@ config TUXEDO_NB04_WMI_AB
+ 	  virtual HID LampArray device.
+ 
+ 	  When compiled as a module it will be called tuxedo_nb04_wmi_ab.
++
++config TUXEDO_NB04_WMI_NOTIFY
++	tristate "TUXEDO NB04 WMI Notify Platform Driver"
++	depends on ACPI_WMI
++	depends on INPUT
++	select INPUT_SPARSEKMAP
++	help
++	  This driver implements the WMI notify events found on TUXEDO
++	  notebooks with board vendor NB04. This is necessary to support
++	  all hotkeys available on the keyboard.
++
++	  When compiled as a module it will be called tuxedo_nb04_wmi_notify.
+diff --git a/drivers/platform/x86/tuxedo/nb04/Makefile b/drivers/platform/x86/tuxedo/nb04/Makefile
+index c963e0d60505..7999dc7e5343 100644
+--- a/drivers/platform/x86/tuxedo/nb04/Makefile
++++ b/drivers/platform/x86/tuxedo/nb04/Makefile
+@@ -8,3 +8,6 @@
+ tuxedo_nb04_wmi_ab-y			:= wmi_ab.o
+ tuxedo_nb04_wmi_ab-y			+= wmi_util.o
+ obj-$(CONFIG_TUXEDO_NB04_WMI_AB)	+= tuxedo_nb04_wmi_ab.o
++
++tuxedo_nb04_wmi_notify-y		:= wmi_notify.o
++obj-$(CONFIG_TUXEDO_NB04_WMI_NOTIFY)	+= tuxedo_nb04_wmi_notify.o
+diff --git a/drivers/platform/x86/tuxedo/nb04/wmi_notify.c b/drivers/platform/x86/tuxedo/nb04/wmi_notify.c
+new file mode 100644
+index 000000000000..56e4ed2bf36f
+--- /dev/null
++++ b/drivers/platform/x86/tuxedo/nb04/wmi_notify.c
+@@ -0,0 +1,144 @@
++// SPDX-License-Identifier: GPL-2.0-or-later
++/*
++ * This driver implements keyboard hotkeys found on TUXEDO notebooks with
++ * board vendor NB04.
++ *
++ * Copyright (C) 2023-2024 Christoffer Sandberg <cs@tuxedo.de>
++ * Copyright (C) 2024-2025 Werner Sembach <wse@tuxedocomputers.com>
++ * Copyright (C) 2026 Aaron Erhardt <aer@tuxedocomputers.com>
++ */
++
++#include <linux/device.h>
++#include <linux/device/devres.h>
++#include <linux/dmi.h>
++#include <linux/input.h>
++#include <linux/input/sparse-keymap.h>
++#include <linux/module.h>
++#include <linux/wmi.h>
++
++static const struct wmi_device_id tux_device_ids[] = {
++	{ .guid_string = "96A786FA-690C-48FB-9EB3-FA9BC3D92300" },
++	{ }
++};
++MODULE_DEVICE_TABLE(wmi, tux_device_ids);
++
++struct tux_drv_data {
++	struct input_dev *idev;
++};
++
++enum tux_wmi_notify_event {
++	TUX_WMI_NOTIFY_EVENT_TOUCHPAD			= 0x06,
++	TUX_WMI_NOTIFY_EVENT_MICROPHONE_MICMUTE		= 0x07,
++	TUX_WMI_NOTIFY_EVENT_KB_BRIGHTNESS_UP		= 0x08,
++	TUX_WMI_NOTIFY_EVENT_KB_BRIGHTNESS_DOWN		= 0x09,
++};
++
++static const struct key_entry tux_key_map[] = {
++	{ KE_KEY, TUX_WMI_NOTIFY_EVENT_MICROPHONE_MICMUTE,	{ KEY_MICMUTE } },
++	{ KE_KEY, TUX_WMI_NOTIFY_EVENT_TOUCHPAD,		{ KEY_TOUCHPAD_TOGGLE } },
++	{ KE_KEY, TUX_WMI_NOTIFY_EVENT_KB_BRIGHTNESS_DOWN,	{ KEY_KBDILLUMDOWN } },
++	{ KE_KEY, TUX_WMI_NOTIFY_EVENT_KB_BRIGHTNESS_UP,	{ KEY_KBDILLUMUP } },
++	{ KE_END, 0 }
++};
++
++static int tux_probe(struct wmi_device *wdev, const void *context __always_unused)
++{
++	struct tux_drv_data *drv_data;
++	struct input_dev *idev;
++	int ret;
++
++	drv_data = devm_kzalloc_obj(&wdev->dev, *drv_data);
++	if (!drv_data)
++		return -ENOMEM;
++
++	dev_set_drvdata(&wdev->dev, drv_data);
++
++	idev = devm_input_allocate_device(&wdev->dev);
++	if (!idev)
++		return -ENOMEM;
++
++	drv_data->idev = idev;
++	idev->name = "TUXEDO NB04 WMI notify";
++	idev->phys = "tuxedo_nb04_wmi_notify/input0";
++	idev->id.bustype = BUS_HOST;
++
++	ret = sparse_keymap_setup(idev, tux_key_map, NULL);
++	if (ret)
++		return ret;
++
++	return input_register_device(idev);
++}
++
++static void tux_notify(struct wmi_device *wdev, const struct wmi_buffer *data)
++{
++	struct tux_drv_data *drv_data = dev_get_drvdata(&wdev->dev);
++	const u8 *payload = data->data;
++	struct key_entry *entry;
++	/* min_event_size = 2 prevents invalid access. payload[0] is not relevant. */
++	u8 code = payload[1];
++
++	entry = sparse_keymap_entry_from_scancode(drv_data->idev, code);
++
++	if (!entry) {
++		dev_dbg(&wdev->dev, "Unknown event: %x\n", code);
++		return;
++	}
++
++	sparse_keymap_report_entry(drv_data->idev, entry, 1, true);
++}
++
++static struct wmi_driver tuxedo_nb04_wmi_notify_driver = {
++	.driver = {
++		.name = "tuxedo_nb04_wmi_notify",
++		.probe_type = PROBE_PREFER_ASYNCHRONOUS,
++	},
++	.id_table = tux_device_ids,
++	.probe = tux_probe,
++	.min_event_size = 2,
++	.notify_new = tux_notify,
++	.no_singleton = true,
++};
++
++/*
++ * We don't know if the WMI API is stable and how unique the GUID is for this
++ * ODM. To be on the safe side we only run this driver on tested devices defined
++ * by this list.
++ */
++static const struct dmi_system_id tux_tested_devices_dmi_table[] __initconst = {
++	{
++		/* TUXEDO Sirius 16 Gen1 */
++		.matches = {
++			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "TUXEDO"),
++			DMI_EXACT_MATCH(DMI_BOARD_NAME, "APX958"),
++		},
++	},
++	{
++		/* TUXEDO Sirius 16 Gen2 */
++		.matches = {
++			DMI_EXACT_MATCH(DMI_SYS_VENDOR, "TUXEDO"),
++			DMI_EXACT_MATCH(DMI_BOARD_NAME, "AHP958"),
++		},
++	},
++	{ }
++};
++
++static int __init tuxedo_nb04_wmi_notify_init(void)
++{
++	if (!dmi_check_system(tux_tested_devices_dmi_table))
++		return -ENODEV;
++
++	return wmi_driver_register(&tuxedo_nb04_wmi_notify_driver);
++}
++module_init(tuxedo_nb04_wmi_notify_init);
++
++static void __exit tuxedo_nb04_wmi_notify_exit(void)
++{
++	wmi_driver_unregister(&tuxedo_nb04_wmi_notify_driver);
++}
++module_exit(tuxedo_nb04_wmi_notify_exit);
++
++MODULE_DESCRIPTION("Virtual keyboard for hotkeys of TUXEDO NB04 devices");
++MODULE_AUTHOR("Christoffer Sandberg <cs@tuxedo.de>");
++MODULE_AUTHOR("Werner Sembach <wse@tuxedocomputers.com>");
++MODULE_AUTHOR("Aaron Erhardt <aer@tuxedocomputers.com>");
++MODULE_LICENSE("GPL");
+
+---
+base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
+change-id: 20261215-nb04-bee90fe40744
+
+Best regards,
+--  
+Aaron Erhardt <aer@tuxedocomputers.com>
+
