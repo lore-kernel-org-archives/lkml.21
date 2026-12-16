@@ -1,84 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797393824;
-	b=INJDmnzGPxDRbDJKGHpZI/YU96nuBReVpQENmBSqmqe99keXb2RDB7SzZA/546xhtcrA
-	 WT6yOIY3SUdCersWiXaMRTYonaoW6q861tT4o3Tk9jafolLbT6yz35XqFkNNA+wl6g9pN
-	 D1/RogoSPn02/HBnqABJnGejotQDEypq0aQ8j/uDnf440EoTuSGSCuK/PsqKRa0+hN7CH
-	 EWvsvMvKF+cxMttVV5BgZw8Ampp94G9X+hugYal8phuFex8XuXxA0+yw33XTtkqHwk4C6
-	 /1qveIyFHjIy20n0gRh4AAvDHLCL3MN2hFBrHAYwlZaz6zzdUp6a/MBTb9By3Rl3Itg==
+	t=1797393827;
+	b=Hi9ES3QIEKTmXiLxbFg4kdTzWNBGxclnT4Y2f8gkfI9yHGYhj5HAOdIXplNAC0BpLMl/
+	 BEhi2pmu3/LZleW3gmk6M9uab4D7KdtihcL0kxltV8icqmHCc4KVFKaYJB8mCFnH9ULtZ
+	 m8fjIzt0hwafBnKUca61voAZtkTvyqmp//axbYpM5PSV/Zs7q7eSTJ2MpnPB+Rl3nu6ZM
+	 xTAKKZP3AZ7ZueOC7B/hRaM/rpSbud/e/kUanxwYdvqcKYBo1fAPmzLJafYQhBMmB7QwF
+	 DtLi5Ul8fwRe8a47oCvImju8y7wE3cN8ihDovdMe4Q7VxavM8vl+FXXfoL7I1Dd9g2A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797393824;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797393827;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=iOCsK+cklrVOnU8Y3taHwflQ4A/g/nsOXTkXfB7aO/8=;
-	b=aKm8wl+H1M9+s6D+NxMvbMojUhMHOqcwaeolLisiAZtgC8Lb/psJvi0nLjg3cJTOlPK7
-	 IR9K6ewkuY4AtCB4VtSZc+2mPOsxcVRoe5r/BqAgdp1JdKDj8U0lOOzap0QQuwNt483B7
-	 BXA/56SBjcNt6OupVRDGgd1z9i+Vrm38LKXVlPmTmQnt13wBVIfwWbWViR8vgRf+/MGGg
-	 IS/Z9RgN6ODQslXQClsatN8WlkPsy4841wD1r8bQrJzO8Caay0abigNt3UiKmJv6LwuEi
-	 9+FKD8ZXDk+77hp0Hf6T70mkxf1meyWT/1msYgTFWkLeoDbPaCV/G7uPH2pCaEJQQaw==
+	bh=ke+mulD2Z+4StNBln/4waQjuSnyECP0t/n35YdsQ4fQ=;
+	b=jzOtRv4GZ5UM5cTkPOXPvjf1+c9QSPnDCrUhyMc7LZ6Lh0y/3q84m3F2r+6ONtdiF8LI
+	 IDP5vz6o4An3MYOdImxbJyVX2lg2uEIHf0QKJYwDglekXfvBa8GTtmyRe3+8wGNPyRu8l
+	 K+b3dXKq8bf2DqslFEyZbfyym6tCl8MfVaURVieOvwV4CV7JgzLwQNnYc2YWgxpTLeP/A
+	 gydyv6whwmsXEy5zEgqhcyvpidEh3pzjnlkl2ADX45oPiyYjPls1T+o12Jr3/PFidsbOe
+	 WEtCSCizycNGVZCRt7AYj+rTMbVnRbb1WfFNn0tghiH46/6/QICVWti3lbYT296GMRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eiE0nSS3;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xgLQg8wm;
 	arc=none smtp.remote-ip=74.125.82.171
 Received: from mail-dy1-f171.google.com (mail-dy1-f171.google.com [74.125.82.171])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9CAFF606A331
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:03:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9CAFF606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B86CA606A324
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:03:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B86CA606A324
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=eiE0nSS3
-Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-38a4e434818so841578eec.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:03:43 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=xgLQg8wm
+Received: by mail-dy1-f171.google.com with SMTP id 5a478bee46e88-33fb4680717so3784474eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:03:46 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797393823; x=1797998623; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797393826; x=1797998626; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=iOCsK+cklrVOnU8Y3taHwflQ4A/g/nsOXTkXfB7aO/8=;
-        b=eiE0nSS3ETFgXptm0KOUF73ZItM3eEc+BQP+TRKxUUYpuhc7TEMFJGOg+jbft7KPYo
-         G+PbkYr9DTn1elinchCvOjcjS6l0g18pi6+HC7A6kIg3ycPx/fNEaY6oxOpz1xkeaNUM
-         vYpj4FlC8h0T6OHN5sTN+biV264KtS/r7yKPXfQuABFBkj+MLr6GzSoSoHMoPIfp9EsL
-         03V0/2lRVtifpHiHjTVn5e3nMsiM7pQB5M66+k1DBAx2WMUQwT7ShtXcfFHfbeYD2l4q
-         dNeglU4OKm0cOMuYcN3SET5aByTZLg/zIQk7Mg1gSfInUmhlGHQw8kFClLIUAaGolhXP
-         cYLA==
+        bh=ke+mulD2Z+4StNBln/4waQjuSnyECP0t/n35YdsQ4fQ=;
+        b=xgLQg8wmdNusNcDT1IaDEZI94Gvz9zQ0xhVlsSTORkE9+W+6gzdSw0GUj/WvWmPXZP
+         JmsZW5ghQKHefAqKnDgrwXPxwqRsLvuvkESXbeNFM98m1KKalD3sYy9Tyg/honfGCqYB
+         3qhHQesIhZeF8PHw/yA9c/vdlUvPYyH1mxv7GkkNwwAvuTutPKBiJVBnGbyy5L/MSHQW
+         6Qowh+QTufV3CNgV4vPfWkin+phEUmtY74/w7IxT1a6fpMv4X/aCGUMIo5Lq0bb7nElW
+         6vM7XalENGX4WC8CUv4YMTq8dPVt00i5U/TzsmZ3T6EyoEsj5/DyWsiAECZTEPeJC8nH
+         b2qg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797393823; x=1797998623;
+        d=1e100.net; s=20260707; t=1797393826; x=1797998626;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=iOCsK+cklrVOnU8Y3taHwflQ4A/g/nsOXTkXfB7aO/8=;
-        b=gDHT/+a2NR3VX+drJx7vIFc+p374c3wCi/KhfU2bfffp105O8hTvhqJlvTrvRMIvIv
-         texQzwjgSuqwB7w0FKAIMT2ml7QhzYq8O+n+BMYOldvthkZiJ48dcwgT9ozhPYcVmZ8x
-         Hv7kayVs7G1SwjsWt3HyvNSLP6SgIPIw2bulhxAyscmNkZqKC66kFr51QM22WiJSzPsC
-         BhOU4sr2ZgXSfqB2Yy11tAn7i/XV+pECwjESpWm9BDzaQWL8/kwwgIh5wwaNL65ubect
-         gVznDQ9qgbRC8OIHxzGZ4sj+e4xhPHWMYAqPsx9/PJC0Cct5fjVBqZ1pPuU0Qipwkw+J
-         Yg5g==
-X-Forwarded-Encrypted: i=1; AL+hErETUjvo8H0scurXu0pWGE1Ah0DCvs6+Ry144KtKpFZBXwydS05F5xSKrAVz5B12GXgV2bx87sBJlHKpEhQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF9cHS6kfr7csPD+Q7n5B4gQDf4wwGAwFVRwGtAG1TmwzazblUi
-	WnRnJbpT0N8fQST81xY3rzYKXGhfje1hB6284kn8FS+qc/J9dZBQL8J3
-X-Gm-Gg: AZFdTZdfIEzifaGeKxZB4Lq92HPDQOBcZFjXXGXNeJoR9yWRxqFGmBZm6fV2x3BQvp6
-	s7Gg3UgC58kW+vyboqwkLgIl0LhapzIoJS/n69VdcUyHGeJ58U0JfHhAkryaz/OJdVmPv41n0wX
-	sI6EAHZKkwsQM3AsaMFm23KzhidPmORXeq41DKjMhaCBQim09XCW+l4b9n36X87/GjMjo6lFABR
-	GJ4TCpOvwsbEXJ+3zNVrevyFcfd8YJwWRac6lfnjCWHhABqoYyQPWZcemwGePYLEdyQjCFfFQrb
-	UZQm/EWxsBbQ5ed7ju5tla9MAOlAkRWpqSBy/szRK1PMPZraNurPLDRoWZ6A1d3pyFlTwIUo3JF
-	nX0dri35P+21EeFcydtrPfZTkwJXLVV2Gu7BBU1wAWE3WQOgCgg6SE/EzEgHLKD1FoZ0cJ3gP5q
-	icOchvRFSL52dunZLN/VcZXhJWdT5gRayRlnnYPgsBGJ20aygQXpLv9VQ9BQQ/fgmZU2aVx3yjj
-	KBKzXNwtqzsLCCw7R1thFhceV77FUvFo77p7240IhG+fiP3vPUYsVEfiOMe/ZCpLG4P9F3L6YTN
-	wwOYKxCjw2S5Y5/nd2d6YMIFU7Phv3y/7H03WEny/93Hp8zehlG+pfA0sAG7tAYYVEv0ZRhYG7g
-	xoyCeDn4mtRqd9Hg6ixPAGUk=
-X-Received: by 2002:a05:7301:d595:b0:387:3d8a:d7f6 with SMTP id 5a478bee46e88-38a570dabb2mr943919eec.0.1797393822652;
-        Tue, 15 Dec 2026 20:03:42 -0800 (PST)
+        bh=ke+mulD2Z+4StNBln/4waQjuSnyECP0t/n35YdsQ4fQ=;
+        b=YOLgW0TOGwWoMe68JAEjDMYmwLBBUHdWGiHpHv+gid0QrzepM5NQzOOPtdibYFJJyJ
+         bHSR7bbCpS+h2mkRQlQGs6h0qQbeF0IcKgumcpQPKUXBeM5svxz2qvljYKF9yecTO9Qg
+         G2dHrRsktW4Y6vVNlBiQmNEDUiLkzOpqiaInr9aTxtyFFwPYc71fhaPV91GJtRav9jwt
+         WEvDS/CZPTZA3tQGEEN0bcoP0NMnvwvxPZWGL2ntJMH35VFfoErvphf+s6Jg+cgPAhiS
+         HNMRSWlwJ+AlXO7QNsbrEAsbQ+Yq1zvZ1rQSGOySKpnXqEIBkz5oiUkcNFTm67alisKS
+         Iidw==
+X-Forwarded-Encrypted: i=1; AL+hErGV7UkFmbgGXxn6d7/W5sj0I2cQ8VtOyR0Aih7OFcpZFm3wRjcsPLkU//2n+zm3xb7WYaFWg2l7p2nHol0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFG1kuzsR0XfeE1s1n9gXrbkigSv6wlcD/ZaUeGOmp8byHzxNA8
+	8ROYunvyfyuHapSTtmHsA+feNoPK3YhKNeJSGHzo4mA02TWHkc81AgBl
+X-Gm-Gg: AZFdTZclpkIfRdozm/grweRZDfcGM4UtHOthEGNRcbDN/1i3GwkjJ0ANC2DawXakNmD
+	kxzHlSEoJU1pX0ezi3AK9YKsVhjlDtiluH/+RrmOFkvIAcWgqad1q/B4+WBitAOKrusMvtcAE65
+	xE78wzeutNrXCVEjDXAwC1YVIKayOXFUpMwLLNBy88PMShlAZTEnf29IkCyq4TTDKp36L+uYlhN
+	RjHZMzwg6WoOAtVAR1H/tNKSol1ojqIVxVzpcrmnpVvvnFKJdD0WPZ34NbZ0o2rQ/R5QPd0Zvwq
+	jAc7FyV0igFlByFmYqHVs2f9i2pYPqIjq1OkyGpCTD/wNbSak1ikDvqQbt+fSZTGyftNqaveWmp
+	0izdvkuhOiE//Kz45JwvVtisOKHIO8Gpqf+7yFbBO9qwroE3YENV9J/RLSlKYVZlSEnFQlRbbmn
+	wMyuCZI2OCJ46UK1eSiT+MZ+BWYPuZpDC81cgLfBvDuwgisnxgwLavbeU6Ztmq2DZnWy9YJqv1+
+	ThXjK9pekNVgLjMkMCloq3ZpxS+hqrz7/hgnh2pC4bihnggLuwz7dt+/sSkhHh8cwsz3+qZqdtR
+	ERjsn14AMKlO90UxesXTNqze6hQ9/TSilwCVhM+N/D4gVhtsoGjbqDP7iiedDBwKR8cE6dka2SF
+	znp779FVeOJMflIO+KTgjknc=
+X-Received: by 2002:a05:7300:fe04:b0:38a:4656:f125 with SMTP id 5a478bee46e88-38a57352a02mr1416705eec.2.1797393825575;
+        Tue, 15 Dec 2026 20:03:45 -0800 (PST)
 Received: from Desktop ([182.161.246.158])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a65e3bsm8722314eec.25.2026.12.15.20.03.39
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a41a65e3bsm8722314eec.25.2026.12.15.20.03.42
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 20:03:42 -0800 (PST)
+        Tue, 15 Dec 2026 20:03:45 -0800 (PST)
 From: JunYoung Lee <ljyoung04@gmail.com>
 To: Peter Zijlstra <peterz@infradead.org>,
 	Ingo Molnar <mingo@redhat.com>
@@ -93,9 +93,9 @@ Cc: Arnaldo Carvalho de Melo <acme@kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	linux-kernel@vger.kernel.org,
 	JunYoung Lee <ljyoung04@gmail.com>
-Subject: [PATCH v4 2/3] perf/core: Don't look up a guest IP in the host page tables
-Date: Wed, 16 Dec 2026 13:03:31 +0900
-Message-ID: <20261216040332.7195-3-ljyoung04@gmail.com>
+Subject: [PATCH v4 3/3] perf/core: Don't loop forever on a bad pmd in perf_get_pgtable_size()
+Date: Wed, 16 Dec 2026 13:03:32 +0900
+Message-ID: <20261216040332.7195-4-ljyoung04@gmail.com>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216040332.7195-1-ljyoung04@gmail.com>
 References: <20261216040332.7195-1-ljyoung04@gmail.com>
@@ -110,72 +110,123 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-For a guest sample, data->ip is the IP of the guest.
-PERF_SAMPLE_CODE_PAGE_SIZE looks it up in the host page tables as if it
-were a host address, so the reported page size says nothing about the
-guest code.
+perf_get_pgtable_size() hands pte_offset_map() a copy of the pmd. For a
+bad pmd, such as an x86-64 espfix entry, pte_offset_map() fails and only
+clears the copy, so the walk reads the same entry again and retries
+forever with interrupts disabled. A sample that asks for the page size
+of an address in the espfix area hangs the CPU this way. As long as
+exclude_kernel events can report a kernel IP, an unprivileged user can
+produce such a sample.
 
-It can also leak host state. A guest can run at any IP, including the
-address of a host kernel mapping, and a guest in user mode is sampled
-even with exclude_kernel set. On x86 this lets an unprivileged user who
-can run a guest (access to /dev/kvm) find the host kernel image and the
-direct map despite KASLR.
+Return 0 for a bad entry at every level of the walk. pte_offset_map()
+then has no reason left to fail on the copy, so return 0 there as well
+instead of trying again.
 
-Report a code page size of 0 for guest samples. The guest IP itself is
-reported as before.
+The bad checks come after the leaf checks, because pmd_bad() and
+pud_bad() are also true for leaf entries on x86, arm64 and riscv.
 
-The problem was found by the Sashiko AI review of an earlier version of
-this series.
+The problem was found with the help of an AI coding assistant (Claude).
 
-Fixes: 995f088efebe ("perf/core: Add support for PERF_SAMPLE_CODE_PAGE_SIZE")
+Fixes: a92cbb82c8d3 ("perf/core: allow pte_offset_map() to fail")
+Suggested-by: Peter Zijlstra <peterz@infradead.org>
 Signed-off-by: JunYoung Lee <ljyoung04@gmail.com>
 Cc: stable@vger.kernel.org
 ---
-New in v4. v3 instead hid guest IPs at or above the host TASK_SIZE_MAX
-in perf_instruction_pointer(). That also hid valid guest IPs (5-level
-guest on a 4-level host) and still looked up all other guest IPs in the
-host page tables (Sashiko AI review of v3).
+Changes in v4:
+- Check for a bad entry at every level instead of only at the pmd
+  (Peter). Unlike in Peter's diff, the checks come after the leaf
+  checks, see below.
+- Return 0 when pte_offset_map() fails and drop the retry (Sashiko AI
+  review of v3).
 
-Tested on v7.4-rc7 (same setup as patch 1/3) with nested KVM, a vCPU at
-CPL3 and a cycles event with exclude_guest=0:
-- uid 65534 in the kvm group, exclude_kernel=1: guest IPs equal to the
-  host _stext, the host _stext + 2M, an unmapped host kernel address and
-  a user address are all reported as before, each with
-  code_page_size=0. Without this patch the first two report 2M and the
-  third 0.
-- root with exclude_kernel=0: guest samples report the guest IP and
-  size 0. Host kernel samples of the same event still report 2M.
+Changes in v3:
+- None.
 
-The extra should_sample_guest() call is only made for events that ask
-for PERF_SAMPLE_CODE_PAGE_SIZE.
+Changes in v2:
+- Split out of v1 into its own patch (Peter).
 
-Not covered:
-- PERF_SAMPLE_DATA_PAGE_SIZE, which this series does not change.
-- s390, which does not use the guest callbacks: its guest IPs come from
-  perf_arch_instruction_pointer(), are only reported to events without
-  exclude_kernel, and are still looked up.
+Tested on v7.4-rc7 (same setup as patch 1/3):
+- A root exclude_kernel=0 breakpoint event probing the 128 espfix
+  slots: all probes return with code_page_size=0 and no "bad pmd"
+  message appears. Without this patch (v2 run, patch 1 only) the probe
+  of the populated slot never returns, the console fills with "bad pmd"
+  messages and the guest stops answering.
+- The same event on one address per kernel region (text, rodata, data,
+  direct map, vmalloc, vmemmap, cpu entry area), without KASLR: 4K, 2M
+  and 1G sizes are the same as with only the pmd_bad() check of v3.
+- With the bad checks in front of the leaf checks, every 2M and 1G
+  mapping in that list reports 0 and only the 4K ones keep their size.
 
-should_sample_guest() exists since v6.13. Older stable trees need a
-backport, which I will send once this is merged.
+The unprivileged case was seen on v7.2-rc5 (uid 65534,
+perf_event_paranoid=2, exclude_kernel=1), before any of these patches.
+With patches 1/3 and 2/3 applied, only an event that may sample the
+kernel (exclude_kernel=0) can still get an espfix address as its IP.
 
- kernel/events/core.c | 4 +++-
- 1 file changed, 3 insertions(+), 1 deletion(-)
+On x86-64 the espfix pud is bad as well, so the walk now stops at
+pud_bad() for the espfix area.
+
+The walk is built for x86 (32 and 64 bit), arm64, arm LPAE, powerpc,
+riscv, s390, loongarch and mips, and run on x86-64 only (4-level
+paging, no SME). alpha and sh also compile it; I have no compiler for
+them.
+
+ kernel/events/core.c | 19 +++++++++++++++++--
+ 1 file changed, 17 insertions(+), 2 deletions(-)
 
 diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 6212f9b88..a7b6f42ed 100644
+index a7b6f42ed..e2705d68a 100644
 --- a/kernel/events/core.c
 +++ b/kernel/events/core.c
-@@ -9025,7 +9025,9 @@ void perf_prepare_sample(struct perf_sample_data *data,
- 	}
+@@ -8725,6 +8725,13 @@ static u64 perf_get_pgtable_size(struct mm_struct *mm, unsigned long addr)
+ 	if (pgd_leaf(pgd))
+ 		return pgd_leaf_size(pgd);
  
- 	if (filtered_sample_type & PERF_SAMPLE_CODE_PAGE_SIZE) {
--		data->code_page_size = perf_get_page_size(data->ip);
-+		/* A guest IP is not an address in the host page tables. */
-+		data->code_page_size = should_sample_guest(event) ? 0 :
-+				       perf_get_page_size(data->ip);
- 		data->sample_flags |= PERF_SAMPLE_CODE_PAGE_SIZE;
- 	}
++	/*
++	 * A bad entry is not a page table to walk.  Check for it after
++	 * the leaf check: on some architectures a leaf entry is bad too.
++	 */
++	if (pgd_bad(pgd))
++		return 0;
++
+ 	p4dp = p4d_offset_lockless(pgdp, pgd, addr);
+ 	p4d = p4dp_get(p4dp);
+ 	if (!p4d_present(p4d))
+@@ -8733,6 +8740,9 @@ static u64 perf_get_pgtable_size(struct mm_struct *mm, unsigned long addr)
+ 	if (p4d_leaf(p4d))
+ 		return p4d_leaf_size(p4d);
  
++	if (p4d_bad(p4d))
++		return 0;
++
+ 	pudp = pud_offset_lockless(p4dp, p4d, addr);
+ 	pud = pudp_get(pudp);
+ 	if (!pud_present(pud))
+@@ -8741,8 +8751,10 @@ static u64 perf_get_pgtable_size(struct mm_struct *mm, unsigned long addr)
+ 	if (pud_leaf(pud))
+ 		return pud_leaf_size(pud);
+ 
++	if (pud_bad(pud))
++		return 0;
++
+ 	pmdp = pmd_offset_lockless(pudp, pud, addr);
+-again:
+ 	pmd = pmdp_get_lockless(pmdp);
+ 	if (!pmd_present(pmd))
+ 		return 0;
+@@ -8750,9 +8762,12 @@ static u64 perf_get_pgtable_size(struct mm_struct *mm, unsigned long addr)
+ 	if (pmd_leaf(pmd))
+ 		return pmd_leaf_size(pmd);
+ 
++	if (pmd_bad(pmd))
++		return 0;
++
+ 	ptep = pte_offset_map(&pmd, addr);
+ 	if (!ptep)
+-		goto again;
++		return 0;
+ 
+ 	pte = ptep_get_lockless(ptep);
+ 	if (pte_present(pte))
 
 base-commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
 -- 
