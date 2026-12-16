@@ -1,85 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.170
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797463169;
-	b=gPieNz5VXRKtZJicr2TdTTtNrH3xWOH3VM3BacwHjzk8W6Xx++3fC3UFvHdBLIR4lAvP
-	 z2Emrl21atcwFvgvlzXpRTnaWgFQYtunEr2WH2K3luq84Hg9pIBd4Tn0ptofMm5a2BIjz
-	 AqcXIVS/aWynKgFT3OPngZ/abJKHmow4PZy5pocc/CaFx1iLbcWbvqfZ83f8yJb/LFPN1
-	 vXSV88w+KUZnT1eKmPepVHPTgsT1vnQ9Gy7Hh5ySZSieVf1uwzSS1oDw4UAlk9AOCuy/J
-	 HJhgJr9NyzQLbu6zTlzEmWV4uE80ekRBPP/RP9SQuBkQiI4nCBs4iHinp0v+6X3Ig5Q==
+	t=1797463199;
+	b=XxBnnqADSBx3Nn3E/8OfoNGb+aBnD6YHzla1JBjUXyVzmvlbQtdk7ezrA1fRSR7QNJo6
+	 Z3+jK1e8PREznekopmGOGoX0N07Rbh4AuiDbMBcF1VggrrO6vgwF6KiqkPOVKgSSc1ii/
+	 TswhdR85iu/e9WXsJs1FmaErnJa+X19zAdI5j55TKsaOOAYdZr81Clhpz1YpvPV53PVdE
+	 vyLiU46Y3YzixRlKm9W14oA9rh4SLzj5l98IZ/Mxr/uWaVPzgqzvQHcg6yM/7eX+uADAQ
+	 xyIg3jeGOVL47ukabBvRKAzcOBqmuZyhUv1kjzg5ZX0viHy4Z4mtU65zPDBPCsVx0lg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797463169;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JEsbg0yTRCFAKpb4Yt45ykzUA76uT8nmkmLh/U+nHEg=;
-	b=07RzEdrRm9fPkvbQZfFrdK6h/QYwxMY6MDEVHwH5ILqWd3fAXcYvsvM07gD4cNXf3VZ3
-	 DYj2NpfdPwGYRfccIrPZrmE+PnkbPzY/EJb1GDoMS5uyU5gdh/1PIQMQY9U5hOnXitV73
-	 3YLWzVROXDRXVGG7+ACPF2HdHbQF2WAnz69nvoCLBO0y4SGrTkfuSg4NBf0uNCWavHl9U
-	 L5KIdbsMqPTI8XhwdKZpUGq5cYqJ46uk3ZN1uV+blqoa3W71VUokANUaSifGXQe09tJWX
-	 E5/MH6FSq8U+kusaF1ICzDjuKtSyZ9V9Y9uOj4MCN0EMBrlDQKSgcG00KlsoPR3aL6w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797463199;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=UBxgAINvodaSpxj6G933T3h/nb85K74aQ4hlNZ7RdNE=;
+	b=vpp55bV5NuvMPuNwAtKZJS3iQD5ef45n0/TVvmSHY/p1VLzymvUAy0bIs9y2CIeoXmxp
+	 lqqVxegBm/DzjQC4uqZwXB/twiE+kBqYsZAKE6kBB04Yi4N4quWAgQa/5z7NpAMzXA6wg
+	 20a7x+1HMHKFD5B1FJOohzgShbiJOWADQZtyghQIcCBc6eChqydfg+0aMdCbgirxbv7iu
+	 9jaWUvqfe6yGKhW88qhZfCNVt+wMDTqBDIG2QDlNpP6TFe1a8tqvXR+q1unUM2mfdrxbB
+	 iG5dM8tZ0GKFHjgIBCwMyJbUvxn+q5nEBOW1MLjfCau56RoFtql0js9mqlgYndGfbzQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linuxfoundation.org;
-	spf=pass smtp.mailfrom=linuxfoundation.org;
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b="H3vadMz/";
-	arc=none smtp.remote-ip=209.85.167.170
-Received: from mail-oi1-f170.google.com (mail-oi1-f170.google.com [209.85.167.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQvqgcey;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D66D606A339
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:19:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D66D606A339
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=linuxfoundation.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linuxfoundation.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B0CEB606A31D;
+	Wed, 16 Dec 2026 23:19:59 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=google header.b=H3vadMz/
-Received: by mail-oi1-f170.google.com with SMTP id 5614622812f47-4af81963f35so108637b6e.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:19:28 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=linuxfoundation.org; s=google; t=1797463168; x=1798067968; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=JEsbg0yTRCFAKpb4Yt45ykzUA76uT8nmkmLh/U+nHEg=;
-        b=H3vadMz/cmrgxcCctqOpQ0OFNKGXcHQJpQUSc1pVvoYN/njueyzF9e0VJEhJgWzSvH
-         GVsT+olGW3tZx2kZ0VXhRs/QgMnxoxi1gAMXo+VYnRZMDO9tex0mlQXbQzlqEi4PozBF
-         33PvToZstG49vSVU1KJnMemBCQn9d9TXqFD8M=
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797463168; x=1798067968;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=JEsbg0yTRCFAKpb4Yt45ykzUA76uT8nmkmLh/U+nHEg=;
-        b=mFMUoxACwRAczvtNz7xT3tbl933NSumLEj78T49/UJchNIsn9+Mje5RvYiOzLN5gml
-         4YlStcNMTYwGc5wmclqEXGvyGzUySQQJMeLkCGsA5/8n0dbJ4tmULp7zVdN+hTnuaVRB
-         RU4vwUMF9LrmFcAy11choL+w+7sBruaqSHxJe6yJGPQPjTSDpWy8ZML2k4SbVHXEc715
-         a8nMhsT/Q8doodnTsWyXIjg38i2nBNYWiQaOStTEfaaY9MSm+YrDA2EMQAunYi9FkCvJ
-         HjISgRhK4QNEtJETIjLw1XYDvynORBMUx31XfuMfGCjdIrAOYMfgM1iexgHzmqfqY9VQ
-         v4/g==
-X-Forwarded-Encrypted: i=1; AL+hErHGenj0F8xVRGwLKUWOcVC2PxALKSa7lmObkFtYPTWuuhApU+vUE54Is1+m1stnnS3M7T7KHr8N/vNLDDs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGCxgZKiKq7s+4e6GbHpAAIaf78y0gf27n2LNtF9Ju2Rm8P8PJS
-	rSIuxX4Tp6XOqALq7Ze25ZxZZlw8o72ES3V5JydhhR/YIaMrYX0ijt4Br9AVeQrgXh4=
-X-Gm-Gg: AZFdTZfs4QDZb9E/CC5O7ImMrWqV/JfFf1+/pt4Y+1Keh61q+dNiDwQlblK6OBdYv/i
-	UZ4y3VfmPf2Zq+NEj1D1YmfK0qMbrTlvlNBFbC2X714gOEk5EWdwiIQovOiU7IGsCRTeXxXkKFd
-	dT2it/rCBZB9gJ+PYIcpX977P3K+Ze2ccUo7SQvWMQ9HDQzEDhZ4hDakmEgbrY8yFK+s3KrRdBk
-	E5s5N6DXenWP0AJTF8SQ6GLcBYqawYpvMtUqVVIo5vcF8WY/27LvG1KNRd+/Jah/3bHIc+Vcs3A
-	90MYoTjI1K10J219d/VIb8PAZMzQU+6NNFSQ8c7mH+rgCX2fQJqoj0hbSTMCeBvMUvhbVe5p0y1
-	yNpz2Ij3knnNZmoPx5B1vcYs5gtR6kSshjcaV36rLDj50qU/80Nx11gQZl7u1c8jCYPkAcZb5JS
-	gsaVrTJ0zB4Us9aeTKrLlc1XqBKTFyujC6+Dzy+Buu2LwH5ezw61FH1TRFbSyGt4Qze7lSxmUll
-	wqYE1egvbLF0U227A+pUITauoivZpQskmNn7FlHXPjsJeqG+Pa7ycJHJdTQ8lZrU+85oADXBI4k
-	wlI+EUdlxz5hc0dOa/JoE/nJMoXrwRnV01nAOc9dUCTzmNDdV29SWYeHUpPL
-X-Received: by 2002:a05:6808:180e:b0:4d6:9252:48c9 with SMTP id 5614622812f47-581f1f6674fmr4099079b6e.53.1797463168146;
-        Wed, 16 Dec 2026 15:19:28 -0800 (PST)
-Received: from [192.168.1.128] ([38.15.57.99])
-        by smtp.gmail.com with ESMTPSA id 5614622812f47-58043e90b5dsm5364641b6e.12.2026.12.16.15.19.25
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 15:19:27 -0800 (PST)
-Message-ID: <82f65cce-b10d-4ec0-a3cb-897361d64227@linuxfoundation.org>
-Date: Wed, 16 Dec 2026 16:19:25 -0700
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AQvqgcey
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 2AC111F01562;
+	Wed, 16 Dec 2026 23:19:59 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797463199;
+	bh=UBxgAINvodaSpxj6G933T3h/nb85K74aQ4hlNZ7RdNE=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=AQvqgcey5gxCSyiq7VSi37dMlOJ8AX3TG5+kaHisgCMK8RTtYpfKYNILc/6I+Y9/J
+	 Wq5aiyF3d/U5nvVAeklwuH1DGB/XaI5iTtAdPKaPIKLCWx5O0ZI5poHKyh8W/L/U1P
+	 mNpaDRUvCdWAB8uerw3RXrTyUJzv3bekEtVQYcosT3wsR45JC9LY73trTgBevGGhSn
+	 eUQHq5vbShLVS2Wkas0YzTgYOzolPlzuewEWcMQhLRTr9AupyqaB72b7Q5y4X2F4ZL
+	 ccILdQRG3YlX2ctEPPhmDkD8pHFFpLVHNSne7/kWTelcpZU1ZC+aeCa5tGcmOyGoFx
+	 z9sl/5S5t2xRA==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 88864F40066;
+	Wed, 16 Dec 2026 18:19:58 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Wed, 16 Dec 2026 18:19:58 -0500
+X-ME-Sender: <xms:nhwjayJVv8n2At9s9C5_O4t_M3UU1jMNg3B6-K5Akjd-8a1_dr1AZg>
+    <xme:nhwja0-f2p99VKhAPStXTRcDlaC1Tzm28GuV1e6enMeOs7Yf_gogPL-GyAWNfGsks
+    0Z1HWNHgpT7RkHVk8D9uSaO-9xCrtnVyYeGpN-vrv3d-MzKh0WG-s5p>
+X-ME-Proxy-Cause: dmFkZTG3fO3Zbg7avX9EWRNGEiAdzqVnpju0s6OyZ96ChC73q5Hqzx/U0H8wz9gWlPnVqh
+    Z+xXb3Mnmnx86CKp0rMKbIB2LOKMQsKdNbMB2lPGChdlPBj+1xuQQGdCxTNCgw7rHXKE77
+    iYqfzFwxkElisGicVLt9IHsQQtyoVqoXp+2xl8gyQXdx2WYmZGdcEIRNqxAbsC8z4HTKBk
+    xizZSCc5h3QJlOypnHvEqP4Ni4Evnp8qRJ9xnfvTFGBbxfLAFk9fTG+Zd/KpdWAQyeEv28
+    38070HUBAttpADsGMhE/xmiPvEPpDi6eVdLkW1paFF97i75D/GcgjmY9qm5Tv7nqrPKsIt
+    XzfvOImoAsbai72WNfzjz+6yV1sNnNDNw74qglNizgPyNFi2Yvoj4WDxcw0o+MbeR+3zaP
+    xvXD2z6k/5yy/pBctroBEdKv5M3FX2FKKL2z2N31XrJhoEIRkEaMw4Oer80hEZYBY/AX7p
+    322j9/jMP/wz5NDWhlXo3SrGsh5iYQAVwAgyRXz0GqTFIkzKqbeCZNww9n7fC6tYVEMU1H
+    SMAgTO5ZwQncDu5blwUkVwdJJmz6sUrkIdsrxInyGCUfe2emJGC/GdKqWSQ8l7NZdXgmhl
+    +4BnGSIVtBVIgiMNcqP7EUsdzcN7WE2qBf10mpaQjxNxGDDFOgXaMlmo1RFQ
+X-ME-Proxy: <xmx:nhwja0oNEhX2eDCCZXSO4xIX07oEjM-EkhMBhPViln7PM0EwFkwNbg>
+    <xmx:nhwja3MLpBTdsEQGVCZl02g7moW2K9Rm2W9s75QaXjmGNIdlBbQu7g>
+    <xmx:nhwja9pqzOeYoDGt97WdR8Eb6B0qwZaq_St8kAf2hCIjnXEviBR0PA>
+    <xmx:nhwjaytcdheQiOwjfZqazFBqk-uzqi_XePZSu84H_LqYkomOwxYJEg>
+    <xmx:nhwja0249fGfn1VQTb3wt2AOJNBhnTO1LDjE7FkkQZt3afTrAA2T2Py2>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 5D40B780077; Wed, 16 Dec 2026 18:19:58 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,46 +77,94 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 6.12 000/747] 6.12.123-rc1 review
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, stable@vger.kernel.org
-Cc: patches@lists.linux.dev, linux-kernel@vger.kernel.org,
- torvalds@linux-foundation.org, akpm@linux-foundation.org,
- linux@roeck-us.net, shuah@kernel.org, patches@kernelci.org,
- lkft-triage@lists.linaro.org, pavel@nabladev.com, jonathanh@nvidia.com,
- f.fainelli@gmail.com, sudipm.mukherjee@gmail.com, rwarsow@gmx.de,
- conor@kernel.org, hargar@microsoft.com, broonie@kernel.org,
- achill@achill.org, sr@sladewatkins.com,
- Shuah Khan <skhan@linuxfoundation.org>
-References: <20261216145305.510565757@linuxfoundation.org>
-Content-Language: en-US
-From: Shuah Khan <skhan@linuxfoundation.org>
-In-Reply-To: <20261216145305.510565757@linuxfoundation.org>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+X-ThreadId: Am5C0mGq5z5Z
+Date: Wed, 16 Dec 2026 18:19:38 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Jeff Layton" <jlayton@kernel.org>
+Cc: NeilBrown <neil@brown.name>, "Olga Kornievskaia" <okorniev@redhat.com>,
+ "Dai Ngo" <Dai.Ngo@oracle.com>, "Tom Talpey" <tom@talpey.com>,
+ "Shuah Khan" <shuah@kernel.org>, linux-nfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org, linux-kselftest@vger.kernel.org
+Message-Id: <5de18284-09fc-46c1-aa6f-af9949bd550b@slotpi15m67>
+In-Reply-To: <20261216-delegts-wt-v1-5-8651807cda2b@kernel.org>
+References: <20261216-delegts-wt-v1-0-8651807cda2b@kernel.org>
+ <20261216-delegts-wt-v1-5-8651807cda2b@kernel.org>
+Subject: Re: [PATCH 5/7] nfsd: ignore a stale holder time after the holder's plain time
+ set
+Content-Type: text/plain
 Content-Transfer-Encoding: 7bit
 
-On 12/16/26 07:41, Greg Kroah-Hartman wrote:
-> This is the start of the stable review cycle for the 6.12.123 release.
-> There are 747 patches in this series, all will be posted as a response
-> to this one.  If anyone has any issues with these being applied, please
-> let me know.
-> 
-> Responses should be made by Fri, 18 Dec 2026 14:51:45 +0000.
-> Anything received after that time might be too late.
-> 
-> The whole patch series can be found in one patch at:
-> 	https://www.kernel.org/pub/linux/kernel/v6.x/stable-review/patch-6.12.123-rc1.gz
-> or in the git tree and branch at:
-> 	git://git.kernel.org/pub/scm/linux/kernel/git/stable/linux-stable-rc.git linux-6.12.y
-> and the diffstat can be found below.
-> 
-> thanks,
-> 
-> greg k-h
-> 
-Compiled and booted on my test system. No dmesg regressions.
+On Wed, Dec 16, 2026, Jeff Layton wrote:
+> @@ -1399,12 +1399,16 @@ nfsd4_deleg_set_times(struct svc_rqst *rqstp, struct svc_fh *fhp,
 
-Tested-by: Shuah Khan <skhan@linuxfoundation.org>
+Calling out the following findings, they seem important enough to
+address before I apply the series.
 
-thanks,
--- Shuah
+
+> +	/* A time not sent has no bit to drop, and with seq 0 ends no lag */
+> +	iattr.ia_valid = nfsd4_deleg_drop_lagging(dp, inode, iattr.ia_valid,
+> +						  &setattr->sa_deleg_atime,
+> +						  &setattr->sa_deleg_mtime, 0);
+> +	deleg_mtime = iattr.ia_valid & ATTR_MTIME;
+>  	if (!iattr.ia_valid)
+>  		return nfs_ok;
+>
+>  	iattr.ia_valid |= ATTR_FORCE;
+>  	inode_lock(inode);
+
+Sashiko noticed that this path checks for a lag only before it takes
+inode_lock, so a plain SETATTR on another slot can be applied and
+recorded in between, then overwritten with the stale time.
+nfsd4_deleg_set_times() could repeat the check under inode_lock, as
+cb_getattr_update_times() does.
+
+
+> @@ -1533,6 +1537,8 @@ nfsd4_setattr(struct svc_rqst *rqstp, struct nfsd4_compound_state *cstate,
+>  			status = nfserrno(attrs.na_paclerr);
+>  		if (status)
+>  			goto out;
+> +		nfsd4_deleg_times_set(cstate->clp, &cstate->current_fh,
+> +				      &setattr->sa_iattr);
+
+Sashiko also noticed that nfsd_setattr() releases inode_lock and calls
+commit_metadata() before nfsd4_deleg_times_set() runs, so a CB_GETATTR
+reply processed in that window can overwrite the set, and the lag then
+records the stale time as the set's. Should the set be recorded in the
+same inode_lock section that applies it?
+
+
+> +static bool nfsd4_deleg_time_lags(struct inode *inode,
+> +				  struct nfsd4_deleg_lag *lag,
+> +				  const struct timespec64 *t, u64 seq)
+> +{
+> +	struct timespec64 ts = timestamp_truncate(*t, inode);
+> +	bool later = timespec64_compare(&ts, &lag->set) > 0;
+> +
+> +	if (seq && seq <= lag->cb_seq)
+> +		return later;
+> +	if (lag->active && time_after(jiffies, lag->until))
+> +		WRITE_ONCE(lag->active, false);
+> +	if (!lag->active)
+> +		return false;
+> +	if (later)
+> +		return true;
+> +	if (seq)
+> +		WRITE_ONCE(lag->active, false);
+> +	return false;
+> +}
+
+Sashiko pointed out that a stale holder time earlier than the set is
+still applied: with a grant-time mtime of 100 and a holder mtime of
+110, a CB_GETATTR answered before a plain set to 200 moves mtime back
+to 110. Maybe nfsd4_deleg_time_lags() could drop every answer with
+seq <= lag->cb_seq, and not let a time earlier than the set end the
+lag
+
+Claude noticed that if the delegation holder writes and then does a
+"touch -d" to a time at or before the grant-time mtime,
+nfsd4_finalize_deleg_timestamps() can still replace that time with
+the current time, on DELEGRETURN.
+
+
+-- 
+Chuck Lever
