@@ -1,90 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.49
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797382214;
-	b=CCZc/S/elmnxwq4/WUznBE2/43/Bfzr/9NrOElJEDFvSrDLO6N8NaxrS1NdL3XkTYyR0
-	 CH1J8nq8zGb+oNjFSYVXuE1lB2Uqd/Hh8x6TyShlbBPen1GWTVUGSxPGruvxs59RVHRa5
-	 ZoKyccZsQIJ16lH3H8NZF7sDH9bux8rzqXLoMrEppwe6UrJSQ/m8vIonI6i8wd+R8Even
-	 mIW2cnbxuHJ2IM2b1iaOVEiMNDcBrs9ZmEbWakx2x3SZ1Z8Q/C7/JIgCCX7dSaPQz1ze8
-	 xHOcpWsNkR4VajmKqfKLjnvugRQMNHH1qNk0/pFr2+VUGw0rY0Xl/grLn/QTjJKQvNQ==
+	t=1797382215;
+	b=MuXt1NNXkOuzuBSoAf1NmhYwF0jaiPX6n1M6DEvW5kThS9Uv3xlJFs8PYoodGFGsi7Ze
+	 eFL7fle+dUnaX6gj5/Ph7cfCruLd+gQe3Ydtyhy/1Z9VrPFnbGSbcQAgmn9vtOFjW2CvP
+	 mhfrSLezOsEGo8xH8S8zUQ1CaBykJcT9sdLtSLNdf7HHG7qhqpveP5+VRAKEa1QE5IMS3
+	 jCDOGV4cKfig2sjJnTtjsi6Yi2Z8tU9wqA3BUd8SH7N+3bvqmP13XkeZBLwlOyTqn36Kj
+	 +uSUt+6M44ePwNzN9nwg/c1WhaHX9IDh5PASt0mj/a+AykvfF67HqFpE94uwG0yHt6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797382214;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797382215;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:Date:Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer;
-	bh=CcHCCHWDP5SpbRRjQ5Sa5Af4byFnd4Ljo7BdvwjEGsU=;
-	b=OU0SSAyC69EAMnh/JXkUaIuB/ZIn2ffJwsMj5Q859OtU6k07s14ZjmdSc+iLL3CCJ7oS
-	 1NKsl4JK9RWFkkHyfK1pKRUHnIQCIVFKTWwdJwatZiNjvfB0Zmob4+kiKnEPVp+pfAKi/
-	 /p4ydX45riK7aLRwY9l7joMOF+nChe8hB/irxLeOKE5m787mcoc/e4P8rVsZljtgRPVxP
-	 4Cs/3hA4lLBmkIhssV2i2kGgSqqaeRYuhmNouEWb4ERnXwvuVrt2uvYXITUOrEu+CF0oU
-	 pqaAK5WO75adeMIB1fZbigScp8HiO5ztOrL0MCMy1kD4w0Al3ziRh+tlxbk+BaRRvxA==
+	bh=7WjpiNDyELyuILRt+2TRDvaOqCXefQaPteDeyulZXa8=;
+	b=1XuCDte38FdRSnDsC2poKAV0VUtazD+CIGDpGqQC85ck16EDCCvoN/29hBsfCIXQ6fjH
+	 gL9upk3bJ9sXN0HX6fz4XCWebhBgWYWokcSun1A2DDKRz5eRBWGqXogyJLH9zwsjxmgqM
+	 l3GERagZocncnJibLZQ4em0Ljn9bvVBfFjBuksu7osdAOWXjcZu3TIQ5uzCDjS3bxXOOw
+	 uBR7TvzKofqZrEk9MByYYZbrt4d+uKDL+kN7P1M6fRxUT1WDLIG2AbkeREmJHgN8aOvij
+	 AWwmnK38pLBL1lKfmFrZ97dLHko6Rl9N6Adku/2JDCVxa9P3uMWmmZeZ2HTIZsAd+Ew==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y+WokGjM;
-	arc=none smtp.remote-ip=209.85.160.41
-Received: from mail-oa1-f41.google.com (mail-oa1-f41.google.com [209.85.160.41])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D6iKDnv2;
+	arc=none smtp.remote-ip=209.85.210.49
+Received: from mail-ot1-f49.google.com (mail-ot1-f49.google.com [209.85.210.49])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 947CC606A326
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:50:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 947CC606A326
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88D4B606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:50:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88D4B606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Y+WokGjM
-Received: by mail-oa1-f41.google.com with SMTP id 586e51a60fabf-502576c8b06so614350fac.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:50:13 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=D6iKDnv2
+Received: by mail-ot1-f49.google.com with SMTP id 46e09a7af769-86448194350so787513a34.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:50:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797382212; x=1797987012; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797382213; x=1797987013; darn=vger.kernel.org;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=CcHCCHWDP5SpbRRjQ5Sa5Af4byFnd4Ljo7BdvwjEGsU=;
-        b=Y+WokGjMicfkHJN/pVV2myHrCeguZbsAh9iMfqLbUpLYjK8Lfj2Nw/tl0NNRHTY29E
-         OtxSy40czjffYOlnv7knUnL5xjeh/PViWc0uc9iINh+6LIETwXR3PJPPqH1Pv7wvY88C
-         97lTTdnxvWbCuZ/VPbVb0DmX9mjvAPsV02CfABzgZNwvUosUIaaRszP6G0SHn4Kin8YB
-         CqBOxblS3MRTSVmBTLbxUGUqFsbWY2/bVk+vzXoKOf7jh/RqITCPWoVUvtr5f9HZgGbw
-         le1fHgPq4tWyAQkV3Aoki+YPKnW/X21yYZly9xibmCGVW+W7BiLcRqvubZsFXBFXgTdb
-         LvHg==
+        bh=7WjpiNDyELyuILRt+2TRDvaOqCXefQaPteDeyulZXa8=;
+        b=D6iKDnv2dvUfD3hMAlqtJj4O0dDw1q8979CfQ5Ii//hsdfdh5v9AG2ACQhTGDW6WQU
+         26SKBA5S20JLDKQ03ZrIcSk3AAaQtwuDimih0V0AhGV8RJLqO5eO/pdjRvV78vkSArUD
+         XkShWNwQ+eeTSQHwfzKFXHNJs4TF/kKRWgGaB2lfmH8UYR3CMHvwK9/vkAZKlmBsRbZV
+         6rdVLeyCKm28KHdm3Hl2afBRUYg+qAgME6zMnnAVjTQM+w8wzXyd97M2Ahw+9NBabSA0
+         gmxC7oin7EPTphJjiGzy0S/GDEvNSP9osA4MBm92kzSUQAxcKyQ/zk59L1uSd6AfPK+W
+         YB9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797382212; x=1797987012;
+        d=1e100.net; s=20260707; t=1797382213; x=1797987013;
         h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
          :content-type:mime-version:subject:date:from:x-gm-gg
          :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=CcHCCHWDP5SpbRRjQ5Sa5Af4byFnd4Ljo7BdvwjEGsU=;
-        b=faLg76gXKJQrwv7u9cB9UVawfLH3ITiKg13mfS0qGe0kHRpPxaSHJoA7rqdKW0fvTV
-         mjeKmK3+t+Bfgt4Q4RuaA0uIqK9B97C/MkU16DHHq5YaqCLGjhCwZzAdvgFlaiu+cLt8
-         yO1nLDXSATui1EN6D7kdYp/un8SfM+xv7NJueXbpbB177bChfNib0++f5+Hvpl3uwbO0
-         rL00ycs0ZwI0HrfPlFTcx99inPztjMhkxP2ZP0OrjhpZjBWDXGA8Dzc0KQ4u9eaoq3TO
-         MVJ/YFno3rfiVXsoQrMgqGyWeUCPRuXOkHoTQYlzj5x0uyc/BE5E2IDxhFcwTlBhwgfL
-         sZ3g==
-X-Forwarded-Encrypted: i=1; AL+hErFyvRjGogCv0lZ43I1OyfIBZvfjk4wfDi+Xp//9CjT/uJzyskNYdTuv6xZKvw5F2aI/qP6+tbQOcfNr4/0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHcvDYgoswztKVIfkop1cQs+xl3U2CZOM5DqmHE+utB5jd011Ok
-	UtLtgJNewO4CEjBQvgLOAFuDpS0gYeOjOBtPTruip19zX0sjsaWmvM+/
-X-Gm-Gg: AZFdTZfAI5CKXxUFKhp/52W0CE1IepXxYB+WGjkTn/c4aPzUYJOFCCx5xl7u+cSGU0n
-	uc2lgRKJF95kCBv+TlJvCMHlbErMerlcXQ5lBpPyEu6yxi+dpswBYXHF9TnRKv4OelrrXzV8+Go
-	fg/4TsRodjQdgJMVFgW2cAzbdYqjZAlRCTICfEt7pBwz4s59QSGx7/WmDbAgmnGGTyas+0aJ+6m
-	kbim9mYeO3FfJYcckAPxl67SlNf3LBquceR4DrZFpAUWVVqtdO0jm7SJw/kwf3chE74P0AJjKkH
-	veU4S+a0GwZgdDDBjMe7aVeNrZN/nCTcWqepkjkJmbCVGEjLZA1AZm24jTI7hlFbmGln6mzHxjp
-	Jq2dh+LL3SrN2GYfuicSsvAXvaidICFnYg4QBxRNYKRACQmJ+k/ZI7qabOsiLyIAG93jdNCMN+a
-	WUiJ33xZBFRnC+8qlby0N7qtsS5Rc9p5ap0CUPL5B2uY1kySCQYG1P0hG7ugjmWVLEp01R+8rLi
-	sGnZccnFK/CcAr43Ku6FM6BSvwOWPHZnA+V3EyNVIdFA8ljL5lQSQRsvpHoKUDFdXRX6gMWX47I
-	tW96YtyzH4aCr5X/P1TpZ5D9xPZL0hawOo7lHHTSEqgWNX2M9nTcj89jOqvSvl1z0S5GJp3/TrZ
-	9WMa5e8Xf4rYM6JtfaXlD1BXKUnmk7RZI7qpMEMdAsJjy+Q+OFSmpBvDZsaeGXWIvsdy+0D96or
-	P4S76nqq9A6CWM7GSzxgtIQlalLfYVlB31XOKQF572ss/vywgqLBg03AZFmfOVdSbWiVlUCQcIt
-	hO8
-X-Received: by 2002:a05:6870:1770:b0:4ad:b754:2666 with SMTP id 586e51a60fabf-5092607537emr849532fac.17.1797382212581;
-        Tue, 15 Dec 2026 16:50:12 -0800 (PST)
+        bh=7WjpiNDyELyuILRt+2TRDvaOqCXefQaPteDeyulZXa8=;
+        b=bH51laUyN1tNtp/dhJOVPCbCHg+SxPHOYd2F/SHfDhSFSZCKur7EGx4YR9lNLPlZtN
+         ZlNT9V9ReNijcvrbJPHQiw/wAlLnbAZM5ql5Zg4QO/tXMOnofJ8+O5pS+lZKZoRs3ZZI
+         MMELTulG3vpFEEkYlNi8cCLD0L6YZM5jj+No2/1/KedrxaXPCAkbUmfT2OacLxZ+84UP
+         5ddHVXJEGl624rUgcsjUVl4kkpfURTPtRsx9+lbjrmQRXNHkp6Sc/e7joSWwOg9JZ32+
+         INa1gAf6iduWLegoFsu+KQtiUUd6j4JxvonWL47xNhStN81gBWkJttMAXS7pcLB+vNDd
+         DfHw==
+X-Forwarded-Encrypted: i=1; AL+hErFsMhn3gdcQsWlizrD6SXdOFUljo93kISprTqB/Sg1YoWoAkKSBmXqpRtRWySg2D4AqXxcwSJHiQT6gryA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEsmBSjKen/8TVSJvSfXKbwQrdoAPZOwNcaAz1TUrlUB5mJGpy7
+	kuo7JIe/qhguzqheol6sAuFrZYb0kSaEpcjGSnq5LwvvpLjDJzb0+l+c
+X-Gm-Gg: AZFdTZcwe5ZuXq1goAw2rvcShPWIwdKNlLCjfhdmy4R3Z7Uy7LdQgFpp3SoR+57G/wQ
+	TJrDzsEtqUDjNu5Z3l010wzC2/nbauD/GSiy9wviyGqAf8e2mxVwV54/4HMTU2TL+9/zOGsRrEi
+	yh6fYeNLfAt8fN7nSfD6/46HkpycE8RBJmx24HBpO1103WkdLgzbs0iuM6Hu7VLihffv6Q69xfV
+	jHmYxibKyzw4EZwsCK9XCLVnY2h3Dx3nRFeFBCi0jbckGv4Vx6IkmmtoCAMvpapqZFgawmh5bqI
+	hiS5huUcgCq04YvYvg86p6X7Y95lL30qUMebJDzc4tIluVHBoPT4ZbwnVz4XcuxZxebTWudeOI0
+	hBOH1Io5UUNQa7uPiMNaLrG5Lk9f2SnWlRxddhLbP95E9LYjp/jPz6RJtpy5hY/teZJDpGKLbtq
+	8OP7bHBVc+/7MIvFubpkQfVK++E9/iKip8xnushiAwGWLITFEzHit/zemDO1A9sGpOpoYJN5kXE
+	tVO26gcm/+TObmwpUKaNYIeM+3mA0SdCFnYpTcNEzdKuxug4rrUs8w98ZilkbYhyVYBBkTJKZ7O
+	LRyaQr9aXotGZKFP/nbL5MQoCIWGyUmJiOO/m+EOIBC454UTpXtKzz4p/f8lNnKpfsHEn+52QY0
+	oK2wSBqLV/btbOKDuvkJnvfeO0I2yph+qkH15W7el81MqH1SxfvnBwcYYOXaiK3Jdl7oEW3Ri4C
+	XrW1QjmC1r3T5qWr1VN4dmJiY82vnsq6S4E55wLRELvHsuM7H+Jy5+RjjJ9/pfmijKhmr02ojaZ
+	/MesuVDui7zSg70WYNlr1PfBQ==
+X-Received: by 2002:a05:6820:1627:b0:6e7:9606:6c07 with SMTP id 006d021491bc7-71ff3e0e9cfmr513078eaf.74.1797382213499;
+        Tue, 15 Dec 2026 16:50:13 -0800 (PST)
 Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506bc013686sm3045723fac.11.2026.12.15.16.50.11
+        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506bc013686sm3045723fac.11.2026.12.15.16.50.12
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 16:50:12 -0800 (PST)
+        Tue, 15 Dec 2026 16:50:13 -0800 (PST)
 From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 15 Dec 2026 17:50:04 -0700
-Subject: [PATCH v7 3/6] nvmem: distinguish layout cells from provider cells
+Date: Tue, 15 Dec 2026 17:50:05 -0700
+Subject: [PATCH v7 4/6] nvmem: manage sysfs files per cell
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,7 +96,7 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-submit-nvmem-provider-lifetime-v1-v7-3-091482ce6831@gmail.com>
+Message-Id: <20261215-submit-nvmem-provider-lifetime-v1-v7-4-091482ce6831@gmail.com>
 References: <20261215-submit-nvmem-provider-lifetime-v1-v7-0-091482ce6831@gmail.com>
 In-Reply-To: <20261215-submit-nvmem-provider-lifetime-v1-v7-0-091482ce6831@gmail.com>
 To: Srinivas Kandagatla <srini@kernel.org>, 
@@ -112,347 +112,243 @@ Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>,
  linux-mtd@lists.infradead.org, James Hilliard <james.hilliard1@gmail.com>
 X-Mailer: b4 0.17-dev
 
-Layouts and providers currently add cells through the same interface.
-Record the owner when a layout adds a cell so removing that layout can
-leave independently registered provider cells intact.
+The cells directory contains attributes from both the provider and its
+layout. A single attribute group gives the core no way to remove just
+one layout's files without also invalidating open provider files.
 
-Add layout-specific registration helpers and convert all layout drivers.
-The fixed-layout driver was the only user of nvmem_add_cells_from_dt()
-outside the core, so remove that exported wrapper. Keep the shared
-U-Boot environment parser usable by both its layout driver and the
-legacy provider, recording layout ownership only for the layout caller.
+Keep the directory until provider unregistration and store each binary
+attribute with its cell. Remove the file and drain its readers before
+dropping the registration reference. Release the cell-list mutex before
+waiting for readers. Keep the existing one-time publication for now.
+
+Each cell now owns its attribute and name, so the provider no longer
+needs the attribute arrays and group it kept for removal at
+unregistration.
 
 Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
 ---
- drivers/nvmem/core.c                 | 62 ++++++++++++++++++++++++++++--------
- drivers/nvmem/internals.h            |  2 +-
- drivers/nvmem/layouts/fixed-layout.c |  2 +-
- drivers/nvmem/layouts/onie-tlv.c     | 19 +++++------
- drivers/nvmem/layouts/sl28vpd.c      |  2 +-
- drivers/nvmem/layouts/u-boot-env.c   | 22 +++++++++----
- include/linux/nvmem-provider.h       |  8 +++--
- 7 files changed, 82 insertions(+), 35 deletions(-)
+ drivers/nvmem/core.c      | 133 +++++++++++++++++++++++++---------------------
+ drivers/nvmem/internals.h |   8 ++-
+ 2 files changed, 74 insertions(+), 67 deletions(-)
 
 diff --git a/drivers/nvmem/core.c b/drivers/nvmem/core.c
-index 1f093c5815a8..4b2eaf6aea50 100644
+index 4b2eaf6aea50..b91c18b50b52 100644
 --- a/drivers/nvmem/core.c
 +++ b/drivers/nvmem/core.c
-@@ -30,6 +30,7 @@
- struct nvmem_cell_entry {
- 	struct kref		refcnt;
- 	int			offset;
-+	struct nvmem_layout	*layout;
- 	const char		*name;
- 	size_t			raw_len;
- 	int			bytes;
-@@ -696,16 +697,9 @@ static int nvmem_cell_info_to_nvmem_cell_entry(struct nvmem_device *nvmem,
- 	return 0;
- }
- 
--/**
-- * nvmem_add_one_cell() - Add one cell information to an nvmem device
-- *
-- * @nvmem: nvmem device to add cells to.
-- * @info: nvmem cell info to add to the device
-- *
-- * Return: 0 or negative error code on failure.
-- */
--int nvmem_add_one_cell(struct nvmem_device *nvmem,
--		       const struct nvmem_cell_info *info)
-+static int __nvmem_add_one_cell(struct nvmem_device *nvmem,
-+				const struct nvmem_cell_info *info,
-+				struct nvmem_layout *layout)
- {
- 	struct nvmem_cell_entry *cell;
- 	int rval;
-@@ -724,6 +718,7 @@ int nvmem_add_one_cell(struct nvmem_device *nvmem,
- 		return rval;
- 	}
- 
-+	cell->layout = layout;
- 	rval = nvmem_cell_entry_add(cell);
- 	if (rval) {
- 		kfree_const(cell->name);
-@@ -731,8 +726,41 @@ int nvmem_add_one_cell(struct nvmem_device *nvmem,
- 	}
- 	return rval;
- }
-+
-+/**
-+ * nvmem_add_one_cell() - Add one cell information to an nvmem device
-+ *
-+ * @nvmem: nvmem device to add cells to.
-+ * @info: nvmem cell info to add to the device
-+ *
-+ * Return: 0 or negative error code on failure.
-+ */
-+int nvmem_add_one_cell(struct nvmem_device *nvmem,
-+		       const struct nvmem_cell_info *info)
-+{
-+	return __nvmem_add_one_cell(nvmem, info, NULL);
-+}
- EXPORT_SYMBOL_GPL(nvmem_add_one_cell);
- 
-+/**
-+ * nvmem_layout_add_cell() - Add a cell owned by an NVMEM layout
-+ * @layout: Layout registering the cell from its add_cells callback.
-+ * @info: Cell description.
-+ *
-+ * On success the cell takes ownership of the reference to @info->np,
-+ * if present. On failure the caller must put that reference.
-+ *
-+ * Context: Process context. May sleep.
-+ *
-+ * Return: 0 or a negative error code.
-+ */
-+int nvmem_layout_add_cell(struct nvmem_layout *layout,
-+			  const struct nvmem_cell_info *info)
-+{
-+	return __nvmem_add_one_cell(layout->nvmem, info, layout);
-+}
-+EXPORT_SYMBOL_GPL(nvmem_layout_add_cell);
-+
- /**
-  * nvmem_add_cells() - Add cell information to an nvmem device
-  *
-@@ -857,7 +885,8 @@ static int nvmem_validate_keepouts(struct nvmem_device *nvmem)
- 	return 0;
- }
- 
--int nvmem_add_cells_from_dt(struct nvmem_device *nvmem, struct device_node *np)
-+static int __nvmem_add_cells_from_dt(struct nvmem_device *nvmem, struct device_node *np,
-+				     struct nvmem_layout *layout)
- {
- 	struct device *dev = &nvmem->dev;
- 	const __be32 *addr;
-@@ -901,7 +930,7 @@ int nvmem_add_cells_from_dt(struct nvmem_device *nvmem, struct device_node *np)
- 		if (nvmem->fixup_dt_cell_info)
- 			nvmem->fixup_dt_cell_info(nvmem, &info);
- 
--		ret = nvmem_add_one_cell(nvmem, &info);
-+		ret = __nvmem_add_one_cell(nvmem, &info, layout);
- 		kfree(info.name);
- 		if (ret) {
- 			of_node_put(info.np);
-@@ -911,11 +940,16 @@ int nvmem_add_cells_from_dt(struct nvmem_device *nvmem, struct device_node *np)
- 
- 	return 0;
- }
--EXPORT_SYMBOL_GPL(nvmem_add_cells_from_dt);
-+
-+int nvmem_layout_add_cells_from_dt(struct nvmem_layout *layout, struct device_node *np)
-+{
-+	return __nvmem_add_cells_from_dt(layout->nvmem, np, layout);
-+}
-+EXPORT_SYMBOL_GPL(nvmem_layout_add_cells_from_dt);
- 
- static int nvmem_add_cells_from_legacy_of(struct nvmem_device *nvmem)
- {
--	return nvmem_add_cells_from_dt(nvmem, nvmem->dev.of_node);
-+	return __nvmem_add_cells_from_dt(nvmem, nvmem->dev.of_node, NULL);
- }
- 
- int nvmem_layout_register(struct nvmem_layout *layout)
-diff --git a/drivers/nvmem/internals.h b/drivers/nvmem/internals.h
-index b461ec6a0e86..8dfc992cbf8f 100644
---- a/drivers/nvmem/internals.h
-+++ b/drivers/nvmem/internals.h
-@@ -46,7 +46,7 @@ struct nvmem_device {
- #endif /* CONFIG_NVMEM_SYSFS */
+@@ -41,6 +41,9 @@ struct nvmem_cell_entry {
+ 	struct device_node	*np;
+ 	struct nvmem_device	*nvmem;
+ 	struct list_head	node;
++#ifdef CONFIG_NVMEM_SYSFS
++	struct bin_attribute	attr;
++#endif
  };
  
--int nvmem_add_cells_from_dt(struct nvmem_device *nvmem, struct device_node *np);
-+int nvmem_layout_add_cells_from_dt(struct nvmem_layout *layout, struct device_node *np);
- 
- #if IS_ENABLED(CONFIG_OF)
- int nvmem_layout_bus_register(void);
-diff --git a/drivers/nvmem/layouts/fixed-layout.c b/drivers/nvmem/layouts/fixed-layout.c
-index 635d448b3dd2..b97f39897a75 100644
---- a/drivers/nvmem/layouts/fixed-layout.c
-+++ b/drivers/nvmem/layouts/fixed-layout.c
-@@ -19,7 +19,7 @@ static int fixed_layout_add_cells(struct nvmem_layout *layout)
- 	if (!np)
- 		return -ENOENT;
- 
--	ret = nvmem_add_cells_from_dt(layout->nvmem, np);
-+	ret = nvmem_layout_add_cells_from_dt(layout, np);
- 	of_node_put(np);
- 
- 	return ret;
-diff --git a/drivers/nvmem/layouts/onie-tlv.c b/drivers/nvmem/layouts/onie-tlv.c
-index 1e397565b928..c41aff7cbf0d 100644
---- a/drivers/nvmem/layouts/onie-tlv.c
-+++ b/drivers/nvmem/layouts/onie-tlv.c
-@@ -95,18 +95,19 @@ static nvmem_cell_post_process_t onie_tlv_read_cb(u8 type, u8 *buf)
- 	return NULL;
+ struct nvmem_cell {
+@@ -484,83 +487,80 @@ static void nvmem_sysfs_remove_compat(struct nvmem_device *nvmem)
+ 		device_remove_bin_file(nvmem->base_dev, &nvmem->eeprom);
  }
  
--static int onie_tlv_add_cells(struct device *dev, struct nvmem_device *nvmem,
-+static int onie_tlv_add_cells(struct nvmem_layout *layout,
- 			      size_t data_len, u8 *data)
+-static int nvmem_populate_sysfs_cells(struct nvmem_device *nvmem)
++static int nvmem_sysfs_add_cell(struct nvmem_cell_entry *cell)
  {
-+	struct device *dev = &layout->dev;
- 	struct nvmem_cell_info cell = {};
--	struct device_node *layout;
-+	struct device_node *layout_np;
- 	struct onie_tlv tlv;
- 	unsigned int hdr_len = sizeof(struct onie_tlv_hdr);
- 	unsigned int offset = 0;
+-	struct nvmem_cell_entry *entry;
+-	unsigned int ncells = 0, i = 0;
++	struct nvmem_device *nvmem = cell->nvmem;
++	struct bin_attribute *attr = &cell->attr;
  	int ret;
  
--	layout = of_nvmem_layout_get_container(nvmem);
--	if (!layout)
-+	layout_np = of_nvmem_layout_get_container(layout->nvmem);
-+	if (!layout_np)
- 		return -ENOENT;
+-	guard(mutex)(&nvmem_mutex);
+-
+-	if (list_empty(&nvmem->cells) || nvmem->sysfs_cells_populated)
++	if (attr->attr.name)
+ 		return 0;
  
- 	while (offset < data_len) {
-@@ -130,13 +131,13 @@ static int onie_tlv_add_cells(struct device *dev, struct nvmem_device *nvmem,
+-	/* Allocate an array of attributes with a sentinel */
+-	ncells = list_count_nodes(&nvmem->cells);
+-
+-	const struct bin_attribute **pattrs __free(kfree) = kzalloc_objs(*pattrs, ncells + 1);
+-	if (!pattrs)
++	sysfs_bin_attr_init(attr);
++	attr->attr.name = kasprintf(GFP_KERNEL, "%s@%x,%x", cell->name,
++				    cell->offset, cell->bit_offset);
++	if (!attr->attr.name)
+ 		return -ENOMEM;
  
- 		cell.offset = hdr_len + offset + sizeof(tlv.type) + sizeof(tlv.len);
- 		cell.bytes = tlv.len;
--		cell.np = of_get_child_by_name(layout, cell.name);
-+		cell.np = of_get_child_by_name(layout_np, cell.name);
- 		cell.read_post_process = onie_tlv_read_cb(tlv.type, data + offset + sizeof(tlv));
+-	struct bin_attribute *attrs __free(kfree) = kzalloc_objs(*attrs, ncells);
+-	if (!attrs)
+-		return -ENOMEM;
++	attr->attr.mode = 0444 & nvmem_bin_attr_get_umode(nvmem);
++	attr->size = cell->bytes;
++	attr->read = nvmem_cell_attr_read;
++	attr->private = cell;
  
--		ret = nvmem_add_one_cell(nvmem, &cell);
-+		ret = nvmem_layout_add_cell(layout, &cell);
- 		if (ret) {
- 			of_node_put(cell.np);
--			of_node_put(layout);
-+			of_node_put(layout_np);
- 			return ret;
- 		}
+-	/* Initialize each attribute to take the name and size of the cell */
+-	list_for_each_entry(entry, &nvmem->cells, node) {
+-		sysfs_bin_attr_init(&attrs[i]);
+-		attrs[i].attr.name = kasprintf(GFP_KERNEL, "%s@%x,%x", entry->name,
+-					       entry->offset, entry->bit_offset);
+-		if (!attrs[i].attr.name) {
+-			list_for_each_entry_continue_reverse(entry, &nvmem->cells, node)
+-				kfree(attrs[--i].attr.name);
+-			return -ENOMEM;
+-		}
++	ret = sysfs_create_bin_file(nvmem->cells_dir, attr);
++	if (ret) {
++		kfree(attr->attr.name);
++		attr->attr.name = NULL;
++	}
  
-@@ -144,7 +145,7 @@ static int onie_tlv_add_cells(struct device *dev, struct nvmem_device *nvmem,
- 		offset += sizeof(tlv) + tlv.len;
- 	}
- 
--	of_node_put(layout);
-+	of_node_put(layout_np);
- 
- 	return 0;
- }
-@@ -229,7 +230,7 @@ static int onie_tlv_parse_table(struct nvmem_layout *layout)
- 		return -EINVAL;
- 
- 	data = table + hdr_len;
--	ret = onie_tlv_add_cells(dev, nvmem, data_len, data);
-+	ret = onie_tlv_add_cells(layout, data_len, data);
- 	if (ret)
- 		return ret;
- 
-diff --git a/drivers/nvmem/layouts/sl28vpd.c b/drivers/nvmem/layouts/sl28vpd.c
-index 79de1e6947d0..1e65a0b6c61f 100644
---- a/drivers/nvmem/layouts/sl28vpd.c
-+++ b/drivers/nvmem/layouts/sl28vpd.c
-@@ -124,7 +124,7 @@ static int sl28vpd_add_cells(struct nvmem_layout *layout)
- 		info.read_post_process = pinfo->read_post_process;
- 		info.np = of_get_child_by_name(layout_np, pinfo->name);
- 
--		ret = nvmem_add_one_cell(nvmem, &info);
-+		ret = nvmem_layout_add_cell(layout, &info);
- 		if (ret) {
- 			of_node_put(info.np);
- 			of_node_put(layout_np);
-diff --git a/drivers/nvmem/layouts/u-boot-env.c b/drivers/nvmem/layouts/u-boot-env.c
-index 33ec2350386f..f1fb206846ff 100644
---- a/drivers/nvmem/layouts/u-boot-env.c
-+++ b/drivers/nvmem/layouts/u-boot-env.c
-@@ -49,7 +49,8 @@ static int u_boot_env_read_post_process_ethaddr(void *context, const char *id, i
- 	return 0;
- }
- 
--static int u_boot_env_parse_cells(struct device *dev, struct nvmem_device *nvmem, uint8_t *buf,
-+static int u_boot_env_parse_cells(struct device *dev, struct nvmem_device *nvmem,
-+				  struct nvmem_layout *layout, uint8_t *buf,
- 				  size_t data_offset, size_t data_len)
- {
- 	char *data = buf + data_offset;
-@@ -78,14 +79,17 @@ static int u_boot_env_parse_cells(struct device *dev, struct nvmem_device *nvmem
- 			info.read_post_process = u_boot_env_read_post_process_ethaddr;
- 		}
- 
--		nvmem_add_one_cell(nvmem, &info);
-+		if (layout)
-+			nvmem_layout_add_cell(layout, &info);
-+		else
-+			nvmem_add_one_cell(nvmem, &info);
- 	}
- 
- 	return 0;
- }
- 
--int u_boot_env_parse(struct device *dev, struct nvmem_device *nvmem,
--		     enum u_boot_env_format format)
-+static int __u_boot_env_parse(struct device *dev, struct nvmem_device *nvmem,
-+			      struct nvmem_layout *layout, enum u_boot_env_format format)
- {
- 	size_t crc32_data_offset;
- 	size_t crc32_data_len;
-@@ -156,13 +160,19 @@ int u_boot_env_parse(struct device *dev, struct nvmem_device *nvmem,
- 	}
- 
- 	buf[dev_size - 1] = '\0';
--	err = u_boot_env_parse_cells(dev, nvmem, buf, data_offset, data_len);
-+	err = u_boot_env_parse_cells(dev, nvmem, layout, buf, data_offset, data_len);
- 
- err_kfree:
- 	kfree(buf);
- err_out:
- 	return err;
- }
-+
-+int u_boot_env_parse(struct device *dev, struct nvmem_device *nvmem,
-+		     enum u_boot_env_format format)
-+{
-+	return __u_boot_env_parse(dev, nvmem, NULL, format);
+-		attrs[i].attr.mode = 0444 & nvmem_bin_attr_get_umode(nvmem);
+-		attrs[i].size = entry->bytes;
+-		attrs[i].read = &nvmem_cell_attr_read;
+-		attrs[i].private = entry;
++	return ret;
 +}
- EXPORT_SYMBOL_GPL(u_boot_env_parse);
  
- static int u_boot_env_add_cells(struct nvmem_layout *layout)
-@@ -172,7 +182,7 @@ static int u_boot_env_add_cells(struct nvmem_layout *layout)
+-		pattrs[i] = &attrs[i];
+-		i++;
+-	}
++static int nvmem_populate_sysfs_cells(struct nvmem_device *nvmem)
++{
++	struct nvmem_cell_entry *cell;
++	int ret;
++
++	guard(mutex)(&nvmem_mutex);
++	if (!rcu_access_pointer(nvmem->ops))
++		return -ENODEV;
++	if (nvmem->sysfs_cells_populated || list_empty(&nvmem->cells))
++		return 0;
  
- 	format = (uintptr_t)device_get_match_data(dev);
+-	memset(&nvmem->sysfs_group, 0, sizeof(nvmem->sysfs_group));
+-	nvmem->sysfs_group.name = "cells";
+-	nvmem->sysfs_group.bin_attrs = pattrs;
++	if (!nvmem->cells_dir) {
++		nvmem->cells_dir = kobject_create_and_add("cells", &nvmem->dev.kobj);
++		if (!nvmem->cells_dir)
++			return -ENOMEM;
++	}
  
--	return u_boot_env_parse(dev, layout->nvmem, format);
-+	return __u_boot_env_parse(dev, layout->nvmem, layout, format);
+-	ret = device_add_group(&nvmem->dev, &nvmem->sysfs_group);
+-	if (ret) {
+-		i = 0;
+-		list_for_each_entry(entry, &nvmem->cells, node)
+-			kfree(attrs[i++].attr.name);
+-		return ret;
++	list_for_each_entry(cell, &nvmem->cells, node) {
++		ret = nvmem_sysfs_add_cell(cell);
++		if (ret)
++			return ret;
+ 	}
+ 
+ 	nvmem->sysfs_cells_populated = true;
+-	nvmem->sysfs_attrs = no_free_ptr(attrs);
+-	nvmem->sysfs_pattrs = no_free_ptr(pattrs);
+-
+-	return ret;
++	return 0;
  }
  
- static int u_boot_env_probe(struct nvmem_layout *layout)
-diff --git a/include/linux/nvmem-provider.h b/include/linux/nvmem-provider.h
-index dcf4c52b62c6..d52e83143eab 100644
---- a/include/linux/nvmem-provider.h
-+++ b/include/linux/nvmem-provider.h
-@@ -147,7 +147,7 @@ struct nvmem_config {
-  * @nvmem:		The underlying NVMEM device
-  * @add_cells:		Will be called if a nvmem device is found which
-  *			has this layout. The function will add layout
-- *			specific cells with nvmem_add_one_cell().
-+ *			specific cells with nvmem_layout_add_cell().
-  *
-  * A nvmem device can hold a well defined structure which can just be
-  * evaluated during runtime. For example a TLV list, or a list of "name=val"
-@@ -176,6 +176,8 @@ struct nvmem_device *devm_nvmem_register(struct device *dev,
- 
- int nvmem_add_one_cell(struct nvmem_device *nvmem,
- 		       const struct nvmem_cell_info *info);
-+int nvmem_layout_add_cell(struct nvmem_layout *layout,
-+			  const struct nvmem_cell_info *info);
- 
- int nvmem_layout_register(struct nvmem_layout *layout);
- void nvmem_layout_unregister(struct nvmem_layout *layout);
-@@ -217,8 +219,8 @@ static inline int nvmem_layout_register(struct nvmem_layout *layout)
- 
- static inline void nvmem_layout_unregister(struct nvmem_layout *layout) {}
- 
--static inline int nvmem_add_cells_from_dt(struct nvmem_device *nvmem,
--					  struct device_node *np)
-+static inline int nvmem_layout_add_cell(struct nvmem_layout *layout,
-+					const struct nvmem_cell_info *info)
+-static void nvmem_sysfs_remove_cells(struct nvmem_device *nvmem)
++static void nvmem_sysfs_remove_cell(struct nvmem_cell_entry *cell)
  {
- 	return -EOPNOTSUPP;
+-	int i;
+-
+-	if (!nvmem->sysfs_cells_populated)
++	if (!cell->attr.attr.name)
+ 		return;
+ 
+-	device_remove_group(&nvmem->dev, &nvmem->sysfs_group);
+-
+-	for (i = 0; nvmem->sysfs_pattrs[i]; i++)
+-		kfree(nvmem->sysfs_pattrs[i]->attr.name);
+-
+-	kfree(nvmem->sysfs_attrs);
+-	kfree(nvmem->sysfs_pattrs);
++	if (cell->nvmem->cells_dir)
++		sysfs_remove_bin_file(cell->nvmem->cells_dir, &cell->attr);
++	kfree(cell->attr.attr.name);
++	cell->attr.attr.name = NULL;
++}
+ 
+-	nvmem->sysfs_cells_populated = false;
++static void nvmem_sysfs_remove_cells_dir(struct nvmem_device *nvmem)
++{
++	if (nvmem->cells_dir) {
++		kobject_del(nvmem->cells_dir);
++		kobject_put(nvmem->cells_dir);
++		nvmem->cells_dir = NULL;
++	}
  }
+ 
+ #else /* CONFIG_NVMEM_SYSFS */
+@@ -573,7 +573,12 @@ static int nvmem_sysfs_setup_compat(struct nvmem_device *nvmem,
+ static void nvmem_sysfs_remove_compat(struct nvmem_device *nvmem)
+ {
+ }
+-static void nvmem_sysfs_remove_cells(struct nvmem_device *nvmem)
++
++static void nvmem_sysfs_remove_cell(struct nvmem_cell_entry *cell)
++{
++}
++
++static void nvmem_sysfs_remove_cells_dir(struct nvmem_device *nvmem)
+ {
+ }
+ 
+@@ -593,14 +598,18 @@ static void nvmem_cell_entry_put(struct nvmem_cell_entry *cell)
+ 	kref_put(&cell->refcnt, nvmem_cell_entry_release);
+ }
+ 
+-static void nvmem_device_remove_all_cells(const struct nvmem_device *nvmem)
++static void nvmem_device_remove_all_cells(struct nvmem_device *nvmem)
+ {
+ 	struct nvmem_cell_entry *cell, *p;
++	LIST_HEAD(cells);
++
++	scoped_guard(mutex, &nvmem_mutex)
++		list_splice_init(&nvmem->cells, &cells);
+ 
+-	list_for_each_entry_safe(cell, p, &nvmem->cells, node) {
++	list_for_each_entry_safe(cell, p, &cells, node) {
++		nvmem_sysfs_remove_cell(cell);
+ 		srcu_notifier_call_chain(&nvmem_notifier, NVMEM_CELL_REMOVE, cell);
+-		scoped_guard(mutex, &nvmem_mutex)
+-			list_del(&cell->node);
++		list_del(&cell->node);
+ 		nvmem_cell_entry_put(cell);
+ 	}
+ }
+@@ -1195,8 +1204,8 @@ void nvmem_unregister(struct nvmem_device *nvmem)
+ 
+ 	nvmem_sysfs_remove_compat(nvmem);
+ 	nvmem_destroy_layout(nvmem);
+-	nvmem_sysfs_remove_cells(nvmem);
+ 
++	nvmem_sysfs_remove_cells_dir(nvmem);
+ 	device_unregister(&nvmem->dev);
+ }
+ EXPORT_SYMBOL_GPL(nvmem_unregister);
+diff --git a/drivers/nvmem/internals.h b/drivers/nvmem/internals.h
+index 8dfc992cbf8f..af16acb06bf1 100644
+--- a/drivers/nvmem/internals.h
++++ b/drivers/nvmem/internals.h
+@@ -38,12 +38,10 @@ struct nvmem_device {
+ 	struct nvmem_layout	*layout;
+ 	struct nvmem_operations __rcu *ops;
+ 	void *priv;
+-#if IS_ENABLED(CONFIG_NVMEM_SYSFS)
++#ifdef CONFIG_NVMEM_SYSFS
++	struct kobject		*cells_dir;
+ 	bool			sysfs_cells_populated;
+-	struct attribute_group	sysfs_group;
+-	struct bin_attribute	*sysfs_attrs;
+-	const struct bin_attribute **sysfs_pattrs;
+-#endif /* CONFIG_NVMEM_SYSFS */
++#endif
+ };
+ 
+ int nvmem_layout_add_cells_from_dt(struct nvmem_layout *layout, struct device_node *np);
 
 -- 
 2.53.0
