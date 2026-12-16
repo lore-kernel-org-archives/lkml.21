@@ -1,54 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797410256;
-	b=J2qFVXDRFXlWjoHSX5Dpbzq6tDI8xBZbd/3GtP5u/UmOxNby8yO0ABpbY7ld+63/wctc
-	 b+vhAwIzx0DwUQ2vblIy8/6tNSKVzLofE38sAPOnbiXcG2EGUXhcHNPd0MrXcTLNBNkDb
-	 GiU/3p/Z7TRF6PGNTro+IL8MaD5phxzdOxrc12Vobp6LsDgGLukRa6MZ2kSApxBCS8/FH
-	 gvb68XNiHF2I4aNLKnblYG3l+vblJXiu/0xIu7B7Mk3NR7rQ+lDr4yYii5V10/tLqK+4W
-	 7sO+hIU8OqDfz1w+PVbF/VgK/IwH6+DLE1SOJSdv3AE+B5PkyW6D47uVuhTEJRPdAbA==
+	t=1797410260;
+	b=XNqhm7RcIBaDG+xXP3DDTZJvUo5sYPU9ekavE9Q/Ntb2MLRXp12ubFh4pB3ZF3mwZ2S4
+	 zC6KnCQXInaREOYLDOK2Su+Eya4k+XioZxWu95gcGNb7aU2tBHxn6FqWhoWI5FMXzDWWE
+	 WiYYgvN8VV7tUDxuGHPyaqLAGHHNYGhRyBhJbD6kqeCljRA2lm4fa3fZ48flDD3g4HRFU
+	 4464S2Z23oWyczzMSLFuPWvQ8Ze+3udHJOxorrlE+oidH+s+0Lp+69nallbZEgGDtqGmc
+	 ys6CIMZJ3fDGztxZyZ/7wHmI65U8TAISK8Ikd/NSWa0KcnyJDf5tHUVGzNztShK+ilw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797410256;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797410260;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:From:To:Cc:References:Content-Language:Autocrypt:In-Reply-To:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=MZoq75uIviMS/uvvKd+iScOr7MW+Vp2dkfN+Gzzd3tE=;
-	b=5LYGBBUQ6EQK5e/uXlQAQw/VSqRwAPPpyH77+RYZV3XNeUKeheGvicfanFgQSWCGv2US
-	 1hF1Q0VpyjoJOWH/R6yv6alzK/jG+IdPpx4aQphBPFRv55GANv+c+2Ax7lpHV3kEs4cv9
-	 UpkYlNELqbJdR2hQXyt5e8vyU41G5f8+7Mjrw6bAeX/H5DRTiPHyJMdupz+JR5wcaoS+C
-	 s83rr0zWR0ORtIupoWj+Kn0+2tltc27AjqHVZUk8gmF8lAWUi0cKOrmGaNOcoVXSffdom
-	 TROIeNtZeY1qxBaSMuhncctRGA7LQFq/7Hg1nmhzwHx0zJCbnkMup74fBIouz5Ta+yA==
+	bh=/Gq8cx8cWXyRgoyCCICyAmj93D6g7L9JKlsPKu7VcNE=;
+	b=vySINRhHaoPCkkDtbc02wNckBMLFbJMSOCYC+KY4dYMW72uTGGt3BfuiX5I0Ra35Ig34
+	 6k+/0DuI+1elml3PjFGaGy3kGbh3RL5X+StLE6wZvVG5DfxcyPJGIV4ttS9/R9F1kMxFJ
+	 9NV4dw2gWcOtStfLJQTD0m8r/UX8NvQAftEjbFjPoMt6fE5MnvW2Rm6pGDKxf5bJ9sHs8
+	 J///j7J6vUFxjN0EZWEX7mFQzpBZr7XKzslJYefcQqpLbEN1unHp/D81ShmjBSbHc03uv
+	 OWaqlF1r/JuTPSMksZTZmBmN1FF+Lgr6nle8UHyB2W3hmGRA9PeoGagLXzE3QOGrIjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aJhbLCxo;
-	arc=none smtp.remote-ip=95.215.58.176
-Received: from mta1.migadu.com (out-176.mta1.migadu.com [95.215.58.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nA3yhhZ6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9360D606A322
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:37:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9360D606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 359F8606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:37:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=aJhbLCxo
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=XYIeME+Yw0o0kbLCyjAfAUB9tNBFzG5GWNqcATYWTtA=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797410251; v=1; x=1798015051;
- b=aJhbLCxoCKUiKBZlX3URuSjRdLbXgMUsnm+fXkuwSLEoXXFw8lAAfuaOIsiF1eMidg2Gi9Hd
- sKU89lht2uMMO/VlG1VyAcM9CxuOMjb80L3b3mrQFyE/HjYHVcI9fAt609YzSWbnBCsxhFRL+Wi
- Fq4RaNBHjvS1Gew9wMxkyCpI=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 85fbae40607bdecd;
-	Wed, 16 Dec 2026 08:37:31 +0000
-X-Mizu-Trace-ID: 85fbae40607bdecd
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <69a037b4-95ac-40fa-8f63-1f9e6b2b82ba@linux.dev>
-Date: Wed, 16 Dec 2026 00:37:24 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=nA3yhhZ6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 525111F01566;
+	Wed, 16 Dec 2026 08:37:37 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797410260;
+	bh=/Gq8cx8cWXyRgoyCCICyAmj93D6g7L9JKlsPKu7VcNE=;
+	h=Date:Subject:From:To:Cc:References:In-Reply-To;
+	b=nA3yhhZ6ESs1eTffw3K8CF8vQeO0+x/Zh1yIH6+inF8/CGqKvx1ol4dZLpMmBZN0+
+	 cXwrJbDxIET+ZLJ1Rz99ITSdO4dNIt6GiMFJAQWGKF8FKr/FD5Gy8IhdJVlJ9b5ZwN
+	 CSH/sEpDvS/Ryrqh1ZwnZNC56AoMxtGDwYvBNb64WI8nqLIMkgwuwE22IG82oFG7bb
+	 oKO8nQcEJ8t5QAIgHh6cp9V6BILmlB3PHiJMv8+mUv/SL4gpZbq8MnFCmBJVn5ql0E
+	 picUKqcVN8evTJtF7p/weaJytX/WGqOeq/NrG9tAkWvGf25sFv5/4r6GHTuVGS2UbB
+	 qVmOsEFF2J3ZQ==
+Message-ID: <680d6b6b-341e-4f07-8a3d-9692e77239b7@kernel.org>
+Date: Wed, 16 Dec 2026 09:37:35 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,91 +52,47 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [External] Re: [PATCH v9 00/20] Add Counter delegation ISA
- extension support
-To: yunhui cui <cuiyunhui@bytedance.com>, Paul Walmsley <pjw@kernel.org>
-Cc: patchwork-bot+linux-riscv@kernel.org, linux-riscv@lists.infradead.org,
- will@kernel.org, acme@kernel.org, anup@brainfault.org, irogers@google.com,
- robh@kernel.org, mark.rutland@arm.com, jolsa@kernel.org, krzk+dt@kernel.org,
- james.clark@linaro.org, namhyung@kernel.org,
- linux-arm-kernel@lists.infradead.org, conor@kernel.org,
- linux-kernel@vger.kernel.org, linux-perf-users@vger.kernel.org,
- devicetree@vger.kernel.org
-References: <20260807-counter_delegation-v9-0-58658104e487@meta.com>
- <179680500590.1711737.8437743032289997375.git-patchwork-notify@kernel.org>
- <1a89bc07-b216-4a0b-90cb-2d3275d8a451@linux.dev>
- <b1c518a0-837b-27fd-78e4-875360d4a9ff@kernel.org>
- <4ea46c9f-8b54-4d53-925a-ca541548366d@linux.dev>
- <CAEEQ3w=LcsYmOX-NRdj-_ximD+TpQzMb2+1iwTbDkGDDu=Swrw@mail.gmail.com>
+Subject: Re: [PATCH RFC 1/1] sched: Replace nr_pinned offset hack with a
+ dedicated per-CPU counter
+From: Vincent Mailhol <mailhol@kernel.org>
+To: Qiurong Fang <fangqiurong@kylinos.cn>
+Cc: juri.lelli@redhat.com, vincent.guittot@linaro.org,
+ dietmar.eggemann@arm.com, rostedt@goodmis.org, bsegall@google.com,
+ mgorman@suse.de, vschneid@redhat.com, kprateek.nayak@amd.com,
+ nsc@kernel.org, pmladek@suse.com, linux-kernel@vger.kernel.org,
+ peterz@infradead.org, mingo@redhat.com
+References: <20260825041320.2486529-1-fangqiurong@kylinos.cn>
+ <20260825041320.2486529-2-fangqiurong@kylinos.cn>
+ <ac2bb3d8-1786-4c49-9b46-845dd09738d9@kernel.org>
 Content-Language: en-US
-From: Atish Patra <atish.patra@linux.dev>
-In-Reply-To: <CAEEQ3w=LcsYmOX-NRdj-_ximD+TpQzMb2+1iwTbDkGDDu=Swrw@mail.gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Autocrypt: addr=mailhol@kernel.org; keydata=
+ xjMEZluomRYJKwYBBAHaRw8BAQdAf+/PnQvy9LCWNSJLbhc+AOUsR2cNVonvxhDk/KcW7FvN
+ JFZpbmNlbnQgTWFpbGhvbCA8bWFpbGhvbEBrZXJuZWwub3JnPsKZBBMWCgBBAhsDBQsJCAcC
+ AiICBhUKCQgLAgQWAgMBAh4HAheAFiEE7Y9wBXTmfyDldOjiq1/riG27mcIFAmrTM8wFCR1O
+ HxcACgkQq1/riG27mcJ2KAEAhG19xBSkjiA9dtatvq2WJnGaes4SUmY+LSn7dh1Lf7YBAIwB
+ lsMMmigMTk3Qgwymg1nT+Z8z1Owc/TGtRlo4ZcwMzjgEZx4y8xIKKwYBBAGXVQEFAQEHQJrb
+ YZzu0JG5w8gxE6EtQe6LmxKMqP6EyR33sA+BR9pLAwEIB8J+BBgWCgAmAhsMFiEE7Y9wBXTm
+ fyDldOjiq1/riG27mcIFAmrTNKcFCRUFdT0ACgkQq1/riG27mcLEVwD/VmnQtTf6yhowaIFj
+ AjUtwiyQz9ja4NRu9GOvz/pb2L8A/3QcADR0dcxADGsmOiBpN2M9KI7nqdNIq3VPM/3/5fcB
+In-Reply-To: <ac2bb3d8-1786-4c49-9b46-845dd09738d9@kernel.org>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+
+On 01/12/2026 at 20:49, Vincent Mailhol wrote:
+> Hi Qiurong,
+> 
+> This clean-up makes sense to me. Not sure why it didn't catch
+> attention. I think it should be resent, this time dropping the RFC
+> tag.
+> 
+> I added a few nitpicks, but it looks mostly ready to me.
+
+Hi Qiurong,
+
+Are you still working on this patch? If not, would you mind if I picked
+it up and sent a v2?
 
 
-On 12/14/26 5:32 AM, yunhui cui wrote:
-> Hi Atish,
->
-> On Mon, Dec 14, 2026 at 5:24 PM Atish Patra <atish.patra@linux.dev> wrote:
->>
->> On 12/11/26 7:40 PM, Paul Walmsley wrote:
->>> Hi Atish,
->>>
->>> On Fri, 11 Dec 2026, Atish Patra wrote:
->>>
->>>> Hi Paul,
->>>> I have sent a v10 based on riscv/for-next that you can apply directly after
->>>> dropping the existing patches.
->>>> If it is too much hassle, please let me know. I can send the fix commits for
->>>> appropriate original commits that
->>>> you can squash as well. Please let me know whatever you prefer.
->>>>
->>>> Thanks for rebase and queuing the patches!
->>> Thank you for updating the series so quickly.  I went ahead and replaced
->>> the rebased v9 with your v10 in riscv/for-next.
->>>
->> Thanks. Sashiko found couple of minor regression against mainline this time
->> due to previous rebase errors. I will send a separate fix for that. If
->> you can squash
->> it, that would be great.
->>
->> The other sashiko review comment/proposed fixes are new corner case bugs
->> that I will
->> send a separate series that can be merged later.
->>
-> Thanks for the update and for working on the fixes.
->
-> Sashiko review:
-> https://sashiko.dev/#/patchset/20261211-counter_delegation-v10-0-f1cf3eba83ab%40meta.com
->
-> Some of these are real functional issues, including:
->
-> - Patches 6/10 and 8/10: with perf_user_access=2, a cycles event can be
-> assigned to hpmcounter3 and advertised as readable from userspace,
-> but reading it causes SIGILL.
-Yes. I am working on all the functional fixes and will try to send it 
-tomorrow.
+Yours sincerely,
+Vincent Mailhol
 
-> ...
->
-> Personally, I'd suggest sending a v11 incorporating the functional
-> fixes along with the rebase corrections, so the complete series can
-> be reviewed and tested together before it is sent upstream.
-
-IMO, these are just fixes and can go in separately. Some of them exist 
-mainline while some present in v10.
-I could group together the fixes based on various esoteric use cases 
-Sashiko comes up
-so that it would be easier to review and we can land everything before 
-7.5 release.
-If squashed into the v11, it would be just lost in the big series.
-
-But I would go with whatever Paul prefers as I suggested in the other 
-thread.
-
-> Thanks,
-> Yunhui
->
->
->>> - Paul
