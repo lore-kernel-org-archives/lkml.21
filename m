@@ -1,88 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.194
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=217.140.110.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797432578;
-	b=Huqi2YZp+Zst75IowL0exDHqHphflcEzGxZUu3mJtUfyuo77tMFZ9GMQaMqsNMvytm+w
-	 a/9jaILxevfoQwfNRNSPLOHaL5hCxQHkIQ2CEwJZ0L9bF390pjYBs+tipdjQjkMUX3rSm
-	 kjIEXLS8N27t49G22nMQxTyQrASlatOwKlJBboWnE2t6c8NR5XzUOy2IZsDI9Z2NKfxL4
-	 bVYY5o1GNNw+EcTqyRv/OtU3rReZZG+eEtNiw/u7eCSH5XCI+Izsaog5UqnMpfpHAtxRz
-	 rdvlEyehzSBZNde8dmgAmtpS4TsCpeoAfimRsknm2v1l7JQeymSjcwdRzRsof11fQXw==
+	t=1797432628;
+	b=Gg2yrb5/vH+My2jM79xzwGI4Hp2on9a3BDtKcZBRIJHCTDi+jl0R9bOL8kjtBambsdEs
+	 tMSEFGHfnh9hbaGt+emfAu3kQfEyKFXGHWmkUsze/rgs4q0Bq4i/foWRaq5Y6uoxLKXYJ
+	 Ldtl9Wdp0vZ8XzP7D0H19T9c2+R6ncZObWAuORELKiz5vDZ9dd2WKEMjJlS8KhWRLi6+Z
+	 7iigtBDRf0OsLzRwrf5S+HVvBgkt0cD+S1TKrZ/YDL7iiGd7m406X/rHN81l8nGXV81ou
+	 bQxKrJbiF7kgjM8bI4Uu9kRSNW6IPAnpGO0fUV/jQb0SuPNYfoIzMZxsgwoXMuCzh6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797432578;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=PCOTLQW+7KwYIc4cnHnn7YHFyrCGaUvC2mBxR/xP2hc=;
-	b=DhM0lc0kQmp3W2Pm00j40I12MEV9bK8Kqnpm00N8pORgmYH8PpaIdxqHV9KC2nFnSb0D
-	 qEmk9bVIq6YZZddM4LeeAD84cVNV3T7FXKHp6TIenxLUM/sFTJ0/6RTX7dw4HaODWpEdy
-	 yZEJrmC8iwodhX69kFFgJ4f6erInO7f8jh2Squ7DFBWpsf1KEjWD+fG37FdsPeBe0OA0K
-	 eqWk+GQQmGGhHD6mLR5KGWtEVgg5woRWqluni0blBCy+5AeEL7RIAXG5stuwtJUXFU707
-	 T0TXHscDMbMXZUAjhMTlabgWUpJYjjbIXQyIn27e3ylY4gjKrsGmn59X14iMoIFfZIA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797432628;
+	h=DMARC-Filter:Received:Received:DKIM-Signature:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=Cedh1BFswGTbnqD7pg3kzX+ibzoXWBbPtv4zoaoRiRQ=;
+	b=Kx2shcjg8amVMZa7hdnjKAdD7u3JH8JIaSgZa8WyTm4dun8md2oSiDClsYDRIfD8rX4h
+	 vF/VfxXYqbKU3ZX5GS++gCZXMmDzBzqqysr1agdWDR4J2e2JSnMEvye44DbJvw2WjWkZd
+	 J9uMaGTEXZAZJ+hgnE2U12wecPbM08fFTKEmulBXYxInje4unc0tMiPRofCZj+K37jqif
+	 WtZBZrQ36cM8fzE6kK5EsdI5FwGGmm02Cw2MivCq1iKwZkS9sl1Ix79A/jGc+o2KZje2i
+	 MDKNIZK8dMGe8+fAb2zm2fUx4xWSjouejFwbetQyRXdsXg+GABZFdCFtL9TaYgRDXiA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="d/62NxDX";
-	arc=none smtp.remote-ip=74.125.230.194
-Received: from mail-qk2-f2.google.com (mail-qk2-f2.google.com [74.125.230.194])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5DBCE606A324
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:49:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5DBCE606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	dmarc=pass header.from=arm.com;
+	spf=pass smtp.mailfrom=arm.com;
+	dkim=pass header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FotnC249;
+	arc=none smtp.remote-ip=217.140.110.172
+Received: from foss.arm.com (foss.arm.com [217.140.110.172])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 75FD6606A31D;
+	Wed, 16 Dec 2026 14:50:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 75FD6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=arm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=arm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=d/62NxDX
-Received: by mail-qk2-f2.google.com with SMTP id d75a77b69052e-55dca649a63so10698061cf.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 06:49:38 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797432577; x=1798037377; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=PCOTLQW+7KwYIc4cnHnn7YHFyrCGaUvC2mBxR/xP2hc=;
-        b=d/62NxDXsGAS2ihgpwkJsd19RLVGGHHsEAl02XyNXv53pRwbGWNW34nZJnQPkWE4UT
-         kTFw1J1yhlAeJ5384fi9TpVueCtyZWozPgKM5yleCggpgGYg9z/ImpstrIZYDTCF3WkF
-         rpjKf9snAxAdj/T5B8VCB2G/6oo57DRZckpvKn+LxFxTlA/cHF/zhyepgUSll1aEbWsq
-         CLHBKOTvSieV5r3sy6q2gFt0JDd6/TgkvA6s38lApday2WQjXOk1SinyGaPK5230/AaN
-         576itnmNxQtYhogBT/ktF1vVlfpPGrX1yB4NBrn84QxPASLuaWMvcvGvcfORBigSsePu
-         pIwA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797432577; x=1798037377;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=PCOTLQW+7KwYIc4cnHnn7YHFyrCGaUvC2mBxR/xP2hc=;
-        b=z2dHdm5A5Ii6LmtKVbN+O5ySAo0PasuICuyDapQdK0N+Sgs6PfUnnUfXjo/0VygwJ/
-         QrGuvDK9zrbuu+0dEINjuSQOzqpKdiuh2RXv4UNYuARBIphNlCtYJVJSbbXV04Cjf3WD
-         p5I6R4FkTrOhvQ0eIJErErIlDCBXYIr5b0+9dyR5HqI7F8brRjL/bWm/AIeV+XFI3PMD
-         nhxy1k1jtX4JxPEZcSyj4n+6es6oYONT60PyeRD2RuQcDMM4k756StVJ/MuJxH4Mx4VJ
-         gZSqCQVZB+AINcaC/FGDLvgyeGqomykmkbn5NuQWWWQre2yq3IoLGwkEVLspxaj03Cv4
-         p+iA==
-X-Forwarded-Encrypted: i=1; AL+hErGJQMBki4Hh0LCNA5SoBILy0Wm9c/U5CvpfPkcoXakBtx77HFJ6Qjg2xZoGC3woH6xAxGnsMWFitwUR1DA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGnJI+Qnd5zzazSLNI6HdY9yemaJTTHqTmnZlNGz754y6fxUGsE
-	PEHOgKQjtx1XHKcBdST6ddJtfmluIl0HJIf01pWu7XMdT8LBGkGYEoK3
-X-Gm-Gg: AZFdTZcPnRIqvpI+WhqTU4VTfFB8oiqI8YFAF71ukxjHxHhNu3TAs9UPCS3layTSWdx
-	Gbk91T8BjyBwSNt0DSssqn5d2JlUKAMVnHJPPm1LHP4DGG5GbnI0lgXAgrZ5ss14/owbI/SfSR5
-	kOzUZP9NGBbIkkj7FuiFd2IvDzSmhtXlj9sDY9aEapItt1Lzhmc9fN20MGvuXRdtRIY0m33oQUp
-	YXzE1nsPaCFS91Wp/oDH0kvHWMtvqeqiSpa5LcsckLMk5e9SFt4VuSSBrbjY3wf5iJbua3RwMyK
-	stJJJZeZHooRnewuRy05mxlzVdRCJZsgrKCTEbsJhHn+RlqNw3UevIw0+KxCXyKuxea6Eb4XqtG
-	SKyXPpF/fV1mF0sA5183aapMPA4nz/tsKbmqHRQhF/0uN1a4c0PA2APPbkjGfTeL28/8xNUm1pG
-	Oi7selVMDgiZ/zfLgJfDoCqP5q6JB2Ao9B4/0hGwBuXJgtO/g5bZ1BUTyxh3yIcG/BNCEGHQrP4
-	p0hXV31nidhiy7Kk4REkXn57EtSqkd8RomDhFEb4LmBdqbFE7cfwJB3XwWHeKv8EMRCaI9yaoup
-	5fzGRkNcvXdbvrcTwCTpfWaq55m6I2mKIU+vt53ZApp1XFeykjR/oXlE3A==
-X-Received: by 2002:a05:622a:4d8a:b0:532:caba:3ade with SMTP id d75a77b69052e-5603dc94a7dmr54118761cf.28.1797432577022;
-        Wed, 16 Dec 2026 06:49:37 -0800 (PST)
-Received: from [10.0.0.48] ([71.69.222.122])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e08703asm20550361cf.5.2026.12.16.06.49.35
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 06:49:36 -0800 (PST)
-Message-ID: <88fbfe02-9089-4bc4-a811-cb62c9cdcbc4@gmail.com>
-Date: Wed, 16 Dec 2026 09:49:35 -0500
+	dkim=pass (1024-bit key, unprotected) header.d=arm.com header.i=@arm.com header.a=rsa-sha256 header.s=foss header.b=FotnC249
+Received: from usa-sjc-imap-foss1.foss.arm.com (unknown [10.121.207.14])
+	by usa-sjc-mx-foss1.foss.arm.com (Postfix) with ESMTP id AE9D6143D;
+	Wed, 16 Dec 2026 06:50:23 -0800 (PST)
+Received: from arm.com (usa-sjc-mx-foss1.foss.arm.com [172.31.20.19])
+	by usa-sjc-imap-foss1.foss.arm.com (Postfix) with ESMTPSA id DCD9B3F628;
+	Wed, 16 Dec 2026 06:50:23 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=simple/simple; d=arm.com; s=foss;
+	t=1797432626; bh=g+v+suWDQ3hTkVEctfxxaVx/DozCgoF0CeNhfwPpKJ4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
+	b=FotnC249o31iSTmIZFBPuGN5XwvI5VOHCHXhoicNnYosRHf+Dq69VsX+Y3WdT3iwL
+	 6J/zWqTCq7mM3tBg0XkV9+4jOtKjxnjzstBdtsi6R1/38czllB16zLNvg8rPGEPfqK
+	 lbpZXHbo314IZdjxxszS/kVjj1rORBcVKUADbVm8=
+Date: Wed, 16 Dec 2026 14:50:21 +0000
+From: Catalin Marinas <catalin.marinas@arm.com>
+To: Muhammad Usama Anjum <usama.anjum@arm.com>
+Cc: Andrew Morton <akpm@linux-foundation.org>,
+	David Hildenbrand <david@kernel.org>,
+	Lorenzo Stoakes <ljs@kernel.org>,
+	Ryan Roberts <ryan.roberts@arm.com>, Will Deacon <will@kernel.org>,
+	Mark Rutland <mark.rutland@arm.com>,
+	Anshuman Khandual <anshuman.khandual@arm.com>,
+	Zi Yan <ziy@nvidia.com>, Alexander Gordeev <agordeev@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>,
+	Samuel Holland <samuel.holland@sifive.com>,
+	Peter Xu <peterx@redhat.com>, linux-mm@kvack.org,
+	linux-arch@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3 0/9] mm: distinguish HW PTE pointers from SW PTE value
+ pointers
+Message-ID: <ayKlLfTTNqEuKocJ@arm.com>
+References: <20260922-pte0-v3-0-5670b8cb9059@arm.com>
+ <avtAQCkvRr1xkxMF@arm.com>
+ <959a843d-f579-4aa7-8299-c6e9c5d03812@arm.com>
+ <awB57BlYzicAJzqr@arm.com>
+ <a979ee95-5cbb-44f9-b6c2-b86a0a350abb@arm.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -92,38 +74,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v9 01/11] nvme-auth: modify nvme_auth_transform_key() to
- return status
-To: Hannes Reinecke <hare@kernel.org>, Keith Busch <kbusch@kernel.org>,
- Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
- Sagi Grimberg <sagi@grimberg.me>, Hannes Reinecke <hare@suse.de>,
- Chaitanya Kulkarni <kch@nvidia.com>, Eric Biggers <ebiggers@kernel.org>,
- David Howells <dhowells@redhat.com>, Jarkko Sakkinen <jarkko@kernel.org>,
- Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
- Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
- "Gustavo A. R. Silva" <gustavoars@kernel.org>
-Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
- keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
- linux-hardening@vger.kernel.org
-References: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
- <20261216-dhchap-keyring-v4-v9-1-6fa48550137d@kernel.org>
-Content-Language: en-US
-From: Martin Belanger <martin.nvme.dev@gmail.com>
-In-Reply-To: <20261216-dhchap-keyring-v4-v9-1-6fa48550137d@kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <a979ee95-5cbb-44f9-b6c2-b86a0a350abb@arm.com>
 
+On Mon, Dec 07, 2026 at 02:43:44PM +0000, Muhammad Usama Anjum wrote:
+> On 20/11/2026 4:48 pm, Catalin Marinas wrote:
+> > On Wed, Nov 18, 2026 at 09:41:41PM +0000, Muhammad Usama Anjum wrote:
+> >> hw_pte_t * makes accidental violations compilation errors in every build.
+> >> Deliberately declaring hw_pte_t on the stack remains possible, but is explicit
+> >> and reviewable. (RFC of this series has info on why we aren't using opaque
+> >> objects.)
+> > 
+> > I'm not sure what the conclusion was on opaque hw_pte_t. IIRC Lorenzo
+> > also proposed a non-opaque type that Ryan agreed to some time ago. IIUC,
+> > if we take that route, we'd need to go again through all type changes in
+> > this series. On arm64, some of the functions proposed like hw_pte_val(),
+> > __pte_from_hw() would need converting again.
+> 
+> I'm forgetting about the exact history. I'd started from the following
+> opaque type: 
+> 
+> // ptep_t: new opaque type that can't be dereferenced.
+> struct __ptep_t;
+> typedef struct __ptep_t *ptep_t;
+> 
+> But people didn't like that this type would hide a pointer inside a
+> non-pointer looking variable. Also some reviewers thought that it'll
+> be too much to convert all usages of APIs and even the pte++ at the
+> same time.
+> 
+> So me and reviewers (including David) had decided that we'll convert
+> the types first to following (in this series):
+> 
+> typedef struct __hw_pte_t { pte_t __pte; } hw_pte_t;
+> 
+> Then we'll make it opaque. We have a better way to make it opaque now [2].
 
+Thanks for the summary.
 
-On 12/16/26 07:04, Hannes Reinecke wrote:
-> In preparation for converting the DH-HMAC-CHAP code to use the
-> kernel keyring modify nvme_auth_transform_key() to return a status
-> and provide the transformed data as argument on the command line as
-> raw data.
+> [2] https://lore.kernel.org/all/2a84fa4f-655d-4c4d-b6ad-b2ee9d37d972@arm.com 
+[...]
+> [2] shows how we'll make the hw_pte_t opaque. It seems straight path after
+> current series.
 
-Nit: this is a function argument, not the command line.
+Even with this approach, one can declare a __hw_pte_storage_t on the
+stack and cast its address to hw_pte_t * and it all compiles fine.
 
-Otherwise looks good.
+> > Once we are clear, maybe without a full
+> > patchset, we can go ahead in steps but at the moment it's not clear to
+> > me you won't post another conversion like this soon after.
+> 
+> So this seems to be the only disagreement right now. You want that opaque
+> part should become part of the initial series? While we were thinking
+> that we'll convert all levels first and then turn them opaque in another series.
 
-Reviewed-by: Martin Belanger <martin.belanger@dell.com>
+No, I don't need it in the initial series. I'd like to see a bit of a
+plan laid out: which helpers replace ptep++, ptep + nr and ptep[i], and
+what happens to hw_pte_val() and __pte_from_hw() (and their pmd
+equivalents). If the arm64 changes in this series stay mostly the same
+after the switch, I'm fine with going ahead in steps. Some of these
+helpers could even be introduced independently and do some additional
+VM_WARN_ON() checks for overflows (we had bugs in the past).
+
+I'd still like the on-stack pmd_populate() uses fixed first. It's a
+small series and independent of the type conversion.
+
+> > Anyway, that's not my code, so if the mm folk are happy, please go ahead
+> > with the generic series. I may wait enabling it on arm64 until the
+> > opaque pte type discussion is settled.
+> 
+> The arm64 is going to be the first user and then others would follow. Generic
+> side maintainers are happy with the current step by step approach but they
+> want the arch user first. We are in a deadlock right now.
+
+I don't think we are. s390 seems to be going ahead with this and it
+doesn't depend on the arm64 patches.
+
+As I said before, I don't really care about FEAT_D128, I'm not sure
+we'll ever merge it unless it becomes mandatory in Arm CPUs. Where I see
+benefits of this series is contpte (enforcing the accessors so that the
+A/D bits are gathered across the contiguous range) and a potential way
+to prevent using on-stack pte_t/pmd_t copies as page table entries (or
+make it a lot more verbose so that people stop abusing this).
+
+Thanks.
+
+-- 
+Catalin
