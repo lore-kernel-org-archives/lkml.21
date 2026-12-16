@@ -1,57 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=109.224.244.27
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429636;
-	b=gCp4JBxbqE1FyATsif4tlqwS0DLJ6s1mvQ7NGiio0wAxOBn6jt6Dzb4NZqYyhny4szGk
-	 hzqykPFrjYd9Qxei0CAjbHTfDrTvpH0qvI0umi0HmJydWGdMbIIUosjhmLbbvCzSsVzlx
-	 6P2sDqRLaMiMV08F+k56yAp+Qy31uqKzytrgknGecgEyV9uWOAlzi8kbh00VGjZbowX/I
-	 +4N0By+0o191TPzZhvjaduEwrv7vrJ22mwAuPLV3CkXmflTvSlUdD4NrTefUOToZyr56C
-	 RlEwVKfOz+EDX4rASjSflBBpQhIhd9rCcLGkW7Rq74VfUVyYRdMrEK2ppYuys/07rvA==
+	t=1797429637;
+	b=n2WXb0Mfhqo+iRKu1+ZTI5zWx6U02/bZg6qXISBCg3t9NdAHz4OGzrr8178BYNEPX/Vd
+	 8WilAUfz7ZpZ38511B2dg4vVempD8dzsa6lHBsfwHwmIcuPPzJVRZfy13vj4Q1X7FibO1
+	 8wgyc28KXoZ2+WiFFFcuP+naHwtdwGnZsxh0Sn5ZC65RaRpaPpAtGmv7XK9WD6ReYLs6m
+	 Vvr1r3nGIAuCohIB8piv5FFsXGh8RHvcLSIZWaiE/wHYlnbj/iLBT+sc4shOpV2zd1xMN
+	 zHT8BHv3WhwzenvxBwRkXt8IIUgzg1S3XiCYHFuFM5gtxepmRda5jLx4iI4WFRFrY+Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429636;
-	h=DMARC-Filter:DKIM-Signature:Date:To:From:Cc:Subject:Message-ID:
-	 Feedback-ID:X-Pm-Message-ID:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=UtJAWljFjUBCkc8rAz1RJBiXGn5YLhAyw3rczGcvnr8=;
-	b=2z8MxLCUb5xVRiDzAmA2oeQQsBd56cbTdg7z/RGoPbn344HGzgApsBWKOA90+lR4IMMZ
-	 kcCE8KzhHRrujuU2deroHF/pmb5VDCGsS3myJJNgRUcrbvkbDWR1cwIKZTneVIMtSdK2V
-	 eNoRwuKUPd9ek+AFJTlc3CE3xpVUfz9m6OZP1lhXXZcS/2hpfI/5B4jFAsL3tM7Q5EpAR
-	 e+FJzit2BEnwGyC21XoOc9NoX5DHKxKQQuDz3qNTuRkvMY65oal9j05rI53riZvWu3vFn
-	 RHmfQwUfXX0ZgwhXztDlSURQxjpomwWEyf/wSBZTJRIknWmLclvyc+ZMzSNXxk/bspg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429637;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:X-Last-TLS-Session-Version;
+	bh=nBOs8CQP2WAjNYRfl95zrvcqYBNYZv7B5Asp5QnoizQ=;
+	b=D/Rm5A8c0BoLxO4K2zxsawbYxb9ZOAtmFfixmnTq6iTvJTmRfG7fxgd/Rp5wHrYuJUDp
+	 ZPeiWDMGpMy8GjbBEFtJd2qZ9hSnjHum14LWkqc14myQ4RffwVtqrvXoI9k2BQ1rC3TPv
+	 OPMCMA8dzmZ6N7feBMBqThxFDLp7R7zTKh7LxSqAUwf03+/fABD78ZdPjO4XEsVhi+O4g
+	 9zRzwReIHsndzp3VG8wmtrH2LDQSpTTcJLVx/FQNdSjGEKTTy7L51d2jAGMQn51MiYVcu
+	 9YlW/PJhO+fswR3aAJm+ZO6Vd5ahyB0XKOZMlaYEcAx948X7VjRhveVqv/l6L2YbBSw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=proton.me;
-	spf=pass smtp.mailfrom=proton.me;
-	dkim=pass header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=7kj2qbwmvbe3vepyw4ofebrvca.protonmail2 header.b=SGt0GgeP;
-	arc=none smtp.remote-ip=109.224.244.27
-Received: from mail-24427.protonmail.ch (mail-24427.protonmail.ch [109.224.244.27])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=J+tPrRcD;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3D596606A326
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:00:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3D596606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=proton.me
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=proton.me
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2278D606A31D;
+	Wed, 16 Dec 2026 14:00:36 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2278D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=proton.me header.i=@proton.me header.a=rsa-sha256 header.s=7kj2qbwmvbe3vepyw4ofebrvca.protonmail2 header.b=SGt0GgeP
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=proton.me;
-	s=7kj2qbwmvbe3vepyw4ofebrvca.protonmail2; t=1797429623;
-	x=1797688823; bh=UtJAWljFjUBCkc8rAz1RJBiXGn5YLhAyw3rczGcvnr8=;
-	h=Date:To:From:Cc:Subject:Message-ID:Feedback-ID:From:To:Cc:Date:
-	 Subject:Reply-To:Feedback-ID:Message-ID:BIMI-Selector;
-	b=SGt0GgePERlfsOk/wAoo0S5U8O/ZgGi1DrY9PPLF/n/jUJFuf3aHKDDDTWRvrDYm1
-	 45UdK03HcJn4iGeXTaD91CUIIWtPHfLCqlcZu8qKT9cFv/Gds3CKm1w6tQqo7WOfCo
-	 zZKFa1C7wG0G4JSfA7uElozkcuAMKsEWKg5gizmLNdzJ50E24QhMk88QH76SfqY/ph
-	 gGjW/sXn1007qG1Z7fBvVeoPz0OBt/BxDQy83YJK33O5u5JN1XlP0DNQA3BNLOjfRY
-	 tPQzuif1sNBVHvl1PBNxQnx5yP7bO0GUCvFW6zLvMgQGvT6Xiobw+CUUS/6eyVQsdn
-	 sKf6V9AlmaBUA==
-Date: Wed, 16 Dec 2026 14:00:09 +0000
-To: Liam Girdwood <lgirdwood@gmail.com>
-From: Minwoo Choi <binast.c@proton.me>
-Cc: Mark Brown <broonie@kernel.org>, Jaroslav Kysela <perex@perex.cz>, Takashi Iwai <tiwai@suse.com>, Matthias Brugger <matthias.bgg@gmail.com>, AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, "linux-sound@vger.kernel.org" <linux-sound@vger.kernel.org>, "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "linux-arm-kernel@lists.infradead.org" <linux-arm-kernel@lists.infradead.org>, "linux-mediatek@lists.infradead.org" <linux-mediatek@lists.infradead.org>, Nicolas Boichat <drinkcat@chromium.org>, Koro Chen <koro.chen@mediatek.com>, PC Liao <pc.liao@mediatek.com>, Philipp Zabel <p.zabel@pengutronix.de>
-Subject: [PATCH] ASoC: mediatek: mt8173-rt5650: Release DAI OF nodes after card teardown
-Message-ID: <5GL5JrYTBpKMkCKuuVDYSA0ZmQNJEP5boc-ZyvpSBUPWMIIaUpnVGD8MOtB7jSHJrNPrhMFHW0y4v6gRizDmI4heOsQ9E6i6oR52KxbVqO4=@proton.me>
-Feedback-ID: 240701770:user:proton
-X-Pm-Message-ID: 4afd003e142300fe5a047204a22925bade57308c
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=J+tPrRcD
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 13434C0728F;
+	Wed, 16 Dec 2026 14:00:52 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 9FCC060887;
+	Wed, 16 Dec 2026 14:00:34 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 7DD34103C1D46;
+	Wed, 16 Dec 2026 15:00:24 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797429629; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 in-reply-to:references; bh=nBOs8CQP2WAjNYRfl95zrvcqYBNYZv7B5Asp5QnoizQ=;
+	b=J+tPrRcDziQHEa9XPqBfomiOEnrX1N5HfZV2GwptyLZ2q5W+qjnJysb15DTWVLAzLWGsYc
+	UhkGpbCIqyAMSVFpV72kaumgya1q344NIVpy4J71Ie1n4ngSyf/lUWCIkNz+ns0FrImR4m
+	MLJrrQs6Sl1On7vP65MfJx7pNSwCKI8/gYFXP4mQdBcRT1TKJpfcpWz1X6PIYCk2QCQrXD
+	01vWbH9n9hrmvXtwMbn5F2QV7+fTt4sBSj4Fu4YLMUTuZzPlUpyuwIvKR3V8SEbUSONVZd
+	UPqRjkwaVm01cj8PJUuTht0ksb/UnSc+xOv137kyM8CmglTloQ3+fDkKmNNTEA==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Cc: alex.aring@gmail.com,  shyckless@gmail.com,  linux-wpan@vger.kernel.org,
+  pabeni@redhat.com,  edumazet@kernel.org,  andrew+netdev@lunn.ch,
+  davem@davemloft.net,  linux-kernel@vger.kernel.org,
+  michael.hennerich@analog.com,  horms@kernel.org,  netdev@vger.kernel.org,
+  kuba@kernel.org
+Subject: Re: [PATCH wpan v2 1/3] mac802154: Do not stop a device that is
+ already stopped
+In-Reply-To: <20261214-wpan-v2-1-c4688fefa57a@gmail.com> (Suyuan Wang via's
+	message of "Mon, 14 Dec 2026 17:26:01 +0000")
+References: <20261214-wpan-v2-0-c4688fefa57a@gmail.com>
+	<20261214-wpan-v2-1-c4688fefa57a@gmail.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Wed, 16 Dec 2026 15:00:24 +0100
+Message-ID: <87cxr1ba13.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,122 +74,34 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain
+X-Last-TLS-Session-Version: TLSv1.3
 
-The MT8173 machine driver retains two codec OF nodes and releases its
-platform node before the registered card finishes using it. Registration
-failure and device removal can therefore leave references or shorten their
-lifetime.
+On 14/12/2026 at 17:26:01 GMT, Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org> wrote:
 
-Register managed cleanup before card registration, return the nodes after
-card teardown, and clear the static DAI link pointers. A QEMU KUnit test
-checks the cleanup order.
+> From: Suyuan Wang <stevewong@hust.edu.cn>
+>
+> mac802154_scan_worker() calls drv_stop() before it looks for the next
+> channel. When there is no channel left, it calls
+> mac802154_scan_cleanup_locked(), which calls drv_stop() again and then
+> drv_start() once. So every scan that runs to its end stops the device
+> twice and starts it once.
+>
+> This matters for drivers whose stop() and start() must be balanced. The
+> at86rf230, adf7242 and mcr20a drivers call disable_irq() in stop() and
+> enable_irq() in start(), so their interrupt stays disabled after the
+> scan. fakelb calls list_del() twice on the same entry.
+>
+> local->started already records whether the device is started, but
+> nothing reads it. Return early from drv_stop() if the device is not
+> started.
+>
+> Found by reading the code.
+>
+> Fixes: 57588c71177f ("mac802154: Handle passive scanning")
+> Cc: stable@vger.kernel.org
+> Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+> Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
 
-OpenAI Codex assisted with source analysis, code and commit-message
-drafting, and KUnit test preparation. KUnit was run in QEMU.
-
-Fixes: 0f83f9296d5c ("ASoC: mediatek: Add machine driver for ALC5650 codec"=
-)
-Fixes: 97e1145a416e ("ASoC: mediatek: Add HDMI dai-links to the mt8173-rt56=
-50 machine driver")
-
-Signed-off-by: Minwoo Choi <binast.c@proton.me>
----
- sound/soc/mediatek/mt8173/mt8173-rt5650.c | 36 +++++++++++++++++++----
- 1 file changed, 31 insertions(+), 5 deletions(-)
-
-diff --git a/sound/soc/mediatek/mt8173/mt8173-rt5650.c b/sound/soc/mediatek=
-/mt8173/mt8173-rt5650.c
-index 8c5096482520aeb1875cd36936be9819727691bc..9ed9484e325eb59cab161558cd2=
-afa193d1891e0 100644
---- a/sound/soc/mediatek/mt8173/mt8173-rt5650.c
-+++ b/sound/soc/mediatek/mt8173/mt8173-rt5650.c
-@@ -262,6 +262,21 @@ static struct snd_soc_card mt8173_rt5650_card =3D {
- =09.num_dapm_routes =3D ARRAY_SIZE(mt8173_rt5650_routes),
- };
-=20
-+static void mt8173_rt5650_put_node(void *data)
-+{
-+=09struct snd_soc_dai_link *dai_link;
-+=09int i, j;
-+
-+=09for_each_card_prelinks(&mt8173_rt5650_card, i, dai_link) {
-+=09=09if (dai_link->platforms->of_node =3D=3D data)
-+=09=09=09dai_link->platforms->of_node =3D NULL;
-+=09=09for (j =3D 0; j < dai_link->num_codecs; j++)
-+=09=09=09if (dai_link->codecs[j].of_node =3D=3D data)
-+=09=09=09=09dai_link->codecs[j].of_node =3D NULL;
-+=09}
-+=09of_node_put(data);
-+}
-+
- static int mt8173_rt5650_dev_probe(struct platform_device *pdev)
- {
- =09struct snd_soc_card *card =3D &mt8173_rt5650_card;
-@@ -277,6 +292,10 @@ static int mt8173_rt5650_dev_probe(struct platform_dev=
-ice *pdev)
- =09=09dev_err(&pdev->dev, "Property 'platform' missing or invalid\n");
- =09=09return -EINVAL;
- =09}
-+=09ret =3D devm_add_action_or_reset(&pdev->dev, mt8173_rt5650_put_node,
-+=09=09=09=09       platform_node);
-+=09if (ret)
-+=09=09return ret;
-=20
- =09for_each_card_prelinks(card, i, dai_link) {
- =09=09if (dai_link->platforms->name)
-@@ -290,8 +309,12 @@ static int mt8173_rt5650_dev_probe(struct platform_dev=
-ice *pdev)
- =09=09dev_err(&pdev->dev,
- =09=09=09"Property 'audio-codec' missing or invalid\n");
- =09=09ret =3D -EINVAL;
--=09=09goto put_platform_node;
-+=09=09goto err;
- =09}
-+=09ret =3D devm_add_action_or_reset(&pdev->dev, mt8173_rt5650_put_node,
-+=09=09=09=09       mt8173_rt5650_dais[DAI_LINK_CODEC_I2S].codecs[0].of_nod=
-e);
-+=09if (ret)
-+=09=09goto err;
- =09mt8173_rt5650_dais[DAI_LINK_CODEC_I2S].codecs[1].of_node =3D
- =09=09mt8173_rt5650_dais[DAI_LINK_CODEC_I2S].codecs[0].of_node;
-=20
-@@ -303,7 +326,7 @@ static int mt8173_rt5650_dev_probe(struct platform_devi=
-ce *pdev)
- =09=09=09dev_err(&pdev->dev,
- =09=09=09=09"%s codec_capture_dai name fail %d\n",
- =09=09=09=09__func__, ret);
--=09=09=09goto put_platform_node;
-+=09=09=09goto err;
- =09=09}
- =09=09mt8173_rt5650_dais[DAI_LINK_CODEC_I2S].codecs[1].dai_name =3D
- =09=09=09codec_capture_dai;
-@@ -326,14 +349,17 @@ static int mt8173_rt5650_dev_probe(struct platform_de=
-vice *pdev)
- =09=09dev_err(&pdev->dev,
- =09=09=09"Property 'audio-codec' missing or invalid\n");
- =09=09ret =3D -EINVAL;
--=09=09goto put_platform_node;
-+=09=09goto err;
- =09}
-+=09ret =3D devm_add_action_or_reset(&pdev->dev, mt8173_rt5650_put_node,
-+=09=09=09=09       mt8173_rt5650_dais[DAI_LINK_HDMI_I2S].codecs->of_node);
-+=09if (ret)
-+=09=09goto err;
- =09card->dev =3D &pdev->dev;
-=20
- =09ret =3D devm_snd_soc_register_card(&pdev->dev, card);
-=20
--put_platform_node:
--=09of_node_put(platform_node);
-+err:
- =09return ret;
- }
-=20
-
-base-commit: e5aad2bdbbee783611d32599f89cea3f12f9593d
---=20
-2.54.0 (Apple Git-157)
-
-
+Reviewed-by: Miquel Raynal <miquel.raynal@bootlin.com>
