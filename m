@@ -1,106 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435747;
-	b=nmkFiU0qy1GKXWPld6HF+8xoeU3l53/cj07GR3W0ZYjBZWjS0n0svN5JgLC97LF/++u2
-	 zXeeozXotO0nSWOK2uIUuQOY8xknU0NQQrH/srRXYuZFAnJCFaJDeJ9oJKzvgIq3CmAHw
-	 2CYPURr6vK4Zjp/Hh7T+i39RFYgI5MnrVJxuOEuhEZn5NbOMqDja4HqaLdoxqnwVXKvhK
-	 NPsgMI4u4sIDOu/1uRUQ3ZE7iEhUPmCdrwdk9WaNYWqcY57Um4R/Bjnn7Oa9eS7mWJOIm
-	 6ZMk7IS36jruJppw3BxTpJiTx3bi7PlQ/ZzxdxuLRdjFY5frPXnWhX15PjKWbTQiNvg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435747;
-	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
-	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
-	bh=TCHIUWCziZziRMKwDG1raPYEvcRLUTh/umnFv1iCBWk=;
-	b=j+nymLnNT/i5+v7edCsINAUyAmoTqdNK4d8GdlujU2/feGh174jYUpYK483QqFENR34P
-	 45mVmZVzzT2s9IopLzI429dURPq6eEtK0cSAI8iNacKk1f1qUPvPpStYwB6eWj1u+Bhrq
-	 UkhqykNCq6T3N3hv9cpZoaHqZuCINItV43dgzHgs36Q4JwH8NywlBqmiUiRf6db6mK9KD
-	 DX5iXmUJprHTCOqgjYxn4XJ/kpiKMPhVLAB8F9O5IZUmsLjX8HMBWCCFw+pyJlBTfsWQ9
-	 IgCi7cSF3pAimelPA4oyR4yzNz9YU/Qzurh9d0+/iL9B4D+Hf2vgSqxL5m7RCIUJMNg==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=suse.cz;
-	spf=pass smtp.mailfrom=suse.cz;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dCLJUQNx;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LcQ7CNE2;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=b9A1V8SP;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AtU50F3q;
-	arc=none smtp.remote-ip=195.135.223.130
-Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797435821;
+	b=HlmTJNUfOjDWaQnw3FayqWMZHNF5Wc4HtbPnuk/xMmXS0O+d4ieMq0XeTxIOUN76EOUK
+	 r3RVxDwQ2DcQpIh4aKSO0e59/dnescpDiWhbx28bM4oVgulxCmjjAcxVQfUIBSNj797Y/
+	 hotUV0dOCzgq2z7vmZG26KHWWCoqCCctjBkXcRanBdHSYqoMe1H2KJEp154OY4J7Uz234
+	 49XNT2SwC2fD2lTDe6tG/R/OubgJltOcyicZGnTaV1ukHhF0SC2HCCgwy5Yen9fPgK7Ao
+	 jtcr7dS8nPz6IhB7GfeWOhfj9iCf0nGTFNKExO5o+U6/t2ocY3l1L6FN0+iQEzEoPIA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435821;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=XADt+IaFT/ef+5XnYiM4gHHeboRBP9Ku3RB5N81x3PI=;
+	b=c9D9RTOWn6MXB+nc68TUJxM47vSJn5mAR4bJleuaLSXh/HNh+5dIySDf7PxEJUdaxZVz
+	 wLn4XxkWHFVHWyFryzE6jGejOsVzdGYjNwdM/CXVz6eTE3cDon5AyG00/7eWPNTsINSvW
+	 K3m9mCsjBt0eG51JmS3BQywCOwfqAU6ZHD9lbPjvgynePG7JC4qOdpHqaRaadEZR3Z9hX
+	 EoDOvUPqJktQmaBuwboKYxOj8AD9qhKyiLEJEaVu7xojHmhdJg8CUIFLJDcX+7bF2JOBc
+	 tZ9+dBionSArc53bsF8ZNcoMgAt3bpYE4ZGBY8jfWIGsirNxNyt4CTkwmEr22ANrgAw==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tUa69mFZ;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.167.52
+Received: from mail-lf1-f52.google.com (mail-lf1-f52.google.com [209.85.167.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 91D59606A326
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:42:26 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 91D59606A326
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B00A606A327
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:43:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B00A606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=dCLJUQNx;
-	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=LcQ7CNE2;
-	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=b9A1V8SP;
-	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=AtU50F3q
-Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by smtp-out1.suse.de (Postfix) with ESMTPS id 3BBA4220B4;
-	Wed, 16 Dec 2026 15:42:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797435744; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TCHIUWCziZziRMKwDG1raPYEvcRLUTh/umnFv1iCBWk=;
-	b=dCLJUQNx4Gm7+oe4Ahx9gKDRd/GxcHIcbQBc5TJgmpfuh/tsTNpOFIznDFE/QL7Wb8RwWM
-	NWay7EPnYb2umFBBUL7tEtjmEkqIWcbjknGUaeLJQl1PtJxYP+TrLtL7rRp7qGFP3wotL6
-	Y2dfnP6g6OQhsiPt2YvcewY+P6aauzk=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797435744;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TCHIUWCziZziRMKwDG1raPYEvcRLUTh/umnFv1iCBWk=;
-	b=LcQ7CNE2EIB6NiCOYFqEbtPRWDhUxlF/eJoFS2PehPpkA8ybwGNSj2lFvd3aY4PTHl4k8d
-	5loGmvyZbPSTN0CQ==
-Authentication-Results: smtp-out1.suse.de;
-	none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
-	t=1797435743; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TCHIUWCziZziRMKwDG1raPYEvcRLUTh/umnFv1iCBWk=;
-	b=b9A1V8SPnAqyddU77LQM2G3D1S6BlfW0JYsZSin4y4Gd1QcP4B6NKFIdVzs+G+jdJKA1TT
-	Y7pvgXANrLRVk8OJWQag2Yi+vSgtePjx1n7sC9RjGz2OgFp/Qu/16NdXYTNDucz0NIntUj
-	Fsy0g4EoxKTxATcifEi2fUkky0e/GWw=
-DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
-	s=susede2_ed25519; t=1797435743;
-	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
-	 mime-version:mime-version:content-type:content-type:
-	 in-reply-to:in-reply-to:references:references;
-	bh=TCHIUWCziZziRMKwDG1raPYEvcRLUTh/umnFv1iCBWk=;
-	b=AtU50F3qc1krLPtqxXuqYIrcg4lMQ5fhPUcT+ZjCLAyla3DGgajn514X3liukXAfLrIjuw
-	zoiuvjYBfPrr7NBg==
-Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
-	(No client certificate requested)
-	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 0407513408;
-	Wed, 16 Dec 2026 15:42:23 +0000 (UTC)
-Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
-	by imap1.dmz-prg2.suse.org with ESMTPSA
-	id UA1BOl6xImtwbwAAD6G6ig
-	(envelope-from <jack@suse.cz>); Wed, 16 Dec 2026 15:42:23 +0000
-Received: by quack.suse.cz (Postfix, from userid 1000)
-	id A0CBA13D9DA; Wed, 16 Dec 2026 16:42:18 +0100 (CET)
-Date: Wed, 16 Dec 2026 16:42:18 +0100
-From: Jan Kara <jack@suse.cz>
-To: weidongw@illinois.edu
-Cc: Jan Kara <jack@suse.cz>, Al Viro <viro@zeniv.linux.org.uk>, 
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] udf: Use the parent's generation in connectable file
- handles
-Message-ID: <gnzjgrbxskbpqvmc6i7enyjlzw3vermqeautcpgqdpqaixo4bz@urncxxy73fzq>
-References: <20261214-kbug-l3197-v1-1-abe41dea0759@illinois.edu>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tUa69mFZ
+Received: by mail-lf1-f52.google.com with SMTP id 2adb3069b0e04-5c00c727a26so180757e87.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:43:40 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797435819; cv=none;
+        d=google.com; s=arc-20260327;
+        b=gWhSnoE/Bkq5yN7/9+5/9e+gi00DNNnSllAsoFuaiYxIscbTFr4dryuL0kxZ/sOJyx
+         hU9X5Qt03D+DkcL4yasia7KHwTV+o6HyaQINVgiRgoFjdoSRtUlC22lNg86HgtEPOEUO
+         62KUf0zZW9jMCau9JZA1nk+oF7iEipSI3Ayh1MKrm/oOL0zCepeC6LYApw+cQiUJXbVY
+         lDfX2TtuS7lX99/jpRPLgNo+ojtKVk2B3OqSnY7zlAxFJOC5hCdkWdiwoQkXcbLPVPaL
+         nC7RlT9ncrFJjmazajbSSzOgqg4HR3DrNyRXMV5MqMLmJptbNgdBgll2iMLH8Fmib06O
+         2FnQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=XADt+IaFT/ef+5XnYiM4gHHeboRBP9Ku3RB5N81x3PI=;
+        fh=DJ1PzZR6yITUvRn4vXsib8offZO/NGa61UDALqiiaIc=;
+        b=GMXLFJmpAXljR+MvCm5031MV5rx9fTgrjiHilv/+hbDUAsjdFwOXLyLW+8hoho1aAK
+         kVK3IFa4nmCcNH2vfzIGdra7w7tAP6MTmLf3yuk4bpRq5Er+J8SR4qj40xAQKt3OAeFs
+         w7tXWgSfoJGXqjsZ2+F1ewgfuUE6jng6u8c/00I1UFTDjPvQGx/vbbQG1IO/eN2/3hpr
+         hPJCiHSmb1xX8ShWP7u9Zqw1l8kK/ZcQwU2pGdtvXwpfOSMnK5wJONP/t8oIw/uS8T8J
+         FRgjqIAwzF687AzJS3UNGs4ViJsOFQXb+ckbANlq4OH3fj7uHyUhQunNDUNUL0k3AOCH
+         NTAQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797435819; x=1798040619; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=XADt+IaFT/ef+5XnYiM4gHHeboRBP9Ku3RB5N81x3PI=;
+        b=tUa69mFZzev9qxHLjLWyBrF099WhGHOcibzm+4J8mLSVFYLxDcXBMn7pFtdwK4UKSc
+         /U5Y+y2vrdLt6JmQKp/bzPBQUyl84A3l9aS62ZyO6/HqAJO69GZuc0vuWVLh/VIBluVZ
+         eXcGRvcuuRHJGVTwu6GAJfXPhGqE8tN5MKLN5eGw2/Sjl24UfUJUVQF0mMXi9ioMRTST
+         mYlMSAS4D1xVPH0/Yqe3UdCi95NucgvXOn876O7D8WX6Y6uPqI3n/AqP7D/roy44q1Kk
+         ang107t9MSIVzYCl9nyl/BypKsXcVOCE6ae3urFaIUAX1rKWojNsZYUioJNgWqc6U+nB
+         WqgA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797435819; x=1798040619;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=XADt+IaFT/ef+5XnYiM4gHHeboRBP9Ku3RB5N81x3PI=;
+        b=YwPKOzefy62qfjTgABBaUSPTAx7S51J9WFVTy9FK3LbwXHCI5kQCArAR+Awxommc8O
+         VOPyidBsGavRpJNqE2NPfeegpmjfmbOg6J1IlIH3Ozszr1BhX1Q2zki07VJKcZzo9+Ji
+         qHG2UtzMfjbHIuHhJUyDbWFxVVOmzhB++OSiJ1hmbO+E1C4doFqX+Zqa51bM/nIVsQZv
+         AilHf7h0djb3IlMnKFsLxBc9xHzcdT7IgX0YrRUJhi0padrv2udYCpovKnwQoj9uKTJr
+         nReOQPnkS+T0j2MPaMO6b8YDAuaTRMJe5mm1n1Pt7HUupW4sniBS/MAZKoJE1HI+wo1v
+         MXew==
+X-Forwarded-Encrypted: i=1; AL+hErEbB8Gw6rsTs+Lq7UI1TI3+SHG1V1jZcb+cbErN6vTCNYoR5qwXk+9ffdr2DhuekXfiUXOCLLWyO41VKIs=@vger.kernel.org
+X-Gm-Message-State: AB4q+uELCjXcBonrNYNCNOjrWCVgjLsFKO4oUq3fJ1t/dclsqEeGNkFS
+	1zI5530VQc+0x90bdAu6pR8CZ2VRkRHIz7/Aahk5v0GTcmxWmIbYfHYjpOObeeSIKebeAZ7fw7z
+	HWEPF3OZBLxoJaz3nzYHbg6A4cr99dzQ=
+X-Gm-Gg: AZFdTZeFOpBtMgVFnJXJ/uBpdQmFiZGsuOxDMr0IiqoBrX6R+bUGlG/pVuYD8RiJsWo
+	DlHcARp2n15juGHncFuwTh/ihInDtwf0yRWByae99DnsLSz4XIdOKGmoH11bR7RTu890tg3dttW
+	6Nxv8PZ0DOQJ15ou0lPU07HKs78dTf9+/LLpf7QRZHAqQIDbO2zedRcVwWaA7XYa82u+sPfs9iu
+	18YoB2qQmafHJTI+84CzHvH1U1XJ5W5IN4PSG3W0gMrZwCRZAQ2EfJ/gidKMuLjfwaFM0vIu7UZ
+	seEAdLFAhdrcgg08jVpuPxgGPfxvA3jLIb3apXqAXqZh3eX51QOR7rYMbSzE08lT638DEq2EAPT
+	YlVIdLuOOPUB+MIdpYmvJdwAOzgw4AiiGG35XrlEFn7nWeMHD0XzaRai8QQ1j+D+vK9m6xWV4sO
+	ylcQKIMrAxoCbpjoUArrPFcqpjonnwlupQ6MGrT94ua46ygBr6WSnpzEwDI1jl7d6yL/3e/GzTF
+	q91goROKDGw1Bx8s0sOBYlwRdabdVFYpNF0D/yVS3vv7l7hXaNm5vaIZqT5lK6HGds5GsN1+HES
+	4uWBPM3J17Hy6wrSog==
+X-Received: by 2002:a05:6512:10cf:b0:5bf:fab6:c41a with SMTP id
+ 2adb3069b0e04-5c54bee148amr1121892e87.3.1797435819122; Wed, 16 Dec 2026
+ 07:43:39 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,86 +107,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261214-kbug-l3197-v1-1-abe41dea0759@illinois.edu>
-X-Spam-Flag: NO
-X-Spam-Score: -12.80
-X-Spamd-Result: default: False [-12.80 / 50.00];
-	SUSE_INTERNAL_BYPASS(-9.00)[];
-	BAYES_HAM(-3.00)[100.00%];
-	NEURAL_HAM_LONG(-1.00)[-1.000];
-	MID_RHS_NOT_FQDN(0.50)[];
-	NEURAL_HAM_SHORT(-0.20)[-1.000];
-	MIME_GOOD(-0.10)[text/plain];
-	ARC_NA(0.00)[];
-	MISSING_XM_UA(0.00)[];
-	FROM_HAS_DN(0.00)[];
-	TO_DN_SOME(0.00)[];
-	MIME_TRACE(0.00)[0:+];
-	RCVD_VIA_SMTP_AUTH(0.00)[];
-	RCVD_COUNT_THREE(0.00)[3];
-	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
-	FROM_EQ_ENVFROM(0.00)[];
-	RCPT_COUNT_THREE(0.00)[4];
-	TO_MATCH_ENVRCPT_ALL(0.00)[];
-	RCVD_TLS_LAST(0.00)[];
-	DBL_BLOCKED_OPENRESOLVER(0.00)[imap1.dmz-prg2.suse.org:helo,illinois.edu:email,checkpatch.pl:url,suse.com:email]
-X-Spam-Level: 
+References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
+ <20261216-drm_bridge_bindings-v1-2-6d6239c260c0@redhat.com> <ayJVeOpTX4WHNHdR@houat>
+In-Reply-To: <ayJVeOpTX4WHNHdR@houat>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Wed, 16 Dec 2026 16:43:25 +0100
+X-Gm-Features: Aa3M54rFxdyWy5RrlbM3HSHqwoBC8Fg8fEVSjXz61lKPjqlFLrBYGymz9Gq9Buk
+Message-ID: <CANiq72nAY5z=SJTVr3YQo_kxkV+Okrj7JVNE0hidBrjn9hENaA@mail.gmail.com>
+Subject: Re: [PATCH 2/7] rust: drm: add connector abstraction
+To: Maxime Ripard <mripard@kernel.org>
+Cc: Albert Esteve <aesteve@redhat.com>, Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, 
+	Gary Guo <gary@garyguo.net>, =?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Alice Ryhl <aliceryhl@google.com>, Trevor Gross <tmgross@umich.edu>, 
+	Danilo Krummrich <dakr@kernel.org>, Daniel Almeida <daniel.almeida@collabora.com>, 
+	Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+	=?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Igor Korotin <igor.korotin@linux.dev>, rust-for-linux@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, luca.ceresoli@bootlin.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Mon 14-12-26 17:35:25, Weidong Wang via B4 Relay wrote:
-> From: Weidong Wang <weidongw@illinois.edu>
-> 
-> udf_encode_fh() stores the child inode's i_generation in
-> parent_generation. udf_fh_to_parent() checks that field against the
-> parent inode's i_generation, which is the per-inode i_unique, so the
-> check fails with -ESTALE whenever the two differ and the parent of a
-> connectable handle cannot be resolved. Store the parent's generation.
-> 
-> Found by a static analysis tool.
-> 
-> Fixes: b0b0382bb490 ("->encode_fh() API change")
-> Signed-off-by: Weidong Wang <weidongw@illinois.edu>
+On Wed, Dec 16, 2026 at 10:17=E2=80=AFAM Maxime Ripard <mripard@kernel.org>=
+ wrote:
+>
+> I'm a bit uneasy with duplicating these two enums. It's not a big deal
+> because both are uapis and won't change, but they might be extended in
+> the C code, and we forget to update them in Rust.
+>
+> Is it something bindgen can deal with?
 
-Thanks! I've added the patch to my tree.
+The duplication is bad, yeah. We have been thinking about this for a
+while (and better Rust <-> C `enum`s in general, including
+auto-generating the fallible/panicking/unchecked conversions):
 
-								Honza
+  https://rust-for-linux.zulipchat.com/#narrow/channel/288089-General/topic=
+/Enum.20handling/near/392620696
+  https://github.com/rust-lang/rust-bindgen/issues/2646
 
-> ---
-> The fix and the changelog were drafted with AI assistance (Claude Code,
-> with a second review by OpenAI Codex), then reviewed by the submitter.
-> 
-> Testing:
-> - Compile-tested on x86_64 (allmodconfig, W=1): fs/udf/namei.o; no new
->   warnings.
-> - checkpatch.pl --strict: no errors or warnings.
-> ---
->  fs/udf/namei.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/fs/udf/namei.c b/fs/udf/namei.c
-> index 42d000fe9d6b..c6c0f1c55daf 100644
-> --- a/fs/udf/namei.c
-> +++ b/fs/udf/namei.c
-> @@ -999,7 +999,7 @@ static int udf_encode_fh(struct inode *inode, __u32 *fh, int *lenp,
->  		location = UDF_I(parent)->i_location;
->  		fid->udf.parent_block = location.logicalBlockNum;
->  		fid->udf.parent_partref = location.partitionReferenceNum;
-> -		fid->udf.parent_generation = inode->i_generation;
-> +		fid->udf.parent_generation = parent->i_generation;
->  		*lenp = 5;
->  		type = FILEID_UDF_WITH_PARENT;
->  	}
-> 
-> ---
-> base-commit: 741be8d29b7ed4f9410ff8e70589e93b816f150a
-> change-id: 20261214-kbug-l3197-20980cb3306b
-> 
-> Best regards,
-> --  
-> Weidong Wang <weidongw@illinois.edu>
-> 
-> 
--- 
-Jan Kara <jack@suse.com>
-SUSE Labs, CR
+It will still take time, since it even it if lands, we need to wait
+for the minimum version to get into Debian Stable.
+
+Meanwhile, I had a workaround on the kernel side that catches new
+variants at build time which we could revive, but it requires a second
+`bindgen` pass which isn't great:
+
+  https://lore.kernel.org/rust-for-linux/CANiq72mgeVrcGcHXo1xjaRL1ix3vUsGbt=
+k179kpyJ6GAe9MMVg@mail.gmail.com/
+
+We would need an actual C `enum` for that, though, i.e. not `#define`s.
+
+In any case, I would use the constants from `bindings` here instead of
+the literals.
+
+Cheers,
+Miguel
