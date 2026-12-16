@@ -1,82 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.39
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437238;
-	b=oDhUFkSesupXlj/Zb2sF6vODTa2VUUHtyNVmLgdMWPbZuRVbxO6wnMtT3kiDR0uYu4RJ
-	 fyL43GrX5CG8n7elAr02zZhXMgoSSuzwQE1RhddTXOnJRyG1WIOQbJx3qdAf67Y2x3Oan
-	 gtMFVLQhCqwog+Y8cVAp4uijHj8T9Oohq2u1UwEmv16YrOoWrMWE1XqThLi11mYk2k4L7
-	 tZVcLmrc5F6b8wqKTuvq7rDiFWS1Eye0eUs4HJk7ZvQ9Q/dAB4VfOMJdOQqaSWeLhuS/A
-	 VGuhiCENpKKZ8c+PMEhLqM0KUoFcbJ9Iq3muG9N/8a3aV4OIvhmgT7ZNxSiNpxsn6nA==
+	t=1797437245;
+	b=PX1R6c8aboKVkQZhL5J9Jm8krX6UPALRSlOSeHbfNhzrodqY4gNlbAuH82O3OUiAT6D/
+	 JRRCtrSNgVY5giQ5GLh//03yHyLs5dVm7SYmPfnqnMviRqf5KQ6AtU2eRwbv1y4FHQIHM
+	 7zeevAqU6fC7SMXU88tcWwKHZiAdUAUcGoLvAAmccssxwO0xwRMx7pp6E8rfk70GMGDqL
+	 GIcOXO1dR/Gn/N3sG7g2meoFWS9D4ZzOKbbJU5b+PaPaUSJ5VoOtLXS8aUh+MJ0b0PvwQ
+	 hqGX+qF/qj7slwqQFJc/ITYQ4M4Okntfmn91e888gxLa3Vik+flwmsgF1rlf1fV9+YA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437238;
-	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
-	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
-	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437245;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=vcV06Cw5MM+ygPQaiflD4DV1gjcDKmWkLItcGLgHR7s=;
-	b=zX54bmYC2d5QKKQ4edgVssbFFTpCjOcDkUvwwn0aoQgnnJ3ZtRDOSdiWeGJNvN6m+pW4
-	 cHS1JevPTZlTDYc381mw5+rOgwTR4nD2WtpMsAJto8H9lKKBFLHZx7y1AgYar037VVQfG
-	 QRb7RB+JgNglvSZJ6BLo6/EiRPTI2ZboZv56oKMpuWjXxBS/R4Y9WS2y5fmzg3VZ33AG4
-	 WVOaIOAQPFv7G/fFht4qIzQ3mDP4qGkmTu4xuIGzpxqWG3NevAXuPvtpaiZ4KbX+HZfjM
-	 rGDJOIpZZvYPKczt6XhZ3+9+x9Rvk4K9SiCtzEkWZ6S1Cvmuw2q4TBFGyB/C41RNodg==
+	bh=KLnKxVA+mh5sGpQX8LSTTEkffYnSdCCm+Ju1TsrBBGQ=;
+	b=N0atwUHIQLvywouTcrgytR3DF6VLIf2ANTGk58/9I7JelIhFX86XdCdCITxjLK3hDMMo
+	 Roj6SLS6kf6jve6axSb/lz+GO3PFrx/N6wT4n3tn7Siug8Zv6LC9hK902sR7Fx8oj5Tcq
+	 jFaaXalLrKUJOVOSiNjzG+S/a0U24FpImTVdsXyOYXnee4ERQ9Lr17izSxD1rdoxMvQAX
+	 CdqLGAAiZcilkcddGiRtn8vfTt7LWSFsDfwOLgcFdrQ0uJtpxTK1uwhSi04A+YPpGwwj2
+	 j7S2X4hVS9TnHFQ6L0J+EyVcfC2o93jcjdcnxvGGxLOcdyI1DcU3GKtjPGl02UIYorw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=skku.edu;
-	spf=pass smtp.mailfrom=skku.edu;
-	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=PkSzb6vL;
-	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=NgfFgAAI;
-	arc=none smtp.remote-ip=125.209.209.39
-Received: from cvsmtppost101.wmail.worksmobile.com (cvsmtppost101.wmail.worksmobile.com [125.209.209.39])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U41RH9db;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 406CE60A3828
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:07:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 406CE60A3828
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9725606A688;
+	Wed, 16 Dec 2026 16:07:24 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=PkSzb6vL;
-	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=NgfFgAAI
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
-	s=s20171120; t=1797437230;
-	bh=NLsC1xeZ++Nqr+7+qHBFS0e36HgpS5ZmE31RY8l1v40=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=PkSzb6vLECQA4Sxki5mvZaE7tjPi+VjawdJ00BVGNyy3McbrxVNCKyv/GkKAAQgbn
-	 R96phAkRGXXr9pEg7TiDOnrezXAypiX1aIygZfadVgLrhpgAd507rUMeVuVRbwLEZV
-	 svtZIFFK+MidmhX0jlG2uZEsV2G3TbzLuO9nRbaIygoW7WToWKJS9KrPkgK1twbxdg
-	 /63PSrSSLZPACktYIk1DemVmsPI76MwnCZMPLMRHi7Zty4m2cE4vq4ddA/0VxIe7/K
-	 tXLXtJQwmeP0FOsSokxML2FtfGkJ3OjeO023APbTXSP5YE4hTwojJEtsNJDQxEWzqK
-	 VThkudne0zAGw==
-Received: from kr1-hmac-real-7 ([10.174.201.129])
-  by cvsmtppost101.wmail.worksmobile.com with ESMTP id 4JTrgla9RM+BhFGnSbLAdg
-  for <linux-kernel@vger.kernel.org>;
-  Wed, 16 Dec 2026 16:07:10 -0000
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
-	t=1797437230; bh=NLsC1xeZ++Nqr+7+qHBFS0e36HgpS5ZmE31RY8l1v40=;
-	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
-	 X-Works-Security;
-	b=NgfFgAAINLCeWFegrlHNl6BLjeHTR8thwF0M1638Zq56udLf+CYopGQlR2mL8fyxk
-	 zdEjiz5eAUoiRt9qfSDnu96YFEMFzbpkT7GX8TeQJ5cNPd41d5hq9saueUQZcdRQ+o
-	 D4fZNLdezB+gfItqgpaiLlh9RRrQtGnurI3YYOR00yIVa76H/YkV18NFxDglZmpi0z
-	 WrmUyqg06ckSgkcT9WYMzB0bBcGQk+3WLdeNsTIG14eiRXZGnCOMqMZPzGcbSkZhoE
-	 ssXkq9T+XNPNawdiLwOuhw9OYMHM37sVjcYi6u/wOEEaRM0JY2jIn2Jp7X4mzyIRUr
-	 nw0EiD/jS8f7w==
-X-Session-ID: FFkDJhBmTLObo005dXuXdA
-X-Works-Send-Opt: w/bXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA3YKxM/axKmKo2rFBwYjAg=
-X-Works-Smtp-Source: YZYmFAblFqJZ+HmmKq2d+6E=
-Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
-  by cvnsmtp103.wmail.worksmobile.com with ESMTP id FFkDJhBmTLObo005dXuXdA
-  for <multiple recipients>
-  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
-  Wed, 16 Dec 2026 16:07:10 -0000
-From: Kyuwon Cho <kyuwon.cho@skku.edu>
-To: Dave Kleikamp <shaggy@kernel.org>
-Cc: jfs-discussion@lists.sourceforge.net,
-	linux-fsdevel@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH RESEND] jfs: validate extended attribute entries before use
-Date: Thu, 17 Dec 2026 01:07:09 +0900
-Message-ID: <179743653919.1705249.6871730528570450292@skku.edu>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=U41RH9db
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 57C5C1F00936;
+	Wed, 16 Dec 2026 16:07:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797437244;
+	bh=KLnKxVA+mh5sGpQX8LSTTEkffYnSdCCm+Ju1TsrBBGQ=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=U41RH9db0a1JsBW2oZqGlSf5q4RNar2h+YHjYns6TzFXvnXF8Sl+MxSl8alixzO8/
+	 gGVdgCh/g18kzNXPHFzMn3Xt9pR1ZAvII04po7z8JuxpiIgizL/Z9XdgR0dcSFtPNg
+	 rHynHqXcWrxKxQDD9HtClqSjDEZ8vXzFKCFWIBtNCPwRYWk/slQFfB+1W+nHardTP2
+	 RQFXMZOILF9j7ltRImhGUCI3hBdEus0mNdHgaNWJrdWxa/PA8c//BwsKPqyngOAe5g
+	 nLigWVYHmeaJytMml60SLr7yLNF1AN+j1TsmFskXyQyYtIb1nERL5tOmLNEQNfJpZ7
+	 G8+x1wrAFAPZQ==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>, "Tzvetomir Stoyanov (VMware)" <tz.stoyanov@gmail.com>, Donggeun Yoo <donggeunyoo.kernel@gmail.com>, linux-kernel@vger.kernel.org
+Subject: [PATCH v4 4/6] tracing/trigger: Roll back trigger-mode refs on register failure
+Date: Thu, 17 Dec 2026 01:07:21 +0900
+Message-ID: <20261216144524.46878-5-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261216144524.46878-1-mhiramat@kernel.org>
+References: <20261216144524.46878-1-mhiramat@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,90 +58,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-ea_get() verifies that the size in the extended attribute list header
-matches the size recorded in the inode, but it does not validate the
-individual entries.  A malformed value length can therefore make
-NEXT_EA() step beyond the end of the list.  During replacement,
-__jfs_setxattr() then derives a negative list size and writes outside the
-attribute buffer:
+In trace_event_trigger_enable_disable(), when enabling trigger mode,
+file->tm_ref is incremented and EVENT_FILE_FL_TRIGGER_MODE_BIT is set
+before calling trace_event_enable_disable(file, 1, 1). If that call
+fails, file->tm_ref and EVENT_FILE_FL_TRIGGER_MODE_BIT are left leaked.
 
-  BUG: KASAN: slab-out-of-bounds in __jfs_setxattr (fs/jfs/xattr.c:764)
-  Write of size 1 by task test/115
-  Call Trace:
-   __jfs_setxattr (fs/jfs/xattr.c:764)
-   __jfs_xattr_set (fs/jfs/xattr.c:941)
-   __vfs_setxattr (fs/xattr.c:223)
-   vfs_setxattr (fs/xattr.c:344)
-   file_setxattr (fs/xattr.c:672)
+This leak allows a subsequent trigger registration on the same file to
+bypass trace_event_enable_disable() (and TRACE_REG_REGISTER) via the
+refcount fast path (tm_ref > 1), leaving a trigger attached to an
+unregistered event.
 
-Walk the list after reading it and reject entries whose header or
-calculated size extends past the recorded end.
+Reproducer (using trace-events-sample module to fail register_fprobe()):
 
-Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+  cd /sys/kernel/tracing
+  modprobe trace-events-sample
+  echo 'f:fprobes/testfp sample_timer_cb' >> dynamic_events
+  rmmod trace-events-sample
+  mkdir instances/B
+  echo 'traceon' > instances/B/events/fprobes/testfp/trigger
+  echo 'traceon' > instances/B/events/fprobes/testfp/trigger
+
+Before:
+  After the first failed trigger write (-ENOENT), the second
+  `echo 'traceon' > .../trigger` bypasses TRACE_REG_REGISTER via
+  tm_ref > 1 and erroneously succeeds (exit status 0).
+
+Expected:
+  Both `echo 'traceon' > .../trigger` writes fail with -ENOENT.
+
+Clear EVENT_FILE_FL_TRIGGER_MODE_BIT and decrement file->tm_ref when
+trace_event_enable_disable(file, 1, 1) returns an error.
+
+Note that until the following hist and eprobe patches are applied,
+event_hist_trigger_parse() (see commit 92383cef6679 ("tracing: Undo the
+registration when enabling the histogram trigger fails")) calls
+event_trigger_unregister() on failure and enable_eprobe() ignores
+registration failure, both of which can underflow file->tm_ref and
+file->sm_ref.
+
+Fixes: 85f2b08268c0 ("tracing: Add basic event trigger framework")
+Cc: stable@vger.kernel.org
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
 ---
-RESEND: no code changes; the Assisted-by trailer is dropped. The first
-posting on 1 Dec 2026 went only to jfs-discussion, which lore.kernel.org
-does not archive, so this adds linux-fsdevel and LKML. It still applies
-to mainline 0f2b538a0e69.
+Changes in v4:
+ - Split trace_events_trigger.c trigger-mode rollback out of v3 [4/4]
+   into a separate patch and update the reproducer and description.
 
-The issue was found by an LLM-guided test generator that we are
-developing as a research prototype.  The reproducer creates a user
-extended attribute on a fresh 64 MiB JFS image, unmounts the image,
-changes the packed entry's value length to 0xffff, remounts it, and
-replaces that attribute.  The replacement writes outside the attribute
-buffer.  With the patch JFS rejects the malformed entry and no KASAN
-report occurs.
+ kernel/trace/trace_events_trigger.c | 4 ++++
+ 1 file changed, 4 insertions(+)
 
-Found and tested on mainline fe6ff8d5d675 (v7.4-rc5, with KASAN);
-the patch is against mainline 19cc08c1a6a6.
-
- fs/jfs/xattr.c | 23 +++++++++++++++++++++++
- 1 file changed, 23 insertions(+)
-
-diff --git a/fs/jfs/xattr.c b/fs/jfs/xattr.c
-index dcc4a69d44fe..86cbf2f01db1 100644
---- a/fs/jfs/xattr.c
-+++ b/fs/jfs/xattr.c
-@@ -406,6 +406,23 @@ static int ea_read(struct inode *ip, struct jfs_ea_list *ealist)
- 	return 0;
- }
- 
-+static bool ea_list_valid(struct jfs_ea_list *ealist, int size)
-+{
-+	struct jfs_ea *ea;
-+	char *end = (char *)ealist + size;
-+
-+	if (size < sizeof(*ealist))
-+		return false;
-+
-+	for (ea = FIRST_EA(ealist); (char *)ea < end; ea = NEXT_EA(ea)) {
-+		if (end - (char *)ea < sizeof(*ea) ||
-+		    EA_SIZE(ea) > end - (char *)ea)
-+			return false;
-+	}
-+
-+	return (char *)ea == end;
-+}
-+
- /*
-  * NAME: ea_get
-  *
-@@ -573,6 +590,12 @@ static int ea_get(struct inode *inode, struct ea_buffer *ea_buf, int min_size)
- 		rc = -EIO;
- 		goto clean_up;
- 	}
-+	if (!ea_list_valid(ea_buf->xattr, ea_size)) {
-+		jfs_error(sb, "invalid extended attribute entry\n");
-+		ea_release(inode, ea_buf);
-+		rc = -EIO;
-+		goto clean_up;
-+	}
- 
- 	return ea_size;
- 
+diff --git a/kernel/trace/trace_events_trigger.c b/kernel/trace/trace_events_trigger.c
+index 96203ba72ab9..34943c648fa8 100644
+--- a/kernel/trace/trace_events_trigger.c
++++ b/kernel/trace/trace_events_trigger.c
+@@ -610,6 +610,10 @@ int trace_event_trigger_enable_disable(struct trace_event_file *file,
+ 			return ret;
+ 		set_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
+ 		ret = trace_event_enable_disable(file, 1, 1);
++		if (ret < 0) {
++			clear_bit(EVENT_FILE_FL_TRIGGER_MODE_BIT, &file->flags);
++			atomic_dec(&file->tm_ref);
++		}
+ 	} else {
+ 		if (atomic_dec_return(&file->tm_ref) > 0)
+ 			return ret;
 -- 
 2.43.0
 
