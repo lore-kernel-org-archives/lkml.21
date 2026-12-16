@@ -1,58 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=113.46.200.224
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797392193;
-	b=cLKrN0/PfIJRGo8DIz4VHoGKc48DkNSUvEf8TfTVwdDpm9IvfKZ6K1YdP+2mIImTo5xj
-	 +iVlH6Uwm9rzooLf3e/erKXI/to3V9lNKzCICX1Tj2sznfHlWOu11oGwVL4aeZwL7f4kr
-	 gi898z6MyFUBt+9Lvb8eAMWV9RkF+KTymonNhnnw1VCGtMQu/J7V5T/GnGcxbOI0wAWIW
-	 UvR+F2UcVWGhCpuS5tzvJ3QdJOpnFn9AdXl5b/ehGxQ0PcSQuiDaHXNbnZY5/y96vtdNg
-	 b5kpVUGZWWmB47fXqASUvHbY9E8m+lFPK7jDKJeZL0WZ9dk33i9sdAIWCyWRXEG8vuw==
+	t=1797392221;
+	b=1SADqi2d1sSLuEtJqontGUpPHbjUvYazYXrmu6osRlpiajr/oAFVX4IDlVk3uGVenABw
+	 6Vwo+V9c/hr+UHkyDSsE6V7wG9Oqqd6ysI5sKDZFmto7oSBSvJSD6i+d+3gtmdVZqrsC0
+	 dR7oV8NgOcOHBiu/Q5wf4InC/zRni1yenuYeo88nVie/z0XHvPGo5kWoJFcS4Ins/BTfC
+	 EiU6IWiuclEWjzPl3v27+EEgDNE9k/t7Vc+F8Il9rcrK9giTQ2r8sGoW4g1+k+O2ugocW
+	 Rd4D7/M1Ydm2KLH496YTSvGJTxDfq4Hs218sFweQ1tw6xk2PXVhmXAaTAQPYtLJOFmA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392193;
-	h=DMARC-Filter:dkim-signature:Received:Received:Received:Message-ID:
-	 Date:MIME-Version:User-Agent:Subject:To:CC:References:From:
-	 In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=n/cT75nMrNuoyWT2KyEbWMzsfUSZRzFeaRqs7NeDDxg=;
-	b=b/JuSejorttTrikopxIWQ68LY5Uo7DhYPEXBRQRDVRvZQfwT1hBWFUTFq+sMKi6NfheF
-	 FHQrHZbCR8ewG4rcfpVBPx1A81uRJbwspoFq5j7US40wIzQ8BpZWjZz/oKlCmXSPihxU2
-	 +F7dGDoEvsQpgZjILCVKKl8MxwerUg8rAX+/ArdPUANisqblca6bczJhQdwvppfpUt8IP
-	 aZUSjIfVnBukCBTrU6mBySoRaucKBYeQo9rbUi2lfmzwEzdbGqWd6CMxcMdwDSnouXMzG
-	 2Z4mbXL1VnXIBcBujUnh//mFcWZrFNdBaz6GskKW40NR+dkh+iZlua3ZLcJuQ6NL+gg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797392221;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=p/6m1cAVFsbzZLeH+5f5zDrKoPJBpyByaGoDWjjVf+U=;
+	b=kKgp40gjk7zFdXxrCWAvr0s0F5tV5my1Y8ccZ3lfo9rRzmEsYJeInAg56VAebDiCSTBC
+	 DaEQE2BDdN32rbadeGjPh19pLM/3UmkB4vwBqOA64IJcdqCJuryXCROS90ErKyQpb7Wx0
+	 LG/jvawnmTSDyKAZNYEu0MMUu0cR+H03MXrL56xLphvkgEZOoedLnJUnTOYhHCBOJu62/
+	 pkFS36MvgUeWpuf2sxH9Q4xqq6TNj5jThcGYK4O5YWWD3zoN03tclgGC7jxsNm+HP1YNz
+	 e2IJ1LGOCIr0ZTgCxYfZ8KokNSlmPbxzeetJ4y5LhjPrJMWUNhvHHBh2nTnLR6vcTug==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=huawei.com;
-	spf=pass smtp.mailfrom=huawei.com;
-	dkim=pass header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=taI+nvor;
-	arc=none smtp.remote-ip=113.46.200.224
-Received: from canpmsgout09.his.huawei.com (canpmsgout09.his.huawei.com [113.46.200.224])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hPfBjex2;
+	arc=none smtp.remote-ip=209.85.210.172
+Received: from mail-pf1-f172.google.com (mail-pf1-f172.google.com [209.85.210.172])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4082C606A324;
-	Wed, 16 Dec 2026 03:36:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4082C606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=huawei.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=huawei.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CB80D606A322
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:37:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CB80D606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=huawei.com header.i=@huawei.com header.a=rsa-sha256 header.s=dkim header.b=taI+nvor
-dkim-signature: v=1; a=rsa-sha256; d=huawei.com; s=dkim;
-	c=relaxed/relaxed; q=dns/txt;
-	h=From;
-	bh=n/cT75nMrNuoyWT2KyEbWMzsfUSZRzFeaRqs7NeDDxg=;
-	b=taI+nvorijkMNRuS4oicZ5y6eqEbGMMeRT2Eh110kpPW1vbH29e4Ku7EabcmauYsNvlAv/g0b
-	jcWOBj3Lw8lmnwdS4zJCY7Plf16dfZzVPN2hPoaKg9TzVmfZ+mAi4nSLhB10C6KIwkEU/qrX31q
-	nOX8fFhAFbSDUezfXs7PM8E=
-Received: from mail.maildlp.com (unknown [172.19.163.127])
-	by canpmsgout09.his.huawei.com (SkyGuard) with ESMTPS id 4jq00P6wrTz1cyPF;
-	Wed, 16 Dec 2026 11:34:45 +0800 (CST)
-Received: from kwepemk300018.china.huawei.com (unknown [7.202.194.246])
-	by mail.maildlp.com (Postfix) with ESMTPS id 9192E40561;
-	Wed, 16 Dec 2026 11:36:24 +0800 (CST)
-Received: from [10.82.5.125] (10.82.5.125) by kwepemk300018.china.huawei.com
- (7.202.194.246) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.56; Wed, 16 Dec
- 2026 11:36:23 +0800
-Message-ID: <c6a14184-2e3a-4e83-81aa-04f97ae376f2@huawei.com>
-Date: Wed, 16 Dec 2026 11:36:22 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hPfBjex2
+Received: by mail-pf1-f172.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so665183b3a.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 19:37:00 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797392220; x=1797997020; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=p/6m1cAVFsbzZLeH+5f5zDrKoPJBpyByaGoDWjjVf+U=;
+        b=hPfBjex2XVvRwT4QmXzEC6HHu7h5sAqZsM3Y8lx8kWMC1hGqUCIHn5ILb/Q40arEZ7
+         hfcLpV1sXN3ZA0kssPHJPKXAy5jvN5vmv5SUrvqpjSGXPDSaxafQhtTlg4+2vtbYW8iG
+         qbG3F3fSu3rHkuV1FVXcGFOughSGZQXcf4HKUpuAWpMWYvAVMAIDAj5rLIJRMLIHSZr9
+         xiLyE7O7r9l3/FKXek0pfFISN1jnEqe097fKELWrSKGZPCQ706kVC55LgIBIvt7d7s/q
+         hiwoYcQhp4CFhvPSL99XE5xueGq4Oz71odxTHXFbT0pzDzT7RagHqNRoc/FPASCWTo1N
+         P+UQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797392220; x=1797997020;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=p/6m1cAVFsbzZLeH+5f5zDrKoPJBpyByaGoDWjjVf+U=;
+        b=xwPrJJFRBwIAEvmBk2H7BmnuAZ8FelBUkCTRrdfEwKpZzKhy3CPYzsHU6TDb6WMW1g
+         kgg6I+xawJjIs+KRjOYmWht999U2t8EFjV7YQ034Ht6QkP6G6m5a98fDQ2Yv55/gyOdD
+         AG7OJtymqiVnQv00zKhoOopI64iGPTKkLSb6FdFpAsfYE5uXzBn6+vnu+I6G+2xhmzAy
+         LVuCw3XtRsyuvDHjAQN8W+yOx9UEpmzXPN1LfjBNCImVUIWibmhf+dYK+PFNWpyvfjaC
+         V97EpGasZksutP0Yc1CBnFi2MESlCaj7fzZHFm5TE0O1cH06Yqef0v/2VJbeaF+LjUKB
+         4z7w==
+X-Forwarded-Encrypted: i=1; AL+hErE9LNNnFOVvDrdLioaRISKxD4zhXwNFPIm6fDbnZTTIH2vjrfXCnQsqwFmRW2kNAB1GKyZafS0yOTp3yoo=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGre6D+0uDVBiJp5f+CIZYjl3gd+U3ziPcqDLyXPrivBK0nEiis
+	d02TeAgAvyuk3xm7USF55GpS7NXt9IoPcpU+oyPYqkXVL+u6G/3J8bKa9uTNXAi5xw==
+X-Gm-Gg: AZFdTZdazRwkGbv8/68g9a9MEBGneiD7/3ZZh4WOZFOAgWJf53JQpldUFkyySI5Fb0t
+	N8MocIAndm4/CrXtYyXXBfCRMQyEkK6UyPLNVeOywAYXV60WJ9BWO8zgDbnZkOR9DGX7n4sbMlD
+	42lK5hUbO0PYOwE34cjtjHyTgOuDm5T85K+K3/1br/CEFOAdAF/KqyVdCmXHg0ZXLhRIlyms/ZF
+	bo3UsSP9+r4M1AQaWshMa2WMuijr/hQMwu1V5oSrxHzxf8zJ3nRv0c+so8kT/MiSIcZGY2PPk8x
+	DyMrECd1WTCsRSUjM0JIBacxVqzugev50WiXQPqbZ3WHjFRj1br9+jywy1lkaTpomFATf4UwJ43
+	tjlieQZntB+UNRdRw+SXVm//AirBVe8UpfCTEC/D+Bh87HmFVGkE8Mf/dYMk+CYbOF1UJd4oWI0
+	eXKcTYjLp6XY0aKWdiO1g54wJ6pTJKMAJo9q+KHqjsHnBtENsbgXJyQbR/3Mg+4/pPw9Qjb0J6y
+	yrgvUo7RHrNmWkMMuqxfCC9hn6bCUSlNPApJUORFRQsqWcTIqEvXWFymkqid1mymJ8/ybaY3g9c
+	kGidenNz7YjYlr3MUq2ci7JoWlEGLhBzMdpNl09xVfFLXqMJwG0pgvFY6nKzjKP6NxRXEWsOc0C
+	5
+X-Received: by 2002:a05:6a00:800c:b0:88b:9eca:951a with SMTP id d2e1a72fcca58-8f0a0586d10mr749044b3a.1.1797392220091;
+        Tue, 15 Dec 2026 19:37:00 -0800 (PST)
+Received: from Jinwoo-Park.tailf4dc5a.ts.net ([220.73.47.51])
+        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7ab74110sm3487585b3a.57.2026.12.15.19.36.57
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 19:36:59 -0800 (PST)
+From: Jinwoo Park <jinwoopark2202@gmail.com>
+To: Steven Rostedt <rostedt@goodmis.org>,
+	Masami Hiramatsu <mhiramat@kernel.org>
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	linux-trace-kernel@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Jinwoo Park <jinwoopark2202@gmail.com>,
+	stable@vger.kernel.org
+Subject: [PATCH] tracing/syscalls: Zero the padding of perf syscall event records
+Date: Wed, 16 Dec 2026 12:33:48 +0900
+Message-Id: <20261216033348.1971-1-jinwoopark2202@gmail.com>
+X-Mailer: git-send-email 2.34.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,408 +99,77 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v5 8/8] selftests/lsm: add lockdown securityfs test
-To: Cai Xinchen <caixinchen1@huawei.com>,
-	<nicolas.bouchinet@oss.cyber.gouv.fr>, <xiujianfeng@huawei.com>,
-	<paul@paul-moore.com>, <jmorris@namei.org>, <serge@hallyn.com>,
-	<shuah@kernel.org>, <kalevi@kolttonen.fi>, <maguicai@kylinos.cn>
-CC: <linux-security-module@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
-	<linux-kselftest@vger.kernel.org>, <bpf@vger.kernel.org>,
-	<lujialin4@huawei.com>
-References: <20261207114433.2340643-1-caixinchen1@huawei.com>
- <20261207114433.2340643-9-caixinchen1@huawei.com>
-From: Xiu Jianfeng <xiujianfeng@huawei.com>
-In-Reply-To: <20261207114433.2340643-9-caixinchen1@huawei.com>
-Content-Type: text/plain; charset="UTF-8"; format=flowed
-Content-Transfer-Encoding: 7bit
-X-ClientProxiedBy: kwepems200001.china.huawei.com (7.221.188.67) To
- kwepemk300018.china.huawei.com (7.202.194.246)
+Content-Transfer-Encoding: 8bit
 
-On 12/7/2026 7:44 PM, Cai Xinchen wrote:
-> Add a kselftest for the lockdown securityfs interface.  The fixture
-> checks the exact status format documented in
-> Documentation/ABI/testing/securityfs-lockdown and derives the active
-> level from it.  The tests reject unknown levels, verify that an already
-> locked down kernel neither accepts the current level nor a lower one,
-> and check that the level can be upgraded.  The fixture skips when
-> lockdown is not enabled or the status cannot be read, when not run as
-> root, or when the file cannot be opened for writing.
-> 
-> The upgrade test irreversibly raises the lockdown level, so it only runs
-> when LOCKDOWN_TEST_UPGRADE=1 is set; the other tests run by default.
-> Run "make -C tools/testing/selftests/lsm run_lockdown_test" to run all
-> of them, preferably on a disposable test system.  The upgrade test runs
-> before the tests that expect an already locked down kernel, so they do
-> not run at the none level.
-> 
-> Enable CONFIG_SECURITY_LOCKDOWN_LSM and its EARLY variant in the
-> selftest config fragment, so that the lockdown LSM is ordered in even
-> when another fragment pins CONFIG_LSM without it, and the test has
-> something to exercise.  Note that the LSM selects MODULE_SIG when
-> modules are enabled, and MODULE_SIG_ALL then defaults to signing all
-> modules, so merging the fragment adds the module signing build
-> dependencies.
-> 
-> Use the shared file read helper from common.c instead of duplicating
-> it, and share the read, root and writability checks between the tests
-> through a fixture setup.
+perf_syscall_enter() and perf_syscall_exit() build their record in the
+per-CPU buffer returned by perf_trace_buf_alloc(). That buffer is shared
+by the perf handlers of all tracepoints and is not cleared between uses:
+perf_trace_buf_alloc() only zeroes the trailing u64.
 
-The whole commit message looks a bit too verbose to me, Would you be
-okay with trimming it down?
+On 64-bit, struct syscall_trace_enter and struct syscall_trace_exit have
+a 4 byte hole between 'nr' and the first 8 byte member. Neither handler
+writes it, so the record keeps whatever an earlier tracepoint record left
+at that offset, for example the upper half of a kernel pointer.
 
-> 
-> Reported-by: Guicai Ma <maguicai@kylinos.cn>
-> Closes: https://lore.kernel.org/r/20261127021029.2562038-1-maguicai@kylinos.cn/
+Syscall events are TRACE_EVENT_FL_CAP_ANY, which lets an unprivileged,
+task bound event use PERF_SAMPLE_RAW on them, and the raw record is
+copied to the ring buffer as is. The stale bytes therefore reach user
+space.
 
-Please don't use Reported-by/Closes for issues that came up during
-review of an earlier version of this series. As I understand it, those
-two tags are meant for reports of bugs in existing upstream code.
+Clear the fixed part of the record before filling it in.
 
-> Suggested-by: Guicai Ma <maguicai@kylinos.cn>
-> Suggested-by: Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>
-> Signed-off-by: Cai Xinchen <caixinchen1@huawei.com>
-> ---
->   tools/testing/selftests/lsm/Makefile        |   8 +-
->   tools/testing/selftests/lsm/common.c        |  45 ++++-
->   tools/testing/selftests/lsm/common.h        |   2 +
->   tools/testing/selftests/lsm/config          |   2 +
->   tools/testing/selftests/lsm/lockdown_test.c | 202 ++++++++++++++++++++
->   5 files changed, 249 insertions(+), 10 deletions(-)
->   create mode 100644 tools/testing/selftests/lsm/lockdown_test.c
-> 
-> diff --git a/tools/testing/selftests/lsm/Makefile b/tools/testing/selftests/lsm/Makefile
-> index 3f80c0bc093d..e8b3e2966e5f 100644
-> --- a/tools/testing/selftests/lsm/Makefile
-> +++ b/tools/testing/selftests/lsm/Makefile
-> @@ -6,12 +6,18 @@ CFLAGS += -Wall -O2 $(KHDR_INCLUDES)
->   LOCAL_HDRS += common.h
->   
->   TEST_GEN_PROGS := lsm_get_self_attr_test lsm_list_modules_test \
-> -		  lsm_set_self_attr_test
-> +		  lsm_set_self_attr_test lockdown_test
->   
->   include ../lib.mk
->   
->   $(OUTPUT)/lsm_get_self_attr_test: lsm_get_self_attr_test.c common.c
->   $(OUTPUT)/lsm_set_self_attr_test: lsm_set_self_attr_test.c common.c
->   $(OUTPUT)/lsm_list_modules_test: lsm_list_modules_test.c common.c
-> +$(OUTPUT)/lockdown_test: lockdown_test.c common.c
-> +
-> +# The upgrade test changes the machine's lockdown level, so only run it
-> +# when explicitly requested.
-> +run_lockdown_test: all
-> +	export LOCKDOWN_TEST_UPGRADE=1; $(call RUN_TESTS, $(OUTPUT)/lockdown_test)
->   
->   EXTRA_CLEAN = $(OUTPUT)/common.o
-> diff --git a/tools/testing/selftests/lsm/common.c b/tools/testing/selftests/lsm/common.c
-> index 927dce4f04cb..a94df4afd188 100644
-> --- a/tools/testing/selftests/lsm/common.c
-> +++ b/tools/testing/selftests/lsm/common.c
-> @@ -7,6 +7,7 @@
->   
->   #define _GNU_SOURCE
->   #include <linux/lsm.h>
-> +#include <errno.h>
->   #include <fcntl.h>
->   #include <string.h>
->   #include <stdio.h>
-> @@ -50,23 +51,49 @@ int read_proc_attr(const char *attr, char *value, size_t size)
->   	return 0;
->   }
->   
-> -int read_sysfs_lsms(char *lsms, size_t size)
-> +int read_file(const char *path, char *buf, size_t size)
->   {
-> -	FILE *fp;
-> -	size_t red;
-> +	ssize_t len;
-> +	int fd;
-> +
-> +	if (!size) {
-> +		errno = EINVAL;
-> +		return -1;
-> +	}
-> +
-> +	fd = open(path, O_RDONLY);
-> +	if (fd < 0)
-> +		return -1;
->   
-> -	fp = fopen("/sys/kernel/security/lsm", "r");
-> -	if (fp == NULL)
-> +	len = read(fd, buf, size);
-> +	if (len < 0) {
-> +		int err = errno;
+The problem was found with the help of an AI coding assistant during a
+review of the perf tracepoint code and confirmed with a reproducer.
 
-Since this test requires the kernel to have CONFIG_SECURITY_LOCKDOWN_LSM
-and CONFIG_SECURITY_LOCKDOWN_LSM_EARLY enabled, and your earlier patch
-also selects SECURITYFS, /sys/kernel/security/lockdown is guaranteed to
-exist. So the test doesn't need to handle the ENOENT case, and this
-function no longer needs to handle errno either. Does that make sense?
+Fixes: 53cf810b1934 ("tracing: Allow syscall trace events for non privileged users")
+Cc: stable@vger.kernel.org
+Assisted-by: ClaudeCode:claude-mythos-5-2
+Signed-off-by: Jinwoo Park <jinwoopark2202@gmail.com>
+---
+Notes (not part of the commit message):
 
-> +
-> +		close(fd);
-> +		errno = err;
->   		return -1;
-> -	red = fread(lsms, 1, size, fp);
-> -	fclose(fp);
-> +	}
-> +
-> +	close(fd);
->   
-> -	if (red <= 0 || red == size)
-> +	/*
-> +	 * An empty file is not a valid status string, and a completely
-> +	 * filled buffer means the string did not fit: no room is left
-> +	 * for the terminating NUL.  Fail in both cases, like the
-> +	 * previous read_sysfs_lsms() implementation did.
-> +	 */
+Tested on x86-64 with a mainline build from 2026-12-09 (7.4.0-rc6, KASAN):
+without the patch a PERF_SAMPLE_RAW sample of syscalls:sys_exit_munmap
+taken by an ordinary user (perf_event_paranoid=2) carries non-zero bytes
+at offset 12..15 of the record; with the patch they stay zero. The build
+is warning-free. kernel/trace/trace_syscalls.c is unchanged up to
+741be8d29b7e (2026-12-14). The same behaviour is seen on v6.12.121
+(e.g. 0xffff8d67 and 0xffffe01d there), where the fix was not built.
 
-This comment mostly restates the code, and the historical note about the
-previous implementation doesn't add value for readers, could you
-drop the entire comment?
+A reproducer exists. It is not posted here; I will send it to the
+maintainers separately.
 
-> +	if (!len || len == (ssize_t)size)
->   		return -1;
-> -	lsms[red] = '\0';
-> +
-> +	buf[len] = '\0';
->   	return 0;
->   }
->   
-> +int read_sysfs_lsms(char *lsms, size_t size)
-> +{
-> +	return read_file("/sys/kernel/security/lsm", lsms, size);
-> +}
-> +
->   int attr_lsm_count(void)
->   {
->   	char *names = calloc(sysconf(_SC_PAGESIZE), 1);
-> diff --git a/tools/testing/selftests/lsm/common.h b/tools/testing/selftests/lsm/common.h
-> index 06d12110d241..2f824de2d1ad 100644
-> --- a/tools/testing/selftests/lsm/common.h
-> +++ b/tools/testing/selftests/lsm/common.h
-> @@ -31,3 +31,5 @@ static inline int lsm_list_modules(__u64 *ids, __u32 *size, __u32 flags)
->   extern int read_proc_attr(const char *attr, char *value, size_t size);
->   extern int read_sysfs_lsms(char *lsms, size_t size);
->   int attr_lsm_count(void);
-> +
-> +extern int read_file(const char *path, char *buf, size_t size);
-> diff --git a/tools/testing/selftests/lsm/config b/tools/testing/selftests/lsm/config
-> index 1c0c4c020f9c..b895f64f301f 100644
-> --- a/tools/testing/selftests/lsm/config
-> +++ b/tools/testing/selftests/lsm/config
-> @@ -1,3 +1,5 @@
->   CONFIG_SYSFS=y
->   CONFIG_SECURITY=y
->   CONFIG_SECURITYFS=y
-> +CONFIG_SECURITY_LOCKDOWN_LSM=y
-> +CONFIG_SECURITY_LOCKDOWN_LSM_EARLY=y
-> diff --git a/tools/testing/selftests/lsm/lockdown_test.c b/tools/testing/selftests/lsm/lockdown_test.c
-> new file mode 100644
-> index 000000000000..885c5fa5091b
-> --- /dev/null
-> +++ b/tools/testing/selftests/lsm/lockdown_test.c
-> @@ -0,0 +1,202 @@
-> +// SPDX-License-Identifier: GPL-2.0
-> +/*
-> + * Linux Security Module infrastructure tests
-> + * Tests for the lockdown securityfs interface
-> + */
-> +
-> +#define _GNU_SOURCE
-> +#include <linux/lsm.h>
-> +#include <errno.h>
-> +#include <fcntl.h>
-> +#include <stdio.h>
-> +#include <stdlib.h>
-> +#include <string.h>
-> +#include <unistd.h>
-> +#include <sys/syscall.h>
-> +#include <sys/types.h>
-> +#include "kselftest_harness.h"
-> +#include "common.h"
-> +
-> +#define LOCKDOWN_PATH "/sys/kernel/security/lockdown"
-> +
-> +enum lockdown_level {
-> +	LOCKDOWN_NONE,
-> +	LOCKDOWN_INTEGRITY,
-> +	LOCKDOWN_CONFIDENTIALITY,
-> +};
-> +
-> +/* The level labels, in ascending order, as written to the status file. */
-> +static const char *const lockdown_level_names[] = {
-> +	[LOCKDOWN_NONE] = "none",
-> +	[LOCKDOWN_INTEGRITY] = "integrity",
-> +	[LOCKDOWN_CONFIDENTIALITY] = "confidentiality",
-> +};
-> +
-> +/*
-> + * The exact status string for each active level, as documented in
-> + * Documentation/ABI/testing/securityfs-lockdown.
-> + */
-> +static const char *const lockdown_active_states[] = {
-> +	[LOCKDOWN_NONE] = "[none] integrity confidentiality\n",
-> +	[LOCKDOWN_INTEGRITY] = "none [integrity] confidentiality\n",
-> +	[LOCKDOWN_CONFIDENTIALITY] = "none integrity [confidentiality]\n",
-> +};
-> +
-> +static int write_status(const char *value)
-> +{
-> +	ssize_t len;
-> +	int fd, err;
-> +
-> +	fd = open(LOCKDOWN_PATH, O_WRONLY);
-> +	if (fd < 0)
-> +		return -1;
-> +
-> +	len = write(fd, value, strlen(value));
-> +	err = errno;> +	close(fd);
-> +	if (len < 0) {
-> +		errno = err;
-> +		return -1;
-> +	}
-> +
-> +	return 0;
-> +}
-> +
-> +static int status_writable(void)
-> +{
-> +	int fd;
-> +
-> +	fd = open(LOCKDOWN_PATH, O_WRONLY);
-> +	if (fd < 0)
-> +		return -1;
-> +
-> +	close(fd);
-> +	return 0;
-> +}
-> +
-> +static int get_active_level(const char *status)
-> +{
-> +	int level;
-> +
-> +	for (level = LOCKDOWN_NONE; level <= LOCKDOWN_CONFIDENTIALITY; level++) {
-> +		if (!strcmp(status, lockdown_active_states[level]))
-> +			return level;
-> +	}
-> +
-> +	return -1;
-> +}
-> +
-> +static int read_lockdown_status(char *buf, size_t size)
-> +{
-> +	errno = 0;
-> +	if (!read_file(LOCKDOWN_PATH, buf, size))
-> +		return 0;
-> +
-> +	return errno == ENOENT ? 1 : -1;
-> +}
-> +
-> +FIXTURE(lockdown)
-> +{
-> +	char status[128];
-> +	int level;
-> +};
-> +
-> +FIXTURE_SETUP(lockdown)
-> +{
-> +	int ret;
-> +
-> +	ret = read_lockdown_status(self->status, sizeof(self->status));
-> +	if (ret) {
-> +		if (ret > 0)
-> +			SKIP(return, "%s is not present", LOCKDOWN_PATH);
-> +		if (errno)
-> +			SKIP(return, "cannot read %s: %s", LOCKDOWN_PATH, strerror(errno));
-> +		SKIP(return, "cannot read %s", LOCKDOWN_PATH);
-> +	}
-> +
-> +	/*
-> +	 * This also checks the exact status format: get_active_level()
-> +	 * only recognizes the strings documented in the ABI file.
-> +	 */
-> +	self->level = get_active_level(self->status);
-> +	if (self->level < 0) {
-> +		TH_LOG("unexpected %s content: %s", LOCKDOWN_PATH, self->status);
-> +		ASSERT_GE(self->level, 0);
-> +	}
-> +
-> +	if (geteuid() != 0)
-> +		SKIP(return, "requires root");
-> +	if (status_writable())
-> +		SKIP(return, "cannot open %s for writing: %s",
-> +		     LOCKDOWN_PATH, strerror(errno));
-> +}
-> +
-> +FIXTURE_TEARDOWN(lockdown)
-> +{
-> +}
-> +
-> +TEST_F(lockdown, invalid_write)
-> +{
-> +	char after[128];
-> +
-> +	errno = 0;
-> +	ASSERT_EQ(-1, write_status("invalid-level"));
-> +	ASSERT_EQ(EINVAL, errno);
-> +
-> +	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
-> +	ASSERT_STREQ(self->status, after);
-> +}
-> +
-> +/*
-> + * This test raises the lockdown level and cannot undo it, so it only
-> + * runs when LOCKDOWN_TEST_UPGRADE=1 is set, and it runs before the
-> + * tests that expect an already locked down kernel.
-> + */
-> +TEST_F(lockdown, upgrade)
-> +{
-> +	const char *upgrade;
-> +	int next;
-> +	char after[128];
-> +
-> +	upgrade = getenv("LOCKDOWN_TEST_UPGRADE");
-> +	if (!upgrade || strcmp(upgrade, "1"))
-> +		SKIP(return, "set LOCKDOWN_TEST_UPGRADE=1 to run the destructive test");
-> +	if (self->level == LOCKDOWN_CONFIDENTIALITY)
-> +		SKIP(return, "lockdown is already at the highest level");
-> +
-> +	next = self->level + 1;
-> +	errno = 0;
-> +	ASSERT_EQ(0, write_status(lockdown_level_names[next]));
-> +
-> +	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
-> +	ASSERT_EQ(next, get_active_level(after));
-> +}
-> +
-> +TEST_F(lockdown, same_level_rejected)
-> +{
-> +	char after[128];
-> +
-> +	errno = 0;
-> +	ASSERT_EQ(-1, write_status(lockdown_level_names[self->level]));
-> +	ASSERT_EQ(EPERM, errno);
-> +
-> +	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
-> +	ASSERT_STREQ(self->status, after);
-> +}
-> +
-> +TEST_F(lockdown, no_downgrade)
-> +{
-> +	char after[128];
-> +
-> +	if (self->level == LOCKDOWN_NONE)
-> +		SKIP(return, "lockdown is not locked down, nothing to downgrade");
-> +
-> +	errno = 0;
-> +	ASSERT_EQ(-1, write_status(lockdown_level_names[self->level - 1]));
-> +	ASSERT_EQ(EPERM, errno);
-> +
-> +	ASSERT_EQ(0, read_file(LOCKDOWN_PATH, after, sizeof(after)));
-> +	ASSERT_STREQ(self->status, after);
-> +}
-> +
-> +TEST_HARNESS_MAIN
+An alternative would be to clear the whole record in
+perf_trace_buf_alloc(). I kept the change local to the two events whose
+raw data an unprivileged user can read.
 
+ kernel/trace/trace_syscalls.c | 9 +++++++++
+ 1 file changed, 9 insertions(+)
+
+diff --git a/kernel/trace/trace_syscalls.c b/kernel/trace/trace_syscalls.c
+index d9190fdc030d92..f1adcde8235bc8 100644
+--- a/kernel/trace/trace_syscalls.c
++++ b/kernel/trace/trace_syscalls.c
+@@ -1485,6 +1485,13 @@ static void perf_syscall_enter(void *ignore, struct pt_regs *regs, long id)
+ 	if (!rec)
+ 		return;
+ 
++	/*
++	 * The per-CPU buffer is shared with every other perf tracepoint
++	 * handler and is not cleared between uses. Clear the fixed part of
++	 * the record so that the padding between ->nr and ->args does not
++	 * hand stale data from an unrelated event to user space.
++	 */
++	memset(rec, 0, sizeof(*rec));
+ 	rec->nr = syscall_nr;
+ 	memcpy(&rec->args, args, sizeof(unsigned long) * sys_data->nb_args);
+ 
+@@ -1608,6 +1615,8 @@ static void perf_syscall_exit(void *ignore, struct pt_regs *regs, long ret)
+ 	if (!rec)
+ 		return;
+ 
++	/* See perf_syscall_enter(): do not leak the padding after ->nr */
++	memset(rec, 0, sizeof(*rec));
+ 	rec->nr = syscall_nr;
+ 	rec->ret = syscall_get_return_value(current, regs);
+ 
