@@ -1,98 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.55
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797453400;
-	b=n5kuJ9YUlLlOG5zTgX7b+lg1Fan+1nglpA4tJqX9JNsycG0qV+sGLwsXqcFNn4uBXzAJ
-	 CBDiskuAVAzr7e3sbgP3rNpmxHxOPLEPS7SNm8X/PDG49ItuSF5JOXsIWJZgz6/I+e+O3
-	 oqH8PC+MUTqA9kv2CxMlK7DF9y6Yi/KXEn/9XcaHj5DlPZWy7UWxIUD4BMl4fGJZfa39o
-	 MRc0lPEpodbksqJtBvWP+aZ017Qr79eAXs4Nxu2K4Yj6DIuVZiNxAt4w76sq3C8MoU8TO
-	 kCNVaKG7HXcJVz/dVf5JHt/FHEzJY0jRelwTquylTyrhR4WwaM7Pk3K12t+b+FeyB6w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797453400;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=FcCwwIeqF2E1mGgLF5Ysti3/6dQgXQIT5YyU1MZXwAM=;
-	b=1hi4RmYCFLkTkvUyQd6afyYBoVBiVcdvHNAoGN7yEJHIzSxxmKIyNZDTiQRFFMsyDG9s
-	 Nut1kDNgdocTpXcPivM7KsAjrZTi+IoUe9gcARF4KE8WMq4luW3POo0wVYlsNsiag0oqi
-	 qBNSFQ33ww4Wehtzdkuy/71LCBU1ufPrzGPxdLM3O/8MXXbZAPUEhew5MOQeiMfx4c15a
-	 gPdtaiJif/FJ7aGUVaLWT4yipvYTqZkeAGKw4XW1CqN84ml2lNRDN4yhU2AMnTfBmZZgf
-	 74TuieecdNqkiybklcfKGw1yHhxFVAEoMgyVluLcgONqtQBxAfXEKAls7dN9u+QBKfw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=hOLxgi9h;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.130.55
-Received: from MRWPR03CU001.outbound.protection.outlook.com (mail-francesouthazon11011055.outbound.protection.outlook.com [40.107.130.55])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.143
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797453509;
+	b=gelKIB9L6+4zqMq3B+M3rYW8HHqOnGb49OZQCWBEsbTZ3n2MJSo7ccwdROquwFBSzQeT
+	 EklNrz8FKeOBCCTVP3zRHDbEoFdMbgL/wcTH9hlwYrzLBtEkDEvJ50Jh1O8qgwEqKIA60
+	 kxU9Qwm7FGoGShxt2T86rjVrBwkhiZXyTp02QRlBBZThwHhII0H2xIUgmAY2PkjAYqQg8
+	 8bNtE1Js1mIjIsuyGOjNGOAXi33/ihlHbpwP6hDwnW2oj16FJ8MD3eycupGf25XV9oPOH
+	 XsJFKjQCpi2FGQflHLb3R5ri5RR918V+K1fYuz7Pm74gUOuIwwSVe496RD299Pi2CYw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797453509;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=OFXkjyN5GVQ3EYu+IpLzeRGSvhMM+oBb9O/vRHfzwAA=;
+	b=uqlLfxutPhpD0pPwkMYhqAX01xROXK9QcFHR1eGTBGhA6+KlRB3djImCfbCLK/wI8dRa
+	 yFbA5LXzu0u2ptPevzCgnQh8SOg80U5Ryu55F0YvR4kCxEZ+oA5sxtznPHCG49VLdNWd1
+	 YpN/89J9OiDgHg0a/u7CPWaaCNmP87flKVrR0nBH77fs5cppDnJNUpmbMWn1wmhTihdPu
+	 +esz2lqpzDAWEzUYyvx6N+c2akV4bV30NfgGxEaSeg8QY+swAK5hHZRzeBp3JlAU1Wik6
+	 VDYtORc1GJDZllsmxZeJj5+iTvf1ITP8h2Kyi6Xgxgbu5l2gsrQSxHr41LIevl4ausw==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mkR2f1+m;
+	arc=none smtp.remote-ip=95.215.58.143
+Received: from mta1.migadu.com (out-143.mta1.migadu.com [95.215.58.143])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63654606A69E
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:36:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63654606A69E
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B254606A69D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:38:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2B254606A69D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=hOLxgi9h
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=oY+3t/DnxzhtTARz99hw1EZ9yC3rPjipx0ZwE9o8c879JpdmPz9taCSnrCEXxyi+ko0ClgwXfXiQdtG3uwz9G6vJrvp789Kmf+konRqpAxJxD89GCemx2TWd3YOql2bTPKmMff0Z6BryY+WwYfNzUcmYW5bpAoJ1Cv+opfIff6bn5M8cV0TB984QkdDlVnWHUNGYHmWLzZniWYkyyCpaD+dKLRqNGKTwhdDQjq+LuSLKhCmp6BPdahgRgJZqOzeUoZgcNcHPIQyBWvd4L4DHmtLB5cxddQCvWbiZkXBnwuNcnnrgMOm7XPUNfbfEfCgJo67EhoUbKhO/N+JU/cSyrQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=FcCwwIeqF2E1mGgLF5Ysti3/6dQgXQIT5YyU1MZXwAM=;
- b=x6VnzhzSxuh05N6inqxuQiMLxyXjoMQSlW90Y6EGV0qC3S1cDyyLuLhofECi8ArxybuewB56iOmaloQm3Tpij85KfviV4Nzhx4+ZpMVSCua5mHbOJnTIkhH+LnIjmhzXPr14zSUW5mnjUJoJ5pF48n0lxw8Wpq8qefjic77alz9zNZisQ0sFAGsdaaCQ7d3kkPKCIWds4+NXKwyRiT+dXfxFNUht2GjhVfrxkaHcauN+B7rxHRA0H2V7SH9IIHMkBBd6ecKk9iFmZtV0aXjwRfvlOGGhw8Hbsqb4t/pG2vFGYLUmTprOCy3vykEgSDQRcnFAW7TSslqyL0Img7LawA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=FcCwwIeqF2E1mGgLF5Ysti3/6dQgXQIT5YyU1MZXwAM=;
- b=hOLxgi9hXmoIZXRdzygvhpZbdOb5pr8qqCpIvp6e5sxHpRDV667I4/b3VnBL7CirN5bJ63nIcA4ANAyIiTUFK3LeUWt3ylPPKeF3EIiTIGuJCY1p3H4wf756K6meR0rFulD58jq9p2GmLH2xvPHXDbnO8OZhAYY6MJ+YDxLJwWNCf1Vx6YrTpRjpTvxCCUvOOEqiwyjuxpyDddEyhE8aMErNWroq/gDGz2yGkU7hQJDfidlYrolqLI7VKPpIsD9sLdZWJMcM4n4CqEtPg6lvmdMp1N1XqpZR+G8GvsswqMD5sxnPknlEj3NQYqy1U6LjmnGQLJ0ee1o9tRSXXtP+xw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com (2603:10a6:290:76::14)
- by PAXPR04MB8426.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
- 2026 20:36:29 +0000
-Received: from MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b]) by MI3PR04MB12438.eurprd04.prod.outlook.com
- ([fe80::c715:c32:8bb1:b70b%4]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 20:36:29 +0000
-Date: Wed, 16 Dec 2026 15:36:20 -0500
-From: Frank Li <Frank.li@oss.nxp.com>
-To: Anatolij Gustschin <agust@denx.de>,
-	Madhavan Srinivasan <maddy@linux.ibm.com>,
-	Michael Ellerman <mpe@ellerman.id.au>,
-	Nicholas Piggin <npiggin@gmail.com>,
-	"Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
-	"Ritesh Harjani (IBM)" <ritesh.list@gmail.com>,
-	Shrikanth Hegde <sshegde@linux.ibm.com>,
-	Frank Li <Frank.Li@nxp.com>,
-	"open list:LINUX FOR POWERPC EMBEDDED MPC5XXX" <linuxppc-dev@lists.ozlabs.org>,
-	open list <linux-kernel@vger.kernel.org>
-Cc: vkoul@kernel.org, imx@lists.linux.dev
-Subject: Re: [PATCH 1/1] powerpc/512x: lpbfifo: use dmaengine_submit()
- instead of ->tx_submit()
-Message-ID: <ayL2RFrxIrgC2vMg@lizhi-Precision-Tower-5810>
-References: <20261002192239.143422-1-Frank.Li@oss.nxp.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261002192239.143422-1-Frank.Li@oss.nxp.com>
-X-ClientProxiedBy: PH7PR13CA0012.namprd13.prod.outlook.com
- (2603:10b6:510:174::18) To MI3PR04MB12438.eurprd04.prod.outlook.com
- (2603:10a6:290:76::14)
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=mkR2f1+m
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=OP10HXQwqEsV4jhm1xX7tvWAAA9gwvXO5mOyjwbgru4=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797453506; v=1; x=1798058306;
+ b=mkR2f1+mHWbiGoHAvIsUK8qLaAr5PkTQWlt68a4YcWMArMJG9fZNzkH0k+3RY9JnRO5ffZCS
+ 9XYfs+TOgiIAVXZbFYn6IatHEWyItKVFhZifUfWcO3RDSS+zb+adVoPBRkFhUPUmE4DRGIs8oys
+ sn3URN9u18xI6iJPH12T1l7U=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 044c7ea2608035c2;
+	Wed, 16 Dec 2026 20:38:26 +0000
+X-Mizu-Trace-ID: 044c7ea2608035c2
+X-Migadu-Flow: FLOW_OUT
+Message-ID: <0484ce15-9225-4dd8-9336-6ff1baebd1ef@linux.dev>
+Date: Wed, 16 Dec 2026 12:38:22 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,97 +58,135 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: MI3PR04MB12438:EE_|PAXPR04MB8426:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: 482caad1-fb94-418f-91f1-1f786f2ef9fe
-request-id: ef645003-747d-41d5-0430-08df5bb4434d
-X-MS-Office365-Filtering-Correlation-Id: ef645003-747d-41d5-0430-08df5bb4434d
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|1800799024|7416014|23010399003|376014|19092799006|366016|22082099003|921020|18002099003|10067099003|261021123027099003|261026140227099003|261028144727099003|261022105027099003|261021121427099003|261102123227099003|261009223027099003|11063799006|56012099006;
-X-Microsoft-Antispam-Message-Info:
-	B9t8Sm6Sr2O1Bvz9J3k4EJ4m9s/UNXouHWMeowPNb4XoMrv0ZihyOqetvozVXyMQX8Di7uBa7BPM7Zv3Ui0pSM62lEBMYPoB9qD6/9l4RuXhm8v/Z47SHjG/2qFFH60uS0935LCNZnEGpX/gClpShlXRexnpC6IUISwqepDACElOwHwqtQQQEynmv8xksOubkNDf54RouWsC47vYK1q8M82WEVmMw+s298JH0bUV44lrP2vG6itREUNAq+mKT7pO2vr9EUv9d15umBvtL66wvJDT2yI6zcEzGYMi6bUQyfuCBoj8N4W6J9Fx9m0HSKTVW7aC7ybwGglesDoYdnPUORfpE6YXKJJTuJg4KpkKXvGOOJoObDyIzfbMAQgd03Ng9Pmsn2gFvoSgmmtMzq7pDSPHR57L52IJmBvm+TRJUo4hk9Df4CdxEAOC3WojqCdZz5Z99FXZCEiX/h3BRdnVf3GAxpyYmHOhV1EOoYL5Qjy+ywatRuJw3/DINe5yEN4oaOg/pKL+0WXlebkLoiDEu/0OFtdMgxTVk9UDtutqzdp0zRDaYjAJmV81t70gp5eYEPs8XRxvLBMZP6ZPBGTcDXU15BqF4DAl5CWL1KYccEEzdyMHpoHNP0spOgAExMq1Nys+ps52bWhWLtStc119I5Lpa8H0jMslSOs2lvqslRui/NWQHAY9LtDgJ3lvJpu2x8cV7RTx5K7hP3YkEYt/ew==
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(7416014)(23010399003)(376014)(19092799006)(366016)(22082099003)(921020)(18002099003)(10067099003)(261021123027099003)(261026140227099003)(261028144727099003)(261022105027099003)(261021121427099003)(261102123227099003)(261009223027099003)(11063799006)(56012099006);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?VqyUmMlX/uO1nplMgsA++ixWOR/dpiSrtrMgVAkTyxm9YiaNNGYD+t1XBTUN?=
- =?us-ascii?Q?N9DMN1PwvOSBlg2D7uUeeVTu2+iAwbbSBnZ+65z8hbAsZr2ejueI7Nm0FawY?=
- =?us-ascii?Q?ncwMfJcVZYpr7mFrP5Q4RN8v8kYrIRfVKs9gZ6m6M4fO42XFsjkT6o9ay1bI?=
- =?us-ascii?Q?/qXmWfES7BXeRG3vaqGZlCL41qxp2td7I4J2cPhxwUJcn9JNNp1PjI59wm7W?=
- =?us-ascii?Q?UlyRFDAobnGtWEb9T+akYjyZRHvpJIW/O321MuW+/g6Fnl+bFZqV7W5FAuLU?=
- =?us-ascii?Q?lkZp32gxYcF5AXSZKeIA5gbzzzJlRKmN+0TczHoWshohHlslkwZF4y2b0apV?=
- =?us-ascii?Q?Dj+Ahf5SoMwP5uwYVXrfM+FmVBankyZTmcyBRAXkLVXPXndwOz9DW8YwjyAk?=
- =?us-ascii?Q?qHVDSG8a3EITNOcTWeRMcc2n4zno8OUrgLBMXpmHp7lNc0YcvA1sgzpHEIpA?=
- =?us-ascii?Q?Xnl7qJf1lnSloLZNIzKMwCjPC5/yTOc/1Ey+o/xd0W2OBvMe7ifSmpJT8BmH?=
- =?us-ascii?Q?CZ9ae05eljQ5dViuUzv2ZCNCy2uTbIliGi/zeT3TH0N+9bKG9V8Xgavn8NgR?=
- =?us-ascii?Q?LRhj3StjVZLusiQ7teazWeqadhHi12WgztvL9sHYUX27Q+wOW8YO3fwmN+Gq?=
- =?us-ascii?Q?I5JQ0jKWGqyLOrGu87LHSayZ9ViSpu5tnGJ0kS4cEXN6qBEcYU0df9exRIXe?=
- =?us-ascii?Q?a0YrkMzAGMVA0mzx2gDGVEHgY4G4MxQxG91TbM7z2F3lWfpMyxy1ntxUlFB6?=
- =?us-ascii?Q?48w/0/zQj0VKKus2loKhkW8k5TKrFS5rBfLNGsRLW90gRVzDUZyC+WbIG+z4?=
- =?us-ascii?Q?6SDD9RYgMmuqFuRugB1XJ6wlUVAfiV1U21FtbUzbg1UFDCbqlPVnSgFP7pTr?=
- =?us-ascii?Q?lkKNpUuuvHhKTwzG+wEAsBplEgeg9UxElhjB8GL5seEDCO01pC8hw3oW857Q?=
- =?us-ascii?Q?SS/8jjamr13/mjoyE633DEI3FHo6qgVhngg/zlqjxrI0nu6S7yuJp/GmM9Jt?=
- =?us-ascii?Q?pNiGPq5IfZqbucZEERAdOk86yGH3y4kO/PEKYeneS15mCak/L9ZGZfG084p2?=
- =?us-ascii?Q?cX4PrmfwHs/UetzsRiDwn+ajybzkWHkiG8ItKu0gRUWl36v/AOATTN5clzKj?=
- =?us-ascii?Q?4ezA1I8K0kX1Oo5CxvNuvFZVniexr9ZOIx7zGqTt9LeNxq9WLv4gbBWWUmmO?=
- =?us-ascii?Q?YtqhJODLJNOxgv7/nikuxYvS1cgFAS0NWPdGRKjiVUomfpDmT5RmB4cCwohp?=
- =?us-ascii?Q?aLVRLCCG50rq6SgqJ0I4NcFVqMBLHz+yFRyVosg3nXZ/5g2yOnToChyreSUg?=
- =?us-ascii?Q?eKPpwtIkwQ29mUmZWL0hiVlPtcNTZAF4ATYsnPS361QUTjGjx3r1i/cSonaW?=
- =?us-ascii?Q?sijjXTbVaGGrdoLFb2fzEut4O7y4uCwI7So64NGXql+IdPr2AUQRqrJ00S9r?=
- =?us-ascii?Q?kaEm/82QpOea1c+DS3N+taCuTep9GxzdcmHfD/8pVf0eEfnvvISe445DRQmn?=
- =?us-ascii?Q?G0+qCEjIGyJYrUwzisGk4Ihh6Kqvo8po1r822oJZjFt560VsEgTOdnbygYPd?=
- =?us-ascii?Q?FDZLRSveiZ70Ox21N5rqQKXKcsfLqo0iYotzOU+QE813L1IzSNIuubVdNQwb?=
- =?us-ascii?Q?DvBJGrhsUPapntJkJrmor6iodqeXKg2OmWhv1DEPNdvhat0LSBSA2c4df1m0?=
- =?us-ascii?Q?o90pUCHopk2Tj0YHuW56PD2+Y+i4PFvp30iWeMmgMsJZPkKOfOb9T395jxsV?=
- =?us-ascii?Q?wLlDHU0PG/B8Kqcq+BcdokUdmK0aXhqjQJtQGPgnM9l3iAgiEsqD?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: ef645003-747d-41d5-0430-08df5bb4434d
-X-MS-Exchange-CrossTenant-AuthSource: MI3PR04MB12438.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 20:36:29.3486
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: HLIw0F++3x+dECKMtBSHY56d3gfX+ekS8MsTyPNu21GCJwZ/GrSIKVUIYgR7v66B5vzG16sUTJTqCnl4uE3Gf7Y4fTVDo76St4sn44GR9Fy1AHPc2KOoJiWmDQeMOBLM
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: PAXPR04MB8426
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v6 6/8] dma: swiotlb: Centralize memory-encryption pool
+ sizing
+To: Kohei Enju <enju.kohei@fujitsu.com>
+Cc: "Aneesh Kumar K.V" <aneesh.kumar@kernel.org>, iommu@lists.linux.dev,
+ linux-kernel@vger.kernel.org, Robin Murphy <robin.murphy@arm.com>,
+ Marek Szyprowski <m.szyprowski@samsung.com>, Will Deacon <will@kernel.org>,
+ Catalin Marinas <catalin.marinas@arm.com>, Jason Gunthorpe <jgg@ziepe.ca>,
+ =?UTF-8?B?UGV0ciBUZXNhxZnDrWs=?= <ptesarik@suse.com>
+References: <yq5awlrt3dwo.fsf@kernel.org> <yq5av77c92oo.fsf@kernel.org>
+ <aseRzPshcoys7AJS@arm.com> <yq5ao6d48dqr.fsf@kernel.org>
+ <auR0fT1yrKQ9wbm8@FCCLS0092175.localdomain> <yq5a8q3d9oe6.fsf@kernel.org>
+ <avRKiCBs81XSYMqW@FCCLS0092175.localdomain> <yq5a33t6qrvc.fsf@kernel.org>
+ <awk97nvn_HKgONmF@FCCLS0092175.localdomain>
+ <fa75580b-c1f3-4d12-baa0-0b2e602c8af1@linux.dev>
+ <ayJE9z7gxOF4fI6Q@FCCLS0092175.localdomain>
+Content-Language: en-US
+From: Atish Patra <atish.patra@linux.dev>
+In-Reply-To: <ayJE9z7gxOF4fI6Q@FCCLS0092175.localdomain>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-On Fri, Oct 02, 2026 at 03:22:33PM -0400, Frank.Li@oss.nxp.com wrote:
-> From: Frank Li <Frank.Li@nxp.com>
+
+On 12/16/26 12:22 AM, Kohei Enju wrote:
+> On 12/14 12:19, Atish Patra wrote:
+>> On 11/27/26 12:32 AM, Kohei Enju wrote:
+>>> On 11/12 15:43, Aneesh Kumar K.V wrote:
+>>>> Kohei Enju <enju.kohei@fujitsu.com> writes:
+>>>>
+>>>>> Hi Aneesh,
+>>>>>
+>>>>> On 11/01 09:47, Aneesh Kumar K.V wrote:
+>>>>> [...]
+>>>>>>> Hi Aneesh,
+>>>>>>>
+>>>>    [ ... 35 lines skipped ... ]
+>>>>
+>>>>> Overall, I would prefer the dynamic sizing approach. However, I believe
+>>>>> the initial pool size still matters.
+>>>>>
+>>>>> Also, as Catalin pointed out earlier in the following message:
+>>>>>
+>>>>>       https://lore.kernel.org/all/ann6noRzoPLL9kDY@arm.com/
+>>>>>
+>>>>> the arm64 adjustment also reduces the target size used for dynamic
+>>>>> pool allocation, since both the initial pool and dynamic allocation
+>>>>> currently use default_nslabs.
+>>>>>
+>>>>> I am testing the patch below to decouple the initial pool size from the
+>>>>> dynamic allocation target. It adds swiotlb_adjust_initial_size() for
+>>>>> callers that only want to reduce the initial allocation, while keeping
+>>>>> the existing swiotlb_adjust_size() semantics for callers that want to
+>>>>> adjust both sizes.
+>>>>>
+>>>> Should we instead update the logic so that reducing the swiotlb size
+>>>> leaves the dynamic allocation size unchanged, while increasing it also
+>>>> bumps the dynamic allocation size?
+>>> Sorry for the late response.
+>>>
+>>> That makes sense for the arm64 and RISC-V cases. However, for
+>>> plat_swiotlb_setup() in arch/mips/cavium-octeon/dma-octeon.c, I'm not
+>>> sure whether we also want to preserve the dynamic allocation target when
+>>> reducing the initial pool size.
+>>>
+>>> Do we want that change on Octeon too? If not, I'd prefer a separate API
+>>> so that we can preserve the existing behavior and explicitly update only
+>>> the callers that need to reduce the initial pool size independently of
+>>> the dynamic allocation target.
+>> I tested both approaches on Nvidia Grace hardware for pKVM guests with 1G/2G
+>> with ACPI.
+> Hi Atish,
 >
-> Replace direct dma_async_tx_descriptor->tx_submit() call with the
-> proper dmaengine_submit() API wrapper.
+> Thanks for testing both approaches.
 >
-> Assisted-by: LLM
-> Signed-off-by: Frank Li <Frank.Li@nxp.com>
-> ---
+>> It seems to solve the boot problem with SWIOTLB_DYNAMIC=y. However, the
+>> below warning still appears 3-4 times as the virtio-block keeps using the
+>> default
+>> pool (sized by default_nslabs) until swiotlb_dyn_alloc is done in the
+>> workqueue.
+>>
+>> virtio-pci 0000:00:01.0: swiotlb buffer is full (sz: 65536 bytes), total 512
+>> (slots), used 481 (slots)
+>> virtio-pci 0000:00:01.0: swiotlb buffer is full (sz: 262144 bytes), total
+>> 1024 (slots), used 929 (slots)
+> When the existing pools cannot satisfy a mapping, SWIOTLB queues the
+> worker and also tries to allocate a transient pool for that request.
+> The warning means that the DMA mapping failed on that attempt, but it
+> doesn't tell us whether the block I/O ultimately failed. Were the
+> warnings the only symptom, or did you also see I/O errors or noticeable
+> boot delays?
+Warnings are only symptoms and confusing. Since these are smaller 
+VMs(1G2/2G, 2vcpu), I did not
+see any noticeable boot delays.
 
-Madhavan Srinivasan:
+I/O error or boot failure only happens if SWIOTLB_DYNAMIC is not 
+specified or the swiotlb size is not specified in the command line 
+argument.
 
-	Can you help pick this one? which block whole dma engine code clean
-up work.
-
-Frank
-
-
->  arch/powerpc/platforms/512x/mpc512x_lpbfifo.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
+>> Can we invoke swiotlb_dyn_alloc() earlier (e.g., in a postcore_initcall or
+>> subsys_initcall) just for confidential guests (mem->cc_shared)
+>> to avoid these spurious warnings ? Any other mechanism would do as well.
+> I think the initial pool size is still an open question. My earlier
+> proposal was to let arm64 reduce the initial allocation without also
+> reducing the target size for dynamic allocations. That lets us tune the
+> two independently, but it doesn't tell us how much space we need for
+> early boot I/O.
 >
-> diff --git a/arch/powerpc/platforms/512x/mpc512x_lpbfifo.c b/arch/powerpc/platforms/512x/mpc512x_lpbfifo.c
-> index f251e0f682620..5f1f8310c30cf 100644
-> --- a/arch/powerpc/platforms/512x/mpc512x_lpbfifo.c
-> +++ b/arch/powerpc/platforms/512x/mpc512x_lpbfifo.c
-> @@ -310,7 +310,7 @@ static int mpc512x_lpbfifo_kick(void)
->  	out_be32(&lpbfifo.regs->pkt_size, bits);
+> I'd be reluctant to trigger an early allocation based on mem->cc_shared
+> alone. As Will pointed out in the earlier sizing discussion [1], some
+> guests may never use the default pool. If the warnings were the only
+> symptom, I'd prefer to keep the on-demand behavior.
+
+Understood. So how about kicking the dynamic allocation on that first 
+mapping in a CC guest, instead of waiting for the pool to fill?
+I think restricted DMA pools never set can_grow so all devices in the 
+bounce through a restricted pool.
+But this doesn't close the race between usage and allocation fully but 
+narrow down significantly.
+
+If that is not feasible as well, we should document this behavior for 
+pKVM guests with
+ACPI boot so that other users are aware of it ?
+
+> [1] https://lore.kernel.org/all/asYiOgskwi8JYLe_@willie-the-truck/
 >
->  	/* 5. Finally kick DMA off */
-> -	cookie = dma_tx->tx_submit(dma_tx);
-> +	cookie = dmaengine_submit(dma_tx);
->  	if (dma_submit_error(cookie)) {
->  		ret = -ENOSPC;
->  		goto err_dma_submit;
-> --
-> 2.43.0
+> Thanks,
+> Kohei
 >
+>> Happy to test it in our setup whatever approach is agreed upon.
+>>
+>>> Thanks,
+>>> Kohei
