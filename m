@@ -1,83 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.50.34
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797463909;
-	b=YQqoh1/OHJsGjw0axKVxqiGFdyHuid9gmRJ9pyb+yer8D7tZ9f5okUzk8ax1w+IJkHJS
-	 O59dLnN0/9m/4+DujPm36NNfjRXTdg2x6dqK/8yek3J2c/NoAoPtqUUbT6p29M3c0g7H0
-	 YIINduKS46V0dxFqJR6iI9x2AeXFNkAQb76vuIaqs8/UCMajNbalCs6fuqXW9t7u17kyM
-	 kgaTCXTUj9L3/JqjWMr6jjUvcADKQCNMgpFAcCFfdLeedBr86a7gmsmT6XN9RwMUAcjIq
-	 BeWK7DNMdaoTdnHD8J2Z6sWXUr+I5NXuMnTUeL5QxQm2hLJpjtm1evqcmdKuQV0bmjA==
+	t=1797463989;
+	b=o7Kboh06d1rRDTpVionSsmPVAD+fiFLKaVziNiK4i05B5X3qayvi4lEwdCzkNrkde0uZ
+	 RwXvLRRfNp2SnwA50rxUxMPG+1ZAdIBv4LmS85uhwveO2fthWDGKvFsS9UhlpcTnFMlc7
+	 62sxAC3ZaUK5QTq97v7oNZXBzJmK0X9A065I39JO7Jr42Uw6ULA/ZTxSAebGbcp8hFa6w
+	 dIyp7MlqPnlupqc9H23XNWDPU2HsnBZj1UG/c3xEkOSUTw1v5MfPNjPp+imOq5ydwrXi3
+	 Ns6IUtAN1bClz/i5f3bTZTsgFXgttVe181CF643yK+pO3aM94rhGI5b7w4S4lzstqYw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797463909;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 In-Reply-To;
-	bh=zYHSYNiZvpPHdDQSLrTb0t5tr5eB036d8eNEospeIe8=;
-	b=hVhxh5yanF+eE5kQCclwVH67Ogskahx+0hMvbbDeSP5/HetLz42M1kDbbr8f703EII2m
-	 gRKK9cDkuFBYJXrZN5ilNqvh/y5/2pfHJKI1QjVZAezWH9Nn2rnvmwflDLI5TshuDXXFA
-	 SOtrzpEHJP49Hype+ZBekq6aeCkPP1YbWQ0QULmSWVT+hHhr+ECmnktWudz8pYMFnQ88P
-	 ilA2asQxNTqlx4hwmP/rM/YkB8VLSAJboNoBixmWtLDg3nqXKh8zV27G/t6rqu7SJju7l
-	 WPHnKjubbWDj22/fg6eQwm/1VbLM/hbflBdo77e9vE2+yWT2UlxzYSxEDRKzrNatPig==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797463989;
+	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
+	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
+	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=tDnxPXQeVWsMf6e+JU4WLIF0wtrJ4vmJOP9slBIMzmg=;
+	b=a+mj/svboAlYG0Bhs2oMKtxwKyEoL/N49bYiwiFyfgzwaNIEtvIoHG0uRB6LDwVBCAvb
+	 i+VpM4u+TVtzGgIIdd3Fn3jjU5rswqD/oWHXrKk7sB4faHM6ak8IQcNE8EDeQ0Nqj3JJx
+	 pBSiotSarDHKJ0Cmddll7qQrkbpMysKE+RWjU36z9GANeZ79UFBATGVIm/qk10k8X0KTo
+	 3uD3KUsnobGDGp/W1tWktsVXwP5aPANOVxp4BKwE1c2D6CgsEuw0jjBz/rr2LcORHZFv/
+	 ow3aj8XTiywLqoV2/1Dc1DS16rgQTvN6UbWo5c/eP8y0JCD9nJEWp+xxjW30SrDT5Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=infradead.org;
-	spf=pass smtp.mailfrom=infradead.org;
-	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=AWKla+aw;
-	arc=none smtp.remote-ip=90.155.50.34
-Received: from casper.infradead.org (casper.infradead.org [90.155.50.34])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PxdSyiMD;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2AA96606A31D;
-	Wed, 16 Dec 2026 23:31:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2AA96606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 03AD2606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:33:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=casper.20170209 header.b=AWKla+aw
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=infradead.org; s=casper.20170209; h=In-Reply-To:Content-Type:MIME-Version:
-	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
-	Content-Transfer-Encoding:Content-ID:Content-Description;
-	bh=zYHSYNiZvpPHdDQSLrTb0t5tr5eB036d8eNEospeIe8=; b=AWKla+awKtDF2V1TigDGM1Tkz9
-	ztJp+3UT5h6Ru8YXC73Wxrqo4lNnUux97h6L3vG+I9OZ8/EpxqMIN687hy+KBn+QVCnvgbWxq9u81
-	hcWy4haXecAHAXVI8JhB6epavoRCMlEdkv6BCrd6olVj6F9Rro5f8E20xLQtttsyrFRISOGCouRv4
-	ZZpnEePlAvihwt2j7CQjYk15Y4PQNtz9wAA+bKKBDZBC5qijBl4CVgMlmPiuO4W+VdArg2RSVZtqH
-	gyTvNZR53yqcvmolS4lwntRlm0LM5KxPg8AWRHkqIJ3Am9MmcblzwezcfPv/wbnay6YsOepLQwd/d
-	lLL+m+jg==;
-Received: from willy by casper.infradead.org with local (Exim 4.100.1 #2 (Red Hat Linux))
-	id 1xdyT9-0000000CDp8-2q1H;
-	Wed, 16 Dec 2026 23:31:35 +0000
-Date: Wed, 16 Dec 2026 23:31:35 +0000
-From: Matthew Wilcox <willy@infradead.org>
-To: Josef Bacik <josef@bacik.io>
-Cc: Christian Brauner <brauner@kernel.org>,
-	Alexander Viro <viro@zeniv.linux.org.uk>, Jan Kara <jack@suse.cz>,
-	Jeff Layton <jlayton@kernel.org>, Chuck Lever <cel@kernel.org>,
-	Amir Goldstein <amir73il@gmail.com>,
-	Miklos Szeredi <miklos@szeredi.hu>,
-	Aleksa Sarai <aleksa@amutable.com>,
-	Alexander Mikhalitsyn <alexander@mihalicyn.com>,
-	Jann Horn <jannh@google.com>, Kees Cook <kees@kernel.org>,
-	Andy Lutomirski <luto@kernel.org>,
-	=?iso-8859-1?Q?Micka=EBl_Sala=FCn?= <mic@digikod.net>,
-	=?iso-8859-1?Q?G=FCnther?= Noack <gnoack@google.com>,
-	Colin Walters <walters@verbum.org>,
-	Paul Moore <paul@paul-moore.com>, Serge Hallyn <sergeh@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Jarkko Sakkinen <jarkko@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Eric Dumazet <eric.dumazet@gmail.com>,
-	Kuniyuki Iwashima <kuniyu@google.com>,
-	Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Jakub Kicinski <kuba@kernel.org>, Simon Horman <horms@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
-	linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
-	keyrings@vger.kernel.org, netdev@vger.kernel.org,
-	io-uring@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH RFC v2 00/15] fs: add seals to open files
-Message-ID: <ayMfV-aASdqJgqus@casper.infradead.org>
-References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PxdSyiMD
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 98F951F0156B
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:33:08 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797463988;
+	bh=tDnxPXQeVWsMf6e+JU4WLIF0wtrJ4vmJOP9slBIMzmg=;
+	h=References:In-Reply-To:From:Date:Subject:To:Cc;
+	b=PxdSyiMDwbjUtwmZno8etgfLLS/us/A2fIpysP7RsDLHCiVrhn01mYVdOAMxqN2V9
+	 bhp46OMEzFCmcTGp7RitZcPOx7DgBFYFBbdy89um43B0W8oiVSeHKk56qNpZRzXABf
+	 qbGMbM719q4E6wo0lxKFQF8M4F3fSDhWY8vpKAW6HBeT7g3pTSdxCzjdMUnm1fFeYP
+	 Cj9nNA2CU6/AtTtOjiuE9GgfPRRnEUT6n/TJ1C/Xu3E++Tq08LqvTF7BnAmY6jUe8q
+	 JYl9ju1Oa43guRQzrfUlfcR4+byLOYDDO2bw35TuCXK0n5CihrSZQXDeVBFrclKsHL
+	 2uKUPo99wf4iQ==
+Received: by mail-ej1-f42.google.com with SMTP id a640c23a62f3a-c567aacc198so34336066b.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:33:08 -0800 (PST)
+X-Forwarded-Encrypted: i=1; AL+hErGr/c77p58YyCE0ECTO++7V6EYUGNLkFYOJKNUmnJMQLIPodvEhKln8agSOijBRGeRFL8T7dlLofolSzSk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFHjBrYX0f1LiYPn9WxfQG+pkvrFCzld+qYldTKJXmbt3vvNSWk
+	3/9YIV1u0R33uY6c/m+I8l1+uBDwTBKew9QJDhacknEPjZ5yzjDRAiepOqJx4wzduXELKOEj+QW
+	IlLRtfILDM+oEiWTAmCc1lCIinIWBMb4=
+X-Received: by 2002:a17:906:794a:b0:c55:9141:f083 with SMTP id
+ a640c23a62f3a-c56a3700e09mr1509866b.29.1797463987501; Wed, 16 Dec 2026
+ 15:33:07 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -87,21 +59,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
+References: <20261209005902.2515312-1-yosry@kernel.org> <20261209005902.2515312-2-yosry@kernel.org>
+ <ayMBYSfD8KBV3vbX@seanjc-mac.roam.internal> <CAO9r8zNHNOykai0tXaR+_i+J1wgh47CW05Titr_JL4TdePvSbA@mail.gmail.com>
+ <ayMGyaESW6l0qNkc@seanjc-mac.roam.internal> <CAO9r8zPEbS70oi2mvY11rbKZJNu2xuGrGSjy+6vHn8oLrDA3zg@mail.gmail.com>
+ <ayMTsvQdRBc8BbS6@seanjc-mac.roam.internal>
+In-Reply-To: <ayMTsvQdRBc8BbS6@seanjc-mac.roam.internal>
+From: Yosry Ahmed <yosry@kernel.org>
+Date: Wed, 16 Dec 2026 15:32:55 -0800
+X-Gmail-Original-Message-ID: <CAO9r8zNbeEEP=kbqMZkW9CC+FZr4SHaKC5xoGwxZj6=mR1yP2A@mail.gmail.com>
+X-Gm-Features: Aa3M54qwjFju8Gf_1pI--HN1b8MlsR_xSKdwBmbw7B77kdir2I7eIlWlrmj3HDk
+Message-ID: <CAO9r8zNbeEEP=kbqMZkW9CC+FZr4SHaKC5xoGwxZj6=mR1yP2A@mail.gmail.com>
+Subject: Re: [PATCH v4 01/27] KVM: nSVM: Flush the TLB after forcefully
+ leaving nested
+To: Sean Christopherson <seanjc@google.com>
+Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, 
+	Maxim Levitsky <mlevitsk@redhat.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
+	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 03:20:22PM -0500, Josef Bacik wrote:
-> struct file grows from 176 to 184 bytes.  That's still three cache lines, and
-> a bit in f_mode says if there are any seals, so nobody has to read the third
-> one for files that don't have them.
+On Wed, Dec 16, 2026 at 2:41=E2=80=AFPM Sean Christopherson <seanjc@google.=
+com> wrote:
+>
+> On Wed, Dec 16, 2026, Yosry Ahmed wrote:
+> > > > IIUC, you want svm_leave_nested() to be reworked to synthesize a
+> > > > nested #VMEXIT as the stable backported fix *and* a prerequisite to
+> > > > the rest of the series (the nSVM) portion, and you'll grap patches
+> > > > 2-12 in the meantime. Did I get that right?
+> > >
+> > > Ya.  Unless you don't think it needs to be a prereq for the nSVM part=
+ of this
+> > > series?  Honest question.  I haven't spent any meaningful time trying=
+ to understand
+> > > the implications, I just assumed that it's a hard prereq since it's p=
+atch 1.
+> >
+> > I don't think there is a dependency, I put this as patch #1 as it's a
+> > stable backport, to make it easy to grab separately.
+> >
+> > The bug fixed by this patch is that we don't do any pending flushes
+> > for L1 if we force exit L2.
+> >
+> > Without this series: L1 and L2 share the same ASID, so the missed TLB
+> > flush may cause L1 to reuse L2's TLB entries.
+> >
+> > With this series: L1 and L2 do not share the ASID, the only flush that
+> > might be pending for L1 when force leaving L2 is flushing L1's ASID
+> > due to L1 using FLUSH_ALL_ASID on a nested VMRUN. This is a much
+> > better problem than L1 reusing L2's ASID, especially that I don't
+> > think any hypervisor would actually set FLUSH_ALL_ASID in the VMCB to
+> > flush its own ASID.
+> >
+> > So I think the effect of the bug is narrower with the nSVM part of the
+> > series, if anything.
+>
+> What about "KVM: nSVM: Always switch VMCB before leaving guest mode" thou=
+gh?
+> That's what caught my eye.  Hmm, and to some extent, "KVM: nSVM: Service
+> local TLB flushes before nested transitions", specifically the need to al=
+so
+> do svm_set_nested_state() there.  I'm not just worried about functional a=
+nd
+> correctness dependencies, but also the resulting cognitive load of trying
+> to review and reason about the nSVM changes knowing that the underlying c=
+ode
+> is flawed.
 
-FWIW, that costs us 5% extra memory for files:
+I think both these patches are orthogonal to this fix, but yeah I am
+not necessarily disagreeing with the cognitive load part. I will look
+into the svm_leave_nested() cleanup before I respin this series, and
+unless I find bigger questions to answer I will try to do the cleanup
+before respinning nSVM TLB stuff, or do both in parallel and call out
+the dependency.
 
-4096 / 176
-23.27272727272727272727
-4096 / 184
-22.26086956521739130434
+> I agree that from a correctness/safety perspective, using separate ASIDs =
+for
+> L1 vs. L2 is a big win.
+>
+> Regardless, I definitely think it makes sense to grab 2-12 "soon", and th=
+en
+> do the nSVM stuff on top.
 
-so we go from 23 objects per 4KiB page to 22 objects.  That may be a
-price worth paying; I just want to make it explicit what the cost is.
+Yeah that would make my life a bit easier, thanks!
