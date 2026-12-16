@@ -1,56 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=159.69.126.157
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.167.200
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797405537;
-	b=5mXeRlJu0YpN7wv7YgyaFd8iBdZacfU/TsBMHR1Q38h/VdaumQcfL9YO2TT7zEakFaHn
-	 6V7LhJwrFdiPxVutIPZz7v3Rahc+flCaeXsdnZJYmR3toxooTcL9eJfm8PtzWez3JaJkf
-	 WmiakWDGmDMJpVWz5tIlNssWGJZ+sWgnPe2DF844U8dthQF5L38a4osCGOlH8u4PB3HO3
-	 ZWIk2Kw0Ol2Th6bDagWY3H68P6uTMvLAD9khtUekLYjc8y7uxI76ZqMTbYFHT+urkZw/l
-	 X4Hb2PEAdJ3PuOvpmugkJiEdvR0OJZEf6rD16Ty5FWLbgX3PsNxTZMKcT8dgNlvGGJg==
+	t=1797405661;
+	b=taGbuirmEKEmYLqm6Ezs0Bh2n7RpamenpXkgBodXvOyfG5AnLdf0nJ6e5JTLiNb7ytxA
+	 +M7J7ZmZHAd6ms9ddNiIbnwJ8nLBnzb0tSsNSEnbB/tViMIrNGMk6/BL5dPfjLCLN/+ag
+	 VMGn6gyN6e/ZJiUbhqms06+kM5xX0+WD1hHlMPf6DK/PPTEe6VWqOGOXKtWS8sAEKfIdK
+	 MI4+1va3yATKyrxWl7hNyjg20mpohXSBb02pnXjQlxSSm+Aanh3IWC0ngXXqyNFDW3aMf
+	 8vWKT35iNhb0Wd/pNwFAEOhZJl8YnnE27rDMcyikFVK9bgRxABytJpaPZO2XIXFIawA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797405537;
-	h=DMARC-Filter:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=9aNE+U+hGISiaRnYAIo2SwX8CUb2S3vtWgWhpaH+Ntw=;
-	b=g6eEt5vmBHT0XFln7mW7g49sP0BvleAParqGAR3JPeSriM3UvfJ+qBbCrxMDze8xJtJl
-	 /Bhp++tVc51wviOua1ugo8iwm5sZeRHmK3Rsw9ntZpTKnfzkXsDy2a3alyOZXhjNksMQR
-	 9+2IQjp/KU9HJhMEggNf13mgOc2GUAAlPDskV4ka1PV9R/rmSe7GRHIk7pgqYvoF1hryW
-	 5tCNvSuoXdcM7MftL3xWFt7/RTsjidiQWztn2O/MyRPozJRuJP5NClGRSW3m7+SytXh+C
-	 9SKW3rWDAn/wILsP+O0GRgMWP40bVTR9gvKCgL8uO9HKvXdOrPf4Udcb5vLvT8kSamA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797405661;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=2Kxurhrvzdo0WnE6Js5+XzY1yJaJAEqP2PNklA5fMa0=;
+	b=IPJ4+A4xL5UhTan5Wr8zCAZaCW3iPbtYb7OEJf7StOGPdMvkRBdJOwoMrMTAR/aeqIBB
+	 B55vr07/DrPziH2GRL89kATM4OzHrMJGjC6l/Qf1ZNZyOsY+zpxRkNRHY/8u4Jcn0rWdD
+	 jMTtE7F/lCrk2HZjGeBZfUGwzep4PRgOBuwk9zXbKRKQn4lSTYgnYPmnHyNxrc+ORfxOs
+	 RQrGw6EhybmYWfYY8+A5CB0U4ay+h/E1VrU9SdSpy9saFF6lhBkRf6BZrS4OQ9dLbdwDq
+	 +vWxJu5q5cZlB/WSqDThddGnBvOT6OHzC16lItpjfiQvzpHdA5nmvgjYlcTnepPiclQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=weissschuh.net;
-	spf=pass smtp.mailfrom=weissschuh.net;
-	dkim=pass header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=mWsEfCxE;
-	arc=none smtp.remote-ip=159.69.126.157
-Received: from todd.t-8ch.de (todd.t-8ch.de [159.69.126.157])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.167.200
+Received: from mail-oi1-f200.google.com (mail-oi1-f200.google.com [209.85.167.200])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2D02A606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:18:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2D02A606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=weissschuh.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=weissschuh.net
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=weissschuh.net header.i=@weissschuh.net header.a=rsa-sha256 header.s=mail header.b=mWsEfCxE
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=weissschuh.net;
-	s=mail; t=1797405527;
-	bh=LZHK3RZQyYwpy4CHqJ4FYW4+Q3GGtZm29nfvDja4gcM=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To:From;
-	b=mWsEfCxEW5RSbUyxXqdAtT26cBe7u7ZwUtUQygsFVe040MtcvG1Zv3+Whncp5+Vte
-	 /SROMbGX1dp4HGTLt+4+uA4Gr4Ha30U4tB9EFhccY39BjKYfFqoymPy26fW8OJfA+K
-	 mfgm1yRDPF1cnpSsRurX4uq9EglIH1GuwzqKY7ns=
-Date: Wed, 16 Dec 2026 08:18:46 +0100
-From: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <linux@weissschuh.net>
-To: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-Cc: Thomas =?utf-8?Q?Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>, 
-	Madhavan Srinivasan <maddy@linux.ibm.com>, Michael Ellerman <mpe@ellerman.id.au>, 
-	Nicholas Piggin <npiggin@gmail.com>, linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] powerpc/vdso: Add support for vDSO installation
-Message-ID: <400691d2-a96a-4b40-92ce-c997bf825396@message-id.t-8ch.de>
-References: <20260710-powerpc-vdso-install-v1-0-3015af1aa354@linutronix.de>
- <20260710-powerpc-vdso-install-v1-1-3015af1aa354@linutronix.de>
- <9bc010cf-5160-4c20-b34f-93ca40d044e2@kernel.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BC6F6606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:21:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BC6F6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oi1-f200.google.com with SMTP id 5614622812f47-57489477aabso1573965b6e.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:21:00 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797405660; x=1798010460;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=2Kxurhrvzdo0WnE6Js5+XzY1yJaJAEqP2PNklA5fMa0=;
+        b=CBn+0dIKqCyodM6+jUfFIl2V9GgE4ix6vrLhTKB7sT6v3oCzeSI7kmd4GUjMsxQsxX
+         dqCRS9/+vKKKK2Xqp4DRTYyc/am8MxYJEL5Blwa6qNqN7i/WZX50viio3bMeee0/oN38
+         3L7BK5ytefqbA46l6gBgV37V8Jma5t/clBo/GGZ+8l/9pY/Sx7Q2KQ+SiZQqIlNQQ8pw
+         HMDGLLwkt/c9a6iY/vTHevBEyDk66ib2C48GMxqF8pHDkJ8NlD9Z0AvN6cw5igO29tUl
+         eXqksu149TKhm+BCMgq5FuiZdqIcd6anjoK6BTyTMfexqK4skWoWinOEw+7pVxG8abyK
+         cGEA==
+X-Forwarded-Encrypted: i=1; AL+hErHHEyp0urrHV3mKZXjgvR5nqeaKxKHe9NLj8i6Hb+syGbsDXLFsF9LAtD/xitFrYnVqFltYLuRBbccu2pE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHxxemsS1SEzHkt6lyVEmJtZ3AAnVdt+SlOmeTwmu0rERv1W2Zj
+	tDVuja+HCRpyzKo0k8M07KrFM1/DXSdLSBwQwEkkuaHkPaxajJrvE/VmLV0k4nK2XI++SMYaUa2
+	NxZAVehZpdm+gNhi/SWcUp4HTar7tEGnITigId4qyEM9/y63Cv2KoAzbTi1s=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,46 +58,246 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <9bc010cf-5160-4c20-b34f-93ca40d044e2@kernel.org>
+X-Received: by 2002:a05:6820:828:b0:71b:911f:ae01 with SMTP id
+ 006d021491bc7-71ff1a5f498mr1318044eaf.55.1797405659866; Tue, 15 Dec 2026
+ 23:20:59 -0800 (PST)
+Date: Tue, 15 Dec 2026 23:20:59 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b223bdb.4c5e2d25.2e8fe5.0001.GAE@google.com>
+Subject: [syzbot] [ocfs2?] possible deadlock in ocfs2_lock_refcount_tree (5)
+From: syzbot <syzbot+61b24bbb4b4f673e3511@syzkaller.appspotmail.com>
+To: akpm@linux-foundation.org, heming.zhao@suse.com, jlbec@evilplan.org, 
+	joseph.qi@linux.alibaba.com, linux-kernel@vger.kernel.org, mark@fasheh.com, 
+	ocfs2-devel@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-On 2026-12-16 07:28:41+0100, Christophe Leroy (CS GROUP) wrote:
-> Le 10/07/2026 à 08:14, Thomas Weißschuh a écrit :
-> > From: Thomas Weißschuh <linux@weissschuh.net>
-> > 
-> > 'make vdso_install' can install the unstripped vDSO files,
-> > so that they can be shipped to the target system for debugging purposes.
-> > 
-> > Add the necessary variables so this also works on PowerPC.
-> > 
-> > Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
-> > ---
-> >   arch/powerpc/Makefile | 3 +++
-> >   1 file changed, 3 insertions(+)
-> > 
-> > diff --git a/arch/powerpc/Makefile b/arch/powerpc/Makefile
-> > index a58b1029592c..78112e032c50 100644
-> > --- a/arch/powerpc/Makefile
-> > +++ b/arch/powerpc/Makefile
-> > @@ -391,6 +391,9 @@ vdso_prepare: prepare0
-> >   		$(build)=arch/powerpc/kernel/vdso include/generated/vdso64-offsets.h)
-> >   endif
-> > +vdso-install-$(CONFIG_VDSO32)	+= arch/powerpc/kernel/vdso/vdso32.so.dbg
-> > +vdso-install-$(CONFIG_PPC64)	+= arch/powerpc/kernel/vdso/vdso64.so.dbg
-> 
-> In the previous version [1] you also had a line for CONFIG_COMPAT.
-> Any reason for this difference ?
+Hello,
 
-It matches the kconfig symbols used in arch/powerpc/kernel/Makefile.
-CONFIG_COMPAT already selects CONFIG_VDSO32, so this is shorter.
+syzbot found the following issue on:
+
+HEAD commit:    9e74372f2d5d Merge tag 'fsverity-fix-for-linus' of git://g..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=11d8076d580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=d4caaca205c5490b
+dashboard link: https://syzkaller.appspot.com/bug?extid=61b24bbb4b4f673e3511
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=1232bb53580000
+
+The issue was bisected by AI to:
+
+commit c204bf5ac3eeb66648904d0374d6f7b84d843aac
+Author: Joseph Qi <joseph.qi@linux.alibaba.com>
+Date:   Wed Aug 26 11:26:59 2026 +0000
+
+    ocfs2: fix deadlock in inline-data truncate transactions
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=0734935b-1769-43b3-a7e3-52797491e916
+
+AI-generated root cause summary:
+In fs/ocfs2/xattr.c, ocfs2_xattr_set_handle() acquires ip_alloc_sem on an
+unpublished inode inside a journal transaction using down_write_nested(...,
+OCFS2_IP_ALLOC_SEM_UNPUBLISHED), where OCFS2_IP_ALLOC_SEM_UNPUBLISHED is defined
+as 1. In fs/ocfs2/file.c, ocfs2_remap_file_range() acquires ip_alloc_sem on the
+destination inode using down_write_nested(..., SINGLE_DEPTH_NESTING), which also
+evaluates to 1, before acquiring rf_sem (which nests EXTENT_ALLOC_SYSTEM_INODE,
+sb_internal, and j_trans_barrier). Because newly created inodes from
+ocfs2_get_init_inode() keep the default ip_alloc_sem lockdep class from
+ocfs2_inode_init_once(), both call sites register under the same lockdep
+subclass (&oi->ip_alloc_sem/1), producing a false-positive circular locking
+dependency warning.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=61b24bbb4b4f673e3511
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+61b24bbb4b4f673e3511@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: c204bf5ac3ee ("ocfs2: fix deadlock in inline-data truncate transactions")
+
+======================================================
+WARNING: possible circular locking dependency detected
+syzkaller #0 Not tainted
+------------------------------------------------------
+syz-executor337/5678 is trying to acquire lock:
+ffff888013b32090 (&new->rf_sem){+.+.}-{4:4}, at: __ocfs2_lock_refcount_tree fs/ocfs2/refcounttree.c:486 [inline]
+ffff888013b32090 (&new->rf_sem){+.+.}-{4:4}, at: ocfs2_lock_refcount_tree+0x162/0x9a0 fs/ocfs2/refcounttree.c:519
+
+but task is already holding lock:
+ffff888043b1f658 (&oi->ip_alloc_sem/1){+.+.}-{4:4}, at: ocfs2_remap_file_range+0x33c/0x6f0 fs/ocfs2/file.c:2780
+
+which lock already depends on the new lock.
 
 
-Thomas
+the existing dependency chain (in reverse order) is:
 
-> [1] https://lore.kernel.org/all/20260320-powerpc-vdso-install-v1-1-b4b551689709@weissschuh.net/
-> 
-> > +
-> >   archprepare: checkbin
-> >   archheaders:
+-> #4 (&oi->ip_alloc_sem/1){+.+.}-{4:4}:
+       down_write_nested+0x98/0x200 kernel/locking/rwsem.c:1757
+       ocfs2_xattr_set_handle+0x3fc/0x820 fs/ocfs2/xattr.c:3941
+       ocfs2_set_acl+0x6d1/0x7b0 fs/ocfs2/acl.c:250
+       ocfs2_init_acl+0x1fe/0x420 fs/ocfs2/acl.c:428
+       ocfs2_mknod+0x1383/0x2190 fs/ocfs2/namei.c:413
+       ocfs2_mkdir+0x180/0x430 fs/ocfs2/namei.c:661
+       vfs_mkdir+0x411/0x660 fs/namei.c:5428
+       filename_mkdirat+0x284/0x550 fs/namei.c:5461
+       __do_sys_mkdir fs/namei.c:5488 [inline]
+       __se_sys_mkdir+0x34/0x150 fs/namei.c:5485
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #3 (&journal->j_trans_barrier){.+.+}-{4:4}:
+       down_read+0x45/0x320 kernel/locking/rwsem.c:1574
+       ocfs2_start_trans+0x3a9/0x6f0 fs/ocfs2/journal.c:379
+       ocfs2_block_group_alloc fs/ocfs2/suballoc.c:801 [inline]
+       ocfs2_reserve_suballoc_bits+0x7b7/0x4850 fs/ocfs2/suballoc.c:950
+       ocfs2_reserve_new_inode+0x4f8/0xd10 fs/ocfs2/suballoc.c:1190
+       ocfs2_mknod+0x889/0x2190 fs/ocfs2/namei.c:307
+       ocfs2_create+0x195/0x460 fs/ocfs2/namei.c:677
+       lookup_open+0x102d/0x1ae0 fs/namei.c:4575
+       open_last_lookups fs/namei.c:4774 [inline]
+       path_openat+0x70c/0x20f0 fs/namei.c:5013
+       do_file_open+0x23e/0x4a0 fs/namei.c:5045
+       do_sys_openat2+0x115/0x200 fs/open.c:1443
+       do_sys_open fs/open.c:1449 [inline]
+       __do_sys_openat fs/open.c:1465 [inline]
+       __se_sys_openat fs/open.c:1460 [inline]
+       __x64_sys_openat+0x138/0x170 fs/open.c:1460
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #2 (sb_internal#2){.+.+}-{0:0}:
+       percpu_down_read_internal include/linux/percpu-rwsem.h:53 [inline]
+       percpu_down_read_freezable include/linux/percpu-rwsem.h:83 [inline]
+       __sb_start_write include/linux/fs/super.h:19 [inline]
+       sb_start_intwrite include/linux/fs/super.h:177 [inline]
+       ocfs2_start_trans+0x2a7/0x6f0 fs/ocfs2/journal.c:377
+       ocfs2_create_refcount_tree+0x34b/0x1310 fs/ocfs2/refcounttree.c:633
+       ocfs2_reflink_remap_blocks+0x316/0x1ab0 fs/ocfs2/refcounttree.c:4705
+       ocfs2_remap_file_range+0x451/0x6f0 fs/ocfs2/file.c:2788
+       vfs_copy_file_range+0xe12/0x1400 fs/read_write.c:1581
+       __do_sys_copy_file_range fs/read_write.c:1664 [inline]
+       __se_sys_copy_file_range+0x2fb/0x480 fs/read_write.c:1631
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #1 (&ocfs2_sysfile_lock_key[EXTENT_ALLOC_SYSTEM_INODE]){+.+.}-{4:4}:
+       down_write+0x91/0x200 kernel/locking/rwsem.c:1631
+       inode_lock include/linux/fs.h:1029 [inline]
+       ocfs2_reserve_suballoc_bits+0x170/0x4850 fs/ocfs2/suballoc.c:904
+       ocfs2_reserve_new_metadata_blocks+0x415/0x9a0 fs/ocfs2/suballoc.c:1100
+       ocfs2_add_refcount_flag+0x372/0xe60 fs/ocfs2/refcounttree.c:3735
+       ocfs2_reflink_remap_extent fs/ocfs2/refcounttree.c:4613 [inline]
+       ocfs2_reflink_remap_blocks+0xd73/0x1ab0 fs/ocfs2/refcounttree.c:4740
+       ocfs2_remap_file_range+0x451/0x6f0 fs/ocfs2/file.c:2788
+       vfs_copy_file_range+0xe12/0x1400 fs/read_write.c:1581
+       __do_sys_copy_file_range fs/read_write.c:1664 [inline]
+       __se_sys_copy_file_range+0x2fb/0x480 fs/read_write.c:1631
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #0 (&new->rf_sem){+.+.}-{4:4}:
+       check_prev_add kernel/locking/lockdep.c:3209 [inline]
+       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+       validate_chain kernel/locking/lockdep.c:3952 [inline]
+       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
+       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+       down_write+0x91/0x200 kernel/locking/rwsem.c:1631
+       __ocfs2_lock_refcount_tree fs/ocfs2/refcounttree.c:486 [inline]
+       ocfs2_lock_refcount_tree+0x162/0x9a0 fs/ocfs2/refcounttree.c:519
+       ocfs2_set_refcount_tree+0x165/0x770 fs/ocfs2/refcounttree.c:762
+       ocfs2_reflink_remap_blocks+0x6a5/0x1ab0 fs/ocfs2/refcounttree.c:4722
+       ocfs2_remap_file_range+0x451/0x6f0 fs/ocfs2/file.c:2788
+       vfs_copy_file_range+0xe12/0x1400 fs/read_write.c:1581
+       __do_sys_copy_file_range fs/read_write.c:1664 [inline]
+       __se_sys_copy_file_range+0x2fb/0x480 fs/read_write.c:1631
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+other info that might help us debug this:
+
+Chain exists of:
+  &new->rf_sem --> &journal->j_trans_barrier --> &oi->ip_alloc_sem/1
+
+ Possible unsafe locking scenario:
+
+       CPU0                    CPU1
+       ----                    ----
+  lock(&oi->ip_alloc_sem/1);
+                               lock(&journal->j_trans_barrier);
+                               lock(&oi->ip_alloc_sem/1);
+  lock(&new->rf_sem);
+
+ *** DEADLOCK ***
+
+locks held by syz-executor337/5678: 5, on CPU#0:
+ #0: ffff888038ae6478 (sb_writers#12){.+.+}-{0:0}, at: file_start_write include/linux/fs.h:2767 [inline]
+ #0: ffff888038ae6478 (sb_writers#12){.+.+}-{0:0}, at: vfs_copy_file_range+0xa0e/0x1400 fs/read_write.c:1569
+ #1: ffff8880439ba5a0 (&sb->s_type->i_mutex_key#24){+.+.}-{4:4}, at: inode_lock include/linux/fs.h:1029 [inline]
+ #1: ffff8880439ba5a0 (&sb->s_type->i_mutex_key#24){+.+.}-{4:4}, at: lock_two_nondirectories+0xe7/0x180 fs/inode.c:1275
+ #2: ffff888043b1f9a0 (&sb->s_type->i_mutex_key#24/4){+.+.}-{4:4}, at: ocfs2_reflink_inodes_lock+0x11a/0xc20 fs/ocfs2/refcounttree.c:4772
+ #3: ffff8880439ba258 (&oi->ip_alloc_sem){++++}-{4:4}, at: ocfs2_remap_file_range+0x318/0x6f0 fs/ocfs2/file.c:2778
+ #4: ffff888043b1f658 (&oi->ip_alloc_sem/1){+.+.}-{4:4}, at: ocfs2_remap_file_range+0x33c/0x6f0 fs/ocfs2/file.c:2780
+
+stack backtrace:
+CPU: 0 UID: 0 PID: 5678 Comm: syz-executor337 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
+ check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
+ check_prev_add kernel/locking/lockdep.c:3209 [inline]
+ check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+ validate_chain kernel/locking/lockdep.c:3952 [inline]
+ __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
+ lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+ down_write+0x91/0x200 kernel/locking/rwsem.c:1631
+ __ocfs2_lock_refcount_tree fs/ocfs2/refcounttree.c:486 [inline]
+ ocfs2_lock_refcount_tree+0x162/0x9a0 fs/ocfs2/refcounttree.c:519
+ ocfs2_set_refcount_tree+0x165/0x770 fs/ocfs2/refcounttree.c:762
+ ocfs2_reflink_remap_blocks+0x6a5/0x1ab0 fs/ocfs2/refcounttree.c:4722
+ ocfs2_remap_file_range+0x451/0x6f0 fs/ocfs2/file.c:2788
+ vfs_copy_file_range+0xe12/0x1400 fs/read_write.c:1581
+ __do_sys_copy_file_range fs/read_write.c:1664 [inline]
+ __se_sys_copy_file_range+0x2fb/0x480 fs/read_write.c:1631
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f71ef4f7677
+Code: 48 89 fa 4c 89 df e8 98 1d 00 00 8b 93 08 03 00 00 59 5e 48 83 f8 fc 74 1a 5b c3 0f 1f 84 00 00 00 00 00 48 8b 44 24 10 0f 05 <5b> c3 0f 1f 80 00 00 00 00 83 e2 39 83 fa 08 75 de e8 23 ff ff ff
+RSP: 002b:00007ffcacab3d10 EFLAGS: 00000202 ORIG_RAX: 0000000000000146
+RAX: ffffffffffffffda RBX: 000055557ec83400 RCX: 00007f71ef4f7677
+RDX: 0000000000000004 RSI: 00007ffcacab3d60 RDI: 0000000000000003
+RBP: 0000000000000003 R08: 0000000000001000 R09: 0000000000000000
+R10: 00007ffcacab3d68 R11: 0000000000000202 R12: 00007ffcacab3d90
+R13: 00007ffcacab3d68 R14: 00000000000100f3 R15: 000000f300010040
+ </TASK>
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
