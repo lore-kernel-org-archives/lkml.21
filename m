@@ -1,69 +1,104 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.174
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797446353;
-	b=pFhsMxXhLedeN77tK/HcC0g0UTDa++dMr+k16RTKKIYhCuEqqZEQKH4gA/cwZPyRotBE
-	 QU6OsGcV4vveInYYQLLNh8kLJJqczoX2fuYOZpcyZUkkWzGZKJtBnuQqRaVs6easjP07e
-	 C+a6W8kdsLX6TqUnHF+KgNvdwb5ZHeuYRdD7eR6CfBePx8o3juV/1Z/7Xe3qlvlvQkkR/
-	 n9g2PXnH2KTxP2eGneUnSSLS+Y6gj9sRvxt3YMgpXdm6hzV9B96bW+uQ1sbTHwAHoR6CL
-	 3CT2i0O4RFYN1sr62fIEWIzilgWUSouBeLaTKqojpsWlh8sfiFA80ODiem2jDpB++dw==
+	t=1797446362;
+	b=oMpjP/0YOT6NooCCZateDe/LvA5D4REpo0B89FJ6vJmJfy6pV1MKmALD5drIF38kKrXO
+	 +KaqbJOxAad8eCFoyZiiwDP716eT8gyuDc9kugH6aBl7Oj/+3pcdXYaRWRbfHsfFvrfN/
+	 j3XZOOziyCsby/MOxPOPu3kUzhsbAafGtx1KOeJoufc7aIgfwh897W9xoJuLX7GNKrgDJ
+	 N7SvrsEoto930nWOU697FI2vmzxENk8s5+ZJPoKms8vVOpFxp2/A/hOEWyPmvFrUX/ea8
+	 fiH0gc9APcQEFipB+KpK8n1HES65ZL2u12mqrN83H1UKu/51juUrZU4dsts+n8n4uTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446353;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Subject:To:Cc:References:From:
-	 Content-Language:Autocrypt:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=qnp/y1VrcQ1c4Q+tSjEpMkKNEYT3DbSs4IbyooY/Vlw=;
-	b=WALNv11+Qyqcp+4Q2MnEWLXSTX9JDD5EGoj7jENHDLZaD7cI3s4QJMa4oqYo7KfLkQyi
-	 3t2JI1/kASQfIN3HyfDw+WJ+W+/klX4F0khqNp7ORbSMz5YygPCV+pIR9lZLEZ2AmoufR
-	 3FXFE5RmLXbfYSxgch6pmOnM9Qs72VCo/GEuNjaQwhTDqcFYJBZ34OGA0Cqsp2qQMwkU1
-	 iorlDczvfOp/TzKzhSaz0/AEK3b1TtBsmtH387YL2SiYcREjdM/3SYMMahI94va/f5+Gr
-	 Me5IbYd/27Csvd9UZ3bAEpWCPYl14ajdbdmtv+AneczitBMylSoEqUhTPkh3iH3ISdA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797446362;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=YVp2T7g7R3TMlZIfZdV+Cos06wvNzjp1gL6yJY2v4L8=;
+	b=Wue4qXftUKQ4XajTAo195zE3CkON04fGW6is9UJDz2JxwoqFETAnb86ImmguG8Gjivn6
+	 PS2YlB0TSHW0x+3UmSk75+tUTmHyTKSYsBDgXcDFXuPLUP49FX1Lg+K2la5T5VAMMJGsw
+	 SvpdzrfN7Im7apG2DDXwE4vaR/jmkXzpeyDO1wDCnWOgqxks6NkIK4aRHd+DBFnyZvChc
+	 kUMuBvLUl+C9YJpEXSoRRwNa/22Ht1nMw2KkXyQW1FByknfK9AWSUJRO4Uh4NMQkAIF3K
+	 yJH+lfJ4uuh/49p0ujkCZVTHjW199JehnPS34FCXzY+rqSGhLMMNxcQidoacjLEGnow==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PnD6KpgB;
-	arc=none smtp.remote-ip=198.175.65.18
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lwvG6i+4;
+	arc=none smtp.remote-ip=209.85.214.174
+Received: from mail-pl1-f174.google.com (mail-pl1-f174.google.com [209.85.214.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C33AA606A320;
-	Wed, 16 Dec 2026 18:39:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C33AA606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1678A606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:39:21 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1678A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PnD6KpgB
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=lwvG6i+4
+Received: by mail-pl1-f174.google.com with SMTP id d9443c01a7336-2f429e7f22eso3345ad.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:39:21 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797446353; x=1828982353;
-  h=message-id:date:mime-version:subject:to:cc:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=qnp/y1VrcQ1c4Q+tSjEpMkKNEYT3DbSs4IbyooY/Vlw=;
-  b=PnD6KpgBLBr/4kRDEAZ/7lLsPygZw0lvVqykLDgoqbKmFqKjd7cW0Mm3
-   mkHrtflK5ydU1i8n5qw0bNRKavj5yZemnirwi6m/VU7t18Wk9MBEVOyvu
-   Pk229r/ne6rb40A1w2F8Udjqc5gFK4AJj0SvlnFtnsgUvwK8eaWIGOpX/
-   Mky/v37yZaGyrg1c1RKmJPWetWoJks+AIGRZ0kEvdOKEfCZdCfv3GgK8S
-   PjKM44xGACK0HREPvw+C0NQ9JEfDvrjA1lIbfg97KLLyQEGjIaWk3bh2G
-   aTmCK9JU+7wod6c0k5cCkbbMTHLI7pemQgS+Vjicy1d5ijUztFYPWZRaw
-   A==;
-X-CSE-ConnectionGUID: poTt9M6GSiK6STThggts6w==
-X-CSE-MsgGUID: TYzyITzkTO6tXnB6ZJxVKA==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6571239"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6571239"
-Received: from orviesa002.jf.intel.com ([10.64.159.142])
-  by orvoesa110.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:39:11 -0800
-X-CSE-ConnectionGUID: VJ9w5zFSSjqTo+gKTAaHTQ==
-X-CSE-MsgGUID: keG7Jx1LSt61EzgSgv+nDA==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17491233"
-Received: from gmitchel-mobl2.amr.corp.intel.com (HELO [10.125.110.75]) ([10.125.110.75])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:39:04 -0800
-Message-ID: <bba6a9d5-55ee-4511-9eb5-25184d896f31@intel.com>
-Date: Wed, 16 Dec 2026 10:38:59 -0800
+        d=google.com; s=20260707; t=1797446361; x=1798051161; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=YVp2T7g7R3TMlZIfZdV+Cos06wvNzjp1gL6yJY2v4L8=;
+        b=lwvG6i+4dykTiUCjZXCL/vWUxozDG01jlSULqb/nOMP3MDYgNc3GFh/E77wvP3i+Dg
+         mi23JCRtbNgU2qqaj3qQ0zPCh1MKbi6s9Vzan/BmA34Ytw+DogNprSSuzipUZwf0wghf
+         BWmdlwcsumLlR7KWZXEqucLysugPnUc2qBhMsoB5+C8Dyg4onOXfz7WaDUxTd8UTqMKM
+         3fY1DRcXeQvQ5h+J8EHI+H4yV9dRFtQ2M7iw2HJV0Oyxtg2LmDYlP0YIe6luKyPhKgCt
+         GVqE+UdAgBr1+VXKztAEtyoCLWYoek8hJ9QaJrHYycjNWyHAt9Aha/5lyfVk5ucr+IOn
+         kg/A==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797446361; x=1798051161;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=YVp2T7g7R3TMlZIfZdV+Cos06wvNzjp1gL6yJY2v4L8=;
+        b=twiykT5FbSHT8+Dye1cggvA7WQ7fDF1O4qkXUyCI2oV8A8C6a4C5aY9JMrmiNIv/Un
+         W+uV+yh2yYOaQpTes89iaBJPRUR0SuJH/hZjS5mlrUKMqKqpikGaR3MJ7SnmQlL5iDC+
+         /Z1/GweQe5MFhLSFDSq2/mi+MpUBxyLxqR7HPt/cfnfo1HwjPsDu+fakV/65BGe+C+Wh
+         wXmOng4N+MYWK4VnMf0qBGRsmNnnkHNMd1IVWtYG9qV1oZgSzRkYYUrQJk47ghwQphJW
+         sXT/i47J2Szh1xFkTTgGCaMQ1QMWUg+5uw2G/K2xj6OF2U1FGdyuQ7xwFc/ueuXcIr/T
+         oWOQ==
+X-Forwarded-Encrypted: i=1; AL+hErFwpD6vvKzb/R0LxoiwXpkSsClTgFocluezARd8FndFkiM/Qg9QtiS39QhJ8FRty1XjzpoAFuSYF0gXVkc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGWeRrjWFqS5OOPpkiRG0KeTlSwc7e1m5AJ6fGJ+Gguu23J2ljd
+	Mwy0rrWU9ZbYJZr3P6Bf8rdvq9H59JQorpdZm1rO387ZjrD4OPvgHiul6YP3QCu9cw==
+X-Gm-Gg: AZFdTZe1mhCjb+K1WfhnAdCD9szi68/QT2FFUdjnDIwMlG7W+YY12CK1opgOuLbLcMi
+	XcNidFDYmB4WvKSXbJ9TsIhyFva0v7oK1pUug+8fQEG4hnOoWeIlg2czH5acZSdyi28emdo37rs
+	GCwzeZzi0g24gav2SXu0Jhq36yDGjygY+xBwZJORg9CjQY21hTY2UPz0DiXcd1P663GnnRUWudN
+	a+QYj+kelm41YP/6qRcsPCJaMTycQJDZkOH/HsYlOlDX0VByCqJ+PtmFXEtJyJFRgI7mpWudUf4
+	FXOi4uYCftEim0wLdfQ8lJjaN5Wzlb+o8Y4QR5B2wp8/qOQGwD9nZt475J0xCLdWXxtpiarEmv7
+	U7jt3+pGp51n5W/dsATtKm3Typme8y9ZqH3KyddGXBRyzIKWjIN8W92kN70snIjoRS0/xmtBEif
+	fepXj+vNVfdqM0VmaHq7aiGCgh0boVY3Sbl86t/sR4jF5RghEmXDilL4Vkc5LXZS+alkJlwY//G
+	VlAv9B1VbAvhzbwLm4ggI5xIH/c3IQbPqGMVpah8Rb70l1+NPODPS+vYTNZn5B2MKz9WWvaVODJ
+	kZFswUdR250FJYAl4LzlGuQ6sFuAewSm76LvTiewiFdbVoWtDnKCjvtFHeDJsbphs4suR75xZTD
+	i9SftMlhP7b4elUXZh7av/qJcd6XqgJ/+Cr2USOasmxJNV9/GGlD0tcPDJpTODN6QqvdoEAN51q
+	BJXeSODEqRQoeciQXFxJmqhZauEAaGKpCZX+wMHEsdSHR++v09n+YUMvK/7rokcBLdlLeichoNB
+	NNAlslrP/6bKcBPi8g=
+X-Received: by 2002:a17:903:1c6:b0:2e6:1013:ad57 with SMTP id d9443c01a7336-2f53decb183mr375005ad.12.1797446360462;
+        Wed, 16 Dec 2026 10:39:20 -0800 (PST)
+Received: from google.com (130.155.125.34.bc.googleusercontent.com. [34.125.155.130])
+        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b9352ef9b5sm12012445a91.11.2026.12.16.10.39.19
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 10:39:19 -0800 (PST)
+Date: Wed, 16 Dec 2026 18:39:15 +0000
+From: Carlos Llamas <cmllamas@google.com>
+To: Shengqiang Zeng <poilandgginchi@gmail.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Arve =?iso-8859-1?B?SGr4bm5lduVn?= <arve@android.com>,
+	Todd Kjos <tkjos@android.com>,
+	Christian Brauner <brauner@kernel.org>,
+	Alice Ryhl <aliceryhl@google.com>,
+	Wedson Almeida Filho <wedsonaf@gmail.com>,
+	Matt Gilbride <mattgilbride@google.com>,
+	Paul Moore <paul@paul-moore.com>, linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: Re: [PATCH 2/3] rust_binder: record extended error for failures
+ without errno
+Message-ID: <ayLa05F5aQFYFJr6@google.com>
+References: <20261212-binder-batch3-1-functional-v1-20261212-v1-0-4b0c320f9aec@gmail.com>
+ <20261212-binder-batch3-1-functional-v1-20261212-v1-2-4b0c320f9aec@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,92 +108,50 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 02/51] x86/apic: Add CONFIG_X86_LOCAL_APIC=n stubs for
- APIC timer frequency APIs
-To: Sean Christopherson <seanjc@google.com>, Kiryl Shutsemau
- <kas@kernel.org>, Rick Edgecombe <rick.p.edgecombe@intel.com>,
- Paolo Bonzini <pbonzini@redhat.com>, "K. Y. Srinivasan" <kys@microsoft.com>,
- Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
- Dexuan Cui <decui@microsoft.com>, Long Li <longli@microsoft.com>,
- Ajay Kaher <ajay.kaher@broadcom.com>,
- Alexey Makhalov <alexey.makhalov@broadcom.com>,
- Jan Kiszka <jan.kiszka@siemens.com>,
- Dave Hansen <dave.hansen@linux.intel.com>, Andy Lutomirski
- <luto@kernel.org>, Peter Zijlstra <peterz@infradead.org>,
- Juergen Gross <jgross@suse.com>, Daniel Lezcano <daniel.lezcano@kernel.org>,
- Thomas Gleixner <tglx@kernel.org>, John Stultz <jstultz@google.com>
-Cc: Vitaly Kuznetsov <vkuznets@redhat.com>,
- Broadcom internal kernel review list
- <bcm-kernel-feedback-list@broadcom.com>,
- Boris Ostrovsky <boris.ostrovsky@oracle.com>, Stephen Boyd
- <sboyd@kernel.org>, Miroslav Lichvar <mlichvar@redhat.com>, x86@kernel.org,
- linux-coco@lists.linux.dev, kvm@vger.kernel.org,
- linux-hyperv@vger.kernel.org, virtualization@lists.linux.dev,
- linux-kernel@vger.kernel.org, xen-devel@lists.xenproject.org,
- Michael Kelley <mhklinux@outlook.com>, Tom Lendacky
- <thomas.lendacky@amd.com>, Nikunj A Dadhania <nikunj@amd.com>,
- David Woodhouse <dwmw@amazon.co.uk>, David Woodhouse <dwmw2@infradead.org>,
- Thomas Gleixner <tglx@linutronix.de>
-References: <20260806233609.212337-1-seanjc@google.com>
- <20260806233609.212337-3-seanjc@google.com>
-From: Dave Hansen <dave.hansen@intel.com>
-Content-Language: en-US
-Autocrypt: addr=dave.hansen@intel.com; keydata=
- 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
-In-Reply-To: <20260806233609.212337-3-seanjc@google.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261212-binder-batch3-1-functional-v1-20261212-v1-2-4b0c320f9aec@gmail.com>
 
-On 8/6/26 16:35, Sean Christopherson wrote:
-> Add stubs for the apic_set_timer_frequency_{,k}hz() APIs when the kernel is
-> built without support for a local APIC, and drop #ifdefs in callers that
-> don't need to check CONFIG_X86_LOCAL_APIC for other reasons.
+On Sat, Dec 12, 2026 at 10:42:46PM +0800, Shengqiang Zeng wrote:
+> Thread::transaction() updates extended_error only when BinderError has
+> an errno source. BR_DEAD_REPLY and BR_FROZEN_REPLY have no source, so
+> BINDER_GET_EXTENDED_ERROR reports the BR_OK value installed before the
+> transaction despite returning a failure to the caller.
 > 
-> No functional change intended.
+> Record these failures with param set to zero, matching C Binder and the
+> existing reply error handling. Leave the extended error at BR_OK for
+> BR_TRANSACTION_PENDING_FROZEN because that transaction was queued.
+> 
+> Fixes: eafedbc7c050 ("rust_binder: add Rust Binder driver")
+> 
+> Cc: stable@vger.kernel.org
+> Signed-off-by: Shengqiang Zeng <poilandgginchi@gmail.com>
+> ---
+>  drivers/android/binder/thread.rs | 6 +++++-
+>  1 file changed, 5 insertions(+), 1 deletion(-)
+> 
+> diff --git a/drivers/android/binder/thread.rs b/drivers/android/binder/thread.rs
+> index 4ce6fc533203..5f60bbaff681 100644
+> --- a/drivers/android/binder/thread.rs
+> +++ b/drivers/android/binder/thread.rs
+> @@ -1337,11 +1337,15 @@ fn transaction(self: &Arc<Self>, cmd: u32, reader: &mut UserSliceReader) -> Resu
+>              self.push_return_work(err.reply);
+>              info.reply = err.reply;
+>              info.error_line = Some(err.line);
+> +            let param = err.source.as_ref().map_or(0, |e| e.to_errno());
+>              if let Some(source) = err.source {
+>                  info.errno = Some(source);
+> +            }
+>  
+> +            // A queued frozen oneway transaction leaves the extended error at BR_OK.
+> +            if err.reply != BR_TRANSACTION_PENDING_FROZEN {
+>                  self.inner.lock().extended_error =
+> -                    ExtendedError::new(info.debug_id as u32, err.reply, source.to_errno());
+> +                    ExtendedError::new(info.debug_id as u32, err.reply, param);
+>              }
+>          }
 
-I love me some #ifdef removals.
+Yeap, this is correct thanks. Same nit about the blank line after Fixes:
+tag though. With that fixed please add to v2:
 
-Acked-by: Dave Hansen <dave.hansen@linux.intel.com>
-
+Acked-by: Carlos Llamas <cmllamas@google.com>
