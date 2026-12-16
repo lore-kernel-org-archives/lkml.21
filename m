@@ -1,131 +1,62 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.154
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.38.64.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416521;
-	b=XQxcLHC3pvGi9ivJxleDxTopuYieOdIIKAD09LeRD5MxcoY9/zIeFnXDzEug4VA5SPbx
-	 mwqNWwDgS4jgqkbNLVx7SFcqKpDLjnpjw2/dx/9rA9qdfd0pGhbLBNZ8+3fYHIWOfQ/rI
-	 cf9jj0zqk6UpYFwtZwwYlB120xLoGtOv9Pr0XZdPah/YPRatxUnSsO3MVjK51hC0mS+WY
-	 EmcNejIfevyo3ZuVwN4jNeOTmDFCEOPRf2Wo2AEs9GzR8uJjfycYvI2MvGJegwuKKYFXy
-	 QHWlcot4aiSgdBaVtkfV7cvaUnZf2/1oIkJxuFF5OnlsPDoWqHBTCJuhTM6NatZGt8A==
+	t=1797416530;
+	b=wscc1Ry29rgZOYv2TlDMX0DFg/pOIr7/I3naWHbKoTLJ5QyHr74bGBF/KydfU3kGUh5T
+	 wXRn6jwwvzEaej7riybtOcw/h1EXUpfWgME7R+69gMCebOq5ItxQK0HOSAIhJadkoE9qR
+	 80P4J4IKw8TukP/s2pDQ5EkFql9/Q8NVRHIwpnOBLClMJ54vyXeqxCwKJSNQYAn1L/TTU
+	 kA75xfeG/R40SFvR6391ndZuELUU9Aur6o2eL01ZiBuUozBE99hLhGDfkEM/wiQmfTber
+	 ToJY0TvaeqkTJso43vEOlvZAn0NxwTL5OUMKUWaJR1CfIyIl6ucnTv2iMtnFTaw6l7Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416521;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=ZPwVcKOng2LxjP4z5Taw6krlZRpATPnnquDb8nz9o2c=;
-	b=eblCn+gvVrWBqzEwApziyxTixxtcydpi9RP1UYUov7dip2SBi0KuHkiSJnci0Tnzvgz/
-	 URU/N7nLzTrVqJPvZ4x0+HiAQ+Y+AnHki8x2uJKtJxWIQOcsHHCVZFyr17rVlWhu3PVvx
-	 jfX4miXFsqNt4z6pJB8uVS1eA8k+yY//jon7L5HwR1QeV2C6fBwZpRVdHSC+zozEh650d
-	 b2TonI/y4TVN9x+2tCO44XDlj22uvxib9uNEL/QXHvYJD9ivQIfXq5AlYVdVlfOD0S/Hs
-	 oYUl2wuFXLIJoCt5VB7OWzd3IlmavMzwVXtbAXwye2EeZsSgQdk6+F8k9l+GVTF5bdQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416530;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:In-Reply-To:References:Content-Type:
+	 Content-Transfer-Encoding:MIME-Version:X-CM-TRANSID:
+	 X-Coremail-Antispam:X-CM-SenderInfo;
+	bh=rchMQDPcO4ZPM3s3WuVVm1cvK5jYFy/xgtkbGEycm/M=;
+	b=k4peBCfVjkANIiIK7XvhfcnbprUAmTsy5HFHK4LK4KkMtCjWyu2AYZayCXzRypiGoDn9
+	 cdRYN3KQfAMNgcYh+GeJ38dUCjH+sfFG5th+xuSen8APXWR6JlvvbS9MUQfnKVub297E1
+	 LKEZJtaZH8CIUREjW2Kmoq8jbXlXfFEGJ4QWIo8EM2BvFWWJKdgqB5+rc/EToT/yR2NX4
+	 hdhx/i5p9Rgsfb8/PchnttPpVpFQKnVkvGKECQmIyflYTC5OF8jfjF05Q5Pv30TA/dONn
+	 9IwXn57apKb98VQ6Kf1vPChL6ja80qt06ygqxSk3pIpPbQSiu6yvVSve7I5OVsYH8BA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=QYJV+d24;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=EdYIxTUG;
-	arc=none smtp.remote-ip=202.12.124.154
-Received: from fhigh-b3-smtp.messagingengine.com (fhigh-b3-smtp.messagingengine.com [202.12.124.154])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id AFBE1606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:22:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org AFBE1606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+	dmarc=pass header.from=mail.ustc.edu.cn;
+	spf=pass smtp.mailfrom=mail.ustc.edu.cn;
+	dkim=pass header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=U3praqF2;
+	arc=none smtp.remote-ip=202.38.64.46
+Received: from ustc.edu.cn (smtp.ustc.edu.cn [202.38.64.46])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 9072A606A31F;
+	Wed, 16 Dec 2026 10:22:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9072A606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=mail.ustc.edu.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mail.ustc.edu.cn
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=QYJV+d24;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=EdYIxTUG
-Received: from phl-compute-01.internal (phl-compute-01.internal [10.202.2.41])
-	by mailfhigh.stl.internal (Postfix) with ESMTP id B869B7A005D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:21:59 -0500 (EST)
-Received: from phl-frontend-04 ([10.202.2.163])
-  by phl-compute-01.internal (MEProxy); Wed, 16 Dec 2026 05:21:59 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797416518;
-	 x=1797502918; bh=ZPwVcKOng2LxjP4z5Taw6krlZRpATPnnquDb8nz9o2c=; b=
-	QYJV+d24tjYEsnq6MX6EpWqKiQHSRuPaUkuiU+TNDvk6yv28ZxcoG48sIMvAeiZm
-	4a7SWSle8wPlweJM2d8Al2/80YdstiHrQpL5S+15lPWtpgJdBzzDKPKbeqiCT9NC
-	KyvGsEkJDk+irQkGIOHZYQ52bh+X3TbSQELcyitObq9H0GaKU0VJidQhNjtJHv14
-	Gtg+X1eq+0JxRedbVZFu3TAnVNHCKqK4aXJAZbzlkmpyIvMHQ1Ph7IT/arKoVdix
-	Ygiru70iTceYV7nQw90D0DMtKlARDX2CU4Rzrn9RzZEhxLNezaO0FSHjeDoM0hjH
-	YQZOZpp7K8NyTi3rppDZww==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797416518; x=
-	1797502918; bh=ZPwVcKOng2LxjP4z5Taw6krlZRpATPnnquDb8nz9o2c=; b=E
-	dYIxTUGxj5fgTGNghFxctuWYR8eoIYbtbGVjKkbGiQy4DnBjPElgHkpA6uGC2+s0
-	sVrDNuGeLN1NfuaLFAIT2iAynea38cJjJMe7xlo4PKLEvkXZOhMm/CUYpY/AISbn
-	JB442OG9mo4syUe1KGo/PD+xUKEEUkCtifJ7+XXsIji99QR3PB7P4r5TYrKt2h6r
-	NDOVoeTh5/W2KKQLL4ZVaow++qIcNUOCKW4XG2Fiiz67RTVj35d+JnL2cavM2Plj
-	5vhKvO/L9d+2VHYATV1tExjsgNWUhOTf1xciq+AlaQW3h/YsSBcTcnUzJRZrqg01
-	FXhe8lrSxzYKhN/G6sWoA==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797416518; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmQrcmVuZXNhc0ByYWduYXRlY2guc2U+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:Znngqghu2rICKRI72qlwUSKTAbf8QiRIpS+AR/dWCr5khTI
-	bDRPYK8vgYzsqTGi+wnwrwz1Chgzh2g9TyedZj4frkmrYcluMV0bt8v42juAJaAE
-	hYslzRJwHW9w8F03bHJtV/MS+WV6wGJvEoyB2J5BUCT35pKarmuoJyua7Rid/cVG
-	RPs2eceH53V/yN/QCzxQGZN/ispkCPWuRf0WWNEYZRFBDRG4eyKsbg+kvuy8jTq6
-	44GBLotLR3ergnSqYLGvQhhEzyZfaV6e5+2UHIRgPMvfBzgYP6dUN4uAMq0wvkpK
-	dIcWs+30E7aBaH4muGj8WFFzP9l7abh4Qx2qiBQ==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:4ewfDUYzLMtH8COInkPaqgXHtZYLbjZSYa6/BIe6i4I=:DRk8seHo1YNnnKjjuw3CJc+qAE5y687bD0TdI5/r0JQ=;
-X-ME-Sender: <xms:RWYia5FJOmvxo-wcZgXmOPQxgWf13nLir7T3uh20y6WpSXE32Ampcg>
-    <xme:RWYia2dqlMA2Ns1PTYOT_eqjsbRNs-6vmc4YnTGUe09jn-pkP66BDQ3ceb-ijQ_Kt
-    Ms1KHWIO0ak0HM_d5oWSnVBZkeE9pb3yb2L0qiH25B0Rec70QfgyvC3Eg>
-X-ME-Received: <xmr:RWYia6rlVonzHA9XciztkTmz4qyfvFm_QhMJ2dJcFzR5pHskWwsR2RaPdyzn1qXcIBKlkC3EJkxtekMWfj3eU8q75PCPgHo>
-X-ME-Proxy-Cause: dmFkZTG23g4EPlP6EQffyFjQdZPSFiS/f4rUABr1SGR5C2ZX0VGhBgxzWBchKk9oewENFj
-    KzXSJsoZlLWjpgz+Y2/zvr1BHh3CQrnW4ZK4/LifgQFEN1ESp9xnSC9zedaFKuxGGRutYd
-    /pymLIQh09KyrPpNtPgpbNWC4YNX/My91ZdrHYlhl3EwWgyNUKIDqsM1OwZQPvW1OUgvSu
-    c2a+RCP76S5HmQUXlTbm/h4SCa0dWYW5iW/2v/83ZgzVk//nRo8kWwTswAtJVGahyVpS3v
-    /Ijn6pExu2U1Fk4CZttPABPXK5tFbrSPZd79TOQ9VWghBDQadQTf1wzeYS/EjaQPyRdDKw
-    NR8q0mVs32TT8+OUnenZzcEj+8wbe0E+ysW46Ynt+upTh7SfxU8ezBr67bTo+z6S9wIpic
-    R5jWFT+iTDBlzvgkOFjLCBdWTVkKHxzS9OfbDbyhlYvKAkxWBv1mN0aKhFsMEaLjix+QPL
-    i9HERU3TzhuRoE5Wo6F+MUjUZSqmcvX5OXTlKC5g/WYlp3YWrAnmowGAfWjCbg6g5Jf0bT
-    66hEfyxjGedLO2TEcawDG0Q+dt5Kn7A4qcFT59eg7F19/jVxOUn+a/5i/rA0GEcaZ1afBX
-    TwzdjeIFd4Bb01uo/0bWt2EYc6WGkCVjiDmi2YLa29Gb7WLe6FgYztWK5noQ
-X-ME-Proxy: <xmx:RWYia_ADeQOJerCB8n2E9pRK6FKLHtutA4-G1K8y_rmt5wxHG17GZw>
-    <xmx:RWYia7duQHIrS2jgCQ1xi-vIrIuxB38MFC6A4GlizK0XJGd6p9gWfQ>
-    <xmx:RWYia3stCbH7XLngu5JD5J1u4oNZrR8T-4wjltAO8_TRezBNH0mB9w>
-    <xmx:RWYiayjqEtDbAQJyAsDki_2PmK5Om7L9AX9cLGiIsRcKTdMaGS0iqg>
-    <xmx:RmYia3SldZJnv-GU68ihSkOR5_kmpGxH4KbZpzz-udbRTl_6AbXimGcp>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 05:21:57 -0500 (EST)
-Date: Wed, 16 Dec 2026 11:21:55 +0100
-From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
-To: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Cc: Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>,
-	Jai Luthra <jai.luthra+renesas@ideasonboard.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	=?utf-8?Q?Barnab=C3=A1s_P=C5=91cze?= <barnabas.pocze+renesas@ideasonboard.com>,
-	Yusuke Goda <yusuke.goda.sx@renesas.com>,
-	Yuya Hamamachi <yuya.hamamachi.sx@renesas.com>,
-	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org
-Subject: Re: [PATCH v2 4/4] media: rcar-isp: ispcore: Add NV12M support
-Message-ID: <20261216102155.GC970860@ragnatech.se>
-References: <20261114-v4l2-add-nv12-v2-0-a3f5ecfd48d6@ragnatech.se>
- <20261114-v4l2-add-nv12-v2-4-a3f5ecfd48d6@ragnatech.se>
- <avxfncW0vkr01pWp@zed>
+	dkim=pass (1024-bit key, unprotected) header.d=mail.ustc.edu.cn header.i=@mail.ustc.edu.cn header.a=rsa-sha256 header.s=dkim header.b=U3praqF2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=mail.ustc.edu.cn; s=dkim; h=Received:From:To:Cc:Subject:Date:
+	Message-ID:In-Reply-To:References:Content-Type:
+	Content-Transfer-Encoding:MIME-Version; bh=rchMQDPcO4ZPM3s3WuVVm
+	1cvK5jYFy/xgtkbGEycm/M=; b=U3praqF2qd8xm5p0qX6A0X2tBdye/bDj82QWe
+	YwJU7Yvqkw75BtLuVURFVrFX31u14q6tZ1gFVkJWtgi9wJk5K2N6wb3AKRt7tQw0
+	p/RAMzM05zuYvdWzElWZPAClI0TWT1hlkAIQWKKgtkF0IL8yo1xGpX07vNfYv4jp
+	Cq6Giw=
+Received: from [127.0.1.1] (unknown [114.214.190.185])
+	by mailimap2024 (Coremail) with SMTP id 3pYKCgB3AEVFZiJru_BsAQ--.174S2;
+	Wed, 16 Dec 2026 18:21:57 +0800 (CST)
+From: Qianhui Xu <xiaqinghuan@mail.ustc.edu.cn>
+To: Thinh Nguyen <Thinh.Nguyen@synopsys.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, linux-usb@vger.kernel.org,
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
+ Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org,
+ linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject:
+ Re: [PATCH v17 0/3] usb: dwc3: support two connectors sharing one HS data bus
+Date: Wed, 16 Dec 2026 18:21:57 +0800
+Message-ID: <179741651757.1960954.16349034616052317199@mail.ustc.edu.cn>
+In-Reply-To: <ayHJ_BFwMt5vPJWV@vbox>
+References: <20261130012603.189458-1-xiaqinghuan@mail.ustc.edu.cn>    
+ <ayHJ_BFwMt5vPJWV@vbox>
+Content-Type: text/plain; charset="us-ascii"
+Content-Transfer-Encoding: 7bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -135,233 +66,65 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <avxfncW0vkr01pWp@zed>
+X-CM-TRANSID:3pYKCgB3AEVFZiJru_BsAQ--.174S2
+X-Coremail-Antispam: 1UD129KBjvJXoW7WF43uw4UuF47Zry7try8uFg_yoW8tw1kpF
+	yj9rW5Kr4kAws2vw1xJ3WFqr15X3ZxAFW3JrWxtrW7C3W5Cw48XrWIgrsI9FW5Wrn3Za4Y
+	kF92gr98uFy7ZaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDU0xBIdaVrnRJUUUv0b7Iv0xC_Kw4lb4IE77IF4wAFF20E14v26r4j6ryUM7CY07I2
+	0VC2zVCF04k26cxKx2IYs7xG6rWj6s0DM7CIcVAFz4kK6r1j6r18M28lY4IEw2IIxxk0rw
+	A2F7IY1VAKz4vEj48ve4kI8wA2z4x0Y4vE2Ix0cI8IcVAFwI0_Ar0_tr1l84ACjcxK6xII
+	jxv20xvEc7CjxVAFwI0_Cr0_Gr1UM28EF7xvwVC2z280aVAFwI0_GcCE3s1l84ACjcxK6I
+	8E87Iv6xkF7I0E14v26rxl6s0DM2AIxVAIcxkEcVAq07x20xvEncxIr21l5I8CrVACY4xI
+	64kE6c02F40Ex7xfMcIj6xIIjxv20xvE14v26r1j6r18McIj6I8E87Iv67AKxVWUJVW8Jw
+	Am72CE4IkC6x0Yz7v_Jr0_Gr1lF7xvr2IY64vIr41lc7CjxVAaw2AFwI0_Jw0_GFylc2xS
+	Y4AK67AK6r4DMxAIw28IcxkI7VAKI48JMxC20s026xCaFVCjc4AY6r1j6r4UMI8I3I0E5I
+	8CrVAFwI0_Jr0_Jr4lx2IqxVCjr7xvwVAFwI0_JrI_JrWlx4CE17CEb7AF67AKxVWUtVW8
+	ZwCIc40Y0x0EwIxGrwCI42IY6xIIjxv20xvE14v26r1j6r1xMIIF0xvE2Ix0cI8IcVCY1x
+	0267AKxVWUJVW8JwCI42IY6xAIw20EY4v20xvaj40_Jr0_JF4lIxAIcVC2z280aVAFwI0_
+	Jr0_Gr1lIxAIcVC2z280aVCY1x0267AKxVW8JVW8JrUvcSsGvfC2KfnxnUUI43ZEXa7IU5
+	6WlJUUUUU==
+X-CM-SenderInfo: 50ld1x5qjk3t3q6ptxnoox23vfohv3gofq/1tbiAREDB2shzaUf6wBDsB
 
-Hi Jacopo,
+> 1) dwc3 should not handle the receptacle mux. This should be done by a
+> separate driver for the mux and the 2 connectors.
 
-On 2026-11-17 15:39:57 +0100, Jacopo Mondi wrote:
-> Hi Niklas
-> 
-> On Sat, Nov 14, 2026 at 08:55:19PM +0100, Niklas Söderlund wrote:
-> > It is possible to support NV12M output by only outputting the CbCr plane
-> > from even or odd lines. Enabling support for it is straightforward but
-> > one snag around how the DMA-engine works.
-> >
-> > When the DMA-engine is configured to only output CbCr data from odd or
-> > even lines it still outputs blanks pixels to the buffer for the line
-> > where no data is taken.
-> >
-> > To work around this and still produce valid NV12 frames the device needs
-> > to be configured so all blank pixels written to the buffer are part of
-> > the line padding. In addition to also keeping the same number of padding
-> > bytes as the Y plane.
-> 
-> To confirm my understanding:
-> 
-> The Y and CbCr planes have the same strides because:
-> 
-> 1) in 2/4 the line stride gets doubled for the Y plane and the stride
-> is copied to the CbCr plane
-> 2) the CbCr plane needs a doubled line stride  because empty data will
-> end up being written to the second half of each line
-> 
-> Is this correct ?
+drivers/usb/roles/usb-hs-mux.c adds the mux and both connector role switches
+(0003/0003, commit 4eeda2fc9); drivers/usb/dwc3/core.c, core.h, drd.c and
+debugfs.c are unchanged against usb-testing.  Changed: 327 lines in one new driver.
 
-Somewhat, but with the issue corrected in 3/4 this can be made simpler 
-and no longer holds.
+> 2) The mux should be in its own node, not part of dwc3.
 
-> 
-> >
-> > The DMA-engine is able to do this as we can set different strides for
-> > the two planes and haw two DMA-engine lines (one with data + some
-> > padding and one with only padding) make up a single correctly formatted
-> > NV12 CbCr line.
-> >
-> > For readers comparing the DMA configuration with the datasheet this
-> > driver takes the CbCr data from even lines, compared to odd lines in the
-> > datasheet example. The reason for this is that if odd lines are used the
-> > first even line adds half a NV12 line of padding at the start of the
-> > CbCr plane. To counter this the CbCr plane would need a padding line at
-> > the start of the plane which is not supported, or we would need to set
-> > the plane start address half a line before the buffer actually starts
-> > and potentially corrupt memory as we write blank bytes outside our
-> > buffer.
-> 
-> Have you considered the following section of the chip TRM:
-> 
-> (3). Memory image on external memory in YUV420/LUV420 format.
-> 
-> Reading it suggests that the DENSE_LINE_MODE bit of register
-> DMA_IMAGE_AXI_CONFIG can be used to avoid outputing empty lines when
-> using YUV420 subsampling.
-> 
-> The documentation says the STRIDE value is halved from what is written
-> into the register when DENSE mode is used. So you would probably need
-> to write a 2*stride in the register but you don't actually need
-> to report a doubled bytesperline in 'struct v4l2_pix_format_mplane`
-> from risp_io_input_try_format() ?
+usb-hs-mux.yaml binding (0001/0003, commit f96cab2f9) describes standalone
+usb_hs_mux (gpio-mux) and usb_hs_conn_mux (usb-hs-mux) nodes with port@0/1 endpoints, outside the controller node.
 
-With the change in 3/4 the need for adding padding at each line go away 
-and this whole issue becomes simpler.
+> 3) Why reinitialize the controller when only the port changes and the
+> role stays the same?
 
-> 
-> >
-> > Signed-off-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
-> > ---
-> >  drivers/media/platform/renesas/rcar-isp/core-io.c | 39 +++++++++++++++++++++-
-> >  drivers/media/platform/renesas/rcar-isp/core.c    | 40 +++++++++++++++++++++++
-> >  2 files changed, 78 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/drivers/media/platform/renesas/rcar-isp/core-io.c b/drivers/media/platform/renesas/rcar-isp/core-io.c
-> > index 1c63194f6455..d3b302c5b66e 100644
-> > --- a/drivers/media/platform/renesas/rcar-isp/core-io.c
-> > +++ b/drivers/media/platform/renesas/rcar-isp/core-io.c
-> > @@ -768,6 +768,39 @@ static void risp_io_capture_try_format(struct rcar_isp_core_io *io,
-> >  	pix->xfer_func = V4L2_XFER_FUNC_SRGB;
-> >
-> >  	switch (pix->pixelformat) {
-> > +	case V4L2_PIX_FMT_NV12M:
-> > +		pix->quantization = V4L2_QUANTIZATION_LIM_RANGE;
-> > +		pix->num_planes = 2;
-> > +		/*
-> > +		 * The DMA-engine still outputs pixels for the height lines of
-> > +		 * the CrCb plane. To produce a NV12 frame we must ensure all
-> > +		 * these blank pixels are in the padding area of the frame.
-> > +		 *
-> > +		 * To do this the stride of the CrCb plane need to be half that
-> > +		 * of the Y plane. The first "DMA-engine line" will write the
-> > +		 * CrCb data + some blank padding, while the second "DMA-engine
-> > +		 * line" will only write blank padding bytes. Two "DMA-engine
-> > +		 * lines" will then create one correct NV12 line in the CrCb
-> > +		 * plane.
-> > +		 *
-> > +		 * All frame data also needs to fits in the first half of the
-> > +		 * line. The strict DMA flush settings used already ensures
-> > +		 * this is always the case.
-> > +		 *
-> > +		 * Finally the NV12 stride of the Y and CrCb plane must be the
-> > +		 * same and the R-Car ISP needs the hardware stride to be 256
-> > +		 * byte aligned. By align the Y plane lines to 512 bytes the
-> > +		 * CrCb planes hardware stride is always aligned with 256 when
-> > +		 * cut in half.
-> > +		 */
-> > +		pix->plane_fmt[0].bytesperline =
-> > +			ALIGN(risp_io_capture_bytesperline(pix->width, 1), 512);
-> > +		pix->plane_fmt[0].sizeimage = pix->plane_fmt[0].bytesperline * pix->height;
-> > +		/* Both planes must have the same length. */
-> > +		pix->plane_fmt[1].bytesperline = pix->plane_fmt[0].bytesperline;
-> > +		/* The CrCb plane is half height of the Y plane. */
-> > +		pix->plane_fmt[1].sizeimage = pix->plane_fmt[1].bytesperline * pix->height / 2;
-> > +		break;
-> >  	case V4L2_PIX_FMT_NV16M:
-> >  		pix->quantization = V4L2_QUANTIZATION_LIM_RANGE;
-> >  		pix->num_planes = 2;
-> > @@ -794,9 +827,12 @@ static int risp_io_capture_enum_fmt(struct file *file, void *priv,
-> >
-> >  	switch (f->index) {
-> >  	case 0:
-> > -		f->pixelformat = V4L2_PIX_FMT_NV16M;
-> > +		f->pixelformat = V4L2_PIX_FMT_NV12M;
-> >  		break;
-> >  	case 1:
-> > +		f->pixelformat = V4L2_PIX_FMT_NV16M;
-> > +		break;
-> > +	case 2:
-> >  		f->pixelformat = V4L2_PIX_FMT_XBGR32;
-> >  		break;
-> >  	default:
-> > @@ -854,6 +890,7 @@ static int risp_io_capture_enum_framesizes(struct file *file, void *fh,
-> >  		return -EINVAL;
-> >
-> >  	switch (fsize->pixel_format) {
-> > +	case V4L2_PIX_FMT_NV12M:
-> >  	case V4L2_PIX_FMT_NV16M:
-> >  	case V4L2_PIX_FMT_XBGR32:
-> >  		break;
-> > diff --git a/drivers/media/platform/renesas/rcar-isp/core.c b/drivers/media/platform/renesas/rcar-isp/core.c
-> > index 5cd21134a2d7..76be90e78420 100644
-> > --- a/drivers/media/platform/renesas/rcar-isp/core.c
-> > +++ b/drivers/media/platform/renesas/rcar-isp/core.c
-> > @@ -341,6 +341,45 @@ static int risp_core_config_output(struct rcar_isp_core *core,
-> >  	/* For all frame capture slots. */
-> >  	for (unsigned int frame = 0; frame < 4; frame++) {
-> >  		switch (pix->pixelformat) {
-> > +		case V4L2_PIX_FMT_NV12M:
-> > +			risp_core_write(core,
-> > +					ISPCORE_DMA_IMAGE_FRAME_MODE(index, frame),
-> > +					1);
-> > +			risp_core_write(core,
-> > +					ISPCORE_DMA_IMAGE_FRAME_PIXEL_POSITION(index, frame),
-> > +					0 << 24 | 0 << 16 | 4 << 8 | 16 << 0);
-> > +			risp_core_write(core,
-> > +					ISPCORE_DMA_IMAGE_FRAME_PIXEL_BITWIDTH_MINUS1(index, frame),
-> > +					0 << 24 | 0 << 16 | 7 << 8 | 7 << 0);
-> > +			/*
-> > +			 * Pick CrCb data from even lines.
-> > +			 *
-> > +			 * The datasheet suggest taking the odd lines but that
-> > +			 * would require padding at the start of the buffer to
-> > +			 * create valid NV12 frame, or start writing outside the
-> > +			 * buffer potentially corrupting memory.
-> > +			 */
-> > +			risp_core_write(core,
-> > +					ISPCORE_DMA_IMAGE_FRAME_PIXEL_BPP(index, frame),
-> > +					0 << 28 | 0 << 24 |
-> > +					0 << 20 | 0 << 16 |
-> > +					1 << 12 | 0 << 8 |
-> > +					3 << 4  | 0 << 0);
-> > +
-> > +			risp_core_write(core,
-> > +					ISPCORE_DMA_IMAGE_FRAME_STRIDE_COMP0(index, frame),
-> > +					pix->plane_fmt[0].bytesperline);
-> > +			/*
-> > +			 * Stride of CrCb plane needs be cut in half as the
-> > +			 * DMA-engine writes blank pixels for the lines not
-> > +			 * processed.
-> > +			 *
-> > +			 * See risp_io_capture_try_format() for details.
-> > +			 */
-> > +			risp_core_write(core,
-> > +					ISPCORE_DMA_IMAGE_FRAME_STRIDE_COMP1(index, frame),
-> > +					pix->plane_fmt[1].bytesperline / 2);
-> 
-> Ah here it is halved!
-> 
-> We double the Y and CbCr planes stride (in 2/4) to accommodate the
-> blank pixels (when using !DENSE mode), and here we halve it ? Is this
-> because with 420 subsampling the CbCr plane is half the height of the
-> Y plane ? So why doubling the value of pix->plane_fmt[1].bytesperline
-> and then halve it when writing it to registers ? To over-allocate
-> half a plane and fill it with blank lines ?
-> 
-> I'm a bit surprised that !DENSE is the default mode, as it effecively
-> requires to allocate 2 identically-sized planes for Y and CbCr,
-> effectivelly filling half of the CbCr plane with non valid data.
-> 
-> Do you end up with interleaved valid/non-valid lines in the CbCr plane ?
-> How do these get discarded when the image is interpreted by userspace ?
-> 
-> > +			break;
-> >  		case V4L2_PIX_FMT_NV16M:
-> >  			risp_core_write(core,
-> >  					ISPCORE_DMA_IMAGE_FRAME_MODE(index, frame),
-> > @@ -436,6 +475,7 @@ static u32 risp_core_pix2bus(const struct rcar_isp_core_io *io)
-> >  		return MEDIA_BUS_FMT_SRGGB12_1X12;
-> >  	case V4L2_PIX_FMT_XBGR32:
-> >  		return MEDIA_BUS_FMT_RGB888_1X24;
-> > +	case V4L2_PIX_FMT_NV12M:
-> >  	case V4L2_PIX_FMT_NV16M:
-> >  		return MEDIA_BUS_FMT_YUYV12_1X24;
-> >  	default:
-> >
-> > --
-> > 2.55.0
-> >
-> >
+v18 does not reinitialize it: usb-hs-mux.c calls usb_role_switch_set_role(ctrl_sw, selected_role),
+which goes through dwc3_set_role() and returns at the same-role check in core.c:221.
+Hardware probes: usb_hs_mux_set_role, usb_role_switch_set_role, dwc3_set_role, __dwc3_set_mode,
+mux_control_deselect/select, dwc3_gadget_exit/init, dwc3_host_exit/init, dwc3_set_prtcap,
+dwc3_core_soft_reset, dwc3_event_buffers_*; two swaps hit mux deselect/select and role-switch,
+while gadget_exit/init, host_exit/init, set_prtcap, core_soft_reset, event_buffers_* had 0 hits.
 
--- 
-Kind Regards,
-Niklas Söderlund
+> 4) Switching between the 2 ports was never tested. Please don't submit
+> untested patches, especially ones this involved.
+
+Both directions tested on hardware, boot_id unchanged:
+18:03:40 long baseline gpio29 out low, port0-partner=1, udc configured,
+high-speed; 18:06:25 unplug long; 18:06:27 plug short, port1-partner=1;
+18:06:28 gpio29 out high, udc configured, high-speed; 18:06:46 unplug
+short; 18:06:48 back long, gpio29 out low, port0-partner=1, udc configured,
+high-speed.  dmesg: no usb-hs-mux/role-switch errors, panic, oops, suspend.
+
+> Also, please rebase on Greg's usb-testing.
+
+Patches on usb-testing ed33571be2468; commits f96cab2f9, 42deca406, 4eeda2fc9.
+
+> Please don't post an LLM wall of text. Much of this can be trimmed to make
+> it easier to read.
+
+The v18 cover carries only the series shape and what changed since v17.
+
+Prepared with AI assistance (pi coding agent); reviewed and edited by me.
+
