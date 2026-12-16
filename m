@@ -1,72 +1,68 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445023;
-	b=oxX/3UjePLqKEaLDNu8qcHse5Q6wVXl0LoU7vx0M9XaK5UCEMSFB0xTOwf4D9zF/zYp1
-	 VoXDi/sjMZrYOxAE+HFpT+6FG8/mAOELgV0XUtRXmpmFo6pXgCj6/qXEJMT3rYgeJPKCS
-	 WPJYRlnaFtD+GDlOlUQxzY8ws+qv2lL58NTavxa4PJaRqsA+/zXfuUahEa+5M6nk+DpMM
-	 4IRcdPLMJijC1ULNkNHU1Xe8DnKSs4VMcBSwazurIBZi67u3ag4bM2u7YIIZowmfRdYEC
-	 rqVqfbFoNg3WGKs8Hq9tbWxNPsnKQW+JOpwcyibNYyUOFiQH98Rt2ceMcaw+Pj84V5w==
+	t=1797445035;
+	b=QO2VzyFaI2/veYBiyDI1Cv1fBsHY/hyTE2zFFLLpyNufPQzhKaCh6sK0NfktKeJ5o8MU
+	 5XkOYJer7W9HFWhwm7LtZBKXrpQS5g18xO35GiCPR93e6JeDv2Aoat0rrYrJUP0+9hJZ9
+	 SgGXpjAw+rU63NSQfN96WZp6WC5GEO6X6TBHwcYDmAK2fg+xO5ZgSi4sBhzgBB0JwWl/V
+	 K/b6W/hckS/uhoc550LisGpJREg/SvO06jgZCtsoJTwWXWTqsxQwCzOc9Me7IRjVPWNAc
+	 Dr4R5E2kGT3e3+z4mcGaKf6b4t1dDPpZdVr4SIpWuahutAGhGQiK4QY2OerCKEE9G3A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445023;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445035;
 	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=c67QXuS2bc4/9JXFm0zkEiMbBFFt3jK13K87wr4KdE4=;
-	b=DemxMPEY1i4ochBD+lBr/Z2p1Yn6oEptmTS366xn0NEjDg5cdEL+VJCReskoXiHo3uKs
-	 COyyHBInqPmXDfGBJFPnazWtSWFkbb7CVgek1DTrAcRqXahKOC405Lnv75iA98dL7y7iZ
-	 ozyxRu6i4rdq0O0cdd9aZOhZcwE//jQ7zckQKp3datn+I9kVtStGsT5ouwMm6D0oBoIk3
-	 uyH9Hxl7rsY0n/NqFFzRVMVxvJYezt0AUeiXl4YJkKM81A1tsuBVqTmubKbP/NwRJepKV
-	 6VCFjDthsv0IaKBDRSChCQTHDcaS/iJNADqw/daUaf9WzEiecU+dnTGsBtV1HkQRu3w==
+	 In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=LoE3ZgTV09LPtJkhwErE8wA9QsrDy9WPUHl+9EX7FCg=;
+	b=kTAAI3888T6ogl80un+78+VXUEIIkMB0xRoa4yrX/1pe3OXK07BmcUfqqEhQ5fawBDFE
+	 wT0DEwSEfZqomBOOeR6kUG8XSuqG7HXBMH5tpccaxL/4d0CLZ/wW9pQDRwGAaDCamj2a4
+	 l3RvfPbuoR4pJDsnaT8f3CLrjpvP6blCpuf/PXE6I+sj+KRYQkYoyt9vLZdcPwQZWgV2H
+	 1bmxX8f1O14rkE+DeSo2r1iuMI5IT2dKoEhQG7NjmmTv9SqCgBuQ4fI/W3f8prBYJEQC0
+	 ZI7qXCC+2XaL/n47AGetoYIre9HG8o4X2RA+x16xH7AuZqSqy4xO80UH+wYpms9RO+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Th2X5nRh;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzuG+rrI;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3A3D8606A322;
-	Wed, 16 Dec 2026 18:17:03 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D2546606A322;
+	Wed, 16 Dec 2026 18:17:15 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Th2X5nRh
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 604FC1F00936;
-	Wed, 16 Dec 2026 18:16:57 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fzuG+rrI
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id E095E1F00936;
+	Wed, 16 Dec 2026 18:17:14 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797445023;
-	bh=c67QXuS2bc4/9JXFm0zkEiMbBFFt3jK13K87wr4KdE4=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Th2X5nRhJgBCBs9gtKhZsOS0Ohdqykucp/AkBPCd16RRrFcbo+Da32nlme4tjdY21
-	 BwzvZ94JONHm2UObQZt+OysqhREXn6zXrx769vOSdczlpvLLUXgzaNXCZ5t10iexKw
-	 pLK/W+wBEB+SyfMJYSHiqOsG/i8Pj0hNrP7+agoFhI0y8v7URIYuyPEeQykJrvxQgn
-	 GbL84W37IZoHUFZIuXaX4IYAVnvUORRL6oiHIsl5hkhay9NOyOBZE2j9LVVa/B2efW
-	 vvwefY4CspEnpOzTdLZVJ9Lt/xnxvo6Nz9UBFRbSPq/ICwsnm4wa81OhJhk/V71vgP
-	 Wjp5ujsT2CzsQ==
-Date: Wed, 16 Dec 2026 18:16:55 +0000
-From: Conor Dooley <conor@kernel.org>
-To: gaohan@iscas.ac.cn
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>, Chen Wang <chen.wang@linux.dev>,
-	Inochi Amaoto <inochiama@gmail.com>, Chao Wei <chao.wei@sophgo.com>,
-	Daniel Lezcano <daniel.lezcano@kernel.org>,
-	Thomas Gleixner <tglx@kernel.org>, Stephen Boyd <sboyd@kernel.org>,
-	Brian Masney <bmasney+clk@redhat.com>,
-	Jerome Brunet <jbrunet+clk@baylibre.com>,
-	Lorenzo Pieralisi <lpieralisi@kernel.org>,
-	Krzysztof =?utf-8?Q?Wilczy=C5=84ski?= <kwilczynski@kernel.org>,
-	Manivannan Sadhasivam <mani@kernel.org>,
-	Bjorn Helgaas <bhelgaas@google.com>, Paul Walmsley <pjw@kernel.org>,
-	Palmer Dabbelt <palmer@dabbelt.com>,
-	Albert Ou <aou@eecs.berkeley.edu>, Alexandre Ghiti <alex@ghiti.fr>,
-	Richard Cochran <richardcochran@gmail.com>,
-	Chen Wang <unicorn_wang@outlook.com>, devicetree@vger.kernel.org,
-	sophgo@lists.linux.dev, linux-kernel@vger.kernel.org,
-	linux-clk@vger.kernel.org, linux-pci@vger.kernel.org,
-	linux-riscv@lists.infradead.org, Icenowy Zheng <uwu@icenowy.me>,
-	Yao Zi <me@ziyao.cc>, Han Gao <rabenda.cn@gmail.com>,
-	netdev@vger.kernel.org
-Subject: Re: [PATCH 01/12] dt-bindings: soc: sophgo: Add the dual-socket
- SG2042 and the Pisces board
-Message-ID: <20261216-skimmer-blanching-56ef0d77319d@spud>
-References: <20261216-sg2042-pisces-v1-0-f0466c2bda53@iscas.ac.cn>
- <20261216-sg2042-pisces-v1-1-f0466c2bda53@iscas.ac.cn>
+	s=k20260515; t=1797445035;
+	bh=LoE3ZgTV09LPtJkhwErE8wA9QsrDy9WPUHl+9EX7FCg=;
+	h=Date:From:To:Cc:Subject:In-Reply-To:References;
+	b=fzuG+rrIHRCBnEe2te3qdNtb+prdsV3oIsIuQuIs+V2Vr+gi8QXFKZti9ICmvWlvx
+	 mxrufWkl19bCueZr48+fraAVkyluDxET0iBFhn93ilcjh3WF944NdUb3ubQvuvk1nV
+	 01TmaaflTDiwWgwXcbpIogzox7/0n93+uZ5VvENeTCKIgR1uzQz1iKf4ziWIKHMKZi
+	 Atal3+X1pMVoC7yqaq1k2QaHMfQMIKoDCN8I3cROXYYUOmL1B0hy78SudxJ63MsKnD
+	 vHJMMdLWR+rpD9duiM2zCqnhmW3CrYv6XeiG/8oikjqTzajxWhAjHzLPyQgWCRpLZa
+	 jxOo2VK0j68Rg==
+Date: Wed, 16 Dec 2026 10:17:14 -0800
+From: Jakub Kicinski <kuba@kernel.org>
+To: Lucas Tanure <tanure@linux.com>
+Cc: xianwei.zhao@amlogic.com, Andrew Lunn <andrew+netdev@lunn.ch>,
+ davem@davemloft.net, Eric Dumazet <edumazet@kernel.org>, Paolo Abeni
+ <pabeni@redhat.com>, Rob Herring <robh@kernel.org>, Krzysztof Kozlowski
+ <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, Neil Armstrong
+ <neil.armstrong@linaro.org>, Kevin Hilman <khilman@baylibre.com>, Jerome
+ Brunet <jbrunet@baylibre.com>, Martin Blumenstingl
+ <martin.blumenstingl@googlemail.com>, Maxime Chevallier
+ <maxime.chevallier@bootlin.com>, Maxime Coquelin
+ <mcoquelin.stm32@gmail.com>, Alexandre Torgue
+ <alexandre.torgue@foss.st.com>, Igor Velkov <iav@iav.lv>,
+ netdev@vger.kernel.org, devicetree@vger.kernel.org,
+ linux-arm-kernel@lists.infradead.org, linux-amlogic@lists.infradead.org,
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski
+ <krzysztof.kozlowski@oss.qualcomm.com>
+Subject: Re: [PATCH v9 1/4] dt-bindings: net: amlogic,g12a-mdio-mux: add the
+ T7 compatible
+Message-ID: <20261216101714.4264352f@kernel.org>
+In-Reply-To: <20261128071610.27855-2-tanure@linux.com>
+References: <20261128071610.27855-1-tanure@linux.com>
+	<20261128071610.27855-2-tanure@linux.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,65 +72,17 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: multipart/signed; micalg=pgp-sha512;
-	protocol="application/pgp-signature"; boundary="7xeK2OX5I5CUT2hF"
-Content-Disposition: inline
-In-Reply-To: <20261216-sg2042-pisces-v1-1-f0466c2bda53@iscas.ac.cn>
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
 
---7xeK2OX5I5CUT2hF
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-Content-Transfer-Encoding: quoted-printable
-
-On Wed, Dec 16, 2026 at 08:45:34PM +0800, Han Gao via B4 Relay wrote:
-> From: Han Gao <gaohan@iscas.ac.cn>
->=20
-> Add sophgo,sg2042-dual for systems with two SG2042 sockets. Pisces is
-> a dual-socket SG2042 board from Sophgo.
->=20
-> Signed-off-by: Han Gao <gaohan@iscas.ac.cn>
+On Sat, 28 Nov 2026 07:16:07 +0000 Lucas Tanure wrote:
+> The Amlogic T7 has the same MDIO multiplexer as the G12A. Document it
+> with a compatible of its own and the G12A one as fallback.
+> 
+> Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> Reviewed-by: Martin Blumenstingl <martin.blumenstingl@googlemail.com>
+> Signed-off-by: Lucas Tanure <tanure@linux.com>
 > ---
->  Documentation/devicetree/bindings/soc/sophgo/sophgo.yaml | 6 ++++++
->  1 file changed, 6 insertions(+)
->=20
-> diff --git a/Documentation/devicetree/bindings/soc/sophgo/sophgo.yaml b/D=
-ocumentation/devicetree/bindings/soc/sophgo/sophgo.yaml
-> index 99194d8721efd9753506137812eb51f2aaffc3dd..9c6bc4b1d2f366222fedeeec4=
-fcc367fa1e017d8 100644
-> --- a/Documentation/devicetree/bindings/soc/sophgo/sophgo.yaml
-> +++ b/Documentation/devicetree/bindings/soc/sophgo/sophgo.yaml
-> @@ -50,6 +50,12 @@ properties:
->                - sophgo,sg2042-evb-v1
->                - sophgo,sg2042-evb-v2
->            - const: sophgo,sg2042
-> +      - description: Boards with two SG2042 sockets
-> +        items:
-> +          - enum:
-> +              - sophgo,sg2042-pisces
+>  .../devicetree/bindings/net/amlogic,g12a-mdio-mux.yaml      | 6 +++++-
 
-> +          - const: sophgo,sg2042-dual
-
-Does this actually serve a purpose? What will ever consume it?
-
-> +          - const: sophgo,sg2042
->        - items:
->            - enum:
->                - sophgo,srd3-10
->=20
-> --=20
-> 2.47.3
->=20
->=20
-
---7xeK2OX5I5CUT2hF
-Content-Type: application/pgp-signature; name=signature.asc
-
------BEGIN PGP SIGNATURE-----
-
-iHUEABYKAB0WIQRh246EGq/8RLhDjO14tDGHoIJi0gUCayLVlwAKCRB4tDGHoIJi
-0ngGAQCNst5Aoq4IeNhqt6VvkhaswFPLe2SrAzYhSPqted9ZrAEAm9/RSy8mS9qh
-ntMeVYQgAlw5272QtzX1o9CokcIyBQY=
-=S6H/
------END PGP SIGNATURE-----
-
---7xeK2OX5I5CUT2hF--
+Applied to net-next, sorry about the delay.
