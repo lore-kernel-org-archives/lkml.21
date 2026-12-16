@@ -1,106 +1,48 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.24
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797422679;
-	b=4zNMDALY/CpwPsoD///ehhaz1h59SW+uMEQ2iQ/8rKFYr5MzrQJ4AuKWRnq0i8jeIXam
-	 6lYPuotj79gjcid2/VZuEQRSO64mEhN4tDbcT7pXZUFrVqAKE9Jd633Dm4d1PijVBdZfY
-	 i6Lp5SMZKz56L5dB9Py/amjGpWmgwrhUO+mmMKoVPyAb+sPYdf+60rWU6O0fCKTKvd7ww
-	 2PGvmjoM6/i8WF67ja+7LNMl1xBZEaFluO4W6dC69iLH5oz3hFDshdGj7XOf0/MGxJS9j
-	 QxvzfRiJg2AtSd2Wqe3TLu44SKZLv0r7W+/PNzAMZM2HGLRXlRVg+PU0zjcoKjFlvwg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797422679;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 Content-Transfer-Encoding:Content-Type:Date:Message-Id:Subject:From:
-	 To:Cc:References:In-Reply-To:X-ClientProxiedBy:MIME-Version:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:
-	 X-MS-Exchange-AntiSpam-MessageData-1:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=eL+zvSBxC+JdZLDHjuECjgamxTTFqNbTCbzl2SXpp1s=;
-	b=bQlqk+6yWzfc5D2nmlXDvy1a+HAvKubMWeRWZtnZKoCSuKtK4hlyw3y9f4Vi8qXZxE56
-	 wad6NmEqgMpEbPFWrzTczVJL5OpcZRD6qS3nErwrc4oVe0UHgzqw0YtlLf5wT5znQUfXS
-	 7lWEsN85udMndjjBVHe3AFJN22xHB/iUZEKAI92SQ9Q8xvbqkdWR9cCK2YWBaw5qk3rKJ
-	 r3wrF5M0J1aN5qPVDmJGnRwTnFhthRYBr4HlwWhZVQK/luhDs0YslPBM9oge/Lm/eD4uV
-	 baTeiUXlvqkcyZ74ub0tNaT/PAE70mi1UHgRBj+/aODkuafKe4vkEsYZG8bA8OHHlXw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=nvidia.com;
-	spf=fail smtp.mailfrom=nvidia.com;
-	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dCHGD0Wj;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=40.107.208.24
-Received: from PH0PR06CU001.outbound.protection.outlook.com (mail-westus3azon11011024.outbound.protection.outlook.com [40.107.208.24])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797422682;
+	b=GFj8z4uS+c/Vyhl0SMUgEfPnU5OettfbWsi3kK+TLcZDEXcoV/PCdOU8UUrsA+ICAzNB
+	 NgIz2vlSUh+R9uFwIPNYpCon47bS/25SI8qF3MqJKDB2y+kXg0W++wxYjdGblmFcVrHOn
+	 Z2V5FWXF0/uj5Hr9E2UODcByzTeN0qDizfDTCvcW3F1bL0K5rvZyfR2uW2jTZLcGvftpw
+	 bY/+AdH3UDxrSLDcwIo2/g8b0+cztJ1y0zI0jWyFAd0SRawJBDjeR9muuZtk+RV7gLRU4
+	 7+XgJDa4+nztRtW69igLQNdrOX6Pwh9c5QfeBJSJx5VFtfFxFFxjnB9qO1WuYnFmfJQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797422682;
+	h=Received:DKIM-Signature:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:References:In-Reply-To:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=W/xcPNlj7FyopDjgeBy3hVXidCfNso6xG+qjUYXxZLc=;
+	b=aZAJVSmznZTmVd5Oi6pDUa+Mec2fxg98GjBnyznDD4TJ6Wbvi7a7fs+Bf/wvWrBoRodQ
+	 KOvhknkWNcENfTPY9DCeuYBq1RMK6jxNtgY+2BPG/b9eXtlviNHNA/KqIqmDF3ElXhDzT
+	 4PCO5Bjs8b9QpKrXi2ngis2mDgU2rFdWZaFyJE5WS5OjvXWjLNkDjNkOkvTVxkAz37s1G
+	 N8nLjA0Dg3Gqe+V9UyiSx1q39S3Wv1LTpGAcb+vulhFlUU0gsJC5F1YgSBL8AxgBvS+RR
+	 9aeoYZrD54B4J3lcwGjVNJ9vx640SkrU/zrvA8LFvIKcxrf/HtIxSdX1ipnAfCAq4ag==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHEWAMnb;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1143A606A336;
-	Wed, 16 Dec 2026 12:04:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1143A606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54B95606A32E;
+	Wed, 16 Dec 2026 12:04:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=dCHGD0Wj
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=UkCkAfoODnMXC01axt/Zo+befpEcUrrFKOH7HSAkoTJcQByh3LgjRmrL8tNLA5h5CZhJTZP2gGOfsSKTi0Nq6I+ICuCj2B4a41v9zvd4GZA9mRgNaMEWO7XtzhzdWaMn7Fk9B9bDMOI9zb6+XnCMB5srKfGLh9ataL42y21gh5ZajFEA09EpmZxvgo9d3x56wRqe795ea2NdH4Zi07PWmldc/tCL/prpiz+lmb0vaIdPQZS3UzyClTppzgPlOBvTWmvoiRa2jh4K7NOtjlpVkdg0Xo7W1XNds/uHaSxTapU6yC1S1Eyt9lg8eI/UH7c8BzTxbf2mg/m+cAS7cbLYmQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=eL+zvSBxC+JdZLDHjuECjgamxTTFqNbTCbzl2SXpp1s=;
- b=piPz5/FNxJRg6+G+iSii3yK9yoVeUkST4NXHZrJ0PQI/QirF0SyJUlot3BebUvocuuaQOXdIeYiuzg4eA2Hs/ytWdrC73o9jLkk+DY5AK2cZcZJLPQXvTcyuFi+/EICuD5h3HlJsT5rDBLwqqwzgnTHzxc9AivoaiVfQWgPGcwwYUF+/wJokq4OqlUma5t4W7Nik6Y7LxObpyzE21JOWhNughBCTBqLMOTzm1YZFXmHf7Ssag3RHmevNlPmGM9RJlJkjdGkrmz3WW+mIoqd/bkhaiKW1UGmj76sGvw172TcIT/aa/7B2HDPe3UGFf8wWZuJiFUey8u8aV3fhJUUg8Q==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
- dkim=pass header.d=nvidia.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
- s=selector2;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=eL+zvSBxC+JdZLDHjuECjgamxTTFqNbTCbzl2SXpp1s=;
- b=dCHGD0WjcJ3ugj7pQpLoLQtwKeJDqidvNEnTWhfOu/6vXmpTNj3aIhQmRVVWl9pgk3fJedUW4Y2QoPH0lVTxBBZQgre0k4fqtQMyXlj8cFfrVqrl90VsM6BbN76bZhGST9buOZkIoFnZo6QidNBee4UflS6DuWPb5GH7INPYF0vt5Xw6lpJoWpBVDnH3v4hFgdBA8ssPxC5vfK3jQE9Ubx7aUllGj0/X/XTIwgMGA/MWAk4zN6GSUu8MvrmHLZGWwF1tKrRMf6htnIiL73EA9mKVpdifIRxcC2G19i7gVE1of5HpN1Zd6WzG80Bm9ds+u9rggO3jZjLsFm71iAEKZA==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=nvidia.com;
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com (2603:10b6:303:20c::17)
- by DSVPR12MB922022.namprd12.prod.outlook.com (2603:10b6:8:3e9::22) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 12:04:34 +0000
-Received: from MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1]) by MW4PR12MB6873.namprd12.prod.outlook.com
- ([fe80::a338:bd2c:3a38:ece1%5]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 12:04:34 +0000
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 16 Dec 2026 21:04:31 +0900
-Message-Id: <DNM55S1CQ34K.UAH1ZS8MYCGL@nvidia.com>
-Subject: Re: [PATCH] gpu: nova-core: fwsec: use zerocopy instead of
- transmute::FromBytes
-From: "Alexandre Courbot" <acourbot@nvidia.com>
-To: "Adam Elkerkouri" <adamelkerkouri@protonmail.com>
-Cc: "John Hubbard" <jhubbard@nvidia.com>, "Gary Guo" <gary@garyguo.net>,
- "Danilo Krummrich" <dakr@kernel.org>, "Alice Ryhl" <aliceryhl@google.com>,
- "David Airlie" <airlied@gmail.com>, "Simona Vetter" <simona@ffwll.ch>,
- "Miguel Ojeda" <ojeda@kernel.org>, "Boqun Feng" <boqun@kernel.org>,
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, "Benno Lossin"
- <lossin@kernel.org>, "Andreas Hindborg" <a.hindborg@kernel.org>, "Trevor
- Gross" <tmgross@umich.edu>, "Daniel Almeida"
- <daniel.almeida@collabora.com>, "Tamir Duberstein" <tamird@kernel.org>,
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>,
- <nova-gpu@lists.linux.dev>, <dri-devel@lists.freedesktop.org>,
- <linux-kernel@vger.kernel.org>, <rust-for-linux@vger.kernel.org>
-References: <20261213-nova-fwsec-zerocopy-v1-1-f0ec32ca3506@protonmail.com>
- <10da5f83-e1b0-4d94-8026-b3fc44172b56@nvidia.com>
- <DNL84GGE6MM3.NY1558NYOQYY@garyguo.net>
- <67d0fa3a-4b96-42c4-8616-23563ff6e816@nvidia.com>
- <H0Of-0Sv6GAj8d6UmFSpRx3nRq5fjIXEM5DU1ItT7sjDX43-qfBmDi09JVkpOLwvjOGaGMx1NKsHqEfs5UceBPAQm9JhX4VEuQZn5minogg=@protonmail.com>
-In-Reply-To: <H0Of-0Sv6GAj8d6UmFSpRx3nRq5fjIXEM5DU1ItT7sjDX43-qfBmDi09JVkpOLwvjOGaGMx1NKsHqEfs5UceBPAQm9JhX4VEuQZn5minogg=@protonmail.com>
-X-ClientProxiedBy: TYCPR01CA0198.jpnprd01.prod.outlook.com
- (2603:1096:405:7a::19) To MW4PR12MB6873.namprd12.prod.outlook.com
- (2603:10b6:303:20c::17)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dHEWAMnb
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 613BC1F00936;
+	Wed, 16 Dec 2026 12:04:38 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797422682;
+	bh=W/xcPNlj7FyopDjgeBy3hVXidCfNso6xG+qjUYXxZLc=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc;
+	b=dHEWAMnbS3lVpD6NXCVMqQ19RaEKFegzIDFOacYTH8ihEVgh4iotW47sSnkHzQjry
+	 WLjYmcfCe9VCYfdDvxRWf1xT1/EOET+naB3C4XQMx3jZWdlidI+jM/fW9WvdM/Bgu8
+	 N9YIdLfVv7G9tS5JRNedhWl8Cnnt0Mq3P8v+HtseAdP5nNq8Ty7NEd2mmxGzKQAN92
+	 Lbd2D4i8rZwk6aBxz4O6VRLjuPynpZ6k68JDp3BZ+R1qJEHXMBSnO/1bD51VOQUwvf
+	 a68c7qZK8mtnRjaBhIOrXx4EmVELDdOBQYARENkFEMyCsTkP84EK6ZkCEqZiVqEboP
+	 UXRffGy1wjsrg==
+From: Hannes Reinecke <hare@kernel.org>
+Date: Wed, 16 Dec 2026 13:04:06 +0100
+Subject: [PATCH v9 06/11] nvme-common: Separate out keytype 'psk'
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,105 +52,495 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: MW4PR12MB6873:EE_|DSVPR12MB922022:EE_
-X-MS-Office365-Filtering-Correlation-Id: f794716a-87b0-452a-49e6-08df5b6cbfcb
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|366016|10070799003|7416014|376014|1800799024|23010399003|11063799006|4143699003|56012099006|22082099003|18002099003|261028144727099003|261021121427099003|261026121527099003|261022105027099003|261026140227099003|261022113327099003|261022075727099003|261102123227099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	ylnL/o0YamKpoXHLbU2cMOvaYrq0xS6t7hMD69mbT0DDqLZJZ0wJOnVIduUsQKRv9DfZVizquxpzRMoxC39zc2ZYf73hxK+UnwukThJU2BCZFBKBuF22b51MUqbf4k/GbZG2iaoLTDT6JDFWd6PnLNEVd9a5w5Bb9ET2cyFhwJtvGPgfHQkaa8N0QI0sHdem6mQdcssbaMqB23abDEWat0V6+EQMIRjqRjC+sm5UOl2ZtgHtjEHen+Agi2qy8jWSE2IWpQgLpoO+SR8u/W/MlEsZilzzfE+r167cO4aP+JDm7QSgKu9kZXlGn86mWN3pk9iDtsLhkKdVxeo5rzNTsUn9HQCaVe7e0sGwRuX7TDlVrMAABlVDKcrddH15+DZxi8ODQigIEVtY1EdVCgsiJ0VudWN/ZbN7WS8Nlc7sNV4+kOeNHnP8TReoDaJtjUkpPG05wskb33fpIIqW1GHRgXKzg0aRFELauwxgPSstmAntrHicfwPf0veem2HCeVcnMy07oPkawGPbdYrgqMLbAKrGp6Awhb2QTrcPAa7jKg0RFqvmUlObSNA7xH+sscozN03EtOlF/oNJ55MdB24nAMktvR/GPboPgpJJGJnSR+/4yNh5YbceGV3KeTLy3Adgphn7OTevysii9LpjbjCci3EzQBrtMygWGul544dURy4=
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:MW4PR12MB6873.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(366016)(10070799003)(7416014)(376014)(1800799024)(23010399003)(11063799006)(4143699003)(56012099006)(22082099003)(18002099003)(261028144727099003)(261021121427099003)(261026121527099003)(261022105027099003)(261026140227099003)(261022113327099003)(261022075727099003)(261102123227099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 2
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?utf-8?B?Z05BZXlMU1lnUDdTRkhwMjY1SzhxZWdiY1VBMXZ0WXQvSEYrclBOTTloUHNu?=
- =?utf-8?B?eXdNVjZPQUpPOHVEaUgzclZscnFjeWwrbGdRU2lFOVpCbHhESTdRZUJQQ1dw?=
- =?utf-8?B?aGdYSWhiU1BScXRRL0FrYzVwUEdHTG55Y0tLRjArVzk4elMvRE0xTFpjbkRr?=
- =?utf-8?B?alNGOTN0UzFGV1NNOVFSdUVmQm1uZXhWQzJvUkN0QkV5MEltdUZYbDhoanFh?=
- =?utf-8?B?cWxlWGdEVWg5RTViNUxyL3B1Tk5RMU9udnlKVjJEQ29GQmpKQm1Rc3ErZU1M?=
- =?utf-8?B?TEdHL2NXR2pkNHNjTnVwcExyREFBMWxQeUNQMVl2S01hTHBrRlRFTjNZSENB?=
- =?utf-8?B?cEdTWkN4SXYvWmY0YjRvYmFLcnludjljRUhIb3R1S3I2OHl6TnhieTJ4dUli?=
- =?utf-8?B?dmx1VXlseGltT25QcWp0WWE3NU40alRNSHpkSTJkY3cvWitYMEJhOEFxZktJ?=
- =?utf-8?B?SDA1Z2xCS29qMk1SbHJRSW95eHdUOVpUbFNOeDlWbloxcWc5dW9uQUFWZXB2?=
- =?utf-8?B?YXpZckhwS1Z4aUsxTC9PaHFzd0dJSUhkNUFraHk1ZGVQZG1IckZidmxzajNE?=
- =?utf-8?B?dEtLQ3Zac3AvM0tEd1FuOEh3cGxLTEZSeGNOSnFaUU1rRVFIMy9PK3lzV2E0?=
- =?utf-8?B?ZEszY2pyL3Y3Y2MzWFRmNGN1YWJuVlc4UllUUThlV2FBK3pLNEpYMlUxQkk4?=
- =?utf-8?B?cVBRMUY0K2FSMFhmWjM4cU1hSlZWMjAzMWpjOGdUL0M2UllvbXZndGJpamdL?=
- =?utf-8?B?ZUF3YnBXQVhHa0JYczI3Y09UenVScDlUSzZMNi9FM2FEOEhWOVo3ckhPclpk?=
- =?utf-8?B?ak04NWhvSjlIZm1OMVVrQ2xVSlk0ZGdHeDFzRy9Udjh3TXRGdzV6L3c4Q1l4?=
- =?utf-8?B?MjRuYmJ6NWlBV2tUL2gyWUZUTENQMjdDTERtRjA2elNSUGp4OWM5cnVvNDZD?=
- =?utf-8?B?MWR4TzIvdlcwNk51ZEZJejZjK25IUG1MZitzYXZJN0l1bkxQVVZKWVREam5k?=
- =?utf-8?B?V1pyRDhrenhvbmY2aHZDYW9zdFYyTldQWm5DL3hPYlZ5WGtobUJjNFNuMzJV?=
- =?utf-8?B?eng1dmpCUDErWC9aYXF2OG5acTVXWGZTQkFabDJaVVc1S3BSeHkwdnlFT2dJ?=
- =?utf-8?B?N1k0NUNkZ210TFMrRmtFUEFNcXJzbXkwK2dvR3pVekdQY3pNcjgyS0N1UEww?=
- =?utf-8?B?TDF1SFp4VEF4aVV4OFFnK2dESEN1Ym8zQjdKc2tNL2V6S2tlMG9lL1hkc1F4?=
- =?utf-8?B?by9oeEU1d2dlMkpjMkZkRlIzTkVUeWh6ME5nYzhaVnNNLzRjbGhoa243bUhT?=
- =?utf-8?B?QnZhdDJUMHlFbmFyNSsvb044amFGcUg2dE9YSEREQ0NxVWlZODQ0OE40TGZ4?=
- =?utf-8?B?cW1yTlAyYkNxRHNjNGthQXdlSndMcGFTZ3kxWXppdExrVFVNQW9rMU9zb29k?=
- =?utf-8?B?SzgxSkhJRDRRWUs2bDhpY1ozdjhKSDV1REtramF3WW5wb0NCNDR2M2dWUnBl?=
- =?utf-8?B?QkdmYTQ3a2J4b3JwcFVWNnNMcHNsMXF2ektmTnJlcnFBazFaUDVYMlNiV3Ey?=
- =?utf-8?B?SytORTVTbVAwTG44SHdkc3VHVVdnNU9FbFA1Wmp1M29kTnYvaDJvMlZtdW1u?=
- =?utf-8?B?K0ZHbks5THVwMkJRdDhCeThwMDZSTSsrNTdlalQvR0V3djZqODJ5M1pzell0?=
- =?utf-8?B?eW1CZFV4Rmw5dWdPWnJweHd3ZmFYdjY1TzVsL1JkbU4ybUJ3UTIwalFKNmUw?=
- =?utf-8?B?MnVwR0g5TTlkeG9WNm9JVDh5eENEd3JQZkVTZW9yaUNBeC9jdEVIQUlGaUdG?=
- =?utf-8?B?L0lZNVhSc2VvUGZvZlhJU0lZWUNIb2hUWk9IZnFtUk1uNCtqN2RlS2FRS1Ra?=
- =?utf-8?B?WDdvTUhjYlM2RGllRHdYc0lvM0lDSktYbWVLT1VzNmJ4Y1k3YWlUT0VaSGtL?=
- =?utf-8?B?a2N6VnRFa292TG00UG5jeUIvWFJwZXRDK0xoNk4yZlVqK1NXaUp3aXRIdk1X?=
- =?utf-8?B?amdleXJIcHhaeFJzSGtid2FDY2RQalMrWEwwNXdVL3RYd0xFRGpNNTd0UTZV?=
- =?utf-8?B?dXV3TGRZcnpIYnRuZW9yNnpvdXZBMlBpZkc4K0s3MVUwRG5IdlI1S2tEU21n?=
- =?utf-8?B?U2lqUUVDYnMxR2hHMnpwVFVJdkg5U2wrQTRVMHYrNWordHR5WDhqeUNoenAw?=
- =?utf-8?B?azZHZ21QRVBoZG9qakkyRHd4SGJzTlZYRXVadDRmNGRMOTZaaExBaWFIdmVa?=
- =?utf-8?B?c3k0aEFTaWZNYjk0dlJOckduUWgyRG96dVhJb3daYmVBczN2bGZNQVRMZHZU?=
- =?utf-8?B?SFI0ekdIaUMxdUFZREtqSTJnZllrUlBUVWx2YUhBRmNKYmJuSmFCMmhGUENi?=
- =?utf-8?Q?vchu5JqU0K7vpAXYCVby7gFkwZHxhD8wij8/WC5Z+g/pV?=
-X-MS-Exchange-AntiSpam-MessageData-1: xiWAPb+LRIdvaQ==
-X-OriginatorOrg: Nvidia.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f794716a-87b0-452a-49e6-08df5b6cbfcb
-X-MS-Exchange-CrossTenant-AuthSource: MW4PR12MB6873.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 12:04:34.5183
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: NcJb6/BdogufwO0eUlrLqg9g/rTEwGkXvFOMvMEaLbwsLmmdWVQiCGu2k0Wawk9+3Eju7aI+YHc/g98YNXbvPw==
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DSVPR12MB922022
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-dhchap-keyring-v4-v9-6-6fa48550137d@kernel.org>
+References: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
+In-Reply-To: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
+To: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
+ Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>, 
+ Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>, 
+ Eric Biggers <ebiggers@kernel.org>, David Howells <dhowells@redhat.com>, 
+ Jarkko Sakkinen <jarkko@kernel.org>, Jonathan Corbet <corbet@lwn.net>, 
+ Shuah Khan <skhan@linuxfoundation.org>, 
+ Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>, 
+ "Gustavo A. R. Silva" <gustavoars@kernel.org>
+Cc: linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ keyrings@vger.kernel.org, linux-doc@vger.kernel.org, 
+ linux-hardening@vger.kernel.org, Hannes Reinecke <hare@kernel.org>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797422652; l=14481;
+ i=hare@kernel.org; s=20260619; h=from:subject:message-id;
+ bh=hmcFs8HbOJsEWf6BIxzfo2fjmHIt/MPQHT9l8eLgtDM=;
+ b=29tkT1+0QmVnTJ993ayscyXahx6OPGAAjLvagySCdgdSL2OD3ednOtmNyK9tC+7uChmNm0xAG
+ PDATKAgdZbODA68nbZX1Sc/yjBVkWWlj6G4KjJXp4l6X+PZj2HVNdTZ
+X-Developer-Key: i=hare@kernel.org; a=ed25519;
+ pk=iekPF4ZZFva3sutm7d1ryPNR1G/WFfUgHaDB423JXho=
 
-On Wed Dec 16, 2026 at 1:49 PM JST, Adam Elkerkouri wrote:
-> Hi all,
->
-> Thank you both for your responses, I really appreciate it. I understand
-> the concern around AI-generated code, especially since nobody here knows
-> me. I never try to send anything that is purely AI-written, I always
-> review, and I am honest about any usage. I'll be sure to introduce
-> myself on Zulip and check before sending patches in the future.
->
-> I did want to test this, however the only GPU I have access to at this
-> very moment is an RTX 50 series card, which does not boot through
-> FWSEC. I do have an Ampere card somewhere that I can hook up later for
-> future use and to test this patch if that is still wanted.
+With the upcoming keystore rework each key will hold a
+reference on the associated keytype, so we cannot have the
+keyring and the keytype definitions in the same file.
+So separate out keytype 'psk' to avoid circular dependencies.
 
-If you are doing due diligence in terms of understanding the code you
-are sending (and rewriting the comments and commit log so they don't
-read like slop), then I think the latest social contract is that you
-don't need to mention that AI has been used. It's pretty much assumed
-nowadays that most people will involve a LLM to some degree anyway.
+Signed-off-by: Hannes Reinecke <hare@kernel.org>
+---
+ MAINTAINERS                       |   1 +
+ drivers/nvme/common/Kconfig       |   6 ++
+ drivers/nvme/common/Makefile      |   2 +
+ drivers/nvme/common/keyring.c     | 124 +++++++-------------------------------
+ drivers/nvme/common/keytype_psk.c | 122 +++++++++++++++++++++++++++++++++++++
+ drivers/nvme/host/Kconfig         |   2 +-
+ drivers/nvme/target/Kconfig       |   3 +-
+ include/linux/nvme-keyring.h      |  22 +++++--
+ 8 files changed, 172 insertions(+), 110 deletions(-)
 
-If not for the last two lines of your commit message I would not have
-guessed that you have been assisted by a LLM, so as far as I'm concerned
-this looks like an instance of using AI the correct way.
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 93abbb315065de00c29cc02de16c38eac58ac5a1..5a329c4d10c4247f24542b468d6411d976486515 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -20051,6 +20051,7 @@ NVM EXPRESS FABRICS AUTHENTICATION
+ M:	Hannes Reinecke <hare@suse.de>
+ L:	linux-nvme@lists.infradead.org
+ S:	Supported
++F:	drivers/nvme/common/keytype-psk.c
+ F:	drivers/nvme/host/auth.c
+ F:	drivers/nvme/target/auth.c
+ F:	drivers/nvme/target/fabrics-cmd-auth.c
+diff --git a/drivers/nvme/common/Kconfig b/drivers/nvme/common/Kconfig
+index f1639db65fd38abde01832a7404cbc48cf49a93e..6c93ecd984ba47dfb7b57cd2d0d4fc8f4062a2f6 100644
+--- a/drivers/nvme/common/Kconfig
++++ b/drivers/nvme/common/Kconfig
+@@ -4,6 +4,12 @@ config NVME_KEYRING
+        tristate
+        select KEYS
+ 
++config NVME_KEYTYPE_PSK
++       tristate
++       select KEYS
++       select CRC32
++       select NVME_KEYRING
++
+ config NVME_AUTH
+ 	tristate
+ 	select CRYPTO
+diff --git a/drivers/nvme/common/Makefile b/drivers/nvme/common/Makefile
+index fd9d01a609463cb1451d2fe3403bf421f7962550..fbb1df8293cbb57af8a2c8af7ff7822de99bba84 100644
+--- a/drivers/nvme/common/Makefile
++++ b/drivers/nvme/common/Makefile
+@@ -3,9 +3,11 @@
+ ccflags-y			+= -I$(src)
+ 
+ obj-$(CONFIG_NVME_AUTH)		+= nvme-auth.o
++obj-$(CONFIG_NVME_KEYTYPE_PSK)	+= nvme-keytype-psk.o
+ obj-$(CONFIG_NVME_KEYRING)	+= nvme-keyring.o
+ 
+ nvme-auth-y			+= auth.o
++nvme-keytype-psk-y		+= keytype_psk.o
+ nvme-keyring-y			+= keyring.o
+ 
+ obj-$(CONFIG_NVME_AUTH_KUNIT_TEST) += tests/auth_kunit.o
+diff --git a/drivers/nvme/common/keyring.c b/drivers/nvme/common/keyring.c
+index 4a176e5f91a9d7257475c3d16f037ad9a8c162ae..2404515bde3cd0816251c3dab54e5f0313070704 100644
+--- a/drivers/nvme/common/keyring.c
++++ b/drivers/nvme/common/keyring.c
+@@ -19,97 +19,6 @@ key_serial_t nvme_keyring_id(void)
+ }
+ EXPORT_SYMBOL_GPL(nvme_keyring_id);
+ 
+-static bool nvme_tls_psk_match(const struct key *key,
+-			       const struct key_match_data *match_data)
+-{
+-	const char *match_id;
+-	size_t match_len;
+-
+-	if (!key->description) {
+-		pr_debug("%s: no key description\n", __func__);
+-		return false;
+-	}
+-	if (!match_data->raw_data) {
+-		pr_debug("%s: no match data\n", __func__);
+-		return false;
+-	}
+-	match_id = match_data->raw_data;
+-	match_len = strlen(match_id);
+-	pr_debug("%s: match '%s' '%s' len %zd\n",
+-		 __func__, match_id, key->description, match_len);
+-	return !memcmp(key->description, match_id, match_len);
+-}
+-
+-static int nvme_tls_psk_match_preparse(struct key_match_data *match_data)
+-{
+-	match_data->lookup_type = KEYRING_SEARCH_LOOKUP_ITERATE;
+-	match_data->cmp = nvme_tls_psk_match;
+-	return 0;
+-}
+-
+-static struct key_type nvme_tls_psk_key_type = {
+-	.name           = "psk",
+-	.flags          = KEY_TYPE_NET_DOMAIN,
+-	.preparse       = user_preparse,
+-	.free_preparse  = user_free_preparse,
+-	.match_preparse = nvme_tls_psk_match_preparse,
+-	.instantiate    = generic_key_instantiate,
+-	.revoke         = user_revoke,
+-	.destroy        = user_destroy,
+-	.describe       = user_describe,
+-	.read           = user_read,
+-};
+-
+-static struct key *nvme_tls_psk_lookup(struct key *keyring,
+-		const char *hostnqn, const char *subnqn,
+-		u8 hmac, u8 psk_ver, bool generated)
+-{
+-	char *identity;
+-	size_t identity_len = (NVMF_NQN_SIZE) * 2 + 11;
+-	key_ref_t keyref;
+-	key_serial_t keyring_id;
+-
+-	identity = kzalloc(identity_len, GFP_KERNEL);
+-	if (!identity)
+-		return ERR_PTR(-ENOMEM);
+-
+-	snprintf(identity, identity_len, "NVMe%u%c%02u %s %s",
+-		 psk_ver, generated ? 'G' : 'R', hmac, hostnqn, subnqn);
+-
+-	if (!keyring)
+-		keyring = nvme_keyring;
+-	keyring_id = key_serial(keyring);
+-	pr_debug("keyring %x lookup tls psk '%s'\n",
+-		 keyring_id, identity);
+-	keyref = keyring_search(make_key_ref(keyring, true),
+-				&nvme_tls_psk_key_type,
+-				identity, false);
+-	if (IS_ERR(keyref)) {
+-		pr_debug("lookup tls psk '%s' failed, error %ld\n",
+-			 identity, PTR_ERR(keyref));
+-		kfree(identity);
+-		return ERR_PTR(-ENOKEY);
+-	}
+-	kfree(identity);
+-
+-	return key_ref_to_ptr(keyref);
+-}
+-
+-int nvme_tls_psk_validate_key(struct key *key)
+-{
+-	int ret;
+-
+-	if (IS_ERR_OR_NULL(key))
+-		return -ENOKEY;
+-	down_read(&key->sem);
+-	ret = key_validate(key);
+-	if (!ret && key->type != &nvme_tls_psk_key_type)
+-		ret = -EKEYREJECTED;
+-	up_read(&key->sem);
+-	return ret;
+-}
+-EXPORT_SYMBOL_GPL(nvme_tls_psk_validate_key);
+-
+ /**
+  * nvme_tls_psk_refresh - Refresh TLS PSK
+  * @keyring: Keyring holding the TLS PSK
+@@ -130,6 +39,8 @@ struct key *nvme_tls_psk_refresh(struct key *keyring,
+ 		const char *hostnqn, const char *subnqn, u8 hmac_id,
+ 		u8 *data, size_t data_len, const char *digest)
+ {
++	struct key *key = ERR_PTR(-ENOKEY);
++#if IS_ENABLED(CONFIG_NVME_KEYTYPE_PSK)
+ 	key_perm_t keyperm =
+ 		KEY_POS_SEARCH | KEY_POS_VIEW | KEY_POS_READ |
+ 		KEY_POS_WRITE | KEY_POS_LINK | KEY_POS_SETATTR |
+@@ -137,7 +48,6 @@ struct key *nvme_tls_psk_refresh(struct key *keyring,
+ 	char *identity;
+ 	key_ref_t keyref;
+ 	key_serial_t keyring_id;
+-	struct key *key;
+ 
+ 	if (!hostnqn || !subnqn || !data || !data_len)
+ 		return ERR_PTR(-EINVAL);
+@@ -170,10 +80,12 @@ struct key *nvme_tls_psk_refresh(struct key *keyring,
+ 	 */
+ 	key = key_ref_to_ptr(keyref);
+ 	key_set_timeout(key, 3600);
++#endif
+ 	return key;
+ }
+ EXPORT_SYMBOL_GPL(nvme_tls_psk_refresh);
+ 
++#if IS_ENABLED(CONFIG_NVME_KEYTYPE_PSK)
+ /*
+  * NVMe PSK priority list
+  *
+@@ -211,16 +123,31 @@ static struct nvme_tls_psk_priority_list {
+ 	  .psk_ver = 0,
+ 	  .cipher = NVME_TCP_TLS_CIPHER_SHA256, },
+ };
++#endif
+ 
+ /*
+- * nvme_tls_psk_default - Return the preferred PSK to use for TLS ClientHello
++ * nvme_tls_psk_default - Select the preferred PSK to use for TLS ClientHello
++ * @keyring: Keyring to use for key lookup
++ * @hostnqn: Host NQN of the NVME TLS connection
++ * @subnqn: Subsystem NQN of the NVME TLS connection
++ *
++ * Looks up the preferred PSK in keyring @keyring for the @hostnqn and @subnqn
++ * combination to be used for the TLC ClientHello.
++ * The preferred PSK is the first matching PSK from the nvme_tls_psk_prio
++ * array.
++ *
++ * Returns: the key serial number of the preferred PSK or 0 if no matchine
++ * PSK was found.
+  */
+ key_serial_t nvme_tls_psk_default(struct key *keyring,
+-		      const char *hostnqn, const char *subnqn)
++		const char *hostnqn, const char *subnqn)
+ {
++#if IS_ENABLED(CONFIG_NVME_KEYTYPE_PSK)
+ 	struct key *tls_key;
+ 	key_serial_t tls_key_id;
+ 	int prio;
++	if (!keyring)
++		keyring = nvme_keyring;
+ 
+ 	for (prio = 0; prio < ARRAY_SIZE(nvme_tls_psk_prio); prio++) {
+ 		bool generated = nvme_tls_psk_prio[prio].generated;
+@@ -235,14 +162,13 @@ key_serial_t nvme_tls_psk_default(struct key *keyring,
+ 			return tls_key_id;
+ 		}
+ 	}
++#endif
+ 	return 0;
+ }
+ EXPORT_SYMBOL_GPL(nvme_tls_psk_default);
+ 
+ static int __init nvme_keyring_init(void)
+ {
+-	int err;
+-
+ 	nvme_keyring = keyring_alloc(".nvme",
+ 				     GLOBAL_ROOT_UID, GLOBAL_ROOT_GID,
+ 				     current_cred(),
+@@ -252,17 +178,11 @@ static int __init nvme_keyring_init(void)
+ 	if (IS_ERR(nvme_keyring))
+ 		return PTR_ERR(nvme_keyring);
+ 
+-	err = register_key_type(&nvme_tls_psk_key_type);
+-	if (err) {
+-		key_put(nvme_keyring);
+-		return err;
+-	}
+ 	return 0;
+ }
+ 
+ static void __exit nvme_keyring_exit(void)
+ {
+-	unregister_key_type(&nvme_tls_psk_key_type);
+ 	key_revoke(nvme_keyring);
+ 	key_put(nvme_keyring);
+ }
+diff --git a/drivers/nvme/common/keytype_psk.c b/drivers/nvme/common/keytype_psk.c
+new file mode 100644
+index 0000000000000000000000000000000000000000..b6edad06674135fd90aaf102c925ce47332ed83b
+--- /dev/null
++++ b/drivers/nvme/common/keytype_psk.c
+@@ -0,0 +1,122 @@
++// SPDX-License-Identifier: GPL-2.0
++/*
++ * Copyright (c) 2023 Hannes Reinecke, SUSE Labs
++ */
++
++#include <linux/module.h>
++#include <linux/key-type.h>
++#include <keys/user-type.h>
++#include <linux/nvme.h>
++#include <linux/nvme-keyring.h>
++
++static bool nvme_tls_psk_match(const struct key *key,
++		const struct key_match_data *match_data)
++{
++	const char *match_id;
++	size_t match_len;
++
++	if (!key->description) {
++		pr_debug("%s: no key description\n", __func__);
++		return false;
++	}
++	if (!match_data->raw_data) {
++		pr_debug("%s: no match data\n", __func__);
++		return false;
++	}
++	match_id = match_data->raw_data;
++	match_len = strlen(match_id);
++	pr_debug("%s: match '%s' '%s' len %zd\n",
++		 __func__, match_id, key->description, match_len);
++	return !memcmp(key->description, match_id, match_len);
++}
++
++static int nvme_tls_psk_match_preparse(struct key_match_data *match_data)
++{
++	match_data->lookup_type = KEYRING_SEARCH_LOOKUP_ITERATE;
++	match_data->cmp = nvme_tls_psk_match;
++	return 0;
++}
++
++static struct key_type nvme_tls_psk_key_type = {
++	.name           = "psk",
++	.flags          = KEY_TYPE_NET_DOMAIN,
++	.preparse       = user_preparse,
++	.free_preparse  = user_free_preparse,
++	.match_preparse = nvme_tls_psk_match_preparse,
++	.instantiate    = generic_key_instantiate,
++	.revoke         = user_revoke,
++	.destroy        = user_destroy,
++	.describe       = user_describe,
++	.read           = user_read,
++};
++
++struct key *nvme_tls_psk_lookup(struct key *keyring,
++		const char *hostnqn, const char *subnqn,
++		u8 hmac, u8 psk_ver, bool generated)
++{
++	char *identity;
++	size_t identity_len = (NVMF_NQN_SIZE) * 2 + 11;
++	key_ref_t keyref;
++	key_serial_t keyring_id;
++
++	if (!keyring)
++		return ERR_PTR(-EINVAL);
++
++	identity = kzalloc(identity_len, GFP_KERNEL);
++	if (!identity)
++		return ERR_PTR(-ENOMEM);
++
++	snprintf(identity, identity_len, "NVMe%u%c%02u %s %s",
++		 psk_ver, generated ? 'G' : 'R', hmac, hostnqn, subnqn);
++
++	keyring_id = key_serial(keyring);
++	pr_debug("keyring %x lookup tls psk '%s'\n",
++		 keyring_id, identity);
++	keyref = keyring_search(make_key_ref(keyring, true),
++				&nvme_tls_psk_key_type,
++				identity, false);
++	if (IS_ERR(keyref)) {
++		pr_debug("lookup tls psk '%s' failed, error %ld\n",
++			 identity, PTR_ERR(keyref));
++		kfree(identity);
++		return ERR_PTR(-ENOKEY);
++	}
++	kfree(identity);
++
++	return key_ref_to_ptr(keyref);
++}
++EXPORT_SYMBOL_GPL(nvme_tls_psk_lookup);
++
++int nvme_tls_psk_validate_key(struct key *key)
++{
++	int ret;
++
++	if (IS_ERR_OR_NULL(key))
++		return -ENOKEY;
++	down_read(&key->sem);
++	if (key_is_negative(key))
++		ret = -EKEYEXPIRED;
++	if (!ret)
++		ret = key_validate(key);
++	if (!ret && key->type != &nvme_tls_psk_key_type)
++		ret = -EKEYREJECTED;
++	up_read(&key->sem);
++	return ret;
++}
++EXPORT_SYMBOL_GPL(nvme_tls_psk_validate_key);
++
++static int __init nvme_keytype_psk_init(void)
++{
++	return register_key_type(&nvme_tls_psk_key_type);
++}
++
++static void __exit nvme_keytype_psk_exit(void)
++{
++	unregister_key_type(&nvme_tls_psk_key_type);
++}
++
++MODULE_LICENSE("GPL");
++MODULE_AUTHOR("Hannes Reinecke <hare@suse.de>");
++MODULE_DESCRIPTION("NVMe TLS PSK keytype implementation");
++module_init(nvme_keytype_psk_init);
++module_exit(nvme_keytype_psk_exit);
+diff --git a/drivers/nvme/host/Kconfig b/drivers/nvme/host/Kconfig
+index 31974c7dd20c9174961eac91e3823e939d325daa..8f726d224f77d96406616c3dfd7e73cd5c306565 100644
+--- a/drivers/nvme/host/Kconfig
++++ b/drivers/nvme/host/Kconfig
+@@ -46,7 +46,7 @@ config NVME_HWMON
+ 
+ config NVME_FABRICS
+ 	select NVME_CORE
+-	select NVME_KEYRING if NVME_TCP_TLS
++	select NVME_KEYTYPE_PSK if NVME_TCP_TLS
+ 	tristate
+ 
+ config NVME_RDMA
+diff --git a/drivers/nvme/target/Kconfig b/drivers/nvme/target/Kconfig
+index 69bde270115e29bc8c89f4f58791190932dbe852..c0cb0dbc4ff4700fec1bc98e1c8f13256ac7b433 100644
+--- a/drivers/nvme/target/Kconfig
++++ b/drivers/nvme/target/Kconfig
+@@ -4,8 +4,7 @@ config NVME_TARGET
+ 	tristate "NVMe Target support"
+ 	depends on BLOCK
+ 	select CONFIGFS_FS
+-	select NVME_KEYRING if NVME_TARGET_TCP_TLS
+-	select KEYS if NVME_TARGET_TCP_TLS
++	select NVME_KEYTYPE_PSK if NVME_TARGET_TCP_TLS
+ 	select SGL_ALLOC
+ 	help
+ 	  This enabled target side support for the NVMe protocol, that is
+diff --git a/include/linux/nvme-keyring.h b/include/linux/nvme-keyring.h
+index 7064639b46969411c7b5fc9d1afec594d3adf31c..17ed489778af4c6f045cc24e0cb82a0845626d15 100644
+--- a/include/linux/nvme-keyring.h
++++ b/include/linux/nvme-keyring.h
+@@ -8,6 +8,23 @@
+ 
+ #include <linux/key.h>
+ 
++#if IS_ENABLED(CONFIG_NVME_KEYTYPE_PSK)
++struct key *nvme_tls_psk_lookup(struct key *keyring,
++		const char *hostnqn, const char *subnqn,
++		u8 hmac, u8 psk_ver, bool generated);
++int nvme_tls_psk_validate_key(struct key *key);
++#else
++static inline struct key *nvme_tls_psk_lookup(struct key *keyring,
++		const char *hostnqn, const char *subnqn,
++		u8 hmac, u8 psk_ver, bool generated)
++{
++	return ERR_PTR(-ENOKEY);
++}
++static inline int nvme_tls_psk_validate_key(struct key *key)
++{
++	return -EKEYREJECTED;
++}
++#endif
+ #if IS_ENABLED(CONFIG_NVME_KEYRING)
+ 
+ struct key *nvme_tls_psk_refresh(struct key *keyring,
+@@ -17,7 +34,6 @@ key_serial_t nvme_tls_psk_default(struct key *keyring,
+ 		const char *hostnqn, const char *subnqn);
+ 
+ key_serial_t nvme_keyring_id(void);
+-int nvme_tls_psk_validate_key(struct key *key);
+ #else
+ static inline struct key *nvme_tls_psk_refresh(struct key *keyring,
+ 		const char *hostnqn, char *subnqn, u8 hmac_id,
+@@ -34,9 +50,5 @@ static inline key_serial_t nvme_keyring_id(void)
+ {
+ 	return 0;
+ }
+-static inline int nvme_tls_psk_validate_key(struct key *key)
+-{
+-	return -EKEYREJECTED;
+-}
+ #endif /* !CONFIG_NVME_KEYRING */
+ #endif /* _NVME_KEYRING_H */
 
-John's concerns about testing and potentially more involved
-contributions are very valid - we had quite a few folks sending
-LLM-written code that is indeed correct but completely misses the mark
-in another way, and this applies pressure on our very limited review
-bandwidth.
+-- 
+2.51.0
 
-But as Gary said this particular patch indeed looks like it can be
-assumed correct by virtue of just compiling. And it even happens to do
-something useful. :)
-
-I'll try to review (and test) the patch shortly, but after a quick skim
-this looks like something we want.
