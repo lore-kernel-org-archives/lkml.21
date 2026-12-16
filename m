@@ -1,92 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.16
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420955;
-	b=O/VS/E0pUq3K/enV7QBvv4CVyE65DsHtpeFTv9avhDKY+rMr5kzs/uruyTR2DsFpyNIs
-	 VUZoVSewT+1aVKDApvigenaRN7he+WzvGg4HwzPt+u31NnAgwI3l7rBrOK22QqH07eu/Y
-	 h3P6VL4LHEeCoe7infmlKD23eXqGsPhByntsrRisrLUcF7a312ziJKYjGhZCjATUARtzD
-	 c2lXeHAd7rqC7TWfEQhacL8XwGJhrMnjy9oBy8qmPkb68vUJIdgn2uLTXGOKXEnHWF/Rl
-	 WZbS+aezX/C019v4gIxgIXT0kJpRsl2Untm/LYth4ymK6algqXL93uBTp3Wj2YhLvog==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420955;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:Organization;
-	bh=8staAeVfLqYwcmNkH4Er0N3So2PeXDMT2m3A5V++RWA=;
-	b=SuWp/4LcF88q1UT41KF0LSeuugWNecZJ4Qt58bf+nhPy3SJMQtLirNoifbD/uqG+QqIU
-	 ToLejLFujDoq9nbqrfEykKCESAYy2i+LzbutwmgIwslGwYlW665D0Xc1mccIJDF7R9Ymu
-	 uaIqoB5hyMQgVD6EldnLs2d/L+mTqMytDzKbLaUhGYP55FkBboM2St0LFM2cQk8s3/t2v
-	 1z6JrlyX7gO/d2fCecES/crXlMxo6or5OileWY8FXdCa8b8+hWrahA+IcyPUGgUR17lY+
-	 MxcZOcAyorZZHXq9suAi9C2CS3eIOafXoYxk3VN27FvNY/f2R+ES0ZWBktIVv8FC+uA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T+4WXj3e;
-	arc=none smtp.remote-ip=192.198.163.16
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.16])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797420961;
+	b=bHJ1tg5BopP/kQgbkQ/Eiz7W9ORcEexELLeNaEjLoRlx5i6DLkVu4uAQQ/DOGvWzzQPc
+	 FDGed7CWCkA30Gj4PpCCHNHRAVpRQkuv22mzvI1etAf+WxutR+SdGbLksG67ukP2vxE1p
+	 FHIB8tI7kNmwvraWa3dzueQFUlWCDGG0fSXJVT7tutZ06cLKWr+yp1QSqSYDo/wohk8Bu
+	 sE6X9GiunwF3bOR0dpUTEXCw+mPc65AELkRjuhwSjszG+E+CDqDRaa7864rN8Ft23R8Xg
+	 oqEyyZ7P0ct1NuwW0L1J3CAXpe/T0p2+oDeGouS+4O3qxch5PB/fdkJmnuIO2WJkH8Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420961;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6Fdgl5LYAC5J2cj5W3qHqcsm4Umt5fsCDpJyciHJS1A=;
+	b=vcGrFg0SaOTiVUlU6WOMwqB7MajYXruum/utfgV3WDPvXLNwi13jj9SuQt2Q4kqO/0yq
+	 +Nlm8fW7NrCUQW3PQFq7No/qYcawM5z1MHyK/zEyjVm6hpQOcgragHlaISBn0r76Jttvd
+	 WT0J1Hpz0MUMIHzsDZSU9eP5NEN8KNHOTsOAn7FQrOWxRA1J+Z15fZdgmiAt/vF1O9VC5
+	 lspj8MLHM+g9rsIQaEhnpHJxqzTVfJb+Hmv4SSjAVcJ1JX6SfJyCdPW8oD6+Ct4MhDGWZ
+	 y4hD4v4ZDSQVnHMl2EjTF2LU1Kppuuysq/1g11F7vGCBSur0HvsZwLOf1hvh3cdau4w==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMpFV+X+;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B7B8606A31D;
-	Wed, 16 Dec 2026 11:35:55 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B7B8606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFC32606A321;
+	Wed, 16 Dec 2026 11:36:00 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=T+4WXj3e
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797420956; x=1828956956;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=8staAeVfLqYwcmNkH4Er0N3So2PeXDMT2m3A5V++RWA=;
-  b=T+4WXj3eKTCmZ6nBBHd6HcX7kXsE0ZPH1jvuQGoMzIEtFQq1zwUEHU8k
-   LLnr448epaeZy3n4RfFxfTZGn3FTV88ilM5wwW8TsXgouolKcX2ZBKUpn
-   BnVrq/YGIVMY7Y0lCGpl3MAfGtdaMqD3mj4HNKAj/lq0WnGxIMoMJFfLk
-   Y61cF2+QlerbOc6bvYwLcVtawQkTl4wiF7U7EjdkiE56vdBoQPj7OGoSN
-   QeUL3kVZ+QeXS+Kl8hVFQ2sLFeN1yfbvQy8mM9C7a7hM9Zi3dPJJJYB27
-   lNHgr/zstMaOtgt5yfe0VoF+gBcFLRWrilAISVTnZ2iqB2G9gWsOPXozH
-   w==;
-X-CSE-ConnectionGUID: /hUxd5cIQ2+LUf6m2A57fQ==
-X-CSE-MsgGUID: WGqS3jwGSjaLvmPqFlGC7g==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6526792"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6526792"
-Received: from fmviesa006.fm.intel.com ([10.60.135.146])
-  by fmvoesa110.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 03:35:55 -0800
-X-CSE-ConnectionGUID: yuWwBR48SXeSQNdl7w40OQ==
-X-CSE-MsgGUID: AFEz1r9pRF2iafi7mSUFjg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17816702"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 03:35:49 -0800
-Date: Wed, 16 Dec 2026 13:35:46 +0200
-From: Andy Shevchenko <andriy.shevchenko@intel.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: Breno Leitao <leitao@debian.org>, Andrew Lunn <andrew+netdev@lunn.ch>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	Willem de Bruijn <willemb@google.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <shuah@kernel.org>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Gustavo Luiz Duarte <gustavold@gmail.com>,
-	Simon Horman <horms@kernel.org>,
-	Randy Dunlap <rdunlap@infradead.org>,
-	linux-kselftest@vger.kernel.org, netdev@vger.kernel.org,
-	linux-doc@vger.kernel.org, linux-kernel@vger.kernel.org,
-	pmladek@suse.com, john.ogness@linutronix.de, printk@lists.linux.dev,
-	kernel-team@meta.com, sashiko-bot@kernel.org
-Subject: Re: [PATCH net-next v3 1/4] netconsole: give the console of each
- target a unique name
-Message-ID: <ayJ3kk6knKngb8NR@ashevche-desk.local>
-References: <cover.1797363782.git.chris@chrisdown.name>
- <0048562aff42c3439efb96d03289fb056af6ed1e.1797363782.git.chris@chrisdown.name>
- <ayHftEEAiiK_Qp8q@ashevche-desk.local>
- <ayJKpBwWfTEwUjnf@chrisdown.name>
- <ayJXFtReS0gBtPGd@ashevche-desk.local>
- <ayJbtNe3XTUDfMOz@chrisdown.name>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=cMpFV+X+
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797420960;
+	b=OaBH6TtPrU9iVTZvGS0T7PCZyr/uUm27w+J4zYC1xa3wmFSEIV7TdWFQjubi6eq/Eztn
+	 qliZJ6ny92dIswC3nVRYPrsNjx/z/QeQNAXS4z7nh97g8Y+ul6wr8f/pRmiCUZegSJzvM
+	 t2RoeUqM9MilcM6/Cq5IoEu5WoZma/QXLda3b7tn2HIizBk3oamXeawp7SG1SYgGtmcFv
+	 GEb3sK6xDATham/yxF/x6VzS3Rp9bEjaJU/2tu0TN9e8ZwK0CO54Uc2cSVpsfvDvZvVMy
+	 qixIIyuctG2g4X+qvCmEjWGavFM4TLx/zIVvJ5yFxSLh1rACMnTz+JOL3H1/eD5kiPA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797420960;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=6Fdgl5LYAC5J2cj5W3qHqcsm4Umt5fsCDpJyciHJS1A=;
+	b=pWLG+ShPrt5q/yI1VYCjmKUYS7krUVpc/EwIwgidus8YX9aT/CBU/6q6gLM/nLMDpx85
+	 iJ6o8nBhLew3pC16cmAG/xrFIUa8sb+kayNPkyRdI6C1oxulU5pyRYFVJwsFF1VDy6936
+	 OXiBJtfCQLVEN2aE7/9m0yNExPgHHPQA6IZEBt6JJzXgtn3ISGbu6kuYpdDVyaiGXd0Vn
+	 JdNWmLbGzuWTQXn3du241+Xh7JyoR4vDAIP8Coes3zdVeExxukSfWsQl/0+cpuY4ciuQz
+	 BoZKleQ7dl/zboW45USPcjJsZhycOnB2nVZ+y/zvdb8cjP+yja6JPlzZALEfSraJD/Q==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 42D1A1F0156E;
+	Wed, 16 Dec 2026 11:36:00 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797420960;
+	bh=6Fdgl5LYAC5J2cj5W3qHqcsm4Umt5fsCDpJyciHJS1A=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=cMpFV+X+gyw2468rdWhtxW0lnaFsmEJNKQPQ7qAHtA2HLTlAWYqNf4vitsD2lYt1c
+	 PKsvulvXiQhWYIc3RvPI/5SkcyVrRjf0eDfzqy2YRpNE/isvEmfrsPeSGoB4k1vOTy
+	 yvkM4x4Wpc6YIHVOU7YrVxsSz/RtqHNYbv0b+p2ohc6DmPBlNcsSh2O5bx5FvXpiuK
+	 5i9bcKqp9rCucvqVHR6nglrT7Jpad+fSFOo4NyOQBNKAkEmvykAQtyKu3r6/FBOwhS
+	 lK+afr5SWUREl5U88lofYACkLinJnGiG8nNrbHlyUBr6KZvLhK+l8c7U2egqYBC3Fw
+	 2bTXTJsMLM7QQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id C3DB45466E;
+	Wed, 16 Dec 2026 11:35:59 +0000 (UTC)
+From: Alexandru Marc Serdeliuc via B4 Relay <devnull+serdeliuk.yahoo.com@kernel.org>
+Date: Wed, 16 Dec 2026 12:37:02 +0100
+Subject: [PATCH 1/3] dt-bindings: embedded-controller: Add ASUS Zenbook A14
+ UX3407QA EC
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,33 +83,110 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayJbtNe3XTUDfMOz@chrisdown.name>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-b4-asus-hamoa-ec-v1-1-54a0ac6944de@yahoo.com>
+References: <20261216-b4-asus-hamoa-ec-v1-0-54a0ac6944de@yahoo.com>
+In-Reply-To: <20261216-b4-asus-hamoa-ec-v1-0-54a0ac6944de@yahoo.com>
+To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Bryan O'Donoghue <bryan.odonoghue@linaro.org>, 
+ Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>
+Cc: platform-driver-x86@vger.kernel.org, devicetree@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-arm-msm@vger.kernel.org, 
+ Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
+X-Mailer: b4 0.14.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797421021; l=2354;
+ i=serdeliuk@yahoo.com; s=20240326; h=from:subject:message-id;
+ bh=VoPPUeenpE1GS6//QFt93txuDn3jpOpTd3UBWG7m36o=;
+ b=2Mi8Irn+Xpt8YZtjNaCA4mWpS+F7JkX5qOiuh9CV3FvyG3+iktIDXfRgXuv0d+VFqhvW6IbW0
+ nlvdUmeC0PJAlAOcA3aUz2kEWTHYukWK9EKiAVUIGozp30NJkvbfIId
+X-Developer-Key: i=serdeliuk@yahoo.com; a=ed25519;
+ pk=aWyveUE11qfDOOlRIFayXukrNn39BvZ9k9uq94dAsgY=
+X-Endpoint-Received: by B4 Relay for serdeliuk@yahoo.com/20240326 with
+ auth_id=147
+X-Original-From: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
+Reply-To: serdeliuk@yahoo.com
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 09:36:52AM +0000, Chris Down wrote:
-> Andy Shevchenko writes:
-> >So, everything that depends on it from user space will be broken.
-> 
-> Hmm? The renaming in general comes from 0d97bae9abbe ("netconsole: register
-> one console per target") and not from this series. Or are you referring to
-> something else?
+From: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
 
-So, this series renames it again, right?
+The Snapdragon X1 based Zenbook A14 (UX3407QA) has an ITE embedded
+controller with ASUS firmware. It has one I2C interface at 0x5b, used
+for the keyboard backlight, the fans and the temperature sensors.
 
-> The commit message for that series already says that console=netcon0 no
-> longer refers to netconsole and shows the new /proc/consoles output.
+The EC of the Snapdragon X2 Zenbooks (asus,zenbook-a16-ux3607oa-ec) has
+the same interface at 0x5b, but its main interface is a Qualcomm derived
+one at 0x76. That one does not exist here, so this EC gets its own
+binding.
 
-But does it clearly say that it's a deliberate ABI breakage with expectation
-that nobody relies on it so far? Sorry, the thread is gone from my mailbox
-I need to retrieve it to read again.
+Signed-off-by: Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
+---
+ .../asus,zenbook-a14-ux3407qa-ec.yaml              | 53 ++++++++++++++++++++++
+ 1 file changed, 53 insertions(+)
 
-> Or did I miss your point?
+diff --git a/Documentation/devicetree/bindings/embedded-controller/asus,zenbook-a14-ux3407qa-ec.yaml b/Documentation/devicetree/bindings/embedded-controller/asus,zenbook-a14-ux3407qa-ec.yaml
+new file mode 100644
+index 0000000000000000000000000000000000000000..a249429fc36d7c6a6c318c6c65e553ee006a6dbc
+--- /dev/null
++++ b/Documentation/devicetree/bindings/embedded-controller/asus,zenbook-a14-ux3407qa-ec.yaml
+@@ -0,0 +1,53 @@
++# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
++%YAML 1.2
++---
++$id: http://devicetree.org/schemas/embedded-controller/asus,zenbook-a14-ux3407qa-ec.yaml#
++$schema: http://devicetree.org/meta-schemas/core.yaml#
++
++title: ASUS Zenbook A14 (UX3407QA)-class Embedded Controller
++
++maintainers:
++  - Alexandru Marc Serdeliuc <serdeliuk@yahoo.com>
++
++description:
++  The Qualcomm Snapdragon X1 series-based ASUS Zenbook A14 (and similar
++  machines) come with a custom EC firmware. Unlike the Snapdragon X2 based
++  machines, it has no interface derived from the Qualcomm reference ("Hamoa
++  CRD EC") implementation. Everything goes through the custom ASUS interface.
++
++properties:
++  compatible:
++    enum:
++      - asus,zenbook-a14-ux3407qa-ec
++
++  reg:
++    const: 0x5b
++
++  interrupts:
++    maxItems: 1
++
++  "#thermal-sensor-cells":
++    const: 1
++
++  wakeup-source: true
++
++required:
++  - compatible
++  - reg
++
++additionalProperties: false
++
++examples:
++  - |
++    i2c {
++        #address-cells = <1>;
++        #size-cells = <0>;
++
++        embedded-controller@5b {
++            compatible = "asus,zenbook-a14-ux3407qa-ec";
++            reg = <0x5b>;
++
++            #thermal-sensor-cells = <1>;
++        };
++    };
++...
 
 -- 
-With Best Regards,
-Andy Shevchenko
+2.51.0
 
 
