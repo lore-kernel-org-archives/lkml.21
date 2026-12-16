@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.200
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.71
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400446;
-	b=HnFF8JXCmFPXKfH4oA3aUays2xVxjumbAVBZ38cOxdJEhSntaAueRwp9Y5rYOVrFe1es
-	 J/qENdvMsJtvccM/FzjqSe2XV65Tv1d5z8HB/sTLsrNllKi+7yBvIi3eo3HuM5zI8myXq
-	 15eUDBDihiY2WGRlDA67jMCCBG3S3wv+G9YROSZlgnPbVY7D8P6KIuTeZ9v5840IP2ZDk
-	 COb8urtQuXCrMNzLi75MVuMr1dQX3jzQcxPnKVkzpqN+jFoBrSZ4JeNR0FEnRPj+TTi4E
-	 2u/kDULKZ6v/Q/KvPYWcrDiJQq0cBxfxw8EsDKLcazIlHzcw2Q2HbYVBVGTjfrqnUlg==
+	t=1797400441;
+	b=14bKvC0ba397X+adf5wWJ6xREO5sy7FON4X33jlfKQKR0Wsugp/2Z/OVjnNU8HshtHWZ
+	 pjXAJwpuNNy/iBsFRCfE91ucTztv3PKzDRvRBPf4YHAic3NN5s7dcfWI5ed6TexbIECWE
+	 E/miTH6XW79epbvkWmM2f3PdODJROZ+jcHV5Shio5ptpqDayiDjetuZlithLQ3rRyz6c+
+	 +7H2Ot6P9FCyFBTl7Ecl0FZMeLyvLr1U5n2bOSHrjt57P9TNo5CFvjM6kHb7824UD/8Ku
+	 JRnRF33RbRstI4l5gxcsWDfzgStXk3enj4t4GePnEuMQij7bg0Jl01dD7Ir+eRZrydQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400446;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400441;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
 	 Mime-Version:References:X-Mailer:Message-ID:Subject:From:To:Cc:
 	 Content-Type;
-	bh=QSYc4HBstFy/pi9+m+NuCZOoSCfGLCTPaGPRFU0u4XY=;
-	b=CRn26wscELquKelRE9LcPqi8Bz1o6MF5dLH91fGmV89Ge/nx9PvL7YeCSwnHH23PobeB
-	 kLsQLcoJcjxO5LukuskxF2Ab0HRwu5qOu2gJA680kTdluP5FUjxnFnhbelmuwcPMLnOMj
-	 ENdOWCdRZ3K5h2n1DiZu1A/uNw+Y65Xm/nB8qU0T1qUYTvxp0WkXCGrPYXGXpUxqQaIhO
-	 hf4rkKywa2N1IebDvkx413jPJS4wvZlH0XsD9FLVYc+g0Zj3KVF6Npw4QPrwknvBUPQ+9
-	 RF9ZwBJZbwqwAH6p9jYR9701c1rjdMd3BRrcUX3abeZfySiowUlJGz3GnVTr5nruBPg==
+	bh=gH2nwdrED1BrWMXTIoPoJfZLALoeGUajq958CsgtktM=;
+	b=tbhFlpcBl7aTzERCUclxgKK1DGEHYe0d4PkArmojK9dutXYBKiLn0ZomG9T/pHehs6SW
+	 uokfPZwR4ZYS+OSSq9qj/l1Lw0oTugoCkGjZj/5xCzIPWewPZn1LAyWmhbXcoRnfQRqJz
+	 2oe/OZ313CtF4R2twuGB4ORg0Tsi9XPZCrttKH2qM6qQAeb+Z1hlQdpMH4qAyqfiTeu5V
+	 7JrpUTqRcsQysfEV/+12wu3KltEcpgsbd6Gze5M/LOI4WJO9I1L2EXCI3x9PilU7K7zTf
+	 qN05pMjGxG55VupArKSxLzIBn+EDClO/9PXZlQLCBnHGhQmIp2SJmqF20Bjp5Nf+oBQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--irogers.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ajPNMrwG;
-	arc=none smtp.remote-ip=74.125.82.200
-Received: from mail-dy1-f200.google.com (mail-dy1-f200.google.com [74.125.82.200])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=llZg8EPx;
+	arc=none smtp.remote-ip=74.125.82.71
+Received: from mail-dl1-f71.google.com (mail-dl1-f71.google.com [74.125.82.71])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD389606A334
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:54:05 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DD389606A334
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4B4A7606A331
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:54:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4B4A7606A331
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--irogers.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ajPNMrwG
-Received: by mail-dy1-f200.google.com with SMTP id 5a478bee46e88-389f9f0bdaaso4539822eec.1
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:54:05 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=llZg8EPx
+Received: by mail-dl1-f71.google.com with SMTP id a92af1059eb24-1b77be1cc6dso1397265c88.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:54:01 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797400445; x=1798005245; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797400440; x=1798005240; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
          :content-type;
-        bh=QSYc4HBstFy/pi9+m+NuCZOoSCfGLCTPaGPRFU0u4XY=;
-        b=ajPNMrwG1FoCHxv00YtyQZazel2PUw0HYWKzW+w+PEOgRLfouCeoVUKQhuCRmNtevy
-         2IRudN9uEvMu1JebmVznu4mY+gdNTy2KelDpA8OAZeIv3Rcel6Mpscm0jA/HU58xsTq5
-         c0a0doyK0nbVpJZf3FDMOkgU9C2t/IPJ5ZE6rxTMSS1H+mcAh6pjyhuSp6kATnT0YPO3
-         F34P8Mby90rxV7z3YBox1ASrDR6mSrlm/KQWXTQ/jCwSsr/HfN6BJzQTG2CO2oHgKJag
-         a4MQ8uMMKnZ9DUa09+e+e9JsV9TAwaRwPzdwA0c8jciUyKoVhCCrmdt+cFEYUs+QzvfJ
-         SHDw==
+        bh=gH2nwdrED1BrWMXTIoPoJfZLALoeGUajq958CsgtktM=;
+        b=llZg8EPxCHQcTjgNPoTVUqJE/MzEbsKEr3elNBpuI8R0kHkIr64X+9vCvFujZXECcA
+         SSWKqRyl84FJ/ymYi3jfSmH0mnbinKCU1bvuCLVI0SDrC/eGrRKzrbdEgF23IzCFLY6P
+         YNfAjzhIbboRXpEv9WcXrKD5zr5JQDmdnPgAgJpSGa9JszFuW5dC50bb9xZ6BppaX0g2
+         nRiP+is0DWa5EQgqmjP8DFZ823O/Bf5YmQ3B3w1lSJa3HIYHE2sP0J1EYUlcGrHlSwxe
+         o5y9wrYh3751i0lflUbliNraZij6jKnuxRqZ+gb6fztBWk2Kv+9NdqRJPlmkJCVvCg8o
+         rqhA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797400445; x=1798005245;
+        d=1e100.net; s=20260707; t=1797400440; x=1798005240;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=QSYc4HBstFy/pi9+m+NuCZOoSCfGLCTPaGPRFU0u4XY=;
-        b=K79Xt8R5ZRNNSoBrs5xBiFFj2efP+wC5zxi6jjyYeZd1E9pMU4TGihQECmGArq7FJU
-         n+wD0qM13yNRJ1E5SC7pbdPhRklx5+BjGs0piRxcRSiON7ITF7w7eeMUYvIXxZpZSfYG
-         Z5+tTgCbWiFe1n1Q5XD56M3hd7ycr/4wY2IM8bXn7MycCHKmO0ieYTs57CDBkyllXNys
-         kUmu1AHnPlWilCoGtu5113N53JnkLs+oz4+DJBwn8p1nQkUhFn6KnIE3OlxfTUUxeWSJ
-         A+cbloPZmc1m1AOiT62LRNvBO+94f/v3+f7F2zonXKGtdY9qIclyAZZM7BNQfMMfNMPL
-         vu9g==
-X-Forwarded-Encrypted: i=1; AL+hErF24LJzAHikvlAYP+IIGl0BZxzPIgMUTTkNqJlj0nlkKXpBzR980qsob08+nkwiWI8bsETOClrrfeeJbh4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGP3hI3yAZ/7xn1ofq7ElLMxdnhwu8Q42GuPhjMkVdz2KdchYYh
-	54vpN62l3vj3a7ALoffOMMDJN/BM3sAsvF4dccY+Cgy+yHZENCcdGzYW4YY3wi+bkAGTu5hIEhK
-	h70LbKy75Eg==
-X-Received: from dlgw17-n1.prod.google.com ([2002:a05:701a:cc91:10b0:1ac:f9af:14c])
- (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701a:ccd4:10b0:1b7:7f4e:7fbd
- with SMTP id a92af1059eb24-1b8ec2c5bf9mr1179124c88.19.1797400444801; Tue, 15
- Dec 2026 21:54:04 -0800 (PST)
-Date: Tue, 15 Dec 2026 21:53:07 -0800
+        bh=gH2nwdrED1BrWMXTIoPoJfZLALoeGUajq958CsgtktM=;
+        b=2gm2BN3GdAzFDBohbyoldqaSVqc12d09Iy1xZhp+Ul4guCGjjRLSbWwRUujlnO7HO0
+         GEhprjq+UNHMTe8nbl3yefM94nzf7gax9vG3X41IlS4hUzVRPozLNYflF2YgCCeQADcV
+         83OdTUeIsMDRGsAtUbMB75DVzxhEuOC1Aq8c8vwuA4d4qC9tWuwsRXu0tcyvDN7cErkh
+         KXSn0VcbEVsLI2GCI6AUQAcIvH7MjxqSMTHr+b+5+H899XMoZsj+IcnccRGAJ0Z/1Xxe
+         9/JHPWJctDxw54KNnY4JyUZuEPwtX8VZZ0/UHvqoerh2wL7uo7Gqd9/xB8YVwhoGL1Y5
+         5AvA==
+X-Forwarded-Encrypted: i=1; AL+hErGQowGjAP23DRvfE8fjHMpZzWPTniQ60DwWhu5ikkF+AVZ3A1QAuMrlWa4yrhsCsgv5JtZuYjCQiKs14r0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEFR9eytTH6+Zw2xZgG1yJPJUND8rJizJug1HtEqU0jjJn+LRlb
+	1W/Z/1F3hlMs4Yrcjsl/xHjVMSu2ghIDKQmiyWx6ZmvRo5Do9v76PCyEf64zRHhQz7d89AO5J3S
+	KTB7+zfKSgw==
+X-Received: from dlbqc9.prod.google.com ([2002:a05:7023:a89:b0:1a4:c892:b166])
+ (user=irogers job=prod-delivery.src-stubby-dispatcher) by 2002:a05:701b:240e:b0:1b6:bd6:2e84
+ with SMTP id a92af1059eb24-1b857eee8a1mr1557402c88.13.1797400439808; Tue, 15
+ Dec 2026 21:53:59 -0800 (PST)
+Date: Tue, 15 Dec 2026 21:53:05 -0800
 In-Reply-To: <20261216055313.281856-1-irogers@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -81,8 +81,9 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216055313.281856-1-irogers@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216055313.281856-19-irogers@google.com>
-Subject: [PATCH v14 18/24] perf dso: Add dso__shrink() and dso__try_evict_defer()
+Message-ID: <20261216055313.281856-17-irogers@google.com>
+Subject: [PATCH v14 16/24] perf dso: Add deferred handle-free, inline, nsinfo,
+ and atomic kernel helpers
 From: Ian Rogers <irogers@google.com>
 To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>, 
 	Arnaldo Carvalho de Melo <acme@kernel.org>, Namhyung Kim <namhyung@kernel.org>, 
@@ -93,613 +94,479 @@ To: Peter Zijlstra <peterz@infradead.org>, Ingo Molnar <mingo@redhat.com>,
 Cc: linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org
 Content-Type: text/plain; charset="UTF-8"
 
-Add per-DSO memory shrinking and unreferenced DSO eviction helpers using
-a stack-allocated batch so blocking teardowns never run under
-dso__lock(dso) or dsos->lock and require no heap allocation under OOM:
-- struct dso_shrink_batch and dso_shrink_batch__drain(): Collect detached
-  addr2line, libbfd, and libdw handles into fixed-capacity arrays and
-  link evicted DSOs intrusively via dso->evict_next (preserving the
-  struct dso * handle for REFCNT_CHECKING=1 with no eviction capacity
-  cap or heap allocation), freeing/deleting them after unlocking.
-- dso__can_shrink_symbols(): Identify reloadable user-space DSOs,
-  excluding kernel/kmodule/vDSO/synthetic/deleted DSOs, DSOs whose
-  loaded symbols or separate runtime_ss came from a foreign mount
-  namespace or chroot fallback (tracked via dso->symtab_foreign_ns using
-  chroot || nscookie__entered() under dso__lock() in dso__load(),
-  covering ELF, stripped .dynsym-only, and libbfd loads even if
-  dso->nsinfo is later replaced by another thread that exits before
-  lazy init), and DSOs whose symtab or separate runtime_ss uses mount
-  namespace lookup when associated with a live or foreign nsinfo (via
-  non-blocking nsinfo__try_may_enter_mntns()).
-- dso__shrink_defer() / dso__shrink(): Without blocking on contended
-  locks (dso__data_open_lock, dso__lock(), dso__cache_lock(),
-  annotations_lock(), or symbols->lock via symbols__try_is_empty()),
-  closes cached DSO data file descriptors, reclaims cached 4KB data
-  pages, and detaches addr2line, libbfd, and libdw handles into the
-  batch. Only when dsos_write_locked is true and a reloadable user DSO
-  has refcnt == 1 (paired with an acquire fence for dso__put()'s release
-  decrement) and no annotated symbols or inlines, evicts its symbol
-  table via symbols__try_delete_unannotated(), clears dso->lazy_names,
-  dso->symtab_type (resetting to DSO_BINARY_TYPE__NOT_FOUND),
-  dso->symtab_foreign_ns, and dso->symtab_needs_ns, frees
-  dso->symsrc_filename (and resets debug_frame_offset when
-  HAVE_LIBUNWIND_SUPPORT is enabled so split .debug_frame discovery
-  reruns on demand), and marks dso->loaded false; otherwise calls
-  symbols__shrink(). Return value counts only heap-backed items
-  reclaimed so callers do not trigger allocation retries when only an fd
-  is closed.
-- dso__try_evict_defer(): Under the owning dsos write lock, checks
-  refcnt == 1 first (with an acquire fence) before reading non-atomic
-  bitfields, checks symbols/inlines under dso__lock(dso) before touching
-  global dso__data_open_lock, and links eligible unreferenced user DSOs
-  onto batch->evicted via dso->evict_next for deletion after unlocking.
+Prepare struct dso and its debuginfo/inline/namespace helpers for
+non-blocking memory shrinking and unreferenced DSO eviction:
+- Move dso->kernel out of the shared non-atomic bitfield into an
+  _Atomic u8 (initialized via atomic_init() in dso__new_id()) so
+  concurrent readers do not race with sibling bitfield writes (such as
+  annotate_warned/debuginfo_warned in perf top).
+- Extract dso__free_a2l_handle(), dso__free_a2l_libbfd_handle(), and
+  dso__free_libdw_handle() (with no-op inline stubs when optional
+  libraries are disabled) and clear the pointer field on struct dso
+  before cleanup so callers can detach handles under lock and run
+  blocking teardown (such as addr2line waitpid()) after unlocking.
+- Add inline_nodes__any_annotated() in util/annotate and
+  inlines__tree_delete_unannotated() in util/srcline to check and delete
+  unannotated inline frames without blocking on annotations_lock().
+- Track whether mount-namespace probing confirmed the host namespace
+  (host_mntns) on struct nsinfo, add nscookie__entered() so callers can
+  record whether a load actually entered a foreign mount namespace, and
+  add nsinfo__try_may_enter_mntns() in util/namespaces for a
+  non-blocking, non-initializing check of whether future lookups using
+  an nsinfo may enter a foreign mount namespace (conservatively
+  returning true when contended, foreign, uninitialized, or when
+  /proc/ns/mnt probing failed on a live task).
 
 Signed-off-by: Ian Rogers <irogers@google.com>
 ---
- tools/perf/util/dso.c            | 311 ++++++++++++++++++++++++++++++-
- tools/perf/util/dso.h            |  75 ++++++++
- tools/perf/util/symbol-elf.c     |   1 +
- tools/perf/util/symbol-minimal.c |   2 +
- tools/perf/util/symbol.c         |  21 ++-
- tools/perf/util/symsrc.h         |   2 +
- 6 files changed, 406 insertions(+), 6 deletions(-)
+ tools/perf/util/addr2line.c  | 11 ++++++++---
+ tools/perf/util/annotate.c   | 30 ++++++++++++++++++++++++++++++
+ tools/perf/util/annotate.h   | 10 ++++++----
+ tools/perf/util/dso.c        |  2 +-
+ tools/perf/util/dso.h        |  7 ++++---
+ tools/perf/util/libbfd.c     | 11 ++++++++---
+ tools/perf/util/libbfd.h     |  5 +++++
+ tools/perf/util/libdw.c      | 10 ++++++++--
+ tools/perf/util/libdw.h      |  5 +++++
+ tools/perf/util/namespaces.c | 36 +++++++++++++++++++++++++++++++++++-
+ tools/perf/util/namespaces.h |  7 +++++++
+ tools/perf/util/srcline.c    | 32 +++++++++++++++++++++++++++-----
+ tools/perf/util/srcline.h    |  1 +
+ 13 files changed, 145 insertions(+), 22 deletions(-)
 
+diff --git a/tools/perf/util/addr2line.c b/tools/perf/util/addr2line.c
+index 960dd48701bb..2f713e0dbf4f 100644
+--- a/tools/perf/util/addr2line.c
++++ b/tools/perf/util/addr2line.c
+@@ -465,14 +465,19 @@ int cmd__addr2line(const char *dso_name, u64 addr,
+ 	return ret;
+ }
+ 
++void dso__free_a2l_handle(void *a2l)
++{
++	if (a2l)
++		addr2line_subprocess_cleanup(a2l);
++}
++
+ void dso__free_a2l(struct dso *dso)
+ {
+-	struct child_process *a2l = dso__a2l(dso);
++	void *a2l = dso__a2l(dso);
+ 
+ 	if (!a2l)
+ 		return;
+ 
+-	addr2line_subprocess_cleanup(a2l);
+-
+ 	dso__set_a2l(dso, NULL);
++	dso__free_a2l_handle(a2l);
+ }
+diff --git a/tools/perf/util/annotate.c b/tools/perf/util/annotate.c
+index d25a34c78fbb..efd6f9c6c43b 100644
+--- a/tools/perf/util/annotate.c
++++ b/tools/perf/util/annotate.c
+@@ -206,6 +206,36 @@ bool symbol__annotated(const struct symbol *sym)
+ 	return found;
+ }
+ 
++bool inline_nodes__any_annotated(struct rb_root_cached *tree)
++{
++	struct rb_node *nd;
++	bool found = false;
++
++	if (!tree || RB_EMPTY_ROOT(&tree->rb_root) ||
++	    atomic_load_explicit(&nr_annotations, memory_order_acquire) == 0)
++		return false;
++
++	if (!down_read_trylock(annotations_lock()))
++		return true;
++
++	if (annotations) {
++		for (nd = rb_first_cached(tree); nd && !found; nd = rb_next(nd)) {
++			struct inline_node *node = rb_entry(nd, struct inline_node, rb_node);
++			struct inline_list *ilist;
++
++			list_for_each_entry(ilist, &node->val, list) {
++				if (ilist->symbol &&
++				    hashmap__find(annotations, (long)ilist->symbol, NULL)) {
++					found = true;
++					break;
++				}
++			}
++		}
++	}
++	up_read(annotations_lock());
++	return found;
++}
++
+ bool symbols__any_annotated(struct symbol *const *syms, size_t cnt)
+ {
+ 	bool found = false;
+diff --git a/tools/perf/util/annotate.h b/tools/perf/util/annotate.h
+index c89dec43a0f9..50cd2d5af7d9 100644
+--- a/tools/perf/util/annotate.h
++++ b/tools/perf/util/annotate.h
+@@ -456,11 +456,13 @@ annotated_source__hist_entry(struct annotated_source *src, const struct evsel *e
+ 
+ bool symbol__annotated(const struct symbol *sym);
+ /*
+- * Non-blocking check for whether any symbol in @syms[0..cnt-1] has an entry in
+- * the annotations hashmap. Uses down_read_trylock(annotations_lock()) and
+- * conservatively returns true if the lock is contended. Callers must
+- * externally serialize against concurrent symbol__annotation() calls on @syms.
++ * Non-blocking checks for whether any inline frame in @tree or any symbol in
++ * @syms[0..cnt-1] has an entry in the annotations hashmap. Both use
++ * down_read_trylock(annotations_lock()) and conservatively return true if the
++ * lock is contended. Callers must externally serialize against concurrent
++ * symbol__annotation() calls on the inspected symbols.
+  */
++bool inline_nodes__any_annotated(struct rb_root_cached *tree);
+ bool symbols__any_annotated(struct symbol *const *syms, size_t cnt);
+ struct annotation *symbol__annotation(struct symbol *sym);
+ void symbol__annotation_delete(struct symbol *sym);
 diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index a580de9f5a95..87c8c041059b 100644
+index cf883e452f2f..a580de9f5a95 100644
 --- a/tools/perf/util/dso.c
 +++ b/tools/perf/util/dso.c
-@@ -17,6 +17,7 @@
- #include <sys/types.h>
- #include <unistd.h>
- 
-+#include "annotate.h"
- #include "annotate-data.h"
- #include "auxtrace.h"
- #include "compress.h"
-@@ -2003,13 +2004,16 @@ struct dso *dso__new(const char *name)
- 	return dso__new_id(name, NULL);
- }
- 
--void dso__delete(struct dso *dso)
-+static void __dso__delete(struct dso *dso, bool close_data, bool unannotated)
- {
- 	if (dso__dsos(dso))
- 		pr_err("DSO %s is still in rbtree when being deleted!\n", dso__long_name(dso));
- 
- 	/* free inlines first, as they reference symbols */
--	inlines__tree_delete(&RC_CHK_ACCESS(dso)->inlined_nodes);
-+	if (unannotated)
-+		inlines__tree_delete_unannotated(&RC_CHK_ACCESS(dso)->inlined_nodes);
-+	else
-+		inlines__tree_delete(&RC_CHK_ACCESS(dso)->inlined_nodes);
- 	srcline__tree_delete(&RC_CHK_ACCESS(dso)->srclines);
- 	symbols__exit(&RC_CHK_ACCESS(dso)->symbols);
- 	annotated_data_type__tree_delete(dso__data_types(dso));
-@@ -2025,7 +2029,8 @@ void dso__delete(struct dso *dso)
- 		RC_CHK_ACCESS(dso)->long_name_allocated = false;
- 	}
- 
--	dso__data_close(dso);
-+	if (close_data)
-+		dso__data_close(dso);
- 	auxtrace_cache__free(RC_CHK_ACCESS(dso)->auxtrace_cache);
- 	dso_cache__free(dso);
- 	exit_rwsem(dso__cache_lock(dso));
-@@ -2038,6 +2043,306 @@ void dso__delete(struct dso *dso)
- 	RC_CHK_FREE(dso);
- }
- 
-+void dso__delete(struct dso *dso)
-+{
-+	__dso__delete(dso, /*close_data=*/true, /*unannotated=*/false);
-+}
-+
-+bool dso__can_shrink_symbols(const struct dso *dso)
-+{
-+	const char *name;
-+
-+	if (!dso || !dso__loaded(dso))
-+		return false;
-+
-+	if (dso__kernel(dso) || dso__is_kmod(dso))
-+		return false;
-+
-+	if (dso__is_vdso(dso))
-+		return false;
-+
-+	switch (dso__binary_type(dso)) {
-+	case DSO_BINARY_TYPE__KALLSYMS:
-+	case DSO_BINARY_TYPE__GUEST_KALLSYMS:
-+	case DSO_BINARY_TYPE__VMLINUX:
-+	case DSO_BINARY_TYPE__GUEST_VMLINUX:
-+	case DSO_BINARY_TYPE__KCORE:
-+	case DSO_BINARY_TYPE__GUEST_KCORE:
-+	case DSO_BINARY_TYPE__BPF_PROG_INFO:
-+	case DSO_BINARY_TYPE__BPF_IMAGE:
-+	case DSO_BINARY_TYPE__OOL:
-+	case DSO_BINARY_TYPE__JAVA_JIT:
-+	case DSO_BINARY_TYPE__GUEST_KMODULE:
-+	case DSO_BINARY_TYPE__GUEST_KMODULE_COMP:
-+	case DSO_BINARY_TYPE__SYSTEM_PATH_KMODULE:
-+	case DSO_BINARY_TYPE__SYSTEM_PATH_KMODULE_COMP:
-+		return false;
-+	case DSO_BINARY_TYPE__DEBUGLINK:
-+	case DSO_BINARY_TYPE__BUILD_ID_CACHE:
-+	case DSO_BINARY_TYPE__BUILD_ID_CACHE_DEBUGINFO:
-+	case DSO_BINARY_TYPE__FEDORA_DEBUGINFO:
-+	case DSO_BINARY_TYPE__UBUNTU_DEBUGINFO:
-+	case DSO_BINARY_TYPE__MIXEDUP_UBUNTU_DEBUGINFO:
-+	case DSO_BINARY_TYPE__BUILDID_DEBUGINFO:
-+	case DSO_BINARY_TYPE__GNU_DEBUGDATA:
-+	case DSO_BINARY_TYPE__SYSTEM_PATH_DSO:
-+	case DSO_BINARY_TYPE__OPENEMBEDDED_DEBUGINFO:
-+	case DSO_BINARY_TYPE__NOT_FOUND:
-+	default:
-+		break;
-+	}
-+
-+	switch (dso__symtab_type(dso)) {
-+	case DSO_BINARY_TYPE__KALLSYMS:
-+	case DSO_BINARY_TYPE__GUEST_KALLSYMS:
-+	case DSO_BINARY_TYPE__VMLINUX:
-+	case DSO_BINARY_TYPE__GUEST_VMLINUX:
-+	case DSO_BINARY_TYPE__KCORE:
-+	case DSO_BINARY_TYPE__GUEST_KCORE:
-+	case DSO_BINARY_TYPE__BPF_PROG_INFO:
-+	case DSO_BINARY_TYPE__BPF_IMAGE:
-+	case DSO_BINARY_TYPE__OOL:
-+	case DSO_BINARY_TYPE__JAVA_JIT:
-+	case DSO_BINARY_TYPE__GUEST_KMODULE:
-+	case DSO_BINARY_TYPE__GUEST_KMODULE_COMP:
-+	case DSO_BINARY_TYPE__SYSTEM_PATH_KMODULE:
-+	case DSO_BINARY_TYPE__SYSTEM_PATH_KMODULE_COMP:
-+	case DSO_BINARY_TYPE__NOT_FOUND:
-+		return false;
-+	case DSO_BINARY_TYPE__DEBUGLINK:
-+	case DSO_BINARY_TYPE__BUILD_ID_CACHE:
-+	case DSO_BINARY_TYPE__BUILD_ID_CACHE_DEBUGINFO:
-+	case DSO_BINARY_TYPE__FEDORA_DEBUGINFO:
-+	case DSO_BINARY_TYPE__UBUNTU_DEBUGINFO:
-+	case DSO_BINARY_TYPE__MIXEDUP_UBUNTU_DEBUGINFO:
-+	case DSO_BINARY_TYPE__BUILDID_DEBUGINFO:
-+	case DSO_BINARY_TYPE__GNU_DEBUGDATA:
-+	case DSO_BINARY_TYPE__SYSTEM_PATH_DSO:
-+	case DSO_BINARY_TYPE__OPENEMBEDDED_DEBUGINFO:
-+	default:
-+		break;
-+	}
-+
-+	/*
-+	 * A DSO opened via another process's mount namespace or chroot
-+	 * fallback cannot be reloaded once that process exits unless its
-+	 * symbol table is in the build-id cache.
-+	 */
-+	if (dso__symtab_foreign_ns(dso))
-+		return false;
-+
-+	if (dso_binary_type__needs_ns(dso__symtab_type(dso)) ||
-+	    dso__symtab_needs_ns(dso)) {
-+		const struct nsinfo *nsi = dso__nsinfo_const(dso);
-+
-+		if (nsi && nsinfo__try_may_enter_mntns(nsi))
-+			return false;
-+	}
-+
-+	name = dso__long_name(dso);
-+	if (!name || name[0] == '[' || !strncmp(name, "//", 2) ||
-+	    is_perf_pid_map_name(name) || strstr(name, " (deleted)") != NULL)
-+		return false;
-+
-+	return true;
-+}
-+
-+static bool dso__has_annotated_inlines(struct dso *dso)
-+{
-+	return inline_nodes__any_annotated(dso__inlined_nodes(dso));
-+}
-+
-+static void dso__delete_inlines_and_srclines(void *ctx)
-+{
-+	struct dso *dso = ctx;
-+
-+	/* Free inlines before symbols, as inline frames reference symbols. */
-+	inlines__tree_delete_unannotated(dso__inlined_nodes(dso));
-+	srcline__tree_delete(dso__srclines(dso));
-+}
-+
-+void dso_shrink_batch__drain(struct dso_shrink_batch *batch)
-+{
-+	for (unsigned int i = 0; i < batch->nr_a2l; i++)
-+		dso__free_a2l_handle(batch->a2l[i]);
-+	for (unsigned int i = 0; i < batch->nr_a2l_libbfd; i++)
-+		dso__free_a2l_libbfd_handle(batch->a2l_libbfd[i]);
-+	for (unsigned int i = 0; i < batch->nr_libdw; i++)
-+		dso__free_libdw_handle(batch->libdw[i]);
-+	while (batch->evicted) {
-+		struct dso *dso = batch->evicted;
-+
-+		batch->evicted = RC_CHK_ACCESS(dso)->evict_next;
-+		RC_CHK_ACCESS(dso)->evict_next = NULL;
-+		if (refcount_dec_and_test(&RC_CHK_ACCESS(dso)->refcnt))
-+			__dso__delete(dso, /*close_data=*/false, /*unannotated=*/true);
-+		else
-+			RC_CHK_PUT(dso);
-+	}
-+	batch->nr_a2l = 0;
-+	batch->nr_a2l_libbfd = 0;
-+	batch->nr_libdw = 0;
-+	batch->deferred_full = false;
-+}
-+
-+/*
-+ * Reclaim cached data, debuginfo handles, and auxiliary symbol buffers from
-+ * @dso without blocking on dso__data_open_lock, dso__lock(@dso),
-+ * dso__cache_lock(@dso), annotations_lock(), or symbols->lock. Full symbol
-+ * table deletion only occurs when @dsos_write_locked is true (caller holds
-+ * the owning dsos->lock for write) and @dso has refcount == 1.
-+ *
-+ * Returns the number of heap-backed caches/buffers reclaimed (closing a cached
-+ * file descriptor alone is not counted so callers only retry when heap memory
-+ * was freed).
-+ */
-+size_t dso__shrink_defer(struct dso *dso, struct dso_shrink_batch *batch,
-+			 bool dsos_write_locked)
-+{
-+	size_t freed = 0;
-+
-+	if (!dso)
-+		return 0;
-+
-+	if (mutex_trylock(&dso__data_open_lock)) {
-+		if (dso__data(dso)->fd >= 0)
-+			close_dso(dso);
-+		mutex_unlock(&dso__data_open_lock);
-+	}
-+
-+	if (!mutex_trylock(dso__lock(dso)))
-+		return freed;
-+
-+	if (!dso__kernel(dso) && dso__binary_type(dso) != DSO_BINARY_TYPE__OOL &&
-+	    down_write_trylock(dso__cache_lock(dso))) {
-+		if (!RB_EMPTY_ROOT(&dso__data(dso)->cache)) {
-+			__dso_cache__free(dso);
-+			freed++;
-+		}
-+		up_write(dso__cache_lock(dso));
-+	}
-+	if (dso__a2l(dso)) {
-+		if (batch->nr_a2l < DSO_SHRINK_BATCH_HANDLES) {
-+			batch->a2l[batch->nr_a2l++] = dso__a2l(dso);
-+			dso__set_a2l(dso, NULL);
-+			freed++;
-+		} else {
-+			batch->deferred_full = true;
-+		}
-+	}
-+#ifdef HAVE_LIBBFD_SUPPORT
-+	if (dso__a2l_libbfd(dso)) {
-+		if (batch->nr_a2l_libbfd < DSO_SHRINK_BATCH_HANDLES) {
-+			batch->a2l_libbfd[batch->nr_a2l_libbfd++] = dso__a2l_libbfd(dso);
-+			dso__set_a2l_libbfd(dso, NULL);
-+			freed++;
-+		} else {
-+			batch->deferred_full = true;
-+		}
-+	}
-+#endif
-+#ifdef HAVE_LIBDW_SUPPORT
-+	if (dso__libdw(dso)) {
-+		if (batch->nr_libdw < DSO_SHRINK_BATCH_HANDLES) {
-+			batch->libdw[batch->nr_libdw++] = dso__libdw(dso);
-+			dso__set_libdw(dso, NULL);
-+			freed++;
-+		} else {
-+			batch->deferred_full = true;
-+		}
-+	}
-+#endif
-+
-+	if (dsos_write_locked && dso__dsos(dso) && refcount_read(dso__refcnt(dso)) == 1) {
-+		/*
-+		 * Pair with the release decrement in dso__put() before reading
-+		 * fields written without dso__lock(dso) (such as inlined_nodes).
-+		 */
-+		atomic_thread_fence(memory_order_acquire);
-+		if (dso__can_shrink_symbols(dso) &&
-+		    !symbols__try_is_empty(dso__symbols(dso)) &&
-+		    !dso__has_annotated_inlines(dso) &&
-+		    symbols__try_delete_unannotated(dso__symbols(dso),
-+						    dso__delete_inlines_and_srclines, dso)) {
-+			dso__set_lazy_names(dso, DSO_LAZY_NAMES__NONE);
-+			dso__set_symtab_type(dso, DSO_BINARY_TYPE__NOT_FOUND);
-+			dso__set_symtab_foreign_ns(dso, false);
-+			dso__set_symtab_needs_ns(dso, false);
-+			dso__free_symsrc_filename(dso);
-+#ifdef HAVE_LIBUNWIND_SUPPORT
-+			dso__data(dso)->debug_frame_offset = 0;
-+#endif
-+			atomic_store_explicit(&RC_CHK_ACCESS(dso)->loaded, false,
-+					      memory_order_release);
-+			freed++;
-+		} else {
-+			freed += symbols__shrink(dso__symbols(dso));
-+		}
-+	} else {
-+		freed += symbols__shrink(dso__symbols(dso));
-+	}
-+
-+	mutex_unlock(dso__lock(dso));
-+	return freed;
-+}
-+
-+size_t dso__shrink(struct dso *dso)
-+{
-+	struct dso_shrink_batch batch = {};
-+	size_t freed = dso__shrink_defer(dso, &batch, /*dsos_write_locked=*/false);
-+
-+	dso_shrink_batch__drain(&batch);
-+	return freed;
-+}
-+
-+/*
-+ * Try to detach an unreferenced @dso from its owning struct dsos (whose write
-+ * lock must be held by the caller) without blocking on any lock, queuing it
-+ * into @batch for deletion after releasing dsos->lock.
-+ */
-+bool dso__try_evict_defer(struct dso *dso, struct dso_shrink_batch *batch)
-+{
-+	bool can_evict = false;
-+
-+	/*
-+	 * Caller holds the owning dsos write lock, so once refcnt == 1 no
-+	 * other thread holds or can acquire a reference to @dso. Check the
-+	 * refcount first with an acquire fence (pairing with dso__put())
-+	 * before reading non-atomic bitfields or taking any locks.
-+	 */
-+	if (!dso || refcount_read(dso__refcnt(dso)) != 1)
-+		return false;
-+
-+	atomic_thread_fence(memory_order_acquire);
-+
-+	if (dso__header_build_id(dso) ||
-+	    dso__hit(dso) ||
-+	    dso__kernel(dso) ||
-+	    dso__is_vdso(dso))
-+		return false;
-+
-+	if (!mutex_trylock(dso__lock(dso)))
-+		return false;
-+	can_evict = symbols__try_is_empty(dso__symbols(dso)) &&
-+		    !dso__has_annotated_inlines(dso);
-+	mutex_unlock(dso__lock(dso));
-+	if (!can_evict)
-+		return false;
-+
-+	if (!mutex_trylock(&dso__data_open_lock))
-+		return false;
-+	can_evict = dso__data(dso)->fd < 0 &&
-+		    list_empty(&dso__data(dso)->open_entry);
-+	mutex_unlock(&dso__data_open_lock);
-+	if (!can_evict)
-+		return false;
-+
-+	dso__set_dsos(dso, NULL);
-+	RC_CHK_ACCESS(dso)->evict_next = batch->evicted;
-+	batch->evicted = dso;
-+	return true;
-+}
-+
- struct dso *dso__get(struct dso *dso)
- {
- 	struct dso *result;
+@@ -1982,7 +1982,7 @@ struct dso *dso__new_id(const char *name, const struct dso_id *id)
+ 		dso->rel = 0;
+ 		dso->has_srcline = 1;
+ 		dso->a2l_fails = 1;
+-		dso->kernel = DSO_SPACE__USER;
++		atomic_init(&dso->kernel, DSO_SPACE__USER);
+ 		dso->is_kmod = 0;
+ 		dso->needs_swap = DSO_SWAP__UNSET;
+ 		dso->comp = COMP_ID__NONE;
 diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-index c7420355374c..0e968feeaaa9 100644
+index a9c37744f9d4..c7420355374c 100644
 --- a/tools/perf/util/dso.h
 +++ b/tools/perf/util/dso.h
-@@ -393,6 +393,10 @@ DECLARE_RC_STRUCT(dso) {
+@@ -373,7 +373,6 @@ DECLARE_RC_STRUCT(dso) {
+ 	 */
+ 	enum dso_binary_type	symtab_type:8;
+ 	enum dso_binary_type	dbginfo_type:8;
+-	enum dso_space_type	kernel:2;
+ 	enum dso_swap_type	needs_swap:2;
+ 	bool			is_kmod:1;
+ 	u8		 adjust_symbols:1;
+@@ -390,6 +389,7 @@ DECLARE_RC_STRUCT(dso) {
+ 	_Atomic u8	 binary_type;
+ 	_Atomic bool	 bintype_searched;
+ 	_Atomic bool	 loaded;
++	_Atomic u8	 kernel;
  	/* Under the DSO lock. */
  	enum dso_lazy_names lazy_names;
  	u8		 rel;
-+	bool		 symtab_foreign_ns;
-+	bool		 symtab_needs_ns;
-+	/* Under the owning dsos write lock during deferred eviction. */
-+	struct dso	*evict_next;
- 	char		 name[];
+@@ -632,12 +632,12 @@ static inline void dso__set_is_kmod(struct dso *dso)
+ 
+ static inline enum dso_space_type dso__kernel(const struct dso *dso)
+ {
+-	return RC_CHK_ACCESS(dso)->kernel;
++	return atomic_load_explicit(&RC_CHK_ACCESS(dso)->kernel, memory_order_acquire);
+ }
+ 
+ static inline void dso__set_kernel(struct dso *dso, enum dso_space_type kernel)
+ {
+-	RC_CHK_ACCESS(dso)->kernel = kernel;
++	atomic_store_explicit(&RC_CHK_ACCESS(dso)->kernel, kernel, memory_order_release);
+ }
+ 
+ static inline enum dso_load_errno *dso__load_errno(struct dso *dso)
+@@ -1092,6 +1092,7 @@ static inline void dso__set_debuginfo_searched(struct dso *dso)
+ bool dso__is_object_file(const struct dso *dso);
+ 
+ void dso__free_a2l(struct dso *dso);
++void dso__free_a2l_handle(void *a2l);
+ 
+ enum dso_type dso__type(struct dso *dso, struct machine *machine);
+ 
+diff --git a/tools/perf/util/libbfd.c b/tools/perf/util/libbfd.c
+index 9728e2509d4a..ebe2f8362e1b 100644
+--- a/tools/perf/util/libbfd.c
++++ b/tools/perf/util/libbfd.c
+@@ -332,16 +332,21 @@ int libbfd__addr2line(const char *dso_name, u64 addr,
+ 	return ret;
+ }
+ 
++void dso__free_a2l_libbfd_handle(void *a2l)
++{
++	if (a2l)
++		addr2line_cleanup(a2l);
++}
++
+ void dso__free_a2l_libbfd(struct dso *dso)
+ {
+-	struct a2l_data *a2l = dso__a2l_libbfd(dso);
++	void *a2l = dso__a2l_libbfd(dso);
+ 
+ 	if (!a2l)
+ 		return;
+ 
+-	addr2line_cleanup(a2l);
+-
+ 	dso__set_a2l_libbfd(dso, NULL);
++	dso__free_a2l_libbfd_handle(a2l);
+ }
+ 
+ static int bfd_symbols__cmpvalue(const void *a, const void *b)
+diff --git a/tools/perf/util/libbfd.h b/tools/perf/util/libbfd.h
+index 14171db8b112..a8b1f567cdcc 100644
+--- a/tools/perf/util/libbfd.h
++++ b/tools/perf/util/libbfd.h
+@@ -21,6 +21,7 @@ int libbfd__addr2line(const char *dso_name, u64 addr,
+ 
+ 
+ void dso__free_a2l_libbfd(struct dso *dso);
++void dso__free_a2l_libbfd_handle(void *a2l);
+ 
+ int symbol__disassemble_libbfd(const char *filename, struct symbol *sym,
+ 			     struct annotate_args *args);
+@@ -53,6 +54,10 @@ static inline void dso__free_a2l_libbfd(struct dso *dso __always_unused)
+ {
+ }
+ 
++static inline void dso__free_a2l_libbfd_handle(void *a2l __always_unused)
++{
++}
++
+ static inline int symbol__disassemble_libbfd(const char *filename __always_unused,
+ 					struct symbol *sym __always_unused,
+ 					struct annotate_args *args __always_unused)
+diff --git a/tools/perf/util/libdw.c b/tools/perf/util/libdw.c
+index 90767361f485..ef498e77dacf 100644
+--- a/tools/perf/util/libdw.c
++++ b/tools/perf/util/libdw.c
+@@ -16,13 +16,19 @@ static const Dwfl_Callbacks offline_callbacks = {
+ 	.find_elf = dwfl_build_id_find_elf,
  };
  
-@@ -660,6 +664,26 @@ static inline void dso__set_lazy_names(struct dso *dso, enum dso_lazy_names lazy
- 	RC_CHK_ACCESS(dso)->lazy_names = lazy_names;
- }
- 
-+static inline bool dso__symtab_foreign_ns(const struct dso *dso)
++void dso__free_libdw_handle(void *dwfl)
 +{
-+	return RC_CHK_ACCESS(dso)->symtab_foreign_ns;
++	if (dwfl)
++		dwfl_end(dwfl);
 +}
 +
-+static inline void dso__set_symtab_foreign_ns(struct dso *dso, bool val)
-+{
-+	RC_CHK_ACCESS(dso)->symtab_foreign_ns = val;
-+}
-+
-+static inline bool dso__symtab_needs_ns(const struct dso *dso)
-+{
-+	return RC_CHK_ACCESS(dso)->symtab_needs_ns;
-+}
-+
-+static inline void dso__set_symtab_needs_ns(struct dso *dso, bool val)
-+{
-+	RC_CHK_ACCESS(dso)->symtab_needs_ns = val;
-+}
-+
- static inline struct mutex *dso__lock(struct dso *dso)
- 	__returns_ctx_lock(&RC_CHK_ACCESS(dso)->lock)
+ void dso__free_libdw(struct dso *dso)
  {
-@@ -852,6 +876,57 @@ static inline bool dso__has_symbols(const struct dso *dso)
- 	return res;
+-	Dwfl *dwfl = dso__libdw(dso);
++	void *dwfl = dso__libdw(dso);
+ 
+ 	if (dwfl) {
+-		dwfl_end(dwfl);
+ 		dso__set_libdw(dso, NULL);
++		dso__free_libdw_handle(dwfl);
+ 	}
  }
  
-+static inline refcount_t *dso__refcnt(struct dso *dso)
+diff --git a/tools/perf/util/libdw.h b/tools/perf/util/libdw.h
+index c8f319ce35df..f005739108f6 100644
+--- a/tools/perf/util/libdw.h
++++ b/tools/perf/util/libdw.h
+@@ -38,6 +38,7 @@ int libdw__addr2line(u64 addr, char **file,
+  * This function cleans up the Dwfl context used for addr2line lookups.
+  */
+ void dso__free_libdw(struct dso *dso);
++void dso__free_libdw_handle(void *dwfl);
+ 
+ #else /* HAVE_LIBDW_SUPPORT */
+ 
+@@ -54,6 +55,10 @@ static inline int libdw__addr2line(u64 addr __maybe_unused, char **file __maybe_
+ static inline void dso__free_libdw(struct dso *dso __maybe_unused)
+ {
+ }
++
++static inline void dso__free_libdw_handle(void *dwfl __maybe_unused)
 +{
-+	return &RC_CHK_ACCESS(dso)->refcnt;
 +}
-+
-+bool dso__can_shrink_symbols(const struct dso *dso);
-+#define DSO_SHRINK_BATCH_HANDLES 16
-+
-+/*
-+ * Stack-allocated batch used by dsos__shrink() and dso__shrink() to defer
-+ * blocking handle teardown (addr2line waitpid(), libbfd/libdw cleanup) and
-+ * evicted DSO deletion until after dsos->lock and dso__lock() are released,
-+ * without allocating heap memory under OOM. Evicted DSOs are linked
-+ * intrusively via dso->evict_next with no capacity cap; deferred_full is set
-+ * only when a handle array reaches DSO_SHRINK_BATCH_HANDLES.
-+ */
-+struct dso_shrink_batch {
-+	struct dso	*evicted;
-+	void		*a2l[DSO_SHRINK_BATCH_HANDLES];
-+	void		*a2l_libbfd[DSO_SHRINK_BATCH_HANDLES];
-+	void		*libdw[DSO_SHRINK_BATCH_HANDLES];
-+	unsigned int	 nr_a2l;
-+	unsigned int	 nr_a2l_libbfd;
-+	unsigned int	 nr_libdw;
-+	bool		 deferred_full;
-+};
-+
-+void dso_shrink_batch__drain(struct dso_shrink_batch *batch);
-+/*
-+ * Shrink cached data, debuginfo handles, and auxiliary symbol buffers from
-+ * @dso without blocking on locks. Full symbol-table deletion only runs when
-+ * @dsos_write_locked is true (caller holds the owning dsos->lock for write)
-+ * and @dso has refcnt == 1. Blocking teardowns are queued into @batch for
-+ * dso_shrink_batch__drain() after releasing locks.
-+ */
-+size_t dso__shrink_defer(struct dso *dso, struct dso_shrink_batch *batch,
-+			 bool dsos_write_locked);
-+/*
-+ * Try to detach an unreferenced @dso from its owning struct dsos (whose write
-+ * lock must be held by the caller) and queue it into @batch for deletion after
-+ * releasing dsos->lock.
-+ */
-+bool dso__try_evict_defer(struct dso *dso, struct dso_shrink_batch *batch);
-+/*
-+ * Standalone non-blocking shrink of @dso (does not perform refcnt == 1 full
-+ * symbol deletion because dsos->lock is not held; use dsos__shrink() for full
-+ * eviction). Frees any detached debuginfo/addr2line handles after unlocking
-+ * dso__lock(@dso).
-+ */
-+size_t dso__shrink(struct dso *dso);
-+
- char *dso__filename_with_chroot(const struct dso *dso, const char *filename);
+ #endif /* HAVE_LIBDW_SUPPORT */
  
- bool dso__sorted_by_name(const struct dso *dso);
-diff --git a/tools/perf/util/symbol-elf.c b/tools/perf/util/symbol-elf.c
-index 3aaef6630c53..4e88706d0a60 100644
---- a/tools/perf/util/symbol-elf.c
-+++ b/tools/perf/util/symbol-elf.c
-@@ -1398,6 +1398,7 @@ int symsrc__init(struct symsrc *ss, struct dso *dso, const char *name,
- 	ss->ehdr   = ehdr;
- 	ss->type   = type;
- 	ss->chroot = false;
-+	ss->entered_ns = false;
- 
- 	return 0;
- 
-diff --git a/tools/perf/util/symbol-minimal.c b/tools/perf/util/symbol-minimal.c
-index 16f7b96502ce..e3eb6ad5461d 100644
---- a/tools/perf/util/symbol-minimal.c
-+++ b/tools/perf/util/symbol-minimal.c
-@@ -260,6 +260,8 @@ int symsrc__init(struct symsrc *ss, struct dso *dso, const char *name,
- 
- 	ss->fd = fd;
- 	ss->type = type;
-+	ss->chroot = false;
-+	ss->entered_ns = false;
- 
- 	return 0;
- out_close:
-diff --git a/tools/perf/util/symbol.c b/tools/perf/util/symbol.c
-index afe5248d6088..c38ec5f55a3f 100644
---- a/tools/perf/util/symbol.c
-+++ b/tools/perf/util/symbol.c
-@@ -2600,6 +2600,8 @@ int dso__load(struct dso *dso, struct map *map)
+ #endif /* PERF_LIBDW_H */
+diff --git a/tools/perf/util/namespaces.c b/tools/perf/util/namespaces.c
+index c8a7436fb5d0..7a28b27f6905 100644
+--- a/tools/perf/util/namespaces.c
++++ b/tools/perf/util/namespaces.c
+@@ -262,6 +262,9 @@ static int nsinfo__init_locked(struct nsinfo *nsi)
+ 	if (old_stat.st_ino != new_stat.st_ino) {
+ 		RC_CHK_ACCESS(nsi)->need_setns = true;
+ 		RC_CHK_ACCESS(nsi)->mntns_ino = new_stat.st_ino;
++		RC_CHK_ACCESS(nsi)->host_mntns = false;
++	} else {
++		RC_CHK_ACCESS(nsi)->host_mntns = true;
  	}
  
- 	dso__set_adjust_symbols(dso, false);
-+	dso__set_symtab_foreign_ns(dso, false);
-+	dso__set_symtab_needs_ns(dso, false);
+ 	return 0;
+@@ -331,7 +334,7 @@ struct nsinfo *nsinfo__copy(const struct nsinfo *nsi)
+ 	struct nsinfo *nnsi;
+ 	pid_t pid, tid, tgid, nstgid;
+ 	ino_t mntns_ino;
+-	bool inited, exited, need_setns, in_pidns;
++	bool inited, exited, need_setns, in_pidns, host_mntns;
  
- 	perfmap = is_perf_pid_map_name(map_path);
- 	if (perfmap) {
-@@ -2648,6 +2650,7 @@ int dso__load(struct dso *dso, struct map *map)
- 		bool is_reg;
- 		bool nsenter;
- 		bool chroot = false;
-+		bool entered_ns = false;
- 		int bfdrc = -1;
- 		int sirc = -1;
+ 	if (nsi == NULL)
+ 		return NULL;
+@@ -350,6 +353,7 @@ struct nsinfo *nsinfo__copy(const struct nsinfo *nsi)
+ 	exited = RC_CHK_ACCESS(nsi)->exited;
+ 	need_setns = RC_CHK_ACCESS(nsi)->need_setns;
+ 	in_pidns = RC_CHK_ACCESS(nsi)->in_pidns;
++	host_mntns = RC_CHK_ACCESS(nsi)->host_mntns;
+ 	mutex_unlock(nsinfo__lock(nsi));
  
-@@ -2666,8 +2669,10 @@ int dso__load(struct dso *dso, struct map *map)
- 			continue;
+ 	RC_CHK_ACCESS(nnsi)->pid = pid;
+@@ -362,6 +366,7 @@ struct nsinfo *nsinfo__copy(const struct nsinfo *nsi)
+ 	RC_CHK_ACCESS(nnsi)->exited = exited;
+ 	RC_CHK_ACCESS(nnsi)->need_setns = need_setns;
+ 	RC_CHK_ACCESS(nnsi)->in_pidns = in_pidns;
++	RC_CHK_ACCESS(nnsi)->host_mntns = host_mntns;
+ 	mutex_unlock(nsinfo__lock(nnsi));
  
- 		nsenter = dso_binary_type__needs_ns(symtab_type);
--		if (nsenter)
-+		if (nsenter) {
- 			nsinfo__mountns_enter(dso__nsinfo(dso), &nsc);
-+			entered_ns = nscookie__entered(&nsc);
+ 	return nnsi;
+@@ -453,6 +458,35 @@ bool nsinfo__need_setns(const struct nsinfo *nsi)
+ 	return ret;
+ }
+ 
++/*
++ * Non-blocking check for whether future lookups using @nsi may enter (or once
++ * entered) another mount namespace. Does not trigger lazy /proc initialization
++ * so it is safe to call under memory pressure and locks; conservatively returns
++ * true if @nsi->lock is contended, @nsi has a recorded foreign mount namespace,
++ * or @nsi is still live without having confirmed the host mount namespace
++ * (including uninitialized nsinfo or failed /proc/ns/mnt stat). An exited
++ * @nsi with no recorded foreign mntns_ino will never call setns() or chroot on
++ * future lookups (e.g., offline perf report) and returns false; callers that
++ * also need to remember whether an already-loaded symbol table came from a
++ * foreign namespace track nscookie__entered() / chroot at load time.
++ */
++bool nsinfo__try_may_enter_mntns(const struct nsinfo *nsi)
++{
++	bool foreign;
++
++	if (!nsi)
++		return false;
++
++	if (!mutex_trylock(nsinfo__lock(nsi)))
++		return true;
++
++	foreign = RC_CHK_ACCESS(nsi)->need_setns ||
++		  RC_CHK_ACCESS(nsi)->mntns_ino != 0 ||
++		  (!RC_CHK_ACCESS(nsi)->exited && !RC_CHK_ACCESS(nsi)->host_mntns);
++	mutex_unlock(nsinfo__lock(nsi));
++	return foreign;
++}
++
+ void nsinfo__clear_need_setns(struct nsinfo *nsi)
+ {
+ 	if (!nsi)
+diff --git a/tools/perf/util/namespaces.h b/tools/perf/util/namespaces.h
+index 441cab597ae4..95fc37b56d80 100644
+--- a/tools/perf/util/namespaces.h
++++ b/tools/perf/util/namespaces.h
+@@ -42,6 +42,7 @@ DECLARE_RC_STRUCT(nsinfo) {
+ 	bool			exited __guarded_by(&lock);
+ 	bool			need_setns __guarded_by(&lock);
+ 	bool			in_pidns __guarded_by(&lock);
++	bool			host_mntns __guarded_by(&lock);
+ 	refcount_t		refcnt;
+ };
+ 
+@@ -63,6 +64,7 @@ bool nsinfo__inited(const struct nsinfo *nsi);
+ bool nsinfo__exited(const struct nsinfo *nsi);
+ ino_t nsinfo__mntns_ino(const struct nsinfo *nsi);
+ bool nsinfo__need_setns(const struct nsinfo *nsi);
++bool nsinfo__try_may_enter_mntns(const struct nsinfo *nsi);
+ void nsinfo__clear_need_setns(struct nsinfo *nsi);
+ void nsinfo__set_exited(struct nsinfo *nsi);
+ bool nsinfo__check_proc(struct nsinfo *nsi);
+@@ -77,6 +79,11 @@ void nsinfo__set_in_pidns(struct nsinfo *nsi);
+ void nsinfo__mountns_enter(struct nsinfo *nsi, struct nscookie *nc);
+ void nsinfo__mountns_exit(struct nscookie *nc);
+ 
++static inline bool nscookie__entered(const struct nscookie *nc)
++{
++	return nc && nc->newns >= 0;
++}
++
+ char *nsinfo__realpath(const char *path, struct nsinfo *nsi);
+ int nsinfo__stat(const char *filename, struct stat *st, struct nsinfo *nsi);
+ 
+diff --git a/tools/perf/util/srcline.c b/tools/perf/util/srcline.c
+index 23951c35fb66..30d9547e7b61 100644
+--- a/tools/perf/util/srcline.c
++++ b/tools/perf/util/srcline.c
+@@ -466,7 +466,8 @@ struct inline_node *dso__parse_addr_inlines(struct dso *dso, u64 addr,
+ 	return node;
+ }
+ 
+-void inline_node__clear_frames(struct inline_node *node)
++static void __inline_node__clear_frames(struct inline_node *node,
++					bool delete_annotations)
+ {
+ 	struct inline_list *ilist, *tmp;
+ 
+@@ -477,12 +478,21 @@ void inline_node__clear_frames(struct inline_node *node)
+ 		list_del_init(&ilist->list);
+ 		zfree_srcline(&ilist->srcline);
+ 		/* only the inlined symbols are owned by the list */
+-		if (ilist->symbol && symbol__inlined(ilist->symbol))
+-			symbol__delete(ilist->symbol);
++		if (ilist->symbol && symbol__inlined(ilist->symbol)) {
++			if (delete_annotations)
++				symbol__delete(ilist->symbol);
++			else
++				symbol__delete_unannotated(ilist->symbol);
 +		}
+ 		free(ilist);
+ 	}
+ }
  
- 		if (symtab_type == DSO_BINARY_TYPE__DEBUGLINK &&
- 		    dso__read_binary_type_filename(dso, symtab_type,
-@@ -2700,6 +2705,8 @@ int dso__load(struct dso *dso, struct map *map)
++void inline_node__clear_frames(struct inline_node *node)
++{
++	__inline_node__clear_frames(node, /*delete_annotations=*/true);
++}
++
+ void inline_node__delete(struct inline_node *node)
+ {
+ 	inline_node__clear_frames(node);
+@@ -531,7 +541,8 @@ struct inline_node *inlines__tree_find(struct rb_root_cached *tree, u64 addr)
+ 	return NULL;
+ }
  
- 		if (bfdrc > 0) {
- 			dso__set_symtab_type(dso, symtab_type);
-+			dso__set_symtab_foreign_ns(dso, chroot || entered_ns);
-+			dso__set_symtab_needs_ns(dso, dso_binary_type__needs_ns(symtab_type));
- 			ret = 1;
- 			goto out_destroy;
- 		}
-@@ -2707,6 +2714,7 @@ int dso__load(struct dso *dso, struct map *map)
- 		if (!is_reg || sirc < 0)
- 			continue;
- 		ss->chroot = chroot;
-+		ss->entered_ns = entered_ns;
+-void inlines__tree_delete(struct rb_root_cached *tree)
++static void __inlines__tree_delete(struct rb_root_cached *tree,
++				   bool delete_annotations)
+ {
+ 	struct inline_node *pos;
+ 	struct rb_node *next = rb_first_cached(tree);
+@@ -540,6 +551,17 @@ void inlines__tree_delete(struct rb_root_cached *tree)
+ 		pos = rb_entry(next, struct inline_node, rb_node);
+ 		next = rb_next(&pos->rb_node);
+ 		rb_erase_cached(&pos->rb_node, tree);
+-		inline_node__delete(pos);
++		__inline_node__clear_frames(pos, delete_annotations);
++		free(pos);
+ 	}
+ }
++
++void inlines__tree_delete(struct rb_root_cached *tree)
++{
++	__inlines__tree_delete(tree, /*delete_annotations=*/true);
++}
++
++void inlines__tree_delete_unannotated(struct rb_root_cached *tree)
++{
++	__inlines__tree_delete(tree, /*delete_annotations=*/false);
++}
+diff --git a/tools/perf/util/srcline.h b/tools/perf/util/srcline.h
+index 1018cbc886d6..42bc9b2358e1 100644
+--- a/tools/perf/util/srcline.h
++++ b/tools/perf/util/srcline.h
+@@ -56,6 +56,7 @@ void inlines__tree_insert(struct rb_root_cached *tree,
+ struct inline_node *inlines__tree_find(struct rb_root_cached *tree, u64 addr);
+ /* delete all nodes within the tree of inline_node s */
+ void inlines__tree_delete(struct rb_root_cached *tree);
++void inlines__tree_delete_unannotated(struct rb_root_cached *tree);
  
- 		if (!syms_ss && symsrc__has_symtab(ss)) {
- 			syms_ss = ss;
-@@ -2741,10 +2749,17 @@ int dso__load(struct dso *dso, struct map *map)
- 	if (!runtime_ss && syms_ss)
- 		runtime_ss = syms_ss;
- 
--	if (syms_ss)
-+	if (syms_ss) {
-+		dso__set_symtab_foreign_ns(dso, syms_ss->chroot || syms_ss->entered_ns ||
-+					   (runtime_ss &&
-+					    (runtime_ss->chroot || runtime_ss->entered_ns)));
-+		dso__set_symtab_needs_ns(dso, dso_binary_type__needs_ns(syms_ss->type) ||
-+					 (runtime_ss &&
-+					  dso_binary_type__needs_ns(runtime_ss->type)));
- 		ret = dso__load_sym(dso, map, syms_ss, runtime_ss, kmod);
--	else
-+	} else {
- 		ret = -1;
-+	}
- 
- 	if (ret > 0) {
- 		int nr_plt;
-diff --git a/tools/perf/util/symsrc.h b/tools/perf/util/symsrc.h
-index 94f51dfaef64..680ab353de28 100644
---- a/tools/perf/util/symsrc.h
-+++ b/tools/perf/util/symsrc.h
-@@ -18,6 +18,8 @@ struct symsrc {
- 	enum dso_binary_type type;
- 	/* Found through the chroot fallback of dso__load(). */
- 	bool		     chroot;
-+	/* Opened while entered into another mount namespace via setns(). */
-+	bool		     entered_ns;
- 
- #ifdef HAVE_LIBELF_SUPPORT
- 	Elf		     *elf;
+ int inline_list__append(struct symbol *symbol, char *srcline, struct inline_node *node);
+ int inline_list__append_tail(struct symbol *symbol, char *srcline, struct inline_node *node);
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
