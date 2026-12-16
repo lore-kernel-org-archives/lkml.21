@@ -1,101 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797416902;
-	b=ZNPiD3mfViSHU9ClAJkU9/6AycoeoxnVRm2Fq4oOjGFm/NUSuu4PegPSUINO97a7QyX8
-	 C2iEf3SqBRZiuF/6/DCpbnQS91vSRcD2lgD43A6BTtmREYBST2vx33heMAF+1F6r0N39E
-	 YLZSCN/OI6d8RJVe7kHy6e7GHL7HVLJqhl4M1oYMFQ1zQo3klmr6o9hzj9ApbW95xrrdL
-	 ANCISvKJjLzUUl+YhULc+rRc0sHptkG2aS4gginpEtgf9MW7ORhIeuvvnaxd6vert/pf2
-	 /tHN9/w5PWYcvHudBQfybQVnjRayij9K/hPJ9ypTrWogYKcFWVEzrGI+U4EE1fX5aQw==
+	t=1797416934;
+	b=Wsu1xQXXEbFOVxkPcN6wgbrQOffHMFpX+jjKbaUa4nPdWi0jzc4oUubIt+mB0W/Q2lM0
+	 PgJb8JGMjFa1iyO4ZWRPohR8fx/SRcogS7e7RrEh2Lfu/eXOvbvr848YY0tuZ8lD69yn+
+	 iN7kMXU6XDx1+WazrkG3bvsrq5JycpP9VY/gD3hPl7nkfQ6PuYo9VKYS+68VDyYwAejCt
+	 FWuorz9lTF2Fzy/SIvQuTKRyQo8i3EzV+ZfNY9PJPR7MPRB+LbzyE+1aTWvEUXiLISyPu
+	 ZSMo7duvxJ5ScSwtyX4bVIBq6a+USU3usAm7VFg9uuIHH+byi1VQ30OdiOgF9+XMajg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416902;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=4onPQdgho+vhAG9Rz6pVS+vzPbJOknM5omCQtd2kBmU=;
-	b=NSINflayCdiO09Ps8GfXXeIdxNe/kJROx1ctCckfuRnDJytmABNQMcTpzGyhQc8oBZMX
-	 cnOZpXJtEHb0LsuUL48FI12FTv2rwJOdZ317XH2AvwKOqlr84gNCY1xrIRjgXr7zej0h3
-	 HFsRZ8RbzDgvwmZ7zgxQUBSqpEFZHaWpwaU0ajIHRRQJHd6RuiRlpErEa9fWoInGnxpft
-	 A2KVTIeEaPLr0rimeVROFt8niUbPv6OlAzKcrOzL1ZZGx4HCqx8/5IKVmz72v4hLrSG5R
-	 YQLbLawlF2/014YO735o+ZWcSUfjWBDgYvScsOf/P7Gocr0xl/MLrVPi1WqySPIsYzg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416934;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Zoho-Virus-Status:X-Zoho-AV-Stamp:X-ZohoMailClient;
+	bh=ejjHHZ+3YKuUHvJ/OETODfy+Pkn6qyh8xuScLZBb+dQ=;
+	b=yRAXoJOBNvohmDSwrvRXPBkFzphb/PnQnYE8ZWmXqNDaJofcbxLPKlp5cG8vFTRqn4XD
+	 CSOERNTTV+Ad3ssx3YS7pCTz/4AakfeWW9MLJbsOa3h+8yfVRM8N9t220KEVzARzHOt8w
+	 pRWno3LJriPZOq/wl8at05q1/7CeYUvYIJv+5N7Ax0tlChUjyPAIVud9A5E57YJIa925A
+	 eYLinTkt61x7byyVZPGsc0IaWDxVHpPX0BLXnTYVNnq46BckgDlLETU6AQ1bUiwD86zb3
+	 YEb/DL05sdevGaSq4T7xNSXDs3WW/J5JbKgitfJXOoE7etdQX1ai0CuH44vpPpxbIAQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WI2h2Vg6;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=74.125.82.170
-Received: from mail-dy1-f170.google.com (mail-dy1-f170.google.com [74.125.82.170])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=none header.from=inferno0230.in;
+	spf=pass smtp.mailfrom=inferno0230.in;
+	dkim=pass header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=WChB+XRa;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=103.117.158.51
+Received: from sender-of-o51.zoho.in (sender-of-o51.zoho.in [103.117.158.51])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 78013606A324
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:28:22 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 78013606A324
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3EAC0606A320;
+	Wed, 16 Dec 2026 10:28:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3EAC0606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=inferno0230.in
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=inferno0230.in
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=WI2h2Vg6
-Received: by mail-dy1-f170.google.com with SMTP id 5a478bee46e88-33fb4680717so4455684eec.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:28:22 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797416901; cv=none;
-        d=google.com; s=arc-20260327;
-        b=YFD5orcThPuUj5alGRF3ilnrffL8Vjj9c9RtXAbfzbrlPc3IUN1M39hIxDaOK14BFW
-         AmaV66WLIZ3h/dGuIhmlUgn7yDerJygyhecP8WLNJVBye/JAZ79p/XTVeXFz9KKhgzt6
-         GAoZrNdY5nK8mkBONZ5c/F1cE7JM9fsYdUkuVInsmd6h7rBExokKA3s4ivwV4dIXLV3Z
-         jkYB5w+GJ6Kck5E/o63kdxT2xUYuj3LmV0XGArmUZXDf142dBJTnJvhX64wp3tXln+uy
-         kMkYC0ZYQVb6SJu2JAC0xPJ8ccEqn7lR7+IYfNeT5IvGLden0/ypuqqsPJZG6E3jVKl7
-         3T7Q==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=4onPQdgho+vhAG9Rz6pVS+vzPbJOknM5omCQtd2kBmU=;
-        fh=w4r2qgD+JmbUeyvSNO6TXoqrWN9U8Ikz6XdXWT47uQE=;
-        b=H2vZznJiu1CiUlnj4ZdOj4EdeaJ3IHeAxdRnP2Q3X8kYR/+HYlyh+f7nseGBuMG5IG
-         WSGYXHVY3cETTQQZmqtvT6zsRrLqqeJM3eITvZdgtFF3f7vnRrR1W8VNw/nkt4wnlheW
-         asIYSiVmrx3w9qmBfLOWzFSd5b76zU0T6P42d5MTYOFUElDSGdnPfA6GpE2wel+Fw+Xt
-         CqgvQLFV9gsZhCfyLO2wFW985rHsR06VC6Q+9Otqrq2GrsAkdK2XdzHaqQDJWopsekRk
-         VdzDDza7NB4sgfFJsis6Kf1ugefZoZisg0qRjRnF9MMQuAoSArBSafQC9cSEwfXqAy2Z
-         sYDw==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797416901; x=1798021701; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=4onPQdgho+vhAG9Rz6pVS+vzPbJOknM5omCQtd2kBmU=;
-        b=WI2h2Vg6sDy6ikANweYxue+3YdMpeFmNIfwI2juXOGk3vcJqM3U93m/WWR95FAejIU
-         09KzxlzPyUCYuXGO1iYS+59BcFycLUqXs7xJ85K1DYn1hklCWtxGFvQZKu/ri2kVDJlc
-         kYwo2srQn4GqgStPSQNTzyrcLGdL9zQ3ygXAsxf+uBwN+nb1EIDPYTM9i5XedYGiysbK
-         +OD5BhN24ASlnvrbrVLwR7fli0vtS3/RCgGoAPiRKdkjtLrsSsq6LtGTte2rRNsle3Xw
-         lOknmIQRvqu7rMR3DN3+qHWM3K4q9g6Pbuf1Nl50SnBC6q6NzIcuKC5Xi3MRPETG+W6o
-         dX/Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797416901; x=1798021701;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4onPQdgho+vhAG9Rz6pVS+vzPbJOknM5omCQtd2kBmU=;
-        b=Q7zQ31WZPxLN6h4wLpKihKndrMSUNM7Xun54XddYw/Ika/wFsngWN092K8hkRXKXxL
-         UlRs30O5EN6SEJZ+J3CPikt5OsyLYoRt1Hvb1yJGizR/scLFPDv8GlxNUSJwOwP79ggh
-         a6NM0n/QCIa1RAZqec+YlLb3x0cIE3gX4sSECWPIsAK9lo8rTzEWBNP5aEMhpmSQlOxO
-         m6fr7WRmFXSerThECnpd+JaFPrCJ6VDz3MAa0ntcaBloMRTkI5Ly7wNS+fP2gPp1ke6e
-         YzKxeUhKBX0iNni68e7JDrgtnKezzgeoCHN/8dqtHRQSSa6AbObcv7lJPkgFBevfgWyY
-         wPMA==
-X-Forwarded-Encrypted: i=1; AL+hErEZt/rhsSBWRJ25B1BZFx5T5YcMi8pt2zbnpPagGmxnUkLabrtC/QZAPUT0aVK+6m1ZFWMHpL3aMzPmUcQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEBLQWzbGW5ThE71tIwhp8KlGmJO1pu0blif29FkE2kxmbFXqXz
-	5Z1nsfqQ1MHyvgMiek40AFBonIySc5SLtBHsrkwiq0LAM7Es1qA4ogY6IxHZM8tdYAIAYHe/8FL
-	qze874sThEVA6/Gy8TERCvp7y77qmn2yQKDd8
-X-Gm-Gg: AZFdTZes9mVwu/5ThtO2gfcQAl4e8W9h1CW8J/A2aIKXpymIjzcBHlTb6DAyAU8+w+I
-	1y/DPkFSSdyDek4coTPY7Pfz7X/FfbBjrmZp6fcqFxuvysRC3btnH49j27yBNj2axqW3m7R+3t+
-	1ku03cgDqedUt7FkHxoTzGmC9SziCTaEavWqZ/uBc6qsm/uo94DxrHmnHdPjAjk7aV9b7dn150d
-	ljzH9oFfM48EzXaQlSfARL8ZFjKRKk5hV8D23bA6XBFP7sUCNEEdCuS81/U6jTpaVlY8Z+WIGJa
-	7INJlVj03qFDInCbq80RMuFU3Yi1BwDnEW/paWaYRUgoGvEOkKC5yOsvSdTanMSr7vizYNOYIzH
-	rneYbAbZR3MjFERdyQjaDu8udyKB6VdtoqVzQGXepqOq1VfUG6RWQrJOZIASyJQ6yFLxHdV+3Ko
-	cPmOmSq4epJUe4vqHXWMdLUe4BXF31rg7rBG2j/zDgeUAaO8PV2likTXbdOVHGvf29ac9etANg
-X-Received: by 2002:a05:7300:3b21:b0:386:b3aa:77f0 with SMTP id
- 5a478bee46e88-38a576a133emr2377806eec.18.1797416901310; Wed, 16 Dec 2026
- 02:28:21 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=inferno0230.in header.i=@inferno0230.in header.a=rsa-sha256 header.s=zmail header.b=WChB+XRa
+ARC-Seal: i=1; a=rsa-sha256; t=1797416847; cv=none; 
+	d=zohomail.in; s=zohoarc; 
+	b=QPqDV+QHuKhCKjVHoHwwCYnK1O2Cr0wRAdD+t6c/MqPpoopxK+/uj+eaQFbbVWKN7iAlI2bJjcypgxYYsvPL1D2QEsS84anIe8QYYrer6TWCANR1R7M2rCvtLrifx7LCpSxgSpQl17FjDgmly+/UfuBGI9x2YCFTPPcc559KLuQ=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.in; s=zohoarc; 
+	t=1797416847; h=Content-Type:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=ejjHHZ+3YKuUHvJ/OETODfy+Pkn6qyh8xuScLZBb+dQ=; 
+	b=Eyz6X1REu1waZWmTg5qMtEbTSRvbha9AFb6W3URdwpOmZEAUMCtAplYpq/HCjgzPz/9LwjcE98Dl8OgTX21AwodVtQRpRZuJJxFDJTQStwsZ53dIkwn5IHEFY3V1D9uw0um78WW/J2GkW18c9RrgTDkQbUcF3Yh5DNlHbrysudY=
+ARC-Authentication-Results: i=1; mx.zohomail.in;
+	dkim=pass  header.i=inferno0230.in;
+	spf=pass  smtp.mailfrom=mail@inferno0230.in;
+	dmarc=pass header.from=<mail@inferno0230.in>
+DKIM-Signature: a=rsa-sha256; b=WChB+XRaOxgANHepwvTGWiVVHykHY+u/59ssII1wqatdzT69VenKh7UYMqJadNSSS2FYMvHcSoIcBgXWjAevWIkdpDbE5B0VsFrsLJbvQqPJhpQrvm+yP8wp8gnlXGopi6eDXEzG5oEYVesdZPY/gFZKNTLiC0LlKou0rgJwBgY=; c=relaxed/relaxed; s=zmail; d=inferno0230.in; v=1; bh=ejjHHZ+3YKuUHvJ/OETODfy+Pkn6qyh8xuScLZBb+dQ=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.in with SMTPS id 1797416845547667.5044756420624;
+	Wed, 16 Dec 2026 15:57:25 +0530 (IST)
+Date: Wed, 16 Dec 2026 10:27:16 +0000
+From: Aditya Choudhury <mail@inferno0230.in>
+To: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: Bjorn Andersson <andersson@kernel.org>,
+	Konrad Dybcio <konradybcio@kernel.org>,
+	Abel Vesa <abelvesa@kernel.org>, Vinod Koul <vkoul@kernel.org>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Manivannan Sadhasivam <mani@kernel.org>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Thomas Gleixner <tglx@kernel.org>, Radu Rendec <radu@rendec.net>,
+	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
+	"Joerg Roedel (AMD)" <joro@8bytes.org>,
+	Jassi Brar <jassisinghbrar@gmail.com>,
+	Srinivas Kandagatla <srini@kernel.org>,
+	Amit Kucheria <amitk@kernel.org>,
+	Thara Gopinath <thara.gopinath@gmail.com>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Daniel Lezcano <daniel.lezcano@kernel.org>,
+	Zhang Rui <rui.zhang@intel.com>, Lukasz Luba <lukasz.luba@arm.com>,
+	Herbert Xu <herbert@gondor.apana.org.au>,
+	"David S. Miller" <davem@davemloft.net>,
+	Robert Marko <robimarko@gmail.com>,
+	Guru Das Srinagesh <linux@gurudas.dev>,
+	Viresh Kumar <viresh.kumar@linaro.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Wesley Cheng <quic_wcheng@quicinc.com>,
+	Frank Li <Frank.Li@kernel.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Georgi Djakov <djakov@kernel.org>, Ulf Hansson <ulfh@kernel.org>,
+	linux-arm-msm@vger.kernel.org, linux-phy@lists.infradead.org,
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org, iommu@lists.linux.dev,
+	linux-pm@vger.kernel.org, linux-crypto@vger.kernel.org,
+	linux-usb@vger.kernel.org, dmaengine@vger.kernel.org,
+	linux-mmc@vger.kernel.org
+Subject: Re: [PATCH v2 20/22] dt-bindings: arm: qcom: Add Camano and the
+ OnePlus Nord CE 4
+Message-ID: <ayJmpthtWoVCUucb@inferno0230.in>
+References: <20261214-sm7550-soc-id-v1-v2-0-05cf157bf454@inferno0230.in>
+ <20261214-sm7550-soc-id-v1-v2-20-05cf157bf454@inferno0230.in>
+ <179741558089.18224.8584241042442924455.b4-reply@b4>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,52 +99,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261211134049.164951-1-clamor95@gmail.com>
-In-Reply-To: <20261211134049.164951-1-clamor95@gmail.com>
-From: Svyatoslav Ryhel <clamor95@gmail.com>
-Date: Wed, 16 Dec 2026 12:28:09 +0200
-X-Gm-Features: Aa3M54qHdXa_iujjdxVZY5C5U6erLI1GafFwccTTeCahqal8clGqLS9PAOHGF6s
-Message-ID: <CAPVz0n1Ev4vowaM1G1emD9NnUnihp4w2bnZatTULvSzHMzeMOw@mail.gmail.com>
-Subject: Re: [PATCH v1 RESEND] media: i2c: ov5693: Implement PLL configuration
-To: Sakari Ailus <sakari.ailus@linux.intel.com>, 
-	Daniel Scally <dan.scally@ideasonboard.com>, Mauro Carvalho Chehab <mchehab@kernel.org>
-Cc: linux-media@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <179741558089.18224.8584241042442924455.b4-reply@b4>
+X-Zoho-Virus-Status: 1
+X-Zoho-AV-Stamp: zmail-av-0.2.28.1.5.5/297.380.65
+X-ZohoMailClient: External
 
-=D0=BF=D1=82, 11 =D0=B3=D1=80=D1=83=D0=B4. 2026=E2=80=AF=D1=80. =D0=BE 15:4=
-0 Svyatoslav Ryhel <clamor95@gmail.com> =D0=BF=D0=B8=D1=88=D0=B5:
->
-> Currently, the ov5693 driver hardcodes PLL register values in the global
-> register sequence and assumes a fixed 19.2 MHz XVCLK input, resulting in
-> hardcoded link frequency (419.2 MHz) and pixel rate (167.68 MHz) values.
->
-> Add dynamic PLL configuration support for multiple XVCLK frequencies
-> (6 MHz, 13.5 MHz, 19.2 MHz, 24 MHz, and 27 MHz) by:
-> - Introducing a PLL configuration table and ov5693_pll_configure() to
->   program PLL1 and PLL2 dividers and multipliers during sensor init.
-> - Dynamically deriving the default link frequency and pixel rate from
->   the selected PLL1 clock rate rather than relying on static defines.
-> - Updating VTS, frame interval, and V4L2 control initialization to use
->   the calculated pixel rate and link frequency.
-> - Fetching XVCLK earlier in probe via devm_v4l2_sensor_clk_get() with a
->   NULL connection ID to support standard DT clock lookups before checking
->   the hardware configuration.
->
-> The new 19.2 MHz XVCLK link frequency and pixel rate calculations match
-> the original hardcoded values.
->
-> Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
-> ---
-> Tested on Nvidia Tegra Note 7 and ASUS Transformer TF701T, Tegra 4 device=
-s
-> where this sensor is used in the rear position.
-> ---
->  drivers/media/i2c/ov5693.c | 194 ++++++++++++++++++++++++++++---------
->  1 file changed, 150 insertions(+), 44 deletions(-)
->
+On Wed, Dec 16, 2026 at 11:06:20AM +0100, Krzysztof Kozlowski wrote:
+> On 2026-12-14 11:06 +0000, Aditya Choudhury wrote:
+> > Document the Camano-based OnePlus Nord CE 4 smartphone, and add camano
+> 
+> Here "Nord CE 4" but compatible "benz". Please explain the naming
+> reasons here.
+> 
 
-Hello there!
+Nord CE 4 is the marketing name, benz is the name OnePlus uses for
+the device in its sources, e.g. its devicetree [1].
 
-If everyone is fine with this change and have no comments, may it be
-applied? Thank you!
+I'll add this in the commit message in v3.
+
+[1] https://github.com/OnePlusOSS/android_kernel_modules_and_devicetree_oneplus_sm7550/blob/7447cf6fa218387da96be52e1592b26f30f4ff93/kernel_platform/qcom/proprietary/devicetree/oplus/Makefile#L17
+
+> With this addressed:
+> 
+> Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+> 
+> Best regards,
+> Krzysztof
+> 
+> -- 
+> Krzysztof Kozlowski <krzk@kernel.org>
+
+Best regards,
+Aditya Choudhury
+
