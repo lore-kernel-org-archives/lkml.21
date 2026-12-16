@@ -1,123 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407434;
-	b=ejrAbeiay9Vhu1F2z6SQYyl9zQM3OyUmniym7q5KVJzAHT737nAb1/RYf1CtrHdKTgPw
-	 b3SBidSBiGmSPUBtADTQajnOruj2kZa0XkV+vycmPXikrrdciO1GvlYjk+FBUDejt+MPb
-	 fEYqoQ/HPp/BsvJLRJkH3wJ57rfyWwfGdtwr2L6GEdjDQyyt0IbegX0jP0RL8xnGMR+kY
-	 zLGohAFybFqlCJI9rtjExxNpVBmJPhPTBrh2V+SIUygseAJAx6nh8Q+/QAcq1L0hu2tHh
-	 4OqqzAoOpT6P9Hw2SbnT9WxQTlT+7tHIGOJO1PkW91jkoB2uU8/5UQoahsh9XfkvSGw==
+	t=1797407502;
+	b=aYMtTkWM+wUpzgTFDKLrkxOz8nQrZom1c7MeEFPb/Go7jW/IrfryUezFajnb41VldZBG
+	 PnX9gdlGamZ6srAgfbhc80Kj+CAXfo3HpsOx9tc0CrrG5VeAfWgOTOKdO6hMDFwGbNK8a
+	 Kn73GcWVNxa0VRAL1FmklKKz2CSUPek8G0Rpc7t3qwmiua0hMmkPwQ7Qj5/+Ap5u1+HAW
+	 z5+bnvUml3MRmkNr97Ce2gS0c8HL21sHYJVaAnrazF75OR7L1youro4HXAxWmFe2HCbLJ
+	 l5zZOIVkOMt9+XBduhRhArB53+CQFZh4KDViBnC4Za+xW9CjXQSb3RQnyR2pl9zvGYg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407434;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-Id:In-Reply-To:References:MIME-Version:
-	 Content-Type:X-Mailer:Content-Transfer-Encoding:X-Authority-Analysis:
-	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
-	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Virus-Version:X-Proofpoint-Spam-Details;
-	bh=9F26KfuIG0rxXMBFFi5KfcTlSsgeh/BmeNP6FdlMwEo=;
-	b=o3YX3oR5Y/LExG/F0HK1gDk1yJPs0DnqWga1YT5xEZh8wJj+riX+Ac4obKpKvpgNy5Ia
-	 OEkSzvyXy6wW+03q1xUd3JZGpzkyIrNf1PpninyZehkNdVEWJZZS5xf8SRtDfaWDdsmE1
-	 gIACETDdM7EYHcWpgs9cG07+SjPTxI4w38aUhRXOBhklS0/AFaqhI9Woj5B3ETeMXCUCT
-	 JDSYtaRigRSu2IDhO2FJ9c1xwUtsLWo5tJt0KQJ1HGDAU+LCQx+uoxawdimQ68LRup2pe
-	 M9EUwpbIpiO7V/NdW5R+M6CkOVA2y6pjbiK5X/Fc0AzIekay85iF0rdMxOW0dVJoExQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407502;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=4YWeJDWEwb+C64zNxGmyICWgCt03ZVdnIVS1W/SblKg=;
+	b=n1CEiD8+a2o/D+yhB9pXfjXrzaDIU6HiLVhJSYeWyJMhq5smXaKfTWHoYqGKyCz59f9F
+	 0c4jL5CwVWZFdulN2MTLh2tKmfzsqzDoEgVSo4L/XTvVJf2fBxP7Hi4nqLKnegB2n+ONF
+	 aSsKTBP0VqGxfbn9/yH9Z21LKn5u4apRlBsv0jdiq2UjwbTP3Q8S8dLhD74nId8RrnvOn
+	 81I5mC0pO9Nfisz10sHgd/QZYtK6qGFo4eo8UeCAQeLRSmxdZQeqmJDAWLhD7xv+mGmtk
+	 KnOxLP7yIw/57KYglcSi6lQVYSzT8q2Qq4V0LGTTrMn/d3Ml7L6hose79t1FDTWixoQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oIjKODML;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PSfJ28C7;
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VSnnDF5v;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 38726606A332
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:50:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 38726606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9AD3A606A320;
+	Wed, 16 Dec 2026 07:51:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9AD3A606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=oIjKODML;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=PSfJ28C7
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG2U0Sd1861654
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:50:32 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
-	9F26KfuIG0rxXMBFFi5KfcTlSsgeh/BmeNP6FdlMwEo=; b=oIjKODMLtBElaKef
-	7cUcAKoekNcTS+mtvadPdMrB9qvimWZcXR7Uvn0BwN952wwEoikZVWktTiqXryyz
-	hhr824HpMazVS5qzwxZeHe468chRZP2agcaqaxm/Sg6Aq1/1Dm/spanP6bu1ywHf
-	78Tij9VThyBITvYux5Dq7zHS+rW3O8rL/t2tSwJs3twlmzOithZYma0pjb+eUTbW
-	Ip5e0q0mnbcH5D3Q2eA7lvvVrdTa1hHjOcO/BAF7WOJcUR9w36YVtIyGxzZNbayF
-	BRCXDQZCZoM7+NDOQmgqWF9KCuFu1O5ZYjJrMaBWcZBg8eyQJ76z71pvpwOIkrVa
-	NBQNpg==
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbcftkjj-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:50:32 +0000 (GMT)
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b46af583b5so290954a91.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:50:31 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=VSnnDF5v
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797407431; x=1798012231; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=9F26KfuIG0rxXMBFFi5KfcTlSsgeh/BmeNP6FdlMwEo=;
-        b=PSfJ28C79Rrl/Sl0MXl0Ni2ur8bGu2Hsa4tdC0x5sxb5TuFKm34EVMUwR9CUwOectw
-         PiI3ePGNhRAdeYEqjNiKNBgfq4UAq8rtSxEPobh/mj76D/8bah40SQbkBuKFCApUi5FM
-         YIv75fvDZHJ/PFQaByFC5fhJWiygmtkyhfSKuWlek+1Q9fal+BcKdlaLknJ0YXLYBUZt
-         D440YQ2n/SA3/jVBGZ8W3VVdDmNOtw4QfAr+/4X2Q4V0p4tLCy1GkW1PLIBaT2o8gprR
-         QkvB3khaHnfcDC6JCMkxjJ54exEcU/IB37Ry0afrlBQd46MKZ+xlrcjqF9Hc/87LSyrj
-         obpg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797407431; x=1798012231;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:date:subject:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=9F26KfuIG0rxXMBFFi5KfcTlSsgeh/BmeNP6FdlMwEo=;
-        b=zcHf7Pa+yLpwzd14KNFtbqPyYMHB5POIuAsqFR0bO5qBrUibc/6Q2jCt9NRrcQXSLM
-         rLa/FX1Y/e9mXYMzVj43HZo44nGZPIWmiguSDJZuphyPPHSvmwgnxLqq+jdcY3SDFWuy
-         y4fYz3ddB+1bwaeB2Ovu/Yjv4S00Dj/7tD+ZOSa97eQpYumM9xDAFazDV+oJ+ve8FTix
-         XfInLpNtNzIbAFMzLTfTpwoo15jqorHxR983tBUEdQuJfl6ulBKEkZgfwb26Seyrl7YV
-         VODT5Hi88cWgLMJPSaPHYe+ryNY9mrDILYJBIUiyjOdeNbfHy6kZ4Obw0LWzDWspSpAW
-         tdvQ==
-X-Forwarded-Encrypted: i=1; AL+hErGGnXqQG/Hh57DteRGvJOBgh+BAxvddDfJC3OSowIHeQESdQN4d9HQCaCUBrfJ9ZVfP5+nKcZdQy9AXJd4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uECLUEMWxCzP2KerUtYsPvE2yjNZsfFC7o5+jkfobdtudP1Rp5Q
-	nhVWK5nqDxW8/TlT3zGqAVZWlk0pHeSEfutW2OEDEN7LnEOom73xocl3yOw1djJcdrKgXefa29M
-	kkvPMVeW+BFM7ohU/LKn3Fp3VPhaUTPbmdk5b/UAZ0bgUoizSOOTEIDvHNb2rKNLlpXybV2/TFs
-	4=
-X-Gm-Gg: AZFdTZdv2Iu+TYYI5gFqpLnEQqlHYhQ6RNdzy3gmYI+SBpEsRikfAfYTE4e6FegazMc
-	du80X25rWNh2qdrCaHw9w0t/J38GkjZmAoB7Zs4qa36Lyjwe7JPcYdqI/mruZYaaNWm10nhHv1b
-	57i1APkoYD7tqG9+StMKO7PlyyQeScSrh41uAS0THOW/fugtxQlN3MfosHLfEm9hf9ecqeKgLqn
-	zu0Jn2wc+UbdMZq02mVCnUK7JCFwap78Ky9V80MohD4Fue4iAKdeU9z1hl8GgM6IjV0IlkUkrXJ
-	y6HzT1kqlPndq1/I4hQ5bK5GIUt4XSqQ0yfj85wZBtax0ByBW70FxhRFHNQuJE+j68r+OwI7N/Q
-	Ye2rjNUUnWRQVoybkonNoVh1COo5211HlTlCIRkuCYbjLJniY6DfuLwv9tQicOrKEkw/yC5dYEu
-	UpYQy+98N8v2ULy1WEii8ZKgEAuDTY+IxP+WIb6/iNdDC1fIhL701heTdJY+sygCmFy8qPWFuyT
-	14xIA==
-X-Received: by 2002:a17:90a:ec87:b0:3b7:e56f:2e0d with SMTP id 98e67ed59e1d1-3b945ea5e69mr3376504a91.1.1797407430730;
-        Tue, 15 Dec 2026 23:50:30 -0800 (PST)
-X-Received: by 2002:a17:90a:ec87:b0:3b7:e56f:2e0d with SMTP id 98e67ed59e1d1-3b945ea5e69mr3376454a91.1.1797407430162;
-        Tue, 15 Dec 2026 23:50:30 -0800 (PST)
-Received: from hu-ninanaik-blr.qualcomm.com (blr-bdr-fw-01_GlobalNAT_AllZones-Outside.qualcomm.com. [103.229.18.19])
-        by smtp.gmail.com with ESMTPSA id d2e1a72fcca58-8ef7a1af6bbsm4368956b3a.38.2026.12.15.23.50.26
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 23:50:29 -0800 (PST)
-From: Ninad Naik <ninad.naik@oss.qualcomm.com>
-To: Bjorn Andersson <andersson@kernel.org>,
-        Konrad Dybcio <konradybcio@kernel.org>,
-        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
-        Krzysztof Kozlowski <krzk+dt@kernel.org>,
-        Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
-        linux-kernel@vger.kernel.org, Yadu M G <yadu.mg@oss.qualcomm.com>
-Subject: [PATCH 7/7] arm64: dts: qcom: monaco: Enable monaco-sa7255p-ride board support
-Date: Wed, 16 Dec 2026 13:19:54 +0530
-Message-Id: <20261216-monaco-gearvm-dts-v1-7-39a5230075c0@oss.qualcomm.com>
-In-Reply-To: <20261216-monaco-gearvm-dts-v1-0-39a5230075c0@oss.qualcomm.com>
-References: <20261216-monaco-gearvm-dts-v1-0-39a5230075c0@oss.qualcomm.com>
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797407502; x=1828943502;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=4YWeJDWEwb+C64zNxGmyICWgCt03ZVdnIVS1W/SblKg=;
+  b=VSnnDF5vmsRbPaKB2zGC60htSrzzOrniaF2KO+bZvRF1cQS8sTBrC+ZX
+   CIBZOgOuoVyS7cPYcS27paVv6l/+O9hBfEIwhRIQGrJtK7y5ugK4jgCGc
+   qSYb9tyRZEwVYvryWWOuTNLjG0/Vh5ZreQQKwpDWMaors71g13KGDq9Gv
+   5piHZoy0xS3kA//3S0uog4IEh2JwGa7QVntLVaAwBKLj59Akj414gqIV/
+   wUaDg13HvC/FiSp4vsi0zX5DwIxg5Ih0WH/5CcsieIkat/8FTnV0gFqBv
+   eFzudDER0CqwhNwebwwKS8LkMJ3h3e8xUlaXj4zFWICNVKUG9YQ8dj5EG
+   w==;
+X-CSE-ConnectionGUID: RqqrbGV9Sba7ZQAfyeEqBA==
+X-CSE-MsgGUID: buFJz4s4TdGZO8TGr06eZA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6488357"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6488357"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:51:41 -0800
+X-CSE-ConnectionGUID: L9QG0/z4RZGmBoR1aNPHqg==
+X-CSE-MsgGUID: 9cyE/secQzy85lRvwHM+RA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="19257971"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:51:37 -0800
+Message-ID: <675a799b-f205-4716-a9ab-b7a4e1f8efbb@linux.intel.com>
+Date: Wed, 16 Dec 2026 15:51:35 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -127,291 +72,79 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-X-Mailer: b4 0.15.2
-Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=C9Z8WgP+ c=1 sm=1 tr=0 ts=6b2242c8 cx=c_pps
- a=vVfyC5vLCtgYJKYeQD43oA==:117 a=Ou0eQOY4+eZoSc0qltEV5Q==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
- a=EUspDBNiAAAA:8 a=Pw1uSOPAoSyo2yRJmlUA:9 a=QEXdDO2ut3YA:10
- a=rl5im9kqc5Lf4LNbBjHf:22
-X-Proofpoint-GUID: VrTtCXoXvJUWA73m-sQ5iNp0IB99fcKU
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAzMCBTYWx0ZWRfX6Uds5qB1SzSk
- g69yEd24LG2l1/8ciNT/yNsIwwnxJNv3QjAG1FlHrjEEoggdCai8BLx68FQFcKTgitV+sNiBQ+6
- EGcQ9h1gqNIWp91Hw+woiFyC/mPQz0EymWDYPE5g7AOtf/ITCQVn+L2xfN1R6uUsK1MwupgEmYu
- Zi7ERuA/wHvGvhSVtJkdFMmLpdSOM3LFsdd8Atfnr/bbdFQdlPvz/PcX0MxuHN6Uwn1sp1wFOtS
- +L8wlbrk8m//HIGYEM2SLYX6bMkoVXyerRIQ8+9gqp7qIAcJ9KjL7O5btvrE2kUU5tQq4Ih70MP
- w1upvFpkWA2H8HZP14HtQYdtDzRTr6mFrl2/TWrIVRM3wgZYT7rCSr2iKxGlycBgxbZ3lJHSsJ8
- 7dMujH0d7O2T5CJh46vjL8IHC/6R3af8DvKzq/JqzHrCsTPjOWhZiJx8chYv8BQOv62jtkCLmFp
- TjnczlOjdO7+uQUMoug==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAzMCBTYWx0ZWRfX6uuUCsFWlszc
- asWPninKXYxXW50+5psZUmlt62LwjlROtuYveO6sttVHgsyI0/M9hSjHwouo1XyHtaWJg/a20+B
- 1veBdMgrBsbY8c29devl2J5iH73yO/I=
-X-Proofpoint-ORIG-GUID: VrTtCXoXvJUWA73m-sQ5iNp0IB99fcKU
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 priorityscore=1501 malwarescore=0 spamscore=0 adultscore=0
- impostorscore=0 lowpriorityscore=0 clxscore=1015 suspectscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160030
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, robin.murphy@arm.com, kevin.tian@intel.com,
+ nirmal.patel@linux.intel.com, jonathan.derrick@linux.dev,
+ iommu@lists.linux.dev, linux-pci@vger.kernel.org,
+ linux-kernel@vger.kernel.org, mlombard@redhat.com, stable@vger.kernel.org
+Subject: Re: [PATCH] iommu/vt-d: Don't unassign cache tags for real DMA
+ subdevices
+To: Laurence Oberman <loberman@redhat.com>, dwmw2@infradead.org,
+ joro@8bytes.org, will@kernel.org
+References: <20261211141132.635286-1-loberman@redhat.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <20261211141132.635286-1-loberman@redhat.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Add initial device tree support for the Monaco SA7255P Ride board. Enable
-UFS storage, UART7 as the serial console, I2C, SPI and UART interfaces,
-thermal zones for PMM8654AU sensors, and SCMI protocol nodes.
+On 12/11/2026 10:11 PM, Laurence Oberman wrote:
+> Devices behind Intel VMD are real DMA subdevices: their DMA carries the
+> requester ID of the VMD endpoint, so they share the VMD endpoint's
+> context entry and domain ID. dmar_domain_attach_device() returns early
+> for them, before context and PASID setup. Since commit 041be2717b19
+> ("iommu/vt-d: Fix missed device TLB cache tag") moved
+> cache_tag_assign_domain() after ATS enabling, the assignment also sits
+> after that early return, so a subdevice never holds a cache tag
+> reference of its own.
+> 
+> device_block_translation() however calls cache_tag_unassign_domain()
+> for every device, subdevices included. IOTLB cache tags are matched on
+> domain ID, IOMMU and PASID only, not on the device. When a VMD subdevice
+> is detached, for example on hot-remove where the blocking release domain
+> is attached, the unassign matches the IOTLB tag taken by the VMD endpoint
+> and drops its only reference. The tag is freed, and from then on
+> cache_tag_flush_range() finds no tag for the domain: no IOTLB or
+> paging-structure cache invalidation is issued for any unmap in the
+> domain shared by every device behind the VMD. Re-adding the device does
+> not restore the tag, since attach again returns before assigning one.
+> 
+> The devices behind the VMD then DMA through stale translations. Reads
+> silently return wrong data, and DMA writes land in pages that have been
+> unmapped and reused, corrupting host memory. When a stale
+> paging-structure entry is hit instead, the result is a remapping fault
+> and a failed controller probe:
+> 
+>    DMAR: [DMA Read NO_PASID] Request device [20:05.5] fault addr 0xee7a6000 [fault reason 0x06] PTE Read access is not set
+>    nvme nvme1: I/O tag 28 (001c) QID 0 timeout, disable controller
+>    nvme nvme1: Identify Controller failed (-4)
+> 
+> iommu.strict=1 does not help, as there is no tag left to flush.
+> iommu=pt avoids the problem.
+> 
+> Reproduced on an HP Z6 G4 (Xeon Gold 6154, VT-d legacy mode) with four
+> NVMe drives behind VMD 0000:20:05.5, using a software remove and rescan
+> of one drive. After a single cycle, reads from all four drives returned
+> wrong data, including the three that were never removed. With the
+> intel_iommu tracepoints enabled, the remove shows:
+> 
+>    cache_tag_unassign: dmar1/dmar1 type iotlb did 2 pasid 0 ref 1
+> 
+> with no cache_tag_assign at rescan, and cache_tag_flush_range events for
+> did 2 drop from 20005 before the unassign to 0 after it.
+> 
+> Skip the unassign for real DMA subdevices, mirroring the attach path.
+> With this change the same test passes repeated remove/rescan cycles on
+> all four drives, no cache_tag_unassign is traced, and flushes for the
+> shared domain continue (44136 over three cycles).
+> 
+> An LLM was used to assist with troubeshooting and patch validation.
+> 
+> Fixes: 041be2717b19 ("iommu/vt-d: Fix missed device TLB cache tag")
+> Cc:stable@vger.kernel.org # v6.10+
+> Signed-off-by: Laurence Oberman<loberman@redhat.com>
+> ---
+>   drivers/iommu/intel/iommu.c | 7 ++++++-
+>   1 file changed, 6 insertions(+), 1 deletion(-)
 
-Co-developed-by: Yadu M G <yadu.mg@oss.qualcomm.com>
-Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
-Signed-off-by: Ninad Naik <ninad.naik@oss.qualcomm.com>
----
- arch/arm64/boot/dts/qcom/Makefile                |   1 +
- arch/arm64/boot/dts/qcom/monaco-sa7255p-ride.dts | 223 +++++++++++++++++++++++
- 2 files changed, 224 insertions(+)
-
-diff --git a/arch/arm64/boot/dts/qcom/Makefile b/arch/arm64/boot/dts/qcom/Makefile
-index 61659615615e..aef00db95538 100644
---- a/arch/arm64/boot/dts/qcom/Makefile
-+++ b/arch/arm64/boot/dts/qcom/Makefile
-@@ -116,6 +116,7 @@ dtb-$(CONFIG_ARCH_QCOM)	+= monaco-ac-evk-ifp-mezzanine.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= monaco-evk-el2.dtb
- monaco-evk-ifp-mezzanine-dtbs	:= monaco-evk.dtb monaco-evk-ifp-mezzanine.dtbo
- dtb-$(CONFIG_ARCH_QCOM)	+= monaco-evk-ifp-mezzanine.dtb
-+dtb-$(CONFIG_ARCH_QCOM)	+= monaco-sa7255p-ride.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8216-samsung-fortuna3g.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-acer-a1-724.dtb
- dtb-$(CONFIG_ARCH_QCOM)	+= msm8916-alcatel-idol347.dtb
-diff --git a/arch/arm64/boot/dts/qcom/monaco-sa7255p-ride.dts b/arch/arm64/boot/dts/qcom/monaco-sa7255p-ride.dts
-new file mode 100644
-index 000000000000..b32842afa23a
---- /dev/null
-+++ b/arch/arm64/boot/dts/qcom/monaco-sa7255p-ride.dts
-@@ -0,0 +1,223 @@
-+// SPDX-License-Identifier: BSD-3-Clause
-+/*
-+ * Copyright (c) Qualcomm Technologies, Inc. and/or its subsidiaries.
-+ */
-+
-+/dts-v1/;
-+
-+#include "monaco-gearvm.dtsi"
-+
-+/ {
-+	model = "Qualcomm Technologies, Inc. SA7255P Ride";
-+	compatible = "qcom,sa7255p-ride", "qcom,qcs8300";
-+
-+	aliases {
-+		i2c15 = &i2c15;
-+		serial0 = &uart7;
-+		serial1 = &uart12;
-+		serial2 = &uart2;
-+		spi10 = &spi10;
-+		ufshc1 = &ufs_mem_hc;
-+	};
-+
-+	chosen {
-+		stdout-path = "serial0:115200n8";
-+	};
-+
-+	thermal-zones {
-+		pmm8654au_0_thermal: xo-thermal {
-+			polling-delay-passive = <100>;
-+			thermal-sensors = <&scmi23_sensor 0>;
-+
-+			trips {
-+				trip0 {
-+					temperature = <105000>;
-+					hysteresis = <0>;
-+					type = "passive";
-+				};
-+
-+				trip1 {
-+					temperature = <125000>;
-+					hysteresis = <0>;
-+					type = "critical";
-+				};
-+			};
-+		};
-+
-+		pmm8654au_1_thermal: ufs0-thermal {
-+			polling-delay-passive = <100>;
-+			thermal-sensors = <&scmi23_sensor 1>;
-+
-+			trips {
-+				trip0 {
-+					temperature = <105000>;
-+					hysteresis = <0>;
-+					type = "passive";
-+				};
-+
-+				trip1 {
-+					temperature = <125000>;
-+					hysteresis = <0>;
-+					type = "critical";
-+				};
-+			};
-+		};
-+
-+		pmm8654au_2_thermal: soc0-thermal {
-+			polling-delay-passive = <100>;
-+			thermal-sensors = <&scmi23_sensor 2>;
-+
-+			trips {
-+				trip0 {
-+					temperature = <105000>;
-+					hysteresis = <0>;
-+					type = "passive";
-+				};
-+
-+				trip1 {
-+					temperature = <125000>;
-+					hysteresis = <0>;
-+					type = "critical";
-+				};
-+			};
-+		};
-+
-+		pmm8654au_3_thermal: sail-xo-thermal {
-+			polling-delay-passive = <100>;
-+			thermal-sensors = <&scmi23_sensor 3>;
-+
-+			trips {
-+				trip0 {
-+					temperature = <105000>;
-+					hysteresis = <0>;
-+					type = "passive";
-+				};
-+
-+				trip1 {
-+					temperature = <125000>;
-+					hysteresis = <0>;
-+					type = "critical";
-+				};
-+			};
-+		};
-+
-+		pmm8654au_4_thermal: pmic-c-die-thermal {
-+			polling-delay-passive = <100>;
-+			thermal-sensors = <&scmi23_sensor 7>;
-+
-+			trips {
-+				trip0 {
-+					temperature = <105000>;
-+					hysteresis = <0>;
-+					type = "passive";
-+				};
-+
-+				trip1 {
-+					temperature = <125000>;
-+					hysteresis = <0>;
-+					type = "critical";
-+				};
-+			};
-+		};
-+
-+		pmm8654au_5_thermal: pmic-a-die-thermal {
-+			polling-delay-passive = <100>;
-+			thermal-sensors = <&scmi23_sensor 9>;
-+
-+			trips {
-+				trip0 {
-+					temperature = <105000>;
-+					hysteresis = <0>;
-+					type = "passive";
-+				};
-+
-+				trip1 {
-+					temperature = <125000>;
-+					hysteresis = <0>;
-+					type = "critical";
-+				};
-+			};
-+		};
-+
-+		pmm8654au_6_thermal: sdram1-thermal {
-+			polling-delay-passive = <100>;
-+			thermal-sensors = <&scmi23_sensor 14>;
-+
-+			trips {
-+				trip0 {
-+					temperature = <105000>;
-+					hysteresis = <0>;
-+					type = "passive";
-+				};
-+
-+				trip1 {
-+					temperature = <125000>;
-+					hysteresis = <0>;
-+					type = "critical";
-+				};
-+			};
-+		};
-+	};
-+};
-+
-+&gpll0_board_clk {
-+	clock-frequency = <300000000>;
-+};
-+
-+&i2c15 {
-+	clock-frequency = <400000>;
-+
-+	status = "okay";
-+};
-+
-+&qupv3_id_0 {
-+	status = "okay";
-+};
-+
-+&qupv3_id_1 {
-+	status = "okay";
-+};
-+
-+&scmi3 {
-+	status = "okay";
-+};
-+
-+&scmi9 {
-+	status = "okay";
-+};
-+
-+&scmi10 {
-+	status = "okay";
-+};
-+
-+&scmi11 {
-+	status = "okay";
-+};
-+
-+&scmi15 {
-+	status = "okay";
-+};
-+
-+&scmi23 {
-+	status = "okay";
-+};
-+
-+&spi10 {
-+	status = "okay";
-+};
-+
-+&uart2 {
-+	status = "okay";
-+};
-+
-+&uart7 {
-+	status = "okay";
-+};
-+
-+&uart12 {
-+	status = "okay";
-+};
-+
-+&ufs_mem_hc {
-+	status = "okay";
-+};
-
--- 
-2.34.1
-
+Queued for iommu/next. Thanks!
