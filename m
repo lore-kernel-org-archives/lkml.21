@@ -1,107 +1,60 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.52
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797450184;
-	b=HjtXFyhIO11yRxvK8U4yODH6qqhUnZY08bB+dKpx1oFtE4LS+DjfIxsd5Q/11TN/Lfdy
-	 wnGg8QLcVYaIkY5fcoDeIbmE+DgiW95HnliVPvtr06KcNCKygDu5kjlzoP0/+PDTWuIHn
-	 4gkL0G7yfNBO+thW2Plze87pZL6Ks2RUOumB9Yoq+cWRUO2ZLCsdsTaSCV3XcREjsObPG
-	 472HqkLzOMvZjbjqWTZC3Ji8a1AO+7Rdh1Q8uIknJc2PN+xMrfs+Nge03vLSEFD23J4CL
-	 FIn8kgRAyIEM6M+O/m8pIIwfD2bPO83DN5kxSRsOQq3ti2lUOjnCM5WqpfZebLKR3XA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797450184;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=D2EjgxIX3QK3Uary96geyTiHT+FYqnndMArb8U1rlk0=;
-	b=FbulGUqg13/BX2+ct0+MgU3ptcQUz3OpjCvLOxowPmIAecdjL4bpZZxMeGKSAkQZGhxM
-	 FpCQYaTY2no2vzvpVPtwSzrjsqxhf4K9y1rjd8l/vWWTLSu3Pm6DxtAabwxCUxHWFbgNo
-	 hsXF6CAdWhhcgp1R7VxF4jVsOVFCL/TN6ncdUPgkPVjIkFggUZiANdEFOQ+8w9ThIEF80
-	 Z6RvOrM0zW4aoLR65y/vnlCgaMK7I4LiLv8z2axAJw7i9LX1vwbEDrImFLDfCwCGUjJCX
-	 P3p8ifqdKO+Pc1UJqczXEAOzdVTF/cUnko8sgB+Obo1sd9lZGlOqOJ4drBI3CkXxUrA==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CCGXUje1;
-	arc=none smtp.remote-ip=209.85.128.52
-Received: from mail-wm1-f52.google.com (mail-wm1-f52.google.com [209.85.128.52])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797450314;
+	b=rdoXwdsn7Hn+Nt8+QrBbxn0YpCL+raRxDSAyIpl/Tu9jgudqOpzTE2nYGqTdpLETheSc
+	 iV2cxeZf++kVj39jZw2cTKJrthyswyzTRly7/32ZiTPDoqx4nu4oGdE2ca0A8GiM/UUXY
+	 wl2zXEcdheUHN0iVVywH/vuDpaGq/heKof+jpZvgtucDz6DWC5OByImSE7JQYWEn+6nev
+	 2AQnfy/SHglk+eOLYVsyn/mlX8ipmdeaiOKiyxZTtGyV1/kV31pZIO2uGXD+EYmwBD3ZX
+	 Z5m7GhutZHIARGm+/3lYJgrpIlxh26WpOC85jm3Ma4AkuHfqv+7UrdpFggJJA4VuTEw==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797450314;
+	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
+	 Message-ID:In-Reply-To:References:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding;
+	bh=/AZjXi1mF5LO4N8BdA4H8qyjVmwYCs6NOVLIh4qfW2I=;
+	b=DizKN4Ime38M1R+58X8xyotM1UhVEnYKjVRr7RLsCLEPIVdnmSBEnvcUqh0IKWpGJnsC
+	 siIn7/7mjaVH+b+6/hHUlblbmgnT3rVxcaU62kB5+zIfL2egcX40Nv+LtCbONJN4hvEU6
+	 xaYogZnDDPNeG0KrWasHj/1Tmymqeu2bl3M3oDz1ydgWMKLyga8s2r17JbWxmEp21lhAL
+	 D3vpDHOH1GcyF5/YKCiBjRPbqnXviMjwFLKVcoqU4FRlnJ+/mlb8MwjNfdogW7vQIlNAC
+	 k4FooJjUOEU0UBSI2Sx0TRX5ATssn9YZim3gwHpua7mDEFK1/VyqnnOn5zqYIoadO3g==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=none header.from=iav.lv;
+	spf=pass smtp.mailfrom=iav.lv;
+	dkim=pass header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=JtuehkgH;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=136.143.169.15
+Received: from sender-op-o15.zoho.eu (sender-op-o15.zoho.eu [136.143.169.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 380C9606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:43:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 380C9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 35A6B606A320;
+	Wed, 16 Dec 2026 19:45:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 35A6B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=iav.lv
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=iav.lv
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=CCGXUje1
-Received: by mail-wm1-f52.google.com with SMTP id 5b1f17b1804b1-4bc1e18e2faso6005e9.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:43:04 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797450183; x=1798054983; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=D2EjgxIX3QK3Uary96geyTiHT+FYqnndMArb8U1rlk0=;
-        b=CCGXUje1nD8Q0RZ8d+P7+Q9BnoObBIIJoOtz5dJ/kay/mFi1xfVdJY4cUEW6goX5qv
-         a+d9qk6mmLTeJMdElRhDJODyI/MZZD/YrEiGBqYQtGbzxuXYDgwrZYZ4JScdtOt+30ai
-         gMGjD2svmUOJM5z+rIA0yGbq5PUUEanKIO8h5ixqhvjxcQRuncgmxCm4FTwAnLs2nHEX
-         tywTZgnClL50MYVltlcuKnN1szl7D/TS0woMdstdtxcMm7KTsg+tNzSpSgW+koYERYHj
-         MJARritTizwjpEgjhEnXC/nwwSilpXwU7Fw9BgIWsf2ZQV2NsmOPrMTkko4llyYBZxO+
-         iY1Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797450183; x=1798054983;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=D2EjgxIX3QK3Uary96geyTiHT+FYqnndMArb8U1rlk0=;
-        b=iDVcwTfMms+B2rqm/DQpMN6nOWPyDDHYqWxx2NKEiVJU66SH+cthUc13O7cfeeU9zB
-         QGuD0NYh/g5fEEyjDb1MUcvUF2X23k5u+A+h5Qgz0XVmMG2XMtUNtVtUDpspObpl5Y9+
-         ftcR7HuqBunJs4ijn11pnisX7XeaaL9cwuMbZeyErLNym0X49kbV1zAt79J59feYx1ij
-         57p+qaYOO0fnc/whzh/EQcA2/lc86PrrH641imbhNISmgS/611eJBpkv2WiTirQ5NmcE
-         63mDzv8sWYWhgq8eiyxLx3FIEYWZdg3u1wtq0BJszTRkZ6YMAjhckyVsyo1lDbkrGnSX
-         8GkA==
-X-Forwarded-Encrypted: i=1; AL+hErEvN6gXcPRtYR9Hifrmm/ZxrzzfmZ2Osnn4b6CiPCGpnkdAlpj0LuuX85qO4iDL2dgk/aw8ljjY0jpJFBE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEX8TxHpEV13+Lvn6unogINnYtyix1Z3claJqaMHofgOiQh4Ov+
-	Pysk3mKTQXOlp0tF6/LsVg9HMs+BfiUUyXJ2twKLJZDr5S3skK7VOAgqYFkey9geAw==
-X-Gm-Gg: AZFdTZfNpxXFbS3w/wFoUoGVzAoyuAk34uvC4hnoZlOijgBpJltyftA6Xi2rW0J6nG7
-	eVjhEoVXdZAugMYGs3H/zCuurRH+76sni+uOfKygbSQeHYULXoRJYye51BAbY6ryyhTknw2XAXL
-	+D5WGYS81FBXhvJpmk3Wf6a+H7IDE1dsCKJRQKOP0XXuVo5SzIX6QJRdcfK9xxg99el1s9HuqVy
-	XTBzObu/NamHxfZkKGswgft7Bh3eWNn+11lOT9p34875RwzQ9pNcLznSvKcXGewflZOSLGNTcrq
-	D+KBsfTMzE7HzOaOWFsjAXxCf7Q9pb6C/bgwy15WIZQUkQL+NveJIW5GW5edYWbalq/KrscWkN/
-	F1xWSafu1DgBGrv9vOY+0JlCdOBbZw/ZC4NUEFK67zA1iLSa06ueYFPCUWubdkDKsb6VqDoBTYZ
-	eP2cGoYAhkcDPh9LstKkiN0RWY496guyY1rZ48ZN5kRhyJm1E2jx5r1qyX6U9Gc4pJSnS5hTcol
-	AGqaQI59cInG0An7kR11sgaGEXyX6KBdXu4UHiIln7oC0uTSiLOJ5/L1bGWbJ1El0SHtJnpMYa2
-	WIM2jumr4w3O/wqfeCxTc/WdJTuboJ0gXyzuDEOGC080cz4XvsmYLj9/y+cehyBI5/TzyD5sA2n
-	hj05irAzFHPOL8YdM
-X-Received: by 2002:a05:600c:a30a:b0:4bc:899:729b with SMTP id 5b1f17b1804b1-4bd9a243ff2mr22105e9.32.1797450182196;
-        Wed, 16 Dec 2026 11:43:02 -0800 (PST)
-Received: from google.com (250.192.189.35.bc.googleusercontent.com. [35.189.192.250])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd8a50d642sm150215885e9.5.2026.12.16.11.43.01
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 11:43:01 -0800 (PST)
-Date: Wed, 16 Dec 2026 19:42:58 +0000
-From: Mostafa Saleh <smostafa@google.com>
-To: Nicolin Chen <nicolinc@nvidia.com>
-Cc: Jason Gunthorpe <jgg@nvidia.com>, joro@8bytes.org,
-	Will Deacon <will@kernel.org>, Robin Murphy <robin.murphy@arm.com>,
-	Catalin Marinas <catalin.marinas@arm.com>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>, rafael@kernel.org,
-	Danilo Krummrich <dakr@kernel.org>, Johan Hovold <johan@kernel.org>,
-	Marek Szyprowski <m.szyprowski@samsung.com>,
-	aneesh.kumar@kernel.org, Mark Rutland <mark.rutland@arm.com>,
-	Pranjal Shrivastava <praan@google.com>,
-	linux-kernel@vger.kernel.org, iommu@lists.linux.dev,
-	driver-core@lists.linux.dev, Sonang Patel <sonangp@nvidia.com>,
-	Ankit Agrawal <ankita@nvidia.com>,
-	shameerali.kolothum.thodi@huawei.com
-Subject: Re: [PATCH v4 6/6] iommu/arm-smmu-v3: Probe a guest-level Realm
- VSMMU via RSI commands
-Message-ID: <ayLpwmTtdOXym2V_@google.com>
-References: <cover.1796069375.git.nicolinc@nvidia.com>
- <b918d8ba81427a49c83e7176fed99ff222f764da.1796069375.git.nicolinc@nvidia.com>
- <ayLIW_pfXCMyldTX@google.com>
- <ayLb0nMus7Nw6dHx@nvidia.com>
+	dkim=pass (1024-bit key) header.d=iav.lv header.i=@iav.lv header.a=rsa-sha256 header.s=zoho header.b=JtuehkgH
+ARC-Seal: i=1; a=rsa-sha256; t=1797450263; cv=none; 
+	d=zohomail.eu; s=zohoarc; 
+	b=HJHEUij/2Dus+qlAsx7+ROkiJHFxeA8bk+bX+Ef6IWkPqJKHgG+JG63uIlPphut4ZFf9Q25OSmQnE7Qm/ZeMsP4TlrGMQ1velDDFULXNdSC32Zip+U268I6xD9P56Xf0MFMS4isoJlm8Gy1NNKRy7Zslep3xV9zuXtraWnkJKEc=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.eu; s=zohoarc; 
+	t=1797450263; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=/AZjXi1mF5LO4N8BdA4H8qyjVmwYCs6NOVLIh4qfW2I=; 
+	b=IyJLcR5kUZMS+V7CS9SirOLu8p8x2TLHYidfZrz+mz3TK3T+BuTNWcL0prmJxU2YZ/ADGB00wGBO5yxdiS8YPJwdpuSp39U5tHN5a3pk9FeFOHvE4A+9KLt7GIeXzCJzUiiRRB8Qg8/Pj0kyPNTVZQZyl7e9jpiXiqh09QiTzwQ=
+ARC-Authentication-Results: i=1; mx.zohomail.eu;
+	dkim=pass  header.i=iav.lv;
+	spf=pass  smtp.mailfrom=iav@iav.lv;
+	dmarc=pass header.from=<iav@iav.lv>
+DKIM-Signature: a=rsa-sha256; b=JtuehkgH6vXTGjlsaLfdzriP5hC1jbL4r7OADUKoVpnE+3tL1gV2xs08ILGkwUAdBH9dmnDas9dYSWQnMNWjOWQc+h2sfdkBbdGfTrFkb8Ja4rqkPQOTqo7XlQfXNQxCiuNnxOBNG321zbImxOmqIHoUkxZn23U18nD0YpaYzRo=; c=relaxed/relaxed; s=zoho; d=iav.lv; v=1; bh=/AZjXi1mF5LO4N8BdA4H8qyjVmwYCs6NOVLIh4qfW2I=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zoho.eu with SMTPS id 1797450261950825.8685722420456;
+	Wed, 16 Dec 2026 20:44:21 +0100 (CET)
+Date: Wed, 16 Dec 2026 21:44:19 +0200
+From: Igor Velkov <iav@iav.lv>
+To: iav@iav.lv
+Cc: Andrew Lunn <andrew@lunn.ch>, Heiner Kallweit <hkallweit1@gmail.com>, Russell King <linux@armlinux.org.uk>, "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, Thomas Gleixner <tglx@kernel.org>, linux-pm@vger.kernel.org, Maxime Chevallier <maxime.chevallier@bootlin.com>, Lukas Wunner <lukas@wunner.de>, "Rafael J. Wysocki" <rafael.j.wysocki@intel.com>, Wei Fang <wei.fang@nxp.com>, =?utf-8?q?Niklas_S=C3=B6derlund?= <niklas.soderlund@ragnatech.se>, Paul Barker <paul@pbarker.dev>, Florian Fainelli <florian.fainelli@broadcom.com>, Doug Berger <opendmb@gmail.com>, Thangaraj Samynathan <Thangaraj.S@microchip.com>, Shenwei Wang <shenwei.wang@nxp.com>, Haoning Cheng <Haoning.CHENG@cn.bosch.com>, Willem de Bruijn <willemb@google.com>, netdev@vger.kernel.org, linux-arm-kernel@lists.infradead.org, linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net-next v12 0/5] net: phy: postpone PHY interrupts during sleep with MAC-managed PM
+Message-ID: <20261216-214128-re-72cbf9ae@iav.lv>
+In-Reply-To: <20261214-b4-phylib-mac-pm-irq-v3-v12-0-8fef3c4163a2@iav.lv>
+References: <20261214-b4-phylib-mac-pm-irq-v3-v12-0-8fef3c4163a2@iav.lv>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -111,61 +64,28 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <ayLb0nMus7Nw6dHx@nvidia.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 10:43:30AM -0800, Nicolin Chen wrote:
-> On Wed, Dec 16, 2026 at 05:20:27PM +0000, Mostafa Saleh wrote:
-> > On Mon, Nov 30, 2026 at 11:33:58PM -0800, Nicolin Chen wrote:
-> > > @@ -5545,6 +5547,15 @@ static void tegra_cmdqv_dt_probe(struct device_node *smmu_node,
-> > >  	struct platform_device *pdev;
-> > >  	struct device_node *np;
-> > >  
-> > > +	/*
-> > > +	 * A realm can have a CMDQV. But neither the RMM spec nor the firmware
-> > > +	 * supports the CMDQV yet. So, a realm guest has no way to verify it via
-> > > +	 * the RMM yet. Thus, its MMIO space cannot be used. Realms only get the
-> > > +	 * standard SMMU for now.
-> > > +	 */
-> > > +	if (is_realm_world())
-> > > +		return;
-> > > +
-> > 
-> > This seems like the wrong place to have such checks. Shouldn't the RMM
-> > or the guest bootloader enforce that and not the driver code (i.e
-> > there is no handle for it and this function will return anyway in the
-> > next line?)
-> > 
-> > For example in pKVM, pvmfw will check the DTB to reject any silly
-> > configs from the untrusted host.
-> 
-> But CMDQV is not a "silly" config. The SMMU HW supports CMDQV in
-> both T=0 and T=1 world. Rejecting in the firmware would be wrong.
-> 
+On Mon, Dec 14, 2026 at 21:06 +0000, Igor Velkov via B4 Relay wrote:
+> Tested with v11 on net-next d61ae230f2f0; v10 on 7.4-rc5 gave the same
+> results in longer series:
+> - Helios64: without Wake-on-LAN, 5 of 5 s2idle cycles suspended and
+>   resumed; with it, a magic packet woke the board 2 of 2, and under a
+>   flood of magic packets a postponed packet aborted the suspend 5 of 5,
+>   2 of them after the interface went down and up.
 
-By silly I mean inconsistent, if the guest can see a cmdqv, it should
-be able to use it, otherwise it shouldn't be in the firmware tables.
-The device tree describes the virtual topology of the guest not the
-physical one, and then make the guest rely on some heuristics.
+This misstates the test setup. The kernel carried downstream patches:
+the Helios64 PHY interrupt in DT, and one that keeps the Rockchip GMAC
+powered with Wake-on-LAN enabled, so the Helios64 WoL results were
+taken with MDIO alive. Please drop v12; v13 will correct the texts and
+rerun the tests without that patch.
 
-> > I'd expect that CCA to have something similar or it can attest
-> > it from RSI?
-> 
-> That's the missing piece. RMM spec needs to define the RSI first.
-> We'll have our CCA team working on this. So, until the kernel can
-> attest via RSI, it has to avoid enabling the feature like this.
+> Not covered: closing or opening the interface while the MDIO bus is
+> powered down; races with other users requesting or freeing a shared
+> line;
 
-But that's more than just the cmdqv, if the device tree is not trusted,
-what happens if the VMM adds "arm,instdata-override", or add/remove
-"dma-coherent"... at some point it becomes hard to reason about the
-guest correctness.
+v13 will also describe the shared-line case Sashiko raised on patches 2
+and 5 as PM ordering, not a race.
 
-I am also curious, is there any sort of validation done on the DT/ACPI
-(for virtual devices, GIC ...) in CCA?
-
-Thanks,
-Mostafa
-
-> 
-> Nicolin
+pw-bot: cr
