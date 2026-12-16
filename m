@@ -1,104 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.15
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797442918;
-	b=Y6h3xJuqIznr1kjhdncCbbI2JPkcCpZyZR3IXl6c4ruAVa8/m/WSK2oUn3xYSkZij6A0
-	 ZMxPsx6rAA2K4aKxRy/YltO7smc/CBxHgftt5oJUxA75P02ZOeu5CW3AaZyVTrbKSX1xA
-	 ++5Wq/ZnOfDK6N4FxdNl0eHbUp4EQ2zNYY7DjnVwNNf873c+qQSIudYo95dIFA0oAoykd
-	 Xi+V81vc0ISXHt6Pu/Z2Bc+EKeHrMLDHkbDgy5t8K0Xhr2oqDpDMJklPikao2Gfh86Ahu
-	 NBN8m1tXUflA3UValkIS0BV4pzL+9NFPd1fem1ouwiWnHXKnlMogJf3elw+pIaH5F3g==
+	t=1797443048;
+	b=dbgQUpDtrfnkxeSoU0F5sSQ2app+HCy51KlgbJVxrudfw2qORNauSffF75oclpSvTOIM
+	 GYJ1GENWYoo+5oKYmWDS1SQcMj1i9CzfOvc8VnuMMgI5r5tkdDdPEaEOSO6+Ml5Wx58mC
+	 4wtyObyloUnzxzCMsIzUSNbvfxi9YKb5+L8Jiqyyp9lENEGAi4LSyK2PSOkm3oLoWK1TT
+	 3ri8lq8J86SVdHVzksnLsZvGPZYjtIXGZ4FnFsi1MWEAZ7AJoFpQ6Ulc45Njh+Tp6K7ep
+	 itdiUv2KEj63X0RdQQBfrgPk5tyAH7rNCNEaUQRs+tDeufUwmSGuCCPXPRFJ3ZKyptA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797442918;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
-	 Date:Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Organization:Content-Transfer-Encoding;
-	bh=UXmOp2RlYtS159AyK7TlbWSI0tXhTL0alb2wEsgexHE=;
-	b=XL6hp43lrOjVr+MothMJraFVBNibz+0GBaHU7y711O95gOBPTDM2BtleFFPbUgTOFWdE
-	 ywCsBtn1Gdc+GiE9X5sMteYYaQO8QAM9dYOsk7+bU97Z1zAdioy01xDkMC16ZDpJAdOmC
-	 xnFoAzvOBEFs0zve1Q61O01QOX5BDYjg7yBE22pcZVFIkk+QICz1Z2ZzJUape8Yz9/nTd
-	 xmRDny4FvyDdfkGA1vR4IVlOGDDzqVNqgtQGlADNvbS+Kzz4IjxclLbBCJ5td1Nqe6zUA
-	 HBfUN0+XL1XEnD8M7QJZRwb9Bz0fdkWmsaUKH14rAJVFrcr2xa5w03axPP/du4qJ8jw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443048;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=vp7MvhHM6GprmES4R4AmTOeqSxHO7nJ2i1/rALPXGdk=;
+	b=wDfoCM8Fvk5eWm6pud/zoXir7BCgLDtvTHlsC/hhXbTgvHTs1wCWl13IfME9EM2Fmkgm
+	 BpaEswkKdCNoHrFoWVIlbtKaG8xE1l5k2Uy11x6Y2GikoxA2FYGoxI65l/EMdCTGYB5oy
+	 +pzVJMAYg4Cqey0B+6fxJkbAzgl6RE+ZUCPZL9eG47THZN/wXduY+s+K4xQXLjg3kbcNW
+	 B09Juros6pm0bFsJ4VPqFR4Q1pJx7b9K0CdV/DA7y2qAZBCQeY8scLk5OeuMhWnFtcXKG
+	 3AqqwtVlilJHyvMCCLFIeM/2cAt5JHP8YR66EJ54Mi1fDAx4ZwVGkQMP9hXfzogH66g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=intel.com;
-	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DqF+0Wp9;
-	arc=none smtp.remote-ip=198.175.65.15
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.15])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=baylibre.com;
+	spf=pass smtp.mailfrom=baylibre.com;
+	dkim=pass header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=BYKCdBti;
+	arc=none smtp.remote-ip=209.85.221.51
+Received: from mail-wr1-f51.google.com (mail-wr1-f51.google.com [209.85.221.51])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8300D606A32C;
-	Wed, 16 Dec 2026 17:41:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8300D606A32C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 01B3F606A327
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:44:06 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 01B3F606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=baylibre.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=baylibre.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=DqF+0Wp9
+	dkim=pass (2048-bit key) header.d=baylibre.com header.i=@baylibre.com header.a=rsa-sha256 header.s=google header.b=BYKCdBti
+Received: by mail-wr1-f51.google.com with SMTP id ffacd0b85a97d-4a42b34e930so1814227f8f.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:44:06 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797442917; x=1828978917;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=UXmOp2RlYtS159AyK7TlbWSI0tXhTL0alb2wEsgexHE=;
-  b=DqF+0Wp9YiiVyGhgM0ueCECi/9NHT/en5f+6lXGTnNtyBeidJ1UhVNyl
-   L3m4KAHXk1bmrOtTFndkyK3DuS8HiWc9WJTJCrFCYIuzGHYgzKa0nkbwX
-   bwRtccQXiJyVsWU4P8h8+UBivu2bj9C7290sIXcQcOBoEGYW/6W/O9L0E
-   98/Ehn5QsJ6VgzPfBXil5FcvB2dssVVKFNwTEJ/qz1tdQUlLDksZDkS/K
-   1G08MLJ7cMHZNRoIwPu66A0XYEoTTguiHwmSMf9pjZ+UoHmJz8ItSMRJx
-   bvXdtiTgTl6iNvKZ1CV5mwjJwfgT1jljA0l0nud2dQXDkXag4kXIFZX69
-   w==;
-X-CSE-ConnectionGUID: nqWhYV2nR6OsGGB88j2/AA==
-X-CSE-MsgGUID: Nwz59bS/Ri6ZgfRrZbxgaQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6551364"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6551364"
-Received: from fmviesa005.fm.intel.com ([10.60.135.145])
-  by orvoesa107.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:57 -0800
-X-CSE-ConnectionGUID: Y31VhBwfSPyNWrXlHa7Oqg==
-X-CSE-MsgGUID: FqGimSiQRXeWGSqmZlWQ/w==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17517362"
-Received: from ettammin-mobl3.ger.corp.intel.com (HELO ahunter6-desk) ([10.245.244.253])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:41:50 -0800
-From: Adrian Hunter <adrian.hunter@intel.com>
-To: Peter Zijlstra <peterz@infradead.org>
-Cc: Ingo Molnar <mingo@redhat.com>,
-	Arnaldo Carvalho de Melo <acme@kernel.org>,
-	Namhyung Kim <namhyung@kernel.org>,
-	Mark Rutland <mark.rutland@arm.com>,
-	Alexander Shishkin <alexander.shishkin@linux.intel.com>,
-	Jiri Olsa <jolsa@kernel.org>,
-	Ian Rogers <irogers@google.com>,
-	James Clark <james.clark@linaro.org>,
-	Thomas Gleixner <tglx@kernel.org>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>,
-	x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	"Rafael J. Wysocki" <rafael@kernel.org>,
-	Pavel Machek <pavel@kernel.org>,
-	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Johan Hovold <johan@kernel.org>,
-	Sebastian Andrzej Siewior <bigeasy@linutronix.de>,
-	Julian Vetter <julian.vetter@vates.tech>,
-	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
-	Jiayuan Chen <jiayuan.chen@linux.dev>,
-	"Steven Rostedt (Google)" <rostedt@goodmis.org>,
-	"Vineeth Pillai (Google)" <vineeth@bitbyteword.org>,
-	Frederic Weisbecker <frederic@kernel.org>,
-	Andi Kleen <ak@linux.intel.com>,
-	linux-perf-users@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	linux-pm@vger.kernel.org,
-	driver-core@lists.linux.dev
-Subject: [PATCH V2 14/14] perf/core: Stop task events at reboot
-Date: Wed, 16 Dec 2026 19:39:58 +0200
-Message-ID: <20261216173958.102826-15-adrian.hunter@intel.com>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216173958.102826-1-adrian.hunter@intel.com>
-References: <20261216173958.102826-1-adrian.hunter@intel.com>
+        d=baylibre.com; s=google; t=1797443045; x=1798047845; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=vp7MvhHM6GprmES4R4AmTOeqSxHO7nJ2i1/rALPXGdk=;
+        b=BYKCdBtiW+nE1JeLkyw05fecGrDAvNwTSRk7NSC7hHD1aYNqI9bDMDQqh1t+jzXXSA
+         ZYt25qjQifH/hnIvVPsBtNNchdakpAeXjquWJrHTmMn/Xk78GDbNChkE1Vj1YaQLOM1s
+         zoXAFLPLprXnSlzxE3uJ4QlgARlkMNxuFnl4H/LsYbgsNj+lTuKFaVjfTPHx27xZWopd
+         eqKEobpNl58CJq41k6Y85A+mwDmhZdhbCLFZGt572rJIvnpnwjA2HwKFlfvK1FGsM+GM
+         z/ze13kOAbFSn7UQld8dcYrf+vBRq297m3nk+tXkqPHfZXJYWUKLALvqIZHHneOR4WjQ
+         uf4w==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797443045; x=1798047845;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=vp7MvhHM6GprmES4R4AmTOeqSxHO7nJ2i1/rALPXGdk=;
+        b=rc2sgn3WKwt9KgEzXY/aENfUzVzypJQjdmCdpulOoI9EMqzSk45GCfAeOKZZjBDQm+
+         /3tL1xg9fPvvjqBBm+eVm2dK/JyFdt3kqxcNxllNhdNC5uhHeu4g+JQA5hOeDsVBNTB7
+         2u8Y5Hj/vGpiWEAaVEZoC5sHfxdUzNT/P8CzqPM2reBoaAe+D7KoP/OoEqLaFLxHwc3M
+         qP1iqmdRNkL3tU0DBm7AEYpZkDZn6jF8gO5MaZ4vcT+BC3xHON1D4nUrhUfVyCh4gN7p
+         FXJsQOjGZ052APYEbz1xKC7U7RGZUUHjwQ/NcIwvJdwcdSnorpZgDLScKFuBa57Y44nw
+         sQ8w==
+X-Forwarded-Encrypted: i=1; AL+hErFxtsS3oAneQAmas/wkb096MDk/XEY9zlnmHkxLGD773pgEXL+JFvBZVlrQROOKoCAGIvHfLWOpoMTmMdA=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFe932+JslG4M0lIvFrU7WVjOmiSttDdKNC1IIJ6sttVTViIzUT
+	Xwo32kwrrbnm/hzE/obab4t9GaG/wmYq3zvVmyde0c6jNr6zPk3DLuTosE7NWWjP82I=
+X-Gm-Gg: AZFdTZcXkw2Utp0R4BxuU2x+pkO0UwU001YRURl4WJP65ywkqQ/L0qSPXQApeRaqiv3
+	3sxzSJ4jIp1Po5vtrQevDUuktsOySRkaW0+I2XDsK7xSidOzp26kzrnUjMcQCsT1ZRF0VPZpX8B
+	cUFGrzUj2rToP3wqA3/9+MfBWQbJ8coI1SQKZe+qh4bPnNwkMgOni7HRpH8agXs26olUHtfogzv
+	HW+qtPNh4ZzpUvnpoUG7VfRiwPn8WI8YEVNpuliSjnIr3TapkNMbplCASzGrNt0FK0YtHymraV1
+	EgYY10oA39/9gt+SU/3M+6PDAE+JurCTBkLPjcifqC8r4LLHEK8znMb7PJiZ1F+1kTkeWjvIowz
+	JjCHfQ9yYgd/KNdvN4hNERDBLfzNVIvyot2/L8uvOhFilGaxGg2K3M0nc8R/wTchcFbSEhq9Cev
+	fCwmB5YI7r/Ib+/k4W5NJFl/E4loS7Ecr4p6VwfF891MGIl70EXki5owPCVxA1FarDginfwjO0b
+	tSQhRCIyBLg88VP+AMLWIYLiTWsfr4rYT+MjYv0wStqebcczW3UNxSP2bQn4P/PwG0wMqMf6Ylr
+	ZK+iPzjHrOwTkhuDAreWZtOBvw5x4H9RpqVVnqMTSEz69+iecVPFNX7Lr4ClQsoRQ0ca6KnGtIC
+	66skI6g3psotWrEKDlFU6AcY3/tzyZ2iGqAUnHjo5iP4W8KjS80dzAx6yrw==
+X-Received: by 2002:a05:6000:40db:b0:48e:6812:5ef1 with SMTP id ffacd0b85a97d-4ea5c2316b5mr7124728f8f.25.1797443045291;
+        Wed, 16 Dec 2026 09:44:05 -0800 (PST)
+Received: from localhost (p200300f65f125a08b6cce7510b401125.dip0.t-ipconnect.de. [2003:f6:5f12:5a08:b6cc:e751:b40:1125])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c327e5fsm7820348f8f.38.2026.12.16.09.44.04
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 09:44:04 -0800 (PST)
+Date: Wed, 16 Dec 2026 18:44:02 +0100
+From: Uwe =?utf-8?Q?Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>
+To: Mark Brown <broonie@kernel.org>, 
+	Geert Uytterhoeven <geert@linux-m68k.org>, Daniel Palmer <daniel@0x0f.com>, Thomas Huth <thuth@redhat.com>, 
+	Arnd Bergmann <arnd@arndb.de>
+Cc: Linux Next Mailing List <linux-next@vger.kernel.org>, 
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>, regressions@lists.linux.dev
+Subject: [REGRESSION] Re: linux-next: Tree for Dec 16
+Message-ID: <ayLK_VgvwdSZITco@monoceros>
+References: <ayK0NugVhE9_u9Vt@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -108,150 +99,64 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Organization: Intel Finland Oy, Registered Address: c/o Alberga Business Park, 6 krs, Bertel Jungin Aukio 5, 02600 Espoo, Business Identity Code: 0357606 - 4, Domiciled in Helsinki
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="2u3jelijv4uq5x2k"
+Content-Disposition: inline
+In-Reply-To: <ayK0NugVhE9_u9Vt@sirena.org.uk>
 
-The perf reboot notifier was added so that kexec does not start the new
-kernel with counters still running.  It removes the events of each CPU's
-CPU context, but leaves task events alone.  Tasks keep running until the
-CPUs are stopped, so their events stay active, and can still be
-scheduled in, enabled, inherited or opened, through device_shutdown(),
-syscore_shutdown() and, for kexec, up to machine_kexec().
 
-PMU state can survive kexec.  For example, an Intel PT event of the task
-calling kexec is still tracing when machine_kexec() jumps to purgatory
-and the new kernel, and can keep writing into its old output buffers
-after the new kernel has taken that memory over.  The other CPUs are
-halted by machine_shutdown() without touching their PMUs, so the events of
-whatever task each was running are likewise left programmed.
+--2u3jelijv4uq5x2k
+Content-Type: text/plain; protected-headers=v1; charset=us-ascii
+Content-Disposition: inline
+Subject: [REGRESSION] Re: linux-next: Tree for Dec 16
+MIME-Version: 1.0
 
-The system is going away, so task events do not need to be removed.  It
-is enough that nothing is left on the hardware and nothing can get back
-on.  So make perf_reboot() do the following:
+Hello,
 
- 1. Set a flag that makes ctx_sched_in() return before it schedules in
-    any groups, so that no more events go on the hardware.
+next-20261216 fails to build ARCH=m68k allmodconfig. The culprit is
 
- 2. Send an IPI to each online CPU to reschedule its CPU context and
-    current task context with ctx_resched().  With the flag set, that
-    takes all their events off the hardware.
+fafe6f4bfbb5 ("m68k: Add helpers to read and write the 68060's PCR")
 
- 3. Remove CPU events, as before.
+(from
+ssh://git@gitolite.kernel.org/pub/scm/linux/kernel/git/geert/linux-m68k.git for-next
+)
 
-Task events, including software and tracepoint events, now stop counting
-and sampling at the notifier, as CPU events already do.  This applies to
-restart, halt and power-off as well as kexec.
+conflicting with
 
-The rest of this message covers design choices and side effects.
+625b37748a14 ("treewide: Stop defining __ASSEMBLY__ for assembler files")
 
-Why task events are not removed:
-Walking every task to remove its events would be expensive, and would
-race with fork and with new events being opened.
+(from
+https://git.kernel.org/pub/scm/linux/kernel/git/arnd/asm-generic master
+). The first introduces a new section protected by `__ASSEMBLY__` and the
+second (together with it's parent) is changing `__ASSEMBLY__` to
+`__ASSEMBLER__`.
 
-Why the flag is checked in ctx_sched_in():
-The check comes after the context state has been updated but before any
-groups are scheduled in.  Contexts then stay consistent, they just have
-nothing on the hardware.  All sched-in paths end in ctx_sched_in():
-context switch, ctx_resched() (enable, install, enable-on-exec,
-perf_pmu_resched()), cgroup switch and putting the guest context.  The
-exception is perf_rotate_context(), but that only acts when
-rotate_necessary is set, which scheduling out clears and only
-ctx_sched_in() or the rotation itself sets again.
+This can be fixed by using `__ASSEMBLER__` in the m68k tree without
+further coordination (as this is provided by the toolchain and doesn't
+rely on changes from Arnd's tree).
 
-Why step 2 reschedules, and does not only schedule out:
-The contexts are still scheduled back in, so their state is as after any
-other sched-in.  Only scheduling them out would leave states that
-nothing else creates while CPUs are running:
+#regzbot introduced: fafe6f4bfbb5
+(Marking the m68k commit although the first actually broken commit is
+e44feefdf971b8ee26e22fa2820e36c2b579e80d. That however is a merge commit
+in next and thus not very suiteable to be tracked in the regression
+tracker.)
 
- - a current task whose context is inactive, for which event_function()
-   warns and runs without ctx->lock
+Best regards
+Uwe
 
- - a CPU context with events but no EVENT_TIME, for which ctx_sched_in()
-   warns when putting the guest context
+--2u3jelijv4uq5x2k
+Content-Type: application/pgp-signature; name="signature.asc"
 
-A sched-in already in progress:
-Sched-in runs with interrupts disabled, so one already in progress on a
-CPU completes before the IPI there, and any later one sees the flag.
+-----BEGIN PGP SIGNATURE-----
 
-PMUs with a pmu->scope:
-perf_event_clear_cpumask() migrates their events to another CPU during
-the notifier, possibly one that has already been handled.  The flag stops
-those events from being scheduled in again.
+iQEzBAABCgAdFiEEP4GsaTp6HlmJrf7Tj4D7WH0S/k4FAmsizd4ACgkQj4D7WH0S
+/k7+0wf+Pp5THMspscmxIpwZHzU+m+fhpwAvYUFzlcqJB2af9/NSZCMFdt522mlJ
+jXSIkHeRmPKT7TZ0q3QnuJWgvBdpHcH5rzEGivRSRnJ8XhtlvXY+B7HQesFQx0rt
++T3D5jjMlKNx+8PJ/r/3KyhQunOoLV0QU7SZx+P24j9ALCtSwwuN1J9Yao+8P/NJ
+AJWx37drGLE1rEiypsxMVcfGFJRY5b9sekVP07uYlYXPMhF292IOwPUKjhaGUbZa
+Wg3bCdKJ2mhi4eh/07yt5RG/2rOipphW2v+DlRNGd/xriE8VWAr+LHoB2B7UXR49
+6W1JfrleKeV9lIv6AdftJZmm1uw1Lw==
+=NWsi
+-----END PGP SIGNATURE-----
 
-What still works for task events:
-Unlike CPU events, task events are not removed, only left inactive, so
-what does not need them scheduled in carries on.  Side-band records, such
-as mmap, comm, fork, exit and context switch records, are still written
-to their buffers.  And task tracepoint events opened on a specific CPU
-still count tracepoints that name their task with __perf_task(), such as
-sched_waking and sched_stat_sleep, when other tasks hit them on that
-CPU.  Neither involves the hardware.
-
-Fixes: c277443cfc29 ("perf: Stop all counters on reboot")
-Signed-off-by: Adrian Hunter <adrian.hunter@intel.com>
-Cc: stable@vger.kernel.org
----
- kernel/events/core.c | 28 ++++++++++++++++++++++++++++
- 1 file changed, 28 insertions(+)
-
-diff --git a/kernel/events/core.c b/kernel/events/core.c
-index 3f66e3184d80..7af1f8ef92d0 100644
---- a/kernel/events/core.c
-+++ b/kernel/events/core.c
-@@ -4268,6 +4268,9 @@ static void __pmu_ctx_sched_in(struct perf_event_pmu_context *pmu_ctx,
- 		pmu_groups_sched_in(ctx, &ctx->flexible_groups, pmu_ctx->pmu, event_type);
- }
- 
-+/* Set by perf_reboot() to keep all events off the hardware */
-+static bool perf_shutting_down __read_mostly;
-+
- static void
- ctx_sched_in(struct perf_event_context *ctx, struct pmu *pmu, enum event_type_t event_type)
- {
-@@ -4320,6 +4323,10 @@ ctx_sched_in(struct perf_event_context *ctx, struct pmu *pmu, enum event_type_t
- 		is_active ^= ctx->is_active; /* changed bits */
- 	}
- 
-+	/* No events go on the hardware once perf_reboot() has run */
-+	if (unlikely(READ_ONCE(perf_shutting_down)))
-+		return;
-+
- 	/*
- 	 * First go through the list and put on any pinned groups
- 	 * in order to give them the best chance of going on.
-@@ -15582,11 +15589,32 @@ int perf_event_exit_cpu(unsigned int cpu)
- 	return 0;
- }
- 
-+/*
-+ * Reschedule this CPU's CPU context and current task context, for all PMUs.
-+ * With perf_shutting_down set, this takes all their events off the hardware,
-+ * but still leaves the contexts scheduled in, so their state stays as usual:
-+ * the contexts are active and the task context is cpuctx->task_ctx.
-+ */
-+static void __perf_reboot_resched(void *info)
-+{
-+	perf_pmu_resched(NULL);
-+}
-+
- static int
- perf_reboot(struct notifier_block *notifier, unsigned long val, void *v)
- {
- 	int cpu;
- 
-+	/*
-+	 * Tasks keep running until the end, so removing CPU events is not
-+	 * enough. Stop all events from being scheduled in, then reschedule
-+	 * every CPU, which takes whatever is active off the hardware, including
-+	 * task events. A sched-in already in progress on a CPU completes before
-+	 * the IPI there, and any later one sees the flag.
-+	 */
-+	WRITE_ONCE(perf_shutting_down, true);
-+	on_each_cpu(__perf_reboot_resched, NULL, 1);
-+
- 	for_each_online_cpu(cpu)
- 		perf_event_exit_cpu(cpu);
- 
--- 
-2.53.0
-
+--2u3jelijv4uq5x2k--
