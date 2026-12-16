@@ -1,65 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416846;
-	b=dhWCP8UIfiE3y8A9wZKLKpu/OB9RsdHFEujYG8YYOiJx337IcL3mkYbj/IkNiax0Npts
-	 gPCs7vLaKPVrUNodoxYF19LA8dqwK6qOufHQ8Xo9HeAoyj9cz6IJXcxcQ4UC1QXcSJD6y
-	 JGA6iMY9BJiavE8FyBFNSIzgCBsZ3L+KqaIa7vT4jjWtobb3IK0KwX5zCmtVy1anabGi4
-	 Jn8lbv1kitdRk0bPIvtbeqynY/exXv42KnNOjJfQd/MLQIDErRTIlGyHTC3xstsevsy4K
-	 kcYQOW+Vj1O1me5/nkpDcNVgUG9tTfcAF0dexMiqti88xynX/B97VNLuM3oL+k7amyg==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416846;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 Mail-Followup-To:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=aW6VFn4FuUPfXA7gehdZENZTECYpE7qWsL4c/WcLyoA=;
-	b=hqr4MeCt3SG5C+HVgyHkoMx+RjI5fUoiS2v8fwUZ7vRVvwy0maLmzwMtrsDH6Dp8yz+t
-	 ONgf1sQMOEj20ziJFJCYX9343vjuBq1YxDd7x74uHFz83JLUco2zDvfVblgp8atGHMhaQ
-	 7rdL6tpNuylHAbaPrwAUwUL5d2GccUT0RBdIuwwEbYrOWpwMkXovlVtO99NjAK/4TAca6
-	 CcNpCnWtYYAXABsjEwpnk6LGd5xXTGRzO6Bw+Um5A2xU6+NQDuSXotAbB73FEVnhJnRd5
-	 Zl2ox58Z9hPlBJmxK4/5w5J5zJqZaiu9BYlVBMgGdJQwIRzI727/OlBdEEb+Z8D0cqw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DygJTRCP;
-	arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797416849;
+	b=G0bgx2uyUjUoXuPwIN/W9tfGrhmRWGvBHPHZ/JfiTpSMUYoSciTOwk+ZJhd1G0hJ8igV
+	 9kKiTjpdLztgK3Ani047usXvA/q60fV0Hdvtc1W1Qv5sqeAJhav3gpbX2Tz+HkbCDa5Qe
+	 VK8X/IzECdQR4SroDstgGHhZAlAeUPb6j1VPKqCVWtiYzUqqWQxKih4+IF3aMS3xovzp7
+	 CLLLfnwnUbOnEM0Zqzm5yuE9i2PsqctYtXlwbUTq6JG9T6tMuU8Fd2igb5b502cai+x35
+	 VqyBd4a6P8cZpRhTWM8Mx8vLZbVaHIH4gtoEB4DsHv2Ty1zC5PVrwnAde+RwUNghuXQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416849;
+	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=+DoylWoD5JX+PzRkT/bLXciUtJD97GzwmsoklYimcI0=;
+	b=UEjLh3X+7/GfddvLMFVUNChi1CAhOGlWdc7UTXps9o0ekRw0vk/qkNrEw4JfXF5gU0n7
+	 Z9px26iaXcVSlVneUSOxnklR2UmrAlpog0qSdAxzwTvTp/r0/ojY5NVVMpSVy0ivE7GIH
+	 0fLc4TU25QQui/zEb8MlNshWypToBeOx8JjGGGa1/cB0c67Gv5Oif/xlbbxrDe2NlDuEx
+	 E5fSUMjjS0/e6MSahjTonoPueDRo/gzzC42sN6RaXMA/OorgqC46Y9DFlkhXC77PSItkm
+	 mWLU7D9h97EzqaO+hJZNyuHYqqkMbQ9Txfv0ulcVWtD7tB0RH+vuB6EvorHrDZh5xzQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAzw5l4m;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A4140606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:27:26 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24079606A33A;
+	Wed, 16 Dec 2026 10:27:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=DygJTRCP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 440661F00936;
-	Wed, 16 Dec 2026 10:27:24 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=dAzw5l4m
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797416848;
+	b=ZGnkhca0DHntIZF0zCfD+McVyBGK9Je9n9WQhoxx5+ziFWJEZs9K32inlB6ZNS25wDTj
+	 YYtFxqqTruzc1Bn5TF081tkw/MfTsmAp8aaGWVSsuch7gp2LYJFVa06kjyTQ/e8VOkLI+
+	 Uu+ZyVCGNmRd9zbEFyzlW2Nf8GYsMSwoyL48ug0rg2QGHHj0GfXnp+2+oNM+y6zBB3yqN
+	 ePTIIoFEpDJzwbGM5r9fxYAmGcJsWi9m5yOydmxMUVXuBQLH1z5aaZCo+4ML2AG720hsW
+	 pbG5jY7YQicYHFLuhbVErPvCyq30xo8WjYFBgJ4jTwBsUFbInZ82+L+ij+uDhuZGneQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797416848;
+	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=+DoylWoD5JX+PzRkT/bLXciUtJD97GzwmsoklYimcI0=;
+	b=cE8d3ll335d9OdEFiqui2UYOpxAGs66+HuyBi0PQQVXCB5uBaiRAm8r7GDPhMrCv79w/
+	 XARwGwja2O+0EtB/0Uxm7v71uLQ5eSUVKtbKvnVM16KcXHGo+6oWsRy+5DpG0r8Up/djG
+	 W0PTAG9PRlNKx8xR3VgI0b4saiil0iCmUnUlQWOgOjOLxtyOcq2BnYMj4TRTu7p6B9jcD
+	 RVZr2QJ2Bi2kUV2q3VOA7EaDGD9Q7Wkcv0EpeM8yHze5vwn2Z/Yi1oFIEFQQIX/IVvHMC
+	 KFTeyP4WP28Bstqui91L05/w6igcxQ4Z4oeQXSa2zC7kXfGtOF492zY43AQ9R7QrLjQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id 3171E1F01562;
+	Wed, 16 Dec 2026 10:27:28 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416846;
-	bh=aW6VFn4FuUPfXA7gehdZENZTECYpE7qWsL4c/WcLyoA=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=DygJTRCPzb1A3WtPDgNNaraHymn59DVLF7Id21lyai7Fn3+XbaHgcJP0oX/on9DF0
-	 P//mwZGQAQwKix12isP+y/kVgrgus7IX+PIASpg8nMBQ60RuKXZ/zMFuScaqTN6SjI
-	 tQrdUz74QkUFfs4JkvgzcVGJrTSIxzJpwNv802rYZRjQvvSFluHoT5S9gx1X4+7Qoi
-	 Lc677qenWot0tYH27+vs6sfB8DinzamtPN0VZjaM4WfcBuIHeLULoZrxqCJpYkmcdf
-	 Oc+a/avFi5CeLCZigKRzu/yRIrIMdm6Dr4Ujba3Z1RW+eHcoZsm0YEjnVBUBNS7BuE
-	 Fc93rySDIw9Gg==
-Date: Wed, 16 Dec 2026 11:27:20 +0100
-From: Gao Xiang <xiang@kernel.org>
-To: daejun7.park@samsung.com
-Cc: Gao Xiang <xiang@kernel.org>, Chao Yu <chao@kernel.org>,
-	Yue Hu <zbestahu@gmail.com>, Jingbo Xu <jefflexu@163.com>,
-	Sandeep Dhavale <dhavale@google.com>,
-	Hongbo Li <hongbohbli@tencent.com>,
-	Chunhai Guo <guochunhai@vivo.com>, linux-erofs@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 3/3] erofs: allocate file-backed mount requests from a
- bio_sety
-Message-ID: <ayJnV3-Nr7TqhkCw@MacBookPro.fritz.box>
-Mail-Followup-To: daejun7.park@samsung.com, Gao Xiang <xiang@kernel.org>,
-	Chao Yu <chao@kernel.org>, Yue Hu <zbestahu@gmail.com>,
-	Jingbo Xu <jefflexu@163.com>, Sandeep Dhavale <dhavale@google.com>,
-	Hongbo Li <hongbohbli@tencent.com>,
-	Chunhai Guo <guochunhai@vivo.com>, linux-erofs@lists.ozlabs.org,
-	linux-kernel@vger.kernel.org
-References: <20261103-erofs-fileio-bioset-v2-0-5b91af423f72@samsung.com>
- <20261103-erofs-fileio-bioset-v2-3-5b91af423f72@samsung.com>
+	s=k20260515; t=1797416848;
+	bh=+DoylWoD5JX+PzRkT/bLXciUtJD97GzwmsoklYimcI0=;
+	h=From:Subject:Date:To:Cc:Reply-To;
+	b=dAzw5l4ml5Afy2UdzAB75B3GVgoq5zIMSWP5Q2JdiFDbdO87wFcVL6q0N6wmITgUt
+	 1Rl3asLWi8/poGNOhr1lRpmZdAOKnuz5V8VTNxDnp76LnDy+Kmek1iNbtGm6y/GV9H
+	 eBAfOEuXaskCbE1vYEdBGtgoY7fHcqJvVZa9b9t/dIt8hJJVHT6MRI4GKOd3MzEvt6
+	 i+uqMzhwIoD9UcUmLwG3s0jsojb+v0XN1x9Yso/8XMcqgol+KZ84QuVKjyTE6F30iT
+	 +6kQaiDea92W8T/GsxnFPdvB1sE3qvtYJDwpbLf6aH0uM+V51F5TzaX0vJhSt+Igw4
+	 11K9BXHCK66HQ==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id B77D454608;
+	Wed, 16 Dec 2026 10:27:27 +0000 (UTC)
+From: Maksym Holovach via B4 Relay <devnull+nergzd.nergzd723.xyz@kernel.org>
+Subject: [PATCH 0/6] arm64: dts: qcom: Add OnePlus Pad 4
+Date: Wed, 16 Dec 2026 12:27:02 +0200
+Message-Id: <20261216-iceland-upstream-v1-0-2476ee171ea2@nergzd723.xyz>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,62 +83,91 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <20261103-erofs-fileio-bioset-v2-3-5b91af423f72@samsung.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBG4auUWRtIRhqoVxEXafLXjmgsmbYUS
+ u9u1OW3eG8nRREoXZqdClZReecKd2oojiHfYSRVE1v2jh0biXiGnMwy6VwQXiZwh9Z7m2w8U82
+ mgkG23/J6+1uX/oE4fz90HB/2pt2XdAAAAA==
+X-Change-ID: 20261212-iceland-upstream-a29e5660d0c3
+To: Bjorn Andersson <andersson@kernel.org>, 
+ Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, 
+ Neil Armstrong <neil.armstrong@linaro.org>, 
+ Jessica Zhang <jesszhan0024@gmail.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Pengyu Luo <mitltlatltl@gmail.com>
+Cc: Markuss Broks <markuss.broks@gmail.com>, linux-arm-msm@vger.kernel.org, 
+ devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ linux-kernel@vger.kernel.org, Maksym Holovach <nergzd@nergzd723.xyz>
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797416846; l=2600;
+ i=nergzd@nergzd723.xyz; s=20261216; h=from:subject:message-id;
+ bh=2lDAGBB2kARO+QAxRkqOFtkyKeAp9IyEqHeNyITTu5A=;
+ b=frgIznTQKNFE0UJiQU1PhMLIw2SQv6WE4bY8d59jZ3e2evi6a6it5oiEorQvBVMeXgizgR/fO
+ hOiv/Iv/bhyBiIxmPIvngziv1VuI89Y0dpkABS/Ip1mCpfpDeY5ae4E
+X-Developer-Key: i=nergzd@nergzd723.xyz; a=ed25519;
+ pk=l4Kv6d/WWY9ktcvzgtfrNUijHOXbS+pA96S64LWOISc=
+X-Endpoint-Received: by B4 Relay for nergzd@nergzd723.xyz/20261216 with
+ auth_id=1896
+X-Original-From: Maksym Holovach <nergzd@nergzd723.xyz>
+Reply-To: nergzd@nergzd723.xyz
 
-On Tue, Nov 03, 2026 at 03:29:33PM +0900, Daejun Park via B4 Relay wrote:
-> From: Daejun Park <daejun7.park@samsung.com>
-> 
-> Since commit 9f74ae8c9ac9 ("erofs: shorten bvecs[] for file-backed
-> mounts"), a file-backed request holds at most 16 bvecs. A 1 MiB
-> readahead window of order-0 folios then takes several backing reads.
-> 
-> Allocate requests from a bio_set, using the mempool that commit
-> considered. Each path submits its request before it allocates the
-> next one.
-> 
-> Signed-off-by: Daejun Park <daejun7.park@samsung.com>
+This series adds initial support for the OnePlus Pad 4 (iceland), a
+tablet based on Kaanapali platform (SM8850), with initial support of drivers
+that are already upstream: UFS, USB-C in host and device mode with
+orientation through pmic_glink and the WCD9395 SBU switch, the 3392x2400
+dual-link DSI panel, the GPU, the ADSP and CDSP, the volume keys and the
+hall sensor of a cover as lid switch.
 
-Reviewed-by: Gao Xiang <xiang@kernel.org>
+Patch 1 documents the board. Patches 2 to 4 add the panel, a CSOT XN251
+on a Novatek NT36536, to the existing NT36536 driver; its init sequence
+has to send the DSC PPS before sleep out, which patch 3 allows. Patch 5
+adds the second DSI controller and PHY of Kaanapali and patch 6 the
+board.
 
-Thanks,
-Gao Xiang
+Devices which have no drivers are described in the bus nodes: the two
+KTZ8869 backlight drivers, which also supply the panel's 5.5 V bias,
+Wi-Fi and Bluetooth (WCN7860), audio, the touchscreen and pen, and the
+cameras.
 
-I also applied the following diff to simplify a bit:
+Tested on a OnePlus Pad 4 with next-20261211. It boots from UFS to the
+login screen, the panel works, including blanking and unblanking,
+USB-C works in device mode in both cable orientations with the WCD9395
+switch, the ADSP and CDSP start, the GPU firmware loads, the volume keys
+work, and suspend and resume work.
 
-diff --git a/fs/erofs/fileio.c b/fs/erofs/fileio.c
-index a0f745f0c172..1aa6324b3ff8 100644
---- a/fs/erofs/fileio.c
-+++ b/fs/erofs/fileio.c
-@@ -10,10 +10,7 @@ struct erofs_fileio_rq {
- 	struct kiocb iocb;
- 	struct super_block *sb;
- 	refcount_t ref;
--	/*
--	 * must be last: the fields above are the front_pad of
--	 * erofs_fileio_bioset, and inline bvecs follow the bio
--	 */
-+	/* must be last: inline bvecs follow the bio */
- 	struct bio bio;
- };
- 
-@@ -116,14 +113,13 @@ static int erofs_fileio_iomap_read_folio_range(const struct iomap_iter *iter,
- 			   offset_in_folio(folio, iter->pos))) {
- 		struct super_block *sb = iter_ctx->realinode->i_sb;
- 		struct erofs_device_info *dif = iter->iomap.private;
--		unsigned short nr_vecs;
-+		unsigned int nr_vecs = DIV_ROUND_UP(iomap_length(iter),
-+						    PAGE_SIZE);
- 
- 		/* submit the existing range if there was one. */
- 		if (ctx->read_ctx)
- 			erofs_fileio_iomap_submit_read(iter, ctx);
--		nr_vecs = bio_max_segs(DIV_ROUND_UP(iomap_length(iter),
--						    PAGE_SIZE));
--		rq = erofs_fileio_rq_alloc(sb, dif->file, nr_vecs);
-+		rq = erofs_fileio_rq_alloc(sb, dif->file, bio_max_segs(nr_vecs));
- 		rq->bio.bi_iter.bi_sector = sector;
- 		bio_add_folio_nofail(&rq->bio, folio, plen,
- 				offset_in_folio(folio, iter->pos));
+This work is inspired by map220v's sm8850-mainline tree [1], which first
+brought up mainline Linux on this tablet (and its Chinese variants, the
+OnePlus Pad 3 Pro and OPPO Pad 5 Pro), including its device tree, the
+panel and the second DSI controller. Thanks to map220v for that work.
+
+[1] https://github.com/map220v/sm8850-mainline
+
+---
+Maksym Holovach (6):
+      dt-bindings: arm: qcom: Add OnePlus Pad 4
+      dt-bindings: display: panel: novatek,nt36536: Add CSOT XN251
+      drm/panel: novatek-nt36536: Send the PPS from the init sequence
+      drm/panel: novatek-nt36536: Add CSOT XN251
+      arm64: dts: qcom: kaanapali: Add the second DSI controller and PHY
+      arm64: dts: qcom: Add OnePlus Pad 4
+
+ Documentation/devicetree/bindings/arm/qcom.yaml    |    1 +
+ .../bindings/display/panel/novatek,nt36536.yaml    |    3 +-
+ arch/arm64/boot/dts/qcom/Makefile                  |    1 +
+ .../boot/dts/qcom/kaanapali-oneplus-iceland.dts    | 1054 ++++++++++++++++++++
+ arch/arm64/boot/dts/qcom/kaanapali.dtsi            |   90 +-
+ drivers/gpu/drm/panel/panel-novatek-nt36536.c      |  262 ++++-
+ 6 files changed, 1402 insertions(+), 9 deletions(-)
+---
+base-commit: b9e6e52465c9671bf006314041a9f8fd5277f9b1
+change-id: 20261212-iceland-upstream-a29e5660d0c3
+
+Best regards,
+--  
+Maksym Holovach <nergzd@nergzd723.xyz>
+
 
