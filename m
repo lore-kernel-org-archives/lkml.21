@@ -1,96 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.46
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797448131;
-	b=yr1Bb5jmJkxi1wwZ36htOi1lTPBmwFLMi5KwFEA0OrXQa+PszYtvjSiBqdooGkq+l0Ub
-	 9x/7cEqKLF64tU/n2wC3xSkVI5vhn3JRs4wMNAkEg06hdNG1AO1ELYl2lMZZXPDn2dWC9
-	 KjQZAgoBvlLQNLYgXFHJ/hL8GKQOCouuTN8a6iISJ44S+4tvKa7bfvxkQbWj7A2q4222d
-	 tpfVYE9b0DD4Mk+moOjS0e5qx8RBm0kBi8uvniqYOmZtm3pvn1QvmCBZRXMwRKnsC91Ye
-	 2DydkuCI6Vksdt2LvczUKdhFAAEgg1FV8xREqaFYiOTgr0KWOkJrBo5JmdJMLikyUGA==
+	t=1797448209;
+	b=RB/LXrVLrPCG7VXRpYewebxoj8xW/JkFMN6uB0dkSTlLobvRDolMuSsupY+acHUj6fS/
+	 KLN6ZgyKxCiJvWUkLYIbCtggNHMhVPFPjHC29O1PaKJaaLrBiikI3UMAFfO1YXO4yuAdx
+	 0PsDSkHT15b5GEiCUpXfDNrmkAhB8uK1VxYHz0HqVk6Ynf+cCl1ZPrePb9/Mkm4PR4vBY
+	 e4btbF0rw0SSG76xkw08sDfZ5Ykey+Guy/QMndC284lI4rHFD+nHpeywaOy8788rauahL
+	 JXl7yirar5N7hcxJjc26IiCQciMvhPOHQXGSzCKrnMMt8bvMC0ZF77Sk4n5jvZtP05A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797448131;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=rIU4DP3XTvPLXo1AClMKg15JX4eUSyedlnPyeRAhnHE=;
-	b=jTrDuKvzBLIPNxY9Qhrj0p3NoWjicxrbod0i2nImYlHa4EQ6NnTo6xY7WVe7n0h2S6yG
-	 CioLYbSu97+Bx1py9aGOBBKgQ+qePvQUqFBWBAVpVjpEBRkEp0vBW9VJeaeXwXT1KI2A9
-	 jcM9f3XHdrrfKsLHsnSZmGYQIZLjsfc/XnvZdgPz4EgW8YyxInqqRaBQ95m+SagSBkeYO
-	 EGzD8FqsEZ/hsSy8Dl1Y6xORNn28rIDv+9GavrVe5uObQdLhjEBKtsvOOG8+Y9B1XBveE
-	 2YJsCCz4Ap7/5Luc0qZu12ND9+qJTg61L1PsKWznKyHy0MAwhZ22wri+S4Ys2FC/Uhw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797448209;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding;
+	bh=WKEgM3w5bvc031/6Sn0n/F9tbByOCc4oHq2+S3EPrag=;
+	b=AbkWlejb7yNiuoJtKBqE6fsjvq8XFwFOF1pVaN0NLb62M+Ho6Kogo0m2Pin+HL7meC8O
+	 u+N82kjlo+Ql5yNGCjCrIPrI/u269XxTKTZ2dPShK2HJWVPa53w8xMYJG83VrzBQU+r4M
+	 /RSX2G9OA0EuD1EL/jQwHkFWgB8VqgB0uM4Cx3hGur8vMKiqvzm7Ez+xKTofTEW7JPU4/
+	 +kRbEaeo4NQ5MNim3haNVxWF1i+J/aEYh1F2PMggjGZm9zuYRwJzAEdzclu2nLeUu93hp
+	 D4linzDYuDxfsWuOsb9x7VbokKD1vkDJwdQgLIQKbMx3LA07c5ZIH7ETkqNiNnH2ALA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mdDA1d25;
-	arc=none smtp.remote-ip=209.85.160.46
-Received: from mail-oa1-f46.google.com (mail-oa1-f46.google.com [209.85.160.46])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQ7MmPP2;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3F6EF606A32D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 19:08:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3F6EF606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B707F606A31D;
+	Wed, 16 Dec 2026 19:10:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=mdDA1d25
-Received: by mail-oa1-f46.google.com with SMTP id 586e51a60fabf-4f5baa543baso1488726fac.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:08:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797448130; x=1798052930; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=rIU4DP3XTvPLXo1AClMKg15JX4eUSyedlnPyeRAhnHE=;
-        b=mdDA1d25yVdvV0gtKegvrcNPGvZ7kvpJ3p6BcBFYqs5dFYBsfSOj8YfGD50E8A49MY
-         c1Z9u4QJJP2kD7FEJfw7ILPfvMDYg24/EYiyMruLvu0R1hcrvyyaczOYlfK1z57DQ9hm
-         Sqs7xrEhDOGrO0vjmxlH7hDiSBT4cShyKbskmvCDmnfHmUaC7d+U8b2MGB4nj75tdycW
-         Q3sYbWHJ8lPMer2Yg2MEUnnl2RAwOp29pE3wbbFzwn8tksGDWC3qvzMYCepAMwy9aLix
-         HR99pRRcrzFIuQRt+WyT+c3VZ5rVY88QSL46Yr7whA8ndt88613JvXfxScPf2hQA8XOj
-         kHAA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797448130; x=1798052930;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=rIU4DP3XTvPLXo1AClMKg15JX4eUSyedlnPyeRAhnHE=;
-        b=EuOsY4mq99cdvT/2jgKF9LyxroI1h0O+OsgbzopCAPtB//YtWKmK6kPoenO3J5Z2K4
-         kM1XnWfsOhpvNllAqwBeVMt+xo4RdMXbNUp9blK5cPimqZFVRT0Y+lbvR8LcdUJJ1A6q
-         LRneSY6KDiquINi755O2XKnFgfY35paEy4oc9aHAiuLdSZG6E1V4lmEy2jUBCkzD0h9d
-         dJiqGPGtWPIsx+D+9aXA/gTs4BdigHqsX5976k0bkvAImTbEYA1vYKL45uCEf+NFy1Q3
-         6mPHhvh9n/4/jp6AttDYIJCRw3Gen7gSgsThp2kFx0d9IGnUnDYvQk59LTmRJ+WXjL8X
-         2qnQ==
-X-Forwarded-Encrypted: i=1; AL+hErG4NZ9sxzQNalyvX8YIQzmME+S/M1okI7VPrEbXpx7MHdXeNUsl0oC8AQyiGuSDajmgONwLKWv4Dd81x9Q=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEk+vBCAtuygpt8HMNzoxizrtJUnIWeVxiodJkPB3mQ6HMf5cPE
-	z+eWOndrg/hjPBzlIyDpctzyEHd0GJ1b9wjiLGk9IjuyGKT5SDvUaTC4
-X-Gm-Gg: AZFdTZdGqjq2UlPdj2x+FNV7KhtpsUC2ZMqbb1bYhzyHCmvlSVSWPJ/FSi28RhXWs4L
-	AdpgOZc0xkLmQe9kbfJWxKnl2t8HyxlbQ7QZL6yymrmZwAtgvKyZQ98XOKUd0wkCV0310FNro26
-	1SeWCbJ1cSSukwNEl8YK5IDzc6uf6mnhOJGDhL+uYwzjMLjM/I05uL2C6q0u6Q2o7JGvyORGr6v
-	Cu9+zootRei6wXQw+5nLauEDTv5NMFO4Pg6Cz6w3W9Q1RobnutnZtbuGD6vLeEUF6r8W2lkLX50
-	4umeb/vT2cybMByrwclf8lL9RKk4LdaRMyBgqeq8dEYKLxMTOsYLGN0fVjaTOoQJKc20Gjc83Sa
-	lCi9UEPthbWbZ9z9hN+5M/oKf6ovkKiBsiJkGSrlzAWxX84hEArWwHU5rXCqskfgqxjc52WRT1v
-	eNF1UEB21fIspLozRMaRrypP13m1klhliLkqHVwHghInfSr1AexS0ZSUkjolGJgDuFVhRDoTIR0
-	Obvcph5uTfRcbhk8mClTIqbaxlVR36MlcObKcEP77WxQ/Q7Tmrh5J2DmhCNmRWxfNOdIrVg0DpV
-	e2jP0eh1rzV/5XVvJ44FOoVKCtQWoPw7CH9CsiKLZ7Ny2X6UGQ20/9AvxPfYgs7Iw2yfkyWlg9D
-	lKtKxzNA+CWa7nW01z1DxpnXJR0OwiIP5aWfYQX2cas+DhBQqWk6Qayb6AHq1GYnAfpSufTp/YC
-	JsY57yTUPKGRf3
-X-Received: by 2002:a05:6870:16ee:b0:49d:c9ed:21f2 with SMTP id 586e51a60fabf-508c38f7f1emr3542729fac.18.1797448130146;
-        Wed, 16 Dec 2026 11:08:50 -0800 (PST)
-Received: from tempest-testimage-cc-centos9-stream-server-1191361818 (chi-dyn-129-114-108-164.tacc.chameleoncloud.org. [129.114.108.164])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506baa1730bsm5987201fac.3.2026.12.16.11.08.48
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 11:08:49 -0800 (PST)
-From: Yuho Choi <oss.patchbox@gmail.com>
-To: Fei Li <fei1.li@intel.com>
-Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	linux-kernel@vger.kernel.org,
-	Yuho Choi <oss.patchbox@gmail.com>
-Subject: [PATCH v2 2/3] virt: acrn: Keep the module loaded while a VM exists
-Date: Wed, 16 Dec 2026 19:06:13 +0000
-Message-ID: <20261216190841.4149960-7-oss.patchbox@gmail.com>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216190841.4149960-5-oss.patchbox@gmail.com>
-References: <20261216190841.4149960-5-oss.patchbox@gmail.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SQ7MmPP2
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5D2B01F01562;
+	Wed, 16 Dec 2026 19:10:05 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797448209;
+	bh=WKEgM3w5bvc031/6Sn0n/F9tbByOCc4oHq2+S3EPrag=;
+	h=From:To:Cc:Subject:Date;
+	b=SQ7MmPP2uM7dTNVhxcCP62yasjxIc/769bzK+wDyi4Tqqg176msh3R8bJ1EL4325+
+	 JcWIO1nKVzHAF3ZGycTAROdlYCRw2lahEKZ4rK7UUMJX4KvwMSWtNUzIEet72jX8ek
+	 kXZz2VNacl4voDBiCK38TTSu5qBNPhXJnqzJPkQyQRdRqrhHnOeo0TPH4jhhRbFPUg
+	 gecksvh7VcTZHH28E1Tau43J0eeETL96WUIRrbYwx6GQutqoogLY1kHI8QGQ/drYJz
+	 NVICvh1kPtNfKIxqR2aUzP3UJkrjgmb3w+4lH0BAES/HXPatFN/+8fSxlLOdkVg1zY
+	 dVvdu271oNuew==
+From: Lee Jones <lee@kernel.org>
+To: lee@kernel.org
+Cc: linux-kernel@vger.kernel.org,
+	Akinobu Mita <akinobu.mita@gmail.com>,
+	Alex Smith <alex@alex-smith.me.uk>,
+	Basavaraj Natikar <Basavaraj.Natikar@amd.com>,
+	Colin Ian King <colin.i.king@gmail.com>,
+	dmaengine@vger.kernel.org,
+	Frank Li <Frank.Li@kernel.org>,
+	Gary R Hook <gary.hook@amd.com>,
+	Jacky Huang <ychuang3@nuvoton.com>,
+	Joachim Eastwood <manabian@gmail.com>,
+	Kees Cook <kees+treewide@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	linux-amlogic@lists.infradead.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mips@vger.kernel.org,
+	Paul Cercueil <paul@crapouillou.net>,
+	Peter Pearse <peter.pearse@arm.com>,
+	Philipp Stanner <pstanner@redhat.com>,
+	Raju Rangoju <Raju.Rangoju@amd.com>,
+	Robin Murphy <robin.murphy@arm.com>,
+	Sanjay R Mehta <sanju.mehta@amd.com>,
+	Shan-Chun Hung <schung@nuvoton.com>,
+	Sylvain Munaut <tnt@246tNt.com>,
+	Vinod Koul <vkoul@kernel.org>,
+	Xianwei Zhao <xianwei.zhao@amlogic.com>
+Subject: [PATCH v4 0/8] dmaengine: Fix locking, lifetime, init ordering, and underflow bugs
+Date: Wed, 16 Dec 2026 19:09:03 +0000
+Message-ID: <20261216191002.2963792-1-lee@kernel.org>
+X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,74 +79,107 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-A VM that the hypervisor refuses to destroy is leaked together with its
-ioreq client threads and irqfd callbacks. They run code of this module
-and hsm_exit() does not stop them, so unloading the module would leave
-them running freed code.
+These issues were reported by Sashiko.
 
-Take a module reference in acrn_vm_create() before the VM id is set, so
-that a destroy always has a reference to drop, and give it back if the
-ioreq setup fails. Drop it when the VM is destroyed. The open file
-already holds a reference, so __module_get() cannot fail.
+This v4 series addresses eight Critical and High severity reports across
+dmaengine drivers, rebased onto linux-next.  The bestcomm bcom_eng
+publication patch (v3 patch 6) has been dropped per Vinod Koul (bcom_eng
+is a pre-existing global singleton baked into the legacy cross-subsystem
+MPC52xx BestComm API), and Fixes/Stable tags have been dropped from the
+remaining bestcomm SRAM patch per Vinod Koul.
 
-Suggested-by: Fei Li <fei1.li@intel.com>
-Signed-off-by: Yuho Choi <oss.patchbox@gmail.com>
----
-v2: new patch, suggested by Fei in the v1 review. The reference is taken
-with __module_get() because the open /dev/acrn_hsm file already holds one.
-It is taken before the VM id is set, so that a DESTROY_VM on the same file
-cannot drop it first, and it is given back if the ioreq setup fails.
+Regarding the Sashiko notes on v3 patches 1 (amba-pl08x) and 2 (ae4dma):
+ - amba-pl08x: the missing device_release callback on public DMA devices
+   is pre-existing on out_no_slave_reg for pl08x->memcpy and out of
+   scope for this OF registration ordering fix.
+ - ae4dma: draining ae4cmd_q->cmd / calling complete_all() safely
+   requires coordinated ptdma-dmaengine changes (pt_cmd_callback()
+   re-loops after reinit_completion()) and cmd_lock initialisation;
+   patch 2 remains focused on fixing the unconditional
+   cancel_delayed_work_sync() hang.
 
- drivers/virt/acrn/vm.c | 13 +++++++++++++
- 1 file changed, 13 insertions(+)
+v3 => v4:
+ - Rebase onto latest linux-next
+ - Fold Reviewed-by tags from Frank Li (#1, #3, #4, #5, #6) and
+   Acked-by from Basavaraj Natikar (#3)
+ - Drop v3 patch 6 (bestcomm bcom_eng publication) per Vinod Koul
+ - bestcomm/sram (patch 6): drop Fixes and Stable tags per Vinod Koul
+ - amlogic-dma (patch 4): correct commit message to describe probe leak
+   and devres IRQ teardown accurately (no code change)
+ - dmatest (patch 8): log an error, return -EINVAL instead of stale
+   -ENOMEM, and check !src->cnt before allocating pq_coefs; drop Frank
+   Li's v3 Reviewed-by following rework
 
-diff --git a/drivers/virt/acrn/vm.c b/drivers/virt/acrn/vm.c
-index 3753b27c5312..2d354dda37ce 100644
---- a/drivers/virt/acrn/vm.c
-+++ b/drivers/virt/acrn/vm.c
-@@ -10,6 +10,7 @@
-  */
- #include <linux/io.h>
- #include <linux/mm.h>
-+#include <linux/module.h>
- #include <linux/slab.h>
- 
- #include "acrn_drv.h"
-@@ -34,6 +35,16 @@ struct acrn_vm *acrn_vm_create(struct acrn_vm *vm,
- 		return NULL;
- 	}
- 
-+	/*
-+	 * A VM that cannot be destroyed is leaked along with its ioreq client
-+	 * threads and irqfds, which run code in this module. Keep the module
-+	 * loaded until the VM is destroyed. The open file the ioctl came
-+	 * through already holds a reference, so this cannot fail. Take it
-+	 * before the VM id is set: a destroy ioctl may run from then on and
-+	 * drops it.
-+	 */
-+	__module_get(THIS_MODULE);
-+
- 	mutex_init(&vm->regions_mapping_lock);
- 	INIT_LIST_HEAD(&vm->ioreq_clients);
- 	spin_lock_init(&vm->ioreq_clients_lock);
-@@ -43,6 +54,7 @@ struct acrn_vm *acrn_vm_create(struct acrn_vm *vm,
- 	if (acrn_ioreq_init(vm, vm_param->ioreq_buf) < 0) {
- 		hcall_destroy_vm(vm_param->vmid);
- 		vm->vmid = ACRN_INVALID_VMID;
-+		module_put(THIS_MODULE);
- 		return NULL;
- 	}
- 
-@@ -90,6 +102,7 @@ int acrn_vm_destroy(struct acrn_vm *vm)
- 
- 	dev_dbg(acrn_dev.this_device, "VM %u destroyed.\n", vm->vmid);
- 	vm->vmid = ACRN_INVALID_VMID;
-+	module_put(THIS_MODULE);
- 	return 0;
- }
- 
+v2 => v3:
+ - Rebase onto latest linux-next
+ - Drop ae4dma unregister and ptdma unmap patches after static-analysis
+   review flagged additional ordering issues
+ - pl08x (patch 1): guard pl08x_of_register() with
+   !dev_get_platdata(&adev->dev) && np to preserve OF_DEV_AUXDATA
+   platforms
+ - bestcomm: disable COMM bus prefetch directly via eng->regs before
+   smp_store_release(&bcom_eng, eng) and pair with smp_load_acquire()
+   in bcom_task_alloc() (subsequently dropped in v4)
+
+v1 => v2:
+ - ae4dma (patch 2): new patch making the completion work terminable so
+   cancelling it can no longer hang (Basavaraj Natikar)
+ - jz4780 (patch 7): correct the Fixes tag to fc878efe84c3
+
+Cc: Akinobu Mita <akinobu.mita@gmail.com>
+Cc: Alex Smith <alex@alex-smith.me.uk>
+Cc: Basavaraj Natikar <Basavaraj.Natikar@amd.com>
+Cc: Colin Ian King <colin.i.king@gmail.com>
+Cc: dmaengine@vger.kernel.org
+Cc: Frank Li <Frank.Li@kernel.org>
+Cc: Gary R Hook <gary.hook@amd.com>
+Cc: Jacky Huang <ychuang3@nuvoton.com>
+Cc: Joachim Eastwood <manabian@gmail.com>
+Cc: Kees Cook <kees+treewide@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>
+Cc: linux-amlogic@lists.infradead.org
+Cc: linux-arm-kernel@lists.infradead.org
+Cc: linux-mips@vger.kernel.org
+Cc: Paul Cercueil <paul@crapouillou.net>
+Cc: Peter Pearse <peter.pearse@arm.com>
+Cc: Philipp Stanner <pstanner@redhat.com>
+Cc: Raju Rangoju <Raju.Rangoju@amd.com>
+Cc: Robin Murphy <robin.murphy@arm.com>
+Cc: Sanjay R Mehta <sanju.mehta@amd.com>
+Cc: Shan-Chun Hung <schung@nuvoton.com>
+Cc: Sylvain Munaut <tnt@246tNt.com>
+Cc: Vinod Koul <vkoul@kernel.org>
+Cc: Xianwei Zhao <xianwei.zhao@amlogic.com>
+
+Lee Jones (8):
+  dmaengine: pl08x: Defer OF DMA controller registration until slave
+    setup
+  dmaengine: ae4dma: Let the pending work exit before cancelling it
+  dmaengine: ptdma: Remove completed descriptor under vc.lock in
+    pt_cmd_callback_work()
+  dmaengine: amlogic: Allocate free_wq with devm to fix probe leak and
+    remove order
+  dmaengine: arm-dma350: Query dma_cookie_status() under vc.lock in
+    d350_tx_status()
+  dmaengine: bestcomm: Check rh_create() return value in
+    bcom_sram_init()
+  dmaengine: jz4780: Fix descriptor cleanup on hwdesc setup failure
+  dmaengine: dmatest: Avoid unsigned underflow in min_odd()
+
+ drivers/dma/amba-pl08x.c                | 23 +++++++++++++++++++++++
+ drivers/dma/amd/ae4dma/ae4dma-dev.c     |  8 ++++++++
+ drivers/dma/amd/ae4dma/ae4dma.h         |  1 +
+ drivers/dma/amd/ptdma/ptdma-dmaengine.c |  2 +-
+ drivers/dma/amlogic-dma.c               |  3 +--
+ drivers/dma/arm-dma350.c                |  3 +--
+ drivers/dma/bestcomm/sram.c             |  6 ++++++
+ drivers/dma/dma-jz4780.c                |  5 +++--
+ drivers/dma/dmatest.c                   | 16 ++++++++++++++--
+ 9 files changed, 58 insertions(+), 9 deletions(-)
+
 -- 
-2.56.1
+2.98.0.rc1.278.g4ba0cf19fe-goog
 
