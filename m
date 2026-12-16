@@ -1,79 +1,100 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.53
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797406061;
-	b=GHvzupI/F+YO2BpHyBl7HH9f+sYsXy+iQi8WfhmNNNZi0+XfnG0kzb+u6oNW64N60VQ8
-	 cCX4HSvZDkPTkG4oMlz3CthYhstIhin2MgnCQOkXf7UYmqvgkrko72nwxcT9/l6RPGe+3
-	 SFaeT/ZJqdyPzzBWqg5+hRQka2UeHxLc/i7MM2bc48+FnvqSNKx2xvl8315LmhIIwsWKA
-	 4oUPPbyIWjcwbQ9o5plLXHo4yd+KPFUg3NFktoE7M6f3zQ9i41QLhW0RZPAGepS8j2FSk
-	 b6l3txKZyTjL+XOdb01ZcXObvkUkCCgVsTdjeWGo5dqlaMuM9ZTJr53eaaC4TAq6/8w==
+	t=1797406089;
+	b=MdF4ry8rRQkKGjXfafBdQ4yrTig5THYk4FRTPxfwrfD4eD6jFbvvVfpQP9HuaO6jsLGP
+	 +dBvfel7sSGQnvtX0O79C4xd0Ku69c3pwrhbnJCHIS/a3Mvj/f7Kn2KDEC6ewxlRgJuNw
+	 xqlh81OAPV09IMG6qo9Tk1SrvUT2QAoJrhd7CYjU27wL4da/ZzMMM8vS9ju3HYMt3QjWG
+	 R0Upal9H9SaxHk9/HhOB13nivMpzKARXxnyZLyTAKOA0VCaZaCDJOd5JSxbVH+t79VQm/
+	 yBXZIDBMfuXTLzPqFO5TcFT4yPydlVBUnNN7kXqq9m5WM4/O4bmidrgLH3CtI3vR1Ew==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797406061;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0TLRSpnotRlfayi/3zNiAuU6mBXVtMmKx+GkHrpuzkc=;
-	b=jqOoYsqfe0u4ei22Io5qIoOrlLu2/yR+8DpKuwcEIPGK1k6jFlqWh0QgnFyx6KtSabkk
-	 pap4ERw/8MrboGfHv9LZUdbHUEIAIq2otPh0XbZI3aMgKgEvaoSwanppP6+L7h9o4AsLt
-	 K3Iy5QuhuaZvGxJkyaogYwrRciU9ErhJcsZR12X89Doui/rkYEVkH6SD6gfmIDShf4/Gb
-	 djlOUkzcS0x/3tUJOpuxiVUeU/tyWWUvu2M2l5QZ5g/4L0Ls2jCaiDW3W0eYN6P5TtmZm
-	 nNhvTf5vfIjuuG9xY/FZq9kGV+O9PdrP3uQ/qzXbtkf6foinZnBZ7ztY7ibZ4c0xzkA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797406089;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type;
+	bh=ulCYhVh1uyqawuPhIyT56Hnnx/cuXSoBrliXo5pDCZA=;
+	b=uXz/coRHiYvf3/LpFBoIjxisNCDa3K/sxTagfI2kU5VctaOq6mqi4caQ6GbRGcwS8nWJ
+	 FN5x4oCUg1wxlr9/qC0IJ8ZSQvBI3FVnu6pG2ZcUIAm8/yv/GR8MYer2IrVri/27e3sSp
+	 asAaoFt5aDMZas8KVsWMmRJRcPG2NjZZ5qqAsWaYfwFGMCPixyHakVAPKCojaAKS7rzpw
+	 YaPrLwdtr8doq5ug2EFcGA6GdDhGIrxeNy26R41s2SFUAkTAWZRpUolkUXKK2C1Uo5VOO
+	 TLcSz+yYzHFh/NWlc8PfWVu5OmDrxWz3Qp2B0bt90lBZ2rhifTtm75xqkH42W5NhsfQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3gQJ71D;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 39D7C606A321
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:27:41 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k3gQJ71D
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797406060;
-	b=FX02me6WqL+UyBIr1pWXgoKmSXha89+VaJFAeKptW40P/vV7zJCYcjVYOQ9K93g+quzo
-	 Sn6Rm4iMXbsWrcxqiLBiMSdAz0ies/lQD3ejQx4T55zSjX3Fs8XuvJxfVlan1ZQE6Md4I
-	 V9PARRHxqTtflzG6yskDxd7Abse+K0ziZ5kXUlDg7M4yysXIXzLT1OsKv4Kv0/cpUb4kS
-	 JFtf/i2rrQBDp5qzwxFGGtgtn0IMXOV1VA6IWBOv/lb1fJSfsczYNwX39dT4hznd2HMTL
-	 slAV/bVIuXBBrUX/ry4b2PMR//QnXztqLlcjCsioFIdj7pKdPG26nUg8H4XR302d11Q==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797406060;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=0TLRSpnotRlfayi/3zNiAuU6mBXVtMmKx+GkHrpuzkc=;
-	b=151VYFTyQBu8Mf37+ukv5R5vChFJi/2PJltAwPElrjwsFRhkgSiN4HoGvV62hPq6/W5m
-	 s+21oA6qqZ1Fdux3hd4P8gcUlV82EQkxX02XyMb7EQIPuxJmoBxhZICWP7m/LeUaYI90Z
-	 B8URasNo3QH1Axra55zTqQ0d9CXm4gc0jaiy2p0Iwc3Js6o+6MwaUy9rWTv5P3BxwHz06
-	 KuJaqyr7KKCDt6JtfEoJI/uEFdUXQ7G+vdK6d9Bml23GvqE4La1Yh3wqFovGxOpNXUsqb
-	 IziESxDGzeuhWzdT9AThvWfRC1vRXaNYz6mMmQhCXWHfEwbpNKZprcPcb0Rh/R9VJcg==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rC2Q50i0;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.160.53
+Received: from mail-oa1-f53.google.com (mail-oa1-f53.google.com [209.85.160.53])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 30D521F01565;
-	Wed, 16 Dec 2026 07:27:40 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797406060;
-	bh=0TLRSpnotRlfayi/3zNiAuU6mBXVtMmKx+GkHrpuzkc=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=k3gQJ71DsgclN6YCTyAqQYDASDzDryZsmb4/HZu/ufkAgqgpbmSbb18H1C/Q/nO1A
-	 rZ+lQyPUetXiPJvRRdG4GEXT/gBOtFuxep7TeW+r+NNtgOdUcht5NiAloS0rtBdOu8
-	 7A8WgxJ5x/H5MkY8aDxqlBScC/a07xw63TvQ4R3EnVCOCk6iMNnT5tmwNm1ltbneGd
-	 MYy+KlFHBXFcR4L5uu2yWS+bnvDUMCORYxoZk0PUM/Kl5U9qLfleOD77/X/I/EmBfg
-	 VMiKz7/C+Em1m0HWwhFozuHlb1VYHh85roy3cbsFOe5eWD3LInK4jVp1/ljH7FgcRN
-	 U5PG5YLPxxL2A==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id B644054542;
-	Wed, 16 Dec 2026 07:27:39 +0000 (UTC)
-From: =?utf-8?q?Eren_=C3=96zen_via_B4_Relay?= <devnull+erenozen.protonmail.com@kernel.org>
-Date: Wed, 16 Dec 2026 10:26:52 +0300
-Subject: [PATCH v3 1/3] drm/amd/display: Initialize FRL status polling work
- once at DM init
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2587E606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:28:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2587E606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rC2Q50i0
+Received: by mail-oa1-f53.google.com with SMTP id 586e51a60fabf-4a85c656c58so1019892fac.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:28:07 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797406087; cv=none;
+        d=google.com; s=arc-20260327;
+        b=io2EmkDC+pBx7O40kIkxeb4C33yR41ZUzF02SpRuM4k2vkNvggC0J4fq18z85QbysK
+         N6w1Yh5za45/voZQI8EqQ+i66hDF5rNawisT4PnpuCfK4QNkg98tqFu8JwGfeIZtMMGk
+         Z3GF9EYLMNH2t/dToc6nFbxH7heLErnArXy+Lsc7creqGmrPQMXy7NwkVhO1PpUKBh4o
+         gDFXbRc4Y0ebawCpAgL4KqJTI/wZaHBLW5xIL0xyNvsvr/Bwj9AI90kGXj6oFjIqNSvX
+         ukaxLsXpblNiaPJcrktaRQn4IwgyVAV3ckpk4HYcVnjudhAjGsorLgAzwG9Mgt34IInN
+         +qug==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=cc:to:subject:message-id:date:from:in-reply-to:references
+         :mime-version:dkim-signature;
+        bh=ulCYhVh1uyqawuPhIyT56Hnnx/cuXSoBrliXo5pDCZA=;
+        fh=m71bWtU6Cksd0CKv6Z6XvMXmZWgcKR8unlrbW0STJRc=;
+        b=RxI502fEWfleVr+zNwJBjHVax576Yut/UcpoqUSYcqpNxG9snL3qaDhgPdHkknxSJi
+         2f/z839RDS8JGdPU/C8UsQ7+yWaru5lJVoEYMka6kMnauHKiPfU5905p4/bZCW23FQ4S
+         zrPNZg8YXbEJZolhwUJl8KMAZAg3mHUgFixTtMgxs34h/Za6S1qM29iBkj93wTmi2V0D
+         Ur0+9b7yzTItFP3JooAI3AcIE0oMoIBi63PVBqZjuBbKvtF5UMl1BOY8p+2r/xn0/JnG
+         GBeeaYBfHT/3BrU3R1K4NLoE1JQsAgjdVFaWBQfuM5fNXlKdus/eE5QvhgpGdJkSKs/A
+         aEWw==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797406087; x=1798010887; darn=vger.kernel.org;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=ulCYhVh1uyqawuPhIyT56Hnnx/cuXSoBrliXo5pDCZA=;
+        b=rC2Q50i0mcQzZWiJKpJNObyYdbvaIBCWQ2IcpX7rfffwOJm+vkMwoM3puQcIzyypp0
+         7Oc21UyKhlmpyAWhqYCNxkO8i/vSGYwyLoGV0JcaOZDZvxDpM9DJFvlwIlRmlpaSnal7
+         /c+8yG9/oGfJ7YyAcBTVO+yUZrOz4ISCdmYv7og6uhg2n0aMWoS0OM6geT0slCmAIeOP
+         FHIVQnNV7L1qvjIB730DAPACM3jKqZPDptd3HrXcN4RqG9S4dqLChxKqu6638+/YhWlm
+         dVCJnls5knoRCqobn0/7gsio9DNj6o0dJpGSKvQaFKqQ2GfS3NuXMGMaalbbAB6AVDOb
+         2J+Q==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797406087; x=1798010887;
+        h=content-type:cc:to:subject:message-id:date:from:in-reply-to
+         :references:mime-version:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=ulCYhVh1uyqawuPhIyT56Hnnx/cuXSoBrliXo5pDCZA=;
+        b=P8AG0z6uoltDJ+8WYfmW3MEhCLFYsuM6x3VGZZ14iwPbAJ4kWB5RovQ6N/9srq2JbB
+         DA/0fDZd8+dp7M0wpxvfQHRAP4qWiuzvKP5DFi91L5z4F/0rOvJ2G4ykoct2ZkRYFNt/
+         xcAQoH30v0OyAaXjOp91zP7gfAZ/5smWqQiBXeQM1ttl5aBOxuF0W6fDrSfy0Ntw9nwT
+         0XBf1uH+bz01h7fCDWttecpbvkkbdstj7YOUp+h7u5xmapd1rPzL5wlrMAHnN7Hk0fCn
+         LdK/vDtNpohM/8KME6DE1eqznJTpHrQWEam0xnGz0xMLnWIUJvAiEjA4t0ODnvs6WeI5
+         yCYg==
+X-Forwarded-Encrypted: i=1; AL+hErHDNLxw0BuErlpbtRp8ATiKGTAtCc0RK4Wgr9SoGmBVAi5l7jnwYbvcxe56qQbQdr7U4bXSaoi+iA+Ze6g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFZ2xUOGTaVJ/QYl+fpeeJt0PumYI47y3NHamenslLr26g1VSx9
+	k9dl8sNicZ9lU0FS2GMKfNiEtXHeVssI2SXa09XG5AFFvJ/UR07aDtt2HpI8C/OZSyo9c3f8rAS
+	iO4fnr8q3xDnRR0wrbFhdASvF+AJdaAM=
+X-Gm-Gg: AZFdTZfsJ/LapfTTlPPFg9c2RsMg0lgUiQnkw5nmHYXJqjBfvQYS7GP6I+GdrravjhL
+	KxNumgpGF8FS9wGs/DZd9thKaLfiIXGVs5wCCAyH2GNmgrh/14B4XLMH3ZYvIrHtPhzAArCJxII
+	CCLsmcXZa8RiClUfxMEdXIy7ZCdnA9EV/o06thuHPP35UaidRKWoIt9RgVSrKyWm6I/yMQbXQop
+	knnbw76/Hauv165bRGYlMEAKbaLXM/0EvV34Q/mztLNczqdrbH/j1xJpEZkmXyxKEP7pOL7eovk
+	bMqJZDqCg4tg9ie2BnOBvm38XKlIgfgvu01U+Dl7CzvFKI+RueNMLM5txCv7RpiGKzds5EEoOdX
+	dlByYh+Ik9abrihlUT7VNnU3oQ/KHW6jJ5ntScqY6VJf5lzR6wmWYAsGIBQhQ2WJl0KvTGIfUrO
+	ktzcZHMXESc5/Wz3+c8gxwYlnWK7kda7TDR08E7LtEENzVqdM=
+X-Received: by 2002:a05:6871:c687:b0:494:8220:8349 with SMTP id
+ 586e51a60fabf-508c2e34f70mr1828494fac.26.1797406087122; Tue, 15 Dec 2026
+ 23:28:07 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -83,101 +104,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-frl-polling-wq-teardown-v3-1-b874cd1bc668@protonmail.com>
-References: <20261216-frl-polling-wq-teardown-v3-0-b874cd1bc668@protonmail.com>
-In-Reply-To: <20261216-frl-polling-wq-teardown-v3-0-b874cd1bc668@protonmail.com>
-To: Harry Wentland <harry.wentland@amd.com>, Leo Li <sunpeng.li@amd.com>, 
- Rodrigo Siqueira <siqueira@igalia.com>, 
- Alex Deucher <alexander.deucher@amd.com>, 
- =?utf-8?q?Christian_K=C3=B6nig?= <christian.koenig@amd.com>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Fangzhi Zuo <Jerry.Zuo@amd.com>, Chenyu Chen <chen-yu.chen@amd.com>, 
- Bhawanpreet Lakha <bhawanpreet.lakha@amd.com>, 
- Alex Hung <alex.hung@amd.com>
-Cc: Wayne Lin <Wayne.Lin@amd.com>, 
- =?utf-8?q?Timur_Krist=C3=B3f?= <timur.kristof@gmail.com>, 
- amd-gfx@lists.freedesktop.org, dri-devel@lists.freedesktop.org, 
- linux-kernel@vger.kernel.org, 
- =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797406057; l=3221;
- i=erenozen@protonmail.com; s=20261110; h=from:subject:message-id;
- bh=ZDuJDCaaiYanGH5EbO8K8dMIErBpmVHk331FUERieRs=;
- b=GlVtKlEevsh8KsaO61uQGVtIJCqccfw2jGttm2d113GdvlPirflQmCVVNkgXvmxyofK43wwvw
- AQvZ7zNsyrbBEJ7YKb2lgT8G+OBdifPLj0bkQktTO2ppq9DQKMIWlpa
-X-Developer-Key: i=erenozen@protonmail.com; a=ed25519;
- pk=tPAwfVmIbYF3QziJ3LcoTIZDU12BsjVK+EkAB9nN1gA=
-X-Endpoint-Received: by B4 Relay for erenozen@protonmail.com/20261110 with
- auth_id=1479
-X-Original-From: =?utf-8?q?Eren_=C3=96zen?= <erenozen@protonmail.com>
-Reply-To: erenozen@protonmail.com
-Content-Transfer-Encoding: 8bit
+References: <20261215223908.177979-1-wafgo01@gmail.com> <20261215223908.177979-10-wafgo01@gmail.com>
+In-Reply-To: <20261215223908.177979-10-wafgo01@gmail.com>
+From: Jie Feng <hjf3108@gmail.com>
+Date: Tue, 15 Dec 2026 23:27:31 -0800
+X-Gm-Features: Aa3M54ph5htoXj2tlTURhaXhrG1HB8UAk6I60-rvoC5nmU_eqQVRZuJcLP0YBQU
+Message-ID: <CABOQOSXgp1RWbsW+JUeAUB6p1Wvk5mDf4iLoH132TRFjcYxyMQ@mail.gmail.com>
+Subject: Re: [PATCH wireless-next v2 09/10] bcma: core: Pulse FGC after reset
+ on d11 rev 128 to 132
+To: Wadim Mueller <wafgo01@gmail.com>
+Cc: linux-wireless@vger.kernel.org, =?UTF-8?B?UmFmYcWCIE1pxYJlY2tp?= <zajec5@gmail.com>, 
+	Johannes Berg <johannes@sipsolutions.net>, Arend van Spriel <arend.vanspriel@broadcom.com>, 
+	Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley <conor+dt@kernel.org>, 
+	Florian Fainelli <florian.fainelli@broadcom.com>, bcm-kernel-feedback-list@broadcom.com, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
 
-From: Eren Özen <erenozen@protonmail.com>
-
-hdmi_frl_status_polling_work is a single delayed work item shared by the
-whole display manager, but it is initialized from
-amdgpu_dm_connector_init_helper(), which runs once for every connector.
-That helper is also called at runtime from dm_dp_add_mst_connector()
-when a DisplayPort MST branch device is plugged in. If an HDMI FRL
-stream is active at that moment, the polling work is queued and
-re-arming itself every 200ms, and INIT_DELAYED_WORK() on it
-reinitializes the timer and work entry of a pending item, which can
-corrupt the timer and workqueue state.
-
-The work item belongs to the display manager, not to a connector, so
-initialize it, along with its polling delay, once in amdgpu_dm_init()
-next to the workqueue it runs on.
-
-This also keeps the work valid on the amdgpu_dm_init() error path.
-Commit 8bcad6d7acbb ("drm/amd/display: Stop HDMI FRL status polling on
-fini") cancels the work in amdgpu_dm_fini() whenever the workqueue
-exists. The workqueue is created before
-amdgpu_dm_initialize_drm_device(), but the work was only initialized
-when the first connector was set up. If amdgpu_dm_init() failed in
-between, for example when amdgpu_dm_initialize_drm_device() failed to
-allocate the first connector, the cancel ran on a work item that was
-never initialized and hit WARN_ON(!work->func) in __flush_work(). With
-the work initialized first, it is valid whenever the workqueue exists.
-
-Fixes: 0e967e086e75 ("drm/amd/display: Extract connector and encoder code to amdgpu_dm_connector")
-Signed-off-by: Eren Özen <erenozen@protonmail.com>
----
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c           | 4 ++++
- drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c | 2 --
- 2 files changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-index 83eb5a7a15c6..0d74bcc32029 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm.c
-@@ -870,6 +870,10 @@ static int amdgpu_dm_init(struct amdgpu_device *adev)
- 
- 		dc_init_callbacks(adev->dm.dc, &init_params);
- 	}
-+
-+	adev->dm.hdmi_frl_status_polling_delay_ms = 200;
-+	INIT_DELAYED_WORK(&adev->dm.hdmi_frl_status_polling_work,
-+			  hdmi_frl_status_polling_work);
- 	if (adev->dm.dc->caps.max_links > 0) {
- 		adev->dm.hdmi_frl_status_polling_wq =
- 			create_singlethread_workqueue("hdmi_frl_status_polling_wq");
-diff --git a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-index 362a3c6ce7e3..d69fcc684094 100644
---- a/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-+++ b/drivers/gpu/drm/amd/display/amdgpu_dm/amdgpu_dm_connector.c
-@@ -3404,8 +3404,6 @@ void amdgpu_dm_connector_init_helper(struct amdgpu_display_manager *dm,
- 		aconnector->hdmi_hpd_debounce_delay_ms = 0;
- 	}
- 
--	dm->hdmi_frl_status_polling_delay_ms = 200;
--	INIT_DELAYED_WORK(&dm->hdmi_frl_status_polling_work, hdmi_frl_status_polling_work);
- 	/*
- 	 * configure support HPD hot plug connector_>polled default value is 0
- 	 * which means HPD hot plug not supported
-
--- 
-2.56.1
-
-
+On Tue, 15 Dec 2026 at 14:39, Wadim Mueller <wafgo01@gmail.com> wrote:
+>
+> The vendor ai_core_reset() calls _ai_core_reset() for both master
+> wrappers. For d11 cores rev 128 to 132 it clears force gated clock
+> right after setting it, and pulses it again after the reset is
+> released. Do the same on both wrappers.
+>
+> Signed-off-by: Wadim Mueller <wafgo01@gmail.com>
+> ---
+>  drivers/bcma/core.c | 22 ++++++++++++++++++++++
+>  1 file changed, 22 insertions(+)
+>
+> diff --git a/drivers/bcma/core.c b/drivers/bcma/core.c
+> index a38a9fde140b..cf544525a1bf 100644
+> --- a/drivers/bcma/core.c
+> +++ b/drivers/bcma/core.c
+> @@ -88,19 +88,41 @@ void bcma_core_disable(struct bcma_device *core, u32 flags)
+>  }
+>  EXPORT_SYMBOL_GPL(bcma_core_disable);
+>
+> +/* d11 rev 128 to 132 need a short FGC pulse around the reset release */
+> +static bool bcma_core_needs_fgc_pulse(struct bcma_device *core)
+> +{
+> +       return core->id.id == BCMA_CORE_80211 &&
+> +              core->id.rev >= 128 && core->id.rev <= 132;
+> +}
+> +
+>  static void bcma_core_enable_wrap(struct bcma_device *core, bool second,
+>                                   u32 flags)
+>  {
+> +       bool fgc_pulse = bcma_core_needs_fgc_pulse(core);
+> +
+>         bcma_core_disable_wrap(core, second, flags);
+>
+>         bcma_wrap_write32(core, second, BCMA_IOCTL,
+>                           BCMA_IOCTL_CLK | BCMA_IOCTL_FGC | flags);
+>         bcma_wrap_read32(core, second, BCMA_IOCTL);
+> +       if (fgc_pulse) {
+> +               udelay(1);
+Existing code uses udelay, but I think usleep is better to avoid busy waiting.
+> +               bcma_wrap_write32(core, second, BCMA_IOCTL,
+> +                                 BCMA_IOCTL_CLK | flags);
+> +               bcma_wrap_read32(core, second, BCMA_IOCTL);
+> +       }
+>
+>         bcma_wrap_write32(core, second, BCMA_RESET_CTL, 0);
+>         bcma_wrap_read32(core, second, BCMA_RESET_CTL);
+>         udelay(1);
+>
+> +       if (fgc_pulse) {
+> +               bcma_wrap_write32(core, second, BCMA_IOCTL,
+> +                                 BCMA_IOCTL_CLK | BCMA_IOCTL_FGC | flags);
+> +               bcma_wrap_read32(core, second, BCMA_IOCTL);
+> +               udelay(1);
+> +       }
+> +
+>         bcma_wrap_write32(core, second, BCMA_IOCTL, BCMA_IOCTL_CLK | flags);
+>         bcma_wrap_read32(core, second, BCMA_IOCTL);
+>         udelay(1);
+> --
+> 2.56.1
+>
