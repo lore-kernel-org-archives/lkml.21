@@ -1,85 +1,85 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.228.137
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.228.74
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797418840;
-	b=l345HHRALBnGeXD7PTTYMcIU14frs9BILtiaowR8B1KaX/BEWGUoPxYU3KTlpuZHxWoV
-	 0dzMZJr0DYzd1TZHGqfFAfK3zHma98orotxUCgNyb+6NYG1P+ktkNDLxsSlFDLmoPqLIe
-	 de6JXEtae4qayVjr7goYNh+1IggwUO8slC0F4WNvTr8BZkKJSPERyGknnY0flbF3fOGrs
-	 aI1cFLUOnv+Oi+06CiPVREoSKXro6GUsowSX40mDUxl0XId2XRmVnJqvIj7mr84rw9bAc
-	 r0kBGnQ/79AG6S5aTp+Dz6h4ppDac/knbZXYe1jaUGsSEpIgOO17e/QboOcDT5/lVAA==
+	t=1797418842;
+	b=abosqwWGKrzlq+LfEIJLyyU4sVgxtNyayQQl4Ru/93y8rVBRKQm4oGBRO7KLwR97wWdX
+	 zvvuyDXYmWQI3EKSck054RQUCtUagDBVHt7IDOHLwKaS/zsMGOTlD4kYrk6vsetFFkvRQ
+	 uvT4k/SMQRphvHDYuVzsbbpyqW/+HoHFBPblLr3bUEthAmCZmwZ1d1B0e5l+t/xzeu3X/
+	 PQ9bC8mNfJ1XrcAxM1c+BigGEQBDpgM1zUqZDcZWS4JnioU2buhnNtcxwG8tSOxym4+FE
+	 DtakUnQA7j46EWu7iIYKRjyDHkkpmeLkp4CPEOIkI3okcg4rPPAe1xgmE2krOfOkCVQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797418840;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797418842;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=/sewwnVx9bayrQWuORGchRsICpDsJ14wu2H0AzKRaBw=;
-	b=lPGxKI9HYar3ujpjtAm2HWRU27ciCPwMRjCGca8IyuvF+4WRiuiGAwZh4bbQ1f6rX21O
-	 Ls4IfFH6RU+cXDmSy2Tu242iMlfXYkwIiNiqWNo0pkT7DI85kbgx/2yi9W4Ty1Sm9jgIY
-	 rbhYJZnsdL8JE8Q6MxvH3kEMw/FaV5TrN/DJx60rGbUy930Llq4Y+k1ZbNChao6fa7tNp
-	 mlPWZiaYxSqacvtaDHEdSPaNKXvveWyYSqlLK5MKAoe6MBsza3SOtRo9Nvijn5TZtHCrm
-	 K5yg/FSsXSCbcBvqeek4wZ1lgwdsWntHL0YESXWkGUdQUpqlUzX3vt69VYp66JyHOnw==
+	bh=Hk5xPHp5Z2SCerOUGU3hNhPUlMFd1QCeqgOt9DmPlTg=;
+	b=ksePeI/wPBJxQoioRMX/Rj0Fd2dXAGDXe3FjSHqT9aDaRy31toZDhOa0M9/H34bykNG8
+	 fvZxS0PNw/Vgx50MxenFNVvmJaf0aFEjSYuqGKR/cfKcpx2JpJky+24q8IgH5ZYU0QgX9
+	 4u5P3OjqVH3pUuKh6KnCPP0qUldJxkxe9FsJnHNU9ArALUTO0PpY7PRbQ2xEdwJ5XO9wQ
+	 sLUJ0au2LwEcjSejeiYeOK1bKkXex/vhTHEHZ/6q8bgscNQCZcZcWyLJ/ANYtDOSo/ZrU
+	 cscEAjB6RWNejqbUb3DvAvGXWE3nx9XELh8E3CkOadlc7QxSOT446hSFYoxioXGDeGA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OT7Xjtww;
-	arc=none smtp.remote-ip=74.125.228.137
-Received: from mail-ej2-f9.google.com (mail-ej2-f9.google.com [74.125.228.137])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZnjBIQdp;
+	arc=none smtp.remote-ip=74.125.228.74
+Received: from mail-ed2-f10.google.com (mail-ed2-f10.google.com [74.125.228.74])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6628C606A329
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:00:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6628C606A329
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3651606A321
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:00:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D3651606A321
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=OT7Xjtww
-Received: by mail-ej2-f9.google.com with SMTP id a640c23a62f3a-c559627ebd6so95198866b.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:00:40 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=ZnjBIQdp
+Received: by mail-ed2-f10.google.com with SMTP id 4fb4d7f45d1cf-6b85f086202so1032227a12.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:00:41 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797418839; x=1798023639; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797418840; x=1798023640; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=/sewwnVx9bayrQWuORGchRsICpDsJ14wu2H0AzKRaBw=;
-        b=OT7XjtwwY/Aa2TSWud1Z5DgQmUBg+0FONwmXztNro65/2OiFBfAODjnt2r0Cim5xy8
-         yEB34+5UC7ew4FBuAdYfK/v6Ix+z/kRXxEtyNx2L19cHDpTZynMxflxO0IFcr29XLbao
-         56nbD9TERAMszrW0ngrOvT7sJSoB71mJw8GmMtNxJe3np++nJPduJtI5vrUdyJIH9yIV
-         AwjWdX/eLljyQxn0n43pHrqJHKQQv2KQckyWvqEgdalYLX0T9sw7JRV0K1+hERUgEXQq
-         6BZPf7z50J5W3puDAcOxgJzYKAeRxqzWJ6pPcPQBcAXNgLORB7qP+G6Y7LP8dBlhyRwG
-         02cA==
+        bh=Hk5xPHp5Z2SCerOUGU3hNhPUlMFd1QCeqgOt9DmPlTg=;
+        b=ZnjBIQdpMy8ys13bhk+PKEkezk8d1x/xJ5GVvB36k+ziuzXQRoFxfbdwdOTX5NeqTS
+         4W8CJsUV3gAIpUec2z6tcX1Oz8XgYAzmOBJ/z4CxdTxwQCoVxB44HCvP2rFnffAryDLI
+         HUFB/EBlLus5FVtrq6ihWpqwDloHjuoO80dJ5zWo6XqW+xrhmuJjWTOp7lO5H45Gqa8I
+         GbGc5xUQlmIvkSjT8lA4NG2T3mHl60MM98Gzg+oV3JWeP/hLMSGM0UESvJT4SQtuYm2q
+         hIZte3hxNCougq6uVMjzrws2z3givHziK2LMgv9X8k29yfnF2gFyYUAqWSTlQOxE9vMl
+         6FDQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797418839; x=1798023639;
+        d=1e100.net; s=20260707; t=1797418840; x=1798023640;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=/sewwnVx9bayrQWuORGchRsICpDsJ14wu2H0AzKRaBw=;
-        b=CInvzF383QFJSi48Xxx4kLl0ELcyVixBkf7QRZN20fzAZl3TlZNn4P0YYUFNUbAdqc
-         p9dxjZWoCZCnZhAS9l75ceFlVH5Lqfb82eZH01UiwN+hJyHYINa4IaDZh5+Toz3zTVHu
-         hJGG2nhtx+D5eE2huMAXA2rLV6Mdv9QB+wYc821zaGuBC2gOfY0w4lmZ1NIxYKZZv1q5
-         qzfadyqg7xNAA3teJQOZWRquJd5BzKzCBOeTiP9IhzbhCQBw7j+ZYr399FFP9ToeE3Ze
-         mte4886ct5Wjy5/uOhmvUkbXqcCL32H/U0uJUv3aOIlXNc13pl1ySHaHfbQko6RFmnvm
-         JhNA==
-X-Forwarded-Encrypted: i=1; AL+hErHScWvvwwe8xGrjXV0N0W7OKXhR440dJe+XC4TsNB3DP/uX5Q/oBJ3xVDBk32KkdLN40gaPefE8ucrVAaI=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFRp0dzW4VOxFCFezjPok1qCgyL7boaxyumjZlx9v7+c4fIxhdl
-	KxJ6zO2GTPX1EoYsLtjiKhgarg1+oZhCOoKcYA9xOnPT0MZBkqOZeL/V
-X-Gm-Gg: AZFdTZd3yiS5lbgxBCQNtU9zM9EQR9qSkJ4l6YUUwtXT6GbnvONCLxDx5wd0Q4WKryE
-	Idlhhc7s8McNBof6MoqJHjkwOB+JagLc9ebSMM0xP9IHMiO5OqCpycTlvy+xrh5aEqls1JWmN9s
-	pP2D7BeaUrEoX/DHNuv9IWQpoXJYDPepXDPo8ObyIK5ExDNQi/KZtQLLV0p4qI44eu5EOksG0sV
-	YLz7JxfPPLOtXcJ742xbE3vRl0ADjdid8SI6/NjmB1UskaEeTxxLM9fSuh3ADhzGjC+l77h/U8c
-	UQEDPn5D2H7T0d9DKsYqz12YrK3pBs6W8zz/HGTltNnjbtmSB5KN1zHHNGtlxQ3DrTV9vZgJSTE
-	fUMXjbbs6eVFAklhY4BR8oTdG4VnP6o4+JRQBhnD4DP9/4aAFO4HjvBu1WDb62dl75AYBESih5+
-	KO+1wx4sg/TREAcGZ5mvZO0l7wcPz9zFWLz8RJzVLJ2/J2n0G7c3et0qJ8GksTKN/qYNiDJ4LJE
-	8apMZj/yfI/aDzsdK4gtTUK1/qPu6vYmwxLMXo+POb3gFWAbB6HJ4ofTTUsfDVZtUEQv/euGnWf
-	GPiZThBHhcLyB+PhCxDSkBe384GRvQ7DJocqm+BeLEPGZm6Ud8HSpDek5Y52ESQw8EqwSVtaIm9
-	dr3jSIdQHCggF0XRDmOisPRZsQ1dxHywy78CJbycMoGGoazioKK/YiRZyqotFysVeSDyzNFu6b1
-	KY
-X-Received: by 2002:a17:907:843:b0:c55:5de2:9e3f with SMTP id a640c23a62f3a-c566e443f92mr226460266b.17.1797418838449;
-        Wed, 16 Dec 2026 03:00:38 -0800 (PST)
+        bh=Hk5xPHp5Z2SCerOUGU3hNhPUlMFd1QCeqgOt9DmPlTg=;
+        b=Iif2+1pK8iy5etNZU9HIUB21sgxAFjroMTic6TJ71OeWgx7Q2BKVV7E5q9WItfJzxP
+         XJJaMgpEhdWucncWYbvLCFCsQ5VGA88g9bOQsRNDkscgf5QYQRB1rDW0/vyqKvpO954j
+         1STDUIkfaAxuS4qqh/4rDvwg9Pau9EotK8sjjQzwlTo5ph5l30FwlFSxF+6EtE+Q1Lno
+         dz/zO2ZOWu7KkfmxSDJtgwcivC4J+5/5L1JWZQE3F4fyDlmTAM4UrKFcxGBfNDOiYmgB
+         tAbyohgp56fTCUAcQCktDM6kZSLMOdvGtxKC4j0nZvX3JPIUHktfwQcFYa3k8bShj4Gk
+         1dtw==
+X-Forwarded-Encrypted: i=1; AL+hErGMuvSUkvHSKQVszAYj0M+Vj4AvQGBSzemPzW9eIs2l89CKhDLn7Hx/hNf2WDdh5dfyBe6T5cVcLdHrwUY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGL5ghmmGO0p5nMjwhEEtolwPC0K+s62ItHuhAnuJYAENJEbCuj
+	XtBOKCR2u81jL4vhr5QJSeLu3E0nQpZdrgD5dfZ7YzLH080TNQxnnRWx
+X-Gm-Gg: AZFdTZeFH+QldWU6gcu+hDKWFO3v7iFyfRWjYrtShbLo/5Xj2FLv0zTQbsA7VUyaHLg
+	1wfgIbNJrBFBhCZJ+j9gF1f7dO+34s4KrlYh3mhW/VJ8ZTKkn7OnPONhzmqKUaht/ib4b52juME
+	KSJ0ohXNSDOKC40Hv8pP2kpZOUr8ALR0lXIFA1EPtGstc0zxB9gzeeow+iwdg5K04j1ufBnW7yx
+	NS4HYsXOXtirJ6IXitg33wb3vOE2J0wpKVS/Y8U3kisDQMas9c15vQYJRQjIz/yN2r7lkKJVzSQ
+	7ovTnKETG3x2uQLDPjPva6KOxc/9ajvBVFR3xypL51o84XDsS5TBv1fKt0+bRRddsfBPciMspxC
+	TtJH0sWqI2A1a82Xo+qLZuje5NVr+jSO5c2aIHzkFJb9DGciGVOo3FHOotmYfdTglmbOd87mJPg
+	NB3EUy27p1ctF0RDvxFzir3Qmpi9SsISsuq2yhVZNQWdTQ6tJ1/S9F30vQ8fD0YrqqW0LL1OITq
+	IbEb2+4yNfsWUy7eunM+CyjJgdPkRiyxbw86A6IVeqxIAKax8OsZScIkBRAjq99m08K3Js5dBOy
+	z2Kb3DOPR+lrDbso7VBJAj77Mi87KkxX4mUNJAIPHVi2M/fvdYROobPm4iRSPRQ/plnhJPtXyVd
+	isut4U6eWy9ty0w6jZOFFQ5dLiQLho1IfzjDKEpXqhZqM/qLDBTkgAAqAwx3Op8AOG2PWzGaK9e
+	r1AqqHnjmYTZmYWzX7ema8Lg==
+X-Received: by 2002:a17:907:661c:b0:c52:7015:5e88 with SMTP id a640c23a62f3a-c5675167f50mr128720166b.33.1797418839945;
+        Wed, 16 Dec 2026 03:00:39 -0800 (PST)
 Received: from thi-server.fritz.box (dslb-092-076-092-047.092.076.pools.vodafone-ip.de. [92.76.92.47])
-        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef5ec3sm69020966b.73.2026.12.16.03.00.37
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ef5ec3sm69020966b.73.2026.12.16.03.00.39
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:00:37 -0800 (PST)
+        Wed, 16 Dec 2026 03:00:39 -0800 (PST)
 From: Thilo Zirnstein <thi.zirnstein@gmail.com>
 To: michal.simek@amd.com,
 	andi.shyti@kernel.org
@@ -88,9 +88,9 @@ Cc: linux-arm-kernel@lists.infradead.org,
 	linux-kernel@vger.kernel.org,
 	Thilo Zirnstein <thi.zirnstein@gmail.com>,
 	Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
-Subject: [PATCH v5 1/2] i2c: i2c-xiic: fix clearing of bnb irq
-Date: Wed, 16 Dec 2026 12:00:31 +0100
-Message-ID: <20261216110032.351321-2-thi.zirnstein@gmail.com>
+Subject: [PATCH v5 2/2] i2c: i2c-xiic: fix waiting/clearing while atomic
+Date: Wed, 16 Dec 2026 12:00:32 +0100
+Message-ID: <20261216110032.351321-3-thi.zirnstein@gmail.com>
 X-Mailer: git-send-email 2.43.0
 In-Reply-To: <20261216110032.351321-1-thi.zirnstein@gmail.com>
 References: <20261216110032.351321-1-thi.zirnstein@gmail.com>
@@ -105,114 +105,77 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add a function to clear the bnb bit. It waits until all preconditions
-are met before clearing the bit, or times out. The maximum timeout
-is set to the minimum I2C start-condition hold time in standard mode,
-which is the upper bound for when the bnb bit should become set.
+Use non jiffies based waiting functions,
+if in atomic context.
 
 Reviewed-by: Shubhrajyoti Datta <shubhrajyoti.datta@amd.com>
+Acked-by: Michal Simek <michal.simek@amd.com>
+Suggested-by: Andi Shyti <andi.shyti@kernel.org>
 Signed-off-by: Thilo Zirnstein <thi.zirnstein@gmail.com>
 ---
- drivers/i2c/busses/i2c-xiic.c | 40 ++++++++++++++++++++++++++++-------
- 1 file changed, 32 insertions(+), 8 deletions(-)
+ drivers/i2c/busses/i2c-xiic.c | 30 +++++++++++++++++++++++++-----
+ 1 file changed, 25 insertions(+), 5 deletions(-)
 
 diff --git a/drivers/i2c/busses/i2c-xiic.c b/drivers/i2c/busses/i2c-xiic.c
-index ab7916745ad3..6f4128e3d1ae 100644
+index 6f4128e3d1ae..58c4ce8900c9 100644
 --- a/drivers/i2c/busses/i2c-xiic.c
 +++ b/drivers/i2c/busses/i2c-xiic.c
-@@ -233,6 +233,8 @@ static const struct timing_regs timing_reg_values[] = {
- #define XIIC_RESET_MASK             0xAUL
- 
- #define XIIC_PM_TIMEOUT		1000	/* ms */
-+/* timeout waiting for bus busy */
-+#define XIIC_BB_TIMEOUT_US	4
+@@ -237,6 +237,8 @@ static const struct timing_regs timing_reg_values[] = {
+ #define XIIC_BB_TIMEOUT_US	4
  /* timeout waiting for the controller to respond */
  #define XIIC_I2C_TIMEOUT	(msecs_to_jiffies(1000))
++/* timeout waiting for the controller to respond in micro seconds */
++#define XIIC_I2C_TIMEOUT_US	1000000
  /* timeout waiting for the controller finish transfers */
-@@ -394,6 +396,30 @@ static int xiic_wait_tx_empty(struct xiic_i2c *i2c)
- 	return 0;
+ #define XIIC_XFER_TIMEOUT	(msecs_to_jiffies(10000))
+ /* timeout waiting for the controller finish transfers in micro seconds */
+@@ -359,16 +361,28 @@ static inline void xiic_irq_clr_en(struct xiic_i2c *i2c, u32 mask)
+ 	xiic_irq_en(i2c, mask);
  }
  
-+static void xiic_clear_en_bnb(struct xiic_i2c *i2c)
++static int xiic_poll_rx_empty(struct xiic_i2c *i2c)
 +{
-+	u8 sr = 0, isr = 0;
-+	int ret;
++	if (xiic_getreg8(i2c, XIIC_SR_REG_OFFSET) &
++	    XIIC_SR_RX_FIFO_EMPTY_MASK)
++		return 1;
 +
-+	isr = xiic_getreg8(i2c, XIIC_IISR_OFFSET);
-+	if (!(isr & XIIC_INTR_BNB_MASK)) {
-+		xiic_irq_en(i2c, XIIC_INTR_BNB_MASK);
-+		return;
-+	}
-+
-+	ret = read_poll_timeout_atomic(xiic_getreg8, sr,
-+			sr & XIIC_SR_BUS_BUSY_MASK, 1, XIIC_BB_TIMEOUT_US, 0,
-+			i2c, XIIC_SR_REG_OFFSET);
-+
-+	if (ret) {
-+		dev_err(i2c->dev, "Failed to clear bnb\n");
-+		return;
-+	}
-+
-+	xiic_setreg8(i2c, XIIC_IISR_OFFSET, XIIC_INTR_BNB_MASK);
-+	xiic_irq_en(i2c, XIIC_INTR_BNB_MASK);
++	xiic_getreg8(i2c, XIIC_DRR_REG_OFFSET);
++	return 0;
 +}
 +
- /**
-  * xiic_setclk - Sets the configured clock rate
-  * @i2c: Pointer to the xiic device structure
-@@ -883,9 +909,6 @@ static irqreturn_t xiic_process(int irq, void *dev_id)
- 	}
+ static int xiic_clear_rx_fifo(struct xiic_i2c *i2c)
+ {
+-	u8 sr;
++	int rx_empty;
+ 	unsigned long timeout;
  
- 	if (pend & XIIC_INTR_BNB_MASK) {
--		/* IIC bus has transitioned to not busy */
--		clr |= XIIC_INTR_BNB_MASK;
--
- 		/* The bus is not busy, disable BusNotBusy interrupt */
- 		xiic_irq_dis(i2c, XIIC_INTR_BNB_MASK);
- 
-@@ -1030,7 +1053,7 @@ static void xiic_start_recv(struct xiic_i2c *i2c)
- 
- 		xiic_setreg16(i2c, XIIC_DTR_REG_OFFSET, val);
- 
--		xiic_irq_clr_en(i2c, XIIC_INTR_BNB_MASK);
-+		xiic_clear_en_bnb(i2c);
- 	} else {
- 		/*
- 		 * If previous message is Tx, make sure that Tx FIFO is empty
-@@ -1097,7 +1120,7 @@ static void xiic_start_recv(struct xiic_i2c *i2c)
- 
- 	if (i2c->nmsgs == 1)
- 		/* very last, enable bus not busy as well */
--		xiic_irq_clr_en(i2c, XIIC_INTR_BNB_MASK);
-+		xiic_clear_en_bnb(i2c);
- 
- 	/* the message is tx:ed */
- 	i2c->tx_pos = msg->len;
-@@ -1181,11 +1204,11 @@ static void xiic_start_send(struct xiic_i2c *i2c)
- 		/* Clear any pending Tx empty, Tx Error and then enable them */
- 		xiic_irq_clr_en(i2c, XIIC_INTR_TX_EMPTY_MASK |
- 				XIIC_INTR_TX_ERROR_MASK |
--				XIIC_INTR_BNB_MASK |
- 				((i2c->nmsgs > 1 || xiic_tx_space(i2c)) ?
- 				XIIC_INTR_TX_HALF_MASK : 0));
- 
- 		xiic_fill_tx_fifo(i2c);
-+		xiic_clear_en_bnb(i2c);
- 	} else {
- 		/*
- 		 * If previous message is Tx, make sure that Tx FIFO is empty
-@@ -1227,8 +1250,9 @@ static void xiic_start_send(struct xiic_i2c *i2c)
- 
- 		/* Clear any pending Tx empty, Tx Error and then enable them */
- 		xiic_irq_clr_en(i2c, XIIC_INTR_TX_EMPTY_MASK |
--				XIIC_INTR_TX_ERROR_MASK |
--				XIIC_INTR_BNB_MASK);
-+				XIIC_INTR_TX_ERROR_MASK);
++	if (i2c->atomic)
++		return read_poll_timeout_atomic(xiic_poll_rx_empty,
++				rx_empty, rx_empty, 10, XIIC_I2C_TIMEOUT_US,
++				0, i2c);
 +
-+		xiic_clear_en_bnb(i2c);
- 	}
+ 	timeout = jiffies + XIIC_I2C_TIMEOUT;
+-	for (sr = xiic_getreg8(i2c, XIIC_SR_REG_OFFSET);
+-		!(sr & XIIC_SR_RX_FIFO_EMPTY_MASK);
+-		sr = xiic_getreg8(i2c, XIIC_SR_REG_OFFSET)) {
+-		xiic_getreg8(i2c, XIIC_DRR_REG_OFFSET);
++	while (!xiic_poll_rx_empty(i2c)) {
+ 		if (time_after(jiffies, timeout)) {
+ 			dev_err(i2c->dev, "Failed to clear rx fifo\n");
+ 			return -ETIMEDOUT;
+@@ -383,6 +397,12 @@ static int xiic_wait_tx_empty(struct xiic_i2c *i2c)
+ 	u8 isr;
+ 	unsigned long timeout;
  
- 	i2c->prev_msg_tx = true;
++	if (i2c->atomic)
++		return read_poll_timeout_atomic(xiic_getreg32, isr,
++				isr & XIIC_INTR_TX_EMPTY_MASK, 10,
++				XIIC_I2C_TIMEOUT_US, 0, i2c,
++				XIIC_IISR_OFFSET);
++
+ 	timeout = jiffies + XIIC_I2C_TIMEOUT;
+ 	for (isr = xiic_getreg32(i2c, XIIC_IISR_OFFSET);
+ 		!(isr & XIIC_INTR_TX_EMPTY_MASK);
 -- 
 2.43.0
 
