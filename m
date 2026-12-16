@@ -1,101 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797407808;
-	b=0UCHq2ztBT1VhEOzFr8xUmjobZZDn4BOcv0kx1xv+fEd8Z5/A6mUOOOq75moFuQ/1WpW
-	 aV11ThYuSQUyBgmucB2EkutmmEJn8c0M5e11qW9noe99Qp17cxluVUH6LT17bJl9AwaD2
-	 JGNRaIt479ahvHVW2ZFZBWTMESPBbVBfYptXbtyaPbysNrmts0xJ7bD99IdB68Ze3ZZgf
-	 EW/TaPLeboT9zVuOcJA161Hk+jTVW0zZ58O23htKeRdJRXijSYiqYVm15eDH6oFiNGykn
-	 F8NEoDQikOYTDAmxHmx2ySFx1B6RbGOnSJE3VlXmY1ehpTKMy2ivHew4VMolMfw4IFg==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407808;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=MbGNVb8UFozWboDrqaV4rs+Sjs6Vwm3gDK8C/RKbSIg=;
-	b=m/Atm1GxkUKYqBHGhugI5vP1oUyZWmVs7QB4v3tQYoZZFUekyM1UV7yR7YDCpCk5aqJQ
-	 RvMl2TbKyZ9oHMCpBOaRsoJ1rTrOzT6hYhmmcDtVDqNpYVC6kiCgR7fI4Y3e2QnrpHyDJ
-	 6xo26w1ER9dGh8GExm3I+8UjvYHMPs6k+eyjudVz76oc/hFwxFcsV9isXYfum5WmQvdNB
-	 Iy+T+1p153FzyninxCIvN9tlv5bdUO3sh9FQwZf3xHcEE7HHFEm2E1QrV4HngvHGCVgOC
-	 lrM3B9S9ZcY0wohW12CzaEDwEF8Yg0i4pOAI0WPuHipIwiZWCIb1cV4P02YJnoby6AQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PPQacvzp;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
-Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=90.155.92.199
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797407811;
+	b=lmTjkP0XxKmPDaAm2mbAO5DncJhjl0E+OaFbAWCB3It3dg8nAluwnMphIgMzzWGUunMa
+	 43+HiO002dUEkQ/5Z8i2WLe2Zl9Q9EC2kTTzqfUtfG14SxGguo+dJeYUM2k1i0ofnPS7j
+	 HUF8FzQduD9dR+IardaElsHLv4MEoCXhZ8iTVPSDPd0C2BEdSHZA/FKKVCXPLpUaTxqzc
+	 VItOjrf0J91nrfPY24zMuA3pCrCkqzt5dqOhN1FWoLJCwclegHStR8jPlR3RpN1Gvs+ki
+	 bwgFNgxJ7sszxQ/PRPNNbuPXQ1P6o6FAnDP4Z201XdKIwOyV+7g1KsJwBFLn27AuAUQ==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407811;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To;
+	bh=kGIwNx+6aedQ8j6nR68gg4tItZZFgqvLEMNpKEv++FQ=;
+	b=XWCL/YXnxl4wL2KU/mocaOevl8uOX8XU7fpeGpP5VhlYHN24eHvYaxCwAJWncA++S3Te
+	 0EEbhQa8HM7GUmtD3J8RcjYxXg6nL+13X50/sNqPm/nyP4+XjKlDTHuqj/Gir7q/lndUS
+	 lxsXVvjY3lv+8cuNPINy0z5jPFrWoo3ALF+Tl4InnVJyEt/nsXMVF2hKduByL3Ol9uG1E
+	 7pqGhNXGt9C4ux1k3eVIp8838AkgM3FZ4tVXeasO4aHLjas3TenhUa6e0CpVgSCGuVolc
+	 /KQ+jTFqBUuwhUDUuRA1Co3xWiZllY/sK/aYAHMwJATDYhbd8yIrcOr6zxpZcgUEd2g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=infradead.org;
+	spf=pass smtp.mailfrom=infradead.org;
+	dkim=pass header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=HJLNjl5e;
+	arc=none smtp.remote-ip=90.155.92.199
+Received: from desiato.infradead.org (desiato.infradead.org [90.155.92.199])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E2F606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:56:47 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1E2F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B82C606A327;
+	Wed, 16 Dec 2026 07:56:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B82C606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=infradead.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=infradead.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PPQacvzp
-Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f01f296937so12944475ad.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:56:47 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797407807; cv=none;
-        d=google.com; s=arc-20260327;
-        b=qa+WQCmenNbolT8hIpN8xzvQhCd1E4XVBIrOj/6GGfE7gj2XnSVALUhdb9WDOCw0FC
-         blpnxF93g7IWN0i72SGL3fJaJ+m7WH6/5M9jeAJF24s0bu0TubH+tomszH5VNkapaDmm
-         S5YzIONC8npkkPa/r1ChtsdCQQL7Lugqil3PqXuIaWRBFCSiKMxzZEAF0l8MVfdJTaSX
-         KsZ6eCWI2eLX5Lp7yV/8lGi+Gz2Ze8E8Olz1t/oaWE4ZLeVEzQwQLmgBlMwVPpTK7UT2
-         06enY1BDn18VrTGn3NibMZws0HTX5DzvbZb0j7Wve0QGGrY0Uiu15XkPUWGv/gsftxX6
-         4MFA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=MbGNVb8UFozWboDrqaV4rs+Sjs6Vwm3gDK8C/RKbSIg=;
-        fh=ENBlJLAvxD+tYmGofEOqGY1HNAt8XrC3r8q1Ydvrx4c=;
-        b=RQz7tkJArLzAlRI7gRLQC9Akv/pJyGvJNfTMxJKtffmCvnhGGQgNP5a6HaS3NvH2eb
-         l9Yg5mErKEljBJPAc4+VpUXje/8ZshUy5fk9HiLeJUc0PJFytqbbfiMPVb449HyUuewu
-         +qgO19slOamjnnHGiCoLg+IKqelAyM7WqtsFCA48pY82ApTgbgBynEDWDEjK+wwz16fq
-         vPPaNvUa1kNMLOF2+m2LZj2OVN1ZUUpsAFapEh8TUQs4Qyvy1LQY9BsH3sS4TRb0yoGC
-         I1bKN/euRCFsWGP91OJa/HVsER+0YkrkhRecsK8YwKtUOHc30LUh1jn9ZYj0PjI+G8ZP
-         z6Yg==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797407807; x=1798012607; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=MbGNVb8UFozWboDrqaV4rs+Sjs6Vwm3gDK8C/RKbSIg=;
-        b=PPQacvzpY3RD3Po5myj5Cyqp7urhxkfLQ/EkjJA4TuSg3QwBHfqUz1DJeE56HRYjDn
-         buNC7Y56uXU63gLBp5JR7oQ6xbYdX/QbtyI5HF4yDks/UaXAJLk/YFxTUB8bQ5+u42Yd
-         fmOFOqIASAZfgiXOlqGhnt9A4BaVR/+jlqIatlkUenuIifT7hv28vGRlnhcXiN9BBwhh
-         U68ShiQpgkgNVFqHOSzzUXxfde29vGNMEXD5I4Afk/vrK/ldsNpoMYPbon51SsSTcqb6
-         zg7YOoUBq+WUaJhbEpv0/eJOp6BAMwNdkjn2SN6ViNjzY4GwZkvpkTHiyBa7siRfyYxZ
-         uNSw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797407807; x=1798012607;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=MbGNVb8UFozWboDrqaV4rs+Sjs6Vwm3gDK8C/RKbSIg=;
-        b=bQPiyF5MCsWlAnTzHlJDlrI1dQsfiEwoVFYfXDYVSNtWYfaQB0xmdR9faUpKvXAEv2
-         h/vG/F5Nsc+d4oNzRr9ubJhWXWNC9Fd67MPRL04WDX7HWXHPn4Jstl2etM79nDk9P22T
-         A5Aj2OECE/1PMBXwzi/I1VsjfZiURsFA2zdS+A0VkdgJpUMrS+L+G2XHPOaCQf/aL0mj
-         MFfIZKzL+Ltch/Q8xrJfIx+FxPRQxFeREKcepeft/HUwytzM6OlKDwa7jQFnFV+loTg5
-         MTwt2wTBHb3w/erOqS8v13lNxJmVup37k+jI/0IV2Btond+rJpOSMUUJb1b+cfseypTK
-         bJjQ==
-X-Forwarded-Encrypted: i=1; AL+hErHaUYHzDkLC6ZjPg8i2nem94FXcgSZ821oNFAwHjggAAUyPtJcQNqMgXR6z3LBNPbifJXUxEgCddUcaNC4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uElwmLCKuhwj2kNcxNv17vYKeN6wD8dsFDtR76flhoKo5V81SiW
-	zMxMiWzuKGERWiyvpudNyziv9g2Y8kvqu4mUy03Q7oVJHIhdNhEbdwJsi2Q+q23xBK4hvMc6m62
-	YUOQoK71Y/M0Crd49sR33FhKDArRqdLE=
-X-Gm-Gg: AZFdTZdyirrxIwIpyJLZigBVj2WoIJOwW85KCD1LxVpXVOcE8ecPc1uc6zBYnNMMH3R
-	8HzU0TtNQ372djPFOd1KW5rXJynypWdDLf/DgVoCmpwTkeoRRax6pejImuSW84fBe6hG/Vns17m
-	ejeDMEY5zEvaqTeJYGgVz3TOgThsYqeP2gcuyqs/wM4JGbGSiy81gUDtK9CAOIhqcguzbIpL+OE
-	+9qAM265/gf5AemkfMeojdbVpazLCXUEPYwWiup0pvPtnseFdON5ctpI5zxE3olYwatK8UL9iTx
-	o4dV8qkwFPnbNvRbxoWnUHbDGM6899k0HcYkWWlQSmRWzPT9NUjxJU7PxJsHGNUV8FndfT3XVtl
-	J/y5zeYPtv1Fl0J0+CtWWUyou9CQE04SOSoxPpd3sFRcNO2grw0TKsWyZ7MZkifO+H2NUM/uy0Y
-	O/F6fMqFeIae7yYg==
-X-Received: by 2002:a17:903:94b:b0:2f5:2098:999c with SMTP id
- d9443c01a7336-2f520989a75mr14180185ad.10.1797407807028; Tue, 15 Dec 2026
- 23:56:47 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=infradead.org header.i=@infradead.org header.a=rsa-sha256 header.s=desiato.20200630 header.b=HJLNjl5e
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=infradead.org; s=desiato.20200630; h=In-Reply-To:Content-Type:MIME-Version:
+	References:Message-ID:Subject:Cc:To:From:Date:Sender:Reply-To:
+	Content-Transfer-Encoding:Content-ID:Content-Description;
+	bh=kGIwNx+6aedQ8j6nR68gg4tItZZFgqvLEMNpKEv++FQ=; b=HJLNjl5e7XwfVf5hjBx4I4a3jp
+	P/W2mScBDcKED3+J097CSos2kWiKfKEPtdTxWwvUMboAFTlDJRKHeFgExDB1vd/dwbRLNcnmFeDLi
+	+AT/16wi8ZsOk6sYV1Kc7MPajt+seyfjmGlGRfrDnVcrR9iP7CtbRE5EkHu31QiHQTNJi1PzKFLv2
+	IRTBM0HnHetGJB2ALtVOdIN6XY8EHVtYWlPREhVnDZyVGmnE33qKMpc9pzx7IbAEArQ96m9Jv2eRs
+	1iVvaq8sgJ7RYr4siWL0LYFZr9eJymhJ1LpQmGDKHdCYY9y+3zxeRsVKdwCXrpNKHq39oGCoujc6Z
+	DYvTYw+A==;
+Received: from 77-249-17-252.cable.dynamic.v4.ziggo.nl ([77.249.17.252] helo=noisy.programming.kicks-ass.net)
+	by desiato.infradead.org with esmtpsa (Exim 4.100.1 #2 (Red Hat Linux))
+	id 1xdjsK-00000006IK0-0lgl;
+	Wed, 16 Dec 2026 07:56:36 +0000
+Received: by noisy.programming.kicks-ass.net (Postfix, from userid 1000)
+	id ED951300462; Wed, 16 Dec 2026 08:56:33 +0100 (CET)
+Date: Wed, 16 Dec 2026 08:56:33 +0100
+From: Peter Zijlstra <peterz@infradead.org>
+To: Sebastian Andrzej Siewior <bigeasy@linutronix.de>
+Cc: Juri Lelli <juri.lelli@redhat.com>, linux-kernel@vger.kernel.org,
+	cgroups@vger.kernel.org, rcu@vger.kernel.org,
+	linux-doc@vger.kernel.org, Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Dietmar Eggemann <dietmar.eggemann@arm.com>,
+	Steven Rostedt <rostedt@goodmis.org>,
+	Ben Segall <bsegall@google.com>, Mel Gorman <mgorman@suse.de>,
+	Valentin Schneider <vschneid@redhat.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	luca abeni <luca.abeni@santannapisa.it>,
+	Yuri Andriaccio <yurand2000@gmail.com>,
+	Yuri Andriaccio <yuri.andriaccio@santannapisa.it>,
+	"Paul E. McKenney" <paulmck@kernel.org>,
+	Frederic Weisbecker <frederic@kernel.org>,
+	Neeraj Upadhyay <neeraj.upadhyay@kernel.org>,
+	Joel Fernandes <joelagnelf@nvidia.com>,
+	Josh Triplett <josh@joshtriplett.org>,
+	Boqun Feng <boqun@kernel.org>, Uladzislau Rezki <urezki@gmail.com>,
+	Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+	Lai Jiangshan <jiangshanlai@gmail.com>,
+	Zqiang <qiang.zhang@linux.dev>, Davidlohr Bueso <dave@stgolabs.net>,
+	Tejun Heo <tj@kernel.org>, Johannes Weiner <hannes@cmpxchg.org>,
+	Michal =?iso-8859-1?Q?Koutn=FD?= <mkoutny@suse.com>,
+	Qais Yousef <qyousef@layalina.io>,
+	John Ogness <john.ogness@linutronix.de>,
+	Andrea Righi <arighi@nvidia.com>
+Subject: Re: [PATCH v6 0/7] sched: RT throttling cleanup and a bit of
+ documentation
+Message-ID: <20261216075633.GE2160990@noisy.programming.kicks-ass.net>
+References: <20261211-sched_dl-v6-0-0ccc98cd8c98@linutronix.de>
+ <ayAi8h2b7k2cZ1m_@jlelli-thinkpadt14gen4.remote.csb>
+ <20261215135710.no0iC4m5@linutronix.de>
+ <ayFIGU9coY0p4EoV@jlelli-thinkpadt14gen4.remote.csb>
+ <20261215140421.GD2160990@noisy.programming.kicks-ass.net>
+ <20261215141556.TA42_0KW@linutronix.de>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,76 +99,45 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261215135626.83592-1-kartikpanesar@gmail.com>
- <20261215223110.GA2617130@bhelgaas> <CAFgmXy0r=dav7xM+EkrY9p28uUyEQ9V6bzXCU6qNf+u91J=EkA@mail.gmail.com>
-In-Reply-To: <CAFgmXy0r=dav7xM+EkrY9p28uUyEQ9V6bzXCU6qNf+u91J=EkA@mail.gmail.com>
-From: Kartik Panesar <kartikpanesar@gmail.com>
-Date: Wed, 16 Dec 2026 13:26:35 +0530
-X-Gm-Features: Aa3M54q1Ss3Smbm3AG3vZa4d3he6ZxCIZ6gfaHoyW0haI0_UVlBxGzKW_3EYMt0
-Message-ID: <CAFgmXy2tC+nOKWS44zXrP9oYO+=sdvkdHVJ52FYMJsGPvLPjRg@mail.gmail.com>
-Subject: Re: [PATCH] PCI: Fix unused variable warning in pci_class() with CONFIG_PCI_IOV=n
-To: Bjorn Helgaas <helgaas@kernel.org>
-Cc: Bjorn Helgaas <bhelgaas@google.com>, Logan Odell <loganodell@google.com>, 
-	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261215141556.TA42_0KW@linutronix.de>
 
-Yes, it does. Sorry for the noise.
+On Tue, Dec 15, 2026 at 03:15:56PM +0100, Sebastian Andrzej Siewior wrote:
+> On 2026-12-15 15:04:21 [+0100], Peter Zijlstra wrote:
+> > On Tue, Dec 15, 2026 at 03:00:57PM +0100, Juri Lelli wrote:
+> > 
+> > > > 
+> > > > I am all for it if the interface suits everyone. Not sure if we want to
+> > > > move both interfaces at once or one after the other. But they look
+> > > > reasonable enough to pick them for the v8.
+> > > 
+> > > Not sure either. Would be nice to hear what Peter and others think about
+> > > it.
+> > 
+> > I wanted to sit on the debugfs interface until we get that whole
+> > rt-on-deadline-server thing sorted. By then we'll hopefully have a
+> > better idea of what our interface requirements actually are.
+> 
+> What do you mean by that? Don't we have this already as the fair-server
+> or do I miss something?
 
-Thanks,
-Kartik
+That all lives in /debugfs and is per cpu. This is one global control
+and then we get cgroup controls that are looking to be a single file
+where you can write granular (read per-cpu) or global things into.
+Something we can probably use for the fair/ext servers too.
 
-On Wed, Dec 16, 2026 at 1:17=E2=80=AFPM Kartik Panesar <kartikpanesar@gmail=
-.com> wrote:
->
-> Yes, it does. Sorry for the noise.
->
-> Thanks,
-> Kartik
->
-> On Wed, Dec 16, 2026 at 4:01=E2=80=AFAM Bjorn Helgaas <helgaas@kernel.org=
-> wrote:
->>
->> On Tue, Dec 15, 2026 at 07:26:26PM +0530, Kartik Panesar wrote:
->> > Commit <ae43799529c4> ("PCI/IOV: Read VF config values that need not
->> > match PF") added a 'rev' variable in function scope in pci_class(), bu=
-t
->> > it is only used inside the CONFIG_PCI_IOV block. Witch CONFIG_PCI_IOV
->> > disabled, this triggers -Wunused-variable, which fails the build when
->> > CONFIG_WERROR=3Dy.
->> >
->> > Move the decleration into the block that uses it.
->> >
->> > Fixes: ae43799529c4 ("PCI/IOV: Read VF config values that need not mat=
-ch PF")
->> > Signed-off-by: Kartik Panesar <kartikpanesar@gmail.com>
->>
->> I'm confused.  Doesn't ae43799529c4 already include the change you
->> propose?
->>
->> https://git.kernel.org/linus/ae43799529c4
->>
->> > ---
->> >  drivers/pci/probe.c | 3 ++-
->> >  1 file changed, 2 insertions(+), 1 deletion(-)
->> >
->> > diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
->> > index 833ce364f880..ee35d83bba6f 100644
->> > --- a/drivers/pci/probe.c
->> > +++ b/drivers/pci/probe.c
->> > @@ -1899,10 +1899,11 @@ int pci_cfg_space_size(struct pci_dev *dev)
->> >  static u32 pci_class(struct pci_dev *dev)
->> >  {
->> >       u32 class;
->> > -     u8 rev;
->> >
->> >  #ifdef CONFIG_PCI_IOV
->> >       if (dev->is_virtfn) {
->> > +             u8 rev;
->> > +
->> >               if (pci_read_config_byte(dev, PCI_REVISION_ID, &rev))
->> >                       rev =3D 0;
->> >               return (dev->physfn->class << 8) | rev;
->> > --
->> > 2.56.1
->> >
+It would be nice; if we're going to break things (like moving procfs to
+sysfs will be) to make sure they're all aligned.
+
+Also, at this point I'm not sure what remains of the global setting
+beyond perhaps disabling bandwidth control entirely -- ideally we'd get
+rid of that option and limit it to inside a server.
+
+This then completely removes the need for this global knob.
+
+Anyway, once we have all the pieces in place, we should look at what the
+full interface actually should look like.
+
+Have all the various server controls take the same format; remove
+redundant settings, etc.
