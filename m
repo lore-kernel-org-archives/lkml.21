@@ -1,90 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.92.39.34
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415325;
-	b=OkvLtCPf+kst5FFSZQcbGhQ5ZSDSv0Wl/SzIy1ZyzQn7SWKsubg5ck5aZw/uBZnsxZb1
-	 k6bGilXDPkB1qmMSUYX4+EsnLi5Mjplbr5Ngz6PZANwriCOnwR9I+4dy7lprkSGNlnZ1+
-	 Q5Mt1fzbi/lnvO43OdZjhcZAJAlu7OYKm5FSW+bUKIPLEbZDPie4KeFkOe4CAIoDiMZ+7
-	 1xlVSiqiIfMBaU9Fi1pyhSmajdWjDpXBm/S1cQ1ZniccuAeV4auJNIc/Ek1dldtdMRPT+
-	 qFQCsWeaAeVeHYsCNWUbqUmZ+ARCTZgk9AP2/hNoNvpI28l0ngUy+ray1nJff8xX4+A==
+	t=1797415332;
+	b=aELYfu+ZSiXMabvfEQngJuJk9CXOK7OJp3lH3lBVwwzTCpi4MEDM/juTQVLRv0uvMi7w
+	 Y263M1PjjakLw4fa8OfiLGglCBVU59/3duUCrztHrRYh9a2X+dQ+rzbf6ExZ+L+bHILwF
+	 IMcV7lEjN+VBHtagraQqezXvwJ4uSdEjy9ERklKaX5KRPxKxJvhMaP+AaJzubF0JuUFl8
+	 XtQTcokc06c2/+417ewSNGj6bjkULZgm3cxPVvdj8uBWb6HxXTytBSa0ty5xRWtaScNJd
+	 AQR698GOnLrjI6AwT4OJJ6HMfnYsCDGN/1QJT2gSY5fkqeyvzpvVHNlJLVeS09o6qhA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415325;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=DjWfuBH/xzxXyU12hTzUgpg2hTQOhdR7OQIo4j0gVeA=;
-	b=sghzjsjPcLyJfS1tcqlnTKFGDJqWkKhOxyVnM/OmZb7GfbWm0nKhoQteuAJUR5IT2GTy
-	 nvHag77drjRHcdD+Z8tBk3rTfmaoOuDmZjZMQv5muLAY+Mssi8JkX84Vhhlzp+7wY/PgU
-	 qgd/KCZs7awkCL+HxHZel0eGC2sk4gxhuS/opxn7rH4YAuPlmDpDwwbZuQ/FErMldVPrd
-	 g8OjmiMKhSCIeaS3LiGOagHivAPnHraazlXa3DOVu5y3nXIimsUGKpbSZ4fB8yqP9WE93
-	 tWdah6Cftwi41dULdZSQR+UrFUG9jDpuje73a+cIDDKJS8leFvupjF73B3f5dxnjd/A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415332;
+	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
+	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
+	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
+	bh=NBYenWHYHsZwLdzYuanrk2tMkjgcJoTVrZwqemEISzE=;
+	b=GZd6K+isvmRfpZl9cC4iOViPkxW6GeWmEKv0/DzkhmPDzbRYRAD9CiYHK5QCaiGXAno5
+	 85P98g25JwYdfjbHFdvHPkENvGoXMB37Z84HpgoGPMi3QNKm54dHYZPkfAftNO9TQFYSc
+	 9VvQELsTUXbYMGZDnn9NS6XdJC83/1D1xYs9fy6Puol5UxkV1bAyKs/qn6ZylCmWGYzG0
+	 Py/mFr6+mAKF6w4w/CQbz4btftygTT0HOsL4rnl3eyaJmXohEtn4tsga9dSj+WkO1ZSXG
+	 Xw1oP21wap9DBCGMNA3aKkov7iQnV+d8oa6grGs2d9RGph3+tTHq5rlOm8UWUKK2AnQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="q/WMQX5H";
-	arc=none smtp.remote-ip=44.246.68.102
-Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
+	dmarc=pass header.from=airkyi.com;
+	spf=pass smtp.mailfrom=airkyi.com;
+	dkim=pass header.d=airkyi.com header.i=@airkyi.com header.a=rsa-sha256 header.s=altu2504 header.b=gwbutT0Z;
+	arc=none smtp.remote-ip=54.92.39.34
+Received: from smtpbgjp3.qq.com (smtpbgjp3.qq.com [54.92.39.34])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06620606A327;
-	Wed, 16 Dec 2026 10:02:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06620606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8AE0606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:02:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8AE0606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=airkyi.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=airkyi.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=q/WMQX5H
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797415325; x=1828951325;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=DjWfuBH/xzxXyU12hTzUgpg2hTQOhdR7OQIo4j0gVeA=;
-  b=q/WMQX5H77KB9W/mqn3iEx4j3HKKbnAjMqRY91GasfMHgwnVuyQGrOnF
-   WsgI+Ho50Sb1trXsXyVdUGUgyKfWernIZSgN29lj7EqUmZE2MdOIZBnQc
-   /tjPeW1JHe9hliKaBn56dwlbphZEoI70STOkM3HxoVksfYpA0g2EiTkte
-   Si7WPeEv323SW3pl+vWLcUHlSuO8GUVWV8OWsO8IBHNak5VipOpuRSlfm
-   7mJ6XA+6J+yie6nKxepnQO0i0jp5EAFzVCqqDugkcuUCO6Ur3ifWdGvrv
-   krIjuzYEXrYiIglhztGrMLhv6KmvZldTC1b2miA4F2szcAlgrwga2I3HJ
-   A==;
-X-CSE-ConnectionGUID: 7xZZ9D+LRHum0DmD9QpZqQ==
-X-CSE-MsgGUID: +V+yDSqqT36+NpdsHSYrqQ==
-X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="37044874"
-Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
-  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:02:04 +0000
-Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:9031]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.26.220:2525] with esmtp (Farcaster)
- id e781d9ba-9f98-470e-b08e-3c0d0f318200; Wed, 16 Dec 2026 10:02:04 +0000 (UTC)
-X-Farcaster-Flow-ID: e781d9ba-9f98-470e-b08e-3c0d0f318200
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:02:03 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:01:59 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
-	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
-	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
-	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 11/40] nitro_enclaves: Add NE_ENCLAVE_PCIE_MODE launch flag
-Date: Wed, 16 Dec 2026 09:54:47 +0000
-Message-ID: <1b6515914e825089a5dcdfe884a461b4965f67a0.1797067767.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062402.git.graf@amazon.com>
-References: <cover.1797062402.git.graf@amazon.com>
+	dkim=pass (1024-bit key) header.d=airkyi.com header.i=@airkyi.com header.a=rsa-sha256 header.s=altu2504 header.b=gwbutT0Z
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=airkyi.com;
+	s=altu2504; t=1797415200;
+	bh=NBYenWHYHsZwLdzYuanrk2tMkjgcJoTVrZwqemEISzE=;
+	h=From:Date:Subject:MIME-Version:Message-Id:To;
+	b=gwbutT0ZosJ/Dc/pxdIKAopcJCW5LP2C2uEdHzdsPQtn9an11Et1eLx1w2AmYRCna
+	 4bhLr5duLzsf+E5nYbameWE51v3rdVG9UtUDILzGnMrnk89xmeDbi7G4Zdo5IYUXrL
+	 A9TSPVaB8WJ8t31xPC9yQcB6JoZBXXpWisB2yTtA=
+X-QQ-mid: esmtpsz11t1797415198t364a4b63
+X-QQ-Originating-IP: EXyJrtVpKrCRVsYh+95yEYkQhkjFHSbnO1cvxn+novQ=
+Received: from [127.0.1.1] ( [58.22.7.114])
+	by bizesmtp.qq.com (ESMTP) with 
+	id ; Wed, 16 Dec 2026 17:59:56 +0800 (CST)
+X-QQ-SSF: 0000000000000000000000000000000
+X-QQ-GoodBg: 0
+X-BIZMAIL-ID: 2416611850065881258
+From: Chaoyi Chen <kernel@airkyi.com>
+Date: Wed, 16 Dec 2026 17:59:55 +0800
+Subject: [PATCH] drm/rockchip: vop2: Fix gamma LUT update on rk3576
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,190 +61,84 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-rk3576-gamma-v1-1-79504fa23ac5@rock-chips.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/6tWKk4tykwtVrJSqFYqSi3LLM7MzwNyDHUUlJIzE
+ vPSU3UzU4B8JSMDIzNDI0Mz3aJsY1NzM930xNzcRF1jA3PTZAtjwyRjQ0sloJaCotS0zAqwcdG
+ xEH5xaVJWanIJyAyl2loA3kjzaXAAAAA=
+X-Change-ID: 20261216-rk3576-gamma-3075c831b319
+To: Sandy Huang <hjc@rock-chips.com>, 
+ =?utf-8?q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, 
+ Andy Yan <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
+Cc: dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org, 
+ linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+ Chaoyi Chen <chaoyi.chen@rock-chips.com>
+X-Mailer: b4 0.16.0
+X-QQ-SENDSIZE: 520
+Feedback-ID: esmtpsz:airkyi.com:qybglogicsvrgz:qybglogicsvrgz6b-0
+X-QQ-XMAILINFO: MMnP0fEUKo/hf9P41wr8EK/Dj2qZa8TWsX0iQGHlWyEVM7oEzopiQJpw
+	TzJWyDQvcCHycnbOut4feNtaBZZ88sAjzv687uO5oS5SqoQuAey7iIdaE6erCcFudoVXy4X
+	Zc7m6FYFwKbLztPlyBA3v0JuxEDPBwWbuePMKt6oKyvbmtUUjrOdG0s5DKJRBxfMybwrNci
+	Z2Tgwo0Ywj5dFruvgZy3fEG3irTyWIbvsMoVBxT2t5f9UcukASf27LLHuXlk2I7GcQ6JRDQ
+	UsRpPCYH5ioDF3XSp/sKF54I0XmGogTUCtHm+4BKa1K+sjTdjKCYklR83zp0z+N2Nu50EiO
+	KictYw9jV2erLNBkfs6egHQIIdej74QmEdN60p34wYGt2yGONE6olAVSBsHXI0e4014uwi9
+	bAdaIKBzhw2f/tOW2hY0dx5vglch+vVYjWdxbfJe6tV6Q9PVMEYrrhMbUAt9yG6ACQL6kQU
+	CRLMXWf2oWNCbGqvqgBGVJKVbK5Ed5WHylM0StLVW2S+ZM4+uZd7MOuRjGZKA/Kb6HBBRx0
+	NaPvxVzlmyyX6Ydb4w5wMKSIlkXBfkb4dIimchaBXYAeYKwkMfx4Z74hEp24LVIK1sB6SPR
+	11/W1D1fUBRfCQIKTJdeL/d0yxieOE9KfbgH0rV1ymwZlZYDIMB+LNMZVo15R5g9vNR5zqW
+	oMJfnMJJtQTOJtf2xg+hxbIGv9MHSBMZYLph7u8DhMdUm9JIK4fqIlmpduNa80JrTnrM5GM
+	3jFJTv7L1rFSTXwqQ7eHITa5sxQWQDf/IHjhmDd+CnrAFxSRF9gNLvnIC5Lcftvbuz+61S4
+	giqG9CBA9r+BuqeB7+9VtMzRRmXJLrhCB8am1H0+5vh8eHxfcIvf13yVjKoS6WgH7qc+mYX
+	5vEDzZ9wrO8cmDCILtrKAMpJ113jKnVSudlcy4XH8oXXUajmYbSLVB+lCiybQMdn4d3Aeq+
+	obtntMidk2rjsC10e3PkIKM29EysMdParQQFICkdZcM7TiYbbg3bkJpyO
+X-QQ-XMRINFO: OWPUhxQsoeAVwkVaQIEGSKwwgKCxK/fD5g==
+X-QQ-RECHKSPAM: 0
 
-Nitro Sandboxes give their guest virtio devices that the parent
-provides, on a PCIe bus. The hypervisor sets up that bus when it
-allocates the slot, so user space asks for it with a launch flag.
+From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 
-Define NE_ENCLAVE_PCIE_MODE, the first launch flag, and forward it in
-SLOT_ALLOC. struct slot_alloc_req gains a flag word, and at offset 0,
-over the unused field, a payload_version byte that tells the device to
-read it. We send version 1 when a flag is set, and the all-zero request
-of today otherwise. Remember the flags a slot was allocated with in
-ne_enclave->launch_flags, so that later ioctls can ask how the slot was
-made.
+On rk3576, LUT_PORT_SEL register has a write mask, so we need to set
+it at the same time when writing.
 
-A device that takes launch flags publishes a vendor-specific PCI
-capability. A device that predates them ignores the flag word and
-allocates a plain slot, so refuse a launch flag with -EOPNOTSUPP on a
-device without the capability.
-
-Signed-off-by: Alexander Graf <graf@amazon.com>
+Fixes: 944757a4cba6 ("drm/rockchip: vop2: Add support for rk3576")
+Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
 ---
-v1 -> v2:
+It seems KDE Plasma likes to use an Identity LUT on my machine,
+which would cause incorrect color output before this patch.
 
-  - Record the launch flags in the enclave here, not in the direct mode patch
+Sorry I didn't catch this earlier.
+---
+ drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
 
- drivers/virt/nitro_enclaves/ne_misc_dev.c | 21 ++++++++++++++++++++-
- drivers/virt/nitro_enclaves/ne_misc_dev.h |  4 ++++
- drivers/virt/nitro_enclaves/ne_pci_dev.h  | 23 +++++++++++++++++++++--
- include/uapi/linux/nitro_enclaves.h       | 14 ++++++++++++++
- 4 files changed, 59 insertions(+), 3 deletions(-)
+diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+index 76d151b8bc52..704537aa9d24 100644
+--- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
++++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
+@@ -1615,8 +1615,12 @@ static void vop2_crtc_atomic_set_gamma_seamless(struct vop2 *vop2,
+ 						struct vop2_video_port *vp,
+ 						struct drm_crtc *crtc)
+ {
+-	vop2_writel(vop2, RK3568_LUT_PORT_SEL,
+-		    FIELD_PREP(RK3588_LUT_PORT_SEL__GAMMA_AHB_WRITE_SEL, vp->id));
++	u32 sel = FIELD_PREP(RK3588_LUT_PORT_SEL__GAMMA_AHB_WRITE_SEL, vp->id);
++
++	if (vop2->version == VOP_VERSION_RK3576)
++		sel |= RK3588_LUT_PORT_SEL__GAMMA_AHB_WRITE_SEL << 16;
++
++	vop2_writel(vop2, RK3568_LUT_PORT_SEL, sel);
+ 	vop2_vp_dsp_lut_enable(vp);
+ 	vop2_crtc_write_gamma_lut(vop2, crtc);
+ 	vop2_vp_dsp_lut_update_enable(vp);
 
-diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-index 9b0b31ab6214d..454b3af03e0a8 100644
---- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
-+++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
-@@ -2599,13 +2599,30 @@ static int ne_create_vm_ioctl(struct ne_pci_dev *ne_pci_dev, u64 flags,
- 	int rc = -EINVAL;
- 	struct slot_alloc_req slot_alloc_req = {};
- 
--	if (flags) {
-+	if (flags & ~(u64)NE_ENCLAVE_PCIE_MODE) {
- 		dev_err_ratelimited(ne_misc_dev.this_device,
- 				    "Unknown launch flag bit set 0x%llx\n", flags);
- 
- 		return -NE_ERR_INVALID_FLAG_VALUE;
- 	}
- 
-+	/*
-+	 * A device that takes launch flags publishes a vendor-specific
-+	 * capability. One without it takes no launch flags and would allocate a
-+	 * slot without the properties they ask for.
-+	 */
-+	if (flags && !pci_find_capability(ne_pci_dev->pdev, PCI_CAP_ID_VNDR)) {
-+		dev_err_ratelimited(ne_misc_dev.this_device,
-+				    "Device takes no launch flags\n");
-+
-+		return -EOPNOTSUPP;
-+	}
-+
-+	if (flags) {
-+		slot_alloc_req.payload_version = 1;
-+		slot_alloc_req.flags = flags;
-+	}
-+
- 	mutex_lock(&ne_cpu_pool.mutex);
- 
- 	for (i = 0; i < ne_cpu_pool.nr_parent_vm_cores; i++)
-@@ -2627,6 +2644,8 @@ static int ne_create_vm_ioctl(struct ne_pci_dev *ne_pci_dev, u64 flags,
- 	if (!ne_enclave)
- 		return -ENOMEM;
- 
-+	ne_enclave->launch_flags = flags;
-+
- 	mutex_lock(&ne_cpu_pool.mutex);
- 
- 	ne_enclave->nr_parent_vm_cores = ne_cpu_pool.nr_parent_vm_cores;
-diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.h b/drivers/virt/nitro_enclaves/ne_misc_dev.h
-index 8325550a9cb90..3afc4ed785c76 100644
---- a/drivers/virt/nitro_enclaves/ne_misc_dev.h
-+++ b/drivers/virt/nitro_enclaves/ne_misc_dev.h
-@@ -116,6 +116,9 @@ struct ne_mem_region {
-  * @id:				Id of this enclave, unique for the lifetime of the
-  *				driver, recorded in an %NE_ALLOC_MEMORY allocation
-  *				as the enclave it was made for.
-+ * @launch_flags:		The launch flag word the slot was allocated with,
-+ *				as %NE_CREATE_VM2 received it. Read to answer a
-+ *				later call the way the slot was asked for.
-  * @max_mem_regions:		The maximum number of memory regions that can be
-  *				handled by the hypervisor.
-  * @mem_regions_list:		Enclave user space memory regions list.
-@@ -146,6 +149,7 @@ struct ne_enclave {
- 	wait_queue_head_t	eventq;
- 	bool			has_event;
- 	u64			id;
-+	u64			launch_flags;
- 	u64			max_mem_regions;
- 	struct list_head	mem_regions_list;
- 	u64			mem_size;
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-index 403d941829933..db6e5b3179ab3 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-@@ -7,12 +7,14 @@
- #define _NE_PCI_DEV_H_
- 
- #include <linux/atomic.h>
-+#include <linux/build_bug.h>
- #include <linux/list.h>
- #include <linux/mutex.h>
- #include <linux/pci.h>
- #include <linux/pci_ids.h>
- #include <linux/rwsem.h>
- #include <linux/sched.h>
-+#include <linux/stddef.h>
- #include <linux/wait.h>
- 
- /**
-@@ -176,12 +178,29 @@ struct enclave_stop_req {
- 
- /**
-  * struct slot_alloc_req - SLOT_ALLOC request.
-- * @unused:	In order to avoid weird sizeof edge cases.
-+ * @payload_version:	Wire version at offset 0. Zero is the value a driver
-+ *			without launch flags leaves here, and tells the device
-+ *			to disregard @reserved and @flags. 1 means @flags is
-+ *			valid.
-+ * @reserved:		Alignment padding between @payload_version and
-+ *			@flags. Zero.
-+ * @flags:		Launch flag word from NE_CREATE_VM2, valid when
-+ *			@payload_version >= 1.
-  */
- struct slot_alloc_req {
--	u8	unused;
-+	u8	payload_version;
-+	u8	reserved[3];
-+	u32	flags;
- };
- 
-+/*
-+ * The device picks these fields out of the payload by offset, so a change
-+ * to the layout here changes the SLOT_ALLOC wire format.
-+ */
-+static_assert(sizeof(struct slot_alloc_req) == 8);
-+static_assert(offsetof(struct slot_alloc_req, reserved) == 1);
-+static_assert(offsetof(struct slot_alloc_req, flags) == 4);
-+
- /**
-  * struct slot_free_req - SLOT_FREE request.
-  * @slot_uid:	Slot unique id mapped to the slot to free.
-diff --git a/include/uapi/linux/nitro_enclaves.h b/include/uapi/linux/nitro_enclaves.h
-index 51ee0ec411981..53425c7cf4a26 100644
---- a/include/uapi/linux/nitro_enclaves.h
-+++ b/include/uapi/linux/nitro_enclaves.h
-@@ -46,6 +46,18 @@
-  */
- #define NE_CREATE_VM			_IOR(0xAE, 0x20, __u64)
- 
-+/**
-+ * DOC: NE_CREATE_VM2 launch flags
-+ */
-+
-+/**
-+ * NE_ENCLAVE_PCIE_MODE - Allocate a slot with a PCIe bus. The
-+ *			  hypervisor selects PCIe backing for the slot at
-+ *			  SLOT_ALLOC time, so a caller that wants it asks
-+ *			  for it here and not at enclave start.
-+ */
-+#define NE_ENCLAVE_PCIE_MODE		(1u << 6)
-+
- /**
-  * struct ne_create_vm_args - NE_CREATE_VM2 argument (in / out).
-  * @flags:	Launch flags (in). Flags select properties of the
-@@ -82,6 +94,8 @@ struct ne_create_vm_args {
-  * * EFAULT				- Argument read or write failure.
-  * * NE_ERR_INVALID_FLAG_VALUE		- Unknown flag bit set, or
-  *					  NE_ENCLAVE_DEBUG_MODE set.
-+ * * EOPNOTSUPP			- A launch flag is set and the NE PCI
-+ *					  device takes no launch flags.
-  * * EINVAL				- The argument stops before @slot_uid.
-  * * E2BIG				- The argument carries a field this kernel
-  *					  does not know, set to a non-zero value.
--- 
-2.47.1
+---
+base-commit: a9083f011185065cf8a5118ee16750175cf130a3
+change-id: 20261216-rk3576-gamma-3075c831b319
+
+Best regards,
+--  
+Chaoyi Chen <chaoyi.chen@rock-chips.com>
 
