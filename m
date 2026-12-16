@@ -1,77 +1,110 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.20
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797430684;
-	b=oHrXwO0m57Y9DiP6a6l+gQlBN9GaAGm0rMR6TtiP6+CeLnFbp7Thg6UyrJpq8O0ezPIv
-	 XLCD9D53elcsgsEJyjPKSTNp6TYJHhkNVRzdd5SK0/Vnd14a86Lk2HCsKeFQgiYuaAr8K
-	 hR/5jw2LRs3mHXE3D3OB4PIz8oCQdIknL/zp1sqfVby2n2PP8oWfCmaRGJpKUYn+Sn8H7
-	 KS/tqqxTascLaktgmVZHPIZIDtRGKDzrzhuMD7Tf5xKsuBvM0hTuI0JeU+0uEQyZjVAz4
-	 flrhJFLbAmHrGHoSas7RN1crTcFKvxCewmLjWzJZVQoA5Iiu0WtPDHgxvSrF/e5VmIg==
+	t=1797430699;
+	b=kqAheVk1zUj5Ok3IOXM7YpiWahTeOmx9eweR0vTY5dX4NMV0MBcQ3sxriWOLaxer1zVD
+	 9OuZJEdSZ98fyLcyi1LJ4hHWF1M8LlPtsb+clRqAc0J4S/8C6U6vD7tcHXhzjfpMOXlY5
+	 ulwFJU5lKp3iEwspNTDViLVjfwcbueFTbzZwqcp4tqLV2YsuVO/9MbGhwKXbf6APZ3iRZ
+	 XVeHE3hwmKoIE2Wv6GJUYUpoXALaUdw85bE7ytUP4M5VkIys0g1i73uowxg68KIt5pIID
+	 F6/f/MeSF7V02WyoSzQEFF4T+cuSExDPUoCLRgScpMishbOUjiTdudhU3liQ+CYzGWg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797430684;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:
-	 In-Reply-To:References:Subject:Message-Id:Date:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=gqOb24PPCvPSyHMUBsEjep2HajPB9CjoaiX/mLimYdY=;
-	b=SxegwHG42rf5OYIL5mQiCaWKNhbKuQar98TlsyL0a36xdZ9Q/8iosn48nA1lSqtF3/5D
-	 tIUel4r9J6NorZ75dJsvedwFac2baDz7QcuNqRZwm67TG/vulbYYmFBPIgKtagXTF7XyK
-	 e0piRshshvfBPHOXa2vuuUBRL0LdMIDlPlnZBr8FLyZZFC2DU55OVMSyCc5LlkTWv2cgG
-	 GvqwoBe7h9r9qfVf6bN4N1nkQ1F/wB9jxXQHIeQl+XeVJjFV9Y9t0bJtez10pkdbzPu6+
-	 gw6wu80hBjCWRbVnR5cRx/49vyyQoIGMb1bK1JMbclZu8tLSUyiFaLxEToGYvIzh/eA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797430699;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=PEzbQ48++gG21a/FdCzTygF0e9dm6t5lVC8Xdd992/0=;
+	b=TsfW7BrcJpLmaPp+08QO4aqAeC9l38e5eFGXnK1l+SZRfOXwodmdR4YZ5WSx/Ke15Fhl
+	 fB5gHNbBaFTeqcEx6HFDiCPUkcsx5a0+oHg9CrIXXAxFNkNsu/sh+h2ukQfM3x1QjYBbp
+	 Y5awE5xB61t4KdLqG8RyJ53XjRGirUkhM/hHjUzYHeLadAjtTDSooxZGiTBhS3eMdUgR9
+	 hi6As9OjcdLzJyh31mjxcEVzsVzmqZb48giTBqodtctVqCCdJN49RAODpTf7kfXfxkgKZ
+	 nUHYVtq0C1o6Cu35JFUM/ReCVIqJ+CKWpj65Xy7dzA2wNX3rhlVi1tUhugI14CuZY5A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Yf6wDrFg;
-	arc=none smtp.remote-ip=198.175.65.20
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.20])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uvp2ZAjz;
+	arc=none smtp.remote-ip=209.85.221.44
+Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 17BB9606A322;
-	Wed, 16 Dec 2026 14:18:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 17BB9606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8693606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:18:18 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8693606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Yf6wDrFg
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=uvp2ZAjz
+Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-49412eb1474so1258312f8f.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 06:18:18 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797430684; x=1828966684;
-  h=from:to:cc:in-reply-to:references:subject:message-id:
-   date:mime-version:content-transfer-encoding;
-  bh=gqOb24PPCvPSyHMUBsEjep2HajPB9CjoaiX/mLimYdY=;
-  b=Yf6wDrFgnpg9c7l3Bli+DW5OmqD0vbgckgZpsgt6FOl9FREw2MWuqY60
-   dFQ23o/i2q4mOP8y5xzy0skapydEi669G4BQhXDOkHYHXTZlPAt2LZ0l0
-   E44oftLalWO57GDEp3PMg1r4NgnwZi/IhIovToujYDFraZ/Er3eRlwH1m
-   u6VltxX9Bf3FEhYF/aUg9h27b9pM5YgeKJG0S3kGKwOaDYe2Uc+T00+iY
-   js5nsePU55ZAcWIyADkj1SBIS0yn6G28Fj7r+xNUdDMt+XngI9691qy5u
-   j8gg3TpO8odudIiA8GtnaE3eZe2B+E8Q9YFosR5buAY9wt8DBtzOXwlg8
-   w==;
-X-CSE-ConnectionGUID: pNe3OXClRBO6dcb7lyd8Ug==
-X-CSE-MsgGUID: q7VXXh21SdSFaesnmaRg8w==
-X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6559653"
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="6559653"
-Received: from fmviesa009.fm.intel.com ([10.60.135.149])
-  by orvoesa112.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 06:18:04 -0800
-X-CSE-ConnectionGUID: RUI7LErEREq15h1k0PjwfQ==
-X-CSE-MsgGUID: Z1y1f8fiQsyRV0ESKKNSOw==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
-   d="scan'208";a="17603150"
-Received: from ijarvine-mobl1.ger.corp.intel.com (HELO localhost) ([10.245.245.9])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 06:18:00 -0800
-From: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-To: Armin Wolf <W_Armin@gmx.de>, Hans de Goede <hansg@kernel.org>, 
- Guenter Roeck <linux@roeck-us.net>, Ziqiang Xia <xiazq123666@gmail.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
- linux-hwmon@vger.kernel.org
-In-Reply-To: <20261216-emdoor-intel-wmi-rfc-v5-0-a1d558db9ee1@gmail.com>
-References: <20261216-emdoor-intel-wmi-rfc-v5-0-a1d558db9ee1@gmail.com>
-Subject: Re: [PATCH v5 0/2] platform/x86: Add Emdoor Intel EWMI platform
- driver
-Message-Id: <179743067470.6729.1201495522425750586.b4-ty@b4>
-Date: Wed, 16 Dec 2026 16:17:54 +0200
+        d=gmail.com; s=20260707; t=1797430697; x=1798035497; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=PEzbQ48++gG21a/FdCzTygF0e9dm6t5lVC8Xdd992/0=;
+        b=uvp2ZAjzJlF2A277zXWu0DKJePNMdmY74BAWqsM+chO8toUNNnglACAvBS6rsg7x36
+         VbFeuzCsynwNQoJjfDH+kKoOw63a4hG01v17YeSanuAz77/zpNZjGxf88Dvf5MjFWPkn
+         c+4ddxUnWAhMYfR86n5dQLpycbeIJML1YuY0piV4JaVTVMiLi6yQCbvy2uhr6UXhg9Ts
+         3UIIJOVG1dSCyIZL08YNCH1FrpzMZJv/NrpGPLCVqmEGV93th6sO5fVrkOT2CLals2z+
+         GYEsOfux/JErKGahRe4roREcXmJTileOpo7gTDjHljFnx6udV5i9kqS0+lSyV7T3rFrR
+         G/ZA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797430697; x=1798035497;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=PEzbQ48++gG21a/FdCzTygF0e9dm6t5lVC8Xdd992/0=;
+        b=sZBhDBaUwGJCIFXJai7wMrgZiJ7XMAc48AUe2IG7QjTaSYU5jh2V2++k07jBT3pGsz
+         OLS2WJMcDdrG6J47RVP4rFNr/39Wt/vWj1+daENZFvysuOz8c8ETNtGuXNXzUT6C+Eyc
+         +qznXlnuIbgfMvodVDHBPjYf4GZPB8LkluM9PQ3+ivJTr3sGkdGIzmsNJ4vjQa4OfJZ3
+         U1dWlsFnnKuVuXCbejF5VW6wzh2vUJAayz90S97IQAJggUaHFOb14rBDIJtNqjqVZuks
+         hyRSY/rvt1vheXULYW6ZNd9TcG6n0mFLqAnTVmFK2JgBawltAEuH8vROddgBVcRSFA2E
+         qpag==
+X-Forwarded-Encrypted: i=1; AL+hErFhDXO6mKSx1F0Hp58V7rytT0RByrBM4e4si7ahPvRCEJwxsnzGIRJtXerAoH+mrTkBdhl9gVPD7UP7ur0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFibHfE/YpRyjkruCOabB7kHCzjPP8ptzMxSC0gP/lDsjGbNE/n
+	UXvOziYq0gi8X9vPYQEMN4pK82PaBUxfaxut0sJaezwaUqU2bFoKUUah
+X-Gm-Gg: AZFdTZd0Bh9uhhCCATMQvzcwpEQMPDD7z36jdAzo5K+9MPjdLF8tD5jHyJyXLWNM0Vz
+	TfsYMWvzLYsS1zso1c91xSwDjF+tNfXDUroYCAR/BTaPNaDo8vnqIj/lh923oVMNSLmyL7Uo4bs
+	QNzZ60ey0ouPoMaNiGKMvgRr7OzUFXVle9Fm/cTLrEbnBFlUq0h+rroyar6FJ/rWIqM7V7RLaSJ
+	ILvQeWNR5tBWPeE2gIX/1hwei4n3714vnZmulfzEOC6ji6gbN75mTVcgbtMBf64hYxAvAOS+MqL
+	qEvfUmDKOWTUJuWLfTMhHQkSSvmxpKSn0gXRgbmw8QEoBtjbiHvnua5LL9zgIwWillC76O2T+Jz
+	rr0xIOx9WHWmWLvN+wY1ZveVTZMh/L4uZQbxHoiy77+AqrfLgtAUi3+feat2R+I9Q7SOtlbHIZW
+	fkylHCb39JtwMIw4spW2bvJNthX/grTY9Vf7qF+U9rYB6ekLG+JX4j6Dlt9KYuKGg6Wp9LGUhV5
+	94EI9CZrZvfU0HxYne9zh/TjExTYJWx9t6HfY7zxD5C/NMJAWnFmpRRjEOZuGOp1ovidqvwdQlX
+	lDAfr3buGm7Qh8i9hCbuMKquqBtCmy6N/B9HE4kYkTrUsGL9TM7ZqzJi
+X-Received: by 2002:a05:6000:29cd:b0:48d:f470:6b3e with SMTP id ffacd0b85a97d-4ea5bb7e0fdmr3903740f8f.13.1797430696782;
+        Wed, 16 Dec 2026 06:18:16 -0800 (PST)
+Received: from vitor-21h1cto1ww ([2001:8a0:c4c6:f00:35f3:e36b:1495:eb04])
+        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm6821509f8f.4.2026.12.16.06.18.14
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 06:18:15 -0800 (PST)
+From: Vitor Soares <ivitro@gmail.com>
+To: Liu Ying <victor.liu@nxp.com>,
+	Andrzej Hajda <andrzej.hajda@intel.com>,
+	Neil Armstrong <neil.armstrong@linaro.org>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jonas Karlman <jonas@kwiboo.se>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Frank Li <Frank.Li@nxp.com>,
+	Sascha Hauer <s.hauer@pengutronix.de>,
+	Pengutronix Kernel Team <kernel@pengutronix.de>,
+	Fabio Estevam <festevam@gmail.com>
+Cc: Vitor Soares <vitor.soares@toradex.com>,
+	dri-devel@lists.freedesktop.org,
+	imx@lists.linux.dev,
+	linux-arm-kernel@lists.infradead.org,
+	linux-kernel@vger.kernel.org,
+	stable@vger.kernel.org
+Subject: [PATCH] drm/bridge: imx93-mipi-dsi: Fix D-PHY PLL VCO divider
+Date: Wed, 16 Dec 2026 14:18:06 +0000
+Message-ID: <20261216141806.987056-2-ivitro@gmail.com>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -81,46 +114,120 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-On Wed, 16 Dec 2026 05:27:53 -0800, Ziqiang Xia wrote:
+From: Vitor Soares <vitor.soares@toradex.com>
 
-> This series adds a pure-WMI Linux platform driver for the Intel EWMI
-> (\_SB.EWMI) interface found on Emdoor-based Intel laptops, verified on
-> the MECHREVO Wujie 14 2026 (WUJIE Series-Lark4-LNL, Intel Core Ultra 5
-> 226V Lunar Lake, BIOS EM_LNL326_V1.0.19).
-> 
-> In response to review feedback on RFC v1 regarding direct EC register
-> access, v2 removes every ec_read() call and every board/BIOS-specific EC
-> offset so the driver operates strictly through standard ACPI WMI methods
-> (WMCD and _WED(0xD0)) using wmi_driver / wmidev_invoke_method(), gated
-> by WMI GUID and WMCD GVER protocol version 1.0.1.0:
-> - Dual fan tachometers (fan1_input, fan2_input) via hwmon (WMCD GFNS)
-> - Platform profile (balanced / performance) via WMCD GPFM / SPFM,
->   synced with Fn+X hardware profile-switch events
-> - Read-only touchpad_enabled sysfs attribute via WMCD GTPS (0x03/0x07)
-> - Sparse keymap input reporting for _WED(0xD0) hotkey events
-> 
-> [...]
+On a Toradex Lino iMX93 with the Toradex Capacitive Touch Display 7" DSI
+(1024x600, 54 MHz pixel clock, 4 lanes), the panel shows no image and the
+TI SN65DSI83 bridge on the display reports DSI sync errors:
 
-Thank you for your contribution, it has been applied to my local
-review-ilpo-next branch. Note it will show up in the public
-platform-drivers-x86/review-ilpo-next branch only once I've pushed my
-local branch there, which might take a while.
+  sn65dsi83 2-002c: Unexpected link status 0x80
+  sn65dsi83 2-002c: reset the pipe
+  sn65dsi83 2-002c: reset the pipe
+  ...
 
-FYI [if applicable to your patch], as per Linus' policy change, also
-fixes are mostly routed through for-next unless the fix is for a
-commit introduced in the most recent cycle or is clearly a regression
-fix.
+The bridge error status stays at 0x81 (CHA_SYNCH_ERR, PLL_UNLOCK) and the
+driver resets the pipe every second.
 
-The list of commits applied:
-[1/2] Documentation: ABI: testing: Add emdoor-intel-wmi sysfs ABI
-      commit: 9287dfc104418784572ea93b0e06811ce6ccbad4
-[2/2] platform/x86: Add Emdoor Intel EWMI platform driver
-      commit: 93953d48659c892a40951b8c44e9e8029602f613
+The driver computes M and N with Fvco_div = 8 / DIV_ROUND_UP(Fout, 80 MHz),
+but the hardware divides by the Fvco_div that vco_cntl[5:4] selects from
+vco_prop_map[]. The two disagree for lane rates of 160 < rate < 166,
+320 < rate < 332 and 640 < rate < 662 Mbps, where the PLL then runs at
+half the requested rate.
 
---
- i.
+This mode requires a lane rate of 324 Mbps (54 MHz x 24 bpp / 4 lanes).
+The driver programs M = 81, N = 6 for Fvco_div = 2, but vco_cntl = 0x27
+selects Fvco_div = 4, so the lanes run at 162 Mbps.
+
+Derive Fvco_div from the vco_cntl value that is programmed, so that M and
+N always match the hardware divider. The Renesas R-Car DSI driver derives
+the divider for R-Car V3U from vco_cntrl[5:4] in the same way. Lane rates
+where the two dividers agree get the same M, N and divider as before.
+
+Fixes: ce62f8ea7e3f ("drm/bridge: imx: Add i.MX93 MIPI DSI support")
+Cc: stable@vger.kernel.org
+Signed-off-by: Vitor Soares <vitor.soares@toradex.com>
+---
+NXP fixed the same mismatch in their downstream i.MX93 D-PHY driver,
+commit 473155e2a5ad ("LF-15978 phy: imx93-mipi-dphy: Fix MIPI DPHY Fout
+for some frequencies"), which also takes the divider from vco_cntrl[5:4].
+---
+ drivers/gpu/drm/bridge/imx/imx93-mipi-dsi.c | 33 +++++++++++----------
+ 1 file changed, 18 insertions(+), 15 deletions(-)
+
+diff --git a/drivers/gpu/drm/bridge/imx/imx93-mipi-dsi.c b/drivers/gpu/drm/bridge/imx/imx93-mipi-dsi.c
+index 6453ea779606..82534fd25b86 100644
+--- a/drivers/gpu/drm/bridge/imx/imx93-mipi-dsi.c
++++ b/drivers/gpu/drm/bridge/imx/imx93-mipi-dsi.c
+@@ -76,7 +76,6 @@
+ #define REF_CLK_RATE_MIN		MHZ(2)
+ #define FOUT_MAX			MHZ(1250)
+ #define FOUT_MIN			MHZ(40)
+-#define FVCO_DIV_FACTOR			MHZ(80)
+ 
+ #define MBPS(x)				((x) * 1000000UL)
+ 
+@@ -89,6 +88,9 @@
+ #define N_MAX				16U
+ #define N_MIN				1U
+ 
++/* struct dphy_pll_vco_prop::vco_cntl[5:4]: VCO divider 1, 2, 4 or 8 */
++#define VCO_CNTL_FVCO_DIV_MASK		GENMASK(5, 4)
++
+ struct imx93_dsi {
+ 	struct device *dev;
+ 	struct regmap *regmap;
+@@ -216,6 +218,18 @@ static inline unsigned long data_rate_to_fout(unsigned long data_rate)
+ 	return data_rate / 2;
+ }
+ 
++static u8 dphy_pll_get_vco(struct phy_configure_opts_mipi_dphy *dphy_opts)
++{
++	unsigned long fout = data_rate_to_fout(dphy_opts->hs_clk_rate) / MHZ(1);
++	int i;
++
++	for (i = 0; i < ARRAY_SIZE(vco_prop_map); i++)
++		if (fout <= vco_prop_map[i].max_fout)
++			return vco_prop_map[i].vco_cntl;
++
++	return 0;
++}
++
+ static int
+ dphy_pll_get_configure_from_opts(struct imx93_dsi *dsi,
+ 				 struct phy_configure_opts_mipi_dphy *dphy_opts,
+@@ -243,8 +257,9 @@ dphy_pll_get_configure_from_opts(struct imx93_dsi *dsi,
+ 
+ 	/* DPHY Databook 3.3.6.1 Output Frequency */
+ 	/* Fout = Fvco / Fvco_div = (Fin * M) / (Fvco_div * N) */
+-	/* Fvco_div could be 1/2/4/8 according to Fout range. */
+-	fvco_div = 8UL / min(DIV_ROUND_UP(fout, FVCO_DIV_FACTOR), 8UL);
++	/* Fvco_div is selected by vco_cntl[5:4] from vco_prop_map[] */
++	fvco_div = 1 << FIELD_GET(VCO_CNTL_FVCO_DIV_MASK,
++				  dphy_pll_get_vco(dphy_opts));
+ 
+ 	/* limitation: 2MHz <= Fin / N <= 8MHz */
+ 	min_n = DIV_ROUND_UP_ULL((u64)fin, MHZ(8));
+@@ -330,18 +345,6 @@ dphy_pll_get_hsfreqrange(struct phy_configure_opts_mipi_dphy *dphy_opts)
+ 	return 0;
+ }
+ 
+-static u8 dphy_pll_get_vco(struct phy_configure_opts_mipi_dphy *dphy_opts)
+-{
+-	unsigned long fout = data_rate_to_fout(dphy_opts->hs_clk_rate) / MHZ(1);
+-	int i;
+-
+-	for (i = 0; i < ARRAY_SIZE(vco_prop_map); i++)
+-		if (fout <= vco_prop_map[i].max_fout)
+-			return vco_prop_map[i].vco_cntl;
+-
+-	return 0;
+-}
+-
+ static u8 dphy_pll_get_prop(struct phy_configure_opts_mipi_dphy *dphy_opts)
+ {
+ 	unsigned long fout = data_rate_to_fout(dphy_opts->hs_clk_rate) / MHZ(1);
+-- 
+2.53.0
 
