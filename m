@@ -1,59 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440133;
-	b=MCaNMCNU0TrvJ6v5WQ5F1mCConoEd9Dfn48eRFggV2E9TAviCkRNMBDPuTgL+fn8ysUu
-	 RAZYrYqarxooUo6X/dvKkl8g03tUyPR3z0zkA7l6zYzdZhjKxJYEks2/8HfkhhyG7DqIA
-	 aYEkUoxbK4e/GEs4XM3HbszfnTlWFuw9TqT8aQL7Awnr81Xq9CAad6DHCpyTqm1aRJJaZ
-	 SmM0mc8Sbks8g+gpUYmJwRXQRbCfru7iPoOQaUMrlxO1kCkBEIYKpPTn0+9WDjzU0Dm/g
-	 eAYAQSJT3+l0dioWCG8nPx16NDaoMl1g8eCSKuseC81pjidSq3xilXloTkvJbUOE5uw==
+	t=1797440136;
+	b=2VvLL7OHbJCqaElrATBd3byV9wDkt+HaM4eQ0YEpsMueLYZha/pySbWJXpovYATFPHkC
+	 HkkZg69rvUvIoz9Z/wRDsqgbIW62/6SqDBMgU5jldaWn5zOiae+tNJASep5x+Hhn0k2wI
+	 UcSePXdUblRrQlAhHz49ZBiHXNlBIedNp3FbSLFHtEsBsKftLlH7wSzFSe1p053L7aSff
+	 gSX1YRDtCE9JGaFlJw542Up/Q8y/v+9mHWpUDW726o7I9hdx1J2gvvtXOvm8G+j3mGiAc
+	 oxwgAh3ih0ZfPuPylQXLEMhCR5jCL+ySYlPhonZpeUvjVxr+MfHThbTQmgl31g3eDqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440133;
-	h=Received:DKIM-Signature:Subject:From:To:Cc:Date:Message-ID:
-	 In-Reply-To:References:X-sashiko-severity:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version;
-	bh=XNL6yjrgNpTGU+HnMxwr0Sjd6ujUkIZEwbuNHQ57AKk=;
-	b=IJ4mK+aE5ELF3f1Zs5KMme5SVylPyksdPbpBvLnzlWkPbpNSDnK9T6TjUgXrC6Kuz7ga
-	 9Y63z6BkS17Z+Zo2hlj28R2w50O7Xexs6M14AR2DZj7eBwjJkjXYvKjWs9yW7pFd6XQ6z
-	 yDzI9SugrTGMYxZXifHiLpDCXrhpPZZrmGIt7IKxBoSQOn1S18MCqK/kGVnlCwvz80iJg
-	 ncxKLXsASjsniGdSHPfUn+077Ec9suQsgOOn48vcMM0yNWmXMhd4+tbHrn4uRT4PHiwqP
-	 7r9GPoQ2lPYWB3y+7z6BonO3eoQYHwXQxzVxlCJ1xiePPmY+sio8njGutx9r1vbwg8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440136;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
+	 Content-Type:Content-Disposition:In-Reply-To;
+	bh=BD7TE1Ey5BsECOAoR3TYTf+MYKKdFv7TTnBh6760Q0g=;
+	b=FIpBefj2QIwROJdCmPSsKkXTWXLppxnJXTxWR4F5Nuq4YgFWQ6YNmrJc0h0tNRZNdyXz
+	 8FZFxJhvZ3iXoQU2Fx9uDGHApyaz2j3dlM4hbHRzfJ26EUZXMAdz3XYtwhJxsMzqIBwVe
+	 0y/p5tS2CmRmxXKdigU+jYC79gpVhwyJcU0XuBo3I/LEM3IKsaghboNRmAeY8FhdJ7DDk
+	 djjD8FsOEmZnH3m5D5SN/8NYx/B/R63aPRhahtLFhj9i1wqLvR+bpjeJx4mexJnLJXNvr
+	 YhmHIxO8zjeLPpMJjLOozcQTIKxes1zQc9MaNfXREkTtG7i+LZQjqC5fQmG43VB69Xw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqYLRRwd;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="rfEu/QTE";
+	arc=none smtp.remote-ip=74.125.82.54
+Received: from mail-dl1-f54.google.com (mail-dl1-f54.google.com [74.125.82.54])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6A87A606A320;
-	Wed, 16 Dec 2026 16:55:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 186D6606A32E
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:55:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 186D6606A32E
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZqYLRRwd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7EDE91F00936;
-	Wed, 16 Dec 2026 16:55:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440133;
-	bh=XNL6yjrgNpTGU+HnMxwr0Sjd6ujUkIZEwbuNHQ57AKk=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=ZqYLRRwd32r2D77bTKj9kqV/Kuw5d80SNoElXuWSjyqg071vGCuf27MdU25UPY9CX
-	 nfgBSDrxfeq3sRk9LR6I4My9IzW1jMKppLYACr3+yziTehZrx8+p/ExD4tGA4EhJ7x
-	 00l2THb6PtgPVfiy4G/FSPCoQ0/ZosFd+QNCVxPvgI29PRG5mMBxAwONkK5mSZw84D
-	 qlsDC8InWHm05wzal0F1PulwKoiCEFAhYpezPmAIvMf+Kv/wop4ooZHJBrpduhAew6
-	 +WTE8J8lvJCaOfrLyKKfnWf8reuOus1hhQ5dX8mfWvSfjs/LByy73qNPUUSZpIBJrm
-	 3FnOe9BMpURJg==
-Subject: Re: [PATCH net] net: sunqe: fix TX_BUFFS_AVAIL() wraparound causing
- DMA buffer overwrite
-From: netdev-bot+sashiko@kernel.org
-To: jbt24@mails.tsinghua.edu.cn
-Cc: andrew+netdev@lunn.ch, davem@davemloft.net, edumazet@kernel.org,
- kuba@kernel.org, pabeni@redhat.com, netdev@vger.kernel.org,
- andreas@gaisler.com, sparclinux@vger.kernel.org, linux-kernel@vger.kernel.org
-Date: Wed, 16 Dec 2026 16:55:32 +0000
-Message-ID: <179744013201.3136.5890978672062863039@kernel.org>
-In-Reply-To: <20261212162129.788304-1-jbt24@mails.tsinghua.edu.cn>
-References: <20261212162129.788304-1-jbt24@mails.tsinghua.edu.cn>
-X-sashiko-severity: High
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rfEu/QTE
+Received: by mail-dl1-f54.google.com with SMTP id a92af1059eb24-1b5d5f0ba39so2353705c88.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:55:35 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797440135; x=1798044935; darn=vger.kernel.org;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=BD7TE1Ey5BsECOAoR3TYTf+MYKKdFv7TTnBh6760Q0g=;
+        b=rfEu/QTEDIDLbqbUDVVewZBh0Lfet4QLCyVdev9t4mMe3uOiv+S2rtwYcrESGKwxQV
+         HkmnQrwRgHNND9+Om7MxwfhM7jBJ4IjruXgl1vpq67BtIf6hRopVLG9pylSDY5pYqMrU
+         yIWpB3PFy4V2913yuBslL5eUdjWassoBI6MHAs4QGtb+jI1Nchw+r0SEz7MZoSRB9l02
+         XAsZw5K6xzvs6R+vgioVdpIVG4ojcQaFQGW86SsgrG8k1dCOK6/bPcsQUUPakN4x91MM
+         NfyDX3W/5Rf+Z9YNZNZ6hbBrFD+3XhmsuqMla70UZdR9pbGjVmy7F75U0vVTutm3paLa
+         D4hw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797440135; x=1798044935;
+        h=in-reply-to:content-disposition:content-type:mime-version
+         :references:message-id:subject:cc:to:from:date:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=BD7TE1Ey5BsECOAoR3TYTf+MYKKdFv7TTnBh6760Q0g=;
+        b=QNevCWx16MK6GrV6gLN73t7Hza1KOdUBRSdGIX4ORioeOvp6guiVtKlqp7OCvDWC/n
+         PbkDtonplYFaqKfwvCX4imvzJRAa2MqfTPSHwmQQClSXr1Ezt1b7E1jZ5PaielcIk8D6
+         VPUd68bvF1UnTXo+YtujpNAsyqDbhF+EgRZsQdsU9e72cN28VILFvX8jEiVM0AEoPDnb
+         0uLaERZLNZBfeMxut/U3JpYA4pynSf7TreKNtjicKHE1jjfPl7QRq38DQz/7q0wzpzp1
+         hSd49oxC2NZ9IkMKPTfFtWJGTUG7+qYl2kqPTQFZWWX9Kce5gsAuvBjToAWEwaWef2gk
+         wtvg==
+X-Forwarded-Encrypted: i=1; AL+hErE5nEMW0vrkqQwtV2sSua7GDaxvAXbJwz+uMNhXnGCkJYLkGlAcF7ZmSKZg/V59PjsenB5aogIOPZxA6PE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEHjgmAaWiyOZIzKNCDff772+sABhOvYEzsgOehqKfd5zStnvG5
+	oceTW4Aow0eNglAqHljiDW9EvbGhG8pKQBUxKqWqIf++i5l6j8/xGjL5
+X-Gm-Gg: AZFdTZcyPj+Q65/O+cp4rhV881MG+dJk2knCJk92a7GbBUsWBdkdjNEoljGwxOY6cj5
+	VayW+7jax77CygDXklgBMQMP+lmJFe+nFQ8HMILiNWHxk7DjmbLEfmSerR6h4wVckyx9UVgN5gI
+	1/bDqXBrbf7rlUf/KG1bpn5kuWv5ruyv7iQan8uIKYj45QTlX0qv5peh6OQ9Dpo5HS7ZPG/6M5G
+	yXezX5qosB9FoErABzAIt6IHTV/DiYu+oeRxgxnvFD+Emq87+/q7/5r2Wxy6lakNjffAHdsc6ba
+	9q/Jw4yAR3NmnNE3no4laJL/llM/YC979SsmySBl/zUfVIJewbHByZfFy07ij3Iwp+6G6uGDyk/
+	II0FsmpGZtGNxKoiiW9TT05RxfeM2wk1tQRSVnucsqReFl7epyMsCgxPLzJnQC1vOzLJvA5Eb17
+	3+wsqhhDyo0kn2Vh6a+uCVmzLZmqJfZ+GXsZb48I6TnDbLXa26U2ckdw0AVPWeZ5X39Nv+QKpxw
+	Gl6yResKdq8RzY2cdL02Rqkm5gGRUma5vPJ4m169u2nUsc9h1SCuFzrgMVyO9lZ+rrgQYePojS0
+	4XVEUIit4xi9U4AhUHr148I1R/JJC1EIgJ6K3ioh3iCEQD/7JzplEQCsfZbN5M9oMWbMjr7XWyt
+	H68R/Am+eEWSEBZ+u
+X-Received: by 2002:a05:7022:28b:10b0:1b7:7c3d:5521 with SMTP id a92af1059eb24-1b8ebb09c0amr2806783c88.15.1797440134900;
+        Wed, 16 Dec 2026 08:55:34 -0800 (PST)
+Received: from google.com ([2a00:79e0:2ebe:8:aebb:3d9a:cefc:f825])
+        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b7841a59c5sm12068642c88.7.2026.12.16.08.55.33
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Wed, 16 Dec 2026 08:55:34 -0800 (PST)
+Date: Wed, 16 Dec 2026 08:55:31 -0800
+From: Dmitry Torokhov <dmitry.torokhov@gmail.com>
+To: Zixun LI <admin@hifiphile.com>
+Cc: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	Jiri Slaby <jirislaby@kernel.org>, Samuel Thibault <samuel.thibault@ens-lyon.org>, 
+	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>, linux-serial@vger.kernel.org, 
+	linux-input@vger.kernel.org, linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [BUG] vt: keyboard: kbd_start() resets the LEDs of every keyboard
+Message-ID: <ayLBOfO01IvIcyfv@google.com>
+References: <2026121639-surrender-nimbly-dc51@gregkh>
+ <20261216161551.1120431-1-admin@hifiphile.com>
+ <ayK-cabdeW4cXc6n@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -63,162 +101,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayK-cabdeW4cXc6n@google.com>
 
-Thank you for your contribution! Sashiko AI review found 1 potential
-issue(s) to consider.
+On Wed, Dec 16, 2026 at 08:42:37AM -0800, Dmitry Torokhov wrote:
+> Hi Zixun,
+> 
+> On Wed, Dec 16, 2026 at 05:15:50PM +0100, Zixun LI wrote:
+> > On Wed, Dec 16, 2026 at 08:45:16AM +0100, Greg Kroah-Hartman wrote:
+> > > Is this a new bug, or has this always been this way?
+> > 
+> > It has been this way since v4.2, with commit 5235552273e6
+> > ("tty/vt/keyboard: define LED triggers for VT LED states"). Before it,
+> > kbd_start() injected the VT state into the keyboard being started only.
+> > That commit routed it through the kbd-* LED triggers, which set the LEDs
+> > of every keyboard. It has been reported to distributions, for example
+> > Ubuntu LP #1845214 (2019), but I found no upstream report.
+> 
+> That is not correct. In console mode there is no per-keyboard led state,
+> they are all synchronized to the VT state (on switch or when explicitly
+> set). This was working (modulo bugs) way before the transition to using
+> LED subsystem and LED triggers.
+> 
+> > 
+> > > How does this work properly under x.org?  Odds are someone would have
+> > > seen this by now here, right?  What is different to cause this?
+> > 
+> > It doesn't work under X.org either; the test below covers both this and
+> > the latest kernel. The X server, like the Wayland compositors, writes a
+> > keyboard's LEDs only when its own lock state changes, so nothing puts
+> > them back. The Ubuntu reporter above saw it under both Xorg and a
+> > Wayland greeter.
+> > 
+> > It goes mostly unnoticed because it needs two things at once: a lock
+> > state in the session that differs from the VT's (NumLock is off on the
+> > VT by default, and most sessions leave it off), and a keyboard being
+> > connected or ungrabbed while it is on. Then the LED is just wrong until
+> > the next toggle, which looks like flaky hardware. On our production PCs
+> > it happens all the time: NumLock is on in the session, a remote desktop
+> > tool creates a uinput keyboard per connection, and the barcode scanner
+> > application grabs and releases the scanner.
+> 
+> Since Wayland or X want to manage the state of LEDs themselves they need
+> to manage the whole state and fully restore it when taking the control
+> back.
+> 
+> The behavior is not a bug, it is a design decision for the VT console.
 
-Critical: 0 · High: 1 · Medium: 0 (1) · Low: 0 (1)
+What we might need however is to suppress setting LED state when in
+K_OFF mode so we do not disturb other parties.
 
-If you believe none of the issues are legitimate, please reply to each
-issue of Medium severity or higher and explain why the AI is wrong.
-If any of them are legitimate and you plan to respin, please let patchwork
-know by including "pw-bot: cr" as a separate line at the end of your reply
-(one such reply per series is enough).
-
-- [High] Live tx_buf[] slots can still be overwritten after this fix,
-  because qe_set_multicast() wakes the TX queue without checking whether…
-
-Pre-existing issues:
-- [Medium] qe_tx_timeout() in drivers/net/ethernet/sun/sunqe.c ignores
-  the return value of qe_init(qep, 1) (line 566) and always calls…
-- [Low] Stale comment in qe_start_xmit()
-  (drivers/net/ethernet/sun/sunqe.c, line 610).
-
---
-
-net: sunqe: fix TX_BUFFS_AVAIL() wraparound causing DMA buffer overwrite
-
-This commit fixes the wrapped branch of TX_BUFFS_AVAIL() in sunqe.h. The
-256-entry descriptor ring has only 16 TX buffers behind it, and the macro
-now accounts for that. Before the fix, the macro overestimated free
-buffers by 240 once tx_new wrapped, so qe_start_xmit() could overwrite
-tx_buf[] slots the QEC still owned.
-
-> diff --git a/drivers/net/ethernet/sun/sunqe.h b/drivers/net/ethernet/sun/sunqe.h
-> index 300631e8ac0db..6e7e9dc5aa616 100644
-> --- a/drivers/net/ethernet/sun/sunqe.h
-> +++ b/drivers/net/ethernet/sun/sunqe.h
-> @@ -299,7 +299,7 @@ struct qe_txd {
->  #define TX_BUFFS_AVAIL(qp)                                    \
->          (((qp)->tx_old <= (qp)->tx_new) ?                     \
->  	  (qp)->tx_old + (TX_RING_SIZE - 1) - (qp)->tx_new :  \
-> -			    (qp)->tx_old - (qp)->tx_new - 1)
-> +	  (qp)->tx_old + (TX_RING_SIZE - 1) - TX_RING_MAXSIZE - (qp)->tx_new)
-
-[Severity: High]
-The new macro arithmetic looks right. Does it fully keep in_flight below
-TX_RING_SIZE, as the commit message says?
-
-qe_start_xmit() does not check TX_BUFFS_AVAIL() before it writes into the
-buffer, so a stopped queue is the only thing protecting tx_buf[]:
-
-drivers/net/ethernet/sun/sunqe.c:qe_start_xmit() {
-    ...
-	qe_tx_reclaim(qep);
-
-	len = skb->len;
-	entry = qep->tx_new;
-
-	txbuf = &qbufs->tx_buf[entry & (TX_RING_SIZE - 1)][0];
-    ...
-	skb_copy_from_linear_data(skb, txbuf, len);
-    ...
-}
-
-qe_set_multicast() is the driver's ndo_set_rx_mode. It wakes the queue
-every time and never checks TX_BUFFS_AVAIL():
-
-drivers/net/ethernet/sun/sunqe.c:qe_set_multicast() {
-	/* Lock out others. */
-	netif_stop_queue(dev);
-    ...
-	/* Let us get going again. */
-	netif_wake_queue(dev);
-}
-
-It runs under netif_addr_lock_bh() only, not under qep->lock or the TX
-lock. An unprivileged user can reach it by joining or leaving a
-multicast group:
-
-IP_ADD_MEMBERSHIP
-  igmp_group_added()
-    ip_mc_filter_add()
-      dev_mc_add()
-        __dev_mc_add()
-          __dev_set_rx_mode()
-            qe_set_multicast()
-
-With the patched macro, qe_start_xmit() stops the queue at 15 frames in
-flight. If a multicast change wakes it, one more frame brings in_flight
-to 16 and TX_BUFFS_AVAIL() drops to -1.
-
-If a second wake comes while the ring is still full, the next frame gets
-entry = tx_old + 16, so entry & 15 == tx_old & 15.
-
-Can skb_copy_from_linear_data() then overwrite the tx_buf[] slot of
-qe_txd[tx_old], which still has TXD_OWN set?
-
-This looks like the same live buffer overwrite the commit message
-describes. Could qe_start_xmit() also stop the queue and return
-NETDEV_TX_BUSY when TX_BUFFS_AVAIL(qep) <= 0 under qep->lock? Another
-option is to have qe_set_multicast() wake the queue only when buffers
-are free.
-
-[Severity: Medium]
-This is a pre-existing issue, but qe_tx_timeout() can also wake the queue
-while the ring is still full:
-
-drivers/net/ethernet/sun/sunqe.c:qe_tx_timeout() {
-    ...
-	printk(KERN_ERR "%s: transmit timed out, resetting\n", dev->name);
-	qe_init(qep, 1);
-
-out:
-	netif_wake_queue(dev);
-}
-
-If qe_stop() fails, qe_init() returns -EAGAIN before qe_init_rings()
-runs:
-
-drivers/net/ethernet/sun/sunqe.c:qe_init() {
-    ...
-	/* Shut it up. */
-	if (qe_stop(qep))
-		return -EAGAIN;
-    ...
-}
-
-qe_stop() fails when the MACE or QEC reset bit does not clear in time.
-In that case tx_old and tx_new still describe a full ring.
-
-qe_start_xmit() has no availability check. Can each timeout with a
-failed reset let one more frame in, until the write to tx_buf[entry & 15]
-lands on a slot whose descriptor still has TXD_OWN set?
-
-This only happens after a hardware reset failure. The code does not
-show whether the QEC is still doing DMA at that point.
-
-[Severity: Low]
-This isn't a bug introduced by this patch, but the comment in
-qe_start_xmit() doesn't match what qec_interrupt() does:
-
-	if (TX_BUFFS_AVAIL(qep) <= 0) {
-		/* Halt the net queue and enable tx interrupts.
-		 * When the tx queue empties the tx irq handler
-		 * will wake up the queue and return us back to
-		 * the lazy tx reclaim scheme.
-		 */
-
-qec_interrupt() wakes the queue as soon as one buffer is reclaimed, not
-when the ring is empty:
-
-				if (TX_BUFFS_AVAIL(qep) > 0) {
-					/* Wake net queue and return to
-					 * lazy tx reclaim.
-					 */
-					netif_wake_queue(qep->dev);
-
-Could the comment be updated to match?
+Thanks.
 
 -- 
-Sashiko AI review · https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261212162129.788304-1-jbt24%40mails.tsinghua.edu.cn
+Dmitry
