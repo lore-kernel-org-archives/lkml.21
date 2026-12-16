@@ -1,44 +1,86 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=210.79.60.109
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.199
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797411315;
-	b=gXxQh70VF3C4J3490s3uJ/Zk79raSrobksePoQ+a5WIGabf3Ph1EDASkfCt3g8LaH9gm
-	 xSp5bdoNlTlwVNSQ9acq2gpY3g7SMScGHCxHkj+sY3LXZTlYNRrbwR3/ddXOy4jWKqXPH
-	 0hDQoriu47PZWAvVj/cy8/WluwFQ10RV4QTiMkBemgqiT4fV08HWwCq+72nQauMeq+rrA
-	 nh/lrnpts3LAJ3UpOcc19QZz1pSAUbhywMpk7ntGBM07jb0XaThpdrEKyve9Fxuo50PGE
-	 dJ3MK8bqTTnPwKhq2vQaVTnBoFtq54czS/qEjgg++86277VcTooV9Q/8jmuzuIlR5oA==
+	t=1797411318;
+	b=AN9zzMDdsUDtO3jWw6A9YLCW+fKBsTbE2b/GGVlYnyRs5AXkKiQ7HFqfHjhG4tnvhfBe
+	 Wf7WEZ8uYSIP497xSaq7qmSL5ml9GJF59Kqj93687nmh5SaAfRvf5dx++L+w8YtAmVjIz
+	 pjGY417hpE+ECleWlDI/hHaKmPlAfF/6LZzv4q8ePwp3oleAOxV1C4d7JAwjcDNRLt2Hz
+	 dTyL0fCDVruOYw38wFJpQDmQuMI9lXkQugbTPzgDFNUj3xvseSyH0qKUNHZ5hfmSIgVSG
+	 pMJN6MsDOKuW2pd1LcBNFNCaUczO6fUz0HEX/JmrOcLpxYsrSB33wGar6u9EUvDKhVA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411315;
-	h=DMARC-Filter:Received:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-HM-Tid:X-HM-MType:
-	 X-HM-Spam-Status:DKIM-Signature;
-	bh=ziUj2PuMxYFLxWXv5zj/NwRXdO2lhUq0w2FhHDM4/OY=;
-	b=WqcpAelnjNPVC2aJTdrk5segTRSfFzpuF5aMG71rgVXY2ti/oYYgCje12X+Beps7/Y8H
-	 Vq7O1zh6BHbOboWhFNhmT3lSbKTvgR4rEoEpTjnPT9kM3zpou+B8MZS8WZU99r5dnvvje
-	 JEC/y4eRHWJoipsSqwDeuqkeUSGDm5JPkeWf3bhQZqIs3b9XDrV8iN7mHtAxzH6xy/cpS
-	 H3B3NSszN2U6sRvoML/qetX/b7v9GceKREDNZkpgFl1j1Iz1ZDHIUjwqjWIiJQ7QuhJYe
-	 vS4elqvR2R936n2EhE8KsUQYDcB8jLfsFY8N5PcVFX9Q8xOcb6sNgl0Ugv3FceFKE+w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411318;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
+	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
+	bh=T1Z46j7rgjf3Vbrckws7oL4mmccH02MJ83ovEZbzlA8=;
+	b=pyVv2fPrAWWPSxEYrfEi1/rVJ9E9vnbLJLgOSRU7pmKLGyd6uoFSb0ButSQuFjLEW742
+	 s5FsHZB2aYXAWfLBIuQbrG5VAbWawCzbewDm9nK4DAwcscN6bxQvdXc8jfjc4zImOnBNm
+	 s1e6VZyI6xPGp1+pKiMj/8+O2sy5binjPuWIO9MW+E60m6OT85JTA2NYb1XLvnQWRyUgu
+	 utNNWyhOnaj84yAubomdpA6/1ViALQED/lBD5PS6H0WN0w7vHdF4Pg7Rj9oyBBNppUVi9
+	 ArDDUvam8e8JOsCb5qO/lJkC8sv9XMT3WHEWF/UhkrDi4urfB79Ypt3JIjavqMqkylw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rock-chips.com;
-	spf=pass smtp.mailfrom=rock-chips.com;
-	dkim=pass header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=EekKg5Zs;
-	arc=none smtp.remote-ip=210.79.60.109
-Received: from mail-m60109.netease.com (mail-m60109.netease.com [210.79.60.109])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LwiBOHBH;
+	arc=none smtp.remote-ip=74.125.230.199
+Received: from mail-qk2-f7.google.com (mail-qk2-f7.google.com [74.125.230.199])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 26224606A327
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:55:12 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 26224606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rock-chips.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rock-chips.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86F11606A322
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:55:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86F11606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=rock-chips.com header.i=@rock-chips.com header.a=rsa-sha256 header.s=default header.b=EekKg5Zs
-Received: from [172.16.12.90] (unknown [58.22.7.114])
-	by smtp.qiye.163.com (Hmail) with ESMTP id 71234308b;
-	Wed, 16 Dec 2026 16:55:02 +0800 (GMT+08:00)
-Message-ID: <45b34d23-c108-4653-a2b4-5636a75f6284@rock-chips.com>
-Date: Wed, 16 Dec 2026 16:55:02 +0800
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LwiBOHBH
+Received: by mail-qk2-f7.google.com with SMTP id af79cd13be357-945f95a738bso89179385a.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:55:17 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797411316; x=1798016116; darn=vger.kernel.org;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=T1Z46j7rgjf3Vbrckws7oL4mmccH02MJ83ovEZbzlA8=;
+        b=LwiBOHBHlQMRwMNwytrdSFJtFK3Nxcq+EIWsvYfmLm+2W0n4yiBySR2Dp5BPPz1k81
+         lfv4UubPGzWCIIMF/0wYPWW28KyeMbi21yE+J+rHSoytypcU6hpnQgA0BBjzdelqqiyd
+         lr2jVPo2fHrSZFskk/uzUVlo07UxjQqN60OZKXix85WsifR1ZemgE7vjXsg41xWDaov0
+         /GmG7EXtwTp4KIRssHbO3p0Q6+dpf0eA1hKfdtwP3sOkW1ZUYgzzzkY0SWeZKt04rggL
+         vk9XXQGr1owgacySplZnldpUtI5V1YYKCTXs+Q53O9Uwy6EOgedBFNaafJKAhJ0PN/pU
+         sVfg==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797411316; x=1798016116;
+        h=in-reply-to:references:cc:to:from:subject:message-id:date
+         :content-type:content-transfer-encoding:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=T1Z46j7rgjf3Vbrckws7oL4mmccH02MJ83ovEZbzlA8=;
+        b=msszHluAVeRD5N9eqFMwSNWx3gPFak1ABCyq/ijzYL0ObB8jSicsJ6oHwUuQ+/y1i2
+         UNtgdD2oAzoTcIouhmMUEAdQvbXCMgFHxbAlItemj84oQoCJ2v2VoAngJmQsS7ABQySK
+         0mPRyd0F8JbyrkGCrjeTHZM19A8RMst6v48B4yZgGsaJMh3BFn/nlYH9lQxdjAPSEto7
+         Cwh4utrDfa6OjI+a/zzNFyuTHyOE+QrkDak7kno4unBd6CWlPZYIJ1MlaCwR9TwJpjFz
+         V29OSpHOGxJtnTWCsTntEKYLhfP0CPdBAr1AHU0XhJPaAgy9O1r/75qMN9eQZOrzLr0a
+         hvgQ==
+X-Forwarded-Encrypted: i=1; AL+hErHugEaFyoXDCIEDfBafj1UHYH9rmqNkpMO8Om9H/E0yRyiRimUxdIHyDGXfFwMKKQVq7AaRaY5ehcs4fc0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHahy4/gnSQZ/J8uh1kCAkyLSt9UbWrkNiu7EdMFM+Q8zH7yLid
+	gofPmmmp36YVypXjXfLjiUw0PLrqJznCgKNaW26oHnQFxpe+Uzb23eCT
+X-Gm-Gg: AZFdTZefADPLEN7O70Rwmdhd6zLp7P89212A7qtVEAEb13gsouw6jyxQgHUp+T6qZkl
+	rCfEd+jOXFFTodUKfvGNnVxFKl8NcWMUuMdtJ03UuCRQzZ1E35G6EQVVlQ8qe5sHO+RAdfNmqLn
+	3s9CduqKxeHMClmod/Wxz9glvw26ETPk6U1/eQ31oidGbbQAxlUX+7GcT/mSwWhr3eDx+z5LNVU
+	tMiG8ubfP5Z5tjDBG9aQFuN7INt6HOp7tS7qFEKuucnzRah8XiU8IRNXLIP3EZ4H8Q/lDAme3io
+	27fELoVdWtSKUX+b5TQxg1RaWUM9bcVdU4pF7aBtiec4EF6gJ3yy64qKYCUvaYJmZRMdfqPvh7I
+	6JO0jFAxlSEV4/wjIAT+8CrS6ZcIHgJ0CA9d00PN1TspezIgWe67B7iUL83JoH6Jis8h/knHnxE
+	D32HJm1uf5Uqf/eI6EWVoOO55twdGM8behHVsqod8TaOa6vnXU0afrbcWU8/1nXv6/bB9RUMjp0
+	qctSZS814zWYE71Bje6IaYQ32j1nwExhmB+TfxBrYjGEju9ekybObFQsOcxJRLkmdNgkV2l6UW1
+	dsAEkYosU1XOu76pvu/BuC8YKZWUOm4cQorgljF3TFx4gvERzV3EQ/IC+DNVl0v6038TM8nZWak
+	G8/5ulHpXxLL4UqTKk5ldKBfyIqUuowCntribeMET63BcBebwvtTmEP/xs9OLipoYdAyBzMCK1S
+	cbjXw=
+X-Received: by 2002:a05:620a:414d:b0:94a:96e:82b with SMTP id af79cd13be357-94d485ae24fmr364563385a.51.1797411316400;
+        Wed, 16 Dec 2026 00:55:16 -0800 (PST)
+Received: from localhost ([2a03:2880:10ff:73::])
+        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d82361c3csm88263285a.39.2026.12.16.00.55.14
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 00:55:15 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -47,123 +89,117 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] drm/rockchip: vop2: Check dclk rate in
- vop2_crtc_atomic_check()
-To: Alexey Charkov <alchark@flipper.net>
-Cc: Chaoyi Chen <kernel@airkyi.com>, Sandy Huang <hjc@rock-chips.com>,
- =?UTF-8?Q?Heiko_St=C3=BCbner?= <heiko@sntech.de>, Andy Yan
- <andyshrk@163.com>, Damon Ding <damon.ding@rock-chips.com>,
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>,
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>,
- dri-devel@lists.freedesktop.org, linux-rockchip@lists.infradead.org,
- linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261215-vop2-check-dclk-v1-1-cf6c97d13d92@rock-chips.com>
- <CAKTNdwFVUN7qdCGsLJwrnAwE4dZV4mwDDE+0iV2WZ=Yn9Fsg_Q@mail.gmail.com>
- <c79c7b72-0f20-4954-9e22-d00a0d807458@rock-chips.com>
- <CAKTNdwFvrrYvgkdETmgS96Vf42Pmp0+tFbo6hsJ2fPR50U1BgQ@mail.gmail.com>
-Content-Language: en-US
-From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
-In-Reply-To: <CAKTNdwFvrrYvgkdETmgS96Vf42Pmp0+tFbo6hsJ2fPR50U1BgQ@mail.gmail.com>
+Mime-Version: 1.0
+Content-Transfer-Encoding: quoted-printable
 Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-HM-Tid: 0aa27e0fedb803a7kunmbf5cd26c929d4a
-X-HM-MType: 1
-X-HM-Spam-Status: e1kfGhgUHx5ZQUpXWQgPGg8OCBgUHx5ZQUlOS1dZFg8aDwILHllBWSg2Ly
-	tZV1koWUFDSUNOT01LS0k3V1kYFggdWUFKV1ktWUFJV1kPCRoVCBIfWUFZGR0fH1ZPHkhNGRgfS0
-	MeSxpWFRQJFhoXVRMBExYaEhckFA4PWVdZGBILWUFZTkNVSUlVTFVKSk9ZV1kWGg8SFR0UWUFZT0
-	tIVUJCSU5LVUpLS1VKQktCWQY+
-DKIM-Signature: a=rsa-sha256;
-	b=EekKg5ZsIcHztWZtg3CIcEbNnE+iGSP+REuIFAubJP3I8tOzLzI+o3wuVNtwg2xIRk49mR4XTjINvGQaG3Gs7nbvPncjsQvasenhiTfU+7T6Ki1KHSex9Z3cV0RKt2vJYkPVmHw4sl6OAiNrSQ/WzieSoinwQW3mhe7+Ye/8B2o=; s=default; c=relaxed/relaxed; d=rock-chips.com; v=1;
-	bh=ziUj2PuMxYFLxWXv5zj/NwRXdO2lhUq0w2FhHDM4/OY=;
-	h=date:mime-version:subject:message-id:from;
+Date: Wed, 16 Dec 2026 09:55:14 +0100
+Message-Id: <DNM14UH7JKGE.1887S3BQ503S2@gmail.com>
+Subject: Re: [PATCH 12/13] bpf: Add the css_proc iterator and drop
+ CSS_TASK_ITER_PROCS from css_task
+From: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>
+To: "Tejun Heo" <tj@kernel.org>, "Johannes Weiner" <hannes@cmpxchg.org>,
+ =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
+Cc: <cgroups@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-mm@kvack.org>, <bpf@vger.kernel.org>,
+ <linux-fsdevel@vger.kernel.org>, "Oleg Nesterov" <oleg@redhat.com>, "Zhan
+ Xusheng" <zhanxusheng@xiaomi.com>, "Zhan Xusheng"
+ <zhanxusheng1024@gmail.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
+ Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>,
+ "Eduard Zingerman" <eddyz87@gmail.com>, "Chuyi Zhou"
+ <zhouchuyi@bytedance.com>
+X-Mailer: aerc 0.22.0
+References: <20261215205342.1042564-1-tj@kernel.org>
+ <20261215205342.1042564-13-tj@kernel.org>
+In-Reply-To: <20261215205342.1042564-13-tj@kernel.org>
 
-On 12/16/2026 4:41 PM, Alexey Charkov wrote:
-> On Wed, Dec 16, 2026 at 12:32 PM Chaoyi Chen <chaoyi.chen@rock-chips.com> wrote:
->>
->> Hi Alexey,
->>
->> On 12/16/2026 4:24 PM, Alexey Charkov wrote:
->>> Hi Chaoyi,
->>>
->>> On Tue, Dec 15, 2026 at 3:44 PM Chaoyi Chen <kernel@airkyi.com> wrote:
->>>>
->>>> From: Chaoyi Chen <chaoyi.chen@rock-chips.com>
->>>>
->>>> HDMI and DP generally require an accurate pixel clock, otherwise it
->>>> may cause display glitches.
->>>>
->>>> Let's check it in vop2_crtc_atomic_check().
->>>>
->>>> Signed-off-by: Chaoyi Chen <chaoyi.chen@rock-chips.com>
->>>> ---
->>>>  drivers/gpu/drm/rockchip/rockchip_drm_vop2.c | 29 ++++++++++++++++++++++++++++
->>>>  1 file changed, 29 insertions(+)
->>>>
->>>> diff --git a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>>> index 76d151b8bc52..16c0e4ae24d1 100644
->>>> --- a/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>>> +++ b/drivers/gpu/drm/rockchip/rockchip_drm_vop2.c
->>>> @@ -2053,6 +2053,31 @@ static int vop2_crtc_atomic_check_gamma(struct vop2_video_port *vp,
->>>>         return 0;
->>>>  }
->>>>
->>>> +static int vop2_crtc_atomic_check_dclk(struct vop2_video_port *vp,
->>>> +                                       struct drm_crtc *crtc,
->>>> +                                       struct drm_atomic_commit *state,
->>>> +                                       struct drm_crtc_state *crtc_state)
->>>> +{
->>>> +       struct rockchip_crtc_state *vcstate = to_rockchip_crtc_state(crtc_state);
->>>> +       unsigned long request_rate, round_rate;
->>>> +
->>>> +       if (crtc_state->active &&
->>>> +           drm_atomic_crtc_needs_modeset(crtc_state) &&
->>>> +           (vcstate->output_type == DRM_MODE_CONNECTOR_HDMIA ||
->>>> +            vcstate->output_type == DRM_MODE_CONNECTOR_DisplayPort)) {
->>>> +               request_rate = crtc_state->mode.clock;
->>>> +               round_rate = clk_round_rate(vp->dclk, request_rate * 1000) / 1000;
->>>> +               if (round_rate != request_rate) {
->>>
->>> This looks overly strict. I'm pretty sure the VESA spec allows for a
->>> ~0.5% tolerance around the requested rate, so this check will fail on
->>> perfectly workable pixel clocks for weird display modes (i.e. not 594,
->>> not 1188 but some obscure non-round rate - I've run into a lot of
->>> those when sampling a dozen of different monitors my colleagues had
->>> access to).
->>>
->>> Should the check be on a range around the requested rate instead? In
->>> my testing, up to ~0.2% deviation worked fine, but not necessarily
->>> 0.5%. This is important because we only use a table lookup for PLL
->>> rates in Linux, lacking the automatic parameter calculation that the
->>> vendor kernel and U-Boot use. We cannot realistically anticipate the
->>> parameters for every single obscure dclk rate that every display
->>> vendor decided to include in their EDID.
->>>
->>
->> Yes, the current implementation is still quite rough. The main reason
->> I did this is that the HDMI PLL can basically generate any frequencies
->> we want . I will relax the requirements in the next version.
-> 
-> HDMI yes, but DP less so, as it relies on a system PLL for its dclk
-> sourcing. Furthermore, our current defaults leave the dclk parents at
-> a shared system PLL rather than a dedicated fractional PLL, which
-> further complicates things for DP. In my local Flipper tree I'm
-> reparenting RK3576 VP0/VP1 dclks onto VPLL. This has been working fine
-> for some months in our testing, so I'll probably send patches for that
-> after the merge window (though I can't vouch for other SoCs).
-> 
+On Tue Dec 15, 2026 at 9:53 PM CET, Tejun Heo wrote:
+> A walk of a css's tasks with CSS_TASK_ITER_PROCS returns the thread group
+> leaders in it, and that is how cgroup.procs and the memcg OOM killer list=
+ed
+> processes. It is wrong for a process which is migrated while its leader i=
+s
+> exiting. The leader is left behind, so the process is found in the old
+> cgroup and not where its threads run.
+>
+> cgroup now tracks which css_set a process belongs to through its
+> signal_struct, and the kernel users walk processes with css_proc_iter.
+> CSS_TASK_ITER_PROCS is going away, and the following patch removes it. Th=
+e
+> css_task BPF iterator takes the flag, has the same problem, and is its la=
+st
+> user. Keeping it would also mean keeping css_set->dying_tasks, which hold=
+s
+> exited tasks only so that a walk can find a dead leader with live threads=
+.
+>
+> Add the css_proc open-coded iterator on top of css_proc_iter. It yields t=
+he
+> signal_struct of each process, as the leader may be gone, and
+> bpf_task_from_signal() returns the leader of one if it is still there. Th=
+e
+> iterator takes css_set_lock like css_task does and is allowed in the same
+> program types.
+>
+> The css_task iterator no longer takes any flags. bpf_for_each() ignores a
+> failing constructor, so a loop which passes CSS_TASK_ITER_PROCS would
+> silently run zero times if the flag were only rejected at run time. Have =
+the
+> verifier reject it so that such a program fails to load with a message wh=
+ich
+> points to css_proc. The selftests are the only users in the tree and are
+> converted.
+>
+> v2: Mark the flags precise so that state pruning can't skip the check.
+>
+> Signed-off-by: Tejun Heo <tj@kernel.org>
+> Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
+> Cc: Oleg Nesterov <oleg@redhat.com>
+> Cc: Alexei Starovoitov <ast@kernel.org>
+> Cc: Daniel Borkmann <daniel@iogearbox.net>
+> Cc: Andrii Nakryiko <andrii@kernel.org>
+> Cc: Eduard Zingerman <eddyz87@gmail.com>
+> Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+> Cc: Chuyi Zhou <zhouchuyi@bytedance.com>
+> ---
+> [...]
+>
+>  	return func_id =3D=3D special_kfunc_list[KF_bpf_obj_new] ||
+> @@ -14884,19 +14895,38 @@ static int process_kf_arg_ptr_to_rbtree_node(st=
+ruct bpf_verifier_env *env,
+>   * Any sleepable progs are also safe since bpf_check_attach_target() enf=
+orce
+>   * them can only be attached to some specific hook points.
+>   */
+> -static bool check_css_task_iter_allowlist(struct bpf_verifier_env *env)
+> +static int check_css_task_iter_allowlist(struct bpf_verifier_env *env,
+> +					 struct bpf_call_arg_meta *meta)
+>  {
+>  	enum bpf_prog_type prog_type =3D resolve_prog_type(env->prog);
+> +	bool is_task =3D is_bpf_iter_css_task_new_kfunc(meta);
+> +	int err;
+> +
+> +	/* bpf_for_each() ignores a failing constructor, deny the flags here */
+> +	if (is_task) {
+> +		if (!tnum_equals_const(cur_regs(env)[BPF_REG_3].var_off, 0)) {
+> +			verbose(env, "css_task_iter no longer supports CSS_TASK_ITER_PROCS an=
+d CSS_TASK_ITER_THREADED, use css_proc_iter\n");
+> +			return -EINVAL;
+> +		}
 
-What patch are you referring to? Do you mean adding some special
-frequency points to the PLL table?
+I think here additionally, need to check that R3 is a scalar, otherwise
+mark_chain_precision() will hit WARNING.
 
-> For HDMI I would expect that this check always passes anyway - doesn't it?
-> 
+Instead of tnum_equals_const(), we can do:
+if (!bpf_register_is_null(&cur_regs(env)[BPF_REG_3])) {
 
-Basically yes. More generally, it depends on whether the parent clock can be
-assigned to the HDMI PLL.
+After fixing that, you can add:
 
--- 
-Best, 
-Chaoyi
+Acked-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
+
+> +		/* the check relied on the value, keep pruning from losing it */
+> +		err =3D mark_chain_precision(env, BPF_REG_3);
+> +		if (err)
+> +			return err;
+> +	}
+>
+> [...]
