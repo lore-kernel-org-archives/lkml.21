@@ -1,67 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=80.241.56.171
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412214;
-	b=YsLA26cIhsIZfbMb5zcyK5YQ0HkYcXdoFvLEBDxRumOlRFPO0joMHUaz091SMqCuXAPl
-	 uOmsnuxtvfGubhcBpwKNngd86KoaNS8153w5xhtZxAca8TRALf+7wjAPb1Zk2NfLnKO66
-	 nPsxwT/CObsLCKP6HCvqGyh3QAkFXNeoYn/wEgO8QO9lag0UF29rIHG63jKAhhbH8Olur
-	 SS0YNqJn1UyjYukRim7D1uB4moIC1WUe0z2WE5Rf/w9fE8OIEO7KiG9QU2ODbPib6o/go
-	 6Pn+Rv3FhBYIq63+l7gPiloj36D2BcLlrVXp2xVzYX+mqFGGimM6lOhjOLktsHESRsQ==
+	t=1797412223;
+	b=E/utv3BtfCS1vKSsO2VI2dfb1jtJA+U1e4cpkievCwqCkRDjxlMjbHFE0/FhZCKyhIQW
+	 R76PIE0+Uv1Oj7yrq2UvT+O1yQJS4nzMeVZlTR+IvVukDs3DBAfB9QXbYPRJIrjfK6463
+	 Rv4LkY9rQGI9Qs8bIc0Q+pR4XVbipRTIIObU1WBwQNJGV3ECfUJVIeBgTUzVWLA2jZ0gv
+	 VQvKG+RGGUcyud1ehxjHncvyn02bYYRH/SHu/Mv+ZR634N88C7Mf84ePDLle9hyc4ro7O
+	 PRKaptUi2kJEaljwqEsJlOllw4rIDOuG0GjHOgzfk5ueDhrUcMWZDTdqmt0NSk6BFTQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412214;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=KX2wOp6QCcVNUfcz6Qu5bHNoakGEJzoYfnZz1Lu0YMw=;
-	b=p5CnmM6tyMEIC4XhrqBoOATE2EpKco2vqtRGW3P9P+YpWzwaaBlPTLLitdYBVr9eizyY
-	 xgh7BHaAV94Bq6bMxu7/XEGDYh378ALsBIoYwo7q4DyGd6WatlA8Jpv4fX7zQlzdvR21d
-	 UHXMZ4mwDcs5+B9QvqTss0tCIQV8kT62BFlQ8YfHv/fd+vmuM0kXyx8KRmOAC7yeHFtyc
-	 5nee3vOavFb1cYWh9KxyWLZxyDpZn4J/6MBEr42ueK/g6yEXeEIAnnas9JahN1efv7qR6
-	 OCU8IePA681VHcQKjCOY3MzXZPx1xWQxKZrb15gVm3EQQeEskoJP/XxqwrTMdJ0qKuw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412223;
+	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:From:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-MBO-RS-ID:X-MBO-RS-META;
+	bh=jVjdFS6TUx5/pv8vhW/yYlyApjWELwDLOnJalHcPZs0=;
+	b=e2bIGz1HvJGNnGg1ohh5YWBTbF8a+RKi3MliBht9hnnTIl8qWBfbCB1v7WgMKSnQEbzR
+	 Tm/6qYPWHyzkPpnGzZdZNbJ9EoMiyaS2g7pkZAqUNxh9Z+FDBp7iMsdLsI1Jh1n+gwBex
+	 +2PrfvWeAIq6/AxTIF5hm0Ps+nfEHjuPaavuUJFVUc6V9s5Syk39WqVFK3whrjx3wmonW
+	 B5sogIINzKuILLVmMhMk1KY5g4tRdSN0Fyry1ipSGTw4colS3utJbhLUaFg+87OGuIUBL
+	 e9197sn7nQdjXCFyD4nB+UZTbpPhulWc6MtxygfMfyGlMTOeM2mxQwzuaqTNrbXk8iQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxdzGsP3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=mailbox.org;
+	spf=pass smtp.mailfrom=mailbox.org;
+	dkim=pass header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=iR5Kt5He;
+	arc=none smtp.remote-ip=80.241.56.171
+Received: from mout-p-201.mailbox.org (mout-p-201.mailbox.org [80.241.56.171])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D7C2F606A31F;
-	Wed, 16 Dec 2026 09:10:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 622ED606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:10:22 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 622ED606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=mailbox.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mailbox.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jxdzGsP3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id D7B4F1F01565;
-	Wed, 16 Dec 2026 09:10:10 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797412214;
-	bh=KX2wOp6QCcVNUfcz6Qu5bHNoakGEJzoYfnZz1Lu0YMw=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=jxdzGsP3dv3S+BDOiOJlkal4al1EIzPC09H9QQziJMZEvHMXYnV0djA0D1jsc7db+
-	 bHbw83FEOFCh86l2DoRqd4NEdYeENTOuY7HVPAteSKspqTM0tSOLmbvrNuJaKvN18z
-	 tiUewt2Q3J9EjIjEmNYXIhzjazKVW6+EO5qK/A+2cJVeWz7t2zDUIavctIZOhw8+yC
-	 MKdn5xDjB+zMMMtrVTaTA1UqBl+9O4FIP8knZlfBHx6OxiKY8e0LzfxcW5ptf2ud1E
-	 JTw+glXOilNzZF54uYf9CaLHixzuRBejl3WYb102ebC5Hu9JfmRFsHlhIIsqagJMXV
-	 xjoU+322b2ioA==
-Date: Wed, 16 Dec 2026 09:10:08 +0000
-From: Lee Jones <lee@kernel.org>
-To: Mark Brown <broonie@kernel.org>
-Cc: Chrispine Tinega <dev@chrispinetinega.com>,
-	Liam Girdwood <lgirdwood@gmail.com>, Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>,
-	Aaro Koskinen <aaro.koskinen@iki.fi>,
-	Andreas Kemnade <andreas@kemnade.info>,
-	Kevin Hilman <khilman@baylibre.com>,
-	Roger Quadros <rogerq@kernel.org>, Tony Lindgren <tony@atomide.com>,
-	Jerome Neanne <jerome.neanne@baylibre.com>,
-	Markus Schneider-Pargmann <msp@baylibre.com>,
-	linux-kernel@vger.kernel.org, devicetree@vger.kernel.org,
-	linux-omap@vger.kernel.org, mfd@lists.linux.dev,
-	Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
-Subject: Re: [PATCH v3 2/3] regulator: dt-bindings: ti,tps65219: Add
- ti,no-warm-shutdown
-Message-ID: <20261216091008.GI87716@kernel.org>
-References: <20261202172935.1641341-1-dev@chrispinetinega.com>
- <20261202172935.1641341-3-dev@chrispinetinega.com>
- <20261215122308.GZ4353@kernel.org>
- <9e5794bf-c795-4449-b723-4e375472135f@sirena.org.uk>
+	dkim=pass (2048-bit key, unprotected) header.d=mailbox.org header.i=@mailbox.org header.a=rsa-sha256 header.s=mail20150812 header.b=iR5Kt5He
+Received: from smtp1.mailbox.org (smtp1.mailbox.org [IPv6:2001:67c:2050:b231:465::1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519MLKEM768 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by mout-p-201.mailbox.org (Postfix) with ESMTPS id 4jq7RS5qxszMlL9;
+	Wed, 16 Dec 2026 10:10:12 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mailbox.org; s=mail20150812;
+	t=1797412217;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding:
+	 in-reply-to:in-reply-to:references:references;
+	bh=jVjdFS6TUx5/pv8vhW/yYlyApjWELwDLOnJalHcPZs0=;
+	b=iR5Kt5HeFwLFOlUwvG1T3ZWESCUWtetwm8yhhNUwxNMJNEJAT8fdQhXkxxTr1MYhMPpW02
+	icXp6D7EtCxUOgvBHrYApw2qdbv+Ift2NFF2ujR/wJJ0TfFpmGNsietAtwiFMcIjIhegQZ
+	JKXWrdEQTeoPidRr5PPqKKuOB3Zjpa1eJ5Ji2Q9jtZcCLi93DaJ+6d27uRttmdIOVARH4B
+	dqARbLXMevMLkSLWbfU8dvWvgSC2tuCpgegdlVGgiW7VmVf4Bi2PZG+zU7jOp1d7QQn8IL
+	tnl8CItmJN/JvPLUZ8NbfsQcGfzCEUWRO5Smlnvg55sDbpaOSQWj8tseV9a68w==
+Message-ID: <a9f7a0ba-b1b4-450f-8001-205a3259751f@mailbox.org>
+Date: Wed, 16 Dec 2026 10:10:09 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,20 +62,51 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <9e5794bf-c795-4449-b723-4e375472135f@sirena.org.uk>
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH] drm/atomic-helper: Don't force a modeset if "max bpc"
+ changes
+To: Maxime Ripard <mripard@kernel.org>, andre@nadox.se
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+ Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>,
+ Simona Vetter <simona@ffwll.ch>, dri-devel@lists.freedesktop.org,
+ intel-gfx@lists.freedesktop.org, linux-kernel@vger.kernel.org
+References: <20261215-drm-max-bpc-v1-1-e2c4d070045e@nadox.se>
+ <ayFwANyYfKsZjL6X@houat>
+From: =?UTF-8?Q?Michel_D=C3=A4nzer?= <michel.daenzer@mailbox.org>
+Content-Language: en-CA
+In-Reply-To: <ayFwANyYfKsZjL6X@houat>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-MBO-RS-ID: fc6105b1925962b4a7c
+X-MBO-RS-META: hdbsuatyeedi8eie7cqodub3pauoyigm
 
-On Tue, 15 Dec 2026, Mark Brown wrote:
-
-> On Tue, Dec 15, 2026 at 12:23:08PM +0000, Lee Jones wrote:
-> > Mark,
-> > 
-> > Can I just take this with no PR?
+On 12/15/26 17:54, Maxime Ripard wrote:
+> On Tue, Dec 15, 2026 at 12:09:50PM +0100, André Jerleke via B4 Relay wrote:
+>> From: André Jerleke <andre@nadox.se>
+>>
+>> If "max bpc" changes, connectors_changed gets set, and that always
+>> causes a full modeset. i915 and amdgpu compare the old and the new state
+>> and skip modesets that aren't needed, but they only clear mode_changed,
+>> so it doesn't help in this case.
 > 
-> Sure.
+> Then it might be what we need to fix.
+> 
+>> KWin changes "max bpc" from 12 to 10 when it starts. The internal panel
+>> of my ThinkPad X1 Carbon Gen 6 (i915) only supports 8 bits per color, so
+>> the output stays the same. Still, the panel turns off for about a
+>> second, right before the login screen shows up.
+>>
+>> Set mode_changed instead, like drm_atomic_helper_connector_hdmi_check()
+>> already does if the output bpc changes.
+> 
+> That's not the same thing though. max_bpc is the upper limit userspace
+> sets. output_bpc is the actual value used.
 
-Sweet, thanks.
+If max_bpc is larger than the current output_bpc both before and after the commit, as in the scenario described in the patch, can the max_bpc value change itself actually affect anything?
+
+If not, setting connectors_changed = true only if either the old or new max_bpc value is <= output_bpc could be a potential solution.
+
 
 -- 
-Lee Jones
+Earthling Michel Dänzer       \        GNOME / Xwayland / Mesa developer
+https://redhat.com             \               Libre software enthusiast
