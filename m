@@ -1,55 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.11
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797440733;
-	b=4XlN4+FKiBz86zkIix8dYn9S6B9q5OeYpGnEmou5Fk4FPBPBeU2CmtUjL0WneTDrCxcC
-	 8nnqmk8pZk7hoLBOEnYqxo8yDJm38MHVzaRn0jzPGs9Etvo5ujKNizLvfRFTFkYS4vcKQ
-	 Xvz6OjWAwEzyCS9Yyx6QnLQ6iaWWq5Kb1+4KnfILr7/f+4awE6jEdfntkPc6Tcf9KR1wQ
-	 7UhIQQhSSwkfRdRlc7YjLg8oxHbxTwpJkbFzMLRIX5e6XQJdaUgwIDnqX/zNEeD5Jjnmd
-	 6vd0GwNc04fE2fivj7cYOvV1MLQ722CQ9CxVefBAdDnuFw6u+eTPULk0q5WcSXroUOw==
+	t=1797440734;
+	b=SK/eg7yIXztlsKApY6O3WBuzIRcE5SRAbVNOZvEFK5cGTJ2LqC+zsDY8c+0bQU9Sv0UP
+	 91ORNYUuAk9l4d8qqTe2pGI3qGBBLU/Jt3Eh5IZXsotGglwkcF31oRA6/BlnuIgujo/n5
+	 Q7wS8w7Az0bxjPQyfb7y1quEW6WZ9GodtHvyTUzyMoF8TettPZcWs3dBsOYBBtjcSsXbE
+	 eSAcltAD+bNbah4jhHBHh0k2HMA7xexx8AjMw0FcmND34n3UP2MuG+Wg++Oqr8HtzKBv9
+	 4/Rdk+WMBQWIRihihXAudc+wBw/LdJ0kcVN/LVivC8VUjPX6DyLLz2UDI9Z0sZQmoHw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440733;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type;
-	bh=qHbIpCx/+QlFrZ/L4Qxnxbsg9IMxVHHh0px16/YD9b8=;
-	b=QZaWXHknHgMV2uZOKPQiLhxGwyo5cYg/CEP4Jf1k0nngMr7MFO3PnVcIvlVuKNuDRlHy
-	 LRJPXDm7eBmb7rMskgpG3kb/4uIsDkdY7TOIBgm02lXpJvlzUZkPAuFcJE4AppqYSJWGI
-	 Eax9rjLiT/oFKIxIc6F7u2J4o19xFWgLidw7LVWmoxJJ+6wLUUNV6blXZKwEXSLDUWgpZ
-	 oKXbHuZG2B486G8yYF3QRHXhWtfs8Ob+sd193ypoPar4ufABH4JckWHod2qMoCJp1hnB1
-	 fQwCTg57kvobf1hQ0zoxGES8PYoAWBYqaUuhE8in9/rzQfcU/ksg30E3mOcqER9ZqFw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440734;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Stat-Signature:X-Spam-Status:
+	 X-Rspamd-Server:X-Rspamd-Queue-Id:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=IUB5bndjBT4xLKLCFz0P10CD2/chyL0+6w+RfnxqmY4=;
+	b=m8tFZePVXj8KwFvdJxZ+suIPUNMrNqh36QnSAK0bDZAQ8e7Ls6QPVbQdmFPiw7NOvb7T
+	 2JUdo4UUVjjHfbonjI3gBsv6UNXyDmyztlkWuHKCKynT21j5pcbBlXz2wd8T+/pJiU+5K
+	 W4wOLdDFYGT/nOG8+9lq31pkkioUtQDrcuezqd5qUb6fgREXm2A9zM/eV8VUj7bz0vKYK
+	 1UR8Art37As6LMDKMCC6lUy6RMsoJhMUT2v02LbQK1XK31KD5rIoG8exZCnGs8T3nAVCw
+	 TcyptNJVuecw/J3SU2hu4QkWTLf2heRP//P7oY9ZFoRnzP8+A7hrmQSyusz11PhpYuQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=flkTZqO3;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=i3q2PYgS;
+	arc=none smtp.remote-ip=216.40.44.11
+Received: from relay.hostedemail.com (smtprelay0011.hostedemail.com [216.40.44.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 039D1606A329
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:05:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CA922606A334;
+	Wed, 16 Dec 2026 17:05:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CA922606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=flkTZqO3
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A33521F01576
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 17:05:32 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440732;
-	bh=qHbIpCx/+QlFrZ/L4Qxnxbsg9IMxVHHh0px16/YD9b8=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=flkTZqO3LlBIkAWbchrQLskKzXerWT56b9EAHPesU0dt2HteMJaKaBlhNzhQg7xsL
-	 dXsI6sSDRofrr1VSIkmMCVa+Vie6J1ijDTgPGtt14UjnTTxoLs+LE9eXCJYTeB7KOt
-	 qxBxKR4mbjBMnKhT5SZ/sL3oe4H8dzGjx5obttSw3gyOhGkLF7xHJhzaCKqjymz7/I
-	 nI/p/37SDNLmmQbRzrCC5YiUclf1znq2fkFDjmdH20/wsQFY2WuNPWl/UGrHdZUfgh
-	 b6Qkeetu3lG69dPPqVWGZ4xmRLqEtj1lZB6EY5VYpmPnwwYQTi42LMoySvdj0us3zN
-	 ww7yUXiHZ6x3g==
-Received: by mail-ed1-f52.google.com with SMTP id 4fb4d7f45d1cf-6b8b20b2538so2581316a12.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:05:32 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHFeWRwTRI85VPaVJidw6ciSQ04pu/H7Sok4jglWCpqNQdd7XKBt8BN9Hy5Fw29jP8gx3uVL2O5StcaIac=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHvOYZ0IrnYa6LHbwj4A2WKO1o2tjp7XCakqjZSiQDIkBQCBGkj
-	zeJ0viICAmx2OvpgVvuE6lapIm8/oBfuvQyX2FIecfpflKLyl420vQfo09DF+E5vTr0xe7ME44Q
-	0atS3OAVRPEehf0S9I1P80t3cJDLDDqM=
-X-Received: by 2002:a17:907:7290:b0:c55:6b54:d327 with SMTP id
- a640c23a62f3a-c5675187cc7mr237574566b.24.1797440731570; Wed, 16 Dec 2026
- 09:05:31 -0800 (PST)
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=i3q2PYgS
+Received: from omf05.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay07.hostedemail.com (Postfix) with ESMTP id 51049160AB0;
+	Wed, 16 Dec 2026 17:05:32 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf05.hostedemail.com (Postfix) with ESMTPA id BA9BB2000E;
+	Wed, 16 Dec 2026 17:05:30 +0000 (UTC)
+Date: Wed, 16 Dec 2026 12:05:29 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: Alexandra Petlanova Hajkova <ahajkova@redhat.com>
+Cc: linux-trace-kernel@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [RFC PATCH] tools/tracing: Add ftrace-next GDB command
+Message-ID: <20261216120529.5f92fa1a@gandalf.local.home>
+In-Reply-To: <CAJVr-EOudcBqjOiBg+QRoiJdMXp2HnwW=vNQUyZzqSue5rd+VQ@mail.gmail.com>
+References: <20261213184928.619969-1-ahajkova@redhat.com>
+	<20261214092433.06a6cf0e@gandalf.local.home>
+	<CAJVr-EOudcBqjOiBg+QRoiJdMXp2HnwW=vNQUyZzqSue5rd+VQ@mail.gmail.com>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,31 +60,152 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216154455.2928575-1-shakeel.butt@linux.dev>
- <CAO9r8zM2iA0x8yHbpW+3=6bO0=E0QQ_Ka2n+uDUU-w68db1hhw@mail.gmail.com> <ayLEDoS37zHr3qJ6@linux.dev>
-In-Reply-To: <ayLEDoS37zHr3qJ6@linux.dev>
-From: Yosry Ahmed <yosry@kernel.org>
-Date: Wed, 16 Dec 2026 09:05:17 -0800
-X-Gmail-Original-Message-ID: <CAO9r8zN22nUSBYKdtPmpp44CJ8Wx2KLDPCRNyet9SM4=wW=5bQ@mail.gmail.com>
-X-Gm-Features: Aa3M54pOEGUYt-StE43ej6zdA4Gvrwm1RF2QxrkZwOWi2pcKSIl3JpjhTXyNv_E
-Message-ID: <CAO9r8zN22nUSBYKdtPmpp44CJ8Wx2KLDPCRNyet9SM4=wW=5bQ@mail.gmail.com>
-Subject: Re: [PATCH] mm: don't disable IRQs for swap cache removal in __remove_mapping()
-To: Shakeel Butt <shakeel.butt@linux.dev>
-Cc: Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand <david@kernel.org>, 
-	Johannes Weiner <hannes@cmpxchg.org>, Michal Hocko <mhocko@kernel.org>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Muchun Song <muchun.song@linux.dev>, 
-	Vlastimil Babka <vbabka@kernel.org>, Kairui Song <kasong@tencent.com>, Nhat Pham <nphamcs@gmail.com>, 
-	cgroups@vger.kernel.org, linux-mm@kvack.org, linux-rt-devel@lists.linux.dev, 
-	linux-kernel@vger.kernel.org, Meta kernel team <kernel-team@meta.com>, 
-	syzbot+8c0d16449ca24f4c9d82@syzkaller.appspotmail.com, 
-	Masaharu Noguchi <nogunix@gmail.com>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: quoted-printable
+X-Stat-Signature: kp9w5zray9fkdnncfpbwbhnugfhpt1n6
+X-Rspamd-Server: rspamout02
+X-Rspamd-Queue-Id: BA9BB2000E
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX1+G6Regz+KZyOnfJBPHGwRfw94VP01X8do=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=IUB5bndjBT4xLKLCFz0P10CD2/chyL0+6w+RfnxqmY4=; b=i3q2PYgSh1Pu7FZnGtVc6Wzu7Guf2FyYtObDq96Ud5clV4anjwcnZDqSeN2q/mMVD6lVxMloSzdO3nRrSKXBGAPVT0qmHwhXRzXfr6OdOdEefLNByIwMHJeIS6/6RYwIlmCyTGl5tQxvDIC/p7p0tnzsOl8xCH5GppLIgQ57bpM=
+X-HE-Tag: 1797440730-419974
+X-HE-Meta: U2FsdGVkX19KVqWIUfJgJxSGcxmcq3hCqbuyPuyvlYVAJAFdvoomeFOJXWFTkIfLH5qb0N1zCTxRzH/ZC9y4HNJj4RyBBJk1lbU4PpHX7oMfXRsxpnkBvhC5Y1WSef9yKEPf4q4c27NvvmFP9bvpnWqiGVLTSPROXQIRPk3BMOXolxGrDJyvjW5fd8jHNpjPQBl4p6bL6TwIQDPa5EnyEM1pZG+P+UAGO70MoMh5eOgA0D+iqD5ZC+DIr3AuNCYe6CDGkYyXKb/26oC6/fLOzYBpEnMtt1C270ALBUXvwiPmCuknB1J+zbeMrucDAoge+ndJ8FpuaxWr47zj1RIOgjs/h221PWfy6ScJVOzOcSOXqLVoZpx28cnqvOUuzXlN8aZ1epKQl17driwPwKbYPBslzfHJ1dd5QIkGnAO21/T2orbwd7X2aoBF38rl5Hy5ZgFsDc2UbRvzCqhQkFsJJg==
 
-> > Aside: I also wonder if shmem_replace_folio() should be disabling IRQs
-> > while locking the swap cluster.
->
-> Yes, shmem_replace_folio don't need IRQ disabling and even
-> __folio_migrate_mapping can be converted to not need IRQ disabling. Let's do
-> this cleanup after 7.5-rc1.
+On Wed, 16 Dec 2026 11:33:15 +0100
+Alexandra Petlanova Hajkova <ahajkova@redhat.com> wrote:
 
-Thanks for checking. I agree this should be done after 7.5-rc1.
+> Hi Steven,
+>=20
+> On Mon, Dec 14, 2026 at 3:24=E2=80=AFPM Steven Rostedt <rostedt@goodmis.o=
+rg> wrote:
+> >
+> > On Sun, 13 Dec 2026 19:49:20 +0100
+> > Alexandra H=C3=A1jkov=C3=A1 <ahajkova@redhat.com> wrote:
+> > =20
+> > > When debugging a userspace program in GDB, a failed system call shows
+> > > an error but leaves its kernel execution path out of view.
+> > >
+> > > Add ftrace-next, a GDB Python command that uses the function_graph =20
+> >
+> > Hmm "ftrace-next" is an unfortunate name as it is the same name as the
+> > branch we use for the ftrace "linux-next" tree. Well, it's
+> > "ftrace/for-next" but still very similar.
+> >
+> > The name of the command is not really an issue, but it shouldn't be the
+> > name of the director (more below). =20
+>=20
+>=20
+> I wasn't aware of the branch name when I started working on this command.
+> I have no problem changing both the directory and the command name. How
+> about ftrace-syscall?
+
+You can keep "ftrace-next" for the command and plugin if you like, but I
+was more concerned about the directory name in tools:
+
+ +++ b/tools/tracing/ftrace-next/ftrace-next.py
+
+That should be tools/tracing/gdb/ftrace-next.py
+
+> >
+> > =20
+> > > tracer to record kernel execution for the selected thread during
+> > > GDB's next command. Report system call return values and call paths
+> > > with matching negative returns. =20
+> >
+> > Hmm, you normally run gdb as root?  This feature is only available for
+> > those with access to the tracefs file system, which is fo privileged us=
+ers. =20
+>=20
+>=20
+>  I don=E2=80=99t normally run GDB as root. The command=E2=80=99s help doc=
+uments
+> remounting tracefs with the user=E2=80=99s UID so GDB can run as a normal
+> user. I realize this isn=E2=80=99t ideal either, since it grants that user
+> broad tracing access. Would you recommend a different approach to
+> permission setup?
+
+It's perfectly fine to switch the UID/GID for tracefs (I do that on my
+machines). But is that something the gdb community would be OK with?
+
+I would suggest to use a group (tracing) and add users to it and allow the
+group to have access. Just note that having tracing access means they can
+see an awful lot of the kernel internals.
+
+Hmm, we should make it so that they only have certain access. Perhaps with
+sudo rules?
+
+> >
+> > =20
+> > > I'm proposing an experimental GDB Python command called ftrace-next.
+> > > GDB does not accept scripts integrating external tools into its repos=
+itory,
+> > > so I'm looking for a suitable home within the tracing tools. =20
+> >
+> > Are you familiar with the C libraries libtracefs and friends?
+> >
+> >   https://www.trace-cmd.org/Documentation/libtracefs/
+> >
+> > We could add a feature for gdb there too. Does it have to be a python s=
+cript?
+> >
+> > I would also be open for python hooks to libtracefs as well. =20
+>=20
+>=20
+> I haven=E2=80=99t used libtracefs before. I chose Python because it=E2=80=
+=99s a
+> natural choice for custom GDB commands. The tracing part doesn=E2=80=99t =
+have
+> to be implemented in Python. I=E2=80=99d be happy to explore Python hooks=
+ to
+> libtracefs and submit my command there.
+
+That would be great!
+
+>=20
+>=20
+> > > +def trace_next(instance):
+> > > +    tracing_on =3D instance / "tracing_on"
+> > > +
+> > > +    try:
+> > > +        tracing_on.write_text("1\n")
+> > > +        gdb.execute("next")
+> > > +    finally:
+> > > +        tracing_on.write_text("0\n")
+> > > +
+> > > +    return (instance / "trace").read_text() =20
+> >
+> > Parsing the trace file is not recommended. We don't want to add an API =
+to
+> > the output of the trace. It does change with updates.
+> >
+> > Also, "trace_pipe" is made for reading and consuming the data as the
+> > "trace" file is an iterator and it's also not reliable while the trace =
+is running.
+> >
+> > Regardless, you really want to read the raw data from one of the:
+> >
+> >   per_cpu/cpuX/trace_pipe_raw
+> >
+> > files. libtracefs helps (using libtraceevent) to parse the raw data. Th=
+is
+> > is the most reliable ABI to the tracing data.
+> >
+> > If it has to be python, we should create a python equivalent to read th=
+is
+> > too. =20
+>=20
+>=20
+> Thank you for the explanation. I'm going to explore reading the raw
+> events through libtracefs and libtraceevent, using the Python bindings
+> to keep the GDB integration in Python.
+> >
+> >
+> > Interesting project none the less.
+>=20
+>=20
+> Thank you for your feedback,
+
+Thanks for doing this,
+
+-- Steve
+
