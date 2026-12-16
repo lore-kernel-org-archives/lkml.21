@@ -1,55 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454580;
-	b=BfFeEStLT9nMH7oGxpojUnrKP8PlrunJs8pmfmiImuiV52SLYWpfV3axTNCi+Cgk9uJf
-	 78wzd7LsDT4IG/OU6XP3JNEBNKGNKZFzyslksKvajkD9IB3617FmVnDGBC2UKg5B5DiPm
-	 wWwmzhOlaHsSMpYZOIdTm1wCn9hWbFIhchU2L9+xwX9C0uVZvClg1XL2vEybb5euF/+Wk
-	 VzxOOBQuqmGVx6y+DQFqUJMdhgHJ6b/iLmdIqB5CI9FtqGiCJaCFDcKmm0V1byxmMZ4IR
-	 LiAKDLDrKAhDvICb7Dixh7hLKMBTqLnnKgf2ZcFZN5eO4BnPjzKJBh/NiokNIcEOGgg==
+	t=1797454586;
+	b=F88ikhBVZiHiI24RrUO8DRI/FVEPmNe/2nHL+3UQZ8cx2EkS2WD4RAICI0pHGPjk+HBn
+	 T+LWnNcWDhhUKY9zqPuKuQ+pSpd1Vx5/itqfV+tfukLprF772kXechNYwDQJnKLrE8CSt
+	 680Aruupo7lcwWYTFdluReL+yGtwqc9WaIUWmzeRQDNiR6Ot5BJNTRY3z24IeBXBedRjY
+	 47y3/NH7QfZXSVcxUDRuvWoTDHQH7QCPkOktbBVadXTbLf0Ayy51wH+U3GeE51LRVCHOF
+	 D8ZnbKVz1EVvy+pxLVeZGPw76ILFJKdKhXUNbuVB9VTP1wdAN6JADWHPg+rlYIg57zw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454580;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=z4zkWHA7XpT68jGgS1VzwEIGaIyfp7gZnZxe3pJJ05g=;
-	b=y2WH2NFL3NjrtlWO904gh5tSF2faeWO8lbT+yJEiDuUaa59vc/Hqav5tUHRtU5lN6uNA
-	 TpmHmI1PXQGTYW5yHSAuAaMSdxwRsjlitO955Ks34mlvZjvV5AjWHy1dSabYFwezt1fvi
-	 iIG74hukwehJGB6au3HtUDjm6M6H0l19MERZyqVSk/wvFRfGyQoQiNF72q2mQsELTqxLf
-	 BaCAn9rDOI1BEtDTqUUYOS90FfkRERs4zSQjI3fQSOaJDYXdHyqeoaBlY5jpl3VTyjSIK
-	 ZF9rq/1UW/611G6I/0TAEx7njFk2szG8OByBhsU2PvZeGBdgkH9guPvV6zZm+ofbwiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454586;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=4IKAn8ItIlsLJw+nA7ydlqF+TlPe+JeIDy6CxetE81w=;
+	b=5BF2MoEt+ymhfBttozNreSSaCqJL3aH7qdFn5zkQ+yLq7Rr/GyxFNcdIQh0ZX28TG3pw
+	 V4wJB8SbmWWEA+tfXd8tAtZusWJlYbVefwGjlRIxiBqRNzF1pjCVb5e4vnFkuC7qZwHkV
+	 hB8zxaAlWTLvspAPjYVCMTFQZ+30aUzMMRX4cm2dPs6G9/R8+Ro5O+zWLrzHFUl6MifFN
+	 LRaPb5UEpXbDtIjuWRwZDfYQyLiqE9MzqjO/4QdCSpQIGMjUJ945/so/MXIL1C54CnBTR
+	 o1WDahyJerssDr8za2p84mUn1jSCWFkB9g1C9M9wAo5lckXUE6ntzE37OcSpxJ3l1Tw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NmlDdKOP;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b="Ub93S/0N";
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 24089606A683
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:56:19 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 04C65606A691;
+	Wed, 16 Dec 2026 20:56:23 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 04C65606A691
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=NmlDdKOP
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id B5A111F0156D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:56:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797454579;
-	bh=z4zkWHA7XpT68jGgS1VzwEIGaIyfp7gZnZxe3pJJ05g=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=NmlDdKOP6l9UtzO/txXi26oxBPeFGWudC16el8ly2wKJSN6J635sdxcs1y6Ym1/eH
-	 klsOsYlE9qxT4kD/U5Ip8VcZJfr8k/y5NDalQ5hR4KsJmvB5kCh++ppKlofZs4Q9gB
-	 IF0QjUToDRL2dbIsmkBRvh6abmLf7PYwZ5dX4q4EhsIgiM05IRTrfefGNLw4RGRb0V
-	 YbaepHBnPGEtAr4tq+g3M1LDTp/tb2DzRnWXJnhiw3JxLMoPqPxR4HurhQkzYv3Ldu
-	 YcuYTPl9AAAserko30mjJkEjAr/Y/EuADZHg28lLhLt6jjjXG/tqun7VmcUKMw8YYZ
-	 a5ONBk054bkaA==
-Received: by mail-oa1-f43.google.com with SMTP id 586e51a60fabf-46556b9e02cso10112fac.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:56:19 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErF3GbgeKeZg8rjTIfVxcvbA9T0OdlYLmHbpULuv/Y/71O3oq+lqsqv4br408ZUmv8OYMhnVl3MmDcKQnzE=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEcZ0xpNBoPETxV9yjzNTHf1pcAYsf0YIMSm63BB/x4NteBVVzR
-	TDmj8xqGKO587hXHA5yGHyU32q/rD4iOm4jAKC4oKgeLNv5A8NYYGzTXq0pAQA6sucrcSpmyp/V
-	kpLJvJixzuh1Qr2SJ+2ltNf10TTQ1w2g=
-X-Received: by 2002:a05:6870:658c:b0:470:e96b:43e6 with SMTP id
- 586e51a60fabf-50b62e7f554mr798671fac.18.1797454579075; Wed, 16 Dec 2026
- 12:56:19 -0800 (PST)
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=Ub93S/0N
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=4IKAn8ItIlsLJw+nA7ydlqF+TlPe+JeIDy6CxetE81w=; b=Ub93S/0NCywjIsDDrUYLmlY2uu
+	mOfzXtbN7YXjdzeuLIuwmwwZWuFD64yyjY8oYjZqMEFAWc6laIZ0OYodgho80IiAaYF5sj8EGjxj4
+	uhvygCoYF2DxIk9yHuga+BiJzFmjL+vyMQtoUDNwT5HeIRaDGyVMoA7oJ7CZupZJfMvRQ7ryo27wZ
+	cIxpUp8dhFdQuOCBvfbMYH8G2BWdqUGTg89dbxG1gBVzvkSeohWBIFD4gedkdj1RCu8iLveIz7lxp
+	s9TdB/52Zer4xZCRjHf720yxC1wXqWHhNQXbGErqxuEbO1sWLJ0r/2V3IKoDs+7+GGtiBJsZjk004
+	7JOH7CZnX7FWiUzr2F0shCsQIy3QXMXr6qfAfBHeGVG8LEhcV2UH8ktjpHWMkK2cZ46JsMp7vc0B1
+	OT+mDVWHJfepGcHVMXUD/OrhxerY1Z0M4hj3TIgaVOB3hvlF+U1Lw5EwFCG7wcyfNjT982LYDinY5
+	1hdaD5QdWGPQmQsAPwcagK/h;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xdw2v-00000003pGw-1OzM;
+	Wed, 16 Dec 2026 20:56:21 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org
+Cc: metze@samba.org,
+	stable@vger.kernel.org,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Paulo Alcantara <pc@manguebit.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v9 14/24] smb: smbdirect: fail a connect from another address family
+Date: Wed, 16 Dec 2026 21:54:06 +0100
+Message-ID: <5798ac0ca2e8ea23f3d55ea79fb189154d9cff9b.1797453368.git.metze@samba.org>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1797453367.git.metze@samba.org>
+References: <cover.1797453367.git.metze@samba.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,78 +75,53 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214062028.1840087-1-xuanqiang.luo@linux.dev> <fb457f62-c8c9-40a5-83bf-ad315d67eafe@linux.dev>
-In-Reply-To: <fb457f62-c8c9-40a5-83bf-ad315d67eafe@linux.dev>
-From: Eric Dumazet <edumazet@kernel.org>
-Date: Wed, 16 Dec 2026 21:56:08 +0100
-X-Gmail-Original-Message-ID: <CAL4WiioERhiYCamyDHV9Cfo9j92bcYw_LXM114ffC6yCcUCT0g@mail.gmail.com>
-X-Gm-Features: Aa3M54qrJxOAyEfM4atuPxuwpSfvi9tAkfCfsqPAK-wNYCiwavyD5_qgFvmEtTw
-Message-ID: <CAL4WiioERhiYCamyDHV9Cfo9j92bcYw_LXM114ffC6yCcUCT0g@mail.gmail.com>
-Subject: Re: [PATCH net v2 1/2] tcp: do not queue post-FIN segments in tcp_rcv_state_process()
-To: Jiayuan Chen <jiayuan.chen@linux.dev>
-Cc: Xuanqiang Luo <xuanqiang.luo@linux.dev>, netdev@vger.kernel.org, 
-	Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	"David S . Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	linux-kselftest@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	Xuanqiang Luo <luoxuanqiang@kylinos.cn>, Sashiko <sashiko-bot@kernel.org>, stable@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-Le mar. 15 d=C3=A9c. 2026 =C3=A0 04:01, Jiayuan Chen <jiayuan.chen@linux.de=
-v> a =C3=A9crit :
->
->
->
-> On 12/14/26 2:20 PM, Xuanqiang Luo wrote:
-> > From: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
-> >
-> > In TCP_CLOSE_WAIT, TCP_CLOSING, and TCP_LAST_ACK, a FIN has already bee=
-n
-> > received in order, so RCV_SHUTDOWN is set and tp->rcv_nxt has advanced
-> > past it.
-> >
-> > tcp_rcv_state_process() currently only ignores segments with
-> > !before(seq, tp->rcv_nxt) in these states and falls through to the
-> > TCP_FIN_WAIT1/TCP_FIN_WAIT2 check:
-> >
-> >   after(end_seq - th->fin, tp->rcv_nxt)
-> >
-> > An overlapping segment with seq < tp->rcv_nxt whose payload ends at
-> > tp->rcv_nxt and carries FIN (e.g. seq =3D=3D tp->rcv_nxt - 1, 1 byte of
-> > payload and FIN, so end_seq =3D=3D tp->rcv_nxt + 1) bypasses both check=
-s.
-> > tcp_data_queue() then treats it as a partial overlap, queues it after
-> > the FIN on sk->sk_receive_queue, and advances tp->rcv_nxt.
-> >
-> > Repeated segments keep queueing post-FIN skbs, leaving SIOCINQ/tcp_inq(=
-)
-> > non-zero after EOF and causing __tcp_close() to see unread data and sen=
-d
-> > an RST (LINUX_MIB_TCPABORTONCLOSE).
-> >
-> > Per RFC 9293 section 3.10.7.4, also ignore segments with
-> > after(end_seq, tp->rcv_nxt) in these states. Pure retransmissions
-> > (seq < tp->rcv_nxt and end_seq <=3D tp->rcv_nxt, such as retransmitted
-> > FINs) continue to fall through to TCP_FIN_WAIT1/TCP_FIN_WAIT2, where
-> > after(end_seq - th->fin, tp->rcv_nxt) is always false (given the
-> > tcp_sequence() bounds), and reach tcp_data_queue() to trigger D-SACK an=
-d
-> > an immediate ACK.
-> >
-> > Note that overlapping segments carrying new payload past tp->rcv_nxt in
-> > these three states previously fell through to the TCP_FIN_WAIT1/2 reset
-> > path (LINUX_MIB_TCPABORTONDATA + RST), and are now ignored just like
-> > seq >=3D tp->rcv_nxt segments.
-> >
-> > Reported-by: Sashiko <sashiko-bot@kernel.org>
-> > Closes: https://lore.kernel.org/all/sashiko-outbox-233462@kernel.org/
-> > Closes: https://sashiko.dev/#/bug/linux-ddef83cf-eb5a-48d6-b4ef-687a557=
-a5260
-> > Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
-> > Cc: stable@vger.kernel.org
-> > Signed-off-by: Xuanqiang Luo <luoxuanqiang@kylinos.cn>
->
-> Reviewed-by: Jiayuan Chen <jiayuan.chen@linux.dev>
+If the socket is bound to an address of another family than the
+destination, rdma_resolve_addr() fails with -EINVAL. connect() of a
+TCP socket fails with -EAFNOSUPPORT in that case, e.g. if the server
+name resolves to an IPv6 address after a DNS change while the client
+uses an IPv4 srcaddr=.
 
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+Check it in smbdirect_connect() and return -EAFNOSUPPORT, so that the
+callers can handle it like for TCP. This is a prerequisite for the
+next patch, which lets SMB Direct connections of cifs use the
+srcaddr= mount option.
+
+Fixes: d1f187656797 ("smb: smbdirect: introduce smbdirect_connect[_sync]()")
+Cc: stable@vger.kernel.org
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+---
+ fs/smb/smbdirect/connect.c | 7 +++++++
+ 1 file changed, 7 insertions(+)
+
+diff --git a/fs/smb/smbdirect/connect.c b/fs/smb/smbdirect/connect.c
+index 5fd6a3d35a75..5a54768f7212 100644
+--- a/fs/smb/smbdirect/connect.c
++++ b/fs/smb/smbdirect/connect.c
+@@ -46,6 +46,13 @@ int smbdirect_connect(struct smbdirect_socket *sc, const struct sockaddr *dst)
+ 	if (src_addr.sa.sa_family != AF_UNSPEC)
+ 		src = &src_addr.sa;
+ 
++	/*
++	 * Like connect() of a socket bound to an address of another
++	 * family, rdma_resolve_addr() would fail with -EINVAL.
++	 */
++	if (src && src->sa_family != dst->sa_family)
++		return -EAFNOSUPPORT;
++
+ 	ret = smbdirect_connect_setup_connection(sc);
+ 	if (ret)
+ 		return ret;
+-- 
+2.43.0
+
