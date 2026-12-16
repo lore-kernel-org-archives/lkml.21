@@ -1,65 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.128.210.58
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437217;
-	b=IUT2mNeXzIjdIiYuk4O/LY9NMBQ/69Qv3RfTR0fYLC4CRdohaK6wo5nww66Wf/mefmLG
-	 g8zSGAQgfiicVjeCzCmEfPUorjGrVx+mIjBBkWtE85+Mev8aIrbp+KY3TIXPqoZ+moL+/
-	 H5qzlJEK6K4H2gCzltbjb6sdTu3PknhQazK284xrf35rotC+kHKjPEBcBlLk/KxhDC1Ep
-	 BO9Vs0WXy4DWnKVn7FnUdRdXXGlCsz9NDRmXalXimGLHkH5Y4MP+ChaT4+gCaihwx/6ER
-	 E+wKHduFxi+rbacco+qKlzUdxfSZjtYgLbPAbyTzA0YssIwnyFKBqLTNW9qBPMWSlDg==
+	t=1797437224;
+	b=xf+a+kjzPbFaHggsWsrF7i/ywoenwKecfjlnJsEX872YdkVB/TSv+42GHf2k2jamyKYO
+	 3TlzSdU4qjVM/BQcTEgk1PoRMLCZquHuiyL9fwEAtSgeae8s26KOElyeceDed6YNPwyVR
+	 GUkNrp9YbBIOdGlckuDaYV8E1N85J3gY57piPdUEXogXPsDJFC2HXv2dK+vp15NTSJpHE
+	 yZFZySWhGhaD/ngyu/gKgT8navsYInr/Wo7D5bFfY4alr+a6gTNS9/Pno4caZSUSvzSEK
+	 TDHMYBpk4fwX9ZFVg6G67WU2EN7UVcJwm8Xiv9uzCW40/YsH37PCqncIuCb+dkYoo/Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437217;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:X-Developer-Signature:
-	 X-Developer-Key:Content-Transfer-Encoding;
-	bh=YsTR3ExTF/SaciIe3ILM3cqzVQyprd9r+zvFysEZn58=;
-	b=uRniwXfD05ENV3wbTMNCp8Ar0eXFWFIR9jdo4ZlNbG8pBLt3vWAAYIvKeB2DjT3V3tcq
-	 AmBJQuFfrPBMS9M4X1ni7tP2jfUSavLXi2z73PBgFMa1oBMFtxYcpxYYTcjEsT/iLLxTb
-	 PNg7atqFRsnsaWeU1BeFT1KZ5tJqnbdRmJpnILUB99QS6/GJKDCpo/gq8JDHY7vM+tbPH
-	 nDZCkyJd/67bpVKFmOFE/3NFVL7LURCjt16V/SzXjVbNSkwdaj9AZXjfQVSOlxbXV+QMf
-	 doGDsx6l2HoamzL4pQoVAUY1vhuMyxsLyQFAqR8qaWDIrZG+/MiBCaJEtCYluKUL8IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437224;
+	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=I8Js2th3syKBM1R2UtR4CCrCGSheA7cpP5ULm6Gr5Cg=;
+	b=PwtBbFQDi/BdsoZNKwR1soXLa29kwCpqgYd/lq+sLBoX7Konhv6c899hlV5qKfbBPsy8
+	 3jpY75bMPVAPYXdWZbyJXNayJDESSOeNkeyZPh4JwCMkAQ5+2QdelalxDARTnxhHSB4zA
+	 FyKGfciM6ErxYDHRepso/PD/gCNmIOSJwo5atWpGS+VlM0wVFgNL9+BNIYOqGq9mvBJ0c
+	 y1mTRdj3CPWUTbSHqxU6Pneu7cMOZOl2XkkYiLLXMlLIeCzWk264zUx4p0kLBJ+5eBCid
+	 1q/fxnmV8Y1+GnmdxDYmnfRlkeHmAE4I5dBOEypzYeqTConTjMbvECxpErTVAgXhUMA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OcpIzt6N;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=librecast.net;
+	spf=pass smtp.mailfrom=librecast.net;
+	dkim=pass header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b="YhSD/1/v";
+	arc=none smtp.remote-ip=185.128.210.58
+Received: from bregans-0.gladserv.net (bregans-0.gladserv.net [185.128.210.58])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CC6A4606A33E;
-	Wed, 16 Dec 2026 16:06:57 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02DF7606A334;
+	Wed, 16 Dec 2026 16:07:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02DF7606A334
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=librecast.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=librecast.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=OcpIzt6N
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id E5DA61F00936;
-	Wed, 16 Dec 2026 16:06:53 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797437217;
-	bh=YsTR3ExTF/SaciIe3ILM3cqzVQyprd9r+zvFysEZn58=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=OcpIzt6NzOB2I89/YCRPGIFmfE3zr44mdiT07Q6Di9bEmKNw+NrXkhv1e/EW8CMNS
-	 Sg3Kx+jnPslzzAOqYIWVfaRh5boLX/4pE3v6xFSsqIB7vrx/jX5/knhePlfvi8P8TQ
-	 Fj6zbPcFd8ZUYFcAEo8HfeYwDg15j02Cw+Eg8TMLCE+63mENsq0/StIr4CXKXeWPQR
-	 5e7V1I9hEVYkpCpc4joH/wVIU3ISDpdIDVYTvaNdNutxiR/kFAzN0PgpSZcfFBzTz/
-	 GAYwp6+cq1spg1B3PSDpOjQusLxHS8Jk2KeqO26hpCUO0nmvdY3n9iJAe9e/GpcmoC
-	 ilf7RmOf7JSzw==
-From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
-To: RAGUENES Jean Noel <jean-noel.raguenes2@cs-soprasteria.com>,
-	Herve Codina <herve.codina@bootlin.com>,
-	Liam Girdwood <lgirdwood@gmail.com>,
-	Mark Brown <broonie@kernel.org>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>,
+	dkim=pass (2048-bit key, unprotected) header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=YhSD/1/v
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+	d=librecast.net; s=2026110900; h=Content-Transfer-Encoding:MIME-Version:
+	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
+	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
+	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
+	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
+	bh=I8Js2th3syKBM1R2UtR4CCrCGSheA7cpP5ULm6Gr5Cg=; t=1797437222; x=1798301222; 
+	b=YhSD/1/vjROipjpIv2xNp2B9KSLOhaCYB2vjDJyDuesMULXMSuFm0VSO5LqknTOEvtmLlJHqHj2
+	7pSyOn/iYbIOSqiORgg1lMLmpXPsMry0mq/ytIchCk+fXeasQtsx/7+li+3FkgBTKcSWzKXWyQp8n
+	synYho66NFqfY8Ueq3YFLfaOLmcuU2E21PmdcpqOXLlAFAJa8yFgriLS9EBg5VV3dWgCZS7/razPk
+	uifL3uoVDXeTsgLly/jtoAKtarYdH4zG2rQuFYs9fz0yoVtxGx7SGIOx0wnf02vmqkWvmHylZOK79
+	RQfvIit2PpFWegyCJn1k7ynx2azgE2heC7tw==;
+From: Brett A C Sheffield <bacs@librecast.net>
+To: gregkh@linuxfoundation.org
+Cc: stable@vger.kernel.org,
+	patches@lists.linux.dev,
 	linux-kernel@vger.kernel.org,
-	linux-sound@vger.kernel.org,
-	devicetree@vger.kernel.org
-Subject: [PATCH v1 2/4] ASoC: codecs: gain-ranges: Support signed I/O values
-Date: Wed, 16 Dec 2026 17:06:08 +0100
-Message-ID: <e97798743dca7aebb567fa4716efc812037b5a4f.1797436020.git.chleroy@kernel.org>
-X-Mailer: git-send-email 2.54.0
-In-Reply-To: <cover.1797436020.git.chleroy@kernel.org>
-References: <cover.1797436020.git.chleroy@kernel.org>
+	torvalds@linux-foundation.org,
+	akpm@linux-foundation.org,
+	linux@roeck-us.net,
+	shuah@kernel.org,
+	patches@kernelci.org,
+	lkft-triage@lists.linaro.org,
+	pavel@nabladev.com,
+	jonathanh@nvidia.com,
+	f.fainelli@gmail.com,
+	sudipm.mukherjee@gmail.com,
+	rwarsow@gmx.de,
+	conor@kernel.org,
+	hargar@microsoft.com,
+	broonie@kernel.org,
+	achill@achill.org,
+	sr@sladewatkins.com,
+	Brett A C Sheffield <bacs@librecast.net>
+Subject: Re: [PATCH 7.3 0000/1124] 7.3.10-rc1 review
+Date: Wed, 16 Dec 2026 15:58:12 +0000
+Message-ID: <20261216155814.34368-1-bacs@librecast.net>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <20261216145342.712504757@linuxfoundation.org>
+References: <20261216145342.712504757@linuxfoundation.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -69,130 +82,14 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Developer-Signature: v=1; a=openpgp-sha256; l=4408; i=chleroy@kernel.org; h=from:subject:message-id; bh=MKEzjq/BiT1hnEhcALEepxI0QazHakPlDuBskMZxMmU=; b=owGbwMvMwCV2d0KB2p7V54MZT6slMWQrbfuXu4K/YF2R3yfjKMO0Q7rvmdNtJ3LPZBBoE5bLZ Pjkezeyo5SFQYyLQVZMkeX4f+5dM7q+pOZP3aUPM4eVCWQIAxenAEyE5xMjw7UN6Sx7Npc7Tru6 YuHG//HtrEteLZ/0Kuje5Loze/Z6ik5l+Cu99u9CsacXZ7nnzTRZ5RMz/bqyR4H8OdnKe7pHXqv Z7OQCAA==
-X-Developer-Key: i=chleroy@kernel.org; a=openpgp; fpr=10FFE6F8B390DE17ACC2632368A92FEB01B8DD78
 Content-Transfer-Encoding: 8bit
 
-IIO channels can expose negative raw values, whereas the gain range
-helpers currently handle unsigned GPIO values only.
+# Librecast Test Results
 
-Use signed I/O values and accept explicit minimum and maximum bounds.
-Update simple-amplifier to retain its existing GPIO bounds.
+044/044 [ OK ] liblcrq
+010/010 [ OK ] libmld
+124/124 [ OK ] liblibrecast
 
-Use 64-bit intermediates for range lengths, point accumulation and
-index-to-value conversion to handle the full signed input domain.
-Reject ranges whose point counts cannot be represented by the existing
-unsigned fields.
+CPU/kernel: Linux auntie 7.3.10-rc1-g8542642e70b9 #1 SMP PREEMPT_DYNAMIC Wed Dec 16 15:37:37 -00 2026 x86_64 AMD Ryzen 9 9950X 16-Core Processor AuthenticAMD GNU/Linux
 
-Signed-off-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
----
- sound/soc/codecs/gain-ranges.h      | 25 ++++++++++++-------------
- sound/soc/codecs/simple-amplifier.c |  2 +-
- 2 files changed, 13 insertions(+), 14 deletions(-)
-
-diff --git a/sound/soc/codecs/gain-ranges.h b/sound/soc/codecs/gain-ranges.h
-index c16909d59f55..739fb1b80950 100644
---- a/sound/soc/codecs/gain-ranges.h
-+++ b/sound/soc/codecs/gain-ranges.h
-@@ -19,7 +19,7 @@
- #include <sound/tlv.h>
- 
- struct snd_soc_gain_point {
--	u32 io_val;
-+	int io_val;
- 	int gain_db;
- };
- 
-@@ -74,7 +74,7 @@ static inline int snd_soc_gain_check_new_range(const struct snd_soc_gain_range *
- static inline int snd_soc_gain_ranges_parse(struct device *dev,
- 					    struct snd_soc_gain_ranges *ranges,
- 					    const char *ranges_property,
--					    unsigned int max_io_val,
-+					    int min_io_val, int max_io_val,
- 					    unsigned int *kctrl_max,
- 					    unsigned int *kctrl_val)
- {
-@@ -83,7 +83,6 @@ static inline int snd_soc_gain_ranges_parse(struct device *dev,
- 	struct snd_soc_gain_range *range;
- 	unsigned int i;
- 	int ret;
--	u32 u;
- 	s32 s;
- 
- 	ret = of_property_count_u32_elems(np, ranges_property);
-@@ -99,7 +98,7 @@ static inline int snd_soc_gain_ranges_parse(struct device *dev,
- 
- 	ranges->nb_ranges = ret / 4;
- 	/* The worst case is one range per possible I/O value */
--	if (ranges->nb_ranges > max_io_val + 1)
-+	if (ranges->nb_ranges > (s64)max_io_val - min_io_val + 1)
- 		return -EINVAL;
- 
- 	ranges->tab_ranges = devm_kzalloc_objs(dev, *ranges->tab_ranges,
-@@ -111,24 +110,24 @@ static inline int snd_soc_gain_ranges_parse(struct device *dev,
- 	for (i = 0; i < ranges->nb_ranges; i++) {
- 		range = &ranges->tab_ranges[i];
- 
--		ret = of_property_read_u32_index(np, ranges_property, i * 4, &u);
-+		ret = of_property_read_s32_index(np, ranges_property, i * 4, &s);
- 		if (ret)
- 			return ret;
--		if (u > max_io_val)
-+		if (s < min_io_val || s > max_io_val)
- 			return -EINVAL;
--		range->min.io_val = u;
-+		range->min.io_val = s;
- 
- 		ret = of_property_read_s32_index(np, ranges_property, i * 4 + 1, &s);
- 		if (ret)
- 			return ret;
- 		range->min.gain_db = s;
- 
--		ret = of_property_read_u32_index(np, ranges_property, i * 4 + 2, &u);
-+		ret = of_property_read_s32_index(np, ranges_property, i * 4 + 2, &s);
- 		if (ret)
- 			return ret;
--		if (u > max_io_val)
-+		if (s < min_io_val || s > max_io_val)
- 			return -EINVAL;
--		range->max.io_val = u;
-+		range->max.io_val = s;
- 
- 		ret = of_property_read_s32_index(np, ranges_property, i * 4 + 3, &s);
- 		if (ret)
-@@ -173,7 +172,7 @@ static inline int snd_soc_gain_ranges_parse(struct device *dev,
- 	return 0;
- }
- 
--static inline u32 snd_soc_gain_ranges_to_value(const struct snd_soc_gain_ranges *ranges,
-+static inline int snd_soc_gain_ranges_to_value(const struct snd_soc_gain_ranges *ranges,
- 					       unsigned int kctrl_val)
- {
- 	unsigned int index = kctrl_val;
-@@ -184,8 +183,8 @@ static inline u32 snd_soc_gain_ranges_to_value(const struct snd_soc_gain_ranges
- 
- 		if (index < range->nb_points)
- 			return range->min.io_val <= range->max.io_val ?
--			       range->min.io_val + index :
--			       range->min.io_val - index;
-+			       (s64)range->min.io_val + index :
-+			       (s64)range->min.io_val - index;
- 		index -= range->nb_points;
- 	}
- 
-diff --git a/sound/soc/codecs/simple-amplifier.c b/sound/soc/codecs/simple-amplifier.c
-index f5969df728e8..4d5417bdeab2 100644
---- a/sound/soc/codecs/simple-amplifier.c
-+++ b/sound/soc/codecs/simple-amplifier.c
-@@ -546,7 +546,7 @@ static int simple_amp_parse_ranges(struct device *dev,
- 	max_gpio_val = (1 << multi->gpios->ndescs) - 1;
- 
- 	return snd_soc_gain_ranges_parse(dev, &multi->ranges, ranges_property,
--					 max_gpio_val, &multi->kctrl_max,
-+					 0, max_gpio_val, &multi->kctrl_max,
- 					 &multi->kctrl_val);
- }
- 
--- 
-2.54.0
-
+Tested-by: Brett A C Sheffield <bacs@librecast.net>
