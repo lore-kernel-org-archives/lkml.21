@@ -1,50 +1,50 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=158.69.130.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797460002;
-	b=v7eoOfW24ZX2TLVDlhrlwIXwCv10m/ddOzni/cNC3QcdqzxthqMn8MJzUaSmVKXPdSLB
-	 LNN1S/36v4/2YK/Iuig3tIHFHO3KXyst1rn+NuafWVJfD40mRQ/vMUDW1sO+Fpvju5DJN
-	 ti1g+3XEv72Sk7xDLg0LBbaCdNJHsdjDV8NUtnfjJAbnFGRzCB0ZaHlqQ8AwTKv9PmTuY
-	 HQVjuyEjfMOFr4x13ElgkRG5Ock/7byyMyyMW34VKWp4ikIylg81X6HjEhwcvBOTHwWpz
-	 2gzYzBdZT6x92CTdmj1dKqxaqzPHgIz1c4x/AwtDtncWJED+cxp9QxNFLhuNtzAie4A==
+	b=MbxTa97JWorTLtcupZPyIDLY4eYgV+fX30VBBp9Tqr6JMDJGsR4qaTOFEtRmMkJ+FyfZ
+	 1fUQqTB7Xdxul9gVk55ml7ahzE4aHodDrwVdbaEm3bm1FuT7GQjchFhLi5MDlzra/RohU
+	 DmZp9T57U7ywcR+dTvY2GT2E8e3/07+TTFGP7IL4dY7vrsRa4t7wSXl0HEinhrPz9Qo3p
+	 KVltn1zrLZY8k9RWkNJNKC+0Zxos4YYFnjZHQxglvkml3OM+yufc10Ywj/XjEoEtv1nVW
+	 r7LJVVklX9IzJuGyRbuCPJP7wCLKshVX1P6IEAXLEtkqMV8UgoVzJ5WZlvHX5ePWdsA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797460002;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=/yUjS02lzQxFrPCWWWp6VP3hQ2X6v9a5ZJMXMUzuHhw=;
-	b=HdEvjTsw5Wb9tHhVv4hdwKsOK4+GGytAsIeyE2W1QosjUl1r0g0a5mVVYu2tQBTuT+Wj
-	 0YJ4vWKe9/kVlpmkM0Cx4mLsoWFfCZQU0CenZSsQ5sj5bWhD+sJexY6YnobclkNwR6W2H
-	 X6xLwoiNJJlIaJfJIhPS9hrVoi1AEA2RzPzb+XRWDqDtxT7raIu5RiYd4a7ni1Q2PBq1P
-	 fCP2kyqW/9r2Y1C+M+/VcfY2xnVdcquA5cvkdu9pclMC7dMF+jhTqmPzXDDdM60yvjAXV
-	 HlsQmnphF/Sx74k0MCXY9lLhOdupt9FRqvv9GLXfknhlwJXd2MuIlWd6bJIByLa61Qg==
+	bh=bJs2HSw58oBz+8p+jlfnl8WidkwsRT7Cx08m2Cl9zjo=;
+	b=JnINgYJt0JT8hO1EGnrKkgLC7i7rFyGmb8FkWkyfAxLVaqKD1+qbQHqKyVrjk9HpJY+B
+	 rsh4ZMWMqmGS6gCC7rAOJnAOggshmeKZqXzc5zjzCb+Qf5u6o5fme3GEj/1Cz2LlHjTeD
+	 MBw1rXzwAAdEX2Lrr6LBRL8i4BHC0fRuxvcUB6WbD9nqgHHfhE5GXH8O6SPrltqDyB3Sl
+	 Kc0k+egm/Q5+7mMS/W17HSvb1O72TtJWQ+9OFFdTVwqaXuJzH4b6HXua4WA1ig0wEBY5z
+	 QuM9ie+ajgVoMgOnqtZo/qEI+4j3+5bpyncqR208OhUu8/x0D09GOTM1BHEWwYSksTg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=efficios.com;
 	spf=pass smtp.mailfrom=efficios.com;
-	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b="R/Wt5pQ4";
+	dkim=pass header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=MHf1KEqo;
 	arc=none smtp.remote-ip=158.69.130.18
 Received: from smtpout.efficios.com (smtpout.efficios.com [158.69.130.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D983606A692
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6DB05606A69A
 	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:26:42 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D983606A692
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6DB05606A69A
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=efficios.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=efficios.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=R/Wt5pQ4
+	dkim=pass (2048-bit key) header.d=efficios.com header.i=@efficios.com header.a=rsa-sha256 header.s=smtpout1 header.b=MHf1KEqo
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=efficios.com;
 	s=smtpout1; t=1797459994;
-	bh=/yUjS02lzQxFrPCWWWp6VP3hQ2X6v9a5ZJMXMUzuHhw=;
+	bh=bJs2HSw58oBz+8p+jlfnl8WidkwsRT7Cx08m2Cl9zjo=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References:From;
-	b=R/Wt5pQ4ZaqWVhK/kkrfNW6jxwFTedKuBzd5nnAsGPTGljEsL9kiCMI72IsELGeQL
-	 omByogf+bRm7J7yOhNLE2HnoYFZJwyiaFhfyC6RubnMgCJJGiBQCLQ1GOKXln0FdyP
-	 r8LGGf0ApSPstAkDePbZpxcU22zFsPq9124hQHDXdrgzfOvFCvNFMqHKPMSug7ffru
-	 wWcvYL/R18hsXuCXxWbjiavB13gD6OHf5tQ6T5eLIwpYdRgAUwBazp1nIdeWOm7OIj
-	 dlGwhpw7cFjT9oBpvjrN+I6cEdsrhkrDaCGS4bxanQH3N9KpVmIsdhDvC2Hkq5Z9c2
-	 BCFtIIJZfp9/A==
+	b=MHf1KEqoKtKnuXgR2JNZCe3wWS35RZfQTb3wvGQbfdC7NEKohzlQq+JPgCS4chicO
+	 LySduIs/4mPh8vim9dkHgPvmzUqllkCyMLidwrX4EEpiVfD7t/CM+1k+ZUH3M7KG18
+	 hZZUQ1InDV/nDWcp404LMS6G4JxrxfxGv98X3HBxBDPsT89H6cMFw9hErgO4HtD2Ed
+	 ypZwji3zEtz/GsEVkYJQvuHru443HrHjikPRzIXHxML/ogC7pkmPeJx0UWsRrV/y1i
+	 Ga6SjHx2A1GU0Ei9/NHvekLywWPQCcBw3CDoUURARhvaHfqXw1uSwNB2ysbuskRJ5C
+	 FB1TEMLNu9OQg==
 Received: from thinkos.internal.efficios.com (mtl.efficios.com [216.120.195.104])
-	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jqT6L25x2zhWq;
+	by smtpout.efficios.com (Postfix) with ESMTPSA id 4jqT6L5JmGzhWs;
 	Wed, 16 Dec 2026 17:26:34 -0500 (EST)
 From: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>
 To: sashiko-reviews@lists.linux.dev
@@ -54,12 +54,12 @@ Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
 	hannes@cmpxchg.org,
 	mkoutny@suse.com,
 	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v16 13/58] sched/deadline: Rebuild the root domains' accounting from the task list
-Date: Wed, 16 Dec 2026 17:26:00 -0500
-Message-ID: <20261216222630.904622-6-mathieu.desnoyers@efficios.com>
+Subject: Re: [PATCH v16 20/58] selftests/sched: Test the root domain rebuild in deadline_bw_test
+Date: Wed, 16 Dec 2026 17:26:04 -0500
+Message-ID: <20261216222630.904622-10-mathieu.desnoyers@efficios.com>
 X-Mailer: git-send-email 2.47.3
-In-Reply-To: <sashiko-outbox-268864@kernel.org>
-References: <cover.1797258819.git.mathieu.desnoyers@efficios.com> <f2bd32bdcccfa93f154efa9998fbdcf52ef67e06.1797258820.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-268864@kernel.org>
+In-Reply-To: <sashiko-outbox-268909@kernel.org>
+References: <cover.1797258819.git.mathieu.desnoyers@efficios.com> <aaa2f53b002e852a74bb4c00d009379f11b3f35b.1797258820.git.mathieu.desnoyers@efficios.com> <sashiko-outbox-268909@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -71,18 +71,47 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-> Can the unlocked dl_task(p) check here cause an unmarked data race on
-> p->prio under CONFIG_KCSAN?
+> Should this error path wait for the reaped sleepers' 0-lag time before
+> returning?
 
-Both reads are plain reads that race with a writer. KCSAN does not
-report them: kernel/sched/Makefile sets KCSAN_SANITIZE := n.
-
-The results stay right. The test of dl_task(p) is made again under
-pi_lock. A task enters the class under the locks the rebuild holds, or
-by a boost, which brings no bandwidth to count. The flags are tested as
-on tip, under pi_lock. dl_entity_is_special() tests SCHED_FLAG_SUGOV,
-which is clear before and after a dying task clears its flags. The next
+It could. This return follows a FAIL. The sleepers ran 1ms of their
+30ms, so their 0-lag time is about 3ms after their start. Little or
+nothing stays counted for the next case. The header comment of the test
+states that a case that fails can leave bandwidth counted. The next
 version keeps it.
+
+> Can hotplug_departed() silently pass without exercising the root
+> domain rebuild when CPU offline takes 50ms or more?
+
+Yes, for the first part. The task has used its runtime, so its 0-lag
+time is about its deadline, one period after its start. If the offline
+ends after that time, the inactive timer releases the bandwidth before
+the rebuild. The case then passes without testing the rebuild. In the
+next version, the case will measure the time from the start of the task
+to the end of the offline. It will skip past 90ms.
+
+The second part is real, but it gives a false FAIL, not a missed
+rebuild. The room for the task is checked with hp_cpu offline. If the
+task runs on a CPU of larger capacity, the offline of that CPU can be
+refused with EBUSY. The case then fails where it should skip. The next
+version will state it in the message of this patch.
+
+> Should the child set mv_state[0] = -1 before _exit(1) here, as
+> mover(), sleeper_on(), and departed_owner() do?
+
+It should, for the diagnostic. The case fails either way. Without it,
+child_up() waits its 5s and prints "the task never started" before the
+case prints its own message. The next version keeps it.
+
+> Does this possible-CPU check need to skip the entire suite on systems
+> with 1024 or more possible CPUs?
+
+It skips more than it must. sched_getaffinity() with a cpu_set_t fails
+when more than CPU_SETSIZE CPUs are possible, and four places of the
+test call it. The other cases could run, and CPU_ALLOC() would let all
+of them run. The comment above the check gives the reason; the message
+does not. A list of possible CPUs longer than buf makes the test fail
+with a message, so it is not cut silently. The next version keeps it.
 
 Thanks,
 
