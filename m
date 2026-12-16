@@ -1,61 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.171.202.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797433037;
-	b=L+O5vaqomSx255tgeT+iBPzVKv7IzOOL6f0fpXT1+AvYxq+PFsLEKSUghIcMNc0SstH1
-	 AV/pIUkIqfOrw9aSs4FakaIrpGio1vN3lqpyHzLNYuERfRKmp8XRLb8Fg9Z8LxFT91bZf
-	 5jTeuzDliPyD1ruRzeLutLmaE9JR7uglxkBo6OhNit8H2QhuaWLYEQdAqDLApngAzsmAa
-	 sSNHFww938P9K5cPVqHtwnxNLdn7t25DS5IcvHA3v5HfMvhMM4KhDCqPoBH+QehPHSySj
-	 rF0gtGhwprXFzma3qI2MMdbWNQb1z5/61cZEOVr6jj+2Nh2UIM5nNMs+EUL73mV2XtA==
+	t=1797433046;
+	b=GmJ2I218eGzDW2PcrETrTPFs/TeDkmTuNTgsl4QKnhPIn2cMax2XayxwrvYQ7iunhHHg
+	 Y3NvkaTP6xdZmk0ma7ZSbtaCB6TZlYE7lRdkZgI6gaWHWAI87usf0I6PD00cR54Hd1btQ
+	 WZR/pidD+/IsjY4Z3IZctADo+owBbRWgjN3q9RjmQ727yyCyNcv16d6NX8wUhh8wSpeeo
+	 WRFMbvEUMoNwwldgMKdd8ilOwATnOwA9+g9yMzomo3THh0FU4m83+9UC98/rCh0kD0lGs
+	 Rf2kgMpqPZ5QzrrL6kMKzxhQhALpQstTkhxgrikouk7uww7GnsD9HZO7oFkwfrlZE8w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797433037;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=u6IUrbskD/f2jvIgXy2N3Gdt+QjFOHl7Xwjd6T21C9U=;
-	b=KzGx/nOUmg3eevh62U9PHPBzwkyLUEQHgexG+3EjZXFNmn5+gxVi7+OxbelbsOiEDMw4
-	 kF0btWDvHFcw8tWnrkg5dXlMU7rjogoGlmf01yHonAm7fb9iVvLvmmNxY7BU4qojyX3lu
-	 GrfsL6IK7hc65Nj9yoWxjsiLVSbe7a//zdbEqcnMCO9vCf3HIFg5OtNT9MmuBGUxaTd5L
-	 VcGdglY7C92+fAqaA7XUZqEuOKpw2rcN2sZsgc3drQqptdPrCITIu6juS47P20g/+R4ME
-	 Kjwj/kRgnWP+BN+Y73u3ySkr/irciuoU4Ddre4ucALg5aZE+zwIe8vDEL9Sf+QlZfBA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797433046;
+	h=DMARC-Filter:Received:Received:Received:DKIM-Signature:From:To:Cc:
+	 Subject:In-Reply-To:References:User-Agent:Date:Message-ID:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Last-TLS-Session-Version;
+	bh=fUIV8ta9UWzuvdsPJ7V6zwNDnv7OVO14d8pkC7iBUnI=;
+	b=gF2Lr2cjGYCYWgXkqWjj5MbTVPnI+VEbQj9njtdQcMGuA+pKmU376BD9AryRkNMIE91l
+	 PlKufBW63tiPb+O9peHzRyRAUjt2npyjvyudx3vNEp3yS34hGxbb4U5nqLdPuV0xXJ1LQ
+	 aVs6POa+b0jSmlmEGhhLS8Qh0cE+YwQjYHMz/gL6CcD2gQ0kcaIHTpzAP2GND5venIiop
+	 1xY5vF/DfuqDU+MMfLeZ7/Dd8ISCYk008MMeQlGROBhIGuWyy9WVv3vX9C5Bq5K9uW0XQ
+	 6hW9eUe50VK2kxJy8MdksC3o4d8/zJqfE5JEAa75FpUsADa2FJnGvnS0pQfHp1FkRtw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ozgT8kyB;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=bootlin.com;
+	spf=pass smtp.mailfrom=bootlin.com;
+	dkim=pass header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Lq5cq8nu;
+	arc=none smtp.remote-ip=185.171.202.116
+Received: from smtpout-04.galae.net (smtpout-04.galae.net [185.171.202.116])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 28124606A31D;
-	Wed, 16 Dec 2026 14:57:17 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 54232606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:57:25 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 54232606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=bootlin.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bootlin.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ozgT8kyB
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 5A8DE1F01565;
-	Wed, 16 Dec 2026 14:57:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797433037;
-	bh=u6IUrbskD/f2jvIgXy2N3Gdt+QjFOHl7Xwjd6T21C9U=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=ozgT8kyB1xwEpBtBAAypanzSmCOrGj5Zcy3uhMblCsQzKfMgi8Skva8MOm5qooIMx
-	 fbPaTA9QN6aSQoonM8hvSE8cTfEQmeV8NwR/XO8yz7tr6GbJy4auroBSxm+za1+fHh
-	 zJZV6mLWhLJka2qLKymFsccpI6iRCGh7avngvLj/JBuhCwaY4tWxI1aSG//UStyZZL
-	 SSeEuDGFsNZnlo/wf85cOiLQGJbWxibrVAdZcT4mYfCrW3PaOojZajozAIoOxXjYF+
-	 fJxPkPwLPgH/jrCip/wYcj5gpyA8USEE7jdA7RTf4DNxdt+CptSsGQ4RjVcqHAaEir
-	 Elf6zoX2q4AFw==
-From: Lee Jones <lee@kernel.org>
-To: lee@kernel.org,
-	Shyam Sundar S K <Shyam-sundar.S-k@amd.com>,
-	Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	platform-driver-x86@vger.kernel.org
-Cc: linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org,
-	"Mario Limonciello (AMD)" <superm1@kernel.org>,
-	Muhammad Bilal <meatuni001@gmail.com>,
-	Rong Zhang <i@rong.moe>
-Subject: [PATCH v3 02/10] platform/x86/amd: pmc: Check SMU command errors when fetching DRAM address
-Date: Wed, 16 Dec 2026 14:55:44 +0000
-Message-ID: <20261216145656.2305738-3-lee@kernel.org>
-X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261216145656.2305738-1-lee@kernel.org>
-References: <20261216145656.2305738-1-lee@kernel.org>
+	dkim=pass (2048-bit key) header.d=bootlin.com header.i=@bootlin.com header.a=rsa-sha256 header.s=dkim header.b=Lq5cq8nu
+Received: from smtpout-01.galae.net (smtpout-01.galae.net [212.83.139.233])
+	by smtpout-04.galae.net (Postfix) with ESMTPS id 6FEC8C07290;
+	Wed, 16 Dec 2026 14:57:40 +0000 (UTC)
+Received: from mail.galae.net (mail.galae.net [212.83.136.155])
+	by smtpout-01.galae.net (Postfix) with ESMTPS id 4602960887;
+	Wed, 16 Dec 2026 14:57:23 +0000 (UTC)
+Received: from [127.0.0.1] (localhost [127.0.0.1]) by localhost (Mailerdaemon) with ESMTPSA id 1CD1A103C1F1B;
+	Wed, 16 Dec 2026 15:57:14 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bootlin.com; s=dkim;
+	t=1797433038; h=from:subject:date:message-id:to:cc:mime-version:content-type:
+	 content-transfer-encoding:in-reply-to:references;
+	bh=fUIV8ta9UWzuvdsPJ7V6zwNDnv7OVO14d8pkC7iBUnI=;
+	b=Lq5cq8nuZuuh2Hx7zuN3OFDdG7zWeZV5XPjuur0vBFf94mljGvEdZmfpcgZo4e9gQ+lkGL
+	TrrTS4viL27SQeoOjOE3vzbDO0+cGWzmlXDDXHTd+VtaPaDRSXcxm0b4Rk0/auubUggzTv
+	LoNB4sS9AmmDGKnigpHLLHohm3vjTwvPi+c0+q3kPK8ZGgDEZZmLnfsQ3eOJX7W5/lMPoi
+	gT0v6AvK1qy2odWTGb3fmBRFdu2s21Ye3sE7uQUf2T0idACcjAPk4qurbVK8jMFsiNnE5s
+	p/LDL21tQTxoIRHtRthytN5VV9lvJdt+wDcVJn4jJTkYsqCFuX39yPyKVOn91A==
+From: Miquel Raynal <miquel.raynal@bootlin.com>
+To: HaeImAlan via B4 Relay <devnull+me.haeimalan.com@kernel.org>
+Cc: Richard Weinberger <richard@nod.at>,  Vignesh Raghavendra
+ <vigneshr@ti.com>,  me@haeimalan.com,  linux-mtd@lists.infradead.org,
+  linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] mtd: spinand: foresee: add support for F35UQA512M
+In-Reply-To: <20261215-f35uqa512m-v1-1-5dc7a1cc9c15@haeimalan.com> (HaeImAlan
+	via's message of "Tue, 15 Dec 2026 16:04:05 +0800")
+References: <20261215-f35uqa512m-v1-1-5dc7a1cc9c15@haeimalan.com>
+User-Agent: mu4e 1.12.12; emacs 30.2
+Date: Wed, 16 Dec 2026 15:57:14 +0100
+Message-ID: <875wwt9stx.fsf@bootlin.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -65,59 +72,21 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
+X-Last-TLS-Session-Version: TLSv1.3
 
-amd_pmc_setup_smu_logging() ignores the return values of
-amd_pmc_send_cmd() when querying SMU_MSG_LOG_GETDRAM_ADDR_LO and
-SMU_MSG_LOG_GETDRAM_ADDR_HI.  If either command fails, phys_addr_low or
-phys_addr_hi remains uninitialised stack data, causing devm_ioremap()
-and memset_io() to zero arbitrary physical memory.
+Hi,
 
-Check the return value of both amd_pmc_send_cmd() calls and abort on
-error.
+On 15/12/2026 at 16:04:05 +08, HaeImAlan via B4 Relay <devnull+me.haeimalan=
+.com@kernel.org> wrote:
 
-Fixes: 766205674962 ("platform/x86: amd-pmc: Add support for logging SMU metrics")
-Closes: https://sashiko.dev/#/bug/linux-cfe7dea0-bc1a-433c-82ef-375312d66622
-Cc: stable@vger.kernel.org
-Reviewed-by: Mario Limonciello (AMD) <superm1@kernel.org>
-Reviewed-by: Muhammad Bilal <meatuni001@gmail.com>
-Reviewed-by: Rong Zhang <i@rong.moe>
-Signed-off-by: Lee Jones <lee@kernel.org>
----
+> From: HaeImAlan <me@haeimalan.com>
 
-v2 => v3:
- - Fold Reviewed-by tags from Mario Limonciello, Muhammad Bilal, and Rong Zhang
- - Rebase onto latest linux-next
+Could you please use your real identity? There are rights associated to
+those contributions, we need to be able to identify contributors.
 
-v1 => v2:
- - Rebase onto latest linux-next (no functional change)
+Otherwise lgtm.
 
- drivers/platform/x86/amd/pmc/pmc.c | 11 +++++++++--
- 1 file changed, 9 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/platform/x86/amd/pmc/pmc.c b/drivers/platform/x86/amd/pmc/pmc.c
-index 67731cd7c02b..de1256fa5db6 100644
---- a/drivers/platform/x86/amd/pmc/pmc.c
-+++ b/drivers/platform/x86/amd/pmc/pmc.c
-@@ -275,9 +275,16 @@ static int amd_pmc_setup_smu_logging(struct amd_pmc_dev *dev)
- 	if (!dev->smu_virt_addr) {
- 		u32 phys_addr_low, phys_addr_hi;
- 		u64 smu_phys_addr;
-+		int rc;
-+
-+		rc = amd_pmc_send_cmd(dev, 0, &phys_addr_low, SMU_MSG_LOG_GETDRAM_ADDR_LO, true);
-+		if (rc)
-+			return rc;
-+
-+		rc = amd_pmc_send_cmd(dev, 0, &phys_addr_hi, SMU_MSG_LOG_GETDRAM_ADDR_HI, true);
-+		if (rc)
-+			return rc;
- 
--		amd_pmc_send_cmd(dev, 0, &phys_addr_low, SMU_MSG_LOG_GETDRAM_ADDR_LO, true);
--		amd_pmc_send_cmd(dev, 0, &phys_addr_hi, SMU_MSG_LOG_GETDRAM_ADDR_HI, true);
- 		smu_phys_addr = ((u64)phys_addr_hi << 32 | phys_addr_low);
- 
- 		dev->smu_virt_addr = devm_ioremap(dev->dev, smu_phys_addr,
--- 
-2.98.0.rc1.278.g4ba0cf19fe-goog
-
+Thanks,
+Miqu=C3=A8l
