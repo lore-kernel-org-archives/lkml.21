@@ -1,98 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.1.125
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415174;
-	b=DvNm5//SMw5nh5S/alodeKIdz04/iKey127/ldjiNMJeTTTzaDvwkN/kI4q/SQDObBj+
-	 8N0dIoIEPvthI16+vlJwVSziiKJMmHmFXoktykQMUrceMPQIaLOGqBrO6y0QzQw/SY/rE
-	 /BupzkXqFmfZOJDe03qAJPZmgraoyZp8BK4R1gxDTNX1ruZCiQGqy8OUXifDtv1rGw3o5
-	 bbSieD33EC8N/iEEdGehdiuxJ1w4KmXGpHBESQGZwWwIOl5xlVTgUeZQJ+1+kpUe5fnqP
-	 n/LC/+mW+P/f/703BXDw+fm5D0ZIPdd1K56uLfgjsFA0BzuR+JbFD4mp7WeRgnGCQGQ==
+	t=1797415183;
+	b=u/ZGZ+rGf972KGQz/oTjAEnAvFhQALvwF09uSv2zN573ehA10wJuEJyoUjdRCd3qzGFU
+	 HH/toxjxRPTdzpcKTpSJvqVHQVeGqtNyIvjswCGpgXa+rl0PC/dMIqz6P/Y6bYubzYENP
+	 ScrzomdOYF5K73wpb0u8Vj8WDJDQRwMAuVXge3oSoBLT7wSxBfLCN/zPWc+EWmdh+pLoa
+	 Yi00zHfB1qYKA3phySHvavuwAZQBLtFPl7AE4hBnuCDxv0RA6Xy5bTV0/glG+8o5HG5Hc
+	 WAzQ/UnzDQ4zVfIo4+wy7bXMnpAusj/FmZNYqS+aocR4Fe8sSjBLH/ObKSW7zkfXP7A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415174;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:In-Reply-To:References:X-Mailer:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding;
-	bh=99j5xeAl23w78iBlyifRxEfjtQV6cZ+m/MlHT/xIJRU=;
-	b=X6z3CGbFzf0g2PvWyJPEslyeFsMAbttKY3xTVw/Wfld+p2GwLIz39bG/A3OkVOLo0FsI
-	 SYcpKG9wirGEaHeRAdlrXgbalnKmRM7AOIaylYqhUPfhG90cVHZQ9n/oKfKa16zB56eqm
-	 0VUUlGm6C1okh6Jw3vGotNnjwVtAlaNxkbFnJTFy7NBPSnH0wjO3kUoRzvvHPdaJf1cbv
-	 EWjmu/vbqSKjrG7OYQM5YNfRBR4DQkTAsXD1MXl0QmwRVb5SrACJ5SxwoDCLCkb/EndLj
-	 h0bx5JDEQ+S7AjkX6K26tDu2taKfsqbPkmOvmIoKGH2s1ve8D2hqaBuXqosdH70MgbQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415183;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=bm+IoGQF7iEhQSD+qj7kR7CYTXmG5l7a0Ue7HmbvC1I=;
+	b=Vnc8ZaEEECo+6hv5x6/g2yXU9HpJIW5NR0JA7NeEOjhHxc70dUZrO3+7tRAGJ3uJ1VhR
+	 BAbnfmj0QpRy7eMXNfu3mfFl54K6W8qWuBw1EFJ7c+pBx3sSiNkcWa1NYCZbhhG0mMYbO
+	 GQ3A6NeB8v8dCuWSsElbh22Waew3QvkmELZ6QfEqoiMeeHQG86y5GZdgjhGSi+9ttsmmM
+	 Mu50lJnreAuZoQEaFD3jBPDJJnCtKq8uWdkUJVKAubgoqXeK1RciwDz91a+cqA5iD2TfJ
+	 qQk7luieL2FyupmQsLF6iaUswzkoQTWIrKtBtiQCn5w2ZQFiRbIQ7KpmDT5/ZrWKflg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i6LaHLsO;
-	arc=none smtp.remote-ip=209.85.221.44
-Received: from mail-wr1-f44.google.com (mail-wr1-f44.google.com [209.85.221.44])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=iSgrpAGq;
+	arc=none smtp.remote-ip=44.246.1.125
+Received: from pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.1.125])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 236AF606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 09:59:33 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 236AF606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 392D7606A320;
+	Wed, 16 Dec 2026 09:59:42 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 392D7606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i6LaHLsO
-Received: by mail-wr1-f44.google.com with SMTP id ffacd0b85a97d-492690dd5daso1372901f8f.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:59:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=iSgrpAGq
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797415172; x=1798019972; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=99j5xeAl23w78iBlyifRxEfjtQV6cZ+m/MlHT/xIJRU=;
-        b=i6LaHLsOIC5QB72IN/iI+ASbUi7P4DC95glKM6CUgvzTeU6LqgA3l8UpYpdlniUfex
-         +Ob92mKSkwp6/IUQpKjHsT2htRQH5BulXx/h/0/hV1ZZFOA7Hx+TdvH+ND0QpHbJKQJ3
-         zTklETkt5YDhauNPwBXLpln20hwGQCe8keWbPcFJOdsAoYohvE1uu3AhPs7Bhl1jMYnu
-         vyY4Z726AJ2P83lMoZUkLx1sjK+B8tPQ44AxCus5jXkhNlhP/K8f9T2wpV+dyuD3GvQp
-         PKvKW1mp0wreJm/Un6KPWWG8rl5Pevqu5RFDzp8/WvucgC9tu6NBDeBECR/Ry+o9Z4s6
-         Q9Hg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797415172; x=1798019972;
-        h=content-transfer-encoding:content-type:mime-version:references
-         :in-reply-to:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=99j5xeAl23w78iBlyifRxEfjtQV6cZ+m/MlHT/xIJRU=;
-        b=L5mo4lJ7RDoKZlONkS7aJsJcsqNaqB/fo+T2xySfSvc3h+h0tCftoeT83ilaIKOy8C
-         zfd7ETXNuCfyGoy7/+Tbkbq4hKxdMg+MALZEEDzqJ59xdkf8KrrE7J7mePUkBnNONLXa
-         XqP+KZ1XQwkVBKWyywHlWKsBgqWLQ89zYPBSBEy8BohKW8LGmVQDI0P/BidZOFm7tJmA
-         iPS3lG1ropGC4UOuw1jdtXKVI70Ey592LnmMBjZFWVgbhz5fRFBt6v6m4vrclGFf8mXY
-         sYQl6LPWr/niJnfb0kolqpP9wF/dKtQG7QDzMcyjg60uVLQ/facKGGqPy3z5uUaBoqx3
-         1sKQ==
-X-Forwarded-Encrypted: i=1; AL+hErFBBLvWjt1Tde0yVf4HROpj7+ex/PACwK5TZrTLKZlo/vfFQxia4zKJfqJjpaPP6sNNR1Qq2URdjXfCwfA=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF8Ckp4YXRePFbsMaM1zDCQWos6lxMBKXByRAzx042Zuxr3sIJD
-	pBzPikDd+XQCyHgs0b+Mn39yLLOnjjNUaHKwJp3TOIVtMtEUzw98AEDH
-X-Gm-Gg: AZFdTZfbktG4WsbaKrwnykVjacHk8i1uimKqoBrHDVd+P/xNInru+dMIym83mdW49HK
-	Qb9GJEmj+JNpuEOTsry6esqmqb3Zuq8+h1Eo5BxIVN4UHXJbSfVgVEWXVta+TJZE648rG0zSdiG
-	GeV+Ygv1PoP53WkN2ggwtebBZLMs9Gf1dhQMMeUDptJ36zxkyL0re5OQRE2X/16C50FX/bAXGOz
-	PDY6gH09NiLkk+g0hcbjuodcHa+3lZ0HNRhzntP5ExNS0KH6zBOawXke8/uGRdjM2vERRsqdzEg
-	KgRtj0FQvONnN5uv0KdW8uyiNwpeW9B548BnhvrrCmxgZlUV60PmncV2yJBnQww/vMgpKZxxIgs
-	1WwFRPOQd905PtcJ5Gei7DS7jBO0nxY7enynUQ7O3rLAR8Zu70bhBY7wyd1mQLHvVfwVXCKQ5Na
-	0dGoYvmWX5rzlFirmWGrqtK9pO0Gm3BfjJqYCOcaMWSj0no8Ql/wA6HJlRKoIB538+F8kkIRMFs
-	ZpVWVIYXdFkqC7OabqPE7xCcfwRwHBinAJO5NBOvqxps6jNxXhm/jd2+uJ85Ot9gIjB1LQ1lXkE
-	xbBtdC//4P2NSpp006eZcWYqmS4rn81M85jVGL3LMiFimQRDa6Lg99IVQvRSZpYGMkD6CpIS/jC
-	45Ghwfx91XIU=
-X-Received: by 2002:a05:6000:2087:b0:4d7:a608:379e with SMTP id ffacd0b85a97d-4ea7e8f8200mr2875425f8f.25.1797415172154;
-        Wed, 16 Dec 2026 01:59:32 -0800 (PST)
-Received: from pumpkin (82-69-66-36.dsl.in-addr.zen.co.uk. [82.69.66.36])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5848ad47sm5115274f8f.4.2026.12.16.01.59.31
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 01:59:31 -0800 (PST)
-Date: Wed, 16 Dec 2026 09:59:30 +0000
-From: David Laight <david.laight.linux@gmail.com>
-To: Chris Down <chris@chrisdown.name>
-Cc: Jason Wessel <jason.wessel@windriver.com>, Daniel Thompson
- <danielt@kernel.org>, Doug Anderson <dianders@chromium.org>,
- kgdb-bugreport@lists.sourceforge.net, linux-kernel@vger.kernel.org, Nir
- Lichtman <nir@lichtman.org>, kernel-team@meta.com
-Subject: Re: [PATCH] kdb: Stop kdb_setenv() allocating memory inside the
- debugger
-Message-ID: <20261216095930.2b0974de@pumpkin>
-In-Reply-To: <244851da347beddfa2ec6523df9e3ceacf5e5146.1797371809.git.chris@chrisdown.name>
-References: <244851da347beddfa2ec6523df9e3ceacf5e5146.1797371809.git.chris@chrisdown.name>
-X-Mailer: Claws Mail 4.1.1 (GTK 3.24.38; arm-unknown-linux-gnueabihf)
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797415182; x=1828951182;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=bm+IoGQF7iEhQSD+qj7kR7CYTXmG5l7a0Ue7HmbvC1I=;
+  b=iSgrpAGqlR4QrvE5lDCjghypSz6Y1qXLWDXI7G1HhbzniOqrTIR5MUxG
+   Og+J65xIdsnxsCR20nJ2cFftq3WAhj85Wbh5mmaOPIhS4VPGITIBu1AKd
+   sPtb6zcCSUSLBXDBATRXlMzliEn2VArX0o0ZxLMld0gVxB6A3IVNcACAl
+   +12Yg0MmA0r664czjrPjeui3r4+DdWRDld81bWsqI3WOgnSkZlm/HrhlJ
+   KKW5RKbt9Iam11MC4VUPsx/AVVf/76ZaBcc/Gn+e99xvjL+/Wo9xVoEJ7
+   GaGI937+sbgJKRqDG5WEihGOi0a6mtLlyVFUC8+a3FP/jyGLUD1xKQYwS
+   w==;
+X-CSE-ConnectionGUID: tUJETdCsTOCl+a2rzgu8cQ==
+X-CSE-MsgGUID: LNJiGEuYRIS51fK+unfbiw==
+X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
+   d="scan'208";a="37120226"
+Received: from ip-10-5-12-219.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.12.219])
+  by internal-pdx-out-002.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 09:59:41 +0000
+Received: from EX19MTAUWB001.ant.amazon.com [205.251.233.104:30488]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.22.197:2525] with esmtp (Farcaster)
+ id c05f7065-df3f-4a87-9107-062f7bab6917; Wed, 16 Dec 2026 09:59:41 +0000 (UTC)
+X-Farcaster-Flow-ID: c05f7065-df3f-4a87-9107-062f7bab6917
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB001.ant.amazon.com (10.250.64.248) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 09:59:41 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 09:59:37 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
+	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
+	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
+	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
+	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
+	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
+Subject: [PATCH v2 07/40] nitro_enclaves: Add NE_MEMORY_SHARED
+Date: Wed, 16 Dec 2026 09:54:43 +0000
+Message-ID: <61d9b2fc154e50e3ca3637d067ff6276992fe9cd.1797067767.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
+In-Reply-To: <cover.1797062402.git.graf@amazon.com>
+References: <cover.1797062402.git.graf@amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -102,155 +94,325 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=US-ASCII
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-On Tue, 15 Dec 2026 21:58:00 +0000
-Chris Down <chris@chrisdown.name> wrote:
+In preparation to support Nitro Sandboxes, whose parent keeps using some
+of the memory it hands over, add NE_MEMORY_SHARED, a flag for
+NE_ALLOC_MEMORY that makes an allocation mappable. The parent needs that
+to read state the device writes for it, and for virtqueues and buffers
+that both the parent and the sandbox access.
 
-> While working on my printk per-console loglevel series [0] I was
-> debugging with kdb with lockdep and ran:
-> 
->     # echo ttyS1 > /sys/module/kgdboc/parameters/kgdboc
->     # echo g > /proc/sysrq-trigger
->     kdb> set LINES 10000
->     kdb> go  
-> 
-> This resulted in:
-> 
->     WARNING: inconsistent lock state
->     inconsistent {INITIAL USE} -> {IN-NMI} usage.
->     sh/96 [HC1[1]:SC0[0]:HE0:SE1] takes:
->     (&n->list_lock){..-.}-{3:3}, at: get_from_partial_node+0x7e/0x4c0
->       __kmalloc_noprof+0x575/0x7e0
->       kdb_set+0x162/0x610
->       kdb_parse+0xd7c/0x1120
-> 
-> ...followed by a hang.
-> 
-> The reason is that on x86 the other CPUs are stopped by an NMI, but one
-> of them can hold the list_lock of the kmalloc cache, and then "set"
-> spins on that lock forever.
-> 
-> Before commit a30d4ff8193e ("kdb: remove usage of static environment
-> buffer") the strings came from a 512 byte static buffer.
-> 
-> Let's go back to static storage, but with a buffer for each entry of
-> __env[], so that setting a variable again reuses the space.
-> 
-> KDB_KMALLOCFAILED also has no users left, so I have changed it to become
-> KDB_ENVTOOLONG.
-> 
-> Link: https://lore.kernel.org/r/cover.1796617059.git.chris@chrisdown.name [0]
-> Fixes: a30d4ff8193e ("kdb: remove usage of static environment buffer")
-> Signed-off-by: Chris Down <chris@chrisdown.name>
-> ---
->  include/linux/kdb.h         |  2 +-
->  kernel/debug/kdb/kdb_main.c | 28 +++++++++++++++++-----------
->  2 files changed, 18 insertions(+), 12 deletions(-)
-> 
-> diff --git a/include/linux/kdb.h b/include/linux/kdb.h
-> index 26fe4ab81b42..baa918c9147d 100644
-> --- a/include/linux/kdb.h
-> +++ b/include/linux/kdb.h
-> @@ -102,7 +102,7 @@ extern int kdb_initial_cpu;
->  #define KDB_NOENVVALUE	(-6)
->  #define KDB_NOTIMP	(-7)
->  #define KDB_ENVFULL	(-8)
-> -#define KDB_KMALLOCFAILED	(-9)
-> +#define KDB_ENVTOOLONG	(-9)
->  #define KDB_TOOMANYBPT	(-10)
->  #define KDB_TOOMANYDBREGS (-11)
->  #define KDB_DUPBPT	(-12)
-> diff --git a/kernel/debug/kdb/kdb_main.c b/kernel/debug/kdb/kdb_main.c
-> index 40c332d2179d..75c30cf56268 100644
-> --- a/kernel/debug/kdb/kdb_main.c
-> +++ b/kernel/debug/kdb/kdb_main.c
-> @@ -101,7 +101,7 @@ static kdbmsg_t kdbmsgs[] = {
->  	KDBMSG(NOENVVALUE, "Environment variable should have value"),
->  	KDBMSG(NOTIMP, "Command not implemented"),
->  	KDBMSG(ENVFULL, "Environment full"),
-> -	KDBMSG(KMALLOCFAILED, "Failed to allocate memory"),
-> +	KDBMSG(ENVTOOLONG, "Environment variable too long"),
->  	KDBMSG(TOOMANYBPT, "Too many breakpoints defined"),
->  #ifdef CONFIG_CPU_XSCALE
->  	KDBMSG(TOOMANYDBREGS, "More breakpoints than ibcr registers defined"),
-> @@ -147,6 +147,12 @@ static char *__env[31] = {
+Signed-off-by: Alexander Graf <graf@amazon.com>
+---
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 160 +++++++++++++++++++++-
+ drivers/virt/nitro_enclaves/ne_misc_dev.h |   6 +-
+ include/uapi/linux/nitro_enclaves.h       |  36 ++++-
+ 3 files changed, 190 insertions(+), 12 deletions(-)
 
-Why not change the above to char __env[31][256] ?
-
-(I don't actually see why CMD_BUFLEN should have anything to do with the
-max length on an env string.)
-
-David
-
->  
->  static const int __nenv = ARRAY_SIZE(__env);
->  
-> +/*
-> + * kdb_setenv() must not allocate since it may run with the system stopped or
-> + * otherwise borked
-> + */
-> +static char kdb_envbuf[ARRAY_SIZE(__env)][CMD_BUFLEN];
-> +
->  /*
->   * Update the permissions flags (kdb_cmd_enabled) to match the
->   * current lockdown state.
-> @@ -296,6 +302,12 @@ int kdbgetintenv(const char *match, int *value)
->  	return diag;
->  }
->  
-> +static void kdb_setenv_slot(int i, const char *var, const char *val)
-> +{
-> +	scnprintf(kdb_envbuf[i], sizeof(kdb_envbuf[i]), "%s=%s", var, val);
-> +	__env[i] = kdb_envbuf[i];
-> +}
-> +
->  /*
->   * kdb_setenv() - Alter an existing environment variable or create a new one.
->   * @var: Name of the variable
-> @@ -306,24 +318,19 @@ int kdbgetintenv(const char *match, int *value)
->  static int kdb_setenv(const char *var, const char *val)
->  {
->  	int i;
-> -	char *ep;
->  	size_t varlen, vallen;
->  
->  	varlen = strlen(var);
->  	vallen = strlen(val);
-> -	ep = kmalloc(varlen + vallen + 2, GFP_KDB);
-> -	if (!ep)
-> -		return KDB_KMALLOCFAILED;
-> -
-> -	sprintf(ep, "%s=%s", var, val);
-> +	if (varlen + vallen + 2 > sizeof(kdb_envbuf[0]))
-> +		return KDB_ENVTOOLONG;
->  
->  	for (i = 0; i < __nenv; i++) {
->  		if (__env[i]
->  		 && ((strncmp(__env[i], var, varlen) == 0)
->  		   && ((__env[i][varlen] == '\0')
->  		    || (__env[i][varlen] == '=')))) {
-> -			kfree_const(__env[i]);
-> -			__env[i] = ep;
-> +			kdb_setenv_slot(i, var, val);
->  			return 0;
->  		}
->  	}
-> @@ -333,12 +340,11 @@ static int kdb_setenv(const char *var, const char *val)
->  	 */
->  	for (i = 0; i < __nenv-1; i++) {
->  		if (__env[i] == (char *)0) {
-> -			__env[i] = ep;
-> +			kdb_setenv_slot(i, var, val);
->  			return 0;
->  		}
->  	}
->  
-> -	kfree(ep);
->  	return KDB_ENVFULL;
->  }
->  
-> 
-> base-commit: 9e74372f2d5d53703018ea93805f0f3315399193
+diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+index 7ec6ce2d72f53..fa4ab67a8d10e 100644
+--- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+@@ -2721,17 +2721,21 @@ static long ne_ioctl(struct file *file, unsigned int cmd, unsigned long arg)
+  * serving such a request out of movable memory would take that memory from
+  * the rest of the host and leave the reservation bounding nothing.
+  *
+- * A request larger than one contiguous run is satisfied by several runs, which
+- * the driver keeps on a list of its own so that an enclave can be given every
+- * one of them.
++ * A request larger than one contiguous run is satisfied by several runs, and
++ * mmap() maps them back to back into one VM_PFNMAP VMA, so user space sees a
++ * single region. The driver keeps the runs on a list of its own, so that an
++ * enclave can be given them without anyone reading them back out of the page
++ * tables.
+  *
+- * An allocation is never mapped, and the enclave image reaches it through
+- * write().
++ * An allocation is either private or shared. A private one is never mapped, and
++ * the enclave image reaches it through write() instead. A shared one can also be
++ * mapped, at an offset and a length its own size bounds.
+  *
+  * The runs belong to the file the allocation is handed out on. Zeroing a fresh
+  * run and a write into an allocation go through ne_walk_run(), so that neither
+- * can run for as long as the allocation is large; the release path walks the
+- * runs with a preemption point of its own.
++ * can run for as long as the allocation is large. A fault resolves the run its
++ * offset falls in with a binary search instead of walking, and the release path
++ * walks the runs with a preemption point of its own.
+  */
+ 
+ /**
+@@ -2912,6 +2916,82 @@ static int ne_walk_allocs(struct ne_contig_mem *mem, u64 off, u64 len,
+ 	return 0;
+ }
+ 
++/**
++ * ne_contig_fault_order() - Install one page table entry for a fault.
++ * @vmf:	The fault.
++ * @order:	Order of the entry to install, zero for a PTE.
++ *
++ * A mapping is populated as it is touched, so a caller that maps a whole
++ * allocation and builds an enclave image at the front of it pays page tables
++ * for the part it touched.
++ *
++ * An entry of @order needs that much of one run behind it, at a matching
++ * physical alignment. A run is a power-of-two multiple of 2 MiB aligned to at
++ * least 2 MiB, so a PMD sized entry fits inside one whenever the address it
++ * lands at is aligned too, and anything that does not fit falls back to the
++ * next order down.
++ *
++ * Return: a VM_FAULT_* value.
++ */
++static vm_fault_t ne_contig_fault_order(struct vm_fault *vmf, unsigned int order)
++{
++	struct vm_area_struct *vma = vmf->vma;
++	struct ne_contig_mem *mem = vma->vm_file->private_data;
++	unsigned long len = PAGE_SIZE << order;
++	unsigned long addr = ALIGN_DOWN(vmf->address, len);
++	struct ne_contig_alloc *alloc;
++	unsigned long pfn;
++	u64 off;
++
++	if (addr < vma->vm_start || addr + len > vma->vm_end)
++		return VM_FAULT_FALLBACK;
++
++	off = ((u64)vma->vm_pgoff << PAGE_SHIFT) + (addr - vma->vm_start);
++
++	alloc = ne_find_alloc(mem, off);
++	if (!alloc)
++		return VM_FAULT_SIGBUS;
++
++	if (off + len > alloc->off + ((u64)alloc->nr_pages << PAGE_SHIFT))
++		return VM_FAULT_FALLBACK;
++
++	pfn = page_to_pfn(alloc->page) + ((off - alloc->off) >> PAGE_SHIFT);
++	if (!IS_ALIGNED(pfn, len >> PAGE_SHIFT))
++		return VM_FAULT_FALLBACK;
++
++	if (!order)
++		return vmf_insert_pfn(vma, addr, pfn);
++
++	if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PMD_PFNMAP) && order == PMD_ORDER)
++		return vmf_insert_pfn_pmd(vmf, pfn,
++					  vmf->flags & FAULT_FLAG_WRITE);
++
++	if (IS_ENABLED(CONFIG_ARCH_SUPPORTS_PUD_PFNMAP) && order == PUD_ORDER)
++		return vmf_insert_pfn_pud(vmf, pfn,
++					  vmf->flags & FAULT_FLAG_WRITE);
++
++	return VM_FAULT_FALLBACK;
++}
++
++static vm_fault_t ne_contig_vma_fault(struct vm_fault *vmf)
++{
++	return ne_contig_fault_order(vmf, 0);
++}
++
++#ifdef CONFIG_ARCH_SUPPORTS_HUGE_PFNMAP
++static vm_fault_t ne_contig_huge_fault(struct vm_fault *vmf, unsigned int order)
++{
++	return ne_contig_fault_order(vmf, order);
++}
++#endif
++
++static const struct vm_operations_struct ne_contig_vm_ops = {
++	.fault		= ne_contig_vma_fault,
++#ifdef CONFIG_ARCH_SUPPORTS_HUGE_PFNMAP
++	.huge_fault	= ne_contig_huge_fault,
++#endif
++};
++
+ static struct cma *ne_numa_cma_area(int nid)
+ {
+ 	struct cma *cma = dma_get_numa_cma_area(nid);
+@@ -3048,6 +3128,69 @@ struct page *ne_alloc_contig(unsigned long nr_pages, int nid,
+ 	return page;
+ }
+ 
++/**
++ * ne_contig_supports_mmap() - Whether an allocation may be mapped at all.
++ * @file:	The allocation's file.
++ *
++ * A private allocation is the one an enclave gets to itself, and it is never
++ * mapped. The attribute is fixed when the allocation is made and the file is
++ * not published until it is set, so this reads it without a lock.
++ *
++ * Return: true when the caller may map the allocation.
++ */
++static bool ne_contig_supports_mmap(struct file *file)
++{
++	struct ne_contig_mem *mem = file->private_data;
++
++	return mem->shared;
++}
++
++/**
++ * ne_contig_mmap_prepare() - Set a mapping of part or all of an allocation up.
++ * @desc:	The mapping to set up.
++ *
++ * The offset and the length both have to be multiples of 2 MiB, which is the
++ * unit the allocation itself is made in, and the mapping has to stay inside
++ * the allocation. A caller may map part of an allocation, and may map one
++ * allocation more than once; the runs are not mutated after the file is
++ * published and the file holds them for as long as any mapping exists.
++ *
++ * ne_contig_fault_order() populates the mapping as it is touched. The mapping
++ * asks for VM_HUGEPAGE because a fault on a VM_PFNMAP mapping without it only
++ * reaches ->huge_fault where the transparent_hugepage policy is "always".
++ *
++ * Return: 0 on success, negative return value on failure.
++ */
++static int ne_contig_mmap_prepare(struct vm_area_desc *desc)
++{
++	struct ne_contig_mem *mem = desc->file->private_data;
++	unsigned long size = vma_desc_size(desc);
++	u64 offset = (u64)desc->pgoff << PAGE_SHIFT;
++
++	if (!ne_contig_supports_mmap(desc->file))
++		return -ENODEV;
++
++	/*
++	 * MAP_PRIVATE of an allocation has no meaning: the memory exists to be
++	 * given to an enclave, and a copy that only this process can see never
++	 * reaches one.
++	 */
++	if (!vma_desc_test(desc, VMA_SHARED_BIT))
++		return -EINVAL;
++
++	if ((size | offset) & (NE_MIN_MEM_REGION_SIZE - 1))
++		return -EINVAL;
++
++	if (offset > mem->size || size > mem->size - offset)
++		return -EINVAL;
++
++	desc->vm_ops = &ne_contig_vm_ops;
++	vma_desc_set_flags(desc, VMA_IO_BIT, VMA_PFNMAP_BIT, VMA_DONTEXPAND_BIT,
++			   VMA_DONTDUMP_BIT, VMA_DONTCOPY_BIT, VMA_HUGEPAGE_BIT);
++
++	return 0;
++}
++
+ /**
+  * struct ne_write_ctx - Where the write walk has got to.
+  * @iter:	Where the bytes come from.
+@@ -3195,6 +3338,8 @@ static int ne_contig_release(struct inode *inode, struct file *file)
+ static const struct file_operations ne_contig_fops = {
+ 	.owner			= THIS_MODULE,
+ 	.llseek			= generic_file_llseek,
++	.mmap_prepare		= ne_contig_mmap_prepare,
++	.get_unmapped_area	= thp_get_unmapped_area,
+ 	.write_iter		= ne_contig_write_iter,
+ 	.release		= ne_contig_release,
+ };
+@@ -3362,6 +3507,7 @@ static int ne_alloc_memory_ioctl(struct ne_enclave *ne_enclave,
+ 	}
+ 
+ 	mem->size = args->size;
++	mem->shared = args->flags == NE_MEMORY_SHARED;
+ 	mem->enclave_id = enclave_id;
+ 
+ 	/*
+diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.h b/drivers/virt/nitro_enclaves/ne_misc_dev.h
+index f59a2deea5fe4..b77b1dc69cf6a 100644
+--- a/drivers/virt/nitro_enclaves/ne_misc_dev.h
++++ b/drivers/virt/nitro_enclaves/ne_misc_dev.h
+@@ -38,6 +38,7 @@ struct ne_contig_alloc {
+  * @allocs:	Contiguous runs backing the allocation, ordered by offset.
+  * @nr_allocs:	Number of runs in @allocs.
+  * @size:	Size of the allocation in bytes, mirrored in i_size.
++ * @shared:	Whether the allocation may be mapped by the caller.
+  * @enclave_id:	Id of the enclave the allocation was made for.
+  * @user:	The user charged for the pages, held via get_uid().
+  * @nr_pinned:	Pages charged to @user->locked_vm.
+@@ -47,13 +48,14 @@ struct ne_contig_alloc {
+  *
+  * The array is built before the file is published and not mutated afterwards, so
+  * any holder of a reference can read it without a lock of its own, which is what
+- * lets a page fault resolve an offset to a run. @size is set in the same place
+- * and is read the same way.
++ * lets a page fault resolve an offset to a run. @shared and @size are set in the
++ * same place and are read the same way.
+  */
+ struct ne_contig_mem {
+ 	struct ne_contig_alloc	*allocs;
+ 	unsigned int		nr_allocs;
+ 	u64			size;
++	bool			shared;
+ 	u64			enclave_id;
+ 	struct user_struct	*user;
+ 	unsigned long		nr_pinned;
+diff --git a/include/uapi/linux/nitro_enclaves.h b/include/uapi/linux/nitro_enclaves.h
+index 317db972c0e37..060c9d97e6bdf 100644
+--- a/include/uapi/linux/nitro_enclaves.h
++++ b/include/uapi/linux/nitro_enclaves.h
+@@ -215,7 +215,7 @@ struct ne_add_any_vcpu_args {
+  * @size:	Number of bytes to allocate, a multiple of 2 MiB.
+  * @nid:	Host NUMA node to allocate from. One node, named; unlike
+  *		%NE_ADD_ANY_VCPU it does not take %NE_NUMA_ANY.
+- * @flags:	%NE_MEMORY_PRIVATE.
++ * @flags:	%NE_MEMORY_PRIVATE or %NE_MEMORY_SHARED.
+  */
+ struct ne_alloc_memory_args {
+ 	__u64	size;
+@@ -237,7 +237,16 @@ struct ne_alloc_memory_args {
+  *		     goes into one through write() or pwrite() and not through
+  *		     a copy into a mapping, and every write is a call the
+  *		     kernel handles and can act on or refuse.
+- *		     The allocation lives until the descriptor is gone.
++ *		     A %NE_MEMORY_SHARED allocation can also be mapped, at
++ *		     offset 0 or at any other multiple of 2 MiB, for a multiple
++ *		     of 2 MiB, with %MAP_SHARED. A caller maps one to keep an
++ *		     address for memory it goes on using after it has handed the
++ *		     allocation over. Such a mapping is readable too, which is
++ *		     the only way to read allocated memory back. The mapping is
++ *		     not inherited across fork(); a child that needs one maps
++ *		     the descriptor itself.
++ *		     The allocation lives until the last of the descriptor and
++ *		     its mappings is gone.
+  *		     The ioctl can be invoked on the enclave fd, before an
+  *		     enclave is started and while it is running.
+  *
+@@ -275,6 +284,17 @@ struct ne_alloc_memory_args {
+  *				  write, so a caller that has to know how far it
+  *				  got looks at the return value. A fatal signal
+  *				  part way through is reported the same way.
++ *
++ * An mmap() of the descriptor sets errno to:
++ * * ENODEV			- The allocation is %NE_MEMORY_PRIVATE.
++ * * EINVAL			- The mapping is %MAP_PRIVATE, or its offset or
++ *				  length is not a multiple of 2 MiB, or it does
++ *				  not fit inside the allocation.
++ * A mapping is populated as it is touched, so the page tables for a page are
++ * allocated at first touch and not by mmap(). A touch by the process itself
++ * that fails to get them is retried until it succeeds or the process is
++ * killed. A touch the kernel makes for the process, as read() into the
++ * mapping does, reports EFAULT or a short transfer instead.
+  */
+ #define NE_ALLOC_MEMORY			_IOW(0xAE, 0x2E, struct ne_alloc_memory_args)
+ 
+@@ -471,8 +491,18 @@ struct ne_user_memory_region {
+  *		       way to put an enclave image in one.
+  */
+ #define NE_MEMORY_PRIVATE		(0x00)
++/**
++ * NE_MEMORY_SHARED - An allocation the parent may also map. A mapping is what a
++ *		      caller wants for memory it goes on reading or writing
++ *		      after it has handed the allocation over. It costs page
++ *		      tables for the part of it a caller touches, and it leaves
++ *		      the memory reachable from the parent for as long as it
++ *		      lives, so an allocation that is only being handed over
++ *		      does not ask for one.
++ */
++#define NE_MEMORY_SHARED		(0x01)
+ 
+-#define NE_ALLOC_MEMORY_MAX_FLAG_VAL	(0x01)
++#define NE_ALLOC_MEMORY_MAX_FLAG_VAL	(0x02)
+ 
+ /**
+  * DOC: Enclave start info flags
+-- 
+2.47.1
 
