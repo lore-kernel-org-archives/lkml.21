@@ -1,63 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=220.197.31.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.2
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797395801;
-	b=QchWacnN1Z/19+hskLU6MIOKNGXOuwey/s7+UnamfJ9p8kBv23SsridGpaKUOWEQG76C
-	 PnWiKWtnBp8hdqjjMafrVirOCUf4JViL449fFU+4T76yZH6hMQ79SW3ZCDrMMLZo5SjvX
-	 OiiLb+t2SEJq+fZW8DS9zLwcsA5bb8XWFb5m7QmSNUrenPPU2FIpX3yb793/boJ9GHkBD
-	 M8xh2aA4wWODSfFvm4XcUYrSnICgGbjak9hWniaciKiwGtQBCZyZWUX5WHgV1D+10Wosh
-	 let2jON6B5rqaxqEKHSN6NHgelhxGioUhzcXD8KIHk5rAUCmVx+F3L7dRMy+eiNlYxg==
+	t=1797395808;
+	b=IUQjORepZk2QvTSNs72qEzcUjqPVMFFsytPKmCKfXhmLkCFJJCkWiyAs7JBsyiiC7oJs
+	 TViT3EY3Z8pfuJvCySQJ8/XeH6Qda/p8Fmt6meVYR5bSVrg99k9v/7FtqSFR9KifXr2Nk
+	 /G/mnrgnLUs5WW019IdrdAdLTVBJZtnw4RFpL16SMx9F4eykRzvAafzprKzcKc3two0MP
+	 Sn57RotzvF5RA/JRIMHbPNyGvea8LEecMh6lTbEWRRMo4f8/HGW9c+GM2PejsfMVWdrWq
+	 0LgnvuHbLsI4rxmd8IlAbOI9a/1w33DmAshXD2Mm3S2U/MBXIR8xkQEmv5yNd3t4AEg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797395801;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797395808;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
 	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding:
 	 X-CM-TRANSID:X-Coremail-Antispam:X-CM-SenderInfo;
-	bh=DG4/6Cwj1WitNDrsRzaiaayDGs8XLpzNrg/5tmwx2wE=;
-	b=K/UyqAw1ZLQRfyjAnd3aet8KYuZwK+QHO2Lj34tbwXVBs8AtWkEhWgrskxLWzn5ihfGM
-	 19u9wTbq7DMarn1Fab+GJn71zqg2o0jQZ9qoHFTLeOZIfCnNacWax2TO1hOexT1KqWHq/
-	 zVIz+w3+L7gn0c3UN82lAHBn+MjsJfSBVPVstodD2w8FHwY1MzaJ2fjME5IdTtnA2y18L
-	 Ly+1xanuBXQCo2iOKgHe8IMSaitD4s8ENMlmbfPXMtKs3MbvOwh6sF2dBQyCyoDrxsNcZ
-	 JEiSOWEG2npaaxh3eYnxYT/U5MmDtMRBE0BIJQs3UVu75+ilnG8CdXq7es5QkPgo8kA==
+	bh=JDcRE5Y0raLpqlAte4+42ySHylquU79XdIZU2Xm3XTA=;
+	b=lC3bt8qb2uyGmE4zZ//aiG2L7dyXlvmUmREoGNedvnCKxI/EyiRVSucyQtIvPZq7xtNj
+	 JPf76OCg+XEPqsFlzsDgIsYHstFCv6cn8tEh4OudurP400er6GLnzDqVCgxuhRTNX5vRq
+	 7syzxtyI0z1shPfjt8PtdEQrVSHdAFVsDKeSaTYg1r5w3skztpgptTsREC11MBwBO3XTE
+	 hIfRGce5A1u9UFY18VytzoXClBh89zaFb5gr7QfJIx2+5xIXFd/fa7O9whVDRc0N2WJmG
+	 iPSkPi1DDNujkye4nTxSUYTXFzJsYSnRDC5/uIpf1/d39mpZeKstmoGK0B+Rd7nJTdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=163.com;
 	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SfJfRR02;
-	arc=none smtp.remote-ip=220.197.31.5
-Received: from m16.mail.163.com (m16.mail.163.com [220.197.31.5])
+	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lm4Vzv9b;
+	arc=none smtp.remote-ip=117.135.210.2
+Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.2])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3AD04606A324
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:36:39 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3AD04606A324
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88FC9606A322
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:36:45 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88FC9606A322
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=SfJfRR02
+	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lm4Vzv9b
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=DG
-	4/6Cwj1WitNDrsRzaiaayDGs8XLpzNrg/5tmwx2wE=; b=SfJfRR02KLUEd4ycJp
-	vEzSlwIgoXnQd3g+sp2/TEgGAqZA/Rg6tGky0FQwNC9Q/eJfTnHA8bTUu1AH8/VL
-	cc2JiwGCUydaDpRPZR7BCZF5hhS1mUIu0JMWvDVjh5uSSWX+JSe87wefInNaL4qz
-	i1c5y9xkShIFGhM6r1ydeqb0A=
+	s=s110527; h=From:To:Subject:Date:Message-ID:MIME-Version; bh=JD
+	cRE5Y0raLpqlAte4+42ySHylquU79XdIZU2Xm3XTA=; b=lm4Vzv9bB8+vJgh2/e
+	UHZ6K7Bh6+HV5Fp7jJMMI89B1RBqF1BW+XwrVec/6r/j7K1CKYGk+YVHc9nSauU1
+	lpDjMmtrpA5y8tZCwZQWFvzy9kZw5HMyTxuSRGovPNAY0nJgPp/c+VPNx+CWZIWb
+	Au34tml0yNYk9E0mbCIu4Xt6U=
 Received: from DESKTOP-8BCJEBG (unknown [])
-	by gzga-smtp-mtada-g1-1 (Coremail) with SMTP id _____wD3v+k0FSJrmLUgOg--.14420S2;
-	Wed, 16 Dec 2026 12:36:05 +0800 (CST)
+	by gzsmtp3 (Coremail) with SMTP id PigvCgDn70VLFSJrs1_3MA--.39181S2;
+	Wed, 16 Dec 2026 12:36:28 +0800 (CST)
 From: Yi Lu <cod2643377464@163.com>
-To: Matthew Brost <matthew.brost@intel.com>,
-	Danilo Krummrich <dakr@kernel.org>,
-	Philipp Stanner <phasta@kernel.org>
+To: Andreas Gruenbacher <agruenba@redhat.com>
 Cc: Yi Lu <amatri@whu.edu.cn>,
 	Jing Chen <chenjing@whu.edu.cn>,
 	Cong Wu <cnacwu@whu.edu.cn>,
 	Ruichao Liang <ruichao.liang@ntu.edu.sg>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <ckoenig.leichtzumerken@gmail.com>,
-	David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	dri-devel@lists.freedesktop.org,
+	gfs2@lists.linux.dev,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH] drm/sched: Use READ_ONCE() in spsc_queue_peek()
-Date: Wed, 16 Dec 2026 12:36:06 +0800
-Message-ID: <20261216043606.505-1-cod2643377464@163.com>
+Subject: [PATCH] gfs2: Annotate lockless gl_state heuristic read in fast_to_acquire()
+Date: Wed, 16 Dec 2026 12:36:29 +0800
+Message-ID: <20261216043629.1484-1-cod2643377464@163.com>
 X-Mailer: git-send-email 2.55.0.windows.2
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -69,54 +64,53 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:_____wD3v+k0FSJrmLUgOg--.14420S2
-X-Coremail-Antispam: 1Uf129KBjvJXoW7Zr1UCr4xtrWDGw4rZw1fJFb_yoW8Cr4kpF
-	yDGF17Z3WrKr4UtayDJry7Wr43CFnagFW7tryxG345AF1DtF4rXryrur13XFWFyrs5Ar45
-	ArWjga90qr17Xr7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UuWl9UUUUU=
-X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC8xW1o2siFTXYuQAA34
+X-CM-TRANSID:PigvCgDn70VLFSJrs1_3MA--.39181S2
+X-Coremail-Antispam: 1Uf129KBjvJXoW7Aw4Uuw45uFy5JFWxJw1kKrg_yoW8AF1rp3
+	WfKFsrtFWDGry0v3yvv3ySvFsYga15CF1UtrZYkwnrZFs8JrySkry3tF9rJan0y393uFW8
+	Za1ayrZ3JrZ0qw7anT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
+	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07jsNVkUUUUU=
+X-CM-SenderInfo: hfrgjlyuttllquwuqiywtou0bp/xtbC0Qy7qWsiFUwAuAAA3n
 
 From: Yi Lu <amatri@whu.edu.cn>
 
-spsc_queue_push() updates queue->head via WRITE_ONCE(*tail, node) when
-pushing into an empty entity queue, and spsc_queue_pop() reads it via
-READ_ONCE(queue->head). However, spsc_queue_peek() performs a plain
-unmarked load of queue->head.
+fast_to_acquire() is an unlocked first-pass heuristic in
+gfs2_inplace_reserve() that checks whether a resource group glock is
+cached and uncontended before acquiring it via gfs2_glock_nq_init().
 
-When the scheduler worker pops the last job of an entity and subsequently
-calls drm_sched_rq_pop_entity() or drm_sched_can_queue(), it invokes
-spsc_queue_peek() without serializing against a concurrent producer
-calling drm_sched_entity_push_job(). That concurrent WRITE_ONCE() and
-plain load on queue->head constitutes a KCSAN data race, and callers
-dereference fields such as next_job->submit_ts and s_job->credits
-directly through the returned pointer.
+While list_empty(&gl->gl_holders) and test_bit() already use marked
+accesses, gl->gl_state is a 2-bit bitfield protected by
+gl->gl_lockref.lock and cannot be wrapped in READ_ONCE(). Reading it
+without gl_lockref.lock while another CPU updates the glock state word
+triggers a KCSAN data-race report.
 
-Use READ_ONCE(queue->head) in spsc_queue_peek() to pair properly with
-spsc_queue_push() and preserve address-dependency ordering.
+Wrap the unlocked gl->gl_state check in data_race(), as an occasional
+stale heuristic read only causes the first pass to skip or try the
+resource group before gfs2_glock_nq_init() serializes properly.
 
-Fixes: 1b1f42d8fde4 ("drm: move amd_gpu_scheduler into common location")
-Fixes: 27105db6c63a ("drm/amdgpu: Add SPSC queue to scheduler.")
+Fixes: 0e27c18c30f6 ("GFS2: Set of distributed preferences for rgrps")
 Reported-by: Jing Chen <chenjing@whu.edu.cn>
 Reported-by: Cong Wu <cnacwu@whu.edu.cn>
 Reported-by: Ruichao Liang <ruichao.liang@ntu.edu.sg>
 Signed-off-by: Yi Lu <amatri@whu.edu.cn>
 ---
- include/drm/spsc_queue.h | 2 +-
- 1 file changed, 1 insertion(+), 1 deletion(-)
+ fs/gfs2/rgrp.c | 4 +++-
+ 1 file changed, 3 insertions(+), 1 deletion(-)
 
-diff --git a/include/drm/spsc_queue.h b/include/drm/spsc_queue.h
-index ee9df8c..39bada7 100644
---- a/include/drm/spsc_queue.h
-+++ b/include/drm/spsc_queue.h
-@@ -54,7 +54,7 @@ static inline void spsc_queue_init(struct spsc_queue *queue)
- 
- static inline struct spsc_node *spsc_queue_peek(struct spsc_queue *queue)
+diff --git a/fs/gfs2/rgrp.c b/fs/gfs2/rgrp.c
+index 3ac751e..a9db0de 100644
+--- a/fs/gfs2/rgrp.c
++++ b/fs/gfs2/rgrp.c
+@@ -2023,7 +2023,9 @@ static inline int fast_to_acquire(struct gfs2_rgrpd *rgd)
  {
--	return queue->head;
-+	return READ_ONCE(queue->head);
- }
+ 	struct gfs2_glock *gl = rgd->rd_gl;
  
- static inline int spsc_queue_count(struct spsc_queue *queue)
+-	if (gl->gl_state != LM_ST_UNLOCKED && list_empty(&gl->gl_holders) &&
++	/* Lockless heuristic; gfs2_glock_nq_init() serializes acquisition. */
++	if (data_race(gl->gl_state != LM_ST_UNLOCKED) &&
++	    list_empty(&gl->gl_holders) &&
+ 	    !test_bit(GLF_DEMOTE_IN_PROGRESS, &gl->gl_flags) &&
+ 	    !test_bit(GLF_DEMOTE, &gl->gl_flags))
+ 		return 1;
 -- 
 2.55.0.windows.2
 
