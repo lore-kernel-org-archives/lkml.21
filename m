@@ -1,57 +1,59 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797450419;
-	b=TN/pNe7mQdoEz8QpKUa2UlZv4tATIWdo7SzQJgotBmv52x4mh2eBdXgu0oA7tIwqszRF
-	 xw0uACLpGQ+Ufgb8nxAPfroRGL2Xrx+U1tEq6qehU6Bx7XESDqYEpiQfJ42QjOsBNcIIe
-	 JULpDrIllJdxqYIQkNNWYl4K/9f6EhZUvre1O9RhP++R0ZbxzlVkAvqa8AWCTYf/7t87I
-	 vnoN3MuSuQ6fvU2+TOcnRzTnwSnnKQra7NsQCBWzfr3vVjELj8cUdGaB7rnKkqmK3dfLx
-	 xGWEsGJHwjCtSS+C8kC8jQ41UQZkboCzra6WCMtVKbtFlwxzSRPXXu3CyUj3Uel2LEg==
+	t=1797450432;
+	b=sj/4Aq3dXOR0PVPgcOycB+RY4IHr62Ht7ceFjr2b1ypkc+8IgQk5N2SUau5TcMRHXwAg
+	 SBeOy+6qNW4VIKtaTVxl954NTLkZAIp5CZuvylWyts7/Sv/kY9DXda32oe3iq1rrIb0n2
+	 JqIWt0mlvhlfueEUiaeaieYTdRWoYILUIbXoHCWveqhLZ5g7R0FMqNINkmUbIgRXCO7r5
+	 +WNO4KQss7JOovajvHbG2rtECp2oKtg2TR8jB4euk4nW2VV5CvaTxhIwu/QpWrUpMB46B
+	 X110S8MMdNaR5te1BgrDeDRcfSh6sl9Wd2o9W1MHWelyan2aWmR/quSkHnVp7SPVa8g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797450419;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797450432;
 	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:MIME-Version:Content-Transfer-Encoding;
-	bh=e/okJxdYl6o7MgkiPJs63Ys48ylv6y+1w/bEVriJN4E=;
-	b=VFDdxbFYy5St9udl3/ObcOh3VXwWOFVD1NnLq8n9XbhFc8KsPsnSR8Ws9RAN1fXYMHYT
-	 P2wHN1mI8MaNuTTRcbpycx3oCOKqnbTJdTae7CPPkNlY6ZUqFNGZFHaTrvfHVRnC3rLoY
-	 FC5aVOrp/mpaVD59DclS63RrkNv5JSkXMFxWNjhB6rzofqx5wf8e0POX8LAt6HYYv2YoX
-	 7Zl/VZUO98wiN8DeHy153XHBG9pgKEKlW9CzXAFlf8WqdBVZ6ttCWbDsLRmVeQDqbVvNr
-	 5JWrSoiv2R+Vsi5BEmg7PQWobM6LCi5y1XoMCGvXwQJKUtRiB77AiEhUBGBa+LIhaJw==
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=K2LBX28qY1f42MD+WNls34MeulLMO6FGpZ+KNqT1oZM=;
+	b=bLgo0qD4m7v0kFnceFlEjayp+6M/y3UrAirUzjmPbm4SOTSluYD87SqjwI+M3IaKVzKc
+	 VzOeRMtkv9djqyVRizGwHK2bseO4QU+Fn3LUJ22KLn07Qz/uk6NRWZaiPMdAtVOEUgwar
+	 ARVzEx0aDmxEEdnVg9pRfmzSpTwlVlyZ7dKMd1IUSkyDGa5eq9C5hHyw7Sbso5XNyZUod
+	 dDEyyKwIBOw7Ln5lMcsmDfQofjQGb9BVyvbwaOki3MNLHRhytO3b/q+ABoPRUVbO1Wnn6
+	 RJAFBnGfeYLvN6Z287ATheAZ4wl78uCQoiZX0CaX1y6yM6ljPA0PIX9zjJPLMXodM2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=samba.org;
 	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=k1trfzvV;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=3ib99S2y;
 	arc=none smtp.remote-ip=144.76.82.148
 Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
 	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
 	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1B57606A31D;
-	Wed, 16 Dec 2026 19:46:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1B57606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4E062606A31D;
+	Wed, 16 Dec 2026 19:47:10 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4E062606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=k1trfzvV
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=3ib99S2y
 DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
 	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=e/okJxdYl6o7MgkiPJs63Ys48ylv6y+1w/bEVriJN4E=; b=k1trfzvV8Zwy8kfiWS2hID7+Mw
-	H5xxmTw/tyctPtJllxXcORpoNlIeaZmfZFqX7UPPhDK69P82UTFf4vr2TMVcOqWVxlnDTwcRCFNrj
-	8NoDl1Er107hmYyticYohGGfB20L9shcPEKK3DzuyHyyGV2hrDVrx5xTqlLgItgZsb7dwEPLc+AMe
-	g8INk3vP8I/Oe8QVLzshWjjXuCCkcAkiUE55+pWDMnBhtUVlegpkkDAXA56t9LhGOcXlMrPiWw3j1
-	ZZEEBbktVx9n2TD71S4HmuEXj4CkXM428PALChfTZ96NAuKwyXljdJ3UIQDewwHwabFjKKtganFCg
-	5UNDh0ZFP0XxYipp+SqAxr7LYVWlzp/HdaYjtwFy1n43lgdRrsXo10klqb45jTPrxMM0UwksTKXZr
-	dXGy+9pESeP0hR3TJWNB8IrQ0aMF9/vgqKZYvvtJLFJSRWiT5INRfNFAHJ9iRlk1xA49dfJmbvi6s
-	kESh3YLqlsdmstuLLpZylPZj;
+	bh=K2LBX28qY1f42MD+WNls34MeulLMO6FGpZ+KNqT1oZM=; b=3ib99S2yYtr6cH9EnD5/JngIMx
+	LM+IfPdP+LMariVGEIcrTkf/k4ZKDC3QkVTerQot7H8QSdRJtN3FBUa3op3IF11zQPq7uHg7QhFgh
+	HX0GQ0+WfiWg/a0yvZmLLIZRDchD+gk7riHuyYzqHkkLTC1q9XG0MDMyrBGyNs+XfVAZsKd6wS0xM
+	vxTr4DSqci2lF/Co0OYKLMOfT+OLWEYYue/J3tJcbG92uKsHxN0fem7Lt/Iuz6l5r7lp9i7JLhdT4
+	Az8g/Oxsnx8l33KH7DpDTXh8MVtio+AchjnuWNC/ThVCse5ZAsJDl+ghSSRyZMeV21ia9p5DHM0o0
+	9WKfbp0iUjObGyn68GeSpJXdvBtJqmMSbEczkq4J4PChC3GIfybAA8Um3Z719rPWf7/aZU+c5xSvF
+	dc7g3G6tXo/zpg0WMIoPMJst/dGMkmp3oGrvXul5Z7TXGg9bVGS/j7B7quXvDLET74AeuQJk6si73
+	uSyYQ4npFDSuR5PUoCNKZVbI;
 Received: from [127.0.0.2] (localhost [127.0.0.1])
 	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
 	(Exim)
-	id 1xduxe-00000003o3C-3kOd;
-	Wed, 16 Dec 2026 19:46:50 +0000
+	id 1xduxw-00000003o4k-28wB;
+	Wed, 16 Dec 2026 19:47:08 +0000
 From: Stefan Metzmacher <metze@samba.org>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
+To: linux-rdma@vger.kernel.org
 Cc: metze@samba.org,
 	Bernard Metzler <bernard.metzler@linux.dev>,
+	Leon Romanovsky <leon@kernel.org>,
+	Jason Gunthorpe <jgg@ziepe.ca>,
 	Yunseong Kim <yunseong.kim@est.tech>,
 	Yunseong Kim <yunseong.kim@ericsson.com>,
 	Jacob Moroni <jmoroni@google.com>,
@@ -74,15 +76,15 @@ Cc: metze@samba.org,
 	Zhang Changzhong <zhangchangzhong@huawei.com>,
 	Wei Yongjun <weiyongjun1@huawei.com>,
 	Tim Menninger <tmenninger@everpuredata.com>,
-	linux-rdma@vger.kernel.org,
 	linux-nfs@vger.kernel.org,
 	linux-cifs@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH v2 0/3] RDMA: revert the forced disconnect event, report a DREQ that can't be sent in ib_cm
-Date: Wed, 16 Dec 2026 20:46:43 +0100
-Message-ID: <cover.1797450146.git.metze@samba.org>
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v2 3/3] RDMA/cm: Use cm_queue_delayed_work() in the remaining places
+Date: Wed, 16 Dec 2026 20:46:46 +0100
+Message-ID: <13bec7e5d001db9ead2943c6c7d63d5a52b2aa71.1797450146.git.metze@samba.org>
 X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1797450146.git.metze@samba.org>
+References: <cover.1797450146.git.metze@samba.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,107 +96,108 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Hi,
+cm_enter_timewait(), cm_establish() and cm_recv_handler() still open
+code what cm_queue_delayed_work() does: they queue a work on cm.wq
+under cm.lock unless the device started its remove_one. Use the helper
+there too.
 
-commit ba88a28b47a7 ("RDMA/core: Force disconnect if DREP and DREQ
-fail") in v7.4-rc1 forces RDMA_CM_EVENT_DISCONNECTED whenever
-rdma_disconnect() can send neither a DREQ nor a DREP. That also happens
-for an active IB/RoCE connect that is still waiting for the REP, i.e.
-for a connection that was never established, and after a connect that
-already failed with RDMA_CM_EVENT_REJECTED or RDMA_CM_EVENT_UNREACHABLE,
-which RPC/RDMA doesn't expect, see:
-https://lore.kernel.org/linux-nfs/f491838c-f364-41a3-b886-ec75d281bf03@gmail.com/
+No functional change.
 
-  - Patch 1 reverts it, as Chuck suggested:
-    https://lore.kernel.org/linux-nfs/426096d5-42e7-4b67-9e85-f4da470d0a4f@app.fastmail.com/
-    Leon, Jason: please take it for rdma-rc, so that v7.4 doesn't ship
-    the regression. It doesn't depend on anything else.
+Cc: Bernard Metzler <bernard.metzler@linux.dev>
+Cc: Leon Romanovsky <leon@kernel.org>
+Cc: Jason Gunthorpe <jgg@ziepe.ca>
+Cc: Yunseong Kim <yunseong.kim@est.tech>
+Cc: Yunseong Kim <yunseong.kim@ericsson.com>
+Cc: Jacob Moroni <jmoroni@google.com>
+Cc: Bart Van Assche <bvanassche@acm.org>
+Cc: Sean Hefty <shefty@nvidia.com>
+Cc: Ammar Ratnani <ammrat13@gmail.com>
+Cc: Chuck Lever <cel@kernel.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Li Xiasong <lixiasong1@huawei.com>
+Cc: Trond Myklebust <trondmy@kernel.org>
+Cc: Trond Myklebust <trondmy@gmail.com>
+Cc: Anna Schumaker <anna@kernel.org>
+Cc: Jeff Layton <jlayton@kernel.org>
+Cc: NeilBrown <neil@brown.name>
+Cc: Olga Kornievskaia <okorniev@redhat.com>
+Cc: Dai Ngo <Dai.Ngo@oracle.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Yue Haibing <yuehaibing@huawei.com>
+Cc: Zhang Changzhong <zhangchangzhong@huawei.com>
+Cc: Wei Yongjun <weiyongjun1@huawei.com>
+Cc: Tim Menninger <tmenninger@everpuredata.com>
+Cc: linux-rdma@vger.kernel.org
+Cc: linux-nfs@vger.kernel.org
+Cc: linux-cifs@vger.kernel.org
+Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
+---
+ drivers/infiniband/core/cm.c | 26 ++++----------------------
+ 1 file changed, 4 insertions(+), 22 deletions(-)
 
-  - Patch 2 is the replacement in ib_cm, meant for rdma-next (v7.5)
-    and stable: if ib_send_cm_dreq() can't send the DREQ of an
-    established connection, ib_cm moves the cm_id to IB_CM_TIMEWAIT
-    and only reports IB_CM_TIMEWAIT_EXIT later, which rdma_cm drops
-    while still in RDMA_CM_CONNECT, so a caller waiting for
-    RDMA_CM_EVENT_DISCONNECTED after rdma_disconnect() waits forever.
-    That's the long-standing problem ba88a28b47a7 wanted to solve;
-    e.g. SMB Direct in cifs and ksmbd of the stable trees 6.6.y,
-    6.12.y and 6.18.y still waits for the event (mainline doesn't
-    since 4ca76b89917a, which is also in 7.2.y and 7.3.y).
-    It's now reported as IB_CM_DREQ_ERROR, which rdma_cm reports as
-    RDMA_CM_EVENT_DISCONNECTED, in order with the other events ib_cm
-    queues on the work_list of the cm_id (a DREQ that was posted but
-    not answered is still reported directly from the send handler, as
-    before), only for a connection established in ib_cm and only once.
-    It applies on top of patch 1 and to 6.18.y and 7.3.y, while 6.12.y
-    and 6.6.y need their own backport, as they predate fc0856c3a325
-    ("IB/cm: Rework sending DREQ when destroying a cm_id").
-
-  - Patch 3 is a cleanup for rdma-next only: it uses the helper patch
-    2 adds for queueing on cm.wq in the remaining places as well, it
-    isn't needed for stable.
-
-Ammar: your patch is replaced by patch 2, with Suggested-by.
-
-The v1 patches that let rdma_disconnect() abort a connection that is
-still being set up (ib_send_cm_rej() cancelling our REQ,
-ib_cm_reject_pending_connect() and the rdma_cm patch, together with
-preparations for srpt, rtrs and srp) will come as a separate series
-after v7.5-rc1. For RPC/RDMA they depend on "xprtrdma: Wake connect
-worker on device removal" from Li Xiasong's series (its two
-predecessors are in linux-next already), and the iWarp part follows
-on top of them.
-
-These patches were developed with the help of Claude (Anthropic),
-which was used for code analysis, writing parts of the code and the
-commit messages. I reviewed all changes and take full responsibility
-for them.
-
-Testing: on our RDMA test setup with RoCEv2 (rxe, irdma and mlx5) the
-three patches were tested on top of other pending patches, without the
-v1 patches for aborting a pending connect. The runs did a forced
-disconnect of established connections by removing the address or
-setting the link down, also with cifs over SMB Direct (dd, reconnect,
-xfstests without new failures). The IB_CM_DREQ_ERROR path of patch 2
-was exercised with a debug-only module parameter, which isn't part of
-this series, that lets the DREQ allocation fail: rdma_cm reported
-RDMA_CM_EVENT_DISCONNECTED with -ETIMEDOUT on all three devices.
-IPoIB CM, srpt, srp, rtrs and RPC/RDMA were not tested specifically.
-
-Changes in v2:
-
-  - New patch 1: revert ba88a28b47a7 for v7.4, as Chuck suggested.
-
-  - New patch 2: report a DREQ that can't be sent as IB_CM_DREQ_ERROR
-    in ib_cm, instead of forcing RDMA_CM_EVENT_DISCONNECTED in
-    rdma_cm. That avoids the problems Sashiko and further reviews
-    found in the forced event: it came for connections that were
-    never established, raced with the REP and RTU upcalls and
-    IB_CM_TIMEWAIT_EXIT, could be queued more than once and came
-    early while our DREQ was still outstanding.
-
-  - New patch 3: use cm_queue_delayed_work() in the remaining places,
-    split out of patch 2, so that the stable backport stays small.
-
-  - The v1 patches for aborting a pending connect are deferred to a
-    separate series after v7.5-rc1, see above.
-
-v1: https://lore.kernel.org/linux-rdma/cover.1796215022.git.metze@samba.org/
-
-Base: linux-rdma/for-next (54d968ac9ab7).
-
-Stefan Metzmacher (3):
-  Revert "RDMA/core: Force disconnect if DREP and DREQ fail"
-  RDMA/cm: Report a DREQ that can't be sent as IB_CM_DREQ_ERROR
-  RDMA/cm: Use cm_queue_delayed_work() in the remaining places
-
- drivers/infiniband/core/cm.c        | 273 ++++++++++++++++++++++++----
- drivers/infiniband/core/cma.c       |  34 +---
- drivers/infiniband/core/cma_trace.h |   1 -
- include/rdma/ib_cm.h                |   8 +
- 4 files changed, 246 insertions(+), 70 deletions(-)
-
-
-base-commit: 54d968ac9ab784aa537ba93b7732b1010904700e
+diff --git a/drivers/infiniband/core/cm.c b/drivers/infiniband/core/cm.c
+index 14d3136c26d0..55f96e1e292c 100644
+--- a/drivers/infiniband/core/cm.c
++++ b/drivers/infiniband/core/cm.c
+@@ -1074,12 +1074,8 @@ static struct cm_device *cm_enter_timewait(struct cm_id_private *cm_id_priv)
+ 	cm_id_priv->id.state = IB_CM_TIMEWAIT;
+ 	wait_time = cm_convert_to_ms(cm_id_priv->av.timeout);
+ 
+-	/* Check if the device started its remove_one */
+-	spin_lock_irqsave(&cm.lock, flags);
+-	if (!cm_dev->going_down)
+-		queue_delayed_work(cm.wq, &cm_id_priv->timewait_info->work.work,
+-				   msecs_to_jiffies(wait_time));
+-	spin_unlock_irqrestore(&cm.lock, flags);
++	cm_queue_delayed_work(cm_dev, &cm_id_priv->timewait_info->work.work,
++			      msecs_to_jiffies(wait_time));
+ 
+ 	/*
+ 	 * The timewait_info is converted into a work and gets freed during
+@@ -4157,15 +4153,10 @@ static int cm_establish(struct ib_cm_id *cm_id)
+ 	work->mad_recv_wc = NULL;
+ 	work->cm_event.event = IB_CM_USER_ESTABLISHED;
+ 
+-	/* Check if the device started its remove_one */
+-	spin_lock_irqsave(&cm.lock, flags);
+-	if (!cm_dev->going_down) {
+-		queue_delayed_work(cm.wq, &work->work, 0);
+-	} else {
++	if (!cm_queue_delayed_work(cm_dev, &work->work, 0)) {
+ 		kfree(work);
+ 		ret = -ENODEV;
+ 	}
+-	spin_unlock_irqrestore(&cm.lock, flags);
+ 
+ out:
+ 	return ret;
+@@ -4219,7 +4210,6 @@ static void cm_recv_handler(struct ib_mad_agent *mad_agent,
+ 	bool alt_path = false;
+ 	u16 attr_id;
+ 	int paths = 0;
+-	int going_down = 0;
+ 
+ 	switch (mad_recv_wc->recv_buf.mad->mad_hdr.attr_id) {
+ 	case CM_REQ_ATTR_ID:
+@@ -4278,15 +4268,7 @@ static void cm_recv_handler(struct ib_mad_agent *mad_agent,
+ 	work->mad_recv_wc = mad_recv_wc;
+ 	work->port = port;
+ 
+-	/* Check if the device started its remove_one */
+-	spin_lock_irq(&cm.lock);
+-	if (!port->cm_dev->going_down)
+-		queue_delayed_work(cm.wq, &work->work, 0);
+-	else
+-		going_down = 1;
+-	spin_unlock_irq(&cm.lock);
+-
+-	if (going_down) {
++	if (!cm_queue_delayed_work(port->cm_dev, &work->work, 0)) {
+ 		kfree(work);
+ 		ib_free_recv_mad(mad_recv_wc);
+ 	}
 -- 
 2.43.0
 
