@@ -1,150 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.52
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797397961;
-	b=DoLXht4655yqL1XSAmZNlJbI2WQpFuxTRdmOO+j/2jHCih10aNm5pVVdhrPpUeVbla4Z
-	 XaJdFoLqzgfZw0tz+cf7xwOYZnrhylBp1DrlDk9aPofekAkiuT94lN/Y/XKjPVh1hvaEw
-	 4LsHaddbsK/2rYy1yXyr/ZbdLTom+QhLYfdENGjmf3LCqMwKD0lW9t5fSHralsoGkL2r/
-	 JHXkA0JZD+M2hVcpmfefqN8xRRfOaB6/2/PshwNJRItrKjjqkJ9TPxhdupQgEWVMxbPxL
-	 IZx1KoCme9DMjOtcwGosk8m90ZqfPVCQXZWZgNfsCnQZgzwxNKvhB9VIuMbAmfsEflA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797397961;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:CC:Subject:
-	 Thread-Topic:Thread-Index:Date:Message-ID:References:In-Reply-To:
-	 Accept-Language:Content-Language:X-MS-Has-Attach:X-MS-TNEF-Correlator:
-	 msip_labels:x-ms-publictraffictype:x-ms-traffictypediagnostic:
-	 x-ms-office365-filtering-correlation-id:x-ld-processed:
-	 x-ms-exchange-senderadcheck:x-ms-exchange-antispam-relay:
-	 x-microsoft-antispam:x-microsoft-antispam-message-info:
-	 x-forefront-antispam-report:
-	 x-ms-exchange-antispam-messagedata-chunkcount:
-	 x-ms-exchange-antispam-messagedata-0:Content-Type:
-	 Content-Transfer-Encoding:MIME-Version:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-AuthAs:X-MS-Exchange-CrossTenant-AuthSource:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-originalarrivaltime:
-	 X-MS-Exchange-CrossTenant-fromentityheader:
-	 X-MS-Exchange-CrossTenant-id:X-MS-Exchange-CrossTenant-mailboxtype:
-	 X-MS-Exchange-CrossTenant-userprincipalname:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=r/M0KtEzBvSjHTuL7Owm3EOPnMfCfUynoV27nBKtrOA=;
-	b=tZXniIIlWPXjTlV6tP1WthcG1mu8NjSC/LIvDMzmg2JyyurvQPrag8eqZpIknzahGO7r
-	 WEF7ArmXWCHcxlvexEJNrcI9036zgkDLecX0d32wMEGeS9CGq/FRYM/0TxcchkIM51RWK
-	 Ip0/tjbfOZWswoY7E4SzmcPVq+1BLYdEdI5pvHKusqbfV+BTUEJxCTGhaJUdPqNBwcqcP
-	 DaXtbPcFH9EEx6ppQ2zPfOscHmynnGw0JIlDRKbnB7+97OhBQEoBsg7ld0wKZJGK+qavR
-	 WqnWABPmATcNMdB3Ec7zrtXtuS6rNzVTo9plmoRjeyz6jVrRczc+ap9UMX0qQS+Prig==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=sfjlTWBH;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.53.52
-Received: from BL0PR03CU003.outbound.protection.outlook.com (mail-eastusazon11012052.outbound.protection.outlook.com [52.101.53.52])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.156.1
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797397981;
+	b=FjQIoyX5QKeX0JvlMb2/DNGQKbxvNFZhsoQOePYmt85OgsSeaFAawWEKLvOCkihht3b3
+	 RbVv09lUqjW/l5ZYjyPKu3rp8HDB3IYKvixLPCydeD+8V5SPCaCcm8gVM5FidBs0E/lBQ
+	 cJMJReNRBTB0p3t90ahOBpGY0efSIVW2RGlAGlEWaa5QV6NToJqL3wF4ZgwE1YUj2ZWWe
+	 2mpk69f704qd/t5wV3zsfBHeOxqZBy6vywIrqpXBfvm3fL0cLLpANcCUk8c1V7EZWa0Vk
+	 g6WgQSeKWqzkwIcbLGETYoz9o6zFQvL0+JiqLyJyt1sf3ZPeECcPp5HarrN0P4+v/cg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797397981;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-Reinject:X-Authority-Analysis:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=W8twSt2lmp+AqIvNqnT8z3BmmUGirOpnTM+EaxZyTww=;
+	b=0ZqthG6WkuRkYqNduRi1FWsbTbpVoLG3LiNunFD9xNd5ZYCdixknawQvm5od3IHD2rlJ
+	 ErNa+BgLviA66FSa+/1pKnVWn+B1i6JtYDuhUT9A0wGyZrYBYDnQF6VLCSp0z/1fK3/2q
+	 Z/hMCx4UarfiWsO94SBt8DeDfi1zmZWCptLO681uEpmUcOiQ/BwhCx9rvdwB4GvBORZ0X
+	 SWHHXuAIrsXc+iWDZAYch5M0dgnpwW7rn2qzq24W8zMkqELq7WYHRGz8g7cZaT5p7sC4F
+	 cXLPkKNGXITqNqDITnFvqoDwOrcy5UKTo5A4ZcZ4XwisCK0gvYQ4hKPDW73jDXzMm4g==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=linux.ibm.com;
+	spf=pass smtp.mailfrom=linux.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QmjTutHs;
+	arc=none smtp.remote-ip=148.163.156.1
+Received: from mx0a-001b2d01.pphosted.com (mx0a-001b2d01.pphosted.com [148.163.156.1])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CD957606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:12:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CD957606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 240F2606A31D;
+	Wed, 16 Dec 2026 05:13:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 240F2606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=sfjlTWBH
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=uD5boRGUjqq6fIKSe/VHDPlpQHEW/0r7+WYEffI/PWvjuvTBZ7CMdDPPo5YdZO0y9dOFexAXcChxN6mMHlv5/a/DLACZx315L+dpma+46ZWmuYVfzEunBrrJLSkq3lGBHCKQHW2ExXfxelKSSE7fyTILPi5TycpOG1HaLUTbJMqIQ6l6iEFEQnvZ8bs5181vaJP/hywlT0+59x/Zky3S1+M84xTATZc6VI27a8gNkmPD1GzFKfeGX45eIgYvajgkxjErNlaT5oxo0K1G6RbV6X3S1gTv5bexYZZV3/nOaHge8h4kCEFjxi/naA1fiTTPwPEQdKeCvdxGsD3CRvvlEA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=r/M0KtEzBvSjHTuL7Owm3EOPnMfCfUynoV27nBKtrOA=;
- b=QkiUWy+VoSNhA8l8QR6bAs5qUrf5BCTsw8prqe+6o6Z5LCPo+3EHbuIp2Qk3EX+shVMyvn4eQrYPYZ95mMHXA+xoirY6mD34xB9CIbR3/F3XrziXsev57Pk4W6U4+if2okFcVnCrTEZ6QJi8xvkASh7l05TZIuXVGpvJ6GsT7CP5HyTwl/XR2MN+Ywm2OzmalNrrALCfZzUOH3AUW5qKO24yemBtWIxnjdkek5IaDOSF6ZlrpNIReO1SaEk/PxxRWC69Dodvcnhpd8hr5Tgacc/+QbvGcGqLFq8j8P6hqWpZ2R1ogT4ggdGxKXOecFinDs83MsBvljLVm9Lw4CUh5A==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=amd.com; dmarc=pass action=none header.from=amd.com; dkim=pass
- header.d=amd.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=r/M0KtEzBvSjHTuL7Owm3EOPnMfCfUynoV27nBKtrOA=;
- b=sfjlTWBH6AXX3EHEBRePlVEasqlwqoHB7iRXYlGY+4uqlS3H/G3PJ52j9eq+y6QC0FvLp/O9q07dgaMw221CJ0I8sPiXVOwnRA+PO4PHyJr8O5u0N4IQu93niSlmxRw8ULJoxcCC0VwCwUfvlyeE9cpI8lsUKowP+xUrqM2K+uY=
-Received: from DS4PR12MB464383.namprd12.prod.outlook.com (2603:10b6:8:506::11)
- by DS5PPF8002542C7.namprd12.prod.outlook.com (2603:10b6:f:fc00::657) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.15; Wed, 16 Dec
- 2026 05:12:35 +0000
-Received: from DS4PR12MB464383.namprd12.prod.outlook.com
- ([fe80::a014:862e:20e1:de57]) by DS4PR12MB464383.namprd12.prod.outlook.com
- ([fe80::a014:862e:20e1:de57%6]) with mapi id 15.21.0709.014; Wed, 16 Dec 2026
- 05:12:35 +0000
-From: "Agarwal, Nikhil" <nikhil.agarwal@amd.com>
-To: "Gangurde, Abhijit" <abhijit.gangurde@amd.com>, "Gupta, Nipun"
-	<Nipun.Gupta@amd.com>, "gregkh@linuxfoundation.org"
-	<gregkh@linuxfoundation.org>
-CC: "linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>, "Simek,
- Michal" <michal.simek@amd.com>, "Datta, Shubhrajyoti"
-	<shubhrajyoti.datta@amd.com>, "git (AMD-Xilinx)" <git@amd.com>, "Gangurde,
- Abhijit" <abhijit.gangurde@amd.com>, Prasanna Kumar T S M
-	<ptsm@linux.microsoft.com>
-Subject: RE: [RESEND 1/1] cdx: fix use-after-free in cdx_mcdi_process_cmd
- after timeout
-Thread-Topic: [RESEND 1/1] cdx: fix use-after-free in cdx_mcdi_process_cmd
- after timeout
-Thread-Index: AQHdflMUrXsrDst/RUyhfsI0p78yjLdfOunQ
-Date: Wed, 16 Dec 2026 05:12:35 +0000
-Message-ID:
- <DS4PR12MB4643836BCEB19CC0253D4A310B9D5E2@DS4PR12MB464383.namprd12.prod.outlook.com>
-References: <20261127093720.266736-1-abhijit.gangurde@amd.com>
-In-Reply-To: <20261127093720.266736-1-abhijit.gangurde@amd.com>
-Accept-Language: en-US
-Content-Language: en-US
-X-MS-Has-Attach:
-X-MS-TNEF-Correlator:
-msip_labels:
- MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_ActionId=d14674d7-d353-475e-8a56-5aaf239c3dee;MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_ContentBits=0;MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_Enabled=true;MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_Method=Privileged;MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_Name=Non-Business
- v26;MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_SetDate=2026-12-16T05:11:26Z;MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_SiteId=3dd8961f-e488-4e60-8e11-a82d994e183d;MSIP_Label_f39aa4b3-b62d-42bf-8097-75e2c573ddfa_Tag=10,
- 0, 1, 1;
-authentication-results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=amd.com;
-x-ms-publictraffictype: Email
-x-ms-traffictypediagnostic: DS4PR12MB464383:EE_|DS5PPF8002542C7:EE_
-x-ms-office365-filtering-correlation-id: 5dfd2034-9008-4b7c-319f-08df5b333227
-x-ld-processed: 3dd8961f-e488-4e60-8e11-a82d994e183d,ExtAddr
-x-ms-exchange-senderadcheck: 1
-x-ms-exchange-antispam-relay: 0
-x-microsoft-antispam:
- BCL:0;ARA:13230040|1800799024|23010399003|376014|366016|38070700021|22082099003|18002099003|10067099003|261026121527099003|56012099006|11063799006|3023799007;
-x-microsoft-antispam-message-info:
- VNoG4FD006cRcBApAyDR1qcqMhmCs+Zte0TRirR25YHRq4jNW2bTM9R4jsP1kO+vvdLyPdVQxK0qF0BLQrlpNpB5CED87T5UyjHUbv6mf9E4dWlgffO2uls+G32a/bIPbUH9wi3Gzvq6S8HZNqBBWl8kipPWNHMkQfJ4Hgb1dVfwaOWeBMLbiWutFPDlaHh4oW4nG4+tQAAhM69+aRQdUFMYNe3yxkklyDwIAf8veDRNVagTZRFgQeN9TuqlOIWpRW/Et6pMCUFrk9sYkmPD/RcYN62Dtc+xZKQuQ+btblp5uYby6i0LmQy322TCZSa7xRZ3nq/f7jUPED8TviTAm5c9mB1ZzeJ4EUkcVr9stF+kvakWmU8zxgkIWwEpI/AL3GEk7bdmTAmuGDBhzra+sU3LS0rigQyxNjujt7iDtOvGNfCQ4gx3QorRpASuxwD2eSmHwqjqiFC3J054H0l/q7Kwu5CgPDtJyy2SF6s5PQEwxRUxj/aaO8LEhU1z3G1brKnOaISBVIYJC4nfe88auTBf6pnC2VpDVUzj5OKjMJnAc25G0gyA+Zrm1AMvepO3/IGJgB7PdDDm+0IjU3zHmq1Pn4JmY/HSzXaVVnQshusO8Ue5Yp2KsRVn/SLjfwK2v+sXAlN4LiAMr1UBDcLYhnqn/n0j7/UczkFJ5Rx2BnrpjgyPyFwtVrrigCCycs16YTqx7Qu3I1k3Ttl6i5r2X1xRESWUobZAkl9q9qZsHGY=
-x-forefront-antispam-report:
- CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:DS4PR12MB464383.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(1800799024)(23010399003)(376014)(366016)(38070700021)(22082099003)(18002099003)(10067099003)(261026121527099003)(56012099006)(11063799006)(3023799007);DIR:OUT;SFP:1101;
-x-ms-exchange-antispam-messagedata-chunkcount: 1
-x-ms-exchange-antispam-messagedata-0:
- =?us-ascii?Q?DhWWPciwba2yv8Kc/eLlGE8cyuHBxxOfwa8g7D6/cM4OJvbsws9smLkzqhyw?=
- =?us-ascii?Q?shJIG9tlIu053yUu0DeDKBuTMEAZ0Q95TX4MIZbTMWbed5xA1T372cDGYD+M?=
- =?us-ascii?Q?9hl0oHxux4EEhOXfqrXEdNs98H557KzGrwBmQieXS+FJKwyiVYeVlxU/Awe5?=
- =?us-ascii?Q?ndHU7l3i5IhmheOLWZEN/XMwd3t9J3Eho2S2CnzuQtwVJlnbjdS4d5v3kyOW?=
- =?us-ascii?Q?pfcqDFOCWU04GohOkWnHGoxL0VCsy2Ch2jFxtV58NK+/0GXTN0bRl6PvniLi?=
- =?us-ascii?Q?rOnjQGi/wTmfB/yuieGLfDjPN3Ew3ihqrql+7kHRpvRet0pt35O4M4s7H7cR?=
- =?us-ascii?Q?f//osMYdekgYpT1XIRTYcsC/2ngkhLMGZ8xDHcmwzi/JzW+35IpT01wjGHcv?=
- =?us-ascii?Q?495cupsqkZee8NLQNh2EDigxPyODnknZ3Jv9/EXja8Zr3V+WQt24EgBdmfus?=
- =?us-ascii?Q?D2Dt51ILHrc2vk3G4w+7D67wrQP/MPdUzKDvqNIA24puRCgTqEIPgXlbcXpL?=
- =?us-ascii?Q?MuNMqLNh+5ba8A63hgGJfJ5dxNxv/YCy+2CBGy7aH11+sE6IjwhwoEZ3u88D?=
- =?us-ascii?Q?PLlHRJD0DyX8DnSYFAxPca4nxjUmU7YVkOhpPLalN9O43mSuTAkItgDK4DBy?=
- =?us-ascii?Q?1SfZDAY1ju6Ahq6YdLmWE6+4Y7kFgRMSZ3xyamUThNDmKtK5/VSA/1eUgvGb?=
- =?us-ascii?Q?827w1OR2ZIuwStwrnl7UaF988jY3ng4bgCUbmJtBsldsO/x7TKVITQ4YhsH3?=
- =?us-ascii?Q?Z51iDeL+5B+kW24qVjy7S1D4t1w6BOMa9ejMmJZXFrxw6c/pnuj9dBTmKo7E?=
- =?us-ascii?Q?1oZzbVYFWmLU3OjgQoHrPipbdIjSox3vNjwFqXCnkcyP5NwqQdtc/WhD0y6I?=
- =?us-ascii?Q?dMNdowVKAbPPJ7yTePiXxqzwOrrMD7yeHLzT3Otf/pFs5k4zlnmRsNkX4pu9?=
- =?us-ascii?Q?0b0q7oZZA+ItO1xsd35F1mMaqLijFkhtlVl5o+vKTeYnVnED5ER+Qyepf8tB?=
- =?us-ascii?Q?CpjiubMvrMby+GigBTNFwEQTXcYVijlUAvUFL3hOVGO5GNPnFkRhhTu96nlo?=
- =?us-ascii?Q?jTaOy8UYwEGXuRTBG79GJIJhZueDiEmaWfOHZ57eSx6FhHdcrZad3HNpU2tP?=
- =?us-ascii?Q?iso3jOG+GWC/qW7UNYCptAe+bzuxeykxdzPLZxhy08xEFZ6yv1jUDQKBxi9F?=
- =?us-ascii?Q?ZWtA0H3eAQAETGovKKLqwMPy1M/Z6Ld7kdojbRCeI0FMKZUr7rKlVUUlVQ+B?=
- =?us-ascii?Q?MVFtvVeb6Q/+EitT+saUpoTfMmHHHHzM7Fcjud63rKc3Fm1eWr6Ryhkruk8s?=
- =?us-ascii?Q?YnF8euQ9tMnijjExUHNO5sISLlWkRnXIvlA0x8FMRN3sbF+uKyOg1oCEIGsF?=
- =?us-ascii?Q?c00ct7M0pJ200sPXqMjr1/YombZcTQsP6gv5Ug8mmh6/yv0Web16ODNH3rgV?=
- =?us-ascii?Q?jlnchS5Q0FXO/aL0bkpK1jmBFR5ukmtPKCyG3fkVFTpeo6l7/qJyBvpfTKbO?=
- =?us-ascii?Q?p+zqIuiR8U0MyxfTIDja2l0MCZIPquaFKMCf4hm07uojOPmjOqqeR/nKNTv8?=
- =?us-ascii?Q?Tts8p+u33f65nqUACNnQLso47l7Nw0wWxIGw+VZ75hQC3+btCRJr40LFITQm?=
- =?us-ascii?Q?v3hD+Djs1W+o2Ul3lYBBoUb7wcL4yWi+h5o+4OpPace2+cyJsMiBmA0dCNap?=
- =?us-ascii?Q?v2/oYJLoP95RO29l9MBSbjKrhufMRCYk8Au8m2sOODQ5Fzyu?=
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=QmjTutHs
+Received: from pps.filterd (m0356517.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG208qX2334996;
+	Wed, 16 Dec 2026 05:12:39 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=W8twSt
+	2lmp+AqIvNqnT8z3BmmUGirOpnTM+EaxZyTww=; b=QmjTutHskJR/6W3HpeG8vd
+	lVkQFUOIlmONBT/UxIft7yfR+LXelt7oJ5DVm4QwEu+0ZsZbfvELkjqQ9uj0QqGP
+	eYL8XE8lyvj8yrvopRtvMXQR52LvX/BOgakbAyJe1vseEGJNs6i1g1pn71ID2cuj
+	c/R2AJiPh8lMb3bhTugCPVk2DFTN978p8dnSow29PxVrS/ui10dwRuD/09gb5J3a
+	3+LGwPv2cXztfgj8FriB4OI2Dg+SjlcOD5k6pP5YvpN3wt1EZBEi743eOftKQu6r
+	p0HX/x7JJFx0S+wrLQug/iaYTF7I45FlIALqjb1aM/CcxWT3OjCLmkZ5VqLfkl0g
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyfwc8ca-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 05:12:39 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG1nLNa647884;
+	Wed, 16 Dec 2026 05:12:38 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jk3k34472-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 05:12:38 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (smtpav04.dal12v.mail.ibm.com [10.241.53.103])
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BG5CapT15794722
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 05:12:37 GMT
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id F1CD158063;
+	Wed, 16 Dec 2026 05:12:35 +0000 (GMT)
+Received: from smtpav04.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 8F63458056;
+	Wed, 16 Dec 2026 05:12:27 +0000 (GMT)
+Received: from [9.43.99.195] (unknown [9.43.99.195])
+	by smtpav04.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 05:12:26 +0000 (GMT)
+Message-ID: <3d1493e0-6586-44f9-81b0-d1a800df90ee@linux.ibm.com>
+Date: Wed, 16 Dec 2026 10:42:24 +0530
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -154,59 +86,627 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-AuthSource: DS4PR12MB464383.namprd12.prod.outlook.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: 5dfd2034-9008-4b7c-319f-08df5b333227
-X-MS-Exchange-CrossTenant-originalarrivaltime: 16 Dec 2026 05:12:35.2254
- (UTC)
-X-MS-Exchange-CrossTenant-fromentityheader: Hosted
-X-MS-Exchange-CrossTenant-id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-mailboxtype: HOSTED
-X-MS-Exchange-CrossTenant-userprincipalname: 8ga7B5pDQkQYd/6NVuqGBiWHquhBBpr62jZ5t83HmRSHDxd37ErecN8zgzcCcdMq
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: DS5PPF8002542C7
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v7 2/4] powerpc/pseries/eeh: Implement RTAS-based EEH
+ error injection
+From: Sourabh Jain <sourabhjain@linux.ibm.com>
+To: Narayana Murty N <nnmlinux@linux.ibm.com>,
+        Madhavan Srinivasan <maddy@linux.ibm.com>,
+        "Oliver O'Halloran" <oohall@gmail.com>,
+        Timothy Pearson <tpearson@raptorengineering.com>,
+        Alex Williamson <alex@shazbot.org>
+Cc: Michael Ellerman <mpe@ellerman.id.au>,
+        Nicholas Piggin
+ <npiggin@gmail.com>,
+        Christophe Leroy <chleroy@kernel.org>,
+        Ritesh Harjani <ritesh.list@gmail.com>,
+        Shrikanth Hegde <sshegde@linux.ibm.com>, linuxppc-dev@lists.ozlabs.org,
+        linux-kernel@vger.kernel.org, kvm@vger.kernel.org, sbhat@linux.ibm.com,
+        harshpb@linux.ibm.com
+References: <20261123102237.95860-6-nnmlinux@linux.ibm.com>
+ <20261123102237.95860-8-nnmlinux@linux.ibm.com>
+ <d9a9c743-ed90-442f-9ce2-a91d901fa081@linux.ibm.com>
+Content-Language: en-US
+In-Reply-To: <d9a9c743-ed90-442f-9ce2-a91d901fa081@linux.ibm.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-Reinject: loops=2 maxloops=12
+X-Authority-Analysis: v=2.4 cv=Rb4FmFtv c=1 sm=1 tr=0 ts=6b221dc7 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=U7nrCbtTmkRpXpFmAIza:22 a=VnNF1IyMAAAA:8
+ a=87d89iti-kCIxf9WzTcA:9 a=3ZKOabzyN94A:10 a=QEXdDO2ut3YA:10
+ a=O8hF6Hzn-FEA:10
+X-Proofpoint-ORIG-GUID: aNz-n5mmKdfuIomyuecJewEIeP1UERBh
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAxOSBTYWx0ZWRfXz6GNh8PNr+2j
+ uRknRODRdhLy+kRO5qIG2Qw0Hc5TPON2AevHl0NEYUAl3Gf6NPZMSw/kG43iEoQCunjyPlbFsEh
+ RMCJ3lx2z6+6R27qZs/l9NaUrwDqPfA=
+X-Proofpoint-GUID: FhSdOAt2Y4M3NXWq_6WYbp57pxgbqk7t
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAxOSBTYWx0ZWRfX46S6sG7jfgS5
+ kQrh3FPmeosgDm8uxeJItrEBY6NTXaUq9Hu0dFTWNVujPt1Lo7igL5YzM9MZGN8EExPUMQrKHWR
+ IGSQc4w5PwP6eYKFPxNYBI/HbgiO40cjFWOYX2Kz3yVomHBVwaKn8DCEy3y0/4uffS0RIjljLvy
+ /qCdWZYjqRtVAxIALKT4BDr7aeJ7eNrNiynQ8m7vXL+W/ZR0qh4aEJXz1iviLNoY/Day+cdkxY+
+ SUN3Or0qmD+O5oj9CCiRnPQ54B9h2xH4husVd5U5vkl+3LUEOYmmpWBDuWPDZ3W9ywF9ORR091i
+ HXVTeBx/+6cORN90S/HPABgiVdZ7IVUJ1r0iZi+AV4lTMFk0iTRcHOOvDNtHV5AR6HZUCWnEY4n
+ 6si1+icL7d4GPkxtJgVcO5fSubv3Y8SWxXlBm/+xG7en64RSfekQnRMEe85lJ5/9/2NWYHusKTT
+ LZrDY/0uKGzYRb4vwSQ==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ lowpriorityscore=0 spamscore=0 impostorscore=0 phishscore=0 clxscore=1015
+ priorityscore=1501 malwarescore=0 adultscore=0 bulkscore=0 suspectscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160019
 
+Hello Narayana,
 
-> -----Original Message-----
-> From: Abhijit Gangurde <abhijit.gangurde@amd.com>
-> Sent: Friday, November 27, 2026 3:07 PM
-> To: Gupta, Nipun <Nipun.Gupta@amd.com>; Agarwal, Nikhil
-> <nikhil.agarwal@amd.com>
-> Cc: gregkh@linuxfoundation.org; linux-kernel@vger.kernel.org; Simek, Mich=
-al
-> <michal.simek@amd.com>; Datta, Shubhrajyoti <shubhrajyoti.datta@amd.com>;
-> git (AMD-Xilinx) <git@amd.com>; Gangurde, Abhijit
-> <abhijit.gangurde@amd.com>; Prasanna Kumar T S M
-> <ptsm@linux.microsoft.com>
-> Subject: [RESEND 1/1] cdx: fix use-after-free in cdx_mcdi_process_cmd aft=
-er
-> timeout
->=20
-> When an MCDI command times out, cdx_mcdi_timeout_cmd() frees the cmd via
-> cdx_mcdi_remove_cmd() but does not clear mcdi->seq_held_by[] or
-> mcdi->db_held_by. If the firmware responds after the timeout,
-> cdx_mcdi_process_cmd() dereferences the freed cmd pointer leading to a us=
-e-
-> after-free.
->=20
-> clear the seq_held_by and db_held_by in the timeout path, and add an extr=
-a kref
-> to handle the race where the response arrives concurrently with the timeo=
-ut
-> handler.
->=20
-> Fixes: eb96b740192b ("cdx: add MCDI protocol interface for firmware inter=
-action")
-> Reviewed-by: Nikhil Agarwal <nikhil.agarwal@amd.com>
-> Co-developed-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-> Signed-off-by: Prasanna Kumar T S M <ptsm@linux.microsoft.com>
-> Signed-off-by: Abhijit Gangurde <abhijit.gangurde@amd.com>
-> ---
+On 15/12/26 20:19, Sourabh Jain wrote:
+>
+>
+> On 23/11/26 15:52, Narayana Murty N wrote:
+>> pseries_eeh_err_inject() only emulates MMIO errors in software and
+>> ignores the address and mask.  Use the PAPR RTAS services
+>> ibm,open-errinjct, ibm,errinjct and ibm,close-errinjct instead, so the
+>> platform raises the error for a given IOA bus address.
+>>
+>> EEH_ERR_TYPE_32 and EEH_ERR_TYPE_64 select the ioa-bus-error and
+>> ioa-bus-error-64 classes and the matching parameter buffer layout.  The
+>> class token is read from the "ibm,errinjct-tokens" property of /rtas; if
+>> the class is not advertised the request fails with -EOPNOTSUPP. The
+>> buffer comes from the RTAS work area allocator, and the session is 
+>> closed
+>> on every exit path after a successful open.  A mutex serializes sessions
+>> started through this backend.  Statuses specific to these services, such
+>> as "already open", are mapped to errno locally; rtas_error_rc() is
+>> unchanged.
+>>
+>> For memory and I/O load/store functions the address must be a PCI bus
+>> address within an assigned standard BAR (BAR0-BAR5) of the matching 
+>> type,
+>> memory or I/O, of a device in the PE.  pci_lock_rescan_remove() protects
+>> the PE device list walk and snapshots the PE address and BUID before
+>> releasing the lock and opening the RTAS session.  Config-space and DMA
+>> functions, and requests with address and mask both zero, are not 
+>> checked.
+>> The mask is passed to firmware unchanged.
+>>
+>> Remove eeh_pe_inject_mmio_error().  eeh_break_device() is now used 
+>> only by
+>> debugfs, so build it only with CONFIG_DEBUG_FS.
+> [...]
+>> Firmware without the ERRINJCT services or class token no longer gets the
+>> software-emulated injection; the request fails with -ENODEV or
+>> -EOPNOTSUPP.
+>>
+>> Signed-off-by: Narayana Murty N <nnmlinux@linux.ibm.com>
+>> ---
+>>   arch/powerpc/include/asm/eeh.h               |  26 +-
+>>   arch/powerpc/kernel/eeh.c                    |  10 +-
+>>   arch/powerpc/platforms/pseries/eeh_pseries.c | 334 +++++++++++++++++--
+>>   3 files changed, 338 insertions(+), 32 deletions(-)
+>>
+>> diff --git a/arch/powerpc/include/asm/eeh.h 
+>> b/arch/powerpc/include/asm/eeh.h
+>> index b7ebb4ac2c71..f7743dcf75a4 100644
+>> --- a/arch/powerpc/include/asm/eeh.h
+>> +++ b/arch/powerpc/include/asm/eeh.h
+>> @@ -9,6 +9,7 @@
+>>   #ifdef __KERNEL__
+>>     #include <linux/init.h>
+>> +#include <linux/ioport.h>
+>>   #include <linux/list.h>
+>>   #include <linux/string.h>
+>>   #include <linux/time.h>
+>> @@ -310,7 +311,30 @@ int eeh_pe_reset(struct eeh_pe *pe, int option, 
+>> bool include_passed);
+>>   int eeh_pe_configure(struct eeh_pe *pe);
+>>   int eeh_pe_inject_err(struct eeh_pe *pe, int type, int func,
+>>                 unsigned long addr, unsigned long mask);
+>> -int eeh_pe_inject_mmio_error(struct pci_dev *pdev);
+>> +
+>> +/*
+>> + * Return the resource type (IORESOURCE_MEM or IORESOURCE_IO) of the 
+>> BAR that
+>> + * error function @func addresses, or 0 if it does not take a BAR 
+>> address.
+>> + * Config-space functions take a config register offset and DMA 
+>> functions
+>> + * take a DMA address.
+>> + */
+>> +static inline unsigned long eeh_err_func_to_res_type(int func)
+>> +{
+>> +    switch (func) {
+>> +    case EEH_ERR_FUNC_LD_MEM_ADDR:
+>> +    case EEH_ERR_FUNC_LD_MEM_DATA:
+>> +    case EEH_ERR_FUNC_ST_MEM_ADDR:
+>> +    case EEH_ERR_FUNC_ST_MEM_DATA:
+>> +        return IORESOURCE_MEM;
+>> +    case EEH_ERR_FUNC_LD_IO_ADDR:
+>> +    case EEH_ERR_FUNC_LD_IO_DATA:
+>> +    case EEH_ERR_FUNC_ST_IO_ADDR:
+>> +    case EEH_ERR_FUNC_ST_IO_DATA:
+>> +        return IORESOURCE_IO;
+>> +    default:
+>> +        return 0;
+>> +    }
+>> +}
+> [...]
+>>     /**
+>>    * EEH_POSSIBLE_ERROR() -- test for possible MMIO failure.
+>> diff --git a/arch/powerpc/kernel/eeh.c b/arch/powerpc/kernel/eeh.c
+>> index 2d7898ef6b8c..d4c018849787 100644
+>> --- a/arch/powerpc/kernel/eeh.c
+>> +++ b/arch/powerpc/kernel/eeh.c
+>> @@ -1571,6 +1571,8 @@ static int proc_eeh_show(struct seq_file *m, 
+>> void *v)
+>>   }
+>>   #endif /* CONFIG_PROC_FS */
+>>   +#ifdef CONFIG_DEBUG_FS
+>> +
+>>   static int eeh_break_device(struct pci_dev *pdev)
+>>   {
+>>       struct resource *bar = NULL;
+>> @@ -1664,14 +1666,6 @@ static int eeh_break_device(struct pci_dev *pdev)
+>>       return 0;
+>>   }
+>>   -int eeh_pe_inject_mmio_error(struct pci_dev *pdev)
+>> -{
+>> -    return eeh_break_device(pdev);
+>> -}
+>> -
+>> -#ifdef CONFIG_DEBUG_FS
+>> -
+>> -
+>>   static struct pci_dev *eeh_debug_lookup_pdev(struct file *filp,
+>>                            const char __user *user_buf,
+>>                            size_t count, loff_t *ppos)
+>> diff --git a/arch/powerpc/platforms/pseries/eeh_pseries.c 
+>> b/arch/powerpc/platforms/pseries/eeh_pseries.c
+>> index b12ef382fec7..c8466017d1e4 100644
+>> --- a/arch/powerpc/platforms/pseries/eeh_pseries.c
+>> +++ b/arch/powerpc/platforms/pseries/eeh_pseries.c
+>> @@ -17,13 +17,17 @@
+>>   #include <linux/export.h>
+>>   #include <linux/init.h>
+>>   #include <linux/list.h>
+>> +#include <linux/mutex.h>
+>>   #include <linux/of.h>
+>>   #include <linux/pci.h>
+>>   #include <linux/proc_fs.h>
+>>   #include <linux/rbtree.h>
+>>   #include <linux/sched.h>
+>>   #include <linux/seq_file.h>
+>> +#include <linux/sizes.h>
+>>   #include <linux/spinlock.h>
+> [...]
+>> +#include <linux/string.h>
+>> +#include <linux/unaligned.h>
+>>   #include <linux/crash_dump.h>
+>>     #include <asm/eeh.h>
+>> @@ -32,6 +36,7 @@
+>>   #include <asm/machdep.h>
+>>   #include <asm/ppc-pci.h>
+>>   #include <asm/rtas.h>
+>> +#include <asm/rtas-work-area.h>
+>>     /* RTAS tokens */
+>>   static int ibm_set_eeh_option;
+>> @@ -786,41 +791,324 @@ static int pseries_notify_resume(struct 
+>> eeh_dev *edev)
+>>   }
+>>   #endif
+>>   +/* Size of the ibm,errinjct work buffer */
+>> +#define RTAS_ERRINJCT_BUF_SIZE            SZ_1K
+>> +
+>> +/*
+>> + * Look up the ibm,errinjct class token for a generic EEH error type 
+>> in the
+>> + * "ibm,errinjct-tokens" property of the /rtas node.  The property is a
+>> + * packed list of (NUL-terminated class name, big-endian 32-bit token)
+>> + * entries, so tokens are not necessarily aligned.
+>> + *
+>> + * rtas.dev holds a reference on the /rtas node for the life of the 
+>> system,
+>> + * so none is taken here.
+>> + *
+>> + * Return: 0 and *@token set on success, -EINVAL for an unsupported 
+>> @type,
+>> + * -EOPNOTSUPP if fixrmware does not advertise the class, -EIO if the
+>> + * property is malformed.
+>> + */
+>> +static int pseries_eeh_get_errinjct_token(int type, u32 *token)
+>
+> Should we use rtas_token() instead?
 
-Hi Greg,
+Is there a specific reason for reading the token from the device tree 
+instead of
+using rtas_function_token()?
 
-Could you please pick up this patch as well via char-misc-next for the 7.5-=
-rc1 merge window?
+>
+>> +{
+>> +    const char *name, *p;
+>> +    size_t namelen, remaining;
+>> +    int len;
+>> +
+>> +    switch (type) {
+>> +    case EEH_ERR_TYPE_32:
+>> +        name = "ioa-bus-error";
+>> +        break;
+>> +    case EEH_ERR_TYPE_64:
+>> +        name = "ioa-bus-error-64";
+>> +        break;
+>> +    default:
+>> +        return -EINVAL;
+>> +    }
+>> +
+>> +    p = of_get_property(rtas.dev, "ibm,errinjct-tokens", &len);
+>> +    if (!p)
+>> +        return -EOPNOTSUPP;
+>> +
+>> +    for (remaining = len; remaining; ) {
+>> +        namelen = strnlen(p, remaining);
+>> +
+>> +        /* Need the NUL terminator and a whole token after it. */
+>> +        if (namelen == remaining ||
+>> +            remaining - namelen - 1 < sizeof(u32)) {
+>> +            pr_warn_once("EEH: malformed ibm,errinjct-tokens\n");
+>> +            return -EIO;
+>> +        }
+>> +
+>> +        if (!strcmp(p, name)) {
+>> +            *token = get_unaligned_be32(p + namelen + 1);
+>> +            return 0;
+>> +        }
+>> +
+>> +        namelen += 1 + sizeof(u32);
+>> +        p += namelen;
+>> +        remaining -= namelen;
+>> +    }
+>> +
+>> +    return -EOPNOTSUPP;
+>> +}
+> [...]
+>> +
+>> +/*
+>> + * Return true if @addr, a PCI bus address, lies within an assigned, 
+>> enabled
+>> + * standard BAR (BAR0-BAR5) of @pdev whose resource type is @res_type.
+>> + * Expansion ROM, SR-IOV resources and bridge windows are not 
+>> supported.
+>> + *
+>> + * On pseries, unassigned BARs are zero-based and flagged 
+>> IORESOURCE_UNSET,
+>> + * so they would otherwise translate to a bus range starting at zero.
+>> + */
+>> +static bool addr_in_pdev_bars(struct pci_dev *pdev, unsigned long 
+>> res_type,
+>> +                  unsigned long addr)
+>> +{
+>> +    struct pci_bus_region region;
+>> +    struct resource *res;
+>> +    resource_size_t len;
+>> +    int bar;
+>> +
+>> +    for (bar = 0; bar < PCI_STD_NUM_BARS; bar++) {
+>> +        res = &pdev->resource[bar];
+>> +
+>> +        if (resource_type(res) != res_type)
+>> +            continue;
+>> +
+>> +        if (res->flags & (IORESOURCE_UNSET | IORESOURCE_DISABLED))
+>> +            continue;
+>> +
+>> +        len = pci_resource_len(pdev, bar);
+>> +        if (!len)
+>> +            continue;
+>
+>
+> IIRC you mentioned pcibios_resource_to_bus() is not needed in v6 and 
+> region.start and region.end is good enough. So I would recommend the 
+> below check to be something like:
+> if (in_range(addr, region.start, resource_size(region)))
+>     return true;
+>
+>
+> - Sourabh Jain
+>
+>> +
+>> +        pcibios_resource_to_bus(pdev->bus, &region, res);
+>> +        if (addr >= region.start && addr - region.start < len)
+>> +            return true;
+>> +    }
+>> +
+>> +    return false;
+>> +}
+>> +
+>> +/*
+>> + * Check that @addr, a PCI bus address, lies within a standard BAR 
+>> of type
+>> + * @res_type of a device in @pe. Must be called with 
+>> pci_lock_rescan_remove()
+>> + * held to protect PE device list traversal and PCI resource 
+>> consistency.
+>> + */
+>> +static int validate_addr_in_pe(struct eeh_pe *pe, unsigned long 
+>> res_type,
+>> +                   unsigned long addr)
+>> +{
+>> +    struct eeh_dev *edev, *tmp;
+>> +    struct pci_dev *pdev;
+>> +
+>> +    eeh_pe_for_each_dev(pe, edev, tmp) {
+>> +        pdev = eeh_dev_to_pci_dev(edev);
+>> +        if (pdev && addr_in_pdev_bars(pdev, res_type, addr))
+>> +            return 0;
+>> +    }
+>> +
+>> +    pr_debug("EEH: addr 0x%lx is not within any matching BAR of the 
+>> PE\n",
+>> +         addr);
+>> +    return -EINVAL;
+>> +}
+>> +
+>> +/*
+>> + * Fill the ibm,errinjct work buffer.  The layout depends on the 
+>> generic EEH
+>> + * error type, not on the firmware class token.  @addr is a PCI bus 
+>> address
+>> + * and @mask is passed to firmware unchanged.  Word layouts are 
+>> defined by
+>> + * PAPR for ioa-bus-error and ioa-bus-error-64.
+>> + */
+>> +static void prepare_errinjct_buffer(void *buf, u32 pe_addr, u64 
+>> buid, int type,
+>> +                    int func, unsigned long addr,
+>> +                    unsigned long mask)
+>> +{
+>> +    __be64 *buf64 = buf;
+>> +    __be32 *buf32 = buf;
+>> +
+>> +    memset(buf, 0, RTAS_ERRINJCT_BUF_SIZE);
+>> +
+>> +    switch (type) {
+>> +    case EEH_ERR_TYPE_32:
+>> +        buf32[0] = cpu_to_be32((u32)addr);
+>> +        buf32[1] = cpu_to_be32((u32)mask);
+>> +        buf32[2] = cpu_to_be32(pe_addr);
+>> +        buf32[3] = cpu_to_be32(BUID_HI(buid));
+>> +        buf32[4] = cpu_to_be32(BUID_LO(buid));
+>> +        buf32[5] = cpu_to_be32(func);
+>> +        break;
+>> +    case EEH_ERR_TYPE_64:
+>> +        buf64[0] = cpu_to_be64(addr);
+>> +        buf64[1] = cpu_to_be64(mask);
+>> +        buf32[4] = cpu_to_be32(pe_addr);
+>> +        buf32[5] = cpu_to_be32(BUID_HI(buid));
+>> +        buf32[6] = cpu_to_be32(BUID_LO(buid));
+>> +        buf32[7] = cpu_to_be32(func);
+>> +        break;
+>> +    }
+>> +
+>> +    pr_debug("EEH: errinjct buffer: type=%d func=%d addr=0x%lx 
+>> mask=0x%lx\n",
+>> +         type, func, addr, mask);
+>> +}
+>> +
+>> +/*
+>> + * PAPR allows only one open ERRINJCT session: while one is open,
+>> + * ibm,open-errinjct returns -4 ("already open") to any other 
+>> caller.  Hold
+>> + * this mutex across open/inject/close so concurrent requests 
+>> through this
+>> + * backend run one after another instead of failing.  It does not 
+>> exclude
+>> + * direct sys_rtas() users of the same facility, who still get the 
+>> firmware
+>> + * status.
+>> + */
+>> +static DEFINE_MUTEX(errinjct_mutex);
+>> +
+>> +/*
+>> + * Map an ibm,{open,errinjct,close}-errinjct status to an errno.  
+>> rtas_error_rc()
+>> + * does not know the statuses specific to these services, so the 
+>> mapping is
+>> + * local.  A -1 may be a firmware hardware error or a kernel 
+>> lockdown denial,
+>> + * which rtas_call() does not distinguish, so it is reported as -EIO.
+>> + */
+>> +static int pseries_errinjct_errno(const char *op, int rc, bool is_open)
+>> +{
+>> +    pr_debug("EEH: %s failed: status=%d\n", op, rc);
+>> +
+>> +    switch (rc) {
+>> +    case RTAS_HARDWARE_ERROR:
+>> +        return -EIO;
+>> +    case RTAS_INVALID_PARAMETER:
+>> +        return -EINVAL;
+>> +    case -4:
+>> +        /* open: already open; others: not the opener, or not open */
+>> +        return is_open ? -EBUSY : -EIO;
+>> +    case -5:
+>> +        /* open: PCI error injection is not available */
+>> +        if (is_open)
+>> +            return -EOPNOTSUPP;
+>> +        fallthrough;
+>> +    default:
+>> +        pr_warn_ratelimited("EEH: %s failed: unexpected status %d\n",
+>> +                    op, rc);
+>> +        return -ERANGE;
+>> +    }
+>> +}
+>> +
+>>   /**
+>>    * pseries_eeh_err_inject - Inject specified error to the indicated PE
+>>    * @pe: the indicated PE
+>> - * @type: error type
+>> - * @func: specific error type
+>> - * @addr: address
+>> - * @mask: address mask
+>> - * The routine is called to inject specified error, which is
+>> - * determined by @type and @func, to the indicated PE
+>> + * @type: generic EEH error type (EEH_ERR_TYPE_32 or EEH_ERR_TYPE_64)
+>> + * @func: error function (EEH_ERR_FUNC_*)
+>> + * @addr: address; its meaning depends on @func
+>> + * @mask: address mask, passed to firmware unchanged
+>> + *
+>> + * Inject the error using the RTAS ibm,open-errinjct, ibm,errinjct and
+>> + * ibm,close-errinjct sequence, with the ibm,errinjct class token 
+>> taken from
+>> + * the "ibm,errinjct-tokens" property.
+>> + *
+>> + * For memory and I/O load/store functions @addr is a PCI bus 
+>> address within
+>> + * a standard BAR (BAR0-BAR5) of the matching resource type (memory 
+>> or I/O)
+>> + * of a device in the PE; otherwise -EINVAL is returned. Expansion ROM,
+>> + * SR-IOV resources and bridge windows are not supported. This 
+>> includes @addr
+>> + * of zero with a non-zero @mask. Config-space and DMA functions 
+>> pass @addr
+>> + * through unchanged. A request with @addr and @mask both zero 
+>> carries no
+>> + * address and is passed through. EEH_ERR_TYPE_32 uses 32-bit 
+>> address and
+>> + * mask words and EEH_ERR_TYPE_64 uses 64-bit ones.
+>> + *
+>> + * pci_lock_rescan_remove() is held while validating device BARs and
+>> + * snapshotting PE configuration parameters, but is released before
+>> + * acquiring errinjct_mutex and entering RTAS to avoid holding the 
+>> global
+>> + * rescan/remove lock across firmware latency.
+>> + *
+>> + * Return: 0 on success, negative errno on failure.
+>>    */
+>>   static int pseries_eeh_err_inject(struct eeh_pe *pe, int type, int 
+>> func,
+>>                     unsigned long addr, unsigned long mask)
+>>   {
+>> -    struct    eeh_dev    *pdev;
+>> +    int open_token, errinjct_token, close_token;
+>> +    struct rtas_work_area *area;
+>> +    unsigned long res_type;
+>> +    int session_token;
+>> +    u32 class_token;
+>> +    u32 pe_addr;
+>> +    u64 buid;
+>> +    int close_rc;
+>> +    int rc;
+>>   -    /* Check on PCI error type */
+>> -    if (type != EEH_ERR_TYPE_32 && type != EEH_ERR_TYPE_64)
+>> +    if (!pe || !pe->phb)
+>>           return -EINVAL; 
+[...]
+>>   -    switch (func) {
+>> -    case EEH_ERR_FUNC_LD_MEM_ADDR:
+>> -    case EEH_ERR_FUNC_LD_MEM_DATA:
+>> -    case EEH_ERR_FUNC_ST_MEM_ADDR:
+>> -    case EEH_ERR_FUNC_ST_MEM_DATA:
+>> -        /* injects a MMIO error for all pdev's belonging to PE */
+>> -        pci_lock_rescan_remove();
+>> -        list_for_each_entry(pdev, &pe->edevs, entry)
+>> -            eeh_pe_inject_mmio_error(pdev->pdev);
+>> -        pci_unlock_rescan_remove();
+>> -        break;
+>> -    default:
+>> -        return -ERANGE;
+>> +    if (func < EEH_ERR_FUNC_MIN || func > EEH_ERR_FUNC_MAX)
+>> +        return -EINVAL;
+>> +
+>> +    rc = pseries_eeh_get_errinjct_token(type, &class_token);
+>> +    if (rc)
+>> +        return rc;
+>> +
+>> +    /* The 32-bit buffer format carries 32-bit address and mask 
+>> words. */
+>> +    if (type == EEH_ERR_TYPE_32 &&
+>> +        (upper_32_bits(addr) || upper_32_bits(mask)))
+>> +        return -EINVAL;
+>> +
+>> +    res_type = eeh_err_func_to_res_type(func);
+>> +
+>> +    pci_lock_rescan_remove();
+>> +    if (res_type && (addr || mask)) {
+>> +        rc = validate_addr_in_pe(pe, res_type, addr);
+>> +        if (rc) {
+>> +            pci_unlock_rescan_remove();
+>> +            return rc;
+>> +        }
+>>       }
+>>   -    return 0;
+>> +    pe_addr = pe->addr;
+>> +    buid = pe->phb->buid;
+>> +    pci_unlock_rescan_remove();
+>> +
+>> +    open_token = rtas_function_token(RTAS_FN_IBM_OPEN_ERRINJCT);
+>> +    errinjct_token = rtas_function_token(RTAS_FN_IBM_ERRINJCT);
+>> +    close_token = rtas_function_token(RTAS_FN_IBM_CLOSE_ERRINJCT);
+>> +
+>> +    if (open_token == RTAS_UNKNOWN_SERVICE ||
+>> +        errinjct_token == RTAS_UNKNOWN_SERVICE ||
+>> +        close_token == RTAS_UNKNOWN_SERVICE)
+>> +        return -ENODEV;
+>> +
+>> +    mutex_lock(&errinjct_mutex);
 
-Thanks,
-Nikhil
+Instead of defining a new lock for errinjct, could we use the
+rtas_function lock mechanism? Pointing the .lock of open-errinjct,
+errinjct and close-errinjct at one shared mutex would serialize them.
+
+Using the rtas_function lock keeps serialization in one place (the table),
+so sys_rtas and in-kernel callers share the same lock automatically, with
+no separate lock. It also protects an in-kernel errinject sequence from
+interleaving with sys_rtas calls from userspace.
+
+Refer to the commit below for more details on per-RTAS-function locking:
+adf7a019e5f8 ("powerpc/rtas: Facilitate high-level call sequences")
+
+- Sourabh Jain
+
+>> +
+>> +    do {
+>> +        rc = rtas_call(open_token, 0, 2, &session_token);
+>> +    } while (rtas_busy_delay(rc));
+>> +
+>> +    if (rc) {
+>> +        rc = pseries_errinjct_errno("ibm,open-errinjct", rc, true);
+>> +        goto out_unlock;
+>> +    }
+>> +
+>> +    /* ibm,errinjct takes the physical address of a 1KB work buffer. */
+>> +    area = rtas_work_area_alloc(RTAS_ERRINJCT_BUF_SIZE);
+>> +    prepare_errinjct_buffer(rtas_work_area_raw_buf(area), pe_addr, 
+>> buid,
+>> +                type, func, addr, mask);
+>> +
+>> +    do {
+>> +        rc = rtas_call(errinjct_token, 3, 1, NULL, class_token,
+>> +                   session_token, rtas_work_area_phys(area));
+>> +    } while (rtas_busy_delay(rc));
+>> +
+>> +    if (rc)
+>> +        rc = pseries_errinjct_errno("ibm,errinjct", rc, false);
+>> +
+>> +    rtas_work_area_free(area);
+>> +
+>> +    /* Always close the session; keep the injection status if it 
+>> failed. */
+>> +    do {
+>> +        close_rc = rtas_call(close_token, 1, 1, NULL, session_token);
+>> +    } while (rtas_busy_delay(close_rc));
+>> +
+>> +    if (close_rc) {
+>> +        close_rc = pseries_errinjct_errno("ibm,close-errinjct",
+>> +                          close_rc, false);
+>> +        if (!rc)
+>> +            rc = close_rc;
+>> +    }
+>> +
+>> +out_unlock:
+>> +    mutex_unlock(&errinjct_mutex);
+>> +    return rc;
+>>   }
+>>     static struct eeh_ops pseries_eeh_ops = {
+>
+
