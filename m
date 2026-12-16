@@ -1,80 +1,69 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=156.67.10.101
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.44.14.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428690;
-	b=J/ImRE6ln67svAfoW7WnpOuhm4mivPAsWyUWWogVr9Bnvb1auhXjq2NhHtp/NqSmChBC
-	 hOwIywf67iSrgnfK1fOv0XfHWERimQMMUsOHNO+79WqMJgArRtXcRElvAwryO1f6q5Elc
-	 WcBRT9BlI/wwkpAPET2dVxzxSWZJk3Sh/5JWgQRIragx3IWDc3Ipa2PXOtEIicdNYZdpH
-	 GXzZ6YpN+IW3DLLKAwxOJLQeI/3Iyv4+2BxRjFiUFvaR4tqXpwcHRmTNpk5+5Ii8poPBR
-	 JQWACQArRcoap+nVucEebpxkjIQ+VUGio7VhEN1MEj6rRLkqqcDNSvvxe4k3g27VH8w==
+	t=1797428730;
+	b=O4X0YDP/0KmLJMcSNf4io8jxS1kwgIA30JVGzQXQjYj6kWDz2rkKcpWiyYoRz6lkfSAV
+	 9tr1e4UcNBEgBqqxkfqs339WNKMUmxkaWLElmdtFEgWsHfG0zkH/ETXV4QitPrI48hHCd
+	 NJYxGiXH8ZZSjFKmh7ricNhzlhMzBjuKS6fWqqHtecU1JPQ4g+2qbav0dMOaD1PvmSXoB
+	 xHYbVxPK0wK3feey9iMaIGQs3xAi42sGZTCnJfpGZC7rmnWHYIFnH7D5ffSx1lT5F6fAY
+	 AxYG1XD/z5ACuFMNlpsAnO09+WQFVSd81aMGZUiitj68GKuCIQxeMxPlgzp6EGaYkMA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428690;
-	h=DMARC-Filter:DKIM-Signature:Received:Date:From:To:Cc:Subject:
-	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
-	 Content-Transfer-Encoding:In-Reply-To;
-	bh=QNag6edBmwYjo4ziMjb7ac4mzgFOz/0RULdOmLjpdCw=;
-	b=wBwY3wFsE645UBrY+pdRXcEPQZg+yTosFLPzVHCbCWScWb2JS8+OkHaxJl6RN10GszoG
-	 T1Rk077LcRNCxDi2EHpMgHIYMo7ymjw3P46QaEaO5WO1HAQzgtBcLniAb02fNIKC4syeY
-	 SXxiyW7SiNOWn/9m5VdtnZjFUDO6IDpOB7Gw3GdYiBPhJALPNv2yqU63SAYZRZDNhrJqH
-	 Uxcpuxzh0p1lPzXPGFNiOoosV9xh+w1dLPbKv9iOcCWbLlfdb8QAatsuqH2JSFeLZ6hSN
-	 0h5HIdCXAEfnMH08Nl6ZxpDX+Qpogd8izJS6murfTEBwDY3jCKz2lc635IjqIwedZTg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428730;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=XKTH5npkiIAHRQOgQr1wxp8DqxB8jgcOJtTZ0I0Zaps=;
+	b=iVPaE7Uq5MhhzDonr2tsJ0GjF/5LQLZZxg1YrgFZXZMxqV93qoBH+SlgcRB7vmK+nce6
+	 WegJowpyJxZ58oTJvj53mWim0RA54ZI5/jXR4+VfwnrfLVoxAL6Q/qzul71SPOytwfcnZ
+	 eC4CO87RqelI90CwWqq8/jHnqA6APPV6SO0/oUVLhaaeGT/aT43a1twZ8XP9nOWbezY4X
+	 yUndrjyvrJd8dzPiQrqs1Vw4HGmzDW9cyKPf95Gdab2b1vDxh1+E+ClUlPned292CIJNM
+	 g2DQTzZBWtuDQ1o3ml11I/m5OndUSTbWXMO4GNFOyQbXIuLXyo/3W7gda4Ez0wSSbaA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=lunn.ch;
-	spf=pass smtp.mailfrom=lunn.ch;
-	dkim=pass header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=k5aCs4Q0;
-	arc=none smtp.remote-ip=156.67.10.101
-Received: from vps0.lunn.ch (vps0.lunn.ch [156.67.10.101])
+	dmarc=none header.from=mfthesun.ru;
+	spf=pass smtp.mailfrom=mfthesun.ru;
+	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=WKrRqaCg;
+	arc=none smtp.remote-ip=31.44.14.18
+Received: from forward502d.mail.yandex.net (forward502d.mail.yandex.net [31.44.14.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EEAA4606A31D;
-	Wed, 16 Dec 2026 13:44:49 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EEAA4606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=lunn.ch
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=lunn.ch
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F889606A320;
+	Wed, 16 Dec 2026 13:45:29 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F889606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=lunn.ch header.i=@lunn.ch header.a=rsa-sha256 header.s=20171124 header.b=k5aCs4Q0
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=lunn.ch;
-	s=20171124; h=In-Reply-To:Content-Transfer-Encoding:Content-Disposition:
-	Content-Type:MIME-Version:References:Message-ID:Subject:Cc:To:From:Date:From:
-	Sender:Reply-To:Subject:Date:Message-ID:To:Cc:MIME-Version:Content-Type:
-	Content-Transfer-Encoding:Content-ID:Content-Description:Content-Disposition:
-	In-Reply-To:References; bh=QNag6edBmwYjo4ziMjb7ac4mzgFOz/0RULdOmLjpdCw=; b=k5
-	aCs4Q02ynjVUS1b0aX9z9I6dai/TNi93p9o9LH+bo8J1WEbuPMD14QDEx/lZIm9077sfzKgRIU8nm
-	oL/tV5mCIgRFj1eU6DaL54zGC7uUNkVJ6okvziwbR0xj0he9w8w16LlrpZCZTl2GTKE5ktW6alc5S
-	YcxRyszk+6D2qcQ=;
-Received: from andrew by vps0.lunn.ch with local (Exim 4.94.2)
-	(envelope-from <andrew@lunn.ch>)
-	id 1xdpJ9-005V0K-Pn; Wed, 16 Dec 2026 14:44:39 +0100
-Date: Wed, 16 Dec 2026 14:44:39 +0100
-From: Andrew Lunn <andrew@lunn.ch>
-To: WeiTing Lee =?utf-8?B?KOadjuWogemchik=?= <weiting.lee@airoha.com>
-Cc: "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
-	"hkallweit1@gmail.com" <hkallweit1@gmail.com>,
-	"linux@armlinux.org.uk" <linux@armlinux.org.uk>,
-	"davem@davemloft.net" <davem@davemloft.net>,
-	"kuba@kernel.org" <kuba@kernel.org>,
-	"edumazet@kernel.org" <edumazet@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>,
-	"robh@kernel.org" <robh@kernel.org>,
-	"krzk+dt@kernel.org" <krzk+dt@kernel.org>,
-	"conor+dt@kernel.org" <conor+dt@kernel.org>,
-	"devicetree@vger.kernel.org" <devicetree@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>,
-	"bjorn@mork.no" <bjorn@mork.no>,
-	"ericwouds@gmail.com" <ericwouds@gmail.com>,
-	"frank-w@public-files.de" <frank-w@public-files.de>,
-	Joseph Lin =?utf-8?B?KOael+iUmueFjCk=?= <Joseph.Lin@airoha.com>,
-	Wenshin Chung =?utf-8?B?KOmNvuWVj+aYnyk=?= <wenshin.chung@airoha.com>,
-	Lucien Jheng =?utf-8?B?KOmEreelpemInik=?= <lucien.jheng@airoha.com>,
-	Albert-AL Lee =?utf-8?B?KOadjuWutuWujyk=?= <albert-al.lee@airoha.com>
-Subject: Re: [PATCH net-next 1/2] dt-bindings: net: airoha,en8811h: add
- AN8811HB and airoha,surge-5r
-Message-ID: <ff206227-59ae-46b2-8c4b-03a47734138d@lunn.ch>
-References: <20261214015912.4000720-1-weiting.lee@airoha.com>
- <20261214015912.4000720-2-weiting.lee@airoha.com>
- <e5e1695c-9ae8-45a1-9ba8-600808e51204@lunn.ch>
- <SEZPR03MB78992F5C9470A1A69916FB2D845E2@SEZPR03MB7899.apcprd03.prod.outlook.com>
+	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=WKrRqaCg
+Received: from mail-nwsmtp-smtp-production-main-71 (mail-nwsmtp-smtp-production-main-71.yp-c.yandex.net)
+	by forward502d.mail.yandex.net (postfix) with ESMTPS id 537C9C01B4;
+	Wed, 16 Dec 2026 16:45:21 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-71 with ESMTPSA id IjZ1ngVYrSw0-VobngfIx;
+	Wed, 16 Dec 2026 16:45:20 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
+	t=1797428720; bh=XKTH5npkiIAHRQOgQr1wxp8DqxB8jgcOJtTZ0I0Zaps=;
+	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
+	b=WKrRqaCgQwlViBQlkbKqCQiPjuWTQNF/3VK6xcssQ0PUTasPDgY/FUsQ2gt7CrRzj
+	 +i5lNzzw6gpjPxl1Wcl4VvoyYiwFXmrJPju3DBGLkkt7pAZaaTs1vRTeBV3UVM5Rf3
+	 P4OLqMthFn2RnGgSG37+zd74SIq32YBOixZSDWAk=
+Authentication-Results: mail-nwsmtp-smtp-production-main-71; dkim=pass header.i=@mfthesun.ru
+From: Denis Yakovlev <denis@mfthesun.ru>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Fuwei Xie <12313607@mail.sustech.edu.cn>,
+	Nikita Dubrovskih <testname142@gmail.com>,
+	Cian Ruane <cian.ruane1@gmail.com>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Denis Yakovlev <mfthesun@vivaldi.net>
+Subject: [PATCH v10 1/5] platform/x86: huawei-wmi: reorder probe and error cleanup
+Date: Wed, 16 Dec 2026 16:42:07 +0300
+Message-ID: <20261216134211.61142-2-denis@mfthesun.ru>
+X-Mailer: git-send-email 2.53.0
+In-Reply-To: <20261216134211.61142-1-denis@mfthesun.ru>
+References: <20261216134211.61142-1-denis@mfthesun.ru>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,41 +73,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <SEZPR03MB78992F5C9470A1A69916FB2D845E2@SEZPR03MB7899.apcprd03.prod.outlook.com>
 
-On Wed, Dec 16, 2026 at 09:36:44AM +0000, WeiTing Lee (李威霆) wrote:
-> On Tue, Dec 15, 2026 at 06:19 +0800, Andrew Lunn wrote:
-> > > +  airoha,surge-5r:
-> > > +    type: boolean
-> > > +    description:
-> > > +      Enable the 5R surge protection mode of the AN8811HB PHY.
-> >
-> > What is 5R surge protection?
-> >
-> > How is this describing hardware? DT should not describe the
-> > configuration of hardware. Does surge protection require a different
-> > PCB layout for example?
-> >
-> >     Andrew
-> 
-> It is a PHY setting that improves surge immunity. Whether it is needed
-> depends on the board: some board layouts cannot meet the surge
-> protection requirements on their own, so this setting is used to
-> provide additional surge protection on such boards. 
+From: Denis Yakovlev <mfthesun@vivaldi.net>
 
-It is not clear this is a hardware property, rather than
-configuration. You can maybe turn it into a hardware property by
-describing the board is badly designed and does not provide sufficient
-surge protection.
+Initialize features before installing WMI input handlers and remove
+installed handlers and initialized features when input setup fails.
+Record whether HWMI_METHOD_GUID was present so the unwind path stays
+consistent with what probe initialized. This keeps probe and remove
+cleanup symmetrical in preparation for additional DRA-XX keyboard
+features.
 
-Also, consider what i said in my other reply. Why not just enable this
-all the time? Does it reduce the sensitivity of the PHY? You need to
-give information about why you might not want to enable this.
+Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
+---
+ drivers/platform/x86/huawei-wmi.c | 34 +++++++++++++++++++++++--------
+ 1 file changed, 25 insertions(+), 9 deletions(-)
 
-Maybe it should be a PHY tunable? That is a valid API for
-configuration.
+diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
+index 59b3f7d9d..ac20ff53d 100644
+--- a/drivers/platform/x86/huawei-wmi.c
++++ b/drivers/platform/x86/huawei-wmi.c
+@@ -962,34 +962,50 @@ static const struct wmi_device_id huawei_wmi_events_id_table[] = {
+ static int huawei_wmi_probe(struct platform_device *pdev)
+ {
+ 	const struct wmi_device_id *guid = huawei_wmi_events_id_table;
++	bool has_method_guid = wmi_has_guid(HWMI_METHOD_GUID);
+ 	int err;
+ 
+ 	platform_set_drvdata(pdev, huawei_wmi);
+ 	huawei_wmi->dev = &pdev->dev;
+ 
++	if (has_method_guid) {
++		mutex_init(&huawei_wmi->wmi_lock);
++
++		huawei_wmi_leds_setup(&pdev->dev);
++		huawei_wmi_kbd_backlight_setup(&pdev->dev);
++		huawei_wmi_fn_lock_setup(&pdev->dev);
++		huawei_wmi_battery_setup(&pdev->dev);
++		huawei_wmi_debugfs_setup(&pdev->dev);
++	}
++
+ 	while (*guid->guid_string) {
+ 		if (wmi_has_guid(guid->guid_string)) {
+ 			err = huawei_wmi_input_setup(&pdev->dev, guid->guid_string);
+ 			if (err) {
+ 				dev_err(&pdev->dev, "Failed to setup input on %s\n", guid->guid_string);
+-				return err;
++				goto err_input;
+ 			}
+ 		}
+ 
+ 		guid++;
+ 	}
+ 
+-	if (wmi_has_guid(HWMI_METHOD_GUID)) {
+-		mutex_init(&huawei_wmi->wmi_lock);
++	return 0;
+ 
+-		huawei_wmi_leds_setup(&pdev->dev);
+-		huawei_wmi_kbd_backlight_setup(&pdev->dev);
+-		huawei_wmi_fn_lock_setup(&pdev->dev);
+-		huawei_wmi_battery_setup(&pdev->dev);
+-		huawei_wmi_debugfs_setup(&pdev->dev);
++err_input:
++	while (guid > huawei_wmi_events_id_table) {
++		guid--;
++		if (wmi_has_guid(guid->guid_string))
++			huawei_wmi_input_exit(&pdev->dev, guid->guid_string);
+ 	}
+ 
+-	return 0;
++	if (has_method_guid) {
++		huawei_wmi_debugfs_exit(&pdev->dev);
++		huawei_wmi_battery_exit(&pdev->dev);
++		huawei_wmi_fn_lock_exit(&pdev->dev);
++	}
++
++	return err;
+ }
+ 
+ static void huawei_wmi_remove(struct platform_device *pdev)
+-- 
+2.53.0
 
-	Andrew
