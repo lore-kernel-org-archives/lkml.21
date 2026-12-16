@@ -1,85 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=111.22.67.135
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797389599;
-	b=cT+5M2b0yO3TC5ni2ZYk8zhIH6OS7/cpAWcbEQPHKuRJEz0Y3KjbCP8WPGUQFCEBwhJp
-	 iGWeChjYsg/mIk7BiqpCeIQfy/78Rf65Mx8arwj79PG9a4j3QOKe7ZSHWMkV36pQscxsk
-	 oZsTa0uWBjdWzZgbL2ni/oBembPjrib6w3FXAZ8AKrweRHgLaW54+AILP0Ea2UhGKf72J
-	 nzN9M6JJxH/+JRtV5Ok8UnhNaHzvfC149keK9hr9kn6VBJkvS7gZVDhUr/nh32bZWrEr6
-	 zTh1BCp7QVOQNI5SysMoDSTEhznEBI9FIZ6kUjtPGpayasZDDe0JcpphezyJDkyN6pQ==
+	t=1797389698;
+	b=aDypv6VZy8cAz7DZbSXbISBP8ZK2H1+l26FJrtAHnwjA6W5H277mNrumSOzo16jCTEta
+	 hT2TP1oO83RF0njAV0w1/RFuzRhgzP0A+FM5gxDOdmJ4xAqUu2vDVYmGjNZCOUH5uQRCO
+	 2ydHfTFUU3bcEUDqVWTwtlfVGM4OBRDG3Q7DlCYgYvMvgcyDhUMp9ZISLO2HXCJRUfw5u
+	 lw1bliscbsx3bJwwELXtZY6qAEDPebDeE2HUvYDyoZO8g9Ht/ccBFsBfI2kH5xfhP2NyN
+	 PI3DD7mi2/5if68mStUB3lG6WOb6uEdKV/vZkKC867Br6eEJJYVgjdm6v6Ky5R4RbTw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797389599;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=MpjJtrb0kHy433f43VuoiE3NXGVEDsTOiOgpGrCclO0=;
-	b=lBldNKRbXzYWPemrITgtsuXRpXHsrv+qwhnoHdF8DYUzZX6QTjvBZV8YN/WloeIm75h9
-	 K/5mipWRZTIWtH1hbjf7JHkId1HJXaMf2jgpnpRgVVTAphaIv+feOrk5psSZ5c4REBG+9
-	 0SWLNAQTGnA75BPlXGcMarecdQQCiXhyQnXa/w3hnIK+wF39EScrkVhOHYiBt9Qb9DdK1
-	 8n6R1RI3nNUE+g9S5c0FQCtJE6imyW178elCU+dEhi4mGPY/Ax8ynq8LXmbvCmyjeaPZF
-	 L0DhLYl3ph0ZEKSuzUoIqTUFRg8uDwPX+s618oor6EZ2FJP88EVdiDz6CM7ChSdKtHw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797389698;
+	h=DMARC-Filter:DKIM-Signature:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:
+	 X-RM-TRANSID:X-RM-TagInfo:X-RM-SPAM-FLAG:Received:X-RM-TRANSID:From:
+	 To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=Byst9IPgDW53lmkABafLwIWSKKtHsHpJ142yGuuiCYw=;
+	b=c1hNJidrQznV84/AVrXNHkzKleHh5/cOvzyr6XyRSuOR+Li4gTUtBkz1kbQBGvc0EF+J
+	 EdZjiI0eypMrMtc8fhKbKrrwzokxxfXUwPPtCbINEvBPF/rwgqV7FJobt65AwczDSMT9D
+	 67E8A/0vHjKrkI/4DqeKy+BLGXdccw3vM6TBSgRc78Rxd76zvL64CQaHkkCb+98rpS4BV
+	 C/4hLD+krbfYgZdFvELzW1sAanClUJyuNIzdZJecZURh433EFxzQGj0zztvXpZbrb0U3R
+	 2NcB7D6gG20qbqOit1a/jTB0COCOOr0olJovVaRdoVUET8ASW3rQzX94mAkW9YtHgwQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realsil.com.cn;
-	spf=pass smtp.mailfrom=realsil.com.cn;
-	dkim=pass header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=KDSyiCia;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8DDBF606A31D;
-	Wed, 16 Dec 2026 02:53:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8DDBF606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realsil.com.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realsil.com.cn
+	dmarc=pass header.from=cmss.chinamobile.com;
+	spf=pass smtp.mailfrom=cmss.chinamobile.com;
+	dkim=pass header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=iDI3Cirj;
+	arc=none smtp.remote-ip=111.22.67.135
+Received: from cmccmta2.chinamobile.com (cmccmta2.chinamobile.com [111.22.67.135])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 0BA2B606A33B;
+	Wed, 16 Dec 2026 02:54:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0BA2B606A33B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cmss.chinamobile.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=cmss.chinamobile.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=realsil.com.cn header.i=@realsil.com.cn header.a=rsa-sha256 header.s=dkim header.b=KDSyiCia
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BG2qjwS7416766, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realsil.com.cn;
-	s=dkim; t=1797389565;
-	bh=MpjJtrb0kHy433f43VuoiE3NXGVEDsTOiOgpGrCclO0=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=KDSyiCiaL0JkCZKw1tirq+BKb3YoemrHDPmHEk/JTjLGiyTU498ZP2hzST+4r6sVZ
-	 SYZKVKT/VvGvNH6VuxD2XCz80jeJFWMeSo8NvmES6RY21cCcJRfVH8noa/8+5qD30E
-	 yikSsSrax0qHHbcp+Sgr7zD1Szi1aNCF+EO3tggoG22eDa6R28cD+/TxZsCvsW8RGy
-	 v5hPJerO5avt6BCitg6okqsgCS+ctpUDqxDSsuTYQ9l62vzvqO3QMi90Svw23xJ3DK
-	 6f+p6Fa8S7he8OjBLEx8W5wrlEENup2clrxCO9dve7luQl/WRw8wyIzVUnRnmmPF6/
-	 Z6bcZjUWIXT2Q==
-Received: from RS-EX-MBS1.realsil.com.cn ([172.29.17.101])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BG2qjwS7416766
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 16 Dec 2026 10:52:45 +0800
-Received: from RS-EX-MBS3.realsil.com.cn (172.29.17.103) by
- RS-EX-MBS1.realsil.com.cn (172.29.17.101) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 10:52:44 +0800
-Received: from RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) by
- RS-EX-MBS3.realsil.com.cn ([172.29.17.103]) with mapi id 15.02.2562.058; Wed,
- 16 Dec 2026 10:52:44 +0800
-From: Javen <javen_xu@realsil.com.cn>
-To: "netdev-bot+sinfo@kernel.org" <netdev-bot+sinfo@kernel.org>
-CC: "hkallweit1@gmail.com" <hkallweit1@gmail.com>, "nic_swsd@realtek.com"
-	<nic_swsd@realtek.com>, "andrew+netdev@lunn.ch" <andrew+netdev@lunn.ch>,
-	"davem@davemloft.net" <davem@davemloft.net>, "edumazet@google.com"
-	<edumazet@google.com>, "kuba@kernel.org" <kuba@kernel.org>,
-	"pabeni@redhat.com" <pabeni@redhat.com>, "horms@kernel.org"
-	<horms@kernel.org>, "netdev@vger.kernel.org" <netdev@vger.kernel.org>,
-	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
-Subject: RE: [PATCH net v2] r8169: use new Tx descriptor format for TSO on
- RTL8127A
-Thread-Topic: [PATCH net v2] r8169: use new Tx descriptor format for TSO on
- RTL8127A
-Thread-Index: AQHdi6Rw01FAqDLIOU66pg0t9a+oT7dbrLAAgANLRoA=
-Date: Wed, 16 Dec 2026 02:52:44 +0000
-Message-ID: <dec902e3a43745cab1ad681de21c8875@realsil.com.cn>
-References: <20261214082344.1762-1-javen_xu@realsil.com.cn>
- <179723688600.3294.655654275163673935@kernel.org>
-In-Reply-To: <179723688600.3294.655654275163673935@kernel.org>
-Accept-Language: zh-CN, en-US
-Content-Language: zh-CN
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: base64
+	dkim=pass (1024-bit key) header.d=cmss.chinamobile.com header.i=@cmss.chinamobile.com header.a=rsa-sha256 header.s=default header.b=iDI3Cirj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+	d=cmss.chinamobile.com; s=default; l=0;
+	h=from:subject:message-id:to:cc:mime-version;
+	bh=47DEQpj8HBSa+/TImW+5JCeuQeRkm5NMpJWZG3hSuFU=;
+	b=iDI3CirjjPpWb7q6XXBNnbXZBuBD1IDd0nrExFvozxZFEXofk0LLD7YDGipP/wV24odOs6Xn5JBtC
+	 bBSGzXIHQGvVWv1/5b+ed9XMoIDB5V7NNRE9h83ewB9RX64PklTZJxt2zCcgTpTtRUzbpM7DhD6Bhd
+	 66GvCITI1iT5cblQ=
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from spf.mail.chinamobile.com (unknown[10.188.0.87])
+	by rmmx-syy-dmz-app07-12007 (RichMail) with SMTP id 2ee76b21fd7472c-0d86c;
+	Wed, 16 Dec 2026 10:54:49 +0800 (CST)
+X-RM-TRANSID:2ee76b21fd7472c-0d86c
+X-RM-TagInfo: emlType=0                                       
+X-RM-SPAM-FLAG:00000000
+Received:from desktop-c950f82eaac8410e-20260515094303939 (unknown[36.213.156.70])
+	by rmsmtp-syy-appsvr04-12004 (RichMail) with SMTP id 2ee46b21fd766b9-27b35;
+	Wed, 16 Dec 2026 10:54:49 +0800 (CST)
+X-RM-TRANSID:2ee46b21fd766b9-27b35
+From: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
+Cc: Mingbing Zhai <zhaimingbing@cmss.chinamobile.com>,
+	Neill Kapron <nkapron@google.com>,
+	CJ <firefly0158@163.com>,
+	linux-usb@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] usb: gadget: f_hid: reject a report_length of zero
+Date: Wed, 16 Dec 2026 10:54:46 +0800
+Message-ID: <20261216025447.1709-1-zhaimingbing@cmss.chinamobile.com>
+X-Mailer: git-send-email 2.53.0.windows.1
+In-Reply-To: <2026121528-unlimited-unmoral-0292@gregkh>
+References: <2026121528-unlimited-unmoral-0292@gregkh>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,23 +72,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-Pg0KPkhpIQ0KPg0KPlRoaXMgaXMgYW4gYXV0b21hdGVkIG1lc3NhZ2UuIFRoaXMgc2VyaWVzIGxv
-b2tzIGxpa2UgYSBmaXgsIGJ1dCBpdHMgY29tbWl0DQo+bWVzc2FnZXMgc2VlbSB0byBiZSBtaXNz
-aW5nIHNvbWUgaW5mb3JtYXRpb246DQo+DQo+IC0gSG93IHRoZSBpc3N1ZSB3YXMgZGlzY292ZXJl
-ZCwgZS5nLiBoaXQgaW4gcHJvZHVjdGlvbiwgaGl0IGR1cmluZw0KPiAgIGRldmVsb3BtZW50LCBz
-eXpib3QgcmVwb3J0LCBtYW51YWwgY29kZSBpbnNwZWN0aW9uLCBMTE0gb3Igc3RhdGljDQo+ICAg
-YW5hbHlzaXMgdG9vbCBzY2FuLg0KPg0KPiAtIFdoZXRoZXIgdGhlIGlzc3VlIHdhcyBhY3R1YWxs
-eSB0cmlnZ2VyZWQsIG9yIGlzIG9ubHkgdGhlb3JldGljYWwNCj4gICAoZS5nLiBmb3VuZCBieSBM
-TE0gYW5kIG5vdCBwcm92ZW4gYXQgcnVudGltZSkuIElmIGl0IHdhcyB0cmlnZ2VyZWQNCj4gICBw
-bGVhc2UgaW5jbHVkZSB0aGUgc3ltcHRvbXMsIGxpa2UgdGhlIHN0YWNrIHRyYWNlIG9yIGtlcm5l
-bCBtZXNzYWdlcy4NCj4NCj5QbGVhc2UgZG8gbm90IHJlcG9zdCB0aGUgc2VyaWVzIGp1c3QgdG8g
-YWRkcmVzcyB0aGUgYWJvdmUuIEluc3RlYWQsIHJlcGx5IHRvIHRoaXMNCj5lbWFpbCB3aXRoIHRo
-ZSBtaXNzaW5nIGluZm9ybWF0aW9uLCBzbyB0aGF0IHJldmlld2VycyBjYW4gdGFrZSBpdCBpbnRv
-IGFjY291bnQuDQo+DQo+KklNUE9SVEFOVCo6IElmIHlvdSBkbyByZXBvc3QgKGZvciBvdGhlciBy
-ZWFzb25zKSAtIHBsZWFzZSBpbmNsdWRlIHRoZQ0KPnJlbGV2YW50IGluZm8gaW4gdGhlIGNvdmVy
-IGxldHRlciBvciBjb21taXQgbWVzc2FnZXMuDQo+LS0NCg0KUnVubmluZyBpcGVyZjMgd2l0aCB0
-aGUgbGVnYWN5IFRYIGRlc2NyaXB0b3IvVFNPIGZvcm1hdCBjYXVzZWQgaGVhdnkgVENQIHJldHJh
-bnNtaXNzaW9ucyBhbmQgYWJydXB0IHN5c3RlbSBoYW5ncy9zaHV0ZG93bnMgdW5kZXIgMTBHIGxv
-YWQgd2l0aCBBU1BNIGVuYWJsZWQuIFN3aXRjaGluZyBSVEw4MTI3IHRvIHRoZSBuZXcgNERXIFRY
-IGRlc2NyaXB0b3IgZm9ybWF0IHJlc29sdmVkIHRoZSBpc3N1ZS4NCg==
+On Tue, Dec 15, 2026, Greg Kroah-Hartman wrote:
+> So why should we take this? Have you hit this in real systems with real
+> userspace configurations?
+
+No, only a syzbot report:
+https://lore.kernel.org/linux-usb/6a6cd7bd.1aa927e4.17d4bf.0004.GAE@google.com/
+
+and someone reproduced it on v7.3-rc1 with a plain configfs setup:
+https://lore.kernel.org/linux-usb/79ccbb66.77bd.1a09efa4d1a.Coremail.firefly0158@163.com/
+
+Neither of them writes report_length at all: the attribute has no
+default, so it stays 0 from kzalloc unless set explicitly, and
+binding then hits the WARN.
+
+The patch can shrink to ~9 lines (a lower-bound argument for
+F_HID_OPT()) and default report_length to 64, the legacy g_hid
+value.
+
+Should I send a v2?
+
+
