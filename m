@@ -1,111 +1,133 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.143
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797452498;
-	b=Hc5c4KvZecEujaYg9qGfjapLQbnQ8rlW8/JNK/tI5BGWHEbdxjmNOpmA3CMCTO5s3gZ5
-	 REfYQdt2bBP9KSadQqbtuK76r4Q9Oa8uxiAD7GiXX/ERLSazD/P/PpS73lSrbqKqQ2ZrP
-	 PR/+NWMcF0Q+1mmTIWDBe9wbhw+HU3TYunOXmJQMBJUjTJih3S+I1kEhcoMfl8yfnQDt9
-	 60STASylmN2iyja0TMavRVb9zRhfJx0sX6y8t6u0ppfkqWxbaXv848HUgc3R+Aldbk3wW
-	 X3AODDoHghpLgTQgn+22DNhN5MqHa+f5nJde4ULA5Y3a08fPVZ4MUCFueiE8lPXDIIA==
+	t=1797452506;
+	b=F4De0/PiOgKRo4mLkXewpqOX3Ifq6zhvWcVldDyarUcoYKyx7gLGbScR2tkWZ40VxQfj
+	 xaWAohYuNTE/dlRWD6FtIkZ6nq2lWD0QbRJhuW+Z95qdxjAXi5C/k8BAtuN97HU6V7uCr
+	 tw+0v5/G5QK4oHPHBB+Si5uPHo25W8vvfxs6FYIuEbcU+Ixx3JP4HJM1N/OUiSso2Shwg
+	 FScJ6583medJfEXWYOpMM3oazlcPeqnqPE9NTfa4FM8W5YpJFYFMbkMsBCNyDiQoc1FJr
+	 pEMPjVtL2G/re0RxkHm+xi75PCfgO5mWcL1UC4UUERnL/DINEb1AHqga3vODDYlUqBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797452498;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
-	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
-	 References:Subject:Content-Type:Content-Transfer-Encoding;
-	bh=GIaMo/sQ+i1FHyEMZf8dGAocPz7q9HmQbxnVFBhy3dY=;
-	b=v2iZ6cbHYrleu/t5aiZrU0Tv3AHkEsWQAvfkVRVqlNOuSXehALgNsx/VTLd4eQfryrXu
-	 wi75+Lgd7J6lf3lNaI77fWKHgPVR29KsaJMT9AI8JC6wP5I40hWeS7zoBf0pnd0mm+CO3
-	 Fnr6RCfiHIKdc7aSODT3TJ+5KjAOTHfhEsO8T1ASakReIYMvTWov+bUMZRZt+qEy42sqI
-	 bPsGn6Q/8hK91M6JuDadArBfbuseQU24WImv7gskfQvw8EFDGzxCTMDfQf2ByZdFLMaVB
-	 y+nz1tZjm6stgljLoANkTbM92c+cgOOrdjEkiHAe9mTf4eP9TpwxVGT5orEarOE9nPQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797452506;
+	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
+	 In-Reply-To:References:Autocrypt:Content-Type:
+	 Content-Transfer-Encoding:User-Agent:MIME-Version;
+	bh=Sg+aTUdIBSByA6oCiGmg8nvsmh/RbevUi61gQkBsPBU=;
+	b=I/sxfAg5pBzi9Cl/GfV0O9OzqISJfwM9QNFUOb03Z1U+Mam7AkY0kJmd0Zp+KXhNGt17
+	 Uca0npIR+sYj9UdpRfpIteg3WYJA4N/etyL/m8IBUytT7POv2mQzwJaGltOAYxcTPMcTW
+	 HN5yMyKvvsc5s7LXWMrldK00y2XFX1ViVMDlup6cJ1V0fBsun/ccwlEH3txXLSsbXwTRi
+	 M3/HbK8LMHPLMwj5VYOHc4+llouIYYx3i/FNKF2Joa8LogaGXDOICdHGI+RfatwXo/2/H
+	 KQPaXZ+nm248sKdQoXTsm74rv8enom2yymAifTn616X3hoFtTNOfzeB+JMUuoNt33QQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bacik.io;
-	spf=pass smtp.mailfrom=bacik.io;
-	dkim=pass header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=f28M5Cw3;
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=wyBti5EL;
-	arc=none smtp.remote-ip=202.12.124.143
-Received: from flow-b8-smtp.messagingengine.com (flow-b8-smtp.messagingengine.com [202.12.124.143])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSFNnnsz;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4987C606C139
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 20:21:36 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4987C606C139
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=bacik.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bacik.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D245B606A7BA;
+	Wed, 16 Dec 2026 20:21:46 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=bacik.io header.i=@bacik.io header.a=rsa-sha256 header.s=fm1 header.b=f28M5Cw3;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=wyBti5EL
-Received: from phl-compute-02.internal (phl-compute-02.internal [10.202.2.42])
-	by mailflow.stl.internal (Postfix) with ESMTP id CEC77130072E
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:21:35 -0500 (EST)
-Received: from phl-imap-04 ([10.202.2.82])
-  by phl-compute-02.internal (MEProxy); Wed, 16 Dec 2026 15:21:35 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=bacik.io; h=cc
-	:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm1; t=1797452490;
-	 x=1797456090; bh=GIaMo/sQ+i1FHyEMZf8dGAocPz7q9HmQbxnVFBhy3dY=; b=
-	f28M5Cw3ZZK2nBK6p1tRita5eXZCng+ejUVQNxQ/Kf0MfehO5jACNo+VnBaq6EF3
-	oYfObJ6SJkA9Pidul+MKROi3uJtzN9Vg6KIcxtgjDvbiL3hIFzMhPf4swRuFEfps
-	9Kvvb55Ca9WlEkwn5Fm2TPkjZYeO4VFVCRFFj2ccOVolg0m4dz5Tjw/4IlhlkeoW
-	W3p+pIvT+amGzQjvQvG1dngOlAsUGaq8D1AKMFcl82oD3fYr4KcxJLukm3oF61x7
-	gf3KAHG9Nw1UoQs4OWfWht9wXQASHfhi87eYOT05XtRw2Zx4T+WveOCdswIe0vJs
-	0KqRYcvfdjYJgMkBrdd0OQ==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797452490; x=
-	1797456090; bh=GIaMo/sQ+i1FHyEMZf8dGAocPz7q9HmQbxnVFBhy3dY=; b=w
-	yBti5ELkYUrnttxAYKu2xza9vjIzAPxwYzNY0+h3pLIVeA03o8FwREdU/VWo4Jcn
-	6BOJjqV9hyUV2I4Uh+gV6/frJaXMD1kj/hkkDv/DMuA6NsMfzkKusQmWp3IqSAnw
-	34lWD476j/ITy2eTGpNNbqTNJlcBzCUDsdDcFHHpQwzQIuJB0c8RqyJC/+C69CWX
-	ZO8w6JtFUzmfTpdzH4Gx90jdrAcuGz7upuTZ1PIVkPJEuJdtFwik6gQ2BYUxPFI4
-	5IXKGSd0Uih2FJqWRPbkxIOZEuTqmuR8Z6jpQCFJzwAz6q1ztCd6EdoWVB8Trvvo
-	HpHqHTi2/P2rlC2FBG+ww==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=bacik.io a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797452490; d=bacik.io;
-	mf=PGpvc2VmQGJhY2lrLmlvPg==;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm1:rsa-sha256:GXgpKADkqoELlZXKmIXUMx4fE/ac5Ecxzz/1Zln/gBksKIe
-	o0N5kLSueSzB/vHUnDSFobTqCwPp8/T4aSiIwyr4jjNPhstrLOZNlUxZq6uGkswG
-	MPL4mn977zCWA/uWK6zGJf/3NkS1YB4Yg2Kgt9S81PRUA783KvOjPnRC6dj/s24E
-	r+Dxxm9k6GI2LHhrw5ylsXaeb/3MzueC6tmwKaDGh/+Q0kIOh59HV4ylJddtLQhP
-	EhKFcG1I1Xyy4G3qi4mJOeTAdbBHjt+lNJS3ny9Ed42ix2o3SEefhwKaIEevNEbn
-	dhamNXIGffwHUd2kw8RdVlawcatCA+C7ahYNpCw==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=12;
-	hn=cc,content-transfer-encoding,content-type,date,feedback-id,
-	from,in-reply-to,message-id,mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:5l+nHh7gUg9INz/UH+HbV4KGWhpP0B0SthEOX04jOSk=:WneBQVG3UdFKbavJ181aLkKq/vNB+QO1sX95RpW49KY=;
-X-ME-Sender: <xms:yvIia9baIv156N6j5mO0o8AOkcTQ97eGstws6afDKKhwDh7SHS-GYA>
-    <xme:yvIia_NESkWOL_ZbHZroG1eonjEdI-QodJM_VmeQQFXgh4swFzbzlT1-hTJdt4As2
-    CsI8irig6o4KndxplKiUPGGvh_S5ciPN9fiCWlpFlCaAK_Beekh_Ow>
-X-ME-Proxy-Cause: dmFkZTEkNL9Oe5fObrD+IMqn76ElzeIVMd++8sIr0FNgXNLS8PQ+2tfXi9wo4MrnrhO9F3
-    Ko9DYstH238MLF6JwQCqgLU7tDFhNdShFY6JbeRRuA3ruRcwtSO6dLr5ffQ9a9B77MM+/L
-    nusIj0LYdZqXP+Cr2CUye+OC9Jnt+U1ji5SExqss30OQ6506CS/2IY/5Mhs9UvaB7cBzek
-    jBYuV/0hzALW4pPk4fX93BNnIpA9G9sYu1iU6uVOlePOnZvoJl972opx8BXZ7ksQ8OPPIt
-    nRPzg7zznj251WTOX9k82ZWkbAlD1465yUqUrw2Y+6E7zbxhsAVncfpcMk9sIw/cU7urdx
-    Ppo6ERAPOvlvWi7/dQW6Fajd9ZUeACaQs6qqdWGMaokHLXoCG2fTKg9YMNSZS6xeIIcQeR
-    J2D5SNAQozegVYnrcYdwggY3EmcPNhvhbK7Jq/iZXtlqX9N6hLwzA31JB/cw4nc/sdJaCb
-    b+ba9GDjZ4mePztbHjzqzdn4ePOgXwdhbzwYkKp5ZH7X303T3e3EF4+f1/++0wOTb7f4S1
-    brBNOw7bTSBIemNU0W+wRYt1trf8u8hjEDI529brYVfQpZ1EDg4jPcB2h1sRZiWQKPgXAj
-    JOCVOM/86WhB0FhqKHrJvRdXE34CWpVLUtSZ/zcfXNWi/zs+7c4bIXUyF5JQ
-X-ME-Proxy: <xmx:yvIia1lcmZCv4B6MNdHnzfNKmKDbPiwnTKw4bjDsSJ2iUmBV7ldZxQ>
-    <xmx:yvIia8Nmj8hDB6wnb1fIeWfovQrMOoXduTrxGMO6Q-GkgqqiIyynVw>
-    <xmx:yvIia1D51j2-CCRUrLIThfcB5knDrfPWGxKmL_Zp9fOO1VPqOgBseg>
-    <xmx:yvIia9VOsSFLtIV_Ky9BGP1w-rG8lB7__1KMyMWmBl02HVz6Saeaig>
-    <xmx:yvIia5pgy4CGPVCMtO47U29FLslECuIK_Ed2gH7EmbwzSipA55AWm5fd>
-Feedback-ID: i236e4a9b:Fastmail
-Received: by mailuser.phl.internal (Postfix, from userid 501)
-	id 3D46FB60070; Wed, 16 Dec 2026 15:21:30 -0500 (EST)
-X-Mailer: MessagingEngine.com Webmail Interface
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TSFNnnsz
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C3E151F01822;
+	Wed, 16 Dec 2026 20:21:45 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797452506;
+	bh=Sg+aTUdIBSByA6oCiGmg8nvsmh/RbevUi61gQkBsPBU=;
+	h=Subject:From:To:Cc:Date:In-Reply-To:References;
+	b=TSFNnnszBjWmTvBDU74opC/FbiFRFxTUWk+sxfCu65zzmTjzV0bZSg1HVZzrh7iR0
+	 GMkv/owt4IWXNxp8/jvDVG2FbJFx1cnHORfj2yGTcTzkKd/xhZfXTARkC3G7JlVDTg
+	 aSQvsudAz68vT2uZMaOJPuk/ymz4z54rjXPE/o/dIPKIRvtbCFxOu5pw68iGQ41eLr
+	 TGwJF/KO/KFW+u2cRJhTW2FbWAdZUCcJuRUt7p5oXKFP8Xn9jl/b3yeKy7KOz7BYXy
+	 3Pt04av04LrYAu5zssQJqef/OiWfnpbE07M2EN0TTcKc0d2wxgVT++PDFURdrAM1IY
+	 RII+RcZ5NMs6A==
+Message-ID: <9e641621d078f2073e21b4ad67d664ec6fc3daee.camel@kernel.org>
+Subject: Re: [PATCH] nfsd: don't trace the raw value of a kuid_t
+From: Jeff Layton <jlayton@kernel.org>
+To: Josef Bacik <josef@bacik.io>, Chuck Lever <cel@kernel.org>
+Cc: NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
+ Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, Alexander
+ Mikhalitsyn <alex@amutable.com>, 	linux-nfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Date: Wed, 16 Dec 2026 15:21:43 -0500
+In-Reply-To: <20261215-b4-nfsd-trace-ids-v1-1-d70bcd5d3ceb@bacik.io>
+References: <20261215-b4-nfsd-trace-ids-v1-1-d70bcd5d3ceb@bacik.io>
+Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
+ keydata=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
+ QZIQXVeAA+smfTT0tDrisj1U5x6ZB9b3nBg65kc=
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -115,1004 +137,35 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-ThreadId: Ag91wvT7BWfZ
-Date: Wed, 16 Dec 2026 15:21:09 -0500
-From: "Josef Bacik" <josef@bacik.io>
-To: "Christian Brauner" <brauner@kernel.org>,
- "Alexander Viro" <viro@zeniv.linux.org.uk>
-Cc: "Jan Kara" <jack@suse.cz>, "Jeff Layton" <jlayton@kernel.org>,
- "Chuck Lever" <cel@kernel.org>, "Amir Goldstein" <amir73il@gmail.com>,
- "Miklos Szeredi" <miklos@szeredi.hu>, "Aleksa Sarai" <aleksa@amutable.com>,
- "Alexander Mikhalitsyn" <alexander@mihalicyn.com>,
- "Jann Horn" <jannh@google.com>, "Kees Cook" <kees@kernel.org>,
- "Andy Lutomirski" <luto@kernel.org>,
- =?UTF-8?Q?Micka=C3=ABl_Sala=C3=BCn?= <mic@digikod.net>,
- =?UTF-8?Q?G=C3=BCnther_Noack?= <gnoack@google.com>,
- "Colin Walters" <walters@verbum.org>, "Paul Moore" <paul@paul-moore.com>,
- "Serge Hallyn" <sergeh@kernel.org>, "David Howells" <dhowells@redhat.com>,
- "Jarkko Sakkinen" <jarkko@kernel.org>, "Jens Axboe" <axboe@kernel.dk>,
- "Eric Dumazet" <eric.dumazet@gmail.com>,
- "Kuniyuki Iwashima" <kuniyu@google.com>, "Paolo Abeni" <pabeni@redhat.com>,
- "Willem de Bruijn" <willemb@google.com>,
- "David S. Miller" <davem@davemloft.net>, "Jakub Kicinski" <kuba@kernel.org>,
- "Simon Horman" <horms@kernel.org>,
- "Greg Kroah-Hartman" <gregkh@linuxfoundation.org>,
- "Jiri Slaby" <jirislaby@gmail.com>, linux-fsdevel@vger.kernel.org,
- linux-api@vger.kernel.org, linux-security-module@vger.kernel.org,
- keyrings@vger.kernel.org, netdev@vger.kernel.org, io-uring@vger.kernel.org,
- linux-kernel@vger.kernel.org
-Message-Id: <20261216-b4-ofd-seals-v2-15-96cfcda62dbf@bacik.io>
-In-Reply-To: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
-References: <20261216-b4-ofd-seals-v2-0-96cfcda62dbf@bacik.io>
-Subject: [PATCH RFC v2 15/15] selftests: test the seals of sockets
-Content-Type: text/plain
-Content-Transfer-Encoding: 7bit
 
-Test that F_OFD_SEAL_ADDR and F_OFD_SEAL_SOCKOPT prevent what they should,
-but nothing else, also with io_uring and with 32-bit system calls.
+On Wed, 2026-12-16 at 15:18 -0500, Josef Bacik wrote:
+> The nfsd_vfs_setattr tracepoint has the raw values of a kuid_t and a
+> kgid_t, which only happen to be the ids in the initial user namespace.
+>=20
+> Use from_kuid() and from_kgid() instead.  No functional change.
+>=20
+> Signed-off-by: Josef Bacik <josef@bacik.io>
+> ---
+>  fs/nfsd/trace.h | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+>=20
+> diff --git a/fs/nfsd/trace.h b/fs/nfsd/trace.h
+> index 45a5db9def39d..f5493b6c3df47 100644
+> --- a/fs/nfsd/trace.h
+> +++ b/fs/nfsd/trace.h
+> @@ -2691,8 +2691,8 @@ TRACE_EVENT(nfsd_vfs_setattr,
+>  =09=09__entry->gtime_tv_nsec =3D guardtime ? guardtime->tv_nsec : 0;
+>  =09=09__entry->ia_valid =3D iap->ia_valid;
+>  =09=09__entry->ia_size =3D iap->ia_size;
+> -=09=09__entry->ia_uid =3D __kuid_val(iap->ia_uid);
+> -=09=09__entry->ia_gid =3D __kgid_val(iap->ia_gid);
+> +=09=09__entry->ia_uid =3D from_kuid(&init_user_ns, iap->ia_uid);
+> +=09=09__entry->ia_gid =3D from_kgid(&init_user_ns, iap->ia_gid);
+>  =09=09__entry->ia_mode =3D iap->ia_mode;
+>  =09),
+>  =09TP_printk(
+> ---
+> base-commit: 6753463c9840447944b42fc0415c085e9093db3a
+> change-id: 20261215-b4-nfsd-trace-ids-225b9111155b
 
-Signed-off-by: Josef Bacik <josef@bacik.io>
----
- tools/testing/selftests/ofd_seals/.gitignore  |   2 +
- tools/testing/selftests/ofd_seals/Makefile    |   4 +-
- tools/testing/selftests/ofd_seals/addr.c      | 366 ++++++++++++++
- tools/testing/selftests/ofd_seals/sock_util.h |  68 +++
- tools/testing/selftests/ofd_seals/sockopt.c   | 473 ++++++++++++++++++
- 5 files changed, 911 insertions(+), 2 deletions(-)
- create mode 100644 tools/testing/selftests/ofd_seals/addr.c
- create mode 100644 tools/testing/selftests/ofd_seals/sock_util.h
- create mode 100644 tools/testing/selftests/ofd_seals/sockopt.c
-
-diff --git a/tools/testing/selftests/ofd_seals/.gitignore b/tools/testing/selftests/ofd_seals/.gitignore
-index 1c878f2a75b87..b7b575d5f09ba 100644
---- a/tools/testing/selftests/ofd_seals/.gitignore
-+++ b/tools/testing/selftests/ofd_seals/.gitignore
-@@ -1,7 +1,9 @@
- # SPDX-License-Identifier: GPL-2.0-only
-+addr
- beneath
- flags
- ioctl
- meta
- reopen
- seals
-+sockopt
-diff --git a/tools/testing/selftests/ofd_seals/Makefile b/tools/testing/selftests/ofd_seals/Makefile
-index 3755a2431f271..889dfb3a4ffd5 100644
---- a/tools/testing/selftests/ofd_seals/Makefile
-+++ b/tools/testing/selftests/ofd_seals/Makefile
-@@ -1,7 +1,7 @@
- # SPDX-License-Identifier: GPL-2.0
--CFLAGS += -Wall -O2 -g -pthread $(KHDR_INCLUDES)
-+CFLAGS += -Wall -O2 -g $(KHDR_INCLUDES)
- 
- TEST_GEN_PROGS := $(patsubst %.c,%,$(wildcard *.c))
--LOCAL_HDRS += ofd_seals_test.h ../filesystems/wrappers.h
-+LOCAL_HDRS += ofd_seals_test.h sock_util.h ../filesystems/wrappers.h
- 
- include ../lib.mk
-diff --git a/tools/testing/selftests/ofd_seals/addr.c b/tools/testing/selftests/ofd_seals/addr.c
-new file mode 100644
-index 0000000000000..efc537dc593b0
---- /dev/null
-+++ b/tools/testing/selftests/ofd_seals/addr.c
-@@ -0,0 +1,366 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * F_OFD_SEAL_ADDR: a sealed socket stays bound and connected where it is.
-+ * bind(), connect(), listen() and a send that names an address fail with
-+ * EPERM, for everybody who holds the open file, and a listener cannot be shut
-+ * down. Sending, receiving and accepting go on, and what accept() returns is
-+ * sealed the same way.
-+ */
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <stdint.h>
-+#include <string.h>
-+#include <unistd.h>
-+#include <sys/socket.h>
-+#include "../kselftest_harness.h"
-+#include "ofd_seals_test.h"
-+#include "sock_util.h"
-+
-+/* A TCP listener, a client connected to it, and the connection it accepted. */
-+FIXTURE(tcp)
-+{
-+	struct sockaddr_in sin;
-+	int lfd, cfd, afd;
-+};
-+
-+FIXTURE_SETUP(tcp)
-+{
-+	self->afd = -1;
-+	self->lfd = bound_socket(SOCK_STREAM, &self->sin);
-+	ASSERT_LE(0, self->lfd);
-+	ASSERT_EQ(0, listen(self->lfd, 8));
-+	self->cfd = socket(AF_INET, SOCK_STREAM, 0);
-+	ASSERT_LE(0, self->cfd);
-+	ASSERT_EQ(0, connect(self->cfd, (struct sockaddr *)&self->sin,
-+			     sizeof(self->sin)));
-+}
-+
-+FIXTURE_TEARDOWN(tcp)
-+{
-+	if (self->afd >= 0)
-+		close(self->afd);
-+	close(self->cfd);
-+	close(self->lfd);
-+}
-+
-+static int try_bind(int fd)
-+{
-+	struct sockaddr_in sin;
-+
-+	loopback(&sin, 0);
-+	return bind(fd, (struct sockaddr *)&sin, sizeof(sin)) ? errno : 0;
-+}
-+
-+static int try_unconnect(int fd)
-+{
-+	struct sockaddr sa = { .sa_family = AF_UNSPEC };
-+
-+	return connect(fd, &sa, sizeof(sa)) ? errno : 0;
-+}
-+
-+TEST_F(tcp, listener)
-+{
-+	struct sockaddr_in sin;
-+	socklen_t len = sizeof(sin);
-+	int seals, one = 1;
-+
-+	/* Works before: to listen again only sets the backlog. */
-+	ASSERT_EQ(0, listen(self->lfd, 4));
-+	ASSERT_EQ(0, seal(self->lfd, F_OFD_SEAL_ADDR));
-+
-+	EXPECT_EQ(EPERM, try_bind(self->lfd));
-+	EXPECT_EQ(-1, listen(self->lfd, 4));
-+	EXPECT_EQ(EPERM, errno);
-+	loopback(&sin, 9);
-+	EXPECT_EQ(-1, connect(self->lfd, (struct sockaddr *)&sin, sizeof(sin)));
-+	EXPECT_EQ(EPERM, errno);
-+	EXPECT_EQ(EPERM, try_unconnect(self->lfd));
-+	EXPECT_EQ(-1, shutdown(self->lfd, SHUT_RD));
-+	EXPECT_EQ(EPERM, errno);
-+	EXPECT_EQ(-1, shutdown(self->lfd, SHUT_RDWR));
-+	EXPECT_EQ(EPERM, errno);
-+
-+	/* Still a listener, and what it is used for goes on. */
-+	EXPECT_EQ(0, getsockname(self->lfd, (struct sockaddr *)&sin, &len));
-+	EXPECT_EQ(self->sin.sin_port, sin.sin_port);
-+	self->afd = accept(self->lfd, NULL, NULL);
-+	ASSERT_LE(0, self->afd);
-+
-+	/* The connection got this seal, the one that comes with any, no other. */
-+	seals = seals_of(self->afd);
-+	ASSERT_LE(0, seals);
-+	EXPECT_EQ(F_OFD_SEAL_ADDR | F_OFD_SEAL_REOPEN, seals);
-+	EXPECT_EQ(EPERM, try_unconnect(self->afd));
-+	EXPECT_EQ(EPERM, try_bind(self->afd));
-+	EXPECT_EQ(0, setsockopt(self->afd, IPPROTO_TCP, TCP_NODELAY, &one,
-+				sizeof(one)));
-+	EXPECT_EQ(1, send(self->afd, "a", 1, 0));
-+	EXPECT_EQ(0, shutdown(self->afd, SHUT_WR));
-+}
-+
-+TEST_F(tcp, listener_not_sealed)
-+{
-+	/* Without the seal none of this is new, and accept() adds nothing. */
-+	self->afd = accept(self->lfd, NULL, NULL);
-+	ASSERT_LE(0, self->afd);
-+	EXPECT_EQ(0, seals_of(self->afd));
-+	EXPECT_EQ(0, try_unconnect(self->afd));
-+	EXPECT_EQ(0, shutdown(self->lfd, SHUT_RD));
-+}
-+
-+TEST_F(tcp, connection)
-+{
-+	struct sockaddr_in sin;
-+	socklen_t len = sizeof(sin);
-+	struct iovec iov = { .iov_base = "c", .iov_len = 1 };
-+	struct msghdr msg = { .msg_iov = &iov, .msg_iovlen = 1 };
-+	char c;
-+
-+	self->afd = accept(self->lfd, NULL, NULL);
-+	ASSERT_LE(0, self->afd);
-+	/* TCP ignores the address of a send on a connection. */
-+	ASSERT_EQ(1, sendto(self->cfd, "a", 1, 0, (struct sockaddr *)&self->sin,
-+			    sizeof(self->sin)));
-+	ASSERT_EQ(0, seal(self->cfd, F_OFD_SEAL_ADDR));
-+
-+	EXPECT_EQ(EPERM, try_unconnect(self->cfd));
-+	EXPECT_EQ(EPERM, try_bind(self->cfd));
-+	EXPECT_EQ(-1, sendto(self->cfd, "b", 1, 0, (struct sockaddr *)&self->sin,
-+			     sizeof(self->sin)));
-+	EXPECT_EQ(EPERM, errno);
-+	msg.msg_name = &self->sin;
-+	msg.msg_namelen = sizeof(self->sin);
-+	EXPECT_EQ(-1, sendmsg(self->cfd, &msg, 0));
-+	EXPECT_EQ(EPERM, errno);
-+
-+	/* An address of no length is no address. */
-+	EXPECT_EQ(1, sendto(self->cfd, "b", 1, 0, (struct sockaddr *)&self->sin, 0));
-+	msg.msg_name = NULL;
-+	msg.msg_namelen = 0;
-+	EXPECT_EQ(1, sendmsg(self->cfd, &msg, 0));
-+	EXPECT_EQ(1, write(self->cfd, "d", 1));
-+	EXPECT_EQ(1, recv(self->afd, &c, 1, 0));
-+	EXPECT_EQ('a', c);
-+	EXPECT_EQ(0, getpeername(self->cfd, (struct sockaddr *)&sin, &len));
-+	EXPECT_EQ(self->sin.sin_port, sin.sin_port);
-+	/* A connection may be closed by halves. */
-+	EXPECT_EQ(0, shutdown(self->cfd, SHUT_WR));
-+}
-+
-+TEST_F(tcp, every_holder)
-+{
-+	int fd = socket(AF_INET, SOCK_STREAM, 0), copy;
-+
-+	ASSERT_LE(0, fd);
-+	ASSERT_EQ(0, seal(fd, F_OFD_SEAL_ADDR));
-+	copy = dup(fd);
-+	ASSERT_LE(0, copy);
-+	EXPECT_EQ(EPERM, try_bind(copy));
-+	close(copy);
-+	copy = pass_fd(fd);
-+	ASSERT_LE(0, copy);
-+	EXPECT_EQ(EPERM, try_bind(copy));
-+	EXPECT_EQ(F_OFD_SEAL_ADDR | F_OFD_SEAL_REOPEN, seals_of(copy));
-+	close(copy);
-+	EXPECT_EQ(EPERM, in_child(try_bind, fd));
-+	/* Not set up and sealed, the socket is of no use, which is the point. */
-+	EXPECT_EQ(-1, listen(fd, 1));
-+	EXPECT_EQ(EPERM, errno);
-+	close(fd);
-+}
-+
-+TEST(udp_connected)
-+{
-+	struct sockaddr_in to, other;
-+	struct mmsghdr mm[2];
-+	struct iovec iov = { .iov_base = "u", .iov_len = 1 };
-+	int rfd, ofd, fd;
-+	char c;
-+
-+	rfd = bound_socket(SOCK_DGRAM, &to);
-+	ofd = bound_socket(SOCK_DGRAM, &other);
-+	fd = socket(AF_INET, SOCK_DGRAM, 0);
-+	ASSERT_LE(0, rfd);
-+	ASSERT_LE(0, ofd);
-+	ASSERT_LE(0, fd);
-+	ASSERT_EQ(0, connect(fd, (struct sockaddr *)&to, sizeof(to)));
-+	/* Before: an address on a send goes over the connection. */
-+	ASSERT_EQ(1, sendto(fd, "o", 1, 0, (struct sockaddr *)&other, sizeof(other)));
-+	ASSERT_EQ(1, recv(ofd, &c, 1, 0));
-+	ASSERT_EQ(0, seal(fd, F_OFD_SEAL_ADDR));
-+
-+	EXPECT_EQ(-1, sendto(fd, "o", 1, 0, (struct sockaddr *)&other, sizeof(other)));
-+	EXPECT_EQ(EPERM, errno);
-+	EXPECT_EQ(-1, connect(fd, (struct sockaddr *)&other, sizeof(other)));
-+	EXPECT_EQ(EPERM, errno);
-+	EXPECT_EQ(EPERM, try_unconnect(fd));
-+	memset(mm, 0, sizeof(mm));
-+	mm[0].msg_hdr.msg_iov = &iov;
-+	mm[0].msg_hdr.msg_iovlen = 1;
-+	mm[0].msg_hdr.msg_name = &other;
-+	mm[0].msg_hdr.msg_namelen = sizeof(other);
-+	mm[1] = mm[0];
-+	EXPECT_EQ(-1, sendmmsg(fd, mm, 2, 0));
-+	EXPECT_EQ(EPERM, errno);
-+	EXPECT_EQ(-1, recv(ofd, &c, 1, MSG_DONTWAIT));
-+
-+	EXPECT_EQ(1, send(fd, "t", 1, 0));
-+	EXPECT_EQ(1, recv(rfd, &c, 1, 0));
-+	EXPECT_EQ('t', c);
-+	close(fd);
-+	close(ofd);
-+	close(rfd);
-+}
-+
-+TEST(udp_server_cannot_answer)
-+{
-+	struct sockaddr_in sin, from;
-+	socklen_t len = sizeof(from);
-+	int sfd, cfd;
-+	char c;
-+
-+	/* The limit that the documentation states: no address, so no reply. */
-+	sfd = bound_socket(SOCK_DGRAM, &sin);
-+	cfd = socket(AF_INET, SOCK_DGRAM, 0);
-+	ASSERT_LE(0, sfd);
-+	ASSERT_LE(0, cfd);
-+	ASSERT_EQ(0, seal(sfd, F_OFD_SEAL_ADDR));
-+	ASSERT_EQ(1, sendto(cfd, "q", 1, 0, (struct sockaddr *)&sin, sizeof(sin)));
-+	EXPECT_EQ(1, recvfrom(sfd, &c, 1, 0, (struct sockaddr *)&from, &len));
-+	EXPECT_EQ(-1, sendto(sfd, "r", 1, 0, (struct sockaddr *)&from, len));
-+	EXPECT_EQ(EPERM, errno);
-+	close(cfd);
-+	close(sfd);
-+}
-+
-+TEST(unix_datagram)
-+{
-+	struct sockaddr_un sun = { .sun_family = AF_UNIX };
-+	int sv[2], fd;
-+	char c;
-+
-+	/* An abstract name, so nothing is left in a directory. */
-+	snprintf(sun.sun_path + 1, sizeof(sun.sun_path) - 1, "ofd-seals-%d",
-+		 getpid());
-+	fd = socket(AF_UNIX, SOCK_DGRAM, 0);
-+	ASSERT_LE(0, fd);
-+	ASSERT_EQ(0, bind(fd, (struct sockaddr *)&sun,
-+			  offsetof(struct sockaddr_un, sun_path) + 1 +
-+			  strlen(sun.sun_path + 1)));
-+	ASSERT_EQ(0, socketpair(AF_UNIX, SOCK_DGRAM, 0, sv));
-+	ASSERT_EQ(0, seal(sv[0], F_OFD_SEAL_ADDR));
-+	EXPECT_EQ(-1, sendto(sv[0], "n", 1, 0, (struct sockaddr *)&sun,
-+			     offsetof(struct sockaddr_un, sun_path) + 1 +
-+			     strlen(sun.sun_path + 1)));
-+	EXPECT_EQ(EPERM, errno);
-+	EXPECT_EQ(1, send(sv[0], "p", 1, 0));
-+	EXPECT_EQ(1, recv(sv[1], &c, 1, 0));
-+	EXPECT_EQ('p', c);
-+	close(sv[0]);
-+	close(sv[1]);
-+	close(fd);
-+}
-+
-+TEST(io_uring)
-+{
-+	struct sockaddr_in sin, to;
-+	struct io_uring_sqe sqe;
-+	struct ring ring;
-+	int fd, rfd;
-+
-+	if (ring_init(&ring))
-+		SKIP(return, "no io_uring: %s", strerror(errno));
-+	rfd = bound_socket(SOCK_DGRAM, &to);
-+	fd = socket(AF_INET, SOCK_DGRAM, 0);
-+	ASSERT_LE(0, rfd);
-+	ASSERT_LE(0, fd);
-+	ASSERT_EQ(0, seal(fd, F_OFD_SEAL_ADDR));
-+
-+	memset(&sqe, 0, sizeof(sqe));
-+	sqe.opcode = IORING_OP_CONNECT;
-+	sqe.fd = fd;
-+	sqe.addr = (unsigned long)&to;
-+	sqe.off = sizeof(to);
-+	EXPECT_EQ(-EPERM, ring_run_sqe(&ring, &sqe));
-+
-+	loopback(&sin, 0);
-+	memset(&sqe, 0, sizeof(sqe));
-+	sqe.opcode = IORING_OP_BIND;
-+	sqe.fd = fd;
-+	sqe.addr = (unsigned long)&sin;
-+	sqe.addr2 = sizeof(sin);
-+	EXPECT_EQ(-EPERM, ring_run_sqe(&ring, &sqe));
-+
-+	memset(&sqe, 0, sizeof(sqe));
-+	sqe.opcode = IORING_OP_LISTEN;
-+	sqe.fd = fd;
-+	sqe.len = 1;
-+	EXPECT_EQ(-EPERM, ring_run_sqe(&ring, &sqe));
-+
-+	/* A send that names an address: addr2 and addr_len carry it. */
-+	memset(&sqe, 0, sizeof(sqe));
-+	sqe.opcode = IORING_OP_SEND;
-+	sqe.fd = fd;
-+	sqe.addr = (unsigned long)"s";
-+	sqe.len = 1;
-+	sqe.addr2 = (unsigned long)&to;
-+	sqe.addr_len = sizeof(to);
-+	EXPECT_EQ(-EPERM, ring_run_sqe(&ring, &sqe));
-+	close(fd);
-+	close(rfd);
-+	close(ring.fd);
-+}
-+
-+TEST(io_uring_accept)
-+{
-+	struct sockaddr_in sin;
-+	struct io_uring_sqe sqe;
-+	struct ring ring;
-+	int lfd, cfd, afd;
-+
-+	if (ring_init(&ring))
-+		SKIP(return, "no io_uring: %s", strerror(errno));
-+	lfd = bound_socket(SOCK_STREAM, &sin);
-+	ASSERT_LE(0, lfd);
-+	ASSERT_EQ(0, listen(lfd, 1));
-+	ASSERT_EQ(0, seal(lfd, F_OFD_SEAL_ADDR));
-+	cfd = socket(AF_INET, SOCK_STREAM, 0);
-+	ASSERT_LE(0, cfd);
-+	ASSERT_EQ(0, connect(cfd, (struct sockaddr *)&sin, sizeof(sin)));
-+	memset(&sqe, 0, sizeof(sqe));
-+	sqe.opcode = IORING_OP_ACCEPT;
-+	sqe.fd = lfd;
-+	afd = ring_run_sqe(&ring, &sqe);
-+	ASSERT_LE(0, afd);
-+	EXPECT_EQ(F_OFD_SEAL_ADDR | F_OFD_SEAL_REOPEN, seals_of(afd));
-+	close(afd);
-+	close(cfd);
-+	close(lfd);
-+	close(ring.fd);
-+}
-+
-+#ifdef __x86_64__
-+TEST(compat_entry)
-+{
-+	struct sockaddr_in *sin = low_page();
-+	int fd;
-+	long ret;
-+
-+	ASSERT_NE(NULL, sin);
-+	fd = socket(AF_INET, SOCK_STREAM, 0);
-+	ASSERT_LE(0, fd);
-+	loopback(sin, 0);
-+	if (int80_works() != 1)
-+		SKIP(return, "no 32-bit system calls on this kernel");
-+	ret = int80_5(I386_NR_listen, fd, 1, 0, 0, 0);
-+	ASSERT_EQ(0, ret);
-+	ASSERT_EQ(0, seal(fd, F_OFD_SEAL_ADDR));
-+	EXPECT_EQ(-EPERM, int80_5(I386_NR_listen, fd, 1, 0, 0, 0));
-+	EXPECT_EQ(-EPERM, int80_5(I386_NR_bind, fd, (long)sin, sizeof(*sin), 0, 0));
-+	EXPECT_EQ(-EPERM, int80_5(I386_NR_connect, fd, (long)sin, sizeof(*sin), 0, 0));
-+	close(fd);
-+}
-+#endif
-+
-+TEST_HARNESS_MAIN
-diff --git a/tools/testing/selftests/ofd_seals/sock_util.h b/tools/testing/selftests/ofd_seals/sock_util.h
-new file mode 100644
-index 0000000000000..3165f6d997a34
---- /dev/null
-+++ b/tools/testing/selftests/ofd_seals/sock_util.h
-@@ -0,0 +1,68 @@
-+/* SPDX-License-Identifier: GPL-2.0 */
-+/*
-+ * What the programs for the two socket seals share beyond ofd_seals_test.h:
-+ * sockets on loopback, a call made in a child, and one io_uring request that
-+ * was filled in elsewhere. Include it after ofd_seals_test.h.
-+ */
-+#ifndef OFD_SEALS_SOCK_UTIL_H
-+#define OFD_SEALS_SOCK_UTIL_H
-+
-+#include <arpa/inet.h>
-+#include <netinet/in.h>
-+#include <netinet/tcp.h>
-+#include <sys/un.h>
-+
-+static inline void loopback(struct sockaddr_in *sin, unsigned short port)
-+{
-+	memset(sin, 0, sizeof(*sin));
-+	sin->sin_family = AF_INET;
-+	sin->sin_addr.s_addr = htonl(INADDR_LOOPBACK);
-+	sin->sin_port = htons(port);
-+}
-+
-+/* A socket of @type bound to a port of loopback that the kernel picks. */
-+static inline int bound_socket(int type, struct sockaddr_in *sin)
-+{
-+	socklen_t len = sizeof(*sin);
-+	int fd = socket(AF_INET, type, 0);
-+
-+	if (fd < 0)
-+		return -1;
-+	loopback(sin, 0);
-+	if (bind(fd, (struct sockaddr *)sin, sizeof(*sin)) ||
-+	    getsockname(fd, (struct sockaddr *)sin, &len)) {
-+		close(fd);
-+		return -1;
-+	}
-+	return fd;
-+}
-+
-+/*
-+ * Run @fn(@fd) in a child and return what it returned, which is an errno or 0.
-+ * The child has its own table of descriptors, and the same open files.
-+ */
-+static inline int in_child(int (*fn)(int), int fd)
-+{
-+	int status;
-+	pid_t pid = fork();
-+
-+	if (pid < 0)
-+		return -1;
-+	if (!pid)
-+		_exit(fn(fd));
-+	if (waitpid(pid, &status, 0) != pid || !WIFEXITED(status))
-+		return -1;
-+	return WEXITSTATUS(status);
-+}
-+
-+/* Run the request in @sqe and return its result: what the call would return. */
-+static inline int ring_run_sqe(struct ring *r, const struct io_uring_sqe *sqe)
-+{
-+	int res, err;
-+
-+	*ring_sqe(r) = *sqe;
-+	err = ring_run(r, &res);
-+	return err ? err : res;
-+}
-+
-+#endif /* OFD_SEALS_SOCK_UTIL_H */
-diff --git a/tools/testing/selftests/ofd_seals/sockopt.c b/tools/testing/selftests/ofd_seals/sockopt.c
-new file mode 100644
-index 0000000000000..3141b9bf1955f
---- /dev/null
-+++ b/tools/testing/selftests/ofd_seals/sockopt.c
-@@ -0,0 +1,473 @@
-+// SPDX-License-Identifier: GPL-2.0
-+/*
-+ * F_OFD_SEAL_SOCKOPT: a sealed socket is used as it was set up. setsockopt()
-+ * fails with EPERM, and so does a sendmsg() whose control data sets an option
-+ * for the one message, for everybody who holds the open file. getsockopt()
-+ * goes on, except for SCTP, and so does control data that carries something to
-+ * the peer.
-+ */
-+#define _GNU_SOURCE
-+#include <errno.h>
-+#include <fcntl.h>
-+#include <stdint.h>
-+#include <string.h>
-+#include <unistd.h>
-+#include <sys/socket.h>
-+#include <sys/stat.h>
-+#include <linux/filter.h>
-+#include <linux/sctp.h>
-+#include <netinet/udp.h>
-+#include "../kselftest_harness.h"
-+#include "ofd_seals_test.h"
-+#include "sock_util.h"
-+
-+#ifndef SO_DEVMEM_DONTNEED
-+#define SO_DEVMEM_DONTNEED	80
-+#endif
-+#ifndef UDP_SEGMENT
-+#define UDP_SEGMENT		103
-+#endif
-+
-+static int try_keepalive(int fd)
-+{
-+	int one = 1;
-+
-+	return setsockopt(fd, SOL_SOCKET, SO_KEEPALIVE, &one, sizeof(one)) ?
-+	       errno : 0;
-+}
-+
-+TEST(setsockopt_refused)
-+{
-+	struct sock_filter ret0 = { 0x06, 0, 0, 0 };
-+	struct sock_fprog prog = { .len = 1, .filter = &ret0 };
-+	int fd = socket(AF_INET, SOCK_STREAM, 0);
-+	int one = 1, val = 0, big = 1 << 20;
-+	socklen_t len = sizeof(val);
-+
-+	ASSERT_LE(0, fd);
-+	ASSERT_EQ(0, try_keepalive(fd));
-+	ASSERT_EQ(0, seal(fd, F_OFD_SEAL_SOCKOPT));
-+
-+	EXPECT_EQ(EPERM, try_keepalive(fd));
-+	EXPECT_EQ(-1, setsockopt(fd, IPPROTO_TCP, TCP_NODELAY, &one, sizeof(one)));
-+	EXPECT_EQ(EPERM, errno);
-+	EXPECT_EQ(-1, setsockopt(fd, SOL_SOCKET, SO_RCVBUF, &big, sizeof(big)));
-+	EXPECT_EQ(EPERM, errno);
-+	EXPECT_EQ(-1, setsockopt(fd, IPPROTO_IP, IP_TOS, &one, sizeof(one)));
-+	EXPECT_EQ(EPERM, errno);
-+	EXPECT_EQ(-1, setsockopt(fd, SOL_SOCKET, SO_BINDTODEVICE, "lo", 3));
-+	EXPECT_EQ(EPERM, errno);
-+	EXPECT_EQ(-1, setsockopt(fd, SOL_SOCKET, SO_ATTACH_FILTER, &prog,
-+				 sizeof(prog)));
-+	EXPECT_EQ(EPERM, errno);
-+	/* Before anything looks at the value, so a bad one is EPERM too. */
-+	EXPECT_EQ(-1, setsockopt(fd, SOL_SOCKET, SO_KEEPALIVE, NULL, 0));
-+	EXPECT_EQ(EPERM, errno);
-+
-+	/* Reading goes on, and what was set stays. */
-+	EXPECT_EQ(0, getsockopt(fd, SOL_SOCKET, SO_KEEPALIVE, &val, &len));
-+	EXPECT_EQ(1, val);
-+	/* This one only gives back what a receive took. Not ours to refuse. */
-+	EXPECT_EQ(-1, setsockopt(fd, SOL_SOCKET, SO_DEVMEM_DONTNEED, &one, 1));
-+	EXPECT_NE(EPERM, errno);
-+	/* The seal says nothing of where the socket leads. */
-+	EXPECT_EQ(0, listen(fd, 1));
-+	close(fd);
-+}
-+
-+/* SCTP also connects sockets and splits them off with getsockopt(). */
-+TEST(sctp)
-+{
-+	int fd = socket(AF_INET, SOCK_STREAM, IPPROTO_SCTP);
-+	int val = 0;
-+	socklen_t len = sizeof(val);
-+
-+	if (fd < 0)
-+		SKIP(return, "no SCTP: %s", strerror(errno));
-+	ASSERT_EQ(0, getsockopt(fd, IPPROTO_SCTP, SCTP_NODELAY, &val, &len));
-+	ASSERT_EQ(0, seal(fd, F_OFD_SEAL_SOCKOPT));
-+
-+	EXPECT_EQ(-1, getsockopt(fd, IPPROTO_SCTP, SCTP_NODELAY, &val, &len));
-+	EXPECT_EQ(EPERM, errno);
-+	EXPECT_EQ(0, getsockopt(fd, SOL_SOCKET, SO_KEEPALIVE, &val, &len));
-+	close(fd);
-+}
-+
-+/*
-+ * The owner of a socket steers it as an option does: routing rules for a range
-+ * of uids and who may share the port go by it. So it stays, also by a way to
-+ * the socket that was opened before the seal and has no seals of its own.
-+ */
-+TEST(owner_stays)
-+{
-+	int fd = socket(AF_INET, SOCK_DGRAM, 0), path;
-+	char link[64], old[64];
-+	struct stat st;
-+
-+	ASSERT_LE(0, fd);
-+	if (fchown(fd, 1, 1))
-+		SKIP(return, "may not give a socket away: %s", strerror(errno));
-+	snprintf(link, sizeof(link), "/proc/self/fd/%d", fd);
-+	path = open(link, O_PATH);
-+	ASSERT_LE(0, path);
-+	snprintf(old, sizeof(old), "/proc/self/fd/%d", path);
-+	ASSERT_EQ(0, chown(old, 2, 2));
-+	ASSERT_EQ(0, seal(fd, F_OFD_SEAL_SOCKOPT));
-+
-+	EXPECT_EQ(-1, fchown(fd, 3, -1));
-+	EXPECT_EQ(EPERM, errno);
-+	/* Naming the owner that it has is naming an owner. */
-+	EXPECT_EQ(-1, fchown(fd, 2, -1));
-+	EXPECT_EQ(EPERM, errno);
-+	EXPECT_EQ(-1, chown(link, 3, -1));
-+	EXPECT_EQ(EPERM, errno);
-+	EXPECT_EQ(-1, chown(old, 3, -1));
-+	EXPECT_EQ(EPERM, errno);
-+	EXPECT_EQ(-1, fchownat(path, "", 3, -1, AT_EMPTY_PATH));
-+	EXPECT_EQ(EPERM, errno);
-+	ASSERT_EQ(0, fstat(fd, &st));
-+	EXPECT_EQ(2, st.st_uid);
-+
-+	/* The group steers nothing. That one is F_OFD_SEAL_META's. */
-+	EXPECT_EQ(0, fchown(fd, -1, 3));
-+	ASSERT_EQ(0, fstat(fd, &st));
-+	EXPECT_EQ(2, st.st_uid);
-+	EXPECT_EQ(3, st.st_gid);
-+	close(path);
-+	close(fd);
-+}
-+
-+TEST(every_holder)
-+{
-+	int fd = socket(AF_INET, SOCK_DGRAM, 0), copy;
-+
-+	ASSERT_LE(0, fd);
-+	ASSERT_EQ(0, seal(fd, F_OFD_SEAL_SOCKOPT));
-+	copy = dup(fd);
-+	ASSERT_LE(0, copy);
-+	EXPECT_EQ(EPERM, try_keepalive(copy));
-+	close(copy);
-+	copy = pass_fd(fd);
-+	ASSERT_LE(0, copy);
-+	EXPECT_EQ(EPERM, try_keepalive(copy));
-+	close(copy);
-+	EXPECT_EQ(EPERM, in_child(try_keepalive, fd));
-+	close(fd);
-+}
-+
-+TEST(accepted_connection_is_free)
-+{
-+	struct sockaddr_in sin;
-+	int lfd, cfd, afd;
-+
-+	lfd = bound_socket(SOCK_STREAM, &sin);
-+	ASSERT_LE(0, lfd);
-+	ASSERT_EQ(0, listen(lfd, 1));
-+	ASSERT_EQ(0, seal(lfd, F_OFD_SEAL_SOCKOPT));
-+	cfd = socket(AF_INET, SOCK_STREAM, 0);
-+	ASSERT_LE(0, cfd);
-+	ASSERT_EQ(0, connect(cfd, (struct sockaddr *)&sin, sizeof(sin)));
-+	afd = accept(lfd, NULL, NULL);
-+	ASSERT_LE(0, afd);
-+	/* Whoever accepts opens the new file and sets it up. */
-+	EXPECT_EQ(0, seals_of(afd));
-+	EXPECT_EQ(0, try_keepalive(afd));
-+	close(afd);
-+	close(cfd);
-+	close(lfd);
-+}
-+
-+/* Send one byte on @fd with one piece of control data holding an int. */
-+static int send_with_cmsg(int fd, int level, int type, int value,
-+			  const struct sockaddr_in *to)
-+{
-+	union {
-+		char buf[CMSG_SPACE(sizeof(int))];
-+		struct cmsghdr align;
-+	} u;
-+	struct iovec iov = { .iov_base = "m", .iov_len = 1 };
-+	struct msghdr msg = {
-+		.msg_iov = &iov, .msg_iovlen = 1,
-+		.msg_control = u.buf, .msg_controllen = sizeof(u.buf),
-+		.msg_name = (void *)to, .msg_namelen = to ? sizeof(*to) : 0,
-+	};
-+	struct cmsghdr *cmsg;
-+
-+	memset(&u, 0, sizeof(u));
-+	cmsg = CMSG_FIRSTHDR(&msg);
-+	cmsg->cmsg_level = level;
-+	cmsg->cmsg_type = type;
-+	cmsg->cmsg_len = CMSG_LEN(sizeof(int));
-+	memcpy(CMSG_DATA(cmsg), &value, sizeof(int));
-+	return sendmsg(fd, &msg, 0) < 0 ? errno : 0;
-+}
-+
-+TEST(control_data)
-+{
-+	struct sockaddr_in to;
-+	struct in_pktinfo pi = { .ipi_ifindex = 1 };
-+	union {
-+		char buf[CMSG_SPACE(sizeof(pi))];
-+		struct cmsghdr align;
-+	} u;
-+	struct iovec iov = { .iov_base = "m", .iov_len = 1 };
-+	struct msghdr msg = {
-+		.msg_iov = &iov, .msg_iovlen = 1,
-+		.msg_control = u.buf, .msg_controllen = sizeof(u.buf),
-+	};
-+	struct cmsghdr *cmsg;
-+	int rfd, fd;
-+	char c;
-+
-+	rfd = bound_socket(SOCK_DGRAM, &to);
-+	fd = socket(AF_INET, SOCK_DGRAM, 0);
-+	ASSERT_LE(0, rfd);
-+	ASSERT_LE(0, fd);
-+	ASSERT_EQ(0, connect(fd, (struct sockaddr *)&to, sizeof(to)));
-+	ASSERT_EQ(0, send_with_cmsg(fd, IPPROTO_IP, IP_TOS, 0x10, NULL));
-+	ASSERT_EQ(1, recv(rfd, &c, 1, 0));
-+	ASSERT_EQ(0, seal(fd, F_OFD_SEAL_SOCKOPT));
-+
-+	EXPECT_EQ(EPERM, send_with_cmsg(fd, IPPROTO_IP, IP_TOS, 0x10, NULL));
-+	EXPECT_EQ(EPERM, send_with_cmsg(fd, IPPROTO_IP, IP_TTL, 1, NULL));
-+	EXPECT_EQ(EPERM, send_with_cmsg(fd, SOL_SOCKET, SO_MARK, 1, NULL));
-+	EXPECT_EQ(EPERM, send_with_cmsg(fd, SOL_UDP, UDP_SEGMENT, 1, NULL));
-+	/* A kind that nothing knows is refused as well: allowed ones are listed. */
-+	EXPECT_EQ(EPERM, send_with_cmsg(fd, 0x7fff, 1, 1, NULL));
-+	memset(&u, 0, sizeof(u));
-+	cmsg = CMSG_FIRSTHDR(&msg);
-+	cmsg->cmsg_level = IPPROTO_IP;
-+	cmsg->cmsg_type = IP_PKTINFO;
-+	cmsg->cmsg_len = CMSG_LEN(sizeof(pi));
-+	memcpy(CMSG_DATA(cmsg), &pi, sizeof(pi));
-+	EXPECT_EQ(-1, sendmsg(fd, &msg, 0));
-+	EXPECT_EQ(EPERM, errno);
-+	EXPECT_EQ(-1, recv(rfd, &c, 1, MSG_DONTWAIT));
-+
-+	/* Without control data, and with none of any length, a send goes on. */
-+	EXPECT_EQ(1, send(fd, "s", 1, 0));
-+	msg.msg_controllen = 0;
-+	EXPECT_EQ(1, sendmsg(fd, &msg, 0));
-+	EXPECT_EQ(1, recv(rfd, &c, 1, 0));
-+	close(fd);
-+	close(rfd);
-+}
-+
-+TEST(sendmmsg_same_address)
-+{
-+	struct sockaddr_in to;
-+	union {
-+		char buf[CMSG_SPACE(sizeof(int))];
-+		struct cmsghdr align;
-+	} u;
-+	struct iovec iov = { .iov_base = "m", .iov_len = 1 };
-+	struct mmsghdr mm[2];
-+	struct cmsghdr *cmsg;
-+	int rfd, fd, tos = 0x10;
-+
-+	/*
-+	 * sendmmsg() does not ask the security modules again for a message to
-+	 * the address of the one before. The seal is asked each time.
-+	 */
-+	rfd = bound_socket(SOCK_DGRAM, &to);
-+	fd = socket(AF_INET, SOCK_DGRAM, 0);
-+	ASSERT_LE(0, rfd);
-+	ASSERT_LE(0, fd);
-+	ASSERT_EQ(0, seal(fd, F_OFD_SEAL_SOCKOPT));
-+	memset(mm, 0, sizeof(mm));
-+	memset(&u, 0, sizeof(u));
-+	mm[0].msg_hdr.msg_iov = &iov;
-+	mm[0].msg_hdr.msg_iovlen = 1;
-+	mm[0].msg_hdr.msg_name = &to;
-+	mm[0].msg_hdr.msg_namelen = sizeof(to);
-+	mm[1] = mm[0];
-+	mm[1].msg_hdr.msg_control = u.buf;
-+	mm[1].msg_hdr.msg_controllen = sizeof(u.buf);
-+	cmsg = CMSG_FIRSTHDR(&mm[1].msg_hdr);
-+	cmsg->cmsg_level = IPPROTO_IP;
-+	cmsg->cmsg_type = IP_TOS;
-+	cmsg->cmsg_len = CMSG_LEN(sizeof(int));
-+	memcpy(CMSG_DATA(cmsg), &tos, sizeof(int));
-+	/* The first goes out, the second is refused, so one was sent. */
-+	EXPECT_EQ(1, sendmmsg(fd, mm, 2, 0));
-+	close(fd);
-+	close(rfd);
-+}
-+
-+TEST(unix_rights_and_credentials)
-+{
-+	union {
-+		char buf[CMSG_SPACE(sizeof(struct ucred))];
-+		struct cmsghdr align;
-+	} u;
-+	struct ucred cred = { .pid = getpid(), .uid = getuid(), .gid = getgid() };
-+	struct iovec iov = { .iov_base = "c", .iov_len = 1 };
-+	struct msghdr msg = {
-+		.msg_iov = &iov, .msg_iovlen = 1,
-+		.msg_control = u.buf, .msg_controllen = sizeof(u.buf),
-+	};
-+	struct cmsghdr *cmsg;
-+	int sv[2], copy;
-+	char byte = 0;
-+
-+	ASSERT_EQ(0, socketpair(AF_UNIX, SOCK_DGRAM, 0, sv));
-+	ASSERT_EQ(0, seal(sv[0], F_OFD_SEAL_SOCKOPT));
-+	ASSERT_EQ(0, seal(sv[1], F_OFD_SEAL_SOCKOPT));
-+	memset(&u, 0, sizeof(u));
-+	cmsg = CMSG_FIRSTHDR(&msg);
-+	cmsg->cmsg_level = SOL_SOCKET;
-+	cmsg->cmsg_type = SCM_CREDENTIALS;
-+	cmsg->cmsg_len = CMSG_LEN(sizeof(cred));
-+	memcpy(CMSG_DATA(cmsg), &cred, sizeof(cred));
-+	EXPECT_EQ(1, sendmsg(sv[0], &msg, 0));
-+	close(sv[0]);
-+	close(sv[1]);
-+
-+	/* pass_fd() sends a descriptor: do that over a sealed pair by hand. */
-+	ASSERT_EQ(0, socketpair(AF_UNIX, SOCK_DGRAM, 0, sv));
-+	ASSERT_EQ(0, seal(sv[0], EVERY_SOCK));
-+	memset(&u, 0, sizeof(u));
-+	msg.msg_controllen = CMSG_SPACE(sizeof(int));
-+	cmsg = CMSG_FIRSTHDR(&msg);
-+	cmsg->cmsg_level = SOL_SOCKET;
-+	cmsg->cmsg_type = SCM_RIGHTS;
-+	cmsg->cmsg_len = CMSG_LEN(sizeof(int));
-+	memcpy(CMSG_DATA(cmsg), &sv[1], sizeof(int));
-+	EXPECT_EQ(1, sendmsg(sv[0], &msg, 0));
-+	memset(&u, 0, sizeof(u));
-+	msg.msg_controllen = sizeof(u.buf);
-+	iov.iov_base = &byte;
-+	EXPECT_EQ(1, recvmsg(sv[1], &msg, 0));
-+	EXPECT_EQ('c', byte);
-+	cmsg = CMSG_FIRSTHDR(&msg);
-+	ASSERT_NE(NULL, cmsg);
-+	EXPECT_EQ(SCM_RIGHTS, cmsg->cmsg_type);
-+	memcpy(&copy, CMSG_DATA(cmsg), sizeof(int));
-+	close(copy);
-+	close(sv[0]);
-+	close(sv[1]);
-+}
-+
-+TEST(io_uring)
-+{
-+	struct io_uring_sqe sqe;
-+	struct ring ring;
-+	int fd, one = 1, res;
-+
-+	if (ring_init(&ring))
-+		SKIP(return, "no io_uring: %s", strerror(errno));
-+	fd = socket(AF_INET, SOCK_STREAM, 0);
-+	ASSERT_LE(0, fd);
-+	memset(&sqe, 0, sizeof(sqe));
-+	sqe.opcode = IORING_OP_URING_CMD;
-+	sqe.fd = fd;
-+	sqe.cmd_op = SOCKET_URING_OP_SETSOCKOPT;
-+	sqe.level = SOL_SOCKET;
-+	sqe.optname = SO_KEEPALIVE;
-+	sqe.optval = (unsigned long)&one;
-+	sqe.optlen = sizeof(one);
-+	res = ring_run_sqe(&ring, &sqe);
-+	if (res == -EOPNOTSUPP || res == -EINVAL)
-+		SKIP(return, "no setsockopt by io_uring: %d", res);
-+	ASSERT_EQ(0, res);
-+	ASSERT_EQ(0, seal(fd, F_OFD_SEAL_SOCKOPT));
-+	EXPECT_EQ(-EPERM, ring_run_sqe(&ring, &sqe));
-+	close(fd);
-+	close(ring.fd);
-+}
-+
-+/* MSG_DONTROUTE is SO_DONTROUTE for one message. */
-+TEST(dontroute_on_a_send)
-+{
-+	struct sockaddr_in to;
-+	int rfd, fd;
-+
-+	rfd = bound_socket(SOCK_DGRAM, &to);
-+	fd = socket(AF_INET, SOCK_DGRAM, 0);
-+	ASSERT_LE(0, rfd);
-+	ASSERT_LE(0, fd);
-+	ASSERT_EQ(0, connect(fd, (struct sockaddr *)&to, sizeof(to)));
-+	EXPECT_EQ(1, send(fd, "a", 1, MSG_DONTROUTE));
-+	ASSERT_EQ(0, seal(fd, F_OFD_SEAL_SOCKOPT));
-+	EXPECT_EQ(-1, send(fd, "b", 1, MSG_DONTROUTE));
-+	EXPECT_EQ(EPERM, errno);
-+	EXPECT_EQ(1, send(fd, "c", 1, 0));
-+	close(fd);
-+	close(rfd);
-+}
-+
-+#ifdef __x86_64__
-+struct msghdr32 {
-+	uint32_t name;
-+	int32_t namelen;
-+	uint32_t iov;
-+	uint32_t iovlen;
-+	uint32_t control;
-+	uint32_t controllen;
-+	uint32_t flags;
-+};
-+
-+struct cmsghdr32 {
-+	uint32_t len;
-+	int32_t level;
-+	int32_t type;
-+	int32_t value;
-+};
-+
-+struct iovec32 {
-+	uint32_t base;
-+	uint32_t len;
-+};
-+
-+TEST(compat_entry)
-+{
-+	struct sockaddr_in to;
-+	struct low {
-+		struct msghdr32 msg;
-+		struct cmsghdr32 cmsg;
-+		struct iovec32 iov;
-+		int one;
-+		char byte;
-+	} *low = low_page();
-+	int rfd, fd;
-+	long ret;
-+
-+	ASSERT_NE(NULL, low);
-+	rfd = bound_socket(SOCK_DGRAM, &to);
-+	fd = socket(AF_INET, SOCK_DGRAM, 0);
-+	ASSERT_LE(0, rfd);
-+	ASSERT_LE(0, fd);
-+	ASSERT_EQ(0, connect(fd, (struct sockaddr *)&to, sizeof(to)));
-+	low->one = 1;
-+	low->byte = 'b';
-+	low->iov.base = (unsigned long)&low->byte;
-+	low->iov.len = 1;
-+	low->cmsg.len = sizeof(low->cmsg);
-+	low->cmsg.level = IPPROTO_IP;
-+	low->cmsg.type = IP_TOS;
-+	low->cmsg.value = 0x10;
-+	low->msg.iov = (unsigned long)&low->iov;
-+	low->msg.iovlen = 1;
-+	low->msg.control = (unsigned long)&low->cmsg;
-+	low->msg.controllen = sizeof(low->cmsg);
-+
-+	if (int80_works() != 1)
-+		SKIP(return, "no 32-bit system calls on this kernel");
-+	ret = int80_5(I386_NR_setsockopt, fd, SOL_SOCKET, SO_KEEPALIVE,
-+		      (long)&low->one, sizeof(low->one));
-+	ASSERT_EQ(0, ret);
-+	ASSERT_EQ(1, int80_5(I386_NR_sendmsg, fd, (long)&low->msg, 0, 0, 0));
-+	ASSERT_EQ(0, seal(fd, F_OFD_SEAL_SOCKOPT));
-+	ret = int80_5(I386_NR_setsockopt, fd, SOL_SOCKET, SO_KEEPALIVE,
-+		      (long)&low->one, sizeof(low->one));
-+	EXPECT_EQ(-EPERM, ret);
-+	EXPECT_EQ(-EPERM, int80_5(I386_NR_sendmsg, fd, (long)&low->msg, 0, 0, 0));
-+	low->msg.control = 0;
-+	low->msg.controllen = 0;
-+	EXPECT_EQ(1, int80_5(I386_NR_sendmsg, fd, (long)&low->msg, 0, 0, 0));
-+	close(fd);
-+	close(rfd);
-+}
-+#endif
-+
-+TEST_HARNESS_MAIN
+Reviewed-by: Jeff Layton <jlayton@kernel.org>
