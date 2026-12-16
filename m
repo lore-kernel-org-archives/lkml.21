@@ -1,66 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797427678;
-	b=w97JSOL5W+svA5Yo0+6/P0WLKB7zg10WtYgy7PF7EpAklrf5iycTsAPQ+gnop90diHI9
-	 hmaiF7gN6nyi37NVqqpux1CtxLCH90CKcy7o1S3Gwuuux2Dwo6++C0TFWiBmiz4419Tmo
-	 tqhiH4SgcMaLc0vr+DZEbMjqBySEOIXrPOUunsOV8xHlG3LTwj0nyMgulcQ4ys0tmE/mH
-	 9iRqIftxwLencNUqNFtDZ4x1XapRHrfJYNF9hPT1JGnnnZMn4G9lcX4q3D47P2FueaYrU
-	 RvvlGWclR8tRFp6YeJgB21jiy0ToD3KuqGMz4m034nWu51rgzDM4G6vj2G9owH+Zc0w==
+	t=1797427677;
+	b=GoMM0lRyQlvl5ROioE0w4AoPb27TXCftg/6uyUnxwfd591kXiykosriuioRzeP6jDHWK
+	 CF9RVrlWFQO1ZMQcyZBKK3f5a5BbJ8VXZym4ZsST527xhY452b20z9Nnc7t0TBaouDkk/
+	 KuPt7FklOxNvt/fx6AwDsufbToe1tHE0md8Y0RJwODvEiwV1j8FnZZDXnZQIkLjQ3bglC
+	 TVuFoLMTkcTrqUgFkhyC4usFdnQC4DDngS1v86OSpIPNngyPZmbqeUgzLo9Xix+optHQn
+	 qm7XgC312asbXSBYnDZQpdH9aMFdsENZL5FXYukuXzNcllC0POxkucE96XJvS+XUsKg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797427678;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
-	 MIME-Version:User-Agent:X-ZohoMailClient;
-	bh=n2rSOoMcL7KE6MIOdQVqx+cuOMaFmj0/mZ9dmkmMa2s=;
-	b=yz76TPWntUQZIIg0xCUG5s8XpbF4qCbGQoBlJXHQmo4dya+ycInVvWeGYMc0dTyY7wup
-	 GURRB+C+bK84SnLVQR7QfQsDWHsiZgfj+jdLHej6qQCobaOm9gc0dSQC8DhB35HFJ2oPn
-	 ZFNY+E5nqo3+zZSJvR5KIoKhLuz3J4rYYvRx6dH2tOEugpHyCnXNtnM8eEtT/KAPxVo5U
-	 vl2fvI9aYdz8QWkTV7CsGEs0tidIHCbI8294Hixzno2QfjOlFabh9uRewPnbdXAab3prd
-	 JYJfc4d7AHP2QkTh7PLsYUO3hFHlKuBrRr6amzIKyCGDGcF3LVO/zASMF/F+vpcdAhQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797427677;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=dnK/3fB/HBdoCa87sHSow3Egv/iEjU+DtCvuC7IySCE=;
+	b=Uhg4XHajBF0F+qhWl0vHdBS5AD6+6ExTBr4m2HyiRyT9+GBbKgMkysFW+vGJUZYIIetA
+	 ODGTs7NDiyhbHkIB+bxzQBlGsOJLl9zdLLFTZiw88i/b4+Xu0NoBzKZOI2uKuxsUgUrNA
+	 EPEKajncNLU6Geo0qv6KepSFrkLuRsSS2TG5b1XyJrMUBFkzIOQE+tylQiYeCKIkj0J97
+	 9I3j03jGakm55mis3AiIyujbiGRo6nFWF67gQJCtT8Pvy8rTAz+rORwZZH4604AbTWfLD
+	 hS0FgZIZenLXhO7j6QfQ6aHc9kq6F9tAQuGVmSP0/kDeG0b9c3wPib9zSZWeGRbSq0g==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rong.moe;
-	spf=pass smtp.mailfrom=rong.moe;
-	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=pGxUmFMA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
-Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JntVm2H2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 23D5F606A320;
+	Wed, 16 Dec 2026 13:27:57 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JntVm2H2
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797427677;
+	b=Bd2HX0d0nJtviLbt6XXwuaCyJUypvfDG/d4un6c/rvu39s8l3rA1/Fb9flQPO0Na3CoY
+	 02IWLzvWXV9tGQ7BcBily0FaAjTMxb401hD6FuYlPkzFN+cvPVhjSvAIqIa9YJn4Ky1A3
+	 LIlDhiVKRCHTwz8n+Zh/06V/F7aAI4AJn/tvIz2fFf+ZY6yOg+aYTTSCRsqtTdDlpYnts
+	 huH+IZ/+DIu+RQaT1okMP24VRfL1VihHR5+BkIgK+Wjwg0/HUruEeKUCNvnFON8oxW2PM
+	 8Bx1xDMCEQlLvuGZpEBDiB9CEz5iaVEmPCTgy+TaXeQ6IdVJzGbjTi743+jWrO18JyA==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797427677;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=dnK/3fB/HBdoCa87sHSow3Egv/iEjU+DtCvuC7IySCE=;
+	b=0UGaI/mZlW+nPMOw9JXsLCAW5nrkMm3ke9aaF/YWsb0sIfDhZ1Ad1WqtVAOMgJ3I/8rT
+	 ib0HG+4aAzOw6SDWHmzx7weViEMsiN5qEArnHHSWM/hx2KQcmvGRT1/qROwvRTfCio/KR
+	 Q0ETr8JsZM9BC8G7WFgVlPbOYaULBQR4kS9GlIPpiRsjqk739nb1hLP7mVuWF6JZqKo2j
+	 0aXsOmIKuNdJDhhDERoVQXu4Bi7/d4x7g81CgZ4BQ29YaFYjYx4loDREwjyWrrG/IVS88
+	 B+zElPyz9DVJR9y94CPJctTMrSQfcLK1V8HMRvIVjqxeU9P1sVAJntKu1kWVz1rWkGg==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A450F606A332;
-	Wed, 16 Dec 2026 13:27:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A450F606A332
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=pGxUmFMA
-ARC-Seal: i=1; a=rsa-sha256; t=1797427666; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=N9uxKEBN1jpkLoxOzCFuwzw0ILLnZw9Nsq9RJ5QC9vlX6N4ZuC9DyJAHJ++3EoDY3k16/M3Nru+/353nnU4CJ4yu1mNXTo5jcQp7sq3RgRo2bgiBdh9GU+4GeqDSVELrywsxTfDY+e3ZAg3uR94jDV/8Hb9vhbjwznTMPcELMPQ=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797427666; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=n2rSOoMcL7KE6MIOdQVqx+cuOMaFmj0/mZ9dmkmMa2s=; 
-	b=gHGGTfsC37aLaBZFp/eon/jxYmA90bkG6CBO0r0CuAZxT5ct62yWorPNjIAAmZ/VxO6ux6FqIohg0K+tIey0aX+Iib3j2BV+LyZT+RcCFdEjc0FLtR/5QS1pz1eMB0ExsPWjVuxu5u/VnrCsEJFYByQmx0hGaEB4WORxLjsyxHw=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=rong.moe;
-	spf=pass  smtp.mailfrom=i@rong.moe;
-	dmarc=pass header.from=<i@rong.moe>
-DKIM-Signature: a=rsa-sha256; b=pGxUmFMAG5rdkgXIvtYNHaOEYkvd0fQ00+NZ2Di5MEMD2BpRCo4Nw56O9LNY0H87Xc/vkyYzLxzgztoUqPjZBhsPE2E4hr/zelmM+YAYbSRSsOG1neQqtgI8/NnWwmw30W2jYM0XI4T816BVt1kwjtRN0igxi4FCb3sF+qAEivgEgJeDCG4Rn6RsvZWOo3EYXvwuZz15evEtuRSWj9gnc42swG5/gd71/0NCFShvPEwI/K6nBUnEcZBoj9RpcglZj/6LDigBJ960e+p/UlAtovcF9kRaA1yxFea8OYCLNkZ3GHve1cCe9LgQDAxfTZm96vc/Fp4u5opt1qOn+A39aQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=n2rSOoMcL7KE6MIOdQVqx+cuOMaFmj0/mZ9dmkmMa2s=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797427663512876.617056951686;
-	Wed, 16 Dec 2026 05:27:43 -0800 (PST)
-Message-ID: <7a9f8312efeded305a32dbd480a3ad81e475e3a6.camel@rong.moe>
-Subject: Re: [PATCH 0/2] platform/x86: ideapad-laptop: Add battery
- temperature and manufacture date
-From: Rong Zhang <i@rong.moe>
-To: wiz28@protonmail.com, Mark Pearson <mpearson-lenovo@squebb.ca>, "Derek
- J. Clark" <derekjohn.clark@gmail.com>, Ike Panhc <ikepanhc@gmail.com>, Hans
- de Goede <hansg@kernel.org>,  Ilpo =?ISO-8859-1?Q?J=E4rvinen?=	
- <ilpo.jarvinen@linux.intel.com>
-Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org
-In-Reply-To: <20261213-ideapad-battery-temp-v1-0-af629d1e50ba@protonmail.com>
-References: <20261213-ideapad-battery-temp-v1-0-af629d1e50ba@protonmail.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-Date: Wed, 16 Dec 2026 21:27:17 +0800
+	by smtp.kernel.org (Postfix) with ESMTPS id 771011F01562;
+	Wed, 16 Dec 2026 13:27:56 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797427676;
+	bh=dnK/3fB/HBdoCa87sHSow3Egv/iEjU+DtCvuC7IySCE=;
+	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
+	b=JntVm2H2YBKRZlklNAtGrNaN1PNAKf/BzD4oMUXAFj/QD4iBViWJ96+3Qc91mrmpF
+	 nevdig2kYw6KKmAGXJYU678nWrNMMehIzX4vnBNBuygHnZ8722ATJICJqeIFd6RKy7
+	 BDeKyhURRFxEFmLTV4ZA8/Aj/W1leIbQ3nw5VZfM8evi0JMC3DvvHWw4myuobHjWT6
+	 uvOOLR8x8f/eIanu2PD4HEKWjILHhM2w8otvZiYegELB02okfRnz/eA9xuEHbIN54V
+	 xx7MsctwoSzI+UlXtnEfIg7N9oos64lrzv1YewA+ESxakQs8oLGF/KSi+T0BuOINWc
+	 9JfUI8SaX2J+A==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 0377154702;
+	Wed, 16 Dec 2026 13:27:56 +0000 (UTC)
+From: Ziqiang Xia via B4 Relay <devnull+xiazq123666.gmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 05:27:54 -0800
+Subject: [PATCH v5 1/2] Documentation: ABI: testing: Add emdoor-intel-wmi
+ sysfs ABI
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,51 +83,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Evolution 3.62.2-1 
-X-ZohoMailClient: External
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-emdoor-intel-wmi-rfc-v5-1-a1d558db9ee1@gmail.com>
+References: <20261216-emdoor-intel-wmi-rfc-v5-0-a1d558db9ee1@gmail.com>
+In-Reply-To: <20261216-emdoor-intel-wmi-rfc-v5-0-a1d558db9ee1@gmail.com>
+To: Armin Wolf <W_Armin@gmx.de>, Hans de Goede <hansg@kernel.org>, 
+ =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
+ Guenter Roeck <linux@roeck-us.net>
+Cc: platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ linux-hwmon@vger.kernel.org, Ziqiang Xia <xiazq123666@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797427674; l=1525;
+ i=xiazq123666@gmail.com; s=20261113; h=from:subject:message-id;
+ bh=nHYtohGBe9nxmsgvK9U2Av1QrikVU8y4eaNFPeYolLk=;
+ b=BQdi19xjhvFMr4Sdr5RgVUpLTdM/tBODbjKT6/F73tk43gZfPyGtCKPuCuZhouxzkqVpCL/EC
+ X2210nD6EmFDggOiNg2rz2ywU/OaHe/oZIipnGry+9r9dQ9Tzqg8nI+
+X-Developer-Key: i=xiazq123666@gmail.com; a=ed25519;
+ pk=mrJQOUoyemvqamFAwqXZF59Z8eZnI11ZI+BEtDNxq7Q=
+X-Endpoint-Received: by B4 Relay for xiazq123666@gmail.com/20261113 with
+ auth_id=1513
+X-Original-From: Ziqiang Xia <xiazq123666@gmail.com>
+Reply-To: xiazq123666@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi all,
+From: Ziqiang Xia <xiazq123666@gmail.com>
 
-On Sun, 2026-12-13 at 23:20 +0530, Sourajyoti Basak via B4 Relay wrote:
-> The GSBI ACPI method on some IdeaPads reports battery details which the
-> ACPI battery driver does not show. This series exposes the temperature
-> and the manufacture date through a power supply extension.
->=20
-> I added a second extension instead of adding variants of the existing
-> charge_types ones because the two depend on different ACPI methods. I am
-> happy to change this if you prefer a single extension.
->=20
-> Tested on a Lenovo IdeaPad 3 15ALC6 (82KU) with the pdx86 for-next
-> branch.
+Document the read-only touchpad_enabled sysfs attribute exposed by
+the Emdoor Intel EWMI platform driver.
 
-FWIW I've started to test this series since yesterday. It overfit BAT0
-and hence didn't work on my device whose battery is BAT1. I am not in
-favor of adding an additional battery extension either.
+Signed-off-by: Ziqiang Xia <xiazq123666@gmail.com>
+---
+ Documentation/ABI/testing/sysfs-bus-wmi-devices-emdoor-ewmi | 7 +++++++
+ MAINTAINERS                                                 | 6 ++++++
+ 2 files changed, 13 insertions(+)
 
-As a byproduct of making this series work on my device, I will take over
-the series and resolve all concerns from Sshiko (they crashed my kernel!)
-as well as refactoring the existing battery extension to make it scalable
-by taking the advantage of commit 23159023ab66 ("power: supply: Enable
-struct power_supply_ext to be construct dynamically").
+diff --git a/Documentation/ABI/testing/sysfs-bus-wmi-devices-emdoor-ewmi b/Documentation/ABI/testing/sysfs-bus-wmi-devices-emdoor-ewmi
+new file mode 100644
+index 000000000..66b9455ff
+--- /dev/null
++++ b/Documentation/ABI/testing/sysfs-bus-wmi-devices-emdoor-ewmi
+@@ -0,0 +1,7 @@
++What:		/sys/bus/wmi/devices/0B30FD67-1B62-4FCA-B10B-50DC7ADE6A39[-X]/touchpad_enabled
++Date:		November 2026
++KernelVersion:	7.5
++Contact:	platform-driver-x86@vger.kernel.org
++Description:
++		(RO) Firmware touchpad enable state ("0" or "1") queried via
++		WMCD GTPS (0x03/0x07).
+diff --git a/MAINTAINERS b/MAINTAINERS
+index 981eb3fdb..70c976ffe 100644
+--- a/MAINTAINERS
++++ b/MAINTAINERS
+@@ -9848,6 +9848,12 @@ T:	git git://linuxtv.org/media.git
+ F:	Documentation/admin-guide/media/em28xx*
+ F:	drivers/media/usb/em28xx/
+ 
++EMDOOR INTEL EWMI DRIVER
++M:	Ziqiang Xia <xiazq123666@gmail.com>
++L:	platform-driver-x86@vger.kernel.org
++S:	Maintained
++F:	Documentation/ABI/testing/sysfs-bus-wmi-devices-emdoor-ewmi
++
+ EMMC CMDQ HOST CONTROLLER INTERFACE (CQHCI) DRIVER
+ M:	Adrian Hunter <adrian.hunter@intel.com>
+ M:	Asutosh Das <quic_asutoshd@quicinc.com>
 
-Thanks,
-Rong
+-- 
+2.56.1
 
->=20
-> Signed-off-by: Sourajyoti Basak <wiz28@protonmail.com>
-> ---
-> Sourajyoti Basak (2):
->       platform/x86: ideapad-laptop: Add battery temperature reporting
->       platform/x86: ideapad-laptop: Add battery manufacture date
->=20
->  drivers/platform/x86/lenovo/ideapad-laptop.c | 179 +++++++++++++++++++++=
-++++--
->  1 file changed, 168 insertions(+), 11 deletions(-)
-> ---
-> base-commit: 651456dcd86b1c066076ab895490e8557e2dcf9e
-> change-id: 20261213-ideapad-battery-temp-e77fc51110cd
->=20
-> Best regards,
-> -- =20
-> Sourajyoti Basak <wiz28@protonmail.com>
->=20
+
