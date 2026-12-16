@@ -1,74 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=92.204.71.227
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438077;
-	b=UVYWBHb7NJyVsuYhSDwsBjfrOfcBFh6BeRp9wItuYpyqgeX6llGu9mbv9Blsrk2Uhh2v
-	 5CRfFmqKFsG6VyFIl3luFNKTB/aapQB0gphJ4bejfJXZDlR5jgRcShjAcIFTn0jaBSqdL
-	 iL+6AePZNCrU+csI59eEt9E+c5oQIkv2ZculegprCTXJMSDLPaT8EZlOX23sOdoIH5tzP
-	 SZLbf+gl9XfCBYoNzpvRkYYA/mU2Ek38vGrGH2IAieEd8OYRkSiycV3eNoVAD+1B9ceG2
-	 J5U/e28CMJGNwOT4ccrN21y8KOUecU5NfWwUBOEHGZo7tp/VwB2XjPAB3S+D6QPtdxw==
+	t=1797438125;
+	b=KpEH1IA/YNueQwP0rao4uXs7VYU+10k3VDbUClsS7Qn1QkEfKZlzqqFPqKGaXcNOXjiN
+	 0ZBP0DzgQVD89VAup0jAgEgLxh8xs3IvUfXquI+poC0KNjqr5mBpwrqQWMIx8HzW9RDXM
+	 sc0cfvmUvIU5Prl8jCxtWZqwo/55uuy5RjJRvwhNItoTwD94yNlYCagI1mqSrnMg7skN6
+	 0msibYgqfixj1mjFe2whx5f61x/vUZxV4IkllD1G99VmBcoua31d73ukUCATgz2Xd62TV
+	 bZIuhxDeQeULfgkJOuepK4cYDgptFK+bu4GbeONjqnJfefGgsgS7pBDtZinVNE0Bnbw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438077;
-	h=DMARC-Filter:Received:X-SECURESERVER-ACCT:x-originating-ip:
-	 X-CMAE-Analysis:Received:DKIM-Signature:Received-SPF:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:X-CMAE-Envelope;
-	bh=ZeYus9+IjjuwLJOqg2kg4fjsVkWafOisqjT0pezz+/k=;
-	b=TTH9OMjQ3r01K0Rnmbkudf5MOiAv/IucR26SQW5tFLy9gwuNL85gp7W1YLNGnKon13Df
-	 XYhL8PwInfkwCpLK5z0rIrVEZ2lD+3KwQM/xw1Hc7zwpiw+D4iACs4DCwbqhyQlOhuKLH
-	 uER/Z6fsSaKrTGDZwYu17n0Lf804vuPy8K45t9hzgAVhQyWAAYI8jCy43dEZlwSt/z4yn
-	 dBjV5bhw09NFwtn1oK77HF7kiHCX1tDfum6zllni1RE4StqH9fN+IBRMqMwEYYe+KwfCv
-	 tKzGG8ofg9l8oqeAeREY+jSNt+FPuvxOEs0S8cU7DmOye93XX2RcvYuGB1rHoPqjPiw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438125;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=R2yzLcEbL/1qtMxD3hQeRLfxGGZik4Md6+NDvAX3590=;
+	b=LS6hGYiHRhm9BYzDMkxnZgWcZYKybggVk3K5NBWqP06rKHM9CmVIycjkbEXMvu3Yikqk
+	 LFqOhAoxhmrZKhLuDa7UCbsmC1fggYw1HG0x487lxjOhGyU3+0+iCYlogu1zQDj5lPxtO
+	 Resypes4k3tIpyZqdMbmvE8cYVJJEqzFGqL4aMBNUnMAsy6/ZyMzvn6hjIye13rnb09GG
+	 LZnQKBp1J9YUK6p9Qxvw5zjorRHbncPFdnpPNtK6JYWGTJQqU6xD36EwI/QDhpfBEAn/c
+	 7xIqQuMU+6KTH8F6x9eG+eGReq3DveWOvphwb0YMS6Ff8xY34MF8Bod0hoThXQgKMOw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mowerk.net;
-	spf=none smtp.mailfrom=mowerk.net;
-	arc=none smtp.remote-ip=92.204.71.227
-Received: from sxb1nlsmtp02-04.prod.sxb1.secureserver.net (sxb1nlsmtp02-04.prod.sxb1.secureserver.net [92.204.71.227])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gDl7rXE2;
+	arc=none smtp.remote-ip=192.198.163.12
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F5A8606A32F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:21:16 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F5A8606A32F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mowerk.net
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=mowerk.net
-Received: from 64.189.205.92.host.secureserver.net ([92.205.189.64])
-	by : HOSTING RELAY : with ESMTPS
-	id drjcxKYZT8Rljdrjcxxt66; Wed, 16 Dec 2026 16:20:08 +0000
-X-SECURESERVER-ACCT: 92.205.189.64
-X-CMAE-Analysis: v=2.4 cv=b7UncdGx c=1 sm=1 tr=0 ts=6b22ba38
- a=CBZFPsu8XN3xZqRUUnmjPA==:117 a=CBZFPsu8XN3xZqRUUnmjPA==:17
- a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=M51BFTxLslgA:10 a=hmkcLg2-ik4A:10
- a=VwQbUJbxAAAA:8 a=-38Avk4fAAAA:8 a=KC6JrDkLZIO7BTRTntEA:9 a=3ZKOabzyN94A:10
- a=QEXdDO2ut3YA:10 a=qEJGOrSQMkVTVZfT2C9t:22
-Received: from mo-e15-eos.fritz.box (p54b43e1f.dip0.t-ipconnect.de [84.180.62.31])
-	by 64.189.205.92.host.secureserver.net (Postfix) with ESMTPSA id F080FA25;
-	Wed, 16 Dec 2026 16:20:07 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mowerk.net;
-	s=default; t=1797438008;
-	bh=ZeYus9+IjjuwLJOqg2kg4fjsVkWafOisqjT0pezz+/k=; h=From:To:Subject;
-	b=NkONdRo1JQrya8zlpKpSjzFH040QBxUwbziW9LKfVSUDj6i7qJ6CcdlZMEEtQqkdf
-	 EyU7hlhPjXXg3NdUbNUD5NWpUGnfCG4jZe0m6cLixk+edNcUXN8WfPASHvoKS/voya
-	 PSf3oPs7QVhxKqwCgLpUa+sbqMYzs9kqc0n81nZUFRUR3pr6VTjBzddlKCGoIlDSfD
-	 hnB/c8TBFerfRTEaEePXVuG//A5KUJieY8cDBeu1AP4A+/MLVxOObeaCt+CQzAnR1G
-	 I0CGIUvDnrany2pgAyFUwAqWOg8DxRPdOjNZVOdzEDx3SC6GBLXo6gQNUHgSKVwBky
-	 Sh1GO4IfyB9vw==
-Authentication-Results: 64.189.205.92.host.secureserver.net;
-	spf=pass (sender IP is 84.180.62.31) smtp.mailfrom=mo@mowerk.net smtp.helo=mo-e15-eos.fritz.box
-Received-SPF: pass (64.189.205.92.host.secureserver.net: connection is authenticated)
-From: =?UTF-8?q?Timo=20K=C3=B6nnecke?= <mo@mowerk.net>
-To: Srinivas Kandagatla <srini@kernel.org>,
-	Mark Brown <broonie@kernel.org>
-Cc: Liam Girdwood <lgirdwood@gmail.com>,
-	Jaroslav Kysela <perex@perex.cz>,
-	Takashi Iwai <tiwai@suse.com>,
-	Joonhoe Kim <26rote@gmail.com>,
-	linux-sound@vger.kernel.org,
-	linux-arm-msm@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v2] ASoC: codecs: wcd937x: keep the SoundWire port switch state per channel
-Date: Wed, 16 Dec 2026 17:19:51 +0100
-Message-ID: <20261216161951.3631257-1-mo@mowerk.net>
-X-Mailer: git-send-email 2.56.1
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C983B606A320;
+	Wed, 16 Dec 2026 16:22:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C983B606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=gDl7rXE2
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797438125; x=1828974125;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=R2yzLcEbL/1qtMxD3hQeRLfxGGZik4Md6+NDvAX3590=;
+  b=gDl7rXE2G/OLhbkjdKATVjNzNyYJ/V+XSa2wcX3TQb93G5sVnSNZDJwy
+   M1dnlKlV4wrdMCVbCQMASeq0dgdkNo6L0MHqdV8jwoUUyDMaIvwZFhg8x
+   EIxX1ZkQtYuELtHr3o4GQuycc8EQjxyLOD7T0TpHG7y69kfierlEOmSI6
+   C7PlJAXe+dr4Z4w1Z3/JskJTYImhF9A/Cr4rQGOgaRsA0cF/R4Sq/BZld
+   KoRVS4AOkjoILLpArGUQtzM7GifYbWfGF5Aqip8vHMHPxYrTSLOFRcrRQ
+   guPI3bhVtZ5h382tL6KLKjEfG9x6adV6qOfKwUpJ6yjCncLNAl0jjhw0Z
+   w==;
+X-CSE-ConnectionGUID: iAt9G/OEQxCbbmVxDQ2XTQ==
+X-CSE-MsgGUID: jsTrau1PQy2qmnIot1M7fQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6439264"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6439264"
+Received: from fmviesa006.fm.intel.com ([10.60.135.146])
+  by fmvoesa106.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:22:05 -0800
+X-CSE-ConnectionGUID: GW3VLGIBR+KFu+0UboPk5g==
+X-CSE-MsgGUID: 9xuew43tSOmQ4l64UPAepA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17903244"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 08:22:03 -0800
+Date: Wed, 16 Dec 2026 18:22:00 +0200
+From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
+To: Mark Brown <broonie@kernel.org>
+Cc: Linus Walleij <linusw@kernel.org>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Mateus Seiboth <mateusseiboth@gmail.com>
+Subject: Re: linux-next: manual merge of the pinctrl-intel tree with the
+ pinctrl tree
+Message-ID: <ayK6qBsn0RlVLfO2@ashevche-desk.local>
+References: <ayKj188ngZf8rK0Q@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -78,160 +81,62 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 8bit
-X-CMAE-Envelope: MS4xfHQHHSDCoH0Wmv/C4MR+ozGYLVCAG5easLvt2NXYETLl6JPHN0NjncSFlf5ZveWqtvfQv/cYdRgEFx01Nk2DujXhWKMtiF89gmfHgDuZ5bGzoG3VDtii
- 6nzeSqE2Yu+0bU+HdjLJWS2H4u2rAb88ByzBga470QZB37ZdYOa504YALo+AIQm0wcYTujQ/eY+S+K9WF5hD69l99GH9dJcnjtWp4EMwuMRF/BqeCuo2KKqQ
- huPwaN56dpoI4cG3MdTouaqvcw/BvhRMRtd+j1oAiK35aiqUGTE4c9jAf/TPKYwqjI9IVAsNFd2WC0uzfuzRTY1CGusD0+z02nVirwk7DBJBpgI/mfdLftmt
- J+moSvc1/FTFESHNkJXaPI//tb+In/8VLw/3smEYDVnCQonENosV/dY7eesR1TJQZqF0E9nmDoTsTXr8HowH28mOcnuDxcnE3kKxerAkEYoX47+AsY4=
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ayKj188ngZf8rK0Q@sirena.org.uk>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-The "HPHL/HPHR", "ADCn" and "DMICn" switches are channels of shared
-SoundWire ports, but wcd937x_get_swr_port() reports a per-port flag.
-Once one channel of a port is switched on, its sibling reads back as on
-too:
+On Wed, Dec 16, 2026 at 02:44:39PM +0000, Mark Brown wrote:
+> Hi all,
+> 
+> Today's linux-next merge of the pinctrl-intel tree got a conflict in:
+> 
+>   drivers/pinctrl/intel/pinctrl-intel.c
+> 
+> between commit:
+> 
+>   7f53e2ec00b6f ("pinctrl: intel: Restore HOSTSW_OWN of IRQ-locked GPIO lines on resume")
+> 
+> from the pinctrl tree and commit:
+> 
+>   94849e2fd360d ("pinctrl: intel: Restore HOSTSW_OWN of IRQ-locked GPIO lines on resume")
+> 
+> from the pinctrl-intel tree.
+> 
+> I fixed it up (see below) and can carry the fix as necessary. This
+> is now fixed as far as linux-next is concerned, but any non trivial
+> conflicts should be mentioned to your upstream maintainer when your tree
+> is submitted for merging.  You may also want to consider cooperating
+> with the maintainer of the conflicting tree to minimise any particularly
+> complex conflicts.
 
-  amixer cset name='DMIC0 Switch' on   -> DMIC0 and DMIC1 Switch read "on"
+The below is wrong. I updated the tag, but forgot to update the branch.
+Now my branch is updated.
 
-Setting the other one then looks like a no-op to userspace, and
-"alsactl store" saves both as on.
+> @@@ -1879,7 -1879,6 +1879,6 @@@ static void intel_restore_hostown(struc
+>   	struct device *dev = pctrl->dev;
+>   	const char *dummy;
+>   	u32 requested = 0;
+> - 	unsigned int i;
+>   
+>   	if (padgrp->gpio_base == INTEL_GPIO_BASE_NOMAP)
+>   		return;
+> @@@ -1888,7 -1887,7 +1887,7 @@@
+>   		requested |= BIT(i);
+>   
+>   	/* Lines used as interrupts are not requested, but are saved and restored too */
+> - 	for (i = 0; i < padgrp->size; i++) {
+> + 	for (unsigned int i = 0; i < padgrp->size; i++) {
+>   		if (gpiochip_line_is_irq(&pctrl->chip, padgrp->gpio_base + i))
+>   			requested |= BIT(i);
+>   	}
 
-Keep the switch state per channel instead and return 0 from the put
-handler when the switch does not change.
+The rest is what Linus W. probably may address, I think he should have done it
+already as he pulled my tag.
 
-Some channels share a bit: ADC2 and ADC3 use the same slave channel,
-and so do MBHC and DMIC2, while the board's channel mapping can put
-them on different master channels (or two channels of different slave
-ports on one master channel). When a channel is switched off, only
-clear the slave and master channel bits that no other enabled channel
-still uses.
-
-Fixes: 82be8c62a38c ("ASoC: codecs: wcd937x: add basic controls")
-Signed-off-by: Timo Könnecke <mo@mowerk.net>
----
-
-Notes:
-    Changes in v2:
-    - Keep the switch state per channel instead of reading the slave
-      channel mask: ADC2/ADC3 and MBHC/DMIC2 share a slave channel, so v1
-      skipped wcd937x_connect_port() for the second of them and lost or
-      leaked its master channel bit (Sashiko review).
-    - On switch off, keep the slave and master channel bits another enabled
-      channel still uses.
-    - New subject, as the patch no longer reads the channel mask.
-    - Link to v1: https://lore.kernel.org/all/20261216153011.3599287-1-mo@mowerk.net/
-    
-    The problem was found and the fix written with an AI coding assistant
-    (Claude).
-    
-    Tested on a F(x)tec Pro1-X (SM6115, WCD9370), 7.4-rc5 based, with
-    qcom,tx-port-mapping = <1 1 2 3> and the tx channel mapping of
-    qcm6490-idp:
-    
-    - For each pair of switches on one port (HPHL/HPHR, ADC1/ADC2,
-      ADC2/ADC3, DMIC0/DMIC1, MBHC/DMIC2, DMIC2/DMIC3, DMIC4/DMIC5): both
-      off, A on, B on, A off. Each switch reads back its own state.
-    - With a test-only print of the masks: ADC2 on, ADC3 on gives master
-      channel map 0x3 (v1: 0x2). Switching either of ADC2/ADC3, ADC1/ADC3
-      or MBHC/DMIC2 off, in both orders, keeps the shared slave and master
-      bits until the last of the pair is off.
-
- sound/soc/codecs/wcd937x.c | 38 +++++++++++++++++++++++++++-----------
- sound/soc/codecs/wcd937x.h |  2 +-
- 2 files changed, 28 insertions(+), 12 deletions(-)
-
-diff --git a/sound/soc/codecs/wcd937x.c b/sound/soc/codecs/wcd937x.c
-index 2ae226fbc5d4..9a36d5d6aa46 100644
---- a/sound/soc/codecs/wcd937x.c
-+++ b/sound/soc/codecs/wcd937x.c
-@@ -1217,20 +1217,41 @@ static int wcd937x_connect_port(struct wcd937x_sdw_priv *wcd, u8 port_idx, u8 ch
- 	u8 ch_mask = ch_info->ch_mask;
- 	u8 mstr_port_num, mstr_ch_mask;
- 	struct sdw_slave *sdev = wcd->sdev;
-+	int i;
- 
- 	port_config->num = port_num;
- 
- 	mstr_port_num = sdev->m_port_map[port_num];
- 	mstr_ch_mask = ch_info->master_ch_mask;
- 
-+	wcd->ch_enable[ch_id] = enable;
-+
- 	if (enable) {
- 		port_config->ch_mask |= ch_mask;
- 		wcd->master_channel_map[mstr_port_num] |= mstr_ch_mask;
--	} else {
--		port_config->ch_mask &= ~ch_mask;
--		wcd->master_channel_map[mstr_port_num] &= ~mstr_ch_mask;
-+		return 0;
-+	}
-+
-+	/*
-+	 * Some channels share a slave channel (ADC2/ADC3, MBHC/DMIC2) or a
-+	 * master channel; keep the bits that another enabled channel uses.
-+	 */
-+	for (i = 0; i < WCD937X_MAX_SWR_CH_IDS; i++) {
-+		const struct wcd_sdw_ch_info *other;
-+
-+		if (!wcd->ch_enable[i])
-+			continue;
-+
-+		other = &wcd->ch_info[i];
-+		if (other->port_num == port_num)
-+			ch_mask &= ~other->ch_mask;
-+		if (sdev->m_port_map[other->port_num] == mstr_port_num)
-+			mstr_ch_mask &= ~other->master_ch_mask;
- 	}
- 
-+	port_config->ch_mask &= ~ch_mask;
-+	wcd->master_channel_map[mstr_port_num] &= ~mstr_ch_mask;
-+
- 	return 0;
- }
- 
-@@ -1337,12 +1358,10 @@ static int wcd937x_get_swr_port(struct snd_kcontrol *kcontrol,
- 	struct wcd937x_sdw_priv *wcd;
- 	int dai_id = mixer->shift;
- 	int ch_idx = mixer->reg;
--	int portidx;
- 
- 	wcd = wcd937x->sdw_priv[dai_id];
--	portidx = wcd->ch_info[ch_idx].port_num;
- 
--	ucontrol->value.integer.value[0] = wcd->port_enable[portidx];
-+	ucontrol->value.integer.value[0] = wcd->ch_enable[ch_idx];
- 
- 	return 0;
- }
-@@ -1363,14 +1382,11 @@ static int wcd937x_set_swr_port(struct snd_kcontrol *kcontrol,
- 
- 	portidx = wcd->ch_info[ch_idx].port_num;
- 
--	enable = ucontrol->value.integer.value[0];
-+	enable = !!ucontrol->value.integer.value[0];
- 
--	if (enable == wcd->port_enable[portidx]) {
--		wcd937x_connect_port(wcd, portidx, ch_idx, enable);
-+	if (enable == wcd->ch_enable[ch_idx])
- 		return 0;
--	}
- 
--	wcd->port_enable[portidx] = enable;
- 	wcd937x_connect_port(wcd, portidx, ch_idx, enable);
- 
- 	return 1;
-diff --git a/sound/soc/codecs/wcd937x.h b/sound/soc/codecs/wcd937x.h
-index af217eae493e..ba1080eea81d 100644
---- a/sound/soc/codecs/wcd937x.h
-+++ b/sound/soc/codecs/wcd937x.h
-@@ -515,7 +515,7 @@ struct wcd937x_sdw_priv {
- 	struct sdw_stream_runtime *sruntime;
- 	struct sdw_port_config port_config[WCD937X_MAX_SWR_PORTS];
- 	struct wcd_sdw_ch_info *ch_info;
--	bool port_enable[WCD937X_MAX_SWR_CH_IDS];
-+	bool ch_enable[WCD937X_MAX_SWR_CH_IDS];
- 	unsigned int master_channel_map[SDW_MAX_PORTS];
- 	int active_ports;
- 	int num_ports;
 -- 
-2.56.1
+With Best Regards,
+Andy Shevchenko
+
 
