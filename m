@@ -1,50 +1,49 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=117.135.210.3
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=13.77.154.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797383447;
-	b=hAkZLu+4vRwDpqz8Vn3JucvkoznlNXjcBPWIrX4xFUeBiF9qrR1Rq2Y4JRGQmmhKFSl/
-	 JYdSQIrx/tz5fEGPbSWc9CmRAKkrXsyrGf1pt8j+nHMq5cVJprfoxQqy+XrNU302XpHht
-	 5njqRgiTRawzO6Ctty/u0qz5kS8cNtyThc4IMgGFu+gz2rdqX3EQbwwAnimJJlujrJ8mX
-	 RqkwEokB3wP+yAcjcWv90fIIq0bxhi2LJi0oiPsp3E/IAMNsNB6u32MGGWBHEsLwfHtu4
-	 0pm0J7B3gg7kVy+bXR4lcKhw+VK+d3dLgC0wRyrxRCKFEqbMa0RlPblNad+6Q9KMHYg==
+	t=1797383518;
+	b=HonjtoVAHZyPlmb8nPYAhAkhaAwSgvn3mXxnkps8KI2PYM8uFTwbYTVub/uUehLgdOG/
+	 /z8Ef8sYpiKfR/GmqwAj8eRSWtKnXSf4/j/nwPjYrDAV1ZVPS++rjCz4M5zohBUcFjyFR
+	 YJvtbg4U0IkHe7GjgVAZjCb/l/Gb8CEmpeNk7KRCqRAErcQ125yNRgEQcFj9te5MoraD5
+	 sXeDgWAKzoyvjGthAJjSbB1hPb4dzoIrXWkRv4XpL7FbQsyUXa14tJyEEGCbmVSBelDBW
+	 VRoOwFXkYMtwVKZObjxErscQ/jo+C2GiyE9cKuP1XZMB21pHzTPM68L8ObpA6ajPyGQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797383447;
-	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:X-CM-TRANSID:
-	 X-Coremail-Antispam:X-Originating-IP:X-CM-SenderInfo;
-	bh=e4FEFIo86gFkGIJ/Rt++Sy77+WWMcvoWm+Qt284jbqw=;
-	b=BZDOxpy8TXvxQrKtoSDmZJq0LSCo+gDqE7z6BkcyRAja/n7mSpXQshPG67rcBN4HjzUW
-	 pZ3d63XeBA71oEmpD95pq5lCZTQPmlhPm0rQ/NXsU+tjEDA2jptRAEZnjO8N3uqgf73Ht
-	 B5AXKk1nhJFm16XajNPfTEHCxE1RU61d9ZyRpD6KCIq6ico03w1lA8GTEYT4QqqvQ6MGO
-	 ldgUCfmDDazJt5mtbQHtPJ3oMG/ttmPDxWXo9MPaRzwJt8U+0Hb8IyiPZKLJGv9y8YTqz
-	 sMUgw2h6fsYRfptHtXzvKcP7Me6p2cpMBSN6VC/T/WzvVD7+7hJvSXm+MsmLULI2TSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797383518;
+	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:Content-Language:To:Cc:References:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding:X-Spam-Status:
+	 X-Spam-Checker-Version;
+	bh=whnLDRS3MwQaXuWq2FsvD+trM7OPsVc0LEw9OyXr0JE=;
+	b=AmO+H2PTTuHzf1PX08Buon527WnUFMRpgsC7AqFxdOsW4+oMFP5BP7c7SMsacog33Vej
+	 n5mg4tN687lEWRjyeXFQErGgOkG6GIZIxSeVTkDmDbAYLM1hjOsoSjTWMc1XDqtXfPQws
+	 wMZjMKxZ1+c5yPMSBf1InWTqYAQUSuAQaKUXxvWCLYeQeo/a0kcX8rVV8qBSgyfNKWU2Y
+	 AGlaFrBG4eWCLUPY9XWBNTa1n8iF+i0MpH0JtAumeKjetvtdUndR0VCRA8h2f0EuT6fLL
+	 f5UMFQh8JhRvGTExYmMkTnnIo7JNPXYposYVHW1QRMJULfItfCYNJ6IABVIR1gSq/Nw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=163.com;
-	spf=pass smtp.mailfrom=163.com;
-	dkim=pass header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lTvwWNXR;
-	arc=none smtp.remote-ip=117.135.210.3
-Received: from m16.mail.163.com (m16.mail.163.com [117.135.210.3])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E34B2606A31D;
-	Wed, 16 Dec 2026 01:10:45 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E34B2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=163.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=163.com
+	dmarc=pass header.from=linux.microsoft.com;
+	spf=pass smtp.mailfrom=linux.microsoft.com;
+	dkim=pass header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b="God/h2Z6";
+	arc=none smtp.remote-ip=13.77.154.182
+Received: from linux.microsoft.com (linux.microsoft.com [13.77.154.182])
+	by smtp.subspace.kernel.org (Postfix) with ESMTP id 448D3606A31D;
+	Wed, 16 Dec 2026 01:11:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 448D3606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.microsoft.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.microsoft.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=163.com header.i=@163.com header.a=rsa-sha256 header.s=s110527 header.b=lTvwWNXR
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=163.com;
-	s=s110527; h=Message-ID:Date:MIME-Version:Subject:To:From:
-	Content-Type; bh=e4FEFIo86gFkGIJ/Rt++Sy77+WWMcvoWm+Qt284jbqw=;
-	b=lTvwWNXRkqtfDSkN4+lmWV0cYlYLI4T9QC35SkN1nBclrQAN2bob3TXOPmxxPe
-	eSHIrwlxS43JVBKP303o1YJkZ5FMLd+g9PVZzkvSvgXiA812j0nlNkrvfZGbMKBt
-	pngj6z0YtBrWp/muF7CuH2eePKXM9va0zSEzGOkIlp98E=
-Received: from [IPV6:2409:8900:1e87:de41:1d6b:232f:3a97:dae5] (unknown [])
-	by gzsmtp5 (Coremail) with SMTP id QCgvCgCHtaQA5SFr9gQgMA--.6003S2;
-	Wed, 16 Dec 2026 09:10:26 +0800 (CST)
-Message-ID: <13a81f99-d284-4b49-9b03-e0d1c7325ba4@163.com>
-Date: Wed, 16 Dec 2026 09:10:23 +0800
+	dkim=pass (1024-bit key) header.d=linux.microsoft.com header.i=@linux.microsoft.com header.a=rsa-sha256 header.s=default header.b=God/h2Z6
+Received: from [192.168.0.88] (192-184-212-33.fiber.dynamic.sonic.net [192.184.212.33])
+	by linux.microsoft.com (Postfix) with ESMTPSA id D11BF20B716D;
+	Tue, 15 Dec 2026 17:11:56 -0800 (PST)
+DKIM-Filter: OpenDKIM Filter v2.11.0 linux.microsoft.com D11BF20B716D
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linux.microsoft.com;
+	s=default; t=1797383517;
+	bh=whnLDRS3MwQaXuWq2FsvD+trM7OPsVc0LEw9OyXr0JE=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To:From;
+	b=God/h2Z6nPKO1IJej/H2cDyQTVSNup2zPiUBhwAhSRshOcpFpAQoGlzgdmHTECYpR
+	 VUa4sFuFtHZyuj37Xq7dZQuffasqLOhBUiwcZ2nqr6pX9k41nCRsa1aqvF548hm53Z
+	 zuUB3Ku3p9JP300PcSHa8Uhzb2WHSVHg3RTtujjE=
+Message-ID: <a4b9d0fe-7966-dc9b-6cdd-684c74fb3130@linux.microsoft.com>
+Date: Tue, 15 Dec 2026 17:11:56 -0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,99 +53,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] ntfs: require ownership for system xattr changes
-To: Forest Huang <foresthhys@163.com>, Namjae Jeon <linkinjeon@kernel.org>
-Cc: Hyunchul Lee <hyc.lee@gmail.com>, Hongling Zeng
- <zenghongling@kylinos.cn>, ntfs@lists.linux.dev,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-References: <20261215162040.4109321-1-foresthhys@163.com>
+User-Agent: Mozilla/5.0 (X11; Linux x86_64; rv:91.0) Gecko/20100101
+ Thunderbird/91.13.1
+Subject: Re: [PATCH v2 2/2] arm64: hyperv: Handle hypercall timeouts in CCA
+ Realms
 Content-Language: en-US
-From: liubaolin <liubaolin12138@163.com>
-In-Reply-To: <20261215162040.4109321-1-foresthhys@163.com>
+To: Kameron Carr <kameroncarr@linux.microsoft.com>,
+ Haiyang Zhang <haiyangz@microsoft.com>, Wei Liu <wei.liu@kernel.org>,
+ Dexuan Cui <decui@microsoft.com>, Catalin Marinas <catalin.marinas@arm.com>,
+ Will Deacon <will@kernel.org>, Mark Rutland <mark.rutland@arm.com>,
+ Michael Kelley <mhklinux@outlook.com>
+Cc: linux-hyperv@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
+ linux-kernel@vger.kernel.org
+References: <20261214-hv-rsi-hypercall-timeout-v2-0-872d382a3fe4@linux.microsoft.com>
+ <20261214-hv-rsi-hypercall-timeout-v2-2-872d382a3fe4@linux.microsoft.com>
+From: Mukesh R <mrathor@linux.microsoft.com>
+In-Reply-To: <20261214-hv-rsi-hypercall-timeout-v2-2-872d382a3fe4@linux.microsoft.com>
 Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
-X-CM-TRANSID:QCgvCgCHtaQA5SFr9gQgMA--.6003S2
-X-Coremail-Antispam: 1Uf129KBjvJXoWxGF1DCrW5XFWxAr45KFy8Xwb_yoW5AF4rpF
-	ZYyFn8Kw4UKr4Ik3Z29F4jvay09r1kC3yUGF98X34vy3WDX34fKr9agryjvwnrJryfWan8
-	XF4UX3y7W3yYvaDanT9S1TB71UUUUU7qnTZGkaVYY2UrUUUUjbIjqfuFe4nvWSU5nxnvy2
-	9KBjDUYxBIdaVFxhVjvjDU0xZFpf9x07UTKZAUUUUU=
-X-CM-SenderInfo: xolxutxrol0iasrtmqqrwthudrp/xtbC6QKcZ2sh5QIDkwAA3t
+Content-Transfer-Encoding: 7bit
 
+On 12/14/26 15:25, Kameron Carr wrote:
+> Typically when a hypercall runs for too long, Hyper-V returns to the
+> guest without advancing the guest's program counter. The guest
+> re-executes the hypercall after handling any pending interrupts, and the
+> hypercall continues where it left off.
+> 
+> This is not possible in CoCo VMs, where Hyper-V cannot control the
+> guest's program counter. Hyper-V instead returns HV_STATUS_TIMEOUT, and
+> the guest must reissue the hypercall. Currently, hv_rsi_host_call()
+> returns the timeout to its caller as an error which could result in a
+> BUG_ON(), etc.
+> 
+> Make hv_rsi_host_call() implement the same timeout handling logic as TDX
+> and SEV-SNP hypercalls. Interrupts must be disabled, because the caller
+> is using the CPU's rsi_host_call structure.
+> 
+> Suggested-by: Michael Kelley <mhklinux@outlook.com>
+> Suggested-by: Mukesh R <mrathor@linux.microsoft.com>
+> Signed-off-by: Kameron Carr <kameroncarr@linux.microsoft.com>
 
+Reviewed-by: Mukesh R <mrathor@linux.microsoft.com>
 
-在 2026/12/16 00:20, Forest Huang 写道:
-> ntfs: require ownership for system xattr changes
-> 
-> The VFS delegates permission checks for system.* xattrs to the
-> filesystem.  The in-tree NTFS catch-all xattr handler accepts
-> system.* attributes without checking ownership or capability, and
-> clearing the NTFS read-only flag also sets POSIX write bits in the
-> inode mode.  An unrelated user can therefore change a 0444 file to
-> 0666 and modify it.
-> 
-> An earlier submission proposed the same ownership check for
-> system.dos_attrib and system.ntfs_attrib*.  Those three attributes
-> update the NTFS file attributes directly, but other system.* names
-> still pass through the same unauthenticated handler. These names
-> represent filesystem metadata and cannot be handled as unprivileged
-> attribute writes.
-> 
-> Apply the authorization check in ntfs_setxattr() before interpreting
-> any system.* name.  Reject the update with -EPERM unless
-> inode_owner_or_capable(idmap, inode) succeeds, which permits the
-> metadata owner or a caller with CAP_FOWNER.  The normal setattr path
-> already performs this authorization.
-> 
-> Fixes: fc053f05ca282 ("ntfs: add reparse and ea operations")
-> Link: https://lore.kernel.org/all/20260820073902.136352-1-zenghongling@kylinos.cn/
-> Cc: stable@vger.kernel.org
-> 
-> Signed-off-by: Forest Huang <foresthhys@163.com>
-> 
 > ---
-> Environment:
-> - Base commit: 0c2bc7e77f8a46125d6da37a048612fe7dd4be24
-> - Kernel: Linux 7.4.0-rc7, x86-64.
-> - Compiler: GCC 14.2.0.
+>   arch/arm64/hyperv/hv_core.c | 25 ++++++++++++++++++++++---
+>   1 file changed, 22 insertions(+), 3 deletions(-)
 > 
-> Testing:
-> - Unpatched: uid 1000 changed a root-owned 0444 file to mode 0666.
-> - Patched: the xattr write was rejected and the file stayed 0444.
-> 
-> Reproducer and logs:
-> https://gist.github.com/ForestHYS/1bff3471e024ed20dcebd66dd2c40d55
-> 
-> The patch was prepared with assistance from DeepSeek.
-> 
-> diff --git a/fs/ntfs/ea.c b/fs/ntfs/ea.c
-> index 68397b2a4..ec4b4ae57 100644
-> --- a/fs/ntfs/ea.c
-> +++ b/fs/ntfs/ea.c
-> @@ -922,6 +922,15 @@ static int ntfs_setxattr(const struct xattr_handler *handler,
->   	if (ntfs_is_reserved_lxattr(name) && !capable(CAP_SYS_ADMIN))
->   		return -EPERM;
->   
-> +	/*
-> +	 * VFS leaves authorization of system.* attributes to the filesystem.
-> +	 * Changing system attributes can alter file flags and POSIX write
-> +	 * permissions, so require metadata ownership or CAP_FOWNER.
-> +	 */
-> +	if (!strncmp(name, XATTR_SYSTEM_PREFIX, XATTR_SYSTEM_PREFIX_LEN) &&
-> +	    !inode_owner_or_capable(idmap, inode))
-> +		return -EPERM;
+> diff --git a/arch/arm64/hyperv/hv_core.c b/arch/arm64/hyperv/hv_core.c
+> index b8eff75..f041a2f 100644
+> --- a/arch/arm64/hyperv/hv_core.c
+> +++ b/arch/arm64/hyperv/hv_core.c
+> @@ -29,16 +29,35 @@
+>    * Must be called with interrupts disabled, so that @hostcall cannot be
+>    * reused by an interrupt handler on this CPU.
+>    *
+> + * Hyper-V may return HV_STATUS_TIMEOUT, then the hypercall must be
+> + * reissued.
+> + *
+>    * Return: the hypercall status
+>    */
+>   static u64 hv_rsi_host_call(struct rsi_host_call *hostcall)
+>   {
+> +	u64 control = hostcall->gprs[1];
+> +	u64 status;
 > +
->   	if (!strcmp(name, SYSTEM_DOS_ATTRIB)) {
->   		if (sizeof(u8) != size) {
->   			err = -EINVAL;
-
-Looks good to me, thanks.
-Tested on ntfs-next and with the patch:
-as uid 1000 I could set and clear the read-only flag on a root-owned
-file and then write into it.
-With the patch both setxattr() calls fail with EPERM,and the owner and
-root are not affected.
-
-Reviewed-by: Baolin Liu <liubaolin@kylinos.cn>
-Tested-by: Baolin Liu <liubaolin@kylinos.cn>
+>   	lockdep_assert_irqs_disabled();
+>   
+> -	if (rsi_host_call(virt_to_phys(hostcall)) != RSI_SUCCESS)
+> -		return HV_STATUS_INVALID_HYPERCALL_INPUT;
+> +	for (;;) {
+> +		if (rsi_host_call(virt_to_phys(hostcall)) != RSI_SUCCESS)
+> +			return HV_STATUS_INVALID_HYPERCALL_INPUT;
+>   
+> -	return hostcall->gprs[0];
+> +		status = hostcall->gprs[0];
+> +		if (!hv_result_timeout(status))
+> +			return status;
+> +
+> +		if (hv_repcount(control)) {
+> +			control &= ~HV_HYPERCALL_REP_START_MASK;
+> +			control |= (u64)hv_repcomp(status) <<
+> +				   HV_HYPERCALL_REP_START_OFFSET;
+> +		}
+> +
+> +		hostcall->gprs[0] = HV_FUNC_ID;
+> +		hostcall->gprs[1] = control;
+> +	}
+>   }
+>   
+>   /*
+> 
 
