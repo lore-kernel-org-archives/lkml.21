@@ -1,86 +1,61 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.230.199
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797411318;
-	b=AN9zzMDdsUDtO3jWw6A9YLCW+fKBsTbE2b/GGVlYnyRs5AXkKiQ7HFqfHjhG4tnvhfBe
-	 Wf7WEZ8uYSIP497xSaq7qmSL5ml9GJF59Kqj93687nmh5SaAfRvf5dx++L+w8YtAmVjIz
-	 pjGY417hpE+ECleWlDI/hHaKmPlAfF/6LZzv4q8ePwp3oleAOxV1C4d7JAwjcDNRLt2Hz
-	 dTyL0fCDVruOYw38wFJpQDmQuMI9lXkQugbTPzgDFNUj3xvseSyH0qKUNHZ5hfmSIgVSG
-	 pMJN6MsDOKuW2pd1LcBNFNCaUczO6fUz0HEX/JmrOcLpxYsrSB33wGar6u9EUvDKhVA==
+	t=1797411328;
+	b=mDh+D45kZdnOl9QlgUzpiA1A9qIHqhDCh2hVTQ4CcV46sPbXxpzBBbHVvmiUhm58gdNu
+	 0L7vWHhwUQqT4lLfc0vliK0P6HVlY7QH/u5qmUZFzNTWTrQ5ut1gDGkpqx2DMouGCv4so
+	 bNiVb9cOtTYFmZj/R5A96qoqqQA0+RkLFDyv4XxSmPutz9/z8l7U8s6dHebNm9QkqArhL
+	 HWr1H3F7wuyZLIJR5CnIb03KpI17mC3+iuxR3ny/PkGOg+lff3VqnclGjPNCrjly6H+ie
+	 Q200vhcgVnI/SsnhHNwUCacNTGzv7WF850Tt8VE5pCzV8ygZ0XTYYgfwUDd/kpHPRSA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797411318;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Mime-Version:Content-Transfer-Encoding:Content-Type:Date:Message-Id:
-	 Subject:From:To:Cc:X-Mailer:References:In-Reply-To;
-	bh=T1Z46j7rgjf3Vbrckws7oL4mmccH02MJ83ovEZbzlA8=;
-	b=pyVv2fPrAWWPSxEYrfEi1/rVJ9E9vnbLJLgOSRU7pmKLGyd6uoFSb0ButSQuFjLEW742
-	 s5FsHZB2aYXAWfLBIuQbrG5VAbWawCzbewDm9nK4DAwcscN6bxQvdXc8jfjc4zImOnBNm
-	 s1e6VZyI6xPGp1+pKiMj/8+O2sy5binjPuWIO9MW+E60m6OT85JTA2NYb1XLvnQWRyUgu
-	 utNNWyhOnaj84yAubomdpA6/1ViALQED/lBD5PS6H0WN0w7vHdF4Pg7Rj9oyBBNppUVi9
-	 ArDDUvam8e8JOsCb5qO/lJkC8sv9XMT3WHEWF/UhkrDi4urfB79Ypt3JIjavqMqkylw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797411328;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=x5vcKfSyU8S2Iufe7EXRMRD6paRMpMyxQ9nLr4m67e4=;
+	b=kwxlf0z9tWQuLfjUdcG7YaxqOsJwaCEoqyM0+j528Fz9asQKWv53cP6y/AAzz/a0txzA
+	 zUIzUrBlm7IcGQLuiDLw1apUqLCOKPhrWZNtbMXtGvdZ3y6hXBSQF6snZYxMtBorzhuSM
+	 74J4kx60rp8se8QZkpW+HPd4ebVBSSgGLE3z0nnAxtMcrnqqxy8TFg4K2EjcNRAc4QCvp
+	 E/dbBy+4VHgq6j3g109KXXkUsEyDEqPiz0OicgBsRosgW4R8G18OpEw6DnowC+o4xGNCD
+	 VNjspDAdayq2SxVGybrw8+4cDpNrRGi8YXzHWA2qqovsN+rgYQOgcuH2F1GGdx1IfrQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LwiBOHBH;
-	arc=none smtp.remote-ip=74.125.230.199
-Received: from mail-qk2-f7.google.com (mail-qk2-f7.google.com [74.125.230.199])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOHsBXqk;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 86F11606A322
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:55:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 86F11606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 576E9606A31F;
+	Wed, 16 Dec 2026 08:55:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=LwiBOHBH
-Received: by mail-qk2-f7.google.com with SMTP id af79cd13be357-945f95a738bso89179385a.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:55:17 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797411316; x=1798016116; darn=vger.kernel.org;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:from:to:cc
-         :subject:date:message-id:reply-to:content-type;
-        bh=T1Z46j7rgjf3Vbrckws7oL4mmccH02MJ83ovEZbzlA8=;
-        b=LwiBOHBHlQMRwMNwytrdSFJtFK3Nxcq+EIWsvYfmLm+2W0n4yiBySR2Dp5BPPz1k81
-         lfv4UubPGzWCIIMF/0wYPWW28KyeMbi21yE+J+rHSoytypcU6hpnQgA0BBjzdelqqiyd
-         lr2jVPo2fHrSZFskk/uzUVlo07UxjQqN60OZKXix85WsifR1ZemgE7vjXsg41xWDaov0
-         /GmG7EXtwTp4KIRssHbO3p0Q6+dpf0eA1hKfdtwP3sOkW1ZUYgzzzkY0SWeZKt04rggL
-         vk9XXQGr1owgacySplZnldpUtI5V1YYKCTXs+Q53O9Uwy6EOgedBFNaafJKAhJ0PN/pU
-         sVfg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797411316; x=1798016116;
-        h=in-reply-to:references:cc:to:from:subject:message-id:date
-         :content-type:content-transfer-encoding:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T1Z46j7rgjf3Vbrckws7oL4mmccH02MJ83ovEZbzlA8=;
-        b=msszHluAVeRD5N9eqFMwSNWx3gPFak1ABCyq/ijzYL0ObB8jSicsJ6oHwUuQ+/y1i2
-         UNtgdD2oAzoTcIouhmMUEAdQvbXCMgFHxbAlItemj84oQoCJ2v2VoAngJmQsS7ABQySK
-         0mPRyd0F8JbyrkGCrjeTHZM19A8RMst6v48B4yZgGsaJMh3BFn/nlYH9lQxdjAPSEto7
-         Cwh4utrDfa6OjI+a/zzNFyuTHyOE+QrkDak7kno4unBd6CWlPZYIJ1MlaCwR9TwJpjFz
-         V29OSpHOGxJtnTWCsTntEKYLhfP0CPdBAr1AHU0XhJPaAgy9O1r/75qMN9eQZOrzLr0a
-         hvgQ==
-X-Forwarded-Encrypted: i=1; AL+hErHugEaFyoXDCIEDfBafj1UHYH9rmqNkpMO8Om9H/E0yRyiRimUxdIHyDGXfFwMKKQVq7AaRaY5ehcs4fc0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHahy4/gnSQZ/J8uh1kCAkyLSt9UbWrkNiu7EdMFM+Q8zH7yLid
-	gofPmmmp36YVypXjXfLjiUw0PLrqJznCgKNaW26oHnQFxpe+Uzb23eCT
-X-Gm-Gg: AZFdTZefADPLEN7O70Rwmdhd6zLp7P89212A7qtVEAEb13gsouw6jyxQgHUp+T6qZkl
-	rCfEd+jOXFFTodUKfvGNnVxFKl8NcWMUuMdtJ03UuCRQzZ1E35G6EQVVlQ8qe5sHO+RAdfNmqLn
-	3s9CduqKxeHMClmod/Wxz9glvw26ETPk6U1/eQ31oidGbbQAxlUX+7GcT/mSwWhr3eDx+z5LNVU
-	tMiG8ubfP5Z5tjDBG9aQFuN7INt6HOp7tS7qFEKuucnzRah8XiU8IRNXLIP3EZ4H8Q/lDAme3io
-	27fELoVdWtSKUX+b5TQxg1RaWUM9bcVdU4pF7aBtiec4EF6gJ3yy64qKYCUvaYJmZRMdfqPvh7I
-	6JO0jFAxlSEV4/wjIAT+8CrS6ZcIHgJ0CA9d00PN1TspezIgWe67B7iUL83JoH6Jis8h/knHnxE
-	D32HJm1uf5Uqf/eI6EWVoOO55twdGM8behHVsqod8TaOa6vnXU0afrbcWU8/1nXv6/bB9RUMjp0
-	qctSZS814zWYE71Bje6IaYQ32j1nwExhmB+TfxBrYjGEju9ekybObFQsOcxJRLkmdNgkV2l6UW1
-	dsAEkYosU1XOu76pvu/BuC8YKZWUOm4cQorgljF3TFx4gvERzV3EQ/IC+DNVl0v6038TM8nZWak
-	G8/5ulHpXxLL4UqTKk5ldKBfyIqUuowCntribeMET63BcBebwvtTmEP/xs9OLipoYdAyBzMCK1S
-	cbjXw=
-X-Received: by 2002:a05:620a:414d:b0:94a:96e:82b with SMTP id af79cd13be357-94d485ae24fmr364563385a.51.1797411316400;
-        Wed, 16 Dec 2026 00:55:16 -0800 (PST)
-Received: from localhost ([2a03:2880:10ff:73::])
-        by smtp.gmail.com with ESMTPSA id af79cd13be357-94d82361c3csm88263285a.39.2026.12.16.00.55.14
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 00:55:15 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ZOHsBXqk
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 13C1B1F00936;
+	Wed, 16 Dec 2026 08:55:26 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797411328;
+	bh=x5vcKfSyU8S2Iufe7EXRMRD6paRMpMyxQ9nLr4m67e4=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ZOHsBXqkiEkfE/msj/0VY1GKRlT/wzVxy6nPo9d/T1tZ+rymq16cURFsrSbJf038r
+	 1y07WhwPR3cEgMx+TQSqWVcjUumhZZ7cVbY+Bu+INEYS0e+RJmd7aN5USi2LPh8K/r
+	 te1yg6bZ9O10TAiZxexzh2LK2t3hbnCOtc+UMo/uTDNTvrvovilzNSEyza6dj4DF95
+	 Hyqv03pipxFy+qMTxAkb233fv+WL4WCuMAiK/QTsIrYIZB0/3SdkKd+hZufW9lCdC4
+	 wWSv61Q+SWDeiTnsixQs0brQ94y6dE5vvokOgRcTokgghri7If8AKyfIg6pzin3zok
+	 81Acb8OMqXheQ==
+Date: Wed, 16 Dec 2026 09:55:24 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Roman Linev <admin@mswin.me>
+Cc: andersson@kernel.org, konradybcio@kernel.org, abelvesa@kernel.org, 
+	robh@kernel.org, krzk+dt@kernel.org, conor+dt@kernel.org, 
+	linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	lumag@kernel.org, jonathan@marek.ca, freedreno@lists.freedesktop.org, 
+	robin.clark@oss.qualcomm.com, dri-devel@lists.freedesktop.org, abhinav.kumar@linux.dev, 
+	jesszhan0024@gmail.com, sean@poorly.run, marijn.suijten@somainline.org, 
+	maarten.lankhorst@linux.intel.com, mripard@kernel.org, tzimmermann@suse.de, airlied@gmail.com, 
+	simona@ffwll.ch
+Subject: Re: [PATCH v2 2/2] arm64: dts: qcom: sc8180x: Select the v4.0 DSI
+ PHYs
+Message-ID: <20261216-sassy-delectable-griffin-f9c09a@quoll>
+References: <20261213102549.870390-1-admin@mswin.me>
+ <20261215115827.1302369-1-admin@mswin.me>
+ <20261215115827.1302369-3-admin@mswin.me>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,117 +64,57 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-Content-Transfer-Encoding: quoted-printable
-Content-Type: text/plain; charset=UTF-8
-Date: Wed, 16 Dec 2026 09:55:14 +0100
-Message-Id: <DNM14UH7JKGE.1887S3BQ503S2@gmail.com>
-Subject: Re: [PATCH 12/13] bpf: Add the css_proc iterator and drop
- CSS_TASK_ITER_PROCS from css_task
-From: "Kumar Kartikeya Dwivedi" <memxor@gmail.com>
-To: "Tejun Heo" <tj@kernel.org>, "Johannes Weiner" <hannes@cmpxchg.org>,
- =?utf-8?q?Michal_Koutn=C3=BD?= <mkoutny@suse.com>
-Cc: <cgroups@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
- <linux-mm@kvack.org>, <bpf@vger.kernel.org>,
- <linux-fsdevel@vger.kernel.org>, "Oleg Nesterov" <oleg@redhat.com>, "Zhan
- Xusheng" <zhanxusheng@xiaomi.com>, "Zhan Xusheng"
- <zhanxusheng1024@gmail.com>, "Alexei Starovoitov" <ast@kernel.org>, "Daniel
- Borkmann" <daniel@iogearbox.net>, "Andrii Nakryiko" <andrii@kernel.org>,
- "Eduard Zingerman" <eddyz87@gmail.com>, "Chuyi Zhou"
- <zhouchuyi@bytedance.com>
-X-Mailer: aerc 0.22.0
-References: <20261215205342.1042564-1-tj@kernel.org>
- <20261215205342.1042564-13-tj@kernel.org>
-In-Reply-To: <20261215205342.1042564-13-tj@kernel.org>
+MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
+Content-Disposition: inline
+In-Reply-To: <20261215115827.1302369-3-admin@mswin.me>
 
-On Tue Dec 15, 2026 at 9:53 PM CET, Tejun Heo wrote:
-> A walk of a css's tasks with CSS_TASK_ITER_PROCS returns the thread group
-> leaders in it, and that is how cgroup.procs and the memcg OOM killer list=
-ed
-> processes. It is wrong for a process which is migrated while its leader i=
-s
-> exiting. The leader is left behind, so the process is found in the old
-> cgroup and not where its threads run.
->
-> cgroup now tracks which css_set a process belongs to through its
-> signal_struct, and the kernel users walk processes with css_proc_iter.
-> CSS_TASK_ITER_PROCS is going away, and the following patch removes it. Th=
-e
-> css_task BPF iterator takes the flag, has the same problem, and is its la=
-st
-> user. Keeping it would also mean keeping css_set->dying_tasks, which hold=
-s
-> exited tasks only so that a walk can find a dead leader with live threads=
-.
->
-> Add the css_proc open-coded iterator on top of css_proc_iter. It yields t=
-he
-> signal_struct of each process, as the leader may be gone, and
-> bpf_task_from_signal() returns the leader of one if it is still there. Th=
-e
-> iterator takes css_set_lock like css_task does and is allowed in the same
-> program types.
->
-> The css_task iterator no longer takes any flags. bpf_for_each() ignores a
-> failing constructor, so a loop which passes CSS_TASK_ITER_PROCS would
-> silently run zero times if the flag were only rejected at run time. Have =
-the
-> verifier reject it so that such a program fails to load with a message wh=
-ich
-> points to css_proc. The selftests are the only users in the tree and are
-> converted.
->
-> v2: Mark the flags precise so that state pruning can't skip the check.
->
-> Signed-off-by: Tejun Heo <tj@kernel.org>
-> Tested-by: Zhan Xusheng <zhanxusheng@xiaomi.com>
-> Cc: Oleg Nesterov <oleg@redhat.com>
-> Cc: Alexei Starovoitov <ast@kernel.org>
-> Cc: Daniel Borkmann <daniel@iogearbox.net>
-> Cc: Andrii Nakryiko <andrii@kernel.org>
-> Cc: Eduard Zingerman <eddyz87@gmail.com>
-> Cc: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-> Cc: Chuyi Zhou <zhouchuyi@bytedance.com>
+On Tue, Dec 15, 2026 at 02:58:27PM +0300, Roman Linev wrote:
+> Describe both SC8180X DSI PHYs as v4.0, as identified by the
+> downstream SDMshrike device tree.
+> 
+> The generic qcom,dsi-phy-7nm compatible selects the v4.1
+> configuration in the MSM DSI PHY driver. On the Huawei MateBook E
+> Go LTE (gaokun2), this results in a noisy image despite both DSI
+> hosts binding and the CRTC being active.
+> 
+> Use qcom,dsi-phy-7nm-8150 for both PHYs to select the existing
+> v4.0 configuration. This restores readable display output at
+> 1600x2560 at 60 Hz.
+> 
+> Fixes: 494dec9b6f54 ("arm64: dts: qcom: sc8180x: Add display and gpu nodes")
+> Link: https://github.com/yhnu/op7t/blob/611f5f8640441eb3a9da8409017f96d5b84443bb/blu7t/op7-r70/arch/arm64/boot/dts/qcom/sdmshrike-sde.dtsi#L545-L583
+> Signed-off-by: Roman Linev <admin@mswin.me>
 > ---
-> [...]
->
->  	return func_id =3D=3D special_kfunc_list[KF_bpf_obj_new] ||
-> @@ -14884,19 +14895,38 @@ static int process_kf_arg_ptr_to_rbtree_node(st=
-ruct bpf_verifier_env *env,
->   * Any sleepable progs are also safe since bpf_check_attach_target() enf=
-orce
->   * them can only be attached to some specific hook points.
->   */
-> -static bool check_css_task_iter_allowlist(struct bpf_verifier_env *env)
-> +static int check_css_task_iter_allowlist(struct bpf_verifier_env *env,
-> +					 struct bpf_call_arg_meta *meta)
->  {
->  	enum bpf_prog_type prog_type =3D resolve_prog_type(env->prog);
-> +	bool is_task =3D is_bpf_iter_css_task_new_kfunc(meta);
-> +	int err;
-> +
-> +	/* bpf_for_each() ignores a failing constructor, deny the flags here */
-> +	if (is_task) {
-> +		if (!tnum_equals_const(cur_regs(env)[BPF_REG_3].var_off, 0)) {
-> +			verbose(env, "css_task_iter no longer supports CSS_TASK_ITER_PROCS an=
-d CSS_TASK_ITER_THREADED, use css_proc_iter\n");
-> +			return -EINVAL;
-> +		}
+> An OpenAI coding assistant compared the sources, prepared this patch
+> and message, and ran the automated follow-up test.
+> 
+> The visual comparison used an out-of-tree board DT on v7.4-rc3.
+> A follow-up RAM boot used this patch unchanged on linux-qclaptops
+> b46f2b89ca3d with both board PHY overrides removed. Both PHY nodes
+> matched the patched Qualcomm tree byte for byte. The live DT showed
+> qcom,dsi-phy-7nm-8150 on both PHYs and DRM reported DSI-1 connected
+> and enabled at 1600x2560, 60 Hz. The second run did not independently
+> verify the image on the panel.
+> 
+> A probe-time PLL lock warning remained during the visual comparison.
+> 
+>  arch/arm64/boot/dts/qcom/sc8180x.dtsi | 4 ++--
+>  1 file changed, 2 insertions(+), 2 deletions(-)
+> 
+> diff --git a/arch/arm64/boot/dts/qcom/sc8180x.dtsi b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
+> --- a/arch/arm64/boot/dts/qcom/sc8180x.dtsi
+> +++ b/arch/arm64/boot/dts/qcom/sc8180x.dtsi
+> @@ -3183,7 +3183,7 @@
+>  			};
+>  
+>  			mdss_dsi0_phy: phy@ae94400 {
+> -				compatible = "qcom,dsi-phy-7nm";
+> +				compatible = "qcom,dsi-phy-7nm-8150";
 
-I think here additionally, need to check that R3 is a scalar, otherwise
-mark_chain_precision() will hit WARNING.
+So this should rather be qcom,sc8180x-dsi-phy-7nm + qcom,dsi-phy-7nm-8150
 
-Instead of tnum_equals_const(), we can do:
-if (!bpf_register_is_null(&cur_regs(env)[BPF_REG_3])) {
 
-After fixing that, you can add:
+Best regards,
+Krzysztof
 
-Acked-by: Kumar Kartikeya Dwivedi <memxor@gmail.com>
-
-> +		/* the check relied on the value, keep pruning from losing it */
-> +		err =3D mark_chain_precision(env, BPF_REG_3);
-> +		if (err)
-> +			return err;
-> +	}
->
-> [...]
