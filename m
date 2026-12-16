@@ -1,95 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.182
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797420629;
-	b=xue6hEVPsfGa1yBEZpT4XTpEhXCyu0Fp+ins6fLm+nskDr9uG55rszUKqj55nJGiIWI2
-	 oqd7itcOvRDYs70D4KYCBSxRObkTQv/RAC2q+dAHtsvaqQXKP/BbP5ErJtSQN9arA6OrD
-	 xCQFFkKVfhlTs2e2Fwk+5jgzVvxg1UtTS+FKCDogcS25ww7HqavlU5wTX5uD5JyocJx1w
-	 gVjAcxfyrg+QWJvJUqW1V45YevbnieKNuf19guit9YVYY9motxjgfzgF/YBG4/FHiG4+M
-	 GRZs5oXFRCmcy2tCbz8SBR4fO+EuuaW8gluonUWgwT4lSFUMl8Q1xvdGElI8R1I1wzg==
+	t=1797420710;
+	b=uuAOMF2y6AALyDbozkxNrGrBp2dvuyZqFLDVgBG/2ARxJy+g/79N9EkRwo3fCyaMlyAq
+	 UutApZ4WGqRTq/O6aK/y9b9MniULAmhLD/jgsn0pkW6nVZGclLtCT0JyS3Ucev9KtizVd
+	 G8mCrHO1NhQKltl1vAJrrlR74qVzYNgPHxxVDlFN/ujwFbi0LwCt0mQGMNxKHumWB7ZUJ
+	 oKuINZJo+NfxTRHsRi8ISUQHqr4s/xXorus/iBKOsnv3VolhXXReWXHlKvGfU8ppKvlGy
+	 5yEQ2Gj2cxzYcKQOSOrNNmksj3ABBG7bT9EB9OyAqhN8L1PMG6wpqXIpAZIpwxvPSDg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797420629;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=UcF69kHu7c3wZfwkb42gqsIjEs2TDeoSkH6L81eOgR4=;
-	b=W/eqqnWDdgcTRBmcSFDLHJqOkVFFJyieE5m05/0Lb56eky1IJrqHh1nab+BsQrc6Cdxx
-	 dFNBcCVchwWtLLIRjepuhHrkf/gtn3O5uc3sAZOMuc74EJWz0KLbuXwil/9DQb5qw0jjD
-	 0zFJr6vtZTssnv31m+mdc4FuxsIeoTImSD5rto0UI7J6W5y3c6oWmovDkTU6aZhBWMyH8
-	 FjVubEBfxoyCrx2VbWD+JnRcZ8b99P2+PFs0w+nLaHmEuxSbFd3dkz5fUrWBDVVEyiT8E
-	 KpoT8VchItszWH9mFDKmAPQ2pxVB38+R5Y7HknvW6tA77XWA2UhScbcXfbgrCU0nNhg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797420710;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Proofpoint-ORIG-GUID:X-Proofpoint-GUID:
+	 X-Authority-Analysis:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=LO4MYkB/FIPbeKSroEgU3x1XwBFQwmaoelFZiGeCnVY=;
+	b=CFSkZTggDDyVbXpHzssXjYuQXrCuiGxuFSzFJObsdn6sSuRW2QBvOnBkTQv03Qzoxvd7
+	 VZH4KE91jgdapP9eiq/8UNsc0hqM5EIK7ubHKf2Loi2RfBnAqftNl419Rc2LEW2q4fXm5
+	 HDDy35YrIE/WimUyF7/5zZ50AmHylSNrXDFPe9buzr4tTC7QgUZupsLV/2Au0H757hIkH
+	 q3ma1C6bzRst+DKVWNzNp14G9nKNYqFngjgmuSRrwCB/UbRdMStfJPYMxIWSqQrAeJkke
+	 2lij4fr5Fr2v8S50Zsq3JxqKVNqFZN8J60DDo0OXgN9BnWtK8h7uZu+hF61aDQ57pbA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zYl2utKW;
-	arc=none smtp.remote-ip=209.85.214.182
-Received: from mail-pl1-f182.google.com (mail-pl1-f182.google.com [209.85.214.182])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b="MS9Q/F5N";
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ey0XwMC2;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6ADBA606A322
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:30:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6ADBA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D21EA606A322
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:31:49 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D21EA606A322
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zYl2utKW
-Received: by mail-pl1-f182.google.com with SMTP id d9443c01a7336-2f4f5bf835dso13738815ad.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:30:29 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=MS9Q/F5N;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=Ey0XwMC2
+Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG9qBFi009105
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:31:48 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	LO4MYkB/FIPbeKSroEgU3x1XwBFQwmaoelFZiGeCnVY=; b=MS9Q/F5NizpA1k1e
+	/JpEjU1vYTe0BVjmq2U+WDupcKgFZEKm1wh2jle07QntrAWcVntyU0mqfRwrP2yq
+	W+LFAoQkZzOp2VLTx84CMH/NO5BKX/HO8ucEoKRuoS+Gz630aXa9DHQAIR7AIMQs
+	YBLj3E6o4qBYGOHWQU+AuC1sA2GqaNdT1uoV8jXxL/fLXzIa4sqavot76ChCOBZT
+	8axL4ucw/rYYPvmyRIyf5cqi30W4ollWYVIJhuRY1p+SnRenccmqD8N3QTX1smX+
+	9qxmGDMn+OnGS9gksyo07Ne+pYMzmlOys8SrFTdA45DFOSXfu9t1EJ9iGr/03HQH
+	Xpn7Qw==
+Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com [209.85.217.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkrd0gghs-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:31:48 +0000 (GMT)
+Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7cc2c798d76so72069137.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:31:48 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797420629; x=1798025429; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=UcF69kHu7c3wZfwkb42gqsIjEs2TDeoSkH6L81eOgR4=;
-        b=zYl2utKWm1sO/KYsuEKj+0/eB0k2lrf9TJhllNwzM+BRl1FmQ8tllEik4Li0zqtfKH
-         ctI+vD7vWqVoRYRvkcF++USBD8zDOYoukqdn/boc7irisKLBrQ9Eo+BHzpcEImbJgIsp
-         1BlXOYC9jMYVgj+LF2Xy67JrxY/H2LGqJcg1YPG9bE8IELAT2qKgToPaxZeDsd0rhneK
-         JumnLh8qR3KsizgVrTOtGGTnNLkrD8e/8XINo0zgz6RwqaEIdhN2Td4YdlBdUdIIfjHR
-         emcbT8HU40dpFjrEDbNSpb9CMojdR69r3CcDpuEzVuKriw2RqrYm8ryUdm+NHD7eNLi1
-         dEkg==
+        d=oss.qualcomm.com; s=google; t=1797420708; x=1798025508; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=LO4MYkB/FIPbeKSroEgU3x1XwBFQwmaoelFZiGeCnVY=;
+        b=Ey0XwMC2uj6C4gnQjSn1NY6NDUAZhavPY8ee81GrkN96mVIFeJwvnQhuqDO/Sey8Ye
+         m6gM+6vLP95F9KOlqrfQrXuQKYMyMom7/dnfhXyL6rSf0MZm+PoQrhotwq4OuZwqADef
+         v6zF1m8rPk6hBpKqqBofVw72P9jv/Y3vjqUdvoRsqbeXwIcKyqZo3SzptQvjunufQ9eE
+         cnMzbKh6nk+YCele93fDj0gnZ6m5s5huXIWeQUMB1Efz3T+p82QXOGUl0fttt8lzKX9W
+         rE3Rh6dmRPcDXAxo9TM2bLrx5wQiLougd5NnrCNUPYPbTOZ1CtSA/kekT14qIEVVEFk/
+         d8Yg==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797420629; x=1798025429;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797420708; x=1798025508;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=UcF69kHu7c3wZfwkb42gqsIjEs2TDeoSkH6L81eOgR4=;
-        b=VHpIxK3mlcZ/5Jl1GoRrVbrHWlq17cGi5ZceANb1Q36UzHO8yZvk6Uq/ZeVzQMyvLH
-         F/bURm/kFCat0YxnGkygh2OLLetYjo84FD+qjXMAJpsNA4JqPJEhaxxLN1zxYOgz33+d
-         /HIypseSThrjCdkbRiRFFS8GfrBWSWWf+wjmaooj1J91wQHDpOV0ZMJk58IFZp8+xbMg
-         eqTS+lMpUsycNUmNrVBgukWLQ9zLPJTR+FiAKCqF/b0jG945Lc6Vl7xosZ0BZW3FSNHZ
-         7embZqJy51nxzEsLQttpTnje9B61vtoDuNpSHmoCGQ9l9c2A9zxhB8o/WLfPB9pBbC7e
-         jOiw==
-X-Forwarded-Encrypted: i=1; AL+hErGBjY8LlyzeF8gutzHEQioE04fO+QoujvF6lclLNxsLo2an6j4IbR8iOCIWdlR3GN9e3wRowgKYKEjQiiw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGewsa2ccYhTsOaLRaXeqGbSkTeleL5znJydlGcDj3CXXYXY8tb
-	EOGY2M5M1PgUInQ+cKpy2f5MNK+ZJDP8nX1JnFmijPDIkhWzjZrykCdp
-X-Gm-Gg: AZFdTZfkrNbzRzTrPGFgJP5204WFxW+oKyGSxfp6hBN0K7qhfLvvH6/EK1DvGQoUF2f
-	oTQH+IPjQ2pjRN1SafIjTB0ZCMN27rMIOkBy71LJIvg9UY8zS4CQU6+BfmRpMwsOk2PdTRT3bjc
-	VM5uow5VQmHdTBgonOQBaNeIlQ0455FOBQohnA6u0e4EvH2IcfIHVntrPnEDf5lB7bXBgrR1ay+
-	6fhrcrlXRWbcYbwahgwbZ1WiY+QjBbB+xSz7Z6N6aNPLeqrF2NaAgtxRlWK+Me/dAWXUr8Cc1ps
-	iDr/OPig0TheQG+JtyvzFk+VNs84IAWnG7x3/KixDqaUUNHzd6nn8fdRaVBt/HI3tN+/Rq6hQ1j
-	RH5CYt0BrpiOnyaBCmShtu3d79Nau7c49W3Ye9bxALi7ZI/3zQDjvA6TM/PLPtc3u3tshq3qY8M
-	m6WxLP4scQ+/J2oaMnQ7Jzhn0FpEa8ap0Xmv0Amtodc48IV6VEh1A5EjTfeY8GGZwXzC1ePWyaU
-	QilDLRkxPZAWPWu3hV8Kz05u0RRQvw0JF8IJZf5cqWzrVXAtBvBxQlckCo/2hHE0K0xHjF57aua
-	ox1nFAbssnz/om2MeGZyV6+tD9JaxuXwRViC7URuqW2TsiWWdhxs
-X-Received: by 2002:a17:902:cf0d:b0:2f1:5992:73ee with SMTP id d9443c01a7336-2f51f2cd3c5mr19993745ad.52.1797420628459;
-        Wed, 16 Dec 2026 03:30:28 -0800 (PST)
-Received: from operator.. ([59.152.121.5])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f511ee0c82sm41371115ad.45.2026.12.16.03.30.24
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:30:27 -0800 (PST)
-From: Ashutosh Yadav <yadavxashutosh@gmail.com>
-To: Alex Deucher <alexander.deucher@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>
-Cc: David Airlie <airlied@gmail.com>,
-	Simona Vetter <simona@ffwll.ch>,
-	amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org,
-	Ashutosh Yadav <yadavxashutosh@gmail.com>
-Subject: [PATCH] drm/amdgpu: Replace deprecated strcpy() with strscpy()
-Date: Wed, 16 Dec 2026 16:59:22 +0530
-Message-ID: <20261216112922.33846-1-yadavxashutosh@gmail.com>
-X-Mailer: git-send-email 2.43.0
+        bh=LO4MYkB/FIPbeKSroEgU3x1XwBFQwmaoelFZiGeCnVY=;
+        b=p7vowu7gD6DVeFygi2mQv1WjRQpVCx0gSIrac7Ytn+wIQ0jZIal/ZZciCuth6EZ2+F
+         jNFtVqT+a+EOtB73Q/n9bFs+E3y9xohLVvWzD1HzqqUzE5juGfD1cx2nO4KUoBv5mtVG
+         617KrdEfYRcWgakSt1VHdMVkFnBiiBIVQgrVHIlfwBjypYKSmCvWHS6bQJmqUzJePoiY
+         I3TQv+PCB+9sM80NUj987biNIBOqAajaHS5UbjJvcGfhXoETVKLDWHsmXvslMVxgdQBc
+         dk9U9hN+RAKWjTEJ3G8+1t9KRV3lQa4UiZNK5x/GRShx1hFbAOMIkQrmhkAvUzt9OcRF
+         Y6vA==
+X-Forwarded-Encrypted: i=1; AL+hErEZAaKf2C7bENdNPDFSLVpYUNgwn+ydu9rumtVpaEPbdpJC7ZuVm3R9brt7sMf4zmagpNvLRW67/IV7lbI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFwyNMA+4yeeFfWOjvEZrS5NH1gBMPGtN9+USpx/WekduE3a5Qg
+	+reCIw8dGhMXIUulVBEfuLYORDGyapf18KbICIRXIIitd4i+yDKYa8Ikg+1xj1hncFCl+kfIW67
+	LRStgRG4/Zz+otptT22SRFMVc9C/GcDH7Bsgg1r7ezJF8w79G06Z98Q6zV/R94GffedM=
+X-Gm-Gg: AZFdTZc/Y8nfMyR+PDFdbEtHWGzPWnILKv6n2zZm22GmvdBOtpBC/ceCejLFXyBnQzR
+	N4V/DAHwFIsd+zuPNpC3SdEWiBQkuuNrRR/eJaglWl+gS4yq5UoH/7fKtcuswyZKIv9BmVfWZP/
+	s3UpL2SAIBwK8zCrLQAZrplcwgUX9hJvEpKANI0qHELRRW7GboVnOzWg6S09QOIPtCRd9b+ANXQ
+	n2wv54bWgSJSsH1OBV1RLSRgz5RVXEVvUVw5G2gsqz0ZYwu0jffwHbInH7C+uXIZ+MXZuPsdz9V
+	etOCg/BBt5vTkJXznVEWp6758I5d4Kd3kn4I5QjWCQSSMg3x/jcy22KZbWlqodAlJIGSeY1aEVB
+	/XpyD+Jxi1dc6hn3EDqxqGlKm4v7DSIhDRklNLq6wH6FbKBfCWfT6WV1b3Bn82e+ISS5c01ID6y
+	IoAzuaKQ==
+X-Received: by 2002:ac5:c80d:0:b0:5ec:b437:e670 with SMTP id 71dfb90a1353d-5f1ab57a67amr1273571e0c.3.1797420708193;
+        Wed, 16 Dec 2026 03:31:48 -0800 (PST)
+X-Received: by 2002:ac5:c80d:0:b0:5ec:b437:e670 with SMTP id 71dfb90a1353d-5f1ab57a67amr1273533e0c.3.1797420707723;
+        Wed, 16 Dec 2026 03:31:47 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id a640c23a62f3a-c5670ecef67sm70613366b.50.2026.12.16.03.31.45
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 03:31:46 -0800 (PST)
+Message-ID: <77d689d5-6394-4491-b0c3-b4d382bf4087@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 12:31:45 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,141 +116,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 2/4] arm64: dts: qcom: ipq9650: add RDP488 common DT file
+To: Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>, Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley <conor+dt@kernel.org>
+Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261120-ipq9650_various_devices-v1-0-14f53b84c42c@oss.qualcomm.com>
+ <20261120-ipq9650_various_devices-v1-2-14f53b84c42c@oss.qualcomm.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261120-ipq9650_various_devices-v1-2-14f53b84c42c@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Proofpoint-ORIG-GUID: yXmb6BMxrzm3eBO3sx__z4Jj6GADjZMb
+X-Proofpoint-GUID: yXmb6BMxrzm3eBO3sx__z4Jj6GADjZMb
+X-Authority-Analysis: v=2.4 cv=DaWCOftW c=1 sm=1 tr=0 ts=6b2276a4 cx=c_pps
+ a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22
+ a=EUspDBNiAAAA:8 a=stPS8hCCoZOA5iUNYLAA:9 a=QEXdDO2ut3YA:10
+ a=-aSRE8QhW-JAV6biHavz:22
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0NSBTYWx0ZWRfX3lggxam3pX/q
+ pim+wUOVZn2rki++Sf6ZESKR0CyKpmDc0oKjAUEo+WQK2NT8kS63aQzKiBi0YpfbbmRXze727yE
+ L23O+FtwNYfHZQycyTFOcR1LQQzf3aQ=
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0NSBTYWx0ZWRfX327MUwcmWEvS
+ vOvV12qdzKoDuO54+YI5Vu4f2E7RyHJU1qLyWYlUh2IykX0TjIQriIxyomJlmCAYLfaboTagvCi
+ iEXQiAC3VIHqk7oANaMGb6HOpOzn2m5IuJAvhXnnVs2Rv7QvhQe3cDIS2Ohn+m7YUfMBlVbrwqY
+ 51WZZ7FjRID42EIXhElK2dzplpl6QC6tbJqEbp8JoAw7AoakgV9StbEA6C1lnx9vxNzYQ0IePDk
+ CxAqYj4tkTk4mrwltL936jKbS09cpjHRUyh4GA5EuZgNDn6KeSK69JQ62gbvqUS+50TakEDblX2
+ 3tbpEYCGcYe5GKbq7bp4Wkz/E7Xa+wpDDtFBJqLsAZSEG+/r/90yzozLKfBXMfg8rKdNy0yLmv3
+ 6rpnnRiV8+JNo4GHZ0vR1Fgg+02PXhWrskXccWQHZPca0LuS1p4DzNFHpt98JBhl3gEAoAFcaFU
+ U78wMMdkKzMyd/9A+Vg==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ clxscore=1015 suspectscore=0 spamscore=0 impostorscore=0 adultscore=0
+ malwarescore=0 phishscore=0 priorityscore=1501 bulkscore=0 lowpriorityscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160045
 
-Replace deprecated strcpy() calls used to populate ras_comm.name
-across AMDGPU RAS blocks with safer 2 argument strscpy() helper.
+On 11/20/26 9:59 AM, Kathiravan Thirumoorthy wrote:
+> Add a common DT file for RDP488 to share the common definitions
+> between the eMMC and NAND boards.
+> 
+> Signed-off-by: Kathiravan Thirumoorthy <kathiravan.thirumoorthy@oss.qualcomm.com>
+> ---
 
-Signed-off-by: Ashutosh Yadav <yadavxashutosh@gmail.com>
----
- drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c   | 2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_hdp.c   | 2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_jpeg.c  | 2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_mmhub.c | 2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_nbio.c  | 2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_sdma.c  | 2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_umc.c   | 2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c   | 2 +-
- drivers/gpu/drm/amd/amdgpu/amdgpu_xgmi.c  | 2 +-
- 9 files changed, 9 insertions(+), 9 deletions(-)
+Reviewed-by: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-index 225815e98098..86e799299a7e 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_gfx.c
-@@ -1223,7 +1223,7 @@ int amdgpu_gfx_ras_sw_init(struct amdgpu_device *adev)
- 		return err;
- 	}
- 
--	strcpy(ras->ras_block.ras_comm.name, "gfx");
-+	strscpy(ras->ras_block.ras_comm.name, "gfx");
- 	ras->ras_block.ras_comm.block = AMDGPU_RAS_BLOCK__GFX;
- 	ras->ras_block.ras_comm.type = AMDGPU_RAS_ERROR__MULTI_UNCORRECTABLE;
- 	adev->gfx.ras_if = &ras->ras_block.ras_comm;
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_hdp.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_hdp.c
-index 5a60d69a3e1f..3fa533d5b18c 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_hdp.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_hdp.c
-@@ -39,7 +39,7 @@ int amdgpu_hdp_ras_sw_init(struct amdgpu_device *adev)
- 		return err;
- 	}
- 
--	strcpy(ras->ras_block.ras_comm.name, "hdp");
-+	strscpy(ras->ras_block.ras_comm.name, "hdp");
- 	ras->ras_block.ras_comm.block = AMDGPU_RAS_BLOCK__HDP;
- 	ras->ras_block.ras_comm.type = AMDGPU_RAS_ERROR__MULTI_UNCORRECTABLE;
- 	adev->hdp.ras_if = &ras->ras_block.ras_comm;
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_jpeg.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_jpeg.c
-index ec3833c79a01..34e4c6eb22cb 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_jpeg.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_jpeg.c
-@@ -348,7 +348,7 @@ int amdgpu_jpeg_ras_sw_init(struct amdgpu_device *adev)
- 		return err;
- 	}
- 
--	strcpy(ras->ras_block.ras_comm.name, "jpeg");
-+	strscpy(ras->ras_block.ras_comm.name, "jpeg");
- 	ras->ras_block.ras_comm.block = AMDGPU_RAS_BLOCK__JPEG;
- 	ras->ras_block.ras_comm.type = AMDGPU_RAS_ERROR__POISON;
- 	adev->jpeg.ras_if = &ras->ras_block.ras_comm;
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_mmhub.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_mmhub.c
-index 0f6b1021fef3..9796428e44e5 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_mmhub.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_mmhub.c
-@@ -36,7 +36,7 @@ int amdgpu_mmhub_ras_sw_init(struct amdgpu_device *adev)
- 		return err;
- 	}
- 
--	strcpy(ras->ras_block.ras_comm.name, "mmhub");
-+	strscpy(ras->ras_block.ras_comm.name, "mmhub");
- 	ras->ras_block.ras_comm.block = AMDGPU_RAS_BLOCK__MMHUB;
- 	ras->ras_block.ras_comm.type = AMDGPU_RAS_ERROR__MULTI_UNCORRECTABLE;
- 	adev->mmhub.ras_if = &ras->ras_block.ras_comm;
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_nbio.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_nbio.c
-index 55049a8635bd..8358f3f23be2 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_nbio.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_nbio.c
-@@ -38,7 +38,7 @@ int amdgpu_nbio_ras_sw_init(struct amdgpu_device *adev)
- 		return err;
- 	}
- 
--	strcpy(ras->ras_block.ras_comm.name, "pcie_bif");
-+	strscpy(ras->ras_block.ras_comm.name, "pcie_bif");
- 	ras->ras_block.ras_comm.block = AMDGPU_RAS_BLOCK__PCIE_BIF;
- 	ras->ras_block.ras_comm.type = AMDGPU_RAS_ERROR__MULTI_UNCORRECTABLE;
- 	adev->nbio.ras_if = &ras->ras_block.ras_comm;
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_sdma.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_sdma.c
-index 87ecbd429f95..2e9f329e78a0 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_sdma.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_sdma.c
-@@ -306,7 +306,7 @@ int amdgpu_sdma_ras_sw_init(struct amdgpu_device *adev)
- 		return err;
- 	}
- 
--	strcpy(ras->ras_block.ras_comm.name, "sdma");
-+	strscpy(ras->ras_block.ras_comm.name, "sdma");
- 	ras->ras_block.ras_comm.block = AMDGPU_RAS_BLOCK__SDMA;
- 	ras->ras_block.ras_comm.type = AMDGPU_RAS_ERROR__MULTI_UNCORRECTABLE;
- 	adev->sdma.ras_if = &ras->ras_block.ras_comm;
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_umc.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_umc.c
-index 31267be2bc7e..1cd0ce73dcc4 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_umc.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_umc.c
-@@ -319,7 +319,7 @@ int amdgpu_umc_ras_sw_init(struct amdgpu_device *adev)
- 		return err;
- 	}
- 
--	strcpy(adev->umc.ras->ras_block.ras_comm.name, "umc");
-+	strscpy(adev->umc.ras->ras_block.ras_comm.name, "umc");
- 	ras->ras_block.ras_comm.block = AMDGPU_RAS_BLOCK__UMC;
- 	ras->ras_block.ras_comm.type = AMDGPU_RAS_ERROR__MULTI_UNCORRECTABLE;
- 	adev->umc.ras_if = &ras->ras_block.ras_comm;
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c
-index 1df2725d31e0..a3a73d1ec12e 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_vcn.c
-@@ -1371,7 +1371,7 @@ int amdgpu_vcn_ras_sw_init(struct amdgpu_device *adev)
- 		return err;
- 	}
- 
--	strcpy(ras->ras_block.ras_comm.name, "vcn");
-+	strscpy(ras->ras_block.ras_comm.name, "vcn");
- 	ras->ras_block.ras_comm.block = AMDGPU_RAS_BLOCK__VCN;
- 	ras->ras_block.ras_comm.type = AMDGPU_RAS_ERROR__POISON;
- 	adev->vcn.ras_if = &ras->ras_block.ras_comm;
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_xgmi.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_xgmi.c
-index ccd6429ad7b2..3e20a7250d96 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_xgmi.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_xgmi.c
-@@ -1344,7 +1344,7 @@ int amdgpu_xgmi_ras_sw_init(struct amdgpu_device *adev)
- 		return err;
- 	}
- 
--	strcpy(ras->ras_block.ras_comm.name, "xgmi_wafl");
-+	strscpy(ras->ras_block.ras_comm.name, "xgmi_wafl");
- 	ras->ras_block.ras_comm.block = AMDGPU_RAS_BLOCK__XGMI_WAFL;
- 	ras->ras_block.ras_comm.type = AMDGPU_RAS_ERROR__MULTI_UNCORRECTABLE;
- 	adev->gmc.xgmi.ras_if = &ras->ras_block.ras_comm;
--- 
-2.43.0
-
+Konrad
