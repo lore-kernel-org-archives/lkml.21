@@ -1,87 +1,57 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=203.254.224.25
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797412554;
-	b=bXk7ZX26S1ydV0b1b3RmXeOwW4/UojOv0QNL5RLJabLMZrtWoz4JZUe81J2/Uk57HNyf
-	 l4obKSiJXw0FmqCFwoEIiId4l0hjTldPBHBdm7JjoUQqx/VBnou4Y2uqtn55Qnm5t/VHp
-	 IeD04OFf9S7a4979DPLmk5qdOM3M2Qb2RL1JJQtqZs2G/5VDhJeE2mIxl40lOLzmj1i8M
-	 b1qu1mc6c6Ka9sESJqhbuNHebOa/2Lb5kba1qA5hMUKBLNpk8l3ixp/0RWWUqtFQce4pp
-	 sidhjUYcRagYPJecnfZt0gvghsnnuYFxt0bk6Tr5nFdsAjPjZP8M5rBV3q9gumWNCqg==
+	t=1797412612;
+	b=JTBNmjkH4QPJ+c5xtpcpzXHtCdhU3/2c3tppZ6fV6HThbhydN6VHXlx82lI4hZHRXaAw
+	 g5IyVkrwJFTKJSCobzFzSR1wgF0FX5RreUVW5v2CrXhxq+W303g6IkklsiqCXhgYtTVBD
+	 wxxJKtady5kYLB+mgq+Icnve95a7P3y+gT+C1ll/dS/x8AfVlbX+It7+DmXPQAdy5V/DO
+	 9zJcCzxGhGTiBJ8MjZ6s0Jg3t5oUYsaQlxQ5D9s57XgG8xsFIv3GSLXh0TZJSMnGgTo2T
+	 QkLLdmu48Bk3kL036kaMauGrnlTSRb6ZOL2VcC7wG9vHaK42ipujqOFBUdYTkBOAiXQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797412554;
-	h=DMARC-Filter:Received:DKIM-Filter:DKIM-Signature:Received:Received:
-	 Received:Received:Date:From:To:Cc:Subject:Message-ID:MIME-Version:
-	 In-Reply-To:X-CMS-MailID:X-Msg-Generator:Content-Type:
-	 X-Sendblock-Type:CMS-TYPE:cpgsPolicy:X-CFilter-Loop:X-CMS-RootMailID:
-	 References;
-	bh=Sk7aQjKyfvyQmvPRog+4QrVTLizJF9oIkBl7iCuXR/s=;
-	b=cMwB/NI19nzOTkK9fHWeHhDhkBFFyBZsIZ4QHnGC12iig0YP6hOCbkAaJn42nHFljJ+s
-	 aGyN0aYYOxwuNOF4RamsS0JGqQ1ffuzAAV1zmkGzqkPx1ww0+BQKJFeXZ+x/Eduo60hiT
-	 bDQ5LJfgopohr2GyUWBVIKaWL1G2f+fBigi6n3T1tNUxnJRf1c/lv0ABV++Idm2NPVrGt
-	 dLYoEb7Punu0FTJIiwo4MIdCnSkSRpDWwvoCQBGvlHX3FnmxkX49HVnCVSz6Ho+senv0f
-	 iEGSILD2MQVIwuuzElCyAEegjS+xeq/sMuRI62R+0h3KWjXMNMBvTomY6M3cljFfnGA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797412612;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=Sy5j9t8Zjk8kxFwrC95Kl1frYajKEUKWpKEna1+njF0=;
+	b=glprEeQLXY17xmr3uneeyh654y9oAH8Z0j9W84cbOal4MubFPF04rPYLSYsuRPGJRg+/
+	 yPwivezOegd982UJeBi2D8eYCACrnmlnxDyuteJyJV5k0fYl/P8lLXgNhS5Oca6v2R+wj
+	 WpzQXhEhJZ1ohN577QfBTFK2YzceIfSnz/3fiXT404XNtPZKNJ9j6KuOFPE4RTxrK2HwB
+	 RhzMYxreETSAGMp6/llgsrv+rCIIWVM82krWGvtHtr8qkiCnLhr8UqJCDLptApMg+1sRH
+	 dMv+wrxYzwBkFX2auaKDWwW1ioLr9NONlAxY2euQwyp7/zuy2DKXFDpxzmzlaAUs0fA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samsung.com;
-	spf=pass smtp.mailfrom=samsung.com;
-	dkim=pass header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=oJsrs75N;
-	arc=none smtp.remote-ip=203.254.224.25
-Received: from mailout2.samsung.com (mailout2.samsung.com [203.254.224.25])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l3355BA6;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B03A606A322;
-	Wed, 16 Dec 2026 09:15:53 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B03A606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=samsung.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samsung.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CBAA0606A31F;
+	Wed, 16 Dec 2026 09:16:52 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=samsung.com header.i=@samsung.com header.a=rsa-sha256 header.s=mail20170921 header.b=oJsrs75N
-Received: from epcas5p2.samsung.com (unknown [182.195.41.40])
-	by mailout2.samsung.com (KnoxPortal) with ESMTP id 20261216091545epoutp023a4af5b7b8481f9a60ed880105e06c2a~xsS-4xk422101821018epoutp02N;
-	Wed, 16 Dec 2026 09:15:45 +0000 (GMT)
-DKIM-Filter: OpenDKIM Filter v2.11.0 mailout2.samsung.com 20261216091545epoutp023a4af5b7b8481f9a60ed880105e06c2a~xsS-4xk422101821018epoutp02N
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=samsung.com;
-	s=mail20170921; t=1797412545;
-	bh=Sk7aQjKyfvyQmvPRog+4QrVTLizJF9oIkBl7iCuXR/s=;
-	h=Date:From:To:Cc:Subject:In-Reply-To:References:From;
-	b=oJsrs75NKXTqu9oL3FHlXT5GDiyfpxDUaSewRj42LMxkbl8LmiPYtJb1p2s3TlQ7k
-	 d7Y9H0S/lU06M4Xm31oPomJ9++2vI/oIBMyi4ic0DLeKeexzK8qnKwibACyglghzDK
-	 ca/RhD+dEQOjI1WQ0K4/EkRv97YDBRkSHCs4TOZg=
-Received: from epsnrtp04.localdomain (unknown [182.195.42.156]) by
-	epcas5p2.samsung.com (KnoxPortal) with ESMTPS id
-	20261216091545epcas5p2afa8a895e7ce8df9040b6a8cfa706419~xsS-pKGy72218522185epcas5p2J;
-	Wed, 16 Dec 2026 09:15:45 +0000 (GMT)
-Received: from epcas5p1.samsung.com (unknown [182.195.38.93]) by
-	epsnrtp04.localdomain (Postfix) with ESMTP id 4jq7Yr6PkQz6B9m5; Wed, 16 Dec
-	2026 09:15:44 +0000 (GMT)
-Received: from epsmtip2.samsung.com (unknown [182.195.34.31]) by
-	epcas5p4.samsung.com (KnoxPortal) with ESMTPA id
-	20261216091531epcas5p4be3f73d541b89ca50d1436f8c1648d62~xsSygSHxJ2761527615epcas5p4N;
-	Wed, 16 Dec 2026 09:15:31 +0000 (GMT)
-Received: from green245.gost (unknown [107.99.41.245]) by
-	epsmtip2.samsung.com (KnoxPortal) with ESMTPA id
-	20261216091527epsmtip2fe54d2fcafffc3794173f2cb927027b1~xsSuaCpok1365213652epsmtip2R;
-	Wed, 16 Dec 2026 09:15:26 +0000 (GMT)
-Date: Wed, 16 Dec 2026 14:44:30 +0530
-From: Nitesh Shetty <nj.shetty@samsung.com>
-To: Christian Brauner <brauner@kernel.org>
-Cc: Christoph Hellwig <hch@lst.de>, "Darrick J. Wong" <djwong@kernel.org>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Jens Axboe <axboe@kernel.dk>, Sumit
-	Semwal <sumit.semwal@linaro.org>, Christian =?utf-8?B?S8O2bmln?=
-	<christian.koenig@amd.com>, Alexander Viro <viro@zeniv.linux.org.uk>, Jan
-	Kara <jack@suse.cz>, Dan Williams <djbw@kernel.org>, Matthew Wilcox
-	<willy@infradead.org>, Theodore Ts'o <tytso@mit.edu>, Andreas Dilger
-	<adilger.kernel@dilger.ca>, Baokun Li <libaokun@linux.alibaba.com>, Ojaswin
-	Mujoo <ojaswin@linux.ibm.com>, "Ritesh Harjani (IBM)"
-	<ritesh.list@gmail.com>, Zhang Yi <yi.zhang@huawei.com>, Carlos Maiolino
-	<cem@kernel.org>, Pavel Begunkov <asml.silence@gmail.com>,
-	gost.dev@samsung.com, nitheshshetty@gmail.com, linux-xfs@vger.kernel.org,
-	linux-fsdevel@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-kernel@vger.kernel.org, linux-block@vger.kernel.org,
-	linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
-	linaro-mm-sig@lists.linaro.org, nvdimm@lists.linux.dev,
-	linux-ext4@vger.kernel.org, io-uring@vger.kernel.org
-Subject: Re: [RFC PATCH v3 00/13] fs: dma-buf direct I/O for XFS and ext4
-Message-ID: <20261216091430.g7kwues6ygcxfkka@green245.gost>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=l3355BA6
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 92C301F00936;
+	Wed, 16 Dec 2026 09:16:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797412612;
+	bh=Sy5j9t8Zjk8kxFwrC95Kl1frYajKEUKWpKEna1+njF0=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=l3355BA6utdf3p1f4T+OTJNvD0fbOPTTDeF6nNmNiDIvY4Bg1pbkQF5HMWkm0lhXx
+	 CrCiUdl3em9JqJg47zh+7qfVtzuFbDL9c9UmGE0Wpn3SCtSBs4V1B6rjBtcHwtBhh8
+	 Hn9QpYJMj5f12T14Dh9Ka2UQQx+X0vHRYmN+cNdxenbiXaKeqTxYhhdrhIN1qkyYr9
+	 44AT+UkgY2XiZrq9NCv3iQRcy9w44b9PxcoXVuzfTzXgF7MoTI/X6rm4lwcwOR8n9Z
+	 F3JYcpKkiTxo9G+om0BmjRrg4r3gbvzWWbfFauq9ZMBVAZzf9WWHCUyO326dmAK3KI
+	 Q0NPK6Ep0bWdg==
+Date: Wed, 16 Dec 2026 10:16:48 +0100
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Moteen Shah <m-shah@ti.com>
+Cc: conor+dt@kernel.org, robh@kernel.org, krzk+dt@kernel.org, nm@ti.com, 
+	ssantosh@kernel.org, u-kumar1@ti.com, gehariprasath@ti.com, vigneshr@ti.com, 
+	afd@ti.com, a-limaye@ti.com, y-abhilashchandra@ti.com, johan@kernel.org, 
+	kees@kernel.org, jm@ti.com, devicetree@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, linux-arm-kernel@lists.infradead.org
+Subject: Re: [PATCH v5 1/4] dt-bindings: soc: ti: Document the
+ ti,tda54-mcu-scm-conf
+Message-ID: <20261216-comical-enigmatic-frog-e4bafe@quoll>
+References: <20261215135147.1094419-1-m-shah@ti.com>
+ <20261215135147.1094419-2-m-shah@ti.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -91,60 +61,156 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-In-Reply-To: <20261214-nannte-abhielt-tierreich-cb6f632111a3@brauner>
-X-CMS-MailID: 20261216091531epcas5p4be3f73d541b89ca50d1436f8c1648d62
-X-Msg-Generator: CA
-Content-Type: multipart/mixed;
-	boundary="----LnDUerbG9Deq.DsHHjcvkJZZ9wSnxHvf158fyjWHY96YOyEs=_5e3ec_"
-X-Sendblock-Type: REQ_APPROVE
-CMS-TYPE: 105P
-cpgsPolicy: CPGSC10-542,Y
-X-CFilter-Loop: Reflected
-X-CMS-RootMailID: 20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1
-References: <CGME20261201160117epcas5p2ec8720e93d2041c09b70d41eed40efd1@epcas5p2.samsung.com>
-	<20261201155938.3028275-1-nj.shetty@samsung.com>
-	<20261214-nannte-abhielt-tierreich-cb6f632111a3@brauner>
-
-------LnDUerbG9Deq.DsHHjcvkJZZ9wSnxHvf158fyjWHY96YOyEs=_5e3ec_
-Content-Type: text/plain; charset="utf-8"; format="flowed"
+Content-Type: text/plain; charset=utf-8
 Content-Disposition: inline
+In-Reply-To: <20261215135147.1094419-2-m-shah@ti.com>
 
-On 14/12/26 01:21PM, Christian Brauner wrote:
->On Tue, Dec 01, 2026 at 09:29:20PM +0530, Nitesh Shetty wrote:
->> A new dma_buf_io_tag() file operation returns a tag for the device a
->> file does I/O to, or 0 if it can't do dma-buf I/O.
->> One registration serves all files with the same tag.
->
->No, please stop piling on ever more file operations just for dmabuf. I
->granted one which seemingly also got merged last cycle without an
->explicit ack from any VFS people. This is annoying enough already and
->next time I'll revert this.
->
->Now you keep piling on. First taking a rare FMODE_* bit and that got
->dropped thankfully. Now a second file operation. What's up for next
->cycle? Three more file operations and a couple more FMODE_* bits?
->
->You already have ->init_dma_buf_io_ctx(). The tag only exists to answer
->whether the file's data is still on the device the buffer was registered
->for.
->
->But that can be answered where the bio is built? iomap knows the device
->for each extent and the block layer can simply refuse a dma-buf bio for
->a disk the buffer wasn't registered on.
->
->That was even part of the first XFS RFC. Then a registration can be
->used with any file whose I/O ends up on that disk and you don't need a
->tag at all. Why is that not a design that's acceptable?
->
-Thanks for the feedback and sorry for the churn. We will move away from
-the extra file operation and do the device check in the block layer
-instead.
+On Tue, Dec 15, 2026 at 07:21:44PM +0530, Moteen Shah wrote:
+> TDA54's MCU domain exposes a shared scm_conf syscon region that other
+> peripherals, including chipid, access into rather than owning a
+> dedicated register window. Rather than a bare fallback entry in the
+> generic syscon compatible list, give it a dedicated binding
+> describing the region and the proxy/claim/lock arbitration scheme
+> that gates write access to a subset of its registers.
+> 
+> Some of the claimable registers are gate clock controls, so also
+> document the required "#clock-cells" property that lets the node be
+> referenced directly as a clock provider for those gates. The clock
+> specifier selects the ePWM time-base gate by instance number.
+> 
+> Co-developed-by: Aniket Limaye <a-limaye@ti.com>
+> Signed-off-by: Aniket Limaye <a-limaye@ti.com>
+> Signed-off-by: Moteen Shah <m-shah@ti.com>
+> ---
+> Changes since v4:
+> - Drop ti,proxy-id and the 0x20000 byte reg. The node now describes only the
+>   0x4000 byte proxy window visible to the host (or VM), as suggested by
+>   Krzysztof.
+> - Add ti,unclaimed-write-access to mark the proxy-0 window, whose claim bits
+>   are tied low, so that it can only write registers no other proxy claimed.
+> - Describe the proxy windows in the binding description.
+> - Add an example for a non-zero proxy window and drop the unused scm_conf1
+>   label from the examples.
+> 
+> Changes since v2:
+> - Drop the additional "binding" from the commit subject
+> 
+>  .../soc/ti/ti,tda54-mcu-scm-conf.yaml         | 93 +++++++++++++++++++
+>  1 file changed, 93 insertions(+)
+>  create mode 100644 Documentation/devicetree/bindings/soc/ti/ti,tda54-mcu-scm-conf.yaml
+> 
+> diff --git a/Documentation/devicetree/bindings/soc/ti/ti,tda54-mcu-scm-conf.yaml b/Documentation/devicetree/bindings/soc/ti/ti,tda54-mcu-scm-conf.yaml
+> new file mode 100644
+> index 0000000000000..8e6c5de90eb53
+> --- /dev/null
+> +++ b/Documentation/devicetree/bindings/soc/ti/ti,tda54-mcu-scm-conf.yaml
+> @@ -0,0 +1,93 @@
+> +# SPDX-License-Identifier: (GPL-2.0-only OR BSD-2-Clause)
+> +%YAML 1.2
+> +---
+> +$id: http://devicetree.org/schemas/soc/ti/ti,tda54-mcu-scm-conf.yaml#
+> +$schema: http://devicetree.org/meta-schemas/core.yaml#
+> +
+> +title: Texas Instruments TDA54 SoC MCU Domain System Control Module Configuration registers
+> +
+> +maintainers:
+> +  - Aniket Limaye <a-limaye@ti.com>
+> +  - Moteen Shah <m-shah@ti.com>
+> +
+> +description: |
+> +  The TDA54 SoC's MCU domain exposes a System Control Module configuration
+> +  register region (scm_conf) containing miscellaneous control and status
+> +  registers for MCU domain peripherals, including the JTAGID/device
+> +  identification registers, boot configuration and status registers, and
+> +  device feature registers.
 
---
-Nitesh
+This says you have ONE register region...
+> +
+> +  A subset of these registers is write-protected by a proxy/claim scheme:
+> +  the register space is mirrored across 8 proxy windows of 0x4000 bytes each,
+> +  and a host must unlock via LOCK_KICK. Any proxy other than proxy-0 must also
+> +  claim a register through its CLAIM register before writing through that
+> +  proxy. Proxy-0 is the default access proxy: its claim bits are tied low, so
+> +  it cannot claim anything, but it can write any register that is not claimed
+> +  by another proxy. For example: Proxy0's CLAIM0 register sits at offset
+> +  0x3100, while the same register mirrored at ProxyN sits at
+> +  N * 0x4000 + 0x3100.
+> +
+> +  The node describes only the proxy window that is visible to the host
+> +  (or VM) it belongs to, so that each host accesses the registers through its
+> +  own window.
+> +
+> +  Each of the 8 proxy windows also has its own fault status and
+> +  interrupt registers, but a fault can only be handled through proxy-0.
+> +  Hence, interrupt/fault handling is not described by this binding.
+> +
+> +  Some of the claimable registers are gate clock controls (e.g. the
+> +  ehrpwm_tbclk gates). This node is the clock provider for those gates;
+> +  writes to them are still routed through the proxy claim scheme described
+> +  above.
+> +
+> +properties:
+> +  compatible:
+> +    const: ti,tda54-mcu-scm-conf
+> +
+> +  reg:
+> +    maxItems: 1
+> +    description:
+> +      The 0x4000 byte proxy window of the register space used by this host.
+> +      Window N starts at N * 0x4000 from the start of the register space.
+> +
+> +  ti,unclaimed-write-access:
+> +    type: boolean
+> +    description:
+> +      Set when reg is the proxy-0 window. The claim bits of proxy-0 are tied
+> +      low, so it cannot claim registers, and a register can only be written
+> +      through it while no other proxy has claimed that register. The other
+> +      proxy windows have working claim bits and claim a register through
+> +      their own CLAIM registers.
 
-------LnDUerbG9Deq.DsHHjcvkJZZ9wSnxHvf158fyjWHY96YOyEs=_5e3ec_
-Content-Type: text/plain; charset="utf-8"
+But this and example suggest you have more. Why this is not implied by
+the compatible? You have multiple EXACTLY the same devices with same
+registers, but some devices have this proxy access scheme?
 
+> +
+> +  "#clock-cells":
+> +    const: 1
+> +    description:
+> +      The cell selects the ePWM time-base clock gate. Values 0 to 12 select
+> +      ehrpwm_tbclk0 to ehrpwm_tbclk12, i.e. the gate for ePWM instance N is
+> +      specifier N.
+> +
+> +required:
+> +  - compatible
+> +  - reg
+> +  - "#clock-cells"
+> +
+> +additionalProperties: false
+> +
+> +examples:
+> +
 
-------LnDUerbG9Deq.DsHHjcvkJZZ9wSnxHvf158fyjWHY96YOyEs=_5e3ec_--
+Drop blank line
+
+> +  - |
+> +    syscon@5e800000 {
+> +        compatible = "ti,tda54-mcu-scm-conf";
+> +        reg = <0x5e800000 0x4000>;
+> +        #clock-cells = <1>;
+> +        ti,unclaimed-write-access;
+> +    };
+> +
+> +  - |
+> +    syscon@5e804000 {
+> +        compatible = "ti,tda54-mcu-scm-conf";
+
+Drop second example, it's the same except one property.
+
+> +        reg = <0x5e804000 0x4000>;
+> +        #clock-cells = <1>;
+> +    };
+> +
+> +...
+> -- 
+> 2.34.1
+> 
