@@ -1,63 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407090;
-	b=OeB2LsgAObFvOzt74uJaAcKIAak053b1fdZdxEQ7+dz8ugfhGfyW+WH47unf+opTa/3H
-	 /PXPqeExM85vt2JN083vtJ49LIDGI4HpqRuDnoapMzMr0t5aTtej6x28nw2fKFIvpS217
-	 f2qzCTNWcdQcVnMTrS0lqNJaER6YJhtF/oTKPoPxuJnn+sB1VqCc1bQUm7EukdjUnDJEm
-	 aWyVmrimKLdafB1TwZgW3JmfRE67/qGbq8W3TRtlTjkw5mGRMjrjKIj7mTg4P5IlZhxzw
-	 M2B6pt6/T7fkYjGbcY3TmQDMUCVXYd/xLu3z6OKZokN0hwHeiOsCO9w3Mvgs0CPo9pA==
+	t=1797407098;
+	b=aYz5b7yFg2gq+mm3++OTQOUCSzZpDR7Mk06pXtozl0gFYr3vWLp9pLlRFLgGMMkkIx1T
+	 ym4sCLhgwlhm+qm0gmOdOHrhfh2/vanXhmkE2KhCm/YoH9MgCCMIzt3YT0M09Mg2Egwfx
+	 yz4L4hoKmNQqSGKGLgsfSE/bFLajpZdnF5nOjwpvdlNe0jF3X6B4/wXzXwJW4EFBtVMkZ
+	 m3FYuNJZlVqozy2wo8b4NjQ+0YJ7TVirX7PsS88kJb+ZnnrvIaADt97veC8p5xzNkaclj
+	 2UvmMsUmycbdQMwrtZrT55n7FwtunguJsZ1jWKBTAU/R7XQRvOufpeEDSmm/ppDdWHA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407090;
-	h=DMARC-Filter:DKIM-Signature:Message-Id:Subject:Date:X-Original-From:
-	 X-Mailer:Content-Transfer-Encoding:From:X-Lms-Return-Path:
-	 Content-Type:To:Cc:Mime-Version;
-	bh=cc7rXbXLs7cb+riRirmbODD7CRWARKlY1nj7F7FEod8=;
-	b=lZ3yzCpbhqmwhjC0pwjve8I0X5+JY4rRhSnmNOvYu9p/oQK2uNGhXcAFltijYvUbG2jb
-	 2BTKB9Wurdtr0cYipBDzjV6Qpz0yWwRvV5rsehFF6rY3sOONVo1ETwJJXLLk64aIGUinK
-	 rZfyfV30y1+qZCpreF70X8k1s9EdrrK+/CdhPdXvKa0QgXZJ34DIEtw4PnCaXgLbHC0pq
-	 L4NhwQ7zd3IPA3/qiE5f49Jz/ozkLYSmLX5twX9WXotrpLWw+FtUBzdThz0OWSaUVjxZc
-	 40ZXS4iie4XJjOMH9FrYYcSD/QXGsFOt4xRkTgYLju+syTfveLX7aFvlVALwqYzdsdw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407098;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=Vx8Wx0ELTLewps65MRqpUqrB7ZLYZb9myGb7gmPCskU=;
+	b=mE2M3mzvWy13Px9JoXEd9neMDqqd3ESOHPU5FcnxJc1wIErszC22O1ISuUAQ/T3TUu8v
+	 fy4lFQVodAy0vNtueRDk3JYCI0gPIEltW2ej/7mCxcDRk+7thNS5VKDkZshhk87kGSyAe
+	 rFEUcCd4qAIMDBc+K86Nl9s61cHE0EikHThyH/cUrcDWcd9fV4oIwLOw59raTThhoDq8L
+	 ZyLX2bunctssCl5z5z/xZIoBZTXpNJkfgzikXPP9KrPh0CVCRYY4oMq8mGztKZtCHdVcN
+	 8cEHxbdQbholOBVQrorRLFAquIffqzJiPzANyZs2rnjeXkbxShXYdTpctgg4u7xYn2g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=bytedance.com;
-	spf=pass smtp.mailfrom=bytedance.com;
-	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=omGLe+TN;
-	arc=none smtp.remote-ip=209.127.230.113
-Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4U9JSFL;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8895C606A31F
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:44:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8895C606A31F
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DF954606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:44:57 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=omGLe+TN
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
- s=2212171451; d=bytedance.com; t=1797407083; h=from:subject:
- mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
- mime-version:in-reply-to:message-id;
- bh=cc7rXbXLs7cb+riRirmbODD7CRWARKlY1nj7F7FEod8=;
- b=omGLe+TNRhQ+U9rMKjRCEY3KQ66gOhnQ2BN3cHi9VWE6BQS/QXSpUpv7r90hL0uq8tNypz
- GUPot6DDnsedxzfRra4rk0CEzrqeg9vu/L5+LenD7NHWJWULqWtdcd/qYXQAdk4+9Gg0te
- E17Zr8aS7mLFTNPNg5Q7Ct/029EFXnz9GdYHyJCtYalbeCKoQSwzoHVUVsQYnW9bHvXZbf
- E9ZVUvvKU2MAbUS7hlhFnNA7v/QLaYp8MTBiHDPSX0fLWy6VSFkfx+bTCumyGr+7M5bCGV
- vP75MDFTxXucyoHgkQzINJfAqo02CYy77qlGQ3JxnX32bHAex55erYYhfmYyhA==
-Message-Id: <20261216074427.62608-1-jiacheng.98@bytedance.com>
-Subject: [PATCH] mm/truncate: fix EOF truncation at the maximum page index
-Date: Wed, 16 Dec 2026 15:44:27 +0800
-X-Original-From: Jiacheng Xu <jiacheng.98@bytedance.com>
-X-Mailer: git-send-email 2.39.5 (Apple Git-154)
-Content-Transfer-Encoding: 7bit
-From: "Jiacheng Xu" <jiacheng.98@bytedance.com>
-X-Lms-Return-Path: <lba+26b224169+44876c+vger.kernel.org+jiacheng.98@bytedance.com>
-Content-Type: text/plain; charset=UTF-8
-To: <linux-mm@kvack.org>
-Cc: "Jiacheng Xu" <jiacheng.98@bytedance.com>, 
-	"Matthew Wilcox" <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, 
-	"Andrew Morton" <akpm@linux-foundation.org>, 
-	"Bart Van Assche linux-fsdevel @ vger . kernel . org" <bvanassche@acm.org>, 
-	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=R4U9JSFL
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9D0FF1F00936;
+	Wed, 16 Dec 2026 07:44:55 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797407097;
+	bh=Vx8Wx0ELTLewps65MRqpUqrB7ZLYZb9myGb7gmPCskU=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=R4U9JSFLGvqcyOw50Nv2w+otoKh1L4sq7aX4EUuecfeEfl+AanH0fMrU8g2fqPUIF
+	 sVA/ZQ/jPihcbG75ifl4M7QNhBQZDmgCqoe69QI69tVq2XitXD8XsLomfy+UtR3lTs
+	 o1PZodLp8kfXtPQfDtUyas5SoXL5p2/f4wwChEqDyrj51AS3A6xXoK/kAw3HcGIE2c
+	 1YfDEF/9KVzGPQaPiUabznYmOTfapiGWRUxwbBwA/7F2apUMJYYGkKkVbE6b5Pd3fi
+	 uNQpCSH8QKUlB5EoRNf3IrcTpSOJqGAp9iS+WeDKZbkc7xL97AAJl0EcOKO1pgmvCo
+	 zUgw+Z9G8Fylg==
+Message-ID: <7e53a5d9-a383-484e-9706-d074a711de59@kernel.org>
+Date: Wed, 16 Dec 2026 08:44:53 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -66,126 +50,61 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
+MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 1/2] powerpc/vdso: Add support for vDSO installation
+To: =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <linux@weissschuh.net>
+Cc: =?UTF-8?Q?Thomas_Wei=C3=9Fschuh?= <thomas.weissschuh@linutronix.de>,
+ Madhavan Srinivasan <maddy@linux.ibm.com>,
+ Michael Ellerman <mpe@ellerman.id.au>, Nicholas Piggin <npiggin@gmail.com>,
+ linuxppc-dev@lists.ozlabs.org, linux-kernel@vger.kernel.org
+References: <20260710-powerpc-vdso-install-v1-0-3015af1aa354@linutronix.de>
+ <20260710-powerpc-vdso-install-v1-1-3015af1aa354@linutronix.de>
+ <9bc010cf-5160-4c20-b34f-93ca40d044e2@kernel.org>
+ <400691d2-a96a-4b40-92ce-c997bf825396@message-id.t-8ch.de>
+Content-Language: fr-FR
+From: "Christophe Leroy (CS GROUP)" <chleroy@kernel.org>
+In-Reply-To: <400691d2-a96a-4b40-92ce-c997bf825396@message-id.t-8ch.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-truncate_inode_pages_range() fails to remove a folio at index
-ULONG_MAX when truncating a mapping to EOF.  This can leave a stale
-folio in the mapping after truncate_inode_pages_final() has returned.
 
-For an EOF range, the function represents the end of the range as
-(pgoff_t)-1.  Both XArray lookups nevertheless pass end - 1 as their
-inclusive upper bound, excluding the maximum page index.
 
-For example, on 64-bit systems with a GFS2 block size equal to
-PAGE_SIZE, a corrupt metadata block number of U64_MAX can create a
-folio at index ULONG_MAX before the read fails.  EOF truncation
-leaves that folio in the glock mapping and can trigger GLOCK_BUG_ON()
-on the final glock put.
+Le 16/12/2026 à 08:18, Thomas Weißschuh a écrit :
+> On 2026-12-16 07:28:41+0100, Christophe Leroy (CS GROUP) wrote:
+>> Le 10/07/2026 à 08:14, Thomas Weißschuh a écrit :
+>>> From: Thomas Weißschuh <linux@weissschuh.net>
+>>>
+>>> 'make vdso_install' can install the unstripped vDSO files,
+>>> so that they can be shipped to the target system for debugging purposes.
+>>>
+>>> Add the necessary variables so this also works on PowerPC.
+>>>
+>>> Signed-off-by: Thomas Weißschuh <linux@weissschuh.net>
+>>> ---
+>>>    arch/powerpc/Makefile | 3 +++
+>>>    1 file changed, 3 insertions(+)
+>>>
+>>> diff --git a/arch/powerpc/Makefile b/arch/powerpc/Makefile
+>>> index a58b1029592c..78112e032c50 100644
+>>> --- a/arch/powerpc/Makefile
+>>> +++ b/arch/powerpc/Makefile
+>>> @@ -391,6 +391,9 @@ vdso_prepare: prepare0
+>>>    		$(build)=arch/powerpc/kernel/vdso include/generated/vdso64-offsets.h)
+>>>    endif
+>>> +vdso-install-$(CONFIG_VDSO32)	+= arch/powerpc/kernel/vdso/vdso32.so.dbg
+>>> +vdso-install-$(CONFIG_PPC64)	+= arch/powerpc/kernel/vdso/vdso64.so.dbg
+>>
+>> In the previous version [1] you also had a line for CONFIG_COMPAT.
+>> Any reason for this difference ?
+> 
+> It matches the kconfig symbols used in arch/powerpc/kernel/Makefile.
+> CONFIG_COMPAT already selects CONFIG_VDSO32, so this is shorter.
 
-Use an inclusive upper bound for EOF while keeping finite ranges
-exclusive.  Recompute the bound after partial-folio handling, which
-may shorten the range.  Stop the first pass when the lookup index
-wraps, and restart the second pass at the requested range start so a
-folio replacement racing with truncation is not skipped.
+Ah, right, I missed that in first patch it was CONFIG_PPC32 and now it 
+is CONFIG_VDSO32
 
-Fixes: 5a7203947a1d ("mm: teach truncate_inode_pages_range() to handle non page aligned ranges")
-Cc: stable@vger.kernel.org
-Signed-off-by: Jiacheng Xu <jiacheng.98@bytedance.com>
----
-For background on this issue, see the link below:
-https://lore.kernel.org/all/e1bce40f-b8bf-4791-a906-a7f2cbfceb9a@acm.org/
-And thanks for Bart Van Assche's analysis.
 
- mm/truncate.c | 30 +++++++++++++++++++++---------
- 1 file changed, 21 insertions(+), 9 deletions(-)
+Reviewed-by: Christophe Leroy (CS GROUP) <chleroy@kernel.org>
 
-diff --git a/mm/truncate.c b/mm/truncate.c
-index b58ba940be474000b657cd9f3a48d911b01b34c1..78d23bf0a6e4a6664cf7f34208c103a59addd9f5 100644
---- a/mm/truncate.c
-+++ b/mm/truncate.c
-@@ -367,10 +367,12 @@ void truncate_inode_pages_range(struct address_space *mapping,
- 				loff_t lstart, uoff_t lend)
- {
- 	pgoff_t		start;		/* inclusive */
--	pgoff_t		end;		/* exclusive */
-+	pgoff_t		end;		/* exclusive, unless end_is_last */
-+	pgoff_t		last;		/* inclusive */
- 	struct folio_batch fbatch;
- 	pgoff_t		indices[FOLIO_BATCH_SIZE];
- 	pgoff_t		index;
-+	bool		end_is_last = lend == (uoff_t)-1;
- 	int		i;
- 	struct folio	*folio;
- 	bool		same_folio;
-@@ -382,23 +384,25 @@ void truncate_inode_pages_range(struct address_space *mapping,
- 	 * 'start' and 'end' always covers the range of pages to be fully
- 	 * truncated. Partial pages are covered with 'partial_start' at the
- 	 * start of the range and 'partial_end' at the end of the range.
--	 * Note that 'end' is exclusive while 'lend' is inclusive.
-+	 * Note that 'end' is exclusive, except for EOF where it is the last
-+	 * possible pgoff_t.
- 	 */
- 	start = (lstart + PAGE_SIZE - 1) >> PAGE_SHIFT;
--	if (lend == -1)
-+	if (end_is_last)
- 		/*
- 		 * lend == -1 indicates end-of-file so we have to set 'end'
- 		 * to the highest possible pgoff_t and since the type is
- 		 * unsigned we're using -1.
- 		 */
--		end = -1;
-+		end = (pgoff_t)-1;
- 	else
- 		end = (lend + 1) >> PAGE_SHIFT;
- 
-+	last = end_is_last ? end : end - 1;
- 	folio_batch_init(&fbatch);
- 	index = start;
--	while (index < end && find_lock_entries(mapping, &index, end - 1,
--			&fbatch, indices)) {
-+	while ((index < end || end_is_last) &&
-+	       find_lock_entries(mapping, &index, last, &fbatch, indices)) {
- 		truncate_folio_batch_exceptionals(mapping, &fbatch, indices);
- 		for (i = 0; i < folio_batch_count(&fbatch); i++)
- 			truncate_cleanup_folio(fbatch.folios[i]);
-@@ -407,6 +411,8 @@ void truncate_inode_pages_range(struct address_space *mapping,
- 			folio_unlock(fbatch.folios[i]);
- 		folio_batch_release(&fbatch);
- 		cond_resched();
-+		if (end_is_last && index == 0)
-+			break;
- 	}
- 
- 	same_folio = (lstart >> PAGE_SHIFT) == (lend >> PAGE_SHIFT);
-@@ -434,11 +440,13 @@ void truncate_inode_pages_range(struct address_space *mapping,
- 		}
- 	}
- 
-+	/* Partial-folio handling may have changed end back to exclusive. */
-+	end_is_last = end_is_last && end == (pgoff_t)-1;
-+	last = end_is_last ? end : end - 1;
- 	index = start;
--	while (index < end) {
-+	while (index < end || end_is_last) {
- 		cond_resched();
--		if (!find_get_entries(mapping, &index, end - 1, &fbatch,
--				indices)) {
-+		if (!find_get_entries(mapping, &index, last, &fbatch, indices)) {
- 			/* If all gone from start onwards, we're done */
- 			if (index == start)
- 				break;
-@@ -463,6 +471,10 @@ void truncate_inode_pages_range(struct address_space *mapping,
- 		}
- 		truncate_folio_batch_exceptionals(mapping, &fbatch, indices);
- 		folio_batch_release(&fbatch);
-+		if (end_is_last && index == 0) {
-+			/* Restart after wrapping past the maximum page index. */
-+			index = start;
-+		}
- 	}
- }
- EXPORT_SYMBOL(truncate_inode_pages_range);
-
-base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
--- 
-2.39.5 (Apple Git-154)
+Christophe
