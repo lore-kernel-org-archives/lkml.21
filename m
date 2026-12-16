@@ -1,47 +1,63 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.127.230.113
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407062;
-	b=Eexe+sh4o9QgMJXfLocIdkwN4Wm4KcOQSrtOELvPk5NfxhIxpaD6Rx78AsySjsnDz00l
-	 wZGbXTZiTGpGOndppvjH/tbKIeRVAc3hh12ZGvae/F1HGmNVnMAr/tUOP6jAagM7f/Gqp
-	 abDp4Am6fhrvAuGNUiR32mRSZLxqHvQTxhDobgH3yBaOhEK08g0dp2RyDosg+Efx9Aehk
-	 iXJt5w7l33t/kptgIaeUi9gOMuqnYfoEp/SWV0V7qPzGcbZ4EEyN2uYsNAYLp7GjNHEA0
-	 vrg3+aANjAeDn6QOemFKL3gyOFXdj/M+W/GIcLjMAUqq2hj8a64QVoPOK9R6rOz2BYA==
+	t=1797407090;
+	b=OeB2LsgAObFvOzt74uJaAcKIAak053b1fdZdxEQ7+dz8ugfhGfyW+WH47unf+opTa/3H
+	 /PXPqeExM85vt2JN083vtJ49LIDGI4HpqRuDnoapMzMr0t5aTtej6x28nw2fKFIvpS217
+	 f2qzCTNWcdQcVnMTrS0lqNJaER6YJhtF/oTKPoPxuJnn+sB1VqCc1bQUm7EukdjUnDJEm
+	 aWyVmrimKLdafB1TwZgW3JmfRE67/qGbq8W3TRtlTjkw5mGRMjrjKIj7mTg4P5IlZhxzw
+	 M2B6pt6/T7fkYjGbcY3TmQDMUCVXYd/xLu3z6OKZokN0hwHeiOsCO9w3Mvgs0CPo9pA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407062;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=CeUm6Cl60/nHGjzFxzVHc2aZPMr+S3WnZWdTQPOPLn4=;
-	b=D1wG3zqUH/WXIFdjBy2Eaux8zekpg6PCEShdOO8vPXhlAF3b/Un52M2fZZGdG9zg5CZL
-	 UYsXIucwob7r+wVhGwvMlzFE4btY71/V69pow3tRQ+aH1UepuR5Xmo1sfZ/VqxrUlJRfs
-	 8YMeWhJ0b1cJ4UHNbunUZGO434VhS0plXLfu+1TAO27I1L2RiAbwDYQEIJoVwoI9Yg9pf
-	 gYMIE4fy6YF3lU9xc3UljaUHjgzT+vVOYGoy7ebeC+MXk23o258HuK+lRXQQMJH5H9C4e
-	 nD8pdMNlUaYuE497I7G9OdtKK8e6PKKzmlL9PNJgfip3fPIlDKhfYbsU0OdHvy7nG0g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407090;
+	h=DMARC-Filter:DKIM-Signature:Message-Id:Subject:Date:X-Original-From:
+	 X-Mailer:Content-Transfer-Encoding:From:X-Lms-Return-Path:
+	 Content-Type:To:Cc:Mime-Version;
+	bh=cc7rXbXLs7cb+riRirmbODD7CRWARKlY1nj7F7FEod8=;
+	b=lZ3yzCpbhqmwhjC0pwjve8I0X5+JY4rRhSnmNOvYu9p/oQK2uNGhXcAFltijYvUbG2jb
+	 2BTKB9Wurdtr0cYipBDzjV6Qpz0yWwRvV5rsehFF6rY3sOONVo1ETwJJXLLk64aIGUinK
+	 rZfyfV30y1+qZCpreF70X8k1s9EdrrK+/CdhPdXvKa0QgXZJ34DIEtw4PnCaXgLbHC0pq
+	 L4NhwQ7zd3IPA3/qiE5f49Jz/ozkLYSmLX5twX9WXotrpLWw+FtUBzdThz0OWSaUVjxZc
+	 40ZXS4iie4XJjOMH9FrYYcSD/QXGsFOt4xRkTgYLju+syTfveLX7aFvlVALwqYzdsdw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bF+ofZLk;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=bytedance.com;
+	spf=pass smtp.mailfrom=bytedance.com;
+	dkim=pass header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=omGLe+TN;
+	arc=none smtp.remote-ip=209.127.230.113
+Received: from va-1-113.ptr.blmpb.com (va-1-113.ptr.blmpb.com [209.127.230.113])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DB51D606A31D;
-	Wed, 16 Dec 2026 07:44:22 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8895C606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:44:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8895C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=bytedance.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=bytedance.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=bF+ofZLk
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BFA641F00936;
-	Wed, 16 Dec 2026 07:44:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797407062;
-	bh=CeUm6Cl60/nHGjzFxzVHc2aZPMr+S3WnZWdTQPOPLn4=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=bF+ofZLkJCVngFLt1P+AdeoGygxJnVexe2PtkVMFFvjtpTYCNBzQc7S+PnaA3xeRX
-	 ie1K5Wgp88Ka83UR+kZLQrUXopC3w6RLPB2ZFPjKjtM8QRogK+vKc+m5wK7lzxGkuu
-	 BitW02iPUKMN6km7+BT4BKlcBT6sLqikLsysGAGvgZMCbeP3nYMDfeucBx+sZK3roK
-	 O0I6Nwxnda9JybPS0/pkF2wnprId6in9HjCpAJW53+P22IkUGvzWX9gdgdAj6WwuuW
-	 KQ18PneddBER/JPN7oU0EjpmcWJQWIzq3mjUK0PI52uSsTtlJtnJ9CD5QCKuW9oNci
-	 0lvYQdA24eMIw==
-Message-ID: <d222e0b5-d304-416e-995d-9e567972b90c@kernel.org>
-Date: Wed, 16 Dec 2026 08:44:15 +0100
+	dkim=pass (2048-bit key) header.d=bytedance.com header.i=@bytedance.com header.a=rsa-sha256 header.s=2212171451 header.b=omGLe+TN
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
+ s=2212171451; d=bytedance.com; t=1797407083; h=from:subject:
+ mime-version:from:date:message-id:subject:to:cc:reply-to:content-type:
+ mime-version:in-reply-to:message-id;
+ bh=cc7rXbXLs7cb+riRirmbODD7CRWARKlY1nj7F7FEod8=;
+ b=omGLe+TNRhQ+U9rMKjRCEY3KQ66gOhnQ2BN3cHi9VWE6BQS/QXSpUpv7r90hL0uq8tNypz
+ GUPot6DDnsedxzfRra4rk0CEzrqeg9vu/L5+LenD7NHWJWULqWtdcd/qYXQAdk4+9Gg0te
+ E17Zr8aS7mLFTNPNg5Q7Ct/029EFXnz9GdYHyJCtYalbeCKoQSwzoHVUVsQYnW9bHvXZbf
+ E9ZVUvvKU2MAbUS7hlhFnNA7v/QLaYp8MTBiHDPSX0fLWy6VSFkfx+bTCumyGr+7M5bCGV
+ vP75MDFTxXucyoHgkQzINJfAqo02CYy77qlGQ3JxnX32bHAex55erYYhfmYyhA==
+Message-Id: <20261216074427.62608-1-jiacheng.98@bytedance.com>
+Subject: [PATCH] mm/truncate: fix EOF truncation at the maximum page index
+Date: Wed, 16 Dec 2026 15:44:27 +0800
+X-Original-From: Jiacheng Xu <jiacheng.98@bytedance.com>
+X-Mailer: git-send-email 2.39.5 (Apple Git-154)
+Content-Transfer-Encoding: 7bit
+From: "Jiacheng Xu" <jiacheng.98@bytedance.com>
+X-Lms-Return-Path: <lba+26b224169+44876c+vger.kernel.org+jiacheng.98@bytedance.com>
+Content-Type: text/plain; charset=UTF-8
+To: <linux-mm@kvack.org>
+Cc: "Jiacheng Xu" <jiacheng.98@bytedance.com>, 
+	"Matthew Wilcox" <willy@infradead.org>, "Jan Kara" <jack@suse.cz>, 
+	"Andrew Morton" <akpm@linux-foundation.org>, 
+	"Bart Van Assche linux-fsdevel @ vger . kernel . org" <bvanassche@acm.org>, 
+	<linux-kernel@vger.kernel.org>, <stable@vger.kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -50,118 +66,126 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH v6 0/3] Add Qualcomm SPEL powercap driver
-To: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>,
- "Rafael J. Wysocki" <rafael@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, linux-pm@vger.kernel.org,
- Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
- Abel Vesa <abel.vesa@oss.qualcomm.com>,
- Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Troels Vognbjerg <hekatombe@gmail.com>, Conor Dooley <conor+dt@kernel.org>,
- Bjorn Andersson <andersson@kernel.org>
-References: <20261215-qcom_spel_driver_upstream-v6-0-ba9d6842bd2c@oss.qualcomm.com>
- <b99d1650-b6e1-4550-907c-0bdef341b606@oss.qualcomm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <b99d1650-b6e1-4550-907c-0bdef341b606@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Mime-Version: 1.0
 
-On 15/12/2026 19:59, Daniel Lezcano wrote:
-> 
-> Hi Rafael,
-> 
-> On 12/15/26 16:13, Manaf Meethalavalappu Pallikunhi wrote:
->> This patch series introduces support for Qualcomm's SPEL (SoC Power
->> and Electrical Limits) hardware, which provides power monitoring and
->> limiting capabilities for various power domains in Qualcomm SoCs.
->>
->> The SPEL hardware enables:
->> - Real-time energy consumption monitoring across multiple power domains
->> - Hardware-enforced power limits with configurable time windows
->> - Support for up to 4 power limits (PL1-PL4) per domain
->> - Hierarchical power domain organization (SYS -> SOC -> subsystems)
->>
->> The driver integrates with the Linux powercap framework, exposing SPEL
->> capabilities through standard sysfs interfaces. This allows userspace
->> applications and thermal management daemons to monitor energy consumption
->> and configure power limits for optimal power/performance balance.
->>
->> This series is based on top of the powercap hierarchy patchset [1], which
->> is already part of linux-next.
->>
->> [1] https://lore.kernel.org/all/cover.1793666444.git.daniel.lezcano@oss.qualcomm.com
->>
->> Signed-off-by: Manaf Meethalavalappu Pallikunhi <manaf.pallikunhi@oss.qualcomm.com>
->> ---
-> 
-> Reviewed-by: Daniel Lezcano <daniel.lezcano@oss.qualcomm.com>
-> 
-> Would it be possible to take this series?
-> 
-> It has been tested on several platforms over the past few months.
-> 
-> I realize we are late in the development cycle, but this is a new driver 
-> targeting a limited subset of Qualcomm platforms (Glymur), for which 
-> upstream enablement is still ongoing. As such, its inclusion should not 
-> introduce any regressions on existing platforms.
-> 
-> Getting this series merged in the current cycle is important to us, as 
-> it is required for proper thermal management support on these platforms.
-> 
-> If you prefer, I can send you a pull request, but I would need to base 
-> it on your linux-pm/linux-next branch since the series depends on the 
-> powercap hierarchy creation API.
+truncate_inode_pages_range() fails to remove a folio at index
+ULONG_MAX when truncating a mapping to EOF.  This can leave a stale
+folio in the mapping after truncate_inode_pages_final() has returned.
 
-First patch still needs fixes...
+For an EOF range, the function represents the end of the range as
+(pgoff_t)-1.  Both XArray lookups nevertheless pass end - 1 as their
+inclusive upper bound, excluding the maximum page index.
 
-Best regards,
-Krzysztof
+For example, on 64-bit systems with a GFS2 block size equal to
+PAGE_SIZE, a corrupt metadata block number of U64_MAX can create a
+folio at index ULONG_MAX before the read fails.  EOF truncation
+leaves that folio in the glock mapping and can trigger GLOCK_BUG_ON()
+on the final glock put.
+
+Use an inclusive upper bound for EOF while keeping finite ranges
+exclusive.  Recompute the bound after partial-folio handling, which
+may shorten the range.  Stop the first pass when the lookup index
+wraps, and restart the second pass at the requested range start so a
+folio replacement racing with truncation is not skipped.
+
+Fixes: 5a7203947a1d ("mm: teach truncate_inode_pages_range() to handle non page aligned ranges")
+Cc: stable@vger.kernel.org
+Signed-off-by: Jiacheng Xu <jiacheng.98@bytedance.com>
+---
+For background on this issue, see the link below:
+https://lore.kernel.org/all/e1bce40f-b8bf-4791-a906-a7f2cbfceb9a@acm.org/
+And thanks for Bart Van Assche's analysis.
+
+ mm/truncate.c | 30 +++++++++++++++++++++---------
+ 1 file changed, 21 insertions(+), 9 deletions(-)
+
+diff --git a/mm/truncate.c b/mm/truncate.c
+index b58ba940be474000b657cd9f3a48d911b01b34c1..78d23bf0a6e4a6664cf7f34208c103a59addd9f5 100644
+--- a/mm/truncate.c
++++ b/mm/truncate.c
+@@ -367,10 +367,12 @@ void truncate_inode_pages_range(struct address_space *mapping,
+ 				loff_t lstart, uoff_t lend)
+ {
+ 	pgoff_t		start;		/* inclusive */
+-	pgoff_t		end;		/* exclusive */
++	pgoff_t		end;		/* exclusive, unless end_is_last */
++	pgoff_t		last;		/* inclusive */
+ 	struct folio_batch fbatch;
+ 	pgoff_t		indices[FOLIO_BATCH_SIZE];
+ 	pgoff_t		index;
++	bool		end_is_last = lend == (uoff_t)-1;
+ 	int		i;
+ 	struct folio	*folio;
+ 	bool		same_folio;
+@@ -382,23 +384,25 @@ void truncate_inode_pages_range(struct address_space *mapping,
+ 	 * 'start' and 'end' always covers the range of pages to be fully
+ 	 * truncated. Partial pages are covered with 'partial_start' at the
+ 	 * start of the range and 'partial_end' at the end of the range.
+-	 * Note that 'end' is exclusive while 'lend' is inclusive.
++	 * Note that 'end' is exclusive, except for EOF where it is the last
++	 * possible pgoff_t.
+ 	 */
+ 	start = (lstart + PAGE_SIZE - 1) >> PAGE_SHIFT;
+-	if (lend == -1)
++	if (end_is_last)
+ 		/*
+ 		 * lend == -1 indicates end-of-file so we have to set 'end'
+ 		 * to the highest possible pgoff_t and since the type is
+ 		 * unsigned we're using -1.
+ 		 */
+-		end = -1;
++		end = (pgoff_t)-1;
+ 	else
+ 		end = (lend + 1) >> PAGE_SHIFT;
+ 
++	last = end_is_last ? end : end - 1;
+ 	folio_batch_init(&fbatch);
+ 	index = start;
+-	while (index < end && find_lock_entries(mapping, &index, end - 1,
+-			&fbatch, indices)) {
++	while ((index < end || end_is_last) &&
++	       find_lock_entries(mapping, &index, last, &fbatch, indices)) {
+ 		truncate_folio_batch_exceptionals(mapping, &fbatch, indices);
+ 		for (i = 0; i < folio_batch_count(&fbatch); i++)
+ 			truncate_cleanup_folio(fbatch.folios[i]);
+@@ -407,6 +411,8 @@ void truncate_inode_pages_range(struct address_space *mapping,
+ 			folio_unlock(fbatch.folios[i]);
+ 		folio_batch_release(&fbatch);
+ 		cond_resched();
++		if (end_is_last && index == 0)
++			break;
+ 	}
+ 
+ 	same_folio = (lstart >> PAGE_SHIFT) == (lend >> PAGE_SHIFT);
+@@ -434,11 +440,13 @@ void truncate_inode_pages_range(struct address_space *mapping,
+ 		}
+ 	}
+ 
++	/* Partial-folio handling may have changed end back to exclusive. */
++	end_is_last = end_is_last && end == (pgoff_t)-1;
++	last = end_is_last ? end : end - 1;
+ 	index = start;
+-	while (index < end) {
++	while (index < end || end_is_last) {
+ 		cond_resched();
+-		if (!find_get_entries(mapping, &index, end - 1, &fbatch,
+-				indices)) {
++		if (!find_get_entries(mapping, &index, last, &fbatch, indices)) {
+ 			/* If all gone from start onwards, we're done */
+ 			if (index == start)
+ 				break;
+@@ -463,6 +471,10 @@ void truncate_inode_pages_range(struct address_space *mapping,
+ 		}
+ 		truncate_folio_batch_exceptionals(mapping, &fbatch, indices);
+ 		folio_batch_release(&fbatch);
++		if (end_is_last && index == 0) {
++			/* Restart after wrapping past the maximum page index. */
++			index = start;
++		}
+ 	}
+ }
+ EXPORT_SYMBOL(truncate_inode_pages_range);
+
+base-commit: c03c1a14507dfaf8b856c2608f9ac216021fc222
+-- 
+2.39.5 (Apple Git-154)
