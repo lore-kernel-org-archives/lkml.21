@@ -1,84 +1,84 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.208.172
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436234;
-	b=JaBt+i2bf9VXSb2oKNlkM0bpPZ9CPrjFmbZimohcCm0Ymh0ihdxfFDjFXhcb1bQCh8n/
-	 JN5otMHDmgM7XXbk13jFZMrHWFq8OOgTqyNsO9Z97BDhdy91MexBnwShRjWYC6CE7Bak1
-	 hvIRt4p7KS2OfT4ODfAYNUqvI9Ke++smMisLv5jM4DTsjjOjp8pUbu7O2fdp8toKJHJyh
-	 fTSYrjMnchtwFsZIDJrHhQbaJT/LkINY6v4RP4uCo2ykuuQ1EZzeMvmEos3q0ujU3IHZH
-	 GYaRLrQAZHRgA/wLSuxsVatZSynuXZWDu6ANfLkz9ohpYnY0B2BTSpoCCZJ3m0w3b4w==
+	t=1797436237;
+	b=wt4dPEFDBCbjCRYr3PEBS5kIu4srtkxivS7JtDZsRc5Yw/4P3y/en8IDiGuvPDV3NszY
+	 2PJWc1toxdb0bDV/xIZVo3lNjt5dWCsNgu1q8hAF0q1/nZlYF5ipxino8LHxOHaoaM+1U
+	 LjgfBo0jNdOtiHmYlP75NN0/SsCUwgDFj540IqfR0K3d6mmCVzRBVlshjJqUcEFoxTnHI
+	 TrApSkcdZB7J79NrNTvziZHhKUdVv7XjymhVku3OA1lXWcbUYEPraqubTnuV8irBkJHxj
+	 znFUG6lheGBptm/WXo6XNNxCsJZ8Zecns0rwLtRA/h1W/DwyKS6tWaCpky+5wi7h4bg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436234;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436237;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
 	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
 	 MIME-Version:Content-Transfer-Encoding;
-	bh=RasVRzt5BSAwU9nANSyfsH3MNXe+l8Z8yVQSBiyQGz8=;
-	b=B55pmSWXfQTrvvca+fhe1UVzh4GZNb2KSbG6o66ly0v9MW7bTKpiMWUpNM+RbwMaH9og
-	 5c2k69Rvo7SNp8ZdlNAx3jS+7+lEWBRgK72WtYms4h9N6ueMFQ8mn2k4JINt2HEQdtspd
-	 Iy7Y7T9FjMaYjAZjn5afHF6kPkbIw6/inODEwnEKpTFnXtuUe2PtvkKoZ7T/wqJmvfCrv
-	 CqjaooCFJM+kjbmH8D7dtuiM2EJ/ecd5nUQ2ONDfB20UL9aA8sz5pd5w67YklpNm5+Ovi
-	 R7wTArWHDnuyLPhCzPrLVaGZRTx0OvUjHAWTuUBN6Z+LP1JaGr2C6TWhpbr5usVKGWQ==
+	bh=/DogU5Lw3ibLWFp9RuNs9H+x0CKKRLfKO359ZIRQLls=;
+	b=3qQ8k/g9b8CWE/O3uFk5ALHdNB7jN+dio3qQRi645CHn+pnsxLWfb3G12j20AWxzskhg
+	 7R7bmXf1O0+YseuuBNXuIKPAlEfSlxpf/MzVUhKNRLigAKIRhQkYooJUDM6ZpDYSH+2N7
+	 7CqmPvGU/M43/U31lbtIhgiQ0jxcEyelYHisgKibZNB85FpQFFGNYPFrG9F1OTjbfjfz1
+	 i4Td3O6yFGcGndyNk4hvPYDWtLlbnn4VbFj86BcY+KgkhhqgN6/UMu/dajhO/s8M9mcf6
+	 ntANKt6LXsXXVlNJWr8XhaNdkAZ9PJlqd1OD3KCpG3D6lQVaivyDxmxF6Al0/l3gDxw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tr7112zU;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rWecPuVI;
 	arc=none smtp.remote-ip=209.85.208.172
 Received: from mail-lj1-f172.google.com (mail-lj1-f172.google.com [209.85.208.172])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D960606A336
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:50:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D960606A336
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1D751606A6A2
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:50:37 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1D751606A6A2
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=tr7112zU
-Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b03b687cbcso20727601fa.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:50:34 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=rWecPuVI
+Received: by mail-lj1-f172.google.com with SMTP id 38308e7fff4ca-3b02c6ae58cso21460231fa.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:50:36 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797436233; x=1798041033; darn=vger.kernel.org;
+        d=gmail.com; s=20260707; t=1797436235; x=1798041035; darn=vger.kernel.org;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=RasVRzt5BSAwU9nANSyfsH3MNXe+l8Z8yVQSBiyQGz8=;
-        b=tr7112zUsk82Yusck9iUqASOkavkXbtUjJFKWcPDaUF+JUQdumUKocXfZ2V2a/QEOR
-         88UzWS6Imn5EFP++/D5mYBCANyHwo5AFlcij8a8c0CRt/ylR/e03L27n5pZe6dGw2grw
-         mNJImlVl4kLLk4aH2HyXUNvkTg2LON4ie0UwzFTQYg1GQ96Cvi4cceuIYHcKw6e5IWfh
-         0CHXq8gF7fO7LBWrcmd5VPjRuaWISbwdWMNmaoa1aZlCqBceVqr/NLzToc5159ymcjYh
-         +dxqcdoJMF+uQ6BjSRLjqVITcCj+frl9N/l7Nm4MNyJnL+kaXHlEopt/zVyQp9hol47U
-         Jx6w==
+        bh=/DogU5Lw3ibLWFp9RuNs9H+x0CKKRLfKO359ZIRQLls=;
+        b=rWecPuVIf6q2KR02rMU7eWBVyOWtQy7dVUMBz7IE/i6RwAUaW1fpJw94Wx3kcC/P7w
+         2d2imdvrFxrvyYGp39Wj7Q8Evc3cV23aQ7zAiM0+rSKwcdH7iR+e6SoZsUs4hM4Fkp8j
+         Ui3xTeg/6xnYzUqRdkho0sUZ3zGSsU6DtL0L2Yj6odVxk7zTEULKP6XELU3gD9l/KjuE
+         gDSV9XF6AtBoLgMgCV4uzhErP3Eja9gMGxwHdHcu+EA885vZayRhIt/U+D+UlmdBKJmX
+         esqyC6C6lGBNIA0xhdwu1lhcQyavyY/jkGNVy3nUTqnjqZ0ShpQ675niBLCBfoVTIJEM
+         ZO8w==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797436233; x=1798041033;
+        d=1e100.net; s=20260707; t=1797436235; x=1798041035;
         h=content-transfer-encoding:mime-version:references:in-reply-to
          :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
          :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=RasVRzt5BSAwU9nANSyfsH3MNXe+l8Z8yVQSBiyQGz8=;
-        b=OwTfsdV3X9qipNp77IIeaSZKgrqKcKRU8iTPuQLUikNgxFR/oY7en+eLP931Hp/yiZ
-         G4a/fL7wFmUFPFe6KTV7+HbhJx4u9eUbwF+1g/CkzjLop03t0pJEyJYXQDQCaC4h+R7S
-         mRGW+Dhg2gD2bDNvlncBPyQrtCY+foU1UfgD6w2F6YMFortbd4HvzRDbrQ/swgD0MuSb
-         Oz15BpsfRmLhRWQN+lcZXg+ReGZ9g14DChrHD2+8vq1MuPxASrVEUn1UeOwLcoB+1VOh
-         WlH5znfAAN4/EwjedEB0ETjxeaNFyQtHN2nc/+rpGlNEf3YsHQZvp9EFZVAF4qCyOKVv
-         iQHg==
-X-Forwarded-Encrypted: i=1; AL+hErG2iwYtr8SBXYCCd3MVWwZvr5CoYSbRNwzFxZT6I0ym27eeNkFQdeWvE1kgYrZD7b4z2tNpKNc2zfTfCFo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+1Wn8/vj4W16JInJsz8bHc3/Ys+srRnR8e8zF2XWrLB1/9M2o
-	PlGImSTooSgjyJbFQGaw3UT1E3dCUNGMBc0FHJH+AninOwqtYmsoK74p
-X-Gm-Gg: AZFdTZcBgJ86+AFZIJRt5Up/hKs1RWRvUIRt+YM95Df6G7SyQCl6gmZQ0H3x79hYYiy
-	AyQ14DCFye6NRRr9CqiJxmSWPtfiJ8WUmOGmKf/Z1MMRnsdC0ATmmTI38hx/Ez4bbF9hp1Tgt+e
-	iexRrOdl6d4ICEtMeInyjBspuZRuUC5r71riE3xVzCQQiWcFQWbP5Kevj/lznb4QwkW0Z1y2J1W
-	tVuiLTqdm5b2TjSwdmVk+pcgxXpge2I87WpCMzv/FfamBmYQs9ic6UQumMTu8c18uEi3SYaWxW4
-	LdC5sayed64aCzJVAQEciY7oGqHVpL6DHt5WyJWgoMIfehZ2QbVIdDEEwT1KgL6IRTb4O/P1JBe
-	+o54NBt7kIItN3qhEjQrtwRj5p3OzN9yQtOyH4kK+fvkCs20uI4GtaerjIvny88AP9asqbnfiVQ
-	RrYumCm2eifjKXqqb1pBDl9Dyr4DnnhCrLQq8FKoFUZtKNoknuA9Ocdqn4Its/waKYVDRGlZoj9
-	qcIcOp5HCJe5cJdSOjwFsGUSflmj0WCmHL9l3y5oLd0UIdtkcO6I2RLK25e4sBJas1rQvU6iY13
-	9uReANpxxyBxHqStZvs2amPqIOxafh8nLq6dvGf5yfyNXV3mp3XQp/y7WBIHR7tfaxkOIxjghhI
-	kHUsCiZU6iScUEPnWr3Z1M7ysycMZbhg=
-X-Received: by 2002:ac2:4f09:0:b0:5c1:513b:5729 with SMTP id 2adb3069b0e04-5c54dd38c97mr810413e87.51.1797436232566;
-        Wed, 16 Dec 2026 07:50:32 -0800 (PST)
+        bh=/DogU5Lw3ibLWFp9RuNs9H+x0CKKRLfKO359ZIRQLls=;
+        b=0eOi1BcpJWLB7wRbiALG48+oCNtdoGhtKlBntEHQMWazZoSFXGh/yR9+wmbE8+X6O7
+         xnZPvfuf5UxwoHYXsyg2bk3ZHeqIzvqSm81iKwBW+0P/IJL7RDvj6nBpNyaSo3obpMzQ
+         4Sb84g+RBzd2ZzUCOOuHr/touk84Z2qLHrUnakqRtXoD5NFa6QO02Fl9cspIzNBVrzmD
+         qhhE/7ENoMIoyA7Hp8q/frYzGzEnyCXtLxtGzrdSRJ9KRSAeKnjo4C3tlgXKLHSHUYzs
+         fRx5b/6j7e8aWDemY5NkuHvGe1vhQrzyzeSJ6mJz3wL4ICJF/a3bVOIi8tpebWmx1zpZ
+         oEAg==
+X-Forwarded-Encrypted: i=1; AL+hErFH4Pm8O2bBTyedHHJttkqV+xCNcGiHbDBTlLMgjMLm8+l2keSSpBS5vJW7U0cHs63I8TWUOqLDOQSMmkI=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG1R9MnmuWmT++HO11LtYasXLXCzlTV4ENkBsywNn8U8HlM1hOw
+	noYcWNVuYrSLp2Ri2yS9RZsksUiQAZaObfPOGwdLeRKSYz6vjL+WGyPj
+X-Gm-Gg: AZFdTZfZTx1GpyX8jhUH42H0rB4kZA1ZT6j8GmvIZW6y2z91YUbIMCbB7W4K/RjANyk
+	UyIeliMwlF/0qE+d1f5mRKCb1/A+TILJWmGNu0/YJRyl4gzOs/Fr9dupL5/V232NpOLrymhsc3w
+	SL69bpzyf6oNe6MZGgrbSvkPNX9c1BSXAMk4TYMtiL0s7VUTM6ts22IO/QmVA8WAozzqEYz0R9V
+	xDyb6zro8iDC9cOQQn0mIOeovlSqxD9tlmZywKEGrtcz4VRIJAs5yF+7e2VMDo9QYs/TbORT1sK
+	mhHXkSQDuiNeJ5mtZhTqm+tigiDwyN2mhrEMFLM+6/GiQm0jN9XcajRYp5E8QNBacinvjKk86Kp
+	TLfguW9nuOmGGWL7U2aETk/8OWnRp+Z8bzJ3eCWHzOj7ogO+imLlX47/Q/Y5qqE392zYdDZkGjz
+	wfnriCp2K7Jjm3W7ijN591lsrOxtmEQsEKDpydHXANo41PBDBud28WY0yR9OCTZQfUlhiGV1jhk
+	lEW0N2kRTPA4wT4mTvh+KiEsRJQJCgUvJcbrQEGEONbg8Gwzw1FOINGZOZS/LDWnpwkjH0Gtfak
+	zMl3QdOd0huIZYtXhDoWjivRCMsYdi0hcLrXKFJvcKQjx2d3UTrKqcPHZ9eDEFVedWnTZQy7BRG
+	ZFFF4lDgqrrbUFhkCUnkX2BLz3y5KPpe7OkG2QOGomU56piNeR7xr
+X-Received: by 2002:a05:6512:3b24:b0:5c5:5377:d98b with SMTP id 2adb3069b0e04-5c55377db63mr475864e87.21.1797436235248;
+        Wed, 16 Dec 2026 07:50:35 -0800 (PST)
 Received: from xeon ([188.163.112.69])
-        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c555607d5asm75285e87.73.2026.12.16.07.50.31
+        by smtp.gmail.com with ESMTPSA id 2adb3069b0e04-5c555607d5asm75285e87.73.2026.12.16.07.50.32
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 07:50:31 -0800 (PST)
+        Wed, 16 Dec 2026 07:50:34 -0800 (PST)
 From: Svyatoslav Ryhel <clamor95@gmail.com>
 To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
 	Maxime Ripard <mripard@kernel.org>,
@@ -98,9 +98,9 @@ Cc: dri-devel@lists.freedesktop.org,
 	devicetree@vger.kernel.org,
 	linux-tegra@vger.kernel.org,
 	linux-kernel@vger.kernel.org
-Subject: [PATCH v11 07/13] dt-bindings: display: tegra: Document Tegra20 DSI port
-Date: Wed, 16 Dec 2026 17:49:50 +0200
-Message-ID: <20261216154956.405944-8-clamor95@gmail.com>
+Subject: [PATCH v11 08/13] dt-bindings: display: tegra: Document Tegra20 RGB port
+Date: Wed, 16 Dec 2026 17:49:51 +0200
+Message-ID: <20261216154956.405944-9-clamor95@gmail.com>
 X-Mailer: git-send-email 2.53.0
 In-Reply-To: <20261216154956.405944-1-clamor95@gmail.com>
 References: <20261216154956.405944-1-clamor95@gmail.com>
@@ -115,32 +115,39 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Document the optional port node, which is required for correctly modeling
-a dual-mode panel.
+Document the single port used for the RGB output link. This property is
+already used in device trees, but was not documented.
 
-Reviewed-by: Rob Herring (Arm) <robh@kernel.org>
 Signed-off-by: Svyatoslav Ryhel <clamor95@gmail.com>
 ---
- .../bindings/display/tegra/nvidia,tegra20-dsi.yaml          | 6 ++++++
- 1 file changed, 6 insertions(+)
+ .../bindings/display/tegra/nvidia,tegra20-dc.yaml  | 14 ++++++++++++++
+ 1 file changed, 14 insertions(+)
 
-diff --git a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dsi.yaml b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dsi.yaml
-index 59e1dc0813e73..0f4837648d179 100644
---- a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dsi.yaml
-+++ b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dsi.yaml
-@@ -83,6 +83,12 @@ properties:
-       gang up with in order to support up to 8 data lanes
-     $ref: /schemas/types.yaml#/definitions/phandle
+diff --git a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
+index a42bf7ed37a28..77ed36ae881f8 100644
+--- a/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
++++ b/Documentation/devicetree/bindings/display/tegra/nvidia,tegra20-dc.yaml
+@@ -98,6 +98,20 @@ properties:
+         $ref: /schemas/types.yaml#/definitions/phandle
+         description: phandle of a display panel
  
-+  port:
-+    description: specifies the connection port for the dual-mode panel
-+      and is required only when the panel is operating in dual-mode
-+      configuration.
-+    $ref: /schemas/graph.yaml#/properties/port
++      port:
++        $ref: /schemas/graph.yaml#/$defs/port-base
++        unevaluatedProperties: false
++        description: video port for RGB output
++
++        properties:
++          endpoint:
++            $ref: /schemas/graph.yaml#/$defs/endpoint-base
++            unevaluatedProperties: false
++
++            properties:
++              bus-width:
++                enum: [ 16, 18, 24 ]
 +
  allOf:
-   - $ref: ../dsi-controller.yaml#
    - if:
+       properties:
 -- 
 2.53.0
 
