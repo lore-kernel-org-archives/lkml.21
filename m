@@ -1,47 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=124.126.103.232
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797408141;
-	b=kQ8NO1ran+3SVxRW/V4ILSoKXiSSEqEU9U5nil2qNt/mPThiUCmNWXCYyLwVhQ2cHLKf
-	 uol5OKrAJ5LZNnFKboIXYW/5VdSqE0gAqo3QLAIymWnNOZJF7oYZdbuXVukT/TPkoXpF0
-	 DEHLeeHJ8GqJ2Ft7bvVYbezHlVYTXd/Wy+y+lDJuFnvfA+6gCL0x1fuiB544OA2hU27c9
-	 QAHPMdzAsXyFDZzF8+OvNsXzu2+HHzacqOxiQDn5vkmZ0GFSLOG76cAAewuNgK8PQh3Jo
-	 96q8jH7vlkoXHqOl183TVpV7Xos/Vn8yI+xM8HHfO1tUWsZIIlUK48oSw0cHBbtt5Eg==
+	t=1797408216;
+	b=gkLvDAQkb8zBO9oE1l/YD9nxuPPe6hOYNLHYN3rCFZCEzr3G+bQbL57zsvMFL8V1sy4w
+	 RYX+aSWzo0mvGWphfQZkQEzTMdcMZjcIYGgkKIIWm14uSF7vU22igAN1Xm/unoIntTCBz
+	 D92mnfPNghk6m8MwT021rkG+elVxxXJjQvOoIIN+K0ITVeaHNaR12YOpq3M8LRiUE8PHb
+	 TdW9MjK87ISuTnXO9g+wheXCBF2WsoovEeuLQ9pLSrEocJDQZzw7q5KnFWqvvZJzyXI+F
+	 tYIyfELyZDfRY2fqL8puY1sYrT4+HPHOaqMbbDKa4QA/a7PghwfEloLFl26tf0e79Yw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797408141;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=2d8SdPIHyv6ulLn+zf3zPOZtLSlEHQZ41uCHgEQh7Go=;
-	b=OgQp+Gy5COyzdWH3QBfl6ZSE2g0aK9Cm8qxJR4aLoznSnteHLK9DJPBnwRTV8z+XfCZ2
-	 iIR9npwV0nVFuDtt/kipLZPaztvKgiPjPDTWhyK9DgL01Iaev7eSB5aYL7A6CIC2AoMmc
-	 GTJcedkConNDsC+29FHeu1Rwt9VZNdKpYZHpOFl4WxvEMlTn3QSDfKjYWoqxlpgKXsRcN
-	 lvwLJ3ZIQmBl9ydiEgN42kC7tu727Oay0eD2/8FFIifp7M8MWSjmt30sRniEpQRKbbUO3
-	 r5xFx9BzjhHSp+hhsFSDSpAexB+ql3E3uxhalK11RG9RDp4kJUnFFk/Wh6rHdDWOLsw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797408216;
+	h=DMARC-Filter:X-UUID:X-CID-P-RULE:X-CID-O-INFO:X-CID-META:X-CID-BVR:
+	 X-CID-BAS:X-CID-FACTOR:X-CID-RHF:X-UUID:X-User:Received:From:To:Cc:
+	 Subject:Date:Message-Id:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=0ovSmWECAehjxmNmThs7OYNOwWoRPNq3p0ISpAetpRc=;
+	b=Ud/jCdHYccAzYBKebymkQyk33TgquyIweHklVYZN6n/76oUpZ2e1oxBNipLihFPewLlP
+	 hj/AAJy12pHPpZmBN1psSty1ICQBIDpCulXNO3vqKWYgZq9pDcgDnuddOOsOuNlqtZyAP
+	 Fx1/2lltcIEeknawwc3UIPcdnpdoHOkFNcFzZQBfEQsSUbN+x941L/5FOR8/sXrHDia6Q
+	 4S9ufwBDCxbHd1ECAiIfS52Spb780UbKBNv+u9BcXtrnq5vnCSHSPEMIA6qMd9oar0ocw
+	 A6c/2TNtDdKnhZWI3d8fblsBig2wSNQcMWWzyjB8Kf3SJ4MchujbrJZ0K90RiAmbmjA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpN5RFXG;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=kylinos.cn;
+	spf=pass smtp.mailfrom=kylinos.cn;
+	arc=none smtp.remote-ip=124.126.103.232
+Received: from mailgw.kylinos.cn (mailgw.kylinos.cn [124.126.103.232])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E90AF606A31D;
-	Wed, 16 Dec 2026 08:02:20 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=HpN5RFXG
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 83AFF1F01562;
-	Wed, 16 Dec 2026 08:02:17 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797408140;
-	bh=2d8SdPIHyv6ulLn+zf3zPOZtLSlEHQZ41uCHgEQh7Go=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=HpN5RFXGza13ml89xXvajwp92wAv+pLCVFjFsmiqauXLdbfBB4Vs8v7El/JaC25rE
-	 o/gf/s3GGnIDxj6Y3SSIz7h0rQ/qDZNOLg9qqejZ3HAxf9PZA4Ltsa5JQLFRFccUqI
-	 aeZJoIraT6RRwHqczNn4wghgfIQ4SWpt2zk08fBcuIYCdnTIN4+LmwG4owKH4hDuAK
-	 I4aJXx9KJDD0s0RxP4HLquVM8rPtMc6dS1bOSKdvYpMDLA0jvhKO1ETaIhLe7biaGe
-	 9Xh4IHEsi9R+qHCuNHKC/UHqkzPYnytqwyuP52YVGaSdOVZ8ss4h32MKdLnngLs9x3
-	 cU08ndjcS4frg==
-Message-ID: <6334389b-225e-4346-9375-1c273831c3b8@kernel.org>
-Date: Wed, 16 Dec 2026 09:02:15 +0100
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 8B257606A31D;
+	Wed, 16 Dec 2026 08:03:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 8B257606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=kylinos.cn
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kylinos.cn
+X-UUID: 2b3500a4f92711f19a56ed5b684f684d-20261216
+X-CID-P-RULE: Release_Ham
+X-CID-O-INFO: VERSION:1.3.19,REQID:b32c7aa2-e1cd-47fa-936d-cfb43fe98fac,IP:0,U
+	RL:0,TC:0,Content:-25,EDM:0,RT:0,SF:0,FILE:0,BULK:0,RULE:Release_Ham,ACTIO
+	N:release,TS:-25
+X-CID-META: VersionHash:7db8b62,CLOUDID:5d37f04cb6433931afda5474fc465af9,BulkI
+	D:nil,BulkQuantity:0,SF:102|136|850|865|898,TC:nil,Content:0|15|50|99,EDM:
+	-3|-100,IP:nil,URL:0,File:nil,RT:nil,Bulk:nil,QS:nil,BEC:nil,COL:0,OSI:0,O
+	SA:0,AV:0,LES:1,SPR:NO,DKR:0,DKP:0,BRR:0,BRE:0,ARC:0
+X-CID-BVR: 2,SSN|SDN
+X-CID-BAS: 2,SSN|SDN,0,_
+X-CID-FACTOR: TF_CID_SPAM_SNR
+X-CID-RHF: D41D8CD98F00B204E9800998ECF8427E
+X-UUID: 2b3500a4f92711f19a56ed5b684f684d-20261216
+X-User: yanglinlin@kylinos.cn
+Received: from localhost.localdomain [(10.44.16.150)] by mailgw.kylinos.cn
+	(envelope-from <yanglinlin@kylinos.cn>)
+	(Generic MTA with TLSv1.3 TLS_AES_256_GCM_SHA384 256/256)
+	with ESMTP id 1714254594; Wed, 16 Dec 2026 16:03:24 +0800
+From: Linlin Yang <yanglinlin@kylinos.cn>
+To: Neil Armstrong <neil.armstrong@linaro.org>,
+	Dmitry Baryshkov <lumag@kernel.org>,
+	Luca Ceresoli <luca.ceresoli@bootlin.com>,
+	Robert Foss <rfoss@kernel.org>,
+	Laurent Pinchart <Laurent.pinchart@ideasonboard.com>,
+	Jernej Skrabec <jernej.skrabec@gmail.com>
+Cc: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>,
+	Maxime Ripard <mripard@kernel.org>,
+	Thomas Zimmermann <tzimmermann@suse.de>,
+	David Airlie <airlied@gmail.com>,
+	Simona Vetter <simona@ffwll.ch>,
+	Vishnu Saini <vishnu.saini@oss.qualcomm.com>,
+	Prahlad Valluru <vvalluru@qti.qualcomm.com>,
+	dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Linlin Yang <yanglinlin@kylinos.cn>,
+	stable@vger.kernel.org
+Subject: [PATCH v2] drm/bridge: lontium-lt8713sx: fix firmware update error handling
+Date: Wed, 16 Dec 2026 16:03:19 +0800
+Message-Id: <20261216080319.526738-1-yanglinlin@kylinos.cn>
+X-Mailer: git-send-email 2.25.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -51,83 +81,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH 5/7] arm64: dts: qcom: monaco: Move platform resources
- into monaco-embedded.dtsi
-To: Ninad Naik <ninad.naik@oss.qualcomm.com>,
- Bjorn Andersson <andersson@kernel.org>,
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>,
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
- Conor Dooley <conor+dt@kernel.org>
-Cc: linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
- linux-kernel@vger.kernel.org, Yadu M G <yadu.mg@oss.qualcomm.com>
-References: <20261216-monaco-gearvm-dts-v1-0-39a5230075c0@oss.qualcomm.com>
- <20261216-monaco-gearvm-dts-v1-5-39a5230075c0@oss.qualcomm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
-Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <20261216-monaco-gearvm-dts-v1-5-39a5230075c0@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
 
-On 16/12/2026 08:49, Ninad Naik wrote:
-> monaco.dtsi is going to be the base device tree shared by both Monaco
-> variants. Platform resources such as clocks, regulators, interconnects,
-> pinctrls and PHYs are managed by the operating system only on the
-> Embedded variant, so move them into monaco-embedded.dtsi.
-> 
-> Co-developed-by: Yadu M G <yadu.mg@oss.qualcomm.com>
-> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
-> Signed-off-by: Ninad Naik <ninad.naik@oss.qualcomm.com>
-> ---
->  arch/arm64/boot/dts/qcom/monaco-embedded.dtsi | 2458 +++++++++++++++++++++++++
->  arch/arm64/boot/dts/qcom/monaco.dtsi          | 2208 +---------------------
->  2 files changed, 2461 insertions(+), 2205 deletions(-)
-> 
+The size of the firmware file is only checked against the 256K upper
+limit. A file smaller than 64K wraps fw->size - SZ_64K around in the
+second memcpy() of lt8713sx_prepare_firmware_data(), which copies a
+huge amount of data and crashes the kernel. The first memcpy() also
+reads out of bounds.
 
-Srsly, what is happening here!?!?
+The error paths of lt8713sx_prepare_firmware_data() release the
+firmware without clearing lt8713sx->fw, so the error path of
+lt8713sx_firmware_update() calls release_firmware() on the dangling
+pointer, a use-after-free.
 
-Best regards,
-Krzysztof
+Reject firmware files smaller than 64K and clear lt8713sx->fw when
+releasing it on the error path. Also remove the branch for files
+smaller than 64K from lt8713sx_firmware_upgrade(): such files never
+reached it, they crashed in lt8713sx_prepare_firmware_data() before.
+If main-only images smaller than 64K are a valid format, support for
+them has to be added to lt8713sx_prepare_firmware_data() instead.
+
+Fixes: 4037c6adc1f9 ("drm/bridge: add support for lontium lt8713sx bridge driver")
+Cc: <stable@vger.kernel.org>
+Signed-off-by: Linlin Yang <yanglinlin@kylinos.cn>
+
+---
+Changes in v2:
+- Remove the < SZ_64K branch in lt8713sx_firmware_upgrade(), which was
+  unreachable: files smaller than 64K crashed in
+  lt8713sx_prepare_firmware_data() before reaching it, as suggested by
+  review.
+
+---
+ drivers/gpu/drm/bridge/lontium-lt8713sx.c | 37 +++++++++++++----------
+ 1 file changed, 21 insertions(+), 16 deletions(-)
+
+diff --git a/drivers/gpu/drm/bridge/lontium-lt8713sx.c b/drivers/gpu/drm/bridge/lontium-lt8713sx.c
+index 18696b75bec1..fecfaccbcb4f 100644
+--- a/drivers/gpu/drm/bridge/lontium-lt8713sx.c
++++ b/drivers/gpu/drm/bridge/lontium-lt8713sx.c
+@@ -110,16 +110,22 @@ static int lt8713sx_prepare_firmware_data(struct lt8713sx *lt8713sx)
+ 
+ 	dev_dbg(lt8713sx->dev, "Firmware size: %zu bytes\n", lt8713sx->fw->size);
+ 
++	if (lt8713sx->fw->size < SZ_64K) {
++		dev_err(lt8713sx->dev, "Firmware size too small\n");
++		ret = -EINVAL;
++		goto err_release;
++	}
++
+ 	if (lt8713sx->fw->size > SZ_256K - 1) {
+ 		dev_err(lt8713sx->dev, "Firmware size exceeds 256KB limit\n");
+-		release_firmware(lt8713sx->fw);
+-		return -EINVAL;
++		ret = -EINVAL;
++		goto err_release;
+ 	}
+ 
+ 	lt8713sx->fw_buffer = kvmalloc(SZ_256K, GFP_KERNEL);
+ 	if (!lt8713sx->fw_buffer) {
+-		release_firmware(lt8713sx->fw);
+-		return -ENOMEM;
++		ret = -ENOMEM;
++		goto err_release;
+ 	}
+ 
+ 	memset(lt8713sx->fw_buffer, 0xff, SZ_256K);
+@@ -149,6 +155,11 @@ static int lt8713sx_prepare_firmware_data(struct lt8713sx *lt8713sx)
+ 			i, lt8713sx->bank_crc_value[i]);
+ 	}
+ 	return 0;
++
++err_release:
++	release_firmware(lt8713sx->fw);
++	lt8713sx->fw = NULL;
++	return ret;
+ }
+ 
+ static void lt8713sx_config_parameters(struct lt8713sx *lt8713sx)
+@@ -362,18 +373,12 @@ static int lt8713sx_firmware_upgrade(struct lt8713sx *lt8713sx)
+ 
+ 	lt8713sx_block_erase(lt8713sx);
+ 
+-	if (lt8713sx->fw->size < SZ_64K) {
+-		ret = lt8713sx_write_data(lt8713sx, lt8713sx->fw_buffer, SZ_64K);
+-		if (ret < 0) {
+-			dev_err(lt8713sx->dev, "Failed to write firmware data: %d\n", ret);
+-			return ret;
+-		}
+-	} else {
+-		ret = lt8713sx_write_data(lt8713sx, lt8713sx->fw_buffer, lt8713sx->fw->size);
+-		if (ret < 0) {
+-			dev_err(lt8713sx->dev, "Failed to write firmware data: %d\n", ret);
+-			return ret;
+-		}
++	ret = lt8713sx_write_data(lt8713sx, lt8713sx->fw_buffer,
++				  lt8713sx->fw->size);
++	if (ret < 0) {
++		dev_err(lt8713sx->dev, "Failed to write firmware data: %d\n",
++			ret);
++		return ret;
+ 	}
+ 	dev_dbg(lt8713sx->dev, "Write Data done.\n");
+ 
+-- 
+2.25.1
+
