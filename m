@@ -1,48 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=162.62.57.137
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428656;
-	b=lrE22bbH65D6tmmB6A1uGedtMyirrTryHDJ9HP2EeBzM38zBFfGDm6N24g+297DJpIbH
-	 rFv7O5u4keEp6QJzNbbL+lq31V+cXXC8Ej24Vm+BN7oNpxBK6IMtQciNxVWZGoj7e8ocR
-	 0MFkuv61e+0+NB+isqFZt8paxIZRri0MjL7NhP2dVHksECOnT/0XfPyetEX7FzKRxwfBQ
-	 C4Wk1pSqiWFRHjexDmQl1OQ6GjA9dxwvfSnXLOiP6RGvsBca2jkTYdgz0ghM/7iQmSK6h
-	 uTy6232b30/34CKimr6rRxUGWL4nTXzEMnFZqjD5Xs9kyax7cMVhKpdnqHgdF0ZStyA==
+	t=1797428668;
+	b=J0wuJLGaAKKt/uWF3+GWilH6Rva9LTFH6AYHDAkbMVuy825YIYgrPgtya4u1l6HiyOGN
+	 1ffgcK7P/3acLASSTPOb7ud3trCufB5f2lunbmt+Sv4zmIFmK/qVojUOkkx5C41nEIAdy
+	 TADKOXci+lm4Bglc3R0KfHy+AXlVGAInrhOQXIbj2CAvlzcVCXVbgHzz0P5IHGwRW6+lO
+	 dEFyNr9yne9fyDZ7iAG5ld39xu09bCyMzKtmyV5gYdDAsoYieCSS0+j/tnbhdiy+X/MXm
+	 CosBL+FJy/ddhTu4hDcd324t64eruLZnJQKRcFg/aEyJOGGpFjIdzYAmEDCJqjzDypQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428656;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=hnpK/C2ScmanszvRdzDJbKoGA6Jl1mjCevuJXUOCIxY=;
-	b=3temWW6BgxYGRwJnYs5hXuBQsd1L/8YBYYv0pm+pWm4N4XQpE494BnuahN3V9NeTg0tv
-	 iPF4SiiLVg7Qf0sJKW63TVyPtjmlS2s4XC2yxZrO02StMVJFbrCBYNY2h31uSz2lub7zb
-	 qzqeB9fgYMD9N9u3G1g+EJv1627JWKTKa7X26ZTVkgV/DAFqhyfCc7vlvPtjPjY6UjbwU
-	 hOYQsLvgWjm2TibGUQL+gvA+4HcNoq0urXvFwMaZ0pf0aY4zeOXteoQ5t3dK+XEn3Bhh5
-	 RWTMvs2lIWj/gbj+Maka9uxjkTs7JJKpD7K5ZQ06Ux1xvlD5jLF3LGbNbiwlHfJNMBw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428668;
+	h=DMARC-Filter:DKIM-Signature:Received:X-QQ-mid:Message-ID:
+	 X-QQ-XMAILINFO:X-QQ-XMRINFO:From:To:Cc:Subject:In-Reply-To:References:
+	 MIME-Version:Content-Type:Content-Transfer-Encoding:Date:X-OQ-MSGID;
+	bh=GBJ7QK8E0yjm6HJ3qB0CvWgOncxNe9dw6LZyfXke3Ek=;
+	b=zHFBGOFXFgBReTEK7WY5peoiFLKMCyAoS+e6k1MeKzIU5sew+gT8hJrqvsrkPencNA4V
+	 nfRQkmldCAlkEbkcuqf6qF2OG/6G0vqn+FR1bqfMLPsPdQtLqP5D2xGE5BzpiyHaEwoUN
+	 fqez+yO7gCB43IRXgA1V7pf4kTY49n98ME4ZwM97/gfHx8fxc4OahjwEwitVojylbx5e5
+	 FGGvgVzFGgu+Ta6mTxW3LZBFjQueYBiCsZWWcVdiyGz99g7VDKoSvl7Q8UkQeR7wrDoZ/
+	 cI0Fr0jgUoG5zjMqpD1ze8eu0Woj2AqNiPpBArFR1Kq/IiqUDcKWR/II3TyEplxVpIA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=faxOn5ms;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=qq.com;
+	spf=pass smtp.mailfrom=qq.com;
+	dkim=pass header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=TKdUVE27;
+	arc=none smtp.remote-ip=162.62.57.137
+Received: from out162-62-57-137.mail.qq.com (out162-62-57-137.mail.qq.com [162.62.57.137])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 447DC606A327
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:44:16 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 123D0606A31D;
+	Wed, 16 Dec 2026 13:44:24 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 123D0606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=qq.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=qq.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=faxOn5ms
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 733FD1F0156B;
-	Wed, 16 Dec 2026 13:44:15 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797428656;
-	bh=hnpK/C2ScmanszvRdzDJbKoGA6Jl1mjCevuJXUOCIxY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=faxOn5ms+kfAViEk4jf73cChCGQ9/G+BrIdFrZ+stp9YFhwVM9iMjDiyIGvM9pwAE
-	 Zhy77reQyND7B59DcjZVtEFXjusRhFAWaDUvSQ9wVC66te6EYtwuMRrWJgqOHNIcSy
-	 rC9AmcHHb/yIgsJNK2XTZAhD8bX6hsi5893qHoQg=
-Date: Wed, 16 Dec 2026 14:43:49 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Rosen Penev <rosenp@gmail.com>
-Cc: linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] uio: fsl_elbc_gpcm: make irq variable signed
-Message-ID: <2026121640-unblessed-winter-e9b9@gregkh>
-References: <20261006174157.44710-1-rosenp@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=qq.com header.i=@qq.com header.a=rsa-sha256 header.s=s201512 header.b=TKdUVE27
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qq.com; s=s201512;
+	t=1797428654; bh=GBJ7QK8E0yjm6HJ3qB0CvWgOncxNe9dw6LZyfXke3Ek=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=TKdUVE27yhHr11Ts1uAmnRORmnh8Wg3dfAo4lkhO8HAQ/kFzhmBOaS/j1vS+5ntQy
+	 l6sQWFs6aJ0sdVTbSGYFLOfR5lRSZLpzPKmFW7zm1ei9lZht3OxKFZCt0fmOBx8/sD
+	 3qiACTJIZ/UftSQfK9irSUANNUeXndEi+rzPJZKo=
+Received: from localhost ([120.253.195.162])
+	by newxmesmtplogicsvrsza73-0.qq.com (NewEsmtp) with SMTP
+	id B0B2BEBF; Wed, 16 Dec 2026 21:44:11 +0800
+X-QQ-mid: xmsmtpt1797428651twn7q43un
+Message-ID: <tencent_E4B2FE4A104D4E706AA85DD4954F6EAF5E06@qq.com>
+X-QQ-XMAILINFO: MuMd8wcAiX0q9/WQyOd9LTL7wpc0WjGANBiLrhMnO0XQ05XeVdypiCEPGC31HB
+	 tCp++Y+nX1TUqrinMy2hsqpwSudUSUibkRf7mO9XHz6SrH1+lFSBuo2lyG/gGHzQNzrsuJ905jH1
+	 AT1j1eYsojsQxdX0g1D/RsGnOuWMbSLbuAEscS5OqGWONMDvFcA24z3+iTCAk9cwrb+G+p1nTpNh
+	 tHtrQNFpGUlDOv1E33xYcyqfq6ULEaQghU4/zWkyNDvig1CseRcDOlSKMR7lDnrnBuazd5Xjrtl8
+	 N2EJZ8rGSyan9y0BHAmSEoiUEohNI6RJoPVAHHkwbT/mWmJ6rTQWAQepeYrkRhZkUJ9/cuTpYdnY
+	 PQQ4WStUy+sMB2nhN31iUbF7uBmNmhLDRVfUzoJefJ8hYTqOb2YhZHgJzr1VzD4ObehUmSv5PX8t
+	 4/JRPHhIkX+tXryan3Wqx737FKN9xKBPSAz7yxFdKE55d2/Ack2xpwgmONW1TB/idZoJspS3f5uu
+	 3O90p15PSD++qexO4BsqbN+t4gvtxXyYW+MrpfnhEqclMOr1id80iNENYykwas62LK3ohbKKSWS3
+	 fmh3fhSe24/aB69jnzVbRh53TNDu1YMX/cYDLpjInBXaDUrFJnnY6zU/Ot86sD6TZqHnM37auEvT
+	 6USy/xSKxaaG5l9+RY9ixO60aM0V8XmlAPqB/9x3BVlCf9KmsDaQSBk91gefFkzZhiXAqBIqG+n7
+	 NL4cAdxEOnSq4t7+ZmLwZYlCHVBrnOSLHSAb25zgIxvfznQ/mbdGT/rRl4KpQhcrpxVyKW3nj1m7
+	 Pt9rz48lq05fk7VuavjeR1sLIWqtdcADgGmNaK6N1BB6rAjTTMCMUnlDK3hnvzU5k79k3SM/Zf6r
+	 kHC3H36qzkex01UGkPrxjWAse81TVtfu/ZKjph95AhIMRmPi5Tzw/GfFj1XHCuSGZEdfS7K7j+iT
+	 XmkpSIRsbQMqGv7xxCTqwTD0vde9slT5drre+mkwDRnXJgSCpNzY6xvFV2ZyBKYZ6B52JV07INMn
+	 dEk2T4cSWQuw8GN5M3KoasB2PKl3klLOmwQ6eaCOFG3UBOMTGdHgFjCHmbpJwKOwNvvk75vQycUT
+	 +EogShpginhfwqDJV3Y4O2kOW4wifQNa3+WfpQ
+X-QQ-XMRINFO: MPJ6Tf5t3I/ylTmHUqvI8+Wpn+Gzalws3A==
+From: Mingxuan Guo <gmx472@qq.com>
+To: Sakari Ailus <sakari.ailus@linux.intel.com>,
+    Mauro Carvalho Chehab <mchehab@kernel.org>
+Cc: Rob Herring <robh@kernel.org>,
+    Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>,
+    Conor Dooley <conor+dt@kernel.org>,
+    devicetree@vger.kernel.org,
+    linux-media@vger.kernel.org,
+    linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v3] dt-bindings: media: i2c: dongwoon,dw9768: add Giantec GT9764
+In-Reply-To: <tencent_D9A0A9BF766957BDB9C77A8EFA5941993908@qq.com>
+References: <tencent_D9A0A9BF766957BDB9C77A8EFA5941993908@qq.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,45 +81,26 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261006174157.44710-1-rosenp@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+Date: Wed, 16 Dec 2026 21:44:10 +0800
+X-OQ-MSGID: <295c93cedb455d769d17243d27d34eb6@qq.com>
 
-On Tue, Oct 06, 2026 at 10:41:57AM -0700, Rosen Penev wrote:
-> The conversion to platform_get_irq() missed making irq signed as errors
-> are returned as negative integers instead of 0.
-> 
-> Move variable to keep reverse christmas tree ordering.
-> 
-> Fixes: c8295feb756f ("uio: fsl_elbc_gpcm: use platform helpers for resource and IRQ")
-> Reported-by: kernel test robot <lkp@intel.com>
-> Closes: https://lore.kernel.org/oe-kbuild-all/202610061847.h2hn65y5-lkp@intel.com/
-> Signed-off-by: Rosen Penev <rosenp@gmail.com>
-> ---
->  drivers/uio/uio_fsl_elbc_gpcm.c | 2 +-
->  1 file changed, 1 insertion(+), 1 deletion(-)
-> 
-> diff --git a/drivers/uio/uio_fsl_elbc_gpcm.c b/drivers/uio/uio_fsl_elbc_gpcm.c
-> index 08cb150fb12f..73528e8d73f6 100644
-> --- a/drivers/uio/uio_fsl_elbc_gpcm.c
-> +++ b/drivers/uio/uio_fsl_elbc_gpcm.c
-> @@ -303,12 +303,12 @@ static int uio_fsl_elbc_gpcm_probe(struct platform_device *pdev)
->  	char *uio_name = NULL;
->  	struct resource *res;
->  	void __iomem *base;
-> -	unsigned int irq;
->  	u32 reg_br_cur;
->  	u32 reg_or_cur;
->  	u32 reg_br_new;
->  	u32 reg_or_new;
->  	int ret;
-> +	int irq;
->  
->  	if (!fsl_lbc_ctrl_dev || !fsl_lbc_ctrl_dev->regs)
->  		return -ENODEV;
-> -- 
-> 2.56.0
-> 
+Hi Sakari and Mauro,
 
-Already sent before you:
-	https://lore.kernel.org/r/20260904012511.191397-1-diegomancera.dev@gmail.com
+Could you please let me know if anything else is needed for this
+binding change?
+
+The Xiaomi Pad 6 Pro (liuqin) uses a GT9764 lens actuator. Following
+Conor's suggestion, v2 used "giantec,gt9769" as the fallback and
+dropped the driver change. In v3 I removed the redundant comments
+and included Krzysztof's Acked-by.
+
+I also noticed a later proposal for the same part [1]. I'm happy
+to coordinate with Qianhui if that would help.
+
+Thanks,
+Mingxuan
+
+[1] https://lore.kernel.org/linux-media/20261027051048.213177-2-xiaqinghuan@mail.ustc.edu.cn/
+
