@@ -1,106 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.82.178
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429508;
-	b=VSJ8MojLwDz3yKXOxBHq1unJTdvrPURet9sDoWghLqu4shGAoV9EUjCn9fGUEl5AJPWW
-	 Td42bEEWcBoaj4AsUepNqlg99S3NSw5JbAWYN1r9OU8MZpwD3e/zcB7QqHfx22trUfhCG
-	 74UNevGKR3xKlFZuq3lsvtBulQw8xxniGwcCCqX6YxviEA+oVI4MS/qWgTckk5Ra+FfiN
-	 x4RFCOf7TwSY12M33ujdqXJTPvhW3mUT+36ltZcYCbPuVEVE0IcUKXXpxnxh2UEyVXVYM
-	 +tnfm2yt0gcHJRwWJtKMyeitia78L2hDL1A6AVxTzi0rpF5APkx868cO1oIlvaJij0A==
+	t=1797429509;
+	b=cGgGylkS0vJinJVbaoXWMzXicK4PO5mDBYxJ3gPnlOPznhFaphS3jbrwBdeJI6VC2+hn
+	 qCf95GF8+za9JMf2kkWDT/PnflM2jdLH7Q+mJrqyAtcOkYX37vZvgoy+PwXpkTMd+caKr
+	 mNNGMChoGqv88a3QWTXJCuhLxPEEz5IVG1vqSTQ+ax+n9ffPscQ9+V/56zamQMMA6+hck
+	 6In3iMtlT29wWycreMiil4zmwEJFw7UblTuAow+Ymc3I6PwkxN79tjpY8NTpZGoz+cJVQ
+	 EQkVkvhfxjp7WKpvD5NjynrajTkJpBZVmUNkUL41txpt1YL+fIu8K9krxm55m6ca6uw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429508;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=xGtba9sn49SUFfu+hdhc8gcsHJYsFLVEl48Qb3t9XIw=;
-	b=BJprF6rh7QiwxkMO2S5nzd1zDWvprXpXNuM8hg2ep5ipaDekCu++Jb9akt9PSDwte5wX
-	 7KSsuBvJbP9fTDLo4hEHggBTFcPqvaOspSpZPCDgaZ5O53zmIe8f5kYlmQ0irslvezlxE
-	 TKBdFynB0xZPV8KoZkutBWHRbpexJyeVfmgLiaPjhmka2f2YVrfQzgQMiQcC4f5wrx13h
-	 GcISQ5I9cQUU+F5P8e+4ySWMU2NrNb4NVDwxmT4YhKqAqoClsC3xLsmv2pIn4iHvrtcSa
-	 VHRIpikl4TrSUCg4WGqKqe/iAWcnwe2VBNQW4MsIWeserSc7ovGkbPRcDk2ZXYxdKaQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429509;
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=sJOPbIYzih0U8mbxDbTJ+OSRuu6vBQE43MR4vqn77fE=;
+	b=loyzWAn7IdgVo+2G86BPHNNq0FLHFkwaXJo8/aAs9D20Te2wfeYxVDnhdsJmvmLAMi8S
+	 o7LpZ7Dya6Idu+hvNagqmxe1AwlibJ+S0tPSvZm11Mz1mJj7nQdHXMRB1T1INBlTfFbJB
+	 8OQ3HAB/5gTB/ql+tD1omFLGnab5LojtjwSATP4l5JWd9bxZeX++/Csm0jB12i5nz6VXs
+	 BU5g3Zw8TJT+W1rlqansmSXWZQLOx32ROV76bn2T7cAyP5O/GalJgbkJygb/i6Q0M4tZr
+	 yX6WzHV+AKNO5hvXtwR3XZFLyUnf5Z90R0hks4NAQkg4WezhfmzBxvWKlHwDcelCeDg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="w8RjbA/O";
-	arc=none smtp.remote-ip=74.125.82.178
-Received: from mail-dy1-f178.google.com (mail-dy1-f178.google.com [74.125.82.178])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XQAz8xRR;
+	arc=none smtp.remote-ip=95.215.58.46
+Received: from mta1.migadu.com (out-46.mta1.migadu.com [95.215.58.46])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0A31E606A33C
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:58:27 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0A31E606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F890606A68B
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:58:28 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6F890606A68B
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=w8RjbA/O
-Received: by mail-dy1-f178.google.com with SMTP id 5a478bee46e88-38a2dca7d39so3232269eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:58:27 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797429507; x=1798034307; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=xGtba9sn49SUFfu+hdhc8gcsHJYsFLVEl48Qb3t9XIw=;
-        b=w8RjbA/ONxRhiaVFCwVqdAjQkWvPNV6rog8brOVPLhwTAShyNFKQ1oVLVTx8WqMahR
-         ss4cyogJQWoinnjB511NdEh5swDKM/sAqiqHxNUjOHjujZimN0fjhXLSqqqR6GKWEvko
-         coHibQjxWgUL3bcWrmfCVLKlIIARyeQfvD5zNX9oJcYdE/ane7POJtH2jgPZWUD///Jq
-         kMpWtpH0DC99xFABNmtlEXDlDI9bh41clUQbfyd7/Vl3QLaONVQYGlX48kFTER8un1Kw
-         EJ/6YKlL0V8NhookFfBNFHz8sh0mrWRTKsLLU7dr+HnsGBfUB3Jf8VPZobwgXH6BJ4ty
-         B5DQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797429507; x=1798034307;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=xGtba9sn49SUFfu+hdhc8gcsHJYsFLVEl48Qb3t9XIw=;
-        b=aKkRYK3ynQYgMpaIlCC11yfBjWDM7b01QM2mLILvhCh4Yb2qidhWNeCfj/SrmMEZhi
-         JspxhacYZVf4G3r42VBV+21WwCldM2rrBZsu5cECAzwS5jClCFIWBiMeNkZ/MuWfykpO
-         Ji//C6u3fPIQPQgzKa2uw5QdvYBSWBZryM7wwvoY6HqcXaIR7vE0od7uyXj1+VmwMVVl
-         JI/0ubiL+ZWGGj3LfAdMWA76A+IK2t34ZR7yOXrnE7G0wN7MOSy6g5vEq3zhRFBv4fSb
-         SY7+L/bz8UVL59QiX8ndP+h/6tE2B+QKzyVyDNuT26Eq6s5aqLTBAFqA7wimU5fQpE8L
-         2SOA==
-X-Forwarded-Encrypted: i=1; AL+hErHyoRmkHyNuwBig1fTjWzgtJeCizOTGQMJXqcvulaLwl/Q9V4NRhJ3eRDa9vgS0UbjI6AiCL9vmCjmOuxo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGifdzdIwsFhHp/XqKpFyvt6Pomom36lYC8/4mNJ9nk0oUsuYn2
-	sjQKn6BuLs7y4GjZlQfvLo1rb85YkY3WPFP7fPCCSDRAfXljfe/k9Vnf
-X-Gm-Gg: AZFdTZdvbtA9qWsKFlhqMr103cjj7YqXW26f1fVYBh/4RWyagbNv0rexLjKYCzl9F0I
-	R41rmUv9r7Sk2BggLuDKiCAihoFneBStL9b2eaJZ8BlXMyCvLp7Pzz8SCOi1F2PfEcFgx8kEQbe
-	lgpZfg4Xcv5btPPEmsamJEuxUMHqRFNlbSJP72Y8UbHlp/UJcWtiWq6qqYVzv3HQWepzZRkPiIh
-	0JISHMuekD9LneANujz5H/SojY1xcVgP4ZcSjvDBoTwhZduCCKVQc3bbsAPtfvcfOZ3qQe0ve18
-	/Ja99sRQiaZfWTMGsZQLzkxlFQCDIehlsl4IvEO4bbpLVxWIKy14vQ9wk/eYNqSuZJ3ufhDmexZ
-	RycetMXJYJ/AIuxW6PYbY2G5keFkg6Q+sTdYbv1RUOu/QT5e84AmsbzmRSkpJ7lTkW5c1e+SjWY
-	OpxT8/hFBgi0zrT1ZY+laG27WCo6owSUiD294XQHqcKim1cl3IVPEm9IavV4chnC6dzjQ4k1RLp
-	r5fNa2uvvHrPhU0Vyli+mCMzUIfD4S8RdUxK63Rzt1cFPYRYsyc+EvA+Jt1ruf8WnvKPiA/R76Z
-	3sSJ25L7seLskR+cUZVMWeP+Y89BevuHLrEBhhHOR2GLDDszqGNR1NoicR+IOQUoVQElKSl9evO
-	ModRjAHuR72EWjG9lseTjfpWxgEG8e+vwnsd7lhL5KA==
-X-Received: by 2002:a05:7300:320f:b0:386:ad86:21a9 with SMTP id 5a478bee46e88-38a576580d3mr3082100eec.13.1797429506921;
-        Wed, 16 Dec 2026 05:58:26 -0800 (PST)
-Received: from localhost.localdomain ([96.44.128.241])
-        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419f7929sm12212946eec.11.2026.12.16.05.58.25
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 05:58:26 -0800 (PST)
-From: Weihong Guan <weihong.guan@gmail.com>
-To: Heiko Stuebner <heiko@sntech.de>,
-	Rob Herring <robh@kernel.org>,
-	Krzysztof Kozlowski <krzk+dt@kernel.org>,
-	Conor Dooley <conor+dt@kernel.org>
-Cc: Marcel Holtmann <marcel@holtmann.org>,
-	Luiz Augusto von Dentz <luiz.dentz@gmail.com>,
-	Linus Walleij <linusw@kernel.org>,
-	Hugo Osvaldo Barrera <hugo@whynothugo.nl>,
-	Zhang Yinkui <yinkui.zhang@nanocode.cn>,
-	devicetree@vger.kernel.org,
-	linux-arm-kernel@lists.infradead.org,
-	linux-rockchip@lists.infradead.org,
-	linux-bluetooth@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Weihong Guan <weihong.guan@gmail.com>
-Subject: [PATCH 2/4] dt-bindings: arm: rockchip: Add YourLand CodeBook
-Date: Wed, 16 Dec 2026 13:57:55 +0000
-Message-ID: <20261216135757.2179563-3-weihong.guan@gmail.com>
-X-Mailer: git-send-email 2.47.3
-In-Reply-To: <20261216135757.2179563-1-weihong.guan@gmail.com>
-References: <20261216135757.2179563-1-weihong.guan@gmail.com>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=XQAz8xRR
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=XosGpuaDyu7pu6Uz8EXd3g+GMiUnJEK8V9RYlvXpzmA=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797429506; v=1; x=1798034306;
+ b=XQAz8xRRCNSWKtUHgHFYU4JKuNNTTaij1jWxHfgQl+Y9eQVEYeEcN83QSky85XLciv/7nhlq
+ WZjrSp+xthAJCZymot4CczeqOHrWletPUsS67VzjERH3RygfFE9esQcUPUYi1mehgiI+avrvMOb
+ 070lbU8/FdLvUZ4pomGW37Xw=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by mta11.migadu.com with ESMTPS id ef1ecc92abab177e;
+	Wed, 16 Dec 2026 13:58:26 +0000
+X-Mizu-Trace-ID: ef1ecc92abab177e
+X-Migadu-Flow: FLOW_OUT
+From: Usama Arif <usama.arif@linux.dev>
+To: James Buck <jbuck2005.linux@outlook.com>
+Cc: Usama Arif <usama.arif@linux.dev>,
+	Chen Yu <yu.c.chen@intel.com>,
+	Peter Zijlstra <peterz@infradead.org>,
+	Ingo Molnar <mingo@redhat.com>,
+	"aghav@meta.com" <aghav@meta.com>,
+	K Prateek Nayak <kprateek.nayak@amd.com>,
+	Vincent Guittot <vincent.guittot@linaro.org>,
+	Andrea Righi <arighi@nvidia.com>,
+	Christian Loehle <christian.loehle@arm.com>,
+	Tim Chen <tim.c.chen@intel.com>,
+	"linux-kernel@vger.kernel.org" <linux-kernel@vger.kernel.org>
+Subject: Re: [PATCH] sched/fair: Expand SIS_UTIL scan depth for small LLC system
+Date: Wed, 16 Dec 2026 05:58:22 -0800
+Message-ID: <20261216135823.1065050-1-usama.arif@linux.dev>
+X-Mailer: git-send-email 2.53.1
+In-Reply-To: <CY5P221MB09263ACC71FC8514EDCD0243BD542@CY5P221MB0926.NAMP221.PROD.OUTLOOK.COM>
+References: 
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -112,29 +77,78 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-The YourLand CodeBook is a laptop built around the Rockchip RK3588.
+On Thu, 10 Dec 2026 11:09:14 +0000 James Buck <jbuck2005.linux@outlook.com> wrote:
 
-Signed-off-by: Weihong Guan <weihong.guan@gmail.com>
----
- Documentation/devicetree/bindings/arm/rockchip.yaml | 5 +++++
- 1 file changed, 5 insertions(+)
+> On Wed, Dec 09, 2026, Chen Yu wrote:
+> > The patch looks OK to me, as the impact of this change is minor and
+> > is restricted to !SMT && ASYM CPUs. One minor question is that, on an
+> > SMT system, an idle core is a precious resource because adjacent SMT
+> > siblings are all idle, and SIS tries its best to find it. While on a
+> > !SMT system, an idle CPU might not look so attractive(on large
+> > servers), so launching the full scan once an idle CPU is found might
+> > cause the full scan to always happen on a 72-CPU system - the more
+> > CPUs there are, the higher the chance that has_idle_cores is true.
+> > The strategy to skip SIS_UTIL is OK for work-conservative workloads.
+> >
+> > Previously I thought maybe considering the number of idle CPUs to
+> > give it a lower scan limit might be more flexible[1]. But if other
+> > workloads work fine with your patch on Grace, I would endorse your
+> > proposal
+> 
+> Hi Usama, Chen Yu,
+> 
+> Here is an "other workloads" data point from the small end. I tested
+> Usama's RFC on my Orange Pi 6 (CIX P1: 12 CPUs in one LLC, no SMT,
+> A720 + A520 with asymmetric capacity), so it takes the new path. The
+> base is 7.3.8 with Chen Yu's small-LLC patch applied, and the RFC is
+> the only difference between the two kernels. I ran them in A-B-A order
+> on the same board, with the same firmware, cooling and config, and
+> SIS_UTIL left on.
+> 
+> I found no regression, and also no measurable gain.
+> Parallel kernel module relink (make -j6 on all 12 CPUs, schedutil):
+>   
+> base   20 runs  mean 341.1 s  sd 3.1
+> +RFC   20 runs  mean 340.4 s  sd 3.9   (-0.2%, noise)
+> base   5 runs   mean 338.2 s  sd 3.3   (repeat, no drift)
+> 
+> Mixed load (module relink + Vulkan + stress-ng vm + NPU, performance
+> governor):
+>   
+> base   12 runs  mean 399.8 s  sd 1.0
+> +RFC   12 runs  mean 399.0 s  sd 1.1   (-0.2%)
+> 
+> llama.cpp llama-bench on the CPU (Qwen2.5 1.5B Q4_K_M, 8 threads),
+> the workload where I first saw the SIS_UTIL regression, range of
+> 3 runs in t/s:
+>                        
+>                pp512         tg128
+> base                           121.5-121.6   35.4-35.7
+> base  NO_SIS_UTIL    121.0-121.5   35.5-35.6
+> +RFC                          121.4-122.1   35.2-35.6
+> +RFC  NO_SIS_UTIL    120.7-121.6   35.4-35.7
+> 
+> All runs passed on both kernels. The +RFC kernel showed no warnings,
+> RCU stalls or lockups in 3.5 hours under load.
+> 
+> On Chen Yu's question about the full scan: the mixed load keeps all
+> 12 CPUs busy, with CPUs going idle and waking all the time, which is
+> where the hint would most often send a full scan past the SIS_UTIL
+> limit. I saw no cost there. But a full scan of 12 CPUs is cheap, so
+> this says nothing about how often the full scan would fire on a
+> 72-CPU Grace, or what it would cost there. That still needs Usama's
+> production numbers.
+> 
+> So this doesn't confirm the Grace result, but on a small !SMT asym
+> system the patch does no harm.
+> 
+> Tested-by: James Buck jbuck2005.linux@outlook.com
 
-diff --git a/Documentation/devicetree/bindings/arm/rockchip.yaml b/Documentation/devicetree/bindings/arm/rockchip.yaml
-index a9f196c26f..93d0a75fb7 100644
---- a/Documentation/devicetree/bindings/arm/rockchip.yaml
-+++ b/Documentation/devicetree/bindings/arm/rockchip.yaml
-@@ -1483,6 +1483,11 @@ properties:
-           - const: xunlong,orangepi-cm5
-           - const: rockchip,rk3588s
- 
-+      - description: YourLand CodeBook
-+        items:
-+          - const: yourland,codebook
-+          - const: rockchip,rk3588
-+
-       - description: Youyeetoo YY3588
-         items:
-           - const: youyeetoo,yy3588
--- 
-2.47.3
+Thanks for testing James!
 
+I will add your tested-by tag in the patch.
+
+> 
+> Thanks,
+> James
+> 
