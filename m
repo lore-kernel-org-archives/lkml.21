@@ -1,55 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797379911;
-	b=ASW/DNd3fP21vvVk4RhsJkeoQ1x8TrsQWLKYtynoobTHZEhrJbG292GET4OenrweCbNf
-	 q5lYTw6DUtldEyRbVHc5OZNHTi34xumTvYAT7htu0qSOmYpaAZut02M7WpPNL+PYSSS4y
-	 Clg2o2RO6PPGqbuyAuvL0osUXayBRXJYaJjm1/h9kQpqEHbKX/S5YYPUtnmFcaY9VS9FP
-	 hdzxEhSw39vC3aCFcmmk2Sol+t9hE3gmIQdqbdKkGPlKT0+MgBUfOC4IakzDXwm0JKzBu
-	 s7aLIt09BimabBbo86CVzKqi5lsjJ5AEBNJzAMEMp75w0gWnAiAHNAIs4NP6UHzsOYA==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797379911;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=NwAi4CJMWdJOmFh7weuU4H6kEfYVFbwgo5DRrzI7SZ4=;
-	b=gINufyqny2tqwd58qD6gfkDLnpEf81cSoV3a7wXfq7BimIOTUcLH6/EjcX5uvenJ6Cfc
-	 Z3uRZGViU7kTKSjJDIHBxHp74qlf/CLBeNEZARh0CfTQN50XPUT7tNmkb1+7Ywza7iuLW
-	 Bc1I20dGgtYWdpzffLkX9EHAkLaJj63snzR/RcSTAel3/cIaqpMRDXiTHLqVQ0kHEw0Jg
-	 ge4sndYpH+iQgMNu0CbrFLHJdVKdsjBGSPrn8MJ6bOwfM43F1wZWYc3vwx+0tiGRlzaiV
-	 NU7nryR3+vAY8KN24tFzTY8MZ87DJPxZZEYlvwUbvfHTmfBG/U096NxAPxmjNrhlmSw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=collabora.com;
-	spf=pass smtp.mailfrom=collabora.com;
-	dkim=pass header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=M1W9m1Yw;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.182.11
-Received: from sender5-op-o11.zoho.com (sender5-op-o11.zoho.com [165.173.182.11])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=170.10.133.124
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797380196;
+	b=QDjjwmDWRz4c1wptRUryZlz+WcB9XrgMzVmbXFfbLPOJleFtIq/52/ommZ8xpLrBDjw8
+	 ww2Q33ZyCJZgmaTKhohsJr8ArbSR6xcLaAWrSe3x75m508uYg6Zfy/x1107YleDOdy6Wq
+	 IGhTt7YhnnDNu/87XWurob2nDpBH1tXlc08thYh3/T7sIBI+ZzV7P0bQzebVwe9yeV8CI
+	 s6Tycwnjy6XCd7aQU9jhqXPPkDUQr2+dsqpoEUMpd6iIADoALrX7VHR2yCN1nSg1dGiBL
+	 EdwA0YS3p2ZYr2Vq33Z0xkUG6GcTCENKF+kymIb5E0glUV4ERDZaCbKHd8Z9HBsKD9g==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797380196;
+	h=DMARC-Filter:DKIM-Signature:Received:X-MC-Unique:
+	 X-Mimecast-MFC-AGG-ID:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 X-Received:Received:From:Subject:Date:Message-Id:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
+	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key;
+	bh=vOMDiatla8yQZSk1ksz1I6yj8zi7bBUWkHjJOj1Wh3A=;
+	b=MLp/ekE7BzVTkyctnzU10C+BvmDLIz1K3T5PHhPnoXRlh7SBbMv+OnilYOIlM5BRcBie
+	 WueXmb3iTHoF1YjJRcVIpBGvws/8X9iuNWz6nqfdzcyD1KwG2Vupx7sc85z3j8yUBOUT7
+	 iwa/u6YAvlYDdugQ5vtFWPL8dXMnCUhTiUpUclSrbCev4jVlktMxcLNdOmbgMKfWdTLAv
+	 ub1HOBt6ckFIJXxjQjh74BzyCogAHZXSCsSkgJTm1jVeuM/5uXIDne9V14Bq7YYmGpg5p
+	 sxv85oen2dpg+P1xZrYvtESJnl8XFFqRKDcSSbA6utWtaMYABrFe11kKcUkMLXuz2+w==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=redhat.com;
+	spf=pass smtp.mailfrom=redhat.com;
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b="Nlct/AfJ";
+	dkim=pass header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Rmla99HC;
+	arc=none smtp.remote-ip=170.10.133.124
+Received: from us-smtp-delivery-124.mimecast.com (us-smtp-delivery-124.mimecast.com [170.10.133.124])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 45DEE606A31D;
-	Wed, 16 Dec 2026 00:11:51 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 45DEE606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=collabora.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=collabora.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4D8CC606A321
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 00:16:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4D8CC606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=redhat.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=redhat.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=collabora.com header.i=@collabora.com header.a=rsa-sha256 header.s=zohomail header.b=M1W9m1Yw
-ARC-Seal: i=1; a=rsa-sha256; t=1797379884; cv=none; 
-	d=zohomail.com; s=zohoarc; 
-	b=ZLd739M8JBm/9KUESD+CCBq7M/4rsvguwVEa37mgIkzTJEq2CS3Mmv+Z0XQE3ek6DT/cdMD6ecDVJbj9GZbdGZjlMjj/ms56Io4Lz+7w3WTIxmYlEh3NzDkbnf9Xqke5ul7A0zTJwS6z/7MM6FTcB4HCSNiRRvBXOzEuJhCeR5w=
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
-	t=1797379884; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
-	bh=NwAi4CJMWdJOmFh7weuU4H6kEfYVFbwgo5DRrzI7SZ4=; 
-	b=Q48lsJH6j8ug0/hnFf3TN/Oi788mdlzhtfx+y+LnVR4oLMQu3qaCMWLBYiTQZVgNZZmASSkeT4toLwYFRkyZGpUzayvTY4OKRK+dGmg2Lh5sGIv0oQmtHlm85HAPwi0r1S/Xsh/HsUYSSAH6iJSXmI1HMQreEcdzxtgfKE69CG4=
-ARC-Authentication-Results: i=1; mx.zohomail.com;
-	dkim=pass  header.i=collabora.com;
-	spf=pass  smtp.mailfrom=deborah.brouwer@collabora.com;
-	dmarc=pass header.from=<deborah.brouwer@collabora.com>
-DKIM-Signature: a=rsa-sha256; b=M1W9m1Yw062b6Vnmb5S40+F7AcNTmCPny6p3jk9Lxne5KOdtF1fWXF3YoRPgpZjjnXC/hAkx+dj11UMFRJ9SZNO12thdGlAOtbaTdeA+b+uBTCEPoz/HcDwJQZ0sMYtzvOE0Xluu8tqhYjSagqJ3prV2OH4wlS9OWy/MNOPnqnQ=; c=relaxed/relaxed; s=zohomail; d=collabora.com; v=1; bh=NwAi4CJMWdJOmFh7weuU4H6kEfYVFbwgo5DRrzI7SZ4=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
-Received: by smtp.zohomail.com with SMTPS id 1797379883481305.7053297774904;
-	Tue, 15 Dec 2026 16:11:23 -0800 (PST)
-From: Deborah Brouwer <deborah.brouwer@collabora.com>
-Date: Tue, 15 Dec 2026 17:11:15 -0700
-Subject: [PATCH] drm/tyr: mark vm unusable for pgtable failures
+	dkim=pass (1024-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=mimecast20190719 header.b=Nlct/AfJ;
+	dkim=pass (2048-bit key) header.d=redhat.com header.i=@redhat.com header.a=rsa-sha256 header.s=google header.b=Rmla99HC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=redhat.com;
+	s=mimecast20190719; t=1797380194;
+	h=from:from:reply-to:subject:subject:date:date:message-id:message-id:
+	 to:to:cc:cc:mime-version:mime-version:content-type:content-type:
+	 content-transfer-encoding:content-transfer-encoding;
+	bh=vOMDiatla8yQZSk1ksz1I6yj8zi7bBUWkHjJOj1Wh3A=;
+	b=Nlct/AfJgWGQt/JlMwQr5KSUfhZMjba3uh58VTXeK0j+HcSCvrSqEt94uKySixrg/Q/duy
+	wSwrDzXuFuyLiVa1/4upijjXtMCVOOVBSm+dypjhBLiAnQJkLEd2IjGX3OIXV/uhXz1zND
+	qLkMbFT8e8LBsosWOQZvFZNxsNHYsy4=
+Received: from mail-dy1-f197.google.com (mail-dy1-f197.google.com
+ [74.125.82.197]) by relay.mimecast.com with ESMTP with STARTTLS
+ (version=TLSv1.3, cipher=TLS_AES_256_GCM_SHA384) id
+ us-mta-486-ZAwHfq6tM3upMW1JqT_qJQ-1; Wed, 16 Dec 2026 00:16:32 +0000
+X-MC-Unique: ZAwHfq6tM3upMW1JqT_qJQ-1
+X-Mimecast-MFC-AGG-ID: ZAwHfq6tM3upMW1JqT_qJQ_1797380192
+Received: by mail-dy1-f197.google.com with SMTP id 5a478bee46e88-341eff9e381so2340456eec.1
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 16:16:32 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=redhat.com; s=google; t=1797380191; x=1797984991; darn=vger.kernel.org;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:from:to:cc:subject:date:message-id
+         :reply-to:content-type;
+        bh=vOMDiatla8yQZSk1ksz1I6yj8zi7bBUWkHjJOj1Wh3A=;
+        b=Rmla99HCwiuNmN+Lj1+/2j815JXS3dnEDbgIQNiIre9VgzHXk86UcC8CKvRJ8o4SOC
+         INKELzMy1XjT/GVJUJYcPTZz3aMCO8aut4bJ/icuZBRQ5UUWzJXJJf79N3E0jXNng7b5
+         W2KcXzFkndhTPzaUKR/Zqn9H3bU7155wnPmnVsezhza7pi4SC1++9ZRiXZP/03Td1Hko
+         mTMTSlR04ra0gQiGKoEtGjGCt1caPUhrobrsBM98V69yV0/+Ss+LSXtd23ofxG7Ly3e+
+         KkPPEmT6M5tOfgGfNp8AJgynHQsg1BzY6TjRg+cQ2idzLTetXFcuBLn22VVt0LikUYwt
+         0CsQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797380191; x=1797984991;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=vOMDiatla8yQZSk1ksz1I6yj8zi7bBUWkHjJOj1Wh3A=;
+        b=tmQ1aEFt3mloc+wARRD4uZ8YS9vMl2ThGXl1xX2//GKX7zhKx61ngocImNV6fGSQ2c
+         3Iu0Z65zcEWGvkmK1AvSumtCyq+lAr551pMBWCU34QmeRSR5fkJf7aL06JwxnPU0n/5j
+         fE0EJxcfnd+3oiNC25TGnm7T2QcIyEAHSqiXcM7xTByvMLRdb2W2MuL7xwoIr3Y3mcAa
+         KhIu56kEpV6ufPnca/Aky1SDXI/XPlZOHvvCuS/BGtuTAqIyYfeQb27Xlq2KivMaE9sl
+         K7wPj7FQBZgKPKA0fvbMglTbGSrus9ghxujsOwmAMtkJhBWMYptY3vtX8UmdhcBq2T60
+         xLKQ==
+X-Forwarded-Encrypted: i=1; AL+hErEyddU8ZfiBDXwboPhN6ywtxJbf6cZWLid7Zrf3zEwePd8SVcYo14oq4CwhjARyuYOIkvVXz3yaDAlbD9g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGy/uj1RlteAFeSr4yxTwgCNlK69jz1Xu4Fo2y1GTOddn0GNqaA
+	tziQAubfPUg+zGT0C7hT9iLfXvARC5MW+VYo84nlFWkNExxxruIlr41ZQK5cw7mvXarNem8Z/gq
+	kBEebSKCXLehAXMnU7dN55F0gcjXVq3Mi+Aj+w3wNWHBt4OslAv6vVmlib0lxtrTfJw==
+X-Gm-Gg: AZFdTZdYPlxfgcn/st/v1/BZGbZHc68iyDkO6zJwKU3U7gyl001JUB+SxjEe6YVT0mg
+	eQW+NIthe1tTvMAcc3D40vnk3OiBrBhWxqZzZmZrPz0TvDg7c2jCDAZOgZQ5BY+qTQHek/RcwJc
+	F1sx/vpc7y8yyCnkz4/1h1LcFJ53GwEjcF+uOJYes2fa0jrLzRmPDFZRqJ691NY9Z7xAw+ftNfH
+	tODV0C4lhNiZl7woOTt3WkqykxML521BIf+6KJNDM//piwOPS7ttj46vETG1+Ak6PGr/r5juZ0q
+	zlvInxy1fIdI3ZgCNjMDrrIewCKI0U53nBn0ond9UOZgpx6ubQH9rPmRgrBlp0q3lVoTcIJNBbT
+	Mbq1cAKtatAWbdT2hKGfp5Q8MEeRDQfwsUOqwzjmttB+CoFr3FKNF1xvyPINmv4ckwd+xycohEE
+	whfJOZKjp+M97nd7yOdNOyUC1YNUw=
+X-Received: by 2002:a05:693c:88da:20b0:387:52b8:e54f with SMTP id 5a478bee46e88-38a575fcd99mr323425eec.10.1797380191433;
+        Tue, 15 Dec 2026 16:16:31 -0800 (PST)
+X-Received: by 2002:a05:693c:88da:20b0:387:52b8:e54f with SMTP id 5a478bee46e88-38a575fcd99mr323387eec.10.1797380190879;
+        Tue, 15 Dec 2026 16:16:30 -0800 (PST)
+Received: from bmasney-x1.rmtuswv.csb ([69.43.42.202])
+        by smtp.gmail.com with ESMTPSA id 5a478bee46e88-38a419cdbf8sm7884798eec.6.2026.12.15.16.16.27
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 16:16:30 -0800 (PST)
+From: Brian Masney <bmasney@redhat.com>
+Subject: [PATCH v2 0/3] dmaengine: convert to subsys_platform_driver() and
+ subsys_platform_driver_probe()
+Date: Tue, 15 Dec 2026 19:15:56 -0500
+Message-Id: <20261215-dmaengine-subsys-v2-0-3b1313a6c2cd@redhat.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -61,223 +114,75 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-b4-mark_unusable-v1-1-703dc8bc8c6b@collabora.com>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/02OwQrCMBBEf6Xs2cAmrbHpr0iRbLrRoG01SYsi/
- rtRL97mDbxhnpA4Bk7QVU+IvIYU5qmA3FTgTnY6sghDYVCotFRyK6gRo43nwzItydKFhUfrcFB
- a1+igaNfIPty/k/v+x5FvS1nOvxLIJhZuHseQu8o20qDUg6dtScbUO4NkEIlVa8mwb1vSKBn+H
- 3XV5w8WUeRHFGF2+ZKEl8geB0fe6m5toX+93jHUbofgAAAA
-X-Change-ID: 20261215-b4-mark_unusable-f0ac0d26630c
-To: Daniel Almeida <daniel.almeida@collabora.com>, 
- Alice Ryhl <aliceryhl@google.com>, Danilo Krummrich <dakr@kernel.org>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>
-Cc: dri-devel@lists.freedesktop.org, rust-for-linux@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Alvin Sun <alvin.sun@linux.dev>, 
- Alvin Sun <sunke@kylinos.cn>, 
- Deborah Brouwer <deborah.brouwer@collabora.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=openpgp-sha256; l=8391;
- i=deborah.brouwer@collabora.com; h=from:subject:message-id;
- bh=12zUrxI5aDWB4kA2m0rK4LQHAtjrbWMj+jdtwaFEtAI=;
- b=owGbwMvMwCVWuULzOU9c7WvG02pJDNmK1zU9bnCs3qNysDXmKHdqt+c9VYGj4WE2SnGSQWziM
- z452Nl2lLIwiHExyIopspy1N+oRr3pvpDv/fzPMHFYmkCEMXJwCMJFj3IwM5xsmrq1kj99is2b3
- 1Fv7tseo72R75LHtn7quJJejtjCHJyPDh2//GEI6X52f8j183tec1353P14wqni60tmy63k6c/s
- HFgA=
-X-Developer-Key: i=deborah.brouwer@collabora.com; a=openpgp;
- fpr=CD3F328C177AEF322D9FFF8379A829E70C5E7DEB
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/2WNQQ6CMBBFr0JmbU2nKBhX3sOwgHYKY0IxHSQSw
+ t0tGFcuX/L++wsIRSaBa7ZApImFh5DAHDKwXR1aUuwSg9GmQNRn5fqaQsuBlLwamUWhsyUWmGu
+ PJ0izZyTP7z15r76czAfZcetsRscyDnHePyfcvF+++M9PqLQqL5rIucbn5G+RXFePRzv0UK3r+
+ gHYOZrRwwAAAA==
+X-Change-ID: 20261105-dmaengine-subsys-1dc716130f14
+To: Ludovic Desroches <ludovic.desroches@microchip.com>, 
+ Vinod Koul <vkoul@kernel.org>, Frank Li <Frank.Li@kernel.org>, 
+ Paul Cercueil <paul@crapouillou.net>, Viresh Kumar <vireshk@kernel.org>, 
+ Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
+ =?utf-8?q?Andreas_F=C3=A4rber?= <afaerber@suse.de>, 
+ Manivannan Sadhasivam <mani@kernel.org>, Paul Walmsley <pjw@kernel.org>, 
+ Samuel Holland <samuel.holland@sifive.com>, 
+ Vignesh Raghavendra <vigneshr@ti.com>, 
+ Sascha Hauer <s.hauer@pengutronix.de>, 
+ Pengutronix Kernel Team <kernel@pengutronix.de>, 
+ Fabio Estevam <festevam@gmail.com>, Linus Walleij <linusw@kernel.org>, 
+ Zhang Wei <zw@zh-kernel.org>
+Cc: linux-arm-kernel@lists.infradead.org, dmaengine@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, linux-mips@vger.kernel.org, 
+ imx@lists.linux.dev, linux-actions@lists.infradead.org, 
+ linux-riscv@lists.infradead.org, linuxppc-dev@lists.ozlabs.org, 
+ Brian Masney <bmasney@redhat.com>, Frank Li <Frank.Li@nxp.com>
+X-Mailer: b4 0.17-dev-7ca47
+X-Developer-Signature: v=1; a=openpgp-sha256; l=1581; i=bmasney@redhat.com;
+ s=20250903; h=from:subject:message-id;
+ bh=vWC1hF9/D8PQuS0lvw4agVr53R92crZh0ACLAT7qYsI=;
+ b=owGbwMvMwCW2/dJd9di6A+2Mp9WSGLIVb/iG/sudOjV51aGcPSVrPdc53O2MkjKX+b5irev1p
+ J3cEg/6O0pZGMS4GGTFFFmW5BoVRKSusr13R5MFZg4rE8gQBi5OAZiI8h9GhhOavSzh3xTbFz6w
+ rvXfEuImyhRbs/CEhFnvnvWNbtO8exj+1+r+n5flZDt3Ssx+m8bFvSb3HrctPvS/lashXWDGFaO
+ FfAA=
+X-Developer-Key: i=bmasney@redhat.com; a=openpgp;
+ fpr=A46D32705865AA3DDEDC2904B7D2DD275D7EC087
 
-Currently the gpuvm_unique lock is released before a vm is marked as
-unusable due to map_bo_range() or unmap_range() returning an error.
-This could allow a race between threads with conflicting vm_bind
-commands.
+Reduce boilerplate code in these drivers and convert them over to use
+the macros subsys_platform_driver() and subsys_platform_driver_probe().
 
-Furthermore, when a vm is marked as unusable, it is marked
-indiscriminately for all errors, even errors that are unrelated to
-the page table or the state of the vm.
-
-Solve both of these issues by calling mark_unusable() within the
-existing mark_failed() function. Since mark_failed() is called while
-holding the gpuvm_unique lock, the race is eliminated. Since we no
-longer call mark_unusable for all VM_BIND errors, unrelated
-errors will no longer cause the vm to become unusable.
-
-Link: https://sashiko.dev/#/patchset/20261215-tyr-ioctls-v8-0-d37cfdea70e6%40linux.dev?part=8
-Signed-off-by: Deborah Brouwer <deborah.brouwer@collabora.com>
+Signed-off-by: Brian Masney <bmasney@redhat.com>
 ---
-This patch applies on top of v8 of Alvin Sun's VM and BO
-ioctl series[1] and addresses the VM failure handling issue
-identified by Sashiko[2].
-
-[1] https://lore.kernel.org/rust-for-linux/20261215-tyr-ioctls-v8-0-d37cfdea70e6@linux.dev/
-[2] https://sashiko.dev/#/patchset/20261215-tyr-ioctls-v8-0-d37cfdea70e6%40linux.dev?part=8
----
- drivers/gpu/drm/tyr/file.rs |  2 --
- drivers/gpu/drm/tyr/vm.rs   | 33 ++++++++++++++++++---------------
- 2 files changed, 18 insertions(+), 17 deletions(-)
-
-diff --git a/drivers/gpu/drm/tyr/file.rs b/drivers/gpu/drm/tyr/file.rs
-index fc2e811e332a..6fcb96f43724 100644
---- a/drivers/gpu/drm/tyr/file.rs
-+++ b/drivers/gpu/drm/tyr/file.rs
-@@ -429,7 +429,6 @@ fn vm_bind_exec_op(vm: &Vm<'_, '_>, file: &TyrDrmFile, op: &VmBindOp) -> Result
-                 return Err(EINVAL);
-             }
-             vm.map_bo_range(&bo, op.bo_offset, op.size, op.va, map_flags)
--                .inspect_err(|_| vm.mark_unusable())
-         }
-         Ok(VmBindOpType::Unmap) => {
-             // Unmap must not carry map-specific flags or BO references.
-@@ -444,7 +443,6 @@ fn vm_bind_exec_op(vm: &Vm<'_, '_>, file: &TyrDrmFile, op: &VmBindOp) -> Result
-                 return Err(EINVAL);
-             }
-             vm.unmap_range(op.va, op.size)
--                .inspect_err(|_| vm.mark_unusable())
-         }
-         Err(_) => {
-             dev_dbg!(
-diff --git a/drivers/gpu/drm/tyr/vm.rs b/drivers/gpu/drm/tyr/vm.rs
-index b2f5c0ab5bf6..76b2a78b4978 100644
---- a/drivers/gpu/drm/tyr/vm.rs
-+++ b/drivers/gpu/drm/tyr/vm.rs
-@@ -376,6 +376,9 @@ enum PtOpType {
- /// Memory Management Unit (MMU) state is properly managed and Translation
- /// Lookaside Buffer (TLB) entries are flushed.
- pub(crate) struct PtUpdateContext<'a, 'res> {
-+    /// VM being updated.
-+    vm: &'a Vm<'a, 'res>,
-+
-     /// Device used for DMA-mapping GEM shmem SG tables.
-     dev: &'a Device<Bound>,
- 
-@@ -405,7 +408,7 @@ impl<'a, 'res> PtUpdateContext<'a, 'res> {
-     /// The context will automatically flush the TLB and
-     /// complete the update when dropped.
-     fn new(
--        dev: &'a Device<Bound>,
-+        vm: &'a Vm<'a, 'res>,
-         pt: &'a IoPageTable<'res, ARM64LPAES1>,
-         mmu: &'a Mmu<'res>,
-         as_data: &'a VmAsData<'res>,
-@@ -416,7 +419,8 @@ fn new(
-         mmu.start_vm_update(as_data, &region)?;
- 
-         Ok(Self {
--            dev,
-+            vm,
-+            dev: vm.dev,
-             pt,
-             mmu,
-             as_data,
-@@ -491,8 +495,8 @@ pub(crate) struct GpuVmData<'a> {
- 
- impl<'a> GpuVmData<'a> {
-     /// Records the region potentially left out of sync with gpuvm
--    /// after a failed page-table update.
--    fn mark_failed(&mut self, region: &Range<u64>) {
-+    /// after a failed page-table update and marks the VM unusable.
-+    fn mark_failed(&mut self, context: &PtUpdateContext<'_, '_>, region: &Range<u64>) {
-         // Out of an abundance of caution, expand the affected region
-         // in case it was mapped as a block (i.e. a huge page).
-         let block = Alignment::new::<{ PT_MIN_BLOCK_SIZE }>();
-@@ -505,9 +509,8 @@ fn mark_failed(&mut self, region: &Range<u64>) {
-         } else {
-             span.start.min(region.start)..span.end.max(region.end)
-         };
--        // TODO when vm bind is enabled:
--        // 1) Turn the VM into a state where it can't be used.
--        // 2) disable the hardware address space so that gpu can't access failed mapping
-+        context.vm.mark_unusable();
-+        // TODO: disable the hardware address space so that gpu can't access failed mapping
-     }
- 
-     /// Unmaps `region` from the page table.
-@@ -526,7 +529,7 @@ fn unmap(&mut self, context: &PtUpdateContext<'_, '_>, region: Range<u64>) -> Re
-         self.unmap_in_sync(context, region.start..to_probe.start)
-             .and_then(|()| pt_unmap_mapped(context.dev, context.pt, to_probe.clone()))
-             .and_then(|()| self.unmap_in_sync(context, to_probe.end..region.end))
--            .inspect_err(|_| self.mark_failed(&region))
-+            .inspect_err(|_| self.mark_failed(context, &region))
-     }
- 
-     /// Unmaps `region`, which lies outside `pt_out_of_sync` and so is fully mapped.
-@@ -535,7 +538,7 @@ fn unmap_in_sync(&mut self, context: &PtUpdateContext<'_, '_>, region: Range<u64
-             return Ok(());
-         }
- 
--        self.mark_failed(&region);
-+        self.mark_failed(context, &region);
-         pt_unmap_mapped(context.dev, context.pt, region)
-     }
- }
-@@ -734,7 +737,7 @@ fn exec_op<'b>(
-         match req.op_type {
-             VmOpType::Map(args) => {
-                 let mut pt_upd = PtUpdateContext::new(
--                    self.dev,
-+                    self,
-                     pt,
-                     self.mmu,
-                     &self.as_data,
-@@ -756,7 +759,7 @@ fn exec_op<'b>(
-             }
-             VmOpType::Unmap => {
-                 let mut pt_upd = PtUpdateContext::new(
--                    self.dev,
-+                    self,
-                     pt,
-                     self.mmu,
-                     &self.as_data,
-@@ -993,7 +996,7 @@ fn sm_step_map<'op>(
-                             start_iova..(start_iova + total_mapped),
-                         );
-                     }
--                    self.mark_failed(&(start_iova..start_iova + op.length()));
-+                    self.mark_failed(context, &(start_iova..start_iova + op.length()));
-                     return Err(e);
-                 }
-             };
-@@ -1007,7 +1010,7 @@ fn sm_step_map<'op>(
- 
-             if total_mapped > 0 {
-                 if pt_unmap(context.dev, context.pt, start_iova..iova).is_err() {
--                    self.mark_failed(&(start_iova..iova));
-+                    self.mark_failed(context, &(start_iova..iova));
-                 }
-             }
- 
-@@ -1132,7 +1135,7 @@ fn sm_step_remap<'op>(
-                 unmap_start - aligned_start,
-                 prot,
-             )
--            .inspect_err(|_| self.mark_failed(&(region_start..region_end)))?;
-+            .inspect_err(|_| self.mark_failed(context, &(region_start..region_end)))?;
-         }
-         if let Some(tail_paddr) = tail_paddr {
-             pt_map(
-@@ -1143,7 +1146,7 @@ fn sm_step_remap<'op>(
-                 aligned_end - unmap_end,
-                 prot,
-             )
--            .inspect_err(|_| self.mark_failed(&(region_start..region_end)))?;
-+            .inspect_err(|_| self.mark_failed(context, &(region_start..region_end)))?;
-         }
- 
-         let (op_remapped, remap_ret) =
+Changes in v2:
+- Rebased onto next-20261215
+- Link to v1: https://patch.msgid.link/20261106-dmaengine-subsys-v1-0-780eeddbf3ef@redhat.com
 
 ---
-base-commit: a419016dfb5419993790b900be28ab9ef88b601e
-change-id: 20261215-b4-mark_unusable-f0ac0d26630c
-prerequisite-change-id: 20260901-tyr-ioctls-f10ef0dcbfa6:v8
-prerequisite-patch-id: 0216a8c640500ee20fed23d1e2d5fcd3d43b6651
-prerequisite-patch-id: 03cd46d569f47f4e2c36d853b184b23424eb9a2f
-prerequisite-patch-id: cd74805a71b0f1422a518e20c9201924700413f0
-prerequisite-patch-id: 14cfec4dce942eb954acae20dabf65f4885e4038
-prerequisite-patch-id: 172d7c6581cdd9b172d67b663d88f8a947586921
-prerequisite-patch-id: 2de2e573b3e959b1bbbbe1030eeb83d4144ff7ff
-prerequisite-patch-id: 2ce7d32e0d4cc1c656c349701c08d66fb1851a00
-prerequisite-patch-id: ce77bb3df5044a5766f2919d5e9e895ba1152f66
-prerequisite-patch-id: 277c4874d45795a3d348979e8bbfe6816a87e36d
+Brian Masney (3):
+      dmaengine: convert to subsys_platform_driver()
+      dmaengine: convert to subsys_platform_driver_probe()
+      dmaengine: fsldma: convert to subsys_platform_driver()
+
+ drivers/dma/at_xdmac.c          | 12 +-----------
+ drivers/dma/bestcomm/bestcomm.c | 18 +-----------------
+ drivers/dma/dma-jz4780.c        | 12 +-----------
+ drivers/dma/dw/platform.c       | 12 +-----------
+ drivers/dma/fsl-edma-main.c     | 12 +-----------
+ drivers/dma/fsldma.c            | 14 +-------------
+ drivers/dma/imx-dma.c           |  6 +-----
+ drivers/dma/mcf-edma-main.c     | 12 +-----------
+ drivers/dma/moxart-dma.c        | 12 +-----------
+ drivers/dma/owl-dma.c           | 12 +-----------
+ drivers/dma/sa11x0-dma.c        | 12 +-----------
+ drivers/dma/sf-pdma/sf-pdma.c   | 14 +-------------
+ drivers/dma/ste_dma40.c         |  6 +-----
+ drivers/dma/ti/omap-dma.c       | 12 +-----------
+ 14 files changed, 14 insertions(+), 152 deletions(-)
+---
+base-commit: 25e3826fd0e2526f64bf8b664a2da5ea970c2ef0
+base-tree: git://git.kernel.org/pub/scm/linux/kernel/git/next/linux-next.git master
+change-id: 20261105-dmaengine-subsys-1dc716130f14
 
 Best regards,
--- 
-Deborah Brouwer <deborah.brouwer@collabora.com>
+--  
+Brian Masney <bmasney@redhat.com>
 
