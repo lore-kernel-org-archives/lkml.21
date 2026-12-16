@@ -1,54 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=91.218.175.224
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797447427;
-	b=oewb2RYUkgXATMccCj9VYaQqz0n37gh57n1Uc0aVY4EkUi9eUm4aKiZnZ2nOPXQ51cWo
-	 0l08AAZWo3qUORGYdWoNnqz7kASIH/iFB+VSjsoDPOJMAGApLIYbLH/fpKL87qTIRoD6e
-	 j7NWzu6Z6Obm6ck5HHqFUKneDALqaUJGL9lPytSS6LyIRpnDQHvCqh58xnMmJyoAo5iqa
-	 Rrn6ng7wzzr2Ne/o7x1rOgnqqRVF5kNrpUlKqBXHvj0G2rmtrh2FQclpAp7Mb1mZDEXik
-	 97oloApK9JVYZ+T1BBhNKp3FFOe1US5d/gLdJs5kRnRYs50Nw3OMfs6cJ+hmlrEa8gg==
+	t=1797447428;
+	b=Zb7/l1ahxZbY1kV/GhtgjIhMPKUS8+8N1veVLvQ+bN5UiEH5rHLSD6uOrvBBWSopyl0L
+	 gMaDrt15V01kSfTCnB2Axz/Htj4N+aQr2MA6rPQbDIXM6DBivhrO75muzHrBuq8+j6A+X
+	 85ANh65+fZEORTNe5HQwFhP+HruWugfqWTIsshZhScEjPwO2Pz+juYJ9ieRbybBH4mWVm
+	 wJnOQQoYcBHjDg72nPosrNDG8P2xGKs/zhWiJ1OZHIJm8U7Xg3Ve7/4F9sbxf40S53Pf5
+	 MWKtn2Ku1YtmyW7rfiYFjE4EAquy6SLBl4hNExiLTMGzenNd+u+S1anksep4vdDBd4A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797447427;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=ca+UOiGhcDCEuSWqPKYwumyCZqs+KnNlEocSrDCc7Us=;
-	b=NsQORnWY3puC7Z6k4t6SASxZV5Jv/7nauTHjqJHxkaUs6fUOci+wC+TnpXCcwDRlmji4
-	 Ngvn1lO5Typ6D2aef8LNaVlNzIA6OkP5nEWX03OGh7ZEofcFQTKtaSaqiXmvWQU21Q86g
-	 phbnL1clr+nYYvO3puJOU8NcqIShCZohkH4VodyRlJqahwnoL0ddl+kBaNSysgEav4poK
-	 JRUjMmwA4DynjXLkL4QyAuCpUZStuXlsn5MI7ON1GS96a41Ty/E3oul8VKA+PkOnzJhH9
-	 54cyzvhxPhnP/w+wQb677OXRPf572cb8awpkHNXF/Nx/T+Wg8oUAF0wbAMCVP1/3waQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797447428;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:In-Reply-To:References:
+	 Date:Message-ID:MIME-Version:Content-Type;
+	bh=+RXOWNcoE9fCR1w668gnMmT8fovdZVnFounA2bDx0+g=;
+	b=G2Vc2CgBf0sLS25jpQv3Y0lGnoJ/BnYGvV1SVuV7lNTzR7dZ9dOf/dpdN+gbu9CN89f3
+	 5mD/UmohLyNtASpkY/Wo45afmyqUfpfWV3bXd0itFFsa59MyMvmoIortAjWuMZklzH+Us
+	 Tunf1Yeock3ytUG8+PT66ha+Qz0jOytx/1VouTTBa+TRp09nZKvvJekwztgstqfeUU7Hk
+	 9w1IeTuJWiKP/DVR9RRfPlhR0vyifZjH+B5G6cjEyEPpDPvNSlAUAfE+Y5j0UxOYBQr8w
+	 xv7H9Zm2WP54H2x4XXKJ/X/o4KM8ztgWh0FFPx+5/UMVnOYvsijP7SiWP6JtbpdzUqA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b="WxcXj25/";
-	arc=none smtp.remote-ip=91.218.175.224
-Received: from mta0.migadu.com (out-224.mta0.migadu.com [91.218.175.224])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMllpye3;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F9B7606A322
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:57:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F9B7606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1A7FC606A320;
+	Wed, 16 Dec 2026 18:57:07 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=WxcXj25/
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=eMe4M/zsECeht3u4YWqjbcnX9Pxu2loOOGfvJMEfLvg=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797447424; v=1; x=1798052224;
- b=WxcXj25/2073UTHrEjs+lAB5ptXHGfSwP75XLpkq3LCO4Yg6c/ZwhAGqAEsQpKoNIQIXycav
- LS0gUAYmWY1J8QlVtSMfO7ZSQ6l1MIC3N2ahJyXqM1dGBwaBdb1I1bb0ckkXpn05W4mqTdzJtok
- 4mcc+2nj2ABoQIsWPMooArvc=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id 060422fa41b21b2d;
-	Wed, 16 Dec 2026 18:57:03 +0000
-X-Mizu-Trace-ID: 060422fa41b21b2d
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <395d1d72-a90c-4719-ad31-7a3bd136e865@linux.dev>
-Date: Wed, 16 Dec 2026 10:56:56 -0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=lMllpye3
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 7598B1F00936;
+	Wed, 16 Dec 2026 18:57:03 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797447427;
+	bh=+RXOWNcoE9fCR1w668gnMmT8fovdZVnFounA2bDx0+g=;
+	h=From:To:Cc:Subject:In-Reply-To:References:Date;
+	b=lMllpye3hQpimxM05ZheWIZpQMEG3MjfRFheUmt3NhdCIb9Gkem2L7h+jzCiadimt
+	 5hUfSj6Mk0luB1M7dGE7l6vruSd7CntQGo61n3D/wALJJ1RZ/COMaGn/QGS3YY5F36
+	 ORCO5Hq2qStP5KW130tGD7IMHVaWihAtWGSdBaPvQLo1HVOWswFf3XqRexsy/V9NMn
+	 EylQqdnSr2zS2fLroGgVJBO7gWIiOgyTG56jj1SdPKGpjkC9WyfBt7JHvh5i2whnzW
+	 /HNPiCOHpY680g6vDAinjyzxyOi6LXBWeJhWXE9W47IIn602aZ47gu6hbGSlbyI1W5
+	 5KBt7m8b2E/xw==
+From: Andreas Hindborg <a.hindborg@kernel.org>
+To: Kerem KIRMACI <kerem300yt@gmail.com>, Sumit Semwal <sumits@kernel.org>,
+ Christian =?utf-8?Q?K=C3=B6nig?= <christian.koenig@amd.com>, Philipp
+ Stanner
+ <phasta@kernel.org>, Danilo
+ Krummrich <dakr@kernel.org>, Alice Ryhl <aliceryhl@google.com>, Miguel
+ Ojeda <ojeda@kernel.org>
+Cc: Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>,
+ =?utf-8?Q?Bj=C3=B6rn?= Roy
+ Baron <bjorn3_gh@protonmail.com>, Benno Lossin <lossin@kernel.org>, Trevor
+ Gross <tmgross@umich.edu>, Daniel Almeida <daniel.almeida@collabora.com>,
+ Tamir Duberstein <tamird@kernel.org>, Alexandre Courbot
+ <acourbot@nvidia.com>, Onur =?utf-8?Q?=C3=96zkan?= <work@onurozkan.dev>,
+ linux-media@vger.kernel.org, dri-devel@lists.freedesktop.org,
+ linaro-mm-sig@lists.linaro.org, rust-for-linux@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Subject: Re: [PATCH] rust: dma_buf: dma_fence: mark trivial Fence wrappers
+ as inline
+In-Reply-To: <20261215150558.1359-1-kerem300yt@gmail.com>
+References: <6rerm1tU7fF4g2Y_vIcWOb0ois5p3-uE20EYAcM0kVA5Unum3ACB_31VaoqxFsof_b3Jc-vMu85_cn033v0OGw==@protonmail.internalid>
+ <20261215150558.1359-1-kerem300yt@gmail.com>
+Date: Wed, 16 Dec 2026 19:34:11 +0100
+Message-ID: <87mrq5nkgs.fsf@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,113 +71,42 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH bpf-next v2 4/4] selftests/bpf: Test uprobes and fork()
- with busy mmap_lock
-To: bot+bpf-ci@kernel.org, bpf@vger.kernel.org, ast@kernel.org,
- daniel@iogearbox.net, andrii@kernel.org, oleg@redhat.com,
- peterz@infradead.org, ljs@kernel.org, jannh@google.com
-Cc: alexei.starovoitov@gmail.com, eddyz87@gmail.com, memxor@gmail.com,
- mhiramat@kernel.org, jolsa@kernel.org, akpm@linux-foundation.org,
- liam@infradead.org, surenb@google.com, david@kernel.org, vbabka@kernel.org,
- hughd@google.com, kees@kernel.org, mingo@redhat.com, tglx@kernel.org,
- x86@kernel.org, gourry@gourry.net, martin.kelly@crowdstrike.com,
- andrey.grodzovsky@crowdstrike.com, linux-open-source@crowdstrike.com,
- linux-trace-kernel@vger.kernel.org, linux-mm@kvack.org,
- linux-perf-users@vger.kernel.org, linux-kernel@vger.kernel.org,
- martin.lau@kernel.org, yonghong.song@linux.dev, mason@kernel.org,
- ihor.solodrai@linux.dev
-References: <20261216034126.786115-5-jp.kobryn@linux.dev>
- <c1a3d948f48c2ec42be7d6660a154da9360b47d5ae63367659974878e086468a@mail.kernel.org>
-Content-Language: en-US
-From: "JP Kobryn (CrowdStrike)" <jp.kobryn@linux.dev>
-In-Reply-To: <c1a3d948f48c2ec42be7d6660a154da9360b47d5ae63367659974878e086468a@mail.kernel.org>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain
 
-On 12/15/26 8:27 PM, bot+bpf-ci@kernel.org wrote:
->> selftests/bpf: Test uprobes and fork() with busy mmap_lock
-> 
-> TL;DR: Test issue: the fork_inherit subtest may deadlock, freezing fork()
-> system-wide, on kernels without the dup_mmap_sem fix, and rarely on fixed
-> ones, instead of failing cleanly.
-> 
->> diff --git a/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c b/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
->> new file mode 100644
->> index 000000000000..b82f80d17e99
->> --- /dev/null
->> +++ b/tools/testing/selftests/bpf/prog_tests/uprobe_busy_mm.c
-> 
-> [ ... ]
-> 
->> +static void test_fork_inherit(struct uprobe_busy_mm *skel)
->> +{
-> 
-> [ ... ]
-> 
->> +	detacher = fork();
->> +	if (detacher == 0) {
->> +		struct uffd_msg msg;
->> +
->> +		struct pollfd pfd = {
->> +			.fd = uffd,
->> +			.events = POLLIN
->> +		};
->> +
->> +		/* Wait for fork() to stop at UFFD_EVENT_FORK. */
->> +		poll(&pfd, 1, TIMEOUT_NS / 1000000);
->> +		bpf_link__destroy(link);
->> +		/* Resume fork(). */
->> +		_exit(read(uffd, &msg, sizeof(msg)) != sizeof(msg));
->> +	}
-> 
-> [ ... ]
-> 
->> +	child = fork();
->> +	if (child == 0) {
->> +		uprobe_busy_mm_func();
->> +		_exit(0);
->> +	}
-> 
-> On a kernel that does not have 2df4875c5ca8 ("uprobes: Replace
-> dup_mmap_sem with per-file synchronization"), for example an older kernel
-> or one with that commit reverted, can this subtest deadlock instead of
-> failing?
-> 
-> The parent's fork() runs dup_mm(), which takes percpu_down_read(&dup_mmap_sem)
-> via uprobe_start_dup_mmap().  Before the old dup_mm() reaches
-> uprobe_end_dup_mmap(), dup_mmap() ends in dup_userfaultfd_complete(), which
-> sleeps in userfaultfd_event_wait_completion() until the UFFD_EVENT_FORK
-> message is read.
-> 
-> Only the detacher reads it, and it first calls bpf_link__destroy(link):
-> 
-> bpf_link__destroy()
->   bpf_uprobe_multi_link_release()
->     uprobe_unregister_nosync()
->       register_for_each_vma()
->         percpu_down_write(&dup_mmap_sem)
-> 
-> That waits uninterruptibly for the parent's read hold, so the
-> read(uffd, &msg, sizeof(msg)) that would resume fork() is never reached.
-> 
-> The pending writer also blocks every later fork() on the machine in
-> percpu_down_read().  The test_progs watchdog sends SIGSEGV to the main
-> thread on WD_KILL, but main() installs crash_handler for SIGSEGV, and the
-> TASK_KILLABLE wait in userfaultfd_event_wait_completion() is not woken.
-> The run hangs until something sends SIGKILL to test_progs.
-> 
-> The same structure can also hang on a fixed kernel in an unlikely case.
-> If the detacher's poll() times out before the fork event is queued, its
-> read() returns EAGAIN and it exits.  The parent's uffd keeps the context
-> alive, so the later fork() waits forever.
-> 
-> The fork_not_blocked and attach_not_blocked subtests fail cleanly when the
-> behaviour is wrong.  Should fork_inherit also resume fork() regardless of
-> what the detach does?  For example, the detacher could run
-> bpf_link__destroy() in a thread and read the uffd message after a bounded
-> wait, so that an unfixed kernel gives a failed assertion rather than a
-> system-wide fork() freeze.
+"Kerem KIRMACI" <kerem300yt@gmail.com> writes:
 
-Makes sense. I'll adjust so calling destroy can't block the path that
-allows fork() to be resumed.
+> When building the kernel with CONFIG_RUST=y using the kernel.org
+> llvm-23.1.7-rust-1.100.1-x86_64 toolchain on x86_64, the following
+> trivial dma_fence wrapper symbols are emitted in rust/kernel.o:
+>
+>   - Fence::lock
+>   - Fence::as_raw
+>   - <FenceGuard as Drop>::drop
+>   - <Fence as AlwaysRefCounted>::inc_ref
+>   - <Fence as AlwaysRefCounted>::dec_ref
+>
+> These methods are thin wrappers around C dma_fence functions
+> (dma_fence_get, dma_fence_put, dma_fence_lock_irqsave,
+> dma_fence_unlock_irqrestore) or trivial field accessors, while callers
+> such as Fence::is_signaled() and Fence::seqno() are already marked
+> as `#[inline]`.
+>
+> Mark them and FenceGuard::deref() as `#[inline]` so callers invoke the
+> underlying C functions directly without going through Rust wrapper
+> trampolines.
+>
+> After applying this patch, running
+> `nm --defined-only --demangle=rust rust/kernel.o | grep dma_fence`
+> produces no output.
+>
+> Suggested-by: Alice Ryhl <aliceryhl@google.com>
+> Link: https://github.com/Rust-for-Linux/linux/issues/1145
+> Signed-off-by: Kerem KIRMACI <kerem300yt@gmail.com>
+
+Reviewed-by: Andreas Hindborg <a.hindborg@kernel.org>
+
+Best regards,
+Andreas Hindborg
+
+
+
