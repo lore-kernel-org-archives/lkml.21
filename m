@@ -1,133 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=202.12.124.146
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=44.246.68.102
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415318;
-	b=2st/+aqfAd3H8hmDevsB7A886KfIVo8IQ0iCnQKB9SCNi5UOgxeYA8gRkpOaF9ScYIkN
-	 aN15csujKDUO13wlBOQrgAZOdmGUxLMQzYoZ2JrE2dhnRWlItkgVEt9g34dIgPOa+PRQA
-	 ba92Ip9nzDVwUULXjF2EdQMT1yfWQNq8JITOXeQf/r31FDlEoc/IpZlxR2BwynT/M3YKs
-	 jwDw/nC+Kh1EMftnhCXGzNMBgkl0g8bNVT3/1P9GytcdsbI3ht/7x/hCuVGauqbWJSPTG
-	 +ejejzGY0H0LEquwbXNZkYFvNsHU6qJG9sAfOXCGdP8IXR5ln+wd7GJ1Vw0LKz5buCQ==
+	t=1797415325;
+	b=OkvLtCPf+kst5FFSZQcbGhQ5ZSDSv0Wl/SzIy1ZyzQn7SWKsubg5ck5aZw/uBZnsxZb1
+	 k6bGilXDPkB1qmMSUYX4+EsnLi5Mjplbr5Ngz6PZANwriCOnwR9I+4dy7lprkSGNlnZ1+
+	 Q5Mt1fzbi/lnvO43OdZjhcZAJAlu7OYKm5FSW+bUKIPLEbZDPie4KeFkOe4CAIoDiMZ+7
+	 1xlVSiqiIfMBaU9Fi1pyhSmajdWjDpXBm/S1cQ1ZniccuAeV4auJNIc/Ek1dldtdMRPT+
+	 qFQCsWeaAeVeHYsCNWUbqUmZ+ARCTZgk9AP2/hNoNvpI28l0ngUy+ray1nJff8xX4+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415318;
-	h=DMARC-Filter:Received:Received:DKIM-Signature:DKIM-Signature:
-	 X-DKIM2-Info:DKIM2-Signature:X-DKIM2-Info:Message-Instance:
-	 X-ME-Sender:X-ME-Received:X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:
-	 Received:Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:Content-Transfer-Encoding:
-	 In-Reply-To;
-	bh=ylabkLWO7kkapLDGaWpMSNoaN8aedywT6W7q8V0SiUI=;
-	b=wzdheaEBs18U2cCMifHRiDfyYvfO2LD9R9hRy9iZcn3UxcXzSzbDqp5pZK7pK1ZDufPg
-	 gJc+Bc/oqCZRXvix9QEXjxqdp9RLuFWhTDYE2dfjeF9gsCyAPRGN6l+4ltwrCEufq2T8W
-	 A0Ya8cYroU+uyKN6p5nuUa4SP80EO+TzBR8/hQMdy0O7ONUL4d7RlgqeW8JTcB4mkuv0C
-	 elh9rIQzC/zEUp0V+3iMUJdzbMEm/nLep2GieAD1JNAqeqSaaeLWbSR7kIrOIjxCyzvyf
-	 UdnllnHrZKL6+m8HoN2Koz9Sp1PFsN6+i0rOVdal9efGCd3QqSDzMPlfg5E6WIHCDyg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415325;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=DjWfuBH/xzxXyU12hTzUgpg2hTQOhdR7OQIo4j0gVeA=;
+	b=sghzjsjPcLyJfS1tcqlnTKFGDJqWkKhOxyVnM/OmZb7GfbWm0nKhoQteuAJUR5IT2GTy
+	 nvHag77drjRHcdD+Z8tBk3rTfmaoOuDmZjZMQv5muLAY+Mssi8JkX84Vhhlzp+7wY/PgU
+	 qgd/KCZs7awkCL+HxHZel0eGC2sk4gxhuS/opxn7rH4YAuPlmDpDwwbZuQ/FErMldVPrd
+	 g8OjmiMKhSCIeaS3LiGOagHivAPnHraazlXa3DOVu5y3nXIimsUGKpbSZ4fB8yqP9WE93
+	 tWdah6Cftwi41dULdZSQR+UrFUG9jDpuje73a+cIDDKJS8leFvupjF73B3f5dxnjd/A==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=ragnatech.se;
-	spf=pass smtp.mailfrom=ragnatech.se;
-	dkim=pass header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b="poLO1d/U";
-	dkim=pass header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Irste54f;
-	arc=none smtp.remote-ip=202.12.124.146
-Received: from fout-b3-smtp.messagingengine.com (fout-b3-smtp.messagingengine.com [202.12.124.146])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b="q/WMQX5H";
+	arc=none smtp.remote-ip=44.246.68.102
+Received: from pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com [44.246.68.102])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6CDCE606A320
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:01:57 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6CDCE606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=ragnatech.se
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ragnatech.se
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 06620606A327;
+	Wed, 16 Dec 2026 10:02:04 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 06620606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=ragnatech.se header.i=@ragnatech.se header.a=rsa-sha256 header.s=fm3 header.b=poLO1d/U;
-	dkim=pass (2048-bit key, unprotected) header.d=messagingengine.com header.i=@messagingengine.com header.a=rsa-sha256 header.s=fm1 header.b=Irste54f
-Received: from phl-compute-03.internal (phl-compute-03.internal [10.202.2.43])
-	by mailfout.stl.internal (Postfix) with ESMTP id A8BE71D0016A
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:01:56 -0500 (EST)
-Received: from phl-frontend-03 ([10.202.2.162])
-  by phl-compute-03.internal (MEProxy); Wed, 16 Dec 2026 05:01:56 -0500
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ragnatech.se; h=
-	cc:cc:content-transfer-encoding:content-type:content-type:date
-	:date:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to; s=fm3; t=1797415314;
-	 x=1797501714; bh=ylabkLWO7kkapLDGaWpMSNoaN8aedywT6W7q8V0SiUI=; b=
-	poLO1d/U9eZgKXCqDFmT2PXS3PS5X/pEvr6nbSkw3ZFRZScuqp67pu/tVL7RzeBv
-	QNIPMcQoucWVubB1Ysw+gJnoNuOh7SSZ4cMCDdqxcQ3Y4UoTS5sXP7ovw90Fnegl
-	7Vp7zXqW2WYjpjegAQtniszFSaMCCr4LtgLtMaes//MKXby/Re12U0jZdNqaGGOH
-	gOF5d66PWKn7Pn7783KzgrTrwSHJxwNkK9lHwmyuqWd9IcPVB/2lz+buhmJ6Aeuu
-	7MZejyE1fM1X/xUjD43qcSgjETxPBxzRPxgkQtRp/2Ge20um4TfJWlOW44kRO5Ld
-	s0pUcvrLU1Z5Uy9CDt5ZkA==
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=
-	messagingengine.com; h=cc:cc:content-transfer-encoding
-	:content-type:content-type:date:date:feedback-id:feedback-id
-	:from:from:in-reply-to:in-reply-to:message-id:mime-version
-	:references:reply-to:subject:subject:to:to:x-me-proxy
-	:x-me-sender:x-me-sender:x-sasl-enc; s=fm1; t=1797415314; x=
-	1797501714; bh=ylabkLWO7kkapLDGaWpMSNoaN8aedywT6W7q8V0SiUI=; b=I
-	rste54fSSNcNX4BAzc5jJlB50YDeqkfLNWLvoswjXAHj3wJ/jb0PmacBA3FkxHBm
-	sXdLHqHZMVOXrpvOsw43ITd6xI/iZmjiqDpKK94wzdJZGsWr3Ukbun5ZzZ4e5r1a
-	JVq7RWFaC8GBVDWZrYE0RyT/SQ5iWte6HiZlxwkHhhWV7HF0fAym2tinwJ/tClu2
-	YDMufyuiAxlMH9kH/Iiroda81eDwcLMs3JetLg9o96qmkpoE7MStpKXCW/D7QUVn
-	TlSzvGDw7Pe53/YgIK4+C2xAYph51hLOx5ZEePgAnGkGaiZyaXqjuLNBrjcBFQ/6
-	7wt2ealA9TfWKAAFoEjaw==
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=sign d=ragnatech.se a=rsa-sha256;
-DKIM2-Signature: i=1; m=1; t=1797415314; d=ragnatech.se;
-	mf=PG5pa2xhcy5zb2Rlcmx1bmQrcmVuZXNhc0ByYWduYXRlY2guc2U+;
-	rt=PGxpbnV4LWtlcm5lbEB2Z2VyLmtlcm5lbC5vcmc+;
-	s=fm3:rsa-sha256:uBqbnCPf/SJFyd1ZHSAfdbtRjTF6dVFBOwZbaYGPzKtMn2h
-	kzavy+n0swFBPz8KFulpyzMPXsRHdDXSdfPEEx1YNSUcKTt6PJwyUqNsbSrgibQ+
-	acwwBiKQocvx+rwLmrJBP1uZ0Qo371RVDchYv+JspFL3DLkSEqBZBT32GXPwnFeq
-	tD9+kDYYRgXz9XY/9SltKAbBd5IIyvmywzkVCxwX26ZESycMuswNFXE/371Sy+zJ
-	y2RkZi/TjVrVZnpGKHeRntcprWRR/Yi1hYTItkS9O+cWCZgl+fu2jEe6LqODU68r
-	qZTUpiF0EZ+x4V/6TE4em6lgfOQWV5BLkGilL8Q==;
-X-DKIM2-Info: draft=ietf-dkim-dkim2-spec-09;
-	repo=github.com/dkim2wg/interop; date=2026-11-03; sw=lmtpprox;
-	action=mi-m=1; hc=13;
-	hn=cc,content-disposition,content-transfer-encoding,
-	content-type,date,feedback-id,from,in-reply-to,message-id,
-	mime-version,references,subject,to;
-Message-Instance: m=1; h=sha256:3uv6VaozY0TTy3vnn4tPTuOsQ833VuPmQkQZ7dwPir0=:8F76qdOiGyeA632Flc+efYFmI8ENbRs1CpnoTEGuNK0=;
-X-ME-Sender: <xms:kmEia8l8fhewPVy5bTI3uWBSpLYfnZtq6sZBpnkSrkzIgcor9L55Ew>
-    <xme:kmEia4gD7gnhdA9skMhVrrcjIlvbY1OVoKBoycvQFbwB-dmABLW_QxzVido5Kistw
-    L8361umgUGa2KsSdF4jE-kgchZ84gNPSryXzBcy-aTvkZq-wiHPBoQ>
-X-ME-Received: <xmr:kmEia-iT0bwVtKYU_IL296gnfyC_76IgXJzxEE__ul4wk4ZeoTYa_ck2GalNidJpTsFPdXDEWJp5TxN_IZsqw3pdPraP0gU>
-X-ME-Proxy-Cause: dmFkZTEsUJIJrEORVLgWR7SbSQOZ71IzA3QMfrr9eb9WUH7HYFhg5xBZupIGivZGrFS5k2
-    k4qxY4QwBpOFOJ+kMNm+ueBUlkK/63KB9hCAcY2NjgU9vjzavbcEpwIzvFV/QkP1a4wX3k
-    zHSESO9Uxf7Ga5xLdaIMHdB9J/ko72MUAVaocYr6GLC2CStqwnhKBvgefnlUoy5fZOBEUG
-    k7cIdp1swWr41eKLqAU0ydqyG+le04fkE/SZjiwvL09BWGgCDEZ+3FMRIKAZz2GJl5o1Td
-    dybsV5G2c9lVunIjiRwkaIJ21RHyG2TbqgPPHwAMW/BlvUGNF1H5GoR3US6lQYtWD1rzhj
-    8nC6Ixt7JS0dOemfO2z0wUt+j/raPaLnUPYfRUi7QNn3+WMOMIIdlXncS5oKW50KDk6FRS
-    B0FSwzsNPQLRghU+L8K9nUv9bV2AHGNv8RiDERAxZpGssSLbNrbEE9NiNWJ3m2hPZD2TUM
-    RlFUbGK9/8tEEhVmk8Ow+/8dNSyfl1abA243KNl4+jAEhKhyubTcnq0GrsKTeaols/C4ql
-    Kr/0WLB/vV9dwBXgEGl1bOUAhMCpvtpI4+a0G3TTAYo/cyzvoFLePcqIyJbLWC4INMEc6e
-    dvEfyJd3s6kdHrTF5VbWE2xMvIR+DqaPogZfL4xLvwEXL/qhvXjRk88CVwaw
-X-ME-Proxy: <xmx:kmEiaytdxNcWGoox7oJCwR7jqzPKZZZz8xyrWyKnFae_v3bdcPhHaQ>
-    <xmx:kmEia-uaaz_kIuzDQg6qC-WvII_6ZCg4cpHH0Qb5FcBhYhLsleEP1Q>
-    <xmx:kmEia4pfJHntheCt9V9zUSZcn6Y4gXMoCcb6zoky9pZ569QjutoKWQ>
-    <xmx:kmEia9Ix9SBRhinR3kJpU7V7St5MvN70-ymj7oHdXk2DQYmj4amTnw>
-    <xmx:kmEia2N90BAoB_AsRTlIQXrFjKeq8YDH1L8YcAYFFNYHdeHQEcmkmArc>
-Feedback-ID: i80c9496c:Fastmail
-Received: by mail.messagingengine.com (Postfix) with ESMTPA; Wed,
- 16 Dec 2026 05:01:53 -0500 (EST)
-Date: Wed, 16 Dec 2026 11:01:47 +0100
-From: Niklas =?utf-8?Q?S=C3=B6derlund?= <niklas.soderlund+renesas@ragnatech.se>
-To: Jacopo Mondi <jacopo.mondi@ideasonboard.com>
-Cc: Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
-	Jacopo Mondi <jacopo.mondi+renesas@ideasonboard.com>,
-	Jai Luthra <jai.luthra+renesas@ideasonboard.com>,
-	Mauro Carvalho Chehab <mchehab@kernel.org>,
-	Geert Uytterhoeven <geert+renesas@glider.be>,
-	Magnus Damm <magnus.damm@gmail.com>,
-	=?utf-8?Q?Barnab=C3=A1s_P=C5=91cze?= <barnabas.pocze+renesas@ideasonboard.com>,
-	Yusuke Goda <yusuke.goda.sx@renesas.com>,
-	Yuya Hamamachi <yuya.hamamachi.sx@renesas.com>,
-	linux-media@vger.kernel.org, linux-kernel@vger.kernel.org,
-	linux-renesas-soc@vger.kernel.org
-Subject: Re: [PATCH v2 1/4] media: rcar-isp: ispcore: Honour requested
- bytesperline on RAW input
-Message-ID: <20261216100147.GA970860@ragnatech.se>
-References: <20261114-v4l2-add-nv12-v2-0-a3f5ecfd48d6@ragnatech.se>
- <20261114-v4l2-add-nv12-v2-1-a3f5ecfd48d6@ragnatech.se>
- <avrjjCYcqsQOzhvf@zed>
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=q/WMQX5H
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797415325; x=1828951325;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=DjWfuBH/xzxXyU12hTzUgpg2hTQOhdR7OQIo4j0gVeA=;
+  b=q/WMQX5H77KB9W/mqn3iEx4j3HKKbnAjMqRY91GasfMHgwnVuyQGrOnF
+   WsgI+Ho50Sb1trXsXyVdUGUgyKfWernIZSgN29lj7EqUmZE2MdOIZBnQc
+   /tjPeW1JHe9hliKaBn56dwlbphZEoI70STOkM3HxoVksfYpA0g2EiTkte
+   Si7WPeEv323SW3pl+vWLcUHlSuO8GUVWV8OWsO8IBHNak5VipOpuRSlfm
+   7mJ6XA+6J+yie6nKxepnQO0i0jp5EAFzVCqqDugkcuUCO6Ur3ifWdGvrv
+   krIjuzYEXrYiIglhztGrMLhv6KmvZldTC1b2miA4F2szcAlgrwga2I3HJ
+   A==;
+X-CSE-ConnectionGUID: 7xZZ9D+LRHum0DmD9QpZqQ==
+X-CSE-MsgGUID: +V+yDSqqT36+NpdsHSYrqQ==
+X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
+   d="scan'208";a="37044874"
+Received: from ip-10-5-6-203.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.6.203])
+  by internal-pdx-out-003.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:02:04 +0000
+Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:9031]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.26.220:2525] with esmtp (Farcaster)
+ id e781d9ba-9f98-470e-b08e-3c0d0f318200; Wed, 16 Dec 2026 10:02:04 +0000 (UTC)
+X-Farcaster-Flow-ID: e781d9ba-9f98-470e-b08e-3c0d0f318200
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:02:03 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:01:59 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
+	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
+	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
+	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
+	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
+	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
+Subject: [PATCH v2 11/40] nitro_enclaves: Add NE_ENCLAVE_PCIE_MODE launch flag
+Date: Wed, 16 Dec 2026 09:54:47 +0000
+Message-ID: <1b6515914e825089a5dcdfe884a461b4965f67a0.1797067767.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
+In-Reply-To: <cover.1797062402.git.graf@amazon.com>
+References: <cover.1797062402.git.graf@amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -137,123 +94,190 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
 Content-Transfer-Encoding: 8bit
-In-Reply-To: <avrjjCYcqsQOzhvf@zed>
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Hi Jacopo,
+Nitro Sandboxes give their guest virtio devices that the parent
+provides, on a PCIe bus. The hypervisor sets up that bus when it
+allocates the slot, so user space asks for it with a launch flag.
 
-Thanks for your feedback, and sorry for getting back a bit late.
+Define NE_ENCLAVE_PCIE_MODE, the first launch flag, and forward it in
+SLOT_ALLOC. struct slot_alloc_req gains a flag word, and at offset 0,
+over the unused field, a payload_version byte that tells the device to
+read it. We send version 1 when a flag is set, and the all-zero request
+of today otherwise. Remember the flags a slot was allocated with in
+ne_enclave->launch_flags, so that later ioctls can ask how the slot was
+made.
 
-On 2026-11-16 12:21:17 +0100, Jacopo Mondi wrote:
-> Hi Niklas,
-> 
-> On Sat, Nov 14, 2026 at 08:55:16PM +0100, Niklas Söderlund wrote:
-> > From: Yuya Hamamachi <yuya.hamamachi.sx@renesas.com>
-> >
-> > The RAW input video device always overwrote the bytesperline requested
-> > by userspace with width * bpp. The input buffers are however shared with
-> > the VIN, which may use a larger line stride (for example 3296 instead of
-> > 3280 bytes for a 1640 pixel wide 10 bit image). The dmabuf exported by
-> > the ISP was then smaller than the VIN buffer size, and queueing it to
-> > the VIN failed with -EINVAL:
-> >
-> >   __prepare_dmabuf: invalid dmabuf length 4042752 for plane 0,
-> >   minimum length 4060672
-> >
-> > Use the requested bytesperline if it is larger than the minimum.
-> >
-> 
-> This is worth a fixes imo
+A device that takes launch flags publishes a vendor-specific PCI
+capability. A device that predates them ignores the flag word and
+allocates a plain slot, so refuse a launch flag with -EOPNOTSUPP on a
+device without the capability.
 
-Ack.
+Signed-off-by: Alexander Graf <graf@amazon.com>
+---
+v1 -> v2:
 
-> 
-> > Signed-off-by: Yuya Hamamachi <yuya.hamamachi.sx@renesas.com>
-> > [Niklas: Use clamp(..) instead of if statements]
-> > Signed-off-by: Niklas Söderlund <niklas.soderlund+renesas@ragnatech.se>
-> > ---
-> > * Changes since v1
-> > - Use clamp() instead of max(min()).
-> > - Upper limit at SZ_64K - 1, not SZ_64K.
-> > ---
-> >  drivers/media/platform/renesas/rcar-isp/core-io.c | 11 ++++++++++-
-> >  1 file changed, 10 insertions(+), 1 deletion(-)
-> >
-> > diff --git a/drivers/media/platform/renesas/rcar-isp/core-io.c b/drivers/media/platform/renesas/rcar-isp/core-io.c
-> > index b60b91f43d42..cc538e984aa1 100644
-> > --- a/drivers/media/platform/renesas/rcar-isp/core-io.c
-> > +++ b/drivers/media/platform/renesas/rcar-isp/core-io.c
-> > @@ -5,6 +5,8 @@
-> >   * Copyright (C) 2026 Ragnatech AB
-> >   */
-> >
-> > +#include <linux/sizes.h>
-> > +
-> >  #include <media/v4l2-ctrls.h>
-> >  #include <media/v4l2-event.h>
-> >  #include <media/v4l2-ioctl.h>
-> > @@ -335,6 +337,7 @@ static void risp_io_input_try_format(struct rcar_isp_core_io *io,
-> >  				     struct v4l2_pix_format_mplane *pix)
-> >  {
-> >  	unsigned int bpp = 0;
-> > +	unsigned int bpl;
-> >
-> >  	v4l_bound_align_image(&pix->width, RISP_MIN_WIDTH, RISP_MAX_WIDTH, RISP_SIZE_ALIGNMENT,
-> >  			      &pix->height, RISP_MIN_HEIGHT, RISP_MAX_HEIGHT, RISP_SIZE_ALIGNMENT,
-> > @@ -352,11 +355,17 @@ static void risp_io_input_try_format(struct rcar_isp_core_io *io,
-> >  		bpp = risp_io_input_formats[0].bpp;
-> >  	}
-> >
-> > +	/*
-> > +	 * Honour the line stride requested by userspace, the buffers are
-> > +	 * shared with the VIN which may use a larger stride than the minimum.
-> > +	 */
-> > +	bpl = clamp(pix->plane_fmt[0].bytesperline, pix->width * bpp, SZ_64K - 1);
-> > +
-> 
-> There is a (quite long) anlysis of this bug in our forge:
-> https://git.ideasonboard.com/renesas-v4h-isp/libcamera/issues/14
-> 
-> and while the commit message of this patch correctly identify the issue
-> it doesn't take into account any requirement (stride alignment and max
-> stride length) of the VSP-X unit which actually does the transfer on
-> behalf of the ISP.
-> 
-> We didn't get to the bottom of VSP-X stride alignment constraints, but
-> the RPF unit documentation specifies a max size for the source picture
-> stride (which is the SZ_64K - 1 value that is used by this patch).
-> https://git.ideasonboard.com/renesas-v4h-isp/libcamera/issues/14#issuecomment-40317
-> 
-> Laurent suggested to get the VSP-X stride alignment and max size by
-> adding a function (possibily a try format) in the ISP/VSP-X interface.
-> 
-> I'm more of the opinion that as the ISP-core, VSP-X and VIN are part
-> of the same SoC it is not too crazy to use (SZ_64K - 1) here directly
-> (maybe adding a comment on where the limits comes from).
-> 
-> What do you think ?
+  - Record the launch flags in the enclave here, not in the direct mode patch
 
-I agree with you and using SZ_64K - 1 is OK IMHO.
+ drivers/virt/nitro_enclaves/ne_misc_dev.c | 21 ++++++++++++++++++++-
+ drivers/virt/nitro_enclaves/ne_misc_dev.h |  4 ++++
+ drivers/virt/nitro_enclaves/ne_pci_dev.h  | 23 +++++++++++++++++++++--
+ include/uapi/linux/nitro_enclaves.h       | 14 ++++++++++++++
+ 4 files changed, 59 insertions(+), 3 deletions(-)
 
-> 
-> 
-> >  	pix->field = V4L2_FIELD_NONE;
-> >  	pix->colorspace = V4L2_COLORSPACE_RAW;
-> >
-> >  	pix->num_planes = 1;
-> > -	pix->plane_fmt[0].bytesperline = pix->width * bpp;
-> > +	pix->plane_fmt[0].bytesperline = bpl;
-> >  	pix->plane_fmt[0].sizeimage = pix->plane_fmt[0].bytesperline * pix->height;
-> >  }
-> >
-> >
-> > --
-> > 2.55.0
-> >
-> >
-
+diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+index 9b0b31ab6214d..454b3af03e0a8 100644
+--- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+@@ -2599,13 +2599,30 @@ static int ne_create_vm_ioctl(struct ne_pci_dev *ne_pci_dev, u64 flags,
+ 	int rc = -EINVAL;
+ 	struct slot_alloc_req slot_alloc_req = {};
+ 
+-	if (flags) {
++	if (flags & ~(u64)NE_ENCLAVE_PCIE_MODE) {
+ 		dev_err_ratelimited(ne_misc_dev.this_device,
+ 				    "Unknown launch flag bit set 0x%llx\n", flags);
+ 
+ 		return -NE_ERR_INVALID_FLAG_VALUE;
+ 	}
+ 
++	/*
++	 * A device that takes launch flags publishes a vendor-specific
++	 * capability. One without it takes no launch flags and would allocate a
++	 * slot without the properties they ask for.
++	 */
++	if (flags && !pci_find_capability(ne_pci_dev->pdev, PCI_CAP_ID_VNDR)) {
++		dev_err_ratelimited(ne_misc_dev.this_device,
++				    "Device takes no launch flags\n");
++
++		return -EOPNOTSUPP;
++	}
++
++	if (flags) {
++		slot_alloc_req.payload_version = 1;
++		slot_alloc_req.flags = flags;
++	}
++
+ 	mutex_lock(&ne_cpu_pool.mutex);
+ 
+ 	for (i = 0; i < ne_cpu_pool.nr_parent_vm_cores; i++)
+@@ -2627,6 +2644,8 @@ static int ne_create_vm_ioctl(struct ne_pci_dev *ne_pci_dev, u64 flags,
+ 	if (!ne_enclave)
+ 		return -ENOMEM;
+ 
++	ne_enclave->launch_flags = flags;
++
+ 	mutex_lock(&ne_cpu_pool.mutex);
+ 
+ 	ne_enclave->nr_parent_vm_cores = ne_cpu_pool.nr_parent_vm_cores;
+diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.h b/drivers/virt/nitro_enclaves/ne_misc_dev.h
+index 8325550a9cb90..3afc4ed785c76 100644
+--- a/drivers/virt/nitro_enclaves/ne_misc_dev.h
++++ b/drivers/virt/nitro_enclaves/ne_misc_dev.h
+@@ -116,6 +116,9 @@ struct ne_mem_region {
+  * @id:				Id of this enclave, unique for the lifetime of the
+  *				driver, recorded in an %NE_ALLOC_MEMORY allocation
+  *				as the enclave it was made for.
++ * @launch_flags:		The launch flag word the slot was allocated with,
++ *				as %NE_CREATE_VM2 received it. Read to answer a
++ *				later call the way the slot was asked for.
+  * @max_mem_regions:		The maximum number of memory regions that can be
+  *				handled by the hypervisor.
+  * @mem_regions_list:		Enclave user space memory regions list.
+@@ -146,6 +149,7 @@ struct ne_enclave {
+ 	wait_queue_head_t	eventq;
+ 	bool			has_event;
+ 	u64			id;
++	u64			launch_flags;
+ 	u64			max_mem_regions;
+ 	struct list_head	mem_regions_list;
+ 	u64			mem_size;
+diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
+index 403d941829933..db6e5b3179ab3 100644
+--- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
++++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
+@@ -7,12 +7,14 @@
+ #define _NE_PCI_DEV_H_
+ 
+ #include <linux/atomic.h>
++#include <linux/build_bug.h>
+ #include <linux/list.h>
+ #include <linux/mutex.h>
+ #include <linux/pci.h>
+ #include <linux/pci_ids.h>
+ #include <linux/rwsem.h>
+ #include <linux/sched.h>
++#include <linux/stddef.h>
+ #include <linux/wait.h>
+ 
+ /**
+@@ -176,12 +178,29 @@ struct enclave_stop_req {
+ 
+ /**
+  * struct slot_alloc_req - SLOT_ALLOC request.
+- * @unused:	In order to avoid weird sizeof edge cases.
++ * @payload_version:	Wire version at offset 0. Zero is the value a driver
++ *			without launch flags leaves here, and tells the device
++ *			to disregard @reserved and @flags. 1 means @flags is
++ *			valid.
++ * @reserved:		Alignment padding between @payload_version and
++ *			@flags. Zero.
++ * @flags:		Launch flag word from NE_CREATE_VM2, valid when
++ *			@payload_version >= 1.
+  */
+ struct slot_alloc_req {
+-	u8	unused;
++	u8	payload_version;
++	u8	reserved[3];
++	u32	flags;
+ };
+ 
++/*
++ * The device picks these fields out of the payload by offset, so a change
++ * to the layout here changes the SLOT_ALLOC wire format.
++ */
++static_assert(sizeof(struct slot_alloc_req) == 8);
++static_assert(offsetof(struct slot_alloc_req, reserved) == 1);
++static_assert(offsetof(struct slot_alloc_req, flags) == 4);
++
+ /**
+  * struct slot_free_req - SLOT_FREE request.
+  * @slot_uid:	Slot unique id mapped to the slot to free.
+diff --git a/include/uapi/linux/nitro_enclaves.h b/include/uapi/linux/nitro_enclaves.h
+index 51ee0ec411981..53425c7cf4a26 100644
+--- a/include/uapi/linux/nitro_enclaves.h
++++ b/include/uapi/linux/nitro_enclaves.h
+@@ -46,6 +46,18 @@
+  */
+ #define NE_CREATE_VM			_IOR(0xAE, 0x20, __u64)
+ 
++/**
++ * DOC: NE_CREATE_VM2 launch flags
++ */
++
++/**
++ * NE_ENCLAVE_PCIE_MODE - Allocate a slot with a PCIe bus. The
++ *			  hypervisor selects PCIe backing for the slot at
++ *			  SLOT_ALLOC time, so a caller that wants it asks
++ *			  for it here and not at enclave start.
++ */
++#define NE_ENCLAVE_PCIE_MODE		(1u << 6)
++
+ /**
+  * struct ne_create_vm_args - NE_CREATE_VM2 argument (in / out).
+  * @flags:	Launch flags (in). Flags select properties of the
+@@ -82,6 +94,8 @@ struct ne_create_vm_args {
+  * * EFAULT				- Argument read or write failure.
+  * * NE_ERR_INVALID_FLAG_VALUE		- Unknown flag bit set, or
+  *					  NE_ENCLAVE_DEBUG_MODE set.
++ * * EOPNOTSUPP			- A launch flag is set and the NE PCI
++ *					  device takes no launch flags.
+  * * EINVAL				- The argument stops before @slot_uid.
+  * * E2BIG				- The argument carries a field this kernel
+  *					  does not know, set to a non-zero value.
 -- 
-Kind Regards,
-Niklas Söderlund
+2.47.1
+
