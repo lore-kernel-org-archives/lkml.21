@@ -1,84 +1,45 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.4
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415266;
-	b=LYAo+UO/fVtS6hAyWI+tRsEnw/rsyn5UXnCxioYG50exrlFr41EZeIvDSxxLrqS4hVYR
-	 efuFLPKXLn496CGvyUQaHUVkty774UC4QMd6fIXqu+bN1lTOnG6C4z5sMFdiOtAxrBNTG
-	 EPPFe3FGAEAePeGk3cSXz4wlEwqAx5pmX8HQP6Aqcm76VhnpPBUL0DHOZAr8yMJLb4pG3
-	 591efW6psUmuh8LsUEZVuL0peSWLN5LB9qCXVOJ3Qe1RHFj+sbXP+sRuB72PP4vr8b9xj
-	 YzvLhlY3l/5C6afmsquNnl2knsuhKGAyuYL3jdvCsbXnG8hTP85ZJYg9JoSAcohB3nQ==
+	t=1797415285;
+	b=DoVfoDylfZVwKJ9AfgqHxD24H+56QxJ4ap1mJZrqJIR9I/FI3sfJAR16uP7hA7tFUd1T
+	 cAtV6IMu0LI27J0Qfcge0rpue4co3CWU+EEQYNf97r1w7VTTybJ5Bl67+l6jC93wawKoK
+	 4Ma0JjcoH+IY8kTC4aT8wBHdtvzGSHtVlqipSWV7upFJVWLQvIvjIAAQ46WNUV/VxXKFa
+	 Luino9xx8SvATGbaYuuKdbbds2lgyV3++GKP8ABZ1AL25auxerfroYtkdNqnMSIK1JLoP
+	 6ZJJ63mOMilgi/QaYteF2JL+CXzD2r3QKQxS498uDp5W0dACPkys5LDaTj1pqq3Zm6g==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415266;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To;
-	bh=HRV0QUxNm+qo3aCmS3Ol89rru6YjtWx43gzl+RxOPwI=;
-	b=Lpf7JZY+HLnDhAc+w75Ji1vmG1FhnRF0+62mQChWH/zDGS3KfJpQiuL0kaVwbaWo7FVh
-	 Yck7/wYu8A4jlJNPI9C66BSXMm4RMlsH6dBVgxSF9ipj/661cmiaLRq0f8DgcJu6UPAXC
-	 5hUCfntg2E76tb6fJYImh2HhJNolHCvBallF3ZLhx86UVDZ96h3yO9MzbewaalVV0b6xZ
-	 ARuu8KUM8Rsvo5Xwx7AHHYrxI5+e05L4wC5jZ1+D+AbkhBMQQ6/EwLW2MoI2y8GddnoP6
-	 KL5uIZPP0i9PV3kDJxpFlHsgNFIh+Qd7VrfiEOnwYnDx4S4QS2UGYlgh48FCEQJ9GgA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415285;
+	h=Received:DKIM-Signature:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
+	 Date:Message-Id:X-Mailer;
+	bh=uUtRWh7k6s0GYDh8U/qwNZcTelYhVazHG0wfN/RvBns=;
+	b=4dQUc2YAHhhOGbg/YDu42CMzB9hnebFf1ty6px6WUWAycW2TA2997yaBo6/iY6G7gsnT
+	 VOF96CfkOcqFo5GE1aVU3M4h8HW880XdsDgE+HMRzbFm2c5kzm/q5twGh4fQptjhbL906
+	 rU1fJtx3mhYJ2T+QI7YG8gqrXGj9jv0HeQ/Ff2XVRfjJasSeG+eZYZQbXhQB+unQ4KRPB
+	 rsRkoAi/iCqM2jZ+oNh6DnjlCfM/fOKGlILMpvItLtAE2C8wEfzL3iVUcYcdiyy4lAjtp
+	 /qTdAe7RZnWxxUTtciNp/UxFX4X0mJJPdlKguwcLUviteKFjlq5Ta6Yl/TfwfgWt4bw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TsBmejTa;
-	arc=none smtp.remote-ip=192.198.163.4
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.4])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaCS9MVM;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC524606A321;
-	Wed, 16 Dec 2026 10:01:04 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC524606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DD1F3606A31F;
+	Wed, 16 Dec 2026 10:01:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=TsBmejTa
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797415265; x=1828951265;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:in-reply-to;
-  bh=/c0i4wozRpLwOsFWRh1S/trT0sGSPd0vUk7yBC5iT9I=;
-  b=TsBmejTa88dr5kzWe1PJJ7Ikkiv9xYlXKZp6BN45soX3F2ZDxBZLRgzd
-   +/OG7YFnc2JI+t78MZ2VaGGAuJStOi3KNcTPZTMq6/ohk6PTiBjE9wYQp
-   nPS9UnOya7yn1kzLik5PHJMkuXDgctqLbA1l5TNlMKKae6s6/AnNgP/F1
-   IaBO0q0wHOH/gSQq1laRPdAPtBaKmLVVseZnKeziR3ADxc+0yX2ImsBn6
-   hOyI48pgq7swed0XlDaQ2OumM/yD+dYbU4DyT4zuNOE1WlnxWZ6Fg7On2
-   5Llh4GG8WZampXBN/31Ec2Bi94lU5gpdcbf1v7Jx9o1nTFSErZOTKkzMZ
-   w==;
-X-CSE-ConnectionGUID: JiXozDxRRFifKe+U2MR7Bw==
-X-CSE-MsgGUID: tR7u+z6/TF+S4p32NQnuKQ==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="1258451"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="1258451"
-Received: from orviesa003.jf.intel.com ([10.64.159.143])
-  by fmvoesa114.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 02:01:04 -0800
-X-CSE-ConnectionGUID: bjPscvvuTj2A7LkEMFwXDA==
-X-CSE-MsgGUID: rFII4GVIRZeDA5IjloTU0A==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="17203283"
-Received: from yilunxu-optiplex-7050.sh.intel.com (HELO localhost) ([10.239.47.46])
-  by orviesa003.jf.intel.com with ESMTP; 16 Dec 2026 02:01:00 -0800
-Date: Wed, 16 Dec 2026 17:48:08 +0800
-From: Xu Yilun <yilun.xu@linux.intel.com>
-To: Xiaoyao Li <xiaoyao.li@intel.com>
-Cc: Kiryl Shutsemau <kas@kernel.org>,
-	Rick Edgecombe <rick.p.edgecombe@intel.com>,
-	Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-	Borislav Petkov <bp@alien8.de>,
-	Dave Hansen <dave.hansen@linux.intel.com>, x86@kernel.org,
-	"H. Peter Anvin" <hpa@zytor.com>,
-	Binbin Wu <binbin.wu@linux.intel.com>, linux-kernel@vger.kernel.org,
-	linux-coco@lists.linux.dev, kvm@vger.kernel.org, chao.gao@intel.com,
-	baolu.lu@linux.intel.com, zhenzhong.duan@intel.com,
-	kevin.tian@intel.com
-Subject: Re: [RFC PATCH 1/3] x86/tdx: Make __tdcall() pass and return all
- registers
-Message-ID: <ayJeWJZsz90GnjFQ@yilunxu-OptiPlex-7050>
-References: <20261216085857.342240-1-xiaoyao.li@intel.com>
- <20261216085857.342240-2-xiaoyao.li@intel.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=SaCS9MVM
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 8F2F11F00936;
+	Wed, 16 Dec 2026 10:01:24 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797415285;
+	bh=uUtRWh7k6s0GYDh8U/qwNZcTelYhVazHG0wfN/RvBns=;
+	h=Subject:From:To:Cc:In-Reply-To:References:Date;
+	b=SaCS9MVMdD12Eo6YRhRnQnHJ8APQKedYb7uTvsYkls2p1PvculyEMw/6Q2byDmNkl
+	 sVPydHhShK/nH5taKJUFI3fCBxOlsCEGG3d4cyX/dlapxJlbTzo1aVuotLJHRdexBC
+	 vz/bFWhpJh5jYfG+Y1hVXG4rQWoLOSKmEY9XPEF/a7/LUU3e/tdnXDeJ+/Wy60LQo0
+	 x1EgHFyqq/++n4vGNZofOL7w0ZkwMRH/DxcJFEQvseYcKOwWViLp/hLt33mfGT4Q66
+	 076TL5VtLGlHBEKXbzrfJMtQBYtXRropwLs94FxrjWRWGs5gYH/QWY/HxrBKKAyfUa
+	 p0UP0Ha+qo4TQ==
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -88,85 +49,60 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216085857.342240-2-xiaoyao.li@intel.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Subject: Re: [PATCH v3 1/6] dt-bindings: gpu: nvidia,gk20a: Require the
+ fuse clock
+From: Krzysztof Kozlowski <krzk@kernel.org>
+To: Mikko Perttunen <mperttunen@nvidia.com>
+Cc: Thierry Reding <thierry.reding@kernel.org>, 
+ Jonathan Hunter <jonathanh@nvidia.com>, Lyude Paul <lyude@redhat.com>, 
+ Danilo Krummrich <dakr@kernel.org>, Sasha Levin <sashal@kernel.org>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Alexandre Courbot <acourbot@nvidia.com>, 
+ Aaron Kling <webgeek1234@gmail.com>, Diogo Ivo <diogo.ivo@bootlin.com>, 
+ Svyatoslav Ryhel <clamor95@gmail.com>, 
+ Dmitry Osipenko <dmitry.osipenko@collabora.com>, 
+ David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
+ Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
+ Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
+ dri-devel@lists.freedesktop.org, nouveau@lists.freedesktop.org, 
+ devicetree@vger.kernel.org, linux-tegra@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Krzysztof Kozlowski <krzk@kernel.org>
+In-Reply-To: <20261216-nouveau-fuse-clk-v3-1-9985d8d6ced4@nvidia.com>
+References: <20261216-nouveau-fuse-clk-v3-0-9985d8d6ced4@nvidia.com>
+ <20261216-nouveau-fuse-clk-v3-1-9985d8d6ced4@nvidia.com>
+Date: Wed, 16 Dec 2026 11:01:22 +0100
+Message-Id: <179741528213.27955.6364819737692268504.b4-reply@b4>
+X-Mailer: b4 0.17-dev
 
-On Wed, Dec 16, 2026 at 08:58:55AM +0000, Xiaoyao Li wrote:
-> There are three TDCALL wrappers, __tdcall(), __tdcall_ret() and
-> __tdcall_saved_ret(), which only differ in which registers in 'struct
-> tdx_module_args' they pass to and copy back from the TDX module.
-> __tdcall_saved_ret() is a superset of the other two.  Having three
-> variants forces every call site to pick the right one, which is of
-> little value: the full variant only adds a few dozen instructions to
-> save, load, store and clear registers, which is small compared to the
-> cost of the TDCALL instruction itself and the work the TDX module
-> performs for each TDCALL.
+On 2026-12-16 12:11 +0900, Mikko Perttunen wrote:
+> From: Sasha Levin <sashal@kernel.org>
 > 
-> As the first step of consolidating the TDCALL wrappers, make __tdcall()
-> behave like __tdcall_saved_ret(), i.e. use all registers in 'struct
-> tdx_module_args' as both input and output.
+> The GM20B on Tegra210 often fails to initialize unless the fuse clock
+> is running while the GPU is powered, and the GPUs on the other Tegra
+> generations are expected to have the same requirement. Tegra194 already
+> describes the fuse clock for its GV11B.
 > 
-> This doesn't change anything for the existing __tdcall() users
-> (TDG.MEM.PAGE.ACCEPT, TDG.VM.WR, TDG.MR.REPORT and TDG.MR.RTMR.EXTEND):
+> Make the fuse clock required for all of them, and list the exact clocks
+> for each GPU instead of allowing either the reference or the fuse clock
+> as the third one: GM20B takes the fuse clock after its reference clock,
+> the others take it after the GPU and power clocks.
 > 
->  - All of them use an on-stack 'struct tdx_module_args' that is
->    zero-initialized, so the additional input registers (R12-R15, RBX,
->    RDI and RSI) are passed as zero.  The TDX module doesn't consume
->    them for those leafs anyway.
+> The nouveau driver keeps treating the fuse clock as optional, so device
+> trees that lack it continue to work as before.
 > 
->  - None of them look at 'struct tdx_module_args' after the TDCALL,
->    only at the return value in RAX.  Copying the output registers back
->    to the structure is thus invisible to them.
-> 
->  - __tdcall() stays in .noinstr.text, and the full variant preserves
->    callee-saved registers as mandated by the x86_64 ABI, so the C
->    calling convention is unchanged.
-
-Not sure if this C convention part is necessary. We are making
-__tdcall() identical to __tdcall_saved_ret(), that can't break C
-convention unless __tdcall_saved_ret() itself breaks C convention.
-
-> 
-> Signed-off-by: Xiaoyao Li <xiaoyao.li@intel.com>
+> Signed-off-by: Sasha Levin <sashal@kernel.org>
+> Co-developed-by: Mikko Perttunen <mperttunen@nvidia.com>
+> Signed-off-by: Mikko Perttunen <mperttunen@nvidia.com>
 > ---
->  arch/x86/coco/tdx/tdcall.S | 9 +++++----
->  1 file changed, 5 insertions(+), 4 deletions(-)
-> 
-> diff --git a/arch/x86/coco/tdx/tdcall.S b/arch/x86/coco/tdx/tdcall.S
-> index 52d9786da308..ecf8917a3445 100644
-> --- a/arch/x86/coco/tdx/tdcall.S
-> +++ b/arch/x86/coco/tdx/tdcall.S
-> @@ -11,19 +11,20 @@
->  
->  /*
->   * __tdcall()  - Used by TDX guests to request services from the TDX
-> - * module (does not include VMM services) using TDCALL instruction.
-> + * module (does not include VMM services) using TDCALL instruction, with
-> + * saving output registers to the 'struct tdx_module_args' used as input.
->   *
->   * __tdcall() function ABI:
->   *
->   * @fn   (RDI)	- TDCALL Leaf ID, moved to RAX
-> - * @args (RSI)	- struct tdx_module_args for input
-> + * @args (RSI)	- struct tdx_module_args for input and output
->   *
-> - * Only RCX/RDX/R8-R11 are used as input registers.
-> + * All registers in @args are used as input/output registers.
->   *
->   * Return status of TDCALL via RAX.
->   */
->  SYM_FUNC_START(__tdcall)
-> -	TDX_MODULE_CALL host=0
-> +	TDX_MODULE_CALL host=0 ret=1 saved=1
+>  .../devicetree/bindings/gpu/nvidia,gk20a.yaml      | 54 +++++++++++++++++-----
+>  1 file changed, 42 insertions(+), 12 deletions(-)
 
-The ret/saved parameters are no longer useful to guest side calls.
-Do we want to mention that host side calls are not changed so they are
-kept?
+Reviewed-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
 
->  SYM_FUNC_END(__tdcall)
->  
->  /*
-> -- 
-> 2.53.0
-> 
+Best regards,
+Krzysztof
+
+-- 
+Krzysztof Kozlowski <krzk@kernel.org>
