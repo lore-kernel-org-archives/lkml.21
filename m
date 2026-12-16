@@ -1,66 +1,120 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=54.207.19.206
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797446601;
-	b=ai4ywfCJGGtssumg8PxJL3t1sumc78Ct7rvgbDqIVD1NSWA9SZF/bFy4s0jj/9Wbphd8
-	 tE4+naVRynR5RsJjtXQn5yZCQSvITh9NkUXwlp0DuCBEBmGKO17TY5DZ8RHinKHqcmkC5
-	 VlVJbWbtktvvF/F3JT4gvYrCRYQfWJASASX7ifeHcYHACB2mIsBifcghsVjUVwSJVNe4b
-	 d7LQ00aVo8B1AbTj+UuiLts8noKgZxP6wk9WT6GeH5YKtMJUhkGbjcacNaO7AgvkEvsow
-	 Lly/CqHMEE2g9buI48KnaeGyR+XF4+rZsFubeV0aVmAenzxK/s1A/qonIz7fx7StZbA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797446601;
-	h=DMARC-Filter:DKIM-Signature:X-QQ-mid:X-QQ-Originating-IP:Received:
-	 X-QQ-SSF:X-QQ-GoodBg:X-BIZMAIL-ID:EX-QQ-RecipientCnt:From:To:Cc:
-	 Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding:X-QQ-SENDSIZE:Feedback-ID:X-QQ-XMAILINFO:
-	 X-QQ-XMRINFO:X-QQ-RECHKSPAM;
-	bh=8eGz71QmfBHVn2GOD2FEUhslhh74coOxaJwwtwFmim8=;
-	b=ErtpCDVSHQKMnHgjWHz6CRtt5gdAVznfKSeULLEHA2RRaRhBmMLyeQGcTci/0lX3lQHy
-	 ta9geMg2IXhvBpCQVzBSUWdG4RtBvpSPZ86sFGAMd52KzVSDdM8RbCcNvkBbTi/yulBmK
-	 jWdmb1yfPQ62U6PiJcb4cc+YMDSC4fCy8y/8yaEM0DpwQwjafn+KIrlfxq4i/xa0mbNLt
-	 cJpTPkl72PaIC+UeHtU58CB5Eo9K+aKTox02iZCTEbkrdHqQeuMXaZjWipyR2lXWu+iAh
-	 FyOpqQ9La95PQ2ZF7+3QMq3t9Z3Yt14L8x1DKJiBK3nfpaZBFh8sVcyMtvc5sQcmMdw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=smail.nju.edu.cn;
-	spf=pass smtp.mailfrom=smail.nju.edu.cn;
-	dkim=pass header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=I7nt0oj+;
-	arc=none smtp.remote-ip=54.207.19.206
-Received: from smtpbgbr1.qq.com (smtpbgbr1.qq.com [54.207.19.206])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.33
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797446655;
+	b=XC2xVzAAFbgyKlD/Ij+0lt5/YoHItEecUFwwPSk+834FPP7ZkRbzaf7jZwqoVrP7EB6S
+	 JkM1Qg+Ew9p7j8Y1l0U76qWft+Dy4VhesQMOLa5ibTKPcoXusBlUUWkVIbfKtxPisZOG5
+	 qipNO0q31+deSQFXdbCTiMwHZOadgBV5oj6brFx0Cw3r0q/MauPahzAdUO/r0H97j6yhi
+	 k/pIAML3dIuG31aMN+0oRdsSwUX2vdFfo57pdkHqN5CkcR/A2nAccBXwk0umVdM3tIvmt
+	 0IIG/5jLqeWp8p/fd3KS5NSMQg92G3nSF84Q006L7xEGRa60lh5xfy86tE10J3Gn27Q==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797446655;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 Received:Received:Date:From:To:CC:Subject:Message-ID:References:
+	 MIME-Version:Content-Type:Content-Disposition:In-Reply-To:
+	 X-NV-OnPremToCloud:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=u9E9TsMnNLrnGnwfI3WxWexb+C6DtfQMEmofQZbtru0=;
+	b=fY7gTDWrbwgxDA9qCn4xAh0BgrXYba2Kjrcw6DaeUoyZX1DZLa1QtRcpU3YuIU+ybrug
+	 vyHRuEIFkMNuDe35vHwgUSlf91D9KO+rLsBchWXEFcGXtSIWc7IGztKpNAw2TMmVozt75
+	 5tFH5EQmTKMQqGfTusaPY45oW89mV+iaCNN7QLorm/MHhtzeh/OhTWJggIzHqEbFcok+5
+	 FlJxxG2XDrPJEJp+spuqC3AtBOM6ec69AbzZBba19ErNjbY6kHOeDmfhPr3+LPtuBadal
+	 U5IOMUV7HOMG5b89RwSbAetTKuynhY3F/2Icxfs2VROtLon+AgjPj3hayNpKGDtH5HQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b="MRzn/WPV";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.56.33
+Received: from BN1PR04CU002.outbound.protection.outlook.com (mail-eastus2azon11010033.outbound.protection.outlook.com [52.101.56.33])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 15B4A606A321;
-	Wed, 16 Dec 2026 18:43:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 15B4A606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=smail.nju.edu.cn
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=smail.nju.edu.cn
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 77A73606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:44:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 77A73606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=smail.nju.edu.cn header.i=@smail.nju.edu.cn header.a=rsa-sha256 header.s=iohv2404 header.b=I7nt0oj+
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=smail.nju.edu.cn;
-	s=iohv2404; t=1797446566;
-	bh=8eGz71QmfBHVn2GOD2FEUhslhh74coOxaJwwtwFmim8=;
-	h=From:To:Subject:Date:Message-ID:MIME-Version;
-	b=I7nt0oj+gFa6fk1n+gNh4XwCtBm3yClyaFpUWoikfnmCLNYV6GNbSDVA0YdMY9Dkn
-	 LG4MnAU7JaJg+GGF1V7p82kLbqLhm/nb8TgJoDgXRtewDFSHBKos0La+ZXiqFvu8dT
-	 KrcIpmIK99osZNFuGKmUorFE1221NQcj5YgOG6p0=
-X-QQ-mid: zesmtpsz1t1797446562t21b0bfe4
-X-QQ-Originating-IP: P0loBrqdMcLPf/RY781/TU9XdAet992+ZWRKeHObvcA=
-Received: from hepeiyang-vm.wu.lxd ( [114.212.83.113])
-	by bizesmtp.qq.com (ESMTP) with 
-	id ; Thu, 17 Dec 2026 02:42:40 +0800 (CST)
-X-QQ-SSF: 0000000000000000000000000000000
-X-QQ-GoodBg: 0
-X-BIZMAIL-ID: 6156464467388334884
-EX-QQ-RecipientCnt: 6
-From: Peiyang He <peiyang_he@smail.nju.edu.cn>
-To: Jason Gunthorpe <jgg@ziepe.ca>,
-	Leon Romanovsky <leon@kernel.org>
-Cc: linux-rdma@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Peiyang He <peiyang_he@smail.nju.edu.cn>,
-	stable@vger.kernel.org
-Subject: [PATCH rdma-rc] RDMA/iwcm: Prevent re-entry in iw_cm_accept and iw_cm_reject
-Date: Thu, 17 Dec 2026 02:42:38 +0800
-Message-ID: <15D94B22E270AD79+20261216184238.867556-1-peiyang_he@smail.nju.edu.cn>
-X-Mailer: git-send-email 2.43.0
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=MRzn/WPV
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=DCuTahm5wuIDB4VvcCRZCTSsRC9m7Vt7q+fWQQmEicrCStsi+VTLfuTRkuLSD8vo7dALs5X21JQa3el5L2bzAb4FHertiFH/eBIn46FNmmshN8fI+DvPj1OE6U3wHNGzDEkujQOQDTcK4X51eufuAvJDixKTcpH0CObjtvhcUQDn/N5h0yNFhcp0dXr0Rb54b5dgV3FG3qOHNMPnUxkKilNiarVS0oFDv31JYJJq5ZC9CVcmnpnfY9FcPDbN3IeMFuSD2sbNoMUStz2TbSddwFgIYdPXewbNllZy6xsWk8as7iM8XMmWUWSAma7IIeo+LadZ8FDqm9CncKtw67qNXw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=u9E9TsMnNLrnGnwfI3WxWexb+C6DtfQMEmofQZbtru0=;
+ b=VgwngNLc8PHii+RhzM6o1ZOE4IaNDmfHYmZyngu7PNQkZmpa/jyMPPg5FBdKwm4hqIYFxzwjl/JmIRYcgTVtmckDmeZGgoNt/5YM/0mCLSV+SzaMpPckGNwLv4dDn9F4PqIdJqAcytcuozVchWv3CVGQ0/WWZW4ROJ2IIcoYLjoB3ciI35ftXzyzLRpqFHzeAqCCSrE8OlLgdkOx6ufMR5gTIKyvdAl17q6e9nUhZnpY2LFkMGpZ9w7VOgxCmms+ZvnxkbLM3WhBiRMSTE843kSMip/gvueXu39lEjXfXnrwFGtOcXQoI6Si8zyH2CUy2pR3N4WHx4XSiPoOI4DBMA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 216.228.118.232) smtp.rcpttodomain=google.com smtp.mailfrom=nvidia.com;
+ dmarc=pass (p=reject sp=reject pct=100) action=none header.from=nvidia.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=u9E9TsMnNLrnGnwfI3WxWexb+C6DtfQMEmofQZbtru0=;
+ b=MRzn/WPVAy+949iXABxr+TxYpC4mGVV/2yArPg7GpTNMsXyMa+n3EWRJutm3hCDVIbpKle3LXwbFfV1ESmGnKvlm30Pjfbot/oIpeb/3nkC+/wkVXMUGm7JR20ew46yF8fDjx7VygumLRGI33AS/n9CWhU7Aad0LpxXJ1dyRVdqzccjvm0GhEhEG7E3XnsfN3x7yKNmDaw0fLHEzWgoyAC8wi8metP1sye7vKUHwb+mUS5pbKajeDL6SLq9w6Wyx3GuNP4wgTSby7GyxQNzmM0OltqEGmPOwHk26YgIGdWboBqflhuqFGCJH/YXyCgblfZdZiex8fgysDPPUR0VUEg==
+Received: from DM6PR07CA0121.namprd07.prod.outlook.com (2603:10b6:5:330::33)
+ by SA5PPF5D41D38AD.namprd12.prod.outlook.com (2603:10b6:80f:fc04::8cb) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.9; Wed, 16 Dec
+ 2026 18:44:07 +0000
+Received: from DS8PEPF000000DE.namprd05.prod.outlook.com
+ (2603:10b6:5:330:cafe::12) by DM6PR07CA0121.outlook.office365.com
+ (2603:10b6:5:330::33) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
+ 16 Dec 2026 18:44:07 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 216.228.118.232) smtp.mailfrom=nvidia.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=nvidia.com;
+Received-SPF: Pass (protection.outlook.com: domain of nvidia.com designates
+ 216.228.118.232 as permitted sender) receiver=protection.outlook.com;
+ client-ip=216.228.118.232; helo=mail.nvidia.com; pr=C
+Received: from mail.nvidia.com (216.228.118.232) by
+ DS8PEPF000000DE.mail.protection.outlook.com (10.167.23.199) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 18:44:07 +0000
+Received: from drhqmail201.nvidia.com (10.126.190.180) by mail.nvidia.com
+ (10.127.129.5) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 16 Dec
+ 2026 10:43:35 -0800
+Received: from drhqmail201.nvidia.com (10.126.190.180) by
+ drhqmail201.nvidia.com (10.126.190.180) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.2.2562.58; Wed, 16 Dec 2026 10:43:34 -0800
+Received: from nvidia.com (10.127.8.14) by mail.nvidia.com (10.126.190.180)
+ with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58 via Frontend
+ Transport; Wed, 16 Dec 2026 10:43:32 -0800
+Date: Wed, 16 Dec 2026 10:43:30 -0800
+From: Nicolin Chen <nicolinc@nvidia.com>
+To: Mostafa Saleh <smostafa@google.com>
+CC: Jason Gunthorpe <jgg@nvidia.com>, <joro@8bytes.org>, Will Deacon
+	<will@kernel.org>, Robin Murphy <robin.murphy@arm.com>, Catalin Marinas
+	<catalin.marinas@arm.com>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	<rafael@kernel.org>, Danilo Krummrich <dakr@kernel.org>, Johan Hovold
+	<johan@kernel.org>, Marek Szyprowski <m.szyprowski@samsung.com>,
+	<aneesh.kumar@kernel.org>, Mark Rutland <mark.rutland@arm.com>, "Pranjal
+ Shrivastava" <praan@google.com>, <linux-kernel@vger.kernel.org>,
+	<iommu@lists.linux.dev>, <driver-core@lists.linux.dev>, Sonang Patel
+	<sonangp@nvidia.com>, Ankit Agrawal <ankita@nvidia.com>,
+	<shameerali.kolothum.thodi@huawei.com>
+Subject: Re: [PATCH v4 6/6] iommu/arm-smmu-v3: Probe a guest-level Realm
+ VSMMU via RSI commands
+Message-ID: <ayLb0nMus7Nw6dHx@nvidia.com>
+References: <cover.1796069375.git.nicolinc@nvidia.com>
+ <b918d8ba81427a49c83e7176fed99ff222f764da.1796069375.git.nicolinc@nvidia.com>
+ <ayLIW_pfXCMyldTX@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -70,227 +124,69 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-X-QQ-SENDSIZE: 520
-Feedback-ID: zesmtpsz:smail.nju.edu.cn:qybglogicsvrsz:qybglogicsvrsz4b-0
-X-QQ-XMAILINFO: N2puXaFwQSOsw9Gul7xHIvR925CNzTAaLx20qUW4tgm/sc9mcxNERWy0
-	zMpbGJM/GvpSxTYrBI6iLdsuB1rkJMcsQlJRAXqhUBc2PuESV6XPvlaNlco86iKH/T/vtK3
-	5SHfuVWlHiZRwVSAxRc1rVrYr8lT5OvU73VEyIpNNBhhjVzGsllpanvziwvVCvaoLXNdaL7
-	3I9Ecf4ENaF6CaEtiSE83sv9FB0JpoPGFz/vsQpK4DP4egNp166RGIAeQCzFe+9K4TyP+cf
-	NyKVGb9c9rRxzW015vugwqupP2wfqmT1Pv94qgDu4Wtfnpzke+StILjLEBAbP2XrHpa/ElV
-	Gt7eAkW3zuxXvLNgkvUPzoVqel6uUaNALXcqoUq4snXloCSR82BIN6PXBBGgrURefgse+Ai
-	4n70mcWzzeW8F7Vzn4CtfzAVHW499qqffJxKE2tN3natMEKTuudOxX8vo1jy377It59ALyJ
-	UTOdFR6qVBeeV6jgYQ7cc/aRsgJkH5IbSJkA90i1rFHiCphi92dm3Tsz8BHAYsLRS6n6bYY
-	EpKgwC3hJS0uGNda/CJSSf6FWlKk5sw9gbTcALnJ+Z7uwypRztLBzSJcPEpPLT2/z4SARVv
-	2MlI10xuRBBaOUBAon9hMOPjvv3X9ypTjXxlOOAS+3tiG+fzaU+LC7YUMYmaFiS7hCxWg7n
-	OkSywB3h4E5YV6cvzOdcmO2q/j6+EJPdu8gFk3fsOcQgaiPCgJnQ+Ej99bzkpWhe09NUS7y
-	p20eiobe+FEbNvhdSfS6YvDu/EPz17lL0qB7suvDKEKUKaxaV7RRtJyatXZ6Re5UDObSPfx
-	d8dda6Ttl3BiQCMc10m8QtG1jR7SEyigs5OMdpparzv4Fi2q7vPsFxjNsB2tXhZB8NTag8I
-	GGIa6u1xtEMZjd5kJRoh1v0S7GQOdAS8B89lXXY3fX9pBxL1a5FKmB9W19Mfq34t/qeEIDK
-	LxzUAQgzlR+dVpTHakGoInHD6bKzDxKhJ7CJz1hVvn1YqOY8MTeRA8Xb7U0wl7Oyib1V2H1
-	FIt3XCR6pnSYZyNkSx
-X-QQ-XMRINFO: NS+P29fieYNwqS3WCnRCOn9D1NpZuCnCRA==
-X-QQ-RECHKSPAM: 0
+Content-Type: text/plain; charset="us-ascii"
+Content-Disposition: inline
+In-Reply-To: <ayLIW_pfXCMyldTX@google.com>
+X-NV-OnPremToCloud: ExternallySecured
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: DS8PEPF000000DE:EE_|SA5PPF5D41D38AD:EE_
+X-MS-Office365-Filtering-Correlation-Id: c540e20b-fe24-46aa-b3dc-08df5ba490c9
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|82310400026|23010399003|376014|7416014|36860700016|1800799024|11063799006|4143699003|56012099006|22082099003|18002099003|261102123227099003|261021121427099003|261021135927099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	u9c3h/+6TyWDmHokaEqzBrvi2ouUQjtIQXtHm5oBNJmZKaHgKylpK0luUZM4JY/2NK9VDciPeAWLkOBkOAR1pUOFasl0c3Pd/i4jVFVFVSs2WqpPZN6XgqkYmCPZmFW/5KNn3xniRGtlkMzTZmvqLoKs/wC3o60C/YTX+N5HMuta7jg3V8ubwBTN/KHp7Mz0DJ2VEzFrJuY5DM+Hlz9+XmuR2ITeuwIh+0vnuj0TiyCsdpM2YMI7jyVXO5pYYmmn86GaKC6uPlDFqiEn6TdzhoXjVfwgOA8KyCkJsVfS9l1yAgrdU0rAt6llQ5hGiBzFHg15fr7oXnB28uiUL0lZGKanWFO2G12/adxug4HUupPUoUbi6LxlwCljN6m57Itwwj2lImEqKK8L/S36c1ar/CMpe5FFfqir8W2mNxDQcUDjPFppGiIP2qoXGadO4wq+m+HyqUr8h6rJIBXAsM8apQnKPJLISMMINrsck6XcqwEIMw7lkF1kDCiNjSGj2IXqEVYrHoLxgWk6ChDbJwBIkJYa6FbMKUthE/bzrW/dh8sA310k2XpdMhX1NFOBGVoaEpZnBp7MizbNMLlEoTSZUdOGRknN7wXhPMsLTXW9LTKD2Vq7D6UfAXy0UL8kH92rGj+a2DoDotycub2wwHkJ84ODOjIYHnEbht9JY7gGAoZMbTWWe8jI0gmxWFAAyJqoUCdNfCL20P8rKxgZnQH2fA==
+X-Forefront-Antispam-Report:
+	CIP:216.228.118.232;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:mail.nvidia.com;PTR:dc7edge1.nvidia.com;CAT:NONE;SFS:(13230040)(82310400026)(23010399003)(376014)(7416014)(36860700016)(1800799024)(11063799006)(4143699003)(56012099006)(22082099003)(18002099003)(261102123227099003)(261021121427099003)(261021135927099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	DzAVFOJaMV+0XCJqDhssywVM9Ne/+gcgCaYQpd60ZUMASaRIpUmtamivQ3DqF+PrjhyaByQumOURsgYCZXkDThE2au+ndDNKKcVNZ91CjmGfrEx5ZhUPMGrGrVK5iuMktO+kNOdxbBIygsW7dfPAeYiWwGAiClja56QEDVHlV5iXu5bTU5F7KQDPzQ6QvuttRG2mw9FlYIAmEaavPLushGVe9BeGO2Tpr3WI/vKMl4E4jfb0cq8TE+5s8EUa9N5lLy9cD62mjfmzRlbqkiWbRSNKETMlAftmzNEZ9/1Uencsj/q+wCnoAIEIWmwn4BLF48M27qe2VWwcqX2zx9miJGU2onhQ6Z6bUO7KcCMCacPUg6tPjsdbZZC+LCA+E8dy7hAt0j7GzWiRSG908vAbE122kfWX04DVTooGQWuXf8HPO5CG0BsZZWjqb/+OYGKP
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 18:44:07.0436
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: c540e20b-fe24-46aa-b3dc-08df5ba490c9
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=43083d15-7273-40c1-b7db-39efd9ccc17a;Ip=[216.228.118.232];Helo=[mail.nvidia.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	DS8PEPF000000DE.namprd05.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA5PPF5D41D38AD
 
-iw_cm_accept() leaves cm_id_priv->state in IW_CM_STATE_CONN_RECV until
-cm_conn_est_handler() asynchronously processes IW_CM_EVENT_ESTABLISHED,
-and both iw_cm_accept() and iw_cm_reject() set IWCM_F_CONNECT_WAIT
-before taking cm_id_priv->lock without checking whether an accept is
-already in flight. A second iw_cm_accept() or a subsequent
-iw_cm_reject() triggered from userspace (via ucma) before ESTABLISHED is
-handled passes the state check and invokes the provider's iw_accept() or
-iw_reject() on the already accepted connection. In siw, re-entering
-siw_accept() or calling siw_reject() after the CEP has moved out of
-SIW_EPSTATE_RECVD_MPAREQ drops two extra CEP references, causing
-siw_qp_cm_drop() to free the CEP and then write cep->state, resulting in
-a slab-use-after-free
-(found by our research tool built on top of Syzkaller):
+On Wed, Dec 16, 2026 at 05:20:27PM +0000, Mostafa Saleh wrote:
+> On Mon, Nov 30, 2026 at 11:33:58PM -0800, Nicolin Chen wrote:
+> > @@ -5545,6 +5547,15 @@ static void tegra_cmdqv_dt_probe(struct device_node *smmu_node,
+> >  	struct platform_device *pdev;
+> >  	struct device_node *np;
+> >  
+> > +	/*
+> > +	 * A realm can have a CMDQV. But neither the RMM spec nor the firmware
+> > +	 * supports the CMDQV yet. So, a realm guest has no way to verify it via
+> > +	 * the RMM yet. Thus, its MMIO space cannot be used. Realms only get the
+> > +	 * standard SMMU for now.
+> > +	 */
+> > +	if (is_realm_world())
+> > +		return;
+> > +
+> 
+> This seems like the wrong place to have such checks. Shouldn't the RMM
+> or the guest bootloader enforce that and not the driver code (i.e
+> there is no handle for it and this function will return anyway in the
+> next line?)
+> 
+> For example in pKVM, pvmfw will check the DTB to reject any silly
+> configs from the untrusted host.
 
-  BUG: KASAN: slab-use-after-free in siw_qp_cm_drop+0x589/0x630
-  Write of size 4 at addr ffff88805a173cb8 by task siw-qp-cm-drop-/8235
-  CPU: 1 UID: 0 PID: 8235 Comm: siw-qp-cm-drop- Not tainted 7.4.0-rc6-g292ac9b693fa #27 PREEMPT(full)
-  Hardware name: QEMU Ubuntu 24.04 PC v2 (i440FX + PIIX, arch_caps fix, 1996), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
-  Call Trace:
-   <TASK>
-   dump_stack_lvl+0x10e/0x1f0
-   print_report+0xf7/0x610
-   ? __virt_addr_valid+0x231/0x420
-   ? siw_qp_cm_drop+0x589/0x630
-   kasan_report+0xe4/0x120
-   ? siw_qp_cm_drop+0x589/0x630
-   siw_qp_cm_drop+0x589/0x630
-   siw_qp_modify+0x181/0x1500
-   siw_destroy_qp+0x1ec/0x4f0
-   ? __pfx_siw_destroy_qp+0x10/0x10
-   ? mark_held_locks+0x40/0x70
-   ? _raw_spin_unlock_irqrestore+0x40/0x80
-   ? rdma_counter_unbind_qp+0x190/0x220
-   ib_destroy_qp_user+0x39e/0x620
-   ? __pfx_ib_destroy_qp_user+0x10/0x10
-   ? rcu_is_watching+0x13/0xc0
-   ? ib_uverbs_detach_umcast+0x2a/0x240
-   uverbs_free_qp+0x97/0x190
-   destroy_hw_idr_uobject+0x90/0x150
-   uverbs_destroy_uobject+0x1ac/0x8d0
-   __uverbs_cleanup_ufile+0x1b7/0x430
-   ? __pfx___uverbs_cleanup_ufile+0x10/0x10
-   ? __pfx_down_write+0x10/0x10
-   ? __pfx___fsnotify_parent+0x10/0x10
-   uverbs_destroy_ufile_hw+0x90/0x2e0
-   ? __pfx_ib_uverbs_close+0x10/0x10
-   ib_uverbs_close+0x4f/0x290
-   ? __pfx_ib_uverbs_close+0x10/0x10
-   __fput+0x403/0xb80
-   fput_close_sync+0x11d/0x250
-   ? __pfx_fput_close_sync+0x10/0x10
-   __x64_sys_close+0x90/0x120
-   do_syscall_64+0x119/0x760
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-  RIP: 0033:0x41cf54
-  Code: d0 0f 05 48 3d 00 f0 ff ff 76 f3 f7 d8 64 89 06 eb ec 0f 1f 40 00 f3 0f 1e fa 80 3d 0d 71 09 00 00 74 13 b8 03 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 3c c3 0f 1f 00 55 48 89 e5 48 83 ec 10 89 7d
-  RSP: 002b:00007fffbc712338 EFLAGS: 00000202 ORIG_RAX: 0000000000000003
-  RAX: ffffffffffffffda RBX: 0000000000000004 RCX: 000000000041cf54
-  RDX: 0000000000000000 RSI: 00007fffbc7121f0 RDI: 0000000000000007
-  RBP: 00007fffbc712530 R08: 00007fffbc7121f0 R09: 0000000000000003
-  R10: 0000000000000000 R11: 0000000000000202 R12: 0000000000000000
-  R13: 0000000000000002 R14: 0000000000000101 R15: 0000000000000002
-   </TASK>
-  Allocated by task 13:
-   kasan_save_stack+0x33/0x60
-   kasan_save_track+0x14/0x40
-   __kasan_kmalloc+0xaa/0xb0
-   __kmalloc_cache_noprof+0x317/0x700
-   siw_cep_alloc+0x50/0x4c0
-   siw_cm_work_handler+0x104e/0x3500
-   process_one_work+0xae7/0x1df0
-   worker_thread+0x64a/0xe80
-   kthread+0x36f/0x490
-   ret_from_fork+0x735/0xd60
-   ret_from_fork_asm+0x1a/0x30
-  Freed by task 8235:
-   kasan_save_stack+0x33/0x60
-   kasan_save_track+0x14/0x40
-   kasan_save_free_info+0x3b/0x60
-   __kasan_slab_free+0x73/0x90
-   kfree+0x301/0x6e0
-   siw_cep_put+0x2d6/0x430
-   siw_qp_cm_drop+0x222/0x630
-   siw_qp_modify+0x181/0x1500
-   siw_destroy_qp+0x1ec/0x4f0
-   ib_destroy_qp_user+0x39e/0x620
-   uverbs_free_qp+0x97/0x190
-   destroy_hw_idr_uobject+0x90/0x150
-   uverbs_destroy_uobject+0x1ac/0x8d0
-   __uverbs_cleanup_ufile+0x1b7/0x430
-   uverbs_destroy_ufile_hw+0x90/0x2e0
-   ib_uverbs_close+0x4f/0x290
-   __fput+0x403/0xb80
-   fput_close_sync+0x11d/0x250
-   __x64_sys_close+0x90/0x120
-   do_syscall_64+0x119/0x760
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-  The buggy address belongs to the object at ffff88805a173c00
-   which belongs to the cache kmalloc-512 of size 512
-  The buggy address is located 184 bytes inside of
-   freed 512-byte region [ffff88805a173c00, ffff88805a173e00)
-  The buggy address belongs to the physical page:
-  page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0 pfn:0x5a170
-  head: order:2 mapcount:0 entire_mapcount:0 nr_pages_mapped:0 pincount:0
-  flags: 0x4fff00000000040(head|node=1|zone=1|lastcpupid=0x7ff)
-  page_type: f5(slab)
-  raw: 04fff00000000040 ffff888016441c80 dead000000000100 dead000000000122
-  raw: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
-  head: 04fff00000000040 ffff888016441c80 dead000000000100 dead000000000122
-  head: 0000000000000000 0000000000100010 00000000f5000000 0000000000000000
-  head: 04fff00000000002 ffffffffffffff01 00000000ffffffff 00000000ffffffff
-  head: ffffffffffffffff 0000000000000000 00000000ffffffff 0000000000000004
-  page dumped because: kasan: bad access detected
-  page_owner tracks the page as allocated
-  page last allocated via order 2, migratetype Unmovable, gfp_mask 0xd20c0(__GFP_IO|__GFP_FS|__GFP_NOWARN|__GFP_NORETRY|__GFP_COMP|__GFP_NOMEMALLOC), pid 8235, tgid 8235 (siw-qp-cm-drop-), ts 150761255013
-   post_alloc_hook+0xfc/0x120
-   get_page_from_freelist+0x104e/0x2fb0
-   __alloc_frozen_pages_noprof+0x2ad/0x31a0
-   new_slab+0xbb/0x690
-   refill_objects+0xe8/0x410
-   __pcs_replace_empty_main+0x2da/0x650
-   __kmalloc_noprof+0x699/0x860
-   alloc_uobj+0xb6/0x320
-   alloc_begin_fd_uobject+0x29/0x320
-   rdma_alloc_begin_uobject+0xd5/0x140
-   ib_uverbs_get_context+0x19d/0x3e0
-   ib_uverbs_write+0xb90/0x1040
-   vfs_write+0x2af/0x1040
-   ksys_write+0x1fd/0x250
-   do_syscall_64+0x119/0x760
-   entry_SYSCALL_64_after_hwframe+0x77/0x7f
-  page last free pid 1043 tgid 1043 ts 129785985836 stack trace:
-   __free_frozen_pages+0x6fb/0x1060
-   tlb_remove_table_rcu+0x325/0x590
-   rcu_core+0x5e3/0x1220
-   handle_softirqs+0x222/0xa30
-   __irq_exit_rcu+0x178/0x220
-   irq_exit_rcu+0xe/0x30
-   sysvec_apic_timer_interrupt+0xa3/0xc0
-   asm_sysvec_apic_timer_interrupt+0x1a/0x20
-  Memory state around the buggy address:
-   ffff88805a173b80: fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc fc
-   ffff88805a173c00: fa fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-  >ffff88805a173c80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-                                          ^
-   ffff88805a173d00: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
-   ffff88805a173d80: fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb fb
+But CMDQV is not a "silly" config. The SMMU HW supports CMDQV in
+both T=0 and T=1 world. Rejecting in the firmware would be wrong.
 
-Although reproduced with siw, this bug resides in shared IWCM core code
-and affects hardware iWARP drivers as well: cxgb4, erdma, irdma, and
-qedr all rely on IWCM to ensure each inbound CONNECT_REQUEST is accepted
-or rejected at most once (e.g. cxgb4 and erdma similarly over-put
-endpoint references, qedr leaks a cm_id reference while over-putting the
-endpoint, and irdma replaces cm_id->provider_data from struct
-irdma_cm_node * to struct irdma_qp * on the first accept, causing type
-confusion on re-entry). In addition, a duplicate iw_cm_accept() corrupts
-IWCM core state before calling any provider by overwriting
-cm_id_priv->qp (leaking the first QP reference) and resetting state to
-IDLE on error.
+> I'd expect that CCA to have something similar or it can attest
+> it from RSI?
 
-Use test_and_set_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags) in
-iw_cm_accept() and iw_cm_reject(), returning -EINVAL immediately without
-clearing the flag if another connect/accept/reject operation is already
-in progress. Since rdma_accept() falls back to rdma_reject() on error,
-guarding both functions prevents a rejected duplicate accept from
-calling the provider's iw_reject().
+That's the missing piece. RMM spec needs to define the RSI first.
+We'll have our CCA team working on this. So, until the kernel can
+attest via RSI, it has to avoid enabling the feature like this.
 
-Fixes: 922a8e9fb2e0 ("RDMA: iWARP Connection Manager.")
-Cc: stable@vger.kernel.org
-Signed-off-by: Peiyang He <peiyang_he@smail.nju.edu.cn>
----
- drivers/infiniband/core/iwcm.c | 6 ++++--
- 1 file changed, 4 insertions(+), 2 deletions(-)
-
-diff --git a/drivers/infiniband/core/iwcm.c b/drivers/infiniband/core/iwcm.c
-index 4b05867dad89..aa3b58e12720 100644
---- a/drivers/infiniband/core/iwcm.c
-+++ b/drivers/infiniband/core/iwcm.c
-@@ -608,7 +608,8 @@ int iw_cm_reject(struct iw_cm_id *cm_id,
- 	int ret;
- 
- 	cm_id_priv = container_of(cm_id, struct iwcm_id_private, id);
--	set_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags);
-+	if (test_and_set_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags))
-+		return -EINVAL;
- 
- 	spin_lock_irqsave(&cm_id_priv->lock, flags);
- 	if (cm_id_priv->state != IW_CM_STATE_CONN_RECV) {
-@@ -646,7 +647,8 @@ int iw_cm_accept(struct iw_cm_id *cm_id,
- 	int ret;
- 
- 	cm_id_priv = container_of(cm_id, struct iwcm_id_private, id);
--	set_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags);
-+	if (test_and_set_bit(IWCM_F_CONNECT_WAIT, &cm_id_priv->flags))
-+		return -EINVAL;
- 
- 	spin_lock_irqsave(&cm_id_priv->lock, flags);
- 	if (cm_id_priv->state != IW_CM_STATE_CONN_RECV) {
-
-base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
--- 
-2.43.0
+Nicolin
