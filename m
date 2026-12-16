@@ -1,117 +1,95 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.180
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797398855;
-	b=RRQ6dVz2eumiXm1ZvsXdFW0T9wQ0K9wZc+WiurTqCtN3qa2j7Xz5eeZy3ZiCcA+O21ki
-	 TlBYcLyEAgUO08UycP/imTLgdc0UhQ5LrXFyEexlTFJ+UM4i79QzseAVwIC5MoebwJ/gG
-	 uDxdijAUBEZ/k8J5Gx2YrJ3GLjRzloZIUApT8Ap89b124N8GklEFUf/OltJGFXHzQgV9h
-	 CQjzmSzRlbX0yhK7S+mVXJSrmHF8+rr+e7SJqdjODIlkM9U28zZQrICZGuk1rIspU+r1H
-	 Ga2d9vWuSLo6FD9HXBXtXCwzbAWjTHjR3oKel7F8raoqamjDt+oILGXnz6njM82oBCA==
+	t=1797398856;
+	b=HXIfcWHfWhfwJlhrHm25pPN9KRWubjJ+Wmiq7wIyvva2REKtm0kiN95e5ws1EVOjjJ5I
+	 Q3wieihtxMpfeSUYF02GL2ACoF0YVELv7S8Qdi9SXOXTLY4Hy/e5OfcsvNXfgnW9Eg0RY
+	 yGs9ZrNDiZXwuMM11qkrWt4ntdyFXXCHcHiSnkUH9WXSsi8vX+Y2iCRgYkLYetlXJQ2I0
+	 dD2aZc0b58np4DBxrCi0Jk4fu2XKxDfNohPfWqev1PoBrLeUt0IbIjKNoWJf9Di5Gaqtl
+	 P1xac+L0wpWCiR5gPQPKlLVqVG5SfIHe1EOcFkZCkV0/QBRY7PAjfVEuZyxwHCr18JQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797398855;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:From:To:Cc:
-	 Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=ZiGjkaFmJSabyqpv6uNNrmyQO4GtJTLCqeHkyf0amrI=;
-	b=f5kPhHblvfsPllcI1z32dHmG3NnbVCNsEPelWCjApbyojXAWtgvjlasWqUGP4w2kCEse
-	 u/q4joworhf04vpTX6keXwtZlTunX66HaLlJR5igqGF2FmwZcjSSQzd7zQdWupuQLRv4a
-	 uYa3qBDtdnza4ihw1QbvFrlrXl5zVvf7IdV8Z3ZReJDM7WPnSwvLG4f69Fz8FCLCU9WqK
-	 soCT9jmfS79C2bXlXV1aZskeY4+fdRveOBocdRpUQQaxf9pvYXhnDJq1y4/2gSgrG1hwL
-	 HvoB5uiMNicGxP7zRsqlnGZRAGnVO9UWwiAxvhaplZdJ/gW0yqb01tL3X6QVlqqH+lA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797398856;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=evcOy5OGC/Zmi5HMGUCMNm8YHd2X3Mb3O3cDMTFtWO4=;
+	b=CGrOMzpHLvX1I1VxT6zYe91HJcujGAlhm6EKtRb/IkL318gK+QrDmDXyh6WRjXTJDCct
+	 8lbtcM2xFX2bRwk2XNMD2aiCTvsQKTSExrl8XP8gnyF3IhEpTE7oR7U3njdn6fyTiUINl
+	 anAtW2m/evTQnUJQzJXy3yoBFdCdfeXh4mP8b537uVD+S5rElC527N5U5MKxhtGOBDb2L
+	 A8jHOZLGOxzXjpFMkTxNKz3V8X3RgHAJDukTvtHF5rToycgCSuYilwuUu/VLpjcNjZP6C
+	 SD4kYf3B5YvUs47MgMr5PmJMWF/CYdrgdoJr1fQxjbFH1/XWsCEWc/tyYZQANrlOfRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ARVvFVem;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b="NiLr/D+a";
-	arc=none smtp.remote-ip=205.220.180.131
-Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yfLWatP+;
+	arc=none smtp.remote-ip=209.85.215.180
+Received: from mail-pg1-f180.google.com (mail-pg1-f180.google.com [209.85.215.180])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EF0EA606A685
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:27:34 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EF0EA606A685
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0B322606A33A
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:27:35 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0B322606A33A
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=ARVvFVem;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=NiLr/D+a
-Received: from pps.filterd (m0279868.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG2U0x71861654
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:27:34 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=qcppdkim1; bh=ZiGjkaFmJSa
-	byqpv6uNNrmyQO4GtJTLCqeHkyf0amrI=; b=ARVvFVemh6AwRGBrA4xefP8YMcQ
-	8aQUXvEHMwJcWLLT13mraSmYrryi2Zz/a5WAejK6LCokUKfWwKg4mPBkI/ZI3Bkm
-	98pqLdCEOjVVVMCKPDpt6Bja+j8AKxIvU0n7pGYunMaJXqyuI1KMyUMJWLHmjowh
-	XIRo7sygoCKB/H1e00mi5PkTL8fzmmYt2c+pHqBBKOQonA1TXKkj8dozJzVbxVG6
-	ercRYpxpQr2vu6jxSDmiIRPORxh/8Ng9WFx2VZHzY60klbfpoywMkZESBKr2xKa5
-	7gwv97VwINNJ8CfqpQka3qC5uYIHX6rlcpWrbSLCTUPj0tCjNXaOuDpxAYA==
-Received: from mail-pg1-f197.google.com (mail-pg1-f197.google.com [209.85.215.197])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkbcft0xu-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:27:33 +0000 (GMT)
-Received: by mail-pg1-f197.google.com with SMTP id 41be03b00d2f7-cd5ca3840c5so2044543a12.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:27:33 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yfLWatP+
+Received: by mail-pg1-f180.google.com with SMTP id 41be03b00d2f7-ce14d974ca7so494274a12.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:27:35 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797398853; x=1798003653; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ZiGjkaFmJSabyqpv6uNNrmyQO4GtJTLCqeHkyf0amrI=;
-        b=NiLr/D+anLbSdp3Tp/oudCeBkJWx2qE8M/8FyyhCNXB2rabyXuI5pzplLVvtoKz4+z
-         i4MAL438RKGtbQSKEf87GXj1KaIyKrmN+/OpGt+aEvXrGHPGtsXMziE99wxgc9z+YawC
-         Bt8TI7sS1SYN0yuXAKSdBR39h/8tiYRx3u4qgHF++QECzkJRZDbg0maYzOOqTNkFyav4
-         s7THbdMgMK/bPOEc9e9xf7VRyZvIvFpI6sNCcdmWnzKpvgKBCLK09r+AAlhVr+mAOSKH
-         1kB0KUr2yvIAMWc+bEH9Rp5JV9Hcy23JCos1hl/f/YwQw0sgTSgaECFfUTgz8ylsGr/T
-         NYAA==
+        d=gmail.com; s=20260707; t=1797398855; x=1798003655; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=evcOy5OGC/Zmi5HMGUCMNm8YHd2X3Mb3O3cDMTFtWO4=;
+        b=yfLWatP+nsEjjagvSfRFSX0KUbS7zguS97PjjERD6C2QS6NbBDMYGJGih3yotfI3UM
+         DP2wzEcJl4tcoGDZMpeBbqXK0nMP9/9ldMap3KNkQUk1kj05DgtyngGxha0wSSkV3gZZ
+         T21SpEX2IryC/PvWngVxpBj/Ry4g7vFWWA0x41PbW2rGHXKjPPj81y70uSQU7V1VjslK
+         6aRHof+cOSDPINFCggHmajiv0WSkIHgWgR0Jd8swBMK4cmz06VoxXw75AFMzPHd5ms6H
+         OoFx7/WyNAjra0YyQmtaW42ksl+3nK9FYI/NCoojru1+YKoE82qaEbeMWQ5QLTh/zJIJ
+         OzNw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797398853; x=1798003653;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ZiGjkaFmJSabyqpv6uNNrmyQO4GtJTLCqeHkyf0amrI=;
-        b=eTH+jGEKMBFulqoyhi/s+ij2T/CTb7LNrxhpJXnaRlpQVaic5CnZKtY0U9TMKjP50O
-         SbUJqFS6TBpAZSrBziHoZIri0N+5xdO+CvoQ/3abgZEZ3vbhD7/OBc0ovWHAxb9bpp2Z
-         gJWh/QJBq2rsK9Q8EeYXUm1wGPcztquKh9QDXpp7tECx3S9u+uloWPYZMoZrc0UB5kFJ
-         vc5ny83Ivz5OgMnenQqbRDGBXLRfAVkN2JRaIIelwr7uPIDH/FfK5vFQWrz/oT6JB7wD
-         WqL8fs/ID+dzflhOoxHtD6rKuIbpmdjfGybGDkYEB0PU76magFx9axnCJ3ys4a3TZJKl
-         u1mg==
-X-Forwarded-Encrypted: i=1; AL+hErG+hNRRWMI6+VlRZCs+scZiQJfz0vmylgRQfCNpKqD4nfsJtBgOBSw/00AQwemykJJpkZDfuHE9flZkyvQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH+7Q6IraeLz1i5f6bDoTqLZELzg2OhJzq/QYjMG6+m++WSlg45
-	kb+86sr8+3TZGAaA5FUzh+cU/AheDnJrczBOkJNNyp0CVy91IAHSR6aFP7ZKfe2/FZWkg6zdQED
-	/Wcg+eubko71GYRc1sAtU4aPCz4u7iJT8GSEmbmzjUedzTx8cNNPJsK7VVr3paOakrP+5s9zU6Z
-	E=
-X-Gm-Gg: AZFdTZdX52PMQfPeTKpJQtj5XiSkN1yUTfPlgzSZ63J1DfgH+RVH/gVF7F7LIwjkzuM
-	R9djoJOoImNlgJ/ib8WdErfJY787XkzHTFgEZR83+i6u21BYEe1YAR/5+UMxNJWKgSRGSkrR3n/
-	WsIr3ARpy7SvT0EWdfZTcsIGqt4fzA6eiTIzcEl4/j8t/fgoY4+bpXhOGxPD7xJ1djTAnlreo9Q
-	jrT1EVrD4WpQdKQ/LmTRUebPEt6KidoH/ZrkYA8F6r52cYc/QJa+5jRZiyIFehF78Lse1dxh9W/
-	NWjgtPXdts8eoRFX19p7p3Jv51+vLFwaG8KaNt58gamgoj7YCPuIOfnG+CK2DE0H5MdP3oPKvdF
-	aCsKyMhVE4TUpQO1MEnJRJojJV3IWvlQ/6D5AaduwonnX6+y5Vi7NaME7NoNb0hEYHdunkVP7LY
-	nSgsA4/kb4Jkdnq3/LRygvfVhDf/FCffNlGuIxeQw/b0D6rkE=
-X-Received: by 2002:a05:6a20:7485:b0:3e2:2b76:bf40 with SMTP id adf61e73a8af0-42830ae82e3mr1603726637.26.1797398852675;
-        Tue, 15 Dec 2026 21:27:32 -0800 (PST)
-X-Received: by 2002:a05:6a20:7485:b0:3e2:2b76:bf40 with SMTP id adf61e73a8af0-42830ae82e3mr1603710637.26.1797398852009;
-        Tue, 15 Dec 2026 21:27:32 -0800 (PST)
-Received: from hangtian-z2-2004.ap.qualcomm.com (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3dae658d6sm1212708a12.9.2026.12.15.21.27.30
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 21:27:31 -0800 (PST)
-From: Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>
-To: johannes@sipsolutions.net, jjohnson@kernel.org
-Cc: linux-wireless@vger.kernel.org, ath11k@lists.infradead.org,
-        linux-kernel@vger.kernel.org
-Subject: [PATCH 4/7] wifi: ath11k: track CAC per-vif and scope radar event by chanctx
-Date: Wed, 16 Dec 2026 13:27:15 +0800
-Message-Id: <20261216052718.796129-5-hangtian.zhu@oss.qualcomm.com>
-X-Mailer: git-send-email 2.25.1
-In-Reply-To: <20261216052718.796129-1-hangtian.zhu@oss.qualcomm.com>
-References: <20261216052718.796129-1-hangtian.zhu@oss.qualcomm.com>
+        d=1e100.net; s=20260707; t=1797398855; x=1798003655;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=evcOy5OGC/Zmi5HMGUCMNm8YHd2X3Mb3O3cDMTFtWO4=;
+        b=wOJn1DnvgEk9gTr/papWVPvmsOZHaz+WU1c1p8Acuy8PMP4rQSxM9FM1GSwVs6PmKS
+         rkFbpXkwXAvdgIihuz7latlHYjMMScQjLZWkt6zsEnmdYbrYrTCbQFLXpog+BuGFza+w
+         ofID0kuAqpRcu28G9n4cT9iH1KXrdDUaLVqBxD3i27HwmWCkbu9cNVs1D+3ad/gGenGA
+         UGkpF4vKBzCQsoMI9afQ5XfnxEZ+px7h/8ljOYSqT7kRxAPqNxGX8MrISFflocqA5R3S
+         1XnOwyH/WzioALMOW3lNZuYrtTJzpwTDStfWP2r83cidVK2QVyIqybM/WpO+0ntuYHb8
+         9M8w==
+X-Forwarded-Encrypted: i=1; AL+hErH72SdXO2tq1dDwmhSm06/kvOoCGb1lmNbPOqchuqVF59/je3b+2WqjcDD4Nio65JJOq9FtpdOiITbdWfE=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEGKSYdbPvID7FzeUKeeOFTu5D55xx3BwlWeWTCxLnMq3OODazJ
+	6fifGSm3SIhjPXDj74czIGN1m323IiUQKFav6imJMLrPMRROTm2bGjqrOSuuYw==
+X-Gm-Gg: AZFdTZdZX8FjGryByOt50WNRmnBQYr6NRaYozqQ3XyiKjFL8qQhEWU+oTdEgPasYNGk
+	KrjVVoobO68OXi5p3HdtEcpWNIq6EtS5nD9/BkLpxo9gn0L36zwhmqZPlKda7fJQ60GZZlTyM0A
+	VmJ5qk+7CjicIxVDDizEI8mYubfZcuPCUq7Vgc9PrSgfh9LKhGZCcRPSYnHwbjsmlcv+Uf3XIyE
+	XHi09rKHQs/lseF44mmgoXzuhUKpO5waaOsmRFaSk0ICBWA1IuTd7NqmSASY1YUKwDmqRYeCo/Y
+	u483kdj9OYFj7kdfQPbKlc9jDEt6uhZd97mKsuBCNdtV0M06SFScPADWn7JkPPZ4X0ywKdgAvgI
+	s9e3H2HDN/YxffJZuDN87efMo5nx5LkKpYv/qYMdCoraLuyTzKdnaH9WuE+9lLxCnBhq4EGGrmH
+	Bb2uhnWIJo94/EABi8Fifr3T05JoEh6i19ZuFl2A7tFYdHkmKA6M7NqnhilSuXQzfQhe1Wv+R+m
+	x7OQ4g661HdSiMWPtzYzaqdAezIpIdxdd6K3oymk3EjPk5vxC8d3Pn8Ha6q05G7lXyIV/VoY4hk
+	d4TP7ZuoWPJgvmLj/0JUPMri5hl3LsgGqOA2AuAe55RyOOPsAUIHxklqepQ05wZfG0bz7G32fwK
+	2nsWGYC2RX7FFFPi/
+X-Received: by 2002:a05:6a20:98a3:b0:3f9:b55e:10bb with SMTP id adf61e73a8af0-42831bce0f5mr945147637.87.1797398855226;
+        Tue, 15 Dec 2026 21:27:35 -0800 (PST)
+Received: from localhost.localdomain ([2402:1980:c2e1:5b12:1c5c:aa80:12b8:7870])
+        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3daf8fdd5sm1159236a12.26.2026.12.15.21.27.32
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Tue, 15 Dec 2026 21:27:34 -0800 (PST)
+From: Dracen W <dracen1111@gmail.com>
+To: Boris Brezillon <boris.brezillon@collabora.com>,
+	Steven Price <steven.price@arm.com>,
+	=?UTF-8?q?Adri=C3=A1n=20Larumbe?= <adrian.larumbe@collabora.com>,
+	Rob Herring <robh@kernel.org>
+Cc: dri-devel@lists.freedesktop.org,
+	linux-kernel@vger.kernel.org,
+	Dracen W <dracen1111@gmail.com>
+Subject: [RFC PATCH 0/2] drm/panfrost: add SUBMIT2 ioctl with timeline syncobj support
+Date: Wed, 16 Dec 2026 13:27:00 +0800
+Message-ID: <20261216052702.79263-1-dracen1111@gmail.com>
+X-Mailer: git-send-email 2.54.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -122,228 +100,99 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Authority-Analysis: v=2.4 cv=C9Z8WgP+ c=1 sm=1 tr=0 ts=6b222145 cx=c_pps
- a=rz3CxIlbcmazkYymdCej/Q==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10 a=VkNPw1HP01LnGYTKEx00:22
- a=u7WPNUs3qKkmUXheDGA7:22 a=ZpdpYltYx_vBUK5n70dp:22 a=EUspDBNiAAAA:8
- a=n_33hBtnXxt0KsiDOsMA:9 a=bFCP_H2QrGi7Okbo017w:22
-X-Proofpoint-GUID: AEy4QJ8kWHyJCIigOcljUBYcT46utnIB
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDAyMSBTYWx0ZWRfX6PrVFbrTvy3o
- RpVPq4FxdM62zmdtHv/yxb63Sx9nq+tuJsBdy6oY1FE6OTXSXOlPbAK4FSGlXjlnuoSb5mP5JuO
- /Hp2eJEMKCHcRIzW0k5nNQ5DEE5wLA6PD7VX+IyMWNtjtT3ygjzshUkPROKjmz9I6LEzX0OCR69
- uh3ViEZDekgsLVmnTxpCZB5pvLT8oz2C8H3zpNV5aNKR3TgcGYtQ1c2k5SfUWzZ4+5lbSVaoURi
- C8uV8SvM9tRfCLYLhbXXpTXMZSb4V8abutmezRE1bFAuVKkltec6ZjZj9kf2Agvr/g/AMhlQavL
- DwZA09tzCoXmUE0v9eW1Yvd74FNSKGSnJmzgnE/NmhKZ8+2Syk7S3RMUqSs3oXkc+3I38aR/0Lg
- itaLMCs42viWQOaDAVSZgRG6dOgk2GSkzBHMKDEapNcoErkuYElI79SmG7rbyHjmU5VabMrHEpf
- BVoYJbAxWDSak+KqzUQ==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDAyMSBTYWx0ZWRfX3ZfQ/ald3fjo
- e56RBurP4yl86fMrX5p3J4DHjlG/d3kwjUaBpD6URp/485bmf1I3ixGbgStlZx3Ex3TyrZYbzX1
- tBTsn0vgEPLPVUhf2epaWBd4Pxbi/IE=
-X-Proofpoint-ORIG-GUID: AEy4QJ8kWHyJCIigOcljUBYcT46utnIB
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_01,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- phishscore=0 priorityscore=1501 malwarescore=0 spamscore=0 adultscore=0
- impostorscore=0 lowpriorityscore=0 clxscore=1015 suspectscore=0 bulkscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160021
 
-When a DFS AP runs CAC, ath11k suppresses RX traffic across the entire
-radio. This blocks a concurrent non-DFS AP on another channel. Stopping
-an unrelated interface can also clear CAC suppression before the check
-completes. Radar notifications are likewise sent to all channel
-contexts, disrupting APs on unaffected channels.
+Panfrost's existing DRM_IOCTL_PANFROST_SUBMIT interface only takes an
+array of binary wait syncobj handles and a single binary out_sync
+handle, so userspace cannot submit jobs with 64-bit timeline syncobj
+wait or signal points directly.  As a result, panfrost has remained
+without DRIVER_SYNCOBJ_TIMELINE and Mesa panvk on JM GPUs (arch < 10)
+currently masks out VK_SYNC_FEATURE_TIMELINE and emulates timeline
+semaphores in userspace, while Wayland explicit sync
+(wp_linux_drm_syncobj_v1) also benefits from native kernel timeline
+syncobj support.
 
-Associate CAC state with the AP performing it and retain its operating
-channel. Starting or stopping another interface must not alter that
-state. Keep CAC ownership tied to the AP's start and stop lifetime,
-including failed stop attempts. This provides the channel information
-needed to suppress RX traffic on the CAC channel without blocking the
-concurrent AP.
+This RFC proposes a minimal, incremental DRM_IOCTL_PANFROST_SUBMIT2
+UAPI modeled after drm/panthor's extensible sync_op design:
 
-Deliver radar notifications to the interfaces using the radar-enabled
-channel context. Keep the global notification as a fallback when no such
-context exists.
+- Patch 1 factors out BO lookup (panfrost_lookup_bos()) and job
+  allocation/initialization (panfrost_job_create()) from
+  panfrost_ioctl_submit() with no functional change to legacy SUBMIT.
+- Patch 2 adds DRM_IOCTL_PANFROST_SUBMIT2 (0x0e), struct
+  drm_panfrost_sync_op (16 bytes, stride-extensible via
+  copy_struct_from_user()), and struct drm_panfrost_submit2 (48 bytes,
+  reusing panfrost 1.5's jm_ctx_handle), unwraps container wait fences
+  via dma_fence_unwrap_for_each() to preserve drm_sched deduplication
+  and pipelining, pre-allocates dma_fence_chain nodes before
+  panfrost_job_push(), bumps driver minor 1.7 -> 1.8, and advertises
+  DRIVER_SYNCOBJ_TIMELINE.
 
-Tested-on: WCN6855 hw2.1 PCI WLAN.HSP.1.1-04866.5-QCAHSPSWPL_V1_V2_SILICONZ_IOE-1
+Relationship to the 2021 batch-submit series & RFC questions
+------------------------------------------------------------
 
-Signed-off-by: Hangtian Zhu <hangtian.zhu@oss.qualcomm.com>
----
- drivers/net/wireless/ath/ath11k/core.h |  4 +++
- drivers/net/wireless/ath/ath11k/mac.c  | 50 +++++++++++++++++++++-----
- drivers/net/wireless/ath/ath11k/wmi.c  | 28 +++++++++++++--
- 3 files changed, 71 insertions(+), 11 deletions(-)
+This builds on the motivation of Boris Brezillon's earlier 2021 series
+[1], where submit queues (4/7) have since been superseded upstream by
+panfrost 1.5's JM_CTX_{CREATE,DESTROY} ioctls.  Rather than bundling
+multiple large UAPI changes at once, this RFC intentionally keeps the
+scope focused on timeline syncobj submission while keeping the struct
+extensible (sync_op_stride + reserved flags).
 
-diff --git a/drivers/net/wireless/ath/ath11k/core.h b/drivers/net/wireless/ath/ath11k/core.h
-index 145b8905cfa9..1c394de8b365 100644
---- a/drivers/net/wireless/ath/ath11k/core.h
-+++ b/drivers/net/wireless/ath/ath11k/core.h
-@@ -395,9 +395,11 @@ struct ath11k_vif {
- 
- 	bool is_started;
- 	bool is_up;
-+	bool cac_running;
- 	bool ftm_responder;
- 	bool spectral_enabled;
- 	bool ps;
-+	struct cfg80211_chan_def ap_chandef;
- 	u32 aid;
- 	u8 bssid[ETH_ALEN];
- 	struct cfg80211_bitrate_mask bitrate_mask;
-@@ -691,6 +693,8 @@ struct ath11k {
- 	} mac;
- 
- 	unsigned long dev_flags;
-+	u32 cac_freq;
-+	u32 cac_center_freq1;
- 	unsigned int filter_flags;
- 	unsigned long monitor_flags;
- 	u32 min_tx_power;
-diff --git a/drivers/net/wireless/ath/ath11k/mac.c b/drivers/net/wireless/ath/ath11k/mac.c
-index 1a237adaa37d..cdd0b4a1d931 100644
---- a/drivers/net/wireless/ath/ath11k/mac.c
-+++ b/drivers/net/wireless/ath/ath11k/mac.c
-@@ -6758,6 +6758,33 @@ static int ath11k_mac_op_start(struct ieee80211_hw *hw)
- 	return ret;
- }
- 
-+static void ath11k_mac_recalc_cac_state(struct ath11k *ar)
-+{
-+	const struct cfg80211_chan_def *cac_chandef;
-+	struct ath11k_vif *arvif;
-+	u32 cac_center_freq1 = 0;
-+	u32 cac_freq = 0;
-+
-+	lockdep_assert_held(&ar->conf_mutex);
-+
-+	list_for_each_entry(arvif, &ar->arvifs, list) {
-+		if (!arvif->cac_running)
-+			continue;
-+
-+		cac_chandef = &arvif->ap_chandef;
-+		cac_freq = cac_chandef->chan->center_freq;
-+		cac_center_freq1 = cac_chandef->center_freq1;
-+		break;
-+	}
-+
-+	WRITE_ONCE(ar->cac_freq, cac_freq);
-+	WRITE_ONCE(ar->cac_center_freq1, cac_center_freq1);
-+	if (cac_freq)
-+		set_bit(ATH11K_CAC_RUNNING, &ar->dev_flags);
-+	else
-+		clear_bit(ATH11K_CAC_RUNNING, &ar->dev_flags);
-+}
-+
- static void ath11k_mac_op_stop(struct ieee80211_hw *hw, bool suspend)
- {
- 	struct ath11k *ar = hw->priv;
-@@ -6773,7 +6800,6 @@ static void ath11k_mac_op_stop(struct ieee80211_hw *hw, bool suspend)
- 		ath11k_err(ar->ab, "failed to clear rx_filter for monitor status ring: (%d)\n",
- 			   ret);
- 
--	clear_bit(ATH11K_CAC_RUNNING, &ar->dev_flags);
- 	ar->state = ATH11K_STATE_OFF;
- 	mutex_unlock(&ar->conf_mutex);
- 
-@@ -7664,6 +7690,11 @@ ath11k_mac_vdev_start_restart(struct ath11k_vif *arvif,
- 	if (!restart)
- 		ar->num_started_vdevs++;
- 
-+	if (arvif->vdev_type == WMI_VDEV_TYPE_AP)
-+		arvif->ap_chandef = *chandef;
-+	else
-+		memset(&arvif->ap_chandef, 0, sizeof(arvif->ap_chandef));
-+
- 	ath11k_dbg(ab, ATH11K_DBG_MAC,  "vdev %pM started, vdev_id %d\n",
- 		   arvif->vif->addr, arvif->vdev_id);
- 
-@@ -7673,9 +7704,11 @@ ath11k_mac_vdev_start_restart(struct ath11k_vif *arvif,
- 	 * during CAC.
- 	 */
- 	/* TODO Set the flag for other interface types as required */
--	if (arvif->vdev_type == WMI_VDEV_TYPE_AP && ctx->radar_enabled &&
--	    cfg80211_chandef_dfs_usable(ar->hw->wiphy, chandef)) {
--		set_bit(ATH11K_CAC_RUNNING, &ar->dev_flags);
-+	arvif->cac_running = arvif->vdev_type == WMI_VDEV_TYPE_AP &&
-+			     ctx->radar_enabled &&
-+			     cfg80211_chandef_dfs_usable(ar->hw->wiphy, chandef);
-+	ath11k_mac_recalc_cac_state(ar);
-+	if (arvif->cac_running) {
- 		dfs_cac_time = cfg80211_chandef_dfs_cac_time(ar->hw->wiphy,
- 							     chandef);
- 		ath11k_dbg(ab, ATH11K_DBG_MAC,
-@@ -7720,15 +7753,16 @@ static int ath11k_mac_vdev_stop(struct ath11k_vif *arvif)
- 	ar->num_started_vdevs--;
- 	ath11k_dbg(ar->ab, ATH11K_DBG_MAC, "vdev %pM stopped, vdev_id %d\n",
- 		   arvif->vif->addr, arvif->vdev_id);
-+	memset(&arvif->ap_chandef, 0, sizeof(arvif->ap_chandef));
- 
--	if (test_bit(ATH11K_CAC_RUNNING, &ar->dev_flags)) {
--		clear_bit(ATH11K_CAC_RUNNING, &ar->dev_flags);
-+err:
-+	if (arvif->cac_running) {
-+		arvif->cac_running = false;
-+		ath11k_mac_recalc_cac_state(ar);
- 		ath11k_dbg(ar->ab, ATH11K_DBG_MAC, "CAC Stopped for vdev %d\n",
- 			   arvif->vdev_id);
- 	}
- 
--	return 0;
--err:
- 	return ret;
- }
- 
-diff --git a/drivers/net/wireless/ath/ath11k/wmi.c b/drivers/net/wireless/ath/ath11k/wmi.c
-index 38c91b92ad6b..3c423bbaa574 100644
---- a/drivers/net/wireless/ath/ath11k/wmi.c
-+++ b/drivers/net/wireless/ath/ath11k/wmi.c
-@@ -8449,9 +8449,21 @@ ath11k_wmi_pdev_csa_switch_count_status_event(struct ath11k_base *ab,
- 	kfree(tb);
- }
- 
-+static void
-+ath11k_wmi_radar_chanctx_iter(struct ieee80211_hw *hw,
-+			      struct ieee80211_chanctx_conf *conf,
-+			      void *data)
-+{
-+	struct ieee80211_chanctx_conf **radar_conf = data;
-+
-+	if (conf->radar_enabled && !*radar_conf)
-+		*radar_conf = conf;
-+}
-+
- static void
- ath11k_wmi_pdev_dfs_radar_detected_event(struct ath11k_base *ab, struct sk_buff *skb)
- {
-+	struct ieee80211_chanctx_conf *radar_conf = NULL;
- 	const void **tb;
- 	const struct wmi_pdev_radar_ev *ev;
- 	struct ath11k *ar;
-@@ -8491,10 +8503,20 @@ ath11k_wmi_pdev_dfs_radar_detected_event(struct ath11k_base *ab, struct sk_buff
- 	ath11k_dbg(ar->ab, ATH11K_DBG_REG, "DFS Radar Detected in pdev %d\n",
- 		   ev->pdev_id);
- 
--	if (ar->dfs_block_radar_events)
-+	if (ar->dfs_block_radar_events) {
- 		ath11k_info(ab, "DFS Radar detected, but ignored as requested\n");
--	else
--		ieee80211_radar_detected(ar->hw, NULL);
-+		goto exit;
-+	}
-+
-+	ieee80211_iter_chan_contexts_atomic(ar->hw,
-+					    ath11k_wmi_radar_chanctx_iter,
-+					    &radar_conf);
-+	if (!radar_conf)
-+		ath11k_warn(ab,
-+			    "radar event freq %u has no radar-enabled chanctx, falling back to global radar notification\n",
-+			    ev->chan_freq);
-+
-+	ieee80211_radar_detected(ar->hw, radar_conf);
- 
- exit:
- 	rcu_read_unlock();
+Before sending a non-RFC v1, feedback on two UAPI questions would be
+very welcome:
+
+1. Is a minimal single-job SUBMIT2 ioctl (reusing jm_ctx_handle and
+   panfrost's existing BO handle list) preferred for JM panfrost, or
+   would maintainers prefer per-BO access flags (READ / WRITE /
+   NO_IMPLICIT_SYNC) and/or multi-job batching folded into SUBMIT2 so
+   we do not need another submit ioctl later?
+2. Is bumping minor 1.7 -> 1.8 and gating Mesa panvk native timeline
+   support on driver version >= 1.8 the preferred discovery mechanism?
+   (Note: if another pending series claims 1.8 first, this can rebase
+   to 1.9.)
+
+Userspace (Mesa panvk)
+----------------------
+
+Companion Draft Mesa MR (2 patches: drm-uapi sync + panvk/jm SUBMIT2
+and threaded QueueWaitIdle support, preserving legacy SUBMIT on
+kernels < 1.8):
+  https://gitlab.freedesktop.org/mesa/mesa/-/merge_requests/47491
+  Branch: https://gitlab.freedesktop.org/Dracen-W/mesa (main)
+
+Testing
+-------
+
+Tested on Xiaomi Redmi Note 9 (merlinx, MT6768, Mali-G52 r1 MC2 /
+Bifrost v7), Arch Linux ARM aarch64, Linux 7.4 (base verified
+byte-for-byte identical to current drm-misc-next):
+
+- Standalone DRM_IOCTL_PANFROST_SUBMIT2 UAPI test: 30/30 passed
+  (driver 1.8, DRM_CAP_SYNCOBJ_TIMELINE == 1, 16 negative validation
+  cases covering EINVAL/E2BIG/EFAULT/ENOENT, and 7 hardware Bifrost v7
+  NULL job submissions covering stride=32 forward-compat, duplicate/
+  out-of-order signal dedup, timeline chaining, and HW DONE status).
+- Standalone Vulkan 1.2 timeline test on debugoptimized panvk
+  (assertions enabled): 11/11 passed, including wait-before-signal
+  triggering VK_QUEUE_SUBMIT_MODE_THREADED + vkQueueWaitIdle(), 0-job
+  multi-wait merge + point-0 skip, mixed binary+timeline+fence,
+  VkEvent trailing empty cmdbuf, and 50-iteration stress loop.
+- Wayland explicit sync rendering (vkcube, vkmark, 1080x1080 fifo,
+  glmark2) verified SUBMIT2 (0x4030644e) + SYNCOBJ_TIMELINE_* active
+  via strace with zero dmesg errors; unpatched Arch vulkan-panfrost
+  26.3.2 verified backward-compatible on the 1.8 kernel.
+
+Note: Patches were prepared with AI assistance and manually audited
+and hardware-tested on Mali-G52.
+
+[1] https://lore.kernel.org/all/20210701091224.3209803-1-boris.brezillon@collabora.com/
+
+Dracen W (2):
+  drm/panfrost: factor out BO lookup and job creation helpers
+  drm/panfrost: add SUBMIT2 ioctl and advertise DRIVER_SYNCOBJ_TIMELINE
+
+ drivers/gpu/drm/panfrost/panfrost_drv.c | 461 +++++++++++++++++++++---
+ include/uapi/drm/panfrost_drm.h         |  98 +++++
+ 2 files changed, 514 insertions(+), 45 deletions(-)
+
 -- 
-2.25.1
+2.54.0 (Apple Git-157)
 
