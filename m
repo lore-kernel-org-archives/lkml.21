@@ -1,72 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.231.139
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417141;
-	b=Om+ULBOWvwzy83FP7ICIH/OFC22cF5/e5mFVv0qsX8XEe13GZGTvP1/CwqdCBkd5zAzM
-	 wCLw7jYnI/dVUCPRPFblYMQqqccvCuWboEpppcJhFDxY8vp96S+Ay1D5IEFp3r1weYFjp
-	 feB7P5JOWU7i3q9c08m2SIBUO9rdLePws/HrsAQVR92JH/t35m9baYjF6LoeQD2L6axuC
-	 Vw3LFM4TtJiP0NvPgD/Fzo2mlMuin9+a/JPI9+qnk++bsw911DbzSiHcH0NYjKAtGVzfQ
-	 bLBiRBhqoHkE9WujTYE52iWDCjsjAGswE3wv7mtmDnsGHYdU7GwC8BGDBOyoi2OqnDQ==
+	t=1797417153;
+	b=Z1gUwzDz2NcmAmKmCDRPhDlMIk5pcf+Lo2PbZpIqZ7KEltBoSbOqWwBjrkYg2QX1+D44
+	 yYos89c871Upilk9UEd50J1WGCpP3LCtmyGYDGD92HcPNpoU4CLAFmqrnWJV4WhfWF9DK
+	 WLhpLfks6C3zG912Lv2J1s3vYX5JQ7KhLlZoQtYlaRmzw29AlrX+iuZmxaHWnc49yHLDE
+	 HxDyGRNdSkwigFsj4GHyEcNcIRin0Pf3360PAzbiEJXt6NFEQP+KQtMx1OkR51Do5H6lU
+	 8GPPK7ShO224XZvTuA7eDTAIsbodCXwoTDg4T8YsqP98ZCeF/3P1QZb9eMMnmWV4KFw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417141;
-	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
-	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=SlZIHWEMN1FQtdD5xmAouPkzWiQND2QmTQ8CEinY1dM=;
-	b=X2bd5QGO+SlUrDaBUJ5W/lHYNzrsxc31L4QCevEOLqKysA6QIRwPKTQ7mg/Uud3btkCB
-	 4M1LaVa6EBCnqYUkO/4I8gW5b1gyejtH8kkBkChnk2IuC9i2P6wojxCIpeA2A+A0bffK1
-	 GUG5B803ScY3PCzmqBIqw0U9F4kfNLAFQ7sYGH+CB58ySwEVG3d/AOMckBwGexM7cXc5y
-	 1pQZyTGhF2IVNqZJ3gqQXDKEcxsftDj9TmjQkCN0DWrLVxHRJtnqKsLWMJX9FdmeUV3F+
-	 8utmpsjHPV8EmmYY7raBu8hbOFZ8b/VX2GpD0z0oecHdkvlDmbaTlFAs08B+mtnyo3Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417153;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=327hEtYOYZZf5GU5mQ6vBn3Glv4VHjhmiZmiO7nXpx4=;
+	b=tNwLC90DWlgL/YU38WPq6ULCK5JY3c5Sg13fLZnOYvYznNwW4kvWhlLjiNaTFNDUL8fr
+	 +NXU2paxDq3DYgCxqLkgTsZEBoSfUwoYrKDzgUcoCGihtBudZZjyaAHdv3cR0eECoRboi
+	 gyj4GErWLUY85zmTNTb55lLIk73r3eFv1Ri9vin6lbKGo90/WxqfTxbhQxMHlSKZgxjko
+	 5FthD4lhZriVS3BOOv3EKH+qm/ByiRnbfLh5jKnO5JG4YHRWz+32Nt9dhfpTF2Cyrkelr
+	 mrM9YhIdAL3Ny8nu4NRv+qP9thD4UoEoq3sc7xN//3bSvitbc4kLqxedcvE2IiNoyAA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=samba.org;
-	spf=pass smtp.mailfrom=samba.org;
-	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=XTdJ3zFL;
-	arc=none smtp.remote-ip=144.76.82.148
-Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
-	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=74.125.231.139
+Received: from mail-oo2-f11.google.com (mail-oo2-f11.google.com [74.125.231.139])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1E04C606A68B;
-	Wed, 16 Dec 2026 10:32:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 1E04C606A68B
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=XTdJ3zFL
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
-	s=42; h=Message-ID:Date:Cc:To:From;
-	bh=SlZIHWEMN1FQtdD5xmAouPkzWiQND2QmTQ8CEinY1dM=; b=XTdJ3zFLv9OVKf5l0OKK/2mp3D
-	pRkBObSTb5pHf6mtAkI2H0HXVeOlg+fSYyDsuOnvaaBzckTCpLlb7CXAmkZcLWOxBo/mLSjdT4mSv
-	M/RScgsuew+eHIoXq8WVO5vRCIZ9K70QznZpqnf+uq6LFI6VecRtXOhslX2tVe6PviGOlLkiW8QpO
-	YnbIbkaPbTpc1oweDak+jm48YtMXfOHAZYOhx7+IfYwG/PwwFmPEXCv0da23qIEp3Mr4nvrOpo+NV
-	N888x5Ogp6rLvbdkf77UaHn2pWI57Y3wJgZB9w1IKtR1y1D2gpiNIQg9I2FoFc8SwVD9pSsUQsnVz
-	6jLEDJOEzc+2NJjNQTRBrQmd2ONiQhvpePRoIOHZvPX42ePOuoE5dsGh7m17fUi5JC+AjqiPGjblB
-	ooyOMmQUiUSORW2iLV7fYWFdWH1duEeYncMwnwxGGyHUn21Bzgr+44yycUuF144YQS4KMVU/UDSjW
-	gNcWRNO2MyASEQRmcp3h7wlj;
-Received: from [127.0.0.2] (localhost [127.0.0.1])
-	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
-	(Exim)
-	id 1xdmIs-00000003Wr1-28Do;
-	Wed, 16 Dec 2026 10:32:13 +0000
-From: Stefan Metzmacher <metze@samba.org>
-To: linux-cifs@vger.kernel.org,
-	samba-technical@lists.samba.org
-Cc: metze@samba.org,
-	stable@vger.kernel.org,
-	Aurelien Aptel <aaptel@nvidia.com>,
-	Paulo Alcantara <pc@manguebit.org>,
-	Namjae Jeon <linkinjeon@kernel.org>,
-	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
-	Shyam Prasad N <sprasad@microsoft.com>,
-	Tom Talpey <tom@talpey.com>,
-	Bharath SM <bharathsm@microsoft.com>,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH v8 16/23] smb: client: let cifs_pick_channel() return the channel server with a reference
-Date: Wed, 16 Dec 2026 11:29:35 +0100
-Message-ID: <c522f40c4c8bd63c540a58639797d86c8d2af34b.1797416283.git.metze@samba.org>
-X-Mailer: git-send-email 2.43.0
-In-Reply-To: <cover.1797416283.git.metze@samba.org>
-References: <cover.1797416283.git.metze@samba.org>
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E19A8606A321
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:32:32 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E19A8606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oo2-f11.google.com with SMTP id 006d021491bc7-71baaabbbb1so489927eaf.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:32:32 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797417152; x=1798021952;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=327hEtYOYZZf5GU5mQ6vBn3Glv4VHjhmiZmiO7nXpx4=;
+        b=bNf9bvmm3ldt8jms2fLEpsSwr7N38kqF+XVN7sZ+vmHRQPm7gLFv6lsYUjVH6V0QKu
+         XLDcnXGrGTf3uwkb1xnTlEA5vO18n37QwIbf5Of8TLRIp588LdcuqVHuSJ+kGXP/RC6y
+         PSSEBf6WXZIfWz8cHwBkwf2dl1t8DVcGIV45+EmBsIa66kgnLTvm23Y8LuP+2ogK4VIe
+         xggbLWyCHsyO8oI24gXz9suo/lo2Ez5jiNr6CTJyUZdydHGASohtLpidh/W5S0gy6PhW
+         Dr5ODRtjnXui43xJM9X/Z53Yh13axQ3Phgw0w6VPw4hjmqWIkjapKvxoH9xFVKF5m/T2
+         xxcQ==
+X-Forwarded-Encrypted: i=1; AL+hErGZ5GZqIacAs8N3Xrxw40/mrh93u+2/jd6s/iNd5n0l6yC1qkSM6Opoq2udGxKGixYfwp0PN4r2nEuwiI8=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG2hp3qLvUCsbzATI6gKX5YUXCUwF4F6dtZ7WHkn9Q6Wr5ETpbh
+	3E83ZAw2cnrfEW29olIDVcHtteYmJuY9VwGpQw3XPwkTumwy2Pm13AV8vHTFbjSz+qBKYlPCCS6
+	OiPw7Jx3qCEOgLKjYrBT+64ORo8LQyaj0zCYNEDKHYGYZ4GgBpwFTD6TuTSU=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -76,722 +58,439 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+X-Received: by 2002:a05:6820:1345:b0:6da:9dae:a2a with SMTP id
+ 006d021491bc7-71f6a6f02b4mr1928536eaf.55.1797417151878; Wed, 16 Dec 2026
+ 02:32:31 -0800 (PST)
+Date: Wed, 16 Dec 2026 02:32:31 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b2268bf.4d0c2b3a.33b95a.0004.GAE@google.com>
+Subject: [syzbot] [ocfs2?] [nbd?] possible deadlock in ocfs2_read_blocks (3)
+From: syzbot <syzbot+371d4f1101c757fd93f9@syzkaller.appspotmail.com>
+To: axboe@kernel.dk, edumazet@google.com, heming.zhao@suse.com, 
+	jlbec@evilplan.org, josef@toxicpanda.com, joseph.qi@linux.alibaba.com, 
+	kartikey406@gmail.com, linux-block@vger.kernel.org, 
+	linux-kernel@vger.kernel.org, mark@fasheh.com, nbd@other.debian.org, 
+	ocfs2-devel@lists.linux.dev, syzkaller-bugs@googlegroups.com
+Content-Type: text/plain; charset="UTF-8"
 
-cifs_pick_channel() returns the server of a channel without a
-reference, only protected by the srv_count the session holds for the
-channel. The callers keep using it, e.g. across the back-off before a
-replay or a wait for the reconnect, and the netfs read and write
-subrequests keep it in rdata->server and wdata->server. When the
-channel is removed meanwhile, e.g. if the server doesn't support
-multichannel anymore after a reconnect, the server struct can be freed
-while it's still used.
+Hello,
 
-Take a reference in cifs_pick_channel() under ses->chan_lock, which
-also protects the removal of a channel, and drop it when the server
-isn't used anymore:
+syzbot found the following issue on:
 
-  - The callers with a local server variable use the new
-    __free(cifs_put_channel) cleanup, and cifs_repick_channel() at the
-    start of each replay pass, which drops the reference of the
-    previous pass.
+HEAD commit:    0c2bc7e77f8a Linux 7.4-rc7
+git tree:       upstream
+console output: https://syzkaller.appspot.com/x/log.txt?x=12f7dd6d580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=241ed059340ca5cc
+dashboard link: https://syzkaller.appspot.com/bug?extid=371d4f1101c757fd93f9
+compiler:       Debian clang version 22.1.8 (1~deb13u5), Debian LLD 22.1.8
 
-  - The netfs subrequests use cifs_repick_channel() in
-    cifs_prepare_read() and cifs_prepare_write(), which are called
-    again for a retry, and cifs_free_subrequest() drops the reference.
+Unfortunately, I don't have any reproducer for this issue yet.
 
-  - SMB2_read() and SMB2_write() only pick a channel if the caller
-    didn't set io_parms->server, they hold that reference for the
-    call and reset io_parms->server afterwards.
+Downloadable assets:
+disk image: https://storage.googleapis.com/syzbot-assets/f97113262c7d/disk-0c2bc7e7.raw.xz
+vmlinux: https://storage.googleapis.com/syzbot-assets/5479149eb6d2/vmlinux-0c2bc7e7.xz
+kernel image: https://storage.googleapis.com/syzbot-assets/d36decea9ee8/bzImage-0c2bc7e7.xz
 
-This is also a prerequisite for "smb: client: use
-cifs_server_wait_for_exit_ms() for the replay back-off", so it carries
-the Fixes tag of that patch as well.
+The issue was bisected by AI to:
 
-Fixes: 5f68ea4aa98b ("cifs: multichannel: move channel selection in function")
-Fixes: 4f1fffa23769 ("cifs: commands that are retried should have replay flag set")
-Cc: stable@vger.kernel.org
-Cc: Aurelien Aptel <aaptel@nvidia.com>
-Cc: Paulo Alcantara <pc@manguebit.org>
-Cc: Namjae Jeon <linkinjeon@kernel.org>
-Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
-Cc: Shyam Prasad N <sprasad@microsoft.com>
-Cc: Tom Talpey <tom@talpey.com>
-Cc: Bharath SM <bharathsm@microsoft.com>
-Cc: linux-cifs@vger.kernel.org
-Cc: samba-technical@lists.samba.org
-Cc: linux-kernel@vger.kernel.org
-Signed-off-by: Stefan Metzmacher <metze@samba.org>
+commit 9280e6edf65662b6aafc8b704ad065b54c08b519
+Author: Deepanshu Kartikey <kartikey406@gmail.com>
+Date:   Sun Jun 21 23:52:55 2026 +0000
+
+    nbd: don't warn when reclassifying a busy socket lock
+
+reasoning:      https://syzkaller.appspot.com/ai_job?id=1252b022-e717-4145-a100-954311b327b8
+
+AI-generated root cause summary:
+Lockdep reports a 13-step circular locking dependency during `ocfs2_mknod()`
+when `ocfs2_read_blocks()` acquires `&oi->ip_io_mutex` while holding
+`&journal->j_trans_barrier`, which is actually ocfs2's normal lock order. The
+reverse path exists only because `dquot->dq_lock` shares a single lockdep class
+across all filesystems while `ext4` (`ext4_release_dquot()`) orders `sb_internal
+-> dq_lock` and `ocfs2` (`ocfs2_acquire_dquot()`) orders `dq_lock ->
+sb_internal`, combined with `nbd` linking block queue I/O to `sk_lock-AF_INET`
+and `mm->mmap_lock`. Because a `struct dquot` is bound to a single superblock
+and cannot cross between ext4 and ocfs2, this cycle is a lockdep false positive
+rather than a real runtime deadlock.
+
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=371d4f1101c757fd93f9
+
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+371d4f1101c757fd93f9@syzkaller.appspotmail.com
+
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: 9280e6edf656 ("nbd: don't warn when reclassifying a busy socket lock")
+
+JBD2: Ignoring recovery information on journal
+ocfs2: Mounting device (7,4) on (node local, slot 0) with ordered data mode.
+======================================================
+WARNING: possible circular locking dependency detected
+syzkaller #0 Tainted: G             L     
+------------------------------------------------------
+syz.4.3608/17839 is trying to acquire lock:
+ffff88804fd23fd0 (&oi->ip_io_mutex){+.+.}-{4:4}, at: ocfs2_read_blocks+0x1ef/0x14c0 fs/ocfs2/buffer_head_io.c:231
+
+but task is already holding lock:
+ffff8880535bc4e0 (&journal->j_trans_barrier){.+.+}-{4:4}, at: ocfs2_start_trans+0x3a9/0x6f0 fs/ocfs2/journal.c:379
+
+which lock already depends on the new lock.
+
+
+the existing dependency chain (in reverse order) is:
+
+-> #12 (&journal->j_trans_barrier){.+.+}-{4:4}:
+       down_read+0x45/0x320 kernel/locking/rwsem.c:1574
+       ocfs2_start_trans+0x3a9/0x6f0 fs/ocfs2/journal.c:379
+       ocfs2_block_group_alloc fs/ocfs2/suballoc.c:801 [inline]
+       ocfs2_reserve_suballoc_bits+0x7b7/0x4850 fs/ocfs2/suballoc.c:950
+       ocfs2_reserve_new_metadata_blocks+0x415/0x9a0 fs/ocfs2/suballoc.c:1100
+       ocfs2_expand_inline_dir fs/ocfs2/dir.c:3037 [inline]
+       ocfs2_extend_dir+0xd35/0x4b60 fs/ocfs2/dir.c:3399
+       ocfs2_prepare_dir_for_insert+0x339d/0x51a0 fs/ocfs2/dir.c:4517
+       ocfs2_mknod+0x864/0x2190 fs/ocfs2/namei.c:298
+       ocfs2_mkdir+0x180/0x430 fs/ocfs2/namei.c:661
+       vfs_mkdir+0x411/0x660 fs/namei.c:5428
+       filename_mkdirat+0x284/0x550 fs/namei.c:5461
+       __do_sys_mkdirat fs/namei.c:5482 [inline]
+       __se_sys_mkdirat+0x35/0x150 fs/namei.c:5479
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #11 (sb_internal#4){.+.+}-{0:0}:
+       percpu_down_read_internal include/linux/percpu-rwsem.h:53 [inline]
+       percpu_down_read_freezable include/linux/percpu-rwsem.h:83 [inline]
+       __sb_start_write include/linux/fs/super.h:19 [inline]
+       sb_start_intwrite include/linux/fs/super.h:177 [inline]
+       ocfs2_start_trans+0x2a7/0x6f0 fs/ocfs2/journal.c:377
+       ocfs2_simple_size_update+0xd6/0x4a0 fs/ocfs2/file.c:343
+       ocfs2_extend_local_quota_file fs/ocfs2/quota_local.c:1161 [inline]
+       ocfs2_create_local_dquot+0x6e1/0x1aa0 fs/ocfs2/quota_local.c:1267
+       ocfs2_acquire_dquot+0x82c/0xb70 fs/ocfs2/quota_global.c:897
+       dqget+0x725/0xbd0 fs/quota/dquot.c:1018
+       ocfs2_setattr+0xc48/0x1d60 fs/ocfs2/file.c:1270
+       notify_change+0xbba/0xea0 fs/attr.c:556
+       chown_common+0x45e/0x6e0 fs/open.c:825
+       vfs_fchown fs/open.c:890 [inline]
+       ksys_fchown+0xe9/0x160 fs/open.c:902
+       __do_sys_fchown fs/open.c:907 [inline]
+       __se_sys_fchown fs/open.c:905 [inline]
+       __x64_sys_fchown+0x7a/0x90 fs/open.c:905
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #10 (&dquot->dq_lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       dquot_release+0x66/0x610 fs/quota/dquot.c:559
+       ext4_release_dquot+0x3eb/0x6c0 fs/ext4/ext4_jbd2.h:-1
+       quota_release_workfn+0x36a/0x5f0 fs/quota/dquot.c:883
+       process_one_work kernel/workqueue.c:3512 [inline]
+       process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3595
+       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3676
+       kthread+0x38b/0x480 kernel/kthread.c:436
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #9 (sb_internal){++++}-{0:0}:
+       percpu_down_write+0x4f/0x330 kernel/locking/percpu-rwsem.c:232
+       sb_wait_write fs/super.c:1977 [inline]
+       freeze_super+0x8d9/0x11c0 fs/super.c:2260
+       fs_super_freeze fs/super.c:1452 [inline]
+       fs_bdev_freeze+0x29c/0x500 fs/super.c:1530
+       bdev_freeze+0x14f/0x2f0 block/bdev.c:318
+       ext4_force_shutdown+0x2d8/0x540 fs/ext4/ioctl.c:835
+       ext4_ioctl_shutdown fs/ext4/ioctl.c:878 [inline]
+       __ext4_ioctl fs/ext4/ioctl.c:1915 [inline]
+       ext4_ioctl+0x24d3/0x4ba0 fs/ext4/ioctl.c:1959
+       vfs_ioctl fs/ioctl.c:52 [inline]
+       __do_sys_ioctl fs/ioctl.c:598 [inline]
+       __se_sys_ioctl+0xfc/0x170 fs/ioctl.c:584
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #8 (sb_pagefaults){++++}-{0:0}:
+       percpu_down_read_internal include/linux/percpu-rwsem.h:53 [inline]
+       percpu_down_read_freezable include/linux/percpu-rwsem.h:83 [inline]
+       __sb_start_write+0x5d/0x1e0 include/linux/fs/super.h:19
+       sb_start_pagefault include/linux/fs/super.h:159 [inline]
+       ext4_page_mkwrite+0x1fe/0x1470 fs/ext4/inode.c:7991
+       do_page_mkwrite+0x147/0x310 mm/memory.c:3908
+       do_shared_fault mm/memory.c:6215 [inline]
+       do_fault mm/memory.c:6277 [inline]
+       do_pte_missing+0x70f/0x3570 mm/memory.c:4800
+       handle_pte_fault mm/memory.c:6692 [inline]
+       __handle_mm_fault mm/memory.c:6844 [inline]
+       handle_mm_fault+0x1807/0x2f80 mm/memory.c:7011
+       do_user_addr_fault+0x7f6/0x1480 arch/x86/mm/fault.c:1394
+       handle_page_fault arch/x86/mm/fault.c:1483 [inline]
+       exc_page_fault+0x6a/0xc0 arch/x86/mm/fault.c:1536
+       asm_exc_page_fault+0x26/0x30 arch/x86/include/asm/idtentry.h:595
+
+-> #7 (&mm->mmap_lock){++++}-{4:4}:
+       __might_fault+0xcb/0x130 mm/memory.c:7602
+       _copy_from_iter+0x100/0x1680 lib/iov_iter.c:271
+       copy_from_iter include/linux/uio.h:236 [inline]
+       copy_from_iter_full include/linux/uio.h:253 [inline]
+       skb_do_copy_data_nocache include/net/sock.h:2346 [inline]
+       skb_copy_to_page_nocache include/net/sock.h:2372 [inline]
+       tcp_sendmsg_locked+0x244e/0x57c0 net/ipv4/tcp.c:1324
+       tcp_sendmsg+0x2f/0x50 net/ipv4/tcp.c:1467
+       sock_sendmsg_nosec+0x10f/0x190 net/socket.c:799
+       __sock_sendmsg net/socket.c:816 [inline]
+       sock_write_iter+0x2de/0x3e0 net/socket.c:1267
+       new_sync_write fs/read_write.c:575 [inline]
+       vfs_write+0x612/0xba0 fs/read_write.c:667
+       ksys_write+0x150/0x270 fs/read_write.c:719
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #6 (sk_lock-AF_INET){+.+.}-{0:0}:
+       lock_sock_nested+0x41/0x100 net/core/sock.c:3914
+       lock_sock include/net/sock.h:1717 [inline]
+       inet_shutdown+0x6a/0x390 net/ipv4/af_inet.c:913
+       nbd_mark_nsock_dead+0x2cb/0x550 drivers/block/nbd.c:319
+       recv_work+0x1d14/0x1e30 drivers/block/nbd.c:1030
+       process_one_work kernel/workqueue.c:3512 [inline]
+       process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3595
+       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3676
+       kthread+0x38b/0x480 kernel/kthread.c:436
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #5 (&nsock->tx_lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       nbd_handle_cmd drivers/block/nbd.c:1143 [inline]
+       nbd_queue_rq+0x373/0xff0 drivers/block/nbd.c:1207
+       blk_mq_dispatch_rq_list+0x499/0x1990 block/blk-mq.c:2141
+       __blk_mq_do_dispatch_sched block/blk-mq-sched.c:168 [inline]
+       blk_mq_do_dispatch_sched block/blk-mq-sched.c:182 [inline]
+       __blk_mq_sched_dispatch_requests+0xd36/0x1580 block/blk-mq-sched.c:307
+       blk_mq_sched_dispatch_requests+0xd7/0x190 block/blk-mq-sched.c:329
+       blk_mq_run_work_fn+0x167/0x2f0 block/blk-mq.c:2556
+       process_one_work kernel/workqueue.c:3512 [inline]
+       process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3595
+       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3676
+       kthread+0x38b/0x480 kernel/kthread.c:436
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #4 (&cmd->lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       nbd_queue_rq+0xc1/0xff0 drivers/block/nbd.c:1199
+       blk_mq_dispatch_rq_list+0x499/0x1990 block/blk-mq.c:2141
+       __blk_mq_do_dispatch_sched block/blk-mq-sched.c:168 [inline]
+       blk_mq_do_dispatch_sched block/blk-mq-sched.c:182 [inline]
+       __blk_mq_sched_dispatch_requests+0xd36/0x1580 block/blk-mq-sched.c:307
+       blk_mq_sched_dispatch_requests+0xd7/0x190 block/blk-mq-sched.c:329
+       blk_mq_run_work_fn+0x167/0x2f0 block/blk-mq.c:2556
+       process_one_work kernel/workqueue.c:3512 [inline]
+       process_scheduled_works+0xc5d/0x1650 kernel/workqueue.c:3595
+       worker_thread+0xa47/0xfb0 kernel/workqueue.c:3676
+       kthread+0x38b/0x480 kernel/kthread.c:436
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #3 (set->srcu){.+.+}-{0:0}:
+       srcu_lock_sync include/linux/srcu.h:261 [inline]
+       __synchronize_srcu+0xca/0x2f0 kernel/rcu/srcutree.c:1662
+       elevator_switch+0x1e8/0x7b0 block/elevator.c:576
+       elevator_change+0x2fa/0x480 block/elevator.c:681
+       elevator_set_default+0x375/0x440 block/elevator.c:754
+       blk_register_queue+0x404/0x4f0 block/blk-sysfs.c:992
+       __add_disk+0x6b8/0xdb0 block/genhd.c:531
+       add_disk_fwnode+0x100/0x3a0 block/genhd.c:600
+       add_disk include/linux/blkdev.h:799 [inline]
+       nbd_dev_add+0x733/0xb60 drivers/block/nbd.c:2027
+       nbd_init+0x168/0x1f0 drivers/block/nbd.c:2744
+       do_one_initcall+0x250/0x870 init/main.c:1432
+       do_initcall_level+0x10a/0x1a0 init/main.c:1494
+       do_initcalls+0x59/0xa0 init/main.c:1510
+       kernel_init_freeable+0x29d/0x3e0 init/main.c:1745
+       kernel_init+0x22/0x1d0 init/main.c:1635
+       ret_from_fork+0x514/0xb70 arch/x86/kernel/process.c:158
+       ret_from_fork_asm+0x1a/0x30 arch/x86/entry/entry_64.S:245
+
+-> #2 (&q->elevator_lock){+.+.}-{4:4}:
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       elevator_change+0x1af/0x480 block/elevator.c:679
+       elv_iosched_store+0x50e/0x630 block/elevator.c:831
+       queue_attr_store+0x207/0x2b0 block/blk-sysfs.c:906
+       kernfs_fop_write_iter+0x41f/0x610 fs/kernfs/file.c:351
+       new_sync_write fs/read_write.c:575 [inline]
+       vfs_write+0x612/0xba0 fs/read_write.c:667
+       ksys_write+0x150/0x270 fs/read_write.c:719
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #1 (&q->q_usage_counter(io)#17){++++}-{0:0}:
+       bio_queue_enter block/blk.h:95 [inline]
+       blk_mq_submit_bio+0x7c6/0x2eb0 block/blk-mq.c:3149
+       __submit_bio_noacct_mq block/blk-core.c:755 [inline]
+       submit_bio_noacct_nocheck+0x2fe/0xb80 block/blk-core.c:789
+       ocfs2_read_blocks+0x859/0x14c0 fs/ocfs2/buffer_head_io.c:326
+       ocfs2_read_inode_block_full fs/ocfs2/inode.c:2005 [inline]
+       ocfs2_read_inode_block+0xe0/0x190 fs/ocfs2/inode.c:2017
+       ocfs2_get_clusters+0x341/0xc00 fs/ocfs2/extent_map.c:625
+       ocfs2_extent_map_get_blocks+0x202/0x6a0 fs/ocfs2/extent_map.c:678
+       ocfs2_read_virt_blocks+0x283/0x9c0 fs/ocfs2/extent_map.c:1001
+       ocfs2_read_dir_block fs/ocfs2/dir.c:540 [inline]
+       ocfs2_find_entry_el fs/ocfs2/dir.c:863 [inline]
+       ocfs2_find_entry+0x3d0/0x15f0 fs/ocfs2/dir.c:1274
+       ocfs2_find_files_on_disk+0xe0/0x340 fs/ocfs2/dir.c:2191
+       ocfs2_lookup_ino_from_name+0x52/0x100 fs/ocfs2/dir.c:2213
+       _ocfs2_get_system_file_inode fs/ocfs2/sysfile.c:133 [inline]
+       ocfs2_get_system_file_inode+0x32f/0x810 fs/ocfs2/sysfile.c:110
+       ocfs2_init_global_system_inodes+0x318/0x6e0 fs/ocfs2/super.c:462
+       ocfs2_initialize_super fs/ocfs2/super.c:2217 [inline]
+       ocfs2_fill_super+0x471a/0x6a40 fs/ocfs2/super.c:994
+       get_tree_bdev_flags+0x436/0x500 fs/super.c:1821
+       vfs_get_tree+0x92/0x2a0 fs/super.c:1881
+       fc_mount fs/namespace.c:1282 [inline]
+       do_new_mount_fc fs/namespace.c:3941 [inline]
+       do_new_mount+0x325/0xb00 fs/namespace.c:4017
+       do_mount fs/namespace.c:4381 [inline]
+       __do_sys_mount fs/namespace.c:4608 [inline]
+       __se_sys_mount+0x31d/0x420 fs/namespace.c:4585
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+-> #0 (&oi->ip_io_mutex){+.+.}-{4:4}:
+       check_prev_add kernel/locking/lockdep.c:3209 [inline]
+       check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+       validate_chain kernel/locking/lockdep.c:3952 [inline]
+       __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
+       lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+       __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+       __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+       ocfs2_read_blocks+0x1ef/0x14c0 fs/ocfs2/buffer_head_io.c:231
+       ocfs2_read_block fs/ocfs2/buffer_head_io.h:52 [inline]
+       ocfs2_read_group_descriptor fs/ocfs2/suballoc.c:419 [inline]
+       ocfs2_search_chain+0x2ad/0x1e50 fs/ocfs2/suballoc.c:1931
+       ocfs2_claim_suballoc_bits+0x901/0x1f40 fs/ocfs2/suballoc.c:2135
+       ocfs2_claim_new_inode+0x37b/0x820 fs/ocfs2/suballoc.c:2433
+       ocfs2_mknod_locked+0x10e/0x290 fs/ocfs2/namei.c:639
+       ocfs2_mknod+0x1104/0x2190 fs/ocfs2/namei.c:384
+       ocfs2_create+0x195/0x460 fs/ocfs2/namei.c:677
+       lookup_open+0x102d/0x1ae0 fs/namei.c:4575
+       open_last_lookups fs/namei.c:4774 [inline]
+       path_openat+0x70c/0x20f0 fs/namei.c:5013
+       do_file_open+0x23e/0x4a0 fs/namei.c:5045
+       do_sys_openat2+0x115/0x200 fs/open.c:1443
+       do_sys_open fs/open.c:1449 [inline]
+       __do_sys_openat fs/open.c:1465 [inline]
+       __se_sys_openat fs/open.c:1460 [inline]
+       __x64_sys_openat+0x138/0x170 fs/open.c:1460
+       do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+       do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+       entry_SYSCALL_64_after_hwframe+0x77/0x7f
+
+other info that might help us debug this:
+
+Chain exists of:
+  &oi->ip_io_mutex --> sb_internal#4 --> &journal->j_trans_barrier
+
+ Possible unsafe locking scenario:
+
+       CPU0                    CPU1
+       ----                    ----
+  rlock(&journal->j_trans_barrier);
+                               lock(sb_internal#4);
+                               lock(&journal->j_trans_barrier);
+  lock(&oi->ip_io_mutex);
+
+ *** DEADLOCK ***
+
+locks held by syz.4.3608/17839: 8, on CPU#1:
+ #0: ffff8880520ae478 (sb_writers#24){.+.+}-{0:0}, at: mnt_want_write+0x41/0x90 fs/namespace.c:531
+ #1: ffff88804fd25da0 (&type->i_mutex_dir_key#14){++++}-{4:4}, at: inode_lock include/linux/fs.h:1029 [inline]
+ #1: ffff88804fd25da0 (&type->i_mutex_dir_key#14){++++}-{4:4}, at: lookup_open+0x246/0x1ae0 fs/namei.c:4468
+ #2: ffff88804fd241a0 (&ocfs2_sysfile_lock_key[INODE_ALLOC_SYSTEM_INODE]){+.+.}-{4:4}, at: inode_lock include/linux/fs.h:1029 [inline]
+ #2: ffff88804fd241a0 (&ocfs2_sysfile_lock_key[INODE_ALLOC_SYSTEM_INODE]){+.+.}-{4:4}, at: ocfs2_reserve_suballoc_bits+0x170/0x4850 fs/ocfs2/suballoc.c:904
+ #3: ffff88804fd209a0 (&ocfs2_sysfile_lock_key[EXTENT_ALLOC_SYSTEM_INODE]){+.+.}-{4:4}, at: inode_lock include/linux/fs.h:1029 [inline]
+ #3: ffff88804fd209a0 (&ocfs2_sysfile_lock_key[EXTENT_ALLOC_SYSTEM_INODE]){+.+.}-{4:4}, at: ocfs2_reserve_suballoc_bits+0x170/0x4850 fs/ocfs2/suballoc.c:904
+ #4: ffff88804fd179a0 (&ocfs2_sysfile_lock_key[LOCAL_ALLOC_SYSTEM_INODE]){+.+.}-{4:4}, at: inode_lock include/linux/fs.h:1029 [inline]
+ #4: ffff88804fd179a0 (&ocfs2_sysfile_lock_key[LOCAL_ALLOC_SYSTEM_INODE]){+.+.}-{4:4}, at: ocfs2_reserve_local_alloc_bits+0x11f/0x2680 fs/ocfs2/localalloc.c:636
+ #5: ffff8880520ae668 (sb_internal#4){.+.+}-{0:0}, at: ocfs2_mknod+0xf07/0x2190 fs/ocfs2/namei.c:364
+ #6: ffff8880535bc4e0 (&journal->j_trans_barrier){.+.+}-{4:4}, at: ocfs2_start_trans+0x3a9/0x6f0 fs/ocfs2/journal.c:379
+ #7: ffff88807b572950 (jbd2_handle#2){.+.+}-{0:0}, at: start_this_handle+0x1fb0/0x21f0 fs/jbd2/transaction.c:444
+
+stack backtrace:
+CPU: 1 UID: 0 PID: 17839 Comm: syz.4.3608 Tainted: G             L      syzkaller #0 PREEMPT(full) 
+Tainted: [L]=SOFTLOCKUP
+Hardware name: Google Google Compute Engine/Google Compute Engine, BIOS Google 11/25/2026
+Call Trace:
+ <TASK>
+ dump_stack_lvl+0xe8/0x150 lib/dump_stack.c:120
+ print_circular_bug+0x2e2/0x300 kernel/locking/lockdep.c:2087
+ check_noncircular+0x12f/0x150 kernel/locking/lockdep.c:2219
+ check_prev_add kernel/locking/lockdep.c:3209 [inline]
+ check_prevs_add kernel/locking/lockdep.c:3328 [inline]
+ validate_chain kernel/locking/lockdep.c:3952 [inline]
+ __lock_acquire+0x164c/0x2de0 kernel/locking/lockdep.c:5288
+ lock_acquire+0x115/0x350 kernel/locking/lockdep.c:5942
+ __mutex_lock_common kernel/locking/mutex.c:646 [inline]
+ __mutex_lock+0x197/0x15a0 kernel/locking/mutex.c:821
+ ocfs2_read_blocks+0x1ef/0x14c0 fs/ocfs2/buffer_head_io.c:231
+ ocfs2_read_block fs/ocfs2/buffer_head_io.h:52 [inline]
+ ocfs2_read_group_descriptor fs/ocfs2/suballoc.c:419 [inline]
+ ocfs2_search_chain+0x2ad/0x1e50 fs/ocfs2/suballoc.c:1931
+ ocfs2_claim_suballoc_bits+0x901/0x1f40 fs/ocfs2/suballoc.c:2135
+ ocfs2_claim_new_inode+0x37b/0x820 fs/ocfs2/suballoc.c:2433
+ ocfs2_mknod_locked+0x10e/0x290 fs/ocfs2/namei.c:639
+ ocfs2_mknod+0x1104/0x2190 fs/ocfs2/namei.c:384
+ ocfs2_create+0x195/0x460 fs/ocfs2/namei.c:677
+ lookup_open+0x102d/0x1ae0 fs/namei.c:4575
+ open_last_lookups fs/namei.c:4774 [inline]
+ path_openat+0x70c/0x20f0 fs/namei.c:5013
+ do_file_open+0x23e/0x4a0 fs/namei.c:5045
+ do_sys_openat2+0x115/0x200 fs/open.c:1443
+ do_sys_open fs/open.c:1449 [inline]
+ __do_sys_openat fs/open.c:1465 [inline]
+ __se_sys_openat fs/open.c:1460 [inline]
+ __x64_sys_openat+0x138/0x170 fs/open.c:1460
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x171/0x540 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f3b4b1a9c99
+Code: ff c3 66 2e 0f 1f 84 00 00 00 00 00 0f 1f 44 00 00 48 89 f8 48 89 f7 48 89 d6 48 89 ca 4d 89 c2 4d 89 c8 4c 8b 4c 24 08 0f 05 <48> 3d 01 f0 ff ff 73 01 c3 48 c7 c1 e8 ff ff ff f7 d8 64 89 01 48
+RSP: 002b:00007f3b4bfe4028 EFLAGS: 00000246 ORIG_RAX: 0000000000000101
+RAX: ffffffffffffffda RBX: 00007f3b4b435fa0 RCX: 00007f3b4b1a9c99
+RDX: 0000000000000042 RSI: 00002000000057c0 RDI: ffffffffffffff9c
+RBP: 00007f3b4b23b203 R08: 0000000000000000 R09: 0000000000000000
+R10: 00000000000001ff R11: 0000000000000246 R12: 0000000000000000
+R13: 00007f3b4b436038 R14: 00007f3b4b435fa0 R15: 00007ffc9c0190c8
+ </TASK>
+
+
 ---
- fs/smb/client/cached_dir.c |   4 +-
- fs/smb/client/cifsproto.h  |  20 +++++++
- fs/smb/client/file.c       |  26 +++++---
- fs/smb/client/link.c       |   4 +-
- fs/smb/client/smb2inode.c  |  11 ++--
- fs/smb/client/smb2ops.c    |  16 ++---
- fs/smb/client/smb2pdu.c    | 119 ++++++++++++++++++++++++-------------
- fs/smb/client/transport.c  |  10 +++-
- 8 files changed, 142 insertions(+), 68 deletions(-)
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
 
-diff --git a/fs/smb/client/cached_dir.c b/fs/smb/client/cached_dir.c
-index 50217f47a0ed..5e0e33d28815 100644
---- a/fs/smb/client/cached_dir.c
-+++ b/fs/smb/client/cached_dir.c
-@@ -138,7 +138,7 @@ int open_cached_dir(unsigned int xid, struct cifs_tcon *tcon,
- 		    bool lookup_only, struct cached_fid **ret_cfid)
- {
- 	struct cifs_ses *ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	struct cifs_open_parms oparms;
- 	struct smb2_create_rsp *o_rsp = NULL;
- 	struct smb2_query_info_rsp *qi_rsp = NULL;
-@@ -174,7 +174,7 @@ int open_cached_dir(unsigned int xid, struct cifs_tcon *tcon,
- 	/* reinitialize for possible replay */
- 	flags = 0;
- 	oplock = SMB2_OPLOCK_LEVEL_II;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	if (!server->ops->new_lease_key)
- 		return smb_EIO(smb_eio_trace_no_lease_key);
-diff --git a/fs/smb/client/cifsproto.h b/fs/smb/client/cifsproto.h
-index effabb1d7550..61c6514f50f3 100644
---- a/fs/smb/client/cifsproto.h
-+++ b/fs/smb/client/cifsproto.h
-@@ -7,6 +7,7 @@
-  */
- #ifndef _CIFSPROTO_H
- #define _CIFSPROTO_H
-+#include <linux/cleanup.h>
- #include <linux/nls.h>
- #include <linux/ctype.h>
- #include "cifsglob.h"
-@@ -283,6 +284,25 @@ struct TCP_Server_Info *cifs_get_tcp_session(struct smb3_fs_context *ctx,
- void cifs_put_tcp_session(struct TCP_Server_Info *server, int from_reconnect);
- void cifs_tcp_server_get(struct TCP_Server_Info *server);
- void cifs_tcp_server_put(struct TCP_Server_Info *server);
-+
-+/* drop the reference of a server cifs_pick_channel() returned */
-+static inline void cifs_put_channel(struct TCP_Server_Info *server)
-+{
-+	if (server)
-+		cifs_tcp_server_put(server);
-+}
-+DEFINE_FREE(cifs_put_channel, struct TCP_Server_Info *, cifs_put_channel(_T))
-+
-+/*
-+ * Drop the reference of the channel server picked before, e.g. by the
-+ * previous pass of a replay loop, and pick one again.
-+ */
-+static inline void cifs_repick_channel(struct TCP_Server_Info **server,
-+				       struct cifs_ses *ses)
-+{
-+	cifs_put_channel(*server);
-+	*server = cifs_pick_channel(ses);
-+}
- void cifs_put_tcon(struct cifs_tcon *tcon, enum smb3_tcon_ref_trace trace);
- 
- void cifs_release_automount_timer(void);
-diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
-index e7ed1ad58f37..91ed012b4972 100644
---- a/fs/smb/client/file.c
-+++ b/fs/smb/client/file.c
-@@ -316,8 +316,9 @@ static void cifs_prepare_write(struct netfs_io_subrequest *subreq)
- 		wdata->have_xid = true;
- 	}
- 
--	server = cifs_pick_channel(tlink_tcon(open_file->tlink)->ses);
--	wdata->server = server;
-+	/* the reference of the channel is dropped by cifs_free_subrequest() */
-+	cifs_repick_channel(&wdata->server, tlink_tcon(open_file->tlink)->ses);
-+	server = wdata->server;
- 	wdata->deferred = false;
- 
- 	if (reprepared) {
-@@ -575,8 +576,9 @@ static int cifs_prepare_read(struct netfs_io_subrequest *subreq)
- 		rdata->have_xid = true;
- 	}
- 
--	server = cifs_pick_channel(tlink_tcon(req->cfile->tlink)->ses);
--	rdata->server = server;
-+	/* the reference of the channel is dropped by cifs_free_subrequest() */
-+	cifs_repick_channel(&rdata->server, tlink_tcon(req->cfile->tlink)->ses);
-+	server = rdata->server;
- 
- 	if (cifs_io_aborted(rdata) ||
- 	    (reprepared && cifs_io_stopped(rdata)))
-@@ -794,6 +796,10 @@ static void cifs_free_subrequest(struct netfs_io_subrequest *subreq)
- 
- 	if (rdata->have_xid)
- 		free_xid(rdata->xid);
-+
-+	/* from cifs_pick_channel() in cifs_prepare_read/write() */
-+	cifs_put_channel(rdata->server);
-+	rdata->server = NULL;
- }
- 
- const struct netfs_request_ops cifs_req_ops = {
-@@ -1721,12 +1727,14 @@ cifs_relock_file(struct cifsFileInfo *cfile)
- 
- static bool reopen_aborted(struct cifs_tcon *tcon, int aborts)
- {
--	struct TCP_Server_Info *server;
-+	if (atomic_read(&tcon->umount_aborts) != aborts) {
-+		struct TCP_Server_Info *server __free(cifs_put_channel) =
-+			cifs_pick_channel(tcon->ses);
- 
--	if (atomic_read(&tcon->umount_aborts) == aborts)
--		return false;
--	server = cifs_pick_channel(tcon->ses);
--	return server && READ_ONCE(server->tcpStatus) == CifsNeedReconnect;
-+		return server && READ_ONCE(server->tcpStatus) == CifsNeedReconnect;
-+	}
-+
-+	return false;
- }
- 
- static int
-diff --git a/fs/smb/client/link.c b/fs/smb/client/link.c
-index e865aeea8dbb..133b9e1bebe8 100644
---- a/fs/smb/client/link.c
-+++ b/fs/smb/client/link.c
-@@ -319,7 +319,7 @@ int smb2_query_mf_symlink(const unsigned int xid,
- 	struct kvec read_iov[2], close_iov;
- 	struct cifsFileInfo *cfile = NULL;
- 	struct smb2_read_rsp *read_rsp;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	int retries = 0, cur_sleep = 0;
- 	struct cifs_io_parms io_parms;
- 	struct smb2_read_req *req;
-@@ -342,7 +342,7 @@ int smb2_query_mf_symlink(const unsigned int xid,
- 	num_rqst	= 0;
- 	req		= NULL;
- 	oplock		= SMB2_OPLOCK_LEVEL_NONE;
--	server		= cifs_pick_channel(tcon->ses);
-+	cifs_repick_channel(&server, tcon->ses);
- 
- 	if (smb3_encryption_required(tcon))
- 		flags |= CIFS_TRANSFORM_REQ;
-diff --git a/fs/smb/client/smb2inode.c b/fs/smb/client/smb2inode.c
-index cc29ff042c56..6a4d9ace9ece 100644
---- a/fs/smb/client/smb2inode.c
-+++ b/fs/smb/client/smb2inode.c
-@@ -222,7 +222,7 @@ static int smb2_compound_op(const unsigned int xid, struct cifs_tcon *tcon,
- 	struct cifs_open_info_data *idata;
- 	struct cifs_ses *ses = tcon->ses;
- 	struct reparse_data_buffer *rbuf;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	int resp_buftype[MAX_COMPOUND];
- 	int retries = 0, cur_sleep = 0;
- 	__u8 delete_pending[8] = {1,};
-@@ -243,7 +243,7 @@ static int smb2_compound_op(const unsigned int xid, struct cifs_tcon *tcon,
- 	flags = 0;
- 	oplock = SMB2_OPLOCK_LEVEL_NONE;
- 	num_rqst = 0;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	vars = kzalloc_obj(*vars);
- 	if (vars == NULL) {
-@@ -1111,7 +1111,7 @@ smb2_unlink(const unsigned int xid, struct cifs_tcon *tcon, const char *name,
- 	struct kvec open_iov[SMB2_CREATE_IOV_SIZE];
- 	__le16 *utf16_path __free(kfree) = NULL;
- 	int retries = 0, cur_sleep = 0;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	struct cifs_open_parms oparms;
- 	struct smb2_create_req *creq;
- 	struct inode *inode = NULL;
-@@ -1132,7 +1132,7 @@ smb2_unlink(const unsigned int xid, struct cifs_tcon *tcon, const char *name,
- 		flags |= CIFS_TRANSFORM_REQ;
- again:
- 	oplock = SMB2_OPLOCK_LEVEL_NONE;
--	server = cifs_pick_channel(tcon->ses);
-+	cifs_repick_channel(&server, tcon->ses);
- 
- 	memset(rqst, 0, sizeof(rqst));
- 	memset(resp_buftype, 0, sizeof(resp_buftype));
-@@ -1277,7 +1277,8 @@ int smb2_rename_path(const unsigned int xid,
- static int clear_tmpfile_attr(const unsigned int xid, struct cifs_tcon *tcon,
- 			      struct inode *inode, const char *full_path)
- {
--	struct TCP_Server_Info *server = cifs_pick_channel(tcon->ses);
-+	struct TCP_Server_Info *server __free(cifs_put_channel) =
-+		cifs_pick_channel(tcon->ses);
- 	struct cifsInodeInfo *cinode = CIFS_I(inode);
- 	FILE_BASIC_INFO fi;
- 
-diff --git a/fs/smb/client/smb2ops.c b/fs/smb/client/smb2ops.c
-index 94f5d180ff69..8003a62bf4ee 100644
---- a/fs/smb/client/smb2ops.c
-+++ b/fs/smb/client/smb2ops.c
-@@ -1213,7 +1213,7 @@ static int smb2_set_ea(const unsigned int xid, struct cifs_tcon *tcon,
- {
- 	struct smb2_compound_vars *vars;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	struct smb_rqst *rqst;
- 	struct kvec *rsp_iov;
- 	__le16 *utf16_path = NULL;
-@@ -1236,7 +1236,7 @@ static int smb2_set_ea(const unsigned int xid, struct cifs_tcon *tcon,
- 	used_len = 0;
- 	flags = CIFS_CP_CREATE_CLOSE_OP;
- 	oplock = SMB2_OPLOCK_LEVEL_NONE;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	if (smb3_encryption_required(tcon))
- 		flags |= CIFS_TRANSFORM_REQ;
-@@ -1612,7 +1612,7 @@ smb2_ioctl_query_info(const unsigned int xid,
- 	struct smb_rqst *rqst;
- 	struct kvec *rsp_iov;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	char __user *arg = (char __user *)p;
- 	struct smb_query_info qi;
- 	struct smb_query_info __user *pqi;
-@@ -1636,7 +1636,7 @@ smb2_ioctl_query_info(const unsigned int xid,
- 	buffer = NULL;
- 	flags = CIFS_CP_CREATE_CLOSE_OP;
- 	oplock = SMB2_OPLOCK_LEVEL_NONE;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	vars = kzalloc_obj(*vars, GFP_ATOMIC);
- 	if (vars == NULL)
-@@ -2613,14 +2613,14 @@ smb2_query_dir_first(const unsigned int xid, struct cifs_tcon *tcon,
- 	struct cifs_open_parms oparms;
- 	struct smb2_query_directory_rsp *qd_rsp = NULL;
- 	struct smb2_create_rsp *op_rsp = NULL;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	int retries = 0, cur_sleep = 0;
- 
- replay_again:
- 	/* reinitialize for possible replay */
- 	flags = 0;
- 	oplock = SMB2_OPLOCK_LEVEL_NONE;
--	server = cifs_pick_channel(tcon->ses);
-+	cifs_repick_channel(&server, tcon->ses);
- 
- 	utf16_path = cifs_convert_path_to_utf16(path, cifs_sb);
- 	if (!utf16_path)
-@@ -2978,7 +2978,7 @@ smb2_query_info_compound(const unsigned int xid, struct cifs_tcon *tcon,
- {
- 	struct smb2_compound_vars *vars;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	int flags = CIFS_CP_CREATE_CLOSE_OP;
- 	struct smb_rqst *rqst;
- 	int resp_buftype[3];
-@@ -2996,7 +2996,7 @@ smb2_query_info_compound(const unsigned int xid, struct cifs_tcon *tcon,
- 	cfid = NULL;
- 	flags = CIFS_CP_CREATE_CLOSE_OP;
- 	oplock = SMB2_OPLOCK_LEVEL_NONE;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	if (!path)
- 		path = "";
-diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
-index 8d6c11099f6a..eaafcc53ab68 100644
---- a/fs/smb/client/smb2pdu.c
-+++ b/fs/smb/client/smb2pdu.c
-@@ -2177,7 +2177,8 @@ int SMB2_tcon(const unsigned int xid, struct cifs_ses *ses, const char *tree,
- 	__le16 *unc_path = NULL;
- 	int flags = 0;
- 	unsigned int total_len;
--	struct TCP_Server_Info *server = cifs_pick_channel(ses);
-+	struct TCP_Server_Info *server __free(cifs_put_channel) =
-+		cifs_pick_channel(ses);
- 
- 	cifs_dbg(FYI, "TCON\n");
- 
-@@ -2318,7 +2319,8 @@ SMB2_tdis(const unsigned int xid, struct cifs_tcon *tcon)
- 	struct smb2_tree_disconnect_req *req; /* response is trivial */
- 	int rc = 0;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server = cifs_pick_channel(ses);
-+	struct TCP_Server_Info *server __free(cifs_put_channel) =
-+		cifs_pick_channel(ses);
- 	int flags = 0;
- 	unsigned int total_len;
- 	struct kvec iov[1];
-@@ -3007,7 +3009,7 @@ int smb311_posix_mkdir(const unsigned int xid, struct inode *inode,
- 	int flags = 0;
- 	unsigned int total_len;
- 	__le16 *utf16_path = NULL;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	int retries = 0, cur_sleep = 0;
- 
- replay_again:
-@@ -3015,7 +3017,7 @@ int smb311_posix_mkdir(const unsigned int xid, struct inode *inode,
- 	pc_buf = NULL;
- 	flags = 0;
- 	n_iov = 2;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	cifs_dbg(FYI, "mkdir\n");
- 
-@@ -3370,7 +3372,7 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
- 	struct smb2_create_rsp *rsp = NULL;
- 	struct cifs_tcon *tcon = oparms->tcon;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	struct kvec iov[SMB2_CREATE_IOV_SIZE];
- 	struct kvec rsp_iov = {NULL, 0};
- 	int resp_buftype = CIFS_NO_BUFFER;
-@@ -3392,7 +3394,7 @@ SMB2_open(const unsigned int xid, struct cifs_open_parms *oparms, __le16 *path,
- 	resp_buftype = CIFS_NO_BUFFER;
- 	memset(&rsp_iov, 0, sizeof(rsp_iov));
- 	flags = 0;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 	/* reissue the same create: a durable reconnect clears ->reconnect */
- 	oparms->disposition = disp;
- 	oparms->reconnect = reconnect;
-@@ -3639,7 +3641,7 @@ SMB2_ioctl(const unsigned int xid, struct cifs_tcon *tcon, u64 persistent_fid,
- 	struct smb_rqst rqst;
- 	struct smb2_ioctl_rsp *rsp = NULL;
- 	struct cifs_ses *ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	struct kvec iov[SMB2_IOCTL_IOV_SIZE];
- 	struct kvec rsp_iov = {NULL, 0};
- 	int resp_buftype = CIFS_NO_BUFFER;
-@@ -3659,7 +3661,7 @@ SMB2_ioctl(const unsigned int xid, struct cifs_tcon *tcon, u64 persistent_fid,
- 	resp_buftype = CIFS_NO_BUFFER;
- 	memset(&rsp_iov, 0, sizeof(rsp_iov));
- 	flags = 0;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	if (!server)
- 		return smb_EIO(smb_eio_trace_null_pointers);
-@@ -3841,7 +3843,7 @@ __SMB2_close(const unsigned int xid, struct cifs_tcon *tcon,
- 	struct smb_rqst rqst;
- 	struct smb2_close_rsp *rsp = NULL;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	struct kvec iov[1];
- 	struct kvec rsp_iov;
- 	int resp_buftype = CIFS_NO_BUFFER;
-@@ -3856,7 +3858,7 @@ __SMB2_close(const unsigned int xid, struct cifs_tcon *tcon,
- 	memset(&rsp_iov, 0, sizeof(rsp_iov));
- 	flags = 0;
- 	query_attrs = false;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	cifs_dbg(FYI, "Close\n");
- 
-@@ -4054,7 +4056,7 @@ query_info(const unsigned int xid, struct cifs_tcon *tcon,
- 	int rc = 0;
- 	int resp_buftype = CIFS_NO_BUFFER;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	int flags = 0;
- 	bool allocated = false;
- 	int retries = 0, cur_sleep = 0;
-@@ -4070,7 +4072,7 @@ query_info(const unsigned int xid, struct cifs_tcon *tcon,
- 	memset(&rsp_iov, 0, sizeof(rsp_iov));
- 	flags = 0;
- 	allocated = false;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	if (!server)
- 		return smb_EIO(smb_eio_trace_null_pointers);
-@@ -4237,7 +4239,7 @@ SMB2_change_notify(const unsigned int xid, struct cifs_tcon *tcon,
- 		u32 *plen /* returned data len */)
- {
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	struct smb_rqst rqst;
- 	struct smb2_change_notify_rsp *smb_rsp;
- 	struct kvec iov[1];
-@@ -4252,7 +4254,7 @@ SMB2_change_notify(const unsigned int xid, struct cifs_tcon *tcon,
- 	resp_buftype = CIFS_NO_BUFFER;
- 	memset(&rsp_iov, 0, sizeof(rsp_iov));
- 	flags = 0;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	cifs_dbg(FYI, "change notify\n");
- 	if (!ses || !server)
-@@ -4588,7 +4590,7 @@ SMB2_flush(const unsigned int xid, struct cifs_tcon *tcon, u64 persistent_fid,
- 	struct smb_rqst rqst;
- 	struct kvec iov[1];
- 	struct kvec rsp_iov = {NULL, 0};
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	int resp_buftype = CIFS_NO_BUFFER;
- 	int flags = 0;
- 	int rc = 0;
-@@ -4599,7 +4601,7 @@ SMB2_flush(const unsigned int xid, struct cifs_tcon *tcon, u64 persistent_fid,
- 	resp_buftype = CIFS_NO_BUFFER;
- 	memset(&rsp_iov, 0, sizeof(rsp_iov));
- 	flags = 0;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	cifs_dbg(FYI, "flush\n");
- 	if (!ses || !(ses->server))
-@@ -5036,9 +5038,9 @@ smb2_async_readv(struct cifs_io_subrequest *rdata)
- 	return rc;
- }
- 
--int
--SMB2_read(const unsigned int xid, struct cifs_io_parms *io_parms,
--	  unsigned int *nbytes, char **buf, int *buf_type)
-+static int
-+__SMB2_read(const unsigned int xid, struct cifs_io_parms *io_parms,
-+	    unsigned int *nbytes, char **buf, int *buf_type)
- {
- 	struct smb_rqst rqst;
- 	int resp_buftype, rc;
-@@ -5051,9 +5053,6 @@ SMB2_read(const unsigned int xid, struct cifs_io_parms *io_parms,
- 	int flags = CIFS_LOG_ERROR;
- 	struct cifs_ses *ses = io_parms->tcon->ses;
- 
--	if (!io_parms->server)
--		io_parms->server = cifs_pick_channel(io_parms->tcon->ses);
--
- 	*nbytes = 0;
- 	rc = smb2_new_read_req((void **)&req, &total_len, io_parms, NULL, 0, 0);
- 	if (rc)
-@@ -5142,6 +5141,28 @@ SMB2_read(const unsigned int xid, struct cifs_io_parms *io_parms,
- }
- 
- /*
-+ * If the caller didn't choose a channel in io_parms->server, use one for
-+ * this call only, cifs_pick_channel() returns it with a reference.
-+ */
-+int
-+SMB2_read(const unsigned int xid, struct cifs_io_parms *io_parms,
-+	  unsigned int *nbytes, char **buf, int *buf_type)
-+{
-+	if (!io_parms->server) {
-+		struct TCP_Server_Info *server __free(cifs_put_channel) =
-+			cifs_pick_channel(io_parms->tcon->ses);
-+		int rc;
-+
-+		io_parms->server = server;
-+		rc = __SMB2_read(xid, io_parms, nbytes, buf, buf_type);
-+		io_parms->server = NULL;
-+		return rc;
-+	}
-+
-+	return __SMB2_read(xid, io_parms, nbytes, buf, buf_type);
-+}
-+
-+/*
-  * Check the mid_state and signature on received buffer (if any), and queue the
-  * workqueue completion task.
-  */
-@@ -5474,9 +5495,9 @@ smb2_async_writev(struct cifs_io_subrequest *wdata)
-  * elements with data to write that begins with position 1 in iov array. All
-  * data length is specified by count.
-  */
--int
--SMB2_write(const unsigned int xid, struct cifs_io_parms *io_parms,
--	   unsigned int *nbytes, struct kvec *iov, int n_vec)
-+static int
-+__SMB2_write(const unsigned int xid, struct cifs_io_parms *io_parms,
-+	     unsigned int *nbytes, struct kvec *iov, int n_vec)
- {
- 	struct smb_rqst rqst;
- 	int rc = 0;
-@@ -5493,8 +5514,6 @@ SMB2_write(const unsigned int xid, struct cifs_io_parms *io_parms,
- 	/* reinitialize for possible replay */
- 	flags = 0;
- 	*nbytes = 0;
--	if (!io_parms->server)
--		io_parms->server = cifs_pick_channel(io_parms->tcon->ses);
- 	server = io_parms->server;
- 	if (server == NULL)
- 		return -ECONNABORTED;
-@@ -5578,6 +5597,25 @@ SMB2_write(const unsigned int xid, struct cifs_io_parms *io_parms,
- 	return rc;
- }
- 
-+/* see SMB2_read() for io_parms->server */
-+int
-+SMB2_write(const unsigned int xid, struct cifs_io_parms *io_parms,
-+	   unsigned int *nbytes, struct kvec *iov, int n_vec)
-+{
-+	if (!io_parms->server) {
-+		struct TCP_Server_Info *server __free(cifs_put_channel) =
-+			cifs_pick_channel(io_parms->tcon->ses);
-+		int rc;
-+
-+		io_parms->server = server;
-+		rc = __SMB2_write(xid, io_parms, nbytes, iov, n_vec);
-+		io_parms->server = NULL;
-+		return rc;
-+	}
-+
-+	return __SMB2_write(xid, io_parms, nbytes, iov, n_vec);
-+}
-+
- int posix_info_sid_size(const void *beg, const void *end)
- {
- 	size_t subauth;
-@@ -5900,7 +5938,7 @@ SMB2_query_directory(const unsigned int xid, struct cifs_tcon *tcon,
- 	struct kvec rsp_iov;
- 	int rc = 0;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	int flags = 0;
- 	int retries = 0, cur_sleep = 0;
- 
-@@ -5909,7 +5947,7 @@ SMB2_query_directory(const unsigned int xid, struct cifs_tcon *tcon,
- 	resp_buftype = CIFS_NO_BUFFER;
- 	memset(&rsp_iov, 0, sizeof(rsp_iov));
- 	flags = 0;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	if (!ses || !(ses->server))
- 		return smb_EIO(smb_eio_trace_null_pointers);
-@@ -6041,14 +6079,14 @@ send_set_info(const unsigned int xid, struct cifs_tcon *tcon,
- 	int rc = 0;
- 	int resp_buftype;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	int flags = 0;
- 	int retries = 0, cur_sleep = 0;
- 
- replay_again:
- 	/* reinitialize for possible replay */
- 	flags = 0;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	if (!ses || !server)
- 		return smb_EIO(smb_eio_trace_null_pointers);
-@@ -6173,7 +6211,7 @@ SMB2_oplock_break(const unsigned int xid, struct cifs_tcon *tcon,
- 	int rc;
- 	struct smb2_oplock_break *req = NULL;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	int flags = CIFS_OBREAK_OP;
- 	unsigned int total_len;
- 	struct kvec iov[1];
-@@ -6184,7 +6222,7 @@ SMB2_oplock_break(const unsigned int xid, struct cifs_tcon *tcon,
- replay_again:
- 	/* reinitialize for possible replay */
- 	flags = CIFS_OBREAK_OP;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	cifs_dbg(FYI, "SMB2_oplock_break\n");
- 	rc = smb2_plain_req_init(SMB2_OPLOCK_BREAK, tcon, server,
-@@ -6313,7 +6351,7 @@ SMB311_posix_qfs_info(const unsigned int xid, struct cifs_tcon *tcon,
- 	int rc = 0;
- 	int resp_buftype;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	FILE_SYSTEM_POSIX_INFO *info = NULL;
- 	int flags = 0;
- 	int retries = 0, cur_sleep = 0;
-@@ -6321,7 +6359,7 @@ SMB311_posix_qfs_info(const unsigned int xid, struct cifs_tcon *tcon,
- replay_again:
- 	/* reinitialize for possible replay */
- 	flags = 0;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	rc = build_qfs_info_req(&iov, tcon, server,
- 				FS_POSIX_INFORMATION,
-@@ -6382,7 +6420,7 @@ SMB2_QFS_attr(const unsigned int xid, struct cifs_tcon *tcon,
- 	int rc = 0;
- 	int resp_buftype, max_len, min_len;
- 	struct cifs_ses *ses = tcon->ses;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	unsigned int rsp_len, offset;
- 	int flags = 0;
- 	int retries = 0, cur_sleep = 0;
-@@ -6390,7 +6428,7 @@ SMB2_QFS_attr(const unsigned int xid, struct cifs_tcon *tcon,
- replay_again:
- 	/* reinitialize for possible replay */
- 	flags = 0;
--	server = cifs_pick_channel(ses);
-+	cifs_repick_channel(&server, ses);
- 
- 	if (level == FS_DEVICE_INFORMATION) {
- 		max_len = sizeof(FILE_SYSTEM_DEVICE_INFO);
-@@ -6488,13 +6526,13 @@ smb2_lockv(const unsigned int xid, struct cifs_tcon *tcon,
- 	unsigned int count;
- 	int flags = CIFS_NO_RSP_BUF;
- 	unsigned int total_len;
--	struct TCP_Server_Info *server;
-+	struct TCP_Server_Info *server __free(cifs_put_channel) = NULL;
- 	int retries = 0, cur_sleep = 0;
- 
- replay_again:
- 	/* reinitialize for possible replay */
- 	flags = CIFS_NO_RSP_BUF;
--	server = cifs_pick_channel(tcon->ses);
-+	cifs_repick_channel(&server, tcon->ses);
- 
- 	cifs_dbg(FYI, "smb2_lockv num lock %d\n", num_lock);
- 
-@@ -6595,7 +6633,8 @@ SMB2_lease_break(const unsigned int xid, struct cifs_tcon *tcon,
- 	int resp_buf_type;
- 	__u64 *please_key_high;
- 	__u64 *please_key_low;
--	struct TCP_Server_Info *server = cifs_pick_channel(tcon->ses);
-+	struct TCP_Server_Info *server __free(cifs_put_channel) =
-+		cifs_pick_channel(tcon->ses);
- 
- 	cifs_dbg(FYI, "SMB2_lease_break\n");
- 	rc = smb2_plain_req_init(SMB2_OPLOCK_BREAK, tcon, server,
-diff --git a/fs/smb/client/transport.c b/fs/smb/client/transport.c
-index b844e138fe25..ab8788ab4542 100644
---- a/fs/smb/client/transport.c
-+++ b/fs/smb/client/transport.c
-@@ -1010,8 +1010,8 @@ cifs_mark_compound_mids_cancelled(struct mid_q_entry **mid, int count)
-  * reconnect), preferring the least loaded one. If no eligible channel is
-  * found, fall back to the primary channel (index 0).
-  *
-- * Return: TCP_Server_Info pointer for the chosen channel, or NULL if @ses is
-- * NULL.
-+ * Return: TCP_Server_Info pointer for the chosen channel with a reference,
-+ * which the caller drops with cifs_put_channel(), or NULL if @ses is NULL.
-  */
- struct TCP_Server_Info *cifs_pick_channel(struct cifs_ses *ses)
- {
-@@ -1049,6 +1049,12 @@ struct TCP_Server_Info *cifs_pick_channel(struct cifs_ses *ses)
- 	}
- 
- 	server = ses->chans[index].server;
-+	/*
-+	 * A channel can be removed while the caller still uses its
-+	 * server, e.g. across a replay back-off, so take a reference.
-+	 */
-+	if (server)
-+		cifs_tcp_server_get(server);
- 	spin_unlock(&ses->chan_lock);
- 
- 	return server;
--- 
-2.43.0
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
 
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
