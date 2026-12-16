@@ -1,134 +1,108 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=74.125.224.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.54
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797464929;
-	b=R5Vfj5L0CKNyhGwtFE4vxfXORqeByWKFezVot7S6QMGBA4CVM4EXTEhaA+z/badzw4l+
-	 wsKGz8s1/G7ZLjj3pKTfOKNvyEioEmXkvPex/aG04tq+ljxNzKMWmBm6DKx1OhHYaGgF3
-	 41TUsOrli2FiM3pn4MgJ2sbeJaoRQne2/A/okUmt9DiNn/pjA4PEINRwW49IFtHbZZGVq
-	 78PVcVC3DQC+xLoj7gDzU20JdWbZZXSQ4VrJUl/yIpiFMA+0UMyO2pGSa8oIyaaTfIpJo
-	 mYf5/CUavc9hQMBnjsiMED5CCLa16GElL2184EjFHnamkv2swZXBOc7O6H7R2U+hzjA==
+	t=1797464950;
+	b=ESOZ8y/v+27NubPR8ZBP9Mo8eK7GWNtD/87amgV0+qQyBDvqFyEbPUkhH1jfoDMc7iX3
+	 DN25cFjaQbAoQXCGRjQfXS1oONfnDfUGk+30J3R3QwPUmYXXjzeGMbtCzPvx+THCowoGM
+	 owZarum57SrsHJFQKps1CRnNz0DOtrkCNUtnADexPwrKeMbc+amXak9GA7bk0pymW9U+m
+	 AmiH50NTQKNgB47THxp594cNuff/Ok6YYmmDBWdm7H5cXGpmxpBVeiTIZ6Hu/6pOmXF55
+	 W62HiGJa5vRkm+kpGWWM+NXsJkoV6MLv3k6jG0wOxqBzOw1B6kD4Z7sJ1BUU1cq16Og==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797464929;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797464950;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Subject:From:To:Cc:Date:In-Reply-To:References:Autocrypt:
-	 Content-Type:Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=ASHKJsuThJpfZzB9MJ+pmqkp4otQ+48TnePliw4g25g=;
-	b=qI+9EelneSIp8XnC7H101wurKfAjgztcmhpqBP+BpQIj/oPNqoLPRcJ6pyt7ggYgn+aJ
-	 U51PPjvFgST5knMyqjjRs0+FEvSQi6CJEyLZ9wT9UK+FVlWEegZI1YDHhhgaNVCXIDsjS
-	 FBDBP9LT3tQFQDZke84zer5g2MrwNpqlC1qA5OHS2AvXwm/8aTzCu03fFHN8EUMLLJbCz
-	 M3jHiMLmadES6IOc6IAOBcF685k3UhVhgFC4NLuO+llznWxtIkArPnac/OnLFgNLhWXgb
-	 hcKBeEjflnz6w6WwyBBj5rFp8caRJhqcC29V1c/1AtoGh8SIW+HKpa2Mnhc4asHN+8A==
+	 From:To:Cc:Subject:Date:Message-Id:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=lm/sWiO0sUx5LdGSFMdkPmodjJQe5tCRQjnKp1ZgNEM=;
+	b=EjdSwIUrJk344iZLNXajht+nZRfrSB/PMmtJm/8k0RbwtxadrAm2xhWDvQyHNMhALKYt
+	 o116Ilr6ubSlqwurGDWeaByL76TtnujpLZ/CwMuzyTSCU7RMXUdlWdJnwPyhQ1gFhSeiM
+	 6z1rzerYji4eUTyjdRh9Tqtv+RG/sbDlPgoMWGl/knSKMhJ5zPcHhfWSSuRkbkau4TXaV
+	 i46n+dfcNxYUgAJsP/+8kuGOwhueN9LocdDzqV7AvgdXUQ/AmEDFIjmhjkC+BhRC3DqNh
+	 IdDZucJYUKyv6PSGEWEBCKIUm+3yS6Gy24tIEMwvUZDOEsYCQtoZVq6X3E7gbfzEP0g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=dubeyko.com;
-	spf=pass smtp.mailfrom=dubeyko.com;
-	dkim=pass header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Qs1c8H0x;
-	arc=none smtp.remote-ip=74.125.224.54
-Received: from mail-yx1-f54.google.com (mail-yx1-f54.google.com [74.125.224.54])
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IQK9fjTK;
+	arc=none smtp.remote-ip=209.85.216.54
+Received: from mail-pj1-f54.google.com (mail-pj1-f54.google.com [209.85.216.54])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E9BD3606A322
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:48:48 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E9BD3606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=dubeyko.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=dubeyko.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4BFB606A321
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 23:49:09 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4BFB606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=dubeyko-com.20260707.gappssmtp.com header.i=@dubeyko-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=Qs1c8H0x
-Received: by mail-yx1-f54.google.com with SMTP id 956f58d0204a3-680b930cf8aso152090d50.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:48:48 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=IQK9fjTK
+Received: by mail-pj1-f54.google.com with SMTP id 98e67ed59e1d1-3b962fcc344so56335a91.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:49:09 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=dubeyko-com.20260707.gappssmtp.com; s=20260707; t=1797464927; x=1798069727; darn=vger.kernel.org;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=ASHKJsuThJpfZzB9MJ+pmqkp4otQ+48TnePliw4g25g=;
-        b=Qs1c8H0xNmbzVc7RloZM2qMH3334cTsqkNh/bhs3mFz9Rqbk7zwnmrdOOl43WLJAUA
-         zYHOqWfohB+epTUtR6Zx5y2RAyiRcnOe4ycgUMlcgZvfYC+H+SQEoOQtMPsTq+iOqqiG
-         GCIT3O4exabQVhItABuhSSkQ36c0Q8qYx7LvvG0OAMHIu7XjvHwC1rG0KERRwcl/mYE5
-         lmkN1/4rCfiIh07HB6d5Ggu1DhZIOosOXJFUkEjmdUNJubg6mHHnILGisCd89qjZcNAY
-         +mEXWl4wWkRN5Pr3SwYym/Ih/CzetpkJ5BXNd6nvec9GC6UT7mSWsB3tAXpnep+gQ9X6
-         nIoQ==
+        d=gmail.com; s=20260707; t=1797464949; x=1798069749; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lm/sWiO0sUx5LdGSFMdkPmodjJQe5tCRQjnKp1ZgNEM=;
+        b=IQK9fjTKt9HQSRbSgHdPTEWUPaTHeeDG0iBelbsRov2l/Ke1Pl80mxHshnyj0H7spl
+         YkMpmIbhIqH05QCayQDN5V47xGSECuWH6gnRZiTicHUP8xsXwWzMJ5PrfUKLOCcxXXpd
+         sVeHxXMbDl8641L6HrRj0CSW5r1iyVnLC1ruSZCLFXTGJtcBmk182drn6X/dyOKMpXlr
+         O4SfmMF5VLetUY4QVaqxy3Dii8KrqnlwepOD6OWdm2kMT8OGaUEEqWpg+snYAJ+L4bnw
+         LcJ2ONkpFsHM3AWqtlk+nTfWfjo7GB4fVbWVNpEvQ9jK4xIpSJYNfB5KG4QorEgUx3yo
+         +ohQ==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797464927; x=1798069727;
-        h=mime-version:user-agent:content-transfer-encoding:content-type
-         :autocrypt:references:in-reply-to:date:cc:to:from:subject:message-id
-         :x-gm-gg:x-gm-message-state:from:to:cc:subject:date:message-id
-         :reply-to:content-type;
-        bh=ASHKJsuThJpfZzB9MJ+pmqkp4otQ+48TnePliw4g25g=;
-        b=H75OpIPyN7ztTbknm6Xpl9qQROPkQdsS9S+vz/px0Wlvt5nWoR9MqrpBKUvzF3Xucb
-         Oul6HySQgLu0Rl+fI+ZfPEf7VALWhjdWJYdh6MEyCu/YcKQOG3vMJDtmzrGVMudlbvIC
-         9RJlAatkOABNBHy9f+6e1SjQEeEFEFa/Pw5B/VMHTuckPXVmm5nFlUTpnLl+fWcf549N
-         Aun4eAiQBNXd05lNYse6kMUCt6b9OBASpludNKfJndGThW/kg8VN9obAdwdk2ZsDkUy8
-         59fsQOwTzz7t5uTiKNelDVHCdTyX35kC/4X4xeUHAkuUBOfV774rK3BKQgl4Ec8/7ohS
-         VRSA==
-X-Forwarded-Encrypted: i=1; AL+hErEuCDYxK8LPmekaOwANdPMQ7TI1XJ25Ie8kN5F+fQmqyb7ltht9lTNe5uMQinjEqvNiS5FHiwSj6+B2QIg=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE/cpcSSil5BMglg2/2vk32I7/HDP4Ucovj8FfB/U7wZmn8zhQw
-	65CIXsj+dXv8ci0wGAix80OBWeTtsHrOlcxKovQUsEyEgwrM89jjsvoFjBRNsYOL/iw=
-X-Gm-Gg: AZFdTZf6x3sz87mKeerLRw+MtlKBOn2LjA88b8F33qJZ8+l3grTDLwEUDY/ISm3746S
-	ncSg3v34p/DN2wX8unnvp+1uRlQZzwfXDhPfpaj5siwyPcxvmrXyL/PjZsYkY/UYDL7FpL8K1rf
-	b67w+cw5RNcJm6twixJco0h9pjVhBG6QLCVhFLqyCFYurzrWMCTqkyGomz7evrHkDGiveUb+rnB
-	Eh1/lLpe7t0QL7Hi5huXNy/TCJx9yIAXskoiCakn9Lauz4vDrNUOfnhfrqa6QKpDxh+OGpClygF
-	VIbL1PqNJ79OzSiI3nPl2uLiiw2Genz/KGoSZZiZR5OzVqBR5x+dbKChWSf5hoKXabWLy4j4+MF
-	v7pb77wL8JBDp86e59XZnYz754QnAaPo/uBHTfZ2aY2tGqTubJxDwVn2m+ZZ5tQKAi56rcKJ31k
-	87rbAk69RhqKXkrsBp7HmqckR7U0kawr9IyxypTShYfwAYL7963qPT6pLFj9iKZzt3YgNsIYi9k
-	PmiByNGrHma/5qieZmwZl+aG6TY4Z+bW6gdEm0J3awfRupX0r6kIRysJGW0qGGk6OXvWn2+vnoX
-	2FljvuqblI6dGEL4XknEpznv8bDnDgUmcpVRl9Rub5dquuDd8v9/XJgc5EOrDKN0nzWecsTs6qK
-	qgkHLhyWox99E4tR5+TnZ48HjEi60H3p4xOA2KOuEprtXivXho6EC6ekgYdkfE7WK9GkWviFZo/
-	IdRjawo1KAXiwPbed9whEp0NCF5WStBfXpY2Jb1S0v
-X-Received: by 2002:a05:690e:4506:10b0:680:a9ae:b53b with SMTP id 956f58d0204a3-680bd3777afmr56512d50.12.1797464926889;
-        Wed, 16 Dec 2026 15:48:46 -0800 (PST)
-Received: from ?IPv6:2600:1700:6476:1430:bb6a:76a6:480f:5b93? ([2600:1700:6476:1430:bb6a:76a6:480f:5b93])
-        by smtp.gmail.com with ESMTPSA id 956f58d0204a3-68095381fecsm2577925d50.12.2026.12.16.15.48.45
+        d=1e100.net; s=20260707; t=1797464949; x=1798069749;
+        h=content-transfer-encoding:mime-version:references:in-reply-to
+         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
+         :to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lm/sWiO0sUx5LdGSFMdkPmodjJQe5tCRQjnKp1ZgNEM=;
+        b=f4KyTtGhoIkwlt7qcj+s7pXEs04c2BmeqOSQlmrs3X9h4ZlRpOQ5MCQ7oV8fY010g3
+         ml29tsXekXcHlCABokELJ6BJoBqcw3wRoHrDvd+8vGj8nbonnTpM2BxyzmwP6ZTwHDUu
+         Q5hyCz7TELlrqoA9Jxb7W9pS2DcrbTKIBbo+BzyV0tVLIta4ZrixjAkCkH4WJCHHpodT
+         Bzokzsc+VI65/wLglPXFCh2ixDSTullNFGV8y+3GDxsn7JWmPeXFxr0EN9lH/ldA8Ank
+         4/pOExyw2/FEQVJEveW9YyJHziynHY3YsaWBVeIm3hIe6CVyM4L9IFTDyTvlyKzAesyZ
+         OeTg==
+X-Forwarded-Encrypted: i=1; AL+hErFfhSjA4PAw/f1s6wuwG/0v+EDChe/m+/WF8KKFmMtMUI6N69z0ZocprAAem4EHJ5GiP5N+EWd6Sjrrwsc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG4iiQycTnAr+AO1mNtPIcI9vehNsZRbm+RxihOz7qmFXqNT4T3
+	tcOovAneKWFZu1mgfiOUBbSqiwwd3QGntA/Lri2IgBX827A6ajuSWeRE
+X-Gm-Gg: AZFdTZcqHUZuOAXHsaffk0dWP9tEbqL3O2vkIpqQy14eNB2DnLd1x43y44yK0dbOuxl
+	e8qYwSuqWk8nMbtIBSNRC7RdgtHDZ7a47fzu/QBpzhmioAcOFFFsEqulftoz+kEspymwRX/F+VL
+	QswDoolXU+MnLw3PO2kzJv+Ur2HbfDkt+B4cCyyOVN5BPDkNP0mmwDGFBZ8P2isa7LkjWNA9TC9
+	ou17k9wzoTewcTHvqeVPXvl7J3UNogg6wMwF9HhjTcRL+yBdZBbQfrBNWXcHrM8EiKvF6Izjfwz
+	/wugRL0kUl7MjFHWZ4nMpzccGDAB1totuuumY7DVzonhMQZntLHxWfQaDuhgbAKYQPAUxnXv7TV
+	5f+2Uh/L7sErUGUrd6gs9HJEaO38CcS/n8NXm5sGskooaXZiH3epneRVBJH9YmWgvLMBht2gQja
+	gLJKnDqBI8+hXB2/kkc43RB6Gq1lczILWO/MlH3drsrvNHiLeUIDFQ0JoCfrr7ekr9iX/gK9Zq1
+	yUA87qVslvhG8kZY1iI5XKfNesNSD7v1CVDmMgDMKsRYr5whmbxk5yT24v0NYkj1p166Zl82L1h
+	Z0ogEytkaQgwxdZrQJgcCpUpicN/xl7PhmLLHXNTQiWLxrq08LvHK4AqR4v2p/UdgFXNMt/s2PD
+	dq2mUOyMwtuJj2HTKcTOyMzn/nNlDjtY9tAEEM60E+BGexW5IWaIDk0n3whGlTWfvNpVxel4U+G
+	jNSulX6SUlOwIwqGvfxhL/AQ+hw4iw
+X-Received: by 2002:a17:90b:55c7:b0:3b8:b7c8:a857 with SMTP id 98e67ed59e1d1-3b9691fc614mr364792a91.1.1797464949153;
+        Wed, 16 Dec 2026 15:49:09 -0800 (PST)
+Received: from manbing-B360-AORUS-GAMING-3-WIFI.dynamic.kbronet.com.tw (180-177-201-98.dynamic.kbronet.com.tw. [180.177.201.98])
+        by smtp.googlemail.com with ESMTPSA id 98e67ed59e1d1-3b934e34e1asm12857219a91.2.2026.12.16.15.49.04
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 15:48:46 -0800 (PST)
-Message-ID: <c031d8db2888a85b08e6f386c4d2f86aa63d882f.camel@dubeyko.com>
-Subject: Re: [PATCH 0/2] hfs/hfsplus: update the index key after inserting
- the smallest key
-From: Viacheslav Dubeyko <slava@dubeyko.com>
-To: Kyuwon Cho <kyuwon.cho@skku.edu>, John Paul Adrian Glaubitz
-	 <glaubitz@physik.fu-berlin.de>, Yangtao Li <frank.li@vivo.com>
-Cc: Sergei Antonov <saproj@gmail.com>, Hin-Tak Leung
-	 <htl10@users.sourceforge.net>, linux-fsdevel@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Date: Wed, 16 Dec 2026 15:48:45 -0800
-In-Reply-To: <cover.1797302738.git.kyuwon.cho@skku.edu>
-References: <cover.1797302738.git.kyuwon.cho@skku.edu>
-Autocrypt: addr=slava@dubeyko.com; prefer-encrypt=mutual;
- keydata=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
- NFdvziOa4FgUBC4X71upsZIoZJeii2V/Jtc3B4g==
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.56.2-9 
+        Wed, 16 Dec 2026 15:49:08 -0800 (PST)
+From: Eren <manbing3@gmail.com>
+To: netdev-bot+sashiko@kernel.org
+Cc: andrew+netdev@lunn.ch,
+	davem@davemloft.net,
+	dledford@redhat.com,
+	edumazet@kernel.org,
+	horms@kernel.org,
+	jgg@ziepe.ca,
+	kuba@kernel.org,
+	leon@kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-rdma@vger.kernel.org,
+	manbing3@gmail.com,
+	matanb@mellanox.com,
+	netdev@vger.kernel.org,
+	pabeni@redhat.com,
+	syzbot+d74535df2e7569594384@syzkaller.appspotmail.com
+Subject: Re: [PATCH net] net: annotate data-races around dev->flags
+Date: Thu, 17 Dec 2026 07:48:54 +0800
+Message-Id: <20261216234854.1789976-1-manbing3@gmail.com>
+X-Mailer: git-send-email 2.25.1
+In-Reply-To: <179743519427.3136.2634335705668958258@kernel.org>
+References: <179743519427.3136.2634335705668958258@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -138,82 +112,55 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Tue, 2026-12-15 at 19:48 +0900, Kyuwon Cho wrote:
-> On a mounted HFS+ or HFS volume, a record whose key sorts before
-> every
-> key of a multi-level B-tree is inserted at the start of the first
-> leaf
-> without updating the index key above it. hfs_brec_find() gives up at
-> the root when the key sorts before its first key, hfs_brec_insert()
-> falls back to tree->leaf_head, and the parent of that leaf is unknown
-> until a lookup descends to it, so hfs_brec_update_parent() does
-> nothing. The new record cannot be found afterwards.
->=20
-> This happens on a valid volume made by mkfs.hfsplus (or mkfs.hfs) and
-> filled with ordinary writes: after mount, a file with a smaller
-> CNID than every file in a multi-level extents overflow tree gets its
-> first overflow extent record. Its next extension fails with -ENOENT,
-> reading it after a remount fails with -EIO, and fsck reports
-> "Invalid index key". In the HFS+ attributes tree, the first xattrs of
-> such a file are lost the same way (fsck: "Keys out of order"). The
-> same inserts work when a lookup has gone through the first leaf
-> before.
->=20
-> Both patches make hfs_brec_find() descend through the first record of
-> an index node in that case, so it returns the first leaf with its
-> parent chain set, as it already does for a one-level tree, and the
-> existing update in hfs_brec_insert() fixes the index key. Commits
-> 98cf21c61a7f and b4cc0efea4f0 ("fix B-tree corruption after insertion
-> at position 0") fixed the key passed to that update, which still
-> needs
-> the parent to be known. Patch 1 is HFS+, patch 2 the same change in
-> HFS; they do not depend on each other.
->=20
-> The series is based on the hfs tree's for-next (6ff40fdfc7e4) and
-> applies to mainline as well. It does not depend on my pending series
-> "hfsplus: validate attribute key name length on every read path" (v7)
-> and does not conflict with it.
->=20
-> Testing with KASAN and lockdep:
-> - The extents case on HFS+ and HFS and the attributes case on HFS+:
-> =C2=A0 without the series, the writes fail and fsck reports the errors
-> =C2=A0 above; with it, the writes succeed, the file and its xattrs read
-> =C2=A0 back after a remount, and fsck is clean. With a lookup through the
-> =C2=A0 first leaf before the inserts, both are clean.
-> - xfstests -g quick on HFS+: the same failures with and without the
-> =C2=A0 series. On HFS the failures vary between runs of the same kernel,
-> =C2=A0 since the test device carries over from test to test; no test
-> =C2=A0 failed in every run with the series and in no run without it. No
-> =C2=A0 KASAN or lockdep reports on either.
-> - On top of the v7 series above, its tests still pass, with two
-> =C2=A0 visible changes. When the first key of the first extents leaf is
-> =C2=A0 corrupted, the lookup now reaches that leaf, so the write fails
-> =C2=A0 with -EINVAL from __hfs_brec_find() instead of -EIO from the
-> =C2=A0 insert. When hfs_bnode_read_key() fails in the middle of an insert
-> =C2=A0 (injected), the retry finds the record that was inserted and no
-> =C2=A0 longer adds a duplicate, but the failed index key update is not
-> =C2=A0 redone and a later write still fails with -EIO.
->=20
-> A reproducer is available on request.
->=20
-> Kyuwon Cho (2):
-> =C2=A0 hfsplus: descend to the first leaf for a key before every index ke=
-y
-> =C2=A0 hfs: descend to the first leaf for a key before every index key
->=20
-> =C2=A0fs/hfs/bfind.c=C2=A0=C2=A0=C2=A0=C2=A0 | 9 ++++++++-
-> =C2=A0fs/hfsplus/bfind.c | 9 ++++++++-
-> =C2=A02 files changed, 16 insertions(+), 2 deletions(-)
->=20
->=20
-> base-commit: 6ff40fdfc7e4ccc6ba7f64d76591ca2c288e49d8
+Sashiko AI review wrote:
+> [Severity: High]
+> Should netif_is_bond_slave() get the same READ_ONCE()? It still does a
+> plain load of the same word:
 
-Could you please explain for every patch the simple use-case
-(reproduction path) that can show what is going wrong? I am trying to
-follow to the long explanation but I still don't see the issue. If you
-can simply explain how the issue can be reproduced by a simple command
-sequence, then it will be much more clear.
+Yes. netif_is_bond_slave() reads the same word from the same RoCE GID
+work, so v2 annotates it as well.
+
+> There is also a plain read of IFF_UP under rcu_read_lock() in
+> cma_ib_id_from_event() in drivers/infiniband/core/cma.c:
+[...]
+> Should this read be annotated as part of this change too?
+
+I'd prefer to keep this net patch to net/core and the netdevice.h
+helpers. cma.c is in the RDMA tree and syzbot has not reported that
+pair, so I'll send the READ_ONCE() for it separately to linux-rdma.
+
+> [Severity: Medium]
+[...]
+> Should the bonding writers also be converted to WRITE_ONCE()? If not,
+> could the commit message say that only the net/core stores are covered?
+
+v2 keeps the change limited to net/core and says so in the commit
+message. It names bond_master_upper_dev_link(), bond_upper_dev_unlink(),
+bond_setup_by_slave() and bond_ether_setup() as still using plain
+read-modify-writes. I plan to convert those in a separate patch for the
+bonding driver.
+
+> Separately, this isn't something introduced by this patch, but
+> bond_ether_setup() briefly clears IFF_MASTER on a live bond between
+> ether_setup() and the |=.
+
+Agreed. WRITE_ONCE() alone would not hide that intermediate state, so
+I left it out of scope here. I'll keep it in mind for the bonding
+follow-up.
+
+> [Severity: Low]
+> A few statements in the commit message don't match the current tree.
+
+Thanks, all three are fixed in v2. The message now describes the
+writer locking in terms of netdev_lock_ops_compat() (RTNL, or dev->lock
+for ops-locked devices), refers to netif_set_allmulti(), and states
+that only net/core stores are converted.
+
+v2: https://lore.kernel.org/all/20261216232740.1787637-1-manbing3@gmail.com/
 
 Thanks,
-Slava.
+Eren
+
+pw-bot: cr
