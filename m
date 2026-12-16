@@ -1,79 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
 	t=1797416850;
-	b=LY62obB/ya4AIJSV+fyYbv2H6kxcRfQMwmo3Mq4fhTPbJ5ev/7BEXeG6FT7dG4JFO7sB
-	 gHE7YDurMb7Kh7yfVCWen+Kx9maoZsbCwphng1wntc58ZW6u6oGK02hflqUQxyW0CbANy
-	 JZhnU90OudIgvd9KU6NyKHWM6WaACnOU1qs2RkrfPD8piVZ+hk5v5AeH1um6zmCyxFZSd
-	 E4eX7WpZa/EaoGp7Rx5B5FeKdindVI6vJN6fwXrBHMp9J1I9Dq2Pegysl116fE85f0gWo
-	 cNtqrzPFeTh5zBL872hqTFTcXUsJYhq3m2zXHD2NvSvvQiHikwOHp9FHH9HgHJG1F5w==
+	b=L4iATq51sMoK0s2lEqO6a5XwPxYwf3243Id5AdWPlWfZSGSElNXltX6PH5+vyL6GHUzU
+	 6J3nYc6ViYpI5LlhL41mtlG2o1JiT6Ul7/2qNmKQYO1yS33ChCTV4/+mVlsStVCFhWQ8Z
+	 3TB45MDu4LDNTobLtLTphPfi2Xc1f60xIrEH9xmH88znnQ4T5qfddUCTTiy/klGtYSW8z
+	 ymTMQVPcGL69eZQRGSTHXlQ5Jg+NgKTeDWynw08mLxDRND2Hj+DMSMYbShHGqru7+8bCY
+	 L+bNbEgu1AtTQHkMgV3AqVxjDTlfu6eqH85rfJKCvuhtIs+XSQ/QgXU2XoO+1HLO/WQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797416850;
 	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
 	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Fo9Dq3I+50LCk9y94mGDsulwl/nJRlwWhdfFFrfJ+oA=;
-	b=AYCYi2/oWZ1gs91iuJJsZ6EbqoJ7LSzBlv8B/cmZ6oF9J7z0FNp/KJU0w1r+IzOd5kmu
-	 +iFUY73UUPCfqWlPs2DSWp6AwD4Ka83sWOEthc/DzcdkEjkioogHwly8biUfQiSJygh/K
-	 Nu6pf5v0fhsDyqdHPvjELG6jd/6UcHOFv/gdCHrQMe0E0vwxiFG71Jrabwpc1GPfEJ23k
-	 ehmZ4WBtl0X7GG+M1eAihlrpNWo8a093DHRuY4pTbcXG4r0ywROpoJhVkr/UVxg4dQQZG
-	 k7X90MgJVla7iRjjBKxab/mP4yl5aqlNGMiyL3DuKdc82ETdBUIpDje/L7RYISHTqZQ==
+	bh=HNNSkAqzYG9z2EjJQ/d2x38M2rNTNXltjThg4+UfqDI=;
+	b=04vh13argtgbA6Aa7gRZCXsIFgkYsJ1dZzdRZDHXfEWwiIEFHtPyaCQ/Sn5vO55dZ89V
+	 fbUVY7tjSjpXrlz4Xx+lTpN1gekKwTm8tPJI5OZQOE/uEnIAFvkmsdb0bg+kek8AMEMvP
+	 4NwxuseeoHnYJsUOcj6tBMR83Gnq/q6qJZg/SCjbYRt9rVjzL0pX880VbbxGfw5GC0eBf
+	 D0fYnXe/EW/eQChODFoTA1g3mSbuG0ikXFU2RtZ4k/00WeZcWvhUifNUBfglLSIn8V2/W
+	 xGFHIEgrJt/WtuC/kUGHdUMn9Xv1t2Z6zsHly9zpCAgYVGQE4ScTevaeYEcSaK7jSuA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="AugMDm4/";
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3nWKC+q;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2B127606A321;
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BE338606A695;
 	Wed, 16 Dec 2026 10:27:30 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=AugMDm4/
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P3nWKC+q
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797416849;
-	b=bbBgxPxFtjtWUgY77bzqQtSa0oL+pfkBguuzFHia/LzHTq932603LDbDrLzIoYNAbCfu
-	 8K5Ns5hSAJeXv3ySQdwXWj9R4NfSVgxUFMgrQ/BPpvMnvfazLmKhl1b5UUD8z8Y0IO9BT
-	 GNdH87PAzesBYWmB5gqqFj9rWvZ0px2dAOWbbhgtFZMsFt2I+eOz+P6xJ2WIZu5LiI22L
-	 mEfpFKjWCIrNewxZ/t2F2HM80wA274tvfh1yS4r5Nghynk1C45xm6XcbYg/X14qUYWawR
-	 Ku0yjmZlw0djmBOBNPFXqNWiAfuNUkWOVzxUgsnQ86uOH1/QstwKRjAUL6Xab96MPnw==
+	t=1797416850;
+	b=cuIxBp85AVR5hOf7AYUcpZheVdcm/74L0eDY/kPE9/fVh17bn3nfdfjQh6y3L6x1pEAy
+	 QjbgwQiEsk4c2hwC7kAdo9L+6GJyaENUwbgLavvVLHCCSNSRkKB9K603psHWKWcYNkzUS
+	 HixodnMi1J5FzAHDNLC2gJTfLSio0EXTaK0u7N4Pm6CFCbwocbC0B7/LNCwbcf65qxllo
+	 9u9uMYvlbZYN3Bmx7fBhB11BcaXKbZVZFzvn2OegB59o6CYk+rXJ25wckjykEA090kYKh
+	 k2Po132fF4HQwcKKtddmysTCT4zN20g4QzyCAuHaSrNyB3oziuK0TircOty/9jAdl/w==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797416849;
+	c=relaxed/relaxed; t=1797416850;
 	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
 	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
 	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
 	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=Fo9Dq3I+50LCk9y94mGDsulwl/nJRlwWhdfFFrfJ+oA=;
-	b=ceprln6MhEjAghUd2bcwuNVmW/zNXRVt//WgLF+B4dfdI+fYSTHP94ye0BdUNXJApolh
-	 QzIWAPbbQGJUNh2RM/OJNQ/nZSYSOrZiQa8gnhuWU1ikyjzpKqsKQJgyf/5PeX9ixkSCa
-	 /fBA9L4kWIcPCdXMrGr01vvDTTl/qBalCx1x9XHysP04r6UESGoaaCcl3zQWLukTbLxAY
-	 q7LpMq+frJrBjXJa04Vg85sknjIVEXaSjUbNii0ezU9ujYHeIDk90VEsRNHIr4d5QV4vy
-	 7IcQcS7dX4EnKsgk2lGyQHmEPbgkpb9kZzTiSiLoammAaT/JE9ezQTl3U7rEU4dXQkw==
+	bh=HNNSkAqzYG9z2EjJQ/d2x38M2rNTNXltjThg4+UfqDI=;
+	b=3dE3cAOztb3R2nSRkJG7g6H+C7yN7mWe3qrCky11b0tUlGDELo0XnQ1R2ud5KnkGg79B
+	 PJTLb/4xYyDDMmxVvGVqP0xphsosIj2EZqNsoh3x7ihf2s6tVdPiY5TPEXHsKjn2LYKjI
+	 FMxFRYzLTzJlu39nfdiz4OZ9vtCl0+/hlFWgDnzrPNRBLjnFaCkR9wiKOhLAXT53Q50cb
+	 JXxsogu1Ygv5ns1uq6i2/QEoJLfwb6Tuu3c0xJ21c5W4e2hOfr/xNJHCzu872RbBUe+3l
+	 dQZLVU/pv524v3nU1IdlSsgyHVh26yO5PhN2V0eQE9OB7mSHGBrdpWq8BrTVd3pbKCQ==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 1E6391F0156B;
+	by smtp.kernel.org (Postfix) with ESMTPS id 8A2431F01573;
 	Wed, 16 Dec 2026 10:27:29 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797416849;
-	bh=Fo9Dq3I+50LCk9y94mGDsulwl/nJRlwWhdfFFrfJ+oA=;
+	s=k20260515; t=1797416850;
+	bh=HNNSkAqzYG9z2EjJQ/d2x38M2rNTNXltjThg4+UfqDI=;
 	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=AugMDm4/9mMB31lwBqvuuw+niznGquzqdzr/dWIcACfcs1oI/+RirC1twyLyGI+Zq
-	 b7XRkXCZnVT58BxVQUJQeMyE52KhdHbK/i6hIBrHvbzviDC0tnUeGSe/WJQXWqB61q
-	 GrTg05JIlMuSyGc3IEIiyXf4hMzqM/5L7ifXEnGJGWIQ4UiyHdSC8CLTQVJWdHsCsS
-	 EeN31XZCtXxx2wt+RxH9/bJrRL2rcofWWBp8RpXbVf3ErnImBM/HDCADVvz1m3Yxev
-	 hN/dHGe/gbK2Y4XeU6SCbXyvQOIC12zwbTLO7ROQCLHHbBoaUGAdBF4V12pwB9sZun
-	 me3BJLhDlpboA==
+	b=P3nWKC+qZ1Z8cz5qFl1WghKXA1olZSbCZJdsKX2uB6ePn4yWJjvLV3y4n9HSxWi0Z
+	 UUr+z6DDtdHJGxWf9ILhjzFuBh06vkORxTXdpjdgI90lni6QD3CHcfrjSpt8GAkS9d
+	 F8sBPoNwfXzIwhTlDhaH/flkH/32KKooyQKAcC+EB/PDvsNN/HSU1P1vjqD87yj7SH
+	 PKhEl+ih66SJGQTiS6FMLCmmehSrOdStowFnxdASbXkYI1n0vwD1xfwpKwfTH+K35L
+	 VOKCeeYJm9yJsqtFqyxARSpZoFXLBnwhmo28QXLJIX7qHsdlFNLh4u4ZTS6E45tBTs
+	 MDU/LSeLytCRQ==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id A500254610;
-	Wed, 16 Dec 2026 10:27:28 +0000 (UTC)
+	by lkml.kernel.org (Postfix) with ESMTP id 193DE54617;
+	Wed, 16 Dec 2026 10:27:29 +0000 (UTC)
 From: Maksym Holovach via B4 Relay <devnull+nergzd.nergzd723.xyz@kernel.org>
-Date: Wed, 16 Dec 2026 12:27:05 +0200
-Subject: [PATCH 3/6] drm/panel: novatek-nt36536: Send the PPS from the init
- sequence
+Date: Wed, 16 Dec 2026 12:27:07 +0200
+Subject: [PATCH 5/6] arm64: dts: qcom: kaanapali: Add the second DSI
+ controller and PHY
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -84,7 +84,7 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261216-iceland-upstream-v1-3-2476ee171ea2@nergzd723.xyz>
+Message-Id: <20261216-iceland-upstream-v1-5-2476ee171ea2@nergzd723.xyz>
 References: <20261216-iceland-upstream-v1-0-2476ee171ea2@nergzd723.xyz>
 In-Reply-To: <20261216-iceland-upstream-v1-0-2476ee171ea2@nergzd723.xyz>
 To: Bjorn Andersson <andersson@kernel.org>, 
@@ -101,11 +101,11 @@ Cc: Markuss Broks <markuss.broks@gmail.com>, linux-arm-msm@vger.kernel.org,
  devicetree@vger.kernel.org, dri-devel@lists.freedesktop.org, 
  linux-kernel@vger.kernel.org, Maksym Holovach <nergzd@nergzd723.xyz>
 X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797416846; l=3471;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797416846; l=3438;
  i=nergzd@nergzd723.xyz; s=20261216; h=from:subject:message-id;
- bh=u9gVVzLFbY3G15NZAqqaYlVnmdVvriKt56dw/SNJdWM=;
- b=TipEBQMl/jERQ/6mqLRNxpZ1HqFhxnJYYRrL28HPpMa7tQGtQIZUqYLz5tsQw7+ySwiEd6+zb
- T/izdDDmStuBgkYFD3clwfUIwPR7Gsqyvxf0aOCEmdPdEet4F4mZRf2
+ bh=02ebuVbUgPMCJsetQ8IvRG4m+WrIkHt38a+n2/GYvqw=;
+ b=jM8KuyfG3/VEGvCb/s5inACHF2AHcghfC0F2Ljb5ow79ZMqyddMQUZcEP/Y4jiqRpWasJdtCd
+ hwWnkXm34z5ALqgskoq568a0xeXlanQMlIz60gUPolmR/IbT1fjF4wX
 X-Developer-Key: i=nergzd@nergzd723.xyz; a=ed25519;
  pk=l4Kv6d/WWY9ktcvzgtfrNUijHOXbS+pA96S64LWOISc=
 X-Endpoint-Received: by B4 Relay for nergzd@nergzd723.xyz/20261216 with
@@ -116,95 +116,131 @@ Content-Transfer-Encoding: 7bit
 
 From: Maksym Holovach <nergzd@nergzd723.xyz>
 
-The driver sends the DSC picture parameter set after the init sequence,
-which has already taken the panel out of sleep. Some panels need the
-PPS before sleep out.
-
-Pass the DSC configuration to the init sequence and send the PPS from
-there, as panel-novatek-nt36532 does, so that each panel sends it where
-it needs it. The existing panel sends it at the end of its init
-sequence, where the driver sent it before, so there is no functional
-change.
+Kaanapali has a second DSI controller at 0x9ac3000 with its PHY at
+0x9ac4000, fed by INTF2 of the DPU. Describe them and pass the PHY's
+byte and pixel clocks to the display clock controller, so boards with a
+dual-link DSI panel can use both links.
 
 Signed-off-by: Maksym Holovach <nergzd@nergzd723.xyz>
 ---
- drivers/gpu/drm/panel/panel-novatek-nt36536.c | 21 +++++++++++++++------
- 1 file changed, 15 insertions(+), 6 deletions(-)
+ arch/arm64/boot/dts/qcom/kaanapali.dtsi | 90 ++++++++++++++++++++++++++++++++-
+ 1 file changed, 88 insertions(+), 2 deletions(-)
 
-diff --git a/drivers/gpu/drm/panel/panel-novatek-nt36536.c b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
-index 8bd125650168..8aaaed39d56d 100644
---- a/drivers/gpu/drm/panel/panel-novatek-nt36536.c
-+++ b/drivers/gpu/drm/panel/panel-novatek-nt36536.c
-@@ -46,7 +46,8 @@ struct panel_desc {
- 	const struct drm_display_mode *modes;
- 	unsigned int num_modes;
+diff --git a/arch/arm64/boot/dts/qcom/kaanapali.dtsi b/arch/arm64/boot/dts/qcom/kaanapali.dtsi
+index cf17ccd20d3a..4de925ee4355 100644
+--- a/arch/arm64/boot/dts/qcom/kaanapali.dtsi
++++ b/arch/arm64/boot/dts/qcom/kaanapali.dtsi
+@@ -4204,6 +4204,7 @@ port@1 {
+ 						reg = <1>;
  
--	int (*init_sequence)(struct mipi_dsi_multi_context *dsi_ctx);
-+	int (*init_sequence)(struct mipi_dsi_multi_context *dsi_ctx,
-+			     const struct drm_dsc_config *dsc);
+ 						dpu_intf2_out: endpoint {
++							remote-endpoint = <&mdss_dsi1_in>;
+ 						};
+ 					};
  
- 	bool is_dual_dsi;
- 	bool has_dcs_backlight;
-@@ -69,6 +70,15 @@ static inline struct mipi_dsi_device *to_primary_dsi(struct novatek *ctx)
- 	return ctx->desc->is_dual_dsi ? ctx->dsi[1] : ctx->dsi[0];
- }
+@@ -4363,6 +4364,91 @@ mdss_dsi0_phy: phy@9ac1000 {
  
-+static void novatek_send_pps(struct mipi_dsi_multi_context *dsi_ctx,
-+			     const struct drm_dsc_config *dsc)
-+{
-+	struct drm_dsc_picture_parameter_set pps;
+ 				status = "disabled";
+ 			};
 +
-+	drm_dsc_pps_payload_pack(&pps, dsc);
-+	mipi_dsi_picture_parameter_set_multi(dsi_ctx, &pps);
-+}
++			mdss_dsi1: dsi@9ac3000 {
++				compatible = "qcom,kaanapali-dsi-ctrl", "qcom,mdss-dsi-ctrl";
++				reg = <0x0 0x09ac3000 0x0 0x1000>;
++				reg-names = "dsi_ctrl";
 +
- static void novatek_reset(struct novatek *ctx)
- {
- 	gpiod_set_value_cansleep(ctx->reset_gpio, 1);
-@@ -86,7 +96,6 @@ static int novatek_prepare(struct drm_panel *panel)
- 	struct novatek *ctx = to_novatek(panel);
- 	struct mipi_dsi_device *dsi = to_primary_dsi(ctx);
- 	struct mipi_dsi_multi_context dsi_ctx = { .dsi = dsi };
--	struct drm_dsc_picture_parameter_set pps;
- 	struct device *dev = &dsi->dev;
- 	int ret;
++				interrupts-extended = <&mdss 5>;
++
++				clocks = <&dispcc DISP_CC_MDSS_BYTE1_CLK>,
++					 <&dispcc DISP_CC_MDSS_BYTE1_INTF_CLK>,
++					 <&dispcc DISP_CC_MDSS_PCLK1_CLK>,
++					 <&dispcc DISP_CC_MDSS_ESC1_CLK>,
++					 <&dispcc DISP_CC_MDSS_AHB_CLK>,
++					 <&gcc GCC_DISP_HF_AXI_CLK>,
++					 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>,
++					 <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
++					 <&dispcc DISP_CC_ESYNC1_CLK>,
++					 <&dispcc DISP_CC_OSC_CLK>,
++					 <&dispcc DISP_CC_MDSS_BYTE1_CLK_SRC>,
++					 <&dispcc DISP_CC_MDSS_PCLK1_CLK_SRC>;
++				clock-names = "byte",
++					      "byte_intf",
++					      "pixel",
++					      "core",
++					      "iface",
++					      "bus",
++					      "dsi_pll_pixel",
++					      "dsi_pll_byte",
++					      "esync",
++					      "osc",
++					      "byte_src",
++					      "pixel_src";
++
++				operating-points-v2 = <&mdss_dsi_opp_table>;
++
++				power-domains = <&rpmhpd RPMHPD_MMCX>;
++
++				phys = <&mdss_dsi1_phy>;
++				phy-names = "dsi";
++
++				#address-cells = <1>;
++				#size-cells = <0>;
++
++				status = "disabled";
++
++				ports {
++					#address-cells = <1>;
++					#size-cells = <0>;
++
++					port@0 {
++						reg = <0>;
++
++						mdss_dsi1_in: endpoint {
++							remote-endpoint = <&dpu_intf2_out>;
++						};
++					};
++
++					port@1 {
++						reg = <1>;
++
++						mdss_dsi1_out: endpoint {
++						};
++					};
++				};
++			};
++
++			mdss_dsi1_phy: phy@9ac4000 {
++				compatible = "qcom,kaanapali-dsi-phy-3nm";
++				reg = <0x0 0x09ac4000 0x0 0x1cc>,
++				      <0x0 0x09ac4200 0x0 0x280>,
++				      <0x0 0x09ac4500 0x0 0x400>;
++				reg-names = "dsi_phy",
++					    "dsi_phy_lane",
++					    "dsi_pll";
++
++				clocks = <&dispcc DISP_CC_MDSS_AHB_CLK>,
++					 <&rpmhcc RPMH_CXO_CLK>;
++				clock-names = "iface",
++					      "ref";
++
++				#clock-cells = <1>;
++				#phy-cells = <0>;
++
++				status = "disabled";
++			};
+ 		};
  
-@@ -97,7 +106,7 @@ static int novatek_prepare(struct drm_panel *panel)
+ 		dispcc: clock-controller@9ba2000 {
+@@ -4382,8 +4468,8 @@ dispcc: clock-controller@9ba2000 {
+ 				 <0>,
+ 				 <&mdss_dsi0_phy DSI_BYTE_PLL_CLK>,
+ 				 <&mdss_dsi0_phy DSI_PIXEL_PLL_CLK>,
+-				 <0>,
+-				 <0>;
++				 <&mdss_dsi1_phy DSI_BYTE_PLL_CLK>,
++				 <&mdss_dsi1_phy DSI_PIXEL_PLL_CLK>;
  
- 	novatek_reset(ctx);
- 
--	ret = ctx->desc->init_sequence(&dsi_ctx);
-+	ret = ctx->desc->init_sequence(&dsi_ctx, &ctx->dsc);
- 	if (ret < 0) {
- 		dev_err(dev, "Failed to initialize panel: %d\n", ret);
- 		gpiod_set_value_cansleep(ctx->reset_gpio, 1);
-@@ -106,8 +115,6 @@ static int novatek_prepare(struct drm_panel *panel)
- 		return ret;
- 	}
- 
--	drm_dsc_pps_payload_pack(&pps, &ctx->dsc);
--	mipi_dsi_picture_parameter_set_multi(&dsi_ctx, &pps);
- 	mipi_dsi_compression_mode_multi(&dsi_ctx, true);
- 	mipi_dsi_msleep(&dsi_ctx, 28);
- 
-@@ -209,7 +216,8 @@ static struct backlight_device *novatek_create_backlight(struct novatek *ctx)
- 					      &novatek_bl_ops, &props);
- }
- 
--static int csot_pp8807hb1_1_init_seq(struct mipi_dsi_multi_context *dsi_ctx)
-+static int csot_pp8807hb1_1_init_seq(struct mipi_dsi_multi_context *dsi_ctx,
-+				     const struct drm_dsc_config *dsc)
- {
- 	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xff, 0x20);
- 	mipi_dsi_dcs_write_seq_multi(dsi_ctx, 0xfb, 0x01);
-@@ -270,6 +278,7 @@ static int csot_pp8807hb1_1_init_seq(struct mipi_dsi_multi_context *dsi_ctx)
- 	mipi_dsi_msleep(dsi_ctx, 105);
- 	mipi_dsi_dcs_set_display_on_multi(dsi_ctx);
- 	mipi_dsi_msleep(dsi_ctx, 40);
-+	novatek_send_pps(dsi_ctx, dsc);
- 
- 	return dsi_ctx->accum_err;
- }
+ 			power-domains = <&rpmhpd RPMHPD_MMCX>;
+ 			required-opps = <&rpmhpd_opp_low_svs>;
 
 -- 
 2.56.1
