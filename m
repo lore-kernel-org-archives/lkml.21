@@ -1,124 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.168.131
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416212;
-	b=AgizlIPo0YJSEgWLeUx/CANJSvfI9b7uybK3P2EtdkXJizCByd8y01LiFEUgB86knRuw
-	 KxvH+vQFIC6KgEP0Rfrxaoxjl9OPVxx7dPsADFb6QtSFXkLk4ZHTxeShKTGlwpWrMG5NF
-	 J5nXzzEQYZDUUvjoRSJBEZ3XxSVSNK047asbQsXUM2mOCW+EJpJCTS13qzyzm8fON3t4a
-	 DrUzUae6YCSEUYWa90YFUR6gFfMsbyiHnQeBuYsDe/bX/Uak2S6ZCMytbG47VUVzFmGxi
-	 4qMofW8wsOuG8TPpVCeS2u6q5WBAL29rQuqSe7FeljwoZmIMtzcjSFPLgRtsptUHZBg==
+	t=1797416208;
+	b=qRXvwPgkANRX+sutoZ7Szvr0rZHYO+PdC7SgEwd9srKWWktIBffLALAzDMppmCs3AccA
+	 Y2ESicqCIoZN6lKdDbnGArqlur75ZdIKsWFPtiO9NlMgHkVe01CXBoSD+gZyymbj8cH2V
+	 n56BxP/sDwsfsasF5q3uTLBSA+WLiMWAezKGEAYu4z6fyUohr45aQdgp7+26BlaJ+eDa8
+	 SzbXbos5i3Hs0ZGOhVdqxF8XqTNTYhBqgIckCd1OIswgz2469UNbPyE7zzHe/o4p689Ou
+	 ntFNdtQJpLKNqLU64vpx/cAHH8O8G7nFbRXDkIvzigh+XSOqTJtSY3bbwZ05TeGhkrQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416212;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
-	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Date:From:
-	 To:Cc:Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:In-Reply-To:X-Proofpoint-ORIG-GUID:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=KHSEOnVl05Ux133EoagDzUtZZh32NqpTJwtc+kOpHKQ=;
-	b=rkNm3c6xKL//SxWAD3NdG774ESyRVPmx99UMLnaP6ZCcuuHYE5M9aZx3bf15jiv9a7qN
-	 3lKLmzk4PZp55DDPT5CIjJ5QGJWCh1jX9CoFNISFqwvYQPocZzNX7IpaG7oN5DUS5oyBR
-	 8HekyNjbWOgdExvu4C3BafU7jhBpogbxaO/UvvTJ5M3S8LIGfnTnq9Q4sNEakHAm1xa8L
-	 O5w3fyjkM8gULcwU7S6p34mn9SLt3Yr5eBS0pm0PxbzwZ5mko7ktUJIKIJm4SyN05u/t9
-	 FtGiDC97x5OB9bkZhSVM3SIlR68QyIG0dp8dnKWMTanXcxr3J6udDOCDD9DP04+/U9A==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416208;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=r9lzBMtYVzTe2YCyLHMOgFAmBcmsheFYpg/vPKF63LM=;
+	b=W37d27RxFz77nZI8g/03U54Q6yUChqVJ3vQDzPIgh4i3z6NN3YcxR33ez0723UEHP7is
+	 7ubWUo7pXrfcnfl3Wy2yeX3MrfreqWPzG8+nPVt6b6ZG4Y3Rl20czuM5IhPUBPm6g0BAp
+	 vBaUJ1KE8HPryz3D+CDs/SldYkwhZvS+0XwC1ZvH84eedZw7dZNslGFtH2Ni86wR5lhhS
+	 QTQSlcThcZWbakzrpiWPvgT2y12yR+r+dhF0z6STFqduGiFsVsl/wIhAcMOld1Wc1ZHLZ
+	 UlXc2DD7Khl+Z5XdFB7li6LuVjCdiKFLFRXHj3DKfwKFZeUaJBPhkm/a1S7rGIgKE3w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.qualcomm.com;
-	spf=pass smtp.mailfrom=oss.qualcomm.com;
-	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Q9eJsSdQ;
-	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AKUHbDVW;
-	arc=none smtp.remote-ip=205.220.168.131
-Received: from mx0a-0031df01.pphosted.com (mx0a-0031df01.pphosted.com [205.220.168.131])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6y1bMPq;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2277F606A32D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:16:52 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2277F606A32D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7FF7A606A31F;
+	Wed, 16 Dec 2026 10:16:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=Q9eJsSdQ;
-	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=AKUHbDVW
-Received: from pps.filterd (m0279867.ppops.net [127.0.0.1])
-	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BG8BHMm3828006
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:16:51 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
-	cc:content-type:date:from:in-reply-to:message-id:mime-version
-	:references:subject:to; s=qcppdkim1; bh=KHSEOnVl05Ux133EoagDzUtZ
-	Zh32NqpTJwtc+kOpHKQ=; b=Q9eJsSdQhOqFgHkpjjQic1mPifd0wYpjj5jRCD4i
-	k/TZDTMm2vEdewIZiBCFhLhvOTVwLv+/HT93+UNPjCnMYeO+S5u3DeuPmOwMEPm/
-	+VfrSMaLgDr3cMBfqC2g2XliRsgG8CWLCiUnF/61t4x9BVQJLM3D9cAUzhgy6Rjj
-	LsDCAR2Oi6/As27BD3QJ+Kb7krWQLLaRLkPqMQtDTDauQ1/dct8w3SHbT4oGvCRT
-	2PZyNFCjbaTniL7EfRalvBt7i9Mpvr3EVAuSA2mJ1/b1sp/EOxQDkWP6VenpLMFc
-	fuLhneqk6B+denUe2e3a65Nsrv9snduaoQG05O/HbWyjYA==
-Received: from mail-dy1-f199.google.com (mail-dy1-f199.google.com [74.125.82.199])
-	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkb1f3ce7-1
-	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:16:51 +0000 (GMT)
-Received: by mail-dy1-f199.google.com with SMTP id 5a478bee46e88-386c3309469so2645253eec.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:16:51 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=oss.qualcomm.com; s=google; t=1797416210; x=1798021010; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=KHSEOnVl05Ux133EoagDzUtZZh32NqpTJwtc+kOpHKQ=;
-        b=AKUHbDVWUNipVyTi6WJRfAFeeQUwxYmtv1W9ODnhvIBhBvp7Wq5PQ82AULxCVoEWxy
-         vaIibkl1OguMJq+E6BbS+BI/yUtVib6uq2/lco/aP0lDkCy2KRrnJ5p2QZv9AnjmwPzE
-         JOdnUKgLVqwuz03KiBh3sQ3wtaVeBGHJ69gjvbwLYQ2dqX8TyQhbC4IAk1Y7n9OX2Yo2
-         RFVafCnUzAxY5aIXyvu7DzT0zAW/DxOrzWSvA3l5OcvIlM/ZW2r71UjhnFwu6JeYFbDK
-         alyL9sEESUyJy2yJVE46Axrep2saMWdyO0YOYQdSICp/0e+hV86HiS+dOzbW7wVpcpJ/
-         H5MA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797416210; x=1798021010;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=KHSEOnVl05Ux133EoagDzUtZZh32NqpTJwtc+kOpHKQ=;
-        b=cRwEumazw+EMd9VSWQm/DPHtyzuMycsCVelLNut+AvgkFhrt7wYQfUYfKMUIgJBNyn
-         0wj2ZJUTtgvwm4ILYA0kqLz11YbLu7+KxU3N0Lshu8YkGEDxDugJgMSKQxwzoNIWPB+9
-         SHoXntiFxMld4ZQ8SV/igt0HTpfk8pJpkokmqVVZuDU0zMlEAwNEk0m/TBhB5lqjGF1g
-         K7Ft8F9mbgHV4paDplc8mqSJYwODg28rlc8hJMEt+Fnhp4XNPBPAbIQHicXkX2pyBPRZ
-         AM+2Y4uw/sM6qAmi0zXc1ebzGF/Prl4+T2iod0kwuBs3xBH69jkmhOn1mVnxZbct1NKZ
-         vs9A==
-X-Forwarded-Encrypted: i=1; AL+hErG8Tg6ABKSwYbUNIMcunc0l2MqhRspPUx0v5CejoYnQJMHiFVu/PTSngdvBdqfPbhrPaHYcRhon2opIuLo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEs8ijgtafrGFX8Nw/Y0YFeVHci+us+YOUQ8+EWOW0S1PrTaGqQ
-	axpZMV0iUQ0aa/hAdwRHS6ifxtFSgh29BA0kmB6Xg4DmRRMzi3CR1l3GstsWD8Dg1nSfLiXr/y4
-	RJgHHTEhTIfmiCRzgyw2IVq51YVgQ+POQAQd7vweMf/6FGU4MILf2ufvLCL5zLMnEaJE=
-X-Gm-Gg: AZFdTZc4eJxyGDu0VPPNAHQLIBm78HbgNcGycEIiClHaIFXzUxl+MoG8qpitM/U7Nxs
-	jUepSAzFGx7El4p0JQizOPzdmJNvXtesl4UwyVtmdDnY5mVcfVnXVX6zg5tWuvYpp2uZ1FLPW3b
-	N8I/oraa8m2w25/V3Unpt8jDE9QsuxPAU9OlatCJxz/tbjx2WTLir9J1/ZS4XZ/l5fMxj/w19R8
-	mFvWGfQxo6/AxBPkXF18RPfGpi6rTrl5JWBoygPG/n7lIiwja0/N4yFb4NmOpuSbxuorpV4cM7t
-	D4Et4QRJN24IYsEurKEraBPD9ihuoZHAHolnp8JAL6Qr7mANcPnXpN47yjMN3TBr3QrUDXybUTF
-	sSUboNWtGNY/DEfUtQvvn9N13B0VrTfAvJn5yRc58lrKIat66Nl45uqAapF2WFBgKdn3glcFKxo
-	wdQnvzKD6SRU4MTySUFsOp9gtPuA==
-X-Received: by 2002:a05:7022:7f1a:b0:18d:5ef2:1644 with SMTP id a92af1059eb24-1b85a76225fmr2247881c88.30.1797416209576;
-        Wed, 16 Dec 2026 02:16:49 -0800 (PST)
-X-Received: by 2002:a05:7022:7f1a:b0:18d:5ef2:1644 with SMTP id a92af1059eb24-1b85a76225fmr2247849c88.30.1797416208923;
-        Wed, 16 Dec 2026 02:16:48 -0800 (PST)
-Received: from QCOM-aGQu4IUr3Y (i-global052.qualcomm.com. [199.106.103.52])
-        by smtp.gmail.com with ESMTPSA id a92af1059eb24-1b784187b93sm10019407c88.5.2026.12.16.02.16.45
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 02:16:48 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:16:43 +0800
-From: Shawn Guo <shengchao.guo@oss.qualcomm.com>
-To: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
-Cc: Bartosz Golaszewski <brgl@kernel.org>, Vinod Koul <vkoul@kernel.org>,
-        Bjorn Andersson <andersson@kernel.org>,
-        Linus Walleij <linusw@kernel.org>,
-        Bard Liao <yung-chuan.liao@linux.intel.com>,
-        Srinivas Kandagatla <srini@kernel.org>,
-        Pierre-Louis Bossart <pierre-louis.bossart@linux.dev>,
-        linux-arm-msm@vger.kernel.org, linux-gpio@vger.kernel.org,
-        linux-sound@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 1/2] pinctrl: qcom: lpass-lpi: Restore pin configuration
- after LPASS power collapse
-Message-ID: <ayJlC3v7SH6pLgn1@QCOM-aGQu4IUr3Y>
-References: <20261214131721.52837-1-shengchao.guo@oss.qualcomm.com>
- <20261214131721.52837-2-shengchao.guo@oss.qualcomm.com>
- <009c242c-d108-472e-8cd3-1007fd88d522@oss.qualcomm.com>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Y6y1bMPq
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 9AFE61F00936;
+	Wed, 16 Dec 2026 10:16:36 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797416208;
+	bh=r9lzBMtYVzTe2YCyLHMOgFAmBcmsheFYpg/vPKF63LM=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=Y6y1bMPq3JUQbKZcuOzzyNF0s5qMHVcV6N+L4wF5pU2o971daSLXKHfQ4FAACVOFz
+	 bk23SbyEFZ8LkcIeqXDd8H425mGVUB/qZQY7M78ytWPD4yQxOqNbih1iPDEPUtVcBu
+	 1sVNSmpRSBoEVAhPncaj5OLTY15fTWx8ffiz9HoyOqcxCQaG4tqS2zTytncPYW4MW/
+	 Rhi5D+q1sN66X0S2j1wixq6GlNIyewiGN+Ul0XMrUcvSJHSpMWQuQfil3leUVBmnHq
+	 hpC1MmYN2GW4tGyw58XyJN5sGnO5S+ysovtMEfjAu6xEfcWbQeB5Of/dsx4CjqcWHE
+	 8EEnUrqR4e5Tg==
+Message-ID: <22b9368b-a440-4ed8-992a-77cdafcac820@kernel.org>
+Date: Wed, 16 Dec 2026 11:16:32 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -128,57 +51,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <009c242c-d108-472e-8cd3-1007fd88d522@oss.qualcomm.com>
-X-Proofpoint-ORIG-GUID: 28nPAY97L0gtzrD11e1CHz0WdN9X7vqm
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA0MCBTYWx0ZWRfX4sb9pUpk6of6
- lteiRewAGu+1FISS5iYovblrD0fkzMkxhPFsZbrMSisAt1ux6c7s5c3f7nRGv3IwP1eoaDKw7v8
- Mi2S8bt1oJ/A9Ee5r+j4qzn13GcnhpdJO33hGB4n1aqGJwTr7OMq+OEJU0koG0G0WbiVWIcwVFq
- Yd2IqQKXbhlwtUEK9b2yfYoHSKPy6+IqdFoi0oglYlDQKeet6wC/23sZnQP5Ad7FkB06Hix8TVQ
- uDctDOKU6ZfDfPXKiM5IExYpyr2HKqiR00eL8/oempUn9Y6TZoQF4qbXHPkVkl6ZDZHlvthpM/t
- c2JiyWNkyrwrY2j9lq+v00By2khAx/cAyKacbl2O4fVhf/IaVICRTJL2AkiFaE2tvzfipyJkGcG
- umPiuBW0kUTZa6l1/TuGIMeb2aXqpEhQLEciUCvAgkO1K1rRzLyPyjum8v/btCz5kwwqiaRAbRF
- zwA/mZlueo9L+fiNwqA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA0MCBTYWx0ZWRfX/hVwZ5ZWILQ1
- t7kc/wQmQqBkLWv2mBMsgBmfZ3lEfGpNlbGW0Rj4RNJSdiP9VFZZJLhAwQbLfi9iY+w/TRw1kOX
- rFvDuTrLC96ZdJdqACH6pVMsk2BKxlU=
-X-Authority-Analysis: v=2.4 cv=HvbjiETS c=1 sm=1 tr=0 ts=6b226513 cx=c_pps
- a=cFYjgdjTJScbgFmBucgdfQ==:117 a=b9+bayejhc3NMeqCNyeLQQ==:17
- a=kj9zAlcOel0A:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
- a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=eoimf2acIAo5FJnRuUoq:22
- a=m7ewLvJQ0EmuEuJ9F80A:9 a=CjuIK1q_8ugA:10 a=scEy_gLbYbu1JhEsrz4S:22
-X-Proofpoint-GUID: 28nPAY97L0gtzrD11e1CHz0WdN9X7vqm
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_02,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- bulkscore=0 adultscore=0 impostorscore=0 suspectscore=0 lowpriorityscore=0
- clxscore=1015 malwarescore=0 phishscore=0 priorityscore=1501 spamscore=0
- classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
- reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160040
+User-Agent: Mozilla Thunderbird
+Subject: Re: [RFC PATCH 0/2] mm/damon: migrate pages to a specific zone within
+ a node
+To: Georgi Djakov <georgi.djakov@oss.qualcomm.com>, sj@kernel.org,
+ akpm@linux-foundation.org
+Cc: damon@lists.linux.dev, linux-mm@kvack.org, jgg@ziepe.ca,
+ jhubbard@nvidia.com, peterx@redhat.com, liam@infradead.org,
+ vbabka@kernel.org, rppt@kernel.org, mhocko@suse.com, tatashin@kernel.org,
+ pratyush@kernel.org, linmiaohe@huawei.com, nao.horiguchi@gmail.com,
+ osalvador@suse.de, gourry@gourry.net, ziy@nvidia.com,
+ joshua.hahnjy@gmail.com, rakie.kim@sk.com, ying.huang@linux.alibaba.com,
+ matthew.brost@intel.com, byungchul@sk.com, apopple@nvidia.com,
+ hannes@cmpxchg.org, surenb@google.com, brendan.jackman@linux.dev,
+ harry@kernel.org, kasong@tencent.com, baohua@kernel.org, qi.zheng@linux.dev,
+ shakeel.butt@linux.dev, axelrasmussen@google.com, yuanchu@google.com,
+ weixugc@google.com, baoquan.he@linux.dev, baolin.wang@linux.alibaba.com,
+ kexec@lists.infradead.org, linux-kernel@vger.kernel.org,
+ linux-cxl@vger.kernel.org, sudaraja@quicinc.com, sukadev@quicinc.com,
+ pdaly@quicinc.com, obabatun@quicinc.com, djakov@kernel.org
+References: <20261215113757.1239042-1-georgi.djakov@oss.qualcomm.com>
+From: "David Hildenbrand (Arm)" <david@kernel.org>
+Content-Language: en-US
+Autocrypt: addr=david@kernel.org; keydata=
+ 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
+ qIws/H2t
+In-Reply-To: <20261215113757.1239042-1-georgi.djakov@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Tue, Dec 15, 2026 at 12:57:23PM +0100, Konrad Dybcio wrote:
-> On 12/14/26 2:17 PM, Shawn Guo wrote:
-> > The LPASS LPI pin controller loses its register contents when the LPASS
-> > is power collapsed, which happens when the ADSP restarts while the audio
-> > blocks are idle.
+On 12/15/26 12:37, Georgi Djakov wrote:
+> This series lets a DAMOS migrate_{hot,cold} scheme move pages into a
+> specific zone of a node, so that occupancy can be rebalanced between
+> sibling zones of the same node under a user-defined policy.
 > 
-> This is *very* specific - does it not happen if the ADSP restarts
-> while audio is playing?
+> 
+> Motivation
+> 
+> On single-memory-node systems that use ZONE_MOVABLE for power management
+> (e.g. phones and other embedded devices that offline and online memory
+> blocks to save power), a hotremove+hotadd cycle leaves the zones of the
+> node badly balanced. Offlining migrates the movable pages down into
+> ZONE_NORMAL; when the block is later onlined again as ZONE_MOVABLE, the
+> movable zone comes back almost empty while ZONE_NORMAL stays full of the
+> displaced anonymous pages. Allocation requests that must come from
+> ZONE_NORMAL then run into reclaim even though there is plenty of free
+> memory one zone over.
+> 
+> Nothing corrects this automatically - the page allocator fills zones in a
+> fixed order and kcompactd only compacts within a zone, never across zones.
+>
 
-I just tested. It does happen too. With the ADSP stopped during playback,
-all LPI pins read back in their reset state:
+Hi,
 
-  gpio10..gpio16: in low func0 2mA pull down
+as I replied elsewhere, this is a generic problem and shouldn't need damon
+involvement to be sorted out in core-mm.
 
-But the pin controller stays runtime active across the restart then,
-since its consumers keep it busy. It is never resumed, so this patch
-never restores the pins, and the amplifiers stay unattached after the
-ADSP is back.
+Maybe some of the ideas can be reused to come up with something where core-mm
+can handle that on its own.
 
-I will send v2 that registers for the LPASS SSR notifications, check
-and restore the pins of an active pin controller once the DSP is back.
-Will drop the "while audio is idle" part from commit message.
+(there are similar problems with CMA)
 
-Shawn
+-- 
+Cheers,
+
+David
