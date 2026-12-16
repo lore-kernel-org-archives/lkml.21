@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400839;
-	b=Z0NaX0VAkFN01hBO+PF9G1am+czxPwICL3BaVC9UUa4L3QAgrq4EUWiM76K2uMhrD55L
-	 eDjGifngTJMiAONiNbHcfZLSLGRRAOBtqnPtnIfSEsXtCrGINqSwZ0EZAY+RDQpZ0MDeJ
-	 0sTpxsbw5ObEj2+LBQdtqJwMDkxETlgxxMEPwD0lMmJfDDrnNIeHvsx4ZfcYwq/C4HYrX
-	 8aTGDcGJySQZdmUTWspZPiOFe+Lac8zYcoB2yP1BIKUABFdNNkEfvxflCTlE2nH80OZXX
-	 k/JYCzLCgFq9PcIm1DlAy08teDtpfwsGT0K+7Y8cDAHbZpbPHq199TvekNxTFaiVNGA==
+	t=1797400840;
+	b=IFSgPQyHluFlAFUvGsSJvAdkoQr7vlQxFTcEG9+RHRz43B38DDhSeo8Omf9t2+TpdleX
+	 U3bZpaQBoS+E9HVP8xrLLry1lgghIy68FtlQ4qd87TJec28qEAVLTgYXp21ZI2UGraC0o
+	 4ue/SN+JASx2Sf/3My1mO4Di8q2wMVdJyzc5lx6khK71c2xxf15jC34lulHe6bWXWKEtR
+	 LcpVQms0YrrTU9hacCUoGXVOdnYSfzs+GScupKRNtnYqRui/t29xPp7lyWt7N2psadwyu
+	 FVBK/20zUtm/RAfg97wK6Yh7k1IM43sjaiDXqgDxjq+lDdaMYiSN38y0CR+vxRcOX6Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400839;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400840;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=8VFGgalDWbnO/gJBlvRgPuxOAdhMq3FEi3U1DY5aU4I=;
-	b=Efd5k7bNI6AlW+tFI1Cg3KI9K+lv9uevUyRqXgCYMIQQQ3vlr15YAF0AuAw/R9d0VWCQ
-	 bHh4HUXbSLwW/qMibgFobffETLTWN7gShUYrRbH09fMik3F3AHgkal5PVl+3cjeWI/pEt
-	 wnk+YqpKwl/b7C+NgNUdSUkiheA+CABssXHDSdjcoAaQsLcbDLZqIRlXIQtFyfy1RqcjS
-	 gmEfv86FtbMTWGUaw1rCpNWnhsVkGf6SLI2ifdDUHz7in2k2HWC3dTT5+cMDzyIIT/Me1
-	 Pm083Kz0HO6J4drVDAiY+Uk91IqpWiDryL2gkCP2eTnv763Fo0lAX8rozN6v4FJd+fw==
+	bh=WNLTZqFNhFkKCIJAjVqD3U/Mr0MwbiY5Bcfi4MqZ9ik=;
+	b=jkM/zJfkFOYgc2RA1JZ7fjj3b/WZiZBKi6VP2plLMiq0WOfPikWLIZITp/CVYtBEEztF
+	 QU+mnhoMTzZCuvZfcpJq4MIrwc6SDvRc23jWnz7oZVJlgKtyBNKG/Vj8OWsXuKvctoQPw
+	 uIVq5RJSZ6pylLEGugLyKzp7IyCcCiigpmBu8wOl8JBeSs+6/sRih/oRjcURW0aASzQr/
+	 +Ehpp0cH0HBboz+26dzLsr9wOvSwpf4ajvR9F2/KOvR60OoC1hN2KLqSo8SQrIChfEs1t
+	 HSe8rinU5sjpQGYl1c1YWQTqZhE6k4eKC7uYygLbMJcDFqX6exaIaKRwFsiqRrtBMLg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jof01nqE;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hrc9px+a;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 131FC60A2616;
-	Wed, 16 Dec 2026 06:00:38 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 882AE60A3807;
+	Wed, 16 Dec 2026 06:00:40 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=jof01nqE
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 44E861F0156D;
-	Wed, 16 Dec 2026 06:00:38 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Hrc9px+a
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id D1AC91F01576;
+	Wed, 16 Dec 2026 06:00:39 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797400838;
-	bh=8VFGgalDWbnO/gJBlvRgPuxOAdhMq3FEi3U1DY5aU4I=;
+	s=k20260515; t=1797400840;
+	bh=WNLTZqFNhFkKCIJAjVqD3U/Mr0MwbiY5Bcfi4MqZ9ik=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=jof01nqE7+JS9HpMt6Q73RzUosfPxsoaZToD4kX7CMIjPaqNvZlC2vCJh2vLpyiVW
-	 Voof1RHTCuKq3hXPJ6MqDnHodgppfSv7oK4/t4S/VhaEQZA632Iout8UP7wzgW7R6p
-	 5VeCQbDIJ/oPmCWzX/kVzwmloltZuM5Sa4AjYDI1xIaNt3pF5ouONeXNj4H58pCGNo
-	 0qxgUK1H9nN/Lgq5IxekkIiJXV3XYVGc2azfAY1G0/St48ikG+kSjUcKnrnw9qS0XI
-	 uYTIHELnNJA5VmrjI0efGZVlGs3Le0ByQBMy2tROuXS+Sp9ozUvxsjzXM/Hh/2/qjQ
-	 vcFv/Ekizhn+g==
+	b=Hrc9px+a6GV7koC7SEcYT2ntdoI27hNYnlnpeuAECtevZwOaeypPZWGVTpT2rtece
+	 ghTyG+HF1XZAgDZGhKIKM34x2dZavbT/9B7KzfH8mTEcWVzspHrTp1J5Ba0F3ySqDW
+	 aT3+RxyRUT2+Dca/R9FwGc8p+cKCGd44xw1zraO0o2zHadVmS99ZLJ3Ho6tclUP+XG
+	 Dm8AYVGJ0D8/+3WCiRUoNvVLeODz08KUzoDwSSE58C3ghwf+fH5sZf26/LS0ttrRGE
+	 d40hcaF4qR1dUTaKKuolcvofIWEWe5l48qr9P5Y4GSSWee1blpf27Uv38RcV4r2f9B
+	 OXPX6GFaoI2cA==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,9 +50,9 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v5 11/29] perf dso: Track DSO data status per binary type using bitmasks
-Date: Tue, 15 Dec 2026 22:00:12 -0800
-Message-ID: <20261216060030.1035826-12-namhyung@kernel.org>
+Subject: [PATCH v5 14/29] perf dso: Pass binary type to dso__data_get_fd()
+Date: Tue, 15 Dec 2026 22:00:15 -0800
+Message-ID: <20261216060030.1035826-15-namhyung@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
 In-Reply-To: <20261216060030.1035826-1-namhyung@kernel.org>
 References: <20261216060030.1035826-1-namhyung@kernel.org>
@@ -67,258 +67,141 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Currently struct dso_data stores a single int status field across the
-DSO.  When tracking open/error status independently per enum
-dso_binary_type, a single field can conflate failures on one binary type
-(e.g., runtime binary) with another (e.g., debuginfo or symtab).
+Add an enum dso_binary_type parameter to dso__data_get_fd() instead of
+assuming dso__find_binary_type(dso), and update existing callers.
 
-Replace dso_data->status with u32 status_ok and status_error bitmasks
-indexed by enum dso_binary_type, updated with __ATOMIC_RELAXED atomic
-bit operations in dso_data__set_status() and read locklessly in
-dso__data_status().  Remove the redundant upfront status checks in
-dso__data_read_offset() and dso__data_write_cache_offs(), checking
-per-type status inside data_read_write_offset() and dso__data_get_fd()
-after resolving the binary type instead.
-
+Tested-by: Alireza Haghdoost <haghdoost@uber.com>
 Signed-off-by: Namhyung Kim <namhyung@kernel.org>
 ---
- tools/perf/util/dso.c | 90 +++++++++++++++++++++++++++++--------------
- tools/perf/util/dso.h |  3 +-
- 2 files changed, 64 insertions(+), 29 deletions(-)
+ tools/perf/tests/dso-data.c        |  2 +-
+ tools/perf/util/dso.c              | 33 ++++++++++++++----------------
+ tools/perf/util/dso.h              |  3 ++-
+ tools/perf/util/unwind-libunwind.c |  6 +++---
+ 4 files changed, 21 insertions(+), 23 deletions(-)
 
+diff --git a/tools/perf/tests/dso-data.c b/tools/perf/tests/dso-data.c
+index edcecc73235e615c..ad0fb5a904c36fa5 100644
+--- a/tools/perf/tests/dso-data.c
++++ b/tools/perf/tests/dso-data.c
+@@ -108,7 +108,7 @@ static int dso__data_fd(struct dso *dso, struct machine *machine)
+ {
+ 	int fd = -1;
+ 
+-	if (dso__data_get_fd(dso, machine, &fd))
++	if (dso__data_get_fd(dso, machine, dso__find_binary_type(dso), &fd))
+ 		dso__data_put_fd(dso);
+ 
+ 	return fd;
 diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index d3b2061f6e76d3d4..1c480936c1bf1fbe 100644
+index 328d84a7c47a725d..ce63a90317c9a2dd 100644
 --- a/tools/perf/util/dso.c
 +++ b/tools/perf/util/dso.c
-@@ -998,6 +998,36 @@ enum dso_binary_type dso__find_binary_type(struct dso *dso)
- 	return ret;
+@@ -1127,8 +1127,19 @@ bool dso__data_is_open(struct dso *dso, enum dso_binary_type type)
+ 	return open;
  }
  
-+static void dso_data__set_status(struct dso *dso, enum dso_binary_type type,
-+				 enum dso_data_status status)
-+{
-+	u32 bit;
-+
-+	_Static_assert(DSO_BINARY_TYPE__NOT_FOUND < 32,
-+		       "DSO binary types must fit in 32-bit status masks");
-+
-+	if ((unsigned int)type >= 32)
-+		return;
-+
-+	bit = 1U << type;
-+	if (status == DSO_DATA_STATUS_ERROR) {
-+		__atomic_fetch_or(&dso__data(dso)->status_error, bit,
-+				  __ATOMIC_RELAXED);
-+		__atomic_fetch_and(&dso__data(dso)->status_ok, ~bit,
-+				   __ATOMIC_RELAXED);
-+	} else if (status == DSO_DATA_STATUS_OK) {
-+		__atomic_fetch_or(&dso__data(dso)->status_ok, bit,
-+				  __ATOMIC_RELAXED);
-+		__atomic_fetch_and(&dso__data(dso)->status_error, ~bit,
-+				   __ATOMIC_RELAXED);
-+	} else {
-+		__atomic_fetch_and(&dso__data(dso)->status_ok, ~bit,
-+				   __ATOMIC_RELAXED);
-+		__atomic_fetch_and(&dso__data(dso)->status_error, ~bit,
-+				   __ATOMIC_RELAXED);
-+	}
-+}
-+
- static void try_to_open_dso(struct dso *dso, struct machine *machine,
- 			    enum dso_binary_type type)
- 	__must_hold(&dso__data_open_lock)
-@@ -1008,11 +1038,9 @@ static void try_to_open_dso(struct dso *dso, struct machine *machine,
- 		return;
+-static bool __dso__data_get_fd(struct dso *dso, struct machine *machine,
+-			       enum dso_binary_type type, int *fd)
++/**
++ * dso__data_get_fd - Get dso's data file descriptor
++ * @dso: dso object
++ * @machine: machine object
++ * @type: binary type of DSO data file
++ * @fd: pointer to store file descriptor
++ *
++ * External interface to find dso's file for @type, open it and
++ * returns file descriptor.  It should be paired with
++ * dso__data_put_fd() if it returns true.
++ */
++bool dso__data_get_fd(struct dso *dso, struct machine *machine,
++		      enum dso_binary_type type, int *fd)
+ 	__cond_acquires(true, &dso__data_open_lock)
+ {
+ 	struct dso_data_entry *entry;
+@@ -1157,20 +1168,6 @@ static bool __dso__data_get_fd(struct dso *dso, struct machine *machine,
+ 	return false;
+ }
  
- 	dso_data->fd = open_dso(dso, machine, type);
+-/**
+- * dso__data_get_fd - Get dso's data file descriptor
+- * @dso: dso object
+- * @machine: machine object
+- *
+- * External interface to find dso's file, open it and
+- * returns file descriptor.  It should be paired with
+- * dso__data_put_fd() if it returns non-negative value.
+- */
+-bool dso__data_get_fd(struct dso *dso, struct machine *machine, int *fd)
+-{
+-	return __dso__data_get_fd(dso, machine, dso__find_binary_type(dso), fd);
+-}
 -
--	if (dso_data->fd >= 0)
--		dso_data->status = DSO_DATA_STATUS_OK;
--	else
--		dso_data->status = DSO_DATA_STATUS_ERROR;
-+	dso_data__set_status(dso, type,
-+			     dso_data->fd >= 0 ? DSO_DATA_STATUS_OK :
-+						 DSO_DATA_STATUS_ERROR);
- }
- 
- bool dso__data_is_open(struct dso *dso, enum dso_binary_type type __maybe_unused)
-@@ -1040,10 +1068,9 @@ bool dso__data_get_fd(struct dso *dso, struct machine *machine, int *fd)
- 	enum dso_binary_type type;
- 
- 	*fd = -1;
--	if (dso__data(dso)->status == DSO_DATA_STATUS_ERROR)
--		return false;
--
- 	type = dso__find_binary_type(dso);
-+	if (dso__data_status(dso, type) == DSO_DATA_STATUS_ERROR)
-+		return false;
- 
- 	mutex_lock(&dso__data_open_lock);
- 
-@@ -1075,13 +1102,24 @@ bool dso__data_status_seen(struct dso *dso, enum dso_data_status_seen by)
- }
- 
- enum dso_data_status dso__data_status(struct dso *dso,
--				      enum dso_binary_type type __maybe_unused)
-+				      enum dso_binary_type type)
+ void dso__data_put_fd(struct dso *dso __maybe_unused)
  {
--	return dso__data(dso)->status;
-+	u32 bit;
-+
-+	if ((unsigned int)type >= 32)
-+		return DSO_DATA_STATUS_UNKNOWN;
-+
-+	bit = 1U << type;
-+	if (__atomic_load_n(&dso__data(dso)->status_error, __ATOMIC_RELAXED) & bit)
-+		return DSO_DATA_STATUS_ERROR;
-+	if (__atomic_load_n(&dso__data(dso)->status_ok, __ATOMIC_RELAXED) & bit)
-+		return DSO_DATA_STATUS_OK;
-+	return DSO_DATA_STATUS_UNKNOWN;
- }
- 
- #ifdef HAVE_LIBBPF_SUPPORT
--static ssize_t bpf_read(struct dso *dso, u64 offset, char *data)
-+static ssize_t bpf_read(struct dso *dso, enum dso_binary_type type,
-+			u64 offset, char *data)
- {
- 	struct bpf_prog_info_node *node;
- 	ssize_t size = DSO__DATA_CACHE_SIZE;
-@@ -1091,13 +1129,13 @@ static ssize_t bpf_read(struct dso *dso, u64 offset, char *data)
- 
- 	node = perf_env__find_bpf_prog_info(dso_bpf_prog->env, dso_bpf_prog->id);
- 	if (!node || !node->info_linear) {
--		dso__data(dso)->status = DSO_DATA_STATUS_ERROR;
-+		dso_data__set_status(dso, type, DSO_DATA_STATUS_ERROR);
- 		return -1;
+ 	mutex_unlock(&dso__data_open_lock);
+@@ -1860,7 +1857,7 @@ uint16_t dso__e_machine_endian(struct dso *dso, struct machine *machine, uint32_
+ 		return EM_NONE;
  	}
  
- 	/* jited_prog_insns is only valid if bpil_offs_to_addr() converted it */
- 	if (!(node->info_linear->arrays & (1UL << PERF_BPIL_JITED_INSNS))) {
--		dso__data(dso)->status = DSO_DATA_STATUS_ERROR;
-+		dso_data__set_status(dso, type, DSO_DATA_STATUS_ERROR);
- 		return -1;
+-	if (__dso__data_get_fd(dso, machine, dbt, &fd)) {
++	if (dso__data_get_fd(dso, machine, dbt, &fd)) {
+ 		e_machine = dso__read_e_machine_endian(dso, fd, e_flags, is_big_endian);
+ 		dso__data_put_fd(dso);
+ 	} else if (e_flags) {
+@@ -2372,7 +2369,7 @@ enum dso_type dso__type(struct dso *dso, struct machine *machine)
+ 	int fd = -1;
+ 	enum dso_type type = DSO__TYPE_UNKNOWN;
+ 
+-	if (dso__data_get_fd(dso, machine, &fd)) {
++	if (dso__data_get_fd(dso, machine, dso__find_binary_type(dso), &fd)) {
+ 		type = dso__type_fd(fd);
+ 		dso__data_put_fd(dso);
  	}
- 
-@@ -1112,14 +1150,14 @@ static ssize_t bpf_read(struct dso *dso, u64 offset, char *data)
- 	return size;
- }
- 
--static int bpf_size(struct dso *dso)
-+static int bpf_size(struct dso *dso, enum dso_binary_type type)
- {
- 	struct bpf_prog_info_node *node;
- 	struct dso_bpf_prog *dso_bpf_prog = dso__bpf_prog(dso);
- 
- 	node = perf_env__find_bpf_prog_info(dso_bpf_prog->env, dso_bpf_prog->id);
- 	if (!node || !node->info_linear) {
--		dso__data(dso)->status = DSO_DATA_STATUS_ERROR;
-+		dso_data__set_status(dso, type, DSO_DATA_STATUS_ERROR);
- 		return -1;
- 	}
- 
-@@ -1249,7 +1287,7 @@ static ssize_t file_read(struct dso *dso, struct machine *machine,
- 	try_to_open_dso(dso, machine, type);
- 
- 	if (dso__data(dso)->fd < 0) {
--		dso__data(dso)->status = DSO_DATA_STATUS_ERROR;
-+		dso_data__set_status(dso, type, DSO_DATA_STATUS_ERROR);
- 		ret = dso__data(dso)->fd;
- 		goto out;
- 	}
-@@ -1276,7 +1314,7 @@ static struct dso_cache *dso_cache__populate(struct dso *dso,
- 	}
- #ifdef HAVE_LIBBPF_SUPPORT
- 	if (type == DSO_BINARY_TYPE__BPF_PROG_INFO)
--		*ret = bpf_read(dso, cache_offset, cache->data);
-+		*ret = bpf_read(dso, type, cache_offset, cache->data);
- 	else
- #endif
- 	if (type == DSO_BINARY_TYPE__OOL)
-@@ -1377,7 +1415,7 @@ static int file_size(struct dso *dso, struct machine *machine,
- 	try_to_open_dso(dso, machine, type);
- 
- 	if (dso__data(dso)->fd < 0) {
--		dso__data(dso)->status = DSO_DATA_STATUS_ERROR;
-+		dso_data__set_status(dso, type, DSO_DATA_STATUS_ERROR);
- 		ret = dso__data(dso)->fd;
- 		goto out;
- 	}
-@@ -1385,7 +1423,7 @@ static int file_size(struct dso *dso, struct machine *machine,
- 	if (fstat(dso__data(dso)->fd, &st) < 0) {
- 		ret = -errno;
- 		pr_err("dso cache fstat failed: %m\n");
--		dso__data(dso)->status = DSO_DATA_STATUS_ERROR;
-+		dso_data__set_status(dso, type, DSO_DATA_STATUS_ERROR);
- 		goto out;
- 	}
- 	dso__data(dso)->file_size = st.st_size;
-@@ -1401,11 +1439,11 @@ static int __dso__data_file_size(struct dso *dso, struct machine *machine,
- 	if (dso__data(dso)->file_size)
- 		return 0;
- 
--	if (dso__data(dso)->status == DSO_DATA_STATUS_ERROR)
-+	if (dso__data_status(dso, type) == DSO_DATA_STATUS_ERROR)
- 		return -1;
- #ifdef HAVE_LIBBPF_SUPPORT
- 	if (type == DSO_BINARY_TYPE__BPF_PROG_INFO)
--		return bpf_size(dso);
-+		return bpf_size(dso, type);
- #endif
- 	return file_size(dso, machine, type);
- }
-@@ -1436,6 +1474,9 @@ static ssize_t data_read_write_offset(struct dso *dso, struct machine *machine,
- 				      enum dso_binary_type type, u64 offset,
- 				      u8 *data, ssize_t size, bool out)
- {
-+	if (dso__data_status(dso, type) == DSO_DATA_STATUS_ERROR)
-+		return -1;
-+
- 	if (__dso__data_file_size(dso, machine, type))
- 		return -1;
- 
-@@ -1463,9 +1504,6 @@ static ssize_t data_read_write_offset(struct dso *dso, struct machine *machine,
- ssize_t dso__data_read_offset(struct dso *dso, struct machine *machine,
- 			      u64 offset, u8 *data, ssize_t size)
- {
--	if (dso__data(dso)->status == DSO_DATA_STATUS_ERROR)
--		return -1;
--
- 	return data_read_write_offset(dso, machine, dso__find_binary_type(dso),
- 				      offset, data, size, true);
- }
-@@ -1655,9 +1693,6 @@ ssize_t dso__data_write_cache_offs(struct dso *dso, struct machine *machine,
- {
- 	u8 *data = (u8 *)data_in; /* cast away const to use same fns for r/w */
- 
--	if (dso__data(dso)->status == DSO_DATA_STATUS_ERROR)
--		return -1;
--
- 	return data_read_write_offset(dso, machine, dso__find_binary_type(dso),
- 				      offset, data, size, false);
- }
-@@ -1946,7 +1981,6 @@ struct dso *dso__new_id(const char *name, const struct dso_id *id)
- 		init_rwsem(&data->lock);
- 		data->cache = RB_ROOT;
- 		data->fd = -1;
--		data->status = DSO_DATA_STATUS_UNKNOWN;
- 		INIT_LIST_HEAD(&data->open_entry);
- 	}
- 	return res;
 diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-index a46e7ae4cc204df4..d0b86793a9fb795e 100644
+index 9824649796617b65..dce71154b9ef01d9 100644
 --- a/tools/perf/util/dso.h
 +++ b/tools/perf/util/dso.h
-@@ -308,8 +308,9 @@ struct dso_data {
- 	struct rb_root	 cache;
- 	struct list_head open_entry;
- 	int		 fd;
--	int		 status;
- 	u32		 status_seen;
-+	u32		 status_ok;
-+	u32		 status_error;
- 	u64		 file_size;
- #ifdef HAVE_LIBUNWIND_SUPPORT
- 	u64		 elf_base_addr;
+@@ -940,7 +940,8 @@ void dso__set_module_info(struct dso *dso, struct kmod_path *m,
+ */
+ bool dso__data_is_open(struct dso *dso, enum dso_binary_type type)
+ 	__must_not_hold(&dso__data_open_lock);
+-bool dso__data_get_fd(struct dso *dso, struct machine *machine, int *fd)
++bool dso__data_get_fd(struct dso *dso, struct machine *machine,
++		      enum dso_binary_type type, int *fd)
+ 	__cond_acquires(true, &dso__data_open_lock);
+ void dso__data_put_fd(struct dso *dso) __releases(&dso__data_open_lock);
+ void dso__data_close(struct dso *dso) __must_not_hold(&dso__data_open_lock);
+diff --git a/tools/perf/util/unwind-libunwind.c b/tools/perf/util/unwind-libunwind.c
+index 6052383e862b7c9d..35de6b5780f6f8af 100644
+--- a/tools/perf/util/unwind-libunwind.c
++++ b/tools/perf/util/unwind-libunwind.c
+@@ -245,7 +245,7 @@ static int read_unwind_spec_eh_frame(struct dso *dso, struct unwind_info *ui,
+ 	int ret, fd;
+ 
+ 	if (dso__data(dso)->eh_frame_hdr_offset == 0) {
+-		if (!dso__data_get_fd(dso, ui->machine, &fd))
++		if (!dso__data_get_fd(dso, ui->machine, dso__find_binary_type(dso), &fd))
+ 			return -EINVAL;
+ 
+ 		/* Check the .eh_frame section for unwinding info */
+@@ -295,7 +295,7 @@ static int read_unwind_spec_debug_frame(struct dso *dso,
+ 	 *    has to be pointed by symsrc_filename
+ 	 */
+ 	if (ofs == 0) {
+-		if (dso__data_get_fd(dso, machine, &fd)) {
++		if (dso__data_get_fd(dso, machine, dso__find_binary_type(dso), &fd)) {
+ 			ofs = elf_section_offset(fd, ".debug_frame");
+ 			dso__data_put_fd(dso);
+ 		}
+@@ -442,7 +442,7 @@ int __libunwind__find_proc_info(void *as, uint64_t ip, void *pi, int need_unwind
+ 		const char *symfile;
+ 		struct libarch_unwind__dyn_info di = {};
+ 
+-		if (dso__data_get_fd(dso, ui->machine, &fd)) {
++		if (dso__data_get_fd(dso, ui->machine, dso__find_binary_type(dso), &fd)) {
+ 			if (elf_is_exec(fd, dso__name(dso)))
+ 				base = 0;
+ 			dso__data_put_fd(dso);
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
