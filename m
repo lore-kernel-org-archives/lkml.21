@@ -1,95 +1,70 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.49
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=216.40.44.15
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435360;
-	b=NaBPtj0oXL0HpM8qf417cHhDkKHAiySQcjvZBeX2vBfQA8CBZMQSU7oPFmJAqzUMAmaY
-	 gVhmhtVCy2Upeo1MmhcztDGv+Hw2MTe7/VCdg3k792kGXbmTVj1elgBJ3WLOYl8RxvW7x
-	 7ltNUA6YML9cMS63Gk5bV1x//joW8LflOF/lryY3cUMq6oJlUv7TkmNpxQqv+UyBm3OJJ
-	 ZckY0Y39TR+f/VG5SxtyfVZSuQl7vTm9NunBXO4ve8Z+XDurqMMAZMteAJHXwqAbvbIU2
-	 aFKtaFZY6ivahj5gq+35qpxwJVw18GF2Z8hz9L0MjNYJnDq59FsgObOaF9Gk5PP3MsA==
+	t=1797435370;
+	b=JKowchghnOFFe02rBZSxU6qVK+uAyIzLzSYL3FMBo2jxs8/sjYBJi2AoQ+wCtxmPPD1L
+	 vtOJZyctCCkR4hY0ENqiquQOmGj1MxwqtkC/WgfWft4H4uETnLFhKmHa94c7mGDz9pW85
+	 UyejIMhhwh93cRL2bm93AnDz1U6vF7YdKfkpoBPjR9cVq6qBQY0cJEGiq/A2HrL0MLza3
+	 iLSg9iXEQsu2wYwu4foGxSjrdv2gJ5ismDwsmVQYMXuPZ2nWyFmbCiSl8vsfzfNUXMsji
+	 +NbT/hr0W0918En/XQC+rR18c6GVPol1sItUTnCQyAgrTkjRbitKWLfL7HxWdwjq0gw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435360;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=+NLcAVkBFbvVWqGa7IyPpcsTEpEmDPtkSJRsDx/RJUU=;
-	b=GRkBlfWRh1KOUUJOUV0VyQv97E009JvrbP2+2jes7ZF3vDqTZM24nKXIiAQd3MQ/ENLF
-	 R47IwC+IbOdtRGeG19p9qrc3wFcMgwb6BfnoBtxWEroOb+9UmN6uAMHEt3RoNZShmuAUX
-	 cKyx6YUR/5ZiQ7R1OQHoiTRDI0VfqgYZ3uBuZEXeKmavF+vQUjSPpfR1hbGr52S47oGT3
-	 iXKZ3z/tVlTOJy5tvTNzqF7qobigzsvAWbtkxVrF02XYebpzJxswVX6Rskj8OqkLBvI/v
-	 gwTzNTWtVnkR4a6aJaP6/9M0VPtZgGeV19fleloKd09UnnhvGP65/QLthG7oc+2mblg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435370;
+	h=DMARC-Filter:Received:Received:Date:From:To:Cc:Subject:Message-ID:
+	 In-Reply-To:References:X-Mailer:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:X-Rspamd-Server:X-Rspamd-Queue-Id:
+	 X-Stat-Signature:X-Spam-Status:X-Session-Marker:X-Session-ID:
+	 DKIM-Signature:X-HE-Tag:X-HE-Meta;
+	bh=XanKW9VQqggO3E2/MT24yAHZ4sZlvmWyE7Ghh+cwjHE=;
+	b=CYPuDXOwh5G1YsBfjJrLzYSjUOa8fWS6E/xTCACzfDi6kFKeQY3PXtXdWVCG0DyZkGyV
+	 kBbTl24Lnx8FwXJ0NIn7vY2k30B4UDDAssSNYfPFtx/fkW1RjWNPqWIQIn9q6WknT94uA
+	 SMVGO9RtEHeNtT5rn7N9j5umfNZL55hrxaSAv+h2yuF707NGDVt44viItpQ1OS8g7DsFX
+	 dRncQgZeVE9jTxXNtVbAzNteEuhX9jAoXpsmkmYGPrlzkrP0/EunkHLGunKaTcGQDCGO9
+	 u3wB51LCzn8d3EtMCcaUlJSzIS5oHP+C75DqpQvlEoMss0ffJChPo9vxawMLsvdrIqQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yZdQqU3x;
-	arc=none smtp.remote-ip=209.85.221.49
-Received: from mail-wr1-f49.google.com (mail-wr1-f49.google.com [209.85.221.49])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=goodmis.org;
+	spf=pass smtp.mailfrom=goodmis.org;
+	dkim=pass header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=zcHwfYLF;
+	arc=none smtp.remote-ip=216.40.44.15
+Received: from relay.hostedemail.com (smtprelay0015.hostedemail.com [216.40.44.15])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E4E50606A322
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:35:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E4E50606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 64AE7606A321;
+	Wed, 16 Dec 2026 15:36:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 64AE7606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=goodmis.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=goodmis.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=yZdQqU3x
-Received: by mail-wr1-f49.google.com with SMTP id ffacd0b85a97d-4a32576da88so1401866f8f.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:35:59 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797435358; x=1798040158; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=+NLcAVkBFbvVWqGa7IyPpcsTEpEmDPtkSJRsDx/RJUU=;
-        b=yZdQqU3xNjbtnnunCZ2wjtWd6N9zj+Wz13D4ZL6MdCvuWd6JThdZoVe2tSJI/PBgLE
-         ZweJjuxgOSSgDFjXLbp9DZtH+PXRZ/HABSx9XafZqiMSX+fQPABAcZLI2uzgOgsttOMx
-         plp+vM9S4XBsYNBcaBIRpA6q4AMa6q7EoLPQDJRpuQHAsrv3BIsXZTDJki/0+HCWFOgo
-         8SzsNDFKCeoPyfjhBmcenmymLLqADoThN8v3VHxuVxqQ2GtYvce1iL4+RcMNk5Ku/Eph
-         CFj7agjS0AHJD64mYDEFenyw+oSbGWdvNmzPwOBOVx1GbtOsvEEHc7sw3KiRM26sacY/
-         Vylw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797435358; x=1798040158;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=+NLcAVkBFbvVWqGa7IyPpcsTEpEmDPtkSJRsDx/RJUU=;
-        b=zRx4LevXN0uDd32jbZDwxLazzsx5afiWKQC0RUt010K4T/O3WFFrHmcqL10VYLUG+J
-         MjHeIDEVcvzh4dRJKSjV6Dji/jil03BFIaq/l91MKeHmjmOUUgZ4i7C5p662l3Y3G4Zr
-         mmA2KgCAJxxza3SlowpLujqkfHaY0q662Tr2O/E36K+QieeXccuaIZdtIVkvQqvi3yEY
-         XzbGH1jc0E8Vh/hLLvmg2RSo93ag12oQHOeIOAJCqmiLSZJUKL7hFq9xgS8DanXs+EIO
-         vjfWvx0jZ3w7sm+9f08WwNHKX5fXaIhbgmo2mzhWNAoTYUwjttq5BAeXzlU3wnc2DT0B
-         Tj+A==
-X-Forwarded-Encrypted: i=1; AL+hErHBoBbzJQtTcb1eDiWzQlY46MLZC+tcu7IEhOpyN4JqSSujOXvJdz0o1dpDBW0WqpvMWypLSaHaekqa4E4=@vger.kernel.org
-X-Gm-Message-State: AB4q+uE1U0R1lZr/exo4rb/OI+Xz3L/wp2zkUHohKim3tJ0P+HFMdxS6
-	yQrl/Xo77w8O7pLEnPWsL3zmi8pjYXDmH7M2UTBNUxe7h5swjBeEmr93Rjg4JV1v
-X-Gm-Gg: AZFdTZc4ZHL1NADDWrISJOCTZv23+8q1e0t2piw6qzXzptB3CWLVuE0keKRd9FB8CEk
-	NQKvMGPD0KJ37HAo7EPtWutUi71OqWkj5byoJyLq85Wk9oTNq+RwDTR/400oxRKDQpJgkB/GhI3
-	sNWhc73F7k6+tVRXWIopRYmK+W8VjBrOhsIKd+C8fcBm9BMwM+3UD5Rt4EKFMICK0VNaBzCHIoT
-	Qeu0Uj0FJ5hpqhaqojRNBmbpz2924n66VrthJ9n9SkeMtfZ9+CueRP9485oJDS6po4gpziGMa6e
-	ZWoKs/UugJi/9KkY5YSpdMP4qpzFMCPNfo3G5GLCKnYQzqVe3faMP6MFc87m2ITHpn1hun6MW3W
-	G5CWCPJMtEZO0N0IFRQWV8JxSf9T8if05UeQcuHnCEYn+27C2lyhkO1EEv/6CWSZYyRIqrl4zTA
-	v8c2ZOBb5/72c5CQw+RJ39hrtnyQqpno9y0bgsV+XhyGET413CaA49fTtSuvzT4wwKaqgs4jj+5
-	WxO1w/c6oX3ZsiKXPR2wdb9iL5+TJDgPSx6FyRxERoVVkjWslgezrbSkHUUoUV2sn4dqgHTEh/D
-	5IsLlHmik5bqXYKaQJTn5/3YEwyXjt86xfsGwitDVdb/a1/mgAs8WKBcq6SAneAA7/ecWohD
-X-Received: by 2002:a05:6000:4503:b0:4eb:248a:67a with SMTP id ffacd0b85a97d-4eb248a0964mr2072235f8f.8.1797435357998;
-        Wed, 16 Dec 2026 07:35:57 -0800 (PST)
-Received: from angelo-Precision-7550 ([87.120.97.30])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4eb639015a1sm1285211f8f.25.2026.12.16.07.35.56
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 07:35:57 -0800 (PST)
-From: Angelo Compagnucci <angelo.compagnucci@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
-	Jiri Slaby <jirislaby@kernel.org>,
-	linux-serial@vger.kernel.org
-Cc: =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Andy Shevchenko <andriy.shevchenko@linux.intel.com>,
-	linux-kernel@vger.kernel.org,
-	Angelo Compagnucci <angelo.compagnucci@gmail.com>,
-	stable@vger.kernel.org
-Subject: [PATCH] serial: 8250: keep driver capabilities in autoconfig
-Date: Wed, 16 Dec 2026 16:35:55 +0100
-Message-ID: <20261216153555.3036905-1-angelo.compagnucci@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (1024-bit key, unprotected) header.d=goodmis.org header.i=@goodmis.org header.a=rsa-sha256 header.s=dkim1 header.b=zcHwfYLF
+Received: from omf14.hostedemail.com (lb01a-stub [10.200.18.249])
+	by unirelay01.hostedemail.com (Postfix) with ESMTP id 0FB771C43F3;
+	Wed, 16 Dec 2026 15:36:00 +0000 (UTC)
+Received: from [HIDDEN] (Authenticated sender: rostedt@goodmis.org) by omf14.hostedemail.com (Postfix) with ESMTPA id CFFE433;
+	Wed, 16 Dec 2026 15:35:55 +0000 (UTC)
+Date: Wed, 16 Dec 2026 10:35:49 -0500
+From: Steven Rostedt <rostedt@goodmis.org>
+To: David Laight <david.laight.linux@gmail.com>
+Cc: Lawrence Lin via B4 Relay <devnull+deduce.gmail.com@kernel.org>,
+ deduce@gmail.com, Masami Hiramatsu <mhiramat@kernel.org>, Mark Rutland
+ <mark.rutland@arm.com>, Mathieu Desnoyers <mathieu.desnoyers@efficios.com>,
+ Petr Pavlu <petr.pavlu@suse.com>, Nathan Chancellor <nathan@kernel.org>,
+ Nicolas Schier <nsc@kernel.org>, Luis Chamberlain <mcgrof@kernel.org>,
+ Daniel Gomez <da.gomez@kernel.org>, Sami Tolvanen
+ <samitolvanen@google.com>, Aaron Tomlin <atomlin@atomlin.com>, Stanislaw
+ Gruszka <stf_xl@wp.pl>, Krzysztof =?UTF-8?B?V2lsY3p5xYRza2k=?=
+ <kwilczynski@kernel.org>, Yaxiong Tian <tianyaxiong@kylinos.cn>, Tiezhu
+ Yang <yangtiezhu@loongson.cn>, Mitch Hen Chez <mitch9654@gmail.com>,
+ linux-modules@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-trace-kernel@vger.kernel.org, linux-kbuild@vger.kernel.org
+Subject: Re: [PATCH RFC 0/2] ftrace: Drop weak function entries of modules
+ at build time
+Message-ID: <20261216103549.2be70931@gandalf.local.home>
+In-Reply-To: <20261216153142.043ad2ff@pumpkin>
+References: <20261212-ftrace-mod-weak-buildtime-v1-0-65531f7459df@gmail.com>
+	<20261215155952.40471032@gandalf.local.home>
+	<20261215222547.2715a8a8@pumpkin>
+	<20261216092130.58e4b857@gandalf.local.home>
+	<20261216153142.043ad2ff@pumpkin>
+X-Mailer: Claws Mail 3.20.0git84 (GTK+ 2.24.33; x86_64-pc-linux-gnu)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,98 +74,43 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=US-ASCII
+Content-Transfer-Encoding: 7bit
+X-Rspamd-Server: rspamout06
+X-Rspamd-Queue-Id: CFFE433
+X-Stat-Signature: ukidmfj4ynyrsggijsp3wx3uux8wtf6x
+X-Session-Marker: 726F737465647440676F6F646D69732E6F7267
+X-Session-ID: U2FsdGVkX18/tBmllfw39mgbAfS3Ysov8lt0JXYQ9FQ=
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=goodmis.org; h=date:from:to:cc:subject:message-id:in-reply-to:references:mime-version:content-type:content-transfer-encoding; s=dkim1; bh=XanKW9VQqggO3E2/MT24yAHZ4sZlvmWyE7Ghh+cwjHE=; b=zcHwfYLF8Kx0TKQaA3HhI+aszTGukmWkFPFzsBkvT0kmtz1nM7rIWL4Rm1m7oy/NYALWpdHru6hxDvHs5TiyB1k8lvE6sDECdQVsFu1WX1CBMde0kW2FbkGsA7Zwh1PvX/T1PcxIwsg2klZjdX6CCn+lEVFD2SV3+vaMhRIbV68=
+X-HE-Tag: 1797435355-274438
+X-HE-Meta: U2FsdGVkX18103i6QU4tCX7m+WXEFhTiOF/TQ7/zGeEft733KLNpbMxMvYOnLNNkzFveAiPB6OZ7C+ccv6La62w8oVh8Q0sc30iOSRKduthxjHChUeUSNCd87xa80Xcu6aH+0xN0CZhWp4Qx1EQ/6DAQFHjbH3tNGA/IlbrwY90cf6VF+ZRrXhmVSXWE+f8+wPjt7h6Nri4lMQ79E7tMQCVyWImLg48fD6ElcJzu2pjhY32wioMo5HkSvT9qJtoqwr9lWrceZV3WzKUIiTEs/Ynn9if2aqq8Bt+uQuhUP1IYvwKEAi7q830lOeC86rXAEZoKCxAWANxV0EsQ9mISJ6IefgSyDDnvA+O0BLn54phc7A84UhNJjomR1HKSou1aSngLQFw70XKAnnrV9AALIw==
 
-The driver sets some capabilities, and autoconfig() does not probe for
-them:
+On Wed, 16 Dec 2026 15:31:42 +0000
+David Laight <david.laight.linux@gmail.com> wrote:
 
-- UART_CAP_RPM
-- UART_CAP_IRDA
-- UART_CAP_MINI
-- UART_CAP_NOTEMT
+> On Wed, 16 Dec 2026 09:21:30 -0500
+> Steven Rostedt <rostedt@goodmis.org> wrote:
+> 
+> > On Tue, 15 Dec 2026 22:25:47 +0000
+> > David Laight <david.laight.linux@gmail.com> wrote:
+> >   
+> > > Is it worth putting that code into the module loader?
+> > > It processes the symbol table, elf sections and relocation information
+> > > while the module code is still writeable.
+> > > It could probably use the relocation info from the mcount section to
+> > > directly patch out the calls as well as determining which symbols
+> > > (if any) they apply to.    
+> > 
+> > You mean on the user space side of the module loader?  
+> 
+> I've not looked at which bits do what.
+> But I thought most of it was in kernel since 2.6?
+> 
 
-autoconfig() clears the capabilities and sets only the ones of the
-detected port type, so it drops these bits. No warning is printed, as
-the warning compares the detected bits against the expected ones.
+Do we really want to add ftrace specific code into the module loader?
 
-autoconfig() runs at registration when the port type is not fixed. It
-also runs on ports with a fixed type on TIOCSERCONFIG, as
-uart_do_autoconfig() always asks for UART_CONFIG_TYPE. Today:
+If all it takes is marking the weak functions at compile time and checking
+them at boot up (since there's very few of them) then just let ftrace
+infrastructure handle it.
 
-- At registration, DesignWare UARTs whose CPR reads 0 or reports no
-  FIFO lose UART_CAP_NOTEMT. With SIR and no FIFO in CPR, they also
-  lose UART_CAP_IRDA.
-- On TIOCSERCONFIG, the BCM2835 mini UART loses UART_CAP_MINI, the
-  Microchip Core16550 loses UART_CAP_NOTEMT, and DesignWare UARTs lose
-  UART_CAP_NOTEMT and UART_CAP_IRDA.
-
-UART_CAP_NOTEMT tells the em485 code that the UART has no interrupt
-when the shift register is empty. The em485 code then stops the
-transmission on a timer, one frame after the FIFO is empty. Without
-the flag, __stop_tx() waits for a TEMT interrupt that never comes. RTS
-stays asserted after the first transmission and later writes block.
-On the Allwinner T113-S3 this keeps an RS485 transceiver driving the
-bus: the board can send but never receive.
-
-Keep the bits that the driver set when autoconfig() finds a UART.
-Restore them after the warning check, so they don't trigger it. When
-no UART is found, leave the capabilities at 0, as before:
-serial8250_do_startup() then sets the defaults of the port type, if
-the user sets one later.
-
-Fixes: 5ff33917faca7 ("serial: 8250_dwlib: Implement SW half duplex support")
-Cc: stable@vger.kernel.org
-Signed-off-by: Angelo Compagnucci <angelo.compagnucci@gmail.com>
----
- drivers/tty/serial/8250/8250.h      | 4 ++++
- drivers/tty/serial/8250/8250_port.c | 5 +++++
- 2 files changed, 9 insertions(+)
-
-diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
-index 6225027ed7b43..39d177ed6265f 100644
---- a/drivers/tty/serial/8250/8250.h
-+++ b/drivers/tty/serial/8250/8250.h
-@@ -93,6 +93,10 @@ enum uart_port_type {
- 					 */
- #define UART_CAP_NOTEMT	BIT(18)	/* UART without interrupt on TEMT available */
- 
-+/* Set by the driver: autoconfig() keeps them */
-+#define UART_CAP_DRIVER_MASK	(UART_CAP_RPM | UART_CAP_IRDA | \
-+				 UART_CAP_MINI | UART_CAP_NOTEMT)
-+
- #define UART_BUG_QUOT	BIT(0)	/* UART has buggy quot LSB */
- #define UART_BUG_TXEN	BIT(1)	/* UART has buggy TX IIR status */
- #define UART_BUG_NOMSR	BIT(2)	/* UART has buggy MSR status bits (Au1x00) */
-diff --git a/drivers/tty/serial/8250/8250_port.c b/drivers/tty/serial/8250/8250_port.c
-index 462441237a90b..308731e4df353 100644
---- a/drivers/tty/serial/8250/8250_port.c
-+++ b/drivers/tty/serial/8250/8250_port.c
-@@ -1080,6 +1080,7 @@ static void autoconfig(struct uart_8250_port *up)
- 	struct uart_port *port = &up->port;
- 	unsigned long flags;
- 	unsigned int old_capabilities;
-+	unsigned int driver_caps;
- 
- 	if (!port->iobase && !port->mapbase && !port->membase)
- 		return;
-@@ -1092,6 +1093,7 @@ static void autoconfig(struct uart_8250_port *up)
- 	 */
- 	uart_port_lock_irqsave(port, &flags);
- 
-+	driver_caps = up->capabilities & UART_CAP_DRIVER_MASK;
- 	up->capabilities = 0;
- 	up->bugs = 0;
- 
-@@ -1215,6 +1217,9 @@ static void autoconfig(struct uart_8250_port *up)
- 		dev_warn(port->dev, "detected caps %08x should be %08x\n",
- 			 old_capabilities, up->capabilities);
- 	}
-+
-+	if (port->type != PORT_UNKNOWN)
-+		up->capabilities |= driver_caps;
- }
- 
- static void autoconfig_irq(struct uart_8250_port *up)
--- 
-2.53.0
-
+-- Steve
