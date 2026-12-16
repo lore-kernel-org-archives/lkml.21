@@ -1,99 +1,97 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.176
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.182
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434295;
-	b=jVlXfDIlX1gxU4s+WhHXGc8xVDKBT4ddffuPsHcEBsFYMZLTziMpFchhhP1hXD7hGnGy
-	 /lRIkw9YtQbrnZRCWmX6qXTWwITn8ohtNjuKst+9TYiAhbUIg0zZmZMmsAF2+mKTEcfzV
-	 PTRJ2dC/5z0XIfvgsvBEkkndi4auzRSske0gw7LnG6w3aRY7tn6Jbe2shkuoJLH1Jk9eA
-	 EgQxfAHCs/+frwaJBvbHykxZeYXJX1XI+5PNYtu6Iqya+NDbUg/vH/OvQWD0jpaelPSEK
-	 2XORptsiPSIjCfO8xbHxKISvd9poTaOCgi3ixmeV22vhTJ7raDjUALtuOa8xrIWE27g==
+	t=1797434341;
+	b=YY9SZry+qy0aZa9OvIOTse4DoNp6AJeUJb6HITcXwWWCc8O193DQxD2jjqYm3aQFEfBO
+	 y1l2b6BVYw3BFyj15GfIwlm1J1uYBKCvwowYE88gNbyUftJtq0SKtNUfHwZihv2E+ssfZ
+	 KCGpNrju4U9qIbVDbpusv1pKlEFo16jb+ALlGSNUKwDWK86z62rs7LTdIMDTYfJ87lHpN
+	 rAy8tr/nX1cSkpfSfVExokQDHKyT9/NtLZRjOP+WbFVISWFmo/nPRExSjfix4ctCJLb+r
+	 +hFnrDXPcNY5LLNycDCEVHGORuVjYGHmHO3vZn1AW+KOJKMtKEIxaPpjuVr1gcmzoFA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434295;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434341;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=Yz6RLlSFfOAUA7E+R0OrmseWh78E2kb+o9oWpkk7nso=;
-	b=FV/8anLPChti/tPlkLcYNa31QSUajJNtfISFNs1unjWyHP+1/80cTq3O0ODifRwkEWrr
-	 NCp24GgpBcoHlrLk07CNW8mCEGbrIfBfKMr8IhRZYRqdSu1GaR/3cSsgHmdNCZIp9Gvn/
-	 DyL96V2tmKLQHluCCkFcnJMgFZrJ5nzzVU6lmtbwzglBH5lwB2oGGHg3ufJPC5dIRFm/B
-	 SWltnkH+aDTARdtpb1KA/kuTHZOL5I071QDRK3qPm1v1RTjKG5AW+d7qrykO0eVRdly5g
-	 WcmLPWKSKwkdKoVbIJY1h73/wj2t92uPJvYleAM4id2KEQ3wwM6wSfQKc1bMY4OoDcQ==
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=eJtBZOkKrYzGXPphzEBUr98Zwt+QmBOPvc3G6VZvSEw=;
+	b=tOruOM0f0XWUpAnTjMJbYdbOdCBQyW+6NWUmx4m+T4VgcMvs6RyYR0qmwArFobeKJ+tH
+	 NtMaY5y8uMDkefc6qCcZBL02tR6L+YmtHRlH03Rz1aZRjdHj0vSOXsz+S/IKMem+f5xsX
+	 VDK8UU8q8oCx37Sb1W1cDG7gJz+BcvPzDPDyNawJT1XOB1GOHvXGQu2Q8a79MmBvgP1bI
+	 s1SkrXUNU1oKp+tkuDyMZX9KhAY6dtPO3kB84yhChPefnc/AwFEapNVixcAnEks1Bi17m
+	 5JUHVHV+Jw4HRGnV+1xyuP6dhIDrQyqGIrR4mc21L6W21V/uTsW8fWEpYkdeDwhoQDw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z8lALF3U;
-	arc=none smtp.remote-ip=209.85.215.176
-Received: from mail-pg1-f176.google.com (mail-pg1-f176.google.com [209.85.215.176])
+	dmarc=none header.from=stellman-greene.com;
+	spf=none smtp.mailfrom=stellman-greene.com;
+	dkim=pass header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=MdoL8Rrp;
+	arc=none smtp.remote-ip=209.85.160.182
+Received: from mail-qt1-f182.google.com (mail-qt1-f182.google.com [209.85.160.182])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F25C4606A327
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:18:14 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F25C4606A327
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3B89F606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:19:00 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 3B89F606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=stellman-greene.com
+Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=stellman-greene.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Z8lALF3U
-Received: by mail-pg1-f176.google.com with SMTP id 41be03b00d2f7-cdac6d19ddaso1006456a12.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:18:14 -0800 (PST)
+	dkim=pass (2048-bit key, unprotected) header.d=stellman-greene-com.20260707.gappssmtp.com header.i=@stellman-greene-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=MdoL8Rrp
+Received: by mail-qt1-f182.google.com with SMTP id d75a77b69052e-5365d725440so15203371cf.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:19:00 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797434294; x=1798039094; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Yz6RLlSFfOAUA7E+R0OrmseWh78E2kb+o9oWpkk7nso=;
-        b=Z8lALF3UluOYdV28TgZuyzxsd04p9kcKXJBHjyaHFycG1YUSSLYEeahqqX+vEeRvmg
-         1fGHwCWw8kmRx+t4Gy+OPi6vJBFWybs1nIb6glAIlkz/zhC6Bs9a9QnKlUv9PGI5KbPM
-         DqWQsp4uLkJ67J2MizwumYthzoieUEAaCL2nl2UAD7azVs3cANHuMCZ6+n0C8SPt3+FY
-         qzi+aUCzlPD/fGO5Ws/OJiwyM0GZqY4/KTaj5uthESWH8KaKV9oSUrkU53u8SgoUzJKh
-         ZHhZ21EI0Ev7zOVGuN8HJvjv1KChxyeZ0PNrwM1Y+7rv+SaHtD57aH40l/FmmfbBhyps
-         xp9Q==
+        d=stellman-greene-com.20260707.gappssmtp.com; s=20260707; t=1797434340; x=1798039140; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=eJtBZOkKrYzGXPphzEBUr98Zwt+QmBOPvc3G6VZvSEw=;
+        b=MdoL8RrpByV6wkxFvNTD9h23khj3NASkTuNmb9k32AQug2xtipcp5CcOv7eutXPPYU
+         GuWhx66jiKcncCPtDVQCe1HGP7jhGVrNdnSVP329z3B0kw+wOWFqk+X3K2y6Zdv/9Kfj
+         b7rv/WU4yjdmnyfL0i6+CXjEeYxuFD/6b4ULViLNdqQXYy4EARFfA9kzacBJiuP+ATuj
+         QXdQEcxch0mOb1iwMU93uVieBk9XXb9sq3sl+iY+VG33tzbKVPg4YoWcl/O3tSYBmrrW
+         /GUnl/LaEqUcjML+q3UJtan0EksOsig7RhnSLO8jizNO+R2v4dnQebAA8pAW9w4hTzcQ
+         N7ZA==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797434294; x=1798039094;
-        h=content-transfer-encoding:mime-version:references:in-reply-to
-         :message-id:date:subject:cc:to:from:x-gm-gg:x-gm-message-state:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Yz6RLlSFfOAUA7E+R0OrmseWh78E2kb+o9oWpkk7nso=;
-        b=eT2uGTRDaZMYh2Mo/uoe/KQf+1qPDz3H+Di0DQiXG9Bo+0GMmp+m/1auPwSw8tv9zS
-         70JVBVCv5JcsIZJE0Qz7RcS1HnZjkR7gXHFLakGMyqAaLTH09ZOycS169c0Y2vAyLvaj
-         4oj41b8c6Rtc4f55GlSjiFsPcSXmchWgugbfVYZ0wrzfB22qEwkDwl3ciRnhJpZY90JB
-         Tf55nFuC6plpsNLDOO7EgfKoGTA/B12SNaMX4wM72exFbrTBiTs10XEMjs9NPyHHxVym
-         GxC4+ge23tkY4aC4YHF/eQTjVm7NshlB2X7ueWeJEZV7BqDWRxLdji9ipjmnfFYrsM78
-         4B9w==
-X-Forwarded-Encrypted: i=1; AL+hErFdzNroRKz04oUEmk4JJoiPmcV6R1EsXJhINg+psE5p6MhfygN/FLL3lOwt9Z/XzkbAATDjYyUhmLuNJGo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uF4DMgs0QiIX4pMNRpx44O5OVBC8HIjbX30mZ0W97y62FrtsAg3
-	2s2b3xfEQiCM+2vL19R0cO9Dld1YVQDdT5UcaCxLETIcELlyz+ykSNb+
-X-Gm-Gg: AZFdTZeBs6MmtOkOZXxIVhimyuCAwTHeO+rvPKsc5sJWtfQ/KqnSXU6/WSaOk076wRt
-	gQjN4Nt01RcHXeExuHHeebFxvUjpAXVpoAyP6fjg2xNSm1ciSJRc93wDKCtv3plFrR69JD/4oyq
-	ou6gBok+akH73Af0M5vEyVku+CMvt5NRbR0JeTebE6dsP8FI+ArYevgPffiIIDUOxIkC16v77rP
-	Q4B5+iQVIdKfog7BxXIBSpVHYGj4R3mTXBrWlE4hem0KIfV7bfYMRkaDzmXg/SIxOINW4ZsXpin
-	QkAadx/g6XgTF+ZXimZojcZNLPBSmcjDNzC986LuRiwB8pIAGPdjGi8oB1LBT2yeFxnqgrr56Uz
-	Y7OMSHgmHEr8VQIt0ivy3smawvKwPdCWKVSt2Gixr9q2szQPLQ7l1ToVb3fTtfM/synLosq7Afc
-	r/AmT9Ey0LGbPCE5C3u8U1tKP3tij5mBRi4D8wJlbshd8Tqc3Gb2lnF05LKsKOelWYts0GeIqY+
-	gFN8UgXzDLX4LEqFHpeKkSsZ/XXYLRPqmdcpni2V4c/vIrBjmYmZmxcDYmx2k6p9lI9BUdpcgz8
-	5kFl1YD8jfslb5jrWx/NYml0JDzwbtwvPlTgdoHlyhnt3wxRv/hyrn1W6GTablEs3D9f2YGAi54
-	U5gjX3/INuiak22okSknS6R/EzkY4GjtD9YetR4VYsNvk6bTcT8qEHdM=
-X-Received: by 2002:a05:6a21:6116:b0:424:2b5a:92ba with SMTP id adf61e73a8af0-4285b5f4685mr2952690637.8.1797434294087;
-        Wed, 16 Dec 2026 07:18:14 -0800 (PST)
-Received: from ubuntu ([110.9.142.4])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3e6d66eabsm1609663a12.15.2026.12.16.07.18.12
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 07:18:13 -0800 (PST)
-From: Sang-Heon Jeon <ekffu200098@gmail.com>
-To: Alex Deucher <alexander.deucher@amd.com>,
-	=?UTF-8?q?Christian=20K=C3=B6nig?= <christian.koenig@amd.com>,
-	David Airlie <airlied@gmail.com>,
-	Felix Kuehling <Felix.Kuehling@amd.com>,
-	Simona Vetter <simona@ffwll.ch>
-Cc: amd-gfx@lists.freedesktop.org,
-	dri-devel@lists.freedesktop.org,
-	linux-kernel@vger.kernel.org
-Subject: [PATCH 2/2] drm/amdgpu/mes: remove unused queue_id_lock
-Date: Thu, 17 Dec 2026 00:17:58 +0900
-Message-ID: <20261216151801.418652-3-ekffu200098@gmail.com>
+        d=1e100.net; s=20260707; t=1797434340; x=1798039140;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=eJtBZOkKrYzGXPphzEBUr98Zwt+QmBOPvc3G6VZvSEw=;
+        b=IhrfExkMeirPS2tXGOV3TCPY4qBko5i1pQI9Mvl27KshZVfV/szC7rzQiqUt7EPehW
+         rMP+3/MC6JQY0hJ209eCf0QjQgjcG+NXZ+mnUbHOSudN/5wzrqKKT80rud04qo/VV6FT
+         DxfPVdXmRcUiWUoPrj2ceFvAdt5GvFWj3m1ydd5KSy0hsrpwbHbu3x6UIi5l6cj0IA04
+         jQtK4jFh1Xh7fueBj1LoxYVm89XziGoJoLPBeWCH1KkLsPyDCJwlhyza/N/Vsv+1f51o
+         4SVz8ypkLmByh1duwNc+HBxk7OIV7S6n7Tg0++bJWDexBt+yUr415pU4leJnyJmWKrUh
+         LfMw==
+X-Forwarded-Encrypted: i=1; AL+hErH5tCukwcM7KIAQIIV8XnZputecVywQpLX8n0hT36eIO5MbbgMzITliOaiv6rKhaRWYWGcWATFDP7tKr/g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uEpr/ha+J0LIg9uQX37Kdo5sXxdBQdVAs57oZih1Mfc61N+sbvu
+	dy8Ok3LsAqjYPO8J5+ANHIxh513FSOnphRPCy2QNC9cAcWiA3YpplAeVdElItpyzAEw=
+X-Gm-Gg: AZFdTZdNZ9i4CuumRthnxDjSLopqwkgVtQElwDfT6Jt/r8JxCQY+opiA5EC9Ht68YSH
+	S+/hjhf8Z/WSIEI+w/q1ASxNJhuqcxWnNcp5M7EHkE9lDoOQvfzTSqz3QnEOO/TxqfuWjqFcziz
+	zgt6wBNTaK0+p5rej2OpAdOHTUSz2hF4KTA4nOD0zevlnti7gB44f+KL0tTUJwdGpaHNGPEhExz
+	74ValNZR3EqOldBwSOzxCIBX202jsJB+Rzi9LOrasL42QGZS3Z7Vd8Kp5qSOBd1zY0QcmaQ6NZ7
+	+KbSzN29Shk0L6Y4U/3vwJoxrYZaBXVJhiYRDsrnJe1hwTVg2RUYtAPq9d0PrRfA/2qsJCaux7F
+	aT8dwPoJsv0yXdOX6Ra+OKE/znbthP33M2ztDDVxl3KUUbRo/uST7JMJW4Kt/1KMfHB+rd0KtDu
+	kZInpSmy1rg9Aag8itJv3Zio1AuM36ZOq7b4kwGQFB7iHZm9Y38hruGZyG79Lv6UeVGCpfWuc2z
+	w2H6AAnA4/eNXqt/wGl5lXhUr7Dl38p7owTDAN9vEkxMsgfxFJ1pa5/fYSykuUlrq7i3JaB6e4L
+	dlxB4Irj8F7r+7FRrBwTLZ477PaqvIFL1mAa9B0FFPmIQAChBQnvR+q633yDDIxnbK1tJN5x8aL
+	/3KjTDvTOBxeTUGbEWtAudQ==
+X-Received: by 2002:a05:622a:34c:b0:560:4613:e730 with SMTP id d75a77b69052e-56046141d76mr16892161cf.17.1797434340098;
+        Wed, 16 Dec 2026 07:19:00 -0800 (PST)
+Received: from Mac.mynetworksettings.com ([2600:4041:5c28:200:5c5f:7c42:4d6:82a7])
+        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e086eefsm21427221cf.9.2026.12.16.07.18.59
+        (version=TLS1_3 cipher=TLS_CHACHA20_POLY1305_SHA256 bits=256/256);
+        Wed, 16 Dec 2026 07:18:59 -0800 (PST)
+From: Andrew Stellman <bugs@stellman-greene.com>
+To: Chuck Lever <cel@kernel.org>,
+	Jeff Layton <jlayton@kernel.org>
+Cc: NeilBrown <neil@brown.name>,
+	Olga Kornievskaia <okorniev@redhat.com>,
+	Dai Ngo <Dai.Ngo@oracle.com>,
+	Tom Talpey <tom@talpey.com>,
+	linux-nfs@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Scott Mayhew <smayhew@redhat.com>
+Subject: [PATCH] NFSD: Keep the server scope when changing the thread count
+Date: Wed, 16 Dec 2026 10:18:58 -0500
+Message-ID: <20261216151858.83967-1-bugs@stellman-greene.com>
 X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216151801.418652-1-ekffu200098@gmail.com>
-References: <20261216151801.418652-1-ekffu200098@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -105,44 +103,50 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Since commit f7e06786512e ("drm/amdgpu/mes: Remove idr leftovers v2"),
-queue_id_lock is initialized but never used.
+From: Andrew Stellman <astellman@stellman-greene.com>
 
-So remove it.
+nfsd_svc() copies the caller's UTS nodename into nn->nfsd_name on every
+call. A write to /proc/fs/nfsd/threads from a different UTS namespace
+than the one that started the server replaces its scope when it resizes
+the server, and EXCHANGE_ID then returns the writer's host name as
+server_scope and so_major_id. Copy the name only when a scope is passed
+or no threads are running, so a thread-count change on a running server
+keeps its scope.
 
-No functional change.
+The issue was found by Claude Opus 5.5 running Quality Playbook, an
+LLM-driven code review tool:
+https://github.com/andrewstellman/quality-playbook
+The fix was drafted with OpenAI GPT-6 (Codex), and this changelog with
+OpenAI GPT-6 (Codex), Claude Sonnet 5.5 and Claude Opus 5.5; I reviewed
+both of them.
 
-Signed-off-by: Sang-Heon Jeon <ekffu200098@gmail.com>
+Fixes: 7627d7dc79a8 ("nfsd: set the server_scope during service startup")
+Signed-off-by: Andrew Stellman <astellman@stellman-greene.com>
 ---
- drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c | 1 -
- drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h | 2 --
- 2 files changed, 3 deletions(-)
+Tested on nfsd-next 73e7992fe523 in arm64 QEMU with KASAN: a resize from
+another UTS namespace changed the scope to its host name before the fix.
 
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
-index f9379029d9a1..6b84c1f70d31 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.c
-@@ -144,7 +144,6 @@ int amdgpu_mes_init(struct amdgpu_device *adev)
+A reproducer is available on request.
+
+ fs/nfsd/nfssvc.c | 5 +++--
+ 1 file changed, 3 insertions(+), 2 deletions(-)
+
+diff --git a/fs/nfsd/nfssvc.c b/fs/nfsd/nfssvc.c
+index d945944c1514..156e1ac59729 100644
+--- a/fs/nfsd/nfssvc.c
++++ b/fs/nfsd/nfssvc.c
+@@ -843,8 +843,9 @@ nfsd_svc(int n, int *nthreads, struct net *net, const struct cred *cred, const c
  
- 	adev->mes.adev = adev;
+ 	dprintk("nfsd: creating service\n");
  
--	spin_lock_init(&adev->mes.queue_id_lock);
- 	mutex_init(&adev->mes.mutex_hidden);
- 	mutex_init(&adev->mes.dbgext_lock);
- 	mutex_init(&adev->mes.dbgext_drain_lock);
-diff --git a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
-index d87315f6a153..328c979513c4 100644
---- a/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
-+++ b/drivers/gpu/drm/amd/amdgpu/amdgpu_mes.h
-@@ -79,8 +79,6 @@ struct amdgpu_mes {
+-	strscpy(nn->nfsd_name, scope ? scope : utsname()->nodename,
+-		sizeof(nn->nfsd_name));
++	if (scope || !nn->nfsd_serv || !nn->nfsd_serv->sv_nrthreads)
++		strscpy(nn->nfsd_name, scope ? scope : utsname()->nodename,
++			sizeof(nn->nfsd_name));
  
- 	struct mutex                    mutex_hidden;
- 
--	spinlock_t                      queue_id_lock;
--
- 	uint32_t			sched_version;
- 	uint32_t			kiq_version;
- 	uint32_t			fw_version[AMDGPU_MAX_MES_PIPES];
+ 	error = nfsd_create_serv(net, false);
+ 	if (error)
 -- 
 2.53.0
 
