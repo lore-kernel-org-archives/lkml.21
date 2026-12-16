@@ -1,63 +1,103 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797438876;
-	b=NS91W+Hd0lYTtRb3kGqs770yk/fkvSX3gd1cJo49ZLOWn5ISWYBKFRb8F0AqrLG13haM
-	 1lOjw8NGA5d7jMdj8dRzOTjJSN1Co0/9G/Cmsre+/sWhdPnHwbEAQ9SQPsIbYie3j0nAm
-	 W/YysCcAwRskQuN/xyqs3rO51VxVG81D+W4EVW/+BwvCRm0IuzlAPp43HDruwTWxAWPu4
-	 5yl0ZZ2nqbZgPjI03MiAuf+7YMvz9PndY83NpYXZwNsuXsV88kC2Vn5NazFnFdO1FHwSE
-	 lxmlaw8LBcCL8H5KdN+yD9QPKZyoU7IsUYszpc9q4M6yk8QPblk64jLl5c5ndj2DvEA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797438876;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=7FMVt5vyPnov4elrMHKM2wN3W1my7deW/HASJhB9eVI=;
-	b=2P50Mghmde2obJ+6IRZhE/DkVmIF9Fm9gs6musucpdKKScCrZqV21DMT8vP7lVMHCzfU
-	 4Xp9BbC+6ao95++Vb/omqW7Im1GryA/1n45e7r6sr1FelPnNeud1ZntFrr3z4a5390wQG
-	 +E+wZSiCJtFoJBjEN5TLq1Rg7mbLMFj/rw3bZGGk+jpWLetwprmst4eqn7v55VwGu2qGr
-	 nRUks6R2KI+5/ejGfdFOaxzGyvpwUzdiwmIthQ3BW0oGO04DMBlSWWJ0/3nAXJZBy8fbi
-	 fnLKC/EUhJmiTBTCgIMhTXsIc+Oyry+OJ9/VWZ3+sGZpfWq3e84X88qPrm75k5fzBog==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qi38cdu0;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797438904;
+	b=0zqJFKncrKjqW9dXoorW1S9t4i3UJTYeRWDsnGJIzVFa7w5SwwFr3QIOikhxxxfok8ig
+	 tq1/U5+SqUog1ghhJYxhAHJb5Cj15g2hfUlSol0ykIhV79pDxLb9Wz3yY5/vdgME404tM
+	 uVJWKD6ww1vdInFDo6+WkPU8LN7etPMbH7yohQKPYnZKDqQ4s7WP+quh2Cq60+doXeQEp
+	 i9ObbAxkbCS12034RdMC0nT+CzMhVqZMJcjJko7JRMmUDwF/x44HHcIx0yG5Opnlv44GX
+	 6V5nZyVtyuIPcVmfFqbWf/AF7I4sae1LJdXZaGxQzg/jGrVxO+5aO1xGwfp4Q6JNm9A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797438904;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=l1KRK4Ws332wgG4tUophZTI35BfxvwtGQBqmkWFSZK8=;
+	b=LTbx5tMGQkRwKnrvrPFUyN0wSOnDlFDEUffC1+Or/jWW1QgnyfWIEr7XfWT6aY5PjNYP
+	 51csehCvPAcmnrh1S9+8gMxWBmdKeDfK12Q+BW9xPJS2UGkcSYokFFmyFrxnnSyaDA6Td
+	 j5Eiq5C2km1DJ8uaNjLEAxfgTBjqz4oqkWj/xzaYjrQxzyqq3Mt+76ilNlUP9tbtYVZsN
+	 emWPCoIZoq+7KVw6jQNXzflKtAlfboB31upssNDEluZ9J228308cn39/Nk1d1JMQ3uDRu
+	 4S5Dz4k/DcSmRzZpMjHJfDcJV1HJpOkKzB68xL383yY39CPOetM+RoMpFdhOjNixghQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KD7NM6vd;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.174
+Received: from mail-lj1-f174.google.com (mail-lj1-f174.google.com [209.85.208.174])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 1E872606A31D;
-	Wed, 16 Dec 2026 16:34:35 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F141B606A326
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:35:03 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F141B606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Qi38cdu0
-Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 44F481F00936;
-	Wed, 16 Dec 2026 16:34:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797438875;
-	bh=7FMVt5vyPnov4elrMHKM2wN3W1my7deW/HASJhB9eVI=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=Qi38cdu0U24JNTq40QeCuxX2tZVAVhQl8QeVcHW4pzpsnv4O0lLgD8LwwMhvf1lEB
-	 H4vPGMvY7uV4EA/IZAMNQfN1k+vAm1B/RYIqUZ+Ll7oeJYVJLCQ+o+eYz6jKdctyHa
-	 cULQlUGsV46LzdnpNmfVcLpuPs057+oZ7Ayn5OL6GVLEkhikD4WVFtaUnpxmVpZ0OF
-	 gV6rzIKUYZWb7LsTGH7Et19uBaClPt1VINXUaTH8GmoHvP0mmiMdCVMA6gFKOWHgMd
-	 lPcgr0TbJ688E6tXoRuSM632U7Re7CHi27gVwPMOvKgwpQEKvlNQWZJetGbzXqDqgn
-	 x3EbYV0vyHjrA==
-Date: Wed, 16 Dec 2026 18:34:31 +0200
-From: Jarkko Sakkinen <jarkko@kernel.org>
-To: Hannes Reinecke <hare@kernel.org>
-Cc: Keith Busch <kbusch@kernel.org>, Jens Axboe <axboe@kernel.dk>,
-	Christoph Hellwig <hch@lst.de>, Sagi Grimberg <sagi@grimberg.me>,
-	Hannes Reinecke <hare@suse.de>, Chaitanya Kulkarni <kch@nvidia.com>,
-	Eric Biggers <ebiggers@kernel.org>,
-	David Howells <dhowells@redhat.com>,
-	Jonathan Corbet <corbet@lwn.net>,
-	Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Kees Cook <kees@kernel.org>,
-	"Gustavo A. R. Silva" <gustavoars@kernel.org>,
-	linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org,
-	keyrings@vger.kernel.org, linux-doc@vger.kernel.org,
-	linux-hardening@vger.kernel.org,
-	Martin Belanger <martin.nvme.dev@gmail.com>
-Subject: Re: [PATCH v9 00/11] nvme-auth: switch to use the kernel keyring
-Message-ID: <ayK9l0TcYe5_hN0A@kernel.org>
-References: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=KD7NM6vd
+Received: by mail-lj1-f174.google.com with SMTP id 38308e7fff4ca-3b89ba69c7dso1676741fa.1
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 08:35:03 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797438902; cv=none;
+        d=google.com; s=arc-20260327;
+        b=q0fewEuXC1tP8DQwAsGfg4jSrgvB9JhKF7ks8lGG6qhiJGYCNbsWJdvYOzJIKXGUXY
+         WjzsE3U6nqOKj8g0jTa8g5emS81y1NqO652W5U4U5JWT7Y4oXA6kPbFzrOCha7MkXbA9
+         /m2Pc/qoRcIOmtt38RsURvFGsFsizhF1xe2ay+C01ZoQOUUCMsiQqdNfakeDKXTV0vvB
+         3nVibNdPocdblafUqg4Pu70RWOLPOYCv2Rx16UqHJzba9WORqch1qSf2CzGtDDBReCzY
+         9jxBmwocI8Aq8nOEIVFYR0RdBjdgBiJ6fXvUOkrN3/PYb9x5+N15+fAwZK+wwE0iXZ1b
+         BJrQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=l1KRK4Ws332wgG4tUophZTI35BfxvwtGQBqmkWFSZK8=;
+        fh=RNLvRJem0+n6OLxyQuXh9jvsGfSVmi8FTB34mqFfUHQ=;
+        b=RDagT7h3du2O0zYenkk4PGqmfVfBYFmlkIF3kipFI7GJjR4PZp80q2VBCz0G0RFNZQ
+         B3KvxtReexkyV7K5hbzvbWhqrAIeldGzKZjfdpgRGRW8+x2gTcHIMtNnR8KT5V/NjPeF
+         VTJ3zl0rKHFAtjt/kI8IEPhFCqI+rj06q3pcIRVX+x9JlxWeKax1EucFm89mP8XcK/8D
+         D8VLLf+EI5RSEI344kD7v/A/LIalc05kvFJEqJOqc/RCwIl3FtexWDX5jTBS6jlmAVAR
+         QjsMB7S/N090ldGFpY8xOmSjBwOPXOWZ3ZK7+v2czhQG7rqaOYq1bEwFn52xEcThUNG/
+         v4NQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797438902; x=1798043702; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=l1KRK4Ws332wgG4tUophZTI35BfxvwtGQBqmkWFSZK8=;
+        b=KD7NM6vdZ6CGjl4QPcASX979dug3oy4+zsdXydPbAycxjTTUIfxcpcdTwYgbPnk9dg
+         mWz+V8o+gOLz4h43k9OlFK1GNtnA5G/VUZlWzw9i4AM9LF6IWE3wzfkl5yVaP8RoA0zB
+         6ziva5p4W1UoSwWHSB4xSAfjA1vGnXQX+Jk/5r5Raf4PpPUmKQBv2vjNbpfperMAghRB
+         QFBKx/fTdQofMKEZbFvhh6BlN1swhjZpBgcD1BdBvtLXKitEFHF7G22tXzM4/CiUeBrB
+         xJKnEAwHn0lQ/FAu7zeF9A5J5yVp5drjWFcwkzOodOs7Vdx6bRgB4s8f9X+OTvxBP7aa
+         A3rA==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797438902; x=1798043702;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=l1KRK4Ws332wgG4tUophZTI35BfxvwtGQBqmkWFSZK8=;
+        b=jNHMfW80HFVDYJah2XpQuJayv177qmCxohW+5TkYX04h7KcM7Wu1FLw5c0ZxrA2VzV
+         Q8OiqOfTVe64D3dzEMQMKM+J3edCJho1yzczEKTFJwTFuY6+c8I/TkBprW5fYtMmdJ6H
+         5c1ciElWAfUvX+ECyMvPNIRajAoFYbWuy1TwAI9kZD/ra+3Udl3ZSK3NY89JA03oboPE
+         HMYcVpn6Ib/5BPc0YpTcXam2uGBP7NOX0OKxrLXeyV2bwV1p5irnk4iu5pM9Q9SXggdl
+         cffRIDPew5dZLOJK7HHBxSoHJFS2bLLBm35gOxZqC+g+D29ifqFXBlsS+PJ3AUBlyK+e
+         FYgQ==
+X-Forwarded-Encrypted: i=1; AL+hErEQ+JOg1HS7UMsStv+xlxQw13g450Rn0yxZsDJ6WcrOkn5FCGxpUeADY2FFk0y6XkW/RBRopRGobR7SfvY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uExh1AVgPRjbl6VyjFkEZjfDrgsoF9PCw0H8Bu49lVEoDwRsP6h
+	ART1uTRoNTV3tDJkZ/1wTZmOXGqO4lQcwbxKBeHr0iX6JSHGnDbMGNTWC61heGs3hSRCcfKmnLZ
+	TweL1kwglL8cDFpO+OJxtYQUWyaXlFbo=
+X-Gm-Gg: AZFdTZfOCplhAJ8FFsCAJcDGWxq9fSKgBZbNV4OM9XeqCmEKkNxLYDhJh6vDc5O3+ZZ
+	sgOYXISjaLcTiN4xfTNLYsWKHUE+RtlSqKiKTEfygL0ZBabL8zUqWfm679bsGui+sD9W745tdJT
+	xI8akUEAfGLXJxZjl0yMcn3TOVX1QcSVMb89oogQ0TcyayiLAgfSsFmtnKfidqn/0TO4sihtqid
+	q4WEUJqVCAUz1QQSyXgj1Z7LFfjXKzbVRHK/NYsmvp65J6BgDEhD36WwcCsXX+n5ntVZUhgP0fO
+	AHIoM33L6MIXlmIxXinLjo5NM/YR+gHarhFq2HUsyp1jJAWOGZX7aMnlj6+zPFHmed5/D70o0cD
+	0f81w+HMTe7D9Q7gvKE9QlHveO9VFpyWZ4TeqEV6fV2RJruXfN8CzQ6DcAddyP+Xw4I23l5nK2S
+	3IjziRzo9AIzcfPgeKxqXrhW8PYjFFfaOYcXn7shr79NtoninS9lABxwuHXveGGYJ5ICzk5cyrw
+	HjLjSWsj2rvknSygrnUl2+4w9tB4PPqfceygSSE/FZ2aQD7Pi28EMiw8e2r1oBRiNz3qWQmeb2c
+	8vYRf6K0Dkg0hLY4Rg==
+X-Received: by 2002:a2e:680f:0:b0:3af:ed23:fb2 with SMTP id
+ 38308e7fff4ca-3b9c39345d6mr9328361fa.0.1797438901822; Wed, 16 Dec 2026
+ 08:35:01 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,126 +107,38 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216-dhchap-keyring-v4-v9-0-6fa48550137d@kernel.org>
+References: <20261216160537.12916-1-ayush25khanna@gmail.com>
+In-Reply-To: <20261216160537.12916-1-ayush25khanna@gmail.com>
+From: Miguel Ojeda <miguel.ojeda.sandonis@gmail.com>
+Date: Wed, 16 Dec 2026 17:34:50 +0100
+X-Gm-Features: Aa3M54qztovDj8emQRtZU79QyvprVZ-VXAEpIzOvaHwqbdY7n7GFD-k7b4D-aRA
+Message-ID: <CANiq72=iaY+oD5thB9mOJ5EGvDOE=xwvGKRBOACm7S48dHs-CA@mail.gmail.com>
+Subject: Re: [PATCH] pwm: th1520: Add missing newlines to waveform debug messages
+To: Aayush Khanna <ayush25khanna@gmail.com>
+Cc: =?UTF-8?Q?Uwe_Kleine=2DK=C3=B6nig?= <ukleinek@kernel.org>, 
+	linux-pwm@vger.kernel.org, Michal Wilczynski <m.wilczynski@samsung.com>, 
+	Miguel Ojeda <ojeda@kernel.org>, Drew Fustini <fustini@kernel.org>, Guo Ren <guoren@kernel.org>, 
+	Fu Wei <wefu@redhat.com>, linux-riscv@lists.infradead.org, 
+	rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-On Wed, Dec 16, 2026 at 01:04:00PM +0100, Hannes Reinecke wrote:
-> Hey all,
-> 
-> the current NVMe authentication code is using a hand-crafted key
-> structure; idea was to have the initial implementation with a minimal
-> set of dependencies.
-> (And me not having a good grasp on how to use the kernel keyring :-)
-> That had the drawback that keys always had to be specified on the
-> nvme-cli commandline, so the use of pre-populated keys (eg from an
-> external key store) is not possible.
-> 
-> So this patchset switches the authentication code over to use
-> 'struct key' to hold DH-HMAC-CHAP secrets. User-facing interfaces
-> (namely argument to 'nvme connect') remain the same, but the key data
-> is converted into keys which are stored as a new key type 'dhchap' with
-> a random UUID as description in the .nvme keyring.
-> Pre-populated keys on the host side can be specified by using the new
-> settings 'kxchap_host_key' and 'kxchap_ctrl_key', which accepts a key
-> serial as argument. Once pre-populated keys are used the keys themselves
-> cannot be exchanged; if a key rotation is requested the keys themselves
-> need to be updated via 'keyctl update', and the key serial needs to
-> be written into the 'kxchap_host_key' or 'kxchap_ctrl_key' sysfs attribute
-> to start re-authentication.
-> For the target side the configuration interface stays the same, only the
-> 'dhchap_key' and 'dhchap_ctrl_key' configfs attributes now accept a
-> key serial, too. Once a new key is written into the configfs attribute
-> the old key gets invalidated so that any currently running authentication
-> is not interrupted.
-> 
-> The entire patchset can be found at
-> git://git.kernel.org/pub/scm/linux/kernel/git/hare/nvme.git
-> branch dhchap-keyring.v9
-> 
-> As usual, comments and reviews are welcome.
-> 
-> Signed-off-by: Hannes Reinecke <hare@kernel.org>
-> ---
-> Changes in v9:
-> - Rework to drop the key description argument.
-> - Use 'lookup_user_key' as suggested by Eric Biggers
-> - Use 'struct key' to pass key references
-> - Reshuffle patches
-> - Link to v8: https://lore.kernel.org/r/20261208-dhchap-keyring-v4-v8-0-78b559207d47@kernel.org
-> 
-> Changes in v8:
-> - Included fixes from sashiko
-> - Separated out 'psk' and 'dhchap' keytype in separate files
-> - Link to v7: https://lore.kernel.org/r/20261126-dhchap-keyring-v4-v7-0-ee438ffea527@kernel.org
-> 
-> Changes in v7:
-> - Fixup next round of issues from sashiko
-> - Modify to use key_serial_t instead of 'struct key' to pass key references
-> - Include suggestions from Martin Belanger
-> - Link to v6: https://lore.kernel.org/r/20261123-dhchap-keyring-v4-v6-0-5082a49715ab@kernel.org
-> 
-> Changes in v6:
-> - Fixup next round of issues from sashiko
-> - Fixup kbuild robot issues
-> - Link to v5: https://lore.kernel.org/r/20261123-dhchap-keyring-v4-v5-0-81eefb4c0724@kernel.org
-> 
-> Changes in v5:
-> - Fixup issues found by sashiko
-> - Link to v4: https://lore.kernel.org/r/20261120-dhchap-keyring-v4-v4-0-5f8c7d9926ee@kernel.org
-> 
-> ---
-> Hannes Reinecke (11):
->       nvme-auth: modify nvme_auth_transform_key() to return status
->       nvme-keyring: use user_describe()
->       nvme-keyring: drop nvme_tls_psk_revoked()
->       Documentation/security/keys: fixup function name
->       nvme-auth: wait for authentication to finish when changing keys
->       nvme-common: Separate out keytype 'psk'
->       nvme-keyring: add 'dhchap' key type
->       nvme-auth: switch to use 'struct key'
->       nvme: parse dhchap keys during option parsing
->       nvmet-auth: parse dhchap key from configfs attribute
->       nvme-auth: distinguish between generated and pre-provisioned keys
-> 
->  Documentation/ABI/stable/sysfs-nvme  |  22 +++
->  Documentation/security/keys/core.rst |   2 +-
->  MAINTAINERS                          |   2 +
->  drivers/nvme/common/Kconfig          |  14 ++
->  drivers/nvme/common/Makefile         |   4 +
->  drivers/nvme/common/auth.c           | 197 +++++++------------
->  drivers/nvme/common/keyring.c        | 186 +++++++-----------
->  drivers/nvme/common/keytype_dhchap.c | 363 +++++++++++++++++++++++++++++++++++
->  drivers/nvme/common/keytype_psk.c    | 122 ++++++++++++
->  drivers/nvme/host/Kconfig            |   3 +-
->  drivers/nvme/host/auth.c             | 164 +++++++++++-----
->  drivers/nvme/host/fabrics.c          | 166 +++++++++++++---
->  drivers/nvme/host/fabrics.h          |  14 +-
->  drivers/nvme/host/nvme.h             |   6 +-
->  drivers/nvme/host/sysfs.c            | 341 ++++++++++++++++++++++++++------
->  drivers/nvme/host/tcp.c              |  23 ++-
->  drivers/nvme/target/Kconfig          |   3 +-
->  drivers/nvme/target/auth.c           | 208 ++++++++++++--------
->  drivers/nvme/target/configfs.c       |  86 +++++++--
->  drivers/nvme/target/nvmet.h          |  15 +-
->  drivers/nvme/target/tcp.c            |  13 +-
->  include/linux/nvme-auth.h            |  15 +-
->  include/linux/nvme-keyring.h         |  44 ++++-
->  23 files changed, 1487 insertions(+), 526 deletions(-)
-> ---
-> base-commit: 68099cf27253a8c89d703a282d3d811446d9453b
-> change-id: 20261120-dhchap-keyring-v4-09f0bac1d8c5
-> 
-> Best regards,
-> -- 
-> Hannes Reinecke <hare@kernel.org>
-> 
+On Wed, Dec 16, 2026 at 5:05=E2=80=AFPM Aayush Khanna <ayush25khanna@gmail.=
+com> wrote:
+>
+> Hi, this is my first kernel patch. I'd appreciate any feedback.
+>
+> Checks: checkpatch.pl and rustfmt passed. A standalone Rust check
+> confirmed that the two format strings add exactly one trailing newline
+> without changing the rest of the message. No kernel build or hardware
+> run.
 
-I'll reflect this a bit against my TPMKey policy patch set. It's
-a really good timing for these NVMe patches, as per where my personal
-endeavours go i.e., I'm a motivated reviewer, and this is a great
-timing for this.
+Thanks for the patch!
 
-https://git.kernel.org/pub/scm/linux/kernel/git/jarkko/linux-tpmdd.git/log/?h=tpm2-policy
+Even if a code change is trivial, please do build your patch before
+submitting it -- that is part of the value of a patch submission! :)
 
-Br, Jarkko
+  https://rust-for-linux.com/contributing#submit-checklist-addendum
+
+Cheers,
+Miguel
