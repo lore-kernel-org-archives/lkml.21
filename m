@@ -1,100 +1,67 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797428540;
-	b=czJqx4rW0iULtHqHNd9+uvn3V/NwASAz35S9oaPJGRqeeEdV5r6YYBHiG18CZ/8pQE/4
-	 Yj+eWaDMWkmdOW54DKLl3iz5LBpQlQv+v8qYWDvl8HyL/6IVX0XaDuSmwiLm6dF/HuOhn
-	 2UeE7aUvMvuxwl6/SdWXkMvCz+hP4OGOSmtYdqLGO8L9NGDQgt1snkqC9jjo6o+UVVDO2
-	 u9s7+Go9KUAa65h8VRPBWHd61BUjP8JXfL7rCOHCK734CwQuZqd/IvPCm4TW6zdA82uhi
-	 p35Q7EMPtd3Rs51rRKQkm7VFBj8HX9NORxk93sdQP5dQOmQLkG6tCZhPNbVqi0vL57w==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428540;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
-	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
-	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=T8nP4gZlBrIBNex8M0nvmOzgT4NTwD6Ys14e7/dSPTA=;
-	b=HYUSF8q4j9w1ErHqRc6N7/w9PzQODkXnRfZbY6ZvcRtbOd9EvNjmp4o/n9CCqWeKdI2r
-	 J0hVgVbhl6UancC8owlLSlM5cE8hTgmbhOv4zZxthuA5e7fYUvuSNvCnotF/vlxRkz2BE
-	 8ElYxrluHazW6LlNzqLg7EI8O9c81tUExKCcdNKzYX+ghD5mnnFvDS/QY6qmea07GFRqT
-	 Lz6WqZ3VRJRC5rNIhg+2AqKeyMCdTQvOAJAjbyf0rKiS0Zysi1v1d3uFpWoR8OBpQ+cvr
-	 c4tM5JE0F6diCzCcTefKED2xFn+rh7hBLffeumnUEOreAb9CoHeIYT43RAyXLI4SlLQ==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=cloud.ionos.com;
-	spf=pass smtp.mailfrom=ionos.com;
-	dkim=pass header.d=cloud.ionos.com header.i=@cloud.ionos.com header.a=rsa-sha256 header.s=google header.b=MgRyrIlK;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.208.47
-Received: from mail-ed1-f47.google.com (mail-ed1-f47.google.com [209.85.208.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=51.250.60.163
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797428551;
+	b=DhtozYA6t9Pf4wrMcTU7qwPbMFHeevtM0+yFzpSljXganR42GizLn8uKnCzOMTAjmhlJ
+	 5sBxXSJ6kdqWHQ1pYHbRrREBcNmsCVpKSLN4ONAqHTmuIBeVJUdYAG49jIhET9suwoTJC
+	 Y9VOkGhvbyaw432VuQ3mJEy8VzShwic2Cvk3kApv+s0JhCSAq1GcWXNHk/CMeqNLOckEu
+	 ehf7jnN837eFNUhwxfcoRJoTKp6mmF1KeIk/xhyWd54lpteH/plF36naS495MUuTUGpNk
+	 76gOsQ6baNisRDl2rnVania41ZzWgfxSYgvl8LXqlfBfKdy5ci1EK1nuztrY7FH7tsw==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428551;
+	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
+	 Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=cz+XhX5pQsdWBZ9qTJKT+AUvsNCWUwrtvWFauAjkxUM=;
+	b=vTc0TUB5YH8+NRgjOtU2tE6uteQQwPvIAjFSeCfUrUvPmsUEkbIV4rtjvFdw0ZboZNnG
+	 +5D0zOAxSFk9Opz2rLzOvUXt5a05Oz2iW/HIbUo9HswaB18m//gTVK1KWrVvUWleNP6Tq
+	 raNqsTzKz6RHbxSYEQDqZRRGWCos6w7p0CpD2Vdc/miFBAsqeRo9zt3L+/ZJHWfqPPDeQ
+	 JcnLrJvJfi2wcGznaf4isVXsHxq9Z+3ehflLiDlNvHcVJp2JboPRubA/7q/rJaao5tl0n
+	 sYSSu8TShI1+3EmCUeTtqrOlPJGQxxfDtc3lTeGpjkYDbX6yhKYDSBwZyY38Uwg0KUA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dmarc=none header.from=mfthesun.ru;
+	spf=pass smtp.mailfrom=mfthesun.ru;
+	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=OD0OXCtK;
+	arc=none smtp.remote-ip=51.250.60.163
+Received: from forward103d.mail.yandex.net (forward103d.mail.yandex.net [51.250.60.163])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 34173606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:42:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 34173606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=cloud.ionos.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=ionos.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9048A606A321;
+	Wed, 16 Dec 2026 13:42:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 9048A606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=cloud.ionos.com header.i=@cloud.ionos.com header.a=rsa-sha256 header.s=google header.b=MgRyrIlK
-Received: by mail-ed1-f47.google.com with SMTP id 4fb4d7f45d1cf-6b87040a20bso270359a12.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:42:18 -0800 (PST)
-ARC-Seal: i=1; a=rsa-sha256; t=1797428537; cv=none;
-        d=google.com; s=arc-20260327;
-        b=WubGJHb54JIp057QGQSF3+wBOYsn6KkBvqGbZNZxS1giZ78EixSXJTQXcREbCgVMPw
-         gloC+VtWfcnkhy0mgTrq+8dM5nfLMuJ+HdMD6XKjA7ZAJ7FitsaNheonU+1Vl+HdIaNR
-         J+UN/gcWfbuwqfSv5TtGwhri2nfbie5XOBhFYJcaT2S5SO50VYG41GJDLxugKKfZIHgi
-         t8ICuFphjnozrkK75vzZBmGa7xRey3drEgsHa4Aw8uxmkba4nihodRwmQjmPP4P/JW1B
-         qVgmAkw5daC0ube+EZ1ObMGXqU2/J95WnRkPJTYuM8OKIYZ2Ui9Yb9JjaM0xTC7uYTpa
-         O/NA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
-        h=content-transfer-encoding:cc:to:subject:message-id:date:from
-         :in-reply-to:references:mime-version:dkim-signature;
-        bh=T8nP4gZlBrIBNex8M0nvmOzgT4NTwD6Ys14e7/dSPTA=;
-        fh=l9fhD2/vYltxHV+0SYQjTuTfO9gx6x92Tr4a1+RSr6g=;
-        b=sIohwz1XPPmPni0RxwkNhV1tJqyfw8E9ylvhRoMmKY36GO32Q+SK2ddEeqd5Ljt4jI
-         VE3aCOF/ZkxK7Cm1B3uaRVeK1A95LkcQNnlaENgXsib90q/tBTymNFtTyNook5ogXAYU
-         MpcaERGs6OKlgBJFACXdZ159cYQWCPBC0keSdAeNzgxaLwysTBggZrnvSh18is7L2B7Y
-         AYY8nZhblMyzP/OdQD48n+MQYZC/mf6PnU09e3jjRdMXurBX6BcEDl2FoKm0/sqNEGKA
-         JBNxuZ9exTliVBwi/pUK666jXToucG6ga93EpzYYwj+NWiH+WFXZ8Ztvc0bV6QHrnWFD
-         PlbA==;
-        darn=vger.kernel.org
-ARC-Authentication-Results: i=1; mx.google.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=cloud.ionos.com; s=google; t=1797428537; x=1798033337; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=T8nP4gZlBrIBNex8M0nvmOzgT4NTwD6Ys14e7/dSPTA=;
-        b=MgRyrIlKhMK60VfrCvsolH8fdX0/3Yn26nTSunc6BgNuRXOknhgQcZv/0H1CQVWxcW
-         FRJCtQjrLw/jGtZVj/TfWhlaTmZMoIKR2s5t0kgJ0mO3fglQ0PPEbLJk13QkfN4pvrwT
-         5lgCmQ8HvmPwA17TMna44IOaNUKO33khtyfukTMQNrEkH5GAD01YQo5D6Cf+U7fjzawB
-         OVpnvSnsnnpBd0OtDcgtTSdNAtDws8rBC1ZHQ5rjy+GeVxHyGwa6kZ7wAR3Go60dPpty
-         eR/8DCm48oZwhWF7MZ9w9nmCdBWi0qMcRw81yvmLb6TGnTmAxt97WFdK0q8i38QUQ6Vk
-         dNhQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797428537; x=1798033337;
-        h=content-transfer-encoding:content-type:cc:to:subject:message-id
-         :date:from:in-reply-to:references:mime-version:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=T8nP4gZlBrIBNex8M0nvmOzgT4NTwD6Ys14e7/dSPTA=;
-        b=i1FRa1W9m/oxbi4lJ+2HIE7N7Vk2l40YwDkU8VYGjiIBhRtiagd4ObFrZhRHP+rKB8
-         MOucdGlRuNaU3VzfzPsA5vcaPIOqRbgWZ8j64K+G7aUHme0DAAJi93+1iXImz263b1x+
-         Dl0bErElC5djvEiqig30YuQS4ER5QUAjCHj87FBT4Mkjid0++G9ZmV83Xzjy0E5gCeSq
-         kMCwz9WZTBw96v1kLD25EhJBlAThOuk3ypTc9GXDdtEU3T6AK2MIP9zvlwa2fqsT6MaY
-         yMYw6PWcFUtjawKFoBlq+0FGRfMQQKAbp+Bas5lRAAhla8vqIypT4BY2HeRgh8695OBf
-         axBw==
-X-Forwarded-Encrypted: i=1; AL+hErGI/oaGj2aRXIiZ96C7pkUuVBDybx5gUHhRHGQLinIfPoC0boDHZbN675cjw4kgQa1Mad8XkuLL8ULOYWU=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHZGFIhCVwysbavBfyMiiJ0i7Z7u20qrYuTo/n5UFyjZ1RirBJP
-	xkUdyJBdv2C79N0R/0tMQLHaYU0PwWwICuqDaZgsqRStH6+RWqoaBL34O2A2Dj3/zF5QIrqr1zj
-	IAn3IK0UrwAyABL4T5z4okRQrh8lRugJWghAEdEw9cQ==
-X-Gm-Gg: AZFdTZeM0ZAx4g1WBDoGALIOwtj9NDYe1QGQj6DyTOkm0+yDtXvDeQM6lFDLFuVBBuA
-	nuhv67Ua+yubYLWTRSczQ88snwIKvy83ElQ1ZixzMVs7+RP1GvGBPpGkejpR5T+Ad57mG8aIU4V
-	ow1/nDdQ1PNI+8BOzPcvm7p16ewSFRCxWZZf9/vdK50rHDgxQPkemC9wp3LeUcfS6XUDfZA3gBZ
-	ajN+bvDifowXSH6ejLEUcSbitDO7NhzEl6a/cLgAKB7nnva5Ox1eEe37x4A59DlrLLRQ0MxdJgS
-	/BoW0cIxRJ1RdubuTZz7Y3nqQwNw5oOxGTLg0QMjNspkA1tqQnVGhvaSHZQwjN7EuthjUUrK26x
-	PMVr10d9FolwAGuCNOeClTCUAYwjnl18rOUf9p1oKTS9zCcjrQHKyfQMuaQ==
-X-Received: by 2002:a17:906:2814:b0:c55:71e9:cd85 with SMTP id
- a640c23a62f3a-c566e432953mr281833166b.1.1797428537512; Wed, 16 Dec 2026
- 05:42:17 -0800 (PST)
+	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=OD0OXCtK
+Received: from mail-nwsmtp-smtp-production-main-84 (mail-nwsmtp-smtp-production-main-84.yp-c.yandex.net)
+	by forward103d.mail.yandex.net (postfix) with ESMTPS id 2CBDCC0073;
+	Wed, 16 Dec 2026 16:42:18 +0300 (MSK)
+Received: by mail-nwsmtp-smtp-production-main-84 with ESMTPSA id BgZRFiVXiiE0-Qh0QOGmF;
+	Wed, 16 Dec 2026 16:42:17 +0300
+X-Yandex-Fwd: 1
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
+	t=1797428537; bh=cz+XhX5pQsdWBZ9qTJKT+AUvsNCWUwrtvWFauAjkxUM=;
+	h=Message-ID:Date:Cc:Subject:To:From;
+	b=OD0OXCtK8wuawvsupEOhPTzyyRYn3avpYkudmOIlipoNW6N7J/6c+QtsfXa9aLgsY
+	 s8m/2RuYv6AWExKGwZYL5IA2ZUc04voUChAKfcBBEvQVCOTlWPg6DjWewW2QP055qu
+	 aNwfPZhFctczr5k5DO53IF1TKcXia6eBD/AxtGzw=
+Authentication-Results: mail-nwsmtp-smtp-production-main-84; dkim=pass header.i=@mfthesun.ru
+From: Denis Yakovlev <denis@mfthesun.ru>
+To: Hans de Goede <hansg@kernel.org>,
+	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
+Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
+	Guenter Roeck <linux@roeck-us.net>,
+	Fuwei Xie <12313607@mail.sustech.edu.cn>,
+	Nikita Dubrovskih <testname142@gmail.com>,
+	Cian Ruane <cian.ruane1@gmail.com>,
+	platform-driver-x86@vger.kernel.org,
+	linux-hwmon@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	Denis Yakovlev <mfthesun@vivaldi.net>
+Subject: [PATCH v10 0/5] platform/x86: huawei-wmi: HONOR MagicBook Pro 16 (DRA-XX) support
+Date: Wed, 16 Dec 2026 16:42:06 +0300
+Message-ID: <20261216134211.61142-1-denis@mfthesun.ru>
+X-Mailer: git-send-email 2.53.0
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,48 +71,93 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261216104908.609655-1-jinpu.wang@ionos.com> <20261216104908.609655-2-jinpu.wang@ionos.com>
- <20261216131331.GB3279@lst.de>
-In-Reply-To: <20261216131331.GB3279@lst.de>
-From: Jinpu Wang <jinpu.wang@cloud.ionos.com>
-Date: Wed, 16 Dec 2026 14:42:06 +0100
-X-Gm-Features: Aa3M54rz_3RSkuxdrqTS_nAcfY1aNY4nijirevScXEWmU07urWOE2kGqAaFqpzE
-Message-ID: <CAMGffEn1SB8TVYRTJgiLfF3BQF0gvkEL2qi+-d_iAZ=0JRBihA@mail.gmail.com>
-Subject: Re: [PATCH v5 1/2] block: suspend bio based disks around queue limits updates
-To: Christoph Hellwig <hch@lst.de>
-Cc: Yu Kuai <yukuai@fygo.io>, Song Liu <song@kernel.org>, Jens Axboe <axboe@kernel.dk>, 
-	Li Nan <linan122@huawei.com>, Xiao Ni <xni@redhat.com>, linux-raid@vger.kernel.org, 
-	linux-block@vger.kernel.org, linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 16, 2026 at 2:13=E2=80=AFPM Christoph Hellwig <hch@lst.de> wrot=
-e:
->
-> On Wed, Dec 16, 2026 at 11:49:07AM +0100, Jack Wang wrote:
-> > From: Jack Wang <jinpu.wang@cloud.ionos.com>
-> >
-> > queue_attr_store() freezes the queue under q->limits_lock. For md this =
-can
-> > deadlock: a bio parked while the array is suspended still holds a
-> > q_usage_counter reference, so the freeze waits for it, while the suspen=
-der
-> > waits for reconfig_mutex held by md_start_sync(), which waits for
-> > q->limits_lock.
-> >
-> > Add optional ->suspend() and ->resume() block_device_operations. When
-> > present, queue_attr_store() and the integrity flag_store() suspend the =
-disk
-> > before taking q->limits_lock and commit the limits without freezing the
-> > queue. Other disks behave as before.
->
-> I don't think adding new methods here is an all that good idea.
-> We really should look into making queue freezing work for real for
-> bio based drivers - i.e. don't drop the freeze protection after the
-> call to ->submit_bio, but find a way to do it on I/O completion.
->
-Thanks for suggestion, Chirstoph!
-IIUC, you want to hold q_usage_counter until bio complete, so we may
-need per bio work at completion in  a bi_end_io hook?  that would not
-remove deadlock we saw above, so md still need some lock-ordering
-fixes we tried in v2
+From: Denis Yakovlev <mfthesun@vivaldi.net>
+
+This series adds support for the HONOR MagicBook Pro 16 (2024, DRA-XX)
+WMI/ACPI features in huawei-wmi and honor-fmi:
+
+1. Reorder probe and error cleanup without changing existing behavior.
+2. Map EC touchpad toggle events (0x283 / 0x2a3) to KEY_TOUCHPAD_ON
+   and KEY_TOUCHPAD_OFF.
+3. Register the platform::kbd_backlight LED class device (\GKBM/\SKBM)
+   with hardware-change notifications (0x2b1-0x2b4) and the stop_timeout
+   sysfs attribute (\GKBT/\SKBT) with ABI documentation.
+4. Map Fn+R refresh-rate toggle event (0x2a7) to KEY_REFRESH_RATE_TOGGLE.
+5. Add DRA-XX to the existing drivers/hwmon/honor-fmi.c driver, using
+   the direct ACPI \GFNS interface shared with FMI-XX.
+
+Changes in v10:
+- Rebase onto pdx86/for-next (including commit 9568b9489 "platform/x86:
+  huawei-wmi: Add keyboard backlight support").
+- Reuse HWMI_BUF_SIZE, struct huawei_wmi.kbd_cdev and
+  huawei_wmi_kbd_backlight_setup(), keeping the existing \GLIV/\SLIV
+  quirk path intact alongside \GKBM/\SKBM probing.
+- Cache wmi_has_guid(HWMI_METHOD_GUID) in huawei_wmi_probe() so the
+  err_input unwind path stays consistent if acpi-wmi is unbound in
+  parallel (Sashiko review).
+
+Changes in v9:
+- Split probe/error-cleanup rearrangement into a separate prep patch.
+- Name the keyboard event range and the raw value/argument offsets.
+- Use get_unaligned_le16()/put_unaligned_le16() for timeout values.
+- Replace the custom timeout parser with sscanf(), preserve strict
+  trailing-input validation and reject the unreachable day suffix.
+- Add the required includes, remove unnecessary initializations and use
+  longer brightness variable names.
+- Set LED_RETAIN_AT_SHUTDOWN on platform::kbd_backlight so shutdown/unbind
+  leaves the EC backlight state untouched.
+
+Changes in v8:
+- Drop LED_CORE_SUSPENDRESUME and leave the keyboard EC state untouched
+  during suspend/resume. Testing showed that the firmware itself preserves
+  HIGH, OFF and the raw AUTO mode across s2idle.
+
+Changes in v7:
+- Let LED core manage suspend/resume through LED_CORE_SUSPENDRESUME.
+- Do not touch led_access or cached brightness from the WMI notification
+  handler.
+
+Changes in v6:
+- Use the public led_classdev_suspend() and led_classdev_resume() helpers
+  instead of direct workqueue access.
+- Preserve the raw EC mode through the LED brightness callback.
+
+Changes in v5:
+- Add DRA-XX to Documentation/hwmon/honor-fmi.rst.
+- Add Nikita Dubrovskih, the honor-fmi maintainer, to Cc.
+- Replace the malformed standalone Webmail messages with a complete series
+  sent using git send-email.
+
+Changes in v4:
+- Move GFNS fan support to the existing drivers/hwmon/honor-fmi.c and
+  preserve the honor_fmi chip name, avoiding a competing hwmon ABI.
+
+The platform_profile patch remains separate from this series in favor of
+Fuwei Xie's v5 implementation, which has been tested on DRA-XX.
+
+The v10 series has been compile-tested against pdx86/for-next. The timeout
+parser passed 20 valid/invalid test cases. The unchanged PM behavior was
+previously tested on DRA-XX with HIGH, OFF and raw AUTO across s2idle.
+
+Link: https://lore.kernel.org/all/20261216053053.22756-1-denis@mfthesun.ru/
+
+Denis Yakovlev (5):
+  platform/x86: huawei-wmi: reorder probe and error cleanup
+  platform/x86: huawei-wmi: add touchpad toggle keys
+  platform/x86: huawei-wmi: add keyboard backlight LED and timeout
+  platform/x86: huawei-wmi: add refresh rate toggle key
+  hwmon: honor-fmi: add DRA-XX fan support
+
+ .../testing/sysfs-class-led-driver-huawei-wmi |  12 +
+ Documentation/hwmon/honor-fmi.rst             |   3 +-
+ drivers/hwmon/Kconfig                         |   4 +-
+ drivers/hwmon/honor-fmi.c                     |  10 +-
+ drivers/platform/x86/huawei-wmi.c             | 291 +++++++++++++++++-
+ 5 files changed, 300 insertions(+), 20 deletions(-)
+ create mode 100644 Documentation/ABI/testing/sysfs-class-led-driver-huawei-wmi
+
+-- 
+2.53.0
+
