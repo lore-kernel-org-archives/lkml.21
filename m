@@ -1,85 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797407773;
-	b=y++P9DFndGfPokX4JixDm4vSg0OZDspz5EoiATz12FvBx2cgPIWDrz+eHtmenBGlPDHH
-	 RQGRr/Sd6GM3ok8Jo4WwWRCA3Izad36oMx3QBXkT+fwD7N5JEkEK2c3RqaIfhvimVVhYO
-	 aItqMb1AN/boT3Opu8V60wkeaupw3qXf9tZqKl9rt4TB+UjlYtZ7jJ6ecazr+Azhns0fo
-	 gfbw2pRHhFMqI1F5/+6o0bZSHA6pJe58CAkqKlks9C7iygBTSBV1uB9CkmGrvITMGpVeX
-	 IlfGoOaQrBRsCjVcJAiGSQWgpRluudJssC6qPuggAQjgKJyx3FiGaC7b9q9jX6adNjg==
+	t=1797407808;
+	b=0UCHq2ztBT1VhEOzFr8xUmjobZZDn4BOcv0kx1xv+fEd8Z5/A6mUOOOq75moFuQ/1WpW
+	 aV11ThYuSQUyBgmucB2EkutmmEJn8c0M5e11qW9noe99Qp17cxluVUH6LT17bJl9AwaD2
+	 JGNRaIt479ahvHVW2ZFZBWTMESPBbVBfYptXbtyaPbysNrmts0xJ7bD99IdB68Ze3ZZgf
+	 EW/TaPLeboT9zVuOcJA161Hk+jTVW0zZ58O23htKeRdJRXijSYiqYVm15eDH6oFiNGykn
+	 F8NEoDQikOYTDAmxHmx2ySFx1B6RbGOnSJE3VlXmY1ehpTKMy2ivHew4VMolMfw4IFg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407773;
-	h=Received:DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=WW2OwzlB8OmVnOYwC2j0vgPp/1ZlE9G+pXJKWLXHltY=;
-	b=Ze5/VOofa0YmJMhLkdmEtVw0l26ggDIUFPwOQWNMFJwdK3+6k9nlvyC8NJ2x36MRAxx9
-	 +7mZ0P2Bn2ipEnGpCOJrAxdVoyLNrKWOYLwdSa/EAizh7S259US9oXZVTQwii/m6T35Q7
-	 Si8OTQ7I+FYITby9YHYD8aDHG9TQ3ujz5FjfhbHN34LE6RVstMOz2OiYHpfa9Jdla6qu9
-	 e+gz6se4MSsPmEx34DBbIjDnr6NlIqeKBZVOFhQLbv+L/77A/3Bca+UfHyuH5btX8Foy3
-	 5YGbcO+hR5PJikxVsXvBkE+p2Cym8cgpclINdVGvenP/JpSkj8f2ePHTaiUoMFDVa/Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407808;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=MbGNVb8UFozWboDrqaV4rs+Sjs6Vwm3gDK8C/RKbSIg=;
+	b=m/Atm1GxkUKYqBHGhugI5vP1oUyZWmVs7QB4v3tQYoZZFUekyM1UV7yR7YDCpCk5aqJQ
+	 RvMl2TbKyZ9oHMCpBOaRsoJ1rTrOzT6hYhmmcDtVDqNpYVC6kiCgR7fI4Y3e2QnrpHyDJ
+	 6xo26w1ER9dGh8GExm3I+8UjvYHMPs6k+eyjudVz76oc/hFwxFcsV9isXYfum5WmQvdNB
+	 Iy+T+1p153FzyninxCIvN9tlv5bdUO3sh9FQwZf3xHcEE7HHFEm2E1QrV4HngvHGCVgOC
+	 lrM3B9S9ZcY0wohW12CzaEDwEF8Yg0i4pOAI0WPuHipIwiZWCIb1cV4P02YJnoby6AQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="A/VaRVIo";
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
-	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02570606A31D;
-	Wed, 16 Dec 2026 07:56:12 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=A/VaRVIo
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797407772;
-	b=CnCQiRcggnAF6sqsGCz+8VAj9ZCqe3ATQ35ZSfje5j6V/ezVYE3zdNakJK8kQAuejA4d
-	 kE26aq6Z9U6FUSbblbvO7hNUAph+y1bFtyv8gZ9IZVdNzajuLwFtTMcSVSaXfkHwnzcso
-	 FqnsQ5JMYNRi7I3SDXjyi8RrVsBYsGXN8MEJ8qV2qJJ9PU4/mBsSMatbJvGPACZajh0a+
-	 7mHrv/6tdKtjQpVwWhTljY34tr8AM3+wphlr8QOiZneKpwGRLoL2o6Tmq/1mw/i+AaiBv
-	 LwHVBwNx8KVQ7w/iGxifh5Q8MLJUazkJjzTR2PNut1iOwIkOsdZxceMUGxlcgGJc0Wg==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797407772;
-	h=DKIM-Signature:Received:From:To:Cc:Subject:Date:Message-ID:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=WW2OwzlB8OmVnOYwC2j0vgPp/1ZlE9G+pXJKWLXHltY=;
-	b=amtxPeXblmf2Ocs9Sdljgxf0HUMlBlG9ubhpF8ozK5Dct68myI7eZOHmejkbMRwfMscY
-	 bbenMkgrlhLnmI/KFSi3NZfctS6jKQVM+8oCBR/M1hiyu9bgXhkac3qSRJ/BPiaEk223M
-	 INAdIwxntcQGcoXAgPdQGa35VYh93PvPxraAXdUmv+CQrbcRyY0fxNHmXgX2nfTi6x3SC
-	 JAGDpMZyRF12rBREaJo1TjXLlHcS3AXbsW0cpN3gmQWsc6RcgnBn4/gjrp7+LbgNNFvOE
-	 yRELo+fX+tIGnSqUrgTGMooCxSeQpo3kzFjZLYPvHN1qJOsT6go8izcL5ERiqDkUUCw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PPQacvzp;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.214.176
+Received: from mail-pl1-f176.google.com (mail-pl1-f176.google.com [209.85.214.176])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 46DE71F01562;
-	Wed, 16 Dec 2026 07:56:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797407772;
-	bh=WW2OwzlB8OmVnOYwC2j0vgPp/1ZlE9G+pXJKWLXHltY=;
-	h=From:To:Cc:Subject:Date:Reply-To;
-	b=A/VaRVIo7QNR5nMnrdyfIsyxgK9MsIuGV03av+VJQgbym/qNpCi2UOl+pkDK4Ex2G
-	 FdLi6/r1PCoL24C45G0TEV8OWmXVMl+wrOHYicTzMVGSONM/ym7AxKWI/yWwgcSzZ+
-	 Iuie0zObXrKQLWj258Wfltn9usMm0MH+wiHt4Xf5eBMzi3LQ+IXKnewFkMSuk9kzzH
-	 MzanzDFgbHJo6wMJqxdkV+4b5Vrl9l9Z60a9CXxWhVibnZe2F1TBbjucp2SscWiGWF
-	 0RC5Px+8x7geXhthtg1KOdSEW+Lui9Digz6u770+YD1uQVhP31bnBL1Wj8L5NvygnT
-	 EaxjeKT939FTQ==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 9C72854558;
-	Wed, 16 Dec 2026 07:56:11 +0000 (UTC)
-From: Bin Luo via B4 Relay <devnull+luob87709.gmail.com@kernel.org>
-To: "Martin K. Petersen" <mkp@kernel.org>
-Cc: target-devel@vger.kernel.org, linux-scsi@vger.kernel.org, 
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: [PATCH] scsi: target: tcm_loop: Suppress sysfs bind/unbind and
- clear tl_hba->sh
-Date: Wed, 16 Dec 2026 15:56:10 +0800
-Message-ID: <20261216075610.631-1-luob87709@gmail.com>
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D1E2F606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:56:47 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D1E2F606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=PPQacvzp
+Received: by mail-pl1-f176.google.com with SMTP id d9443c01a7336-2f01f296937so12944475ad.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:56:47 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797407807; cv=none;
+        d=google.com; s=arc-20260327;
+        b=qa+WQCmenNbolT8hIpN8xzvQhCd1E4XVBIrOj/6GGfE7gj2XnSVALUhdb9WDOCw0FC
+         blpnxF93g7IWN0i72SGL3fJaJ+m7WH6/5M9jeAJF24s0bu0TubH+tomszH5VNkapaDmm
+         S5YzIONC8npkkPa/r1ChtsdCQQL7Lugqil3PqXuIaWRBFCSiKMxzZEAF0l8MVfdJTaSX
+         KsZ6eCWI2eLX5Lp7yV/8lGi+Gz2Ze8E8Olz1t/oaWE4ZLeVEzQwQLmgBlMwVPpTK7UT2
+         06enY1BDn18VrTGn3NibMZws0HTX5DzvbZb0j7Wve0QGGrY0Uiu15XkPUWGv/gsftxX6
+         4MFA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=MbGNVb8UFozWboDrqaV4rs+Sjs6Vwm3gDK8C/RKbSIg=;
+        fh=ENBlJLAvxD+tYmGofEOqGY1HNAt8XrC3r8q1Ydvrx4c=;
+        b=RQz7tkJArLzAlRI7gRLQC9Akv/pJyGvJNfTMxJKtffmCvnhGGQgNP5a6HaS3NvH2eb
+         l9Yg5mErKEljBJPAc4+VpUXje/8ZshUy5fk9HiLeJUc0PJFytqbbfiMPVb449HyUuewu
+         +qgO19slOamjnnHGiCoLg+IKqelAyM7WqtsFCA48pY82ApTgbgBynEDWDEjK+wwz16fq
+         vPPaNvUa1kNMLOF2+m2LZj2OVN1ZUUpsAFapEh8TUQs4Qyvy1LQY9BsH3sS4TRb0yoGC
+         I1bKN/euRCFsWGP91OJa/HVsER+0YkrkhRecsK8YwKtUOHc30LUh1jn9ZYj0PjI+G8ZP
+         z6Yg==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797407807; x=1798012607; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=MbGNVb8UFozWboDrqaV4rs+Sjs6Vwm3gDK8C/RKbSIg=;
+        b=PPQacvzpY3RD3Po5myj5Cyqp7urhxkfLQ/EkjJA4TuSg3QwBHfqUz1DJeE56HRYjDn
+         buNC7Y56uXU63gLBp5JR7oQ6xbYdX/QbtyI5HF4yDks/UaXAJLk/YFxTUB8bQ5+u42Yd
+         fmOFOqIASAZfgiXOlqGhnt9A4BaVR/+jlqIatlkUenuIifT7hv28vGRlnhcXiN9BBwhh
+         U68ShiQpgkgNVFqHOSzzUXxfde29vGNMEXD5I4Afk/vrK/ldsNpoMYPbon51SsSTcqb6
+         zg7YOoUBq+WUaJhbEpv0/eJOp6BAMwNdkjn2SN6ViNjzY4GwZkvpkTHiyBa7siRfyYxZ
+         uNSw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797407807; x=1798012607;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=MbGNVb8UFozWboDrqaV4rs+Sjs6Vwm3gDK8C/RKbSIg=;
+        b=bQPiyF5MCsWlAnTzHlJDlrI1dQsfiEwoVFYfXDYVSNtWYfaQB0xmdR9faUpKvXAEv2
+         h/vG/F5Nsc+d4oNzRr9ubJhWXWNC9Fd67MPRL04WDX7HWXHPn4Jstl2etM79nDk9P22T
+         A5Aj2OECE/1PMBXwzi/I1VsjfZiURsFA2zdS+A0VkdgJpUMrS+L+G2XHPOaCQf/aL0mj
+         MFfIZKzL+Ltch/Q8xrJfIx+FxPRQxFeREKcepeft/HUwytzM6OlKDwa7jQFnFV+loTg5
+         MTwt2wTBHb3w/erOqS8v13lNxJmVup37k+jI/0IV2Btond+rJpOSMUUJb1b+cfseypTK
+         bJjQ==
+X-Forwarded-Encrypted: i=1; AL+hErHaUYHzDkLC6ZjPg8i2nem94FXcgSZ821oNFAwHjggAAUyPtJcQNqMgXR6z3LBNPbifJXUxEgCddUcaNC4=@vger.kernel.org
+X-Gm-Message-State: AB4q+uElwmLCKuhwj2kNcxNv17vYKeN6wD8dsFDtR76flhoKo5V81SiW
+	zMxMiWzuKGERWiyvpudNyziv9g2Y8kvqu4mUy03Q7oVJHIhdNhEbdwJsi2Q+q23xBK4hvMc6m62
+	YUOQoK71Y/M0Crd49sR33FhKDArRqdLE=
+X-Gm-Gg: AZFdTZdyirrxIwIpyJLZigBVj2WoIJOwW85KCD1LxVpXVOcE8ecPc1uc6zBYnNMMH3R
+	8HzU0TtNQ372djPFOd1KW5rXJynypWdDLf/DgVoCmpwTkeoRRax6pejImuSW84fBe6hG/Vns17m
+	ejeDMEY5zEvaqTeJYGgVz3TOgThsYqeP2gcuyqs/wM4JGbGSiy81gUDtK9CAOIhqcguzbIpL+OE
+	+9qAM265/gf5AemkfMeojdbVpazLCXUEPYwWiup0pvPtnseFdON5ctpI5zxE3olYwatK8UL9iTx
+	o4dV8qkwFPnbNvRbxoWnUHbDGM6899k0HcYkWWlQSmRWzPT9NUjxJU7PxJsHGNUV8FndfT3XVtl
+	J/y5zeYPtv1Fl0J0+CtWWUyou9CQE04SOSoxPpd3sFRcNO2grw0TKsWyZ7MZkifO+H2NUM/uy0Y
+	O/F6fMqFeIae7yYg==
+X-Received: by 2002:a17:903:94b:b0:2f5:2098:999c with SMTP id
+ d9443c01a7336-2f520989a75mr14180185ad.10.1797407807028; Tue, 15 Dec 2026
+ 23:56:47 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -89,81 +105,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797407770; l=2528;
- i=luob87709@gmail.com; h=from:subject:message-id;
- bh=Vhr4basa59183/hUamKyn5/6PYUY3LL7NHEP+hm7IMw=;
- b=xYucsJm/qdt3Ov1YNKVQpOF0mAwP08JFhGx5qGVRg3b684nV0et6MLrd/tbJUcr9OHTN/U0nD
- 9brJYG7GofiDgCMpFri0aSTbX1DQ4yLRZUUo5Yir9Lnpbjr9djMA+es
-X-Developer-Key: i=luob87709@gmail.com; a=ed25519;
- pk=qac/JyfPpjPD91IsbcZY5AvHG2LdM5meIPeVzh4kuN0=
-X-Endpoint-Received: by B4 Relay for luob87709@gmail.com/default with
- auth_id=1739
-X-Original-From: Bin Luo <luob87709@gmail.com>
-Reply-To: luob87709@gmail.com
+References: <20261215135626.83592-1-kartikpanesar@gmail.com>
+ <20261215223110.GA2617130@bhelgaas> <CAFgmXy0r=dav7xM+EkrY9p28uUyEQ9V6bzXCU6qNf+u91J=EkA@mail.gmail.com>
+In-Reply-To: <CAFgmXy0r=dav7xM+EkrY9p28uUyEQ9V6bzXCU6qNf+u91J=EkA@mail.gmail.com>
+From: Kartik Panesar <kartikpanesar@gmail.com>
+Date: Wed, 16 Dec 2026 13:26:35 +0530
+X-Gm-Features: Aa3M54q1Ss3Smbm3AG3vZa4d3he6ZxCIZ6gfaHoyW0haI0_UVlBxGzKW_3EYMt0
+Message-ID: <CAFgmXy2tC+nOKWS44zXrP9oYO+=sdvkdHVJ52FYMJsGPvLPjRg@mail.gmail.com>
+Subject: Re: [PATCH] PCI: Fix unused variable warning in pci_class() with CONFIG_PCI_IOV=n
+To: Bjorn Helgaas <helgaas@kernel.org>
+Cc: Bjorn Helgaas <bhelgaas@google.com>, Logan Odell <loganodell@google.com>, 
+	linux-pci@vger.kernel.org, linux-kernel@vger.kernel.org
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-From: Bin Luo <luob87709@gmail.com>
+Yes, it does. Sorry for the noise.
 
-tcm_loop virtual adapter devices (tcm_loop_adapter_*) are created and
-owned by configfs (tcm_loop_make_scsi_hba() / tcm_loop_drop_scsi_hba()),
-and configfs callbacks (tcm_loop_tpg_address_show(), tcm_loop_port_link(),
-tcm_loop_port_unlink(), and tcm_loop_drop_scsi_hba()) expect tl_hba->sh
-to remain valid until the HBA is dropped via configfs.
+Thanks,
+Kartik
 
-Because tcm_loop_driverfs does not set .suppress_bind_attrs = true,
-writing an adapter name to /sys/bus/tcm_loop_bus/drivers/tcm_loop/unbind
-invokes tcm_loop_driver_remove(), which removes and frees tl_hba->sh via
-scsi_remove_host() and scsi_host_put() without clearing tl_hba->sh while
-the configfs HBA, TPGs, and linked LUNs remain active.  Subsequent
-configfs operations immediately dereference the freed Scsi_Host:
-
-  BUG: KASAN: use-after-free in tcm_loop_tpg_address_show+0x105/0x130
-  Read of size 4 at addr ffff88800dfb03dc by task busybox/102
-   tcm_loop_tpg_address_show+0x105/0x130
-   configfs_read_iter+0x309/0x5b0
-   vfs_read+0x6c8/0xb70
-  The buggy address belongs to the physical page:
-   page: refcount:0 mapcount:0 mapping:0000000000000000 index:0x0
-   page_type: f0(buddy)
-
-Unlinking a previously linked LUN after sysfs unbind also dereferences the
-freed tl_hba->sh in scsi_device_lookup() and leaks tl_tpg_port_count,
-preventing subsequent nexus teardown.
-
-Set .suppress_bind_attrs = true on tcm_loop_driverfs so userspace cannot
-unbind the virtual SCSI host behind configfs's back, and clear tl_hba->sh
-in tcm_loop_driver_remove() so it is never left dangling after the host
-is released.
-
-Fixes: 3703b2c5d041 ("[SCSI] tcm_loop: Add multi-fabric Linux/SCSI LLD fabric module")
-Cc: stable@vger.kernel.org
-Signed-off-by: Bin Luo <luob87709@gmail.com>
----
- drivers/target/loopback/tcm_loop.c | 2 ++
- 1 file changed, 2 insertions(+)
-
-diff --git a/drivers/target/loopback/tcm_loop.c b/drivers/target/loopback/tcm_loop.c
-index d29830b..983b4c0 100644
---- a/drivers/target/loopback/tcm_loop.c
-+++ b/drivers/target/loopback/tcm_loop.c
-@@ -93,6 +93,7 @@ static const struct bus_type tcm_loop_lld_bus = {
- static struct device_driver tcm_loop_driverfs = {
- 	.name			= "tcm_loop",
- 	.bus			= &tcm_loop_lld_bus,
-+	.suppress_bind_attrs	= true,
- };
- /*
-  * Used with root_device_register() in tcm_loop_alloc_core_bus() below
-@@ -344,6 +345,7 @@ static void tcm_loop_driver_remove(struct device *dev)
- 	sh = tl_hba->sh;
- 
- 	if (sh) {
-+		tl_hba->sh = NULL;
- 		scsi_remove_host(sh);
- 		scsi_host_put(sh);
- 	}
--- 
-2.43.0
-
-
-
+On Wed, Dec 16, 2026 at 1:17=E2=80=AFPM Kartik Panesar <kartikpanesar@gmail=
+.com> wrote:
+>
+> Yes, it does. Sorry for the noise.
+>
+> Thanks,
+> Kartik
+>
+> On Wed, Dec 16, 2026 at 4:01=E2=80=AFAM Bjorn Helgaas <helgaas@kernel.org=
+> wrote:
+>>
+>> On Tue, Dec 15, 2026 at 07:26:26PM +0530, Kartik Panesar wrote:
+>> > Commit <ae43799529c4> ("PCI/IOV: Read VF config values that need not
+>> > match PF") added a 'rev' variable in function scope in pci_class(), bu=
+t
+>> > it is only used inside the CONFIG_PCI_IOV block. Witch CONFIG_PCI_IOV
+>> > disabled, this triggers -Wunused-variable, which fails the build when
+>> > CONFIG_WERROR=3Dy.
+>> >
+>> > Move the decleration into the block that uses it.
+>> >
+>> > Fixes: ae43799529c4 ("PCI/IOV: Read VF config values that need not mat=
+ch PF")
+>> > Signed-off-by: Kartik Panesar <kartikpanesar@gmail.com>
+>>
+>> I'm confused.  Doesn't ae43799529c4 already include the change you
+>> propose?
+>>
+>> https://git.kernel.org/linus/ae43799529c4
+>>
+>> > ---
+>> >  drivers/pci/probe.c | 3 ++-
+>> >  1 file changed, 2 insertions(+), 1 deletion(-)
+>> >
+>> > diff --git a/drivers/pci/probe.c b/drivers/pci/probe.c
+>> > index 833ce364f880..ee35d83bba6f 100644
+>> > --- a/drivers/pci/probe.c
+>> > +++ b/drivers/pci/probe.c
+>> > @@ -1899,10 +1899,11 @@ int pci_cfg_space_size(struct pci_dev *dev)
+>> >  static u32 pci_class(struct pci_dev *dev)
+>> >  {
+>> >       u32 class;
+>> > -     u8 rev;
+>> >
+>> >  #ifdef CONFIG_PCI_IOV
+>> >       if (dev->is_virtfn) {
+>> > +             u8 rev;
+>> > +
+>> >               if (pci_read_config_byte(dev, PCI_REVISION_ID, &rev))
+>> >                       rev =3D 0;
+>> >               return (dev->physfn->class << 8) | rev;
+>> > --
+>> > 2.56.1
+>> >
