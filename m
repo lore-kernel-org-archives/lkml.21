@@ -1,64 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.8
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797399879;
-	b=qqo4pV65mL/lpRePhf69qdyt8m/xLE77nnc/wGwr9hZ64Fx0wuJQjiMM5rzb48UdJJwE
-	 kUaM4ChjQt8Wncy0eBbuLCuts2k16+YdTc6ep+kqh9ZjYuybBBJBf3N833QulzOfTrsg/
-	 DEIkOhpFoqdYaPuXFTgo3UDtJuGED2bsbYcCUb7DY9g0PlWiVeBflLWVH6/63xaYdgHqh
-	 3XIaIg9xqynHBLnA0JEG4zGh38vOjlw9l18/TQpqczFXNycuzKNCRHRaP9uoPfZzhWRzX
-	 QFw81zx5XZLFUBDpeM8cAk7nibyli9YeNtxjv6OfJv6YApiFwDtCLYBNH6mtyRRCyYw==
+	t=1797399882;
+	b=mv+yJZjSNcSqeukfXhviN1DqIaskieyHWk6crgxDgZVitAodd1xeZbhf6F4IualWVsDz
+	 4sO5wNHrbPp0ajcxa/dnI8yukQre68PzvunWdUe8QBry0hi0HWuHaozXYeYKT54g17i9E
+	 HUo1q3Vml9CTEoa9oTPklVW3yLBVsYO+hLwmwBdkWrcdHrqf+8zsI6u9pSDHWQAYHP++V
+	 BRO61cFQdskBQrLr09t13ENH8pL44egl2vnVVPzagJel4Roh5B+YFpnlzg5Tg6rTGDzaW
+	 rE/k8amH7GYT4tuY26Q6HwYDAGZbkSAxqgDXS2s7/kbJgT1GEbN9rmrpEg11Yngt/Tw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797399879;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797399882;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
 	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:From:To:Cc:Subject:
 	 Date:Message-Id:X-Mailer:In-Reply-To:References:MIME-Version:
 	 Content-Type:Content-Transfer-Encoding;
-	bh=55RmGc6Uu7x89MhgHxeectYOAlR1lrfKLrxiWcsYDG8=;
-	b=gXfqJkfg+vgD8glkOWRhT1ZXuN4/+6a4kPuCwTPsoAEKJ3m8TpXJZ6Ucndvdle2VVFZG
-	 SZ42R0oGoOQU/U+UUUbZHQs14KXDGSdL1bLcBUxfisRD+8TabEc+UhiA9IfGF5Kr4nSUv
-	 2GQXo9hqE1EwvnOJhsT9CtqjaJl/fH7QYKGM494LKz3I1EgPhFxuoket6Tz2ZFhRdAg46
-	 +yLuWN19FzyZBRfEOGBdNOgKo0CF0cA0wF41dTxGBA93y1VgUWwrMy6G99Q1K85/QbGN/
-	 nME7ekY0pgStgIWmPO3TGN3PmfaG26OurXCsiULREDVmNB9HycCUvdJi6TUq5YXxeWw==
+	bh=R7B+a04sKwdZDuhQbGadYJNAvmCmwXQ7JfLOtbJh7J0=;
+	b=p1ZEKcc8qi21ElvakxULNFjwfzjhDwOpPZtAqkdKdKvM1VmLkDXVqY5zcdBk4tQYgBjN
+	 ySUJ/g0B0ub8nx25NL39Okwe0e6gQM5gVGF7tdeTI6huz6ghYTHS3QZtxqnHB93dDDoVI
+	 plKPHuY+OjYJC5mq3m5GY9HYRjWEkqLIgTjHOH2bCIkaGcT9KjMcutKkWTTI8Hw7toaXy
+	 4mFycY5/36+ZTYmt4eFdSkDSVg45lL5tu0auzr3M/T5fXzHKlwkkE/CfKDWwTTBExKa14
+	 eWz2VUm/u29P6tSL5M93XE0e1+ehYqn50ca3n7fktJ8SjbjeTYBBrKC4f5VvJ1TArKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=intel.com;
 	spf=pass smtp.mailfrom=intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UGecLavu;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PS2cZJyU;
 	arc=none smtp.remote-ip=192.198.163.8
 Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.8])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 864E7606A32D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:44:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 864E7606A32D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DDF3460A260B
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:44:41 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DDF3460A260B
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=UGecLavu
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PS2cZJyU
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797399878; x=1828935878;
+  t=1797399882; x=1828935882;
   h=from:to:cc:subject:date:message-id:in-reply-to:
    references:mime-version:content-transfer-encoding;
-  bh=55RmGc6Uu7x89MhgHxeectYOAlR1lrfKLrxiWcsYDG8=;
-  b=UGecLavu614796VvVV8X7vHJJihCVy2JQW+nqIdqzAlfSEDW8cOC4Gxc
-   ik9ugpzdR3s/iWfDSTyo/BDWQGJZ3yeVs7qxN171sWZsAYuH8raob8E7M
-   x9PtgZnxcVZCEuxNQ09akzlJJZfeoowaONbJZ/wRWf7Jrva5sw/MUM4XM
-   B2rot2P0iLF8ujuCOE0Lm8OOuyTmTEx2fVxpBQGdhlkS0eulUn2R1WqA0
-   j5gC4x4O+Z+fBJjUlPbOjLNTdPFqUH64Yxou017Z7dYnAbxuH2KQva461
-   wyAOvweR+/kfDT/cI09FafT7fKV8zSVkVPYBYDFPugjBbphHWyeZhldww
-   Q==;
-X-CSE-ConnectionGUID: vlgI7BkbRVmzP1oFPx4e/w==
-X-CSE-MsgGUID: VakLHuK+Tp6HlIqQWSZnww==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6354473"
+  bh=R7B+a04sKwdZDuhQbGadYJNAvmCmwXQ7JfLOtbJh7J0=;
+  b=PS2cZJyUOo6D3KMPicZAfP8l5lxF2356Y52TZz4qtlfb/ZgkjOiaI380
+   cI7hJxOY0CARXaRj4+vKweCPOdw6AHKzkH17KMMIIav38lbTNhc6ka9c3
+   QUlCybL96ophGlupE2ev32I22mfcvUbo4HKv9ZHb7f2RuDaCeEqSdgo8Z
+   nPRbvnspjfHneq9/owHCKhOlojQHDz5IJd37hMrl1c/pHKnZko8qnFJTd
+   ghYzHnsCke/dr/TV/6vT8krNZD/h7CKoxzLHmW5/VUmSgnNPJnE4r5bCX
+   swh6Q6DxlNY+ouC44XYJwZzi3sbWrkaO91OVPijtVxF5anvvtEp9B/qak
+   g==;
+X-CSE-ConnectionGUID: cXx6e4dFSMG5GsBkhywYAg==
+X-CSE-MsgGUID: JpA0Bm+jToSHl5ywYRre3w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6354576"
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6354473"
+   d="scan'208";a="6354576"
 Received: from orviesa007.jf.intel.com ([10.64.159.147])
-  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 21:44:36 -0800
-X-CSE-ConnectionGUID: 3hvZeTMIQyGmaXa1YiSjSA==
-X-CSE-MsgGUID: SVb5dTkxSuSi2b/6RS/ujA==
+  by fmvoesa102.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 21:44:37 -0800
+X-CSE-ConnectionGUID: wP/Xq4KbTi6C6KJp6+TYjA==
+X-CSE-MsgGUID: M9PaEbPxSVSPvbqiXuQnvA==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="17339185"
+   d="scan'208";a="17339228"
 Received: from gsse-cloud1.jf.intel.com ([10.54.39.91])
   by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 21:44:36 -0800
 From: Matthew Brost <matthew.brost@intel.com>
@@ -77,9 +77,9 @@ Cc: Carlos Santa <carlos.santa@intel.com>,
 	linux-kernel@vger.kernel.org,
 	=?UTF-8?q?Thomas=20Hellstr=C3=B6m?= <thomas.hellstrom@linux.intel.com>,
 	Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
-Subject: [PATCH v9 04/29] drm/ttm: Introduce ttm_pool_alloc_iter for __ttm_pool_alloc()
-Date: Tue, 15 Dec 2026 21:44:04 -0800
-Message-Id: <20261216054429.1443990-5-matthew.brost@intel.com>
+Subject: [PATCH v9 17/29] drm/xe: Add Kconfig.profile options for BO defrag configuration
+Date: Tue, 15 Dec 2026 21:44:17 -0800
+Message-Id: <20261216054429.1443990-18-matthew.brost@intel.com>
 X-Mailer: git-send-email 2.34.1
 In-Reply-To: <20261216054429.1443990-1-matthew.brost@intel.com>
 References: <20261216054429.1443990-1-matthew.brost@intel.com>
@@ -95,31 +95,29 @@ MIME-Version: 1.0
 Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 8bit
 
-__ttm_pool_alloc() walks the page orders in a single loop whose body is
-about to grow several defragmentation phases (reusing old pages, a move
-budget, out-of-lock preallocation and fault injection). Left inline these
-interleave into one deeply nested block of gotos and combinatorial
-conditionals that is hard to follow and extend.
+Add Kconfig.profile options to make XE_BO_DEFRAG_* defines configurable:
+- DRM_XE_BO_DEFRAG_SIZE_LIMIT: Maximum number of bytes to defrag per
+  work run
+- DRM_XE_BO_DEFRAG_INTERVAL_MS: Default delay before defrag worker runs
+- DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS: Upper bound for defrag worker
+  interval
 
-Factor the loop's working state into a struct ttm_pool_alloc_iter and
-pull the per-order page acquisition and order-fallback into small phase
-helpers, so the main loop reads as a short sequence of named steps. This
-is a pure refactor with no functional change; subsequent patches extend
-the iterator with their defrag phases rather than nesting more logic into
-the loop.
+Update xe_bo.c to use these Kconfig options as defaults via #ifdef
+guards, maintaining backward compatibility with hardcoded values when
+not configured.
+
+Additionally, disable defrag completely when XE_BO_DEFRAG_SIZE_LIMIT is
+set less than 2M by returning early from xe_bo_defrag_update() (and
+xe_bo_defrag_remove()) so BOs are never added to the defrag list or the
+worker kicked; xe_bo_defrag_add() and xe_bo_defrag_schedule() assert the
+limit is at least 2M. A limit of 2M or more must be 2M aligned, which
+is enforced with a BUILD_BUG_ON.
 
 v4:
- - Drop restore field from iterator (Niranjana)
-v5:
- - Drop kernel style comment (Sashiko)
-v7:
- - Drop page from iterator, return it from
-   ttm_pool_iter_acquire_page() (Natalie)
+ - Drop DRM_XE_BO_DEFRAG_RECLAIM_BACKOFF_THRESHOLD
+ - Add BUILD_BUG_ON for a bad Kconfig (Niranjana)
 v8:
- - Drop beneficial_order from the iterator with the removal of
-   TTM_TT_FLAG_BENEFICIAL_ORDER_FAILED (Sashiko)
-v9:
- - Drop unused alloc field from the iterator (Sashiko)
+ - Fix size limit comment, any value below 2M disables defrag (Sashiko)
 
 Cc: Carlos Santa <carlos.santa@intel.com>
 Cc: Ryan Neph <ryanneph@google.com>
@@ -137,179 +135,153 @@ Cc: Thomas Hellström <thomas.hellstrom@linux.intel.com>
 Signed-off-by: Matthew Brost <matthew.brost@intel.com>
 Reviewed-by: Niranjana Vishwanathapura <niranjana.vishwanathapura@intel.com>
 ---
- drivers/gpu/drm/ttm/ttm_pool.c | 131 +++++++++++++++++++++++----------
- 1 file changed, 91 insertions(+), 40 deletions(-)
+ drivers/gpu/drm/xe/Kconfig.profile | 31 ++++++++++++++++++++++++++++
+ drivers/gpu/drm/xe/xe_bo.c         | 33 +++++++++++++++++++++++++++++-
+ 2 files changed, 63 insertions(+), 1 deletion(-)
 
-diff --git a/drivers/gpu/drm/ttm/ttm_pool.c b/drivers/gpu/drm/ttm/ttm_pool.c
-index 1753529b9a01..63b617bc888d 100644
---- a/drivers/gpu/drm/ttm/ttm_pool.c
-+++ b/drivers/gpu/drm/ttm/ttm_pool.c
-@@ -862,16 +862,88 @@ static unsigned int ttm_pool_alloc_find_order(unsigned int highest,
- 	return min_t(unsigned int, highest, __fls(alloc->remaining_pages));
+diff --git a/drivers/gpu/drm/xe/Kconfig.profile b/drivers/gpu/drm/xe/Kconfig.profile
+index dd3985e502b8..32bc358e6968 100644
+--- a/drivers/gpu/drm/xe/Kconfig.profile
++++ b/drivers/gpu/drm/xe/Kconfig.profile
+@@ -101,3 +101,34 @@ config DRM_XE_SHRINKER_MIN_AGE_MS
+ 	  set kept younger than this is never backed up and can cause OOM.
+ 	  Only set if that risk is preferred over thrashing a hot working
+ 	  set. 0 disables.
++
++config DRM_XE_BO_DEFRAG_SIZE_LIMIT
++	int "Maximum bytes to defrag per work run"
++	default 33554432
++	range 0 1073741824
++	help
++	  Maximum number of bytes the defrag worker will process in a single run
++	  before yielding and rescheduling itself. Set to less than large page
++	  size (2M) to disable defrag, otherwise it must be 2M aligned. A
++	  defrag move synchronously reallocates and re-copies a BO's backing
++	  store, which is not free. If a large
++	  number of BOs become eligible at once, processing them all in one
++	  worker run would hold things up for a long, unbounded stretch.
++	  Instead, cap the work done per run and requeue, spreading the defrag
++	  effort out over time.
++
++config DRM_XE_BO_DEFRAG_INTERVAL_MS
++	int "Default delay before defrag worker run (ms)"
++	default 25
++	range 1 1000
++	help
++	  Default delay before (re)running the defrag worker, in milliseconds.
++
++config DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
++	int "Upper bound for defrag worker interval (ms)"
++	default 15000
++	range 100 1000000
++	help
++	  Upper bound for the (exponentially backed off) defrag worker interval,
++	  in milliseconds, so repeated failures don't push the retry arbitrarily
++	  far out. 15000 ms = 15 seconds.
+diff --git a/drivers/gpu/drm/xe/xe_bo.c b/drivers/gpu/drm/xe/xe_bo.c
+index 85e7aa8c00a2..21cf80a1a19e 100644
+--- a/drivers/gpu/drm/xe/xe_bo.c
++++ b/drivers/gpu/drm/xe/xe_bo.c
+@@ -63,17 +63,34 @@
+  * Only pages a move truly reallocates are charged; pages harvested from the old
+  * backing are free, so an object larger than the budget is upgraded in
+  * budget-sized slices across runs.
++ *
++ * Set below 2M to disable defrag completely, otherwise must be 2M aligned.
+  */
++#ifdef CONFIG_DRM_XE_BO_DEFRAG_SIZE_LIMIT
++#define XE_BO_DEFRAG_SIZE_LIMIT			CONFIG_DRM_XE_BO_DEFRAG_SIZE_LIMIT
++#else
+ #define XE_BO_DEFRAG_SIZE_LIMIT			SZ_32M
++#endif
++
++/* Defrag is compiled in only with a size limit of at least 2M. */
++#define XE_BO_DEFRAG_ENABLED		(XE_BO_DEFRAG_SIZE_LIMIT >= SZ_2M)
+ 
+ /* Default delay before (re)running the defrag worker, in milliseconds. */
++#ifdef CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MS
++#define XE_BO_DEFRAG_INTERVAL_MS		CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MS
++#else
+ #define XE_BO_DEFRAG_INTERVAL_MS		25
++#endif
+ 
+ /*
+  * Upper bound for the (exponentially backed off) defrag worker interval, in
+  * milliseconds, so repeated failures don't push the retry arbitrarily far out.
+  */
++#ifdef CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
++#define XE_BO_DEFRAG_INTERVAL_MAX_MS		CONFIG_DRM_XE_BO_DEFRAG_INTERVAL_MAX_MS
++#else
+ #define XE_BO_DEFRAG_INTERVAL_MAX_MS		15000	/* 15 seconds */
++#endif
+ 
+ static void xe_bo_defrag_worker(struct work_struct *w);
+ 
+@@ -1261,6 +1278,10 @@ static void xe_bo_defrag_fini(void *arg)
+  */
+ int xe_bo_defrag_init_early(struct xe_device *xe)
+ {
++	BUILD_BUG_ON(XE_BO_DEFRAG_INTERVAL_MS > XE_BO_DEFRAG_INTERVAL_MAX_MS);
++	BUILD_BUG_ON(XE_BO_DEFRAG_ENABLED &&
++		     !IS_ALIGNED(XE_BO_DEFRAG_SIZE_LIMIT, SZ_2M));
++
+ 	spin_lock_init(&xe->mem.defrag.lock);
+ 	INIT_LIST_HEAD(&xe->mem.defrag.list);
+ 	xe->mem.defrag.interval_ms = XE_BO_DEFRAG_INTERVAL_MS;
+@@ -1298,6 +1319,7 @@ static void xe_bo_defrag_schedule_locked(struct xe_device *xe, bool kick)
+ 	unsigned long delay;
+ 
+ 	lockdep_assert_held(&xe->mem.defrag.lock);
++	xe_assert(xe, XE_BO_DEFRAG_ENABLED);
+ 
+ 	if (xe->mem.defrag.suspended)
+ 		return;
+@@ -1406,6 +1428,8 @@ void xe_bo_defrag_kick(struct xe_device *xe)
+  * xe_bo_defrag_supported() - Whether background defragmentation is usable
+  * @xe: xe device instance
+  *
++ * Defragmentation is not supported if XE_BO_DEFRAG_SIZE_LIMIT is less than 2M.
++ *
+  * Defragmentation forces TTM moves that reallocate a BO's backing. On a VF
+  * platform that requires CCS save/restore this interacts badly with CCS
+  * metadata migration (which is currently broken for VF migration), so disable
+@@ -1416,7 +1440,7 @@ void xe_bo_defrag_kick(struct xe_device *xe)
+  */
+ static bool xe_bo_defrag_supported(struct xe_device *xe)
+ {
+-	return !IS_VF_CCS_NEEDED(xe);
++	return XE_BO_DEFRAG_ENABLED && !IS_VF_CCS_NEEDED(xe);
  }
  
-+/*
-+ * struct ttm_pool_alloc_iter - Working state for the __ttm_pool_alloc() loop
-+ *
-+ * Bundles the immutable inputs and the mutable per-order state that the
-+ * allocation phase helpers share, so the main loop reads as a short sequence
-+ * of named phases rather than one deeply nested block.
-+ */
-+struct ttm_pool_alloc_iter {
-+	/* Immutable for the duration of the allocation. */
-+	struct ttm_pool *pool;
-+	struct ttm_tt *tt;
-+	const struct ttm_operation_ctx *ctx;
-+	gfp_t gfp_flags;
-+
-+	/* Mutated as the loop walks the orders. */
-+	unsigned int order;
-+	enum ttm_caching page_caching;
-+	bool allow_pools;
-+};
-+
-+/*
-+ * Acquire a single page for the current order. Tries a same-order pool page,
-+ * then a fresh system allocation.
-+ *
-+ * Returns the page, or NULL on failure.
-+ */
-+static struct page *ttm_pool_iter_acquire_page(struct ttm_pool_alloc_iter *it)
-+{
-+	struct ttm_pool_type *pt;
-+	struct page *p;
-+
-+	/* Try to allocate a page from a pool if one exists. */
-+	pt = ttm_pool_select_type(it->pool, it->page_caching, it->order);
-+	if (pt && it->allow_pools) {
-+		p = ttm_pool_type_take(pt, ttm_pool_nid(it->pool));
-+		if (p)
-+			return p;
-+	}
-+
-+	/*
-+	 * If that fails or previously failed, allocate from system. Note that
-+	 * this also disallows additional pool allocations using write-back
-+	 * cached pools of the same order.
-+	 */
-+	it->page_caching = ttm_cached;
-+	it->allow_pools = false;
-+	return ttm_pool_alloc_page(it->pool, it->gfp_flags, it->order,
-+				   it->ctx->beneficial_reclaim_backoff);
-+}
-+
-+/*
-+ * The current order could not be satisfied. Lower it and retry. Chunks that end
-+ * up below the beneficial order are accounted as sub-optimal on commit.
-+ *
-+ * Returns 0 to retry the (lowered) order, or a negative errno.
-+ */
-+static int ttm_pool_iter_lower_order(struct ttm_pool_alloc_iter *it)
-+{
-+	if (!it->order)
-+		return -ENOMEM;
-+
-+	it->order--;
-+	it->page_caching = it->tt->caching;
-+	it->allow_pools = true;
-+
-+	return 0;
-+}
-+
- static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 			    const struct ttm_operation_ctx *ctx,
- 			    struct ttm_pool_alloc_state *alloc,
- 			    struct ttm_pool_tt_restore *restore)
+ static bool xe_bo_needs_defrag(struct xe_bo *bo)
+@@ -1452,6 +1476,7 @@ static void xe_bo_defrag_add(struct xe_bo *bo)
+ 
+ 	xe_bo_assert_held(bo);
+ 	xe_assert(xe, xe_bo_needs_defrag(bo));
++	xe_assert(xe, XE_BO_DEFRAG_ENABLED);
+ 
+ 	/*
+ 	 * Under the dma-resv lock only the dying-BO path in the worker can
+@@ -1491,6 +1516,9 @@ static void xe_bo_defrag_remove(struct xe_bo *bo)
  {
--	enum ttm_caching page_caching;
-+	struct ttm_pool_alloc_iter it = {
-+		.pool = pool,
-+		.tt = tt,
-+		.ctx = ctx,
-+		.page_caching = tt->caching,
-+		.allow_pools = true,
-+	};
- 	gfp_t gfp_flags = GFP_USER;
- 	pgoff_t caching_divide;
--	unsigned int order;
--	bool allow_pools;
- 	struct page *p;
- 	int r;
+ 	xe_bo_assert_held(bo);
  
-@@ -889,49 +961,28 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 	else
- 		gfp_flags |= GFP_HIGHUSER;
- 
--	page_caching = tt->caching;
--	allow_pools = true;
--	for (order = ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
--	     alloc->remaining_pages;
--	     order = ttm_pool_alloc_find_order(order, alloc)) {
--		struct ttm_pool_type *pt;
-+	it.gfp_flags = gfp_flags;
- 
--		/* First, try to allocate a page from a pool if one exists. */
--		p = NULL;
--		pt = ttm_pool_select_type(pool, page_caching, order);
--		if (pt && allow_pools)
--			p = ttm_pool_type_take(pt, ttm_pool_nid(pool));
--
--		/*
--		 * If that fails or previously failed, allocate from system.
--		 * Note that this also disallows additional pool allocations using
--		 * write-back cached pools of the same order. Consider removing
--		 * that behaviour.
--		 */
--		if (!p) {
--			page_caching = ttm_cached;
--			allow_pools = false;
--			p = ttm_pool_alloc_page(pool, gfp_flags, order,
--						ctx->beneficial_reclaim_backoff);
--		}
--		/* If that fails, lower the order if possible and retry. */
-+	for (it.order = ttm_pool_alloc_find_order(MAX_PAGE_ORDER, alloc);
-+	     alloc->remaining_pages;
-+	     it.order = ttm_pool_alloc_find_order(it.order, alloc)) {
-+		/* Acquire a page (pool / system) for this order. */
-+		p = ttm_pool_iter_acquire_page(&it);
- 		if (!p) {
--			if (order) {
--				--order;
--				page_caching = tt->caching;
--				allow_pools = true;
--				continue;
--			}
--			r = -ENOMEM;
--			goto error_free_all;
-+			r = ttm_pool_iter_lower_order(&it);
-+			if (r)
-+				goto error_free_all;
-+			continue;
- 		}
--		r = ttm_pool_page_allocated(pool, order, p, page_caching, alloc,
--					    restore);
++	if (!xe_bo_defrag_supported(xe_bo_device(bo)))
++		return;
 +
-+		r = ttm_pool_page_allocated(pool, it.order, p, it.page_caching,
-+					    alloc, restore);
- 		if (r)
- 			goto error_free_page;
+ 	if (list_empty(&bo->defrag_link))
+ 		return;
  
- 		if (ttm_pool_restore_valid(restore)) {
--			r = ttm_pool_restore_commit(restore, tt->backup, ctx, alloc);
-+			r = ttm_pool_restore_commit(restore, tt->backup, ctx,
-+						    alloc);
- 			if (r)
- 				goto error_free_all;
- 		}
-@@ -947,7 +998,7 @@ static int __ttm_pool_alloc(struct ttm_pool *pool, struct ttm_tt *tt,
- 	return 0;
+@@ -1510,6 +1538,9 @@ static void xe_bo_defrag_update(struct xe_bo *bo)
+ {
+ 	xe_bo_assert_held(bo);
  
- error_free_page:
--	ttm_pool_free_page(pool, page_caching, order, p, false);
-+	ttm_pool_free_page(pool, it.page_caching, it.order, p, false);
- 
- error_free_all:
- 	if (tt->restore)
++	if (!xe_bo_defrag_supported(xe_bo_device(bo)))
++		return;
++
+ 	if (xe_bo_needs_defrag(bo))
+ 		xe_bo_defrag_add(bo);
+ 	else
 -- 
 2.34.1
 
