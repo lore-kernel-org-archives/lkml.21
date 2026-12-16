@@ -1,80 +1,79 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797440754;
-	b=ouifvbmWdfBKitmFFFkaQgVlUV92aqZy9jjohOuj4CavHfP1zaJrdl+mjkBk05BOLNbB
-	 hHFIaVGSm4LJf/ju2zoWZXZdoXK+WEZSn17swgdv8FPKG8XZuvWmRm+5smEWWCE9Gp7w5
-	 zXs/AbnE/3pK7FcWjL0XLhhAIk8YXZ+sjUlPPtZ2IHtvX8AsegAnPUsmC7wsV/S3EnU6g
-	 MIAJb/l1FYkoNCFWSxqob94nXiUPI+UMmcTBdaz9huwjtB3DXgXHfRzPxkLtgk9RjDmm8
-	 jcz5vV9Z7NOMJb3ev94OQImSnixurfx+lyQK3I7HqpA+EssASivNxepej8C+s31Ctfg==
+	t=1797440766;
+	b=EC1RP3VBN+YcT063yLBdqX7JIXtQGDJPmXdzZ5A6yvkapZCeFiq5yohMcTUgc4sszgjI
+	 00wQgMC02Oil7XFF1oHkrFbMXJezkKSej9mKZSUoqN2j4GWYkFe63ALlurFnDanbt5tKD
+	 duYcah6qhZpYqFC8pVroXZP4NHn6XzqENx1sdkHgLCIpgBLE5Z/mNfXkl8E1ZthqAT+xQ
+	 xmV+3krwU6K8BpzE/vTklyVEuAd3kfJrqD2W+f0LIVeOR9Vz21ubtjj64c/BTwpo4Rrei
+	 r5Ys5XbEnYTFFgpZ3jBPDGvP8m6dwnplxlcRFCSzrUjpnxjDgw5eRNpYGouGMSc0U5w==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797440754;
-	h=Received:DKIM-Signature:Received:From:Subject:Date:Message-Id:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-B4-Tracking:
-	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
-	 X-Endpoint-Received:X-Original-From:Reply-To;
-	bh=X6xvcC60TqizNS4qMFJVMZMqRa5T5NWmpqjONmC6pIg=;
-	b=JG1QK992ukjoIYoZb6PO9juEJOEQY+jegjr/kGZz6ZjdF5Gb5Cfz2x1BRtjIEG1D1uhF
-	 hoJ4DoWWusAVPXMf1R25PD2wXYAQctuMnD6Twcvr8HT6srhaOrRW691qaxDtJpbWWgGqC
-	 Vsj6P/bUKOkHdWjRX8ZoX/jUJNUV210GOMKRU670DkUhSTN4uNhRqhlK8b9D8lbbFZtUs
-	 t2Et6yUKJ12i8age10nLGs0YA4y/D9LSwkP89N1oC3g7XOXuYXbP+Hfi2tGL9gq5y/Hu2
-	 dVHNHwmaVoAym2u8jpAGmnXG6TwKflbtwjj5JYlbdPBzMSBTbx7Mj/GKjLtmQM9Hjxw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797440766;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VtXu4nHHNVsdawejjygwQyRWb28bJXNEgpzp+GRVJFo=;
+	b=SlN46d785fzDzdn/TQLmjVu+HX5VLs179bJHSWzwuLLeJ2absqNC8WGKtiKt41LOIPdc
+	 tR76n3/hBYMKgJ8YZ4j8I+lbaFnhrDhuRZr1ROpsEfRTn81+a5df8MghgVL/kIfKGfhNR
+	 1SgxzdFJpOea86l2zTS7NbiZYAbgKwMzpiGvPn0xwQYDKtPN77Ymcx1j/qaGGOr/VxAgk
+	 0Po3ZK+SG5pbonON7u6XWr0eXrwyBiAV+kuHOIenSQwCTwMBgsDaJ3gK/7/2X71NB+5V1
+	 R3tTDeaY0qUm1SVPyRZOlUzH978cij/jj01k06cbaQ5uY5eGph24Xz7uD25kaxhtPqQ==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k309S01d;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUjuahMs;
 	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6F581606A31D;
-	Wed, 16 Dec 2026 17:05:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6B592606A331;
+	Wed, 16 Dec 2026 17:06:06 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=k309S01d
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PUjuahMs
 Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
 ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797440754;
-	b=maPUacqqZ5OJz2amBtf9/jEnggM+qstzu9E/5liTq+qbrr2X49kauWRq6VJN9K9Zh1y1
-	 EsM6hyKgy06xJQLtek22fQb/gAKpf6+/VCExJ1VuumVjXDFWPS87se676efjXNbST16YC
-	 /JGQN4IajTKc374eB/DyuY52QRhM6jMu+4mRmKjdVekkGhDRhLdJM/cO1bSksUm7k8OYU
-	 ShIRKd4H8juJa2gWOOsAA+QYcF0vrgnrfs1LL8G4Y18ens4/Y5SoqK5/sDC0J2kc3vQvM
-	 NF2dIJQI78UqWr22Bl7ofJBcV1dCvDrbdvIZlljXqNJfouXyiNpE9KYr27U5xSiKoHA==
+	t=1797440766;
+	b=1cVzj7Yi+mN8IUvuAIVIvrFx99FvQDrkbEwB6wiHBlPcLM93y3NHFmo/22/ev+A7bOdv
+	 ZIU1UWu2SMRL2fn7X/ebsSUq5G4N/2Uo1MayP4qLjlsSI0MiOjalkWfGLa4NWA77QHjms
+	 4wdOPfEVRKzZ8IHpMtGZL0rinYHrwqlrB05qalcpPCSpMV9595r0gpL5w5T+cu0R4HUjE
+	 QHQy8FOBqrTCe01tXC3OgXlbV6/rjjwlMEAq4MtZbrcYPdn8+aV1u8y/XAxt+zMbNLlay
+	 PRyAuXZuBfPPrgV0/j1OK8da3JonfchxKSkKWTUbGOsQIEGa7dWHofkByGwnB0J5GuQ==
 ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797440754;
-	h=DKIM-Signature:Received:From:Subject:Date:Message-Id:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:X-B4-Tracking:X-Change-ID:To:
-	 Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To;
-	bh=X6xvcC60TqizNS4qMFJVMZMqRa5T5NWmpqjONmC6pIg=;
-	b=KYgF6l2oe3WC8jAkJov1ZjOijGs6XnSjqU+5zJUM/ZC6MejjiASHe+P9Jvo7DtTQQgSL
-	 yMIEDBPWV7GQmoOzwlENY9mI2g/asyi5wjuZ5SAmXzmNfCT2iEkAid0fQ9ZI1kl2nzgAP
-	 X+0JBxYa/8ZfiyFC2SHhkAgfzx0cwVBx+lfPXEDe5tHTzwP+EiiKPkFAtsZHO9BH3xB58
-	 8UVvq/IMySzIPJtpRkwznMhR2SLnukmfEzacjkJG3LPqERhh+T7kNEKgensX0UGkBakJo
-	 SOyYaZ4C9xulDDHsyn72dY4vLWJ4Ymi8DQXuZF+3y6LPJLDppUQCF1hAUB3Ax8M+fhQ==
+	c=relaxed/relaxed; t=1797440766;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=VtXu4nHHNVsdawejjygwQyRWb28bJXNEgpzp+GRVJFo=;
+	b=0+jaus0aZvZe7Erv048+R+WAruByayeLxSKYAmQkND8fw6vObXNbB8POffaK/bIxUjoC
+	 GODZ2vIjYSSSSrmXKY8S/lZtB0k0lIaliiTI044+AaXB7FXIBvq5NihmnRny+gQ5zkbBQ
+	 r06TxEmT1X51CqFnG8n7pbj9tknRjR/rLvXdJyUEoudFEJGpmTNDbUOFZZtyj8ztt2kZi
+	 qjn7HoEY6O6fhDDxuOvgSJK7y4eYedK7FnHw1JMoC9Tw6cRztEQaFJQMYzeMtIf/9RFh7
+	 +qaRUgDkM9EBrtc/6M+JSS+5kTaPJVYJe1zz6Q8kSLRGBvPmF/bjKIJA5Xe2bgwSYAw==
 ARC-Authentication-Results: i=1; smtp.kernel.org; 
 	arc=none smtp.remote-ip=100.80.115.77
 Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id 7192E1F01562;
-	Wed, 16 Dec 2026 17:05:53 +0000 (UTC)
+	by smtp.kernel.org (Postfix) with ESMTPS id E14C91F0156E;
+	Wed, 16 Dec 2026 17:06:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797440753;
-	bh=X6xvcC60TqizNS4qMFJVMZMqRa5T5NWmpqjONmC6pIg=;
-	h=From:Subject:Date:To:Cc:Reply-To;
-	b=k309S01de71Qkvc93QSFdEPP7X6KavjKlfc8TIYqrIabjgyf8judp0DT2qJ5TxMhN
-	 YcAC6KGa8i7CoigiiEUbk0V2TwAtYcuhKycEMdvlxGUVZdOc/ecsvM99z9L84TsTdC
-	 a0NVnohQvGEWe8wrWsZQcMfL7uQ5cH2XFf5jWcnXj3+XDi8GH2YwM+BmUdCgAyT8U0
-	 boz7G0FuEuTXsNqdjlw2z7OvVWz0s3yMOaDY1sgpYXHAa5te1yoDs85IjxzHsoZmwG
-	 GolKOYq8aNjW01qjg6TERsjPkFVWbWGFOz1gxVr7dJyHX3P03yU255dlY7EJp87yjC
-	 3k7BATz6PjnDQ==
+	s=k20260515; t=1797440766;
+	bh=VtXu4nHHNVsdawejjygwQyRWb28bJXNEgpzp+GRVJFo=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=PUjuahMsD/SBdv/PCF9G+DmvI4NEbuEh5qeTmUr9ZBu1lYrWYCAZ5eHaGNAGvBpdX
+	 KEUgbVyzuhdlJ/8wef/+MD34WCd/zMIA4/Vry4/LVZR0e8f25bZw0x8MrAhnA/gw+6
+	 LimN7xmfK8bRfSHiLjdr/Hgz3MwJkKDlcOhYh7BFcGzKLbFThGxkCz0sKCEVNHh01n
+	 LzQQPAWFMd3rI0vQB/c/lt0SQYKk+BUqMd6CsM6SaH9v44lJjHnxUEYjBTZKiggI+C
+	 q161nm4xvlrCpbZPz+tx9VvqHD6BLGTtq73ZWFi0tUucP8kWf3rlBUWt0PllS7UlsO
+	 xwV+wlOposgrw==
 Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id C6A9C54825;
-	Wed, 16 Dec 2026 17:05:52 +0000 (UTC)
-From: Brien Oberstein via B4 Relay <devnull+coderbri.gmail.com@kernel.org>
-Subject: [PATCH net-next v2 0/2] net: ethernet: mtk_eth_soc: fix the PPE's
- flow accounting setup
-Date: Wed, 16 Dec 2026 12:05:52 -0500
-Message-Id: <20261216-mtk-ppe-mib-counting-v2-0-9c013ce46845@gmail.com>
+	by lkml.kernel.org (Postfix) with ESMTP id 70BF654813;
+	Wed, 16 Dec 2026 17:06:04 +0000 (UTC)
+From: Karp Arabachyan via B4 Relay <devnull+karpacho8.gmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 20:06:03 +0300
+Subject: [PATCH] pmdomain: mediatek: Release a partly set bus protection on
+ failure
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,79 +84,177 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-B4-Tracking: v=1; b=H4sIAAAAAAAC/32NQQqDMBBFryKz7pQkUpWueo/iQpOJDm0SSVKxi
- Hdv8ABdPh7//R0SRaYE92qHSCsnDr6AulSg58FPhGwKgxKqkUpKdPmFy0LoeEQdPj6zn/Cmu64
- 21NrWNFCmSyTL25l9gqeMnrYMfTEzpxzi9/xb5en/p1eJAsmoUQjbWKvrx+QGfl91cNAfx/EDE
- 1YB08IAAAA=
-X-Change-ID: 20261211-mtk-ppe-mib-counting-5c883de7f7d6
-To: Felix Fietkau <nbd@nbd.name>, Lorenzo Bianconi <lorenzo@kernel.org>, 
- Andrew Lunn <andrew+netdev@lunn.ch>, 
- "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+Message-Id: <20261216-mtk-pm-bus-prot-undo-v1-1-fba03880589d@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/yXMQQrCMBBA0auUWTvQDJJSryIu0mbUaWkSMokIp
+ Xc36vIt/t9BOQsrXLodMr9EJYYGc+pgfrrwYBTfDNSTNWQsbmXFtOFUFVOOBWvwEckPNNrz4Bw
+ TtDRlvsv7t73e/tY6LTyX7wuO4wM4Su7MeAAAAA==
+X-Change-ID: 20261216-mtk-pm-bus-prot-undo-2d729647aae2
+To: Ulf Hansson <ulfh@kernel.org>, 
  Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Daniel Golle <daniel@makrotopia.org>
-Cc: netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>
+Cc: linux-pm@vger.kernel.org, linux-kernel@vger.kernel.org, 
  linux-arm-kernel@lists.infradead.org, linux-mediatek@lists.infradead.org, 
- Brien Oberstein <coderbri@gmail.com>
-X-Mailer: b4 0.14.3
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797440752; l=2088;
- i=coderbri@gmail.com; h=from:subject:message-id;
- bh=wqUtqkZN1TvqWFKZbCH4YQGhsN/ddk0RoDUq2iTfWcM=;
- b=Dj2ku4JuuDK33J+cv6uKVnW2irZ8eYdg1KVGIeagtoZuD90FPPLDSDYOMqHjnV8G+ujxOFdCe
- MIO0ykiXp+WAcXTRvTLEqX0K82KIAlQ4ruY9gbrF177dHxpahZEk3sT
-X-Developer-Key: i=coderbri@gmail.com; a=ed25519;
- pk=21O24+mkya41Nqc3fL/I1otkl/+rxkd8PN7Bikxqfh0=
-X-Endpoint-Received: by B4 Relay for coderbri@gmail.com/default with
- auth_id=1844
-X-Original-From: Brien Oberstein <coderbri@gmail.com>
-Reply-To: coderbri@gmail.com
+ Karp Arabachyan <karpacho8@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797440763; l=5485;
+ i=karpacho8@gmail.com; s=20261214; h=from:subject:message-id;
+ bh=btQ4G0Au/S1H2HLfj9I4gPlEr3I5RZIMrmbnRGqe7kQ=;
+ b=HXlvFKoG2EX+PhM9wea1rqWtxyJWAzM54RY9Zriq5he9fPPJBjpt4Gj4ISVoH3V7qGCt6Age+
+ FxfGK7LuM0EA5I5rsEKXZzHS5T4RBu4RRY9Mh5yb2FMGia7UNDjD8UJ
+X-Developer-Key: i=karpacho8@gmail.com; a=ed25519;
+ pk=isAeDsLzAggQuxLMx36bYb1MGG32Hqe0nigmU/noZRY=
+X-Endpoint-Received: by B4 Relay for karpacho8@gmail.com/20261214 with
+ auth_id=1881
+X-Original-From: Karp Arabachyan <karpacho8@gmail.com>
+Reply-To: karpacho8@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Two fixes to how mtk_eth_soc sets up the PPE's per-flow counters (MIB),
-both dating from the commit that added them, 3fbe4d8c0e53 ("net:
-ethernet: mtk_eth_soc: ppe: add support for flow accounting").
+From: Karp Arabachyan <karpacho8@gmail.com>
 
-Patch 1 turns on the MIB counter cache, which mtk_ppe_start() means to
-enable but leaves off, and turns it off again in mtk_ppe_stop(). On
-MT7986 that takes about 150 ns off each packet the PPE forwards.
+A domain's power-off sets its bus protection step by step and waits for
+each step to be acknowledged. When an acknowledge does not come,
+scpsys_bus_protect_enable() returns the error and leaves set what it
+has set so far, the failed step included. The power-off fails and genpd
+keeps the domain on, but with its bus closed; since genpd counts the
+domain as on, no power-on comes to release it, and its devices stall
+at their next bus access.
 
-Patch 2 sets an entry's MIB counting bit before the write that binds the
-entry rather than after it, so no packet forwarded by a newly bound
-entry goes uncounted. That race has not been seen.
+Release the failed step and the ones set before it, in reverse order,
+and log it. The release is not waited for: if it is not acknowledged
+either, there is nothing more to undo.
 
-Neither has a user-visible effect beyond patch 1's latency, hence
-net-next. Both were found by an AI coding assistant (Claude) comparing
-this driver with MediaTek's SDK driver, and the patches and their
-messages were written with it. Each patch says how it was tested.
+Fixes: 916d6d71ba56 ("soc: mediatek: pm-domains: Add bus protection protocol")
+Signed-off-by: Karp Arabachyan <karpacho8@gmail.com>
+---
+Found on a Samsung Galaxy A13 (SM-A137F, MT6768), with MT6768 power
+domain data from my port, which is not upstream: one step of the camera
+domain's bus protection was never acknowledged, the domain stayed on
+with its bus closed, and the camera's DMA stalled at its first request.
+
+Rebased onto next-20261214, builds without new warnings with W=1
+(arm64), passes checkpatch --strict.
+
+How this patch was made: the fix comes from my port of Linux to this
+phone, whose code Claude (an AI coding assistant by Anthropic) and I
+write together. I decided what to fix and how, and tested the fix on
+the phone. The version posted here is Claude's work: Claude brought it
+to upstream standards, rebased it onto linux-next, found the commit
+that introduced the stepwise bus protection and wrote this message. I
+have read the code and I am responsible for it.
+---
+ drivers/pmdomain/mediatek/mtk-pm-domains.c | 61 ++++++++++++++++++++++++------
+ 1 file changed, 49 insertions(+), 12 deletions(-)
+
+diff --git a/drivers/pmdomain/mediatek/mtk-pm-domains.c b/drivers/pmdomain/mediatek/mtk-pm-domains.c
+index 6ec77ed0d..6d448dcaf 100644
+--- a/drivers/pmdomain/mediatek/mtk-pm-domains.c
++++ b/drivers/pmdomain/mediatek/mtk-pm-domains.c
+@@ -214,6 +214,23 @@ static struct regmap *scpsys_bus_protect_get_sta_regmap(struct scpsys_domain *pd
+ 	return scpsys->bus_prot[block_idx];
+ }
+ 
++static void scpsys_bus_protect_write(struct regmap *regmap,
++				     const struct scpsys_bus_prot_data *bpd,
++				     bool set)
++{
++	u32 mask = bpd->bus_prot_set_clr_mask;
++
++	if (bpd->flags & BUS_PROT_REG_UPDATE) {
++		if (set)
++			regmap_set_bits(regmap, bpd->bus_prot_set, mask);
++		else
++			regmap_clear_bits(regmap, bpd->bus_prot_clr, mask);
++	} else {
++		regmap_write(regmap, set ? bpd->bus_prot_set : bpd->bus_prot_clr,
++			     mask);
++	}
++}
++
+ static int scpsys_bus_protect_clear(struct scpsys_domain *pd,
+ 				    const struct scpsys_bus_prot_data *bpd)
+ {
+@@ -225,10 +242,7 @@ static int scpsys_bus_protect_clear(struct scpsys_domain *pd,
+ 
+ 	expected_ack = (bpd->bus_prot_sta_block == BUS_PROT_BLOCK_INFRA_NAO ? sta_mask : 0);
+ 
+-	if (bpd->flags & BUS_PROT_REG_UPDATE)
+-		regmap_clear_bits(regmap, bpd->bus_prot_clr, bpd->bus_prot_set_clr_mask);
+-	else
+-		regmap_write(regmap, bpd->bus_prot_clr, bpd->bus_prot_set_clr_mask);
++	scpsys_bus_protect_write(regmap, bpd, false);
+ 
+ 	if (bpd->flags & BUS_PROT_IGNORE_CLR_ACK)
+ 		return 0;
+@@ -246,10 +260,7 @@ static int scpsys_bus_protect_set(struct scpsys_domain *pd,
+ 	u32 sta_mask = bpd->bus_prot_sta_mask;
+ 	u32 val;
+ 
+-	if (bpd->flags & BUS_PROT_REG_UPDATE)
+-		regmap_set_bits(regmap, bpd->bus_prot_set, bpd->bus_prot_set_clr_mask);
+-	else
+-		regmap_write(regmap, bpd->bus_prot_set, bpd->bus_prot_set_clr_mask);
++	scpsys_bus_protect_write(regmap, bpd, true);
+ 
+ 	return regmap_read_poll_timeout(sta_regmap, bpd->bus_prot_sta,
+ 					val, (val & sta_mask) == sta_mask,
+@@ -258,9 +269,11 @@ static int scpsys_bus_protect_set(struct scpsys_domain *pd,
+ 
+ static int scpsys_bus_protect_enable(struct scpsys_domain *pd, u8 flags)
+ {
+-	for (int i = 0; i < SPM_MAX_BUS_PROT_DATA; i++) {
+-		const struct scpsys_bus_prot_data *bpd = &pd->data->bp_cfg[i];
+-		int ret;
++	const struct scpsys_bus_prot_data *bpd;
++	int i, ret;
++
++	for (i = 0; i < SPM_MAX_BUS_PROT_DATA; i++) {
++		bpd = &pd->data->bp_cfg[i];
+ 
+ 		if (!bpd->bus_prot_set_clr_mask)
+ 			break;
+@@ -274,10 +287,34 @@ static int scpsys_bus_protect_enable(struct scpsys_domain *pd, u8 flags)
+ 		else
+ 			ret = scpsys_bus_protect_set(pd, bpd);
+ 		if (ret)
+-			return ret;
++			goto err_release;
+ 	}
+ 
+ 	return 0;
++
++err_release:
++	/*
++	 * A domain whose power-off fails stays on for genpd, so it must stay
++	 * usable: release the step that was not acknowledged and the ones
++	 * set before it, in reverse order. The release is not waited for:
++	 * if it is not acknowledged either, there is nothing more to undo.
++	 */
++	dev_err_ratelimited(pd->scpsys->dev,
++			    "%s: bus protection step %d not acknowledged (%d), released\n",
++			    pd->genpd.name, i, ret);
++
++	for (; i >= 0; i--) {
++		bpd = &pd->data->bp_cfg[i];
++
++		if ((bpd->flags & BUS_PROT_IGNORE_SUBCLK) !=
++		    (flags & BUS_PROT_IGNORE_SUBCLK))
++			continue;
++
++		scpsys_bus_protect_write(scpsys_bus_protect_get_regmap(pd, bpd), bpd,
++					 bpd->flags & BUS_PROT_INVERTED);
++	}
++
++	return ret;
+ }
+ 
+ static int scpsys_bus_protect_disable(struct scpsys_domain *pd, u8 flags)
 
 ---
-Changes in v2:
-- Patch 2: set the counting bit in the entry before it is copied into
-  the table, so ib2 is found from the new entry's packet type and not
-  from the type of the slot's previous entry (Sashiko).
-- Patch 1: turn the cache off in mtk_ppe_stop(), waiting for the
-  write-back the hardware runs as it turns off, so no count is left in
-  it across a stop or over a freed table (Sashiko). It is turned off
-  before the PPE is disabled: the write-back finishes only while the PPE
-  is enabled.
-- Patch 1: drop the MT7629 paragraph. This driver sets up no PPE there,
-  so the patch does not reach it (Sashiko).
-- Link to v1: https://lore.kernel.org/r/20261211-mtk-ppe-mib-counting-v1-0-ed2b00f6ffc3@gmail.com
-
----
-Brien Oberstein (2):
-      net: ethernet: mtk_eth_soc: enable the PPE MIB cache
-      net: ethernet: mtk_eth_soc: set MIB counting before a PPE entry binds
-
- drivers/net/ethernet/mediatek/mtk_ppe.c | 26 +++++++++++++++++++-------
- 1 file changed, 19 insertions(+), 7 deletions(-)
----
-base-commit: 1d68037c9a04535d3cd58aec346a2a9bdb680584
-change-id: 20261211-mtk-ppe-mib-counting-5c883de7f7d6
+base-commit: 18bc3012f24ca15c0650f707cbaf55e49d3d64f8
+change-id: 20261216-mtk-pm-bus-prot-undo-2d729647aae2
 
 Best regards,
--- 
-Brien Oberstein <coderbri@gmail.com>
+--  
+Karp Arabachyan <karpacho8@gmail.com>
 
 
