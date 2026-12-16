@@ -1,50 +1,90 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=81.19.78.5
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.42.203.116
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797416113;
-	b=4pW9We7pkpCoC7iW49nySH68H1kQlYpVqptO8zEerldBunVKQOnHV1T2db9tfi5sLEIe
-	 udOEUPMia2ojf2UTrqQM/1/EHd1fDfgJ5JeHZOYJgwMf5SBRnxWLzqZiRouaUzBTZHXb+
-	 Buw9e8aAER+LXtywF2wmRWDHlbwRLTAkcc9jj9p1P46LgJwRTJH1G87PXvil5J5zXMFHV
-	 v2oInnaAHC8c24sTMoHP/8WCp84uG9+w+2J7hN6DZPBQ5Wmvh/wkkTz+KkHGIAoQpnRKx
-	 ecOwMUl9ScopOzIe1esw4PA5TsdLHBYIB9V38IBz3at7s6X06JNGrWIPN//QxxN5eVA==
+	t=1797416146;
+	b=XQWvyRWkQVhJvHKzKt7yiQ51igDrLKVTm2VAc1JBDiB3DvVmy/NJvhaEhQAzFCqY1xHu
+	 DLTUB2x2lhQEXg+4q1c3lT0frHsLAgyLLgFTzeGbnHbfiKacrJBZajrOch8kC9E3dNo2R
+	 nOBeqzEJIa+PvhkDBiEGgW82T6Y2pZHh27XPB0IsELd+YCXHvnlN+6lTXCqPolKXVdU/4
+	 X6ASUzHrfVpcP6M41ztPl7FbB7cRIm2hJ3Qwpdqz6tOPE2pJZ2sAltAPBgriAMN1RKTtO
+	 UtOCwQnfXy/3rChoWn6UvHSFZgO/tXGw/KrXXCYaL75vcv/1+4YbgEcdYR5x9SUc2KA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797416113;
-	h=DMARC-Filter:Received:DKIM-Signature:Message-ID:Date:MIME-Version:
-	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=lMyaBeJmB6mxBs5Cp0LrRp6WC1CeDqXqt1Dhe9jgKXo=;
-	b=jxwPpAqO1fKSUZfGuhRhsTv3Wz2mVaB5qq6pvnLOOQVQiS/3XiJfri9r3lCEl7vN7FVl
-	 hrUyjviv688BkkLkfZs5rrxMZOHx+S7BaHDmtBV4CBlGtSupRUjNKkRFR4uMMhEj+q0D6
-	 8nrTLoVueyVvfHKKQroit7utpNb3O+hSyPbevsrP8/hDZ31KE4uL0pYfxJ5FS4d/bSs3x
-	 e1QrDpiy1/g/oCAloFmqMxx+yQMfa0xr2o+aG5gLzkO92/h0C7x52EIxxKpNctHBP4xCg
-	 uKctZa0XZLpekh4IlWhSVr4zGTvmVRka3puMoIdlMxtTG8kRYVZKMT4iA0LdmJm3K5g==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797416146;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy;
+	bh=79TjJuNXSQVotq41ed3oYfHi1MYWbKe6f41J2iffid4=;
+	b=Ven7ixqcApA1xqy6eVe6AyHcHo3Low3Xh9cYRP/VXkapUyjN50hH8aSnpadqGsr5SSjW
+	 78CdvcgKHcZvtLi8/6as8oxsw5upL5L76dtFuGP9nn7Ub6LNKYxwUh1REkJ+W2atftvdg
+	 qVLFAW8ynSrmU2zCjddMutcVjEM1H1ZeJOinkOrOtoIlZwbTeb3osCjqFC/5l+ZGcSdBJ
+	 ZVaP1r93oVsDU7EpzBR5UwBlPAua1MfDpAcqey+WOrRsBTdhKLDsMcgUedtgO13In09v9
+	 9puiD+Q4pABz59wSdqBa1bc7H3Tt4/rE9JL1q4ROwE6EeMBN+6DyIwznona4rQFYGRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=rambler.ru;
-	spf=pass smtp.mailfrom=rambler.ru;
-	dkim=pass header.d=rambler.ru header.i=@rambler.ru header.a=rsa-sha256 header.s=mail header.b="AOZea/jz";
-	arc=none smtp.remote-ip=81.19.78.5
-Received: from carlos102.mail.rambler.ru (carlos102.mail.rambler.ru [81.19.78.5])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=amazon.com;
+	spf=pass smtp.mailfrom=amazon.de;
+	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=LNV2xMPx;
+	arc=none smtp.remote-ip=52.42.203.116
+Received: from pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.42.203.116])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F3D0F606A695;
-	Wed, 16 Dec 2026 10:15:11 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F3D0F606A695
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=rambler.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rambler.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 459D1606A320;
+	Wed, 16 Dec 2026 10:15:46 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 459D1606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=rambler.ru header.i=@rambler.ru header.a=rsa-sha256 header.s=mail header.b=AOZea/jz
-Received: from localhost (localhost [127.0.0.1])
-	(Authenticated sender: minimumlaw@rambler.ru)
-	by carlos102.mail.rambler.ru (Postfix) with ESMTPA id D05A633059A0;
-	Wed, 16 Dec 2026 13:15:03 +0300 (MSK)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=rambler.ru; s=mail;
-	t=1797416104; bh=lMyaBeJmB6mxBs5Cp0LrRp6WC1CeDqXqt1Dhe9jgKXo=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=AOZea/jzC0ceOijiHvaXfplnSWEBckDWQiPXfU5Sk9HXwugRNU5G/otTpQY/pQh5c
-	 DV7lkj5kJCX4e4Gu9YXcpSTyZVbHdZE3nO+BA3qaD8c965xBxMPpvZ9/pSxdRErbOO
-	 iV+z0NYxL91ScYy1U2H/Urf4+amwisX77mr8Z7Ds=
-Message-ID: <26f99fad-d71c-4389-bb1d-a46a860d8072@rambler.ru>
-Date: Wed, 16 Dec 2026 13:15:02 +0300
+	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=LNV2xMPx
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
+  t=1797416146; x=1828952146;
+  h=from:to:cc:subject:date:message-id:in-reply-to:
+   references:mime-version:content-transfer-encoding;
+  bh=79TjJuNXSQVotq41ed3oYfHi1MYWbKe6f41J2iffid4=;
+  b=LNV2xMPxxnfLy5J/1ZcWfPNv0vr8zEvFnfgQft8C+Ckig+zSgXmlUn/G
+   hpbf8N3gRiGOLOpGd3m0JGsdmJm06+dNxQFw+AhV8WE4XDINjcE/h+3Gw
+   daSDa+Xp4zcDCRAz51OVYFtnVWuq3HpGPktowwdJLK4Ldikg6gzRw1uuY
+   j5yJE6DPe0cllGIj9Z81aacz1QBbZDXlKRdnjIBCqSD5R+y8azTO3shyZ
+   B4O6ycFLx89F77G6+flV7f2h3jLO37ahNfTlwx5PJAVQMOkJ5Yu1pRyrg
+   2SPSh+qYytOsU9SQ3ERuJ+1oYjk7sd00FBg9u55wVDdWV6ZFKH/pR5K0s
+   A==;
+X-CSE-ConnectionGUID: N4YyIG14SryM4Nw25Bxatg==
+X-CSE-MsgGUID: hfUgQjmrTV2N+5mtQvET8w==
+X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
+   d="scan'208";a="37165223"
+Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
+  by internal-pdx-out-008.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:15:45 +0000
+Received: from EX19MTAUWC001.ant.amazon.com [205.251.233.105:30820]
+ by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.26.220:2525] with esmtp (Farcaster)
+ id 948ab749-273e-470a-8dfb-9f864ae9f103; Wed, 16 Dec 2026 10:15:45 +0000 (UTC)
+X-Farcaster-Flow-ID: 948ab749-273e-470a-8dfb-9f864ae9f103
+Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
+ EX19MTAUWC001.ant.amazon.com (10.250.64.174) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:15:45 +0000
+Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
+ EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
+ (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
+ Wed, 16 Dec 2026 10:15:41 +0000
+From: Alexander Graf <graf@amazon.com>
+To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
+	<arnd@arndb.de>
+CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
+	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
+	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
+	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
+ Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
+	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
+	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
+	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
+	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
+Subject: [PATCH v2 34/40] nitro_enclaves: Pass on the Nitro Sandbox launch flags
+Date: Wed, 16 Dec 2026 09:55:10 +0000
+Message-ID: <fbbbf4a661bd778b84c5c07062a6af9b5f1d55bd.1797067768.git.graf@amazon.com>
+X-Mailer: git-send-email 2.47.1
+In-Reply-To: <cover.1797062402.git.graf@amazon.com>
+References: <cover.1797062402.git.graf@amazon.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -54,93 +94,111 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] media: rockchip: rkcif: fix yuv422 packed capture support
- for rk3588
-To: Michael Riesch <michael.riesch@collabora.com>,
- Gerald Loacker <gerald.loacker@wolfvision.net>,
- Mehdi Djait <mehdi.djait@linux.intel.com>,
- Mauro Carvalho Chehab <mchehab@kernel.org>, Heiko Stuebner
- <heiko@sntech.de>, Sakari Ailus <sakari.ailus@linux.intel.com>
-Cc: Collabora Kernel Team <kernel@collabora.com>,
- linux-media@vger.kernel.org, linux-arm-kernel@lists.infradead.org,
- linux-rockchip@lists.infradead.org, linux-kernel@vger.kernel.org,
- stable@kernel.org
-References: <20261215-rkcif-yuv422-v1-1-412b92463e8f@collabora.com>
-Content-Language: en-US
-From: "Alex A. Mihaylov" <minimumlaw@rambler.ru>
-In-Reply-To: <20261215-rkcif-yuv422-v1-1-412b92463e8f@collabora.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
 Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: EX19D031UWC001.ant.amazon.com (10.13.139.241) To
+ EX19D001UWA001.ant.amazon.com (10.13.138.214)
 
-Hi Michael, Gerald,
+Nitro Sandboxes support multiple flags to enable or disable particular
+bits of functionality. These bits are typically in sync with the EIF file
+and need to get set already on slot creation, not only when we start the
+sandbox.
 
-Thank you for the patch! I tested it on an RK3568-based board with an
-ADV7280-M (MIPI CSI-2 YUV422 8-bit) source.
+Add definitions for the first batch of launch flags and make sure user
+space can only set known flags:
 
-Unfortunately, this patch introduces a regression on RK3568: while frames
-are still being captured, only the left half of each frame is filled by DMA
-and the right half remains empty (green in YUV).
+NE_ENCLAVE_PCIE_VSOCK_MODE - Parent may add one single vsock device
+NE_ENCLAVE_PCIE_VIRTIO_MODE - Parent may add (almost) any virtio device
+NE_ENCLAVE_PCIE_NUMA_MODE - Slot may span multiple NUMA nodes
 
-The reason is in rkcif_mipi_start_streaming():
+Signed-off-by: Alexander Graf <graf@amazon.com>
+---
+ drivers/virt/nitro_enclaves/ne_misc_dev.c |  2 +-
+ drivers/virt/nitro_enclaves/ne_misc_dev.h |  8 +++++
+ include/uapi/linux/nitro_enclaves.h       | 38 +++++++++++++++++++++++
+ 3 files changed, 47 insertions(+), 1 deletion(-)
 
-     if (active_out_fmt->mipi.type == RKCIF_MIPI_TYPE_RAW8)
-         ctrl1 = RKCIF_XY_COORD(width * (active_out_fmt->depth / 8), 
-height);
-     else
-         ctrl1 = RKCIF_XY_COORD(width, height);
+diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.c b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+index e62c696afac55..1b06d8a6097dc 100644
+--- a/drivers/virt/nitro_enclaves/ne_misc_dev.c
++++ b/drivers/virt/nitro_enclaves/ne_misc_dev.c
+@@ -3550,7 +3550,7 @@ static int ne_create_vm_ioctl(struct ne_pci_dev *ne_pci_dev, u64 flags,
+ 	int rc = -EINVAL;
+ 	struct slot_alloc_req slot_alloc_req = {};
+ 
+-	if (flags & ~(u64)NE_ENCLAVE_PCIE_MODE) {
++	if (flags & ~(u64)NE_ENCLAVE_FLAG_VALID_MASK) {
+ 		dev_err_ratelimited(ne_misc_dev.this_device,
+ 				    "Unknown launch flag bit set 0x%llx\n", flags);
+ 
+diff --git a/drivers/virt/nitro_enclaves/ne_misc_dev.h b/drivers/virt/nitro_enclaves/ne_misc_dev.h
+index 6137aa9ea74e5..bdcda83791f97 100644
+--- a/drivers/virt/nitro_enclaves/ne_misc_dev.h
++++ b/drivers/virt/nitro_enclaves/ne_misc_dev.h
+@@ -19,6 +19,14 @@
+ 
+ #include "ne_pci_dev.h"
+ 
++/*
++ * NE_ENCLAVE_FLAG_VALID_MASK - Every launch flag this kernel passes on.
++ */
++#define NE_ENCLAVE_FLAG_VALID_MASK	(NE_ENCLAVE_PCIE_MODE | \
++					 NE_ENCLAVE_PCIE_VSOCK_MODE | \
++					 NE_ENCLAVE_PCIE_VIRTIO_MODE | \
++					 NE_ENCLAVE_PCIE_NUMA_MODE)
++
+ struct cma;
+ 
+ /**
+diff --git a/include/uapi/linux/nitro_enclaves.h b/include/uapi/linux/nitro_enclaves.h
+index 0c7123e8be231..b5545365b4289 100644
+--- a/include/uapi/linux/nitro_enclaves.h
++++ b/include/uapi/linux/nitro_enclaves.h
+@@ -58,6 +58,44 @@
+  */
+ #define NE_ENCLAVE_PCIE_MODE		(1u << 6)
+ 
++/**
++ * NE_ENCLAVE_PCIE_VSOCK_MODE - Allocate a slot whose PCIe bus holds one
++ *				virtio-vsock device, attached before the enclave
++ *				starts. Requires NE_ENCLAVE_PCIE_MODE and
++ *				excludes NE_ENCLAVE_PCIE_VIRTIO_MODE.
++ */
++#define NE_ENCLAVE_PCIE_VSOCK_MODE	(1u << 7)
++
++/**
++ * NE_ENCLAVE_PCIE_VIRTIO_MODE - Allocate a slot whose PCIe bus takes any
++ *				 virtio device type %NE_ADD_DEVICE offers it.
++ *				 Requires NE_ENCLAVE_PCIE_MODE and excludes
++ *				 NE_ENCLAVE_PCIE_VSOCK_MODE.
++ */
++#define NE_ENCLAVE_PCIE_VIRTIO_MODE	(1u << 9)
++
++/**
++ * NE_ENCLAVE_PCIE_NUMA_MODE - Allocate a slot whose memory and vCPUs may come
++ *			       from more than one host NUMA node. Without it the
++ *			       hypervisor refuses a slot that would straddle a
++ *			       node boundary. Requires NE_ENCLAVE_PCIE_MODE.
++ */
++#define NE_ENCLAVE_PCIE_NUMA_MODE	(1u << 13)
++
++/**
++ * NE_ENCLAVE_FLAG_UNMATCHED_MASK - The launch flags the hypervisor does not
++ *				    enumerate. It answers for them when a slot is
++ *				    allocated with them and not before.
++ */
++#define NE_ENCLAVE_FLAG_UNMATCHED_MASK	(0x003fu)
++
++/**
++ * NE_ENCLAVE_FLAG_MATCHED_MASK - The launch flags the hypervisor enumerates.
++ *				  It answers for them before a slot is
++ *				  allocated with them.
++ */
++#define NE_ENCLAVE_FLAG_MATCHED_MASK	(0xffc0u)
++
+ /**
+  * struct ne_create_vm_args - NE_CREATE_VM2 argument (in / out).
+  * @flags:	Launch flags (in). Flags select properties of the
+-- 
+2.47.1
 
-On RK3588, setting PARSE(0x4) and WRDDR(0x2) in MIPI_CTRL0 makes hardware
-treat CTRL1 width in pixels. However, on RK3568, rkcif_rk3568_mipi_ctrl0()
-has no special handling for RKCIF_MIPI_TYPE_YUV422_PACKET (it falls back
-to WRDDR(0x0), i.e. raw byte mode), so RK3568 MIPI_CTRL1 still expects the
-line width in bytes (width * 2 for YUV422 8-bit). With .type changed from
-RKCIF_MIPI_TYPE_RAW8 to RKCIF_MIPI_TYPE_YUV422_PACKET, CTRL1 gets programmed
-with `width` instead of `width * 2`, truncating every line in half.
-
-Also, on RK3568, MIPI_CTRL0 has RK3568_MIPI_CTRL0_UV_SWAP_EN (BIT(7)) which
-can swap U/V bytes (e.g. UYVY <-> VYUY or YUYV <-> YVYU), though it cannot
-do full Y/C byte-swapping like RK3588.
-
-Could you please keep the byte-width calculation in CTRL1 for RK3568 (or
-handle RKCIF_MIPI_TYPE_YUV422_PACKET appropriately for RK3568)? I will be
-happy to test v2 on RK3568.
-
-Best regards,
-Alex A. Mihaylov
-
-15.12.2026 17:36, Michael Riesch пишет:
-> From: Gerald Loacker <gerald.loacker@wolfvision.net>
->
-> All the YUV422 packed formats (YUYV/UYVY/YVYU/VYUY) are incorrectly mapped
-> to RKCIF_MIPI_TYPE_RAW8, resulting in corrupted data.
->
-> Introduce a YUV422 packet type and an enum that represents the order of the
-> components, and fix the definition of the MIPI capture formats. The YUV
-> input order is known to be UYVY as per MIPI CSI-2 standard (data type
-> 0x1E). Then, implement the correct CTRL0 register content generation for
-> the RK3588.
->
-> Fixes: 2175323fdf82 ("media: rockchip: rkcif: add support for rk3588 vicap mipi capture")
-> Cc: stable@kernel.org
-> Signed-off-by: Gerald Loacker <gerald.loacker@wolfvision.net>
-> [cleaned up for submission]
-> Signed-off-by: Michael Riesch <michael.riesch@collabora.com>
-> ---
-> Tested on a custom RK3588 board with a Lontium LT6911GXD DP-to-CSI2 bridge
-> as companion chip.
-> ---
->   .../platform/rockchip/rkcif/rkcif-capture-mipi.c     | 20 ++++++++++++++++----
->   drivers/media/platform/rockchip/rkcif/rkcif-common.h |  9 +++++++++
->   2 files changed, 25 insertions(+), 4 deletions(-)
->
-> ...
->
-> ---
-> base-commit: fe39b5f0500489dd8ee38ba4ad149ce3d081f4fa
-> base-tree: https://gitlab.freedesktop.org/linux-media/media-committers.git next
-> change-id: 20261215-rkcif-yuv422-fc0ff4fd4b5a
->
-> Best regards,
-> --
-> Michael Riesch <michael.riesch@collabora.com>
