@@ -1,69 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=31.44.14.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797428730;
-	b=O4X0YDP/0KmLJMcSNf4io8jxS1kwgIA30JVGzQXQjYj6kWDz2rkKcpWiyYoRz6lkfSAV
-	 9tr1e4UcNBEgBqqxkfqs339WNKMUmxkaWLElmdtFEgWsHfG0zkH/ETXV4QitPrI48hHCd
-	 NJYxGiXH8ZZSjFKmh7ricNhzlhMzBjuKS6fWqqHtecU1JPQ4g+2qbav0dMOaD1PvmSXoB
-	 xHYbVxPK0wK3feey9iMaIGQs3xAi42sGZTCnJfpGZC7rmnWHYIFnH7D5ffSx1lT5F6fAY
-	 AxYG1XD/z5ACuFMNlpsAnO09+WQFVSd81aMGZUiitj68GKuCIQxeMxPlgzp6EGaYkMA==
+	t=1797428749;
+	b=xWRn1YmLWzgisgN7RfaZ8rxOKc6ttcg2rCBPFQ6Dm9TehhvuVB/lpiFfwCwAS5c7o5lz
+	 qNOtFbT5cSSZcs3kCLVYfkwyxV8yCGkLWC3Y1ACIPr2x00Rcx3fReCtVi6yFYhfKzQCYm
+	 fhO6pJIvEVFlZR1+7NtjjLpU4Wd6P+YQbRBFlbOvy/6U0nCfX5eOYih5CGI8jW9LGmYG5
+	 pVou8P6bJGWBAJxs+Oiq5Bst91f5W/+O928Wu/oJxIiplsMl5Rce1yISNjlNFPaa8ZOqa
+	 vQf3EKur1wJboWqrQZ7RZb76baXU3U+Te9v8JmHRLbb+74uiPthUV4HrTpvjrhc+yww==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797428730;
-	h=DMARC-Filter:Received:Received:X-Yandex-Fwd:DKIM-Signature:From:To:
-	 Cc:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding;
-	bh=XKTH5npkiIAHRQOgQr1wxp8DqxB8jgcOJtTZ0I0Zaps=;
-	b=iVPaE7Uq5MhhzDonr2tsJ0GjF/5LQLZZxg1YrgFZXZMxqV93qoBH+SlgcRB7vmK+nce6
-	 WegJowpyJxZ58oTJvj53mWim0RA54ZI5/jXR4+VfwnrfLVoxAL6Q/qzul71SPOytwfcnZ
-	 eC4CO87RqelI90CwWqq8/jHnqA6APPV6SO0/oUVLhaaeGT/aT43a1twZ8XP9nOWbezY4X
-	 yUndrjyvrJd8dzPiQrqs1Vw4HGmzDW9cyKPf95Gdab2b1vDxh1+E+ClUlPned292CIJNM
-	 g2DQTzZBWtuDQ1o3ml11I/m5OndUSTbWXMO4GNFOyQbXIuLXyo/3W7gda4Ez0wSSbaA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797428749;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 MIME-Version:Content-Type:Content-Disposition;
+	bh=GynV83es2k0u7Ftj3tlzxY/hXWMMaCO7WmCLrtiRcgs=;
+	b=vav8hSo3D5eLVDf5hJ5e/LEB+omApEvrufR5dv58Hsa+2DnGFlsWq+dj9TY1u/icX26A
+	 gkK6tagLbzCXXoUOqrztKANHn9/z9ma23cxcsbYdzATRjtW9mMtu4r+ppbT7+pqpXI3q9
+	 n/II6bcCj6g7EaUQ98UyHkl7sIMpDLdYqodk8unvBxax+jtP11+llwh1CtQfeBTQm/yd0
+	 cC0ThvLr068wzWeqZYi2gODW/13Zyb1Kt7aVlozvTUFm+pdKlYdPrHrUz0URG0zIdCAfH
+	 45m/ACdoyn0N0I7MhTnzWLJ+oXn7KcfvFeKNGNJ7Et0v0KnuIqZ/Qch/tOixB+tx+Qw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=mfthesun.ru;
-	spf=pass smtp.mailfrom=mfthesun.ru;
-	dkim=pass header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=WKrRqaCg;
-	arc=none smtp.remote-ip=31.44.14.18
-Received: from forward502d.mail.yandex.net (forward502d.mail.yandex.net [31.44.14.18])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IlGMS1sO;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4F889606A320;
-	Wed, 16 Dec 2026 13:45:29 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4F889606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=mfthesun.ru
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=mfthesun.ru
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E79BC606A322;
+	Wed, 16 Dec 2026 13:45:48 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=mfthesun.ru header.i=@mfthesun.ru header.a=rsa-sha256 header.s=mail header.b=WKrRqaCg
-Received: from mail-nwsmtp-smtp-production-main-71 (mail-nwsmtp-smtp-production-main-71.yp-c.yandex.net)
-	by forward502d.mail.yandex.net (postfix) with ESMTPS id 537C9C01B4;
-	Wed, 16 Dec 2026 16:45:21 +0300 (MSK)
-Received: by mail-nwsmtp-smtp-production-main-71 with ESMTPSA id IjZ1ngVYrSw0-VobngfIx;
-	Wed, 16 Dec 2026 16:45:20 +0300
-X-Yandex-Fwd: 1
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=mfthesun.ru; s=mail;
-	t=1797428720; bh=XKTH5npkiIAHRQOgQr1wxp8DqxB8jgcOJtTZ0I0Zaps=;
-	h=Message-ID:Date:In-Reply-To:Cc:Subject:References:To:From;
-	b=WKrRqaCgQwlViBQlkbKqCQiPjuWTQNF/3VK6xcssQ0PUTasPDgY/FUsQ2gt7CrRzj
-	 +i5lNzzw6gpjPxl1Wcl4VvoyYiwFXmrJPju3DBGLkkt7pAZaaTs1vRTeBV3UVM5Rf3
-	 P4OLqMthFn2RnGgSG37+zd74SIq32YBOixZSDWAk=
-Authentication-Results: mail-nwsmtp-smtp-production-main-71; dkim=pass header.i=@mfthesun.ru
-From: Denis Yakovlev <denis@mfthesun.ru>
-To: Hans de Goede <hansg@kernel.org>,
-	=?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>
-Cc: Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	Fuwei Xie <12313607@mail.sustech.edu.cn>,
-	Nikita Dubrovskih <testname142@gmail.com>,
-	Cian Ruane <cian.ruane1@gmail.com>,
-	platform-driver-x86@vger.kernel.org,
-	linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Denis Yakovlev <mfthesun@vivaldi.net>
-Subject: [PATCH v10 1/5] platform/x86: huawei-wmi: reorder probe and error cleanup
-Date: Wed, 16 Dec 2026 16:42:07 +0300
-Message-ID: <20261216134211.61142-2-denis@mfthesun.ru>
-X-Mailer: git-send-email 2.53.0
-In-Reply-To: <20261216134211.61142-1-denis@mfthesun.ru>
-References: <20261216134211.61142-1-denis@mfthesun.ru>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=IlGMS1sO
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAE461F00936;
+	Wed, 16 Dec 2026 13:45:46 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797428748;
+	bh=GynV83es2k0u7Ftj3tlzxY/hXWMMaCO7WmCLrtiRcgs=;
+	h=Date:From:To:Cc:Subject;
+	b=IlGMS1sOyLWZqHeUUxZ5jcKWW+gpPQuRVLb/0ewVEhA4cccbvXe8o5q4QGMARpo/d
+	 /l7J3GMCmfSKTXyzeJE4DCpoBTGqjYWJSd6NS7+uW5V+gY8JpfGQSH2/WI1qcHDSQA
+	 iYJdB5t3gvSkDvXQLSqh349yt5184clRD5ahS2uqE/jMWyuZzQseEjUhz0Rus03uKJ
+	 3grG9+hH5GUe9fJgcTiWW4PanTm6NlMiI92TNFRok+N51eR/DWXZex9Y/pn0/ZAzGA
+	 V//wTEnYKdLCldpynHyPdP1q+/3V5Em9Hs8Y64CSIEigb9G0juJUSAFr6bdQUc0TXb
+	 KVWE1HgMdZJzQ==
+Date: Wed, 16 Dec 2026 13:45:44 +0000
+From: Mark Brown <broonie@kernel.org>
+To: Christian Borntraeger <borntraeger@de.ibm.com>,
+	Janosch Frank <frankja@linux.ibm.com>
+Cc: Andreas Grapentin <gra@linux.ibm.com>,
+	Christian Borntraeger <borntraeger@linux.ibm.com>,
+	Claudio Imbrenda <imbrenda@linux.ibm.com>,
+	Heiko Carstens <hca@linux.ibm.com>,
+	Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+	Linux Next Mailing List <linux-next@vger.kernel.org>,
+	Steffen Eiden <seiden@linux.ibm.com>,
+	Vasily Gorbik <gor@linux.ibm.com>
+Subject: linux-next: manual merge of the kvms390 tree with the s390-fixes tree
+Message-ID: <ayKWCDE6dG1czhtG@sirena.org.uk>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,86 +62,78 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: multipart/signed; micalg=pgp-sha512;
+	protocol="application/pgp-signature"; boundary="K+Lo7zzXXnHYv4Gv"
+Content-Disposition: inline
 
-From: Denis Yakovlev <mfthesun@vivaldi.net>
 
-Initialize features before installing WMI input handlers and remove
-installed handlers and initialized features when input setup fails.
-Record whether HWMI_METHOD_GUID was present so the unwind path stays
-consistent with what probe initialized. This keeps probe and remove
-cleanup symmetrical in preparation for additional DRA-XX keyboard
-features.
+--K+Lo7zzXXnHYv4Gv
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+Content-Transfer-Encoding: quoted-printable
 
-Signed-off-by: Denis Yakovlev <mfthesun@vivaldi.net>
----
- drivers/platform/x86/huawei-wmi.c | 34 +++++++++++++++++++++++--------
- 1 file changed, 25 insertions(+), 9 deletions(-)
+Hi all,
 
-diff --git a/drivers/platform/x86/huawei-wmi.c b/drivers/platform/x86/huawei-wmi.c
-index 59b3f7d9d..ac20ff53d 100644
---- a/drivers/platform/x86/huawei-wmi.c
-+++ b/drivers/platform/x86/huawei-wmi.c
-@@ -962,34 +962,50 @@ static const struct wmi_device_id huawei_wmi_events_id_table[] = {
- static int huawei_wmi_probe(struct platform_device *pdev)
- {
- 	const struct wmi_device_id *guid = huawei_wmi_events_id_table;
-+	bool has_method_guid = wmi_has_guid(HWMI_METHOD_GUID);
- 	int err;
- 
- 	platform_set_drvdata(pdev, huawei_wmi);
- 	huawei_wmi->dev = &pdev->dev;
- 
-+	if (has_method_guid) {
-+		mutex_init(&huawei_wmi->wmi_lock);
-+
-+		huawei_wmi_leds_setup(&pdev->dev);
-+		huawei_wmi_kbd_backlight_setup(&pdev->dev);
-+		huawei_wmi_fn_lock_setup(&pdev->dev);
-+		huawei_wmi_battery_setup(&pdev->dev);
-+		huawei_wmi_debugfs_setup(&pdev->dev);
-+	}
-+
- 	while (*guid->guid_string) {
- 		if (wmi_has_guid(guid->guid_string)) {
- 			err = huawei_wmi_input_setup(&pdev->dev, guid->guid_string);
- 			if (err) {
- 				dev_err(&pdev->dev, "Failed to setup input on %s\n", guid->guid_string);
--				return err;
-+				goto err_input;
- 			}
- 		}
- 
- 		guid++;
- 	}
- 
--	if (wmi_has_guid(HWMI_METHOD_GUID)) {
--		mutex_init(&huawei_wmi->wmi_lock);
-+	return 0;
- 
--		huawei_wmi_leds_setup(&pdev->dev);
--		huawei_wmi_kbd_backlight_setup(&pdev->dev);
--		huawei_wmi_fn_lock_setup(&pdev->dev);
--		huawei_wmi_battery_setup(&pdev->dev);
--		huawei_wmi_debugfs_setup(&pdev->dev);
-+err_input:
-+	while (guid > huawei_wmi_events_id_table) {
-+		guid--;
-+		if (wmi_has_guid(guid->guid_string))
-+			huawei_wmi_input_exit(&pdev->dev, guid->guid_string);
- 	}
- 
--	return 0;
-+	if (has_method_guid) {
-+		huawei_wmi_debugfs_exit(&pdev->dev);
-+		huawei_wmi_battery_exit(&pdev->dev);
-+		huawei_wmi_fn_lock_exit(&pdev->dev);
-+	}
-+
-+	return err;
- }
- 
- static void huawei_wmi_remove(struct platform_device *pdev)
--- 
-2.53.0
+Today's linux-next merge of the kvms390 tree got a conflict in:
 
+  arch/s390/include/asm/kvm_host_s390.h
+
+between commit:
+
+  98fdfb5130f70 ("KVM: s390: Fix noinstr for sie64a()")
+
+=66rom the s390-fixes tree and commit:
+
+  36671d962bc71 ("s390/sae: Add sae_entry and sae_exit symbols")
+
+=66rom the kvms390 tree.
+
+I fixed it up (see below) and can carry the fix as necessary. This
+is now fixed as far as linux-next is concerned, but any non trivial
+conflicts should be mentioned to your upstream maintainer when your tree
+is submitted for merging.  You may also want to consider cooperating
+with the maintainer of the conflicting tree to minimise any particularly
+complex conflicts.
+
+diff --combined arch/s390/include/asm/kvm_host_s390.h
+index c439bea102b12,6fc38813bac56..0000000000000
+--- a/arch/s390/include/asm/kvm_host_s390.h
++++ b/arch/s390/include/asm/kvm_host_s390.h
+@@@ -696,12 -696,15 +696,15 @@@ void kvm_arch_crypto_set_masks(struct k
+  int __sie64a(phys_addr_t sie_block_phys, struct kvm_s390_sie_block *sie_b=
+lock, u64 *rsa,
+  	     unsigned long gasce);
+ =20
+- extern char sie_exit;
++ static inline int sie64a(struct kvm_s390_sie_block *sie_block, u64 *rsa, =
+unsigned long gasce)
++ {
++ 	return __sie64a(virt_to_phys(sie_block), sie_block, rsa, gasce);
++ }
+ =20
+  bool kvm_s390_pv_is_protected(struct kvm *kvm);
+  bool kvm_s390_pv_cpu_is_protected(struct kvm_vcpu *vcpu);
+ =20
+ -extern int kvm_s390_enter_exit_sie(struct kvm_s390_sie_block *scb,
+ +extern int kvm_s390_enter_exit_sie(phys_addr_t sie_block_phys, struct kvm=
+_s390_sie_block *scb,
+  				   u64 *gprs, unsigned long gasce);
+ =20
+  extern int kvm_s390_gisc_register(struct kvm *kvm, u32 gisc);
+
+--K+Lo7zzXXnHYv4Gv
+Content-Type: application/pgp-signature; name="signature.asc"
+
+-----BEGIN PGP SIGNATURE-----
+
+iQEzBAABCgAdFiEEreZoqmdXGLWf4p/qJNaLcl1Uh9AFAmsilgcACgkQJNaLcl1U
+h9Bw5Af/ZTlVycvTXpfWRuMfw8w98A2mC32YeWrkkHejqLc3Hp17PnOm/9jXJLpm
+yQ8eIiIEBF3LJCjlBUs0DCV+4EHTnSWeSlx/kTd0Gpbx/2DnENDEg+Wv9Xb6ID3Z
+ACdabYC9M7EfZ5wl99AFoLM0b7jt2jGk80znA4YZHxAui53N6iWkhZRkzXfSUKnu
+lvJKtZY3HnbjWkPzWUYz0Ksk9MlPku09PmtjBHHNWOUpsWBABgLDG1FHJmKObzUc
+LBbZWMj54nQw0x0JGK6X8xHt7APx59MbfmdDmiy1AXUHTRh47uVF7UqxRstHiAZU
+L5ff4jFGnJgHPZDZFNKrj2EKyFhstg==
+=b+wM
+-----END PGP SIGNATURE-----
+
+--K+Lo7zzXXnHYv4Gv--
