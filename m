@@ -1,95 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.41
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.46
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797387075;
-	b=2bLup1/8lP6tnmFNtgB6jQLmjK9mCJJe3suqdD2tHsknUb/IPdt7m2QwhWAMcWijW3MW
-	 ewyr+c9N24roX0o3NSkL6a6vNrb37mCJYD5t+C3wivFbZ0Bn77irgkG4Nbznf0qvrVDAS
-	 jZVy28q5I/pShHY1uAkZoeZFc3Ao4s7T5QQtEA0m2Ssxdv+USNkma2NAumM6f6blXe7GL
-	 DZCVniY9L9j5K9Vo2p56DpKlNP3Cznv3E6aFB0vx0gzEUXihf0Ey5N6cUCtpeGZTZJepE
-	 dthZXkadBlR6HgC/fatASj/pHQAgjlGOHquvRR1zfTWeEt8z+k26ZsczkJTOwP3aaYg==
+	t=1797387142;
+	b=fnUt+eVKImEV9hH7KDl3u4OSj1pS1m4puCwxb05yBu3uGvztn0kYrTfALyCe98Ea4ZW3
+	 rwgadvLFiRvsd9Oe+UdOPo4kNuaBAUsD7qzlJc7ioU0/iDwOwB4pQp3ujGXyPQdmtdI2w
+	 7qCxrjuEpN63t1plNecvK2mu+s1+H9AOKxswnn9ZQ6MuGBXrul7hdvwcDd5zfHJCNYKnd
+	 IkpIyjFsMFh/x3EIiyoIC7AjCLwPrIOTI6E14VeZD/n6ubBN03FsOvfMwgjP2+7kiS/Sh
+	 IHxG6rlgG9rMKRYUBf0EfmCffAEpE1ysKozSoss3V4DKpqpOZy5RWCxa7S37AETacAQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797387075;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:In-Reply-To:References:Subject:Message-Id:Date:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:X-Mailer;
-	bh=l1SWtmF2T199SKJJh+Wr4Agx/cGqKi8xoHsku9DSWTo=;
-	b=A4c3/Ch2oIVJcdX+2zNe4NiBRhwm6QEbueSuqhj3eE/Pm07dXIFXfy44IQBo89NMx2AQ
-	 fUYloKx6PQgf3qbLVc7THZVsjtED7841ltMZlG2DT6xVz3H/gY419yZv72KPPIzm7MVoD
-	 ZBuFXxYsktb8Yp56gXnJO/xTe7mNkUoaKXY5jbsnAOrqinllC9pkeMLpZUybIuh7AsKZd
-	 q14+07n2BLdorMx1nfjeUkOagLXXD+NRWSaehe7fsbyf7aSCKErY0wI/LhHuAktOAnnFG
-	 7FdJPzAFPs3Rdos/IMnBcEXzQswBJTYabVH7QcEOs8CivRMRye+PbMP+MSp2F5JMEZw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797387142;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=7GrnaXYteF2GhBByPWiar+6Pzv/ho3RRhAUwJZ9jOoI=;
+	b=iZXBhV8iecf1AyqdcMOUkmXiKDqWEcddlEv9sSZ4zr6zsuTnyJrN8BQ1CTGPIZVQS5Kv
+	 8YlTDFbcnAmVDsMYU+ytXt4iO29Epiw58FEKMZi0hAwTKizY9yGdxDhBR4+ezZoTBotHB
+	 9OxcTOWaTksRvSfN7HEDQ9smPvYlQr0sB9/Fnl/v5X296inTHk5aws6NYPR2mXM6nXfGa
+	 o0acXTzQnOtjOvPUtw0z17Sy16vFzM8XBysnAYq4OgPhGmOtXq7qk3YGKm5g5nsdv0Eel
+	 GRyQ3t7KFt9/nKEtYm6LxCsyqlhKnymJds38qjluwfSWEqmhpu0SeF2Ld+A5Dy1pocA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=kernel.dk;
-	spf=pass smtp.mailfrom=kernel.dk;
-	dkim=pass header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=KirMXxGa;
-	arc=none smtp.remote-ip=209.85.216.41
-Received: from mail-pj1-f41.google.com (mail-pj1-f41.google.com [209.85.216.41])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=siPqAxxD;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=mX0b0ECC;
+	arc=none smtp.remote-ip=125.209.209.46
+Received: from cvsmtppost102.wmail.worksmobile.com (cvsmtppost102.wmail.worksmobile.com [125.209.209.46])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 98DD7606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:11:13 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 98DD7606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=kernel.dk
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=kernel.dk
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 63419606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:12:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 63419606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=kernel.dk header.i=@kernel.dk header.a=rsa-sha256 header.s=google header.b=KirMXxGa
-Received: by mail-pj1-f41.google.com with SMTP id 98e67ed59e1d1-3b5e1644e2fso768469a91.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 18:11:13 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=kernel.dk; s=google; t=1797387073; x=1797991873; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=l1SWtmF2T199SKJJh+Wr4Agx/cGqKi8xoHsku9DSWTo=;
-        b=KirMXxGa2omIIgKAS610at0x2uU522UpCquGC+c6fiP7MIPxzkwipIXDV2LP0DwRwe
-         Y+ekEr5vRmamXLNyx7jIlSx21vbXhXIHZy5Wy9VVWfK9RlahVJngcOqiP5fufDbtz1BF
-         3l2WZ0nY2MKamrjB6Scfsn0E9C5cJr6Tfil3YGzYaX3+YVI6F7e4N/NDIi7vgUypSnn2
-         UiT9N2qER+SCa/oR9RANGHsb2B2Ut24YHldVTCJXUBJj/GWaqxkPBLn3RdTBGNCs4t+O
-         yDVbGj9IcZO8msIsV+RKfR4a+sEDX9KoKGqT6UnwOlHfHiBCqR6TfQ8UaqD29IfU5bUm
-         K7ag==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797387073; x=1797991873;
-        h=content-transfer-encoding:content-type:mime-version:date:message-id
-         :subject:references:in-reply-to:cc:to:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=l1SWtmF2T199SKJJh+Wr4Agx/cGqKi8xoHsku9DSWTo=;
-        b=aK3fuXaC22e7QyMZtwymUl7VJbLgC12qREXlZT7vRojMFX7Js3N2bUMnul7AMRdhAn
-         WAtV6pr+7U8/invxUmP43jsJrjwCWILzD3r51aM/oTT1wE4VO1FQOHPxxC4VTMw91izt
-         aHpl0GJv8Gc4l6vrfksVlI53QE8SZf8lsrYeCM51pFKwx6p28ceO8ZOnKRgekOePA7km
-         N5B8eJX+vRQyGRxg0jplr1ZqDZcNz+8yqN6yxXxxmT3OxcNHsgFQKsUq8X6oi8HUCXAw
-         0kzyTqH10vBNWrBtDOJguDJYgWFN3K9QqhpDQLDBIB+UQzwdxCn5EBAl1a3BPD4SKBVj
-         5fnw==
-X-Forwarded-Encrypted: i=1; AL+hErFeKK2ypzTq66lhkY4kChO16MCItZK9uiS5xDmDDokATVhIJjMQxhhkBkaR9sGsg0FQF3An8qAUFlE+Fdc=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFjeQfnj3Yhrcf3Nf38cQ/iw9KgV1n+4YIMd/9IV8dlwq8pAE2W
-	Qw167gfmeYzOr+PrdaVGzMx2BMoh5En9s4F9C9pladwOoZ4wrbseIcW5/aII4GQsWrliA7/f0Vi
-	byC8Pnw8=
-X-Gm-Gg: AZFdTZc1mOBjC/WnkXbC+Yszf4Qqlqpjmz7zCbihbLMCHgQwnAIW5m1/Kgt07VB5rKB
-	I8ih9PzlaX+Ns4yQXJXS7HOlil3A0c6BepXlqG9wT2l1D2QM5xUNfWj5WNoJmDOb+xfD0SoJOod
-	+jzE3SqQIG/f1M3K49lI+07Mc64GpIUnjj55zbvcVeYkeas5C5WVBenHBv1jbOww7EutHyVU5ae
-	huru7RhYrIPjbI5JIQ1wq9h5nwFFXrN6/md1iborTsf4onDuYnFEbXpoToMcM0IaDYr5fWbgSms
-	kT5don4T1ZyGgNgIGEi3nlnubm8k91MmcyuXJNlJQGcMVqNMNZXgfQ6tSw7oSfCNqi4zv/87Mfy
-	yWfxmq0Z8y7GI7Xcc4tW2LuirxLQnSjgR+AsQifgqEZPw0QOlYB8bOo7PQakR++A29U07yRt9TT
-	uEsIXPjPPHYING0sWhbStEj7gq4ibnzMZpznsU7zeT7BbJ2vvwrtMVyYPE0kw5xUch/8T8rgynQ
-	mAd9nPRnikLYrlJZjoY7Re/MyFiW/H//V3KQTsO4DMI++fV/MLrdUidjNqw8e97JhoO6affYuGL
-	mf1mFHTKXchyz2IcX1SDLcDKJikQIvufpmdY3K2TFDA/SmOodqZ+nfLBoVYWR7sqckMbC5uY4Up
-	dNjULDWq+ZEqLO88pjbPW3TS4/4hWI290Ym8SFnzPHhBFBFGze45SaCrButxdF2MD8FI5sQ==
-X-Received: by 2002:a17:90b:2709:b0:3b8:23d1:bb48 with SMTP id 98e67ed59e1d1-3b94ca1508amr450658a91.49.1797387072553;
-        Tue, 15 Dec 2026 18:11:12 -0800 (PST)
-Received: from [192.168.1.142] ([198.8.77.135])
-        by smtp.gmail.com with ESMTPSA id 98e67ed59e1d1-3b934e34e1asm6889913a91.2.2026.12.15.18.11.11
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 18:11:11 -0800 (PST)
-From: Jens Axboe <axboe@kernel.dk>
-To: io-uring@vger.kernel.org, Henrik Ma Johansson <dahankzter@gmail.com>
-Cc: Christian Brauner <brauner@kernel.org>, linux-fsdevel@vger.kernel.org, 
- linux-kernel@vger.kernel.org
-In-Reply-To: <20261216-cfr-rfc-v4-1-1e603baadf6d@gmail.com>
-References: <20261216-cfr-rfc-v4-1-1e603baadf6d@gmail.com>
-Subject: Re: [PATCH v4] io_uring: add support for copy_file_range
-Message-Id: <179738707153.229277.16793728288773354883.b4-ty@b4>
-Date: Tue, 15 Dec 2026 19:11:11 -0700
+	dkim=pass (2048-bit key, unprotected) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=siPqAxxD;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=mX0b0ECC
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1797387139;
+	bh=W75khhIQ2g7bZJI92uGrxTCDqjndk3OSCOWXAVR37mY=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=siPqAxxDUvwxiZv4R7hMqR5FdPHEjJCzNRsw2R33yuxS7p8fMijALbTJv9L2YG8GB
+	 jy3GJ4DkC76LqkECerxdc6fk1FNcrc9bxUiNcJZsO4ovFVSqX/2xBWLrbUvBSf77ME
+	 5QdebdqiHyF3Jaq8hrd8IIOWesVKGOXieOA834t6He4m9U7Hou/xFSElokbQOQQ6l7
+	 LSzBrvs+vcr0Jf2mT8eqQ9qGb4dztZT4IqqcLet1y+QeCe+dN/PtF1oa1WElE+1vWV
+	 dyq+ACRHuZnUBkIhvH7oN9/IyvWxk5/DqKGUnQyBJa7QAHAKKXJ4SflMy31e4wiMV9
+	 tI6d9PGqCDZXA==
+Received: from kr1-hmac-real-8 ([10.174.201.129])
+  by cvsmtppost102.wmail.worksmobile.com with ESMTP id vjCXWRluRLKwBlKwpPD8fQ
+  for <linux-kernel@vger.kernel.org>;
+  Wed, 16 Dec 2026 02:12:19 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1797387139; bh=W75khhIQ2g7bZJI92uGrxTCDqjndk3OSCOWXAVR37mY=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=mX0b0ECCLXHdnD6/74iXc6PCw++zi+n/WRInIWz3fiyiSMDI755v0VHAoJRW8HDrq
+	 U/nhztyLW6I4gqWW1h5dKX076w4p2Q7K730QwioW2qrbKg4zwYnA4TGgfjVMlZ+KaG
+	 YWi9XRCUjLWyS87pU/Ra8/b/mIwSpoId0zkYkwOOQ5lSKKawptTWGJkhnNh8e4FHx4
+	 3lW2qlBrEHjzj7x9aihyjoDH4hpoaUTAsuH+M8vQzYwPrGY8EMaFRFiERB6eYclqhZ
+	 Wj4luLTQHdHD7/6XT/FPeOVkLLZsIQ00uXQIE1uz77wmqoRahN8O8nmUSIbzrY/Umh
+	 wEUYd7WxTaRRQ==
+X-Session-ID: VZqv4+UJQvGXRdsB-ChNsw
+X-Works-Send-Opt: wXYXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjAiYKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: gdn9KqblFqJZ+Hm/Kqbd+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp104.wmail.worksmobile.com with ESMTP id VZqv4+UJQvGXRdsB-ChNsw
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Wed, 16 Dec 2026 02:12:18 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Jan Kara <jack@suse.cz>
+Cc: linux-kernel@vger.kernel.org
+Subject: [PATCH v3 2/2] udf: free allocated block on extent update failure
+Date: Wed, 16 Dec 2026 11:12:17 +0900
+Message-ID: <179738695259.345079.624789450717234091@skku.edu>
+In-Reply-To: <179738695259.345079.1648717225738042228@skku.edu>
+References: <179738695259.345079.1648717225738042228@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -99,28 +86,114 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-X-Mailer: b4 0.15.2
+Content-Transfer-Encoding: 8bit
 
-On Wed, 16 Dec 2026 01:06:22 +0100, Henrik Ma Johansson wrote:
-> copy_file_range(2) lets the filesystem decide how to copy: XFS, Btrfs and
-> OCFS2 share extents instead of copying data (reflink), and NFS, CIFS and
-> Ceph can have the server copy without data crossing the network. Neither
-> is reachable through io_uring today. IORING_OP_SPLICE requires one end to
-> be a pipe, so the only io_uring alternative is two linked splices through
-> a pipe, which always copies bytes.
-> 
-> [...]
+inode_getblk() can allocate a data block before udf_update_extents()
+updates the allocation descriptors. If that update fails, the new block
+remains allocated even though the write fails.
 
-Applied to for-7.5/io_uring, thanks!
+Track whether this path allocated the block and release it when the
+extent update fails before changing the extent list. Also restore
+i_lenExtents when it was advanced for a write beyond EOF.
 
-[1/1] io_uring: add support for copy_file_range
-      commit: e2497e33c45ad8ab8368a92b8160f68f8b18b730
+A failure after the list was changed, for example when a second insertion
+cannot allocate an indirect block, may already have recorded the new block
+in the list, so leave it allocated then.
 
-Best regards,
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
+---
+ fs/udf/inode.c | 27 +++++++++++++++++++++++----
+ 1 file changed, 23 insertions(+), 4 deletions(-)
+
+diff --git a/fs/udf/inode.c b/fs/udf/inode.c
+index d69079fdf5c7..ef7e6e76aadb 100644
+--- a/fs/udf/inode.c
++++ b/fs/udf/inode.c
+@@ -61,7 +61,7 @@ static void udf_prealloc_extents(struct inode *, int, int,
+ 				 struct kernel_long_ad *, int *);
+ static void udf_merge_extents(struct inode *, struct kernel_long_ad *, int *);
+ static int udf_update_extents(struct inode *, struct kernel_long_ad *, int,
+-			      int, struct extent_position *);
++			      int, struct extent_position *, bool *);
+ static int udf_get_block_wb(struct inode *inode, sector_t block,
+ 			    struct buffer_head *bh_result, int create);
+ 
+@@ -750,6 +750,8 @@ static int inode_getblk(struct inode *inode, struct udf_map_rq *map)
+ 	udf_pblk_t goal = 0, pgoal = 0;
+ 	int lastblock = 0;
+ 	bool isBeyondEOF = false;
++	bool newblock_allocated = false;
++	bool changed = false;
+ 	int ret = 0;
+ 
+ 	prev_epos.offset = udf_file_entry_alloc_offset(inode);
+@@ -916,6 +918,7 @@ static int inode_getblk(struct inode *inode, struct udf_map_rq *map)
+ 				goal, &ret);
+ 		if (!newblocknum)
+ 			goto out_free;
++		newblock_allocated = true;
+ 		if (isBeyondEOF)
+ 			iinfo->i_lenExtents += inode->i_sb->s_blocksize;
+ 	}
+@@ -935,9 +938,22 @@ static int inode_getblk(struct inode *inode, struct udf_map_rq *map)
+ 	/* write back the new extents, inserting new extents if the new number
+ 	 * of extents is greater than the old number, and deleting extents if
+ 	 * the new number of extents is less than the old number */
+-	ret = udf_update_extents(inode, laarr, startnum, endnum, &prev_epos);
+-	if (ret < 0)
++	ret = udf_update_extents(inode, laarr, startnum, endnum, &prev_epos,
++				 &changed);
++	if (ret < 0) {
++		if (newblock_allocated && !changed) {
++			struct kernel_lb_addr newblock = {
++				.logicalBlockNum = newblocknum,
++				.partitionReferenceNum =
++					iinfo->i_location.partitionReferenceNum,
++			};
++
++			udf_free_blocks(inode->i_sb, inode, &newblock, 0, 1);
++			if (isBeyondEOF)
++				iinfo->i_lenExtents -= inode->i_sb->s_blocksize;
++		}
+ 		goto out_free;
++	}
+ 
+ 	map->pblk = udf_get_pblock(inode->i_sb, newblocknum,
+ 				iinfo->i_location.partitionReferenceNum, 0);
+@@ -1205,7 +1221,7 @@ static void udf_merge_extents(struct inode *inode, struct kernel_long_ad *laarr,
+ 
+ static int udf_update_extents(struct inode *inode, struct kernel_long_ad *laarr,
+ 			      int startnum, int endnum,
+-			      struct extent_position *epos)
++			      struct extent_position *epos, bool *changed)
+ {
+ 	int start = 0, i;
+ 	struct kernel_lb_addr tmploc;
+@@ -1216,6 +1232,7 @@ static int udf_update_extents(struct inode *inode, struct kernel_long_ad *laarr,
+ 	if (startnum > endnum) {
+ 		for (i = 0; i < (startnum - endnum); i++)
+ 			udf_delete_aext(inode, *epos, NULL);
++		*changed = true;
+ 	} else if (startnum < endnum) {
+ 		for (i = 0; i < (endnum - startnum); i++) {
+ 			err = udf_insert_aext(inode, *epos,
+@@ -1228,6 +1245,7 @@ static int udf_update_extents(struct inode *inode, struct kernel_long_ad *laarr,
+ 			 */
+ 			if (err < 0)
+ 				return err;
++			*changed = true;
+ 			err = udf_next_aext(inode, epos, &laarr[i].extLocation,
+ 				      &laarr[i].extLength, &tmpetype, 1);
+ 			if (err < 0)
+@@ -1243,6 +1261,7 @@ static int udf_update_extents(struct inode *inode, struct kernel_long_ad *laarr,
+ 
+ 		udf_write_aext(inode, epos, &laarr[i].extLocation,
+ 			       laarr[i].extLength, 1);
++		*changed = true;
+ 	}
+ 	return 0;
+ }
 -- 
-Jens Axboe
-
-
+2.43.0
 
