@@ -1,91 +1,71 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.147.86
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797454605;
-	b=f3woSQyk3/VI4yZhAZcQaYuj7AohniqlCh9CTqARfN8YGN2bXjTHuPCcaF7x8tE18F0F
-	 q+mZc8Zkian5mVIP6b9N+M8lx8DfXI75AGhIVK4Xd0nX5GQkNt/CcU9UesazFx/WCWhFE
-	 HoXaa4ufWm1Hx+9/GFDdLB4wc6Ej/Tmc0GYOFKxaqic0uIvsFxKJEv9fUQ3VuY72xshqY
-	 WpGySaXNuT76xxUASlNvHeZyxaoWLd4ut8aJPeBMIqKhZHXDEQUiw2fhhvHYmRt8RGYiY
-	 qfLTk5j95vRs30+AzP+K0O5O2mCicXX2Ei08VWN/k+Rdq7RYLVe1fl8/gOG9yrJDVjg==
+	t=1797454616;
+	b=mrcW8m0tbnAuXzq6mQyMTEenrZMXqcX1WrE/yVhHGcZRNyHL53pALWm/8mijrDbSW+Gw
+	 4L32KjmQhtzs23tf8s1/BgHmhe3dWYZjxfVa1J661uwYbHfaDv58q22LKVsqAziPQRJqc
+	 sldkSOxEt8IlLTn+fPJ+n/O9X2ns6FArPgOA87Bo3mbGsmtDHLL/R78aTbWP23MSd5xfz
+	 CyF5mBKop1A4sASHhwQ0YlhppJjOGLIsMxACcXma9ZlV6Ajmn6nHiM/JgAxPyg51S/aRx
+	 tNDZUEMTGHm8aG1OhKrlmch7Ot8QWF8kR5Yq83/YYvo6LeWxQFzauj+0Q6rF3xQEnBQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797454605;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
-	 Received:From:To:Subject:Date:Message-ID:X-Mailer:In-Reply-To:
-	 References:MIME-Version:Content-Transfer-Encoding:
-	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
-	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
-	 X-Proofpoint-GUID:X-HPE-SCL:X-Proofpoint-Virus-Version:
-	 X-Proofpoint-Spam-Details;
-	bh=sq5zsv8C9zdl5tL6+FzsdX2/yF6Qq8cNWSTacPz44UU=;
-	b=vjqEYVGk9aqq/ns8NossUlo2mB7SOWkVGmbARkFY7e5TjRqcPNxC00gOfk3bPogB1zRN
-	 tg2tIRvMtyfDWwevU9/iFqr+AbLhPFBoRGDGie6LlXDJXsDNe2oRBj62a+u/Osupy1sC/
-	 h7IPWpRbbW1KCwnVlVXzbFsaZes7Ow+BOHzNsvMWrAyvvgJ6drA1yYgEvWu+2pjI+Gjs+
-	 DLwLayCIQyGs1UY4LoVHKZqODtxZtXjNdOFzruP6VZ6h2oWslBBXH3kZwcx7jdmn1t1ds
-	 a1R8MWgmzHQGfnVzHqBT/WokFjrBbdpv08u28LreGlGwfpuxMWuhDb5l90Wui+NrLrA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797454616;
+	h=DMARC-Filter:DKIM-Signature:Received:From:To:Cc:Subject:Date:
+	 Message-ID:X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=Uumn8CzA1+5+uTNq9FwvDbdcLFJ4FQeUFyA2obPve0g=;
+	b=SbTEp0i88pB4BzN1hJ2Zp3Lh6xaiveFK4fk7KPbt4kgPG2fcQCftXpYcfhKilpz4R8Cg
+	 uHgs+0hprh2+MKkeHGN3V9p8b003cbBv63FH2rOzqr7EAIxnK/9/rytbNH2yq83EJuz3l
+	 CfQwyQHVrNmdqrYYEcAuMoghLcDj0WcMdzkuDnLlkjlwJOhahm7mUkDNGtvTpIx+gnRjL
+	 VhUfmzRL7k2d6vUTwV+tiUh5ncRMWSCyOLXFUpuvKgna2spczWlcATbnSCse8XR2R1yrq
+	 LpD/KpZRDeLbAVwykoIodj2RG4NH6jiXXW1gTAbk7Y4xj0hnBYs9UKhe6cJrbJ128EQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=hpe.com;
-	spf=pass smtp.mailfrom=hpe.com;
-	dkim=pass header.d=hpe.com header.i=@hpe.com header.a=rsa-sha256 header.s=pps0720 header.b=HIFMw7IU;
-	arc=none smtp.remote-ip=148.163.147.86
-Received: from mx0a-002e3701.pphosted.com (mx0a-002e3701.pphosted.com [148.163.147.86])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=cq5olwb6;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5076260A2602;
-	Wed, 16 Dec 2026 20:56:43 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5076260A2602
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=hpe.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=hpe.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E453C606BF54;
+	Wed, 16 Dec 2026 20:56:54 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E453C606BF54
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=hpe.com header.i=@hpe.com header.a=rsa-sha256 header.s=pps0720 header.b=HIFMw7IU
-Received: from pps.filterd (m0134420.ppops.net [127.0.0.1])
-	by mx0b-002e3701.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGKVtaB1525083;
-	Wed, 16 Dec 2026 20:55:46 GMT
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=hpe.com; h=
-	content-transfer-encoding:date:from:in-reply-to:message-id
-	:mime-version:references:subject:to; s=pps0720; bh=sq5zsv8C9zdl5
-	tL6+FzsdX2/yF6Qq8cNWSTacPz44UU=; b=HIFMw7IUkVwtz0XvZ+m/P9AqKjUX5
-	qoRBZGIUv6oUOa5+qxyhzXVefCF0+3EV37mAdtP4+BUu9HRgQ3sqpbYa31fx4w34
-	JjzfQCDbKLSyYykWe9XdjxuekcZkdlv58AgS6EJ1p3Bk95eG89h152FXfrBgKKgt
-	G64DybQ+TMEp/ikqquaJhseEW46i53/kqAygt0WvguMz4M5jJ0E7t8lMsYbE9QYe
-	mj62Fx/fGMv/cM190W7W0nHm1RhE9xz5+Gc7OX8u2W+IeHXV+DBOU1MkQmK9DNA/
-	IO1MTKH406SO3xLSHul42fWpsJDrYsL3NnqWTnCWiL6Rdn1aYX4DM6jlw==
-Received: from p1lg14881.it.hpe.com (p1lg14881.it.hpe.com [16.230.97.202])
-	by mx0b-002e3701.pphosted.com (PPS) with ESMTPS id 4jkwtxupj5-1
-	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
-	Wed, 16 Dec 2026 20:55:46 +0000 (GMT)
-Received: from p1lg14886.dc01.its.hpecorp.net (unknown [10.119.18.237])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature RSA-PSS (2048 bits) server-digest SHA256)
-	(No client certificate requested)
-	by p1lg14881.it.hpe.com (Postfix) with ESMTPS id 0A207805E97;
-	Wed, 16 Dec 2026 20:55:46 +0000 (UTC)
-Received: from owl.eag.rdlabs.hpecorp.net (unknown [16.231.227.39])
-	by p1lg14886.dc01.its.hpecorp.net (Postfix) with ESMTP id A445C800E8A;
-	Wed, 16 Dec 2026 20:55:45 +0000 (UTC)
-Received: by owl.eag.rdlabs.hpecorp.net (Postfix, from userid 200934)
-	id 7C04B27C06C; Wed, 16 Dec 2026 14:55:42 -0600 (CST)
-From: Steve Wahl <steve.wahl@hpe.com>
-To: Steve Wahl <steve.wahl@hpe.com>, Dave Hansen <dave.hansen@intel.com>,
-        Justin Ernst <justin.ernst@hpe.com>, Kyle Meyer <kyle.meyer@hpe.com>,
-        Dimitri Sivanich <dimitri.sivanich@hpe.com>,
-        Russ Anderson <russ.anderson@hpe.com>,
-        Thomas Gleixner <tglx@kernel.org>, Ingo Molnar <mingo@redhat.com>,
-        Borislav Petkov <bp@alien8.de>, x86@kernel.org,
-        "H. Peter Anvin" <hpa@zytor.com>, linux-kernel@vger.kernel.org,
-        Hans de Goede <hansg@kernel.org>,
-        =?UTF-8?q?Ilpo=20J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-        Radu Rendec <radu@rendec.net>, Sohil Mehta <sohil.mehta@intel.com>,
-        Ihor Solodrai <ihor.solodrai@linux.dev>,
-        "Ahmed S. Darwish" <darwi@linutronix.de>,
-        Peter Zijlstra <peterz@infradead.org>,
-        Pawan Gupta <pawan.kumar.gupta@linux.intel.com>,
-        platform-driver-x86@vger.kernel.org
-Subject: [PATCH 18/21] x86/platform/uv: Drop now-unnecessary includes from uv_hub.h
-Date: Wed, 16 Dec 2026 14:55:38 -0600
-Message-ID: <20261216205541.11290-19-steve.wahl@hpe.com>
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=cq5olwb6
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Message-ID:Date:Cc:To:From;
+	bh=Uumn8CzA1+5+uTNq9FwvDbdcLFJ4FQeUFyA2obPve0g=; b=cq5olwb6j3CdjNslaT71vk6Mqi
+	kJycRGt7c8xwcp6qIgs34cQbke3Uyym4XgSkMw7O6g6PMQpdxdeL+4j3K8S6Re7glzAhrdeqfK5oE
+	r4+23pjizdDWzV+8Zagie+TzJeN4QJ+ar2qOJsIqPqRUi0Y/6CEZP5bDVm5SAYQt62c67WJaFk0iM
+	rMM0eGaS13ggWDaBNhitDOPh940ewvybtk0gZJQg99y68rJ/AeA27GrOLOISvOxH4nO90TNzMFxQY
+	+J0JULXJkmz6exsiLBpL/UHxzDPQ76XffbOu7ot1MnxrN3avuDCyAc2qr0jvSXgMZIuILySVd/wI8
+	phDhGyAh2C34OVG3OrxRJkBn1St0koj0PPU0C8VgoqqqcibbgN5t8RlWKgz0j2nXbgP3uNlw2kVKQ
+	8Jx10IyDyXL+vnXRcXP82TLt/3dl/bcLNqGcMRQY+E5aVicsEBwa9sdbaEAtEZTdrn4ikJAi6wuAP
+	30bXONztamKm+5FSdZDkDDTJ;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xdw3P-00000003pMS-1u9b;
+	Wed, 16 Dec 2026 20:56:51 +0000
+From: Stefan Metzmacher <metze@samba.org>
+To: linux-cifs@vger.kernel.org,
+	samba-technical@lists.samba.org
+Cc: metze@samba.org,
+	stable@vger.kernel.org,
+	Paulo Alcantara <pc@manguebit.org>,
+	Namjae Jeon <linkinjeon@kernel.org>,
+	Ronnie Sahlberg <ronniesahlberg@gmail.com>,
+	Shyam Prasad N <sprasad@microsoft.com>,
+	Tom Talpey <tom@talpey.com>,
+	Bharath SM <bharathsm@microsoft.com>,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH v9 19/24] smb: client: don't sleep between server close retries while reconnecting
+Date: Wed, 16 Dec 2026 21:54:11 +0100
+Message-ID: <ccc8d33e6a61a60b40f74605b644f5a8d67624e6.1797453368.git.metze@samba.org>
 X-Mailer: git-send-email 2.43.0
-In-Reply-To: <20261216205541.11290-1-steve.wahl@hpe.com>
-References: <20261216205541.11290-1-steve.wahl@hpe.com>
+In-Reply-To: <cover.1797453367.git.metze@samba.org>
+References: <cover.1797453367.git.metze@samba.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -96,78 +76,319 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
-X-Proofpoint-ORIG-GUID: zPdo_eoCOwgeqzTH6mC0xUPfOCEXCpM4
-X-Authority-Analysis: v=2.4 cv=dqdOmFg4 c=1 sm=1 tr=0 ts=6b22fad2 cx=c_pps
- a=FAnPgvRYq/vnBSvlTDCQOQ==:117 a=FAnPgvRYq/vnBSvlTDCQOQ==:17
- a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22 a=gQcMVamqm3wCPoSYhaRC:22
- a=RtSn8ETxjE2H05FtM2s8:22 a=MvuuwTCpAAAA:8 a=jrrEgDnDrPH3FouBlnMA:9
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfX80aDbHphtwtZ
- X8vL3tfl0qtQIa404H+oruAYHXk83ima5OWvVvqD0pvT2IzXCcVZlJNOJjnvaTLQtjaxHGKCPKR
- KUjP5+Hw1vIsHw82pbdRwlV+a3uUmVOcuH+obzn1SavNLBw9BtnC7ENdFrzmqUxhIAS5jyhT1Wq
- KK7Rk+9Oo9Na/PWafAGWYm7o2diBREQLDBPZXc211iNXKhaTrHinCMuPXmDNajjDV7dw91TJU36
- DAL0USq0EwzjKNJ6IXGA2qWhcyJB66aE5iEZgrckbU4JF9JtgejBEem2HiboYDhwKI5akLZd8Gu
- U1U64qF0D055AZSfFRwaZDHo58xgbsLENV2+o4tliq6RDAPqRJ50mQ9ckhp1HXEhelrnQcOdrqb
- hATw92wyDacWnfj/Ztm1Y3gFdGC/gHD2f/I6AmaJxQM69zi25nxoDcHdR9QB+RlV+N3Tpe9blyR
- TPgkdsBWGKmImybeqcA==
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA4MyBTYWx0ZWRfXxvKhE2dikW+q
- ycEHppNRJ57fNNS59QjUJ9m6avt8GTAPBPJr8CiXztp9D/farN6CRpmJ+KHSQZjK+OYPWshuc0N
- y0jqJJhzYGxLafT3538agncmo+ABchQ=
-X-Proofpoint-GUID: zPdo_eoCOwgeqzTH6mC0xUPfOCEXCpM4
-X-HPE-SCL: -1
-X-Proofpoint-Virus-Version: vendor=baseguard
- engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
- definitions=2026-12-16_05,2026-12-14_01,2025-10-01_01
-X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
- priorityscore=1501 impostorscore=0 suspectscore=0 malwarescore=0
- clxscore=1011 bulkscore=0 spamscore=0 phishscore=0 adultscore=0
- lowpriorityscore=0 classifier=typeunknown authscore=0 authtc= authcc=
- route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
- definitions=main-2612160083
 
-Three of uv_hub.h's includes have outlived whatever needed them:
+serverclose_work() retries a server close that failed with -EBUSY or
+-EAGAIN up to 4 times with msleep(250) in between, also after the last
+attempt, and the umount flushes serverclose_wq, so it waits for these
+sleeps as well. A close that is already in flight fails with -EAGAIN
+e.g. when the connection breaks and the session is reconnected, then a
+soft mount slept about one second in total, although the close can't
+succeed anymore: the handle being closed can't be used after the
+reconnect, the server closes it with the old tcon or session or, for a
+durable or persistent handle, after its timeout. __SMB2_close() also
+replays such a close itself: on a hard mount smb2_should_replay()
+doesn't count the retries, so there's no back-off at all and each
+replay gets -EAGAIN from smb2_reconnect() at once, the close spins a CPU
+for the whole reconnect, indefinitely while the server is down. With
+retrans it sleeps in the replay back-off through the reconnect instead.
+Either way it may then reconnect the session inside the close, only to
+fail with the stale handle.
 
-  - <asm/irq_vectors.h> and <asm/io_apic.h> were added for NMI_VECTOR and
-    dest_Fixed/dest_NMI by commit 02dd0a0613e0 ("x86, UV: Set
-    DELIVERY_MODE=4 for vector=NMI_VECTOR in uv_hub_send_ipi()").
-    uv_hub_send_ipi() itself was folded away by commit 8e7755458025
-    ("x86/platform/uv: Simplify uv_send_IPI_one()") and nothing in the
-    header has used those symbols since.
+So don't try a close again when the tcon or the whole session needs a
+reconnect, i.e. the tcon needs a reconnect or all channels of the
+session do, like SMB2_tdis() and CIFSSMBTDis() check it, but ignoring
+stale bits above the channel count, the new cifs_tcon_opens_dropped().
+smb2_reconnect() already fails a CLOSE with -EAGAIN during the
+reconnect, as it's implicitly done when the session drops, it now also
+does that when the tcon or the whole session needs a reconnect, before
+and after waiting for the TCP reconnect and after getting the
+session_mutex, so a close that starts after the TCP reconnect, but
+before the session and the tcon are set up again, doesn't set them up
+for a stale handle. With retrans __SMB2_close() checks it again right
+before sending a replay, after the back-off, so a replay doesn't send
+the stale handle with the old session. Such a close counts as failed,
+isn't replayed and isn't handed to the cancelled close worker when it
+was interrupted. It isn't offloaded to serverclose_work() either, and
+_cifsFileInfo_put() doesn't try the first close then. serverclose_work()
+checks it before each attempt and after a failed one, in case the
+session broke during the wait. A single broken channel of a multichannel
+session doesn't count, the session is still valid on the other channels,
+which the next attempt or the replay uses. If the session is set up
+again between the check and the close, the stale handle is still sent
+once and the close fails, as before.
 
-  - <linux/timer.h> was added by commit c08b6acc9b99 ("x86, uv: fix compile
-    error in uv_hub.h") to paper over UV drivers that used timers without
-    including linux/timer.h themselves.  The header has no timer of its
-    own any more either, now that the SCIR heartbeat state is gone.
+Otherwise serverclose_work() waits on server->response_q for up to
+250 ms like before, a dying tcon only ends the wait early, it doesn't
+stop the attempts, as the tcon may be shared with a superblock that
+stays mounted and still needs the handle closed. It doesn't wait after
+the last attempt anymore and doesn't warn about giving up when the tcon
+or the whole session needs a reconnect. The number of attempts stays
+the same.
 
-All six files that include uv_hub.h still build.
-
-No functional change intended.
-
-Signed-off-by: Steve Wahl <steve.wahl@hpe.com>
+Fixes: 173217bd7336 ("smb3: retrying on failed server close")
+Fixes: 4f1fffa23769 ("cifs: commands that are retried should have replay flag set")
+Fixes: 16d480ed4990 ("cifs: on replayable errors back-off before replay, not after")
+Cc: stable@vger.kernel.org
+Cc: Paulo Alcantara <pc@manguebit.org>
+Cc: Namjae Jeon <linkinjeon@kernel.org>
+Cc: Ronnie Sahlberg <ronniesahlberg@gmail.com>
+Cc: Shyam Prasad N <sprasad@microsoft.com>
+Cc: Tom Talpey <tom@talpey.com>
+Cc: Bharath SM <bharathsm@microsoft.com>
+Cc: linux-cifs@vger.kernel.org
+Cc: samba-technical@lists.samba.org
+Cc: linux-kernel@vger.kernel.org
+Signed-off-by: Stefan Metzmacher <metze@samba.org>
 ---
- arch/x86/include/asm/uv/uv_hub.h | 3 ---
- 1 file changed, 3 deletions(-)
+ fs/smb/client/cifsglob.h | 36 ++++++++++++++++++++++++
+ fs/smb/client/file.c     | 60 ++++++++++++++++++++++++++++++++--------
+ fs/smb/client/smb2pdu.c  | 52 ++++++++++++++++++++++++++++++++--
+ 3 files changed, 135 insertions(+), 13 deletions(-)
 
-diff --git a/arch/x86/include/asm/uv/uv_hub.h b/arch/x86/include/asm/uv/uv_hub.h
-index 60608aa4aabd..5a9fd27faeb8 100644
---- a/arch/x86/include/asm/uv/uv_hub.h
-+++ b/arch/x86/include/asm/uv/uv_hub.h
-@@ -15,7 +15,6 @@
- #ifdef CONFIG_X86_64
- #include <linux/numa.h>
- #include <linux/percpu.h>
--#include <linux/timer.h>
- #include <linux/io.h>
- #include <linux/topology.h>
- #include <asm/types.h>
-@@ -23,8 +22,6 @@
- #include <asm/uv/uv.h>
- #include <asm/uv/uv_mmrs.h>
- #include <asm/uv/bios.h>
--#include <asm/irq_vectors.h>
--#include <asm/io_apic.h>
+diff --git a/fs/smb/client/cifsglob.h b/fs/smb/client/cifsglob.h
+index cdc531e64d47..1860267cebe6 100644
+--- a/fs/smb/client/cifsglob.h
++++ b/fs/smb/client/cifsglob.h
+@@ -2431,6 +2431,42 @@ static inline bool cifs_tcon_dying(struct cifs_tcon *tcon)
+ 	       (!tcon->ipc && !tcon->dummy && !READ_ONCE(tcon->mnt_refs));
+ }
  
++/*
++ * Whether the tcon or the whole session needs a reconnect, so a handle
++ * of the tcon that is being closed can't be used anymore: the tcon
++ * needs a reconnect, e.g. the network name was deleted, or the client
++ * lost all transports of the session, i.e. all channels need a
++ * reconnect. The client doesn't reclaim a handle it's closing, the
++ * server closes it with the old tcon or session, durable or persistent
++ * ones after their timeout. Durable or persistent handles of files that
++ * stay open are reclaimed after the reconnect, this is only about
++ * closing. With multichannel a single broken channel doesn't count, the
++ * session is still valid on the others.
++ *
++ * Like SMB2_tdis() and CIFSSMBTDis() check it with
++ * CIFS_ALL_CHANS_NEED_RECONNECT(), but bits above the current channel
++ * count, e.g. while cifs_decrease_secondary_channels() clears them, are
++ * ignored, so they don't hide a whole session that needs a reconnect.
++ *
++ * The result is only advisory, it may change right after the check, so
++ * it's read without locks, data_race() as the writers update
++ * need_reconnect, the bitmap and the channel count under their locks.
++ */
++static inline bool cifs_tcon_opens_dropped(struct cifs_tcon *tcon)
++{
++	struct cifs_ses *ses = tcon->ses;
++	unsigned long all;
++
++	/* advisory, written under other locks, see above */
++	if (data_race(!!tcon->need_reconnect))
++		return true;
++
++	/* advisory, written under chan_lock, see above */
++	all = data_race(CIFS_ALL_CHANNELS_SET(ses));
++	/* advisory, written under chan_lock, see above */
++	return (data_race(ses->chans_need_reconnect) & all) == all;
++}
++
+ static inline bool cifs_tcon_retry(struct cifs_tcon *tcon, int aborts)
+ {
+ 	return tcon->retry && atomic_read(&tcon->umount_aborts) == aborts &&
+diff --git a/fs/smb/client/file.c b/fs/smb/client/file.c
+index 16d0e4726eb0..4004c3d80ec9 100644
+--- a/fs/smb/client/file.c
++++ b/fs/smb/client/file.c
+@@ -1266,6 +1266,20 @@ static void cifsFileInfo_put_work(struct work_struct *work)
+ 	cifsFileInfo_put_final(cifs_file);
+ }
  
- /*
++/*
++ * Wait 250 ms before trying a failed server close again, a dying tcon
++ * ends the wait early, set_tcons_dying() wakes up response_q via the
++ * session waiters. It doesn't stop the attempts, the tcon may be shared
++ * with a superblock that stays mounted, which still needs the handle
++ * closed, and they're bounded anyway.
++ */
++static void cifs_serverclose_wait(struct TCP_Server_Info *server,
++				  struct cifs_tcon *tcon)
++{
++	wait_event_timeout(server->response_q, cifs_tcon_dying(tcon),
++			   msecs_to_jiffies(250));
++}
++
+ void serverclose_work(struct work_struct *work)
+ {
+ 	struct cifsFileInfo *cifs_file = container_of(work,
+@@ -1278,21 +1292,36 @@ void serverclose_work(struct work_struct *work)
+ 	int retries = 0;
+ 	int MAX_RETRIES = 4;
+ 
+-	do {
++	for (;;) {
++		/*
++		 * If the tcon or the whole session needs a reconnect, the
++		 * handle being closed can't be used anymore, the server
++		 * closes it with the old tcon or session or, for a durable
++		 * or persistent handle, after its timeout. So don't try
++		 * it again, also not after a reconnect that started during
++		 * the wait, which the next attempt would run first.
++		 */
++		if (cifs_tcon_opens_dropped(tcon))
++			break;
++
+ 		if (server->ops->close_getattr)
+ 			rc = server->ops->close_getattr(0, tcon, cifs_file);
+ 		else if (server->ops->close)
+ 			rc = server->ops->close(0, tcon, &cifs_file->fid);
+ 
+-		if (rc == -EBUSY || rc == -EAGAIN) {
+-			retries++;
+-			msleep(250);
++		if (rc != -EBUSY && rc != -EAGAIN)
++			break;
++		/* no wait and no warning then */
++		if (cifs_tcon_opens_dropped(tcon))
++			break;
++		retries++;
++		if (retries >= MAX_RETRIES) {
++			pr_warn("Serverclose failed %d times, giving up\n",
++				MAX_RETRIES);
++			break;
+ 		}
+-	} while ((rc == -EBUSY || rc == -EAGAIN) && (retries < MAX_RETRIES)
+-	);
+-
+-	if (retries == MAX_RETRIES)
+-		pr_warn("Serverclose failed %d times, giving up\n", MAX_RETRIES);
++		cifs_serverclose_wait(server, tcon);
++	}
+ 
+ 	if (cifs_file->offload)
+ 		queue_work(fileinfo_put_wq, &cifs_file->put);
+@@ -1393,7 +1422,11 @@ void _cifsFileInfo_put(struct cifsFileInfo *cifs_file,
+ 	oplock_break_cancelled = wait_oplock_handler ?
+ 		cancel_work_sync(&cifs_file->oplock_break) : false;
+ 
+-	if (!tcon->need_reconnect && !cifs_file->invalidHandle) {
++	/*
++	 * If the tcon or the whole session needs a reconnect, the handle
++	 * being closed can't be used anymore, see serverclose_work().
++	 */
++	if (!cifs_tcon_opens_dropped(tcon) && !cifs_file->invalidHandle) {
+ 		struct TCP_Server_Info *server = tcon->ses->server;
+ 		unsigned int xid;
+ 		int rc = 0;
+@@ -1405,7 +1438,12 @@ void _cifsFileInfo_put(struct cifsFileInfo *cifs_file,
+ 			rc = server->ops->close(xid, tcon, &cifs_file->fid);
+ 		_free_xid(xid);
+ 
+-		if (rc == -EBUSY || rc == -EAGAIN) {
++		/*
++		 * Also if that happened during the close, see
++		 * serverclose_work().
++		 */
++		if ((rc == -EBUSY || rc == -EAGAIN) &&
++		    !cifs_tcon_opens_dropped(tcon)) {
+ 			// Server close failed, hence offloading it as an async op
+ 			queue_work(serverclose_wq, &cifs_file->serverclose);
+ 			serverclose_offloaded = true;
+diff --git a/fs/smb/client/smb2pdu.c b/fs/smb/client/smb2pdu.c
+index 1f6b9c69c08b..16913813a3fb 100644
+--- a/fs/smb/client/smb2pdu.c
++++ b/fs/smb/client/smb2pdu.c
+@@ -296,6 +296,13 @@ smb2_reconnect(__le16 smb2_command, struct cifs_tcon *tcon,
+ 	if (!ses->server || !server)
+ 		return smb_EIO(smb_eio_trace_null_pointers);
+ 
++	/*
++	 * A CLOSE for the tcon or the whole session that needs a reconnect
++	 * fails at once, see below.
++	 */
++	if (smb2_command == SMB2_CLOSE && cifs_tcon_opens_dropped(tcon))
++		return -EAGAIN;
++
+ 	spin_lock(&server->srv_lock);
+ 	if (server->tcpStatus == CifsNeedReconnect) {
+ 		/*
+@@ -331,6 +338,18 @@ smb2_reconnect(__le16 smb2_command, struct cifs_tcon *tcon,
+ 	if (rc)
+ 		return rc;
+ 
++	/*
++	 * Also return for a CLOSE when the tcon or the whole session needs
++	 * a reconnect, before and after waiting for the TCP reconnect and
++	 * after getting the session_mutex: the handle being closed can't be
++	 * used anymore, the server closes it with the old tcon or session
++	 * or, for a durable or persistent handle, after its timeout.
++	 * Reconnecting the session and the tcon for it would only fail with
++	 * the stale handle.
++	 */
++	if (smb2_command == SMB2_CLOSE && cifs_tcon_opens_dropped(tcon))
++		return -EAGAIN;
++
+ 	spin_lock(&ses->chan_lock);
+ 	if (!cifs_chan_needs_reconnect(ses, server) && !tcon->need_reconnect) {
+ 		spin_unlock(&ses->chan_lock);
+@@ -342,6 +361,11 @@ smb2_reconnect(__le16 smb2_command, struct cifs_tcon *tcon,
+ 		      tcon->need_reconnect);
+ 
+ 	mutex_lock(&ses->session_mutex);
++	/* see above */
++	if (smb2_command == SMB2_CLOSE && cifs_tcon_opens_dropped(tcon)) {
++		mutex_unlock(&ses->session_mutex);
++		return -EAGAIN;
++	}
+ 	/*
+ 	 * Handle the case where a concurrent thread failed to negotiate or
+ 	 * killed a channel.
+@@ -3891,6 +3915,21 @@ __SMB2_close(const unsigned int xid, struct cifs_tcon *tcon,
+ 		smb2_set_replay(server, &rqst);
+ 	}
+ 
++	/*
++	 * smb2_reconnect() fails a close when the tcon or the whole
++	 * session needs a reconnect, but for a replay with retrans that may
++	 * have happened since then, during the back-off. Then the handle
++	 * being closed can't be used anymore and the request would use the
++	 * old session or tree, don't send it.
++	 */
++	if (retries && cifs_tcon_opens_dropped(tcon)) {
++		rc = -EAGAIN;
++		cifs_stats_fail_inc(tcon, SMB2_CLOSE_HE);
++		trace_smb3_close_err(xid, persistent_fid, tcon->tid, ses->Suid,
++				     rc);
++		goto close_exit;
++	}
++
+ 	rc = cifs_send_recv(xid, ses, server,
+ 			    &rqst, &resp_buftype, flags, &rsp_iov);
+ 	rsp = (struct smb2_close_rsp *)rsp_iov.iov_base;
+@@ -3914,8 +3953,11 @@ __SMB2_close(const unsigned int xid, struct cifs_tcon *tcon,
+ 	SMB2_close_free(&rqst);
+ 	free_rsp_buf(resp_buftype, rsp);
+ 
+-	/* retry close in a worker thread if this one is interrupted */
+-	if (is_interrupt_error(rc)) {
++	/*
++	 * Retry close in a worker thread if this one is interrupted,
++	 * unless the handle can't be used anymore, see above.
++	 */
++	if (is_interrupt_error(rc) && !cifs_tcon_opens_dropped(tcon)) {
+ 		int tmp_rc;
+ 
+ 		tmp_rc = smb2_handle_cancelled_close(tcon, persistent_fid,
+@@ -3925,7 +3967,13 @@ __SMB2_close(const unsigned int xid, struct cifs_tcon *tcon,
+ 				 persistent_fid, tmp_rc);
+ 	}
+ 
++	/*
++	 * Don't replay a close when the tcon or the whole session needs a
++	 * reconnect, the handle being closed can't be used anymore, see
++	 * smb2_reconnect().
++	 */
+ 	if (is_replayable_error(rc) &&
++	    !cifs_tcon_opens_dropped(tcon) &&
+ 	    smb2_should_replay(tcon, &retries, &cur_sleep))
+ 		goto replay_again;
+ 
 -- 
 2.43.0
 
