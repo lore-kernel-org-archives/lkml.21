@@ -1,90 +1,101 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=52.13.214.179
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797415757;
-	b=ZiWtMlRtwd5h+AKAK9slyk3fZlCOhETlbxlMMZj7Om2ty55hLCd0FZl5UiZCFr6eusrm
-	 bELoIe9ZUdDdilu+HOf457Z+efkz1uWUU6I76GnR6bQV+P8oUTkjifONuV4cARqGxj3kT
-	 h7G8/DZ4fKUd7NfeWYO8MZuvZq9iP2NO+KQFLf68gWF+t1R+eIRh8uKagf7AzWwXjdUGa
-	 1EqK1UaawcaTZAewjCmA4fhwFzlt757Xs0+/6ZOB0FFgArTTCjQ9UnvnRJpmqLGCUnC5B
-	 W9TQsDYYC5f7wOx0oABjx8Q133WS8LVaJxAvp2h6Ynp6zZ8C0F6TwuklnJhByn9o5oA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797415757;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:Received:Received:X-Farcaster-Flow-ID:Received:Received:
-	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
-	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
-	 X-ClientProxiedBy;
-	bh=0M1hPpHEiJ1+pX3ArWreLhq4vIawLmhJVk3SGyzCCgo=;
-	b=dXtPua6OIoN8B9lMFWorRu1c6EZblG1CJ7w6w29glOpqHnJXMqbwL6wcGEssce+jXthB
-	 YJBAaIFzf0SbzdPYf1tmNhyE99oS5Er5GDG+JkOlBiul74r69heZ0pMT5Bftax3iHIghH
-	 bTsiUXG2SpLUnk+C9l/aSYyMi/4vTxKbQ0hwZDKycBCerT1ML+FM5QNqESws3K0HqGk7a
-	 G5NsmPF8Nri+8i3ngZseVXWM5/N7T6rMSI+AF+wYUO594sbVikftLRN0zWQmxohJSqvyX
-	 RLEMJO4RKTWvDLeRmqyXLPbGTmZ0OdrGYX9Kwiecc5FkQbTGJnH/4YZjgvhdmiruhrQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amazon.com;
-	spf=pass smtp.mailfrom=amazon.de;
-	dkim=pass header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=m+B7uTrp;
-	arc=none smtp.remote-ip=52.13.214.179
-Received: from pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com (pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com [52.13.214.179])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797415791;
+	b=EG+Osc1ZXC1iaEusKdiXJeI7ChJs97KexpCrmHSqoS9uKcHefUAY6yLSrVyshi0ZFOBh
+	 wx29o4t3lo6Md8r715GTgu1fAZGwEvPQcY40UUc7hxRiuYmErdn85lW9s5kioumCOjKYL
+	 77hdJNH3Do1CZFP8VhZZaUlPK1XwwCHSwtamVes0CBQQF/yJOU5W8scER4CJ5Bu2eK8Jk
+	 5G087IZPLW4Moq6/7tiYtRBajsIopNh6rnl4Q5M9Yt7ffkPocduEnWsv7OWrbBewHd4zQ
+	 auHcYut+FEF/CWD6pSt1e+y+mE/bL4gb7sIvScVpwdC8HwNrkuenMtKWb1BCMXlqcOQ==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797415791;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:
+	 MIME-Version:References:In-Reply-To:From:Date:X-Gm-Features:
+	 Message-ID:Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
+	bh=9K0Ngr/PdgGZGGrn07/xqnF9+aepSXUsDy8cGcdv7xo=;
+	b=utn9eB8CbEGv7H9RBCd8aUQZVAynBDyYOUJkQJAT08cymLJNNYlqf2FBnVndr0FeLtk4
+	 e7jQ6sFjk0uGAsRLFsijjgsyZyrQsvc8THoJ/sfS/485y5Gt04wlaYRSMhT9Pi9C0PatZ
+	 Cg/odF++uPB6/xOT1c0ATN8XFP3CCm1EvHwKGwGO/NJ43cWwoURvOYJXstopLfUGjelIv
+	 MwTo57wOLmXlFGpfvH1U/fOZWOq74mURleBpWMTGHON1ZsAL3P0838+gWP68bD6GIynvN
+	 xld/25n9c8VxpfYkoyulGZr9an1O2ZoptnYW59fjwIXg5Q/U3cYjN/9qAAk0jFnAiDQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=google.com;
+	spf=pass smtp.mailfrom=google.com;
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ESCqBkjv;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=209.85.221.52
+Received: from mail-wr1-f52.google.com (mail-wr1-f52.google.com [209.85.221.52])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 27F01606A320;
-	Wed, 16 Dec 2026 10:09:17 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 27F01606A320
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amazon.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=amazon.de
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4179E606A324
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:09:50 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4179E606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=amazon.com header.i=@amazon.com header.a=rsa-sha256 header.s=amazoncorp2 header.b=m+B7uTrp
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=ESCqBkjv
+Received: by mail-wr1-f52.google.com with SMTP id ffacd0b85a97d-4a34ffd3e39so1094839f8f.0
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 02:09:49 -0800 (PST)
+ARC-Seal: i=1; a=rsa-sha256; t=1797415788; cv=none;
+        d=google.com; s=arc-20260327;
+        b=IfwFvOUT8x0JhYy10jX0xHSqJbzoY27xfTZBWvmF1bS9i61UbBDdZQ1yp6HtoIWWjR
+         Vc1c+Tmmf5JYv40fXFZDZYhkiDGjmS+mf6XY/jYB2LLHUZbxyJ0wUImSm/SNXwdVOhWF
+         EpDpfNomn50hk+pOucXRvpYdCLIVhCTGaMVHJjydEuyp1P+B7T+iHAqTKbvxEUUm17sM
+         oJbTNl+n3YRynXw64h6tfRAvmp2TSHf91j0ksZntdoLliKqeGpGcYVGwSexE+JR7ZCJ3
+         U8RqBhI2XvijBLdHGKKpL4pMYKWD5np2wqNZcdPtpKQlUHYM9BksHCDfJNI3xFxKAdrQ
+         /5wA==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=google.com; s=arc-20260327;
+        h=content-transfer-encoding:cc:to:subject:message-id:date:from
+         :in-reply-to:references:mime-version:dkim-signature;
+        bh=9K0Ngr/PdgGZGGrn07/xqnF9+aepSXUsDy8cGcdv7xo=;
+        fh=1RhDmUD1an8U8w2LHb9FxPgDaQReANRStVO2yo5Sa4I=;
+        b=OeceNjd32bZS0a0Q6qb2N2TMU+N+SlmISwOKp7xdxYCEA9CDCZHAdGEpE9F4N3UzbF
+         n1sOKGbtgYgxMN3jc+kAgB32Y4thR7+eUQD6Aw/D+YN6B95opevS80kmwFGCQ39kGnoy
+         o/DG+sF09ZmuoxBrd+VATIY3a635idGu/3XyM89Ya/fQL71tF01isG845dt57scAbXSb
+         vd2p9l/87y1PIVnrbDa4ees6tbcnpQG/spxMmNRMGNkQPfCqN+g5Z4NP8Y0VCO8U9JEC
+         2ivTH+bAZaWoLlkgCF6Ncmq+yMtPQvZLyIXUt9He61lSzTYPJ4a1VITi4L7PwfCnK27o
+         zIUQ==;
+        darn=vger.kernel.org
+ARC-Authentication-Results: i=1; mx.google.com; arc=none
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=amazon.com; i=@amazon.com; q=dns/txt; s=amazoncorp2;
-  t=1797415757; x=1828951757;
-  h=from:to:cc:subject:date:message-id:in-reply-to:
-   references:mime-version:content-transfer-encoding;
-  bh=0M1hPpHEiJ1+pX3ArWreLhq4vIawLmhJVk3SGyzCCgo=;
-  b=m+B7uTrpvSNTj1QRb7JMMd5tDkTnu+Ib7xgUnuuoCfSCcuLZqR3meJeq
-   9adgXMoFli6a7Rhji9dQSW8a7yJwcyOb2lj2bQNTvUpTuPrfww21A4pE8
-   67Aqvb+C4ZbLCBoogwrlqu2+p7MP8Uj+jl2ndk9LDUbko28+Ad4Mucqse
-   e80ZjHxFfbANiChKMHPrT5ePYaD+P7ALn0dx5Ms5N9gmn1UcREmklSKBu
-   PT0pj0vGUbu375Y0ROl3bRFnqeEXwe/0nxs6CHes4FvFyDW08q5hsSlJP
-   ofrAsRIWPSh7IieDP1G+AXiJ+S38tXIt7AkNY9ZlftoUZ62J2Seb4iVg6
-   g==;
-X-CSE-ConnectionGUID: uvPa/o0nT6K6wNOqwjwB3w==
-X-CSE-MsgGUID: OXtCk4UyTGyGYp/qnkC6yw==
-X-IronPort-AV: E=Sophos;i="6.29,106,1794873600"; 
-   d="scan'208";a="37097704"
-Received: from ip-10-5-9-48.us-west-2.compute.internal (HELO smtpout.naws.us-west-2.prod.farcaster.email.amazon.dev) ([10.5.9.48])
-  by internal-pdx-out-005.esa.us-west-2.outbound.mail-perimeter.amazon.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 10:09:14 +0000
-Received: from EX19MTAUWB002.ant.amazon.com [205.251.233.111:14426]
- by smtpin.naws.us-west-2.prod.farcaster.email.amazon.dev [10.0.48.71:2525] with esmtp (Farcaster)
- id c9d18cbd-135e-4bbb-963d-944d059615c7; Wed, 16 Dec 2026 10:09:14 +0000 (UTC)
-X-Farcaster-Flow-ID: c9d18cbd-135e-4bbb-963d-944d059615c7
-Received: from EX19D001UWA001.ant.amazon.com (10.13.138.214) by
- EX19MTAUWB002.ant.amazon.com (10.250.64.231) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:09:12 +0000
-Received: from ip-10-253-83-51.amazon.com (172.19.99.218) by
- EX19D001UWA001.ant.amazon.com (10.13.138.214) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_128_CBC_SHA) id 15.2.2562.57;
- Wed, 16 Dec 2026 10:09:08 +0000
-From: Alexander Graf <graf@amazon.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, Arnd Bergmann
-	<arnd@arndb.de>
-CC: The AWS Nitro Enclaves Team <aws-nitro-enclaves-devel@amazon.com>,
-	Jonathan Corbet <corbet@lwn.net>, Shuah Khan <skhan@linuxfoundation.org>,
-	Randy Dunlap <rdunlap@infradead.org>, Marek Szyprowski
-	<m.szyprowski@samsung.com>, Robin Murphy <robin.murphy@arm.com>,
-	<linux-kernel@vger.kernel.org>, <linux-doc@vger.kernel.org>,
-	<iommu@lists.linux.dev>, Paolo Bonzini <pbonzini@redhat.com>, "Stefano
- Garzarella" <sgarzare@redhat.com>, Stefan Hajnoczi <stefanha@redhat.com>,
-	Andrew Morton <akpm@linux-foundation.org>, David Hildenbrand
-	<david@kernel.org>, Mike Rapoport <rppt@kernel.org>, <diapop@amazon.com>,
-	<mancio@amazon.com>, <mknaust@amazon.com>, <nh-open-source@amazon.com>,
-	<kvm@vger.kernel.org>, <virtualization@lists.linux.dev>, <linux-mm@kvack.org>
-Subject: [PATCH v2 23/40] nitro_enclaves: Add the device add command
-Date: Wed, 16 Dec 2026 09:54:59 +0000
-Message-ID: <172a22aa494a239275e66c00befe39d49b3d34a7.1797067767.git.graf@amazon.com>
-X-Mailer: git-send-email 2.47.1
-In-Reply-To: <cover.1797062402.git.graf@amazon.com>
-References: <cover.1797062402.git.graf@amazon.com>
+        d=google.com; s=20260707; t=1797415788; x=1798020588; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:from:to:cc:subject
+         :date:message-id:reply-to:content-type;
+        bh=9K0Ngr/PdgGZGGrn07/xqnF9+aepSXUsDy8cGcdv7xo=;
+        b=ESCqBkjvy5AolfELbEaxbl+GhmONgV60530dEYAY0ggd17Ytz1SHNHyZAywe3qEKZB
+         bNS0LGrnSgSZVJPLvEqiC6SEB9fDviot28iaXdN9IE3UYhX928fg4ZM2xuR+oCi4Z8pF
+         GrkLcgXcBcgZOE+B6Iwp7Yfn+e9DZs3MwW43HvYHBMriLOXN22YWtSHYPi9ZQx+dhjY7
+         lSN109A2+BsAMxhttUiGp54T3LF6ssV0YRAsa6I0OolrQDnh++nGcslO3L2SfJNpTCO8
+         +0rVGudEbGDQuzSF6dh2CDyEgemvHiuK9IsOJJdqR+wYLU/2SkOQY3l9blDSRqeClhdm
+         erNw==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797415788; x=1798020588;
+        h=content-transfer-encoding:content-type:cc:to:subject:message-id
+         :date:from:in-reply-to:references:mime-version:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9K0Ngr/PdgGZGGrn07/xqnF9+aepSXUsDy8cGcdv7xo=;
+        b=v8sPtv7KbWRRIN5mRx/8mUwm2OC7zzDSZ4YTrelUL6xIgdIu0lbEVwjpsRFzxNs6OR
+         lboNabFLS0TjqaMfextutHpuNQfw0L7gNoK80O7Gbs+kMLPByzaAl9a6uUq+JD4vHY2m
+         V0MdyKdu0hxsfwBxYRPds8OJZAtr733luqgBBEeoAQwV7SAn7tvKdIadTWsKIv7cZJVK
+         EsrKWJ5jEGb5tL+QUEcF+H+ksXdPrJzUhXl5Sr+Yo3DoN4ldn8xtS6fU8Z057A/uUfAb
+         TkbYYplFjxKCj6M8VQN67uyhEQpYW1SvTMrLyXF1/1w6jBNcYeBnz4Z6YilC+mh4nBPz
+         GltQ==
+X-Forwarded-Encrypted: i=1; AL+hErFUQKPV+Fnx9iQEa/JnGAEKd8/WesfNIISpz0WBgbPtxDMDvIuT6klilFrbroTe7+gICkudfYILRIhjE4g=@vger.kernel.org
+X-Gm-Message-State: AB4q+uG4erubGQC7O9tkczK72NiNkqF6teaOdwJCpAh8moevgqKMtU0b
+	2SfQZc3wGnRTqCbbNGDGt2uvip8wbJbDai/IlELUzICRUwez+gOb7LRN2EfpHeulESEOyhc2nTw
+	GES45Em2tUsDW3YzBKRGSVSP85ZJYc9dyVSQ1/6jI
+X-Gm-Gg: AZFdTZcVBPSvtQxRsmKuyTRmXCbv4g5FzW9V2k1pWL+7miGk/BIuATFlZrLop5khudk
+	UObyQQ6c3UJVDggLVnhdTEnFtPefJNK5KtuRXvpiLGjDg3ZwhEeF8Z4ZFb64MQ1/9umsKWji24W
+	xG/GzSF6SDmPRPMGUGYkpy/AVVnd+fSvmql2NleCpfyKmS08XPifiNXKPEwFz221VzGk+M5sIiZ
+	6rc3bHl0vLEQbhObLiOGebJ3CpyNBgJ4osluiey756gy1YGaFVCL9ZPb2dvDpttODvVOFIRRffT
+	lstS/M0POtxk9HjtZ3Z4cTOMYZ6S7rqCZoQPT4HhUc6DdKBwKrWBd31QNJc3EtbqRJWsSsPFd7T
+	YCIKgN9eUG/0con86mx7NaiyEkAo9lkHF7pETQfXxtGewolErdKjHw+DqFdQD01Dz59HGWCidBf
+	yh1QC6i7jEps/SjuP5xJU1J1aBd8lAS4Kafg==
+X-Received: by 2002:a05:6000:388:b0:4d1:41c0:23ad with SMTP id
+ ffacd0b85a97d-4ea7f0a83d9mr3199760f8f.24.1797415788047; Wed, 16 Dec 2026
+ 02:09:48 -0800 (PST)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,161 +105,73 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Content-Type: text/plain
-X-ClientProxiedBy: EX19D031UWA002.ant.amazon.com (10.13.139.96) To
- EX19D001UWA001.ant.amazon.com (10.13.138.214)
+References: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
+In-Reply-To: <20261216-drm_bridge_bindings-v1-0-6d6239c260c0@redhat.com>
+From: Alice Ryhl <aliceryhl@google.com>
+Date: Wed, 16 Dec 2026 11:09:35 +0100
+X-Gm-Features: Aa3M54qRLRaE2EvLLHI7zqoP6ccuxCIRixyoHljQQq7WjtyLo9X3peZw94RHamA
+Message-ID: <CAH5fLggYrSxfXnhf18ujjkD+uxZGZUFwkV0pzQ+fdH1J1RX_Sg@mail.gmail.com>
+Subject: Re: [PATCH 0/7] rust: drm: add bridge abstractions
+To: Albert Esteve <aesteve@redhat.com>
+Cc: Miguel Ojeda <ojeda@kernel.org>, Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
+	=?UTF-8?Q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
+	Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
+	Trevor Gross <tmgross@umich.edu>, Danilo Krummrich <dakr@kernel.org>, 
+	Daniel Almeida <daniel.almeida@collabora.com>, Tamir Duberstein <tamird@kernel.org>, 
+	Alexandre Courbot <acourbot@nvidia.com>, =?UTF-8?Q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
+	Rob Herring <robh@kernel.org>, Saravana Kannan <saravanak@kernel.org>, David Airlie <airlied@gmail.com>, 
+	Simona Vetter <simona@ffwll.ch>, Igor Korotin <igor.korotin@linux.dev>, rust-for-linux@vger.kernel.org, 
+	devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	dri-devel@lists.freedesktop.org, mripard@kernel.org, 
+	luca.ceresoli@bootlin.com
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
 
-In preparation to support Nitro Sandboxes, which allow the parent to
-back arbitrary virtio devices, add the command definition for adding
-devices to a slot.
+On Wed, Dec 16, 2026 at 9:44=E2=80=AFAM Albert Esteve <aesteve@redhat.com> =
+wrote:
+>
+> Hi,
+>
+> This series adds Rust abstractions for DRM bridges, both the consumer
+> side (attaching a registered bridge to an encoder chain, reading EDID
+> data, filling connector modes) and the producer side (registering a
+> bridge driver and its callbacks).
+>
+> It replaces the panel abstractions series [1]: with every panel now
+> embedding a drm_bridge [2], drm_panel_bridge_add() and similar are
+> deprecated (see Documentation/gpu/todo.rst), so investing in a separate
+> Rust panel API is no longer worthwhile. Thus, the panel series is
+> dropped. Panel drivers that need a device-tree handle can use
+> bridge::Bridge::from_of_node() once this lands.
+>
+> Rob Herring's comment in [1] was addressed in patch 1: Rust
+> treats struct device_node as opaque from the start, with no safe
+> public raw-pointer escape hatch.
+>
+> Patch 6 derives drm_bridge->ops from the hooks a BridgeFuncs
+> implementation provides, so a bridge cannot advertise an operation
+> flag without implementing the corresponding hook. The mandatory
+> atomic state hooks are always wired to the C helpers, as
+> drm_bridge_attach() invokes them unconditionally through
+> drm_bridge_priv_state_funcs. The atomic callbacks do not expose the
+> struct drm_atomic_state parameter yet; bridges that need to inspect
+> the atomic commit state cannot be implemented until bridge state
+> support is added.
+>
+> Every commit compiles standalone and the KUnit suite in patch 7 runs
+> green under tools/testing/kunit/kunit.py.
+>
+> LLM agents were used for reviews and helped in planning and testing,
+> but a big part of the coding was first written manually, based on prior
+> panel series.
+>
+> [1] https://lore.kernel.org/all/20260817-drm_panel_bindings-v1-0-1f974508=
+a31c@redhat.com/
+> [2] https://lore.kernel.org/all/20260916-drm-bridge-every-panel-v3-0-83af=
+b4f1a707@bootlin.com/
+>
+> Signed-off-by: Albert Esteve <aesteve@redhat.com>
 
-The device add command specifies the virtio device shape (type, nr VQs,
-features, config space), but also allows to specify backing ranges for
-DMB or SHM regions.
+What is the intended end-user of these abstractions?
 
-The full response with the device information is part of the info page
-at the returned offset.
-
-Signed-off-by: Alexander Graf <graf@amazon.com>
----
- drivers/virt/nitro_enclaves/ne_pci_dev.h | 88 ++++++++++++++++++++++++
- 1 file changed, 88 insertions(+)
-
-diff --git a/drivers/virt/nitro_enclaves/ne_pci_dev.h b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-index f43a89810117d..8bc0c34b38c98 100644
---- a/drivers/virt/nitro_enclaves/ne_pci_dev.h
-+++ b/drivers/virt/nitro_enclaves/ne_pci_dev.h
-@@ -163,6 +163,7 @@
-  * @SLOT_ADD_BULK_VCPUS:	Add a number of vCPUs, not providing CPU ids.
-  * @SLOT_ADD_INFO_PAGE:		Give a slot the info page, a memory region the
-  *				device writes.
-+ * @SLOT_ADD_DEVICE:		Give a slot a device the enclave will drive.
-  * @SLOT_POOL_DONATE:		Donate one page of parent memory to the slot
-  *				pool.
-  * @SLOT_POOL_SHUTDOWN:		Give the whole slot pool back.
-@@ -188,6 +189,7 @@ enum ne_pci_dev_cmd_type {
- 	SLOT_ADD_BULK_VCPUS	= 11,
- 	/* 12 is a command this driver does not implement. */
- 	SLOT_ADD_INFO_PAGE	= 13,
-+	SLOT_ADD_DEVICE		= 14,
- 	SLOT_POOL_DONATE	= 16,
- 	SLOT_POOL_SHUTDOWN	= 17,
- 	SLOT_POOL_BASE_DONATE	= 25,
-@@ -335,6 +337,73 @@ struct slot_add_info_page_req {
- 	u64	info_size;
- };
- 
-+/**
-+ * NE_MAX_VQS_PER_DEVICE - Highest number of virtqueues one device may have.
-+ */
-+#define NE_MAX_VQS_PER_DEVICE		(64)
-+
-+/**
-+ * NE_MAX_BACKING_RANGES - Highest number of memory ranges one device may be
-+ *			   backed by.
-+ */
-+#define NE_MAX_BACKING_RANGES		(4)
-+
-+/**
-+ * struct ne_backing_range - One run of enclave memory a device works out of.
-+ * @phys_addr:	Physical address of the run, in the parent's address space.
-+ * @size:	Size, in bytes, of the run.
-+ */
-+struct ne_backing_range {
-+	u64	phys_addr;
-+	u64	size;
-+};
-+
-+/**
-+ * struct ne_vq_wiring - How the enclave reaches one virtqueue of a device.
-+ * @msix_vector:		Interrupt vector the device raises for the queue.
-+ * @notify_index:		Index the enclave writes to notify the device.
-+ * @msix_entry:			Entry in the enclave's interrupt table holding
-+ *				@msix_vector.
-+ * @doorbell_offset:		Offset of the queue's doorbell in the device's
-+ *				doorbell window.
-+ */
-+struct ne_vq_wiring {
-+	u16	msix_vector;
-+	u16	notify_index;
-+	u16	msix_entry;
-+	u16	doorbell_offset;
-+};
-+
-+static_assert(sizeof(struct ne_vq_wiring) == 8);
-+
-+/**
-+ * struct slot_add_device_req - SLOT_ADD_DEVICE request.
-+ * @slot_uid:			Slot unique id mapped to the slot to give the
-+ *				device to.
-+ * @device_type:		Type of device to give the slot.
-+ * @num_vqs:			Number of virtqueues the device has, at most
-+ *				NE_MAX_VQS_PER_DEVICE.
-+ * @device_features:		Feature bits the parent offers the enclave for
-+ *				the device.
-+ * @config_size:		Number of bytes of @device_config the device
-+ *				reads.
-+ * @num_backing_ranges:		Number of entries of @backing_ranges the
-+ *				device reads, at most NE_MAX_BACKING_RANGES.
-+ * @device_config:		Type-specific configuration of the device.
-+ * @backing_ranges:		Runs of enclave memory the device works out of.
-+ */
-+struct slot_add_device_req {
-+	u64	slot_uid;
-+	u32	device_type;
-+	u32	num_vqs;
-+	u8	device_features[64];
-+	u32	config_size;
-+	u32	num_backing_ranges;
-+	u8	device_config[64];
-+	struct ne_backing_range backing_ranges[NE_MAX_BACKING_RANGES];
-+} __packed;
-+static_assert(sizeof(struct slot_add_device_req) <= NE_SEND_DATA_SIZE);
-+
- /**
-  * struct slot_pool_donate_req - SLOT_POOL_DONATE and SLOT_POOL_BASE_DONATE
-  *				 request.
-@@ -410,6 +479,15 @@ struct slot_pool_mem_donate_req {
-  *				slot out of.
-  * @limits.reserved14:		SLOT_POOL_GET_LIMITS. Bytes the device writes as
-  *				zero.
-+ * @add_device:			Fields SLOT_ADD_DEVICE fills.
-+ * @add_device.device_uid:	SLOT_ADD_DEVICE. Unique id of the new device.
-+ * @add_device.num_vqs:		SLOT_ADD_DEVICE. Number of entries of wiring
-+ *				the device wrote to the info page.
-+ * @add_device.reserved12:	SLOT_ADD_DEVICE. Bytes owned by other
-+ *				commands.
-+ * @add_device.vq_wiring_offset:	SLOT_ADD_DEVICE. Offset into the info
-+ *				page at which @num_vqs entries of struct
-+ *				ne_vq_wiring start.
-  */
- struct ne_pci_dev_cmd_reply {
- 	s32	rc;
-@@ -445,6 +523,12 @@ struct ne_pci_dev_cmd_reply {
- 			u16	slots_per_donation;
- 			u16	reserved14;
- 		} limits;
-+		struct {
-+			u64	device_uid;
-+			u32	num_vqs;
-+			u32	reserved12;
-+			u64	vq_wiring_offset;
-+		} add_device;
- 	};
- };
- 
-@@ -454,6 +538,10 @@ static_assert(offsetof(struct ne_pci_dev_cmd_reply, start.enclave_cid) == 16);
- static_assert(offsetof(struct ne_pci_dev_cmd_reply, alloc.slot_uid) == 8);
- static_assert(offsetof(struct ne_pci_dev_cmd_reply, alloc.mem_regions) == 32);
- static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.slot_uid) == 8);
-+static_assert(offsetof(struct ne_pci_dev_cmd_reply, add_device.device_uid) == 8);
-+static_assert(offsetof(struct ne_pci_dev_cmd_reply, add_device.num_vqs) == 16);
-+static_assert(offsetof(struct ne_pci_dev_cmd_reply,
-+		       add_device.vq_wiring_offset) == 24);
- static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.enclave_cid) == 16);
- static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.mem_regions) == 32);
- static_assert(offsetof(struct ne_pci_dev_cmd_reply, info.mem_size) == 40);
--- 
-2.47.1
-
+Alice
