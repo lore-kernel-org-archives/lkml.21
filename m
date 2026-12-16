@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797443507;
-	b=bxyjp2kU+XPe5nMnBbzRfqyLP/KLWtWDPORC7nQHGmTITF2Ut1s+2kx253JOCMx4fFJk
-	 FoXMi9mYN8JdvRhVDlXkY3DDt5maavJf40OZXc3B9onkQX3e0KWYCcIH3yxUx8a9NjGWX
-	 UXox0D41PwZqx1p3Ei+ywLCzhcW4L+qZUhgVIe/ReZ4DcvUmmL/oD0XiV+OcEMvYMw+LH
-	 JxRP0I6Ev6Zu8KD1/xBx0TDWWuXeCN6+Q49S2SVY0tqirm6J0QyPkpckv3BH2QgNCfLk1
-	 HX4S6U5lhb3YApgjnCMdZle9nzmPeUACHyqLl9MAqf1bwlMCs5/LzUgHBFgT2pjgyHQ==
+	t=1797443502;
+	b=vScuNEuXmZO/XAIhu4++m2JYQuzIdHemYxxZvtkEmozHtYkL4YG59+UF74NUHWMTKzYk
+	 dEK1EV3zu6B0HhGC9y6xG/PYZAcqQigBLrqWF13UJYmDcvkB4Hsy/btlUBXIys57ms0g5
+	 oU7KfoHvhymLcjYacR0ATqO58VDGf9++e4XL83VRZ6pQWN05BnK3njVgfCOBW67CeCPBn
+	 sRQGfrM1l0WP6hAplmAllfkCbOCqPQtnB3pS8oa8K7Aje0XoEltizpiW73BYFgXkmpDrG
+	 bsFAf+RNfXfCmCGjD/RYCq+EDPBjdQpftMLMKgg1XstnHOsfyiKOIRLTHge0ngDZuOQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797443507;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797443502;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=uOFzeuiV7oGeEUx69mGHKWjatOg4BXW8kYZeMBUDBYo=;
-	b=vU4QxJIrSbntVwQAEttOYvYVblTtWIEc8wRYAcf+19gw4LtZxtNOiccYl1ZKQveGTIIB
-	 zcq4kp4pe18I+swOAwSiE+Eh85qvIytP9u1eyOa9XwRyh9BTPVFkEBMxeZKCVLi41no41
-	 lDUE/02vXacSabnKHmDh86QNqiSkmXI/6VQsusO24KP51CT0G03NVD1zsl4blST8DIWp/
-	 Dre18uFvf6xb2oHijDWXM2+eqUm0h7wCiXHTFcu/TofSYOLDmPd/+Ca5PtAC72pEWyXCx
-	 g0+UWC6mEio10RT9xogQ4ujdG0qZwVHb6BLLc5RHh3cBe1xQfECgrkmb74GHbkF+aKg==
+	 MIME-Version:Content-Transfer-Encoding;
+	bh=8Zd8eoF6pq1isijhdqBfvhrQbbUOM/EluG1KiO76YY4=;
+	b=0prC1M1euubFDK9vlFiF2Lcevcw1mC3xpXpMHHJ+5gcW4e7ClHTT8KcWy4e7DBdfxH4s
+	 +gNj2+6RaXv4gL9TTYRhQoPNFa5iufbolRWJkqkL9TRY2rtYDjyWzr2+0m+Nyo/qiRWZw
+	 teMZ7JBx0FCcCwCiyNvL0aJfjTicp+PKtL8Etc22mYqrqiwOVgXSrCbEHOPqSFYSjooty
+	 O6Yx8Sq5N6ovxbffNAWjVGplBHQRovncxKjZTqhqzatw5Trle1tW/cKzEPHONbQt8vpbK
+	 q2NsgbFDmZIxyDfMMJxfWwmgdBG0MdOYUZeVJFMbUKdhxoKyFySIXWVMvEO5G9P0tRQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iP6Oy7ks;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSdaBNZR;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5A5D5606A6B4;
-	Wed, 16 Dec 2026 17:51:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A5E19606A31D;
+	Wed, 16 Dec 2026 17:51:42 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iP6Oy7ks
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id DAA481F0156C;
-	Wed, 16 Dec 2026 17:51:46 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eSdaBNZR
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 131E11F00936;
+	Wed, 16 Dec 2026 17:51:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797443507;
-	bh=uOFzeuiV7oGeEUx69mGHKWjatOg4BXW8kYZeMBUDBYo=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=iP6Oy7ksGfXAW2egPQzsADkSk3jClg1UhMjAe9WATDNXkTXwnFMwLQ2mm85mWe3gF
-	 OxZL96h5CpqzCNVXlGrOSe5mnMWIEvFh1DFnLrzpmQItMSm/Vz5SxkhkZd9iGmXLGp
-	 a4w6H8LKz18x1FVKCugpygOQr9Ydy/iFqP8eqsqX4NdDpcmn3zecGPiqxTOEUjWjF9
-	 oS5Xg+yTtXGL6+waoO3YR0QS8yz+E+1jthvitz/0uD8x7Wd7dARCx0kMN+GEMBGrNu
-	 LEqdDYpBPDDWjj5VHrfwD5prGuYzuwmypDkNCLcAteSaSiMH78c/u1bHf0p4fN0b4H
-	 1ITcXE8jgDwMA==
+	s=k20260515; t=1797443502;
+	bh=8Zd8eoF6pq1isijhdqBfvhrQbbUOM/EluG1KiO76YY4=;
+	h=From:To:Cc:Subject:Date;
+	b=eSdaBNZRLk+Z2NeuYbT33Vfy0ir2IXYdYEJWz5mL70VA/kVsKN9UCEb9JU/BGI/vw
+	 zHnvx82vJ+2XVIbSszM5ijLZIUOxffzDXVk39p+0BQXXCraCiQAH0LcjrZ588OIri/
+	 pUZANauiAcbqvsck1HKsBB5HcaKwJUL8qgzx5j0IzX14OchGWafmu6oyHN4I31SPGO
+	 3BlcFM+sCk0Jiws6ZL3loQYY2/UXmBjKroOfFi4IJUyook2WasYCgQhVodjtzQNnF7
+	 DJpfyomD5r9nqmsoV4YOHkCePOVEkBWMyNZ7iGwJCOkYbf5JOygMVv3SLhX5sXPLDS
+	 a3Nej6/5+fcLg==
 From: Namhyung Kim <namhyung@kernel.org>
 To: Arnaldo Carvalho de Melo <acme@kernel.org>
 Cc: Ian Rogers <irogers@google.com>,
@@ -50,12 +50,10 @@ Cc: Ian Rogers <irogers@google.com>,
 	LKML <linux-kernel@vger.kernel.org>,
 	linux-perf-users@vger.kernel.org,
 	Alireza Haghdoost <haghdoost@uber.com>
-Subject: [PATCH v6 08/29] perf dso: Add dso__data_set_file_size() helper
-Date: Wed, 16 Dec 2026 09:51:19 -0800
-Message-ID: <20261216175141.1175133-9-namhyung@kernel.org>
+Subject: [PATCH v6 00/29] erf dso: Per-binary-type DSO data cache for lazy symbols
+Date: Wed, 16 Dec 2026 09:51:11 -0800
+Message-ID: <20261216175141.1175133-1-namhyung@kernel.org>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-In-Reply-To: <20261216175141.1175133-1-namhyung@kernel.org>
-References: <20261216175141.1175133-1-namhyung@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -67,62 +65,174 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Add dso__data_set_file_size() helper taking enum dso_binary_type and
-use it in machine__process_ksymbol_register() instead of modifying
-dso__data(dso)->file_size directly.  This prepares for supporting
-per-binary-type data caches.
+Hello,
 
-Tested-by: Alireza Haghdoost <haghdoost@uber.com>
-Signed-off-by: Namhyung Kim <namhyung@kernel.org>
----
- tools/perf/util/dso.c     | 6 ++++++
- tools/perf/util/dso.h     | 1 +
- tools/perf/util/machine.c | 3 ++-
- 3 files changed, 9 insertions(+), 1 deletion(-)
+The DSO data cache currently keeps a single file descriptor, page cache,
+file size, and error state per DSO, assuming all reads target the same
+binary type.  In practice, a DSO may need cached access to more than one
+backing file -- for example, the runtime binary for annotation or trace
+decoding alongside a separate debuginfo/symtab file for lazy symbol name
+loading.
 
-diff --git a/tools/perf/util/dso.c b/tools/perf/util/dso.c
-index fff37668bcbc97a2..16296222f0079b91 100644
---- a/tools/perf/util/dso.c
-+++ b/tools/perf/util/dso.c
-@@ -1387,6 +1387,12 @@ static int dso__data_file_size(struct dso *dso, struct machine *machine)
- 	return file_size(dso, machine);
- }
- 
-+void dso__data_set_file_size(struct dso *dso, enum dso_binary_type type __maybe_unused,
-+			     u64 size)
-+{
-+	dso__data(dso)->file_size = size;
-+}
-+
- /**
-  * dso__data_size - Return dso data size
-  * @dso: dso object
-diff --git a/tools/perf/util/dso.h b/tools/perf/util/dso.h
-index 82bc2955b42288ef..d6feeedb2df59d11 100644
---- a/tools/perf/util/dso.h
-+++ b/tools/perf/util/dso.h
-@@ -944,6 +944,7 @@ bool dso__data_get_fd(struct dso *dso, struct machine *machine, int *fd)
- void dso__data_put_fd(struct dso *dso) __releases(&dso__data_open_lock);
- void dso__data_close(struct dso *dso) __must_not_hold(&dso__data_open_lock);
- 
-+void dso__data_set_file_size(struct dso *dso, enum dso_binary_type type, u64 size);
- off_t dso__data_size(struct dso *dso, struct machine *machine);
- ssize_t dso__data_read_offset(struct dso *dso, struct machine *machine,
- 			      u64 offset, u8 *data, ssize_t size);
-diff --git a/tools/perf/util/machine.c b/tools/perf/util/machine.c
-index 5fbc5941a2bcd4ea..3bcb8b34939d15ea 100644
---- a/tools/perf/util/machine.c
-+++ b/tools/perf/util/machine.c
-@@ -799,7 +799,8 @@ static int machine__process_ksymbol_register(struct machine *machine,
- 		}
- 		if (event->ksymbol.ksym_type == PERF_RECORD_KSYMBOL_TYPE_OOL) {
- 			dso__set_binary_type(dso, DSO_BINARY_TYPE__OOL);
--			dso__data(dso)->file_size = event->ksymbol.len;
-+			dso__data_set_file_size(dso, DSO_BINARY_TYPE__OOL,
-+						event->ksymbol.len);
- 			dso__set_loaded(dso);
- 		} else if (event->ksymbol.ksym_type == PERF_RECORD_KSYMBOL_TYPE_BPF &&
- 			   is_bpf_image(event->ksymbol.name)) {
+To avoid interfering with the cached runtime binary, lazy symbol loading
+previously reopened, read, and closed the symbol table file on every
+lookup.
+
+This series generalizes the DSO data cache to track independent state
+per binary type and switches lazy symbol loading to use it:
+
+1. Lockless type lookup and lighter cache locking (patches 1-4):
+   Make binary-type lookups lockless once resolved, switch DSO data
+   locking to a reader-writer lock to reduce contention, and include
+   related prep fixes.
+
+2. Data cache state encapsulation (patches 5-10):
+   Hide DSO data status, size, and open state behind helper interfaces
+   so callers do not reach into internal fields directly.
+
+3. Per-binary-type data cache (patches 11-20):
+   Split cached descriptors, pages, sizes, and error states by binary
+   type, track open/error states locklessly using per-type bitmasks,
+   add a single-lock read fast path, thread the type through the data
+   cache APIs, add multi-type cache tests, and reuse resolved binary
+   types in existing callers.
+
+4. Lazy symbol loading over the DSO data cache (patches 21-29):
+   Handle standalone DSOs and transient fd exhaustion cleanly, establish
+   a single lock order between the DSO lock and the global open-file
+   lock (avoiding an extra per-DSO mutex), preserve cached file sizes
+   across LRU fd eviction so cached pages stay off the global open
+   lock, reuse the cached symbol table file for lazy lookups, release
+   its cached pages once all names are loaded, and add corresponding
+   tests.
+
+Changes in v6:
+
+* Rebased on top of Ian's lazy-loading fixes and improvements,
+  integrating buffered bulk lazy symbol name reads with the DSO data
+  cache.
+
+* Addressed Sashiko v5 review feedback:
+  - Clamped cached read sizes to the remaining file size in the read
+    fast path so reads crossing EOF (such as 4 KiB-aligned symbol
+    tables) return cleanly without entering cached_io() at EOF.
+  - Bounded consecutive -EMFILE open retries per entry before falling
+    back to DSO_DATA_STATUS_ERROR, and updated the lazy open_failed
+    test to cover the bounded retry fallback.
+
+* Intentionally left unchanged in this series:
+  - Global open-file lock serialization on uncached open/stat/read
+    syscalls, which is an existing property of the DSO data cache and
+    left for separate follow-up work (cache hits already avoid it).
+  - Unbounded per-DSO cached symbol-table pages on single-symbol lookup
+    paths that do not trigger a full name load, as well as purging
+    shared cache pages when symtab and binary types coincide.
+  - The corner case where a host and container binary sharing a build-ID
+    overwrites dso->nsinfo.
+
+v5: https://lore.kernel.org/r/20261216060030.1035826-1-namhyung@kernel.org
+
+* Addressed Sashiko v4 review feedback on thread-safety annotations,
+  lockless per-type status bitmasks, commit splitting, preserving
+  file sizes across LRU descriptor eviction, and symbol name read
+  bounds.
+
+v4: https://lore.kernel.org/r/20261214000421.407395-1-namhyung@kernel.org
+
+* Addressed Sashiko v3 review feedback on size allocation error
+  handling, single-lock cache-hit reads, canonical open locking,
+  debuglink EMFILE retries, and avoiding stale unresolved binary types.
+
+v3: https://lore.kernel.org/r/20261212051736.195902-1-namhyung@kernel.org
+
+* Addressed Sashiko v2 review feedback on lockless type lookup, bounded
+  open namespace switching, error propagation, and gcc warnings; applied
+  Reviewed-by and Tested-by tags from Alireza Haghdoost.
+
+v2: https://lore.kernel.org/r/20261210074926.84472-1-namhyung@kernel.org
+
+* Addressed Sashiko v1, Ian Rogers, and Alireza Haghdoost feedback on
+  lockless binary-type lookup, rwsem locking, canonical lock ordering,
+  batch symtab_type reads, and freeing cached symtab pages.
+
+v1: https://lore.kernel.org/r/20261206224731.3306351-1-namhyung@kernel.org
+
+Testing:
+* checkpatch.pl: 0 errors.
+* Builds: clang (WARN_CONTEXT_ANALYSIS=1), gcc (-Wall -Werror), and
+  NO_LIBELF=1 (-Wall -Werror).
+* perf test: "DSO data" (5 subtests), "Lazy symbol" (7 subtests),
+  "Lazy symbol loading parity with eager loading", "Lazy symbol loading
+  tests", and "dso_needs_ns" passed with clang and gcc; "DSO data",
+  "Duplicate selection without names", and "dso_needs_ns" passed with
+  NO_LIBELF=1 (2 ELF shell tests skipped). "Object code reading" failed
+  unprivileged due to kptr_restrict=1.
+* perf bench internals symbols -i 3 -n 10 --lazy-load-symbols passed
+  with clang.
+
+AI assistance disclosure:
+Developed and revised with Gemini under my direction (rebasing onto
+tmp.perf-tools-next, resolving conflicts, addressing review feedback,
+updating tests, and drafting this cover letter).  I reviewed all changes
+and ran the builds and tests above.
+
+Thanks,
+Namhyung
+
+
+Namhyung Kim (29):
+  perf dso: Add lockless fast path in dso__find_binary_type()
+  perf intel-pt: Defer auxtrace cache allocation until cache add
+  perf dso: Save errno before pr_debug() in do_open()
+  perf dso: Use rw_semaphore for dso_data locking
+  perf dso: Add dso__data_status() helper
+  perf auxtrace: Use dso__data_size() in addr_filter__entire_dso()
+  perf dso: Make dso__data_file_size() static
+  perf dso: Add dso__data_set_file_size() helper
+  perf dso: Add dso__data_is_open() helper
+  perf dso: Pass binary type to internal dso data helpers
+  perf dso: Track DSO data status per binary type using bitmasks
+  perf dso: Maintain separate fd and cache per binary type
+  perf dso: Add read fast path to data_read_write_offset()
+  perf dso: Pass binary type to dso__data_get_fd()
+  perf dso: Pass binary type to dso__data_size()
+  perf dso: Pass binary type to dso__data_read_offset()
+  perf dso: Pass binary type to dso__data_read_addr()
+  perf dso: Pass binary type to dso__data_write_cache_*()
+  perf test: Add tests for multiple binary types in DSO data cache
+  perf dso: Reuse resolved binary_type in unwind and intel-pt
+  perf dso: Allow standalone DSOs in dso__list_add()
+  perf dso: Do not mark permanent error on EMFILE
+  perf dso: Order dso__lock() before dso__data_open_lock
+  perf dso: Add locked variants of dso__data_size() and
+    dso__data_read_offset()
+  perf dso: Preserve file size on LRU fd eviction
+  perf test: Lower RLIMIT_NOFILE before first lookup in lazy open_failed
+    test
+  perf symbols: Use dso data cache in dso__load_symbol_names()
+  perf dso: Free symtab data cache in dso__named_symbols()
+  perf test: Add lazy symbol DSO data cache test
+
+ tools/perf/builtin-script.c        |   6 +-
+ tools/perf/tests/code-reading.c    |   1 +
+ tools/perf/tests/dso-data.c        | 477 +++++++++++++-
+ tools/perf/tests/namespaces.c      |   3 +-
+ tools/perf/tests/symbol-lazy.c     | 156 ++++-
+ tools/perf/util/auxtrace.c         |   6 +-
+ tools/perf/util/cs-etm.c           |   5 +-
+ tools/perf/util/disasm.c           |   7 +-
+ tools/perf/util/dlfilter.c         |   4 +-
+ tools/perf/util/dso.c              | 955 ++++++++++++++++++++---------
+ tools/perf/util/dso.h              |  68 +-
+ tools/perf/util/intel-pt.c         |  40 +-
+ tools/perf/util/machine.c          |   6 +-
+ tools/perf/util/symbol-elf.c       | 125 ++--
+ tools/perf/util/symbol.c           |   1 +
+ tools/perf/util/thread.c           |   7 +-
+ tools/perf/util/unwind-libdw.c     |   4 +-
+ tools/perf/util/unwind-libunwind.c |  30 +-
+ 18 files changed, 1485 insertions(+), 416 deletions(-)
+
 -- 
 2.98.0.rc1.278.g4ba0cf19fe-goog
 
