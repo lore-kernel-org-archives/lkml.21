@@ -1,70 +1,58 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.67.36.66
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797431827;
-	b=nVWzN88yBl4LbsSiVO/fweVR2kYWvYd8pPlDqj1WPZiA8I032+XZeJzoMqs/rHMP102n
-	 RclxA2Zcg8F9feDFGhaiu6w2hGOorphmzmVVoR9HX9ijsRfLasVZbNqSi883s+PaS15HP
-	 PMrkQ7Dz8gF7C/QiVT+2egw4tAEjl/7fnLZcOgA29Wq0IApdXjWvijc0H+Qm2SPzdkkCd
-	 NKQ1kyBsOuWd8tMXhCF0Lps7vCyeIFSCfTrFOkgnrwuEYq6NZ2Ek92J/cU3W/wX8d76Xx
-	 Gh5Dzt1XaskIjK1ZwMC/+UF/o37krOjBhPu0zFQBfjPAcv+GtafyACFBZ6rrDWnCiPA==
+	t=1797431832;
+	b=YBMlP8uwy2m5ppZwUQESKoMMRbbTMTvnCcnVjXdt2qfZhT8jIeMpTsrU/fdYBUn7wdY0
+	 ypzeZhRdDrHeo/BsAt7aKIVyFXrrTMsT0IHS4grc14jYvCJfQ8dBzR6MPZfAG5SfYkROJ
+	 4uNBjmEbIA3O6RYappPOwZLJbs5Suf38CLly2LSInmc1zd6VPNOy6k/o6ybcv2iFxty7X
+	 R8RAKXekGd4g0X2gSTtSh1OTVXxQUsr1Fi1OBcVf0j3r3w+YS2fKSCvemrrSoxWwkv7CJ
+	 KP1dAyuQptqbngFfU7TrlAKdZyUVUNb9UM20B2VU5ZtmGZiMrCs7H0IXTW28PYZpH9w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797431827;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
-	 Date:Message-ID:In-Reply-To:References:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=9QaaPxxRh4Or3t8F5JyZuX6EW8szFnbS+KdHNQCG/WY=;
-	b=fumZFnDwTU4SrSZJgKjCPLYSmx+DI93oiP29To9G+uu6HaLznRQpOiQ9WwE50jJ6WxRd
-	 GFpDngu3vOOfd5pUH7ySVe4ZyPbZHVmKw3TOe03vb+KUCenEQm+VohA3xu58dVZMloTSf
-	 OMRmqudznnZ1KCCUZ3SRwvJNZG8CPXmY2aUvZnifDnqvAUxXuAOoA/AKsxVvV3ZWTpyiS
-	 6MzVUxROwjubUkXT8LIt1F55Esb/Wkh+G64VhaxCEmXD4seP+8CrJ/rLs4oMmd9hmYOal
-	 4ARvzuiAHd3MRt1wir0zGThIe14Umks8UafoBQZoO6OB+DPCWvCmr2zLlQQt0JQW0Yw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797431832;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=u6I4AIjjn4nocUVQ6CTGh6FKUI1dhT/wjtO/fVLmhFI=;
+	b=15QXufWTNTeOrfr6K3U2V4NzuuOuxEfL9U+34gCTp4jn8UfmpcmGHT8gVsjO5C6TmLqf
+	 hGs9DtEOWDysX50oGZFKiMrAa5+W3x99/E0WINTq4JdAl1V8md4UMaab3103E00yP8Mmd
+	 h2tQQYwLNid3Y0szeJNL22YFGhyBp6jXkZYXtLCSw9WNyGKCRUqyABO0yV64ih7Y9nI0l
+	 w/deVN0JLTxqoCBKivWzxRxLxlWnI3YwmB4/QUnsPCMYXynddfrVzcUAZ/LINIkR6tYV0
+	 9+p/mmwBDF4xVnaQCNFLkCWR6GyyNQmU2j3DFEEVxOaQM1rKwEVyuEQBt4c19GU8+Pg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=posteo.net;
-	spf=pass smtp.mailfrom=posteo.net;
-	dkim=pass header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=iaDOIoG9;
-	arc=none smtp.remote-ip=185.67.36.66
-Received: from mout02.posteo.de (mout02.posteo.de [185.67.36.66])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ikdwkgws;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 336BA606A322
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 14:37:06 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 336BA606A322
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=posteo.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=posteo.net
+	by smtp.subspace.kernel.org (Postfix) with UTF8SMTPS id 155A4606A321;
+	Wed, 16 Dec 2026 14:37:11 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=posteo.net header.i=@posteo.net header.a=rsa-sha256 header.s=1984.8680eb header.b=iaDOIoG9
-Received: from submission (posteo.de [185.67.36.169]) 
-	by mout02.posteo.de (Postfix) with ESMTPS id 0E566240101
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:37:04 +0100 (CET)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=posteo.net;
-	s=1984.8680eb; t=1797431824;
-	bh=9QaaPxxRh4Or3t8F5JyZuX6EW8szFnbS+KdHNQCG/WY=;
-	h=From:To:Cc:Subject:Date:Message-ID:MIME-Version:
-	 Content-Transfer-Encoding:From;
-	b=iaDOIoG98rthluORNFOWcSVB613xkyUMH2KH+2Hx32Hrb07OE/LB/vBJBfYbpWxek
-	 lhQBw4lrwiayxN9PPuW1rTxhIxBNmBXD3RBsM9ay9CXrXzHVvGHf2bVOeIbwja6UBN
-	 BPQtxKjReWuQhEwG+FBYf89t8etkohMwZCWnDHKF3MtF/VyluJlfxkGp2OY0RU5T0Y
-	 O6gN0nT2bFa4sAAsiVd+kXmV8KLhcup0h+RmJxyYbRorbZY+8kHmFKGU4ohovK7ZEg
-	 HPCyLmPmUHiKrfXQ1OqOu/npIHmaAHb9PSIpELuUjeyFN5v8VX5R58Gg+M6BtJRNmw
-	 FuRvg69aDmAQA==
-Received: from customer (localhost [127.0.0.1])
-	by submission (posteo.de) with ESMTPSA id 4jqGhZ5jfhz9rxM;
-	Wed, 16 Dec 2026 15:37:02 +0100 (CET)
-From: Joscha Loos <j.loos@posteo.net>
-To: Jonathan Cameron <jic23@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Kees Cook <kees@kernel.org>,
-	Paul Cercueil <paul@crapouillou.net>,
-	linux-iio@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	Joscha Loos <j.loos@posteo.net>
-Subject: [PATCH v2] iio: buffer-dma: reset next_dequeue when buffer is enabled
-Date: Wed, 16 Dec 2026 14:37:03 +0000
-Message-ID: <20261216143620.2048119-1-j.loos@posteo.net>
-In-Reply-To: <ayKEBPAfe88btQHq@ashevche-desk.local>
-References: <ayKEBPAfe88btQHq@ashevche-desk.local>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ikdwkgws
+Received: by smtp.kernel.org (Postfix) with UTF8SMTPSA id 868D91F0156A;
+	Wed, 16 Dec 2026 14:37:10 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797431831;
+	bh=u6I4AIjjn4nocUVQ6CTGh6FKUI1dhT/wjtO/fVLmhFI=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ikdwkgwsdIsUuZTW8ydz3b98ildmTv99RVnNcgA2vaf+PuYgJX3iggZgE8oyshqMr
+	 jncZgITVFH3F3xK17bgZSV3ZfYiQ7cKkz/c/3ABJDBaOGk6VRK2lUIG6t93MIdieaA
+	 j0Ppt55Jln/tMeUsyC/CQAZzjQTnsz0KShQwiDdoRquIqRPJmGqVE7XeSzPs4v2Brz
+	 6PVUlm4imilUPiQRPoiUye199U61fslyffxREhzILWwK2562rMhNf7LXFHIKs7tAVZ
+	 msAInKifGUDbPyS2fiSF1N1BS2MxmS5gVP6pIdAY8g+jUGgmUdtAT7RZNtk2qdXEJl
+	 a5UQf+VyA7PMg==
+Date: Wed, 16 Dec 2026 15:37:07 +0100
+From: Bartosz Golaszewski <brgl@kernel.org>
+To: Arnd Bergmann <arnd@arndb.de>
+Cc: Bartosz Golaszewski <bartosz.golaszewski@oss.qualcomm.com>, 
+	Linus Walleij <linusw@kernel.org>, Chen-Yu Tsai <wenst@chromium.org>, 
+	Catalin Marinas <catalin.marinas@arm.com>, James Clark <jjc@jclark.com>, Will Deacon <will@kernel.org>, 
+	Thorsten Leemhuis <regressions@leemhuis.info>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
+	linux-arm-kernel@lists.infradead.org, linux-kernel@vger.kernel.org, 
+	"open list:GPIO SUBSYSTEM" <linux-gpio@vger.kernel.org>, stable@vger.kernel.org
+Subject: Re: [PATCH] gpio: shared-proxy: make the module built-in if building
+ the onboard USB hub
+Message-ID: <abb3foljdga6bdhhicsixgp6jj5mh2s5dytuprjgs76whimlgj@aazyg6weu7xw>
+References: <20261211-gpio-shared-proxy-kconfig-usb-onboard-v1-1-32a31f744ddf@oss.qualcomm.com>
+ <35af0b6f-1c9e-4907-bc2f-717e44525490@app.fastmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,75 +62,76 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <35af0b6f-1c9e-4907-bc2f-717e44525490@app.fastmail.com>
 
-Reading an odd number of times from a DMA buffer can lead to a
-desynchronization between which buffer is submitted and which is
-marked as next dequeue.
+On Fri, Dec 11, 2026 at 02:34:28PM +0100, Arnd Bergmann wrote:
+> On Fri, Dec 11, 2026, at 14:17, Bartosz Golaszewski wrote:
+> > ---
+> > FWIW this could work as the alternative to reverting "arm64: enable
+> > HAVE_SHARED_GPIOS for all ARM64 platforms" but that ship seems to have
+> > sailed...
+> 
+> Right, I'm about to send the pull request for that, but I agree
+> we should fix it properly for the merge window and go back to
+> having it enabled unconditionally.
+> 
+> > --- a/drivers/gpio/Kconfig
+> > +++ b/drivers/gpio/Kconfig
+> > @@ -2224,6 +2224,7 @@ config GPIO_SIM
+> > 
+> >  config GPIO_SHARED_PROXY
+> >  	tristate "Proxy driver for non-exclusive GPIOs"
+> > +	default y if USB_ONBOARD_DEV
+> >  	default m
+> 
+> I see that this only changes the default, but still leaves =m
+> as a valid option regardless of GPIO_SHARED_PROXY.
+> 
+> What I have not been able to figure out yet is what exactly
+> happens with USB_ONBOARD_DEV=m GPIO_SHARED_PROXY=m, does
+> that end up working through deferred probe?
+> 
+> If it does, then I think this version would be more reliable:
+> 
+> diff --git a/drivers/usb/misc/Kconfig b/drivers/usb/misc/Kconfig
+> index 91b62acb537b..ec817a1f7beb 100644
+> --- a/drivers/usb/misc/Kconfig
+> +++ b/drivers/usb/misc/Kconfig
+> @@ -335,6 +335,7 @@ config BRCM_USB_PINMAP
+>  config USB_ONBOARD_DEV
+>  	tristate "Onboard USB device support"
+>  	depends on OF
+> +	select GPIO_SHARED_PROXY if GPIO_SHARED
 
-When the buffer is created or reconfigured,
-`iio_dma_buffer_request_update()` appends each block to
-`queue->incoming` starting from block 0.
-Later when the buffer is disabled and re-enabled,
-`iio_dma_buffer_enable()` submits block 0 first, regardless of which
-block was read last. The value in `queue->fileio.next_dequeue`,
-however, is not reset and therefore depends on which buffer
-was read last.
+I think you meant "if HAVE_SHARED_GPIOS"? In any case: I prefer the
+version below.
 
-As a result, if userspace disables the buffer while `next_dequeue` is on
-any block other than the first, userspace reads stale data for one
-block-read after the next enable.
+>  	help
+>  	  Say Y here if you want to support discrete onboard USB devices
+>  	  that don't require an additional control bus for initialization,
+> 
+> Or for the same effect but avoiding the select: 
+> 
+> diff --git a/drivers/gpio/Kconfig b/drivers/gpio/Kconfig
+> index 55e4280029d8..894349fd3286 100644
+> --- a/drivers/gpio/Kconfig
+> +++ b/drivers/gpio/Kconfig
+> @@ -2172,7 +2172,8 @@ config GPIO_SIM
+>  	  driver.
+>  
+>  config GPIO_SHARED_PROXY
+> -	tristate "Proxy driver for non-exclusive GPIOs"
+> +	tristate "Proxy driver for non-exclusive GPIOs" if !USB_ONBOARD_DEV
+> +	default y if USB_ONBOARD_DEV=y
+>  	default m
+>  	depends on GPIO_SHARED || COMPILE_TEST
+>  	select AUXILIARY_BUS
+> 
+>      Arnd
 
-The fix resets the `next_dequeue` to 0 before the buffer block is
-submitted.
+Yes, this looks better. Do you want to send a patch since this is your
+idea?
 
-Fixes: ee9ec4904695 ("iio: buffer-dma: Get rid of outgoing queue")
-Signed-off-by: Joscha Loos <j.loos@posteo.net>
-
----
-
-> So, do I understand correctly that this is the limitation of the certain
-> DMA engine?
-
-No, as far as I understand this is a core IIO DMA buffer issue,
-independent of the hardware underneath.
-
-Changes in v2:
-- Reworded my explanation to hopefully make the problem clearer.
-- Moved the reproduction notes below the --- marker.
-
-Reproduce:
- 1. Open an IIO buffer, call refill() an odd number of times
-    (e.g. 5), then close the buffer without an even-numbered refill.
- 2. Recreate the IIO buffer. This reinitializes the DMA controller,
-    which starts writing to block 0 again, but queue->fileio.next_dequeue
-    is still 1 from the previous session.
- 3. Read from the buffer: fileio returns block 1 first, which the DMA
-    controller has not yet written for this session -- buffers are
-    effectively swapped.
----
- drivers/iio/buffer/industrialio-buffer-dma.c | 8 ++++++++
- 1 file changed, 8 insertions(+)
-
-diff --git a/drivers/iio/buffer/industrialio-buffer-dma.c b/drivers/iio/buffer/industrialio-buffer-dma.c
-index 1daac23087a7..d634251268bd 100644
---- a/drivers/iio/buffer/industrialio-buffer-dma.c
-+++ b/drivers/iio/buffer/industrialio-buffer-dma.c
-@@ -486,6 +486,14 @@ int iio_dma_buffer_enable(struct iio_buffer *buffer, struct iio_dev *indio_dev)
- 
- 	guard(mutex)(&queue->lock);
- 	queue->active = true;
-+
-+	/*
-+	 * The DMA controller always (re-)starts writing into the first
-+	 * block, so make sure fileio starts reading from there as well,
-+	 * even if it was left pointing elsewhere by a previous session.
-+	 */
-+	queue->fileio.next_dequeue = 0;
-+
- 	list_for_each_entry_safe(block, _block, &queue->incoming, head) {
- 		list_del(&block->head);
- 		iio_dma_buffer_submit_block(queue, block);
--- 
-2.54.0
-
+Bart
