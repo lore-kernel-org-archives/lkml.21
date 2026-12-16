@@ -1,49 +1,114 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.173
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797397209;
-	b=n9+WGRwIY5S41jbKgEU4QAUK5ZGLDPyWLz6EWpga8YJSG+UYyLzxvobLOLIBfYnLcp3n
-	 auK1szKmQWIT0bEEg2jI3+bqKWu0VFi5m6f16yGhC4MgrnAMtQY4hD8ZHBVUfQL090g1F
-	 PJ/aF90XyHJ4MnxH2rpacgiEfla9ckyZRjYMoD+Phjdra+JliQpCthPkm9OgwOyS0NW39
-	 B4ThFbZtJs1A9At6WUw8KrvAFiAIdE/MaEgXw4TkfuDvEHZ7hoVYrwAUIRPi3uenJifgg
-	 Hi7+aN6FWkrnNQzkVnOqSpfagOshm1AmUDDTwBjyV2oaW/e/RlUTUTnxwj+AS+MwBsQ==
+	t=1797397219;
+	b=y1LYpmrqhup0IfDstR0Zg4jYBfw7b3jZbNMY7ATioTV1aRXTMLAL+8RAX11qv9Az2/SI
+	 j19wbpHs8wDSHfxqwgGy/BfvfMjn4dJQqXwxtB71sbB1JEb2sb3PZ4NJJrzbCTaWQz6Nl
+	 4GSSPjOzmnCLZrxEZnCrQeFZ+A4Vew3cYvcAPxMi2vyvDELRkeFXihwgyN9InKePJot4B
+	 EXDp9HQo8VuX/kZAFipfH/pXDnOtu86mG2LRHK0MGYE8wVoUgqBrSi148a36kPUGCT0ww
+	 Lnw5wexqq/caIu9+YJO5MmSnpsSj+cgF0QkP+tbNb0y/eZXejQcadWUr/uGvtS5h3nA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797397209;
-	h=Received:DKIM-Signature:Received:Content-Type:MIME-Version:
-	 Content-Transfer-Encoding:Subject:From:Message-Id:Date:References:
-	 In-Reply-To:To:Cc;
-	bh=N23gFzS5teG1SecLikPgSHBqzgEhhVXZnEvEYX6CHm8=;
-	b=CsuWF/3yvBXNmnw68EzPicOYXfpsrRV86SLtPBumCLYuHKFX4cvvV6WO8E8ScV9QYdA1
-	 dlmEXbO6FqbQJMuOZ0/m2aH8kempm8SmF1ZcH72FZ1nCAyI3oS3OZ8fO2oldRQz5sjJW2
-	 0GX+U0gE3lgrueU7IliazwaaoE5SVeS9JsbU/h8k7trp0LsHgvk5zbYLQuFuvrlJQ1bEI
-	 d+Y/4bqIzjm6VUHt5RkMntIhysIUiqIFLyvAOpYcOBVLms5xq3QUk/1WKuCHm6v6tiYzb
-	 ytt1QD3jUbjQuOCeJiLfsV8bh/zCzn2rE+1I03RVtDvcgh8qNrievdoq/2B5+oqO66w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797397219;
+	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 Content-Type:Date:Message-Id:Subject:From:To:Cc:In-Reply-To:
+	 References:Content-Transfer-Encoding:MIME-Version;
+	bh=9MhlHHl/ZUflDJhQoLVzQ2KYt9uxN8FXmLgBL3+esCc=;
+	b=GhBvn0cFfZ7CgccT8s3i7lZLGUa1YSVtdfksJQVx/e2htqOLYa3FSF5HNiPyNQu1sU/0
+	 aQdwKokD1rmp0mW6r7vmwRwJUJBIEXJHb6lK4FLt34s9ar4x5Hil6zMddffn+QjFMoj5x
+	 fLaaQPkZywOQpCuvgNH51X57tdvUrRddHzuRw3TsWXhHPz8A7wWDbnwNaT5BbMjeMGYWB
+	 kJFk1SYZJB9nO2wVYIglw6KiNUTUDkM69ySad4NfLGNd8+AAPRNzhzhTbvu+a/BO9B0VT
+	 3zpuwiws1f6bGshBawJ0/VuoTqPeJRfSFmH7wcY7LDDaFo41SYcR2j/yHjkyTgogFlw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LtQ1soTy;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=gmail.com;
+	spf=pass smtp.mailfrom=gmail.com;
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hZ2txz7s;
+	arc=none smtp.remote-ip=209.85.221.173
+Received: from mail-vk1-f173.google.com (mail-vk1-f173.google.com [209.85.221.173])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7CCC7606A329
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:00:09 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 6D506606A329
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:00:19 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 6D506606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=LtQ1soTy
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 24B661F00936;
-	Wed, 16 Dec 2026 05:00:09 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797397209;
-	bh=N23gFzS5teG1SecLikPgSHBqzgEhhVXZnEvEYX6CHm8=;
-	h=Subject:From:Date:References:In-Reply-To:To:Cc;
-	b=LtQ1soTyyHZE/qRQqR9UXoNvTNCAPZ1a7AEuluDySy9rbHHFEUNjwmJSLbcgSR3uP
-	 1hzENM4BO3RsuAZWfWYjKEl/+xVUKWFpcQ7mt8r0winfQRjtIuMHNzdxe0PE6YV97p
-	 MOFZ6HIpSSYxSRylVvh8tPoiY3gfM8kqY4uqqkfmkgpdU3QlFA9Y7tlC7fpcFzxioF
-	 TVFmqXazLBWxCPV5Yjw1mvLmgRPtTXNT4zxi7wOGuOpC3+uqYR5E2AwrlSfxzGldCi
-	 6w8v2G0KDyydRV5pPO8q1hI+iP0v26Yh5j6wPSNsiiPlH7asRUQBB4yLxDeQkgYpAb
-	 LtwZ+m40KctPA==
-Received: from [10.30.226.235] (localhost [IPv6:::1])
-	by aws-us-west-2-korg-oddjob-rhel9-1.codeaurora.org (Postfix) with ESMTP id 1CA0C392ED48;
-	Wed, 16 Dec 2026 05:00:09 +0000 (UTC)
-Content-Type: text/plain; charset="utf-8"
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=hZ2txz7s
+Received: by mail-vk1-f173.google.com with SMTP id 71dfb90a1353d-5f04cf66b67so568962e0c.3
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:00:19 -0800 (PST)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=gmail.com; s=20260707; t=1797397218; x=1798002018; darn=vger.kernel.org;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
+         :from:subject:message-id:date:content-type:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=9MhlHHl/ZUflDJhQoLVzQ2KYt9uxN8FXmLgBL3+esCc=;
+        b=hZ2txz7ssUGDxfNsebWB55qH6uelE3Pr9UTivW6+KVHAcDdluitCVFbr6C4b9OzXns
+         ir01wZwajVLgio8hYV8cVXKqDRBIo5fUDd9RekoHjOt7TJSVP0+PoO61KE/FzyKMUdl+
+         r9hod+RB1gXhCJVmEivR9FMgce0UJ7Y9gAL/XJuA3wmn8iEBadWYK3YL4+B6DTX+zIct
+         Av5KGu7xqmI2vBz9P8oePeuSmG0GxjHKxT7f7uKenJyaMew/R8XkikiN6ge0qK42MVs6
+         2Yts77iOnoqUAWLyhJRTgjyulI8RYcvXTSEIgd/xEqPDrgwYfYfMtDFfrmpxoidi/8rh
+         9TlQ==
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797397218; x=1798002018;
+        h=mime-version:content-transfer-encoding:references:in-reply-to:cc:to
+         :from:subject:message-id:date:content-type:x-gm-gg
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=9MhlHHl/ZUflDJhQoLVzQ2KYt9uxN8FXmLgBL3+esCc=;
+        b=12neIOH/qX4JODcGigCCXNBBCtgCIvzSwTHirg527uynAKCAGt/N7HvqL/K/onEize
+         Pcq1WJAIfi/kANZ+m7Wy/si3KTkj/7HAM/+7rJIl3hPF57xDjCu4pKvZLINgrnYFtmHF
+         su9DLVGfI6Oo38uTXlXXB3HcGWL77MOfC3XFCftrfaPkbR/tcbmT5ihcnYZ+330/kQD2
+         hT/uKQZyl0pqevtd9AZk51M0QXLaSS5kcTdU8qj7Ki8iZ7lK6ERBOfIqU4RWr9sxUB7c
+         EVlgffhDnM4wmHJhM8j15WHczUFpge/flDyVxsHHJGgrmMDUEJS6fIZk8FHO1I6lNsb5
+         O77A==
+X-Forwarded-Encrypted: i=1; AL+hErGz6Duwvt8P70R0TdgG6xltnJMl6gWjYNktyT2/eiI6+hu+xBrTIQjyBNVStZrTPSxpBhEgmrSzDcylDgk=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFJYRdM8dsSdV5vLW4ij3p4JCBcynn4Lh8OM0zLyKpltsFg5rFm
+	/iOiTtP1KDtxaDqoLiorn0FzcF+F4MTG3lbGdJrxjwjY9AuKPPBU3mx3
+X-Gm-Gg: AZFdTZcsYux3zj0Cgp8PH5KCjyuLqNNsA2qvTkmUP2RMZqeBqTnFdRhCV+94B9pYNXQ
+	TM363JvP+M2ucAloJOXIUnEsiDdwKmmQG7WDCQYQGSi5Wy4y1Ho/ll+S3B7B3rI2oCb7iAD2T2T
+	XYJ8OtjTxm2zgBjR8q4Pi9HvgvzuY9QD6zJOLIFLggPYvoVv5sxMEkxiborT51rj6RnSgp5SIuq
+	Wud+3tPaf8BX/ovuI2Go5GFjhoUzUdC5iY80XpA1ncTHDlZEZReB0C19TnlZpkya7jF2hlVyCsJ
+	llOnPZRPwvmQKIKaKbYqpEp8uAQDC3FrUwpUuKMMBmFQSpsVCwWDUmB2B7q4/wrGEAMrGj96Scw
+	0mxyYicq0DR/7GdFrC2cPC1UnLpvg7TntReoBsJ19arxdGZqdmRuicRne7ngCe2S/BeVdQdhlV0
+	JMfRBGjm0b088h7zvzdu3hjYDtR+0XwRkv6DLAIOfbbTf75DYgHBF8XZ1c8brHJUFESwVN/q+NA
+	b1a/aoL69vUNQjbCz+Ppun/JuUJhA416KP+EJdrtGmHu0zy1+qN3eHNy//csCMmV/47Z3fgJFsk
+	JLOSLMLEG6YFANOKDCuvx55NSj/uTptpGDBlmQh7wexp1mHR4TKORkMzwuHzNb4n85VWMntBDWY
+	YrSCBYaGFpmqKOl+CRWB8JwG5USFcjHCJSoaqTfCRGYTqHh1P8pai7P/6
+X-Received: by 2002:a05:6122:3113:b0:5f0:3ce7:832d with SMTP id 71dfb90a1353d-5f1adcef952mr361969e0c.22.1797397217841;
+        Tue, 15 Dec 2026 21:00:17 -0800 (PST)
+Received: from [127.0.0.1] (14.43.72.136.bc.googleusercontent.com. [136.72.43.14])
+        by smtp.gmail.com with ESMTPSA id 71dfb90a1353d-5f1ab0e5c5dsm519517e0c.6.2026.12.15.21.00.15
+        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
+        Tue, 15 Dec 2026 21:00:16 -0800 (PST)
+Content-Type: text/plain; charset=UTF-8
+Date: Tue, 15 Dec 2026 20:59:15 -0800
+Message-Id: <DNLW468JDIFA.1WY25HFR76SKA@gmail.com>
+Subject: Re: [PATCH bpf-next 0/6] Include all global vars in vmlinux &
+ module BTF
+From: "Alexei Starovoitov" <alexei.starovoitov@gmail.com>
+To: "Stephen Brennan" <stephen.s.brennan@oracle.com>, "Andrii Nakryiko"
+ <andrii.nakryiko@gmail.com>
+Cc: <bpf@vger.kernel.org>, <linux-arch@vger.kernel.org>,
+ <linux-debuggers@vger.kernel.org>, <linux-doc@vger.kernel.org>,
+ <linux-kbuild@vger.kernel.org>, <linux-kernel@vger.kernel.org>,
+ <linux-kselftest@vger.kernel.org>, <linux-modules@vger.kernel.org>, "Aaron
+ Tomlin" <atomlin@atomlin.com>, "Andrew Morton" <akpm@linux-foundation.org>,
+ "Andrii Nakryiko" <andrii@kernel.org>, "Arnd Bergmann" <arnd@arndb.de>,
+ "Daniel Borkmann" <daniel@iogearbox.net>, "Daniel Gomez"
+ <da.gomez@kernel.org>, "Eduard Zingerman" <eddyz87@gmail.com>, "Emil
+ Tsalapatis" <emil@etsalapatis.com>, "Ihor Solodrai"
+ <ihor.solodrai@linux.dev>, "Jiri Olsa" <jolsa@kernel.org>, "Jonathan
+ Corbet" <corbet@lwn.net>, "Kumar Kartikeya Dwivedi" <memxor@gmail.com>,
+ "Luis Chamberlain" <mcgrof@kernel.org>, "Martin KaFai Lau"
+ <martin.lau@linux.dev>, "Nathan Chancellor" <nathan@kernel.org>, "Nicolas
+ Schier" <nsc@kernel.org>, "Petr Pavlu" <petr.pavlu@suse.com>, "Randy
+ Dunlap" <rdunlap@infradead.org>, "Sami Tolvanen" <samitolvanen@google.com>,
+ "Shuah Khan" <shuah@kernel.org>, "Shuah Khan" <skhan@linuxfoundation.org>,
+ "Song Liu" <song@kernel.org>, "Yonghong Song" <yonghong.song@linux.dev>,
+ "Tony Ambardar" <tony.ambardar@gmail.com>
+In-Reply-To: <8733ry3tz5.fsf@oracle.com>
+References: <20261208010400.2462647-1-stephen.s.brennan@oracle.com> <DNF282SFLR8W.3LOU8D4BED8TG@gmail.com> <CAEf4BzbXoVVbZXvVNCyiHqqWnJw3xwjgebhJFqvPiraeULXfCw@mail.gmail.com> <DNGP1L603JBO.19Y8XCLIIOWHS@gmail.com> <CAEf4BzYnXyerYtm0E-8wy4k8c2VN-uzd5ErTrbOOPEBfXrC2RQ@mail.gmail.com> <DNI4IKK5OZBN.3V1KTSZM5TESU@gmail.com> <875wwz4oxu.fsf@oracle.com> <DNII7QHCS1SP.3BDHHU8GJL9WX@gmail.com> <8733ry3tz5.fsf@oracle.com>
+Content-Transfer-Encoding: 8bit
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -53,47 +118,15 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
-Subject: Re: [f2fs-dev] [PATCH v2] f2fs: cache: use refcount_t for
- f2fs_cached_block.refcount
-From: patchwork-bot+f2fs@kernel.org
-Message-Id: 
- <179739720764.867303.2568616211019270488.git-patchwork-notify@kernel.org>
-Date: Wed, 16 Dec 2026 05:00:07 +0000
-References: <20261216025121.2720621-2-chao@kernel.org>
-In-Reply-To: <20261216025121.2720621-2-chao@kernel.org>
-To: Chao Yu <chao@kernel.org>
-Cc: jaegeuk@kernel.org, lkp@intel.com, linux-kernel@vger.kernel.org,
- linux-f2fs-devel@lists.sourceforge.net
 
-Hello:
+On Tue, Dec 15, 2026 at 05:16 PM Stephen Brennan <stephen.s.brennan@oracle.com> wrote:
+> That sounds good to me. To sum up what I'll do for v2:
+> - Put globals into main BTF, with a boolean Kconfig default n.
+> - Drop DATASEC from the main BTF.
 
-This patch was applied to jaegeuk/f2fs.git (dev)
-by Jaegeuk Kim <jaegeuk@kernel.org>:
+All makes sense to me.
+Just double checking that you're not removing
+.data..percpu DATASEC.
+Only dropping your new DATASEC.
 
-On Wed, 16 Dec 2026 02:51:22 +0000 you wrote:
-> From: Chao Yu <chao@kernel.org>
-> 
-> Kernel test robot reports a coccinelle warning:
-> 
->   fs/f2fs/cache.c:147:5-24: WARNING: atomic_dec_and_test variation before object free at line 148.
-> 
-> Convert f2fs_cached_block->refcount from atomic_t to refcount_t and
-> initialize the radix tree reference with refcount_set(&e->refcount, 1)
-> upon insertion in f2fs_insert_cache(), so that refcount_inc()/
-> refcount_add()/refcount_dec()/refcount_dec_and_test()/
-> refcount_sub_and_test() can be used for reference counting and
-> saturation protection.
-> 
-> [...]
-
-Here is the summary with links:
-  - [f2fs-dev,v2] f2fs: cache: use refcount_t for f2fs_cached_block.refcount
-    https://git.kernel.org/jaegeuk/f2fs/c/0d74b4b56758
-
-You are awesome, thank you!
--- 
-Deet-doot-dot, I am a bot.
-https://korg.docs.kernel.org/patchwork/pwbot.html
-
-
+Send it to the list asap. The merge window is days away.
