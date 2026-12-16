@@ -1,56 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445787;
-	b=kKkvqs772YnvX2FWkhrb99iLtb10ynlPdarO+yLzcdOnVuc4rMPBBvjjetka/u/fq7K0
-	 kOXal7ax9q/869wnwi2aBY0NZ+wqdFJbayHeAuqfXngsk75r9jM3mlkqNJGmoEDqG8Yxj
-	 650HsNobjwW4+hfQ/EuV5V0eU5TDRf5JZDvfdDAQPwyg9XNkMLcORdIH+wJvRBij0lCuP
-	 kSjC1dE7egTrhPxEQZAFEPlAdAOZHraeKswb/qb7FgXx0HH+J797zGuvEmPGK0rPr2qKn
-	 c6jV9M/PTKT9LRLVLtcvodvIG7f/9Q4VdGKT9MFCPJshgFglIwhPT8M2LuRucP+7QMA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445787;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=2YoyD/xJi5IdQhxqNWppD/7UjUXNh3lCuH4mpmVD77g=;
-	b=Epbx2ABJlvLe+EPJVhrefK66GAAsnnNlAhN3lZwTXa1MN7r0SlpaB8V7U5Iv5S8Uu1do
-	 MiOv/FSA9xWo8SbKGKfdNwqGQnAKttfF95smOFWt1wM1tiXyR1N8PAbat1fj+3ZNCk2fM
-	 M+C8Evp4jj2kxd+iv0mNF1OwrR0nbFhdpWbtJenMlH/4RCsXpstFvPZEvGt8Qw3Gm+Uta
-	 V/7xX8D9Riyvl9IFw9grIIg+m46zQY41saF8mL0gAsORIKAh15/O1nRJ2SGCmnpc68tMe
-	 nVBrMY32N2DJZCSbjpC/Gsek/7b08gf7EYch0RCERdQeQpLII/LV++phn8EsbpkK8Nw==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YM1qDc1R;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797445834;
+	b=BhEGwPD7hcoRyDUXjPvEscx/quUEnrI5QDMzLi0bEi25b8B5lXZkUdgK3iFvQ1sgaCzO
+	 XBEDj0ub4kqDJ84oXLZdym+nMrL8HUDNsIvbaJ1nfKeRfELmkw8PAOoMhjTpA7s7/4Ttj
+	 BE4YGRuCHuAqwcmLPSTucmJPl+ebGyhGwbnJ23bJ5r0yvfSsijYYUnPwskwXFk+8OeOAx
+	 xFV9CDjuI6BJVzxJfXhXXV4XuJhjaBvUXvY1DK0Ii658LKY17OK4AXhcLqH06YpBDTgFL
+	 Xr8awAvqjbZitSP1ugaMtBt7iPi1hLuJbjX91arKxXu6KRUskLtzkaPqe2moROnQPjg==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445834;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:Date:
+	 MIME-Version:User-Agent:X-ZohoMailClient;
+	bh=Bp/i3sk5XtT0QLmjNgDPRZK3ezKuWT2KhxTAqFF+H9k=;
+	b=RRjH22NWzyvYHMm2l4SEf7WOwQvT5T2YxmhjGcdASLC37ZeAbe7L2BNCgpOYNidr2kMv
+	 EsClFths+lAe7+Ib/oeuRsqc+qDvtSh6wni6LaDcojAQtSZDl0COcjIIFICSFn7nXiiyS
+	 X+mLVikagOTIq/E23TeUw+oyoqMlq/G4MsuUW1iSJOAur2dhZAP1JPeI1iRVC/PFiux9X
+	 THrH5vgKrc83JC58Mmg39ugFOLb80YzIwefff9KiYsiXNgvLtq4HgKPI/FBRt6Jwt8WUz
+	 Sp5RT4YQuA/Ghcyzyxj+6Ik8J+kuBvkSyViMBXfqeNfw5fDmtOFhStqJ1MY33CiqXAg==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=rong.moe;
+	spf=pass smtp.mailfrom=rong.moe;
+	dkim=pass header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Gkxhn1B9;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=165.173.180.14
+Received: from sender6-op-o14.zoho.com (sender6-op-o14.zoho.com [165.173.180.14])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 679AB606A31D;
-	Wed, 16 Dec 2026 18:29:47 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 860E9606A321;
+	Wed, 16 Dec 2026 18:30:33 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 860E9606A321
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=rong.moe
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=rong.moe
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key) header.d=linuxfoundation.org header.i=@linuxfoundation.org header.a=rsa-sha256 header.s=korg header.b=YM1qDc1R
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id BE3481F00936;
-	Wed, 16 Dec 2026 18:29:46 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=linuxfoundation.org;
-	s=korg; t=1797445787;
-	bh=2YoyD/xJi5IdQhxqNWppD/7UjUXNh3lCuH4mpmVD77g=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=YM1qDc1R2WvmuQtMZcPXZiNbL5X4jsk09T8J/mu4WKLuhospEQmNoK8qr1a7U6FkZ
-	 tS1XR3O8rFU+9ubVeHxIugIl+ppEfX8EKNz9qfcXcSngxXWqoqgRQ+Yk+TFa/e3qhs
-	 puwSTJKETrc3H7A9g/IoOKx53TMdcAX7czjduWPk=
-Date: Wed, 16 Dec 2026 17:25:03 +0100
-From: Greg Kroah-Hartman <gregkh@linuxfoundation.org>
-To: Zixun LI <admin@hifiphile.com>
-Cc: Jiri Slaby <jirislaby@kernel.org>,
-	Dmitry Torokhov <dmitry.torokhov@gmail.com>,
-	Samuel Thibault <samuel.thibault@ens-lyon.org>,
-	Lee Jones <lee@kernel.org>, Pavel Machek <pavel@kernel.org>,
-	linux-serial@vger.kernel.org, linux-input@vger.kernel.org,
-	linux-leds@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH] vt: keyboard: only set the LEDs of the keyboard being
- started
-Message-ID: <2026121645-exterior-gents-8e58@gregkh>
-References: <2026121639-surrender-nimbly-dc51@gregkh>
- <20261216161551.1120431-1-admin@hifiphile.com>
- <20261216161551.1120431-2-admin@hifiphile.com>
+	dkim=pass (2048-bit key, unprotected) header.d=rong.moe header.i=@rong.moe header.a=rsa-sha256 header.s=zmail2048 header.b=Gkxhn1B9
+ARC-Seal: i=1; a=rsa-sha256; t=1797445821; cv=none; 
+	d=zohomail.com; s=zohoarc; 
+	b=oI7VXim3EQCWrO+P9g9vtcVttTf6E3dhCEtKhAhF7xRAH2WUWHtxD5TciZdu9bj/5mBVBNK28BW5FYm0QbdG7kY5oGuTkK04LZKLUoPsgAMyrhDfE/aJBf1Ccrj59Ferny8V/QOTTrhg2sHsLVfvBqoi22+BY+e5SVYV107gaCQ=
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=zohomail.com; s=zohoarc; 
+	t=1797445821; h=Content-Type:Content-Transfer-Encoding:Cc:Cc:Date:Date:From:From:In-Reply-To:MIME-Version:Message-ID:Subject:Subject:To:To:Message-Id:Reply-To; 
+	bh=Bp/i3sk5XtT0QLmjNgDPRZK3ezKuWT2KhxTAqFF+H9k=; 
+	b=VQMHYVlkXYj5fH2xpLMw5dz95EiYHOYkvJHNO+mQK/M6eWW8z0cliE7vDxxv5oaE3BUM0v9DH7AiSlWpHqGTilldwBP/D8U2bVkrHFisv3InzUVe+zBqBWtcIG7r7lbn/UihQxDKhQJlViWTzKTUP4OOHBWD++++CVKimI6mC7k=
+ARC-Authentication-Results: i=1; mx.zohomail.com;
+	dkim=pass  header.i=rong.moe;
+	spf=pass  smtp.mailfrom=i@rong.moe;
+	dmarc=pass header.from=<i@rong.moe>
+DKIM-Signature: a=rsa-sha256; b=Gkxhn1B9Nos2DBeXbXlbPolqsMydETBTl3DLOVsatZSSpCuNq/n+eT4+3BNABY0zLk9DGUl3vnsUDoVv6vBGb1or/bSfoGvetbC6S4SLpdtBuyMi+Y7Kh6HIxl0t7aKX7i8TC/FCgc0MnNCB+wqBWFuBa5KpI9TT0V8U9BVfjrVQrV/MguJStu3QcVnOZq67bZwl4+thmkGhwmVQpOGh+cqNCSm0U8Ip8bS6oJUCvJN5qQ+PaX4BDU4NR56R3txxT/ymsDSbUj28PYA89Hwrwdh1Fr9H1XPUXv0tS0qqY58fMDfEQ6RTq3923KjkYokJ0bdnLKPvuOBvi41zEDcjxQ==; c=relaxed/relaxed; s=zmail2048; d=rong.moe; v=1; bh=Bp/i3sk5XtT0QLmjNgDPRZK3ezKuWT2KhxTAqFF+H9k=; h=Content-Description:Content-ID:Content-Type:Content-Transfer-Encoding:Cc:Date:From:In-Reply-To:List-Subscribe:List-Post:List-Owner:List-Id:List-Archive:List-Help:List-Unsubscribe:MIME-Version:Message-ID:Resent-Sender:Resent-Cc:Resent-Date:Resent-To:Reply-To:Resent-Message-ID:Resent-From:Sender:Subject:To:Date:From:Message-Id:Reply-To:Subject:To:Cc;
+Received: by smtp.zohomail.com with SMTPS id 1797445818595695.6885857086143;
+	Wed, 16 Dec 2026 10:30:18 -0800 (PST)
+Message-ID: <fafcf9089ec8a313daa5adabb815279f05b80924.camel@rong.moe>
+Subject: Re: [PATCH v2 0/6] platform/x86: ideapad-laptop: Report battery
+ temperature and manufacture date
+From: Rong Zhang <i@rong.moe>
+To: Ike Panhc <ikepanhc@gmail.com>, Mark Pearson
+ <mpearson-lenovo@squebb.ca>,  "Derek J. Clark" <derekjohn.clark@gmail.com>,
+ Hans de Goede <hansg@kernel.org>, Ilpo =?ISO-8859-1?Q?J=E4rvinen?=	
+ <ilpo.jarvinen@linux.intel.com>
+Cc: Sourajyoti Basak <wiz28@protonmail.com>, 
+	platform-driver-x86@vger.kernel.org, linux-kernel@vger.kernel.org, 
+	stable@vger.kernel.org, Sashiko <sashiko-bot@kernel.org>
+In-Reply-To: <20261217-ideapad-battery-temp-v2-0-c7378a8f3574@rong.moe>
+References: <20261217-ideapad-battery-temp-v2-0-c7378a8f3574@rong.moe>
+Content-Type: text/plain; charset="UTF-8"
+Content-Transfer-Encoding: quoted-printable
+Date: Thu, 17 Dec 2026 02:25:13 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,95 +72,81 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <20261216161551.1120431-2-admin@hifiphile.com>
+User-Agent: Evolution 3.62.2-1 
+X-ZohoMailClient: External
 
-On Wed, Dec 16, 2026 at 05:15:51PM +0100, Zixun LI wrote:
-> kbd_start() is called by the input core when a keyboard is connected,
-> uninhibited, or released by a process that grabbed it, to set that
-> keyboard's LEDs to the VT state. Before commit 5235552273e6
-> ("tty/vt/keyboard: define LED triggers for VT LED states") it did so for
-> that keyboard only. Since that commit, with CONFIG_INPUT_LEDS and
-> CONFIG_LEDS_TRIGGERS, kbd_update_leds_helper() ignores its handle and
-> fires the kbd-* LED triggers, so the LEDs of every keyboard are set to
-> the VT state.
-> 
-> This breaks the LEDs under a display server (X.org or a Wayland
-> compositor), which drives the LEDs itself. When its lock state differs
-> from the VT's, typically NumLock on in the session and off on the VT,
-> connecting a keyboard or ending a grab on one turns the NumLock LED of
-> every other keyboard off while NumLock stays on. The display server does
-> not write the LEDs again until its own state changes.
-> 
-> Set only the LEDs whose class device belongs to the started input
-> device, walking the triggers' LED lists as led_trigger_event() does.
-> kbd_led_trigger_activate() still sets a keyboard's LEDs when they attach
-> to a trigger, and kbd_propagate_led_state() still updates every keyboard
-> when the VT state changes.
-> 
-> Fixes: 5235552273e6 ("tty/vt/keyboard: define LED triggers for VT LED states")
+Hi All,
 
-A 10 year old issue, isn't really a regression :)
+On Thu, 2026-12-17 at 01:53 +0800, Rong Zhang wrote:
+> The GSBI ACPI method on some IdeaPads reports battery details which the
+> ACPI battery driver does not show. This series exposes the temperature
+> and the manufacture date through a power supply extension.
+>=20
+> The leading patches build the battery power supply extension per battery
+> from pre-defined feature descriptors and merge property lists only for
+> supported features.
+>=20
+> With them, call GSBI with the battery number parsed from the ACPI
+> battery object name "BATx" to probe and expose temperature and
+> manufacture date per battery.
 
-> Cc: stable@vger.kernel.org
-> Cc: Samuel Thibault <samuel.thibault@ens-lyon.org>
-> Cc: Dmitry Torokhov <dmitry.torokhov@gmail.com>
-> Cc: Lee Jones <lee@kernel.org>
-> Cc: Pavel Machek <pavel@kernel.org>
-> Signed-off-by: Zixun LI <admin@hifiphile.com>
+Sashiko found several issues in the series.
+
+https://sashiko.dev/#/patchset/20261217-ideapad-battery-temp-v2-0-c7378a8f3=
+574%40rong.moe
+
+The first one is trivial but deserves a fix.
+
+The second one should be a false positive as -fms-extensions is now
+always enabled. That being said, I will adopt DECLARE_FLEX_ARRAY() in the
+next revision as suggested, as it seems to be preferred in such a use
+case.
+
+Given the timing, I plan to refresh the series tomorrow. I'd like to
+defer to Sourajyoti's feedback before that.
+
+Thanks,
+Rong
+
+>=20
+> Signed-off-by: Sourajyoti Basak <wiz28@protonmail.com>
+> Signed-off-by: Rong Zhang <i@rong.moe>
 > ---
-> Tested on the base commit below in QEMU, with uinput keyboards A, B and
-> C, the VT NumLock off and on, and A's NumLock LED set to the opposite of
-> the VT's (test program in the reply to the bug report):
-> 
->                           before          after
->   grab release on B       A rewritten     A kept, B = VT
->   keyboard C connected    A rewritten     A kept, C = VT
->   VT NumLock toggled      A, C follow     A, C follow
-> 
-> Also tested with Xorg 21.1.26 (xf86-input-libinput) driving A.
-> 
->  drivers/tty/vt/keyboard.c | 28 ++++++++++++++++++++++++++--
->  1 file changed, 26 insertions(+), 2 deletions(-)
-> 
-> diff --git a/drivers/tty/vt/keyboard.c b/drivers/tty/vt/keyboard.c
-> index 51d6d4251..d3a847d22 100644
-> --- a/drivers/tty/vt/keyboard.c
-> +++ b/drivers/tty/vt/keyboard.c
-> @@ -1133,12 +1133,36 @@ static void kbd_propagate_led_state(unsigned int old_state,
->  	}
->  }
->  
-> +/*
-> + * Set the LEDs of the keyboard behind @handle, and only those: the LEDs of
-> + * the other keyboards may be driven by someone else (a display server) and
-> + * must not be reset to the VT state when this one is started.
-> + */
->  static int kbd_update_leds_helper(struct input_handle *handle, void *data)
->  {
->  	unsigned int led_state = *(unsigned int *)data;
-> +	struct kbd_led_trigger *trigger;
-> +	struct led_classdev *led_cdev;
-> +	int i;
->  
-> -	if (test_bit(EV_LED, handle->dev->evbit))
-> -		kbd_propagate_led_state(~led_state, led_state);
-> +	if (!test_bit(EV_LED, handle->dev->evbit))
-> +		return 0;
-> +
-> +	rcu_read_lock();
-
-Why this lock?
-
-> +	for (i = 0; i < ARRAY_SIZE(kbd_led_triggers); i++) {
-> +		trigger = &kbd_led_triggers[i];
-> +
-> +		list_for_each_entry_rcu(led_cdev, &trigger->trigger.led_cdevs,
-> +					trig_list) {
-
-why rcu?  For an LED?  Are you sure?
-
-thanks,
-
-greg k-h
+> Changes in v2:
+> - Take over the patch.
+> - Add new patches to build per-battery power supply extensions
+>   dynamically from feature descriptors and track registered extensions
+>   per battery.
+> - Parse battery indexes and pass them to GSBI.
+> - Probe GSBI per battery, instead of only extending BAT0.
+> - Reject zero GSBI words as stubbed.
+> - Probe and expose GSBI temperature and manufacture date independently.
+> - Validate dates with rtc_valid_tm() instead of open-coded checks.
+> - Reject years before 2016.
+> - Link to v1: https://patch.msgid.link/20261213-ideapad-battery-temp-v1-0=
+-af629d1e50ba@protonmail.com
+>=20
+> ---
+> Rong Zhang (4):
+>       platform/x86: ideapad-laptop: Register battery hook after checking =
+features
+>       platform/x86: ideapad-laptop: Initialize ACPI method arguments duri=
+ng declaration
+>       platform/x86: ideapad-laptop: Use switch statements for battery ext=
+ension properties
+>       platform/x86: ideapad-laptop: Allow choosing battery extension prop=
+erties
+>=20
+> Sourajyoti Basak (2):
+>       platform/x86: ideapad-laptop: Report battery temperature
+>       platform/x86: ideapad-laptop: Report battery manufacture date
+>=20
+>  drivers/platform/x86/lenovo/ideapad-laptop.c | 393 +++++++++++++++++++++=
++-----
+>  1 file changed, 331 insertions(+), 62 deletions(-)
+> ---
+> base-commit: e3a6a03b2eae1417a60aaf995e16191c47390ac5
+> change-id: 9fdba958-ideapad-battery-temp-0a524e75acc1
+>=20
+> Thanks,
+> Rong
