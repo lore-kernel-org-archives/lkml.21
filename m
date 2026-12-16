@@ -1,74 +1,116 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.197
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=106.10.244.83
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797456227;
-	b=3fkQSCkXej+r834yH8cn4XOnyVZjjEqu7Kzs+XySajfUMTZtg3CG1TypM60HV6QyMY5V
-	 zR7xobz//q3yCiismJxwOTqu579FFnjMcpjblht4wsD0IKIK0WLWIWAlGqCjCkSc+I4Ya
-	 O2QkdUfs8C/RtuJYgGuBZgdUO+AfuwlGv9SJu8ViiOKW8aCrnr3qL5QA8sapL+w1S/QKV
-	 ucWT6ccCM7RiDQ8TjsBMiNirCYL7GxzE21UHTCRNtndh6pehZtOaeaFTgBEgOIb+Pznkw
-	 CMN4nr8x7ZTvwmEDc0h1Lrox/cC2C0rwXYqj+lQ17GffvXBoArqOEElBkRz3RBBJXow==
+	t=1797456289;
+	b=ofoOwjp9TEMdFNh5Bz+l32yC8UDN3wJ0xzlXwZySk9DWIF8hWbzE7O4hV8plzpBOvp3S
+	 5ytoyrIg91Thh4UX8qOl4kB5+m2dgMf4sB51DSBAkhL2b0vkdcEVm7mD6Ck/K3rW1YGSH
+	 M8VwZ/O0vNlykmEIhYQKFFYwdJtocnuvl1c8U0j0uHRY8pw82m3d7TA+kMActi8Uw3DCe
+	 TanvtpeV+qHEiNusSTkp9RZ283A6UUcfLPdDl2EncX8MwN96GNVWW2fF11dKFuC3fVgGz
+	 PfU4No7LjyCot+WJG3PVaLqUDyXrFjmi3JwtdMdOMVQPRGreXw4XofTzS7aUwvIc92Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797456227;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:In-Reply-To:
-	 Mime-Version:References:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=lHlOH5xkIWBg/zW0pEhNJeykGrr1jGFtML6VlaLrKWI=;
-	b=3u2O2KIIaPuMyCckrj8zq7yn9tlhauTlAmE29nU4CIdKcl3W5pjVrXz69Y8hKuW9Lkq/
-	 LAOhB3R9mBHJ//6DbBAv7hlh1Tzg9t5PmNQ4SMK3RGGRHx3WqDtsoMGpw5JWf98DRoazT
-	 aQ0/615xqi4LyLpS5SCXR6uTcdMwsVu7V8/WhxE4jDr73xaXzrjnTGOulZmPY0zuZFWtA
-	 fuKMTYGfHBSUqfAGFasvp9hGYDVI5E6hmOuShvuhxLIrwFlkWMy6klCXCOrQ7Uzeu7pe4
-	 BbjxmNQffWBYFF0hhJAPVOH8emFsOPzRA2DYs0SfEGMvrFj8BiV8BPqxFkKWrxJv1GA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456289;
+	h=DMARC-Filter:DKIM-Signature:X-SONIC-DKIM-SIGN:X-YMail-OSG:X-Sonic-MF:
+	 X-Sonic-ID:Received:Received:From:To:Cc:Subject:Date:Message-ID:
+	 X-Mailer:In-Reply-To:References:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=zt0RjGpR25llrxp+wBHskbw2GbhPgySE9FmssfrotUg=;
+	b=qIpGOQUGcQk8C0iZAmofeAv+G9eq48Xe+JkmaqjjPETE9i/H8MNMxER0ue8OfCYP6RPv
+	 fvit5rDAfsEE5CVlFmsPejfqL4tZEQGFP3BlI2w2uo4lpxTjCAHei3FZtxWgI/Z4jqT9m
+	 DKiqgeACMUUJchP5bvm4Q1aoE1IAEhVrYeeWW7Z0Rzg2br0IeXfKJGsgGC8UbpicOMwT+
+	 wXxYoBQZyy+UjgLtCkB8w3Zt9UwdffRJlQZ2hdnlTwsmO+u0Tltyz33gQ2es8by3JA47l
+	 gb1QWnkBEAIpsYloRs0Jou3aN2tPIjYAifNNaKY8eOe9cjJjzApThitzRWj6jjQorfA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hF1bf75v;
-	arc=none smtp.remote-ip=209.85.214.197
-Received: from mail-pl1-f197.google.com (mail-pl1-f197.google.com [209.85.214.197])
+	dmarc=pass header.from=yahoo.com;
+	spf=pass smtp.mailfrom=yahoo.com;
+	dkim=pass header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=g2ZJlkX9;
+	arc=none smtp.remote-ip=106.10.244.83
+Received: from sonic309-20.consmr.mail.sg3.yahoo.com (sonic309-20.consmr.mail.sg3.yahoo.com [106.10.244.83])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id ABD4B606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:23:46 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org ABD4B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 05DAC606A324
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:24:48 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 05DAC606A324
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=yahoo.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=yahoo.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=hF1bf75v
-Received: by mail-pl1-f197.google.com with SMTP id d9443c01a7336-2f53522770cso448275ad.0
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:23:46 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797456226; x=1798061026; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=lHlOH5xkIWBg/zW0pEhNJeykGrr1jGFtML6VlaLrKWI=;
-        b=hF1bf75v38GvJ3ehzSOSnszY/+0lFqKI5ZVn0TIKY6SEfh4maK5gDSRz09b+RSeORU
-         9s7ySaHWiiI1oy7M5Z3Y5fk2snaOVdYWfsMf36sd15EivWSN/Oo9wqJYIuRmiKyPHrWT
-         8nnHv3b/J6Npq72AN3Nr8BsM2ZzaIxb1bgR4ezA0w4ZNBtbCjaWUzxiSnFFnoqwB1Y+e
-         hEu2uvoCYUbL0OYA2Il3WDhMSeF5q7CGOA1ETLheWT4oqVXzBWTovz3VJtJjopzdRNxC
-         hxWRe5b7+kWq5NfKFffriPqCWpaW12f6CDRENBZaKNZOgrtXMLi/DzKKzU8g8gpXC6Qd
-         ev7A==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797456226; x=1798061026;
-        h=content-type:cc:to:from:subject:message-id:references:mime-version
-         :in-reply-to:date:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=lHlOH5xkIWBg/zW0pEhNJeykGrr1jGFtML6VlaLrKWI=;
-        b=NSjhbGSrOdaydZPP8154zxsV7BBQdI10qwXRmjIvse/vRNXTKaU4lC81x3gqaIPnAq
-         CTXinuit/N5SUHYItznjhUVIRVrm+fk+uCDPI3+BsGQGZlgmCwfS8Q4c9B4yVtFW5hLp
-         hQaZSlnHqAZyuaUMJZSnBBGfrX7KZGLSc1Sbrtn8xgHBmbT3DuZv1U01Hhp9uJ6ROlnc
-         2ZoBHOLg6XTKCcJFCtyLhv2lNtA21E80IU9Cumkp3bJpox/TyhceUY7TUe8A9gcgqmpr
-         7yopADro02YviKx3oyqT7QJtwLE3ND7bmHUnCUHiWJ/z+a5THA3N6OQk6kH0T+hr6R3A
-         2htQ==
-X-Forwarded-Encrypted: i=1; AL+hErG9eSJdhDMTNBoXMHa9ldW3mx9w1qkzrduM+GAjFT48AJw+5ToDKSB3b5mSe09DlCAtX5C8q9kOsTkEQSQ=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHfVS+MuTqpL9N33XE0Z9vXkuY9o/AIXsu2Qiyj3GByUmR70it7
-	UXn//juordM3DsWDPnz2LeCEXDL9Lrm0bQF/x840nQQ3DSPKu3AzRUh92hPfuoUz6eSH4L+AK6w
-	L0jGRzw==
-X-Received: from plkb7.prod.google.com ([2002:a17:903:fa7:b0:2f4:6168:20d6])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:41c4:b0:2ed:fdb:b37a
- with SMTP id d9443c01a7336-2f5211da4d9mr36204185ad.4.1797456225915; Wed, 16
- Dec 2026 13:23:45 -0800 (PST)
-Date: Wed, 16 Dec 2026 13:23:45 -0800
-In-Reply-To: <20261209005902.2515312-2-yosry@kernel.org>
+	dkim=pass (2048-bit key) header.d=yahoo.com header.i=@yahoo.com header.a=rsa-sha256 header.s=s2048 header.b=g2ZJlkX9
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797456287; bh=zt0RjGpR25llrxp+wBHskbw2GbhPgySE9FmssfrotUg=;
+ h=From:To:Cc:Subject:Date:In-Reply-To:References:From:Subject:Reply-To:Content-Type;
+ b=g2ZJlkX9zAWWnT3IWxqCn78VlGmh3BKP3tiF6wUaOZwrxscQYF7C7O6VKN6xduAygqRZzES5T9W
+ oy6RltcfpvEQRRxTsm2i13d8jRSRv2ViqLiGg9lAnU3lr/6B5ufL/17FhISZSZj9anVj2I+aFxJ3T
+ 3ktMassVTr5dAXPoFG9u5T3zpzQ/H0NSXkuLGOS5VSLgTnMBTliqxzi1CqhZI+JQCHlvpLM1NckCb
+ isMl5kcqSdo5b3VPqOWueU48xjEN7XIWnSVD4I8fDUgptcmKm/M+go1GoeVU4LXprSlaEK5NoAPv0
+ hMqvu6f4vdAmt2R9BiypmSiM+VkxQkI3oD7g==
+X-SONIC-DKIM-SIGN: v=1; a=rsa-sha256; c=relaxed/relaxed; d=yahoo.com; s=s2048;
+ t=1797456287; bh=yHZXr5Wn1vZQry6tfsypBbT8HQlGzMcMqKKa5ZlA5oY=;
+ h=X-Sonic-MF:From:To:Subject:Date:From:Subject; b=sVhEnnC8H6riJYsdNKgNBYtf8IH
+ YBfWFD9VT0P+JBEpjWsuAtRUPa/3DdZTN3PdF+mM8XOT8wogPqKwpEv49/fcM8v+djHdd3pZPF36g
+ 2KSlDYhB5vtNdzAQ2TQLH+sdBpBgis1XUxo+oFWrgSW6dOVmzyZOhCu8aCpaSyRMYY5JCit7XZNBB
+ Zj+ld30tnYEuAD8HEHY5NHvciBDR7y675wUhaejAVw+qthdBvYeolF8SioPUCbx+sR4SOnZOZMqx2
+ 3i5RFeQc5gHUTNTqfoD08J3X1/+n277HiM/VytPdxPDlEMIZBJklW/49gg2JwdwLgWH+yScQOyIdv
+ GoNaKQg==
+X-YMail-OSG: XRR0U3oVM1mXxTwpRAqM4I7QjkKFCxYNwb.nIY5Q9pxyp1cEhKh.hitjWrYHvvg
+ E5M3x_JCeo4.uJq0YETUr5vgFOeCmsujWyvd8ANcTiBgwxmT2B0_TZwI9bQN61iB1wd361QknRX4
+ DIo28MWXKNmhRt_rVOYpBRNpAinyFVlLgSOoTwifrHQW4hFHFIsQxtKR1ggOGsUPJmFOf7dmumrj
+ cnkWA_iwTqFq.z8QXvKEnq2iAnAql8xYTQ.5D3rvAgKGE0QaEYliOkj7ljBtEzHuhGMwyS05ZB.e
+ QRIWwYCgbsbf11_gsOOB0YS1rwMPZQSi6Cw5lrVskI4INwIYbsLT1ictTSbv9saGXQoDZdk4urcs
+ cqlIHfhoP4lrf3dqcVf2wYUdt30Y1FKXSX_ubAhS3mkM6FKKsPcH5BmTG_2UZAtBy7tm78RS0JRH
+ 6UA4X6ZMd6s47_m544686oaC0N3e9FJwj2Jwgf4NCciKBZvj1Do2DsbREqVKgbiN70Q92bwxM.Mv
+ i_D6D14SFSmtuH2X9zRz61WgFsOEdBBMOFsno.fxKNqUuq2Kzz88i7RuCh46LQOTc19YlvKiBIVJ
+ QQIB7VdpV.85CfYSIGIeKjHxtVz0QnISrfrN9nvt4Ky56dipEdiznP2filkBF_qiSbqBq1yo_nrK
+ 9kaNKPQtF1nTshdmjGNcetQ.MtWWveEVgmFeGOv05x4TEtKWBLUdfmPbG4lQmtqF5z49W6WCDSwg
+ 0D_z6l1AzLCB2iBlO565xNHBbF9scsfuvz00q4t2eCvYBgCljpxXvbOXT2Jg31HzQsza0WUcWmjO
+ HztMJx.W62xEL1t6eg0Nt1VUCtVcqdAJSpzJ3tLoIhxo9m25MAkwvZK3DS3X6u7jX3Mv4GXeGmpt
+ OtKn8avHHHi4QQywLLWuIqGdMUW5HC55XVBQQlVR892AEFoHJzbVIQtLweHhAgG92jeoBW2bvDKq
+ 0uN53fYIW2mqUzk36aFndv_p3uKcVvXY5yX0on1LZvJVpBo2BlOVjukQBSai6rDe2bYbFpsqbMK.
+ GUHZBRaEZyDhE7xv08SP4NjWDk3xk.VuMFDTjT96QRXVSuzUEUu8towfwZ4aiyzSis4mlyHHUX7C
+ mS1cu.gFPoCZmfm9Usq9TGLI8Cim.TN706Xi9fBAgTX_bQR8Kncl7yfql1hsg4DyWhXktzlVawqO
+ qXk1OBwwP0.HLjg.FPPX6Tu9X1gTigoqNgfImaSob1hrdzxS8DvMmjyz1.JqHpIsg84TSh6v1Rc9
+ NG1np9mERRmYVxbcGFALQEuiE2MSxIcfl5FUdaR7RQKCkx36mub6iHzw9dPMVQqhaFFBaB5ngktx
+ qzCQJGiRxjdyv7hBW6FvnDIDyX3kmFoA4EFDzI1Zh3VL6LwCvt4SNh.e_Dftj_m5YpVg6hmMK1Hn
+ yJaBdXafdfbxO6F6zDNeLGrx0mva7cuD72VhwLnTXua32vG07Ug0h7deCiJx4PX2c2QAfYS161fF
+ Fhgi6dPWXpKaJ8F9VvQfzenZjbi3ymt_21c.iAMBib1LdJrBNGTV9zXf3Nwh74PazruBjCsufFv0
+ CptQ0eGzf5BzSrI76Go8rU.RfFJqvLYu.Nar30z8KtfoDG09VaQWpHQk.DlCMQYfen9vHGN44VIL
+ _Mz0YZK.vPbCgY7n_sUihfvPKyECjujWee2Tg2flcVOVT768lKx.ppOW80JjDh4RRnR38TMsbOnr
+ vCWg7sjTRFPGKmM.os_MQTAeY91KLwN3VDDtdizO.gygUf7jj6cAwRIu76e.jExj0BWALeWh2JKj
+ cprO.5ItyicanmUTwpQwGkcmtrzQT.8EPmvfX9SCj2LmPQZN7p_qJGXGT75E.z28GI5rrf_WkDwr
+ 3QtMxsVVOM6SMEj.R0ImIqzf_mxKeOl0PpzeXY6UIhOVHslbnUdFYRKRsL1OdoVDs.Inb0YBVzi.
+ 3iq_87hx.PzKqcRqE2lseTA9yzITvvlp6TlxxT9xjnlcT1EuPEg_2M5qBfu2KSIF7.IpsiIz84pT
+ uRnDpG_iSilROjwlojyHYjFQI3.fjoGWNatNxN2InYUOiWoK7FW7X.dc5k4iblDGg.OXr7tx2I7S
+ 4oIBejfMAcuJJPAwNDhhV61dEMZ61SBSD8y5.O_XiHaWdjiwKqEg5sKZu4_9.edLsw_2XziHwsDQ
+ 12LEmHTdob2s7Y8QYU64.f1qEeGEeC4mC.fRWRSXhMd7Wjn5cqysIE5iZIW6sxeobMzO3liapHwd
+ af1_lsytNxEihsmkoOBYr00YEfWp9uFVAdmdBQqt6b5OoMMQ-
+X-Sonic-MF: <venkat.yadlapati@yahoo.com>
+X-Sonic-ID: 1b531782-8d63-4474-a6ee-63d81e1230d4
+Received: from sonic.gate.mail.ne1.yahoo.com by sonic309.consmr.mail.sg3.yahoo.com with HTTP; Wed, 16 Dec 2026 21:24:47 +0000
+Received: by hermes--production-sg3-5ff9d6888d-46797 (Yahoo Inc. Hermes SMTP Server) with ESMTPA ID 7cdcc81b353a0a1b955b1f93595bc5a8;
+          Wed, 16 Dec 2026 21:24:45 +0000 (UTC)
+From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+To: Akari Tsuyukusa <akkun11.open@gmail.com>
+Cc: Lee Jones <lee@kernel.org>,
+	Pavel Machek <pavel@kernel.org>,
+	Griffin Kroah-Hartman <griffin@kroah.com>,
+	Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>,
+	Mauro Carvalho Chehab <mchehab@kernel.org>,
+	Sakari Ailus <sakari.ailus@linux.intel.com>,
+	Matthias Brugger <matthias.bgg@gmail.com>,
+	AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>,
+	linux-leds@vger.kernel.org,
+	devicetree@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-media@vger.kernel.org,
+	linux-arm-kernel@lists.infradead.org,
+	linux-mediatek@lists.infradead.org,
+	phone-devel@vger.kernel.org
+Subject: Re: [PATCH 0/6] Add raw camera capture for the MediaTek MT6983
+Date: Thu, 17 Dec 2026 02:54:38 +0530
+Message-ID: <20261216212439.1175847-1-venkat.yadlapati@yahoo.com>
+X-Mailer: git-send-email 2.56.1
+In-Reply-To: <CAKr_iV4fwV_4o3d1B6RKjAY8VKZ2TukDk26uFsVfpp=E_Mdkog@mail.gmail.com>
+References: <20261213-aries-camera-v1-0-88d84cb310dc@yahoo.com> <CAKr_iV4fwV_4o3d1B6RKjAY8VKZ2TukDk26uFsVfpp=E_Mdkog@mail.gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -77,51 +119,34 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-References: <20261209005902.2515312-1-yosry@kernel.org> <20261209005902.2515312-2-yosry@kernel.org>
-Message-ID: <ayMBYSfD8KBV3vbX@seanjc-mac.roam.internal>
-Subject: Re: [PATCH v4 01/27] KVM: nSVM: Flush the TLB after forcefully
- leaving nested
-From: Sean Christopherson <seanjc@google.com>
-To: Yosry Ahmed <yosry@kernel.org>
-Cc: Paolo Bonzini <pbonzini@redhat.com>, Jim Mattson <jmattson@google.com>, 
-	Maxim Levitsky <mlevitsk@redhat.com>, Vitaly Kuznetsov <vkuznets@redhat.com>, 
-	Tom Lendacky <thomas.lendacky@amd.com>, kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	stable@vger.kernel.org
-Content-Type: text/plain; charset="us-ascii"
+MIME-Version: 1.0
+Content-Transfer-Encoding: 8bit
 
-On Wed, Dec 09, 2026, Yosry Ahmed wrote:
-> KVM flushes the TLB on nested VM-Enter and nested VM-Exit, but not when
-> forcefully leaving nested. In this case, L2 TLB entries can leak into
-> L1. Flush the TLB after forcefully exiting L2, similar to nested
-> VM-Exits.
-> 
-> Note that vmx_leave_nested() handles this correctly, as it reuses
-> nested_vmx_vmexit(), which handles the necessary TLB flushes on an L2 ->
-> L1 transition.
+Hi Akari,
 
-I would very strongly prefer to have svm_leave_nested() synthesize a nested #VMEXIT,
-and yes, send that to stable@.  As Sashiko pointed out[*] (and I'm pretty sure I've
-pointed out the same TSC issues), there are more flaws lurking, probably far more
-than we realize.
+On Wed, Dec 16, 2026 at 02:04:28AM +0900, Akari Tsuyukusa wrote:
+> There is already ongoing work for MediaTek SENINF and CAMSV support
+> (targeting ISP 3.0 / MT8365) [1].
+> Although MT6983 has newer ISP hardware, many parts of that series seem
+> useful.
+> Have you had a chance to look at it?
 
-AFAICT, this doesn't have a hard dependency until the nSVM portion of the series,
-so I'm thinking I'll grab these shortly after the 7.5 merge window:
+I hadn't, thanks for the pointer. The MT6983 SENINF and CSI receiver
+registers are a different generation from the MT8365 ones, so I can't
+share the code, but I'll follow the same design in the next version:
+the CSI receiver as a PHY driver, SENINF as a V4L2 subdev between the
+sensor and CAMSV, and a v4l2-compliance report in the cover letter.
 
-  KVM: nSVM: Drop svm->nested.initialized
-  KVM: SVM: Only flush the fallback ASID when used by a different vCPU
-  KVM: SVM: Use a static ASID per vCPU
-  KVM: SEV: Explicitly initialize the per vCPU ASID on SEV VM migration
-  KVM: SEV: Expose sev_get_asid() outside of sev.c
-  KVM: SEV: Do ASID initialization at VMCB initialization
-  KVM: SVM: Fallback to flush everything if FLUSHBYASID is not available
-  KVM: SVM: Add helpers to set/clear ASID flush in VMCB
-  KVM: x86/mmu: Support specifying reserved TLB tags
-  KVM: VMX: Generalize VPID allocation to be vendor-neutral
-  KVM: SVM: Document number of ASIDs CPUID setting
+> Also, AW36515 and HI1336 patches are not related to MediaTek camsys
+> so they should be sent in different series.
 
-and then let you iterate on the nSVM side of things.  Or I may post a new version
-of just the above patches in order to pre-resolve conflicts with "Always target L1
-when handling steal-time PV TLB flushes" (which is what got me looking at this).
+Agreed, they'll be separate series.
 
-[*] https://lore.kernel.org/all/sashiko-outbox-257763@kernel.org
+> However, the recent volume
+> of patch submissions (not only yours) is exceeding the capacity of our
+> busy maintainers.
+
+Sorry for the spam. I won't send any of this before the new year.
+
+Thanks,
+Venkat
