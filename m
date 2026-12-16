@@ -1,56 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=213.97.179.56
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797456101;
-	b=5m8I7YughW95KEhDm7C4SkRIE6H+AzRju7cNJ7CYJ4UmYdRtHUxrYB/4IF0H7JLibeJz
-	 Y53NsRV4xRFVDr2PUuuQyKqjv9EVALrHYW/9HHJHaohgz1F9SReAHOD0cpW1Cwsek+BEr
-	 jdQRXFtatx9LWZA81/+asc2e4iM3pul+CFpiwzLKwgzFBOi2kRAeVEPREevVldyLclnAI
-	 lapLnci/REkBmbgfs1v06lTNjBRxX0QH4B7ePAQSLec0iz9qRJ/F0eTFff+mfwnaeniDM
-	 vXn9cso84wcw9ji7YSyqlNN/4oMeBBrsqwqA/D100GksP2nI3giKuItSaGHmDEfPjiw==
+	t=1797456105;
+	b=sS+CIbOSze5eyHPbSO+EzJLMnLSB9cZOBjgoEwauLWehgmOeTPeWjSv5YNg0noRoIoxb
+	 20/MUxOkxC6OEBmTMlG68Wty0kxWOh93AHbQv+hIO2SyPaNFTzS/0lUiyZUkO62OmkIMF
+	 5POc38MC52hBcIFPcWcnUetIFe5sUbtZVuNWuY1CFbcViYHcFHupPKMmE+Sb4S4nj9091
+	 g8Dz4jSktNh7wPF2Ip79RHckePuWajO4QHhxSjMJK+28DDGi9hvVGl1yzgssqJn6TYw6L
+	 7jbacGYcOemjnGUeTLU9hB3xCFVmbCceHUUUkgWzWUgBhI0d1LKoEQJS82pycESZvUQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797456101;
-	h=DMARC-Filter:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
-	 In-Reply-To:To:Cc:X-Mailer;
-	bh=9LkGG97sdbBGviWw0/Q3lzPe8MZNwZwkIQsdvnqy3io=;
-	b=O8w0nz4EJlYBmBCSPl40sAs/CjbB/bWNxCLiCTvdyj8WgTUxx4AZpDh/nWkjZvOaDk3B
-	 ByZD1Cc6EZBm8/7idg+Aw4XtsyVh9neMdnW4d6BlXBL18sqMribfOonVwdZtXvs7THxwI
-	 0WmK8M0ykBItnncbg6P9vpqV/SxHxNVlfcfAVvN35x+OlOXfSyOuZoTf1TTkP7vTpfa2O
-	 urZJA1O6/X+TjME5tuCwiZSgS+1M5VNlnvVWLf5ISKSiZXBSI7zXli/ji7BqQhX6l+sGw
-	 f8Kv+GB5UDrcvHWUQUU6qeTFKqfF7SLSNDBhZX4sPC0YPa0cRb/h7C6vXUxFs+sVwDQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797456105;
+	h=Received:DKIM-Signature:Message-ID:From:Subject:Reply-To:To:Cc:
+	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
+	 MIME-Version:Date;
+	bh=IjEki6acXy1g8GvoY1PCzG64HUlAoGEHSr5NSv9Ru60=;
+	b=0/kRgADNwiVpsIYrReWnimTe8I7xRaGTDsbIU4ywvLI0oWQH6BHUqUBKX2cqkFBkh/mA
+	 JDS9bgDGw1gnHKs7qmyFBtxCDC9AZB0G+TweTc41/zcSbEeBxU3xabqd4KwoLlRcPOA3h
+	 fA2FFkjiqFnAExiy1LbuBCay/LAuqnKLoszOExtuIHtX7X0uf3hzqdX2EedmMYgF70yvI
+	 jofvdZTSLmNodWD1yulzI91RD0ObvifrJ11l+kEMQSE4eznXFEgkDS3Qyat/mVsH+XX+H
+	 e9/Ry4nXaNo+DBv9FSkjz3X6H3VSlQsNk1h6IUIB5pZ/HGJAev6lXSEkiAGsNMefweQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=igalia.com;
-	spf=pass smtp.mailfrom=igalia.com;
-	dkim=pass header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=TLdAl42p;
-	arc=none smtp.remote-ip=213.97.179.56
-Received: from fanzine2.igalia.com (fanzine2.igalia.com [213.97.179.56])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="fxHmH/Ij";
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DE927606A32A;
-	Wed, 16 Dec 2026 21:21:40 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org DE927606A32A
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=igalia.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=igalia.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 1CFF0606A320;
+	Wed, 16 Dec 2026 21:21:44 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=igalia.com header.i=@igalia.com header.a=rsa-sha256 header.s=20170329 header.b=TLdAl42p
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=igalia.com;
-	s=20170329; h=Cc:To:Message-Id:Content-Transfer-Encoding:Content-Type:
-	MIME-Version:Subject:Date:From:From:Reply-To;
-	bh=9LkGG97sdbBGviWw0/Q3lzPe8MZNwZwkIQsdvnqy3io=; t=1797456100; x=2112816100; 
-	b=TLdAl42pklz0tWUUcXvit/6l3cJbVvUXwKASgE5XcK9LR6CbZf4uWcjK9uHO0S93C+Jwa/ufehd
-	siFTpuKTM1TSjdVala4RaOxUweY3ZnYr2C4cSlH42iopY80Y/U74teQ7S1ShxsdSyVRBNXmSYya9o
-	/V882ytF3xfcURzfUqaCFghjnwwO66fUgqlfejgEC+znwLzBO7eIBN/wE4tnraVoYO0YHDv2VjbuL
-	mHj/7Jx7GezG/QyzOg3l1pHfEG+JyEBeZUUw+sjkNMMZqZkzNC/clhGojDdERkp4VPm3cBE3OxC6s
-	0lddo222l5gjOQRRtVJ3EA4SIel8J04xCslw==;
-Received: from [191.19.134.178] (helo=[192.168.15.100])
-	by fanzine2.igalia.com with esmtpsa 
-	(Cipher TLS1.3:ECDHE_X25519__RSA_PSS_RSAE_SHA256__AES_256_GCM:256) (Exim)
-	(envelope-from <andrealmeid@igalia.com>)
-	id 1xdwRO-000000071VG-0VCm;
-	Wed, 16 Dec 2026 22:21:38 +0100
-From: =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-Date: Wed, 16 Dec 2026 18:21:13 -0300
-Subject: [PATCH v10 4/9] lib/string_kunit: Add test for copy_task_comm()
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=fxHmH/Ij
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id A44981F0156A;
+	Wed, 16 Dec 2026 21:21:44 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797456104;
+	bh=IjEki6acXy1g8GvoY1PCzG64HUlAoGEHSr5NSv9Ru60=;
+	h=From:Subject:Reply-To:To:Cc:In-Reply-To:References:Date;
+	b=fxHmH/Ijk9cOGrQ9wBje63BRj1qdOLAcbIFL8U8IWWhOHxwx5cYQ4mFxcdZ0wF20h
+	 lRdmeFS1PNYe5MPdBdKiDOO2uezPtYLgi3rF91DpDQN2nnEvD8enIfxKHdnhlW+bgm
+	 IlALm76fjs6IEWv+uA/lWhDb+bUHJsU60S88XoopzrqFEUu0ljzCBAMRZIoppAAUIG
+	 M4E26YcBbvLGsGMzUk7K5AvLmxBXJQpescdiR8C1gg8OJM5h1yeVImwvFGniB6J1Rp
+	 HFWIcVMhFnmcUKhOvE+er6H+Tekc0LA/R9z/rtonFFZ3eR6cPS6PC89VP8Av5a+W7a
+	 5UyVgmPpSNZcw==
+Message-ID: <sashiko-outbox-273933@kernel.org>
+From: sashiko-bot@kernel.org
+Subject: Re: [PATCH net v5] ipv6: bound routing header recursion
+Reply-To: sashiko-reviews@lists.linux.dev
+To: "Dickson Wu" <dickson.wu@certik.com>
+Cc: linux-rt-devel@lists.linux.dev, linux-kernel@vger.kernel.org
+In-Reply-To: <20261215-ipv6-rthdr-bound-v5-1-aeec68f8d318@certik.com>
+References: <20261215-ipv6-rthdr-bound-v5-1-aeec68f8d318@certik.com>
+Content-Type: text/plain; charset=utf-8
+Content-Transfer-Encoding: quoted-printable
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -60,100 +59,113 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 8bit
-Message-Id: <20261216-tonyk-long_name-v10-4-84c6c6e7172c@igalia.com>
-References: <20261216-tonyk-long_name-v10-0-84c6c6e7172c@igalia.com>
-In-Reply-To: <20261216-tonyk-long_name-v10-0-84c6c6e7172c@igalia.com>
-To: Peter Zijlstra <peterz@infradead.org>, 
- Juri Lelli <juri.lelli@redhat.com>, 
- Vincent Guittot <vincent.guittot@linaro.org>, 
- Steven Rostedt <rostedt@goodmis.org>, 
- Christian Brauner <brauner@kernel.org>, Kees Cook <kees@kernel.org>, 
- Shuah Khan <shuah@kernel.org>, willy@infradead.org, 
- mathieu.desnoyers@efficios.com, David Laight <david.laight.linux@gmail.com>, 
- Linus Torvalds <torvalds@linux-foundation.org>, akpm@linux-foundation.org, 
- Yafang Shao <laoar.shao@gmail.com>, andrii.nakryiko@gmail.com, 
- arnaldo.melo@gmail.com, Petr Mladek <pmladek@suse.com>
-Cc: linux-kernel@vger.kernel.org, kernel-dev@igalia.com, linux-mm@kvack.org, 
- linux-api@vger.kernel.org, linux-trace-kernel@vger.kernel.org, 
- =?utf-8?q?Andr=C3=A9_Almeida?= <andrealmeid@igalia.com>
-X-Mailer: b4 0.15.2
+Date: Wed, 16 Dec 2026 21:21:44 +0000
 
-Add a new test for copy_task_comm(). Check if a copy from a task_struct
-works, and special cases when the size of source and destination buffer
-mismatches.
+Thank you for your contribution! Sashiko AI review found 2 potential
+issues to consider:
+- [High] ipv6: egress recursion checks ignore ipv6_rthdr_recursion depth
+- [Medium] net: task_struct lookup in lwtunnel_input() hurts cache
+  locality
+--
 
-Signed-off-by: André Almeida <andrealmeid@igalia.com>
----
- lib/tests/string_kunit.c | 46 ++++++++++++++++++++++++++++++++++++++++++++++
- 1 file changed, 46 insertions(+)
+commit 23f9a95acd56f75589e317ff2783ab647abccfa1
+Author: Dickson Wu <dickson.wu@certik.com>
 
-diff --git a/lib/tests/string_kunit.c b/lib/tests/string_kunit.c
-index 0819ace5b027..caa407b36073 100644
---- a/lib/tests/string_kunit.c
-+++ b/lib/tests/string_kunit.c
-@@ -881,6 +881,51 @@ static void string_bench_strrchr(struct kunit *test)
- 	STRING_BENCH_BUF(test, buf, len, strrchr, buf, '\0');
- }
- 
-+#define TASK_NAME "task_name"
-+#define TASK_NAME_LEN 9
-+#define TASK_MAX_LEN TASK_COMM_LEN
-+#define SMALLER_LEN (TASK_NAME_LEN - 3)
-+#define BIGGER_LEN (TASK_MAX_LEN + 3)
-+
-+static void string_test_copy_task_comm(struct kunit *test)
-+{
-+	char str[TASK_MAX_LEN] = TASK_NAME, copy[TASK_MAX_LEN],
-+	     smaller_buf[SMALLER_LEN], bigger_buf[BIGGER_LEN];
-+	static struct task_struct task, *tsk = &task;
-+	int len1, len2, i;
-+
-+	/* set and get task name */
-+	strscpy_pad(tsk->comm, str);
-+
-+	memset(copy, 0xFF, sizeof(copy));
-+	copy_task_comm(copy, tsk, TASK_COMM_LEN);
-+
-+	len1 = strlen(str);
-+	len2 = strlen(copy);
-+
-+	KUNIT_ASSERT_EQ(test, len1, len2);
-+	KUNIT_ASSERT_EQ(test, len2, TASK_NAME_LEN);
-+	KUNIT_ASSERT_EQ(test, copy[len2], '\0');
-+	KUNIT_ASSERT_TRUE(test, !strcmp(str, copy));
-+
-+	/* copy to a smaller dst buffer */
-+	memset(smaller_buf, 0xFF, sizeof(smaller_buf));
-+	copy_task_comm(smaller_buf, tsk, sizeof(smaller_buf));
-+	KUNIT_ASSERT_TRUE(test, !strncmp(str, smaller_buf, SMALLER_LEN - 1));
-+	KUNIT_ASSERT_EQ(test, smaller_buf[SMALLER_LEN - 1], '\0');
-+
-+	/* copy to a bigger dst buffer */
-+	memset(bigger_buf, 0xFF, sizeof(bigger_buf));
-+	copy_task_comm(bigger_buf, tsk, sizeof(bigger_buf));
-+	KUNIT_ASSERT_TRUE(test, !strncmp(str, bigger_buf, TASK_NAME_LEN));
-+	/* name is NUL-terminated and zero-padded up to TASK_MAX_LEN */
-+	for (i = TASK_NAME_LEN; i < TASK_MAX_LEN; i++)
-+		KUNIT_ASSERT_EQ(test, bigger_buf[i], '\0');
-+	/* bytes past TASK_MAX_LEN are left untouched */
-+	for (i = TASK_MAX_LEN; i < BIGGER_LEN; i++)
-+		KUNIT_ASSERT_EQ(test, bigger_buf[i], 0xFF);
-+}
-+
- static struct kunit_case string_test_cases[] = {
- 	KUNIT_CASE(string_test_memset16),
- 	KUNIT_CASE(string_test_memset32),
-@@ -910,6 +955,7 @@ static struct kunit_case string_test_cases[] = {
- 	KUNIT_CASE(string_bench_strnlen),
- 	KUNIT_CASE(string_bench_strchr),
- 	KUNIT_CASE(string_bench_strrchr),
-+	KUNIT_CASE(string_test_copy_task_comm),
- 	{}
- };
- 
+ipv6: bound routing header recursion
 
--- 
-2.56.1
+This commit adds a task-local ipv6_rthdr_recursion counter to bound
+synchronous non-loopback dst_input() recursion in the IPv6 SRH and RPL
+receivers, and checks the combined depth with dev_recursion_level() in
+both ipv6_rthdr_dst_input() and lwtunnel_input().
 
+> diff --git a/net/core/lwtunnel.c b/net/core/lwtunnel.c
+> index 8223c44f10c8b..72136e1dfb856 100644
+> --- a/net/core/lwtunnel.c
+> +++ b/net/core/lwtunnel.c
+
+[ ... ]
+
+> @@ -438,7 +439,8 @@ int lwtunnel_input(struct sk_buff *skb)
+> =20
+>  	DEBUG_NET_WARN_ON_ONCE(!in_softirq());
+> =20
+> -	if (dev_xmit_recursion()) {
+> +	if (unlikely(current->ipv6_rthdr_recursion + dev_recursion_level() >
+> +		     XMIT_RECURSION_LIMIT)) {
+>  		net_crit_ratelimited("%s(): recursion limit reached on datapath\n",
+>  				     __func__);
+>  		ret =3D -ENETDOWN;
+
+[Severity: Medium]
+Does reading current->ipv6_rthdr_recursion here add a cold task_struct
+cacheline load on every lwtunnel_input() packet on !CONFIG_PREEMPT_RT?
+
+Previously, lwtunnel_input() only read per-CPU softnet_data.xmit.recursion
+on the cacheline already touched by dev_xmit_recursion_inc()/dec().
+Reading current->ipv6_rthdr_recursion fetches the interrupted task's
+bitfield cacheline per packet and dirties it twice per SRH/RPL handoff.
+
+Storing ipv6_rthdr_recursion in struct netdev_xmit instead (which already
+has alignment padding and lives in softnet_data.xmit on !CONFIG_PREEMPT_RT
+and current->net_xmit on CONFIG_PREEMPT_RT) would keep both counters on
+the same hot cacheline.
+
+> diff --git a/net/ipv6/exthdrs.c b/net/ipv6/exthdrs.c
+> index 843f78d2c6c08..fcaa9b5a5844e 100644
+> --- a/net/ipv6/exthdrs.c
+> +++ b/net/ipv6/exthdrs.c
+
+[ ... ]
+
+> @@ -368,6 +369,23 @@ static void seg6_update_csum(struct sk_buff *skb)
+>  			   (__be32 *)addr);
+>  }
+> =20
+> +#define IPV6_RTHDR_RECURSION_LIMIT (XMIT_RECURSION_LIMIT + 1)
+> +
+> +static void ipv6_rthdr_dst_input(struct sk_buff *skb, struct net *net,
+> +				 struct inet6_dev *idev)
+> +{
+> +	if (unlikely(current->ipv6_rthdr_recursion + dev_recursion_level() >=3D
+> +		     IPV6_RTHDR_RECURSION_LIMIT)) {
+> +		__IP6_INC_STATS(net, idev, IPSTATS_MIB_INDISCARDS);
+> +		kfree_skb_reason(skb, SKB_DROP_REASON_RECURSION_LIMIT);
+> +		return;
+> +	}
+> +
+> +	current->ipv6_rthdr_recursion++;
+> +	dst_input(skb);
+> +	current->ipv6_rthdr_recursion--;
+> +}
+> +
+>  static int ipv6_srh_rcv(struct sk_buff *skb, struct inet6_dev *idev)
+>  {
+>  	struct inet6_skb_parm *opt =3D IP6CB(skb);
+
+[Severity: High]
+Can an SRH or RPL packet still exceed the intended recursion bound and
+overflow the kernel stack when its final segment is forwarded?
+
+ipv6_rthdr_dst_input() increments only current->ipv6_rthdr_recursion and
+leaves dev_recursion_level() at 0, while egress guards such as
+lwtunnel_output(), lwtunnel_xmit(), __dev_queue_xmit(), ip6tunnel_xmit(),
+and __bpf_tx_skb() check only dev_xmit_recursion() or dev_recursion_level().
+
+If a packet has 9 segments (or 5 under CONFIG_KASAN) where the first 8 (or
+4) resolve to a non-loopback ip6_input() route (such as an anycast or VRF
+local route) and the last resolves to a forwarding route, dst_input()
+synchronously enters ip6_forward() -> ip6_forward_finish() -> dst_output()
+with all 9 (or 5) routing-header frames still live on the stack.
+
+Because dev_recursion_level() is still 0, the egress path grants a full
+second budget of up to XMIT_RECURSION_LIMIT + 1 additional levels (up to
+18 total, or 10 under CONFIG_KASAN), which can overflow the kernel stack.
+
+Including ipv6_rthdr_recursion in dev_xmit_recursion() (and checking it
+in ip6tunnel_xmit() and iptunnel_xmit()) would enforce the combined
+ceiling across egress paths without changing dev_recursion_level() for
+socket output checks.
+
+--=20
+Sashiko AI review =C2=B7 https://sashiko.dev/#/patchset/20261215-ipv6-rthdr=
+-bound-v5-1-aeec68f8d318@certik.com?part=3D1
