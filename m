@@ -1,81 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.11
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.13
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797381571;
-	b=WzOO7nc9VNxv39Jw+Itsflaz8eTdE7WV7694sL6S7Nan+KFEn71xTrfbD2don995A09f
-	 00SwYeFiSaxPXmcw9Y0q3kexHlJVFuBuDMeI1PDV146RNK0+35PGj0Rc8R42fFwylxukA
-	 F0VTAlkCMMrRqHVp28kPwk43WIm0QJ64MQbePxwPiIa/giBpiCpHjiK5VSONy/EKVVq4n
-	 1FeNi2Ts1EsXm91WkOPecp3RXPnuQKCvK5WHotujJnQNgaslZV/C40pOF3qdFumBj5Pw4
-	 mXW2JVh7PmAq7eHWE7evOAWlqKHm9uF/ctlK5KIzLybhwRWZtxQWDWDTo6WCsOqmFAA==
+	t=1797381662;
+	b=YNmlnIdhrxGUEJBUCl+OxWJ6/XtsZAsa0zL7Rn5bfwAjWmUlA9MaYbiWyxREXJBInvnL
+	 ekFx9t0mv1y7ir4WDsqgc37BGzaQj4GMW4Z5tjkrGMbqRtqHhOKoWYTG0ioi9qXbTYkui
+	 neaVSXgIBa243HsuCSbeEhMmD4Q/NUxK78w3YtNYHoA+dJXokzDZjOM+dmqsffLz1WrkO
+	 Ogg6hf37dexPCMvOKY3P1f6nK+X2ryIDbRgqSt1Ov0TPp7FcTdwj6s+pGAv3n/PNkul8y
+	 jWgTEHH6ls6Le6i66ntdPro2y7HW3FpA1AVVWKpHMaxcuhjDJoWLdgypaTMxL5fUPqQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797381571;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797381662;
 	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
 	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:MIME-Version:Content-Type:
-	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
-	 Organization;
-	bh=a5ujlQxzh/IzmD2IQu4KYvY90XGU88oGHwNQZHyw3iY=;
-	b=1N7WjO+iORY8rnWX9+mHI3GbRFg5Yh9Ge6tzhUZl75rlxqm+JuCQC+0wSLpDIKVE2aw6
-	 CW7Yqc0Wj0pbamwUu41bab6f82cnJXy1aggkPHGZJXwO9AVC0Ln+ha7Pk0Lsa6v8UdESZ
-	 oBPfZkBwsNLhSM5wwus9M/L95ZA8riKL9JUIXdLgA/Fq2hcZbvNiNkrRU1U5g/WKEC6+E
-	 LS6A1PN7F3Nbnu5x0ptdbekJ5kdbwI7bPr942IANbNUrLRWVm2FPL+aV9P6v9ekLuQlWx
-	 GXg+QXgb6xgSxW+wnA22408thfDLlTLTmhtkhYhk++3Bo86Ucjot93NGpDspgNDE2NA==
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Subject:To:Cc:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=BmZtzwqynO9SvmR/FOJyJKHXyc1QMAyuwe00W1dDrB4=;
+	b=ymLm1YPkCOSVEbNXQTJzgLi2MeTNRW+MiZAsMsev6/bNPgBGCCRiou8qrWilA1+N0RcR
+	 DS1vanx0XwK/ytK/6C7OnTtmcKhe+g9M9MteNnEltf03au4mu1jmLevcnWLrYEqacaqQn
+	 IwILAiSjyVzlk6maSGmsDArOodLjR2Qwn+GCd60Y516b9JrbmwZTPyIBcxKeOXtvi3E7Z
+	 d3Tnc5EVWdUFAELT/XGUsfQlPrMPq5Ql1AK1hjKJFRVVtr6TWeesgPvfdtCDjKy9okjKu
+	 H13LUbkO+Desu6bdMYRP7fYyLxdfHG67uGNDoC8GFZsRoAhxVh5X9DAXR3dTa47xWRA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=linux.intel.com;
 	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XDQl4FhS;
-	arc=none smtp.remote-ip=198.175.65.11
-Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.11])
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GGp57NUl;
+	arc=none smtp.remote-ip=198.175.65.13
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.13])
 	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EDCEE606A31F;
-	Wed, 16 Dec 2026 00:39:30 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EDCEE606A31F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C9DF4606A31D;
+	Wed, 16 Dec 2026 00:41:01 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org C9DF4606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=XDQl4FhS
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GGp57NUl
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
   d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797381572; x=1828917572;
-  h=date:from:to:cc:subject:message-id:references:
-   mime-version:content-transfer-encoding:in-reply-to;
-  bh=a5ujlQxzh/IzmD2IQu4KYvY90XGU88oGHwNQZHyw3iY=;
-  b=XDQl4FhSDaZAlCli8NqwVqtQ/8uhx5BfHLZJHTPaVlzEOd+xYFSd9F8J
-   Guf9j7qshqm4Dy4WA5ZvIDCU3Rgr/bd27IPX7UmL6sJbVIWbTDL84pV/R
-   +GibvYu+QKs5gqYDSSBS9Z9Ahzmx0hNCJdYgyLy7kUc+uy48KuvMxJ9BK
-   f9NacnOM9qrE4ti9BUs0e0MeW3vrahq6wvR92HdBao3xP5IyeyVlPKr2z
-   Cg+AJ5KITshNvNjH1+9V/nUU33TzhZssFAuQFMwDp6lUkuQtn84Wd9GYE
-   yTLXycZ+oQyTGQoJzVFG4BaC4m+BDbhGfD/eerfpK3ZL7Y2Pdm+oINzr5
-   w==;
-X-CSE-ConnectionGUID: zklw5aALTEes7ovMxzO4Fg==
-X-CSE-MsgGUID: xsKkzWeLSyKf0ffmQ9hpyw==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6351601"
+  t=1797381662; x=1828917662;
+  h=message-id:date:mime-version:subject:to:cc:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=BmZtzwqynO9SvmR/FOJyJKHXyc1QMAyuwe00W1dDrB4=;
+  b=GGp57NUlMW7T3OvYJRJ8rRnkPNy+MXAbP1xcpWMX2QVK+thn/JacLXza
+   N9sZngXs75ex8+mrVfx7HfKt9RItKEY7nQhN6Ey1uNuDja1jEnwCKx6Bk
+   rOWmfbi7ME/duvy0cZHI6DXr6H+MHYnwTrpumlQ0R1bt/g8e4yoxZhtz6
+   distM6bicXNe9vrptskSJFGl8Nf2S4kjB7KQWjH1myQEJ3jaLX3lXr6Sv
+   9PXrH1UfIRDZnaZz46gLL91ihdzHMX9IaEc2xEvu29sfRFy43+fq9KrUE
+   U0OaG15PM+WHzu+GxRS8K9hDOngGk7HlUVfvhEylWBiCpTuZq7XNqHorS
+   g==;
+X-CSE-ConnectionGUID: MdHDbJTpQLmrs/JMqrxr2Q==
+X-CSE-MsgGUID: 4zJyFINER3ypVDGZwDWipA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6373227"
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="6351601"
-Received: from orviesa001.jf.intel.com ([10.64.159.141])
-  by orvoesa103.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:39:31 -0800
-X-CSE-ConnectionGUID: 0cqCTZGlSheVCMyLQ0QpSA==
-X-CSE-MsgGUID: ED9KVHAtT/K8QkWI6tT3FA==
+   d="scan'208";a="6373227"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa105.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:41:01 -0800
+X-CSE-ConnectionGUID: jSHfE0URQb6YCQ7A+4wbmQ==
+X-CSE-MsgGUID: Z6P0FOSaQgeiCAmZ0cr78A==
 X-ExtLoop1: 1
 X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
-   d="scan'208";a="17338784"
-Received: from ettammin-mobl2.ger.corp.intel.com (HELO localhost) ([10.245.244.129])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:39:29 -0800
-Date: Wed, 16 Dec 2026 02:39:25 +0200
-From: Andy Shevchenko <andriy.shevchenko@linux.intel.com>
-To: Christoph =?iso-8859-1?Q?M=FCllner?= <christophm30@gmail.com>
-Cc: Hans de Goede <hansg@kernel.org>,
-	Ilpo =?iso-8859-1?Q?J=E4rvinen?= <ilpo.jarvinen@linux.intel.com>,
-	Ayman Bagabas <ayman.bagabas@gmail.com>,
-	Guenter Roeck <linux@roeck-us.net>,
-	platform-driver-x86@vger.kernel.org, linux-hwmon@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH 3/5] platform/x86: huawei-wmi: Add fan speed support for
- MateBook 16s
-Message-ID: <ayHdvWe3uxxmsCiP@ashevche-desk.local>
-References: <20261215232341.2420890-1-christophm30@gmail.com>
- <20261215232341.2420890-4-christophm30@gmail.com>
+   d="scan'208";a="16948373"
+Received: from dapengmi-mobl1.ccr.corp.intel.com (HELO [10.124.241.239]) ([10.124.241.239])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 16:40:58 -0800
+Message-ID: <bc913aed-04b0-4efa-9e18-80e1aed47365@linux.intel.com>
+Date: Wed, 16 Dec 2026 08:40:55 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -85,91 +72,109 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=iso-8859-1
-Content-Disposition: inline
-Content-Transfer-Encoding: 8bit
-In-Reply-To: <20261215232341.2420890-4-christophm30@gmail.com>
-Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
- krs, Bertel Jungin Aukio 5, 02600 Espoo
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 10/14] perf/x86/intel/uncore: Drop redundant
+ SPR_UNCORE_PCI_COMMON_FORMAT()
+To: Zide Chen <zide.chen@intel.com>, Peter Zijlstra <peterz@infradead.org>,
+ Ingo Molnar <mingo@redhat.com>, Arnaldo Carvalho de Melo <acme@kernel.org>,
+ Namhyung Kim <namhyung@kernel.org>, Ian Rogers <irogers@google.com>,
+ Adrian Hunter <adrian.hunter@intel.com>,
+ Alexander Shishkin <alexander.shishkin@linux.intel.com>,
+ Andi Kleen <ak@linux.intel.com>, Eranian Stephane <eranian@google.com>
+Cc: Chun-Tse Shao <ctshao@google.com>, linux-kernel@vger.kernel.org,
+ linux-perf-users@vger.kernel.org
+References: <20261215193523.985078-1-zide.chen@intel.com>
+ <20261215193523.985078-11-zide.chen@intel.com>
+Content-Language: en-US
+From: "Mi, Dapeng" <dapeng1.mi@linux.intel.com>
+In-Reply-To: <20261215193523.985078-11-zide.chen@intel.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
 
-On Wed, Dec 16, 2026 at 12:23:39AM +0100, Christoph Müllner wrote:
-> The Huawei MateBook 16s (CREF-XX) has two fans, but the ACPI fan device
-> reports the speed of the first one only. The speeds of both can be read
-> with the WMI command 0x0802, so add a hwmon device for them.
+Reviewed-by: Dapeng Mi <dapeng1.mi@linux.intel.com>
 
-...
 
-> +	depends on HWMON || HWMON=n
-
-	depends on HWMON if HWMON
-
-...
-
->  	  This driver provides support for Huawei WMI hotkeys, battery charge
-> -	  control, fn-lock, mic-mute LED, keyboard backlight, and other extra
-> -	  features.
-> +	  control, fn-lock, mic-mute LED, keyboard backlight, fan speeds, and
-> +	  other extra features.
-
-You see, it's better to make it scalable beforehand. Even you can do that in
-a separate patch, so the previous one and this one get much cleaner in this
-hunk.
-
->  	  To compile this driver as a module, choose M here: the module
->  	  will be called huawei-wmi.
-
-...
-
-> struct quirk_entry {
-
->  	bool report_brightness;
->  	bool battery_off_stale;
->  	bool kbd_backlight;
-> +	bool fans;
-
-If this is kept under the same lock or never modified, you can switch to
-bitfield with saving a few bytes,
-
-	bool report_brightness:1;
-	bool battery_off_stale:1;
-	bool kbd_backlight:1;
-	bool fans:1;
-
-But I understand that you haven't touched some of these...
-
+On 12/16/2026 3:35 AM, Zide Chen wrote:
+> All discovered PCI types automatically inherit ctl_offs8 = 1 from
+> uncore_update_uncore_type().
+>
+> Because spr_uncore_m3upi is the only type using
+> SPR_UNCORE_PCI_COMMON_FORMAT() that bypasses discovery, assign
+> ctl_offs8 explicitly on spr_uncore_m3upi (matching spr_uncore_upi),
+> switch discovered types to SPR_UNCORE_COMMON_FORMAT(), and drop
+> SPR_UNCORE_PCI_COMMON_FORMAT().
+>
+> No functional change intended.
+>
+> Signed-off-by: Zide Chen <zide.chen@intel.com>
+> ---
+> v2:
+> - New patch in v2, split out from dropping spr_uncore_pci_ops. (Sashiko)
+> ---
+>  arch/x86/events/intel/uncore_snbep.c | 19 ++++++++-----------
+>  1 file changed, 8 insertions(+), 11 deletions(-)
+>
+> diff --git a/arch/x86/events/intel/uncore_snbep.c b/arch/x86/events/intel/uncore_snbep.c
+> index 0c4aa7d4bec7..b5f8d621f6f0 100644
+> --- a/arch/x86/events/intel/uncore_snbep.c
+> +++ b/arch/x86/events/intel/uncore_snbep.c
+> @@ -5938,12 +5938,8 @@ static struct intel_uncore_type spr_uncore_imc = {
+>  	.event_descs		= spr_uncore_imc_events,
 >  };
-
-...
-
-> +static int huawei_wmi_hwmon_read(struct device *dev, enum hwmon_sensor_types type,
-> +				 u32 attr, int channel, long *val)
-> +{
-> +	union hwmi_arg arg;
-> +	u8 ret[0x100] = { 0 };
-
-'0' is redundant.
-
-> +	u16 speed;
-> +	int err;
-> +
-> +	arg.cmd = FAN_SPEED_GET;
-> +	arg.args[2] = channel;
-> +
-> +	err = huawei_wmi_cmd(arg.cmd, ret, sizeof(ret));
-> +	if (err)
-> +		return err;
-> +
-> +	speed = get_unaligned_le16(&ret[1]);
-> +	if (speed == FAN_SPEED_INVALID)
-> +		return -ENODATA;
-> +
-> +	*val = speed;
-> +
-> +	return 0;
-> +}
-
--- 
-With Best Regards,
-Andy Shevchenko
-
-
+>  
+> -#define SPR_UNCORE_PCI_COMMON_FORMAT()			\
+> -	SPR_UNCORE_COMMON_FORMAT(),			\
+> -	.ctl_offs8		= 1
+> -
+>  static struct intel_uncore_type spr_uncore_m2m = {
+> -	SPR_UNCORE_PCI_COMMON_FORMAT(),
+> +	SPR_UNCORE_COMMON_FORMAT(),
+>  	.name			= "m2m",
+>  };
+>  
+> @@ -6088,7 +6084,8 @@ static struct intel_uncore_type spr_uncore_upi = {
+>  };
+>  
+>  static struct intel_uncore_type spr_uncore_m3upi = {
+> -	SPR_UNCORE_PCI_COMMON_FORMAT(),
+> +	SPR_UNCORE_COMMON_FORMAT(),
+> +	.ctl_offs8		= 1,
+>  	.ops			= &intel_generic_uncore_pci_ops,
+>  	.name			= "m3upi",
+>  	.type_id		= UNCORE_SPR_M3UPI,
+> @@ -6500,22 +6497,22 @@ static struct intel_uncore_type gnr_uncore_imc = {
+>  };
+>  
+>  static struct intel_uncore_type gnr_uncore_pciex8 = {
+> -	SPR_UNCORE_PCI_COMMON_FORMAT(),
+> +	SPR_UNCORE_COMMON_FORMAT(),
+>  	.name			= "pciex8",
+>  };
+>  
+>  static struct intel_uncore_type gnr_uncore_pciex16 = {
+> -	SPR_UNCORE_PCI_COMMON_FORMAT(),
+> +	SPR_UNCORE_COMMON_FORMAT(),
+>  	.name			= "pciex16",
+>  };
+>  
+>  static struct intel_uncore_type gnr_uncore_upi = {
+> -	SPR_UNCORE_PCI_COMMON_FORMAT(),
+> +	SPR_UNCORE_COMMON_FORMAT(),
+>  	.name			= "upi",
+>  };
+>  
+>  static struct intel_uncore_type gnr_uncore_b2upi = {
+> -	SPR_UNCORE_PCI_COMMON_FORMAT(),
+> +	SPR_UNCORE_COMMON_FORMAT(),
+>  	.name			= "b2upi",
+>  };
+>  
+> @@ -6525,7 +6522,7 @@ static struct intel_uncore_type gnr_uncore_b2hot = {
+>  };
+>  
+>  static struct intel_uncore_type gnr_uncore_b2cmi = {
+> -	SPR_UNCORE_PCI_COMMON_FORMAT(),
+> +	SPR_UNCORE_COMMON_FORMAT(),
+>  	.name			= "b2cmi",
+>  };
+>  
