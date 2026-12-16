@@ -1,47 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407608;
-	b=Am/9ITohy68tHV9S4r+ImE0iwZ3YswLy0WUg+h5qYfW2g+ej3MGKVhnaIOtivxQz6/xU
-	 ASBq4Zpem6I9d5CgyoZpg+OsZA16UNXCaodjvSEamWq8/EfF9ezeYHYUUv3qL9pwOdyds
-	 9Sy/eCB6Giy7AzMMJy51tnFdcGl7BsIz+VIycaznYlEejOVZAIz2okyqVBDwJI56fR0GX
-	 U4TW4h0U3MZ/jJ39vTONpNzd9mSPs/SrfvHGe3fzlP1N1ZgHwsiclTN3nve5eZgkAVWjW
-	 IXTEU2vJ4H2Ql5XuTy8L9RmK5uP1fEyq7z8Zk4y+YyeVobXdMqCgqnkyX+gqG+Gat1Q==
+	t=1797407611;
+	b=5nLOxADIxtT7FY+APVg09+OrwbS0kv9IEWA5o84giZUNPeR3/18XVcvYQXhtoMLuOAdp
+	 R+VDwK3gQFgDc4FI4jsaNJmeMUID018vKKUq5hornm3NgeOtGr5A/jHiJgL/bqnORxcpC
+	 FN4j9xBNnz0EGnSHYpSv0L6gpoT1ZJCv3ID8NBudiSj+/j12p704s/lf2NFgGYS42PzGC
+	 qJbBTUVbuJeTyZWtPoehd7nPn8gUH8WDeVWEqAiKZiTm6lR/nE339PdKiJdDahmtBUq8/
+	 4+Hy8MY1fw2wukd7P1fsIPYBgOIzGWAv/KlrLRH0KCdeQhblE+2M/NaQl3j4lNNX6jw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407608;
-	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding;
-	bh=CneDaIlOmSiJluJuJdWVxLctkyCqtrCXvn2dacS37/o=;
-	b=WyacIROERWBqkSj1vNgjBH/3OQ0PB61W9yTV3GZNcoDhV/PZleg+0VHknlwL6r6xu6u+
-	 bHcDTY0b6dQLad5ydA3u11PB1zuz2zU3mhrOH4xzqY5l2ognZukwyxrOv8C0rfn4dtJcl
-	 7uQBOfS0CawTX6eeDQ8k+3h/X8tzvvazl5sLWsMD8SsmZz2rSjseKnGLULTThH6vLa2CQ
-	 ZZcW530xRSfVhTpFajMXdoSIVhDFXv/mvBYbWWTAnQGdk8S6aXkvsIT2U/wxuz/J5rhZY
-	 5abKAbQc/vFk0SjgkSs2On1tmMhZgKqHnAJCgoe0/+AJTXf2qtxI9pd3cdGMveFSM+Q==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407611;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=1xuPV70wweryijx40/hzPY7QbK+rwJ6m4gLhFFZlWQY=;
+	b=PV5cDtdrLWyAnTM5wcMZb5dMXI3fiKGxMF0unxvUuwLH4TNhjlHS4u4qZ4M9w220i43J
+	 VXa2jJ0ZhlzhU/PaT/oWDdnVq28hafFL2rip9xHdte3lY6NBOoJY52OwnJY2mInsvAGxZ
+	 sVD5XN8R9mNAw7DHSeNa7VdXE7EdwmweYpb2TjYIGMny4NwXpdmS1UxNnwn5nc/tPrDip
+	 6pMC3gUzLPYPdtw8Lh8kqixM8fklSVaCjQ5Di0NZi/aikFFvR3SWi/ORLjv+F/8840Gxi
+	 Gi21pqxUaSgCJJXe0Oiu7QUX0P0WLbHxWJv0eTfbnZiBpGmAAl55dUELucm6TlRWU+g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ennX3xWX;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jrs3xFIG;
+	arc=none smtp.remote-ip=192.198.163.18
+Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EA9E606A31D;
-	Wed, 16 Dec 2026 07:53:28 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2C294606A32C;
+	Wed, 16 Dec 2026 07:53:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2C294606A32C
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ennX3xWX
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABDE51F00936;
-	Wed, 16 Dec 2026 07:53:23 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797407608;
-	bh=CneDaIlOmSiJluJuJdWVxLctkyCqtrCXvn2dacS37/o=;
-	h=Date:Subject:To:Cc:References:From:In-Reply-To;
-	b=ennX3xWXA4PLr/fH/jxZ0h9fyQ1jclQbGu18M9jmmZcqFg+HIFXoPvR9wXQ4RV3Tr
-	 oDMCwYHIGMlCU9wP4awUctM1BY+mot97QPorrsHwFN5Lu8MFa9SmA79AyTbfhMZNUE
-	 GYjWlNwiMKpsDQkFtK7zgP9ifuR3sq+WB9VjI69MheA9OjneigVM+9XR5tIYVYF2qE
-	 XB/iAF5Hot+rF0Gzxy0b0m9e92h+qlYsWkd5kAvy7rbBojuyPdL6utvLg9wayONT7K
-	 sZVy+CY8hzB6/xX/il7xS4K0CY88+lWYVmy3JEUk9NlAfuNU08ZAgkTtRulUbOFq7j
-	 /B721HS4Ya8Vw==
-Message-ID: <5f2b147d-fbde-44a1-a91d-4cf66d15adba@kernel.org>
-Date: Wed, 16 Dec 2026 08:53:21 +0100
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Jrs3xFIG
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797407610; x=1828943610;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=1xuPV70wweryijx40/hzPY7QbK+rwJ6m4gLhFFZlWQY=;
+  b=Jrs3xFIGmgL+Yr9H43IpWJ8fWbVZJ5aZbSOAUqetz96znFAv9XLfWKFO
+   qezK5rllp8/StNEKOprvEqLDUwT8yqkSwxhUw9lfBFYWykfLJ1PVQS3h1
+   cPHHpBJ+3EcI0aGxKuqGOBSIjPRBjW+sa5Le6OYZ99gYZLd/E3i4Ucs7m
+   PSVMZE+lPso31p3iqUgf4L315UMLnn0RKx/BXo5vf37oNReftrAWlAR45
+   EkIw8/+FZoMX8sxZRs5eFM98zq+zHGCEPRdUcylVaJbB1l1wfSHWBXlZP
+   4Pfjz2pJ1sIlE/UPekqO8uKNCirjm0OSdtW8N0/fn3r8cvkO80VODUzWH
+   g==;
+X-CSE-ConnectionGUID: LzjHsPcBRKW16SkN9LDsBA==
+X-CSE-MsgGUID: uVc2MLWVS7254crECeZu+w==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6488738"
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="6488738"
+Received: from fmviesa013.fm.intel.com ([10.60.135.153])
+  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:53:28 -0800
+X-CSE-ConnectionGUID: GRl1fRncS5+GtZZWFw4UAw==
+X-CSE-MsgGUID: +9TUoE4rSi2KV5BfcPttPA==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
+   d="scan'208";a="19258320"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:53:23 -0800
+Message-ID: <3fbda995-3f70-4a8a-b699-76b9d7ba6a73@linux.intel.com>
+Date: Wed, 16 Dec 2026 15:53:20 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -52,82 +73,142 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] dt-bindings: serial: Add compatible for Qualcomm SA7255P
- SoC
-To: Ninad Naik <ninad.naik@oss.qualcomm.com>,
- Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
- Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
- Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
- <conor+dt@kernel.org>, Praveen Talari <praveen.talari@oss.qualcomm.com>
-Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
- linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
- Yadu M G <yadu.mg@oss.qualcomm.com>
-References: <bc885a8fb12af6c337159f68e8e1e4d22e8774b9.1797397676.git.ninad.naik@oss.qualcomm.com>
-From: Krzysztof Kozlowski <krzk@kernel.org>
+Cc: baolu.lu@linux.intel.com, =?UTF-8?Q?=C5=81ukasz_Sobala?=
+ <lsobala1@gmail.com>, Baolu Lu <baolu.lu@linux.dev>,
+ linux-block@vger.kernel.org, linux-ide@vger.kernel.org,
+ iommu@lists.linux.dev, linux-kernel@vger.kernel.org,
+ sashiko-reviews@lists.linux.dev, Johnathan Chan
+ <johnathanc@novasilicon.dev>, =?UTF-8?B?xaBpbW9uIFBvc3DDrWNoYWw=?=
+ <70sp@protonmail.com>, Thorsten Leemhuis <regressions@leemhuis.info>,
+ Bart Van Assche <bvanassche@acm.org>, Jason Gunthorpe <jgg@ziepe.ca>,
+ Joerg Roedel <joro@8bytes.org>, Damien Le Moal <dlemoal@kernel.org>,
+ Jens Axboe <axboe@kernel.dk>, David Woodhouse <dwmw2@infradead.org>,
+ Will Deacon <will@kernel.org>, Niklas Cassel <cassel@kernel.org>,
+ Aigeus <info@aigeus.net>, regressions@lists.linux.dev
+Subject: Re: [PATCH v5] iommu/vt-d: Disable superpages on Haswell when
+ integrated
+To: Tobias Laas <tobias.laas@posteo.de>,
+ Laurence Oberman <loberman@redhat.com>
+References: <52E424E0-407D-40B8-BEB7-B1EBBF504C55@posteo.de>
+ <20261211230317.809355-1-lsobala1@gmail.com>
+ <CAMmVqTFKC57F0bqvw8G6WmPAyU6m0j_MV3qgFV86XnWMB6MFtg@mail.gmail.com>
+ <691caaea93878178f90805465a34c10e5f0d9538.camel@redhat.com>
+ <1D6C3FC3-9A6D-4D4B-A8D9-1FC7F3D0B8A6@posteo.de>
 Content-Language: en-US
-Autocrypt: addr=krzk@kernel.org; keydata=
- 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
-In-Reply-To: <bc885a8fb12af6c337159f68e8e1e4d22e8774b9.1797397676.git.ninad.naik@oss.qualcomm.com>
-Content-Type: text/plain; charset=UTF-8
-Content-Transfer-Encoding: 7bit
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <1D6C3FC3-9A6D-4D4B-A8D9-1FC7F3D0B8A6@posteo.de>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-On 16/12/2026 08:48, Ninad Naik wrote:
-> From: Yadu M G <yadu.mg@oss.qualcomm.com>
+On 12/15/2026 4:46 PM, Tobias Laas wrote:
+> Intel Haswell client processors have two DMAR units, one for the
+> integrated graphics (dmar0) and one for all other devices (dmar1). While
+> the latter supports superpages, they must be disabled when the integrated
+> graphics is enabled to avoid DMAR faults. According to section 3.1 of
+> volume 1 of the Intel Haswell client datasheets (328897-010, 328901-006
+> and 329001-007), the BIOS is required to disable superpages in this case,
+> but unfortunately some implementations fail to do so.
 > 
-> Document QUP GENI UART controller on Qualcomm SA7255P SoC which is
-
-Here you explain briefly what is SA7255P, especially that "git grep -i
-monaco," gives zero.
-
-> compatible with SA8255P controller.
+> This can result in DMAR faults such as:
+> DMAR: DRHD: handling fault status reg 3
+> DMAR: [DMA: Write NO_PASID] Request device [0000:00:1f.2] fault addr
+> 0xff400000 [fault reason 0x0c] non-zero reserved fields in PTE
 > 
-> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
-> Signed-off-by: Ninad Naik <ninad.naik@oss.qualcomm.com>
+> Before v6.13-rc1, the superpage level used was the smallest common
+> denominator across all DMAR units. Since the Haswell graphics DMAR unit
+> reports SLLPS = 0, superpages were not used when the integrated graphics
+> was enabled. In this case, the BIOS exposes two DMAR units; it only
+> exposes one DMAR unit when integrated graphics is disabled.
+> 
+> Commit c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+> changed this by determining the supported superpage level independently
+> for each DMAR unit. So the non-graphics DMAR unit can now use superpage
+> mappings even though the graphics DMAR unit does not support them,
+> resulting in the faults described above.
+> 
+> Various non-graphics devices can trigger these when intel_iommu=on,
+> including an NVIDIA GeForce GTX 970 passed through to a QEMU/KVM guest,
+> an AMD Radeon RX 5500 XT, and the Intel AHCI controller (device 1f.2).
+> 
+> The issue is more easily triggered with commit 9b8b84879d4a ("block:
+> Increase BLK_DEF_MAX_SECTORS_CAP") 6.17-rc1, which increased the default
+> max_sectors limit from 2560 to 8192. Since a superpage mapping can be used
+> for I/O requests when max_sectors >= 4089, this change uncovers the problem
+> on my system: the kernel fails to mount the rootfs (XFS) on a SATA SSD
+> connected to the Intel AHCI controller due to DMAR faults.
+> 
+> The issue can also be reproduced with the following commands:
+> echo 4096 > /sys/block/sda/queue/max_sectors_kb # Only needed before
+>                                                  # v6.17-rc1
+> echo 64 > /proc/sys/vm/nr_hugepages
+> fio --name=sp --filename=/dev/sda --direct=1 --readonly \
+>      --rw=read --bs=2M --iomem=mmaphuge --iodepth=8 --ioengine=libaio \
+>      --runtime=30 --time_based
+> 
+> Since booting with intel_iommu=on,sp_off avoids the problem, disable
+> superpages early during boot with a PCI class fixup when a Haswell
+> integrated graphics device is present (using INTEL_HSW_IDS from
+> include/drm/intel/pciids.h ).
+> 
+> The issue appears to be limited to Haswell client processors: earlier
+> Intel Core generations do not support superpages in their IOMMUs, while
+> both DMAR units support superpages starting with Broadwell.
+> 
+> Tested on an ASRock H97M Pro4 mainboard (BIOS P2.30) with an Intel Core
+> i5-4590 CPU and a Samsung SSD 860 PRO 1TB (FW: RVM02B6Q).
+> 
+> Fixes: c376a3456d8b ("iommu/vt-d: Remove domain_update_iommu_cap()")
+> Reported-by: Johnathan Chan<johnathanc@novasilicon.dev>
+> Closes:https://lore.kernel.org/20260929151832.80069-1-johnathanc@novasilicon.dev
+> Reported-by: Šimon Pospíchal<70sp@protonmail.com>
+> Closes:https://lore.kernel.org/56ce85d5-e0b9-407c-9a86-708111a8a509@linux.intel.com
+> Reported-by: Aigeus<info@aigeus.net>
+> Closes:https://lore.kernel.org/4jYFZS1pGVz2ScQ9@mailsubfra1001.protonmail.ch
+> Reported-by: Tobias Laas<tobias.laas@posteo.de>
+> Closes:https://lore.kernel.org/5ad27a97aafbc08a8702d5b90d09cd59@posteo.de
+> Reported-by: Łukasz Sobala<lsobala1@gmail.com>
+> Closes:https://lore.kernel.org/CAMmVqTEg=iT5- 
+> MqKZpr3iKepk3RZH2qAUQJjB6ihbuFLbxAJBQ@mail.gmail.com
+> Suggested-by: Bart Van Assche<bvanassche@acm.org>
+> Suggested-by: Laurence Oberman<loberman@redhat.com>
+> Suggested-by: Łukasz Sobala<lsobala1@gmail.com>
+> Suggested-by: Baolu Lu<baolu.lu@linux.intel.com>
+> Link:https://askubuntu.com/q/1565093
+> Link:https://bugzilla.kernel.org/show_bug.cgi?id=220693
+> Link:https://bugzilla.kernel.org/show_bug.cgi?id=221545
+> Link:https://bugs.debian.org/1112627
+> Link:https://github.com/omacom/omarchy/issues/12550
+> Link:https://github.com/omacom/omarchy/issues/14160
+> Link:https://lore.kernel.org/03b47c34-ba4b-e91a-21a9-086dffdf8dce@yawk.at
+> Signed-off-by: Tobias Laas<tobias.laas@posteo.de>
+> Co-developed-by: Johnathan Chan<johnathanc@novasilicon.dev>
+> Signed-off-by: Johnathan Chan<johnathanc@novasilicon.dev>
+> Co-developed-by: Šimon Pospíchal<70sp@protonmail.com>
+> Signed-off-by: Šimon Pospíchal<70sp@protonmail.com>
+> Reviewed-by: Laurence Oberman<loberman@redhat.com>
+> Tested-by: Łukasz Sobala<lsobala1@gmail.com>
+> Tested-by: Johnathan Chan<johnathanc@novasilicon.dev>
+> Cc:stable@vger.kernel.org
 > ---
-> SA7255P is the GearVM variant of the Qualcomm Monaco automotive SoC,
-> where firmware manages the platform resources over SCMI.
+> Chnages in v5:
+> - Move the early return from the for loop to a separate if statement for
+>    better readability (suggested by Baolu Lu)
+> - Skip the quirk if no iommu was detected to avoid a misleading log entry
+>    (suggested by Łukasz Sobala)
+> - Add Łukasz Sobala's report
+> Changes in v4:
+> - Resending because my email client broke the lines incorrectly
+> Changes in v3:
+> - Minor update of the loop to only call risky_device when there is a match
+>    to avoid warnings for devices where the quirk does not apply
+>    (identified by Sashiko AI review)
+> Changes in v2:
+> - Fixed a logical error in the description identified by Sashiko AI review
+> - Merged the 60 DECLARE_PCI_FIXUP_HEADER into a single
+>    DECLARE_PCI_FIXUP_CLASS_HEADER re-using INTEL_HSW_IDS from
+>    include/drm/intel/pciids.h as suggested by Sashiko AI review
+> ---
+>   drivers/iommu/intel/iommu.c | 32 ++++++++++++++++++++++++++++++++
+>   1 file changed, 32 insertions(+)
 
-
-Best regards,
-Krzysztof
+Queued for iommu/next. Thanks!
