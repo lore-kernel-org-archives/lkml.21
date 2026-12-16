@@ -1,100 +1,112 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.210.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=205.220.180.131
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436443;
-	b=N+G50ZPNdTz0JkSlJ3Cb9v+xsYnJnskTnNag4y3V4lF8jXBtdKL5YVLQeW1WdihVPm3I
-	 ZWo3GX4jxpFdtQq8T17cdhVojf4SG9Yzfoh1dkO/e6Q1Ze9bIDyfHPAaTsecYebEtkH/P
-	 YqO8zY7qno06DSDzj0Fpl/ezvs200TzI3onbAJPOMZaJnkHOVf/WYLmUnH8GjChgmyJ+9
-	 Vn2xI8LsCIjtMIwAzbzNlzB5wTOGPRdX+js31QSrjOBQDk6IK/aYYhPb5Og3uBv9aZb0/
-	 VyhO5oT0MZdgDjIO6CNRXjowA3evMSztJYEPKPJ9dqltGltfyvRDrACmaGsydBteq3w==
+	t=1797436456;
+	b=XlAS0dS5Q8Vut2M4c4x8su1SopEw+RPnH1ONLJLrI2g/FQlnQdwN3plWAil/ygUYiYxo
+	 LEbbOhEuRahr+JriujH2yb+xguT0uJ9fLSBlxBl41DG3jcwNXLLTRX5rMP1rFxHEn8jeU
+	 JzX6bQI/bWCV3s7anyzRqoq1W4z6NFCLkcbOysq92enHeujzMsM9d2moE6vu/BRdWXOf1
+	 f3oaPuN4pJP4rdgqrXUEjX3eJDn5GA4uNUk/VUxmIIbG3E3lmfpkId6szSqxYknTcI++p
+	 OUeHi8g2RWc1kKYqF1hyC3qrpTVtBsuOmCWTVhU+LVewyEF+io9SAPLYfS8sU7Xeisg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436443;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=cb6rV3h8e7BDogxCep4d0f5e+rL7fG1HUCWPQcqFwU4=;
-	b=1hj1qoOeTKRedfr2QZp8oM8d8SNSice9vW/fSR68pMUBg5UOidhd3JeR8BODS5Vxgail
-	 v3Gq0vaWbJJHMEY7mWVGawli/FO9IhMD6+B7f2bK/V/gwzIvHvNkv+a1/ZE99EwV075/Q
-	 X/MMRsOBrQCqVP9Hu92p/zr1el74DMYMkkpLo0oDbsXeZi+WRFEmKE1LLUc0IAGHfZQ0Q
-	 Wrzb43+gEjxt4VjOj6BY0QLVz+z820S8o4vO4uM7R121ZQiPIhfGGD8N1S2rVbVHq2sXg
-	 5d+9LPREPBi2ZL5+C/nNPJX5XHpcCQthEfBti5ziWrQ9QyfhoaMgJFwELCmOYhowyGg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436456;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:
+	 DKIM-Signature:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:X-Received:Received:Message-ID:
+	 Date:MIME-Version:User-Agent:Subject:To:Cc:References:
+	 Content-Language:From:In-Reply-To:Content-Type:
+	 Content-Transfer-Encoding:X-Authority-Analysis:X-Proofpoint-GUID:
+	 X-Proofpoint-Spam-Info:X-Proofpoint-ORIG-GUID:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=Te4YmnQsOIgjIytoMZ2MUHZfaWWCFa2mcBIeAPGIrPI=;
+	b=NHHorxN8LPZfb7jYAN17Or1IE1qxSRpRUsqCnONNg7A6+j/tPj9ND6ntcMyq7//DIF0z
+	 IacDDY5+nqYyAxntlPdc7g24ZWsILPZLXHSF/XofGYxf8VxyFaxmqxbKEIrnccFDGPo2h
+	 aHIdRPfHjZOFHl1fZvvVYZ038Cj677w5vMcuaKbLs6uksFG/OOrcUD3Ccx3dbyPt1b0eK
+	 PX794wYY/eP6AI3qU/bBbhISmZIbAXU3T+iKe2LzN6hB7woFp0zgFBHTplH5P59HlcowT
+	 Mc+ydfyK/FaYjq1rr/p6vuvq6iQkv7Uv1/cEPL+1kgpeu15Iiyn2puJ4NhwfmoUWZZA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i6iM1GrN;
-	arc=none smtp.remote-ip=209.85.210.181
-Received: from mail-pf1-f181.google.com (mail-pf1-f181.google.com [209.85.210.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=oss.qualcomm.com;
+	spf=pass smtp.mailfrom=oss.qualcomm.com;
+	dkim=pass header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QolMJ8t1;
+	dkim=pass header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KvYznmJx;
+	arc=none smtp.remote-ip=205.220.180.131
+Received: from mx0b-0031df01.pphosted.com (mx0b-0031df01.pphosted.com [205.220.180.131])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id BDA21606A331
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:54:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org BDA21606A331
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EFF29606A326
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:54:15 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EFF29606A326
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.qualcomm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.qualcomm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=i6iM1GrN
-Received: by mail-pf1-f181.google.com with SMTP id d2e1a72fcca58-8e18ee32ab6so993782b3a.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:54:02 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=qualcomm.com header.i=@qualcomm.com header.a=rsa-sha256 header.s=qcppdkim1 header.b=QolMJ8t1;
+	dkim=pass (2048-bit key) header.d=oss.qualcomm.com header.i=@oss.qualcomm.com header.a=rsa-sha256 header.s=google header.b=KvYznmJx
+Received: from pps.filterd (m0279872.ppops.net [127.0.0.1])
+	by mx0a-0031df01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGFpMna3501478
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:54:15 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=qualcomm.com; h=
+	cc:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=qcppdkim1; bh=
+	Te4YmnQsOIgjIytoMZ2MUHZfaWWCFa2mcBIeAPGIrPI=; b=QolMJ8t1nCDJ3Dm9
+	HPrmL0E68jxsf2cH3DruZev8eU4bBhprIYP7K92ihpiV/m1cAlMhXv920IqXQlVo
+	M9zgtl8S7RWAAOR9JvJnWjvjcKiH4EAGjwXsIbeiJxLEsjGfCeKK1xJDlj1Y8wPD
+	AxzCBOjMFkS12Scrm4MXKUa0cuhyqnYUm9SRDrJ1wxkACRChwqFqwefaJBj9DYUD
+	6D9atsd+y2h9eLEUO/euQu/ktykCisfX/PmRBTF4ONVyggO1wwH+u3ozZEwXP1Wr
+	KfIScXJvshld8a9QucwiGTSNixixQHbiniQq37E9w/lWL/AgLokhxaukrOndm8Pq
+	NGaf8g==
+Received: from mail-vs1-f72.google.com (mail-vs1-f72.google.com [209.85.217.72])
+	by mx0a-0031df01.pphosted.com (PPS) with ESMTPS id 4jkr46hncf-1
+	(version=TLSv1.3 cipher=TLS_AES_128_GCM_SHA256 bits=128 verify=NOT)
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:54:14 +0000 (GMT)
+Received: by mail-vs1-f72.google.com with SMTP id ada2fe7eead31-7d3747ef323so73460137.2
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:54:14 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797436442; x=1798041242; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cb6rV3h8e7BDogxCep4d0f5e+rL7fG1HUCWPQcqFwU4=;
-        b=i6iM1GrNumIh4eZ1s+ZDf5/LIlYDDW7Ps3ngohaYzLM3zWbLnI8q9NfH6JocwkNzti
-         /OQjNrjSHyiIjdLCCktfEskIOANKYlL3DIx8emeZtdd27pdTF+7m04HcV64r2En4ksb+
-         GUjTye0mI4WMFcpXftuzGh1uVdSrqaOh5JyO5cA0yYoUvKI/7kblqtJDZpX6PhkR7i0B
-         inBV2I04aAWN/iIN34tmRRfzS2+CtGg/uezrDgNAl0GGJbvFmREJDuKd9YWWIT9QFGV6
-         R32EF2gV9YsF/8AusOLDVZumMvbvkSFLoeAJhWpJMy4aGe5a/lIbJgLYwC8T2n7fuppS
-         pxtA==
+        d=oss.qualcomm.com; s=google; t=1797436454; x=1798041254; darn=vger.kernel.org;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=Te4YmnQsOIgjIytoMZ2MUHZfaWWCFa2mcBIeAPGIrPI=;
+        b=KvYznmJxs051OfqF0Lwq1eT1n/NWny3Af7rcsBfNlFtfoQjtx9lQypdI5XN2nanuv2
+         vfgMgkzG0xdVJYmPiWfY0dEPakvYk/K/O9H1bhFOvooSxy4UBOVX+FD5wDyj9rzgUrQE
+         T086oJ7gbMMuHpSdyVRkOFUtdGMB30SjTKFQ4Cz9KRMzPgW4gwPUXI3NQA06H0LSDSib
+         WyHqdsxJuPwjheiHpf80a2S2STGv/n+L/NWq6Wzf5rXFj0lXYUjheYW9XQ4Lusshixu1
+         PceHeqtYv7F63M7p1GRYWmz5kyyYT+1hbvv2iuo4LfmykGo1ymN+hWGQFhqE2PHAE7/a
+         xN9g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797436442; x=1798041242;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+        d=1e100.net; s=20260707; t=1797436454; x=1798041254;
+        h=content-transfer-encoding:content-type:in-reply-to:from
+         :content-language:references:cc:to:subject:user-agent:mime-version
+         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
          :message-id:reply-to:content-type;
-        bh=cb6rV3h8e7BDogxCep4d0f5e+rL7fG1HUCWPQcqFwU4=;
-        b=oXmQZRdgw5S32I2m14J7JsEIRaQMiULPj88sKr2OB1iN0lB4OHDoBBZcw631DBZhI1
-         npkE3SKOZtWpqjDjn9vnV3dv+uxdThenvIBiLw5c5RLMyc6GqCfG2MmwzjP79HS1FyIQ
-         x4/d3cnjEDgpgG0Y0bDiQ4F9ljjh5mG1fObWqbD/sdlaLPwH42LhOj6w8O5xTRzhHDW0
-         QeHO8ADMhwIfI8nA3hPhA4bVbT8+Kt8NiqxDbMavSbe5QgGS5mPRFLcwkz0wlJGlYkTn
-         BCp31sMofD6YThefgR1LypGzZ6jvoZmbh05jG9WtoJbzJAeAvM2L1pARznjewEhc7YjI
-         OmlQ==
-X-Forwarded-Encrypted: i=1; AL+hErHE6GCebiAc/ymrUSFxGanwTe+E8iL0okQBfixuYD913sHUrc+IT0l8KLI2Q/vaSETNpmiI5uhDzoTZ/Uo=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGXlZdep4zKSAKundLngPm+I/v92aN5yPXyt1mQhGn/MMPNJIWj
-	k0rO4p6gtDD+yLyplDiU/XARK2ZyxykXNBN5Kf2SPe9Tj5rxxY+8NEUQ
-X-Gm-Gg: AZFdTZfU2UeWqKbIwBsJIzkAy9/6wFYZapyMwU2pCZD7tkJax4788K2pUWQaCVqR6q3
-	6GMpg3Vx+51N9XRQFZm/vs5favyoVljv/jO2ZYC2tug0FlVpkzbxE8cJC10H6woI4HsjivfTInR
-	TaQcJ6xNHUWemj7S0YcXTVsgcerBdyuoWpxuFbkeG9Kfm45FstYsWCKbycqApnybbMWcMjIJuvT
-	f65R6Yf1CGB0o6pW7WLYWPKL0B1ZF7Uj4Z7yjp70egKEfImJsssjegqzD/lO6nJkiYU76pvjOnc
-	Jt8L4ZrKPcwdYo4yecOx55BC+gj3QEwzhrH2TWr1IRiDY4jBmb6hfh9VAzOftJdPJZF8BFsR3yV
-	YOGA4OygRjjab+ef6IRV3fqV5GO8p2bQjxAIGRz3pr9S0vZQ2aQI8BfQT5aZvtjqcBXIZG7Re8y
-	Od0Wk71+ddRaeXC2oaYRkdLtpM1s3AvUhwfG4hUVDS+qwguRss03MHnPdIxZMkFL/obQJv4lEBd
-	9yIDKiDDt4j07E7Wycel8oqRhoEQGhoa5JP3Fsv7rYu/IU7F8OCz5BuXKFEajmCGO0Vn0E+HBpk
-	cGEkrkiHqrieab/xW3WXRabACnY4QZFWyRk1uzBlVxYLg0QnzS2thbsXVaAD6yVsX3hQSvryEL4
-	=
-X-Received: by 2002:a17:90b:390c:b0:3ab:e588:c275 with SMTP id 98e67ed59e1d1-3b94c8e5f07mr2151944a91.20.1797436441918;
-        Wed, 16 Dec 2026 07:54:01 -0800 (PST)
-Received: from surface-pro-9.tail7acbcf.ts.net ([2001:e60:8568:9b67:2548:14fc:875e:a2c4])
-        by smtp.gmail.com with ESMTPSA id 41be03b00d2f7-ce3da589ae3sm3258735a12.0.2026.12.16.07.53.58
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 07:54:01 -0800 (PST)
-From: Joonhoe Kim <26rote@gmail.com>
-To: Jonathan Cameron <jic23@kernel.org>,
-	Srinivas Pandruvada <srinivas.pandruvada@linux.intel.com>,
-	Jiri Kosina <jikos@kernel.org>,
-	Benjamin Tissoires <bentiss@kernel.org>
-Cc: David Lechner <dlechner@baylibre.com>,
-	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
-	Andy Shevchenko <andy@kernel.org>,
-	Hans de Goede <hansg@kernel.org>,
-	linux-iio@vger.kernel.org,
-	linux-input@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] iio: hid-sensor-trigger: Power active sensors back up after resume
-Date: Thu, 17 Dec 2026 00:53:55 +0900
-Message-ID: <20261216155355.10149-1-26rote@gmail.com>
-X-Mailer: git-send-email 2.56.1
+        bh=Te4YmnQsOIgjIytoMZ2MUHZfaWWCFa2mcBIeAPGIrPI=;
+        b=nNXQcB8//e0G2bIhtnUwXXQAPntx4PEzo/eKUuC6C0Xqin4VK2SE77Q6UUpXTufJwq
+         lGD0LGdS1vLkTZ8K+uvpsarr53dJbnQmzwqShn/51ikRYNC9swOvAP0MKB8vV0J9izbh
+         v/98C9L/+qwvaitb/P6mbpkigh1CITcF9HbL9Tt+CKLDt5cprWezPuV96c8LsrMVsWUq
+         4gaDdTOQilEGzWdenG4QdviS/8kIhsrNlQ0nOzwlzWwCVf2UOebqxZVpTR7ee0YtjcZp
+         Xp55q15FIBhAgupH2f8FpM/VaCLn9fzOmB7+6cIH4cMntvIR0uV1pJTFrNdvkdUt3p0H
+         7YjQ==
+X-Forwarded-Encrypted: i=1; AL+hErGqRwwwg/0bEZgXI+gVI8tdIgEGeacPZ8+powXKofYzIONDZjR/OMWFApmYeTixnT6wt34KEL9DbyuGwCc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFKKy0S+jvUO4vPhrgre0BITicKDUcG10GQyQzyRsP7Uhra6Owe
+	f6YMiu+cBkvhE/RjbJwowbjO0C08nA0krlKxh2NBOFq838ns/eGUq/w6DetspvG0kjRfOkYETyp
+	hVIYL4Zc0mhFHW7DqFQjzggclSPO7Licfu26dtiaC33wihYoMkT2NvWMLmhlOFwpq2h0=
+X-Gm-Gg: AZFdTZea+Gsx5fIyoSPo+2ZMNU7zQFIg/fh7pH3JEFo5RFtuPTUIG4EWfgGsndTPCLL
+	BUMKv9CabB28uoDWBtxf/YQALuD96qYdJocpaWSTvrRsl0LbDtWUBixrI49h0aI5vuxJA3fp2uB
+	K234mowLbyxvUvHge+1e/kAx+gaDvZzycXbiMHqQDexX1WUVThL3moPluX9ErXoULeQPYpP1TVl
+	F6KOpVV4DVYcMfAD/LxNLk6uM8d1XE6+nVJRQALJrsaefyJjUaG6QiThZVTWi2Q6+hUAYKqWbxz
+	RY4tJOJ6peZkcEG9K5EoO2IIRB7y4j8Iqg+vTYIYVikyHvb/I4HWkaElIqTdjG7B+ykLd/bccwO
+	98gHPRmRQnsK/r+bKtnG2V3F46cicMRyc5+vc3DetFU2rx4a7d8GOenPccqvXwX2QhnfQJ6qFWh
+	i7hSSTNg==
+X-Received: by 2002:a05:6102:8544:20b0:7db:13e5:bac5 with SMTP id ada2fe7eead31-7dbd01f2046mr1432736137.3.1797436454288;
+        Wed, 16 Dec 2026 07:54:14 -0800 (PST)
+X-Received: by 2002:a05:6102:8544:20b0:7db:13e5:bac5 with SMTP id ada2fe7eead31-7dbd01f2046mr1432716137.3.1797436453696;
+        Wed, 16 Dec 2026 07:54:13 -0800 (PST)
+Received: from [192.168.226.72] ([178.235.128.140])
+        by smtp.gmail.com with ESMTPSA id 4fb4d7f45d1cf-6c805651f22sm2038310a12.8.2026.12.16.07.54.11
+        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
+        Wed, 16 Dec 2026 07:54:12 -0800 (PST)
+Message-ID: <8457878d-c714-467d-9dc8-5874f2161fcf@oss.qualcomm.com>
+Date: Wed, 16 Dec 2026 16:54:10 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -104,112 +116,80 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH 3/3] arm64: dts: qcom: sc8180x: add Iris video codec node
+To: robertijtsma@gmail.com, Bryan O'Donoghue <bod@kernel.org>,
+        Vikash Garodia <vikash.garodia@oss.qualcomm.com>,
+        Dikshita Agarwal <dikshita.agarwal@oss.qualcomm.com>,
+        Abhinav Kumar <abhinav.kumar@linux.dev>,
+        Mauro Carvalho Chehab <mchehab@kernel.org>,
+        Rob Herring <robh@kernel.org>,
+        Krzysztof Kozlowski <krzk+dt@kernel.org>,
+        Conor Dooley
+ <conor+dt@kernel.org>,
+        Philipp Zabel <p.zabel@pengutronix.de>,
+        Bjorn Andersson <andersson@kernel.org>,
+        Konrad Dybcio <konradybcio@kernel.org>,
+        Abel Vesa <abelvesa@kernel.org>
+Cc: Dmitry Baryshkov <lumag@kernel.org>, linux-media@vger.kernel.org,
+        linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org,
+        linux-kernel@vger.kernel.org
+References: <20261207-qcom-iris-sc8180x-v1-0-cea59ec42c95@gmail.com>
+ <20261207-qcom-iris-sc8180x-v1-3-cea59ec42c95@gmail.com>
+Content-Language: en-US
+From: Konrad Dybcio <konrad.dybcio@oss.qualcomm.com>
+In-Reply-To: <20261207-qcom-iris-sc8180x-v1-3-cea59ec42c95@gmail.com>
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 7bit
+X-Authority-Analysis: v=2.4 cv=V4roQuni c=1 sm=1 tr=0 ts=6b22b426 cx=c_pps
+ a=DUEm7b3gzWu7BqY5nP7+9g==:117 a=PRfkaYvzSr8QmIIGAkY2Sg==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=s4-Qcg_JpJYA:10
+ a=VkNPw1HP01LnGYTKEx00:22 a=u7WPNUs3qKkmUXheDGA7:22 a=yx91gb_oNiZeI1HMLzn7:22
+ a=VwQbUJbxAAAA:8 a=EUspDBNiAAAA:8 a=pGLkceISAAAA:8 a=3D_ubbPd19lvo0P7JR4A:9
+ a=QEXdDO2ut3YA:10 a=-aSRE8QhW-JAV6biHavz:22
+X-Proofpoint-GUID: UHWZdPV3wdR6aVDckqii_Yz66d2jRVDJ
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA2MyBTYWx0ZWRfX/dtpW3quG+GW
+ opXS+DKD/mf2l1ZFLthNchUbGIiicLA6g81UJsdZm+An/q94YAFX+v6p/SWsAloflSANlUcK/fF
+ 1BXdj8dz0w3ikgGN4yJ4x3O/OIrJ6Xg=
+X-Proofpoint-ORIG-GUID: UHWZdPV3wdR6aVDckqii_Yz66d2jRVDJ
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA2MyBTYWx0ZWRfX3Nti3sTPxOcw
+ obdrAoEZVs3azQRunf4uTqE6ALjWQ977flLtgVZQFwoLFkx/Qua0NaLKBOK0SPvJP5T1bbn99Ga
+ mqZfl89pWGTjXWRkyWC8+IptBlzU0bpZ7IveWCe9ISnFojhmv8XLabYcNEczwdJGYW8rNX4894g
+ BK9vkDw08iCkRus1FjHrre7aMUPtM1USWcklhInZTUzO3dpQdqnhGc04tW7hMCbbTbcN9wgxajb
+ mMtGBlNbthup0olwvhSjEuvcUaxnoE3SMmJLo4asOWSbX9gV1EQ1K2a6sQ4lh3XwWvBMmtEFZEC
+ KTtJiOv45QqDOpNViTW7nMieR1xP8G4T+PliWz3LnNH86fVTZRtSWF9S/p9az+zKL1dB003QJCI
+ o++K4mXuLWgc4kDUklKj/fsiE74w+qsp/ZOU/a2kcUDBO9St+jEdWNfzE2L4g2KZskSr9PhJab5
+ KmYr+F4b9IousfofnmA==
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_04,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ impostorscore=0 spamscore=0 phishscore=0 lowpriorityscore=0
+ priorityscore=1501 adultscore=0 clxscore=1015 malwarescore=0 bulkscore=0
+ suspectscore=0 classifier=typeunknown authscore=0 authtc= authcc=
+ route=outbound adjust=0 reason=mlx scancount=1 engine=8.22.0-2612040000
+ definitions=main-2612160063
 
-When the last user of a sensor goes away, runtime PM keeps the sensor on
-for the 3 s autosuspend delay. If the system suspends within that time,
-hid_sensor_suspend() powers the sensor off, but its runtime PM status
-stays active. On resume hid_sensor_set_power_work() does not power it
-up, because user_requested_state is 0. The next user finds the device
-already active, so the runtime resume callback is not called and the
-sensor stays off: raw reads time out and return 0, and an enabled buffer
-gets no samples. This lasts until the sensor is left alone for long
-enough to autosuspend.
+On 12/7/26 7:58 PM, Robert Ijtsma via B4 Relay wrote:
+> From: Robert Ijtsma <robertijtsma@gmail.com>
+> 
+> Add the Iris 1 (VPU 1.0) video encode/decode accelerator node at
+> 0x0aa00000 on SC8180X, wired to videocc, gcc, rpmhpd (MX and MMCX OPP
+> table spanning 200..533 MHz), interconnects, and apps_smmu (SIDs 0x2300
+> and 0x2340).
+> 
+> Leave the node disabled by default so board device trees can supply
+> their board-specific PIL memory-region and signed firmware-name.
+> 
+> Signed-off-by: Robert Ijtsma <robertijtsma@gmail.com>
+> ---
 
-A desktop that releases the accelerometer when it turns the display off
-for suspend, and claims it again after resume, loses automatic screen
-rotation this way. A program that polls a raw value every two seconds is
-affected too: it reads 0 after resume for as long as it keeps polling.
+Because of some hardware.. specifics.. you'll need to incorporate
+the following:
 
-Decide by the runtime PM status instead, and hold a reference so that
-the sensor cannot autosuspend while it is being powered up. If it has no
-user after resume, autosuspend powers it off again. Sensors that were
-never used are still not touched, as their status is suspended.
+https://lore.kernel.org/linux-arm-msm/20261120-vpu_iommu_iova_handling-v7-0-25a771235a7f@oss.qualcomm.com/
 
-user_requested_state has no other use, remove it.
+but unfortunately this also means we can't take this patch before
+and its dependencies land
 
-Fixes: ad7532cefd11 ("iio: hid-sensor-trigger: Don't touch sensors unless user space requests")
-Cc: stable@vger.kernel.org
-Signed-off-by: Joonhoe Kim <26rote@gmail.com>
----
-Tested on a Surface Pro 9 with next-20261215. Raw reads of the
-accelerometer work right after resume when its last user left just before
-the suspend, when it was polled across the suspend, and when it was in
-use. Without a user after resume it is powered off again, and sensors
-that were never used get no power-on request.
-
-Commit 6f92253024d9 ("iio: hid-sensor-trigger: Fix sometimes not powering
-up the sensor after resume") fixed the same symptom for a sensor that was
-in use, but counted as unused. Here the count is right: there is no user
-at the time of the resume, only an active device.
-
-An open report about the accelerometer of the Surface Go and the Surface
-Pro 6 and 8 looks like this bug [1]: no automatic rotation after resume,
-but on the Surface Go it keeps working if monitor-sensor is left running,
-that is, if the sensor always has a user. I have not confirmed it on the
-reporter's machine.
-
-[1] https://github.com/linux-surface/linux-surface/issues/1681
-
-Claude Code helped find the problem and write the patch
-and the changelog.
-
- .../iio/common/hid-sensors/hid-sensor-trigger.c    | 14 ++++++++------
- include/linux/hid-sensor-hub.h                     |  1 -
- 2 files changed, 8 insertions(+), 7 deletions(-)
-
-diff --git a/drivers/iio/common/hid-sensors/hid-sensor-trigger.c b/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
-index 4709f74381a7..bfd61c8c53b3 100644
---- a/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
-+++ b/drivers/iio/common/hid-sensors/hid-sensor-trigger.c
-@@ -187,18 +187,14 @@ int hid_sensor_power_state(struct hid_sensor_common *st, bool state)
- 	if (atomic_add_unless(&st->runtime_pm_enable, 1, 1))
- 		pm_runtime_enable(&st->pdev->dev);
- 
--	if (state) {
--		atomic_inc(&st->user_requested_state);
-+	if (state)
- 		return pm_runtime_resume_and_get(&st->pdev->dev);
--	}
- 
--	atomic_dec(&st->user_requested_state);
- 	pm_runtime_use_autosuspend(&st->pdev->dev);
- 	pm_runtime_put_autosuspend(&st->pdev->dev);
- 
- 	return 0;
- #else
--	atomic_set(&st->user_requested_state, state);
- 	return _hid_sensor_power_state(st, state);
- #endif
- }
-@@ -225,8 +221,14 @@ static void hid_sensor_set_power_work(struct work_struct *work)
- 	if (attrb->latency_ms > 0)
- 		hid_sensor_set_report_latency(attrb, attrb->latency_ms);
- 
--	if (atomic_read(&attrb->user_requested_state))
-+	/*
-+	 * System suspend powers the sensor off without changing its runtime PM
-+	 * status, so a sensor without users can still be active here.
-+	 */
-+	if (pm_runtime_get_if_active(&attrb->pdev->dev) > 0) {
- 		_hid_sensor_power_state(attrb, true);
-+		pm_runtime_put_autosuspend(&attrb->pdev->dev);
-+	}
- }
- 
- static int buffer_postenable(struct iio_dev *indio_dev)
-diff --git a/include/linux/hid-sensor-hub.h b/include/linux/hid-sensor-hub.h
-index aa4ff9a95d86..0506e20a9e30 100644
---- a/include/linux/hid-sensor-hub.h
-+++ b/include/linux/hid-sensor-hub.h
-@@ -272,7 +272,6 @@ struct hid_sensor_common {
- 	struct platform_device *pdev;
- 	unsigned usage_id;
- 	atomic_t data_ready;
--	atomic_t user_requested_state;
- 	atomic_t runtime_pm_enable;
- 	int poll_interval;
- 	int raw_hystersis;
--- 
-2.56.1
-
+Konrad
