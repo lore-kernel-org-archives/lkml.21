@@ -1,78 +1,115 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.11
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797449723;
-	b=3KH27PjZYLSEwAY9U2ZutTs0dVVNKGDHxCKF2CbjDloXUq0l4ZhsbeVJVvE54At+sUId
-	 mHo7dU6ckgfPhGwG6+qpxQ6i4Lj8DSz1uKyZPunEugWSvo9msPg3fFmu7jf2zJDLRpCEi
-	 aTQsiQn/xfvAP3ev4gB7MPzH2+/bv8CClQe6ZFCdRmIMgWMSvqeMnrRMggF6y6QLZMNz8
-	 A3MEq1Bm/JECkKlcCaEeWQR7SUEslbJweVE7gmlcOKbSKwaK3xmKTUpYbHGUXp5GixPKL
-	 DvkXVu13efrWzhDPEjzoozmu9BN0XKeVALEe2uPJ9s5tDjHHpvFZ2xTGxVYw8TykJog==
+	t=1797449730;
+	b=WmNwDAjL5kDqoqO33FngD90qkLMCXIFrBmowxiTLUKo1kucUY/kGdreMe9ji/lQN90H0
+	 5WH8KQEZvJO4c2RQY+nfBUPO6Y8Vn6hqzDzr4H1J7beZ0FaYlVYEoP7TC6gpFvBhJyN0i
+	 roQPYvxQbeWCcf22JmrWUxlMYzzW6ktA6lCvbxFozYYhka8ucHxvYVcWXVXARF7fCxskv
+	 /i4qXHIb2U8uNVkWyEnkE76B/dKRIy4TqwyfCHWBRNSFT+N+biCPAdDmhrpkWUVeLh1Dm
+	 KWToQF1hMmEoobWuRYaFHogM0ENWv3xh3ZWP1Txjra6t3Avm35PTo+2HAsJMxHyxaIg==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797449723;
-	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
-	 Content-Type:Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BSaRbMC1tBszrtQv2ltURjecatluwGqisFVD9TCOV/A=;
-	b=wKI/Y/D7WFAmbuuL9UuIXTRYupHUD8/eD9FNumAjV0V3dFk3gCTCKmjVTj3KubV8QRTu
-	 zRtEhBj2V3bLcG4PVsypTVMosGhnz005iukM27tquBjUQRRP8j/r8TsfBhlyVfxrYoFXj
-	 bcWjEp85Zh78I4UDcoHEZ4MyPb6PZkhopNIblUWPuP8n38yDNB/DG7Oci+znXIlmepWiu
-	 c7edkPMQjN9gp8xuqTCAyEB/HrLhfBP9jt9222QDak+pf7V16QhFg2M5M9Escz5vlUmim
-	 JE2FwIzAsxUoTFY46DKPPVVW2FxRD3vD5J9pxxSXXZntOrRvdCb2hrREH9v3JH/bDcQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797449730;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:
+	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
+	 From:To:CC:Subject:Date:Message-ID:X-Mailer:In-Reply-To:References:
+	 MIME-Version:Content-Transfer-Encoding:Content-Type:X-Originating-IP:
+	 X-ClientProxiedBy:X-EOPAttributedMessage:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-Id:
+	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=LVHi3Kn1gM7dGIrIi0YYvjK2ePK9zBnni274cEYVPhk=;
+	b=QHVDJg6gkKwb7xsTxNBzcH8NxP4hsbtGF3fjlyYZefIOXWJIkFhXAR+dtY5oNaujMA24
+	 ALoNzHe7RAdSGF5AUgpCvTEyjxE5VnrITiryC/NTrZJoJgdS9KkOG/PkORuFA0uCt3mQd
+	 bcQ55aIIfqcXK9Dk261Hisqk+SIIVNXs2y7qHyQFCtEB8QdMXCjRe0Zkqap5kQIK3Mzy3
+	 WeyGuVJ9Bkn20AS7iYP2MPEqt+9XJJZTbCDbs4PQjsJCUxl1FKemybQoCK5ngVEYjmhn/
+	 3NVmOFVopIaDh408W6oipJdJ0x0A0oQkYNK895hsCd9jygKp9NijtK7pAq3nYQy8Sug==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGV9v4cN;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=amd.com;
+	spf=fail smtp.mailfrom=amd.com;
+	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=wRhVQMH6;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.48.11
+Received: from MW6PR02CU001.outbound.protection.outlook.com (mail-westus2azon11012011.outbound.protection.outlook.com [52.101.48.11])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D3869606A69C;
-	Wed, 16 Dec 2026 19:35:23 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 46725606A332;
+	Wed, 16 Dec 2026 19:35:30 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 46725606A332
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=gGV9v4cN
-Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
-ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
-	t=1797449723;
-	b=e7ecs0UUaY0R7sXLlEA8ZL8v8DUw2jAIJQsQLyhQX1X4tK9BY0v0Xfp7uWrWO8ms2Mih
-	 YCunC5fxkSgL+6/0QML5vukC9axaITPGPfUJ1jIp+eqS2MZoRGghext3QxEUPR/z6nIr0
-	 VMnUHO5fu2Dt2yNU5qHQcsTaaCjthu+5GPr/VUBMM49LCobcr4R1bObCfVSv3ldDyN0BM
-	 AHxzMengN3XQGcosZKI8uXqzd4gZqEEfyWYBf7ivHpexj0ZEesa+EsbD62WLgJTSMUivP
-	 9NgJc3PUSAGc7HTwWDV8r5f5etks5qkJ0wE1QrhqlOKsXtH0UQ6KHizwpkvaI81pYLA==
-ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
-	c=relaxed/relaxed; t=1797449723;
-	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
-	 Message-Id:References:In-Reply-To:To:Cc:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
-	 X-Original-From:Reply-To:Content-Transfer-Encoding;
-	bh=BSaRbMC1tBszrtQv2ltURjecatluwGqisFVD9TCOV/A=;
-	b=NrjOmYbpl4R6YhOnAF31+o5oCtpSUYdwXnVYeG17XwHWew7oQPsoHud8qgz0/JEFKC9s
-	 J4682apGJTuxajT7Q55uSGfL1kN9bWLKbtiyT5HcqMi77eMFMAmbnlFtxE2QmbFv7yuBR
-	 mbnpazOLjvBAE/a9tTGVQiyqYmTuph59qbZaWY7wPpuLgciVjqr6BuYasBBEI5PYmi0ZH
-	 XRwhtnlsEaIR9BbhtWDqzaDZjUeL+gAXfom0GXz+xrrnhGZWcHvWQQ+CEI3nUju4HkVf6
-	 G6rm6bE4ul6Rm9J7AldiBuO1rzNQK09Q2qfWBDCiW5rUPxt2ods/EJxVb/76vE6iXNw==
-ARC-Authentication-Results: i=1; smtp.kernel.org; 
-	arc=none smtp.remote-ip=100.80.115.77
-Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
-	(No client certificate requested)
-	by smtp.kernel.org (Postfix) with ESMTPS id E887A1F01562;
-	Wed, 16 Dec 2026 19:35:19 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797449723;
-	bh=BSaRbMC1tBszrtQv2ltURjecatluwGqisFVD9TCOV/A=;
-	h=From:Date:Subject:References:In-Reply-To:To:Cc:Reply-To;
-	b=gGV9v4cNTWnJx7BkwIGIT2fKq29EHfm9XzY0QRoh2Q1HSqFz1nNwM2oHnNF7IKhnn
-	 yW0MyOeH8n2lLhqIeNwC6eaSQB1cLWZ7dFIPcfOrtiqQ3cbfF+xYH84zdTuTH8OT9/
-	 zug3khDMfthWGPIBuSrguhKf/X7m9SHMGaB2HO390KQ5Pux26HZsKhCkzHWPm3kH4m
-	 87ycruKY3k5Bg0Ca6dEK3+Cu2VKkvd8Z+LlY4k0o33X5CzHPzXXmv2DwoKUfMt3bIR
-	 GX7vJ49M1VgS0x4UcXI085ffF0UxzhvXkeiS+zbRU4hEYr1LcKe7pL70YBfQWlQvnv
-	 /k1ARnlIbM6xg==
-Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
-	by lkml.kernel.org (Postfix) with ESMTP id 73E305489B;
-	Wed, 16 Dec 2026 19:35:19 +0000 (UTC)
-From: Venkat Yadlapati via B4 Relay <devnull+venkat.yadlapati.yahoo.com@kernel.org>
-Date: Thu, 17 Dec 2026 01:05:18 +0530
-Subject: [PATCH v2 2/4] clk: mediatek: Add MT6983 basic clock support
+	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=wRhVQMH6
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=ToZlCaukvkPMuB61/1S6WtZXE/RusE4HFojIlOVcj0T1OePCO8BrwaifTHyryKCocnC5yXLgVH+8DukuyK/isSZQXhNdqHgn4Q5++c7gdHIEEPChWw4gYaNFGS5XVKTBbrQ+HkfKlOp98S5YloJ0cLDcWcq4ONF5of/Ty3fwKuvPMSOd5K3GwuKtYkCJ8WHSRG9AR3iunoruul4AP+Iso7/L5qSCudB8mpCPt/EsdtU+t550BTchnYOXkaGhrgAtv5r/kZDOB3b+gRHfEm3OPI1hOsuWmFDnOmN090BiiRCkjavC2Et4bcXmDvQi5Cl0oyHBZI+OJ2JYAIJ1L8ocyQ==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=LVHi3Kn1gM7dGIrIi0YYvjK2ePK9zBnni274cEYVPhk=;
+ b=ZTEb73Bh4/kpCDv6F0/tVNA4TGhckOOjs6dOWE/Fy0tbwhyIc4f7++Nuo1RSj/Ybc3FPoeZ1sbMwpZlP/1Ei3tVYkpZDmgz9EBQn9CaWwjsRJRtANT9WFxfRa+DOR1VzTEmdrFhjo1APCIKFIT+qupEYd1UTT7F9Ivm69pN4uvKH02uYSJ4ObfSM4WgeglphviwbSO6xZRtmUaXKYQYwEeA487SIbU7p45jiiuj8MnacAzWN718JCzm1ZIfxjAPXbdDLoxtZv6WiP9KOSUT5Jbuaw629txvxJHqcChWuJQzeCzFoZ+DEGJBQZ1pzEZf0fJJ5nr9UDag2dwVlFgSu7A==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
+ 165.204.84.17) smtp.rcpttodomain=intel.com smtp.mailfrom=amd.com; dmarc=pass
+ (p=quarantine sp=quarantine pct=100) action=none header.from=amd.com;
+ dkim=none (message not signed); arc=none (0)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=LVHi3Kn1gM7dGIrIi0YYvjK2ePK9zBnni274cEYVPhk=;
+ b=wRhVQMH6dR3eL2BP2FjenR7nIyncKVhcveMUpFvq79OArKdncwyujDWrQSZaI9Ypxrzt5WQAU3VO+ngL3PVHpU+B1PeYoLnMVQPzNgibpTXmnWdRrdlXR23ZoeXZOL20fbt0tWCxuI4SB9s1fsNkmSlrZtHs9vvQEHJ8/iBTLHE=
+Received: from PH8PR15CA0014.namprd15.prod.outlook.com (2603:10b6:510:2d2::17)
+ by SA3PR12MB7949.namprd12.prod.outlook.com (2603:10b6:806:31a::21) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.688.18; Wed, 16 Dec
+ 2026 19:35:22 +0000
+Received: from PH7PEPF0000000E.namprd21.prod.outlook.com
+ (2603:10b6:510:2d2:cafe::80) by PH8PR15CA0014.outlook.office365.com
+ (2603:10b6:510:2d2::17) with Microsoft SMTP Server (version=TLS1_3,
+ cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
+ 16 Dec 2026 19:35:22 +0000
+X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
+ is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
+ header.d=none;dmarc=pass action=none header.from=amd.com;
+Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
+ 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
+ client-ip=165.204.84.17; helo=satlexmb09.amd.com; pr=C
+Received: from satlexmb09.amd.com (165.204.84.17) by
+ PH7PEPF0000000E.mail.protection.outlook.com (10.167.243.100) with Microsoft
+ SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
+ 15.21.755.3 via Frontend Transport; Wed, 16 Dec 2026 19:35:21 +0000
+Received: from bmoger-ubuntu.amd.com (10.180.168.240) by satlexmb09.amd.com
+ (10.181.42.218) with Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
+ 2026 13:35:20 -0600
+From: Babu Moger <babu.moger@amd.com>
+To: <tony.luck@intel.com>, <reinette.chatre@intel.com>, <ben.horgan@arm.com>,
+	<bp@alien8.de>
+CC: <corbet@lwn.net>, <skhan@linuxfoundation.org>, <rdunlap@infradead.org>,
+	<x86@kernel.org>, <Dave.Martin@arm.com>, <james.morse@arm.com>,
+	<babu.moger@amd.com>, <fustini@kernel.org>, <tglx@kernel.org>,
+	<mingo@redhat.com>, <dave.hansen@linux.intel.com>, <hpa@zytor.com>,
+	<fenghuay@nvidia.com>, <kmehltretter@gmail.com>, <arnd@arndb.de>,
+	<rppt@kernel.org>, <dapeng1.mi@linux.intel.com>, <elver@google.com>,
+	<enelsonmoore@gmail.com>, <luiz.capitulino@linux.dev>, <seanjc@google.com>,
+	<binbin.wu@linux.intel.com>, <ewanhai-oc@zhaoxin.com>, <nikunj@amd.com>,
+	<ricardo.neri-calderon@linux.intel.com>, <ashish.kalra@amd.com>,
+	<peterz@infradead.org>, <thomas.lendacky@amd.com>, <superm1@kernel.org>,
+	<kim.phillips@amd.com>, <prsampat@amd.com>, <prathyushi.nangia@amd.com>,
+	<darwi@linutronix.de>, <linux-doc@vger.kernel.org>,
+	<linux-kernel@vger.kernel.org>, <linux-arm-kernel@lists.infradead.org>,
+	<eranian@google.com>, <peternewman@google.com>
+Subject: [PATCH v8 05/20] arm,x86,fs/resctrl: Introduce arch hook to program global per-CPU kernel mode
+Date: Wed, 16 Dec 2026 13:33:38 -0600
+Message-ID: <ddda3da7e3396fc847c1834785ee4753d2454be2.1797449633.git.babu.moger@amd.com>
+X-Mailer: git-send-email 2.43.0
+In-Reply-To: <cover.1797449633.git.babu.moger@amd.com>
+References: <cover.1797449633.git.babu.moger@amd.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,1815 +119,201 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Message-Id: <20261217-aries-clk-v2-2-812507bed2a1@yahoo.com>
-References: <20261217-aries-clk-v2-0-812507bed2a1@yahoo.com>
-In-Reply-To: <20261217-aries-clk-v2-0-812507bed2a1@yahoo.com>
-To: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Stephen Boyd <sboyd@kernel.org>, Brian Masney <bmasney+clk@redhat.com>, 
- Jerome Brunet <jbrunet+clk@baylibre.com>, 
- Matthias Brugger <matthias.bgg@gmail.com>, 
- Philipp Zabel <p.zabel@pengutronix.de>, Eugen Hristev <ehristev@kernel.org>, 
- Chun-Jie Chen <chun-jie.chen@mediatek.com>
-Cc: devicetree@vger.kernel.org, linux-clk@vger.kernel.org, 
- linux-mediatek@lists.infradead.org, linux-kernel@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, phone-devel@vger.kernel.org, 
- Roman Vivchar <rva333@protonmail.com>, 
- =?utf-8?q?Uwe_Kleine-K=C3=B6nig?= <u.kleine-koenig@baylibre.com>, 
- Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-X-Mailer: b4 0.15.2
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797449716; l=63151;
- i=venkat.yadlapati@yahoo.com; s=20261023; h=from:subject:message-id;
- bh=TNLlBR306nB/zsTNWc7CFXcBbZ6O125sKr9OSDLgtzs=;
- b=7va9IgAxkPBE0V2hpiy657HYm0UIs9KBj/IyOHeMhlCVoGMMuTJn2putUiBODoF+KCpq2IrKJ
- yR95wS1iERxBnU6QDWBBQpNbkLdAW56g/QeJY1aMAbOEjWHs7VMebKw
-X-Developer-Key: i=venkat.yadlapati@yahoo.com; a=ed25519;
- pk=e8KStCtEMvUP1Se/riB/KVnDAQFEVR2Dw2PcuA8/eME=
-X-Endpoint-Received: by B4 Relay for venkat.yadlapati@yahoo.com/20261023
- with auth_id=1303
-X-Original-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-Reply-To: venkat.yadlapati@yahoo.com
-Content-Transfer-Encoding: 7bit
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: Satlexmb09.amd.com (10.181.42.218) To satlexmb09.amd.com
+ (10.181.42.218)
+X-EOPAttributedMessage: 0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: PH7PEPF0000000E:EE_|SA3PR12MB7949:EE_
+X-MS-Office365-Filtering-Correlation-Id: 7dfe9649-3791-4afe-fb2f-08df5babb980
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|36860700016|1800799024|7416014|376014|23010399003|82310400026|22082099003|18002099003|261102123227099003|10067099003|260925021911599003|56012099006|260925021311599003|260925022911599003|261028144727099003|261009223027099003|261022105027099003|261021121427099003|261026121527099003|6133799003|261022075727099003|11063799006|261026140227099003|3023799007;
+X-Microsoft-Antispam-Message-Info:
+	nmMsqxyciLDwxD7/Ocpb1hA2yLyNWpDyFHc+s2AojSq8hzRvDMo+9lRZvdJdHZnHcvX/KOCltLsIKh6rmb+1vbbTSI7YHexDfolv08VkgZB1m8Hw/Qv37iYqgMrfgEh29N1omroSEuAu9L2sU1wsBr6MIIfnxDAnP9q1K9xC16VEvzqYL/D0Z5ftUcRY4cv+29dGWeDFKXyN/sCKWCDttEgx+/Mp7Ki7rZks/aWtgmE32SyGT9bsIMqP93SNi4QSBfROpJGTxuG7AJiow3zyGK7TGq5LPBAJa2bWJ7xdXVf3panWtx+c0zQmi6IVnRPrI9JBel4ZcuoZNvvAmbbf+TG4U9JFq77DXF9StXle8/C5CV8t2J9ZCEslJEhlF5/pTDX4012VQnGgKLZ7TsjiyLcNptp7wXJTrx6PNrXwjX47kz8e/zXMfeE0ChiX1dBWGDp5ge4yB1g8XYV5v4q2zdgH5tyEas79Xw9aPAKZNnR/rzMoN9Y62AuDlhEdTzDh1qEudMG7MyzUMezy1fjweeJnqvxqDQuOzdgsWBHvM15M1u0RwwLicoZzRe5MS13PaFFbHf1HJf3CtveGUBCUdqOozpGZLaEE/jQjiT1Djtu6zO+hqEhdZGpXbyq46D643UCWTseXz9TOlrefBXq6hNC2YzFrsi/nRdgOGTpSKYM=
+X-Forefront-Antispam-Report:
+	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb09.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(36860700016)(1800799024)(7416014)(376014)(23010399003)(82310400026)(22082099003)(18002099003)(261102123227099003)(10067099003)(260925021911599003)(56012099006)(260925021311599003)(260925022911599003)(261028144727099003)(261009223027099003)(261022105027099003)(261021121427099003)(261026121527099003)(6133799003)(261022075727099003)(11063799006)(261026140227099003)(3023799007);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	ZH7U1cPmZ+Rx4D/yswvv52iD1XSKJ/eS3pQhkN27JeTSaLWm3ZEJd/cvDvU3IN7AK+mNDhn1jPY1I7qP6ElNQDWtNmRFoHFdXTaXyH0uud087Ukc087aSCQuXZeavzqn2FpbV92cBMjl7hr1jKhFS1ynHPgCQgLXQpttA81NV/vnExpv3uilCQpE3SbkrIUro9C9Eg/VC3difR5varIRkXhEw1+hYt5KpQX6bv0gv1gQX4jYI7ge0mSRaMFRl8qxxfRR8kb3/q3WMSKeCGej0I652Acz/T/eiL1kFVQ3eBYLx+fXWuWXAQnrlefkrD1CQu7xirFKx6m4qtcdxXmgg06eEQbLV8x/g4KNBcPzz1HAfPjCNXEHI21kTAv8GBlPRUSEyCmslE50J0RRncXfhxXk7rT5eiDt9dn3DDH1Avc+rk6wjvtZXkK4ZB287h6h
+X-OriginatorOrg: amd.com
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 19:35:21.8862
+ (UTC)
+X-MS-Exchange-CrossTenant-Network-Message-Id: 7dfe9649-3791-4afe-fb2f-08df5babb980
+X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
+X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb09.amd.com]
+X-MS-Exchange-CrossTenant-AuthSource:
+	PH7PEPF0000000E.namprd21.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Anonymous
+X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA3PR12MB7949
 
-From: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode enables a CPU to use a different
+CLOSID and/or RMID when executing in kernel mode than those used in user
+mode. On x86, this mode corresponds to PLZA (Privilege Level Zero
+Association).
 
-Add the clock drivers for the MediaTek MT6983 (Dimensity 9000) PLLs
-(apmixedsys), the topckgen and VLP muxes and dividers, and the
-infracfg_ao and pericfg_ao gates.
+The RESCTRL_GLOBAL_ENABLE_PER_CPU kernel mode runs all kernel work on the
+CPUs where it is enabled with the CLOSID and/or RMID of a single resource
+group. Whether kernel work uses the group's CLOSID, its RMID, or both is
+selected separately.
 
-The muxes of the buses and of the blocks that firmware runs (SSPM, SCP,
-MCUPM, SPMI/PMIF, the secure world) are registered without their gate,
-so that Linux never turns them off, as on MT8196. So is dvfsrc_sel, as
-mtk-dvfsrc does not support this SoC yet. Booting without
-clk_ignore_unused showed that mcu_acp_sel, peri_hf_fmem_sel and
-ap2conn_host_sel must stay on as well. The image, IPE, camera and CCU
-muxes are also registered without their gate, which the MediaTek kernel
-drives through the hardware voter. mainpll, univpll and mmpll can feed
-the memory subsystem mux, which Linux never enables, so they are always
-on.
+resctrl fs decides when the mode is activated and deactivated, and on which
+CPUs it is enabled, but programming the hardware is architecture specific.
 
-The infracfg_ao gates used only by the secure world and the memory
-subsystem are not registered at all, and neither is mpll, which feeds no
-clock that Linux controls. The PCIe gates are left out until PCIe is
-supported.
+Add resctrl_arch_configure_kmode_global() for resctrl fs to request
+enabling or disabling the mode on a set of CPUs with the CLOSID and RMID of
+the backing resource group, and whether each of them is used. Implement it
+on x86 by programming PLZA on each of the CPUs. Provide an empty stub for
+MPAM, which does not support this mode.
 
-The 260 MHz internal oscillator (ulposc), which the oscillator dividers
-derive from, is registered by topckgen. mfgpll and mfgscpll, the other
-parents of the GPU muxes, belong to the PLL controllers of the GPU
-subsystem, which are not part of this series.
-
-The PLL, mux and gate data come from the MediaTek kernel for this SoC.
-
-Link: https://github.com/OnePlusOSS/android_kernel_5.10_oneplus_mt6983/blob/oneplus/mt6983_v_15.0.0_oneplus_pad/drivers/clk/mediatek/clk-mt6983.c
-Signed-off-by: Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+Signed-off-by: Babu Moger <babu.moger@amd.com>
 ---
- drivers/clk/mediatek/Kconfig                 |   11 +
- drivers/clk/mediatek/Makefile                |    3 +
- drivers/clk/mediatek/clk-mt6983-apmixedsys.c |  127 +++
- drivers/clk/mediatek/clk-mt6983-infra_ao.c   |  136 ++++
- drivers/clk/mediatek/clk-mt6983-peri_ao.c    |  136 ++++
- drivers/clk/mediatek/clk-mt6983-topckgen.c   | 1071 ++++++++++++++++++++++++++
- drivers/clk/mediatek/clk-mt6983-vlpckgen.c   |  198 +++++
- 7 files changed, 1682 insertions(+)
+v8: Updated changelog (Reinette).
+    Changed register name from MSR_IA32PQR_PLZA_ASSOC -> MSR_AMD64_PQR_PLZA_ASSOC.
+    Code comment and Documentation update.
 
-diff --git a/drivers/clk/mediatek/Kconfig b/drivers/clk/mediatek/Kconfig
-index def289c1d8c1..bc57ba373bb3 100644
---- a/drivers/clk/mediatek/Kconfig
-+++ b/drivers/clk/mediatek/Kconfig
-@@ -373,6 +373,17 @@ config COMMON_CLK_MT6797_VENCSYS
- 	help
- 	  This driver supports MediaTek MT6797 vencsys clocks.
+v7: Updated the changelog with consistant terms.
+    Update changelog based on comments from Reinette with minor changes.
+
+v6: Rename to resctrl_arch_configure_kmode_global(). Rewrite changelog
+    for RESCTRL_GLOBAL_ENABLE_PER_CPU only (not a bugfix, not a code
+    restatement). Add arm to the subject. Document parameters first;
+    closid/rmid are always programmed. Split fs/arch contract from
+    call scenarios and name the mode explicitly.
+
+v5: Fix kernel-doc for resctrl_arch_configure_kmode(), wire assign_ctrl
+    through to PLZA closid_en, and update the changelog.
+    Add calling context in API doc.
+
+v4: Added assign_mon parameter in resctrl_arch_configure_kmode() to program the RMID
+    as discussed in below.
+    https://lore.kernel.org/lkml/20260605100642.1103628-1-qinyuntan@linux.alibaba.com/
+    Reintroduce independent monitoring assignment via assign_mon after removing
+    the task-based PLZA approach in v3.
+    Changed cpumask type to "const struct cpumask *cpu_mask".
+    Added MPAM stub to avoid any linking issues when resctrl_arch_configure_kmode()
+    is called from FS layer. Thanks to Qinyun.
+    Re-wrote the changelog to be generic.
+    Updated code comments.
+v3: Removed task based PLZA implementation so related changes are removed.
+    Per-task RMID handling is replaced by group type selection in the fs layer.
+    Updated the change log with details.
+    Removed resctrl_arch_set_kmode() as arch only provides the modes supported.
+    It is FS which decided which mode to apply.
+v2: Updated the commit message to include the sequence of steps to enable PLZA.
+    Added mode code comments for clarity.
+    Added kmode to function names to be generic.
+---
+ arch/x86/kernel/cpu/resctrl/ctrlmondata.c | 38 +++++++++++++++++++++++
+ drivers/resctrl/mpam_resctrl.c            |  7 +++++
+ include/linux/resctrl.h                   | 27 ++++++++++++++++
+ 3 files changed, 72 insertions(+)
+
+diff --git a/arch/x86/kernel/cpu/resctrl/ctrlmondata.c b/arch/x86/kernel/cpu/resctrl/ctrlmondata.c
+index 46ec3fa368eb..a1d7324a989b 100644
+--- a/arch/x86/kernel/cpu/resctrl/ctrlmondata.c
++++ b/arch/x86/kernel/cpu/resctrl/ctrlmondata.c
+@@ -137,3 +137,41 @@ int resctrl_arch_io_alloc_enable(struct rdt_resource *r, bool enable)
  
-+config COMMON_CLK_MT6983
-+	tristate "Clock driver for MediaTek MT6983"
-+	depends on ARM64 || COMPILE_TEST
-+	select COMMON_CLK_MEDIATEK
-+	default ARCH_MEDIATEK
-+	help
-+	  This driver supports MediaTek MT6983 basic clocks: the PLLs, the
-+	  topckgen and VLP muxes and the infracfg_ao and pericfg_ao gates.
-+	  They are needed by nearly every peripheral of the SoC, so say Y
-+	  here when building a kernel for an MT6983 based device.
+ 	return 0;
+ }
 +
- config COMMON_CLK_MT7622
- 	tristate "Clock driver for MediaTek MT7622"
- 	depends on ARCH_MEDIATEK || COMPILE_TEST
-diff --git a/drivers/clk/mediatek/Makefile b/drivers/clk/mediatek/Makefile
-index a0bba466bb93..b0591c08aa62 100644
---- a/drivers/clk/mediatek/Makefile
-+++ b/drivers/clk/mediatek/Makefile
-@@ -34,6 +34,9 @@ obj-$(CONFIG_COMMON_CLK_MT6797_IMGSYS) += clk-mt6797-img.o
- obj-$(CONFIG_COMMON_CLK_MT6797_MMSYS) += clk-mt6797-mm.o
- obj-$(CONFIG_COMMON_CLK_MT6797_VDECSYS) += clk-mt6797-vdec.o
- obj-$(CONFIG_COMMON_CLK_MT6797_VENCSYS) += clk-mt6797-venc.o
-+obj-$(CONFIG_COMMON_CLK_MT6983) += clk-mt6983-apmixedsys.o clk-mt6983-topckgen.o \
-+				   clk-mt6983-vlpckgen.o clk-mt6983-infra_ao.o \
-+				   clk-mt6983-peri_ao.o
- obj-$(CONFIG_COMMON_CLK_MT2701) += clk-mt2701.o
- obj-$(CONFIG_COMMON_CLK_MT2701_AUDSYS) += clk-mt2701-aud.o
- obj-$(CONFIG_COMMON_CLK_MT2701_BDPSYS) += clk-mt2701-bdp.o
-diff --git a/drivers/clk/mediatek/clk-mt6983-apmixedsys.c b/drivers/clk/mediatek/clk-mt6983-apmixedsys.c
-new file mode 100644
-index 000000000000..a8b5355b7e66
---- /dev/null
-+++ b/drivers/clk/mediatek/clk-mt6983-apmixedsys.c
-@@ -0,0 +1,127 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) 2020 MediaTek Inc.
-+ * Copyright (c) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-+ */
++static void resctrl_kmode_set_one_amd(void *arg)
++{
++	union msr_pqr_plza_assoc *plza = arg;
 +
-+#include <dt-bindings/clock/mediatek,mt6983-apmixedsys.h>
-+#include <linux/clk-provider.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+
-+#include "clk-mtk.h"
-+#include "clk-pll.h"
-+
-+#define AP_PLL_CON3			0x000c
-+#define APLL1_TUNER_CON0		0x0040
-+#define APLL2_TUNER_CON0		0x0044
-+#define TVDPLL_CON0			0x0248
-+#define TVDPLL_CON1			0x024c
-+#define TVDPLL_CON3			0x0254
-+#define UNIVPLL_CON0			0x0308
-+#define UNIVPLL_CON1			0x030c
-+#define UNIVPLL_CON3			0x0314
-+#define APLL1_CON0			0x0328
-+#define APLL1_CON1			0x032c
-+#define APLL1_CON2			0x0330
-+#define APLL1_CON4			0x0338
-+#define APLL2_CON0			0x033c
-+#define APLL2_CON1			0x0340
-+#define APLL2_CON2			0x0344
-+#define APLL2_CON4			0x034c
-+#define MAINPLL_CON0			0x0350
-+#define MAINPLL_CON1			0x0354
-+#define MAINPLL_CON3			0x035c
-+#define MSDCPLL_CON0			0x0360
-+#define MSDCPLL_CON1			0x0364
-+#define MSDCPLL_CON3			0x036c
-+#define IMGPLL_CON0			0x0370
-+#define IMGPLL_CON1			0x0374
-+#define IMGPLL_CON3			0x037c
-+#define ADSPPLL_CON0			0x0380
-+#define ADSPPLL_CON1			0x0384
-+#define ADSPPLL_CON3			0x038c
-+#define MMPLL_CON0			0x03a0
-+#define MMPLL_CON1			0x03a4
-+#define MMPLL_CON3			0x03ac
-+
-+#define MT6983_PLL_FMAX		(3800UL * MHZ)
-+#define MT6983_PLL_FMIN		(1500UL * MHZ)
-+#define MT6983_INTEGER_BITS	8
-+
-+#define PLL(_id, _name, _reg, _pwr_reg, _en_mask, _flags,		\
-+	    _rst_bar_mask, _pcwbits, _pd_reg, _pd_shift,		\
-+	    _tuner_reg, _tuner_en_reg, _tuner_en_bit,			\
-+	    _pcw_reg, _pcw_shift) {					\
-+		.id = _id,						\
-+		.name = _name,						\
-+		.reg = _reg,						\
-+		.pwr_reg = _pwr_reg,					\
-+		.en_mask = _en_mask,					\
-+		.flags = _flags,					\
-+		.rst_bar_mask = _rst_bar_mask,				\
-+		.fmax = MT6983_PLL_FMAX,				\
-+		.fmin = MT6983_PLL_FMIN,				\
-+		.pcwbits = _pcwbits,					\
-+		.pcwibits = MT6983_INTEGER_BITS,			\
-+		.pd_reg = _pd_reg,					\
-+		.pd_shift = _pd_shift,					\
-+		.tuner_reg = _tuner_reg,				\
-+		.tuner_en_reg = _tuner_en_reg,				\
-+		.tuner_en_bit = _tuner_en_bit,				\
-+		.pcw_reg = _pcw_reg,					\
-+		.pcw_shift = _pcw_shift,				\
-+		.en_reg = _reg,						\
-+	}
++	wrmsrq(MSR_AMD64_PQR_PLZA_ASSOC, plza->full);
++}
 +
 +/*
-+ * mainpll, univpll and mmpll can feed the bus and memory subsystem muxes,
-+ * which firmware controls and Linux never enables, so they must stay on.
++ * resctrl_arch_configure_kmode_global - Program Privilege Level Zero
++ *					 Association (PLZA).
++ * @cpu_mask:	CPUs whose MSR_AMD64_PQR_PLZA_ASSOC should be updated.
++ * @closid:	CLOSID programmed into MSR_AMD64_PQR_PLZA_ASSOC. Always
++ *		written; required even when @assign_ctrl is false.
++ * @assign_ctrl: Whether PLZA should program the kernel mode CLOSID.
++ * @rmid:	RMID programmed into MSR_AMD64_PQR_PLZA_ASSOC. Always
++ *		written; required even when @assign_mon is false.
++ * @assign_mon:	Whether PLZA should program the kernel mode RMID.
++ * @enable:	true to enable PLZA or false to disable PLZA.
++ *
++ * Program PLZA on @cpu_mask for %RESCTRL_GLOBAL_ENABLE_PER_CPU. See
++ * union msr_pqr_plza_assoc for the hardware field meanings.
 + */
-+static const struct mtk_pll_data apmixed_plls[] = {
-+	PLL(CLK_APMIXED_MAINPLL, "mainpll", MAINPLL_CON0, MAINPLL_CON3,
-+	    0xff000000, HAVE_RST_BAR | PLL_AO, BIT(23), 22, MAINPLL_CON1, 24, 0,
-+	    0, 0, MAINPLL_CON1, 0),
-+	PLL(CLK_APMIXED_UNIVPLL, "univpll", UNIVPLL_CON0, UNIVPLL_CON3,
-+	    0xff000000, HAVE_RST_BAR | PLL_AO, BIT(23), 22, UNIVPLL_CON1, 24, 0,
-+	    0, 0, UNIVPLL_CON1, 0),
-+	PLL(CLK_APMIXED_MSDCPLL, "msdcpll", MSDCPLL_CON0, MSDCPLL_CON3, 0, 0, 0,
-+	    22, MSDCPLL_CON1, 24, 0, 0, 0, MSDCPLL_CON1, 0),
-+	PLL(CLK_APMIXED_MMPLL, "mmpll", MMPLL_CON0, MMPLL_CON3, 0xff000000,
-+	    HAVE_RST_BAR | PLL_AO, BIT(23), 22, MMPLL_CON1, 24, 0, 0, 0,
-+	    MMPLL_CON1, 0),
-+	PLL(CLK_APMIXED_ADSPPLL, "adsppll", ADSPPLL_CON0, ADSPPLL_CON3, 0, 0, 0,
-+	    22, ADSPPLL_CON1, 24, 0, 0, 0, ADSPPLL_CON1, 0),
-+	PLL(CLK_APMIXED_TVDPLL, "tvdpll", TVDPLL_CON0, TVDPLL_CON3, 0, 0, 0, 22,
-+	    TVDPLL_CON1, 24, 0, 0, 0, TVDPLL_CON1, 0),
-+	PLL(CLK_APMIXED_APLL1, "apll1", APLL1_CON0, APLL1_CON4, 0, 0, 0, 32,
-+	    APLL1_CON1, 24, APLL1_TUNER_CON0, AP_PLL_CON3, 0, APLL1_CON2, 0),
-+	PLL(CLK_APMIXED_APLL2, "apll2", APLL2_CON0, APLL2_CON4, 0, 0, 0, 32,
-+	    APLL2_CON1, 24, APLL2_TUNER_CON0, AP_PLL_CON3, 5, APLL2_CON2, 0),
-+	PLL(CLK_APMIXED_IMGPLL, "imgpll", IMGPLL_CON0, IMGPLL_CON3, 0, 0, 0,
-+	    22, IMGPLL_CON1, 24, 0, 0, 0, IMGPLL_CON1, 0),
-+};
++void resctrl_arch_configure_kmode_global(const struct cpumask *cpu_mask,
++					 u32 closid, bool assign_ctrl,
++					 u32 rmid, bool assign_mon,
++					 bool enable)
++{
++	union msr_pqr_plza_assoc plza = { 0 };
 +
-+static const struct mtk_clk_desc apmixed_desc = {
-+	.plls = apmixed_plls,
-+	.num_plls = ARRAY_SIZE(apmixed_plls),
-+};
++	plza.split.rmid = rmid;
++	plza.split.rmid_en = assign_mon;
++	plza.split.closid = closid;
++	plza.split.closid_en = assign_ctrl;
++	plza.split.plza_en = enable;
 +
-+static const struct of_device_id of_match_clk_mt6983_apmixed[] = {
-+	{ .compatible = "mediatek,mt6983-apmixedsys", .data = &apmixed_desc },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, of_match_clk_mt6983_apmixed);
++	on_each_cpu_mask(cpu_mask, resctrl_kmode_set_one_amd, &plza, 1);
++}
+diff --git a/drivers/resctrl/mpam_resctrl.c b/drivers/resctrl/mpam_resctrl.c
+index 5468367776e2..548bfb336be5 100644
+--- a/drivers/resctrl/mpam_resctrl.c
++++ b/drivers/resctrl/mpam_resctrl.c
+@@ -139,6 +139,13 @@ bool resctrl_arch_get_io_alloc_enabled(struct rdt_resource *r)
+ 	return false;
+ }
+ 
++void resctrl_arch_configure_kmode_global(const struct cpumask *cpu_mask,
++					 u32 closid, bool assign_ctrl,
++					 u32 rmid, bool assign_mon,
++					 bool enable)
++{
++}
 +
-+static struct platform_driver clk_mt6983_apmixed_drv = {
-+	.probe = mtk_clk_simple_probe,
-+	.remove = mtk_clk_simple_remove,
-+	.driver = {
-+		.name = "clk-mt6983-apmixed",
-+		.of_match_table = of_match_clk_mt6983_apmixed,
-+	},
-+};
-+module_platform_driver(clk_mt6983_apmixed_drv);
-+
-+MODULE_DESCRIPTION("MediaTek MT6983 apmixedsys clocks driver");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/clk/mediatek/clk-mt6983-infra_ao.c b/drivers/clk/mediatek/clk-mt6983-infra_ao.c
-new file mode 100644
-index 000000000000..fbbbfdc6b969
---- /dev/null
-+++ b/drivers/clk/mediatek/clk-mt6983-infra_ao.c
-@@ -0,0 +1,136 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) 2020 MediaTek Inc.
-+ * Copyright (c) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
+ void resctrl_arch_pre_mount(void)
+ {
+ }
+diff --git a/include/linux/resctrl.h b/include/linux/resctrl.h
+index 3e2da56427a6..43c41445c6fc 100644
+--- a/include/linux/resctrl.h
++++ b/include/linux/resctrl.h
+@@ -741,6 +741,33 @@ enum resctrl_kernel_mode {
+ 
+ #define RESCTRL_NUM_KERNEL_MODES (RESCTRL_KMODE_LAST + 1)
+ 
++/**
++ * resctrl_arch_configure_kmode_global() - Program RESCTRL_GLOBAL_ENABLE_PER_CPU
++ *
++ * @cpu_mask:	Online CPUs on which to configure %RESCTRL_GLOBAL_ENABLE_PER_CPU.
++ * @closid:	CLOSID of the resource group backing %RESCTRL_GLOBAL_ENABLE_PER_CPU
++ *		mode. Always provided, even when @assign_ctrl is false.
++ * @assign_ctrl: true to update the @closid for kernel mode; false to inherit the
++ *		CLOSID from the user task.
++ * @rmid:	RMID of the resource group backing %RESCTRL_GLOBAL_ENABLE_PER_CPU
++ *		mode. Always provided, even when @assign_mon is false.
++ * @assign_mon:	true to update the @rmid for kernel mode; false to inherit the
++ *		RMID from the user task.
++ * @enable:	true to enable %RESCTRL_GLOBAL_ENABLE_PER_CPU on CPUs in @cpu_mask;
++ *		false to disable %RESCTRL_GLOBAL_ENABLE_PER_CPU.
++ *
++ * The callback programs %RESCTRL_GLOBAL_ENABLE_PER_CPU. A configuration starts
++ * when %RESCTRL_GLOBAL_ENABLE_PER_CPU is activated and ends when the mode is
++ * deactivated or userspace changes the backing resource group, @assign_ctrl, or
++ * @assign_mon. Each call for a given configuration uses the same @closid,
++ * @assign_ctrl, @rmid, and @assign_mon; only @cpu_mask and @enable differ.
++ * Before a configuration ends, it is disabled on every CPU where it is enabled.
 + */
-+
-+#include <dt-bindings/clock/mediatek,mt6983-infracfg-ao.h>
-+#include <dt-bindings/reset/mediatek,mt6983-infracfg-ao.h>
-+#include <linux/clk-provider.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+
-+#include "clk-gate.h"
-+#include "clk-mtk.h"
-+#include "reset.h"
-+
-+static const struct mtk_gate_regs ifrao2_cg_regs = {
-+	.set_ofs = 0x80,
-+	.clr_ofs = 0x84,
-+	.sta_ofs = 0x90,
-+};
-+
-+#define GATE_IFRAO2(_id, _name, _parent, _shift)			\
-+	GATE_MTK(_id, _name, _parent, &ifrao2_cg_regs, _shift,	\
-+		 &mtk_clk_gate_ops_setclr)
-+
-+static const struct mtk_gate_regs ifrao3_cg_regs = {
-+	.set_ofs = 0x88,
-+	.clr_ofs = 0x8c,
-+	.sta_ofs = 0x94,
-+};
-+
-+#define GATE_IFRAO3(_id, _name, _parent, _shift)			\
-+	GATE_MTK(_id, _name, _parent, &ifrao3_cg_regs, _shift,	\
-+		 &mtk_clk_gate_ops_setclr)
-+
-+static const struct mtk_gate_regs ifrao4_cg_regs = {
-+	.set_ofs = 0xa4,
-+	.clr_ofs = 0xa8,
-+	.sta_ofs = 0xac,
-+};
-+
-+#define GATE_IFRAO4(_id, _name, _parent, _shift)			\
-+	GATE_MTK(_id, _name, _parent, &ifrao4_cg_regs, _shift,	\
-+		 &mtk_clk_gate_ops_setclr)
-+
-+static const struct mtk_gate_regs ifrao5_cg_regs = {
-+	.set_ofs = 0xc0,
-+	.clr_ofs = 0xc4,
-+	.sta_ofs = 0xc8,
-+};
-+
-+#define GATE_IFRAO5(_id, _name, _parent, _shift)			\
-+	GATE_MTK(_id, _name, _parent, &ifrao5_cg_regs, _shift,	\
-+		 &mtk_clk_gate_ops_setclr)
-+
-+static const struct mtk_gate_regs ifrao6_cg_regs = {
-+	.set_ofs = 0xe0,
-+	.clr_ofs = 0xe4,
-+	.sta_ofs = 0xe8,
-+};
-+
-+#define GATE_IFRAO6(_id, _name, _parent, _shift)			\
-+	GATE_MTK(_id, _name, _parent, &ifrao6_cg_regs, _shift,	\
-+		 &mtk_clk_gate_ops_setclr)
-+
-+static const struct mtk_gate ifrao_clks[] = {
-+	GATE_IFRAO2(CLK_IFRAO_THERM, "ifrao_therm", "axi_sel", 10),
-+	GATE_IFRAO2(CLK_IFRAO_DMA, "ifrao_dma", "axi_sel", 28),
-+	GATE_IFRAO3(CLK_IFRAO_TRNG, "ifrao_trng", "axi_sel", 9),
-+	GATE_IFRAO3(CLK_IFRAO_CPUM, "ifrao_cpum", "axi_sel", 11),
-+	GATE_IFRAO3(CLK_IFRAO_CCIF1_AP, "ifrao_ccif1_ap", "axi_sel", 12),
-+	GATE_IFRAO3(CLK_IFRAO_CCIF1_MD, "ifrao_ccif1_md", "axi_sel", 13),
-+	GATE_IFRAO3(CLK_IFRAO_CCIF_AP, "ifrao_ccif_ap", "axi_sel", 23),
-+	GATE_IFRAO3(CLK_IFRAO_DEBUGSYS, "ifrao_debugsys", "axi_sel", 24),
-+	GATE_IFRAO3(CLK_IFRAO_CCIF_MD, "ifrao_ccif_md", "axi_sel", 26),
-+	GATE_IFRAO3(CLK_IFRAO_DBG_TRACE, "ifrao_dbg_trace", "axi_sel", 29),
-+	GATE_IFRAO4(CLK_IFRAO_CLDMABCLK, "ifrao_cldmabclk", "axi_sel", 3),
-+	GATE_IFRAO4(CLK_IFRAO_CQ_DMA, "ifrao_cq_dma", "axi_sel", 27),
-+	GATE_IFRAO5(CLK_IFRAO_CCIF5_AP, "ifrao_ccif5_ap", "axi_sel", 9),
-+	GATE_IFRAO5(CLK_IFRAO_CCIF5_MD, "ifrao_ccif5_md", "axi_sel", 10),
-+	GATE_IFRAO5(CLK_IFRAO_CCIF2_AP, "ifrao_ccif2_ap", "axi_sel", 16),
-+	GATE_IFRAO5(CLK_IFRAO_CCIF2_MD, "ifrao_ccif2_md", "axi_sel", 17),
-+	GATE_IFRAO5(CLK_IFRAO_CCIF3_AP, "ifrao_ccif3_ap", "axi_sel", 18),
-+	GATE_IFRAO5(CLK_IFRAO_CCIF3_MD, "ifrao_ccif3_md", "axi_sel", 19),
-+	GATE_IFRAO5(CLK_IFRAO_FBIST2FPC, "ifrao_fbist2fpc", "msdc_macro_sel",
-+		    24),
-+	GATE_IFRAO5(CLK_IFRAO_DPMAIF_MAIN, "ifrao_dpmaif_main",
-+		    "dpmaif_main_sel", 26),
-+	GATE_IFRAO5(CLK_IFRAO_CCIF4_AP, "ifrao_ccif4_ap", "axi_sel", 28),
-+	GATE_IFRAO5(CLK_IFRAO_CCIF4_MD, "ifrao_ccif4_md", "axi_sel", 29),
-+	GATE_IFRAO6(CLK_IFRAO_DPMAIF_26M, "ifrao_dpmaif_26m", "clk26m", 17),
-+};
-+
-+static u16 infra_ao_rst_ofs[] = {
-+	INFRA_RST0_SET_OFFSET,
-+	INFRA_RST4_SET_OFFSET,
-+};
-+
-+static u16 infra_ao_idx_map[] = {
-+	[MT6983_INFRA_RST0_THERM_CTRL_SWRST] = 0 * RST_NR_PER_BANK + 0,
-+	[MT6983_INFRA_RST4_THERM_CTRL_MCU_SWRST] = 1 * RST_NR_PER_BANK + 12,
-+};
-+
-+static const struct mtk_clk_rst_desc infra_ao_rst_desc = {
-+	.version = MTK_RST_SET_CLR,
-+	.rst_bank_ofs = infra_ao_rst_ofs,
-+	.rst_bank_nr = ARRAY_SIZE(infra_ao_rst_ofs),
-+	.rst_idx_map = infra_ao_idx_map,
-+	.rst_idx_map_nr = ARRAY_SIZE(infra_ao_idx_map),
-+};
-+
-+static const struct mtk_clk_desc ifrao_desc = {
-+	.clks = ifrao_clks,
-+	.num_clks = ARRAY_SIZE(ifrao_clks),
-+	.rst_desc = &infra_ao_rst_desc,
-+};
-+
-+static const struct of_device_id of_match_clk_mt6983_infra_ao[] = {
-+	{ .compatible = "mediatek,mt6983-infracfg-ao", .data = &ifrao_desc },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, of_match_clk_mt6983_infra_ao);
-+
-+static struct platform_driver clk_mt6983_infra_ao_drv = {
-+	.probe = mtk_clk_simple_probe,
-+	.remove = mtk_clk_simple_remove,
-+	.driver = {
-+		.name = "clk-mt6983-infra-ao",
-+		.of_match_table = of_match_clk_mt6983_infra_ao,
-+	},
-+};
-+module_platform_driver(clk_mt6983_infra_ao_drv);
-+
-+MODULE_DESCRIPTION("MediaTek MT6983 infracfg_ao clocks driver");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/clk/mediatek/clk-mt6983-peri_ao.c b/drivers/clk/mediatek/clk-mt6983-peri_ao.c
-new file mode 100644
-index 000000000000..a0b66fe16a79
---- /dev/null
-+++ b/drivers/clk/mediatek/clk-mt6983-peri_ao.c
-@@ -0,0 +1,136 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) 2020 MediaTek Inc.
-+ * Copyright (c) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-+ */
-+
-+#include <dt-bindings/clock/mediatek,mt6983-pericfg-ao.h>
-+#include <linux/clk-provider.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+
-+#include "clk-gate.h"
-+#include "clk-mtk.h"
-+
-+static const struct mtk_gate_regs perao0_cg_regs = {
-+	.set_ofs = 0x3c,
-+	.clr_ofs = 0x3c,
-+	.sta_ofs = 0x3c,
-+};
-+
-+#define GATE_PERAO0(_id, _name, _parent, _shift)			\
-+	GATE_MTK(_id, _name, _parent, &perao0_cg_regs, _shift,	\
-+		 &mtk_clk_gate_ops_no_setclr)
-+
-+static const struct mtk_gate_regs perao1_cg_regs = {
-+	.set_ofs = 0x40,
-+	.clr_ofs = 0x40,
-+	.sta_ofs = 0x40,
-+};
-+
-+#define GATE_PERAO1(_id, _name, _parent, _shift)			\
-+	GATE_MTK(_id, _name, _parent, &perao1_cg_regs, _shift,	\
-+		 &mtk_clk_gate_ops_no_setclr)
-+
-+static const struct mtk_gate perao_clks[] = {
-+	GATE_PERAO0(CLK_PERAO_UART0, "perao_uart0", "uart_sel", 0),
-+	GATE_PERAO0(CLK_PERAO_UART1, "perao_uart1", "uart_sel", 1),
-+	GATE_PERAO0(CLK_PERAO_UART2, "perao_uart2", "uart_sel", 2),
-+	GATE_PERAO0(CLK_PERAO_UART3, "perao_uart3", "uart_sel", 3),
-+	GATE_PERAO0(CLK_PERAO_PWM_HCLK, "perao_pwm_hclk", "peri_hd_faxi_sel",
-+		    8),
-+	GATE_PERAO0(CLK_PERAO_PWM_BCLK, "perao_pwm_bclk", "pwm_sel", 9),
-+	GATE_PERAO0(CLK_PERAO_PWM_FBCLK1, "perao_pwm_fbclk1", "pwm_sel", 10),
-+	GATE_PERAO0(CLK_PERAO_PWM_FBCLK2, "perao_pwm_fbclk2", "pwm_sel", 11),
-+	GATE_PERAO0(CLK_PERAO_PWM_FBCLK3, "perao_pwm_fbclk3", "pwm_sel", 12),
-+	GATE_PERAO0(CLK_PERAO_PWM_FBCLK4, "perao_pwm_fbclk4", "pwm_sel", 13),
-+	GATE_PERAO0(CLK_PERAO_BTIF_BCLK, "perao_btif_bclk", "peri_hd_faxi_sel",
-+		    14),
-+	GATE_PERAO0(CLK_PERAO_DISP_PWM0, "perao_disp_pwm0", "disp_pwm_sel", 15),
-+	GATE_PERAO0(CLK_PERAO_DISP_PWM1, "perao_disp_pwm1", "disp_pwm_sel", 16),
-+	GATE_PERAO0(CLK_PERAO_SPI0_BCLK, "perao_spi0_bclk", "spi_sel", 17),
-+	GATE_PERAO0(CLK_PERAO_SPI1_BCLK, "perao_spi1_bclk", "spi_sel", 18),
-+	GATE_PERAO0(CLK_PERAO_SPI2_BCLK, "perao_spi2_bclk", "spi_sel", 19),
-+	GATE_PERAO0(CLK_PERAO_SPI3_BCLK, "perao_spi3_bclk", "spi_sel", 20),
-+	GATE_PERAO0(CLK_PERAO_SPI4_BCLK, "perao_spi4_bclk", "spi_sel", 21),
-+	GATE_PERAO0(CLK_PERAO_SPI5_BCLK, "perao_spi5_bclk", "spi_sel", 22),
-+	GATE_PERAO0(CLK_PERAO_SPI6_BCLK, "perao_spi6_bclk", "spi_sel", 23),
-+	GATE_PERAO0(CLK_PERAO_SPI7_BCLK, "perao_spi7_bclk", "spi_sel", 24),
-+	GATE_PERAO0(CLK_PERAO_SPI0_HCLK, "perao_spi0_hclk", "peri_hd_faxi_sel",
-+		    25),
-+	GATE_PERAO0(CLK_PERAO_SPI1_HCLK, "perao_spi1_hclk", "peri_hd_faxi_sel",
-+		    26),
-+	GATE_PERAO0(CLK_PERAO_SPI2_HCLK, "perao_spi2_hclk", "peri_hd_faxi_sel",
-+		    27),
-+	GATE_PERAO0(CLK_PERAO_SPI3_HCLK, "perao_spi3_hclk", "peri_hd_faxi_sel",
-+		    28),
-+	GATE_PERAO0(CLK_PERAO_SPI4_HCLK, "perao_spi4_hclk", "peri_hd_faxi_sel",
-+		    29),
-+	GATE_PERAO0(CLK_PERAO_SPI5_HCLK, "perao_spi5_hclk", "peri_hd_faxi_sel",
-+		    30),
-+	GATE_PERAO0(CLK_PERAO_SPI6_HCLK, "perao_spi6_hclk", "peri_hd_faxi_sel",
-+		    31),
-+	GATE_PERAO1(CLK_PERAO_SPI7_HCLK, "perao_spi7_hclk", "peri_hd_faxi_sel",
-+		    0),
-+	GATE_PERAO1(CLK_PERAO_FSFLASH, "perao_fsflash", "sflash_sel", 1),
-+	GATE_PERAO1(CLK_PERAO_FSFLASH_FCLK, "perao_fsflash_fclk",
-+		    "peri_hd_faxi_sel", 2),
-+	GATE_PERAO1(CLK_PERAO_FSFLASH_HCLK, "perao_fsflash_hclk",
-+		    "peri_hd_faxi_sel", 3),
-+	GATE_PERAO1(CLK_PERAO_APDMA, "perao_apdma", "peri_hd_faxi_sel", 5),
-+	GATE_PERAO1(CLK_PERAO_SSUSB_REF, "perao_ssusb_ref", "ssusb_xhci_sel",
-+		    7),
-+	GATE_PERAO1(CLK_PERAO_SSUSB_FRMCNT, "perao_ssusb_frmcnt",
-+		    "ssusb_xhci_sel", 8),
-+	GATE_PERAO1(CLK_PERAO_SSUSB_PHY, "perao_ssusb_phy", "ssusb_xhci_sel",
-+		    9),
-+	GATE_PERAO1(CLK_PERAO_SSUSB_SYS, "perao_ssusb_sys", "usb_top_sel", 10),
-+	GATE_PERAO1(CLK_PERAO_SSUSB_XHCI, "perao_ssusb_xhci", "ssusb_xhci_sel",
-+		    11),
-+	GATE_PERAO1(CLK_PERAO_SSUSB_DMA_BUS, "perao_ssusb_dma_bus",
-+		    "peri_hd_faxi_sel", 12),
-+	GATE_PERAO1(CLK_PERAO_SSUSB_MCU_BUS, "perao_ssusb_mcu_bus",
-+		    "peri_hd_faxi_sel", 13),
-+	GATE_PERAO1(CLK_PERAO_SSUSB1_REF, "perao_ssusb1_ref", "usb_top_1p_sel",
-+		    14),
-+	GATE_PERAO1(CLK_PERAO_SSUSB1_FRMCNT, "perao_ssusb1_frmcnt",
-+		    "ssusb_xhci_1p_sel", 15),
-+	GATE_PERAO1(CLK_PERAO_SSUSB1_PHY, "perao_ssusb1_phy", "usb_top_sel",
-+		    16),
-+	GATE_PERAO1(CLK_PERAO_SSUSB1_SYS, "perao_ssusb1_sys", "usb_top_1p_sel",
-+		    17),
-+	GATE_PERAO1(CLK_PERAO_SSUSB1_XHCI, "perao_ssusb1_xhci",
-+		    "ssusb_xhci_1p_sel", 18),
-+	GATE_PERAO1(CLK_PERAO_SSUSB1_DMA_BUS, "perao_ssusb1_dma_bus",
-+		    "peri_hd_faxi_sel", 19),
-+	GATE_PERAO1(CLK_PERAO_SSUSB1_MCU_BUS, "perao_ssusb1_mcu_bus",
-+		    "peri_hd_faxi_sel", 20),
-+	GATE_PERAO1(CLK_PERAO_MSDC1_S, "perao_msdc1_s", "msdc30_1_sel", 21),
-+	GATE_PERAO1(CLK_PERAO_MSDC1_H, "perao_msdc1_h", "peri_hd_faxi_sel", 22),
-+	GATE_PERAO1(CLK_PERAO_MSDC2_S, "perao_msdc2_s", "msdc30_2_sel", 23),
-+	GATE_PERAO1(CLK_PERAO_MSDC2_H, "perao_msdc2_h", "peri_hd_faxi_sel", 24),
-+};
-+
-+static const struct mtk_clk_desc perao_desc = {
-+	.clks = perao_clks,
-+	.num_clks = ARRAY_SIZE(perao_clks),
-+};
-+
-+static const struct of_device_id of_match_clk_mt6983_peri_ao[] = {
-+	{ .compatible = "mediatek,mt6983-pericfg-ao", .data = &perao_desc },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, of_match_clk_mt6983_peri_ao);
-+
-+static struct platform_driver clk_mt6983_peri_ao_drv = {
-+	.probe = mtk_clk_simple_probe,
-+	.remove = mtk_clk_simple_remove,
-+	.driver = {
-+		.name = "clk-mt6983-peri-ao",
-+		.of_match_table = of_match_clk_mt6983_peri_ao,
-+	},
-+};
-+module_platform_driver(clk_mt6983_peri_ao_drv);
-+
-+MODULE_DESCRIPTION("MediaTek MT6983 pericfg_ao clocks driver");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/clk/mediatek/clk-mt6983-topckgen.c b/drivers/clk/mediatek/clk-mt6983-topckgen.c
-new file mode 100644
-index 000000000000..2ec04f1727f1
---- /dev/null
-+++ b/drivers/clk/mediatek/clk-mt6983-topckgen.c
-@@ -0,0 +1,1071 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) 2020 MediaTek Inc.
-+ * Copyright (c) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-+ */
-+
-+#include <dt-bindings/clock/mediatek,mt6983-topckgen.h>
-+#include <linux/clk-provider.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+
-+#include "clk-mtk.h"
-+#include "clk-mux.h"
-+
-+#define CLK_CFG_UPDATE_0		0x0004
-+#define CLK_CFG_UPDATE_1		0x0008
-+#define CLK_CFG_UPDATE_2		0x000c
-+#define CLK_CFG_0			0x0010
-+#define CLK_CFG_0_SET			0x0014
-+#define CLK_CFG_0_CLR			0x0018
-+#define CLK_CFG_1			0x0020
-+#define CLK_CFG_1_SET			0x0024
-+#define CLK_CFG_1_CLR			0x0028
-+#define CLK_CFG_2			0x0030
-+#define CLK_CFG_2_SET			0x0034
-+#define CLK_CFG_2_CLR			0x0038
-+#define CLK_CFG_3			0x0040
-+#define CLK_CFG_3_SET			0x0044
-+#define CLK_CFG_3_CLR			0x0048
-+#define CLK_CFG_4			0x0050
-+#define CLK_CFG_4_SET			0x0054
-+#define CLK_CFG_4_CLR			0x0058
-+#define CLK_CFG_5			0x0060
-+#define CLK_CFG_5_SET			0x0064
-+#define CLK_CFG_5_CLR			0x0068
-+#define CLK_CFG_6			0x0070
-+#define CLK_CFG_6_SET			0x0074
-+#define CLK_CFG_6_CLR			0x0078
-+#define CLK_CFG_7			0x0080
-+#define CLK_CFG_7_SET			0x0084
-+#define CLK_CFG_7_CLR			0x0088
-+#define CLK_CFG_8			0x0090
-+#define CLK_CFG_8_SET			0x0094
-+#define CLK_CFG_8_CLR			0x0098
-+#define CLK_CFG_9			0x00a0
-+#define CLK_CFG_9_SET			0x00a4
-+#define CLK_CFG_9_CLR			0x00a8
-+#define CLK_CFG_10			0x00b0
-+#define CLK_CFG_10_SET			0x00b4
-+#define CLK_CFG_10_CLR			0x00b8
-+#define CLK_CFG_11			0x00c0
-+#define CLK_CFG_11_SET			0x00c4
-+#define CLK_CFG_11_CLR			0x00c8
-+#define CLK_CFG_12			0x00d0
-+#define CLK_CFG_12_SET			0x00d4
-+#define CLK_CFG_12_CLR			0x00d8
-+#define CLK_CFG_13			0x00e0
-+#define CLK_CFG_13_SET			0x00e4
-+#define CLK_CFG_13_CLR			0x00e8
-+#define CLK_CFG_14			0x00f0
-+#define CLK_CFG_14_SET			0x00f4
-+#define CLK_CFG_14_CLR			0x00f8
-+#define CLK_CFG_15			0x0100
-+#define CLK_CFG_15_SET			0x0104
-+#define CLK_CFG_15_CLR			0x0108
-+#define CLK_CFG_16			0x0110
-+#define CLK_CFG_16_SET			0x0114
-+#define CLK_CFG_16_CLR			0x0118
-+#define CLK_CFG_17			0x0120
-+#define CLK_CFG_17_SET			0x0124
-+#define CLK_CFG_17_CLR			0x0128
-+#define CLK_CFG_18			0x0130
-+#define CLK_CFG_18_SET			0x0134
-+#define CLK_CFG_18_CLR			0x0138
-+#define CLK_CFG_19			0x0140
-+#define CLK_CFG_19_SET			0x0144
-+#define CLK_CFG_19_CLR			0x0148
-+#define CLK_CFG_20			0x0150
-+#define CLK_CFG_20_SET			0x0154
-+#define CLK_CFG_20_CLR			0x0158
-+#define CLK_CFG_21			0x0160
-+#define CLK_CFG_21_SET			0x0164
-+#define CLK_CFG_21_CLR			0x0168
-+#define CLK_CFG_22			0x0170
-+#define CLK_CFG_22_SET			0x0174
-+#define CLK_CFG_22_CLR			0x0178
-+#define CLK_CFG_30			0x01f0
-+#define CLK_CFG_30_SET			0x01f4
-+#define CLK_CFG_30_CLR			0x01f8
-+#define CLK_AUDDIV_0			0x0320
-+#define CLK_AUDDIV_2			0x0328
-+#define CLK_AUDDIV_3			0x0334
-+#define CLK_AUDDIV_4			0x0338
-+
-+static DEFINE_SPINLOCK(mt6983_top_lock);
-+
-+/* Internal ultra-low-power oscillator */
-+static const struct mtk_fixed_clk top_fixed_clks[] = {
-+	FIXED_CLK(CLK_TOP_ULPOSC, "ulposc", NULL, 260000000),
-+};
-+
-+static const struct mtk_fixed_factor top_divs[] = {
-+	FACTOR(CLK_TOP_APLL1_D2, "apll1_d2", "apll1", 1, 2),
-+	FACTOR(CLK_TOP_APLL1_D4, "apll1_d4", "apll1", 1, 4),
-+	FACTOR(CLK_TOP_APLL1_D8, "apll1_d8", "apll1", 1, 8),
-+	FACTOR(CLK_TOP_APLL2_D2, "apll2_d2", "apll2", 1, 2),
-+	FACTOR(CLK_TOP_APLL2_D4, "apll2_d4", "apll2", 1, 4),
-+	FACTOR(CLK_TOP_APLL2_D8, "apll2_d8", "apll2", 1, 8),
-+	FACTOR_FLAGS(CLK_TOP_IMGPLL_D2, "imgpll_d2", "imgpll", 1, 2, 0),
-+	FACTOR_FLAGS(CLK_TOP_IMGPLL_D5, "imgpll_d5", "imgpll", 1, 5, 0),
-+	FACTOR_FLAGS(CLK_TOP_MAINPLL_D3, "mainpll_d3", "mainpll", 1, 3, 0),
-+	FACTOR_FLAGS(CLK_TOP_MAINPLL_D4, "mainpll_d4", "mainpll", 1, 4, 0),
-+	FACTOR_FLAGS(CLK_TOP_MAINPLL_D4_D16, "mainpll_d4_d16", "mainpll", 1, 64, 0),
-+	FACTOR_FLAGS(CLK_TOP_MAINPLL_D4_D2, "mainpll_d4_d2", "mainpll", 1, 8, 0),
-+	FACTOR_FLAGS(CLK_TOP_MAINPLL_D4_D4, "mainpll_d4_d4", "mainpll", 1, 16, 0),
-+	FACTOR_FLAGS(CLK_TOP_MAINPLL_D4_D8, "mainpll_d4_d8", "mainpll", 1, 32, 0),
-+	FACTOR_FLAGS(CLK_TOP_MAINPLL_D5, "mainpll_d5", "mainpll", 1, 5, 0),
-+	FACTOR_FLAGS(CLK_TOP_MAINPLL_D5_D2, "mainpll_d5_d2", "mainpll", 1, 10, 0),
-+	FACTOR_FLAGS(CLK_TOP_MAINPLL_D5_D4, "mainpll_d5_d4", "mainpll", 1, 20, 0),
-+	FACTOR_FLAGS(CLK_TOP_MAINPLL_D5_D8, "mainpll_d5_d8", "mainpll", 1, 40, 0),
-+	FACTOR_FLAGS(CLK_TOP_MAINPLL_D6, "mainpll_d6", "mainpll", 1, 6, 0),
-+	FACTOR_FLAGS(CLK_TOP_MAINPLL_D6_D2, "mainpll_d6_d2", "mainpll", 1, 12, 0),
-+	FACTOR_FLAGS(CLK_TOP_MAINPLL_D6_D4, "mainpll_d6_d4", "mainpll", 1, 24, 0),
-+	FACTOR_FLAGS(CLK_TOP_MAINPLL_D6_D8, "mainpll_d6_d8", "mainpll", 1, 48, 0),
-+	FACTOR_FLAGS(CLK_TOP_MAINPLL_D7, "mainpll_d7", "mainpll", 1, 7, 0),
-+	FACTOR_FLAGS(CLK_TOP_MAINPLL_D7_D2, "mainpll_d7_d2", "mainpll", 1, 14, 0),
-+	FACTOR_FLAGS(CLK_TOP_MAINPLL_D7_D4, "mainpll_d7_d4", "mainpll", 1, 28, 0),
-+	FACTOR_FLAGS(CLK_TOP_MAINPLL_D7_D8, "mainpll_d7_d8", "mainpll", 1, 56, 0),
-+	FACTOR_FLAGS(CLK_TOP_MAINPLL_D9, "mainpll_d9", "mainpll", 1, 9, 0),
-+	FACTOR_FLAGS(CLK_TOP_MMPLL_D4, "mmpll_d4", "mmpll", 1, 4, 0),
-+	FACTOR_FLAGS(CLK_TOP_MMPLL_D4_D2, "mmpll_d4_d2", "mmpll", 1, 8, 0),
-+	FACTOR_FLAGS(CLK_TOP_MMPLL_D5, "mmpll_d5", "mmpll", 1, 5, 0),
-+	FACTOR_FLAGS(CLK_TOP_MMPLL_D5_D2, "mmpll_d5_d2", "mmpll", 1, 10, 0),
-+	FACTOR_FLAGS(CLK_TOP_MMPLL_D6, "mmpll_d6", "mmpll", 1, 6, 0),
-+	FACTOR_FLAGS(CLK_TOP_MMPLL_D6_D2, "mmpll_d6_d2", "mmpll", 1, 12, 0),
-+	FACTOR_FLAGS(CLK_TOP_MMPLL_D7, "mmpll_d7", "mmpll", 1, 7, 0),
-+	FACTOR_FLAGS(CLK_TOP_MMPLL_D9, "mmpll_d9", "mmpll", 1, 9, 0),
-+	FACTOR_FLAGS(CLK_TOP_MSDCPLL_D2, "msdcpll_d2", "msdcpll", 1, 2, 0),
-+	FACTOR(CLK_TOP_TVDPLL_D16, "tvdpll_d16", "tvdpll", 1, 16),
-+	FACTOR(CLK_TOP_TVDPLL_D2, "tvdpll_d2", "tvdpll", 1, 2),
-+	FACTOR(CLK_TOP_TVDPLL_D4, "tvdpll_d4", "tvdpll", 1, 4),
-+	FACTOR(CLK_TOP_TVDPLL_D8, "tvdpll_d8", "tvdpll", 1, 8),
-+	FACTOR_FLAGS(CLK_TOP_UNIVPLL_192M_D10, "univpll_192m_d10", "univpll", 1, 130, 0),
-+	FACTOR_FLAGS(CLK_TOP_UNIVPLL_192M_D16, "univpll_192m_d16", "univpll", 1, 208, 0),
-+	FACTOR_FLAGS(CLK_TOP_UNIVPLL_192M_D2, "univpll_192m_d2", "univpll", 1, 26, 0),
-+	FACTOR_FLAGS(CLK_TOP_UNIVPLL_192M_D32, "univpll_192m_d32", "univpll", 1, 416, 0),
-+	FACTOR_FLAGS(CLK_TOP_UNIVPLL_192M_D8, "univpll_192m_d8", "univpll", 1, 104, 0),
-+	FACTOR_FLAGS(CLK_TOP_UNIVPLL_D3, "univpll_d3", "univpll", 1, 3, 0),
-+	FACTOR_FLAGS(CLK_TOP_UNIVPLL_D4, "univpll_d4", "univpll", 1, 4, 0),
-+	FACTOR_FLAGS(CLK_TOP_UNIVPLL_D4_D2, "univpll_d4_d2", "univpll", 1, 8, 0),
-+	FACTOR_FLAGS(CLK_TOP_UNIVPLL_D4_D4, "univpll_d4_d4", "univpll", 1, 16, 0),
-+	FACTOR_FLAGS(CLK_TOP_UNIVPLL_D4_D8, "univpll_d4_d8", "univpll", 1, 32, 0),
-+	FACTOR_FLAGS(CLK_TOP_UNIVPLL_D5, "univpll_d5", "univpll", 1, 5, 0),
-+	FACTOR_FLAGS(CLK_TOP_UNIVPLL_D5_D2, "univpll_d5_d2", "univpll", 1, 10, 0),
-+	FACTOR_FLAGS(CLK_TOP_UNIVPLL_D5_D4, "univpll_d5_d4", "univpll", 1, 20, 0),
-+	FACTOR_FLAGS(CLK_TOP_UNIVPLL_D6, "univpll_d6", "univpll", 1, 6, 0),
-+	FACTOR_FLAGS(CLK_TOP_UNIVPLL_D6_D16, "univpll_d6_d16", "univpll", 1, 96, 0),
-+	FACTOR_FLAGS(CLK_TOP_UNIVPLL_D6_D2, "univpll_d6_d2", "univpll", 1, 12, 0),
-+	FACTOR_FLAGS(CLK_TOP_UNIVPLL_D6_D4, "univpll_d6_d4", "univpll", 1, 24, 0),
-+	FACTOR_FLAGS(CLK_TOP_UNIVPLL_D6_D8, "univpll_d6_d8", "univpll", 1, 48, 0),
-+	FACTOR_FLAGS(CLK_TOP_UNIVPLL_D7, "univpll_d7", "univpll", 1, 7, 0),
-+	FACTOR(CLK_TOP_OSC_D10, "osc_d10", "ulposc", 1, 10),
-+	FACTOR(CLK_TOP_OSC_D16, "osc_d16", "ulposc", 1, 16),
-+	FACTOR(CLK_TOP_OSC_D2, "osc_d2", "ulposc", 1, 2),
-+	FACTOR(CLK_TOP_OSC_D4, "osc_d4", "ulposc", 1, 4),
-+	FACTOR(CLK_TOP_OSC_D7, "osc_d7", "ulposc", 1, 7),
-+	FACTOR(CLK_TOP_OSC_D8, "osc_d8", "ulposc", 1, 8),
-+};
-+
-+static const char * const axi_parents[] = {
-+	"clk26m",
-+	"mainpll_d4_d4",
-+	"mainpll_d7_d2",
-+	"mainpll_d4_d2",
-+	"mainpll_d5_d2",
-+	"mainpll_d6_d2",
-+	"osc_d4",
-+};
-+
-+static const char * const ufs_hd_haxi_parents[] = {
-+	"clk13m",
-+	"mainpll_d4_d8",
-+	"mainpll_d7_d4",
-+	"mainpll_d4_d4",
-+	"mainpll_d5_d4",
-+	"mainpll_d6_d4",
-+	"osc_d8",
-+};
-+
-+static const char * const bus_aximem_parents[] = {
-+	"clk26m",
-+	"mainpll_d7_d2",
-+	"mainpll_d5_d2",
-+	"mainpll_d4_d2",
-+	"mainpll_d6",
-+};
-+
-+static const char * const disp_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d2",
-+	"mainpll_d5_d2",
-+	"mmpll_d6_d2",
-+	"univpll_d5_d2",
-+	"univpll_d4_d2",
-+	"mmpll_d7",
-+	"univpll_d6",
-+	"mainpll_d5",
-+	"mainpll_d4",
-+	"tvdpll",
-+	"univpll_d4",
-+	"mmpll_d4",
-+	"mmpll_d5_d2",
-+};
-+
-+static const char * const mdp_parents[] = {
-+	"clk26m",
-+	"mainpll_d5_d2",
-+	"mmpll_d6_d2",
-+	"mainpll_d4_d2",
-+	"mmpll_d4_d2",
-+	"mainpll_d6",
-+	"univpll_d6",
-+	"mainpll_d5",
-+	"mainpll_d4",
-+	"tvdpll",
-+	"univpll_d4",
-+	"mmpll_d4",
-+	"mmpll_d5_d2",
-+};
-+
-+static const char * const mminfra_parents[] = {
-+	"clk26m",
-+	"osc_d2",
-+	"mainpll_d5_d2",
-+	"mmpll_d6_d2",
-+	"mainpll_d4_d2",
-+	"mmpll_d4_d2",
-+	"univpll_d6",
-+	"mainpll_d5",
-+	"univpll_d5",
-+	"mainpll_d4",
-+	"univpll_d4",
-+	"mmpll_d4",
-+	"mmpll_d5_d2",
-+};
-+
-+static const char * const mmup_parents[] = {
-+	"clk26m",
-+	"mainpll_d5_d2",
-+	"mmpll_d4_d2",
-+	"univpll_d4",
-+	"mmpll_d4",
-+	"mainpll_d3",
-+};
-+
-+static const char * const dsp_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d2",
-+	"univpll_d4_d2",
-+	"univpll_d5",
-+	"univpll_d4",
-+	"mmpll_d4",
-+	"mainpll_d3",
-+	"univpll_d3",
-+};
-+
-+static const char * const dsp1_3_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d2",
-+	"mainpll_d4_d2",
-+	"univpll_d5",
-+	"mmpll_d5",
-+	"univpll_d4",
-+	"mainpll_d3",
-+	"univpll_d3",
-+};
-+
-+static const char * const dsp4_6_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d2",
-+	"univpll_d4_d2",
-+	"mainpll_d4",
-+	"univpll_d4",
-+	"mmpll_d4",
-+	"mainpll_d3",
-+	"univpll_d3",
-+};
-+
-+static const char * const ipu_if_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d2",
-+	"univpll_d5_d2",
-+	"mainpll_d4_d2",
-+	"mainpll_d6",
-+	"univpll_d5",
-+	"univpll_d4",
-+	"mmpll_d4",
-+};
-+
-+static const char * const mfg_ref_parents[] = {
-+	"clk26m",
-+	"univpll_d6",
-+	"mainpll_d5_d2",
-+};
-+
-+static const char * const camtg_parents[] = {
-+	"clk26m",
-+	"univpll_192m_d8",
-+	"univpll_d6_d8",
-+	"osc_d10",
-+	"univpll_d6_d16",
-+	"clk13m",
-+	"univpll_192m_d16",
-+	"univpll_192m_d32",
-+	"univpll_192m_d10",
-+};
-+
-+static const char * const uart_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d8",
-+};
-+
-+static const char * const spi_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d2",
-+	"mainpll_d6_d2",
-+	"univpll_d4_d4",
-+	"mainpll_d4_d4",
-+	"univpll_d5_d4",
-+	"univpll_d6_d4",
-+	"mainpll_d7_d4",
-+};
-+
-+static const char * const msdc50_0_hclk_parents[] = {
-+	"clk26m",
-+	"mainpll_d4_d2",
-+	"mainpll_d6_d2",
-+};
-+
-+static const char * const msdc_macro_parents[] = {
-+	"clk26m",
-+	"msdcpll",
-+	"univpll_d4_d2",
-+};
-+
-+static const char * const msdc30_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d2",
-+	"mainpll_d6_d2",
-+	"mainpll_d7_d2",
-+	"msdcpll_d2",
-+};
-+
-+static const char * const audio_parents[] = {
-+	"clk26m",
-+	"mainpll_d5_d8",
-+	"mainpll_d7_d8",
-+	"mainpll_d4_d16",
-+};
-+
-+static const char * const aud_intbus_parents[] = {
-+	"clk26m",
-+	"mainpll_d4_d4",
-+	"mainpll_d7_d4",
-+};
-+
-+static const char * const pwrap_ulposc_parents[] = {
-+	"osc_d10",
-+	"clk26m",
-+	"osc_d4",
-+	"osc_d7",
-+	"osc_d8",
-+	"osc_d16",
-+};
-+
-+static const char * const atb_parents[] = {
-+	"clk26m",
-+	"mainpll_d4_d2",
-+	"mainpll_d5_d2",
-+};
-+
-+static const char * const dp_parents[] = {
-+	"clk26m",
-+	"tvdpll_d2",
-+	"tvdpll_d4",
-+	"tvdpll_d8",
-+	"tvdpll_d16",
-+};
-+
-+static const char * const disp_pwm_parents[] = {
-+	"clk26m",
-+	"univpll_d6_d4",
-+	"osc_d2",
-+	"osc_d4",
-+	"osc_d16",
-+	"univpll_d5_d4",
-+	"mainpll_d4_d4",
-+};
-+
-+static const char * const usb_parents[] = {
-+	"clk26m",
-+	"univpll_d5_d4",
-+	"univpll_d6_d4",
-+	"univpll_d5_d2",
-+};
-+
-+static const char * const i2c_parents[] = {
-+	"clk26m",
-+	"mainpll_d4_d8",
-+	"univpll_d5_d4",
-+	"mainpll_d4_d4",
-+};
-+
-+static const char * const seninf_parents[] = {
-+	"clk26m",
-+	"osc_d2",
-+	"univpll_d6_d2",
-+	"mainpll_d4_d2",
-+	"univpll_d4_d2",
-+	"univpll_d7",
-+	"mmpll_d6",
-+	"univpll_d5",
-+};
-+
-+static const char * const dxcc_parents[] = {
-+	"clk26m",
-+	"mainpll_d4_d2",
-+	"mainpll_d4_d4",
-+	"mainpll_d4_d8",
-+};
-+
-+static const char * const aud_engen1_parents[] = {
-+	"clk26m",
-+	"apll1_d2",
-+	"apll1_d4",
-+	"apll1_d8",
-+};
-+
-+static const char * const aud_engen2_parents[] = {
-+	"clk26m",
-+	"apll2_d2",
-+	"apll2_d4",
-+	"apll2_d8",
-+};
-+
-+static const char * const aes_ufsfde_parents[] = {
-+	"clk26m",
-+	"mainpll_d4",
-+	"mainpll_d4_d2",
-+	"mainpll_d6",
-+	"mainpll_d4_d4",
-+	"univpll_d4_d2",
-+	"univpll_d6",
-+};
-+
-+static const char * const ufs_parents[] = {
-+	"clk26m",
-+	"mainpll_d4_d4",
-+	"mainpll_d4_d8",
-+	"univpll_d4_d4",
-+	"mainpll_d6_d2",
-+	"mainpll_d5_d2",
-+	"msdcpll_d2",
-+	"univpll_d6_d2",
-+};
-+
-+static const char * const ufs_mbist_parents[] = {
-+	"clk26m",
-+	"mainpll_d4_d2",
-+	"univpll_d4_d2",
-+	"tvdpll_d2",
-+};
-+
-+static const char * const pextp_mbist_parents[] = {
-+	"clk26m",
-+	"mmpll_d6_d2",
-+	"mainpll_d9",
-+	"univpll_d5_d2",
-+};
-+
-+static const char * const aud_1_parents[] = {
-+	"clk26m",
-+	"apll1",
-+};
-+
-+static const char * const venc_parents[] = {
-+	"clk26m",
-+	"mmpll_d4_d2",
-+	"mainpll_d6",
-+	"univpll_d4_d2",
-+	"mainpll_d4_d2",
-+	"univpll_d6",
-+	"mmpll_d6",
-+	"mainpll_d5_d2",
-+	"mainpll_d6_d2",
-+	"mmpll_d9",
-+	"mmpll_d4",
-+	"mainpll_d4",
-+	"univpll_d4",
-+	"univpll_d5",
-+	"univpll_d5_d2",
-+	"mainpll_d5",
-+};
-+
-+static const char * const aud_2_parents[] = {
-+	"clk26m",
-+	"apll2",
-+};
-+
-+static const char * const adsp_parents[] = {
-+	"clk26m",
-+	"mainpll_d6",
-+	"mainpll_d5_d2",
-+	"univpll_d4_d4",
-+	"univpll_d4",
-+	"univpll_d6",
-+	"ulposc",
-+	"adsppll",
-+};
-+
-+static const char * const dpmaif_main_parents[] = {
-+	"clk26m",
-+	"mainpll_d5",
-+	"univpll_d6",
-+	"univpll_d4_d4",
-+	"mainpll_d6",
-+	"mainpll_d4_d2",
-+	"univpll_d4_d2",
-+};
-+
-+static const char * const vdec_parents[] = {
-+	"clk26m",
-+	"univpll_192m_d2",
-+	"univpll_d5_d4",
-+	"mainpll_d5",
-+	"mainpll_d5_d2",
-+	"mmpll_d6_d2",
-+	"mainpll_d4_d2",
-+	"univpll_d5_d2",
-+	"univpll_d7",
-+	"mmpll_d7",
-+	"mmpll_d6",
-+	"univpll_d6",
-+	"tvdpll",
-+	"imgpll_d2",
-+	"mmpll_d4_d2",
-+};
-+
-+static const char * const pwm_parents[] = {
-+	"clk26m",
-+	"univpll_d4_d8",
-+};
-+
-+static const char * const audio_h_parents[] = {
-+	"clk26m",
-+	"univpll_d7",
-+	"apll1",
-+	"apll2",
-+};
-+
-+static const char * const mcupm_parents[] = {
-+	"clk26m",
-+	"mainpll_d5_d2",
-+	"mainpll_d6_d2",
-+};
-+
-+static const char * const spmi_mst_parents[] = {
-+	"clk26m",
-+	"clk13m",
-+	"osc_d8",
-+	"osc_d10",
-+	"osc_d16",
-+	"osc_d7",
-+	"clk32k",
-+	"mainpll_d7_d8",
-+	"mainpll_d6_d8",
-+	"mainpll_d5_d8",
-+};
-+
-+static const char * const tl_parents[] = {
-+	"clk26m",
-+	"univpll_d5_d4",
-+	"mainpll_d4_d4",
-+};
-+
-+static const char * const mem_sub_parents[] = {
-+	"clk26m",
-+	"univpll_d4_d4",
-+	"osc_d2",
-+	"mainpll_d5_d2",
-+	"mainpll_d4_d2",
-+	"mainpll_d6",
-+	"mmpll_d7",
-+	"mainpll_d5",
-+	"univpll_d5",
-+	"mainpll_d4",
-+	"univpll_d4",
-+};
-+
-+static const char * const hf_fmem_parents[] = {
-+	"clk26m",
-+	"univpll_d4_d4",
-+	"mainpll_d5_d2",
-+	"mainpll_d4_d2",
-+	"mainpll_d6",
-+	"univpll_d6",
-+	"univpll_d5",
-+	"mainpll_d4",
-+};
-+
-+static const char * const aes_msdcfde_parents[] = {
-+	"clk26m",
-+	"mainpll_d4_d2",
-+	"mainpll_d6",
-+	"mainpll_d4_d4",
-+	"univpll_d4_d2",
-+	"univpll_d6",
-+};
-+
-+static const char * const dsi_occ_parents[] = {
-+	"clk26m",
-+	"mainpll_d6_d2",
-+	"univpll_d5_d2",
-+	"univpll_d4_d2",
-+};
-+
-+static const char * const dptx_parents[] = {
-+	"clk26m",
-+	"mainpll_d7_d4",
-+	"mainpll_d7_d2",
-+};
-+
-+static const char * const ccu_ahb_parents[] = {
-+	"clk26m",
-+	"osc_d2",
-+	"tvdpll",
-+	"mainpll_d4",
-+	"univpll_d5",
-+	"univpll_d6",
-+	"univpll_d4_d2",
-+	"mainpll_d4_d2",
-+};
-+
-+static const char * const ap2conn_host_parents[] = {
-+	"clk26m",
-+	"mainpll_d7_d4",
-+};
-+
-+static const char * const img1_parents[] = {
-+	"clk26m",
-+	"imgpll_d2",
-+	"univpll_d4",
-+	"mainpll_d4",
-+	"mmpll_d6",
-+	"univpll_d6",
-+	"mmpll_d7",
-+	"mmpll_d4_d2",
-+	"univpll_d4_d2",
-+	"mainpll_d4_d2",
-+	"imgpll_d5",
-+	"mmpll_d6_d2",
-+};
-+
-+static const char * const ipe_parents[] = {
-+	"clk26m",
-+	"imgpll_d2",
-+	"mainpll_d4",
-+	"mmpll_d6",
-+	"univpll_d6",
-+	"mainpll_d6",
-+	"mmpll_d4_d2",
-+	"univpll_d4_d2",
-+	"mainpll_d4_d2",
-+	"mmpll_d6_d2",
-+};
-+
-+static const char * const cam_parents[] = {
-+	"clk26m",
-+	"mainpll_d4",
-+	"mmpll_d4",
-+	"univpll_d4",
-+	"mmpll_d6",
-+	"univpll_d6",
-+	"mmpll_d7",
-+	"univpll_d4_d2",
-+	"mainpll_d4_d2",
-+	"osc_d2",
-+};
-+
-+static const char * const ccusys_parents[] = {
-+	"clk26m",
-+	"osc_d2",
-+	"mmpll_d6",
-+	"mainpll_d4",
-+	"univpll_d5",
-+	"univpll_d6",
-+	"univpll_d4_d2",
-+	"mainpll_d4_d2",
-+};
-+
-+static const char * const camtm_parents[] = {
-+	"clk26m",
-+	"osc_d2",
-+	"univpll_d6_d2",
-+	"univpll_d6_d4",
-+};
-+
-+static const char * const sflash_parents[] = {
-+	"clk26m",
-+	"mainpll_d7_d8",
-+	"univpll_d6_d8",
-+};
-+
-+static const char * const mcu_acp_parents[] = {
-+	"clk26m",
-+	"mainpll_d7_d2",
-+	"mmpll_d5_d2",
-+	"mmpll_d7",
-+	"mainpll_d4",
-+	"univpll_d4",
-+};
-+
-+/* mfgpll and mfgscpll are in the PLL controllers of the GPU subsystem */
-+static const char * const mfg_0_parents[] = {
-+	"mfg_ref_sel",
-+	"mfgpll",
-+};
-+
-+static const char * const mfg_1_parents[] = {
-+	"mfgsc_ref_sel",
-+	"mfgscpll",
-+};
-+
-+static const char * const apll_i2s_mck_parents[] = {
-+	"aud_1_sel",
-+	"aud_2_sel",
-+};
-+
-+/*
-+ * Bus muxes and the muxes of blocks run by firmware (co-processors, secure
-+ * world) are registered without their gate, so that Linux never turns them off.
-+ */
-+static const struct mtk_mux top_muxes[] = {
-+	/* peripheral bus */
-+	MUX_CLR_SET_UPD(CLK_TOP_PERI_HD_FAXI, "peri_hd_faxi_sel", axi_parents, CLK_CFG_0,
-+			CLK_CFG_0_SET, CLK_CFG_0_CLR, 8, 3, CLK_CFG_UPDATE_0, 1),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_UFS_HD_HAXI, "ufs_hd_haxi_sel",
-+			     ufs_hd_haxi_parents, CLK_CFG_0, CLK_CFG_0_SET, CLK_CFG_0_CLR,
-+			     16, 3, 23, CLK_CFG_UPDATE_0, 2),
-+	/* main bus */
-+	MUX_CLR_SET_UPD(CLK_TOP_BUS_AXIMEM, "bus_aximem_sel", bus_aximem_parents, CLK_CFG_0,
-+			CLK_CFG_0_SET, CLK_CFG_0_CLR, 24, 3, CLK_CFG_UPDATE_0, 3),
-+	/* main bus */
-+	MUX_CLR_SET_UPD(CLK_TOP_AXI, "axi_sel", axi_parents, CLK_CFG_0, CLK_CFG_0_SET,
-+			CLK_CFG_0_CLR, 0, 3, CLK_CFG_UPDATE_0, 0),
-+	/*
-+	 * tvdpll is the DisplayPort pixel PLL: do not let the muxes that take
-+	 * it directly change its rate.
-+	 */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_DISP0, "disp0_sel", disp_parents,
-+				   CLK_CFG_1, CLK_CFG_1_SET, CLK_CFG_1_CLR,
-+				   0, 4, 7, CLK_CFG_UPDATE_0, 4, 0),
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_DISP1, "disp1_sel", disp_parents,
-+				   CLK_CFG_1, CLK_CFG_1_SET, CLK_CFG_1_CLR,
-+				   8, 4, 15, CLK_CFG_UPDATE_0, 5, 0),
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_MDP0, "mdp0_sel", mdp_parents,
-+				   CLK_CFG_1, CLK_CFG_1_SET, CLK_CFG_1_CLR,
-+				   16, 4, 23, CLK_CFG_UPDATE_0, 6, 0),
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_MDP1, "mdp1_sel", mdp_parents,
-+				   CLK_CFG_1, CLK_CFG_1_SET, CLK_CFG_1_CLR,
-+				   24, 4, 31, CLK_CFG_UPDATE_0, 7, 0),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_MMINFRA, "mminfra_sel", mminfra_parents, CLK_CFG_2,
-+			     CLK_CFG_2_SET, CLK_CFG_2_CLR, 0, 4, 7, CLK_CFG_UPDATE_0, 8),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_MMUP, "mmup_sel", mmup_parents, CLK_CFG_2,
-+			     CLK_CFG_2_SET, CLK_CFG_2_CLR, 8, 3, 15, CLK_CFG_UPDATE_0, 9),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DSP, "dsp_sel", dsp_parents, CLK_CFG_2,
-+			     CLK_CFG_2_SET, CLK_CFG_2_CLR, 16, 3, 23, CLK_CFG_UPDATE_0, 10),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DSP1, "dsp1_sel", dsp1_3_parents, CLK_CFG_2,
-+			     CLK_CFG_2_SET, CLK_CFG_2_CLR, 24, 3, 31, CLK_CFG_UPDATE_0, 11),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DSP2, "dsp2_sel", dsp1_3_parents, CLK_CFG_3,
-+			     CLK_CFG_3_SET, CLK_CFG_3_CLR, 0, 3, 7, CLK_CFG_UPDATE_0, 12),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DSP3, "dsp3_sel", dsp1_3_parents, CLK_CFG_3,
-+			     CLK_CFG_3_SET, CLK_CFG_3_CLR, 8, 3, 15, CLK_CFG_UPDATE_0, 13),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DSP4, "dsp4_sel", dsp4_6_parents, CLK_CFG_3,
-+			     CLK_CFG_3_SET, CLK_CFG_3_CLR, 16, 3, 23, CLK_CFG_UPDATE_0, 14),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DSP5, "dsp5_sel", dsp4_6_parents, CLK_CFG_3,
-+			     CLK_CFG_3_SET, CLK_CFG_3_CLR, 24, 3, 31, CLK_CFG_UPDATE_0, 15),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DSP6, "dsp6_sel", dsp4_6_parents, CLK_CFG_4,
-+			     CLK_CFG_4_SET, CLK_CFG_4_CLR, 0, 3, 7, CLK_CFG_UPDATE_0, 16),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DSP7, "dsp7_sel", dsp_parents, CLK_CFG_4,
-+			     CLK_CFG_4_SET, CLK_CFG_4_CLR, 8, 3, 15, CLK_CFG_UPDATE_0, 17),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_IPU_IF, "ipu_if_sel", ipu_if_parents,
-+			     CLK_CFG_4, CLK_CFG_4_SET, CLK_CFG_4_CLR, 16, 3, 23,
-+			     CLK_CFG_UPDATE_0, 18),
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_MFG_REF, "mfg_ref_sel", mfg_ref_parents,
-+				   CLK_CFG_4, CLK_CFG_4_SET, CLK_CFG_4_CLR, 24, 2, 31,
-+				   CLK_CFG_UPDATE_0, 19, 0),
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_MFGSC_REF, "mfgsc_ref_sel",
-+				   mfg_ref_parents, CLK_CFG_5, CLK_CFG_5_SET, CLK_CFG_5_CLR, 0,
-+				   2, 7, CLK_CFG_UPDATE_0, 20, 0),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_CAMTG, "camtg_sel", camtg_parents,
-+			     CLK_CFG_5, CLK_CFG_5_SET, CLK_CFG_5_CLR, 8, 4, 15,
-+			     CLK_CFG_UPDATE_0, 21),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_CAMTG2, "camtg2_sel", camtg_parents,
-+			     CLK_CFG_5, CLK_CFG_5_SET, CLK_CFG_5_CLR, 16, 4, 23,
-+			     CLK_CFG_UPDATE_0, 22),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_CAMTG3, "camtg3_sel", camtg_parents,
-+			     CLK_CFG_5, CLK_CFG_5_SET, CLK_CFG_5_CLR, 24, 4, 31,
-+			     CLK_CFG_UPDATE_0, 23),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_CAMTG4, "camtg4_sel", camtg_parents,
-+			     CLK_CFG_6, CLK_CFG_6_SET, CLK_CFG_6_CLR, 0, 4, 7,
-+			     CLK_CFG_UPDATE_0, 24),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_CAMTG5, "camtg5_sel", camtg_parents,
-+			     CLK_CFG_6, CLK_CFG_6_SET, CLK_CFG_6_CLR, 8, 4, 15,
-+			     CLK_CFG_UPDATE_0, 25),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_CAMTG6, "camtg6_sel", camtg_parents,
-+			     CLK_CFG_6, CLK_CFG_6_SET, CLK_CFG_6_CLR, 16, 4, 23,
-+			     CLK_CFG_UPDATE_0, 26),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_CAMTG7, "camtg7_sel", camtg_parents,
-+			     CLK_CFG_6, CLK_CFG_6_SET, CLK_CFG_6_CLR, 24, 4, 31,
-+			     CLK_CFG_UPDATE_0, 27),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_CAMTG8, "camtg8_sel", camtg_parents,
-+			     CLK_CFG_7, CLK_CFG_7_SET, CLK_CFG_7_CLR, 0, 4, 7,
-+			     CLK_CFG_UPDATE_0, 28),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_UART, "uart_sel", uart_parents, CLK_CFG_7,
-+			     CLK_CFG_7_SET, CLK_CFG_7_CLR, 8, 1, 15, CLK_CFG_UPDATE_0, 29),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_SPI, "spi_sel", spi_parents, CLK_CFG_7,
-+			     CLK_CFG_7_SET, CLK_CFG_7_CLR, 16, 3, 23, CLK_CFG_UPDATE_0, 30),
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_MSDC50_0_HCLK, "msdc50_0_hclk_sel",
-+				   msdc50_0_hclk_parents, CLK_CFG_7, CLK_CFG_7_SET, CLK_CFG_7_CLR,
-+				   24, 2, 31, CLK_CFG_UPDATE_1, 0, 0),
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_MSDC_MACRO, "msdc_macro_sel",
-+				   msdc_macro_parents, CLK_CFG_8, CLK_CFG_8_SET, CLK_CFG_8_CLR, 0,
-+				   2, 7, CLK_CFG_UPDATE_1, 1, 0),
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_MSDC30_1, "msdc30_1_sel", msdc30_parents,
-+				   CLK_CFG_8, CLK_CFG_8_SET, CLK_CFG_8_CLR, 8, 3, 15,
-+				   CLK_CFG_UPDATE_1, 2, 0),
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_MSDC30_2, "msdc30_2_sel", msdc30_parents,
-+				   CLK_CFG_8, CLK_CFG_8_SET, CLK_CFG_8_CLR, 16, 3, 23,
-+				   CLK_CFG_UPDATE_1, 3, 0),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_AUDIO, "audio_sel", audio_parents,
-+			     CLK_CFG_8, CLK_CFG_8_SET, CLK_CFG_8_CLR, 24, 2, 31,
-+			     CLK_CFG_UPDATE_1, 4),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_AUD_INTBUS, "aud_intbus_sel",
-+			     aud_intbus_parents, CLK_CFG_9, CLK_CFG_9_SET, CLK_CFG_9_CLR, 0,
-+			     2, 7, CLK_CFG_UPDATE_1, 5),
-+	/* PMIF, also used by the co-processors */
-+	MUX_CLR_SET_UPD(CLK_TOP_PWRAP_ULPOSC, "pwrap_ulposc_sel", pwrap_ulposc_parents, CLK_CFG_9,
-+			CLK_CFG_9_SET, CLK_CFG_9_CLR, 8, 3, CLK_CFG_UPDATE_1, 6),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_ATB, "atb_sel", atb_parents, CLK_CFG_9,
-+			     CLK_CFG_9_SET, CLK_CFG_9_CLR, 16, 2, 23, CLK_CFG_UPDATE_1, 7),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DP, "dp_sel", dp_parents, CLK_CFG_9,
-+			     CLK_CFG_9_SET, CLK_CFG_9_CLR, 24, 3, 31, CLK_CFG_UPDATE_1, 8),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DISP_PWM, "disp_pwm_sel", disp_pwm_parents,
-+			     CLK_CFG_10, CLK_CFG_10_SET, CLK_CFG_10_CLR, 0, 3, 7,
-+			     CLK_CFG_UPDATE_1, 9),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_USB_TOP, "usb_top_sel", usb_parents,
-+			     CLK_CFG_10, CLK_CFG_10_SET, CLK_CFG_10_CLR, 8, 2, 15,
-+			     CLK_CFG_UPDATE_1, 10),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_SSUSB_XHCI, "ssusb_xhci_sel",
-+			     usb_parents, CLK_CFG_10, CLK_CFG_10_SET, CLK_CFG_10_CLR,
-+			     16, 2, 23, CLK_CFG_UPDATE_1, 11),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_USB_TOP_1P, "usb_top_1p_sel",
-+			     usb_parents, CLK_CFG_10, CLK_CFG_10_SET, CLK_CFG_10_CLR,
-+			     24, 2, 31, CLK_CFG_UPDATE_1, 12),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_SSUSB_XHCI_1P, "ssusb_xhci_1p_sel",
-+			     usb_parents, CLK_CFG_11, CLK_CFG_11_SET,
-+			     CLK_CFG_11_CLR, 0, 2, 7, CLK_CFG_UPDATE_1, 13),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_I2C, "i2c_sel", i2c_parents, CLK_CFG_11,
-+			     CLK_CFG_11_SET, CLK_CFG_11_CLR, 8, 2, 15, CLK_CFG_UPDATE_1, 14),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_SENINF, "seninf_sel", seninf_parents,
-+			     CLK_CFG_11, CLK_CFG_11_SET, CLK_CFG_11_CLR, 16, 3, 23,
-+			     CLK_CFG_UPDATE_1, 15),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_SENINF1, "seninf1_sel", seninf_parents,
-+			     CLK_CFG_11, CLK_CFG_11_SET, CLK_CFG_11_CLR, 24, 3, 31,
-+			     CLK_CFG_UPDATE_1, 16),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_SENINF2, "seninf2_sel", seninf_parents,
-+			     CLK_CFG_12, CLK_CFG_12_SET, CLK_CFG_12_CLR, 0, 3, 7,
-+			     CLK_CFG_UPDATE_1, 17),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_SENINF3, "seninf3_sel", seninf_parents,
-+			     CLK_CFG_12, CLK_CFG_12_SET, CLK_CFG_12_CLR, 8, 3, 15,
-+			     CLK_CFG_UPDATE_1, 18),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_SENINF4, "seninf4_sel", seninf_parents,
-+			     CLK_CFG_12, CLK_CFG_12_SET, CLK_CFG_12_CLR, 16, 3, 23,
-+			     CLK_CFG_UPDATE_1, 19),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_SENINF5, "seninf5_sel", seninf_parents,
-+			     CLK_CFG_12, CLK_CFG_12_SET, CLK_CFG_12_CLR, 24, 3, 31,
-+			     CLK_CFG_UPDATE_1, 20),
-+	/* crypto engine, used by the secure world */
-+	MUX_CLR_SET_UPD(CLK_TOP_DXCC, "dxcc_sel", dxcc_parents, CLK_CFG_13, CLK_CFG_13_SET,
-+			CLK_CFG_13_CLR, 0, 2, CLK_CFG_UPDATE_1, 21),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_AUD_ENGEN1, "aud_engen1_sel",
-+			     aud_engen1_parents, CLK_CFG_13, CLK_CFG_13_SET, CLK_CFG_13_CLR,
-+			     8, 2, 15, CLK_CFG_UPDATE_1, 22),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_AUD_ENGEN2, "aud_engen2_sel",
-+			     aud_engen2_parents, CLK_CFG_13, CLK_CFG_13_SET, CLK_CFG_13_CLR,
-+			     16, 2, 23, CLK_CFG_UPDATE_1, 23),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_AES_UFSFDE, "aes_ufsfde_sel",
-+			     aes_ufsfde_parents, CLK_CFG_13, CLK_CFG_13_SET, CLK_CFG_13_CLR,
-+			     24, 3, 31, CLK_CFG_UPDATE_1, 24),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_UFS, "ufs_sel", ufs_parents, CLK_CFG_14,
-+			     CLK_CFG_14_SET, CLK_CFG_14_CLR, 0, 3, 7, CLK_CFG_UPDATE_1, 25),
-+	/* tvdpll_d2 is a parent: no rate propagation, as for disp0_sel */
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_UFS_MBIST, "ufs_mbist_sel",
-+				   ufs_mbist_parents, CLK_CFG_14, CLK_CFG_14_SET,
-+				   CLK_CFG_14_CLR, 8, 2, 15, CLK_CFG_UPDATE_1, 26, 0),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_PEXTP_MBIST, "pextp_mbist_sel",
-+			     pextp_mbist_parents, CLK_CFG_14, CLK_CFG_14_SET, CLK_CFG_14_CLR,
-+			     16, 2, 23, CLK_CFG_UPDATE_1, 27),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_AUD_1, "aud_1_sel", aud_1_parents,
-+			     CLK_CFG_14, CLK_CFG_14_SET, CLK_CFG_14_CLR, 24, 1, 31,
-+			     CLK_CFG_UPDATE_1, 28),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_VENC, "venc_sel", venc_parents, CLK_CFG_15,
-+			     CLK_CFG_15_SET, CLK_CFG_15_CLR, 24, 4, 31, CLK_CFG_UPDATE_2, 1),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_AUD_2, "aud_2_sel", aud_2_parents,
-+			     CLK_CFG_15, CLK_CFG_15_SET, CLK_CFG_15_CLR, 0, 1, 7,
-+			     CLK_CFG_UPDATE_1, 29),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_ADSP, "adsp_sel", adsp_parents, CLK_CFG_15,
-+			     CLK_CFG_15_SET, CLK_CFG_15_CLR, 8, 3, 15, CLK_CFG_UPDATE_1, 30),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DPMAIF_MAIN, "dpmaif_main_sel",
-+			     dpmaif_main_parents, CLK_CFG_15, CLK_CFG_15_SET, CLK_CFG_15_CLR,
-+			     16, 3, 23, CLK_CFG_UPDATE_2, 0),
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_VDEC, "vdec_sel", vdec_parents,
-+				   CLK_CFG_16, CLK_CFG_16_SET, CLK_CFG_16_CLR,
-+				   0, 4, 7, CLK_CFG_UPDATE_2, 2, 0),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_PWM, "pwm_sel", pwm_parents, CLK_CFG_16,
-+			     CLK_CFG_16_SET, CLK_CFG_16_CLR, 8, 1, 15, CLK_CFG_UPDATE_2, 3),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_AUDIO_H, "audio_h_sel", audio_h_parents,
-+			     CLK_CFG_16, CLK_CFG_16_SET, CLK_CFG_16_CLR, 16, 2, 23,
-+			     CLK_CFG_UPDATE_2, 4),
-+	/* MCUPM, CPU power management co-processor */
-+	MUX_CLR_SET_UPD(CLK_TOP_MCUPM, "mcupm_sel", mcupm_parents, CLK_CFG_16, CLK_CFG_16_SET,
-+			CLK_CFG_16_CLR, 24, 2, CLK_CFG_UPDATE_2, 5),
-+	/* SPMI, also used by the co-processors */
-+	MUX_CLR_SET_UPD(CLK_TOP_SPMI_P_MST, "spmi_p_mst_sel", spmi_mst_parents, CLK_CFG_17,
-+			CLK_CFG_17_SET, CLK_CFG_17_CLR, 0, 4, CLK_CFG_UPDATE_2, 6),
-+	/* SPMI, also used by the co-processors */
-+	MUX_CLR_SET_UPD(CLK_TOP_SPMI_M_MST, "spmi_m_mst_sel", spmi_mst_parents, CLK_CFG_17,
-+			CLK_CFG_17_SET, CLK_CFG_17_CLR, 8, 4, CLK_CFG_UPDATE_2, 7),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_TL, "tl_sel", tl_parents, CLK_CFG_17,
-+			     CLK_CFG_17_SET, CLK_CFG_17_CLR, 16, 2, 23, CLK_CFG_UPDATE_2, 8),
-+	/* memory subsystem */
-+	MUX_CLR_SET_UPD(CLK_TOP_MEM_SUB, "mem_sub_sel", mem_sub_parents, CLK_CFG_17, CLK_CFG_17_SET,
-+			CLK_CFG_17_CLR, 24, 4, CLK_CFG_UPDATE_2, 9),
-+	/* peripheral memory path */
-+	MUX_CLR_SET_UPD(CLK_TOP_PERI_HF_FMEM, "peri_hf_fmem_sel", hf_fmem_parents, CLK_CFG_18,
-+			CLK_CFG_18_SET, CLK_CFG_18_CLR, 0, 3, CLK_CFG_UPDATE_2, 10),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_UFS_HF_FMEM, "ufs_hf_fmem_sel",
-+			     hf_fmem_parents, CLK_CFG_18, CLK_CFG_18_SET, CLK_CFG_18_CLR,
-+			     8, 3, 15, CLK_CFG_UPDATE_2, 11),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_AES_MSDCFDE, "aes_msdcfde_sel",
-+			     aes_msdcfde_parents, CLK_CFG_18, CLK_CFG_18_SET, CLK_CFG_18_CLR,
-+			     16, 3, 23, CLK_CFG_UPDATE_2, 12),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DSI_OCC, "dsi_occ_sel", dsi_occ_parents,
-+			     CLK_CFG_19, CLK_CFG_19_SET, CLK_CFG_19_CLR, 8, 2, 15,
-+			     CLK_CFG_UPDATE_2, 15),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_DPTX, "dptx_sel", dptx_parents, CLK_CFG_19,
-+			     CLK_CFG_19_SET, CLK_CFG_19_CLR, 16, 2, 23, CLK_CFG_UPDATE_2,
-+			     16),
-+	MUX_GATE_CLR_SET_UPD_FLAGS(CLK_TOP_CCU_AHB, "ccu_ahb_sel", ccu_ahb_parents,
-+				   CLK_CFG_19, CLK_CFG_19_SET, CLK_CFG_19_CLR,
-+				   24, 3, 31, CLK_CFG_UPDATE_2, 17, 0),
-+	/* AP to connectivity subsystem bus */
-+	MUX_CLR_SET_UPD(CLK_TOP_AP2CONN_HOST, "ap2conn_host_sel", ap2conn_host_parents,
-+			CLK_CFG_20, CLK_CFG_20_SET, CLK_CFG_20_CLR, 0, 1, CLK_CFG_UPDATE_2, 18),
-+	/*
-+	 * The gates of the image, IPE, camera and CCU muxes are driven through
-+	 * the hardware voter, which this driver does not support yet.
-+	 */
-+	MUX_CLR_SET_UPD(CLK_TOP_IMG1, "img1_sel", img1_parents, CLK_CFG_20,
-+			CLK_CFG_20_SET, CLK_CFG_20_CLR, 8, 4, CLK_CFG_UPDATE_2, 19),
-+	MUX_CLR_SET_UPD(CLK_TOP_IPE, "ipe_sel", ipe_parents, CLK_CFG_20,
-+			CLK_CFG_20_SET, CLK_CFG_20_CLR, 16, 4, CLK_CFG_UPDATE_2, 20),
-+	MUX_CLR_SET_UPD(CLK_TOP_CAM, "cam_sel", cam_parents, CLK_CFG_20,
-+			CLK_CFG_20_SET, CLK_CFG_20_CLR, 24, 4, CLK_CFG_UPDATE_2, 21),
-+	MUX_CLR_SET_UPD(CLK_TOP_CCUSYS, "ccusys_sel", ccusys_parents,
-+			CLK_CFG_21, CLK_CFG_21_SET, CLK_CFG_21_CLR, 0, 3,
-+			CLK_CFG_UPDATE_2, 22),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_CAMTM, "camtm_sel", camtm_parents,
-+			     CLK_CFG_21, CLK_CFG_21_SET, CLK_CFG_21_CLR, 8, 2, 15,
-+			     CLK_CFG_UPDATE_2, 23),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_SFLASH, "sflash_sel", sflash_parents,
-+			     CLK_CFG_21, CLK_CFG_21_SET, CLK_CFG_21_CLR, 16, 2, 23,
-+			     CLK_CFG_UPDATE_2, 24),
-+	/* CPU cluster accelerator coherency port */
-+	MUX_CLR_SET_UPD(CLK_TOP_MCU_ACP, "mcu_acp_sel", mcu_acp_parents, CLK_CFG_21,
-+			CLK_CFG_21_SET, CLK_CFG_21_CLR, 24, 3, CLK_CFG_UPDATE_2, 25),
-+	MUX_GATE_CLR_SET_UPD(CLK_TOP_TL_P1, "tl_p1_sel", tl_parents,
-+			     CLK_CFG_22, CLK_CFG_22_SET, CLK_CFG_22_CLR, 0, 2, 7,
-+			     CLK_CFG_UPDATE_2, 26),
-+	MUX_CLR_SET_UPD(CLK_TOP_MFG_SEL_0, "mfg_sel_0", mfg_0_parents,
-+			CLK_CFG_30, CLK_CFG_30_SET, CLK_CFG_30_CLR, 16, 1, 0, -1),
-+	MUX_CLR_SET_UPD(CLK_TOP_MFG_SEL_1, "mfg_sel_1", mfg_1_parents,
-+			CLK_CFG_30, CLK_CFG_30_SET, CLK_CFG_30_CLR, 17, 1, 0, -1),
-+};
-+
-+static const struct mtk_composite top_composites[] = {
-+	MUX(CLK_TOP_APLL_I2S0_MCK, "apll_i2s0_mck_sel", apll_i2s_mck_parents,
-+	    CLK_AUDDIV_0, 16, 1),
-+	MUX(CLK_TOP_APLL_I2S1_MCK, "apll_i2s1_mck_sel", apll_i2s_mck_parents,
-+	    CLK_AUDDIV_0, 17, 1),
-+	MUX(CLK_TOP_APLL_I2S2_MCK, "apll_i2s2_mck_sel", apll_i2s_mck_parents,
-+	    CLK_AUDDIV_0, 18, 1),
-+	MUX(CLK_TOP_APLL_I2S3_MCK, "apll_i2s3_mck_sel", apll_i2s_mck_parents,
-+	    CLK_AUDDIV_0, 19, 1),
-+	MUX(CLK_TOP_APLL_I2S4_MCK, "apll_i2s4_mck_sel", apll_i2s_mck_parents,
-+	    CLK_AUDDIV_0, 20, 1),
-+	MUX(CLK_TOP_APLL_I2S5_MCK, "apll_i2s5_mck_sel", apll_i2s_mck_parents,
-+	    CLK_AUDDIV_0, 21, 1),
-+	MUX(CLK_TOP_APLL_I2S6_MCK, "apll_i2s6_mck_sel", apll_i2s_mck_parents,
-+	    CLK_AUDDIV_0, 22, 1),
-+	MUX(CLK_TOP_APLL_I2S7_MCK, "apll_i2s7_mck_sel", apll_i2s_mck_parents,
-+	    CLK_AUDDIV_0, 23, 1),
-+	MUX(CLK_TOP_APLL_I2S8_MCK, "apll_i2s8_mck_sel", apll_i2s_mck_parents,
-+	    CLK_AUDDIV_0, 24, 1),
-+	MUX(CLK_TOP_APLL_I2S9_MCK, "apll_i2s9_mck_sel", apll_i2s_mck_parents,
-+	    CLK_AUDDIV_0, 25, 1),
-+	DIV_GATE(CLK_TOP_APLL12_DIV0, "apll12_div0", "apll_i2s0_mck_sel",
-+		 CLK_AUDDIV_0, 0, CLK_AUDDIV_2, 8, 0),
-+	DIV_GATE(CLK_TOP_APLL12_DIV1, "apll12_div1", "apll_i2s1_mck_sel",
-+		 CLK_AUDDIV_0, 1, CLK_AUDDIV_2, 8, 8),
-+	DIV_GATE(CLK_TOP_APLL12_DIV2, "apll12_div2", "apll_i2s2_mck_sel",
-+		 CLK_AUDDIV_0, 2, CLK_AUDDIV_2, 8, 16),
-+	DIV_GATE(CLK_TOP_APLL12_DIV3, "apll12_div3", "apll_i2s3_mck_sel",
-+		 CLK_AUDDIV_0, 3, CLK_AUDDIV_2, 8, 24),
-+	DIV_GATE(CLK_TOP_APLL12_DIV4, "apll12_div4", "apll_i2s4_mck_sel",
-+		 CLK_AUDDIV_0, 4, CLK_AUDDIV_3, 8, 0),
-+	DIV_GATE(CLK_TOP_APLL12_DIV5, "apll12_div5", "apll_i2s5_mck_sel",
-+		 CLK_AUDDIV_0, 6, CLK_AUDDIV_3, 8, 16),
-+	DIV_GATE(CLK_TOP_APLL12_DIV6, "apll12_div6", "apll_i2s6_mck_sel",
-+		 CLK_AUDDIV_0, 7, CLK_AUDDIV_3, 8, 24),
-+	DIV_GATE(CLK_TOP_APLL12_DIV7, "apll12_div7", "apll_i2s7_mck_sel",
-+		 CLK_AUDDIV_0, 8, CLK_AUDDIV_4, 8, 0),
-+	DIV_GATE(CLK_TOP_APLL12_DIV8, "apll12_div8", "apll_i2s8_mck_sel",
-+		 CLK_AUDDIV_0, 9, CLK_AUDDIV_4, 8, 8),
-+	DIV_GATE(CLK_TOP_APLL12_DIV9, "apll12_div9", "apll_i2s9_mck_sel",
-+		 CLK_AUDDIV_0, 10, CLK_AUDDIV_4, 8, 16),
-+	DIV_GATE(CLK_TOP_APLL12_DIVB, "apll12_divb", "apll12_div4",
-+		 CLK_AUDDIV_0, 5, CLK_AUDDIV_3, 8, 8),
-+};
-+
-+static const struct mtk_clk_desc top_desc = {
-+	.fixed_clks = top_fixed_clks,
-+	.num_fixed_clks = ARRAY_SIZE(top_fixed_clks),
-+	.factor_clks = top_divs,
-+	.num_factor_clks = ARRAY_SIZE(top_divs),
-+	.mux_clks = top_muxes,
-+	.num_mux_clks = ARRAY_SIZE(top_muxes),
-+	.composite_clks = top_composites,
-+	.num_composite_clks = ARRAY_SIZE(top_composites),
-+	.clk_lock = &mt6983_top_lock,
-+};
-+
-+static const struct of_device_id of_match_clk_mt6983_top[] = {
-+	{ .compatible = "mediatek,mt6983-topckgen", .data = &top_desc },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, of_match_clk_mt6983_top);
-+
-+static struct platform_driver clk_mt6983_top_drv = {
-+	.probe = mtk_clk_simple_probe,
-+	.remove = mtk_clk_simple_remove,
-+	.driver = {
-+		.name = "clk-mt6983-top",
-+		.of_match_table = of_match_clk_mt6983_top,
-+	},
-+};
-+module_platform_driver(clk_mt6983_top_drv);
-+
-+MODULE_DESCRIPTION("MediaTek MT6983 topckgen clocks driver");
-+MODULE_LICENSE("GPL");
-diff --git a/drivers/clk/mediatek/clk-mt6983-vlpckgen.c b/drivers/clk/mediatek/clk-mt6983-vlpckgen.c
-new file mode 100644
-index 000000000000..0cd0786b8dd2
---- /dev/null
-+++ b/drivers/clk/mediatek/clk-mt6983-vlpckgen.c
-@@ -0,0 +1,198 @@
-+// SPDX-License-Identifier: GPL-2.0-only
-+/*
-+ * Copyright (c) 2020 MediaTek Inc.
-+ * Copyright (c) 2026 Venkat Yadlapati <venkat.yadlapati@yahoo.com>
-+ */
-+
-+#include <dt-bindings/clock/mediatek,mt6983-vlpckgen.h>
-+#include <linux/clk-provider.h>
-+#include <linux/module.h>
-+#include <linux/platform_device.h>
-+
-+#include "clk-mtk.h"
-+#include "clk-mux.h"
-+
-+#define VLP_CLK_CFG_UPDATE		0x0004
-+#define VLP_CLK_CFG_0			0x0008
-+#define VLP_CLK_CFG_0_SET		0x000c
-+#define VLP_CLK_CFG_0_CLR		0x0010
-+#define VLP_CLK_CFG_1			0x0014
-+#define VLP_CLK_CFG_1_SET		0x0018
-+#define VLP_CLK_CFG_1_CLR		0x001c
-+#define VLP_CLK_CFG_2			0x0020
-+#define VLP_CLK_CFG_2_SET		0x0024
-+#define VLP_CLK_CFG_2_CLR		0x0028
-+#define VLP_CLK_CFG_3			0x002c
-+#define VLP_CLK_CFG_3_SET		0x0030
-+#define VLP_CLK_CFG_3_CLR		0x0034
-+
-+static DEFINE_SPINLOCK(mt6983_vlp_lock);
-+
-+static const char * const vlp_26m_osc_parents[] = {
-+	"clk26m",
-+	"osc_d10",
-+};
-+
-+static const char * const dxcc_vlp_parents[] = {
-+	"clk26m",
-+	"mainpll_d4_d2",
-+	"mainpll_d4_d4",
-+	"mainpll_d4_d8",
-+	"osc_d10",
-+};
-+
-+static const char * const scp_parents[] = {
-+	"clk26m",
-+	"univpll_d4",
-+	"univpll_d3",
-+	"mainpll_d3",
-+	"univpll_d6",
-+	"apll1",
-+	"mainpll_d4",
-+	"mainpll_d7",
-+	"osc_d10",
-+};
-+
-+static const char * const vlp_pwrap_ulposc_parents[] = {
-+	"clk26m",
-+	"osc_d10",
-+	"osc_d7",
-+	"osc_d8",
-+	"osc_d16",
-+	"mainpll_d7_d8",
-+};
-+
-+static const char * const vlp_spmi_mst_parents[] = {
-+	"clk26m",
-+	"clk13m",
-+	"osc_d8",
-+	"osc_d10",
-+	"osc_d16",
-+	"osc_d7",
-+	"clk32k",
-+	"mainpll_d7_d8",
-+	"mainpll_d6_d8",
-+	"mainpll_d5_d8",
-+};
-+
-+static const char * const pwm_vlp_parents[] = {
-+	"clk26m",
-+	"osc_d4",
-+	"clk32k",
-+	"osc_d10",
-+	"mainpll_d4_d8",
-+};
-+
-+static const char * const axi_vlp_parents[] = {
-+	"clk26m",
-+	"osc_d10",
-+	"osc_d2",
-+	"mainpll_d7_d4",
-+	"mainpll_d7_d2",
-+};
-+
-+static const char * const dbgao_26m_parents[] = {
-+	"osc_d10",
-+	"clk26m",
-+};
-+
-+static const char * const sspm_parents[] = {
-+	"clk26m",
-+	"osc_d10",
-+	"mainpll_d5_d2",
-+	"mainpll_d9",
-+	"ulposc",
-+	"mainpll_d4_d2",
-+	"mainpll_d7",
-+};
-+
-+static const char * const apeint_66m_parents[] = {
-+	"clk26m",
-+	"osc_d10",
-+	"osc_d4",
-+};
-+
-+/*
-+ * Bus muxes and the muxes of blocks run by firmware (co-processors, secure
-+ * world) are registered without their gate, so that Linux never turns them off.
-+ */
-+static const struct mtk_mux vlp_muxes[] = {
-+	MUX_GATE_CLR_SET_UPD(CLK_VLP_APXGPT66M_BCLK, "apxgpt66m_bclk_sel",
-+			     vlp_26m_osc_parents, VLP_CLK_CFG_0, VLP_CLK_CFG_0_SET,
-+			     VLP_CLK_CFG_0_CLR, 16, 1, 23, VLP_CLK_CFG_UPDATE, 2),
-+	/* crypto engine, used by the secure world */
-+	MUX_CLR_SET_UPD(CLK_VLP_DXCC_VLP, "dxcc_vlp_sel", dxcc_vlp_parents, VLP_CLK_CFG_0,
-+			VLP_CLK_CFG_0_SET, VLP_CLK_CFG_0_CLR, 24, 3, VLP_CLK_CFG_UPDATE, 3),
-+	/* SCP co-processor; no rate propagation, as apll1 belongs to audio */
-+	GATE_CLR_SET_UPD_FLAGS(CLK_VLP_SCP, "scp_sel", scp_parents, VLP_CLK_CFG_0,
-+			       VLP_CLK_CFG_0_SET, VLP_CLK_CFG_0_CLR, 0, 4, 0,
-+			       VLP_CLK_CFG_UPDATE, 0, 0, mtk_mux_clr_set_upd_ops),
-+	/* PMIF, also used by the co-processors */
-+	MUX_CLR_SET_UPD(CLK_VLP_PWRAP_ULPOSC, "vlp_pwrap_ulposc_sel", vlp_pwrap_ulposc_parents,
-+			VLP_CLK_CFG_0, VLP_CLK_CFG_0_SET, VLP_CLK_CFG_0_CLR, 8, 3,
-+			VLP_CLK_CFG_UPDATE, 1),
-+	/* SPMI, also used by the co-processors */
-+	MUX_CLR_SET_UPD(CLK_VLP_SPMI_P_MST, "vlp_spmi_p_mst_sel", vlp_spmi_mst_parents,
-+			VLP_CLK_CFG_1, VLP_CLK_CFG_1_SET, VLP_CLK_CFG_1_CLR, 0, 4,
-+			VLP_CLK_CFG_UPDATE, 4),
-+	/* SPMI, also used by the co-processors */
-+	MUX_CLR_SET_UPD(CLK_VLP_SPMI_M_MST, "vlp_spmi_m_mst_sel", vlp_spmi_mst_parents,
-+			VLP_CLK_CFG_1, VLP_CLK_CFG_1_SET, VLP_CLK_CFG_1_CLR, 8, 4,
-+			VLP_CLK_CFG_UPDATE, 5),
-+	/* DVFS resource controller */
-+	MUX_CLR_SET_UPD(CLK_VLP_DVFSRC, "dvfsrc_sel", vlp_26m_osc_parents, VLP_CLK_CFG_1,
-+			VLP_CLK_CFG_1_SET, VLP_CLK_CFG_1_CLR, 16, 1, VLP_CLK_CFG_UPDATE, 6),
-+	MUX_GATE_CLR_SET_UPD(CLK_VLP_PWM_VLP, "pwm_vlp_sel", pwm_vlp_parents,
-+			     VLP_CLK_CFG_1, VLP_CLK_CFG_1_SET, VLP_CLK_CFG_1_CLR, 24, 3, 31,
-+			     VLP_CLK_CFG_UPDATE, 7),
-+	/* always-on bus */
-+	MUX_CLR_SET_UPD(CLK_VLP_AXI_VLP, "axi_vlp_sel", axi_vlp_parents, VLP_CLK_CFG_2,
-+			VLP_CLK_CFG_2_SET, VLP_CLK_CFG_2_CLR, 0, 3, VLP_CLK_CFG_UPDATE, 8),
-+	MUX_GATE_CLR_SET_UPD(CLK_VLP_DBGAO_26M, "dbgao_26m_sel",
-+			     dbgao_26m_parents, VLP_CLK_CFG_2, VLP_CLK_CFG_2_SET,
-+			     VLP_CLK_CFG_2_CLR, 8, 1, 15, VLP_CLK_CFG_UPDATE, 9),
-+	/* system timer */
-+	MUX_CLR_SET_UPD(CLK_VLP_SYSTIMER_26M, "systimer_26m_sel", vlp_26m_osc_parents,
-+			VLP_CLK_CFG_2, VLP_CLK_CFG_2_SET, VLP_CLK_CFG_2_CLR, 16, 1,
-+			VLP_CLK_CFG_UPDATE, 10),
-+	/* SSPM co-processor */
-+	MUX_CLR_SET_UPD(CLK_VLP_SSPM, "sspm_sel", sspm_parents, VLP_CLK_CFG_2, VLP_CLK_CFG_2_SET,
-+			VLP_CLK_CFG_2_CLR, 24, 3, VLP_CLK_CFG_UPDATE, 11),
-+	/* SSPM co-processor */
-+	MUX_CLR_SET_UPD(CLK_VLP_SSPM_F26M, "sspm_f26m_sel", vlp_26m_osc_parents, VLP_CLK_CFG_3,
-+			VLP_CLK_CFG_3_SET, VLP_CLK_CFG_3_CLR, 0, 1, VLP_CLK_CFG_UPDATE, 12),
-+	/* EINT controller */
-+	MUX_CLR_SET_UPD(CLK_VLP_APEINT_66M, "apeint_66m_sel", apeint_66m_parents, VLP_CLK_CFG_3,
-+			VLP_CLK_CFG_3_SET, VLP_CLK_CFG_3_CLR, 8, 2, VLP_CLK_CFG_UPDATE, 13),
-+	/* clock and SRAM resource control */
-+	MUX_CLR_SET_UPD(CLK_VLP_SRCK, "srck_sel", vlp_26m_osc_parents, VLP_CLK_CFG_3,
-+			VLP_CLK_CFG_3_SET, VLP_CLK_CFG_3_CLR, 16, 1, VLP_CLK_CFG_UPDATE, 14),
-+	/* clock and SRAM resource control */
-+	MUX_CLR_SET_UPD(CLK_VLP_SRAMRC, "sramrc_sel", vlp_26m_osc_parents, VLP_CLK_CFG_3,
-+			VLP_CLK_CFG_3_SET, VLP_CLK_CFG_3_CLR, 24, 1, VLP_CLK_CFG_UPDATE, 15),
-+};
-+
-+static const struct mtk_clk_desc vlp_desc = {
-+	.mux_clks = vlp_muxes,
-+	.num_mux_clks = ARRAY_SIZE(vlp_muxes),
-+	.clk_lock = &mt6983_vlp_lock,
-+};
-+
-+static const struct of_device_id of_match_clk_mt6983_vlp[] = {
-+	{ .compatible = "mediatek,mt6983-vlpckgen", .data = &vlp_desc },
-+	{ /* sentinel */ }
-+};
-+MODULE_DEVICE_TABLE(of, of_match_clk_mt6983_vlp);
-+
-+static struct platform_driver clk_mt6983_vlp_drv = {
-+	.probe = mtk_clk_simple_probe,
-+	.remove = mtk_clk_simple_remove,
-+	.driver = {
-+		.name = "clk-mt6983-vlp",
-+		.of_match_table = of_match_clk_mt6983_vlp,
-+	},
-+};
-+module_platform_driver(clk_mt6983_vlp_drv);
-+
-+MODULE_DESCRIPTION("MediaTek MT6983 vlpckgen clocks driver");
-+MODULE_LICENSE("GPL");
-
++void resctrl_arch_configure_kmode_global(const struct cpumask *cpu_mask,
++					 u32 closid, bool assign_ctrl,
++					 u32 rmid, bool assign_mon,
++					 bool enable);
++
+ extern unsigned int resctrl_rmid_realloc_threshold;
+ extern unsigned int resctrl_rmid_realloc_limit;
+ 
 -- 
-2.56.1
-
+2.43.0
 
