@@ -1,97 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.180
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=148.163.158.5
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797429360;
-	b=T3epMCf2pN85IqTJHb5Cm0Y81nFBaNKEiOSo1cS4GrA3gNVOR1rJP1oHdo5Ws+73Wf9e
-	 OHdnPdpb1kgHj+OQYPXKLBy7bdkRxmXL/5AlkFCMciirzEBXUCD+ZygY+zCi5L1jDHYme
-	 qvpI4Ph5yHaAXqps7FzQWY2J1AftYyZPlYZUr2UMiDIXlmcFkZarIGk0PIMp6rAOlNNDs
-	 Bj9thGRQVQbiq4gnnUDU5zSHo0f5kk+wvDLn5FTev3p9tlYahoT/QwHXaunvx6WjP9198
-	 j6ugBkTdLgsNzFStJ0lxZz30YNnvV0+05oELsd/g9O7pxXNFtgOKgV0wMHYJppQRyGw==
+	t=1797429387;
+	b=2yx+zbNnjITE1dSuYjODVPdBtJSQGxS68m13johoDm16eyROCSDiJkKMlL476kTE3GA+
+	 AbHEDJ/PixjVuxh7xX9PhcCBiMqMdL1SMQmXUFnVoaPs3KNZJ4BlFOXPcb4+GY9XnbAXF
+	 wMwu39M/Py+y0w66y2ZfasncV+hZOfx4U9xSK7UkoNWcgk85G7TGtjN4daCvTwGrN3XVB
+	 VV4VHqqaZABcZKMzOsP9RymNRijAjRlKp62m73uh8CLs4KE9UkhHHT2RBDCNBWmNCWXK7
+	 XrZY/HNLoeO1oQyQViOG0JBkppmeGuOay4oFr+zXrIbmXorgssYDbgSKAKdP8LRCkzg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797429360;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
-	 Content-Transfer-Encoding;
-	bh=Did7M5YiEAJUUFUKSSvw0quD48Cy+pKEAL8+2iWKrVk=;
-	b=G+UXwHID8+xXdBKC6w+1gdpVjo1ux1N9OLncpBFYKa3isvyNB8r/fzIPkOwo8WORE4kY
-	 hZVUJ4ayd6oPl/yo1GyAUWbHeXqUOYsEukVIqC/o3fZBWKgkF8YxfU+xxqfD23MI4dRUv
-	 F2VaiiH0eczPPPeHYZ1yABQiQooMwr9SDGgPiHmlCOPdNCOH3+oNP2dNXq88T6SyCb+Cx
-	 8HQ9nATyfC9O+fU9P+CXzvRyKpOg2KRh7Qcla1Jub8qMlGxBHfoRrwffqRE2F0Vc2BQF6
-	 dAK+gf7/dCECkgKuOAVJ3rLoiv6glpgF9TzE71xD5lk/qiQuJ4ziRrKjk/kZvZU+alg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797429387;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:Received:
+	 Received:Received:Received:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:To:Cc:References:Content-Language:From:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding:X-TM-AS-GCONF:
+	 X-Proofpoint-ORIG-GUID:X-Authority-Analysis:
+	 X-Proofpoint-Spam-Details-Enc:X-Proofpoint-Spam-Info:
+	 X-Proofpoint-GUID:X-Proofpoint-Virus-Version:
+	 X-Proofpoint-Spam-Details;
+	bh=AfWWkFY7YKPk0AeyLtLGniHva5Ll9fCVrJ69rJ02rwM=;
+	b=ezemgShIyLHH+3Vk78dBDzp9yY9tK8yILDf2N9Ln9fmlznPf1/v59zwAEeRWyvOWPVaq
+	 TKH+6N+XoymIntsQfcGoE+54WoRZxcSu8H+s9wSxD6GgvB5eN5OPrOMqCNtCtGyftn0Ka
+	 8DFneOlG1pFvwaSMvsyBa4GVQYYgE0pcWE9wL1IqOjQaiaYj4y7vW5g5qsXWjr1Qbsy2t
+	 XKr6/bXOi8LgA1UujuDct9oNunNbh+LXun2cPQuskRRV7iz9H0s/pzXjyyL+7ex1Wq3mc
+	 4rUu/YX9kUFx9dEtrvQkDdnwLy8qT4Bzn6MFCx42oK8YzVMBkbWUWprFpu6tRFjn8jA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b="zG/VX+Ym";
-	arc=none smtp.remote-ip=209.85.214.180
-Received: from mail-pl1-f180.google.com (mail-pl1-f180.google.com [209.85.214.180])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	dmarc=pass header.from=de.ibm.com;
+	spf=pass smtp.mailfrom=de.ibm.com;
+	dkim=pass header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b="tUs/8reU";
+	arc=none smtp.remote-ip=148.163.158.5
+Received: from mx0b-001b2d01.pphosted.com (mx0b-001b2d01.pphosted.com [148.163.158.5])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 88928606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:56:00 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 88928606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B55F4606A320;
+	Wed, 16 Dec 2026 13:56:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org B55F4606A320
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=de.ibm.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=de.ibm.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=zG/VX+Ym
-Received: by mail-pl1-f180.google.com with SMTP id d9443c01a7336-2f0326b7c07so1745455ad.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:56:00 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797429360; x=1798034160; darn=vger.kernel.org;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
-        bh=Did7M5YiEAJUUFUKSSvw0quD48Cy+pKEAL8+2iWKrVk=;
-        b=zG/VX+YmyzSfyNW77SnQMFI/DTq4QgVFGCATG6f4fmcX6Ld4KMeI9F+YbhojtOz88U
-         dOSXBAnX4rmLTlO4XRGJlwG7diqtxiuSuliNaI3ao6uqVjsVyc919ySI5yHj3KFvKX/C
-         +QvoLVr8Iv286nZ2wIx0HZRMdwT41jrQvhiw2ww3QC1NmsICGJR1zlriS6GAhJ9IJDSy
-         VQXRkdp/J7Asne3cLO4VVxcR/EZ/fDsxJutr1mKFpEQkmJ0uIuwisZW05bKnzHOads9M
-         9r2yEkFR47F1BjC0oRPgbqB+1FUAv3LV5E3EcJGHuMSQZQLDr/vS3L57jaSIrvjAdbnZ
-         u/RQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797429360; x=1798034160;
-        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
-         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=Did7M5YiEAJUUFUKSSvw0quD48Cy+pKEAL8+2iWKrVk=;
-        b=tRNnSr4YTDDKCC+eftHfwsMOcWF1WhRbWBmpyFimxR1oD+6nUt6UqtID45qLmD9pn0
-         GEEvYM8Sp7XJMfxmr73IQdt5lVVU0q6T6Z8U35kZV5ldKT0ppzjUXq7K9PHhfo4dYtRZ
-         qZyubVplOK4aM/Oc//AYA/W605fBu0f2JmLkLNLAcDwO3AH8PHoLB4uuMEDEaLUMR4o3
-         cnkae2KKCuNF/nU9RvIX/3Wzg/AWrjAmaoHn31+k43ekbm/29dxgc3BxLicDPo69hhRX
-         hNkM6DrG9OUqlbXpqOUQ8NKgX74YyiNdQetEkHTB1jn6MFgSbMjzwhomByOKGUpazwrk
-         bpMw==
-X-Forwarded-Encrypted: i=1; AL+hErH8SKnMOw0rehU50yPPwo7g8ANUzp0x++bSx7SwCJOMTyPxH4aQc1QrTBdh5un13uZC66tAFW1fIpwg/f8=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGX42TBvo0iAKubzyh9c17H7CY9QUWpHNQ4T3ze2GslkzyW8/4V
-	go5K8x+Bn3mupsG35+MoUBVojtOWn227OqzMXfHqeRk6spjVs9rc9oo5
-X-Gm-Gg: AZFdTZcufpmNWV6Y0cFDhUi9NwiZ0w+//sxVxNMTl6wrGHcUpS5Jje+GszCqw7reXZL
-	VvvO2RFoNEl9YCZiomZykBCcIiwFO3m3JJ6xXIivBxmdcxZk3Bq0JQ5Q63F/ZeDi61QrmrwVR90
-	aGcJjWEsilarNfN0xVdOHnTvqIR8ocpq4w/VHqVXZBiEbAXi7pXpCGGiV2m7hWRTMHTwHkt9P+l
-	QASWXfKXgIkm2wT2/6jryAG6TcmKbi9G8YJeDnx7w5INtRqanX4xjF5r7lLit6I5CAUUIjjFsQe
-	h8t+KzX3GqBd80RIlDA9nEv0Jz3i+cFZgXBlNcziCBl1DUkjtWnxBis5KGhOe5PfyT8n6T3fatC
-	z9uqFZtmsucxyEg9kD3/KGgzsoWpLqv4RwAPYwx7t3pToBel9iI1ZSZPQBBQIFmagk9T3Pk/7HP
-	7RUg6ZVvBvOJi9urhm1F+pwRwut/jITQX29DEklSYCP4pWT6w4Zxl4L4LxRBRWZouK5GUG+zwCp
-	dHV4gCrLx4a8fSGaVJar1/E0HPm+uQVgibiqLCOhC7hCYUCzGmkHLQn40VyTFV6bWVKC3LQf4Va
-	yZmZByBSreRX2FpmFcxW0qrMDdIvsv1iiQQqTmqa8X8o/jyxGwWp9uzxsayUqOLc2IOnrhXf2OL
-	008QnAQ==
-X-Received: by 2002:a17:903:2cf:b0:2dd:b95a:e1db with SMTP id d9443c01a7336-2f51f245806mr40250575ad.3.1797429359774;
-        Wed, 16 Dec 2026 05:55:59 -0800 (PST)
-Received: from lima-ssd.hitronhub.home ([104.28.255.57])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509a28e50sm48601555ad.26.2026.12.16.05.55.57
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 05:55:59 -0800 (PST)
-From: Chung-Wei Lan <zwwe1f@gmail.com>
-To: Minchan Kim <minchan@kernel.org>,
-	Sergey Senozhatsky <senozhatsky@chromium.org>
-Cc: Andrew Morton <akpm@linux-foundation.org>,
-	Jens Axboe <axboe@kernel.dk>,
-	Keith Busch <kbusch@kernel.org>,
-	Mike Snitzer <snitzer@kernel.org>,
-	linux-block@vger.kernel.org,
-	linux-kernel@vger.kernel.org,
-	stable@vger.kernel.org
-Subject: [PATCH] zram: set dma alignment to page size without partial I/O
-Date: Wed, 16 Dec 2026 21:55:48 +0800
-Message-ID: <20261216135548.226368-1-zwwe1f@gmail.com>
-X-Mailer: git-send-email 2.53.0
+	dkim=pass (2048-bit key) header.d=ibm.com header.i=@ibm.com header.a=rsa-sha256 header.s=pp1 header.b=tUs/8reU
+Received: from pps.filterd (m0360072.ppops.net [127.0.0.1])
+	by mx0a-001b2d01.pphosted.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGC0Y9M3609757;
+	Wed, 16 Dec 2026 13:56:23 GMT
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=ibm.com; h=cc
+	:content-transfer-encoding:content-type:date:from:in-reply-to
+	:message-id:mime-version:references:subject:to; s=pp1; bh=AfWWkF
+	Y7YKPk0AeyLtLGniHva5Ll9fCVrJ69rJ02rwM=; b=tUs/8reUv5DtMZw+DKsoAn
+	Ivw+1YWGbwhXWdlDDfa1Yh5u6eOcqkg1vGUMYnSCh9VMGW2IsEsnh7QFTnt8UqIT
+	Vioq+l1WWidBRYIUlDau+R/X3i7nOUq42RfDf1IOgLZ60b4QhcTSDoYFPCVD5VVD
+	vOenek3Dr6DVpl8jO9mcdHq0bn5pkbv+wvDn1fT+PYkXir9qEkKxA2qOW28xImNd
+	JYO6E/i1uW2DZku9ByGpPTCLQz/myIE+8VeLzcax0q6kPbljB7Ny117/cXrliyq4
+	h0yEAuKz2mwAjao8bWh0RaSgFeZdRp3cpXVjRC3xSnuPiGYb2GXtcvP4vya2geVw
+	==
+Received: from ppma21.wdc07v.mail.ibm.com (5b.69.3da9.ip4.static.sl-reverse.com [169.61.105.91])
+	by mx0a-001b2d01.pphosted.com (PPS) with ESMTPS id 4jgyjbnbg0-1
+	(version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 13:56:23 +0000 (GMT)
+Received: from pps.filterd (ppma21.wdc07v.mail.ibm.com [127.0.0.1])
+	by ppma21.wdc07v.mail.ibm.com (8.18.1.11/8.18.1.11) with ESMTP id 6BGBnL4L1297099;
+	Wed, 16 Dec 2026 13:56:23 GMT
+Received: from smtprelay05.wdc07v.mail.ibm.com ([172.16.1.72])
+	by ppma21.wdc07v.mail.ibm.com (PPS) with ESMTPS id 4jk3k35pew-1
+	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT);
+	Wed, 16 Dec 2026 13:56:23 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (smtpav02.dal12v.mail.ibm.com [10.241.53.101])
+	by smtprelay05.wdc07v.mail.ibm.com (8.14.9/8.14.9/NCO v10.0) with ESMTP id 6BGDuLdS33555022
+	(version=TLSv1/SSLv3 cipher=DHE-RSA-AES256-GCM-SHA384 bits=256 verify=OK);
+	Wed, 16 Dec 2026 13:56:22 GMT
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 7670C5805C;
+	Wed, 16 Dec 2026 13:56:21 +0000 (GMT)
+Received: from smtpav02.dal12v.mail.ibm.com (unknown [127.0.0.1])
+	by IMSVA (Postfix) with ESMTP id 5083858051;
+	Wed, 16 Dec 2026 13:56:19 +0000 (GMT)
+Received: from [9.68.16.159] (unknown [9.68.16.159])
+	by smtpav02.dal12v.mail.ibm.com (Postfix) with ESMTP;
+	Wed, 16 Dec 2026 13:56:19 +0000 (GMT)
+Message-ID: <964fc173-60c3-47e2-ace2-e33d13f2db7b@de.ibm.com>
+Date: Wed, 16 Dec 2026 14:56:18 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,96 +86,102 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Transfer-Encoding: 8bit
+User-Agent: Mozilla Thunderbird
+Subject: Re: linux-next: manual merge of the kvms390 tree with the s390-fixes
+ tree
+To: Mark Brown <broonie@kernel.org>, Janosch Frank <frankja@linux.ibm.com>,
+        Alexander Gordeev <agordeev@linux.ibm.com>,
+        Heiko Carstens <hca@linux.ibm.com>, Vasily Gorbik <gor@linux.ibm.com>
+Cc: Andreas Grapentin <gra@linux.ibm.com>,
+        Christian Borntraeger <borntraeger@linux.ibm.com>,
+        Claudio Imbrenda <imbrenda@linux.ibm.com>,
+        Linux Kernel Mailing List <linux-kernel@vger.kernel.org>,
+        Linux Next Mailing List <linux-next@vger.kernel.org>,
+        Steffen Eiden <seiden@linux.ibm.com>
+References: <ayKWCDE6dG1czhtG@sirena.org.uk>
+Content-Language: en-US
+From: Christian Borntraeger <borntraeger@de.ibm.com>
+In-Reply-To: <ayKWCDE6dG1czhtG@sirena.org.uk>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
+X-TM-AS-GCONF: 00
+X-Proofpoint-ORIG-GUID: j0V0SNmC6woTpq-e0wV7oU9uTptGouqt
+X-Authority-Analysis: v=2.4 cv=aJZlOr9m c=1 sm=1 tr=0 ts=6b229887 cx=c_pps
+ a=GFwsV6G8L6GxiO2Y/PsHdQ==:117 a=GFwsV6G8L6GxiO2Y/PsHdQ==:17
+ a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10 a=VkNPw1HP01LnGYTKEx00:22
+ a=RnoormkPH1_aCDwRdu11:22 a=RzCfie-kr_QcCd8fBx8p:22 a=gATmyiv86aN_oNDh548A:9
+ a=QEXdDO2ut3YA:10
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MyBTYWx0ZWRfX9uCBsquOZylq
+ G9B1z3W9maSppfUzglGPX3Xj1VrbIzJE7qBtSdt+sI2Cw4w73Zo8KMLbghCuh+N9VTqXX+oOJXv
+ 9/SdrNs2WL40RL2RnceHLitpM8DO8Bxn5Mf2DB3zryJXuhjAOHjKJXgHQducUeg0Mqas92hKpBo
+ JOSwrO2ycKm/Mhzd2Bxgpps8/lbPeHsr7VAFk8JX4CxbWT0Bo41ICXg0f81wHRLcG9bov9eEj5W
+ ICdH2X6jO09I9mnO4itVDLd1/GIO3e76xuUE0pXupo7OfkLJGpspjbP68p93p2BB0Mx3lFpf4/v
+ zS8z6pyXS8rXvVNnoPZdNvrUrscPlI0n1zP4KkWZ62TSnc/ax1n5jcu1NGH8PTJ+pH6ed4WvUNP
+ 8B16IaAjeM7Opr4xL7cbcmrpfN01xPJn83ptLHlsrb2vnPWX9LYRwh3YixXg5gqWawj902nI76F
+ w3nD2eiVdyyakoe7tKQ==
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MyBTYWx0ZWRfXyZDlo3tKaKN1
+ QjMn3YLSeEsuxXunAsbgXDZtQivQPFbOonPnjC860n2mdGG12G82qo+z1IsE/9WX1Ai4XX9j8i2
+ 3hQPu54yN0jAi1siEG44kMeWAD07zFY=
+X-Proofpoint-GUID: j0V0SNmC6woTpq-e0wV7oU9uTptGouqt
+X-Proofpoint-Virus-Version: vendor=baseguard
+ engine=ICAP:2.0.293,Aquarius:18.0.1176,Hydra:6.1.138,FMLib:17.12.100.49
+ definitions=2026-12-16_03,2026-12-14_01,2025-10-01_01
+X-Proofpoint-Spam-Details: rule=outbound_notspam policy=outbound score=0
+ suspectscore=0 clxscore=1011 lowpriorityscore=0 adultscore=0 phishscore=0
+ priorityscore=1501 malwarescore=0 spamscore=0 impostorscore=0 bulkscore=0
+ classifier=typeunknown authscore=0 authtc= authcc= route=outbound adjust=0
+ reason=mlx scancount=1 engine=8.22.0-2612040000 definitions=main-2612160053
 
-With 4K pages, zram has no partial I/O: it reads and writes each
-bio_vec as a whole page. A write stores all of bv_page, and a read
-fills all of it, whatever bv_offset and bv_len are. The queue limits
-don't say so. The DMA alignment is the default of 511, so direct I/O
-from a buffer that starts 512 bytes into a page passes the block layer
-checks and reaches zram as bio_vecs that start or end inside a page.
-The write then succeeds and stores the wrong data, and the read
-changes memory before and after the buffer.
 
-Set the DMA alignment to the page size when there is no partial I/O,
-so that the block layer rejects such buffers.
 
-Fixes: bf8d08532bc1 ("iomap: add support for dma aligned direct-io")
-Fixes: b1a000d3b8ec ("block: relax direct io memory alignment")
-Cc: stable@vger.kernel.org
-Signed-off-by: Chung-Wei Lan <zwwe1f@gmail.com>
----
-Reproducer, on a kernel with 4K pages:
+Am 16.12.26 um 14:45 schrieb Mark Brown:
+> Hi all,
+> 
+> Today's linux-next merge of the kvms390 tree got a conflict in:
+> 
+>    arch/s390/include/asm/kvm_host_s390.h
+> 
+> between commit:
+> 
+>    98fdfb5130f70 ("KVM: s390: Fix noinstr for sie64a()")
 
-  echo 64M > /sys/block/zram0/disksize
-  fio --name=zram --filename=/dev/zram0 --rw=write --bs=4k --size=1M \
-      --direct=1 --ioengine=psync --verify=crc32c --mem_align=512 \
-      --do_verify=0
-  fio --name=zram --filename=/dev/zram0 --rw=write --bs=4k --size=1M \
-      --direct=1 --ioengine=psync --verify=crc32c --verify_only
+Heiko, Vasily, Alexander,
+this patch is also queued on kvms390/master. maybe drop from s390-fixes?
 
-Before: the write succeeds, and the check fails on the first block:
-"verify: bad magic header 9f3c, wanted acca at file /dev/zram0
-offset 0, length 4096". After: the write fails with EINVAL.
-
-Tested on arm64 with 4K pages, in a virtme-ng guest, on Linus' master:
-
-- zram0 reports a dma_alignment of 511 before and 4095 after.
-- The fio test above with psync, libaio and io_uring: wrong data
-  before, EINVAL after.
-- O_DIRECT of 64 KiB from buffers 0, 4, 512 and 2048 bytes into a
-  page, written and read back. Before: 512 and 2048 write wrong data,
-  and a read into such a buffer also changes the bytes before the
-  buffer and right after it. After: 512 and 2048 get EINVAL. 0 works
-  and 4 gets EINVAL, before and after.
-- ext4 on zram: a 32 MiB buffered copy and 32 MiB of page-aligned
-  O_DIRECT read back the same, before and after.
-
-io_uring with registered buffers still gets through:
-__blkdev_direct_IO_async() sets a bvec iterator on the bio without
-the alignment check that bio_iov_iter_get_pages() does. That is a
-block layer issue and not part of this patch.
-
-With 64K pages ZRAM_PARTIAL_IO is defined, and the new initializer
-is compiled out (checked in the preprocessed zram_drv.c).
-
-Mike Snitzer posted a patch that makes zram handle such bio_vecs
-itself [1]. This one only declares the limit zram has today, as
-commit 0d92a3eaa672 ("null_blk: set dma alignment to logical block
-size") did for null_blk.
-
-[1] https://lore.kernel.org/r/20260908163448.30841-3-snitzer@kernel.org
-
-W=1 builds of drivers/block/zram/zram_drv.o with gcc for arm64 (4K
-and 64K pages) and with clang for x86_64 have no warnings.
-
-Claude Code (Claude Opus 5.5, an AI coding assistant) found this
-while looking into an nvmet bug for me, wrote this patch and this
-changelog, and ran the tests above. I reviewed them.
-
- drivers/block/zram/zram_drv.c | 7 +++++++
- 1 file changed, 7 insertions(+)
-
-diff --git a/drivers/block/zram/zram_drv.c b/drivers/block/zram/zram_drv.c
-index ab064c84b092..d8ac7c1489d7 100644
---- a/drivers/block/zram/zram_drv.c
-+++ b/drivers/block/zram/zram_drv.c
-@@ -3069,6 +3069,13 @@ static int zram_add(void)
- 		.physical_block_size		= PAGE_SIZE,
- 		.io_min				= PAGE_SIZE,
- 		.io_opt				= PAGE_SIZE,
-+#ifndef ZRAM_PARTIAL_IO
-+		/*
-+		 * Without partial I/O, zram reads and writes each bio_vec as a
-+		 * whole page, so its memory has to be page aligned.
-+		 */
-+		.dma_alignment			= PAGE_SIZE - 1,
-+#endif
- 		.max_hw_discard_sectors		= UINT_MAX,
- 		/*
- 		 * zram_bio_discard() will clear all logical blocks if logical
-
-base-commit: d74658b96e25068f71203c4be3d2c2c827f8b10c
--- 
-2.53.0
+> 
+> from the s390-fixes tree and commit:
+> 
+>    36671d962bc71 ("s390/sae: Add sae_entry and sae_exit symbols")
+> 
+> from the kvms390 tree.
+> 
+> I fixed it up (see below) and can carry the fix as necessary. This
+> is now fixed as far as linux-next is concerned, but any non trivial
+> conflicts should be mentioned to your upstream maintainer when your tree
+> is submitted for merging.  You may also want to consider cooperating
+> with the maintainer of the conflicting tree to minimise any particularly
+> complex conflicts.
+> 
+> diff --combined arch/s390/include/asm/kvm_host_s390.h
+> index c439bea102b12,6fc38813bac56..0000000000000
+> --- a/arch/s390/include/asm/kvm_host_s390.h
+> +++ b/arch/s390/include/asm/kvm_host_s390.h
+> @@@ -696,12 -696,15 +696,15 @@@ void kvm_arch_crypto_set_masks(struct k
+>    int __sie64a(phys_addr_t sie_block_phys, struct kvm_s390_sie_block *sie_block, u64 *rsa,
+>    	     unsigned long gasce);
+>    
+> - extern char sie_exit;
+> + static inline int sie64a(struct kvm_s390_sie_block *sie_block, u64 *rsa, unsigned long gasce)
+> + {
+> + 	return __sie64a(virt_to_phys(sie_block), sie_block, rsa, gasce);
+> + }
+>    
+>    bool kvm_s390_pv_is_protected(struct kvm *kvm);
+>    bool kvm_s390_pv_cpu_is_protected(struct kvm_vcpu *vcpu);
+>    
+>   -extern int kvm_s390_enter_exit_sie(struct kvm_s390_sie_block *scb,
+>   +extern int kvm_s390_enter_exit_sie(phys_addr_t sie_block_phys, struct kvm_s390_sie_block *scb,
+>    				   u64 *gprs, unsigned long gasce);
+>    
+>    extern int kvm_s390_gisc_register(struct kvm *kvm, u32 gisc);
 
