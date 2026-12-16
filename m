@@ -1,74 +1,74 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.172
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.219.45
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797405723;
-	b=O1ixrqcZlX7p5OrSNx80R0J6AnsGY+kWwx85/CvN+H4DZrPH7tkjK1+sSYi4+jVaiekf
-	 /wAQCNVCECeVN8XvGqeBxWZPpj96LJlYMvt2Pq5qYwR8HjGAzuYnGWUUktFNZ1sblkl61
-	 EEp+ArTu6tQtPRidpwNlHE1YBGr2kj04gpU1LGjrpTakYmwHlwev6AvBPdsww006ql4UF
-	 G+ldjfdYXiNrfQ23v/tuw8E2dGEM8Y27QYa+qU9XydMKXRBNxkUJOTSlufK7/bpZNck+S
-	 Tk4D0QPQqXL8U4eZmefY6ShN253HG50+x+Bca4vDtMD6Ah1cKZfz5JOu/zMOHQXgQIQ==
+	t=1797405747;
+	b=MJRUhlEXswKICP3rN5LeOO/wySkKbUKPH4XjPbRt3Fq6jiXj5enHAPcFK5Y1L7mmE6MA
+	 ibDUs14bjziIwu297HpIT7mYsueUOb6+HjfJueP2mFwOpcol5hISX9sQm4x3Vmmatyw18
+	 L61iUQZ2poJ2thckABcWpDmqZvxpkSr+n936i6yH0UfxblX4c12v65KtGN8dQ4tpnfuwX
+	 pT9LU9Cjii2y+QCCHLjfeaD9oW5IQwYzL0vF6C4lhvkkKGs3rFEa+3sRzhxgpSr8bG4xw
+	 G+D9rGkgE/+R+GncPSr3ezYj1ctLSvDjnPP73VaidEo8CJzkouqiqqaYucTa5413Z1w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797405723;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797405747;
 	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
+	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Subject:Date:
+	 Message-Id:MIME-Version:Content-Type:Content-Transfer-Encoding:
 	 X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer;
-	bh=5CjpslmXJG1Jqze/38byI0rWNC6CKBBprRETgk8FeaQ=;
-	b=PVMmgxDMlq6JU4LqFITT8Wa8pQB0pwq4hFZWgQnH9PPXjBSHuucEjx0GYgaf2kQUbpH7
-	 jhH4eajl/IWTVOSu9CPjv7Ul2Eh2xQqmIc8IxERCbmeXygfd69bliMcNz2wpOZV1lrOs3
-	 k3x/sKtQ4CxRnsPIhB1pCQxZ3mtU2S2o2YnbxJcm356U1E+zcwc/CbMc3qQ/9TXu50++m
-	 sGauxjezY9OJp6JQGb5X9fsTyI/W/O5Fh2Tb1E9HMs6w5bl+Mw0qSrRmLyYg+Io2MLgWa
-	 CLGhA8e9SbXHt912nxIiB6awOwdQTynB+zx/ViUI52zgTE71xlq0FzwVPF+XyAmUJgA==
+	bh=KtMFsiYa4uL84cWcTJOKREX9ox/NyMQv2mJ4Sh0TH7E=;
+	b=e9Af7ec8WQDyy1ZlSKAZkUFihvh/sLMThErcVOeGK8lEFYxHP1uu36AOYnzxjURAjitj
+	 kM/ZtqnfdIZneaUSBGjF1hoGhmAm1Qc75/mlCVmldLuQBNi1REr5+Mf9HhSikjvBnrbmh
+	 W2EUUPsaKP2/RhogXYMIUMfT4d/Jjx9a0TYTOxLAYgunXEi91vzQg5Fkh/LxmqNoZd1yi
+	 /Z7ME+30QPwP8fx68gp3/Q+st1Xat6uCzhjOilnlFiD9Qp6iCGhhqH4IRDQf5cejTNek6
+	 BQqFr02uyOjTvbTswlmj+9QLQfGqjC6qFgg1mB73Zhv/ukndIskZVmMtsU9zuV8wpmw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=none header.from=telaak.dev;
 	spf=pass smtp.mailfrom=gmail.com;
-	arc=none smtp.remote-ip=209.85.160.172
-Received: from mail-qt1-f172.google.com (mail-qt1-f172.google.com [209.85.160.172])
+	arc=none smtp.remote-ip=209.85.219.45
+Received: from mail-qv1-f45.google.com (mail-qv1-f45.google.com [209.85.219.45])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CF1FB606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:22:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CF1FB606A31D
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id D15D5606A320
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:22:26 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org D15D5606A320
 Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=telaak.dev
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
-Received: by mail-qt1-f172.google.com with SMTP id d75a77b69052e-55eb0cae896so14329481cf.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:22:02 -0800 (PST)
+Received: by mail-qv1-f45.google.com with SMTP id 6a1803df08f44-91c1f548f87so19120976d6.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 23:22:26 -0800 (PST)
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797405722; x=1798010522;
-        h=cc:to:message-id:content-transfer-encoding:content-type
-         :mime-version:subject:date:from:x-gm-gg:x-gm-message-state:from:to
-         :cc:subject:date:message-id:reply-to:content-type;
-        bh=5CjpslmXJG1Jqze/38byI0rWNC6CKBBprRETgk8FeaQ=;
-        b=ofPxg2p8W5RHyTgfUwLrTuBEieO8f6ylCpkDVKfXkP/A+TF+aDoGlsTB7iONV2aGNB
-         FEmH6fpdTMgVKfSBNEjCmcEGzNIfoAf+kBJJ+2SNAKSuIgctrSpIW23ygVTIvqgU6msA
-         41d+paNXzBvjR4u1rK+m8cYCx7wmQcYf50TxWGit2OHRqwygVVM1t5868QlMR4WuFpqO
-         d3NuDAhwwyFag8oOTKRRnYdpKCo4w758sWh8OzeJytYX3Gl+ryGOYrfPB88kwjUbPevB
-         qTF13ReSGUnqlQzNEo0SduugIgv2co1RffIJYzcaDiKZOxwg7eTRSbtW46W58pScl/Db
-         8sLw==
-X-Forwarded-Encrypted: i=1; AL+hErGDfooO+i14uARLTliFW4m0qZsHr2YUJeHZy4lQtxQM1CMpKp3KJft+zpwlwfe/sXRxLAJQ8P/1nZvcI5Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFZCDCcnxqGtgk1gXBkVnnKwJf2Awx6+T8FljI7ODaMmedHz5vb
-	6aUqikt6WzXJEPOo0eXmVlgEZ2Ikhgwysq2HWqFd2AAPDKoVgk7GRT+n
-X-Gm-Gg: AZFdTZeQ047+vfXOqa6ovLFSCWHbl58mV6Eng3cv5B8jiQLjuj27B3wc4DINtY8NHJM
-	Fbrh1GyTvV+9SLTqPxEC5YumVi9VII9yE1l5K33p7P3xkOCx5BRc+boZnpHWLU7Tv0Cbg47LSeQ
-	0CtH7ymdjEkSS5i1cZ0XDdeUIgNmuNtSAXl5O3OYf7Ap9JLiwAJUDauM0LspWfHqD3ypsncEU0s
-	ZpVHdYw2MbkDZLHH7GFEsJgXplwQri9gDyPRu2aerIhf8k8Xy9ZBjynYEmh6e8H43AnD+hyS48T
-	HISQK4ZK4vM5U8aat5P97JvDdpQeVHdAoamWSwRx+ju/CEM4TZgXVqAYaUefD2lQTm6JYgOqZ+4
-	WH4qiR8QqndtS5s+bX+tYLY5ytOViMkbUEcabjUYJ8LT+mknFHI5rfwooz+H6H4vFDpmNKGPcR4
-	X8pPPavYjEAU2bLK7siep5B5U58r/tfB59f6VkiUWS52MBfxQT1hlOiy2oCoWhoXxFgvT/PK2qP
-	KM8p1B7Br4s47lDUH55fmuLLUL6m0VGKOa1iiy5GZYkAOCjyuiOzhDJuPVp7ywBHYXtAtG+jI9j
-	RhwN9c3JJeszqHjVbsuEfb7arqoyyyW5VTe1Tw6ouV+p5KVB/OFEe+PHaJbAIsgJstHLMPsWskY
-	6+CCh/XbFTU/fF5dR5CakBaY+SsdD0l2iKQAsATd2eh2MescawbTP0WyARi2OoWX/rc4tF63sAL
-	F4hPbvL6smnarUkSLa0yHuIQ6qrOVXAv0ETfAvTcLtxc3kPHJ3HjGR
-X-Received: by 2002:ac8:59d2:0:b0:55c:d707:5994 with SMTP id d75a77b69052e-5603ffe67b7mr21518521cf.32.1797405721450;
-        Tue, 15 Dec 2026 23:22:01 -0800 (PST)
+        d=1e100.net; s=20260707; t=1797405746; x=1798010546;
+        h=cc:to:content-transfer-encoding:content-type:mime-version
+         :message-id:date:subject:from:x-gm-gg:x-gm-message-state:from:to:cc
+         :subject:date:message-id:reply-to:content-type;
+        bh=KtMFsiYa4uL84cWcTJOKREX9ox/NyMQv2mJ4Sh0TH7E=;
+        b=mU8ABp14lp9Ex11Wb58DIaMKJnP52obqodTx3cK0z+EDZesVBjUakz3NYmVXAZKQqs
+         mrGoTRtis5uB6xxzEpH5Wk/4fGO1a725cpE4R1eW3XzuMMOop9WILis/IJvlyWkv1h28
+         TP+AStxlAtSacbuaw56Ksu9IczxU58YD02sybZmk7kBEVViXoo+Js3dRQnHVGKIHi7Ov
+         nl0H7Q6kpa3M1gEOHxxaTMMq+IQUxQHvDSNd408qXqYoBL0TdNerVKr+nZQlH3WZRdrf
+         5PM/g8htAXecdhmyfohEHMGHM8lj5g9gFk6fu2FP4fQZhr+PwZ8Gt8u796mGaCg1KpA8
+         ce6Q==
+X-Forwarded-Encrypted: i=1; AL+hErHegvebvwH/yFPxgoBn7gArcH7NupPfTXL1UuvP3tSCKbTgwkwb/TW06PmijMJ2aHtxtGZbNU7x7RHmjW0=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGc73JC9q8glmxzs2nCHSIPImSQvU7paoqxDFxZgLAPW2h1tdUN
+	rHnGJwgFM4Mau7ZagnwlziPWgTTYPEGenzR18G8mjIWGLfDxtexjwIA1
+X-Gm-Gg: AZFdTZf2NCEQv7asZb5I+Lf/WoX7hJTgtXPig06erFbQ8GT3A+DaYBk9BS+pBboHJLG
+	Dro5ZqnyDMDB5CiOTKa+1MasHEyHmL7uo2SrGRJXrVnK9ZcZTYlBStNWLS1laLm1y5xcJntgq6v
+	4fIx3C7Y1u1O6kf6+nELC7lPI5TNFIflnqlQgdgXbyJdurx2kQDyLUieh8J77BA8qSc8/dVMn8N
+	bNh25nfSw2KZuPEnvRcrthK6+Kg/UgiIQkwXeakkXw/wsElWnJ+w0FnOe/s38MBN0TpSvWUT5fb
+	QlLtDeINUfIdUAafZmdGMtKHEv6c+e6Olth6VZBb3KXrxdwu7NkqQosbgtZ5v/L7XOxU74Vl14w
+	k5mqQ/Sf3u1Ep64z8vRKWmX6D7dg5OrmKpCADwiZyMGTdvBz2aUkZ0Jl///gUxJVcGtVGITf3Lo
+	wKvna6uQtfYQ7u7mLklcC967qrRkj5hIVgv7uN/VXFsxUjMuw5MZB81LZQvfrKllQy4ZpUzGF7n
+	Jrti5+0dfCvyzl1rnlFTjavrAYH1/9cQCMnilEsF5pHqe5GKVUJ4dPwhJLBmratvNjqS6pngFmc
+	zK/OmtUB5ez1WIDbM43HKMB8H81FZ7ppyx3MMY89JMGY3vyCOifXd9wLCqXQY/bAqCUVMBAOpxs
+	ie6T06cFOeQESMm28V0dhnF1jnhDwbBFiK9LK5B/cmdDPJ8vgcxKh12uBk2QEoKgdt2MDn+gCuI
+	AB5EgXY0DR7fSMszcZJTSUbrYYK5Re5aGqgmcXG1qY5zBUjA==
+X-Received: by 2002:a05:6214:3f92:b0:90e:96a9:4c5d with SMTP id 6a1803df08f44-924368034c3mr27551636d6.15.1797405745619;
+        Tue, 15 Dec 2026 23:22:25 -0800 (PST)
 Received: from 1.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.0.ip6.arpa ([71.68.170.161])
-        by smtp.gmail.com with ESMTPSA id d75a77b69052e-5603e09dd98sm13394381cf.10.2026.12.15.23.22.00
+        by smtp.gmail.com with ESMTPSA id 6a1803df08f44-9243581e516sm12852896d6.27.2026.12.15.23.22.24
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 23:22:01 -0800 (PST)
+        Tue, 15 Dec 2026 23:22:25 -0800 (PST)
 From: Joseph Telaak <joseph@telaak.dev>
-Date: Wed, 16 Dec 2026 02:21:58 -0500
-Subject: [PATCH net-next v5] net: dsa: b53: mirror CPU-bound frames to port
- 5 when port 8 is unused
+Subject: [PATCH iwl-next v5 0/4] e1000: phylink for the Intel CE4100 GbE
+Date: Wed, 16 Dec 2026 02:22:20 -0500
+Message-Id: <20261216-e1000-phylink-v5-0-61d881e9e2c7@telaak.dev>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -80,251 +80,133 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-Id: <20261216-b53-bpdu-mirror-v5-1-16f673c331fa@telaak.dev>
-X-B4-Tracking: v=1; b=H4sIAAAAAAAA/23NTU7DMBAF4KtUXmPkGcc2YcU9EAv/jKmBJpXtW
- kVV7o6bLigKy6eZ970LK5QTFfa8u7BMLZU0Tz2ohx3zezu9E0+hZ4YCNYAYuVOSu2M48UPKec4
- 8yKi1N9bEgKy3jpliOq/iK5uo8onOlb3dLuXkPsjXK3j93adS5/y9jjdYG7cdgM1OAw48jlEij
- QFVcC+Vvqz9fAzUVr7hPaC3AHbAy9E6MygjRdwA8g6QYgvIDsjwhF6QUAa2wPALIPwDDB1QRAJ
- Ro3Eg/gDLsvwAvWShUo4BAAA=
-X-Change-ID: 20261109-b53-bpdu-mirror-d3f66c7a7fd2
-To: Florian Fainelli <florian.fainelli@broadcom.com>, 
- Jonas Gorski <jonas.gorski@gmail.com>, Andrew Lunn <andrew@lunn.ch>, 
- Vladimir Oltean <olteanv@gmail.com>, 
+X-B4-Tracking: v=1; b=H4sIAAAAAAAA/2XNQW7DIBAF0KtErEs1AwZDVr1H1QXGQ01jOZFxa
+ aLIdy+hG9dZfs28/+8s0RwpsePhzmbKMcXzVIJ6OTA/uOmTeOxLZgKERkTNCQGAX4bbGKcTt73
+ y3lvTuWBZMZeZQrzWvncWf0Y+0XVhH3+X9N19kV8edY/fIablPN/qdMYq6ooA3K1k5MAFkg7oD
+ WoHbwuNzp1ee8q1PIstl3suCgdnggGFSmr5xOWWt3suC/fWttoLaNqufeLNhiPseVO4aaxz4KA
+ LSvzj67r+AnRYHVKEAQAA
+X-Change-ID: 20261116-e1000-phylink-9d5ccc98baf9
+To: Tony Nguyen <anthony.l.nguyen@intel.com>, 
+ Przemek Kitszel <przemyslaw.kitszel@intel.com>, 
+ Andrew Lunn <andrew+netdev@lunn.ch>, 
  "David S. Miller" <davem@davemloft.net>, Eric Dumazet <edumazet@kernel.org>, 
- Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>
-Cc: Florian Fainelli <f.fainelli@gmail.com>, netdev@vger.kernel.org, 
- linux-kernel@vger.kernel.org, Joseph Telaak <joseph@telaak.dev>
+ Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
+ Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
+ Conor Dooley <conor+dt@kernel.org>, Russell King <linux@armlinux.org.uk>
+Cc: intel-wired-lan@lists.osuosl.org, netdev@vger.kernel.org, 
+ devicetree@vger.kernel.org, linux-kernel@vger.kernel.org, 
+ Maxime Chevallier <maxime.chevallier@bootlin.com>, 
+ Conor Dooley <conor.dooley@microchip.com>, 
+ Aleksandr Loktionov <aleksandr.loktionov@intel.com>, 
+ Joseph Telaak <joseph@telaak.dev>
 X-Mailer: b4 0.16.0
 
-With port 5 as the CPU port and Broadcom tags, b53_brcm_hdr_setup() puts
-the switch in dual-IMP mode, in which frames for the CPU from the user
-ports still go to port 8: BPDUs, the IGMP/MLD copies
-b53_enable_mcast_snooping() enables, and most traffic of standalone
-ports. On an external switch whose port 8 is not connected these are
-lost, so STP never sees its peers and a loop between two user ports
-takes the host off the network.
+The GbE of the Intel CE4100 family (PCI 8086:2e6e) has an RGMII
+interface, which can also run as RMII, and its own MDIO controller.
+e1000 only handles a PHY it drives itself, so a MAC wired straight to a
+switch port fails to probe, and a PHY on the bus never gets its own
+driver.
 
-Mirror them to port 5: everything that leaves port 8, and frames to the
-bridge group address as they enter a user port, which the port 8 mirror
-does not deliver from a bridged port. Port 8 transmits with its link
-forced up at 1000 Mbps, in the disabled STP state and without flood
-receive, so that only frames for the CPU leave it, and its receiver
-stays disabled. The switch has one mirror, so tc mirror offload is
-refused. Frames to 01:80:c2:00:00:02, 03 and 0d still do not reach the
-CPU from a bridged port.
+This series lets the device tree describe the link. Patch 1 documents
+the node, patch 2 hands a fixed link to phylink, patch 3 registers the
+MAC's MDIO bus and attaches a PHY through phylink, and patch 4 disables
+EEE, which the MAC cannot do. Without these properties the link is
+handled as before; E1000 now selects PHYLINK.
 
-This relies on nothing being wired to port 8 when the device tree leaves
-it out, as port 8 now transmits the frames for the CPU, and on port 8
-transmitting with nothing attached. In MII mode its transmit clock comes
-from the other side, so an unconnected port 8 can't send; in RGMII, and
-in GMII at 1000 Mbps, the switch drives it. The mirror is set up only on
-the 531x5 switches: in a switch inside a SoC, port 8 is wired to a SoC
-MAC, and the 539x, which has the same mode, is untested. Per their data
-sheets, the BCM53115 and BCM53125 straps default to GMII, port 8 of the
-BCM53134 is RGMII only, and the BCM53128 has no second IMP port. Port 8
-of the BCM53101 defaults to MII, so it is left out. A BCM53115 or
-BCM53125 board that straps port 8 to MII or RvMII and leaves it out of
-the device tree is not handled, as no documented register reports the
-straps.
+Tested on two CE5300 boards, on a backport to 7.3: one with an RTL8211E
+(1G and 100M, MTU changes, ifdown/ifup, VLAN filter and offload changes,
+pause, autoneg restart, PHY LEDs offloaded to the netdev trigger), and
+one wired to a BCM53125 switch with a fixed link (1G through the switch,
+STP). v3 ran again on both with lockdep and CONFIG_DEBUG_ATOMIC_SLEEP,
+without warnings: the same tests (VLAN changes on the switch board
+only), MTU changes while the PHY was read over MDIO or renegotiated the
+link, and three suspend/resume cycles through pm_test (devices), after
+each of which the link came back. SIOCGMIIREG for register 32 now fails
+with -EINVAL. v4 passed the same tests again on both boards, except the
+VLAN changes, in a kernel without lockdep. v5 ran again on the RTL8211E
+board with lockdep and the hung task detector, without warnings: six
+suspend/resume cycles through pm_test (devices), after which the link
+came back and carried 1G traffic. Wake-on-LAN can't be enabled on these
+boards, as the PCI function can't wake the system, so suspend
+with WoL and PCI error recovery were not tested.
 
-Observed on a BCM53125 board in real use, with both user ports cabled
-into the same LAN. Tested there with a host sending test frames into a
-user port: bridged, BPDUs, broadcast and flooded multicast reached the
-CPU once each and forwarding kept working; standalone, all but EAPOL to
-01:80:c2:00:00:03 did, once each. The IGMP/MLD copies were not tested,
-as the test kernel lacks b53_enable_mcast_snooping(), and from a bridged
-port they may not reach the CPU either: port 8 is in no bridge VLAN. No
-selftests were run.
-
-Signed-off-by: Joseph Telaak <joseph@telaak.dev>
-Reviewed-by: Florian Fainelli <florian.fainelli@broadcom.com>
----
-Tested on a BCM53125 with this patch and Florian's mirror fixes on a
-7.3-based kernel, which only lacks b53_enable_mcast_snooping().
-
-Florian, Jonas: the BCM53101 data sheet documents a Strap Pin Status
-register at page 01h, 0x70, and b53 used to read that offset on the
-BCM53115, though the BCM53115 and BCM53125 data sheets list it as
-reserved. If they report IMP_MODE there, a follow-up can skip the
-mirror when port 8 is strapped to MII.
 ---
 Changes in v5:
-- Fix the comment above b53_setup_cpu_mirror(): from a bridged port the
-  port 8 mirror doesn't deliver BPDUs, hence the ingress mirror (Sashiko)
-- Say that nothing may be wired to port 8 when the DT leaves it out, as
-  it now transmits, and that IGMP/MLD copies from a bridged port may not
-  reach the CPU, as port 8 is in no bridge VLAN (Sashiko)
-- Drop the Fixes: tags, as this takes the switch's only mirror and
-  shouldn't go to stable (Sashiko)
-- Comment and message changes only, so Florian's Reviewed-by is kept
-- Link to v4: https://patch.msgid.link/20261210-b53-bpdu-mirror-v4-1-5ee022627b10@telaak.dev
+- 2/4: READ_ONCE() for link_speed in e1000_set_itr() and
+  tx_timeout_factor in e1000_clean_tx_irq() (Sashiko)
+- 3/4: hold the PHY's lock around phy_init_hw() on resume, so its
+  interrupt handler can't run during the reset (Sashiko)
+- 3/4: FIELD_PREP() for the MDIO command fields instead of the u32
+  casts (Andrew)
+- Link to v4: https://patch.msgid.link/20261210-e1000-phylink-v4-0-849aa0a0bf52@telaak.dev
 
 Changes in v4:
-- Exclude the BCM53101, whose port 8 defaults to MII; the message says
-  from the data sheets why port 8 transmits unattached on the other
-  531x5 switches unless strapped to MII or RvMII (Sashiko)
-- Keep port 8's receiver disabled, so a MAC wired to it but left out
-  of the DT can't send into the switch (Sashiko)
-- Retested on the BCM53125 board: bridged, frames to the bridge group
-  address, broadcast and flooded multicast reach the CPU once each and
-  02 and 03 don't; standalone, all test frames but EAPOL do; tc mirror
-  offload is refused. Frames to 0d did not get past the sender's LAN
-  this time
-- Link to v3: https://patch.msgid.link/20261130-b53-bpdu-mirror-v3-1-3d82c0e0571f@telaak.dev
+- 1/4: Conor's Acked-by and Aleksandr's Reviewed-by.
+- 2/4: the link callbacks store link_speed, link_duplex and
+  tx_timeout_factor with WRITE_ONCE(), and e1000_update_stats() reads
+  the speed and duplex once with READ_ONCE(), as the watchdog now runs
+  alongside phylink (Sashiko). The lockless reads in the NAPI path
+  predate this series.
+- 3/4: probe sets the ethtool wol_enabled flag when the EEPROM enables
+  WoL and the PCI function can wake, so phylib keeps a PHY up across
+  suspend (Sashiko). Only phylib reads the flag. Resume warns if the
+  PHY can't be set up again (Sashiko).
+  The MDIO helpers shift the PHY address and register as u32
+  (Aleksandr).
+- Link to v3: https://patch.msgid.link/20261207-e1000-phylink-v3-0-c9976c2047b7@telaak.dev
 
 Changes in v3:
-- Only on 531x5: on 5301x and 58xx, port 8 is wired to a SoC MAC even
-  when disabled in DT (Sashiko); 539x, untested, is left out
-- Add Fixes: 4227ea91e265, where the standalone traffic loss comes from
-  (Sashiko)
-- Rebased onto net-next with Florian's mirror fixes: the setup checks
-  every register write and fails b53_setup() on error, and selects the
-  destination before enabling the sources, as b53_mirror_add() does
-- Retested on the BCM53125 board on top of those fixes: frames to the
-  bridge group address reach the CPU once each, bridged and standalone,
-  and standalone all test frames but EAPOL do; tc mirroring is refused
-- Link to v2: https://patch.msgid.link/20261116-b53-bpdu-mirror-v2-1-c39ab745730f@telaak.dev
+- 1/4: dropped "managed: false" (Krzysztof).
+- 2/4: suspend, resume and PCI error resume check netif_running() and
+  call phylink under one rtnl_lock() (Sashiko). phylink is stopped on
+  suspend whatever the WoL setting, so a PHY's state machine doesn't
+  poll MDIO in D3hot (Sashiko). phylink_up uses READ_ONCE() and
+  WRITE_ONCE() (Sashiko). A failed phylink setup no longer pulses the
+  PHY reset (Sashiko). open() leaves the carrier to phylink_start()
+  (Maxime).
+- 3/4: the MDIO accessors refuse register numbers above 31 (Sashiko). A
+  failed MDIO bus registration doesn't pulse the PHY reset either.
+  Resume initializes the PHY again before phylink resumes. An mdio node
+  without phylink is still refused: e1000's own PHY code scans and
+  resets the PHY, so the bus would have two owners.
+- Link to v2: https://patch.msgid.link/20261203-e1000-phylink-v2-0-0a8f80515363@telaak.dev
 
 Changes in v2:
-- Also mirror what the switch sends to port 8 to port 5 (Jonas's egress
-  mirror), with port 8 enabled, its link forced and in the disabled STP
-  state, on all dual-IMP chips
-- tc mirroring refused with -EOPNOTSUPP (not run on hardware: no clsact
-  in the test image)
-- Check that port 8 exists and is unused; add Fixes:
-- A CFP redirect to port 8, where the chip has a CFP, is left for a
-  follow-up
-- Link to v1: https://patch.msgid.link/20261111-b53-bpdu-mirror-v1-1-f9f32e9d25db@telaak.dev
----
- drivers/net/dsa/b53/b53_common.c | 77 ++++++++++++++++++++++++++++++++++++++++
- drivers/net/dsa/b53/b53_priv.h   |  1 +
- 2 files changed, 78 insertions(+)
-
-diff --git a/drivers/net/dsa/b53/b53_common.c b/drivers/net/dsa/b53/b53_common.c
-index ee2d27732c0c8..a8ea832e446df 100644
---- a/drivers/net/dsa/b53/b53_common.c
-+++ b/drivers/net/dsa/b53/b53_common.c
-@@ -745,6 +745,10 @@ void b53_disable_port(struct dsa_switch *ds, int port)
- 	struct b53_device *dev = ds->priv;
- 	u8 reg;
- 
-+	/* Port 8 carries frames for the CPU to the mirror */
-+	if (port == B53_CPU_PORT && dev->cpu_mirror)
-+		return;
-+
- 	/* Disable Tx/Rx for the port */
- 	b53_read8(dev, B53_CTRL_PAGE, B53_PORT_CTRL(port), &reg);
- 	reg |= PORT_CTRL_RX_DISABLE | PORT_CTRL_TX_DISABLE;
-@@ -1326,6 +1330,69 @@ int b53_setup_devlink_resources(struct dsa_switch *ds)
- }
- EXPORT_SYMBOL(b53_setup_devlink_resources);
- 
-+/* With port 5 as the CPU port and port 8 unused, the switch runs in dual-IMP
-+ * mode and still traps frames for the CPU from the user ports to port 8.
-+ * Mirror what leaves port 8 to port 5, which needs Tx enabled and its link
-+ * forced up for that, so b53_disable_port() leaves it alone. From a bridged
-+ * port that does not deliver BPDUs, so frames to the bridge group address
-+ * are also mirrored as they enter a user port. This takes the switch's only
-+ * mirror.
-+ */
-+static int b53_setup_cpu_mirror(struct dsa_switch *ds)
-+{
-+	struct b53_device *dev = ds->priv;
-+	int ret;
-+
-+	dev->cpu_mirror = false;
-+	/* 531x5 only: SoC switches wire port 8 to a MAC, 539x is untested.
-+	 * Port 8 of the BCM53101 defaults to MII, so it can't send unattached.
-+	 */
-+	if (!is531x5(dev) || dev->chip_id == BCM53101_DEVICE_ID ||
-+	    dev->tag_protocol == DSA_TAG_PROTO_NONE ||
-+	    ds->num_ports <= B53_CPU_PORT ||
-+	    !dsa_is_cpu_port(ds, B53_CPU_PORT_25) ||
-+	    !dsa_is_unused_port(ds, B53_CPU_PORT))
-+		return 0;
-+
-+	/* Tx only, STP disabled, nothing flooded to it: only trapped frames */
-+	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_CTRL(B53_CPU_PORT),
-+			 PORT_CTRL_RX_DISABLE | PORT_CTRL_DIS_STATE);
-+	if (ret)
-+		return ret;
-+
-+	ret = b53_write8(dev, B53_CTRL_PAGE, B53_PORT_OVERRIDE_CTRL,
-+			 PORT_OVERRIDE_EN | PORT_OVERRIDE_SPEED_1000M |
-+			 PORT_OVERRIDE_FULL_DUPLEX | PORT_OVERRIDE_LINK);
-+	if (ret)
-+		return ret;
-+
-+	/* Select the destination before enabling the sources */
-+	ret = b53_write16(dev, B53_MGMT_PAGE, B53_MIR_CAP_CTL,
-+			  MIRROR_EN | B53_CPU_PORT_25);
-+	if (ret)
-+		return ret;
-+
-+	ret = b53_write48(dev, B53_MGMT_PAGE, B53_IG_MIR_MAC,
-+			  ether_addr_to_u64(eth_stp_addr));
-+	if (ret)
-+		return ret;
-+
-+	ret = b53_write16(dev, B53_MGMT_PAGE, B53_IG_MIR_CTL,
-+			  (MIRROR_DA << MIRROR_FILTER_SHIFT) |
-+			  (dsa_user_ports(ds) & MIRROR_MASK));
-+	if (ret)
-+		return ret;
-+
-+	ret = b53_write16(dev, B53_MGMT_PAGE, B53_EG_MIR_CTL,
-+			  BIT(B53_CPU_PORT));
-+	if (ret)
-+		return ret;
-+
-+	dev->cpu_mirror = true;
-+
-+	return 0;
-+}
-+
- static int b53_setup(struct dsa_switch *ds)
- {
- 	struct b53_device *dev = ds->priv;
-@@ -1391,6 +1458,10 @@ static int b53_setup(struct dsa_switch *ds)
- 			b53_disable_port(ds, port);
- 	}
- 
-+	ret = b53_setup_cpu_mirror(ds);
-+	if (ret)
-+		return ret;
-+
- 	ret = b53_enable_mcast_snooping(dev);
- 	if (ret)
- 		return ret;
-@@ -2688,6 +2759,12 @@ int b53_mirror_add(struct dsa_switch *ds, int port,
- 	u16 cap_port = b53_mirror_capture_port(dev, mirror->to_local_port);
- 	int ret;
- 
-+	if (dev->cpu_mirror) {
-+		NL_SET_ERR_MSG_MOD(extack,
-+				   "The mirror carries CPU traffic to port 5");
-+		return -EOPNOTSUPP;
-+	}
-+
- 	loc = ingress ? B53_IG_MIR_CTL : B53_EG_MIR_CTL;
- 	other_loc = ingress ? B53_EG_MIR_CTL : B53_IG_MIR_CTL;
- 
-diff --git a/drivers/net/dsa/b53/b53_priv.h b/drivers/net/dsa/b53/b53_priv.h
-index df00a5ae46c9d..82128f52b063c 100644
---- a/drivers/net/dsa/b53/b53_priv.h
-+++ b/drivers/net/dsa/b53/b53_priv.h
-@@ -173,6 +173,7 @@ struct b53_device {
- 	/* run time configuration */
- 	bool enable_jumbo;
- 	unsigned int mirror_port;
-+	bool cpu_mirror;
- 
- 	unsigned int num_vlans;
- 	struct b53_vlan *vlans;
+- 1/4: phy-handle and mdio no longer depend on each other, and phy-mode
+  also lists rmii, which the MAC has. The driver still refuses rmii with
+  a phy-handle or a fixed-link, and an mdio node without either. The
+  fixed-link example says the switch adds the RGMII delays (Andrew).
+- 2/4: dropped the bool in struct e1000_hw that duplicated the phylink
+  pointer (Maxime). phylink is destroyed after the PHY reset in remove()
+  and the probe error path. The phy-mode error no longer names phylink
+  (Maxime). Probe drops the carrier before registering the netdev.
+  e1000_down() clears TCTL_EN under phylink_lock, and a link-up during
+  a reset no longer enables TX again (Sashiko).
+- 3/4: the MDIO bus is registered for an mdio node with a fixed-link
+  too, and the phy-handle can point to any bus (Maxime, Andrew). An mdio
+  node with neither is refused, since e1000's own PHY code would drive
+  the bus too. phylink is set up before the bus.
+- Link to v1: https://patch.msgid.link/20261201-e1000-phylink-v1-0-21e6f1c816a0@telaak.dev
 
 ---
-base-commit: 5522001ea087422dccd05018e1b7ec9dc1060cd7
-change-id: 20261109-b53-bpdu-mirror-d3f66c7a7fd2
+Joseph Telaak (4):
+      dt-bindings: net: add the Intel CE4100 GbE
+      e1000: use phylink for a CE4100 fixed link
+      e1000: attach a CE4100 PHY through phylink
+      e1000: disable EEE on a CE4100 PHY under phylink
+
+ .../devicetree/bindings/net/intel,ce4100-gbe.yaml  |  90 +++++
+ MAINTAINERS                                        |   1 +
+ drivers/net/ethernet/intel/Kconfig                 |   1 +
+ drivers/net/ethernet/intel/e1000/e1000.h           |  17 +
+ drivers/net/ethernet/intel/e1000/e1000_ethtool.c   |  36 ++
+ drivers/net/ethernet/intel/e1000/e1000_hw.c        | 142 +++++++-
+ drivers/net/ethernet/intel/e1000/e1000_hw.h        |   6 +
+ drivers/net/ethernet/intel/e1000/e1000_main.c      | 398 +++++++++++++++++++--
+ 8 files changed, 664 insertions(+), 27 deletions(-)
+---
+base-commit: 7a58d2a78dcc87d7cf728cd4e6c11cd25db2c6ef
+change-id: 20261116-e1000-phylink-9d5ccc98baf9
 
 Best regards,
 --  
