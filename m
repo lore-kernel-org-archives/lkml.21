@@ -1,54 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.58
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.21
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797424136;
-	b=RimHe98Os2W/zACYkTJ3JGT0p8OUthn+MpzKAPWzz5+ZpREAYnwRm22kzBvT2XIgUVuL
-	 vTZ7qMLTK0yqMZHfN8XuxqwyF7Lt0UDSrljXYNexjATQB2cdTjPdHQyr97G+XonAQvU/u
-	 ea4+umb90CEfigqyDv9R68Lb5bi4vkYC+lJ6ORZGtmykW8s7scUEYqwv6fYhMIeeGG2vc
-	 8h4YQ165q+bi3offCtgvmqY2VbQwrQz/cN77A3WNOYZGYnl03ezMV37ab+tskws4nS4j5
-	 vFeuIzo+iltmWovu5irNV9scoMWSTNjE6PzcOePyQeHAf/3413VpveHGonMOsgho33w==
+	t=1797424137;
+	b=kr4qQeGwsr3JSDw+p7OSBTB2lxNMnJcEQCUWiBng4yetIya9Kujq4/YFXKtT2Ko5qEnK
+	 poF1r0Fi4ck9Fb8xhdc4dhAYydxiu55KPHFSPAog22dSGitMtueJVNg7u+14lfZvNPY9D
+	 TGdej/2rl8uPtwhSb8MHvCkeTkGXeUfPTwSvc8WTbQaAu1fIyUQ+xel6CcibrA3rTeytQ
+	 FymW8RbkFwOdGG89J1DJMAex7GKboDd5wUZCFWTvDdZsXSbNppQ/DG8lUsExuR0T469pH
+	 /ewjMtNKCRvvKLr2RK51+XRtcF2r09so/XkPw7Rd6GLsD90qCDE64lzceeYSG7b7kRA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797424136;
-	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
-	 X-Mizu-Trace-ID:X-Migadu-Flow:Message-ID:Date:MIME-Version:User-Agent:
-	 Subject:To:Cc:References:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=JFBlvdLtzTyPaaBFt9OIVG/Ixiz8klpPhaUuKNxCUPU=;
-	b=WEq02E4bZ89mqyCo36nfS9EW0eUUlJ79Y3fuvsE5uhainqYnN8BYbL4H11xXJbG2ntNh
-	 eAHGM/+F+u1hxE+3Nhy+r5mbZX7sfZtGHrWoD870TdYcFlFBsrQgafteT0Mddw72bu5wW
-	 YXxGGeZd0eMOBlsUEUB2l/VocEqCf2FBFIiPSREmW3IkEYUWf5X0FvmLyLVZZZD3c1dA3
-	 A77i6/zqOqtBexeQx4ewBg7BOjS4pWeogTXP6b2AdkqlNuPhAQnV1fHCP/CxRzDwAlnox
-	 cEH8Hlta6NdgHNv6Ja+7ZY5RDdsSQMTNLD+x/c9iXbTMzjIryXaBhRnFefGlygHxxbA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797424137;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:In-Reply-To:Organization;
+	bh=LWDTozoZ2gzPWtzahGBrIdLsyKRA0DZG81ZoHmMe6AI=;
+	b=mlaEtYMv9y1z29yTEbxGcKiI80wk57UB5NIEuivNmOnCVHNq1nbfVLemy9Yz69GRG8y9
+	 PQAUp4BonYCpAZcBl1cWmpZ2kl1juDYuCqXi+vnLce+7zzHaJOrjKWQUOMuYf4ZfjHeYx
+	 lSo4ARPRGwmKthiEszDLGklCQGJdg5zeaqn+ZbzsEX31oylY6yFGTprslbSxIFrjH1Ksn
+	 qhS3eGFGzEOiB5C2BfySruHW5qGhPlDrXvSqcNZJzVcyvdUChT1rTvG7ojc5FV8McORNw
+	 iCW8m9DKTiN3tJqKMm+nT5gdbLysxq2y9AHiHHju0TgVZZhdC6QqkgGBfp9uYz/3sHA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.dev;
-	spf=pass smtp.mailfrom=linux.dev;
-	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VL9UYHcM;
-	arc=none smtp.remote-ip=95.215.58.58
-Received: from mta1.migadu.com (out-58.mta1.migadu.com [95.215.58.58])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="jxtqP/gj";
+	arc=none smtp.remote-ip=198.175.65.21
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.21])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E162B606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:28:54 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E162B606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 11741606A329;
+	Wed, 16 Dec 2026 12:28:56 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 11741606A329
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=VL9UYHcM
-X-Envelope-To: linux-kernel@vger.kernel.org
-DKIM-Signature: a=rsa-sha256; bh=WuaVCXq83n5Svtz6bA5or/xXFrCfgS07FOGDZITWK0k=;
- c=simple/simple; d=linux.dev;
- h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
- t=1797424132; v=1; x=1798028932;
- b=VL9UYHcMB1wf0bIice9BrJD/oru4ytAKFZQ8HSnw0oyn+gkwwkOM99D1ySlK4wKQRnCJ9Y9P
- zPUwu7Ux/fWk/DGmS9B2bTDeXGuXcgLKdgyhB/xlBH4MFqjcsGnqDIGGe5TshTkHBo3h2i5FyNl
- DFfzDt75/Sgqhwu9eUQLxILM=
-X-Envelope-To: linux-kernel@vger.kernel.org
-Received: by smtp.migadu.com with ESMTPS id ef06852c24dadac5;
-	Wed, 16 Dec 2026 12:28:52 +0000
-X-Mizu-Trace-ID: ef06852c24dadac5
-X-Migadu-Flow: FLOW_OUT
-Message-ID: <a7559979-0ec6-4220-ac96-3afaa8583ca8@linux.dev>
-Date: Wed, 16 Dec 2026 20:28:33 +0800
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=jxtqP/gj
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797424138; x=1828960138;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:in-reply-to;
+  bh=LWDTozoZ2gzPWtzahGBrIdLsyKRA0DZG81ZoHmMe6AI=;
+  b=jxtqP/gjGCjTsA/xQBY2vTatGfiBQFBuI4a+TwhTtR627t9UmBknC/xQ
+   zkl1Ny7w1osf1idLUdYbdns59w7hCdUkeWiWlp6buAsnzQkDWRgN4ic18
+   G6rAMVHSBVHaPV4Pz6qrHMaRCMCBc24zxuTwN/fgRDxtEPQEFnll2YOdX
+   szMzSWoDAVM52HeHtBK00TV/TNKbXtkiQ+OPxP9zjaM8FVdr2UEGS4bB/
+   9usCRk9vsoPMjIRYPuh6nuv/ZG3ZOodMrZRPGHAXTk19FNSyFPXWjzfSj
+   lGzEzX8Futic5Zlc/dKGBjO44nW5YL/Kd3JDhqzEWkmSHfk5AlMswuBBR
+   g==;
+X-CSE-ConnectionGUID: M1iSjMT/TD+SqfCWUnEtFA==
+X-CSE-MsgGUID: rasmzfnRSxuV5b7nAdaEpA==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6639216"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6639216"
+Received: from fmviesa004.fm.intel.com ([10.60.135.144])
+  by orvoesa113.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 04:28:57 -0800
+X-CSE-ConnectionGUID: U072XfnvRDaPMvfAY0YcCw==
+X-CSE-MsgGUID: eoHG6aEhSOGhmHGOE0aPJQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17275360"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 04:28:54 -0800
+Date: Wed, 16 Dec 2026 14:28:52 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Joscha Loos <j.loos@posteo.net>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	Jonathan Cameron <jic23@kernel.org>,
+	Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>
+Subject: Re: [PATCH] iio: buffer-dma: reset next_dequeue when buffer is
+ enabled
+Message-ID: <ayKEBPAfe88btQHq@ashevche-desk.local>
+References: <20261216091838.1713731-1-j.loos@posteo.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,95 +82,52 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] mm/mglru: account refaults regardless of the evicting
- memcg
-To: Baolin Wang <baolin.wang@linux.alibaba.com>,
- Andrew Morton <akpm@linux-foundation.org>,
- Johannes Weiner <hannes@cmpxchg.org>, Kairui Song <kasong@tencent.com>,
- Barry Song <baohua@kernel.org>
-Cc: Michal Hocko <mhocko@kernel.org>, David Hildenbrand <david@kernel.org>,
- Lorenzo Stoakes <ljs@kernel.org>, Shakeel Butt <shakeel.butt@linux.dev>,
- Qi Zheng <qi.zheng@linux.dev>, Axel Rasmussen <axelrasmussen@google.com>,
- Yuanchu Xie <yuanchu@google.com>, Wei Xu <weixugc@google.com>,
- Baoquan He <baoquan.he@linux.dev>, Yu Zhao <yuzhao@google.com>,
- Kalesh Singh <kaleshsingh@google.com>, Suren Baghdasaryan
- <surenb@google.com>, Charan Teja Kalla <quic_charante@quicinc.com>,
- linux-mm@kvack.org, linux-kernel@vger.kernel.org,
- Ridong Chen <chenridong@xiaomi.com>
-References: <20261211073611.3162162-1-ridong.chen@linux.dev>
- <4c75cd3a-b8c4-40dc-a029-6e23fbfdb6f0@linux.alibaba.com>
-From: Ridong Chen <ridong.chen@linux.dev>
-In-Reply-To: <4c75cd3a-b8c4-40dc-a029-6e23fbfdb6f0@linux.alibaba.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 8bit
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261216091838.1713731-1-j.loos@posteo.net>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
+On Wed, Dec 16, 2026 at 09:18:43AM +0000, Joscha Loos wrote:
+> When a DMA buffer is enabled, queue->fileio.next_dequeue indicates
+> which of the fileio blocks will be read next. The DMA controller on
+> the other side (e.g. an FPGA DMAC), however, always (re-)starts
+> writing into the first allocated block whenever it is reinitialized.
 
+So, do I understand correctly that this is the limitation of the certain
+DMA engine?
 
-On 12/14/2026 4:11 PM, Baolin Wang wrote:
+> If userspace has previously done an odd number of refill() calls on
+> the buffer, queue->fileio.next_dequeue is left pointing at the second
+> block. If the IIO buffer is then destroyed and recreated -- which
+> reinitializes the DMA controller but not queue->fileio, since the
+> queue itself persists -- fileio ends up reading starting from the
+> second block while the DMA controller starts writing into the first
+> one. Userspace then reads stale/incorrect samples with no indication
+> anything went wrong.
+
+Okay, but I can't read it clearly: is it independent issue to the HW beneath?
+If so, drop the mention of the certain DMA engine and phrase the commit message
+in generic terms. In the comment block you may add the details of how the issue
+was found, reproduced, et cetera (which are useful for the history, but not
+so for the commit message).
+
+> Reproduce:
+>  1. Open an IIO buffer, call refill() an odd number of times
+>     (e.g. 5), then close the buffer without an even-numbered refill.
+>  2. Recreate the IIO buffer. This reinitializes the DMA controller,
+>     which starts writing to block 0 again, but queue->fileio.next_dequeue
+>     is still 1 from the previous session.
+>  3. Read from the buffer: fileio returns block 1 first, which the DMA
+>     controller has not yet written for this session -- buffers are
+>     effectively swapped.
 > 
-> 
-> On 12/11/26 3:36 PM, Ridong Chen wrote:
->> From: Ridong Chen <chenridong@xiaomi.com>
->>
->> lru_gen_refault() only counts WORKINGSET_REFAULT when the lruvec
->> decoded from the shadow entry matches the lruvec of the refaulting
->> folio.  When a folio is evicted from one memcg and faulted back in from
->> another, the refault is dropped from the statistics entirely.  This
->> happens whenever file pages are shared between memcgs, and also when
->> the evicting memcg has been removed in the meantime: its private ID is
->> gone, so the shadow resolves to the root lruvec.
->>
->> The classic LRU accounts the refault to the memcg that owns the folio
->> now and only uses the shadow's memcg for the activation decision.
->> Reading a 200M file in memcg A, reclaiming it, then reading it again
->> from a sibling memcg B gives:
->>
->>                                workingset_refault_file
->>                             classic   MGLRU   MGLRU, patched
->>    A kept                    +48648      +0          +48643
->>    A removed                 +48648      +0          +48643
->>    read back in A            +48648  +48643          +48643
->>
->> Userspace that watches refaults to detect thrashing, such as Android's
->> LMKD, does not see these refaults.
->>
->> Account the refault to the folio's lruvec before looking at the shadow,
->> like workingset_refault() does.  The per-tier refault stats and the
->> workingset handling still require the lruvec the folio was evicted
->> from, since they feed that lruvec's PID controller together with its
->> eviction stats.
->>
->> Fixes: 3af0191a594d ("Multi-gen LRU: fix workingset accounting")
->> Signed-off-by: Ridong Chen <chenridong@xiaomi.com>
->> ---
-> 
-> Good catch. But I don't think the right Fixes tag is 3af0191a594d, as the 
-> problem already existed before that commit. So I think it should be:
-> 
-> Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
-> 
-
-Hi Baolin,
-
-You're right. I built ac35a4902374 and ran the same test on it: a file
-read in memcg A, reclaimed, then read back from a sibling memcg B
-(with A kept or removed) gives +0 workingset_refault_file, while
-reading it back in A gives about +33K. So the refault was already
-dropped there, and 3af0191a594d only moved the counter before the
-recency check.
-
-I'll change the tag to
-
-Fixes: ac35a4902374 ("mm: multi-gen LRU: minimal implementation")
-
-in the next version. Thanks for the review!
-
-> 
-> Anyway, with this addressed,
-> Reviewed-by: Baolin Wang <baolin.wang@linux.alibaba.com>
+> Fix this by resetting queue->fileio.next_dequeue to 0 in
+> iio_dma_buffer_enable(), matching the DMA controller's own behavior
+> of always starting at the first block.
 
 -- 
-Best regards
-Ridong
+With Best Regards,
+Andy Shevchenko
+
 
