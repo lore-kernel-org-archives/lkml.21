@@ -1,54 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=125.209.209.51
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437234;
-	b=oN0QGky17vWB+wTc9zt2XX19hyoY6C9JzpLbmtL4Uv6Q3XzPQtAghdb/SqZKqtB28idZ
-	 IYAbOkrA6QsicdKJkpqjajR58qU4zMbUDsWxza7xxCZ/ElQ8SfD0s+OtTmAvlKT+tvLQw
-	 BhLu+HBUX1GKtSN3TOuJEnuWHkG7f+tp5BUWZdtN9m78QflTkPUCc28mzG805pXcKncNH
-	 JC3VkHL+bV0r0aFgqFfy0HRCAVx45/s3A6wLj5tU7W1dFZ+G7IXvY7hx9IN7ZK1FQSLcD
-	 7y9C+a4i4S5yMQRx/AJO4URWY9BGZeGlwEcXYosawleDnYDRJQmLPW8ur5k9oOaMiYQ==
+	t=1797437236;
+	b=U3PFs3j6jvWWACrjqOihkiLllN60r/+lupPIdR4S3XprMzhASk57zbpHaoY6p/8q/jAO
+	 WRzng9UtS/loEHort4tMmDLbN5XReHxhvWRLE4iF6A65hARGwvh6UULd77Zuy5Z4B97fy
+	 2MtFJF/QYRE+Bk7E8un1qPrPhdBUWnspvO7rEali8G9AyLOvyUSV5K4pltoxyfEbgy87Q
+	 1ZfyTo/lBdfWch73SrxZUR5bq+rbiVGuWzTKDkbVuAoKM5j8/c7jcax14cmtcJ6+mZfv9
+	 N1+g9gt19z+i9IDNq62VQpfOVajzhNs3UyNutS3SnIhOE50Drmtr+cBZ9x7zKUL47BA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437234;
-	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
-	 In-Reply-To:References:MIME-Version:Content-Type:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437236;
+	h=DMARC-Filter:DKIM-Signature:X-Originating-IP:Received:DKIM-Signature:
+	 X-Session-ID:X-Originating-IP:X-Works-Send-Opt:X-Works-Smtp-Source:
+	 Received:From:To:Cc:Subject:Date:Message-ID:MIME-Version:
 	 Content-Transfer-Encoding;
-	bh=DGYaqyw03TymBslkRTFZ33bl7f1XpPx5I2+ftIb0qo8=;
-	b=gqLcEbpJaRybaMhFiGRRfkmHgTMkctTi8sUlWXHmmVH8RZOZA85I7wwsPdhA65tlQqZU
-	 A+wJ6fFdTd5a9WTtWItPLeesmOrzwBJslBkEvzpf41KrcxjP5bAXS83mzT+QLrujEi+SU
-	 YhBPGSSRlL/I8HoxGp0W/HvDOWQ3ZD39Nx9DoYdyUyW3UMbO5HkHG9mJf/u9qXJFbTTi0
-	 SB05ZuAQyDJEyoO+PaKQkTAMlmopmeJKkgh7fzzDkJdJVRN3zeb3Ig3j4Dr1AyhAV/PVj
-	 +3O8GhJgjKxFaxB6Hd/xLALkhuGNmJ87fcNcYLgWAWIyrWrJisE9nK9UNQ0nWvQJPUw==
+	bh=I9zFpp6tuGWGa5oW5nPrwiqRb+FQYc2/ybCoI/E14Fw=;
+	b=BzSxNJ6cY4juZUoZCbdQGEeWSwtADjgXJk51Qahzt4XQOpBV/NARWgTI9QTT2AktYdSj
+	 BemC/o2bTu8EOoBlsNTci2EipiAUPqtKCgaPlU1zAL9YeJJE9KsZfKK0dMw51tn1zqXm3
+	 fiQJH/lqc4m6DhExzM1C1mkBa8D01aAqDbdvc+ilYkcCcUIO9NfTbU+FsYnREh7UJvbRj
+	 1MuIjq+h74O3pX92s4QRzpKtrnlxSwaqv73JOgx575cIq3FFpxQFCzBPQ6pYhwaxKms8F
+	 RGDpCkCc5xXpRnySKkQCHCpmya1ypWOlkxPDiGch4/KbdSK0iyDWuG04umq2fB+P87g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="JiS4r/gd";
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=pass header.from=skku.edu;
+	spf=pass smtp.mailfrom=skku.edu;
+	dkim=pass header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=NXb5kClI;
+	dkim=pass header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=PCVAGabQ;
+	arc=none smtp.remote-ip=125.209.209.51
+Received: from cvsmtppost102.wmail.worksmobile.com (cvsmtppost102.wmail.worksmobile.com [125.209.209.51])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 20908606A336;
-	Wed, 16 Dec 2026 16:07:14 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E53A3606A6A2
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 16:07:14 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org E53A3606A6A2
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=skku.edu
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=skku.edu
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=JiS4r/gd
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 79F721F01562;
-	Wed, 16 Dec 2026 16:07:12 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797437233;
-	bh=DGYaqyw03TymBslkRTFZ33bl7f1XpPx5I2+ftIb0qo8=;
-	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=JiS4r/gdOhaitxmAHyT8uP5YYljPXC3ngHQv54RI2f8ZMuzMMq3iBfZ7UVORbiixy
-	 lW+n6Cz4hVWCXZZ3QnxZePC512SKecElf8unQykwlKyE1cwXrNrzZ6OMj2gWkddZXU
-	 N30sRi4dS3Bmw1fUpBM0c518uaIqov8TIW/Y9BxDzpXnHV8TwDEc/6n/7fE6jj96Q+
-	 4uW+eGyx6jRvEBt8ovddVx5cAu6kwvjtvI1O/AysoA2GSTijd6AKnbQ8iadSs8fACF
-	 ywqVtFyf/AKlcGGZAn4oaehBwJKQ1j4b8fpeS/gIcDBExA/zWaajdHbA4npdVGocvq
-	 QtjPdZ/AHxr1A==
-From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
-To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
-Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>, "Tzvetomir Stoyanov (VMware)" <tz.stoyanov@gmail.com>, Donggeun Yoo <donggeunyoo.kernel@gmail.com>, linux-kernel@vger.kernel.org
-Subject: [PATCH v4 2/6] tracing: Publish trace_buffered_event with release barrier
-Date: Thu, 17 Dec 2026 01:07:10 +0900
-Message-ID: <20261216144524.46878-3-mhiramat@kernel.org>
-X-Mailer: UndineD 0.1
-In-Reply-To: <20261216144524.46878-1-mhiramat@kernel.org>
-References: <20261216144524.46878-1-mhiramat@kernel.org>
+	dkim=pass (2048-bit key) header.d=worksmobile.com header.i=@worksmobile.com header.a=rsa-sha256 header.s=s20171120 header.b=NXb5kClI;
+	dkim=pass (2048-bit key) header.d=skku.edu header.i=@skku.edu header.a=rsa-sha256 header.s=naverworks header.b=PCVAGabQ
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=worksmobile.com;
+	s=s20171120; t=1797437227;
+	bh=j9Bf6bitj3jyad/ciIxjrrAIhaLfzf4WJuFGjaRbHY4=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=NXb5kClIUH1Rn73dHWzkjAhPF+e1GE2z8pKl0B2Va5ArahN0VwjyopydgVt2RBOwR
+	 yxcMlrsjZa1twnAmUsuoWu/CNVmAxHh8+vHnSiAXHlhvvQ+VNxZq5cHU91dtetpyXq
+	 kz1SFgKMBK2mlzUmxxb27OcDikj2Koy/Mhlj2b9Oe2UDGTl6qP0ZIpktfKz/Vns+qQ
+	 Mmpq3Wb2i96dkUlcY51XLci8rt5+XPXTGGEpyCdebb18XdnMbIVW9O1uaT6RTp7aqy
+	 7g2p7XE5ow0hL26JXYRB2KPr8xnLecaiP1tAeb0BrMMM2ZnRi0fVsm7Sh5CrKBqPF/
+	 pV1OLcbND25lA==
+Received: from kr1-hmac-real-2 ([10.174.201.129])
+  by cvsmtppost102.wmail.worksmobile.com with ESMTP id d7sNmt+DQle3wwIP7uruKg
+  for <linux-kernel@vger.kernel.org>;
+  Wed, 16 Dec 2026 16:07:07 -0000
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/simple; d=skku.edu; s=naverworks;
+	t=1797437227; bh=j9Bf6bitj3jyad/ciIxjrrAIhaLfzf4WJuFGjaRbHY4=;
+	h=From:To:Subject:Date:Message-ID:From:Subject:Feedback-ID:
+	 X-Works-Security;
+	b=PCVAGabQEfv/suozxHP4ENPHZINB4ZqWf4MJfKt/HwbsOD+n8tCpPVjh9kG430TFV
+	 Wtguav9f1e8WabwllFgkMonp2hFRP9xD/gi+sdmlRQ3kTbkYs/ikiRZdc+XCUPV36o
+	 PzW8inN7tjlFJuIyQkKt7w4glx5mygDn/x01ciQrydm5lqi7D1HVtjeL3BKlMX3rbT
+	 YdGZZnnWc/bamtxOcuR9qbCSM8eMAYtJ8E1uWuzzQ32xjtObcm7yIJOZu/nIzo/KJQ
+	 VQ2z5tAzji4KEwWqXnuztJz+s/KpYY/HxYfyPwY/O0LZgnKoPyG4VEwetj4peDHlON
+	 1nBl7VHqH6wmQ==
+X-Session-ID: wKzYknjuSZStPWl4RMw8+A
+X-Works-Send-Opt: w/bXFqgmKAKmKAFYKqMqKA2mFAurjAumKAgmKxEmKqK/aAtwaBmmjA3YKxM/axKmKo2rFBwYjAg=
+X-Works-Smtp-Source: YdKmFAblFqJZ+HmrKo2d+6E=
+Received: from d4082dd914b5.tail196be.ts.net ([115.145.173.180])
+  by cvnsmtp101.wmail.worksmobile.com with ESMTP id wKzYknjuSZStPWl4RMw8+A
+  for <multiple recipients>
+  (version=TLSv1.3 cipher=TLS_AES_256_GCM_SHA384);
+  Wed, 16 Dec 2026 16:07:06 -0000
+From: Kyuwon Cho <kyuwon.cho@skku.edu>
+To: Dave Kleikamp <shaggy@kernel.org>
+Cc: jfs-discussion@lists.sourceforge.net,
+	linux-fsdevel@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH RESEND] jfs: validate directory entry name slot chains
+Date: Thu, 17 Dec 2026 01:07:06 +0900
+Message-ID: <179743653918.1705249.15836874269447013909@skku.edu>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -58,129 +86,157 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-trace_buffered_event_enable() allocates a per-CPU page without __GFP_ZERO,
-zeroes only the ring_buffer_event header with memset(), and assigns the
-pointer to per_cpu(trace_buffered_event, cpu) without a release barrier.
-This leaves stale data in the rest of the page, while remote CPUs running
-already-enabled events (for example when adding a filter or entering soft
-mode) read trace_buffered_event with a plain per-CPU load and immediately
-dereference event->type_len in trace_event_setup() -> rb_event_data().
+check_dtpage() validates sorted table entry heads and the free list, but
+not continuation slots used by entry names. A corrupt external directory
+page can give a long name a negative next slot. ciCompare() then follows
+it outside the slot array:
 
-Even when the page is zeroed with __GFP_ZERO, on weakly-ordered
-architectures such as arm64 a remote CPU can observe the newly published
-pointer before the page zeroing is visible, reading stale event->type_len
-bits that can trigger WARN_ON_ONCE, corrupt the event header, or invoke
-skip_time_extend() and write past the buffer near max_len. This ordering
-guarantee is also required before deferring trace_buffered_event_enable()
-until after event registration succeeds.
+  UBSAN: array-index-out-of-bounds in fs/jfs/jfs_dtree.c:3462:34
+  index -128 is out of range for type 'dtslot [128]'
+  Call Trace:
+   dtSearch (fs/jfs/jfs_dtree.c:3462 fs/jfs/jfs_dtree.c:642)
+   jfs_lookup (fs/jfs/namei.c:1464)
+   lookup_open (fs/namei.c:4536)
+   path_openat (fs/namei.c:4774 fs/namei.c:5013)
 
-Allocate the per-CPU page with __GFP_ZERO (dropping memset()), publish
-per_cpu(trace_buffered_event, cpu) with smp_store_release(), clear it with
-WRITE_ONCE() before freeing in trace_buffered_event_disable(), and pair
-with READ_ONCE(*this_cpu_ptr(&trace_buffered_event)) on reader fast paths.
+Pass the directory-index mode to the page validator so it can determine
+the leaf head capacity. Walk each name chain, reject slots that are out
+of the data area or already in use, and require the final slot to
+terminate the chain.
 
-Fixes: 0fc1b09ff1ff ("tracing: Use temp buffer when filtering events")
-Cc: stable@vger.kernel.org
-Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+Fixes: 1da177e4c3f4 ("Linux-2.6.12-rc2")
+Signed-off-by: Kyuwon Cho <kyuwon.cho@skku.edu>
 ---
-Changes in v4:
- - Allocate trace_buffered_event pages with __GFP_ZERO and drop the
-   redundant memset().
- - Reorganize and tighten the commit description.
-Changes in v3:
- - Newly added prerequisite patch publishing trace_buffered_event
-   with smp_store_release() and pairing with READ_ONCE() / WRITE_ONCE()
-   for weakly-ordered SMP architectures.
+RESEND: no changes. The first posting on 2 Dec 2026 went only to
+jfs-discussion, which lore.kernel.org does not archive, so this adds
+linux-fsdevel and LKML. It still applies to mainline 0f2b538a0e69.
 
- kernel/trace/trace.c | 20 +++++++++++++-------
- kernel/trace/trace.h |  4 ++--
- 2 files changed, 15 insertions(+), 9 deletions(-)
+The issue was found by an LLM-guided test generator that we are
+developing as a research prototype.
 
-diff --git a/kernel/trace/trace.c b/kernel/trace/trace.c
-index bfe405f1fbe9..c37a5f3e58e9 100644
---- a/kernel/trace/trace.c
-+++ b/kernel/trace/trace.c
-@@ -1794,7 +1794,7 @@ void trace_buffered_event_enable(void)
+The reproducer creates and mounts a crafted JFS image, then looks up a
+name in an external directory leaf whose continuation index is invalid.
+Mounting the image requires root in the initial namespace.
+
+The patch was tested on v7.4-rc5 and rebased onto mainline commit
+693c2e04e3f1 ("mm: kvmalloc: Bail if called with soft or hard IRQs
+disabled"), where it also builds successfully.
+
+ fs/jfs/jfs_dtree.c | 50 +++++++++++++++++++++++++++++++++++++++++++---
+ fs/jfs/jfs_dtree.h |  2 --
+ 2 files changed, 47 insertions(+), 5 deletions(-)
+
+diff --git a/fs/jfs/jfs_dtree.c b/fs/jfs/jfs_dtree.c
+index 8ce6e4458cc2..0d64fcf491df 100644
+--- a/fs/jfs/jfs_dtree.c
++++ b/fs/jfs/jfs_dtree.c
+@@ -115,7 +115,7 @@ struct dtsplit {
+ do {									\
+ 	BT_GETPAGE(IP, BN, MP, dtpage_t, SIZE, P, RC, i_dtroot);	\
+ 	if (!(RC)) {							\
+-		if ((BN) && !check_dtpage(P)) {				\
++		if ((BN) && !check_dtpage(P, DO_INDEX(IP))) {		\
+ 			BT_PUTPAGE(MP);					\
+ 			jfs_error((IP)->i_sb,				\
+ 				  "DT_GETPAGE: dtree page corrupt\n");	\
+@@ -134,6 +134,8 @@ do {									\
+ /*
+  * forward references
+  */
++static bool check_dtpage(dtpage_t *p, bool indexed);
++
+ static int dtSplitUp(tid_t tid, struct inode *ip,
+ 		     struct dtsplit * split, struct btstack * btstack);
  
- 	for_each_tracing_cpu(cpu) {
- 		page = alloc_pages_node(cpu_to_node(cpu),
--					GFP_KERNEL | __GFP_NORETRY, 0);
-+					GFP_KERNEL | __GFP_NORETRY | __GFP_ZERO, 0);
- 		/* This is just an optimization and can handle failures */
- 		if (!page) {
- 			pr_err("Failed to allocate event buffer\n");
-@@ -1802,9 +1802,12 @@ void trace_buffered_event_enable(void)
+@@ -4381,7 +4383,7 @@ bool check_dtroot(dtroot_t *p)
+ 	return true;
+ }
+ 
+-bool check_dtpage(dtpage_t *p)
++static bool check_dtpage(dtpage_t *p, bool indexed)
+ {
+ 	DECLARE_BITMAP(bitmap, DTPAGEMAXSLOT) = {0};
+ 	const int stblsize = ((PSIZE >> L2DTSLOTSIZE) + 31) >> L2DTSLOTSIZE;
+@@ -4436,6 +4438,10 @@ bool check_dtpage(dtpage_t *p)
  		}
  
- 		event = page_address(page);
--		memset(event, 0, sizeof(*event));
+ 		/* The last node in the free list must terminate with next = -1 */
++		if (unlikely(__test_and_set_bit(fsi, bitmap))) {
++			jfs_err("duplicate index%d in slot in dtpage\n", fsi);
++			return false;
++		}
+ 		if (unlikely(p->slot[fsi].next != -1)) {
+ 			jfs_err("Bad next:%d of the last slot in dtpage\n",
+ 					p->slot[fsi].next);
+@@ -4464,9 +4470,11 @@ bool check_dtpage(dtpage_t *p)
+ 	 */
+ 	for (i = 0; i < p->header.nextindex; i++) {
+ 		int idx = DT_GETSTBL(p)[i];
++		int next;
++		unsigned int headlen, namlen;
  
--		per_cpu(trace_buffered_event, cpu) = event;
-+		/*
-+		 * Order page zeroing before publishing the buffer pointer
-+		 * to remote CPUs.
-+		 */
-+		smp_store_release(&per_cpu(trace_buffered_event, cpu), event);
- 
- 		scoped_guard(preempt) {
- 			if (cpu == smp_processor_id() &&
-@@ -1853,8 +1856,10 @@ void trace_buffered_event_disable(void)
- 	synchronize_rcu();
- 
- 	for_each_tracing_cpu(cpu) {
--		free_page((unsigned long)per_cpu(trace_buffered_event, cpu));
--		per_cpu(trace_buffered_event, cpu) = NULL;
-+		struct ring_buffer_event *event = per_cpu(trace_buffered_event, cpu);
+ 		/* Check if index is out of valid data slot range */
+-		if (unlikely(idx < 1 || idx >= DTPAGEMAXSLOT)) {
++		if (unlikely(idx < 1 || idx >= p->header.stblindex)) {
+ 			jfs_err("Bad stbl[%d] index:%d (stblindex %d) in dtpage\n",
+ 					i, idx, p->header.stblindex);
+ 			return false;
+@@ -4477,6 +4485,42 @@ bool check_dtpage(dtpage_t *p)
+ 			jfs_err("Duplicate index:%d in stbl of dtpage\n", idx);
+ 			return false;
+ 		}
 +
-+		WRITE_ONCE(per_cpu(trace_buffered_event, cpu), NULL);
-+		free_page((unsigned long)event);
++		if (p->header.flag & BT_LEAF) {
++			struct ldtentry *entry = (struct ldtentry *)&p->slot[idx];
++
++			next = entry->next;
++			namlen = entry->namlen;
++			headlen = indexed ? DTLHDRDATALEN :
++					DTLHDRDATALEN_LEGACY;
++		} else {
++			struct idtentry *entry = (struct idtentry *)&p->slot[idx];
++
++			next = entry->next;
++			namlen = entry->namlen;
++			headlen = DTIHDRDATALEN;
++		}
++
++		namlen -= min(namlen, headlen);
++		while (namlen) {
++			if (unlikely(next < 1 || next >= p->header.stblindex)) {
++				jfs_err("Bad next:%d in dtpage entry %d\n", next, idx);
++				return false;
++			}
++			if (unlikely(__test_and_set_bit(next, bitmap))) {
++				jfs_err("Duplicate index:%d in dtpage entry %d\n",
++					next, idx);
++				return false;
++			}
++
++			namlen -= min_t(unsigned int, namlen, DTSLOTDATALEN);
++			next = p->slot[next].next;
++		}
++
++		if (unlikely(next != -1)) {
++			jfs_err("Bad final next:%d in dtpage entry %d\n", next, idx);
++			return false;
++		}
  	}
  
- 	/*
-@@ -1906,7 +1911,8 @@ trace_event_buffer_lock_reserve(struct trace_buffer **current_rb,
- 		 * is still quicker than no copy on match, but having
- 		 * to discard out of the ring buffer on a failed match.
- 		 */
--		if ((entry = __this_cpu_read(trace_buffered_event))) {
-+		entry = READ_ONCE(*this_cpu_ptr(&trace_buffered_event));
-+		if (entry) {
- 			int max_len = PAGE_SIZE - struct_size(entry, array, 1);
+ 	return true;
+diff --git a/fs/jfs/jfs_dtree.h b/fs/jfs/jfs_dtree.h
+index dfc87b6690a9..94dc16123c87 100644
+--- a/fs/jfs/jfs_dtree.h
++++ b/fs/jfs/jfs_dtree.h
+@@ -255,6 +255,4 @@ extern int dtModify(tid_t tid, struct inode *ip, struct component_name * key,
+ extern int jfs_readdir(struct file *file, struct dir_context *ctx);
  
- 			val = this_cpu_inc_return(trace_buffered_event_cnt);
-@@ -6613,7 +6619,7 @@ static int tracing_time_stamp_mode_open(struct inode *inode, struct file *file)
- 
- u64 tracing_event_time_stamp(struct trace_buffer *buffer, struct ring_buffer_event *rbe)
- {
--	if (rbe == this_cpu_read(trace_buffered_event))
-+	if (rbe == READ_ONCE(*this_cpu_ptr(&trace_buffered_event)))
- 		return ring_buffer_time_stamp(buffer);
- 
- 	return ring_buffer_event_time_stamp(buffer, rbe);
-diff --git a/kernel/trace/trace.h b/kernel/trace/trace.h
-index 0211db62d6a1..f01ffe4e5fd4 100644
---- a/kernel/trace/trace.h
-+++ b/kernel/trace/trace.h
-@@ -1693,7 +1693,7 @@ __buffer_unlock_commit(struct trace_buffer *buffer, struct ring_buffer_event *ev
- 	__this_cpu_write(trace_taskinfo_save, true);
- 
- 	/* If this is the temp buffer, we need to commit fully */
--	if (this_cpu_read(trace_buffered_event) == event) {
-+	if (READ_ONCE(*this_cpu_ptr(&trace_buffered_event)) == event) {
- 		/* Length is in event->array[0] */
- 		ring_buffer_write(buffer, event->array[0], &event->array[1]);
- 		/* Release the temp buffer */
-@@ -1708,7 +1708,7 @@ static inline void
- __trace_event_discard_commit(struct trace_buffer *buffer,
- 			     struct ring_buffer_event *event)
- {
--	if (this_cpu_read(trace_buffered_event) == event) {
-+	if (READ_ONCE(*this_cpu_ptr(&trace_buffered_event)) == event) {
- 		/* Simply release the temp buffer and enable preemption */
- 		this_cpu_dec(trace_buffered_event_cnt);
- 		preempt_enable_notrace();
+ extern bool check_dtroot(dtroot_t *p);
+-
+-extern bool check_dtpage(dtpage_t *p);
+ #endif				/* !_H_JFS_DTREE */
 -- 
 2.43.0
 
