@@ -1,78 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.128.210.58
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797437224;
-	b=eKqDsghgb9AnTRkN+i/7YprjBaBkVg48Sn59r9gICZ9wz7Ef39yB3U+RAMmfGy/qHSPw
-	 XRxk8DIsDye8rWbmFxO34w5uAc0QNFuh3wnEijifysYLWmPzsW5tcMNbqT+Jf1sTz9cSm
-	 7bl3/q6dMnHDtUYX+VYVLydKY860HUSMeB8ZjCzvcadqAoOC+xeA+C3WFAwMCU9k3IzLm
-	 9oN7W6tG/nZdBRMTPm5RjXJMnwpfmuL5H2Z0z+G77tZd8sTBZqFWpnr41/W2gGQQ7QwUs
-	 UAOgjRR3FMoqjZU0ttR06U6P4PqmXqhiGmhc8Kwcj9NFc0W+eELvIppcM0fpF69wClA==
+	t=1797437229;
+	b=1vfOcp7U4StDigrf3c5oJGkSH9VESmWrYy/0MUmTbHZ+/I4Q8eSsUus5+5UP8z5kCFEd
+	 qI2/cwrlAeJsRMg/FLx2GZ0KRR8rP/QXLL536hDJHRoUmpo1WkGXAcooiHPPeVT3F+RkK
+	 FEd2ea+SDHTFuzHR9+YWM/3XL6HbBcntia/RvmC1k1U56CbUEXEKh0b7htik5qD+Xapgx
+	 IqqSyDo08cwGr6vltvl++YauGDoNt+NVSkq/M9arAN/leBQ6Vrg0GJrQCsnBkrO80pKlP
+	 6YFOgDsON18cMlELDWqEF64pDzbNVpZ+/uvSOWzsDkuXq4g9DgFo92jwUryZVHYFSXg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797437224;
-	h=DMARC-Filter:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:
-	 X-Mailer:In-Reply-To:References:MIME-Version:
+	a=rsa-sha256; c=relaxed/relaxed; t=1797437229;
+	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
+	 In-Reply-To:References:MIME-Version:Content-Type:
 	 Content-Transfer-Encoding;
-	bh=7Y3bmY5mAWri2JHs8byo9kaoP42aNWprqtjRahzRphQ=;
-	b=y8JrxcT7nFPOp9dtHuxm6Ws5vEWpUNp7Gd0vVv+cmUklt4njiEynm1+Vhv6lARdAaiBu
-	 4huAMGenpwNc+UyHi0PsfUS3Ib9Z7dWQnHlFYoJKth9i4vBA6f0fe4vxMimI54p5xOJYV
-	 R+r4hFMXjAuE+rHZpG4zyVbmnjFF3zXoIicOGbyU+ya7U1jYE0lVIIM5Xaa7uTSTFgDKu
-	 s7GR+LBdEO4HBaaVSpInEr/8x2ujVEPd4mc0fMgkZSuoua4JV/pRYPyboDgt2xqOq0p/5
-	 Qo+BKuBfG16ks7WaHahNhMyRLCVzPAzhlIia6eEdTr0nCg65Zsy8+BatsbkFw9jZXhg==
+	bh=8eYydCvjtj/+3c2Bde9U5+MlgNyv0BerwjXNODLp58I=;
+	b=Kth1n2OOFknA/v+vFThHLuX4Yj3373ms28mXNZ0dkPLuYFqfg3EShI7fBP9su+3FaCHu
+	 jW65UEJsg7BTIaKc+zcodfUkr8eYmAJOpJRl28ARDJL9Ne7Py3f97XvWlX//SlBeVUFSV
+	 olqXt73lxiEqKGUJzTk8/GJ4+nt35cn2NgfYYWAg0mDnFg0sgQj2MlTHncekdJDidFVLO
+	 m5qFLL8cYVb9phx90vT/DonvfPVGVb3hLwuwbZc0RGFdXkc96SV68B1esGG+JCA81WerV
+	 +jlIuAN0MrJf6g0rvonKf8wA9/UfiBVZ6oilnncaDQXLA/fEMKpvLRbnHivLJr7v58g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=librecast.net;
-	spf=pass smtp.mailfrom=librecast.net;
-	dkim=pass header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=lrxXgxv+;
-	arc=none smtp.remote-ip=185.128.210.58
-Received: from bregans-0.gladserv.net (bregans-0.gladserv.net [185.128.210.58])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mzi9W+aU;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 02E24606A336;
-	Wed, 16 Dec 2026 16:07:02 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 02E24606A336
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=librecast.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=librecast.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EB9C760A2631;
+	Wed, 16 Dec 2026 16:07:08 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=librecast.net header.i=@librecast.net header.a=rsa-sha256 header.s=2026110900 header.b=lrxXgxv+
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=librecast.net; s=2026110900; h=Content-Transfer-Encoding:MIME-Version:
-	References:In-Reply-To:Message-ID:Date:Subject:Cc:To:From:Sender:Reply-To:
-	Content-Type:Content-ID:Content-Description:Resent-Date:Resent-From:
-	Resent-Sender:Resent-To:Resent-Cc:Resent-Message-ID:List-Id:List-Help:
-	List-Unsubscribe:List-Subscribe:List-Post:List-Owner:List-Archive;
-	bh=7Y3bmY5mAWri2JHs8byo9kaoP42aNWprqtjRahzRphQ=; t=1797437222; x=1798301222; 
-	b=lrxXgxv+XpdSLUjoz6m809vAkEg7l+l+EG+rnjz4Lc0pZGddawIC3L9MUabTNtqunym+emO8Z3K
-	0uDhW6HZJP2EsPFxf7drRAxwKWY4C2cHfht8tTa9eAsEDl3X9J5w2cKg3L/pkULkbLOjUHhbGiieu
-	XFP62MmaqdLJF2lJIQ0WZ2il9uYQeMwi1JqWYgzntQ4xwzPh+EExckz0atR/uy/gicWnn1+YtspEn
-	hcdjIlQnkt8gBvTs7WKb7m+J/UsH2Rv7lgDLLcb/EUZwrAehaWY0qW7YavHYw47yxa34APNBH3ZSl
-	w7irZpRw1C2eq7c+XvqhkuqGrD1W2U8zcvgg==;
-From: Brett A C Sheffield <bacs@librecast.net>
-To: gregkh@linuxfoundation.org
-Cc: stable@vger.kernel.org,
-	patches@lists.linux.dev,
-	linux-kernel@vger.kernel.org,
-	torvalds@linux-foundation.org,
-	akpm@linux-foundation.org,
-	linux@roeck-us.net,
-	shuah@kernel.org,
-	patches@kernelci.org,
-	lkft-triage@lists.linaro.org,
-	pavel@nabladev.com,
-	jonathanh@nvidia.com,
-	f.fainelli@gmail.com,
-	sudipm.mukherjee@gmail.com,
-	rwarsow@gmx.de,
-	conor@kernel.org,
-	hargar@microsoft.com,
-	broonie@kernel.org,
-	achill@achill.org,
-	sr@sladewatkins.com,
-	Brett A C Sheffield <bacs@librecast.net>
-Subject: Re: [PATCH 6.1 000/540] 6.1.196-rc1 review
-Date: Wed, 16 Dec 2026 15:57:57 +0000
-Message-ID: <20261216155802.34194-1-bacs@librecast.net>
-X-Mailer: git-send-email 2.56.1
-In-Reply-To: <20261216145245.998752809@linuxfoundation.org>
-References: <20261216145245.998752809@linuxfoundation.org>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=Mzi9W+aU
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ED5BC1F01567;
+	Wed, 16 Dec 2026 16:07:06 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797437228;
+	bh=8eYydCvjtj/+3c2Bde9U5+MlgNyv0BerwjXNODLp58I=;
+	h=From:To:Cc:Subject:Date:In-Reply-To:References;
+	b=Mzi9W+aUQol590XiSEBkoHkgRoXtKR0HTnMxz13LWbCFwfAzbOrhPnj81zVKGqaiS
+	 5+hD2Y2/QFBv3shfinf+KkYX9rpYsBzT/ux8X6aX7myTL5sDTCp7Y1rN8Lsuzn/kaL
+	 6hcr3Lzrg2DZVv5w/w9cjCt7gS3TlAjHNH8LHWrM/NTPihQVYrnOk41sazuq9KQumE
+	 J1PWndVu0xYK7SOkN+l1obcgSnraKbyfm+orxfU8zqpj+s6ISE7rUuzi6sl3g+AlUh
+	 Q1LQlKac8wDuTkEdcvwTG0/fvR6Q5avyZWvJGu+PjyaI0+5pn6MTZlmEOyBUfh3dnT
+	 miqpWP+3ZwtiA==
+From: "Masami Hiramatsu (Google)" <mhiramat@kernel.org>
+To: Steven Rostedt <rostedt@goodmis.org>, linux-trace-kernel@vger.kernel.org
+Cc: Mathieu Desnoyers <mathieu.desnoyers@efficios.com>, Tom Zanussi <zanussi@kernel.org>, "Tzvetomir Stoyanov (VMware)" <tz.stoyanov@gmail.com>, Donggeun Yoo <donggeunyoo.kernel@gmail.com>, linux-kernel@vger.kernel.org
+Subject: [PATCH v4 1/6] tracing: Clear RECORDED_CMD and RECORDED_TGID flags on register failure
+Date: Thu, 17 Dec 2026 01:07:05 +0900
+Message-ID: <20261216144524.46878-2-mhiramat@kernel.org>
+X-Mailer: UndineD 0.1
+In-Reply-To: <20261216144524.46878-1-mhiramat@kernel.org>
+References: <20261216144524.46878-1-mhiramat@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -82,14 +58,87 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+Content-Type: text/plain; charset=utf-8
 Content-Transfer-Encoding: 8bit
 
-# Librecast Test Results
+In __ftrace_event_enable_disable(), when RECORD_CMD or RECORD_TGID is
+enabled, tracing_start_cmdline_record() / tracing_start_tgid_record() is
+called and EVENT_FILE_FL_RECORDED_CMD_BIT / EVENT_FILE_FL_RECORDED_TGID_BIT
+is set before calling call->class->reg(call, TRACE_REG_REGISTER, file).
+If reg() fails, tracing_stop_cmdline_record() and
+tracing_stop_tgid_record() are called, but the corresponding flag bits
+remain set on file->flags.
 
-044/044 [ OK ] liblcrq
-010/010 [ OK ] libmld
-124/124 [ OK ] liblibrecast
+If record-cmd or record-tgid is later turned off and the event is
+subsequently enabled and disabled, the stale flag bit triggers an extra
+stop call and underflows the global cmdline/tgid recording refcount
+(sched_cmdline_ref / sched_tgid_ref drops from 0 to -1), preventing
+tracing_sched_register() from running on the next enable.
 
-CPU/kernel: Linux auntie 6.1.196-rc1-00541-gb499061e6983 #1 SMP PREEMPT_DYNAMIC Wed Dec 16 15:24:44 -00 2026 x86_64 AMD Ryzen 9 9950X 16-Core Processor AuthenticAMD GNU/Linux
+Reproducer (using trace-events-sample module to fail register_fprobe()):
 
-Tested-by: Brett A C Sheffield <bacs@librecast.net>
+  cd /sys/kernel/tracing
+  echo 0 > options/record-cmd
+  echo 0 > options/record-tgid
+  modprobe trace-events-sample
+  echo 'f:fprobes/testfp sample_timer_cb' >> dynamic_events
+  rmmod trace-events-sample
+  echo 1 > options/record-tgid
+  echo 1 > events/fprobes/testfp/enable   # fails with -ENOENT
+  echo 0 > options/record-tgid
+  modprobe trace-events-sample
+  echo 1 > events/fprobes/testfp/enable
+  echo 0 > events/fprobes/testfp/enable   # underflows sched_tgid_ref
+  echo 1 > options/record-tgid
+  echo 1 > events/fprobes/testfp/enable
+  sleep 1
+  cat saved_tgids
+
+Before:
+  `cat saved_tgids` prints nothing (empty), because sched_tgid_ref only
+  increments from -1 to 0 and tracing_sched_register() is never called.
+
+Expected:
+  `cat saved_tgids` prints recorded "<pid> <tgid>" entries (non-empty).
+
+Clear EVENT_FILE_FL_RECORDED_CMD_BIT and EVENT_FILE_FL_RECORDED_TGID_BIT
+in the registration error path alongside the stop calls.
+
+Fixes: e870e9a1240b ("tracing: Allow to disable cmdline recording")
+Fixes: d914ba37d714 ("tracing: Add support for recording tgid of tasks")
+Cc: stable@vger.kernel.org
+Signed-off-by: Masami Hiramatsu (Google) <mhiramat@kernel.org>
+---
+Changes in v4:
+ - Kept unchanged as base context (already accepted for the next merge
+   window).
+
+ kernel/trace/trace_events.c | 10 ++++++++--
+ 1 file changed, 8 insertions(+), 2 deletions(-)
+
+diff --git a/kernel/trace/trace_events.c b/kernel/trace/trace_events.c
+index 60720d9236a1..f33fd00d2604 100644
+--- a/kernel/trace/trace_events.c
++++ b/kernel/trace/trace_events.c
+@@ -912,10 +912,16 @@ static int __ftrace_event_enable_disable(struct trace_event_file *file,
+ 
+ 			ret = call->class->reg(call, TRACE_REG_REGISTER, file);
+ 			if (ret) {
+-				if (cmd)
++				if (cmd) {
++					clear_bit(EVENT_FILE_FL_RECORDED_CMD_BIT,
++						  &file->flags);
+ 					tracing_stop_cmdline_record();
+-				if (tgid)
++				}
++				if (tgid) {
++					clear_bit(EVENT_FILE_FL_RECORDED_TGID_BIT,
++						  &file->flags);
+ 					tracing_stop_tgid_record();
++				}
+ 				pr_info("event trace: Could not enable event "
+ 					"%s\n", trace_event_name(call));
+ 				break;
+-- 
+2.43.0
+
