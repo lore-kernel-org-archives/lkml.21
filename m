@@ -1,75 +1,75 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.216.69
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.198
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797395138;
-	b=nJJ0DF98aM8lhJlahqNc1dqJHajBFr9z3a+zvcbkXS3CE1sVC3/jkoZSAwJIoDOMBE31
-	 ak2tFq+NhT0XMEMW1ReBxvJg4xgS/aq/40B5vjldp0L+GulKyB7Bh66SKwVrGnJPbQCKn
-	 HQGMQ1hhRvhmIaY8yEXc7B5bt6J25ZacqWFUQH3bw5Q8JzXSb3ieVuVHnrkexpoq7EzpL
-	 BWZ+9gtl3EkJkzX2uiyUzYpEv78GbP2ako0mv5VnRkMzRMq+O6jAXbVA6dBPif6w3tDcD
-	 mKBRWyGp+TsCvsrr39etb5lEIcAcZ0eCG7MrQfNR5GkYN5+zD65Tb0wInw2gA5yWAEg==
+	t=1797395139;
+	b=IW7O5oAyAQbEysCeRYlUFFmDAF82bc/SkVPGwiyHVDZO+mw0jR3fjfxhB/f3phOn5cdo
+	 eiCB3zWHOa0/LjwGhKMnqG0PDTfIYjHIkZIofBB9p9QtdiJtAMu9oM6YXhj5Dku+gKTzB
+	 GTd1jL2wJCaszxnoEbVyQWtHNjJrxEJLR5k3N2ASdlo+S7CmjJxWkn9mXgQljixAmdIZG
+	 FPBx1VSlF6wEfdXNuEmiRv1iV3NmCD7YtQKTrhlGMYtk8YGEe6J4HCIfpLYIIvlMg6PBK
+	 RZfwOsdNeizX1o22T54E3bmB8fhQL7lYGFrZzUVRUaDS+2xzt5FUHd48HLX7e0XcNkA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797395138;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797395139;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
 	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Reply-To:Date:
 	 In-Reply-To:Mime-Version:References:X-Mailer:Message-ID:Subject:From:
 	 To:Cc:Content-Type;
-	bh=EMK0bMS+5Mw2PAspNjSaW/v13yOSjW8+ytEuGBTJOxU=;
-	b=A/5Ce65DjgeaVjAE68egpCj1i71OL5mgwwTvDCDlC1G7QFcRysiE5nw6YfFXfUICVuzr
-	 tUuayQ8s8JnVofELiYhbxELJ+AdYnftdyqroYvItWWNg57SWX7VzzAlGo34UxlIvEYVsH
-	 kucqUTPlETXX/gjU9CilT2x4kceb1y6j+BzNq8Q5EqJbohVq+mEnkFPDWJq57d9H+ILsm
-	 ajX9mEebBW5nZFq0tMoQjxL/SSrSXmAi+Cntbc2qnDy82GTMc7bC2LHuopo6N8CXRMY6O
-	 zosLwA41txREYCtzgzfJzqI5FI6D5rN4j+wsnwFGI7RJoaiIB12YB2Sw1z+qmLWa3rw==
+	bh=JE1HTHS8laL4+gCFL0NomoY4jhyTnPx6t+jbkqG/l6Q=;
+	b=cmGhxgK7l9BW3tpdCwOJJNC7ICJ+34R/sXW+A+Ok7T0xf/NW9GfakWKO+vhdQO85HnwD
+	 nQH+sXcDnfKOG7qwf88XRqKNrS1aRUL/UFil35bnY+UQBA8CnCOllFyEm81Jw6iIp2k0h
+	 ZTIOUho2RggRQvxEQiY/mADpq1xIfPmQ1GQ5+bZ0FvFxbD2YFm7RiNFCoQPg/hJm8Er3E
+	 RjfCZYfMK/a4KymXrjwC0VYRb3KcZvyCmPu1vg8526j+zGrr9WtHLwlz6gpp/b7S9X94d
+	 nDHvLyyyhNefqykaNrRXhQ65n5frfEqqYTjeB/z8adsaNDxd3bs0QwiMLxNDg8XCIKw==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=google.com;
 	spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b="UPGJ/Kwu";
-	arc=none smtp.remote-ip=209.85.216.69
-Received: from mail-pj1-f69.google.com (mail-pj1-f69.google.com [209.85.216.69])
+	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ur1UNa3j;
+	arc=none smtp.remote-ip=209.85.214.198
+Received: from mail-pl1-f198.google.com (mail-pl1-f198.google.com [209.85.214.198])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 640F6606A331
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:25:38 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 640F6606A331
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 65C5660A261F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:25:39 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 65C5660A261F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--seanjc.bounces.google.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=UPGJ/Kwu
-Received: by mail-pj1-f69.google.com with SMTP id 98e67ed59e1d1-3b41aa2b9a8so1248571a91.3
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:25:38 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=Ur1UNa3j
+Received: by mail-pl1-f198.google.com with SMTP id d9443c01a7336-2f0651873abso19403575ad.2
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 20:25:39 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797395138; x=1797999938; darn=vger.kernel.org;
+        d=google.com; s=20260707; t=1797395139; x=1797999939; darn=vger.kernel.org;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:reply-to:from:to:cc:subject:date:message-id
          :reply-to:content-type;
-        bh=EMK0bMS+5Mw2PAspNjSaW/v13yOSjW8+ytEuGBTJOxU=;
-        b=UPGJ/KwuU6gzmDZjUQPLQbg4FN+jLKRnxhVE3ZhsnTEBpoW4ZOr5MurvWzai4zkp0r
-         zLeyEZq92Ity4qgpRnrb2Qnmz0Xsjgu9iCtOWWrK+k336qIOeUEoSTzEbvs36AA4Fz9O
-         8BXvN4cfr83xdIPTN8glfJLWTlGSXU3lGMou0jPCYd/nmmm9yHvifOUEb9DFOdGrX/1P
-         p17wPiF/rL79sGoHY+ZQAnaKjDDLIxZfcLjUAf5jgY9ZWHwUNvuPWtYXwQxHbv2IJaKH
-         Qb7IVLazDI0CQEI6nFU5PXGTArElMxNez6Ee8uSmjoh8VA24v1O1TAxrYw3p053K2Cii
-         ZkgQ==
+        bh=JE1HTHS8laL4+gCFL0NomoY4jhyTnPx6t+jbkqG/l6Q=;
+        b=Ur1UNa3jQtp1/yX0AmWHZtsAjuVZKtrn970jlQykkABOgmPNpTwqBxRf2JggBPtJiR
+         ac1pIaBDPrEVY0LHTOupVqZkFIF05Y/JAB0GbbLcnLy2Gx2uaAqkh38UUOvo2mKVpOrw
+         vqeUhvrL8ngN9CwDvmnM07pmw8MchcEcRga7y92lR+yepaBzP7nm7JoAqV+J6UgEwP4w
+         bkNBH/AYHMndW3rdUFCR4LqVSx48QcFPP8m6JuIkFeXhFkL+a3/HprJUuybSGBd3Q0/T
+         ntf6QDxncDv3SjMgs5wts7iXHlBQiKRmVBNZr7YUjoCjf8/Tc6ZCwIBRw6AsLMpRRUvA
+         n98g==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797395138; x=1797999938;
+        d=1e100.net; s=20260707; t=1797395139; x=1797999939;
         h=content-type:cc:to:from:subject:message-id:references:mime-version
          :in-reply-to:date:reply-to:x-gm-message-state:from:to:cc:subject
          :date:message-id:reply-to:content-type;
-        bh=EMK0bMS+5Mw2PAspNjSaW/v13yOSjW8+ytEuGBTJOxU=;
-        b=s5lKZ/doWVVXVgVaN4u0lmdpV88m80guFC/luhbj4NC5yv/30Ug4IVX9vnUwOTKYim
-         d5ewcSPJMDdwo0qGkaY+jwyS3jyMYfYD2si0e6kkeeeVL6UTZ5r8VZEmi0kIwIpzvqlJ
-         04OKH9Bqw96qpEXAoJLZtsYopCGQ3bcInbHhz+FH2jDW6Tnn1M1JtTHFNWoJCue6UjbW
-         ZdSQlkrGTiAW3PZtgQmMnih0HNIrIP1IM/Fqp7A9mEh9S3wTA4AmQpGrQveo4a+pAEXl
-         31vQmPkY8MUYhiqsljpENPsjwYFVvNbH2G09PIjfGjR1RFHb0ZjIV/xX1N1wGtrl0aFO
-         FTYA==
-X-Forwarded-Encrypted: i=1; AL+hErGYuTXmaWX5WIa2UZob9AMWBQRO5aYv400BLLAd+bTJtRjbW9g/JWQYtf47nhD5F5DwH78T64GNeXUDi2Y=@vger.kernel.org
-X-Gm-Message-State: AB4q+uGSI52RPQAvgqhQ848oGyFW2DAXM2VUaHfVzTZmOreWF31TyIDh
-	v8yzmyHy0Efi8h9doYpTMmN9UcoyPl+Yq216apSyDo4hSFqXkyslPQaBq17kEhYMGpdWSV/kE+x
-	swBRhtg==
-X-Received: from pjtn14.prod.google.com ([2002:a17:90a:c68e:b0:3b5:f102:1729])
- (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:90b:278b:b0:3ad:3e8:12
- with SMTP id 98e67ed59e1d1-3b946040977mr1049626a91.48.1797395137535; Tue, 15
- Dec 2026 20:25:37 -0800 (PST)
+        bh=JE1HTHS8laL4+gCFL0NomoY4jhyTnPx6t+jbkqG/l6Q=;
+        b=S9xAIJMNdHLe6zpeZ8v9r0IeeIi35St09V2kVIzzcLRsr0SMMxTHtdFPEkBOR6Ijuq
+         ZXAdIVhgecGxLPB9Xsg+63X+LMXqP6E87JyZjX2RgqRmJg3ZptJkM5mH2SXK5CQUFPR8
+         HACpx+EqB60EO0QyLR5FZN/B81p9R5c82uDAeF2L+lH63GUvnXTkYg0ck48/mnUesokZ
+         KPey7GsoI7gZRYhcyB46YWp4MxtNbZGz0zM9FTfx2XBCxZms1ftLQ2M2AvDREd41YOgm
+         TBS46diT/gDeBqbF3IvO19VxgCcD6MMSI7jaK4dgvbBAdKv8kpnPsXfH+vnLfz3XMtN0
+         oqyw==
+X-Forwarded-Encrypted: i=1; AL+hErFIi0cpdUPwqbJu5kobSj2HUdRDjGuDVJCxbSLHd+VvB6bLxAVesE7TqQm/HSD7YS/NWfzh0d1/K0YuikY=@vger.kernel.org
+X-Gm-Message-State: AB4q+uFO9raYKJA65k4+OsExRZGs7MbbCpF81KafUItOyMdMnvxJ9lV2
+	+NucBfKXOxAcFv7buGiUvZyQIdfpm2cmfyZCiNqYa94NQuykNvujNjyc5fF2MJcX5uE4/ZyZw2e
+	bSdCUqA==
+X-Received: from plkb8.prod.google.com ([2002:a17:903:fa8:b0:2f4:c5d4:2937])
+ (user=seanjc job=prod-delivery.src-stubby-dispatcher) by 2002:a17:903:2f86:b0:2f3:eaae:72bd
+ with SMTP id d9443c01a7336-2f51f2de61fmr12012925ad.60.1797395138788; Tue, 15
+ Dec 2026 20:25:38 -0800 (PST)
 Reply-To: Sean Christopherson <seanjc@google.com>
-Date: Tue, 15 Dec 2026 20:25:24 -0800
+Date: Tue, 15 Dec 2026 20:25:25 -0800
 In-Reply-To: <20261216042525.65520-1-seanjc@google.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
@@ -82,89 +82,93 @@ Precedence: list
 Mime-Version: 1.0
 References: <20261216042525.65520-1-seanjc@google.com>
 X-Mailer: git-send-email 2.98.0.rc1.278.g4ba0cf19fe-goog
-Message-ID: <20261216042525.65520-7-seanjc@google.com>
-Subject: [GIT PULL] KVM: Uaccess hardening for 7.5
+Message-ID: <20261216042525.65520-8-seanjc@google.com>
+Subject: [GIT PULL] KVM: x86: VMX and TDX changes for 7.5
 From: Sean Christopherson <seanjc@google.com>
 To: Paolo Bonzini <pbonzini@redhat.com>
 Cc: kvm@vger.kernel.org, linux-kernel@vger.kernel.org, 
 	Sean Christopherson <seanjc@google.com>
 Content-Type: text/plain; charset="UTF-8"
 
-Fix the underlying bugs/messes that contributed to the now-fixed bugs where KVM
-would perform uaccesses using the wrong address space, and add more hardening
-to try and prevent such bugs from being introduced in the future.
+This has a conflict with the s/WARN_ON/WARN_ON_ONCE cleanup from the 'misc'
+branch.  This one drops a WARN in free_loaded_vmcs(); just do the same when
+resolving the conflict.
 
-This will conflict with Linus' tree (KVM fixes that already landed).  The
-resolution from linux-next is right (or both Mark and I got it wrong; hopefully
-it's the former).
+The following changes since commit 7475ea8b58616b33c04afb976cf0fbaad9dd63fb:
 
-https://lore.kernel.org/all/axbN3eKahCVhnErQ@sirena.org.uk
-
-The following changes since commit fe6ff8d5d675c01793b9f051d16055dd4aa75244:
-
-  Linux 7.4-rc5 (2026-11-29 14:20:14 -0800)
+  Linux 7.4-rc2 (2026-11-08 16:22:20 -0800)
 
 are available in the Git repository at:
 
-  https://github.com/kvm-x86/linux.git tags/kvm-x86-uaccess-7.5
+  https://github.com/kvm-x86/linux.git tags/kvm-x86-vmx-7.5
 
-for you to fetch changes up to 26efe7b31b60aca005a6bfef37b494820f675ea7:
+for you to fetch changes up to 7bdbbe4fdda069a79be8af6f10e52157fbb3a128:
 
-  KVM: x86: Rename __x86_set_memory_region() => x86_set_internal_memslot() (2026-12-03 08:39:15 -0800)
-
-----------------------------------------------------------------
-KVM uaccess hardening for 7.5
-
-Continue hardening KVM against rogue uaccesses in a dead/dying VM/process.
-
-When destroying a VM, nuke the memslots before calling kvm_arch_destroy_vm(),
-e.g. to guard against writing to guest memory during kvm_arch_destroy_vm()
-without going through uaccess, and disallow updating memslots from that point
-forward.
-
-Then, to regain the detection (via WARNs) that is effectively lost by nuking
-the memslots (which will short-circuit most bad uaccess calls), add checks on
-the validity of accessed *before* the memslot check, e.g. to help detect KVM
-bugs that might otherwise go silently unnoticed.
-
-Double down on open coding nVMX's vCPU teardown by tearing down the vCPU
-"as-is", instead of forcing a switch to L1 and then doing teardown.  The
-forced switch is quite heinous, as it requires KVM to *load* the vCPU when
-it's dying due to architectural constraints for active VMCSes.  Not only is
-that gross, it was also papering over a bug (hopefully just the one) where
-KVM was relying on the vCPU load for nested VMX to take vCPUs off the
-posted interrupts wakeup list.
+  KVM: TDX: Validate userspace CPUID input for KVM_TDX_INIT_VM (2026-11-17 16:32:24 -0800)
 
 ----------------------------------------------------------------
-Sean Christopherson (20):
-      KVM: x86: Drop dead check on an existing memslot not having any pages
-      KVM: WARN and error out if memslot update encounters existing slot with no pages
-      KVM: x86: Unmap VMAs for KVM-internal memslots when the memslot is freed
-      KVM: x86: Delete non-SMM internal memslot if creating SMM memslot fails
-      KVM: x86: Process all address spaces when deleting internal memslot
-      KVM: x86: Re-queue APICv update request if inhibiting APIC access page fails
-      KVM: x86: Map a separate VMA for each address space for internal memslots
-      KVM: Disallow setting memslots when the VM is being destroyed
-      KVM: Destroy memslots immediately after mmu_notifiers are unregistered
-      KVM: WARN if KVM attempts to do guest-related uaccess with "wrong" process
-      KVM: WARN and reject guest-based uaccess if VM is dying
-      KVM: Pre-check uaccesses in KVM's APIs to read/write guest memory
-      KVM: VMX: Explicility free vmcs01, not the current VMCS, in vCPU free paths
-      KVM: nVMX: Don't explicitly VMCLEAR+free() vmcs01's shadow VMCS when freeing vCPU
-      KVM: nVMX: Cancel the nested VMX Preemption Timer's hrtimer in free_nested()
-      KVM: Add lockdep-only APIs to query and assert that a vCPU is unreachable
-      KVM: VMX: Explicitly remove dying vCPUs from the PI wakeup list
-      KVM: nVMX: Don't switch to vmcs01 when freeing a vCPU
-      KVM: nVMX: Don't load+put the vCPU when freeing nested state for a dying vCPU
-      KVM: x86: Rename __x86_set_memory_region() => x86_set_internal_memslot()
+KVM VMX changes for 7.5
 
- arch/x86/kvm/lapic.c           |  42 ++++++++++++++++++++++++------------------
- arch/x86/kvm/vmx/nested.c      |  76 ++++++++++++++++++++++++++++++++++++----------------------------------------
- arch/x86/kvm/vmx/posted_intr.c |  68 ++++++++++++++++++++++++++++++++++++++++++--------------------------
- arch/x86/kvm/vmx/posted_intr.h |   1 +
- arch/x86/kvm/vmx/vmx.c         |  23 ++++++++++++++---------
- arch/x86/kvm/x86.c             | 110 +++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++-------------------------------------------------
- arch/x86/kvm/x86.h             |   4 ++--
- include/linux/kvm_host.h       |  22 +++++++++++++++++++---
- virt/kvm/kvm_main.c            |  70 +++++++++++++++++++++++++++++++++++++++++++++++++---------------------
- 9 files changed, 248 insertions(+), 168 deletions(-)
+ - Fix a handful of misc TDX bugs.
+
+ - Validate the CPUID info from userspace for TDX VMs, so that KVM doesn't
+   inadvertantly let userspace enable KVM-unsupported features in the
+   TDX-Module.
+
+ - Fix bugs in KVM's emulation of LMSW for L2.
+
+ - Fix misc bugs all over the place.
+
+----------------------------------------------------------------
+Amirmohammad Eftekhar (1):
+      KVM: nVMX: Nullify cached vmcs12 pointers if entering VMX operation fails
+
+Binbin Wu (5):
+      KVM: TDX: Charge misc cgroup before allocating HKID
+      KVM: TDX: Track configurable CPUID bits allowed by KVM
+      KVM: TDX: Add CORE_CAPABILITIES to the allowlist
+      KVM: TDX: Report only KVM-allowed CPUID bits in KVM_TDX_CAPABILITIES
+      KVM: TDX: Validate userspace CPUID input for KVM_TDX_INIT_VM
+
+Changyuan Lyu (1):
+      KVM: TDX: Set SIGNIFCANT_INDEX flag as appropriate when filling CPUID entries
+
+Mahmoud Abumandour (3):
+      KVM: nVMX: Honor L1-owned CR0 bits when emulating intercepted LMSW for L2
+      KVM: nVMX: Synthesize #GP if L2 writes a "bad" CR0 value via LMSW
+      KVM: selftests: Verify KVM handling of L1-owned CR0 bits on writes from L2
+
+Mushahid Hussain (1):
+      KVM: nVMX: Clear stale vmcs02 sync flag in free_nested()
+
+Peng Hao (1):
+      KVM: VMX: Remove redundant CPU_BASED_TPR_SHADOW check in nested_vmx_check_tpr_shadow_controls()
+
+Sean Christopherson (12):
+      KVM: TDX: Ratelimit the "EPT Violation on pending acceptance page" warning
+      KVM: x86: Add a helper to prepare vcpu->run for a SHUTDOWN exit to userspace
+      KVM: TDX: Synthesize SHUTDOWN instead of returning -EIO on unhandled EPT violation
+      KVM: nVMX: Preserve L1-owned bits in CR{0,4} read shadows
+      KVM: nVMX: Take full ownership of the post-VMXON CR{0,4} must-be-1 bits
+      KVM: VMX: Re-pend KVM_REQ_APIC_PAGE_RELOAD if getting backing pfn fails
+      KVM: nVMX: Do eVMCS consistency check on secondary controls iff they're enable
+      KVM: nVMX: Do eVMCS consistency check on VMFUNC controls iff they're enable
+      KVM: TDX: Reject KVM_TDX_INIT_VM if indexed CPUID functions don't match
+      KVM: VMX: Clear vmx->fail before exiting to userspace on failed VM-Enter
+      KVM: VMX: Dedup VM-Enter error handling for VM-Fail and VM-Exit
+      KVM: nVMX: Save shadow VMCS when getting nested state iff L2 is active
+
+ Documentation/virt/kvm/api.rst                     |   9 +-
+ arch/x86/kvm/regs.c                                |   6 -
+ arch/x86/kvm/regs.h                                |   1 -
+ arch/x86/kvm/svm/svm.c                             |   3 +-
+ arch/x86/kvm/vmx/hyperv.c                          |  12 +-
+ arch/x86/kvm/vmx/nested.c                          |  36 +--
+ arch/x86/kvm/vmx/tdx.c                             | 319 ++++++++++++++++++---
+ arch/x86/kvm/vmx/vmx.c                             |  75 +++--
+ arch/x86/kvm/x86.c                                 |   3 +-
+ include/linux/kvm_host.h                           |   8 +
+ .../testing/selftests/kvm/include/x86/processor.h  |   5 +
+ .../testing/selftests/kvm/x86/feature_msrs_test.c  |   2 +-
+ .../selftests/kvm/x86/nested_exceptions_test.c     |  73 +++++
+ 13 files changed, 421 insertions(+), 131 deletions(-)
