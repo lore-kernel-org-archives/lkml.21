@@ -1,94 +1,59 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.214.181
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797436571;
-	b=TX+BaN/XnaTuiNCK9yPIN1hwID3Djjy76JsuxxkW9sVvFv/EUjG/qfpk9AfDZwio3HxC
-	 2ovMgvbW57VMf11CaXRwV+ewIHsKuwBkBOA3mRmiOTjoBbiIZzHcoAgNegTksDKCLSgOL
-	 5n+GdNWzZGuPkPOMZ495E4ua72tLNKpUFZ4zGu9oNnrUYNF98/ZD2x1EBFYNZ3jukt2qy
-	 vqb+hGgwyBlCdtMRE2L8ZEJ1tZ6UdloEPxKx8QbNyIsf5tYTE7h81gL7Kr5GoixuLtq5R
-	 CHm/uBHFGq7sMGMeOVvoJnuoGUM2iUDQQq59wNd2OwNEoSkLQFAeFRyiB/ZQfdim49g==
+	t=1797436585;
+	b=z4Uslng1dbbSYqjUvM09VU7X07l5Ph40s6ahpqAOuQgq6fdwRSyrjBjiiCuwD/RD1E1G
+	 7mXGyFntLjL2cvGP5mh5/gJ6XVjeNt5FhLuVYHIoMg9HQAABXltCBpiVkH2Gi7bxrya2D
+	 /Td1LaDVwh01y01cgryurX36y3A3JXdEO6zVzT7gzKTpr8ohrpes/LMxZAOk3TBFS/DfP
+	 lzO1Kx+ibUR+9QLpMO7WzOmMQ/r78G90f/1tlEi2ZUqexBY4Ho+3uKqAqi8s35ia2B+qc
+	 aUTThWkHeC7MLEOwrI+RjGJnZlHNdC5Paj8nH9mUALKbV3QJKIYjtVKPzVpWFcwB8yQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797436571;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=7mhk3mrXshr/ys5NdNBfM0tj/zsF7NOJ3bwljjyBp5g=;
-	b=3KyedC3A1LGTKGHhI6k501Sk70q29UXasVrmeEsQU4M8eWdpst89uC8PQ4Nbmc0WOYiI
-	 AbAfceljwVhp7AlytY4cdS7HXAhKWaCkfsmjPqfakzXQRo4Bat4UyqsUFJt0fOjiZTRSH
-	 j0RSUNcOiW08I2JYbdZJrOBgPhgozuf80qTQP2G/CgqBxBfR+FGvPjXfLxRr/NtY/QdPq
-	 ktLAlL33Bq/S+WCGjCXX67keHt81x70hNFsWy3dP9fjIjG25YQdIw9gXAO2UfrB4zQmRi
-	 gl9ZCJRVyl/6zRC3vSz9Dnsq01O2dE0nMoXQ/CmfIln5Gi26P0eyeWDfuq8Fs2JImSg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797436585;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=WOyOSNXx102AoCeVFIqeh0QKdNo3IyO5BXQq6bv+RJE=;
+	b=2W4XCYd/aDAz3GI2GtgSXn8y4MHNB7mpaJSMz0Cq8EFwaiQI1Ajxtz3JQOgtSJTyu4Dw
+	 2JSku4s99NN6diSBQo/ZpBL421rCgLhB1qKFj0kkHbNGNMBydu56uo/wc82pgjgEvjVPc
+	 7kHwec9VvWjjtQNxYuNTplzVf0WiFfON6hSHPzQl/z5LCE/Hb/JOHsNbEK5/hX8eKxHvf
+	 +4hPe/jpIpFkeXqrNL4RL1rADvUwfy7pXqIi4UiIiC2nNBaclJoemB5/e/xrIVMUivDoG
+	 rEFK+xzkTg8LzTbXkN7xNDZS3bwvCNMrZdgtcikCoQZyjMrAaI57HDaVuBR9F1/y0GA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oppp0UvB;
-	arc=none smtp.remote-ip=209.85.214.181
-Received: from mail-pl1-f181.google.com (mail-pl1-f181.google.com [209.85.214.181])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ABy714t9;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 42D24606A33C
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:56:10 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 42D24606A33C
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 57155606A324;
+	Wed, 16 Dec 2026 15:56:25 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=Oppp0UvB
-Received: by mail-pl1-f181.google.com with SMTP id d9443c01a7336-2f01f296937so16422125ad.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 07:56:10 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797436570; x=1798041370; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=7mhk3mrXshr/ys5NdNBfM0tj/zsF7NOJ3bwljjyBp5g=;
-        b=Oppp0UvBROQMrS8zrEG+unrypYutIH3Mr13M8g0ig7wP3wa79dc8hmNIchZBZKB8jR
-         zbUz8BVZHikuc5ll7IXaD9pyLgnjjLHufVvL+0FUkRACiTdjVp2BU8++rH1rfVfs9ggT
-         92lvtUuLvKwzI3al25lumlTjUm+Fbg3cs+hoQ6Wh+lJPvHX9t9suhI6pKbe6ZCdX173I
-         23ZdYxz9KFcFAQ3EY10Rl7fR6sfnlhKJUVi4XEJ8G9jKNWPvJE+y3kG33hPNQQ1G6DQZ
-         CRqMoXipckkD8AxVqWc7nIYteLye2i6z+6zs2TXfr5H7ARv0YSD3oW11CLAQMvcTgXTD
-         ofZQ==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797436570; x=1798041370;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=7mhk3mrXshr/ys5NdNBfM0tj/zsF7NOJ3bwljjyBp5g=;
-        b=I9dXaNn73YyItRWRV87GQn4h61hxCR4wAuZvcmpJamR7B6BLovPTOWOIwZ2dzAdHGH
-         OjGGg152AlWWQpuysGjjZxeNRc03FoOzQWQc/fobrs7l/9N9Hz/+/XnttFLRAcczBLq2
-         uXEKiOvlMd/lSBzSqZ/AEr+lq/nWvaL+v+OAwK/FY2fq8kVEjsRWJTOqpMy3YtycqYZB
-         fhT7eTnCAL3WAW0DacydlCQSU03v9D7Clltw/aivZAV4TAestIS0ggbyksZhpCLZMhU5
-         8XUaRGg+UrtMJpeXF0KV/rRFGq7Gzi7u9SVtglOQlDLWWxpugk4ymT30jj42WCdX31wf
-         U25Q==
-X-Forwarded-Encrypted: i=1; AL+hErFl+9De2LyLVio8zNMkBJIM6Nr5FmOP8/zMWdsVZ1Ng8yinVSPHQiB0NdDIXoLtwVC9NsSgD788TJXbR/s=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFuEm0Mwh0fw2WLtWSRxNtizavs/+NRA/xUA6x89LVE3PJdKjm4
-	smZhA7ZjShMZRg5ipJLzPFF4bBKJs8cWy11z732/MzXnkwW2ZVMVWTzP
-X-Gm-Gg: AZFdTZc/Y1/IBKCGA0rWgugHfgGM8pTpr8y3UjAIop+DxAcJeEzg1IIbOhbzkEStuik
-	IVaxT7ENSMysdd/fgo7O7AaYa4sa14zdSV3FypXsPpCCYvQSAHZxlgOvzHw/kUPjKc/VU/IqA5z
-	hZpchNmZjnaVvsNpzcRmFku/THA89Wet8a/1GRjdqI2L142SCIHvTqlFu0GnEpHPt5s8Byik7pj
-	a918OcPthy/nVupBq5KCods2HxT+4SCGrI+23xzhvWhSAZL+E5Z54qk3n6kwaxckT+kIES8IHwL
-	YExUyB8lCXqSPXqsNfDNpjRoUOzp/NmkPgwaMjRXRpnxaDDg3rU49B35UW7zbbn1Qpk7DlzNGBI
-	9/I7Vke+fx5WKPrDNagbBT2iEDLDOQTKwYWxOeWtlRpB0DlSvK5ufZRZWSwqBpJSLHHd0LAofVm
-	TCyumceWEt+D6kKMBTJoy6ht9JZva8XaTfrk7hXCfrre1Z23j8KjVA1BTmwYozFenPoEkTdfZ51
-	smURdsmwfvaBZ1pXvCQ3okZGFAX9SZGvTbTwRPdZwblIiuUUd9vpFOtpgLi/OoIlkfr/lEyxznf
-	mf33FTrbjfnnVwZuKLw+LAetpr98e+db3HTvRNIPwmFh
-X-Received: by 2002:a17:903:1b26:b0:2f0:8799:415f with SMTP id d9443c01a7336-2f51ff920cemr33154415ad.44.1797436569039;
-        Wed, 16 Dec 2026 07:56:09 -0800 (PST)
-Received: from gmail.com ([183.12.113.150])
-        by smtp.gmail.com with ESMTPSA id d9443c01a7336-2f509b9ca1dsm51614875ad.46.2026.12.16.07.56.07
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 07:56:08 -0800 (PST)
-Date: Wed, 16 Dec 2026 23:56:03 +0800
-From: Yonghao Zhang <hyz3367@gmail.com>
-To: Mathieu Poirier <mathieu.poirier@linaro.org>
-Cc: andersson@kernel.org, linux-remoteproc@vger.kernel.org,
-	linux-kernel@vger.kernel.org
-Subject: Re: [PATCH v2 4/4] remoteproc: core: Clean up after a failed recovery
-Message-ID: <20261216155603.bhmoic3cyswviy37@gmail.com>
-References: <20261124071409.972-1-hyz3367@gmail.com>
- <20261124071409.972-5-hyz3367@gmail.com>
- <axgjGXH-ZWPKKe7G@p14s>
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ABy714t9
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 26EAF1F00936;
+	Wed, 16 Dec 2026 15:56:22 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797436584;
+	bh=WOyOSNXx102AoCeVFIqeh0QKdNo3IyO5BXQq6bv+RJE=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ABy714t9dvf3tsLwV2GDuvXgGezbkRJQQPbPNMqtBJQIX3sxyvqyXpaKkGQeXEzQF
+	 OO1uxFzlSF0QKzTYm9oVWpzhdMgkcGclN4dkAT70dRjVFntbzzxI7XesP5XsclHAER
+	 kaHScXDmBIGHQEUt4n0lUxzQ2ErtDlqIpzI6TdO/RI2qWEuu4DxOqrViGm2gnPvqTZ
+	 eYk6QU2P8+qbDkiDybUtIL6YDBp6B7ioXtWtvcKdtcMaaBbKt+jJ2ZNSOXwfOj/gbC
+	 SFRQlvKGxv+A65ZjYe0H82h1fgN2fTQZBNQf+CuBe/jGHasuf4NnDLJbHBBfWOuvnS
+	 232OyvlDUCt5Q==
+Date: Wed, 16 Dec 2026 15:56:20 +0000
+From: Simon Horman <horms@kernel.org>
+To: yuanfuxie@stu.pku.edu.cn
+Cc: shenjian15@huawei.com, shaojijie@huawei.com, andrew+netdev@lunn.ch,
+	davem@davemloft.net, edumazet@kernel.org, kuba@kernel.org,
+	pabeni@redhat.com, netdev@vger.kernel.org,
+	linux-kernel@vger.kernel.org, yangshuaisong@h-partners.com,
+	kees+treewide@kernel.org, chenhao418@huawei.com,
+	tanhuazhong@huawei.com, linyunsheng@huawei.com,
+	lipeng321@huawei.com
+Subject: Re: [PATCH net] net: hns3: shut down timer and work in
+ hclge_state_uninit
+Message-ID: <20261216155620.GK192805@horms.kernel.org>
+References: <20261210080227.4194167-1-yuanfuxie@stu.pku.edu.cn>
+ <20261216154932.1002112-1-horms@kernel.org>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -100,137 +65,69 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <axgjGXH-ZWPKKe7G@p14s>
+In-Reply-To: <20261216154932.1002112-1-horms@kernel.org>
 
-Hi Mathieu
-
-Thanks for the review.
-
-On Tue, Dec 08, 2026 at 09:32:41AM -0600, Mathieu Poirier wrote:
-> On Tue, Nov 24, 2026 at 03:14:09PM +0800, Yonghao Zhang wrote:
-> > Release the resources on the failure paths of rproc_boot_recovery(),
-> > the same way rproc_shutdown() does, and void the power count in
-> > rproc_trigger_recovery() when a failed recovery leaves the processor
-> > offline or detached.
-> > 
-> > Fixes: ba194232edc0 ("remoteproc: Support attach recovery after rproc crash")
-> > Signed-off-by: Yonghao Zhang <hyz3367@gmail.com>
-> > ---
-> >  drivers/remoteproc/remoteproc_core.c | 31 +++++++++++++++++++++++++++-
-> >  1 file changed, 30 insertions(+), 1 deletion(-)
-> > 
-> > diff --git a/drivers/remoteproc/remoteproc_core.c b/drivers/remoteproc/remoteproc_core.c
-> > index 8c3fc85b8f04..3e700c94110d 100644
-> > --- a/drivers/remoteproc/remoteproc_core.c
-> > +++ b/drivers/remoteproc/remoteproc_core.c
-> > @@ -1800,7 +1800,7 @@ static int rproc_boot_recovery(struct rproc *rproc)
-> >  	ret = request_firmware(&firmware_p, rproc->firmware, dev);
-> >  	if (ret < 0) {
-> >  		dev_err(dev, "request_firmware failed: %d\n", ret);
-> > -		return ret;
-> > +		goto clean_up_resources;
-> >  	}
-> >  
-> >  	/* boot the remote processor up again */
-> > @@ -1808,6 +1808,24 @@ static int rproc_boot_recovery(struct rproc *rproc)
-> >  
-> >  	release_firmware(firmware_p);
-> >  
-> > +	if (ret < 0)
-> > +		goto clean_up_resources;
-> > +
-> > +	return 0;
-> > +
-> > +clean_up_resources:
-> > +	/*
-> > +	 * rproc_stop() has already switched the remote processor off;
-> > +	 * release the resources of the boot this recovery was trying to
-> > +	 * restore.
-> > +	 */
-> > +	rproc_resource_cleanup(rproc);
-> > +	/* release HW resources if needed */
-> > +	rproc_unprepare_device(rproc);
-> > +	rproc_disable_iommu(rproc);
-> > +	kfree(rproc->cached_table);
-> > +	rproc->cached_table = NULL;
-> > +	rproc->table_ptr = NULL;
+On Wed, Dec 16, 2026 at 03:49:32PM +0000, Simon Horman wrote:
+> This is an AI-generated review of your patch. The human sending this
+> email has considered the AI review valid, or at least plausible.
+> Full review at: https://netdev-ai.bots.linux.dev/sashiko/#/patchset/20261210080227.4194167-1-yuanfuxie@stu.pku.edu.cn?part=1
+> ---
+> net: hns3: shut down timer and work in hclge_state_uninit
 > 
-> I would rather leave it to users to trigger a shutdown via sysfs/debugfs to
-> recover a remote processor that failed to recover properly.
+> This commit changes hclge_state_uninit() to use timer_shutdown_sync() and
+> disable_delayed_work_sync() instead of timer_delete_sync() and
+> cancel_delayed_work_sync(). The goal is to stop an in-flight misc IRQ, or
+> hclge_reset_event(), from re-arming reset_timer or re-queuing service_task
+> after they have been drained during removal.
+
+...
+
+> [Severity: Low]
+> The Fixes: tag points at 7be1b9f3e99f ("net: hns3: make hclge_service
+> use delayed workqueue"). Does that commit actually introduce the race
+> described here?
 > 
-
-In rproc_boot_recovery(), rproc->state is already set to RPROC_OFFLINE 
-after rproc_stop() suceeds.  And rproc_attach_recovery() is also like that,
-meaning __rproc_detach() sets rproc->state to RPROC_DETACHED, and
-rproc_attach_recovery() cleans up the resources before calling
-rproc_attach().
-
-So if request_firmware(), rproc_start(), or rproc_attach() fails after that,
-the user can't shutdown or recover the remote core:
- - writing "stop" to sysfs state calls __rproc_shutdown(), which returns
-   -EINVAL because state is not RUNNING/ATTACHED/CRASHED (and
-   debugfs has no shutdown entry).
- - writing "recover" to sysfs (or debugfs) recovery calls
-   rproc_trigger_recovery() , which does nothing because state is not
-   RPROC_CRASHED.
- - writing "start" to sysfs state calls rproc_boot(), which sees
-   rproc->power > 0 and returns 0 without starting anything.
- - rproc_del() also calls __rproc_shutdown(rproc, true), which hits the
-   same state check and skips cleanup, leaking the resources.
-
-And if rproc->state is set to RPROC_CRASHED on failure so the user
-could call rproc_shutdown(), __rproc_shutdown() would call rproc_stop()
-one more time on an already stopped core.
-
-Given this, would you prefer cleaning up here (similar to
-rproc_attach_recovery()) so the device is cleanly offline and the user
-can write "start" again, or do you have another way in mind to let them
-shut it down from that state?
-
-> >  	return ret;
-> >  }
-> >  
-> > @@ -1848,6 +1866,17 @@ int rproc_trigger_recovery(struct rproc *rproc)
-> >  	else
-> >  		ret = rproc_boot_recovery(rproc);
-> >  
-> > +	/*
-> > +	 * A failed recovery leaves the remote processor offline or
-> > +	 * detached, where rproc_shutdown() cannot release the power
-> > +	 * references: void them.
-> > +	 */
-> > +	if (ret && (rproc->state == RPROC_OFFLINE ||
-> > +		    rproc->state == RPROC_DETACHED)) {
-> > +		dev_err(dev, "failed to recover %s: %d\n", rproc->name, ret);
-> > +		atomic_set(&rproc->power, 0);
+> As far as I can tell, 7be1b9f3e99f only converted the periodic
+> service_timer and service_task into a delayed_work. At that point,
+> hclge_reset_task_schedule() still queued the separate
+> hdev->rst_service_task work_struct, not hdev->service_task. That
+> commit also did not touch hdev->reset_timer, or the ordering of the
+> misc vector teardown in hclge_uninit_ae_dev(). This change would not
+> fix anything on top of that tree, because the requeue path it closes
+> does not exist there yet.
 > 
-> There is a number of failure path in rproc_attach_recovery() and
-> rproc_boot_recovery() that will leave the remote processor in a CRASHED state.
+> The pieces this patch deals with seem to come from other commits:
 > 
-> Thanks,
-> Mathieu
+>   - The uninit ordering, where the work is cancelled before the misc
+>     vector is disabled, goes back to 466b0c00391b ("net: hns3: Add
+>     support for misc interrupt").
+>   - hdev->reset_timer was added by 65e41e7e6838 ("net: hns3: add
+>     error handler for hclge_reset()").
+>   - rst_service_task and mbx_service_task were folded into
+>     service_task by 1c6dfe6fc6f7 ("net: hns3: remove mailbox and
+>     reset work in hclge_main"). That is the point where
+>     hclge_misc_irq_handle() -> hclge_reset_task_schedule() starts
+>     re-queuing the delayed work that is being disabled here.
 > 
+> This is aimed at net and stable, and the backport tooling uses the
+> Fixes: tag to decide which trees need it. Could you recheck the
+> history and pick the right commit? That would be 466b0c00391b for the
+> ordering problem in general, or 1c6dfe6fc6f7 if you want to scope it
+> to the unified service_task path. Should the reset_timer half also
+> reference 65e41e7e6838?
 
-This condition is equivalent to (ret && rproc->state != RPROC_CRASHED).
-When rproc_stop() or __rproc_detach() fails in rproc_boot_recovery() or
-rproc_attach_recovery(), rproc->state stays RPROC_CRASHED. That is why
-atomic_set(&rproc->power, 0) is only done for RPROC_OFFLINE and
-RPROC_DETACHED: when it is still RPROC_CRASHED, the power count is kept
-so users can still run rproc_shutdown() or recovery.
+The other issues raised by this AI-generated review are pre-existing,
+and I think we can treat them as out-of scope wrt this patch.
 
-The comment in v2 was a bit misleading since it sounded like every
-failed recovery ends up offline or detached, and dev_err() should
-probably be moved outside the state check so it prints for CRASHED
-failures too.
+But I think that the above issue regarding the Fixes tag is correct and
+should be addressed. Possibly by the maintainer updating the tags when
+applying.
 
-Thanks,
-Yonghao
+I recommend:
 
-> > +	}
-> > +
-> >  unlock_mutex:
-> >  	mutex_unlock(&rproc->lock);
-> >  	return ret;
-> > -- 
-> > 2.34.1
-> > 
+Fixes: 1c6dfe6fc6f7 ("net: hns3: remove mailbox and reset work in hclge_main")
+Fixes: 65e41e7e6838 ("net: hns3: add error handler for hclge_reset()")
+
+The patch itself looks good to me:
+
+Reviewed-by: Simon Horman <horms@kernel.org>
