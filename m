@@ -1,93 +1,79 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.63
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
 ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797392128;
-	b=wLLRnZ3L+nIBS2jYxSrfAuVECOvIIDOdtXufQrVYlOeO0clajaVNk0i3QHfFVmsaUsrt
-	 kVav0FMqKGrARQByxDlqfPDUULV54Ineq3JvbqVD/Xu2itlH8DbBl3un0NWHm4mQT8xqO
-	 A2quxwpDkGG2eG7WG7fCeinwzeeGJCZSjq7gHVnLucN36KDQ0LiLUTgi7tEPDPUc3atLC
-	 6JV6AcqJjgaE1p1yywmNgWSoYipO8ektR++VRXAg8PJCHMPiaRDFJMqwc98nwdX2pTF/o
-	 UTWjSQLJMhb1CY5DqcC2wkv0HQyQHuUtYlyQLw/U2IuGkdtTOWtGyRJI+wqL2QKkwMQ==
+	t=1797392178;
+	b=Q1qdUEbR1PJbJo0DuNX65IS0y8mmFbXf8b52sEpoSqEfd+6cYA+zjZ1tScpZ9ZGUi7pS
+	 /TSYOxpwKHYyyeP5Vzlv5mJmZwX0PsYFh92dVIqM5NwYlgtn6kEdNSaV8q4U4xq8hC4Bc
+	 peIwN3hojSTyMjsFJnI49A2/tbUU8xWOfSwZOkpKMI8ZvSK8tSPLC571K+A6z2p4XqyYS
+	 +nISeBdc0pBpZm4dfqLoleOMSXA+1Wkc7Spb3I6lid2i6hr5gkfxATZNg+ZIuxCpZ5KeI
+	 /FVjyGpYv7q+jUBXQIctCE6NGXYCQtEx/quCDhvSl7PNv/ODST4UfMK+lBGxWsLFIdQ==
 ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797392128;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:Date:From:To:Cc:
-	 Subject:Message-ID:References:Content-Type:Content-Disposition:
-	 In-Reply-To:X-ClientProxiedBy:MIME-Version:X-MS-TrafficTypeDiagnostic:
-	 X-MS-PublicTrafficType:client-request-id:request-id:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
-	 X-MS-Exchange-CrossTenant-UserPrincipalName:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ry4nKzHHl8K3utjDo+NuVirMuzdFOFLsDxN++DEgnPg=;
-	b=BPfiXRdHBq+IQfSmWQeFQ6eBE1AlovROfnY3XMYElDZRxTXJbJurIp2mxeFTS+daDF+8
-	 fGVB+yUO0On7e6sdG4fF6Q7q8uc+CBRH2HXTznYQqJAlBDY4rM55/R7zzX/l5TjG0Ety9
-	 xXm7bqMOQNiNRl5kMqQ4GYb0Glc6NYy2/xuU0rSGAGzzZ7sd15Ng43qax3TQmzA2QVoNB
-	 7dkDtYrX5fXkeIGS6QFKhpdI1rE058kXG6OHfodGTQF26jzvbZ2Zup0phar92s/l7RRVY
-	 AN7NFfgh1OY1i679VPPeE5jI7njhf3yIGcfIl3lglktJYnT60H3Dh4JtU/bbn8Arz8w==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797392178;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Iy3BXzjgpaSnx8yFEBjQJHa3fZaCHy2C+u9EM2y/kCw=;
+	b=gGDMU6JOX6yt2E9KS4+zP840cvIuliBlO6kx8Ywl5Wgno6/femungTwPlHwSj0foXttX
+	 8wKyG3IokC5YUwNIyarUXQblTXlcAl7j+ZwFgSvPNEQAJAJkYu1Hl6Z2MPnoNujjTqvlS
+	 q6NtZNyI6z8QrOa0rDkXdbjC7LbYdS5o3FjE2FI2xqGK8ebYTgplzNQBdBHc2bCm4rlVl
+	 VyVxDww5mQzmKthk7qby5Tccivwwfz/dwurWI4vFNBLeF8NAFilxXiGRkLQ7gvN8UXZIG
+	 yoBSnFRMVmCnTVWa4A/kPCffyzuYE8hP2gRgXuZf98v8vNTuUBGgWRF+K3grhmbjNCA==
 ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=oss.nxp.com;
-	spf=pass smtp.mailfrom=oss.nxp.com;
-	dkim=pass header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=lzJoIVl0;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.72.63
-Received: from AM0PR02CU008.outbound.protection.outlook.com (mail-westeuropeazon11013063.outbound.protection.outlook.com [52.101.72.63])
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWw6x+S2;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 442FA606A31D;
-	Wed, 16 Dec 2026 03:35:28 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 442FA606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=oss.nxp.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=oss.nxp.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 10C84606A31D;
+	Wed, 16 Dec 2026 03:36:17 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=NXP1.onmicrosoft.com header.i=@NXP1.onmicrosoft.com header.a=rsa-sha256 header.s=selector1-NXP1-onmicrosoft-com header.b=lzJoIVl0
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=aCA7rlzfipGAsmNJSkK4nZhGbtcnk4x1b2jXyf5Uf4IMOGxQqBSpVym5KkKC/5sJZHs4wFjvNI/ILfUD5Bs8ypl7Cu4tnt31UjumJPfNferrB6+sNqSZnrlLRf3hH6e2hQnnp5wVyiTTULM1ZTyusvKpo5hvn9bv6b1P5egBpyIOyv12DokVSLicMVo5GomI7JVAzRaYcrgORebE1qUJCZLMtibW/EadMlRpH9hmZU6pMkFFdnKXqqo/KnzxMm84vI8NRQ+SdjdlTWeOHinzPUX9+xIi2BsFMTdyKR5MwZLOcKEHIoMjrLPqNBRaPxn5TCbb3CfJ3gfXk5DYz5fRcA==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ry4nKzHHl8K3utjDo+NuVirMuzdFOFLsDxN++DEgnPg=;
- b=xCR5pc8SWsYKK1nG/SlfE7fvfNhhMwlkcXO9G5bZVRAszjNPFuMi5ZHU814uObJVoI7oNNaHWXXdFnVPKslnOeR7YAib41It4zYQDdNPb8RS9vk9vNuzO6R1oZ9DzrglyXWiAD/NsQVtdXO1Y7FQZU8IduBi5egjEhYJhRmQLHyMCY5FADfnZkAMEzUVk60IqowrsDeDpP1mQskbhVRpPuKFrdnSN0g+omZnWW5sqczJn7Nl4tIj7ABjZpGr5Jpn/5g+9oNJm0qbZ3xXgQWan9kxrl3Pl/lDPwoXEUm8lOWvUHBb6w+sw+8vrHkG5+r66PeMqYJvwkNvseCP9NjRmA==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
- smtp.mailfrom=oss.nxp.com; dmarc=pass action=none header.from=oss.nxp.com;
- dkim=pass header.d=oss.nxp.com; arc=none
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=NXP1.onmicrosoft.com;
- s=selector1-NXP1-onmicrosoft-com;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ry4nKzHHl8K3utjDo+NuVirMuzdFOFLsDxN++DEgnPg=;
- b=lzJoIVl0tVr3dFysWlOt6U8PvHfzZtZIIphF2pf1gCCAGqTExZ/sN4zkIwk5uLIvMJO4+5msDLd9DZ0O99WHkb6FPRqlyri1x2+y7VFWra6zE8aeZDzJq08I3zEk+B1V4kZkMFgpcFP1s2jNC5OMwGzu2F1l9RoEu0KvktY1ijeyZ0zW96axULbfPrHpbmZak9E3R7G0eEHc92YdF6N36B8zvOyU+pMu4rAnJkh3DTf9PzZT++3AGFg/Y7VnD6ULGsNP/kKWdsDvZ99+uWcwM0jgW9IPuy7F3YneM2GeiQkQJ8mpSJbyWIz/2dL1gRNQxPLfMQ2IcdrYpLksr6ioBw==
-Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
- header.d=none;dmarc=none action=none header.from=oss.nxp.com;
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com (2603:10a6:102:2b4::21)
- by AMZPR04MB244878.eurprd04.prod.outlook.com with HTTP via P2P; Wed, 16 Dec
- 2026 03:35:24 +0000
-Received: from PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d]) by PAXPR04MB9422.eurprd04.prod.outlook.com
- ([fe80::54e:28bf:aa85:d25d%3]) with mapi id 15.21.0709.015; Wed, 16 Dec 2026
- 03:35:24 +0000
-Date: Wed, 16 Dec 2026 11:32:07 +0800
-From: Xu Yang <xu.yang_2@oss.nxp.com>
-To: Advait Dhamorikar <advaitd@mechasystems.com>
-Cc: linux-usb@vger.kernel.org, linux-pm@vger.kernel.org, 
-	imx@lists.linux.dev, linux-kernel@vger.kernel.org, 
-	Thinh Nguyen <Thinh.Nguyen@synopsys.com>, Ulf Hansson <ulfh@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
-	Sascha Hauer <s.hauer@pengutronix.de>, Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
-	Xu Yang <xu.yang_2@nxp.com>, jun.li@nxp.com
-Subject: Re: usb: dwc3: imx8mp: avoiding xHCI reinit on resume without USB
- wakeup
-Message-ID: <clr2geghoxwnvf3gwzmrhipfoyeaeivkxlzjbmp54v3i3mugpu@cxxack5ijdin>
-References: <CAAPs2HRD0tdyT8sz2phFUQhkSPQ_nx7+GSA=OimAqV4kxcyoeg@mail.gmail.com>
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAAPs2HRD0tdyT8sz2phFUQhkSPQ_nx7+GSA=OimAqV4kxcyoeg@mail.gmail.com>
-X-ClientProxiedBy: AM0PR02CA0178.eurprd02.prod.outlook.com
- (2603:10a6:20b:28e::15) To PAXPR04MB9422.eurprd04.prod.outlook.com
- (2603:10a6:102:2b4::21)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=UWw6x+S2
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797392177;
+	b=wOJs6TeBzA0mLfBEWL1LCgOTy/eLsj+cS1HjHcpDMPURnKHlJ/08jMrOYd3Iv02CVa+b
+	 N1jWoNgFxv4OK//rDA4/jKlXEz/mmHjUvVrK8za0EgDd78aPazE7on7krX4hhg9wALOzp
+	 DP1+ItzIKJJysZ1K4jyGY3JduuU9sstkebVw3KPnFqDWbxrlfFZTqVtj7aXfYa8EWcMTM
+	 971E5CL4mT/+S/Q3KwmOkARXm2kiLxqfVQzykGIpK+XO15zqRmRjTj0c25VmTHJnFY7w0
+	 nf+LfSLfKh2IeR0mIvlDmbUdLmGsTpCRh4IVoI2IiuPo1TWJnP4Kun4C19pO3fR/jDQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797392177;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:X-Mailer:
+	 X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To:Content-Transfer-Encoding;
+	bh=Iy3BXzjgpaSnx8yFEBjQJHa3fZaCHy2C+u9EM2y/kCw=;
+	b=anUKPWYrJwP6cK8olhSP+yXEDBDrL/bmzO4hVDlTm3VuZmG62mTQW+DAYso7s5A80/It
+	 qbyXyv21NFRWPvAuMTZ2q/tOKEXZscTPHLlc/K3NwTg23D3gWlx2GPH+Dxq/czITqIUym
+	 Y9gRav9mpftZKETnRIb+ELJkT3mXH8B5tR+AKOItNcx1NSKCrBjG270MblED3yPebGqMk
+	 kE0ur2qfF/6bclaYxlOEwwZ4OOH9lX2G5w4aSFV1FKiN8lMsmDT4O0uohQ0Pm+GKUUAbj
+	 PQl8aIlid5MIW0armqdRY73g4X+qE7rkQFqgwxdcvEDocEys5FR4VZneHo5+LVEsxXQ==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	(No client certificate requested)
+	by smtp.kernel.org (Postfix) with ESMTPS id D9D001F00936;
+	Wed, 16 Dec 2026 03:36:16 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797392177;
+	bh=Iy3BXzjgpaSnx8yFEBjQJHa3fZaCHy2C+u9EM2y/kCw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=UWw6x+S2cOrorJW6Li6uCvQQtbdd/jof6bxj65EU3TTOH105H+/kNTPfPl6W1HB8G
+	 3czBWqJDHDdfCL1qdOZJxI8rqFxQzAmgnYBnHwZB1UHfs65R5NyF01PvfhHY/WGKKy
+	 Nux+s7fIivmaauB/q4DwXXIjGyRZmGTQOoK9eexe2EdMk0+3O8WYhoheGDKVx+7mVJ
+	 fjbooV0C7DZ4bPDFwXMSBnwS7FsLtaJgWjCdyuthd7V9KKZb/BksUZkps3e7um799e
+	 R6/SgTJEJLhyya0FAllTWME8TLJR5Zr4xAIM2Sx9jlaZ7cWr2IrETV8luKndmHFR7U
+	 yQ99W0sKy6MMw==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 3EC7A544A4;
+	Wed, 16 Dec 2026 03:36:16 +0000 (UTC)
+From: Pavee Zheng via B4 Relay <devnull+pavee.zheng.gmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 11:35:51 +0800
+Subject: [PATCH v2] io_uring/bpf-ops: serialize bpf_io_unreg() with ring
+ teardown
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -97,114 +83,232 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-MS-TrafficTypeDiagnostic: PAXPR04MB9422:EE_|AMZPR04MB244878:EE_
-X-MS-PublicTrafficType: Email
-client-request-id: b71c32dc-58a4-4464-a9f4-9df8742aed74
-request-id: f216c174-1447-4077-e300-08df5b259eab
-X-MS-Office365-Filtering-Correlation-Id: f216c174-1447-4077-e300-08df5b259eab
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|19092799006|376014|1800799024|23010399003|366016|11063799006|5023799004|56012099006|22082099003|18002099003|10067099003|261022075727099003|261021121427099003|261028144727099003|261026140227099003|261009223027099003|261102123227099003|261026121527099003|261022105027099003;
-X-Microsoft-Antispam-Message-Info:
-	bd2vhf9ZmEAsGY02d1z4Q1e8R01J9oAvszlCerDV3PIHFZjqpiesOiOAoCL0oH5wEl40Tu2KMskLXXyxrAXfKKSASBzJjNz3LpIorz086enrdzGRKnmwSzVXSMUpN4CRMAn2DMbjby//XCLvA/CiC/2ji5kK63yQANGB23JcUMHvNm9swkPsmHGN94Ly+k96KuNG65tiKnFtu1X7KpaKatdVw9s8Vox1ow3r7BsMsHTwpfP5V0N60dV9LQXrC4+2lOJIo14I7Yt+JmERtT7U854QBSZPMjqsPrdwep9Hh8tjZtxqUweaNEAXTwVoi5bcd2vmXjh4imUIkBML783yk4YDjHierBKc3nMrPLu7uRQyJAZLLoHGf4nM8u80bIIqfyKIDKFXk3A0+gGwYOu27eg/CtmKhR1Q1+y3A+keBBLo7vx/HOmN3XiD5Wk8IXwXcYTqMTlQlJDsFKuEw2SzeWPj5lNL863idi7+H2kYieTfgLaJeNmY8oC2fWPuUQD7wyHVH+UJm1sHlkOfBTO7QeV0erGUHbtJ0sG6DTxQ0VtywCEgQ67l/P3JJZ2i74fXGC3Tbf00RhfLXkGm8F4/JbTu3/qa7lEu29RKwK4HO1Bh/KuxS5Tiy8gI+uooToOm
-X-Forefront-Antispam-Report:
-	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:;PTR:;CAT:NONE;SFS:(13230040)(19092799006)(376014)(1800799024)(23010399003)(366016)(11063799006)(5023799004)(56012099006)(22082099003)(18002099003)(10067099003)(261022075727099003)(261021121427099003)(261028144727099003)(261026140227099003)(261009223027099003)(261102123227099003)(261026121527099003)(261022105027099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	=?us-ascii?Q?tLLZ4w3kTKN7vVp1c4ee3cJnsB3C0FcDIsfq+0r9h4Mwby3NgQNal4eIm/vT?=
- =?us-ascii?Q?7PdXOMWH9Lg3vOgBEJPr3fDe/Ww72vKUTum9Vau94VDkUTJ9SvUxRcLxu9G2?=
- =?us-ascii?Q?b5Kct4P3+bISh85POY0yKyYOSX1sZWki8QZ0tUt76QkFl9I43jaLlcVBN20i?=
- =?us-ascii?Q?jtCshDPL/Z4cgp7/F02zfFfM4sHo6Xw9J+K2Q+pecaZlQZHm9X9dzjeX6mzG?=
- =?us-ascii?Q?SrbDONeMCnlifiEiRUzhVsjJOKj3ifrLjfA83cOKQIFleQM5d9/cwvwqU0Y0?=
- =?us-ascii?Q?OI0KwQo9eI5UkDIAYuXLoobjksBuiOHXqa90ex9cqQJhsfcEo7VEQf8Le0MF?=
- =?us-ascii?Q?QyqMMFJ7Q/P3qvbDZy8Z38nJa3cXGW9VqnsOlW3aBIm/MAYQlVMLcDQQXLCM?=
- =?us-ascii?Q?fqQ5yxOAwgvT6G4H+BC3a3wCbdWzmqkOEFabuflAGQ73S/dmZ7CpSXLwBSX6?=
- =?us-ascii?Q?/1IyjhZHdAvjsEnmoV/PZca7QAspvO+ojDI85VbGMxLfGWk5O5be8fubImzM?=
- =?us-ascii?Q?vBX5U612DCSUHUd2xDe7MqYlUraKASC1RhCIJNiGJc/gceIQmA1D5OcVt7x2?=
- =?us-ascii?Q?RUdcFe4Klgb2Y7i/OhMseFRLH+OX7FsG7VssIIBWRQxxCA2kqwVceQ8qju5T?=
- =?us-ascii?Q?XscDIwlRuz9nVhpgb8IxDeQLFEop1D4XAve+Csd4bSs/sq/Y8vLWmTgmTG0d?=
- =?us-ascii?Q?XEzux2RH781+8YtqUFc97M3Fz7i4lgRqgNf/CACMhpurRULGtVb8Kcj7sFn+?=
- =?us-ascii?Q?mHt2VOpta3E9EWd4K/Yhj3aiLdmbuSzTsdpnv773fGqRqHitRdf2fOVT4zFI?=
- =?us-ascii?Q?XFpEy5LWQoc/bn3T0L3AfndJIs+4T0QUjH+wCFMVfAzqZQlP15x+eZdbxbyT?=
- =?us-ascii?Q?SPCTMEAu2bN7nn88tFqMzlZppGOucVaBsfRkQjbUlYpxzqWqCPDlrWYDHJmg?=
- =?us-ascii?Q?nxGU59c+OVC/J1fOz1ThJQpPX1opT9D89QflBjOk/6iLxu4EVj8Lb8IBujWE?=
- =?us-ascii?Q?d1ZGfY/KS73XzS3XcsW3tjQBGl5GIVBgiEimbyRJLhFmuuPwFoIoX4jEP/Wq?=
- =?us-ascii?Q?/EUT7m9NXGGh0M04UxOCDCbWrQfbMhOlUEDddM6Lw7IsNtssC6QitldhUmCW?=
- =?us-ascii?Q?BqUERdxYmtQHx+o6ZarYdJhk5ja8MRGi2u09aWRvY9P9iTFw1+D76MjEIekU?=
- =?us-ascii?Q?4aB2RWgD1VpKHPJyzM1K0NK6mapRZc+J4IdserPm38ae9Y8YR5Pg1Dx1zLwH?=
- =?us-ascii?Q?Stj8pzBYH2Jx7hy0VR2ybnJ+IjLxQR6PaazKE5ci2Ivw5c4KTNd2bHD1EPpf?=
- =?us-ascii?Q?bs8mqlIqpLzLH58l+tetHOrq5trBFrfZgNhNCijWxRClKArVd2pHlXG5whYE?=
- =?us-ascii?Q?jXIxRofQzu4i89TdA2C7bj3oA0Vf6XG+855WAUymIjnvdD1369SoVOMxl+KM?=
- =?us-ascii?Q?jL52EiudUPEJzqU6TkFNdVrPBVlT5vrKzHe4xo53Y2/jJmyTnf1xHNd+fErN?=
- =?us-ascii?Q?VAUJUn8dSCGkDZ6bSX3iqLttGgqVKsh8baOVhLBbEeTWzMHI3XJYEpV1ztG2?=
- =?us-ascii?Q?18Sjebt53O/jvVUYWSmVtaX+YOBxLS7UsmbXSjToDXm5w1Ab8mGh8wWh4UfS?=
- =?us-ascii?Q?5Wj9XGcL0j+9hvgmRRCMu+CkKMeD7MUtq9Vfyao6wDlBdnUuS4wjvXKJMEd/?=
- =?us-ascii?Q?svMyY89mtZtMv639o8AKzaXyE2eVJtw+rx50wX8WUJ+qXKQP02JowOPJ8lJ6?=
- =?us-ascii?Q?J5VwN+QRGE1NahQot16P9ogghdy7xjvshXYqtX6kxuQO4tUE35Pe?=
-X-OriginatorOrg: oss.nxp.com
-X-MS-Exchange-CrossTenant-Network-Message-Id: f216c174-1447-4077-e300-08df5b259eab
-X-MS-Exchange-CrossTenant-AuthSource: PAXPR04MB9422.eurprd04.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Internal
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 03:35:24.5896
- (UTC)
-X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
-X-MS-Exchange-CrossTenant-Id: 686ea1d3-bc2b-4c6f-a92c-d99c5c301635
-X-MS-Exchange-CrossTenant-MailboxType: HOSTED
-X-MS-Exchange-CrossTenant-UserPrincipalName: BtXQxwlj2hBrBvy8XREyrz+/5eD5+PVJzAVGozr9Ji8T+fNEoY0uExJTQqR3e0uyF/efeQlL7dHMnBE6xOKpDouYGoasyyUN8e/n2MYT/5kSGQvN3rpf198uuDJvcCMC
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: AMZPR04MB244878
+Content-Type: text/plain; charset="utf-8"
+Message-Id: <20261216-patch-fix-vfs2-iouring-bpf-ops-unreg-v2-1-13ef7153bbec@gmail.com>
+X-B4-Tracking: v=1; b=H4sIAAAAAAAC/5WOQQ6DIBREr2JY9zeCLZqueo/GBeIHf1OFgJI2x
+ rsX7Qm6fMnMm1lZxEAY2a1YWcBEkdyUQZwKpgc1WQTqMzNRCskFF+DVrAcw9IZkogByS6DJQuc
+ NOB9hmQJakKjklWuBVVOzrPIBc+OYebQ/jkv3RD3v7j0xUJxd+Bw/Et9zf04mDhz6utK8keYiu
+ /JuR0Wvs3Yja7dt+wLUI/zF6gAAAA==
+X-Change-ID: 20261212-patch-fix-vfs2-iouring-bpf-ops-unreg-6ea651c2e387
+To: Jens Axboe <axboe@kernel.dk>, Pavel Begunkov <asml.silence@gmail.com>
+Cc: io-uring@vger.kernel.org, bpf@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Pavee Zheng <pavee.zheng@gmail.com>
+X-Mailer: b4 0.16.0
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797392175; l=8790;
+ i=pavee.zheng@gmail.com; s=20261203; h=from:subject:message-id;
+ bh=leCAjx6ATjmNnR+u7IrroSoW0rJiwkuUCbmxuMKNOlk=;
+ b=JKjbKewqBXTrv7TmggA1c9XSlwym+c8wuvG4WtpSS4pexRJbH2xqbdYmoAEcMHXwwlp26EMaG
+ 6e4AfNbdFMzD3Ms1E2vjUqFlWapVM0YMScPiSHPEJRaQbCR1aINwDN8
+X-Developer-Key: i=pavee.zheng@gmail.com; a=ed25519;
+ pk=tKWX/JHvHgKJscWsVefc3+t39eSysVDI8/ZkQl1Rlyo=
+X-Endpoint-Received: by B4 Relay for pavee.zheng@gmail.com/20261203 with
+ auth_id=1729
+X-Original-From: Pavee Zheng <pavee.zheng@gmail.com>
+Reply-To: pavee.zheng@gmail.com
+Content-Transfer-Encoding: 7bit
 
-Hi Advait,
+From: Pavee Zheng <pavee.zheng@gmail.com>
 
-On Tue, Dec 15, 2026 at 08:25:27PM +0530, Advait Dhamorikar wrote:
-> Hi all,
-> 
-> On i.MX8MP (Mecha Comet, dwc3-imx8mp in host mode with an onboard
-> GL3523 hub), USB is not configured as a wakeup source (explained later).
-> So, the glue's power/wakeup is disabled, and the dwc3 core child is never made
-> wakeup capable, dwc3_suspend_common() always takes the dwc3_core_exit()
-> path in system suspend, and genpd then powers off the HSIO USB domain.
-> Every resume ends with "xHC error in resume, USBSTS 0x411, Reinit", "root hub
-> lost power", and port resets on both halves of the hub, costing about
-> ~2 s on device resume due to the reinit. I am trying to bring total resume time
-> down and this seems to be the largest cost.
+On !PREEMPT_RT, bpf_io_unreg() can race with io_ring_ctx_free() and hit
+a use-after-free on ctx->uring_lock during mutex_unlock().
 
-Could you explain why the resume time matters for you? Just want to understand
-more usecases.
+A mutex must remain allocated until mutex_unlock() returns.
+bpf_io_unreg() holds no reference on the ring and relies on
+io_unregister_bpf_ops() to serialize against teardown, unlocking
+ctx->uring_lock while still holding io_bpf_ctrl_mutex. However,
+io_unregister_bpf_ops() first takes ctx->uring_lock without
+io_bpf_ctrl_mutex and returns early when ctx->bpf_ops is NULL. If
+io_unregister_bpf_ops() contends on ctx->uring_lock while bpf_io_unreg()
+holds it, it can acquire the lock as soon as __mutex_unlock_slowpath()
+clears lock->owner, observe the cleared ctx->bpf_ops, skip
+io_bpf_ctrl_mutex, and free ctx before __mutex_unlock_slowpath()
+acquires lock->wait_lock:
 
-> 
-> Making USB a wakeup source doesn't seem to be an option: with wakeup
-> enabled on the glue, dwc3-imx8mp arms USB_WAKEUP_DPDM_EN and the
-> wakeup IRQ, and the system wakes up immediately after entering suspend.
-> I don't need USB wakeup, only for the controller to keep its state.
-> 
-> To avoid the reinit, I kept the controller and PHYs powered:
-> - set GENPD_FLAG_ACTIVE_WAKEUP on the HSIO USB domain in
->   imx8mp-blk-ctrl (the USB PHY domains already have it);
-> - in dwc3-imx8mp, behind a `keep-power-in-suspend` DT property, enabled
->   wakeup on the dwc3 core child only (so the core is kept instead of
->   dwc3_core_exit(), with no wakeup armed on the glue), kept the
->   suspend clock on, and set the awake path on the glue and PHY providers.
-> 
-> With this, xHCI resumes with its state intact, the USB2 side of the
-> hub no longer resets, and device resume drops to ~0.5 s. The
-> SuperSpeed side still resets, which I am investigating. Suspend
-> current goes from 0.029 A to 0.036 A.
-> 
-> How should I upstream this cleanly?
-> - Would dwc3 accept keeping the core powered when USB is not a wakeup
->   source?
+    bpf_io_unreg()                    io_ring_ctx_free()
+    ==============                    ==================
+    mutex_lock(io_bpf_ctrl_mutex)
+    mutex_lock(ctx->uring_lock)
+    io_eject_bpf(ctx)
+                                      io_unregister_bpf_ops(ctx)
+                                        mutex_lock(ctx->uring_lock)
+                                          lock wait_lock
+                                          set MUTEX_FLAG_WAITERS
+    mutex_unlock(ctx->uring_lock)
+      clear owner
+                                          __mutex_trylock() succeeds
+                                          unlock wait_lock
+                                        ctx->bpf_ops is NULL -> return
+                                      ...
+                                      kfree(ctx)
+      lock wait_lock  <-- UAF
 
-I'm afraid it's not acceptable, especially for power-sensitive user.
+Since commit a905ff43362e ("io_uring: free the ring from an RCU work"),
+the RCU grace period runs before io_ring_ctx_free() and the final free
+is a plain kfree(ctx), matching the original layout when
+io_unregister_bpf_ops() was introduced.
 
-> - Is a DT property acceptable for this, or should it be runtime policy?
-> 
-> Happy to send a series once I have some clarity.
+Narrow the ctx->uring_lock critical section in io_eject_bpf() to only
+clearing ctx->loop_step, remove the ctx->uring_lock guards from
+bpf_io_unreg() and io_unregister_bpf_ops(), and clear ctx->bpf_ops last
+with smp_store_release() after mutex_unlock(&ctx->uring_lock) has
+returned. In io_unregister_bpf_ops(), check ctx->bpf_ops locklessly
+with smp_load_acquire() before taking io_bpf_ctrl_mutex. Because
+bpf_io_reg() holds a file reference across io_install_bpf() (which
+publishes ctx->bpf_ops via WRITE_ONCE()), io_unregister_bpf_ops() cannot
+race with registration. When the fast path observes NULL, the
+release-acquire pair orders the completed mutex_unlock(&ctx->uring_lock)
+in io_eject_bpf() before subsequent ring teardown and kfree(ctx), and
+bpf_io_unreg() makes no further accesses to ctx; otherwise,
+io_unregister_bpf_ops() serializes through io_bpf_ctrl_mutex.
 
-I just post a patchset for SS port resume time issue:
-https://lore.kernel.org/linux-usb/20261215111009.3748103-1-xu.yang_2@oss.nxp.com/T/#m4f60a6e2c8c002bd2ccb5440c5678b61f011e698
+Fixes: 98f37634b12b ("io_uring/bpf-ops: implement bpf ops registration")
+Cc: stable@vger.kernel.org
+Suggested-by: Jens Axboe <axboe@kernel.dk>
+Signed-off-by: Pavee Zheng <pavee.zheng@gmail.com>
+---
+This issue was investigated and the patch drafted with the assistance of
+an AI coding assistant, and the change has been reviewed and verified by
+the submitter.
 
-Can you try if it works for you?
+Testing:
+- Built arm64 out-of-tree W=1 checks: io_uring/bpf-ops.o and
+  io_uring/io_uring.o under CONFIG_IO_URING_BPF_OPS=y, and
+  io_uring/io_uring.o under CONFIG_IO_URING_BPF_OPS=n (0 warnings).
+- Built arm64 kernel with CONFIG_KASAN=y, CONFIG_PROVE_LOCKING=y,
+  CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_DEBUG_MUTEXES=y,
+  CONFIG_IO_URING_BPF_OPS=y, and CONFIG_PREEMPT_RT disabled, booted
+  under QEMU (4 vCPUs, TCG):
+  - Functional checks: 64 non-BPF rings, link-based and map-based BPF
+    ops attach, io_uring_enter() executing loop_step, error checks
+    (-EOPNOTSUPP/-EBUSY), detach, re-attach on the same ring, and
+    ring-first teardown all passed.
+  - Concurrent race stress (bpf_io_unreg() vs io_ring_ctx_free()):
+    4x500 link-based and 4x250 map-based iterations across a 0-120ms
+    teardown sweep (default RCU), plus 4x500 link-based and 4x200
+    map-based iterations under both default RCU (0-12ms) and
+    rcupdate.rcu_expedited=1 (0-8ms), all passed with zero KASAN or
+    lockdep warnings (tainted=0).
+- Delay-widened race contrast (temporary debug delays in
+  kernel/locking/mutex.c on a separate copy):
+  - Unpatched (b24e8943f901): reproduced BUG: KASAN: slab-use-after-free
+    in _raw_spin_lock_irqsave() <- __mutex_unlock_slowpath() <-
+    mutex_unlock() <- bpf_io_unreg() after io_ring_ctx_free_work()
+    freed ctx.
+  - Patched v2: functional checks plus 4x150 link-based and 4x150
+    map-based race iterations (0-120ms sweep) passed with zero KASAN or
+    lockdep warnings (tainted=0).
+- Built separate arm64 kernel with CONFIG_KCSAN=y (default non-strict
+  mode, boot selftest 3/3 passed), CONFIG_PROVE_LOCKING=y,
+  CONFIG_DEBUG_ATOMIC_SLEEP=y, CONFIG_IO_URING_BPF_OPS=y, and
+  CONFIG_PREEMPT_RT disabled, booted under QEMU (4 vCPUs, TCG):
+  functional checks plus 4x250 link-based and 4x250 map-based race
+  iterations (0-120ms sweep) passed with zero KCSAN data-race or
+  lockdep reports (tainted=0).
+- Scope note: build and runtime testing were performed on arm64 QEMU
+  only; x86_64 build/runtime, CONFIG_PREEMPT_RT=y, CONFIG_KCSAN_STRICT=y,
+  the liburing test suite, and kernel BPF selftests were not run.
+---
+Changes in v2:
+- Drop the extra bpf_ops_used field from struct io_ring_ctx and keep the
+  fix contained in io_uring/bpf-ops.c, as suggested by Jens Axboe.
+- Narrow ctx->uring_lock in io_eject_bpf() to clearing ctx->loop_step,
+  drop ctx->uring_lock from bpf_io_unreg() and io_unregister_bpf_ops(),
+  and add lockdep_assert_held(&io_bpf_ctrl_mutex) in io_eject_bpf().
+- Publish ctx->bpf_ops with WRITE_ONCE() in io_install_bpf() and pair
+  smp_store_release(&ctx->bpf_ops, NULL) in io_eject_bpf() with a
+  lockless smp_load_acquire(&ctx->bpf_ops) check in
+  io_unregister_bpf_ops().
+- Link to v1: https://lore.kernel.org/all/20261212-patch-fix-vfs2-iouring-bpf-ops-unreg-v1-1-d73c186f46b0@gmail.com/
+---
+ io_uring/bpf-ops.c | 36 ++++++++++++++++++++++--------------
+ 1 file changed, 22 insertions(+), 14 deletions(-)
 
-Thanks,
-Xu Yang
+diff --git a/io_uring/bpf-ops.c b/io_uring/bpf-ops.c
+index 419a515a3a0d..dc20c7b45e66 100644
+--- a/io_uring/bpf-ops.c
++++ b/io_uring/bpf-ops.c
+@@ -197,7 +197,7 @@ static int io_install_bpf(struct io_ring_ctx *ctx, struct io_uring_bpf_ops *ops,
+ 
+ 	ops->priv = ctx;
+ 	ops->link = link;
+-	ctx->bpf_ops = ops;
++	WRITE_ONCE(ctx->bpf_ops, ops);
+ 	ctx->loop_step = ops->loop_step;
+ 	return 0;
+ }
+@@ -227,15 +227,25 @@ static void io_eject_bpf(struct io_ring_ctx *ctx)
+ {
+ 	struct io_uring_bpf_ops *ops = ctx->bpf_ops;
+ 
++	lockdep_assert_held(&io_bpf_ctrl_mutex);
++
+ 	if (WARN_ON_ONCE(!ops))
+ 		return;
+ 	if (WARN_ON_ONCE(ops->priv != ctx))
+ 		return;
+ 
++	scoped_guard(mutex, &ctx->uring_lock)
++		ctx->loop_step = NULL;
++
+ 	ops->priv = NULL;
+ 	ops->link = NULL;
+-	ctx->bpf_ops = NULL;
+-	ctx->loop_step = NULL;
++	/*
++	 * Pairs with smp_load_acquire() in io_unregister_bpf_ops() so that once
++	 * ring teardown observes NULL without taking io_bpf_ctrl_mutex, the
++	 * mutex_unlock(&ctx->uring_lock) above has completed and no further
++	 * accesses to ctx remain.
++	 */
++	smp_store_release(&ctx->bpf_ops, NULL);
+ }
+ 
+ static void bpf_io_unreg(void *kdata, struct bpf_link *link)
+@@ -248,7 +258,6 @@ static void bpf_io_unreg(void *kdata, struct bpf_link *link)
+ 		return;
+ 	ctx = ops->priv;
+ 	if (ctx) {
+-		guard(mutex)(&ctx->uring_lock);
+ 		if (WARN_ON_ONCE(ctx->bpf_ops != ops))
+ 			return;
+ 
+@@ -256,20 +265,19 @@ static void bpf_io_unreg(void *kdata, struct bpf_link *link)
+ 	}
+ }
+ 
++/*
++ * ->bpf_ops is write-protected by io_bpf_ctrl_mutex. Check it locklessly first
++ * to avoid taking the global mutex when no bpf ops are attached; observing NULL
++ * orders the completed mutex_unlock(&ctx->uring_lock) in io_eject_bpf() before
++ * subsequent ring teardown and kfree(ctx).
++ */
+ void io_unregister_bpf_ops(struct io_ring_ctx *ctx)
+ {
+-	/*
+-	 * ->bpf_ops is write protected by io_bpf_ctrl_mutex and uring_lock,
+-	 * and read protected by either. Try to avoid taking the global lock
+-	 * for rings that never had any bpf installed.
+-	 */
+-	scoped_guard(mutex, &ctx->uring_lock) {
+-		if (!ctx->bpf_ops)
+-			return;
+-	}
++	/* Pairs with smp_store_release() in io_eject_bpf() */
++	if (!smp_load_acquire(&ctx->bpf_ops))
++		return;
+ 
+ 	guard(mutex)(&io_bpf_ctrl_mutex);
+-	guard(mutex)(&ctx->uring_lock);
+ 	if (ctx->bpf_ops)
+ 		io_eject_bpf(ctx);
+ }
+
+---
+base-commit: b24e8943f90105a06677ab3c187ee8f93a4f2183
+change-id: 20261212-patch-fix-vfs2-iouring-bpf-ops-unreg-6ea651c2e387
+
+Best regards,
+--  
+Pavee Zheng <pavee.zheng@gmail.com>
+
+
