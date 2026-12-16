@@ -1,66 +1,65 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=185.132.180.163
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797426273;
-	b=mj/SbqgGDDZPlWJb8flC88L8mNeq/+HwriHBXrzZ9pqAXEzjFBMC3sAeOFCQaOHBOOiv
-	 mVJsny4VtEwEPXdcZ53bsGg5ADZ8en2VWgR+1lQcMGSLRvvLVRqB+4KUKzEwL01ZWFzfz
-	 fnMTVDJ4OR3ZOShG60+9I+KByZ2AwUz29TtWVln8RD5oXpcOL0INjh6eUo6UF09G1PZ5b
-	 duKqV0bubDMnHPsXIX7Ba0YbUnKuHgWsKSqzZ5r3wm7SnKn4NOcczfoY6sry70LJf9mN+
-	 ja9EVTBQVr+YnHw6rOpoQKYj1dmvcrEnZwb9V9rSKbRmTztZPMaUOE9G8WvUhqCdW5g==
+	b=dgkMLSE1wc/kr5PuVntCnp+Ca8i2ly0rd2wdeNMcpN7tPoT4I4hxMmY+PyzqFrwxzvsl
+	 r+wVUvVpBvFpDFwsfLQVwG7OLkRpKGMQQE8R1asQH+nOkxsAEbBVsavKg3A573uG98H3V
+	 HhVP+O/Kg3KI2a1K9Vn5DnYr2Oqp/mBWVpl/Dorr0dnCLagyXipEkQP3qvfw86bS2OaXA
+	 GqFT1maMQVeNiPprjW6XgI4L5n9KMbVVU+QHB+LcPAtVVkPmbNFMWd+cNzgrG7AdaGiSL
+	 3VlOQ1M19yA1FW376jhjSj3cwIiBD1jLoa6rFxugHGoOR75i7EDjD+CnCnRKRhovw6w==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797426273;
-	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Date:
-	 Subject:MIME-Version:Content-Type:Content-Transfer-Encoding:
-	 Message-ID:References:In-Reply-To:To:CC:X-Mailer:
-	 X-Developer-Signature:X-Developer-Key:X-Originating-IP:
-	 X-Authority-Analysis:X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
+	h=DMARC-Filter:Received:DKIM-Signature:Received:Received:From:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-B4-Tracking:X-Change-ID:To:CC:X-Mailer:X-Developer-Signature:
+	 X-Developer-Key:X-Originating-IP:X-Authority-Analysis:
+	 X-Proofpoint-GUID:X-Proofpoint-Spam-Details-Enc:
 	 X-Proofpoint-ORIG-GUID:X-Proofpoint-Spam-Info;
-	bh=SLgad6Woj5NEyMBDCa5j1Rrh4EP/QgOXLTisV5NhlyI=;
-	b=mUXv/uj0Z44Sx97GI7KZrw3u8QLMEZCaiwJ8JYcYNdBc6LVLPZyd4NR3qlUD0Rikrzyu
-	 hB8Ri4eINkTjjX2YzbOqOmhDRSNDNb3mGoiPZ9vbspmZMHWsfu7vBPRVxhCFlnRLtqGkp
-	 oB1IepXl7Mawx/qMlykayFstegTNXVMrFhm2vzNBC5VVjFCIryYAFqPhgUdcqnediNbjE
-	 Pf6sLsVrc7yJ2p/7r46g9o/YCJc7wX5p0POFAgejaFdLaukQ2OqXbqCCvl863VH6oPgUe
-	 vasLmGxAvBYtNtJfaBxZBFHaQSXOcXZFjCnha0A1tZF+/4N7gCruLMBbJp9U/dJeJ4w==
+	bh=hLDXnknLIGe+PRcG1BB+UCwj/mx1z7HqeK2qEaLOCZs=;
+	b=k9DSVVhPaxlIhNkRCbowXUDjoHOormIJAHJfMt2ckCxib8KZKaBHRvj079j25Vgo4+1y
+	 o5BXvv7oBbgB6wUwo/SqrilXSx7ps+wmhTe4huNwjZMEzP7ZOPAH901KL7fZPfCD3rDoC
+	 mLme3jJ7p1wpzK5jRj38nXoDEtnnIqJSxIboEf3oY+nckyA1rrNIejuKDxLlG/dZ8VfY/
+	 wP2ayrB9aQS3bqZO5an1r5lyC/TyGpmvcrGtfj+c09Vw6KAeKp7E9Ovlbe94GRKuOp0Nc
+	 eF1cq5HKydzQuP64/ZS1jQIsNQz/BVYEMU6NecrlO20ZQWVRHPesrV2+mkxSp/XVsSA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=imgtec.com;
 	spf=pass smtp.mailfrom=imgtec.com;
-	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=YdyiaLum;
+	dkim=pass header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=ZQq0srSb;
 	arc=none smtp.remote-ip=185.132.180.163
 Received: from mx07-00376f01.pphosted.com (mx07-00376f01.pphosted.com [185.132.180.163])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 7325C606A32F
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2A819606A31D
 	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:04:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 7325C606A32F
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 2A819606A31D
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=imgtec.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=YdyiaLum
+	dkim=pass (2048-bit key) header.d=imgtec.com header.i=@imgtec.com header.a=rsa-sha256 header.s=dk201812 header.b=ZQq0srSb
 Received: from pps.filterd (m0168889.ppops.net [127.0.0.1])
-	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BG6KoGt2765584;
-	Wed, 16 Dec 2026 13:03:57 GMT
+	by mx07-00376f01.pphosted.com (8.18.1.12/8.18.1.12) with ESMTP id 6BG6KoGs2765584;
+	Wed, 16 Dec 2026 13:03:56 GMT
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=imgtec.com; h=cc
-	:content-transfer-encoding:content-type:date:from:in-reply-to
-	:message-id:mime-version:references:subject:to; s=dk201812; bh=S
-	Lgad6Woj5NEyMBDCa5j1Rrh4EP/QgOXLTisV5NhlyI=; b=YdyiaLumfkt4vJmMp
-	GHRjGE3QEuoe8ZuD/8Nxdowr1WhlCAqP/kQvLbpIw23ZxdM/LNTbSI1maUk+ulmD
-	6VG4vGF94+/jd8QyqnRGIWJT32s3psI9e9s+Hx11rmMioPSTNuAdKE0wijyTs91n
-	pb54bJYf3k3FrpJQjI9PH3I+LmH8D+JNy1zYhZrCWVblYw49+spmgG2KCJ40GWsw
-	wduNTxKFM+l3JQBKTljNhpDV/GbJpnvt5dxeuoVbR4kUL8IRyfX8ur3A0NewlBjy
-	4k258XtADOYG5fknvzHAowL0UPoa5cBeKxj7Wmmd9ihiRC57HSb1XxJaDLx+6mWG
-	lGyJA==
+	:content-transfer-encoding:content-type:date:from:message-id
+	:mime-version:subject:to; s=dk201812; bh=hLDXnknLIGe+PRcG1BB+UCw
+	j/mx1z7HqeK2qEaLOCZs=; b=ZQq0srSbKkg9icJ6derF7q+v8tQXFnPO4ha7C+J
+	77EOjlXK0swwSslww+NXxbZYgJjdARwclq2h6xdQGZqAgi21wJcRS0rl/VDuemV0
+	2PcMpt3s1+OPBe58vVeqFWFrrWFwJOKEszy7dbJcrqzQigcQTJ4mSd1ddAkSTsBn
+	Fky3/ulYnJA1Detu51uKGXg11GC9JIfeNPI6m1kKRHb1lDLqOqEn/2uJ4fFlUzdt
+	9nmoP5OfWhEpHEzXuN72beVTlbHNJude8Y/4O4pvMSJ44JJHzAWT31CsHzcO2YJU
+	iYIfWku2uziWAym/JGk6hqqKw+eEVKae0rxS/jwl+Qk2Z+w==
 Received: from hhmail01.hh.imgtec.org (83-244-153-141.cust-83.exponential-e.net [83.244.153.141])
-	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jgy80bn7p-1
+	by mx07-00376f01.pphosted.com (PPS) with ESMTPS id 4jgy80bn7n-1
 	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=NOT key_exchange=secp384r1);
-	Wed, 16 Dec 2026 13:03:57 +0000 (GMT)
+	Wed, 16 Dec 2026 13:03:56 +0000 (GMT)
 Received: from [127.0.1.1] (172.25.5.26) by HHMAIL01.hh.imgtec.org
  (10.100.10.19) with Microsoft SMTP Server (version=TLS1_2,
  cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.58; Wed, 16 Dec
- 2026 13:03:55 +0000
+ 2026 13:03:53 +0000
 From: Alexandru Dadu <alexandru.dadu@imgtec.com>
-Date: Wed, 16 Dec 2026 15:03:22 +0200
-Subject: [PATCH v7 1/4] drm/imagination: Limit access to the MIPS firmware
- interface
+Subject: [PATCH v7 0/4] drm/imagination: Clean up MIPS firmware interfaces
+Date: Wed, 16 Dec 2026 15:03:21 +0200
+Message-ID: <20261216-b4-simplify-mips-pte-defs-v7-0-b609c462ed84@imgtec.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -72,9 +71,12 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset="utf-8"
 Content-Transfer-Encoding: 7bit
-Message-ID: <20261216-b4-simplify-mips-pte-defs-v7-1-b609c462ed84@imgtec.com>
-References: <20261216-b4-simplify-mips-pte-defs-v7-0-b609c462ed84@imgtec.com>
-In-Reply-To: <20261216-b4-simplify-mips-pte-defs-v7-0-b609c462ed84@imgtec.com>
+X-B4-Tracking: v=1; b=H4sIABmMImsC/43Oy26DMBAF0F+JvK4rz+AHZNX/qLLwY0hclYAwQ
+ Y0i/r0mXZQKyeryambOnQdLNEZK7Hh4sJHmmGJ/zcG8HJi/2OuZeAw5MxSoQYDkTvIUu+Eztnf
+ exSHxYSIeqE2c0BG0GqoAkuX7YaQ2fj3t99NPTjf3QX5awXXjEtPUj/dn+Qzr3n96ZuAij20wz
+ umaEN9id57Iv/q+Y2vRjBsKsURhpohQCvSistLtqGpL6RJVZUrVRtQm1BZruaPklmpKlMxUo5U
+ WEkhIsf9K/VLZKlEqU0E535rQKAt2R+ktVfxKZ0orUJXzjTXg/1DLsnwDsAfq50wCAAA=
+X-Change-ID: 20261014-b4-simplify-mips-pte-defs-e2be1f613d14
 To: Alessio Belle <alessio.belle@imgtec.com>,
         Luigi Santivetti
 	<luigi.santivetti@imgtec.com>,
@@ -91,605 +93,116 @@ CC: <linux-kernel@vger.kernel.org>, <imagination@lists.freedesktop.org>,
         <dri-devel@lists.freedesktop.org>,
         Alexandru Dadu
 	<alexandru.dadu@imgtec.com>,
-        Brajesh Gupta <brajesh.gupta@imgtec.com>
+        Brajesh Gupta <brajesh.gupta@imgtec.com>,
+        "Matt
+ Coster" <opensource@mtcoster.net>
 X-Mailer: b4 0.16.0
-X-Developer-Signature: v=1; a=ed25519-sha256; t=1797426233; l=21932;
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797426233; l=3559;
  i=alexandru.dadu@imgtec.com; s=20260304; h=from:subject:message-id;
- bh=ISRKcuAyxWZZomxZ+VmI1eCzTmyyHCr7sLOWrsUHoDc=;
- b=EZOEohtCDvEokw9aXMk5WhnDPuTmCAyEWu0OlpyoqazZZw/X9JKIdyERVLMx4A7yQh9m5QY+R
- NEPxg9RGcRLAvb4Z7LQnDY+uFnz83WI0uqRXW2byAh2SuaJFjbtrbYO
+ bh=aYqpKZfMCEwJ8sB6t9HwlKsGCaTWSBOyhPKLfSpN/BY=;
+ b=sXjl/CyxXNFQdsbDxrT64dX+Ztxi55S4yoFdFWk3uvxFjt8PIlc/Ou7eIlu297aTvyidn2lRD
+ sn/TsvXnhecDtZG9u1LjeSp4LNE1ok6F2E3e7A6l9ZeffBO4NVYxeFu
 X-Developer-Key: i=alexandru.dadu@imgtec.com; a=ed25519;
  pk=FU07SyNrYGwhahqSxbWEuzyXlUh47xBXvLvOR7UA6+U=
-X-Authority-Analysis: v=2.4 cv=UfLE26SN c=1 sm=1 tr=0 ts=6b228c3d cx=c_pps
+X-Authority-Analysis: v=2.4 cv=UfLE26SN c=1 sm=1 tr=0 ts=6b228c3c cx=c_pps
  a=AKOq//PuzOIrVTIF9yBwbA==:117 a=AKOq//PuzOIrVTIF9yBwbA==:17
  a=h_3jC4m0AyQA:10 a=IkcTkHD0fZMA:10 a=pUM-KoujPXoA:10
  a=VkNPw1HP01LnGYTKEx00:22 a=kQ-hrUj2-E3RCbRHssb7:22 a=7RYWX5rxfSByPNLylY2M:22
- a=r_1tXGB3AAAA:8 a=_C6vD7yIWngb3mRO16oA:9 a=QEXdDO2ut3YA:10 a=O8hF6Hzn-FEA:10
- a=t8nPyN_e6usw4ciXM-Pk:22
-X-Proofpoint-GUID: VyFHkYs7Pi53sQAwLlqOnRsTZHEj1Z0v
-X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MSBTYWx0ZWRfX1IFozES6HxCH
- mAtRI39AU0XrvidHM9H6tPJez0JJkKrVaKgs3B3v3L80jzv9rTWVZCCZjAQckwR5ShSSoLEgqnC
- krkX8yzSx+j7Y5/oeXXzO4RSdqQNhnR3Z6TtHpAdbUipRMSQSdlCdqYwBGi40pIw7Ep9C805oZm
- HNTFGQOUxJ9W8N4kmi9jANgVo2Zk50rKvtLQp8PwlOD3WvapWOPx8/vo0K3SK3s8KBVRHjpirqx
- S5ioPip7Md+dT40befkR0T8bSnF+3YnvMsf17ZB0Owily8Ry6PoHa55+dOo0X2wyDzeJDpKwD07
- NMhnkn8iNTY87x6yJcHZ033Z8kAvCIPFHQtYLZcaeqoMvUnVdyjiK5WkNqrNE/cANKOLj0K1aBu
- IqNCQg71EXVWrL8HYBuV4X9GF5q4jCo9vefF5V8Wrw2XB1PG/Q54OXTpn9k9NjqiPiVMF54zB0l
- Zem4RG1NmKqkWjVp9Ug==
-X-Proofpoint-ORIG-GUID: VyFHkYs7Pi53sQAwLlqOnRsTZHEj1Z0v
-X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MSBTYWx0ZWRfX88Q+ycdqFJ2/
- ydN18NcYZNm9I7LlD5a2KiTN63IsGvyooDPxKIu2VWXF4rPqZooh4O9xOgIYOqlqjn0aE6ipeQk
- vqEzAPJLEemCoRcM30w9jr3+Bmx5Ypc=
+ a=bC-a23v3AAAA:8 a=r_1tXGB3AAAA:8 a=QyXUC8HyAAAA:8 a=VwQbUJbxAAAA:8
+ a=pGLkceISAAAA:8 a=_O3DOGVWAAAA:8 a=e5mUnYsNAAAA:8 a=37_Hhy9oBCt8YZBu8RgA:9
+ a=QEXdDO2ut3YA:10 a=FO4_E8m0qiDe52t0p3_H:22 a=t8nPyN_e6usw4ciXM-Pk:22
+ a=2TKV-7w1aU1AVAwN0oqT:22 a=Vxmtnl_E_bksehYqCbjh:22
+X-Proofpoint-GUID: IFLTvFvezKFz1lkytnLaUd9ptn-Smg3R
+X-Proofpoint-Spam-Details-Enc: AW1haW4tMjYxMjE2MDA1MSBTYWx0ZWRfX+CMRE7qdlvtq
+ xeJ4ciCr9B7ATg80hWkBQ/gASPmdxTqkgnAkj9wbDveOvoK6T5YDxXWZ+21aGaXyovPvCt8y1G/
+ xilNaydxxTcKbGthXMcvHxP2DGN4ksdqo4Uf8L4VGmN3Yv78Lj2pFgE+KAy0HXHDxYwBEwdvKzB
+ /zAG+r+hsTnievqZL8BF0yDy/00GnPDMRiJeAJJEiUFuMg1RapViezbXON7XCxavkNnoz9j6iYc
+ h2HCWZFpI4z1fQAKsBVpzjs8SZX9ICcMAiebyOKnQBe7hk9qqM+uESoE3lAvitLFqD4by4XL/Sg
+ EcX+jTRY7el6JM+mCnpr9nT1z2Xzj1v68qxyaW5xrHgW87jOHz/fU/oVoVDNrGZPmvMinhOR31h
+ vP8UqbwQbsipelNp2ZqHRRPBoN8bNMXR14jW9O92X0Vr7PK2Gvf/ZR3x5Ya2znWt/RvkJA4ovSA
+ 5YZGZCtCvtXz9C4op9Q==
+X-Proofpoint-ORIG-GUID: IFLTvFvezKFz1lkytnLaUd9ptn-Smg3R
+X-Proofpoint-Spam-Info: AW1haW4tMjYxMjE2MDA1MSBTYWx0ZWRfX5dRVpRQhOUtx
+ KyrVna8cW2iCxPZSIlrHEIljYEv/2RS1CsZmT1GETld2/ag6W+wNe+Wyfq3LdsfoSNvA5wxiRma
+ sYRubmqIm9NDdPyqNhtsfPcaCBR16fI=
 
-From: Alessio Belle <alessio.belle@imgtec.com>
+1. Limits access to the MIPS firmware interface, keeping its state
+   within the relevant implementation.
+2. Align MIPS firmware headers with the other processor headers and add
+   "_fw_" component to the headers filename.
+3. Improved logging in error paths.
+4. Simplify MIPS PTE definitions.
 
-Ensure all accesses to the MIPS firmware interface are done using the
-generic firmware interface, or the MIPS-specific VM interface.
-To achieve this:
-
-- Split struct pvr_fw_mips_data from the MIPS firmware interface header,
-  which is essentially an interface between the "main" MIPS firmware
-  logic and the MIPS VM logic, into two structures internal to the main
-  and VM MIPS firmware logic.
-- To restore the interface between main and VM MIPS firmware logic, add
-  function to acquire the addresses of the MIPS firmware page table.
-- Remove the MIPS firmware interface header.
-- Rename the MIPS firmware processor headers adding an "internal"
-  suffix.
-
-Signed-off-by: Alessio Belle <alessio.belle@imgtec.com>
 Signed-off-by: Alexandru Dadu <alexandru.dadu@imgtec.com>
-Reviewed-by: Brajesh Gupta <brajesh.gupta@imgtec.com>
 ---
+Changes in v7:
+- Update the pvr_vm_get_pt_phys_addrs() to use PVR_MIPSFW_MAX_NUM_PAGETABLE_PAGES.
+- Remove include guards around the include of pvr_rogue_mips_internal.h.
+- Added "Reviewed-by" tag.
+- Link to v6: https://patch.msgid.link/20261109-b4-simplify-mips-pte-defs-v6-0-65153bc9a71c@imgtec.com
+
+Changes in v6:
+- Included linux/types.h in pvr_vm_mips.h (issue reported by Sashiko). 
+- Link to v5: https://patch.msgid.link/20261102-b4-simplify-mips-pte-defs-v5-0-d5bcf7d95a1a@imgtec.com
+
+Changes in v5:
+- Update documentation for pvr_fw_device struct (pointed out by Sashiko).
+- Link to v4: https://patch.msgid.link/20261029-b4-simplify-mips-pte-defs-v4-0-9656041e040b@imgtec.com
+
+Changes in v4:
+- Update the commit messages to better describe the changes.
+- Link to v3: https://patch.msgid.link/20261026-b4-simplify-mips-pte-defs-v3-0-587087d8a284@imgtec.com
+
+Changes in v3:
+- Squash a commit that ads "_fw_" component to the MIPS firmware headers filename. 
+- Link to v2: https://patch.msgid.link/20261022-b4-simplify-mips-pte-defs-v2-0-ee2402c03a4b@imgtec.com
+
+Changes in v2:
+- propagate the commit update to PVR_MIPSFW_TLB_GET_PA().
+- removed the RISC-V group from the target group of this update.
+- Link to v1: https://patch.msgid.link/20261014-b4-simplify-mips-pte-defs-v1-0-b4ad7bb68e22@imgtec.com
+
+To: Alessio Belle <alessio.belle@imgtec.com>
+To: Luigi Santivetti <luigi.santivetti@imgtec.com>
+To: Maarten Lankhorst <maarten.lankhorst@linux.intel.com>
+To: Maxime Ripard <mripard@kernel.org>
+To: Thomas Zimmermann <tzimmermann@suse.de>
+To: David Airlie <airlied@gmail.com>
+To: Simona Vetter <simona@ffwll.ch>
+To: Paul Walmsley <pjw@kernel.org>
+To: Palmer Dabbelt <palmer@dabbelt.com>
+To: Albert Ou <aou@eecs.berkeley.edu>
+To: Alexandre Ghiti <alex@ghiti.fr>
+Cc: linux-kernel@vger.kernel.org
+Cc: imagination@lists.freedesktop.org
+Cc: dri-devel@lists.freedesktop.org
+
+---
+Alessio Belle (2):
+      drm/imagination: Limit access to the MIPS firmware interface
+      drm/imagination: Make the MIPS firmware headers arch-independent
+
+Matt Coster (2):
+      drm/imagination: Improve some logging in error paths
+      drm/imagination: Simplify MIPS PTE definitions
+
+ drivers/gpu/drm/imagination/pvr_fw.c               |   6 +-
  drivers/gpu/drm/imagination/pvr_fw.h               |  11 +-
- drivers/gpu/drm/imagination/pvr_fw_mips.c          |  55 +++++----
- drivers/gpu/drm/imagination/pvr_fw_mips.h          |  49 --------
+ drivers/gpu/drm/imagination/pvr_fw_mips.c          |  77 +++--
+ drivers/gpu/drm/imagination/pvr_fw_mips.h          |  49 ---
+ drivers/gpu/drm/imagination/pvr_fw_mips_internal.h | 305 +++++++++++++++++++
+ .../drm/imagination/pvr_fw_mips_internal_check.h   |  35 +++
  drivers/gpu/drm/imagination/pvr_fw_riscv.c         |   1 -
- ...{pvr_rogue_mips.h => pvr_rogue_mips_internal.h} |   8 +-
- ...ips_check.h => pvr_rogue_mips_internal_check.h} |   6 +-
- drivers/gpu/drm/imagination/pvr_vm_mips.c          | 125 +++++++++++++++------
+ drivers/gpu/drm/imagination/pvr_rogue_mips.h       | 335 ---------------------
+ drivers/gpu/drm/imagination/pvr_rogue_mips_check.h |  35 ---
+ drivers/gpu/drm/imagination/pvr_vm_mips.c          | 163 +++++++---
  drivers/gpu/drm/imagination/pvr_vm_mips.h          |   4 +
- 8 files changed, 147 insertions(+), 112 deletions(-)
+ 11 files changed, 516 insertions(+), 505 deletions(-)
+---
+base-commit: 92722c4470ba3407aceacbe7ef1a489ae72477d7
+change-id: 20261014-b4-simplify-mips-pte-defs-e2be1f613d14
 
-diff --git a/drivers/gpu/drm/imagination/pvr_fw.h b/drivers/gpu/drm/imagination/pvr_fw.h
-index e9a802be45b2..a24c6f0886c2 100644
---- a/drivers/gpu/drm/imagination/pvr_fw.h
-+++ b/drivers/gpu/drm/imagination/pvr_fw.h
-@@ -336,10 +336,15 @@ struct pvr_fw_device {
- 	/** @funcs: Function table for the FW processor used by this device. */
- 	const struct pvr_fw_defs *defs;
- 
--	/** @processor_data: Pointer to data specific to FW processor. */
-+	/** @processor_data: Data specific to FW processor. */
- 	union {
--		/** @mips_data: Pointer to MIPS-specific data. */
--		struct pvr_fw_mips_data *mips_data;
-+		/** @mips_data: MIPS-specific data. */
-+		struct {
-+			/** @fw_data: Pointer to MIPS-FW-specific data. */
-+			struct pvr_fw_mips_data *fw_data;
-+			/** @vm_data: Pointer to MIPS-VM-specific data. */
-+			struct pvr_vm_mips_data *vm_data;
-+		} mips_data;
- 	} processor_data;
- 
- 	/** @fw_heap_info: Firmware heap information. */
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_mips.c b/drivers/gpu/drm/imagination/pvr_fw_mips.c
-index ec0dad1692c3..81ad9b6da511 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_mips.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_mips.c
-@@ -3,9 +3,8 @@
- 
- #include "pvr_device.h"
- #include "pvr_fw.h"
--#include "pvr_fw_mips.h"
- #include "pvr_gem.h"
--#include "pvr_rogue_mips.h"
-+#include "pvr_rogue_mips_internal.h"
- #include "pvr_vm_mips.h"
- 
- #include <linux/err.h>
-@@ -15,9 +14,31 @@
- #define ROGUE_FW_HEAP_MIPS_SHIFT 24 /* 16 MB */
- #define ROGUE_FW_HEAP_MIPS_RESERVED_SIZE SZ_1M
- 
-+/**
-+ * struct pvr_fw_mips_data - MIPS-specific data
-+ */
-+struct pvr_fw_mips_data {
-+	/** @boot_code_dma_addr: DMA address of MIPS boot code. */
-+	dma_addr_t boot_code_dma_addr;
-+
-+	/** @boot_data_dma_addr: DMA address of MIPS boot data. */
-+	dma_addr_t boot_data_dma_addr;
-+
-+	/** @exception_code_dma_addr: DMA address of MIPS exception code. */
-+	dma_addr_t exception_code_dma_addr;
-+};
-+
- static int
- pvr_mips_init(struct pvr_device *pvr_dev)
- {
-+	struct pvr_fw_mips_data *fw_data;
-+
-+	fw_data = devm_kzalloc(pvr_dev->base.dev, sizeof(*fw_data), GFP_KERNEL);
-+	if (!fw_data)
-+		return -ENOMEM;
-+
-+	pvr_dev->fw_dev.processor_data.mips_data.fw_data = fw_data;
-+
- 	pvr_fw_heap_info_init(pvr_dev, ROGUE_FW_HEAP_MIPS_SHIFT, ROGUE_FW_HEAP_MIPS_RESERVED_SIZE);
- 
- 	return pvr_vm_mips_init(pvr_dev);
-@@ -35,7 +56,7 @@ pvr_mips_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
- 		    u32 core_code_alloc_size)
- {
- 	struct pvr_fw_device *fw_dev = &pvr_dev->fw_dev;
--	struct pvr_fw_mips_data *mips_data = fw_dev->processor_data.mips_data;
-+	struct pvr_fw_mips_data *fw_data = fw_dev->processor_data.mips_data.fw_data;
- 	const struct pvr_fw_layout_entry *boot_code_entry;
- 	const struct pvr_fw_layout_entry *boot_data_entry;
- 	const struct pvr_fw_layout_entry *exception_code_entry;
-@@ -56,12 +77,12 @@ pvr_mips_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
- 		return -EINVAL;
- 
- 	WARN_ON(pvr_gem_get_dma_addr(fw_dev->mem.code_obj->gem, boot_code_entry->alloc_offset,
--				     &mips_data->boot_code_dma_addr));
-+				     &fw_data->boot_code_dma_addr));
- 	WARN_ON(pvr_gem_get_dma_addr(fw_dev->mem.data_obj->gem, boot_data_entry->alloc_offset,
--				     &mips_data->boot_data_dma_addr));
-+				     &fw_data->boot_data_dma_addr));
- 	WARN_ON(pvr_gem_get_dma_addr(fw_dev->mem.code_obj->gem,
- 				     exception_code_entry->alloc_offset,
--				     &mips_data->exception_code_dma_addr));
-+				     &fw_data->exception_code_dma_addr));
- 
- 	stack_entry = pvr_fw_find_layout_entry(pvr_dev, MIPS_STACK);
- 	if (!stack_entry)
-@@ -76,14 +97,10 @@ pvr_mips_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
- 
- 	boot_data->reg_base = pvr_dev->regs_resource->start;
- 
--	for (u32 page_nr = 0; page_nr < ARRAY_SIZE(boot_data->pt_phys_addr); page_nr++) {
--		/* Firmware expects 4k pages, but host page size might be different. */
--		u32 src_page_nr = (page_nr * ROGUE_MIPSFW_PAGE_SIZE_4K) >> PAGE_SHIFT;
--		u32 page_offset = (page_nr * ROGUE_MIPSFW_PAGE_SIZE_4K) & ~PAGE_MASK;
--
--		boot_data->pt_phys_addr[page_nr] = mips_data->pt_dma_addr[src_page_nr] +
--						   page_offset;
--	}
-+	err = pvr_vm_get_pt_phys_addrs(pvr_dev, boot_data->pt_phys_addr,
-+				       ARRAY_SIZE(boot_data->pt_phys_addr));
-+	if (err)
-+		return err;
- 
- 	boot_data->pt_log2_page_size = ROGUE_MIPSFW_LOG2_PAGE_SIZE_4K;
- 	boot_data->pt_num_pages = ROGUE_MIPSFW_MAX_NUM_PAGETABLE_PAGES;
-@@ -96,7 +113,7 @@ pvr_mips_fw_process(struct pvr_device *pvr_dev, const u8 *fw,
- static int
- pvr_mips_wrapper_init(struct pvr_device *pvr_dev)
- {
--	struct pvr_fw_mips_data *mips_data = pvr_dev->fw_dev.processor_data.mips_data;
-+	struct pvr_fw_mips_data *fw_data = pvr_dev->fw_dev.processor_data.mips_data.fw_data;
- 	const u64 remap_settings = ROGUE_MIPSFW_BOOT_REMAP_LOG2_SEGMENT_SIZE;
- 	u32 phys_bus_width;
- 
-@@ -119,7 +136,7 @@ pvr_mips_wrapper_init(struct pvr_device *pvr_dev)
- 		       ROGUE_MIPSFW_BOOT_REMAP_PHYS_ADDR_IN |
- 		       ROGUE_CR_MIPS_ADDR_REMAP1_CONFIG1_MODE_ENABLE_EN);
- 	pvr_cr_write64(pvr_dev, ROGUE_CR_MIPS_ADDR_REMAP1_CONFIG2,
--		       (mips_data->boot_code_dma_addr &
-+		       (fw_data->boot_code_dma_addr &
- 			~ROGUE_CR_MIPS_ADDR_REMAP1_CONFIG2_ADDR_OUT_CLRMSK) | remap_settings);
- 
- 	if (PVR_HAS_QUIRK(pvr_dev, 63553)) {
-@@ -132,7 +149,7 @@ pvr_mips_wrapper_init(struct pvr_device *pvr_dev)
- 		pvr_cr_write64(pvr_dev, ROGUE_CR_MIPS_ADDR_REMAP5_CONFIG1,
- 			       ROGUE_CR_MIPS_ADDR_REMAP5_CONFIG1_MODE_ENABLE_EN);
- 		pvr_cr_write64(pvr_dev, ROGUE_CR_MIPS_ADDR_REMAP5_CONFIG2,
--			       (mips_data->boot_code_dma_addr &
-+			       (fw_data->boot_code_dma_addr &
- 				~ROGUE_CR_MIPS_ADDR_REMAP5_CONFIG2_ADDR_OUT_CLRMSK) |
- 			       remap_settings);
- 	}
-@@ -141,14 +158,14 @@ pvr_mips_wrapper_init(struct pvr_device *pvr_dev)
- 		       ROGUE_MIPSFW_DATA_REMAP_PHYS_ADDR_IN |
- 		       ROGUE_CR_MIPS_ADDR_REMAP2_CONFIG1_MODE_ENABLE_EN);
- 	pvr_cr_write64(pvr_dev, ROGUE_CR_MIPS_ADDR_REMAP2_CONFIG2,
--		       (mips_data->boot_data_dma_addr &
-+		       (fw_data->boot_data_dma_addr &
- 			~ROGUE_CR_MIPS_ADDR_REMAP2_CONFIG2_ADDR_OUT_CLRMSK) | remap_settings);
- 
- 	pvr_cr_write64(pvr_dev, ROGUE_CR_MIPS_ADDR_REMAP3_CONFIG1,
- 		       ROGUE_MIPSFW_CODE_REMAP_PHYS_ADDR_IN |
- 		       ROGUE_CR_MIPS_ADDR_REMAP3_CONFIG1_MODE_ENABLE_EN);
- 	pvr_cr_write64(pvr_dev, ROGUE_CR_MIPS_ADDR_REMAP3_CONFIG2,
--		       (mips_data->exception_code_dma_addr &
-+		       (fw_data->exception_code_dma_addr &
- 			~ROGUE_CR_MIPS_ADDR_REMAP3_CONFIG2_ADDR_OUT_CLRMSK) | remap_settings);
- 
- 	/* Garten IDLE bit controlled by MIPS. */
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_mips.h b/drivers/gpu/drm/imagination/pvr_fw_mips.h
-deleted file mode 100644
-index a0c5c41c8aa2..000000000000
---- a/drivers/gpu/drm/imagination/pvr_fw_mips.h
-+++ /dev/null
-@@ -1,49 +0,0 @@
--/* SPDX-License-Identifier: GPL-2.0-only OR MIT */
--/* Copyright (c) 2023 Imagination Technologies Ltd. */
--
--#ifndef PVR_FW_MIPS_H
--#define PVR_FW_MIPS_H
--
--#include "pvr_rogue_mips.h"
--
--#include <asm/page.h>
--#include <linux/math.h>
--#include <linux/types.h>
--
--/* Forward declaration from pvr_gem.h. */
--struct pvr_gem_object;
--
--#define PVR_MIPS_PT_PAGE_COUNT DIV_ROUND_UP(ROGUE_MIPSFW_MAX_NUM_PAGETABLE_PAGES * ROGUE_MIPSFW_PAGE_SIZE_4K, PAGE_SIZE)
--
--/**
-- * struct pvr_fw_mips_data - MIPS-specific data
-- */
--struct pvr_fw_mips_data {
--	/**
--	 * @pt_pages: Pages containing MIPS pagetable.
--	 */
--	struct page *pt_pages[PVR_MIPS_PT_PAGE_COUNT];
--
--	/** @pt: Pointer to CPU mapping of MIPS pagetable. */
--	u32 *pt;
--
--	/** @pt_dma_addr: DMA mappings of MIPS pagetable. */
--	dma_addr_t pt_dma_addr[PVR_MIPS_PT_PAGE_COUNT];
--
--	/** @boot_code_dma_addr: DMA address of MIPS boot code. */
--	dma_addr_t boot_code_dma_addr;
--
--	/** @boot_data_dma_addr: DMA address of MIPS boot data. */
--	dma_addr_t boot_data_dma_addr;
--
--	/** @exception_code_dma_addr: DMA address of MIPS exception code. */
--	dma_addr_t exception_code_dma_addr;
--
--	/** @cache_policy: Cache policy for this processor. */
--	u32 cache_policy;
--
--	/** @pfn_mask: PFN mask for MIPS pagetable. */
--	u32 pfn_mask;
--};
--
--#endif /* PVR_FW_MIPS_H */
-diff --git a/drivers/gpu/drm/imagination/pvr_fw_riscv.c b/drivers/gpu/drm/imagination/pvr_fw_riscv.c
-index ef2801276252..cd064194d2a6 100644
---- a/drivers/gpu/drm/imagination/pvr_fw_riscv.c
-+++ b/drivers/gpu/drm/imagination/pvr_fw_riscv.c
-@@ -4,7 +4,6 @@
- #include "pvr_device.h"
- #include "pvr_fw.h"
- #include "pvr_fw_info.h"
--#include "pvr_fw_mips.h"
- #include "pvr_gem.h"
- #define PVR_FW_RISCV_INTERNAL_H_EXPLICIT_INCLUDE
- #include "pvr_fw_riscv_internal.h"
-diff --git a/drivers/gpu/drm/imagination/pvr_rogue_mips.h b/drivers/gpu/drm/imagination/pvr_rogue_mips_internal.h
-similarity index 98%
-rename from drivers/gpu/drm/imagination/pvr_rogue_mips.h
-rename to drivers/gpu/drm/imagination/pvr_rogue_mips_internal.h
-index 41ed618fda3f..83cdc57812d7 100644
---- a/drivers/gpu/drm/imagination/pvr_rogue_mips.h
-+++ b/drivers/gpu/drm/imagination/pvr_rogue_mips_internal.h
-@@ -1,8 +1,8 @@
- /* SPDX-License-Identifier: GPL-2.0-only OR MIT */
- /* Copyright (c) 2023 Imagination Technologies Ltd. */
- 
--#ifndef PVR_ROGUE_MIPS_H
--#define PVR_ROGUE_MIPS_H
-+#ifndef PVR_ROGUE_MIPS_INTERNAL_H
-+#define PVR_ROGUE_MIPS_INTERNAL_H
- 
- #include <linux/bits.h>
- #include <linux/types.h>
-@@ -330,6 +330,6 @@ struct rogue_mips_state {
- 	struct rogue_mips_remap_entry remap[ROGUE_MIPSFW_NUMBER_OF_REMAP_ENTRIES];
- };
- 
--#include "pvr_rogue_mips_check.h"
-+#include "pvr_rogue_mips_internal_check.h"
- 
--#endif /* PVR_ROGUE_MIPS_H */
-+#endif /* PVR_ROGUE_MIPS_INTERNAL_H */
-diff --git a/drivers/gpu/drm/imagination/pvr_rogue_mips_check.h b/drivers/gpu/drm/imagination/pvr_rogue_mips_internal_check.h
-similarity index 91%
-rename from drivers/gpu/drm/imagination/pvr_rogue_mips_check.h
-rename to drivers/gpu/drm/imagination/pvr_rogue_mips_internal_check.h
-index aebf231ce90f..60bc83d7cdbc 100644
---- a/drivers/gpu/drm/imagination/pvr_rogue_mips_check.h
-+++ b/drivers/gpu/drm/imagination/pvr_rogue_mips_internal_check.h
-@@ -1,8 +1,8 @@
- /* SPDX-License-Identifier: GPL-2.0-only OR MIT */
- /* Copyright (c) 2023 Imagination Technologies Ltd. */
- 
--#ifndef PVR_ROGUE_MIPS_CHECK_H
--#define PVR_ROGUE_MIPS_CHECK_H
-+#ifndef PVR_ROGUE_MIPS_INTERNAL_CHECK_H
-+#define PVR_ROGUE_MIPS_INTERNAL_CHECK_H
- 
- #include "pvr_check.h"
- 
-@@ -32,4 +32,4 @@ OFFSET_CHECK(struct rogue_mips_state, tlb, 44);
- OFFSET_CHECK(struct rogue_mips_state, remap, 300);
- SIZE_CHECK(struct rogue_mips_state, 684);
- 
--#endif /* PVR_ROGUE_MIPS_CHECK_H */
-+#endif /* PVR_ROGUE_MIPS_INTERNAL_CHECK_H */
-diff --git a/drivers/gpu/drm/imagination/pvr_vm_mips.c b/drivers/gpu/drm/imagination/pvr_vm_mips.c
-index 5847a1c92bea..cb140582ff92 100644
---- a/drivers/gpu/drm/imagination/pvr_vm_mips.c
-+++ b/drivers/gpu/drm/imagination/pvr_vm_mips.c
-@@ -2,10 +2,11 @@
- /* Copyright (c) 2023 Imagination Technologies Ltd. */
- 
- #include "pvr_device.h"
--#include "pvr_fw_mips.h"
- #include "pvr_gem.h"
- #include "pvr_mmu.h"
--#include "pvr_rogue_mips.h"
-+#define PVR_ROGUE_MIPS_INTERNAL_H_EXPLICIT_INCLUDE
-+#include "pvr_rogue_mips_internal.h"
-+#undef PVR_ROGUE_MIPS_INTERNAL_H_EXPLICIT_INCLUDE
- #include "pvr_vm.h"
- #include "pvr_vm_mips.h"
- 
-@@ -16,6 +17,31 @@
- #include <linux/types.h>
- #include <linux/vmalloc.h>
- 
-+#define PVR_MIPS_PT_PAGE_COUNT \
-+	DIV_ROUND_UP(ROGUE_MIPSFW_MAX_NUM_PAGETABLE_PAGES * ROGUE_MIPSFW_PAGE_SIZE_4K, PAGE_SIZE)
-+
-+/**
-+ * struct pvr_vm_mips_data - MIPS-VM-specific data
-+ */
-+struct pvr_vm_mips_data {
-+	/**
-+	 * @pt_pages: Pages containing MIPS pagetable.
-+	 */
-+	struct page *pt_pages[PVR_MIPS_PT_PAGE_COUNT];
-+
-+	/** @pt: Pointer to CPU mapping of MIPS pagetable. */
-+	u32 *pt;
-+
-+	/** @pt_dma_addr: DMA mappings of MIPS pagetable. */
-+	dma_addr_t pt_dma_addr[PVR_MIPS_PT_PAGE_COUNT];
-+
-+	/** @cache_policy: Cache policy for this processor. */
-+	u32 cache_policy;
-+
-+	/** @pfn_mask: PFN mask for MIPS pagetable. */
-+	u32 pfn_mask;
-+};
-+
- /**
-  * pvr_vm_mips_init() - Initialise MIPS FW pagetable
-  * @pvr_dev: Target PowerVR device.
-@@ -31,7 +57,7 @@ pvr_vm_mips_init(struct pvr_device *pvr_dev)
- {
- 	u32 pt_size = 1 << ROGUE_MIPSFW_LOG2_PAGETABLE_SIZE_4K(pvr_dev);
- 	struct device *dev = from_pvr_device(pvr_dev)->dev;
--	struct pvr_fw_mips_data *mips_data;
-+	struct pvr_vm_mips_data *vm_data;
- 	u32 phys_bus_width;
- 	int page_nr;
- 	int err;
-@@ -43,49 +69,49 @@ pvr_vm_mips_init(struct pvr_device *pvr_dev)
- 	if (PVR_FEATURE_VALUE(pvr_dev, phys_bus_width, &phys_bus_width))
- 		return -EINVAL;
- 
--	mips_data = drmm_kzalloc(from_pvr_device(pvr_dev), sizeof(*mips_data), GFP_KERNEL);
--	if (!mips_data)
-+	vm_data = drmm_kzalloc(from_pvr_device(pvr_dev), sizeof(*vm_data), GFP_KERNEL);
-+	if (!vm_data)
- 		return -ENOMEM;
- 
- 	for (page_nr = 0; page_nr < PVR_MIPS_PT_PAGE_COUNT; page_nr++) {
--		mips_data->pt_pages[page_nr] = alloc_page(GFP_KERNEL | __GFP_ZERO);
--		if (!mips_data->pt_pages[page_nr]) {
-+		vm_data->pt_pages[page_nr] = alloc_page(GFP_KERNEL | __GFP_ZERO);
-+		if (!vm_data->pt_pages[page_nr]) {
- 			err = -ENOMEM;
- 			goto err_free_pages;
- 		}
- 
--		mips_data->pt_dma_addr[page_nr] = dma_map_page(dev, mips_data->pt_pages[page_nr], 0,
--							       PAGE_SIZE, DMA_TO_DEVICE);
--		if (dma_mapping_error(dev, mips_data->pt_dma_addr[page_nr])) {
-+		vm_data->pt_dma_addr[page_nr] = dma_map_page(dev, vm_data->pt_pages[page_nr], 0,
-+							     PAGE_SIZE, DMA_TO_DEVICE);
-+		if (dma_mapping_error(dev, vm_data->pt_dma_addr[page_nr])) {
- 			err = -ENOMEM;
--			__free_page(mips_data->pt_pages[page_nr]);
-+			__free_page(vm_data->pt_pages[page_nr]);
- 			goto err_free_pages;
- 		}
- 	}
- 
--	mips_data->pt = vmap(mips_data->pt_pages, pt_size >> PAGE_SHIFT, VM_MAP,
--			     pgprot_writecombine(PAGE_KERNEL));
--	if (!mips_data->pt) {
-+	vm_data->pt = vmap(vm_data->pt_pages, pt_size >> PAGE_SHIFT, VM_MAP,
-+			   pgprot_writecombine(PAGE_KERNEL));
-+	if (!vm_data->pt) {
- 		err = -ENOMEM;
- 		goto err_free_pages;
- 	}
- 
--	mips_data->pfn_mask = (phys_bus_width > 32) ? ROGUE_MIPSFW_ENTRYLO_PFN_MASK_ABOVE_32BIT :
--						      ROGUE_MIPSFW_ENTRYLO_PFN_MASK;
-+	vm_data->pfn_mask = (phys_bus_width > 32) ? ROGUE_MIPSFW_ENTRYLO_PFN_MASK_ABOVE_32BIT :
-+						    ROGUE_MIPSFW_ENTRYLO_PFN_MASK;
- 
--	mips_data->cache_policy = (phys_bus_width > 32) ? ROGUE_MIPSFW_CACHED_POLICY_ABOVE_32BIT :
--							  ROGUE_MIPSFW_CACHED_POLICY;
-+	vm_data->cache_policy = (phys_bus_width > 32) ? ROGUE_MIPSFW_CACHED_POLICY_ABOVE_32BIT :
-+							ROGUE_MIPSFW_CACHED_POLICY;
- 
--	pvr_dev->fw_dev.processor_data.mips_data = mips_data;
-+	pvr_dev->fw_dev.processor_data.mips_data.vm_data = vm_data;
- 
- 	return 0;
- 
- err_free_pages:
- 	while (--page_nr >= 0) {
- 		dma_unmap_page(from_pvr_device(pvr_dev)->dev,
--			       mips_data->pt_dma_addr[page_nr], PAGE_SIZE, DMA_TO_DEVICE);
-+			       vm_data->pt_dma_addr[page_nr], PAGE_SIZE, DMA_TO_DEVICE);
- 
--		__free_page(mips_data->pt_pages[page_nr]);
-+		__free_page(vm_data->pt_pages[page_nr]);
- 	}
- 
- 	return err;
-@@ -99,17 +125,17 @@ void
- pvr_vm_mips_fini(struct pvr_device *pvr_dev)
- {
- 	struct pvr_fw_device *fw_dev = &pvr_dev->fw_dev;
--	struct pvr_fw_mips_data *mips_data = fw_dev->processor_data.mips_data;
-+	struct pvr_vm_mips_data *vm_data = fw_dev->processor_data.mips_data.vm_data;
- 
--	vunmap(mips_data->pt);
-+	vunmap(vm_data->pt);
- 	for (int page_nr = PVR_MIPS_PT_PAGE_COUNT - 1; page_nr >= 0; page_nr--) {
- 		dma_unmap_page(from_pvr_device(pvr_dev)->dev,
--			       mips_data->pt_dma_addr[page_nr], PAGE_SIZE, DMA_TO_DEVICE);
-+			       vm_data->pt_dma_addr[page_nr], PAGE_SIZE, DMA_TO_DEVICE);
- 
--		__free_page(mips_data->pt_pages[page_nr]);
-+		__free_page(vm_data->pt_pages[page_nr]);
- 	}
- 
--	fw_dev->processor_data.mips_data = NULL;
-+	fw_dev->processor_data.mips_data.vm_data = NULL;
- }
- 
- static u32
-@@ -145,7 +171,7 @@ int
- pvr_vm_mips_map(struct pvr_device *pvr_dev, struct pvr_fw_object *fw_obj)
- {
- 	struct pvr_fw_device *fw_dev = &pvr_dev->fw_dev;
--	struct pvr_fw_mips_data *mips_data = fw_dev->processor_data.mips_data;
-+	struct pvr_vm_mips_data *vm_data = fw_dev->processor_data.mips_data.vm_data;
- 	struct pvr_gem_object *pvr_obj = fw_obj->gem;
- 	const u64 start = fw_obj->fw_mm_node.start;
- 	const u64 size = fw_obj->fw_mm_node.size;
-@@ -174,7 +200,7 @@ pvr_vm_mips_map(struct pvr_device *pvr_dev, struct pvr_fw_object *fw_obj)
- 	if (pvr_obj->flags & PVR_BO_FW_FLAGS_DEVICE_UNCACHED)
- 		cache_policy = ROGUE_MIPSFW_UNCACHED_CACHE_POLICY;
- 	else
--		cache_policy = mips_data->cache_policy;
-+		cache_policy = vm_data->cache_policy;
- 
- 	pte_flags = get_mips_pte_flags(true, true, cache_policy);
- 
-@@ -190,10 +216,10 @@ pvr_vm_mips_map(struct pvr_device *pvr_dev, struct pvr_fw_object *fw_obj)
- 			goto err_unmap_pages;
- 
- 		pte = ((dma_addr >> ROGUE_MIPSFW_LOG2_PAGE_SIZE_4K)
--		       << ROGUE_MIPSFW_ENTRYLO_PFN_SHIFT) & mips_data->pfn_mask;
-+		       << ROGUE_MIPSFW_ENTRYLO_PFN_SHIFT) & vm_data->pfn_mask;
- 		pte |= pte_flags;
- 
--		WRITE_ONCE(mips_data->pt[pfn], pte);
-+		WRITE_ONCE(vm_data->pt[pfn], pte);
- 	}
- 
- 	pvr_mmu_flush_request_all(pvr_dev);
-@@ -202,7 +228,7 @@ pvr_vm_mips_map(struct pvr_device *pvr_dev, struct pvr_fw_object *fw_obj)
- 
- err_unmap_pages:
- 	while (--pfn >= start_pfn)
--		WRITE_ONCE(mips_data->pt[pfn], 0);
-+		WRITE_ONCE(vm_data->pt[pfn], 0);
- 
- 	pvr_mmu_flush_request_all(pvr_dev);
- 	WARN_ON(pvr_mmu_flush_exec(pvr_dev, true));
-@@ -219,7 +245,7 @@ void
- pvr_vm_mips_unmap(struct pvr_device *pvr_dev, struct pvr_fw_object *fw_obj)
- {
- 	struct pvr_fw_device *fw_dev = &pvr_dev->fw_dev;
--	struct pvr_fw_mips_data *mips_data = fw_dev->processor_data.mips_data;
-+	struct pvr_vm_mips_data *vm_data = fw_dev->processor_data.mips_data.vm_data;
- 	const u64 start = fw_obj->fw_mm_node.start;
- 	const u64 size = fw_obj->fw_mm_node.size;
- 	const u64 end = start + size;
-@@ -230,8 +256,41 @@ pvr_vm_mips_unmap(struct pvr_device *pvr_dev, struct pvr_fw_object *fw_obj)
- 			    ROGUE_MIPSFW_LOG2_PAGE_SIZE_4K;
- 
- 	for (u32 pfn = start_pfn; pfn < end_pfn; pfn++)
--		WRITE_ONCE(mips_data->pt[pfn], 0);
-+		WRITE_ONCE(vm_data->pt[pfn], 0);
- 
- 	pvr_mmu_flush_request_all(pvr_dev);
- 	WARN_ON(pvr_mmu_flush_exec(pvr_dev, true));
- }
-+
-+/**
-+ * pvr_vm_get_pt_phys_addrs() - Acquire the physical addresses of the MIPS FW page table pages
-+ * @pvr_dev: Target PowerVR device.
-+ * @phys_addrs: Output array for physical addresses of MIPS FW page table pages.
-+ * @max_num_addrs: Maximum number of addresses that can be written to @phys_addrs.
-+ *
-+ * Returns:
-+ *  * 0 on success, or
-+ *  * -%EINVAL if @phys_addrs cannot accommodate all MIPS FW page table pages.
-+ */
-+int
-+pvr_vm_get_pt_phys_addrs(struct pvr_device *pvr_dev, u64 *phys_addrs, u32 max_num_addrs)
-+{
-+	struct pvr_fw_device *fw_dev = &pvr_dev->fw_dev;
-+	struct pvr_vm_mips_data *vm_data = fw_dev->processor_data.mips_data.vm_data;
-+
-+	static_assert(PVR_MIPS_PT_PAGE_COUNT * PAGE_SIZE >=
-+		      ROGUE_MIPSFW_MAX_NUM_PAGETABLE_PAGES * ROGUE_MIPSFW_PAGE_SIZE_4K);
-+
-+	if (max_num_addrs < ROGUE_MIPSFW_MAX_NUM_PAGETABLE_PAGES)
-+		return -EINVAL;
-+
-+	for (u32 page_nr = 0; page_nr < ROGUE_MIPSFW_MAX_NUM_PAGETABLE_PAGES; page_nr++) {
-+		/* Firmware expects 4k pages, but host page size might be different. */
-+		u32 src_page_nr = (page_nr * ROGUE_MIPSFW_PAGE_SIZE_4K) >> PAGE_SHIFT;
-+		u32 page_offset = (page_nr * ROGUE_MIPSFW_PAGE_SIZE_4K) & ~PAGE_MASK;
-+
-+		phys_addrs[page_nr] = vm_data->pt_dma_addr[src_page_nr] + page_offset;
-+	}
-+
-+	return 0;
-+}
-diff --git a/drivers/gpu/drm/imagination/pvr_vm_mips.h b/drivers/gpu/drm/imagination/pvr_vm_mips.h
-index 0fd59f68fb5b..f20850b265df 100644
---- a/drivers/gpu/drm/imagination/pvr_vm_mips.h
-+++ b/drivers/gpu/drm/imagination/pvr_vm_mips.h
-@@ -4,6 +4,8 @@
- #ifndef PVR_VM_MIPS_H
- #define PVR_VM_MIPS_H
- 
-+#include <linux/types.h>
-+
- /* Forward declaration from pvr_device.h. */
- struct pvr_device;
- 
-@@ -18,5 +20,7 @@ int
- pvr_vm_mips_map(struct pvr_device *pvr_dev, struct pvr_fw_object *fw_obj);
- void
- pvr_vm_mips_unmap(struct pvr_device *pvr_dev, struct pvr_fw_object *fw_obj);
-+int
-+pvr_vm_get_pt_phys_addrs(struct pvr_device *pvr_dev, u64 *phys_addrs, u32 max_num_addrs);
- 
- #endif /* PVR_VM_MIPS_H */
-
--- 
-2.43.0
+Best regards,
+--  
+Alexandru Dadu <alexandru.dadu@imgtec.com>
 
