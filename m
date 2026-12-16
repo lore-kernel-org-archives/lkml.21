@@ -1,55 +1,55 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=144.76.82.148
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797455244;
-	b=zgG9U++1GhtoChz47jWQJZGur2u3ssPCC5IxluIZmX+nIfbMlAL0c5RIpx3bknICTmZt
-	 vuVWEGmLRgVEnOeKKl2+fDYjLoNt+5y48KcazvN1GJ10UseOgk3LSlxAC1tpUTKC9GSrG
-	 Qg6suOcwKOMyNZ801xPk1rGZhw5CiTYAKYZLAHBdWpPxbDT5YJGaeN9ClkO9lDa+SRD1O
-	 yzTcwQUBLbA/Q8LOJIYf8hKuBi6RaLfQlxyswhYJZDKnmsNVntCvKB7tVyun77tOFNBUU
-	 N6lfDk75UBoAy+lsRKFvRiLlO1q3Y0LOu4Coz7ltf3EgnBp5utEqAhz3+8bLQ+ZYYKQ==
+	t=1797455301;
+	b=A55jn8bJP+EdcqgEiTTQPjTmD5lLqrzxS31wu/QUtO5h6o+o09rwOzPS9GTiAO+RcL2I
+	 h7OxOfQ7o/SRkIze0r4rOxpl3Q9Kpbu/n+UyfAqnsoQ1zRZq7kx9aMvpi7+MxDxkhDu3H
+	 Dk6p3BjgOFBI9v1nHPM7+ghnlm4Yjz18VBvGM5XUgxGtO6R+0U0169J0mDciZEMwpFMCc
+	 QOe8n1t+q4sEIk/7DEm3DYKgMTGZ3FHrTnkvJ9NY6BK4Qxy1xCiRvWOcSWmjEi6AHfhaR
+	 k8kilTmvYI2CRwu5tGk8VRaLtn9WUm3GEMdneF7ys3PiWXVQKUMH7xZ24TPs6RpGNkg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797455244;
-	h=Received:DKIM-Signature:Received:X-Forwarded-Encrypted:
-	 X-Gm-Message-State:X-Received:MIME-Version:References:In-Reply-To:
-	 From:Date:X-Gmail-Original-Message-ID:X-Gm-Features:Message-ID:
-	 Subject:To:Cc:Content-Type:Content-Transfer-Encoding;
-	bh=F+6ZJSayUucWc0CiPkNfV5g+EOFAsLfdarsm9eO2b8E=;
-	b=1gUvvZ7OKFm3XqyVxKd4Ajd7u02URqji3V/iVrdqz5cF0xoEB0BQ/IZJwqQubAceIZST
-	 T9ZqzqlkdYsg6KAKv9ykLX7xAvlP969c0xoXCjhuUUYD6L/prU/3HrbGvI6H0PSWw4iB3
-	 xaXgnAaS8AJwmzahecrhaX0jJ9MJtxUaJs9llTwJZCRqdp/xN99AAD/c2URoYTp04NqaL
-	 7BtyhNIW1bpYPRuqKdmvloYEpn08wcBRyRifqORV0SV5+nWzZgTcjSQl8cM9vSbAMNXxB
-	 qeiucUSy1SDUbz83/zK8fHX+czTvboMCcMLwNbssFpAH5SFowFoxE0Sr+X2gtqmFxoA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797455301;
+	h=DMARC-Filter:DKIM-Signature:Received:Message-ID:Date:MIME-Version:
+	 User-Agent:Subject:From:To:Cc:References:Content-Language:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=ww75dQeIEXPCtaLKUqQy8MZ7++ZtmDMELk2oByTA0N8=;
+	b=e9u3hx0+gPIKPRHR4LnG+VqC0c/ukvgIlscXtVHnF+CV1aRT1TC17W7hgq4ZRhpEEhJT
+	 wSLZZbYr/rPzlZ5gaWeXBewUluqPRu5kq2cGpgL+eBjhi3ECEP57LGoga4VIbPEvTx/6o
+	 AmxYG7+yzW6WlulYgcwAyugKyTvmv8Kih0d3G1TUqw34mp/GJwxV2HUM8r/mlJTipv9XP
+	 9N25rnFclZtu3G+SQjaiLkg1m90ID4U/61ENDyzDl8R37APH02duEkumkl1n+IIsxY56/
+	 fnRPtoM7Ph4wPoOj7ZqwLKWq2FCa0E+Z4WLTxoPClnMXf7AVZbOFTxowkzIhuir/BCA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GvnYZlpx;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=pass header.from=samba.org;
+	spf=pass smtp.mailfrom=samba.org;
+	dkim=pass header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=2Uy4sWIw;
+	arc=none smtp.remote-ip=144.76.82.148
+Received: from hr2.samba.org (hr2.samba.org [144.76.82.148])
+	(using TLSv1.3 with cipher TLS_CHACHA20_POLY1305_SHA256 (256/256 bits)
+	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 31C86606A339
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:07:24 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 68B74606A6AC;
+	Wed, 16 Dec 2026 21:08:20 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 68B74606A6AC
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=samba.org
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=samba.org
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=GvnYZlpx
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0C3CE1F0156A
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 21:07:24 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797455244;
-	bh=F+6ZJSayUucWc0CiPkNfV5g+EOFAsLfdarsm9eO2b8E=;
-	h=References:In-Reply-To:From:Date:Subject:To:Cc;
-	b=GvnYZlpxKL0N/blDQMfw8Qs/UwUO/GDk5Hqtqm6kmcl0EXB/gfwio0kPN8/q3f2Pl
-	 UCLdoAGfp7xb/E3JnbiSnWExlbNh9FVPTZxDkLNvp52XgbntSIZOGK4nRZgAvybihn
-	 mRqEOctFAeS+PLhozCLbXYVq5DXbkSHpj1cupjOkqzt4mKB5mENOr45XVI1wevLM/m
-	 zKBvcRx0bJRoFSrho5Mno9KXbHwyMOweO6A+Yzv0Pd1x72dQMRL068s59gT1UHxzC3
-	 Gds5p4lUUejXVmb+3VxvCgvyYvUo/s3LUkr0g2jhcTIL8WD3Vk9/ZBg6V7W6+zDFpg
-	 G+i9Mx6Kykg3g==
-Received: by mail-oa1-f43.google.com with SMTP id 586e51a60fabf-50a5ee7e950so16761fac.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:07:23 -0800 (PST)
-X-Forwarded-Encrypted: i=1; AL+hErHNnNXL6SDbtH3KykaO6rQTJwO5Mm70l2WIFs4EKt7BQ+LKmUwR+/h13xVa2kjUh/kqDdv/x04CkhJvRhw=@vger.kernel.org
-X-Gm-Message-State: AB4q+uH4Rm9Z9/ZYRH7e1GNDNuOBwhUUEZtcIA9xdE0Ws1+/EHKvA9FW
-	XMZXvyxavz1jpEzApJ0zMszH/kLegjz6L1BjRL/u+Eo4PFbr3fNOpyuaRkdOJQknWN+txjfHQvp
-	Q9z0sXX3mnVnstA9TznkcCiPZD93t/D8=
-X-Received: by 2002:a05:6871:807:b0:4ba:3af1:7033 with SMTP id
- 586e51a60fabf-508c64431ebmr3979050fac.42.1797455243381; Wed, 16 Dec 2026
- 13:07:23 -0800 (PST)
+	dkim=pass (3072-bit key) header.d=samba.org header.i=@samba.org header.a=rsa-sha256 header.s=42 header.b=2Uy4sWIw
+DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed; d=samba.org;
+	s=42; h=Cc:To:From:Date:Message-ID;
+	bh=ww75dQeIEXPCtaLKUqQy8MZ7++ZtmDMELk2oByTA0N8=; b=2Uy4sWIwgWVHB3upJBAzJQc2z1
+	FDpLjKUbKciTQyme3y/0zHuxCPIxwE8Sbokc7XCf1B4mHW0Rdaf+USt7sWe39q7BQiaZwID2qWiPL
+	gFGSBiE7IKwc0rhVejqRpsbT+STIc+T0WPCfZJNBWd5wqSVKaRDq5I3TdkPPROa2RsXo1BA2Ohf6B
+	YDgI09zQ7cFm48voLcyK7hUM8vnp0E40rFK9xSbV2BR2GUWUuDNwLYdKerWFKM0S/4OEdBisQAg/K
+	Pw1LI+2PZypgvWjshaTbdhpmUPyP2t7bRPM3VChLsL6tup1czBi7fOVbsDAcV0+8D9K2/koYOD3et
+	DpTGWifEnBbJSb5nvEfxRZlQAZs/ryPhyucziHXXFYJazzJ1N87Oe1zbzcLhMJz9ANfDH/vJ58C65
+	fzOzk2ytMKwK4vMuWKCrTbzEzkQn89payDx/mdnNmVIDUY5+JHIYLVHHC1nyrakszSfbQ//YlNpEG
+	Ib5kL8VrqTjGrxVHPTR7oJ+X;
+Received: from [127.0.0.2] (localhost [127.0.0.1])
+	by hr2.samba.org with esmtpsa (TLS1.3:ECDHE_SECP256R1__ECDSA_SECP256R1_SHA256__CHACHA20_POLY1305:256)
+	(Exim)
+	id 1xdwEU-00000003pqS-0aoU;
+	Wed, 16 Dec 2026 21:08:18 +0000
+Message-ID: <443f363d-05a3-43fd-b3dd-fa55425728cb@samba.org>
+Date: Wed, 16 Dec 2026 22:08:17 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -59,37 +59,58 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-References: <20261214-tsecr-reqsk-ack-v1-0-de83533e284d@hueske.digital> <20261214-tsecr-reqsk-ack-v1-2-de83533e284d@hueske.digital>
-In-Reply-To: <20261214-tsecr-reqsk-ack-v1-2-de83533e284d@hueske.digital>
-From: Eric Dumazet <edumazet@kernel.org>
-Date: Wed, 16 Dec 2026 22:07:12 +0100
-X-Gmail-Original-Message-ID: <CAL4Wiip0DjNydVcnx1aF5H6Y-1sMWV--DW0kae1FqxG9ba5vtw@mail.gmail.com>
-X-Gm-Features: Aa3M54o92i48VDVH8ws2WJkTy6w1Xyh0HeTkPtXbcXMEXvQjDKemmKP7AYoin3c
-Message-ID: <CAL4Wiip0DjNydVcnx1aF5H6Y-1sMWV--DW0kae1FqxG9ba5vtw@mail.gmail.com>
-Subject: Re: [PATCH net 2/2] selftests/net: packetdrill: add a TSecr test for
- ACKs of a request socket
-To: tobias@hueske.digital
-Cc: Neal Cardwell <ncardwell@google.com>, Kuniyuki Iwashima <kuniyu@google.com>, 
-	"David S. Miller" <davem@davemloft.net>, Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>, 
-	Willem de Bruijn <willemb@google.com>, Simon Horman <horms@kernel.org>, Shuah Khan <shuah@kernel.org>, 
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org, 
-	linux-kselftest@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
+User-Agent: Mozilla Thunderbird
+Subject: Re: [PATCH v2 0/2] smb: smbdirect: don't use the iWarp port mapper
+From: Stefan Metzmacher <metze@samba.org>
+To: Jason Gunthorpe <jgg@ziepe.ca>, Leon Romanovsky <leon@kernel.org>
+Cc: linux-cifs@vger.kernel.org, Paulo Alcantara <pc@manguebit.org>,
+ linux-rdma@vger.kernel.org, samba-technical@lists.samba.org,
+ linux-kernel@vger.kernel.org, stable@vger.kernel.org,
+ Tom Talpey <tom@talpey.com>, Namjae Jeon <linkinjeon@kernel.org>
+References: <cover.1796244426.git.metze@samba.org>
+ <CAKYAXd9DscctwO9nE-GrcNC8NOH40j9aieFY0dhcvG6SguYaAA@mail.gmail.com>
+ <cec4cdd6-ded1-49ef-b22d-bd2fbce22683@samba.org>
+Content-Language: en-US
+In-Reply-To: <cec4cdd6-ded1-49ef-b22d-bd2fbce22683@samba.org>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 8bit
 
-Le lun. 14 d=C3=A9c. 2026 =C3=A0 19:45, Tobias Wiesing via B4 Relay
-<devnull+tobias.hueske.digital@kernel.org> a =C3=A9crit :
->
-> From: Tobias Wiesing <tobias@hueske.digital>
->
-> A request socket held in SYN_RECV by TCP_DEFER_ACCEPT answers a
-> keepalive probe with an ACK that carries a new TSval. Data that echoes
-> it must complete the connection.
->
-> Without the previous patch the data is dropped and accept() returns
-> EAGAIN, for ipv4, ipv4-mapped-ipv6 and ipv6.
->
-> Signed-off-by: Tobias Wiesing <tobias@hueske.digital>
-> ---
+Hi Jason, hi Leon,
 
-Reviewed-by: Eric Dumazet <edumazet@kernel.org>
+> Am 03.12.26 um 03:46 schrieb Namjae Jeon via samba-technical:
+>> On Thu, Dec 3, 2026 at 5:49 AM Stefan Metzmacher <metze@samba.org> wrote:
+>>>
+>>> Hi Paulo, hi Namjae, hi Jason, hi Leon,
+>>>
+>>>    - "RDMA/cma: introduce rdma_set_iwpm()" lets the upper layer decide
+>>>      whether the iWarp port mapper is used for an rdma_cm_id. If iwpmd
+>>>      is running, every listening and connecting iWarp cm_id gets its
+>>>      port mapped, and a connect asks the remote iwpmd for the mapped
+>>>      port of the remote listener. For kernel users with a well known
+>>>      port, like smbdirect with port 5445, that's more harmful than
+>>>      helpful: if the iwpmd state on both sides doesn't match the actual
+>>>      listeners, e.g. a listener created before iwpmd was started, the
+>>>      connection goes to a mapped port nobody listens on, while it works
+>>>      fine without iwpmd.
+>>>
+>>>    - smbdirect uses rdma_set_iwpm(false), so iWarp devices always listen
+>>>      on and connect to the requested port 5445.
+>>>
+>>> Jason, Leon: the first patch is needed by the smbdirect change, so I'd
+>>> like to take it through the smb tree with your Ack, if that's fine
+>>> with you, like "RDMA/core: introduce rdma_restrict_node_type()" for
+>>> v7.0.
+>> Looks good to me.
+>> I’ll take this series through the ksmbd tree once they have acked the
+>> first patch.
+> 
+> Any chance to have a look soon in order to get this prepared before the
+> 7.5 merge windows?
+
+Any chance to ack this:
+
+https://lore.kernel.org/linux-rdma/ceddd25102b96870e9546646bae8515166b60c14.1796244426.git.metze@samba.org/
+
+Thanks!
+metze
+
