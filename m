@@ -1,72 +1,73 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.215.198
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797445593;
-	b=K/7kV5fD81Vg3oWO3Vd5odfVIY2yxOfBf/mpwg9FN6JMzYLWGzlcD/mqQJ3YhN0qqQ1o
-	 9xwHU7dvvmrTLjJafvwvFMrrAb1LPNcfpjsHiuxvNybVXOXSLhZCr1FXsFTHjdMLDrhIr
-	 i2pri0N0Oj6XoQ/wlcZAnYAb+QyxO/4AK/oXiyeK5hO8IM7BXPVujGxD+OPuAVO83xJQ8
-	 GCBgKQsQ9ortpE+ht5Ufr0WplSYUNnRa6VFykqNKqdKLmHcpHOmlIS/dHY3mRIZ0YsRdE
-	 7QLnQM+OKICJm/a+52All+F6xhHfatudm9RK0TC0c/TjeVPK44QAOIqNNsuAQGpA5Ww==
+	t=1797445641;
+	b=Sok8gNBGSKwp29oI4WaKxgVvRhCfdxAC4+nLCjkE9ZXUt4/xys1t6g1ajxojoDY7CTFj
+	 m8uOFwE+FdcfqBSCrXrEQDS39DuW7Z700EVkLBC1/Crj9uv5ye9Dddz2LenWvw2tMDu3W
+	 5nxnH+Tnlp9/mvhPnYG+cAS0ipixoQ3UXlk55nhjqq20LPm513c809d33bWip7DVTOyKD
+	 qyJAZ25pfVhffK9eJDzJjSU4F20xUCqd2BCP9ZR8ozHctojNL2Yr3zdj5IuJvx1ZnwTiO
+	 ZwQ3TbhJEszPMudL8RJakKoAFqHY97dKlQvKEK+CxFM4CzPMjtiq7yKdxHmA4yLsOmg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797445593;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Received:Date:Mime-Version:
-	 X-Mailer:Message-ID:Subject:From:To:Cc:Content-Type;
-	bh=cSxsRt39uKtzSi+k9vinwE7kY9cZLn5k08F0r42NbMk=;
-	b=H3v8ffNzmVa29q1TXBh4oMp5SVsVTwV0fFzDL83VZkZsp+djRTz2m5wjyYTenJ8Ar440
-	 dE+V36yZ++c9beS9/NKaxkOgEtgJCag4cxHH5AdUohxKRC+6o7Izb/27zkjwlaavzkInz
-	 1MWYDiuaKBWjENEZ5yvt7PQI7jQwFsBXcNgvdN10egigXJ7JO+62b6cpdf6hjb8IlD0hY
-	 Us54saQv+MYdiKLr3zhEho1Yb9JIiWr+mkjrAJtRlDxI9TocGREGSF4ty07VyzNjSYmbI
-	 jTI7sqroc8Sw67ACvMPOq0s+NaaZkdyk/0I33yXk8/GIvUrsHyjH9D4EqrCYpu9+yMw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797445641;
+	h=Received:DKIM-Signature:Received:Received:X-ME-Sender:
+	 X-ME-Proxy-Cause:X-ME-Proxy:Feedback-ID:Received:X-Mailer:
+	 MIME-Version:X-ThreadId:Date:From:To:Cc:Message-Id:In-Reply-To:
+	 References:Subject:Content-Type:Content-Transfer-Encoding;
+	bh=7Is1sV8pOeNeVbc45YSbZGJxZtJeYbbR2Cr5nUaQFF0=;
+	b=aHRZuICqS83hBWj+eEB9tJSDRQUfkI/fZOakIvL5Sb39P1fGbPz6cAaracnkpe40Zh9W
+	 mUSIer6GGVTWVgOQBRz/rQT4mnzuzWxqvB5owI9o2npKTEM9DQNY8Kjc2dOYo7col5scO
+	 2RPLQLvYKMc6ilI2JZWjrOQ6UM++6nLD+qZFCymJ/BkOL7448ur8l/gbOSLIxTyy/Bc4z
+	 Smf7qPN3+fDOvJaDkKLCY8/31g/5ocEtq/h+LaoSCqGS/fcZMosIKNoNphm+AZj9HhvCl
+	 dinWzcW3c0fkFVJ1o6O/DFQ+gmuUB0HID84TKSLeTRsuehyH5CcKaHSJx3DzqyV6aEQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=google.com;
-	spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com;
-	dkim=pass header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gApGMU8P;
-	arc=none smtp.remote-ip=209.85.215.198
-Received: from mail-pg1-f198.google.com (mail-pg1-f198.google.com [209.85.215.198])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJn3RsvQ;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F1339606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 18:26:32 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F1339606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=google.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=flex--rathodpriyank.bounces.google.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id B1DBD606A31D;
+	Wed, 16 Dec 2026 18:27:21 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=google.com header.i=@google.com header.a=rsa-sha256 header.s=20260707 header.b=gApGMU8P
-Received: by mail-pg1-f198.google.com with SMTP id 41be03b00d2f7-cdb8c46e240so1447930a12.1
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:26:32 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=google.com; s=20260707; t=1797445592; x=1798050392; darn=vger.kernel.org;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date:from
-         :to:cc:subject:date:message-id:reply-to:content-type;
-        bh=cSxsRt39uKtzSi+k9vinwE7kY9cZLn5k08F0r42NbMk=;
-        b=gApGMU8P22UqPr4sbs7RlyBUj59SW4oWE4Uf/osDzzSOk9U1YGnpblbRnyQFAbh/Nd
-         EnenYY2s2SWTS86ZmwXLdGKYsGV0G8SnZwYmXhPNg2Q6cKl4NbzkIJqRrjsQ/Rf/9JIH
-         /2ZXwwKEnQSD6v/QFf/2UIt+7LyM4Qtftlvm6PgFnejLdOkWxRtdNtTbI4/t77s3DRf2
-         R4X1oTCOJOI0fc5QMaNyKXBpkwB92Jo01QKz/XpL1SCXq7TtW/Bf3foDQ3Z+2zfSSr/M
-         dWa2m2rfjPhEa0wlzX4Hpql/pXsmMuoIkDb290Gc6axI8c+eLsk0plozi2Ekm2r32gs8
-         zy5Q==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797445592; x=1798050392;
-        h=content-type:cc:to:from:subject:message-id:mime-version:date
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=cSxsRt39uKtzSi+k9vinwE7kY9cZLn5k08F0r42NbMk=;
-        b=UvbLEMEZWuAp2rmJtv0exsvwLx+1uRlbpZ47yIJz68BKbhZCzddAEnLPsRWSXE+BEM
-         ZSE5ZS4r7+CCAlYkjwssmlJKO3xHbyEIwBcqoBj0DGTqkd95EgN7D7GrLAtNJnH9pgk2
-         0pkid5VS+PlctrvK5ij3wFzhzWnGfro9nNOqscRyiRdMik5Lv3F/adyNmWcDvupMhqsc
-         0tuHqmJvo+kU7xq0jA+Y3EaLvvWBQNENW/VOemgFJspPpwYOmD0aVn53Lqmn8R6qsioE
-         Q4/oC/IAyVp6D77vgeXSLuX/MiaW2+r1pIDkj89qi5QnWpDl0HhWdQRao6aR3P8UdkKo
-         Wexg==
-X-Forwarded-Encrypted: i=1; AL+hErFww68Zs9TjNidJxITrr2PBbgo8xvN68xRvfYDmjwGqy4fSbZmgV8SJiSrwgrtmodqOsXMNo3/hnMbEYm0=@vger.kernel.org
-X-Gm-Message-State: AB4q+uFqAeO7SKcIrkWkyjf9qCy/zPnXEfWB5JMW+xa/RnyHqESWbcLA
-	zvfJpbtx5cPncGpgB8mUTTvyqwScOtjw3td6X3YhRknKP90HROuTiayvJFb8B+x0Tw4FYf+viyf
-	5Y+aH5ClPpDXynZQfQVXxcecgrlvOJtdwWg==
-X-Received: from pgbm20-n2.prod.google.com ([2002:a05:6a02:6194:20b0:ce1:be20:ccb4])
- (user=rathodpriyank job=prod-delivery.src-stubby-dispatcher) by
- 2002:a05:6a21:8b08:b0:423:52d:9e9e with SMTP id adf61e73a8af0-4282db25a91mr3735664637.9.1797445592154;
- Wed, 16 Dec 2026 10:26:32 -0800 (PST)
-Date: Wed, 16 Dec 2026 18:26:31 +0000
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=RJn3RsvQ
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 139801F01562;
+	Wed, 16 Dec 2026 18:27:21 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797445641;
+	bh=7Is1sV8pOeNeVbc45YSbZGJxZtJeYbbR2Cr5nUaQFF0=;
+	h=Date:From:To:Cc:In-Reply-To:References:Subject;
+	b=RJn3RsvQhYSHl25CUX5G11HxsPd5Y9u2JL55TyUbFAHXEb9dUTWR+Sr9eYTXKNyMU
+	 Kx1byVfIdXDWvy4oag7Cmf67MbAaVf5qNnUNCECSEIN/J9ZFGW25w34otdk/PCW9eB
+	 Qfc2VAK7JXS/VCdHdBb6/keTG0M8sLZdE37v4Er8+mvF3H8xcoxeoqoLc2iO9vYmOl
+	 XH/8n58WK2DGwnE7keekcwbHZ+ZUxm2x1+jkL9BZcwxF+p/7NMAZHWfM5qjvHaztSr
+	 PrdYWKtKV8l6b1/YyCoy/GJol1S4ajarBzCjTwMjmtBplzrEaMPEVYZ8HgpBSwJPa4
+	 Ybq1b8HCGCs2A==
+Received: from phl-compute-10.internal (phl-compute-10.internal [10.202.2.50])
+	by mailfauth.phl.internal (Postfix) with ESMTP id 5447DF4006D;
+	Wed, 16 Dec 2026 13:27:20 -0500 (EST)
+Received: from phl-imap-15 ([10.202.2.104])
+  by phl-compute-10.internal (MEProxy); Wed, 16 Dec 2026 13:27:20 -0500
+X-ME-Sender: <xms:CNgia4O8m5bnfnPOqr_yxnXE0A-lsMW2-8SvDbTWbUaC7ukj5f6t9Q>
+    <xme:CNgia5zJ_0mkcYObGJG27jnrwawRsQ9QI3BN8K1y_bieakBKY_UdgnlmAV4jascHn
+    PL2xu2FS9v8I4J1z4jMOkAHkqDdgyWGp55z7hFNc8N9Wye-bFJOZTA>
+X-ME-Proxy-Cause: dmFkZTFNpOTZ7OYJelpMjd8Iq2/KXT2r6N2f/ZSNX5CV/uTZbyJrUHP0B6flvnPtswkLb8
+    fVH03FmHb232ijDtPidslpSKzCZMatVjzlSufOqs6FzB2Jhq+al9WQvulpdDKdYaqMwtYh
+    R0Qs7o9byYN059FRq4UUfylV/j/uyEJotiz05hQly6lhPZcr5rFC50HBJ8aBVUb2h+FulB
+    BE3Ynd1idSC+boqv8bTKw0zZaaJZFUTfUfe1dqrWXMlY1uos2w6UT/3UlNq3g5nG3SyFpn
+    b/2UGUnAAhxm587wMAhkT70xlgc6e+/aaZTAUXQWjA7R7RVz3DXkI5TB/vwNVElTg4h3UO
+    haGUevRvohXY/mB1IenS9jS1HANDHkPfy4ln/j4/4bXYytKpIRcIFODJuX25LjjyNsx5eZ
+    NhUsCX94jyHt5he+BreS8K/RSvnihfH1fYrT/yDJPV28aOl2iq3fwiXLggjOGvdjgnAU/W
+    Czl/59h+fLkBZAIV6cusYBn05VXZGRkolhVs+4KYAzkmG+3+lCg4+efkCPxP5EP5hpe5O3
+    jCb+J1jTqC8ktaPD3JL8f8G6bG36GSnO9uaTCbg2msTaw2SCDeMkYT9Z6jlLL5aTMqNQvg
+    rOuLEuGymrwBOMiCBie62EsC0+YidKkihkmGR70T1s9KoMAc7yGslWcCpteg
+X-ME-Proxy: <xmx:CNgia3ti_J3cNwEPwc0T4k3puQyNE8mhYrE0bf0HVVEa9Qlsx42S3w>
+    <xmx:CNgia0duDFkNTvi9qv4uk2GaHcMPnsu4FTW90sJ6ufCPF82wM9YQlw>
+    <xmx:CNgia88OltOj2llkH6CuaXmuBOvfIRYSlshfFaP9NL-PGxUZA7VNUg>
+    <xmx:CNgia3QoukOnAApNByULclw4naGXmhA92hOHuGlGLPHGMVvbuzAY7g>
+    <xmx:CNgia1pGqYA1zIFeygim26KEPBL6tasdXwXQzsz7v70wZENQ-L9Kp0f_>
+Feedback-ID: ifa6e4810:Fastmail
+Received: by mailuser.phl.internal (Postfix, from userid 501)
+	id 3895478007C; Wed, 16 Dec 2026 13:27:20 -0500 (EST)
+X-Mailer: MessagingEngine.com Webmail Interface
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -75,52 +76,80 @@ List-Subscribe: <mailto:linux-kernel+subscribe@vger.kernel.org>
 List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
-Mime-Version: 1.0
-X-Mailer: git-send-email 2.98.0.rc1.299.g237ac43ce3-goog
-Message-ID: <20261216182630.3258667-2-rathodpriyank@google.com>
-Subject: [PATCH v2] PCI/DPC: Avoid NULL pointer dereference if Root Port has
- no subordinate bus
-From: Priyank Rathod <rathodpriyank@google.com>
-To: Bjorn Helgaas <bhelgaas@google.com>, Lukas Wunner <lukas@wunner.de>, 
-	Ilpo Jarvinen <ilpo.jarvinen@linux.intel.com>
-Cc: Kuppuswamy Sathyanarayanan <sathyanarayanan.kuppuswamy@linux.intel.com>, linux-pci@vger.kernel.org, 
-	linux-kernel@vger.kernel.org
-Content-Type: text/plain; charset="UTF-8"
+MIME-Version: 1.0
+X-ThreadId: AVaxL3zA0ZcF
+Date: Wed, 16 Dec 2026 13:27:00 -0500
+From: "Chuck Lever" <cel@kernel.org>
+To: "Andrew Stellman" <bugs@stellman-greene.com>
+Cc: "Jeff Layton" <jlayton@kernel.org>, NeilBrown <neil@brown.name>,
+ "Olga Kornievskaia" <okorniev@redhat.com>, "Dai Ngo" <Dai.Ngo@oracle.com>,
+ "Tom Talpey" <tom@talpey.com>, linux-nfs@vger.kernel.org,
+ linux-kernel@vger.kernel.org
+Message-Id: <99110e98-3016-4ae8-808e-265a3df48f64@slotpi15m67>
+In-Reply-To: <20261216151901.83988-1-bugs@stellman-greene.com>
+References: <20261216151901.83988-1-bugs@stellman-greene.com>
+Subject: Re: [PATCH] NFSD: Advance flush_time and purge the file cache on netlink flush
+Content-Type: text/plain
+Content-Transfer-Encoding: 7bit
 
-dpc_process_rp_pio_error() dereferences pdev->subordinate to determine
-whether the TLP log was captured in Flit mode.  A Root Port may have no
-subordinate bus, e.g. when bus number allocation failed during
-enumeration, in which case an RP PIO error dereferences a NULL pointer.
+On Wed, Dec 16, 2026, Andrew Stellman wrote:
+> nfsd_nl_cache_flush_doit() purges the export caches with cache_purge()
+> but doesn't advance their flush_time, which nfsd4_encode_fattr4_change()
+> reads for a V4ROOT export. An expkey flush also leaves the nfsd file
+> cache populated.
 
-- Skip reading and printing the RP PIO TLP log when pdev->subordinate is
-  NULL and jump to clear_status so PCI_EXP_DPC_RP_PIO_STATUS is still
-  cleared.
+> +static void nfsd_flush_cache(struct cache_detail *cd)
+> +{
+> +	time64_t now = seconds_since_boot();
+> +
+> +	if (cd->flush_time >= now)
+> +		cd->flush_time++;
+> +	else
+> +		cd->flush_time = now;
+> +	cd->nextcheck = now;
+> +	cache_purge(cd);
+> +}
 
-Fixes: 7e077e6707b3 ("PCI/ERR: Handle TLP Log in Flit mode")
-Signed-off-by: Priyank Rathod <rathodpriyank@google.com>
----
-Changes in v2:
-- Skip reading and printing the RP PIO TLP log silently when
-  pdev->subordinate is NULL instead of assuming non-Flit mode, per
-  Lukas Wunner and Ilpo Jarvinen.
-- Link to v1: https://lore.kernel.org/linux-pci/20261216040921.1060098-2-rathodpriyank@google.com/
+The comment in struct cache_detail reserves flush_time and nextcheck for
+internal use and asks cache owners not to touch them. This helper makes
+NFSD a second writer of both fields, with a copy of the logic in
+write_flush(). Notice that write_flush() does not take nn->nfsd_mutex.
+So a procfs flush can run concurrently with a netlink flush of the same
+cache. The two updates can then lose an increment or move flush_time
+backwards.
 
- drivers/pci/pcie/dpc.c | 3 ++-
- 1 file changed, 2 insertions(+), 1 deletion(-)
+Let's add an exported helper to net/sunrpc/cache.c that advances
+flush_time and then purges the cache. write_flush() can share the step
+that advances flush_time, and a lock around that step would serialize the
+two paths. The netlink path does not need to set nextcheck, because
+cache_purge() does not look at it.
 
-diff --git a/drivers/pci/pcie/dpc.c b/drivers/pci/pcie/dpc.c
-index e030811a43c7..6fe4ba6d8ade 100644
---- a/drivers/pci/pcie/dpc.c
-+++ b/drivers/pci/pcie/dpc.c
-@@ -205,7 +205,8 @@ static void dpc_process_rp_pio_error(struct pci_dev *pdev)
- 				first_error == i ? " (First)" : "");
- 	}
- 
--	if (pdev->dpc_rp_log_size < PCIE_STD_NUM_TLP_HEADERLOG)
-+	if (pdev->dpc_rp_log_size < PCIE_STD_NUM_TLP_HEADERLOG ||
-+	    !pdev->subordinate)
- 		goto clear_status;
- 	pcie_read_tlp_log(pdev, cap + PCI_EXP_DPC_RP_PIO_HEADER_LOG,
- 			  cap + PCI_EXP_DPC_RP_PIO_TLPPREFIX_LOG,
 
-base-commit: 403f34154288a368cfbf97fc654ecfdb1894b60e
+>  	if ((mask & NFSD_CACHE_TYPE_EXPKEY) &&
+> -	    nn->svc_expkey_cache)
+> -		cache_purge(nn->svc_expkey_cache);
+> +	    nn->svc_expkey_cache) {
+> +		nfsd_flush_cache(nn->svc_expkey_cache);
+> +		nfsd_file_cache_purge(net);
+> +	}
+>
+>  	mutex_unlock(&nn->nfsd_mutex);
+
+nfsd_file_cache_purge() closes each cached file synchronously via
+nfsd_filp_close(). When the export is a re-exported NFS mount, the close
+can wait for dirty data to persist on the upstream NFS server.
+
+The netlink handlers that fill the export caches, such as
+nfsd_nl_expkey_set_reqs_doit(), also take nn->nfsd_mutex. This function
+has just emptied those caches, so a slow close here blocks export lookups
+for the whole namespace. The procfs path does not have this problem:
+expkey_flush() calls nfsd_file_cache_purge() without holding
+nn->nfsd_mutex.
+
+Maybe move the nfsd_file_cache_purge() call after the mutex_unlock()?
+nfsd_file_cache_purge() takes nfsd_file_cache_mutex itself, so it does not
+depend on nn->nfsd_mutex.
+
+
+-- 
+Chuck Lever
