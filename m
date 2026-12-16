@@ -1,136 +1,92 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797460232;
-	b=STZPY/tnX1Z+XoZ3CYY97Z7JTUxA8/Rjq1da533uZC+XE3yL9UfGnRR278fAsmcdwCzE
-	 jWCOTYWWuDiUg+fQvX/tV78Ex7IuKWFhDtzRYLOvRAvWekUrGFmJXGY/OPkopqa8fN9CK
-	 YYX3p8gxZ86hPseyWO5UOVcQ3oHcQjPV4Vo9Gh83Qn0s/JGFTR8ZCpF2yx6Bikkfc6OT4
-	 JjtsAANlRh4JzNGhz9k5sQcAEagHEa78eGPoKxAOxX18mDtqSwasDbrUXMo3YZ0BCxn9T
-	 rKNTZn5R1EWodh+FUK8cODCQfbnDAF5U5oRhQZw5N2QWgR/JQqq3O67SO9ItEqhHImA==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797460232;
-	h=Received:DKIM-Signature:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Autocrypt:Content-Type:
-	 Content-Transfer-Encoding:User-Agent:MIME-Version;
-	bh=oJo9P8HGs9QCkWS84YnUcWb97yty4xjzqOa8SuXXkCU=;
-	b=FMQjZL+4//eV+NolAlMGQmzGTFYRxmq69wiTJRXTxZuGAvZPpWt3/pAEOJSCmXT/5v5r
-	 0ICr1QIWBwBKU7wZ7/Hc7URts1DdEIC/4OIvjdaXKuZuMV+mG4fwyf+iIisN8fkp3J8KG
-	 gS0x4V3I+FlgcggSzG4bmvg0QnCtMpiSPIA3oA4fjGJXM8hpbmY3FdNAY/UJ5v4EZ84Bi
-	 mpaXKRBQp2xFwrEr9TPBk4EnGshQP7PMpWNkX9F8EvmixxV/nDyoRWDa4r28BjdFHUMkA
-	 LkSd+zQDPDmOIMPCoplLWFeo7vbS9hEwPxZhMhrwGVCxUZ5B4zSemb56yXBOQNaPLIQ==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=addbIPp9;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.35
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797460393;
+	b=uvYLUDqqBzmWVt0dbvmj9X57IPcR8x7FmOzRb0Q5+UDSXTf/u5wRVzcxYL61v2J2v5PD
+	 4igvxU8uT3U2mszBQQ5KCi6WIl7D51sD3lY8ON54H9zRL/o2SvPjKwpsY9kNs8L0L8Y+R
+	 nsILF92U3gO5QZbPp9MmR5kHFS7kW4BcOg+Ni/SoWEP2MezkRh3cY7iOqR2f7DU8t8XK7
+	 bbSDYnWPL6Cj8RD0oa6aNEATcupS/acHUy0p59Gk6f+wE2ftbjDKb5q/DyLmJpEH5524S
+	 c/Zb1Io6ik+YInX2T6tl7oCnLDyEkvm7/AcB3nqBHuipAAZ2w0LnhPnQY9afka3DA/A==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797460393;
+	h=DMARC-Filter:DKIM-Signature:Received:Received:From:To:Cc:Subject:
+	 Date:Message-ID:X-Mailer:Content-Transfer-Encoding:Content-Type:
+	 X-ClientProxiedBy:MIME-Version:X-MS-PublicTrafficType:
+	 X-MS-TrafficTypeDiagnostic:X-MS-Office365-Filtering-Correlation-Id:
+	 X-MS-Exchange-SenderADCheck:X-MS-Exchange-AntiSpam-Relay:
+	 X-Microsoft-Antispam:X-Microsoft-Antispam-Message-Info:
+	 X-Forefront-Antispam-Report:
+	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
+	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
+	 X-MS-Exchange-CrossTenant-Network-Message-Id:
+	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
+	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
+	 X-MS-Exchange-CrossTenant-FromEntityHeader:
+	 X-MS-Exchange-CrossTenant-Id:X-MS-Exchange-CrossTenant-MailboxType:
+	 X-MS-Exchange-CrossTenant-UserPrincipalName:
+	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
+	bh=AtyszSGbv8phviZoYn7r4Ws3kjExoWe3PHVhiF+2utQ=;
+	b=UGc0SOXFBk1MM4imFgZzzsYzGqczfTIgma8V0i17RXIGA2ehv6iA7KJbKc5iB9DI22dl
+	 jJuewyDZDK+iucJ4ESfB2q83cLtnaBVbZNo1xaIiqEoGO4uVhrMBnM5tbSox6HIjNQ5Vw
+	 AyUnPQzKA7pJFi8hL378io0biTEh7DGXzUbuKTWmK1Isund4oX23WWUX07QkCO+Uxh8m8
+	 v+jQkks/V5ULITzPI8gzkyaSwVOs2BsIrMh14Aho0WUwezJ/gvdWzCvtW4UZzp4KCJkdG
+	 Y/ZUScmBDGVtvLhFdzNz1DGKjOLLpjFqJ6nzOSp5VL1jtlIPdJfEJN9wCnSpE9fyCBA==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dmarc=pass header.from=nvidia.com;
+	spf=fail smtp.mailfrom=nvidia.com;
+	dkim=pass header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jBtctQ+y;
+	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.201.35
+Received: from PH7PR06CU001.outbound.protection.outlook.com (mail-westus3azon11010035.outbound.protection.outlook.com [52.101.201.35])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id C655C606A31D;
-	Wed, 16 Dec 2026 22:30:32 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 859B1606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 22:33:12 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 859B1606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=reject dis=none) header.from=nvidia.com
+Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=nvidia.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=addbIPp9
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 811951F00936;
-	Wed, 16 Dec 2026 22:30:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797460232;
-	bh=oJo9P8HGs9QCkWS84YnUcWb97yty4xjzqOa8SuXXkCU=;
-	h=Subject:From:To:Cc:Date:In-Reply-To:References;
-	b=addbIPp95/lz/qmSgiJZIeLgf8Q/NLQj0bHSxkCpYmHtQbGUue+rTZoqaLtCibJ9f
-	 ICPA5LBLLDjNpdOcHp/ru9OGFegXkUoagmU6l2zn5oTtGifRHmxe/gvXmzU8BenlQ7
-	 utfMAQ5ZKTVGLUSkpyOyd8SMOz6QihKTFS0G86YsGLFGXue7UTIJLG9y8xH6mccl5T
-	 TOsliONiRj/HeCY0kXBbRYuouPCLeeF3hRe15onEt3VKNb7tX8SSLB6Xvsf4msNQBV
-	 XhGP93WfiMWDZe3wZLkB3pYSNQFO+bUmMzGPvTU3Le/vskwL7U9Jba+ubnee5yFN9W
-	 FfCI8t4uRPvyA==
-Message-ID: <234209c2849aac047f99b966e47c4b4c74e7c94c.camel@kernel.org>
-Subject: Re: [PATCH 1/7] nfsd: don't wait for a frozen filesystem when
- unlocking it
-From: Jeff Layton <jlayton@kernel.org>
-To: Chuck Lever <cel@kernel.org>
-Cc: NeilBrown <neil@brown.name>, Olga Kornievskaia <okorniev@redhat.com>, 
- Dai Ngo <Dai.Ngo@oracle.com>, Tom Talpey <tom@talpey.com>, Shuah Khan
- <shuah@kernel.org>, 	linux-nfs@vger.kernel.org,
- linux-kernel@vger.kernel.org, 	linux-kselftest@vger.kernel.org
-Date: Wed, 16 Dec 2026 17:30:29 -0500
-In-Reply-To: <01d888bb-1263-4140-88e3-0679fe707424@slotpi15m67>
-References: <20261216-delegts-wt-v1-0-8651807cda2b@kernel.org>
-	 <20261216-delegts-wt-v1-1-8651807cda2b@kernel.org>
-	 <01d888bb-1263-4140-88e3-0679fe707424@slotpi15m67>
-Autocrypt: addr=jlayton@kernel.org; prefer-encrypt=mutual;
- keydata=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
- QZIQXVeAA+smfTT0tDrisj1U5x6ZB9b3nBg65kc=
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.62.2 (3.62.2-1.fc45) 
+	dkim=pass (2048-bit key, unprotected) header.d=Nvidia.com header.i=@Nvidia.com header.a=rsa-sha256 header.s=selector2 header.b=jBtctQ+y
+ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
+ b=W4DEwO9g7TLXBibg05guhMwETCQzdb4omWyTeIIbinYtcZUaXuFJHWLXVffQYkXr/x9LiAqR/wQe/64Ppp7korWKSRUBe5864/qwHF0gTE4VidiI+6mSqVzZEFWBhMnE4r4yHmfoBdcf4KA7lZ7IQzk7GHSfqxORr/6gkl8QuPtEZYCeipIMjhu6qqNJcRYXiAKUAmswDrg5hIT07qHK7JEQKyOevORB3hVggP9h/Bbvyik9DAUX90dFSlIcO6nGm361Dhxm8GFfeDcpASAlplP7juBswPEPsHOCCF05HLQMoAOhWWft+GHfEXf8VLZj03nCnQ5KOCjJvlDOMw/1kw==
+ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
+ s=arcselector10001;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
+ bh=AtyszSGbv8phviZoYn7r4Ws3kjExoWe3PHVhiF+2utQ=;
+ b=F0iRv3noHE9FD8g0PQzVqqCLsNZA/KRpeGW0b8PVE4xP+dUYhl11Du8Fn7TzvniCwg9lahGJI6NNBFriRB9VSwfkgtIhW5O8oYjuZNiHvd0ZY7qcaBtpLSfc47P3Vz/r0nw1eItmR3z1I/jW42sAFz7w8QxNHEPaART19yKGq4utfNztNIOBB3Ta/vsv1WpRzdWC6k48qPfHJOvRTZQyJCzrtzGJfKYKxpn3IOz0Mj2N7Xhp1/sGSHFTG1Ys0LtMPhhfOv0pcr9arw42TI6Gl0zdfxRPJwT/6vSMZZ3ANUw84lQ6BwGswtsCZhCGWhw5smWys8//1jqzNuUgNnAtmA==
+ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass
+ smtp.mailfrom=nvidia.com; dmarc=pass action=none header.from=nvidia.com;
+ dkim=pass header.d=nvidia.com; arc=none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=Nvidia.com;
+ s=selector2;
+ h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
+ bh=AtyszSGbv8phviZoYn7r4Ws3kjExoWe3PHVhiF+2utQ=;
+ b=jBtctQ+yVtOTdcvSS8xPwZVn0ZZtRBz9krdeggkUIpuc6WyWOkOlE+40See6+5Ge3o9KdLs9NYyj04hjc7+MIfCp6eHZZeCrnsjU+91Ix0QZHocnksdrb+tFotYHRtK3Q8FXi1bs50A1MVv7JAfee4muKSM+IaDl9vnenDlW9JiSscWNBJ8/noH+vNnYSBNaDrW4NCsllUXevGxB+qggOAKa88rskTacNjA85f+HgXtNKK+Sq7JSnv9WnlK6epX3qKHrpbI9gHzQO8b8mPGUhWVN7mFVUyfb1W4Jikori+9TAVAAZN+lP2/9NYIVMkrQBFX9NPvhZIRBdlihW4v91Q==
+Authentication-Results: mx.microsoft.com 1; dkim=none (message not signed)
+ header.d=none;dmarc=none action=none header.from=nvidia.com;
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com (2603:10b6:208:31c::19)
+ by SA5PPF9BB0D8619.namprd12.prod.outlook.com (2603:10b6:80f:fc04::8d8) with
+ Microsoft SMTP Server (version=TLS1_2,
+ cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
+ 2026 22:33:09 +0000
+Received: from BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9]) by BL1PR12MB5174.namprd12.prod.outlook.com
+ ([fe80::58de:822b:868:96e9%5]) with mapi id 15.21.0688.013; Wed, 16 Dec 2026
+ 22:33:09 +0000
+From: Andrea Righi <arighi@nvidia.com>
+To: Tejun Heo <tj@kernel.org>,
+	David Vernet <void@manifault.com>,
+	Changwoo Min <changwoo@igalia.com>
+Cc: sched-ext@lists.linux.dev,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH sched_ext/for-7.4-fixes] sched_ext: Keep the PM bypass balanced across root replacement
+Date: Wed, 16 Dec 2026 23:32:59 +0100
+Message-ID: <20261216223259.2578255-1-arighi@nvidia.com>
+X-Mailer: git-send-email 2.56.1
+Content-Transfer-Encoding: 8bit
+Content-Type: text/plain
+X-ClientProxiedBy: MI1PEPF000015C2.ITAP293.PROD.OUTLOOK.COM
+ (2603:10a6:298:1::64d) To BL1PR12MB5174.namprd12.prod.outlook.com
+ (2603:10b6:208:31c::19)
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -140,99 +96,254 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+X-MS-PublicTrafficType: Email
+X-MS-TrafficTypeDiagnostic: BL1PR12MB5174:EE_|SA5PPF9BB0D8619:EE_
+X-MS-Office365-Filtering-Correlation-Id: a7f56246-a1a0-4bae-3214-08df5bc48fb1
+X-MS-Exchange-SenderADCheck: 1
+X-MS-Exchange-AntiSpam-Relay: 0
+X-Microsoft-Antispam:
+	BCL:0;ARA:13230040|376014|1800799024|366016|23010399003|11063799006|56012099006|6133799003|3023799007|261009223027099003|18002099003|261102123227099003|261021123027099003|261022075727099003|261026121527099003|261021121427099003|261022105027099003|261026140227099003|261028144727099003|10067099003;
+X-Microsoft-Antispam-Message-Info:
+	6iRw6UU/XwWlB9OxTJxem2RvT4EhD9QdUl8hXAPJVqQkZaaJ1AHMkDRLt7NvNQyXbGRSrpGH3mLC2FFeseSSwo1e+7DHoDAHU+UYNBXMYR1qweF7yTfC6V1ZBrF4i5yB+KTcijf/SbnCwSYtIEYt9f7uK3Ck1VTOgmW0TnfV+jL6jlFCdRQRNxvu+5dBD8AcztIjWp1E1vxqU0DWzx7kJMyYUH+UsuEt0qbKsYaRbgOlXFIUzBrhUyMlegLiVV/slhrpE5Kpkxeo/TVVm1MjCe5nYkfFGvvlQ1niY0owkEVD+gU5BuZkfpOsYJGbRPcwyMHRGi+yNMWhPntO97eDI//kiBURKNSygWv/LzemWMhcTXA63HSzuv3xkd/Ip95iitxxuPQdYKspBGKok0+Mjbe/ZsywDDkZICmqgzRikoE015X7P8yMIdVO+MXoxVmH4o3sPWHUv50YElHGE9as1GcwlqgSaCjMpINTwEb/AvrTYGf3LEJvJcU42GwzM+TLGBVoVoNco1hP91ahXY/lUk+wBtBYDQcyt7gV3csGDsaGLz+SmNK6H2kij5QZi4faanW7zqkpX57Cz6toQEa1tW6x7XmqYkEyO61vNbgf/hWvyZ0L7gtZi6KGv0QWHl4hbloKPELEhjChHMbiJgPmyrEw7ycxrSgj23KU1/fL5SY=
+X-Forefront-Antispam-Report:
+	CIP:255.255.255.255;CTRY:;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:BL1PR12MB5174.namprd12.prod.outlook.com;PTR:;CAT:NONE;SFS:(13230040)(376014)(1800799024)(366016)(23010399003)(11063799006)(56012099006)(6133799003)(3023799007)(261009223027099003)(18002099003)(261102123227099003)(261021123027099003)(261022075727099003)(261026121527099003)(261021121427099003)(261022105027099003)(261026140227099003)(261028144727099003)(10067099003);DIR:OUT;SFP:1101;
+X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
+X-MS-Exchange-AntiSpam-MessageData-0:
+	=?us-ascii?Q?pmCAhNIsq3JXl1xA7Z2QkpBU9xMBmvfPiA4bI+LeQgxwD0VYo+yQs8me8Ot9?=
+ =?us-ascii?Q?KxVg+3QYz2F5VbsoReh8DyejOiC436H4uFjGkNpRsW3mUJmTpUp5TP06c/Kv?=
+ =?us-ascii?Q?HBoYhCCyvnuEuQHeGvI03pMCxnmGFSqh3VnlaBa6ZfJP2h0EIeF79fAMBK1Z?=
+ =?us-ascii?Q?Wgcbwx2qGXsLxZKG0WrIYAGh9eJvTHG6kHxilTQFzSORGHe0jbXFDNpBnNYV?=
+ =?us-ascii?Q?/vj2EqG9zxquaxXqgSGJjlPhDlEIm1BO70S4KSb08uhQhgaoq8jh+Do0itVU?=
+ =?us-ascii?Q?OFCMcX0eAmrKJu0L+/VwhahJgitBsXzuaw/Iyk6et6LzJB7/wewM/1toswuF?=
+ =?us-ascii?Q?qgXovGm/2tVKlNmHl9EY4QlhWlXw/0s/g4W3pa2oxdTi+wcfazh8R/JBdIxh?=
+ =?us-ascii?Q?kU068de3+u/VVpme7EpjnvnzHy63Y14fzme5X9a4bpDYUFeygGefrmTyt5zg?=
+ =?us-ascii?Q?Zg0bno91sYokHexXDp+EfImII/KLuYd1Nu2WHpxCHmORC5dZTJCemGqn6A1e?=
+ =?us-ascii?Q?6wj4Mc1W61/xiy5eVfO/m33XpQLGk5MxWuTylEZDdh+BEE16LZmlUSm2ErK9?=
+ =?us-ascii?Q?sxvoRNJHO6CmjT0B78rFHb3PRD1nD7378yD/ou8HoRSVKvlOHX8Q6nWWKQHM?=
+ =?us-ascii?Q?q8yJDTMYqKNXtgnIPgO8UXeaZdq0Jan2bFspG9y2uvF5NUQvpV2Z9iywZQvP?=
+ =?us-ascii?Q?agh/dVvCNvU1OkPnXLIp3sPzZy4SHxJDstcOI1qmzPwP2/3GXjoYu3s26J6T?=
+ =?us-ascii?Q?uizoEovdKY1Keya2a8uFkSQ8Y4Auhor/gEY47ETNcIsNEgoyFUMS/EmZMgL4?=
+ =?us-ascii?Q?lCrcG6llslxOMeSrWr7FZPNmF/+w7jybTiQf/cPc/E0EVuCixIeGTN26RDgj?=
+ =?us-ascii?Q?Z0Z3LK0DBCZpsRhOoCobMFrRk3jtAQN0eRI762DccD5Iqb1v3Mk8ahaIvAmK?=
+ =?us-ascii?Q?KTodU9e0XUSv+0arr5VpiF5QkyX5RvvXOxAAG2e+uNQWv1vLDNwqEsE180k1?=
+ =?us-ascii?Q?zH6eJluWqMT2qCdoYiT0KJGB5N1kzGTFrWkjohcCFc33YkJCdkiUoyN+0v7W?=
+ =?us-ascii?Q?yd1cPt2NtiQ0tkouTAeiZEvdzgAXpbSczMij37za6pV8KUy9TPs8TeSoeDrT?=
+ =?us-ascii?Q?ryiiE9SlSqNBGq54osBGRU37INJovxh3yQofzitWWzzsarF+ZWxNarSlQ/Ct?=
+ =?us-ascii?Q?wnMkGz9eRBaDA7kZEwlvrXuBOguwiq8wxm19J4AulHLL7qJuI66ezMbdchyV?=
+ =?us-ascii?Q?6Tykdhm9PRWISUNHaGhdZC9+Z0bUi2OD/XhOX6uMTzIPxYMuL175K3OLp8Ui?=
+ =?us-ascii?Q?yZRAxzO/4pxte10MIQIqY3AK/pYkQVO2FcPAgI2Qa7Rq+QgItg/4KqvucFcW?=
+ =?us-ascii?Q?qqye2lj+VFz8JH88j6yFahCBEX4LDuojPTwWaLOtiPXTdKRe+6510E9LrQIr?=
+ =?us-ascii?Q?O9FWWGGcO42fYluxY5NFUUNnZyJlG9//Hwb4L/Re7WPBTx9pzO2+Ba09M3Bm?=
+ =?us-ascii?Q?yznFM0yh0lEimhpXV0HMLp5wFmPUnK0sm/fYi9jo1ik/AbR3dZKj6ur6O99u?=
+ =?us-ascii?Q?hslPGosMpiwg1RCPPpVIModJBEV9tqTHrXGae33jzduOI9Pv7jRATlq6+Az+?=
+ =?us-ascii?Q?u4yDeanHPZi4Ed9dWfw9xa5DM53RWvXiiUD8qoAWsLVHxPvWNDGXfHBEY4uA?=
+ =?us-ascii?Q?USrXKXtanr1kE377EXbLTwb9I41u6afVSoijsBjELmSTmj+UvcP8ow7EJBkb?=
+ =?us-ascii?Q?KfuMWqNEjg=3D=3D?=
+X-OriginatorOrg: Nvidia.com
+X-MS-Exchange-CrossTenant-Network-Message-Id: a7f56246-a1a0-4bae-3214-08df5bc48fb1
+X-MS-Exchange-CrossTenant-AuthSource: BL1PR12MB5174.namprd12.prod.outlook.com
+X-MS-Exchange-CrossTenant-AuthAs: Internal
+X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 22:33:09.3996
+ (UTC)
+X-MS-Exchange-CrossTenant-FromEntityHeader: Hosted
+X-MS-Exchange-CrossTenant-Id: 43083d15-7273-40c1-b7db-39efd9ccc17a
+X-MS-Exchange-CrossTenant-MailboxType: HOSTED
+X-MS-Exchange-CrossTenant-UserPrincipalName: CcFwCHlHGyeyTRQ1nIyaEVVD7alAoy4E1nPQsI1EG9NVpm2ADF5qpt63SYxkb46r7OzbDBDqP0eDLbEGPNwHcw==
+X-MS-Exchange-Transport-CrossTenantHeadersStamped: SA5PPF9BB0D8619
 
-On Wed, 2026-12-16 at 17:11 -0500, Chuck Lever wrote:
-> On Wed, Dec 16, 2026, Jeff Layton wrote:
-> > diff --git a/fs/nfsd/nfs4state.c b/fs/nfsd/nfs4state.c
-> > index 45c105a1fd2b..fd00f6bb3edc 100644
-> > --- a/fs/nfsd/nfs4state.c
-> > +++ b/fs/nfsd/nfs4state.c
->=20
-> > + * For open and lock stateids, freeze protection is taken under st_mut=
-ex.
-> > + * OPEN takes sb_writers under st_mutex to truncate, so taking them in
-> > + * the other order could deadlock against a pending freeze.
-> > + */
->=20
-> I don't see OPEN taking SB_FREEZE_WRITE here, because nfsd_setattr() skip=
-s
-> fh_want_write() when fh_dentry is already set. The file system might take
-> SB_FREEZE_FS, but freeze_super() drains SB_FREEZE_WRITE holders first, so
-> is there another path that needs this lock order?
->=20
-> Below items are reported by Sashiko and confirmed by other agents:
->=20
->=20
-> > +static int revoke_one_stid(struct nfsd_net *nn, struct nfs4_client *cl=
-p,
-> > +=09=09=09   struct nfs4_stid *stid, struct super_block *sb)
-> >  {
-> >  =09struct nfs4_ol_stateid *stp;
-> >  =09struct nfs4_delegation *dp;
-> > +=09int ret =3D 0;
-> >=20
-> >  =09switch (stid->sc_type) {
-> >  =09case SC_TYPE_OPEN:
-> >  =09=09stp =3D openlockstateid(stid);
-> >  =09=09mutex_lock_nested(&stp->st_mutex, OPEN_STATEID_MUTEX);
-> > -=09=09revoke_ol_stid(clp, stp);
-> > +=09=09if (sb_start_write_trylock(sb)) {
-> > +=09=09=09revoke_ol_stid(clp, stp);
-> > +=09=09=09sb_end_write(sb);
-> > +=09=09} else {
-> > +=09=09=09ret =3D -EBUSY;
-> > +=09=09}
-> >  =09=09mutex_unlock(&stp->st_mutex);
-> >  =09=09break;
->=20
-> Sashiko reports that a freeze starting after the up-front check can still
-> block the walkers under nfsd_mutex, either on an st_mutex held by a
-> truncating OPEN or in the walker's own nfs4_put_stid() when that put is t=
-he
-> last one after a racing CLOSE. If the lock order above isn't needed, mayb=
-e
-> each walker could take freeze protection before revoke_one_stid() and dro=
-p
-> it after nfs4_put_stid().
->=20
->=20
-> >  =09case SC_TYPE_DELEG:
-> > +=09=09if (!sb_start_write_trylock(sb))
-> > +=09=09=09return -EBUSY;
->=20
-> Sashiko also reports that nfsd4_finalize_deleg_timestamps() does a second=
-,
-> nested file_start_write_trylock(), which fails if a freeze becomes pendin=
-g
-> after this one succeeds. FMODE_NOCMTIME is already clear by then, so the
-> timestamps are lost.
->=20
->=20
-> > diff --git a/fs/nfsd/nfsctl.c b/fs/nfsd/nfsctl.c
-> > index 5d17b335f2ed..b3401a54b67e 100644
-> > --- a/fs/nfsd/nfsctl.c
-> > +++ b/fs/nfsd/nfsctl.c
->=20
-> > +static bool nfsd_unlock_sb_frozen(struct super_block *sb)
-> > +{
-> > +=09if (!sb_start_write_trylock(sb))
-> > +=09=09return true;
-> > +=09sb_end_write(sb);
-> > +=09return false;
-> > +}
->=20
-> Sashiko reports that nfsd4_cancel_copy_by_sb() can still block in
-> kthread_stop() under nfsd_mutex, either when a freeze starts after this
-> check or when an async COPY reads from this file system and writes to a
-> different, frozen one. The cancel path could check both the source and
-> destination superblocks of each matching COPY, under nfsd_mutex, before
-> stopping the COPY.
->=20
+scx_pm_handler() bypasses scx_root on PM_*_PREPARE and unbypasses it on
+PM_POST_*, looking up scx_root each time. Since bypass_depth became
+per-scx_sched, the two calls are no longer guaranteed to hit the same
+instance: userspace runs between PREPARE and the freeze and between the
+thaw and POST, so a scheduler service can unload the root and load a new
+one in the middle of a PM cycle.
 
-Thanks. I also found a couple of other bugs, and it occurs to me that
-we should gate delegated timestamps on FMODE_NOCMTIME support. I'll
-send a v2 soon.
+The new root starts with bypass_depth == 0, so POST drives it to -1 and
+triggers the WARN in dec_bypass_depth():
 
-Thanks,
---=20
-Jeff Layton <jlayton@kernel.org>
+  WARNING: kernel/sched/ext/ext.c:7123 at dec_bypass_depth+0x8b/0xa0, CPU#2: bash/113
+  CPU: 2 UID: 0 PID: 113 Comm: bash Not tainted 7.4.0-rc7-virtme #1 PREEMPT(full)
+  Sched_ext: cosmos_1.1.8_x86_64_unknown_linux_gnu (enabled+all), task: runnable_at=-8ms
+  RIP: 0010:dec_bypass_depth+0x8b/0xa0
+  Call Trace:
+   <TASK>
+   scx_bypass+0x4d/0x740
+   scx_pm_handler+0x114/0x180
+   notifier_call_chain+0x7a/0x130
+   blocking_notifier_call_chain+0x45/0x70
+   snapshot_release+0x74/0x90
+   __fput+0x10e/0x290
+   __x64_sys_close+0x3d/0x80
+   do_syscall_64+0x156/0x4e0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+   </TASK>
+
+and the next PREPARE triggers the WARN in inc_bypass_depth():
+
+  WARNING: kernel/sched/ext/ext.c:7108 at inc_bypass_depth+0x94/0xb0, CPU#0: bash/113
+  CPU: 0 UID: 0 PID: 113 Comm: bash Tainted: G        W           7.4.0-rc7-virtme #1 PREEMPT(full)
+  Sched_ext: cosmos_1.1.8_x86_64_unknown_linux_gnu (enabled+all), task: runnable_at=-10ms
+  RIP: 0010:inc_bypass_depth+0x94/0xb0
+  Call Trace:
+   <TASK>
+   scx_bypass+0x37/0x740
+   scx_pm_handler+0x114/0x180
+   notifier_call_chain+0x7a/0x130
+   blocking_notifier_call_chain_robust+0x66/0xc0
+   pm_notifier_call_chain_robust+0x20/0x40
+   snapshot_open+0x10e/0x160
+   misc_open+0x12f/0x160
+   chrdev_open+0xc3/0x250
+   do_dentry_open+0x13a/0x3f0
+   vfs_open_consume+0x3b/0xf0
+   path_openat+0x53e/0x680
+   do_file_open+0xd7/0x190
+   do_sys_openat2+0x7a/0xf0
+   __x64_sys_openat+0x80/0xa0
+   do_syscall_64+0x156/0x4e0
+   entry_SYSCALL_64_after_hwframe+0x77/0x7f
+   </TASK>
+
+From then on the root is off by one. The next PREPARE only brings it
+back to 0, so that PM cycle runs without bypass, and when the root is
+eventually disabled, scx_root_disable() runs without the forward progress
+guarantee it relies on.
+
+This was first hit on a laptop doing suspend/resume cycles with
+scx_cosmos run by a systemd service that restarted it during the
+suspend. It can be reproduced deterministically in virtme-ng with
+CONFIG_HIBERNATION_SNAPSHOT_DEV=y: opening /dev/snapshot read-only sends
+PM_HIBERNATION_PREPARE and closing it sends PM_POST_HIBERNATION, while
+userspace keeps running in between. Inside the guest, as root:
+
+  scx_cosmos 3<&- &                    # root A
+  exec 3</dev/snapshot                 # PREPARE: bypass A
+  kill -INT %1; wait                   # unload A
+  scx_cosmos 3<&- &                    # root B, not bypassed
+  exec 3<&-                            # POST: unbypass B, WARN
+  exec 3</dev/snapshot                 # PREPARE: B -1 -> 0, WARN
+
+The scheduler must not inherit the snapshot fd, or closing it in the
+shell won't release the file and send POST.
+
+Track the PM cycle with scx_pm_bypassing and mark the root holding the
+PM bypass with sch->pm_bypassed, both protected by scx_pm_mutex. POST
+only releases the bypass from a root that holds it, and a root enabled
+during a PM cycle takes the PM bypass right after it is published, unless
+scx_pm_handler() already did. A root loaded mid-cycle thus stays bypassed
+until POST, as intended by PREPARE.
+
+Fixes: 5c8d98a1b4de ("sched_ext: Move bypass state into scx_sched")
+Cc: stable@vger.kernel.org # v7.1+
+Signed-off-by: Andrea Righi <arighi@nvidia.com>
+---
+ kernel/sched/ext/ext.c      | 49 +++++++++++++++++++++++++++++++------
+ kernel/sched/ext/internal.h |  1 +
+ 2 files changed, 42 insertions(+), 8 deletions(-)
+
+diff --git a/kernel/sched/ext/ext.c b/kernel/sched/ext/ext.c
+index 2fed78e6928ed..9fd8ec511943d 100644
+--- a/kernel/sched/ext/ext.c
++++ b/kernel/sched/ext/ext.c
+@@ -133,6 +133,16 @@ DEFINE_STATIC_KEY_FALSE(__scx_enabled);
+ DEFINE_PERCPU_RWSEM(scx_fork_rwsem);
+ static atomic_t scx_enable_state_var = ATOMIC_INIT(SCX_DISABLED);
+ static DEFINE_RAW_SPINLOCK(scx_bypass_lock);
++
++/*
++ * PM bypass state. scx_pm_bypassing is set between the PREPARE and POST
++ * notifications of a PM cycle. The root that holds the PM bypass has
++ * ->pm_bypassed set, so that POST only drops a bypass that was taken, even if
++ * the root got replaced in the middle of the cycle.
++ */
++static DEFINE_MUTEX(scx_pm_mutex);
++static bool scx_pm_bypassing;
++
+ static bool scx_init_task_enabled;
+ static bool scx_task_switch_enabled;
+ static bool scx_switching_all;
+@@ -8951,6 +8961,18 @@ static void scx_root_enable_workfn(struct kthread_work *work)
+ 	 */
+ 	scx_bypass(sch, true);
+ 
++	/*
++	 * If a PM cycle is in progress, the PREPARE bypass was taken on the
++	 * previous root, if any. Take it on @sch unless scx_pm_handler() did
++	 * already after @sch was published, so that POST stays balanced.
++	 */
++	scoped_guard (mutex, &scx_pm_mutex) {
++		if (scx_pm_bypassing && !sch->pm_bypassed) {
++			scx_bypass(sch, true);
++			sch->pm_bypassed = true;
++		}
++	}
++
+ 	for (i = SCX_OPI_NORMAL_BEGIN; i < SCX_OPI_NORMAL_END; i++)
+ 		if (((void (**)(void))ops)[i])
+ 			set_bit(i, sch->has_op);
+@@ -9956,31 +9978,42 @@ static int scx_pm_handler(struct notifier_block *nb, unsigned long event, void *
+ 		break;
+ 	}
+ 
+-	guard(rcu)();
+-
+-	sch = rcu_dereference(scx_root);
+-	if (!sch)
+-		return NOTIFY_OK;
+-
+ 	/*
+ 	 * SCX schedulers often have userspace components which are sometimes
+ 	 * involved in critial scheduling paths. PM operations involve freezing
+ 	 * userspace which can lead to scheduling misbehaviors including stalls.
+ 	 * Let's bypass while PM operations are in progress.
++	 *
++	 * The root can be replaced during the PM cycle. A root enabled while
++	 * scx_pm_bypassing is set takes the PM bypass in scx_root_enable_workfn(),
++	 * and POST only releases it from a root that holds it.
+ 	 */
++	guard(mutex)(&scx_pm_mutex);
++
+ 	switch (event) {
+ 	case PM_HIBERNATION_PREPARE:
+ 	case PM_SUSPEND_PREPARE:
+ 	case PM_RESTORE_PREPARE:
+-		scx_bypass(sch, true);
++		scx_pm_bypassing = true;
+ 		break;
+ 	case PM_POST_HIBERNATION:
+ 	case PM_POST_SUSPEND:
+ 	case PM_POST_RESTORE:
+-		scx_bypass(sch, false);
++		scx_pm_bypassing = false;
+ 		break;
++	default:
++		return NOTIFY_OK;
+ 	}
+ 
++	guard(rcu)();
++
++	sch = rcu_dereference(scx_root);
++	if (!sch || sch->pm_bypassed == scx_pm_bypassing)
++		return NOTIFY_OK;
++
++	sch->pm_bypassed = scx_pm_bypassing;
++	scx_bypass(sch, scx_pm_bypassing);
++
+ 	return NOTIFY_OK;
+ }
+ 
+diff --git a/kernel/sched/ext/internal.h b/kernel/sched/ext/internal.h
+index 9fa3bc0913beb..226075280004f 100644
+--- a/kernel/sched/ext/internal.h
++++ b/kernel/sched/ext/internal.h
+@@ -1763,6 +1763,7 @@ struct scx_sched {
+ 	u64			slice_dfl;
+ 	u64			bypass_timestamp;
+ 	s32			bypass_depth;
++	bool			pm_bypassed;	/* protected by scx_pm_mutex */
+ 
+ 	/* bypass dispatch path enable state, see scx_bypass_dsp_enabled() */
+ 	unsigned long		bypass_dsp_claim;
+-- 
+2.56.1
+
