@@ -1,90 +1,94 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.44
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.176
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797400236;
-	b=GmFIby4EsKCm9mv7MetFurpweFCPXP71vNbCL7G9aiCxewzI3ihxL8QQtutm9SNp24JX
-	 UAMhaaephsrqy3mtQ934ENdfqvwVlGV/6oSllSJZmEGOJ616qdx15vl2T6cozWut3K20r
-	 6RIziAYz4nGuqX0NM2sIKj3Mnk8SeIqRrDr70GuiWpL9inB26V1Cy1LpfupbGytG5tmx4
-	 LP8FDWIbk7haALkS4L9GItf6i5NlwcO1lVbgGXCnD18OsSPTZ71jFwuYUGhdYWOxzxphJ
-	 dLRMlzzWoJdKy5DifxF7Kv0pLhCQsKbO+Cy/AV/qckzpkC9mWb9raFn3lUw2B9/fSrg==
+	t=1797400378;
+	b=0OIdp5bH0YEeUxDYqAYm5QJtNticQVF0ux1rbLaDTeb8KrYJLq2b8l9fo+rWDit0zNOf
+	 Yo8LMpsRMj2rJs0HrG4fDd/2jhEIOj9G9DOOcsXZjbhbB+yheUvJ5hhkQcwIdTD+v4i4U
+	 /kkAKCvApVJd8cvgvc1S8JhHtdmVO+4gET2G8GQktidZjT9/gQ2xXBE5dxkhwCAJodKAm
+	 l6MSWIoFaTRSmnIx3lkvjuTsbF/Zr/2LFJbtAugq2riFPkNnrYxdI7zqfu/XlxuO2BH8e
+	 204zsarOy/wCA4gHI1OHOvaB2+YDHn1PJwecLx4/Djr13U9oZoYpU48N1j7TAtZ7VnQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797400236;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797400378;
 	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Gm-Message-State:X-Gm-Gg:X-Received:Received:From:Date:Subject:
-	 MIME-Version:Content-Type:Content-Transfer-Encoding:Message-Id:
-	 References:In-Reply-To:To:Cc:X-Mailer;
-	bh=4yC7BxM0iY3kWbU6Q+t8IrqhZ2SUNj0DF0Ivwo3uSgQ=;
-	b=wWACIL5a9mUsrxseWkwBe3dqMOzutAsm15o35w+uhwfzpFAWQkzKMYEp8nK5exskJPsy
-	 WI3h/6FNidbgMXCZJNodItrVSQ1hSa5+CqxCac3wLNo1kp1gLGY4UJtI4jh8FYIOU+TDf
-	 EwE31jYc4zxhPnuafhx1wIUljMp7rRffQTgCoONVbkmzv+DD3XzXwvLnpVCrb9yhSV9fs
-	 8doC0YI2mhet1oa5ojaSVqazz43XXnYhZOZFECsIJ40b8h4V/ahmDD94SLKlceRYCRq6Y
-	 IN0rowaJ8Dd6EEI5BXXVafhhop8DY+j8bvD9ZR1L5GF+bZkYsg5197hxLpFUXkiZNKQ==
+	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
+	 From:To:Cc:Subject:Date:Message-ID:X-Mailer:MIME-Version:
+	 Content-Transfer-Encoding;
+	bh=lIEkRfGEltGqYYroaiU8wsCq5WNZeWMRskdm5RyMQ8M=;
+	b=rcelpus9bHb3OMLz+uDic1eDuiMkKFFVH/p1S7vy8V51gypiOQon1mBYO03jibPHn+Jr
+	 3uZQTQm0pncEhCgSdkXFmHd93e/zT2RbZsh8nzapjPlgzRIImxB8WS4eYEfLBqyg+MQ2Z
+	 VF1xFx25c4Glnec+1w1NQ0tpRrdjFlGC9i+jHwJ39+TVo3n+aTr+v3c+C/pr0vPaNfgPF
+	 xqJrExUWjWpBc6RMJblZMK+eTWoXgMmgXnZYJy4OhXf4TwpEmcT5/qXLNZ5qsWDex7B9W
+	 rPmnQdF3i49zcIzFfito+Efmck8u2gPqd3URBNRgd85osjFc4YqAktf41UIHg9dR5eg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
 	dmarc=pass header.from=gmail.com;
 	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FgQ4uZO1;
-	arc=none smtp.remote-ip=209.85.160.44
-Received: from mail-oa1-f44.google.com (mail-oa1-f44.google.com [209.85.160.44])
+	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E2cgZ3o4;
+	arc=none smtp.remote-ip=209.85.128.176
+Received: from mail-yw1-f176.google.com (mail-yw1-f176.google.com [209.85.128.176])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC11606A686
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:50:35 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDC11606A686
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5B245606A31F
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:52:58 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5B245606A31F
 Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
 Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=FgQ4uZO1
-Received: by mail-oa1-f44.google.com with SMTP id 586e51a60fabf-50a3033c316so33683fac.0
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:50:35 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=E2cgZ3o4
+Received: by mail-yw1-f176.google.com with SMTP id 00721157ae682-8b4f4095a7aso18694277b3.0
+        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 21:52:58 -0800 (PST)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797400235; x=1798005035; darn=vger.kernel.org;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=4yC7BxM0iY3kWbU6Q+t8IrqhZ2SUNj0DF0Ivwo3uSgQ=;
-        b=FgQ4uZO1CEF1/xfmqmea/PFqT2gQMCJxY9i7/MrJpJcH0I0E3MWztZcrdaTtVY5pAd
-         J+S4es3cT+tCjbJFremqwJt97bd98FR1wTtbQM/z8XoUBHkKCeYIeHm5CJfFjGXski8Q
-         GqBrrAZpZQGUDlOJrjVMStftYeB18d5WtSmk9WNpR0Hzy22mcarBbgZmOlabwxaUdnXQ
-         uUmfMPU1emLv8aktus0dqmVOvRsdZD1N+B45EXNGxnHuObaXs8geuiYpdmHU8msDL1wY
-         FMYzUy8zr5qdejlwhEad6uPzvnlkMd10JYLkVghXE8ViTPhV1umnkda10Pnw/DJpHXjr
-         /YhA==
+        d=gmail.com; s=20260707; t=1797400377; x=1798005177; darn=vger.kernel.org;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:from:to:cc:subject:date:message-id:reply-to:content-type;
+        bh=lIEkRfGEltGqYYroaiU8wsCq5WNZeWMRskdm5RyMQ8M=;
+        b=E2cgZ3o4RXyee22ziCBuG98IhyuJLEI3+LAeL1uVok+YQORgiDPnLBJUEjRdJ0o8/X
+         l3NBaT9eiZcs6YqRleHI5zju8nNaiqF8rKF9FfsQKd7JutqRJpYBzqlRJQQ1MP/WFRVT
+         VmehhPN7STITx1YYCU8ii3fkgIrEKV1a3H30Ni2+gGAkGkn5D7exkKmt9ITDu6JA1lw8
+         snPUW9Q2av9NG6AgnPMKmjkXLmZBmWWyw6BOrniYMSSLRbCvhBTn/5ebXyNF+Iac6yGJ
+         me2nbqA9JvPkSjWesdnpSmPd5Cid2e8LtoUPaBX/u4OyT/QkwobX/1nazJsmW7Ebbdq4
+         /IRw==
 X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797400235; x=1798005035;
-        h=cc:to:in-reply-to:references:message-id:content-transfer-encoding
-         :content-type:mime-version:subject:date:from:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=4yC7BxM0iY3kWbU6Q+t8IrqhZ2SUNj0DF0Ivwo3uSgQ=;
-        b=G8UsGh+GXDmc+Osg4AISINB9T694j/V92kxY94eF+TW2Xgo2qpHNz+ZMIaGyOe4YTm
-         oDuGplbwKJqHuyYulNxJq51mDzQjaoUdBuPoedKuN4TmdFMD5kCJoFp/9HSR3pPmiubo
-         jyzRhhJ+dN1xQN9JDki1byCau8A0XeRC2NjlhXE2EQ5CYeRWSmzrJmQ3Nginz2kHnxoC
-         NV9fEGJm08arCZMWnpYNXvAvZ5KP3/MlSf75SObGWllszs5PcQEOELni9we7THH9vURp
-         IO8s8K+xMZi4vBvYoJbDClB7w8OwI9vZApUmaDv5heuRGsh+McBV7BFvj8rILnR/0l7R
-         LxeQ==
-X-Gm-Message-State: AB4q+uHTJsk9lZs862iTrgCn3sDH++ZW8Saaruhf/p9akwWChOiAJnj+
-	R4PSY+cVeIPOeQTkD5tn0vDuVDehWBYfrC1RvnjEzxXH/JuvDrwLvPdt
-X-Gm-Gg: AZFdTZehtCR5S7lxOn2tojFU160o9N2l8b+WWGTx7f94rvlrC+V3C1tCA4R3aZToRVZ
-	KzPrTqQ01EjTkdGic3fztePMOb59ew9nueOpQk9SAxTmA3VV42REYg0KBNvPDzmgPrHWayMGPzI
-	SLtihM9w1HF9+cG0Zt57dQKrAuFfMLvcIbw50jB0Je9F3+aVuxckVA7OyIyACW6ur/XPNIp/iQV
-	k/7ABunqcaE6/GAy9hajReASJB0+K/b5kTletZgzroKAfy2R2SkKy8kmiTujBwsADCZW15AQPfQ
-	dDnOYLZYyl5pwm5PGyQhSfXx8veJ1r+QFTozzzkjtaM0ZRCZI4REkGfPf8fZyGrTwO5GPLiR/I+
-	Q0LU+1M8dYZrGPe9R5uMBZQMcJClWevd7NDdzriPMsYtb4zfcGaigWOICgoqjSeQ4KO5cfV0J2U
-	5qQ/Y2u0zGDSbjJEdb+AMvbU+HHycSxoyTLQoRaxsu2OzporsoiwttSEejCeNMsiTINzD5nFBnM
-	BXC31WU80o/sutHxv9PhtGfEtYFhz+4KknoJwB6OhcXi6vNqJMXskFy4xg0qdmzmVgdKYLfH+8O
-	II8yLuBqe87yVYQ4aG6YGu+2fQ8Rl4hq0yMbiHta8oHVyC3trzH5gZvUseQSd4c2GeInmNPBkjc
-	K70c5K4xGQpgP8QaxnviHlCDSQMfkWlIFOqr5Wjg+AooAz/rPE5Rul/ab6Wbnf5HnxHEg3Esl+O
-	YR0qDTJwLH5hLrkQwPGTQl7up5BAojJtIqtSeNQRKalCL7h9VpJdO2NGPtEQ8R8zYWbmucu9o+U
-	Mg=
-X-Received: by 2002:a05:6870:3189:b0:4b6:4d25:7fe6 with SMTP id 586e51a60fabf-508c5483cd8mr1950330fac.24.1797400234703;
-        Tue, 15 Dec 2026 21:50:34 -0800 (PST)
-Received: from [127.0.1.1] (174-29-20-82.hlrn.qwest.net. [174.29.20.82])
-        by smtp.gmail.com with ESMTPSA id 586e51a60fabf-506bc012308sm3795322fac.13.2026.12.15.21.50.32
+        d=1e100.net; s=20260707; t=1797400377; x=1798005177;
+        h=content-transfer-encoding:mime-version:message-id:date:subject:cc
+         :to:from:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
+         :message-id:reply-to:content-type;
+        bh=lIEkRfGEltGqYYroaiU8wsCq5WNZeWMRskdm5RyMQ8M=;
+        b=G9HIWpE/EyHNeRqy8pp0GBvQR0zpgOpOa4nuLEcaO/UcJ+XEdvCbcHoCJs7sZtQV84
+         iI1WH3HJKPPZ64jgjjeLKfJyYHvTC2cLZpoZN/Py3o/Ntbxfb7/wUTjH57t2GnVfisWC
+         uqX5jB+araAIUMhyP1cM7nmo9KLkbjWNdqDdcN5UUP12X72CPFcVLXa9DSkR2PT8H12t
+         FLRH7sHhkLsM5I7x1Wc5RP1g5lOnKaCRE+J3NNoKFxj0jKg62s6yfxNQj8mrCEV0R+Io
+         MqpRyfCd/bqKPLOVeLO2pppnz8Zep9RQZ23ZyBSbMkq/g3R/utt6ECkNSjaA8xUHDNNe
+         tM7A==
+X-Forwarded-Encrypted: i=1; AL+hErEdIxuypKN0KhDVOxhzD1moD7AwLH8OaydTIXVax0fHavQv9HPtvXXg9ByibO0I5TRW6OF2kfshJU1WZ2k=@vger.kernel.org
+X-Gm-Message-State: AB4q+uHdYeETd55urWhEN5aCyIyoW5k3PRcHe3DdlzAOoOZ2Me1aouY9
+	0HWS4XrvGajoexBfQLf5zR08zW43c2EmY4Q3BFP8yX6xO6INw5W8CDXG
+X-Gm-Gg: AZFdTZfjjIxid0lzVsX1XKA522QXy3Xuucumu3d8IWxD7y8dnJtekQCyABwqhaCjX70
+	buxzSOzddGndt43lOwsP9oIJWItLomQbvg9Ky4MPlJGGkzAd7EHee1LJOnWpYveY0ny/mN/9ske
+	l4S23a0N9Wj9wTWP7w1agAIN7cM6w453/yaHv4YVEaOKtnQcFpK4a2ajgoUqvDAdY9byMWLebKc
+	ycGPY3u4aOSTKXXbRFyEhLpgA7tcPd8gZodDPyDVFP16yp0EbfWCWdKXBm5ufGG75LCJh/w3tYX
+	i12Sc6rwonwasPx72B/2fqkGOqrEgVyy6mEylvyalViMv9LY4JYw85TaZuCrzdT4ymVT96UusrA
+	nYBQfYHa58sKJwVxqlzHq4Vz1ICSAtTEQaF+HboXLrIdWtNdUFbG0UYDlToUlqLY7wTBYXUdNji
+	oNTzJXIPjFBKpomAVp80TdvNnxTGZ1cNUGwvlMpDkcdgMhHSu88W42E2MmXOXM20hZLDNTyYGbT
+	ohR0UZVxrNwfCrq5c58wHaS3GSnjm3/knJA9rPUbiB4tIa+qYtkzUeBckRwhX2CTdi32zuaEPNu
+	nk/nbZTIN+VcrBblnCwCbMW3FH6gVGc6uQ==
+X-Received: by 2002:a05:690c:a404:20b0:8b2:e27b:95db with SMTP id 00721157ae682-8b7baed0857mr6272157b3.2.1797400377223;
+        Tue, 15 Dec 2026 21:52:57 -0800 (PST)
+Received: from localhost ([2600:1700:5431:250::3e])
+        by smtp.gmail.com with ESMTPSA id 00721157ae682-8b7a844da64sm20019547b3.24.2026.12.15.21.52.56
         (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 21:50:34 -0800 (PST)
-From: James Hilliard <james.hilliard1@gmail.com>
-Date: Tue, 15 Dec 2026 22:50:17 -0700
-Subject: [PATCH v17 8/9] serial: 8250: centralize RX DMA callback entry in
- 8250_base
+        Tue, 15 Dec 2026 21:52:56 -0800 (PST)
+From: Chang Yu <marcus.yu.56@gmail.com>
+To: Jonathan Cameron <jic23@kernel.org>
+Cc: Chang Yu <marcus.yu.56@gmail.com>,
+	David Lechner <dlechner@baylibre.com>,
+	=?UTF-8?q?Nuno=20S=C3=A1?= <nuno.sa@analog.com>,
+	Andy Shevchenko <andy@kernel.org>,
+	linux-iio@vger.kernel.org,
+	linux-kernel@vger.kernel.org
+Subject: [PATCH] iio: light: as7343: add support for configurable gain
+Date: Tue, 15 Dec 2026 21:52:53 -0800
+Message-ID: <20261216055253.33825-1-marcus.yu.56@gmail.com>
+X-Mailer: git-send-email 2.56.1
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,213 +98,254 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Message-Id: <20261215-submit-serial-8250-dma-cancel-v1-v17-8-24b663105f8d@gmail.com>
-References: <20261215-submit-serial-8250-dma-cancel-v1-v17-0-24b663105f8d@gmail.com>
-In-Reply-To: <20261215-submit-serial-8250-dma-cancel-v1-v17-0-24b663105f8d@gmail.com>
-To: Greg Kroah-Hartman <gregkh@linuxfoundation.org>, 
- Jiri Slaby <jirislaby@kernel.org>, Raul E Rangel <rrangel@chromium.org>, 
- =?utf-8?q?Ilpo_J=C3=A4rvinen?= <ilpo.jarvinen@linux.intel.com>, 
- Andy Shevchenko <andriy.shevchenko@linux.intel.com>, 
- Heikki Krogerus <heikki.krogerus@linux.intel.com>, 
- Tony Lindgren <tony@atomide.com>, 
- Sebastian Andrzej Siewior <bigeasy@linutronix.de>, 
- Richard Genoud <richard.genoud@bootlin.com>, 
- Nicolas Ferre <nicolas.ferre@microchip.com>, 
- Alexandre Belloni <alexandre.belloni@bootlin.com>, 
- Claudiu Beznea <claudiu.beznea@tuxon.dev>, 
- Jacky Huang <ychuang3@nuvoton.com>, Shan-Chun Hung <schung@nuvoton.com>, 
- =?utf-8?q?Pali_Roh=C3=A1r?= <pali@kernel.org>, Frank Li <Frank.Li@nxp.com>, 
- Sascha Hauer <s.hauer@pengutronix.de>, 
- Pengutronix Kernel Team <kernel@pengutronix.de>, 
- Fabio Estevam <festevam@gmail.com>, "Maciej W. Rozycki" <macro@orcam.me.uk>, 
- Timur Tabi <timur@kernel.org>, Matthias Brugger <matthias.bgg@gmail.com>, 
- AngeloGioacchino Del Regno <angelogioacchino.delregno@collabora.com>, 
- Peter Ujfalusi <peter.ujfalusi@ti.com>, 
- Vignesh Raghavendra <vigneshr@ti.com>, 
- Patrice Chotard <patrice.chotard@foss.st.com>
-Cc: linux-kernel@vger.kernel.org, linux-serial@vger.kernel.org, 
- linux-arm-kernel@lists.infradead.org, imx@lists.linux.dev, 
- linuxppc-dev@lists.ozlabs.org, linux-mediatek@lists.infradead.org, 
- James Hilliard <james.hilliard1@gmail.com>
-X-Mailer: b4 0.17-dev
+Content-Transfer-Encoding: 8bit
 
-A DMA descriptor can outlive the low-level driver if channel termination
-fails at shutdown. Prepare to disconnect callbacks in one place before
-allowing the driver to go away.
+The AS7343 sensor supports 13 gain settings ranging from 0.5x to
+2048x, controlled by the AGAIN bits of the CFG1 register. The driver
+currently hardcodes the gain to 64x during device setup and does not
+expose it to userspace.
 
-Move the OMAP and MediaTek RX callback entry points into the
-same module as the channel lifetime management. Keep the generic RX
-callback separate so descriptors submitted by the generic receive path
-still use its own accounting. Serialize the MediaTek RX shutdown flag
-with the callback under the port lock.
+Implement IIO_CHAN_INFO_HARDWAREGAIN for reading and writing the gain,
+along with the corresponding available attribute listing all supported
+values. The gain is calculated as 2^(AGAIN - 1), with AGAIN values
+from 0 to 12.
 
-Signed-off-by: James Hilliard <james.hilliard1@gmail.com>
+Store the CFG1 register value in the driver's private data so that the
+current gain can be reported without issuing an I2C read on each query.
+
+Signed-off-by: Chang Yu <marcus.yu.56@gmail.com>
 ---
- drivers/tty/serial/8250/8250.h      |  3 +++
- drivers/tty/serial/8250/8250_dma.c  | 12 ++++++++++++
- drivers/tty/serial/8250/8250_mtk.c  | 20 +++++++++-----------
- drivers/tty/serial/8250/8250_omap.c | 11 ++++-------
- 4 files changed, 28 insertions(+), 18 deletions(-)
+ drivers/iio/light/as7343.c | 164 ++++++++++++++++++++++++++++++++++++-
+ 1 file changed, 160 insertions(+), 4 deletions(-)
 
-diff --git a/drivers/tty/serial/8250/8250.h b/drivers/tty/serial/8250/8250.h
-index 47c5fd704af4..d3700b8cfd2f 100644
---- a/drivers/tty/serial/8250/8250.h
-+++ b/drivers/tty/serial/8250/8250.h
-@@ -23,6 +23,8 @@ struct uart_8250_dma {
- 	void (*prepare_tx_dma)(struct uart_8250_port *p);
- 	void (*finish_tx_dma)(struct uart_8250_port *p);
- 	void (*prepare_rx_dma)(struct uart_8250_port *p);
-+	/* Completion processing with the port lock held. */
-+	void (*rx_complete)(struct uart_8250_port *p);
- 
- 	/* Filter function */
- 	dma_filter_fn		fn;
-@@ -416,6 +418,7 @@ static inline int is_omap1510_8250(struct uart_8250_port *pt)
- 
- #ifdef CONFIG_SERIAL_8250_DMA
- extern int serial8250_tx_dma(struct uart_8250_port *);
-+void serial8250_rx_dma_callback(void *param);
- extern void serial8250_tx_dma_flush(struct uart_8250_port *);
- void serial8250_tx_dma_callback(void *param);
- void serial8250_tx_dma_sync_buffer(struct uart_8250_port *p,
-diff --git a/drivers/tty/serial/8250/8250_dma.c b/drivers/tty/serial/8250/8250_dma.c
-index d53ee4d525d4..c9b2bbeae2d7 100644
---- a/drivers/tty/serial/8250/8250_dma.c
-+++ b/drivers/tty/serial/8250/8250_dma.c
-@@ -127,6 +127,18 @@ static int serial8250_rx_dma_try_flush(struct uart_8250_port *p)
- 	return ret;
+diff --git a/drivers/iio/light/as7343.c b/drivers/iio/light/as7343.c
+index aff0cba2239c..5a435893493f 100644
+--- a/drivers/iio/light/as7343.c
++++ b/drivers/iio/light/as7343.c
+@@ -12,7 +12,7 @@
+  *   https://look.ams-osram.com/m/5f2d27fff9a874d2/original/AS7343-14-Channel-Multi-Spectral-Sensor.pdf
+  *
+  * TODO:
+- *   - Support for configurable gain and integration time
++ *   - Support for configurable integration time
+  *   - Interrupt support
+  *   - Add support for reading the VIS channel
+  *   - Flicker detection
+@@ -26,6 +26,7 @@
+ #include <linux/dev_printk.h>
+ #include <linux/err.h>
+ #include <linux/i2c.h>
++#include <linux/log2.h>
+ #include <linux/minmax.h>
+ #include <linux/module.h>
+ #include <linux/mutex.h>
+@@ -120,6 +121,10 @@
+ 	{							\
+ 		.type = IIO_INTENSITY,				\
+ 		.info_mask_separate = BIT(IIO_CHAN_INFO_RAW),	\
++		.info_mask_shared_by_type =			\
++			BIT(IIO_CHAN_INFO_HARDWAREGAIN),	\
++		.info_mask_shared_by_type_available =		\
++			BIT(IIO_CHAN_INFO_HARDWAREGAIN),	\
+ 		.address = AS7343_DATA_##_chan##_REG,		\
+ 		.indexed = 1,					\
+ 		.channel = AS7343_CHAN_IDX_##_chan,		\
+@@ -158,9 +163,47 @@ static int as7343_astep_x2780ns(unsigned int n, __le16 *astep)
+ 	return 0;
  }
  
-+void serial8250_rx_dma_callback(void *param)
++struct as7343_gain_entry {
++	int val;
++	int val2;
++};
++
++static const struct as7343_gain_entry as7343_gain_table[] = {
++	[AS7343_CFG1_AGAIN_X0_5]  = {.val = 0,		.val2 = 500000},
++	[AS7343_CFG1_AGAIN_X1]    = {.val = 1,		.val2 = 0},
++	[AS7343_CFG1_AGAIN_X2]    = {.val = 2,		.val2 = 0},
++	[AS7343_CFG1_AGAIN_X4]    = {.val = 4,		.val2 = 0},
++	[AS7343_CFG1_AGAIN_X8]    = {.val = 8,		.val2 = 0},
++	[AS7343_CFG1_AGAIN_X16]   = {.val = 16,		.val2 = 0},
++	[AS7343_CFG1_AGAIN_X32]   = {.val = 32,		.val2 = 0},
++	[AS7343_CFG1_AGAIN_X64]   = {.val = 64,		.val2 = 0},
++	[AS7343_CFG1_AGAIN_X128]  = {.val = 128,	.val2 = 0},
++	[AS7343_CFG1_AGAIN_X256]  = {.val = 256,	.val2 = 0},
++	[AS7343_CFG1_AGAIN_X512]  = {.val = 512,	.val2 = 0},
++	[AS7343_CFG1_AGAIN_X1024] = {.val = 1024,	.val2 = 0},
++	[AS7343_CFG1_AGAIN_X2048] = {.val = 2048,	.val2 = 0},
++};
++
++/*
++ * Gain is calculated as 2^(AGAIN - 1).
++ * AGAIN must be between 0 and 12, inclusive. Note this implies that when AGAIN
++ * is 0, gain is 2^(0-1) = 0.5, as shown by the table above.
++ */
++static int as7343_gain(u8 again, int *val, int *val2)
 +{
-+	struct uart_8250_port *p = param;
-+	struct uart_8250_dma *dma = p->dma;
++	if (again >= ARRAY_SIZE(as7343_gain_table))
++		return -EINVAL;
 +
-+	guard(uart_port_lock_irqsave)(&p->port);
-+
-+	if (!dma->shutting_down)
-+		dma->rx_complete(p);
++	const struct as7343_gain_entry *entry = &as7343_gain_table[again];
++	*val = entry->val;
++	*val2 = entry->val2;
++	return 0;
 +}
-+EXPORT_SYMBOL_GPL(serial8250_rx_dma_callback);
 +
- static void dma_rx_complete(void *param)
- {
- 	struct uart_8250_port *p = param;
-diff --git a/drivers/tty/serial/8250/8250_mtk.c b/drivers/tty/serial/8250/8250_mtk.c
-index c6809c02383d..1fe0644aff14 100644
---- a/drivers/tty/serial/8250/8250_mtk.c
-+++ b/drivers/tty/serial/8250/8250_mtk.c
-@@ -91,22 +91,20 @@ enum {
- #ifdef CONFIG_SERIAL_8250_DMA
- static void mtk8250_rx_dma(struct uart_8250_port *up);
+ struct as7343_data {
+ 	struct regmap *regmap;
+-	/* Ensures reads don't stomp on each other */
++	u8 cfg1;
++	/* Ensures reads and writes don't stomp on each other */
+ 	struct mutex mutex;
+ };
  
--static void mtk8250_dma_rx_complete(void *param)
-+static void mtk8250_dma_rx_complete(struct uart_8250_port *up)
- {
--	struct uart_8250_port *up = param;
- 	struct uart_8250_dma *dma = up->dma;
- 	struct mtk8250_data *data = up->port.private_data;
- 	struct tty_port *tty_port = &up->port.state->port;
- 	struct dma_tx_state state;
- 	int copied, total, cnt;
- 	unsigned char *ptr;
--	unsigned long flags;
-+
-+	lockdep_assert_held_once(&up->port.lock);
- 
- 	if (data->rx_status == DMA_RX_SHUTDOWN)
- 		return;
- 
--	uart_port_lock_irqsave(&up->port, &flags);
--
- 	dmaengine_tx_status(dma->rxchan, dma->rx_cookie, &state);
- 	total = dma->rx_size - state.residue;
- 	cnt = total;
-@@ -129,10 +127,7 @@ static void mtk8250_dma_rx_complete(void *param)
- 
- 	tty_flip_buffer_push(tty_port);
- 
--	if (!dma->shutting_down)
--		mtk8250_rx_dma(up);
--
--	uart_port_unlock_irqrestore(&up->port, flags);
-+	mtk8250_rx_dma(up);
- }
- 
- static void mtk8250_rx_dma(struct uart_8250_port *up)
-@@ -148,7 +143,7 @@ static void mtk8250_rx_dma(struct uart_8250_port *up)
- 		return;
+@@ -208,11 +251,89 @@ static int as7343_read_raw(struct iio_dev *indio_dev,
+ 		return IIO_VAL_INT;
  	}
  
--	dmaengine_desc_set_callback(desc, mtk8250_dma_rx_complete, NULL, up);
-+	dmaengine_desc_set_callback(desc, serial8250_rx_dma_callback, NULL, up);
- 
- 	dma->rx_cookie = dmaengine_submit(desc);
- 
-@@ -217,8 +212,10 @@ static void mtk8250_shutdown(struct uart_port *port)
- 	int irq = data->rx_wakeup_irq;
- 
- #ifdef CONFIG_SERIAL_8250_DMA
--	if (up->dma)
-+	if (up->dma) {
-+		guard(uart_port_lock_irqsave)(port);
- 		data->rx_status = DMA_RX_SHUTDOWN;
++	case IIO_CHAN_INFO_HARDWAREGAIN: {
++		ret = as7343_gain(FIELD_GET(AS7343_CFG1_AGAIN, data->cfg1),
++				  val, val2);
++		if (ret)
++			return ret;
++
++		return IIO_VAL_INT_PLUS_MICRO;
 +	}
- #endif
- 
- 	serial8250_do_shutdown(port);
-@@ -508,6 +505,7 @@ static int mtk8250_probe_of(struct platform_device *pdev, struct uart_port *p,
- 			return -ENOMEM;
- 
- 		data->dma->fn = mtk8250_dma_filter;
-+		data->dma->rx_complete = mtk8250_dma_rx_complete;
- 		data->dma->rx_size = MTK_UART_RX_SIZE;
- 		data->dma->rxconf.src_maxburst = MTK_UART_RX_TRIGGER;
- 		data->dma->txconf.dst_maxburst = MTK_UART_TX_TRIGGER;
-diff --git a/drivers/tty/serial/8250/8250_omap.c b/drivers/tty/serial/8250/8250_omap.c
-index a8b8ec7d4f06..208284ba01fd 100644
---- a/drivers/tty/serial/8250/8250_omap.c
-+++ b/drivers/tty/serial/8250/8250_omap.c
-@@ -992,17 +992,13 @@ static void __dma_rx_do_complete(struct uart_8250_port *p)
- 	tty_flip_buffer_push(tty_port);
++
+ 	default:
+ 		return -EINVAL;
+ 	}
  }
  
--static void __dma_rx_complete(void *param)
-+static void omap_8250_rx_dma_complete(struct uart_8250_port *p)
- {
--	struct uart_8250_port *p = param;
- 	struct omap8250_priv *priv = p->port.private_data;
- 	struct uart_8250_dma *dma = p->dma;
- 	struct dma_tx_state     state;
++static int as7343_write_config(struct as7343_data *data, struct regmap *map,
++			       int val, int val2, long mask)
++{
++	switch (mask) {
++	case IIO_CHAN_INFO_HARDWAREGAIN: {
++		const struct as7343_gain_entry *entry;
++		u8 reg_val;
++
++		if (val < 0 || (val != 0 && !is_power_of_2(val)))
++			return -EINVAL;
++
++		/*
++		 * Gain is calculated as 2^(AGAIN - 1).
++		 * Therefore AGAIN is log2(gain) + 1.
++		 */
++		if (val == 0)
++			reg_val = AS7343_CFG1_AGAIN_X0_5;
++		else
++			reg_val = ilog2(val) + 1;
++		if (reg_val >= ARRAY_SIZE(as7343_gain_table))
++			return -EINVAL;
++
++		entry = &as7343_gain_table[reg_val];
++		if (entry->val != val || entry->val2 != val2)
++			return -EINVAL;
++
++		data->cfg1 &= ~AS7343_CFG1_AGAIN;
++		data->cfg1 |= FIELD_PREP(AS7343_CFG1_AGAIN, reg_val);
++		return regmap_update_bits(map,
++					  AS7343_CFG1_REG, AS7343_CFG1_AGAIN,
++					  data->cfg1);
++	}
++
++	default:
++		return -EINVAL;
++	}
++}
++
++static int as7343_write_raw(struct iio_dev *indio_dev,
++			    struct iio_chan_spec const *chan,
++			    int val, int val2, long mask)
++{
++	struct as7343_data *data = iio_priv(indio_dev);
++	struct regmap *map = data->regmap;
++	struct device *dev = regmap_get_device(map);
++	int write_ret;
++	int ret;
++
++	PM_RUNTIME_ACQUIRE_AUTOSUSPEND(dev, pm);
++	ret = PM_RUNTIME_ACQUIRE_ERR(&pm);
++	if (ret)
++		return ret;
++
++	guard(mutex)(&data->mutex);
++
++	// Must enter IDLE state before configuration.
++	ret = regmap_clear_bits(map, AS7343_ENABLE_REG, AS7343_ENABLE_SP_EN);
++	if (ret)
++		return ret;
++
++	write_ret = as7343_write_config(data, map, val, val2, mask);
++
++	ret = regmap_set_bits(map, AS7343_ENABLE_REG, AS7343_ENABLE_SP_EN);
++	if (ret)
++		return ret;
++
++	return write_ret;
++}
++
+ /*
+  * Channel names and wavelength ranges as defined in the datasheet
+  * (Figure 7, "AS7343 Optical Channel Summary"). Values are the
+@@ -260,9 +381,44 @@ static int as7343_read_label(struct iio_dev *indio_dev,
+ 	return sysfs_emit(label, "%s\n", as7343_channel_labels[channel]);
+ }
  
--	/* Synchronize UART_IER access against the console. */
--	guard(uart_port_lock_irqsave)(&p->port);
--	if (dma->shutting_down)
--		return;
-+	lockdep_assert_held_once(&p->port.lock);
++static const int as7343_gain_avail[] = {
++	0, 500000,	/* 0.5x */
++	1, 0,		/* 1x */
++	2, 0,		/* 2x */
++	4, 0,		/* 4x */
++	8, 0,		/* 8x */
++	16, 0,		/* 16x */
++	32, 0,		/* 32x */
++	64, 0,		/* 64x */
++	128, 0,		/* 128x */
++	256, 0,		/* 256x */
++	512, 0,		/* 512x */
++	1024, 0,	/* 1024x */
++	2048, 0,	/* 2048x */
++};
++
++static int as7343_read_avail(struct iio_dev *indio_dev,
++			     struct iio_chan_spec const *chan,
++			     const int **vals, int *type, int *length,
++			     long mask)
++{
++	switch (mask) {
++	case IIO_CHAN_INFO_HARDWAREGAIN:
++		*length = ARRAY_SIZE(as7343_gain_avail);
++		*vals = as7343_gain_avail;
++		*type = IIO_VAL_INT_PLUS_MICRO;
++		return IIO_AVAIL_LIST;
++
++	default:
++		return -EINVAL;
++	}
++}
++
+ static const struct iio_info as7343_info = {
+ 	.read_raw = as7343_read_raw,
+ 	.read_label = as7343_read_label,
++	.read_avail = as7343_read_avail,
++	.write_raw = as7343_write_raw,
+ };
  
- 	/*
- 	 * If the tx status is not DMA_COMPLETE, then this is a delayed
-@@ -1081,7 +1077,7 @@ static int omap_8250_rx_dma(struct uart_8250_port *p)
- 		return -EBUSY;
+ static const struct regmap_range as7343_volatile_ranges[] = {
+@@ -356,9 +512,9 @@ static int as7343_setup_device(struct device *dev, struct as7343_data *data)
+ 	if (ret)
+ 		return ret;
  
- 	dma->rx_running = 1;
--	dmaengine_desc_set_callback(desc, __dma_rx_complete, NULL, p);
-+	dmaengine_desc_set_callback(desc, serial8250_rx_dma_callback, NULL, p);
++	data->cfg1 = FIELD_PREP(AS7343_CFG1_AGAIN, AS7343_CFG1_AGAIN_X64);
+ 	return regmap_update_bits(map, AS7343_CFG1_REG, AS7343_CFG1_AGAIN,
+-				  FIELD_PREP(AS7343_CFG1_AGAIN,
+-					     AS7343_CFG1_AGAIN_X64));
++				  data->cfg1);
+ }
  
- 	dma->rx_cookie = dmaengine_submit(desc);
- 
-@@ -1563,6 +1559,7 @@ static int omap8250_probe(struct platform_device *pdev)
- 		dma->tx_dma = omap_8250_tx_dma;
- 		dma->finish_tx_dma = omap_8250_finish_tx_dma;
- 		dma->rx_dma = omap_8250_rx_dma;
-+		dma->rx_complete = omap_8250_rx_dma_complete;
- 		if (pdata)
- 			dma_params = pdata->dma_params;
- 
-
+ static int as7343_suspend(struct device *dev)
 -- 
-2.53.0
+2.56.1
 
