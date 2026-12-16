@@ -1,44 +1,44 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797385074;
-	b=vLh8MTW5m1NDF7KvCYGU6dUZ7RS26HhstVabqVmFQKt6B4xlKFDigryGULqe/JzToFcj
-	 FBNs1aVdYqV9rTxF3Jb1yqCZBjvjlETutpcTO5nJ0t8PDZ2uhVcz9iRufUcKdLDX0VoJ6
-	 0/IPN6MthYI/nagZbkXganIqgfgXNT7CCZq57SVAWqvGjkUiQFtjPFHgqKeClgV0djFbM
-	 B1RAixvKkbN/4Y872QGODEKVC4yjRJ2QH4T1ZAWfjYEV+paP7gVAIxEJl1d8TUnMRcx4A
-	 dXqOfW/BfPGmKojty77yYlA/nd3IoiFi06SmuZ1OVr3L6VTAM9e8yhZ3e57GiBlv9PA==
+	t=1797385090;
+	b=11natpyP/8hNWXcsyFZxEM2wGbu40cp9cWXPa00LjJDG9Lj3SmIMFYyqh7KHNgSD8piU
+	 fo+Qcz8sxr4+52eE5in6xeBiZH9yLHTYOPxAj6TXja+/7fX0FAPANUbMI/ipn7lKH5u+b
+	 i3dbCuXTSK63VHL6gKVifpj32tNmMyR5DMOO7Uj41ieUlbCIf3mgHi6QibqFnVHx8BoOp
+	 Y89JHjhzIyYH9XnVPw1Qko0lRV1jycmOJrmdhY2750eSWxa9k4z+pdOYCLkzwVx9zfTAW
+	 0Yxf4VKMiyBg2QmAxqJ2JW5tBDJFtyR+JC06v64p3SSyklrpjlKDmppRT78a4D7hF+A==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797385074;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797385090;
 	h=Received:DKIM-Signature:From:To:Cc:Subject:Date:Message-ID:X-Mailer:
 	 In-Reply-To:References:MIME-Version:Content-Transfer-Encoding;
-	bh=dJ3arwBMEWCvfcbCZF4eOnUP3xKY9j+1u+ac5NJ6FIA=;
-	b=SwWjdopcg07ptbgGT6iAnJEd1IU7+jyqzHxRnv9iJh0JOTEsjJ9SMJJNko+sSck3cfnE
-	 En80rZtNX73SUiyUbptq52CJpfyUsN672kbK/jhLJwgv2/4vO09SsMponTB7xRwAy2FPz
-	 OLYZcu7LLl/Hq+573tk6DB+t+2deuyM8KTmWjTvWyfBabAvKF6SFm8+gde5mNrDlpWKup
-	 Jv5SwlQimJm0QXL1KFGfyYaM1cZj+yvzuOIAEoMSXHpD0gZNcxHfJ2kPChh5DMaptm7+Y
-	 DnuDf/GkIS7IIVUIt0mLxiEbPqj3etmojf6rpsz3tLJ2KLKPkM+SsDLweyqJmRYY9Iw==
+	bh=rlVvsbOMFIzqUq/yWWegVC5H1aG7ct2XEX4MYUnfie8=;
+	b=ZEZZs43Gg+eN44hWuaISGzSikbOy8/cN7hT/LOMxE8pWmU5wMEne2nVfZObEM/HZH0wb
+	 6Ug6DxDxHN8axLaSwC3PA2xCroWrXH3aPjDjQG0FLDN/yscQaVaIb+hCbgzCG2qkQhR7Z
+	 INZI3BnbmFKgJLUrnAzIoCq0cr8JAco98VDXksn3v88DpKwNwrkq48xIaLukruWukAiYf
+	 QA/wqbcz/FToy/zwRJzJX2CmqZH5+kk3V84QJCYF3L5fLbiaKVltbx5ODiQ0n85S3/Y7q
+	 ozTqJ+sxp21SNV8CsP10noOvcTn3E9t6hvLhIIxtakRhLQ9dclvybvHBn+Xj82T7T2Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7z2WrXT;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUokLY2O;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 3DAED606A31D;
-	Wed, 16 Dec 2026 01:37:54 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id E28E5606A31D;
+	Wed, 16 Dec 2026 01:38:09 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=T7z2WrXT
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id A33F41F01562;
-	Wed, 16 Dec 2026 01:37:48 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=eUokLY2O
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 0E77D1F01569;
+	Wed, 16 Dec 2026 01:38:04 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797385073;
-	bh=dJ3arwBMEWCvfcbCZF4eOnUP3xKY9j+1u+ac5NJ6FIA=;
+	s=k20260515; t=1797385089;
+	bh=rlVvsbOMFIzqUq/yWWegVC5H1aG7ct2XEX4MYUnfie8=;
 	h=From:To:Cc:Subject:Date:In-Reply-To:References;
-	b=T7z2WrXTIADKOUxDMn7uafgsd3p9rxi0OTjm/hlXw4VAHVM+IYjTwRxrLfM+iehYd
-	 f1XMsJ2Jf1lV3+n9ikU45JpLxPUOLGVWRQXSjs2ghrSswMXrqKArutg5FHGWzIbPh2
-	 px4w039ygNtRZ8U7+IZiyZfKkZLO+sDr4I8vZZ86d4X2rODZmS6CWPiajazaEN/nhd
-	 YDyoUH44zyKtprm4GS/wQl3Iml8snHfa06dxt/3e6KeIzIJRWE8dfP5TDr3FQWNVOO
-	 53C/AFA+ysl3p3UazUAw1WgSuWCYsM5kbYG3ChNa7jQ9WpV2I7eCeAO0QskCQJd+Tb
-	 x0GZTzxxC37JA==
+	b=eUokLY2O2kY8ck46dHmjCASAlmnfQjSUj4R+8JabGqHrV56DsZa+DNMoz9Mzfo+8m
+	 X4IQ9IROqE82rcFQ9DazcrqZR+v1d0WrM+cT0kVAcssh+jpbyCFDlHqO4AcqcYx6cc
+	 gwuT4N2vszUd13rH5bQh9+96+AFl3qENfyRyp+bwTnaXx7Os6bn1N7HGMs8l0LE5PI
+	 ju7BDxfYy8MUarDdNcA6qUAKjXPJpcudPiOWk15ckbc9KjOcnW91d386KFnDXgECvz
+	 t88tMoGH959SCMWJV5LakVvPnbxEMYVqMX9T5I/Qj3WH76T2gtI8oUp5LJOdk6mEB3
+	 nzgAd+iV/uHpA==
 From: Danilo Krummrich <dakr@kernel.org>
 To: arnd@arndb.de,
 	gregkh@linuxfoundation.org,
@@ -61,9 +61,9 @@ Cc: linux-kernel@vger.kernel.org,
 	rust-for-linux@vger.kernel.org,
 	linux-fsdevel@vger.kernel.org,
 	Danilo Krummrich <dakr@kernel.org>
-Subject: [PATCH 05/10] rust: miscdevice: pass the registration to all callbacks
-Date: Wed, 16 Dec 2026 02:37:03 +0100
-Message-ID: <20261216013713.2909410-6-dakr@kernel.org>
+Subject: [PATCH 08/10] rust: miscdevice: allow drivers to specify a parent device
+Date: Wed, 16 Dec 2026 02:37:06 +0100
+Message-ID: <20261216013713.2909410-9-dakr@kernel.org>
 X-Mailer: git-send-email 2.56.1
 In-Reply-To: <20261216013713.2909410-1-dakr@kernel.org>
 References: <20261216013713.2909410-1-dakr@kernel.org>
@@ -78,412 +78,291 @@ Precedence: list
 MIME-Version: 1.0
 Content-Transfer-Encoding: 8bit
 
-Currently, only MiscDevice::open() receives a reference to the
-MiscDeviceRegistration.
-
-Since the misc core now synchronizes file operations with
-misc_deregister(), we can pass the registration to all callbacks. This
-allows drivers to access the data shared by all open files without
-having to keep a separate reference per file.
+Allow drivers to specify a parent device via MiscDeviceOptions and tie
+the lifetime of the registration to the driver's binding to the parent
+bus device.
 
 Signed-off-by: Danilo Krummrich <dakr@kernel.org>
 ---
- rust/kernel/miscdevice.rs        | 137 ++++++++++++++++++++-----------
- samples/rust/rust_misc_device.rs |  22 ++++-
- 2 files changed, 105 insertions(+), 54 deletions(-)
+ rust/kernel/miscdevice.rs        | 81 ++++++++++++++++++++------------
+ samples/rust/rust_misc_device.rs | 13 +++--
+ 2 files changed, 60 insertions(+), 34 deletions(-)
 
 diff --git a/rust/kernel/miscdevice.rs b/rust/kernel/miscdevice.rs
-index 3c179b8f9a2a..1554e760b278 100644
+index b4ac0724e87b..9020de2d37a4 100644
 --- a/rust/kernel/miscdevice.rs
 +++ b/rust/kernel/miscdevice.rs
-@@ -58,8 +58,8 @@ pub const fn into_raw<T: MiscDevice>(self) -> bindings::miscdevice {
- ///
- /// - `inner` contains a `struct miscdevice` that is registered using
- ///   `misc_register()`.
--/// - This registration remains valid for the entire lifetime of the
--///   [`MiscDeviceRegistration`] instance.
-+/// - The registration data and class device remain valid throughout all callbacks,
-+///   including calls to [`MiscDevice::close`] during deregistration.
- /// - Deregistration occurs exactly once in [`Drop`] via `misc_deregister()`.
- /// - `inner` wraps a valid, pinned `miscdevice` created using
- ///   [`MiscDeviceOptions::into_raw`].
-@@ -114,6 +114,19 @@ pub unsafe fn register<'a>(
-         })
-     }
+@@ -11,7 +11,10 @@
+ use crate::{
+     bindings,
+     container_of,
+-    device::Device,
++    device::{
++        Bound,
++        Device, //
++    },
+     error::to_result,
+     fs::{
+         File,
+@@ -36,29 +39,46 @@
  
-+    /// Borrows the registration for the duration of a misc device callback.
-+    ///
-+    /// # Safety
-+    ///
-+    /// `reg_desc` must be the registration descriptor passed to a `misc_ops` callback for
-+    /// `T`, and `'a` must not outlive that callback.
-+    unsafe fn from_raw<'a>(reg_desc: *mut bindings::miscdevice) -> &'a Self {
-+        let ptr = Opaque::cast_from(reg_desc);
-+        // SAFETY: `reg_desc` points to the pinned `inner` field of `Self`. The misc core
-+        // finishes all callbacks before `data` is dropped and `T: Sync` permits shared access.
-+        unsafe { &*container_of!(ptr, Self, inner) }
+ /// Options for creating a misc device.
+ #[derive(Copy, Clone)]
+-pub struct MiscDeviceOptions {
++pub struct MiscDeviceOptions<'a> {
+     /// The name of the miscdevice.
+     name: &'static CStr,
++    /// The parent device, if any.
++    parent: Option<&'a Device<Bound>>,
+ }
+ 
+-impl MiscDeviceOptions {
+-    /// Create options for a misc device with the given name.
++impl<'a> MiscDeviceOptions<'a> {
++    /// Create options for a misc device without a parent.
+     pub const fn new(name: &'static CStr) -> Self {
+-        Self { name }
++        Self { name, parent: None }
 +    }
 +
-     /// Returns a raw pointer to the misc device.
-     pub fn as_raw(&self) -> *mut bindings::miscdevice {
-         self.inner.get()
-@@ -121,11 +134,8 @@ pub fn as_raw(&self) -> *mut bindings::miscdevice {
++    /// Create options for a misc device with the given parent.
++    pub fn new_with_parent(name: &'static CStr, parent: &'a Device<Bound>) -> Self {
++        Self {
++            name,
++            parent: Some(parent),
++        }
+     }
  
-     /// Access the `this_device` field.
-     pub fn device(&self) -> &Device {
--        // SAFETY: This can only be called after a successful register(), which always
--        // initialises `this_device` with a valid device. Furthermore, the signature of this
--        // function tells the borrow-checker that the `&Device` reference must not outlive the
--        // `&MiscDeviceRegistration<T>` used to obtain it, so the last use of the reference must be
--        // before the underlying `struct miscdevice` is destroyed.
-+        // SAFETY: The misc core initializes `this_device` before publishing the registration
-+        // and drops its reference only after all callbacks, including `close`, have returned.
-         unsafe { Device::from_raw((*self.as_raw()).this_device) }
+     /// Create a raw `struct miscdev` ready for registration.
+-    pub const fn into_raw<T: MiscDevice>(self) -> bindings::miscdevice {
++    ///
++    /// This does not take a reference to the parent device.
++    pub fn into_raw<T: MiscDevice>(self) -> bindings::miscdevice {
+         let mut result: bindings::miscdevice = pin_init::zeroed();
+         result.minor = bindings::MISC_DYNAMIC_MINOR as ffi::c_int;
+-        result.name = crate::str::as_char_ptr_in_const_context(self.name);
++        result.name = self.name.as_char_ptr();
+         result.ops = MiscdeviceVTable::<T>::build();
++        if let Some(parent) = self.parent {
++            result.parent = parent.as_raw();
++        }
+         result
      }
  }
-@@ -147,6 +157,9 @@ fn drop(self: Pin<&mut Self>) {
+ 
+ /// A registration of a miscdevice.
+ ///
++/// If the misc device has a parent, `'a` ties the registration to the parent's driver binding.
++///
+ /// # Invariants
+ ///
+ /// - `inner` contains a `struct miscdevice` that is registered using
+@@ -70,37 +90,36 @@ pub const fn into_raw<T: MiscDevice>(self) -> bindings::miscdevice {
+ ///   [`MiscDeviceOptions::into_raw`].
+ #[repr(C)]
+ #[pin_data(PinnedDrop)]
+-pub struct MiscDeviceRegistration<T> {
++pub struct MiscDeviceRegistration<'a, T> {
+     #[pin]
+     inner: Opaque<bindings::miscdevice>,
+     #[pin]
+     #[borrowed]
+     data: T,
++    _parent: PhantomData<&'a Device<Bound>>,
  }
  
- /// Trait implemented by the data stored in a [`MiscDeviceRegistration`].
-+///
-+/// Each callback can access the data shared by all open files by dereferencing the
-+/// registration, and the class device via [`MiscDeviceRegistration::device`].
- #[vtable]
- pub trait MiscDevice: Sized + Sync {
-     /// The type of the data stored in each file for this miscdevice.
-@@ -159,12 +172,12 @@ pub trait MiscDevice: Sized + Sync {
+ // SAFETY: It is allowed to call `misc_deregister` on a different thread from where you called
+ // `misc_register`, and `T` is `Send`.
+-unsafe impl<T: Send> Send for MiscDeviceRegistration<T> {}
++unsafe impl<T: Send> Send for MiscDeviceRegistration<'_, T> {}
+ // SAFETY: All `&self` methods on this type are written to ensure that it is safe to call them in
+ // parallel, and `T` is `Sync`.
+-unsafe impl<T: Sync> Sync for MiscDeviceRegistration<T> {}
++unsafe impl<T: Sync> Sync for MiscDeviceRegistration<'_, T> {}
+ 
+-impl<T: MiscDevice> MiscDeviceRegistration<T> {
++impl<'a, T: MiscDevice> MiscDeviceRegistration<'a, T> {
+     /// Register a misc device.
+     ///
+     /// # Safety
+     ///
+     /// The caller must not `mem::forget()` the returned [`MiscDeviceRegistration`] or otherwise
+     /// prevent its [`Drop`] implementation from running.
+-    pub unsafe fn register<'a>(
+-        opts: MiscDeviceOptions,
+-        data: impl PinInit<T, Error> + 'a,
+-    ) -> impl PinInit<Self, Error> + 'a
+-    where
+-        T: 'a,
+-    {
++    pub unsafe fn register(
++        opts: MiscDeviceOptions<'a>,
++        data: impl PinInit<T, Error>,
++    ) -> impl PinInit<Self, Error> {
+         try_pin_init!(Self {
+             data <- data,
++            _parent: PhantomData,
+             inner <- Opaque::try_ffi_init(move |slot: *mut bindings::miscdevice| {
+                 // SAFETY: The initializer can write to the provided `slot`.
+                 unsafe { slot.write(opts.into_raw::<T>()) };
+@@ -108,6 +127,7 @@ pub unsafe fn register<'a>(
+                 // SAFETY: We just wrote the misc device options to the slot. The miscdevice will
+                 // get unregistered before `slot` is deallocated because the memory is pinned and
+                 // the caller guarantees that the destructor of this type will run.
++                // `_parent` ensures that any parent stays bound until deregistration.
+                 //
+                 // The `data` field is already initialized and `T: Sync` permits shared access
+                 // from callbacks. `misc_deregister` in `PinnedDrop::drop` ensures all callbacks
+@@ -127,7 +147,7 @@ pub unsafe fn register<'a>(
+     /// `reg_desc` must be the registration descriptor passed to a `misc_ops` callback for
+     /// `T`. The borrow must end when the callback returns, except that `open` may let the
+     /// file data borrow the registration until the corresponding `close` returns.
+-    unsafe fn from_raw<'a>(reg_desc: *mut bindings::miscdevice) -> &'a Self {
++    unsafe fn from_raw(reg_desc: *mut bindings::miscdevice) -> &'a Self {
+         let ptr = Opaque::cast_from(reg_desc);
+         // SAFETY: `reg_desc` points to the pinned `inner` field of `Self`. The misc core
+         // finishes all callbacks before `data` is dropped and `T: Sync` permits shared access.
+@@ -147,7 +167,7 @@ pub fn device(&self) -> &Device {
+     }
+ }
+ 
+-impl<T> Deref for MiscDeviceRegistration<T> {
++impl<T> Deref for MiscDeviceRegistration<'_, T> {
+     type Target = T;
+     #[inline]
+     fn deref(&self) -> &T {
+@@ -156,7 +176,7 @@ fn deref(&self) -> &T {
+ }
+ 
+ #[pinned_drop]
+-impl<T> PinnedDrop for MiscDeviceRegistration<T> {
++impl<T> PinnedDrop for MiscDeviceRegistration<'_, T> {
+     fn drop(self: Pin<&mut Self>) {
+         // SAFETY: We know that the device is registered by the type invariants.
+         unsafe { bindings::misc_deregister(self.inner.get()) };
+@@ -185,11 +205,14 @@ pub trait MiscDevice: Sized + Sync {
      /// Called when the misc device is opened.
      ///
      /// The returned pointer will be stored as the private data for the file.
--    fn open(_file: &File, _misc: &MiscDeviceRegistration<Self>) -> Result<Self::File>;
-+    fn open(_misc: &MiscDeviceRegistration<Self>, _file: &File) -> Result<Self::File>;
+-    fn open<'a>(_misc: &'a MiscDeviceRegistration<Self>, _file: &File) -> Result<Self::File<'a>>;
++    fn open<'a>(
++        _misc: &'a MiscDeviceRegistration<'_, Self>,
++        _file: &File,
++    ) -> Result<Self::File<'a>>;
  
      /// Called once per successful [`Self::open`] on final file release or device deregistration,
      /// whichever happens first. The underlying [`File`] may already have been released.
--    fn close(device: Self::File) {
--        drop(device);
-+    fn close(_misc: &MiscDeviceRegistration<Self>, data: Self::File) {
-+        drop(data);
-     }
- 
-     /// Handle for mmap.
-@@ -177,18 +190,27 @@ fn close(device: Self::File) {
+-    fn close<'a>(_misc: &MiscDeviceRegistration<Self>, data: Self::File<'a>)
++    fn close<'a>(_misc: &MiscDeviceRegistration<'_, Self>, data: Self::File<'a>)
+     where
+         Self: 'a,
+     {
+@@ -206,7 +229,7 @@ fn close<'a>(_misc: &MiscDeviceRegistration<Self>, data: Self::File<'a>)
      /// `vma`.
      #[optional]
-     fn mmap(
--        _device: <Self::File as ForeignOwnable>::Borrowed<'_>,
-+        _misc: &MiscDeviceRegistration<Self>,
-+        _data: <Self::File as ForeignOwnable>::Borrowed<'_>,
+     fn mmap<'a>(
+-        _misc: &MiscDeviceRegistration<Self>,
++        _misc: &MiscDeviceRegistration<'_, Self>,
+         _data: <Self::File<'a> as ForeignOwnable>::Borrowed<'_>,
          _file: &File,
          _vma: &VmaNew,
-     ) -> Result;
- 
+@@ -217,7 +240,7 @@ fn mmap<'a>(
      /// Read from this miscdevice.
      #[optional]
--    fn read_iter(_kiocb: Kiocb<'_, Self::File>, _iov: &mut IovIterDest<'_>) -> Result<usize>;
-+    fn read_iter(
-+        _misc: &MiscDeviceRegistration<Self>,
-+        _kiocb: Kiocb<'_, Self::File>,
-+        _iov: &mut IovIterDest<'_>,
-+    ) -> Result<usize>;
- 
+     fn read_iter<'a>(
+-        _misc: &MiscDeviceRegistration<Self>,
++        _misc: &MiscDeviceRegistration<'_, Self>,
+         _kiocb: Kiocb<'_, Self::File<'a>>,
+         _iov: &mut IovIterDest<'_>,
+     ) -> Result<usize>
+@@ -227,7 +250,7 @@ fn read_iter<'a>(
      /// Write to this miscdevice.
      #[optional]
--    fn write_iter(_kiocb: Kiocb<'_, Self::File>, _iov: &mut IovIterSource<'_>) -> Result<usize>;
-+    fn write_iter(
-+        _misc: &MiscDeviceRegistration<Self>,
-+        _kiocb: Kiocb<'_, Self::File>,
-+        _iov: &mut IovIterSource<'_>,
-+    ) -> Result<usize>;
- 
-     /// Handler for ioctls.
-     ///
-@@ -197,7 +219,8 @@ fn mmap(
+     fn write_iter<'a>(
+-        _misc: &MiscDeviceRegistration<Self>,
++        _misc: &MiscDeviceRegistration<'_, Self>,
+         _kiocb: Kiocb<'_, Self::File<'a>>,
+         _iov: &mut IovIterSource<'_>,
+     ) -> Result<usize>
+@@ -241,7 +264,7 @@ fn write_iter<'a>(
      /// [`kernel::ioctl`]: mod@crate::ioctl
      #[optional]
-     fn ioctl(
--        _device: <Self::File as ForeignOwnable>::Borrowed<'_>,
-+        _misc: &MiscDeviceRegistration<Self>,
-+        _data: <Self::File as ForeignOwnable>::Borrowed<'_>,
+     fn ioctl<'a>(
+-        _misc: &MiscDeviceRegistration<Self>,
++        _misc: &MiscDeviceRegistration<'_, Self>,
+         _data: <Self::File<'a> as ForeignOwnable>::Borrowed<'_>,
          _file: &File,
          _cmd: u32,
-         _arg: usize,
-@@ -213,7 +236,8 @@ fn ioctl(
+@@ -260,7 +283,7 @@ fn ioctl<'a>(
      #[cfg(CONFIG_COMPAT)]
      #[optional]
-     fn compat_ioctl(
--        _device: <Self::File as ForeignOwnable>::Borrowed<'_>,
-+        _misc: &MiscDeviceRegistration<Self>,
-+        _data: <Self::File as ForeignOwnable>::Borrowed<'_>,
+     fn compat_ioctl<'a>(
+-        _misc: &MiscDeviceRegistration<Self>,
++        _misc: &MiscDeviceRegistration<'_, Self>,
+         _data: <Self::File<'a> as ForeignOwnable>::Borrowed<'_>,
          _file: &File,
          _cmd: u32,
-         _arg: usize,
-@@ -222,7 +246,8 @@ fn compat_ioctl(
+@@ -272,7 +295,7 @@ fn compat_ioctl<'a>(
      /// Show info for this fd.
      #[optional]
-     fn show_fdinfo(
--        _device: <Self::File as ForeignOwnable>::Borrowed<'_>,
-+        _misc: &MiscDeviceRegistration<Self>,
-+        _data: <Self::File as ForeignOwnable>::Borrowed<'_>,
+     fn show_fdinfo<'a>(
+-        _misc: &MiscDeviceRegistration<Self>,
++        _misc: &MiscDeviceRegistration<'_, Self>,
+         _data: <Self::File<'a> as ForeignOwnable>::Borrowed<'_>,
          _m: &SeqFile,
          _file: &File,
-     );
-@@ -248,17 +273,15 @@ impl<T: MiscDevice> MiscdeviceVTable<T> {
-             return ret;
-         }
- 
--        let misc_ptr = Opaque::cast_from(reg_desc);
--        // SAFETY: `reg_desc` is the `inner` field of a `MiscDeviceRegistration<T>`.
--        // `misc_deregister` waits for this callback and `T: Sync` permits shared access.
--        let misc = unsafe { &*container_of!(misc_ptr, MiscDeviceRegistration<T>, inner) };
-+        // SAFETY: The misc core keeps the registration alive for this callback.
-+        let misc = unsafe { MiscDeviceRegistration::from_raw(reg_desc) };
- 
-         // SAFETY:
-         // * This underlying file is valid for (much longer than) the duration of `T::open`.
-         // * There is no active fdget_pos region on the file on this thread.
-         let file = unsafe { File::from_raw_file(raw_file) };
- 
--        let ptr = match T::open(file, misc) {
-+        let ptr = match T::open(misc, file) {
-             Ok(ptr) => ptr,
-             Err(err) => return err.to_errno(),
-         };
-@@ -271,28 +294,32 @@ impl<T: MiscDevice> MiscdeviceVTable<T> {
- 
-     /// # Safety
-     ///
--    /// `mfile` must be a file successfully opened by `Self::open` and being closed by the
--    /// misc core.
-+    /// `mfile` must be a file successfully opened by `Self::open` for `reg_desc` and being
-+    /// closed by the misc core.
-     unsafe extern "C" fn close(
--        _reg_desc: *mut bindings::miscdevice,
-+        reg_desc: *mut bindings::miscdevice,
-         mfile: *mut bindings::misc_file,
-     ) {
-+        // SAFETY: The registration remains valid even when `misc_deregister` calls `close`.
-+        let misc = unsafe { MiscDeviceRegistration::from_raw(reg_desc) };
-         // SAFETY: The misc core calls `close` exactly once after all other callbacks for this
-         // file have completed. We can reclaim the file data stored by `open`.
-         let data = unsafe { T::File::from_foreign((*mfile).driver_priv) };
--        T::close(data);
-+        T::close(misc, data);
-     }
- 
-     /// # Safety
-     ///
--    /// `kiocb` must be a valid request for `mfile` opened by `Self::open`, with exclusive
--    /// access to `ki_pos`. `iter` must be a valid `struct iov_iter` for writing.
-+    /// `kiocb` must be a valid request for `mfile` opened by `Self::open` for `reg_desc`,
-+    /// with exclusive access to `ki_pos`. `iter` must be a valid `struct iov_iter` for writing.
-     unsafe extern "C" fn read_iter(
--        _reg_desc: *mut bindings::miscdevice,
-+        reg_desc: *mut bindings::miscdevice,
-         mfile: *mut bindings::misc_file,
-         kiocb: *mut bindings::kiocb,
-         iter: *mut bindings::iov_iter,
-     ) -> isize {
-+        // SAFETY: The misc core keeps the registration alive for this callback.
-+        let misc = unsafe { MiscDeviceRegistration::from_raw(reg_desc) };
-         // SAFETY: The request refers to a valid open file.
-         let data = unsafe { (*mfile).driver_priv };
-         // SAFETY: The caller provides a valid request with exclusive access to `ki_pos`.
-@@ -301,7 +328,7 @@ impl<T: MiscDevice> MiscdeviceVTable<T> {
-         // SAFETY: This is a valid `struct iov_iter` for writing.
-         let iov = unsafe { IovIterDest::from_raw(iter) };
- 
--        match T::read_iter(kiocb, iov) {
-+        match T::read_iter(misc, kiocb, iov) {
-             Ok(res) => res as isize,
-             Err(err) => err.to_errno() as isize,
-         }
-@@ -309,14 +336,16 @@ impl<T: MiscDevice> MiscdeviceVTable<T> {
- 
-     /// # Safety
-     ///
--    /// `kiocb` must be a valid request for `mfile` opened by `Self::open`, with exclusive
--    /// access to `ki_pos`. `iter` must be a valid `struct iov_iter` for reading.
-+    /// `kiocb` must be a valid request for `mfile` opened by `Self::open` for `reg_desc`,
-+    /// with exclusive access to `ki_pos`. `iter` must be a valid `struct iov_iter` for reading.
-     unsafe extern "C" fn write_iter(
--        _reg_desc: *mut bindings::miscdevice,
-+        reg_desc: *mut bindings::miscdevice,
-         mfile: *mut bindings::misc_file,
-         kiocb: *mut bindings::kiocb,
-         iter: *mut bindings::iov_iter,
-     ) -> isize {
-+        // SAFETY: The misc core keeps the registration alive for this callback.
-+        let misc = unsafe { MiscDeviceRegistration::from_raw(reg_desc) };
-         // SAFETY: The request refers to a valid open file.
-         let data = unsafe { (*mfile).driver_priv };
-         // SAFETY: The caller provides a valid request with exclusive access to `ki_pos`.
-@@ -325,7 +354,7 @@ impl<T: MiscDevice> MiscdeviceVTable<T> {
-         // SAFETY: This is a valid `struct iov_iter` for reading.
-         let iov = unsafe { IovIterSource::from_raw(iter) };
- 
--        match T::write_iter(kiocb, iov) {
-+        match T::write_iter(misc, kiocb, iov) {
-             Ok(res) => res as isize,
-             Err(err) => err.to_errno() as isize,
-         }
-@@ -350,19 +379,21 @@ unsafe fn borrow_file<'a>(
- 
-     /// # Safety
-     ///
--    /// `mfile` must be a file opened by `Self::open` and `vma` must be a VMA being initialized
--    /// for that file.
-+    /// `mfile` must be a file opened by `Self::open` for `reg_desc` and `vma` must be a VMA
-+    /// being initialized for that file.
-     unsafe extern "C" fn mmap(
--        _reg_desc: *mut bindings::miscdevice,
-+        reg_desc: *mut bindings::miscdevice,
-         mfile: *mut bindings::misc_file,
-         vma: *mut bindings::vm_area_struct,
-     ) -> c_int {
-+        // SAFETY: The misc core keeps the registration alive for this callback.
-+        let misc = unsafe { MiscDeviceRegistration::from_raw(reg_desc) };
-         // SAFETY: `mmap` runs between `open` and `close` and does not use `fdget_pos`.
--        let (device, file) = unsafe { Self::borrow_file(mfile) };
-+        let (data, file) = unsafe { Self::borrow_file(mfile) };
-         // SAFETY: The caller provides a vma that is undergoing initial VMA setup.
-         let area = unsafe { VmaNew::from_raw(vma) };
- 
--        match T::mmap(device, file, area) {
-+        match T::mmap(misc, data, file, area) {
-             Ok(()) => 0,
-             Err(err) => err.to_errno(),
-         }
-@@ -370,17 +401,19 @@ unsafe fn borrow_file<'a>(
- 
-     /// # Safety
-     ///
--    /// `mfile` must be a valid file opened by `Self::open`.
-+    /// `mfile` must be a valid file opened by `Self::open` for `reg_desc`.
-     unsafe extern "C" fn ioctl(
--        _reg_desc: *mut bindings::miscdevice,
-+        reg_desc: *mut bindings::miscdevice,
-         mfile: *mut bindings::misc_file,
-         cmd: c_uint,
-         arg: c_ulong,
-     ) -> c_long {
-+        // SAFETY: The misc core keeps the registration alive for this callback.
-+        let misc = unsafe { MiscDeviceRegistration::from_raw(reg_desc) };
-         // SAFETY: `ioctl` runs between `open` and `close` and does not use `fdget_pos`.
--        let (device, file) = unsafe { Self::borrow_file(mfile) };
-+        let (data, file) = unsafe { Self::borrow_file(mfile) };
- 
--        match T::ioctl(device, file, cmd, arg) {
-+        match T::ioctl(misc, data, file, cmd, arg) {
-             Ok(ret) => ret as c_long,
-             Err(err) => err.to_errno() as c_long,
-         }
-@@ -388,18 +421,20 @@ unsafe fn borrow_file<'a>(
- 
-     /// # Safety
-     ///
--    /// `mfile` must be a valid file opened by `Self::open`.
-+    /// `mfile` must be a valid file opened by `Self::open` for `reg_desc`.
-     #[cfg(CONFIG_COMPAT)]
-     unsafe extern "C" fn compat_ioctl(
--        _reg_desc: *mut bindings::miscdevice,
-+        reg_desc: *mut bindings::miscdevice,
-         mfile: *mut bindings::misc_file,
-         cmd: c_uint,
-         arg: c_ulong,
-     ) -> c_long {
-+        // SAFETY: The misc core keeps the registration alive for this callback.
-+        let misc = unsafe { MiscDeviceRegistration::from_raw(reg_desc) };
-         // SAFETY: `compat_ioctl` runs between `open` and `close` and does not use `fdget_pos`.
--        let (device, file) = unsafe { Self::borrow_file(mfile) };
-+        let (data, file) = unsafe { Self::borrow_file(mfile) };
- 
--        match T::compat_ioctl(device, file, cmd, arg) {
-+        match T::compat_ioctl(misc, data, file, cmd, arg) {
-             Ok(ret) => ret as c_long,
-             Err(err) => err.to_errno() as c_long,
-         }
-@@ -407,20 +442,22 @@ unsafe fn borrow_file<'a>(
- 
-     /// # Safety
-     ///
--    /// - `mfile` must be a valid file opened by `Self::open`.
-+    /// - `mfile` must be a valid file opened by `Self::open` for `reg_desc`.
-     /// - `seq_file` must be a valid `struct seq_file` that we can write to.
-     unsafe extern "C" fn show_fdinfo(
--        _reg_desc: *mut bindings::miscdevice,
-+        reg_desc: *mut bindings::miscdevice,
-         mfile: *mut bindings::misc_file,
-         seq_file: *mut bindings::seq_file,
-     ) {
-+        // SAFETY: The misc core keeps the registration alive for this callback.
-+        let misc = unsafe { MiscDeviceRegistration::from_raw(reg_desc) };
-         // SAFETY: `show_fdinfo` runs between `open` and `close` and does not use `fdget_pos`.
--        let (device, file) = unsafe { Self::borrow_file(mfile) };
-+        let (data, file) = unsafe { Self::borrow_file(mfile) };
-         // SAFETY: The caller ensures that the pointer is valid and exclusive for the duration in
-         // which this method is called.
-         let m = unsafe { SeqFile::from_raw(seq_file) };
- 
--        T::show_fdinfo(device, m, file);
-+        T::show_fdinfo(misc, data, m, file);
-     }
- 
-     const VTABLE: bindings::misc_ops = bindings::misc_ops {
 diff --git a/samples/rust/rust_misc_device.rs b/samples/rust/rust_misc_device.rs
-index f5b2b00b933a..c514daee188f 100644
+index f77fe27252b3..2a999892bd20 100644
 --- a/samples/rust/rust_misc_device.rs
 +++ b/samples/rust/rust_misc_device.rs
-@@ -186,7 +186,7 @@ struct RustMiscDeviceFile {
- impl MiscDevice for RustMiscDevice {
-     type File = Pin<KBox<RustMiscDeviceFile>>;
+@@ -144,7 +144,7 @@
+ #[pin_data]
+ struct RustMiscDeviceModule {
+     #[pin]
+-    _miscdev: MiscDeviceRegistration<RustMiscDevice>,
++    _miscdev: MiscDeviceRegistration<'static, RustMiscDevice>,
+ }
  
--    fn open(_file: &File, misc: &MiscDeviceRegistration<Self>) -> Result<Self::File> {
-+    fn open(misc: &MiscDeviceRegistration<Self>, _file: &File) -> Result<Self::File> {
+ impl kernel::InPlaceModule for RustMiscDeviceModule {
+@@ -184,7 +184,10 @@ struct RustMiscDeviceFile {
+ impl MiscDevice for RustMiscDevice {
+     type File<'a> = Pin<KBox<RustMiscDeviceFile>>;
+ 
+-    fn open<'a>(misc: &'a MiscDeviceRegistration<Self>, _file: &File) -> Result<Self::File<'a>> {
++    fn open<'a>(
++        misc: &'a MiscDeviceRegistration<'_, Self>,
++        _file: &File,
++    ) -> Result<Self::File<'a>> {
          let dev = ARef::from(misc.device());
  
          dev_info!(dev, "Opening Rust Misc Device Sample\n");
-@@ -205,7 +205,11 @@ fn open(_file: &File, misc: &MiscDeviceRegistration<Self>) -> Result<Self::File>
-         )
+@@ -204,7 +207,7 @@ fn open<'a>(misc: &'a MiscDeviceRegistration<Self>, _file: &File) -> Result<Self
      }
  
--    fn read_iter(mut kiocb: Kiocb<'_, Self::File>, iov: &mut IovIterDest<'_>) -> Result<usize> {
-+    fn read_iter(
-+        _misc: &MiscDeviceRegistration<Self>,
-+        mut kiocb: Kiocb<'_, Self::File>,
-+        iov: &mut IovIterDest<'_>,
-+    ) -> Result<usize> {
-         let me = kiocb.file();
-         dev_info!(me.dev, "Reading from Rust Misc Device Sample\n");
- 
-@@ -216,7 +220,11 @@ fn read_iter(mut kiocb: Kiocb<'_, Self::File>, iov: &mut IovIterDest<'_>) -> Res
-         Ok(read)
+     fn read_iter<'a>(
+-        _misc: &MiscDeviceRegistration<Self>,
++        _misc: &MiscDeviceRegistration<'_, Self>,
+         mut kiocb: Kiocb<'_, Self::File<'a>>,
+         iov: &mut IovIterDest<'_>,
+     ) -> Result<usize>
+@@ -222,7 +225,7 @@ fn read_iter<'a>(
      }
  
--    fn write_iter(mut kiocb: Kiocb<'_, Self::File>, iov: &mut IovIterSource<'_>) -> Result<usize> {
-+    fn write_iter(
-+        _misc: &MiscDeviceRegistration<Self>,
-+        mut kiocb: Kiocb<'_, Self::File>,
-+        iov: &mut IovIterSource<'_>,
-+    ) -> Result<usize> {
-         let me = kiocb.file();
-         dev_info!(me.dev, "Writing to Rust Misc Device Sample\n");
- 
-@@ -232,7 +240,13 @@ fn write_iter(mut kiocb: Kiocb<'_, Self::File>, iov: &mut IovIterSource<'_>) ->
-         Ok(len)
+     fn write_iter<'a>(
+-        _misc: &MiscDeviceRegistration<Self>,
++        _misc: &MiscDeviceRegistration<'_, Self>,
+         mut kiocb: Kiocb<'_, Self::File<'a>>,
+         iov: &mut IovIterSource<'_>,
+     ) -> Result<usize>
+@@ -245,7 +248,7 @@ fn write_iter<'a>(
      }
  
--    fn ioctl(me: Pin<&RustMiscDeviceFile>, _file: &File, cmd: u32, arg: usize) -> Result<isize> {
-+    fn ioctl(
-+        _misc: &MiscDeviceRegistration<Self>,
-+        me: Pin<&RustMiscDeviceFile>,
-+        _file: &File,
-+        cmd: u32,
-+        arg: usize,
-+    ) -> Result<isize> {
-         dev_info!(me.dev, "IOCTLing Rust Misc Device Sample\n");
- 
-         // Treat the ioctl argument as a user pointer.
+     fn ioctl<'a>(
+-        _misc: &MiscDeviceRegistration<Self>,
++        _misc: &MiscDeviceRegistration<'_, Self>,
+         me: Pin<&RustMiscDeviceFile>,
+         _file: &File,
+         cmd: u32,
 -- 
 2.56.1
 
