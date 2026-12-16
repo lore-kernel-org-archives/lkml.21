@@ -1,45 +1,64 @@
 Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797434001;
-	b=mk4F0zvmThjLybeuZPwlDJi+mtaDxFyXkKmW4tGUWQdZuDDue/YS/uckqn8QYSTMnm3P
-	 DY6EkvMsCVZ6abbIOAOiHejz3qUb933mkb6LCEegQwqtpHwA07VzLzn/ejXMKCrwC6vOi
-	 JPzV/J6XHBWz4avZKlCiZ4gUDmHJS3IOIfSoomCRajGL5gEfkcjjTD5tE6+umxu6tThxK
-	 dojKOBoaAin7c3O+GQtY83hbsj/srGWNtQT2haKf9XrXzkXQuJ+KG+XxTuE3DMQyuSr10
-	 Dzi3GlmJoDVqiCBfcCQG/dz3b/+MCPWZ8EM/qrP60zBzyPBKBB4qg2QRywafmoSdsUg==
+	t=1797434025;
+	b=IAxuKWiywshj25Nd3UPGuWumW2E4jvbIVVPMq4fvPLs32s1kHiUmHLumH18vaQkEPDdA
+	 0TTublpH8wYSKIymnAtvYxf+6YYJ1/xiI+r0Oflqy4UZztCR0MxJZnRYjN/tpujBuQ/Ia
+	 KNL6JT0Pz/IX/pF+Eq6H6PbceF4m3cQvZiSqk8qopLLu1XeNu24eHmnyA62oK6M1Z3u0t
+	 uqZ9kfT1u9f7JEYt/6rubyq3JJmBhj3sGlFKcId08iOWEq0JFlfwqHhJR2l+f9Forbpre
+	 rh0HOVPFB3BfAj4nRo7S5/FPwDhqQiM5+d2GtQc7MPCkfR4HOJ0X/z5s2DmeWGZaDbA==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797434001;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer;
-	bh=4S61gMDZGHIzJr5Q4gDjQgjQ/JWaJ9zfTbNr+R5/H44=;
-	b=JDvXzf6BBPfJ8O7nnUscDHxYtpIJCGpnZlymRaP8lj8o/XvoC3QjDoM/0IOtvci6bqd7
-	 p04na6dBI8QmXJL/7XCLrWR98qXQ7/Q48hfCoj6RuCQNI1xR/5n2G28FOCiOkjlJX4mDr
-	 61d8qcVAobvkne9vCAIQ+1ag0GyVM1Bcil3UAGM0zcs8xllf6Kn7+qzTNUgNWABaJ4KGH
-	 RKGrNBEShtmr8ejFw3tpIlI2/S2jm3/keIZEWdn4RgWHnPxxqrQYjGhDp4uFgUz5hYE9H
-	 2szsxj9REuEsf53TAXk+4NFdaz1V+HJNxidVg51Ono4bQdFd5QV2HN2pQK7czV2y+Nw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797434025;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=FRkcJz8UKt8d52wQI7oQ+DZahTjd7HcUSWEVL5iOLDQ=;
+	b=gyDK65uMyfWLL1h3zMjYdyUneF6ia+kxiyViQjNko4smpzsPeuYTLbnhe+a6LE1QWOM0
+	 neQBjZ1UDf1Z4CD1onf3RIaPX5A+rPlpRx6uodJSgyjajUn4bAnOqql/E3++o/KxN5OCN
+	 FiwX/Amzt97x0SYDEOxNLaFxwBCTxr74tIbb3CwjwRLBZCYJli0xLCYKRdh4L+Ty7Ep8q
+	 G6J5KGAaQXnBtPkI0veKs3EcHCPRfBP5Y3hinsh6jg16zYnRxgITr4qUHjCWpEPh+Y+d5
+	 94y3smRwCW0n8mAgQjhVvu74uznBXtLkYMIHG38xlDRozQXyyixIor+U72e/ucBwd6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iid8EVPQ;
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZL7N95K;
 	arc=none smtp.remote-ip=100.103.45.18
 Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 2228D606A31D;
-	Wed, 16 Dec 2026 15:13:21 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 824B0606A31D;
+	Wed, 16 Dec 2026 15:13:45 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=iid8EVPQ
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 334661F00936;
-	Wed, 16 Dec 2026 15:13:19 +0000 (UTC)
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=TZL7N95K
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id C00B91F0156C;
+	Wed, 16 Dec 2026 15:13:42 +0000 (UTC)
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797434001;
-	bh=4S61gMDZGHIzJr5Q4gDjQgjQ/JWaJ9zfTbNr+R5/H44=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=iid8EVPQ4C+4HzdfqXbVaVt4EmW+IdL2g2GAS/YrZA9EqYcvcFcZ0i+TV/6tsIVKT
-	 2Hz0rJuopA0GS2h6ptISf1izFkeqcaJAyRIK3/skyXKV5D4GXhNYdLvmLPJPYftoPT
-	 eQ30RvwdlUAVQbpjHAlgaidk4m4MhA7pAI5uAz6lw3FrkwXTTLfyxfnWzKIOEdO14N
-	 ysvvKep9H3bx1C6dp/R4jPmcUQ0UTvesq3cxlWWZ+ASfHG1O2cAO1zcrwRtzrt41p5
-	 z7zvcBOvZ+0o7NIBnoHMR2AdpCk1Rc8UmLl0BhPoDg0+ybmR2IJXg/DVoXzWybeqx7
-	 APofkDSUNQOAw==
+	s=k20260515; t=1797434025;
+	bh=FRkcJz8UKt8d52wQI7oQ+DZahTjd7HcUSWEVL5iOLDQ=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=TZL7N95KJTspLmbsRxDKCLtg6ptXHoqHP8NSS5/8CtaIJk8iBOw48j4hO8dioXA+c
+	 pQeKazWW/LHZdsqzDKQzINqSmyfDtZ9k1CkJ6j3ZKHTRrWocfZhAQ4gJlJ701JFhS8
+	 v8UGhT0X2MEagdlfNVEK3oGN5+3EJZy21u86A7QjOFyt+Kou3ebBvL4NB7ZV+hMYE2
+	 wyxKHS//WSOnlVRYoIRSQaUrXBjHnVWBkIc02iGJO0kAvS2Vj6sLTvLA4brfwOBOTv
+	 i6vJzN4dnetl1GC68KvjBTKVPPJfl83hIahFn+/yO4XyyOs68jcdgYfF00oUZzOtl4
+	 t64p7E1QD0CXg==
+Date: Wed, 16 Dec 2026 23:13:40 +0800
+From: Tzung-Bi Shih <tzungbi@kernel.org>
+To: Johan Hovold <johan@kernel.org>
+Cc: Danilo Krummrich <dakr@kernel.org>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	"Rafael J. Wysocki" <rafael@kernel.org>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Randy Dunlap <rdunlap@infradead.org>,
+	Bartosz Golaszewski <brgl@kernel.org>,
+	Linus Walleij <linusw@kernel.org>,
+	Philipp Zabel <p.zabel@pengutronix.de>, driver-core@lists.linux.dev,
+	linux-kernel@vger.kernel.org, linux-gpio@vger.kernel.org,
+	Laurent Pinchart <laurent.pinchart@ideasonboard.com>,
+	Jason Gunthorpe <jgg@nvidia.com>
+Subject: Re: [PATCH v17 0/4] drivers/base: Introduce revocable
+Message-ID: <ayKqpChUiPuq5_1e@tzungbi-laptop>
+References: <20261207033612.161242-1-tzungbi@kernel.org>
+ <DNJX5S13KZMP.14QF81CT8YGMG@kernel.org>
+ <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,45 +68,47 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH 2/6] dt-bindings: display: panel: novatek,nt36536: Add
- CSOT XN251
-From: Krzysztof Kozlowski <krzk@kernel.org>
-To: Maksym Holovach <nergzd@nergzd723.xyz>
-Cc: Bjorn Andersson <andersson@kernel.org>, 
- Konrad Dybcio <konradybcio@kernel.org>, Abel Vesa <abelvesa@kernel.org>, 
- Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>, 
- Conor Dooley <conor+dt@kernel.org>, 
- Neil Armstrong <neil.armstrong@linaro.org>, 
- Jessica Zhang <jesszhan0024@gmail.com>, 
- Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, 
- Maxime Ripard <mripard@kernel.org>, Thomas Zimmermann <tzimmermann@suse.de>, 
- David Airlie <airlied@gmail.com>, Simona Vetter <simona@ffwll.ch>, 
- Pengyu Luo <mitltlatltl@gmail.com>, Markuss Broks <markuss.broks@gmail.com>, 
- linux-arm-msm@vger.kernel.org, devicetree@vger.kernel.org, 
- dri-devel@lists.freedesktop.org, linux-kernel@vger.kernel.org, 
- Krzysztof Kozlowski <krzk@kernel.org>
-In-Reply-To: <20261216-iceland-upstream-v1-2-2476ee171ea2@nergzd723.xyz>
-References: <20261216-iceland-upstream-v1-0-2476ee171ea2@nergzd723.xyz>
- <20261216-iceland-upstream-v1-2-2476ee171ea2@nergzd723.xyz>
-Date: Wed, 16 Dec 2026 16:13:17 +0100
-Message-Id: <179743399750.49586.14305500158939507683.b4-reply@b4>
-X-Mailer: b4 0.17-dev
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <ax-fTqnkq-EmLz3d@hovoldconsulting.com>
 
-On 2026-12-16 12:27 +0200, Maksym Holovach wrote:
-> Document the CSOT XN251, a 3392x2400 dual-link DSI LCD panel driven by
-> a Novatek NT36536, used in the OnePlus Pad 4.
+On Mon, Dec 14, 2026 at 08:48:30AM +0100, Johan Hovold wrote:
+> [ +CC: Laurent and Jason ]
 > 
-> Signed-off-by: Maksym Holovach <nergzd@nergzd723.xyz>
-> ---
->  Documentation/devicetree/bindings/display/panel/novatek,nt36536.yaml | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
+> On Sun, Dec 13, 2026 at 10:23:02PM +0100, Danilo Krummrich wrote:
+> > On Mon Dec 7, 2026 at 4:36 AM CET, Tzung-Bi Shih wrote:
+> > > Tzung-Bi Shih (4):
+> > >   revocable: Revocable resource management
+> > >   revocable: Add KUnit test cases
+> > >   gpio: Leverage revocable for accessing struct gpio_chip
+> > >   reset: Leverage revocable for accessing struct reset_controller_dev
+> > 
+> > I'd like to pick this for this cycle, Bartosz, Philipp I assume gpio and reset
+> > can go next cycle?
+> 
+> I don't think this is ready yet. The interface and implementation does
+> not have any Reviewed-by tags and the macros that change control flow
+> stand out a mile.
 
-Acked-by: Krzysztof Kozlowski <krzysztof.kozlowski@oss.qualcomm.com>
+Regarding the macros, they are optional convenience wrappers on top of
+revocable_try_access_with{,_scoped}() and make call sites shorter.
 
-Best regards,
-Krzysztof
+If those macros are a blocker, I'm happy to drop them and keep only
+revocable_try_access_with{,_scoped}().
 
--- 
-Krzysztof Kozlowski <krzk@kernel.org>
+Also, Sashiko flagged some issues on v17 that I plan to fix.  Given we
+are approaching the merge window, would you prefer to pick v17's core
+patches as-is (and I'll send the planned changes as follow-ups), or
+should I address these along with any API feedback in v18 for the next
+cycle?
+
+> 
+> My concerns were mostly with the API and implementation, but I haven't
+> had time to look at the reworked interface since the revert.
+> 
+> Others had more fundamental issues with the idea, not sure if anything
+> has changed on that front since the updated interface. If the impression
+> was that this is not going to go anywhere, that may explain why people
+> haven't really paid attention to this yet.
+> 
+> Johan
