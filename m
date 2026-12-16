@@ -1,68 +1,47 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=192.198.163.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797407557;
-	b=v19/UM0ITaiEnJgzAj+yWQeI678Ki+5Sy1xGTpeViKDjqIchda7Z2l7WyanIsRTHSUtj
-	 8cvWo4/c+8AXFNcXszITh1+f6LVT1He+0tG4378X/SW4ZWuNiKRUo3l/rPi/wXeu0EdQn
-	 +/e+XyFLKo0mfnDEDqEM4oIMeydb2UZcYvbIZzFC0J/TuJ9G+A+k/LxMHXjX7JAB8OYuo
-	 NOTq0nu9cG9Sloqs5e/NMfN7VzjcIRrdO84sBzuqI7poZk9Rh1297sPdQ4xbj988R8Ig2
-	 hhtZnbejjCTluJcbq2mWBnoi6lPf412a/BWXbXskZwUMkV0eWk/0kHVLZAeBtDxT1Gw==
+	t=1797407608;
+	b=Am/9ITohy68tHV9S4r+ImE0iwZ3YswLy0WUg+h5qYfW2g+ej3MGKVhnaIOtivxQz6/xU
+	 ASBq4Zpem6I9d5CgyoZpg+OsZA16UNXCaodjvSEamWq8/EfF9ezeYHYUUv3qL9pwOdyds
+	 9Sy/eCB6Giy7AzMMJy51tnFdcGl7BsIz+VIycaznYlEejOVZAIz2okyqVBDwJI56fR0GX
+	 U4TW4h0U3MZ/jJ39vTONpNzd9mSPs/SrfvHGe3fzlP1N1ZgHwsiclTN3nve5eZgkAVWjW
+	 IXTEU2vJ4H2Ql5XuTy8L9RmK5uP1fEyq7z8Zk4y+YyeVobXdMqCgqnkyX+gqG+Gat1Q==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797407557;
-	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
-	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
-	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
-	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
-	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
-	bh=TN5d4rWjUniZ/XEQ47uH+TE9xEdPU40Znd81f9CwxTk=;
-	b=p/EJF+TYgQee7ZbhxIagkB1r8xe2OkIghuoviHJviwElx98QaAUoHEhoZEnuoIZo5P+f
-	 X9AS2B2T7327RlGdejDnuYErPCYw1cV5DiYwWRP6qqie63sm4I81JBaH+6lyL7Nq2Y/h/
-	 ILRe2ckne/Yk17DrbQKL/4AV2rnXadCl2ktGbeStVYBgpEBVCyKVRQaMLcGuNf1lF+3Xk
-	 LeKJLA5uax4W48BbBrMYFaTnB0FgTRCuYkjCcS/vr05CDJbHM3pdRWxEJK3usMWux2ONl
-	 cPq2NGVahGyj+uGecajhZcxVe+0+Xz0g6c8MExfL7/o2eiAz1iAhF4LhcC4DNEswrqg==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797407608;
+	h=Received:DKIM-Signature:Message-ID:Date:MIME-Version:User-Agent:
+	 Subject:To:Cc:References:From:Content-Language:Autocrypt:In-Reply-To:
+	 Content-Type:Content-Transfer-Encoding;
+	bh=CneDaIlOmSiJluJuJdWVxLctkyCqtrCXvn2dacS37/o=;
+	b=WyacIROERWBqkSj1vNgjBH/3OQ0PB61W9yTV3GZNcoDhV/PZleg+0VHknlwL6r6xu6u+
+	 bHcDTY0b6dQLad5ydA3u11PB1zuz2zU3mhrOH4xzqY5l2ognZukwyxrOv8C0rfn4dtJcl
+	 7uQBOfS0CawTX6eeDQ8k+3h/X8tzvvazl5sLWsMD8SsmZz2rSjseKnGLULTThH6vLa2CQ
+	 ZZcW530xRSfVhTpFajMXdoSIVhDFXv/mvBYbWWTAnQGdk8S6aXkvsIT2U/wxuz/J5rhZY
+	 5abKAbQc/vFk0SjgkSs2On1tmMhZgKqHnAJCgoe0/+AJTXf2qtxI9pd3cdGMveFSM+Q==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=linux.intel.com;
-	spf=pass smtp.mailfrom=linux.intel.com;
-	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PRS+k7pg;
-	arc=none smtp.remote-ip=192.198.163.18
-Received: from mgamail.intel.com (mgamail.intel.com [192.198.163.18])
-	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ennX3xWX;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 227F9606A31D;
-	Wed, 16 Dec 2026 07:52:37 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 227F9606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 9EA9E606A31D;
+	Wed, 16 Dec 2026 07:53:28 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=PRS+k7pg
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
-  t=1797407557; x=1828943557;
-  h=message-id:date:mime-version:cc:subject:to:references:
-   from:in-reply-to:content-transfer-encoding;
-  bh=TN5d4rWjUniZ/XEQ47uH+TE9xEdPU40Znd81f9CwxTk=;
-  b=PRS+k7pgi22cuw+YtGMslCmeO935LKTse5E1VwnLV9G6CJPl59U6DMub
-   vbovZLBSEL5uI8ZCplwveuPeV+3QdEte/Qw3ifhd++OlIj1jnKPmgFzkP
-   rRCOozJzaGx+ZKi+DyLLU6fgPtRNDNQm3Rn1Fzg1u+6dJ4WWvRtbAkj8x
-   vn/Ys/UmNwjxMR8GxlvYXmj14y5B0kn5JOYoJ3V0C8aUeNhawVhSl6P0P
-   x8rCSxvBxhLlBdQdD5kQCuxEHiiJCukTjtwoA82x7ZyG6NDNinWBzq3ED
-   zatyD65Pcd1SeKnHHpbFPOuZ4eNSsq/bMbt3eFsYBEQvL3jReNwHDgc8p
-   g==;
-X-CSE-ConnectionGUID: JrawhhdrR6i+EcYoV901Xw==
-X-CSE-MsgGUID: w68idJLwR8SOfdqE6F20Ew==
-X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6488561"
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="6488561"
-Received: from fmviesa013.fm.intel.com ([10.60.135.153])
-  by fmvoesa112.fm.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:52:36 -0800
-X-CSE-ConnectionGUID: 3tVLWOBZQ5KHY2owKsf1dQ==
-X-CSE-MsgGUID: hY+4dpm5QLyyCQfTnqmXGg==
-X-ExtLoop1: 1
-X-IronPort-AV: E=Sophos;i="6.29,106,1794902400"; 
-   d="scan'208";a="19258167"
-Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
-  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 23:52:34 -0800
-Message-ID: <cbcb6434-38d2-4492-a5b2-9a12919bef97@linux.intel.com>
-Date: Wed, 16 Dec 2026 15:52:32 +0800
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ennX3xWX
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id ABDE51F00936;
+	Wed, 16 Dec 2026 07:53:23 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797407608;
+	bh=CneDaIlOmSiJluJuJdWVxLctkyCqtrCXvn2dacS37/o=;
+	h=Date:Subject:To:Cc:References:From:In-Reply-To;
+	b=ennX3xWXA4PLr/fH/jxZ0h9fyQ1jclQbGu18M9jmmZcqFg+HIFXoPvR9wXQ4RV3Tr
+	 oDMCwYHIGMlCU9wP4awUctM1BY+mot97QPorrsHwFN5Lu8MFa9SmA79AyTbfhMZNUE
+	 GYjWlNwiMKpsDQkFtK7zgP9ifuR3sq+WB9VjI69MheA9OjneigVM+9XR5tIYVYF2qE
+	 XB/iAF5Hot+rF0Gzxy0b0m9e92h+qlYsWkd5kAvy7rbBojuyPdL6utvLg9wayONT7K
+	 sZVy+CY8hzB6/xX/il7xS4K0CY88+lWYVmy3JEUk9NlAfuNU08ZAgkTtRulUbOFq7j
+	 /B721HS4Ya8Vw==
+Message-ID: <5f2b147d-fbde-44a1-a91d-4cf66d15adba@kernel.org>
+Date: Wed, 16 Dec 2026 08:53:21 +0100
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -73,69 +52,82 @@ List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
 User-Agent: Mozilla Thunderbird
-Cc: baolu.lu@linux.intel.com, Kevin Tian <kevin.tian@intel.com>,
- Peter Nouza <pe3cek@gmail.com>, Robin Murphy <robin.murphy@arm.com>,
- linux-kernel@vger.kernel.org, stable@vger.kernel.org
-Subject: Re: [PATCH 1/1] iommu/vt-d: Share RMRRs among functions of a root-bus
- PCI device
-To: iommu@lists.linux.dev
-References: <20261215053623.1221286-1-baolu.lu@linux.intel.com>
+Subject: Re: [PATCH] dt-bindings: serial: Add compatible for Qualcomm SA7255P
+ SoC
+To: Ninad Naik <ninad.naik@oss.qualcomm.com>,
+ Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+ Jiri Slaby <jirislaby@kernel.org>, Rob Herring <robh@kernel.org>,
+ Krzysztof Kozlowski <krzk+dt@kernel.org>, Conor Dooley
+ <conor+dt@kernel.org>, Praveen Talari <praveen.talari@oss.qualcomm.com>
+Cc: linux-arm-msm@vger.kernel.org, linux-kernel@vger.kernel.org,
+ linux-serial@vger.kernel.org, devicetree@vger.kernel.org,
+ Yadu M G <yadu.mg@oss.qualcomm.com>
+References: <bc885a8fb12af6c337159f68e8e1e4d22e8774b9.1797397676.git.ninad.naik@oss.qualcomm.com>
+From: Krzysztof Kozlowski <krzk@kernel.org>
 Content-Language: en-US
-From: Baolu Lu <baolu.lu@linux.intel.com>
-In-Reply-To: <20261215053623.1221286-1-baolu.lu@linux.intel.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
+Autocrypt: addr=krzk@kernel.org; keydata=
+ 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
+In-Reply-To: <bc885a8fb12af6c337159f68e8e1e4d22e8774b9.1797397676.git.ninad.naik@oss.qualcomm.com>
+Content-Type: text/plain; charset=UTF-8
 Content-Transfer-Encoding: 7bit
 
-On 12/15/2026 1:36 PM, Lu Baolu wrote:
-> On an HP ProLiant MicroServer Gen8, slot 00:1f is a multi-function
-> device on the root bus with only two functions, both conventional PCI
-> functions without a PCIe or ACS capability:
+On 16/12/2026 08:48, Ninad Naik wrote:
+> From: Yadu M G <yadu.mg@oss.qualcomm.com>
 > 
->    pci 0000:00:1f.0: [8086:1c54] type 00 class 0x060100 conventional PCI endpoint
->    pci 0000:00:1f.2: [8086:1c02] type 00 class 0x010601 conventional PCI endpoint
->    pci 0000:00:1f.0: Adding to iommu group 10
->    pci 0000:00:1f.2: Adding to iommu group 10
-> 
-> The ISA bridge (00:1f.0) and the AHCI controller (00:1f.2) are therefore
-> not isolated from each other and share IOMMU group 10 and its default
-> DMA domain. The firmware declares an RMRR (0xf1f7e000-0xf1f94fff) whose
-> device scope lists only 00:1f.2.
-> 
-> The default DMA domain is initialized by iommu_dma_init_domain() for
-> the first device of the group, 00:1f.0, and only that device's reserved
-> regions are carved out of the IOVA space. As a result, the RMRR range
-> stays allocatable although it is identity mapped in the domain. AHCI
-> then gets IOVAs inside the RMRR, which shows up as
-> 
->    DMAR: ERROR: DMA PTE for vPFN 0xf1f80 already set (to f1f80003 not 167119001)
-> 
-> on older kernels, and as failed FPDMA commands with "Emask 0x40
-> (internal error)" on newer ones, with silent data corruption under
-> write load in both cases.
-> 
-> intel_iommu_get_resv_regions() already reports RMRRs for every device
-> downstream of a PCI bridge. Do the same for the functions of a
-> multi-function device on the root bus that share an IOMMU group, and
-> hence the default domain, so that whichever function initializes the
-> domain reserves the RMRR. Compare the IOMMU groups rather than test
-> ACS as pci_device_group() does, since ACS quirks may sleep and the RMRR
-> scopes are walked under rcu_read_lock().
-> 
-> This covers devices present at boot, where bus_iommu_probe() adds all
-> group members before setting up the default domain. Handling
-> late-joining devices dynamically attaching to an already initialized
-> domain will be addressed separately in the core.
-> 
-> Fixes: c588072bba6b ("iommu/vt-d: Convert intel iommu driver to the iommu ops")
-> Cc:stable@vger.kernel.org
-> Reported-by: Peter Nouza<pe3cek@gmail.com>
-> Closes:https://lore.kernel.org/r/ 
-> CAGvcwsDdKSZe0reeuT0eQabaSbM6+KAfwFimxiqhvKrjD2nQeg@mail.gmail.com
-> Closes:https://bugzilla.kernel.org/show_bug.cgi?id=221713
-> Suggested-by: Robin Murphy<robin.murphy@arm.com>
-> Signed-off-by: Lu Baolu<baolu.lu@linux.intel.com>
-> ---
->   drivers/iommu/intel/iommu.c | 33 ++++++++++++++++++++++++++++++---
->   1 file changed, 30 insertions(+), 3 deletions(-)
+> Document QUP GENI UART controller on Qualcomm SA7255P SoC which is
 
-Queued for iommu/next.
+Here you explain briefly what is SA7255P, especially that "git grep -i
+monaco," gives zero.
+
+> compatible with SA8255P controller.
+> 
+> Signed-off-by: Yadu M G <yadu.mg@oss.qualcomm.com>
+> Signed-off-by: Ninad Naik <ninad.naik@oss.qualcomm.com>
+> ---
+> SA7255P is the GearVM variant of the Qualcomm Monaco automotive SoC,
+> where firmware manages the platform resources over SCMI.
+
+
+Best regards,
+Krzysztof
