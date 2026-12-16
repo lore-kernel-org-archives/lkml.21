@@ -1,99 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.54
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=95.215.58.219
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
 	t=1797386350;
-	b=fzDmagvja82m2B+RK7/C05MHyRvfdwKFL2FiTSTGXicFvmG0VYhdMZKqof2Wd/THlkW1
-	 W7/07nZZJHN1fOT4bBLeqqr5yj9YjADWIxb6kNbWBwyZfXKr1XJ1egK4y6XTbNnuWvcKM
-	 gXa3kBnfm6yt1UPMu7eLYU3wpxE1lyqrUrkwW4zW7E9ammJ9Bphi12+ouLLe5HOPK54TW
-	 of9vZcqXxVtMdPgJ29T+IC62vnb9qJgR2tcVwuJvzQ9hRxTrSS42hThk3QDqDsd5yNc5U
-	 1HvxcUC8vLXLxR98ZiYxVpfhYmS5a2HIr07liTVmlZUklfEDpr419pbpLORIvO6kCow==
+	b=w3yK35eaXKMBrl/mOHG8HKd6PbjAqP/aEuU8JQbxHZ1OKBNnPkUa4XRhZSl8OJIic27N
+	 ZUCr0rtb68pnrGPGRgW4tG6dFJETqxiCwM98jSNU+CBfU0o6JyuEk6PwtrUbDAQ4L1eWn
+	 oAmbDaVFf028V5MtvtyTLz+gzuz2rXiuoAy5XD4FH0LhqiaCYfBY9AVDN1MI0mxUQZ9mn
+	 q1+QYhGrayrN/6mhUSqOKuBXxhq8lHzS5QSS/S9b9AYUqro2Jt/05ViO47cW4jQrcVFf8
+	 KyaSEBu4621MD0ZuZdIL//X5nur3e3jxl99Vs3M+CcTbnEa7dvRtONNR85Ywen/xfVw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
 	a=rsa-sha256; c=relaxed/relaxed; t=1797386350;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=x4VMLG5Md4g+Q5Fk0ArFBU4nNsXBwSqWE9p6F++iuIA=;
-	b=H8GtTg3QiYVK82PPnfDlTxlVHXQ+tbF8aOwrEV7gyNVbFtJsnJGV5MVw83llCJmT5rgC
-	 z9/7+s6xZweKQKnomRIuli4p+BEJibuzmGMGEaV3KcAqs8ULpCO0HwdJUIY0LJNQYrhCR
-	 4F2D3R7wTq4RphDgbOQEZo+4lkIM8sm0Es3y7OLh3oCBwVQmT3Vt0wmKrLdQZ+3w5RUQO
-	 VV9WXxLDYpYplbvbU0WOxAwfgM1Mah7Bv6A04w0eNTeGHR+4tY9Tcgql9/qgFRtZRuh8+
-	 +K70jJiEoQyK6XFW7LvCgEz4GojTmocDvhFS4UO27LSggXX6aqcaOC6yl7jPuXpMoQw==
+	h=DMARC-Filter:X-Envelope-To:DKIM-Signature:X-Envelope-To:Received:
+	 X-Mizu-Trace-ID:X-Migadu-Flow:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:References:
+	 In-Reply-To:To:Cc:X-Mailer;
+	bh=TmbXfo2MY8NDSp0kYsOhH25/POaoPhkEMbV+AUg63oI=;
+	b=aRWttRGWYDwT3+ghI1Ji0exX7oz2Rh6vMLYNXhG48BWHQOMku//et2EsZ5A7hwEGf3SE
+	 8sMx9sRZOybsWN1l7LKefrZon/ZrO+Mv0/2grfoKZcKURS/L9iSTQAKmGVWa3KeQ8sYdP
+	 D8CG/WlictrxcdxkMidx60YHdJZPHV32EblkaWeOpxIYUo4V53wSwUHmTL2f81lza81oj
+	 JifZVfjvP7KMH5a/YtV9gGHMwMJpsw3nJVP4gEGYhaNhdQ7OIOwv9hNvnhrJZaQZV6zD/
+	 EEa7hioYbNXWDyi9TzlGSfqjT30bQVaefxpFFJ5TzuSs9ht3PHQeSc2yDAQnOEvp+VQ==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=layalina.io;
-	spf=pass smtp.mailfrom=layalina.io;
-	dkim=pass header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KUOt8PbF;
-	arc=none smtp.remote-ip=209.85.221.54
-Received: from mail-wr1-f54.google.com (mail-wr1-f54.google.com [209.85.221.54])
+	dmarc=pass header.from=linux.dev;
+	spf=pass smtp.mailfrom=linux.dev;
+	dkim=pass header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=h7wmtol5;
+	arc=none smtp.remote-ip=95.215.58.219
+Received: from mta1.migadu.com (out-219.mta1.migadu.com [95.215.58.219])
 	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3C3E606A321
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:59:09 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3C3E606A321
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=layalina.io
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=layalina.io
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id F40C6606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 01:59:08 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org F40C6606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.dev
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.dev
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key, unprotected) header.d=layalina-io.20260707.gappssmtp.com header.i=@layalina-io.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=KUOt8PbF
-Received: by mail-wr1-f54.google.com with SMTP id ffacd0b85a97d-4cf418d85bbso868387f8f.2
-        for <linux-kernel@vger.kernel.org>; Tue, 15 Dec 2026 17:59:09 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=layalina-io.20260707.gappssmtp.com; s=20260707; t=1797386348; x=1797991148; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=x4VMLG5Md4g+Q5Fk0ArFBU4nNsXBwSqWE9p6F++iuIA=;
-        b=KUOt8PbFbtp2bL8aRY4bitFDCsAwb9CbF9en05Ri9PWFWVaarQSwvEaT85TpeJo31w
-         Nt1Oo5jFM8xdZFsKv/Y10zh/wxRVhhats0tFfhPJynuApdwiDf3uO0bHVZkXIHOJTKjD
-         Wc4Wv2IueKPcuvDKQqV5YzDLk7rrzhPp7Dob8S7r7N7mLbw7pPZdj4jgeRKa0NLoM6Yx
-         8y+KB//HA9xGC3f433059HaeEIAwCdBcOK0+5CoP+s6HrM9gN/xuWPgJdmjGC01oWJMm
-         ZvHyBeSz8YLDxTEY60iJAsdbkT4eknrBrbem6fxBMHGkbpPw7PI1L7g3pVcogRx5VWIL
-         rvlg==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797386348; x=1797991148;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=x4VMLG5Md4g+Q5Fk0ArFBU4nNsXBwSqWE9p6F++iuIA=;
-        b=i+pOvy9CjqrnTCofqpNNt/LiWFUd3Mn7x85JX8fdBpLaF3kkeo/gQ8LWnXbi0Qj9O7
-         KgSIOBXpMiC9l6+uzEMS3Yb9hSHXUNX87Xv+QxvrxDfWIiE5e6FnE+UFd0ct7nCJ5M1D
-         ibGDx34ktxQRIhsVFEY2oaVYSCyHIyDXzP6zJpL/Q6PmxsSWx7bbnG3AyU7nTmcbvV7R
-         v0CXHApXBwsa+MF7hqkfFcYUPWgV8aL7SZKMIfHwbDCqarDq1EHpipRS/+R3x76IEGhL
-         1wIw7qFQjcms4jJiOqBgdr8rmT26BHVwHwsFrRlz09pfEAuL0g5rSmunAsSikkcT/tdC
-         lRJA==
-X-Forwarded-Encrypted: i=1; AL+hErE4cAK0Q7H7j1yPYP0d9ccvkSJ0vyF+2HKd31nl97sLX16PpcAkuFPJq7syGuV8lqlYym1NaAD3rDZFuPs=@vger.kernel.org
-X-Gm-Message-State: AB4q+uHZtvVcFwR+Hfwi2UBZ8K6+3M78eDABsMTJD0TsNH9ROM7lg38h
-	bSD9wSR2TD1mB+iweavQB7wzPqfUL0tV/vL49NcMVBHXpviME3W1pgNNUTmw3A3foow=
-X-Gm-Gg: AZFdTZdDbqXmYFMnk/Ewso0wRiNaIXqWjyTnBc0zBsJDZbIIUb6mETSQhsUq79pmv9A
-	BWu1Bz87mFT8qFrZkjcTjZM2oW6eDcVfo8co2B+JOtgkk/uBD77tSf0ssuat2bDI8vXMOiS+wph
-	b1P7YtTmq8qPfvw3qovQZKNojq/QXFiSE4VlsotIHM1gzLOHaulgGm6ukUOyhbEdaWvKWBSmRZ2
-	g+02vlIasBxDSpO1GnuJf+bq0kLOQgciZeIYWM07gF9IX9FXZl9xZNtEKdWvgfGtQwxEEP/spbj
-	ZWSQG0qPAWf6jB+7zY8qpyjOpYSrZXX0/kzmt5U1N+mVephFeFJPQfr+Syw0rfZa7SOVhvv/rOI
-	s0dTDnYHoumWuGdmXkhJRVtAeCR3ZZsku3+E+UTNyAR26cSrk8LLOnD4KcaxTzbLjnHLgmglbuW
-	WwzkcVmj8lQ9aijf+AtatYr9y6RTy84WFWPkRy/wYegMKE3TnmMscfgfc3im7FxQOYSqiWLZ8e2
-	t+aMmNyS33bnJAoNTV2Kz1r3pwxKnkab3oakrXc9TCMOYR/eoOTmeVymbiqTtxtSsbeX+DT9BGW
-	6UFRKP3wsYv4zSMF4SP847sJlfNWAD4yjtSKTGZqGKLJzxkONs4LLlVFjcYUStnHxbGw2n4M53L
-	Cs8u6uh3VQoxUCZgbT2paEgf79g==
-X-Received: by 2002:a5d:5958:0:b0:4b3:e605:15d6 with SMTP id ffacd0b85a97d-4ea5ccbee1amr1158735f8f.55.1797386347560;
-        Tue, 15 Dec 2026 17:59:07 -0800 (PST)
-Received: from aerith (host86-135-109-125.range86-135.btcentralplus.com. [86.135.109.125])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5c7f2715sm2085490f8f.49.2026.12.15.17.59.05
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Tue, 15 Dec 2026 17:59:07 -0800 (PST)
-Date: Wed, 16 Dec 2026 01:59:04 +0000
-From: Qais Yousef <qyousef@layalina.io>
-To: Li kunyu <likunyu@open-hieco.net>
-Cc: Ingo Molnar <mingo@kernel.org>, Peter Zijlstra <peterz@infradead.org>, 
-	Vincent Guittot <vincent.guittot@linaro.org>, Christian Loehle <christian.loehle@arm.com>, 
-	Dietmar Eggemann <dietmar.eggemann@arm.com>, Steven Rostedt <rostedt@goodmis.org>, 
-	John Stultz <jstultz@google.com>, linux-kernel@vger.kernel.org, 
-	Kayra Cizmeci <kayracizmeci@gmail.com>
-Subject: Re: [PATCH v11 1/3] sched/uclamp: Use wrappers instead of open
- coding UCLAMP_FLAG_IDLE
-Message-ID: <ayHwV2UFWQWGsalP@aerith>
-References: <20261213084820.388080-1-qyousef@layalina.io>
- <20261213084820.388080-2-qyousef@layalina.io>
- <6ff464a2-e7b7-4e2c-8063-ab893c59969c@open-hieco.net>
+	dkim=pass (1024-bit key, unprotected) header.d=linux.dev header.i=@linux.dev header.a=rsa-sha256 header.s=key1 header.b=h7wmtol5
+X-Envelope-To: linux-kernel@vger.kernel.org
+DKIM-Signature: a=rsa-sha256; bh=r3TYCYPPhYipDXeTe+cgHEs152PxSkxG6QWcYUeXEVI=;
+ c=simple/simple; d=linux.dev;
+ h=from:to:subject:date:message-id:mime-version:content-type; s=key1;
+ t=1797386346; v=1; x=1797991146;
+ b=h7wmtol59xV8Z+45Kx9tG85dTuz0x/wBEp1pmgX5wZst5RHLpIhrH4ihmH/2YVT2OaZjVUbj
+ l/ahZMsl7DmNy7m89z5AcDa5up8A5YHE2I5CeWWuH3OEIbgDAUaF4O5gt3hHQbvu8IguaA+6La2
+ HigUCyEaZCbrkTFEA8jWhtKw=
+X-Envelope-To: linux-kernel@vger.kernel.org
+Received: by smtp.migadu.com with ESMTPS id 0f2264cd2c8e79cc;
+	Wed, 16 Dec 2026 01:59:06 +0000
+X-Mizu-Trace-ID: 0f2264cd2c8e79cc
+X-Migadu-Flow: FLOW_OUT
+From: Qiliang Yuan <qiliang.yuan@linux.dev>
+Date: Tue, 15 Dec 2026 20:58:48 -0500
+Subject: [PATCH v3 2/2] scsi: core: skip rcu_barrier() for hosts that never
+ ran error handling
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -103,82 +60,89 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=utf-8
-Content-Disposition: inline
-In-Reply-To: <6ff464a2-e7b7-4e2c-8063-ab893c59969c@open-hieco.net>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261215-feat-scsi-host-release-barrier-v3-2-f25d7211b71e@linux.dev>
+References: <20261215-feat-scsi-host-release-barrier-v3-0-f25d7211b71e@linux.dev>
+In-Reply-To: <20261215-feat-scsi-host-release-barrier-v3-0-f25d7211b71e@linux.dev>
+To: "James E.J. Bottomley" <James.Bottomley@HansenPartnership.com>, 
+ "Martin K. Petersen" <mkp@kernel.org>
+Cc: Bart Van Assche <bvanassche@acm.org>, linux-scsi@vger.kernel.org, 
+ linux-kernel@vger.kernel.org, Qiliang Yuan <qiliang.yuan@linux.dev>
+X-Mailer: b4 0.13.0
 
-On 12/14/26 13:34, Li kunyu wrote:
-> Hi Qais,
-> 
-> On 12/13/2026 4:48 PM, Qais Yousef wrote:
-> > We already have uclamp_rq_is_idle(), but it wasn't used everywhere.
-> > Replace open coding with the function and add new wrapper to set and
-> > clear the flag which enhances readability.
-> > 
-> > Reviewed-by: Kayra Cizmeci <kayracizmeci@gmail.com>
-> > Reviewed-by: Vincent Guittot <vincent.guittot@linaro.org>
-> > Reviewed-by: Christian Loehle <christian.loehle@arm.com>
-> > Signed-off-by: Qais Yousef <qyousef@layalina.io>
-> > ---
-> >  kernel/sched/core.c  | 14 +++++++-------
-> >  kernel/sched/sched.h | 10 ++++++++++
-> >  2 files changed, 17 insertions(+), 7 deletions(-)
-> > 
-> > diff --git a/kernel/sched/core.c b/kernel/sched/core.c
-> > index 4d6353082339c..0c4a04f62e7be 100644
-> > --- a/kernel/sched/core.c
-> > +++ b/kernel/sched/core.c
-> > @@ -1654,7 +1654,7 @@ uclamp_idle_value(struct rq *rq, enum uclamp_id clamp_id,
-> >  	 * max-clamp.
-> >  	 */
-> >  	if (clamp_id == UCLAMP_MAX) {
-> > -		rq->uclamp_flags |= UCLAMP_FLAG_IDLE;
-> > +		uclamp_rq_set_idle(rq);
-> >  		return clamp_value;
-> >  	}
-> >  
-> > @@ -1665,7 +1665,7 @@ static inline void uclamp_idle_reset(struct rq *rq, enum uclamp_id clamp_id,
-> >  				     unsigned int clamp_value)
-> >  {
-> >  	/* Reset max-clamp retention only on idle exit */
-> > -	if (!(rq->uclamp_flags & UCLAMP_FLAG_IDLE))
-> > +	if (!uclamp_rq_is_idle(rq))
-> >  		return;
-> >  
-> >  	uclamp_rq_set(rq, clamp_id, clamp_value);
-> > @@ -1918,8 +1918,8 @@ static inline void uclamp_rq_inc(struct rq *rq, struct task_struct *p, int flags
-> >  		uclamp_rq_inc_id(rq, p, clamp_id);
-> >  
-> >  	/* Reset clamp idle holding when there is one RUNNABLE task */
-> > -	if (rq->uclamp_flags & UCLAMP_FLAG_IDLE)
-> > -		rq->uclamp_flags &= ~UCLAMP_FLAG_IDLE;
-> > +	if (uclamp_rq_is_idle(rq))
-> > +		uclamp_rq_clear_idle(rq);
-> >  }
-> >  
-> >  static inline void uclamp_rq_dec(struct rq *rq, struct task_struct *p)
-> > @@ -1958,8 +1958,8 @@ static inline void uclamp_rq_reinc_id(struct rq *rq, struct task_struct *p,
-> >  	 * Make sure to clear the idle flag if we've transiently reached 0
-> >  	 * active tasks on rq.
-> >  	 */
-> > -	if (clamp_id == UCLAMP_MAX && (rq->uclamp_flags & UCLAMP_FLAG_IDLE))
-> > -		rq->uclamp_flags &= ~UCLAMP_FLAG_IDLE;
-> > +	if (clamp_id == UCLAMP_MAX && uclamp_rq_is_idle(rq))
-> > +		uclamp_rq_clear_idle(rq);
-> >  }
-> >  
-> >  static inline void
-> > @@ -2150,7 +2150,7 @@ static void __init init_uclamp_rq(struct rq *rq)
-> >  		};
-> >  	}
-> >  
-> > -	rq->uclamp_flags = UCLAMP_FLAG_IDLE;
-> > +	uclamp_rq_set_idle(rq);
-> >  }
-> 
-> I tested this patch on a Hygon 7447v CPU (Model 7, 384 logical cores), and
-> everything worked as expected.
-> 
-> Tested-by: Li kunyu <likunyu@open-hieco.net>
+scsi_eh_scmd_add() bumps host_failed from an RCU callback, and
+scsi_host_dev_release() calls rcu_barrier() so that no such callback
+still runs when the host is freed.
 
-Thanks for testing.
+The barrier runs for every host, although only hosts that had a
+command go through error handling have queued a callback. It costs
+an RCU grace period in the context that drops the last reference,
+such as an iSCSI logout, a virtio-scsi or USB storage unplug, or
+scsi_debug add_host writes.
+
+Record in scsi_eh_scmd_add() that a callback was queued and call
+rcu_barrier() only for such hosts.
+
+Removing scsi_debug hosts by writing a negative count to add_host (40
+single-host and 5 sixteen-host removals per round) on a 32 vCPU VM,
+three rounds alternating both kernels, wall time per write (median of
+the round means, min-max in parentheses):
+
+  hosts per write  before (ms)          after (ms)           change
+                1   48.4 (46.6-51.7)    33.2 (33.1-33.9)      -31%
+               16  581.7 (467.8-595.1)  389.6 (386.7-423.2)   -33%
+
+Signed-off-by: Qiliang Yuan <qiliang.yuan@linux.dev>
+---
+ drivers/scsi/hosts.c      | 5 +++--
+ drivers/scsi/scsi_error.c | 1 +
+ include/scsi/scsi_host.h  | 3 +++
+ 3 files changed, 7 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/scsi/hosts.c b/drivers/scsi/hosts.c
+index e8361ba655644..04442e7bb6c27 100644
+--- a/drivers/scsi/hosts.c
++++ b/drivers/scsi/hosts.c
+@@ -355,8 +355,9 @@ static void scsi_host_dev_release(struct device *dev)
+ 	enum scsi_host_state state = scsi_get_host_state(shost);
+ 	struct device *parent = dev->parent;
+ 
+-	/* Wait for functions invoked through call_rcu(&scmd->rcu, ...) */
+-	rcu_barrier();
++	/* Wait for functions invoked through call_rcu_hurry(&scmd->rcu, ...) */
++	if (context_unsafe(shost->eh_rcu_queued))
++		rcu_barrier();
+ 
+ 	cancel_work_sync(&shost->eh_work);
+ 	if (shost->tmf_work_q)
+diff --git a/drivers/scsi/scsi_error.c b/drivers/scsi/scsi_error.c
+index 5fc78210f0fa8..02c11d4e16aaf 100644
+--- a/drivers/scsi/scsi_error.c
++++ b/drivers/scsi/scsi_error.c
+@@ -342,6 +342,7 @@ void scsi_eh_scmd_add(struct scsi_cmnd *scmd)
+ 
+ 	scsi_eh_reset(scmd);
+ 	list_add_tail(&scmd->eh_entry, &shost->eh_cmd_q);
++	shost->eh_rcu_queued = true;
+ 	spin_unlock_irqrestore(&shost->host_lock, flags);
+ 	/*
+ 	 * Ensure that all tasks observe the host state change before the
+diff --git a/include/scsi/scsi_host.h b/include/scsi/scsi_host.h
+index daaf1247673ff..71056336aa5c3 100644
+--- a/include/scsi/scsi_host.h
++++ b/include/scsi/scsi_host.h
+@@ -667,6 +667,9 @@ struct Scsi_Host {
+ 	/* Don't resume host in EH */
+ 	bool eh_noresume;
+ 
++	/* scsi_eh_scmd_add() queued an RCU callback */
++	bool eh_rcu_queued __guarded_by(host_lock);
++
+ 	unsigned active_mode:2;
+ 
+ 	/*
+
+-- 
+2.43.0
+
