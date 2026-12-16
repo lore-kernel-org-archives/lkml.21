@@ -1,56 +1,109 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=195.135.223.130
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797435453;
-	b=IXI4ennJzJZJ7GyFgD0L2cSUhFvRDeNbZAroEYo6kbVfoRO6WmsrW+Pnz0CWt7vu3DAp
-	 hkn8MoxVxIwDWD2ACffjJsQBaKLoZV2Vk7CT608F3ryvwyS5qPGoyFqn5zUA7aHvF4Nby
-	 FtPeBp1N1h+VqA3g27ncqU65KUDivaWKw262OfTl2PE2sOhIF4kkcljf2yTLGWj8GfpY1
-	 5K1qCGOWUUx+3gjGuUGeettGVPAvH7qDI3m45moC7pi/0cmkHntbOli2qNDYlOStQ0Ut7
-	 RNch5fJdyL0E1t6IsWrDCiZ8sJOUIBTx53bsJw77s9Yk3v1CJ46ba/PYzPJGH5WrFQg==
+	t=1797435476;
+	b=vim6XPIMla835tS/OClFIqizyRKCvqSqkrFkoj2NREuwXQoaK9UEc0N0NU1XzEsc1B6g
+	 s7TOFB8szSaJIBSw3jGq1maGD5cgUlZR1kLpAZ5qEScmU+HYciER53AVPWH+yXbXUn2uH
+	 ZFzx33SYRFsEVWboqf3WRJocZ+xmF5Oj7AD0wwuMeLqKNKmNgNkzZlyFWU6W4U3i0H09O
+	 NndsjISbdruMJqpGOuU1ApfCfcL28X5rHeNu6/Vn72EAZzxbzHRDOCPzDOccV57g+M25t
+	 63rr9cvKeADZTBDvJ5J2c3To+piFHuDQgAaZ3RAV5IU4Y3LXGIQV+eaEVE7E//6/UKg==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435453;
-	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
-	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
-	bh=H/UDiSPMbR0CgjXILWEEX+aSziKGFjEU3mh/rBz5dTY=;
-	b=a8snXf+JQ+E2xpcZra0J847NnZOb1FKJXHrzCzbwJEOLn+Y4RDWX9EI99M+zZGk7Lq/5
-	 8R4d2WhCS203KJznWOQ/liUU30VJ0KuSA5cH/RoE+nSLpf1TJHDCkp1tGm8DyawdL6qK5
-	 +D7dN2pJqM1BTX8ZhFH5RSaUQ79AJmbxeNt9TP61QkS9Jyl5+OBjWD3vPA9oNC6zRkTVL
-	 uvi/K2sJ/J02si0/sb3ZlY5o2tfJHADqLrJFyJ8OgGjiEvi1SNi1/Iw9Ka3Xt2AV5AQCY
-	 QykWrHhjJhDyUu3fLwT8+HA2L4k/52835HdzfT1+7UNZsrbU6MFTSMVwErUQiNAk/IA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435476;
+	h=DMARC-Filter:Received:DKIM-Signature:DKIM-Signature:DKIM-Signature:
+	 DKIM-Signature:Received:Received:Received:Date:From:To:Cc:Subject:
+	 Message-ID:References:MIME-Version:Content-Type:Content-Disposition:
+	 In-Reply-To:X-Spam-Flag:X-Spam-Score:X-Spamd-Result:X-Spam-Level;
+	bh=GxF+9HZCVPG20nalikTLMkOTzQRkHpIi2CjY3OZo8ow=;
+	b=Rx44XP8725hps72o0Yjo6oH63K0CWjYJPpt5yGvu4lzzZEuXMohch407PkgFl7ZT/tKl
+	 S2PY6LOxKZwxqvXez3SyAPH0jOyRrfb33CQ4aTAKp74x6gjhxlYT2ED8hoG+F1hG22alE
+	 +G86aCna7D0WEqauRnDDn34xM421au882rGvN9ENhjixMrgOoED/2ViYqhr4xCrtUfgsS
+	 2fJoFtvsOUtq1Sl8kHakV/hjsEgktGZ5IXS//FBWFoo/AxmiZHVCbfjO9L9XMxmpy7pph
+	 L1E0gqu36LT6zJsixnBRjBmtUcqpxca0c29ERm+S6c1C+I0905fZB1UfzDecngshaJg==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltt9yl9t;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	dmarc=none header.from=suse.cz;
+	spf=pass smtp.mailfrom=suse.cz;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=trnXLkvA;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=08r1m7Ob;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b="Ip8w/ke8";
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nR9bUxAP;
+	arc=none smtp.remote-ip=195.135.223.130
+Received: from smtp-out1.suse.de (smtp-out1.suse.de [195.135.223.130])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 937C2606A322;
-	Wed, 16 Dec 2026 15:37:33 +0000 (UTC)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id CDC28606A31D;
+	Wed, 16 Dec 2026 15:37:55 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org CDC28606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=suse.cz
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=suse.cz
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltt9yl9t
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95DE21F01562;
-	Wed, 16 Dec 2026 15:37:31 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797435453;
-	bh=H/UDiSPMbR0CgjXILWEEX+aSziKGFjEU3mh/rBz5dTY=;
-	h=Date:From:To:Cc:Subject:References:In-Reply-To;
-	b=ltt9yl9trjw2MfRQZCdq/USwGgVQhN/PzT/KGEyZJXhyERt0UILs7ZgHdWPizzkT4
-	 TSSqzxjEOGx/eabZXWvbo1J4TsQW6zCbRyKC5Q4rlFksPMn4PTo3MIhbEM9K+R22su
-	 vzaID5F70klZkmvBh0NaryzLyorPTdEE/sar2mLoTuNA/p9L87ciAfM8xIhArbOvOd
-	 l07BVT+X+Pg2wDdQlcBYuLxvXoFe+xH2luZC96YIkTJ4KS06ZHz7s/X8+/1X1OvawJ
-	 LpQMmzlLuZko9JArCSDADHBBOVLUZHZHhU0UuvOLHTW8rjnYqmWCRKad0iCdDiWejO
-	 QnR5ZTUasl+GA==
-Date: Wed, 16 Dec 2026 15:37:29 +0000
-From: Simon Horman <horms@kernel.org>
-To: Bin Luo <luob87709@gmail.com>
-Cc: James Chapman <jchapman@katalix.com>,
-	"David S. Miller" <davem@davemloft.net>,
-	Eric Dumazet <edumazet@kernel.org>,
-	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
-	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
-Subject: Re: [PATCH net] l2tp: hold module reference for session and netlink
- ops
-Message-ID: <20261216153729.GJ192805@horms.kernel.org>
-References: <20261210074911.501-1-luob87709@gmail.com>
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=trnXLkvA;
+	dkim=pass header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=08r1m7Ob;
+	dkim=pass (1024-bit key) header.d=suse.cz header.i=@suse.cz header.a=rsa-sha256 header.s=susede2_rsa header.b=Ip8w/ke8;
+	dkim=neutral header.d=suse.cz header.i=@suse.cz header.a=ed25519-sha256 header.s=susede2_ed25519 header.b=nR9bUxAP
+Received: from imap1.dmz-prg2.suse.org (unknown [10.150.64.97])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by smtp-out1.suse.de (Postfix) with ESMTPS id 84A1C220CE;
+	Wed, 16 Dec 2026 15:37:51 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797435472; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GxF+9HZCVPG20nalikTLMkOTzQRkHpIi2CjY3OZo8ow=;
+	b=trnXLkvAruhHn2TM1QpY1+lSRENaP/kv7yT5Wpp2RO8MFSjOXnYpdTrtuD+rum7WGGfD5b
+	BawtevMkfMbhA6PLuUvSsBCqOoYRF/zCSFjBxFrh1FVwpaFGzKTMbtKxfeje9YtrsPGsqn
+	w99EAjmio77idBNgwYpHzEvcu39NgxI=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797435472;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GxF+9HZCVPG20nalikTLMkOTzQRkHpIi2CjY3OZo8ow=;
+	b=08r1m7ObsEP9gC3XJmc6LZ61EnCQRaZbzxgEdCtcf4TYpRfu+0eq2GFcM6fMAlUuK/xVn8
+	Tp+gdGIzdurQ+WAw==
+Authentication-Results: smtp-out1.suse.de;
+	none
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=suse.cz; s=susede2_rsa;
+	t=1797435471; h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GxF+9HZCVPG20nalikTLMkOTzQRkHpIi2CjY3OZo8ow=;
+	b=Ip8w/ke822Re9wikWKZkq1w/7lqDozFTDd6yYfWHx2/J9P8P9e6xMqCTVzNbc9IWuY3ARx
+	meESvkMZ26+mhxEBq5cJ6zcvfonTiMpYwCdA10IPrm74iSMs7d9m3SDmRr3SUQtq8QJ/5J
+	AOxxWzYGTUXRXw5M4oIoKu8L2jiPkh8=
+DKIM-Signature: v=1; a=ed25519-sha256; c=relaxed/relaxed; d=suse.cz;
+	s=susede2_ed25519; t=1797435471;
+	h=from:from:reply-to:date:date:message-id:message-id:to:to:cc:cc:
+	 mime-version:mime-version:content-type:content-type:
+	 in-reply-to:in-reply-to:references:references;
+	bh=GxF+9HZCVPG20nalikTLMkOTzQRkHpIi2CjY3OZo8ow=;
+	b=nR9bUxAPOh2oFoeriuhWq8W4GzmqpOmsXlloBT7HnSXbCqZovYkwFisDc9LFHcpf6TDuJW
+	0GmyPDaPgH8G4+AQ==
+Received: from imap1.dmz-prg2.suse.org (localhost [127.0.0.1])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature RSA-PSS (4096 bits) server-digest SHA256)
+	(No client certificate requested)
+	by imap1.dmz-prg2.suse.org (Postfix) with ESMTPS id 7D1A613408;
+	Wed, 16 Dec 2026 15:37:43 +0000 (UTC)
+Received: from dovecot-director2.suse.de ([2a07:de40:b281:106:10:150:64:167])
+	by imap1.dmz-prg2.suse.org with ESMTPSA
+	id Ywp6HUewImtTawAAD6G6ig
+	(envelope-from <jack@suse.cz>); Wed, 16 Dec 2026 15:37:43 +0000
+Received: by quack.suse.cz (Postfix, from userid 1000)
+	id 1A61513D9D8; Wed, 16 Dec 2026 16:37:43 +0100 (CET)
+Date: Wed, 16 Dec 2026 16:37:43 +0100
+From: Jan Kara <jack@suse.cz>
+To: Jia Zhu <zhujia.zj@bytedance.com>
+Cc: Christian Brauner <brauner@kernel.org>, Jan Kara <jack@suse.cz>, 
+	Tejun Heo <tj@kernel.org>, Alexander Viro <viro@zeniv.linux.org.uk>, 
+	linux-fsdevel@vger.kernel.org, cgroups@vger.kernel.org, linux-mm@kvack.org, 
+	linux-kernel@vger.kernel.org
+Subject: Re: [PATCH v2] writeback: yield wb_switch_rwsem in
+ process_inode_switch_wbs()
+Message-ID: <y3onfzhqnnk6a35tcevapycl7la57cralb4aksi7j6jdlxt7xp@lsvtcyhhysa7>
+References: <20261214124906.60735-1-zhujia.zj@bytedance.com>
+ <20261215141252.22749-1-zhujia.zj@bytedance.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -62,54 +115,145 @@ Precedence: list
 MIME-Version: 1.0
 Content-Type: text/plain; charset=us-ascii
 Content-Disposition: inline
-In-Reply-To: <20261210074911.501-1-luob87709@gmail.com>
+In-Reply-To: <20261215141252.22749-1-zhujia.zj@bytedance.com>
+X-Spam-Flag: NO
+X-Spam-Score: -9.30
+X-Spamd-Result: default: False [-9.30 / 50.00];
+	SUSE_INTERNAL_BYPASS(-9.00)[];
+	SEM_URIBL(3.50)[bytedance.com:email];
+	BAYES_HAM(-3.00)[100.00%];
+	NEURAL_HAM_LONG(-1.00)[-1.000];
+	MID_RHS_NOT_FQDN(0.50)[];
+	NEURAL_HAM_SHORT(-0.20)[-1.000];
+	MIME_GOOD(-0.10)[text/plain];
+	ARC_NA(0.00)[];
+	FROM_HAS_DN(0.00)[];
+	MIME_TRACE(0.00)[0:+];
+	MISSING_XM_UA(0.00)[];
+	TO_DN_SOME(0.00)[];
+	RCVD_VIA_SMTP_AUTH(0.00)[];
+	RCVD_COUNT_THREE(0.00)[3];
+	DKIM_SIGNED(0.00)[suse.cz:s=susede2_rsa,suse.cz:s=susede2_ed25519];
+	FROM_EQ_ENVFROM(0.00)[];
+	RCPT_COUNT_SEVEN(0.00)[9];
+	TO_MATCH_ENVRCPT_ALL(0.00)[];
+	RCVD_TLS_LAST(0.00)[];
+	DBL_BLOCKED_OPENRESOLVER(0.00)[bytedance.com:email,imap1.dmz-prg2.suse.org:helo,suse.cz:email,suse.com:email]
+X-Spam-Level: 
 
-On Thu, Dec 10, 2026 at 03:49:11PM +0800, Bin Luo wrote:
-> From: Bin Luo <luob87709@gmail.com>
+On Tue 15-12-26 22:12:52, Jia Zhu wrote:
+> process_inode_switch_wbs() holds bdi->wb_switch_rwsem for read across an
+> entire isw batch, keeping it held across mid-loop cond_resched() and any
+> preemption between unlocking the wb list_locks and up_read().
 > 
-> Pseudowire modules (l2tp_ppp, l2tp_eth) register callbacks in struct
-> l2tp_session (recv_skb, session_close, show) and in l2tp_nl_cmd_ops, but
-> their module lifetime is not properly pinned:
+> On busy storage/container colocation and short-lived container hosts, a
+> batch of up to 126 inodes with many dirty folios can be rescheduled or
+> preempted repeatedly while scanning i_pages. The accumulated runqueue
+> delays keep wb_switch_rwsem held for seconds, or even trigger hung-task
+> warnings under heavy CPU contention, stalling sync_inodes_sb() writers,
+> subsequent switch workers, and cgroup_writeback_umount().
 > 
-> 1. l2tp_ppp takes no module reference at all for sessions created via
->    netlink (pppol2tp_session_create()) or during asynchronous
->    l2tp_session_del_work() after a PPPoL2TP socket closes. Unloading
->    l2tp_ppp while an L2TPv3 PPP session exists succeeds immediately; the
->    next tunnel teardown, debugfs read, or received packet then jumps into
->    unloaded module code and panics the kernel:
+> When need_resched() is set with inodes remaining, break out of the loop,
+> drop both list_locks and wb_switch_rwsem under preempt_disable(), and
+> cond_resched() before reacquiring the locks for the remaining inodes.
 > 
->      Workqueue: l2tp l2tp_session_del_work [l2tp_core]
->      RIP: 0010:0xffffffffc002b611
->      Code: cc cc cc ... <cc> cc cc ...
->      Modules linked in: l2tp_netlink l2tp_core [last unloaded: l2tp_ppp]
+> 4-vCPU KVM (PREEMPT_LAZY, 8 ms dm-delay, 8 CPU hogs, 10 ms syncfs):
 > 
-> 2. l2tp_eth_create() calls __module_get(THIS_MODULE) after rtnl_unlock()
->    and after l2tp_session_register(), while l2tp_eth_delete() calls
->    module_put(THIS_MODULE) from inside l2tp_eth itself. A concurrent
->    tunnel close can run l2tp_eth_delete() and module_put() before
->    __module_get() executes, underflowing the module refcount. Furthermore,
->    l2tp_netlink invokes ops->session_create() without holding a module
->    reference on the pseudowire module, so a concurrent rmmod l2tp_eth can
->    transition the module to MODULE_STATE_GOING, block in l2tp_eth_exit()
->    on genl_lock(), and unload l2tp_eth after l2tp_eth_create() calls
->    __module_get() on the dying module, leaving a live session and
->    net_device pointing into freed module text.
+>                                         Before           After
+>   sched_switch holding read lock            51               0
+>   wb_switch_rwsem hold p99/max   4.7 / 11.4 ms    0.5 / 0.8 ms
+>   sync_inodes_sb() wait p99/max   3.5 / 8.7 ms     11 / 181 us
 > 
-> Fix both issues by tracking the owning pseudowire module directly:
-> 
-> - Add struct module *owner to struct l2tp_session, acquired via
->   try_module_get(owner) in l2tp_session_create() and released via
->   module_put(owner) in l2tp_session_free() (in l2tp_core) after
->   session_close() and all session references have completed. Remove the
->   racy __module_get()/module_put() calls from l2tp_eth.
-> - Add struct module *owner to struct l2tp_nl_cmd_ops and guard
->   ops->session_create() and ops->session_delete() in l2tp_netlink with
->   try_module_get()/module_put().
-> 
-> Fixes: fd558d186df2 ("l2tp: Split pppol2tp patch into separate l2tp and ppp parts")
-> Fixes: d9e31d17ceba ("l2tp: Add L2TP ethernet pseudowire support")
-> Fixes: 309795f4bec2 ("l2tp: Add netlink control API for L2TP")
-> Signed-off-by: Bin Luo <luob87709@gmail.com>
+> Signed-off-by: Jia Zhu <zhujia.zj@bytedance.com>
 
-Reviewed-by: Simon Horman <horms@kernel.org>
+Looks good. Feel free to add:
 
+Reviewed-by: Jan Kara <jack@suse.cz>
+
+								Honza
+
+> ---
+> Changes in v2:
+> - Defer wb_wakeup(), wb_put_many(), iput(), and cgroup_writeback_unpin()
+>   until the full batch finishes instead of running them per chunk,
+>   avoiding redundant flusher wakeups/refcnt updates and mid-batch iput()
+>   blocking while I_WB_SWITCH remains set on unswitched inodes. (Sashiko)
+> - Link to v1: https://lore.kernel.org/r/20261214124906.60735-1-zhujia.zj@bytedance.com
+> 
+>  fs/fs-writeback.c | 33 +++++++++++++++++++--------------
+>  1 file changed, 19 insertions(+), 14 deletions(-)
+> 
+> diff --git a/fs/fs-writeback.c b/fs/fs-writeback.c
+> index 15260cf2a29b0..de1ba8dbafd50 100644
+> --- a/fs/fs-writeback.c
+> +++ b/fs/fs-writeback.c
+> @@ -524,17 +524,13 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
+>  {
+>  	struct backing_dev_info *bdi = inode_to_bdi(isw->inodes[0]);
+>  	struct bdi_writeback *old_wb = isw->inodes[0]->i_wb;
+> +	struct inode **inodep = isw->inodes;
+>  	unsigned long nr_switched = 0;
+> -	struct inode **inodep;
+>  
+>  	/*
+>  	 * If @inode switches cgwb membership while sync_inodes_sb() is
+>  	 * being issued, sync_inodes_sb() might miss it.  Synchronize.
+> -	 */
+> -	down_read(&bdi->wb_switch_rwsem);
+> -
+> -	inodep = isw->inodes;
+> -	/*
+> +	 *
+>  	 * By the time control reaches here, RCU grace period has passed
+>  	 * since I_WB_SWITCH assertion and all wb stat update transactions
+>  	 * between unlocked_inode_to_wb_begin/end() are guaranteed to be
+> @@ -544,7 +540,9 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
+>  	 * gives us exclusion against all wb related operations on @inode
+>  	 * including IO list manipulations and stat updates.
+>  	 */
+> -relock:
+> +again:
+> +	down_read(&bdi->wb_switch_rwsem);
+> +
+>  	if (old_wb < new_wb) {
+>  		spin_lock(&old_wb->list_lock);
+>  		spin_lock_nested(&new_wb->list_lock, SINGLE_DEPTH_NESTING);
+> @@ -558,19 +556,26 @@ static void process_inode_switch_wbs(struct bdi_writeback *new_wb,
+>  		if (inode_do_switch_wbs(*inodep, old_wb, new_wb))
+>  			nr_switched++;
+>  		inodep++;
+> -		if (*inodep && need_resched()) {
+> -			spin_unlock(&new_wb->list_lock);
+> -			spin_unlock(&old_wb->list_lock);
+> -			cond_resched();
+> -			goto relock;
+> -		}
+> +		if (*inodep && need_resched())
+> +			break;
+>  	}
+>  
+>  	wb_io_lists_depopulated(old_wb);
+> +	/*
+> +	 * Release wb_switch_rwsem before enabling preemption so a pending
+> +	 * reschedule on spin_unlock() does not preempt us with the read lock
+> +	 * still held.
+> +	 */
+> +	preempt_disable();
+>  	spin_unlock(&new_wb->list_lock);
+>  	spin_unlock(&old_wb->list_lock);
+> -
+>  	up_read(&bdi->wb_switch_rwsem);
+> +	preempt_enable();
+> +
+> +	if (*inodep) {
+> +		cond_resched();
+> +		goto again;
+> +	}
+>  
+>  	if (nr_switched) {
+>  		wb_wakeup(new_wb);
+> -- 
+> 2.39.5 (Apple Git-154)
+-- 
+Jan Kara <jack@suse.com>
+SUSE Labs, CR
