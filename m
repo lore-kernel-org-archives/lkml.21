@@ -1,70 +1,77 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=168.119.38.16
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=83.166.143.175
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797417885;
-	b=ADhEBkkmT4Bv3ZkEE32dhFUpxRpXuJJLY8JY6GfcQd8yqZR/onzLRqlHDe1BN+kiqp4g
-	 4yS+odUSY4Q3jy4fQYAz8nviBx5xj4xHHFdbn+LYix90EMLDiSfC2zESJpDPBN9/S+Ngp
-	 CjvmGvDgmwx5dL8CnESnJdjKvkYLJT7IHQvN3uXA/ud5vPnk3vVPIimJ5RYbtCTA5slq7
-	 cU3w+CnFFwGS0CS9Fo/Xyni9Q/RzKKNi8yn0AwGtw4svjNSDduFR/iKvKiIDMpybCoail
-	 Nc3NqenKUmynB5R1hydr/aolsEktbm4zdcj/d4d1pnNO71eBNNbR914x8PUvmawU4Sg==
+	t=1797417917;
+	b=cJKqyvgjz7Wy7YrWziC7D2w/oBrl36gsHw0rGdnRfs6IeN4WJeH68xSZQVLS4dB1yixT
+	 GS6XTva1tgr7QBu7z8iW3oxJU8apb4vm2OT6VQHXn0fpPSuiCIlGli6YFjb2YLeAmXgqo
+	 2MuGTmOsRyQ9DCIOuTDwi3AGz4ucrNGVF6g/1lIOQCcjDLaqkelVKZ+IN91SyRgGwKH/P
+	 A22eLHw8dxvMVwbRX96n2Hf32jg5UqnfSrsRigc30eHqMeJYLPNEVSICwxofBLzj545vt
+	 vTJxy/MKQ4lRTfTMP+NtKMvua47a4ZGgQSLRuxMJoo31BTre3Ds8XQVpRERWkZVI+Pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797417885;
-	h=DKIM-Signature:Received:Message-ID:Subject:From:To:Cc:Date:
-	 In-Reply-To:References:Content-Type:Content-Transfer-Encoding:
-	 User-Agent:MIME-Version:X-malware-bazaar;
-	bh=nnn8N5VSAzjizS8RQPhLzHP9LDxtoWzjSD/FuENzyCk=;
-	b=M15ij2+p+ZezR1LTVJyoksnGcNhyfL/NhryGRufni8uBN8GUl9RFjGp16qqM7ODDtt09
-	 Cpu2Mf3ppmhd8p4ksoaIiqY3lWZtT/+W7Hk9ZEyalq6lFLFsfi8+nqgRlSzgaQI7Hma1B
-	 84qMtLnIaVlibLVgcz+d9GbTGlj00XIYz3ZGlsh3q+gSlev2/9UBDStv4ABiHFIsH3xxm
-	 zmTHOL0xzp/mcDmzQPPFa2iL5413OdsTBUzd7He80r2uCvIuCXh3t7psdwA2s2YIU73K3
-	 iOYQYMiIEszNdc7Hz2V3BnRz1tCdXZHeyB2fYfnN3LoHaD4oUqGUknICXfnCFkkYraw==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797417917;
+	h=DMARC-Filter:Received:DKIM-Signature:Received:From:To:Cc:Subject:
+	 Date:Message-ID:MIME-Version:Content-Type:Content-Transfer-Encoding:
+	 X-Infomaniak-Routing;
+	bh=hW2REcXDJOtD+X2zbl54E/H6VRiE+zDybC7ruQAUvEU=;
+	b=VZtsPJwxQnSJOia5xB1lD4OfeTEpkq41EpP6G3XZCKeaACrdmEGsCoihXHJKynIP6g0C
+	 1sjcn5qlDJPfy09pXomgJX9/673i6SKv2PQ1Aahcb32Zs2FSh46mLnB/UqJCEiR3/ieFj
+	 23gWMIIRB87RGuAGdnhZ81jsQSY1/oy7uH8EzLf9SQDENym9yrnWxT2ynNYRgXLAiOCbI
+	 zW1vtS/8Mvt1N3dEccvi68GG31AuGSnqbp8E/1o+l5AqJ2Nla8jQWVTH1Yy5ig/wp/ODo
+	 9juKo469ZvmbjCFKZQ3N2qvxpOZo3v7D9jw6HOjA0msEJmvQTjEDT0phlhgYDUD6O6w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=permerror header.from=sipsolutions.net;
-	spf=pass smtp.mailfrom=sipsolutions.net;
-	dkim=pass header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=Qu5DcK7q;
-	arc=none smtp.remote-ip=168.119.38.16
-Received: from sipsolutions.net (s3.sipsolutions.net [168.119.38.16])
+	dmarc=none header.from=digikod.net;
+	spf=pass smtp.mailfrom=digikod.net;
+	dkim=pass header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=BL1gtANy;
+	arc=none smtp.remote-ip=83.166.143.175
+Received: from smtp-8faf.mail.infomaniak.ch (smtp-8faf.mail.infomaniak.ch [83.166.143.175])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (prime256v1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 72754606A31F;
-	Wed, 16 Dec 2026 10:44:45 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org; dmarc=permerror header.from=sipsolutions.net
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=sipsolutions.net
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A3389606A327
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 10:45:16 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A3389606A327
+Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=digikod.net
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=digikod.net
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=sipsolutions.net header.i=@sipsolutions.net header.a=rsa-sha256 header.s=mail header.b=Qu5DcK7q
-DKIM-Signature: v=1; a=rsa-sha256; q=dns/txt; c=relaxed/relaxed;
-	d=sipsolutions.net; s=mail; h=MIME-Version:Content-Transfer-Encoding:
-	Content-Type:References:In-Reply-To:Date:Cc:To:From:Subject:Message-ID:Sender
-	:Reply-To:Content-ID:Content-Description:Resent-Date:Resent-From:Resent-To:
-	Resent-Cc:Resent-Message-ID; bh=nnn8N5VSAzjizS8RQPhLzHP9LDxtoWzjSD/FuENzyCk=;
-	t=1797417885; x=1798627485; b=Qu5DcK7qybMGJnyitx0VpnsihsU3adlixCD6PRuX87Sf61h
-	P8pUhmLIicXIxOFa28ruiJx2Fn3U1G45F8+LIcZENqbk/LocZpognHtx7agkrFth4C6Ws/1T9msnZ
-	Y/zGtm7+1lJCIomHxS3BLHZd5XvQaAYiZPhbWKWw1lgJKSGA8IWVU1NvidApZfUdhsvMEKSx8eFyM
-	zJjJaNcZSQr8/o+WdJEunGTEmfYP8TyFCP9/chyb/KMsa/z1PS32+sR5FojwyT0pTD3YeZtYZMEZ4
-	AK5NHfk7Z9xC6STKmtf54+AV0lalqbhfaudcQa8eCqd6dlSW9Ic/IUQjA8QOtvyQ==;
-Received: by sipsolutions.net with esmtpsa (TLS1.3:ECDHE_X25519__ECDSA_SECP256R1_SHA256__AES_256_GCM:256)
-	(Exim 4.98.2)
-	(envelope-from <johannes@sipsolutions.net>)
-	id 1xdmUx-00000001nyq-22Rw;
-	Wed, 16 Dec 2026 11:44:40 +0100
-Message-ID: <18f49c7f71ffaa21896c6b3c280046c0fb90df28.camel@sipsolutions.net>
-Subject: Re: [PATCH wireless-next v3 12/12] MAINTAINERS: add myself for the
- cw1200 driver
-From: Johannes Berg <johannes@sipsolutions.net>
-To: Arthur Heymans <arthur@aheymans.xyz>, linux-wireless@vger.kernel.org
-Cc: Rob Herring <robh@kernel.org>, Krzysztof Kozlowski <krzk+dt@kernel.org>,
-  Conor Dooley <conor+dt@kernel.org>, devicetree@vger.kernel.org, Ulf
- Hansson <ulfh@kernel.org>, 	linux-mmc@vger.kernel.org, Solomon Peachy
- <pizza@shaftnet.org>, Pablo Mazzini	 <pmazzini@gmail.com>,
- linux-kernel@vger.kernel.org
-Date: Wed, 16 Dec 2026 11:44:34 +0100
-In-Reply-To: <20261202103431.3727508-13-arthur@aheymans.xyz> (sfid-20261202_113449_002982_8693BACF)
-References: <20261202103431.3727508-1-arthur@aheymans.xyz>
-	 <20261202103431.3727508-13-arthur@aheymans.xyz>
-	 (sfid-20261202_113449_002982_8693BACF)
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: quoted-printable
-User-Agent: Evolution 3.60.2 (3.60.2-3.fc44) 
+	dkim=pass (1024-bit key) header.d=digikod.net header.i=@digikod.net header.a=rsa-sha256 header.s=20191114 header.b=BL1gtANy
+Received: from smtp-3-0000.mail.infomaniak.ch (smtp-3-0000.mail.infomaniak.ch [10.4.36.107])
+	by smtp-4-3000.mail.infomaniak.ch (Postfix) with ESMTPS id 4jq9Y10Jgnz17X9;
+	Wed, 16 Dec 2026 11:45:09 +0100 (CET)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=digikod.net;
+	s=20191114; t=1797417908;
+	bh=hW2REcXDJOtD+X2zbl54E/H6VRiE+zDybC7ruQAUvEU=;
+	h=From:To:Cc:Subject:Date:From;
+	b=BL1gtANyzbs5MLdGCgziFUbVTvJ/BbcQ3f55YmJyIhaMnZmDDIhaskixU6UBb+3Z+
+	 hJGYzr8UTvLKxiXxH7kCaULp1IcxUC3a5gBZWe5S6xh32vUrrzcG+hPzDWQ2G8TeZJ
+	 ctta34wlzNBYgm+ezAyT5cPmeOE2tH2I7ApG3oTs=
+Received: from unknown by smtp-3-0000.mail.infomaniak.ch (Postfix) with ESMTPA id 4jq9Xy2YQmzD9j;
+	Wed, 16 Dec 2026 11:45:06 +0100 (CET)
+From: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>
+To: =?UTF-8?q?G=C3=BCnther=20Noack?= <gnoack@google.com>
+Cc: =?UTF-8?q?Micka=C3=ABl=20Sala=C3=BCn?= <mic@digikod.net>,
+	Bryam Vargas <hexlabsecurity@proton.me>,
+	Greg Kroah-Hartman <gregkh@linuxfoundation.org>,
+	Jann Horn <jannh@google.com>,
+	Jens Axboe <axboe@kernel.dk>,
+	Jonathan Corbet <corbet@lwn.net>,
+	Justin Suess <utilityemal77@gmail.com>,
+	Kees Cook <kees@kernel.org>,
+	Konstantin Meskhidze <konstantin.meskhidze@huawei.com>,
+	Leon Romanovsky <leon@kernel.org>,
+	Matthieu Buffet <matthieu@buffet.re>,
+	Mikhail Ivanov <ivanov.mikhail1@huawei-partners.com>,
+	Nicolas Bouchinet <nicolas.bouchinet@oss.cyber.gouv.fr>,
+	Paul Moore <paul@paul-moore.com>,
+	Shuah Khan <skhan@linuxfoundation.org>,
+	Tingmao Wang <m@maowtm.org>,
+	Ubisectech Sirius <bugreport@ubisectech.com>,
+	Willy Tarreau <w@1wt.eu>,
+	landlock@lists.linux.dev,
+	linux-doc@vger.kernel.org,
+	linux-kernel@vger.kernel.org,
+	linux-security-module@vger.kernel.org
+Subject: [PATCH v4 0/2] landlock: Document the threat model
+Date: Wed, 16 Dec 2026 11:44:53 +0100
+Message-ID: <20261216104457.377718-1-mic@digikod.net>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -74,31 +81,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-X-malware-bazaar: not-scanned
+Content-Type: text/plain; charset=UTF-8
+Content-Transfer-Encoding: 8bit
+X-Infomaniak-Routing: alpha
 
-On Wed, 2026-12-02 at 11:34 +0100, Arthur Heymans wrote:
-> The driver has been orphaned. I am adding XR819 support to it and can
-> look after fixes, so take it over as Odd Fixes.
->=20
-> Signed-off-by: Arthur Heymans <arthur@aheymans.xyz>
-> ---
->  MAINTAINERS | 3 ++-
->  1 file changed, 2 insertions(+), 1 deletion(-)
->=20
-> diff --git a/MAINTAINERS b/MAINTAINERS
-> index 6e7b5f6beba4..3ee6e717bfc2 100644
-> --- a/MAINTAINERS
-> +++ b/MAINTAINERS
-> @@ -7209,8 +7209,9 @@ S:	Maintained
->  F:	Documentation/process/cve.rst
-> =20
->  CW1200 WLAN driver
-> -S:	Orphan
-> +M:	Arthur Heymans <arthur@aheymans.xyz>
->  L:	linux-wireless@vger.kernel.org
-> +S:	Odd Fixes
+Hi,
 
-You're going to need a git tree and send pull requests, I cannot manage
-yet another driver with patches.
+This series documents how Landlock applies policy to the credentials
+used for an operation.
 
-johannes
+Patch 1 follows up on Günther Noack's io_uring documentation [1] with
+guidance for sandbox authors on delegation.  Patch 2 helps reporters
+distinguish policy bypasses from compatibility bugs and limitations.
+
+[1] https://patch.msgid.link/20260728084509.218288-1-gnoack@google.com
+
+Changes since v3:
+https://patch.msgid.link/20261207202349.2805999-1-mic@digikod.net
+- Clarify the ring-sharing warning and warn about thread-only
+  enforcement in the ruleset setup example (patch 1).
+- Explain layer checks in terms of attempted operations and clarify
+  how to classify a report or request missing coverage (patch 2).
+
+Changes since v2:
+https://patch.msgid.link/20261207171850.2666336-1-mic@digikod.net
+- Clarify what authority sharing an io_uring ring can delegate through
+  registered personalities and SQPOLL setup credentials (patch 1).
+
+Changes since v1:
+https://patch.msgid.link/20260707210336.2060040-1-mic@digikod.net
+- Classify the documented operation under the applicable domain, not
+  just its effect. Loss of inherited restrictions does not require an
+  explicit domain transition (pointed out by Günther Noack).
+- Distinguish intentional TSYNC policy replacement from unexpected
+  loss, and clarify that userspace chooses best-effort fallback.
+- Shorten the model, drop the sandbox-construction guidance and avoid
+  repeating limitations (feedback from Jann Horn and Günther Noack).
+- Add patch 1 to explain io_uring delegation in the userspace guide.
+
+Regards,
+
+Mickaël Salaün (2):
+  landlock: Document the risks of sharing io_uring rings
+  landlock: Document the access-control threat model
+
+ Documentation/security/landlock.rst      | 104 ++++++++++++++++++++++-
+ Documentation/userspace-api/landlock.rst |  47 ++++++++--
+ 2 files changed, 142 insertions(+), 9 deletions(-)
+
+
+base-commit: 292ac9b693fa0ccb541abb54c60a8507507ce364
+-- 
+2.56.1
+
