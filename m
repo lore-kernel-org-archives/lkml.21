@@ -1,45 +1,54 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.160.69
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797426939;
-	b=y3d8iGjr68SuEVUn1NweZLNyhSjqHxmEWW1bwFlazSY36xJt3MZX2qr1Xc8a47OiK5A/
-	 qNH2uyAsvK7c4zeAQdERVx4Fw5DD6f6zv+H0B6If3OBWxcYt57yfIvwUi5oEOupjVcjKm
-	 E3pe5NlMbXRHDV0Y56qvWTwDf87X5MKNkLgP+DjLj0PIO0fH6JRNNJcbqhE2+RBjIWK11
-	 RwoahcZa+7ZFL8wUcDxUsu/qKBwVjBUuW5Jkcmvv+dt5TlCH7vsmMMad5XbUUi3bU3cAR
-	 V0ChdWpC4H8g9AQuwDQt+9qjOk4ZMna3E5wlCfcSnw9CaTdAOw7XgU8vFronyNNP+zQ==
+	t=1797426940;
+	b=v9Adr4prZMk0zIgyB4My2IUo6qXEMVi3RgvaaOfOS329MkO5kB5CDYYxN54/I5+3QvSO
+	 jhYbleHAbnyL6hyKRukg16v+uvm8tVS2NShcvCpjgiN3JRfXaVVSl2bwFFd1LGSckPz/Q
+	 MR29WI9NbGEM4wpoV0hvnLg+hLHntxkUJD+/ZmOux36YQqUhM4IrAq0iMP0GLq0FXmtOM
+	 pibb+1GDCxueoQi/AgkElqyIsjrsbphiX0/F3zWflXEo3iFcL7lbCOqOjDyGR4ED2xXMs
+	 Ie7e+GE9GU02oH5wKYHbYNUgQ1furD9G5fL3GS+Dze5FSY3xmlGX4ngCc7a0FjKy1pw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797426939;
-	h=Received:DKIM-Signature:MIME-Version:Content-Type:
-	 Content-Transfer-Encoding:Subject:From:To:Cc:In-Reply-To:References:
-	 Date:Message-Id:X-Mailer:X-Developer-Signature:X-Developer-Key;
-	bh=krytKkj/fh88CAYdL7g2Ew0VLqVaQZYIcuk/CfFRrgc=;
-	b=g63n/kKG53Grv3td4EJDUWFdfSHztRG66icYkDBtRtfpgzohdbx3euigUfrrZvmPGGns
-	 C9vSlh/VU2d7NWIIRZxC4jWCJMXA6SlOjIe7pWehHuCzjxAY4H3tgULAmkZ8C21n5r1ce
-	 xIiY5gqNIdgLTmgDGtw4OU2mNc0cf+qAfoNmbK02fuZTxJMu7hwJXgogUfCEEvwWUdtxz
-	 SHZKVTTRowfTjFLhZyUEXD0Om8hOGRZO/jb/0vbPONaAGute0FjruPpINONSxWDB9ykLB
-	 2rJGFJUfje/2znTC3lqizmGm3QQlT2q94tGb3eRiY2Qvh5M3WBeoaXH6GE8TFhN4QXQ==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797426940;
+	h=DMARC-Filter:Received:X-Google-DKIM-Signature:X-Forwarded-Encrypted:
+	 X-Gm-Message-State:MIME-Version:X-Received:Date:
+	 X-Google-Appengine-App-Id:X-Google-Appengine-App-Id-Alias:Message-ID:
+	 Subject:From:To:Content-Type;
+	bh=PHklkqrKULlAPTIE3JOGaU4pjmWJCLCKEgoo95p6IFc=;
+	b=DAxxCWytzSJsVj5jAI/eYpyrCm0WHnPIfeXZZdyKMvQI4GwSrPA+cGAFgun03niYFX+v
+	 kkhkYuQTPSaN1pztj21tsmCA9vpEYDPEZuSZ70G2L8Phtbm4GnSBq8FHY6OGEF0RaYa8S
+	 DF/n/62pIQGnvZpQZsg4Tuxu91Gf3vvQ5j+gtIzPt7mPY1LQuwSmsdzVHyN8DgGr6gMwS
+	 0ZL+Mlw7a7HBfa+M7NKeqr+1PPxP550JZji0vSppizys1Jw9wegar0hhEK8nTt2tE+5g8
+	 MNke9aVYXh4M6HWiVNdzqctOa1PJPkxOqGo80RS44Ry0IGbY5uuONjHLDt72nIQf4UA==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PGMGh506;
-	arc=none smtp.remote-ip=100.103.45.18
-Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	dmarc=fail header.from=syzkaller.appspotmail.com;
+	spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com;
+	arc=none smtp.remote-ip=209.85.160.69
+Received: from mail-oa1-f69.google.com (mail-oa1-f69.google.com [209.85.160.69])
+	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4CDFF606A31D;
-	Wed, 16 Dec 2026 13:15:39 +0000 (UTC)
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=PGMGh506
-Received: by smtp.kernel.org (Postfix) with ESMTPSA id 315D41F0156C;
-	Wed, 16 Dec 2026 13:15:35 +0000 (UTC)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
-	s=k20260515; t=1797426939;
-	bh=krytKkj/fh88CAYdL7g2Ew0VLqVaQZYIcuk/CfFRrgc=;
-	h=Subject:From:To:Cc:In-Reply-To:References:Date;
-	b=PGMGh506Fpd2+MU1QyqO0xZ0xVkuTWaSZNTU/YFiXzTog1ScSZEKgRDkFDYkMjrSc
-	 lfddyeIMDM22ijS2OwDYYL1kpHmOUlacmDdHW7P1q4IvZVYs2vXtExLvLZ1pxgvccA
-	 d8kcJuh69qAzx3wZJGPn7c0I8tiICw8FlwAlkIlYFKxEh0K+BuToOZlbBfRNCz/dNk
-	 T7E/Zsp4WYNst68E+vDj3EpTlhyOWYcv3fmSn0WnW4mSQCrEs4hxW82RcHSBTi56pQ
-	 MFw4ZbMuZj+EwXTcO2jxiz1FudJLQItObxKw6DjNkn2ftfv586XndOFE7xXGm46Oqy
-	 gewQ+kOfz7k2A==
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 33152606A333
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 13:15:40 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 33152606A333
+Authentication-Results: smtp.subspace.kernel.org; dmarc=fail (p=none dis=none) header.from=syzkaller.appspotmail.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=M3KW2WVRGUFZ5GODRSRYTGD7.apphosting.bounces.google.com
+Received: by mail-oa1-f69.google.com with SMTP id 586e51a60fabf-4574f1cac98so1909546fac.3
+        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 05:15:40 -0800 (PST)
+X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+        d=1e100.net; s=20260707; t=1797426939; x=1798031739;
+        h=content-type:to:from:subject:message-id:date:mime-version
+         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
+         :content-type;
+        bh=PHklkqrKULlAPTIE3JOGaU4pjmWJCLCKEgoo95p6IFc=;
+        b=Cuz3I0zjL6bIhrYNlEJgaVDWK0o3XTAWjnWwIrT9laP1a8jWbwvOR1FGnoD49ZwlSI
+         moZBPj2eHcAv0clDu7VXnj92kq2cf9AdU3perW/CXq91IL3ZIIgn/tJj/NG6N38m4g5d
+         pM2lWFlE4YBLu6e1taVv8EbAOpjFcy/XjZsOZbJNd8uhg6l6kSDOJMz0AgWxHVoxGQlv
+         1bsFOrlzZ/RTWIiC15QWUKZulV1z/Z/CQNT3M5ph1oDPxABltU+o23JnngBZNpNknXtn
+         OBjQFFxzDqO4a4zckcz7Cg3X878KIFwUSYXAYqwFW4h5ZD5GvShSCHpz+QLTzboqOfcu
+         TY1g==
+X-Forwarded-Encrypted: i=1; AL+hErHth7JQKSmyC44F1j4v6wh5lzYkKt/wgwwK7Wkf4AECslf7wCBxw5MwCK54HObLRiqpskGDRAIVj5ryGKc=@vger.kernel.org
+X-Gm-Message-State: AB4q+uGYiStSma3eXKCa1wtfZlWxtRB+F2ZIVun4mFDuruxzuv6wM1XD
+	HOQk3O6seoTV1j4i5Z38vg0tTTVBKwo5nNLgP5vYxKZ8ZRZOQ78HcAtXu350lG2O/4bNw0H1tvG
+	WnHs223Wt9E3NBnTjL+qvmNSW7vSm95tFs+iGSq64fR3smeTXDXvC2MgW2CM=
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -49,117 +58,133 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset="utf-8"
-Content-Transfer-Encoding: 7bit
-Subject: Re: [PATCH v6 5/5] rust: workqueue: add ScopedWork for non-'static
- work items
-From: Andreas Hindborg <a.hindborg@kernel.org>
-To: Alice Ryhl <aliceryhl@google.com>
-Cc: Tejun Heo <tj@kernel.org>, Lai Jiangshan <jiangshanlai@gmail.com>, 
- Danilo Krummrich <dakr@kernel.org>, Miguel Ojeda <ojeda@kernel.org>, 
- Boqun Feng <boqun@kernel.org>, Gary Guo <gary@garyguo.net>, 
- =?utf-8?q?Bj=C3=B6rn_Roy_Baron?= <bjorn3_gh@protonmail.com>, 
- Benno Lossin <lossin@kernel.org>, Andreas Hindborg <a.hindborg@kernel.org>, 
- Trevor Gross <tmgross@umich.edu>, 
- Daniel Almeida <daniel.almeida@collabora.com>, 
- Tamir Duberstein <tamird@kernel.org>, 
- Alexandre Courbot <acourbot@nvidia.com>, 
- =?utf-8?q?Onur_=C3=96zkan?= <work@onurozkan.dev>, 
- John Hubbard <jhubbard@nvidia.com>, Philipp Stanner <phasta@kernel.org>, 
- rust-for-linux@vger.kernel.org, linux-kernel@vger.kernel.org, 
- driver-core@lists.linux.dev
-In-Reply-To: <20261215-rust-workqueue-v6-5-9143688862d7@google.com>
-References: <20261215-rust-workqueue-v6-0-9143688862d7@google.com>
- <20261215-rust-workqueue-v6-5-9143688862d7@google.com>
-Date: Wed, 16 Dec 2026 14:12:39 +0100
-Message-Id: <179742675993.1459736.14654694143874705708.b4-review@b4>
-X-Mailer: b4 0.17-dev
-X-Developer-Signature: v=1; a=openpgp-sha256; l=3310; i=a.hindborg@kernel.org;
- h=from:subject:message-id; bh=tgshEindcpxPgVElPWQ8edvHioZ+ONxEU71qGHsc6ls=;
- b=owEBbQKS/ZANAwAKAfpQKQiqxb3QAcsmYgBrIo59q9vc7H7c1rLKHyucETuPitdKFyLp3pNtn
- S6MSgMFGfaJAjMEAAEKAB0WIQRXitnI2WZ2JirAaob6UCkIqsW90AUCayKOfQAKCRD6UCkIqsW9
- 0EQuD/0atJslPnKYie+xTT/Q3QPiZlbUENZPSmgYv4MYdEBsYZjqErDgdF3nt3QmzzOJRD5Yc2u
- xiktcQa/EjWOzos4X2G3m4eWrxcI1oBRNGj3EFfS3bs+LBBJ5qwrNPyM66GUzWK1icduW6l/PlE
- 7lNrQhZwG/cTTAhKY48zsyhzq+g7qFbsuryHz7cmXMzb+GFW1ffd4z2jC7Y/BLRTSpLXPctZHeG
- 6fDpiE//n+fM0psku3fbk6n7EINR9eYfxaaR/XVVlTGCJE7g9kubNYc9ViEKdKXuqT45yE871PM
- bnGB0qmEv2aPfIxaoy47nrrp0HIWWWPXl6ya1YIsagTFlTaFtKC1L9A4pW7dv6SZpzYE1WMytwL
- 63qM75kk9CMTOtmFbYKDkvRK4Z1nxG4U/lxiiSMm5mjzzdCYGgJ46RqpMF3uVX4mogfhqJqj//9
- 5T/nLcVZYEeaLmOgyuWWg9dc9Syayml8vidi9j6PwhKJa7/E5XT8ItovdcdBbQp8Oj1wkCj0GuH
- KisvG8rwMxH02TukSd32ogsQQEdRJMBAPIJnC0ttgf60ZaN1IA9HBsjcpk7ZdCQAeR9kW/37PVw
- WqgYFEOkmjJhTGefyJ70zufWWEcGYutT/q/HlcjT6Yu5BFWsnQjIjBbokUMq/9Fpxpl/j+Oav5G
- YSG4ejweGMedneQ==
-X-Developer-Key: i=a.hindborg@kernel.org; a=openpgp;
- fpr=3108C10F46872E248D1FB221376EB100563EF7A7
+X-Received: by 2002:a05:6820:6aea:b0:6e2:2dcf:2cd4 with SMTP id
+ 006d021491bc7-71fedf8cd53mr1557570eaf.16.1797426939197; Wed, 16 Dec 2026
+ 05:15:39 -0800 (PST)
+Date: Wed, 16 Dec 2026 05:15:39 -0800
+X-Google-Appengine-App-Id: s~syzkaller
+X-Google-Appengine-App-Id-Alias: syzkaller
+Message-ID: <6b228efb.4d0c2b3a.33b95a.0006.GAE@google.com>
+Subject: [syzbot] [v9fs?] [overlayfs?] WARNING in ovl_create_real (5)
+From: syzbot <syzbot+5fd970d204dd5e944326@syzkaller.appspotmail.com>
+To: amir73il@gmail.com, asmadeus@codewreck.org, dennylin0707@gmail.com, 
+	ericvh@kernel.org, linux-kernel@vger.kernel.org, 
+	linux-unionfs@vger.kernel.org, lucho@ionkov.net, mason@kernel.org, 
+	miklos@szeredi.hu, syzkaller-bugs@googlegroups.com, v9fs@lists.linux.dev
+Content-Type: text/plain; charset="UTF-8"
 
-> Add ScopedWork<T>, a work item wrapper whose destructor calls
-> cancel_work_sync(), allowing T to carry non-'static lifetimes. Ownership
-> of the data is not transferred to the workqueue; instead, the
-> synchronous cancellation on drop guarantees the work function is not
-> running when the data is freed.
-> 
-> The ScopedWork<T> abstraction must ensure that the non-reentrance
-> conditions documented in Documentation/core-api/workqueue.rst are
-> upheld, so that it can rely on cancel_work_sync() waiting for the work
-> to finish. This is done by tying each ScopedWork to a single workqueue.
-> There are a few ways to achieve that:
-> 
-> 1. Refcount OwnedQueue and don't run its destructor until all
->    ScopedWork<T> instances are gone. Not used because we require
->    elsewhere that destroy_workqueue() waits for all work items.
-> 2. Store a &Queue inside the ScopedWork<T>, and use it in enqueue(). Not
->    used because it adds a lifetime parameter to Scopedwork<T>.
+Hello,
 
-Type Scopedwork -> ScopedWork.
+syzbot found the following issue on:
 
-> 3. Refcount OwnedQueue and wait for refcount to hit zero in
->    destroy_workqueue(). Inferior to approach 2 because most
->    ScopedWork<T> use-cases will store both in the same struct, so if
->    this approach works (i.e. doesn't deadlock), then approach 2 also
->    works without C-side changes.
-> 4. Store a *const Queue inside the ScopedWork<T>, and check it on
->    enqueue(). Has the disadvantage that you can pass the wrong &Queue to
->    enqueue(), but used in this patch to avoid the lifetime parameter
->    from appraoch 2.
+HEAD commit:    4ec72f133408 Merge tag 'pci-v7.4-fixes-2' of git://git.ker..
+git tree:       https://git.kernel.org/pub/scm/linux/kernel/git/torvalds/linux.git
+console output: https://syzkaller.appspot.com/x/log.txt?x=143b0bea580000
+kernel config:  https://syzkaller.appspot.com/x/.config?x=7bf37511ce654f4a
+dashboard link: https://syzkaller.appspot.com/bug?extid=5fd970d204dd5e944326
+compiler:       gcc (Debian 14.2.0-19) 14.2.0, GNU ld (GNU Binutils for Debian) 2.44
+C reproducer:   https://syzkaller.appspot.com/x/repro.c?x=101df3d9580000
 
-Typo appraoch -> approach.
+The issue was bisected by AI to:
 
-Could you elaborate why a closure based approach like used in HrTimer
-`start_scoped` does not work here?
+commit e803c82dcdd15e87b48fca1ea8d2cfe6a7ed83d4
+Author: Chris Mason <mason@kernel.org>
+Date:   Fri Oct 16 21:17:21 2026 +0000
 
-> [ ... 257 lines skipped ... ]
-> +impl<T: ScopedWorkItem> ScopedWork<T> {
-> +    /// Creates a pin-initializer for a new scoped work item bound to `queue`.
-> +    ///
-> +    /// Use [`new_scoped_work!`] to automatically provide the lock class key.
-> +    ///
-> +    /// # Safety
-> +    ///
-> +    /// The caller must ensure that the destructor of the initialized `ScopedWork<T>` runs
+    ovl: fix whiteout creation in casefolded directories
 
-The first half of this requirement ("before the memory it lives in is reused")
-is already guaranteed by the pinning drop guarantee: ScopedWork is !Unpin and
-can only be created through a PinInit, so its memory cannot be reused without
-the destructor running. The only thing the caller has to promise is that the
-value is not leaked while T borrows something.
+reasoning:      https://syzkaller.appspot.com/ai_job?id=c26a876e-6bf4-4814-9a4f-a8782e2660f9
 
-So for `T: 'static` the constructor has no safety requirement at all, which the
-SAFETY comment in the new_scoped_work!() example already hints at ("`MyWork` is
-`'static`"). Can we offer a safe constructor for that case, for example `fn
-new_static(...) where T: static`. Or a separate macro arm, so that drivers that
-embed a `ScopedWork` with owned data next to their OwnedQueue do not need an
-unsafe block. Then we can narrow this safety section to the leak requirement.
+AI-generated root cause summary:
+When an overlayfs mount uses a 9p2000.u filesystem mounted with cache=none as
+its upper/work directory, ovl_make_workdir() fails to detect it as a remote
+upper filesystem because v9fs_dentry_operations lacks .d_revalidate (making
+ovl_dentry_remote() false), and falls back to index=off and nfs_export=off.
+During unlinkat, ovl_whiteout() creates ofs->whiteout via mknod and then
+attempts to create a shared hardlink to it via ovl_create_temp() ->
+ovl_create_real() -> ovl_do_link() -> vfs_link() -> v9fs_vfs_link(). Because
+v9fs_vfs_link() calls v9fs_vfs_mkspecial(..., P9_DMLINK, ...) -> v9fs_create(),
+and v9fs_create() skips calling d_instantiate() when P9_DMLINK is set,
+v9fs_vfs_link() returns 0 while leaving newdentry->d_inode NULL.
+ovl_create_real() then sees err == 0 with !newdentry->d_inode and triggers
+WARN_ON(!newdentry->d_inode) at fs/overlayfs/dir.c:218.
 
-> [ ... 121 lines skipped ... ]
-> +#[pinned_drop]
-> +impl<T: ScopedWorkItem> PinnedDrop for ScopedWork<T> {
+full analysis:  https://syzkaller.appspot.com/x/ai_root_cause?x=5fd970d204dd5e944326
 
-cancel_work_sync() may sleep, so a ScopedWork must not be dropped in
-atomic context, including when it is embedded in a structure that is
-dropped under a spinlock.
+AI patch candidate, your feedback is welcome:
+9p: instantiate target dentry in v9fs_vfs_link()
+https://lore.kernel.org/all/51afa3ac-24c3-43a0-9ed4-1993635fe9c6@mail.kernel.org/T/
 
-Best regards,
-Andreas
+IMPORTANT: if you fix the issue, please add the following tag to the commit:
+Reported-by: syzbot+5fd970d204dd5e944326@syzkaller.appspotmail.com
 
--- 
-Andreas Hindborg <a.hindborg@kernel.org>
+The bisection result may be wrong.
+If you agree with it, please also add:
+Fixes: e803c82dcdd1 ("ovl: fix whiteout creation in casefolded directories")
 
+overlayfs: ...falling back to uuid=null.
+overlayfs: NFS export requires "index=on", falling back to nfs_export=off.
+------------[ cut here ]------------
+!newdentry->d_inode
+WARNING: fs/overlayfs/dir.c:218 at ovl_create_real+0x97a/0xbd0 fs/overlayfs/dir.c:218, CPU#0: syz-executor367/6113
+Modules linked in:
+CPU: 0 UID: 0 PID: 6113 Comm: syz-executor367 Not tainted syzkaller #0 PREEMPT(full) 
+Hardware name: QEMU Standard PC (Q35 + ICH9, 2009), BIOS 1.16.3-debian-1.16.3-2 04/01/2014
+RIP: 0010:ovl_create_real+0x97a/0xbd0 fs/overlayfs/dir.c:218
+Code: 52 53 fe 4c 89 e5 e9 6b fb ff ff e8 b0 43 ce fe e9 b3 f8 ff ff 66 3d 00 c0 0f 85 00 f9 ff ff e9 4d fe ff ff e8 17 52 53 fe 90 <0f> 0b 90 48 c7 c5 fb ff ff ff e9 f6 f8 ff ff e8 02 52 53 fe 48 89
+RSP: 0018:ffffc90003aef9f8 EFLAGS: 00010293
+RAX: 0000000000000000 RBX: ffff88803ed92000 RCX: 0000000000000000
+RDX: ffff8880282acb00 RSI: ffffffff83bb7ae9 RDI: 0000000000000005
+RBP: 0000000000000000 R08: 0000000000000000 R09: 0000000000000000
+R10: ffff88804535a41f R11: 0000000000000001 R12: ffff88803ed34b60
+R13: ffff88805668bc00 R14: ffff88803ed92068 R15: ffff88803ed92b60
+FS:  000055557120d400(0000) GS:ffff8880d4451000(0000) knlGS:0000000000000000
+CS:  0010 DS: 0000 ES: 0000 CR0: 0000000080050033
+CR2: 00007f4490000020 CR3: 0000000026fb9000 CR4: 0000000000352ef0
+Call Trace:
+ <TASK>
+ ovl_create_temp+0x23b/0x2f0 fs/overlayfs/dir.c:270
+ ovl_whiteout+0x15d/0x290 fs/overlayfs/dir.c:99
+ ovl_cleanup_and_whiteout+0x102/0x560 fs/overlayfs/dir.c:126
+ ovl_remove_and_whiteout fs/overlayfs/dir.c:856 [inline]
+ ovl_do_remove+0xcae/0x1380 fs/overlayfs/dir.c:973
+ vfs_unlink+0x2f0/0xc60 fs/namei.c:5667
+ filename_unlinkat+0x408/0x770 fs/namei.c:5737
+ __do_sys_unlink fs/namei.c:5772 [inline]
+ __se_sys_unlink fs/namei.c:5769 [inline]
+ __x64_sys_unlink+0x46/0x70 fs/namei.c:5769
+ do_syscall_x64 arch/x86/entry/syscall_64.c:61 [inline]
+ do_syscall_64+0x123/0x7b0 arch/x86/entry/syscall_64.c:89
+ entry_SYSCALL_64_after_hwframe+0x77/0x7f
+RIP: 0033:0x7f4496d415e7
+Code: 00 00 90 48 83 ec 10 48 63 ff 45 31 c9 45 31 c0 6a 00 31 c9 e8 3a 08 02 00 48 83 c4 18 c3 0f 1f 44 00 00 b8 57 00 00 00 0f 05 <48> 3d 00 f0 ff ff 77 01 c3 48 c7 c2 d0 ff ff ff f7 d8 64 89 02 b8
+RSP: 002b:00007ffdc2127948 EFLAGS: 00000206 ORIG_RAX: 0000000000000057
+RAX: ffffffffffffffda RBX: 00007f4496daa099 RCX: 00007f4496d415e7
+RDX: 0000000000000001 RSI: 0000000000000000 RDI: 00007f4496daa108
+RBP: 00007f4496daa090 R08: 0000000000000000 R09: 0000000000000000
+R10: 0000000000000000 R11: 0000000000000206 R12: 00007ffdc2127960
+R13: 0000000000000002 R14: 00007f4496dd85a0 R15: 0000000000000002
+ </TASK>
+
+
+---
+This report is generated by a bot. It may contain errors.
+See https://goo.gl/tpsmEJ for more information about syzbot.
+syzbot engineers can be reached at syzkaller@googlegroups.com.
+
+syzbot will keep track of this issue. See:
+https://goo.gl/tpsmEJ#status for how to communicate with syzbot.
+For information about bisection process see: https://goo.gl/tpsmEJ#ai-bisection
+
+If the report is already addressed, let syzbot know by replying with:
+#syz fix: exact-commit-title
+
+If you want to overwrite report's subsystems, reply with:
+#syz set subsystems: new-subsystem
+(See the list of subsystem names on the web dashboard)
+
+If the report is a duplicate of another one, reply with:
+#syz dup: exact-subject-of-another-report
+
+If you want to undo deduplication, reply with:
+#syz undup
