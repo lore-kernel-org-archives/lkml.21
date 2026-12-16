@@ -1,90 +1,82 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.128.47
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.10
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797423719;
-	b=qjWpiJMp8n5qqq2k0vBrXyIwLQv1iO5bYMN4lhsLp8kxUHWsYXGD8zPf80n5HqElDHdI
-	 b09Qb8vbUlOwi9Ej9W/IhOLaDiJbrl3ZRrT167t5ZPn90AgdQeiBOVeTlFcL0P+eN6RpL
-	 T8YYhM/0Oo3d3eL+4QBgFM2Yd927KG8nGWvSwu3vo7dJkOagNEKAGs2xZfaQN60VOE4kJ
-	 FpdULSkrI2SPPkeklGjbChqj4Z9tMyqu05uIglZATvWkuYVyHkaoGWa4kHeFm98tyLb71
-	 iSo6m3mQ2NkwyBWxxk70kRalbQglup61EoWg+32LctdIGPyWKv6BiNl68wXmi6pdgrw==
+	t=1797423737;
+	b=ihSegB7E+ux4wjGa5zRyf48sISCFVlGWVyAueUyS/vVTeQcUkvuvRLvhCqFobNTsPHyt
+	 Rc7t5QG8y6OD+RkEDosnA/H1uF0vCyADpJHgoVDkjwR18iDNGuyqaR/vcgaEBFZYbKvl1
+	 c2MNfiZlLfqGJGhBeDY9oJb7KbjJ6x0jcx8Ll4Pw4wyBMZOrY//hLTzSX1T/G/LMg7BrF
+	 iFOXOx76HBNpRErMaHKGqfsMuxpPditYXvEKZ5dyve45unUyJgrf1Q46xXFzpGJjiOaFy
+	 RfDNmjgmn/fCtmKaSNlkDMtopWXM/dyrIWuxm4p3L2df8CwjXaphPg1zYOBNxrENuaQ==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797423719;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Message-ID:Date:MIME-Version:User-Agent:Subject:To:Cc:References:
-	 Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding;
-	bh=ngXnVyfSa5+Hk+MO/RO5/2px7kJre+fFA1ftczxPpF8=;
-	b=v2fBYWBQDSY64NULyoeUfao/Z0NPg+mVBPGIzdfOofnw1yCoXpg2dK4vhM3xAvH4AHn6
-	 sMXuvVVeO7+1JElr5JCAbX/m/l8SB3rvntT0v5FLl2f0Vc+S0lh38BU5mPbEtFvlMhiKL
-	 +vRUPbZrkjjqRlT/CpL/Z1CMAPpwpqqU+wfvB+/yNfSOzuE4lG3axEGYofwz89YzSePgf
-	 zsyYgr/ZJgwugBNCRQHZTLPyGxFP7dhyN/KVZ6SOQeptCHiX0FeBWG8R8sgZeMLZp1bVC
-	 CNVvq/q/WKbkba15xNHmVELzqqA5v8y5RLdsr+jqUvmV9GAYIZAyY1oEpTkTEqYAJEA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797423737;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Date:From:To:Cc:
+	 Subject:Message-ID:References:MIME-Version:Content-Type:
+	 Content-Disposition:Content-Transfer-Encoding:In-Reply-To:
+	 Organization;
+	bh=dqgIza2MjeM3ZhAsYVVATRNDEbPfyRwiJpw/I/lauqU=;
+	b=ySHavrCmcAoT5UFoiI3EdJXigoT34aZLiQDkPYG+nTzTMAkIE9X8N2vTsaVlt9iI0Kz2
+	 u07K2DJwOlQc6KgZBITUrtJFQ+yOjEOZ/dDYm4Rt1+T7N68s+qRJOVyBiJwJBjf5s4bpp
+	 bP7ewS0O9LbjKnStdjkHvmU+5vZc1c3x6fryQAjGS0x9EBaXBTo2eSD9i8QdWLwSkO1UN
+	 yFALsdq3V3qhEu6Td3wvae0exebSqZv7r0Mo0dmQzBl3frS7+ncDEXUh6OA8CINimabFR
+	 MzHNy3EE98sGcHcjVdo2O6K2qnNvBO0gML7b4HW7sVajJxyc3VKxVRpq8eSw0LvE22g==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=gmail.com;
-	spf=pass smtp.mailfrom=gmail.com;
-	dkim=pass header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R+BTLLhZ;
-	arc=none smtp.remote-ip=209.85.128.47
-Received: from mail-wm1-f47.google.com (mail-wm1-f47.google.com [209.85.128.47])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=intel.com;
+	spf=pass smtp.mailfrom=intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b="Tau/m/VF";
+	arc=none smtp.remote-ip=198.175.65.10
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.10])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id A8CD2606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 12:21:58 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org A8CD2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=gmail.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=gmail.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5688D606A31D;
+	Wed, 16 Dec 2026 12:22:17 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5688D606A31D
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=gmail.com header.i=@gmail.com header.a=rsa-sha256 header.s=20260707 header.b=R+BTLLhZ
-Received: by mail-wm1-f47.google.com with SMTP id 5b1f17b1804b1-4bc2f602ac1so14104945e9.2
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 04:21:58 -0800 (PST)
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=Tau/m/VF
 DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=gmail.com; s=20260707; t=1797423717; x=1798028517; darn=vger.kernel.org;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=ngXnVyfSa5+Hk+MO/RO5/2px7kJre+fFA1ftczxPpF8=;
-        b=R+BTLLhZv21nC3gq+aDEmXeTojFcnRtsZqfWG4Hyxn1YL1VHeFHM5B61xaLEa3TxVr
-         neyVcYvsT7iMXiqkaJjKmPzuw1kcBHQl0Sv4EeYUS4S+7iVDHXKljh8Tsqp7VXqcZHmK
-         3SNhrrAdZMgi2NAFUcnFzNDvbJwXLXEcnG1DelSs+UCdGIa7o8s971qrDusyaPLvP/yS
-         t3ht7SENQy3wnSZmPpyg4iwPsRziCZA61QwVDIqk0sayt1PhEFhrtxvfEiLCdvehrbpF
-         jzbHCWUJid+4rmz93H03QE88wnaHItPoBPh2PLl7qfarrKBTn610eluSqRPttlkC7+Q1
-         K6Kw==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797423717; x=1798028517;
-        h=content-transfer-encoding:content-type:in-reply-to:from
-         :content-language:references:cc:to:subject:user-agent:mime-version
-         :date:message-id:x-gm-gg:x-gm-message-state:from:to:cc:subject:date
-         :message-id:reply-to:content-type;
-        bh=ngXnVyfSa5+Hk+MO/RO5/2px7kJre+fFA1ftczxPpF8=;
-        b=cj51nVEfCkU1GnWbRqdup4x9xdEpXX+JPud9/ihxh9i7T/NnOsVamwckUbCDqBDIZx
-         OTrusfpvLsFcqVhwwcTEaK5QO417ayCaO8aOfru+yJong85aV+ulXq6E4kOM0dWCBR4l
-         Ia5xKAFr/b4ljdU89J6nBaaV3Ai6hbvCC1L9F4/MG6EDeXBbzRbkRMqR7jEMSCvTdSxz
-         NVTk58NltH/s/yc09cgjI7yNN+CoYV4Emp3D3wCBFqzkYe1MFcVMM76oFUp8O+jyVNfT
-         BFFhjCpkz9/s9rxtVU8mYNpRhw7GFdhIdy7nD6zZ3xBdYCAppdSyAg3AwoWQsweklZKA
-         yYPQ==
-X-Forwarded-Encrypted: i=1; AL+hErF9CsqIIf1LRI4wC6/SIsbREtfgIXmBdQ7LJyHFMLseKdnnOSghgn7BI2k8e4msMEsKxmM9QNvg+SLmr2w=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEdOKjyWf68aLH6HXcbnUvF7kYW1aHpJB5p93a+wTQF6MwLsh6h
-	66S3awD1EreauKw2bo9RGmD04O88VmQCwcJ5t4yz5mayrK1tKoHDnODL
-X-Gm-Gg: AZFdTZf/u4jIc+u7Y6+nDy9BfwOGkGJfbVD2ncn0odMvN/I2DpmuWPDASsWdZf+wEKT
-	2U1biDCEBUPVYvYhv3frBDk63kLbh3aF4yGWsPmqcEF40oCwk9QjwE/d6mhzV2uVXmAyS/prhVS
-	3B+TFOKr/8jwg2u7F+vF+JR9xM/LGzQ3IkSuelg0Ew/UC7IZJkiTuTQX6PiXPDNUwPgcrKTjnpG
-	THrXY+FMij5u4a5CsSAggP33OJfJweLaZ1pIzU0nkFfVF5YL9fiAs+fT5WUlO5yFLMobuzfvX1l
-	ureWF46Daub4rNBwbcKChRn0OTzSv+jjDLBfEao9M9rVpfDlnAKPmAs6iREm7T2PHW4+KrIFq9r
-	0Y7y7Ok+Y8E307zKIf8Ykoup2NvyjdG/boOG+DYVoT9n50eJQcfHl6yBOCR4uWRBdrMRBHpeNnZ
-	uRgbO9QB3tCyyYSpGTJPNJqsyP6GnYhW9IK5kkUWGsQpxjjBgT7q9FvBU28C6KwnQ0N1MYkR2Rw
-	Q0neP4cI2dD9I0VtKSwhfHh4cB4kAJz8WA4LV3a1sHYlcd3bCQ1EM1pbeEeyyJqjlyN932fCJwz
-	bcsTXJYunV+cxuluWXhgybTXAeoAnqqmycxhqW57sJBOf4YDeU+0B/M3lcVmh1foJEp1XhiCwCm
-	8U9AIgurQybjD8eGKvlJYQD5klVkYjJsDPAJ3NLrY1q27WC3ElpHjMIkBUVl5uRt/T9ElQU8G5E
-	hrtwnYwvuMJOEevZMpZz+voYqa
-X-Received: by 2002:a05:600c:64c7:b0:4bd:8348:62ab with SMTP id 5b1f17b1804b1-4bd936c0edfmr36857645e9.34.1797423716982;
-        Wed, 16 Dec 2026 04:21:56 -0800 (PST)
-Received: from ?IPV6:2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c? ([2a01:4b00:bd21:4f00:7cc6:d3ca:494:116c])
-        by smtp.gmail.com with ESMTPSA id 5b1f17b1804b1-4bd928131b2sm54145685e9.0.2026.12.16.04.21.55
-        (version=TLS1_3 cipher=TLS_AES_128_GCM_SHA256 bits=128/128);
-        Wed, 16 Dec 2026 04:21:56 -0800 (PST)
-Message-ID: <4f86a5c3-6a77-4baf-aa9c-1b21d1f5865b@gmail.com>
-Date: Wed, 16 Dec 2026 12:21:45 +0000
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797423737; x=1828959737;
+  h=date:from:to:cc:subject:message-id:references:
+   mime-version:content-transfer-encoding:in-reply-to;
+  bh=dqgIza2MjeM3ZhAsYVVATRNDEbPfyRwiJpw/I/lauqU=;
+  b=Tau/m/VF736JI7ScLUfIl9Ls/8W+9lpdWtM4tbdgj7cm0lxfpTISC12o
+   53kc2LnbIL1+1bdmv1ZgLTgT/PCiRXfluYJ2KSc770iXCCbeLjez5+EmT
+   dIuwj3eNoz45V8eguN7S0V0dglugN4yLaSrj26drZ4xv7Ph0JxLBgut1Z
+   DPez/XcrXWnxNXxIOFdHFU6kO0fIH5ac7FoOYqmdYhaAOesRRVX+FsJGH
+   dizsVmaOcu2TU1Q82ReVHnbkA17n9EarbhulrbteANasNhfXHifIKGsEO
+   D22yiuTm33iO2CPPf42a7JsQo12shGtxwe9svPw0puoz57jssycywg8Sl
+   g==;
+X-CSE-ConnectionGUID: ZNaLxjuoRlyMyBSlyYPBog==
+X-CSE-MsgGUID: Uxf8hJD7T1GBDbVBXdlAMQ==
+X-IronPort-AV: E=McAfee;i="6800,10657,11998"; a="6464439"
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="6464439"
+Received: from fmviesa005.fm.intel.com ([10.60.135.145])
+  by orvoesa102.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 04:22:17 -0800
+X-CSE-ConnectionGUID: kMuDCc+HQAKsuMC+eh10qA==
+X-CSE-MsgGUID: Sc6aMLqZRHOJ1WGHF0LdOQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,107,1794902400"; 
+   d="scan'208";a="17449583"
+Received: from ettammin-mobl3.ger.corp.intel.com (HELO localhost) ([10.245.245.4])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 16 Dec 2026 04:22:14 -0800
+Date: Wed, 16 Dec 2026 14:22:11 +0200
+From: Andy Shevchenko <andriy.shevchenko@intel.com>
+To: Nuno =?iso-8859-1?Q?S=E1?= <nuno.sa@analog.com>
+Cc: linux-iio@vger.kernel.org, linux-kernel@vger.kernel.org,
+	devicetree@vger.kernel.org, linux@analog.com,
+	Michael Hennerich <Michael.Hennerich@analog.com>,
+	Jonathan Cameron <jic23@kernel.org>,
+	David Lechner <dlechner@baylibre.com>,
+	Andy Shevchenko <andy@kernel.org>, Rob Herring <robh@kernel.org>,
+	Krzysztof Kozlowski <krzk+dt@kernel.org>,
+	Conor Dooley <conor+dt@kernel.org>, Arnd Bergmann <arnd@arndb.de>
+Subject: Re: [PATCH v3 0/9] iio: adc: ad7793: drop platform data and add
+ firmware support
+Message-ID: <ayKCc4tuDE_2JWjg@ashevche-desk.local>
+References: <20261216-iio-adi-legacy-platdata-v3-0-4c998810324f@analog.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -94,40 +86,33 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [PATCH] nvme-pci: charge dma-buf map memory to memcg
-To: Hang Zhengyang <hang.zhengyang1010@gmail.com>,
- Keith Busch <kbusch@kernel.org>
-Cc: Jens Axboe <axboe@kernel.dk>, Christoph Hellwig <hch@lst.de>,
- Sagi Grimberg <sagi@grimberg.me>, Chris Mason <mason@kernel.org>,
- linux-nvme@lists.infradead.org, linux-kernel@vger.kernel.org
-References: <20261207005219.2228793-1-hang.zhengyang1010@gmail.com>
-Content-Language: en-US
-From: Pavel Begunkov <asml.silence@gmail.com>
-In-Reply-To: <20261207005219.2228793-1-hang.zhengyang1010@gmail.com>
-Content-Type: text/plain; charset=UTF-8; format=flowed
-Content-Transfer-Encoding: 7bit
+Content-Type: text/plain; charset=iso-8859-1
+Content-Disposition: inline
+Content-Transfer-Encoding: 8bit
+In-Reply-To: <20261216-iio-adi-legacy-platdata-v3-0-4c998810324f@analog.com>
+Organization: Intel Finland Oy - BIC 0357606-4 - c/o Alberga Business Park, 6
+ krs, Bertel Jungin Aukio 5, 02600 Espoo
 
-On 12/7/26 00:52, Hang Zhengyang wrote:
-> nvme_dma_buf_io_map() allocates the map, an 8 byte entry for every 4K
-> of the dma-buf, with GFP_KERNEL. Each dma-buf I/O context creates its
-> own map on its first I/O, and io_uring creates a context for every
-> registered buffer slot, so a dma-buf registered in many slots gets as
-> many maps, none of them charged to the memcg. For a 256MiB dma-buf, the
-> map takes 1MiB with the struct header. Registering one in 2000 slots
-> and reading once through each took almost 2GiB, while the cgroup, with
-> a 64MiB memory.max, was charged only 5.7MiB.
+On Wed, Dec 16, 2026 at 12:01:43PM +0000, Nuno Sá wrote:
+> The ad7793 driver can still only be configured through platform data,
+> which nothing in tree provides anymore, and it refuses to probe without
+> it. That leaves the driver unusable on any modern system. This series
+> drops the platform data and adds a binding and firmware properties
+> instead.
 > 
-> Allocate the map with GFP_KERNEL_ACCOUNT, as io_uring does for the
-> registered buffer nodes since commit 075d5837bafc ("io_uring/rsrc: charge
-> buffer arrays and nodes to memcg"). The map is charged to the task that
-> creates it: for io_uring, the io-wq worker doing the first I/O through
-> the slot.
+> The ad7266, ad7887 and ad7791 patches from previous revisions were
+> already applied, so only the ad7793 ones are left.
 > 
-> Found, fixed and tested by Claude Code, I handled the review process.
+> I want to keep the changes to a minimum and not end up with a big
+> refactor.
+> 
+> This series was also prepared with the help of AI tools.
 
-Reviewed-by: Pavel Begunkov <asml.silence@gmail.com>
+Wait a bit, really. This series has same issues in the first patch I just
+pointed in the previous round a twenty minutes or so ago.
 
 -- 
-Pavel Begunkov
+With Best Regards,
+Andy Shevchenko
+
 
