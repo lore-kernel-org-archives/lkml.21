@@ -1,97 +1,56 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.7
-ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
-	t=1797435419;
-	b=SNcoWLWClFKgknK1rKgjZqsWeaHm0qrGjOlEJWXCaaHPh4H2PRyQ4+PVIEFQb09NSTgW
-	 C8HTBytbNsRuEXdQPZoze1WExU32vBMsbNeMVswVuix9dMptdEEWrnuVKYGn4yTfVvXSg
-	 TQcLSM3R2U/EMDLf8Gtxd1jDjX+dmyvLFju8gkbF6LmyIi3DQyXjW0NCYe0WqT2tbFbSP
-	 7rmxnhXkak1Hu97rncTHiR5fJmpssT4WO6hs8vygoCU3PS1bRP03xIT7UOehN0z4SBLMB
-	 faT1K2fpYb8KbVnXXT2bp8CI80LXIXhid1vUepE3Ko6unpJRNHTaRMotmDwtx4XdApQ==
-ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797435419;
-	h=DMARC-Filter:DKIM-Signature:Received:Received:
-	 X-MS-Exchange-Authentication-Results:Received-SPF:Received:Received:
-	 Received:Message-ID:Date:MIME-Version:User-Agent:Subject:To:CC:
-	 References:Content-Language:From:In-Reply-To:Content-Type:
-	 Content-Transfer-Encoding:X-EOPAttributedMessage:
-	 X-MS-PublicTrafficType:X-MS-TrafficTypeDiagnostic:
-	 X-MS-Office365-Filtering-Correlation-Id:X-MS-Exchange-SenderADCheck:
-	 X-MS-Exchange-AntiSpam-Relay:X-Microsoft-Antispam:
-	 X-Microsoft-Antispam-Message-Info:X-Forefront-Antispam-Report:
-	 X-MS-Exchange-AntiSpam-MessageData-ChunkCount:
-	 X-MS-Exchange-AntiSpam-MessageData-0:X-OriginatorOrg:
-	 X-MS-Exchange-CrossTenant-OriginalArrivalTime:
-	 X-MS-Exchange-CrossTenant-Network-Message-Id:
-	 X-MS-Exchange-CrossTenant-Id:
-	 X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp:
-	 X-MS-Exchange-CrossTenant-AuthSource:X-MS-Exchange-CrossTenant-AuthAs:
-	 X-MS-Exchange-CrossTenant-FromEntityHeader:
-	 X-MS-Exchange-Transport-CrossTenantHeadersStamped;
-	bh=ccudUrwgso6RoqQZSPvUsdOeCb52691jq3MjMmcp9hg=;
-	b=YhCHxM1KntcNIS7THM1JR+WWgii2cpNiExFfTHIX8rEwK8N7G8+qohVfSK4wzZzPaZ2G
-	 KooxWIteQkud+DQYjVG1BqJ4p4oE7UBclK8987eMh/dMU3pHS0CSxdROXKFRpIHGgq1oh
-	 e9+pGXF9FKlnUbVKR7w4y7Zz/ZL/hucZk2ECsxSBcUOPjVRsv486cwyZgyfgL1p1OS3sJ
-	 Oy6TGDaaWUU8QELSo45MbrC44XjQq0gA4XPvAZCpla8HInVzWq9/aYZ1RSQRJXkI3fnfs
-	 s+XgZblSe/nobmFg+9uoIrc3QpWG9iC+LAAm8MtWyu6iybJ0qNJitH6qrK6EysFr2aw==
-ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=amd.com;
-	spf=fail smtp.mailfrom=amd.com;
-	dkim=pass header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=41XSomHA;
-	arc=pass header.oldest-pass=0 smtp.remote-ip=52.101.43.7
-Received: from SJ2PR03CU001.outbound.protection.outlook.com (mail-westusazon11012007.outbound.protection.outlook.com [52.101.43.7])
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=100.103.45.18
+ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
+	t=1797435453;
+	b=IXI4ennJzJZJ7GyFgD0L2cSUhFvRDeNbZAroEYo6kbVfoRO6WmsrW+Pnz0CWt7vu3DAp
+	 hkn8MoxVxIwDWD2ACffjJsQBaKLoZV2Vk7CT608F3ryvwyS5qPGoyFqn5zUA7aHvF4Nby
+	 FtPeBp1N1h+VqA3g27ncqU65KUDivaWKw262OfTl2PE2sOhIF4kkcljf2yTLGWj8GfpY1
+	 5K1qCGOWUUx+3gjGuUGeettGVPAvH7qDI3m45moC7pi/0cmkHntbOli2qNDYlOStQ0Ut7
+	 RNch5fJdyL0E1t6IsWrDCiZ8sJOUIBTx53bsJw77s9Yk3v1CJ46ba/PYzPJGH5WrFQg==
+ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797435453;
+	h=Received:DKIM-Signature:Date:From:To:Cc:Subject:Message-ID:
+	 References:MIME-Version:Content-Type:Content-Disposition:In-Reply-To;
+	bh=H/UDiSPMbR0CgjXILWEEX+aSziKGFjEU3mh/rBz5dTY=;
+	b=a8snXf+JQ+E2xpcZra0J847NnZOb1FKJXHrzCzbwJEOLn+Y4RDWX9EI99M+zZGk7Lq/5
+	 8R4d2WhCS203KJznWOQ/liUU30VJ0KuSA5cH/RoE+nSLpf1TJHDCkp1tGm8DyawdL6qK5
+	 +D7dN2pJqM1BTX8ZhFH5RSaUQ79AJmbxeNt9TP61QkS9Jyl5+OBjWD3vPA9oNC6zRkTVL
+	 uvi/K2sJ/J02si0/sb3ZlY5o2tfJHADqLrJFyJ8OgGjiEvi1SNi1/Iw9Ka3Xt2AV5AQCY
+	 QykWrHhjJhDyUu3fLwT8+HA2L4k/52835HdzfT1+7UNZsrbU6MFTSMVwErUQiNAk/IA==
+ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltt9yl9t;
+	arc=none smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
 	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange ECDHE (secp384r1) server-signature ECDSA (prime256v1) server-digest SHA256)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 5F8D2606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 15:36:59 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 5F8D2606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=quarantine dis=none) header.from=amd.com
-Authentication-Results: smtp.subspace.kernel.org; spf=fail smtp.mailfrom=amd.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 937C2606A322;
+	Wed, 16 Dec 2026 15:37:33 +0000 (UTC)
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (1024-bit key, unprotected) header.d=amd.com header.i=@amd.com header.a=rsa-sha256 header.s=selector1 header.b=41XSomHA
-ARC-Seal: i=1; a=rsa-sha256; s=arcselector10001; d=microsoft.com; cv=none;
- b=T5825KYL78jRkRpCSQpR06WLA8zs5ScGIOXe0x1TWmmsUll0vUP8Ig7ytwMLJFnhUKUaiSW9/00N4zLE+8CKclWDYjlD+5EM4USlYXwTw2AGmk9V81CwRQlic5LIyd/Xy4RfFgGG0m7KcOpK8C9GnFcK6rafYtQv5pm2r3VxXLmndeVtKEIhnHMXTvSRA46XvgxL+sMLR40ymjJFvFT2yocRRL/CvtivKZCrJeTo1yjqBBS7u9FAkUnjX4GvHWzDeJE0MK4CJyQzOaAMwRodO5lrzoDghZzpXn2TkHEQSrKo07YaxbKN+k7uh7ptHgx4dEWexlcPKV4ksLMdKXzMhQ==
-ARC-Message-Signature: i=1; a=rsa-sha256; c=relaxed/relaxed; d=microsoft.com;
- s=arcselector10001;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-AntiSpam-MessageData-ChunkCount:X-MS-Exchange-AntiSpam-MessageData-0:X-MS-Exchange-AntiSpam-MessageData-1;
- bh=ccudUrwgso6RoqQZSPvUsdOeCb52691jq3MjMmcp9hg=;
- b=jrUdv7iNLL+W2wEuWASoJFARqvL3quKU1ouiVWDRLyPJNAVL56TADy3iKBFG1yB235gtGpNiGcz0PA+4zSrq7G7cHHA1NDecKI5KRofw0qSRI7afiKxAHHTRBD+OioowXQwIyvvCEyjTgMPHMgjL9PJN2JIR6CmPwkCeRAOrLGYAedVRWyqYoWU/W0gKexJO0mUauX/uiZDqWtjUfr9wIjnWti+cuCM3FUitTktuP22H8fHvTIHhcBy1Q+Y9K+U5uQHldwRg3W/S1+bb4XpMxsknUTJNCIltCKEsTGZM9oVMyyof8PWn561rcVrltXtBLZyL52RzArJroeBbDuWm4g==
-ARC-Authentication-Results: i=1; mx.microsoft.com 1; spf=pass (sender ip is
- 165.204.84.17) smtp.rcpttodomain=bytedance.com smtp.mailfrom=amd.com;
- dmarc=pass (p=quarantine sp=quarantine pct=100) action=none
- header.from=amd.com; dkim=none (message not signed); arc=none (0)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=amd.com; s=selector1;
- h=From:Date:Subject:Message-ID:Content-Type:MIME-Version:X-MS-Exchange-SenderADCheck;
- bh=ccudUrwgso6RoqQZSPvUsdOeCb52691jq3MjMmcp9hg=;
- b=41XSomHAnTJKcBZYX7emmNZolx+DRBsLQLF8Y81ctRz2P1wGJP/jKlABtIynp2oLE1hdjHf0og4k80KiYf6WlAwJJE27tYmTXBrtoQc4NIgs6z553YKtbEcy0dtyD0Dj3FblIzoA+6erTpGbatjjoDqmZSMLzowTn7PcwCiaNpE=
-Received: from PH5P220CA0011.NAMP220.PROD.OUTLOOK.COM (2603:10b6:510:34a::11)
- by CH2PR12MB4311.namprd12.prod.outlook.com (2603:10b6:610:a8::21) with
- Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.21.709.15; Wed, 16 Dec
- 2026 15:36:52 +0000
-Received: from PH3PEPF0005961D.namprd05.prod.outlook.com
- (2603:10b6:510:34a:cafe::9) by PH5P220CA0011.outlook.office365.com
- (2603:10b6:510:34a::11) with Microsoft SMTP Server (version=TLS1_3,
- cipher=TLS_AES_256_GCM_SHA384) id 15.21.709.11 via Frontend Transport; Wed,
- 16 Dec 2026 15:36:51 +0000
-X-MS-Exchange-Authentication-Results: mx.microsoft.com 1; spf=pass (sender IP
- is 165.204.84.17) smtp.mailfrom=amd.com; dkim=none (message not signed)
- header.d=none;dmarc=pass action=none header.from=amd.com;
-Received-SPF: Pass (protection.outlook.com: domain of amd.com designates
- 165.204.84.17 as permitted sender) receiver=protection.outlook.com;
- client-ip=165.204.84.17; helo=satlexmb10.amd.com; pr=C
-Received: from satlexmb10.amd.com (165.204.84.17) by
- PH3PEPF0005961D.mail.protection.outlook.com (10.167.243.27) with Microsoft
- SMTP Server (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.21.731.6 via Frontend Transport; Wed, 16 Dec 2026 15:36:51 +0000
-Received: from Satlexmb09.amd.com (10.181.42.218) by satlexmb10.amd.com
- (10.181.42.219) with Microsoft SMTP Server (version=TLS1_2,
- cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id 15.2.2562.57; Wed, 16 Dec
- 2026 09:36:50 -0600
-Received: from [192.168.0.153] (10.180.168.240) by Satlexmb09.amd.com
- (10.181.42.218) with Microsoft SMTP Server id 15.2.2562.57 via Frontend
- Transport; Wed, 16 Dec 2026 09:36:46 -0600
-Message-ID: <0c3a2f27-c4de-4771-83cb-42b89cc0ddfe@amd.com>
-Date: Wed, 16 Dec 2026 21:06:45 +0530
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=ltt9yl9t
+Received: by smtp.kernel.org (Postfix) with ESMTPSA id 95DE21F01562;
+	Wed, 16 Dec 2026 15:37:31 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797435453;
+	bh=H/UDiSPMbR0CgjXILWEEX+aSziKGFjEU3mh/rBz5dTY=;
+	h=Date:From:To:Cc:Subject:References:In-Reply-To;
+	b=ltt9yl9trjw2MfRQZCdq/USwGgVQhN/PzT/KGEyZJXhyERt0UILs7ZgHdWPizzkT4
+	 TSSqzxjEOGx/eabZXWvbo1J4TsQW6zCbRyKC5Q4rlFksPMn4PTo3MIhbEM9K+R22su
+	 vzaID5F70klZkmvBh0NaryzLyorPTdEE/sar2mLoTuNA/p9L87ciAfM8xIhArbOvOd
+	 l07BVT+X+Pg2wDdQlcBYuLxvXoFe+xH2luZC96YIkTJ4KS06ZHz7s/X8+/1X1OvawJ
+	 LpQMmzlLuZko9JArCSDADHBBOVLUZHZHhU0UuvOLHTW8rjnYqmWCRKad0iCdDiWejO
+	 QnR5ZTUasl+GA==
+Date: Wed, 16 Dec 2026 15:37:29 +0000
+From: Simon Horman <horms@kernel.org>
+To: Bin Luo <luob87709@gmail.com>
+Cc: James Chapman <jchapman@katalix.com>,
+	"David S. Miller" <davem@davemloft.net>,
+	Eric Dumazet <edumazet@kernel.org>,
+	Jakub Kicinski <kuba@kernel.org>, Paolo Abeni <pabeni@redhat.com>,
+	netdev@vger.kernel.org, linux-kernel@vger.kernel.org
+Subject: Re: [PATCH net] l2tp: hold module reference for session and netlink
+ ops
+Message-ID: <20261216153729.GJ192805@horms.kernel.org>
+References: <20261210074911.501-1-luob87709@gmail.com>
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -101,219 +60,56 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-User-Agent: Mozilla Thunderbird
-Subject: Re: [RFC PATCH v0 0/4] pghot: Async batched hot page promotion
-To: Li Zhe <lizhe.67@bytedance.com>
-CC: <dave@stgolabs.net>, <gourry@gourry.net>, <jic23@kernel.org>,
-	<joshua.hahnjy@gmail.com>, <kinseyho@google.com>,
-	<linux-kernel@vger.kernel.org>, <linux-mm@kvack.org>,
-	<linyongting@bytedance.com>, <rientjes@google.com>, <weixugc@google.com>,
-	<yiannis@zptcorp.com>, <ying.huang@linux.alibaba.com>, <yuanchu@google.com>
-References: <c288f28c-bc54-47d7-8e60-5bcccf331b15@amd.com>
- <20261216093729.36087-1-lizhe.67@bytedance.com>
-Content-Language: en-US
-From: Bharata B Rao <bharata@amd.com>
-In-Reply-To: <20261216093729.36087-1-lizhe.67@bytedance.com>
-Content-Type: text/plain; charset="UTF-8"
-Content-Transfer-Encoding: 8bit
-X-EOPAttributedMessage: 0
-X-MS-PublicTrafficType: Email
-X-MS-TrafficTypeDiagnostic: PH3PEPF0005961D:EE_|CH2PR12MB4311:EE_
-X-MS-Office365-Filtering-Correlation-Id: 238e877e-df69-4765-503c-08df5b8a67a8
-X-MS-Exchange-SenderADCheck: 1
-X-MS-Exchange-AntiSpam-Relay: 0
-X-Microsoft-Antispam:
-	BCL:0;ARA:13230040|7416014|376014|82310400026|36860700016|23010399003|1800799024|11063799006|56012099006|4143699003|18002099003|22082099003|261102123227099003|261028144727099003|261026121527099003|261026140227099003|261021121427099003|261022105027099003|261022075727099003|261021123027099003|10067099003;
-X-Microsoft-Antispam-Message-Info:
-	/jUCjRW9EVaONlAFCeMIlrBJOlITlmZgehjLFrMA/ZAxpD4a7cPOJOMB4Tc5/f3Cb42dEQlRlAOyA4nCnhMZC4I6GigNnKfIng9QnvrHd/teWHvyd7rjBrABwNI6Q1m74NClcvrTC/glvylKfa9vLTC/QnX/X8whXl8IgH5Ou0IMeZFFNvtXATXtfrIxGCJUq492J5H95RfpQiItYmTHsDG+qPQ/ARk6ZwWHnJgk9GW8poVyvBGeyDdoxA9Df3e3KatBhkEwzhuithWH387XArugAAjOA26hZS62o+Hb9tgvV5qi4xJe2Vfku4mKNlOwanUTizaiLAMr2BZrto9kcmuSMllWNazqtJypTLZ4o5+WrKOnZeMET31ckX5y0p7gDnNDveupA50EMJEtOAnRbEU/WGlgkmuz+jX7gSuxKI95vDlEPUKav66QrH9Ozb3QmevV97pfinASYgYr96nLpAKlpfov7x+Jc2uWg86bpJDf/BfuHqHVAIqeaOBwaOAVuMi4pp85PG44fFOXSo5bw6TQ60Zjekjt2YhxG2PLu0AyEE/FaIBnCarGvDn7TmybDq7QJQoRU/Xg5xqiVHC1hMfXx97wKkFQJhd+4H/8J6uzKdqxjh2uaHG71T2Dz4rWz0mo7/lNNOExKT8+tGpCeocno9/ulbVh6ff2dvxg7Kem/+oIWBPNK78apbvTXCKqoWx3HQ4HsevVYcQNDyFyFw==
-X-Forefront-Antispam-Report:
-	CIP:165.204.84.17;CTRY:US;LANG:en;SCL:1;SRV:;IPV:NLI;SFV:NSPM;H:satlexmb10.amd.com;PTR:InfoDomainNonexistent;CAT:NONE;SFS:(13230040)(7416014)(376014)(82310400026)(36860700016)(23010399003)(1800799024)(11063799006)(56012099006)(4143699003)(18002099003)(22082099003)(261102123227099003)(261028144727099003)(261026121527099003)(261026140227099003)(261021121427099003)(261022105027099003)(261022075727099003)(261021123027099003)(10067099003);DIR:OUT;SFP:1101;
-X-MS-Exchange-AntiSpam-MessageData-ChunkCount: 1
-X-MS-Exchange-AntiSpam-MessageData-0:
-	UhTieFvMwnduiJE0jjfWQxYZ1GQMClBJeue9SRFu1m+zIwGYDMqpRBABcgl7x0xZjHhcIxq4xVJ09Gzz2IfPBsppFv8Pr2I6z5sfxl3q+UBzQXeiEVFMJ+1EVyFsW73fQhWiPiu1sT3q4bcTx9qVdfRwArF2Gf9iaK9fwOIhe8k7P5+ZYANzNcOe5HFmvjT1vTNtj3AsEbMhslpRAatA30zm0qRLpzSeTMHaZ/Wc5BARfT0eXaAunTeiOAr3fUiBe97Vm0rpOp8vCXfI+54CvyrIg6jNfuA0e6ZBki29zjaBhxhunViUkrdxpX0PcR7giigjUAMTO0cpKLFJ8W1zroqjFZ4KzW7GE6UiuZViuNG6ReCDl7r/PcY+ONBdoxYz7GR2jbK4onhszyX2xNShhdQQvYsN1R0UCEl8UhBSJN6ATLhN2vtZVvJ1f5AC7eF4
-X-OriginatorOrg: amd.com
-X-MS-Exchange-CrossTenant-OriginalArrivalTime: 16 Dec 2026 15:36:51.1878
- (UTC)
-X-MS-Exchange-CrossTenant-Network-Message-Id: 238e877e-df69-4765-503c-08df5b8a67a8
-X-MS-Exchange-CrossTenant-Id: 3dd8961f-e488-4e60-8e11-a82d994e183d
-X-MS-Exchange-CrossTenant-OriginalAttributedTenantConnectingIp: TenantId=3dd8961f-e488-4e60-8e11-a82d994e183d;Ip=[165.204.84.17];Helo=[satlexmb10.amd.com]
-X-MS-Exchange-CrossTenant-AuthSource:
-	PH3PEPF0005961D.namprd05.prod.outlook.com
-X-MS-Exchange-CrossTenant-AuthAs: Anonymous
-X-MS-Exchange-CrossTenant-FromEntityHeader: HybridOnPrem
-X-MS-Exchange-Transport-CrossTenantHeadersStamped: CH2PR12MB4311
+Content-Type: text/plain; charset=us-ascii
+Content-Disposition: inline
+In-Reply-To: <20261210074911.501-1-luob87709@gmail.com>
 
-On 16-Dec-26 3:07 PM, Li Zhe wrote:
-> On Mon, 7 Dec 2026 11:18:21 +0530, bharata@amd.com wrote:
->> Load: memtier_benchmark 2.5.1 on node 1, GET only, uniform random keys
->> over the whole dataset, 8 connections x 12,500 req/s = 100K GET/s
->> fixed, pipeline 1, 900 s. Redis is ~35% busy at this rate, so the
->> server is not saturated.
+On Thu, Dec 10, 2026 at 03:49:11PM +0800, Bin Luo wrote:
+> From: Bin Luo <luob87709@gmail.com>
 > 
-> With the client rate limit removed, do you have any data comparing
-> Redis GET throughput with and without this patchset before the
-> workload reaches its post-promotion steady state?
+> Pseudowire modules (l2tp_ppp, l2tp_eth) register callbacks in struct
+> l2tp_session (recv_skb, session_close, show) and in l2tp_nl_cmd_ops, but
+> their module lifetime is not properly pinned:
 > 
-> I'd be interested to see whether the patchset improves throughput as
-> well as tail latency.
+> 1. l2tp_ppp takes no module reference at all for sessions created via
+>    netlink (pppol2tp_session_create()) or during asynchronous
+>    l2tp_session_del_work() after a PPPoL2TP socket closes. Unloading
+>    l2tp_ppp while an L2TPv3 PPP session exists succeeds immediately; the
+>    next tunnel teardown, debugfs read, or received packet then jumps into
+>    unloaded module code and panics the kernel:
+> 
+>      Workqueue: l2tp l2tp_session_del_work [l2tp_core]
+>      RIP: 0010:0xffffffffc002b611
+>      Code: cc cc cc ... <cc> cc cc ...
+>      Modules linked in: l2tp_netlink l2tp_core [last unloaded: l2tp_ppp]
+> 
+> 2. l2tp_eth_create() calls __module_get(THIS_MODULE) after rtnl_unlock()
+>    and after l2tp_session_register(), while l2tp_eth_delete() calls
+>    module_put(THIS_MODULE) from inside l2tp_eth itself. A concurrent
+>    tunnel close can run l2tp_eth_delete() and module_put() before
+>    __module_get() executes, underflowing the module refcount. Furthermore,
+>    l2tp_netlink invokes ops->session_create() without holding a module
+>    reference on the pseudowire module, so a concurrent rmmod l2tp_eth can
+>    transition the module to MODULE_STATE_GOING, block in l2tp_eth_exit()
+>    on genl_lock(), and unload l2tp_eth after l2tp_eth_create() calls
+>    __module_get() on the dying module, leaving a live session and
+>    net_device pointing into freed module text.
+> 
+> Fix both issues by tracking the owning pseudowire module directly:
+> 
+> - Add struct module *owner to struct l2tp_session, acquired via
+>   try_module_get(owner) in l2tp_session_create() and released via
+>   module_put(owner) in l2tp_session_free() (in l2tp_core) after
+>   session_close() and all session references have completed. Remove the
+>   racy __module_get()/module_put() calls from l2tp_eth.
+> - Add struct module *owner to struct l2tp_nl_cmd_ops and guard
+>   ops->session_create() and ops->session_delete() in l2tp_netlink with
+>   try_module_get()/module_put().
+> 
+> Fixes: fd558d186df2 ("l2tp: Split pppol2tp patch into separate l2tp and ppp parts")
+> Fixes: d9e31d17ceba ("l2tp: Add L2TP ethernet pseudowire support")
+> Fixes: 309795f4bec2 ("l2tp: Add netlink control API for L2TP")
+> Signed-off-by: Bin Luo <luob87709@gmail.com>
 
-With the client rate limit removed, the patchset raises the saturated Redis GET
-throughput by 22–26% over no tiering once promotion finishes, matching the
-synchronous path at steady state. During the first two minutes for 4K it
-delivers about 14% more GETs than sync. The full results are below; they are for
-the currently unposted v1 series rather than the RFC v0 kernel, and the base
-kernel sync runs are included as the direct comparison.
-
-Redis GET throughput at saturation: NUMAB0 vs NUMAB2 (sync) vs async-mig
-========================================================================
-
-Machine:  AMD EPYC 9756, nodes 0/1 DRAM (with CPUs), node 2 CXL
-          (memory only, lower tier).
-Kernels:  7.4.0-rc3-base+         hint fault migrates the folio itself
-          7.4.0-rc3-asyn-mig-v1+  hint fault records the PFN, kmigrated2
-                                  promotes; kmigrated_batch_nr 64,
-                                  kmigrated_sleep_ms 100 (defaults)
-          All NUMA balancing tunables at defaults (scan_size_mb 256).
-
-Workload
---------
-redis-server 8.8 (jemalloc, io-threads 1) on CPU 64 (node 1), memory
-policy MPOL_BIND nodes 1,2 with MPOL_F_NUMA_BALANCING. 62.2M keys with
-1 KiB values are loaded with numa_balancing=0 (77 GB used_memory,
-81 GB RSS), then the whole process is moved to the CXL node with
-migratepages. numa_balancing is set to 0 or 2 when the measurement
-starts. Node 1 has ~256 GB free, so every lower-tier hint fault is a
-promotion candidate (no hot threshold, no demotion).
-
-Load: memtier_benchmark 2.5.1 on node 1, GET only, uniform random keys
-over the whole dataset, 8 connections, pipeline 1, no rate limit,
-900 s. memtier is closed loop, so the delivered rate is whatever the
-server sustains. Redis' main thread is at 100% of one CPU in every
-run, so throughput here is the saturated capacity of one Redis
-thread.
-
-Two pageable-memory variants:
-  4K   redis default (disable-thp yes): 20.3M base pages
-  THP  THP=always, disable-thp no: 39.7K 2 MiB folios (100% of anon)
-
-Results, 4K pages
------------------
-Whole 900 s run:
-
-                         base     base     async
-                         NUMAB0   NUMAB2   NUMAB2
-                                  (sync)   b=64
-  delivered GET/s        272.2K   315.0K   323.0K
-  pages promoted         0        20.15M   20.15M
-  GiB in DRAM at 60 s    -        32.4     32.9
-  GiB in DRAM at 120 s   -        59.6     61.9
-  GET/s, first 120 s     272.2K   229.6K   262.0K
-  GET/s, first 300 s     272.2K   278.1K   299.8K
-  GET/s, last 300 s      272.2K   333.4K   334.9K
-  client p50 (us)        31       23       23
-  client p99 (us)        47       47       47
-  client p99.9 (us)      55       63       55
-  client p99.99 (us)     71       543      63
-  client max (us)        239      23,423   22,271
-  server GET mean (us)   1.54     1.02     0.94
-  server p99.9, worst
-    10 s window (us)     4        9        6
-  server p99.99, worst
-    10 s window (us)     12       528      13
-
-Throughput in the promotion phase. Hint faults peak at 181K/s (sync)
-and 190K/s (async) in the second 30 s window. NUMAB0 is flat at
-271-273K for the whole run:
-
-                           NUMAB0    sync     async
-  GET/s     0-30 s         271.4K    227.5K   251.3K
-            30-60 s        272.2K    205.5K   243.7K
-            60-90 s        272.7K    229.6K   263.4K
-            90-120 s       272.4K    255.8K   289.6K
-            120-150 s      272.1K    280.2K   307.3K
-            150-180 s      272.2K    298.8K   319.3K
-            180-210 s      272.1K    312.4K   327.6K
-  client p99.9 (us)
-            0-120 s        55        320-510  48-61
-  server GET mean (us)
-            0-120 s        1.54      1.86-2.64  1.40-1.92
-
-Results, THP
-------------
-Whole 900 s run:
-
-                         base     base     async
-                         NUMAB0   NUMAB2   NUMAB2
-                                  (sync)   b=64
-  delivered GET/s        289.0K   360.6K   362.0K
-  THP migrated           0        39,365   39,366
-  GiB in DRAM at 60 s    -        76.9     76.9
-  GET/s, first 60 s      289.0K   314.3K   341.9K
-  GET/s, first 300 s     289.0K   354.6K   359.3K
-  GET/s, last 300 s      289.1K   363.5K   363.4K
-  client p50 (us)        31       23       23
-  client p99 (us)        47       31       31
-  client p99.9 (us)      47       55       39
-  client p99.99 (us)     63       271      55
-  client max (us)        287      1,135    423
-  server GET mean (us)   1.34     0.67     0.65
-  server p99.9, worst
-    10 s window (us)     4        134      4
-  server p99.99, worst
-    10 s window (us)     12       258      12
-
-Promotion phase (~620K pages/s in the first 30 s, ~1.2K PMD hint
-faults/s). NUMAB0 is flat at ~289K for the whole run:
-
-                           NUMAB0    sync     async
-  GET/s     0-30 s         ~289K     269.5K   320.2K
-            30-60 s        ~289K     359.0K   363.6K
-            60-90 s        ~289K     365.5K   363.9K
-  client p99 (us)
-            0-30 s         47        163      40
-            30-60 s        47        42       31
-  client p99.9 (us)
-            0-30 s         47        292      48
-            30-60 s        47        60       39
-  server GET mean (us)
-            0-30 s         1.34      1.71     1.13
-            30-60 s        1.34      0.88     0.69
-
-Observations
-------------
-1. Once promotion is done, sync and async reach the same throughput,
-   and both beat NUMAB0. In the last 300 s the two tiering configs are
-   within 0.5% of each other: +22-23% over NUMAB0 at 4K and +26% with
-   THP. Server GET time falls from 1.54 to ~0.84 us (4K) and from
-   1.34 to ~0.65 us (THP).
-
-2. While promotion runs, async-mig delivers more than sync and keeps
-   the tail latency down.
-   - At 4K, over the first 120 s, sync is 16% below NUMAB0 and async
-     4% below, so async delivers 14% more GETs than sync in that
-     window. Throughput passes NUMAB0 at ~80-90 s for async and
-     ~120-130 s for sync. Client p99.9 in this window is 320-510 us
-     for sync and 48-61 us for async.
-   - With THP, promotion finishes by ~40 s. In the first 30 s sync is
-     7% below NUMAB0 and async 11% above, and sync client p99.9 is
-     292 us against 48 us for async.
-   Over the full run the gap shrinks to 2.5% at 4K and 0.4% with THP,
-   since it only exists while promotion runs.
-
-3. The two kernels promote at the same pace, so the throughput
-   difference is not from one of them moving pages sooner. Both
-   promote all 20.15M pages at 4K and all 76.9 GiB within 60 s with
-   THP, and DRAM occupancy tracks within a couple of GiB throughout.
-
-Caveats
--------
-- One run per config. p99.99 and max are single-run values.
-- The async kernel is the current v1 series, not the RFC v0 kernel
-  used for the fixed-rate results.
-- kmigrated2 runs on another CPU, so its time is not part of the
-  Redis thread's 100%. It was not measured in this set. Fixed-rate
-  runs showed 25.9 s (4K) and 5.6 s (THP) over 900 s.
-- No memory pressure: node 1 never fills, so demotion, the hot
-  threshold and the promotion rate limit are not exercised.
-
+Reviewed-by: Simon Horman <horms@kernel.org>
 
