@@ -1,82 +1,68 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=211.75.126.72
+Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=198.175.65.12
 ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797384304;
-	b=XhnBwXqU6cE5OTi9uF+/fv1PvdA13h+ykLu22u8TTE+P9ac45EqfyphXk49onwIva/IU
-	 zf/zhjMa20tJ+3C40XyGh6nomgusqkWMaMl/OV6fWIY/HjZLy4yTsGecDaW0ZWhr3R+Ew
-	 iv+fCFhWjnTgHGwa/sh0rz0kV5Ji0HrVvk70EA/jRoOFnxLD8nUXZ0dngM13/FmCf3Ckc
-	 FlL6fDFlBgE0nGXPSc5FFMwBaQEToR93lRu7g5A6VTE3BcmYVUectsI/FgGBDCFTR8Z70
-	 c1E8yW2QJgjkgM2YRJs9z2Lxo4yTxn/h2lCuFS2TKrbXsvYwd5qR0z9Q7FvyZC/3+Vw==
+	t=1797384423;
+	b=mqcS/j3WxIkeWTtUjnj0oPUo6FI8bwTsQrSH28H4nC3gvmBpznbYLAaVjILH33Vdhldm
+	 ABxWocjZ/YdJriuUB5wUre3ubTug7d9vkbGsWfPO5W7j4/KyCL9WnQSFoThso4n3erhyq
+	 4lHKGGrNzZYl62/6KlUs7K0aNn5HeIyKxnysc4NXf/MryJXdkAliurg/M3RMuoJj+DsOt
+	 PaLfRfx8vNFFMg6sMtsQF/bfALbIaDWkPK94el+610akVdVRMZwPlZOiKaMl4zBqIu0U/
+	 5MpnxWFAcXnRw2Zn2W/mXx/ROVim9Z3HCzvyBcX8NOFhlXbTHf+/sbvBKcOM7mhP6aw==
 ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797384304;
-	h=DMARC-Filter:X-SpamFilter-By:DKIM-Signature:Received:Received:
-	 Received:From:To:CC:Subject:Thread-Topic:Thread-Index:Date:Message-ID:
-	 References:In-Reply-To:Accept-Language:Content-Language:
-	 x-originating-ip:Content-Type:Content-Transfer-Encoding:MIME-Version;
-	bh=a/bepuZTe7s1HUAMyIgOqjm2XUI8jV1LZIGdLcZIDEQ=;
-	b=J4ZaCZNDaCMi9928HzvDW2lljjM94mnderVUovMRIreHu0PB4zGd7flJvRevTUN60ya6
-	 GYou4jZRWOlRLyAXMN6sJD1sNh7nXmqs53KERd8gNcIdYg3+TryKvMj2FDCAi2t/D2Gg/
-	 l1aAOu25isD6Ed6jNMVX7lzOD6W4zhKxAoAjz0apwz30xQHUwrZXAHnc8UTEHMTThguwG
-	 VHa0xs3MOAYpgzaFujMBCTH+4veFWMNfwa+tCPH8vrTOvidpgPwEpEA4aGUueniSMSom3
-	 8pzBOJyYS1dtDuJjTIE0XYOxnfcvnAKc4T4rvmkWHN76rdmpCxZFkyoZq2ngp8v65BA==
+	a=rsa-sha256; c=relaxed/relaxed; t=1797384423;
+	h=DMARC-Filter:DKIM-Signature:X-CSE-ConnectionGUID:X-CSE-MsgGUID:
+	 X-IronPort-AV:X-IronPort-AV:Received:X-CSE-ConnectionGUID:
+	 X-CSE-MsgGUID:X-ExtLoop1:X-IronPort-AV:Received:Message-ID:Date:
+	 MIME-Version:User-Agent:Cc:Subject:To:References:Content-Language:
+	 From:In-Reply-To:Content-Type:Content-Transfer-Encoding;
+	bh=VLl/s5yNifzAg6epSwpkFZMs8rYxMbHcW7S1G7H/1kQ=;
+	b=Yoeg8i1eXVzHR4vqabG5f0ZQCbA5GTnid7zd+ZMRonEf5e904ch4n9uUWkUEpZbf3WOv
+	 gBv3Swqwp9GOPOAP2ZYqGnHyb4B9aetlBc4Mpa/U2NuoHa+xZx2oIqNZm1MRvZDDo3pDS
+	 uEEFwzefnITbMansarR2lXkyHJw8LFgg4chWMOeZGev4tBNaBcLTUCz845Z7zehplSJ0N
+	 Y7M3Lgs4NmsVRoTdpNuixGSCYxLAI8O10FPGbOcA02NBpKm6Es18c7Uvx5Xk5p24AcDrQ
+	 A6j5fyUPdSspjlmkqat0VRlwCGEYxgxpickJgZVodBNNaGG4t4DY6xo5aginJ1nOl4w==
 ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=pass header.from=realtek.com;
-	spf=pass smtp.mailfrom=realtek.com;
-	dkim=pass header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=C7SdrAbk;
-	arc=none smtp.remote-ip=211.75.126.72
-Received: from rtits2.realtek.com.tw (rtits2.realtek.com [211.75.126.72])
-	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
-	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
+	dmarc=pass header.from=linux.intel.com;
+	spf=pass smtp.mailfrom=linux.intel.com;
+	dkim=pass header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GyInYwqd;
+	arc=none smtp.remote-ip=198.175.65.12
+Received: from mgamail.intel.com (mgamail.intel.com [198.175.65.12])
+	(using TLSv1.2 with cipher ECDHE-ECDSA-AES256-GCM-SHA384 (256/256 bits))
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 0289F606A31D;
-	Wed, 16 Dec 2026 01:25:03 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 0289F606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=realtek.com
-Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=realtek.com
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id EC48C606A31F;
+	Wed, 16 Dec 2026 01:27:02 +0000 (UTC)
+DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org EC48C606A31F
+Authentication-Results: smtp.subspace.kernel.org; dmarc=pass (p=none dis=none) header.from=linux.intel.com
+Authentication-Results: smtp.subspace.kernel.org; spf=pass smtp.mailfrom=linux.intel.com
 Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=realtek.com header.i=@realtek.com header.a=rsa-sha256 header.s=dkim header.b=C7SdrAbk
-X-SpamFilter-By: ArmorX SpamTrap 5.80 with qID 6BG1OelT6354866, This message is accepted by code: ctloc85258
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=realtek.com; s=dkim;
-	t=1797384280; bh=a/bepuZTe7s1HUAMyIgOqjm2XUI8jV1LZIGdLcZIDEQ=;
-	h=From:To:CC:Subject:Date:Message-ID:References:In-Reply-To:
-	 Content-Type:Content-Transfer-Encoding:MIME-Version;
-	b=C7SdrAbkmD7rPjBcWxVEQ55wkk77dKtRUbydu7nR1BOJPxSjrLLumOT7rILDZnoKp
-	 LqvadMGXrW4Au2gry1XBOUOoLrHjCjUKcGQe3ngoMBWKxuNCeuMNNc+NUMPTio6Kb9
-	 z6kCWQtSFMBNw2VkEGiOWPyr9qGpCBH6ZsqjHtq5msrnNkewWmMdybv+yVwqT+pceK
-	 23BsKQAlPKEDx0FyDeJtVqxim4FqCM0nov/2LD/tu763e/FZ0mTbg6DJKspZ6MQhXS
-	 5dYOaZsu0NvJQa64cSwaO+jP/ZTNV7hq7LD8HRvI5LIhJYqdB0lMCqXgyMUG+8qqYE
-	 CSZZ29uKkNhSw==
-Received: from mail.realtek.com (rtkexhmbs04.realtek.com.tw[10.21.1.54])
-	by rtits2.realtek.com.tw (8.15.2/3.29/5.94) with ESMTPS id 6BG1OelT6354866
-	(version=TLSv1.2 cipher=ECDHE-RSA-AES256-GCM-SHA384 bits=256 verify=FAIL);
-	Wed, 16 Dec 2026 09:24:40 +0800
-Received: from RTKEXHMBS06.realtek.com.tw (10.21.1.56) by
- RTKEXHMBS04.realtek.com.tw (10.21.1.54) with Microsoft SMTP Server
- (version=TLS1_2, cipher=TLS_ECDHE_RSA_WITH_AES_256_GCM_SHA384) id
- 15.2.2562.58; Wed, 16 Dec 2026 09:24:38 +0800
-Received: from RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3]) by
- RTKEXHMBS06.realtek.com.tw ([fe80::e1b8:2185:22f1:b5e3%10]) with mapi id
- 15.02.2562.058; Wed, 16 Dec 2026 09:24:38 +0800
-From: Ping-Ke Shih <pkshih@realtek.com>
-To: Andreas Kemnade <andreas@kemnade.info>, Bitterblue Smith
-	<rtl8821cerfe2@gmail.com>
-CC: Jes Sorensen <Jes.Sorensen@gmail.com>, "linux-wireless@vger.kernel.org"
-	<linux-wireless@vger.kernel.org>, "linux-kernel@vger.kernel.org"
-	<linux-kernel@vger.kernel.org>, "hns@goldelico.com" <hns@goldelico.com>
-Subject: RE: [PATCH RFC 0/7] wifi: rtl8xxxu: add SDIO support
-Thread-Topic: [PATCH RFC 0/7] wifi: rtl8xxxu: add SDIO support
-Thread-Index: AQHdi+T62bq0cfl0Hke6FkUSBkjeVLdcTeOAgAA4+wCAABRbgIAAp+kAgAGc5PA=
-Date: Wed, 16 Dec 2026 01:24:37 +0000
-Message-ID: <ce3f126c631347ac8d9e2e29c4b5fea5@realtek.com>
-References: <20261214-rtl8xxxu-sdio-v1-0-d3c2f1705eb1@kemnade.info>
-	<86fef26c-dc51-4f2a-907d-142e7a7d9754@gmail.com>
-	<20261214223048.73385bef@kemnade.info>
-	<8248c901-0e3e-42be-a0b1-937673f849d2@gmail.com>
- <20261215094438.5e24f6f9@kemnade.info>
-In-Reply-To: <20261215094438.5e24f6f9@kemnade.info>
-Accept-Language: en-US, zh-TW
-Content-Language: zh-TW
-Content-Type: text/plain; charset="us-ascii"
-Content-Transfer-Encoding: quoted-printable
+	dkim=pass (2048-bit key) header.d=intel.com header.i=@intel.com header.a=rsa-sha256 header.s=Intel header.b=GyInYwqd
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
+  d=intel.com; i=@intel.com; q=dns/txt; s=Intel;
+  t=1797384423; x=1828920423;
+  h=message-id:date:mime-version:cc:subject:to:references:
+   from:in-reply-to:content-transfer-encoding;
+  bh=VLl/s5yNifzAg6epSwpkFZMs8rYxMbHcW7S1G7H/1kQ=;
+  b=GyInYwqdfNdBfGJV8G87RWsGoxQsfVJ1APyfjAD0m68Ot7GrzfB4rjC1
+   Vudo7C3Ngp42qjwflgDPkedLICZU/Q89gO5YLoRN1mU9IoPtL32Gv1ZL4
+   9jQxEJ0cQz2+kXX1u1Ix3ONJOiBG28upomeCsHj1iuFHSpSwvPLba+Dj9
+   /YqJkly6Wk1zqjz2P3rPcGhhp1TjZ7hsn1I/c5Y7QtXi+DVRg7XlI6Ak/
+   ioqp5+IfX4Fwvx3H4vNasfr6PpJk0f/hYMCN5ghknTJ3CwckQ4xkgGiC9
+   eoipifj2QzpGBHNj4N/Iy3Gu38Qce6JAy4jOns9nAENgtogGY6yrGo/yg
+   g==;
+X-CSE-ConnectionGUID: 92RlhixjTaOJnezJHGfUHg==
+X-CSE-MsgGUID: szwU6Mr/QhWa5jXXLXo30g==
+X-IronPort-AV: E=McAfee;i="6800,10657,11997"; a="6381969"
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="6381969"
+Received: from orviesa004.jf.intel.com ([10.64.159.144])
+  by orvoesa104.jf.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 17:27:03 -0800
+X-CSE-ConnectionGUID: HDGQP+RHTqaETirRhwjzSw==
+X-CSE-MsgGUID: TnHp3vvXQ4uu7BfxMY0PiQ==
+X-ExtLoop1: 1
+X-IronPort-AV: E=Sophos;i="6.29,104,1794902400"; 
+   d="scan'208";a="16956669"
+Received: from unknown (HELO [10.238.1.144]) ([10.238.1.144])
+  by smtpauth.intel.com with ESMTP/TLS/ECDHE-RSA-AES256-GCM-SHA384; 15 Dec 2026 17:26:58 -0800
+Message-ID: <732aae60-24d7-4425-8580-3411437ce315@linux.intel.com>
+Date: Wed, 16 Dec 2026 09:26:56 +0800
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -86,76 +72,72 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
+User-Agent: Mozilla Thunderbird
+Cc: baolu.lu@linux.intel.com, Jason Gunthorpe <jgg@ziepe.ca>,
+ Kevin Tian <kevin.tian@intel.com>, Kiryl Shutsemau <kas@kernel.org>,
+ Rick Edgecombe <rick.p.edgecombe@intel.com>, yilun.xu@linux.intel.com,
+ xiaoyao.li@intel.com, Chao Gao <chao.gao@intel.com>,
+ Binbin Wu <binbin.wu@linux.intel.com>, linux-kernel@vger.kernel.org,
+ Joerg Roedel <joro@8bytes.org>, Will Deacon <will@kernel.org>,
+ Robin Murphy <robin.murphy@arm.com>, Thomas Gleixner <tglx@kernel.org>,
+ Ingo Molnar <mingo@redhat.com>, Borislav Petkov <bp@alien8.de>,
+ Dave Hansen <dave.hansen@linux.intel.com>, "H . Peter Anvin" <hpa@zytor.com>
+Subject: Re: [PATCH v4 3/6] x86/virt/tdx: Add SEAMCALL wrappers for TDX I/O
+ stack setup
+To: Dave Hansen <dave.hansen@intel.com>, iommu@lists.linux.dev,
+ x86@kernel.org, linux-coco@lists.linux.dev, kvm@vger.kernel.org
+References: <20261212035940.504658-1-baolu.lu@linux.intel.com>
+ <20261212035940.504658-4-baolu.lu@linux.intel.com>
+ <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
+Content-Language: en-US
+From: Baolu Lu <baolu.lu@linux.intel.com>
+In-Reply-To: <9d40ceb0-d7e2-4705-a7b1-8f1ba607e30c@intel.com>
+Content-Type: text/plain; charset=UTF-8; format=flowed
+Content-Transfer-Encoding: 7bit
 
-Andreas Kemnade <andreas@kemnade.info> wrote:
-> On Tue, 15 Dec 2026 00:43:39 +0200
-> Bitterblue Smith <rtl8821cerfe2@gmail.com> wrote:
->=20
-> > On 14/12/2026 23:30, Andreas Kemnade wrote:
-> > > On Mon, 14 Dec 2026 20:06:51 +0200
-> > > Bitterblue Smith <rtl8821cerfe2@gmail.com> wrote:
-> > >
-> > >> On 14/12/2026 18:04, Andreas Kemnade wrote:
-> > >>> Most of the code can be reused to support SDIO cards with the same
-> > >>> chip but having s in the end to indicate SDIO instead of u for USB.
-> > >>> There are several SDIO chips which are only supported by out-of-tre=
-e
-> > >>> drivers. This driver seems to be the most promising place to add th=
-em.
-> > >>>
-> > >>> As an information source was
-> > >>> https://github.com/jwrdegoede/rtl8189ES_linux.git
-> > >>> used. Testing was done with the Kobo Clara HD. containing
-> > >>> a 8189F. In the the above-mentioned driver it is treated as equal
-> > >>> to the 8188F. Tested was association with a WPA3 accesspoint and an
-> > >>> unencrypted access point, iperf in both directions, system upgrade,
-> > >>> pings with differnt payloads.
-> > >>>
-> > >>> A RTL8188EU stick was used for regression testing, Performance
-> > >>> was comparable.
-> > >>>
-> > >>> Regarding firmware: On the Kobo Clara HD the linux-firmware file
-> > >>> rtlwifi/rtl8188fufw.bin was used. No hint about using different fir=
-mware
-> > >>> on USB vs SDIO variants was found in the above-mentioned source.
-> > >>>
-> > >>> Development process:
-> > >>> Initial implementation was done using ChatGPT under the author's
-> > >>> supervision, pointing it to the above-mentioned driver, the commits
-> > >>> reviewed, After that some manual bugfixing and rework was done. Fin=
-al
-> > >>> commit messages were written without such assistance.
-> > >>>
-> > >>> This is RFC, before any further cleanup I would like to know whethe=
-r I
-> > >>> am on the right track and SDIO is generally accepted in this driver=
-.
-> > >>
-> > >> rtw88 is a better driver and RTL8188F is pretty similar to other chi=
-ps
-> > >> it already supports (RTL8703B, RTL8723B).
-> > >>
-> > > I had my head into 8188f.c, so I am practically producing derived wor=
-k
-> > > of it. rtw88 files have BSD/GPL dual licensing. Is there any policy
-> > > requiring that for new files there?
-> >
-> > I don't remember, but all the files contributed by community members
-> > have the same dual license as the other files.
-> >
-> The point is, BSD allows binary-only redistribution, so if I take GPL
-> code from the rtl8xxxu driver and put it under Dual BSD/GPL and then
-> someone to reuse it under BSD-only License and then only binaries get
-> redistributed.
-> So then we have the a GPL violation.
-> The only clean way out would be to have permission from all major
-> copyright holders in that rtl8xxxu driver.
-> Even the above-mentioned driver which is a deriviate of the vendor
-> driver, is GPL v2.
+Hi Dave,
 
-I think we can mark new files to rtw88 as BSD/GPL dual license. This is
-the policy Realtek wants.=20
+Thanks for looking at this.
 
-Ping-Ke
+On 12/15/2026 3:14 AM, Dave Hansen wrote:
+> On 12/11/26 19:59, Lu Baolu wrote:
+>> +#define TDX_IOMMU_MT_IQ_NR	2
+>> +#define TDX_IOMMU_MT_MAX_PAGES	(PAGE_SIZE / sizeof(u64) - TDX_IOMMU_MT_IQ_NR)
+>> +
+>> +/* IOMMU_MT parameter page for TDH.IOMMU.SETUP (ABI spec Table 3.35). */
+>> +struct tdx_iommu_mt_param {
+>> +	u64 iq[TDX_IOMMU_MT_IQ_NR];	/* HPA | number of 4K pages */
+>> +	u64 mt[TDX_IOMMU_MT_MAX_PAGES];	/* HPA of each metadata page */
+>> +};
+>> +
+>> +static_assert(sizeof(struct tdx_iommu_mt_param) == PAGE_SIZE);
+> 
+> Wait a sec. Is this just a host "gift" of memory for the TDX module? We
+> have an interface for that, no? Why does this need to be yet another one
+> but IOMMU specific?
 
+Yes, conceptually it is the same thing: the host gives pages to the TDX
+module. The existing interface, HPA_LIST_INFO, describes discrete 4K
+pages, while IOMMU_MT describes memory for one IOMMU using a different
+format.
 
+- HPA_LIST_INFO is a plain array of HPAs, one 4K page per entry. The
+   kernel packs the list page's PFN and the first and last entry indexes
+   into a register value.
+
+- IOMMU_MT is a page with fixed slots. The first two entries describe
+   the trusted invalidation queue buffers as "HPA | number of 4K pages",
+   so they require physically contiguous memory. The remaining entries
+   are HPAs of the metadata pages.
+
+In an earlier version, we tried a common helper to build an HPA list in
+a page. It was dropped because the different formats and encodings added
+extra complexity.
+
+I agree that the kernel-friendly fix belongs in the ABI rather than in a
+kernel helper that papers over the two formats. It could be valuable for
+the TDX ABI to evolve toward a generic interface for handing pages to
+the TDX module.
+
+Thanks,
+Baolu
