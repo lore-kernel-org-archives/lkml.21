@@ -1,106 +1,78 @@
-Authentication-Results: smtp.subspace.kernel.org; arc=none smtp.remote-ip=209.85.221.42
-ARC-Seal: i=1; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=none;
-	t=1797421159;
-	b=1SyFV9o/ZW3YQmSpAch8F9UK1z1k8HKD71a2RZdOiJPvIdxvUFvMW014kY76B+ZdTdUR
-	 4A9LF4BLtzm2ok/tUN1vY3o3P1g74tT3tmBBElZOWlHThdrCxLoNWjVXZEBHNyCUJ4+xE
-	 RqioSIg21BCqa7fTWaaEKLTwGhOWgDhYalvloqgTWX1vNjYaFp//7NYo5PkGmfgQDRdXO
-	 BfCUsNRIE5xxvVCBNqgRvDM9Dfc8/qbpoN12ibPldJQ8Dz6ccnlVZjT5QuEMqSQ3ntfOr
-	 YJ90DX+BdOKl9q/EbaKso3fvf0G9VnjIIjkKMeIPL9moutuZbeXEhEkUf1ElNRnEaxw==
-ARC-Message-Signature: i=1; d=subspace.kernel.org; s=arc20261015;
-	a=rsa-sha256; c=relaxed/relaxed; t=1797421159;
-	h=DMARC-Filter:Received:DKIM-Signature:X-Google-DKIM-Signature:
-	 X-Forwarded-Encrypted:X-Gm-Message-State:X-Gm-Gg:X-Received:Received:
-	 Date:From:To:Cc:Subject:Message-ID:References:MIME-Version:
-	 Content-Type:Content-Disposition:In-Reply-To;
-	bh=da3raA/JKqDzWHibp2W+z+C9KNo1TOo8z9Ddgt+qaHo=;
-	b=b49Yqf50IrYsUFjxtTGg/bpDGX2DGsJE+zBfnPgHkyJndnR4HHDOeDmH7tufgLXtlQKF
-	 jR7HpQMxis64koH6Obc5ed3YoE5SFEJX9qN9HRKkfVAymPNWr331RqIpeyNkRoF0DGACg
-	 oSwKWDSxEK/TZ9Hq62frSoxcT72nxC5yhJNBBw0C5S55PmRxI/UmQoBzfgAiX4dr95unU
-	 T6RoAmdSdpWGiLp9pOlR49u3Bs2Z8In1cB4Uo2GK7vgsUfKf4/XnsvPVZf1+PGslbwjAB
-	 iuWPE5cOQMCu99ZIZr+AF1Xwcsj7qTdhbvdYXsbxgHl3uMrqwdnN3cp3D2anjgPjP0Q==
-ARC-Authentication-Results: i=1; smtp.subspace.kernel.org; 
-	dmarc=none header.from=readmodwrite.com;
-	spf=none smtp.mailfrom=readmodwrite.com;
-	dkim=pass header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CjPpdRgO;
-	arc=none smtp.remote-ip=209.85.221.42
-Received: from mail-wr1-f42.google.com (mail-wr1-f42.google.com [209.85.221.42])
-	(using TLSv1.3 with cipher TLS_AES_128_GCM_SHA256 (128/128 bits)
+Authentication-Results: smtp.subspace.kernel.org; arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+ARC-Seal: i=2; d=subspace.kernel.org; s=arc20261015; a=rsa-sha256; cv=pass;
+	t=1797421244;
+	b=g9couAotT976Mh+NDEPrp4tIOW5LmWhJrzo6hOVuk19GpCIoOJ8XCb2wUmRb6i+nJucU
+	 njlhGrCJFX+4qUy4i+dpwh4UcsVjzLbqmlR+2FfHtJXEeoe68hKBK2rZZpc1Y0dhZuBzH
+	 HDaoyvOTo7icpzm96382Sm6mJgXcRF2VLcRkNJV23JxtreJZlQts2Xv2bdBEPxLwOZp5s
+	 ZnDBf4c6PU4Cd6uycxoknkA6JMgArSggc0ghhUfgs5EY0dw2xUc96i8qMk4ip+K/lmxTR
+	 tr7oqQDy6lPOPTg2sJpAZIrPmgLSuKFDbk+MUVeyEUUk/z4cDc/I/eg5d5g7upa62UA==
+ARC-Message-Signature: i=2; d=subspace.kernel.org; s=arc20261015;
+	a=rsa-sha256; c=relaxed/relaxed; t=1797421244;
+	h=Received:DKIM-Signature:Received:From:Date:Subject:MIME-Version:
+	 Content-Type:Content-Transfer-Encoding:Message-Id:X-B4-Tracking:
+	 X-Change-ID:To:Cc:X-Mailer:X-Developer-Signature:X-Developer-Key:
+	 X-Endpoint-Received:X-Original-From:Reply-To;
+	bh=HQczFAJtnqDUUVtuLRGfK4V+UEyw9cwULt/PdqPd6Xw=;
+	b=MepjHaEjHsH2TajVIIe9PDNHsssPcJDyJBm70m0CXCkyrscRFZw2X53mjNMfSPtWMvKU
+	 ILf2G3YJ/UvgtM08ttIVGz7Okh3dED8Aq4UYMPpiWcC/SqOMr49A+/5j42wRrRTQ1nx6h
+	 bP9n6FtJe51/TxU+YTPZ5jkzxCESSBLq9BVFaiR6hE+Rtu094DGvNpQoHW2tRqtluRg+m
+	 HwkRUpbbgfbD1ZN36I2e73vwUGZASgCj86KnFWHMNbZRJ8wg3WQmqyOFRIHJgdc2Jhzv9
+	 hdAhXIxasdtqB6PIn6naPRue72VPJtIXHM8JYN5AGV+loN1yqqok+DGkH1nLckTLYpQ==
+ARC-Authentication-Results: i=2; smtp.subspace.kernel.org; 
+	dkim=pass header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b="P1K06wf/";
+	arc=pass header.oldest-pass=0 smtp.remote-ip=100.103.45.18
+Received: from smtp.kernel.org (quasi.space.kernel.org [100.103.45.18])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
+	 key-exchange X25519 server-signature ECDSA (prime256v1))
+	(No client certificate requested)
+	by smtp.subspace.kernel.org (Postfix) with ESMTPS id DFDC9606A31D
+	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:40:43 +0000 (UTC)
+Authentication-Results: smtp.subspace.kernel.org;
+	dkim=pass (2048-bit key) header.d=kernel.org header.i=@kernel.org header.a=rsa-sha256 header.s=k20260515 header.b=P1K06wf/
+Authentication-Results: smtp.kernel.org; arc=none smtp.remote-ip=100.80.115.77
+ARC-Seal: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256; cv=none;
+	t=1797421243;
+	b=jRQfC2qXIwK2kRTdFy+xctP3kere27pOS80/EMMnOpfLTk0boxlVmi38LO1JAh/E788r
+	 8XfuYL/eEoMzekhzs8u3SxFDhPI7GGBpAuiU8Ys+jiJqdyk3Z2HxmOwIyg7WBl8/87cEW
+	 OaxQPMiZfvmkrlEONcqX5vWCseqpNczZuwCqBCZOtJUMXzedQSKnZf27y05i+LYXUylF9
+	 uOSCLFnLtqAii4X4qlNBFOiX1o5z0lfxjUxR8QkPufEHHr+2GnEEBAl9H+EhfFXTtv3f8
+	 wDDb7ipl+QVtFLcgMXNwT4CIxC1jt903DSrJrsShodkJFx6+pxPEwwyscBNnePRwSKQ==
+ARC-Message-Signature: i=1; d=kernel.org; s=arc20260519; a=rsa-sha256;
+	c=relaxed/relaxed; t=1797421243;
+	h=DKIM-Signature:Received:From:Date:Subject:MIME-Version:Content-Type:
+	 Content-Transfer-Encoding:Message-Id:X-B4-Tracking:X-Change-ID:To:Cc:
+	 X-Mailer:X-Developer-Signature:X-Developer-Key:X-Endpoint-Received:
+	 X-Original-From:Reply-To;
+	bh=HQczFAJtnqDUUVtuLRGfK4V+UEyw9cwULt/PdqPd6Xw=;
+	b=jg3x0vS5DU1xUzZw4q2rDTHFwjSfdsLEKDOlcxBkWTCPX41eLXSjkK11x6Ogeh0uqEwr
+	 Ex3AqxsP4uHyocpbZSK7GrD2xOUjEPHP+qM3/rIZEE5PiyBdMIf9H8OKkKUI1mJJxTZoF
+	 GyHbnjwjzxcvkbcXwuCQ0mJOK/J0CnNZj67AF52rJZ9XlnMIswMcy0gGj7p/7CgQaguZq
+	 vd51GcimmjPNKhnwo8SaZlVLYOK6zQnVrN6xCvxa8z1l6xDxceCcRqh4bTmDaFJVWePCo
+	 QNbZd3UfRQ6IJXNeisaUdOccFomSNgPq71JXWnpqKYfEpUO0zwFk7io7TYNuzdldDBA==
+ARC-Authentication-Results: i=1; smtp.kernel.org; 
+	arc=none smtp.remote-ip=100.80.115.77
+Received: from lkml.kernel.org (nexus.subspace.kernel.org [100.80.115.77])
+	(using TLSv1.3 with cipher TLS_AES_256_GCM_SHA384 (256/256 bits)
 	 key-exchange X25519 server-signature ECDSA (prime256v1) server-digest SHA256)
 	(No client certificate requested)
-	by smtp.subspace.kernel.org (Postfix) with ESMTPS id 4ED34606A31D
-	for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 11:39:19 +0000 (UTC)
-DMARC-Filter: OpenDMARC Filter v1.4.2 smtp.subspace.kernel.org 4ED34606A31D
-Authentication-Results: smtp.subspace.kernel.org; dmarc=none (p=none dis=none) header.from=readmodwrite.com
-Authentication-Results: smtp.subspace.kernel.org; spf=none smtp.mailfrom=readmodwrite.com
-Authentication-Results: smtp.subspace.kernel.org;
-	dkim=pass (2048-bit key) header.d=readmodwrite-com.20260707.gappssmtp.com header.i=@readmodwrite-com.20260707.gappssmtp.com header.a=rsa-sha256 header.s=20260707 header.b=CjPpdRgO
-Received: by mail-wr1-f42.google.com with SMTP id ffacd0b85a97d-4ac08f4a0b2so1324519f8f.3
-        for <linux-kernel@vger.kernel.org>; Wed, 16 Dec 2026 03:39:19 -0800 (PST)
-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=readmodwrite-com.20260707.gappssmtp.com; s=20260707; t=1797421158; x=1798025958; darn=vger.kernel.org;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:from:to:cc:subject
-         :date:message-id:reply-to:content-type;
-        bh=da3raA/JKqDzWHibp2W+z+C9KNo1TOo8z9Ddgt+qaHo=;
-        b=CjPpdRgO9DFLcUxEyEfPFSOiwCennjd2EZPnbOq2sfvMiWbrGLGp1Rfxo8gGVAnHBJ
-         xmZozTKvuc4dvBzgYg+OQ4LAMJ3FSfiuPcP+aLrkXZMa1RooWtArp2im8fzRJyQIVotf
-         k5h2r574U9CKfiqtxWa4VDKMGEUXzLqnKc2vMhmVYH1YpTtoBkzIvXhGUBDh4wqN4Vbd
-         fWN0wDsSkWU8AU5j92vLZBagxXkb8+wuHZAn1KHEosy+GcBCELMAw/QnNEGRlncAFryI
-         VH0aaitCkg3+62jybZBOZ/fEag1LP8LAEs7dwmdcBB5WDbvfl2Drzt6qH2BL4u5HTCRu
-         IVGA==
-X-Google-DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed;
-        d=1e100.net; s=20260707; t=1797421158; x=1798025958;
-        h=in-reply-to:content-disposition:content-type:mime-version
-         :references:message-id:subject:cc:to:from:date:x-gm-gg
-         :x-gm-message-state:from:to:cc:subject:date:message-id:reply-to
-         :content-type;
-        bh=da3raA/JKqDzWHibp2W+z+C9KNo1TOo8z9Ddgt+qaHo=;
-        b=0ylT2O5k8ACl4WYZLtpDBm2kBDbUJn1PGQk8vsdPIRxbED6qqHga3Pe0GEdSubaaFN
-         7Iy6Ru8SsnTEMlXulkxixnqI+P1Ti6KBzBtRbTPvM4pPihMlWiHTRUJUmlG2eIGr8N0P
-         cX5h6H3MpiqnzWH6mJsWIj7PIqcfMg53Gd4LDVagemWGfL2DwF7VcBepay+n33Rtghnp
-         Rq2Tx988/Sg9ygACXcIQ39aXf4vSVC/+TWbmowXjw8AVP4QkfxSTsrQsyPJ6qxufdmRS
-         rJo5CuErYdTkWZHsDQ1d1uHUB+2hykUDSm3qXgoBypMRWrOlHS4OWnt/Ab1nk8rinarg
-         OR0A==
-X-Forwarded-Encrypted: i=1; AL+hErFRnKaNKx2nKuf+8AM2qR3jGTtTwUrqqtXrd+gohikVrliCIYQF8GcFPxykmjO2mHMpIRSOMspb9A8y4rM=@vger.kernel.org
-X-Gm-Message-State: AB4q+uEMLlTd7ndpbtJzvPyLwJVb+t4GlJWSvjNuin1KOr2o5mxzcv1C
-	BMs9qrkTLG2ISrkVFWpTNCR7nY2wAHX6X6K7pBevn//cdaQexSAkz3qVfTcVpjI1HsQ=
-X-Gm-Gg: AZFdTZd2aH1fUxMXiwO/GVaznBZDnNtB4ZlR9e9S2XWExbVMSuTCOfsRsdRzKJoFWyL
-	RQlSN9UG/NmAqwc/vLA5nVmv5v+VspNBy/NjVgXEhSnqJfQxuJPSl7JYhcrvZibwawYzhRigCmV
-	3DEsPScwjl9oU/Yr2Q90ZQcR3GeWflgxhQFnxygSlbvc8GC7N5+gdhau8SRYlIOyMslr5oGyo6b
-	pWknAKhb+/8Rdeio/sNHZJ7acFw3QIZLHG2aBoJgrAoz071lWCGI5eyE+jpmFro2LEROd0KSsln
-	K2FtbdjKzzJzMLjqL9g71zJ0tuxcApewj0M9DSTy1MRdIjaVeYkAnzpy4Eu8Op27r6TdiojD85d
-	N4z2lbFDyr8gDe/Yo25olmTbXN4q7Ws0H96FNXexFZpLt/yJ0WQKyTnoCunWeqkDtExsvPpzv+M
-	0V6UOkwhvBIR56JtcsYVZiHGEpzaH9tOxzFfcTXe9pziDOQNKY2gzEXOuyvJnYFPwJgvZ+esCtA
-	pkNGYqdO6A46laIFDKawRJJgdomDS8k02kGwl+eIt1hhaCMD2TrrgifmzDtr+ke2FvS0dhwAftW
-	kuSFyZoujnR2ZTojaTyWvpmrJVX6j5SwuLkAsKktxAuYirQvAtDRMziSUw==
-X-Received: by 2002:a05:6000:184b:b0:4b7:66fb:b092 with SMTP id ffacd0b85a97d-4ea7fc2cb7dmr3646417f8f.48.1797421157519;
-        Wed, 16 Dec 2026 03:39:17 -0800 (PST)
-Received: from localhost ([2a09:bac6:37aa:ebe::178:1e])
-        by smtp.gmail.com with ESMTPSA id ffacd0b85a97d-4ea5cad0e11sm5343092f8f.56.2026.12.16.03.39.16
-        (version=TLS1_3 cipher=TLS_AES_256_GCM_SHA384 bits=256/256);
-        Wed, 16 Dec 2026 03:39:16 -0800 (PST)
-Date: Wed, 16 Dec 2026 11:39:16 +0000
-From: Matt Fleming <matt@readmodwrite.com>
-To: Alexander Potapenko <glider@google.com>
-Cc: Andrew Morton <akpm@linux-foundation.org>, 
-	Marco Elver <elver@google.com>, Andrey Konovalov <andreyknvl@gmail.com>, 
-	Dmitry Vyukov <dvyukov@google.com>, Oscar Salvador <osalvador@suse.de>, 
-	Vlastimil Babka <vbabka@kernel.org>, Harry Yoo <harry@kernel.org>, Hao Li <hao.li@linux.dev>, 
-	Christoph Lameter <cl@gentwo.org>, David Rientjes <rientjes@google.com>, 
-	Roman Gushchin <roman.gushchin@linux.dev>, Catalin Marinas <catalin.marinas@arm.com>, 
-	Maarten Lankhorst <maarten.lankhorst@linux.intel.com>, Maxime Ripard <mripard@kernel.org>, 
-	Thomas Zimmermann <tzimmermann@suse.de>, David Airlie <airlied@gmail.com>, 
-	Simona Vetter <simona@ffwll.ch>, Jani Nikula <jani.nikula@intel.com>, 
-	Jan Kiszka <jan.kiszka@siemens.com>, Kieran Bingham <kbingham@kernel.org>, 
-	Omar Sandoval <osandov@osandov.com>, Caleb Kan <calebkan1106@gmail.com>, linux-mm@kvack.org, 
-	linux-kernel@vger.kernel.org, kasan-dev@googlegroups.com, dri-devel@lists.freedesktop.org, 
-	kernel-team@cloudflare.com
-Subject: Re: [PATCH v5 04/10] kmsan: use stack_depot_fetch_into() for origin
- reports
-Message-ID: <ayJ4P0vAxhms1wF8@mfleming-Dell-Pro-Max-14-Premium-MA14250>
-References: <20261207133807.3175503-1-matt@readmodwrite.com>
- <20261207133807.3175503-5-matt@readmodwrite.com>
- <CAG_fn=X-3GqCjG0F56BxtjOyZ9iY4ZYc22SN7n5kMksD+WyGSg@mail.gmail.com>
+	by smtp.kernel.org (Postfix) with ESMTPS id 3CCD41F00936;
+	Wed, 16 Dec 2026 11:40:43 +0000 (UTC)
+DKIM-Signature: v=1; a=rsa-sha256; c=relaxed/relaxed; d=kernel.org;
+	s=k20260515; t=1797421243;
+	bh=HQczFAJtnqDUUVtuLRGfK4V+UEyw9cwULt/PdqPd6Xw=;
+	h=From:Date:Subject:To:Cc:Reply-To;
+	b=P1K06wf/F27hWkLyCPx+sJ/atBP6D1ND2cGv/2hMlzM5/HpNpqGNgGo3IjnDzTgBm
+	 qM0HYMAkJSptWrNKDQCkpeng4nttW8YPzE7QH7TTnc11tZOVqauPIpCkN7XfqTbF1k
+	 LNZp8sQ5bUWUax6UlBNCewbvQArN4BIY/Dmnpq6ewexvg6MYfQ6Z4FX7SNn6AQZnKK
+	 pE5rbncQREQ4jNZgMY5c4kibnUvEfvOkp0qAz4nCsNAUYO/dJcEj8qRoXM9mUQbzYC
+	 mvAYsg1D83d6MInjoOCP3M8aDrsA4C3CKT1LAbSPlA4oyrNlFiUNa/CyCOIWnDvg/M
+	 SvK/XOZ/GE03w==
+Received: from nexus.subspace.kernel.org (localhost [IPv6:::1])
+	by lkml.kernel.org (Postfix) with ESMTP id 9552354657;
+	Wed, 16 Dec 2026 11:40:42 +0000 (UTC)
+From: Suyuan Wang via B4 Relay <devnull+shyckless.gmail.com@kernel.org>
+Date: Wed, 16 Dec 2026 11:40:41 +0000
+Subject: [PATCH] accel: ethosu: Add read fences for input buffers
 X-Mailing-List: linux-kernel@vger.kernel.org
 List-Id: <linux-kernel.vger.kernel.org>
 List-Post: <mailto:linux-kernel@vger.kernel.org>
@@ -110,27 +82,86 @@ List-Unsubscribe: <mailto:linux-kernel+unsubscribe@vger.kernel.org>
 List-Owner: <mailto:linux-kernel+owner@vger.kernel.org>
 Precedence: list
 MIME-Version: 1.0
-Content-Type: text/plain; charset=us-ascii
-Content-Disposition: inline
-In-Reply-To: <CAG_fn=X-3GqCjG0F56BxtjOyZ9iY4ZYc22SN7n5kMksD+WyGSg@mail.gmail.com>
+Content-Type: text/plain; charset="utf-8"
+Content-Transfer-Encoding: 7bit
+Message-Id: <20261216-ethosu-read-fence-v1-1-95025a391d3e@gmail.com>
+X-B4-Tracking: v=1; b=H4sIALh4ImsC/yXMQQ6DIBBG4auYWXcSIIaFVzFdUPjRcYGG0aaJ8
+ e6ldfkt3jtJUQVKQ3dSxVtU1tJgHx3FOZQJLKmZnHHeOusZ+7zqwRUhcUaJ4BySNei9yaan1m0
+ VWT7/5/i8rcdrQdx/I7quLw8VmQV1AAAA
+X-Change-ID: 20261216-ethosu-read-fence-fad10e460f04
+To: robh@kernel.org, tomeu@tomeuvizoso.net
+Cc: linux-kernel@vger.kernel.org, dri-devel@lists.freedesktop.org, 
+ ogabbay@kernel.org
+X-Mailer: b4 0.15.2
+X-Developer-Signature: v=1; a=ed25519-sha256; t=1797421241; l=2298;
+ i=shyckless@gmail.com; s=default; h=from:subject:message-id;
+ bh=IHpXKCW4SdRqRk57WtS74EQ33tAvaV/Z6wosPVohrcM=;
+ b=Zsbz6b5X62w7tV8ZbdBsUmFAZu8uoG/GwaxkItC/T2zB31pGLXcH4VTCSevJdkBIU/1XEJMAt
+ cmo1n3h08B1BIQQJvO+3fOXbEUn7E8UozSQ00q6NXPUvXfqPs1KtGXA
+X-Developer-Key: i=shyckless@gmail.com; a=ed25519;
+ pk=pMtccVGiWES3bV+7YBFuBclkvq2n2HBHQ5azaBrK2lY=
+X-Endpoint-Received: by B4 Relay for shyckless@gmail.com/default with
+ auth_id=1498
+X-Original-From: Suyuan Wang <shyckless@gmail.com>
+Reply-To: shyckless@gmail.com
 
-On Tue, Dec 15, 2026 at 06:16:19PM +0100, Alexander Potapenko wrote:
-> >
-> > Update test_stackdepot_roundtrip() to use caller-owned storage while
-> > retaining its frame-count and kmsan_check_memory() checks. This verifies
-> > that the copy-out API returns initialized entries to instrumented callers.
-> >
-> > Signed-off-by: Caleb Kan <ckan@cloudflare.com>
-> > [mfleming: reworded for compressed frames]
-> > Signed-off-by: Matt Fleming <mfleming@cloudflare.com>
-> 
-> Reviewed-by: Alexander Potapenko <glider@google.com>
-> 
-> 
-> > -void kmsan_print_origin(depot_stack_handle_t origin)
-> > +static void kmsan_print_origin_with_buf(depot_stack_handle_t origin,
-> > +                                       unsigned long *entries)
-> 
-> Would it make sense to explicitly pass the number of entries here?
+From: Suyuan Wang <stevewong@hust.edu.cn>
 
-Yep, that's a good idea.
+ethosu_acquire_object_fences() collects the implicit dependencies of
+every region BO, but ethosu_attach_object_fences() only adds the job's
+completion fence to the BOs of output regions:
+
+	for (i = 0; i < job->region_cnt; i++)
+		if (info->output_region[job->region_bo_num[i]])
+			dma_resv_add_fence(bos[i]->resv, fence, DMA_RESV_USAGE_WRITE);
+
+A BO that is only used as an input gets no fence for the job. So
+DRM_IOCTL_ETHOSU_BO_WAIT can return before the job has finished reading
+it, and waiting for write access on an exported dma-buf does not wait
+for that read either. A later writer that relies on implicit
+synchronization can then overwrite the input while the NPU is still
+using it.
+
+Add the fence to the other region BOs as well, with
+DMA_RESV_USAGE_READ. Space for one fence is already reserved for every
+region BO in ethosu_acquire_object_fences().
+
+The same problem was fixed in the Rocket driver by commit 4d8cb7be620e
+("accel/rocket: publish read fences for input buffers").
+
+Found with a static analysis tool and checked by hand.
+
+Fixes: 5a5e9c0228e6 ("accel: Add Arm Ethos-U NPU driver")
+Co-developed-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Kaixuan Li <kaixuan.li@ntu.edu.sg>
+Signed-off-by: Suyuan Wang <stevewong@hust.edu.cn>
+---
+Compile tested on arm64 (W=1). I don't have Ethos-U hardware.
+---
+ drivers/accel/ethosu/ethosu_job.c | 8 ++++++--
+ 1 file changed, 6 insertions(+), 2 deletions(-)
+
+diff --git a/drivers/accel/ethosu/ethosu_job.c b/drivers/accel/ethosu/ethosu_job.c
+index d4fc71436cae..2a98f6dfd214 100644
+--- a/drivers/accel/ethosu/ethosu_job.c
++++ b/drivers/accel/ethosu/ethosu_job.c
+@@ -109,9 +109,13 @@ static void ethosu_attach_object_fences(struct ethosu_job *job)
+ 	struct drm_gem_object **bos = job->region_bo;
+ 	struct ethosu_validated_cmdstream_info *info = to_ethosu_bo(job->cmd_bo)->info;
+ 
+-	for (i = 0; i < job->region_cnt; i++)
++	for (i = 0; i < job->region_cnt; i++) {
++		enum dma_resv_usage usage = DMA_RESV_USAGE_READ;
++
+ 		if (info->output_region[job->region_bo_num[i]])
+-			dma_resv_add_fence(bos[i]->resv, fence, DMA_RESV_USAGE_WRITE);
++			usage = DMA_RESV_USAGE_WRITE;
++		dma_resv_add_fence(bos[i]->resv, fence, usage);
++	}
+ }
+ 
+ static int ethosu_job_push(struct ethosu_job *job)
+
+
+
+
